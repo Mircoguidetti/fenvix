@@ -109,8 +109,34 @@ def porte_con_valore_iniziale(testo):
     return trovati
 
 
+def _file_con_inclusi(file_v):
+    """I file dati più quelli inclusi con `include "..." (cercati nella cartella del file che include), ricorsivo."""
+    visti, coda = [], [os.path.abspath(x) for x in file_v]
+    while coda:
+        fv = coda.pop(0)
+        if fv in visti:
+            continue
+        visti.append(fv)
+        with open(fv, errors="replace") as f:
+            testo = _togli_commenti_e_stringhe_tranne_include(f.read())
+        for nome in re.findall(r'`include\s+"([^"]+)"', testo):
+            cand = os.path.join(os.path.dirname(fv), nome)
+            if os.path.exists(cand):
+                coda.append(os.path.abspath(cand))
+            else:
+                raise ErroreConversione(f"{fv}: file incluso {nome} non trovato accanto al file (Q2: serve per "
+                                        f"controllare le porte)")
+    return visti
+
+
+def _togli_commenti_e_stringhe_tranne_include(t):
+    # i commenti si tolgono; le stringhe restano (servono i nomi dei file inclusi)
+    t = re.sub(r'/\*.*?\*/', ' ', t, flags=re.S)
+    return re.sub(r'//[^\n]*', '', t)
+
+
 def mlir_da_verilog(file_v, top, definizioni=()):
-    for fv in file_v:
+    for fv in _file_con_inclusi(file_v):
         with open(fv, errors="replace") as f:
             trovati = porte_con_valore_iniziale(f.read())
         if trovati:
@@ -248,13 +274,21 @@ class Convertitore:
                 if L.ha_parola(op.proprieta, "isAsync"):
                     raise ErroreConversione(f"registro {L.prop(op.proprieta, 'name')} con reset asincrono: "
                                             "non supportato in v0 (G4)")
-                nome = (L.prop(op.proprieta, "name") or op.risultati[0]).strip('"')
+                nome = (L.prop(op.proprieta, "name") or "").strip('"')
+                anonimo = not nome
+                if anonimo:
+                    # CIRCT non dà un nome (registro diviso in pezzi, memoria di profondità 1): non ha una copia
+                    # con lo stesso nome in Verilator, quindi non si confronta; lo si dice nel rapporto
+                    nome = f"_anonimo_{op.risultati[0].lstrip('%')}"
+                    self.rapporto["avvisi"].append(f"registro senza nome alla riga MLIR {op.riga} ({op.loc}): "
+                                                   f"non confrontato con Verilator")
                 tipo = op.tipi_out[0]
                 w = L.larghezza(tipo)
                 if w is not None:
                     preset = L.prop(op.proprieta, "preset")
-                    init = int(preset.split(":")[0].strip()) if preset else 0
-                    self.valori[op.risultati[0]] = self.fnx.registro(nome, w, init)
+                    init = 0 if not preset else 1 if preset == "true" else 0 if preset == "false" else \
+                        int(preset.split(":")[0].strip())
+                    self.valori[op.risultati[0]] = self.fnx.registro(nome, w, init, interno=anonimo)
                     self.usate.add(id(op))
                     continue
                 arr = L.tipo_array(tipo)
@@ -264,17 +298,25 @@ class Convertitore:
                     raise ErroreConversione(f"registro-array {nome} con valore iniziale: non supportato in v0")
                 if len(op.operandi) != 2:
                     raise ErroreConversione(f"registro-array {nome} con reset: non supportato in v0")
-                vname = _nome_da_loc(op.loc) if self.strada == "verilog" else None
-                mid = self.fnx.memoria(nome, arr[1], arr[0], vname or nome)
+                if anonimo:
+                    raise ErroreConversione(f"memoria senza nome alla riga MLIR {op.riga}: non supportata in v0")
+                vname = self._nome_verilog(nome, op.loc) if self.strada == "verilog" else None
+                # strada Verilog: circt-verilog chiama "mem" tutte le memorie; il nome vero è quello del sorgente
+                mid = self.fnx.memoria(vname or nome, arr[1], arr[0], vname or nome)
                 self.array_memo[op.risultati[0]] = ("stato", mid)
                 self.usate.add(id(op))
             elif op.nome == "seq.firmem":
                 m = re.fullmatch(r'!seq\.firmem<(\d+) x (\d+)(?:, mask (\d+))?>', op.tipi_out[0])
                 if not m:
                     raise ErroreConversione(f"memoria di tipo {op.tipi_out[0]} non supportata")
-                nome = (L.prop(op.proprieta, "name") or op.risultati[0]).strip('"')
-                vname = _nome_da_loc(op.loc) if self.strada == "verilog" else nome
-                mid = self.fnx.memoria(nome, int(m.group(2)), int(m.group(1)), vname or nome)
+                nome = (L.prop(op.proprieta, "name") or "").strip('"')
+                if not nome:
+                    raise ErroreConversione(f"memoria senza nome alla riga MLIR {op.riga}: non supportata in v0")
+                if L.prop(op.proprieta, "init"):
+                    raise ErroreConversione(f"memoria {nome} con contenuto iniziale da file "
+                                            f"({L.prop(op.proprieta, 'init')}): non supportato in v0")
+                vname = self._nome_verilog(nome, op.loc) if self.strada == "verilog" else nome
+                mid = self.fnx.memoria(vname or nome, int(m.group(2)), int(m.group(1)), vname or nome)
                 self.fnx.mems[mid]["mask"] = int(m.group(3) or 1)
                 self.fnx.mems[mid]["lat_lettura"] = int(L.prop(op.proprieta, "readLatency").split(":")[0])
                 lat_w = int(L.prop(op.proprieta, "writeLatency").split(":")[0])
@@ -282,6 +324,14 @@ class Convertitore:
                     raise ErroreConversione(f"memoria {nome}: latenza di scrittura {lat_w} non supportata (H1)")
                 self.array_memo[op.risultati[0]] = ("firmem", mid)
                 self.usate.add(id(op))
+
+    @staticmethod
+    def _nome_verilog(nome, loc):
+        """Nome della memoria in Verilator: percorso dell'istanza (dal nome FNX) + identificatore nel sorgente."""
+        ident = _nome_da_loc(loc)
+        if ident is None:
+            return None
+        return (nome.rsplit("/", 1)[0] + "/" + ident) if "/" in nome else ident
 
     # ---------- valori scalari ----------
     def val(self, ssa):
@@ -313,7 +363,7 @@ class Convertitore:
         if n == "hw.constant":
             testo = L.prop(op.proprieta, "value")
             v = 1 if testo == "true" else 0 if testo == "false" else int(testo.split(":")[0].strip())
-            return f.op("const", self._w(op), [], [v])
+            return f.op("const", self._w(op), [], [v & ((1 << self._w(op)) - 1)])  # le costanti MLIR possono essere negative
         if n in COMB_BINARIE:
             nome = COMB_BINARIE[n]
             w = self._w(op)
@@ -714,18 +764,46 @@ class Convertitore:
                     continue
             raise ErroreConversione(f"operazione {n} alla riga {op.riga} non convertita e non scartabile (J2)")
 
-    def _controlla_indici(self):
-        """H6/J3: avviso per le memorie il cui indice può uscire dalla profondità."""
-        for nodo in self.fnx.nodi.values():
-            if nodo[0] == "memr":
-                mid, idx = nodo[2]
-                prof = self.fnx.mems[mid]["profondita"]
-                if (1 << self.fnx.larghezza(idx)) > prof:
-                    msg = f"memoria {self.fnx.mems[mid]['nome']}: indice a {self.fnx.larghezza(idx)} bit su " \
-                          f"{prof} elementi, può uscire (H6)"
-                    if msg not in self.rapporto["avvisi"]:
-                        self.rapporto["avvisi"].append(msg)
+    def _indice_ristretto(self, idx, passi=8):
+        """Vero se l'indice è la forma con cui CIRCT ristringe un indice Verilog più largo della memoria:
+        mux(c, extract(x più largo), costante) (o al contrario). Segue i registri interni dei ritardi (I1)."""
+        f = self.fnx
+        for _ in range(passi):
+            if idx in f.regs and f.regs[idx]["interno"]:
+                idx = f.regs[idx]["next"]
+                continue
+            break
+        nodo = f.nodi.get(idx)
+        if nodo is None or nodo[0] != "mux":
+            return False
+        a, b = nodo[2][1], nodo[2][2]
+        for x, y in ((a, b), (b, a)):
+            nx, ny = f.nodi.get(x), f.nodi.get(y)
+            if ny is not None and ny[0] == "const" and nx is not None and nx[0] == "extract" \
+                    and f.larghezza(nx[2][0]) > f.larghezza(idx):
+                return True
+        return False
 
+    def _controlla_indici(self):
+        """H6/J3: avviso per le memorie il cui indice può uscire dalla profondità: indice più largo della
+        profondità, oppure indice Verilog più largo che CIRCT ha ristretto (la lettura fuori misura è X nel
+        Verilog: CIRCT e Verilator possono scegliere parole diverse)."""
+        f = self.fnx
+        indici = [(n[2][0], n[2][1], "lettura") for n in f.nodi.values() if n[0] == "memr"]
+        for mid, d in f.mems.items():
+            indici += [(mid, ind, "scrittura") for _en, ind, _v in d["scritture"]]
+        for mid, idx, tipo in indici:
+            prof = f.mems[mid]["profondita"]
+            nome = f.mems[mid]["nome"]
+            if tipo == "lettura" and (1 << f.larghezza(idx)) > prof:
+                msg = f"memoria {nome}: indice a {f.larghezza(idx)} bit su {prof} elementi, può uscire (H6)"
+            elif self._indice_ristretto(idx):
+                msg = f"memoria {nome}: {tipo} con un indice Verilog più largo della memoria, ristretto da CIRCT: " \
+                      f"fuori misura il valore è X nel Verilog e può differire da Verilator (H6)"
+            else:
+                continue
+            if msg not in self.rapporto["avvisi"]:
+                self.rapporto["avvisi"].append(msg)
 
 def converti_testo(testo_mlir, strada="mlir"):
     risultato = {}

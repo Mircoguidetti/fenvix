@@ -108,7 +108,9 @@ Voce esterna (revisore indipendente, altra istanza di Claude): vedi sotto.
 
 ## Esito
 
-Accettate R1, R2, Q1, Q2, Q3. Verifica esterna: con la revisione del codice (gstack `review` completa + revisore).
+Accettate R1, R2, Q1, Q2, Q3, Q1b, Q2b. Q1b e Q2b sono state riviste nel giro del codice (`13-review-codice.md`):
+il revisore ha provato le porte non-ANSI (fermate) e le catene (uguali a Verilator) e ha trovato un altro modo di
+aggirare Q2 (`` `include ``), corretto lì.
 
 ## Scope Challenge (plan-eng-review)
 

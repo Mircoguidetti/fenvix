@@ -43,13 +43,25 @@ class Fnx:
     def larghezza(self, i):
         return self.larghezze[i]
 
+    def _nome_nuovo(self, nome, w, tipo):
+        if not nome or any(c.isspace() for c in nome) or nome.startswith(("%", "#")):
+            raise ErroreFnx(f"{tipo}: nome {nome!r} non valido")
+        if w < 1:
+            raise ErroreFnx(f"{tipo} {nome}: larghezza {w} < 1")
+        nomi = {n for _i, n, _w in self.ingressi} if tipo == "ingresso" else \
+            {d["nome"] for d in list(self.regs.values()) + list(self.mems.values())}
+        if nome in nomi:
+            raise ErroreFnx(f"{tipo}: nome {nome} ripetuto")
+
     def ingresso(self, nome, w):
+        self._nome_nuovo(nome, w, "ingresso")
         i = self._nuovo()
         self.ingressi.append((i, nome, w))
         self.larghezze[i] = w
         return i
 
     def registro(self, nome, w, init, interno=False):
+        self._nome_nuovo(nome, w, "registro")
         i = self._nuovo()
         self.regs[i] = {"nome": nome, "larghezza": w, "init": init & ((1 << w) - 1), "next": None,
                         "interno": interno}
@@ -57,6 +69,9 @@ class Fnx:
         return i
 
     def memoria(self, nome, w, profondita, vnome):
+        self._nome_nuovo(nome, w, "memoria")
+        if profondita < 1:
+            raise ErroreFnx(f"memoria {nome}: profondità {profondita} < 1")
         i = self._nuovo()
         self.mems[i] = {"nome": nome, "larghezza": w, "profondita": profondita, "vnome": vnome, "scritture": []}
         return i
@@ -74,12 +89,16 @@ class Fnx:
         if nome == "memr":
             if args[0] not in self.mems:
                 raise ErroreFnx("memr senza memoria")
+            if args[1] not in self.larghezze:
+                raise ErroreFnx(f"memr: indirizzo %{args[1]} non definito prima")
             if w != self.mems[args[0]]["larghezza"]:
                 raise ErroreFnx("memr con larghezza diversa dalla memoria")
         else:
             for a in args:
                 if a not in self.larghezze:
                     raise ErroreFnx(f"{nome}: argomento %{a} non ancora definito (ordine topologico)")
+        if any(x < 0 for x in interi):
+            raise ErroreFnx(f"{nome}: intero negativo {interi}")
         self._controlla_larghezze(nome, w, args, interi)
         if nome == "const":
             interi = [interi[0] & ((1 << w) - 1)]
@@ -177,8 +196,13 @@ def leggi_testo(testo):
             raise ErroreFnx(f"%{i} usato ma non definito prima")
         return i
 
+    def intero(t):
+        if not t.isdigit():
+            raise ErroreFnx(f"atteso un numero, trovato {t!r}")
+        return int(t)
+
     def larghezza(t):
-        w = int(t)
+        w = intero(t)
         if w < 1:
             raise ErroreFnx(f"larghezza {w} < 1")
         return w
@@ -205,13 +229,15 @@ def leggi_testo(testo):
             elif p[0] == "in":
                 campi(p, 4)
                 i, w = nuovo_id(p[1]), larghezza(p[3])
+                f._nome_nuovo(p[2], w, "ingresso")
                 f.ingressi.append((i, p[2], w))
                 f.larghezze[i] = w
             elif p[0] == "reg":
                 campi(p, 5, 6)
                 if len(p) == 6 and p[5] != "interno":
                     raise ErroreFnx(f"campo {p[5]!r} sconosciuto (atteso 'interno')")
-                i, w, init = nuovo_id(p[1]), larghezza(p[3]), int(p[4])
+                i, w, init = nuovo_id(p[1]), larghezza(p[3]), intero(p[4])
+                f._nome_nuovo(p[2], w, "registro")
                 if not 0 <= init < (1 << w):
                     raise ErroreFnx(f"valore iniziale {init} fuori da {w} bit")
                 f.regs[i] = {"nome": p[2], "larghezza": w, "init": init, "next": None, "interno": len(p) == 6}
@@ -219,6 +245,7 @@ def leggi_testo(testo):
             elif p[0] == "mem":
                 campi(p, 6)
                 i = nuovo_id(p[1])
+                f._nome_nuovo(p[2], larghezza(p[3]), "memoria")
                 f.mems[i] = {"nome": p[2], "larghezza": larghezza(p[3]), "profondita": larghezza(p[4]),
                              "vnome": p[5], "scritture": []}
             elif p[0] == "next":
@@ -240,7 +267,7 @@ def leggi_testo(testo):
                 i = nuovo_id(p[0])
                 resto = p[4:]
                 args = [idv(x) for x in resto if x.startswith("%")]
-                interi = [int(x[1:]) for x in resto if x.startswith("#")]
+                interi = [intero(x[1:]) for x in resto if x.startswith("#")]
                 if len(args) + len(interi) != len(resto) or resto[:len(args)] != [f"%{a}" for a in args]:
                     raise ErroreFnx("prima gli argomenti %ID, poi gli interi #N, nient'altro")
                 if p[2] in OPS and OPS[p[2]][1] != len(interi):

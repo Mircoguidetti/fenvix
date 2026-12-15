@@ -12,6 +12,9 @@ Casi sulla strada Verilog (circt-verilog -> pulizia -> circt-opt -> converti.py;
   V_BYTE   scrittura di una parte di parola m[a][7:4] (M1 lato Verilog) e lettura combinatoria;
   V_INIT   valori iniziali `reg r = v` e `initial s = v` (preset, K2);
   V_CATENA array di fili in catena con generate, x[i] = x[i-1] + 1 (Q1b);
+  V_HIER   memorie con lo stesso nome nel modulo principale e in due istanze (nome Verilator con il percorso);
+  V_PEZZI  registro scritto a pezzi da due blocchi (CIRCT lo divide senza nome: non confrontato, avviso),
+           memoria di profondità 1, registri di 1 bit con valore iniziale (preset true/false);
   V_ARR    array di fili costruito e letto con indice variabile, anche con mux sull'array (N2).
 Ogni caso: interprete (modi "generato" e "tabella") contro i due Verilator (P1), ingressi casuali, N cicli.
 Uso: python3 -I test/test_memorie.py [--cicli N]
@@ -188,6 +191,34 @@ endmodule
   assign q = r;
 endmodule
 """,
+    "V_HIER": """module sotto(input clk, input we, input [1:0] wa, ra, input [3:0] wd, output [3:0] o);
+  reg [3:0] m [0:3];
+  always @(posedge clk) if (we) m[wa] <= wd;
+  assign o = m[ra];
+endmodule
+module V_HIER(input clk, input we, input [1:0] wa, ra, input [3:0] wd, output [3:0] o, o0, o1);
+  reg [3:0] m [0:3];
+  always @(posedge clk) if (we) m[wa] <= ~wd;
+  assign o = m[ra];
+  sotto u0(.clk(clk), .we(we), .wa(wa), .ra(ra), .wd(wd), .o(o0));
+  sotto u1(.clk(clk), .we(~we), .wa(ra), .ra(wa), .wd(wd + 4'd1), .o(o1));
+endmodule
+""",
+    "V_PEZZI": """module V_PEZZI(input clk, input [3:0] a, b, input s, output [7:0] o, output [7:0] o1, output f, g);
+  reg [7:0] r = 8'd0;
+  always @(posedge clk) r[3:0] <= a;
+  always @(posedge clk) r[7:4] <= b;
+  reg [7:0] m1 [0:0];
+  always @(posedge clk) if (s) m1[0] <= {a, b};
+  reg bf = 1'b1;
+  reg bg = 1'b0;
+  always @(posedge clk) begin bf <= bf ^ s; bg <= bg | (a == b); end
+  assign o = r;
+  assign o1 = m1[0];
+  assign f = bf;
+  assign g = bg;
+endmodule
+""",
     "V_ARR": """module V_ARR(input clk, input [7:0] a, b, input [1:0] i, j, input c, output [7:0] o, output [7:0] q);
   wire [7:0] x [0:3];
   wire [7:0] y [0:3];
@@ -239,6 +270,9 @@ def firtool_sv(f_fir, anno, f_sv):
 
 # Nomi che restano X in Verilator per tutta la prova, per scelta del caso (registri senza reset né valore iniziale).
 MAI_STRETTI_PERMESSI = {"F_RESET": {"q", "uscita p"}}
+# Avvisi attesi per caso (tutti gli altri casi: nessun avviso).
+# V_DIR: m_off ha l'indice ra + 3 a 5 bit su 16 elementi (sempre dentro, ma CIRCT lo restringe: avviso H6 prudente).
+AVVISI_ATTESI = {"V_PEZZI": 3, "V_DIR": 2}
 
 
 def prova(nome, strada, file_v, testo_mlir, cartella, cicli, esito):
@@ -260,6 +294,8 @@ def prova(nome, strada, file_v, testo_mlir, cartella, cicli, esito):
         modello = fnx if modo == "generato" else riletto
         r = confronta(interprete.Interprete(modello, modo), vl0, vl1, fnx, nome, BancoGenerico(ingr, 7), cicli,
                       strada="firrtl" if strada == "firrtl" else "verilog")
+        if len(rapporto["avvisi"]) != AVVISI_ATTESI.get(nome, 0):
+            raise RuntimeError(f"{nome}: avvisi {rapporto['avvisi']}")
         if r["bit_ciclo_stretti"] == 0 or set(r["mai_stretti"]) != MAI_STRETTI_PERMESSI.get(nome, set()):
             raise RuntimeError(f"{nome}: nomi mai confrontati in modo stretto {r['mai_stretti']} (attesi "
                                f"{sorted(MAI_STRETTI_PERMESSI.get(nome, set()))}): la prova non controllerebbe niente")

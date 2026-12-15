@@ -5,8 +5,8 @@
 - Codice di riferimento: `lab/rtl-fpga/fase1/fnxir/` (`ops.py` è l'unico posto delle semantiche delle operazioni;
   `fnx.py` scrive e rilegge il testo e controlla le larghezze; `interprete.py` è il simulatore di riferimento).
 - Cosa è provato (MISURATO, 15/12/2026, CIRCT firtool-1.165.0, Verilator 5.054): ogni operazione a 1, 7, 32, 33, 64,
-  65, 128 bit contro Verilator (`test/test_operazioni.py`); memorie e porte (`test/test_memorie.py`, 9 casi); forme
-  non supportate fermate con errore (`test/test_errori.py`, 11 casi); il banco vede ogni guasto messo apposta
+  65, 128 bit contro Verilator (`test/test_operazioni.py`); memorie e porte (`test/test_memorie.py`, 11 casi); forme
+  non supportate fermate con errore (`test/test_errori.py`, 12 casi); il banco vede ogni guasto messo apposta
 (`test/test_banco.py`, 8 guasti); andata e ritorno del testo in tutti i test; PicoRV32 intero fino alla fine di un programma
   (`risultati/picorv32-fine-firmware.txt`, 621.533 cicli uguali).
 
@@ -47,8 +47,12 @@ out NOME %VALORE
 - Larghezze e profondità ≥ 1; `INIZIALE` tra 0 e 2^LARGHEZZA - 1; ogni `%ID` usato è definito in una riga prima.
 - Il lettore (`fnx.leggi_testo`) è stretto: righe, campi o valori fuori da queste regole sono un errore, mai
   accettati in silenzio.
-- `interno`: registro aggiunto dal convertitore (ritardi delle porte di lettura delle memorie, I1): non ha un nome
-  nel Verilog e non si confronta con Verilator.
+- `interno`: registro senza una copia con lo stesso nome in Verilator: ritardi delle porte di lettura delle memorie
+  aggiunti dal convertitore (I1), oppure registri a cui CIRCT non dà un nome (registro scritto a pezzi da più blocchi,
+  memoria di profondità 1; il convertitore lo scrive tra gli avvisi). Non si confronta con Verilator; le uscite che ne
+  dipendono sì.
+- Nomi: senza spazi, non vuoti, unici tra registri e memorie e unici tra gli ingressi. Sulla strada Verilog il nome di
+  una memoria è il percorso dell'istanza più il nome nel sorgente (circt-verilog le chiama tutte `mem`).
 - `NOME` di registri e memorie: percorso gerarchico con `/` (per esempio `core/alu/q`).
 - Ogni registro ha esattamente un `next`. `memw`: abilitazione 1 bit, dato largo come la memoria.
 
@@ -78,8 +82,10 @@ Note:
 - La divisione per zero in Verilog dà X; FNX-IR dà 0 come Verilator (decisione K4). Il caso minimo negativo / -1 a
   32/64 bit segue Verilator (decisione R2, `docs/rtl-fpga/fase1/gstack/12-plan-eng-review-test-memorie.md`).
 - `comb.parity` di CIRCT non è un'operazione FNX-IR: il convertitore la scrive come catena di `extract` e `xor` (R1).
-- `memr` con indirizzo fuori misura: il convertitore lo segnala con un avviso (J3); il valore 0 non è garantito uguale
-  a Verilator (che dà X): fuori dal supporto v0.
+- `memr` con indirizzo fuori misura: fuori dal supporto v0 (nel Verilog il valore è X). Il convertitore dà un avviso
+  (J3, H6) quando l'indice è più largo della profondità, e anche quando circt-verilog ha già ristretto un indice
+  Verilog più largo (forma `mux(c, extract(x), costante)`): lì CIRCT sceglie una parola e Verilator può sceglierne
+  un'altra.
 
 ## 4. Da dove viene (convertitore)
 
@@ -99,13 +105,17 @@ assegnamento continuo per elemento → valori diretti (Q1).
 
 Più di un clock, clock generati o usati come dati; reset asincrono; porte `inout`; latch e processi che CIRCT non
 trasforma in registri; anelli combinatori; `==?`/`!=?` (predicati 12, 13); memorie con più porte che scrivono o
-latenza di scrittura diversa da 1; reti con elementi senza assegnamento, assegnati due volte o con indice variabile;
+latenza di scrittura diversa da 1; memorie con contenuto iniziale da file (`$readmemh`, `MemoryFileInlineAnnotation`);
+memorie senza nome; reti con elementi senza assegnamento, assegnati due volte o con indice variabile;
 valore iniziale su una dichiarazione di porta (`output reg r = v`, ANSI o no: circt-verilog 1.165 lo perde, Q2;
 anche il valore predefinito di un ingresso SystemVerilog dà errore); qualsiasi operazione non riconosciuta (J2).
 
 Limiti noti dichiarati:
 - Sulla strada firtool non esiste `preset` (firtool 1.165 non conosce `PresetAnnotation`, MISURATO): i registri senza
   reset partono da 0 in FNX-IR e da X in Verilog (confronto libero su quei bit, decisione P1).
-- Il controllo Q2 è sul testo: una porta con valore scritta dentro una macro `` `define `` non si vede.
-- Valori X del Verilog (`'bx`, `full_case`): CIRCT sceglie un valore; FNX-IR segue CIRCT. Il confronto con Verilator
-  è stretto solo sui bit che non dipendono da X (P1).
+- Il controllo Q2 è sul testo dei file dati e dei file inclusi con `` `include "..." `` (cercati nella cartella del
+  file che include; se non ci sono, errore): una porta con valore scritta dentro una macro `` `define `` non si vede.
+- Valori X del Verilog (`'bx`, `full_case`, letture fuori misura): CIRCT sceglie un valore; FNX-IR segue CIRCT. Il
+  confronto con Verilator è stretto sui bit che i due Verilator (x-assign 0 e 1) danno uguali (P1). Un bit X che
+  Verilator risolve sempre allo stesso valore (per esempio una lettura fuori misura) resta stretto: può dare un falso
+  allarme, mai nascondere una differenza vera.

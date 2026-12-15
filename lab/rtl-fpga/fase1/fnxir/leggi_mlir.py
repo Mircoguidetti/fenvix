@@ -256,31 +256,43 @@ def tipo_array(tipo):
     return (int(m.group(1)), int(m.group(2))) if m else None
 
 
-def prop(testo, chiave):
-    """Valore testuale di 'chiave = valore' in un dizionario di proprietà/attributi (primo livello)."""
-    m = re.search(r'(?:^|[,{\s])' + re.escape(chiave) + r'\s*=\s*', testo)
-    if not m:
-        return None
-    j = m.end()
-    liv, k = 0, j
-    while k < len(testo):
-        c = testo[k]
-        if c == '"':
+def voci(testo):
+    """Voci di primo livello di un dizionario di proprietà/attributi MLIR (il testo dentro le graffe):
+    lista di (chiave, valore o None). Le virgole e gli '=' dentro stringhe e parentesi non contano."""
+    out, liv, k, inizio = [], 0, 0, 0
+    n = len(testo)
+    while k <= n:
+        c = testo[k] if k < n else ","
+        if c == "-" and testo[k + 1:k + 2] == ">":  # freccia dei tipi funzione, non una parentesi
             k += 1
-            while testo[k] != '"':
+        elif c == '"':
+            k += 1
+            while k < n and testo[k] != '"':
                 k += 2 if testo[k] == "\\" else 1
         elif c in "<([{":
             liv += 1
         elif c in ">)]}":
-            if liv == 0:
-                break
             liv -= 1
         elif c == "," and liv == 0:
-            break
+            parte = testo[inizio:k].strip()
+            if parte:
+                m = re.match(r'("[^"]*"|[\w$.]+)\s*(=\s*(.*))?$', parte, re.S)
+                if not m:
+                    raise ValueError(f"voce di proprietà non riconosciuta: {parte[:80]!r}")
+                out.append((m.group(1).strip('"'), m.group(3).strip() if m.group(2) else None))
+            inizio = k + 1
         k += 1
-    return testo[j:k].strip()
+    return out
+
+
+def prop(testo, chiave):
+    """Valore testuale di 'chiave = valore' al primo livello del dizionario (None se manca)."""
+    for k, v in voci(testo):
+        if k == chiave and v is not None:
+            return v
+    return None
 
 
 def ha_parola(testo, chiave):
-    """Vero se la proprietà unitaria 'chiave' (senza '=') è presente, es. 'isAsync' o 'twoState'."""
-    return re.search(r'(?:^|[,{\s])' + re.escape(chiave) + r'(?:\s*[,}]|\s*$)', testo) is not None
+    """Vero se la proprietà unitaria 'chiave' (senza '=') è presente al primo livello, es. 'isAsync'."""
+    return any(k == chiave and v is None for k, v in voci(testo))

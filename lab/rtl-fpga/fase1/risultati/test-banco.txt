@@ -1,0 +1,9 @@
+ok       V_DIR uscita o_asc guasta: ciclo 5: uscita o_asc diversa su bit stretti: interprete 0x94, verilator 0x95 (x-assign 1: 0x95)
+ok       V_DIR registro q_asc guasto: ciclo 5: registro q_asc diverso su bit stretti: interprete 0x94, verilator 0x95 (x-assign 1: 0x95)
+ok       V_DIR memoria m_asc guasta: ciclo 32: memoria m_asc[3] diversa su bit stretti: interprete 0x10, verilator 0x11 (x-assign 1: 0x11)
+ok       V_DIR scrittura in memoria all'indirizzo + 1: ciclo 1: memoria m_asc[15] diversa su bit stretti: interprete 0x0, verilator 0xd2 (x-assign 1: 0xd2)
+ok       V_DIR registro rinominato (copertura H5): copertura dei nomi sotto il 100% (H5): mancano in Verilator ['q_asc_rinominato']
+ok       F_RW2 uscita rdata_0 guasta: ciclo 41: uscita rdata_0 diversa su bit stretti: interprete 0x1b, verilator 0x1a (x-assign 1: 0x1a)
+ok       F_RW2 memoria m guasta: ciclo 98: memoria m[3] diversa su bit stretti: interprete 0x53c2, verilator 0x53c3 (x-assign 1: 0x53c3)
+ok       F_RW2 scrittura in memoria all'indirizzo + 1: ciclo 6: memoria m[1] diversa su bit stretti: interprete 0x0, verilator 0x941a (x-assign 1: 0x941a)
+8 guasti visti su 8

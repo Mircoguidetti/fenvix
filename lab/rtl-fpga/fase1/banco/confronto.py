@@ -53,6 +53,9 @@ class Mappa:
                 self.mems[d["nome"]] = (nv, lambda i, dx=dx: dx - i)
             else:
                 self.mems[d["nome"]] = (nv, lambda i, dx=dx: i - dx)
+        usati = [v[0] for v in self.mems.values()]
+        for nv in {x for x in usati if usati.count(x) > 1}:
+            mancanti.append(f"due memorie FNX-IR sulla stessa memoria Verilator {nv}")
         self.mancanti = mancanti
         nomi_v = set(self.regs.values()) | {v[0] for v in self.mems.values()}
         self.solo_verilator = sorted(k for k in list(regs_v) + list(mems_v) if k not in nomi_v)

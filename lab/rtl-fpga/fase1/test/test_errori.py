@@ -19,6 +19,9 @@ CASI = [
     ("porta_non_ansi_con_valore", "verilog",
      "module T(clk, a, r);\n  input clk; input [7:0] a;\n  output reg [7:0] r = 8'h5a;\n"
      "  always @(posedge clk) r <= r + a;\nendmodule\n", "porta con valore iniziale"),
+    ("porta_con_valore_in_file_incluso", "verilog",
+     "module T(input clk, input [7:0] a,\n`include \"porte.vh\"\n);\n  always @(posedge clk) q <= q + a;\nendmodule\n",
+     "porta con valore iniziale"),
     ("due_clock", "verilog",
      "module T(input c1, input c2, input a, output reg q1, output reg q2);\n"
      "  always @(posedge c1) q1 <= a;\n  always @(posedge c2) q2 <= a;\nendmodule\n", "due domini di clock"),
@@ -56,6 +59,14 @@ CASI = [
      "    connect m.w1.data, d\n    connect m.w1.mask, UInt<1>(1)\n"
      "    connect m.w2.clk, clock\n    connect m.w2.en, UInt<1>(1)\n    connect m.w2.addr, b\n"
      "    connect m.w2.data, d\n    connect m.w2.mask, UInt<1>(1)\n", "più porte che scrivono"),
+    ("firrtl_memoria_con_file_iniziale", "firrtl",
+     "FIRRTL version 4.0.0\ncircuit T :%[[{\"class\":\"firrtl.annotations.MemoryFileInlineAnnotation\","
+     "\"target\":\"~T|T>m\",\"filename\":\"/tmp/test_errori/m.hex\",\"hexOrBinary\":\"h\"}]]\n"
+     "  public module T :\n    input clock : Clock\n    input a : UInt<2>\n    output o : UInt<8>\n    mem m :\n"
+     "      data-type => UInt<8>\n      depth => 4\n      read-latency => 0\n      write-latency => 1\n"
+     "      reader => r\n      read-under-write => undefined\n"
+     "    connect m.r.clk, clock\n    connect m.r.en, UInt<1>(1)\n    connect m.r.addr, a\n"
+     "    connect o, m.r.data\n", "contenuto iniziale da file"),
     ("firrtl_reset_asincrono", "firrtl",
      "FIRRTL version 4.0.0\ncircuit T :\n  public module T :\n    input clock : Clock\n"
      "    input reset : AsyncReset\n    input a : UInt<8>\n    output o : UInt<8>\n"
@@ -66,6 +77,8 @@ CASI = [
 def main():
     lavoro = "/tmp/test_errori"
     os.makedirs(lavoro, exist_ok=True)
+    open(os.path.join(lavoro, "m.hex"), "w").write("aa\nbb\ncc\ndd\n")
+    open(os.path.join(lavoro, "porte.vh"), "w").write("output reg [7:0] q = 8'd33\n")
     esito, falliti = [], 0
     for nome, strada, testo, atteso in CASI:
         f = os.path.join(lavoro, nome + (".v" if strada == "verilog" else ".fir"))
@@ -86,7 +99,19 @@ def main():
             else:
                 esito.append(f"ok       {nome}: {primo[:150]}")
         print(esito[-1], flush=True)
-    esito.append(f"{len(CASI) - falliti} su {len(CASI)} casi fermati con l'errore atteso")
+    # avvisi attesi (la conversione riesce, ma deve dire che c'è un rischio): lettura con indice più largo (H6)
+    f = os.path.join(lavoro, "indice_largo.v")
+    open(f, "w").write("module T(input clk, input [4:0] a, input [3:0] wa, input [7:0] d, input we, output [7:0] o);\n"
+                       "  reg [7:0] m [0:15];\n  always @(posedge clk) if (we) m[wa] <= d;\n  assign o = m[a];\n"
+                       "endmodule\n")
+    _fnx, rapporto = converti.converti_testo(converti.mlir_da_verilog([f], "T")[0], "verilog")
+    if any("ristretto da CIRCT" in a for a in rapporto["avvisi"]):
+        esito.append("ok       indice_largo: avviso H6 presente")
+    else:
+        esito.append(f"FALLITO  indice_largo: manca l'avviso H6 ({rapporto['avvisi']})")
+        falliti += 1
+    print(esito[-1])
+    esito.append(f"{len(CASI) + 1 - falliti} su {len(CASI) + 1} casi con l'errore o l'avviso atteso")
     print(esito[-1])
     open(os.path.join(lavoro, "risultato.txt"), "w").write("\n".join(esito) + "\n")
     return 1 if falliti else 0
