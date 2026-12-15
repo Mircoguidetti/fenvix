@@ -31,6 +31,7 @@
   - test e prove su questa macchina con processi creati da me per la prova; cgroup solo nuovi, creati da me (in `/sys/fs/cgroup/unified` o nella radice di `freezer`), che contengono solo quei processi, mai la mia shell o i processi della piattaforma, con uno scongelamento automatico a tempo; memoria usata sotto l'80% del tetto della sessione;
   - ricerche sul web, senza mettere nelle ricerche nomi del progetto, dei clienti o dati non pubblici;
   - commit e push normali (mai `--force`) sui rami `claude/*`, solo se il repo risulta privato (`gh api repos/<owner>/<repo>` → `private: true`), se il push non fa partire GitHub Actions e dopo un controllo del diff per segreti (ricerca di chiavi e token, mai file `.env` o credenziali);
+  - (Mirco, 15/12/2026) il repo è diventato pubblico: il push normale sul ramo `claude/agenti` resta autorizzato, sempre dopo il controllo del diff per segreti;
   - pacchetti Python o Go con versione fissata, in una cartella isolata del progetto (Python solo pacchetti già compilati: `--only-binary :all:`).
 - Chiedo un "sì" esplicito di Mirko al passo preciso per:
   1. qualsiasi spesa, anche piccola, e l'uso di quote gratuite limitate dei suoi account (server, chiavi API, minuti di GitHub Actions);
