@@ -61,79 +61,67 @@ def togli_coroutine_vuote(testo):
     return "\n".join(righe), tolte
 
 
-def _togli_commenti_e_stringhe(t, tieni_stringhe=False):
-    """Toglie i commenti // e /* */ leggendo il testo in ordine (un /* dentro un // non apre niente) e, se
-    tieni_stringhe è falso, sostituisce le stringhe con "" (servono intatte per i nomi dei file inclusi)."""
-    out, i, n = [], 0, len(t)
-    while i < n:
-        if t.startswith("//", i):
-            j = t.find("\n", i)
-            i = n if j < 0 else j
-        elif t.startswith("/*", i):
-            j = t.find("*/", i + 2)
-            i = n if j < 0 else j + 2
-            out.append(" ")
-        elif t[i] == "\\":
-            # identificatore "escaped" del Verilog: da \ fino al primo spazio, può contenere " e //
-            j = i
-            while j < n and not t[j].isspace():
-                j += 1
-            out.append("_esc_")
-            i = j
-        elif t[i] == '"':
-            j = i + 1
-            while j < n and t[j] != '"':
-                j += 2 if t[j] == "\\" else 1
-            out.append(t[i:j + 1] if tieni_stringhe else '""')
-            i = j + 1
-        else:
-            out.append(t[i])
-            i += 1
-    return "".join(out)
+def valori_iniziali_non_supportati(file_v, top, definizioni=()):
+    """Q2d: valori iniziali dati nella dichiarazione che circt-verilog 1.165 perde (MISURATO): porte
+    (`output reg q = v`), variabili di un'interface, array unpacked, tipi non interi. Si leggono dall'albero di
+    Verilator (`--json-only`, strumento non modificato, che ha già risolto include, macro e define): ogni variabile con
+    valore iniziale nella dichiarazione (`hasUserInit`) deve essere una variabile semplice (intero o enum) dentro un
+    modulo; altrimenti è nella lista. `VERILATOR` non è definito, come per circt-verilog."""
+    import json
+    import tempfile
+    base = os.environ.get("FNX_STRUMENTI", "/home/claude/strumenti")
+    cartelle = sorted({os.path.dirname(os.path.abspath(x)) for x in file_v})
+    with tempfile.TemporaryDirectory(prefix="fnx_vl_") as tmp:
+        _esegui([os.path.join(base, "inst", "bin", "verilator"), "--json-only", "-UVERILATOR", "-Wno-fatal",
+                 "-Wno-lint", "-Wno-style", "--top-module", top, "-Mdir", tmp,
+                 *[f"+incdir+{c}" for c in cartelle], *[f"-D{d}" for d in definizioni],
+                 *[os.path.abspath(x) for x in file_v]])
+        nomi = [x for x in os.listdir(tmp) if x.endswith(".tree.json")]
+        if len(nomi) != 1:
+            raise ErroreConversione(f"Verilator --json-only: atteso un file .tree.json, trovati {nomi}")
+        with open(os.path.join(tmp, nomi[0])) as f:
+            albero = json.load(f)
+    per_indirizzo, variabili = {}, []
 
+    def visita(n, contenitore):
+        if isinstance(n, dict):
+            if "addr" in n:
+                per_indirizzo[n["addr"]] = n
+            if n.get("type") in ("MODULE", "IFACE", "FUNC", "TASK"):
+                contenitore = n
+            # solo variabili e porte di modulo/interface: parametri, fili (assegnamento continuo) e argomenti di
+            # funzioni e task (valore predefinito) non sono stati iniziali
+            if n.get("type") == "VAR" and n.get("hasUserInit") and n.get("varType") in ("VAR", "PORT") \
+                    and (contenitore or {}).get("type") in ("MODULE", "IFACE"):
+                variabili.append((n, contenitore))
+            for v in n.values():
+                visita(v, contenitore)
+        elif isinstance(n, list):
+            for x in n:
+                visita(x, contenitore)
 
-def porte_con_valore_iniziale(testo):
-    """Q2b: dichiarazioni di porta (input/output/inout, stile ANSI o no) con '=' fuori dalle parentesi.
-    circt-verilog 1.165 perde quel valore iniziale (misurato), Verilator lo usa: si ferma con errore.
-    Restituisce la lista dei tratti trovati (vuota se nessuno)."""
-    t = _togli_commenti_e_stringhe(testo)
+    visita(albero, None)
     trovati = []
-    for m in re.finditer(r'(?<![\w$`])(input|output|inout)(?![\w$])', t):
-        liv, k = 0, m.end()
-        while k < len(t):
-            c = t[k]
-            if c in "([{":
-                liv += 1
-            elif c in ")]}":
-                liv -= 1
-                if liv < 0:
-                    break
-            elif c == ";" and liv == 0:
-                break
-            elif c == "=" and liv == 0 and t[k - 1] not in "=!<>" and t[k + 1:k + 2] != "=":
-                riga = t.count("\n", 0, m.start()) + 1
-                trovati.append(f"riga {riga}: {' '.join(t[m.start():k + 1].split())[:80]}")
-                break
-            k += 1
+    for var, cont in variabili:
+        tipo = per_indirizzo.get(var.get("dtypep"), {})
+        while tipo.get("type") in ("REFDTYPE", "TYPEDEFDTYPE") and tipo.get("refDTypep") in per_indirizzo:
+            tipo = per_indirizzo[tipo["refDTypep"]]
+        dove = f"{(cont or {}).get('name', '?')}.{var.get('origName', var.get('name'))} ({var.get('loc', '?')})"
+        if var.get("varType") != "VAR":
+            trovati.append(f"{dove}: valore iniziale su una porta")
+        elif (cont or {}).get("type") != "MODULE":
+            trovati.append(f"{dove}: valore iniziale su una variabile di interface")
+        elif tipo.get("type") not in ("BASICDTYPE", "ENUMDTYPE"):
+            trovati.append(f"{dove}: valore iniziale su un tipo {tipo.get('type', '?')}")
     return trovati
 
 
-def _preprocessa(file_v, definizioni):
-    """Q2c: testo dopo il preprocessore di Verilator (non modificato): include, macro e define già espansi,
-    commenti tolti. Così il controllo delle porte vede il testo che vede circt-verilog."""
-    base = os.environ.get("FNX_STRUMENTI", "/home/claude/strumenti")
-    cartelle = sorted({os.path.dirname(os.path.abspath(x)) for x in file_v})
-    return _esegui([os.path.join(base, "inst", "bin", "verilator"), "-E", "-P",
-                    *[f"+incdir+{c}" for c in cartelle], *[f"-D{d}" for d in definizioni],
-                    *[os.path.abspath(x) for x in file_v]])
-
-
 def mlir_da_verilog(file_v, top, definizioni=()):
-    trovati = porte_con_valore_iniziale(_preprocessa(file_v, definizioni))
+    trovati = valori_iniziali_non_supportati(file_v, top, definizioni)
     if trovati:
         raise ErroreConversione(
-            f"porta con valore iniziale ({'; '.join(trovati)}; righe del testo dopo il preprocessore). circt-verilog "
-            f"perde questo valore: dichiarare il registro nel corpo del modulo con il suo valore (Q2)")
+            f"valore iniziale che circt-verilog perderebbe: {'; '.join(trovati)}. Spostarlo su un registro semplice "
+            f"nel corpo del modulo, o in un blocco initial (Q2)")
     cartelle = sorted({os.path.dirname(os.path.abspath(x)) for x in file_v})
     hw = _esegui([_strumento("circt-verilog"), "--ir-hw", "--mlir-print-debuginfo", f"--top={top}",
                   *[f"-I{c}" for c in cartelle], *[f"--isystem={c}" for c in cartelle],

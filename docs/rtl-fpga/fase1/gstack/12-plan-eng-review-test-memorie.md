@@ -162,3 +162,28 @@ stringa, `` `include <...> ``). Ogni toppa sul testo ne apre un'altra: il difett
   `_file_con_inclusi` e le regole sulle macro), test (`test_errori.py`: 16 errori attesi, 2 Verilog validi che devono
   passare, 1 avviso), prestazioni (una chiamata in più a Verilator per conversione, sotto il secondo su PicoRV32,
   da misurare nella prova completa).
+
+## Aggiunta (giro 4 del revisore): decisione Q2d, sostituisce Q2c
+
+Fatti (revisore giro 4, provati con circt-verilog e Verilator): circt-verilog perde il valore iniziale anche per le
+variabili di un'**interface** (`logic [7:0] v = 99`) e per gli **array unpacked** (`reg [7:0] m [0:1] = '{3, 4}`),
+non solo sulle porte; il controllo Q2c guardava solo le porte. In più Verilator definisce `VERILATOR` e
+circt-verilog no, quindi i due preprocessori potevano vedere testi diversi; e Q2c dava falsi errori sugli argomenti
+predefiniti delle funzioni. Il piano B scritto per Q2c era proprio leggere l'albero di Verilator.
+
+- Nota onesta sull'ordine: Q2d è stata provata nel codice prima di questo paragrafo; la revisione esterna viene
+  subito dopo.
+- **Q2d (scelta):** il convertitore legge l'albero di Verilator (`verilator --json-only -UVERILATOR`, strumento non
+  modificato: include, macro e define già risolti, `VERILATOR` non definito come per circt-verilog). Ogni variabile o
+  porta di un modulo o di un'interface con valore nella dichiarazione (`hasUserInit`) è accettata **solo** se è una
+  variabile semplice (tipo intero o enum) dentro un modulo: è la forma che circt-verilog tiene (MISURATO: corpo di
+  moduli e sotto-moduli, `logic`, `reg`, `int`, enum, dentro generate). Tutto il resto (porte, interface, array,
+  struct, array packed) ferma la conversione con il nome e la posizione. Parametri, fili con assegnamento e
+  argomenti di funzioni/task non contano (non sono stati iniziali). È una lista di forme permesse, non di forme
+  vietate: una forma nuova che circt-verilog perde si ferma da sola.
+- Tolti: il lettore del testo (`porte_con_valore_iniziale`, commenti, include) e il preprocessore `-E`: un solo modo.
+- Limiti: il controllo vede solo i valori nella dichiarazione; i blocchi `initial` li trasforma CIRCT in `preset`
+  (MISURATO anche dentro un'interface) o restano processi che fermano la conversione (array). Il design deve passare
+  da Verilator (che è il riferimento del prodotto); un design che solo circt-verilog accetta si ferma qui.
+- Test: `test_errori.py` 24 casi (porte ANSI/non-ANSI/incluse/macro/escaped, interface, array unpacked, ramo
+  `ifdef VERILATOR`; Verilog valido: stringhe, `<...>`, argomenti predefiniti).

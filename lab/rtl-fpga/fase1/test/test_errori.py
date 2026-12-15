@@ -15,25 +15,36 @@ import converti  # noqa: E402
 CASI = [
     ("porta_ansi_con_valore", "verilog",
      "module T(input clk, input [7:0] a, output reg [7:0] r = 8'h5a);\n"
-     "  always @(posedge clk) r <= r + a;\nendmodule\n", "porta con valore iniziale"),
+     "  always @(posedge clk) r <= r + a;\nendmodule\n", "valore iniziale su una porta"),
     ("porta_non_ansi_con_valore", "verilog",
      "module T(clk, a, r);\n  input clk; input [7:0] a;\n  output reg [7:0] r = 8'h5a;\n"
-     "  always @(posedge clk) r <= r + a;\nendmodule\n", "porta con valore iniziale"),
+     "  always @(posedge clk) r <= r + a;\nendmodule\n", "valore iniziale su una porta"),
     ("porta_con_valore_in_file_incluso", "verilog",
      "module T(input clk, input [7:0] a,\n`include \"porte.vh\"\n);\n  always @(posedge clk) q <= q + a;\nendmodule\n",
-     "porta con valore iniziale"),
+     "valore iniziale su una porta"),
     ("include_dopo_commento_strano", "verilog",
      "// vedi /* nota\nmodule T(input clk, input [7:0] a,\n`include \"porte.vh\"\n);\n  // fine nota */\n"
-     "  always @(posedge clk) q <= q + a;\nendmodule\n", "porta con valore iniziale"),
+     "  always @(posedge clk) q <= q + a;\nendmodule\n", "valore iniziale su una porta"),
     ("include_con_macro", "verilog",
      "`define INC \"porte.vh\"\nmodule T(input clk, input [7:0] a,\n`include `INC\n);\n"
-     "  always @(posedge clk) q <= q + a;\nendmodule\n", "porta con valore iniziale"),
+     "  always @(posedge clk) q <= q + a;\nendmodule\n", "valore iniziale su una porta"),
     ("valore_spezzato_in_file_incluso", "verilog",
      "module T(input clk, input [7:0] a, output reg [7:0] q\n`include \"valore.vh\"\n);\n"
-     "  always @(posedge clk) q <= q + a;\nendmodule\n", "porta con valore iniziale"),
+     "  always @(posedge clk) q <= q + a;\nendmodule\n", "valore iniziale su una porta"),
     ("identificatore_escaped_con_virgolette", "verilog",
      "module T(clk, a, q);\n  input clk; input [7:0] a;\n  wire \\x\" = 1'b0;\n  output reg [7:0] q = 8'd33;\n"
-     "  wire \\y\" = 1'b1;\n  always @(posedge clk) q <= q + a;\nendmodule\n", "porta con valore iniziale"),
+     "  wire \\y\" = 1'b1;\n  always @(posedge clk) q <= q + a;\nendmodule\n", "valore iniziale su una porta"),
+    ("valore_iniziale_in_interface", "verilog",
+     "interface IF; logic [7:0] v = 8'd99; endinterface\nmodule T(input clk, input [7:0] a, output [7:0] o);\n"
+     "  IF i();\n  always @(posedge clk) i.v <= i.v + a;\n  assign o = i.v;\nendmodule\n",
+     "variabile di interface"),
+    ("valore_iniziale_array_unpacked", "verilog",
+     "module T(input clk, input [7:0] a, output [7:0] o);\n  reg [7:0] m [0:1] = '{8'd3, 8'd4};\n"
+     "  always @(posedge clk) m[a[0]] <= m[a[0]] + a;\n  assign o = m[0];\nendmodule\n", "UNPACKARRAYDTYPE"),
+    ("valore_iniziale_nel_ramo_non_verilator", "verilog",
+     "module T(input clk, input [7:0] a,\n`ifdef VERILATOR\n output reg [7:0] q\n`else\n"
+     " output reg [7:0] q = 8'd33\n`endif\n);\n  always @(posedge clk) q <= q + a;\nendmodule\n",
+     "valore iniziale su una porta"),
     ("due_clock", "verilog",
      "module T(input c1, input c2, input a, output reg q1, output reg q2);\n"
      "  always @(posedge c1) q1 <= a;\n  always @(posedge c2) q2 <= a;\nendmodule\n", "due domini di clock"),
@@ -117,6 +128,10 @@ def main():
     validi = {"stringa_con_include": "module T(input clk, input [7:0] a, output reg [7:0] q);\n"
                                      "  localparam [8*20-1:0] S = \"usa `include <x.vh>\";\n"
                                      "  always @(posedge clk) q <= q + a;\nendmodule\n",
+              "argomento_predefinito_di_funzione": "module T(input clk, input [7:0] a, output reg [7:0] q);\n"
+                                                   "  function automatic [7:0] inc(input [7:0] x, "
+                                                   "input [7:0] d = 8'd1);\n    inc = x + d;\n  endfunction\n"
+                                                   "  always @(posedge clk) q <= inc(a);\nendmodule\n",
               "include_con_parentesi_angolari": "`include <vuoto.vh>\nmodule T(input clk, input [7:0] a, "
                                                 "output reg [7:0] q);\n  always @(posedge clk) q <= q + a;\n"
                                                 "endmodule\n"}

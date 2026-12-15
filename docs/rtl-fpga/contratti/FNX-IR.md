@@ -6,7 +6,7 @@
   `fnx.py` scrive e rilegge il testo e controlla le larghezze; `interprete.py` è il simulatore di riferimento).
 - Cosa è provato (MISURATO, 15/12/2026, CIRCT firtool-1.165.0, Verilator 5.054): ogni operazione a 1, 7, 32, 33, 64,
   65, 128 bit contro Verilator (`test/test_operazioni.py`); memorie e porte (`test/test_memorie.py`, 11 casi); forme
-  non supportate fermate con errore (`test/test_errori.py`, 12 casi); il banco vede ogni guasto messo apposta
+  non supportate fermate con errore (`test/test_errori.py`, 24 casi); il banco vede ogni guasto messo apposta
 (`test/test_banco.py`, 8 guasti); andata e ritorno del testo in tutti i test; PicoRV32 intero fino alla fine di un programma
   (`risultati/picorv32-fine-firmware.txt`, 621.533 cicli uguali).
 
@@ -109,15 +109,16 @@ Più di un clock, clock generati o usati come dati; reset asincrono; porte `inou
 trasforma in registri; anelli combinatori; `==?`/`!=?` (predicati 12, 13); memorie con più porte che scrivono o
 latenza di scrittura diversa da 1; memorie con contenuto iniziale da file (`$readmemh`, `MemoryFileInlineAnnotation`);
 memorie senza nome; reti con elementi senza assegnamento, assegnati due volte o con indice variabile;
-valore iniziale su una dichiarazione di porta (`output reg r = v`, ANSI o no: circt-verilog 1.165 lo perde, Q2;
-anche il valore predefinito di un ingresso SystemVerilog dà errore); qualsiasi operazione non riconosciuta (J2).
+valore iniziale nella dichiarazione di una porta, di una variabile di interface, di un array o di una struct
+(circt-verilog 1.165 lo perde, Q2d); design che Verilator non legge; qualsiasi operazione non riconosciuta (J2).
 
 Limiti noti dichiarati:
 - Sulla strada firtool non esiste `preset` (firtool 1.165 non conosce `PresetAnnotation`, MISURATO): i registri senza
   reset partono da 0 in FNX-IR e da X in Verilog (confronto libero su quei bit, decisione P1).
-- Il controllo Q2 legge il testo dopo il preprocessore di Verilator (`verilator -E -P`, con le stesse `-D` e le
-  cartelle dei file come cartelle di inclusione): include e macro sono già espansi. Le stesse cartelle vanno a
-  circt-verilog (`-I`, `--isystem`).
+- Valori iniziali nelle dichiarazioni (Q2d): circt-verilog 1.165 li tiene solo per le variabili semplici (intero
+  o enum) nel corpo di un modulo (MISURATO). Il convertitore legge l'albero di Verilator (`--json-only`,
+  `-UVERILATOR`) e ferma la conversione per ogni altro valore iniziale dichiarato (porte, interface, array, struct).
+  Il design deve quindi passare anche da Verilator.
 - Valori X del Verilog (`'bx`, `full_case`, letture fuori misura): CIRCT sceglie un valore; FNX-IR segue CIRCT. Il
   confronto con Verilator è stretto sui bit che i due Verilator (x-assign 0 e 1) danno uguali (P1). Un bit X che
   Verilator risolve sempre allo stesso valore (per esempio una lettura fuori misura) resta stretto: può dare un falso
