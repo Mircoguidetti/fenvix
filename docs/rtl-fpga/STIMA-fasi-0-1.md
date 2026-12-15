@@ -64,7 +64,8 @@ Cosa ha verificato / cosa NON ha verificato:
 
 **Esito:** nessuna parte da buttare, perché ogni difetto trovato è stato corretto nel codice esistente. I test girano
 sul codice finale (MISURATO, `lab/rtl-fpga/fase1/risultati/`):
-- PicoRV32: 621.533 cicli uguali a Verilator, uscita `'ok\n'`;
+- PicoRV32: 621.533 cicli uguali a Verilator, uscita `'ok\n'` (confronto sul codice Q2f; dopo l'ultima correzione,
+  Q2f-bis, riprovata la sola conversione);
 - prove sulle memorie: 24 righe uguali; prove sulle operazioni: 14 righe uguali;
 - errori attesi: 44 casi su 44;
 - banco: 8 guasti visti su 8.
