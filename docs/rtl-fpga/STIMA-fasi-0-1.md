@@ -42,7 +42,7 @@ Regola: se una fase finisce molto prima o molto dopo questa stima, il lavoro si 
 
 Cosa ha verificato / cosa NON ha verificato:
 - **Verificato (MISURATO, orari dei commit in git e registro gstack):** strumenti, PicoRV32 di riferimento,
-  convertitore e interprete FNX-IR sono stati fatti il 15/12, dalle 10:16 alle 11:26 UTC (commit del codice); le
+  convertitore e interprete FNX-IR sono stati fatti il 15/12, dalle 10:16 UTC (messaggio di Mirco; strumenti installati tra le 10:19 e le 10:24, date dei file) alle 11:26 UTC (commit del codice); le
   revisioni e le correzioni sono andate avanti fino alle 12:55 UTC dello stesso giorno.
 - **NON verificato:** quanto durerà il resto della fase 1 (Rocket, divisore): resta la stima sopra.
 
