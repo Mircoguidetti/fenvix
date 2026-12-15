@@ -1,0 +1,11 @@
+istruzioni lr10: 257.6 MB
+XCVU47P (AWS F2) | 39.7 MB | 7 FPGA per lr10 | banda 1.00
+XCU280 (U280) | 39.7 MB | 7 FPGA per lr10 | banda 1.00
+XCU55C (U55C) | 39.7 MB | 7 FPGA per lr10 | banda 1.00
+XCV80 (V80) | 78.4 MB | 4 FPGA per lr10 | banda 1.78
+f2.6xlarge | 1.9800 $/FPGA-ora
+f2.12xlarge | 1.9800 $/FPGA-ora
+f2.48xlarge | 1.9800 $/FPGA-ora
+Azure Standard_NP10s | 1.6500 $/FPGA-ora
+passaggio a HACC: attesa 21 g + lavoro 21 g = 42 g
+costo f2.48xlarge 4 h con IVA: 71.21 EUR
