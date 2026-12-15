@@ -65,6 +65,10 @@ class Fnx:
         if nome not in OPS:
             raise ErroreFnx(f"operazione {nome} non in ops.py")
         n_args = OPS[nome][0]
+        if w < 1:
+            raise ErroreFnx(f"{nome}: larghezza {w} < 1")
+        if n_args < 0 and not args:
+            raise ErroreFnx(f"{nome} senza argomenti")
         if n_args >= 0 and len(args) != n_args:
             raise ErroreFnx(f"{nome}: {len(args)} argomenti invece di {n_args}")
         if nome == "memr":
@@ -86,7 +90,10 @@ class Fnx:
 
     def _controlla_larghezze(self, nome, w, args, interi):
         ws = [self.larghezze[a] for a in args if a in self.larghezze]
-        if nome in ("and", "or", "xor", "add", "sub", "mul", "divu", "divs", "modu", "mods", "shl", "shru", "shrs"):
+        if nome in ("shl", "shru", "shrs"):  # la quantità dello spostamento può avere qualsiasi larghezza
+            if ws[0] != w:
+                raise ErroreFnx(f"{nome}: larghezza {ws[0]} diversa dal risultato {w}")
+        elif nome in ("and", "or", "xor", "add", "sub", "mul", "divu", "divs", "modu", "mods"):
             if ws[0] != w or ws[1] != w:
                 raise ErroreFnx(f"{nome}: larghezze {ws} diverse dal risultato {w}")
         elif nome in ("eq", "ne", "ult", "ule", "ugt", "uge", "slt", "sle", "sgt", "sge"):
@@ -113,6 +120,8 @@ class Fnx:
         self.regs[reg]["next"] = valore
 
     def scrivi(self, mem, en, indirizzo, dato):
+        if indirizzo not in self.larghezze:
+            raise ErroreFnx(f"memw: indirizzo %{indirizzo} non definito")
         if self.larghezze[en] != 1 or self.larghezze[dato] != self.mems[mem]["larghezza"]:
             raise ErroreFnx(f"memw su {self.mems[mem]['nome']}: larghezze sbagliate")
         self.mems[mem]["scritture"].append((en, indirizzo, dato))
@@ -146,59 +155,106 @@ class Fnx:
 
 
 def leggi_testo(testo):
+    """Legge il testo FNX-IR v0 in modo stretto: ogni cosa fuori dal contratto è un ErroreFnx (mai accettata in
+    silenzio). Contratto: docs/rtl-fpga/contratti/FNX-IR.md."""
     f = Fnx()
-    massimo = -1
+    visti = set()
 
     def idv(t):
-        if not t.startswith("%"):
+        if not t.startswith("%") or not t[1:].isdigit():
             raise ErroreFnx(f"atteso %ID, trovato {t}")
         return int(t[1:])
 
-    for n, riga in enumerate(testo.split("\n"), 1):
-        riga = riga.split("//")[0].strip()
-        if not riga:
-            continue
+    def nuovo_id(t):
+        i = idv(t)
+        if i in visti:
+            raise ErroreFnx(f"%{i} definito due volte")
+        visti.add(i)
+        return i
+
+    def definito(i):
+        if i not in f.larghezze:
+            raise ErroreFnx(f"%{i} usato ma non definito prima")
+        return i
+
+    def larghezza(t):
+        w = int(t)
+        if w < 1:
+            raise ErroreFnx(f"larghezza {w} < 1")
+        return w
+
+    def campi(p, n_min, n_max=None):
+        if not n_min <= len(p) <= (n_max or n_min):
+            raise ErroreFnx(f"numero di campi {len(p)} sbagliato")
+
+    righe = [(n, r.split("//")[0].strip()) for n, r in enumerate(testo.split("\n"), 1)]
+    righe = [(n, r) for n, r in righe if r]
+    if not righe or righe[0][1].split() != ["fnxir", "0"]:
+        raise ErroreFnx("la prima riga deve essere 'fnxir 0'")
+    for n, riga in righe[1:]:
         p = riga.split()
         try:
             if p[0] == "fnxir":
-                if p[1] != "0":
-                    raise ErroreFnx(f"versione FNX-IR {p[1]} non supportata")
+                raise ErroreFnx("intestazione 'fnxir' ripetuta")
             elif p[0] == "modulo":
+                campi(p, 2)
                 f.nome = p[1]
             elif p[0] == "clock":
+                campi(p, 2)
                 f.clock = p[1]
             elif p[0] == "in":
-                i = idv(p[1])
-                f.ingressi.append((i, p[2], int(p[3])))
-                f.larghezze[i] = int(p[3])
+                campi(p, 4)
+                i, w = nuovo_id(p[1]), larghezza(p[3])
+                f.ingressi.append((i, p[2], w))
+                f.larghezze[i] = w
             elif p[0] == "reg":
-                i = idv(p[1])
-                f.regs[i] = {"nome": p[2], "larghezza": int(p[3]), "init": int(p[4]), "next": None,
-                             "interno": len(p) > 5 and p[5] == "interno"}
-                f.larghezze[i] = int(p[3])
+                campi(p, 5, 6)
+                if len(p) == 6 and p[5] != "interno":
+                    raise ErroreFnx(f"campo {p[5]!r} sconosciuto (atteso 'interno')")
+                i, w, init = nuovo_id(p[1]), larghezza(p[3]), int(p[4])
+                if not 0 <= init < (1 << w):
+                    raise ErroreFnx(f"valore iniziale {init} fuori da {w} bit")
+                f.regs[i] = {"nome": p[2], "larghezza": w, "init": init, "next": None, "interno": len(p) == 6}
+                f.larghezze[i] = w
             elif p[0] == "mem":
-                i = idv(p[1])
-                f.mems[i] = {"nome": p[2], "larghezza": int(p[3]), "profondita": int(p[4]), "vnome": p[5],
-                             "scritture": []}
+                campi(p, 6)
+                i = nuovo_id(p[1])
+                f.mems[i] = {"nome": p[2], "larghezza": larghezza(p[3]), "profondita": larghezza(p[4]),
+                             "vnome": p[5], "scritture": []}
             elif p[0] == "next":
-                f.prossimo(idv(p[1]), idv(p[2]))
+                campi(p, 3)
+                r, v = idv(p[1]), definito(idv(p[2]))
+                if r not in f.regs:
+                    raise ErroreFnx(f"%{r} non è un registro")
+                f.prossimo(r, v)
             elif p[0] == "memw":
-                f.scrivi(idv(p[1]), idv(p[2]), idv(p[3]), idv(p[4]))
+                campi(p, 5)
+                m = idv(p[1])
+                if m not in f.mems:
+                    raise ErroreFnx(f"%{m} non è una memoria")
+                f.scrivi(m, definito(idv(p[2])), definito(idv(p[3])), definito(idv(p[4])))
             elif p[0] == "out":
-                f.uscita(p[1], idv(p[2]))
-            elif p[0].startswith("%") and p[1] == "=":
-                i = idv(p[0])
-                args = [idv(x) for x in p[4:] if x.startswith("%")]
-                interi = [int(x[1:]) for x in p[4:] if x.startswith("#")]
+                campi(p, 3)
+                f.uscita(p[1], definito(idv(p[2])))
+            elif p[0].startswith("%") and len(p) >= 4 and p[1] == "=":
+                i = nuovo_id(p[0])
+                resto = p[4:]
+                args = [idv(x) for x in resto if x.startswith("%")]
+                interi = [int(x[1:]) for x in resto if x.startswith("#")]
+                if len(args) + len(interi) != len(resto) or resto[:len(args)] != [f"%{a}" for a in args]:
+                    raise ErroreFnx("prima gli argomenti %ID, poi gli interi #N, nient'altro")
+                if p[2] in OPS and OPS[p[2]][1] != len(interi):
+                    raise ErroreFnx(f"{p[2]}: {len(interi)} interi invece di {OPS[p[2]][1]}")
                 f.prossimo_id = i
-                j = f.op(p[2], int(p[3]), args, interi)
-                assert j == i
+                f.op(p[2], larghezza(p[3]), args, interi)
             else:
-                raise ErroreFnx(f"riga non riconosciuta")
-            for x in p:
-                if x.startswith("%"):
-                    massimo = max(massimo, int(x[1:]))
-        except (ErroreFnx, IndexError, ValueError) as e:
+                raise ErroreFnx("riga non riconosciuta")
+        except (ErroreFnx, IndexError, ValueError, KeyError) as e:
             raise ErroreFnx(f"riga {n}: {riga!r}: {e}")
-    f.prossimo_id = massimo + 1
+    for d in f.regs.values():
+        if d["next"] is None:
+            raise ErroreFnx(f"registro {d['nome']} senza 'next'")
+    if (f.regs or f.mems) and not f.clock:
+        raise ErroreFnx("registri o memorie senza riga 'clock'")
+    f.prossimo_id = max(visti) + 1 if visti else 0
     return f

@@ -25,6 +25,7 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(QUI, "..", "fnxir"))
 sys.path.insert(0, os.path.join(QUI, "..", "banco"))
 import converti  # noqa: E402
+import fnx as fnx_mod  # noqa: E402
 import interprete  # noqa: E402
 import verilator as V  # noqa: E402
 from confronto import confronta  # noqa: E402
@@ -173,7 +174,7 @@ endmodule
   assign o2 = s;
 endmodule
 """,
-    "V_CATENA": """module V_CATENA(input clk, input [7:0] a, input [1:0] i, output [7:0] o, output [7:0] o3, output reg [7:0] q);
+    "V_CATENA": """module V_CATENA(input clk, input [7:0] a, input [1:0] i, output [7:0] o, output [7:0] o3, output [7:0] q);
   wire [7:0] x [0:3];
   assign x[0] = a;
   genvar g;
@@ -182,10 +183,12 @@ endmodule
   end endgenerate
   assign o = x[i];
   assign o3 = x[3];
-  always @(posedge clk) q <= x[i] ^ q;
+  reg [7:0] r = 8'd0;
+  always @(posedge clk) r <= x[i] ^ r;
+  assign q = r;
 endmodule
 """,
-    "V_ARR": """module V_ARR(input clk, input [7:0] a, b, input [1:0] i, j, input c, output [7:0] o, output reg [7:0] q);
+    "V_ARR": """module V_ARR(input clk, input [7:0] a, b, input [1:0] i, j, input c, output [7:0] o, output [7:0] q);
   wire [7:0] x [0:3];
   wire [7:0] y [0:3];
   assign x[0] = a; assign x[1] = b; assign x[2] = a + b; assign x[3] = a ^ b;
@@ -193,7 +196,9 @@ endmodule
   assign o = c ? x[i] : y[j];
   wire [7:0] z [0:3];
   assign z = c ? x : y;
-  always @(posedge clk) q <= z[i] + q;
+  reg [7:0] r = 8'd0;
+  always @(posedge clk) r <= z[i] + r;
+  assign q = r;
 endmodule
 """,
 }
@@ -232,8 +237,17 @@ def firtool_sv(f_fir, anno, f_sv):
     converti._esegui(cmd)
 
 
+# Nomi che restano X in Verilator per tutta la prova, per scelta del caso (registri senza reset né valore iniziale).
+MAI_STRETTI_PERMESSI = {"F_RESET": {"q", "uscita p"}}
+
+
 def prova(nome, strada, file_v, testo_mlir, cartella, cicli, esito):
     fnx, rapporto = converti.converti_testo(testo_mlir, strada)
+    # andata e ritorno del testo (contratto FNX-IR): il modo "tabella" gira sul modello riletto dal testo
+    testo = fnx.testo()
+    riletto = fnx_mod.leggi_testo(testo)
+    if riletto.testo() != testo:
+        raise RuntimeError(f"{nome}: il testo FNX-IR riletto è diverso")
     ops_usate = sorted({n[0] for n in fnx.nodi.values()})
     ingr = [(n, w) for _i, n, w in fnx.ingressi]
     usc = [(n, fnx.larghezza(v)) for n, v in fnx.uscite]
@@ -243,12 +257,17 @@ def prova(nome, strada, file_v, testo_mlir, cartella, cicli, esito):
     for modo in ("generato", "tabella"):
         vl0 = V.ModelloVerilator(so0, nome, ingr, usc, fnx.clock)
         vl1 = V.ModelloVerilator(so1, nome, ingr, usc, fnx.clock, rand_reset=1)
-        r = confronta(interprete.Interprete(fnx, modo), vl0, vl1, fnx, nome, BancoGenerico(ingr, 7), cicli,
+        modello = fnx if modo == "generato" else riletto
+        r = confronta(interprete.Interprete(modello, modo), vl0, vl1, fnx, nome, BancoGenerico(ingr, 7), cicli,
                       strada="firrtl" if strada == "firrtl" else "verilog")
+        if r["bit_ciclo_stretti"] == 0 or set(r["mai_stretti"]) != MAI_STRETTI_PERMESSI.get(nome, set()):
+            raise RuntimeError(f"{nome}: nomi mai confrontati in modo stretto {r['mai_stretti']} (attesi "
+                               f"{sorted(MAI_STRETTI_PERMESSI.get(nome, set()))}): la prova non controllerebbe niente")
         vl0.chiudi()
         vl1.chiudi()
         esito.append(f"{nome:9s} {modo:8s}: {r['cicli']} cicli uguali, {len(fnx.regs)} registri, "
-                     f"{len(fnx.mems)} memorie confrontate al 100%, avvisi {rapporto['avvisi']}, "
+                     f"{len(fnx.mems)} memorie confrontate al 100%, bit-ciclo stretti {r['bit_ciclo_stretti']}, "
+                     f"X {r['bit_ciclo_x']}, avvisi {rapporto['avvisi']}, "
                      f"operazioni: {' '.join(ops_usate)}")
         print(esito[-1], flush=True)
 

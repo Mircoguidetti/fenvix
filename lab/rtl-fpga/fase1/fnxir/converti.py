@@ -17,7 +17,7 @@ import threading
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import leggi_mlir as L  # noqa: E402
-from fnx import Fnx  # noqa: E402
+from fnx import ErroreFnx, Fnx  # noqa: E402
 from ops import COMB_BINARIE, ICMP, VARIADICHE  # noqa: E402
 
 
@@ -360,7 +360,7 @@ class Convertitore:
             diretto = self._elemento_costante_di_rete(op)
             if diretto is not None:
                 return self.val(diretto)
-            return self._leggi_array(self._array(op.operandi[0]), self.val(op.operandi[1]), self._w(op))
+            return self._leggi_array(self._array(op.operandi[0]), self.val(op.operandi[1]), self._w(op), {})
         if n == "seq.firmem.read_port":
             return self._porta_lettura(op)
         if n == "seq.firmem.read_write_port":
@@ -488,7 +488,15 @@ class Convertitore:
         self.usate.add(id(p))
         return assegnati[k]
 
-    def _leggi_array(self, a, idx, w):
+    def _leggi_array(self, a, idx, w, memo):
+        """Lettura di un array all'indice idx; memo per (array, indice) così le catene mux/inject che CIRCT produce
+        per le scritture condizionali restano lineari invece di raddoppiare a ogni livello."""
+        chiave = (id(a), idx)
+        if chiave not in memo:
+            memo[chiave] = self._leggi_array_uno(a, idx, w, memo)
+        return memo[chiave]
+
+    def _leggi_array_uno(self, a, idx, w, memo):
         f = self.fnx
         if a[0] == "stato":
             return f.op("memr", w, [a[1], idx])
@@ -497,10 +505,10 @@ class Convertitore:
         if a[0] == "inject":
             _, base, i, v = a
             uguale = f.op("eq", 1, [idx, i])
-            return f.op("mux", w, [uguale, v, self._leggi_array(base, idx, w)])
+            return f.op("mux", w, [uguale, v, self._leggi_array(base, idx, w, memo)])
         if a[0] == "mux":
             _, c, x, y = a
-            return f.op("mux", w, [c, self._leggi_array(x, idx, w), self._leggi_array(y, idx, w)])
+            return f.op("mux", w, [c, self._leggi_array(x, idx, w, memo), self._leggi_array(y, idx, w, memo)])
         if a[0] == "create":
             el = a[1]
             wi = f.larghezza(idx)
@@ -568,13 +576,15 @@ class Convertitore:
         dato = f.op("memr", w, [mid, ind_r])
         return f.op("mux", w, [en_r, dato, f.op("const", w, [], [0])])
 
-    def _dato_con_maschera(self, mid, indirizzo, dato, maschera, w):
+    def _dato_con_maschera(self, mid, indirizzo, dato, maschera, en, w):
+        """Scrittura con maschera (M1). Ritorna (dato, abilitazione): con una sola corsia la maschera entra
+        nell'abilitazione; con più corsie la parola si ricompone corsia per corsia dal valore di inizio ciclo."""
         f = self.fnx
         n = self.fnx.mems[mid]["mask"]
-        if maschera is None or n == 1:
-            if maschera is not None:
-                return dato, maschera
-            return dato, None
+        if maschera is None:
+            return dato, en
+        if n == 1:
+            return dato, f.op("and", 1, [en, maschera])
         corsia = w // n
         vecchio = f.op("memr", w, [mid, indirizzo])
         parti = []
@@ -583,7 +593,7 @@ class Convertitore:
             nuovo = f.op("extract", corsia, [dato], [k * corsia])
             old = f.op("extract", corsia, [vecchio], [k * corsia])
             parti.append(f.op("mux", corsia, [bit, nuovo, old]))
-        return f.op("concat", w, parti), None
+        return f.op("concat", w, parti), en
 
     def _scrivi_firmem(self, op):
         mid = self._array(op.operandi[0])[1]
@@ -606,9 +616,7 @@ class Convertitore:
         en = self.val(parti[3][0]) if parti[3] else f.op("const", 1, [], [1])
         dato = self.val(parti[4][0])
         maschera = self.val(parti[5][0]) if parti[5] else None
-        dato, _ = self._dato_con_maschera(mid, indirizzo, dato, maschera, w)
-        if maschera is not None and self.fnx.mems[mid]["mask"] == 1:
-            en = f.op("and", 1, [en, maschera])
+        dato, en = self._dato_con_maschera(mid, indirizzo, dato, maschera, en, w)
         f.scrivi(mid, en, indirizzo, dato)
         self.usate.add(id(op))
 
@@ -626,10 +634,8 @@ class Convertitore:
         modo = self.val(parti[5][0])
         maschera = self.val(parti[6][0]) if parti[6] else None
         # scrittura (J1, M1): una memw con abilitazione en and modo, parola rimessa insieme
-        dato_w, _ = self._dato_con_maschera(mid, indirizzo, self.val(parti[4][0]), maschera, w)
-        en_w = f.op("and", 1, [en, modo])
-        if maschera is not None and self.fnx.mems[mid]["mask"] == 1:
-            en_w = f.op("and", 1, [en_w, maschera])
+        dato_w, en_w = self._dato_con_maschera(mid, indirizzo, self.val(parti[4][0]), maschera,
+                                               f.op("and", 1, [en, modo]), w)
         f.scrivi(mid, en_w, indirizzo, dato_w)
         # lettura: (en and not modo) ritardati di L cicli
         lat = self.fnx.mems[mid]["lat_lettura"]
@@ -703,7 +709,8 @@ class Convertitore:
             if n == "hw.instance":
                 modulo = L.prop(op.proprieta, "moduleName").strip("@").strip('"')
                 if modulo in self.estern:
-                    scart["hw.instance (esterno " + modulo + ")"] = scart.get(n, 0) + 1
+                    k = f"hw.instance (esterno {modulo})"
+                    scart[k] = scart.get(k, 0) + 1
                     continue
             raise ErroreConversione(f"operazione {n} alla riga {op.riga} non convertita e non scartabile (J2)")
 
@@ -753,18 +760,22 @@ def main(argv):
     p.add_argument("--salva-mlir")
     p.add_argument("--annotazioni")
     a = p.parse_args(argv)
+    if a.strada == "verilog" and not a.top:
+        p.error("la strada verilog vuole --top")
+    if a.strada != "verilog" and len(a.file) != 1:
+        p.error(f"la strada {a.strada} vuole un solo file")
     info = {}
-    if a.strada == "verilog":
-        testo, info = mlir_da_verilog([os.path.abspath(x) for x in a.file], a.top, a.D)
-    elif a.strada == "firrtl":
-        testo, info = mlir_da_firrtl(a.file[0], a.annotazioni)
-    else:
-        testo = open(a.file[0]).read()
-    if a.salva_mlir:
-        open(a.salva_mlir, "w").write(testo)
     try:
+        if a.strada == "verilog":
+            testo, info = mlir_da_verilog([os.path.abspath(x) for x in a.file], a.top, a.D)
+        elif a.strada == "firrtl":
+            testo, info = mlir_da_firrtl(a.file[0], a.annotazioni)
+        else:
+            testo = open(a.file[0]).read()
+        if a.salva_mlir:
+            open(a.salva_mlir, "w").write(testo)
         fnx, rapporto = converti_testo(testo, a.strada)
-    except ErroreConversione as e:
+    except (ErroreConversione, ErroreFnx) as e:
         print(f"ERRORE: {e}", file=sys.stderr)
         return 2
     with open(a.o, "w") as f:

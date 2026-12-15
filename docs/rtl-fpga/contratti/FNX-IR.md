@@ -6,7 +6,8 @@
   `fnx.py` scrive e rilegge il testo e controlla le larghezze; `interprete.py` è il simulatore di riferimento).
 - Cosa è provato (MISURATO, 15/12/2026, CIRCT firtool-1.165.0, Verilator 5.054): ogni operazione a 1, 7, 32, 33, 64,
   65, 128 bit contro Verilator (`test/test_operazioni.py`); memorie e porte (`test/test_memorie.py`, 9 casi); forme
-  non supportate fermate con errore (`test/test_errori.py`, 11 casi); PicoRV32 intero fino alla fine di un programma
+  non supportate fermate con errore (`test/test_errori.py`, 11 casi); il banco vede ogni guasto messo apposta
+(`test/test_banco.py`, 8 guasti); andata e ritorno del testo in tutti i test; PicoRV32 intero fino alla fine di un programma
   (`risultati/picorv32-fine-firmware.txt`, 621.533 cicli uguali).
 
 ## 1. Modello
@@ -40,7 +41,12 @@ memw %MEM %ABILITAZIONE %INDIRIZZO %DATO
 out NOME %VALORE
 ```
 
-- `%ID`: numero intero, unico in tutto il file.
+- La prima riga non vuota è `fnxir 0`. `//` inizia un commento fino a fine riga.
+- `clock NOME` c'è quando ci sono registri o memorie; un circuito solo combinatorio può non averla.
+- `%ID`: numero intero, unico in tutto il file (un `%ID` ripetuto è un errore).
+- Larghezze e profondità ≥ 1; `INIZIALE` tra 0 e 2^LARGHEZZA - 1; ogni `%ID` usato è definito in una riga prima.
+- Il lettore (`fnx.leggi_testo`) è stretto: righe, campi o valori fuori da queste regole sono un errore, mai
+  accettati in silenzio.
 - `interno`: registro aggiunto dal convertitore (ritardi delle porte di lettura delle memorie, I1): non ha un nome
   nel Verilog e non si confronta con Verilator.
 - `NOME` di registri e memorie: percorso gerarchico con `/` (per esempio `core/alu/q`).

@@ -14,6 +14,7 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(QUI, "..", "fnxir"))
 sys.path.insert(0, os.path.join(QUI, "..", "banco"))
 import converti  # noqa: E402
+import fnx as fnx_mod  # noqa: E402
 import interprete  # noqa: E402
 import verilator as V  # noqa: E402
 from confronto import confronta  # noqa: E402
@@ -88,12 +89,19 @@ def main():
         so0 = V.compila([f_v], f"t{w}", os.path.join(a.lavoro, f"v0_{w}"), ingr, usc, fnx.clock, x_assign="0")
         so1 = V.compila([f_v], f"t{w}", os.path.join(a.lavoro, f"v1_{w}"), ingr, usc, fnx.clock, x_assign="1",
                         x_initial="unique")
+        testo = fnx.testo()
+        riletto = fnx_mod.leggi_testo(testo)  # andata e ritorno del testo (contratto FNX-IR)
+        if riletto.testo() != testo:
+            raise RuntimeError(f"larghezza {w}: il testo FNX-IR riletto è diverso")
         for modo in ("generato", "tabella"):
             vl0 = V.ModelloVerilator(so0, f"t{w}", ingr, usc, fnx.clock)
             vl1 = V.ModelloVerilator(so1, f"t{w}", ingr, usc, fnx.clock, rand_reset=1)
-            r = confronta(interprete.Interprete(fnx, modo), vl0, vl1, fnx, f"t{w}", BancoCasuale(w, w), a.cicli)
+            modello = fnx if modo == "generato" else riletto
+            r = confronta(interprete.Interprete(modello, modo), vl0, vl1, fnx, f"t{w}", BancoCasuale(w, w), a.cicli)
             vl0.chiudi()
             vl1.chiudi()
+            if r["mai_stretti"]:
+                raise RuntimeError(f"larghezza {w}: nomi mai confrontati in modo stretto {r['mai_stretti']}")
             esito.append(f"larghezza {w:3d}, {modo:8s}: {r['cicli']} cicli uguali, {len(usc)} uscite, "
                          f"operazioni FNX-IR usate: {' '.join(ops_usate)}")
             print(esito[-1], flush=True)

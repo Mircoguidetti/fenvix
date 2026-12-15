@@ -147,12 +147,3 @@ class Interprete:
         self._fn = ambiente["_valuta"]
         self.sorgente = sorgente
 
-
-def hash_stato(stato):
-    """Hash dello stato di un ciclo: sha256 di 'nome=valore' ordinato per nome (memorie come lista)."""
-    import hashlib
-    h = hashlib.sha256()
-    for k in sorted(stato):
-        v = stato[k]
-        h.update(f"{k}={','.join(map(str, v)) if isinstance(v, list) else v};".encode())
-    return h.hexdigest()[:16]

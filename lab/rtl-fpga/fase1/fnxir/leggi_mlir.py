@@ -4,6 +4,7 @@ Legge solo la struttura: operazioni, risultati, operandi, proprietà/attributi (
 Non interpreta il significato: lo fa converti.py. Sintassi generica di MLIR:
   [%r = | %r:N =] "dialetto.op"(%a, %b) [<{proprietà}>] [({regioni})] [{attributi}] : (tipi) -> tipi [loc(...)]
 """
+import bisect
 import re
 from dataclasses import dataclass, field
 
@@ -31,6 +32,7 @@ class Lettore:
         self.t = testo
         self.i = 0
         self.alias_loc = {}
+        self._a_capo = [m.start() for m in re.finditer("\n", testo)]  # per riga() in tempo log n
         for m in re.finditer(r'^(#loc\d*) = loc\((.*)\)\s*$', testo, re.M):
             self.alias_loc[m.group(1)] = m.group(2)
 
@@ -57,7 +59,7 @@ class Lettore:
         self.i += len(s)
 
     def riga(self):
-        return self.t.count("\n", 0, self.i) + 1
+        return bisect.bisect_left(self._a_capo, self.i) + 1
 
     def bilanciato(self, apre, chiude):
         """Legge da 'apre' al suo 'chiude' corrispondente (rispettando stringhe e tutte le parentesi); ritorna il dentro."""

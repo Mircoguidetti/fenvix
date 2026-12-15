@@ -100,6 +100,7 @@ def confronta(interp, vl0, vl1, fnx, top, banco, cicli, strada="verilog", regist
     bit_x = 0          # bit-ciclo che dipendono da X (liberi)
     bit_stretti = 0    # bit-ciclo confrontati in modo stretto
     hash_finale = None
+    stretti_nome = {**{n: 0 for n in largh}, **{"uscita " + n: 0 for n in larg_usc}}  # bit-ciclo stretti per nome (stato e uscite)
     k = 0
     for k in range(cicli):
         ingressi = banco.ingressi(k)
@@ -108,6 +109,7 @@ def confronta(interp, vl0, vl1, fnx, top, banco, cicli, strada="verilog", regist
         oi, o0, o1 = interp.valuta(), vl0.valuta(), vl1.valuta()
         for n in oi:
             m = _maschera(o0[n], o1[n], larg_usc[n])
+            stretti_nome["uscita " + n] += bin(m).count("1")
             if (oi[n] ^ o0[n]) & m:
                 raise Differenza(f"ciclo {k}: uscita {n} diversa su bit stretti: interprete {oi[n]:#x}, "
                                  f"verilator {o0[n]:#x} (x-assign 1: {o1[n]:#x})")
@@ -135,6 +137,7 @@ def confronta(interp, vl0, vl1, fnx, top, banco, cicli, strada="verilog", regist
                     nb = bin(mm).count("1")
                     bit_stretti += nb
                     bit_x += w - nb
+                    stretti_nome[n] += nb
             else:
                 mm = _maschera(s0[n], s1[n], w)
                 maschere[n] = mm
@@ -144,6 +147,7 @@ def confronta(interp, vl0, vl1, fnx, top, banco, cicli, strada="verilog", regist
                 nb = bin(mm).count("1")
                 bit_stretti += nb
                 bit_x += w - nb
+                stretti_nome[n] += nb
         hash_finale = hash_stato(si, maschere)
         if registro is not None:
             registro.write(f"{k} {hash_finale}\n")
@@ -151,4 +155,6 @@ def confronta(interp, vl0, vl1, fnx, top, banco, cicli, strada="verilog", regist
             break
     return {"cicli": k + 1, "hash_finale": hash_finale, "registri_confrontati": len(mappa.regs),
             "memorie_confrontate": len(mappa.mems), "solo_verilator": mappa.solo_verilator,
-            "bit_ciclo_stretti": bit_stretti, "bit_ciclo_x": bit_x}
+            "bit_ciclo_stretti": bit_stretti, "bit_ciclo_x": bit_x,
+            # nomi mai confrontati in modo stretto (sempre X in Verilator): il chiamante deve dichiararli
+            "mai_stretti": sorted(n for n, c in stretti_nome.items() if c == 0)}
