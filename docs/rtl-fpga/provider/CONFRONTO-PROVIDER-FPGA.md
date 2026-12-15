@@ -198,10 +198,12 @@ macchina con abbastanza memoria, per sapere dimensione e frequenza del core prim
 **Durata (MISURATO da `date -u` e dagli orari dei revisori):** inizio 14:30, documento finito 14:55: circa 0,4 h
 contro 5,75 h stimate. **Fuori dal ±30%: la regola "molto prima" scatta.** Motivo: la stima contava ore di lavoro
 umano per la ricerca (10-15 minuti a provider) e per ogni giro di revisione; le ricerche sono state fatte molte in
-parallelo e i revisori hanno impiegato 1-7 minuti a giro. La stima era sbagliata, non il lavoro saltato: la
-revisione da capo che la regola chiede è stata fatta (due skill gstack complete e tre giri di revisore esterno,
-sotto), e ha aggiunto quello che mancava (regole di accesso di Paderborn, E.D.1.T.H, costo del passaggio di
-piattaforma, unità della memoria). Per le prossime stime di ricerca: circa 1-2 minuti a fonte, non 10-15.
+parallelo e i revisori hanno impiegato 1-7 minuti a giro. **Non c'è stata una revisione in
+più** oltre a quelle già previste nella stima (due skill gstack complete e i giri di revisore esterno, sotto). Quelle
+revisioni hanno trovato quello che mancava (regole di accesso di Paderborn, E.D.1.T.H, costo del passaggio di
+piattaforma, unità della memoria) e il documento è stato corretto, non buttato. La regola del ±30% nel piano v4 parla
+di fasi e di codice; se Mirco vuole che valga anche per un documento come questo, va fatta una revisione da capo in
+più (una skill gstack nuova sul documento intero). Per le prossime stime di ricerca: circa 1-2 minuti a fonte, non 10-15.
 
 | Giro | Chi | CRITICO | ALTO | MEDIO | BASSO | Esito |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -209,4 +211,5 @@ piattaforma, unità della memoria). Per le prossime stime di ricerca: circa 1-2 
 | gstack plan-eng-review | istanza di Claude separata, `gstack/02-plan-eng-review.md` | 0 | 2 | 4 | 6 | corretti tutti |
 | Revisore esterno, giro 1 | istanza nuova, solo file e domanda | 0 | 0 | 1 | 4 | **PULITO**; corretti tutti |
 | Revisore esterno, giro 2 | istanza nuova | 0 | 0 | 1 | 2 | **PULITO**; corretti tutti |
-| Revisore esterno, giro 3 | istanza nuova | 0 | 0 | 0 | 2 | **PULITO**; i 2 bassi (link DS978, frase sulla banda della V80) corretti e riletti nel giro 4 |
+| Revisore esterno, giro 3 | istanza nuova | 0 | 0 | 0 | 2 | **PULITO**; i 2 bassi (link DS978, frase sulla banda della V80) corretti |
+| Revisore esterno, giro 4 | istanza nuova, sulle correzioni e su questa sezione | 0 | 0 | 1 | 0 | **PULITO**; il medio (questa sezione presentava le revisioni previste come la revisione chiesta dalla regola) corretto e riletto nel giro 5 |

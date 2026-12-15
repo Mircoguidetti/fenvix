@@ -59,6 +59,7 @@ download degli strumenti già scelti dal piano v3 (CIRCT, Verilator, KaHyPar) e 
 | P3 | 14:47 | revisore esterno giro 1 | documento corretto (`af5d29a`) | - | **PULITO** (1 MEDIO ordine E1-E4, 4 BASSO): corretti | 3 min |
 | P4 | 14:51 | revisore esterno giro 2 | correzioni `0bb6c84` | - | **PULITO** (1 MEDIO memoria U55C, 2 BASSO): corretti | 2 min |
 | P5 | 14:53 | revisore esterno giro 3 | correzioni `d73f516` | - | **PULITO** (2 BASSO di testo): corretti | 1 min |
+| P6 | 14:55 | revisore esterno giro 4 | correzioni `2f8640b`, sezione 6, registro | - | **PULITO** (1 MEDIO: regola del ±30% raccontata male): corretto | 1 min |
 
 Decisioni "deciso da Claude, da rivedere": restare su AWS F2; alternativa per la fase 4 nell'ordine HACC ETH,
 Paderborn, EPCC, OCT, solo per una misura pubblicabile (pubblicare chiede il sì di Mirco); proposta (non applicata)
