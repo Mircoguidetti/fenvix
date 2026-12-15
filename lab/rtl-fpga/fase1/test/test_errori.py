@@ -1,5 +1,5 @@
 """Test S9 (errori attesi): ogni forma fuori dal supporto v0 deve fermare la conversione con un messaggio chiaro,
-mai dare un FNX-IR sbagliato in silenzio (J2, G4, H1, L1, Q1, Q2, Q2e, Q2f, Q4).
+mai dare un FNX-IR sbagliato in silenzio (J2, G4, H1, L1, Q1, Q2, Q2e, Q2f, Q4, S8c-bis, S8d).
 
 Ogni caso: sorgente, strada, pezzo di testo atteso nel messaggio d'errore. Il test passa se la conversione si ferma
 con ErroreConversione e il messaggio contiene il pezzo atteso.
@@ -122,9 +122,6 @@ CASI = [
     ("due_clock", "verilog",
      "module T(input c1, input c2, input a, output reg q1, output reg q2);\n"
      "  always @(posedge c1) q1 <= a;\n  always @(posedge c2) q2 <= a;\nendmodule\n", "due domini di clock"),
-    ("reset_asincrono", "verilog",
-     "module T(input clk, input rst, input a, output reg q);\n"
-     "  always @(posedge clk or posedge rst) if (rst) q <= 0; else q <= a;\nendmodule\n", "reset asincrono"),
     ("anello_combinatorio", "verilog",
      "module T(input a, input b, output o);\n  wire x, y;\n  assign x = y ^ a;\n  assign y = x & b;\n"
      "  assign o = y;\nendmodule\n", "anello combinatorio"),
@@ -164,11 +161,40 @@ CASI = [
      "      reader => r\n      read-under-write => undefined\n"
      "    connect m.r.clk, clock\n    connect m.r.en, UInt<1>(1)\n    connect m.r.addr, a\n"
      "    connect o, m.r.data\n", "contenuto iniziale da file"),
-    ("firrtl_reset_asincrono", "firrtl",
+    # S8c-bis: reset asincrono solo da una porta di ingresso, attivo alto, con valore costante
+    ("reset_asincrono_valore_non_costante", "verilog",
+     "module T(input clk, input rst, input [7:0] a, b, output reg [7:0] r);\n"
+     "  always @(posedge clk or posedge rst) if (rst) r <= b; else r <= a;\nendmodule\n",
+     "valore di reset asincrono non costante"),
+    ("reset_asincrono_da_registro", "verilog",
+     "module T(input clk, input x, input [7:0] a, output reg [7:0] r);\n  reg rr;\n"
+     "  always @(posedge clk) rr <= x;\n"
+     "  always @(posedge clk or posedge rr) if (rr) r <= 8'd1; else r <= a;\nendmodule\n",
+     "reset asincrono non preso direttamente da un ingresso"),
+    ("reset_asincrono_attivo_basso", "verilog",
+     "module T(input clk, input rst_n, input [7:0] a, output reg [7:0] r);\n"
+     "  always @(posedge clk or negedge rst_n) if (!rst_n) r <= 8'd1; else r <= a;\nendmodule\n",
+     "reset asincrono non preso direttamente da un ingresso"),
+    ("reset_asincrono_da_logica", "verilog",
+     "module T(input clk, input x, y, input [7:0] a, output reg [7:0] r);\n  wire rr = x | y;\n"
+     "  always @(posedge clk or posedge rr) if (rr) r <= 8'd1; else r <= a;\nendmodule\n",
+     "reset asincrono non preso direttamente da un ingresso"),
+    ("reset_asincrono_su_array", "verilog",
+     "module T(input clk, input rst, input [7:0] a, input i, output [7:0] o);\n  reg [7:0] m [0:1];\n"
+     "  always @(posedge clk or posedge rst) if (rst) begin m[0] <= 0; m[1] <= 0; end else m[i] <= a;\n"
+     "  assign o = m[0];\nendmodule\n", "reset asincrono"),
+    ("firrtl_reset_asincrono_non_costante", "firrtl",
      "FIRRTL version 4.0.0\ncircuit T :\n  public module T :\n    input clock : Clock\n"
-     "    input reset : AsyncReset\n    input a : UInt<8>\n    output o : UInt<8>\n"
-     "    regreset r : UInt<8>, clock, reset, UInt<8>(3)\n    connect r, a\n    connect o, r\n", "reset asincrono"),
+     "    input reset : AsyncReset\n    input a : UInt<8>\n    input b : UInt<8>\n    output o : UInt<8>\n"
+     "    regreset r : UInt<8>, clock, reset, b\n    connect r, a\n    connect o, r\n", ""),
 ]
+
+# S8d: FIRRTL con un'annotazione che firtool non conosce
+FIR_ANNO = ("FIRRTL version 4.0.0\ncircuit T :\n  public module T :\n    input clock : Clock\n"
+            "    input a : UInt<8>\n    output o : UInt<8>\n    reg r : UInt<8>, clock\n    connect r, a\n"
+            "    connect o, r\n")
+ANNO_SCONOSCIUTA = [{"class": "chisel3.experimental.EnumAnnotations$EnumDefAnnotation", "typeName": "X",
+                     "definition": {"A": 0}}]
 
 
 def main():
@@ -199,7 +225,10 @@ def main():
                 esito.append(f"ok       {nome}: {primo[:150]}")
         print(esito[-1], flush=True)
     # Verilog valido che deve passare (niente falsi errori dei controlli Q2, Q2e, Q4)
-    validi = {"stringa_con_include": "module T(input clk, input [7:0] a, output reg [7:0] q);\n"
+    validi = {"reset_asincrono_da_porta": "module T(input clk, input rst, input a, output reg q);\n"
+                                         "  always @(posedge clk or posedge rst) if (rst) q <= 0; else q <= a;\n"
+                                         "endmodule\n",  # S8c-bis: ora accettato (prima errore G4)
+              "stringa_con_include": "module T(input clk, input [7:0] a, output reg [7:0] q);\n"
                                      "  localparam [8*20-1:0] S = \"usa `include <x.vh>\";\n"
                                      "  always @(posedge clk) q <= q + a;\nendmodule\n",
               "argomento_predefinito_di_funzione": "module T(input clk, input [7:0] a, output reg [7:0] q);\n"
@@ -282,7 +311,63 @@ def main():
         esito.append(f"FALLITO  indice_largo: manca l'avviso H6 ({rapporto['avvisi']})")
         falliti += 1
     print(esito[-1])
-    esito.append(f"{len(CASI) + len(validi) + 2 - falliti} su {len(CASI) + len(validi) + 2} casi con l'esito atteso")
+    # S8d: senza l'opzione la conversione si ferma; con l'opzione riesce e il rapporto conta le classi
+    import json
+    f_fir, f_anno = os.path.join(lavoro, "anno.fir"), os.path.join(lavoro, "anno.json")
+    open(f_fir, "w").write(FIR_ANNO)
+    json.dump(ANNO_SCONOSCIUTA, open(f_anno, "w"))
+    try:
+        converti.mlir_da_firrtl(f_fir, f_anno)
+        esito.append("FALLITO  annotazione_sconosciuta_senza_opzione: firtool doveva fermarsi")
+        falliti += 1
+    except converti.ErroreConversione as e:
+        if "Unhandled annotation" in str(e):
+            esito.append("ok       annotazione_sconosciuta_senza_opzione: firtool si ferma")
+        else:
+            esito.append(f"FALLITO  annotazione_sconosciuta_senza_opzione: errore diverso: {str(e)[:150]}")
+            falliti += 1
+    print(esito[-1])
+    try:
+        mlir, info = converti.mlir_da_firrtl(f_fir, f_anno, ignora_sconosciute=True)
+        converti.converti_testo(mlir, "firrtl")
+        if info.get("annotazioni_per_classe") == {"chisel3.experimental.EnumAnnotations$EnumDefAnnotation": 1}:
+            esito.append("ok       annotazione_sconosciuta_con_opzione: convertito, classi nel rapporto")
+        else:
+            esito.append(f"FALLITO  annotazione_sconosciuta_con_opzione: rapporto {info}")
+            falliti += 1
+    except converti.ErroreConversione as e:
+        esito.append(f"FALLITO  annotazione_sconosciuta_con_opzione: {str(e)[:150]}")
+        falliti += 1
+    print(esito[-1])
+    # S8e: tabelle costanti di forma non prevista (MLIR della tabella da 3 bit cambiato a mano: firtool non le produce)
+    tab = ("FIRRTL version 4.0.0\ncircuit T :\n  public module T :\n    input clock : Clock\n    input a : UInt<2>\n"
+           "    output o : UInt<3>\n    wire t : UInt<3>[4]\n    connect t[0], UInt<3>(1)\n    connect t[1], UInt<3>(2)\n"
+           "    connect t[2], UInt<3>(4)\n    connect t[3], UInt<3>(7)\n    connect o, t[a]\n")
+    f_tab = os.path.join(lavoro, "tabella.fir")
+    open(f_tab, "w").write(tab)
+    mlir_tab, _ = converti.mlir_da_firrtl(f_tab)
+    campi = "[-1 : i3, -4 : i3, 2 : i3, 1 : i3]"
+    tabelle_sbagliate = {"tabella_campi_mancanti": (campi, "[-1 : i3, -4 : i3, 2 : i3]", "3 campi per 4 elementi"),
+                         "tabella_annidata": (campi, "[[1 : i3], -4 : i3, 2 : i3, 1 : i3]", "non previsti"),
+                         "tabella_campo_strano": (campi, "[-1 : i3, -4 : i3, 2 : i3, 1.5 : f32]", "non previsto")}
+    for nome, (prima, dopo, atteso) in tabelle_sbagliate.items():
+        if mlir_tab.count(prima) != 1:
+            esito.append(f"FALLITO  {nome}: forma della tabella nel MLIR cambiata, prova da rifare")
+            falliti += 1
+            print(esito[-1])
+            continue
+        try:
+            converti.converti_testo(mlir_tab.replace(prima, dopo), "firrtl")
+            esito.append(f"FALLITO  {nome}: la conversione è riuscita, doveva fermarsi")
+            falliti += 1
+        except converti.ErroreConversione as e:
+            if atteso in str(e) and "S8e" in str(e):
+                esito.append(f"ok       {nome}: {str(e)[:150]}")
+            else:
+                esito.append(f"FALLITO  {nome}: errore diverso: {str(e)[:150]}")
+                falliti += 1
+        print(esito[-1])
+    esito.append(f"{len(CASI) + len(validi) + 7 - falliti} su {len(CASI) + len(validi) + 7} casi con l'esito atteso")
     print(esito[-1])
     open(os.path.join(lavoro, "risultato.txt"), "w").write("\n".join(esito) + "\n")
     return 1 if falliti else 0

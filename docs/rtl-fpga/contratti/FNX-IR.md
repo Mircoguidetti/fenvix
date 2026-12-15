@@ -101,16 +101,24 @@ Due strade, strumenti esterni usati così come sono:
 - Verilog/SystemVerilog: `circt-verilog --ir-hw` → pulizia S2 (solo chiamate a coroutine vuote) → `circt-opt`
   (elenco fisso di passi in `converti.py`) → `converti.py`.
 - FIRRTL (Chisel): `firtool --ir-hw --lowering-options=disallowPackedArrays` → `circt-opt --hw-flatten-modules` →
-  `converti.py`.
+  `converti.py`. Con l'opzione esplicita `--ignora-annotazioni-sconosciute` firtool riceve anche
+  `--disable-annotation-unknown` (come fa rocket-chip; S8d) e il rapporto conta le annotazioni per classe; il Verilog
+  per Verilator si fa con le stesse opzioni. Il banco legge i nomi finali del Verilog di firtool (parole riservate
+  rinominate, `hw.verilogName` da `firtool --ir-verilog`, S8g); un nome ambiguo ferma il confronto (H5).
 
-Mappa principale: `seq.firreg` → `reg` (con reset sincrono → `mux` sul `next`; `preset` → INIZIALE);
+Mappa principale: `seq.firreg` → `reg` (con reset sincrono → `mux` sul `next`; `preset` → INIZIALE; con reset
+asincrono `r`, valore `v` → `next = mux(r, v, d)` e ogni lettura = `mux(r, v, reg)`, S8c-bis);
+`hw.aggregate_constant` (array piatto di interi) → elementi `const` (primo campo = elemento più alto, S8e);
+`seq.firmem.read_port` che non serve a nessuno stato né uscita → scartata e contata (S8f);
 `seq.firmem` e array-registri → `mem` (letture `memr`, scritture `memw`, maschere per corsia ricomposte in una sola
 scrittura M1; latenza di lettura L ≥ 1 → L registri `interno`); `comb.*` → tabella sopra; reti `llhd.net` con un
 assegnamento continuo per elemento → valori diretti (Q1).
 
 ## 5. Fuori dal supporto v0 (la conversione si ferma con un errore, mai un risultato sbagliato in silenzio)
 
-Più di un clock, clock generati o usati come dati; reset asincrono; porte `inout`; latch e processi che CIRCT non
+Più di un clock, clock generati o usati come dati; reset asincrono che non è direttamente una porta di ingresso di
+1 bit attiva alta (attivo basso, logica o registro sul reset) o con valore di reset non costante, e reset asincrono
+su un array-registro (S8c-bis); tabelle costanti non piatte o con campi non previsti (S8e); porte `inout`; latch e processi che CIRCT non
 trasforma in registri; anelli combinatori; `==?`/`!=?` (predicati 12, 13); memorie con più porte che scrivono o
 latenza di scrittura diversa da 1; memorie con contenuto iniziale da file (`$readmemh`, `MemoryFileInlineAnnotation`);
 memorie senza nome; reti con elementi senza assegnamento, assegnati due volte o con indice variabile;

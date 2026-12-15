@@ -312,13 +312,34 @@ def _ferma_se_cicli(prima_di_deseq):
                                 f"(Q4)")
 
 
-def mlir_da_firrtl(file_fir, file_annotazioni=None):
+def opzioni_annotazioni(file_annotazioni=None, ignora_sconosciute=False):
+    """Opzioni di firtool per le annotazioni. S8d: con ignora_sconosciute passa --disable-annotation-unknown (la stessa
+    opzione che usa rocket-chip in build.sc); il Verilog per Verilator va fatto con le stesse opzioni."""
     anno = ["--annotation-file", file_annotazioni] if file_annotazioni else []
-    hw = _esegui([_strumento("firtool"), file_fir, *anno, "--ir-hw", "--lowering-options=disallowPackedArrays",
-                  "--mlir-print-debuginfo"])
+    return anno + (["--disable-annotation-unknown"] if ignora_sconosciute else [])
+
+
+def classi_annotazioni(file_annotazioni):
+    """S8d: conteggio delle annotazioni per classe, per il rapporto."""
+    import json
+    with open(file_annotazioni) as f:
+        dati = json.load(f)
+    conto = {}
+    for a in dati if isinstance(dati, list) else []:
+        k = a.get("class", "(senza classe)") if isinstance(a, dict) else "(non oggetto)"
+        conto[k] = conto.get(k, 0) + 1
+    return conto
+
+
+def mlir_da_firrtl(file_fir, file_annotazioni=None, ignora_sconosciute=False):
+    hw = _esegui([_strumento("firtool"), file_fir, *opzioni_annotazioni(file_annotazioni, ignora_sconosciute),
+                  "--ir-hw", "--lowering-options=disallowPackedArrays", "--mlir-print-debuginfo"])
     generico = _esegui([_strumento("circt-opt"), "--hw-flatten-modules", "--mlir-print-op-generic",
                         "--mlir-print-debuginfo"], hw)
-    return generico, {}
+    info = {}
+    if ignora_sconosciute and file_annotazioni:
+        info["annotazioni_per_classe"] = classi_annotazioni(file_annotazioni)
+    return generico, info
 
 
 def _nome_da_loc(loc):
@@ -375,6 +396,7 @@ class Convertitore:
         self.valori = {}        # SSA scalare -> id FNX
         self.in_corso = set()   # per trovare gli anelli combinatori
         self.array_memo = {}
+        self.reg_asincroni = {}  # S8c-bis: risultato SSA -> (registro, reset, valore)
         self.usate = set()      # id(op) delle operazioni convertite
         self.clock = None
         self._ingressi(args)
@@ -400,6 +422,7 @@ class Convertitore:
         if len(ingressi) != len(args):
             raise ErroreConversione("numero di ingressi diverso dagli argomenti del modulo")
         self.clock_ingressi = {}
+        self.ssa_ingressi = set()
         for (_v, nome, tipo), (ssa, tipo_a) in zip(ingressi, args):
             if tipo == "!seq.clock":
                 self.clock_ingressi[ssa] = nome
@@ -408,6 +431,7 @@ class Convertitore:
             if w is None:
                 raise ErroreConversione(f"ingresso {nome} di tipo {tipo} non supportato")
             self.valori[ssa] = self.fnx.ingresso(nome, w)
+            self.ssa_ingressi.add(ssa)
 
     def _usa_clock(self, ssa, dove):
         # risale i collegamenti di servizio del clock (seq.to_clock(seq.from_clock(x)))
@@ -433,9 +457,9 @@ class Convertitore:
         for op in self.corpo:
             if op.nome == "seq.firreg":
                 self._usa_clock(op.operandi[1], f"registro alla riga {op.riga}")
-                if L.ha_parola(op.proprieta, "isAsync"):
-                    raise ErroreConversione(f"registro {L.prop(op.proprieta, 'name')} con reset asincrono: "
-                                            "non supportato in v0 (G4)")
+                asincrono = L.ha_parola(op.proprieta, "isAsync")
+                if asincrono:
+                    self._controlla_reset_asincrono(op)
                 nome = (L.prop(op.proprieta, "name") or "").strip('"')
                 anonimo = not nome
                 if anonimo:
@@ -450,12 +474,22 @@ class Convertitore:
                     preset = L.prop(op.proprieta, "preset")
                     init = 0 if not preset else 1 if preset == "true" else 0 if preset == "false" else \
                         int(preset.split(":")[0].strip())
-                    self.valori[op.risultati[0]] = self.fnx.registro(nome, w, init, interno=anonimo)
+                    q = self.fnx.registro(nome, w, init, interno=anonimo)
+                    if asincrono:
+                        # S8c-bis: ogni lettura vede subito il valore di reset quando il reset è alto
+                        r_val = self.valori[op.operandi[2]]
+                        v_val = self.fnx.op("const", w, [], [self._costante(op.operandi[3])])
+                        self.reg_asincroni[op.risultati[0]] = (q, r_val, v_val)
+                        self.valori[op.risultati[0]] = self.fnx.op("mux", w, [r_val, v_val, q])
+                    else:
+                        self.valori[op.risultati[0]] = q
                     self.usate.add(id(op))
                     continue
                 arr = L.tipo_array(tipo)
                 if arr is None:
                     raise ErroreConversione(f"registro {nome} di tipo {tipo} non supportato")
+                if asincrono:
+                    raise ErroreConversione(f"registro-array {nome} con reset asincrono: non supportato in v0")
                 if L.prop(op.proprieta, "preset"):
                     raise ErroreConversione(f"registro-array {nome} con valore iniziale: non supportato in v0")
                 if len(op.operandi) != 2:
@@ -486,6 +520,21 @@ class Convertitore:
                     raise ErroreConversione(f"memoria {nome}: latenza di scrittura {lat_w} non supportata (H1)")
                 self.array_memo[op.risultati[0]] = ("firmem", mid)
                 self.usate.add(id(op))
+
+    def _controlla_reset_asincrono(self, op):
+        """S8c-bis: reset asincrono solo con il reset preso direttamente da una porta di ingresso (attivo alto) e
+        valore di reset costante; ogni altra forma ferma la conversione."""
+        nome = (L.prop(op.proprieta, "name") or "").strip('"') or f"alla riga MLIR {op.riga}"
+        if len(op.operandi) != 4:
+            raise ErroreConversione(f"registro {nome} con reset asincrono: forma con {len(op.operandi)} operandi "
+                                    f"non prevista (S8c-bis)")
+        if op.operandi[2] not in self.ssa_ingressi or self.fnx.larghezza(self.valori[op.operandi[2]]) != 1:
+            raise ErroreConversione(f"registro {nome}: reset asincrono non preso direttamente da un ingresso di 1 bit "
+                                    f"(attivo basso, logica o registro sul reset): non supportato in v0 (S8c-bis)")
+        if self._costante(op.operandi[3]) is None:
+            raise ErroreConversione(f"registro {nome}: valore di reset asincrono non costante: non supportato in v0 "
+                                    f"(S8c-bis)")
+        self.usate.add(id(self.defs[op.operandi[3]]))
 
     @staticmethod
     def _nome_verilog(nome, loc):
@@ -603,6 +652,8 @@ class Convertitore:
             r = ("create", list(reversed(elementi)))  # l'ultimo operando è l'elemento 0
         elif op.nome == "hw.wire":
             r = self._array(op.operandi[0])
+        elif op.nome == "hw.aggregate_constant":
+            r = ("create", self._tabella_costante(op))
         elif op.nome == "llhd.prb_net" and op.operandi[0] in self.defs \
                 and self.defs[op.operandi[0]].nome == "llhd.net":
             n_el, assegnati = self._rete(op.operandi[0])
@@ -614,6 +665,31 @@ class Convertitore:
         self.usate.add(id(op))
         self.array_memo[ssa] = r
         return r
+
+    def _tabella_costante(self, op):
+        """S8e: hw.aggregate_constant di un array piatto di interi -> elementi const (elemento 0 per primo).
+        Il primo campo è l'elemento più alto (come hw.array_create); i campi si scrivono 'v : iW', 'v', true, false."""
+        tipo = L.tipo_array(op.tipi_out[0])
+        dove = f"tabella costante alla riga MLIR {op.riga}"
+        if tipo is None:
+            raise ErroreConversione(f"{dove}: tipo {op.tipi_out[0]} non supportato, solo array piatti di interi (S8e)")
+        n, w = tipo
+        testo = (L.prop(op.proprieta, "fields") or "").strip()
+        if not (testo.startswith("[") and testo.endswith("]")) or "[" in testo[1:-1] or "{" in testo:
+            raise ErroreConversione(f"{dove}: campi {testo[:80]!r} non previsti (S8e)")
+        campi = [c.strip() for c in testo[1:-1].split(",")] if testo[1:-1].strip() else []
+        if len(campi) != n:
+            raise ErroreConversione(f"{dove}: {len(campi)} campi per {n} elementi (S8e)")
+        valori = []
+        for c in campi:
+            if c in ("true", "false"):
+                v = 1 if c == "true" else 0
+            elif re.fullmatch(r'-?[0-9]+(\s*:\s*i[0-9]+)?', c):
+                v = int(c.split(":")[0].strip())
+            else:
+                raise ErroreConversione(f"{dove}: campo {c!r} non previsto (S8e)")
+            valori.append(self.fnx.op("const", w, [], [v & ((1 << w) - 1)]))
+        return list(reversed(valori))
 
     # ---------- reti llhd.net rimaste dopo circt-opt (Q1) ----------
     def _costante(self, ssa):
@@ -878,6 +954,10 @@ class Convertitore:
                         f.scrivi(mid, en if en is not None else f.op("const", 1, [], [1]), i, v)
                     continue
                 d = self.val(op.operandi[0])
+                if op.risultati[0] in self.reg_asincroni:  # S8c-bis: al fronte, con il reset alto, prende v
+                    q, r_val, v_val = self.reg_asincroni[op.risultati[0]]
+                    f.prossimo(q, f.op("mux", f.larghezza(d), [r_val, v_val, d]))
+                    continue
                 if len(op.operandi) == 4:  # reset sincrono: mux(reset, valore, dato) (G4)
                     d = f.op("mux", f.larghezza(d), [self.val(op.operandi[2]), self.val(op.operandi[3]), d])
                 elif len(op.operandi) != 2:
@@ -920,7 +1000,12 @@ class Convertitore:
             if n.startswith(DIALETTI_SCARTABILI) or n in ("seq.from_clock", "seq.to_clock"):
                 scart[n] = scart.get(n, 0) + 1
                 continue
-            if n.startswith(("comb.", "hw.constant", "hw.array_", "hw.wire", "arith.select", "hw.bitcast")):
+            if n == "seq.firmem.read_port":
+                # S8f: porta di lettura che non serve a nessuno stato né uscita (non ha effetti: si scarta e si conta)
+                scart[n] = scart.get(n, 0) + 1
+                continue
+            if n.startswith(("comb.", "hw.constant", "hw.aggregate_constant", "hw.array_", "hw.wire", "arith.select",
+                             "hw.bitcast")):
                 # logica senza effetto su stato e uscite (serve solo ad assert/printf scartate)
                 scart[n] = scart.get(n, 0) + 1
                 continue
@@ -1007,9 +1092,13 @@ def main(argv):
     p.add_argument("-o", required=True)
     p.add_argument("--salva-mlir")
     p.add_argument("--annotazioni")
+    p.add_argument("--ignora-annotazioni-sconosciute", action="store_true",
+                   help="passa --disable-annotation-unknown a firtool (S8d); il Verilog per Verilator va fatto uguale")
     a = p.parse_args(argv)
     if a.strada == "verilog" and not a.top:
         p.error("la strada verilog vuole --top")
+    if a.ignora_annotazioni_sconosciute and a.strada != "firrtl":
+        p.error("--ignora-annotazioni-sconosciute vale solo per la strada firrtl")
     if a.strada != "verilog" and len(a.file) != 1:
         p.error(f"la strada {a.strada} vuole un solo file")
     info = {}
@@ -1017,7 +1106,7 @@ def main(argv):
         if a.strada == "verilog":
             testo, info = mlir_da_verilog([os.path.abspath(x) for x in a.file], a.top, a.D)
         elif a.strada == "firrtl":
-            testo, info = mlir_da_firrtl(a.file[0], a.annotazioni)
+            testo, info = mlir_da_firrtl(a.file[0], a.annotazioni, a.ignora_annotazioni_sconosciute)
         else:
             testo = open(a.file[0]).read()
         if a.salva_mlir:

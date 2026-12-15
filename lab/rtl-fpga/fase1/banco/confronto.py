@@ -8,7 +8,9 @@ Mappa dei nomi (S6, H5, I2, K3):
 - registro FNX-IR "a/b/r" -> Verilator "TOP.<top>.a.b.r"; i registri `interno` non si confrontano;
 - memoria strada Verilog: "TOP.<top>.<nome Verilog>", verso dell'indice dall'intervallo letto con VPI
   (crescente: elemento FNX = destra - i; decrescente: elemento FNX = i - destra);
-- memoria strada firtool: "...<istanza>.<nome>_ext.Memory", indice diretto.
+- memoria strada firtool: "...<istanza>.<nome>_ext.Memory", indice diretto;
+- strada firtool con `nomi` (S8g, banco/nomi_firtool.py): registri e memorie con i nomi finali di firtool (parole
+  riservate rinominate); un nome che non si traduce conta come mancante (H5).
 """
 import hashlib
 import os
@@ -24,20 +26,23 @@ class Differenza(Exception):
 
 
 class Mappa:
-    def __init__(self, fnx, top, regs_v, mems_v, strada):
+    def __init__(self, fnx, top, regs_v, mems_v, strada, nomi=None):
         self.regs = {}   # nome FNX -> nome Verilator
         self.mems = {}   # nome FNX -> (nome Verilator, funzione indice Verilog -> indice FNX)
         mancanti = []
         for d in fnx.regs.values():
             if d["interno"]:
                 continue
-            nv = f"TOP.{top}." + d["nome"].replace("/", ".")
-            if nv in regs_v:
+            nv = f"TOP.{top}." + d["nome"].replace("/", ".") if nomi is None else nomi.registro(top, d["nome"])
+            if nv is not None and nv in regs_v:
                 self.regs[d["nome"]] = nv
             else:
                 mancanti.append(d["nome"])
         for d in fnx.mems.values():
-            if strada == "firrtl":
+            if nomi is not None:  # S8g: nomi finali di firtool
+                nv = nomi.memoria(top, d["nome"])
+                cand = [nv] if nv is not None and nv in mems_v else []
+            elif strada == "firrtl":
                 fine = "." + d["nome"].replace("/", ".") + "_ext.Memory"
                 cand = [k for k in mems_v if k.endswith(fine) or k == f"TOP.{top}." + d["nome"].replace("/", ".")]
             else:
@@ -89,11 +94,11 @@ def _maschera(a, b, w):
     return ~(a ^ b) & ((1 << w) - 1)
 
 
-def confronta(interp, vl0, vl1, fnx, top, banco, cicli, strada="verilog", registro=None):
+def confronta(interp, vl0, vl1, fnx, top, banco, cicli, strada="verilog", registro=None, nomi=None):
     """Interprete contro due Verilator (x-assign 0 e 1, decisione P1). Solleva Differenza alla prima differenza su un
     bit che nei due Verilator non dipende da X. Ritorna un dizionario di risultati."""
     regs_v, mems_v = vl0.stato_grezzo()
-    mappa = Mappa(fnx, top, regs_v, mems_v, strada)
+    mappa = Mappa(fnx, top, regs_v, mems_v, strada, nomi)
     if mappa.mancanti:
         raise Differenza(f"copertura dei nomi sotto il 100% (H5): mancano in Verilator {mappa.mancanti}")
     prof = {d["nome"]: d["profondita"] for d in fnx.mems.values()}

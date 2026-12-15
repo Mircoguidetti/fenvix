@@ -5,9 +5,15 @@ Casi sulla strada firtool (FIRRTL -> firtool -> circt-opt -> converti.py; Verila
   F_LAT1M  lettura a latenza 1, dato vettore con maschera per corsia (I1, M1);
   F_RW2    porta lettura-scrittura e porta di lettura a latenza 2, con maschere (J1, I1, M1);
   F_RESET  registro con reset sincrono e registro senza reset (valore iniziale X: confronto libero, P1).
+  F_TABELLA tabelle costanti (hw.aggregate_constant) da 3, 1 e 64 bit con valori "negativi" (S8e);
+  F_LETTURA_MORTA(0) porta di lettura (latenza 1 e 0) che dopo l'appiattimento non serve a niente (S8f);
+  F_PAROLE nomi che firtool cambia (istanza reg, registri time e small, con small_1 già libero) (S8g);
+  F_DOPPIO_VAR, F_DOPPIA_ISTANZA nomi ambigui nel Verilog di firtool: il confronto deve fermarsi (H5, S8g);
+  F_ASYNC  registro con reset asincrono da porta, letto sia in uscita sia da un altro registro (S8c-bis).
   (Su questa versione di firtool il FIRRTL non ha "preset": la dichiarazione FIRRTL non conosce PresetAnnotation,
   MISURATO; il preset K2 si prova sulla strada Verilog, caso V_INIT.)
 Casi sulla strada Verilog (circt-verilog -> pulizia -> circt-opt -> converti.py; Verilator legge lo stesso file):
+  V_ASYNC  always @(posedge clk or posedge reset), letto in uscita e da un altro registro (S8c-bis);
   V_DIR    memorie con intervallo crescente [0:15], decrescente [15:0] e spostato [3:18] (K3);
   V_BYTE   scrittura di una parte di parola m[a][7:4] (M1 lato Verilog) e lettura combinatoria;
   V_INIT   valori iniziali `reg r = v` e `initial s = v` (preset, K2);
@@ -34,7 +40,8 @@ import converti  # noqa: E402
 import fnx as fnx_mod  # noqa: E402
 import interprete  # noqa: E402
 import verilator as V  # noqa: E402
-from confronto import confronta  # noqa: E402
+from confronto import Differenza, confronta  # noqa: E402
+import nomi_firtool  # noqa: E402
 
 TESTA = "FIRRTL version 4.0.0\n"
 
@@ -139,9 +146,259 @@ FIRRTL = {
     connect q, xor(q, a)
     connect p, q
 """, None),
+    "F_TABELLA": (TESTA + """circuit F_TABELLA :
+  public module F_TABELLA :
+    input clock : Clock
+    input a : UInt<2>
+    output o : UInt<3>
+    output b : UInt<1>
+    output g : UInt<64>
+    wire t : UInt<3>[4]
+    connect t[0], UInt<3>(1)
+    connect t[1], UInt<3>(2)
+    connect t[2], UInt<3>(4)
+    connect t[3], UInt<3>(7)
+    connect o, t[a]
+    wire u : UInt<1>[4]
+    connect u[0], UInt<1>(1)
+    connect u[1], UInt<1>(1)
+    connect u[2], UInt<1>(0)
+    connect u[3], UInt<1>(1)
+    connect b, u[a]
+    wire v : UInt<64>[4]
+    connect v[0], UInt<64>(0)
+    connect v[1], UInt<64>(0hffffffffffffffff)
+    connect v[2], UInt<64>(5)
+    connect v[3], UInt<64>(0h8000000000000000)
+    reg ra : UInt<2>, clock
+    connect ra, a
+    connect g, v[ra]
+""", None),
+    # S8f: Q istanziato due volte; q2 non usa il dato letto, che dopo l'appiattimento resta senza usi
+    "F_LETTURA_MORTA": (TESTA + """circuit F_LETTURA_MORTA :
+  module Q :
+    input clock : Clock
+    input a : UInt<2>
+    input d : UInt<8>
+    output q : UInt<8>
+    output s : UInt<8>
+    mem m :
+      data-type => UInt<8>
+      depth => 4
+      read-latency => 1
+      write-latency => 1
+      reader => r
+      writer => w
+      read-under-write => undefined
+    connect m.w.addr, a
+    connect m.w.en, UInt<1>(1)
+    connect m.w.clk, clock
+    connect m.w.data, d
+    connect m.w.mask, UInt<1>(1)
+    connect m.r.addr, a
+    connect m.r.en, UInt<1>(1)
+    connect m.r.clk, clock
+    connect q, m.r.data
+    regreset rr : UInt<8>, clock, UInt<1>(0), UInt<8>(0)
+    connect rr, d
+    connect s, rr
+  public module F_LETTURA_MORTA :
+    input clock : Clock
+    input reset : UInt<1>
+    input a : UInt<2>
+    input d : UInt<8>
+    output o : UInt<8>
+    output p : UInt<8>
+    inst q1 of Q
+    inst q2 of Q
+    connect q1.clock, clock
+    connect q2.clock, clock
+    connect q1.a, a
+    connect q2.a, a
+    connect q1.d, d
+    connect q2.d, d
+    connect o, q1.q
+    connect p, q2.s
+""", None),
+    "F_LETTURA_MORTA0": (TESTA + """circuit F_LETTURA_MORTA0 :
+  module Q :
+    input clock : Clock
+    input a : UInt<2>
+    input d : UInt<8>
+    output q : UInt<8>
+    output s : UInt<8>
+    mem m :
+      data-type => UInt<8>
+      depth => 4
+      read-latency => 0
+      write-latency => 1
+      reader => r
+      writer => w
+      read-under-write => undefined
+    connect m.w.addr, a
+    connect m.w.en, UInt<1>(1)
+    connect m.w.clk, clock
+    connect m.w.data, d
+    connect m.w.mask, UInt<1>(1)
+    connect m.r.addr, a
+    connect m.r.en, UInt<1>(1)
+    connect m.r.clk, clock
+    connect q, m.r.data
+    regreset rr : UInt<8>, clock, UInt<1>(0), UInt<8>(0)
+    connect rr, d
+    connect s, rr
+  public module F_LETTURA_MORTA0 :
+    input clock : Clock
+    input reset : UInt<1>
+    input a : UInt<2>
+    input d : UInt<8>
+    output o : UInt<8>
+    output p : UInt<8>
+    inst q1 of Q
+    inst q2 of Q
+    connect q1.clock, clock
+    connect q2.clock, clock
+    connect q1.a, a
+    connect q2.a, a
+    connect q1.d, d
+    connect q2.d, d
+    connect o, q1.q
+    connect p, q2.s
+""", None),
+    # S8g: nomi che firtool cambia (parole riservate), anche con un nome già libero (small_1) e una memoria in un'istanza
+    "F_PAROLE": (TESTA + """circuit F_PAROLE :
+  module S :
+    input clock : Clock
+    input a : UInt<2>
+    input d : UInt<8>
+    output q : UInt<8>
+    output t : UInt<8>
+    mem m :
+      data-type => UInt<8>
+      depth => 4
+      read-latency => 1
+      write-latency => 1
+      reader => r
+      writer => w
+      read-under-write => undefined
+    connect m.w.addr, a
+    connect m.w.en, UInt<1>(1)
+    connect m.w.clk, clock
+    connect m.w.data, d
+    connect m.w.mask, UInt<1>(1)
+    connect m.r.addr, a
+    connect m.r.en, UInt<1>(1)
+    connect m.r.clk, clock
+    connect q, m.r.data
+    reg time : UInt<8>, clock
+    connect time, add(d, UInt<8>(3))
+    connect t, time
+  public module F_PAROLE :
+    input clock : Clock
+    input a : UInt<2>
+    input d : UInt<8>
+    output o : UInt<8>
+    output p : UInt<8>
+    output s : UInt<8>
+    output u : UInt<8>
+    inst reg of S
+    connect reg.clock, clock
+    connect reg.a, a
+    connect reg.d, d
+    connect o, reg.q
+    connect p, reg.t
+    reg small : UInt<8>, clock
+    connect small, add(d, UInt<8>(1))
+    reg small_1 : UInt<8>, clock
+    connect small_1, xor(d, UInt<8>(90))
+    connect s, small
+    connect u, small_1
+""", None),
+    # S8g (revisore): registro con lo stesso nome di due variabili temporanee di firtool
+    "F_DOPPIO_VAR": (TESTA + """circuit F_DOPPIO_VAR :
+  public module F_DOPPIO_VAR :
+    input clock : Clock
+    input idx : UInt<2>
+    input d : UInt<8>
+    output o : UInt<8>
+    output o2 : UInt<8>
+    wire v : UInt<8>[4]
+    connect v[0], d
+    connect v[1], not(d)
+    connect v[2], UInt<8>(3)
+    connect v[3], UInt<8>(5)
+    reg casez_tmp : UInt<8>, clock
+    connect casez_tmp, v[idx]
+    connect o, casez_tmp
+    wire w : UInt<8>[4]
+    connect w[0], casez_tmp
+    connect w[1], d
+    connect w[2], UInt<8>(7)
+    connect w[3], UInt<8>(9)
+    connect o2, w[idx]
+""", None),
+    # S8g (revisore): istanza dell'utente chiamata come l'istanza della memoria (m_ext)
+    "F_DOPPIA_ISTANZA": (TESTA + """circuit F_DOPPIA_ISTANZA :
+  module Sub :
+    input clock : Clock
+    input d : UInt<8>
+    output q : UInt<8>
+    reg r : UInt<8>, clock
+    connect r, d
+    connect q, r
+  public module F_DOPPIA_ISTANZA :
+    input clock : Clock
+    input a : UInt<2>
+    input d : UInt<8>
+    input we : UInt<1>
+    output o : UInt<8>
+    output o2 : UInt<8>
+    inst m_ext of Sub
+    connect m_ext.clock, clock
+    connect m_ext.d, d
+    connect o2, m_ext.q
+    mem m :
+      data-type => UInt<8>
+      depth => 4
+      read-latency => 1
+      write-latency => 1
+      reader => r
+      writer => w
+      read-under-write => undefined
+    connect m.r.addr, a
+    connect m.r.en, UInt<1>(1)
+    connect m.r.clk, clock
+    connect o, m.r.data
+    connect m.w.addr, a
+    connect m.w.en, we
+    connect m.w.clk, clock
+    connect m.w.data, d
+    connect m.w.mask, UInt<1>(1)
+""", None),
+    "F_ASYNC": (TESTA + """circuit F_ASYNC :
+  public module F_ASYNC :
+    input clock : Clock
+    input reset : AsyncReset
+    input a : UInt<8>
+    output o : UInt<8>
+    output s : UInt<8>
+    regreset r : UInt<8>, clock, reset, UInt<8>(5)
+    connect r, add(r, a)
+    connect o, r
+    reg t : UInt<8>, clock
+    connect t, xor(r, a)
+    connect s, t
+""", None),
 }
 
 VERILOG = {
+    "V_ASYNC": """module V_ASYNC(input clk, input reset, input [7:0] a, output reg [7:0] r, output reg [7:0] s);
+  always @(posedge clk or posedge reset)
+    if (reset) r <= 8'd5;
+    else r <= r + a;
+  always @(posedge clk) s <= r ^ a;
+endmodule
+""",
     "V_DIR": """module V_DIR(input clk, input we, input [3:0] wa, ra, input [7:0] wd,
   output [7:0] o_asc, o_desc, o_off, output reg [7:0] q_asc);
   reg [7:0] m_asc [0:15];
@@ -311,6 +568,11 @@ def firtool_sv(f_fir, anno, f_sv):
 
 # Nomi che restano X in Verilator per tutta la prova, per scelta del caso (registri senza reset né valore iniziale).
 MAI_STRETTI_PERMESSI = {"F_RESET": {"q", "uscita p"}}
+# S8g: casi in cui un nome FNX-IR è ambiguo nel Verilog di firtool: il confronto deve fermarsi (H5) su quel nome
+FERMATI_DA_H5 = {"F_DOPPIO_VAR": "casez_tmp", "F_DOPPIA_ISTANZA": "m_ext/r"}
+# S8f: porte di lettura scartate attese, e memorie che devono restare (la memoria con la porta scartata si confronta)
+SCARTATE_ATTESE = {"F_LETTURA_MORTA": {"seq.firmem.read_port": 1}, "F_LETTURA_MORTA0": {"seq.firmem.read_port": 1}}
+MEMORIE_ATTESE = {"F_LETTURA_MORTA": 2, "F_LETTURA_MORTA0": 2}
 # Avvisi attesi per caso (tutti gli altri casi: nessun avviso).
 # V_DIR: m_off ha l'indice ra + 3 a 5 bit su 16 elementi (sempre dentro, ma CIRCT lo restringe: avviso H6 prudente).
 # avvisi attesi per caso: un pezzo di testo per ogni avviso, nello stesso numero (rapporto 16: non solo il conto)
@@ -318,7 +580,7 @@ AVVISI_ATTESI = {"V_PEZZI": ["registro senza nome"] * 3,
                  "V_DIR": ["m_off: lettura con un indice", "m_off: scrittura con un indice"]}
 
 
-def prova(nome, strada, file_v, testo_mlir, cartella, cicli, esito):
+def prova(nome, strada, file_v, testo_mlir, cartella, cicli, esito, nomi=None):
     fnx, rapporto = converti.converti_testo(testo_mlir, strada)
     # andata e ritorno del testo (contratto FNX-IR): il modo "tabella" gira sul modello riletto dal testo
     testo = fnx.testo()
@@ -335,8 +597,25 @@ def prova(nome, strada, file_v, testo_mlir, cartella, cicli, esito):
         vl0 = V.ModelloVerilator(so0, nome, ingr, usc, fnx.clock)
         vl1 = V.ModelloVerilator(so1, nome, ingr, usc, fnx.clock, rand_reset=1)
         modello = fnx if modo == "generato" else riletto
+        if nome in FERMATI_DA_H5:  # S8g: nome ambiguo nel Verilog di firtool: la prova deve fermarsi (H5)
+            try:
+                confronta(interprete.Interprete(modello, modo), vl0, vl1, fnx, nome, BancoGenerico(ingr, 7), cicli,
+                          strada="firrtl", nomi=nomi)
+            except Differenza as e:
+                if "H5" not in str(e) or FERMATI_DA_H5[nome] not in str(e):
+                    raise
+                vl0.chiudi()
+                vl1.chiudi()
+                esito.append(f"{nome:9s} {modo:8s}: fermato da H5 come atteso ({str(e)[:120]})")
+                print(esito[-1], flush=True)
+                continue
+            raise RuntimeError(f"{nome}: il confronto doveva fermarsi per un nome ambiguo (S8g)")
         r = confronta(interprete.Interprete(modello, modo), vl0, vl1, fnx, nome, BancoGenerico(ingr, 7), cicli,
-                      strada="firrtl" if strada == "firrtl" else "verilog")
+                      strada="firrtl" if strada == "firrtl" else "verilog", nomi=nomi)
+        if nome in SCARTATE_ATTESE and any(rapporto["scartate"].get(k) != v for k, v in SCARTATE_ATTESE[nome].items()):
+            raise RuntimeError(f"{nome}: scartate {rapporto['scartate']}, attese {SCARTATE_ATTESE[nome]}")
+        if nome in MEMORIE_ATTESE and len(fnx.mems) != MEMORIE_ATTESE[nome]:
+            raise RuntimeError(f"{nome}: {len(fnx.mems)} memorie, attese {MEMORIE_ATTESE[nome]}")
         attesi = AVVISI_ATTESI.get(nome, [])
         if len(rapporto["avvisi"]) != len(attesi) or any(sum(a in x for x in rapporto["avvisi"]) !=
                                                          attesi.count(a) for a in attesi):
@@ -376,7 +655,7 @@ def main():
         f_sv = os.path.join(c, nome + ".sv")
         firtool_sv(f_fir, f_anno, f_sv)
         mlir, _ = converti.mlir_da_firrtl(f_fir, f_anno)
-        prova(nome, "firrtl", f_sv, mlir, c, a.cicli, esito)
+        prova(nome, "firrtl", f_sv, mlir, c, a.cicli, esito, nomi=nomi_firtool.leggi(f_fir, f_anno))  # S8g
     for nome, testo in VERILOG.items():
         if a.solo and nome != a.solo:
             continue

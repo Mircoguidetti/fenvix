@@ -43,6 +43,9 @@ Q2d 12:30, MISURATO da git); dalle righe 18 in poi l'orario è quello di `gstack
 | 30 | 14:15 | plan-eng-review | S8b: configurazione e modulo principale nostri (`rocket/FnxRocket.scala`) compilati contro rocket-chip | S8b | revisore giro 2: NON PULITO (1 ALTO: `AsyncResetReg` resta sempre nelle interruzioni) | 10 min + revisore 1,9 min |
 | 31 | 14:10 | plan-eng-review | S8c: reset asincrono tradotto con `mux` sulla lettura e sul `next`, solo se il reset dipende solo da ingressi | S8c (rapporto **prima** del codice) | revisore giro 3: NON PULITO (1 ALTO: `v` non costante; 1 MEDIO: reset attivo basso al ciclo 0) | 8 min |
 | 32 | 14:25 | plan-eng-review | S8c-bis (reset asincrono solo da porta, attivo alto, valore costante) e S8d (opzione esplicita per le annotazioni sconosciute di Chisel) | S8c-bis, S8d | revisore giro 4: PULITO (0 rilievi; ha provato lo schema contro le due Verilator con il banco, 200 sequenze casuali, reset alto al ciclo 0: 0 errori; S8d uguale byte per byte al file senza le 3 classi) | 12 min |
+| 33 | 14:35 | plan-eng-review | S8e: tabelle costanti (`hw.aggregate_constant`) trovate in Rocket piccolo, tradotte come `hw.array_create` | S8e | revisore giro 5: PULITO (1 BASSO: campi true/false e senza `: iW`, aggiunti al piano e ai test) | 6 min + revisore 1 min |
+| 34 | 14:45 | plan-eng-review | S8f: porte di lettura che non servono a niente (2 in Rocket piccolo) scartate e contate | S8f | revisore giro 6: PULITO (1 MEDIO: test da rifare con due istanze, fatto) | 5 min + revisore 2 min |
+| 35 | 14:55 | plan-eng-review | S8g: nomi cambiati da firtool (parole riservate) letti da `hw.verilogName` per il confronto | S8g | revisore giro 7: PULITO (1 MEDIO: nomi doppi nello stesso modulo; 1 BASSO: istanza `c_ext` dell'utente; corretti con test) | 8 min + revisore 2,5 min |
 
 Rapporti completi: `docs/rtl-fpga/fase1/gstack/`.
 

@@ -159,3 +159,90 @@ Revisore giro 4: **PULITO**, 0 rilievi. Ha provato lo schema contro le due Veril
 reset alto al ciclo 0, a metà prova e 200 sequenze casuali da 30 cicli: 0 errori (MISURATO dal revisore); togliendo
 il mux sulla lettura la prova si ferma al ciclo 0, quindi Verilator vede il fronte 0→1 e il piano B del ciclo 0 non
 serve. S8d: uscita di firtool con l'opzione identica byte per byte a quella con le 3 classi tolte a mano.
+
+## Aggiunta durante la conversione di Rocket piccolo: decisione S8e, tabelle costanti
+
+Fatto (MISURATO il 15/12): con S8c-bis e S8d il convertitore si ferma su Rocket piccolo a `hw.aggregate_constant`
+(5 nel modulo appiattito: tabelle costanti, per esempio una di 32 elementi da 2 bit). Prova minima: un FIRRTL con
+`wire t : UInt<3>[4]` di costanti 1, 2, 4, 7 letto con `t[a]` dà `hw.aggregate_constant [-1 : i3, -4 : i3, 2 : i3,
+1 : i3]`: il **primo** campo è l'elemento più alto (3) e i valori possono essere scritti negativi (−1 = 7, −4 = 4),
+come per `hw.array_create` che il convertitore già tratta (l'ultimo operando è l'elemento 0).
+
+- **S8e (scelta):** `hw.aggregate_constant` di tipo `!hw.array<N x iW>` (array piatto di interi) diventa la stessa
+  forma di `hw.array_create`: N `const` di W bit (valore preso modulo 2^W), in ordine rovesciato. Ogni altro tipo
+  (array di array, struct) o un numero di campi diverso da N ferma la conversione. Nessuna operazione nuova in FNX-IR.
+- Test: un caso FIRRTL con tabella costante letta con indice variabile e una con valori "negativi", contro le due
+  Verilator (test_memorie, `F_TABELLA`); un caso di errore con una tabella di array (se firtool la produce, altrimenti
+  test sul testo MLIR scritto a mano).
+- Alternative scartate: far scomporre la tabella a firtool con altre opzioni (nessuna opzione di firtool 1.165 lo
+  garantisce senza cambiare il resto della strada).
+- Deciso da Claude, da rivedere.
+
+Revisore S8e (giro 5): **PULITO**, 1 BASSO: i campi si scrivono anche come `true`/`false` (tabelle di 1 bit) e senza
+`: iW` (in Rocket, tabella `!hw.array<512xi64>`). Corretto nel piano: ogni campo si legge come `_costante` (true,
+false, oppure il numero prima di `:`), poi modulo 2^W; test in più: tabella `UInt<1>[4]` non simmetrica e tabella
+`UInt<64>[4]` con 0xFFFFFFFFFFFFFFFF.
+
+## Aggiunta: decisione S8f, porte di lettura non usate
+
+Fatto (MISURATO il 15/12, prova con una copia del convertitore in `/tmp` che conta invece di fermarsi): dopo S8e,
+Rocket piccolo si ferma solo su **2** `seq.firmem.read_port` il cui risultato va solo in logica già scartata
+(`comb.extract` che nessuno usa: per esempio `io_deq_bits_extra_id` di una coda). Il resto si converte: 14.252
+operazioni, 719 registri, 41 memorie, 1 ingresso (`reset`), 1 uscita (`vivo`), 0 s e 0,05 GB per la sola conversione
+(MISURATO).
+
+- **S8f (scelta):** una `seq.firmem.read_port` che, finita la conversione, non è servita a nessuno stato né uscita si
+  scarta come la logica combinatoria morta, e si conta nel rapporto (`scartate`). Motivo: in FIRRTL e in CIRCT la
+  porta di lettura non ha effetti (non scrive la memoria né altro stato); i suoi eventuali registri di latenza nel
+  Verilog di firtool non hanno una copia FNX-IR e non vengono confrontati. `seq.firmem.read_write_port` e
+  `seq.firmem.write_port` restano sempre convertite (scrivono).
+- Test: un FIRRTL con una porta di lettura (latenza 0 e latenza 1) il cui dato non arriva a uscite né registri:
+  converte, il rapporto conta la porta scartata, confronto con le due Verilator uguale (`F_LETTURA_MORTA` in
+  test_memorie).
+- Alternativa scartata: chiedere a firtool di togliere la porta (non c'è un'opzione che lo garantisca; dipende dalle
+  sue ottimizzazioni).
+- Deciso da Claude, da rivedere.
+
+Revisore S8f (giro 6): **PULITO**, 1 MEDIO: il test pensato (una sola memoria con la lettura morta) non prova niente,
+perché firtool toglie tutta la memoria. Corretto: `F_LETTURA_MORTA` e `F_LETTURA_MORTA0` usano un modulo con la
+memoria istanziato due volte, e il test controlla che il rapporto conti 1 porta scartata e che le 2 memorie restino
+confrontate (MISURATO: 3000 cicli uguali, latenza 1 e 0).
+
+## Aggiunta: decisione S8g, nomi che firtool cambia nel Verilog
+
+Fatto (MISURATO il 15/12, `prova_rocket.py` su Rocket piccolo, 2000 cicli chiesti): il confronto si ferma prima del
+ciclo 0 per copertura dei nomi (H5): 6 registri FNX-IR non si trovano in Verilator. Motivo letto nel Verilog e
+nell'uscita `firtool --ir-verilog`: firtool cambia i nomi che sono parole riservate di SystemVerilog aggiungendo
+`_0` (o il primo numero libero), sia ai registri sia alle istanze:
+- `csr/small`, `csr/large` → `small_0`, `large_0` (in Verilog `small` e `large` sono parole riservate; il secondo
+  contatore era già `small_1`, quindi aggiungere `_0` "a occhio" non basta);
+- `clint/time` → `time_0`;
+- `ibus_intsource/reg/reg` → istanza `reg_0`, registro `reg_0` (anche il nome dell'istanza cambia).
+firtool scrive il nome finale nell'attributo `hw.verilogName` (4.129 volte in Rocket piccolo), accanto al nome
+originale (`instanceName` per le istanze, `name` per le `sv.var`), nell'uscita `--ir-verilog --mlir-print-op-generic`.
+
+- **S8g (scelta):** per la strada firtool il banco legge i nomi finali da firtool stesso (strumento non modificato, una
+  chiamata in più con le stesse opzioni e `--ir-verilog --mlir-print-op-generic`) in un file nostro
+  (`banco/nomi_firtool.py`): per ogni modulo, istanza → (nome Verilog, modulo figlio) e variabile → nome Verilog.
+  Il nome FNX-IR `a/b/c` si traduce passo per passo dal modulo principale: `a` e `b` come istanze, `c` come variabile
+  (registri) o come istanza della memoria `c_ext` (memorie). `confronta` riceve la traduzione come argomento in più;
+  senza, tutto resta come prima. Un nome che non si traduce resta com'è: se manca anche in Verilator, la copertura H5
+  ferma la prova come oggi (nessun nome confrontato con l'oggetto sbagliato in silenzio).
+- Test: un FIRRTL con registri e un'istanza chiamati come parole riservate (`reg`, `time`, `small`, più un `small_1`
+  già esistente) e una memoria dentro un'istanza chiamata `reg`: copertura 100% e cicli uguali con le due Verilator
+  (`F_PAROLE` in test_memorie); poi Rocket piccolo.
+- Alternative scartate: aggiungere `_0` nel banco quando il nome è una parola riservata (sbaglia con `small_1`, come
+  visto); cambiare i nomi nel FIRRTL prima di firtool (filtro nostro sul sorgente, più fragile e cambia i nomi FNX-IR).
+- Deciso da Claude, da rivedere.
+
+Revisore S8g (giro 7): **PULITO**, 1 MEDIO e 1 BASSO, corretti:
+- MEDIO: nello stesso modulo più `sv.var` possono avere lo stesso `name` (in Rocket piccolo 18 moduli, con
+  `casez_tmp` e nomi vuoti, nessuno un registro): con una tabella semplice un registro `casez_tmp` finiva su
+  `casez_tmp_1`, un temporaneo che in Verilator esiste, e si confrontava l'oggetto sbagliato. Corretto: un nome che
+  compare più volte nello stesso modulo (variabile o istanza) **non si traduce** e conta come mancante (H5 ferma la
+  prova); nessuna ricaduta sul nome originale. Test `F_DOPPIO_VAR`: la prova si ferma su `casez_tmp` (MISURATO).
+- BASSO: un'istanza dell'utente chiamata `m_ext` accanto alla memoria `m`: per la memoria si sceglie solo l'istanza
+  il cui modulo contiene la variabile `Memory`; il registro dentro l'istanza dell'utente resta ambiguo e ferma la
+  prova (fermata a torto ma non silenziosa, accettata). Test `F_DOPPIA_ISTANZA` (MISURATO: si ferma su `m_ext/r`).
+- Tutte le prove FIRRTL di test_memorie ora usano la traduzione S8g. `F_PAROLE`: 3000 cicli uguali con `reg_0`,
+  `time_0`, `small_0` e `small_1` (MISURATO).
