@@ -110,3 +110,52 @@ valore di reset appena il reset sale, senza aspettare il fronte, e lo tiene finc
 - Alternative scartate: operazione nuova `areg` in FNX-IR (cambia il contratto per tutte le fasi, senza bisogno);
   togliere le interruzioni da Rocket (non si può, revisore).
 - Deciso da Claude, da rivedere.
+
+## Aggiunta dopo il revisore (giro 3: NON PULITO, 1 ALTO, 1 MEDIO): decisioni S8c-bis e S8d
+
+Rilievi del giro 3 (provati dal revisore): **ALTO**, con un valore di reset `v` non costante (per esempio un altro
+segnale) lo schema `mux(r, v, q)` sbaglia, perché Verilog prende `v` solo al momento del reset, mentre il mux lo
+segue sempre; **MEDIO**, con il reset attivo basso, al ciclo 0 Verilator vede un fronte del reset che il banco non
+copia e i valori non tornano.
+
+Fatti nuovi su Rocket piccolo (MISURATI il 15/12 su questa macchina, `FnxTinyConfig`, `gen-tiny/`):
+- elaborazione Chisel: uscita 0, 4 s, 0,40 GB al massimo; `.fir` di 8,06 MB, 178 annotazioni;
+- `firtool --ir-hw` (con l'opzione di S8d qui sotto): 1 s, 0,12 GB; poi `circt-opt --hw-flatten-modules`: meno di
+  1 s, 0,07 GB; resta 1 modulo;
+- registri con reset asincrono dopo l'appiattimento: **3** (`ldut/ibus_intsource/reg/reg`,
+  `ldut/clint_domain/intsource/reg/reg`, `ldut/plic_domain/intsource/reg/reg`); in tutti e 3 il reset è
+  **direttamente la porta `%reset`** del modulo e il valore è una costante (`%c0_i2`, `%false`);
+- moduli esterni (`hw.module.extern`): 0; 635 `seq.firreg` in tutto (prima dell'appiattimento).
+
+- **S8c-bis (scelta, restringe S8c):** il convertitore accetta `seq.firreg ... reset async %r, %v` solo se
+  1. `%v` è il risultato di un `hw.constant` (altrimenti errore: "valore di reset asincrono non costante");
+  2. `%r` è **direttamente una porta di ingresso** del modulo appiattito, attiva alta (niente `comb.xor`, niente
+     altra logica: altrimenti errore "reset asincrono non preso direttamente da un ingresso").
+  Il resto di S8c resta uguale (`next q = mux(r, v, d)`, ogni lettura di `q` diventa `mux(r, v, q)`). Con queste due
+  condizioni il reset cambia solo quando il banco mette gli ingressi e il valore è sempre lo stesso: lo schema copia
+  Verilog in ogni ciclo. Rocket rientra tutto (fatti sopra).
+- Ciclo 0: i ingressi di Verilator partono da 0; se il banco mette il reset alto già al ciclo 0, Verilator vede un
+  fronte 0→1 e il registro prende `v`, come il nostro mux. Il test lo prova con il reset alto al ciclo 0 e anche con
+  il reset che sale e scende a metà prova. **Piano B** se al ciclo 0 non torna: il banco tiene il reset basso al
+  ciclo 0 (scelta del banco, non del convertitore), scritto nel contratto.
+- Reset attivo basso: si ferma la conversione (prima S8c lo accettava). Non serve a Rocket; se servirà, si decide
+  con un passo nuovo.
+- **S8d (scelta):** firtool 1.165 si ferma su 3 classi di annotazioni che non conosce (MISURATO: 9
+  `EnumVecAnnotation`, 1 `EnumDefAnnotation` di Chisel, 1 `firrtl.options.TargetDirAnnotation`: nomi degli enum per
+  il debug e la cartella di uscita, non cambiano l'hardware). rocket-chip stesso chiama firtool con `--disable-annotation-unknown` (`build.sc` righe
+  193 e 222, letto). Il convertitore aggiunge un'opzione **esplicita** `--ignora-annotazioni-sconosciute` che passa
+  quella stessa opzione a firtool (strumento non modificato) e stampa nel rapporto il conteggio delle annotazioni per
+  classe; senza l'opzione resta tutto come prima (errore). Verilator riceve il Verilog dallo stesso firtool con le
+  stesse opzioni.
+  Alternative scartate: togliere noi le annotazioni dal file (un filtro nostro che può sbagliare più dell'opzione di
+  firtool); passare l'opzione sempre (toglierebbe l'errore anche dove serve).
+- Test: casi Verilog e FIRRTL con reset asincrono attivo alto da porta e valore costante (devono essere uguali a
+  Verilator, reset alto al ciclo 0 e a metà); valore non costante, reset da registro, reset attivo basso: la
+  conversione si ferma con il messaggio giusto; FIRRTL con un'annotazione sconosciuta: errore senza l'opzione,
+  conversione con l'opzione.
+- Deciso da Claude, da rivedere.
+
+Revisore giro 4: **PULITO**, 0 rilievi. Ha provato lo schema contro le due Verilator del banco (x-assign 0 e 1) con
+reset alto al ciclo 0, a metà prova e 200 sequenze casuali da 30 cicli: 0 errori (MISURATO dal revisore); togliendo
+il mux sulla lettura la prova si ferma al ciclo 0, quindi Verilator vede il fronte 0→1 e il piano B del ciclo 0 non
+serve. S8d: uscita di firtool con l'opzione identica byte per byte a quella con le 3 classi tolte a mano.
