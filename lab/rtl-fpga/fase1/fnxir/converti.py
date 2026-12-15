@@ -61,54 +61,67 @@ def togli_coroutine_vuote(testo):
     return "\n".join(righe), tolte
 
 
+def _argomenti_circt_verilog(file_v, definizioni):
+    """Cartelle di inclusione e define: gli stessi per il preprocessore (Q2f) e per la conversione."""
+    cartelle = sorted({os.path.dirname(os.path.abspath(x)) for x in file_v})
+    return [*[f"-I{c}" for c in cartelle], *[f"--isystem={c}" for c in cartelle],
+            *[f"-D{d}" for d in definizioni], *file_v]
+
+
 def valori_iniziali_non_supportati(file_v, top, definizioni=()):
     """Q2d: valori iniziali dati nella dichiarazione che circt-verilog 1.165 perde (MISURATO): porte
     (`output reg q = v`), variabili di un'interface, array unpacked, tipi non interi. Si leggono dall'albero di
-    Verilator (`--json-only`, strumento non modificato, che ha già risolto include, macro e define): ogni variabile con
-    valore iniziale nella dichiarazione (`hasUserInit`) deve essere una variabile semplice (intero o enum) dentro un
-    modulo; altrimenti è nella lista. `VERILATOR` non è definito, come per circt-verilog.
+    Verilator (`--json-only`, strumento non modificato): ogni variabile con valore iniziale nella dichiarazione
+    (`hasUserInit`) deve essere una variabile semplice (intero o enum) dentro un modulo; altrimenti è nella lista.
     Q2e: le variabili statiche locali di blocchi procedurali e funzioni/task circt-verilog non le tiene come stato
-    (MISURATO, revisore giro 5): valore iniziale vietato, e permesse solo se scritte tutte prima di essere lette."""
+    (MISURATO, revisore giro 5): valore iniziale vietato, e permesse solo se scritte tutte prima di essere lette.
+    Q2f: Verilator legge il testo **dopo il preprocessore di circt-verilog** (`circt-verilog -E`, stessi -I e -D
+    della conversione): macro, `ifdef` e include sono risolti come li risolve circt-verilog."""
     import json
     import tempfile
     base = os.environ.get("FNX_STRUMENTI", "/home/claude/strumenti")
-    cartelle = sorted({os.path.dirname(os.path.abspath(x)) for x in file_v})
+    testo = _esegui([_strumento("circt-verilog"), "-E", *_argomenti_circt_verilog(file_v, definizioni)])
     with tempfile.TemporaryDirectory(prefix="fnx_vl_") as tmp:
-        _esegui([os.path.join(base, "inst", "bin", "verilator"), "--json-only", "-UVERILATOR", "-Wno-fatal",
-                 "-Wno-lint", "-Wno-style", "--top-module", top, "-Mdir", tmp,
-                 *[f"+incdir+{c}" for c in cartelle], *[f"-D{d}" for d in definizioni],
-                 *[os.path.abspath(x) for x in file_v]])
+        unico = os.path.join(tmp, "preprocessato_da_circt.sv")
+        with open(unico, "w") as f:
+            f.write(testo)
+        _esegui([os.path.join(base, "inst", "bin", "verilator"), "--json-only", "-Wno-fatal", "-Wno-lint",
+                 "-Wno-style", "--top-module", top, "-Mdir", tmp, unico])
         nomi = [x for x in os.listdir(tmp) if x.endswith(".tree.json")]
         if len(nomi) != 1:
             raise ErroreConversione(f"Verilator --json-only: atteso un file .tree.json, trovati {nomi}")
         with open(os.path.join(tmp, nomi[0])) as f:
             albero = json.load(f)
-    per_indirizzo, variabili, locali = {}, [], []
-
-    def visita(n, contenitore, genitore):
-        if isinstance(n, dict):
-            if "addr" in n:
-                per_indirizzo[n["addr"]] = n
-            if n.get("type") in ("MODULE", "IFACE", "FUNC", "TASK"):
-                contenitore = n
-            if n.get("type") == "VAR" and (genitore or {}).get("type") not in ("MODULE", "IFACE", "GENBLOCK",
-                                                                               "PACKAGE", None):
-                # Q2e: variabile locale di un blocco procedurale o di una funzione/task
-                if str(n.get("lifetime", "")).startswith("VSTATIC") and n.get("varType") == "VAR" \
-                        and not n.get("isFuncReturn"):
-                    locali.append((n, contenitore, genitore))
-            # solo variabili e porte di modulo/interface: parametri, fili (assegnamento continuo) e argomenti di
-            # funzioni e task (valore predefinito) non sono stati iniziali
-            elif n.get("type") == "VAR" and n.get("hasUserInit") and n.get("varType") in ("VAR", "PORT") \
-                    and (contenitore or {}).get("type") in ("MODULE", "IFACE"):
-                variabili.append((n, contenitore))
-            for v in n.values():
-                visita(v, contenitore, n if isinstance(v, list) else genitore)
-        elif isinstance(n, list):
-            for x in n:
-                visita(x, contenitore, genitore)
-
-    visita(albero, None, None)
+    per_indirizzo, variabili, locali, totali = {}, [], [], {}
+    # visita senza ricorsione (Q2f): (nodo, contenitore, genitore)
+    pila = [(albero, None, None)]
+    while pila:
+        n, contenitore, genitore = pila.pop()
+        if isinstance(n, list):
+            pila.extend((x, contenitore, genitore) for x in n)
+            continue
+        if not isinstance(n, dict):
+            continue
+        t = n.get("type")
+        if "addr" in n:
+            per_indirizzo[n["addr"]] = n
+        if t in ("VARREF", "VARXREF"):
+            totali[n.get("varp")] = totali.get(n.get("varp"), 0) + 1
+        if t in ("MODULE", "IFACE", "FUNC", "TASK"):
+            contenitore = n
+        if t == "VAR" and (genitore or {}).get("type") not in ("MODULE", "IFACE", "GENBLOCK", "PACKAGE", None):
+            # Q2e: variabile locale di un blocco procedurale o di una funzione/task
+            if str(n.get("lifetime", "")).startswith("VSTATIC") and n.get("varType") == "VAR" \
+                    and not n.get("isFuncReturn"):
+                locali.append((n, contenitore, genitore))
+        # solo variabili e porte di modulo/interface: parametri, fili (assegnamento continuo) e argomenti di
+        # funzioni e task (valore predefinito) non sono stati iniziali
+        elif t == "VAR" and n.get("hasUserInit") and n.get("varType") in ("VAR", "PORT") \
+                and (contenitore or {}).get("type") in ("MODULE", "IFACE"):
+            variabili.append((n, contenitore))
+        for v in n.values():
+            if isinstance(v, (dict, list)):
+                pila.append((v, contenitore, n if isinstance(v, list) else genitore))
     trovati = []
     for var, cont in variabili:
         tipo = per_indirizzo.get(var.get("dtypep"), {})
@@ -121,43 +134,62 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
             trovati.append(f"{dove}: valore iniziale su una variabile di interface")
         elif tipo.get("type") not in ("BASICDTYPE", "ENUMDTYPE"):
             trovati.append(f"{dove}: valore iniziale su un tipo {tipo.get('type', '?')}")
+    nel_blocco, per_istruzione = {}, {}
     for var, cont, blocco in locali:
         dove = f"{(cont or {}).get('name', '?')}.{var.get('origName', var.get('name'))} ({var.get('loc', '?')})"
+        indirizzo = var.get("addr")
+        if id(blocco) not in nel_blocco:
+            nel_blocco[id(blocco)] = _riferimenti(blocco)
         if var.get("hasUserInit"):
             trovati.append(f"{dove}: valore iniziale su una variabile statica locale")
-        elif _riferimenti(albero, var.get("addr")) != _riferimenti(blocco, var.get("addr")):
+        elif totali.get(indirizzo, 0) != nel_blocco[id(blocco)].get(indirizzo, 0):
             trovati.append(f"{dove}: variabile statica locale nominata fuori dal suo blocco (nome gerarchico)")
-        elif not _scritta_tutta_per_prima(blocco, var.get("addr")):
+        elif not _scritta_tutta_per_prima(blocco, indirizzo, per_istruzione):
             trovati.append(f"{dove}: variabile statica locale che può portare un valore tra due attivazioni "
                            f"(dichiararla automatic o assegnarla tutta all'inizio del blocco)")
     return trovati
 
 
-def _riferimenti(n, indirizzo):
-    """Quante volte il nodo (albero JSON di Verilator) nomina la variabile, anche con un nome gerarchico (VARXREF)."""
-    if isinstance(n, dict):
-        return (n.get("type") in ("VARREF", "VARXREF") and n.get("varp") == indirizzo) + \
-            sum(_riferimenti(v, indirizzo) for v in n.values() if isinstance(v, (dict, list)))
-    if isinstance(n, list):
-        return sum(_riferimenti(x, indirizzo) for x in n)
-    return 0
+def _riferimenti(n):
+    """Quante volte il nodo (albero JSON di Verilator) nomina ogni variabile, anche con un nome gerarchico
+    (VARXREF): dizionario indirizzo -> conteggio. Senza ricorsione (Q2f)."""
+    conti, pila = {}, [n]
+    while pila:
+        x = pila.pop()
+        if isinstance(x, list):
+            pila.extend(x)
+        elif isinstance(x, dict):
+            if x.get("type") in ("VARREF", "VARXREF"):
+                conti[x.get("varp")] = conti.get(x.get("varp"), 0) + 1
+            pila.extend(v for v in x.values() if isinstance(v, (dict, list)))
+    return conti
 
 
-def _scritta_tutta_per_prima(blocco, indirizzo):
+def _scritta_tutta_per_prima(blocco, indirizzo, per_istruzione):
     """Q2e: unica forma permessa per una locale statica senza valore iniziale. La prima istruzione del blocco che la
     nomina (al primo livello, saltando l'inizializzazione statica aggiunta da Verilator) è un assegnamento bloccante
-    di tutta la variabile che a destra non la legge. Così non porta valori tra due attivazioni."""
-    for ist in blocco.get("stmtsp", []):
-        if not isinstance(ist, dict) or ist.get("type") in ("VAR", "INITIALSTATICSTMT"):
-            continue
-        if not _riferimenti(ist, indirizzo):
-            continue
-        if ist.get("type") == "BEGIN":  # Q2e-bis: begin ... end (corpo delle funzioni Verilog-2001)
-            return _scritta_tutta_per_prima(ist, indirizzo)
-        sinistra = ist.get("lhsp", [])
-        return (ist.get("type") == "ASSIGN" and len(sinistra) == 1 and sinistra[0].get("type") == "VARREF"
-                and sinistra[0].get("varp") == indirizzo and not _riferimenti(ist.get("rhsp", []), indirizzo))
-    return True
+    di tutta la variabile che a destra non la legge. Così non porta valori tra due attivazioni. Q2e-bis: se quella
+    istruzione è un `begin ... end`, la regola vale dentro. `per_istruzione`: conteggi già fatti, per id del nodo."""
+    def conti(x):
+        if id(x) not in per_istruzione:
+            per_istruzione[id(x)] = _riferimenti(x)
+        return per_istruzione[id(x)]
+
+    while True:
+        for ist in blocco.get("stmtsp", []):
+            if not isinstance(ist, dict) or ist.get("type") in ("VAR", "INITIALSTATICSTMT"):
+                continue
+            if not conti(ist).get(indirizzo):
+                continue
+            if ist.get("type") == "BEGIN":  # Q2e-bis: begin ... end (corpo delle funzioni Verilog-2001)
+                blocco = ist
+                break
+            sinistra = ist.get("lhsp", [])
+            return (ist.get("type") == "ASSIGN" and len(sinistra) == 1 and sinistra[0].get("type") == "VARREF"
+                    and sinistra[0].get("varp") == indirizzo
+                    and not _riferimenti(ist.get("rhsp", [])).get(indirizzo))
+        else:
+            return True
 
 
 def processi_con_ciclo(testo):
@@ -167,8 +199,17 @@ def processi_con_ciclo(testo):
     Ritorna la posizione nel sorgente di ogni processo con un ciclo."""
     trovati, i = [], 0
     # le stringhe (nomi, posizioni nel sorgente) possono contenere { } e ^: si tolgono prima di contare
+    # forma generica di MLIR ("llhd.process"(), "cf.br"()[^bb1]), stampata da circt-opt: nomi senza virgolette
+    testo = re.sub(r'"((?:llhd|cf|scf)\.\w+)"', r'\1', testo)
     righe = [re.sub(r'"(?:[^"\\]|\\.)*"', '""', r) for r in testo.split("\n")]
     originali = testo.split("\n")
+    # un'operazione su più righe (cf.switch stampa i casi sotto): si unisce finché le [ ] si chiudono (Q2f)
+    k = 0
+    while k < len(righe):
+        while righe[k].count("[") > righe[k].count("]") and k + 1 < len(righe):
+            righe[k] += " " + righe.pop(k + 1)
+            originali[k] += " " + originali.pop(k + 1)
+        k += 1
     while i < len(righe):
         if not re.search(r'(^|=)\s*llhd\.process\b', righe[i]):
             i += 1
@@ -209,19 +250,24 @@ def mlir_da_verilog(file_v, top, definizioni=()):
         raise ErroreConversione(
             f"stato iniziale o stato locale che circt-verilog perderebbe: {'; '.join(trovati)}. Spostarlo su un "
             f"registro semplice nel corpo del modulo, o in un blocco initial (Q2, Q2e)")
-    cartelle = sorted({os.path.dirname(os.path.abspath(x)) for x in file_v})
     hw, prima_di_deseq = _esegui([_strumento("circt-verilog"), "--ir-hw", "--mlir-print-debuginfo",
                                   "--mlir-print-ir-before=llhd-deseq", f"--top={top}",
-                                  *[f"-I{c}" for c in cartelle], *[f"--isystem={c}" for c in cartelle],
-                                  *[f"-D{d}" for d in definizioni], *file_v], con_stderr=True)
+                                  *_argomenti_circt_verilog(file_v, definizioni)], con_stderr=True)
+    _ferma_se_cicli(prima_di_deseq)
+    pulito, tolte = togli_coroutine_vuote(hw)
+    # circt-opt ripassa llhd-deseq sui processi rimasti: stesso controllo dei cicli (Q2f)
+    generico, prima_di_deseq = _esegui([_strumento("circt-opt"), *PASSI_CIRCT_OPT, "--mlir-print-op-generic",
+                                        "--mlir-print-debuginfo", "--mlir-print-ir-before=llhd-deseq"], pulito,
+                                       con_stderr=True)
+    _ferma_se_cicli(prima_di_deseq)
+    return generico, {"chiamate_vuote_tolte": tolte}
+
+
+def _ferma_se_cicli(prima_di_deseq):
     cicli = processi_con_ciclo(prima_di_deseq)
     if cicli:
         raise ErroreConversione(f"ciclo (for/while) in un processo: CIRCT 1.165 lo traduce male, {'; '.join(cicli)} "
                                 f"(Q4)")
-    pulito, tolte = togli_coroutine_vuote(hw)
-    generico = _esegui([_strumento("circt-opt"), *PASSI_CIRCT_OPT, "--mlir-print-op-generic",
-                        "--mlir-print-debuginfo"], pulito)
-    return generico, {"chiamate_vuote_tolte": tolte}
 
 
 def mlir_da_firrtl(file_fir, file_annotazioni=None):

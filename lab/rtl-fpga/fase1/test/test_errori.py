@@ -1,5 +1,5 @@
 """Test S9 (errori attesi): ogni forma fuori dal supporto v0 deve fermare la conversione con un messaggio chiaro,
-mai dare un FNX-IR sbagliato in silenzio (J2, G4, H1, L1, Q1, Q2, Q2e, Q4).
+mai dare un FNX-IR sbagliato in silenzio (J2, G4, H1, L1, Q1, Q2, Q2e, Q2f, Q4).
 
 Ogni caso: sorgente, strada, pezzo di testo atteso nel messaggio d'errore. Il test passa se la conversione si ferma
 con ErroreConversione e il messaggio contiene il pezzo atteso.
@@ -68,6 +68,26 @@ CASI = [
     ("statica_locale_letta_con_nome_gerarchico", "verilog",
      "module T(input clk, input [7:0] a, output reg [7:0] o);\n  always @(posedge clk) begin : blk\n"
      "    reg [7:0] u;\n    o <= blk.u;\n    u = a;\n  end\nendmodule\n", "può portare un valore"),
+    ("valore_iniziale_nel_ramo_macro_verilator_minuscola", "verilog",
+     "module T(input clk, input [7:0] a,\n`ifdef verilator\n output reg [7:0] q\n`else\n"
+     " output reg [7:0] q = 8'd33\n`endif\n);\n  always @(posedge clk) q <= q + a;\nendmodule\n",
+     "valore iniziale su una porta"),
+    ("valore_iniziale_nel_ramo_senza_systemverilog", "verilog",
+     "module T(input clk, input a, output [7:0] o);\n`ifndef SYSTEMVERILOG\n  reg [7:0] t [0:1] = '{8'h5A, 8'h11};\n"
+     "`else\n  reg [7:0] t [0:1];\n`endif\n  always @(posedge clk) if (a) t[0] <= t[0] + 1;\n"
+     "  assign o = t[0];\nendmodule\n", "valore iniziale su un tipo"),
+    ("statica_locale_letta_da_un_altro_blocco", "verilog",
+     "module T(input clk, input [7:0] a, output reg [7:0] o);\n  always @(posedge clk) begin : blk\n"
+     "    reg [7:0] u;\n    u = a;\n  end\n  always @(posedge clk) o <= blk.u;\nendmodule\n",
+     "fuori dal suo blocco"),
+    ("ciclo_while_in_always_clock", "verilog",
+     "module T(input clk, input [7:0] a, output reg [3:0] o);\n  reg [3:0] c; integer i;\n"
+     "  always @(posedge clk) begin\n    c = 0; i = 0;\n    while (i < 8) begin c = c + a[i]; i = i + 1; end\n"
+     "    o <= c;\n  end\nendmodule\n", "ciclo (for/while) in un processo"),
+    ("ciclo_repeat_in_always_clock", "verilog",
+     "module T(input clk, input [7:0] a, output reg [7:0] o);\n  reg [7:0] c;\n"
+     "  always @(posedge clk) begin\n    c = a;\n    repeat (3) c = c + 8'd5;\n    o <= c;\n  end\nendmodule\n",
+     "ciclo (for/while) in un processo"),
     ("ciclo_for_in_always_clock", "verilog",
      "module T(input clk, input [7:0] a, output reg [3:0] o);\n  reg [3:0] c; integer i;\n"
      "  always @(posedge clk) begin\n    c = 0;\n    for (i = 0; i < 8; i = i + 1) c = c + a[i];\n"
@@ -160,7 +180,7 @@ def main():
             else:
                 esito.append(f"ok       {nome}: {primo[:150]}")
         print(esito[-1], flush=True)
-    # Verilog valido che deve passare (niente falsi errori del controllo Q2)
+    # Verilog valido che deve passare (niente falsi errori dei controlli Q2, Q2e, Q4)
     validi = {"stringa_con_include": "module T(input clk, input [7:0] a, output reg [7:0] q);\n"
                                      "  localparam [8*20-1:0] S = \"usa `include <x.vh>\";\n"
                                      "  always @(posedge clk) q <= q + a;\nendmodule\n",
@@ -184,6 +204,11 @@ def main():
                                                  "    begin\n      t = x + 8'd1;\n      f = t ^ 8'h3c;\n"
                                                  "    end\n  endfunction\n"
                                                  "  always @(posedge clk) q <= f(a);\nendmodule\n",
+              "catena_lunga_di_else_if": "module T(input clk, input [9:0] a, output reg [9:0] q);\n"
+                                         "  always @(posedge clk) begin\n    if (a == 10'd0) q <= 10'd1;\n"
+                                         + "".join(f"    else if (a == 10'd{k}) q <= 10'd{(k * 7) % 1024};\n"
+                                                   for k in range(1, 1000))
+                                         + "    else q <= a;\n  end\nendmodule\n",
               "include_con_parentesi_angolari": "`include <vuoto.vh>\nmodule T(input clk, input [7:0] a, "
                                                 "output reg [7:0] q);\n  always @(posedge clk) q <= q + a;\n"
                                                 "endmodule\n"}
@@ -197,6 +222,29 @@ def main():
             esito.append(f"FALLITO  {nome}: errore su Verilog valido: {str(e)[:120]}")
             falliti += 1
         print(esito[-1])
+    # Q2f: due cartelle con un file incluso con lo stesso nome; il controllo deve leggere lo stesso file di
+    # circt-verilog (la cartella del file che include), che qui ha il valore iniziale perso
+    for c, testo_vh in (("d1", "reg [7:0] t [0:1];\n"), ("d2", "reg [7:0] t [0:1] = '{8'h5A, 8'h11};\n")):
+        os.makedirs(os.path.join(lavoro, c), exist_ok=True)
+        open(os.path.join(lavoro, c, "x.vh"), "w").write(testo_vh)
+    open(os.path.join(lavoro, "d1", "A.v"), "w").write(
+        "module A(input clk, input a, output [7:0] o);\n`include \"x.vh\"\n"
+        "  always @(posedge clk) if (a) t[0] <= t[0] + 1;\n  assign o = t[0];\nendmodule\n")
+    open(os.path.join(lavoro, "d2", "T.v"), "w").write(
+        "module T(input clk, input a, output [7:0] o);\n`include \"x.vh\"\n"
+        "  always @(posedge clk) if (a) t[0] <= t[0] + 1;\n  assign o = t[0];\nendmodule\n")
+    try:
+        converti.converti_testo(converti.mlir_da_verilog(
+            [os.path.join(lavoro, "d1", "A.v"), os.path.join(lavoro, "d2", "T.v")], "T")[0], "verilog")
+        esito.append("FALLITO  include_con_lo_stesso_nome_in_due_cartelle: la conversione è riuscita")
+        falliti += 1
+    except converti.ErroreConversione as e:
+        if "valore iniziale su un tipo" in str(e):
+            esito.append(f"ok       include_con_lo_stesso_nome_in_due_cartelle: {str(e).splitlines()[0][:150]}")
+        else:
+            esito.append(f"FALLITO  include_con_lo_stesso_nome_in_due_cartelle: errore diverso: {str(e)[:150]}")
+            falliti += 1
+    print(esito[-1])
     # avvisi attesi (la conversione riesce, ma deve dire che c'è un rischio): lettura con indice più largo (H6)
     f = os.path.join(lavoro, "indice_largo.v")
     open(f, "w").write("module T(input clk, input [4:0] a, input [3:0] wa, input [7:0] d, input we, output [7:0] o);\n"
@@ -209,7 +257,7 @@ def main():
         esito.append(f"FALLITO  indice_largo: manca l'avviso H6 ({rapporto['avvisi']})")
         falliti += 1
     print(esito[-1])
-    esito.append(f"{len(CASI) + len(validi) + 1 - falliti} su {len(CASI) + len(validi) + 1} casi con l'errore o l'avviso atteso")
+    esito.append(f"{len(CASI) + len(validi) + 2 - falliti} su {len(CASI) + len(validi) + 2} casi con l'esito atteso")
     print(esito[-1])
     open(os.path.join(lavoro, "risultato.txt"), "w").write("\n".join(esito) + "\n")
     return 1 if falliti else 0

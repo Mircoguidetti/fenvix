@@ -5,8 +5,9 @@
 - Codice di riferimento: `lab/rtl-fpga/fase1/fnxir/` (`ops.py` è l'unico posto delle semantiche delle operazioni;
   `fnx.py` scrive e rilegge il testo e controlla le larghezze; `interprete.py` è il simulatore di riferimento).
 - Cosa è provato (MISURATO, 15/12/2026, CIRCT firtool-1.165.0, Verilator 5.054): ogni operazione a 1, 7, 32, 33, 64,
-  65, 128 bit contro Verilator (`test/test_operazioni.py`); memorie e porte (`test/test_memorie.py`, 11 casi); forme
-  non supportate fermate con errore (`test/test_errori.py`, 24 casi); il banco vede ogni guasto messo apposta
+  65, 128 bit contro Verilator (`test/test_operazioni.py`); memorie e porte (`test/test_memorie.py`, 12 casi); forme
+  non supportate fermate con errore e Verilog valido accettato (`test/test_errori.py`, 43 casi: 34 errori attesi, 7
+  validi, 1 avviso, 1 con due cartelle); il banco vede ogni guasto messo apposta
 (`test/test_banco.py`, 8 guasti); andata e ritorno del testo in tutti i test; PicoRV32 intero fino alla fine di un programma
   (`risultati/picorv32-fine-firmware.txt`, 621.533 cicli uguali).
 
@@ -120,7 +121,8 @@ Limiti noti dichiarati:
   reset partono da 0 in FNX-IR e da X in Verilog (confronto libero su quei bit, decisione P1).
 - Valori iniziali nelle dichiarazioni (Q2d): circt-verilog 1.165 li tiene solo per le variabili semplici (intero
   o enum) nel corpo di un modulo (MISURATO). Il convertitore legge l'albero di Verilator (`--json-only`,
-  `-UVERILATOR`) e ferma la conversione per ogni altro valore iniziale dichiarato (porte, interface, array, struct).
+  sul testo già passato dal preprocessore di circt-verilog, `circt-verilog -E`, Q2f) e ferma la conversione per ogni
+  altro valore iniziale dichiarato (porte, interface, array, struct).
   Il design deve quindi passare anche da Verilator.
 - Variabili statiche locali (Q2e): circt-verilog 1.165 non le tiene come stato tra due attivazioni di un blocco
   `always` o di una funzione (MISURATO, revisore giro 5). Sono permesse solo senza valore iniziale e scritte tutte
@@ -130,8 +132,8 @@ Limiti noti dichiarati:
   Il corpo `begin ... end` delle funzioni Verilog-2001 è guardato dentro (Q2e-bis).
 - Cicli nei processi (Q4): il passo `llhd-deseq` di CIRCT 1.165 sostituisce con una costante il valore calcolato da
   un ciclo `for`/`while` dentro un blocco `always` con clock (o una funzione chiamata da lì) (MISURATO, revisore giro
-  6). Il convertitore legge il testo che entra in quel passo (`--mlir-print-ir-before=llhd-deseq`) e si ferma se un
-  processo ha un ciclo. I cicli nei blocchi combinatori si fermavano già (J2). I cicli che CIRCT toglie prima (per
+  6). Il convertitore legge il testo che entra in quel passo (`--mlir-print-ir-before=llhd-deseq`, sia in
+  circt-verilog sia nel `circt-opt` che lo ripassa, Q2f) e si ferma se un processo ha un ciclo. I cicli nei blocchi combinatori si fermavano già (J2). I cicli che CIRCT toglie prima (per
   esempio in un ramo spento, `if (0)`) passano; un `initial` che riempie una memoria con un ciclo si ferma. Sulla strada FIRRTL non ci sono cicli. Piano B in
   `fase1/gstack/12-plan-eng-review-test-memorie.md` (Q4).
 - Valori X del Verilog (`'bx`, `full_case`, letture fuori misura): CIRCT sceglie un valore; FNX-IR segue CIRCT. Il

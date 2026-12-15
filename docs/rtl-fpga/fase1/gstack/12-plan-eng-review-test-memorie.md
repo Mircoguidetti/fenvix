@@ -274,3 +274,36 @@ Fatti (revisore giro 6, poi riprovati da me, MISURATO):
 - Conto dei giri del revisore: la catena aperta dopo l'ultimo PULITO (giro 3) è al giro 3 (giri 4, 5, 6 non puliti);
   il prossimo è il 4 di 5.
 - Deciso da Claude, da rivedere.
+
+## Aggiunta (revisione completa `review --all-specialists` sulle correzioni Q2c-Q4): decisione Q2f
+
+Skill: plan-eng-review, scritta **prima** del codice. Fatti dagli specialisti (rapporto
+`fase1/gstack/15-review-codice-q2-q4.md`, ognuno provato con un comando):
+- (data-migration, audit casi limite) Verilator definisce da solo anche `verilator`, `verilator3`, `SYSTEMVERILOG`,
+  `coverage_block_off`, `VERILATOR_TIMING`; circt-verilog definisce `__slang__`. Un valore iniziale perso dentro un
+  `ifdef` su una di queste macro passa il controllo Q2d e il FNX-IR esce sbagliato in silenzio.
+- (audit casi limite) Con due cartelle che hanno un file incluso con lo stesso nome, Verilator (cartelle in ordine) e
+  circt-verilog (prima la cartella del file che include) leggono file diversi: stesso effetto.
+- (performance) La visita ricorsiva dell'albero di Verilator cade con `RecursionError` su una catena di 600
+  `else if` (prima di Q2d il file si convertiva); e `_riferimenti` rivisita tutto l'albero per ogni variabile locale:
+  1000 locali, 29 s (MISURATO dallo specialista).
+- Mio, guardando il codice per questa decisione: il convertitore passa di nuovo `--llhd-deseq` in `circt-opt`
+  (`PASSI_CIRCT_OPT`) sui processi che circt-verilog lascia; Q4 guardava solo il testo che entra nel `llhd-deseq` di
+  circt-verilog.
+
+- **Q2f (scelta):** un solo testo per i due strumenti. Il convertitore chiede a circt-verilog il testo dopo il suo
+  preprocessore (`circt-verilog -E`, opzione standard, con gli stessi `-I`, `--isystem`, `-D` della conversione) e
+  dà **quel** testo a Verilator per il controllo (Q2d/Q2e). Così macro, `ifdef` e include sono già risolti come li
+  risolve circt-verilog; le differenze di macro e di cartelle spariscono per costruzione, senza elenchi da tenere.
+  La conversione vera resta sui file originali (le posizioni nel sorgente servono per i nomi, H5/I2).
+- Visita dell'albero senza ricorsione (pila esplicita); i riferimenti si contano una volta sola per variabile in un
+  dizionario; i riferimenti di ogni blocco si contano una volta per blocco; per ogni istruzione una volta sola.
+- Q4 anche su `circt-opt`: `--mlir-print-ir-before=llhd-deseq` pure lì, e lo stesso controllo dei cicli.
+- `cf.switch` su più righe (audit, latente: circt-verilog 1.165 non ne produce, MISURATO dallo specialista): le righe
+  di un'operazione si uniscono finché le parentesi quadre si chiudono, prima di leggere i salti.
+- Alternative scartate: elenco di `-U` per le macro di Verilator (va tenuto a mano a ogni versione, e non risolve gli
+  include); dare il testo di circt-verilog anche alla conversione (si perdono le posizioni nei file originali).
+- Test: macro `verilator` minuscola, `SYSTEMVERILOG`, due cartelle con lo stesso include, catena di 1000 `else if`
+  (deve convertire), `while` e `repeat` in un processo con clock, locale statica nominata da un altro blocco (ramo
+  "fuori dal suo blocco", mai provato prima: rilievo maintainability).
+- Deciso da Claude, da rivedere.
