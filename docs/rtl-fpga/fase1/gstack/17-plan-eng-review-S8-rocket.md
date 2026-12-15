@@ -44,3 +44,37 @@
 - Si registrano: versioni, tempi e memoria massima (MISURATI) di mill, elaborazione, firtool, conversione, Verilator.
 - Rocket piccolo: confronto FNX-IR (generato e tabella) contro i due Verilator per N cicli con ingressi casuali,
   stessi controlli di `test_memorie` (copertura dei nomi 100%, `mai_stretti` dichiarati).
+
+## Aggiunta dopo il revisore (giro 1: NON PULITO, 2 ALTO, 1 BASSO): decisione S8b
+
+Fatti del revisore (provati sui sorgenti di rocket-chip):
+- `plusarg_reader` (modulo esterno) è dentro il chip, non solo nel banco: nel timeout del core
+  (`RocketCore.scala:1300`, `haveSimTimeout = true`) e nei monitor TileLink, accesi per difetto (`Monitor.scala`).
+- `ExampleRocketSystem` da solo ha più ingressi di clock (`io_clocks`, un clock per gruppo, legati a un clock solo
+  dal `TestHarness`) e il clock DMI del debug (TinyConfig eredita `DebugModuleKey`).
+- Reset asincroni: sincronizzazione delle interruzioni (`AsyncResetReg`) e debug.
+- TinyConfig non ha porta di memoria (`WithNoMemPort`): restano MMIO, porta slave, interruzioni, debug.
+
+Fatti miei (letti nei sorgenti, MISURATI con grep): esistono i frammenti `WithoutTLMonitors`
+(`subsystem/Configs.scala:239`) e `WithNoSimulationTimeout` (`rocket/Configs.scala:286`); non esiste un frammento che
+toglie il debug (solo dentro le configurazioni `groundtest`). Il `TestHarness` di rocket-chip collega il debug a
+`SimDTM` (modulo esterno con DPI) e usa `AsyncResetReg` per il reset del chip.
+
+- **S8b (scelta):** un nostro file Scala, `lab/rtl-fpga/fase1/rocket/FnxRocket.scala`, compilato **contro** rocket-chip
+  come libreria (i file di rocket-chip non si toccano):
+  - `WithNoDebugFnx` (`DebugModuleKey => None`), più `WithoutTLMonitors` e `WithNoSimulationTimeout`: niente
+    `plusarg_reader`, niente `SimDTM`, niente clock e reset del debug;
+  - `FnxTinyConfig` e `FnxDefaultConfig`: TinyConfig e DefaultConfig con queste tre modifiche;
+  - `FnxRocketTop`: modulo principale nostro con un solo clock e un solo reset sincrono, che lega tutti i gruppi di
+    `io_clocks`, azzera le interruzioni e mette le memorie simulate di rocket-chip (`SimAXIMem`, scritte in Chisel,
+    non esterne) su MMIO e memoria. È questo il modulo confrontato con Verilator (niente ingressi: il core parte
+    dalla ROM di avvio e gira da solo).
+- Come si compila: `mill rocketchip[6.7.0].assembly` (un solo jar), poi il compilatore Scala 2.13.12 (dalla cache di
+  mill) compila `FnxRocket.scala` con quel jar, e il `Generator` di rocket-chip gira con `--top fenvix.FnxRocketTop
+  --config fenvix.FnxTinyConfig`.
+- Cosa resta da misurare dopo l'elaborazione (non si sa dai sorgenti): se restano `AsyncResetReg` (sincronizzazione
+  delle interruzioni anche con le interruzioni a zero) e altri moduli esterni. Se restano: piano B del rischio 2
+  (decisione gstack separata), non un giro intorno.
+- Alternative scartate: modificare `Configs.scala` di rocket-chip (vietato: strumento esterno); usare il
+  `TestHarness` (ha `SimDTM` e `AsyncResetReg`); Chipyard (stessi moduli, più pesante).
+- Deciso da Claude, da rivedere.
