@@ -214,4 +214,5 @@ Mirco vuole la regola anche per i documenti, la revisione in più è una skill g
 | Revisore esterno, giro 2 | istanza nuova | 0 | 0 | 1 | 2 | **PULITO**; corretti tutti |
 | Revisore esterno, giro 3 | istanza nuova | 0 | 0 | 0 | 2 | **PULITO**; i 2 bassi (link DS978, frase sulla banda della V80) corretti |
 | Revisore esterno, giro 4 | istanza nuova, sulle correzioni e su questa sezione | 0 | 0 | 1 | 0 | **PULITO**; il medio (questa sezione presentava le revisioni previste come la revisione chiesta dalla regola) corretto |
-| Revisore esterno, giro 5 | istanza nuova | 0 | 0 | 1 | 1 | **PULITO**; il medio (regola "scatta" e "vale solo se Mirco vuole" insieme) e il basso (ora di fine) corretti e riletti nel giro 6 |
+| Revisore esterno, giro 5 | istanza nuova | 0 | 0 | 1 | 1 | **PULITO**; il medio (regola "scatta" e "vale solo se Mirco vuole" insieme) e il basso (ora di fine) corretti |
+| Revisore esterno, giro 6 | istanza nuova | 0 | 0 | 0 | 0 | **PULITO** |
