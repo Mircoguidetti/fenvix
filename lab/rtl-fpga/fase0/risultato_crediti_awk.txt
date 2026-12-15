@@ -1,0 +1,3 @@
+imponibile 1269.25 EUR = 1377.77 USD; IVA 279.23 EUR
+crediti 1200.00 USD, coperti 1200.00 USD
+da pagare con i crediti: 443.00 EUR (di cui IVA 279.23)

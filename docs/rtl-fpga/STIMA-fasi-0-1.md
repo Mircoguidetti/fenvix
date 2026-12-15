@@ -3,8 +3,8 @@
 Cosa ha verificato / cosa NON ha verificato:
 - **Verificato oggi (MISURATO):** questa macchina ha 4 core e 15 GB di RAM; Java c'è, Verilator, sbt, CIRCT,
   KaHyPar non ci sono; i binari precompilati di CIRCT `firtool-1.165.0` si scaricano gratis da GitHub
-  (`circt-full-shared-linux-x64.tar.gz`, 145 MB); l'ultimo tag di Verilator 5.0 è `v5.054`.
-- **NON verificato:** le durate (sono STIMATE); che `circt-verilog` sia dentro il pacchetto precompilato; quanto tempo
+  (`circt-full-shared-linux-x64.tar.gz`, 145 MB); l'ultimo tag di Verilator 5.0 è `v5.054`; il pacchetto CIRCT contiene `bin/circt-verilog`.
+- **NON verificato:** le durate (sono STIMATE); quanto tempo
   chiede l'installazione di Chipyard su questa macchina.
 
 Base delle stime: le durate del piano v3 (`PIANO-v3.md`), in giorni di calendario con il fine settimana, e il ritmo
@@ -24,7 +24,7 @@ di Claude nel repo (1-13 ore per esperimento completo, RIPORTATO dal piano). Ogn
 
 | Lavoro | Stima | Piano | Motivo |
 | --- | --- | --- | --- |
-| Strumenti a versione fissa e licenza Vivado per la VU47P | 1 g | 1 g | CIRCT e catena RISC-V già compilati; Verilator da sorgente (circa 30 min su 4 core, STIMATO); KaHyPar/METIS come pacchetti Python già compilati; licenza: lettura della documentazione AWS F2 |
+| Strumenti a versione fissa | 1 g | 1 g | CIRCT e catena RISC-V già compilati; Verilator (e flex, che manca) da sorgente, circa 30 min su 4 core (STIMATO); KaHyPar/METIS come pacchetti Python già compilati; la lettura sulla licenza Vivado è già fatta in fase 0, il giorno resta per gli imprevisti di compilazione |
 | PicoRV32 di riferimento con Verilator e hash dello stato a ogni ciclo | 1 g | 1 g | banco di prova nostro che legge tutti i registri a ogni ciclo senza modificare Verilator, più un firmware di prova |
 | Convertitore CIRCT → FNX-IR | 2 g | 1 g | **non sono d'accordo con il piano:** oltre alle operazioni semplici ci sono memorie, registri con reset e larghezze diverse, che sono le parti che si rompono più spesso |
 | Interprete di FNX-IR (nuovo, non nel piano) | 1 g | - | **manca nel piano:** senza un programma che esegue il nostro formato non si può confrontare con Verilator ciclo per ciclo; la fase 2 lo riusa come base del modello C++ |
