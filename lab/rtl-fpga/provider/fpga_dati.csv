@@ -1,0 +1,7 @@
+tipo,nome,bram_n,uram_n,bram_mb,uram_mb,fpga,usd_h,fonte
+chip,XCU280 (U280),2016,960,,,,,AMD DS963 Alveo Product Details (letto 15/12/2026)
+chip,XCV80 (V80),,,132,541,,,AMD DS1013 Adaptive SoC Resources (letto 15/12/2026)
+istanza,f2.6xlarge,,,,,1,1.98,Price List API us-east-1 20261211174825 (repo)
+istanza,f2.12xlarge,,,,,2,3.96,listino AWS letto 14/12 (repo)
+istanza,f2.48xlarge,,,,,8,15.84,Price List API us-east-1 20261211174825 (repo)
+istanza,Azure Standard_NP10s,,,,,1,1.65,cloudprice.net East US (dati 11/12/2026)

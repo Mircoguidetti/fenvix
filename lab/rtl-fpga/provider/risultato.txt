@@ -1,0 +1,9 @@
+FPGA | memoria interna Mb | MB | rispetto alla U280
+XCU280 (U280) | 340.9 | 42.6 | 1.00x U280
+XCV80 (V80) | 673.0 | 84.1 | 1.97x U280
+
+istanza | FPGA | $/h | $/FPGA-ora
+f2.6xlarge | 1 | 1.9800 | 1.9800
+f2.12xlarge | 2 | 3.9600 | 1.9800
+f2.48xlarge | 8 | 15.8400 | 1.9800
+Azure Standard_NP10s | 1 | 1.6500 | 1.6500
