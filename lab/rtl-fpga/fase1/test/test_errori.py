@@ -1,5 +1,5 @@
 """Test S9 (errori attesi): ogni forma fuori dal supporto v0 deve fermare la conversione con un messaggio chiaro,
-mai dare un FNX-IR sbagliato in silenzio (J2, G4, H1, L1, Q1, Q2).
+mai dare un FNX-IR sbagliato in silenzio (J2, G4, H1, L1, Q1, Q2, Q2e).
 
 Ogni caso: sorgente, strada, pezzo di testo atteso nel messaggio d'errore. Il test passa se la conversione si ferma
 con ErroreConversione e il messaggio contiene il pezzo atteso.
@@ -45,6 +45,26 @@ CASI = [
      "module T(input clk, input [7:0] a,\n`ifdef VERILATOR\n output reg [7:0] q\n`else\n"
      " output reg [7:0] q = 8'd33\n`endif\n);\n  always @(posedge clk) q <= q + a;\nendmodule\n",
      "valore iniziale su una porta"),
+    ("statica_locale_con_valore_in_always", "verilog",
+     "module T(input clk, input [7:0] a, output reg [7:0] o);\n"
+     "  always @(posedge clk) begin static logic [7:0] s = 8'd55; s = s + a; o <= s; end\nendmodule\n",
+     "valore iniziale su una variabile statica locale"),
+    ("statica_locale_con_valore_in_funzione", "verilog",
+     "module T(input clk, input [7:0] a, output reg [7:0] o);\n  function [7:0] acc(input [7:0] x);\n"
+     "    static logic [7:0] s = 8'd55; s = s + x; return s;\n  endfunction\n"
+     "  always @(posedge clk) o <= acc(a);\nendmodule\n", "valore iniziale su una variabile statica locale"),
+    ("statica_locale_letta_prima", "verilog",
+     "module T(input clk, input [7:0] a, output reg [7:0] o);\n"
+     "  always @(posedge clk) begin : b logic [7:0] s; s = s + a; o <= s; end\nendmodule\n",
+     "può portare un valore"),
+    ("statica_locale_scritta_in_un_ramo", "verilog",
+     "module T(input clk, input [7:0] a, output reg [7:0] o);\n"
+     "  always @(posedge clk) begin : b logic [7:0] s; if (a[0]) s = a; o <= s; end\nendmodule\n",
+     "può portare un valore"),
+    ("statica_locale_scritta_a_pezzi_in_funzione", "verilog",
+     "module T(input clk, input [7:0] a, output reg [7:0] o);\n  function [7:0] f(input [7:0] x);\n"
+     "    reg [7:0] t; t[3:0] = x[3:0]; f = t;\n  endfunction\n"
+     "  always @(posedge clk) o <= f(a);\nendmodule\n", "può portare un valore"),
     ("due_clock", "verilog",
      "module T(input c1, input c2, input a, output reg q1, output reg q2);\n"
      "  always @(posedge c1) q1 <= a;\n  always @(posedge c2) q2 <= a;\nendmodule\n", "due domini di clock"),
@@ -132,6 +152,13 @@ def main():
                                                    "  function automatic [7:0] inc(input [7:0] x, "
                                                    "input [7:0] d = 8'd1);\n    inc = x + d;\n  endfunction\n"
                                                    "  always @(posedge clk) q <= inc(a);\nendmodule\n",
+              "locale_statica_scritta_subito": "module T(input clk, input [7:0] a, output reg [7:0] o, "
+                                               "output reg [7:0] p);\n  function [7:0] f1(input [7:0] x);\n"
+                                               "    reg [7:0] t; t = x + 1; f1 = t;\n  endfunction\n"
+                                               "  function automatic [7:0] f2(input [7:0] x);\n"
+                                               "    logic [7:0] t = x; t = t + 2; return t;\n  endfunction\n"
+                                               "  always @(posedge clk) begin : blk logic [7:0] u; u = a ^ 8'h5;"
+                                               " o <= f1(u); p <= f2(u); end\nendmodule\n",
               "include_con_parentesi_angolari": "`include <vuoto.vh>\nmodule T(input clk, input [7:0] a, "
                                                 "output reg [7:0] q);\n  always @(posedge clk) q <= q + a;\n"
                                                 "endmodule\n"}

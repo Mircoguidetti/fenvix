@@ -66,7 +66,9 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
     (`output reg q = v`), variabili di un'interface, array unpacked, tipi non interi. Si leggono dall'albero di
     Verilator (`--json-only`, strumento non modificato, che ha già risolto include, macro e define): ogni variabile con
     valore iniziale nella dichiarazione (`hasUserInit`) deve essere una variabile semplice (intero o enum) dentro un
-    modulo; altrimenti è nella lista. `VERILATOR` non è definito, come per circt-verilog."""
+    modulo; altrimenti è nella lista. `VERILATOR` non è definito, come per circt-verilog.
+    Q2e: le variabili statiche locali di blocchi procedurali e funzioni/task circt-verilog non le tiene come stato
+    (MISURATO, revisore giro 5): valore iniziale vietato, e permesse solo se scritte tutte prima di essere lette."""
     import json
     import tempfile
     base = os.environ.get("FNX_STRUMENTI", "/home/claude/strumenti")
@@ -81,26 +83,32 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
             raise ErroreConversione(f"Verilator --json-only: atteso un file .tree.json, trovati {nomi}")
         with open(os.path.join(tmp, nomi[0])) as f:
             albero = json.load(f)
-    per_indirizzo, variabili = {}, []
+    per_indirizzo, variabili, locali = {}, [], []
 
-    def visita(n, contenitore):
+    def visita(n, contenitore, genitore):
         if isinstance(n, dict):
             if "addr" in n:
                 per_indirizzo[n["addr"]] = n
             if n.get("type") in ("MODULE", "IFACE", "FUNC", "TASK"):
                 contenitore = n
+            if n.get("type") == "VAR" and (genitore or {}).get("type") not in ("MODULE", "IFACE", "GENBLOCK",
+                                                                               "PACKAGE", None):
+                # Q2e: variabile locale di un blocco procedurale o di una funzione/task
+                if str(n.get("lifetime", "")).startswith("VSTATIC") and n.get("varType") == "VAR" \
+                        and not n.get("isFuncReturn"):
+                    locali.append((n, contenitore, genitore))
             # solo variabili e porte di modulo/interface: parametri, fili (assegnamento continuo) e argomenti di
             # funzioni e task (valore predefinito) non sono stati iniziali
-            if n.get("type") == "VAR" and n.get("hasUserInit") and n.get("varType") in ("VAR", "PORT") \
+            elif n.get("type") == "VAR" and n.get("hasUserInit") and n.get("varType") in ("VAR", "PORT") \
                     and (contenitore or {}).get("type") in ("MODULE", "IFACE"):
                 variabili.append((n, contenitore))
             for v in n.values():
-                visita(v, contenitore)
+                visita(v, contenitore, n if isinstance(v, list) else genitore)
         elif isinstance(n, list):
             for x in n:
-                visita(x, contenitore)
+                visita(x, contenitore, genitore)
 
-    visita(albero, None)
+    visita(albero, None, None)
     trovati = []
     for var, cont in variabili:
         tipo = per_indirizzo.get(var.get("dtypep"), {})
@@ -113,7 +121,39 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
             trovati.append(f"{dove}: valore iniziale su una variabile di interface")
         elif tipo.get("type") not in ("BASICDTYPE", "ENUMDTYPE"):
             trovati.append(f"{dove}: valore iniziale su un tipo {tipo.get('type', '?')}")
+    for var, cont, blocco in locali:
+        dove = f"{(cont or {}).get('name', '?')}.{var.get('origName', var.get('name'))} ({var.get('loc', '?')})"
+        if var.get("hasUserInit"):
+            trovati.append(f"{dove}: valore iniziale su una variabile statica locale")
+        elif not _scritta_tutta_per_prima(blocco, var.get("addr")):
+            trovati.append(f"{dove}: variabile statica locale che può portare un valore tra due attivazioni "
+                           f"(dichiararla automatic o assegnarla tutta all'inizio del blocco)")
     return trovati
+
+
+def _riferimenti(n, indirizzo):
+    """Quante volte il nodo (albero JSON di Verilator) nomina la variabile."""
+    if isinstance(n, dict):
+        return (n.get("type") == "VARREF" and n.get("varp") == indirizzo) + \
+            sum(_riferimenti(v, indirizzo) for v in n.values() if isinstance(v, (dict, list)))
+    if isinstance(n, list):
+        return sum(_riferimenti(x, indirizzo) for x in n)
+    return 0
+
+
+def _scritta_tutta_per_prima(blocco, indirizzo):
+    """Q2e: unica forma permessa per una locale statica senza valore iniziale. La prima istruzione del blocco che la
+    nomina (al primo livello, saltando l'inizializzazione statica aggiunta da Verilator) è un assegnamento bloccante
+    di tutta la variabile che a destra non la legge. Così non porta valori tra due attivazioni."""
+    for ist in blocco.get("stmtsp", []):
+        if not isinstance(ist, dict) or ist.get("type") in ("VAR", "INITIALSTATICSTMT"):
+            continue
+        if not _riferimenti(ist, indirizzo):
+            continue
+        sinistra = ist.get("lhsp", [])
+        return (ist.get("type") == "ASSIGN" and len(sinistra) == 1 and sinistra[0].get("type") == "VARREF"
+                and sinistra[0].get("varp") == indirizzo and not _riferimenti(ist.get("rhsp", []), indirizzo))
+    return True
 
 
 def mlir_da_verilog(file_v, top, definizioni=()):

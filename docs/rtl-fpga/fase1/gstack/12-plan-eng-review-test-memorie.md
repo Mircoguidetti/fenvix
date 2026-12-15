@@ -187,3 +187,43 @@ predefiniti delle funzioni. Il piano B scritto per Q2c era proprio leggere l'alb
   da Verilator (che è il riferimento del prodotto); un design che solo circt-verilog accetta si ferma qui.
 - Test: `test_errori.py` 24 casi (porte ANSI/non-ANSI/incluse/macro/escaped, interface, array unpacked, ramo
   `ifdef VERILATOR`; Verilog valido: stringhe, `<...>`, argomenti predefiniti).
+
+## Aggiunta (giro 5 del revisore): decisione Q2e, completa Q2d
+
+Skill: plan-eng-review (sezioni architettura, qualità, test, prestazioni), scritta **prima** del codice.
+
+Fatti (revisore giro 5, provati con l'interprete FNX-IR e con Verilator 5.054): una variabile **statica locale** di un
+blocco procedurale o di una funzione (`always ... begin static logic [7:0] s = 55; s = s + a; ...`, o la stessa cosa
+dentro una `function`) passa la conversione, ma circt-verilog 1.165 non la tiene come stato: la sostituisce con il
+valore iniziale a ogni attivazione. Uscita FNX 0, 56, 56, 56 contro Verilator 0, 56, 57, 58. Succede anche senza
+valore iniziale (`s = s + a` con `s` locale statica). Q2d guardava solo le variabili del corpo di un modulo (il
+contenitore cambiava solo su MODULE/IFACE/FUNC/TASK, quindi una variabile in un `begin` sembrava "del modulo").
+
+Fatti miei (MISURATO, `verilator --json-only` su un caso di prova): Verilator segna il tempo di vita di ogni
+variabile (`lifetime`: VSTATICI/VSTATICE statica, VAUTOMI/VAUTOME automatica); le variabili locali delle funzioni
+Verilog-2001 (`function [7:0] f; reg [7:0] t; t = x + 1; ...`) sono **statiche** per lo standard, ed è una forma
+comune: fermarle tutte darebbe falsi errori su design normali. Una locale statica dà un risultato diverso solo se
+viene **letta prima di essere scritta** in un'attivazione (porta un valore da un'attivazione all'altra).
+
+- **Q2e (scelta):** per ogni variabile statica (`lifetime` VSTATIC*) dichiarata in un blocco procedurale o in una
+  funzione/task (genitore BEGIN, FORK, FUNC, TASK; non MODULE, IFACE, GENBLOCK, PACKAGE):
+  1. se ha un valore nella dichiarazione (`hasUserInit`): errore "valore iniziale su una variabile statica locale";
+  2. altrimenti è accettata **solo** se la prima istruzione del suo blocco che la nomina (in ordine, al primo livello,
+     saltando l'inizializzazione statica che Verilator aggiunge da solo, `INITIALSTATICSTMT`) è un assegnamento
+     bloccante dell'intera variabile (`ASSIGN` con a sinistra il solo riferimento alla variabile) che a destra non la
+     legge. Tutto il resto (prima lettura dentro un `if`, scrittura di un pezzo, scrittura dentro un ramo, lettura
+     prima) ferma la conversione: "variabile statica locale che può portare un valore tra due attivazioni:
+     dichiararla automatic o assegnarla tutta all'inizio del blocco".
+  È di nuovo una lista di forme permesse (una sola forma sicura), non di forme vietate.
+- Alternative scartate: (a) fermare tutte le locali statiche: falsi errori sulle funzioni Verilog-2001 comuni;
+  (b) un'analisi completa "scritta prima di letta" con rami e cicli: più codice e più casi da sbagliare; si fa solo se
+  la forma semplice dà falsi errori su un design vero (piano B); (c) confrontare con lo stato che Verilator tiene dopo
+  le sue ottimizzazioni: richiede di leggere il C++ generato, un secondo formato esterno.
+- Falsi errori possibili e dichiarati: una locale statica scritta tutta in ogni ramo di un `if` prima di essere letta
+  è sicura ma viene fermata; rimedio per chi scrive il design: `automatic` o un assegnamento all'inizio.
+- Test (`test_errori.py`): errori attesi per locale statica con valore iniziale in `always` e in `function`, locale
+  statica letta prima di essere scritta (`s = s + a`), scritta solo in un ramo; validi: funzione Verilog-2001 con
+  locale scritta subito, `begin : blk logic u; u = ...` in `always`, funzione `automatic`. PicoRV32 deve passare
+  ancora (ha solo un task vuoto, MISURATO con grep).
+- Prestazioni: nessuna chiamata in più (stesso albero di Q2d).
+- Deciso da Claude, da rivedere.

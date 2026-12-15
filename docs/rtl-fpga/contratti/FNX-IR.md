@@ -110,7 +110,9 @@ trasforma in registri; anelli combinatori; `==?`/`!=?` (predicati 12, 13); memor
 latenza di scrittura diversa da 1; memorie con contenuto iniziale da file (`$readmemh`, `MemoryFileInlineAnnotation`);
 memorie senza nome; reti con elementi senza assegnamento, assegnati due volte o con indice variabile;
 valore iniziale nella dichiarazione di una porta, di una variabile di interface, di un array o di una struct
-(circt-verilog 1.165 lo perde, Q2d); design che Verilator non legge; qualsiasi operazione non riconosciuta (J2).
+(circt-verilog 1.165 lo perde, Q2d); variabile statica locale di un blocco procedurale o di una funzione/task con
+valore iniziale, o che non è scritta tutta come prima istruzione del suo blocco (circt-verilog non la tiene come
+stato, Q2e); design che Verilator non legge; qualsiasi operazione non riconosciuta (J2).
 
 Limiti noti dichiarati:
 - Sulla strada firtool non esiste `preset` (firtool 1.165 non conosce `PresetAnnotation`, MISURATO): i registri senza
@@ -119,6 +121,11 @@ Limiti noti dichiarati:
   o enum) nel corpo di un modulo (MISURATO). Il convertitore legge l'albero di Verilator (`--json-only`,
   `-UVERILATOR`) e ferma la conversione per ogni altro valore iniziale dichiarato (porte, interface, array, struct).
   Il design deve quindi passare anche da Verilator.
+- Variabili statiche locali (Q2e): circt-verilog 1.165 non le tiene come stato tra due attivazioni di un blocco
+  `always` o di una funzione (MISURATO, revisore giro 5). Sono permesse solo senza valore iniziale e scritte tutte
+  dalla prima istruzione del blocco che le nomina, senza leggerle (forma comune delle funzioni Verilog-2001: il
+  valore vecchio non serve mai). Altrimenti la conversione si ferma; una forma sicura ma diversa (per esempio
+  scritta in tutti i rami di un `if`) dà un falso errore: rimedio `automatic` o un assegnamento all'inizio.
 - Valori X del Verilog (`'bx`, `full_case`, letture fuori misura): CIRCT sceglie un valore; FNX-IR segue CIRCT. Il
   confronto con Verilator è stretto sui bit che i due Verilator (x-assign 0 e 1) danno uguali (P1). Un bit X che
   Verilator risolve sempre allo stesso valore (per esempio una lettura fuori misura) resta stretto: può dare un falso

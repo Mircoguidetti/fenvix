@@ -15,7 +15,9 @@ Casi sulla strada Verilog (circt-verilog -> pulizia -> circt-opt -> converti.py;
   V_HIER   memorie con lo stesso nome nel modulo principale e in due istanze (nome Verilator con il percorso);
   V_PEZZI  registro scritto a pezzi da due blocchi (CIRCT lo divide senza nome: non confrontato, avviso),
            memoria di profondità 1, registri di 1 bit con valore iniziale (preset true/false);
-  V_ARR    array di fili costruito e letto con indice variabile, anche con mux sull'array (N2).
+  V_ARR    array di fili costruito e letto con indice variabile, anche con mux sull'array (N2);
+  V_LOCALI variabili locali di funzioni e blocchi always scritte tutte prima di essere lette (forma permessa Q2e),
+           funzione automatic con valore iniziale.
 Ogni caso: interprete (modi "generato" e "tabella") contro i due Verilator (P1), ingressi casuali, N cicli.
 Uso: python3 -I test/test_memorie.py [--cicli N]
 """
@@ -230,6 +232,29 @@ endmodule
   reg [7:0] r = 8'd0;
   always @(posedge clk) r <= z[i] + r;
   assign q = r;
+endmodule
+""",
+    "V_LOCALI": """module V_LOCALI(input clk, input [7:0] a, output reg [7:0] o, output reg [7:0] p, output reg [7:0] q);
+  function [7:0] f1(input [7:0] x);
+    reg [7:0] t;
+    t = x + 8'd1;
+    f1 = t ^ 8'h3c;
+  endfunction
+  function automatic [7:0] f2(input [7:0] x);
+    logic [7:0] t = x;
+    t = t + 8'd2;
+    return t;
+  endfunction
+  always @(posedge clk) begin : blk
+    logic [7:0] u;
+    u = a ^ 8'h5;
+    o <= f1(u);
+    p <= f2(u) + o;
+  end
+  always @(posedge clk) begin
+    automatic logic [7:0] w = a + p;
+    q <= w;
+  end
 endmodule
 """,
 }
