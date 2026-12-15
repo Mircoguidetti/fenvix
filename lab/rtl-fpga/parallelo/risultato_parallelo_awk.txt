@@ -1,0 +1,7 @@
+SEQ: 145.0 g; fine fasi 1=12.0 2=40.0 3a=47.0 3=82.0 4=110.0 5=131.0 6=145.0; picco 1
+ZERO: 90.8 g; fine fasi 1=8.4 2=29.8 3a=36.8 3=61.3 4=76.8 5=83.8 6=90.8; picco 4
+   K=2 sessioni: 90.8 g
+   K=3 sessioni: 90.8 g
+TUTTO: 83.8 g; fine fasi 1=8.4 2=29.8 3a=7.0 3=54.3 4=69.8 5=76.8 6=83.8; picco 5
+   K=2 sessioni: 85.0 g
+   K=3 sessioni: 83.8 g
