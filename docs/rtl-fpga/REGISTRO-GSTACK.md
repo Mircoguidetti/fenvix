@@ -19,6 +19,9 @@ Durate: MISURATE dagli orari di avvio delle skill e dalla durata riportata dal r
 | 9 | 11:00 | plan-eng-review | correzioni N1-N2 (giro 8) | N1, N2 | revisore giro 8: NON PULITO (1 ALTO) | 3 min + revisore 2,2 min |
 | 10 | 11:06 | (nessuna decisione nuova) | rilettura giro 9 | - | revisore giro 9: **PULITO** (3 BASSO: testo, corretti; la correzione si rilegge con la revisione del convertitore) | revisore 5,4 min |
 
+| 11 | 11:10 | plan-eng-review | S6: come si guida il confronto | O1 (un solo banco Python per i due simulatori) | accettato; verifica esterna con la revisione del codice del banco | 3 min |
+| 12 | 11:15 | plan-eng-review | valori X nel confronto (dopo la prima prova su PicoRV32) | P1 (due Verilator con x-assign 0 e 1; confronto stretto solo sui bit che non dipendono da X) | accettato; revisore con il codice del banco | 4 min |
+
 Rapporti completi: `docs/rtl-fpga/fase1/gstack/`.
 
 Scelte fatte prima del registro e senza decisione ingegneristica nuova: lettura dei file, installazione di gstack,

@@ -1,0 +1,154 @@
+"""Confronto ciclo per ciclo tra Verilator e l'interprete FNX-IR, guidati dallo stesso banco (decisione O1).
+
+A ogni ciclo k: il banco dà gli ingressi I_k; si confrontano le uscite O_k; dopo il fronte si confrontano tutti i
+registri e le memorie (per nome, H5) e l'hash dello stato. Alla prima differenza si ferma e la stampa.
+Valori X (decisione P1): due Verilator con --x-assign 0 e 1; il confronto è stretto sui bit uguali nei due.
+
+Mappa dei nomi (S6, H5, I2, K3):
+- registro FNX-IR "a/b/r" -> Verilator "TOP.<top>.a.b.r"; i registri `interno` non si confrontano;
+- memoria strada Verilog: "TOP.<top>.<nome Verilog>", verso dell'indice dall'intervallo letto con VPI
+  (crescente: elemento FNX = destra - i; decrescente: elemento FNX = i - destra);
+- memoria strada firtool: "...<istanza>.<nome>_ext.Memory", indice diretto.
+"""
+import hashlib
+import os
+import sys
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, QUI)
+sys.path.insert(0, os.path.join(QUI, "..", "fnxir"))
+
+
+class Differenza(Exception):
+    pass
+
+
+class Mappa:
+    def __init__(self, fnx, top, regs_v, mems_v, strada):
+        self.regs = {}   # nome FNX -> nome Verilator
+        self.mems = {}   # nome FNX -> (nome Verilator, funzione indice Verilog -> indice FNX)
+        mancanti = []
+        for d in fnx.regs.values():
+            if d["interno"]:
+                continue
+            nv = f"TOP.{top}." + d["nome"].replace("/", ".")
+            if nv in regs_v:
+                self.regs[d["nome"]] = nv
+            else:
+                mancanti.append(d["nome"])
+        for d in fnx.mems.values():
+            if strada == "firrtl":
+                fine = "." + d["nome"].replace("/", ".") + "_ext.Memory"
+                cand = [k for k in mems_v if k.endswith(fine) or k == f"TOP.{top}." + d["nome"].replace("/", ".")]
+            else:
+                cand = [k for k in mems_v if k == f"TOP.{top}." + d["vnome"].replace("/", ".")]
+            if len(cand) != 1:
+                mancanti.append(f"{d['nome']} (memoria, candidati {cand})")
+                continue
+            nv = cand[0]
+            sx, dx, _p = mems_v[nv]
+            if strada == "firrtl":
+                self.mems[d["nome"]] = (nv, lambda i: i)
+            elif sx <= dx:
+                self.mems[d["nome"]] = (nv, lambda i, dx=dx: dx - i)
+            else:
+                self.mems[d["nome"]] = (nv, lambda i, dx=dx: i - dx)
+        self.mancanti = mancanti
+        nomi_v = set(self.regs.values()) | {v[0] for v in self.mems.values()}
+        self.solo_verilator = sorted(k for k in list(regs_v) + list(mems_v) if k not in nomi_v)
+
+    def da_verilator(self, regs_v, mems_v, fnx_mems_prof):
+        s = {n: regs_v[nv] for n, nv in self.regs.items()}
+        for n, (nv, f) in self.mems.items():
+            parole = mems_v[nv][2]
+            lista = [0] * fnx_mems_prof[n]
+            for iv, val in parole.items():
+                j = f(iv)
+                if 0 <= j < len(lista):
+                    lista[j] = val
+            s[n] = lista
+        return s
+
+
+def hash_stato(stato, maschere):
+    """Hash dei soli bit stretti (decisione P1): valore AND maschera, per nome, memorie parola per parola."""
+    h = hashlib.sha256()
+    for k in sorted(stato):
+        v, m = stato[k], maschere[k]
+        if isinstance(v, list):
+            h.update(f"{k}={','.join(str(x & y) for x, y in zip(v, m))};".encode())
+        else:
+            h.update(f"{k}={v & m};".encode())
+    return h.hexdigest()[:16]
+
+
+def _maschera(a, b, w):
+    return ~(a ^ b) & ((1 << w) - 1)
+
+
+def confronta(interp, vl0, vl1, fnx, top, banco, cicli, strada="verilog", registro=None):
+    """Interprete contro due Verilator (x-assign 0 e 1, decisione P1). Solleva Differenza alla prima differenza su un
+    bit che nei due Verilator non dipende da X. Ritorna un dizionario di risultati."""
+    regs_v, mems_v = vl0.stato_grezzo()
+    mappa = Mappa(fnx, top, regs_v, mems_v, strada)
+    if mappa.mancanti:
+        raise Differenza(f"copertura dei nomi sotto il 100% (H5): mancano in Verilator {mappa.mancanti}")
+    prof = {d["nome"]: d["profondita"] for d in fnx.mems.values()}
+    largh = {d["nome"]: d["larghezza"] for d in fnx.regs.values() if not d["interno"]}
+    largh.update({d["nome"]: d["larghezza"] for d in fnx.mems.values()})
+    larg_usc = {n: fnx.larghezza(v) for n, v in fnx.uscite}
+    bit_x = 0          # bit-ciclo che dipendono da X (liberi)
+    bit_stretti = 0    # bit-ciclo confrontati in modo stretto
+    hash_finale = None
+    k = 0
+    for k in range(cicli):
+        ingressi = banco.ingressi(k)
+        for sim in (interp, vl0, vl1):
+            sim.imposta(ingressi)
+        oi, o0, o1 = interp.valuta(), vl0.valuta(), vl1.valuta()
+        for n in oi:
+            m = _maschera(o0[n], o1[n], larg_usc[n])
+            if (oi[n] ^ o0[n]) & m:
+                raise Differenza(f"ciclo {k}: uscita {n} diversa su bit stretti: interprete {oi[n]:#x}, "
+                                 f"verilator {o0[n]:#x} (x-assign 1: {o1[n]:#x})")
+        for n, mb in banco.usate(k, o0).items():
+            if (o0[n] ^ o1[n]) & mb:
+                raise Differenza(f"ciclo {k}: l'uscita {n} usata dal banco dipende da X: il banco non può scegliere")
+        banco.osserva(k, o0)
+        for sim in (interp, vl0, vl1):
+            sim.fronte()
+        si = interp.stato()
+        r0, m0 = vl0.stato_grezzo()
+        r1, m1 = vl1.stato_grezzo()
+        s0 = mappa.da_verilator(r0, m0, prof)
+        s1 = mappa.da_verilator(r1, m1, prof)
+        maschere = {}
+        for n, vi in si.items():
+            w = largh[n]
+            if isinstance(vi, list):
+                ms = [_maschera(a, b, w) for a, b in zip(s0[n], s1[n])]
+                maschere[n] = ms
+                for j, (x, y, mm) in enumerate(zip(vi, s0[n], ms)):
+                    if (x ^ y) & mm:
+                        raise Differenza(f"ciclo {k}: memoria {n}[{j}] diversa su bit stretti: interprete {x:#x}, "
+                                         f"verilator {y:#x} (x-assign 1: {s1[n][j]:#x})")
+                    nb = bin(mm).count("1")
+                    bit_stretti += nb
+                    bit_x += w - nb
+            else:
+                mm = _maschera(s0[n], s1[n], w)
+                maschere[n] = mm
+                if (vi ^ s0[n]) & mm:
+                    raise Differenza(f"ciclo {k}: registro {n} diverso su bit stretti: interprete {vi:#x}, "
+                                     f"verilator {s0[n]:#x} (x-assign 1: {s1[n]:#x})")
+                nb = bin(mm).count("1")
+                bit_stretti += nb
+                bit_x += w - nb
+        hash_finale = hash_stato(si, maschere)
+        if registro is not None:
+            registro.write(f"{k} {hash_finale}\n")
+        if banco.finito:
+            break
+    return {"cicli": k + 1, "hash_finale": hash_finale, "registri_confrontati": len(mappa.regs),
+            "memorie_confrontate": len(mappa.mems), "solo_verilator": mappa.solo_verilator,
+            "bit_ciclo_stretti": bit_stretti, "bit_ciclo_x": bit_x}

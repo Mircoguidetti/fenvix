@@ -1,0 +1,614 @@
+"""Convertitore MLIR di CIRCT (hw/comb/seq, forma generica) -> FNX-IR v0.
+
+Regole: docs/rtl-fpga/fase1/PROGETTO-fase1.md (S2, S3, S3b) e contratto docs/rtl-fpga/contratti/FNX-IR.md.
+Principio: tutto quello che non è previsto ferma il convertitore con un errore esplicito (J2): mai un risultato
+sbagliato in silenzio.
+
+Uso da riga di comando:
+  python3 -I converti.py verilog --top NOME file.v [file.v ...] -o uscita.fnx
+  python3 -I converti.py firrtl file.fir -o uscita.fnx
+  python3 -I converti.py mlir file.mlir -o uscita.fnx      (MLIR generico già pronto, per i test)
+"""
+import os
+import re
+import subprocess
+import sys
+import threading
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import leggi_mlir as L  # noqa: E402
+from fnx import Fnx  # noqa: E402
+from ops import COMB_BINARIE, ICMP, VARIADICHE  # noqa: E402
+
+
+class ErroreConversione(Exception):
+    pass
+
+
+PASSI_CIRCT_OPT = ["--canonicalize", "--llhd-hoist-signals", "--llhd-deseq", "--llhd-lower-processes", "--cse",
+                   "--canonicalize", "--llhd-sig2reg", "--canonicalize", "--llhd-remove-control-flow",
+                   "--canonicalize", "--cse", "--symbol-dce", "--hw-flatten-modules"]
+DIALETTI_SCARTABILI = ("sv.", "verif.", "sim.", "emit.", "om.")
+
+
+def _esegui(cmd, ingresso=None):
+    env = dict(os.environ)
+    lib = os.path.join(os.environ.get("FNX_STRUMENTI", "/home/claude/strumenti"), "inst", "lib")
+    env["LD_LIBRARY_PATH"] = lib + (":" + env["LD_LIBRARY_PATH"] if env.get("LD_LIBRARY_PATH") else "")
+    r = subprocess.run(cmd, input=ingresso, capture_output=True, text=True, env=env)
+    if r.returncode != 0:
+        raise ErroreConversione(f"{os.path.basename(cmd[0])} è fallito ({r.returncode}):\n{r.stderr[-3000:]}")
+    return r.stdout
+
+
+def _strumento(nome):
+    base = os.environ.get("FNX_STRUMENTI", "/home/claude/strumenti")
+    return os.path.join(base, "circt", "bin", nome)
+
+
+def togli_coroutine_vuote(testo):
+    """Pulizia S2: toglie solo le chiamate a coroutine il cui corpo è solo llhd.return (controllato qui)."""
+    vuote = set(re.findall(r'llhd\.coroutine (?:private )?@([\w$.]+)\(\)\s*\{\s*llhd\.return(?: loc\([^)]*\))?\s*\}',
+                           testo))
+    tolte = 0
+    righe = []
+    for r in testo.split("\n"):
+        m = re.match(r'\s*llhd\.call_coroutine @([\w$.]+)\(\) : \(\) -> \(\)(?: loc\([^)]*\))?\s*$', r)
+        if m and m.group(1) in vuote:
+            tolte += 1
+            continue
+        righe.append(r)
+    return "\n".join(righe), tolte
+
+
+def mlir_da_verilog(file_v, top, definizioni=()):
+    hw = _esegui([_strumento("circt-verilog"), "--ir-hw", "--mlir-print-debuginfo", f"--top={top}",
+                  *[f"-D{d}" for d in definizioni], *file_v])
+    pulito, tolte = togli_coroutine_vuote(hw)
+    generico = _esegui([_strumento("circt-opt"), *PASSI_CIRCT_OPT, "--mlir-print-op-generic",
+                        "--mlir-print-debuginfo"], pulito)
+    return generico, {"chiamate_vuote_tolte": tolte}
+
+
+def mlir_da_firrtl(file_fir):
+    hw = _esegui([_strumento("firtool"), file_fir, "--ir-hw", "--lowering-options=disallowPackedArrays",
+                  "--mlir-print-debuginfo"])
+    generico = _esegui([_strumento("circt-opt"), "--hw-flatten-modules", "--mlir-print-op-generic",
+                        "--mlir-print-debuginfo"], hw)
+    return generico, {}
+
+
+def _nome_da_loc(loc):
+    """Nome Verilog dalla posizione nel sorgente: "file":riga:colonna -> identificatore lì (H5/I2)."""
+    m = re.match(r'"([^"]+)":(\d+):(\d+)', loc or "")
+    if not m or not os.path.exists(m.group(1)):
+        return None
+    with open(m.group(1), errors="replace") as f:
+        righe = f.read().split("\n")
+    r, c = int(m.group(2)), int(m.group(3))
+    if r - 1 >= len(righe):
+        return None
+    t = re.match(r'[A-Za-z_][\w$]*', righe[r - 1][c - 1:])
+    return t.group(0) if t else None
+
+
+def _porte(module_type):
+    """Elenco (verso, nome, tipo) da '!hw.modty<input a : i1, output b : i8>'."""
+    dentro = module_type[module_type.index("<") + 1:module_type.rindex(">")]
+    out = []
+    for parte in L.Lettore("").elenco_tipi(dentro):
+        m = re.match(r'(input|output|inout)\s+("[^"]*"|[\w$.]+)\s*:\s*(.+)', parte)
+        if not m:
+            raise ErroreConversione(f"porta non riconosciuta: {parte}")
+        out.append((m.group(1), m.group(2).strip('"'), m.group(3).strip()))
+    return out
+
+
+class Convertitore:
+    def __init__(self, ops_alto, strada):
+        self.strada = strada
+        self.fnx = Fnx()
+        self.rapporto = {"scartate": {}, "avvisi": []}
+        moduli = [o for o in self._appiattisci_alto(ops_alto) if o.nome == "hw.module"]
+        if len(moduli) != 1:
+            nomi = [L.prop(m.proprieta, "sym_name") for m in moduli]
+            raise ErroreConversione(f"atteso un solo hw.module dopo l'appiattimento, trovati {len(moduli)}: {nomi}")
+        self.modulo = moduli[0]
+        self.estern = {L.prop(o.proprieta, "sym_name").strip('"'): o
+                       for o in self._appiattisci_alto(ops_alto) if o.nome == "hw.module.extern"}
+        self.fnx.nome = L.prop(self.modulo.proprieta, "sym_name").strip('"')
+        args, corpo = self.modulo.regioni[0][0]
+        self.corpo = corpo
+        self.defs = {}
+        for op in corpo:
+            for r in op.risultati:
+                self.defs[r] = op
+        self.valori = {}        # SSA scalare -> id FNX
+        self.in_corso = set()   # per trovare gli anelli combinatori
+        self.array_memo = {}
+        self.usate = set()      # id(op) delle operazioni convertite
+        self.clock = None
+        self._ingressi(args)
+
+    @staticmethod
+    def _appiattisci_alto(ops):
+        out = []
+        for o in ops:
+            if o.nome == "builtin.module":
+                for _a, sotto in o.regioni[0]:
+                    out.extend(Convertitore._appiattisci_alto(sotto))
+            else:
+                out.append(o)
+        return out
+
+    # ---------- porte ----------
+    def _ingressi(self, args):
+        porte = _porte(L.prop(self.modulo.proprieta, "module_type"))
+        ingressi = [p for p in porte if p[0] == "input"]
+        self.uscite_porte = [p for p in porte if p[0] == "output"]
+        if any(p[0] == "inout" for p in porte):
+            raise ErroreConversione("porte inout non supportate in v0")
+        if len(ingressi) != len(args):
+            raise ErroreConversione("numero di ingressi diverso dagli argomenti del modulo")
+        self.clock_ingressi = {}
+        for (_v, nome, tipo), (ssa, tipo_a) in zip(ingressi, args):
+            if tipo == "!seq.clock":
+                self.clock_ingressi[ssa] = nome
+                continue
+            w = L.larghezza(tipo)
+            if w is None:
+                raise ErroreConversione(f"ingresso {nome} di tipo {tipo} non supportato")
+            self.valori[ssa] = self.fnx.ingresso(nome, w)
+
+    def _usa_clock(self, ssa, dove):
+        # risale i collegamenti di servizio del clock (seq.to_clock(seq.from_clock(x)))
+        op = self.defs.get(ssa)
+        while op is not None and op.nome in ("seq.to_clock",) :
+            src = self.defs.get(op.operandi[0])
+            if src is not None and src.nome == "seq.from_clock":
+                ssa = src.operandi[0]
+                op = self.defs.get(ssa)
+            else:
+                break
+        if ssa not in self.clock_ingressi:
+            raise ErroreConversione(f"{dove}: il clock non è un ingresso del modulo (clock generato: non supportato in v0)")
+        if self.clock is None:
+            self.clock = ssa
+            self.fnx.clock = self.clock_ingressi[ssa]
+        elif self.clock != ssa:
+            raise ErroreConversione(f"{dove}: due domini di clock ({self.clock_ingressi[self.clock]} e "
+                                    f"{self.clock_ingressi[ssa]}): non supportato in v0")
+
+    # ---------- stato ----------
+    def _stato(self):
+        for op in self.corpo:
+            if op.nome == "seq.firreg":
+                self._usa_clock(op.operandi[1], f"registro alla riga {op.riga}")
+                if L.ha_parola(op.proprieta, "isAsync"):
+                    raise ErroreConversione(f"registro {L.prop(op.proprieta, 'name')} con reset asincrono: "
+                                            "non supportato in v0 (G4)")
+                nome = (L.prop(op.proprieta, "name") or op.risultati[0]).strip('"')
+                tipo = op.tipi_out[0]
+                w = L.larghezza(tipo)
+                if w is not None:
+                    preset = L.prop(op.proprieta, "preset")
+                    init = int(preset.split(":")[0].strip()) if preset else 0
+                    self.valori[op.risultati[0]] = self.fnx.registro(nome, w, init)
+                    self.usate.add(id(op))
+                    continue
+                arr = L.tipo_array(tipo)
+                if arr is None:
+                    raise ErroreConversione(f"registro {nome} di tipo {tipo} non supportato")
+                if L.prop(op.proprieta, "preset"):
+                    raise ErroreConversione(f"registro-array {nome} con valore iniziale: non supportato in v0")
+                if len(op.operandi) != 2:
+                    raise ErroreConversione(f"registro-array {nome} con reset: non supportato in v0")
+                vname = _nome_da_loc(op.loc) if self.strada == "verilog" else None
+                mid = self.fnx.memoria(nome, arr[1], arr[0], vname or nome)
+                self.array_memo[op.risultati[0]] = ("stato", mid)
+                self.usate.add(id(op))
+            elif op.nome == "seq.firmem":
+                m = re.fullmatch(r'!seq\.firmem<(\d+) x (\d+)(?:, mask (\d+))?>', op.tipi_out[0])
+                if not m:
+                    raise ErroreConversione(f"memoria di tipo {op.tipi_out[0]} non supportata")
+                nome = (L.prop(op.proprieta, "name") or op.risultati[0]).strip('"')
+                vname = _nome_da_loc(op.loc) if self.strada == "verilog" else nome
+                mid = self.fnx.memoria(nome, int(m.group(2)), int(m.group(1)), vname or nome)
+                self.fnx.mems[mid]["mask"] = int(m.group(3) or 1)
+                self.fnx.mems[mid]["lat_lettura"] = int(L.prop(op.proprieta, "readLatency").split(":")[0])
+                lat_w = int(L.prop(op.proprieta, "writeLatency").split(":")[0])
+                if lat_w != 1:
+                    raise ErroreConversione(f"memoria {nome}: latenza di scrittura {lat_w} non supportata (H1)")
+                self.array_memo[op.risultati[0]] = ("firmem", mid)
+                self.usate.add(id(op))
+
+    # ---------- valori scalari ----------
+    def val(self, ssa):
+        if ssa in self.valori:
+            return self.valori[ssa]
+        if ssa in self.in_corso:
+            raise ErroreConversione(f"anello combinatorio che passa da {ssa} "
+                                    f"(riga MLIR {self.defs[ssa].riga if ssa in self.defs else '?'})")
+        op = self.defs.get(ssa)
+        if op is None:
+            raise ErroreConversione(f"valore {ssa} senza definizione nel modulo")
+        self.in_corso.add(ssa)
+        try:
+            v = self._converti_op(op, ssa)
+        finally:
+            self.in_corso.discard(ssa)
+        self.valori[ssa] = v
+        self.usate.add(id(op))
+        return v
+
+    def _w(self, op, k=0):
+        w = L.larghezza(op.tipi_out[k])
+        if w is None:
+            raise ErroreConversione(f"{op.nome} alla riga {op.riga}: tipo {op.tipi_out[k]} non intero")
+        return w
+
+    def _converti_op(self, op, ssa):
+        f, n = self.fnx, op.nome
+        if n == "hw.constant":
+            testo = L.prop(op.proprieta, "value")
+            v = 1 if testo == "true" else 0 if testo == "false" else int(testo.split(":")[0].strip())
+            return f.op("const", self._w(op), [], [v])
+        if n in COMB_BINARIE:
+            nome = COMB_BINARIE[n]
+            w = self._w(op)
+            args = [self.val(a) for a in op.operandi]
+            if len(args) < 2:
+                if len(args) == 1 and nome in VARIADICHE:
+                    return args[0]
+                raise ErroreConversione(f"{n} con {len(args)} argomenti alla riga {op.riga}")
+            if len(args) > 2 and nome not in VARIADICHE:
+                raise ErroreConversione(f"{n} con {len(args)} argomenti alla riga {op.riga}")
+            acc = f.op(nome, w, args[:2])
+            for a in args[2:]:
+                acc = f.op(nome, w, [acc, a])
+            return acc
+        if n == "comb.icmp":
+            p = int(L.prop(op.proprieta, "predicate").split(":")[0])
+            if p not in ICMP:
+                raise ErroreConversione(f"predicato di comb.icmp {p} non supportato (riga {op.riga})")
+            return f.op(ICMP[p], 1, [self.val(a) for a in op.operandi])
+        if n in ("comb.mux", "arith.select"):
+            if L.larghezza(op.tipi_out[0]) is None:
+                raise ErroreConversione(f"{n} su un tipo non intero letto come scalare (riga {op.riga})")
+            c, a, b = (self.val(x) for x in op.operandi)
+            return f.op("mux", self._w(op), [c, a, b])
+        if n == "comb.extract":
+            lo = int(L.prop(op.proprieta, "lowBit").split(":")[0])
+            return f.op("extract", self._w(op), [self.val(op.operandi[0])], [lo])
+        if n == "comb.concat":
+            return f.op("concat", self._w(op), [self.val(a) for a in op.operandi])
+        if n == "comb.replicate":
+            return f.op("repl", self._w(op), [self.val(op.operandi[0])])
+        if n == "comb.parity":
+            # parità (riduzione XOR): catena di extract + xor, senza un'operazione nuova nel formato
+            x = self.val(op.operandi[0])
+            acc = f.op("extract", 1, [x], [0])
+            for b in range(1, f.larghezza(x)):
+                acc = f.op("xor", 1, [acc, f.op("extract", 1, [x], [b])])
+            return acc
+        if n == "hw.wire":
+            return self.val(op.operandi[0])
+        if n == "hw.array_get":
+            return self._leggi_array(self._array(op.operandi[0]), self.val(op.operandi[1]), self._w(op))
+        if n == "seq.firmem.read_port":
+            return self._porta_lettura(op)
+        if n == "seq.firmem.read_write_port":
+            return self._porta_lettura_scrittura(op)
+        if n == "seq.from_clock":
+            raise ErroreConversione(f"clock usato come dato alla riga {op.riga}: non supportato in v0")
+        raise ErroreConversione(f"operazione sconosciuta {n} alla riga MLIR {op.riga} ({op.loc}) (J2)")
+
+    # ---------- array e memorie ----------
+    def _array(self, ssa):
+        if ssa in self.array_memo:
+            return self.array_memo[ssa]
+        op = self.defs.get(ssa)
+        if op is None:
+            raise ErroreConversione(f"array {ssa} senza definizione")
+        if op.nome == "hw.array_inject":
+            r = ("inject", self._array(op.operandi[0]), self.val(op.operandi[1]), self.val(op.operandi[2]))
+        elif op.nome in ("comb.mux", "arith.select"):
+            r = ("mux", self.val(op.operandi[0]), self._array(op.operandi[1]), self._array(op.operandi[2]))
+        elif op.nome == "hw.array_create":
+            elementi = [self.val(a) for a in op.operandi]
+            r = ("create", list(reversed(elementi)))  # l'ultimo operando è l'elemento 0
+        elif op.nome == "hw.wire":
+            r = self._array(op.operandi[0])
+        else:
+            raise ErroreConversione(f"forma di array non riconosciuta: {op.nome} alla riga {op.riga} (S3)")
+        self.usate.add(id(op))
+        self.array_memo[ssa] = r
+        return r
+
+    def _leggi_array(self, a, idx, w):
+        f = self.fnx
+        if a[0] == "stato":
+            return f.op("memr", w, [a[1], idx])
+        if a[0] == "firmem":
+            raise ErroreConversione("hw.array_get su seq.firmem: forma non prevista")
+        if a[0] == "inject":
+            _, base, i, v = a
+            uguale = f.op("eq", 1, [idx, i])
+            return f.op("mux", w, [uguale, v, self._leggi_array(base, idx, w)])
+        if a[0] == "mux":
+            _, c, x, y = a
+            return f.op("mux", w, [c, self._leggi_array(x, idx, w), self._leggi_array(y, idx, w)])
+        if a[0] == "create":
+            el = a[1]
+            wi = f.larghezza(idx)
+            acc = el[0]
+            for k in range(1, len(el)):
+                if k >= (1 << wi):
+                    break
+                c = f.op("eq", 1, [idx, f.op("const", wi, [], [k])])
+                acc = f.op("mux", w, [c, el[k], acc])
+            return acc
+        raise ErroreConversione(f"forma di array {a[0]}")
+
+    def _scritture(self, a, mid, memo):
+        """Lista ordinata di scritture (abilitazione o None, indirizzo, dato) che portano lo stato a 'a' (G1, H4)."""
+        chiave = id(a)
+        if chiave in memo:
+            return memo[chiave]
+        f = self.fnx
+        if a[0] == "stato":
+            if a[1] != mid:
+                raise ErroreConversione("il valore futuro di una memoria parte da un'altra memoria (S3)")
+            r = []
+        elif a[0] == "inject":
+            r = self._scritture(a[1], mid, memo) + [(None, a[2], a[3])]
+        elif a[0] == "mux":
+            _, c, x, y = a
+            sx, sy = self._scritture(x, mid, memo), self._scritture(y, mid, memo)
+            p = 0
+            while p < min(len(sx), len(sy)) and sx[p] is sy[p]:
+                p += 1
+            nc = f.op("xor", 1, [c, f.op("const", 1, [], [1])])
+            r = sx[:p] + [self._con(c, s) for s in sx[p:]] + [self._con(nc, s) for s in sy[p:]]
+        else:
+            raise ErroreConversione(f"forma {a[0]} nel valore futuro di una memoria (S3)")
+        memo[chiave] = r
+        return r
+
+    def _con(self, c, s):
+        en, i, v = s
+        return (c if en is None else self.fnx.op("and", 1, [c, en]), i, v)
+
+    def _ritarda(self, v, w, lat, nome):
+        for k in range(lat):
+            r = self.fnx.registro(f"{nome}_d{k}", w, 0, interno=True)
+            self.fnx.prossimo(r, v)
+            v = r
+        return v
+
+    def _porta_lettura(self, op):
+        mem = self._array(op.operandi[0])
+        if mem[0] != "firmem":
+            raise ErroreConversione("read_port su qualcosa che non è seq.firmem")
+        mid = mem[1]
+        self._usa_clock(op.operandi[2], f"porta di lettura alla riga {op.riga}")
+        f, w = self.fnx, self._w(op)
+        indirizzo = self.val(op.operandi[1])
+        en = self.val(op.operandi[3]) if len(op.operandi) > 3 else None
+        lat = self.fnx.mems[mid]["lat_lettura"]
+        base = f"{self.fnx.mems[mid]['nome']}_r{op.riga}"
+        if lat == 0:
+            dato = f.op("memr", w, [mid, indirizzo])
+            return dato if en is None else f.op("mux", w, [en, dato, f.op("const", w, [], [0])])
+        ind_r = self._ritarda(indirizzo, f.larghezza(indirizzo), lat, base + "_ind")
+        en_r = self._ritarda(en if en is not None else f.op("const", 1, [], [1]), 1, lat, base + "_en")
+        dato = f.op("memr", w, [mid, ind_r])
+        return f.op("mux", w, [en_r, dato, f.op("const", w, [], [0])])
+
+    def _dato_con_maschera(self, mid, indirizzo, dato, maschera, w):
+        f = self.fnx
+        n = self.fnx.mems[mid]["mask"]
+        if maschera is None or n == 1:
+            if maschera is not None:
+                return dato, maschera
+            return dato, None
+        corsia = w // n
+        vecchio = f.op("memr", w, [mid, indirizzo])
+        parti = []
+        for k in reversed(range(n)):  # concat: prima i bit alti
+            bit = f.op("extract", 1, [maschera], [k])
+            nuovo = f.op("extract", corsia, [dato], [k * corsia])
+            old = f.op("extract", corsia, [vecchio], [k * corsia])
+            parti.append(f.op("mux", corsia, [bit, nuovo, old]))
+        return f.op("concat", w, parti), None
+
+    def _scrivi_firmem(self, op):
+        mid = self._array(op.operandi[0])[1]
+        if self.fnx.mems[mid].get("scrittori", 0) >= 1:
+            raise ErroreConversione(f"memoria {self.fnx.mems[mid]['nome']} con più porte che scrivono: "
+                                    "non supportata in v0 (L1)")
+        self.fnx.mems[mid]["scrittori"] = 1
+        return mid
+
+    def _porta_scrittura(self, op):
+        seg = [int(x) for x in re.search(r'array<i32:([^>]*)>', L.prop(op.proprieta, "operandSegmentSizes")
+                                          ).group(1).split(",")]
+        it = iter(op.operandi)
+        parti = [[next(it) for _ in range(k)] for k in seg]  # mem, ind, clk, en?, dato, maschera?
+        mid = self._scrivi_firmem(op)
+        self._usa_clock(parti[2][0], f"porta di scrittura alla riga {op.riga}")
+        f = self.fnx
+        w = self.fnx.mems[mid]["larghezza"]
+        indirizzo = self.val(parti[1][0])
+        en = self.val(parti[3][0]) if parti[3] else f.op("const", 1, [], [1])
+        dato = self.val(parti[4][0])
+        maschera = self.val(parti[5][0]) if parti[5] else None
+        dato, _ = self._dato_con_maschera(mid, indirizzo, dato, maschera, w)
+        if maschera is not None and self.fnx.mems[mid]["mask"] == 1:
+            en = f.op("and", 1, [en, maschera])
+        f.scrivi(mid, en, indirizzo, dato)
+        self.usate.add(id(op))
+
+    def _porta_lettura_scrittura(self, op):
+        seg = [int(x) for x in re.search(r'array<i32:([^>]*)>', L.prop(op.proprieta, "operandSegmentSizes")
+                                          ).group(1).split(",")]
+        it = iter(op.operandi)
+        parti = [[next(it) for _ in range(k)] for k in seg]  # mem, ind, clk, en?, wdata, mode, maschera?
+        mid = self._scrivi_firmem(op)
+        self._usa_clock(parti[2][0], f"porta lettura-scrittura alla riga {op.riga}")
+        f = self.fnx
+        w = self.fnx.mems[mid]["larghezza"]
+        indirizzo = self.val(parti[1][0])
+        en = self.val(parti[3][0]) if parti[3] else f.op("const", 1, [], [1])
+        modo = self.val(parti[5][0])
+        maschera = self.val(parti[6][0]) if parti[6] else None
+        # scrittura (J1, M1): una memw con abilitazione en and modo, parola rimessa insieme
+        dato_w, _ = self._dato_con_maschera(mid, indirizzo, self.val(parti[4][0]), maschera, w)
+        en_w = f.op("and", 1, [en, modo])
+        if maschera is not None and self.fnx.mems[mid]["mask"] == 1:
+            en_w = f.op("and", 1, [en_w, maschera])
+        f.scrivi(mid, en_w, indirizzo, dato_w)
+        # lettura: (en and not modo) ritardati di L cicli
+        lat = self.fnx.mems[mid]["lat_lettura"]
+        base = f"{self.fnx.mems[mid]['nome']}_rw{op.riga}"
+        ind_r = self._ritarda(indirizzo, f.larghezza(indirizzo), lat, base + "_ind")
+        en_r = self._ritarda(en, 1, lat, base + "_en")
+        modo_r = self._ritarda(modo, 1, lat, base + "_modo")
+        non_modo = f.op("xor", 1, [modo_r, f.op("const", 1, [], [1])])
+        sel = f.op("and", 1, [en_r, non_modo])
+        return f.op("mux", w, [sel, f.op("memr", w, [mid, ind_r]), f.op("const", w, [], [0])])
+
+    # ---------- tutto ----------
+    def converti(self):
+        self._stato()
+        f = self.fnx
+        for op in self.corpo:
+            if op.nome == "seq.firreg":
+                nome = (L.prop(op.proprieta, "name") or "").strip('"')
+                if op.risultati[0] in self.array_memo:
+                    mid = self.array_memo[op.risultati[0]][1]
+                    for en, i, v in self._scritture(self._array(op.operandi[0]), mid, {}):
+                        f.scrivi(mid, en if en is not None else f.op("const", 1, [], [1]), i, v)
+                    continue
+                d = self.val(op.operandi[0])
+                if len(op.operandi) == 4:  # reset sincrono: mux(reset, valore, dato) (G4)
+                    d = f.op("mux", f.larghezza(d), [self.val(op.operandi[2]), self.val(op.operandi[3]), d])
+                elif len(op.operandi) != 2:
+                    raise ErroreConversione(f"registro {nome}: forma con {len(op.operandi)} operandi non prevista")
+                f.prossimo(self.valori[op.risultati[0]], d)
+            elif op.nome == "seq.firmem.write_port":
+                self._porta_scrittura(op)
+            elif op.nome == "seq.firmem.read_write_port":
+                self.val(op.risultati[0])
+        uscita = [o for o in self.corpo if o.nome == "hw.output"]
+        if len(uscita) != 1:
+            raise ErroreConversione("hw.output mancante")
+        self.usate.add(id(uscita[0]))
+        if len(uscita[0].operandi) != len(self.uscite_porte):
+            raise ErroreConversione("numero di uscite diverso dalle porte")
+        for (_v, nome, tipo), ssa in zip(self.uscite_porte, uscita[0].operandi):
+            if L.larghezza(tipo) is None:
+                raise ErroreConversione(f"uscita {nome} di tipo {tipo} non supportata")
+            f.uscita(nome, self.val(ssa))
+        self._controlla_scartate()
+        self._controlla_indici()
+        return f
+
+    def _controlla_scartate(self):
+        """J2 e H3: quello che non è stato convertito si scarta solo se è sicuro, altrimenti errore."""
+        scart = self.rapporto["scartate"]
+        for op in self.corpo:
+            if id(op) in self.usate:
+                continue
+            n = op.nome
+            if n.startswith("llhd."):
+                raise ErroreConversione(f"resta {n} alla riga {op.riga}: processo non convertito da CIRCT (S2)")
+            if n.startswith(DIALETTI_SCARTABILI) or n in ("seq.from_clock", "seq.to_clock"):
+                scart[n] = scart.get(n, 0) + 1
+                continue
+            if n.startswith(("comb.", "hw.constant", "hw.array_", "hw.wire", "arith.select", "hw.bitcast")):
+                # logica senza effetto su stato e uscite (serve solo ad assert/printf scartate)
+                scart[n] = scart.get(n, 0) + 1
+                continue
+            if n == "hw.instance":
+                modulo = L.prop(op.proprieta, "moduleName").strip("@").strip('"')
+                if modulo in self.estern:
+                    scart["hw.instance (esterno " + modulo + ")"] = scart.get(n, 0) + 1
+                    continue
+            raise ErroreConversione(f"operazione {n} alla riga {op.riga} non convertita e non scartabile (J2)")
+
+    def _controlla_indici(self):
+        """H6/J3: avviso per le memorie il cui indice può uscire dalla profondità."""
+        for nodo in self.fnx.nodi.values():
+            if nodo[0] == "memr":
+                mid, idx = nodo[2]
+                prof = self.fnx.mems[mid]["profondita"]
+                if (1 << self.fnx.larghezza(idx)) > prof:
+                    msg = f"memoria {self.fnx.mems[mid]['nome']}: indice a {self.fnx.larghezza(idx)} bit su " \
+                          f"{prof} elementi, può uscire (H6)"
+                    if msg not in self.rapporto["avvisi"]:
+                        self.rapporto["avvisi"].append(msg)
+
+
+def converti_testo(testo_mlir, strada="mlir"):
+    risultato = {}
+
+    def lavoro():
+        try:
+            c = Convertitore(L.leggi(testo_mlir), strada)
+            risultato["fnx"] = c.converti()
+            risultato["rapporto"] = c.rapporto
+        except BaseException as e:  # passato al chiamante
+            risultato["errore"] = e
+
+    # i circuiti grandi hanno catene lunghe: ricorsione profonda in un thread con pila grande
+    sys.setrecursionlimit(2_000_000)
+    threading.stack_size(1 << 29)
+    t = threading.Thread(target=lavoro)
+    t.start()
+    t.join()
+    if "errore" in risultato:
+        raise risultato["errore"]
+    return risultato["fnx"], risultato["rapporto"]
+
+
+def main(argv):
+    import argparse
+    p = argparse.ArgumentParser()
+    p.add_argument("strada", choices=["verilog", "firrtl", "mlir"])
+    p.add_argument("file", nargs="+")
+    p.add_argument("--top")
+    p.add_argument("-D", action="append", default=[])
+    p.add_argument("-o", required=True)
+    p.add_argument("--salva-mlir")
+    a = p.parse_args(argv)
+    info = {}
+    if a.strada == "verilog":
+        testo, info = mlir_da_verilog([os.path.abspath(x) for x in a.file], a.top, a.D)
+    elif a.strada == "firrtl":
+        testo, info = mlir_da_firrtl(a.file[0])
+    else:
+        testo = open(a.file[0]).read()
+    if a.salva_mlir:
+        open(a.salva_mlir, "w").write(testo)
+    try:
+        fnx, rapporto = converti_testo(testo, a.strada)
+    except ErroreConversione as e:
+        print(f"ERRORE: {e}", file=sys.stderr)
+        return 2
+    with open(a.o, "w") as f:
+        f.write(fnx.testo())
+    rapporto.update(info)
+    print(f"{fnx.nome}: {len(fnx.nodi)} operazioni, {len(fnx.regs)} registri, {len(fnx.mems)} memorie, "
+          f"{len(fnx.ingressi)} ingressi, {len(fnx.uscite)} uscite")
+    for k, v in sorted(rapporto["scartate"].items()):
+        print(f"  scartate: {k} x{v}")
+    for m in rapporto["avvisi"]:
+        print(f"  AVVISO: {m}")
+    if info:
+        print(f"  pulizia S2: {info}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

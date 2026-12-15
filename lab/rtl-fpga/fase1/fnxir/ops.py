@@ -38,6 +38,10 @@ def _div(segno, resto):
             return 0
         if not segno:
             return (x % y if resto else x // y) & maschera(w)
+        if w in (32, 64) and x == 1 << (w - 1) and y == maschera(w):
+            # -MAX / -1 a 32 e 64 bit: Verilator 5.054 dà 0 (verilated_funcs.h, VL_DIVS_III/QQQ e VL_MODDIVS_*,
+            # per evitare il SIGFPE di C); alle altre larghezze dà il risultato troncato (-MAX). Si segue Verilator.
+            return 0
         sx, sy = con_segno(x, w), con_segno(y, w)
         q = abs(sx) // abs(sy)
         if (sx < 0) != (sy < 0):
