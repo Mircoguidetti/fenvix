@@ -54,6 +54,7 @@ Q2d 12:30, MISURATO da git); dalle righe 18 in poi l'orario è quello di `gstack
 | 41 | 17:20 | review (full, --all-specialists, 11 specialisti) | codice S8h, S8i-bis, S8j, divisore v0, prove Rocket (rapporto 20) | read_write_port con altre porte che scrivono → la conversione si ferma; MMIO azzerata da `start.S` | 1 CRITICAL (audit casi limite: rw+rw sbagliato in silenzio) e 5 INFO, tutti corretti; revisore giro 14: PULITO (1 MEDIO: strada mlir senza controllo dei clock, corretto); revisore giro 15: PULITO (0 rilievi) | 35 min + revisori 9 min e 2,5 min |
 | 42 | 17:45 | plan-eng-review | S8k: misura del Rocket più grande che sta nella memoria della sessione (N core grandi, tetto imposto) | S8k, `misura_albero.py` | revisori giri 16-19 NON PULITI (ALTI: tetto non imposto; tetto vero della sessione 14,34 GB; heap Java che segue `-Xmx`; N ≥ 2 non si converte), tutti corretti; giro 20 PULITO | 30 min + revisori 1-5 min |
 | 43 | 18:00 | plan-eng-review | S8l: moduli istanziati più volte (simboli interni e `hw.hierpath` tolti prima dell'appiattimento, con controllo) | S8l | revisore giro 20: PULITO (0 rilievi) | 15 min + revisore 4 min |
+| 44 | 18:20 | review (full, --all-specialists, 11 specialisti) | codice S8k e S8l (rapporto 21) | log vecchi tolti, gruppo misurato chiuso anche se misura_albero si ferma, test_misura | 0 CRITICAL, 8 INFO corretti; revisore giro 21: PULITO (1 BASSO, corretto) | 25 min + revisore 2,5 min |
 
 Rapporti completi: `docs/rtl-fpga/fase1/gstack/`.
 

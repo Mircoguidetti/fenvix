@@ -1214,7 +1214,7 @@ def main(argv):
     for m in rapporto["avvisi"]:
         print(f"  AVVISO: {m}")
     if info:
-        print(f"  pulizia S2: {info}")
+        print(f"  rapporto di pulizia e annotazioni (S2, S8d, S8l): {info}")
     return 0
 
 

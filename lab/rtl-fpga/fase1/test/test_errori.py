@@ -447,6 +447,18 @@ def main():
         finto = ('  hw.hierpath private @nla [@T::@sym, @Sub]\n  hw.module @T() {\n'
                  '    %w = hw.wire %c sym @sym : i8\n'
                  '    sv.verbatim "// {{0}}" {symbols = [#hw.innerNameRef<@T::@sym>]}\n  }')
+        finto_nla = ('  hw.hierpath private @nla [@T::@s, @Sub]\n  hw.module @T() {\n'
+                     '    %w = hw.wire %c sym @s {circt.nonlocal = @nla} : i8\n  }')
+        try:
+            converti.togli_simboli_interni(finto_nla)
+            esito.append(f"FALLITO  {nome}: percorso hw.hierpath ancora usato, ma la pulizia è riuscita")
+            falliti += 1
+            print(esito[-1])
+        except converti.ErroreConversione as e:
+            if "nla" not in str(e):
+                esito.append(f"FALLITO  {nome}: errore senza il nome del percorso: {str(e)[:150]}")
+                falliti += 1
+                print(esito[-1])
         try:
             converti.togli_simboli_interni(finto)
             esito.append(f"FALLITO  {nome}: la pulizia è riuscita, doveva fermarsi")

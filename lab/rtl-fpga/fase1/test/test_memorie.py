@@ -378,8 +378,6 @@ FIRRTL = {
     connect m.w.data, d
     connect m.w.mask, UInt<1>(1)
 """, None),
-    # S8i-bis: tre write_port con maschera a 4 corsie, modulo istanziato due volte con le porte permutate, indirizzi
-    # su 8 parole: scritture sugli stessi bit e su corsie diverse nello stesso ciclo (vince la prima porta del testo)
     # S8l: modulo istanziato due volte con un dontTouch su un filo di una sola istanza (firtool scrive hw.hierpath e
     # simboli interni; senza la pulizia S8l l'appiattimento lascia 2 moduli)
     "F_DUE_ISTANZE": (TESTA + """circuit F_DUE_ISTANZE :
@@ -408,6 +406,8 @@ FIRRTL = {
     connect yb, sb.y
 """, [{"class": "firrtl.transforms.DontTouchAnnotation",
                         "target": "~F_DUE_ISTANZE|F_DUE_ISTANZE/sa:Sub>w"}]),
+    # S8i-bis: tre write_port con maschera a 4 corsie, modulo istanziato due volte con le porte permutate, indirizzi
+    # su 8 parole: scritture sugli stessi bit e su corsie diverse nello stesso ciclo (vince la prima porta del testo)
     "F_TRE_SCRITTORI": (TESTA + """circuit F_TRE_SCRITTORI :
   module Sub :
     input clock : Clock
