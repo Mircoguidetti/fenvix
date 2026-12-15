@@ -6,11 +6,11 @@ import chisel3._
 import org.chipsalliance.cde.config.{Config, Parameters}
 import freechips.rocketchip.devices.debug.DebugModuleKey
 import freechips.rocketchip.diplomacy.LazyModule
-import freechips.rocketchip.subsystem.{WithExtMemSize, WithoutTLMonitors}
+import freechips.rocketchip.subsystem.{WithCoherentBusTopology, WithExtMemSize, WithoutTLMonitors}
 import freechips.rocketchip.devices.tilelink.BootROMLocated
 import freechips.rocketchip.util.SystemFileName
-import freechips.rocketchip.rocket.WithNoSimulationTimeout
-import freechips.rocketchip.system.{ExampleRocketSystem, SimAXIMem, TinyConfig, DefaultConfig}
+import freechips.rocketchip.rocket.{WithNBigCores, WithNoSimulationTimeout}
+import freechips.rocketchip.system.{BaseConfig, ExampleRocketSystem, SimAXIMem, TinyConfig, DefaultConfig}
 
 /** Senza modulo di debug: niente clock DMI, niente reset asincroni del debug, niente SimDTM (modulo esterno). */
 class WithNoDebugFnx extends Config((site, here, up) => {
@@ -40,6 +40,14 @@ class FnxDefaultConfig extends Config(
 /** S8j: Rocket grande con il programma di prova e la memoria principale da 64 KB (con 256 MB il banco non può
   * leggere tutta la memoria a ogni ciclo). */
 class FnxDefaultProvaConfig extends Config(new WithFnxBootROM ++ new WithExtMemSize(0x10000) ++ new FnxDefaultConfig)
+
+/** S8k: DefaultConfig con N core grandi (N da FNX_CORE: il generatore vuole classi senza argomenti), memoria da
+  * 64 KB e il programma di prova (tutti i core lo eseguono con la stessa pila: solo carico, nessun controllo). */
+class FnxMultiProvaConfig extends Config(
+  new WithFnxBootROM ++ new WithExtMemSize(0x10000) ++
+  new WithNoDebugFnx ++ new WithoutTLMonitors ++ new WithNoSimulationTimeout ++
+  new WithNBigCores(sys.env.getOrElse("FNX_CORE", sys.error("FNX_CORE non impostata")).toInt) ++
+  new WithCoherentBusTopology ++ new BaseConfig)
 
 /** Modulo principale a un solo clock e un solo reset sincrono: lega tutti i gruppi di clock, azzera le
   * interruzioni, mette le memorie simulate di rocket-chip (SimAXIMem, scritte in Chisel) su MMIO e memoria. */

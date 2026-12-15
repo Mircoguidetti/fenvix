@@ -356,15 +356,45 @@ def memorie_con_clock_diversi(testo_hw):
     return sorted(k for k, c in clock.items() if len(c) > 1)
 
 
+_SIMBOLO_INTERNO = re.compile(r" sym @([A-Za-z_][A-Za-z_0-9]*)(?![A-Za-z_0-9$.])")
+_PERCORSO = re.compile(r"^\s*hw\.hierpath\s+(?:private\s+)?@([A-Za-z_][A-Za-z_0-9]*)\s")
+
+
+def togli_simboli_interni(hw):
+    """S8l: toglie le righe hw.hierpath e i simboli interni ' sym @nome' dal testo --ir-hw di firtool, così
+    circt-opt --hw-flatten-modules copia anche i moduli istanziati più volte. Si ferma se un nome tolto è ancora
+    usato da qualcosa nel testo. Restituisce (testo, simboli tolti, percorsi tolti)."""
+    righe, percorsi = [], []
+    for r in hw.split("\n"):
+        m = _PERCORSO.match(r)
+        if m:
+            percorsi.append(m.group(1))
+        else:
+            righe.append(r)
+    testo = "\n".join(righe)
+    simboli = _SIMBOLO_INTERNO.findall(testo)
+    testo = _SIMBOLO_INTERNO.sub("", testo)
+    if simboli or percorsi:
+        nomi = set(simboli) | set(percorsi)
+        usati = sorted(n for n in nomi if re.search(r"@" + re.escape(n) + r"(?![A-Za-z_0-9$.])", testo))
+        if usati:
+            raise ErroreConversione(f"simboli interni o percorsi ancora usati dopo la pulizia: {usati[:5]} (S8l)")
+    return testo, len(simboli), len(percorsi)
+
+
 def mlir_da_firrtl(file_fir, file_annotazioni=None, ignora_sconosciute=False):
     hw = _esegui(comando_firtool(file_fir, file_annotazioni, ignora_sconosciute, "--ir-hw", "--mlir-print-debuginfo"))
     diversi = memorie_con_clock_diversi(hw)
     if diversi:
         raise ErroreConversione(f"memorie scritte da porte con valori di clock diversi nel modulo (blocchi always "
                                 f"diversi nel Verilog di firtool, ordine non definito): {diversi} (S8i-bis)")
+    hw, n_simboli, n_percorsi = togli_simboli_interni(hw)
     generico = _esegui([_strumento("circt-opt"), "--hw-flatten-modules", "--mlir-print-op-generic",
                         "--mlir-print-debuginfo"], hw)
     info = {}
+    if n_simboli or n_percorsi:
+        info["simboli_interni_tolti"] = n_simboli  # S8l
+        info["percorsi_tolti"] = n_percorsi
     if ignora_sconosciute and file_annotazioni:
         info["annotazioni_per_classe"] = classi_annotazioni(file_annotazioni)
     return generico, info

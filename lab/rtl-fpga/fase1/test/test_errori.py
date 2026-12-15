@@ -437,6 +437,27 @@ def main():
             esito.append(f"FALLITO  {nome}: errore diverso: {str(e)[:150]}")
             falliti += 1
     print(esito[-1])
+    # S8l: un simbolo interno usato anche fuori da hw.hierpath (qui da un sv.verbatim) non si toglie: errore
+    nome = "simbolo_interno_usato_fuori_da_hierpath"
+    hw_due = converti._esegui(converti.comando_firtool(f_w2, None, False, "--ir-hw"))  # nessun simbolo: passa
+    if converti.togli_simboli_interni(hw_due)[1:] != (0, 0):
+        esito.append(f"FALLITO  {nome}: simboli tolti in un testo che non ne ha")
+        falliti += 1
+    else:
+        finto = ('  hw.hierpath private @nla [@T::@sym, @Sub]\n  hw.module @T() {\n'
+                 '    %w = hw.wire %c sym @sym : i8\n'
+                 '    sv.verbatim "// {{0}}" {symbols = [#hw.innerNameRef<@T::@sym>]}\n  }')
+        try:
+            converti.togli_simboli_interni(finto)
+            esito.append(f"FALLITO  {nome}: la pulizia è riuscita, doveva fermarsi")
+            falliti += 1
+        except converti.ErroreConversione as e:
+            if "ancora usati" in str(e) and "S8l" in str(e):
+                esito.append(f"ok       {nome}: {str(e)[:150]}")
+            else:
+                esito.append(f"FALLITO  {nome}: errore diverso: {str(e)[:150]}")
+                falliti += 1
+    print(esito[-1])
     # ogni prova scrive una riga in esito: il totale si conta, non si scrive a mano
     esito.append(f"{len(esito) - falliti} su {len(esito)} casi con l'esito atteso")
     print(esito[-1])

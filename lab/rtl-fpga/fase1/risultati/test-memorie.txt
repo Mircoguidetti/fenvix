@@ -6,6 +6,24 @@ F_RW2     generato: 3000 cicli uguali, 10 registri, 1 memorie confrontate al 100
 F_RW2     tabella : 3000 cicli uguali, 10 registri, 1 memorie confrontate al 100%, bit-ciclo stretti 375184, X 8816, avvisi [], operazioni: and concat const extract memr mux xor
 F_RESET   generato: 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 24000, X 24000, avvisi [], operazioni: add const mux xor
 F_RESET   tabella : 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 24000, X 24000, avvisi [], operazioni: add const mux xor
+F_TABELLA generato: 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 6000, X 0, avvisi [], operazioni: const eq mux
+F_TABELLA tabella : 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 6000, X 0, avvisi [], operazioni: const eq mux
+F_LETTURA_MORTA generato: 3000 cicli uguali, 4 registri, 2 memorie confrontate al 100%, bit-ciclo stretti 239776, X 224, avvisi [], operazioni: const memr mux
+F_LETTURA_MORTA tabella : 3000 cicli uguali, 4 registri, 2 memorie confrontate al 100%, bit-ciclo stretti 239776, X 224, avvisi [], operazioni: const memr mux
+F_LETTURA_MORTA0 generato: 3000 cicli uguali, 2 registri, 2 memorie confrontate al 100%, bit-ciclo stretti 239776, X 224, avvisi [], operazioni: const memr
+F_LETTURA_MORTA0 tabella : 3000 cicli uguali, 2 registri, 2 memorie confrontate al 100%, bit-ciclo stretti 239776, X 224, avvisi [], operazioni: const memr
+F_PAROLE  generato: 3000 cicli uguali, 5 registri, 1 memorie confrontate al 100%, bit-ciclo stretti 167872, X 128, avvisi [], operazioni: add const memr mux xor
+F_PAROLE  tabella : 3000 cicli uguali, 5 registri, 1 memorie confrontate al 100%, bit-ciclo stretti 167872, X 128, avvisi [], operazioni: add const memr mux xor
+F_DOPPIO_VAR generato: fermato da H5 come atteso (copertura dei nomi sotto il 100% (H5): mancano in Verilator ['casez_tmp'])
+F_DOPPIO_VAR tabella : fermato da H5 come atteso (copertura dei nomi sotto il 100% (H5): mancano in Verilator ['casez_tmp'])
+F_DOPPIA_ISTANZA generato: fermato da H5 come atteso (copertura dei nomi sotto il 100% (H5): mancano in Verilator ['m_ext/r'])
+F_DOPPIA_ISTANZA tabella : fermato da H5 come atteso (copertura dei nomi sotto il 100% (H5): mancano in Verilator ['m_ext/r'])
+F_TRE_SCRITTORI generato: 3000 cicli uguali, 0 registri, 2 memorie confrontate al 100%, bit-ciclo stretti 764824, X 3176, avvisi [], operazioni: and concat eq extract memr mux
+F_TRE_SCRITTORI tabella : 3000 cicli uguali, 0 registri, 2 memorie confrontate al 100%, bit-ciclo stretti 764824, X 3176, avvisi [], operazioni: and concat eq extract memr mux
+F_ASYNC   generato: 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 48000, X 0, avvisi [], operazioni: add const mux xor
+F_ASYNC   tabella : 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 48000, X 0, avvisi [], operazioni: add const mux xor
+V_ASYNC   generato: 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 47994, X 6, avvisi [], operazioni: add const mux xor
+V_ASYNC   tabella : 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 47994, X 6, avvisi [], operazioni: add const mux xor
 V_DIR     generato: 3000 cicli uguali, 1 registri, 3 memorie confrontate al 100%, bit-ciclo stretti 1164608, X 11392, avvisi ['memoria m_off: lettura con un indice Verilog più largo della memoria, ristretto da CIRCT: fuori misura il valore letto è X nel Verilog, quindi può differire da Verilator (H6)', 'memoria m_off: scrittura con un indice Verilog più largo della memoria, ristretto da CIRCT: fuori misura il Verilog ignora la scrittura, CIRCT la porta su un indirizzo valido, quindi può differire da Verilator (H6)'], operazioni: add concat const extract memr mux sub xor
 V_DIR     tabella : 3000 cicli uguali, 1 registri, 3 memorie confrontate al 100%, bit-ciclo stretti 1164608, X 11392, avvisi ['memoria m_off: lettura con un indice Verilog più largo della memoria, ristretto da CIRCT: fuori misura il valore letto è X nel Verilog, quindi può differire da Verilator (H6)', 'memoria m_off: scrittura con un indice Verilog più largo della memoria, ristretto da CIRCT: fuori misura il Verilog ignora la scrittura, CIRCT la porta su un indirizzo valido, quindi può differire da Verilator (H6)'], operazioni: add concat const extract memr mux sub xor
 V_BYTE    generato: 3000 cicli uguali, 0 registri, 1 memorie confrontate al 100%, bit-ciclo stretti 188512, X 3488, avvisi [], operazioni: and concat const extract memr or sub xor
@@ -24,3 +42,4 @@ V_LOCALI  generato: 3000 cicli uguali, 3 registri, 0 memorie confrontate al 100%
 V_LOCALI  tabella : 3000 cicli uguali, 3 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 71996, X 4, avvisi [], operazioni: add const xor
 V_ACCENTI generato: 3000 cicli uguali, 0 registri, 2 memorie confrontate al 100%, bit-ciclo stretti 191648, X 352, avvisi [], operazioni: const memr sub xor
 V_ACCENTI tabella : 3000 cicli uguali, 0 registri, 2 memorie confrontate al 100%, bit-ciclo stretti 191648, X 352, avvisi [], operazioni: const memr sub xor
+FINE 0

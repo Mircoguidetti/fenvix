@@ -78,6 +78,7 @@ def main():
     os.makedirs(a.lavoro, exist_ok=True)
 
     t0 = time.time()
+    print("PASSO: firtool e conversione", flush=True)  # S8k: se un tetto ferma la prova, si sa a che passo era
     sv = os.path.join(a.lavoro, "rocket.sv")
     converti._esegui(converti.comando_firtool(a.fir, a.anno, True, "-o", sv))
     testo, info = converti.mlir_da_firrtl(a.fir, a.anno, ignora_sconosciute=True)
@@ -91,6 +92,7 @@ def main():
     ingressi = [(n, w) for _i, n, w in fnx.ingressi]
     uscite = [(n, fnx.larghezza(v)) for n, v in fnx.uscite]
     t0 = time.time()
+    print(f"PASSO: compilazione Verilator (conversione {t_conv:.1f} s)", flush=True)
     so0 = V.compila([sv], a.top, os.path.join(a.lavoro, "vl0"), ingressi, uscite, fnx.clock,
                     definizioni=("SYNTHESIS",), x_assign="0")
     so1 = V.compila([sv], a.top, os.path.join(a.lavoro, "vl1"), ingressi, uscite, fnx.clock,
@@ -101,6 +103,7 @@ def main():
     it = interprete.Interprete(fnx, a.modo)
     banco = BancoReset(a.reset, a.cicli // 2)
     t0 = time.time()
+    print(f"PASSO: confronto (Verilator {t_vl:.1f} s)", flush=True)
     with open(os.path.join(a.lavoro, "hash.txt"), "w") as reg:
         r = confronta(it, vl0, vl1, fnx, a.top, banco, a.cicli, "firrtl", registro=reg, nomi=nomi)
     t_sim = time.time() - t0

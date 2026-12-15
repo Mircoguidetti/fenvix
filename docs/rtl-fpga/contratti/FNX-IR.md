@@ -100,8 +100,9 @@ Due strade, strumenti esterni usati così come sono:
 
 - Verilog/SystemVerilog: `circt-verilog --ir-hw` → pulizia S2 (solo chiamate a coroutine vuote) → `circt-opt`
   (elenco fisso di passi in `converti.py`) → `converti.py`.
-- FIRRTL (Chisel): `firtool --ir-hw --lowering-options=disallowPackedArrays` → `circt-opt --hw-flatten-modules` →
-  `converti.py`. Con l'opzione esplicita `--ignora-annotazioni-sconosciute` firtool riceve anche
+- FIRRTL (Chisel): `firtool --ir-hw --lowering-options=disallowPackedArrays` → pulizia S8l (via le righe
+  `hw.hierpath` e i simboli interni ` sym @nome`, che servono a firtool solo per i nomi nel Verilog; se un nome tolto
+  è ancora usato la conversione si ferma) → `circt-opt --hw-flatten-modules` → `converti.py`. Con l'opzione esplicita `--ignora-annotazioni-sconosciute` firtool riceve anche
   `--disable-annotation-unknown` (come fa rocket-chip; S8d) e il rapporto conta le annotazioni per classe; il Verilog
   per Verilator si fa con le stesse opzioni. Il banco legge i nomi finali del Verilog di firtool (parole riservate
   rinominate, `hw.verilogName` da `firtool --ir-verilog`, S8g); un nome ambiguo ferma il confronto (H5).

@@ -379,3 +379,90 @@ confronto ciclo per ciclo non si può fare. ISA `rv64imafdc`; ROM a 0x10000 come
 Revisore S8i-bis corretto + S8j (giro 13): **PULITO**, 1 MEDIO (la frase sulla cache istruzioni, corretta sopra). Ha
 provato anche una `read_write_port` e una `write_port` con clock diversi nel sottomodulo (presa dal controllo) e
 clock che escono da un'istanza (`%k.x`, accettati).
+
+## Aggiunta: decisione S8k, il Rocket più grande che sta in 15 GB (misura)
+
+Perché: il piano v4 (fase 1) chiede "il Rocket più grande che sta in 15 GB" e S8 dice "`DefaultConfig` (o la più
+grande che entra in 15 GB, misurata)". `DefaultConfig` usa 0,51 GB per l'elaborazione e 0,19 GB per la conversione
+(MISURATO; Rocket piccolo usa 0,49 GB per tutto il confronto con Verilator): c'è spazio per chip più grandi, e il numero serve alla fase 2 (dimensione dei chip da compilare).
+
+- **S8k (scelta):** una sola variabile, il numero di core grandi. `FnxMultiProvaConfig` = `WithFnxBootROM` +
+  `WithExtMemSize(0x10000)` + le tre modifiche di `FnxDefaultConfig` + `WithNBigCores(N)` (N dalla variabile
+  d'ambiente `FNX_CORE`, perché il generatore vuole classi senza argomenti, come per `FNX_BOOTROM`) +
+  `WithCoherentBusTopology` + `BaseConfig` (cioè `DefaultConfig` con N core). Stessa ROM a 64 bit di S8j: tutti i core
+  eseguono il programma con la stessa pila (nessun controllo di marcatore per N > 1: il programma condiviso è solo un
+  carico deterministico per cache e bus coerenti; il confronto con Verilator ciclo per ciclo resta la prova).
+- Misura, N = 2, 4, 8, 16, 32, ... (raddoppia finché un passo non si ferma; se si ferma per un altro motivo, si
+  scrive il motivo e la N resta un limite inferiore): elaborazione, conversione, compilazione
+  Verilator e confronto di 300 cicli (tempi e memoria, MISURATO). La memoria si misura con `rocket/misura_albero.py`, che somma l'RSS di tutto
+l'albero dei processi ogni 0,2 s: `misura.py` usa `RUSAGE_CHILDREN`, che dà solo il processo più grande, e la
+compilazione di Verilator accende più compilatori insieme (prova: due processi da 0,3 e 0,2 GB insieme, vedi
+risultati). Tetto: 10,7 GB (80% del
+  tetto vero della sessione, 14,34 GB, cioè 11,47 GB, meno 0,7 GB di margine per lo sforamento di un campione misurato
+  dal revisore giro 18: `memory.limit_in_bytes` del cgroup dei comandi, MISURATO dal revisore giro 17;
+  regola di CLAUDE.md). Il "Rocket più grande" è la N più alta con tutto il flusso sotto il
+  tetto; per quella N si fa anche il divisore con k = 2, 4, 8 (numeri per la fase 2).
+- Correzioni dopo il revisore (giro 16): (1) il tetto è imposto, non solo misurato: ogni passo gira sotto
+  `misura_albero.py --tetto 10.7`, che controlla la memoria usata da tutta la macchina (anche gli altri lavori) ogni
+  0,2 s e chiude l'albero appena la supera (uscita 99, "N fallita per tetto"); il limite del cgroup (14,34 GB, dove
+  scatterebbe l'OOM del kernel anche senza swap) resta 3,6 GB sopra il tetto di 10,7 GB. (2) L'elaborazione Java parte con `-Xmx` esplicito (8g, vedi giro 18) (il valore automatico del
+  JDK 17 è 3,59 GB, MISURATO dal revisore): un `OutOfMemoryError` con l'heap automatico non vale come "non sta";
+  la regola valida è quella del giro 18 qui sotto. (3) La scala non si ferma a 16: raddoppia finché un passo non si ferma.
+- Piano B, dal meno caro: (B) se Verilator è il pezzo che non entra, la N si sceglie sul nostro flusso e si confronta
+  con Verilator con `--x-assign` uno solo (P1 scritto come limite); (C) `WithNMedCores` invece dei core grandi;
+  (D) voce G della fase 1 (r7i.8xlarge, 23,79 €, sì di Mirco), solo se serve un chip più grande per la fase 2.
+- Rischio: 300 cicli contro Verilator su più core sono pochi, ma la correttezza è già provata su 1 core con 26.000
+  cicli e il programma; qui si misura la dimensione.
+- Revisore giro 16: NON PULITO (1 ALTO: tetto non imposto; 1 MEDIO: heap Java automatico 3,59 GB; 1 BASSO: scala
+  ferma a 16), corretti sopra. Revisore giro 17: NON PULITO (1 ALTO: il tetto vero della sessione è 14,34 GB, non
+  15, quindi l'80% è 11,47 GB e non 12; 1 BASSO: frase sull'OOM sbagliata), corretti sopra.
+- Correzioni dopo il revisore giro 18 (NON PULITO: 1 ALTO, 2 MEDIO, 1 BASSO):
+  (1, ALTO) la JVM usa memoria fino al tetto dell'heap, non quella che serve: l'elaborazione parte con `-Xmx8g` e
+  `-Xlog:gc:file=...`; il numero dell'elaborazione è l'heap vivo dopo la GC più grande (dal log), accanto al picco
+  dell'albero. Esiti: finisce con `-Xmx8g` → sta (per l'elaborazione); `OutOfMemoryError` con `-Xmx8g` → si scrive
+  "non sta con heap fino a 8 GB" (limite dichiarato: un heap vivo fra 8,6 e circa 9,5 GB entrerebbe ancora sotto il
+  tetto, revisore giro 19; l'errore possibile è al massimo un passo della ricerca a metà); fermata dal tetto con
+  `-Xmx8g` → si rifà una volta con `-Xmx4g`: se finisce, sta (si scrive l'heap vivo); se finisce con
+  `OutOfMemoryError` (heap vivo fra 4 e 8 GB) o si ferma di nuovo, non sta. (2, MEDIO) tetto a 10,7 GB invece di 11,4: lo sforamento di un
+  campione misurato dal revisore arriva a 0,67 GB. (3, MEDIO) i passi si misurano separati: elaborazione (Java),
+  conversione (`converti.py firrtl`), poi `prova_rocket.py`, che ora stampa `PASSO: ...` prima di firtool e
+  conversione, compilazione Verilator e confronto: se il tetto la ferma, l'ultima riga `PASSO` dice dove (per il
+  piano B). (4, BASSO) dopo la prima N che non sta, una ricerca a metà fra l'ultima che sta e quella (al massimo 2
+  passi in più); se non si fa, il risultato si scrive come limite inferiore.
+- Revisore giro 19: NON PULITO (1 ALTO, 1 BASSO). ALTO, provato dal revisore: con N ≥ 2 la conversione si ferma
+  ("atteso un solo hw.module dopo l'appiattimento, trovati 3": `RocketTile`, `TilePRCIDomain`, `FnxRocketTop`), perché
+  `circt-opt --hw-flatten-modules` non copia un modulo istanziato più volte quando dentro ha simboli interni (`sym @...`)
+  usati da `hw.hierpath`. Senza rimedio la misura darebbe N = 1. Rimedio: decisione S8l qui sotto. BASSO (heap vivo
+  fra 8,6 e 9,5 GB): scritto sopra come limite dichiarato.
+
+## Aggiunta: decisione S8l, moduli istanziati più volte (Rocket con più core)
+
+Fatti (MISURATI il 15/12 su Rocket con 2 core, `FnxMultiProvaConfig` del revisore giro 19, elaborazione in
+`/tmp/rev19/el2`): nel testo `--ir-hw` di firtool ci sono 6 `hw.hierpath` (percorsi non locali delle annotazioni
+`DontTouch` dentro `TilePRCIDomain` e `RocketTile`, istanziati 2 volte) e 8 simboli interni ` sym @...` (su
+`hw.instance` e `hw.wire`). Ogni riferimento ai simboli sta dentro quei `hw.hierpath`; i `hw.hierpath` non sono
+usati da nessun'altra operazione (0 riferimenti a `@nla_...` fuori dalle loro righe). Questi simboli servono solo a
+firtool per tenere i nomi nel Verilog; il Verilog per Verilator lo scrive firtool a parte, non toccato.
+
+- **S8l (scelta):** in `mlir_da_firrtl`, sul testo `--ir-hw` prima di `circt-opt --hw-flatten-modules` (passo di
+  pulizia nostro sul formato fra due strumenti, come S2 sulla strada Verilog; gli strumenti restano non modificati):
+  si tolgono le righe `hw.hierpath` e i simboli interni nella forma ` sym @nome`. Condizioni, altrimenti la conversione
+  si ferma con un errore (mai un risultato sbagliato in silenzio): (a) dopo la pulizia nessun nome tolto (simbolo o
+  `hw.hierpath`) compare più nel testo; (b) l'appiattimento lascia un solo `hw.module` (controllo che esiste già).
+  Il rapporto conta i simboli e i percorsi tolti. Un simbolo in un'altra forma (per esempio ` sym [<@x,0,public>]`)
+  non si tocca: se blocca l'appiattimento, scatta (b).
+- Prova già fatta (MISURATO, con questa pulizia messa a mano davanti a `prova_rocket.py`): Rocket con 2 core si
+  converte (58.155 operazioni, 3.125 registri, 103 memorie, 12 s) e 200 cicli sono uguali alle due Verilator, con 3.091
+  registri e 103 memorie confrontati e copertura dei nomi al 100% (H5).
+- Test: caso FIRRTL con un modulo istanziato 2 volte e un `dontTouch` su un filo interno (fa nascere `hw.hierpath` e
+  simboli) contro Verilator; caso rosso: testo `--ir-hw` cambiato a mano con un riferimento a un simbolo fuori da
+  `hw.hierpath` → si ferma; tutti i test di prima e Rocket 1 core con FNX-IR identico byte per byte.
+- Alternative scartate: togliere le annotazioni `DontTouch` dal file `.anno.json` (cambia anche il Verilog di
+  Verilator e i nomi confrontati); scrivere un nostro appiattitore (molto più codice per lo stesso risultato).
+- Poi si fa la misura S8k con S8l.
+
+Revisore S8k + S8l (giro 20): **PULITO**, 0 rilievi. Ha rifatto la prova a 2 core (stessi numeri), ha convertito
+Rocket a 1 core senza e con la pulizia (FNX-IR identico, 1.264.568 byte), ha rifatto test_errori (65/65) e
+test_memorie con la pulizia attiva (0 simboli tolti nei test), ha controllato che ogni forma di riferimento a un
+simbolo in MLIR (`#hw.innerNameRef`, `sv.verbatim`, `sv.bind`, `sv.xmr.ref`) contiene `@nome` e quindi è vista dal
+controllo (a). Giri S8k: 16, 17, 18, 19 NON PULITI (corretti), 20 PULITO.

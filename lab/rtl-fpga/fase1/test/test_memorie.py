@@ -9,6 +9,7 @@ Casi sulla strada firtool (FIRRTL -> firtool -> circt-opt -> converti.py; Verila
   F_LETTURA_MORTA(0) porta di lettura (latenza 1 e 0) che dopo l'appiattimento non serve a niente (S8f);
   F_PAROLE nomi che firtool cambia (istanza reg, registri time e small, con small_1 già libero) (S8g);
   F_DOPPIO_VAR, F_DOPPIA_ISTANZA nomi ambigui nel Verilog di firtool: il confronto deve fermarsi (H5, S8g);
+  F_DUE_ISTANZE modulo istanziato due volte con hw.hierpath e simboli interni (S8l);
   F_TRE_SCRITTORI memoria con più porte che scrivono (S8i-bis; con una read_write_port la conversione si
   ferma, vedi test_errori);
   F_ASYNC  registro con reset asincrono da porta, letto sia in uscita sia da un altro registro (S8c-bis).
@@ -379,6 +380,34 @@ FIRRTL = {
 """, None),
     # S8i-bis: tre write_port con maschera a 4 corsie, modulo istanziato due volte con le porte permutate, indirizzi
     # su 8 parole: scritture sugli stessi bit e su corsie diverse nello stesso ciclo (vince la prima porta del testo)
+    # S8l: modulo istanziato due volte con un dontTouch su un filo di una sola istanza (firtool scrive hw.hierpath e
+    # simboli interni; senza la pulizia S8l l'appiattimento lascia 2 moduli)
+    "F_DUE_ISTANZE": (TESTA + """circuit F_DUE_ISTANZE :
+  module Sub :
+    input clock : Clock
+    input x : UInt<8>
+    output y : UInt<8>
+    wire w : UInt<8>
+    connect w, xor(x, UInt<8>(90))
+    reg r : UInt<8>, clock
+    connect r, add(w, r)
+    connect y, r
+  public module F_DUE_ISTANZE :
+    input clock : Clock
+    input a : UInt<8>
+    input b : UInt<8>
+    output ya : UInt<8>
+    output yb : UInt<8>
+    inst sa of Sub
+    inst sb of Sub
+    connect sa.clock, clock
+    connect sb.clock, clock
+    connect sa.x, a
+    connect sb.x, b
+    connect ya, sa.y
+    connect yb, sb.y
+""", [{"class": "firrtl.transforms.DontTouchAnnotation",
+                        "target": "~F_DUE_ISTANZE|F_DUE_ISTANZE/sa:Sub>w"}]),
     "F_TRE_SCRITTORI": (TESTA + """circuit F_TRE_SCRITTORI :
   module Sub :
     input clock : Clock
@@ -687,6 +716,7 @@ MAI_STRETTI_PERMESSI = {"F_RESET": {"q", "uscita p"}}
 FERMATI_DA_H5 = {"F_DOPPIO_VAR": "casez_tmp", "F_DOPPIA_ISTANZA": "m_ext/r"}
 # S8f: porte di lettura scartate attese, e memorie che devono restare (la memoria con la porta scartata si confronta)
 SCARTATE_ATTESE = {"F_LETTURA_MORTA": {"seq.firmem.read_port": 1}, "F_LETTURA_MORTA0": {"seq.firmem.read_port": 1}}
+SIMBOLI_ATTESI = {"F_DUE_ISTANZE": (2, 1)}  # S8l: (simboli interni tolti, hw.hierpath tolti)
 MEMORIE_ATTESE = {"F_LETTURA_MORTA": 2, "F_LETTURA_MORTA0": 2}
 # Avvisi attesi per caso (tutti gli altri casi: nessun avviso).
 # V_DIR: m_off ha l'indice ra + 3 a 5 bit su 16 elementi (sempre dentro, ma CIRCT lo restringe: avviso H6 prudente).
@@ -769,7 +799,9 @@ def main():
             json.dump(anno, open(f_anno, "w"))
         f_sv = os.path.join(c, nome + ".sv")
         firtool_sv(f_fir, f_anno, f_sv)
-        mlir, _ = converti.mlir_da_firrtl(f_fir, f_anno)
+        mlir, info = converti.mlir_da_firrtl(f_fir, f_anno)
+        if nome in SIMBOLI_ATTESI and (info.get("simboli_interni_tolti"), info.get("percorsi_tolti")) != SIMBOLI_ATTESI[nome]:
+            raise RuntimeError(f"{nome}: pulizia S8l {info}, attesa {SIMBOLI_ATTESI[nome]}")
         prova(nome, "firrtl", f_sv, mlir, c, a.cicli, esito, nomi=nomi_firtool.leggi(f_fir, f_anno))  # S8g
     for nome, testo in VERILOG.items():
         if a.solo and nome != a.solo:
