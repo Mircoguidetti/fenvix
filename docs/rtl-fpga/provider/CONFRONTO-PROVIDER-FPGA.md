@@ -115,12 +115,12 @@ Per questo qui la VU47P ha 39,7 MB e non i 42,6 del memo (che sono i bit grezzi 
 | --- | --- | --- | --- | --- | --- | --- |
 | VU47P | AWS F2 | 39,7 MB (70,9 + 270,0 Mb, memo) | 7 (6 fanno 238,3 MB) | - | 460 GB/s (memo) | nessuna usabile su F2 |
 | U280 | Paderborn, EPCC, OCT | 39,7 MB (2.016 BRAM + 960 URAM, [DS963](https://docs.amd.com/r/en-US/ds963-u280/Alveo-Product-Details)) | 7 | 1.304K | 460 GB/s | 2 × 100 Gb/s |
-| U55C | ETH HACC, VMAccel | 39,7 MB (70,9 Mb BRAM + 960 URAM da 270 Mb, AMD DS978 tab. 1; i "43 MB" della scheda AMD sono gli stessi bit in MiB arrotondati) | 7 | 1.304K | 460 GB/s | 2 × 100 Gb/s |
+| U55C | ETH HACC, VMAccel | 39,7 MB (70,9 Mb BRAM + 960 URAM da 270 Mb, [AMD DS978](https://docs.amd.com/r/en-US/ds978-u55c/Product-Details); i "43 MB" della scheda AMD sono gli stessi bit in MiB arrotondati) | 7 | 1.304K | 460 GB/s | 2 × 100 Gb/s |
 | V80 | OCT, InoNet | **78,4 MB, 1,97 volte** (132 + 541 Mb, [DS1013](https://docs.amd.com/r/en-US/ds1013-v80/Adaptive-SoC-Resources)) | **4** (3 fanno 235,2 MB, non bastano) | 2.600K | 819 GB/s ([DS1013](https://docs.amd.com/r/en-US/ds1013-v80/Summary)), 1,78 volte | 4 × 200 Gb/s |
 
 Lettura: U280 e U55C sono, per il motore, la stessa FPGA di F2 (stessa memoria interna, stessa banda HBM): un
-numero misurato lì vale come riferimento per F2 con collegamento diretto. La V80 ha quasi il doppio di memoria,
-LUT e banda, ma è Versal: un altro flusso di sintesi. Oggi nessuno la affitta a ore per uso commerciale.
+numero misurato lì vale come riferimento per F2 con collegamento diretto. La V80 ha quasi il doppio di memoria (1,97 volte) e
+LUT (1,99 volte) e 1,78 volte la banda, ma è Versal: un altro flusso di sintesi. Oggi nessuno la affitta a ore per uso commerciale.
 
 ## 4. L'alternativa per la fase 4: ordine, tempi e costi (proposta, nessun passo fatto)
 
@@ -193,6 +193,20 @@ macchina con abbastanza memoria, per sapere dimensione e frequenza del core prim
 3. **AWS potrebbe aprire i collegamenti tra le FPGA di F2** (esistono, ma "are not supported", issue 819). Nessun
    annuncio: non contarci.
 
-## 6. Durata vera di questo lavoro
+## 6. Durata vera di questo lavoro e revisioni
 
-(compilata alla fine)
+**Durata (MISURATO da `date -u` e dagli orari dei revisori):** inizio 14:30, documento finito 14:55: circa 0,4 h
+contro 5,75 h stimate. **Fuori dal ±30%: la regola "molto prima" scatta.** Motivo: la stima contava ore di lavoro
+umano per la ricerca (10-15 minuti a provider) e per ogni giro di revisione; le ricerche sono state fatte molte in
+parallelo e i revisori hanno impiegato 1-7 minuti a giro. La stima era sbagliata, non il lavoro saltato: la
+revisione da capo che la regola chiede è stata fatta (due skill gstack complete e tre giri di revisore esterno,
+sotto), e ha aggiunto quello che mancava (regole di accesso di Paderborn, E.D.1.T.H, costo del passaggio di
+piattaforma, unità della memoria). Per le prossime stime di ricerca: circa 1-2 minuti a fonte, non 10-15.
+
+| Giro | Chi | CRITICO | ALTO | MEDIO | BASSO | Esito |
+| --- | --- | --- | --- | --- | --- | --- |
+| gstack plan-ceo-review (HOLD SCOPE) | istanza di Claude separata, `gstack/01-plan-ceo-review.md` | 0 | 3 | 3 | 4 | corretti tutti |
+| gstack plan-eng-review | istanza di Claude separata, `gstack/02-plan-eng-review.md` | 0 | 2 | 4 | 6 | corretti tutti |
+| Revisore esterno, giro 1 | istanza nuova, solo file e domanda | 0 | 0 | 1 | 4 | **PULITO**; corretti tutti |
+| Revisore esterno, giro 2 | istanza nuova | 0 | 0 | 1 | 2 | **PULITO**; corretti tutti |
+| Revisore esterno, giro 3 | istanza nuova | 0 | 0 | 0 | 2 | **PULITO**; i 2 bassi (link DS978, frase sulla banda della V80) corretti e riletti nel giro 4 |

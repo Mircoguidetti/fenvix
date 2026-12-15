@@ -49,3 +49,18 @@ Rapporti completi: `docs/rtl-fpga/fase1/gstack/`.
 Scelte fatte prima del registro e senza decisione ingegneristica nuova: lettura dei file, installazione di gstack,
 download degli strumenti già scelti dal piano v3 (CIRCT, Verilator, KaHyPar) e prove per raccogliere i fatti (comandi
 `--help`, conteggi). Le versioni e il modo di installarli sono la scelta S1, passata dal passaggio 1.
+
+## Confronto dei provider di FPGA (thread "Scegliere il provider di FPGA", 15/12/2026)
+
+| # | Ora | Skill | Bersaglio | Decisioni | Esito | Durata |
+|---|---|---|---|---|---|---|
+| P1 | 14:37 | plan-ceo-review (HOLD SCOPE) | `provider/CONFRONTO-PROVIDER-FPGA.md` (`provider/gstack/01-...`) | restare su F2; alternativa testbed solo per misura pubblicabile; criterio unico per i testbed | 0 CRITICO, 3 ALTO, 3 MEDIO, 4 BASSO: corretti tutti | 6 min |
+| P2 | 14:37 | plan-eng-review | stesso documento e `lab/rtl-fpga/provider/` (`provider/gstack/02-...`) | ordine della catena B-D prima dei testbed; costo del passaggio di piattaforma (42 g); FPGA minime per lr10 | 0 CRITICO, 2 ALTO, 4 MEDIO, 6 BASSO: corretti tutti | 7 min |
+| P3 | 14:47 | revisore esterno giro 1 | documento corretto (`af5d29a`) | - | **PULITO** (1 MEDIO ordine E1-E4, 4 BASSO): corretti | 3 min |
+| P4 | 14:51 | revisore esterno giro 2 | correzioni `0bb6c84` | - | **PULITO** (1 MEDIO memoria U55C, 2 BASSO): corretti | 2 min |
+| P5 | 14:53 | revisore esterno giro 3 | correzioni `d73f516` | - | **PULITO** (2 BASSO di testo): corretti | 1 min |
+
+Decisioni "deciso da Claude, da rivedere": restare su AWS F2; alternativa per la fase 4 nell'ordine HACC ETH,
+Paderborn, EPCC, OCT, solo per una misura pubblicabile (pubblicare chiede il sì di Mirco); proposta (non applicata)
+di spostare OCT dopo gli altri testbed nella catena della 3a. Il piano v4 non è stato modificato.
+
