@@ -1,0 +1,464 @@
+# Piano simulatore di chip su FPGA, versione 4 (rifatto da zero)
+
+15/12/2026 · scritto da Claude su ordine di Mirco. Sostituisce `PIANO-v3.md` (che resta nel repo, non cancellato).
+
+## 1. Le risposte, prima di tutto
+
+**Ordine delle fasi.** La fase 0 e la fase 1 partono lo stesso giorno. La fase 2 parte quando la fase 1 ha
+consegnato il formato FNX-IR con il suo interprete (traguardo M1, giorno 6). La misura dello scambio tra le 8 FPGA
+(fase 3a) si prepara dal giorno 1 e si misura appena AWS concede la quota F2. La fase 3 parte quando il generatore di
+istruzioni della fase 2 ha compilato un chip vero (giorno 17). Le fasi 4, 5 e 6 partono ciascuna quando esiste il
+pezzo che usano (tabella 3). Ogni dipendenza ha un motivo tecnico scritto. Dove non c'è un motivo tecnico, si lavora in
+parallelo.
+
+**Quando arriva il numero vero (fase 4):** giorno 72,5, cioè il 26/02/2027 (STIMATO, calcolato da
+`lab/rtl-fpga/piano-v4/calendario.py`, rifatto in `calendario_awk.sh`: stesso risultato). Prodotto pronto da
+mostrare: 12/03/2027, 12,4 settimane (STIMATO). Fatto tutto in fila, una fase dopo l'altra, sarebbero 151,5 giorni,
+21,6 settimane (STIMATO, stesso programma, senza le installazioni che servono solo ai thread paralleli). Il parallelo
+fa risparmiare 9,3 settimane senza spendere un euro in più: si spendono gli stessi soldi, solo prima.
+
+**Quanto costa:** 1.752,40 € con IVA stimati nelle fasi 3a-6, tetto bloccato 3.818,16 € (STIMATO,
+`lab/rtl-fpga/piano-v4/costi_v4.py`, rifatto in `costi_v4_awk.sh`: stesso risultato). Il v3 diceva 1.548,48 €: era
+basso, perché contava le sintesi a 6 ore (fase 3) e a 8 ore (fase 4) quando lo stesso piano dice 6-16 ore, e non contava la simulazione con il
+kit AWS (sezione 7). Fasi 0, 1 e 2: 0 €.
+
+**Cosa decide Mirco:** solo le cose elencate nella sezione 9 (sì per partire e per le spese, l'account AWS che può
+creare solo lui, una domanda sulla società, e i sì per ciò che esce dal progetto). Tutto il resto lo decido io e lo scrivo.
+
+**Questo piano è sicuro?** Sì, nelle dipendenze e nell'ordine: ogni dipendenza è un fatto tecnico (un pezzo usa
+l'uscita di un altro). Le durate e i costi sono stime con il loro motivo, etichettate STIMATO. Il rischio esterno più
+grosso è la quota F2 di AWS: ha una catena di alternative propria (sezione 6, fase 0) e 10 giorni di margine prima di
+spostare la fine del progetto (STIMATO: calcolato dal programma su durate stimate).
+
+## 2. Cosa vendiamo e a chi, e l'obiettivo
+
+**Cosa vendiamo e a chi:** ore di simulazione RTL (Verilog/SystemVerilog) più veloci di Verilator, dentro la CI, a
+startup di chip (RISC-V, AI) che usano Verilator e non comprano emulatori. Nessun colloquio con clienti finché il
+prodotto non è pronto.
+
+**Obiettivo misurabile:** sul SoC Rocket grande di riferimento (lr10) almeno 3 volte il miglior Verilator
+multithread, cioè 3 × 9,27 kHz = 27,8 kHz (RIPORTATO da Parendi tab. 3, riga lr10 di `lab/rtl-fpga/dati/parendi_tab3.csv`).
+
+Architettura, concorrenti, vincolo F2 (le 8 FPGA si parlano solo tramite la memoria dell'host, issue 819) e prezzi
+restano quelli del piano v3, sezioni "Cosa costruiamo", "Concorrenti", "Vincolo F2" e "Prezzi": sono fatti
+verificati in 4 giri di revisore e non cambiano. Cambiano i costi (sezione 7).
+
+## 3. Cosa dipende da cosa, e perché
+
+Regola: un lavoro aspetta un altro solo se usa la sua uscita. Altrimenti va in parallelo.
+
+| Lavoro | Aspetta | Motivo tecnico |
+| --- | --- | --- |
+| Fase 0 (crediti, account, quote) | niente | è solo carta: nessun lavoro di fase 1 o 2 usa quello che produce |
+| Fase 1 | niente | gira su questa macchina a 0 €, non usa AWS |
+| Fase 2 | M1 della fase 1 (FNX-IR v1 + interprete, giorno 6) | la fase 2 compila FNX-IR in istruzioni del motore e confronta il risultato con l'interprete: senza i due pezzi non ha né l'ingresso né il riferimento |
+| Generatore di istruzioni (fase 2) | Rocket piccolo diviso (fase 1, giorno 10) | il generatore si prova su un chip vero, non solo su PicoRV32 |
+| Programma degli scambi (fase 2) | fine fase 1 (Rocket grande, giorno 12,5) | gli scambi tra 8 FPGA si dimensionano sul chip grande |
+| Numeri finali della fase 2 | misura 3a (giorno 19) | il traguardo di efficienza dipende dal tempo dello scambio (≤ 4,81 con 2 µs, ≤ 4,22 con 10 µs, STIMATO, piano v3): con la misura il numero è uno, senza è un intervallo |
+| Fase 3a, parte gratis (circuito di misura in Verilator) | account AWS (fase 0) e `installa.sh` (fase 1, giorno 1,5) | le protezioni di spesa vivono nell'account; gli strumenti vengono dallo script della fase 1 |
+| Fase 3a, simulazione con il kit AWS e sintesi | quota Standard (fase 0) | Vivado per la VU47P esiste solo nell'immagine AWS e gira su m7i.4xlarge (16 vCPU), più delle 5 vCPU di un account nuovo |
+| Fase 3a, misura | quota F2 a 192 vCPU | la misura usa una f2.48xlarge, che ha 192 vCPU |
+| Fase 3, parte gratis (core RTL in Verilator) | generatore di istruzioni (fase 2, giorno 17) | l'insieme di istruzioni è provato solo quando il generatore ha compilato un chip vero con esso: partire prima vuol dire rifare il core se l'insieme cambia |
+| Fase 3, integrazione con la shell | fine 3a | si riprende il codice DMA della 3a, già provato su FPGA vera |
+| Fase 3, sintesi a pagamento | fine fase 2 (giorno 33) | si spende per sintetizzare solo dopo che il modello dice quanti core e che frequenza servono |
+| Fase 4, runtime host | fine simulazione della CL (fase 3, giorno 32,5) | il runtime parla con l'interfaccia della CL, che lì è fissata |
+| Fase 4, SoC grande su r7i.8xlarge | fine fase 2 e fine delle sintesi della fase 3 | il SoC grande lo compila il nostro compilatore (finito con la fase 2); la r7i (32 vCPU) parte dopo le 3 m7i della fase 3 (48 vCPU) perché insieme farebbero 80 vCPU, più delle 64 chieste |
+| Fase 4, sintesi e misura | fine fase 3 | le 8 FPGA usano il core già provato su 1 FPGA |
+| Fase 5, parte gratis | runtime host (fase 4, giorno 44) | $display e $finish passano dal runtime host |
+| Fase 5, prova finale | fine fase 4 | la prova è sul SoC grande sulle 8 FPGA |
+| Fase 6, riga di comando e CI | sintesi della fase 4 (giorno 63,5) | la riga di comando avvia l'immagine FPGA finale |
+| Fase 6, prova di un estraneo | fine fase 5 | l'estraneo usa i testbench veri |
+| Lavori dello stesso thread | il lavoro prima | un thread fa un lavoro alla volta: per esempio Chipyard aspetta M1 non perché usi FNX-IR, ma perché M1 sblocca la fase 2 e va fatto prima |
+
+**Perché la 3a si anticipa (rispetto al piano v3, dove veniva dopo la fase 2):** il tempo dello scambio tra le FPGA
+è il dato mancante più grosso del progetto. Con la misura in mano al giorno 19 (STIMATO), il primo numero della fase 2
+(giorno 33) è un numero solo invece di un intervallo da 0 a 10 µs, e la fase 3 dimensiona il core sul dato vero prima
+di pagare 30 sintesi. Il programma degli scambi della fase 2 si scrive comunque con il tempo dello scambio come
+parametro, quindi non aspetta la misura e non si butta nulla se la misura arriva tardi. La spesa è la stessa: cambia
+solo quando si fa. Chiede il sì di Mirco.
+
+## 4. Calendario
+
+Giorno 0 = 16/12/2026, se Mirco dà il sì entro il 16. Giorni di calendario, fine settimana compresi, come nel piano
+v3. Tutte le durate sono STIMATE; il calendario è calcolato da `calendario.py` e rifatto in `calendario_awk.sh`
+(stesso risultato, file `risultato_calendario*.txt`).
+
+| Thread | Inizio | Fine | Lavoro (giorni) |
+| --- | --- | --- | --- |
+| Fase 0 | 16/12/2026 | 16/12/2026 | 1 |
+| Attesa quota F2 (non è lavoro) | 17/12/2026 | 30/12/2026 | 14 |
+| Attesa quota Standard (non è lavoro) | 17/12/2026 | 23/12/2026 | 7 |
+| Fase 1 | 16/12/2026 | 28/12/2026 | 12,5 |
+| Fase 2 | 22/12/2026 | 17/01/2027 | 26 |
+| Fase 3a | 17/12/2026 | 03/01/2027 | 8 |
+| Fase 3 | 02/01/2027 | 10/02/2027 | 38,5 |
+| Fase 4 | 18/01/2027 | 26/02/2027 | 29,5 |
+| Fase 5 | 29/01/2027 | 05/03/2027 | 21,5 |
+| Fase 6 | 18/02/2027 | 12/03/2027 | 14,5 |
+
+Ogni thread parte dopo mezza giornata di attesa del sì di Mirco (nel calendario). Le attese delle quote sono STIMATE:
+nessun tempo è pubblicato.
+
+**Cammino critico** (i lavori che, se ritardano, spostano la fine): fase 1 fino al Rocket piccolo → fase 2 →
+sintesi e prove della fase 3 → fase 4 → prova finale della fase 5 → prova dell'estraneo in fase 6. Calcolato in due
+modi (visita ricorsiva in Python, rilassamento avanti e indietro in awk): stesso elenco.
+
+**Margini (STIMATI, giorni che un'attesa può durare in più senza spostare la fine):** quota F2 10 g (può arrivare
+fino al 09/01/2027); quota Standard 15,5 g; sì di Mirco alla fase 2 e alla fase 3: 0,5 g ciascuno, quindi su quei due
+sì ogni giorno di ritardo oltre la mezza giornata sposta la fine di un giorno; sì alla 3a 19,5 g, alla fase 4 10 g,
+alla fase 5 13,5 g, alla fase 6 8 g.
+
+**Quanti thread insieme:** al massimo 3 thread di costruzione nello stesso momento, in tre periodi: 24-25/12/2026
+(fasi 1, 2, 3a), 02-03/01/2027 (fasi 2, 3a, 3) e 01-03/02/2027 (fasi 3, 4, 5).
+
+## 5. Organizzazione del lavoro
+
+- **Un thread per fase:** fase 0, 1, 2, 3a, 3, 4, 5, 6. Ogni thread lavora solo sulla sua fase. Il thread lo apre il
+  coordinatore quando Mirco dà il sì alla fase.
+- **Il coordinatore non scrive ai thread di costruzione.** Mirco parla con ogni thread direttamente. I thread si
+  scrivono tra loro solo quando uno aspetta l'altro (tabella 3): chi consegna un traguardo lo dice a chi lo aspetta.
+- **Push dopo ogni passo:** ogni riga delle tabelle della sezione 6 finisce con un commit e un push sul ramo
+  `claude/agenti`. Motivo tecnico: ogni thread ha la sua macchina, che si cancella dopo un periodo senza uso; quello
+  che non è sul ramo si perde. Prima di ogni push: `git fetch` e merge, mai force-push.
+- **Ogni fase scrive solo nelle sue cartelle** (`lab/rtl-fpga/faseN/`, `docs/rtl-fpga/faseN/`), così più thread
+  sullo stesso ramo non si pestano. I tre file di contratto tra fasi hanno un solo padrone:
+  `docs/rtl-fpga/contratti/FNX-IR.md` (fase 1), `ISA.md` (fase 2), `CL.md` (fase 3). Ogni modifica alza la versione
+  e il padrone avvisa i thread che li usano. Quando il thread padrone ha finito, il contratto passa al thread che ha
+  bisogno di cambiarlo (per esempio la fase 5 per $display nell'ISA): alza la versione, scrive il cambio in fondo al
+  file e avvisa tutti i thread aperti che lo usano. Nessun cambio a un contratto senza versione nuova.
+- **Strumenti uguali ovunque:** la fase 1 scrive `lab/rtl-fpga/installa.sh` con le versioni fissate; ogni thread
+  nuovo lo lancia come primo passo (mezza giornata nella stima di ogni fase). Motivo: le macchine dei thread sono
+  separate, gli strumenti compilati in un thread non esistono negli altri.
+- **File grossi** (Verilog di Rocket, FNX-IR dei chip grandi): non vanno nel repo. A: allegati a una release GitHub
+  del repo. Il repo è pubblico (dal 15/12/2026), quindi gli allegati sono pubblici: sono chip open source e il nostro
+  formato è già nel repo pubblico, ma pubblicare chiede il sì di Mirco (sezione 9). B, se Mirco dice no: rigenerati da
+  `installa.sh` in ogni thread che li usa (+2 g per thread, fuori dal cammino critico per le fasi 3, 4 e 5; +2 g sulla
+  fine se serve alla fase 2); C: compressi nel repo solo se sotto 10 MB.
+- **Credenziali AWS:** Mirco crea un utente con permessi limitati e le sue chiavi; vanno nei segreti dell'ambiente
+  dei thread a pagamento (3a, 3, 4, 5, 6), mai nel repo. Ogni thread a pagamento controlla prima le quattro
+  protezioni di spesa.
+- **Ogni passo passa da gstack e dal revisore esterno** prima di dirsi finito (righe "gstack e revisore" nelle
+  tabelle). Ai punti di approvazione decido io e scrivo "deciso da Claude, da rivedere".
+- **Ogni numero ha l'etichetta** MISURATO, STIMATO, DICHIARATO o RIPORTATO.
+- **Controllo delle stime:** se una fase finisce fuori dal ±30% della sua stima, il codice si considera da junior: si
+  rivede da capo e, se manca qualcosa, si butta e si rifà. Il ±30% è la mia soglia per "molto prima o molto dopo".
+
+## 6. Le fasi, lavoro per lavoro
+
+Tutte le durate sono STIMATE, in giorni di calendario. Base: il ritmo di Claude nel repo (1-13 ore per esperimento
+completo, RIPORTATO dal piano v3) e i tempi di sintesi della VU47P (6-16 ore l'una, STIMATO, piano v3). Ogni catena
+di alternative va dalla meno cara alla più cara; fermarsi è solo l'ultima voce e segue la regola dei 4 mesi
+(sezione 8).
+
+### Fase 0. Crediti e quote (1 giorno, 0 €)
+
+Il documento `docs/rtl-fpga/FASE0-crediti-quota.md` è scritto e ha passato un giro di gstack e revisore. Rivisto qui,
+ha quattro punti da correggere:
+
+1. **Manca la quota per le macchine normali.** Su un account nuovo la quota "Running On-Demand Standard" vale 5 vCPU
+   e conta le famiglie A, C, D, H, I, M, R, T, Z (RIPORTATO, [quote EC2](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-instance-quotas.html),
+   letta oggi). Una m7i.4xlarge per Vivado ne usa 16: senza aumento non parte nemmeno la prima simulazione. **Si
+   chiedono 64 vCPU:** il massimo del calendario è 4 m7i.4xlarge in parallelo nella fase 4 (64); la r7i.8xlarge (32)
+   è messa dopo le sintesi della fase 3 apposta, così non si superano mai le 64.
+2. **I 1.200 $ di crediti non sono sicuri.** Sicuri: 100 $ all'iscrizione (RIPORTATO, FAQ Free Tier). Altri 100 $
+   con le attività guidate. I 1.000 $ di Activate Founders solo se c'è una società con un sito web funzionante. In più
+   i termini dei crediti dicono che un credito "may not be used in conjunction with any other promotional or
+   incentive offer" (RIPORTATO, [termini AWS](https://aws.amazon.com/awscredits/), sez. 6): che i 200 $ e i 1.000 $ si
+   sommino non è garantito. La sez. 1 non esclude le istanze F2 né EC2 (RIPORTATO); lascia però ad AWS il diritto di escludere altri servizi, quindi la conferma vera è il primo addebito coperto. Da pagare
+   sulle fasi 3a-6 (STIMATO, `costi_v4.py`, IVA su tutto il consumo): 1.660,27 € con 100 $; 1.568,15 € con 200 $;
+   646,92 € con 1.200 $.
+3. **L'account lo crea Mirco.** AWS non fa finire l'iscrizione senza un metodo di pagamento valido e un telefono
+   che riceve SMS (RIPORTATO, [Create an AWS account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-creating.html)).
+   Io preparo la guida passo per passo e i testi delle domande; Mirco crea l'account e le chiavi.
+4. **La quota F2 è il rischio più grosso.** L'unico caso pubblico trovato: a un utente servivano 24 vCPU e ha avuto
+   solo 8, dopo 2 giorni senza risposta da Sales (RIPORTATO, [re:Post](https://www.repost.aws/questions/QU8gFl099BSQ65D1_eUlj1qQ)).
+   Per questo la domanda parte il giorno 1, non dopo la fase 2.
+
+| Lavoro | Stima | Motivo |
+| --- | --- | --- |
+| Correggere il documento della fase 0 con i quattro punti sopra, guida per l'account; gstack e revisore | 0,5 g | testo breve, fonti già lette oggi |
+| Mirco crea l'account (paid plan) e le chiavi; invio delle due domande di quota (F 192 vCPU, Standard 64 vCPU) | 0,5 g | moduli standard; il tempo dipende da Mirco |
+
+**Catena se la quota F2 arriva più bassa o tardi (dalla meno cara alla più cara):**
+- B: domanda in parallelo in us-west-2, con il sì di Mirco (Oregon ha le F2, RIPORTATO, [AWS 11/2025](https://aws.amazon.com/about-aws/whats-new/2025/11/amazon-ec2-f2-instances-four-additional-aws-regions/)),
+  stessi passi; 0 €, +0 g;
+- C: con 24 vCPU, la 3a misura il giro FPGA → memoria host → stessa FPGA su una f2.6xlarge (4 h, 8,90 €, nella
+  riserva): è lo stesso percorso DMA dello scambio, manca solo il passaggio tra i due socket, che si misura prima della
+  fase 4 con la quota piena; +0 g sul cammino critico (la 3a ha 10 g di margine);
+- D: con 48 vCPU, la misura su f2.12xlarge (2 FPGA, 4 h, 17,80 €, nella riserva); +0 g;
+- E: piano Business Support+ per un mese, minimo 29 $/mese (RIPORTATO, [listino supporto AWS](https://aws.amazon.com/premiumsupport/pricing)),
+  32,59 € con IVA, nella riserva, sì di Mirco; +7 g;
+- F: ultima voce: si continua con le fasi gratis (1, 2, parte gratis della 3) e si ripete la richiesta ogni 7 giorni,
+  ogni volta con il sì di Mirco.
+
+**Catena se la quota Standard arriva più bassa (stesse ore di macchina, quindi 0 € in più; cambia solo il tempo):**
+- B: con 48-63 vCPU, 3 m7i.4xlarge ci stanno: la fase 3 non cambia, la fase 4 sintetizza su 3 macchine invece di 4
+  (220 h / 3 = 3,1 giorni di macchina invece di 2,3); +0,8 g sulla fine (STIMATO, `quota_standard.py`);
+- B2: con 32-47 vCPU, sintesi su 2 m7i.4xlarge (fase 3: 330 h / 2 = 6,9 giorni di macchina invece di 4,6; fase 4:
+  220 h / 2 = 4,6 invece di 2,3); la r7i.8xlarge (32 vCPU) gira da sola; +4,6 g sulla fine (STIMATO);
+- C: con 16-31 vCPU, una m7i.4xlarge alla volta: +9,2 g in fase 3 e +6,9 g in fase 4, +16,0 g sulla fine (STIMATO, `quota_standard.py`).
+  La r7i.8xlarge non parte: il SoC grande (256 GiB) aspetta la nuova richiesta, che si fa con lo storico d'uso delle
+  sintesi; il SoC grande ha 7 g di margine prima di spostare la fine (STIMATO, `calendario.py`);
+- D: con 8-15 vCPU, la simulazione con il kit AWS su una r7a.2xlarge da 8 vCPU ("AMD recommends an r7a.2xlarge for
+  use with Vivado", RIPORTATO dal team F2 su [re:Post](https://www.repost.aws/questions/QU8gFl099BSQ65D1_eUlj1qQ));
+  simulazione e sintesi una alla volta lì. Costa meno all'ora della m7i.4xlarge (0,6086 $/h contro 0,8064 $/h,
+  RIPORTATO da [instances.vantage.sh](https://instances.vantage.sh/aws/ec2/r7a.2xlarge) e MISURATO dal nostro
+  listino), quindi 0 € in più; tempo: almeno +16,0 g come la voce C, di più perché ha metà delle vCPU; il SoC grande
+  aspetta la nuova richiesta. Con meno di 8 vCPU (le 5 di partenza) Vivado non parte: si passa a E;
+- E: piano Business Support+ (la stessa voce della catena F2, non si paga due volte);
+- F: ultima voce: si continua con le fasi gratis e si ripete la richiesta ogni 7 giorni, ogni volta con il sì di Mirco.
+
+**Catena crediti:** A Activate 1.000 $ (se c'è la società); B 200 $ dell'account nuovo; C 100 $ sicuri. Nessuna voce
+blocca: i tetti del piano non contano i crediti.
+
+### Fase 1. Banco di prova (12,5 giorni, 0 €, questa macchina: 4 core, 15 GB)
+
+**Alla fine esiste:** PicoRV32, Rocket piccolo e il Rocket più grande che sta in 15 GB, letti da circt-verilog/firtool
+non modificati, convertiti in FNX-IR, divisi in pezzi, eseguiti dal nostro interprete con lo stesso hash dello stato
+di Verilator a ogni ciclo.
+
+| Lavoro | Stima | Motivo |
+| --- | --- | --- |
+| Strumenti a versione fissa e `installa.sh` per gli altri thread; prova della release GitHub per i file grossi solo dopo il sì della sezione 9 (voce 2), che serve entro il giorno 6,5, quando parte la fase 2; senza sì si usa la voce B | 1,5 g | CIRCT precompilato (MISURATO: si scarica, 145 MB); Verilator e flex da sorgente; +0,5 g rispetto al v3 per lo script che serve ai thread paralleli |
+| PicoRV32 di riferimento con Verilator e hash dello stato a ogni ciclo | 1 g | banco nostro che legge i registri senza modificare Verilator |
+| Convertitore IR CIRCT → FNX-IR e documento del formato (`contratti/FNX-IR.md`) | 2 g | **il v3 diceva 1 g, è sbagliato:** memorie, registri con reset e larghezze diverse sono le parti che si rompono più spesso |
+| Interprete di FNX-IR, stesso hash di Verilator su PicoRV32 | 1 g | **mancava nel v3:** senza un programma che esegue il nostro formato non c'è il confronto ciclo per ciclo; la fase 2 lo usa come riferimento |
+| gstack e revisore: traguardo M1 | 0,5 g | sblocca la fase 2 |
+| Chipyard per generare Rocket | 2 g | Scala/sbt, installazione lenta |
+| Divisore v0 (grafo → KaHyPar → pezzi) e prova del chip diviso | 1 g | formato file standard di KaHyPar |
+| Rocket piccolo diviso | 1 g | stessa catena, design più grande |
+| Rocket grande in 15 GB e numeri per la fase 2 | 1 g | limite di memoria da misurare |
+| gstack e revisore finale | 1,5 g | 4 passi dopo M1 |
+
+**Catena (a parità di costo, dalla più breve):**
+- B: fase 2 sui soli chip che passano, il Rocket grande si aggiunge in fase 4, +0 g, 0 €;
+- C: l'interprete è troppo lento sul Rocket grande: FNX-IR tradotto in C++ e compilato invece che interpretato,
+  +1 g, 0 €;
+- D: Chipyard non si installa: rocket-chip da solo con il suo generatore, +1 g, 0 €;
+- E: firtool (CIRCT, non modificato) per i chip in Chisel, +2 g, 0 €;
+- F: Yosys non modificato scrive una netlist, nostro lettore verso FNX-IR, +7-14 g, 0 €;
+- G: manca solo memoria per il Rocket grande: 10 h di r7i.8xlarge (23,79 €, nella riserva), sì di Mirco, +1 g;
+- H: ultima voce: si continua con la catena (regola dei 4 mesi).
+
+### Fase 2. Compilatore e modello software: primo numero (26 giorni, 0 €)
+
+**Alla fine esiste:** compilatore nostro, modello C++ del motore ciclo per ciclo, stesso risultato di Verilator sui
+3 chip, e il primo numero: efficienza del compilatore e velocità stimata su 1 e 8 FPGA con lo scambio misurato in 3a.
+
+| Lavoro | Stima | Motivo |
+| --- | --- | --- |
+| Installazione dal nostro script | 0,5 g | macchina nuova |
+| Insieme di istruzioni del core (`contratti/ISA.md` v1) | 2 g | come v3 |
+| gstack e revisore sull'ISA | 0,5 g | la fase 3 costruirà il core su questo contratto |
+| Generatore di istruzioni; Rocket piccolo compilato (traguardo M-GEN) | 7 g | come v3; sblocca la fase 3 |
+| Programma degli scambi tra core e tra FPGA via memoria host | 7 g | come v3 |
+| Modello C++ del motore ciclo per ciclo | 3 g | riusa l'interprete come riferimento |
+| Confronto con Verilator sui 3 chip | 3 g | come v3 |
+| Numeri con lo scambio misurato; gstack e revisore | 3 g | come v3 |
+
+**Catena (stima sotto 3×):**
+- B: clock extra della shell (375-500 MHz): l'efficienza ammessa sale da 4,81 a 6,20 (STIMATO, piano v3), +1 g, 0 €;
+- C: ottimizzare il compilatore, +14 g, 0 €;
+- D: copiare un po' di logica nei pezzi per avere un solo scambio piccolo per ciclo (metodo RepCut, 3,81% di logica
+  copiata su un SoC grande, RIPORTATO), +14-21 g, 0 €;
+- E: obiettivo sui SoC medi su 1 FPGA e sulla regressione, +0 g, 0 €. Viene dopo B, C e D anche se è la più breve,
+  perché cambia l'obiettivo di vendita: è una decisione di Mirco, e prima si provano le strade che tengono l'obiettivo;
+- F: ultima voce: si continua con la catena (regola dei 4 mesi).
+
+### Fase 3a. Misura dello scambio tra le 8 FPGA (8 giorni di lavoro, primo passo a pagamento)
+
+**Alla fine esiste:** il tempo misurato di uno scambio FPGA → memoria host → FPGA fra tutte e 8, anche tra i due
+socket, con un piccolo circuito nostro.
+
+| Lavoro | Stima | Motivo |
+| --- | --- | --- |
+| Installazione dal nostro script | 0,5 g | macchina nuova |
+| Circuito di misura provato in Verilator e protezioni di spesa (spegnimento automatico, allarme, script del tetto, budget) | 2 g | come v3; parte gratis |
+| Simulazione con il kit AWS (5 h), 2 sintesi brevi da 1,5 h e immagine AFI su m7i.4xlarge | 1,5 g | **corretto:** la prima versione di questo piano diceva "in simulazione 0 €", ma Vivado gratuito non ha la VU47P (sotto); serve la quota Standard |
+| Misura sulla f2.48xlarge (4 h) | 2 g | serve la quota F a 192 vCPU |
+| gstack e revisore | 2 g | come v3 |
+
+**Perché non gratis:** serve una f2.48xlarge vera; nessuna offerta gratuita di 8 FPGA attaccate a un host è stata
+trovata (fase 0: AMD non dà FPGA, EPCC non ha F2). La simulazione con il modello della shell AWS richiede Vivado con
+la VU47P: il livello gratuito di Vivado (BASIC) non ha nessuna Virtex UltraScale+ con HBM (RIPORTATO, [AMD UG973](https://docs.amd.com/r/en-US/ug973-vivado-release-notes-install-license/Device-Availability-by-Subscription-Tier)),
+la licenza completa per la XCVU47P c'è solo nell'immagine AWS (RIPORTATO, team F2 su re:Post). Il nostro circuito
+da solo si prova gratis in Verilator. **Costo:** 78,46 € stimato, tetto 129,46 € (`costi_v4.py`).
+
+**Catena (scambio troppo lento):** come v3. B: regressione con 8 test in parallelo, uno per FPGA, senza scambi, +0 g,
+0 €; C: solo le 4 FPGA dello stesso socket, misurate nella stessa sessione, +2 g, 0 € in più; D: scambiare solo i
+segnali che cambiano, compressi, un solo DMA per FPGA per ciclo, +14 g, 0 €; E: Open Cloud Testbed, 0 € se l'accesso
+viene concesso (contatto esterno: sì di Mirco), +21-28 g; F: f2.12xlarge 4 h, 17,80 € nella riserva, +7 g; G:
+ultima voce: si continua (regola dei 4 mesi).
+
+### Fase 3. Core in RTL su 1 FPGA (38,5 giorni)
+
+**Alla fine esiste:** il core del motore in RTL per la VU47P; PicoRV32 e Rocket piccolo sulla FPGA con lo stesso
+risultato di Verilator; numero di core e frequenza dentro il traguardo di `soglia_fase3.py` con efficienza e scambio
+misurati.
+
+| Lavoro | Stima | Motivo |
+| --- | --- | --- |
+| Installazione nel thread nuovo | 0,5 g | macchina nuova |
+| Core in RTL provato con Verilator | 10,5 g | come v3 (1,5 settimane), 0 € |
+| Integrazione con la shell F2: CL, DMA, caricamento delle istruzioni | 3 g | **mancava nel v3:** il core da solo non parla con l'host; si riprende il codice DMA della 3a |
+| Simulazione della CL con il kit AWS su m7i.4xlarge (10 h) | 1 g | **mancava nel v3:** prima di pagare 30 sintesi si prova la CL con il modello della shell; non si può fare gratis (vedi 3a) |
+| 30 sintesi in 3 macchine parallele, AFI comprese | 14 g | 30 × 11 h / 3 macchine = 110 h di macchina (4,6 giorni); il resto è correggere tra un giro e l'altro |
+| Prove su 1 FPGA (60 h di f2.6xlarge) | 7 g | come v3 |
+| gstack e revisore | 2,5 g | come v3 |
+
+**Perché non gratis:** sintesi e simulazione per la VU47P e FPGA vera. **Costo:** 441,67 € stimato, tetto 713,80 €
+(senza la 3a, `costi_v4.py`; sintesi a 11 h, tetto a 16 h).
+
+**Catena:** come v3, con le sintesi contate a 16 h come il tetto. B: meno core e SoC medi su 1 FPGA, +7 g, 0 € in più;
+C: clock extra fino a 450-500 MHz, 5 sintesi, 72,51 €, +7 g; D: istruzioni in parte nella HBM, 5 sintesi, 72,51 €,
++14 g; E: core con registri in LUT, 10 sintesi, 145,01 €, +7-14 g; F: ultima voce: dopo 4 mesi bloccati qui, decide
+Mirco.
+
+### Fase 4. 8 FPGA e SoC grande: il numero vero (29,5 giorni)
+
+| Lavoro | Stima | Motivo |
+| --- | --- | --- |
+| Installazione nel thread nuovo | 0,5 g | macchina nuova |
+| Runtime host per 8 FPGA, provato sul modello software | 10,5 g | come v3; parte gratis, mentre la fase 3 sintetizza |
+| SoC grande compilato su r7i.8xlarge (60 h) | 2,5 g | questa macchina ha 15 GB, ne servono 256; 60 h di macchina sono 2,5 giorni |
+| 20 sintesi in 4 macchine parallele | 7 g | 20 × 11 h / 4 macchine = 55 h di macchina (2,3 giorni); il resto è correggere |
+| Misura e confronto con Verilator, GEM e Parendi (30 h di f2.48xlarge) | 7 g | come v3 |
+| gstack e revisore | 2 g | **mancava nel v3** come riga a sé |
+
+**Costo:** 876,22 € stimato, tetto 1.435,79 € (`costi_v4.py`). **Catena (dal v3, con costo e tempo):**
+- B: regressione con 8 test in parallelo, uno per FPGA, senza scambi: si misura con le ore già previste, 0 € in più,
+  +0 g;
+- C: SoC medi su 1 FPGA, 0 € in più, +0 g;
+- D: solo le 4 FPGA dello stesso socket per il SoC grande, dentro le ore della fase, +7 g;
+- E: un risultato vicino (2-3×) è già buono: si mostra così e si lavora sul compilatore per arrivare a 3×, 15 h di
+  f2.48xlarge 267,04 € nella riserva, +14-21 g;
+- F: ultima voce: dopo 4 mesi bloccati qui, decide Mirco.
+
+### Fase 5. Testbench veri (21,5 giorni)
+
+| Lavoro | Stima | Motivo |
+| --- | --- | --- |
+| Installazione nel thread nuovo | 0,5 g | macchina nuova |
+| Primitive ($display, $finish, memorie da file) nel modello software | 7 g | 0 € |
+| riscv-tests e benchmark sul modello | 7 g | 0 € |
+| DPI, prova finale sul SoC grande in FPGA (40 h di f2.6xlarge e 5 h di f2.48xlarge), revisione | 7 g | aspetta la fine della fase 4 |
+
+**Costo:** 178,03 € stimato, tetto 293,74 € (`costi_v4.py`). **Catena (dal v3, con costo e tempo):**
+- B: prima versione solo per test sintetizzabili, come Parendi, 0 €, +0 g;
+- C: nostro traduttore delle chiamate DPI semplici in Verilog sintetizzabile, 0 €, +14 g;
+- D: la parte C++/DPI gira sulla CPU e parla con le FPGA come i "bridge" di FireSim, 45 h di f2.6xlarge 100,14 € nella
+  riserva, +21 g;
+- E: ultima voce: il prodotto non si ferma per i testbench; si spedisce con B e si continua.
+
+### Fase 6. Prodotto pronto da mostrare (14,5 giorni)
+
+| Lavoro | Stima | Motivo |
+| --- | --- | --- |
+| Installazione nel thread nuovo | 0,5 g | macchina nuova |
+| Riga di comando e azione CI | 7 g | 0 €; l'azione CI gira sui minuti di GitHub Actions: sì di Mirco |
+| Pagina con i numeri e prova di un estraneo con un design pubblico (10 h di f2.48xlarge); revisione | 7 g | aspetta la fine della fase 5 |
+
+**Costo:** 178,03 € stimato, tetto 293,74 € (`costi_v4.py`). **Catena (dal v3, con costo e tempo):**
+- B: demo con design pubblici preparati prima (PicoRV32, Rocket, BOOM), dentro il tetto della fase, +3 g;
+- C: correggere i casi che falliscono, 10 h di f2.48xlarge 178,03 € nella riserva, +14 g;
+- D: ultima voce: il prodotto non si ferma qui; si torna a B con un altro design pubblico, dentro il tetto, +3 g. Solo dopo questa fase si parla con i clienti.
+
+## 7. Soldi
+
+Tutto calcolato da `lab/rtl-fpga/piano-v4/costi_v4.py` e rifatto in `costi_v4_awk.sh` (stesso risultato). Prezzi
+MISURATI dal listino ufficiale (Price List API, 11/12/2026), tranne la f2.12xlarge (3,96 $/h, RIPORTATO dal listino
+letto il 14/12, non presente nel file della Price List API), cambio 1,0855 RIPORTATO, ore STIMATE. Sintesi a 11 h
+l'una per il costo stimato (centro di 6-16 h), a 16 h per il tetto e per le voci delle catene; il tetto conta anche
+tutte le altre ore × 1,5 (simulazione, sintesi brevi della 3a, FPGA, compilazione su r7i) e il 10% per disco,
+indirizzi IPv4 e S3.
+
+| Fase | Costo stimato (€ con IVA) | Tetto bloccato (€ con IVA) |
+| --- | --- | --- |
+| 0, 1, 2 | 0 | 0 |
+| 3a | 78,46 | 129,46 |
+| 3 | 441,67 | 713,80 |
+| 4 | 876,22 | 1.435,79 |
+| 5 | 178,03 | 293,74 |
+| 6 | 178,03 | 293,74 |
+| Riserva per le catene (somma delle voci a pagamento, supporto AWS compreso) | 0 | 936,12 |
+| S3, 12 mesi | - | 15,51 (v3) |
+| **Totale** | **1.752,40** | **3.818,16** |
+
+**Con i crediti (STIMATO, ipotesi prudente: l'IVA si paga su tutto il consumo):** da pagare 1.660,27 € con 100 $;
+1.568,15 € con 200 $; 646,92 € con 1.200 $.
+
+Ogni spesa chiede prima il sì di Mirco, con scritto perché non si può fare gratis. Proposta: il sì all'apertura di
+una fase a pagamento copre le sue spese fino al suo tetto; le voci della riserva chiedono un sì a parte. Le quattro
+protezioni del tetto (spegnimento automatico, allarme, script nel repo, budget AWS) restano quelle del piano v3 e si
+montano nella 3a, prima della prima macchina accesa.
+
+## 8. Regola dei 4 mesi
+
+Il prodotto non si ferma prima di 4 mesi di lavoro (121 giorni, 17,3 settimane dal 16/12/2026, cioè fino al 16/04/2027).
+Se una fase si blocca prima, si continua con la sua catena e si riparte dall'inizio della catena con le misure nuove.
+Fermarsi è possibile solo dopo 4 mesi bloccati in fase 3 o 4, e lo decide Mirco. In fase 1 o 2 a 4 mesi non ci si
+ferma: si continua e si dice a Mirco dove siamo, con i numeri e il motivo. In fase 5 o 6 non ci si ferma mai: il
+numero vero esiste già. Con questo calendario il numero vero arriva il 26/02/2027, 7 settimane prima della scadenza
+(STIMATO).
+
+## 9. Cosa serve da Mirco, nell'ordine
+
+1. **Sì alla fase 0 e alla fase 1**, insieme (giorno 0).
+2. **Sì a pubblicare i file grossi come allegati di una release** del repo pubblico (chip open source), entro il
+   22/12, quando parte la fase 2; se no, voce B (rigenerarli in ogni thread).
+3. **Una risposta:** c'è una società con un sito web funzionante? Vale 1.000 $ di crediti Activate.
+4. **Creare l'account AWS (paid plan) e le chiavi**, con la mia guida; sì alle due domande di quota (nessuna spesa
+   finché non si accende una macchina).
+5. **Sì alla fase 3a**, che copre la sua spesa (78,46 € stimati, tetto 129,46 €), verso il giorno 1.
+6. **Sì alla fase 2** quando la fase 1 arriva a M1 (verso il 22/12) e a ogni fase dopo, quando il suo thread lo
+   chiede. I sì alla fase 2 e alla fase 3 hanno solo mezza giornata di margine.
+7. **Sì a parte, quando servono:** ogni voce a pagamento della riserva (catene); ogni contatto con terzi (Open Cloud
+   Testbed, EPCC, l'estraneo della fase 6); ogni nuova domanda ad AWS (quota in un'altra regione, richieste
+   ripetute); l'uso dei minuti di GitHub Actions per l'azione CI (fase 6); la pagina
+   pubblica con i numeri (fase 6).
+8. **Decisioni grandi, quando arrivano:** cambiare l'obiettivo di vendita (fase 2, voce E); fermarsi dopo 4 mesi
+   bloccati in fase 3 o 4 (sezione 8); approvare la proposta "il sì a una fase a pagamento copre la sua spesa fino al
+   tetto" (sezione 7), da decidere insieme al sì alla 3a.
+
+## 10. Revisione gstack e revisore esterno
+
+Skill gstack usate: `plan-ceo-review` (modo HOLD SCOPE) e `plan-eng-review`, complete, eseguite da istanze di Claude
+separate; gli script di gstack non sono installati e quei passi sono stati fatti a mano. Rapporti completi:
+`PIANO-v4-revisione-ceo.md` e `PIANO-v4-revisione-eng.md`. Il revisore esterno è un'altra istanza di Claude con solo
+i file e la domanda (Codex non è installato).
+
+| Giro | CRITICO | ALTO | MEDIO | BASSO | Rilievi principali | Esito |
+| --- | --- | --- | --- | --- | --- | --- |
+| plan-ceo-review | 0 | 0 | 5 | 2 | quota Standard 64 < 80 vCPU nei giorni 43-45; motivo dell'anticipo della 3a; sì di Mirco a 0 giorni; release pubblica senza sì; account da creare da Mirco; Vivado gratuito senza VU47P; etichetta del margine | corretti tutti |
+| plan-eng-review | 0 | 3 | 3 | 5 | anticipo 3a non legato al grafo; simulazione "gratis" impossibile (Vivado); sintesi a 6 h nel costo; quota Standard; padrone dei contratti dopo la fine del thread; chiavi AWS e release; picco dei thread; F4.2 2 g con 60 h; margine in un solo modo; installazione 3a; 9 settimane | corretti tutti |
+| Revisore esterno, giro 1 (sulla prima versione) | 0 | 0 | 5 | 2 | quota Standard; F4.2; ordine della catena quota; voce C impossibile; etichetta del margine; prezzo del supporto; motivo di F4.2 | corretti tutti |
+| Revisore esterno, giro 2 (revisore nuovo, dopo le correzioni) | 0 | 0 | 2 | 5 | catena della quota Standard (r7i impossibile con 16 vCPU, tempi mancanti); sì per azione CI, pagina pubblica e contatti con terzi; 8,92 → 8,90 €; giorni di 3a e fase 4 nei titoli; giorni 32,5 e 44; 8 h di sintesi del v3 in fase 4; ore di FPGA non scritte nel testo | corretti tutti |
+| Revisore esterno, giro 3 (revisore nuovo) | 0 | 0 | 2 | 5 | prova della release prima del sì; tetti delle fasi 5 e 6 sotto la regola; voce f2.12xlarge contata una volta sola nella riserva; fonte r7a (è AMD, taglia 2xlarge); 4 mesi = 17,3 settimane; riferimento del 27,8 kHz; etichetta del prezzo f2.12xlarge | corretti tutti |
+| Revisore esterno, giro 4 (revisore nuovo) | 0 | 0 | 2 | 4 | margine del SoC grande 7 g, non 10; sintesi delle catene a 12 h invece di 16; regola del tetto non scritta per sintesi brevi e r7i; caso re:Post citato troppo preciso; catene delle fasi 4-6 senza costo e tempo; ordine della catena della fase 1 | corretti tutti |
+| Revisore esterno, giro 5 (revisore nuovo) | 0 | 0 | 2 | 2 | voce D della catena quota Standard senza costo e tempo; voce E della fase 2 fuori ordine senza motivo; secondo calcolo di `quota_standard.py` senza script salvato; decisioni grandi non elencate nella sezione 9 | corretti tutti |
+| Revisore esterno, giro 6 (revisore nuovo) | 0 | 0 | 1 | 2 | nuove domande di quota senza sì di Mirco; voce B della catena Standard da dividere (48-63 vCPU: +0,8 g); riga del giro 6 mancante | corretti, non riletti (correzioni di testo; i numeri nuovi sono in `quota_standard.py`) |
+
+Decisioni prese da Claude ai punti di approvazione, da rivedere: fase 0 e fase 1 insieme; 3a anticipata; sintesi a
+11 h nel costo e 16 h nel tetto; simulazione con il kit AWS a 5 + 10 h; quota Standard a 64 vCPU con la r7i dopo le
+sintesi della fase 3; soglia ±30% per "molto prima o molto dopo"; un sì per fase che copre la spesa fino al tetto
+(questa ultima è una proposta: decide Mirco).
+
+## Rapporto con `PARALLELO-fasi.md`
+
+Un'altra analisi scritta oggi (`docs/rtl-fpga/PARALLELO-fasi.md`) arriva a 83,8 giorni invece di 86,5 (STIMATO in
+tutti e due). La differenza di 2,7 giorni viene da due scelte che qui sono più prudenti, e le tengo: (1) Chipyard non
+gira in sottofondo mentre si scrive il convertitore, perché un comando lungo in sottofondo si ferma quando il thread
+aspetta; (2) il core in RTL della fase 3 parte dopo che il generatore ha compilato un chip vero, non appena scritta
+l'ISA, per non rifare il core se l'ISA cambia. Vale questo piano.
+
+## Fonti
+
+- Piano v3 `docs/rtl-fpga/PIANO-v3.md` (architettura, concorrenti, prezzi, tetti, catene) e stima
+  `docs/rtl-fpga/STIMA-fasi-0-1.md` (fasi 0-1).
+- [Quote EC2](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-instance-quotas.html): Standard 5 vCPU, F 0
+  vCPU di default, letta il 15/12/2026.
+- [Termini dei crediti AWS](https://aws.amazon.com/awscredits/), sez. 1, 6 e 7, letti il 15/12/2026.
+- [re:Post, quota F2 e licenza XCVU47P](https://www.repost.aws/questions/QU8gFl099BSQ65D1_eUlj1qQ), letto il
+  15/12/2026.
+- Programmi: `lab/rtl-fpga/piano-v4/` (`lavori.csv`, `calendario.py`, `calendario_awk.sh`, `costi_v4.py`,
+  `costi_v4_awk.sh` e i risultati).
