@@ -9,7 +9,8 @@ Casi sulla strada firtool (FIRRTL -> firtool -> circt-opt -> converti.py; Verila
   F_LETTURA_MORTA(0) porta di lettura (latenza 1 e 0) che dopo l'appiattimento non serve a niente (S8f);
   F_PAROLE nomi che firtool cambia (istanza reg, registri time e small, con small_1 già libero) (S8g);
   F_DOPPIO_VAR, F_DOPPIA_ISTANZA nomi ambigui nel Verilog di firtool: il confronto deve fermarsi (H5, S8g);
-  F_TRE_SCRITTORI, F_RW_E_W memorie con più porte che scrivono (S8i-bis);
+  F_TRE_SCRITTORI memoria con più porte che scrivono (S8i-bis; con una read_write_port la conversione si
+  ferma, vedi test_errori);
   F_ASYNC  registro con reset asincrono da porta, letto sia in uscita sia da un altro registro (S8c-bis).
   (Su questa versione di firtool il FIRRTL non ha "preset": la dichiarazione FIRRTL non conosce PresetAnnotation,
   MISURATO; il preset K2 si prova sulla strada Verilog, caso V_INIT.)
@@ -491,50 +492,6 @@ FIRRTL = {
     connect t.k2, k1
     connect t.ra, ra
     connect qb, t.q
-""", None),
-    # S8i-bis: read_write_port più write_port su metà diverse della memoria (lo scontro fra le due è indefinito)
-    "F_RW_E_W": (TESTA + """circuit F_RW_E_W :
-  public module F_RW_E_W :
-    input clock : Clock
-    input a : UInt<2>
-    input b : UInt<2>
-    input d : UInt<8>
-    input e : UInt<8>
-    input en : UInt<1>
-    input wm : UInt<1>
-    input k : UInt<2>
-    input ra : UInt<3>
-    output o : UInt<8>
-    output q : UInt<8>
-    mem m :
-      data-type => UInt<4>[2]
-      depth => 8
-      read-latency => 1
-      write-latency => 1
-      reader => r
-      writer => w
-      readwriter => rw
-      read-under-write => undefined
-    connect m.r.addr, ra
-    connect m.r.en, UInt<1>(1)
-    connect m.r.clk, clock
-    connect q, cat(m.r.data[1], m.r.data[0])
-    connect m.rw.addr, cat(UInt<1>(0), a)
-    connect m.rw.en, en
-    connect m.rw.clk, clock
-    connect m.rw.wmode, wm
-    connect m.rw.wdata[0], bits(d, 3, 0)
-    connect m.rw.wdata[1], bits(d, 7, 4)
-    connect m.rw.wmask[0], bits(k, 0, 0)
-    connect m.rw.wmask[1], bits(k, 1, 1)
-    connect o, cat(m.rw.rdata[1], m.rw.rdata[0])
-    connect m.w.addr, cat(UInt<1>(1), b)
-    connect m.w.en, UInt<1>(1)
-    connect m.w.clk, clock
-    connect m.w.data[0], bits(e, 3, 0)
-    connect m.w.data[1], bits(e, 7, 4)
-    connect m.w.mask[0], UInt<1>(1)
-    connect m.w.mask[1], bits(k, 0, 0)
 """, None),
     "F_ASYNC": (TESTA + """circuit F_ASYNC :
   public module F_ASYNC :

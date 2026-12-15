@@ -4,6 +4,9 @@
 .globl _start
 _start:
   li sp, PILA
+  li t0, 0x60000000   # MMIO: marcatore e controllo a 0, così quelli letti alla fine sono di questa esecuzione
+  sw zero, 0(t0)      # (la memoria MMIO non si azzera con il reset; review 20)
+  sw zero, 4(t0)
   call main
 1:
   wfi

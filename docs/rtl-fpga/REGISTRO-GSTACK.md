@@ -51,6 +51,7 @@ Q2d 12:30, MISURATO da git); dalle righe 18 in poi l'orario è quello di `gstack
 | 38 | 16:20 | plan-eng-review | divisore v0 (S7): vertici, pesi, iperarchi, esecuzione a pezzi, prove, numeri | D1-D7 (rapporto 19) | revisore giro 10: PULITO (2 BASSO: pin ripetuti, stato intero; corretti nel piano) | 15 min + revisore 1,5 min |
 | 39 | 16:45 | plan-eng-review | S8i: memorie con più porte che scrivono (FPU di Rocket grande), base delle corsie dopo le porte precedenti | S8i, S8i-bis | revisore giro 11: NON PULITO (1 ALTO: firtool usa `port_order`, vince la prima porta del testo; 1 MEDIO: test sugli stessi bit) → S8i-bis; revisore giro 12: PULITO (1 MEDIO: clock diversi nel sottomodulo, corretto con controllo e test) | 20 min + revisore 2 min |
 | 40 | 17:15 | plan-eng-review | S8j: Rocket grande con memoria da 64 KB e il programma di prova a 64 bit | S8j | revisore giro 13: PULITO (1 MEDIO: la ROM passa dalla cache istruzioni, frase corretta) | 10 min + revisore 3 min |
+| 41 | 17:20 | review (full, --all-specialists, 11 specialisti) | codice S8h, S8i-bis, S8j, divisore v0, prove Rocket (rapporto 20) | read_write_port con altre porte che scrivono → la conversione si ferma; MMIO azzerata da `start.S` | 1 CRITICAL (audit casi limite: rw+rw sbagliato in silenzio) e 5 INFO, tutti corretti; revisore giro 14: PULITO (1 MEDIO: strada mlir senza controllo dei clock, corretto); revisore giro 15: PULITO (0 rilievi) | 35 min + revisori 9 min e 2,5 min |
 
 Rapporti completi: `docs/rtl-fpga/fase1/gstack/`.
 

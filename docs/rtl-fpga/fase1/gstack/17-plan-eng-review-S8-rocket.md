@@ -352,6 +352,11 @@ vecchio errore L1). Test nuovi: `F_TRE_SCRITTORI` (il file del revisore) e `F_RW
 Verilator; con l'ordine del testo `F_TRE_SCRITTORI` si ferma al ciclo 7 (MISURATO: il test vede l'ordine).
 Rocket grande ora si converte: 35.296 operazioni, 1.917 registri, 87 memorie, 4 s, 0,19 GB (MISURATO).
 
+Dopo la review completa (doc 20, CRITICAL dell'audit dei casi limite): una `read_write_port` insieme ad altre porte
+che scrivono **ferma** la conversione (blocchi `always` separati nel modulo `_ext`, ordine non definito; prova del
+revisore: due `readwriter`, differenza al ciclo 29). La parte "prima le `read_write_port`" qui sopra resta solo per
+la memoria con una sola porta RW. Nessuna memoria di Rocket (piccolo e grande) è in questo caso (MISURATO).
+
 ## Aggiunta: decisione S8j, Rocket grande con il programma di prova
 
 Fatti (MISURATI il 15/12): in `FnxDefaultConfig` la memoria principale (`SimAXIMem.connectMem`) prende la

@@ -146,6 +146,14 @@ CASI = [
     ("firrtl_scrittori_con_clock_diversi", "firrtl",
      'FIRRTL version 4.0.0\ncircuit V :\n  module Sub :\n    input ca : Clock\n    input cb : Clock\n    input a0 : UInt<2>\n    input d0 : UInt<8>\n    input a1 : UInt<2>\n    input d1 : UInt<8>\n    input a2 : UInt<2>\n    input d2 : UInt<8>\n    input ra : UInt<2>\n    output q : UInt<8>\n    mem mm :\n      data-type => UInt<8>\n      depth => 4\n      read-latency => 0\n      write-latency => 1\n      reader => r\n      writer => w0\n      writer => w1\n      writer => w2\n      read-under-write => undefined\n    connect mm.r.addr, ra\n    connect mm.r.en, UInt<1>(1)\n    connect mm.r.clk, ca\n    connect q, mm.r.data\n    connect mm.w0.addr, a0\n    connect mm.w0.en, UInt<1>(1)\n    connect mm.w0.clk, ca\n    connect mm.w0.data, d0\n    connect mm.w0.mask, UInt<1>(1)\n    connect mm.w1.addr, a1\n    connect mm.w1.en, UInt<1>(1)\n    connect mm.w1.clk, cb\n    connect mm.w1.data, d1\n    connect mm.w1.mask, UInt<1>(1)\n    connect mm.w2.addr, a2\n    connect mm.w2.en, UInt<1>(1)\n    connect mm.w2.clk, ca\n    connect mm.w2.data, d2\n    connect mm.w2.mask, UInt<1>(1)\n  public module V :\n    input clock : Clock\n    input a0 : UInt<2>\n    input d0 : UInt<8>\n    input a1 : UInt<2>\n    input d1 : UInt<8>\n    input a2 : UInt<2>\n    input d2 : UInt<8>\n    input ra : UInt<2>\n    output q : UInt<8>\n    inst s of Sub\n    connect s.ca, clock\n    connect s.cb, clock\n    connect s.a0, a0\n    connect s.d0, d0\n    connect s.a1, a1\n    connect s.d1, d1\n    connect s.a2, a2\n    connect s.d2, d2\n    connect s.ra, ra\n    connect q, s.q\n',
      "valori di clock diversi"),
+    # review 20 (S8i-bis): una read_write_port ha i suoi blocchi always nel modulo _ext di firtool, quindi con altre
+    # porte che scrivono l'ordine non è definito: la conversione si ferma
+    ("firrtl_rw_e_w", "firrtl",
+     'FIRRTL version 4.0.0\ncircuit F_RW_E_W :\n  public module F_RW_E_W :\n    input clock : Clock\n    input a : UInt<2>\n    input b : UInt<2>\n    input d : UInt<8>\n    input e : UInt<8>\n    input en : UInt<1>\n    input wm : UInt<1>\n    input k : UInt<2>\n    input ra : UInt<3>\n    output o : UInt<8>\n    output q : UInt<8>\n    mem m :\n      data-type => UInt<4>[2]\n      depth => 8\n      read-latency => 1\n      write-latency => 1\n      reader => r\n      writer => w\n      readwriter => rw\n      read-under-write => undefined\n    connect m.r.addr, ra\n    connect m.r.en, UInt<1>(1)\n    connect m.r.clk, clock\n    connect q, cat(m.r.data[1], m.r.data[0])\n    connect m.rw.addr, cat(UInt<1>(0), a)\n    connect m.rw.en, en\n    connect m.rw.clk, clock\n    connect m.rw.wmode, wm\n    connect m.rw.wdata[0], bits(d, 3, 0)\n    connect m.rw.wdata[1], bits(d, 7, 4)\n    connect m.rw.wmask[0], bits(k, 0, 0)\n    connect m.rw.wmask[1], bits(k, 1, 1)\n    connect o, cat(m.rw.rdata[1], m.rw.rdata[0])\n    connect m.w.addr, cat(UInt<1>(1), b)\n    connect m.w.en, UInt<1>(1)\n    connect m.w.clk, clock\n    connect m.w.data[0], bits(e, 3, 0)\n    connect m.w.data[1], bits(e, 7, 4)\n    connect m.w.mask[0], UInt<1>(1)\n    connect m.w.mask[1], bits(k, 0, 0)\n',
+     "porta lettura-scrittura insieme"),
+    ("firrtl_rw_e_rw", "firrtl",
+     'FIRRTL version 4.0.0\ncircuit F_RW_RW :\n  public module F_RW_RW :\n    input clock : Clock\n    input a : UInt<2>\n    input b : UInt<2>\n    input d : UInt<8>\n    input e : UInt<8>\n    input en : UInt<1>\n    input wm : UInt<1>\n    input k : UInt<2>\n    input ra : UInt<3>\n    output o : UInt<8>\n    output q : UInt<8>\n    mem m :\n      data-type => UInt<4>[2]\n      depth => 8\n      read-latency => 1\n      write-latency => 1\n      reader => r\n      readwriter => rx\n      readwriter => rw\n      read-under-write => undefined\n    connect m.r.addr, ra\n    connect m.r.en, UInt<1>(1)\n    connect m.r.clk, clock\n    connect q, cat(m.r.data[1], m.r.data[0])\n    connect m.rw.addr, cat(UInt<1>(0), a)\n    connect m.rw.en, en\n    connect m.rw.clk, clock\n    connect m.rw.wmode, wm\n    connect m.rw.wdata[0], bits(d, 3, 0)\n    connect m.rw.wdata[1], bits(d, 7, 4)\n    connect m.rw.wmask[0], bits(k, 0, 0)\n    connect m.rw.wmask[1], bits(k, 1, 1)\n    connect o, cat(m.rw.rdata[1], m.rw.rdata[0])\n    connect m.rx.addr, cat(UInt<1>(1), b)\n    connect m.rx.en, UInt<1>(1)\n    connect m.rx.clk, clock\n    connect m.rx.wmode, UInt<1>(1)\n    connect m.rx.wdata[0], bits(e, 3, 0)\n    connect m.rx.wdata[1], bits(e, 7, 4)\n    connect m.rx.wmask[0], UInt<1>(1)\n    connect m.rx.wmask[1], bits(k, 0, 0)\n',
+     "porta lettura-scrittura insieme"),
     ("firrtl_memoria_con_file_iniziale", "firrtl",
      "FIRRTL version 4.0.0\ncircuit T :%[[{\"class\":\"firrtl.annotations.MemoryFileInlineAnnotation\","
      "\"target\":\"~T|T>m\",\"filename\":\"/tmp/test_errori/m.hex\",\"hexOrBinary\":\"h\"}]]\n"
@@ -183,6 +191,9 @@ CASI = [
      "not driven with a constant value"),  # lo ferma firtool prima del convertitore; il controllo nostro è provato
                                            # sulla strada FIRRTL più sotto (MLIR cambiato a mano)
 ]
+
+# S8i-bis: due write_port sulla stessa memoria con lo stesso clock
+FIR_DUE_SCRITTORI = 'FIRRTL version 4.0.0\ncircuit T :\n  public module T :\n    input clock : Clock\n    input a0 : UInt<2>\n    input d0 : UInt<8>\n    input a1 : UInt<2>\n    input d1 : UInt<8>\n    input ra : UInt<2>\n    output q : UInt<8>\n    mem mm :\n      data-type => UInt<8>\n      depth => 4\n      read-latency => 0\n      write-latency => 1\n      reader => r\n      writer => w0\n      writer => w1\n      read-under-write => undefined\n    connect mm.r.addr, ra\n    connect mm.r.en, UInt<1>(1)\n    connect mm.r.clk, clock\n    connect q, mm.r.data\n    connect mm.w0.addr, a0\n    connect mm.w0.en, UInt<1>(1)\n    connect mm.w0.clk, clock\n    connect mm.w0.data, d0\n    connect mm.w0.mask, UInt<1>(1)\n    connect mm.w1.addr, a1\n    connect mm.w1.en, UInt<1>(1)\n    connect mm.w1.clk, clock\n    connect mm.w1.data, d1\n    connect mm.w1.mask, UInt<1>(1)\n'
 
 # S8d: FIRRTL con un'annotazione che firtool non conosce
 FIR_ANNO = ("FIRRTL version 4.0.0\ncircuit T :\n  public module T :\n    input clock : Clock\n"
@@ -392,6 +403,40 @@ def main():
                 esito.append(f"FALLITO  {nome}: errore diverso: {str(e)[:150]}")
                 falliti += 1
         print(esito[-1])
+    # S8i-bis: più porte che scrivono con writeUnderWrite diverso da port_order (firtool 1.165 non lo produce)
+    f_w2 = os.path.join(lavoro, "due_scrittori.fir")
+    open(f_w2, "w").write(FIR_DUE_SCRITTORI)
+    mlir_w2, _ = converti.mlir_da_firrtl(f_w2)
+    converti.converti_testo(mlir_w2, "firrtl")  # con port_order passa
+    nome = "firrtl_mlir_scrittori_senza_port_order"
+    if mlir_w2.count("wuw = 1 : i32") != 1:
+        esito.append(f"FALLITO  {nome}: forma della memoria nel MLIR cambiata, prova da rifare")
+        falliti += 1
+    else:
+        try:
+            converti.converti_testo(mlir_w2.replace("wuw = 1 : i32", "wuw = 0 : i32"), "firrtl")
+            esito.append(f"FALLITO  {nome}: la conversione è riuscita, doveva fermarsi")
+            falliti += 1
+        except converti.ErroreConversione as e:
+            if "senza port_order" in str(e):
+                esito.append(f"ok       {nome}: {str(e)[:150]}")
+            else:
+                esito.append(f"FALLITO  {nome}: errore diverso: {str(e)[:150]}")
+                falliti += 1
+    print(esito[-1])
+    # revisore giro 14: più porte che scrivono sulla strada mlir (senza il testo di firtool per i clock) si ferma
+    nome = "mlir_scrittori_fuori_da_firrtl"
+    try:
+        converti.converti_testo(mlir_w2, "mlir")
+        esito.append(f"FALLITO  {nome}: la conversione è riuscita, doveva fermarsi")
+        falliti += 1
+    except converti.ErroreConversione as e:
+        if "fuori dalla strada firrtl" in str(e):
+            esito.append(f"ok       {nome}: {str(e)[:150]}")
+        else:
+            esito.append(f"FALLITO  {nome}: errore diverso: {str(e)[:150]}")
+            falliti += 1
+    print(esito[-1])
     # ogni prova scrive una riga in esito: il totale si conta, non si scrive a mano
     esito.append(f"{len(esito) - falliti} su {len(esito)} casi con l'esito atteso")
     print(esito[-1])

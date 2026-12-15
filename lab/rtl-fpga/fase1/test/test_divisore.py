@@ -2,7 +2,7 @@
 
 Per ogni caso di test_memorie (FIRRTL e Verilog, quelli che il convertitore accetta) e k = 2, 4, 8: esecuzione a pezzi
 contro l'interprete intero, ingressi casuali, stesse uscite e stesso stato completo (registri anche interni e memorie)
-a ogni ciclo; giri misurati uguali ai giri statici. Caso rosso: un valore tolto dalla coda deve fermare l'esecuzione.
+a ogni ciclo; giri misurati uguali ai giri statici. Casi rossi: un valore tolto dalla coda dei giri, o da quella del fronte, deve fermare l'esecuzione.
 Uso (KaHyPar è nel venv): /home/claude/strumenti/venv/bin/python -I test/test_divisore.py [--cicli N]
 """
 import os
@@ -55,6 +55,23 @@ def caso_rosso(fnx):
     raise RuntimeError("valore tolto dalla coda, ma l'esecuzione non si è fermata")
 
 
+def caso_rosso_fronte(fnx):
+    """Un next o una scrittura che arriva al pezzo padrone solo con l'ultimo scambio, tolto dalla coda del fronte:
+    il fronte deve fermarsi (review 20)."""
+    d = divisore.dividi(fnx, 2)
+    ap = a_pezzi.APezzi(fnx, d)
+    x = next((v for v, ps in ap.serve_fronte.items() if not (ap.serve_valuta.get(v, set()) & ps)), None)
+    if x is None:
+        return None
+    del ap.serve_fronte[x]
+    ap.valuta()
+    try:
+        ap.fronte()
+    except a_pezzi.ErroreAPezzi as e:
+        return str(e)
+    raise RuntimeError("valore del fronte tolto dalla coda, ma il fronte non si è fermato")
+
+
 def main():
     import argparse
     p = argparse.ArgumentParser()
@@ -76,7 +93,7 @@ def main():
         f = os.path.join(a.lavoro, nome + ".v")
         open(f, "w").write(testo)
         casi.append((nome, converti.mlir_da_verilog([f], nome)[0], "verilog"))
-    righe, rosso_fatto = [], False
+    righe, rosso_fatto, rosso_fronte_fatto = [], False, False
     for nome, mlir, strada in casi:
         fnx, _r = converti.converti_testo(mlir, strada)
         for k in (2, 4, 8):
@@ -90,8 +107,14 @@ def main():
                 righe.append(f"caso rosso su {nome}: fermato ({msg})")
                 print(righe[-1])
                 rosso_fatto = True
-    if not rosso_fatto:
-        raise RuntimeError("nessun caso con valori che attraversano i pezzi per il caso rosso")
+        if not rosso_fronte_fatto:
+            msg = caso_rosso_fronte(fnx)
+            if msg:
+                righe.append(f"caso rosso del fronte su {nome}: fermato ({msg})")
+                print(righe[-1])
+                rosso_fronte_fatto = True
+    if not rosso_fatto or not rosso_fronte_fatto:
+        raise RuntimeError("nessun caso con valori che attraversano i pezzi per i casi rossi")
     righe.append(f"{len(casi)} casi x 3 valori di k: tutti uguali all'interprete")
     print(righe[-1])
     open(os.path.join(a.lavoro, "risultato.txt"), "w").write("\n".join(righe) + "\n")

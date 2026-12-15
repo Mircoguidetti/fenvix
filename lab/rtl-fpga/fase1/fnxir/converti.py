@@ -937,11 +937,21 @@ class Convertitore:
         (ognuna con i suoi blocchi always), poi le write_port dall'ultima alla prima del testo (W0, W1, ...: un solo
         blocco always con port_order, vince l'ultima). La parola di base di ogni porta tiene conto delle precedenti."""
         nome = self.fnx.mems[mid]["nome"]
+        if len(porte) > 1 and self.strada != "firrtl":
+            # il controllo dei clock diversi (memorie_con_clock_diversi) legge il testo di firtool prima
+            # dell'appiattimento, che esiste solo sulla strada firrtl (revisore giro 14)
+            raise ErroreConversione(f"memoria {nome}: più porte che scrivono fuori dalla strada firrtl: il controllo "
+                                    f"dei clock nel modulo non si può fare (S8i-bis)")
         if len(porte) > 1 and self.wuw.get(mid) != 1:
             raise ErroreConversione(f"memoria {nome}: più porte che scrivono senza port_order (wuw "
                                     f"{self.wuw.get(mid)}): ordine non definito (S8i-bis)")
         rw = [op for op, tipo in porte if tipo == "rw"]
         wp = [op for op, tipo in porte if tipo == "w"]
+        if rw and len(porte) > 1:
+            # ogni read_write_port ha i suoi blocchi always nel modulo _ext: l'ordine con le altre porte non è
+            # definito (Verilator lo sceglie da sé); meglio fermarsi che dare un risultato sbagliato (review 20)
+            raise ErroreConversione(f"memoria {nome}: porta lettura-scrittura insieme ad altre porte che scrivono: "
+                                    f"ordine non definito nel Verilog di firtool (S8i-bis)")
         f = self.fnx
         w = f.mems[mid]["larghezza"]
         precedenti = []

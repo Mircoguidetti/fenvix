@@ -1,5 +1,6 @@
-/* Programma di prova per Rocket piccolo (S8h). Scrive prima di leggere (la memoria parte X): niente variabili
- * globali inizializzate, tutto in pila (DTIM) o in MMIO. Usa ALU, mul/div/rem, salti, istruzioni compresse, CSR e un'
+/* Programma di prova per Rocket piccolo (S8h, 32 bit) e Rocket grande (S8j, 64 bit). Scrive prima di leggere (la
+ * memoria parte X): niente variabili globali inizializzate, tutto in pila o in MMIO. La pila è nella DTIM in Rocket
+ * piccolo e in cima ai 64 KB di memoria principale in Rocket grande (PILA in compila.sh). Usa ALU, mul/div/rem, salti, istruzioni compresse, CSR e un'
  * operazione atomica. Alla fine in MMIO (0x60000000, 4 KB):
  *   parola 0 (32 bit): 0xC0FFEE01 = finito; parola 1: valore di controllo (calcolato anche in Python, prova_rocket.py);
  *   parole 4 e 5: mcycle e minstret (solo informazione, non controllati). */
@@ -31,7 +32,7 @@ int main(void) {
     for (int i = 0; i < N; i++) {           /* somma di controllo con mul, div e rem */
         s = s * 31u + (a[i] ^ (a[i] / (uint32_t)(i + 1))) + (a[i] % 97u);
     }
-    uint32_t cont = 0;                      /* atomica sulla DTIM: cont parte scritto, poi N somme */
+    uint32_t cont = 0;                      /* atomica in pila: cont parte scritto, poi N somme */
     __atomic_store_n(&cont, 7u, __ATOMIC_SEQ_CST);
     for (int i = 0; i < N; i++)
         __atomic_fetch_add(&cont, a[i] & 0xffu, __ATOMIC_SEQ_CST);

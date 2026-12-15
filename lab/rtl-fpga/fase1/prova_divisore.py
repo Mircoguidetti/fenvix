@@ -48,6 +48,8 @@ def main():
     p.add_argument("--reset", type=int, default=20)
     p.add_argument("--lavoro", default="/tmp/prova_divisore")
     a = p.parse_args()
+    if a.circuito == "rocket" and not a.fir:
+        p.error("rocket vuole --fir (e --anno)")
     os.makedirs(a.lavoro, exist_ok=True)
     fnx, nuovo_banco = circuito(a)
     righe = [f"{a.circuito}: {len(fnx.nodi)} operazioni, {len(fnx.regs)} registri, {len(fnx.mems)} memorie; "
