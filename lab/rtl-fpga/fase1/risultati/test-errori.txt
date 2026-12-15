@@ -1,19 +1,24 @@
 ok       porta_ansi_con_valore: stato iniziale o stato locale che circt-verilog perderebbe: T.r (e,1:53,1:54): valore iniziale su una porta. Spostarlo su un registro semplice nel cor
 ok       porta_non_ansi_con_valore: stato iniziale o stato locale che circt-verilog perderebbe: T.r (e,3:20,3:21): valore iniziale su una porta. Spostarlo su un registro semplice nel cor
-ok       porta_con_valore_in_file_incluso: stato iniziale o stato locale che circt-verilog perderebbe: T.q (f,1:18,1:19): valore iniziale su una porta. Spostarlo su un registro semplice nel cor
-ok       include_dopo_commento_strano: stato iniziale o stato locale che circt-verilog perderebbe: T.q (f,1:18,1:19): valore iniziale su una porta. Spostarlo su un registro semplice nel cor
-ok       include_con_macro: stato iniziale o stato locale che circt-verilog perderebbe: T.q (f,1:18,1:19): valore iniziale su una porta. Spostarlo su un registro semplice nel cor
+ok       porta_con_valore_in_file_incluso: stato iniziale o stato locale che circt-verilog perderebbe: T.q (e,2:18,2:19): valore iniziale su una porta. Spostarlo su un registro semplice nel cor
+ok       include_dopo_commento_strano: stato iniziale o stato locale che circt-verilog perderebbe: T.q (e,3:18,3:19): valore iniziale su una porta. Spostarlo su un registro semplice nel cor
+ok       include_con_macro: stato iniziale o stato locale che circt-verilog perderebbe: T.q (e,3:18,3:19): valore iniziale su una porta. Spostarlo su un registro semplice nel cor
 ok       valore_spezzato_in_file_incluso: stato iniziale o stato locale che circt-verilog perderebbe: T.q (e,1:53,1:54): valore iniziale su una porta. Spostarlo su un registro semplice nel cor
 ok       identificatore_escaped_con_virgolette: stato iniziale o stato locale che circt-verilog perderebbe: T.q (e,4:20,4:21): valore iniziale su una porta. Spostarlo su un registro semplice nel cor
 ok       valore_iniziale_in_interface: stato iniziale o stato locale che circt-verilog perderebbe: IF.v (e,1:27,1:28): valore iniziale su una variabile di interface. Spostarlo su un registr
 ok       valore_iniziale_array_unpacked: stato iniziale o stato locale che circt-verilog perderebbe: T.m (e,2:13,2:14): valore iniziale su un tipo UNPACKARRAYDTYPE. Spostarlo su un registro s
-ok       valore_iniziale_nel_ramo_non_verilator: stato iniziale o stato locale che circt-verilog perderebbe: T.q (e,5:19,5:20): valore iniziale su una porta. Spostarlo su un registro semplice nel cor
+ok       valore_iniziale_nel_ramo_non_verilator: stato iniziale o stato locale che circt-verilog perderebbe: T.q (e,2:19,2:20): valore iniziale su una porta. Spostarlo su un registro semplice nel cor
 ok       statica_locale_con_valore_in_always: stato iniziale o stato locale che circt-verilog perderebbe: T.s (e,2:50,2:51): valore iniziale su una variabile statica locale. Spostarlo su un regist
 ok       statica_locale_con_valore_in_funzione: stato iniziale o stato locale che circt-verilog perderebbe: acc.s (e,3:24,3:25): valore iniziale su una variabile statica locale. Spostarlo su un regi
 ok       statica_locale_letta_prima: stato iniziale o stato locale che circt-verilog perderebbe: T.s (e,2:47,2:48): variabile statica locale che può portare un valore tra due attivazioni 
 ok       statica_locale_scritta_in_un_ramo: stato iniziale o stato locale che circt-verilog perderebbe: T.s (e,2:47,2:48): variabile statica locale che può portare un valore tra due attivazioni 
 ok       statica_locale_scritta_a_pezzi_in_funzione: stato iniziale o stato locale che circt-verilog perderebbe: f.t (e,3:15,3:16): variabile statica locale che può portare un valore tra due attivazioni 
 ok       statica_locale_letta_con_nome_gerarchico: stato iniziale o stato locale che circt-verilog perderebbe: T.u (e,3:15,3:16): variabile statica locale che può portare un valore tra due attivazioni 
+ok       valore_iniziale_nel_ramo_macro_verilator_minuscola: stato iniziale o stato locale che circt-verilog perderebbe: T.q (e,2:19,2:20): valore iniziale su una porta. Spostarlo su un registro semplice nel cor
+ok       valore_iniziale_nel_ramo_senza_systemverilog: stato iniziale o stato locale che circt-verilog perderebbe: T.t (e,2:13,2:14): valore iniziale su un tipo UNPACKARRAYDTYPE. Spostarlo su un registro s
+ok       statica_locale_letta_da_un_altro_blocco: stato iniziale o stato locale che circt-verilog perderebbe: T.u (e,3:15,3:16): variabile statica locale nominata fuori dal suo blocco (nome gerarchico
+ok       ciclo_while_in_always_clock: ciclo (for/while) in un processo: CIRCT 1.165 lo traduce male, "../../../../../../tmp/test_errori/ciclo_while_in_always_clock.v":3:3 (Q4)
+ok       ciclo_repeat_in_always_clock: ciclo (for/while) in un processo: CIRCT 1.165 lo traduce male, "../../../../../../tmp/test_errori/ciclo_repeat_in_always_clock.v":3:3 (Q4)
 ok       ciclo_for_in_always_clock: ciclo (for/while) in un processo: CIRCT 1.165 lo traduce male, "../../../../../../tmp/test_errori/ciclo_for_in_always_clock.v":3:3 (Q4)
 ok       ciclo_con_parentesi_in_un_nome: ciclo (for/while) in un processo: CIRCT 1.165 lo traduce male, "../../../../../../tmp/test_errori/ciclo_con_parentesi_in_un_nome.v":2:3 (Q4)
 ok       ciclo_for_in_funzione_chiamata_da_always: ciclo (for/while) in un processo: CIRCT 1.165 lo traduce male, "../../../../../../tmp/test_errori/ciclo_for_in_funzione_chiamata_da_always.v":7:3 (Q4)
@@ -32,6 +37,9 @@ ok       argomento_predefinito_di_funzione: accettato
 ok       locale_statica_scritta_subito: accettato
 ok       ciclo_in_initial_spento: accettato
 ok       funzione_verilog_2001_con_begin: accettato
+ok       catena_lunga_di_else_if: accettato
+ok       begin_keywords_verilog_2005: accettato
 ok       include_con_parentesi_angolari: accettato
+ok       include_con_lo_stesso_nome_in_due_cartelle: stato iniziale o stato locale che circt-verilog perderebbe: T.t (e,7:11,7:12): valore iniziale su un tipo UNPACKARRAYDTYPE. Spostarlo su un registro s
 ok       indice_largo: avviso H6 presente
-36 su 36 casi con l'errore o l'avviso atteso
+44 su 44 casi con l'esito atteso

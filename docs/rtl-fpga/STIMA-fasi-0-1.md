@@ -38,35 +38,38 @@ di Claude nel repo (1-13 ore per esperimento completo, RIPORTATO dal piano). Ogn
 **Calendario (STIMATO):** fase 0 fino al 16/12, fase 1 dal 16/12 a circa il 28/12.
 Regola: se una fase finisce molto prima o molto dopo questa stima, il lavoro si rivede da capo.
 
-## Stima contro tempo vero, fase 1 fino al banco di prova (aggiunta del 15/12/2026, 12:55 UTC)
+## Stima contro tempo vero, fase 1 fino al banco di prova (aggiunta del 15/12/2026, corretta alle 13:17 UTC)
 
 Cosa ha verificato / cosa NON ha verificato:
-- **Verificato (MISURATO, orari dei commit in git e registro gstack):** strumenti, PicoRV32 di riferimento,
-  convertitore e interprete FNX-IR sono stati fatti il 15/12, dalle 10:16 UTC (messaggio di Mirco; strumenti installati tra le 10:19 e le 10:24, date dei file) alle 11:26 UTC (commit del codice); le
-  revisioni e le correzioni sono andate avanti fino alle 12:55 UTC dello stesso giorno.
-- **NON verificato:** quanto durerà il resto della fase 1 (Rocket, divisore): resta la stima sopra.
+- **Verificato (MISURATO, `git log --date=iso`, registro gstack, date dei file in `/home/claude/strumenti`):**
+  - strumenti installati tra le 10:19 e le 10:24 UTC;
+  - progetto tecnico della fase 1 con plan-eng-review dalle 10:21 alle 11:06 (commit `5f5d346`, pulito al giro 9);
+  - convertitore, interprete e banco nel commit `30322da` delle 11:26: circa 20 minuti di codice dopo il progetto;
+  - revisioni e correzioni dalle 11:37 (review completa, rapporto 13) fino alle 13:17, con le correzioni Q2c-Q2f.
+- **RIPORTATO (messaggio di Mirco nel thread, non nel repo):** il via alle 10:16 UTC.
+- **NON verificato:** la durata del resto della fase 1 (Rocket, divisore). Resta la stima sopra.
 
-| Lavoro | Stima | Tempo vero | Rapporto |
+| Lavoro | Stima | Tempo vero (MISURATO) | Rapporto |
 | --- | --- | --- | --- |
-| Strumenti, PicoRV32 di riferimento, convertitore, interprete | 5 g (1 + 1 + 2 + 1) | meno di 1 g (MISURATO: circa 3 h di lavoro, poi circa 1,5 h di revisioni) | molto prima della stima |
+| Strumenti, PicoRV32 di riferimento, convertitore, interprete | 5 g (1 + 1 + 2 + 1) | circa 1,2 h fino al commit del codice (10:16-11:26), poi circa 1,8 h di revisioni e correzioni (11:37-13:17) | molto prima della stima |
 
-**La regola è scattata** (fase finita molto prima della stima): il codice è stato considerato da junior e rivisto da
-capo.
-- Revisione completa `review` con tutti gli specialisti (`fase1/gstack/13-review-codice.md`): 29 rilievi, 5 critici,
-  tutti corretti.
-- Poi 8 giri del revisore esterno. Hanno trovato buchi veri, tutti chiusi con un errore chiaro invece di un
-  risultato sbagliato in silenzio:
-  - valori iniziali persi da circt-verilog (Q2, Q2c, Q2d);
-  - variabili statiche locali (Q2e);
-  - cicli `for` nei processi con clock, che CIRCT 1.165 traduce male (Q4).
-- Ultimo giro: **PULITO**.
-- Nessuna parte da buttare: i test girano tutti sullo stesso codice rivisto (MISURATO, `lab/rtl-fpga/fase1/risultati/`):
-  - PicoRV32: 621.533 cicli uguali a Verilator;
-  - 24 righe uguali nelle prove sulle memorie e 14 nelle prove sulle operazioni;
-  - 36 casi su 36 negli errori attesi;
-  - 8 guasti visti su 8.
+**Come è stata applicata la regola (detto com'è):**
+- La regola parla di una fase finita, e qui sono finiti 4 lavori su 9 della fase 1. La applico lo stesso a questi 4,
+  perché lo scarto è grande: 5 giorni stimati contro 3 ore circa.
+- La revisione completa delle 11:37 (rapporto 13, `review --all-specialists`, 29 rilievi, 5 critici) era la revisione
+  ordinaria di gstack, non partita per questa regola. La regola l'ho scritta qui solo alle 12:55, a cose fatte.
+- Le correzioni Q2c-Q4 erano passate solo da `plan-eng-review` e dai revisori esterni. Per chiudere la regola le ho
+  fatte passare dalla stessa `review` completa con tutti gli specialisti (rapporto 15, 13:00). Ha trovato 3 difetti
+  critici veri, corretti con Q2f, e il revisore esterno ha dato PULITO.
 
-**Perché la stima era sbagliata (STIMATO):** le stime erano in giorni di una persona. Gli strumenti si scaricano
-già compilati, e il ritmo di Claude su codice nuovo è di ore. Il tempo vero va invece nelle revisioni: qui 8 giri.
-Per il resto della fase 1 la stima resta in giorni, perché la parte lenta sono gli strumenti esterni (Chipyard,
-Scala, compilazione di Rocket), non il codice. A fine fase si confronta di nuovo.
+**Esito:** nessuna parte da buttare, perché ogni difetto trovato è stato corretto nel codice esistente. I test girano
+sul codice finale (MISURATO, `lab/rtl-fpga/fase1/risultati/`):
+- PicoRV32: 621.533 cicli uguali a Verilator, uscita `'ok\n'`;
+- prove sulle memorie: 24 righe uguali; prove sulle operazioni: 14 righe uguali;
+- errori attesi: 44 casi su 44;
+- banco: 8 guasti visti su 8.
+
+**Perché la stima era sbagliata (STIMATO):** le stime erano in giorni di una persona. Gli strumenti si scaricano già
+compilati e il codice nuovo Claude lo scrive in minuti o ore. Il tempo vero va nelle revisioni: qui sono state la
+parte più lunga, e hanno trovato buchi veri. Per il resto della fase 1 la stima resta in giorni, perché la parte lenta
+sono gli strumenti esterni (Chipyard, Scala, compilazione di Rocket), non il codice. A fine fase si confronta di nuovo.

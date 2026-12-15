@@ -209,6 +209,10 @@ def main():
                                          + "".join(f"    else if (a == 10'd{k}) q <= 10'd{(k * 7) % 1024};\n"
                                                    for k in range(1, 1000))
                                          + "    else q <= a;\n  end\nendmodule\n",
+              "begin_keywords_verilog_2005": "`begin_keywords \"1364-2005\"\nmodule T(input clk, "
+                                             "output [3:0] q);\n  reg [3:0] logic;\n  reg [3:0] r = 4'd3;\n"
+                                             "  always @(posedge clk) begin logic <= r; r <= r + 1; end\n"
+                                             "  assign q = logic;\nendmodule\n`end_keywords\n",
               "include_con_parentesi_angolari": "`include <vuoto.vh>\nmodule T(input clk, input [7:0] a, "
                                                 "output reg [7:0] q);\n  always @(posedge clk) q <= q + a;\n"
                                                 "endmodule\n"}

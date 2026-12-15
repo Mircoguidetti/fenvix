@@ -6,7 +6,7 @@
   `fnx.py` scrive e rilegge il testo e controlla le larghezze; `interprete.py` è il simulatore di riferimento).
 - Cosa è provato (MISURATO, 15/12/2026, CIRCT firtool-1.165.0, Verilator 5.054): ogni operazione a 1, 7, 32, 33, 64,
   65, 128 bit contro Verilator (`test/test_operazioni.py`); memorie e porte (`test/test_memorie.py`, 12 casi); forme
-  non supportate fermate con errore e Verilog valido accettato (`test/test_errori.py`, 43 casi: 34 errori attesi, 7
+  non supportate fermate con errore e Verilog valido accettato (`test/test_errori.py`, 44 casi: 34 errori attesi, 8
   validi, 1 avviso, 1 con due cartelle); il banco vede ogni guasto messo apposta
 (`test/test_banco.py`, 8 guasti); andata e ritorno del testo in tutti i test; PicoRV32 intero fino alla fine di un programma
   (`risultati/picorv32-fine-firmware.txt`, 621.533 cicli uguali).
@@ -122,7 +122,8 @@ Limiti noti dichiarati:
 - Valori iniziali nelle dichiarazioni (Q2d): circt-verilog 1.165 li tiene solo per le variabili semplici (intero
   o enum) nel corpo di un modulo (MISURATO). Il convertitore legge l'albero di Verilator (`--json-only`,
   sul testo già passato dal preprocessore di circt-verilog, `circt-verilog -E`, Q2f) e ferma la conversione per ogni
-  altro valore iniziale dichiarato (porte, interface, array, struct).
+  altro valore iniziale dichiarato (la versione di `` `begin_keywords `` dei file, che `-E` toglie, va a Verilator con
+  `--default-language`; versioni diverse nello stesso design: errore) (porte, interface, array, struct).
   Il design deve quindi passare anche da Verilator.
 - Variabili statiche locali (Q2e): circt-verilog 1.165 non le tiene come stato tra due attivazioni di un blocco
   `always` o di una funzione (MISURATO, revisore giro 5). Sono permesse solo senza valore iniziale e scritte tutte

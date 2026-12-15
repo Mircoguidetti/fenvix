@@ -4,7 +4,9 @@ Regola di Mirko (15/12/2026): ogni decisione ingegneristica passa da una skill d
 Qui c'è ogni passaggio: skill, ora (UTC, da `gstack-skill-start`), bersaglio, esito, durata.
 gstack: versione 1.111.7.0, commit `c2a5f2a` di github.com/garrytan/gstack, installato in `~/.claude/skills/gstack`,
 non modificato. Revisore esterno: un'altra istanza di Claude con solo i file e la domanda (Codex non è installato).
-Durate: MISURATE dagli orari di avvio delle skill e dalla durata riportata dal revisore.
+Durate: MISURATE dagli orari di avvio delle skill e dalla durata riportata dal revisore. Nota (revisore del
+15/12, 13:00): gli orari delle righe 16 e 17 sono stati scritti a mano e non coincidono con i commit (Q2c 12:26,
+Q2d 12:30, MISURATO da git); dalle righe 18 in poi l'orario è quello di `gstack-skill-start` o di `date -u`.
 
 | # | Ora | Skill | Bersaglio | Decisioni | Esito | Durata |
 |---|---|---|---|---|---|---|
@@ -29,7 +31,10 @@ Durate: MISURATE dagli orari di avvio delle skill e dalla durata riportata dal r
 | 18 | 12:35 | plan-eng-review | Q2e: variabili statiche locali di blocchi e funzioni (valore iniziale vietato; accettate solo se scritte tutte all'inizio del blocco) | Q2e (rapporto scritto **prima** del codice) | revisore giro 6: NON PULITO (1 CRITICO: cicli `for` nei processi con clock tradotti male da CIRCT; 1 ALTO: falso errore sulle funzioni Verilog-2001 con `begin`) | 4 min + revisore 5,1 min |
 | 19 | 12:44 | plan-eng-review | Q4: cicli nei processi fermati leggendo il testo che entra in `llhd-deseq`; Q2e-bis: `begin ... end` delle funzioni; locali statiche con nome gerarchico | Q4, Q2e-bis (rapporto scritto **prima** del codice; il caso del nome gerarchico trovato da me con i casi del revisore, aggiunto subito) | revisore giro 7: **PULITO** (0 CRITICO, 0 ALTO; 2 BASSO: `}` nelle stringhe nasconde un ciclo a Q4; frase sugli `initial` nel contratto) | 9 min + revisore 5,5 min |
 | 20 | 12:52 | review (correzioni) | 2 BASSO del giro 7: stringhe tolte prima di contare le parentesi in `processi_con_ciclo`; frase del contratto sugli `initial` corretta; caso di test con `}` nel nome | nessuna decisione nuova (correzione di un rilievo) | revisore giro 8: **PULITO** (0 rilievi) | 6 min + revisore 1,3 min |
-| 21 | 12:55 | plan-ceo-review (HOLD SCOPE) | `STIMA-fasi-0-1.md`: stima contro tempo vero, regola "molto prima" scattata | nessuna parte da buttare: revisione da capo già fatta (rapporto 13 + 8 giri); resto della fase 1 stimato ancora in giorni | revisore in corso | 5 min |
+| 21 | 12:55 | plan-ceo-review (HOLD SCOPE) | `STIMA-fasi-0-1.md`: stima contro tempo vero, regola "molto prima" scattata | nessuna parte da buttare: revisione da capo già fatta (rapporto 13 + 8 giri); resto della fase 1 stimato ancora in giorni | revisore: NON PULITO (1 ALTO: "3 h di lavoro" contraddetto dagli orari; 2 MEDIO: 10:16 non MISURATO, regola non applicata come scritto e correzioni Q2c-Q4 senza `review`; 1 BASSO: orari del registro) | 5 min + revisore 0,8 min |
+| 22 | 13:00 | review (full, --all-specialists) | correzioni Q2c-Q4 (`967cd71..72360d8`), rapporto `gstack/15-...` | 10 specialisti + audit: 3 CRITICAL (macro di Verilator, include in due cartelle, ricorsione), 10 INFO | corretti con Q2f | 6 min specialisti |
+| 23 | 13:04 | plan-eng-review | Q2f: un solo testo (`circt-verilog -E`) per il controllo; visita senza ricorsione; Q4 anche su circt-opt | Q2f (rapporto **prima** del codice) | revisore giro 9: **PULITO** (1 MEDIO: `begin_keywords`, corretto con Q2f-bis) | 10 min + revisore 4,8 min |
+| 24 | 13:17 | review (correzioni) | Q2f-bis (`--default-language`), ricerca dei cicli senza ricorsione; nota sulla stima corretta | nessuna decisione nuova | revisore giro 10 in corso | 8 min |
 
 Rapporti completi: `docs/rtl-fpga/fase1/gstack/`.
 

@@ -85,8 +85,16 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
         unico = os.path.join(tmp, "preprocessato_da_circt.sv")
         with open(unico, "w") as f:
             f.write(testo)
+        # `begin_keywords: circt-verilog -E toglie la direttiva; la stessa versione va data a Verilator (Q2f-bis)
+        versioni = set()
+        for x in file_v:
+            with open(x, errors="replace") as f:
+                versioni |= set(re.findall(r'`begin_keywords\s+"([^"]+)"', f.read()))
+        if len(versioni) > 1:
+            raise ErroreConversione(f"`begin_keywords con versioni diverse ({sorted(versioni)}): non supportato (Q2f)")
+        lingua = ["--default-language", versioni.pop()] if versioni else []
         _esegui([os.path.join(base, "inst", "bin", "verilator"), "--json-only", "-Wno-fatal", "-Wno-lint",
-                 "-Wno-style", "--top-module", top, "-Mdir", tmp, unico])
+                 "-Wno-style", *lingua, "--top-module", top, "-Mdir", tmp, unico])
         nomi = [x for x in os.listdir(tmp) if x.endswith(".tree.json")]
         if len(nomi) != 1:
             raise ErroreConversione(f"Verilator --json-only: atteso un file .tree.json, trovati {nomi}")
@@ -192,6 +200,29 @@ def _scritta_tutta_per_prima(blocco, indirizzo, per_istruzione):
             return True
 
 
+def _ha_ciclo(succ):
+    """Ricerca in profondità senza ricorsione: c'è un arco verso un blocco ancora aperto?"""
+    stato = {}
+    for radice in succ:
+        if radice in stato:
+            continue
+        stato[radice] = 1
+        pila = [(radice, iter(succ.get(radice, ())))]
+        while pila:
+            b, figli = pila[-1]
+            for s in figli:
+                if stato.get(s) == 1:
+                    return True
+                if s not in stato:
+                    stato[s] = 1
+                    pila.append((s, iter(succ.get(s, ()))))
+                    break
+            else:
+                stato[b] = 2
+                pila.pop()
+    return False
+
+
 def processi_con_ciclo(testo):
     """Q4: `llhd-deseq` di CIRCT 1.165 sbaglia i processi con un ciclo interno (MISURATO, revisore giro 6). Il testo è
     quello stampato da circt-verilog con --mlir-print-ir-before=llhd-deseq: per ogni llhd.process si costruisce il
@@ -227,17 +258,7 @@ def processi_con_ciclo(testo):
                 succ[blocco] |= set(re.findall(r'\^\w+', r))
             elif re.search(r'\b(scf\.for|scf\.while)\b', r):
                 succ[blocco].add(blocco)
-        stato = {}
-
-        def ciclo_da(b):
-            stato[b] = 1
-            for s in succ.get(b, ()):
-                if stato.get(s) == 1 or (s not in stato and ciclo_da(s)):
-                    return True
-            stato[b] = 2
-            return False
-
-        if any(b not in stato and ciclo_da(b) for b in list(succ)):
+        if _ha_ciclo(succ):
             m = re.search(r'loc\((.*)\)\s*$', originali[j - 1])
             trovati.append(m.group(1) if m else f"processo alla riga {i + 1} della stampa")
         i = j
