@@ -1,8 +1,12 @@
 # Fase 0: crediti gratuiti, quote e account (15/12/2026, rivisto con il piano v4)
 
 Rivisto il 15/12 con i quattro punti del piano v4 (sezione 6, fase 0): quota Standard 64 vCPU, crediti non sicuri,
-account creato da Mirco con guida, domanda F2 da 192 vCPU subito. Niente è stato inviato e nessun account è stato
-creato: sono passi di Mirco.
+account creato da Mirco con guida, domanda F2 da 192 vCPU subito.
+
+**Stato (15/12, DICHIARATO da Mirco nel progetto):** Mirco ha già un account AWS e ha inviato lui, dalla console, le
+due domande di quota in us-east-1 (F 192 vCPU e Standard 64 vCPU). Risposta di AWS non ancora arrivata. Importo e
+scadenza dei crediti dell'account: chiesti a Mirco, non ancora arrivati. La fase 0 per la parte nostra è finita;
+resta l'attesa della risposta di AWS (piano B se la quota F2 non arriva: sezione 3.2).
 
 Cosa ha verificato / cosa NON ha verificato:
 - **Verificato (RIPORTATO, pagine ufficiali AWS e AMD lette oggi):** requisiti e importi dei crediti AWS; i crediti

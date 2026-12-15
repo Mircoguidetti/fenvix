@@ -111,7 +111,10 @@ asincrono `r`, valore `v` → `next = mux(r, v, d)` e ogni lettura = `mux(r, v, 
 `hw.aggregate_constant` (array piatto di interi) → elementi `const` (primo campo = elemento più alto, S8e);
 `seq.firmem.read_port` che non serve a nessuno stato né uscita → scartata e contata (S8f);
 `seq.firmem` e array-registri → `mem` (letture `memr`, scritture `memw`, maschere per corsia ricomposte in una sola
-scrittura M1; latenza di lettura L ≥ 1 → L registri `interno`); `comb.*` → tabella sopra; reti `llhd.net` con un
+scrittura M1; latenza di lettura L ≥ 1 → L registri `interno`; più porte che scrivono con `port_order` → `memw`
+nell'ordine del modulo `_ext` di firtool, prima le `read_write_port`, poi le `write_port` dall'ultima alla prima nel
+testo, così vince la prima del testo come nel Verilog di firtool; le corsie con maschera 0 prendono il valore delle
+porte precedenti allo stesso indirizzo, S8i-bis); `comb.*` → tabella sopra; reti `llhd.net` con un
 assegnamento continuo per elemento → valori diretti (Q1).
 
 ## 5. Fuori dal supporto v0 (la conversione si ferma con un errore, mai un risultato sbagliato in silenzio)
@@ -119,8 +122,9 @@ assegnamento continuo per elemento → valori diretti (Q1).
 Più di un clock, clock generati o usati come dati; reset asincrono che non è direttamente una porta di ingresso di
 1 bit attiva alta (attivo basso, logica o registro sul reset) o con valore di reset non costante, e reset asincrono
 su un array-registro (S8c-bis); tabelle costanti non piatte o con campi non previsti (S8e); porte `inout`; latch e processi che CIRCT non
-trasforma in registri; anelli combinatori; `==?`/`!=?` (predicati 12, 13); memorie con più porte che scrivono o
-latenza di scrittura diversa da 1; memorie con contenuto iniziale da file (`$readmemh`, `MemoryFileInlineAnnotation`);
+trasforma in registri; anelli combinatori; `==?`/`!=?` (predicati 12, 13); memorie con più porte che scrivono e
+`writeUnderWrite` diverso da `port_order`, o con porte che scrivono con valori di clock diversi nel modulo prima
+dell'appiattimento (S8i-bis); latenza di scrittura diversa da 1; memorie con contenuto iniziale da file (`$readmemh`, `MemoryFileInlineAnnotation`);
 memorie senza nome; reti con elementi senza assegnamento, assegnati due volte o con indice variabile;
 valore iniziale nella dichiarazione di una porta, di una variabile di interface, di un array o di una struct
 (circt-verilog 1.165 lo perde, Q2d); variabile statica locale di un blocco procedurale o di una funzione/task con
