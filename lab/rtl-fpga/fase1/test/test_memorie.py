@@ -554,6 +554,16 @@ FIRRTL = {
 }
 
 VERILOG = {
+    # Q2g sulle porte: ingresso più largo collegato a un valore con segno (circt-verilog estende con il segno, come
+    # Verilator: il controllo delle posizioni lo lascia passare e il confronto deve dare uguale)
+    "V_SEGNO_PORTA": """module SP(input [7:0] x, output [7:0] y); assign y = x; endmodule
+module V_SEGNO_PORTA(input clk, input [3:0] a, output reg [7:0] o);
+  wire signed [3:0] sa = a;
+  wire [7:0] w;
+  SP u(.x(sa), .y(w));
+  always @(posedge clk) o <= w;
+endmodule
+""",
     # Q2g: estensioni con il segno che circt-verilog fa come Verilator (contesto con segno, assegnamento, >>>)
     "V_SEGNO": """module V_SEGNO(input clk, input [3:0] a, input [3:0] b, input [2:0] n, input c,
   output reg o1, output reg [3:0] o2, output reg [7:0] o3, output reg [7:0] o4, output reg [7:0] o5, output reg o6);

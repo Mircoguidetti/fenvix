@@ -22,7 +22,9 @@ for riga in open(fir):
 def cerca(nome, ins):
     return [x for x in ins if nome == x or nome.startswith(x + "_")]
 tipi = {}
-for n in open(elenco).read().split():
+for n in [x.split("#", 1)[0].strip() for x in open(elenco)]:
+    if not n:
+        continue
     parti = n.split("/"); mod = top; ok = True
     coda = list(parti[:-1])
     u = parti[-1]

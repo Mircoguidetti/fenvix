@@ -147,7 +147,7 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
             errore_moore = e
     estensioni = {}
     per_indirizzo, variabili, locali, totali = {}, [], [], {}
-    trovati_estensioni_senza_posizione = []
+    trovati_estensioni_senza_posizione, pin = [], []
     # visita senza ricorsione (Q2f): (nodo, contenitore, genitore)
     pila = [(albero, None, None)]
     while pila:
@@ -169,6 +169,8 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
                 trovati_estensioni_senza_posizione.append(str(n.get("loc", "?")))
             else:
                 estensioni.setdefault((int(m.group(2)), int(m.group(3))), set()).add(t)
+        if t == "PIN":
+            pin.append(n)
         if t in ("MODULE", "IFACE", "FUNC", "TASK"):
             contenitore = n
         if t == "VAR" and (genitore or {}).get("type") not in ("MODULE", "IFACE", "GENBLOCK", "PACKAGE", None):
@@ -215,7 +217,53 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
         raise errore_moore
     sbagliate = estensioni_diverse_da_verilator(moore, estensioni, 1 if lingua else 0)
     sbagliate += [f"estensione di Verilator senza posizione nel testo: {x}" for x in trovati_estensioni_senza_posizione]
+    sbagliate += porte_con_segno_di_larghezza_diversa(pin, per_indirizzo)
     return trovati, sbagliate
+
+
+_LARGHEZZA_PAROLA = {"integer": 32, "int": 32, "shortint": 16, "longint": 64, "byte": 8, "bit": 1, "logic": 1,
+                     "reg": 1}
+
+
+def _tipo(per_indirizzo, n):
+    tipo = per_indirizzo.get((n or {}).get("dtypep"), {})
+    while tipo.get("type") in ("REFDTYPE", "TYPEDEFDTYPE") and tipo.get("refDTypep") in per_indirizzo:
+        tipo = per_indirizzo[tipo["refDTypep"]]
+    return tipo
+
+
+def _larghezza_tipo(tipo):
+    """Larghezza di un tipo base di Verilator (None se non si sa: tipi composti)."""
+    if tipo.get("type") != "BASICDTYPE":
+        return None
+    m = re.fullmatch(r"(-?\d+):(-?\d+)", str(tipo.get("range", "")))
+    if m:
+        return abs(int(m.group(1)) - int(m.group(2))) + 1
+    return _LARGHEZZA_PAROLA.get(tipo.get("keyword"))
+
+
+def porte_con_segno_di_larghezza_diversa(pin, per_indirizzo):
+    """Q2g sulle porte (revisore esterno giro 22, MISURATO): un'uscita con segno di un sottomodulo collegata a un filo
+    più largo circt-verilog 1.165 la estende con zeri, Verilator e lo standard (IEEE 1800 §23.3.3: la connessione è un
+    assegnamento continuo) con il segno; Verilator lo fa dopo `--json-only`, quindi il confronto delle posizioni non
+    lo vede. Regola prudente: ogni connessione di porta in cui la parte che dà il valore (la porta per un'uscita,
+    l'espressione per un ingresso) ha il segno e la larghezza è diversa, o non si sa, ferma la conversione."""
+    trovate = []
+    for n in pin:
+        var = per_indirizzo.get(n.get("modVarp"), {})
+        espr = (n.get("exprp") or [None])[0]
+        if not var or not isinstance(espr, dict):
+            continue
+        t_porta, t_espr = _tipo(per_indirizzo, var), _tipo(per_indirizzo, espr)
+        uscita = var.get("direction") != "INPUT"
+        sorgente = t_porta if uscita else t_espr
+        if not sorgente.get("signed"):
+            continue
+        w_porta, w_espr = _larghezza_tipo(t_porta), _larghezza_tipo(t_espr)
+        if w_porta is None or w_espr is None or w_porta != w_espr:
+            trovate.append(f"porta {var.get('origName', var.get('name'))} ({n.get('loc', '?')}): con segno, "
+                           f"{w_porta} bit collegata a {w_espr} bit")
+    return trovate
 
 
 def _riferimenti(n):
@@ -361,8 +409,8 @@ def mlir_da_verilog(file_v, top, definizioni=()):
     trovati, estensioni = valori_iniziali_non_supportati(file_v, top, definizioni)
     if estensioni:
         raise ErroreConversione(
-            f"operando con segno in un'espressione senza segno: circt-verilog 1.165 lo estende in modo diverso da "
-            f"Verilator e dallo standard ({'; '.join(estensioni[:10])}; righe del testo dopo il preprocessore). "
+            f"estensione di un valore con segno che circt-verilog 1.165 fa in modo diverso da Verilator e dallo "
+            f"standard ({'; '.join(estensioni[:10])}; righe del testo dopo il preprocessore). "
             f"Scrivere l'estensione a mano, per esempio {{{{4{{a[3]}}}}, a}} o {{4'b0, a}} (Q2g)")
     if trovati:
         raise ErroreConversione(

@@ -60,11 +60,11 @@ un risultato sbagliato in silenzio, il peggior tipo di errore per il progetto.
 
 ## Prove dopo le correzioni (MISURATO, 15/12)
 Tutti sul codice corretto, file in `lab/rtl-fpga/fase1/risultati/`:
-- `test-errori.txt` 69/69; `test-lettore.txt` 24/24; `test-operazioni.txt` 5 larghezze × 2 modi, 2.000 cicli uguali;
-  `test-banco.txt` 16 guasti visti su 16; `test-misura.txt` 5/5; `test-memorie.txt` 46 righe "cicli uguali"
-  (23 casi × 2 modi, fra cui `F_LARGO`, `F_DUE_ISTANZE`, `V_SEGNO`) e 4 fermate H5 attese; `test-divisore.txt`
+- `test-errori.txt` 70/70 (dopo il giro 22); `test-lettore.txt` 24/24; `test-operazioni.txt` 5 larghezze × 2 modi, 2.000 cicli uguali;
+  `test-banco.txt` 16 guasti visti su 16; `test-misura.txt` 5/5; `test-memorie.txt` 48 righe "cicli uguali"
+  (24 casi × 2 modi, fra cui `F_LARGO`, `F_DUE_ISTANZE`, `V_SEGNO`, `V_SEGNO_PORTA`; rifatto dopo il giro 22) e 4 fermate H5 attese; `test-divisore.txt`
   25 casi × k 2, 4, 8 uguali all'interprete.
-- `picorv32-fine-firmware.txt`: firmware intero (`ok`), 621.533 cicli uguali a Verilator, uscita 0. Il valore
+- `picorv32-fine-firmware.txt` (rifatto dopo il giro 22): firmware intero (`ok`), 621.533 cicli uguali a Verilator, uscita 0. Il valore
   predefinito di `--cicli` era 200.000 (il firmware non finiva): ora 1.000.000, la prova si ferma da sola alla fine.
 - `rocket-piccolo-programma.txt`: 24.000 cicli uguali, hash finale `19924d6d90606a1a` (lo stesso di prima delle
   correzioni), programma giusto (0xc0ffee01, 0x2d13de8), 156 nomi mai stretti tutti dichiarati, uscita 0.
@@ -75,4 +75,18 @@ Tutti sul codice corretto, file in `lab/rtl-fpga/fase1/risultati/`:
   3.000 cicli uguali all'interprete per k = 2, 4, 8.
 
 ## Revisore esterno
-(sotto, giro per giro)
+
+### Giro 22 (istanza nuova, solo obiettivo della fase 1, file e domanda): NON PULITO, 1 CRITICO, 1 BASSO
+- CRITICO (provato): un'uscita con segno di un sottomodulo collegata a un filo più largo passava Q2g: circt-verilog
+  la estende con zeri (`moore.zext`), Verilator con il segno, ma lo fa dopo `--json-only`, quindi non c'era un
+  `EXTENDS` nella stessa posizione (prova: interprete 0xf, Verilator 0xff). Correzione: nuovo controllo sulle
+  connessioni di porta nell'albero di Verilator (`porte_con_segno_di_larghezza_diversa`): se la parte che dà il
+  valore ha il segno e la larghezza è diversa (o non si sa), la conversione si ferma. Caso nuovo in `test_errori.py`;
+  il caso opposto (ingresso più largo collegato a un valore con segno) circt-verilog lo fa giusto: `V_SEGNO_PORTA`
+  in `test_memorie.py`, 3.000 cicli uguali (MISURATO). Provato anche: argomenti e risultati di funzioni con segno,
+  300 cicli uguali (MISURATO, nessun controllo in più serve).
+- BASSO (provato): `verifica_mai_stretti.py` leggeva le righe `#` degli elenchi come nomi (falso allarme). Corretto:
+  sui due elenchi salvati uscita 0 (474 + 84 e 117 + 39).
+- Visti dal revisore, non rilievi: le prove a 64 core sono di prima delle correzioni (già scritto sopra come NON
+  verificato); il confronto stretto del Rocket grande copre il 2,2% dei bit-ciclo, il resto dipende da X (regola P1:
+  nei due Verilator quei bit sono diversi, quindi non definiti).

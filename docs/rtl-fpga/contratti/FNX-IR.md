@@ -139,7 +139,9 @@ stato, Q2e) o nominata con un nome gerarchico fuori dal suo blocco; ciclo `for`/
 al passo `llhd-deseq` di CIRCT (Q4); operando con segno esteso in un'espressione senza segno, per esempio
 `$signed(a4) + b8` (circt-verilog 1.165 lo estende con il segno, lo standard IEEE 1800 §11.8.1 e Verilator con zeri,
 MISURATO): ogni `moore.sext` del testo appena importato, prima di `cse`, deve stare nella stessa riga e colonna di un
-`EXTENDS` di Verilator, e nessun `moore.zext` dove Verilator fa solo `EXTENDS` (Q2g); design che Verilator non legge; qualsiasi operazione non riconosciuta (J2).
+`EXTENDS` di Verilator, e nessun `moore.zext` dove Verilator fa solo `EXTENDS`; connessione di porta di un
+sottomodulo in cui la parte che dà il valore ha il segno e la larghezza è diversa (circt-verilog estende un'uscita
+con segno con zeri, MISURATO) (Q2g); design che Verilator non legge; qualsiasi operazione non riconosciuta (J2).
 Memorie con un punto nel nome (Verilog: dentro un blocco `generate` o con nome, anche in un'istanza più sopra, o
 identificatore con escape): il nome non arriverebbe uguale al confronto, la conversione si ferma (rapporto 16); i
 registri dentro blocchi `generate` si fermano al banco (nome che manca in Verilator, H5).

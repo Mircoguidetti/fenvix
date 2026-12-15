@@ -88,6 +88,12 @@ CASI = [
      "module T(input clk, input [3:0] a, input [7:0] b, output reg o6, output reg [7:0] o7);\n"
      "  wire signed [3:0] sa = a;\n  always @(posedge clk) begin o7 <= sa; o6 <= sa < b; end\nendmodule\n",
      "Verilator con zeri"),
+    # Q2g sulle porte (revisore esterno giro 22): uscita con segno di un sottomodulo su un filo più largo (l'ingresso
+    # più largo collegato a un valore con segno circt-verilog lo fa giusto: caso V_SEGNO_PORTA in test_memorie)
+    ("segno_uscita_di_sottomodulo_piu_larga", "verilog",
+     "module S(input [3:0] x, output signed [3:0] y); assign y = x; endmodule\n"
+     "module T(input clk, input [3:0] a, output reg [7:0] o);\n  wire [7:0] w;\n  S u(.x(a), .y(w));\n"
+     "  always @(posedge clk) o <= w;\nendmodule\n", "porta y"),
     ("statica_locale_letta_da_un_altro_blocco", "verilog",
      "module T(input clk, input [7:0] a, output reg [7:0] o);\n  always @(posedge clk) begin : blk\n"
      "    reg [7:0] u;\n    u = a;\n  end\n  always @(posedge clk) o <= blk.u;\nendmodule\n",
