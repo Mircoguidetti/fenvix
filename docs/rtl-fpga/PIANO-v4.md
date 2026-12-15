@@ -443,6 +443,14 @@ Decisioni prese da Claude ai punti di approvazione, da rivedere: fase 0 e fase 1
 sintesi della fase 3; soglia ±30% per "molto prima o molto dopo"; un sì per fase che copre la spesa fino al tetto
 (questa ultima è una proposta: decide Mirco).
 
+## Rapporto con `PARALLELO-fasi.md`
+
+Un'altra analisi scritta oggi (`docs/rtl-fpga/PARALLELO-fasi.md`) arriva a 83,8 giorni invece di 86,5 (STIMATO in
+tutti e due). La differenza di 2,7 giorni viene da due scelte che qui sono più prudenti, e le tengo: (1) Chipyard non
+gira in sottofondo mentre si scrive il convertitore, perché un comando lungo in sottofondo si ferma quando il thread
+aspetta; (2) il core in RTL della fase 3 parte dopo che il generatore ha compilato un chip vero, non appena scritta
+l'ISA, per non rifare il core se l'ISA cambia. Vale questo piano.
+
 ## Fonti
 
 - Piano v3 `docs/rtl-fpga/PIANO-v3.md` (architettura, concorrenti, prezzi, tetti, catene) e stima
