@@ -1,0 +1,8 @@
+lavoro,giorni,motivo
+domanda ad AMD HACC e attesa della risposta,21,STIMATO: nessun tempo pubblicato; 3 settimane come la voce E del piano v4
+installazione Vitis/XRT e piattaforma U55C sul cluster,1,shell e driver li dà AMD (piattaforma Alveo standard)
+runtime host rifatto su XRT al posto del kit AWS,5,il runtime della fase 4 parla con la shell AWS; su XRT cambia l'API (DMA e caricamento)
+core del motore dentro un kernel Vitis,3,il core RTL non cambia; cambia l'involucro (interfacce AXI della piattaforma)
+pila di rete tra FPGA con ACCL (riuso; non scritta da noi),5,ACCL è "a Vitis kernel and associated XRT drivers"; va configurato e provato con il nostro scambio
+sintesi sul cluster e correzioni,5,come le sintesi della fase 3: 1-2 giri di correzione
+misura dello scambio e del SoC grande,2,stesso lavoro della misura su F2

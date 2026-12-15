@@ -20,40 +20,54 @@ Stima da senior, lavoro per lavoro (STIMATO):
 
 ## Cosa ha verificato / cosa NON ha verificato
 
-- **Verificato (RIPORTATO, pagine pubbliche lette il 15/12/2026, link sotto ogni riga):** quante FPGA e quali per
-  macchina, se sono collegate tra loro senza passare dalla CPU, chi può chiedere l'accesso, prezzi pubblici dove
-  esistono, licenza Vivado gratuita per le schede Alveo.
-- **Calcolato (MISURATO dal programma, su dati RIPORTATI):** memoria interna per FPGA e dollari per FPGA-ora
+- **Verificato (RIPORTATO, pagine pubbliche lette il 15/12/2026, link in ogni riga):** quante FPGA e quali per
+  macchina, se sono collegate tra loro senza passare dalla CPU, chi può chiedere l'accesso e con quali regole, prezzi
+  pubblici dove esistono, licenza Vivado gratuita per alcune schede Alveo.
+- **Calcolato (MISURATO dal programma, su dati RIPORTATI o DICHIARATI):** memoria interna per FPGA, FPGA minime per
+  tenere dentro le istruzioni di lr10, banda HBM, dollari per FPGA-ora, giorni del passaggio a un'altra piattaforma
   (`lab/rtl-fpga/provider/fpga_confronto.py`, rifatto in `fpga_confronto_awk.sh`: stesso risultato).
 - **NON verificabile senza contattare il provider (vietato in questo lavoro):** prezzi di VMAccel, S2C, InoNet;
-  se ETH Zurigo, Paderborn ed EPCC accettano una startup senza università; tempi di risposta; se le Alibaba f3 e le
-  Huawei FP1 si affittano ancora fuori dalla Cina.
-- **Non letto:** l'articolo OCT del 2026 su arXiv (2610.07377): il servizio di lettura ha dato "limite raggiunto" due
-  volte. Quello che serve su OCT viene dagli altri articoli e dalla pagina octestbed.org.
+  se ETH Zurigo, Paderborn ed EPCC accettano una startup; tempi di risposta; se le Alibaba f3 e le Huawei FP1 si
+  affittano ancora fuori dalla Cina; quante U55C di ETH si prenotano insieme.
+- **Non riletto oggi:** l'issue 819 di AWS (GitHub non raggiungibile da questa macchina): vale la lettura del 14/12
+  riportata nel piano v3. L'articolo OCT del 2026 su arXiv (2610.07377): il servizio di lettura ha dato "limite
+  raggiunto" due volte; quello che serve su OCT viene dall'articolo NSF e da octestbed.org.
+- **Cercati:** AWS, Azure, Alibaba, Huawei, Tencent (la pagina trovata parla solo di GPU), VMAccel, S2C, InoNet,
+  E.D.1.T.H, Nimbix (nessuno stato attuale trovato), AMD HACC (ETH, UIUC, Paderborn), Paderborn Noctua 2, EPCC, OCT,
+  FABRIC, Chameleon. **Non cercati:** Baidu, OVH e altri cloud senza FPGA dichiarate.
 
 ## 1. La risposta, prima di tutto
 
-**Restare su AWS F2 per il piano e per il prodotto. Tenere un'alternativa gratuita per la fase 4: il cluster AMD
-HACC di ETH Zurigo (Alveo U55C collegate in rete a 100 Gb/s), con Paderborn (Noctua 2) come seconda scelta.
-L'Open Cloud Testbed, che il piano v4 tiene come voce E della fase 3a, va tolto: le sue regole vietano l'uso
-commerciale.** (Decisione da Claude, da rivedere; il piano non è stato modificato.)
+**Restare su AWS F2 per il piano e per il prodotto. Tenere come alternativa per la fase 4 un cluster di ricerca con
+FPGA collegate in rete, nell'ordine AMD HACC (ETH Zurigo, Alveo U55C a 100 Gb/s), poi Paderborn Noctua 2, poi EPCC,
+e solo per una misura che si può pubblicare, mai per il prodotto.** Nella catena della fase 3a l'Open Cloud Testbed
+(voce E del piano v4) va spostato in fondo ai testbed, perché passa da CloudLab, che vieta l'uso commerciale.
+(Deciso da Claude, da rivedere; il piano non è stato modificato.)
 
-Perché, in tre righe:
-1. **Nessun altro provider commerciale** affitta a ore, con prezzo pubblico e account fai-da-te, più FPGA moderne
-   nella stessa macchina. Le alternative commerciali o hanno chip più vecchi senza HBM (Alibaba f3, Huawei FP1, VU9P),
-   o non collegano le FPGA tra loro e chiudono il 31/05/2027 (Azure NP), o danno il prezzo solo su richiesta (VMAccel,
-   S2C, InoNet).
-2. **Le FPGA collegate direttamente esistono solo nei centri di ricerca** (ETH, Paderborn, EPCC, OCT). Lì uno scambio
-   tra due FPGA misurato da Paderborn sta **sotto 3 µs** (RIPORTATO) contro un budget di **14,68 µs per ciclo**
-   (STIMATO, piano v3). Ma sono per la ricerca, si chiedono per email (sì di Mirco) e non si possono rivendere come
-   servizio: utili per misurare, non per il prodotto.
-3. **Il prodotto si vende come "ore su AWS"**: il cliente non compra niente e le FPGA sono quelle di F2. Cambiare
-   provider per il prodotto oggi vorrebbe dire comprare server (InoNet) o dipendere da un'università.
+Perché:
+1. **Nessun provider commerciale trovato** (elenco sopra) affitta a ore, con prezzo pubblico e account fai-da-te,
+   più FPGA moderne nella stessa macchina e collegate tra loro. Chi le collega o ha chip vecchi senza HBM e forse
+   solo in Cina (Alibaba f3, Huawei FP1) o vende prototipazione con prezzo su richiesta (S2C). Azure NP non le collega
+   e chiude il 31/05/2027.
+2. **Le FPGA collegate con prezzo pubblico e senza contratto esistono solo nei centri di ricerca** (ETH, Paderborn,
+   EPCC, OCT). Lì Paderborn ha misurato un messaggio da 64 byte tra due FPGA **sotto 3 µs** su collegamento ottico
+   diretto e **2,5-5 µs** passando da uno switch Ethernet (RIPORTATO, [ACCL su 48 FPGA](https://arxiv.org/pdf/2403.18374)).
+   Il budget per lo scambio su lr10 è **14,68 µs per ciclo** (STIMATO, piano v3). Attenzione: è un messaggio tra
+   due FPGA, non lo scambio completo tra 8 FPGA a ogni ciclo, che nessuno ha misurato.
+3. **Il prodotto si vende come "ore su AWS":** il cliente non compra niente e le FPGA sono quelle di F2. I testbed di
+   ricerca non si possono usare per un servizio a pagamento (regole sotto).
 
-**Dove non sono d'accordo con l'idea di partenza:** il freno di F2 (scambi tramite la memoria dell'host) **non è
-ancora misurato**. Cambiare provider adesso per evitare un freno che forse non c'è sarebbe una decisione presa a
-opinione. Il piano lo misura nella fase 3a (4 h di f2.48xlarge, 78,46 € stimati). Solo se quella misura va male
-serve l'alternativa, ed è per quello che la prepariamo ora.
+**Dove non sono d'accordo con l'idea di cambiare provider:** il freno di F2 (scambi tramite la memoria dell'host)
+**non è ancora misurato**. Cambiare adesso per evitare un freno che forse non c'è sarebbe una decisione a opinione,
+e costerebbe circa 42 giorni (STIMATO, sezione 4). Il piano lo misura nella fase 3a: 4 h di f2.48xlarge, 71,21 €
+(MISURATO dal programma su prezzi del listino), dentro la fase 3a da 78,46 € stimati (piano v4). Solo se quella
+misura va male serve l'alternativa, ed è per questo che la prepariamo ora.
+
+**Un consiglio per la misura 3a (nato da questa ricerca):** lo stesso articolo di Paderborn dice che ogni chiamata
+di un kernel lanciata dal programma sull'host costa circa 30 µs (due per messaggio), mentre gli scambi lanciati
+dalla logica della FPGA stanno sotto 3 µs (RIPORTATO). Su F2 conviene quindi misurare anche lo scambio avviato dalla
+FPGA o con attesa attiva sull'host, non solo con una chiamata al driver per ciclo: altrimenti si misura il driver,
+non il percorso. Da passare al thread della fase 3a.
 
 ## 2. Tabella di confronto
 
@@ -61,66 +75,112 @@ Legenda: "Collegamento diretto" = le FPGA si scambiano dati senza passare dalla 
 
 | Provider | FPGA per macchina (modello) | Collegamento diretto | Prezzo a ore | Accesso per un account piccolo | Strumenti e licenze |
 | --- | --- | --- | --- | --- | --- |
-| **AWS F2** | 1, 2 o 8 VU47P, 16 GiB HBM ciascuna ([pagina F2](https://aws.amazon.com/ec2/instance-types/f2/), RIPORTATO) | **No:** "There isn't a direct FPGA-to-FPGA (card-to-card) data path exposed to custom logic on F2" ([issue 819](https://github.com/aws/aws-fpga/issues/819), RIPORTATO dal piano v3); niente PCIe tra FPGA ([re:Post](https://repost.aws/questions/QUxDMcF1IKRTq5haqCzEUlsA/f2-pcie-peer-to-peer-fpga-fpga-connectivity), RIPORTATO) | 1,98 $/h (1 FPGA), 15,84 $/h (8 FPGA): **1,98 $ per FPGA-ora** (MISURATO dal listino, Price List API) | Sì, account fai-da-te; quota F parte da 0 vCPU, da chiedere (RIPORTATO, fase 0) | Vivado con licenza VU47P nell'AMI, senza costo in più (RIPORTATO, team F2 su re:Post) |
-| **Azure NP** | 1-4 Alveo U250 (DDR, niente HBM) ([Microsoft](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/fpga-accelerated/np-family), RIPORTATO) | **No:** le porte QSFP "are not connected directly to the network" ([Microsoft Q&A, 2024](https://learn.microsoft.com/en-us/answers/questions/1842885/network-stack-for-azure-fpga-services), RIPORTATO) | 1,65 $/h per 1 FPGA, East US ([cloudprice.net, dati 11/12/2026](https://cloudprice.net/vm/Standard_NP10s), RIPORTATO) | Chiusura il **31/05/2027**; Microsoft dice "Avoid deploying new NP-series VMs" (RIPORTATO) | non letto: escluso prima, chiude |
+| **AWS F2** | 1, 2 o 8 VU47P, 16 GiB HBM ciascuna ([pagina F2](https://aws.amazon.com/ec2/instance-types/f2/), RIPORTATO) | **No:** "There isn't a direct FPGA-to-FPGA (card-to-card) data path exposed to custom logic on F2" ([issue 819](https://github.com/aws/aws-fpga/issues/819), RIPORTATO dal piano v3, letto il 14/12); niente PCIe tra FPGA ([re:Post](https://repost.aws/questions/QUxDMcF1IKRTq5haqCzEUlsA/f2-pcie-peer-to-peer-fpga-fpga-connectivity), RIPORTATO) | 1,98 $/h (1 FPGA), 15,84 $/h (8 FPGA): **1,98 $ per FPGA-ora** (MISURATO dal listino, Price List API) | Sì, account fai-da-te; quota F parte da 0 vCPU, da chiedere (RIPORTATO, fase 0) | Vivado con licenza VU47P nell'AMI, senza costo in più, ma solo su macchine AWS a pagamento (RIPORTATO, team F2 su re:Post) |
+| **Azure NP** | 1-4 Alveo U250 (DDR, niente HBM) ([Microsoft](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/fpga-accelerated/np-family), RIPORTATO) | **No:** le porte QSFP "are not connected directly to the network" (RIPORTATO da una risposta su [Microsoft Q&A, 2024](https://learn.microsoft.com/en-us/answers/questions/1842885/network-stack-for-azure-fpga-services) scritta da un volontario, non da Microsoft) | 1,65 $/h per 1 FPGA, East US ([cloudprice.net, dati 11/12/2026](https://cloudprice.net/vm/Standard_NP10s), RIPORTATO) | Chiusura il **31/05/2027**; Microsoft: "Avoid deploying new NP-series VMs" (RIPORTATO) | non letto: escluso prima, chiude |
 | **Alibaba Cloud f3** | fino a 16 VU9P (senza HBM) ([blog Alibaba, 2018](https://www.alibabacloud.com/blog/deep-dive-into-alibaba-cloud-f3-fpga-as-a-service-instances_594057), RIPORTATO) | Sì: 600 Gb/s tra le 2 FPGA di una scheda, 400 Gb/s ottico tra schede (DICHIARATO, 2018) | non trovato: pagina prezzi FPGA "404"; sparecores segna l'istanza "inactive" ([sparecores](https://sparecores.com/server/alicloud/ecs.f3-c12f1.3xlarge), RIPORTATO) | Non trovata nella lista attuale delle famiglie ECS internazionali (cercato il 15/12) | non trovato |
 | **Huawei Cloud FP1** | 1-8 VU9P ([Huawei, sito Cina](https://www.huaweicloud.com/product/facs/facs-dev.html), RIPORTATO) | Solo la versione "interconnessione veloce" (mesh 300G), segnata "即将上线" (in arrivo) senza data (RIPORTATO) | nessun prezzo pubblicato | Solo regione cn-east-2 sulla pagina | non trovato |
+| **E.D.1.T.H** | 1 scheda per istanza: KU15P, VU9P o VU13P ([ed1th.dev](https://ed1th.dev/), DICHIARATO, letto dal rapporto gstack 01) | non dichiarato | da 0,24 $/h (KU15P), circa 0,84-1,44 $/h le altre, al minuto (DICHIARATO) | iscrizione con email (DICHIARATO) | licenza Vivado da portare: il livello gratuito BASIC non copre nessuno dei tre chip ([AMD UG973](https://docs.amd.com/r/en-US/ug973-vivado-release-notes-install-license/Device-Availability-by-Subscription-Tier), RIPORTATO) |
 | **VMAccel** | U50, U55C, U55N, U250, U280, VCK5000, "numero e tipo di schede configurabile" ([VMAccel](https://www.vmaccel.com/posts/fpgas-and-the-environment), DICHIARATO) | non dichiarato | non pubblicato (pagina prezzi senza numeri) | serve contatto (vietato ora) | non dichiarato |
-| **S2C (prototipazione in cloud)** | 1, 2, 4, 8 FPGA (VU19P, VP1902 e altre), fino a 32 ([S2C](https://s2cinc.com/application/cloud-computing.html), DICHIARATO) | Sì, cavi diretti tra le FPGA (DICHIARATO) | solo su richiesta | serve contatto; è un venditore di prototipazione, ecosistema di un concorrente indiretto | software S2C, licenze a parte (non letto) |
-| **InoNet** | server da vendere, fino a 12 slot PCIe, V80 nelle foto ([InoNet](https://www.inonet.com/fpga-server/?lang=en), RIPORTATO) | dipende dalle schede (V80: 4 × 200 Gb/s) | **solo vendita**, "Preis auf Anfrage" | non è un affitto | Vivado gratis per Alveo (riga sotto) |
-| **AMD HACC, ETH Zurigo** | 10 server con Alveo U55C, più server misti U250/U280/VCK5000 ([amd-haccs.io/ethz](https://www.amd-haccs.io/ethz.html), RIPORTATO; numero di schede per server non scritto) | **Sì:** ogni Alveo ha due porte da 100 Gb/s "connected to a switch" (RIPORTATO) | gratis per i progetti approvati (nessun prezzo sulla pagina, RIPORTATO) | "Researchers from academic and industry are invited to apply" ([amd-haccs.io](https://www.amd-haccs.io/get-started.html), RIPORTATO); domanda ad AMD, poi account ETH per 1 anno | strumenti AMD sul cluster |
-| **AMD HACC, altri siti** (CMU, UIUC, Paderborn, NUS, IISc, UCLA) | UIUC: 1-3 schede per server (U250, U280) ([UIUC](https://xilinx-center.csl.illinois.edu/xacc-cluster/), RIPORTATO); il cluster UIUC è "down at the moment" | UIUC: switch a 100 Gb/s tra i server | gratis (come sopra) | stessa domanda AMD | come sopra |
-| **Paderborn Noctua 2** | 16 server con 3 Alveo U280 ciascuno (48 FPGA) ([PC2](https://ris.uni-paderborn.de/download/53663/53664/Noctua2_Supercomputer.pdf), RIPORTATO) | **Sì:** switch ottico Calient S320, collegamenti a 100 Gb/s tra le FPGA (RIPORTATO); misurato: **< 3 µs** tra due FPGA con messaggi lanciati dalla logica, 2,5-5 µs passando da uno switch Ethernet, **> 120 µs** passando dagli host con MPI ([ACCL su 48 FPGA](https://arxiv.org/pdf/2403.18374), RIPORTATO) | gratis per la ricerca nelle università tedesche; per gli altri non scritto | "researchers from all over the world can also apply" per le FPGA (RIPORTATO); domanda con revisione del progetto | strumenti sul cluster |
-| **EPCC (Edimburgo)** | Alveo U280, U250, Versal ([EPCC](https://fpga.epcc.ed.ac.uk/overview/hardware.html), RIPORTATO; numero per nodo non scritto) | **Sì:** "each FPGA is interconnected via 100Gbps QSFP28 networking ports" (RIPORTATO) | "free for scientific and engineering workloads" (RIPORTATO) | email con affiliazione e uso previsto (RIPORTATO) | strumenti sul testbed |
-| **Open Cloud Testbed (USA)** | 8 U280 (16 in arrivo nel 2022) ([OCT](https://par.nsf.gov/servlets/purl/10341388), RIPORTATO); V80 su switch da 400G, "integration still ongoing" ([octestbed.org](https://octestbed.org), RIPORTATO) | **Sì:** 2 × 100 Gb/s per FPGA verso lo switch (RIPORTATO) | gratis | Si accede tramite CloudLab, le cui regole dicono: "CloudLab should not be used for any illegal or **commercial** activities" ([CloudLab AUP](https://cloudlab.us/aup), RIPORTATO). **Per noi: no** | strumenti sul testbed |
-| **FABRIC (USA)** | 23 U280, "always deployed one per site" ([FABRIC](https://learn.fabric-testbed.net/knowledge-base/using-xilinx-u280-fpgas-on-fabric/), RIPORTATO) | Sì, ma tra città diverse: inutile per uno scambio ogni ciclo | gratis | ricerca | - |
+| **S2C (prototipazione in cloud)** | 1, 2, 4, 8 FPGA (VU19P, VP1902 e altre), fino a 32 ([S2C](https://s2cinc.com/application/cloud-computing.html), DICHIARATO) | Sì, cavi diretti tra le FPGA (DICHIARATO) | solo su richiesta | serve contatto | software S2C, licenze a parte (non letto) |
+| **InoNet** | server da vendere, fino a 12 slot PCIe, V80 nelle foto ([InoNet](https://www.inonet.com/fpga-server/?lang=en), RIPORTATO) | dipende dalle schede (V80: 4 × 200 Gb/s) | **solo vendita**, "Preis auf Anfrage" | non è un affitto | licenza Alveo gratuita per V80 e U55C (riga sotto la tabella) |
+| **AMD HACC, ETH Zurigo** | 10 server con Alveo U55C, 3 server con 2 U55C e 4 GPU, server misti U250/U280/VCK5000 ([amd-haccs.io/ethz](https://www.amd-haccs.io/ethz.html), RIPORTATO; le U55C dei 10 server per server non sono scritte; la pagina dice 18 server ma i gruppi elencati sono 21) | **Sì:** ogni Alveo ha due porte da 100 Gb/s "connected to a switch" (RIPORTATO) | nessun prezzo sulla pagina (RIPORTATO) | "Researchers from academic and industry are invited to apply" ([amd-haccs.io](https://www.amd-haccs.io/get-started.html), RIPORTATO); domanda ad AMD, poi account ETH; nessuna regola scritta sull'uso commerciale | strumenti AMD sul cluster |
+| **AMD HACC, altri siti** (CMU, UIUC, Paderborn, NUS, IISc, UCLA) | UIUC: 1-3 schede per server (U250, U280) ([UIUC](https://xilinx-center.csl.illinois.edu/xacc-cluster/), RIPORTATO); il cluster UIUC è "down at the moment" | UIUC: switch a 100 Gb/s tra i server | come sopra | stessa domanda AMD | come sopra |
+| **Paderborn Noctua 2** | 16 server con 3 Alveo U280 ciascuno, 48 U280 in tutto ([PC2](https://ris.uni-paderborn.de/download/53663/53664/Noctua2_Supercomputer.pdf), RIPORTATO) | **Sì:** switch ottico Calient S320, collegamenti a 100 Gb/s tra le FPGA (RIPORTATO); misure sopra (sezione 1) | gratis per la ricerca nelle università tedesche | Chi viene da fuori entra con una **collaborazione di ricerca con PC2**; industria ammessa "if the results are public"; ricerca su contratto con risultati riservati "typically not eligible" ([regole PC2](https://pc2.uni-paderborn.de/system-access/formal-regulations-and-rules), RIPORTATO dal rapporto gstack 01) | strumenti sul cluster |
+| **EPCC (Edimburgo)** | Alveo U280, U250, Versal ([EPCC](https://fpga.epcc.ed.ac.uk/overview/hardware.html), RIPORTATO; numero per nodo non scritto) | **Sì:** "each FPGA is interconnected via 100Gbps QSFP28 networking ports" (RIPORTATO) | "free for scientific and engineering workloads" ([EPCC, accesso](https://fpga.epcc.ed.ac.uk/docs/applying_for_access.html), RIPORTATO) | email con affiliazione e uso previsto (RIPORTATO) | strumenti sul testbed |
+| **Open Cloud Testbed (USA)** | 8 U280 (16 annunciate nel 2022) ([OCT](https://par.nsf.gov/servlets/purl/10341388), RIPORTATO); V80 su switch da 400G, "integration still ongoing" ([octestbed.org](https://octestbed.org), RIPORTATO) | **Sì:** 2 × 100 Gb/s per FPGA verso lo switch (RIPORTATO) | gratis | Le FPGA si prendono tramite CloudLab, che dice: "CloudLab should not be used for any illegal or commercial activities"; la ricerca è ammessa se si pubblicano i risultati ([CloudLab AUP](https://cloudlab.us/aup), RIPORTATO) | strumenti sul testbed |
+| **FABRIC (USA)** | 23 U280, "always deployed one per site" ([FABRIC](https://learn.fabric-testbed.net/knowledge-base/using-xilinx-u280-fpgas-on-fabric/), RIPORTATO) | Sì, ma tra città diverse: inutile per uno scambio a ogni ciclo | gratis | ricerca | - |
 | **Chameleon (USA)** | 2 nodi con 1 U280 ([Chameleon](https://chameleoncloud.readthedocs.io/en/v1.0/technical/fpga.html), RIPORTATO) | porte QSFP "not configured yet" (RIPORTATO) | gratis | ricerca | - |
 
-**Licenza Vivado per le Alveo (vale per HACC e InoNet):** "Free Alveo license: You will receive a dedicated annual
-license at no cost when targeting Alveo accelerators", schede elencate: V80, U55C, U45N, X3522PV, U50, VCK5000
-([AMD](https://www.amd.com/en/products/accelerators/alveo/vivado-for-alveo.html), RIPORTATO). Quindi una sintesi
-per U55C o V80 si può fare con una licenza gratuita, a differenza della VU47P di F2.
+**Un solo criterio per i testbed di ricerca:** una misura che pubblichiamo, forse sì (CloudLab e Paderborn lo
+ammettono in modo esplicito, HACC ed EPCC non scrivono regole sull'uso commerciale); il prodotto a pagamento, mai.
+Pubblicare la misura è un passo che esce dal progetto: chiede il sì di Mirco.
 
-## 3. Le FPGA a confronto (memoria interna, dove stanno le istruzioni del motore)
+**Licenza Vivado gratuita per le Alveo:** "Free Alveo license: You will receive a dedicated annual license at no cost
+when targeting Alveo accelerators"; schede elencate come supportate: V80, U55C, U45N, X3522PV, U50, VCK5000; **la U280
+e la U250 non ci sono**; la richiesta chiede email aziendale e dati della società
+([AMD](https://www.amd.com/en/products/accelerators/alveo/vivado-for-alveo.html), RIPORTATO). Quindi serve la
+società, come per Activate (domanda 1 della fase 0). La VU47P di F2 ha invece la licenza gratis solo dentro le
+macchine AWS a pagamento.
 
-Calcolo: BRAM da 36 Kb e URAM da 288 Kb (U280), oppure Mb dichiarati (V80). Programma
-`lab/rtl-fpga/provider/fpga_confronto.py`, rifatto in `fpga_confronto_awk.sh`, stesso risultato (MISURATO dal
-programma su dati RIPORTATI da AMD).
+## 3. Le FPGA a confronto
 
-| FPGA | Dove | Memoria interna | HBM | Porte di rete sulla scheda |
-| --- | --- | --- | --- | --- |
-| VU47P | AWS F2 | 42,6 MB (dal memo di verifica, già nel repo) | 16 GB | nessuna usabile su F2 |
-| U280 | Paderborn, EPCC, OCT | 42,6 MB (2.016 BRAM + 960 URAM, [DS963](https://docs.amd.com/r/en-US/ds963-u280/Alveo-Product-Details)) | 8 GB | 2 × 100 Gb/s |
-| U55C | ETH HACC, VMAccel | non letta (stessa famiglia della VU47P, 16 GB HBM, [DS978](https://docs.amd.com/r/en-US/ds978-u55c/Summary)) | 16 GB | 2 × 100 Gb/s |
-| V80 | OCT, InoNet | **84,1 MB, 1,97 volte la U280** (132 + 541 Mb, [DS1013](https://docs.amd.com/r/en-US/ds1013-v80/Adaptive-SoC-Resources)) | 32 GB | 4 × 200 Gb/s |
+Programma `lab/rtl-fpga/provider/fpga_confronto.py`, rifatto in `fpga_confronto_awk.sh`, stesso risultato
+(MISURATO dal programma su dati RIPORTATI o DICHIARATI da AMD). Istruzioni di lr10: 32,2 milioni × 8 byte =
+257,6 MB (memo di verifica, sezione 7).
 
-La V80 ha circa il doppio della memoria interna e il doppio dei LUT (2,6 milioni contro 1,3, RIPORTATO): a parità di
-motore ci starebbe circa il doppio dei core per FPGA (STIMATO, proporzione semplice, non un conto del motore). Oggi
-però nessuno la affitta a ore: OCT ce l'ha ma vieta l'uso commerciale, InoNet la vende.
+| FPGA | Dove | Memoria interna | FPGA minime per lr10 | LUT | Banda HBM | Porte di rete |
+| --- | --- | --- | --- | --- | --- | --- |
+| VU47P | AWS F2 | 42,6 MB (memo) | 7 | - | 460 GB/s (memo) | nessuna usabile su F2 |
+| U280 | Paderborn, EPCC, OCT | 42,6 MB (2.016 BRAM + 960 URAM, [DS963](https://docs.amd.com/r/en-US/ds963-u280/Alveo-Product-Details)) | 7 | 1.304K | 460 GB/s | 2 × 100 Gb/s |
+| U55C | ETH HACC, VMAccel | 43 MB (DICHIARATO da AMD, arrotondato) | 6, al limite (257,6 / 43 = 5,99): con 42,6 MB sarebbero 7 | 1.304K | 460 GB/s | 2 × 100 Gb/s |
+| V80 | OCT, InoNet | **84,1 MB, 1,97 volte** (132 + 541 Mb, [DS1013](https://docs.amd.com/r/en-US/ds1013-v80/Adaptive-SoC-Resources)) | **4** (3 fanno 252,3 MB, non bastano) | 2.600K | 820 GB/s, 1,78 volte | 4 × 200 Gb/s |
 
-## 4. Cosa fare con l'alternativa (proposta per la fase 4, nessun passo fatto)
+Lettura: U280 e U55C sono, per il motore, la stessa FPGA di F2 (stessa memoria interna, stessa banda HBM): un
+numero misurato lì vale come riferimento per F2 con collegamento diretto. La V80 ha quasi il doppio di memoria,
+LUT e banda, ma è Versal: un altro flusso di sintesi. Oggi nessuno la affitta a ore per uso commerciale.
 
-1. **Adesso: niente.** Si resta sul piano v4. La misura della fase 3a dice se il freno di F2 c'è davvero.
-2. **Correzione da proporre al piano (non fatta, decide il thread del piano con il sì di Mirco):** nella catena della
-   fase 3a la voce E "Open Cloud Testbed" va sostituita con "AMD HACC ETH Zurigo (industria ammessa); poi Paderborn
-   Noctua 2". Motivo: regole d'uso di CloudLab (sopra).
-3. **Se la misura 3a è lenta (sopra 14,68 µs per ciclo, STIMATO):** domanda ad AMD HACC (sì di Mirco, è un contatto
-   esterno). Lì il motore usa le porte a 100 Gb/s tra le FPGA. Il numero che si ottiene serve per decidere; il
-   prodotto a pagamento resterebbe un problema aperto (vedi rischio 2 sotto).
-4. **Piano B se HACC dice no o non risponde in 3 settimane (STIMATO):** Paderborn Noctua 2 (domanda di progetto),
-   poi EPCC (email). **Piano C:** la catena già scritta nel piano v4 (regressione in parallelo, 4 FPGA dello stesso
-   socket, scambi compressi). **Piano D (spesa, decisione grande di Mirco):** comprare un server con 2-4 V80 (prezzo
-   da chiedere a InoNet, contatto esterno). Fermarsi è l'ultima voce.
+## 4. L'alternativa per la fase 4: ordine, tempi e costi (proposta, nessun passo fatto)
+
+**Ordine della catena se la misura 3a è lenta** (dalla meno cara alla più cara; a parità di costo, dalla più breve;
+B, C, D e F sono quelle del piano v4, non cambiate):
+
+```
+ misura 3a lenta (> 14,68 µs per ciclo, STIMATO)
+   │
+   ├─ B  regressione: 8 test in parallelo, uno per FPGA, senza scambi       0 €, +0 g   (piano v4)
+   ├─ C  solo le 4 FPGA dello stesso socket                                0 €, +2 g   (piano v4)
+   ├─ D  scambi compressi, un DMA per FPGA per ciclo                       0 €, +14 g  (piano v4)
+   ├─ E1 AMD HACC ETH (U55C, 100 Gb/s, ACCL)    0 €, +42 g (21 di attesa + 21 di lavoro, STIMATO)
+   ├─ E2 Paderborn Noctua 2 (collaborazione con PC2, risultati pubblici)    0 €, tempo non stimabile senza chiedere
+   ├─ E3 EPCC (email con uso previsto)                                     0 €, tempo non stimabile senza chiedere
+   ├─ E4 OCT (solo con misura da pubblicare)                               0 €, +21-28 g (piano v4)
+   ├─ F  f2.12xlarge, 4 h                                                  17,80 € (piano v4), +7 g
+   ├─ V  server con 4 V80 da comprare (decisione grande di Mirco)          prezzo su richiesta (InoNet)
+   └─ G  si continua con la catena fino ai 4 mesi (regola del piano)
+```
+
+La domanda ad AMD (E1) si può mandare **in parallelo** a B-D appena la misura 3a è lenta, perché l'attesa (21 g,
+STIMATO) non è lavoro: chiede il sì di Mirco (contatto esterno; serve anche la società per la licenza).
+
+**Giorni del passaggio a HACC** (`lab/rtl-fpga/provider/passaggio.csv`, sommati dai due programmi, STIMATO):
+
+| Lavoro | Giorni | Motivo |
+| --- | --- | --- |
+| Domanda ad AMD e attesa | 21 | nessun tempo pubblicato; come la voce E del piano v4 |
+| Vitis/XRT e piattaforma U55C sul cluster | 1 | shell e driver li dà AMD |
+| Runtime host rifatto su XRT | 5 | il runtime della fase 4 parla con la shell AWS; su XRT cambiano DMA e caricamento |
+| Core del motore dentro un kernel Vitis | 3 | il core RTL non cambia; cambia l'involucro |
+| Rete tra FPGA con ACCL, riusato | 5 | ACCL è "a Vitis kernel and associated XRT drivers" (Xilinx); si configura, non si scrive |
+| Sintesi sul cluster e correzioni | 5 | 1-2 giri, come in fase 3 |
+| Misura dello scambio e del SoC grande | 2 | come su F2 |
+| **Totale** | **42** (21 attesa + 21 lavoro) | |
+
+Il codice della fase 1 non dipende da AWS (nessun riferimento ad AWS, XDMA o XRT, controllato con grep dal rapporto
+gstack 02). Regola per le fasi 3 e 4, da passare a quei thread: tenere il core separato dalla shell AWS, così il
+passaggio resta di 21 giorni di lavoro e non di più.
+
+**A quale decisione serve il numero di HACC:** se con il collegamento diretto lr10 arriva a 3× (27,8 kHz), il freno è
+F2 e non il motore: si apre la decisione grande V (server con 4 V80, o aspettare un'offerta commerciale). Se non ci
+arriva nemmeno lì, il problema non è il provider e cambiare non serve.
+
+**Perché la fase 3 resta su F2, anche se la U55C ha la licenza gratuita** (regola "prima il gratis"): (1) l'immagine
+finale gira sulla VU47P con la shell AWS, e le 30 sintesi della fase 3 comprendono la shell, che esiste solo nel kit
+AWS; (2) la licenza gratuita per la U55C chiede una società e la sintesi chiede memoria: nel piano le sintesi girano
+su m7i.4xlarge da 64 GiB, questa macchina ne ha 15 (la tabella della memoria di AMD non è sulla pagina UG973 letta:
+rimanda a una pagina di vendita); (3) HACC è incerto (domanda da fare). **Proposta per il thread della fase 3** (non
+fatta, decide lui): se la società c'è, una sintesi di prova del solo core per la U55C con la licenza gratuita, su una
+macchina con abbastanza memoria, per sapere dimensione e frequenza del core prima di pagare le sintesi su AWS.
 
 ## 5. Rischi
 
-1. **Le università possono dire no a una startup.** Solo ETH/AMD scrive "industry" in chiaro. Per Paderborn ed EPCC
-   non è scritto: si saprà solo chiedendo.
+1. **Le università possono dire no a una startup.** Solo AMD HACC scrive "industry" in chiaro; Paderborn chiede una
+   collaborazione di ricerca con risultati pubblici e può servire un'autorizzazione all'export (BAFA, RIPORTATO dal
+   rapporto gstack 01); EPCC chiede l'affiliazione.
 2. **Un prodotto non può girare su un testbed di ricerca.** Se la misura dice che serve il collegamento diretto, il
    prodotto avrà bisogno di FPGA collegate in affitto commerciale, che oggi non esistono con prezzo pubblico. È un
    rischio del prodotto, non solo del provider: va scritto nel piano se la 3a va male.
-3. **AWS potrebbe aprire i collegamenti tra le FPGA di F2** (esistono, ma "are not supported", issue 819). Non c'è
-   nessun annuncio: non contarci.
+3. **AWS potrebbe aprire i collegamenti tra le FPGA di F2** (esistono, ma "are not supported", issue 819). Nessun
+   annuncio: non contarci.
 
 ## 6. Durata vera di questo lavoro
 
