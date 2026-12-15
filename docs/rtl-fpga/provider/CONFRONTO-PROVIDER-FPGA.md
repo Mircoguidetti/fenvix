@@ -16,7 +16,7 @@ Stima da senior, lavoro per lavoro (STIMATO):
 | gstack plan-ceo-review e plan-eng-review | 0,75 h | due rapporti scritti |
 | Revisore esterno fino a giro pulito (2-3 giri) e correzioni | 1 h | 15-20 min a giro |
 | Registro, commit e push | 0,25 h | |
-| **Totale** | **5,75 h** | regola del piano v4: fuori da ±30% (4,0-7,5 h) si rivede da capo |
+| **Totale** | **5,75 h** | fascia ±30%: 4,0-7,5 h (la regola del piano v4 parla di fasi e di codice; qui la uso solo come misura della stima, vedi sezione 6) |
 
 ## Cosa ha verificato / cosa NON ha verificato
 
@@ -195,15 +195,16 @@ macchina con abbastanza memoria, per sapere dimensione e frequenza del core prim
 
 ## 6. Durata vera di questo lavoro e revisioni
 
-**Durata (MISURATO da `date -u` e dagli orari dei revisori):** inizio 14:30, documento finito 14:55: circa 0,4 h
-contro 5,75 h stimate. **Fuori dal ±30%: la regola "molto prima" scatta.** Motivo: la stima contava ore di lavoro
+**Durata (MISURATO da `date -u` e dagli orari dei revisori):** inizio 14:30, ultima correzione 14:56: circa 0,4 h
+contro 5,75 h stimate. **Fuori dal ±30%: la stima era sbagliata.** Motivo: la stima contava ore di lavoro
 umano per la ricerca (10-15 minuti a provider) e per ogni giro di revisione; le ricerche sono state fatte molte in
 parallelo e i revisori hanno impiegato 1-7 minuti a giro. **Non c'è stata una revisione in
 più** oltre a quelle già previste nella stima (due skill gstack complete e i giri di revisore esterno, sotto). Quelle
 revisioni hanno trovato quello che mancava (regole di accesso di Paderborn, E.D.1.T.H, costo del passaggio di
 piattaforma, unità della memoria) e il documento è stato corretto, non buttato. La regola del ±30% nel piano v4 parla
-di fasi e di codice; se Mirco vuole che valga anche per un documento come questo, va fatta una revisione da capo in
-più (una skill gstack nuova sul documento intero). Per le prossime stime di ricerca: circa 1-2 minuti a fonte, non 10-15.
+di fasi e di codice, quindi qui formalmente non si applica; **non faccio una revisione da capo in più (deciso da
+Claude, da rivedere)**: il revisore del giro 1 ha già riletto da zero il documento intero, con fonti e conti. Se
+Mirco vuole la regola anche per i documenti, la revisione in più è una skill gstack nuova sul documento intero. Per le prossime stime di ricerca: circa 1-2 minuti a fonte, non 10-15.
 
 | Giro | Chi | CRITICO | ALTO | MEDIO | BASSO | Esito |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -212,4 +213,5 @@ più (una skill gstack nuova sul documento intero). Per le prossime stime di ric
 | Revisore esterno, giro 1 | istanza nuova, solo file e domanda | 0 | 0 | 1 | 4 | **PULITO**; corretti tutti |
 | Revisore esterno, giro 2 | istanza nuova | 0 | 0 | 1 | 2 | **PULITO**; corretti tutti |
 | Revisore esterno, giro 3 | istanza nuova | 0 | 0 | 0 | 2 | **PULITO**; i 2 bassi (link DS978, frase sulla banda della V80) corretti |
-| Revisore esterno, giro 4 | istanza nuova, sulle correzioni e su questa sezione | 0 | 0 | 1 | 0 | **PULITO**; il medio (questa sezione presentava le revisioni previste come la revisione chiesta dalla regola) corretto e riletto nel giro 5 |
+| Revisore esterno, giro 4 | istanza nuova, sulle correzioni e su questa sezione | 0 | 0 | 1 | 0 | **PULITO**; il medio (questa sezione presentava le revisioni previste come la revisione chiesta dalla regola) corretto |
+| Revisore esterno, giro 5 | istanza nuova | 0 | 0 | 1 | 1 | **PULITO**; il medio (regola "scatta" e "vale solo se Mirco vuole" insieme) e il basso (ora di fine) corretti e riletti nel giro 6 |
