@@ -47,6 +47,10 @@ Q2d 12:30, MISURATO da git); dalle righe 18 in poi l'orario è quello di `gstack
 | 34 | 14:45 | plan-eng-review | S8f: porte di lettura che non servono a niente (2 in Rocket piccolo) scartate e contate | S8f | revisore giro 6: PULITO (1 MEDIO: test da rifare con due istanze, fatto) | 5 min + revisore 2 min |
 | 35 | 14:55 | plan-eng-review | S8g: nomi cambiati da firtool (parole riservate) letti da `hw.verilogName` per il confronto | S8g | revisore giro 7: PULITO (1 MEDIO: nomi doppi nello stesso modulo; 1 BASSO: istanza `c_ext` dell'utente; corretti con test) | 8 min + revisore 2,5 min |
 | 36 | 15:40 | review (full, --all-specialists) | codice S8c-bis..S8g e `prova_rocket.py` (`83a5672..`) | correzioni dei rilievi (rapporto 18) | 11 specialisti: 0 critici, 8 INFO corretti; revisore giro 8: PULITO (0 rilievi); Rocket piccolo uguale a Verilator | 50 min + revisore 9 min |
+| 37 | 15:50 | plan-eng-review | S8h: ROM di avvio nostra con un programma di prova in Rocket piccolo (`WithBootROMFile`, `hang = 0x10000`) | S8h | revisore giro 9: PULITO (2 BASSO: MMIO di 4 KB, piano B inutile; corretti) | 10 min + revisore 1,5 min |
+| 38 | 16:20 | plan-eng-review | divisore v0 (S7): vertici, pesi, iperarchi, esecuzione a pezzi, prove, numeri | D1-D7 (rapporto 19) | revisore giro 10: PULITO (2 BASSO: pin ripetuti, stato intero; corretti nel piano) | 15 min + revisore 1,5 min |
+| 39 | 16:45 | plan-eng-review | S8i: memorie con più porte che scrivono (FPU di Rocket grande), base delle corsie dopo le porte precedenti | S8i, S8i-bis | revisore giro 11: NON PULITO (1 ALTO: firtool usa `port_order`, vince la prima porta del testo; 1 MEDIO: test sugli stessi bit) → S8i-bis; revisore giro 12: PULITO (1 MEDIO: clock diversi nel sottomodulo, corretto con controllo e test) | 20 min + revisore 2 min |
+| 40 | 17:15 | plan-eng-review | S8j: Rocket grande con memoria da 64 KB e il programma di prova a 64 bit | S8j | revisore giro 13: PULITO (1 MEDIO: la ROM passa dalla cache istruzioni, frase corretta) | 10 min + revisore 3 min |
 
 Rapporti completi: `docs/rtl-fpga/fase1/gstack/`.
 

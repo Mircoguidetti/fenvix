@@ -246,3 +246,131 @@ Revisore S8g (giro 7): **PULITO**, 1 MEDIO e 1 BASSO, corretti:
   prova (fermata a torto ma non silenziosa, accettata). Test `F_DOPPIA_ISTANZA` (MISURATO: si ferma su `m_ext/r`).
 - Tutte le prove FIRRTL di test_memorie ora usano la traduzione S8g. `F_PAROLE`: 3000 cicli uguali con `reg_0`,
   `time_0`, `small_0` e `small_1` (MISURATO).
+
+## Aggiunta: decisione S8h, un programma vero dentro Rocket piccolo
+
+Fatto (MISURATO il 15/12): su Rocket piccolo solo l'1,5% dei bit-ciclo è confrontato in modo stretto (revisore giro
+8). Motivo letto nei sorgenti di rocket-chip: il vettore di reset è `hang = 0x10040` della ROM di avvio
+(`devices/tilelink/BootROM.scala:24`), e lì `bootrom.S` esegue `wfi` per sempre (aspetta il modulo di debug, che
+noi togliamo). Il core quindi non fa niente e la memoria resta X. Fatti di `FnxTinyConfig` (letti nel `.dts` e nel
+`memmap.json` generati): `rv32imac`, DTIM (memoria interna del core) a 0x80000000 di 16 KB, ROM a 0x10000, porta
+MMIO verso la `SimAXIMem` a 0x60000000.
+
+- **S8h (scelta):** una ROM di avvio **nostra** con un programma di prova, messa con la configurazione di
+  rocket-chip già prevista per questo (`WithBootROMFile`, `subsystem/Configs.scala:209`) e il vettore di reset
+  all'inizio della ROM (`hang = 0x10000`, copia dei parametri): nessun file di rocket-chip cambia. Nuova
+  configurazione `FnxTinyProvaConfig` in `rocket/FnxRocket.scala`; il percorso dell'immagine arriva dalla variabile
+  d'ambiente `FNX_BOOTROM` (il generatore vuole classi senza argomenti).
+- Il programma (`rocket/prova/`, C e assembly compilati con il clang 18 di sistema per `rv32imac`, come il
+  firmware di PicoRV32): scrive prima di leggere (la memoria parte X), usa ALU, moltiplicazione e divisione, salti,
+  istruzioni compresse, CSR (`mcycle`, `minstret`), load/store sulla DTIM e scritture sulla memoria MMIO; alla fine
+  scrive un valore di controllo noto in MMIO e si ferma in `wfi`. Il banco legge quel valore dallo stato
+  dell'interprete e lo confronta con quello calcolato in Python dallo stesso algoritmo: così si sa che il programma
+  è girato davvero, oltre all'uguaglianza con Verilator.
+- Misura: quota di bit-ciclo stretti, cicli per finire, tempo e memoria (MISURATI).
+- Piano B se l'elaborazione non accetta la ROM (dimensione, allineamento): ROM a 0x10040 con il programma dopo 64
+  byte di riempimento e `hang` lasciato com'è.
+- Alternative scartate: scrivere il programma nella memoria dal banco prima del ciclo 0 (serve scrivere nello stato
+  dei due Verilator e dell'interprete: codice nuovo nel banco solo per questo); usare il modulo di debug (riporta
+  clock e reset asincroni che S8b ha tolto).
+- Deciso da Claude, da rivedere.
+
+Revisore S8h (giro 9): **PULITO**, 2 BASSO, corretti nel piano:
+- la memoria MMIO è di soli 4 KB (`SimAXIMem.scala:39-40`, "capped to 4KB"; nel `.fir` `smem mem : UInt<8>[8] [512]`):
+  il programma scrive solo tra 0x60000000 e 0x60000FFF;
+- il piano B con `hang = 0x10040` non difende da niente di diverso (l'unico controllo è `require(wrapSize <= size)`,
+  `BootROM.scala:49`). Piano B nuovo: se l'immagine con il DTB supera 64 KB, si accorcia il programma; se il
+  programma non arriva alla fine, si legge in quale ciclo si ferma dall'hash e dal contatore di programma nello stato.
+- Vincoli per il programma (nota del revisore): finire prima di metà prova (il banco rialza il reset a `cicli // 2`)
+  e un valore di controllo che non dipende da `mcycle`.
+
+## Aggiunta: decisione S8i, memorie con più porte che scrivono (Rocket grande)
+
+Fatto (MISURATO il 15/12): `FnxDefaultConfig` si elabora in 7 s e 0,50 GB (`.fir` di 15,1 MB); la conversione si
+ferma su `fpuOpt/regfile` con "più porte che scrivono" (regola L1, rapporto 07: in v0 si rifiutavano perché l'ordine
+delle porte in Verilator era stato dedotto male due volte).
+
+Fatti dal sorgente di CIRCT `firtool-1.165.0` (scaricato da GitHub, letto il 15/12):
+- `lib/Conversion/SeqToSV/FirMemLowering.cpp`, `lowerMemoriesInModule`: le porte del modulo `_ext` si numerano
+  seguendo `memOp->getUsers()`, cioè l'ordine della lista degli usi in memoria, che il testo MLIR non garantisce;
+- `lib/Dialect/Seq/Transforms/HWMemSimImpl.cpp` righe 463-470: con `writeUnderWrite` indefinito (il valore di FIRRTL)
+  **ogni porta che scrive ha il suo blocco `always`**; ogni blocco scrive solo le corsie con il bit di maschera a 1
+  (`sv.passign` su una parte della parola, righe 431-447).
+Quindi: due porte che scrivono **bit diversi** della stessa parola nello stesso ciclo danno un risultato definito
+(tutte e due le scritture); due porte che scrivono **gli stessi bit** nello stesso ciclo sono indefinite in FIRRTL e
+in Verilog (ordine dei blocchi `always`), anche Verilator sceglie a modo suo.
+
+- **S8i (scelta):** il convertitore accetta più porte che scrivono (`write_port` e `read_write_port`) sulla stessa
+  `seq.firmem`. Le `memw` escono nell'ordine delle porte nel testo MLIR. Per non perdere le corsie scritte da una
+  porta precedente nello stesso ciclo, la parola di base di ogni porta j (le corsie con maschera 0) non è più il
+  valore di inizio ciclo ma il valore dopo le porte prima di lei:
+  `base_j = memr(ind_j)`, poi per ogni porta i < j: `base_j = mux(en_i and ind_i == ind_j, parola_i, base_j)`.
+  Così le scritture su corsie diverse della stessa parola danno lo stesso risultato del Verilog; le scritture sugli
+  stessi bit nello stesso ciclo danno "vince l'ultima nel testo" (scelta nostra per un caso indefinito, dichiarata nel
+  contratto). Con una sola porta tutto resta com'è.
+- Il caso indefinito non passa in silenzio nella prova: il banco confronta con Verilator e si ferma alla prima
+  differenza. Si misura su Rocket grande se capita.
+- Test: memoria FIRRTL con due porte di scrittura (indirizzi casuali, con maschera a 2 corsie: corsie diverse sulla
+  stessa parola nello stesso ciclo) e una lettura-scrittura più una scrittura, contro le due Verilator; il caso degli
+  stessi bit non si prova (indefinito). Il test di errore "più porte che scrivono" diventa un caso valido.
+- Alternative scartate: tenere L1 (Rocket grande non si converte); leggere l'ordine dal Verilog di firtool (il caso
+  conta solo quando è indefinito).
+- Deciso da Claude, da rivedere.
+
+Revisore S8i (giro 11): **NON PULITO**, 1 ALTO, 1 MEDIO, provati con firtool e Verilator (`/tmp/rev11/`):
+- ALTO: firtool non lascia `writeUnderWrite` indefinito: scrive `seq.firmem ..., undefined, port_order` (tutte le 52
+  memorie di Rocket viste). Con `port_order` (`HWMemSimImpl.cpp` righe 471-476) le `write_port` dello stesso clock
+  vanno in **un solo** blocco `always`, nell'ordine delle porte `W0, W1, …` del modulo `_ext`: vince l'ultima, ed è
+  definito. L'ordine `W0, W1, …` è l'inverso del testo `--ir-hw` (W0 = la porta scritta per ultima nel testo,
+  `getUsers()` di `FirMemLowering.cpp`); con stessi bit e stesso indirizzo Verilator dà il dato della porta che nel
+  testo è la **prima**. S8i ("vince l'ultima nel testo") dava il contrario. Difesa cercata: nessuna; accettato.
+- MEDIO: va provato proprio lo scontro sugli stessi bit; resta indefinito solo lo scontro fra una `read_write_port`
+  e un'altra porta (ogni corsia della lettura-scrittura ha il suo blocco `always`, righe 377-396).
+
+- **S8i-bis (scelta, sostituisce S8i):** per una `seq.firmem` con `port_order` le scritture si mettono nell'ordine del
+  modulo `_ext`: prima le `read_write_port` (blocchi separati, scontro indefinito: scelta nostra, dichiarata), poi le
+  `write_port` dall'**ultima alla prima nel testo** (W0, W1, …). La catena `base_j` (corsie con maschera 0) segue
+  lo stesso ordine; `en_i` è l'abilitazione vera (con la maschera a una corsia dentro). Con stessi bit nello stesso
+  ciclo vince quindi la prima porta del testo, come Verilator. Con `writeUnderWrite` diverso da `port_order` (non
+  visto in firtool 1.165) e più di una porta che scrive, la conversione si ferma.
+- Rischio dichiarato: l'ordine `getUsers()` è l'inverso del testo nelle prove (questa e quella del rapporto 07), non
+  una garanzia di MLIR. Rete: ogni prova confronta con il Verilog di firtool in Verilator e si ferma alla prima
+  differenza; il test qui sotto lo controlla a ogni giro dei test.
+- Test: due `write_port` sugli stessi bit e lo stesso indirizzo con dati diversi (vince la prima del testo) e su corsie
+  diverse; tre `write_port`; una `read_write_port` più una `write_port` con ingressi che non le fanno scontrare
+  (indefinito); tutto contro le due Verilator.
+
+Revisore S8i-bis (giro 12): **PULITO**, 1 MEDIO, corretto. Ha provato la regola su Rocket grande (una sola memoria con
+più scrittori, `fpuOpt/regfile`, 2 `write_port`, W inversi al testo), su 3 porte con maschera a 4 corsie in un
+modulo istanziato due volte e su CHIRRTL con `when` annidati: 0 differenze con Verilator in 20.000 cicli per caso,
+contro 4.723 con l'ordine del testo (MISURATO dal revisore). MEDIO: firtool raggruppa le porte per **valore di clock
+nel modulo**, prima dell'appiattimento; due porte con clock diversi nel sottomodulo (uguali solo nel padre) vanno in
+due blocchi `always` (ordine non definito) e il convertitore non se ne accorgeva. Correzione: `mlir_da_firrtl` legge
+il testo `--ir-hw` di firtool prima dell'appiattimento e si ferma se le porte che scrivono una memoria hanno valori
+di clock diversi nel modulo (`memorie_con_clock_diversi`); test `firrtl_scrittori_con_clock_diversi` (al posto del
+vecchio errore L1). Test nuovi: `F_TRE_SCRITTORI` (il file del revisore) e `F_RW_E_W`, 3000 cicli uguali alle due
+Verilator; con l'ordine del testo `F_TRE_SCRITTORI` si ferma al ciclo 7 (MISURATO: il test vede l'ordine).
+Rocket grande ora si converte: 35.296 operazioni, 1.917 registri, 87 memorie, 4 s, 0,19 GB (MISURATO).
+
+## Aggiunta: decisione S8j, Rocket grande con il programma di prova
+
+Fatti (MISURATI il 15/12): in `FnxDefaultConfig` la memoria principale (`SimAXIMem.connectMem`) prende la
+dimensione di `ExtMem`, 256 MB: nel FNX-IR è `mem/srams/mem` di 33.554.432 parole da 64 bit. Il banco legge tutte
+le memorie a ogni ciclo (`stato_grezzo` di Verilator e lo stato dell'interprete): con 32 milioni di parole il
+confronto ciclo per ciclo non si può fare. ISA `rv64imafdc`; ROM a 0x10000 come in Rocket piccolo; memoria a
+0x80000000 (con cache dati e istruzioni), MMIO a 0x60000000 (4 KB).
+
+- **S8j (scelta):** `FnxDefaultProvaConfig` = `WithFnxBootROM` (S8h) + `WithExtMemSize(0x10000)` (64 KB, frammento
+  di rocket-chip già pronto, `subsystem/Configs.scala:251`) + `FnxDefaultConfig`. Lo stesso programma di prova
+  compilato per `rv64imac` (`-mabi=lp64`), pila in cima ai 64 KB della memoria (0x80010000) invece della DTIM;
+  risultato in MMIO come in Rocket piccolo. Il programma passa così dalla cache istruzioni (anche la ROM non
+  cacheable si riempie in cache in Rocket 052ab7b: `rocket/ICache.scala` righe 378, 452, 766; corretto dopo il
+  revisore giro 13) e dalla cache dati (la pila sta in memoria cacheable).
+- `FnxDefaultConfig` (256 MB) resta per le misure di dimensione (conversione, divisore), non per il confronto.
+- Test: confronto con Verilator fino alla fine del programma (cicli misurati prima con Verilator da solo), valore di
+  controllo uguale a Python.
+- Deciso da Claude, da rivedere.
+
+Revisore S8i-bis corretto + S8j (giro 13): **PULITO**, 1 MEDIO (la frase sulla cache istruzioni, corretta sopra). Ha
+provato anche una `read_write_port` e una `write_port` con clock diversi nel sottomodulo (presa dal controllo) e
+clock che escono da un'istanza (`%k.x`, accettati).

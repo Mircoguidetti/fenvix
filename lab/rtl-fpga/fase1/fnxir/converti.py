@@ -336,8 +336,32 @@ def comando_firtool(file_fir, file_annotazioni=None, ignora_sconosciute=False, *
             "--lowering-options=disallowPackedArrays", *altre]
 
 
+_PORTA_SCRIVE = re.compile(r'seq\.firmem\.(?:write_port|read_write_port) (%[\w$.]+)\[.*?, clock (%[\w$.]+)')
+
+
+def memorie_con_clock_diversi(testo_hw):
+    """S8i-bis (revisore giro 12): firtool mette nello stesso blocco always le porte che scrivono con lo stesso valore
+    di clock **nel modulo**, prima dell'appiattimento. Porte che scrivono la stessa memoria con valori di clock diversi
+    nel modulo (anche se dopo l'appiattimento sono lo stesso clock) finiscono in blocchi always diversi: ordine non
+    definito. Elenco (modulo, memoria) da fermare, letto dal testo --ir-hw di firtool."""
+    clock, modulo = {}, None
+    for riga in testo_hw.split("\n"):
+        m = re.match(r'\s*hw\.module (?:private |public )?@([\w$.]+)', riga)
+        if m:
+            modulo = m.group(1)
+            continue
+        m = _PORTA_SCRIVE.search(riga)
+        if m:
+            clock.setdefault((modulo, m.group(1)), set()).add(m.group(2))
+    return sorted(k for k, c in clock.items() if len(c) > 1)
+
+
 def mlir_da_firrtl(file_fir, file_annotazioni=None, ignora_sconosciute=False):
     hw = _esegui(comando_firtool(file_fir, file_annotazioni, ignora_sconosciute, "--ir-hw", "--mlir-print-debuginfo"))
+    diversi = memorie_con_clock_diversi(hw)
+    if diversi:
+        raise ErroreConversione(f"memorie scritte da porte con valori di clock diversi nel modulo (blocchi always "
+                                f"diversi nel Verilog di firtool, ordine non definito): {diversi} (S8i-bis)")
     generico = _esegui([_strumento("circt-opt"), "--hw-flatten-modules", "--mlir-print-op-generic",
                         "--mlir-print-debuginfo"], hw)
     info = {}
@@ -401,6 +425,8 @@ class Convertitore:
         self.in_corso = set()   # per trovare gli anelli combinatori
         self.array_memo = {}
         self.reg_asincroni = {}  # S8c-bis: risultato SSA -> (registro, reset, valore)
+        self.wuw = {}            # S8i-bis: memoria -> writeUnderWrite di seq.firmem (1 = port_order)
+        self.porte_scrittura = {}  # S8i-bis: memoria -> [(op, tipo)] nell'ordine del testo
         self.usate = set()      # id(op) delle operazioni convertite
         self.clock = None
         self._ingressi(args)
@@ -519,6 +545,7 @@ class Convertitore:
                 vname = self._nome_verilog(nome, op.loc) if self.strada == "verilog" else nome
                 mid = self.fnx.memoria(vname or nome, int(m.group(2)), int(m.group(1)), vname or nome)
                 self.fnx.mems[mid]["mask"] = int(m.group(3) or 1)
+                self.wuw[mid] = int((L.prop(op.proprieta, "wuw") or "0").split(":")[0])  # 1 = port_order (S8i-bis)
                 self.fnx.mems[mid]["lat_lettura"] = int(L.prop(op.proprieta, "readLatency").split(":")[0])
                 lat_w = int(L.prop(op.proprieta, "writeLatency").split(":")[0])
                 if lat_w != 1:
@@ -875,9 +902,10 @@ class Convertitore:
         dato = f.op("memr", w, [mid, ind_r])
         return f.op("mux", w, [en_r, dato, f.op("const", w, [], [0])])
 
-    def _dato_con_maschera(self, mid, indirizzo, dato, maschera, en, w):
+    def _dato_con_maschera(self, mid, indirizzo, dato, maschera, en, w, precedenti=()):
         """Scrittura con maschera (M1). Ritorna (dato, abilitazione): con una sola corsia la maschera entra
-        nell'abilitazione; con più corsie la parola si ricompone corsia per corsia dal valore di inizio ciclo."""
+        nell'abilitazione; con più corsie la parola si ricompone corsia per corsia dal valore di inizio ciclo, o
+        (S8i-bis) dal valore dopo le porte che scrivono prima nello stesso ciclo: `precedenti` = [(en, ind, parola)]."""
         f = self.fnx
         n = self.fnx.mems[mid]["mask"]
         if maschera is None:
@@ -886,6 +914,9 @@ class Convertitore:
             return dato, f.op("and", 1, [en, maschera])
         corsia = w // n
         vecchio = f.op("memr", w, [mid, indirizzo])
+        for en_i, ind_i, parola_i in precedenti:
+            stesso = f.op("and", 1, [en_i, f.op("eq", 1, [ind_i, indirizzo])])
+            vecchio = f.op("mux", w, [stesso, parola_i, vecchio])
         parti = []
         for k in reversed(range(n)):  # concat: prima i bit alti
             bit = f.op("extract", 1, [maschera], [k])
@@ -894,49 +925,56 @@ class Convertitore:
             parti.append(f.op("mux", corsia, [bit, nuovo, old]))
         return f.op("concat", w, parti), en
 
-    def _scrivi_firmem(self, op):
-        mid = self._array(op.operandi[0])[1]
-        if self.fnx.mems[mid].get("scrittori", 0) >= 1:
-            raise ErroreConversione(f"memoria {self.fnx.mems[mid]['nome']} con più porte che scrivono: "
-                                    "non supportata in v0 (L1)")
-        self.fnx.mems[mid]["scrittori"] = 1
-        return mid
-
-    def _porta_scrittura(self, op):
+    @staticmethod
+    def _parti(op):
         seg = [int(x) for x in re.search(r'array<i32:([^>]*)>', L.prop(op.proprieta, "operandSegmentSizes")
                                           ).group(1).split(",")]
         it = iter(op.operandi)
-        parti = [[next(it) for _ in range(k)] for k in seg]  # mem, ind, clk, en?, dato, maschera?
-        mid = self._scrivi_firmem(op)
-        self._usa_clock(parti[2][0], f"porta di scrittura alla riga {op.riga}")
+        return [[next(it) for _ in range(k)] for k in seg]
+
+    def _scrivi_porte(self, mid, porte):
+        """S8i-bis: scritture di una seq.firmem nell'ordine del modulo _ext di firtool: prima le read_write_port
+        (ognuna con i suoi blocchi always), poi le write_port dall'ultima alla prima del testo (W0, W1, ...: un solo
+        blocco always con port_order, vince l'ultima). La parola di base di ogni porta tiene conto delle precedenti."""
+        nome = self.fnx.mems[mid]["nome"]
+        if len(porte) > 1 and self.wuw.get(mid) != 1:
+            raise ErroreConversione(f"memoria {nome}: più porte che scrivono senza port_order (wuw "
+                                    f"{self.wuw.get(mid)}): ordine non definito (S8i-bis)")
+        rw = [op for op, tipo in porte if tipo == "rw"]
+        wp = [op for op, tipo in porte if tipo == "w"]
         f = self.fnx
-        w = self.fnx.mems[mid]["larghezza"]
-        indirizzo = self.val(parti[1][0])
-        en = self.val(parti[3][0]) if parti[3] else f.op("const", 1, [], [1])
-        dato = self.val(parti[4][0])
-        maschera = self.val(parti[5][0]) if parti[5] else None
-        dato, en = self._dato_con_maschera(mid, indirizzo, dato, maschera, en, w)
-        f.scrivi(mid, en, indirizzo, dato)
-        self.usate.add(id(op))
+        w = f.mems[mid]["larghezza"]
+        precedenti = []
+        for op in rw + list(reversed(wp)):
+            parti = self._parti(op)
+            if op.nome == "seq.firmem.write_port":  # mem, ind, clk, en?, dato, maschera?
+                self._usa_clock(parti[2][0], f"porta di scrittura alla riga {op.riga}")
+                en = self.val(parti[3][0]) if parti[3] else f.op("const", 1, [], [1])
+                dato, maschera = self.val(parti[4][0]), (self.val(parti[5][0]) if parti[5] else None)
+            else:  # read_write: mem, ind, clk, en?, wdata, mode, maschera?; scrive con en and modo (J1)
+                self._usa_clock(parti[2][0], f"porta lettura-scrittura alla riga {op.riga}")
+                en_rw = self.val(parti[3][0]) if parti[3] else f.op("const", 1, [], [1])
+                en = f.op("and", 1, [en_rw, self.val(parti[5][0])])
+                dato, maschera = self.val(parti[4][0]), (self.val(parti[6][0]) if parti[6] else None)
+            indirizzo = self.val(parti[1][0])
+            parola, en_eff = self._dato_con_maschera(mid, indirizzo, dato, maschera, en, w, precedenti)
+            f.scrivi(mid, en_eff, indirizzo, parola)
+            precedenti.append((en_eff, indirizzo, parola))
+            self.usate.add(id(op))
 
     def _porta_lettura_scrittura(self, op):
         seg = [int(x) for x in re.search(r'array<i32:([^>]*)>', L.prop(op.proprieta, "operandSegmentSizes")
                                           ).group(1).split(",")]
         it = iter(op.operandi)
         parti = [[next(it) for _ in range(k)] for k in seg]  # mem, ind, clk, en?, wdata, mode, maschera?
-        mid = self._scrivi_firmem(op)
+        mid = self._array(op.operandi[0])[1]
         self._usa_clock(parti[2][0], f"porta lettura-scrittura alla riga {op.riga}")
         f = self.fnx
         w = self.fnx.mems[mid]["larghezza"]
         indirizzo = self.val(parti[1][0])
         en = self.val(parti[3][0]) if parti[3] else f.op("const", 1, [], [1])
         modo = self.val(parti[5][0])
-        maschera = self.val(parti[6][0]) if parti[6] else None
-        # scrittura (J1, M1): una memw con abilitazione en and modo, parola rimessa insieme
-        dato_w, en_w = self._dato_con_maschera(mid, indirizzo, self.val(parti[4][0]), maschera,
-                                               f.op("and", 1, [en, modo]), w)
-        f.scrivi(mid, en_w, indirizzo, dato_w)
-        # lettura: (en and not modo) ritardati di L cicli
+        # la scrittura (J1, M1) la fa _scrivi_porte con le altre porte della memoria (S8i-bis); qui la lettura: (en and not modo) ritardati di L cicli
         lat = self.fnx.mems[mid]["lat_lettura"]
         base = f"{self.fnx.mems[mid]['nome']}_rw{op.riga}"
         ind_r = self._ritarda(indirizzo, f.larghezza(indirizzo), lat, base + "_ind")
@@ -969,9 +1007,15 @@ class Convertitore:
                     raise ErroreConversione(f"registro {nome}: forma con {len(op.operandi)} operandi non prevista")
                 f.prossimo(self.valori[op.risultati[0]], d)
             elif op.nome == "seq.firmem.write_port":
-                self._porta_scrittura(op)
+                mem = self._array(op.operandi[0])
+                if mem[0] != "firmem":
+                    raise ErroreConversione(f"write_port su qualcosa che non è seq.firmem (riga {op.riga})")
+                self.porte_scrittura.setdefault(mem[1], []).append((op, "w"))
             elif op.nome == "seq.firmem.read_write_port":
                 self.val(op.risultati[0])
+                self.porte_scrittura.setdefault(self._array(op.operandi[0])[1], []).append((op, "rw"))
+        for mid, porte in self.porte_scrittura.items():
+            self._scrivi_porte(mid, porte)
         for op in self.corpo:
             if op.nome == "llhd.net":
                 self._rete(op.risultati[0])  # Q1: anche le reti non lette devono avere la forma prevista

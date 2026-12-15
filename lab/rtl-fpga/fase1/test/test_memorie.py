@@ -9,6 +9,7 @@ Casi sulla strada firtool (FIRRTL -> firtool -> circt-opt -> converti.py; Verila
   F_LETTURA_MORTA(0) porta di lettura (latenza 1 e 0) che dopo l'appiattimento non serve a niente (S8f);
   F_PAROLE nomi che firtool cambia (istanza reg, registri time e small, con small_1 già libero) (S8g);
   F_DOPPIO_VAR, F_DOPPIA_ISTANZA nomi ambigui nel Verilog di firtool: il confronto deve fermarsi (H5, S8g);
+  F_TRE_SCRITTORI, F_RW_E_W memorie con più porte che scrivono (S8i-bis);
   F_ASYNC  registro con reset asincrono da porta, letto sia in uscita sia da un altro registro (S8c-bis).
   (Su questa versione di firtool il FIRRTL non ha "preset": la dichiarazione FIRRTL non conosce PresetAnnotation,
   MISURATO; il preset K2 si prova sulla strada Verilog, caso V_INIT.)
@@ -374,6 +375,166 @@ FIRRTL = {
     connect m.w.clk, clock
     connect m.w.data, d
     connect m.w.mask, UInt<1>(1)
+""", None),
+    # S8i-bis: tre write_port con maschera a 4 corsie, modulo istanziato due volte con le porte permutate, indirizzi
+    # su 8 parole: scritture sugli stessi bit e su corsie diverse nello stesso ciclo (vince la prima porta del testo)
+    "F_TRE_SCRITTORI": (TESTA + """circuit F_TRE_SCRITTORI :
+  module Sub :
+    input clock : Clock
+    input a0 : UInt<3>
+    input e0 : UInt<1>
+    input d0 : UInt<16>
+    input k0 : UInt<4>
+    input a1 : UInt<3>
+    input e1 : UInt<1>
+    input d1 : UInt<16>
+    input k1 : UInt<4>
+    input a2 : UInt<3>
+    input e2 : UInt<1>
+    input d2 : UInt<16>
+    input k2 : UInt<4>
+    input ra : UInt<3>
+    output q : UInt<16>
+    mem mm :
+      data-type => UInt<4>[4]
+      depth => 8
+      read-latency => 0
+      write-latency => 1
+      reader => r
+      writer => w0
+      writer => w1
+      writer => w2
+      read-under-write => undefined
+    connect mm.r.addr, ra
+    connect mm.r.en, UInt<1>(1)
+    connect mm.r.clk, clock
+    connect q, cat(mm.r.data[3], cat(mm.r.data[2], cat(mm.r.data[1], mm.r.data[0])))
+    connect mm.w2.addr, a2
+    connect mm.w2.en, e2
+    connect mm.w2.clk, clock
+    connect mm.w2.data[0], bits(d2, 3, 0)
+    connect mm.w2.data[1], bits(d2, 7, 4)
+    connect mm.w2.data[2], bits(d2, 11, 8)
+    connect mm.w2.data[3], bits(d2, 15, 12)
+    connect mm.w2.mask[0], bits(k2, 0, 0)
+    connect mm.w2.mask[1], bits(k2, 1, 1)
+    connect mm.w2.mask[2], bits(k2, 2, 2)
+    connect mm.w2.mask[3], bits(k2, 3, 3)
+    connect mm.w0.addr, a0
+    connect mm.w0.en, e0
+    connect mm.w0.clk, clock
+    connect mm.w0.data[0], bits(d0, 3, 0)
+    connect mm.w0.data[1], bits(d0, 7, 4)
+    connect mm.w0.data[2], bits(d0, 11, 8)
+    connect mm.w0.data[3], bits(d0, 15, 12)
+    connect mm.w0.mask[0], bits(k0, 0, 0)
+    connect mm.w0.mask[1], bits(k0, 1, 1)
+    connect mm.w0.mask[2], bits(k0, 2, 2)
+    connect mm.w0.mask[3], bits(k0, 3, 3)
+    connect mm.w1.addr, a1
+    connect mm.w1.en, e1
+    connect mm.w1.clk, clock
+    connect mm.w1.data[0], bits(d1, 3, 0)
+    connect mm.w1.data[1], bits(d1, 7, 4)
+    connect mm.w1.data[2], bits(d1, 11, 8)
+    connect mm.w1.data[3], bits(d1, 15, 12)
+    connect mm.w1.mask[0], bits(k1, 0, 0)
+    connect mm.w1.mask[1], bits(k1, 1, 1)
+    connect mm.w1.mask[2], bits(k1, 2, 2)
+    connect mm.w1.mask[3], bits(k1, 3, 3)
+  public module F_TRE_SCRITTORI :
+    input clock : Clock
+    input a0 : UInt<3>
+    input e0 : UInt<1>
+    input d0 : UInt<16>
+    input k0 : UInt<4>
+    input a1 : UInt<3>
+    input e1 : UInt<1>
+    input d1 : UInt<16>
+    input k1 : UInt<4>
+    input a2 : UInt<3>
+    input e2 : UInt<1>
+    input d2 : UInt<16>
+    input k2 : UInt<4>
+    input ra : UInt<3>
+    output q : UInt<16>
+    output qb : UInt<16>
+    inst s of Sub
+    inst t of Sub
+    connect s.clock, clock
+    connect t.clock, clock
+    connect s.a0, a0
+    connect s.e0, e0
+    connect s.d0, d0
+    connect s.k0, k0
+    connect s.a1, a1
+    connect s.e1, e1
+    connect s.d1, d1
+    connect s.k1, k1
+    connect s.a2, a2
+    connect s.e2, e2
+    connect s.d2, d2
+    connect s.k2, k2
+    connect s.ra, ra
+    connect q, s.q
+    connect t.a0, a2
+    connect t.e0, e2
+    connect t.d0, d2
+    connect t.k0, k2
+    connect t.a1, a0
+    connect t.e1, e0
+    connect t.d1, d0
+    connect t.k1, k0
+    connect t.a2, a1
+    connect t.e2, e1
+    connect t.d2, d1
+    connect t.k2, k1
+    connect t.ra, ra
+    connect qb, t.q
+""", None),
+    # S8i-bis: read_write_port più write_port su metà diverse della memoria (lo scontro fra le due è indefinito)
+    "F_RW_E_W": (TESTA + """circuit F_RW_E_W :
+  public module F_RW_E_W :
+    input clock : Clock
+    input a : UInt<2>
+    input b : UInt<2>
+    input d : UInt<8>
+    input e : UInt<8>
+    input en : UInt<1>
+    input wm : UInt<1>
+    input k : UInt<2>
+    input ra : UInt<3>
+    output o : UInt<8>
+    output q : UInt<8>
+    mem m :
+      data-type => UInt<4>[2]
+      depth => 8
+      read-latency => 1
+      write-latency => 1
+      reader => r
+      writer => w
+      readwriter => rw
+      read-under-write => undefined
+    connect m.r.addr, ra
+    connect m.r.en, UInt<1>(1)
+    connect m.r.clk, clock
+    connect q, cat(m.r.data[1], m.r.data[0])
+    connect m.rw.addr, cat(UInt<1>(0), a)
+    connect m.rw.en, en
+    connect m.rw.clk, clock
+    connect m.rw.wmode, wm
+    connect m.rw.wdata[0], bits(d, 3, 0)
+    connect m.rw.wdata[1], bits(d, 7, 4)
+    connect m.rw.wmask[0], bits(k, 0, 0)
+    connect m.rw.wmask[1], bits(k, 1, 1)
+    connect o, cat(m.rw.rdata[1], m.rw.rdata[0])
+    connect m.w.addr, cat(UInt<1>(1), b)
+    connect m.w.en, UInt<1>(1)
+    connect m.w.clk, clock
+    connect m.w.data[0], bits(e, 3, 0)
+    connect m.w.data[1], bits(e, 7, 4)
+    connect m.w.mask[0], UInt<1>(1)
+    connect m.w.mask[1], bits(k, 0, 0)
 """, None),
     "F_ASYNC": (TESTA + """circuit F_ASYNC :
   public module F_ASYNC :

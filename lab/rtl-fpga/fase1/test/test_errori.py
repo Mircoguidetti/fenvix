@@ -142,17 +142,10 @@ CASI = [
      "    connect m.r.clk, clock\n    connect m.r.en, UInt<1>(1)\n    connect m.r.addr, a\n"
      "    connect o, m.r.data\n    connect m.w.clk, clock\n    connect m.w.en, UInt<1>(1)\n"
      "    connect m.w.addr, a\n    connect m.w.data, d\n    connect m.w.mask, UInt<1>(1)\n", "latenza di scrittura"),
-    ("firrtl_due_scrittori", "firrtl",
-     "FIRRTL version 4.0.0\ncircuit T :\n  public module T :\n    input clock : Clock\n"
-     "    input a : UInt<3>\n    input b : UInt<3>\n    input d : UInt<8>\n    output o : UInt<8>\n    mem m :\n"
-     "      data-type => UInt<8>\n      depth => 8\n      read-latency => 1\n      write-latency => 1\n"
-     "      reader => r\n      writer => w1\n      writer => w2\n      read-under-write => undefined\n"
-     "    connect m.r.clk, clock\n    connect m.r.en, UInt<1>(1)\n    connect m.r.addr, a\n"
-     "    connect o, m.r.data\n"
-     "    connect m.w1.clk, clock\n    connect m.w1.en, UInt<1>(1)\n    connect m.w1.addr, a\n"
-     "    connect m.w1.data, d\n    connect m.w1.mask, UInt<1>(1)\n"
-     "    connect m.w2.clk, clock\n    connect m.w2.en, UInt<1>(1)\n    connect m.w2.addr, b\n"
-     "    connect m.w2.data, d\n    connect m.w2.mask, UInt<1>(1)\n", "più porte che scrivono"),
+    # S8i-bis (revisore giro 12): porte che scrivono con clock diversi nel modulo (uguali solo dopo l'appiattimento)
+    ("firrtl_scrittori_con_clock_diversi", "firrtl",
+     'FIRRTL version 4.0.0\ncircuit V :\n  module Sub :\n    input ca : Clock\n    input cb : Clock\n    input a0 : UInt<2>\n    input d0 : UInt<8>\n    input a1 : UInt<2>\n    input d1 : UInt<8>\n    input a2 : UInt<2>\n    input d2 : UInt<8>\n    input ra : UInt<2>\n    output q : UInt<8>\n    mem mm :\n      data-type => UInt<8>\n      depth => 4\n      read-latency => 0\n      write-latency => 1\n      reader => r\n      writer => w0\n      writer => w1\n      writer => w2\n      read-under-write => undefined\n    connect mm.r.addr, ra\n    connect mm.r.en, UInt<1>(1)\n    connect mm.r.clk, ca\n    connect q, mm.r.data\n    connect mm.w0.addr, a0\n    connect mm.w0.en, UInt<1>(1)\n    connect mm.w0.clk, ca\n    connect mm.w0.data, d0\n    connect mm.w0.mask, UInt<1>(1)\n    connect mm.w1.addr, a1\n    connect mm.w1.en, UInt<1>(1)\n    connect mm.w1.clk, cb\n    connect mm.w1.data, d1\n    connect mm.w1.mask, UInt<1>(1)\n    connect mm.w2.addr, a2\n    connect mm.w2.en, UInt<1>(1)\n    connect mm.w2.clk, ca\n    connect mm.w2.data, d2\n    connect mm.w2.mask, UInt<1>(1)\n  public module V :\n    input clock : Clock\n    input a0 : UInt<2>\n    input d0 : UInt<8>\n    input a1 : UInt<2>\n    input d1 : UInt<8>\n    input a2 : UInt<2>\n    input d2 : UInt<8>\n    input ra : UInt<2>\n    output q : UInt<8>\n    inst s of Sub\n    connect s.ca, clock\n    connect s.cb, clock\n    connect s.a0, a0\n    connect s.d0, d0\n    connect s.a1, a1\n    connect s.d1, d1\n    connect s.a2, a2\n    connect s.d2, d2\n    connect s.ra, ra\n    connect q, s.q\n',
+     "valori di clock diversi"),
     ("firrtl_memoria_con_file_iniziale", "firrtl",
      "FIRRTL version 4.0.0\ncircuit T :%[[{\"class\":\"firrtl.annotations.MemoryFileInlineAnnotation\","
      "\"target\":\"~T|T>m\",\"filename\":\"/tmp/test_errori/m.hex\",\"hexOrBinary\":\"h\"}]]\n"

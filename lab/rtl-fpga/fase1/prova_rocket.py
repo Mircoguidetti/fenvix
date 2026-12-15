@@ -43,6 +43,26 @@ class BancoReset:
         return {}  # il banco non legge le uscite
 
 
+def controllo_atteso(n=48):
+    """S8h: lo stesso calcolo di rocket/prova/main.c, in Python (aritmetica a 32 bit)."""
+    m = 0xFFFFFFFF
+    x, a = 12345, []
+    for _ in range(n):
+        x = (x * 1103515245 + 12345) & m
+        a.append(x >> 7)
+    a.sort()
+    s = 0
+    for i, v in enumerate(a):
+        s = (s * 31 + (v ^ (v // (i + 1))) + v % 97) & m
+    cont = 7
+    for v in a:
+        cont = (cont + (v & 0xFF)) & m
+    return s ^ cont
+
+
+MEMORIA_MMIO = "mmio_mem/srams/mem"  # SimAXIMem sulla porta MMIO (0x60000000, 4 KB, parole da 64 bit)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--fir", required=True)
@@ -52,6 +72,8 @@ def main():
     p.add_argument("--reset", type=int, default=20)
     p.add_argument("--modo", default="generato")
     p.add_argument("--lavoro", default="/tmp/prova_rocket")
+    p.add_argument("--controllo", action="store_true",
+                   help="S8h: la ROM ha il programma di prova; alla fine controlla il valore scritto in MMIO")
     a = p.parse_args()
     os.makedirs(a.lavoro, exist_ok=True)
 
@@ -82,6 +104,14 @@ def main():
     with open(os.path.join(a.lavoro, "hash.txt"), "w") as reg:
         r = confronta(it, vl0, vl1, fnx, a.top, banco, a.cicli, "firrtl", registro=reg, nomi=nomi)
     t_sim = time.time() - t0
+    esito_prog = None
+    if a.controllo:
+        parole = it.stato()[MEMORIA_MMIO]
+        fine, valore = parole[0] & 0xFFFFFFFF, parole[0] >> 32
+        atteso = controllo_atteso()
+        esito_prog = (f"programma di prova: segno di fine {fine:#x} (atteso 0xc0ffee01), valore di controllo "
+                      f"{valore:#x} (atteso da Python {atteso:#x}), mcycle {parole[2] & 0xFFFFFFFF}, "
+                      f"minstret {parole[2] >> 32} (ultimo giro, dopo il secondo reset)")
     righe = [
         f"Rocket {a.top} da {a.fir}, modo interprete {a.modo}",
         f"FNX-IR: {len(fnx.nodi)} operazioni, {len(fnx.regs)} registri, {len(fnx.mems)} memorie (MISURATO)",
@@ -97,9 +127,13 @@ def main():
         f"tempi (MISURATO, questa macchina): conversione {t_conv:.1f} s, Verilator {t_vl:.1f} s, "
         f"confronto {t_sim:.1f} s ({r['cicli'] / t_sim:.0f} cicli/s per i tre simulatori insieme)",
     ]
+    if esito_prog:
+        righe.append(esito_prog)
     testo_r = "\n".join(righe) + "\n"
     open(os.path.join(a.lavoro, "risultato.txt"), "w").write(testo_r)
     print(testo_r)
+    if a.controllo and not (fine == 0xC0FFEE01 and valore == atteso):
+        sys.exit(1)
 
 
 if __name__ == "__main__":
