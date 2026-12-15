@@ -73,6 +73,13 @@ def _togli_commenti_e_stringhe(t, tieni_stringhe=False):
             j = t.find("*/", i + 2)
             i = n if j < 0 else j + 2
             out.append(" ")
+        elif t[i] == "\\":
+            # identificatore "escaped" del Verilog: da \ fino al primo spazio, può contenere " e //
+            j = i
+            while j < n and not t[j].isspace():
+                j += 1
+            out.append("_esc_")
+            i = j
         elif t[i] == '"':
             j = i + 1
             while j < n and t[j] != '"':
@@ -111,39 +118,25 @@ def porte_con_valore_iniziale(testo):
     return trovati
 
 
-def _file_con_inclusi(file_v):
-    """I file dati più quelli inclusi con `include "..." (cercati nella cartella del file che include), ricorsivo."""
-    visti, coda = [], [os.path.abspath(x) for x in file_v]
-    while coda:
-        fv = coda.pop(0)
-        if fv in visti:
-            continue
-        visti.append(fv)
-        with open(fv, errors="replace") as f:
-            testo = _togli_commenti_e_stringhe(f.read(), tieni_stringhe=True)
-        for m in re.finditer(r'`include\b\s*(\S*)', testo):
-            if not m.group(1).startswith('"'):
-                raise ErroreConversione(f"{fv}: `include con un nome che non è una stringa ({m.group(1)[:40]}): "
-                                        f"non si possono controllare le porte del file incluso (Q2)")
-        for nome in re.findall(r'`include\s*"([^"]+)"', testo):
-            cand = os.path.join(os.path.dirname(fv), nome)
-            if os.path.exists(cand):
-                coda.append(os.path.abspath(cand))
-            else:
-                raise ErroreConversione(f"{fv}: file incluso {nome} non trovato accanto al file (Q2: serve per "
-                                        f"controllare le porte)")
-    return visti
+def _preprocessa(file_v, definizioni):
+    """Q2c: testo dopo il preprocessore di Verilator (non modificato): include, macro e define già espansi,
+    commenti tolti. Così il controllo delle porte vede il testo che vede circt-verilog."""
+    base = os.environ.get("FNX_STRUMENTI", "/home/claude/strumenti")
+    cartelle = sorted({os.path.dirname(os.path.abspath(x)) for x in file_v})
+    return _esegui([os.path.join(base, "inst", "bin", "verilator"), "-E", "-P",
+                    *[f"+incdir+{c}" for c in cartelle], *[f"-D{d}" for d in definizioni],
+                    *[os.path.abspath(x) for x in file_v]])
 
 
 def mlir_da_verilog(file_v, top, definizioni=()):
-    for fv in _file_con_inclusi(file_v):
-        with open(fv, errors="replace") as f:
-            trovati = porte_con_valore_iniziale(f.read())
-        if trovati:
-            raise ErroreConversione(
-                f"{fv}: porta con valore iniziale ({'; '.join(trovati)}). circt-verilog perde questo valore: "
-                f"dichiarare il registro nel corpo del modulo con il suo valore (Q2)")
+    trovati = porte_con_valore_iniziale(_preprocessa(file_v, definizioni))
+    if trovati:
+        raise ErroreConversione(
+            f"porta con valore iniziale ({'; '.join(trovati)}; righe del testo dopo il preprocessore). circt-verilog "
+            f"perde questo valore: dichiarare il registro nel corpo del modulo con il suo valore (Q2)")
+    cartelle = sorted({os.path.dirname(os.path.abspath(x)) for x in file_v})
     hw = _esegui([_strumento("circt-verilog"), "--ir-hw", "--mlir-print-debuginfo", f"--top={top}",
+                  *[f"-I{c}" for c in cartelle], *[f"--isystem={c}" for c in cartelle],
                   *[f"-D{d}" for d in definizioni], *file_v])
     pulito, tolte = togli_coroutine_vuote(hw)
     generico = _esegui([_strumento("circt-opt"), *PASSI_CIRCT_OPT, "--mlir-print-op-generic",

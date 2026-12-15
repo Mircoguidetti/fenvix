@@ -27,7 +27,13 @@ CASI = [
      "  always @(posedge clk) q <= q + a;\nendmodule\n", "porta con valore iniziale"),
     ("include_con_macro", "verilog",
      "`define INC \"porte.vh\"\nmodule T(input clk, input [7:0] a,\n`include `INC\n);\n"
-     "  always @(posedge clk) q <= q + a;\nendmodule\n", "nome che non è una stringa"),
+     "  always @(posedge clk) q <= q + a;\nendmodule\n", "porta con valore iniziale"),
+    ("valore_spezzato_in_file_incluso", "verilog",
+     "module T(input clk, input [7:0] a, output reg [7:0] q\n`include \"valore.vh\"\n);\n"
+     "  always @(posedge clk) q <= q + a;\nendmodule\n", "porta con valore iniziale"),
+    ("identificatore_escaped_con_virgolette", "verilog",
+     "module T(clk, a, q);\n  input clk; input [7:0] a;\n  wire \\x\" = 1'b0;\n  output reg [7:0] q = 8'd33;\n"
+     "  wire \\y\" = 1'b1;\n  always @(posedge clk) q <= q + a;\nendmodule\n", "porta con valore iniziale"),
     ("due_clock", "verilog",
      "module T(input c1, input c2, input a, output reg q1, output reg q2);\n"
      "  always @(posedge c1) q1 <= a;\n  always @(posedge c2) q2 <= a;\nendmodule\n", "due domini di clock"),
@@ -85,6 +91,8 @@ def main():
     os.makedirs(lavoro, exist_ok=True)
     open(os.path.join(lavoro, "m.hex"), "w").write("aa\nbb\ncc\ndd\n")
     open(os.path.join(lavoro, "porte.vh"), "w").write("output reg [7:0] q = 8'd33\n")
+    open(os.path.join(lavoro, "valore.vh"), "w").write(" = 8'd33\n")
+    open(os.path.join(lavoro, "vuoto.vh"), "w").write("// niente\n")
     esito, falliti = [], 0
     for nome, strada, testo, atteso in CASI:
         f = os.path.join(lavoro, nome + (".v" if strada == "verilog" else ".fir"))
@@ -105,6 +113,23 @@ def main():
             else:
                 esito.append(f"ok       {nome}: {primo[:150]}")
         print(esito[-1], flush=True)
+    # Verilog valido che deve passare (niente falsi errori del controllo Q2)
+    validi = {"stringa_con_include": "module T(input clk, input [7:0] a, output reg [7:0] q);\n"
+                                     "  localparam [8*20-1:0] S = \"usa `include <x.vh>\";\n"
+                                     "  always @(posedge clk) q <= q + a;\nendmodule\n",
+              "include_con_parentesi_angolari": "`include <vuoto.vh>\nmodule T(input clk, input [7:0] a, "
+                                                "output reg [7:0] q);\n  always @(posedge clk) q <= q + a;\n"
+                                                "endmodule\n"}
+    for nome, testo in validi.items():
+        f = os.path.join(lavoro, nome + ".v")
+        open(f, "w").write(testo)
+        try:
+            converti.converti_testo(converti.mlir_da_verilog([f], "T")[0], "verilog")
+            esito.append(f"ok       {nome}: accettato")
+        except converti.ErroreConversione as e:
+            esito.append(f"FALLITO  {nome}: errore su Verilog valido: {str(e)[:120]}")
+            falliti += 1
+        print(esito[-1])
     # avvisi attesi (la conversione riesce, ma deve dire che c'è un rischio): lettura con indice più largo (H6)
     f = os.path.join(lavoro, "indice_largo.v")
     open(f, "w").write("module T(input clk, input [4:0] a, input [3:0] wa, input [7:0] d, input we, output [7:0] o);\n"
@@ -117,7 +142,7 @@ def main():
         esito.append(f"FALLITO  indice_largo: manca l'avviso H6 ({rapporto['avvisi']})")
         falliti += 1
     print(esito[-1])
-    esito.append(f"{len(CASI) + 1 - falliti} su {len(CASI) + 1} casi con l'errore o l'avviso atteso")
+    esito.append(f"{len(CASI) + len(validi) + 1 - falliti} su {len(CASI) + len(validi) + 1} casi con l'errore o l'avviso atteso")
     print(esito[-1])
     open(os.path.join(lavoro, "risultato.txt"), "w").write("\n".join(esito) + "\n")
     return 1 if falliti else 0

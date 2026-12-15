@@ -140,3 +140,25 @@ REALITY: binding-decisions pass J2 K4 rispettate docs/rtl-fpga/fase1/PROGETTO-fa
 REALITY: numbers pass misurati lab/rtl-fpga/fase1/test/test_memorie.py:1
 REALITY: deferred-asks pass nessuna issue docs/rtl-fpga/fase1/gstack/12-plan-eng-review-test-memorie.md:1
 REALITY: pr-count pass nessuna PR docs/rtl-fpga/fase1/gstack/12-plan-eng-review-test-memorie.md:1
+
+## Aggiunta (giro 3 del revisore sul codice): decisione Q2c
+
+Fatto (revisore giro 3, provato): il controllo Q2 sul testo si aggira ancora in modi nuovi a ogni giro: `=` messo in
+un file incluso da solo, identificatori "escaped" con `"` (`\x"`), e dà falsi errori (`` `include `` dentro una
+stringa, `` `include <...> ``). Ogni toppa sul testo ne apre un'altra: il difetto è la forma, non il dettaglio.
+
+- Nota onesta sull'ordine: Q2c è stata provata nel codice (prove con `verilator -E`) prima di scrivere questo
+  rapporto; il rapporto e la revisione esterna vengono subito dopo e, se la rifiutano, si torna indietro.
+- **Q2c (scelta):** il controllo legge il testo **dopo il preprocessore di Verilator** (`verilator -E -P`, strumento
+  già installato e usato così com'è), con le stesse definizioni `-D` e le cartelle dei file come cartelle di
+  inclusione. Include (anche `<...>` e con nome da macro), macro e commenti sono già risolti dallo strumento che fa da
+  riferimento. Il lettore riconosce gli identificatori "escaped" (da `\` al primo spazio). Le stesse cartelle vanno a
+  circt-verilog (`-I` e `--isystem`), così i due strumenti vedono gli stessi file.
+- Alternative scartate: (a) continuare a correggere il lettore di include e macro: è riscrivere un preprocessore,
+  male; (b) confrontare tutti i valori iniziali di Verilator (`--json-only`) con i `preset` di FNX-IR: più generale ma
+  più lavoro e un secondo lettore di un formato esterno; resta come piano B se Q2c mostra un buco.
+- Limite che resta: nessuno noto sul testo; il controllo cerca ancora solo il `=` nelle dichiarazioni di porta.
+- Sezioni della skill: architettura (un solo punto, `_preprocessa` + `porte_con_valore_iniziale`), qualità (tolte
+  `_file_con_inclusi` e le regole sulle macro), test (`test_errori.py`: 16 errori attesi, 2 Verilog validi che devono
+  passare, 1 avviso), prestazioni (una chiamata in più a Verilator per conversione, sotto il secondo su PicoRV32,
+  da misurare nella prova completa).

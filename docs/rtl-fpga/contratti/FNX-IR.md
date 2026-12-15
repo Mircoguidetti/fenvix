@@ -115,9 +115,9 @@ anche il valore predefinito di un ingresso SystemVerilog dà errore); qualsiasi 
 Limiti noti dichiarati:
 - Sulla strada firtool non esiste `preset` (firtool 1.165 non conosce `PresetAnnotation`, MISURATO): i registri senza
   reset partono da 0 in FNX-IR e da X in Verilog (confronto libero su quei bit, decisione P1).
-- Il controllo Q2 è sul testo dei file dati e dei file inclusi con `` `include "..." `` (cercati nella cartella del
-  file che include; se non ci sono, errore; un `` `include `` con un nome dato da una macro è un errore): una porta
-  con valore scritta dentro una macro `` `define `` non si vede.
+- Il controllo Q2 legge il testo dopo il preprocessore di Verilator (`verilator -E -P`, con le stesse `-D` e le
+  cartelle dei file come cartelle di inclusione): include e macro sono già espansi. Le stesse cartelle vanno a
+  circt-verilog (`-I`, `--isystem`).
 - Valori X del Verilog (`'bx`, `full_case`, letture fuori misura): CIRCT sceglie un valore; FNX-IR segue CIRCT. Il
   confronto con Verilator è stretto sui bit che i due Verilator (x-assign 0 e 1) danno uguali (P1). Un bit X che
   Verilator risolve sempre allo stesso valore (per esempio una lettura fuori misura) resta stretto: può dare un falso
