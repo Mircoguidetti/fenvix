@@ -83,8 +83,6 @@ class NomiFirtool:
 def leggi(file_fir, file_annotazioni=None, ignora_sconosciute=False):
     """Chiama firtool con le stesse opzioni del Verilog dato a Verilator, più --ir-verilog in forma generica."""
     import converti
-    testo = converti._esegui([converti._strumento("firtool"), file_fir,
-                              *converti.opzioni_annotazioni(file_annotazioni, ignora_sconosciute),
-                              "--lowering-options=disallowPackedArrays", "--ir-verilog",
-                              "--mlir-print-op-generic"])
+    testo = converti._esegui(converti.comando_firtool(file_fir, file_annotazioni, ignora_sconosciute,
+                                                      "--ir-verilog", "--mlir-print-op-generic"))
     return NomiFirtool(testo)

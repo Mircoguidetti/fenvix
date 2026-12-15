@@ -46,6 +46,7 @@ Q2d 12:30, MISURATO da git); dalle righe 18 in poi l'orario è quello di `gstack
 | 33 | 14:35 | plan-eng-review | S8e: tabelle costanti (`hw.aggregate_constant`) trovate in Rocket piccolo, tradotte come `hw.array_create` | S8e | revisore giro 5: PULITO (1 BASSO: campi true/false e senza `: iW`, aggiunti al piano e ai test) | 6 min + revisore 1 min |
 | 34 | 14:45 | plan-eng-review | S8f: porte di lettura che non servono a niente (2 in Rocket piccolo) scartate e contate | S8f | revisore giro 6: PULITO (1 MEDIO: test da rifare con due istanze, fatto) | 5 min + revisore 2 min |
 | 35 | 14:55 | plan-eng-review | S8g: nomi cambiati da firtool (parole riservate) letti da `hw.verilogName` per il confronto | S8g | revisore giro 7: PULITO (1 MEDIO: nomi doppi nello stesso modulo; 1 BASSO: istanza `c_ext` dell'utente; corretti con test) | 8 min + revisore 2,5 min |
+| 36 | 15:40 | review (full, --all-specialists) | codice S8c-bis..S8g e `prova_rocket.py` (`83a5672..`) | correzioni dei rilievi (rapporto 18) | 11 specialisti: 0 critici, 8 INFO corretti; revisore giro 8: PULITO (0 rilievi); Rocket piccolo uguale a Verilator | 50 min + revisore 9 min |
 
 Rapporti completi: `docs/rtl-fpga/fase1/gstack/`.
 

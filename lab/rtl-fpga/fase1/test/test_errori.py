@@ -182,11 +182,13 @@ CASI = [
     ("reset_asincrono_su_array", "verilog",
      "module T(input clk, input rst, input [7:0] a, input i, output [7:0] o);\n  reg [7:0] m [0:1];\n"
      "  always @(posedge clk or posedge rst) if (rst) begin m[0] <= 0; m[1] <= 0; end else m[i] <= a;\n"
-     "  assign o = m[0];\nendmodule\n", "reset asincrono"),
+     "  assign o = m[0];\nendmodule\n", "registro-array"),
     ("firrtl_reset_asincrono_non_costante", "firrtl",
      "FIRRTL version 4.0.0\ncircuit T :\n  public module T :\n    input clock : Clock\n"
      "    input reset : AsyncReset\n    input a : UInt<8>\n    input b : UInt<8>\n    output o : UInt<8>\n"
-     "    regreset r : UInt<8>, clock, reset, b\n    connect r, a\n    connect o, r\n", ""),
+     "    regreset r : UInt<8>, clock, reset, b\n    connect r, a\n    connect o, r\n",
+     "not driven with a constant value"),  # lo ferma firtool prima del convertitore; il controllo nostro è provato
+                                           # sulla strada FIRRTL più sotto (MLIR cambiato a mano)
 ]
 
 # S8d: FIRRTL con un'annotazione che firtool non conosce
@@ -367,7 +369,38 @@ def main():
                 esito.append(f"FALLITO  {nome}: errore diverso: {str(e)[:150]}")
                 falliti += 1
         print(esito[-1])
-    esito.append(f"{len(CASI) + len(validi) + 7 - falliti} su {len(CASI) + len(validi) + 7} casi con l'esito atteso")
+    # S8c-bis sulla strada FIRRTL: MLIR di firtool con il reset asincrono cambiato a mano (firtool non lo produce)
+    f_as = os.path.join(lavoro, "asincrono.fir")
+    open(f_as, "w").write("FIRRTL version 4.0.0\ncircuit T :\n  public module T :\n    input clock : Clock\n"
+                          "    input reset : AsyncReset\n    input a : UInt<8>\n    input b : UInt<8>\n"
+                          "    output o : UInt<8>\n    regreset r : UInt<8>, clock, reset, UInt<8>(5)\n"
+                          "    connect r, a\n    connect o, r\n")
+    mlir_as, _ = converti.mlir_da_firrtl(f_as)
+    converti.converti_testo(mlir_as, "firrtl")  # la forma giusta passa
+    operandi = '"seq.firreg"(%arg3, %arg1, %arg2, %0)'
+    asincroni_sbagliati = {"firrtl_mlir_valore_non_costante": ('"seq.firreg"(%arg3, %arg1, %arg2, %arg4)',
+                                                              "valore di reset asincrono non costante"),
+                           "firrtl_mlir_reset_non_porta": ('"seq.firreg"(%arg3, %arg1, %0, %0)',
+                                                          "non preso direttamente da un ingresso")}
+    for nome, (dopo, atteso) in asincroni_sbagliati.items():
+        if mlir_as.count(operandi) != 1:
+            esito.append(f"FALLITO  {nome}: forma del registro nel MLIR cambiata, prova da rifare")
+            falliti += 1
+            print(esito[-1])
+            continue
+        try:
+            converti.converti_testo(mlir_as.replace(operandi, dopo), "firrtl")
+            esito.append(f"FALLITO  {nome}: la conversione è riuscita, doveva fermarsi")
+            falliti += 1
+        except converti.ErroreConversione as e:
+            if atteso in str(e) and "S8c-bis" in str(e):
+                esito.append(f"ok       {nome}: {str(e)[:150]}")
+            else:
+                esito.append(f"FALLITO  {nome}: errore diverso: {str(e)[:150]}")
+                falliti += 1
+        print(esito[-1])
+    # ogni prova scrive una riga in esito: il totale si conta, non si scrive a mano
+    esito.append(f"{len(esito) - falliti} su {len(esito)} casi con l'esito atteso")
     print(esito[-1])
     open(os.path.join(lavoro, "risultato.txt"), "w").write("\n".join(esito) + "\n")
     return 1 if falliti else 0

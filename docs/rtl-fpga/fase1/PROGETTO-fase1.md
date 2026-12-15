@@ -82,8 +82,9 @@ forma di array ferma il convertitore con errore. I nomi delle porte vengono da `
 (F4). Valore iniziale dei registri: l'attributo `preset` di `seq.firreg` se c'è (`reg [7:0] r = 5` e `initial r = 7`
 danno `preset`, verificato dal revisore, K2), altrimenti 0 (in Verilog è X; Verilator si lancia con `--x-initial 0 --x-assign 0`, opzioni
 verificate nella v5.054) (F2). Reset: `seq.firreg` con reset sincrono diventa `mux(reset, valore, dato)`;
-con reset asincrono (`isAsync`) il convertitore v0 si ferma con errore (G4): il caso di Rocket (modulo di debug) si
-decide in S8. Casi limite: spostamento ≥ larghezza dà 0 (`shrs`: tutti uguali al bit di segno);
+con reset asincrono (`isAsync`) il convertitore v0 si fermava con errore (G4); superato da S8c-bis
+(`gstack/17-plan-eng-review-S8-rocket.md`, contratto FNX-IR §4-5): accettato solo se il reset è direttamente una porta
+di ingresso di 1 bit attiva alta e il valore è costante, ogni altra forma si ferma. Casi limite: spostamento ≥ larghezza dà 0 (`shrs`: tutti uguali al bit di segno);
 divisione per zero dà il valore che dà Verilator, fissato dal test di S9 (non ferma l'interprete: CIRCT
 calcola la divisione anche quando il risultato è scartato da un `mux`, verificato dal revisore; K4) (F7). Una sola tabella delle
 operazioni (`ops.py`) usata da convertitore, interprete e divisore (F6).

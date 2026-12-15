@@ -57,8 +57,7 @@ def main():
 
     t0 = time.time()
     sv = os.path.join(a.lavoro, "rocket.sv")
-    converti._esegui([converti._strumento("firtool"), a.fir, *converti.opzioni_annotazioni(a.anno, True),
-                      "--lowering-options=disallowPackedArrays", "-o", sv])
+    converti._esegui(converti.comando_firtool(a.fir, a.anno, True, "-o", sv))
     testo, info = converti.mlir_da_firrtl(a.fir, a.anno, ignora_sconosciute=True)
     fnx, rapporto = converti.converti_testo(testo, "firrtl")
     nomi = nomi_firtool.leggi(a.fir, a.anno, ignora_sconosciute=True)  # S8g

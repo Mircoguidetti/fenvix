@@ -6,7 +6,7 @@ sbagliato in silenzio.
 
 Uso da riga di comando:
   python3 -I converti.py verilog --top NOME file.v [file.v ...] -o uscita.fnx
-  python3 -I converti.py firrtl file.fir -o uscita.fnx
+  python3 -I converti.py firrtl file.fir [--annotazioni file.anno.json [--ignora-annotazioni-sconosciute]] -o uscita.fnx
   python3 -I converti.py mlir file.mlir -o uscita.fnx      (MLIR generico già pronto, per i test)
 """
 import os
@@ -321,19 +321,23 @@ def opzioni_annotazioni(file_annotazioni=None, ignora_sconosciute=False):
 
 def classi_annotazioni(file_annotazioni):
     """S8d: conteggio delle annotazioni per classe, per il rapporto."""
+    import collections
     import json
     with open(file_annotazioni) as f:
         dati = json.load(f)
-    conto = {}
-    for a in dati if isinstance(dati, list) else []:
-        k = a.get("class", "(senza classe)") if isinstance(a, dict) else "(non oggetto)"
-        conto[k] = conto.get(k, 0) + 1
-    return conto
+    return dict(collections.Counter(a.get("class", "(senza classe)") if isinstance(a, dict) else "(non oggetto)"
+                                    for a in (dati if isinstance(dati, list) else [])))
+
+
+def comando_firtool(file_fir, file_annotazioni=None, ignora_sconosciute=False, *altre):
+    """Riga di comando di firtool con le opzioni comuni a tutte le chiamate (convertitore, Verilog per Verilator,
+    nomi del banco S8g): così le opzioni non possono divergere (S8d)."""
+    return [_strumento("firtool"), file_fir, *opzioni_annotazioni(file_annotazioni, ignora_sconosciute),
+            "--lowering-options=disallowPackedArrays", *altre]
 
 
 def mlir_da_firrtl(file_fir, file_annotazioni=None, ignora_sconosciute=False):
-    hw = _esegui([_strumento("firtool"), file_fir, *opzioni_annotazioni(file_annotazioni, ignora_sconosciute),
-                  "--ir-hw", "--lowering-options=disallowPackedArrays", "--mlir-print-debuginfo"])
+    hw = _esegui(comando_firtool(file_fir, file_annotazioni, ignora_sconosciute, "--ir-hw", "--mlir-print-debuginfo"))
     generico = _esegui([_strumento("circt-opt"), "--hw-flatten-modules", "--mlir-print-op-generic",
                         "--mlir-print-debuginfo"], hw)
     info = {}
@@ -458,6 +462,9 @@ class Convertitore:
             if op.nome == "seq.firreg":
                 self._usa_clock(op.operandi[1], f"registro alla riga {op.riga}")
                 asincrono = L.ha_parola(op.proprieta, "isAsync")
+                if asincrono and L.larghezza(op.tipi_out[0]) is None:
+                    raise ErroreConversione(f"registro-array {L.prop(op.proprieta, 'name')} con reset asincrono: "
+                                            f"non supportato in v0 (S8c-bis)")
                 if asincrono:
                     self._controlla_reset_asincrono(op)
                 nome = (L.prop(op.proprieta, "name") or "").strip('"')
@@ -488,8 +495,6 @@ class Convertitore:
                 arr = L.tipo_array(tipo)
                 if arr is None:
                     raise ErroreConversione(f"registro {nome} di tipo {tipo} non supportato")
-                if asincrono:
-                    raise ErroreConversione(f"registro-array {nome} con reset asincrono: non supportato in v0")
                 if L.prop(op.proprieta, "preset"):
                     raise ErroreConversione(f"registro-array {nome} con valore iniziale: non supportato in v0")
                 if len(op.operandi) != 2:

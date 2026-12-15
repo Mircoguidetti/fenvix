@@ -560,10 +560,7 @@ class BancoGenerico:
 
 
 def firtool_sv(f_fir, anno, f_sv):
-    cmd = [converti._strumento("firtool"), f_fir, "--lowering-options=disallowPackedArrays", "-o", f_sv]
-    if anno:
-        cmd += ["--annotation-file", anno]
-    converti._esegui(cmd)
+    converti._esegui(converti.comando_firtool(f_fir, anno, False, "-o", f_sv))
 
 
 # Nomi che restano X in Verilator per tutta la prova, per scelta del caso (registri senza reset né valore iniziale).
