@@ -185,7 +185,8 @@ Limiti noti dichiarati:
   In quel caso il valore è uguale a Verilator (l'obiettivo della fase 1) ma può essere diverso da quello che chiede lo
   standard: una selezione `a[n +: 4]` o `a[n -: 4]` in parte fuori dal vettore dà per IEEE 1800 §11.5.1 i bit dentro
   e X per gli altri. Se CIRCT e Verilator danno lo stesso valore il confronto passa; altrimenti si ferma. Su
-  `input [7:0] a` (revisore esterno giro 27, MISURATO, n costante e variabile): con indice di 3 bit passano tutti i
-  casi `+:` e `-:`; con indice di 4 bit passano `+:` in parte fuori (n = 5..7) e `-:` in parte fuori sopra
+  `input [7:0] a` (revisori esterni giri 27 e 28, MISURATO, n variabile o costante passata da un filo
+  `wire [W-1:0] n = K`): con indice di 3 bit passano tutti i casi `+:` e `-:`; con indice di 4 bit passano `+:` in parte fuori (n = 5..7) e `-:` in parte fuori sopra
   (n = 8..10), si fermano `-:` in parte fuori sotto (n = 0..2) e le selezioni tutte fuori. Nessun valore diverso da
-  Verilator è accettato. Limite dichiarato: FNX-IR segue CIRCT, il riferimento del progetto è Verilator.
+  Verilator è accettato. Con n numero scritto o `localparam`, ogni selezione in parte o tutta fuori si ferma già
+  nella conversione (circt-verilog: errore `-Wrange-oob`, MISURATO giro 28). Limite dichiarato: FNX-IR segue CIRCT, il riferimento del progetto è Verilator.

@@ -169,3 +169,8 @@ revisore nuovo, giro 27):
 - BASSO: `risultati/installa-rocket.txt` contava le righe di uscita di diff (86, 94) invece delle righe diverse
   (40, 44). Corretto.
 Le correzioni vanno a un revisore nuovo (giro 28).
+
+### Giro 28 (istanza nuova): PULITO, 0 CRITICI, 0 ALTI, 0 MEDI, 1 BASSO
+Il revisore ha rifatto 112 casi: la tabella del §5 è vera per n variabile o costante passata da un filo; il conteggio
+40/44 è vero. BASSO (provato): con n numero scritto o `localparam` ogni selezione fuori si ferma già in circt-verilog
+(`-Wrange-oob`), il testo non lo diceva. Corretto nel contratto §5; va a un revisore nuovo (giro 29).
