@@ -85,7 +85,9 @@ Note:
 - `memr` con indirizzo fuori misura: fuori dal supporto v0 (nel Verilog il valore è X). Il convertitore dà un avviso
   (J3, H6) quando l'indice è più largo della profondità, e anche quando circt-verilog ha già ristretto un indice
   Verilog più largo (forma `mux(c, extract(x), costante)`): lì CIRCT sceglie una parola e Verilator può sceglierne
-  un'altra.
+  un'altra. Lo stesso avviso vale per le scritture: nel Verilog una scrittura fuori misura si ignora, ma
+  circt-verilog la porta su un indirizzo valido; FNX-IR segue CIRCT, quindi il risultato può differire da Verilator
+  (fuori dal supporto v0; il banco lo ferma come differenza).
 
 ## 4. Da dove viene (convertitore)
 
@@ -114,7 +116,8 @@ Limiti noti dichiarati:
 - Sulla strada firtool non esiste `preset` (firtool 1.165 non conosce `PresetAnnotation`, MISURATO): i registri senza
   reset partono da 0 in FNX-IR e da X in Verilog (confronto libero su quei bit, decisione P1).
 - Il controllo Q2 è sul testo dei file dati e dei file inclusi con `` `include "..." `` (cercati nella cartella del
-  file che include; se non ci sono, errore): una porta con valore scritta dentro una macro `` `define `` non si vede.
+  file che include; se non ci sono, errore; un `` `include `` con un nome dato da una macro è un errore): una porta
+  con valore scritta dentro una macro `` `define `` non si vede.
 - Valori X del Verilog (`'bx`, `full_case`, letture fuori misura): CIRCT sceglie un valore; FNX-IR segue CIRCT. Il
   confronto con Verilator è stretto sui bit che i due Verilator (x-assign 0 e 1) danno uguali (P1). Un bit X che
   Verilator risolve sempre allo stesso valore (per esempio una lettura fuori misura) resta stretto: può dare un falso

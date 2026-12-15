@@ -1,6 +1,8 @@
 ok       porta_ansi_con_valore: /tmp/test_errori/porta_ansi_con_valore.v: porta con valore iniziale (riga 1: input clk, input [7:0] a, output reg [7:0] r =; riga 1: input [7:0] a, ou
 ok       porta_non_ansi_con_valore: /tmp/test_errori/porta_non_ansi_con_valore.v: porta con valore iniziale (riga 3: output reg [7:0] r =). circt-verilog perde questo valore: dichiarare 
 ok       porta_con_valore_in_file_incluso: /tmp/test_errori/porte.vh: porta con valore iniziale (riga 1: output reg [7:0] q =). circt-verilog perde questo valore: dichiarare il registro nel cor
+ok       include_dopo_commento_strano: /tmp/test_errori/porte.vh: porta con valore iniziale (riga 1: output reg [7:0] q =). circt-verilog perde questo valore: dichiarare il registro nel cor
+ok       include_con_macro: /tmp/test_errori/include_con_macro.v: `include con un nome che non è una stringa (`INC): non si possono controllare le porte del file incluso (Q2)
 ok       due_clock: registro alla riga 10: due domini di clock (c1 e c2): non supportato in v0
 ok       reset_asincrono: registro "q" con reset asincrono: non supportato in v0 (G4)
 ok       anello_combinatorio: anello combinatorio che passa da %1 (riga MLIR 8)
@@ -12,4 +14,4 @@ ok       firrtl_due_scrittori: memoria m con più porte che scrivono: non suppor
 ok       firrtl_memoria_con_file_iniziale: memoria m con contenuto iniziale da file (#seq.firmem.init<"/tmp/test_errori/m.hex", false, true>): non supportato in v0
 ok       firrtl_reset_asincrono: registro "r" con reset asincrono: non supportato in v0 (G4)
 ok       indice_largo: avviso H6 presente
-14 su 14 casi con l'errore o l'avviso atteso
+16 su 16 casi con l'errore o l'avviso atteso

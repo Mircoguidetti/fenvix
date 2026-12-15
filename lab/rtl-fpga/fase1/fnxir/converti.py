@@ -61,7 +61,9 @@ def togli_coroutine_vuote(testo):
     return "\n".join(righe), tolte
 
 
-def _togli_commenti_e_stringhe(t):
+def _togli_commenti_e_stringhe(t, tieni_stringhe=False):
+    """Toglie i commenti // e /* */ leggendo il testo in ordine (un /* dentro un // non apre niente) e, se
+    tieni_stringhe è falso, sostituisce le stringhe con "" (servono intatte per i nomi dei file inclusi)."""
     out, i, n = [], 0, len(t)
     while i < n:
         if t.startswith("//", i):
@@ -75,8 +77,8 @@ def _togli_commenti_e_stringhe(t):
             j = i + 1
             while j < n and t[j] != '"':
                 j += 2 if t[j] == "\\" else 1
+            out.append(t[i:j + 1] if tieni_stringhe else '""')
             i = j + 1
-            out.append('""')
         else:
             out.append(t[i])
             i += 1
@@ -118,8 +120,12 @@ def _file_con_inclusi(file_v):
             continue
         visti.append(fv)
         with open(fv, errors="replace") as f:
-            testo = _togli_commenti_e_stringhe_tranne_include(f.read())
-        for nome in re.findall(r'`include\s+"([^"]+)"', testo):
+            testo = _togli_commenti_e_stringhe(f.read(), tieni_stringhe=True)
+        for m in re.finditer(r'`include\b\s*(\S*)', testo):
+            if not m.group(1).startswith('"'):
+                raise ErroreConversione(f"{fv}: `include con un nome che non è una stringa ({m.group(1)[:40]}): "
+                                        f"non si possono controllare le porte del file incluso (Q2)")
+        for nome in re.findall(r'`include\s*"([^"]+)"', testo):
             cand = os.path.join(os.path.dirname(fv), nome)
             if os.path.exists(cand):
                 coda.append(os.path.abspath(cand))
@@ -127,12 +133,6 @@ def _file_con_inclusi(file_v):
                 raise ErroreConversione(f"{fv}: file incluso {nome} non trovato accanto al file (Q2: serve per "
                                         f"controllare le porte)")
     return visti
-
-
-def _togli_commenti_e_stringhe_tranne_include(t):
-    # i commenti si tolgono; le stringhe restano (servono i nomi dei file inclusi)
-    t = re.sub(r'/\*.*?\*/', ' ', t, flags=re.S)
-    return re.sub(r'//[^\n]*', '', t)
 
 
 def mlir_da_verilog(file_v, top, definizioni=()):
@@ -798,8 +798,10 @@ class Convertitore:
             if tipo == "lettura" and (1 << f.larghezza(idx)) > prof:
                 msg = f"memoria {nome}: indice a {f.larghezza(idx)} bit su {prof} elementi, può uscire (H6)"
             elif self._indice_ristretto(idx):
+                fuori = "il valore letto è X nel Verilog" if tipo == "lettura" else \
+                    "il Verilog ignora la scrittura, CIRCT la porta su un indirizzo valido"
                 msg = f"memoria {nome}: {tipo} con un indice Verilog più largo della memoria, ristretto da CIRCT: " \
-                      f"fuori misura il valore è X nel Verilog e può differire da Verilator (H6)"
+                      f"fuori misura {fuori}, quindi può differire da Verilator (H6)"
             else:
                 continue
             if msg not in self.rapporto["avvisi"]:

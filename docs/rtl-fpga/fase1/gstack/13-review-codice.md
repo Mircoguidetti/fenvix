@@ -75,3 +75,14 @@ non-ANSI, ecc.): uguali o fermati con errore chiaro. Rilievi: 0 CRITICO, 0 ALTO,
   risolve sempre allo stesso valore resta stretto: falso allarme possibile, mai errore nascosto). Corretto il testo.
 
 Le correzioni vanno a un revisore nuovo (giro 2).
+
+## Revisore esterno, giro 2 (correzioni del giro 1): PULITO
+
+0 CRITICO, 0 ALTO, 2 MEDIO, 1 BASSO. Correzioni:
+- MEDIO: il lettore dei file inclusi toglieva i commenti `/* */` con un'espressione prima dei `//`: un `/*` dentro un
+  `//` cancellava un `` `include `` e la porta con valore passava. Corretto: un solo lettore dei commenti, in ordine
+  (lo stesso di Q2), che tiene le stringhe; test `include_dopo_commento_strano`.
+- MEDIO: per le scritture fuori misura con indice ristretto, il contratto e l'avviso non dicevano la verità (il
+  Verilog ignora la scrittura, CIRCT la porta su un indirizzo valido). Corretti avviso e contratto.
+- BASSO: `` `include `MACRO `` non veniva controllato. Ora è un errore; test `include_con_macro`.
+Le correzioni vanno a un revisore nuovo (giro 3).

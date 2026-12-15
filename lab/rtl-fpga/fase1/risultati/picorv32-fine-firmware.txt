@@ -1,3 +1,4 @@
+PicoRV32 (commit ef203c2), firmware 1784 byte, modo interprete generato
 FNX-IR: 1987 operazioni, 142 registri, 1 memorie (MISURATO)
 pulizia S2: {'chiamate_vuote_tolte': 13}; scartate: {}; avvisi: []
 cicli confrontati: 621533 (stato e uscite uguali a ogni ciclo), hash finale 32d346e3f6534847

@@ -22,6 +22,12 @@ CASI = [
     ("porta_con_valore_in_file_incluso", "verilog",
      "module T(input clk, input [7:0] a,\n`include \"porte.vh\"\n);\n  always @(posedge clk) q <= q + a;\nendmodule\n",
      "porta con valore iniziale"),
+    ("include_dopo_commento_strano", "verilog",
+     "// vedi /* nota\nmodule T(input clk, input [7:0] a,\n`include \"porte.vh\"\n);\n  // fine nota */\n"
+     "  always @(posedge clk) q <= q + a;\nendmodule\n", "porta con valore iniziale"),
+    ("include_con_macro", "verilog",
+     "`define INC \"porte.vh\"\nmodule T(input clk, input [7:0] a,\n`include `INC\n);\n"
+     "  always @(posedge clk) q <= q + a;\nendmodule\n", "nome che non è una stringa"),
     ("due_clock", "verilog",
      "module T(input c1, input c2, input a, output reg q1, output reg q2);\n"
      "  always @(posedge c1) q1 <= a;\n  always @(posedge c2) q2 <= a;\nendmodule\n", "due domini di clock"),
