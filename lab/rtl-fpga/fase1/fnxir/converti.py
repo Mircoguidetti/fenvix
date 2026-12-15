@@ -155,7 +155,7 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
             errore_moore = e
     estensioni = {}
     per_indirizzo, variabili, locali, totali = {}, [], [], {}
-    trovati_estensioni_senza_posizione, pin = [], []
+    trovati_estensioni_senza_posizione, pin, funzioni_statiche, scritture_parziali, sempre = [], [], [], [], []
     # visita senza ricorsione (Q2f): (nodo, contenitore, genitore)
     pila = [(albero, None, None)]
     while pila:
@@ -179,6 +179,15 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
                 estensioni.setdefault((int(m.group(2)), int(m.group(3))), set()).add(t)
         if t == "PIN":
             pin.append(n)
+        if t == "ALWAYS":
+            sempre.append(n)
+        if t in ("ASSIGN", "ASSIGNDLY", "ASSIGNW"):
+            sinistra = (n.get("lhsp") or [None])[0]
+            while isinstance(sinistra, dict) and sinistra.get("type") == "SEL":
+                scritture_parziali.append(sinistra)
+                sinistra = (sinistra.get("fromp") or [None])[0]
+        if t == "FUNC" and str(n.get("lifetime", "")).startswith("VSTATIC"):
+            funzioni_statiche.append(n)
         if t in ("MODULE", "IFACE", "FUNC", "TASK"):
             contenitore = n
         if t == "VAR" and (genitore or {}).get("type") not in ("MODULE", "IFACE", "GENBLOCK", "PACKAGE", None):
@@ -219,6 +228,11 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
         elif not _scritta_tutta_per_prima(blocco, indirizzo, per_istruzione):
             trovati.append(f"{dove}: variabile statica locale che può portare un valore tra due attivazioni "
                            f"(dichiararla automatic o assegnarla tutta all'inizio del blocco)")
+    for f in funzioni_statiche:
+        if not _ritorno_sempre_scritto(f):
+            trovati.append(f"funzione statica {f.get('name', '?')} ({f.get('loc', '?')}): il valore di ritorno non è "
+                           f"scritto tutto su ogni strada prima di essere letto o di uscire; per lo standard tiene il "
+                           f"valore della chiamata prima, circt-verilog no (Q2e-ter)")
     if trovati:
         return trovati, []
     if errore_moore:
@@ -226,7 +240,109 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
     sbagliate = estensioni_diverse_da_verilator(moore, estensioni, 1 if lingua else 0)
     sbagliate += [f"estensione di Verilator senza posizione nel testo: {x}" for x in trovati_estensioni_senza_posizione]
     sbagliate += porte_con_segno_di_larghezza_diversa(pin, per_indirizzo)
+    sbagliate += scritture_fuori_misura(scritture_parziali, per_indirizzo)
+    sbagliate += bloccanti_letti_da_altri_blocchi(sempre, per_indirizzo)
     return trovati, zeri_su_segno + sbagliate
+
+
+def _costante(n):
+    m = re.fullmatch(r"\d*'s?([hbdo])([0-9a-fA-F_]+)", str(n.get("name", "")))
+    if n.get("type") != "CONST" or not m:
+        return None
+    return int(m.group(2).replace("_", ""), {"h": 16, "b": 2, "d": 10, "o": 8}[m.group(1)])
+
+
+def _massimo(n, per_indirizzo, senza_taglio=False):
+    """Valore massimo (per eccesso) di un'espressione dell'albero di Verilator, senza segno; None se non si sa.
+    senza_taglio: un SEL dei bit bassi in cima (il taglio che Verilator fa all'indice) si guarda prima del taglio."""
+    if not isinstance(n, dict):
+        return None
+    w = _larghezza_tipo(_tipo(per_indirizzo, n))
+    tutto = (1 << w) - 1 if w else None
+    t = n.get("type")
+    figli = [(n.get(k) or [None])[0] for k in ("lhsp", "rhsp")]
+    if t == "CONST":
+        return _costante(n)
+    sotto = (n.get("fromp") or [None])[0]
+    if t == "SEL" and senza_taglio and _costante((n.get("lsbp") or [{}])[0]) == 0 and isinstance(sotto, dict) \
+            and sotto.get("loc") == n.get("loc"):
+        # taglio aggiunto da Verilator (stessa posizione del valore tagliato); `c[2:0]` scritto nel testo resta
+        return _massimo(sotto, per_indirizzo)
+    if t in ("EXTEND",):
+        return _massimo(figli[0], per_indirizzo)
+    if t == "CONCAT":
+        a, b = (_massimo(x, per_indirizzo) for x in figli)
+        wb = _larghezza_tipo(_tipo(per_indirizzo, figli[1])) if isinstance(figli[1], dict) else None
+        r = None if a is None or b is None or wb is None else (a << wb) | b
+    elif t in ("ADD", "MUL", "SHIFTL"):
+        a, b = (_massimo(x, per_indirizzo) for x in figli)
+        r = None if a is None or b is None else {"ADD": a + b, "MUL": a * b, "SHIFTL": a << min(b, 64)}[t]
+    else:
+        return tutto
+    return None if r is None or tutto is None else min(r, tutto)
+
+
+def _nodi(x):
+    pila = [x]
+    while pila:
+        y = pila.pop()
+        if isinstance(y, list):
+            pila.extend(y)
+        elif isinstance(y, dict):
+            yield y
+            pila.extend(v for v in y.values() if isinstance(v, (dict, list)))
+
+
+def bloccanti_letti_da_altri_blocchi(sempre, per_indirizzo):
+    """Ordine (revisore esterno giro 24, MISURATO): una variabile scritta con `=` in un blocco con fronte e nominata in
+    un altro blocco con fronte dipende dall'ordine dei blocchi, che lo standard non fissa (IEEE 1800 §4.7);
+    circt-verilog e Verilator danno valori diversi. Come per l'ordine delle porte di memoria (S8i-bis): si ferma."""
+    con_fronte = [b for b in sempre
+                  if any(x.get("type") == "SENITEM" and x.get("edgeType") in ("POS", "NEG", "BOTH")
+                         for x in _nodi(b.get("sentreep", [])))]
+    scritte, nominate = [], []
+    for b in con_fronte:
+        w, r = set(), set()
+        for x in _nodi(b.get("stmtsp", [])):
+            if x.get("type") == "ASSIGN":
+                w |= {y.get("varp") for y in _nodi(x.get("lhsp", [])) if y.get("type") == "VARREF"
+                      and y.get("access") in ("WR", "RW")}
+            if x.get("type") in ("VARREF", "VARXREF"):
+                r.add(x.get("varp"))
+        scritte.append(w)
+        nominate.append(r)
+    trovate = set()
+    for i, w in enumerate(scritte):
+        for j, r in enumerate(nominate):
+            if i != j:
+                for v in w & r:
+                    var = per_indirizzo.get(v, {})
+                    trovate.add(f"variabile {var.get('origName', var.get('name', '?'))} scritta con '=' in un blocco con "
+                                f"fronte ({con_fronte[i].get('loc', '?')}) e nominata in un altro "
+                                f"({con_fronte[j].get('loc', '?')}): ordine dei blocchi non definito (Q5)")
+    return sorted(trovate)
+
+
+def scritture_fuori_misura(selezioni, per_indirizzo):
+    """H6-bis (revisore esterno giro 24, MISURATO): scrittura in un pezzo di un vettore con un indice variabile che
+    può uscire dal vettore (`q[c] <= ...` con q di 8 bit e c di 4). Per lo standard (IEEE 1800 §11.5.1) non scrive
+    niente; circt-verilog 1.165 porta l'indice all'ultimo bit, Verilator lo tronca (`c & 7`): tre risultati diversi.
+    Verilator mostra l'indice già troncato (SEL dei bit bassi di un'espressione più larga): si guarda la larghezza
+    prima del taglio. Si ferma se indice massimo + larghezza scritta supera il vettore, o se non si sa."""
+    trovate = {}
+    for sel in selezioni:
+        indice = (sel.get("lsbp") or [None])[0]
+        da = (sel.get("fromp") or [None])[0]
+        if not isinstance(indice, dict) or indice.get("type") == "CONST":
+            continue
+        massimo = _massimo(indice, per_indirizzo, senza_taglio=True)
+        w_da = _larghezza_tipo(_tipo(per_indirizzo, da)) if isinstance(da, dict) else None
+        scritti = sel.get("widthConst")
+        if massimo is None or w_da is None or not isinstance(scritti, int) or massimo + scritti > w_da:
+            trovate[str(sel.get("loc", "?"))] = (f"scrittura con indice variabile fuori misura, H6-bis "
+                                                f"({sel.get('loc', '?')}): indice fino a {massimo}, {scritti} bit "
+                                                f"scritti, vettore di {w_da} bit")
+    return [trovate[k] for k in sorted(trovate)]
 
 
 def estensioni_con_zeri_di_valori_con_segno(albero):
@@ -345,6 +461,98 @@ def _scritta_tutta_per_prima(blocco, indirizzo, per_istruzione):
             return True
 
 
+class _NonSicuro(Exception):
+    pass
+
+
+def _ritorno_sempre_scritto(funzione):
+    """Q2e-ter (revisore esterno giro 24, MISURATO): in una funzione statica il valore di ritorno è una variabile
+    statica (IEEE 1800 §13.4.2): se una strada non lo scrive, la funzione rende il valore della chiamata prima
+    (Verilator), mentre circt-verilog 1.165 rende 0. Si accetta solo se su ogni strada il valore di ritorno è scritto
+    tutto (assegnamento bloccante della variabile intera) prima di ogni lettura, di ogni scrittura parziale e di ogni
+    uscita (`return`). Tutto quello che non si sa leggere (cicli, case, ...) che lo nomina prima di essere scritto
+    ferma la conversione."""
+    ritorno = next((v.get("addr") for v in funzione.get("fvarp", []) + funzione.get("stmtsp", [])
+                    if isinstance(v, dict) and v.get("type") == "VAR" and v.get("isFuncReturn")), None)
+    if ritorno is None:
+        return True
+
+    def nomina(x):
+        return bool(_riferimenti(x).get(ritorno))
+
+    def ha_uscita(x):
+        pila = [x]
+        while pila:
+            y = pila.pop()
+            if isinstance(y, list):
+                pila.extend(y)
+            elif isinstance(y, dict):
+                if y.get("type") == "JUMPGO":
+                    return True
+                pila.extend(v for v in y.values() if isinstance(v, (dict, list)))
+        return False
+
+    def scrive(x):
+        pila = [x]
+        while pila:
+            y = pila.pop()
+            if isinstance(y, list):
+                pila.extend(y)
+            elif isinstance(y, dict):
+                if y.get("type") in ("ASSIGN", "ASSIGNDLY") and _riferimenti(y.get("lhsp", [])).get(ritorno):
+                    return True
+                pila.extend(v for v in y.values() if isinstance(v, (dict, list)))
+        return False
+
+    def unisci(a, b):
+        if a == "uscito":
+            return b
+        if b == "uscito":
+            return a
+        return a if a == b else "forse"
+
+    def stato_dopo(istruzioni, stato):
+        # stato: "no" (mai scritto), "forse" (scritto su qualche strada), "si" (scritto su ogni strada), "uscito"
+        for ist in istruzioni:
+            if not isinstance(ist, dict) or ist.get("type") == "VAR":
+                continue
+            t = ist.get("type")
+            if t == "JUMPGO":
+                if stato != "si":
+                    raise _NonSicuro()
+                return "uscito"
+            if not nomina(ist) and not ha_uscita(ist):
+                continue
+            sinistra = ist.get("lhsp", [])
+            if t == "ASSIGN" and len(sinistra) == 1 and sinistra[0].get("type") == "VARREF" \
+                    and sinistra[0].get("varp") == ritorno:
+                if nomina(ist.get("rhsp", [])) and stato != "si":
+                    raise _NonSicuro()
+                stato = "si"
+            elif t in ("BEGIN", "JUMPBLOCK"):
+                dentro = stato_dopo(ist.get("stmtsp", []), stato)
+                # un `return` esce dal JUMPBLOCK con il valore già scritto (controllato al JUMPGO)
+                stato = "si" if dentro == "uscito" and t == "JUMPBLOCK" else dentro
+                if stato == "uscito":
+                    return stato
+            elif t == "IF":
+                if nomina(ist.get("condp", [])) and stato != "si":
+                    raise _NonSicuro()
+                stato = unisci(stato_dopo(ist.get("thensp", []), stato), stato_dopo(ist.get("elsesp", []), stato))
+                if stato == "uscito":
+                    return stato
+            elif stato == "si" and not scrive(ist) and not ha_uscita(ist):
+                continue  # solo letture, dopo la scrittura intera
+            else:
+                raise _NonSicuro()
+        return stato
+
+    try:
+        return stato_dopo(funzione.get("stmtsp", []), "no") in ("si", "uscito")
+    except _NonSicuro:
+        return False
+
+
 def _ha_ciclo(succ):
     """Ricerca in profondità senza ricorsione: c'è un arco verso un blocco ancora aperto?"""
     stato = {}
@@ -446,9 +654,10 @@ def mlir_da_verilog(file_v, top, definizioni=()):
     trovati, estensioni = valori_iniziali_non_supportati(file_v, top, definizioni)
     if estensioni:
         raise ErroreConversione(
-            f"estensione di un valore con segno che circt-verilog 1.165 fa in modo diverso da Verilator e dallo "
-            f"standard ({'; '.join(estensioni[:10])}; righe del testo dopo il preprocessore). "
-            f"Scrivere l'estensione a mano, per esempio {{{{4{{a[3]}}}}, a}} o {{4'b0, a}} (Q2g)")
+            f"costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard "
+            f"({'; '.join(estensioni[:10])}; righe del testo dopo il preprocessore). Per un valore con segno: "
+            f"scrivere l'estensione a mano, per esempio {{{{4{{a[3]}}}}, a}} o {{4'b0, a}} (Q2g); per una scrittura "
+            f"fuori misura: restringere l'indice (H6-bis)")
     if trovati:
         raise ErroreConversione(
             f"stato iniziale o stato locale che circt-verilog perderebbe: {'; '.join(trovati)}. Spostarlo su un "

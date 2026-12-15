@@ -105,6 +105,18 @@ CASI = [
      "module S #(parameter signed [3:0] P = 0)(input [7:0] x, output [7:0] y); assign y = x + P; endmodule\n"
      "module T(input clk, input [7:0] a, output reg [7:0] q);\n  wire [7:0] y;\n  S #(.P(-3)) u(.x(a), .y(y));\n"
      "  always @(posedge clk) q <= y;\nendmodule\n", "esteso con zeri da Verilator"),
+    # revisore esterno giro 24: valore di ritorno di una funzione statica non scritto su ogni strada (Q2e-ter);
+    # scrittura con indice variabile fuori misura (H6-bis); '=' in un blocco con fronte letto da un altro (Q5)
+    ("funzione_statica_ritorno_non_sempre_scritto", "verilog",
+     "module T(input clk, input [7:0] b, output reg [7:0] q);\n"
+     "  function [7:0] f(input [7:0] x); begin if (x[0]) f = x; end endfunction\n"
+     "  wire [7:0] y = f(b);\n  always @(posedge clk) q <= y;\nendmodule\n", "(Q2e-ter)"),
+    ("scrittura_di_un_bit_fuori_misura", "verilog",
+     "module T(input clk, input [3:0] c, input [7:0] b, output reg [7:0] q);\n  initial q = 0;\n"
+     "  always @(posedge clk) if (c >= 4'd8) q[c] <= b[0];\nendmodule\n", "H6-bis"),
+    ("bloccante_letto_da_un_altro_blocco_con_fronte", "verilog",
+     "module T(input clk, input [7:0] b, output reg [7:0] q);\n  reg [7:0] t;\n"
+     "  always @(posedge clk) t = b;\n  always @(posedge clk) q <= t;\nendmodule\n", "(Q5)"),
     ("statica_locale_letta_da_un_altro_blocco", "verilog",
      "module T(input clk, input [7:0] a, output reg [7:0] o);\n  always @(posedge clk) begin : blk\n"
      "    reg [7:0] u;\n    u = a;\n  end\n  always @(posedge clk) o <= blk.u;\nendmodule\n",

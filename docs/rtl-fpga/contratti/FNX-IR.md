@@ -143,7 +143,11 @@ V3Width (variabili, `$signed`, letterali e parametri con segno: nell'albero fina
 ogni `moore.sext` del testo appena importato, prima di `cse`, deve stare nella stessa riga e colonna di un
 `EXTENDS` di Verilator, e nessun `moore.zext` dove Verilator fa solo `EXTENDS`; connessione di porta di un
 sottomodulo in cui la parte che dà il valore ha il segno e la larghezza è diversa (circt-verilog estende un'uscita
-con segno con zeri, MISURATO) (Q2g); design che Verilator non legge; qualsiasi operazione non riconosciuta (J2).
+con segno con zeri, MISURATO) (Q2g); funzione statica il cui valore di ritorno non è scritto tutto su ogni strada
+(per lo standard tiene il valore della chiamata prima, circt-verilog rende 0, MISURATO; Q2e-ter); scrittura in un pezzo
+di un vettore con indice variabile che può uscire dal vettore (standard: nessuna scrittura; circt-verilog: ultimo bit;
+Verilator: indice troncato; MISURATO; H6-bis); variabile scritta con `=` in un blocco con fronte e nominata in un altro
+blocco con fronte (ordine dei blocchi non definito, IEEE 1800 §4.7; Q5); design che Verilator non legge; qualsiasi operazione non riconosciuta (J2).
 Memorie con un punto nel nome (Verilog: dentro un blocco `generate` o con nome, anche in un'istanza più sopra, o
 identificatore con escape): il nome non arriverebbe uguale al confronto, la conversione si ferma (rapporto 16); i
 registri dentro blocchi `generate` si fermano al banco (nome che manca in Verilator, H5).

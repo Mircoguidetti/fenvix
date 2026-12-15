@@ -554,6 +554,19 @@ FIRRTL = {
 }
 
 VERILOG = {
+    # revisore esterno giro 24: forme accettate dei nuovi controlli: indice ristretto nel testo e pezzo da 8 bit con
+    # indice moltiplicato (H6-bis); funzioni statiche con il ritorno scritto su ogni strada, anche con `return`
+    # (Q2e-ter)
+    "V_INDICI_E_FUNZIONI": """module V_INDICI_E_FUNZIONI(input clk, input [3:0] c, input [7:0] b, output reg [7:0] q,
+  output reg [63:0] r, output reg [7:0] s, output reg [7:0] u);
+  function [7:0] f(input [7:0] x); begin if (x[0]) f = x; else f = ~x; end endfunction
+  function [7:0] g(input [7:0] x); if (x[1]) return x ^ 8'h55; return x + 8'd1; endfunction
+  initial q = 0; initial r = 0;
+  always @(posedge clk) begin
+    q[c[2:0]] <= b[0]; r[{c[2:0], 3'b0} +: 8] <= b; s <= f(b); u <= g(b);
+  end
+endmodule
+""",
     # Q2g sulle porte: ingresso più largo collegato a un valore con segno (circt-verilog estende con il segno, come
     # Verilator: il controllo delle posizioni lo lascia passare e il confronto deve dare uguale)
     "V_SEGNO_PORTA": """module SP(input [7:0] x, output [7:0] y); assign y = x; endmodule

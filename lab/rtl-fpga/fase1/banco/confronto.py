@@ -8,6 +8,8 @@ in Verilator 5.054 dà lo stesso valore nei due modelli, non un X; CIRCT dà 0 (
 vede come Differenza: una fermata in più, mai un risultato sbagliato accettato.
 Altro limite dichiarato: Verilator definisce la macro VERILATOR, circt-verilog no; un design con `ifdef VERILATOR`
 si ferma con una Differenza (stessa direzione prudente).
+Limite dichiarato (revisore esterno giro 24): un registro dentro un blocco `generate` con nome ha in FNX-IR un nome
+con il punto (`g_0.r`) che la mappa non traduce: il confronto si ferma per copertura (H5), niente resta nascosto.
 Porte (H5): banco/verilator.py controlla che le porte del modello di Verilator siano esattamente quelle di FNX-IR.
 
 Mappa dei nomi (S6, H5, I2, K3):

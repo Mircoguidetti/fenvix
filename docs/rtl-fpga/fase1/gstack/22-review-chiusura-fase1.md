@@ -60,11 +60,11 @@ un risultato sbagliato in silenzio, il peggior tipo di errore per il progetto.
 
 ## Prove dopo le correzioni (MISURATO, 15/12)
 Tutti sul codice corretto, file in `lab/rtl-fpga/fase1/risultati/`:
-- `test-errori.txt` 73/73 (dopo il giro 23); `test-lettore.txt` 24/24; `test-operazioni.txt` 5 larghezze × 2 modi, 2.000 cicli uguali;
-  `test-banco.txt` 16 guasti visti su 16; `test-misura.txt` 5/5; `test-memorie.txt` 48 righe "cicli uguali"
-  (24 casi × 2 modi, fra cui `F_LARGO`, `F_DUE_ISTANZE`, `V_SEGNO`, `V_SEGNO_PORTA`; rifatto dopo il giro 23) e 4 fermate H5 attese; `test-divisore.txt`
-  25 casi × k 2, 4, 8 uguali all'interprete.
-- `picorv32-fine-firmware.txt` (rifatto dopo il giro 23): firmware intero (`ok`), 621.533 cicli uguali a Verilator, uscita 0. Il valore
+- `test-errori.txt` 76/76 (dopo il giro 24); `test-lettore.txt` 24/24; `test-operazioni.txt` 5 larghezze × 2 modi, 2.000 cicli uguali;
+  `test-banco.txt` 16 guasti visti su 16; `test-misura.txt` 5/5; `test-memorie.txt` 50 righe "cicli uguali"
+  (25 casi × 2 modi, fra cui `F_LARGO`, `F_DUE_ISTANZE`, `V_SEGNO`, `V_SEGNO_PORTA`, `V_INDICI_E_FUNZIONI`; rifatto dopo il giro 24) e 4 fermate H5 attese; `test-divisore.txt`
+  27 casi × k 2, 4, 8 uguali all'interprete (dopo il giro 24).
+- `picorv32-fine-firmware.txt` (rifatto dopo il giro 24): firmware intero (`ok`), 621.533 cicli uguali a Verilator, uscita 0. Il valore
   predefinito di `--cicli` era 200.000 (il firmware non finiva): ora 1.000.000, la prova si ferma da sola alla fine.
 - `rocket-piccolo-programma.txt`: 24.000 cicli uguali, hash finale `19924d6d90606a1a` (lo stesso di prima delle
   correzioni), programma giusto (0xc0ffee01, 0x2d13de8), 156 nomi mai stretti tutti dichiarati, uscita 0.
@@ -105,3 +105,28 @@ Tutti sul codice corretto, file in `lab/rtl-fpga/fase1/risultati/`:
 - Prove (MISURATO): i 19 progetti del revisore: i 9 sbagliati si fermano tutti, i 10 giusti passano e restano uguali
   a Verilator per 300 cicli; picorv32: nessun `EXTEND` con figlio con segno (nessuna fermata nuova); 3 casi nuovi in
   `test_errori.py` (73/73).
+
+### Giro 24 (istanza nuova): NON PULITO, 2 ALTI, 1 MEDIO, 1 BASSO
+Il revisore ha provato più di 60 costrutti con segno: Q2g ha retto in tutti (solo fermate in più, mai valori
+sbagliati accettati). Rilievi nuovi, tutti provati con un caso contro Verilator:
+- ALTO: funzione statica con il valore di ritorno non scritto su ogni strada (`if (x[0]) f = x;`): per lo standard
+  (IEEE 1800 §13.4.2) tiene il valore della chiamata prima, circt-verilog rende 0; Q2e escludeva il valore di
+  ritorno. Correzione Q2e-ter (`_ritorno_sempre_scritto`): nelle funzioni statiche il valore di ritorno deve essere
+  scritto tutto su ogni strada prima di ogni lettura, scrittura parziale e `return`; tutto quello che non si sa
+  leggere ferma.
+- ALTO: scrittura in un bit o in un pezzo di un vettore con indice variabile che può uscire (`q[c] <= ...`, q di
+  8 bit, c di 4): standard nessuna scrittura, circt-verilog ultimo bit, Verilator indice troncato. Correzione H6-bis
+  (`scritture_fuori_misura`): massimo dell'indice calcolato sull'albero di Verilator (prima del taglio che Verilator
+  aggiunge; somme, prodotti, concatenazioni e spostamenti per eccesso); se indice massimo + bit scritti supera il
+  vettore, la conversione si ferma.
+- MEDIO: variabile scritta con `=` in un blocco con fronte e letta da un altro blocco con fronte: l'ordine dei
+  blocchi non è definito dallo standard e i due strumenti danno valori diversi. Correzione Q5
+  (`bloccanti_letti_da_altri_blocchi`): si ferma, come S8i-bis per l'ordine delle porte di memoria.
+- BASSO: registri dentro un blocco `generate` con nome: il banco si ferma per copertura (H5). Scritto come limite
+  dichiarato nel banco (nessun valore nascosto; tradurre quei nomi è lavoro per quando servirà un design così).
+- Prove (MISURATO): i 166 progetti dei revisori dei giri 23 e 24 rifatti sul codice corretto, 300 cicli ciascuno:
+  77 fermati dal convertitore, 84 uguali a Verilator, 3 differenze tutte del limite già dichiarato (lettura fuori
+  misura: lo standard dice X, il banco si ferma), 1 fermato dal banco per H5 (il BASSO sopra), 1 che circt-verilog
+  stesso rifiuta. Nessun valore sbagliato accettato. 3 casi nuovi in `test_errori.py`; le forme accettate
+  (indice ristretto, pezzo con indice moltiplicato, funzioni con `return` o con tutti i rami) in `V_INDICI_E_FUNZIONI`
+  (`test_memorie.py`, 3.000 cicli uguali nei due modi).
