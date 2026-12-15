@@ -115,8 +115,8 @@ Per questo qui la VU47P ha 39,7 MB e non i 42,6 del memo (che sono i bit grezzi 
 | --- | --- | --- | --- | --- | --- | --- |
 | VU47P | AWS F2 | 39,7 MB (70,9 + 270,0 Mb, memo) | 7 (6 fanno 238,3 MB) | - | 460 GB/s (memo) | nessuna usabile su F2 |
 | U280 | Paderborn, EPCC, OCT | 39,7 MB (2.016 BRAM + 960 URAM, [DS963](https://docs.amd.com/r/en-US/ds963-u280/Alveo-Product-Details)) | 7 | 1.304K | 460 GB/s | 2 × 100 Gb/s |
-| U55C | ETH HACC, VMAccel | 38,2 MB (STIMATO da 43 MB DICHIARATI da AMD, con l'ipotesi che contino la parità come le altre) | 7 | 1.304K | 460 GB/s | 2 × 100 Gb/s |
-| V80 | OCT, InoNet | **78,4 MB, 1,97 volte** (132 + 541 Mb, [DS1013](https://docs.amd.com/r/en-US/ds1013-v80/Adaptive-SoC-Resources)) | **4** (3 fanno 235,2 MB, non bastano) | 2.600K | 820 GB/s, 1,78 volte | 4 × 200 Gb/s |
+| U55C | ETH HACC, VMAccel | 39,7 MB (70,9 Mb BRAM + 960 URAM da 270 Mb, AMD DS978 tab. 1; i "43 MB" della scheda AMD sono gli stessi bit in MiB arrotondati) | 7 | 1.304K | 460 GB/s | 2 × 100 Gb/s |
+| V80 | OCT, InoNet | **78,4 MB, 1,97 volte** (132 + 541 Mb, [DS1013](https://docs.amd.com/r/en-US/ds1013-v80/Adaptive-SoC-Resources)) | **4** (3 fanno 235,2 MB, non bastano) | 2.600K | 819 GB/s ([DS1013](https://docs.amd.com/r/en-US/ds1013-v80/Summary)), 1,78 volte | 4 × 200 Gb/s |
 
 Lettura: U280 e U55C sono, per il motore, la stessa FPGA di F2 (stessa memoria interna, stessa banda HBM): un
 numero misurato lì vale come riferimento per F2 con collegamento diretto. La V80 ha quasi il doppio di memoria,
@@ -184,8 +184,8 @@ macchina con abbastanza memoria, per sapere dimensione e frequenza del core prim
 ## 5. Rischi
 
 1. **Le università possono dire no a una startup.** AMD HACC invita l'industria in modo esplicito; Paderborn ammette
-   ricerca congiunta "between academic and industrial partners" con risultati pubblici, e chiede l'autorizzazione
-   all'export (BAFA) solo ai cittadini di paesi sotto controllo dell'export ([regole PC2](https://pc2.uni-paderborn.de/system-access/formal-regulations-and-rules),
+   ricerca congiunta "between academic and industrial partners" con risultati pubblici, e può chiedere l'autorizzazione
+   all'export (BAFA) ai cittadini di paesi sotto controllo dell'export ([regole PC2](https://pc2.uni-paderborn.de/system-access/formal-regulations-and-rules),
    RIPORTATO); EPCC chiede l'affiliazione e non scrive regole sull'industria.
 2. **Un prodotto non può girare su un testbed di ricerca.** Se la misura dice che serve il collegamento diretto, il
    prodotto avrà bisogno di FPGA collegate in affitto commerciale, che oggi non esistono con prezzo pubblico. È un

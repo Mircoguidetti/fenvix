@@ -1,8 +1,8 @@
 tipo,nome,bram_n,uram_n,bram_mb,uram_mb,sram_mb_dich,lut_k,hbm_gbs,fpga,usd_h,fonte
 chip,XCVU47P (AWS F2),,,70.9,270.0,,,460,,,memo rtl-fpga-verifica-14-12 sez. 7 (guida di selezione AMD UltraScale+); LUT non nel memo
 chip,XCU280 (U280),2016,960,,,,1304,460,,,AMD DS963 Alveo Product Details (letto 15/12/2026)
-chip,XCU55C (U55C),,,,,43,1304,460,,,scheda AMD U55C: Internal SRAM 43 MB; 1.304K LUT; 460 GB/s (DICHIARATO; riportato dal rapporto gstack 02)
-chip,XCV80 (V80),,,132,541,,2600,820,,,AMD DS1013 Adaptive SoC Resources e scheda V80 (820 GB/s)
+chip,XCU55C (U55C),,,70.9,270.0,,1304,460,,,AMD DS978 tab. 1 (70.9 Mb BRAM; 960 URAM 270 Mb; copia del PDF letta dal revisore giro 2); 1.304K LUT e 460 GB/s dalla scheda AMD U55C
+chip,XCV80 (V80),,,132,541,,2600,819,,,AMD DS1013 Adaptive SoC Resources e DS1013 Summary ("32 GB of HBM2e at 819 GB/s")
 istanza,f2.6xlarge,,,,,,,,1,1.98,Price List API us-east-1 20261211174825 (repo)
 istanza,f2.12xlarge,,,,,,,,2,3.96,listino AWS letto 14/12 (repo)
 istanza,f2.48xlarge,,,,,,,,8,15.84,Price List API us-east-1 20261211174825 (repo)
