@@ -38,7 +38,7 @@ Q2d 12:30, MISURATO da git); dalle righe 18 in poi l'orario è quello di `gstack
 | 25 | 13:20 | review (full, --all-specialists) | tratto `ff5aca0..967cd71` rimasto senza `review` (rapporto `gstack/16-...`) | 10 specialisti + audit: 3 CRITICAL (nomi con lettere accentate scambiati in silenzio, lettore non stretto, O(R²) sui nomi), 9 INFO | tutti corretti tranne 1 INFO, con il motivo | specialisti 12 min |
 | 26 | 13:35 | review (correzioni) | correzioni del rapporto 16 e dei rilievi del giro 11 | nessuna decisione nuova | revisore giro 12: **PULITO** (2 BASSO: cifre non ASCII nel lettore, regole nuove non nel contratto); cross-cutting: 1 INFO (memorie in blocchi generate con errore fuorviante) | 15 min + revisore 4,8 min |
 | 27 | 13:50 | review (correzioni) | 2 BASSO del giro 12 e 1 INFO del cross-cutting: cifre solo ASCII, regole del lettore nel contratto, memorie in blocchi generate fermate con un messaggio chiaro | nessuna decisione nuova | revisore giro 13: **PULITO** (2 BASSO: memoria in un'istanza dentro un generate fermata solo al banco; messaggio impreciso per i nomi con escape) | 10 min + revisore 6,3 min |
-| 28 | 13:58 | review (correzioni) | 2 BASSO del giro 13: ogni punto nel nome della memoria ferma la conversione, messaggio preciso, contratto | nessuna decisione nuova | revisore giro 14 in corso | 6 min |
+| 28 | 13:58 | review (correzioni) | 2 BASSO del giro 13: ogni punto nel nome della memoria ferma la conversione, messaggio preciso, contratto | nessuna decisione nuova | revisore giro 14: **PULITO** (0 rilievi) | 6 min + revisore 6,6 min |
 
 Rapporti completi: `docs/rtl-fpga/fase1/gstack/`.
 
