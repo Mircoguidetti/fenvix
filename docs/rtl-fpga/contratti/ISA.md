@@ -8,7 +8,12 @@
   `lab/rtl-fpga/fase2/motore/modello_rif.py` (modello Python di riferimento, ciclo del core per ciclo del core).
 
 ## Cosa ha verificato / cosa NON ha verificato
-- Verificato con prove del codice: niente ancora (le prove del modello di riferimento, `motore/test/`, aggiornano questa sezione); verificati solo i conteggi MISURATI sotto.
+- Verificato con prove del codice (MISURATO, 16/12, `lab/rtl-fpga/fase2/motore/test/`): codifica e decodifica di ogni
+  istruzione, campi e intervalli, tabelle rotte (`test_isa.py`, 6 prove); semantica di ogni istruzione contro formule
+  scritte nelle prove, catene a 64 bit, tempi, rete, memoria, scambio, ingressi, mappa dei nomi e ogni regola
+  stretta del modello di riferimento (`test_modello.py`, 19 prove); 48 guasti messi apposta nel modello, tutti presi
+  (`test_guasti.py`). Velocità del modello Python: circa 578.000 istruzioni al secondo (`ADD`) e 305.000 (`LUT`) su
+  32 core × 1.000 istruzioni (MISURATO, programma in `/tmp`, non salvato: solo un ordine di grandezza).
 - RIPORTATO (Manticore, arXiv 2301.09413, letto il 16/12): parola di 16 bit con riporto, 2.048 registri, pipeline di
   14 stadi senza blocchi, 32 funzioni a 4 ingressi da tabella, 4.096 istruzioni per core, rete a toro 2D, modello
   BSP statico (PROGETTO-fase2, sezione in cima). La larghezza dell'istruzione (64 bit) e la codifica sono scelte
@@ -48,7 +53,8 @@
    t + L + h + 1 ≤ VCPL per gli invii, §4): al Vcycle dopo non resta niente in volo.
 4. **Fra due Vcycle** (nell'ordine): l'host consegna i valori degli `XSEND` (§5); poi scrive gli ingressi del chip
    del ciclo dopo nei registri indicati dalla mappa degli ingressi (§6); poi parte il Vcycle dopo dal ciclo 0.
-5. **Regole strette** (il modello di riferimento si ferma con un errore, mai un risultato sbagliato in silenzio):
+5. **Regole strette** (il modello di riferimento si ferma con un errore, mai un risultato sbagliato in silenzio; dopo
+   un errore lo stato è a metà e la macchina non riparte):
    - leggere un registro che ha una scrittura in volo è un errore: per un'istruzione emessa al ciclo t i cicli in volo
      sono t + 1 ... t + L − 1 (al ciclo t l'istruzione stessa legge ancora il valore vecchio); per un invio vanno
      dal ciclo dopo l'emissione del `SEND` all'arrivo compreso (§4; al ciclo di emissione nessun core vede l'invio,
@@ -130,8 +136,11 @@ Differenze da Manticore, e perché:
 ## 6. Ingressi, uscite, stato (mappa dei nomi)
 
 - **Ingressi:** per ogni ingresso FNX-IR e ogni sua parola di 16 bit (la parola 0 è quella bassa): lista di
-  (FPGA, core, registro). L'host li scrive fra due Vcycle (§2 passo 4), con C = 0; prima del primo Vcycle scrive
-  quelli del ciclo 0.
+  (FPGA, core, registro). L'host li scrive **tutti** fra due Vcycle (§2 passo 4), con C = 0; prima del primo Vcycle
+  scrive quelli del ciclo 0. Un ingresso non scritto per un ciclo è un errore.
+- **Posti dell'host:** ogni registro scritto dall'host (una parola di un ingresso o una destinazione di uno scambio)
+  ha un solo valore da scrivere: due valori sullo stesso registro sono un errore, e un posto padrone (sotto) non è
+  mai scritto dall'host.
 - **Forma dei valori:** un valore FNX-IR largo w bit occupa ⌈w / 16⌉ parole, la parola 0 è quella bassa, e i bit
   sopra w nell'ultima parola valgono 0. Il modello lo controlla quando legge un nome: un bit acceso sopra w è un errore
   (vuol dire che il compilatore ha dimenticato una maschera).
@@ -161,10 +170,13 @@ scrive `alto1:basso1+alto2:basso2`, il primo pezzo è la parte alta). Regole com
 ## 8. File del programma
 
 Due file con lo stesso nome:
-- `NOME.fnxp.json`: `isa` (= 1), parametri della macchina (F, NX, NY, R, W, P, L), `vcpl`, per ogni FPGA e core:
-  `init` (lista di registro, valore), `tabella` (32 voci), `inizio` e `lunghezza` del suo programma nel file binario;
+- `NOME.fnxp.json`: `isa` (= 1), parametri della macchina (F, NX, NY, R, W, P, L), `vcpl`, la lista `core` con ogni
+  core che compare nel programma (con istruzioni, come destinazione o nella mappa dei nomi; un core non elencato è
+  un errore), e per ognuno `init` (lista di registro, valore; un registro al più una volta), `tabella` (32 voci,
+  obbligatoria), `inizio` e `lunghezza` del suo programma nel file binario;
   `scambi` (FPGA, casella → lista di destinazioni); `ingressi`, `registri`, `uscite`, `memorie` (§6). JSON perché è
   un documento che si scrive e si legge intero;
-- `NOME.fnxp.bin`: tutte le istruzioni di tutti i core, una dopo l'altra, 8 byte ciascuna in ordine little-endian.
+- `NOME.fnxp.bin`: tutte le istruzioni di tutti i core, una dopo l'altra nell'ordine della lista `core`, senza buchi
+  né parole in più (ogni `inizio` è la fine del core prima), 8 byte ciascuna in ordine little-endian.
   Binario perché sul Rocket a 64 core le istruzioni sono milioni (STIMATO: 1,5 milioni di operazioni FNX-IR,
   MISURATO in fase 1) e in JSON come testo occuperebbero decine di MB; è anche quello che la fase 3 carica nella FPGA.

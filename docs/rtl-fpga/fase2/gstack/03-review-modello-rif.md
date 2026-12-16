@@ -1,0 +1,41 @@
+# gstack review (full, --all-specialists): `isa.py`, modello Python di riferimento e prove
+
+- Skill: gstack `review` 1.111.7.0, "full review" con `--all-specialists`, 16/12/2026 (sessione
+  `409-1797388709-74f5581b`). Diff `c5b1271..9bb70d8` (1.191 righe: 576 di codice, 615 di prove).
+- `REVIEW_MODE: multi-agent`. `Dispatching 10 specialists: security, data-migration, api-contract, design,
+  performance, state-machines, testing, maintainability, simplification, cross-cutting` (cross-cutting dopo gli
+  altri, perché il diff supera 200 righe), più l'audit dei casi limite (agente, "defensive-security and chaos
+  engineer"). Codex non installato: nessuna voce esterna della skill; il revisore esterno di CLAUDE.md è sotto.
+- Gate scan: `GATE_SUMMARY: listed=3 eligible=3 inspected=3 unread=0 tagged={RH-13:3}`: i tre file di prova sono
+  nuovi (nessuna prova tolta o allentata). Banned terms: nessuna lista nel repo. Learnings: nessuno.
+- Approvazioni dentro la skill: ogni AUTO-FIX e ASK qui sotto è *deciso da Claude, da rivedere* (CLAUDE.md; Mirco non
+  vuole domande tecniche); nessuno rientra nei casi 1-5.
+
+PR type: application
+
+## Rilievi e cosa ne ho fatto (giro 1)
+
+Pre-Landing Review: 0 CRITICAL (nessun risultato sbagliato in silenzio trovato da nessuno), 20 INFORMATIONAL.
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | api-contract + state-machines + audit (3 conferme) | un core del toro non elencato in `core` passava i controlli e faceva `KeyError` durante la corsa | corretto: ogni riferimento a un core non elencato è `ErroreModello` al caricamento; ISA.md §8 lo scrive; prove |
+| 2 | audit | dopo un errore a fine Vcycle lo stato resta a metà e si poteva rieseguire | corretto: la macchina si ferma per sempre (`rotta`), l'errore dice il Vcycle; prova |
+| 3 | audit | `da_file` accettava programmi sovrapposti, buchi e parole in più; `scrivi_file` non atomico e cambiava `doc` | corretto: programmi contigui nell'ordine dei core e nessuna parola in più (ISA.md §8); scrittura su file temporanei e rinomina; `doc` copiato; prove |
+| 4 | audit | numeri non controllati nel tipo (float, bool), `w` = 0 | corretto: `intero()` per ogni numero del documento, `w` ≥ 1; prove |
+| 5 | audit + cross-cutting | valore iniziale ripetuto, caselle fuori intervallo, F > 8, due valori dell'host sullo stesso registro | corretto: tutti errori; posti dell'host unici e mai un padrone (ISA.md §6); prove |
+| 6 | audit | un ingresso non riscritto teneva il valore di prima | corretto: ogni ciclo l'host scrive tutti gli ingressi, altrimenti errore (ISA.md §6); prova |
+| 7 | audit + maintainability | riga di `isa.csv` malformata dava `ValueError`; lista dei registri copiata nel modello | corretto: `ErroreISA`; il modello usa `ISA.REGISTRI`; prove |
+| 8 | audit | "Verificato" di ISA.md non aggiornato | corretto, con le prove e la velocità MISURATA |
+| 9 | cross-cutting | chiave mancante nel documento → `KeyError` | corretto: ogni errore di forma del documento è `ErroreModello`; prove |
+| 10 | testing | nessuna prova per l'invio al ciclo di emissione, per C = 0 da ingressi e scambi, per diversi controlli del caricamento | corretto: prove nuove e i guasti corrispondenti in `test_guasti.py` (da 31 a 48, tutti presi) |
+| 11 | performance | il testo dell'errore si costruiva a ogni istruzione | corretto: costruito una volta al caricamento |
+| 12 | performance | `LUT` bit per bit | corretto: somma dei mintermini a parole (stessa formula del contratto; prova e guasto) |
+| 13 | maintainability | controllo `f ≥ 32` irraggiungibile; `Macchina.k` mai letto | corretto: tolto; `k` va nei messaggi e in `stato['vcycle']` |
+| 14 | simplification (advisory) | 11 rami dell'ALU in un dizionario | **non fatto**, *deciso da Claude, da rivedere*: i rami espliciti sono il riferimento leggibile e `test_guasti.py` li cambia uno per uno |
+| 15 | audit (INVESTIGATE) | il modello Python non regge le macchine grandi | atteso: è il modello C++ (PROGETTO-fase2 T4); misura in ISA.md |
+| — | security, data-migration, design | NO FINDINGS | — |
+
+Dopo le correzioni (MISURATO): `test_isa.py` 6 prove, `test_modello.py` 19 prove, `test_guasti.py` 48 guasti tutti presi.
+
+Gate edits: 3 listed, 3 read, 0 findings (file di prova nuovi, nessun gate allentato).

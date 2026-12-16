@@ -75,9 +75,14 @@ def leggi_tabella(percorso=TABELLA):
     for r in righe:
         if r['nome'] in tab:
             raise ErroreISA(f'istruzione {r["nome"]} ripetuta')
+        if None in r.values() or None in r:
+            raise ErroreISA(f'riga di isa.csv con colonne mancanti o in più: {r.get("nome")!r}')
         if r['latenza'] != 'L':
             raise ErroreISA(f'{r["nome"]}: latenza {r["latenza"]!r}, la v1 ha solo L')
-        i = Istruzione(r['nome'], r['codice'], r['campi'], r['sintassi'], r['latenza'])
+        try:
+            i = Istruzione(r['nome'], r['codice'], r['campi'], r['sintassi'], r['latenza'])
+        except (ValueError, TypeError, AttributeError) as e:      # riga malformata
+            raise ErroreISA(f'riga di isa.csv malformata ({r.get("nome")!r}): {type(e).__name__} {e}')
         # nessuna sovrapposizione fra campi e codice
         usati = _bits(i.cod_alto, i.cod_basso)
         for n, pz in i.campi.items():

@@ -113,6 +113,9 @@ def prova_tabelle_rotte():
         'sintassi diversa': testo.replace('MUL,63:59=7,rd:58:48 a:47:37 b:36:26,rd a b', 'MUL,63:59=7,rd:58:48 a:47:37 b:36:26,rd a'),
         'campo stretto': testo.replace('base:14:0,rd a #base', 'base:13:0,rd a #base'),
         'LUT sul codice 15': testo.replace('LUT,63:60=15', 'LUT,63:60=7'),
+        'colonna mancante': testo.replace('GETC,63:59=6,rd:58:48 a:47:37,rd a,L,', 'GETC,63:59=6,rd:58:48 a:47:37,rd a,L'),
+        'codice senza =': testo.replace('SEQ,63:59=17', 'SEQ,63:59'),
+        'campo senza :': testo.replace('MULH,63:59=8,rd:58:48', 'MULH,63:59=8,rd:58'),
         'latenza': testo.replace('XSEND,63:59=24,slot:36:21 a:47:37,#slot a,L', 'XSEND,63:59=24,slot:36:21 a:47:37,#slot a,2'),
     }
     d = tempfile.mkdtemp()
@@ -124,7 +127,7 @@ def prova_tabelle_rotte():
                 f.write(t)
             try:
                 ISA.leggi_tabella(p)
-            except ISA.ErroreISA:
+            except ISA.ErroreISA:      # solo questo errore: un ValueError di Python farebbe fallire la prova
                 continue
             raise AssertionError(f'tabella rotta accettata: {nome}')
     finally:

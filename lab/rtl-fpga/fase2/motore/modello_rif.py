@@ -11,6 +11,7 @@ Uso:
     stato = m.vcycle()                          # registri, uscite, memorie (per nome) dopo il ciclo
 """
 import json
+import os
 import struct
 from collections import defaultdict
 
@@ -27,41 +28,68 @@ class ErroreModello(Exception):
 # Programma (ISA.md §8)
 
 PARAMETRI = ('F', 'NX', 'NY', 'R', 'W', 'P', 'L')
+TETTI = {'F': 8, 'R': 2048, 'W': 32768}           # ISA.md §1: F 1-8, tetti della codifica (§7)
+
+
+def intero(x, cosa, lo=0, hi=None):
+    """un intero vero (non bool, non float) fra lo e hi, altrimenti ErroreModello."""
+    if not isinstance(x, int) or isinstance(x, bool):
+        raise ErroreModello(f'{cosa}: {x!r} non è un intero')
+    if x < lo or (hi is not None and x > hi):
+        raise ErroreModello(f'{cosa}: {x} fuori {lo}-{hi}')
+    return x
 
 
 class Programma:
     """Programma già controllato: parametri, VCPL, core, scambi, ingressi e mappa dei nomi.
 
     `doc` è il documento JSON di §8 senza le istruzioni; `istruzioni` dà per ogni core (FPGA, core) la lista delle
-    parole da 64 bit. Le chiavi del JSON sono stringhe; qui diventano tuple."""
+    parole da 64 bit. Ogni chiave mancante, valore del tipo sbagliato o riferimento a un core che non è nel
+    programma è un ErroreModello al caricamento, mai un errore di Python durante la corsa."""
 
     def __init__(self, doc, istruzioni, tab=None):
         self.tab = tab or ISA.leggi_tabella()
+        try:
+            self._leggi(doc, istruzioni)
+        except (KeyError, TypeError, ValueError, AttributeError) as e:
+            raise ErroreModello(f'documento del programma malformato: {type(e).__name__} {e}')
+
+    def _leggi(self, doc, istruzioni):
         if doc.get('isa') != 1:
             raise ErroreModello(f'isa {doc.get("isa")!r}: questo modello esegue la versione 1')
         for p in PARAMETRI:
-            if not isinstance(doc.get(p), int) or doc[p] < 1:
-                raise ErroreModello(f'parametro {p} mancante o non positivo')
+            if p not in doc:
+                raise ErroreModello(f'parametro {p} mancante')
+            intero(doc[p], f'parametro {p}', 1, TETTI.get(p))
         self.F, self.NX, self.NY, self.R, self.W, self.P, self.L = (doc[p] for p in PARAMETRI)
-        if self.R > 2048 or self.W > 32768 or self.NX * self.NY > 2048:
-            raise ErroreModello('R, W o core per FPGA oltre i tetti della codifica (ISA.md §1)')
-        self.vcpl = doc['vcpl']
-        if not isinstance(self.vcpl, int) or self.vcpl < 0:
-            raise ErroreModello('vcpl mancante o negativo')
-        self.core = {}                         # (f, c) -> dict(init, tabella, prog=[(ciclo, nome, valori)])
-        for voce in doc['core']:
-            fc = (voce['fpga'], voce['core'])
-            self._posto_core(fc)
+        if self.NX * self.NY > 2048:
+            raise ErroreModello('core per FPGA oltre il tetto della codifica (ISA.md §1)')
+        if 'vcpl' not in doc:
+            raise ErroreModello('vcpl mancante')
+        self.vcpl = intero(doc['vcpl'], 'vcpl', 0)
+        # prima tutti i core, poi i riferimenti: un riferimento a un core non elencato è un errore
+        self.core = {}                         # (f, c) -> dict(init, tabella, prog=[(ciclo, nome, valori, testo)])
+        voci = doc['core']
+        for voce in voci:
+            fc = (intero(voce['fpga'], 'fpga', 0, self.F - 1), intero(voce['core'], 'core', 0, self.NX * self.NY - 1))
             if fc in self.core:
                 raise ErroreModello(f'core {fc} ripetuto')
-            tabella = voce.get('tabella', [0] * 32)
-            if len(tabella) != 32 or any(not 0 <= t <= M16 for t in tabella):
-                raise ErroreModello(f'core {fc}: la tabella delle funzioni vuole 32 voci da 16 bit')
-            init = [tuple(x) for x in voce.get('init', [])]
-            for r, v in init:
+            self.core[fc] = None
+        for voce in voci:
+            fc = (voce['fpga'], voce['core'])
+            tabella = voce['tabella']
+            if not isinstance(tabella, list) or len(tabella) != 32:
+                raise ErroreModello(f'core {fc}: la tabella delle funzioni vuole 32 voci')
+            for t in tabella:
+                intero(t, f'core {fc}: voce della tabella', 0, M16)
+            init, visti = [], set()
+            for r, v in voce['init']:
                 self._registro(r)
-                if not 0 <= v <= M16:
-                    raise ErroreModello(f'core {fc}: valore iniziale {v} fuori 16 bit')
+                intero(v, f'core {fc}: valore iniziale', 0, M16)
+                if r in visti:
+                    raise ErroreModello(f'core {fc}: valore iniziale di r{r} ripetuto')
+                visti.add(r)
+                init.append((r, v))
             parole = istruzioni.get(fc, [])
             if len(parole) > self.P:
                 raise ErroreModello(f'core {fc}: {len(parole)} istruzioni, più di P = {self.P}')
@@ -71,16 +99,12 @@ class Programma:
                     nome, val = ISA.decodifica(self.tab, w)
                 except ISA.ErroreISA as e:
                     raise ErroreModello(f'core {fc}: {e}')
-                for n in ('rd', 'a', 'b', 'c', 'd'):
-                    if n in val and not (nome == 'SEND' and n == 'rd'):
+                for n in ISA.REGISTRI:           # il campo rd di SEND è un registro del core di arrivo
+                    if n in val:
                         self._registro(val[n])
-                if nome == 'LUT' and val['f'] >= 32:
-                    raise ErroreModello(f'core {fc}: voce di tabella {val["f"]}')
-                if nome == 'SEND':
-                    self._registro(val['rd'])
-                    if val['core'] >= self.NX * self.NY:
-                        raise ErroreModello(f'core {fc}: SEND verso il core inesistente {val["core"]}')
-                prog.append((ciclo, nome, val))
+                if nome == 'SEND' and (fc[0], val['core']) not in self.core:
+                    raise ErroreModello(f'core {fc}: SEND verso il core {val["core"]}, che non è nel programma')
+                prog.append((ciclo, nome, val, f'core {fc} ciclo {ciclo} {ISA.testo(nome, val, self.tab)}'))
                 ciclo += val['n'] if nome == 'NOP' else 1
             if ciclo > self.vcpl:
                 raise ErroreModello(f'core {fc}: il programma dura {ciclo} cicli, più di VCPL = {self.vcpl}')
@@ -88,34 +112,51 @@ class Programma:
         for fc in istruzioni:
             if fc not in self.core:
                 raise ErroreModello(f'istruzioni per il core {fc} che non è nel programma')
-        # scambi: (f, casella) -> [(f, c, r)]
-        self.scambi = {}
+        # posti scritti dall'host (ingressi e scambi): ognuno una volta sola (ISA.md §6)
+        host = set()
+
+        def posto_host(d, cosa):
+            x = self._posto(d)
+            if x in host:
+                raise ErroreModello(f'{cosa}: il registro {x} è già scritto dall\'host per un altro valore')
+            host.add(x)
+            return x
+
+        self.scambi = {}                       # (f, casella) -> [(f, c, r)]
         for voce in doc.get('scambi', []):
-            k = (voce['fpga'], voce['casella'])
+            k = (intero(voce['fpga'], 'scambi: fpga', 0, self.F - 1), intero(voce['casella'], 'casella', 0, 0xFFFF))
             if k in self.scambi:
                 raise ErroreModello(f'casella {k} ripetuta')
-            self.scambi[k] = [self._posto(d) for d in voce['destinazioni']]
-        self.ingressi = {n: {'w': v['w'], 'parole': [[self._posto(d) for d in p] for p in v['parole']]}
-                         for n, v in doc.get('ingressi', {}).items()}
-        self.registri = {n: {'w': v['w'], 'padrone': [self._posto(d) for d in v['padrone']],
+            self.scambi[k] = [posto_host(d, f'casella {k}') for d in voce['destinazioni']]
+        self.ingressi = {}
+        for n, v in doc.get('ingressi', {}).items():
+            self.ingressi[n] = {'w': intero(v['w'], f'{n}: larghezza', 1),
+                                'parole': [[posto_host(d, f'ingresso {n}') for d in pz] for pz in v['parole']]}
+        self.registri = {n: {'w': intero(v['w'], f'{n}: larghezza', 1), 'padrone': [self._posto(d) for d in v['padrone']],
                              'copie': [[self._posto(d) for d in c] for c in v.get('copie', [])]}
                          for n, v in doc.get('registri', {}).items()}
-        self.uscite = {n: {'w': v['w'], 'parole': [self._posto(d) for d in v['parole']]}
+        for n, v in self.registri.items():     # un padrone si calcola nella sua FPGA: l'host non lo scrive
+            for x in v['padrone']:
+                if x in host:
+                    raise ErroreModello(f'registro {n}: il posto padrone {x} è scritto dall\'host')
+        self.uscite = {n: {'w': intero(v['w'], f'{n}: larghezza', 1), 'parole': [self._posto(d) for d in v['parole']]}
                        for n, v in doc.get('uscite', {}).items()}
         self.memorie = {}
         for n, v in doc.get('memorie', {}).items():
-            fc = (v['fpga'], v['core'])
-            self._posto_core(fc)
-            ppv = v['parole_per_voce']
-            if ppv != (v['w'] + 15) // 16 or v['profondita'] < 1:
-                raise ErroreModello(f'memoria {n}: parole per voce {ppv} per {v["w"]} bit')
-            if v['base'] < 0 or v['base'] + ppv * v['profondita'] > self.W:
+            fc = self._posto_core((v['fpga'], v['core']))
+            w = intero(v['w'], f'memoria {n}: larghezza', 1)
+            prof = intero(v['profondita'], f'memoria {n}: profondità', 1)
+            ppv = intero(v['parole_per_voce'], f'memoria {n}: parole per voce', 1)
+            base = intero(v['base'], f'memoria {n}: base', 0)
+            if ppv != (w + 15) // 16:
+                raise ErroreModello(f'memoria {n}: parole per voce {ppv} per {w} bit')
+            if base + ppv * prof > self.W:
                 raise ErroreModello(f'memoria {n} fuori dalla memoria locale')
             for m, altra in self.memorie.items():          # due memorie RTL non si sovrappongono
-                if altra['fc'] == fc and v['base'] < altra['base'] + altra['parole_per_voce'] * altra['profondita'] \
-                        and altra['base'] < v['base'] + ppv * v['profondita']:
+                if altra['fc'] == fc and base < altra['base'] + altra['parole_per_voce'] * altra['profondita'] \
+                        and altra['base'] < base + ppv * prof:
                     raise ErroreModello(f'memorie {m} e {n} si sovrappongono nel core {fc}')
-            self.memorie[n] = dict(v, fc=fc)
+            self.memorie[n] = {'fc': fc, 'w': w, 'profondita': prof, 'parole_per_voce': ppv, 'base': base}
         for nome, voce in list(self.ingressi.items()) + list(self.registri.items()) + list(self.uscite.items()):
             parole = voce['parole'] if 'parole' in voce else voce['padrone']
             if len(parole) != (voce['w'] + 15) // 16:
@@ -125,13 +166,13 @@ class Programma:
                     raise ErroreModello(f'{nome}: copia con {len(c)} parole')
 
     def _posto_core(self, fc):
-        f, c = fc
-        if not (0 <= f < self.F and 0 <= c < self.NX * self.NY):
-            raise ErroreModello(f'core {fc} inesistente')
+        fc = tuple(fc)
+        if fc not in self.core:
+            raise ErroreModello(f'core {fc} inesistente o non nel programma')
+        return fc
 
     def _registro(self, r):
-        if not 0 <= r < self.R:
-            raise ErroreModello(f'registro {r} fuori 0-{self.R - 1}')
+        intero(r, 'registro', 0, self.R - 1)
 
     def _posto(self, d):
         f, c, r = d
@@ -148,26 +189,36 @@ class Programma:
         if len(dati) % 8:
             raise ErroreModello('file binario non multiplo di 8 byte')
         tutte = struct.unpack(f'<{len(dati) // 8}Q', dati)
-        istruzioni = {}
-        for voce in doc['core']:
-            i, n = voce['inizio'], voce['lunghezza']
-            if i < 0 or n < 0 or i + n > len(tutte):
-                raise ErroreModello(f'core {voce["fpga"], voce["core"]}: programma fuori dal file binario')
-            istruzioni[(voce['fpga'], voce['core'])] = list(tutte[i:i + n])
+        istruzioni, atteso = {}, 0
+        try:
+            for voce in doc['core']:           # ISA.md §8: i programmi uno dopo l'altro, nell'ordine dei core
+                i, n = voce['inizio'], voce['lunghezza']
+                if i != atteso or not isinstance(n, int) or n < 0 or i + n > len(tutte):
+                    raise ErroreModello(f'core {voce["fpga"], voce["core"]}: inizio {i} e lunghezza {n} non seguono '
+                                        f'il programma prima (atteso inizio {atteso}) o escono dal file binario')
+                istruzioni[(voce['fpga'], voce['core'])] = list(tutte[i:i + n])
+                atteso = i + n
+        except (KeyError, TypeError) as e:
+            raise ErroreModello(f'documento del programma malformato: {type(e).__name__} {e}')
+        if atteso != len(tutte):
+            raise ErroreModello(f'il file binario ha {len(tutte) - atteso} istruzioni in più dopo l\'ultimo core')
         return cls(doc, istruzioni, tab)
 
 
 def scrivi_file(nome, doc, istruzioni):
-    """Scrive NOME.fnxp.json e NOME.fnxp.bin (ISA.md §8); `doc['core']` riceve inizio e lunghezza."""
+    """Scrive NOME.fnxp.json e NOME.fnxp.bin (ISA.md §8) su file temporanei e poi li rinomina; `doc` non cambia."""
+    doc = json.loads(json.dumps(doc))
     tutte = []
     for voce in doc['core']:
         p = istruzioni.get((voce['fpga'], voce['core']), [])
         voce['inizio'], voce['lunghezza'] = len(tutte), len(p)
         tutte.extend(p)
-    with open(nome + '.fnxp.bin', 'wb') as f:
+    with open(nome + '.fnxp.bin.tmp', 'wb') as f:
         f.write(struct.pack(f'<{len(tutte)}Q', *tutte))
-    with open(nome + '.fnxp.json', 'w') as f:
+    with open(nome + '.fnxp.json.tmp', 'w') as f:
         json.dump(doc, f)
+    os.replace(nome + '.fnxp.bin.tmp', nome + '.fnxp.bin')
+    os.replace(nome + '.fnxp.json.tmp', nome + '.fnxp.json')
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -182,27 +233,44 @@ class Macchina:
         for fc, k in prog.core.items():                 # ISA.md §2 punto 1
             for r, v in k['init']:
                 self.V[fc][r] = v
-        self.k = 0                                      # Vcycle da eseguire
+        self.k = 0                                      # Vcycle da eseguire (va nei messaggi di errore)
+        self.rotta = None                               # dopo un errore la macchina non riparte (stato a metà)
+        self.scritti = set()                            # ingressi scritti per il Vcycle che sta per partire
         # programma statico: le stesse emissioni a ogni Vcycle
-        self.emissioni = defaultdict(list)              # ciclo -> [(fc, nome, valori)]
+        self.emissioni = defaultdict(list)              # ciclo -> [(fc, nome, valori, testo)]
         for fc, k in prog.core.items():
-            for ciclo, nome, val in k['prog']:
+            for ciclo, nome, val, testo in k['prog']:
                 if nome != 'NOP':
-                    self.emissioni[ciclo].append((fc, nome, val))
+                    self.emissioni[ciclo].append((fc, nome, val, testo))
+
+    def _sana(self):
+        if self.rotta:
+            raise ErroreModello(f'la macchina si è fermata con un errore ({self.rotta}): lo stato è a metà, '
+                                f'va ricreata')
 
     # -- valori -----------------------------------------------------------------------------------------------
     def scrivi_ingressi(self, valori):
         """ISA.md §6: l'host scrive gli ingressi del ciclo che sta per partire (C = 0)."""
+        self._sana()
+        try:
+            self._scrivi_ingressi(valori)
+        except ErroreModello as e:
+            self.rotta = str(e)
+            raise
+
+    def _scrivi_ingressi(self, valori):
         for n, v in valori.items():
             if n not in self.p.ingressi:
                 raise ErroreModello(f'ingresso sconosciuto {n}')
             d = self.p.ingressi[n]
+            intero(v, f'ingresso {n}')
             if not 0 <= v < 1 << d['w']:
                 raise ErroreModello(f'ingresso {n} = {v} non sta in {d["w"]} bit')
             for i, posti in enumerate(d['parole']):
                 for f, c, r in posti:
                     self.V[(f, c)][r] = (v >> (16 * i)) & M16
                     self.C[(f, c)][r] = 0
+            self.scritti.add(n)
 
     def _valore(self, nome, w, posti):
         v = 0
@@ -214,7 +282,21 @@ class Macchina:
 
     # -- un Vcycle ----------------------------------------------------------------------------------------------
     def vcycle(self):
+        """Un ciclo RTL. Un errore ferma la macchina per sempre (lo stato resta a metà): `ErroreModello` dice
+        il Vcycle e l'istruzione."""
+        self._sana()
+        try:
+            return self._vcycle()
+        except ErroreModello as e:
+            self.rotta = f'Vcycle {self.k}: {e}'
+            raise ErroreModello(self.rotta) from None
+
+    def _vcycle(self):
         p, L = self.p, self.p.L
+        mancano = sorted(set(p.ingressi) - self.scritti)
+        if mancano:                                     # ISA.md §6: l'host scrive tutti gli ingressi a ogni ciclo
+            raise ErroreModello(f'ingressi non scritti per questo ciclo: {mancano[:5]}')
+        self.scritti = set()
         effetti = defaultdict(list)          # ciclo da cui è visibile -> [(tipo, fc, chi, valore)]
         in_volo = {}                         # (fc, r) -> (primo ciclo in volo, ciclo da cui è visibile)
         mem_volo = defaultdict(list)         # (fc, indirizzo) -> [(primo ciclo in volo, visibile)]
@@ -254,8 +336,7 @@ class Macchina:
                     self.M[fc][chi] = val
                 else:
                     caselle[(fc[0], chi)] = val
-            for fc, nome, v in self.emissioni.get(ciclo, ()):
-                chi = f'core {fc} ciclo {ciclo} {ISA.testo(nome, v, p.tab)}'
+            for fc, nome, v, chi in self.emissioni.get(ciclo, ()):
                 g = lambda n: leggi(fc, v[n], ciclo, chi)
                 vis = ciclo + L
                 if nome == 'SET':
@@ -306,10 +387,12 @@ class Macchina:
                 elif nome == 'LUT':
                     a, b, c, d = g('a'), g('b'), g('c'), g('d')
                     t = p.core[fc]['tabella'][v['f']]
-                    out = 0
-                    for i in range(16):
-                        idx = ((a >> i) & 1) | ((b >> i) & 1) << 1 | ((c >> i) & 1) << 2 | ((d >> i) & 1) << 3
-                        out |= ((t >> idx) & 1) << i
+                    out = 0                              # somma dei mintermini: bit i = bit (a_i + 2b_i + 4c_i + 8d_i) di t
+                    for idx in range(16):
+                        if t >> idx & 1:
+                            out |= ((a if idx & 1 else ~a) & (b if idx & 2 else ~b) & (c if idx & 4 else ~c)
+                                    & (d if idx & 8 else ~d))
+                    out &= M16
                     scrivi(fc, v['rd'], out, 0, ciclo + 1, vis, chi)
                 elif nome == 'LLD':
                     ind = v['base'] + g('a')
@@ -388,6 +471,7 @@ class Macchina:
                 if self._valore(n, d['w'], copia) != stato['registri'][n]:
                     raise ErroreModello(f'registro {n}: una copia dopo lo scambio è diversa dal padrone')
         self.k += 1
+        stato['vcycle'] = self.k - 1
         return stato
 
     def _voce(self, n, j, fc, base, ppv, w):

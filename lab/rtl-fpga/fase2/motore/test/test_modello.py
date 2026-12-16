@@ -5,6 +5,7 @@ funzione `prova_*`; `test_guasti.py` le riesegue su copie del modello con un gua
 
 Uso: python3 test/test_modello.py   (dalla cartella motore/). Esce con 1 al primo errore.
 """
+import json
 import os
 import random
 import shutil
@@ -29,9 +30,8 @@ def programma(core, L=3, vcpl=None, F=1, NX=1, NY=1, R=2048, W=64, P=4096, **res
     istr = {}
     durata = 0
     for (f, c), k in core.items():
-        voce = {'fpga': f, 'core': c, 'init': [list(x) for x in k.get('init', [])]}
-        if 'tabella' in k:
-            voce['tabella'] = k['tabella']
+        voce = {'fpga': f, 'core': c, 'init': [list(x) for x in k.get('init', [])],
+                'tabella': k.get('tabella', [0] * 32)}
         doc['core'].append(voce)
         istr[(f, c)] = [asm(n, **v) for n, v in k.get('prog', [])]
         durata = max(durata, sum(v['n'] if n == 'NOP' else 1 for n, v in k.get('prog', [])))
@@ -255,7 +255,8 @@ def prova_rete_collisioni():
     due[(0, 0)] = {'prog': [('SEND', dict(core=3, rd=1, a=1))]}      # (0,0) -> (1,1): x poi y, 2 salti
     due[(0, 2)] = {'prog': [('NOP', dict(n=1)), ('SEND', dict(core=3, rd=2, a=1))]}   # (0,1) -> (1,1): 1 salto
     errore(lambda: esegui(programma(due, L=2, NX=2, NY=2)), 'due arrivi')
-    errore(lambda: programma({(0, 0): {'prog': [('SEND', dict(core=4, rd=1, a=1))]}}, NX=2, NY=2), 'inesistente')
+    errore(lambda: programma({(0, 0): {'prog': [('SEND', dict(core=4, rd=1, a=1))]}}, NX=2, NY=2), 'non è nel programma')
+    errore(lambda: programma({(0, 0): {'prog': [('SEND', dict(core=1, rd=1, a=1))]}}, NX=2, NY=2), 'non è nel programma')
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -343,8 +344,14 @@ def prova_ingressi_e_nomi():
     assert m.vcycle()['uscite']['y'] == 0x5_2468
     m.scrivi_ingressi({'x': 0x7_8000})                     # 0x8000 + 0x8000: la parola bassa trabocca, nessun riporto
     assert m.vcycle()['uscite']['y'] == 0x7_0000
-    errore(lambda: m.scrivi_ingressi({'x': 1 << 20}), 'non sta')
-    errore(lambda: m.scrivi_ingressi({'z': 1}), 'sconosciuto')
+    errore(lambda: MOD.Macchina(p).scrivi_ingressi({'x': 1 << 20}), 'non sta')
+    errore(lambda: MOD.Macchina(p).scrivi_ingressi({'z': 1}), 'sconosciuto')
+    errore(lambda: MOD.Macchina(p).scrivi_ingressi({'x': 1.0}), 'non è un intero')
+    errore(lambda: MOD.Macchina(p).vcycle(), 'ingressi non scritti')        # ISA.md §6: ogni ciclo tutti
+    # dopo un errore la macchina non riparte
+    m = MOD.Macchina(p)
+    errore(lambda: m.vcycle(), 'ingressi non scritti')
+    errore(lambda: m.scrivi_ingressi({'x': 1}), 'va ricreata')
     # una maschera dimenticata: ADD della parola alta lascia il bit 4 acceso in un nome largo 20 bit
     p = un_core([('ADD', dict(rd=3, a=1, b=1))], init=[(1, 0x8)], uscite={'y': (20, [4, 3])})
     errore(lambda: esegui(p), 'sopra la larghezza')
@@ -357,7 +364,8 @@ def prova_programma_su_file():
         prog = [('SET', dict(rd=1, v=0xABCD)), ('NOP', dict(n=3)), ('XOR', dict(rd=2, a=1, b=1))]
         p0 = un_core(prog, uscite={'r': (16, [1])})
         doc = {'isa': 1, 'F': 1, 'NX': 1, 'NY': 1, 'R': 2048, 'W': 64, 'P': 4096, 'L': 3, 'vcpl': p0.vcpl,
-               'core': [{'fpga': 0, 'core': 0, 'init': []}], 'uscite': {'r': {'w': 16, 'parole': [[0, 0, 1]]}}}
+               'core': [{'fpga': 0, 'core': 0, 'init': [], 'tabella': [0] * 32}],
+               'uscite': {'r': {'w': 16, 'parole': [[0, 0, 1]]}}}
         MOD.scrivi_file(os.path.join(d, 'x'), doc, {(0, 0): [asm(n, **v) for n, v in prog]})
         assert os.path.getsize(os.path.join(d, 'x.fnxp.bin')) == 24
         p = MOD.Programma.da_file(os.path.join(d, 'x'), TAB)
@@ -368,8 +376,122 @@ def prova_programma_su_file():
     finally:
         shutil.rmtree(d)
     errore(lambda: MOD.Programma({'isa': 2}, {}, TAB), 'versione 1')
-    errore(lambda: un_core([], R=4096), 'tetti della codifica')
+    errore(lambda: un_core([], R=4096), 'parametro R: 4096 fuori 1-2048')
+    errore(lambda: un_core([], F=9), 'parametro F: 9 fuori 1-8')
+    errore(lambda: un_core([], NX=64, NY=64), 'tetto della codifica')
     errore(lambda: un_core([('ADD', dict(rd=100, a=0, b=0))], R=64), 'fuori 0-63')
+
+
+def prova_send_al_ciclo_di_emissione():
+    """ISA.md §2: l'invio è in volo dal ciclo dopo l'emissione; allo stesso ciclo il core di arrivo legge il vecchio."""
+    p = programma({(0, 0): {'prog': [('SEND', dict(core=1, rd=1, a=2))], 'init': [(2, 7)]},
+                   (0, 1): {'prog': [('OR', dict(rd=3, a=1, b=1))], 'init': [(1, 5)]}},
+                  L=2, NX=2, uscite={'r': {'w': 16, 'parole': [[0, 1, 3]]}})
+    assert esegui(p)[1]['uscite']['r'] == 5
+    p = programma({(0, 0): {'prog': [('SEND', dict(core=1, rd=1, a=2))], 'init': [(2, 7)]},
+                   (0, 1): {'prog': [('NOP', dict(n=1)), ('OR', dict(rd=3, a=1, b=1))], 'init': [(1, 5)]}}, L=2, NX=2)
+    errore(lambda: esegui(p), 'scrittura in volo')
+
+
+def prova_riporto_azzerato_dall_host():
+    """ISA.md §5 e §6: ingressi e scambi scrivono C = 0."""
+    ing = {'x': {'w': 16, 'parole': [[[0, 0, 1]]]}}
+    p = un_core([('GETC', dict(rd=2, a=1))], uscite={'c': (1, [2])}, ingressi=ing)
+    m = MOD.Macchina(p)
+    m.C[(0, 0)][1] = 1
+    m.scrivi_ingressi({'x': 3})
+    assert m.vcycle()['uscite']['c'] == 0
+    p = due_fpga([('XSEND', dict(slot=0, a=1))], [('GETC', dict(rd=2, a=1))], copie=False,
+                 uscite={'c': {'w': 1, 'parole': [[1, 0, 2]]}})
+    m = MOD.Macchina(p)
+    m.C[(1, 0)][1] = 1
+    m.vcycle()
+    assert m.C[(1, 0)][1] == 0 and m.vcycle()['uscite']['c'] == 0
+
+
+def prova_programma_malformato():
+    def doc(**cambia):
+        d = {'isa': 1, 'F': 1, 'NX': 2, 'NY': 1, 'R': 64, 'W': 64, 'P': 16, 'L': 2, 'vcpl': 10,
+             'core': [{'fpga': 0, 'core': 0, 'init': [], 'tabella': [0] * 32},
+                      {'fpga': 0, 'core': 1, 'init': [], 'tabella': [0] * 32}]}
+        d.update(cambia)
+        return d
+    P = lambda d, istr=None: MOD.Programma(d, istr or {}, TAB)        # noqa: E731
+    P(doc())
+    c0 = {'fpga': 0, 'core': 0, 'init': [], 'tabella': [0] * 32}
+    errore(lambda: P(doc(core=[c0, dict(c0)])), 'ripetuto')
+    errore(lambda: P(doc(core=[dict(c0, init=[[1, 0x10000]])])), 'valore iniziale')
+    errore(lambda: P(doc(core=[dict(c0, init=[[1, 1.5]])])), 'non è un intero')
+    errore(lambda: P(doc(core=[dict(c0, init=[[1, 2], [1, 3]])])), 'ripetuto')
+    errore(lambda: P(doc(core=[dict(c0, tabella=[0] * 31)])), '32 voci')
+    errore(lambda: P(doc(core=[dict(c0, tabella=[0] * 31 + [True])])), 'non è un intero')
+    errore(lambda: P(doc(core=[{'fpga': 0, 'core': 0}])), 'malformato')
+    errore(lambda: P(doc(), {(0, 5): []}), 'non è nel programma')
+    d = doc()
+    del d['vcpl']
+    errore(lambda: P(d), 'vcpl mancante')
+    errore(lambda: P(doc(vcpl=-1)), 'vcpl')
+    errore(lambda: P(doc(F=True)), 'non è un intero')
+    errore(lambda: P(doc(core=[dict(c0, core=2)])), 'core')
+    sc = {'fpga': 0, 'casella': 0, 'destinazioni': [[0, 1, 1]]}
+    errore(lambda: P(doc(scambi=[sc, dict(sc)])), 'ripetuta')
+    errore(lambda: P(doc(scambi=[dict(sc, fpga=1)])), 'fpga')
+    errore(lambda: P(doc(scambi=[dict(sc, casella=0x10000)])), 'casella')
+    errore(lambda: P(doc(scambi=[{'fpga': 0, 'destinazioni': []}])), 'malformato')
+    # un core del toro che non è nel programma: errore al caricamento, non KeyError durante la corsa
+    d1 = doc(core=[c0])
+    errore(lambda: P(dict(d1, uscite={'y': {'w': 16, 'parole': [[0, 1, 3]]}})), 'non nel programma')
+    errore(lambda: P(dict(d1, memorie={'m': {'fpga': 0, 'core': 1, 'base': 0, 'parole_per_voce': 1,
+                                            'profondita': 1, 'w': 16}})), 'non nel programma')
+    errore(lambda: P(dict(d1, uscite={'y': {'w': 0, 'parole': []}})), 'larghezza')
+    errore(lambda: P(dict(d1, registri={'q': {'w': 16, 'padrone': [[0, 0, 1]], 'copie': [[[0, 0, 2], [0, 0, 3]]]}})),
+           'copia con 2 parole')
+    # posti scritti dall'host: una volta sola, mai un padrone
+    ing = {'a': {'w': 8, 'parole': [[[0, 0, 1]]]}, 'b': {'w': 8, 'parole': [[[0, 0, 1]]]}}
+    errore(lambda: P(dict(d1, ingressi=ing)), 'già scritto dall')
+    errore(lambda: P(dict(d1, ingressi={'a': ing['a']}, scambi=[{'fpga': 0, 'casella': 0, 'destinazioni': [[0, 0, 1]]}])),
+           'già scritto dall')
+    errore(lambda: P(dict(d1, ingressi={'a': ing['a']}, registri={'q': {'w': 8, 'padrone': [[0, 0, 1]]}})),
+           'scritto dall\'host')
+
+
+def prova_file_binario_coerente():
+    d = tempfile.mkdtemp()
+    try:
+        base = os.path.join(d, 'x')
+        doc = {'isa': 1, 'F': 1, 'NX': 2, 'NY': 1, 'R': 64, 'W': 64, 'P': 16, 'L': 2, 'vcpl': 10,
+               'core': [{'fpga': 0, 'core': 0, 'init': [], 'tabella': [0] * 32},
+                        {'fpga': 0, 'core': 1, 'init': [], 'tabella': [0] * 32}]}
+        copia = json.dumps(doc)
+        istr = {(0, 0): [asm('SET', rd=1, v=1)], (0, 1): [asm('SET', rd=1, v=2), asm('SET', rd=2, v=3)]}
+        MOD.scrivi_file(base, doc, istr)
+        assert json.dumps(doc) == copia                       # il documento del chiamante non cambia
+        assert not [f for f in os.listdir(d) if f.endswith('.tmp')]
+        p = MOD.Programma.da_file(base, TAB)
+        assert [len(p.core[k]['prog']) for k in ((0, 0), (0, 1))] == [1, 2]
+
+        def rovina(fn):
+            with open(base + '.fnxp.json') as f:
+                j = json.load(f)
+            fn(j)
+            with open(base + '.fnxp.json', 'w') as f:
+                json.dump(j, f)
+        rovina(lambda j: j['core'][1].update(inizio=0))      # programmi sovrapposti
+        errore(lambda: MOD.Programma.da_file(base, TAB), 'non seguono')
+        rovina(lambda j: j['core'][1].update(inizio=1, lunghezza=1))   # una istruzione avanza nel file
+        errore(lambda: MOD.Programma.da_file(base, TAB), 'in più')
+        rovina(lambda j: j['core'][1].update(lunghezza=5))
+        errore(lambda: MOD.Programma.da_file(base, TAB), 'escono dal file')
+    finally:
+        shutil.rmtree(d)
+
+
+def prova_macchina_ferma_dopo_errore():
+    # una casella mai scritta: l'errore arriva a fine Vcycle, dopo gli effetti; la macchina non riparte
+    p = due_fpga([('ADD', dict(rd=1, a=1, b=1))], copie=False)
+    m = MOD.Macchina(p)
+    errore(lambda: m.vcycle(), 'Vcycle 0')
+    errore(lambda: m.vcycle(), 'va ricreata')
 
 
 if __name__ == '__main__':
