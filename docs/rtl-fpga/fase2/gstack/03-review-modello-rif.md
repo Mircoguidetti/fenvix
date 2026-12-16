@@ -98,3 +98,5 @@ Le correzioni vanno a un revisore nuovo (giro 4).
   della timeline di gstack e dei commit, e con il confronto rifatto e salvato.
 - Riepilogo dei giri del revisore esterno: giro 3 PULITO (2 medi, 2 bassi, corretti); giro 4 PULITO (1 basso,
   corretto); giro 5, sul solo testo, PULITO (2 medi, corretti). Review gstack: 4 passate (completa, fix-range, completa, fix-range).
+- Giro 6 del revisore esterno, nuovo, su `c576f66` (testo dei giri 4 e 5 e riga 49 del registro): **PULITO**, 0 rilievi.
+  Review del modello chiusa.

@@ -112,3 +112,12 @@ senza) e ha spiegato perché: gli id delle memorie non sono mai fra le costanti.
 
 Provato e lasciato: un `OR` di costanti non piegato a livello di FNX-IR non arriva mai a `self.OR`, perché la riga 347
 lo piega prima; a livello di parola il guasto "OR di costanti" c'era già ed è preso.
+
+## Giro 8 (passata completa sulle correzioni `8635bdb..95f3b00`, specialisti + revisore esterno nuovo)
+Pre-Landing Review: **NO FINDINGS**. Revisore esterno: **PULITO**, 0 rilievi di nessun voto. Tutti e due hanno contato
+2.117 programmi più quello che deve fallire, e hanno confermato che il controllo `args` resta senza guasto per il
+motivo scritto (solo `const` è senza argomenti; `concat` vuoto è rifiutato da `fnx.py`).
+
+**Review della legalizzazione chiusa.** Riepilogo: 8 passate gstack (0 CRITICAL in tutte), 8 giri del revisore esterno
+tutti PULITI (rilievi per giro: 1) 3 BASSI; 2) 1 MEDIO, 2 BASSI; 3) 1 BASSO; 4) 1 BASSO; 5) 1 BASSO; 6) 1 MEDIO;
+7) 1 BASSO; 8) nessuno), tutti corretti.
