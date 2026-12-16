@@ -1,0 +1,55 @@
+# Misura prima del codice di C5 e C7 (MISURATO, 16/12/2026 05:35 UTC)
+# Rocket della fase 1 (/tmp/rifai/*/rocket.fnx) e gli stessi convertiti con la lettura di hw.array_create ad albero
+# (/tmp/albero/*.fnx, da analisi/converti_albero_misura.py: converti.py non cambia)
+
+$ venv/python analisi/misura_lut.py ...
+/tmp/rifai/piccolo/rocket.fnx: istruzioni 20938, AND/OR/XOR 6370, coni 1809, classi 50
+  senza LUT:       cammino critico 547, istruzioni 20938
+  tutti i coni:    cammino critico 541, istruzioni 17920 (14.4% in meno)
+  32 classi:       cammino critico 541, istruzioni 17987 (14.1% in meno), cammino 1.1% più corto
+/tmp/albero/rocket.fnx: istruzioni 18687, AND/OR/XOR 6370, coni 1809, classi 50
+  senza LUT:       cammino critico 267, istruzioni 18687
+  tutti i coni:    cammino critico 128, istruzioni 15669 (16.2% in meno)
+  32 classi:       cammino critico 128, istruzioni 15736 (15.8% in meno), cammino 52.1% più corto
+/tmp/rifai/grande/rocket.fnx: istruzioni 52230, AND/OR/XOR 17850, coni 5015, classi 57
+  senza LUT:       cammino critico 547, istruzioni 52230
+  tutti i coni:    cammino critico 541, istruzioni 43836 (16.1% in meno)
+  32 classi:       cammino critico 542, istruzioni 44051 (15.7% in meno), cammino 0.9% più corto
+/tmp/albero/grande.fnx: istruzioni 50020, AND/OR/XOR 17850, coni 5015, classi 57
+  senza LUT:       cammino critico 219, istruzioni 50020
+  tutti i coni:    cammino critico 133, istruzioni 41626 (16.8% in meno)
+  32 classi:       cammino critico 133, istruzioni 41841 (16.4% in meno), cammino 39.3% più corto
+
+$ venv/python analisi/misura_cammino.py (composizione del cammino critico, catene di MUX)
+/tmp/rifai/piccolo/rocket.fnx
+547 [('MUX', 519), ('OR', 10), ('SLICE', 5), ('SHL', 4), ('SHR', 2), ('FSHR', 2), ('XOR', 2), ('LST', 1), ('SEQ', 1), ('LLD', 1)]
+lato della catena [(('b',), 512), (('a',), 5), (('c',), 2)] usati una volta 516
+profondità dei c: max 58 mediana 25
+catene MUX: più lunghe [511, 511, 512, 512, 512, 512, 513, 513, 513, 513] MUX totali 5292 con catena >= 32: 1928
+origine ('istr', 3283)
+/tmp/albero/rocket.fnx
+267 [('OR', 212), ('MUX', 36), ('SHL', 5), ('AND', 4), ('SLICE', 4), ('SHR', 2), ('FSHR', 2), ('SEQ', 1), ('SUB', 1)]
+lato della catena [(('b',), 26), (('a',), 7), (('c',), 2)] usati una volta 31
+profondità dei c: max 256 mediana 23
+catene MUX: più lunghe [21, 21, 22, 22, 23, 23, 24, 24, 25, 25] MUX totali 4049 con catena >= 32: 0
+origine ('istr', 6451)
+/tmp/rifai/grande/rocket.fnx
+547 [('MUX', 519), ('OR', 10), ('SLICE', 5), ('SHL', 4), ('SHR', 2), ('FSHR', 2), ('XOR', 2), ('LST', 1), ('SEQ', 1), ('LLD', 1)]
+lato della catena [(('b',), 512), (('a',), 5), (('c',), 2)] usati una volta 516
+profondità dei c: max 50 mediana 25
+catene MUX: più lunghe [511, 511, 512, 512, 512, 512, 513, 513, 513, 513] MUX totali 11968 con catena >= 32: 2213
+origine ('istr', 4399)
+/tmp/albero/grande.fnx
+219 [('OR', 170), ('MUX', 33), ('AND', 5), ('SHL', 5), ('SLICE', 2), ('SHR', 2), ('SEQ', 1), ('FSHR', 1)]
+lato della catena [(('b',), 23), (('a',), 8), (('c',), 1)] usati una volta 29
+profondità dei c: max 208 mediana 23
+catene MUX: più lunghe [54, 54, 55, 56, 57, 58, 59, 60, 61, 62] MUX totali 10821 con catena >= 32: 92
+origine ('istr', 16228)
+
+$ venv/python analisi/misura_bilancia.py (alberi di AND/OR/XOR uguali rifatti per tempo di arrivo, senza LUT)
+/tmp/rifai/piccolo/rocket.fnx cammino critico con alberi bilanciati 544 alberi con più di 2 foglie 731
+/tmp/albero/rocket.fnx cammino critico con alberi bilanciati 246 alberi con più di 2 foglie 731
+/tmp/albero/grande.fnx cammino critico con alberi bilanciati 200 alberi con più di 2 foglie 1954
+
+$ python3 /tmp/albero/uguali.py /tmp/rifai/piccolo/rocket.fnx /tmp/albero/rocket.fnx 3000   (interprete della fase 1, stessi ingressi: reset per 20 cicli)
+3000 cicli uguali (uscite e stato)

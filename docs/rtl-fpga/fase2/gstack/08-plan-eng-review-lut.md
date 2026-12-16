@@ -1,0 +1,105 @@
+# gstack plan-eng-review: LUT (C5) e letture di array ad albero (C0) (`fase2/COMPILATORE.md`)
+
+- Skill: gstack `plan-eng-review` 1.111.7.0, 16/12/2026 (sessione `409-1797399011-3c879943`), scritta **prima** del
+  codice. Bersaglio fisso, nominato: sezione C5 di `docs/rtl-fpga/fase2/COMPILATORE.md`, con la misura
+  `lab/rtl-fpga/fase2/risultati/misura-lut.txt`. La review ha fatto nascere C0 (stesso file).
+- Contesto gstack: brain non raggiungibile; nessun design doc né piano CEO per il ramo (offerta di `/office-hours`
+  saltata, *deciso da Claude, da rivedere*); nessun learning; Aside non c'è; Codex non è installato (voce esterna:
+  istanza di Claude di tipo Plan, nativa, con il timer di 5 minuti della skill: ha risposto prima del timer); nessun
+  TODOS.md; `git log --grep=revert` su `fase2/`: nessun revert.
+- Approvazioni dentro la skill: ogni scelta è la raccomandazione, **deciso da Claude, da rivedere** (CLAUDE.md);
+  nessuna rientra nei casi 1-5 di "Autorizzazione" (C0 cambia codice nostro della fase 1, non uno strumento esterno;
+  niente spese).
+
+## Step 0: Scope Challenge
+- **Cosa c'è già:** `legalizza.py` (FNX-W, L12, L13, `togli_inutili`), `compila.py` (campo `tabella` a 0),
+  `modello_rif.py` (semantica di `LUT`, riga 410), `isa.csv` (riga `LUT`, codici 30-31), `mgen.py` (`cammino`).
+- **Minimo:** un file nuovo (`lut.py`), un argomento in `compila.py` e `mgen.py`, prove. Sotto la soglia (meno di 8
+  file, nessun servizio): domande di B saltate.
+- **Ricerca:** Aside non c'è; schema standard (mappatura in LUT a coni, come FlowMap e ABC, conosciuto): [Layer 1].
+- Risultato: **scope accepted as-is** per C5; C0 aggiunto dopo la voce esterna (sotto).
+
+### Reality rows
+| Riga | Esito | Prova |
+|---|---|---|
+| premise-table | finding → corretto, unverified=0 | "la LUT accorcia il VCPL" era una premessa non misurata: ora `misura_lut.py` misura anche il cammino critico (rilievo V1) |
+| already-done | pass | `git log -- lab/rtl-fpga/fase2/compilatore`: nessun `lut.py`; `compila.py:119` scrive `'tabella': [0] * 32` |
+| surface-check | pass | `LUT rd, a, b, c, d, #f` in `isa.csv:27`; `modello_rif.py:410-418` legge `p.core[fc]['tabella'][v['f']]` |
+| binding-decisions | pass | ISA §1 (32 voci per core) rispettata con una tabella sola; L12 e L13 non toccati |
+| numbers | finding → corretto | i numeri delle classi venivano da una regola delle foglie diversa da quella del piano (V3): misura rifatta con la regola del piano |
+| deferred-asks | pass | nessuna issue |
+| pr-count | pass | nessuna PR (si lavora sul ramo) |
+
+REALITY: premise-table finding corretto COMPILATORE.md (C5)
+REALITY: already-done pass lab/rtl-fpga/fase2/compilatore/compila.py:119
+REALITY: surface-check pass docs/rtl-fpga/contratti/isa.csv:27
+REALITY: binding-decisions pass docs/rtl-fpga/contratti/ISA.md (§1)
+REALITY: numbers finding corretto lab/rtl-fpga/fase2/analisi/misura_lut.py
+REALITY: deferred-asks pass -
+REALITY: pr-count pass -
+
+## Sezioni 1-4
+| # | Sezione | Voto | Rilievo | Azione |
+|---|---|---|---|---|
+| A1 | Architettura | INFORMATIONAL (8/10) | il piano sceglieva le 32 funzioni per tavola, ma cercava poi una voce "con le foglie in un altro ordine": due regole diverse | classi (tavola più piccola fra i 24 ordini); si scelgono le 32 classi |
+| A2 | Architettura | INFORMATIONAL (7/10) | un valore letto come riporto (`dividi.py:50-53`: `c` di `ADDC`/`SUBB`, `a` di `GETC`) non deve finire dentro un cono | escluso dal passo, con prova diretta |
+| A3 | Architettura | INFORMATIONAL (8/10) | `compila` riceve `W` da chi chiama (`test_compila.py:24-25`, `mgen.py`), che lo usa dopo: il passo non deve cambiarlo | `lut.fondi(W)` dà un FNX-W nuovo; prova che quello di chi chiama non cambia |
+| Q1 | Qualità e prestazioni | INFORMATIONAL (7/10) | ricalcolare il cono per ognuno dei 24 ordini costa 24 volte | tavola calcolata una volta, gli altri ordini spostando i bit |
+| T1 | Prove | INFORMATIONAL (8/10) | mancava l'interruttore nelle prove a caso | `lut` a turno con k e L nei 1.500 circuiti; guasti nuovi |
+| P1 | Prestazioni | nessun rilievo | il passo è lineare nelle istruzioni (coni al più 4 foglie) | — |
+
+Diagramma delle prove (rami del passo e prova che li copre, tutti nuovi):
+```
+lut.fondi(W)
+ ├── radice AND/OR/XOR ............ [prova] cono con 4 foglie, con meno di 4
+ ├── figlio usato 1 volta .......... [prova] figlio usato due volte non preso; figlio che è next/uscita non preso
+ ├── figlio letto come riporto ..... [prova] non preso (A2)
+ ├── foglie <= 4 ................... [guasto] più di 4 foglie
+ ├── tavola (a + 2b + 4c + 8d) ..... [guasto] bit nell'ordine sbagliato; [prova] costante, foglia ripetuta
+ ├── classe e ordine delle foglie .. [prova] cono asimmetrico (V4); [guasto] ordine della classe / rovesciato
+ ├── 32 classi ..................... [prova] più di 32 classi; [guasto] limite tolto
+ └── uscita: W nuovo, tabella ...... [prova] W di chi chiama uguale; [guasto] tabella non scritta
+```
+
+## Voce esterna (istanza di Claude, nativa, solo file e domanda): VERDICT FINDINGS
+| # | Voto | Rilievo | Azione |
+|---|---|---|---|
+| V1 | ALTO | la LUT toglie istruzioni, ma il VCPL di M-GEN è il cammino critico (7.729 contro 7.658) e i core sono fermi per circa il 64% del Vcycle: togliere istruzioni non cambia né il VCPL né k; misurare il cammino prima di scrivere codice | **giusto, MISURATO:** con il Rocket di oggi la LUT porta il cammino da 547 a 541. Il cammino è una catena di 511 `MUX` (`misura_cammino.py`) fatta da `converti.py:1251-1260` per leggere un `hw.array_create` di 512 elementi. Fatta ad albero (C0, nuova): 267 e 219; poi la LUT: 128 e 133. Il piano ora fa C0 prima di C5 |
+| V2 | ALTO | la regola "niente copie di L12" e il suo guasto non possono far fallire nessuna prova | giusto (`legalizza.py:455-464`): la regola resta come spiegazione, il guasto è tolto |
+| V3 | MEDIO | la misura metteva le foglie ripetute in un posto diverso da quello del piano | `misura_lut.py` riscritto con la regola del piano; classi 50 e 57 (prima 52 e 60) |
+| V4 | MEDIO | nessuna prova prende un ordine delle foglie rovesciato: AND, OR, XOR di 4 sono simmetriche | prova con un cono asimmetrico `(a & b) ^ c`; guasto "ordine rovesciato" |
+| V5 | MEDIO | il piano non diceva di rifare `W.origine`; la mappa dei nomi perde i valori presi nei coni | scritto: si rifà come in `togli_inutili`; la mappa resta per stato, ingressi, uscite e memorie (quello che serve all'opzione A del debug) |
+| V6 | BASSO | stima della sezione 4 vecchia; il minimo 547 × L non vale dopo la LUT; il costo della tabella unica non era scritto | corretti tutti e tre |
+
+Tensione fra i due revisori: nessuna; V1 ha cambiato l'ordine del lavoro (C0 prima di C5).
+
+## Decision ledger
+- A1-A3, Q1, T1, V1-V6: applicati al piano. Tutti **deciso da Claude, da rivedere**; nessuno rientra nei casi 1-5.
+- C0 nel convertitore della fase 1 invece di un passo nuovo sull'FNX-IR: **deciso da Claude, da rivedere**
+  (15 righe al posto giusto, la catena nasce lì; il passo generale resta la voce B di C0).
+Approval readiness: PASS (auto-decisioni autorizzate da CLAUDE.md, "ai punti di approvazione ... scelgo la
+raccomandazione").
+
+## NOT in scope
+- Passo generale sull'FNX-IR per catene `mux(eq(x, k), ...)` scritte a mano: voce B di C0.
+- Coni scelti per il cammino critico, `MUX` dentro i coni: voci B e C di C5.
+- Rifare gli alberi di operazioni uguali senza LUT (`misura_bilancia.py`: 246 e 200): la LUT fa di più.
+
+## Completion summary
+- Step 0: scope accepted as-is; Reality rows 7/7 (2 finding corretti), unverified=0; Architecture 3; Code quality 1;
+  Test 1 (diagramma, 8 rami); Performance 0; voce esterna FINDINGS (2 ALTI, 3 MEDI, 1 BASSO), tutti applicati;
+  failure modes critici: 0; decisioni aperte: 0.
+
+## GSTACK REVIEW REPORT
+| Review | Trigger | Why | Runs | Status | Findings |
+|--------|---------|-----|------|--------|----------|
+| CEO Review | `/plan-ceo-review` | Scope & strategy | 0 | — | — |
+| Outside Review | voce esterna nativa (Claude, Plan) | Independent 2nd opinion | 1 | unavailable (Codex) / nativa completata | 6 rilievi, tutti applicati |
+| Eng Review | `/plan-eng-review` | Architecture & tests (required) | 1 | ISSUES OPEN → applicati | 5 issues, 0 critical gaps |
+| Design Review | `/plan-design-review` | UI/UX gaps | 0 | — | — |
+| DX Review | `/plan-devex-review` | Developer experience gaps | 0 | — | — |
+
+- **OUTSIDE COVERAGE:** Codex non installato; voce nativa (Claude) completata con VERDICT FINDINGS.
+- **VERDICT:** ENG applicata; il piano corretto va al revisore esterno nuovo (giro 2) prima del codice.
+
+NO UNRESOLVED DECISIONS
