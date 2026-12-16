@@ -74,7 +74,7 @@ oggi (scritto come tale).
   55). Fascia per la regola: 2-8 h.
 - B: se l'equivalenza della scorciatoia (sezione 2) non regge in un caso, il C++ tiene gli effetti in volo come il
   modello Python (una coda per ciclo): più lento, stessa semantica, +1 h.
-- C: se il C++ resta sotto 100 volte il Python, si misura dove va il tempo (perf, già sulla macchina se c'è;
+- C: se il C++ resta sotto 100 volte il Python, si misura dove va il tempo (callgrind di valgrind, già sulla macchina: `/usr/bin/valgrind`, perf no, MISURATO;
   altrimenti contatori nel codice) e si rifà il ciclo interno, +2 h.
 - D: se `ctypes` per ciclo è troppo lento per le prove, le prove lunghe passano da `corri` con il confronto sugli hash.
 Tutte a 0 €.
