@@ -47,6 +47,8 @@ def modo2(g, n, s, q):
     return 1 / (1 / f_calcolo + n / f_scambio) / VERILATOR_KHZ
 
 
+print("nota: 'D ribilanciato' scambia più bit di 'D misurato' (Rocket grande 17.885 contro 14.423 per ciclo, +24%); "
+      "qui lo scambio costa lo stesso qualunque sia la dimensione: lo conferma o smentisce il passo 3a")
 print(f"squilibrio per giro {float(SQUILIBRIO_GIRI):.3f}; nei casi D si usa solo il guadagno selettivo 1,000 (senza giri non aiuta, revisore giro 4)")
 for nome, n, q in CASI:
     for g in ((Fr(1),) if "D" in nome.split(",")[0].split() else (Fr(1), Fr("1.172"), Fr("1.372"))):

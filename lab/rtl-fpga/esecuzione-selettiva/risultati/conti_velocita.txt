@@ -1,3 +1,4 @@
+nota: 'D ribilanciato' scambia più bit di 'D misurato' (Rocket grande 17.885 contro 14.423 per ciclo, +24%); qui lo scambio costa lo stesso qualunque sia la dimensione: lo conferma o smentisce il passo 3a
 squilibrio per giro 2.159; nei casi D si usa solo il guadagno selettivo 1,000 (senza giri non aiuta, revisore giro 4)
 conto vecchio, lavoro diviso alla perfezione; guadagno selettivo 1.000x: 4.63x con 2 us, 3.45x con 10 us (due modi uguali)
 conto vecchio, lavoro diviso alla perfezione; guadagno selettivo 1.172x: 5.35x con 2 us, 3.83x con 10 us (due modi uguali)

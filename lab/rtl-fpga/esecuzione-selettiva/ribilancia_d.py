@@ -179,6 +179,28 @@ def prova_memorie(B):
     return n
 
 
+def prova_gruppi(B, quanti=200, seme=1):
+    """Previsione delle mosse di gruppo contro il ricalcolo da zero (review: le mosse di gruppo non erano mai provate).
+    Gruppi veri di gruppi() sul pezzo più carico più gruppi a caso; ogni mossa si fa davvero e poi si annulla."""
+    import random
+    rnd = random.Random(seme)
+    carichi = [B.carico(p) for p in range(B.k)]
+    p = max(range(B.k), key=carichi.__getitem__)
+    mie = [s for s in range(len(B.pad)) if B.pad[s] == p]
+    casi = B.gruppi(p, singoli=False)[:quanti // 2]
+    while len(casi) < quanti and mie:
+        casi.append(rnd.sample(mie, min(len(mie), rnd.randint(1, 30))))
+    for G in casi:
+        t = rnd.choice([x for x in range(B.k) if x != p])
+        lp, lt = B.prevedi(G, p, t)
+        B.sposta(G, p, t)
+        vero = (B.carico_da_zero(p), B.carico_da_zero(t))
+        B.sposta(G, t, p)
+        if vero != (lp, lt):
+            raise Errore(f"prova gruppi: gruppo di {len(G)} pozzi da {p} a {t}, previsto {(lp, lt)}, da zero {vero}")
+    return len(casi)
+
+
 def main():
     a_p = argparse.ArgumentParser()
     a_p.add_argument("circuito", choices=["pico", "rocket"])
@@ -212,8 +234,9 @@ def main():
     if [B.carico(p) for p in range(a.k)] != S0.carico:
         raise Errore(f"carichi iniziali diversi: contatori {[B.carico(p) for p in range(a.k)]}, Schema {S0.carico}")
     n_mem = prova_memorie(B)
+    n_gruppi = prova_gruppi(B)
     if B.pad != pad:
-        raise Errore("la prova delle memorie non ha rimesso i padroni come prima")
+        raise Errore("le prove delle memorie e dei gruppi non hanno rimesso i padroni come prima")
     mosse = gruppo = 0
     t1 = time.time()
     while mosse < a.mosse:
@@ -237,8 +260,12 @@ def main():
          f"mosse {mosse} (di gruppo {gruppo}), {sec_mosse:.1f} s; q da {S0.q:.4f} a {S1.q:.4f}; carico massimo "
          f"{max(S1.carico)}, carico senza copie / k {S1.carico_base:.3f}",
          f"controlli: carichi di p e t ricalcolati da zero a ogni mossa; vettore dei carichi uguale a Schema prima e "
-         f"dopo (con i controlli a e b); prova memorie su {n_mem} pozzi di memoria; prova dinamica "
-         f"{a.cicli_prova} cicli: tutti ok",
+         f"dopo (con i controlli a e b); prova memorie su {n_mem} pozzi di memoria; prova gruppi su {n_gruppi} "
+         f"mosse di gruppo; " + (f"prova dinamica {a.cicli_prova} cicli" if a.cicli_prova else "prova dinamica NON FATTA") +
+         ": tutti ok",
+         f"nota: il ribilanciamento cambia anche la logica copiata (da {100 * S0.copiata:.1f}% a {100 * S1.copiata:.1f}%) e "
+         f"i bit scambiati per ciclo (da {S0.bit_scambio} a {S1.bit_scambio}, {100 * (S1.bit_scambio / S0.bit_scambio - 1):+.0f}%); "
+         f"conti_velocita.py dà allo scambio lo stesso tempo qualunque sia la sua dimensione",
          f"tempo {time.time() - t0:.0f} s; memoria massima "
          f"{resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6:.2f} GB (MISURATO)"]
     testo = "\n".join(r) + "\n"
