@@ -24,7 +24,8 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
   di 512 elementi. Lettura ad albero (C0): cammino da 547 a 267 (Rocket piccolo) e 219 (grande); poi alberi
   bilanciati (C5a): 88 e 125; la LUT (C5) dopo C0 da sola: 128 e 133, e il 16% di istruzioni in meno. Senza C0 né la
   LUT né il bilanciamento accorciano il cammino di più di circa l'1% (547 → 541). Con C0 e C5a, compilato e
-  provato: VCPL 1.673 a k = 32 contro 7.729 di oggi (4,6 volte più veloce), vedi C5a.
+  provato: VCPL 1.673 a k = 32 contro 7.729 di oggi a k = 8 (4,6 volte più veloce, con 4 volte i core; oggi nessun k
+  scende sotto 7.658); a parità di core, k = 8: 2.827 (2,7 volte), vedi C5a.
 - **Cambi rispetto al piano scritto prima del codice, con il motivo (MISURATO):**
   - il filtro dei k "più di P / 2 istruzioni" era sbagliato: su Rocket a 8 core i `NOP` sono al più 188 per core, non
     circa 2.549 (le istruzioni sono fitte, i buchi pochi). Ora si salta un k solo se le istruzioni in media per core
@@ -124,7 +125,8 @@ costante (`SET`) o una parola di un ingresso (`legalizza.py:455-464`). Allora il
 quella parola di stato (core 0 se nessuno la legge), con la costante in `init` o con l'ingresso scritto lì dall'host. Lo stesso
 per le uscite: una parola d'uscita che è una costante o un ingresso sta nel primo core usato (`c0`, `calendario.py:63-64`,
 che sul toro può non essere il core 0), con la costante o l'ingresso scritti lì, anche se un altro core li ha già:
-costa al più un registro (codice più semplice; differenza trovata dalla revisione da capo, *deciso da Claude, da
+costa al più un registro, e per un ingresso anche una scrittura in più dell'host a ogni ciclo (ISA §6) (codice più
+semplice; differenza trovata dalla revisione da capo, *deciso da Claude, da
 rivedere*). Casi di bordo: una memoria senza letture né scritture va nel core 0; un ingresso che nessuno legge ha
 comunque un posto nel core 0 (ISA §6: ogni ingresso si scrive ogni ciclo); k più grande dei vertici: i core vuoti
 non entrano nel programma.
@@ -194,9 +196,13 @@ da 547 a 541. Fa più della LUT sul cammino (128 e 133) e non cambia il numero d
   | 64 | 1.687 | 1,37 | 440 |
 
   A k = 8 conta il numero di istruzioni (18.687 − 630 `SET` + 876 scritture del padrone = 18.933, almeno 2.367 cicli
-  per core). Da k = 32 in su il VCPL resta a circa 1,36 volte il cammino × L: lì contano gli invii sul cammino critico
-  (ognuno costa L + h + 1 invece di L). Chiudere quel 36% è la voce C della sezione 5 (priorità con la rete) e la voce D
-  (divisione che tiene il cammino critico in un core), non la LUT.
+  per core). Da k = 32 in su il VCPL resta a circa 1,36 volte il cammino × L. Dove si perde (MISURATO,
+  `analisi/misura_limite_rete.py`: cammino più lungo del grafo del calendario con latenze e salti veri): a k = 32 il
+  limite dato da dipendenze e rete è 1.397 contro 1.232 senza rete e VCPL 1.673. Quindi dei 441 cicli sopra 1.232, 165
+  (circa 37%) sono invii sul cammino critico e 276 (circa 63%) li perde il calendario a lista (un'istruzione per core
+  per ciclo, collegamenti occupati); a k = 64: 1.516 e 1.687. Il pezzo più grande è la voce C della sezione 5
+  (calendario con priorità che tiene conto della rete); la voce D (divisione che tiene il cammino in un core) chiude al
+  più gli invii. Non la LUT.
 - **Scelta di k:** oggi `compila` prende il k più piccolo che sta. Dopo C5a: si compilano i k della serie fino ai core
   della FPGA e si tiene il più piccolo con VCPL al più 1,05 volte il VCPL migliore trovato (su Rocket piccolo: k = 32)
   (*deciso da Claude, da rivedere*; prima regola "10% dal cammino × L" tolta: non si raggiunge mai, rilievo del giro 3).

@@ -116,6 +116,18 @@ tutti uguali all'interprete), 500 cicli uguali fra Rocket vecchio e con l'albero
 
 Le correzioni vanno al giro 4 (revisore nuovo).
 
+## Giro 4: revisore esterno nuovo: PULITO (0 CRITICI, 0 ALTI, 1 MEDIO, 1 BASSO)
+Rifatti da lui: la tabella di C5a (k = 8-64), i conti delle istruzioni, gli 80 `NOT`, tutte le citazioni (anche il memo
+del debug e il registro gstack).
+
+| # | Voto | Rilievo | Azione |
+|---|---|---|---|
+| H1 | MEDIO | il 36% sopra il cammino × L non viene soprattutto dagli invii: limite con dipendenze e rete 1.397 a k = 32 (VCPL 1.673), quindi 165 cicli di invii e 276 persi dal calendario a lista | rifatto da Claude con lo script del revisore (`analisi/misura_limite_rete.py`, stessi numeri, anche k = 64: 1.516 e 1.687); C5a corretto: il pezzo grande è la voce C della sezione 5 |
+| H2 | BASSO | un'uscita che è un ingresso in `c0` costa anche una scrittura dell'host a ogni ciclo, non solo un registro | C2 corretto |
+| — | nota | "4,6 volte" confronta k = 32 con k = 8 | scritto anche il confronto a parità di core (k = 8: 2,7 volte) |
+
+Le correzioni vanno al giro 5 (revisore nuovo).
+
 ## GSTACK REVIEW REPORT
 | Review | Trigger | Why | Runs | Status | Findings |
 |--------|---------|-----|------|--------|----------|

@@ -103,3 +103,8 @@ buttare e rifare.
 
 Dopo (MISURATO, `risultati/compilatore.txt`): 11 prove, 30 guasti tutti presi. Le correzioni vanno al giro 7 della
 review (specialisti e revisore esterno nuovi).
+
+## Giro 7 (passata completa sul diff `62b2e07..18ae518`, specialisti e revisore esterno nuovi)
+Pre-Landing Review: **0 CRITICAL, 0 INFORMATIONAL**. Revisore esterno: **PULITO**, 0 rilievi sul codice e sulla
+revisione da capo (11 prove, 30 guasti, fase 1 uguale riga per riga; i guasti di D2 e D3 presi dalle prove dirette,
+ognuno lanciato da solo; il controllo di `compila.py` tolto non fa fallire nulla, come scritto). **Review chiusa.**
