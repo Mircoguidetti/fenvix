@@ -123,7 +123,23 @@ Approval readiness: PASS (F1, F1-bis, F2, F3, F4, F5: correzioni di testo dentro
 ## Voce esterna
 
 Codex non è installato (`CODEX_MODE: not_installed`). Ripiego della skill: sotto-agente "Plan" con timer di 5 minuti.
-Esito nella sezione seguente (scritta dopo il giro).
+L'agente ha consegnato il rapporto direttamente, non come notifica prima del timer: per la regola della skill questo
+**non conta come copertura esterna**. Per la regola di `CLAUDE.md` (che vale sopra la skill) conta come revisore
+esterno: un'altra istanza di Claude con solo i file e la domanda.
+
+**Giro 1: PULITO** (0 CRITICO, 0 ALTO, 3 MEDIO, 2 BASSO). Ha ricontrollato sulle pagine originali commissioni, modelli
+di prezzo, regole AMI, tabella Nitro Enclaves, frasi sulle AFI, annuncio F2, ZeBu, Palladium, Trail of Bits e i numeri
+del repo: tutti giusti. Rilievi, tutti accettati dopo controllo (le fonti citate dal revisore dicono quello che dice):
+- R1 MEDIO: il prezzo a consumo non rispetta la regola "pilot a prezzo fisso, poi percentuale del risparmio"; e
+  "licenza" e l'opzione D in conflitto con "niente licenze". → sez. 6 punto 2 riscritto: regola rispettata solo in
+  parte, detto apertamente; D esclusa; "licenza" diventa "condizioni d'uso (EULA)".
+- R2 MEDIO: la prova gratis esiste solo per i prodotti a ore e per una sola istanza. → sez. 6-bis riscritta con due
+  strade.
+- R3 MEDIO: Synopsys BYOC usa un server di licenze del venditore, quindi sostiene D, non A. → tolto come motivo per A;
+  scritto che A non ha un precedente EDA trovato.
+- R4 BASSO: Siemens ANA non è un precedente di A (forma non detta, Graviton senza FPGA). → tabella sez. 5 corretta.
+- R5 BASSO: VeriFire su "F1/F2": la pagina nomina solo F1. → tabella sez. 4 corretta.
+Le correzioni vanno a un revisore nuovo (giro 2).
 
 ## Fuori ambito
 - Prezzo, cliente, certificazione SOC 2, prove su AWS: decisioni grandi o spese (sì di Mirko).

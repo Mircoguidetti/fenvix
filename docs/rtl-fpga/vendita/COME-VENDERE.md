@@ -157,15 +157,15 @@ forma della consegna non detta nella pagina, NON VERIFICATO).
 | Cadence Palladium/Protium Cloud | **in un data center "Cadence-contracted"**, camere isolate | hardware suo; capacità comprata in anticipo a blocchi di 32 M porte (DICHIARATO) | [Palladium Cloud](https://www.cadence.com/en_US/home/solutions/cadence-cloud/palladium-cloud.html) |
 | Synopsys Cloud BYOC | nel conto cloud del cliente | licenze con server di misura ospitato da Synopsys | sez. 3.6 |
 | Siemens Innexis ANA | su AWS, comprato dal Marketplace | non detto | sez. 3.6 |
-| VeriFire (SilverLining EDA) | su F1/F2 di AWS | non detto nella pagina letta | [blog AWS](https://aws.amazon.com/blogs/industries/awsec2fiandverifire) |
+| VeriFire (SilverLining EDA) | su F1 di AWS (la pagina letta, 06/11/2024, nomina solo F1) | non detto nella pagina letta | [blog AWS](https://aws.amazon.com/blogs/industries/awsec2fiandverifire) |
 
 Cosa dice la tabella (STIMATO):
 - **L'emulazione "a casa del venditore" esiste ed è normale** per i grandi: i clienti mandano il design, con
   certificazioni (SOC 2, ISO 27001) e contratti. Mirko ha ragione che per una startup è più difficile: il cliente si
   fida di Cadence, non di uno sconosciuto. Il prezzo per entrare è una certificazione SOC 2 (tempo e soldi, **non
   stimati qui**).
-- **Il software a casa del cliente con protezione legale** è lo standard per i programmi (BYOC). Nessuno dei grandi,
-  nelle pagine lette, usa enclave per proteggere il suo compilatore.
+- **Il software a casa del cliente con protezione legale e server di licenze del venditore** è lo standard per i
+  programmi (BYOC). Nessuno dei grandi, nelle pagine lette, usa enclave per proteggere il suo compilatore.
 
 ## 5. Le alternative
 
@@ -178,7 +178,7 @@ Cosa dice la tabella (STIMATO):
 | Fatturazione | AWS, in bolletta, 3% | AWS, 3% | nostra (o SaaS sul Marketplace, 3%) | nostra |
 | Lavoro in più per noi | scheda, AMI, misura a consumo | A + enclave, KMS fra conti, prove | sicurezza, SOC 2, gestione FPGA per tutti | server licenze sempre acceso |
 | Ostacolo per il cliente | quota F2 da chiedere nel suo conto (parte da 0 vCPU, RIPORTATO in `FASE0-crediti-quota.md`) | come A + capire l'enclave | fidarsi di una startup con il design | come A + un collegamento continuo verso di noi |
-| Chi lo fa già | Siemens (ANA), venditori di AFI | nessuno trovato nell'EDA | Synopsys, Cadence | Synopsys BYOC |
+| Chi lo fa già | venditori di AFI sul Marketplace; nessun venditore EDA trovato (Siemens ANA: forma non detta, gira su Graviton senza FPGA) | nessuno trovato nell'EDA | Synopsys, Cadence | Synopsys BYOC |
 
 Il problema comune ad A, B e D: **la quota F2 del cliente**. Su un conto nuovo parte da 0 e va chiesta ad AWS (la
 nostra domanda di quota è ancora senza risposta, `FASE0-crediti-quota.md`). Per una startup di chip con un conto AWS
@@ -189,21 +189,28 @@ così il cliente vede la velocità prima di chiedere la quota.
 
 1. **Prima vendita: A con offerta privata.** Motivi: il Verilog non esce mai dal cliente e il Marketplace ci vieta di
    entrare nelle sue macchine (argomento forte per i chip); il motore è protetto da AWS gratis; commissione 3%; il
-   cliente paga dal budget AWS che ha già; è la forma che usano i grandi per i programmi (BYOC). Prezzo a consumo,
-   non a ora intera, per la CI. La regola di `CLAUDE.md` (pilot a prezzo fisso, poi percentuale del risparmio) si
-   rispetta: l'offerta privata permette un contratto a prezzo fisso anticipato (sez. 3.3); il prezzo lo sceglie
-   Mirko (decisione grande).
-2. **Il compilatore si protegge come fanno tutti:** binario compilato, niente sorgenti, licenza nel contratto del
-   Marketplace, versioni nuove frequenti. Rischio accettato: un esperto può smontarlo. Lo accetto perché il valore non
+   cliente paga dal budget AWS che ha già. Attenzione: per il software EDA in casa del cliente **senza** server di
+   licenze del venditore non ho trovato un precedente (Synopsys BYOC usa un server di misura suo, quindi è D, sez. 3.6).
+   A è più semplice di D e più gradito ai reparti sicurezza (nessun collegamento verso di noi), ma è nuovo nell'EDA.
+2. **Prezzo: la regola di `CLAUDE.md` ("niente licenze: pilot a prezzo fisso, poi percentuale del risparmio
+   verificato") si rispetta solo in parte, e lo dico apertamente.** Il pilot a prezzo fisso si fa con un'offerta
+   privata a contratto (pagamento anticipato, sez. 3.3). La "percentuale del risparmio verificato" invece **non è un
+   modello del Marketplace**: il Marketplace fattura ore o unità misurate. Si può avvicinare scegliendo come unità le
+   ore di Verilator risparmiate (misurate dal nostro runtime contro una corsa di riferimento), ma è un'idea STIMATA, da
+   decidere con Mirko insieme al prezzo (decisione grande). L'opzione D (licenza BYOL) è esclusa da questa regola.
+   Sul conflitto fra prova gratis e consumo vedi sez. 6-bis.
+3. **Il compilatore si protegge come fanno tutti:** binario compilato, niente sorgenti, condizioni d'uso (EULA) nel
+   contratto del Marketplace (non è una licenza venduta: è il contratto che vieta di smontarlo), versioni nuove
+   frequenti. Rischio accettato: un esperto può smontarlo. Lo accetto perché il valore non
    è nel segreto (le idee sono negli articoli e Lotus è aperto, `CONCORRENTI-16-12.md`), è nel numero di fase 4 e
    nell'integrazione con la CI.
-3. **Nitro Enclave (B) come difesa pronta, non subito.** È la strada se un concorrente o un cliente ci copia, o se un
+4. **Nitro Enclave (B) come difesa pronta, non subito.** È la strada se un concorrente o un cliente ci copia, o se un
    investitore lo chiede. Prima di metterlo in un piano servono due prove: chiave nel nostro conto usata da un enclave
    nel conto di un altro, e compilatore dentro l'enclave su F2. La seconda costa ore di F2: chiede il sì di Mirko e va
    messa insieme a una sessione F2 già pagata in fase 3.
-4. **Nostro cloud (C) per la prova gratuita su design pubblici**, e come prodotto vero solo dopo SOC 2, se i clienti
+5. **Nostro cloud (C) per la prova gratuita su design pubblici**, e come prodotto vero solo dopo SOC 2, se i clienti
    lo chiedono.
-5. **Non sono d'accordo con una parte della chat:** "nessuno perde niente" con l'enclave è vero per il compilatore, non
+6. **Non sono d'accordo con una parte della chat:** "nessuno perde niente" con l'enclave è vero per il compilatore, non
    per il runtime host, che resta leggibile. E la commissione non è "una commissione" generica: 20% in pubblico, 3% in
    privato.
 
@@ -217,9 +224,12 @@ molto dopo:
    KaHyPar) così come sono, mai modificati (regola del progetto), e senza sorgenti nostre. Così A e B restano
    possibili senza riscrivere niente.
 
-Prova gratuita: il modello "a ore con prova gratis" del Marketplace (5-31 giorni, sez. 3.3) fa provare il prodotto
-nel conto del cliente senza pagare il software (paga solo la F2). Serve comunque la quota F2: per chi non ce l'ha
-resta la prova nel nostro conto su un design pubblico (C).
+Prova gratuita: la prova gratis del Marketplace (5-31 giorni) esiste **solo per i prodotti a ore**, non per quelli a
+consumo, e copre una sola istanza (RIPORTATO, [pagina prezzi AMI](https://docs.aws.amazon.com/marketplace/latest/userguide/pricing-ami-products.html),
+letta dal revisore esterno). Quindi le due cose non stanno nello stesso prodotto. Strade (STIMATO): (a) prova gratis su
+una sola F2 come prodotto a ore separato, poi contratto privato; (b) nessuna prova gratis nel Marketplace e prova nel
+nostro conto su un design pubblico (C), che serve comunque a chi non ha quota F2. Una prova a più FPGA (fase 4) con la
+prova gratis del Marketplace non si fa. La scelta è di Mirko insieme al prezzo.
 
 ## 7. Rischi
 
