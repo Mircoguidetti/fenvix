@@ -60,6 +60,30 @@ def controllo_atteso(n=48):
     return s ^ cont
 
 
+def controllo_fpu():
+    """L4 (idee-fable/LAVORO-COMUNE.md): il tratto -DFPU di rocket/prova/main.c in Python. Un arrotondamento IEEE 754
+    al più vicino per operazione (-ffp-contract=off); float = double arrotondato a 32 bit dopo ogni operazione, esatto
+    per + - * / e radice (53 >= 2 * 24 + 2)."""
+    import math
+    import struct
+
+    def f32(v):
+        return struct.unpack("<f", struct.pack("<f", v))[0]
+    va, vb, vc = 1.1, 2.3, 0.7
+    fa, fb, fc = f32(1.7), f32(0.9), f32(3.1)
+    x, y = va, fa
+    for i in range(24):
+        x = x * vb + vc
+        x = x / (vb + float(i))
+        x = math.sqrt(x + va) - vc
+        y = f32(f32(y * fb) + fc)
+        y = f32(y / f32(fb + f32(float(i))))
+        y = f32(f32(math.sqrt(f32(y + fa))) - fc)
+    ud = struct.unpack("<Q", struct.pack("<d", x))[0]
+    uf = struct.unpack("<I", struct.pack("<f", y))[0]
+    return (ud & 0xFFFFFFFF) ^ (ud >> 32) ^ uf
+
+
 MEMORIA_MMIO = "mmio_mem/srams/mem"  # SimAXIMem sulla porta MMIO (0x60000000, 4 KB, parole da 64 bit)
 
 
@@ -74,6 +98,8 @@ def main():
     p.add_argument("--lavoro", default="/tmp/prova_rocket")
     p.add_argument("--controllo", action="store_true",
                    help="S8h: la ROM ha il programma di prova; alla fine controlla il valore scritto in MMIO")
+    p.add_argument("--fpu", action="store_true",
+                   help="L4: la ROM ha anche il tratto in virgola mobile (compila.sh 64fpu): controllo con controllo_fpu")
     p.add_argument("--mai-stretti-permessi",
                    help="file con i nomi che possono restare sempre X in Verilator (uno per riga, # commento); un "
                         "nome mai confrontato in modo stretto che non c'è ferma la prova (come prova_pico)")
@@ -120,7 +146,7 @@ def main():
     if a.controllo:
         parole = it.stato()[MEMORIA_MMIO]
         fine, valore = parole[0] & 0xFFFFFFFF, parole[0] >> 32
-        atteso = controllo_atteso()
+        atteso = controllo_atteso() ^ (controllo_fpu() if a.fpu else 0)
         esito_prog = (f"programma di prova: segno di fine {fine:#x} (atteso 0xc0ffee01), valore di controllo "
                       f"{valore:#x} (atteso da Python {atteso:#x}), mcycle {parole[2] & 0xFFFFFFFF}, "
                       f"minstret {parole[2] >> 32} (ultimo giro, dopo il secondo reset)")

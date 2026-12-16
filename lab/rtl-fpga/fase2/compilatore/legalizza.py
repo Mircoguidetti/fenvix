@@ -42,6 +42,8 @@ class FnxW:
         self.ingressi = {}      # id FNX-IR -> {nome, w, parole}
         self.memorie = {}       # id FNX-IR -> {nome, w, P, n}
         self.uscite = []        # (nome, w, [valori])
+        self.da_dove = []       # parallela a istr: chi ha fatto nascere l'istruzione (costo per operazione, costo.py):
+                                # ('op', fid) | ('next', reg) | ('uscita', nome) | ('memw', mem) | ('cost', None)
 
     def valore(self, origine):
         self.origine.append(origine)
@@ -64,6 +66,7 @@ class Legalizza:
         self._cse = {}          # chiave dell'istruzione -> valore
         self.par = {}           # id FNX-IR -> lista dei valori FNX-W delle sue parole
         self.costante = {}      # id FNX-IR -> intero (valori costanti noti, L13)
+        self._chi = ('cost', None)  # origine delle istruzioni emesse ora (solo per W.da_dove, non cambia W.istr)
         self.Z = self.k(0)
 
     # -- istruzioni -------------------------------------------------------------------------------------------
@@ -73,6 +76,7 @@ class Legalizza:
             return self._cse[chiave]
         rd = None if nome == 'LST' else self.w.valore(('istr', len(self.w.istr)))
         self.w.istr.append(dict(nome=nome, rd=rd, **campi))
+        self.w.da_dove.append(('cost', None) if nome == 'SET' else self._chi)
         if cse and rd is not None:
             self._cse[chiave] = rd
         return rd
@@ -447,6 +451,7 @@ class Legalizza:
                 raise ErroreLegalizza(f'memoria {d["nome"]}: {d["profondita"]} × {n} parole, più di 32.768')
             W.memorie[i] = {'nome': d['nome'], 'w': d['larghezza'], 'P': d['profondita'], 'n': n}
         for fid, (nome, w, args, interi) in f.nodi.items():
+            self._chi = ('op', fid)
             self.par[fid] = self.operazione(fid, nome, w, args, interi)
             assert len(self.par[fid]) == parole(w), (fid, nome)
         statali = {x for d in W.stato.values() for x in d['parole']}
@@ -459,10 +464,13 @@ class Legalizza:
                 return copie[x]
             return x
         for nome, v in f.uscite:
+            self._chi = ('uscita', nome)
             W.uscite.append((nome, f.larghezza(v), [senza_stato(x) for x in self.par[v]]))
         for i, d in f.regs.items():
+            self._chi = ('next', i)
             W.stato[i]['next'] = [senza_stato(x) for x in self.par[d['next']]]
         for m, d in f.mems.items():          # L11: LST nell'ordine del testo, dopo ogni LLD
+            self._chi = ('memw', m)
             for en, ind, dato in d['scritture']:
                 e = self.par[en][0]
                 if self.cv(e) == 0:
@@ -489,6 +497,7 @@ class Legalizza:
                 tieni[k] = True
                 vivi.update(d[c] for c in CAMPI_REG if c in d)
         nuove = [d for k, d in enumerate(W.istr) if tieni[k]]
+        W.da_dove = [o for k, o in enumerate(W.da_dove) if tieni[k]]
         for j, d in enumerate(nuove):
             if d['rd'] is not None:
                 W.origine[d['rd']] = ('istr', j)

@@ -17,6 +17,7 @@ import sys
 import threading
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import istanze  # noqa: E402
 import leggi_mlir as L  # noqa: E402
 from fnx import ErroreFnx, Fnx  # noqa: E402
 from ops import COMB_BINARIE, ICMP, VARIADICHE  # noqa: E402
@@ -765,16 +766,24 @@ def togli_simboli_interni(hw):
     return testo, len(simboli), len(percorsi)
 
 
-def mlir_da_firrtl(file_fir, file_annotazioni=None, ignora_sconosciute=False):
+def mlir_da_firrtl(file_fir, file_annotazioni=None, ignora_sconosciute=False, mappa_istanze=False):
     hw = _esegui(comando_firtool(file_fir, file_annotazioni, ignora_sconosciute, "--ir-hw", "--mlir-print-debuginfo"))
     diversi = memorie_con_clock_diversi(hw)
     if diversi:
         raise ErroreConversione(f"memorie scritte da porte con valori di clock diversi nel modulo (blocchi always "
                                 f"diversi nel Verilog di firtool, ordine non definito): {diversi} (S8i-bis)")
     hw, n_simboli, n_percorsi = togli_simboli_interni(hw)
+    info_ist = None
+    if mappa_istanze:      # L3 (idee-fable/LAVORO-COMUNE.md): marchi di istanza nelle posizioni, spento di default
+        try:
+            hw, info_ist = istanze.rendi_unici(hw)
+        except istanze.ErroreIstanze as e:
+            raise ErroreConversione(f"mappa delle istanze: {e} (L3)")
     generico = _esegui([_strumento("circt-opt"), "--hw-flatten-modules", "--mlir-print-op-generic",
                         "--mlir-print-debuginfo"], hw)
     info = {}
+    if info_ist is not None:
+        info["istanze"] = info_ist
     if n_simboli or n_percorsi:
         info["simboli_interni_tolti"] = n_simboli  # S8l
         info["percorsi_tolti"] = n_percorsi
@@ -811,9 +820,15 @@ def _porte(module_type):
 
 
 class Convertitore:
-    def __init__(self, ops_alto, strada):
+    def __init__(self, ops_alto, strada, mappa=False):
         self.strada = strada
         self.fnx = Fnx()
+        self.mappa = mappa       # L3: istanza di ogni nodo letta dai marchi delle posizioni (istanze.py)
+        self._pila = []          # operazioni MLIR in conversione (val), per sapere da quale nasce un nodo
+        self._base = None        # operazione del ciclo esterno (_stato, converti, scritture delle memorie)
+        self.ist_nodo, self.ist_stato, self.porte_val = {}, {}, {}
+        if mappa:
+            self._aggancia_mappa()
         self.rapporto = {"scartate": {}, "avvisi": []}
         self._bit_indice = {}  # C0: idx -> {bit: extract}
         moduli = [o for o in self._appiattisci_alto(ops_alto) if o.nome == "hw.module"]
@@ -825,6 +840,9 @@ class Convertitore:
                        for o in self._appiattisci_alto(ops_alto) if o.nome == "hw.module.extern"}
         self.fnx.nome = L.prop(self.modulo.proprieta, "sym_name").strip('"')
         args, corpo = self.modulo.regioni[0][0]
+        self.porte_ssa = {}      # L3: (istanza, porta) -> SSA originale del valore in uscita
+        if mappa:
+            corpo = self._togli_marchi_porta(corpo)
         self.corpo = corpo
         self.defs = {}
         for op in corpo:
@@ -899,6 +917,7 @@ class Convertitore:
     # ---------- stato ----------
     def _stato(self):
         for op in self.corpo:
+            self._base = op
             if op.nome == "seq.firreg":
                 self._usa_clock(op.operandi[1], f"registro alla riga {op.riga}")
                 asincrono = L.ha_parola(op.proprieta, "isAsync")
@@ -1007,10 +1026,12 @@ class Convertitore:
         if op is None:
             raise ErroreConversione(f"valore {ssa} senza definizione nel modulo")
         self.in_corso.add(ssa)
+        self._pila.append(op)
         try:
             v = self._converti_op(op, ssa)
         finally:
             self.in_corso.discard(ssa)
+            self._pila.pop()
         self.valori[ssa] = v
         self.usate.add(id(op))
         return v
@@ -1429,6 +1450,7 @@ class Convertitore:
         self._stato()
         f = self.fnx
         for op in self.corpo:
+            self._base = op
             if op.nome == "seq.firreg":
                 nome = (L.prop(op.proprieta, "name") or "").strip('"')
                 if op.risultati[0] in self.array_memo:
@@ -1455,7 +1477,9 @@ class Convertitore:
                 self.val(op.risultati[0])
                 self.porte_scrittura.setdefault(self._array(op.operandi[0])[1], []).append((op, "rw"))
         for mid, porte in self.porte_scrittura.items():
+            self._base = porte[0][0]
             self._scrivi_porte(mid, porte)
+        self._base = None
         for op in self.corpo:
             if op.nome == "llhd.net":
                 self._rete(op.risultati[0])  # Q1: anche le reti non lette devono avere la forma prevista
@@ -1471,7 +1495,72 @@ class Convertitore:
             f.uscita(nome, self.val(ssa))
         self._controlla_scartate()
         self._controlla_indici()
+        if self.mappa:
+            self.rapporto["mappa"] = self._mappa()
         return f
+
+    # ---------- L3: mappa operazione -> istanza ----------
+    def _ist_corrente(self):
+        op = self._pila[-1] if self._pila else self._base
+        return istanze.marchio_istanza(op.loc) if op is not None else None
+
+    def _aggancia_mappa(self):
+        """avvolge op/registro/memoria di questo Fnx: ogni id nuovo prende l'istanza dell'operazione MLIR corrente."""
+        f = self.fnx
+        for nome, dove in (("op", self.ist_nodo), ("registro", self.ist_stato), ("memoria", self.ist_stato)):
+            originale = getattr(f, nome)
+
+            def nuova(*a, _o=originale, _d=dove, **k):
+                i = _o(*a, **k)
+                _d.setdefault(i, self._ist_corrente())
+                return i
+            setattr(f, nome, nuova)
+
+    def _togli_marchi_porta(self, corpo):
+        """I comb.or di un operando con il marchio fnxporta (istanze.py) si tolgono prima della conversione e ogni loro
+        uso punta di nuovo al valore originale: il convertitore vede il grafo di prima, con i suoi controlli sulla
+        forma (reset asincrono da ingresso, costanti, ...). Il valore della porta si legge alla fine."""
+        alias = {}
+        resto = []
+        for op in corpo:
+            porta = istanze.marchio_porta(op.loc)
+            if porta is not None:
+                if op.nome != "comb.or" or len(op.operandi) != 1 or len(op.risultati) != 1:
+                    raise ErroreConversione(f"marchio di porta su {op.nome} alla riga {op.riga}: atteso comb.or di un "
+                                            f"solo operando (L3)")
+                if porta in self.porte_ssa:
+                    raise ErroreConversione(f"porta {porta} marcata due volte (L3)")
+                alias[op.risultati[0]] = op.operandi[0]
+                self.porte_ssa[porta] = op.risultati[0]
+            else:
+                resto.append(op)
+
+        def radice(x):
+            while x in alias:
+                x = alias[x]
+            return x
+        self.porte_ssa = {k: radice(v) for k, v in self.porte_ssa.items()}
+
+        def rifai(ops):
+            for op in ops:
+                op.operandi = [radice(a) for a in op.operandi]
+                for regione in op.regioni:
+                    for _args, sotto in regione:
+                        rifai(sotto)
+        rifai(resto)
+        return resto
+
+    def _mappa(self):
+        f = self.fnx
+        for porta, ssa in self.porte_ssa.items():
+            if ssa in self.valori:
+                self.porte_val[porta] = self.valori[ssa]
+        senza = sorted(set(self.porte_ssa) - set(self.porte_val))
+        return {"nodi": {i: self.ist_nodo.get(i) for i in f.nodi},
+                "registri": {d["nome"]: self.ist_stato.get(i) for i, d in f.regs.items()},
+                "memorie": {d["nome"]: self.ist_stato.get(i) for i, d in f.mems.items()},
+                "porte": {f"{p}|{n}": v for (p, n), v in sorted(self.porte_val.items())},
+                "porte_senza_valore": [f"{p}|{n}" for p, n in senza]}
 
     def _controlla_scartate(self):
         """J2 e H3: quello che non è stato convertito si scarta solo se è sicuro, altrimenti errore."""
@@ -1544,12 +1633,12 @@ class Convertitore:
             if msg not in self.rapporto["avvisi"]:
                 self.rapporto["avvisi"].append(msg)
 
-def converti_testo(testo_mlir, strada="mlir"):
+def converti_testo(testo_mlir, strada="mlir", mappa=False):
     risultato = {}
 
     def lavoro():
         try:
-            c = Convertitore(L.leggi(testo_mlir), strada)
+            c = Convertitore(L.leggi(testo_mlir), strada, mappa)
             risultato["fnx"] = c.converti()
             risultato["rapporto"] = c.rapporto
         except BaseException as e:  # passato al chiamante
@@ -1576,6 +1665,9 @@ def main(argv):
     p.add_argument("-o", required=True)
     p.add_argument("--salva-mlir")
     p.add_argument("--annotazioni")
+    p.add_argument("--mappa-istanze", metavar="FILE.ist.json",
+                   help="L3: scrive l'istanza di ogni nodo e le porte delle istanze (solo strada firrtl; il .fnx non "
+                        "cambia)")
     p.add_argument("--ignora-annotazioni-sconosciute", action="store_true",
                    help="passa --disable-annotation-unknown a firtool (S8d); il Verilog per Verilator va fatto uguale")
     a = p.parse_args(argv)
@@ -1583,6 +1675,8 @@ def main(argv):
         p.error("la strada verilog vuole --top")
     if a.ignora_annotazioni_sconosciute and a.strada != "firrtl":
         p.error("--ignora-annotazioni-sconosciute vale solo per la strada firrtl")
+    if a.mappa_istanze and a.strada != "firrtl":
+        p.error("--mappa-istanze vale solo per la strada firrtl")
     if a.strada != "verilog" and len(a.file) != 1:
         p.error(f"la strada {a.strada} vuole un solo file")
     info = {}
@@ -1590,11 +1684,20 @@ def main(argv):
         if a.strada == "verilog":
             testo, info = mlir_da_verilog([os.path.abspath(x) for x in a.file], a.top, a.D)
         else:
-            testo, info = mlir_da_firrtl(a.file[0], a.annotazioni, a.ignora_annotazioni_sconosciute)
+            testo, info = mlir_da_firrtl(a.file[0], a.annotazioni, a.ignora_annotazioni_sconosciute,
+                                         bool(a.mappa_istanze))
         if a.salva_mlir:
             open(a.salva_mlir, "w").write(testo)
-        fnx, rapporto = converti_testo(testo, a.strada)
-    except (ErroreConversione, ErroreFnx) as e:
+        fnx, rapporto = converti_testo(testo, a.strada, bool(a.mappa_istanze))
+        if a.mappa_istanze:
+            import json
+            mappa = rapporto.pop("mappa")
+            conti = istanze.controlla_mappa(mappa)
+            mappa["info"] = dict(info.get("istanze", {}), **conti)
+            with open(a.mappa_istanze, "w") as g:
+                json.dump(mappa, g, indent=0, sort_keys=True)
+            print(f"  mappa delle istanze (L3): {mappa['info']}")
+    except (ErroreConversione, ErroreFnx, istanze.ErroreIstanze) as e:
         print(f"ERRORE: {e}", file=sys.stderr)
         return 2
     with open(a.o, "w") as f:
