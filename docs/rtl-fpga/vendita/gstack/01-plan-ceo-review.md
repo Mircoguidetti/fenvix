@@ -150,3 +150,11 @@ Le correzioni vanno a un revisore nuovo (giro 2).
   Sez.5: 2 | Sez.7: 1 | Sez.9: 1 | Sez.10: reversibilità 5/5 | Sez.11: SALTATA
   Righe di realtà: 7/7, unverified=4 | Decisioni aperte: 0 (prezzo e scelta finale: di Mirko)
 ```
+
+**Giro 2: PULITO, 0 rilievi** (revisore nuovo, solo file e domanda). Ha ricontrollato le 5 correzioni e tutte le
+citazioni sulle pagine originali (anche "Free trial and annual pricing aren't compatible" sulla pagina della misura a
+consumo). Due note senza prova, non rilievi, lasciate fuori dal memo per non riaprire il giro: la misura a consumo si
+registra una volta all'ora (l'unità resta libera); il prodotto a ore con prova gratis (strada a della sez. 6-bis) è
+un'offerta pubblica e quindi paga il 20%, non il 3%. Da tenere presenti quando Mirko sceglie il prezzo.
+
+Esito finale: 2 giri; giro 1 PULITO (0 C, 0 A, 3 M, 2 B, corretti); giro 2 PULITO (0 rilievi).
