@@ -100,6 +100,7 @@ GUASTI = {
     'indirizzo fuori non controllato (LST, primo Vcycle)': ('cpp', 'uint16_t val = g(e.b), pr = g(e.c);\n                    if (ind >= p.W)', 'uint16_t val = g(e.b), pr = g(e.c);\n                    if (false)'),
     'riporto letto in volo': ('cpp', '-> uint8_t { leggi(core, r, chi); return c(core, r); };', '-> uint8_t { return c(core, r); };'),
     'istruzione sconosciuta non fermata': ('cpp', '                    if (e.op == NUM_OP)\n                        throw', '                    if (false)\n                        throw'),
+    'base limitata a W nel lettore': ('cpp', 'e.base <= 0x7FFF,', 'e.base <= p.W,'),
     'stato delle memorie spostato': ('cpp', 'memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base]', 'memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base + 1]'),
     # veloce.py
     'ingresso senza C = 0': ('py', "                    self.so.fnxm_scrivi_c(self.h, j, r, 0)\n", ''),

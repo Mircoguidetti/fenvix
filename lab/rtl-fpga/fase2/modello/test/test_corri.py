@@ -137,6 +137,22 @@ def nomi_strani(corri, d):
         assert r.returncode == 1 and r.stdout.splitlines()[-1] == atteso, (r.stdout, atteso)
 
 
+def nomi_doppi(corri, d):
+    """un registro e una memoria con lo stesso nome: corri si ferma come veloce.forma_stato (revisione T4 giro 3)"""
+    doc = {'isa': 1, 'F': 1, 'NX': 1, 'NY': 1, 'R': 8, 'W': 8, 'P': 8, 'L': 2, 'vcpl': 4,
+           'core': [{'fpga': 0, 'core': 0, 'init': [], 'tabella': [0] * 32}],
+           'registri': {'x': {'w': 16, 'padrone': [[0, 0, 1]]}},
+           'memorie': {'x': {'fpga': 0, 'core': 0, 'w': 16, 'profondita': 8, 'parole_per_voce': 1, 'base': 0}}}
+    p = RIF.Programma(doc, {(0, 0): []}, test_fuzz.TAB)
+    try:
+        veloce.forma_stato(p, {}, {})
+        raise AssertionError('forma_stato doveva fermarsi')
+    except ValueError:
+        pass
+    r = lancia(corri, d, esporta.testo(p), '', 1)
+    assert r.returncode == 1 and 'sia da un registro sia da una memoria: x' in r.stdout, r.stdout
+
+
 def main():
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 300
     seme = int(sys.argv[2]) if len(sys.argv) > 2 else 1
@@ -146,8 +162,9 @@ def main():
         testo, x = ingressi_sbagliati(corri, d)
         rovinati = fnxm_rovinati(corri, d, testo, x)
         nomi_strani(corri, d)
+        nomi_doppi(corri, d)
     print(f'test_corri (seme {seme}): hash di corri uguali a veloce.hash_stato su modello_rif {conti}; 6 ingressi '
-          f'sbagliati e {rovinati} file .fnxm rovinati fermati con un errore; 3 nomi strani con il testo intero')
+          f'sbagliati e {rovinati} file .fnxm rovinati fermati con un errore; 3 nomi strani con il testo intero; nomi doppi fermati')
 
 
 if __name__ == '__main__':
