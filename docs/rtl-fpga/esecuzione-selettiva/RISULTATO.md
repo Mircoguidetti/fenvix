@@ -144,3 +144,7 @@ circa 1 giorno (STIMATO: il codice dei coni esiste già). Idea C (e-graphs, 4 gi
 - Giro 4 del revisore esterno: PULITO. 1 MEDIO: il guadagno selettivo non vale per D, che non ha giri (misurato
   1,0001): D scende a 4,48× e 3,36×. 1 BASSO: squilibrio fra i core dentro l'FPGA non contato, scritto come ipotesi.
   Corretti, passano a un revisore nuovo.
+- Giro 5 del revisore esterno: **PULITO**. 2 BASSO, scritti qui e non corretti nei numeri perché non cambiano le
+  conclusioni: (1) D suppone i pezzi bilanciati; con lo squilibrio vero di KaHyPar a k=8 (4.437 contro 4.321, 1,027)
+  D scende a 4,37× con 2 µs e 3,30× con 10 µs; (2) il limite alto degli intervalli usa il guadagno di k=256 con i giri
+  di k=8, quindi è ottimista; la conclusione "sotto 3×" vale già con il limite basso.
