@@ -74,8 +74,8 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
   usati due volte, `next` e uscite non fusi, riporto mai dentro un cono; 32 classi tenute su 54 e una classe ripetuta 3
   volte che entra; le classi scelte per istruzioni tolte e non per numero di coni; riporto di `ADDC`, `SUBB` e
   `GETC`; `W.origine` rifatta; il cammino stampato da `mgen` uguale a quello del programma con la LUT; una seconda passata di `fondi` o una tabella più lunga di 32 voci si fermano; catena di 4.000 `XOR` fusa, più di 3.900 istruzioni tolte; i 1.500 circuiti a caso con la LUT a
-  blocchi di 16 alterni, 286 coni fusi nei 748 con la LUT); `test_guasti_compila.py` **66 guasti presi** (nuovi: 17 in
-  `lut.py` e la tabella non scritta nei core in `compila.py`); casi della fase 1: 35 casi, 275 compilazioni uguali
+  blocchi di 16 alterni, 286 coni fusi nei 748 con la LUT); `test_guasti_compila.py` **66 guasti presi** (nuovi: 16 in
+  `lut.py`, la tabella non scritta nei core in `compila.py` e il cammino senza la LUT in `mgen.py`); casi della fase 1: 35 casi, 275 compilazioni uguali
   all'interprete, a scacchiera con e senza bilanciamento e con e senza LUT (136 con la LUT, 510 coni fusi).
   **Soglia del piano passata** (il 5%): a parità di k la LUT toglie VCPL da k = 8 a k = 128 nel Rocket piccolo (dal 6,1%
   al 20,6%) e da k = 16 a k = 128 nel grande (dal 7,9% al 23,7%; k = 8 lì non sta); a k = 256 il VCPL del piccolo cresce
