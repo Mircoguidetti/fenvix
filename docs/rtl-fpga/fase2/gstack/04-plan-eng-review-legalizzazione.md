@@ -93,6 +93,19 @@ solo il piano, i contratti, `ops.py` e la domanda. 9 rilievi, tutti con un contr
 
 Esito del giro 1: **NON PULITO** (4 ALTI). Le correzioni vanno a un revisore nuovo (giro 2).
 
+## Revisore esterno, giro 2 (istanza nuova, solo i file e la domanda)
+**PULITO**: 0 CRITICI, 0 ALTI, 1 MEDIO, 2 BASSI. Ha simulato la regola L7 parola per parola contro `ops.py`:
+0 differenze su 153.000 casi (w da 1 a 256, s fino a 20 bit; MISURATO da lui, programma in `/tmp`).
+
+| # | Voto | Rilievo | Azione |
+|---|---|---|---|
+| 1 | MEDIO | L14 non diceva che uscite e stato tengono il loro registro fino a fine Vcycle (riuso del registro di un'uscita: valore sbagliato) | L14: vincolo "vita dei registri" |
+| 2 | BASSO | maschera `#w = 0` quando w è multiplo di 16 (errore dell'assemblatore) | L1: nessuna maschera |
+| 3 | BASSO | "parole alte di s non 0" sbagliato per w > 65.536 | L7: "bit di s dalla posizione ⌈log2 w⌉ in su" |
+| nota | — | il confronto A < P con P ridotto alla larghezza di A darebbe sempre 0 | L11: P su abbastanza parole |
+
+Le correzioni (testo) vanno al revisore del passo dopo (codice della legalizzazione), che rilegge anche il piano.
+
 ## Decision ledger
 Tutte: **deciso da Claude, da rivedere**; nessuna rientra nei casi 1-5.
 

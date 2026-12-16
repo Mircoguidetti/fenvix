@@ -30,7 +30,7 @@ Operazioni nei chip (MISURATO, Rocket piccolo / grande): 14.252 / 35.296 in tutt
 **Rappresentazione (L1).** Un valore FNX-IR largo w bit è una lista di n = ⌈w/16⌉ valori FNX-W, dal bit più basso.
 I bit sopra w nella parola alta sono sempre 0 (la stessa regola D3 del contratto ISA, che il modello controlla sui
 nomi): ogni regola che può accendere quei bit (somma, sottrazione, moltiplicazione, `shl`, `shrs` anche nel ramo s ≥ w,
-`repl`, `xor` con costante) finisce con una maschera (`SLICE parola, #0, #w mod 16`). Un valore di 1 bit è una parola con
+`repl`, `xor` con costante) finisce con una maschera (`SLICE parola, #0, #w mod 16`; nessuna maschera se w mod 16 = 0). Un valore di 1 bit è una parola con
 il solo bit 0.
 
 **Costanti (L2).** `const` → il valore v mod 2^w (contratto FNX-IR §3; la maschera la fa questo passo, non il
@@ -54,7 +54,7 @@ istruzioni a passo, STIMATO), stessa prova a valori casuali.
 **Spostamenti (L7).** La quantità s è sempre variabile (MISURATO). Spostatore a stadi: per ogni bit j di s con
 2^j < w, un `MUX` per parola fra il valore e il valore spostato di 2^j; lo spostamento di 2^j è una scelta di parole
 (nessuna istruzione) per la parte multipla di 16 e un `FSHR` per parola per il resto (`SHL`/`SHR`/`SRA` sulla parola
-di bordo). Se s ≥ w (un bit di s da 2^⌈log2 w⌉ in su acceso, o le parole alte di s non 0): risultato 0 (`shl`,
+di bordo). Se s ≥ w (un bit di s dalla posizione ⌈log2 w⌉ in su acceso, in qualsiasi parola di s): risultato 0 (`shl`,
 `shru`) o la parola di segno (`shrs`, da `SRA #15` della parola alta allineata), scelto con un `MUX` finale per parola.
 Per `shrs` lo spostamento si fa sul valore con il segno esteso fino alla parola intera.
 
@@ -74,7 +74,8 @@ che la contiene (se la parola sopra non esiste, `SHR`) e una maschera sulla paro
 **Memorie (L11).** Una memoria larga w bit e profonda P occupa P × n parole consecutive della memoria locale di un
 core (ISA.md §6: `parole_per_voce` = n). `memr M A` → indirizzo di parola = A × n (`MUL` con la costante n, o `SHL`
 se n è una potenza di 2) e un `LLD` per parola con `#base` = base della memoria + i. Indirizzo fuori misura (A ≥ P,
-parole alte di A non 0 comprese): risultato 0 (contratto FNX-IR §1), con un confronto e un `MUX` per parola; il `LLD`
+parole alte di A non 0 comprese; il confronto si fa con P scritto su abbastanza parole da contenerlo, mai
+ridotto alla larghezza di A): risultato 0 (contratto FNX-IR §1), con un confronto e un `MUX` per parola; il `LLD`
 legge comunque un indirizzo dentro la memoria (l'indirizzo si sceglie 0 con un `MUX` prima del `LLD`, così il modello
 non si ferma per un indirizzo fuori dalla memoria locale). `memw M en A D` → un `LST` per parola con predicato
 `en AND (A < P)` e con l'indirizzo portato a 0 dallo stesso `MUX` quando A ≥ P (anche con predicato 0 il
@@ -107,6 +108,8 @@ passo dell'ordine (T3 passo 4), non per questo passo: qui si scrive solo nella f
 - *memorie:* `memr` legge lo stato di inizio ciclo, quindi ogni `LLD` di una memoria va emesso **prima** di ogni `LST`
   della stessa memoria (indirizzo qualsiasi: non è noto al compilatore): legame di ordine `LLD → LST`; le `LST` della
   stessa memoria restano nell'ordine del testo; tutte nel core della memoria;
+- *vita dei registri:* le parole delle uscite (e le loro copie, L12) restano vive fino alla fine del Vcycle; le
+  parole di stato (registri FNX-IR, ingressi) hanno un registro fisso che non si riusa per altri valori;
 - *registri:* ogni lettura del valore vecchio di un registro va prima della scrittura del nuovo (legame di ordine
   lettura → `next`), e la scrittura è visibile entro VCPL (ISA.md §2).
 
