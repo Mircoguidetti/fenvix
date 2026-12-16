@@ -28,8 +28,10 @@ del FNX-IR), nessuna prova lo vedrebbe. Questo passo toglie l'interprete dal mez
   chiuse e rifatte; un programma nuovo le lascia valide.
 - **S2. Adattatore `ModelloComeInterprete`** con l'interfaccia dell'interprete sopra `veloce.Macchina`:
   `imposta(v)` tiene gli ingressi; `valuta()` scrive gli ingressi, fa un Vcycle, tiene il risultato e dà le uscite;
-  `fronte()` controlla che `valuta()` sia stato chiamato in questo ciclo (se no errore: il Vcycle fa valuta e fronte
-  insieme, e un ordine diverso darebbe un confronto falso); `stato()` dà registri non `interno` e memorie per nome
+  `valuta()` si ferma se le uscite del modello non sono esattamente quelle del FNX-IR (copertura delle uscite: un'uscita
+  persa finirebbe solo fra i mai stretti, e su PicoRV32 due uscite lo sono già) e se è chiamato due volte nello stesso
+  ciclo (farebbe due Vcycle); `fronte()` controlla che `valuta()` sia stato chiamato in questo ciclo (se no errore: il
+  Vcycle fa valuta e fronte insieme, e un ordine diverso darebbe un confronto falso); `stato()` dà registri non `interno` e memorie per nome
   dal risultato, e si ferma se un nome del FNX-IR manca nel modello (copertura, H5). Il modello non vede mai
   l'interprete: la sola verità è Verilator.
 - **S3. Compilazione:** come le prove lunghe (`compila_fpga` con F = 1 di serie e regola di k; `--F` per provare
@@ -40,10 +42,15 @@ del FNX-IR), nessuna prova lo vedrebbe. Questo passo toglie l'interprete dal mez
   indipendente anche degli scambi fra FPGA). Esito per corsa: 0 differenze sui bit stretti, hash finale, controlli
   di fine, tempi. **Prova in più:** l'hash finale sui bit stretti deve essere uguale a quello della fase 1 (stesso
   FIR, stesse maschere di Verilator): se il modello e l'interprete hanno lo stesso stato, l'hash è lo stesso.
-- **S5. Le prove delle prove (guasti):** un modello guasto deve fermare il confronto: (a) un bit di un registro
-  cambiato al ciclo N (`stato` toccato nell'adattatore); (b) un'uscita cambiata; (c) `fronte` senza `valuta`; (d) un
-  nome tolto dallo stato (copertura); su PicoRV32 con pochi cicli (veloce). Più un guasto nel programma (una parola
-  di istruzione cambiata nel file scritto) che deve fermare il confronto entro i cicli della corsa breve.
+- **S5. Le prove delle prove (guasti):** un modello guasto deve fermare il confronto con una `confronto.Differenza`
+  (o l'errore dell'adattatore dove detto) che nomina il nome e il ciclo giusti, su PicoRV32 con pochi cicli: (a) un
+  bit di `reg_pc` cambiato al ciclo 299 (stretto dopo il reset: rifatto dal revisore esterno del giro 1, preso); (b)
+  un bit di un'uscita stretta (`trap` o `mem_addr`, non `pcpi_insn` né `trace_data`, che sono mai strette) dopo il
+  reset; (c) `fronte` senza `valuta` e `valuta` due volte (errore dell'adattatore); (d) un nome tolto dallo stato e
+  (e) un'uscita tolta (errore di copertura dell'adattatore). Più un guasto nel programma: una parola di istruzione
+  cambiata nel `Programma` **dopo** `da_file` (il file ha lo sha256 del binario: cambiarlo nel file si ferma al
+  caricamento, MISURATO dai revisori del giro 1), scelta fra quelle di un core che lavora dopo il reset, e la prova
+  chiede una `Differenza` entro i cicli della corsa breve.
 - **S6. Memoria e tempo:** `ulimit -v 4000000` come sempre; il Rocket grande in fase 1 è stato dentro con
   l'interprete, il modello C++ occupa meno. Le corse lunghe girano una alla volta.
 
