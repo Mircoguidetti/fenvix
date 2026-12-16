@@ -90,7 +90,7 @@ def dividi_m2(P, k, peso, seme=1, epsilon=0.03):
     import kahypar
     archi = {}
     quanti = {}
-    for i, msk in P.maschera.items():
+    for msk in P.maschera.values():
         archi[msk] = archi.get(msk, 0) + 1
     n = len(P.pozzi)
     pesi_v = [0] * n
@@ -234,7 +234,7 @@ def prova_dinamica(f, nuovo_banco, S, cicli):
                 nuovi_r[r] = v[f.regs[r]["next"]]
             for m in S.mems_mie[p]:
                 terne[m] = [(v[en], v[ind], v[dato]) for en, ind, dato in f.mems[m]["scritture"]]
-            for n, (_nome, x) in enumerate(f.uscite):
+            for n, (_n, x) in enumerate(f.uscite):
                 if usc_p[n] == p and v[x] != uscite[f.uscite[n][0]]:
                     raise Errore(f"(c) ciclo {c}: uscita {f.uscite[n][0]} diversa nel pezzo {p}")
         ref.fronte()
@@ -268,8 +268,11 @@ def main():
     a = a_p.parse_args()
     if a.circuito == "rocket" and (not a.fir or not a.anno or not a.etichetta):
         a_p.error("rocket vuole --fir, --anno e --etichetta")
-    sporco = subprocess.run(["git", "-C", QUI, "status", "--porcelain", "--", os.path.abspath(__file__), F1],
-                            capture_output=True, text=True).stdout.strip()
+    st = subprocess.run(["git", "-C", QUI, "status", "--porcelain", "--", os.path.abspath(__file__), F1],
+                        capture_output=True, text=True)
+    if st.returncode != 0:
+        a_p.error("git status non funziona: il programma va eseguito dentro il repo")
+    sporco = st.stdout.strip()
     if sporco:
         a_p.error("copia_d.py o fase1 hanno modifiche non salvate in git\n" + sporco)
     commit = subprocess.run(["git", "-C", QUI, "rev-parse", "--short", "HEAD"], capture_output=True,
@@ -302,7 +305,7 @@ def main():
         r.append(S2.riga(f"M2 peso {peso}") + f"; km1 {km1} = controllo (d) ok; iperarchi {n_archi}; KaHyPar "
                  f"{sec:.1f} s")
         schemi[f"M2 {peso}"] = S2
-    for nome, S in schemi.items():
+    for S in schemi.values():
         if a.cicli_prova:
             prova_dinamica(f, nuovo_banco, S, a.cicli_prova)
     r.append(f"controlli: (a) coni uguali nei due modi, (b) chiusura statica, (c) {a.cicli_prova} cicli uguali "

@@ -44,9 +44,9 @@ def modo2(g, n, s, q):
     return 1 / (1 / f_calcolo + n / f_scambio) / VERILATOR_KHZ
 
 
-print(f"squilibrio per giro {float(SQUILIBRIO_GIRI):.3f}; per i casi D vale solo il guadagno selettivo 1,000 (revisore giro 4)")
+print(f"squilibrio per giro {float(SQUILIBRIO_GIRI):.3f}; nei casi D si usa solo il guadagno selettivo 1,000 (senza giri non aiuta, revisore giro 4)")
 for nome, n, q in CASI:
-    for g in (Fr(1), Fr("1.172"), Fr("1.372")):
+    for g in ((Fr(1),) if "D" in nome.split(",")[0].split() else (Fr(1), Fr("1.172"), Fr("1.372"))):
         r = []
         for s in (2, 10):
             a, b = modo1(g, n, s, q), modo2(g, n, s, q)
