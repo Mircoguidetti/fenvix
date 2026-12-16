@@ -26,3 +26,10 @@ fase 1, 20.000 cicli uguali, hash al ciclo 19.999 uguale a quello della fase 1 (
 uscite date). Rilievi: il `Programma` tiene le istruzioni decodificate in `p.core[fc]['prog']` e `Macchina` le esporta
 nel suo `__init__` (scritto in S5); una parola a caso non sempre dà una differenza (14 su 30): la prova ora usa 30
 parole con seme fisso e chiede almeno 10 `Differenza`.
+
+## Seconda rilettura (revisore esterno nuovo)
+**PULITO** (1 MEDIO, 2 BASSI): la prova si può fare e prende un modello che ignora le istruzioni cambiate (il
+cambio dopo `da_file` arriva al C++). Corretti nel piano: corse da 400 cicli (MEDIO: con 150 cicli 9 differenze);
+solo istruzioni non NOP e primo campo nell'ordine v, k, b, a; soglia al 70% del numero misurato nella prima corsa con
+Verilator, scritto con il seme. Queste ultime correzioni le rilegge il revisore della revisione del codice (piano
+contro codice).

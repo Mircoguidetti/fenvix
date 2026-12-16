@@ -53,8 +53,11 @@ del FNX-IR), nessuna prova lo vedrebbe. Questo passo toglie l'interprete dal mez
   inverte il bit 0 (il file ha lo sha256 del binario: cambiarlo nel file si ferma al caricamento, MISURATO dai
   revisori del giro 1). Non ogni istruzione cambiata deve dare una differenza: una parte calcola logica che non
   arriva a un bit stretto in pochi cicli (revisore della correzione: su 30 parole a caso, 400 cicli, 14 `Differenza`,
-  3 errori del modello, 13 nessuna differenza, MISURATO). Per questo la prova cambia 30 istruzioni scelte con un seme
-  fisso, una per corsa, e chiede: almeno 10 `Differenza`, ogni altra corsa finita senza differenze o con un errore
+  3 errori del modello, 13 nessuna differenza, MISURATO). Per questo la prova cambia 30 istruzioni non NOP (le NOP non
+  hanno campi e non sono esportate) scelte con `random.Random(1)`, una per corsa da 400 cicli (con 150 cicli le
+  differenze scendono a 9, MISURATO dal revisore), inverte il bit 0 del primo campo presente nell'ordine v, k, b, a, e
+  chiede: almeno il 70% delle `Differenza` misurate nella prima corsa con Verilator (numero e seme scritti nella prova
+  e nei risultati; la misura del revisore sull'hash di tutto lo stato dà 14, quindi la soglia sarà circa 10), ogni altra corsa finita senza differenze o con un errore
   del modello (mai un'eccezione d'altro tipo), e stampa i tre conteggi; un modello che ignorasse le istruzioni
   cambiate (per esempio uno che rilegge il file) darebbe 0 `Differenza` e fallirebbe.
 - **S6. Memoria e tempo:** `ulimit -v 4000000` come sempre; il Rocket grande in fase 1 è stato dentro con
