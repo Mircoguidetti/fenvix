@@ -133,13 +133,15 @@ def prova_lst_di_un_vcycle_non_resta_in_volo():
 
 
 def prova_registri_come_la_lista():
-    """m.V[fc] e m.C[fc] si leggono come la lista di modello_rif: len, indice negativo, list(), IndexError fuori
-    (revisione T4 giro 5)"""
+    """m.V[fc] e m.C[fc] si leggono come la lista di modello_rif: len, indice negativo, list(), fette, bool, index,
+    count, in, ==, IndexError fuori (revisione T4 giri 5 e 6)"""
     p = T.un_core([('NOP', dict(n=1))], init=[(1, 5)], R=8)
     m = T.MOD.Macchina(p)
     v, c = m.V[(0, 0)], m.C[(0, 0)]
     v[7], c[7] = 9, 1
     assert (len(v), len(c), v[-1], c[-1], list(v)[:2], list(c)[7]) == (8, 8, 9, 1, [0, 5], 1)
+    assert (v[0:2], v[::-3], v[True], v.index(5), v.count(0), 9 in v, v == [0, 5, 0, 0, 0, 0, 0, 9], v != [0] * 8) \
+        == ([0, 5], [9, 0, 5], 5, 1, 6, True, True, True)
     for r in (8, -9):
         try:
             v[r]

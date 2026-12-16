@@ -129,7 +129,7 @@ Tutte a 0 €.
   Python) non è servita: la scorciatoia del modo veloce regge in tutte le prove.
 - **Limiti del C++ (DICHIARATI, revisione giri 2 e 3):** VCPL e L fino a 2^24, ingressi, registri e uscite fino a
   4.096 parole (65.536 bit), voci di memoria fino a 4.096 parole (modello_rif accetta fino a W = 32.768; revisione
-  giro 5), P (cicli fatti) senza tetto; oltre, il caricamento dice "fuori dai limiti" mentre modello_rif (che non ha questi tetti)
+  giro 5), P (istruzioni per core, non usato dal C++) senza tetto; oltre, il caricamento dice "fuori dai limiti" mentre modello_rif (che non ha questi tetti)
   li eseguirebbe. I programmi veri hanno L = 14, VCPL sotto 2.000 e nomi di poche parole (MISURATO, M-GEN). F, R, W e
   il campo `base` hanno gli stessi tetti di modello_rif e dell'ISA (8, 2.048, 32.768, 0x7FFF).
 - **Differenza dal piano §2 (R8):** un'istruzione di `isa.csv` che il C++ non conosce non ferma il caricamento: si

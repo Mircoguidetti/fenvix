@@ -4,6 +4,7 @@
 #   143242ee174a1b12d426a03189e6f9fa8b957cdea7da4cecc1d8f2e0586f18af  modello/corri.cpp
 #   ce65cf871b41b528a823cde49620a966b50d371bcb2678d9d45f2766894b26f5  modello/veloce.py
 #   19b0f0a5021237d38e737115e2bd65339295a431e87cdbcf7fbfcbdd1323c0ba  modello/esporta.py
+#   dopo il giro 6 cambia solo veloce.py (sha256 fcbebe204d70b7042eb83f53fd78c9f65f868d5c5bab3e3893f2dbc85cdd7572: registri V e C con fette, bool, index, count, ==); rifatti con questo: test_doppio (38 prove), test_fuzz 2000 5 e test_guasti_cpp (84 guasti, tutti presi); il C++ è lo stesso
 
 ## 1. Prove del modello Python sul C++ (test_doppio.py; primo giro con i testi interi degli errori uguali a modello_rif, secondo giro tutto nel modo veloce)
 test_doppio: 38 prove passate sul modello C++ (27 di test_modello e 11 sue), due giri: primo Vcycle controllato (testi degli errori interi uguali a modello_rif) e tutto nel modo veloce
