@@ -29,3 +29,19 @@ differenza (5.684, 5.611, 5.718 coni fusi); 3.000 circuiti con 32, 2 e 1 voci (A
 
 Dopo le correzioni (MISURATO, `risultati/compilatore.txt`): 17 prove, **64 guasti presi**, fase 1 35 casi e 275
 compilazioni uguali (136 con la LUT, 510 coni fusi). Le correzioni vanno a un revisore nuovo (giro 2).
+
+## Giro 2 (passata completa sul diff `8c2df36..d27e8e5`, specialisti e revisore esterno nuovi)
+Pre-Landing Review: **0 CRITICAL**, 3 BASSI (INFORMATIONAL). Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI,
+1 BASSO. Rifatti da loro: le tre prove e i 64 guasti; 1.600 circuiti a caso compilati con la LUT (2.080 coni fusi), tutti
+uguali all'interprete; M-GEN grande (k = 64, VCPL 1.847), uguale al file; ogni numero di "C5 fatto"; tutte le
+correzioni del giro 1 provate con un guasto.
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | specialisti (BASSO) | guasto "classi contate come coni più istruzioni" non preso: il caso del giro 1 (3 contro 2) dà pari | caso nuovo: un cono che toglie 4 istruzioni contro tre coni che ne tolgono 1 (5 contro 6 con il guasto); il primo tentativo non prendeva il guasto perché il cono si fermava a 5 foglie (il limite scritto in "C5 fatto"), ora la prova controlla anche i coni trovati (2, 2, 2, 5); guasto aggiunto: preso |
+| 2 | specialisti (BASSO) | `mgen.py`: il cammino stampato senza la LUT (`Wc = W`) non era preso | `prova_mgen` controlla che il cammino stampato sia quello del programma (bilanciato, con o senza LUT) e che con la LUT sia più corto; guasto aggiunto: preso |
+| 3 | esterno e specialisti (BASSO) | "coni di 1 foglia" scritto, ma nessuna prova lo aveva | caso `una` in `prova_lut_diretta`: `NOT(NOT a) | a` diventa una LUT con i quattro posti uguali, compilata e uguale all'interprete |
+
+Dopo le correzioni (MISURATO, `risultati/compilatore.txt`): 17 prove, **66 guasti presi**. `lut.py` non è cambiato
+in questo giro (solo prove), quindi i casi della fase 1 del giro 1 valgono ancora. Le correzioni vanno a un revisore
+nuovo (giro 3).

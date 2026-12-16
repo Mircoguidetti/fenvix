@@ -7,6 +7,7 @@ Uso (KaHyPar è nel venv della fase 1): /home/claude/strumenti/venv/bin/python t
 import collections
 import os
 import random
+import re
 import sys
 
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -450,6 +451,14 @@ def prova_lut_diretta():
     W, W2, info = fai(costante)
     assert len(_lut(W2)) == 2 and [d['v'] for d in W2.istr if d['nome'] == 'SET'] == [0x1234], W2.testo()
 
+    def una(f):                                     # 1 foglia: NOT(NOT a) | a, i quattro posti sono a
+        a = ing(f, 'a')
+        n1 = f.op('xor', 16, [a, f.op('const', 16, [], [0xFFFF])])
+        f.uscita('o', f.op('or', 16, [f.op('xor', 16, [n1, f.op('const', 16, [], [0xFFFF])]), a]))
+    W, W2, info = fai(una)
+    (d,) = _lut(W2)
+    assert len({d['a'], d['b'], d['c'], d['d']}) == 1 and len(W2.istr) == 1, W2.testo()
+
     def ripetuta(f):                                # foglia ripetuta: (a & b) ^ (a | c), 3 foglie diverse
         a, b, c = ing(f, 'a'), ing(f, 'b'), ing(f, 'c')
         f.uscita('o', f.op('xor', 16, [f.op('and', 16, [a, b]), f.op('or', 16, [a, c])]))
@@ -507,6 +516,17 @@ def prova_lut_diretta():
     W = T.LEG.legalizza(f)
     W2, info = LT.fondi(W, voci=1)
     assert (info['classi'], info['istruzioni_tolte']) == (2, 3), info
+    f = T.nuovo()                                   # lo stesso, 4 istruzioni tolte da un cono contro 3 da tre coni
+    a, b, c, d = (ing(f, n) for n in 'abcd')        # (contare coni + istruzioni darebbe 5 contro 6)
+    x = f.op('or', 16, [f.op('and', 16, [f.op('xor', 16, [f.op('or', 16, [f.op('and', 16, [a, c]), b]), c]), d]), b])
+    f.uscita('x', x)
+    for n in range(3):
+        p, q, r_ = (ing(f, f'{m}{n}') for m in 'pqr')
+        f.uscita(f'y{n}', f.op('or', 16, [f.op('and', 16, [p, q]), r_]))
+    W = T.LEG.legalizza(f)
+    assert sorted(len(dentro) for dentro, _f in LT.trova_coni(W).values()) == [2, 2, 2, 5], LT.trova_coni(W)
+    W2, info = LT.fondi(W, voci=1)
+    assert (info['classi'], info['istruzioni_tolte']) == (2, 4), info
     _controlla_origine(W, W2)
     for sbagliato in (lambda: LT.fondi(W2), lambda: LT.fondi(W, voci=33)):   # seconda passata, tabella più lunga
         try:
@@ -596,6 +616,7 @@ def prova_mgen():
     with tempfile.TemporaryDirectory() as d:
         nome = os.path.join(d, 'c.fnx')
         open(nome, 'w').write(f.testo())
+        cammini = []
         for extra, alberi, coni in (([], '1', True), (['--senza-bilancia'], 'no', True), (['--senza-lut'], '1', False)):
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
@@ -603,6 +624,15 @@ def prova_mgen():
             testo = out.getvalue()
             assert f'alberi bilanciati (C5a): {alberi}' in testo and 'VCPL dei k provati {1:' in testo, testo
             assert ('LUT (C5):' in testo) == coni and "'coni_fusi': 0," not in testo, testo
+            W = T.LEG.legalizza(f)                  # il cammino stampato è quello del programma compilato
+            if '--senza-bilancia' not in extra:
+                W = BIL.bilancia(W)[0]
+            if coni:
+                W = LT.fondi(W)[0]
+            cammino = int(re.search(r'\((\d+) istruzioni x L\)', testo).group(1))
+            assert cammino == MG.cammino(W), (cammino, MG.cammino(W), testo)
+            cammini.append(cammino)
+    assert cammini[0] < cammini[2], cammini         # con la LUT il cammino di questo circuito è più corto
 
 
 def prova_scelta_di_k():

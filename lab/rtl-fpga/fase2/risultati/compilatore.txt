@@ -1,4 +1,4 @@
-# Compilatore dentro una FPGA: prove (MISURATO, 16/12/2026 10:25 UTC, codice C5 bc12cc7 + correzioni del giro 1 della revisione C5)
+# Compilatore dentro una FPGA: prove (MISURATO, 16/12/2026 10:55 UTC, codice C5 con le correzioni dei giri 1 e 2 della revisione C5; test_compila_fase1 del giro 1: lut.py non è cambiato dopo, solo le prove)
 
 $ venv/python test/test_compila.py
 circuiti a caso: 78 alberi bilanciati (C5a) nei 748 con il bilanciamento, 286 coni fusi (C5) nei 748 con la LUT
@@ -63,6 +63,8 @@ preso     LUT: classi meno utili tenute
 preso     LUT: NOT come foglia normale
 preso     LUT: riporto non controllato
 preso     LUT: classi scelte per numero di coni
+preso     LUT: classi scelte per coni più istruzioni
+preso     M-GEN: cammino senza la LUT
 preso     LUT: riporto di SUBB non controllato
 preso     LUT: riporto di GETC non controllato
 preso     LUT: origine dei valori tolti tenuta
@@ -70,7 +72,7 @@ preso     LUT: origine non rifatta
 preso     LUT: seconda passata accettata
 preso     LUT: tabella non scritta nei core
 preso     ordine di arrivo ignorato
-test_guasti_compila: 64 guasti, tutti presi
+test_guasti_compila: 66 guasti, tutti presi
 uscita 0
 
 $ venv/python test/test_compila_fase1.py --cicli 100
