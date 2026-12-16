@@ -1,0 +1,1144 @@
+{
+ "A": {
+  "K": 1186,
+  "N": 11869,
+  "istanze": 284,
+  "secondi_traccia": 23.754563808441162,
+  "spente_alte": [
+   "ldut/cbus/fixedClockNode",
+   "ldut/cbus/wrapped_error_device",
+   "ldut/clint_domain/intsource",
+   "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1",
+   "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_2",
+   "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_3",
+   "ldut/fbus_buffer",
+   "ldut/fbus_coupler_from_port_named_slave_port_axi4",
+   "ldut/ibus_intsink",
+   "ldut/ibus_intsource",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_1",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_10",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_11",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_12",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_13",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_14",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_15",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_16",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_17",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_18",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_19",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_2",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_20",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_21",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_22",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_23",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_24",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_25",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_26",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_27",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_28",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_29",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_3",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_30",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_31",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_4",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_5",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_6",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_7",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_8",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_9",
+   "ldut/plic_domain",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeIn_r_deq_q",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeOut_ar_deq_q",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_0",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_1",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_2",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_3",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_4",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue1_BundleMap",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue1_BundleMap_1",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue1_BundleMap_2",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue1_BundleMap_3",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue1_BundleMap_5",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue8_BundleMap",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue8_BundleMap_1",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue8_BundleMap_2",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue8_BundleMap_3",
+   "ldut/sbus/fixedClockNode",
+   "ldut/tileHartIdNexusNode",
+   "ldut/tile_prci_domain/buffer/nodeIn_b_q",
+   "ldut/tile_prci_domain/buffer/nodeOut_c_q",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/core/bpu",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_1",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_10",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_11",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_12",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_2",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_3",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_4",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_5",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_6",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_7",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_8",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_9",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_mpu_ppn_barrier",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_1",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_10",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_11",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_12",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_2",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_3",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_4",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_5",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_6",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_7",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_8",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_9",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/mpu_ppn_barrier",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pmp",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/intXbar",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/ptw",
+   "ldut/tile_prci_domain/intsink",
+   "ldut/tile_prci_domain/intsink_1",
+   "ldut/tile_prci_domain/intsink_2",
+   "ldut/tile_prci_domain/intsink_3"
+  ],
+  "spente_senza_porte": 0,
+  "spente_tutte": 181
+ },
+ "AB": {
+  "spente_alte": [
+   "ldut/cbus/fixedClockNode",
+   "ldut/cbus/wrapped_error_device",
+   "ldut/clint_domain/intsource",
+   "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1",
+   "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_2",
+   "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_3",
+   "ldut/fbus_buffer",
+   "ldut/fbus_coupler_from_port_named_slave_port_axi4",
+   "ldut/ibus_intsink",
+   "ldut/ibus_intsource",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_1",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_10",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_11",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_12",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_13",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_14",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_15",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_16",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_17",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_18",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_19",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_2",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_20",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_21",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_22",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_23",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_24",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_25",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_26",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_27",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_28",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_29",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_3",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_30",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_31",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_4",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_5",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_6",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_7",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_8",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_9",
+   "ldut/plic_domain",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeIn_r_deq_q",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeOut_ar_deq_q",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_0",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_1",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_2",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_3",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_4",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue1_BundleMap",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue1_BundleMap_1",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue1_BundleMap_2",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue1_BundleMap_3",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue1_BundleMap_5",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue8_BundleMap",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue8_BundleMap_1",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue8_BundleMap_2",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue8_BundleMap_3",
+   "ldut/sbus/fixedClockNode",
+   "ldut/tileHartIdNexusNode",
+   "ldut/tile_prci_domain/buffer/nodeIn_b_q",
+   "ldut/tile_prci_domain/buffer/nodeOut_c_q",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/core/bpu",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_1",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_10",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_11",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_12",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_2",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_3",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_4",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_5",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_6",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_7",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_8",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_9",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_mpu_ppn_barrier",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_1",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_10",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_11",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_12",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_2",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_3",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_4",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_5",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_6",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_7",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_8",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_9",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/mpu_ppn_barrier",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pmp",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/intXbar",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/ptw",
+   "ldut/tile_prci_domain/intsink",
+   "ldut/tile_prci_domain/intsink_1",
+   "ldut/tile_prci_domain/intsink_2",
+   "ldut/tile_prci_domain/intsink_3"
+  ],
+  "spente_tutte": 149,
+  "stesse_costanti": 149
+ },
+ "AB_misura": {
+  "S": 101,
+  "carico": "A",
+  "compilato_ko": {
+   "32": {
+    "copie": 145,
+    "istruzioni": 38475,
+    "nop": 615,
+    "utili": 37715,
+    "vcpl": 2099
+   },
+   "64": {
+    "copie": 304,
+    "istruzioni": 41074,
+    "nop": 2424,
+    "utili": 38346,
+    "vcpl": 1746
+   },
+   "128": {
+    "copie": 386,
+    "istruzioni": 44875,
+    "nop": 5155,
+    "utili": 39334,
+    "vcpl": 1765
+   }
+  },
+  "compilato_ko_con_ingressi": {
+   "32": {
+    "copie": 131,
+    "istruzioni": 38902,
+    "nop": 470,
+    "utili": 38301,
+    "vcpl": 2118
+   },
+   "64": {
+    "copie": 249,
+    "istruzioni": 41588,
+    "nop": 2354,
+    "utili": 38985,
+    "vcpl": 1768
+   },
+   "128": {
+    "copie": 381,
+    "istruzioni": 45673,
+    "nop": 5301,
+    "utili": 39991,
+    "vcpl": 1770
+   }
+  },
+  "compilato_rif": {
+   "32": {
+    "copie": 216,
+    "istruzioni": 46246,
+    "nop": 531,
+    "utili": 45499,
+    "vcpl": 2375
+   },
+   "64": {
+    "copie": 271,
+    "istruzioni": 49022,
+    "nop": 2393,
+    "utili": 46358,
+    "vcpl": 1847
+   },
+   "128": {
+    "copie": 486,
+    "istruzioni": 53246,
+    "nop": 5479,
+    "utili": 47281,
+    "vcpl": 1767
+   }
+  },
+  "cosa_diverso": "",
+  "costo_attribuito": 6673,
+  "costo_attribuito_con_registri_che_cambiano": 1156,
+  "costo_totale_L2": 49306,
+  "ingressi_host_bit_per_ciclo": 1892,
+  "ingressi_host_valori": 295,
+  "knockout": {
+   "costanti": 435,
+   "memorie": 30,
+   "operazioni": 26652,
+   "registri": 1552
+  },
+  "knockout_con_ingressi": {
+   "costanti": 435,
+   "memorie": 30,
+   "operazioni": 27133,
+   "registri": 1552
+  },
+  "legalizzate_ko": 40745,
+  "legalizzate_ko_con_ingressi": 41387,
+  "legalizzate_rif": 49306,
+  "porte_costanti": 435,
+  "porte_nate_fuori": 453,
+  "primo_ciclo_diverso": null,
+  "primo_ciclo_diverso_con_ingressi": null,
+  "riferimento": {
+   "costanti": 0,
+   "memorie": 87,
+   "operazioni": 32565,
+   "registri": 1917
+  },
+  "secondi_confronto": 25.00024151802063,
+  "top20": [
+   [
+    1625,
+    "ldut/fbus_coupler_from_port_named_slave_port_axi4"
+   ],
+   [
+    1156,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/ptw"
+   ],
+   [
+    534,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu"
+   ],
+   [
+    495,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp"
+   ],
+   [
+    393,
+    "ldut/plic_domain"
+   ],
+   [
+    226,
+    "ldut/cbus/wrapped_error_device"
+   ],
+   [
+    186,
+    "ldut/fbus_buffer"
+   ],
+   [
+    184,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pmp"
+   ],
+   [
+    111,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma"
+   ],
+   [
+    108,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/core/bpu"
+   ],
+   [
+    86,
+    "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_3"
+   ],
+   [
+    85,
+    "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_2"
+   ],
+   [
+    85,
+    "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1"
+   ],
+   [
+    64,
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_0"
+   ],
+   [
+    52,
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeIn_r_deq_q"
+   ],
+   [
+    47,
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeOut_ar_deq_q"
+   ],
+   [
+    46,
+    "ldut/tile_prci_domain/buffer/nodeOut_c_q"
+   ],
+   [
+    44,
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_4"
+   ],
+   [
+    44,
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_3"
+   ],
+   [
+    44,
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_2"
+   ]
+  ]
+ },
+ "AB_su_B_misura": {
+  "S": 101,
+  "carico": "B",
+  "cosa_diverso": "",
+  "costo_attribuito": 6673,
+  "costo_attribuito_con_registri_che_cambiano": 1156,
+  "costo_totale_L2": 49443,
+  "ingressi_host_bit_per_ciclo": 1892,
+  "ingressi_host_valori": 295,
+  "knockout": {
+   "costanti": 435,
+   "memorie": 30,
+   "operazioni": 26652,
+   "registri": 1552
+  },
+  "knockout_con_ingressi": {
+   "costanti": 435,
+   "memorie": 30,
+   "operazioni": 27133,
+   "registri": 1552
+  },
+  "legalizzate_ko": 40882,
+  "legalizzate_ko_con_ingressi": 41524,
+  "legalizzate_rif": 49443,
+  "porte_costanti": 435,
+  "porte_nate_fuori": 453,
+  "primo_ciclo_diverso": null,
+  "primo_ciclo_diverso_con_ingressi": null,
+  "riferimento": {
+   "costanti": 0,
+   "memorie": 87,
+   "operazioni": 32565,
+   "registri": 1917
+  },
+  "secondi_confronto": 37.36012554168701,
+  "top20": [
+   [
+    1625,
+    "ldut/fbus_coupler_from_port_named_slave_port_axi4"
+   ],
+   [
+    1156,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/ptw"
+   ],
+   [
+    534,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu"
+   ],
+   [
+    495,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp"
+   ],
+   [
+    393,
+    "ldut/plic_domain"
+   ],
+   [
+    226,
+    "ldut/cbus/wrapped_error_device"
+   ],
+   [
+    186,
+    "ldut/fbus_buffer"
+   ],
+   [
+    184,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pmp"
+   ],
+   [
+    111,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma"
+   ],
+   [
+    108,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/core/bpu"
+   ],
+   [
+    86,
+    "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_3"
+   ],
+   [
+    85,
+    "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_2"
+   ],
+   [
+    85,
+    "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1"
+   ],
+   [
+    64,
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_0"
+   ],
+   [
+    52,
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeIn_r_deq_q"
+   ],
+   [
+    47,
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeOut_ar_deq_q"
+   ],
+   [
+    46,
+    "ldut/tile_prci_domain/buffer/nodeOut_c_q"
+   ],
+   [
+    44,
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_4"
+   ],
+   [
+    44,
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_3"
+   ],
+   [
+    44,
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_2"
+   ]
+  ]
+ },
+ "A_misura": {
+  "S": 108,
+  "carico": "A",
+  "compilato_ko": {
+   "32": {
+    "copie": 123,
+    "istruzioni": 31270,
+    "nop": 540,
+    "utili": 30607,
+    "vcpl": 2004
+   },
+   "64": {
+    "copie": 220,
+    "istruzioni": 33582,
+    "nop": 2098,
+    "utili": 31264,
+    "vcpl": 1678
+   },
+   "128": {
+    "copie": 287,
+    "istruzioni": 36913,
+    "nop": 4479,
+    "utili": 32147,
+    "vcpl": 1527
+   }
+  },
+  "compilato_ko_con_ingressi": {
+   "32": {
+    "copie": 140,
+    "istruzioni": 31971,
+    "nop": 523,
+    "utili": 31308,
+    "vcpl": 2010
+   },
+   "64": {
+    "copie": 226,
+    "istruzioni": 34300,
+    "nop": 2051,
+    "utili": 32023,
+    "vcpl": 1647
+   },
+   "128": {
+    "copie": 313,
+    "istruzioni": 37610,
+    "nop": 4447,
+    "utili": 32850,
+    "vcpl": 1572
+   }
+  },
+  "compilato_rif": {
+   "32": {
+    "copie": 216,
+    "istruzioni": 46246,
+    "nop": 531,
+    "utili": 45499,
+    "vcpl": 2375
+   },
+   "64": {
+    "copie": 271,
+    "istruzioni": 49022,
+    "nop": 2393,
+    "utili": 46358,
+    "vcpl": 1847
+   },
+   "128": {
+    "copie": 486,
+    "istruzioni": 53246,
+    "nop": 5479,
+    "utili": 47281,
+    "vcpl": 1767
+   }
+  },
+  "cosa_diverso": "",
+  "costo_attribuito": 14492,
+  "costo_attribuito_con_registri_che_cambiano": 1156,
+  "costo_totale_L2": 49306,
+  "ingressi_host_bit_per_ciclo": 2463,
+  "ingressi_host_valori": 319,
+  "knockout": {
+   "costanti": 473,
+   "memorie": 30,
+   "operazioni": 22021,
+   "registri": 1435
+  },
+  "knockout_con_ingressi": {
+   "costanti": 473,
+   "memorie": 30,
+   "operazioni": 22621,
+   "registri": 1435
+  },
+  "legalizzate_ko": 32790,
+  "legalizzate_ko_con_ingressi": 33589,
+  "legalizzate_rif": 49306,
+  "porte_costanti": 473,
+  "porte_nate_fuori": 453,
+  "primo_ciclo_diverso": null,
+  "primo_ciclo_diverso_con_ingressi": null,
+  "riferimento": {
+   "costanti": 0,
+   "memorie": 87,
+   "operazioni": 32565,
+   "registri": 1917
+  },
+  "secondi_confronto": 22.404051542282104,
+  "top20": [
+   [
+    2200,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma"
+   ],
+   [
+    1625,
+    "ldut/fbus_coupler_from_port_named_slave_port_axi4"
+   ],
+   [
+    1364,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma"
+   ],
+   [
+    1159,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu"
+   ],
+   [
+    1156,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/ptw"
+   ],
+   [
+    935,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu"
+   ],
+   [
+    917,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1"
+   ],
+   [
+    758,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt"
+   ],
+   [
+    534,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu"
+   ],
+   [
+    495,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp"
+   ],
+   [
+    486,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder"
+   ],
+   [
+    393,
+    "ldut/plic_domain"
+   ],
+   [
+    226,
+    "ldut/cbus/wrapped_error_device"
+   ],
+   [
+    186,
+    "ldut/fbus_buffer"
+   ],
+   [
+    184,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pmp"
+   ],
+   [
+    111,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma"
+   ],
+   [
+    108,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/core/bpu"
+   ],
+   [
+    86,
+    "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_3"
+   ],
+   [
+    85,
+    "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_2"
+   ],
+   [
+    85,
+    "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1"
+   ]
+  ]
+ },
+ "A_su_B_misura": {
+  "S": 108,
+  "carico": "B",
+  "cosa_diverso": "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ex_reg_ctrl_ren2",
+  "costo_attribuito": 14492,
+  "costo_attribuito_con_registri_che_cambiano": 8489,
+  "costo_totale_L2": 49443,
+  "ingressi_host_bit_per_ciclo": 2463,
+  "ingressi_host_valori": 319,
+  "knockout": {
+   "costanti": 473,
+   "memorie": 30,
+   "operazioni": 22021,
+   "registri": 1435
+  },
+  "knockout_con_ingressi": {
+   "costanti": 473,
+   "memorie": 30,
+   "operazioni": 22621,
+   "registri": 1435
+  },
+  "legalizzate_ko": 32927,
+  "legalizzate_ko_con_ingressi": 33726,
+  "legalizzate_rif": 49443,
+  "porte_costanti": 473,
+  "porte_nate_fuori": 453,
+  "primo_ciclo_diverso": 12590,
+  "primo_ciclo_diverso_con_ingressi": 12590,
+  "riferimento": {
+   "costanti": 0,
+   "memorie": 87,
+   "operazioni": 32565,
+   "registri": 1917
+  },
+  "secondi_confronto": 23.29322862625122,
+  "top20": [
+   [
+    2200,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma"
+   ],
+   [
+    1625,
+    "ldut/fbus_coupler_from_port_named_slave_port_axi4"
+   ],
+   [
+    1364,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma"
+   ],
+   [
+    1159,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu"
+   ],
+   [
+    1156,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/ptw"
+   ],
+   [
+    935,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu"
+   ],
+   [
+    917,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1"
+   ],
+   [
+    758,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt"
+   ],
+   [
+    534,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu"
+   ],
+   [
+    495,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp"
+   ],
+   [
+    486,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder"
+   ],
+   [
+    393,
+    "ldut/plic_domain"
+   ],
+   [
+    226,
+    "ldut/cbus/wrapped_error_device"
+   ],
+   [
+    186,
+    "ldut/fbus_buffer"
+   ],
+   [
+    184,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pmp"
+   ],
+   [
+    111,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma"
+   ],
+   [
+    108,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/core/bpu"
+   ],
+   [
+    86,
+    "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_3"
+   ],
+   [
+    85,
+    "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_2"
+   ],
+   [
+    85,
+    "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1"
+   ]
+  ]
+ },
+ "A_su_B_sveglie": [
+  "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma",
+  "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt",
+  "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1",
+  "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder",
+  "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu",
+  "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu",
+  "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma"
+ ],
+ "B": {
+  "K": 1810,
+  "N": 18106,
+  "istanze": 284,
+  "secondi_traccia": 36.02919125556946,
+  "spente_alte": [
+   "ldut/cbus/fixedClockNode",
+   "ldut/cbus/wrapped_error_device",
+   "ldut/clint_domain/intsource",
+   "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1",
+   "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_2",
+   "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_3",
+   "ldut/fbus_buffer",
+   "ldut/fbus_coupler_from_port_named_slave_port_axi4",
+   "ldut/ibus_intsink",
+   "ldut/ibus_intsource",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_1",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_10",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_11",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_12",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_13",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_14",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_15",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_16",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_17",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_18",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_19",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_2",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_20",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_21",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_22",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_23",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_24",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_25",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_26",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_27",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_28",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_29",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_3",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_30",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_31",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_4",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_5",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_6",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_7",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_8",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_9",
+   "ldut/plic_domain",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeIn_r_deq_q",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeOut_ar_deq_q",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_0",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_1",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_2",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_3",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_4",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue1_BundleMap",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue1_BundleMap_1",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue1_BundleMap_2",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue1_BundleMap_3",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue1_BundleMap_5",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue8_BundleMap",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue8_BundleMap_1",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue8_BundleMap_2",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue8_BundleMap_3",
+   "ldut/sbus/fixedClockNode",
+   "ldut/tileHartIdNexusNode",
+   "ldut/tile_prci_domain/buffer/nodeIn_b_q",
+   "ldut/tile_prci_domain/buffer/nodeOut_c_q",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/core/bpu",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_1",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_10",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_11",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_12",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_2",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_3",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_4",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_5",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_6",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_7",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_8",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_entries_barrier_9",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_mpu_ppn_barrier",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_1",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_10",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_11",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_12",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_2",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_3",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_4",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_5",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_6",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_7",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_8",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/entries_barrier_9",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/mpu_ppn_barrier",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pmp",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/intXbar",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/ptw",
+   "ldut/tile_prci_domain/intsink",
+   "ldut/tile_prci_domain/intsink_1",
+   "ldut/tile_prci_domain/intsink_2",
+   "ldut/tile_prci_domain/intsink_3"
+  ],
+  "spente_senza_porte": 0,
+  "spente_tutte": 149
+ },
+ "B_misura": {
+  "S": 101,
+  "carico": "B",
+  "compilato_ko": {
+   "32": {
+    "copie": 170,
+    "istruzioni": 38538,
+    "nop": 526,
+    "utili": 37842,
+    "vcpl": 2235
+   },
+   "64": {
+    "copie": 279,
+    "istruzioni": 41318,
+    "nop": 2508,
+    "utili": 38531,
+    "vcpl": 1752
+   },
+   "128": {
+    "copie": 376,
+    "istruzioni": 45214,
+    "nop": 5324,
+    "utili": 39514,
+    "vcpl": 1759
+   }
+  },
+  "compilato_ko_con_ingressi": {
+   "32": {
+    "copie": 161,
+    "istruzioni": 39084,
+    "nop": 489,
+    "utili": 38434,
+    "vcpl": 2077
+   },
+   "64": {
+    "copie": 254,
+    "istruzioni": 41824,
+    "nop": 2441,
+    "utili": 39129,
+    "vcpl": 1774
+   },
+   "128": {
+    "copie": 381,
+    "istruzioni": 45565,
+    "nop": 5110,
+    "utili": 40074,
+    "vcpl": 1802
+   }
+  },
+  "compilato_rif": {
+   "32": {
+    "copie": 198,
+    "istruzioni": 46400,
+    "nop": 472,
+    "utili": 45730,
+    "vcpl": 2245
+   },
+   "64": {
+    "copie": 304,
+    "istruzioni": 48936,
+    "nop": 2229,
+    "utili": 46403,
+    "vcpl": 1821
+   },
+   "128": {
+    "copie": 422,
+    "istruzioni": 53165,
+    "nop": 5298,
+    "utili": 47445,
+    "vcpl": 1794
+   }
+  },
+  "cosa_diverso": "",
+  "costo_attribuito": 6673,
+  "costo_attribuito_con_registri_che_cambiano": 1156,
+  "costo_totale_L2": 49443,
+  "ingressi_host_bit_per_ciclo": 1892,
+  "ingressi_host_valori": 295,
+  "knockout": {
+   "costanti": 435,
+   "memorie": 30,
+   "operazioni": 26652,
+   "registri": 1552
+  },
+  "knockout_con_ingressi": {
+   "costanti": 435,
+   "memorie": 30,
+   "operazioni": 27133,
+   "registri": 1552
+  },
+  "legalizzate_ko": 40882,
+  "legalizzate_ko_con_ingressi": 41524,
+  "legalizzate_rif": 49443,
+  "porte_costanti": 435,
+  "porte_nate_fuori": 453,
+  "primo_ciclo_diverso": null,
+  "primo_ciclo_diverso_con_ingressi": null,
+  "riferimento": {
+   "costanti": 0,
+   "memorie": 87,
+   "operazioni": 32565,
+   "registri": 1917
+  },
+  "secondi_confronto": 37.551910400390625,
+  "top20": [
+   [
+    1625,
+    "ldut/fbus_coupler_from_port_named_slave_port_axi4"
+   ],
+   [
+    1156,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/ptw"
+   ],
+   [
+    534,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu"
+   ],
+   [
+    495,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp"
+   ],
+   [
+    393,
+    "ldut/plic_domain"
+   ],
+   [
+    226,
+    "ldut/cbus/wrapped_error_device"
+   ],
+   [
+    186,
+    "ldut/fbus_buffer"
+   ],
+   [
+    184,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pmp"
+   ],
+   [
+    111,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma"
+   ],
+   [
+    108,
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/core/bpu"
+   ],
+   [
+    86,
+    "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_3"
+   ],
+   [
+    85,
+    "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_2"
+   ],
+   [
+    85,
+    "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1"
+   ],
+   [
+    64,
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_0"
+   ],
+   [
+    52,
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeIn_r_deq_q"
+   ],
+   [
+    47,
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeOut_ar_deq_q"
+   ],
+   [
+    46,
+    "ldut/tile_prci_domain/buffer/nodeOut_c_q"
+   ],
+   [
+    44,
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_4"
+   ],
+   [
+    44,
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_3"
+   ],
+   [
+    44,
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_2"
+   ]
+  ]
+ }
+}
