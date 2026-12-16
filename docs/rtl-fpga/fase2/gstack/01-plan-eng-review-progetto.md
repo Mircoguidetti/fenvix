@@ -153,5 +153,7 @@ Le correzioni vanno a un revisore nuovo (giro 5).
 ### Giro 5 (istanza nuova, sulle correzioni del giro 4): PULITO, 0 CRITICI, 0 ALTI, 1 MEDIO
 Ha riletto la fonte Manticore (nota 4, §7.2, §A.7, abstract: 225 core a 475 MHz) e i valori di T8 contro T1: coerenti.
 - MEDIO: riga 47 del registro con ora e durata sbagliate (03:00-10:00, 7 h). Prova: timeline gstack con avvio alle
-  01:50:12 UTC e commit dalle 01:50 alle 02:14. Corretto in 01:50-02:20, circa 30 min; corretta dai commit anche
-  l'ora della riga 46 (00:20-01:47). Le correzioni vanno a un revisore nuovo (giro 6).
+  01:50:12 UTC e commit dalle 01:50 alle 02:14. Corretto in 01:50-02:14, circa 25 min (dal primo all'ultimo commit
+  del lavoro); riga 46 corretta in 00:21-01:47 (avvio della skill nella timeline, ultimo commit), circa 1,5 ore.
+  Giro 6 (istanza nuova): PULITO, 2 MEDI e 1 BASSO sulle stesse ore (fine 02:20 prevista e non misurata, durata
+  della riga 46 non allineata, inizio da un commit e non dalla skill), corretti come sopra. Rilettura: giro 7.
