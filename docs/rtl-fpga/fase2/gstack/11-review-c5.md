@@ -76,3 +76,15 @@ coni fusi, nessuna differenza), ogni numero di "C5 fatto", le correzioni del gir
 Dopo le correzioni (MISURATO, `risultati/compilatore.txt`): 17 prove, **70 guasti presi**; `lut.py` non è cambiato in
 questo giro (solo prove e lo script di misura), quindi i casi della fase 1 del giro 3 valgono ancora. Le correzioni
 vanno a un revisore nuovo (giro 5).
+
+## Giro 5 (passata completa sul diff `8c2df36..cc6d45d`, specialisti e revisore esterno nuovi)
+Pre-Landing Review: **0 rilievi** ("No issues found"). Revisore esterno: **PULITO**, 0 rilievi. Rifatti da loro: le
+tre prove (17, 70, fase 1 identica riga per riga al file), M-GEN piccolo e `misura_bilancia_k.py` (2.827), uguali ai
+file; `fondi` su Rocket piccolo e grande contro un valutatore della LUT scritto dall'ISA (12.864 e 35.968 controlli, 0
+differenze); 3.000 programmi a caso (24.000 confronti, 0 differenze); 25 guasti a mano (12 presi, 9 equivalenti, 2
+senza effetto su un risultato, 2 senza effetto). Osservazione non contata: le voci non usate della tabella non hanno
+una prova che valgano 0 (nessuna LUT le legge, l'esecuzione non cambia).
+
+**Esito: chiuso al giro 5, PULITO.** Giri: 5. Rilievi per giro (CRITICO/ALTO/MEDIO/BASSO): giro 1 0/0/1/5, giro 2
+0/0/0/3, giro 3 0/0/0/4, giro 4 0/0/0/2, giro 5 0/0/0/0. Tutti i rilievi corretti, ognuno con una prova e un guasto
+preso dove era una prova mancante.
