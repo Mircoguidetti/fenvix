@@ -7,6 +7,7 @@ porta lo sha256 di motore.cpp con cui è nata).
 
 Uso: come modello_rif (`m = Macchina(prog); m.scrivi_ingressi({...}); stato = m.vcycle()`).
 """
+import collections.abc
 import ctypes
 import hashlib
 import os
@@ -77,18 +78,43 @@ def libreria():
     return _SO
 
 
-class _Core:
-    """registri V o C di un core, leggibili e scrivibili come la lista di modello_rif."""
+class _Core(collections.abc.Sequence):
+    """registri V o C di un core, leggibili e scrivibili come la lista di modello_rif (indice anche negativo o bool,
+    fette in lettura, len, iterazione, index, count, in, == con una lista; revisione T4 giri 5 e 6); un valore scritto
+    deve stare in 16 bit (V) o in un bit (C), più stretto della lista Python, e le fette non si scrivono."""
 
     def __init__(self, m, i, quale):
         self.m, self.i, self.quale = m, i, quale
 
-    def __getitem__(self, r):
+    def __len__(self):
+        return self.m.p.R
+
+    def _indice(self, r):
+        if isinstance(r, bool):
+            r = int(r)
+        if isinstance(r, int) and not isinstance(r, bool) and -self.m.p.R <= r < 0:
+            r += self.m.p.R
+        if isinstance(r, int) and not isinstance(r, bool) and not 0 <= r < self.m.p.R:
+            raise IndexError(f'registro {r} fuori 0-{self.m.p.R - 1}')   # come la lista: list() si ferma qui
         intero(r, 'registro', 0, self.m.p.R - 1)
+        return r
+
+    def __iter__(self):
+        return (self[r] for r in range(self.m.p.R))
+
+    def __eq__(self, altro):
+        return list(self) == (list(altro) if isinstance(altro, _Core) else altro)
+
+    __hash__ = None
+
+    def __getitem__(self, r):
+        if isinstance(r, slice):
+            return [self[i] for i in range(*r.indices(len(self)))]
+        r = self._indice(r)
         return getattr(self.m.so, f'fnxm_leggi_{self.quale}')(self.m.h, self.i, r)
 
     def __setitem__(self, r, x):
-        intero(r, 'registro', 0, self.m.p.R - 1)
+        r = self._indice(r)
         intero(x, 'valore', 0, M16 if self.quale == 'v' else 1)
         getattr(self.m.so, f'fnxm_scrivi_{self.quale}')(self.m.h, self.i, r, x)
 

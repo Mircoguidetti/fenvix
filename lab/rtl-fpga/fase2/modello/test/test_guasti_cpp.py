@@ -1,6 +1,7 @@
-"""Prova delle prove del modello C++ (MODELLO-CPP.md §3 punto 2): ogni guasto messo apposta in `motore.cpp` (o in
-`veloce.py`) deve far fallire almeno una prova fra `test_doppio.py` (tutte le sue prove, due giri) e `test_fuzz.py` (programmi
-grezzi a caso, 2 semi da 3.000).
+"""Prova delle prove del modello C++ (MODELLO-CPP.md §3 punto 2): ogni guasto messo apposta in `motore.cpp` o in
+`veloce.py` deve far fallire almeno una prova fra `test_doppio.py` (tutte le sue prove, due giri) e `test_fuzz.py`
+(programmi grezzi a caso, 2 semi da 3.000); ogni guasto in `corri.cpp` o nel lettore del `.fnxm` (`motore.cpp`
+compilato dentro `corri`) deve far fallire `test_corri.py` (300 programmi e le prove di `corri`).
 
 Ogni guasto è una sostituzione di testo nel sorgente (che deve comparire una volta sola); il sorgente guasto si
 compila in una cartella a parte e le prove girano sulla sua libreria. Esce con 1 se un guasto passa inosservato.
@@ -101,7 +102,7 @@ GUASTI = {
     'indirizzo fuori non controllato (LST, primo Vcycle)': ('cpp', 'uint16_t val = g(e.b), pr = g(e.c);\n                    if (ind >= p.W)', 'uint16_t val = g(e.b), pr = g(e.c);\n                    if (false)'),
     'riporto letto in volo': ('cpp', '-> uint8_t { leggi(core, r, chi); return c(core, r); };', '-> uint8_t { return c(core, r); };'),
     'istruzione sconosciuta non fermata': ('cpp', '                    if (e.op == NUM_OP)\n                        throw', '                    if (false)\n                        throw'),
-    'base limitata a W nel lettore': ('cpp', 'e.base <= 0x7FFF,', 'e.base <= p.W,'),
+    'base limitata a W nel lettore': ('cpp', 'e.base <= 0x7FFF &&', 'e.base <= p.W &&'),
     'lista degli LST non svuotata fra i Vcycle': ('cpp', 'for (auto &x : lst) x.clear();', ''),
     'FSHR legge prima a': ('cpp', 'uint32_t b = g(e.b); uint32_t a = g(e.a);', 'uint32_t a = g(e.a); uint32_t b = g(e.b);'),
     'numeri del file troncati a int': ('lettore', 'if (x < INT32_MIN || x > INT32_MAX)', 'if (false)'),
@@ -110,6 +111,13 @@ GUASTI = {
     'corri: riporto degli ingressi non azzerato': ('corri', 'm->v(q.core, q.r) = valore[i][j]; m->c(q.core, q.r) = 0;', 'm->v(q.core, q.r) = valore[i][j];'),
     'corri: larghezza degli ingressi non controllata': ('corri', 'if (bit > in.w) {', 'if (false) {'),
     'corri: nomi doppi non controllati': ('corri', 'if (registri.count(mm.nome)) {', 'if (false) {'),
+    'lettore: core fuori da F e NX·NY': ('lettore', 'limite(f >= 0 && f < p.F && c >= 0 && c < p.NX * p.NY && !p.indice.count({f, c}), "core");', ''),
+    'lettore: NX·NY senza tetto': ('lettore', '(long)p.NX * p.NY <= 2048', 'true'),
+    'lettore: memoria di profondità 0': ('lettore', 'm.prof >= 1', 'm.prof >= 0'),
+    'lettore: parole per voce senza tetto': ('lettore', 'm.ppv <= 4096', 'true'),
+    'lettore: valori iniziali oltre 16 bit': ('lettore', 'a < p.R && b >= 0 && b <= 0xFFFF', 'a < p.R'),
+    'lettore: tabella oltre 16 bit': ('lettore', 'limite(y >= 0 && y <= 0xFFFF, "tabella");', ''),
+    'corri: ingresso non tenuto fra i cambi': ('corri', '        if (it != cambi.end())\n            for (auto &cv : it->second) valore[cv.first] = cv.second;', '        for (auto &x : valore) std::fill(x.begin(), x.end(), 0);\n        if (it != cambi.end())\n            for (auto &cv : it->second) valore[cv.first] = cv.second;'),
     'stato delle memorie spostato': ('cpp', 'memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base]', 'memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base + 1]'),
     # veloce.py
     'ingresso senza C = 0': ('py', "                    self.so.fnxm_scrivi_c(self.h, j, r, 0)\n", ''),

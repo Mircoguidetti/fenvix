@@ -88,10 +88,42 @@ circa 7.500 con un errore dopo il primo Vcycle), `test_corri`, 17 prove del comp
 
 | # | Fonte | Rilievo | Azione |
 |---|---|---|---|
-| 1 | specialista (BASSO) | il lettore tronca a `int` i numeri prima del controllo (W = 2^32 + 8 gira come W = 8) e il controllo della memoria ha un overflow di `int`; memoria con profondità 0 accettata; niente tetti su NX·NY e sui core della sezione `CORE` | ogni numero del file deve stare in un `int` (altrimenti "fuori dai limiti"); `ppv <= 4096` e `prof >= 1`; NX·NY <= 2.048 e core (f, c) dentro F e NX·NY, senza doppi (i tetti di modello_rif); `test_corri` con W = 2^32 + 8; guasto "numeri del file troncati a int": preso |
+| 1 | specialista (BASSO) | il lettore tronca a `int` i numeri prima del controllo (W = 2^32 + 8 gira come W = 8) e il controllo della memoria ha un overflow di `int`; memoria con profondità 0 accettata; niente tetti su NX·NY e sui core della sezione `CORE` | ogni numero del file deve stare in un `int` (altrimenti "fuori dai limiti"); `prof >= 1`, NX·NY <= 2.048 e core (f, c) dentro F e NX·NY, senza doppi (i tetti di modello_rif); `ppv <= 4096` (tetto nostro, non di modello_rif: corretto e dichiarato al giro 5); `test_corri` con W = 2^32 + 8; guasto "numeri del file troncati a int": preso |
 | 2 | esterno (MEDIO) | gli ingressi di `corri` non arrivavano mai nello stato nelle prove: due guasti in `corri.cpp` (parole lette da 3 cifre, riporto non azzerato) passavano | `ingressi_letti` in `test_corri`: un ingresso di 20 bit su due parole sommato e il suo riporto letto con GETC; `test_guasti_cpp` mette guasti anche in `corri.cpp` (4: quei due, larghezza non controllata, nomi doppi) e li prova con `test_corri`: presi |
 | 3 | esterno (MEDIO) | nessuna prova vedeva la lista degli LST in volo non svuotata fra un Vcycle e l'altro nel modo veloce | `prova_lst_di_un_vcycle_non_resta_in_volo` (il controesempio dell'esterno: [0, 0, 7, 7]); guasto: preso |
 | 4 | esterno (BASSO) | guasto "FSHR legge prima a" preso solo dal fuzz lungo | `prova_fshr_legge_prima_b`; guasto: preso dalle prove dei guasti |
 | 5 | esterno (BASSO) | §3.1 del piano diceva "numerato prima" (l'ordine di R3 è il contrario; la prova era giusta) | testo corretto, segnato come correzione |
 
 Le correzioni vanno a un revisore nuovo (giro 5, l'ultimo prima di fermarsi per la regola dei 5 giri).
+
+## Giro 5 (passata completa sul diff `c74328c..0431eab`, file di T4; specialista con i 12 specialisti e revisore esterno nuovi)
+Pre-Landing Review: **0 CRITICAL**, 5 INFORMATIONAL (BASSI). Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI,
+3 BASSI. Nessuna differenza di stato o di testo fra C++ e modello_rif trovata sui programmi veri o a caso.
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | specialista (BASSO) | il lettore rifiuta P >= 2^31 (istruzioni per core; il motivo scritto qui al giro 5, "cicli fatti che una corsa lunga raggiunge", era sbagliato: corretto al giro 6) | P letto senza tetto (`n_largo`, `long`); `test_corri`: un `.fnxm` con P oltre un int si carica |
+| 2 | specialista (BASSO) | tabelle, valori iniziali e `SET v` oltre 16 bit accettati dal lettore e troncati in silenzio | il lettore li ferma ("fuori dai limiti"); `test_corri` con init 65.541 e tabella 70.000; guasti "valori iniziali oltre 16 bit" e "tabella oltre 16 bit": presi |
+| 3 | specialista (BASSO) | i controlli nuovi del lettore del giro 4 non avevano guasti | 4 guasti nel lettore (core fuori da F e NX·NY, NX·NY senza tetto, profondità 0, parole per voce senza tetto) con i casi rovinati in `test_corri`: presi |
+| 4 | specialista (BASSO) | nel modo solo-veloce il testo dell'errore di `XSEND` su una casella mancante non aveva il prefisso dell'istruzione | prefisso `e.chi` come nel modo controllato; il secondo giro di `test_doppio` ora vuole il testo intero di ogni errore uguale a modello_rif (prima solo il pezzo cercato) |
+| 5 | specialista (BASSO) | docstring di `test_guasti_cpp.py` non aggiornata ai tipi `corri` e `lettore` | aggiornata |
+| 6 | esterno (BASSO) | `test_corri` scriveva l'ingresso a ogni ciclo: un `corri` che non tiene il valore fra un cambio e l'altro passava | `ingressi_letti` scrive solo quando il valore cambia (valori tenuti 1-3 cicli); guasto "corri: ingresso non tenuto fra i cambi": preso |
+| 7 | esterno (BASSO) | il tetto di 4.096 parole per voce di memoria non era dichiarato (modello_rif arriva a W) e la tabella del giro 4 lo chiamava "tetto di modello_rif" | dichiarato in `MODELLO-CPP.md` §6; tabella del giro 4 corretta |
+| 8 | esterno (BASSO) | `m.V[fc]` del C++ non si comportava come la lista di modello_rif (niente `len`, indici negativi, `list()` senza fine) | `_Core` con `__len__`, indici negativi, iterazione e `IndexError`; `prova_registri_come_la_lista` in `test_doppio` (passa su tutti e due i modelli) |
+
+Prove dopo le correzioni (MISURATE): `test_doppio` 38 prove, `test_corri` 200 programmi, i 7 guasti nuovi presi; corsa
+completa in `risultati/modello-cpp.txt`. Le correzioni vanno a un revisore nuovo (rilettura).
+
+## Giro 6 (rilettura delle correzioni del giro 5, diff `0431eab..2eaa107`; specialista con i 12 specialisti e revisore esterno nuovi)
+Pre-Landing Review: **0 CRITICAL**, 1 INFORMATIONAL (BASSO). Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI,
+2 BASSI. Rifatti da loro: `test_doppio` (38), fuzz (semi 5 e 77), `test_corri` (semi 1 e 91), tutti gli 84 guasti, 3
+guasti neutri (non presi, quindi le prese contano), 5 guasti nuovi loro (presi), 3.000 programmi per 26 Vcycle con
+registri cambiati dall'host fra un Vcycle e l'altro (nessuna differenza), tutti i conti di `modello-cpp.txt`. Le
+correzioni 1-8 del giro 5 sono giuste e complete.
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | specialista ed esterno (BASSO) | P è il numero di istruzioni per core (ISA.md riga 37), non i cicli fatti: il motivo del rilievo 1 del giro 5 era sbagliato (la correzione resta innocua) | testo corretto in §6 e nella tabella del giro 5 |
+| 2 | esterno (BASSO) | `m.V[fc]` del C++ ancora diverso dalla lista su fette, indice bool, `==` (False senza avviso), `index` | `_Core` è una `Sequence` con fette in lettura, bool, `==`, `index`, `count`, `in`; `prova_registri_come_la_lista` le prova sui due modelli; rifatti `test_doppio`, `test_fuzz 2000 5`, i guasti: passati |
+
+Le correzioni (solo testi e `veloce.py`) vanno a un revisore nuovo (rilettura breve).

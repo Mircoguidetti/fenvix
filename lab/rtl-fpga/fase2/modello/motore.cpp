@@ -73,7 +73,8 @@ struct Scambio {
 };
 
 struct Programma {
-    int F, NX, NY, R, W, P, L, vcpl;
+    int F, NX, NY, R, W, L, vcpl;
+    long P;                                    // non usato dal modello (ISA.md: P e L non hanno campi)
     std::vector<std::pair<int, int>> fc;       // indice del core -> (fpga, core)
     std::map<std::pair<int, int>, int> indice;
     std::vector<std::vector<uint16_t>> tabella;
@@ -101,6 +102,11 @@ std::string fc_testo(const Programma &p, int core) {
 struct Lettore {
     std::istringstream in;
     explicit Lettore(const std::string &s) : in(s) {}
+    long n_largo() {                            // un numero che il modello non usa (P): nessun tetto
+        long x;
+        if (!(in >> x)) throw Errore{"file .fnxm malformato: numero atteso"};
+        return x;
+    }
     long n() {
         long x;
         if (!(in >> x)) throw Errore{"file .fnxm malformato: numero atteso"};
@@ -131,7 +137,7 @@ Programma leggi(const std::string &testo) {
     r.parola("FNXM");
     if (r.n() != 1) throw Errore{"file .fnxm: versione diversa da 1"};
     r.parola("P");
-    p.F = r.n(); p.NX = r.n(); p.NY = r.n(); p.R = r.n(); p.W = r.n(); p.P = r.n(); p.L = r.n(); p.vcpl = r.n();
+    p.F = r.n(); p.NX = r.n(); p.NY = r.n(); p.R = r.n(); p.W = r.n(); p.P = r.n_largo(); p.L = r.n(); p.vcpl = r.n();
     limite(p.F >= 1 && p.F <= 8 && p.NX >= 1 && p.NY >= 1 && p.R >= 1 && p.R <= 2048 && p.W >= 1 && p.W <= 32768 &&  // tetti di modello_rif
            p.L >= 1 && p.L <= (1 << 24) && p.vcpl >= 0 && p.vcpl <= (1 << 24) && p.NX <= 2048 && p.NY <= 2048 &&
            (long)p.NX * p.NY <= 2048, "parametro");
@@ -153,13 +159,13 @@ Programma leggi(const std::string &testo) {
         p.indice[{f, c}] = (int)i;
         p.fc.push_back({f, c});
         std::vector<uint16_t> t(32);
-        for (auto &x : t) x = (uint16_t)r.n();
+        for (auto &x : t) { long y = r.n(); limite(y >= 0 && y <= 0xFFFF, "tabella"); x = (uint16_t)y; }
         p.tabella.push_back(t);
         long ni = r.n();
         std::vector<std::pair<int, int>> in;
         for (long j = 0; j < ni; j++) {
             int a = r.n(); int b = r.n();
-            limite(a >= 0 && a < p.R, "registro iniziale");
+            limite(a >= 0 && a < p.R && b >= 0 && b <= 0xFFFF, "registro iniziale");
             in.push_back({a, b});
         }
         p.init.push_back(in);
@@ -178,7 +184,7 @@ Programma leggi(const std::string &testo) {
         limite(e.ciclo >= 0 && e.ciclo <= p.vcpl && e.core >= 0 && e.core < nc, "ciclo o core di un'emissione");
         limite(reg(e.rd) && reg(e.a) && reg(e.b) && reg(e.c) && reg(e.d), "registro di un'emissione");
         limite(e.k >= 0 && e.k <= 16 && e.lo >= 0 && e.lo <= 16 && e.w >= 0 && e.w <= 16 && e.f >= 0 && e.f < 32 &&
-               e.base >= 0 && e.base <= 0x7FFF, "campo di un'emissione");   // campo base dell'ISA
+               e.base >= 0 && e.base <= 0x7FFF && e.v >= 0 && e.v <= 0xFFFF, "campo di un'emissione");   // campo base dell'ISA
         if (!p.em.empty() && e.ciclo < p.em.back().ciclo) throw Errore{"file .fnxm: emissioni non in ordine"};
         p.em.push_back(e);
     }
@@ -504,7 +510,7 @@ struct Macchina {
                     break;
                 case XSEND:
                     if (e.casella_i < 0)        // solo con solo_veloce: altrimenti il primo Vcycle l'ha già fermato
-                        throw Errore{"casella " + std::to_string(e.slot) + " non è nella tabella degli scambi"};
+                        throw Errore{e.chi + ": casella " + std::to_string(e.slot) + " non è nella tabella degli scambi"};
                     caselle[e.casella_i] = VV[e.a];
                     break;
                 case NUM_OP:            // solo con solo_veloce: altrimenti il primo Vcycle l'ha già fermato

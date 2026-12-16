@@ -8,7 +8,7 @@
   prova contro Verilator della fase 1 dura 24.000 cicli sul piccolo e 26.000 sul grande: con il modello Python sarebbero circa 20 minuti sul piccolo e
   50 sul grande, e i chip a 64 core non si possono provare.
 - **Verificato (MISURATO):** sulla macchina ci sono g++ 13.3 e clang++; 4 core, 15 GB.
-- **Verificato dopo il passo (MISURATO, sezione 6):** la velocità del modello C++ (111 e 124 volte il Python, obiettivo 100) e l'equivalenza col modello Python sulle prove della sezione 3.
+- **Verificato dopo il passo (MISURATO, sezione 6):** la velocità del modello C++ (145 e 138 volte il Python nell'ultima corsa, 110-151 in tutte, obiettivo 100) e l'equivalenza col modello Python sulle prove della sezione 3.
 - **Voce C (calendario con priorità alla rete):** la soglia della catena (sezione 5 di `COMPILATORE.md`: "VCPL più del 30%
   sopra il cammino × L") dopo C5 è appena passata sul Rocket piccolo (1.531 / 1.162 = 1,318, MISURATO) e non sul
   grande (1.847 / 1.652 = 1,118, MISURATO). Decisione sotto, sezione 4.
@@ -128,7 +128,8 @@ Tutte a 0 €.
   `prova_rocket_cpp.py`, `prova_pico_cpp.py`; prove in `modello/test/`. La catena B (coda degli effetti come in
   Python) non è servita: la scorciatoia del modo veloce regge in tutte le prove.
 - **Limiti del C++ (DICHIARATI, revisione giri 2 e 3):** VCPL e L fino a 2^24, ingressi, registri e uscite fino a
-  4.096 parole (65.536 bit); oltre, il caricamento dice "fuori dai limiti" mentre modello_rif (che non ha questi tetti)
+  4.096 parole (65.536 bit), voci di memoria fino a 4.096 parole (modello_rif accetta fino a W = 32.768; revisione
+  giro 5), P (istruzioni per core, non usato dal C++) senza tetto; oltre, il caricamento dice "fuori dai limiti" mentre modello_rif (che non ha questi tetti)
   li eseguirebbe. I programmi veri hanno L = 14, VCPL sotto 2.000 e nomi di poche parole (MISURATO, M-GEN). F, R, W e
   il campo `base` hanno gli stessi tetti di modello_rif e dell'ISA (8, 2.048, 32.768, 0x7FFF).
 - **Differenza dal piano §2 (R8):** un'istruzione di `isa.csv` che il C++ non conosce non ferma il caricamento: si
@@ -137,17 +138,17 @@ Tutte a 0 €.
   scrive ogni posto con `fnxm_scrivi_v` e `fnxm_scrivi_c` (stesso risultato, qualche chiamata in più per ciclo; le
   corse lunghe passano da `corri`).
 - **Prove (tutte MISURATE sul sorgente finale, sha in testa al file dei risultati):**
-  1. `test_doppio.py`: le 27 prove di `test_modello.py` più 10 sue (`SEND` verso un core numerato dopo, R3; finestra
+  1. `test_doppio.py`: le 27 prove di `test_modello.py` più 11 sue (`SEND` verso un core numerato dopo, R3; finestra
      dell'`LST` dal secondo Vcycle con un indirizzo che cambia coi dati; uscita su un posto di arrivo dello scambio;
      nomi con NUL, surrogati e lettere accentate; sei caselle mancanti; un'istruzione di `isa.csv` che il modello non
      conosce; `SUBB` con prestito e operandi uguali; `LLD`/`LST` con base oltre W; LST di un Vcycle che non restano in volo nel
-     successivo; FSHR che legge prima b). Due giri: nel primo ogni prova gira con
+     successivo; FSHR che legge prima b; registri `V` e `C` letti come la lista di modello_rif). Due giri: nel primo ogni prova gira con
      modello_rif e con il C++ e i testi interi di tutti gli errori attesi devono essere uguali; nel secondo tutto
      nel modo veloce (`fnxm_solo_veloce`, solo per le prove), dove un errore atteso di una regola statica può
-     mancare e tutto il resto deve essere uguale. Il secondo giro copre i programmi "scritti apposta per la
+     mancare e tutto il resto deve essere uguale, testi interi degli errori compresi (revisione giro 5). Il secondo giro copre i programmi "scritti apposta per la
      scorciatoia" del punto 4 (letture al ciclo di emissione e a t + L, `SEND` all'arrivo, `LST`/`LLD` vicini, `NOP`
      lunghi sono già fra le 27 prove).
-  2. `test_guasti_cpp.py`: 77 guasti (anche 4 in `corri.cpp`, provati da `test_corri`; ogni operazione, ogni regola stretta nei due modi, R3, predicato dell'`LST`,
+  2. `test_guasti_cpp.py`: 84 guasti (anche 5 in `corri.cpp` e 7 nel lettore dei file `.fnxm`, provati da `test_corri`; ogni operazione, ogni regola stretta nei due modi, R3, predicato dell'`LST`,
      controlli di fine Vcycle, stato prima dello scambio, copie, C = 0 alla consegna e sugli ingressi, primo Vcycle
      non controllato, stato per nome, testo degli errori in `veloce.py`), ognuno compilato e provato in un processo
      a parte: tutti presi (uno facendo cadere la libreria con un segnale).
@@ -158,17 +159,18 @@ Tutte a 0 €.
      cicli) con il C++ accanto a ogni Vcycle: uguali.
   5. `test_corri.py`: lo sha256 di `corri` è uguale a `veloce.hash_stato` su modello_rif per 2.000 programmi a caso
      (e allo stesso Vcycle lo stesso errore, con il testo intero anche per nomi con NUL e surrogati); un ingresso di
-     due parole che arriva nello stato (con il riporto rimesso a 0 dall'host); ingressi sbagliati e file `.fnxm`
-     rovinati fermati con un errore (anche numeri che non stanno in un int).
+     due parole che arriva nello stato (con il riporto rimesso a 0 dall'host), scritto a `corri` solo quando cambia; ingressi sbagliati e file `.fnxm`
+     rovinati fermati con un errore (anche numeri che non stanno in un int, core fuori dalla griglia, valori oltre 16
+     bit, memorie di profondità 0 o con voci troppo larghe; un P oltre un int si carica).
   6. Rocket piccolo 24.000 cicli e grande 26.000: sha256 dello stato per nome (uscite, tutti i registri compresi gli
      interni, memorie) uguale all'interprete della fase 1 a ogni ciclo; programma di prova giusto (0xC0FFEE01,
      0x2D13DE8) letto dalla memoria del C++.
   7. PicoRV32 col banco reattivo guidato dalle uscite del C++: 621.533 cicli uguali all'interprete, firmware 'ok\n'
      e valore di fine uguali alla fase 1.
   8. ASan e UBSan: prove 1, 3 (3.000 programmi), 5 (200 programmi) e 600 cicli di Rocket piccolo senza rilievi.
-- **Velocità:** motore da solo 2.709 Vcycle/s sul piccolo e 869 sul grande, 111 e 124 volte il modello Python
-  (obiettivo 100, raggiunto senza la catena C; in tutte le corse fra 110 e 151 volte); circa 40-46 milioni di
-  istruzioni del core al secondo. Le corse
+- **Velocità:** motore da solo 3.138 Vcycle/s sul piccolo e 1.038 sul grande, 145 e 138 volte il modello Python
+  nell'ultima corsa (obiettivo 100, raggiunto senza la catena C; in tutte le corse fra 110 e 151 volte); circa 40-54
+  milioni di istruzioni del core al secondo. Le corse
   cambiano di circa il 10-15% con la macchina carica.
 - **Tempo:** 44 min di codice e prove (12:32-13:16 UTC) contro una stima di 6 h (fascia 3-12 h): molto prima della
   fascia. Per la regola del progetto il codice si rivede da capo: lo fa la revisione gstack completa con tutti gli
