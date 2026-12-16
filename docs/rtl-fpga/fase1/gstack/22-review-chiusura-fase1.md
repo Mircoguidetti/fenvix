@@ -208,3 +208,8 @@ Conteggio dei giri del revisore esterno per questo passo: 8 (22-29). Rilievi per
   - cross-cutting, INFO: k = 8 a 64 core fermato dal tetto della prova (10,7 GB), non dalla sessione: corretto.
   - cross-cutting, INFO: "ogni riga con revisore esterno": righe 11, 22, 25 lo hanno nelle righe dopo: corretto.
   - maintainability, INFO: `import sys` non usato: ora usato (file di uscita).
+- Revisore esterno del riepilogo (istanza nuova, giro 1): PULITO, 0 CRITICI, 0 ALTI, 1 MEDIO, 4 BASSI, tutti corretti:
+  MEDIO "Raggiunto" con il punto "più grande" solo stimato: misurato 80 core (non sta: confronto fermato dal tetto,
+  `risultati/misura-core-80.txt`); BASSI: "Verilator riempie a caso" (sono tutti 0 e tutti 1), memoria del divisore
+  cambiata (0,09 → 0,13 GB), fonte delle 5 ore nella riga 45, conteggio dei progetti dei revisori ora RIPORTATO e
+  "dopo le correzioni". Le correzioni vanno a un revisore nuovo (giro 2).

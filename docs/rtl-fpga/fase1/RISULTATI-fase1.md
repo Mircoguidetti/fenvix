@@ -13,10 +13,11 @@
   correzioni della revisione da capo e non sono state rifatte (costano ore). Le correzioni aggiungono solo controlli che fermano la
   conversione e non cambiano FNX-IR sulla strada FIRRTL di Rocket (Rocket piccolo e grande rifatti danno lo stesso
   hash); il confronto a 64 core con Verilator invece è stato rifatto (giro 25).
-- **STIMATO, non misurato:** che 64 core sia il Rocket più grande che sta sotto il tetto. 96 core non si elaborano
-  (la JVM finisce l'heap da 8 GB); 80 core non sono stati provati: dalla crescita misurata da 32 a 64 core servirebbero
-  circa 12,4 GB, sopra il tetto di 10,7 GB che la prova si impone (80% del tetto della sessione, 14,34 GB, meno 0,7 GB
-  di margine). Dettagli nel doc `fase1/gstack/17-plan-eng-review-S8-rocket.md`.
+- **MISURATO (16/12, `risultati/misura-core-80.txt`):** 80 core non stanno sotto il tetto di 10,7 GB che la prova si
+  impone (80% del tetto della sessione, 14,34 GB, meno 0,7 GB di margine): elaborazione e conversione passano
+  (1.877.463 operazioni, 97.021 registri), il confronto si ferma per il tetto durante la compilazione di Verilator
+  (picco della macchina 10,81 GB). 96 core non si elaborano (la JVM finisce l'heap da 8 GB). Quindi 64 core è il più
+  grande provato che sta; fra 64 e 80 core non si è provato.
 
 ## Obiettivo del piano (PIANO-v4, fase 1, "Alla fine esiste")
 PicoRV32, Rocket piccolo e il Rocket più grande che sta in 15 GB, letti da circt-verilog/firtool non modificati,
@@ -30,7 +31,7 @@ ogni ciclo. **Raggiunto** (tabelle sotto).
 | PicoRV32 (Verilog) | 1.987 operazioni, 142 registri, 1 memoria | 621.533, hash finale `32d346e3f6534847` | firmware completo, stampa "ok" | 93,70% |
 | Rocket piccolo (Chisel) | 14.252 operazioni, 719 registri, 41 memorie | 24.000, hash `19924d6d90606a1a` | programma di prova, segno di fine e valore di controllo giusti | 4,05% |
 | Rocket grande, 1 core (Chisel) | 35.293 operazioni, 1.917 registri, 87 memorie | 26.000, hash `931e949ea7e58ada` | stesso programma a 64 bit, giusto | 2,24% |
-| Rocket grande, 64 core (il più grande provato sotto il tetto; vedi STIMATO sopra) | 1.517.711 operazioni, 78.173 registri, 945 memorie | 300, hash `0f6bfcc778ac3b2d`; picco della macchina 10,23 GB | nessuno (tutti i core partirebbero dalla stessa ROM con la stessa pila) | 2,48% |
+| Rocket grande, 64 core (il più grande provato che sta sotto il tetto; 80 non sta) | 1.517.711 operazioni, 78.173 registri, 945 memorie | 300, hash `0f6bfcc778ac3b2d`; picco della macchina 10,23 GB | nessuno (tutti i core partirebbero dalla stessa ROM con la stessa pila) | 2,48% |
 
 ## Chip divisi in pezzi (divisore v0 con KaHyPar, MISURATO)
 - PicoRV32 e Rocket piccolo: k = 2, 4, 8 pezzi, stato uguale all'interprete intero a ogni ciclo (Rocket piccolo
@@ -40,7 +41,7 @@ ogni ciclo. **Raggiunto** (tabelle sotto).
 
 ## Limiti dichiarati (onesti)
 - **Su Rocket il confronto stretto copre solo il 2-4% dei bit-ciclo.** Il resto dipende da valori X (registri senza
-  reset e memorie non inizializzate, che Verilator riempie a caso): lì due Verilator danno valori diversi e non c'è
+  reset e memorie non inizializzate): i due Verilator partono uno con tutti 0 e uno con tutti 1, lì danno valori diversi e non c'è
   un valore giusto con cui confrontare. Ogni nome mai confrontato è controllato sul FIRRTL ed è davvero un registro
   senza reset o una memoria (`rocket/mai-stretti-*.txt`). Il programma di prova che finisce con il valore giusto è
   una seconda prova, indipendente dagli X. Per la fase 2 il problema non c'è: il compilatore si confronta con il
@@ -48,8 +49,10 @@ ogni ciclo. **Raggiunto** (tabelle sotto).
 - Il Rocket a 64 core non ha programma; il programma gira sul Rocket grande a 1 core.
 - Verilog: i costrutti dove circt-verilog 1.165 dà un valore diverso da Verilator fermano la conversione o il
   confronto, con un messaggio (contratto `contratti/FNX-IR.md` §4-§5). Un limite dichiarato: una selezione `+:`/`-:`
-  in parte fuori dal vettore può passare con il valore di Verilator, che è diverso dallo standard (X) (§5). Nessun
-  valore diverso da Verilator accettato nei progetti di prova dei revisori (più di 400 tra i giri 23-29, MISURATO dai loro rapporti).
+  in parte fuori dal vettore può passare con il valore di Verilator, che è diverso dallo standard (X) (§5). Dopo le
+  correzioni nessun valore diverso da Verilator è stato accettato nei progetti di prova dei revisori (almeno 474 tra i
+  giri 23-29, ognuno rifatto sul codice corretto del suo giro, RIPORTATO dai loro rapporti; sul codice di prima i giri 23-25 ne avevano trovati, corretti con Q2g, Q2e-ter e
+  Q2e-quater). Altri limiti dello stesso tipo sono nel contratto, per esempio la divisione per zero (K4).
 
 ## Tempo e stima
 Stima del piano: 12,5 giorni. Tempo vero: circa 8 ore di lavoro il 15/12, più circa 5 ore di revisione da capo
@@ -59,7 +62,7 @@ stato rivisto da capo: trovati e corretti 10 errori gravi (4 CRITICI dalla revie
 esterni, per esempio i valori con segno nel Verilog). Nessuno toccava i chip delle prove: PicoRV32 (rifatto al giro 25), Rocket
 piccolo e Rocket grande (rifatti il 16/12 sul codice finale) danno lo stesso hash finale di prima delle correzioni
 (MISURATO, confronto con `git show f4eaa0c:lab/rtl-fpga/fase1/risultati/...`); il divisore rifatto dà gli stessi
-numeri, riga per riga, tolti i tempi.
+numeri di partizione e scambio, riga per riga (cambiano solo tempi e memoria del processo).
 
 ## gstack
 Registro `docs/rtl-fpga/REGISTRO-GSTACK.md`: 45 righe per fase 0 e 1, ognuna con una skill gstack; il revisore

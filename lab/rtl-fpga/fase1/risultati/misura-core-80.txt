@@ -1,0 +1,12 @@
+# 16/12/2026, codice b674b2e, rocket/misura_core.sh 80 (tetto 10,7 GB)
+== N=80 elaborazione -Xmx8g
+MISURA_ALBERO: uscita 0, 79 s, picco della memoria di tutti i processi insieme 9.23 GB, picco della macchina 9.70 GB (campioni ogni 0,2 s)
+heap vivo massimo dopo una GC: 6897 MB
+== N=80 conversione
+FnxRocketTop: 1877463 operazioni, 97021 registri, 1153 memorie, 1 ingressi, 1 uscite
+MISURA_ALBERO: uscita 0, 181 s, picco della memoria di tutti i processi insieme 4.74 GB, picco della macchina 5.30 GB (campioni ogni 0,2 s)
+== N=80 confronto con Verilator, 300 cicli
+PASSO: firtool e conversione
+PASSO: compilazione Verilator (conversione 379.1 s)
+MISURA_ALBERO: uscita 99 (fermato dal tetto), 663 s, picco della memoria di tutti i processi insieme 10.71 GB, picco della macchina 10.81 GB (campioni ogni 0,2 s)
+== N=80 CONFRONTO FERMATO (uscita 99)

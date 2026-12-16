@@ -500,7 +500,9 @@ Rocket grande a 1 core (26.000 cicli); a 64 core tutti i core partirebbero insie
 96 core non stanno (la JVM finisce l'heap da 8 GB); 128 core si fermano prima, per la ROM di rocket-chip. Fra 64 e 96
 non si è provato 80: il confronto a 64 core usa già 10,23 GB, e con la crescita misurata da 32 a 64 core (5,88 →
 10,23 GB) 80 core servirebbero circa 12,4 GB (STIMATO, lineare), sopra il tetto. Quindi 64 è il risultato, con il
-limite vero fra 64 e 80 core (STIMATO). Chi consuma la memoria a 64 core: il confronto (Verilator × 2 e interprete
+limite vero fra 64 e 80 core (STIMATO). Aggiornamento 16/12 (MISURATO, `risultati/misura-core-80.txt`, chiesto dal revisore esterno del riepilogo):
+80 core si elaborano e si convertono, ma il confronto si ferma per il tetto di 10,7 GB durante la compilazione di
+Verilator (picco della macchina 10,81 GB): 80 non sta, il limite vero è fra 64 e 80 core. Chi consuma la memoria a 64 core: il confronto (Verilator × 2 e interprete
 generato insieme), non la conversione (3,55 GB).
 
 **Divisore sul Rocket più grande (MISURATO, `risultati/divisore-rocket-64core.txt` e `-32core.txt`, 80 cicli con
