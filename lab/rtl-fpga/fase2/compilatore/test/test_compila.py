@@ -167,6 +167,48 @@ def prova_attesa_lunga():
     assert info['vcpl'] > 65535, info['vcpl']
 
 
+def prova_memoria_da_due_uram():
+    # T1: una memoria da 32.768 parole (2 URAM, come quella più grande di Rocket grande) si compila in un core
+    for k in (1, 2):
+        f = T.nuovo()
+        m = f.memoria('m', 16, 32768, 'm')
+        f.scrivi(m, f.ingresso('e', 1), f.ingresso('i', 15), f.ingresso('d', 16))
+        f.uscita('q', f.op('memr', 16, [m, f.ingresso('a', 15)]))
+        _W, doc, _i = confronta(f, k, 3, cicli=20, ingressi=lambda c: {'e': 1, 'i': (c * 4099) % 32768, 'd': c,
+                                                                        'a': (c * 4099 - 4099) % 32768})
+        assert doc['W'] == 32768, doc['W']
+
+
+def esegui(W, doc, prog, cicli=3):
+    m = modello_rif.Macchina(modello_rif.Programma(doc, prog, T.TAB))
+    for _c in range(cicli):
+        m.scrivi_ingressi({d['nome']: 1 for d in W.ingressi.values()})
+        m.vcycle()
+
+
+def prova_scelta_di_k():
+    # compila(k=None): un k che non sta per le parole di programma o per i registri fa provare il k dopo (C1)
+    f = T.nuovo()                                   # 4.000 XOR in catena con L = 14: 4.000 istruzioni e circa
+    c, b = f.ingresso('a', 16), f.ingresso('b', 16)  # 4.000 NOP in un core solo, più di 4.096 parole
+    for i in range(4000):
+        c = f.op('xor', 16, [c, b if i % 2 else f.ingresso(f'x{i}', 16) if i < 7 else b])
+    f.uscita('o', c)
+    W = T.LEG.legalizza(f)
+    doc, prog, info = COMP.compila(W, L=14, tab=T.TAB)
+    assert info['k'] > 1 and 'parole' in info['scartati'][0][1], info['scartati']
+    assert max(len(p) for p in prog.values()) <= 4096
+    confronta(f, info['k'], 14, cicli=2)
+    f = T.nuovo()                                   # 2.200 parole di stato lette tutte: più di 2.048 registri
+    r = f.registro('r', 16 * 2200, 1)
+    f.prossimo(r, f.op('xor', 16 * 2200, [r, f.ingresso('a', 16 * 2200)]))
+    f.uscita('o', f.op('extract', 16, [r], [0]))
+    W = T.LEG.legalizza(f)
+    doc, prog, info = COMP.compila(W, L=3, tab=T.TAB)
+    assert any('registri' in m for _k, m in info['scartati']), info['scartati']
+    assert max(info['registri'].values()) <= 2048
+    esegui(W, doc, prog)
+
+
 if __name__ == '__main__':
     n = 0
     for nome, fn in list(globals().items()):

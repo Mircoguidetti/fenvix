@@ -58,6 +58,10 @@ GUASTI = {
     'costante sbagliata in init': ('compila',
                                    "            if v:\n                init[c][Pn.reg[(c, x)]] = v\n    cores",
                                    "            if v:\n                init[c][Pn.reg[(c, x)]] = v ^ 1\n    cores"),
+    'limite dei registri largo': ('calendario', "if n > 2048:", "if n > 4096:"),
+    'limite delle parole largo': ('compila', "if len(p) > P_MAX}", "if len(p) > 2 * P_MAX}"),
+    'memoria più grande di una URAM rifiutata': ('compila', "return min(max(URAM, -(-piu_grande // URAM) * URAM), W_MAX)",
+                                                 "return URAM"),
     'ingresso in un solo posto': ('compila', "for c in sorted(Pn.ingr)\n", "for c in sorted(Pn.ingr)[:1]\n"),
 }
 

@@ -73,7 +73,7 @@ def main():
     ist, nop, reg = info['istruzioni'], info['nop'], info['registri']
     minimo = cammino(W) * a.L
     print(f'legalizzazione: {len(f.nodi)} operazioni FNX-IR -> {len(W.istr)} istruzioni FNX-W, {t1 - t0:.1f} s')
-    print(f'compilazione: k = {info["k"]} (toro {info["NX"]} x {info["NY"]}), k scartati {info["scartati"]}, '
+    print(f'compilazione: k = {info["k"]} (toro {info["NX"]} x {info["NY"]}), k scartati {info.get("scartati", "nessuno: k dato")}, '
           f'KaHyPar km1 {info["km1"]} in {info["kahypar_s"]:.1f} s, in tutto {t2 - t1:.1f} s')
     print(f'VCPL {info["vcpl"]} cicli del core; minimo del cammino critico {minimo} ({cammino(W)} istruzioni x L), '
           f'rapporto {info["vcpl"] / minimo:.3f}')

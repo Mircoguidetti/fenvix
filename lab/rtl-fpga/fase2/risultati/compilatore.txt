@@ -1,7 +1,7 @@
-# Compilatore dentro una FPGA: prove (MISURATO, 16/12/2026 04:41 UTC, codice 24b6735 + lavoro non ancora nel commit)
+# Compilatore dentro una FPGA: prove (MISURATO, 16/12/2026 04:53 UTC, codice ad0c263 + correzioni del giro 1 della review)
 
 $ venv/python test/test_compila.py
-test_compila: 9 prove passate
+test_compila: 11 prove passate
 
 $ venv/python test/test_guasti_compila.py
 preso     latenza ignorata
@@ -29,8 +29,11 @@ preso     parola della voce ignorata
 preso     copie senza valore iniziale
 preso     copie per parola
 preso     costante sbagliata in init
+preso     limite dei registri largo
+preso     limite delle parole largo
+preso     memoria più grande di una URAM rifiutata
 preso     ingresso in un solo posto
-test_guasti_compila: 26 guasti, tutti presi
+test_guasti_compila: 29 guasti, tutti presi
 
 $ venv/python test/test_compila_fase1.py --cicli 100
 F_LAT0     k=1 L= 1: 100 cicli uguali, VCPL 3, parole max 3, invii 0, copie 0, registri max 7
@@ -308,4 +311,4 @@ t128       k=4 L= 1: 100 cicli uguali, VCPL 390, parole max 240, invii 17, copie
 t128       k=4 L=14: 100 cicli uguali, VCPL 1872, parole max 307, invii 17, copie 0, registri max 134
 t128       k=8 L= 1: 100 cicli uguali, VCPL 201, parole max 130, invii 37, copie 0, registri max 79
 t128       k=8 L=14: 100 cicli uguali, VCPL 1907, parole max 168, invii 37, copie 0, registri max 77
-test_compila_fase1: 34 casi, 267 compilazioni uguali all'interprete, 8 che non stanno in k core: [('F_LARGO', 1, 1), ('F_LARGO', 1, 14), ('F_LARGO', 2, 1), ('F_LARGO', 2, 14), ('F_LARGO', 4, 1), ('F_LARGO', 4, 14), ('F_LARGO', 8, 1), ('F_LARGO', 8, 14)]
+test_compila_fase1: 34 casi, 266 compilazioni uguali all'interprete, 10 che non stanno in k core: [('F_LARGO', 1, 1), ('F_LARGO', 1, 14), ('F_LARGO', 2, 1), ('F_LARGO', 2, 14), ('F_LARGO', 4, 1), ('F_LARGO', 4, 14), ('F_LARGO', 8, 1), ('F_LARGO', 8, 14), ('F_LARGO', 16, '1 e 14'), ('F_LARGO', 32, '1 e 14')]

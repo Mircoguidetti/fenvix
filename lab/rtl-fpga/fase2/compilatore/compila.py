@@ -17,7 +17,7 @@ from calendario import ErroreCalendario, pianifica  # noqa: E402
 from dividi import ErroreDividi, Grafo, dividi  # noqa: E402
 from legalizza import CAMPI_REG  # noqa: E402
 
-R, P_MAX, W_MAX, NOP_MAX = 2048, 4096, 16384, 65535
+R, P_MAX, URAM, W_MAX, NOP_MAX = 2048, 4096, 16384, 32768, 65535
 
 
 class ErroreCompila(Exception):
@@ -61,9 +61,16 @@ def _programma(Pn, W, membase, tab):
     return prog
 
 
+def parole_per_core(W):
+    """T1: memoria locale = numero intero di URAM (16.384 parole) che contiene la memoria più grande, 1 o 2."""
+    piu_grande = max((d['P'] * d['n'] for d in W.memorie.values()), default=0)
+    return min(max(URAM, -(-piu_grande // URAM) * URAM), W_MAX)
+
+
 def compila_k(W, k, L=14, tab=None, disposizione='migliore'):
     tab = tab or ISA.leggi_tabella()
-    div = dividi(W, k, W_MAX, disposizione=disposizione)
+    W_core = parole_per_core(W)
+    div = dividi(W, k, W_core, disposizione=disposizione)
     Pn = pianifica(W, div, L)
     membase, uso = {}, collections.Counter()
     memorie = {}
@@ -73,8 +80,8 @@ def compila_k(W, k, L=14, tab=None, disposizione='migliore'):
         uso[c] += d['P'] * d['n']
         memorie[d['nome']] = {'fpga': 0, 'core': c, 'base': membase[m], 'parole_per_voce': d['n'],
                               'profondita': d['P'], 'w': d['w']}
-    if max(uso.values(), default=0) > W_MAX:
-        raise ErroreCompila(f'memoria locale oltre {W_MAX} parole')
+    if max(uso.values(), default=0) > W_core:
+        raise ErroreCompila(f'memoria locale oltre {W_core} parole')
     prog = _programma(Pn, W, membase, tab)
     lunghe = {c: len(p) for c, p in prog.items() if len(p) > P_MAX}
     if lunghe:

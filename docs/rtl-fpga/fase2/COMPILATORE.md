@@ -6,13 +6,14 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
 ## Cosa ha verificato / cosa NON ha verificato
 - **Codice fatto e provato (MISURATO, 16/12, `fase2/risultati/compilatore.txt` e `m-gen.txt`):**
   `compilatore/dividi.py`, `calendario.py`, `compila.py`, `mgen.py`.
-  - `test_compila.py`, 9 prove: 1.500 circuiti a caso (8 combinazioni di k e L a turno), casi di bordo di C2,
+  - `test_compila.py`, 11 prove: 1.500 circuiti a caso (8 combinazioni di k e L a turno), casi di bordo di C2,
     registro largo letto a metà (copie per nome intero), legami (riporto, memorie, padrone, registri), tre
     disposizioni sul toro con lo stesso risultato, due memorie in un core, memorie spostate, memoria troppo grande,
-    attesa più lunga di un `NOP` (VCPL > 65.535);
-  - `test_guasti_compila.py`: 26 guasti messi apposta in `dividi.py`, `calendario.py`, `compila.py`, tutti presi;
+    attesa più lunga di un `NOP` (VCPL > 65.535), memoria da 32.768 parole (2 URAM), scelta di k quando un k non sta
+    per parole di programma o per registri;
+  - `test_guasti_compila.py`: 29 guasti messi apposta in `dividi.py`, `calendario.py`, `compila.py`, tutti presi;
   - `test_compila_fase1.py`: i 34 casi della fase 1 × 8 combinazioni (k = 1, 2, 4, 8; L = 1, 14), 100 cicli, tutti
-    uguali all'interprete (264 compilazioni); `F_LARGO` (registro da 20.000 bit) non sta in 1-32 core per registri o
+    uguali all'interprete (266 compilazioni); `F_LARGO` (registro da 20.000 bit) non sta in 1-32 core per registri o
     parole di programma e sta in 64 (100 cicli con L = 1, 20 con L = 14, VCPL 281.246);
   - **M-GEN:** Rocket piccolo in 8 core (toro 3 × 3), 300 cicli uguali all'interprete con il programma scritto su
     file e riletto, VCPL 7.729 cicli contro il minimo del cammino critico 7.658 (1,009), parole di programma per core
@@ -26,7 +27,9 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
   - un buco più lungo di 65.535 cicli prende più `NOP` (il campo `#n` è da 16 bit): trovato da `F_LARGO`;
   - KaHyPar 1.3.7 si ferma con un segmentation fault quando non ci sono iperarchi (trovato da un circuito a caso con
     3 istruzioni indipendenti e k = 2): allora la divisione si fa a mano, bilanciando i pesi;
-  - i guasti si mettono cambiando il testo dei file, come per la legalizzazione (nessun interruttore nel codice).
+  - i guasti si mettono cambiando il testo dei file, come per la legalizzazione (nessun interruttore nel codice);
+  - la memoria locale per core era fissa a 16.384 parole: ora segue T1 (1 o 2 URAM secondo la memoria più grande),
+    così una memoria da 32.768 parole (Rocket grande) si compila (review giro 1).
 - **Da sapere per T8 (non cambia M-GEN):** il VCPL di `F_LARGO` con L = 14 è 281.246 perché il convertitore della
   fase 1 scrive `comb.parity` (`xorr`) di 20.000 bit come una catena di 19.999 `xor` di un bit (`fase1/fnxir/converti.py:1060`, MISURATO sul FNX-IR: 20.000 `extract` e 19.999 `xor` da 1 bit): un albero darebbe circa 15 livelli.
   Su Rocket non pesa (VCPL all'1% del minimo).
@@ -45,7 +48,8 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
   Quindi Rocket piccolo non sta in 4 core (5.101 istruzioni > 4.096 parole). Che stia in 8 non è detto: le parole
   di programma contano anche i `SEND` e i `NOP` dei buchi del calendario: con un VCPL di almeno 7.658 cicli e 2.549
   istruzioni c'è in media un buco ogni 3 cicli, quindi circa 2.549 + 2.549 `NOP` = 5.100 parole (STIMATO, voce
-  esterna): k = 8 quasi certamente non sta, k = 16 sì (1.269 + 1.269). Il k vero lo dà C1 dopo C3 e C4.
+  esterna): k = 8 quasi certamente non sta, k = 16 sì (1.269 + 1.269). Il k vero lo dà C1 dopo C3 e C4. *Superato
+  dalla misura (sotto, "Cambi"): i `NOP` sono pochi e Rocket sta in 8 core.*
 - MISURATO (stesso programma): cammino critico del FNX-W di Rocket piccolo 547 istruzioni, cioè almeno
   547 × 14 = 7.658 cicli del core per Vcycle con L = 14, senza contare gli invii. Con k = 8 il cammino critico
   pesa più delle istruzioni per core (2.549): il VCPL lo decide il cammino, non il numero di core. Questo numero
@@ -87,9 +91,10 @@ Ingressi e costanti non fanno iperarchi (l'host scrive ogni ingresso in ogni cor
 Dopo KaHyPar: se le memorie di un core superano W parole, la memoria più piccola di quel core passa al core con meno
 memoria (si ripete finché sta; se non sta, errore con il conteggio). k: il più piccolo della serie 1, 2, 4, 8, 16, ...
 (o un k dato) per cui tutti i core rispettano P = 4.096 parole, R = 2.048 registri e W dopo C3 e C4; se un core non
-sta, si prova il k dopo. Si salta subito un k se il core più carico ha più di P / 2 istruzioni dopo KaHyPar (stima
-dei `NOP` sopra), così C3 e C4 non girano su k che non possono stare; se poi nessun k sta per i `NOP`, si toglie il
-filtro (si registra nel risultato).
+sta, si prova il k dopo. Si salta subito un k solo se le istruzioni in media per core superano P (allora nessuna
+divisione sta; il filtro "P / 2" scritto prima del codice era sbagliato, vedi "Cambi" in cima). Memoria locale per
+core: W = il numero intero di URAM da 16.384 parole che contiene la memoria più grande del chip, almeno 1, al più 2
+(32.768 parole, tetto della codifica, ISA §1), come dice T1.
 
 **C1-bis. Posto dei pezzi sul toro.** KaHyPar non conosce la rete. Dopo la divisione, il pezzo i va sul core del toro
 che rende più piccola la somma, su tutti i valori mandati, dei salti h (pesati con il numero di valori fra due

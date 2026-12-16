@@ -22,7 +22,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--cicli', type=int, default=100)
     a = p.parse_args()
-    righe, non_stanno = [], []
+    righe, non_stanno, uguali = [], [], 0
     with tempfile.TemporaryDirectory() as d:
         casi = TCF.casi_fase1(d)
         for j, (nome, f) in enumerate(casi):
@@ -33,6 +33,7 @@ def main():
                     righe.append(f'{nome:10s} k={k} L={L:2d}: non sta ({str(e)[:90]})')
                     non_stanno.append((nome, k, L))
                     continue
+                uguali += 1
                 righe.append(f'{nome:10s} k={k} L={L:2d}: {a.cicli} cicli uguali, VCPL {info["vcpl"]}, '
                              f'parole max {max(info["istruzioni"].values(), default=0)}, invii {info["invii"]}, '
                              f'copie {info["copie"]}, registri max {max(info["registri"].values(), default=0)}')
@@ -43,7 +44,9 @@ def main():
                         _W, doc, info14 = TC.confronta(f, k, 14, cicli=min(a.cicli, 20), ingressi=TCF.casuali(f, j))
                     except (TC.COMP.ErroreCompila, TC.COMP.ErroreCalendario, TC.COMP.ErroreDividi) as e:
                         righe.append(f'{nome:10s} k={k}: non sta ({str(e)[:90]})')
+                        non_stanno.append((nome, k, '1 e 14'))
                         continue
+                    uguali += 2
                     righe.append(f'{nome:10s} k={k} L= 1: {a.cicli} cicli uguali, VCPL {info["vcpl"]}; L=14: '
                                  f'{min(a.cicli, 20)} cicli uguali, VCPL {info14["vcpl"]} (NOP lunghi spezzati)')
                     break
@@ -51,7 +54,7 @@ def main():
     casi_mai = {n for n, _f in casi} - {r.split()[0] for r in righe if 'uguali' in r}  # nessun k: ferma
     if casi_mai:
         raise SystemExit(f'casi che non stanno con nessun k delle prove: {sorted(casi_mai)}')
-    print(f'test_compila_fase1: {len(casi)} casi, {len(righe) - len(non_stanno)} compilazioni uguali all\'interprete, '
+    print(f'test_compila_fase1: {len(casi)} casi, {uguali} compilazioni uguali all\'interprete, '
           f'{len(non_stanno)} che non stanno in k core: {non_stanno}')
 
 
