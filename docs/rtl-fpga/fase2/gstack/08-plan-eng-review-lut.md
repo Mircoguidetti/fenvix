@@ -122,11 +122,21 @@ del debug e il registro gstack).
 
 | # | Voto | Rilievo | Azione |
 |---|---|---|---|
-| H1 | MEDIO | il 36% sopra il cammino × L non viene soprattutto dagli invii: limite con dipendenze e rete 1.397 a k = 32 (VCPL 1.673), quindi 165 cicli di invii e 276 persi dal calendario a lista | rifatto da Claude con lo script del revisore (`analisi/misura_limite_rete.py`, stessi numeri, anche k = 64: 1.516 e 1.687); C5a corretto: il pezzo grande è la voce C della sezione 5 |
+| H1 | MEDIO | il 36% sopra il cammino × L non viene soprattutto dagli invii: limite con dipendenze e rete 1.397 a k = 32 (VCPL 1.673), quindi 276 cicli persi dal calendario a lista (la parte della rete, 165, l'ha corretta il giro 5 in 151) | rifatto da Claude con lo script del revisore (`analisi/misura_limite_rete.py`, stessi numeri, anche k = 64: 1.516 e 1.687); C5a corretto: il pezzo grande è la voce C della sezione 5 |
 | H2 | BASSO | un'uscita che è un ingresso in `c0` costa anche una scrittura dell'host a ogni ciclo, non solo un registro | C2 corretto |
 | — | nota | "4,6 volte" confronta k = 32 con k = 8 | scritto anche il confronto a parità di core (k = 8: 2,7 volte) |
 
 Le correzioni vanno al giro 5 (revisore nuovo).
+
+## Giro 5: revisore esterno nuovo: PULITO (0 CRITICI, 0 ALTI, 1 MEDIO)
+Rifatti da lui: `misura_limite_rete.py` per k = 8, 32, 64 (limiti 1.284, 1.397, 1.516, nessun arco violato), i conti, ISA
+§6 per C2. Lo script misura davvero il cammino più lungo del grafo del calendario con le latenze di `calendario.py`.
+
+| # | Voto | Rilievo | Azione |
+|---|---|---|---|
+| J1 | MEDIO | "165 cicli di invii" e "1.232 senza rete" sbagliati: lo stesso grafo con invii a costo zero dà 1.246 (il cammino finisce su una scrittura del padrone, +14); la rete fa 151 cicli a k = 32 (270 a k = 64) | rifatto da Claude con lo script del revisore (`analisi/misura_senza_rete.py`: 1.246, fine su `scrivi`, 1.232 sugli `op`); C5a corretto: 151 rete, 14 padrone, 276 calendario |
+
+Le correzioni vanno al giro 6 (revisore nuovo).
 
 ## GSTACK REVIEW REPORT
 | Review | Trigger | Why | Runs | Status | Findings |

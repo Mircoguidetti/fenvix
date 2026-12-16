@@ -198,9 +198,11 @@ da 547 a 541. Fa più della LUT sul cammino (128 e 133) e non cambia il numero d
   A k = 8 conta il numero di istruzioni (18.687 − 630 `SET` + 876 scritture del padrone = 18.933, almeno 2.367 cicli
   per core). Da k = 32 in su il VCPL resta a circa 1,36 volte il cammino × L. Dove si perde (MISURATO,
   `analisi/misura_limite_rete.py`: cammino più lungo del grafo del calendario con latenze e salti veri): a k = 32 il
-  limite dato da dipendenze e rete è 1.397 contro 1.232 senza rete e VCPL 1.673. Quindi dei 441 cicli sopra 1.232, 165
-  (circa 37%) sono invii sul cammino critico e 276 (circa 63%) li perde il calendario a lista (un'istruzione per core
-  per ciclo, collegamenti occupati); a k = 64: 1.516 e 1.687. Il pezzo più grande è la voce C della sezione 5
+  limite dato da dipendenze e rete è 1.397, lo stesso grafo con gli invii a costo zero dà 1.246
+  (`analisi/misura_senza_rete.py`: 88 × 14 = 1.232 più la scrittura del padrone in fondo al cammino, 14), e il VCPL è
+  1.673. Quindi dei 441 cicli sopra 1.232: 151 (circa 34%) sono la rete, 14 (3%) la scrittura del padrone, 276 (63%) li
+  perde il calendario a lista (un'istruzione per core per ciclo, collegamenti occupati); a k = 64: limite 1.516 (rete
+  270), VCPL 1.687. Il pezzo più grande è la voce C della sezione 5
   (calendario con priorità che tiene conto della rete); la voce D (divisione che tiene il cammino in un core) chiude al
   più gli invii. Non la LUT.
 - **Scelta di k:** oggi `compila` prende il k più piccolo che sta. Dopo C5a: si compilano i k della serie fino ai core
