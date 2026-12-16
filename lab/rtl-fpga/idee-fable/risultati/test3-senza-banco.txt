@@ -1,0 +1,2 @@
+S 97 legalizzate 49306 44217 10.3% bit 1653 confronto (None, '')
+k64 utili 46358 41602 10.3% vcpl 1847 1770
