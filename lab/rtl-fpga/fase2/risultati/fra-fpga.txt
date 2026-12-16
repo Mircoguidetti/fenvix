@@ -1,0 +1,71 @@
+# Compilatore per F FPGA (T7, FRA-FPGA.md), MISURATO il 16/12/2026 su questa macchina (4 core, 15 GB, due corse insieme)
+# sorgenti (sha256) delle corse sotto; nota: le corse piccolo F = 2, 4 e grande F = 2, 4 sono partite prima del cambio di nome
+# di una variabile in compila_fpga.py (solo la stampa 'letture anticipate ... su <function ...>', che non cambia il programma)
+#   c0ffd2ee8cac226491f29624e1eb6a52386951805d59042662cdf8ebda17c805  compilatore/anticipa.py
+#   bfa1ab32b1ac2a84fa17e4a430d06446137e95c321ac6cf911e7b1e57d49aea4  compilatore/dividi_fpga.py
+#   d542a456280a881f3dbcee3f5c3e8e1f079c14953056c47347ab3ada536d1d53  compilatore/compila_fpga.py
+#   5adc2766228518281c4da623352519c1d2872c3ae112e21809bfcb94d5ae03db  compilatore/calendario.py
+#   9212c59c71c251b5bd38011e9ae6a90ab59f41aaacf2cff582a840cbdf1a3861  compilatore/compila.py
+
+## Prova 3: Rocket piccolo e grande, PicoRV32 (venv/python modello/prova_rocket_cpp.py FILE --F F --cicli 24000|26000 --controllo; modello/prova_pico_cpp.py --F 2)
+# riferimento: interprete della fase 1 sul FNX-IR con le letture anticipate (stessi nomi del programma), confrontato a ogni ciclo con l'interprete sul FNX-IR originale (nomi originali)
+### piccolo-F2
+compilazione: F = 2, k = 16, VCPL 1546 (per FPGA [1071, 1546]), letture anticipate 10 su <function compila_fpga.<locals>.tutte at 0x7fd73a5c0900>, operazioni 12477 -> 12557, per FPGA [6863, 6213] (copie 519), parole scambiate 168, 160.3 s
+50 Vcycle uguali fra modello_rif e modello C++ (stato per nome a ogni Vcycle); modello_rif 26.4 Vcycle/s, modello C++ da Python (ctypes, stato per nome a ogni Vcycle) 476.1 Vcycle/s (MISURATO)
+corri: 24000 Vcycle in 14.732 s (1629.1 Vcycle/s), VCPL 1546, 32 core, 17634 istruzioni per Vcycle
+senza hash: corri: 24000 Vcycle in 7.402 s (3242.5 Vcycle/s), VCPL 1546, 32 core, 17634 istruzioni per Vcycle
+24000 cicli: stato per nome del modello C++ (corri) uguale all'interprete della fase 1 a ogni ciclo (sha256 di uscite, registri e memorie), hash finale 470531fe2808fda0; corri 14.8 s compresa la lettura, interprete con l'hash 49.6 s (MISURATO)
+programma di prova (memoria MMIO del modello C++ all'ultimo ciclo): segno di fine 0xc0ffee01 (atteso 0xc0ffee01), valore di controllo 0x2d13de8 (atteso 0x2d13de8): giusto
+uscita 0
+
+### piccolo-F4
+compilazione: F = 4, k = 16, VCPL 1987 (per FPGA [1987, 1575, 991, 983]), letture anticipate 20 su <function compila_fpga.<locals>.tutte at 0x7f136ed05c60>, operazioni 12477 -> 12796, per FPGA [3660, 4442, 3621, 3833] (copie 2760), parole scambiate 624, 212.2 s
+50 Vcycle uguali fra modello_rif e modello C++ (stato per nome a ogni Vcycle); modello_rif 19.3 Vcycle/s, modello C++ da Python (ctypes, stato per nome a ogni Vcycle) 412.3 Vcycle/s (MISURATO)
+corri: 24000 Vcycle in 17.998 s (1333.5 Vcycle/s), VCPL 1987, 64 core, 21777 istruzioni per Vcycle
+senza hash: corri: 24000 Vcycle in 9.926 s (2417.9 Vcycle/s), VCPL 1987, 64 core, 21777 istruzioni per Vcycle
+24000 cicli: stato per nome del modello C++ (corri) uguale all'interprete della fase 1 a ogni ciclo (sha256 di uscite, registri e memorie), hash finale 27c726e41dd22fc8; corri 18.0 s compresa la lettura, interprete con l'hash 50.5 s (MISURATO)
+programma di prova (memoria MMIO del modello C++ all'ultimo ciclo): segno di fine 0xc0ffee01 (atteso 0xc0ffee01), valore di controllo 0x2d13de8 (atteso 0x2d13de8): giusto
+uscita 0
+
+### piccolo-F8
+compilazione: F = 8, k = 8, VCPL 1490 (per FPGA [1476, 1490, 689, 712, 839, 866, 979, 889]), letture anticipate 29 su <function compila_fpga.<locals>.tutte at 0x7facad8ac720>, operazioni 12477 -> 12709, per FPGA [2329, 3122, 2082, 2293, 2105, 2056, 1784, 2148] (copie 5210), parole scambiate 1220, 367.6 s
+50 Vcycle uguali fra modello_rif e modello C++ (stato per nome a ogni Vcycle); modello_rif 20.9 Vcycle/s, modello C++ da Python (ctypes, stato per nome a ogni Vcycle) 438.4 Vcycle/s (MISURATO)
+corri: 24000 Vcycle in 18.767 s (1278.8 Vcycle/s), VCPL 1490, 64 core, 23327 istruzioni per Vcycle
+senza hash: corri: 24000 Vcycle in 11.202 s (2142.4 Vcycle/s), VCPL 1490, 64 core, 23327 istruzioni per Vcycle
+24000 cicli: stato per nome del modello C++ (corri) uguale all'interprete della fase 1 a ogni ciclo (sha256 di uscite, registri e memorie), hash finale 3334001f9370d792; corri 18.8 s compresa la lettura, interprete con l'hash 49.7 s (MISURATO)
+programma di prova (memoria MMIO del modello C++ all'ultimo ciclo): segno di fine 0xc0ffee01 (atteso 0xc0ffee01), valore di controllo 0x2d13de8 (atteso 0x2d13de8): giusto
+uscita 0
+
+### grande-F2
+compilazione: F = 2, k = 32, VCPL 1855 (per FPGA [1855, 1767]), letture anticipate 53 su <function compila_fpga.<locals>.tutte at 0x7f4266ec0900>, operazioni 32565 -> 33001, per FPGA [17349, 17929] (copie 2277), parole scambiate 835, 210.7 s
+20 Vcycle uguali fra modello_rif e modello C++ (stato per nome a ogni Vcycle); modello_rif 8.9 Vcycle/s, modello C++ da Python (ctypes, stato per nome a ogni Vcycle) 159.9 Vcycle/s (MISURATO)
+corri: 26000 Vcycle in 53.409 s (486.8 Vcycle/s), VCPL 1855, 64 core, 50245 istruzioni per Vcycle
+senza hash: corri: 26000 Vcycle in 26.478 s (981.9 Vcycle/s), VCPL 1855, 64 core, 50245 istruzioni per Vcycle
+26000 cicli: stato per nome del modello C++ (corri) uguale all'interprete della fase 1 a ogni ciclo (sha256 di uscite, registri e memorie), hash finale 4626f06fe352e66b; corri 53.5 s compresa la lettura, interprete con l'hash 133.9 s (MISURATO)
+programma di prova (memoria MMIO del modello C++ all'ultimo ciclo): segno di fine 0xc0ffee01 (atteso 0xc0ffee01), valore di controllo 0x2d13de8 (atteso 0x2d13de8): giusto
+uscita 0
+
+### grande-F4
+compilazione: F = 4, k = 32, VCPL 1789 (per FPGA [1197, 1789, 1626, 1580]), letture anticipate 54 su <function compila_fpga.<locals>.tutte at 0x7f0dfbaf0900>, operazioni 32565 -> 33009, per FPGA [9824, 8610, 11283, 10427] (copie 7135), parole scambiate 1935, 316.6 s
+20 Vcycle uguali fra modello_rif e modello C++ (stato per nome a ogni Vcycle); modello_rif 6.0 Vcycle/s, modello C++ da Python (ctypes, stato per nome a ogni Vcycle) 130.1 Vcycle/s (MISURATO)
+corri: 26000 Vcycle in 58.983 s (440.8 Vcycle/s), VCPL 1789, 128 core, 58898 istruzioni per Vcycle
+senza hash: corri: 26000 Vcycle in 32.281 s (805.4 Vcycle/s), VCPL 1789, 128 core, 58898 istruzioni per Vcycle
+26000 cicli: stato per nome del modello C++ (corri) uguale all'interprete della fase 1 a ogni ciclo (sha256 di uscite, registri e memorie), hash finale df903ad4c37d1b28; corri 59.1 s compresa la lettura, interprete con l'hash 134.6 s (MISURATO)
+programma di prova (memoria MMIO del modello C++ all'ultimo ciclo): segno di fine 0xc0ffee01 (atteso 0xc0ffee01), valore di controllo 0x2d13de8 (atteso 0x2d13de8): giusto
+uscita 0
+
+### grande-F8
+compilazione: F = 8, k = 32, VCPL 2168 (per FPGA [837, 1217, 1799, 1294, 2168, 804, 773, 1568]), letture anticipate 64 su 95, operazioni 32565 -> 33268, per FPGA [4581, 5125, 4098, 5436, 7364, 6096, 6322, 5525] (copie 11279), parole scambiate 2935, 565.3 s
+20 Vcycle uguali fra modello_rif e modello C++ (stato per nome a ogni Vcycle); modello_rif 4.2 Vcycle/s, modello C++ da Python (ctypes, stato per nome a ogni Vcycle) 96.3 Vcycle/s (MISURATO)
+corri: 26000 Vcycle in 67.236 s (386.7 Vcycle/s), VCPL 2168, 256 core, 67069 istruzioni per Vcycle
+senza hash: corri: 26000 Vcycle in 39.912 s (651.4 Vcycle/s), VCPL 2168, 256 core, 67069 istruzioni per Vcycle
+26000 cicli: stato per nome del modello C++ (corri) uguale all'interprete della fase 1 a ogni ciclo (sha256 di uscite, registri e memorie), hash finale 98c9558dcd1d6d15; corri 67.4 s compresa la lettura, interprete con l'hash 141.8 s (MISURATO)
+programma di prova (memoria MMIO del modello C++ all'ultimo ciclo): segno di fine 0xc0ffee01 (atteso 0xc0ffee01), valore di controllo 0x2d13de8 (atteso 0x2d13de8): giusto
+uscita 0
+
+### pico-F2
+compilazione: F = 2, k = 4, VCPL 731 (per FPGA [630, 731]), parole scambiate 102, 77.0 s
+621533 cicli col banco reattivo guidato dal modello C++: stato per nome (sha256 di uscite, registri e memorie) uguale all'interprete a ogni ciclo, hash finale d6796af17c9e3072; modello C++ da Python 7702.0 Vcycle/s, interprete con l'hash 4269.2 cicli/s (MISURATO)
+firmware: testo 'ok\n', valore di fine 3331305460, cicli 621533, accessi 153693; fase 1: {'testo': 'ok\n', 'fine': 3331305460, 'cicli': 621533}: uguale
+uscita 0
+
