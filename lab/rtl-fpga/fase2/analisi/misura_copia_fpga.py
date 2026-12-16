@@ -1,79 +1,81 @@
-"""Analisi per il piano T7 (FRA-FPGA.md): divisione fra F FPGA con copia della logica, come RepCut (prototipo).
-Vertici = pozzi (registri, memorie con le scritture e gli indirizzi delle letture, uscite), peso = somma di 1/(coni che
-contengono l'operazione); iperarchi = operazioni in più coni (peso 1, ripetizioni sommate) e valori scambiati (registri e
-dati letti in anticipo, peso alfa per parola di 16 bit). Il dato letto è trattato come anticipato (registro D).
-Uso: venv/python misura_copia_fpga.py FILE.fnx F [alfa]"""
+"""Misura per il piano T7 (FRA-FPGA.md): divisione fra F FPGA con copia (X2) sul FNX-IR DOPO le letture anticipate
+(X1, `anticipa_prototipo.py`, cono A* condiviso fra le letture). Pozzi uniti alla memoria quando il loro cono legge
+la memoria; iperarchi = operazioni in più coni e valori scambiati (alfa per parola). Scritto dal revisore della
+plan-eng-review (giro 1) e tenuto come programma della misura; modo 'x0' = senza X1 (il prototipo vecchio, sbagliato).
+Uso: venv/python misura_copia_fpga.py FILE.fnx F [alfa] [x1|x0]"""
 import sys, collections, time
-sys.path.insert(0,'/home/claude/fenvix/lab/rtl-fpga/fase1/fnxir')
+import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,'/home/claude/fenvix/lab/rtl-fpga/fase1/fnxir')
 import fnx, kahypar
-f = fnx.leggi_testo(open(sys.argv[1]).read()); F=int(sys.argv[2]); alfa=float(sys.argv[3]) if len(sys.argv)>3 else 1
+from anticipa_prototipo import anticipa
+f0 = fnx.leggi_testo(open(sys.argv[1]).read()); F=int(sys.argv[2]); alfa=float(sys.argv[3]) if len(sys.argv)>3 else 1
+modo = sys.argv[4] if len(sys.argv)>4 else 'x1'
+f = anticipa(f0)[0] if modo=='x1' else f0
 ops=f.nodi; regs=f.regs; W=f.larghezze
 def cono(rad):
-    vis=set(); letti=set(); st=list(rad)
+    vis=set(); letti=set(); mem=set(); st=list(rad)
     while st:
         x=st.pop()
         if x in vis: continue
         if x not in ops: letti.add(x); continue
         vis.add(x)
-        if ops[x][0]=='memr': letti.add(('d',x)); continue   # dato letto: valore anticipato (registro D)
+        if ops[x][0]=='memr': mem.add(ops[x][2][0]); st.append(ops[x][2][1]); continue
         st.extend(ops[x][2])
-    return vis, letti
-pozzi=[]   # (nome, cono, letti, produce)
+    return vis, letti, mem
+pozzi=[]
 for i,d in regs.items():
-    c,l=cono([d['next']]); pozzi.append((('r',i),c,l,{i}))
-lett=collections.defaultdict(list)
-for i,n in ops.items():
-    if n[0]=='memr': lett[n[2][0]].append(i)
-for m,d in f.mems.items():
-    rad=[x for s in d['scritture'] for x in s]+[ops[l][2][1] for l in lett[m]]
-    c,l=cono(rad); c|=set(lett[m]); pozzi.append((('m',m),c,l,{('d',x) for x in lett[m]}))
+    c,l,m=cono([d['next']]); pozzi.append([('r',i),c,l,{i},m])
+for mi,d in f.mems.items():
+    c,l,m=cono([x for s in d['scritture'] for x in s]); pozzi.append([('m',mi),c,l,set(),m|{mi}])
 for n,i in f.uscite:
-    c,l=cono([i]); pozzi.append((('o',n),c,l,set()))
+    c,l,m=cono([i]); pozzi.append([('o',n),c,l,set(),m])
+# unione: pozzi con letture di M nel cono stanno con M (union-find sulle memorie)
+padre=list(range(len(pozzi)))
+def tr(a):
+    while padre[a]!=a: padre[a]=padre[padre[a]]; a=padre[a]
+    return a
+vm={p[0][1]:v for v,p in enumerate(pozzi) if p[0][0]=='m'}
+for v,p in enumerate(pozzi):
+    for m in p[4]: padre[tr(v)]=tr(vm[m])
+gr=collections.defaultdict(list)
+for v in range(len(pozzi)): gr[tr(v)].append(v)
+V=[]
+for r,vs in sorted(gr.items()):
+    c=set().union(*[pozzi[v][1] for v in vs]); l=set().union(*[pozzi[v][2] for v in vs]); pr=set().union(*[pozzi[v][3] for v in vs])
+    V.append((c,l-pr,pr))
 cnt=collections.Counter()
-for p in pozzi: cnt.update(p[1])
-pesi=[max(1,round(sum(1/cnt[x] for x in p[1]))) for p in pozzi]
+for c,_l,_p in V: cnt.update(c)
+pesi=[max(1,round(sum(1/cnt[x] for x in c))) for c,_l,_p in V]
 prod={}
-for v,p in enumerate(pozzi):
-    for x in p[3]: prod[x]=v
-reti=collections.Counter()
+for v,(c,l,p) in enumerate(V):
+    for x in p: prod[x]=v
 chi=collections.defaultdict(set)
-for v,p in enumerate(pozzi):
-    for x in p[1]: chi[x].add(v)
+for v,(c,l,p) in enumerate(V):
+    for x in c: chi[x].add(v)
+reti=collections.Counter()
 for x,s in chi.items():
     if len(s)>1: reti[tuple(sorted(s))]+=1
 ingressi={i for i,_n,_w in f.ingressi}
-for v,p in enumerate(pozzi):
-    for x in p[2]:
+lett=collections.defaultdict(set)
+for v,(c,l,p) in enumerate(V):
+    for x in l:
         if x in ingressi: continue
-        k=x if isinstance(x,tuple) else x
-        w=W[x[1]] if isinstance(x,tuple) else W[x]
-        if k in prod and prod[k]!=v:
-            reti[('R',k)]=0
-for v,p in enumerate(pozzi):
-    for x in p[2]:
-        if x in prod and prod[x]!=v: chi[('R',x)].add(v); chi[('R',x)].add(prod[x])
-for x,s in list(chi.items()):
-    if isinstance(x,tuple) and x[0]=='R' and len(s)>1:
-        y=x[1]; w=W[y[1]] if isinstance(y,tuple) else W[y]
-        reti[tuple(sorted(s))]+=alfa*(-(-w//16))
-reti={k:v for k,v in reti.items() if not (isinstance(k[0],str)) and v>0}
-liste=list(reti.items())
+        lett[x].add(v); lett[x].add(prod[x])
+for x,s in lett.items():
+    if len(s)>1: reti[tuple(sorted(s))]+=alfa*(-(-W[x]//16))
+liste=sorted(reti.items())
 ind=[0]; arc=[]
 for pin,_w in liste: arc+=list(pin); ind.append(len(arc))
 t=time.time()
-h=kahypar.Hypergraph(len(pozzi),len(liste),ind,arc,F,[max(1,round(w)) for _p,w in liste],pesi)
+h=kahypar.Hypergraph(len(V),len(liste),ind,arc,F,[max(1,round(w)) for _p,w in liste],pesi)
 c=kahypar.Context(); c.loadINIconfiguration('/home/claude/strumenti/dl/km1_kKaHyPar_sea20.ini'); c.setK(F); c.setEpsilon(0.03); c.setSeed(1); c.suppressOutput(True)
 kahypar.partition(h,c)
-b=[h.blockID(v) for v in range(len(pozzi))]
+b=[h.blockID(v) for v in range(len(V))]
 per=[set() for _ in range(F)]
-for v,p in enumerate(pozzi): per[b[v]]|=p[1]
+for v,(cc,_l,_p) in enumerate(V): per[b[v]]|=cc
 tot=sum(len(s) for s in per)
-parole=0
-for v,p in enumerate(pozzi):
-    pass
 scambio=collections.Counter()
-for x,s in chi.items():
-    if isinstance(x,tuple) and x[0]=='R':
-        y=x[1]; w=W[y[1]] if isinstance(y,tuple) else W[y]; o=b[prod[y]]
-        for g in {b[v] for v in s}-{o}: scambio[(o,g)]+=-(-w//16)
-print(f'F={F} alfa={alfa}: ops {len(ops)}, copie {tot-len(ops)} ({100*(tot-len(ops))/len(ops):.1f}%), per FPGA max {max(len(s) for s in per)} min {min(len(s) for s in per)} (ideale {len(ops)/F:.0f}), parole scambiate {sum(scambio.values())}, coppia max {max(scambio.values(),default=0)}, kahypar {time.time()-t:.1f}s')
+for x,s in lett.items():
+    o=b[prod[x]]
+    for g in {b[v] for v in s}-{o}: scambio[(o,g)]+=-(-W[x]//16)
+n0=len(f0.nodi)
+print(f'{modo} F={F} alfa={alfa}: ops originali {n0}, dopo X1 {len(ops)}, vertici {len(V)} (piu grande {max(len(c) for c,_l,_p in V)} ops), copie {tot-len(ops)} ({100*(tot-len(ops))/len(ops):.1f}% delle ops dopo X1), totale nelle FPGA {tot} = {tot/n0:.3f} x originale, per FPGA max {max(len(s) for s in per)} (ideale {n0/F:.0f} sull originale), parole scambiate {sum(scambio.values())}, kahypar {time.time()-t:.1f}s')

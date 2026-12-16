@@ -1,16 +1,28 @@
 # Piano del livello fra FPGA del compilatore e del programma degli scambi (PROGETTO-fase2 T2, T3 passo 3, T7) (16/12/2026)
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **Verificato (MISURATO, 16/12, `fase2/analisi/misura_copia_fpga.py`, uscita in `fase2/risultati/copia-fpga.txt`):**
-  un prototipo della divisione fra F FPGA con copia della logica (sezione 2, X2) su Rocket piccolo e grande. Copie
-  (operazioni in più) e parole scambiate per ciclo:
+- **Verificato (MISURATO, 16/12, `fase2/analisi/misura_copia_fpga.py` con `anticipa_prototipo.py`, uscita in
+  `fase2/risultati/copia-fpga.txt`; programmi scritti dal revisore della plan-eng-review, giro 1):** X1 + X2 come
+  scritti sotto, sui Rocket piccolo e grande. Operazioni totali nelle FPGA (copie e letture anticipate comprese) e
+  FPGA più carica, contro il chip originale:
   | chip | F = 2 | F = 4 | F = 8 |
   |---|---|---|---|
-  | Rocket piccolo (12.477 operazioni) | 2,5%, 98 parole | 8,4%, 408 | 26,8%, 968 |
-  | Rocket grande (32.565 operazioni) | 1,7%, 265 | 5,1%, 778 | 14,1%, 1.641 |
-  Sul Rocket grande a F = 8 la FPGA più carica ha 5.333 operazioni contro 4.071 di una divisione perfetta (1,31
-  volte). KaHyPar ci mette meno di 2 s. A F = 8 il numero delle copie del Rocket piccolo cambia di poco fra due corse
-  (3.324 e 3.347: l'ordine degli insiemi Python non è fisso).
+  | Rocket piccolo (12.477 operazioni; 13.545 dopo X1) | 1,13 volte; più carica 7.231 (ideale 6.238); 177 parole | 1,30; 4.928 (3.119); 682 | 1,57; 4.691 (1.560); 1.253 |
+  | Rocket grande (32.565; 35.532 dopo X1) | 1,16; 19.604 (16.282); 863 | 1,38; 13.931 (8.141); 2.065 | 1,56; 12.915 (4.071); 3.490 |
+  **Il limite è il gruppo di memorie legate**, che non si divide: 4.428 operazioni sul piccolo, 12.847 sul grande (i
+  coni delle scritture e degli indirizzi `A*`, cioè i `next` dei registri degli indirizzi, di 4 e 8 memorie in
+  catena). Nessuna FPGA può portare meno di questo, qualunque divisione faccia KaHyPar. **Questi due chip stanno in
+  una FPGA sola**: per loro F > 1 serve solo a provare che il compilatore fra FPGA è giusto, non a guadagnare tempo.
+  I chip per cui servono più FPGA sono il Rocket a 64 core (T6) e lr10: sul 64 core il cono più grande è 39.525
+  operazioni contro circa 207.000 per FPGA a F = 8 (MISURATO dal revisore, giro 1; il vertice unito con le memorie lo misura il passo), quindi lì il
+  limite non morde, e X1 aggiunge il 9,1% (da 1.517.711 a 1.655.839 operazioni, MISURATO dal revisore).
+  Il primo prototipo (prima della revisione) non faceva X1 e dava numeri troppo bassi (sul grande a F = 8 copie
+  14,1%, FPGA più carica 5.333): era sbagliato, corretto qui (rilievo 1 dei due revisori).
+- **Verificato (MISURATO dal revisore della plan-eng-review, prototipi in `/tmp/per7`):** X1 è giusto: 1.500 circuiti a
+  caso (catene, più scritture, profondità non potenze di 2, letture non anticipabili), 3.699 letture anticipate, 0
+  differenze con l'interprete; Rocket piccolo 2.000 cicli e grande 300 uguali; 6 guasti presi. X3 + X4 con i pozzi
+  divisi a caso fra 2-4 FPGA: 300 circuiti, 1.078 registri scambiati, 0 differenze; guasti presi. Il revisore esterno
+  ha rifatto X1 da solo: Rocket piccolo 2.000 cicli e grande 1.000 uguali.
 - **Verificato (MISURATO):** i coni dei pozzi si sovrappongono molto: la somma delle loro grandezze è 16,3 volte le
   operazioni sul Rocket piccolo e 27,5 sul grande (`/tmp/t7/coni.py`, scratch). Per questo la copia va contata, non
   supposta piccola.
@@ -23,6 +35,9 @@
   `test_modello.py` con F = 2; `test_fuzz.py` del C++ con 2-6 caselle). Il compilatore oggi fa solo F = 1.
 - **NON verificato:** che la copia resti così bassa sul Rocket a 64 core (lo misura il passo); il tempo dello scambio
   t_x (lo misura la fase 3a); la qualità del calendario quando i registri arrivano dallo scambio (lo misura il passo).
+
+**Revisioni del piano:** giro 1: plan-eng-review completa (`gstack/14-plan-eng-review-fra-fpga.md`: 0 critici, 1 alto,
+2 medi, 4 bassi) e revisore esterno nuovo (NON PULITO, 1 alto: lo stesso rilievo 1). Tutti corretti qui.
 
 ## 1. Cosa fa
 Compila un chip per F FPGA (F = 2, 4, 8; F = 1 resta il compilatore di oggi, senza nessun cambio): divide il chip fra
@@ -39,8 +54,12 @@ con F > 1. Per ogni lettura `d = memr M A` il cui indirizzo non dipende da un in
   quindi la lettura del ciclo 0 dà 0 anche fuori misura);
 - `next(D)` = il dato che la lettura avrà al ciclo dopo: `memr M A*`, dove `A*` è il cono dell'indirizzo copiato con
   ogni registro sostituito dal suo `next` e ogni lettura anticipata sostituita dal `next` del suo `D` (così le catene
-  di memorie del T2 funzionano da sole); poi, per ogni scrittura di M **nell'ordine del testo**,
-  `dato = mux(en_p & (ind_p == A*) & (A* < profondità), dato_p, dato)` (le scritture del ciclo vanno prima della lettura
+  di memorie del T2 funzionano da sole); la copia di ogni operazione si fa **una volta sola** e serve a tutte le
+  letture (meno 3,4% di operazioni sul piccolo e 8,0% sul grande rispetto a una copia per lettura, MISURATO dal
+  revisore, rilievo 3); poi, per ogni scrittura di M **nell'ordine del testo**,
+  `dato = mux(en_p & (ind_p == A*) & (A* < profondità), dato_p, dato)`, con `ind_p` e `A*` estesi con zeri alla
+  larghezza più grande se sono diversi (FNX-IR lo permette, `eq` vuole la stessa larghezza; tagliare alla più piccola
+  sbaglia in 91 circuiti su 1.500, MISURATO dal revisore, rilievo 2) (le scritture del ciclo vanno prima della lettura
   del ciclo dopo; una scrittura fuori misura si ignora, quindi non deve passare);
 - ogni uso di `d` diventa un uso di `D`.
 Una lettura con un ingresso nell'indirizzo non si anticipa: chi la legge resta nella FPGA della memoria (X2). Sui chip
@@ -65,7 +84,8 @@ dell'originale a ogni ciclo, e ogni `D` vale la lettura originale.
 - **forma compatta** per i chip grandi: per ogni operazione la lista dei pozzi che la contengono si calcola una volta
   per pozzo con un array di marcature (numpy), e gli iperarchi (a) si raggruppano per insieme di pozzi con un
   dizionario di tuple; la memoria si misura sul Rocket a 64 core prima di andare avanti.
-Ogni registro ha un padrone: la FPGA del suo pozzo (ISA §6). Ogni ingresso del chip va a tutte le FPGA che lo leggono.
+Ogni registro ha un padrone: la FPGA del suo pozzo (ISA §6). Ogni ingresso del chip va a tutte le FPGA che lo leggono; un ingresso che nessuna FPGA legge va nella FPGA 0 (ISA §6
+vuole un posto per ogni parola; rilievo 4).
 
 **X3. Una FPGA = un FNX-IR suo, compilato dal compilatore di oggi.** Per ogni FPGA g si scrive un FNX-IR con le
 operazioni dei suoi coni (le copie comprese), i suoi registri, memorie e uscite; ogni registro letto in g ma con il
@@ -79,7 +99,8 @@ padrone altrove diventa un ingresso `x:NOME` della stessa larghezza. Si compila 
   due Vcycle: prima del primo la copia deve già valere R_0).
 
 **X4. Unione (`compilatore/compila_fpga.py`).** Gli F programmi diventano uno: stessi NX, NY (lo stesso k per tutte
-le FPGA, perché l'ISA ha un solo NX × NY), VCPL = il più grande, core con il campo `fpga`; `scambi` = per (FPGA del
+le FPGA, perché l'ISA ha un solo NX × NY), VCPL = il più grande, W = la più grande (oggi W dipende dalla memoria più grande del pezzo, `compila.py`
+`parole_per_core`), core con il campo `fpga`; `scambi` = per (FPGA del
 padrone, casella) la lista dei posti di `x:NOME` (parola giusta) in ogni altra FPGA; `registri`: padrone nella sua FPGA,
 copie = quelle dentro la sua FPGA più una copia per ogni core che tiene `x:NOME` altrove (completata con i posti del
 padrone per le parole che quel core non legge, come per F = 1); `ingressi`, `uscite`, `memorie` con la loro FPGA.
@@ -96,26 +117,37 @@ ed esce da una FPGA. Il tempo di scambio t_x resta un parametro di T8 (0, 2, 5, 
 1. `test_anticipa.py`: i 27 casi di `test_memorie.py` della fase 1 e circuiti a caso con memorie (letture in catena,
    più porte di scrittura sullo stesso indirizzo, indirizzi fuori misura, letture che non si anticipano), trasformati
    con X1 e confrontati con l'originale nell'interprete a ogni ciclo (registri, memorie, uscite, e `D` = lettura
-   originale); Rocket piccolo 2.000 cicli.
+   originale); Rocket piccolo 2.000 cicli. Fra i circuiti a caso anche indirizzi di lettura e scrittura di
+   larghezze diverse.
 2. `test_compila_fpga.py`: i 35 casi della fase 1 compilati con F = 2, 4, 8 (dove hanno abbastanza pozzi) ed eseguiti
-   in `modello_rif` e nel modello C++ (`DOPPIO`), stato per nome uguale all'interprete a ogni ciclo; nessun registro con
+   in `modello_rif` e nel modello C++ (`DOPPIO`), stato per nome uguale all'interprete a ogni ciclo; in più circuiti a
+   caso con valori iniziali dei registri diversi da 0 (i Rocket non ne hanno: senza questi il guasto "copia senza
+   `init`" non si vede, rilievo 5) e una divisione dei pozzi anche a caso; nessun registro con
    padrone in due FPGA; caselle scritte una volta.
 3. Rocket piccolo e grande con F = 2, 4, 8 nel modello C++ (`corri`): 24.000 e 26.000 cicli, sha256 dello stato per
    nome uguale all'interprete a ogni ciclo, programma di prova giusto (0xC0FFEE01). PicoRV32 con F = 2 col banco reattivo.
-4. Guasti (ognuno deve far fallire una prova): `D` con valore iniziale 1; scritture del bypass in ordine inverso;
+4. Guasti (ognuno deve far fallire una prova): `D` con valore iniziale 1; indirizzi tagliati alla larghezza più
+   piccola; scritture del bypass in ordine inverso;
    bypass senza il controllo "fuori misura"; registro dell'indirizzo letto al posto del suo `next`; catena di letture
    non sostituita; `XSEND` tolto; casella sbagliata; copia senza `init`; peso di copia ignorato (una FPGA vuota);
    lettura non anticipabile lasciata in un'altra FPGA; una parola di un ingresso del chip non mandata a una FPGA che la
    legge.
-5. Misure (`risultati/fra-fpga.txt`): per Rocket piccolo, grande e a 64 core, F = 1, 2, 4, 8: operazioni prima e dopo
+5. Misure (`risultati/fra-fpga.txt`): per Rocket piccolo e grande F = 1, 2, 4, 8; per il Rocket a 64 core F = 4 e 8
+   (con F = 1 e 2 sono circa 2 milioni di istruzioni, più di 4.096 per core anche a k = 256: STIMATO dal revisore,
+   rilievo 6; si prova comunque F = 2 e si scrive perché non sta); operazioni prima e dopo
    X1, copie, k scelto, VCPL, parole scambiate per coppia, tempo del compilatore, memoria di picco.
 
 ## 4. Rischi e catena (tutte a 0 €)
 - **Memoria sul Rocket a 64 core** (in fase 1 k = 8 superava 10,7 GB): forma compatta di X2 e una FPGA compilata alla
   volta. B: Rocket a 32 core per i numeri a 8 FPGA (piano B di PROGETTO T7).
-- **Troppe copie a F = 8** (26,8% sul piccolo, che però sta in una FPGA sola): B: alfa e epsilon diversi, misurati;
-  C: anticipare solo le letture tagliate (meno operazioni); D: vertici più grossi (pozzi uniti per modulo RTL prima di
-  KaHyPar); E: la voce D del progetto (copia anche fra core).
+- **Gruppo di memorie che non si divide** (limite sui chip piccoli, sopra): non tocca il 64 core e lr10. Se un chip
+  grande avesse un gruppo più grande di una FPGA divisa per F: B: per ogni lettura scegliere fra anticiparla (il cono
+  `A*` va con la memoria) e tenere con la memoria chi legge il dato (va con la memoria il cono di chi legge), il più
+  piccolo dei due; C: scritture ritardate di un ciclo con il loro bypass (dato, indirizzo e abilitazione come registri
+  dello scambio).
+- **Troppe copie** (1,56 volte a F = 8 sui Rocket piccoli; sul 64 core da misurare): B: alfa ed epsilon diversi,
+  misurati; C: anticipare solo le letture tagliate (meno operazioni); D: vertici più grossi (pozzi uniti per modulo
+  RTL prima di KaHyPar); E: la voce D del progetto (copia anche fra core).
 - **VCPL peggiore perché i registri dallo scambio arrivano solo a inizio Vcycle:** atteso piccolo (sono valori del
   ciclo prima, pronti dal ciclo 0); si misura contro F = 1 con lo stesso k.
 - **Un chip che non si anticipa** (ingresso nell'indirizzo): la memoria tira con sé chi legge; resta corretto, solo
@@ -131,9 +163,10 @@ troppo alte, quelle delle revisioni troppo basse: qui le separo.
 | X2 `dividi_fpga.py` (forma compatta) | 1 h | il prototipo c'è; la forma compatta e l'ordine fisso sono il lavoro nuovo |
 | X3-X4 sotto-circuiti, `xinvio`, unione | 1,5 h | tocca il calendario e il formato del programma: la parte che si rompe |
 | Prove 2-4 e guasti | 1 h | riuso di `test_compila_fase1`, `prova_rocket_cpp` e `test_guasti` |
-| Misure (prova 5) | 0,5 h | corse lunghe sui Rocket (circa 2 min l'una nel C++) |
+| Misure (prova 5) | 1,5 h | corse lunghe sui Rocket (circa 2 min l'una nel C++); sul 64 core solo X1 prende 91 s e
+2,7 GB (MISURATO dal revisore), e la divisione e 4-8 compilazioni di circa 200.000 operazioni l'una sono di più |
 | Revisioni (review completa e revisore esterno, 3-5 giri) | 3 h | come T4 |
-| **Totale** | **8 h** (codice 5 h, revisioni 3 h) | fascia mezza-doppia: 4-16 h |
+| **Totale** | **9 h** (codice 6 h, revisioni 3 h) | fascia mezza-doppia: 4,5-18 h |
 Se il tempo vero esce dalla fascia, il codice si rivede da capo (regola del progetto).
 
 ## 6. Cosa non cambia

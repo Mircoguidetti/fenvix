@@ -1,9 +1,8 @@
 # /tmp/c0/rocket2/rocket.fnx (sha 4041872d83d8be5f)
-F=2 alfa=1: ops 12477, copie 318 (2.5%), per FPGA max 6577 min 6218 (ideale 6238), parole scambiate 98, coppia max 52, kahypar 0.1s
-F=4 alfa=1: ops 12477, copie 1053 (8.4%), per FPGA max 3610 min 3294 (ideale 3119), parole scambiate 408, coppia max 122, kahypar 0.3s
-F=8 alfa=1: ops 12477, copie 3347 (26.8%), per FPGA max 2458 min 1679 (ideale 1560), parole scambiate 968, coppia max 141, kahypar 0.4s
+x1 F=2 alfa=1: ops originali 12477, dopo X1 13545, vertici 757 (piu grande 4428 ops), copie 531 (3.9% delle ops dopo X1), totale nelle FPGA 14076 = 1.128 x originale, per FPGA max 7231 (ideale 6238 sull originale), parole scambiate 177, kahypar 0.1s
+x1 F=4 alfa=1: ops originali 12477, dopo X1 13545, vertici 757 (piu grande 4428 ops), copie 2641 (19.5% delle ops dopo X1), totale nelle FPGA 16186 = 1.297 x originale, per FPGA max 4928 (ideale 3119 sull originale), parole scambiate 682, kahypar 0.3s
+x1 F=8 alfa=1: ops originali 12477, dopo X1 13545, vertici 757 (piu grande 4428 ops), copie 6022 (44.5% delle ops dopo X1), totale nelle FPGA 19567 = 1.568 x originale, per FPGA max 4691 (ideale 1560 sull originale), parole scambiate 1253, kahypar 0.4s
 # /tmp/c0/grande.fnx (sha 1a8dfeee7b60d3bd)
-F=2 alfa=1: ops 32565, copie 557 (1.7%), per FPGA max 16779 min 16343 (ideale 16282), parole scambiate 265, coppia max 156, kahypar 0.8s
-F=4 alfa=1: ops 32565, copie 1661 (5.1%), per FPGA max 8860 min 8050 (ideale 8141), parole scambiate 778, coppia max 256, kahypar 1.3s
-F=8 alfa=1: ops 32565, copie 4600 (14.1%), per FPGA max 5333 min 4005 (ideale 4071), parole scambiate 1641, coppia max 189, kahypar 1.8s
-# Rocket a 64 core (/tmp/misura_core/64/rocket.fnx, 62 MB): MemoryError con i coni come insiemi Python sotto ulimit -v 8 GB
+x1 F=2 alfa=1: ops originali 32565, dopo X1 35532, vertici 1996 (piu grande 12847 ops), copie 2362 (6.6% delle ops dopo X1), totale nelle FPGA 37894 = 1.164 x originale, per FPGA max 19604 (ideale 16282 sull originale), parole scambiate 863, kahypar 0.5s
+x1 F=4 alfa=1: ops originali 32565, dopo X1 35532, vertici 1996 (piu grande 12847 ops), copie 9294 (26.2% delle ops dopo X1), totale nelle FPGA 44826 = 1.377 x originale, per FPGA max 13931 (ideale 8141 sull originale), parole scambiate 2065, kahypar 1.5s
+x1 F=8 alfa=1: ops originali 32565, dopo X1 35532, vertici 1996 (piu grande 12847 ops), copie 15100 (42.5% delle ops dopo X1), totale nelle FPGA 50632 = 1.555 x originale, per FPGA max 12915 (ideale 4071 sull originale), parole scambiate 3490, kahypar 1.8s
