@@ -66,7 +66,7 @@ Pre-Landing Review: 0 CRITICAL. Revisore esterno di CLAUDE.md (istanza nuova, so
 
 | # | Fonte | Rilievo | Azione |
 |---|---|---|---|
-| 1 | esterno MEDIO + testing | ISA.md diceva "ogni regola stretta" provata: tetto di W, registro di `init`, parole per voce, core con FPGA ≥ F, C = 0 per 7 istruzioni, bordi della finestra di LST, invii in due FPGA nello stesso ciclo non avevano una prova che li prendesse | prove nuove per tutti; 12 guasti nuovi, tutti presi; la frase di ISA.md ora dice "le regole che hanno un guasto" |
+| 1 | esterno MEDIO + testing | ISA.md diceva "ogni regola stretta" provata: tetto di W, registro di `init`, parole per voce, core con FPGA ≥ F, C = 0 per 7 istruzioni, bordi della finestra di LST, invii in due FPGA nello stesso ciclo non avevano una prova che li prendesse | prove nuove per tutti; 9 guasti nuovi, tutti presi (i 12 guasti nuovi del giro sono questi 9 più quelli delle righe 2, 5 e 9); la frase di ISA.md ora dice "le regole che hanno un guasto" |
 | 2 | esterno MEDIO | valore di XSEND provato solo con numeri piccoli (un taglio a 8 bit passava) | prova con 0xABCD e guasto "XSEND a 8 bit" |
 | 3 | esterno BASSO | "64 bit scelta nostra": anche Manticore usa istruzioni da 64 bit | ISA.md corretto (RIPORTATO) |
 | 4 | esterno BASSO + maintainability + testing | `test_guasti.py` diceva di mettere guasti anche in `isa.py` | testo corretto: `isa.py` ha le sue prove in `test_isa.py` |
@@ -84,3 +84,17 @@ Pre-Landing Review: 0 CRITICAL. Revisore esterno di CLAUDE.md (istanza nuova, so
 
 Dopo le correzioni (MISURATO): `test_isa.py` 7 prove, `test_modello.py` 27 prove, `test_guasti.py` 67 guasti tutti presi.
 Le correzioni vanno a un revisore nuovo (giro 4).
+
+## Giro 4: passata gstack sulle correzioni (33778a0..4fb26d5) e revisore esterno nuovo
+
+- Passata fix-range (testing, maintainability, api-contract, audit dei casi limite): NO FINDINGS. Il cambio di
+  `mem_volo` (solo l'ultimo LST) confrontato con la versione di prima (33778a0) su 100.000 programmi casuali (LST e
+  LLD su 2 indirizzi, NOP 1-4, L 1-5): 0 differenze, il controllo "LST in volo" scatta in 22.304 programmi (22%)
+  (MISURATO, programma salvato: `test/confronta_lst_in_volo.py`, 16 s).
+- Revisore esterno nuovo: **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI, 1 BASSO (il conteggio "12 guasti" alla riga 1 del
+  giro 3 era il totale del giro): corretto.
+- Revisore esterno nuovo sul testo di questo giro e sulla riga 49 del registro: **PULITO**, 2 MEDI (orari della
+  riga 49 non misurati; i 100.000 programmi non si vedevano nel programma rimasto in `/tmp`): corretti con gli orari
+  della timeline di gstack e dei commit, e con il confronto rifatto e salvato.
+- Riepilogo dei giri del revisore esterno: giro 3 PULITO (2 medi, 2 bassi, corretti); giro 4 PULITO (1 basso,
+  corretto); giro 5, sul solo testo, PULITO (2 medi, corretti). Review gstack: 4 passate (completa, fix-range, completa, fix-range).
