@@ -77,3 +77,21 @@ conto di §6 e dei risultati. Le 12 correzioni del giro 2 sono giuste, tranne le
 | 5 | specialista (BASSO) | con un file fatto a mano con W oltre 1.000.003 la chiave degli indirizzi in volo si sovrappone | il lettore usa i tetti di modello_rif: F <= 8, R <= 2.048, W <= 32.768 |
 
 Le correzioni vanno a un revisore nuovo (giro 4).
+
+## Giro 4 (passata completa sul diff `c74328c..eda48fe`, file di T4; specialista con i 12 specialisti e revisore esterno nuovi)
+Pre-Landing Review: **0 CRITICAL**, 1 INFORMATIONAL (BASSO). Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 2 MEDI,
+2 BASSI, tutti sulle prove: nessun programma su cui il C++ dia uno stato o un testo diverso da modello_rif. Rifatti da
+loro: 35 prove, fuzz (semi 7, 33 e un fuzz con L fino a 14, scritture dell'host e 10 Vcycle, 45.000 programmi, di cui
+circa 7.500 con un errore dopo il primo Vcycle), `test_corri`, 17 prove del compilatore, ASan e UBSan, Rocket piccolo
+(stesso hash, 138 volte il Python con la macchina carica) e PicoRV32 (stesso hash), tutti i conti; 5 casi di `base` ×
+3 W × LLD/LST con indirizzi che cambiano coi dati (0 differenze); 9 guasti nuovi dell'esterno (presi tranne i rilievi).
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | specialista (BASSO) | il lettore tronca a `int` i numeri prima del controllo (W = 2^32 + 8 gira come W = 8) e il controllo della memoria ha un overflow di `int`; memoria con profondità 0 accettata; niente tetti su NX·NY e sui core della sezione `CORE` | ogni numero del file deve stare in un `int` (altrimenti "fuori dai limiti"); `ppv <= 4096` e `prof >= 1`; NX·NY <= 2.048 e core (f, c) dentro F e NX·NY, senza doppi (i tetti di modello_rif); `test_corri` con W = 2^32 + 8; guasto "numeri del file troncati a int": preso |
+| 2 | esterno (MEDIO) | gli ingressi di `corri` non arrivavano mai nello stato nelle prove: due guasti in `corri.cpp` (parole lette da 3 cifre, riporto non azzerato) passavano | `ingressi_letti` in `test_corri`: un ingresso di 20 bit su due parole sommato e il suo riporto letto con GETC; `test_guasti_cpp` mette guasti anche in `corri.cpp` (4: quei due, larghezza non controllata, nomi doppi) e li prova con `test_corri`: presi |
+| 3 | esterno (MEDIO) | nessuna prova vedeva la lista degli LST in volo non svuotata fra un Vcycle e l'altro nel modo veloce | `prova_lst_di_un_vcycle_non_resta_in_volo` (il controesempio dell'esterno: [0, 0, 7, 7]); guasto: preso |
+| 4 | esterno (BASSO) | guasto "FSHR legge prima a" preso solo dal fuzz lungo | `prova_fshr_legge_prima_b`; guasto: preso dalle prove dei guasti |
+| 5 | esterno (BASSO) | §3.1 del piano diceva "numerato prima" (l'ordine di R3 è il contrario; la prova era giusta) | testo corretto, segnato come correzione |
+
+Le correzioni vanno a un revisore nuovo (giro 5, l'ultimo prima di fermarsi per la regola dei 5 giri).

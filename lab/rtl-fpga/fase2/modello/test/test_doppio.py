@@ -119,6 +119,26 @@ def prova_base_oltre_la_memoria():
         T.errore(lambda: T.esegui(p), 'fuori dalla memoria locale (64 parole)')
 
 
+def prova_lst_di_un_vcycle_non_resta_in_volo():
+    """modo veloce: gli LST in volo di un Vcycle non restano nel Vcycle dopo. L = 4, LST all'indirizzo r1 al ciclo 0,
+    LLD dall'indirizzo r2 al ciclo 1; dopo due Vcycle l'host porta r1 da 0 a 2 e r2 da 1 a 0: l'LLD legge 7 senza
+    errore (revisione T4 giro 4)"""
+    prog = [('LST', dict(a=1, base=0, b=3, c=4)), ('LLD', dict(rd=5, a=2, base=0))]
+    p = T.un_core(prog, init=[(1, 0), (2, 1), (3, 7), (4, 1)], L=4, uscite={'y': (16, [5])})
+    m = T.MOD.Macchina(p)
+    y = [m.vcycle()['uscite']['y'] for _ in range(2)]
+    m.V[(0, 0)][1], m.V[(0, 0)][2] = 2, 0
+    y += [m.vcycle()['uscite']['y'] for _ in range(2)]
+    assert y == [0, 0, 7, 7], y
+
+
+def prova_fshr_legge_prima_b():
+    """FSHR legge b prima di a, come modello_rif: con tutti e due in volo l'errore nomina b (revisione T4 giro 4)"""
+    prog = [('SET', dict(rd=1, v=1)), ('SET', dict(rd=2, v=2)), ('FSHR', dict(rd=3, a=1, b=2, k=0))]
+    p = T.un_core(prog, L=4)
+    T.errore(lambda: T.esegui(p), 'legge r2 del core (0, 0) al ciclo 2 con una scrittura in volo')
+
+
 PROPRIE = [('prova_send_verso_core_dopo', prova_send_verso_core_dopo),
            ('prova_finestra_lst_dopo_il_primo', prova_finestra_lst_dopo_il_primo),
            ('prova_uscita_su_un_arrivo_dello_scambio', prova_uscita_su_un_arrivo_dello_scambio),
@@ -126,7 +146,9 @@ PROPRIE = [('prova_send_verso_core_dopo', prova_send_verso_core_dopo),
            ('prova_molte_caselle_mancanti', prova_molte_caselle_mancanti),
            ('prova_istruzione_che_il_modello_non_conosce', prova_istruzione_che_il_modello_non_conosce),
            ('prova_subb_con_prestito_e_operandi_uguali', prova_subb_con_prestito_e_operandi_uguali),
-           ('prova_base_oltre_la_memoria', prova_base_oltre_la_memoria)]
+           ('prova_base_oltre_la_memoria', prova_base_oltre_la_memoria),
+           ('prova_lst_di_un_vcycle_non_resta_in_volo', prova_lst_di_un_vcycle_non_resta_in_volo),
+           ('prova_fshr_legge_prima_b', prova_fshr_legge_prima_b)]
 
 
 # Regole che non dipendono dai dati (MODELLO-CPP.md §2): il modo veloce non le guarda, perché il primo Vcycle
