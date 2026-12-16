@@ -8,7 +8,17 @@ ogni scelta tecnica passa da gstack prima di essere applicata).
   due Rocket per tipo e larghezza (tabella in §1). Nessuna divisione; tutti gli spostamenti hanno la quantità
   variabile (nessuno con quantità costante: CIRCT le scrive già come `extract`/`concat`); 2 `mul` con un argomento
   costante su 5 (Rocket grande).
-- NON verificato (si misura nel codice): quante istruzioni escono per ogni chip; la stima di §4 è un conto a mano.
+- MISURATO dopo il codice (`lab/rtl-fpga/fase2/risultati/legalizzazione.txt`, codice in `lab/rtl-fpga/fase2/compilatore/`):
+  - `test_legalizza.py`, 7 prove: ogni operazione × 16 larghezze, spostamenti con 5 larghezze di s, registri, memorie,
+    costanti, eseguiti nel modello di riferimento e uguali all'interprete a ogni ciclo (599 programmi);
+  - `test_guasti_legalizza.py`: 25 guasti messi apposta, tutti presi;
+  - `test_casi_fase1.py`: i 27 progetti di `test_memorie.py` e i 7 di `test_operazioni.py` (senza divisione) uguali
+    all'interprete per 300 cicli, tranne `F_LARGO` (registro da 20.000 bit: 1.250 parole di stato più 1.250 del
+    `next` non stanno nei 2.048 registri di un core solo; si prova con più core in M-GEN);
+  - istruzioni FNX-W: Rocket piccolo 14.252 operazioni → 20.938 istruzioni (1,47 per operazione), Rocket grande
+    35.293 → 52.230 (1,48), sotto la stima di §4 (1,5-2,5).
+- NON verificato: i legami di L14 (riporto fra core, ordine `LLD → LST`, vita dei registri) con più core: si provano
+  nei passi della divisione e dell'ordine, l'ordinatore in fila li rispetta per costruzione.
 - Semantica delle istruzioni: `contratti/ISA.md` v1 e `isa.csv` (provati dal modello di riferimento, 7 + 27 prove,
   67 guasti presi). Semantica di FNX-IR: `contratti/FNX-IR.md` e `fase1/fnxir/ops.py`.
 

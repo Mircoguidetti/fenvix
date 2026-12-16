@@ -1,0 +1,75 @@
+# Legalizzazione: prove e conteggi (MISURATO, 16/12/2026 03:24 UTC, commit di partenza 0b6e3e2)
+
+$ python3 test/test_legalizza.py
+test_legalizza: 7 prove passate
+
+$ python3 test/test_guasti_legalizza.py
+preso     riporto perso nella somma
+preso     prestito perso nel confronto
+preso     maschera dimenticata
+preso     FSHR con le parole scambiate
+preso     stadio dello spostamento saltato
+preso     s >= w non controllato
+preso     segno non rovesciato
+preso     shrs senza segno esteso
+preso     indirizzo fuori misura non controllato
+preso     lettura fuori misura non azzerata
+preso     scrittura fuori misura non fermata
+preso     indirizzo fuori misura non portato a 0
+preso     ordine delle memw rovesciato
+preso     costante piegata male
+preso     uscita senza copia
+preso     next senza copia
+preso     AND con 1...1 piegato male
+preso     OR con 1...1 piegato male
+preso     MULH come MUL
+preso     extract sull ultima parola
+preso     LST tolte come inutili
+preso     spostamento a sinistra senza la parola sotto
+preso     concat al rovescio
+preso     eq solo sulla prima parola
+preso     ule come uge
+test_guasti_legalizza: 25 guasti, tutti presi
+
+$ python3 test/test_casi_fase1.py --cicli 300
+F_LAT0    : 300 cicli uguali, 3 operazioni, 4 istruzioni, 0 registri, 1 memorie
+F_LAT1M   : 300 cicli uguali, 26 operazioni, 33 istruzioni, 3 registri, 1 memorie
+F_RW2     : 300 cicli uguali, 26 operazioni, 39 istruzioni, 10 registri, 1 memorie
+F_RESET   : 300 cicli uguali, 4 operazioni, 7 istruzioni, 2 registri, 0 memorie
+F_TABELLA : 300 cicli uguali, 39 operazioni, 26 istruzioni, 1 registri, 0 memorie
+F_LETTURA_MORTA: 300 cicli uguali, 6 operazioni, 7 istruzioni, 4 registri, 2 memorie
+F_LETTURA_MORTA0: 300 cicli uguali, 3 operazioni, 5 istruzioni, 2 registri, 2 memorie
+F_PAROLE  : 300 cicli uguali, 11 operazioni, 15 istruzioni, 5 registri, 1 memorie
+F_DOPPIO_VAR: 300 cicli uguali, 24 operazioni, 18 istruzioni, 1 registri, 0 memorie
+F_DOPPIA_ISTANZA: 300 cicli uguali, 4 operazioni, 6 istruzioni, 3 registri, 1 memorie
+F_LARGO   : SALTATO, non sta nell'ordinatore in fila (più di 2.048 registri: il programma di prova è troppo grande)
+F_DUE_ISTANZE: 300 cicli uguali, 6 operazioni, 9 istruzioni, 2 registri, 0 memorie
+F_TRE_SCRITTORI: 300 cicli uguali, 128 operazioni, 172 istruzioni, 0 registri, 2 memorie
+F_ASYNC   : 300 cicli uguali, 5 operazioni, 7 istruzioni, 2 registri, 0 memorie
+V_INDICI_E_FUNZIONI: 300 cicli uguali, 35 operazioni, 152 istruzioni, 4 registri, 0 memorie
+V_SEGNO_PORTA: 300 cicli uguali, 3 operazioni, 11 istruzioni, 1 registri, 0 memorie
+V_SEGNO   : 300 cicli uguali, 13 operazioni, 50 istruzioni, 6 registri, 0 memorie
+V_ASYNC   : 300 cicli uguali, 5 operazioni, 7 istruzioni, 2 registri, 0 memorie
+V_DIR     : 300 cicli uguali, 28 operazioni, 37 istruzioni, 1 registri, 3 memorie
+V_BYTE    : 300 cicli uguali, 25 operazioni, 28 istruzioni, 0 registri, 1 memorie
+V_INIT    : 300 cicli uguali, 2 operazioni, 5 istruzioni, 2 registri, 0 memorie
+V_CATENA  : 300 cicli uguali, 16 operazioni, 19 istruzioni, 1 registri, 0 memorie
+V_HIER    : 300 cicli uguali, 18 operazioni, 17 istruzioni, 0 registri, 3 memorie
+V_PEZZI   : 300 cicli uguali, 6 operazioni, 11 istruzioni, 5 registri, 0 memorie
+V_ARR     : 300 cicli uguali, 47 operazioni, 34 istruzioni, 1 registri, 0 memorie
+V_LOCALI  : 300 cicli uguali, 14 operazioni, 23 istruzioni, 3 registri, 0 memorie
+V_ACCENTI : 300 cicli uguali, 7 operazioni, 11 istruzioni, 0 registri, 2 memorie
+t1        : 300 cicli uguali, 32 operazioni, 48 istruzioni, 1 registri, 0 memorie
+t7        : 300 cicli uguali, 48 operazioni, 96 istruzioni, 1 registri, 0 memorie
+t32       : 300 cicli uguali, 95 operazioni, 208 istruzioni, 1 registri, 0 memorie
+t33       : 300 cicli uguali, 97 operazioni, 288 istruzioni, 1 registri, 0 memorie
+t64       : 300 cicli uguali, 159 operazioni, 417 istruzioni, 1 registri, 0 memorie
+t65       : 300 cicli uguali, 161 operazioni, 519 istruzioni, 1 registri, 0 memorie
+t128      : 300 cicli uguali, 287 operazioni, 922 istruzioni, 1 registri, 0 memorie
+test_casi_fase1: 33 casi uguali all'interprete, 1 saltati: ['F_LARGO']
+
+$ python3 conta_legalizza.py /tmp/rifai/piccolo/rocket.fnx /tmp/rifai/grande/rocket.fnx   (FNX-IR della fase 1 rifatto il 16/12, RISULTATI-fase1)
+rocket.fnx sha256 2c58738f9f454910: 14252 operazioni FNX-IR -> 20938 istruzioni FNX-W (1.47 per operazione), 21770 valori, 0.1 s
+  MUX 5292, OR 4024, SEQ 1796, SHL 1780, SLICE 1688, AND 1549, SHR 1489, SET 1073, XOR 824, FSHR 763, LLD 163, LST 155, ADD 141, SUB 51, MUL 42, ADDC 34, SUBB 26, SLTU 22, GETC 21, MULH 3, SRA 2
+rocket.fnx sha256 3439282489036165: 35293 operazioni FNX-IR -> 52230 istruzioni FNX-W (1.48 per operazione), 54901 valori, 0.2 s
+  MUX 11968, OR 9987, AND 5272, SLICE 5102, SHL 4172, SHR 3650, SEQ 3333, FSHR 3249, XOR 2622, SET 1065, ADD 464, LLD 343, LST 284, SUB 222, ADDC 155, MUL 98, SUBB 86, SLTU 83, GETC 42, MULH 27, SRA 6
