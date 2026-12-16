@@ -22,3 +22,14 @@ sorgenti; B ha rifatto la misura del cammino sul FNX-IR di oggi (269) e trova gi
 
 Dopo le correzioni (MISURATO): prove dei guasti tutte prese (con (g), (h)); PicoRV32 621.533 cicli e Rocket piccolo
 24.000 rifatti, uguali, stessi hash della fase 1.
+
+## Giro 2
+Review completa (tutti gli specialisti, un agente): **PULITO** (2 BASSI). Revisore esterno nuovo: **PULITO** (0 rilievi;
+ha fatto girare i 10 guasti del programma senza differenze per 20.000 cicli contro Verilator e contro il modello
+giusto con tutto lo stato: identici, quindi non sono modelli sbagliati che sfuggono).
+
+| # | Fonte | Voto | Rilievo | Azione |
+|---|---|---|---|---|
+| 1 | review | BASSO | il controllo dei bit alti delle memorie non ha un guasto | guasto (h) su `cpuregs[0]`: preso |
+| 2 | review | BASSO | la corsa del 64 core non ha la riga dell'uscita | scritto che il processo è finito da solo e che l'uscita non è registrata |
+| - | esterno | nota | grande e piccolo F = 2 non rifatti con il controllo dei bit alti | rifatti (corse in corso) |

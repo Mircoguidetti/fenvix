@@ -117,6 +117,7 @@ uscita 0
 # SUPERATA: questo FNX-IR era di prima del convertitore C0 (catena di 8.191 mux nella FPGA 7, che C0 non fa più): docs/rtl-fpga/fase2/CATENE-MUX.md; corsa rifatta in T6.
 
 ## Rocket a 64 core sul FNX-IR di oggi (convertitore con C0), F = 8, k dalla regola, MISURATO 16/12 (sostituisce la corsa sopra)
+# il processo è finito da solo (riga F=8 stampata, nessun errore nel log); l'uscita non è stata registrata
 # /tmp/c0/64/rocket.fnx rifatto con fase1/fnxir/converti.py (ultimo commit 0aeaa85) dal FIR di /tmp/misura_core/64/el; sha cc58e7341675cf68
 # /tmp/c0/64/rocket.fnx (sha cc58e7341675cf68)
 F=8, alfa 1.0: k 256, VCPL 4193 (per FPGA [2663, 2683, 4193, 2654, 2613, 2625, 2628, 2617]); operazioni 1470854, con le letture anticipate 1472862 (255 letture anticipate su 1457); per FPGA [198061, 193199, 199624, 190650, 186561, 192648, 198635, 191747], totale 1551125 = 1.055 x il chip; vertice più grande 56540; km1 113033; divisione kahypar; parole scambiate 34770, coppia più carica [((2, 3), 2570)]; tempi {anticipa: 19 s, dividi: 372 s, compila: 1819 s}; in tutto 2214 s, picco 5795 MiB

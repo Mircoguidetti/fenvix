@@ -67,6 +67,15 @@ class UscitaAlta(CV.ModelloComeInterprete):
         self.m = _Cambia(m, lambda s: s['uscite'].__setitem__('trap', s['uscite']['trap'] | 2))
 
 
+class MemoriaAlta(CV.ModelloComeInterprete):
+    def __init__(self, f, m):
+        super().__init__(f, m)
+
+        def alza(s):
+            s['memorie']['cpuregs'] = [s['memorie']['cpuregs'][0] | 1 << 32] + list(s['memorie']['cpuregs'][1:])
+        self.m = _Cambia(m, alza)
+
+
 class _Cambia:
     def __init__(self, m, fn):
         self.m, self.fn = m, fn
@@ -136,6 +145,8 @@ def guasti_valori(pronto, p):
          'reg_pc', 'oltre la larghezza')
     deve('(h) bit 1 di trap acceso', lambda: CV.corri(pronto, p, CICLI, UscitaAlta), CV.ErroreAdattatore,
          'trap', 'oltre la larghezza')
+    deve('(h) bit 32 di cpuregs[0] acceso', lambda: CV.corri(pronto, p, CICLI, MemoriaAlta), CV.ErroreAdattatore,
+         'cpuregs', 'oltre la larghezza')
     import veloce
     a = CV.ModelloComeInterprete(pronto['fnx'], veloce.Macchina(p))
     deve('(c) fronte senza valuta', a.fronte, CV.ErroreAdattatore, 'fronte senza valuta')
