@@ -1,0 +1,15 @@
+# rocket grande: 32565 operazioni, 1917 registri, 87 memorie; 12000 cicli (reset 20, esclusi i primi 21); finestra metodo 2: 2000 cicli; codice a21a773; comando: misura.py rocket --fir /home/claude/strumenti/src-rocket/gen-default-prova2/FnxRocketTop.fir --anno /home/claude/strumenti/src-rocket/gen-default-prova2/FnxRocketTop.anno.json --etichetta grande
+k=8: metodo 1 (coni di stato): frazione saltabile media 0.2200, mediana 0.1241, 10o percentile 0.1241; guadagno sul calcolo (somma sui giri del pezzo attivo più lento) 1.135x; giri con lavoro per ciclo media 5.98 su 6 statici
+k=8: metodo 2b (valori in entrata, finestra): frazione media 0.2712, mediana 0.2517; guadagno 1.172x; giri con lavoro media 6.00; violazioni dei controlli: 0 (una sola avrebbe fermato la misura)
+k=8: metodo 1 sugli stessi cicli della finestra: frazione media 0.2005; guadagno 1.120x
+k=8: costo della decisione: valori in entrata per pezzo media 290.6, massimo 459; bit in entrata media 3233; peso medio del pezzo 4321.1
+k=64: metodo 1 (coni di stato): frazione saltabile media 0.5204, mediana 0.4673, 10o percentile 0.4517; guadagno sul calcolo (somma sui giri del pezzo attivo più lento) 1.156x; giri con lavoro per ciclo media 10.85 su 11 statici
+k=64: metodo 2b (valori in entrata, finestra): frazione media 0.6119, mediana 0.5456; guadagno 1.246x; giri con lavoro media 10.81; violazioni dei controlli: 0 (una sola avrebbe fermato la misura)
+k=64: metodo 1 sugli stessi cicli della finestra: frazione media 0.5099; guadagno 1.140x
+k=64: costo della decisione: valori in entrata per pezzo media 58.9, massimo 131; bit in entrata media 667; peso medio del pezzo 540.1
+k=256: metodo 1 (coni di stato): frazione saltabile media 0.5812, mediana 0.5385, 10o percentile 0.4996; guadagno sul calcolo (somma sui giri del pezzo attivo più lento) 1.179x; giri con lavoro per ciclo media 18.84 su 19 statici
+k=256: metodo 2b (valori in entrata, finestra): frazione media 0.7519, mediana 0.7225; guadagno 1.372x; giri con lavoro media 18.66; violazioni dei controlli: 0 (una sola avrebbe fermato la misura)
+k=256: metodo 1 sugli stessi cicli della finestra: frazione media 0.5755; guadagno 1.164x
+k=256: costo della decisione: valori in entrata per pezzo media 26.4, massimo 84; bit in entrata media 279; peso medio del pezzo 135.0
+2c (singole operazioni, finestra): 55083921/58798000 = 0.9368 con argomenti fermi
+controlli completi delle memorie: 12, nessuna differenza non rilevata; tempo 71 s; memoria massima 0.34 GB (MISURATO)

@@ -1,0 +1,15 @@
+# pico : 1987 operazioni, 142 registri, 1 memorie; 12000 cicli (reset 20, esclusi i primi 21); finestra metodo 2: 2000 cicli; codice 7d3410a; comando: misura.py pico
+k=8: metodo 1 (coni di stato): frazione saltabile media 0.0905, mediana 0.1272, 10o percentile 0.0000; guadagno sul calcolo (somma sui giri del pezzo attivo più lento) 1.007x; giri con lavoro per ciclo media 8.00 su 8 statici
+k=8: metodo 2b (valori in entrata, finestra): frazione media 0.1658, mediana 0.1272; guadagno 1.082x; giri con lavoro media 8.00; violazioni dei controlli: 0 (una sola avrebbe fermato la misura)
+k=8: metodo 1 sugli stessi cicli della finestra: frazione media 0.0868; guadagno 1.007x
+k=8: costo della decisione: valori in entrata per pezzo media 54.6, massimo 76; bit in entrata media 327; peso medio del pezzo 266.2
+k=64: metodo 1 (coni di stato): frazione saltabile media 0.1944, mediana 0.2033, 10o percentile 0.0465; guadagno sul calcolo (somma sui giri del pezzo attivo più lento) 1.102x; giri con lavoro per ciclo media 17.00 su 17 statici
+k=64: metodo 2b (valori in entrata, finestra): frazione media 0.4313, mediana 0.3580; guadagno 1.358x; giri con lavoro media 16.08; violazioni dei controlli: 0 (una sola avrebbe fermato la misura)
+k=64: metodo 1 sugli stessi cicli della finestra: frazione media 0.1877; guadagno 1.098x
+k=64: costo della decisione: valori in entrata per pezzo media 15.5, massimo 49; bit in entrata media 72; peso medio del pezzo 33.3
+k=256: metodo 1 (coni di stato): frazione saltabile media 0.2998, mediana 0.2887, 10o percentile 0.1446; guadagno sul calcolo (somma sui giri del pezzo attivo più lento) 1.053x; giri con lavoro per ciclo media 21.00 su 21 statici
+k=256: metodo 2b (valori in entrata, finestra): frazione media 0.6105, mediana 0.5324; guadagno 1.340x; giri con lavoro media 19.06; violazioni dei controlli: 0 (una sola avrebbe fermato la misura)
+k=256: metodo 1 sugli stessi cicli della finestra: frazione media 0.2912; guadagno 1.050x
+k=256: costo della decisione: valori in entrata per pezzo media 6.7, massimo 50; bit in entrata media 32; peso medio del pezzo 8.3
+2c (singole operazioni, finestra): 2925250/3740000 = 0.7822 con argomenti fermi
+controlli completi delle memorie: 12, nessuna differenza non rilevata; tempo 8 s; memoria massima 0.12 GB (MISURATO)

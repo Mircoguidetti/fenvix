@@ -1,0 +1,4 @@
+gen-tiny-prova2
+registri cambiati per blocco di 1000 cicli: [34708, 42863, 42740, 42693, 42797, 42711, 42706, 24010, 18564, 18546, 24629, 1010]
+gen-default-prova2
+registri cambiati per blocco di 1000 cicli: [29933, 50824, 51964, 52283, 53262, 53534, 52870, 53044, 51343, 23941, 23400, 30623]
