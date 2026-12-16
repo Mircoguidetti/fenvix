@@ -56,7 +56,10 @@ def prova_circuiti_a_caso():
         f = T.circuito_a_caso(r)
         bil = (i // 8) % 2 == 1
         if bil:
-            alberi += BIL.bilancia(T.LEG.legalizza(f))[1]['alberi']
+            W0 = T.LEG.legalizza(f)
+            W, info = BIL.bilancia(W0)
+            alberi += info['alberi']
+            assert _cammino(W) == _cammino_ottimo(W0), (i, _cammino(W), _cammino_ottimo(W0))   # alberi più corti
         confronta(f, k, L, bil=bil)
     print(f'circuiti a caso: {alberi} alberi bilanciati (C5a) nei 748 con il bilanciamento')
     assert alberi >= 50, f'solo {alberi} alberi nei circuiti a caso: la prova non prova il bilanciamento'
@@ -65,6 +68,36 @@ def prova_circuiti_a_caso():
 def _cammino(W):
     import mgen
     return mgen.cammino(W)
+
+
+def _cammino_ottimo(W):
+    """cammino critico atteso dopo C5a, calcolato senza `bilancia.py`: ogni albero (stessa regola: AND, OR, XOR con
+    a != b e solo a, b; figlio interno usato una volta) arriva a ⌈log2 Σ 2^arrivo delle foglie⌉, il minimo per un
+    albero binario; SET a 0, come in `mgen.cammino`."""
+    prod = {d['rd']: k for k, d in enumerate(W.istr) if d['rd'] is not None}
+    usi = collections.Counter(d[c] for d in W.istr for c in ('a', 'b', 'c', 'd') if c in d)
+    usi.update(x for _n, _w, xs in W.uscite for x in xs)
+    usi.update(x for s in W.stato.values() for x in s['next'])
+    ass = lambda d: d['nome'] in ('AND', 'OR', 'XOR') and d['a'] != d['b'] and set(d) == {'nome', 'rd', 'a', 'b'}
+    dentro = lambda x, n: x in prod and W.istr[prod[x]]['nome'] == n and ass(W.istr[prod[x]]) and usi[x] == 1
+    figli = {prod[d[c]] for d in W.istr if ass(d) for c in 'ab' if dentro(d[c], d['nome'])}
+    prof, massimo = {}, 0
+    for k, d in enumerate(W.istr):
+        if d['nome'] == 'SET' or k in figli:
+            continue
+        if ass(d):
+            foglie, pila = [], [d['a'], d['b']]
+            while pila:
+                x = pila.pop()
+                pila += [W.istr[prod[x]]['a'], W.istr[prod[x]]['b']] if dentro(x, d['nome']) else []
+                foglie += [] if dentro(x, d['nome']) else [x]
+            t = (sum(2 ** prof.get(x, 0) for x in foglie) - 1).bit_length()
+        else:
+            t = 1 + max((prof.get(d[c], 0) for c in ('a', 'b', 'c', 'd') if c in d), default=0)
+        if d['rd'] is not None:
+            prof[d['rd']] = t
+        massimo = max(massimo, t)
+    return massimo or 1                             # come `mgen.cammino` quando non c'è nessuna istruzione
 
 
 def prova_bilancia_diretta():
@@ -130,6 +163,17 @@ def prova_bilancia_diretta():
     f.uscita('z', f.op('mux', 1, [x, p, q]))
     W, info = BIL.bilancia(T.LEG.legalizza(f))
     assert info['alberi'] == 0, info
+    confronta(f, 2, 3, bil=True)
+    f = T.nuovo()                                   # due foglie lente e 8 veloci: i nodi nuovi rientrano nella coda
+    c = f.ingresso('x0', 16)                        # con il loro arrivo vero: cammino 4 (MISURATO dal revisore: 5 se
+    for i in range(1, 8):                           # rientrano a 0)
+        c = f.op('or', 16, [c, f.ingresso(f'x{i}', 16)])
+    for j in range(2):
+        c = f.op('or', 16, [c, f.op('add', 16, [f.ingresso(f'p{j}', 16), f.ingresso(f'q{j}', 16)])])
+    f.uscita('o', c)
+    W0 = T.LEG.legalizza(f)
+    W, info = BIL.bilancia(W0)
+    assert (_cammino(W), _cammino_ottimo(W0)) == (4, 4), (_cammino(W), _cammino_ottimo(W0), W.testo())
     confronta(f, 2, 3, bil=True)
     for prima in (True, False):                     # costante come foglia: arriva a 0 come gli ingressi (C2), quindi
         f = T.nuovo()                               # va con x0 e l'ADD resta in cima: cammino 2 (con la costante a 1

@@ -87,6 +87,8 @@ GUASTI = {
                           "    for d in W.istr:\n        for c in ('a', 'b'):"),
     'SET con profondità 1': ('bilancia', "prof[d['rd']] = 0 if d['nome'] == 'SET' else",
                              "prof[d['rd']] = 1 if d['nome'] == 'SET' else"),
+    'nodi nuovi a profondità 0 nella coda': ('bilancia', "heapq.heappush(coda, (prof[v], next(ordine), v))",
+                                             "heapq.heappush(coda, (0, next(ordine), v))"),
     'ordine di arrivo ignorato': ('bilancia', "coda = [(prof.get(x, 0), next(ordine), x) for x in foglie]",
                                   "coda = [(0, next(ordine), x) for x in foglie]"),
 }

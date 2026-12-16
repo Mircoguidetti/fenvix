@@ -45,10 +45,13 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
 - **C5a fatto (MISURATO, 16/12; `compilatore/bilancia.py`, regola di k in `compila.py`; `fase2/risultati/
   compilatore.txt`, `m-gen.txt`, `c5a-numerazione.txt`):** `test_compila.py` 14 prove (nuove: bilanciamento diretto,
   bordo della regola di k, regola di k; i 1.500 circuiti a caso con il bilanciamento a giri alterni, 78 alberi
-  rifatti); `test_guasti_compila.py` 40 guasti presi (nuovi: 7 in `bilancia.py`, 3 nella regola di k); casi della
+  rifatti, e per ognuno il cammino uguale al minimo ⌈log2 Σ 2^arrivo⌉ calcolato a parte); `test_guasti_compila.py`
+  41 guasti presi (nuovi: 8 in `bilancia.py`, 3 nella regola di k); casi della
   fase 1: 35 casi, 275 compilazioni uguali all'interprete, metà con il bilanciamento (ma solo 13 casi hanno alberi da
-  rifare, 31 in tutto: la prova vera del bilanciamento sono i circuiti a caso, le prove dirette e Rocket). Cammino critico 88 (piccolo) e 125 (grande), come la misura.
-  **M-GEN:** Rocket piccolo k = 128, VCPL **1.616** (4,8 volte meno di 7.729; rapporto con il cammino × L 1,31),
+  rifare, 31 in tutto: la prova vera del bilanciamento sono i circuiti a caso, le prove dirette e Rocket). Cammino critico 88 (piccolo) e 125 (grande), come la misura e
+  uguale al minimo calcolato a parte.
+  **M-GEN dopo C0 + C5a + regola di k:** Rocket piccolo k = 128, VCPL **1.616** (4,8 volte meno di 7.729 di prima di
+  C0, 2,4 volte meno di 3.841 dopo C0; rapporto con il cammino × L 1,31),
   300 cicli uguali; **Rocket grande** (FNX-IR con C0) k = 128, VCPL **1.918** (rapporto 1,10), 100 cicli uguali
   all'interprete, compilazione 107 s. La regola di k compila tutti i k fino a 256: 75 s sul piccolo.
   **Trovato facendolo (MISURATO, `c5a-numerazione.txt`):** lo stesso grafo bilanciato con un'altra numerazione dei

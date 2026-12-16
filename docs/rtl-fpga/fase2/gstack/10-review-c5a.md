@@ -29,3 +29,17 @@ grande, i comandi di `c5a-numerazione.txt`, le tre prove: tutto uguale ai file.
 
 Dopo le correzioni (MISURATO, `risultati/compilatore.txt`): 14 prove, 40 guasti presi, fase 1 35 casi e 275
 compilazioni uguali (31 alberi in 13 casi). Le correzioni vanno a un revisore nuovo (giro 2).
+
+## Giro 2 (passata completa sul diff `af5666e..204a135`, specialista e revisore esterno nuovi)
+Pre-Landing Review: **1 CRITICAL** (testing). Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI, 1 BASSO
+(profondità ottima verificata da lui su ogni radice di Rocket piccolo e grande; 150 circuiti suoi, 143 alberi, uguali).
+Il giro non è pulito per il rilievo degli specialisti.
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | specialisti (CRITICAL, provato) | guasto "nodi nuovi rimessi nella coda con arrivo 0" non preso da nessuna prova; con il guasto il cammino di Rocket è 261 (piccolo) e 217 (grande) invece di 88 e 125, e le prove restano verdi (il risultato resta giusto, solo più lento) | `_cammino_ottimo` in `test_compila.py`: il minimo ⌈log2 Σ 2^arrivo⌉ per ogni albero, calcolato senza `bilancia.py`; ogni circuito a caso bilanciato deve avere quel cammino; caso diretto con 8 foglie veloci e 2 lente (cammino 4); guasto aggiunto: preso. Su Rocket `_cammino_ottimo` dà 88 e 125, uguale a `bilancia.py` (MISURATO) |
+| 2 | esterno (BASSO) | "4,8 volte" confronta con prima di C0: il guadagno è di C0 + C5a + regola di k | testo: "dopo C0 + C5a + regola di k", e 2,4 volte rispetto a dopo C0 |
+| 3 | esterno (nota) | foglie ripetute danno `XOR x,x` o `AND x,x` nuovi (37 nel piccolo): giusti, occasione di piegarli a costante | non cambiato: non accorcia il cammino in modo misurato; segnato |
+| 4 | specialisti (nota) | togliere `a != b` o non passare `tolleranza` non fa danni misurabili | non sono guasti veri: nessuna prova |
+
+Dopo le correzioni (MISURATO, `risultati/compilatore.txt`): 14 prove, 41 guasti presi, fase 1 come prima.
