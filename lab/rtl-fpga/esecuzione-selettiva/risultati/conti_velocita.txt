@@ -5,6 +5,8 @@ conto vecchio, lavoro diviso alla perfezione; guadagno selettivo 1.372x: 6.16x c
 alternativa D (RepCut, un solo scambio); guadagno selettivo 1.000x: 4.48x con 2 us, 3.36x con 10 us (due modi uguali)
 D misurato, Rocket grande; guadagno selettivo 1.000x: 3.66x con 2 us, 2.88x con 10 us (due modi uguali)
 D misurato, Rocket piccolo; guadagno selettivo 1.000x: 3.17x con 2 us, 2.57x con 10 us (due modi uguali)
+D ribilanciato, Rocket grande; guadagno selettivo 1.000x: 3.99x con 2 us, 3.08x con 10 us (due modi uguali)
+D ribilanciato, Rocket piccolo; guadagno selettivo 1.000x: 3.32x con 2 us, 2.67x con 10 us (due modi uguali)
 5 giri, squilibrio per giro; guadagno selettivo 1.000x: 1.93x con 2 us, 1.12x con 10 us (due modi uguali)
 5 giri, squilibrio per giro; guadagno selettivo 1.172x: 2.19x con 2 us, 1.21x con 10 us (due modi uguali)
 5 giri, squilibrio per giro; guadagno selettivo 1.372x: 2.48x con 2 us, 1.29x con 10 us (due modi uguali)

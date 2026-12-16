@@ -29,7 +29,10 @@ CASI = [("conto vecchio, lavoro diviso alla perfezione", 1, Fr(1)),
         # D MISURATO con copia_d.py, M2 peso diviso, k=8: squilibrio = carico massimo / (carico senza copie / 8), la
         # logica copiata è già dentro il carico (risultati/copia_d_rocket_*.txt)
         ("D misurato, Rocket grande", 1, Fr(5572) / (Fr(32565 + 1917 + 87) / 8)),
-        ("D misurato, Rocket piccolo", 1, Fr(2487) / (Fr(12477 + 719 + 41) / 8))] + \
+        ("D misurato, Rocket piccolo", 1, Fr(2487) / (Fr(12477 + 719 + 41) / 8)),
+        # D ribilanciato (ribilancia_d.py, risultati/ribilancia_d_rocket_*.txt), carico massimo / (carico senza copie / 8)
+        ("D ribilanciato, Rocket grande", 1, Fr(5090) / (Fr(32565 + 1917 + 87) / 8)),
+        ("D ribilanciato, Rocket piccolo", 1, Fr(2368) / (Fr(12477 + 719 + 41) / 8))] + \
        [(f"{n} giri, squilibrio per giro", n, SQUILIBRIO_GIRI) for n in (5, 6, 7, 13)] + \
        [(f"{n} giri, se una divisione bilanciasse ogni giro", n, Fr(1)) for n in (5, 6, 7, 13)]
 

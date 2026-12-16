@@ -1,0 +1,6 @@
+# rocket piccolo: k=8; codice 904e265; comando: ribilancia_d.py rocket --fir /home/claude/strumenti/src-rocket/gen-tiny-prova2/FnxRocketTop.fir --anno /home/claude/strumenti/src-rocket/gen-tiny-prova2/FnxRocketTop.anno.json --etichetta piccolo
+prima (M2 peso diviso): logica copiata 25.6% (sulle operazioni in almeno un cono 25.6%); operazioni per pezzo [2107, 1677, 1883, 1739, 1950, 1784, 2447, 2086]; carico per pezzo [2212, 1831, 1912, 1847, 2075, 1872, 2487, 2227]; squilibrio q 1.503; bit di memoria copiati 83.4% (376296 su 205154); bit scambiati per ciclo 6757 (registri ricevuti 772, memorie copiate 30)
+dopo il ribilanciamento: logica copiata 33.1% (sulle operazioni in almeno un cono 33.1%); operazioni per pezzo [2107, 1758, 1929, 2046, 2228, 1976, 2345, 2216]; carico per pezzo [2212, 1915, 1959, 2155, 2354, 2066, 2368, 2367]; squilibrio q 1.431; bit di memoria copiati 83.9% (377288 su 205154); bit scambiati per ciclo 8505 (registri ricevuti 963, memorie copiate 31)
+mosse 20 (di gruppo 0), 1.3 s; q da 1.5031 a 1.4311; carico massimo 2368, carico senza copie / k 1654.625
+controlli: carichi di p e t ricalcolati da zero a ogni mossa; vettore dei carichi uguale a Schema prima e dopo (con i controlli a e b); prova memorie su 41 pozzi di memoria; prova dinamica 300 cicli: tutti ok
+tempo 8 s; memoria massima 0.13 GB (MISURATO)
