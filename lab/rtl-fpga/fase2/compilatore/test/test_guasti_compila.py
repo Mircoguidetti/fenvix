@@ -41,6 +41,8 @@ GUASTI = {
     'memoria divisa': ('dividi', "                    unisci(k, primo_di[d['mem']])", "                    pass"),
     'memorie oltre W non spostate': ('dividi', "        if not pieni:\n            return dove",
                                      "        if True:\n            return dove"),
+    'memoria troppo grande accettata': ('dividi', "    raise ErroreDividi(f'le memorie ({sum(parole.values())} parole)",
+                                        "    return dove\n    raise ErroreDividi(f'le memorie ({sum(parole.values())} parole)"),
     'salti solo in x': ('dividi', "return (b % NX - a % NX) % NX + (b // NX - a // NX) % NY",
                         "return (b % NX - a % NX) % NX"),
     # compila.py

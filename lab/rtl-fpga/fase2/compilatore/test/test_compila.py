@@ -4,6 +4,7 @@ sulla rete, porta di arrivo, VCPL, copie diverse dal padrone) e confrontato a og
 
 Uso (KaHyPar è nel venv della fase 1): /home/claude/strumenti/venv/bin/python test/test_compila.py   (da compilatore/).
 """
+import collections
 import os
 import random
 import sys
@@ -101,6 +102,17 @@ def prova_legami():
         _doc, _prog, info = COMP.compila(W, k=k, L=3, tab=T.TAB)
         assert info['scritture_padrone'] == sum(len(s['parole']) for s in W.stato.values())
         assert max(info['registri'].values(), default=0) <= 2048
+        Pn = COMP.pianifica(W, div, 3)                      # C3: padrone e copie dopo le letture, controllati qui
+        letture = collections.defaultdict(list)             # (core, parola di stato) -> tempi delle letture
+        for z in Pn.nodi:
+            if z.tipo == 'op':
+                for x in z.legge:
+                    letture[(z.core, x)].append(z.t)
+        for z in Pn.nodi:
+            if z.tipo == 'scrivi':
+                assert all(t < z.t for t in letture[(z.core, z.x)]), 'padrone scritto prima di una lettura'
+            elif z.tipo == 'copia':
+                assert all(t <= z.t for t in letture[(z.dest, z.x)]), 'copia mandata prima di una lettura'
 
 
 def prova_disposizioni():
@@ -117,12 +129,14 @@ def prova_memoria_troppo_grande():
     for j in range(3):
         m = f.memoria(f'm{j}', 16, 10000, f'm{j}')
         f.uscita(f'q{j}', f.op('memr', 16, [m, f.ingresso(f'a{j}', 16)]))
-    try:
-        COMP.compila(T.LEG.legalizza(f), k=1, L=3, tab=T.TAB)
-    except (COMP.ErroreCompila, COMP.ErroreDividi):
-        pass
-    else:
-        raise AssertionError('30.000 parole di memoria accettate in un core da 16.384')
+    W = T.LEG.legalizza(f)
+    for passo in (lambda: COMP.dividi(W, 1, 16384), lambda: COMP.compila(W, k=1, L=3, tab=T.TAB)):
+        try:                                                        # la divisione rifiuta da sola, e anche compila
+            passo()
+        except (COMP.ErroreCompila, COMP.ErroreDividi):
+            pass
+        else:
+            raise AssertionError('30.000 parole di memoria accettate in un core da 16.384')
     confronta(f, 4, 3, cicli=3)                                    # con 4 core stanno: le memorie si spostano
 
 

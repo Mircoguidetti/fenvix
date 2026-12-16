@@ -88,3 +88,18 @@ Pre-Landing Review: **0 CRITICAL, 0 INFORMATIONAL**. Revisore esterno: **PULITO*
 giro 2: 3 (1 INFORMATIONAL, 2 BASSI); giro 3: 2; giro 4: 2; giro 5: 2; giro 6: 0. Due dei rilievi hanno cambiato il
 codice in modo che conta: la memoria per core fino a 2 URAM (Rocket grande) e il campo `W` della macchina nel file
 del programma. Un dato nuovo misurato: `F_LARGO` con L = 1 sta in 32 core.
+
+## Revisione da capo contro il piano (regola del progetto: compilatore fatto in circa 1 h 20 min contro 14,5 h)
+Revisore nuovo (istanza di Claude, solo file e domanda): ogni promessa di `COMPILATORE.md` C1, C1-bis, C2, C3, C4, C6,
+sezioni 3 e 5, cercata nel codice con file:riga. **PULITO**: 0 CRITICI, 0 ALTI, 1 MEDIO, 3 BASSI; nessuna parte da
+buttare e rifare.
+
+| # | Voto | Rilievo | Azione |
+|---|---|---|---|
+| D1 | MEDIO | la "mappa dei nomi per il test del debug" di C6 (valore FNX-IR → core, registro, parole) non c'è | per l'opzione A del debug bastano registri, memorie e porte, già nei campi `registri`/`ingressi`/`uscite`/`memorie`; C6 riscritto; la mappa dei valori combinatori la fa il passo del debug se i fili avranno un nome (*deciso da Claude, da rivedere*) |
+| D2 | BASSO | il guasto "memoria troppo grande accettata" di §3 mancava: i controlli sono due (`dividi.py` e `compila.py`), toglierne uno non fa fallire nulla | prova diretta su `dividi` da sola; guasto nuovo (rifiuto di `dividi` tolto), preso. Il controllo di `compila.py` resta come difesa senza guasto |
+| D3 | BASSO | "padrone dopo le letture" e "copia dopo l'ultima lettura" erano presi solo in modo indiretto | `prova_legami` li controlla sul calendario (300 circuiti); i due guasti di prima ora li prende anche questa prova (verificato) |
+| D4 | BASSO | un'uscita costante o ingresso va sempre nel primo core usato, il piano diceva "in un core che ha quel valore" | testo di C2 corretto (al più un registro in più) |
+
+Dopo (MISURATO, `risultati/compilatore.txt`): 11 prove, 30 guasti tutti presi. Le correzioni vanno al giro 7 della
+review (specialisti e revisore esterno nuovi).

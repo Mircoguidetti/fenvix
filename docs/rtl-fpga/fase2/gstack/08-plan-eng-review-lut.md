@@ -97,11 +97,24 @@ indice a 9 bit, tutte le citazioni di codice.
 | # | Voto | Rilievo | Azione |
 |---|---|---|---|
 | E1 | ALTO | `misura_bilancia.py` prendeva il massimo anche sui nodi tolti dal bilanciamento: 246 e 200 sono sbagliati, il vero è 88 e 125, meglio della LUT; la ragione scritta per la LUT ("fa di più") era rovesciata | script corretto (solo nodi che restano, con un controllo che nessuno legga un nodo tolto): 88 e 125, MISURATO. Il piano ha una voce nuova C5a (alberi bilanciati) prima della LUT; la LUT resta per il 16% di istruzioni in meno |
-| E2 | MEDIO | a k = 8, dopo C0 e LUT, il limite sono le istruzioni per core (almeno 1.998 cicli), non il cammino × L (1.792): la voce B di C5 puntava male | scritto in C5a: dopo C0 + C5a il limite è 2.367 cicli per core a k = 8 (rifatto: 874 scritture del padrone, non 876); scelta di k rifatta sul VCPL; voce B di C5 cambiata |
+| E2 | MEDIO | a k = 8, dopo C0 e LUT, il limite sono le istruzioni per core (almeno 1.998 cicli), non il cammino × L (1.792): la voce B di C5 puntava male | scritto in C5a: dopo C0 + C5a il limite a k = 8 è 2.367 cicli per core; scelta di k rifatta sul VCPL; voce B di C5 cambiata |
 | E3 | MEDIO | la stima nuova (22 h) esce dalla fascia 10-18 h e il testo non lo dice | scritto il tempo vero (circa 1 h 20 min contro 14,5 h): fuori fascia dall'altra parte; revisione da capo del compilatore contro il piano; stime nuove sul ritmo misurato |
 | E4 | BASSO | `XOR x, 0xFFFF` (il `NOT`) non lo piega L13: 80 su Rocket piccolo | il `NOT` va nella tavola della LUT |
 | E5 | BASSO | "519 `MUX` di una sola catena": la catena è di 512-513, gli altri no | testo corretto |
 | E6 | BASSO | fra le prove di C0 `test_misura.py` non usa `converti.py`, `test_divisore.py` sì | elenco corretto |
+
+## Giro 3: revisore esterno nuovo: 0 CRITICI, 0 ALTI, 1 MEDIO, 3 BASSI (PULITO per la regola: zero critici e alti)
+Rifatti da lui: tutte le misure (diff vuoto con il file), il bilanciamento costruito davvero e compilato (k da 8 a 128,
+tutti uguali all'interprete), 500 cicli uguali fra Rocket vecchio e con l'albero, le citazioni.
+
+| # | Voto | Rilievo | Azione |
+|---|---|---|---|
+| G1 | MEDIO | dopo C0 + C5a il VCPL misurato (k = 8: 2.827; 16: 2.130; 32: 1.673; 64: 1.687; 128: 1.631) resta a circa 1,33 volte cammino × L da k = 32: il limite non sono né le istruzioni né il cammino, la regola di k ("10% dal cammino × L") non si raggiunge mai, e la ragione della LUT valeva solo a k = 8 | misura rifatta da Claude (`analisi/misura_bilancia_k.py`, stessi numeri per k = 8-64); C5a: tabella, diagnosi (invii sul cammino, voci C e D della sezione 5), regola di k nuova (il più piccolo entro 1,05 del VCPL migliore); C5: valore della LUT = meno core per lo stesso VCPL |
+| G2 | BASSO | 874 scritture del padrone era sbagliato: sono 876 (`mgen.py` le conta tutte, anche quelle con `next` costante) | 876 e 18.933 |
+| G3 | BASSO | "non più dell'1%": 547 → 541 è l'1,1% | "circa l'1%" |
+| G4 | BASSO | legalizzazione "50 min" contata dal commit del piano, il compilatore dall'inizio del piano | tutte e due dall'inizio del piano: 62 e 81 min |
+
+Le correzioni vanno al giro 4 (revisore nuovo).
 
 ## GSTACK REVIEW REPORT
 | Review | Trigger | Why | Runs | Status | Findings |

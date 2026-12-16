@@ -1,4 +1,4 @@
-# Compilatore dentro una FPGA: prove (MISURATO, 16/12/2026 05:16 UTC, codice 13ff233 + correzioni del giro 3 della review)
+# Compilatore dentro una FPGA: prove (MISURATO, 16/12/2026 05:52 UTC, codice 62b2e07 + correzioni della revisione da capo)
 
 $ venv/python test/test_compila.py
 test_compila: 11 prove passate
@@ -21,6 +21,7 @@ preso     catena di riporto divisa
 preso     GETC lontano dal riporto
 preso     memoria divisa
 preso     memorie oltre W non spostate
+preso     memoria troppo grande accettata
 preso     salti solo in x
 preso     NOP contato male
 preso     NOP lungo non spezzato
@@ -33,7 +34,7 @@ preso     limite dei registri largo
 preso     limite delle parole largo
 preso     memoria più grande di una URAM rifiutata
 preso     ingresso in un solo posto
-test_guasti_compila: 29 guasti, tutti presi
+test_guasti_compila: 30 guasti, tutti presi
 
 $ venv/python test/test_compila_fase1.py --cicli 100
 F_LAT0     k=1 L= 1: 100 cicli uguali, VCPL 3, parole max 3, invii 0, copie 0, registri max 7
