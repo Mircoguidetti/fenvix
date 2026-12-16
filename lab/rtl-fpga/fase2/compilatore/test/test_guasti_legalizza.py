@@ -101,6 +101,13 @@ GUASTI = {
                                              "if self.cv(a[i]) is not None or self.cv(b[j]) == 0:"),
     'prodotto parziale saltato a destra': ("if self.cv(a[i]) == 0 or self.cv(b[j]) == 0:",
                                            "if self.cv(a[i]) == 0 or self.cv(b[j]) is not None:"),
+    'operazioni di costanti non piegate': ("if nome != 'memr' and args and all(a in self.costante for a in args) or",
+                                           "if False and all(a in self.costante for a in args) or"),
+    'piegata male solo con argomenti costanti': ("            self.costante[fid] = v\n",
+                                                 "            self.costante[fid] = v ^ (nome != 'const')\n"),
+    'const piegata male': ("            self.costante[fid] = v\n",
+                           "            self.costante[fid] = v ^ (nome == 'const')\n"),
+    'valori usati tolti come inutili': ("if d['nome'] == 'LST' or d['rd'] in vivi:", "if d['nome'] == 'LST':"),
     'LST saltata con abilitazione 1': ("if self.cv(e) == 0:", "if self.cv(e) is not None:"),
     'ule come uge': ("return [self.NOT1(lt(b, a))]", "return [self.NOT1(lt(a, b))]"),
 }

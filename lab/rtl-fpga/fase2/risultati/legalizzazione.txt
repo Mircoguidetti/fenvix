@@ -1,4 +1,4 @@
-# Legalizzazione: prove e conteggi (MISURATO, 16/12/2026 03:54 UTC, dopo la review giro 5, partenza ee01817 + correzioni)
+# Legalizzazione: prove e conteggi (MISURATO, 16/12/2026 03:58 UTC, dopo la review giro 6, partenza e070a31 + correzioni)
 
 $ python3 test/test_legalizza.py
 test_legalizza: 8 prove passate
@@ -60,9 +60,13 @@ preso     AND con 0 a sinistra piegato male
 preso     OR con 1...1 a sinistra piegato male
 preso     prodotto parziale saltato a sinistra
 preso     prodotto parziale saltato a destra
+preso     operazioni di costanti non piegate
+preso     piegata male solo con argomenti costanti
+preso     const piegata male
+preso     valori usati tolti come inutili
 preso     LST saltata con abilitazione 1
 preso     ule come uge
-test_guasti_legalizza: 58 guasti, tutti presi
+test_guasti_legalizza: 62 guasti, tutti presi
 
 $ python3 test/piegature_raggiunte.py
 piegature_raggiunte: {'SHL di 0': 0, 'SRA di 0': 0, 'SLICE intera': 0, 'SHR di 0': 1316}
@@ -107,5 +111,5 @@ test_casi_fase1: 33 casi uguali all'interprete, 1 saltati: ['F_LARGO']
 $ python3 conta_legalizza.py /tmp/rifai/piccolo/rocket.fnx /tmp/rifai/grande/rocket.fnx   (FNX-IR della fase 1 rifatto il 16/12, RISULTATI-fase1)
 rocket.fnx sha256 2c58738f9f454910: 14252 operazioni FNX-IR -> 20938 istruzioni FNX-W (1.47 per operazione), 21660 valori, 0.1 s
   MUX 5292, OR 4024, SEQ 1796, SHL 1780, SLICE 1688, AND 1549, SHR 1489, SET 1073, XOR 824, FSHR 763, LLD 163, LST 155, ADD 141, SUB 51, MUL 42, ADDC 34, SUBB 26, SLTU 22, GETC 21, MULH 3, SRA 2
-rocket.fnx sha256 3439282489036165: 35293 operazioni FNX-IR -> 52230 istruzioni FNX-W (1.48 per operazione), 54465 valori, 0.3 s
+rocket.fnx sha256 3439282489036165: 35293 operazioni FNX-IR -> 52230 istruzioni FNX-W (1.48 per operazione), 54465 valori, 0.2 s
   MUX 11968, OR 9987, AND 5272, SLICE 5102, SHL 4172, SHR 3650, SEQ 3333, FSHR 3249, XOR 2622, SET 1065, ADD 464, LLD 343, LST 284, SUB 222, ADDC 155, MUL 98, SUBB 86, SLTU 83, GETC 42, MULH 27, SRA 6

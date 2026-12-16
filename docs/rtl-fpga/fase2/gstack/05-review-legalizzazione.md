@@ -84,3 +84,17 @@ Pre-Landing Review: **NO FINDINGS**. Revisore esterno: **PULITO**, 0 CRITICI, 0 
 Per chiudere la serie, controllo di tutte le condizioni con `or` in `legalizza.py` (`grep " or "`, 7 righe): ogni
 lato di ogni condizione ha ora un guasto che lo separa, compreso il salto dei prodotti parziali con parola 0 (L5,
 2 guasti nuovi, presi). 58 guasti in tutto, tutti presi. Le correzioni vanno al giro 6.
+
+## Giro 6 (passata completa sulle correzioni `ee01817..e070a31`, specialisti + revisore esterno nuovo)
+Pre-Landing Review: 0 CRITICAL, 1 INFORMATIONAL. Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 1 MEDIO, 0 BASSI.
+Tutti e due: la frase del giro 5 "ogni lato di ogni condizione con `or` ha un guasto" era vera per 5 righe su 7, non
+per la riga della piegatura delle costanti né per il lato destro della pulizia dei valori inutili (`d['rd'] in vivi`).
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | esterno MEDIO + specialisti | piegatura delle costanti: togliere la piegatura non era preso (è solo ottimizzazione: il risultato resta giusto) | prova nuova in `prova_costanti` che conta le istruzioni (solo `SET` e la copia); guasti "operazioni di costanti non piegate", "piegata male solo con argomenti costanti", "const piegata male", presi |
+| 2 | esterno MEDIO | pulizia dei valori inutili: il lato `d['rd'] in vivi` senza guasto | guasto "valori usati tolti come inutili", preso |
+
+Il controllo `nome != 'memr'` sulla stessa riga non si può separare: una memoria non è mai fra le costanti (solo
+`legalizza.py:349` scrive `self.costante`, e solo per risultati di operazioni). Scritto in L13. Ora la frase del giro 5
+vale per tutte e 7 le righe, tranne quel controllo di difesa. 62 guasti, tutti presi. Le correzioni vanno al giro 7.
