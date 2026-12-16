@@ -37,6 +37,27 @@ int main(void) {
     for (int i = 0; i < N; i++)
         __atomic_fetch_add(&cont, a[i] & 0xffu, __ATOMIC_SEQ_CST);
     s ^= cont;
+#ifdef FPU
+    /* L4 (idee-fable/LAVORO-COMUNE.md): tratto in virgola mobile, solo con -DFPU (Rocket grande, rv64imafdc,
+     * -ffp-contract=off: un arrotondamento per operazione). Valori da volatile locali (in pila), così il compilatore
+     * non li calcola prima; il controllo è rifatto in Python (prova_rocket.controllo_fpu). */
+    /* costanti e numero di giri ripetuti in prova_rocket.py, controllo_fpu(): cambiarli insieme */
+    volatile double va = 1.1, vb = 2.3, vc = 0.7;
+    volatile float fa = 1.7f, fb = 0.9f, fc = 3.1f;
+    double xd = va;
+    float yf = fa;
+    for (int i = 0; i < 24; i++) {
+        xd = xd * vb + vc;
+        xd = xd / (vb + (double)i);
+        xd = __builtin_sqrt(xd + va) - vc;
+        yf = yf * fb + fc;
+        yf = yf / (fb + (float)i);
+        yf = __builtin_sqrtf(yf + fa) - fc;
+    }
+    union { double d; uint64_t u; } ud = { .d = xd };
+    union { float f; uint32_t u; } uf = { .f = yf };
+    s ^= (uint32_t)ud.u ^ (uint32_t)(ud.u >> 32) ^ uf.u;
+#endif
     MMIO[4] = leggi_mcycle();
     MMIO[5] = leggi_minstret();
     MMIO[1] = s;
