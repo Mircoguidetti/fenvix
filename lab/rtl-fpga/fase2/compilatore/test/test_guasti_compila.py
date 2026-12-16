@@ -1,0 +1,111 @@
+"""Prova delle prove del compilatore: ogni guasto messo apposta in `dividi.py`, `calendario.py` o `compila.py` deve
+far fallire almeno una prova di `test_compila.py` (regola del progetto: nessuna prova senza un errore che prenderebbe).
+
+Uso: /home/claude/strumenti/venv/bin/python test/test_guasti_compila.py   (da compilatore/). Esce con 1 se un guasto
+passa.
+"""
+import os
+import sys
+import types
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, QUI)
+import test_compila as TC  # noqa: E402
+
+FILE = ('dividi', 'calendario', 'compila')          # in ordine: ognuno importa i precedenti
+SORGENTE = {n: open(os.path.join(QUI, '..', n + '.py')).read() for n in FILE}
+
+GUASTI = {
+    # calendario.py
+    'latenza ignorata': ('calendario', "collega(src, chi, L)", "collega(src, chi, 1)"),
+    'invio senza salti': ('calendario', "collega(s, chi, L + s.h + 1)", "collega(s, chi, L + 1)"),
+    'LST prima delle LLD': ('calendario', "            for a in lld[d['mem']]:\n                collega(a, z, 1)",
+                            "            pass"),
+    'ordine delle LST perso': ('calendario', "collega(ultima_lst[d['mem']], z, 1)", "pass"),
+    'padrone prima delle letture': ('calendario', "            collega(r, w, 1)", "            pass"),
+    'copia prima delle letture': ('calendario', "                collega(r, s, 0)", "                pass"),
+    'copia non mandata': ('calendario', "        for c in P.copie[x]:\n            h = salti",
+                          "        for c in []:\n            h = salti"),
+    'invio tolto': ('calendario', "            if src.core == c:\n                collega(src, chi, L)",
+                    "            if True:\n                collega(src, chi, L)"),
+    'collegamenti non controllati': ('calendario', "if usa & collegamenti or arr in arrivi:", "if arr in arrivi:"),
+    'porta di arrivo non controllata': ('calendario', "if usa & collegamenti or arr in arrivi:",
+                                        "if usa & collegamenti:"),
+    'registro riusato troppo presto': ('calendario', "occupati[0][0] <= inizio:", "occupati[0][0] <= inizio + 1:"),
+    'uscita non fissa': ('calendario', "fine = INF if z.scrive in uscite else fine_lettura",
+                         "fine = fine_lettura"),
+    'VCPL senza i salti': ('calendario', "z.t + (L + z.h + 1 if z.tipo", "z.t + (L + 1 if z.tipo"),
+    # dividi.py
+    'catena di riporto divisa': ('dividi', "unisci(k, prod[d['c']])", "pass"),
+    'GETC lontano dal riporto': ('dividi', "unisci(k, prod[d['a']])", "pass"),
+    'memoria divisa': ('dividi', "                    unisci(k, primo_di[d['mem']])", "                    pass"),
+    'memorie oltre W non spostate': ('dividi', "        if not pieni:\n            return dove",
+                                     "        if True:\n            return dove"),
+    'salti solo in x': ('dividi', "return (b % NX - a % NX) % NX + (b // NX - a // NX) % NY",
+                        "return (b % NX - a % NX) % NX"),
+    # compila.py
+    'NOP contato male': ('compila', "out.append(ISA.codifica(tab, 'NOP', n=n))",
+                         "out.append(ISA.codifica(tab, 'NOP', n=n + 1))"),
+    'NOP lungo non spezzato': ('compila', "n = min(z.t - ciclo, NOP_MAX)", "n = z.t - ciclo"),
+    'memorie sovrapposte': ('compila', "membase[m] = uso[c]", "membase[m] = 0"),
+    'parola della voce ignorata': ('compila', "campi['base'] = membase[d['mem']] + d['i']",
+                                   "campi['base'] = membase[d['mem']]"),
+    'copie senza valore iniziale': ('compila', "for c in [Pn.padrone[x]] + Pn.copie[x]:",
+                                    "for c in [Pn.padrone[x]]:"),
+    'copie per parola': ('compila', "copie.append([posto(c, x) if c in Pn.copie[x] else posto(Pn.padrone[x], x) "
+                                    "for x in s['parole']])",
+                         "copie.append([posto(c, x) for x in s['parole'] if c in Pn.copie[x]])"),
+    'costante sbagliata in init': ('compila',
+                                   "            if v:\n                init[c][Pn.reg[(c, x)]] = v\n    cores",
+                                   "            if v:\n                init[c][Pn.reg[(c, x)]] = v ^ 1\n    cores"),
+    'ingresso in un solo posto': ('compila', "for c in sorted(Pn.ingr)\n", "for c in sorted(Pn.ingr)[:1]\n"),
+}
+
+
+def carica(nome, dove, vecchio, nuovo):
+    volte = SORGENTE[dove].count(vecchio)
+    assert volte == 1, f'guasto "{nome}": il testo da cambiare compare {volte} volte in {dove}.py'
+    vecchi = {n: sys.modules.get(n) for n in FILE}
+    try:
+        for n in FILE:
+            mod = types.ModuleType(n)
+            mod.__file__ = os.path.join(QUI, '..', n + '.py')
+            testo = SORGENTE[n].replace(vecchio, nuovo) if n == dove else SORGENTE[n]
+            sys.modules[n] = mod
+            exec(compile(testo, n + '_guasto', 'exec'), mod.__dict__)
+        return sys.modules['compila']
+    finally:
+        for n, m in vecchi.items():
+            sys.modules[n] = m
+
+
+def prove():
+    return [f for n, f in vars(TC).items() if n.startswith('prova_')]
+
+
+def main():
+    giusto = TC.COMP
+    for f in prove():
+        f()
+    persi = []
+    for nome, (dove, vecchio, nuovo) in GUASTI.items():
+        TC.COMP = carica(nome, dove, vecchio, nuovo)
+        preso = False
+        for f in prove():
+            try:
+                f()
+            except Exception:
+                preso = True
+                break
+        print(f'{"preso    " if preso else "NON PRESO"} {nome}', flush=True)
+        if not preso:
+            persi.append(nome)
+    TC.COMP = giusto
+    if persi:
+        print(f'test_guasti_compila: {len(persi)} guasti non presi: {persi}')
+        sys.exit(1)
+    print(f'test_guasti_compila: {len(GUASTI)} guasti, tutti presi')
+
+
+if __name__ == '__main__':
+    main()

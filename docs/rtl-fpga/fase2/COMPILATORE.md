@@ -4,6 +4,32 @@ PROGETTO-fase2 T3, passi 2-7, solo dentro una FPGA (F = 1). Il livello fra FPGA 
 anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori di PROGETTO-fase2.
 
 ## Cosa ha verificato / cosa NON ha verificato
+- **Codice fatto e provato (MISURATO, 16/12, `fase2/risultati/compilatore.txt` e `m-gen.txt`):**
+  `compilatore/dividi.py`, `calendario.py`, `compila.py`, `mgen.py`.
+  - `test_compila.py`, 9 prove: 1.500 circuiti a caso (8 combinazioni di k e L a turno), casi di bordo di C2,
+    registro largo letto a metà (copie per nome intero), legami (riporto, memorie, padrone, registri), tre
+    disposizioni sul toro con lo stesso risultato, due memorie in un core, memorie spostate, memoria troppo grande,
+    attesa più lunga di un `NOP` (VCPL > 65.535);
+  - `test_guasti_compila.py`: 26 guasti messi apposta in `dividi.py`, `calendario.py`, `compila.py`, tutti presi;
+  - `test_compila_fase1.py`: i 34 casi della fase 1 × 8 combinazioni (k = 1, 2, 4, 8; L = 1, 14), 100 cicli, tutti
+    uguali all'interprete (264 compilazioni); `F_LARGO` (registro da 20.000 bit) non sta in 1-32 core per registri o
+    parole di programma e sta in 64 (100 cicli con L = 1, 20 con L = 14, VCPL 281.246);
+  - **M-GEN:** Rocket piccolo in 8 core (toro 3 × 3), 300 cicli uguali all'interprete con il programma scritto su
+    file e riletto, VCPL 7.729 cicli contro il minimo del cammino critico 7.658 (1,009), parole di programma per core
+    al più 2.785 (di cui 188 `NOP`), 210 invii, 31 copie dello stato, al più 839 registri, compilazione 1,2 s.
+- **Cambi rispetto al piano scritto prima del codice, con il motivo (MISURATO):**
+  - il filtro dei k "più di P / 2 istruzioni" era sbagliato: su Rocket a 8 core i `NOP` sono al più 188 per core, non
+    circa 2.549 (le istruzioni sono fitte, i buchi pochi). Ora si salta un k solo se le istruzioni in media per core
+    superano P (allora nessuna divisione sta). Con il filtro vecchio M-GEN usava 16 core invece di 8;
+  - le disposizioni sul toro si provano tutte solo fino a 40.320 (per k = 8 su 3 × 3 sono 362.880: troppo lento per
+    le prove, che compilano migliaia di volte); oltre, scambi a coppie;
+  - un buco più lungo di 65.535 cicli prende più `NOP` (il campo `#n` è da 16 bit): trovato da `F_LARGO`;
+  - KaHyPar 1.3.7 si ferma con un segmentation fault quando non ci sono iperarchi (trovato da un circuito a caso con
+    3 istruzioni indipendenti e k = 2): allora la divisione si fa a mano, bilanciando i pesi;
+  - i guasti si mettono cambiando il testo dei file, come per la legalizzazione (nessun interruttore nel codice).
+- **Da sapere per T8 (non cambia M-GEN):** il VCPL di `F_LARGO` con L = 14 è 281.246 perché il convertitore della
+  fase 1 scrive `comb.parity` (`xorr`) di 20.000 bit come una catena di 19.999 `xor` di un bit (`fase1/fnxir/converti.py:1060`, MISURATO sul FNX-IR: 20.000 `extract` e 19.999 `xor` da 1 bit): un albero darebbe circa 15 livelli.
+  Su Rocket non pesa (VCPL all'1% del minimo).
 - MISURATO (16/12, `lab/rtl-fpga/fase2/analisi/misura_divisione.py`, uscita in `fase2/risultati/misura-divisione.txt`): sul
   FNX-W di Rocket piccolo (20.938 istruzioni, di cui 1.073 `SET`) i vertici della divisione sono 19.507 (gruppo più
   grande 16 istruzioni) e gli iperarchi 19.667. KaHyPar 1.3.7 non modificato, stessa configurazione della fase 1

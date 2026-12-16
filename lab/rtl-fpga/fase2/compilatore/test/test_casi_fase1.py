@@ -39,35 +39,40 @@ def casuali(f, seme):
     return ing
 
 
+def casi_fase1(d):
+    """(nome, FNX-IR) dei casi della fase 1, convertiti nella cartella d (usata anche da test_compila_fase1.py)."""
+    casi = []
+    for nome, (testo, anno) in TM.FIRRTL.items():
+        f_fir = os.path.join(d, nome + '.fir')
+        open(f_fir, 'w').write(testo)
+        f_anno = None
+        if anno:
+            f_anno = os.path.join(d, nome + '.anno.json')
+            json.dump(anno, open(f_anno, 'w'))
+        mlir, _ = converti.mlir_da_firrtl(f_fir, f_anno)
+        casi.append((nome, 'firrtl', mlir))
+    for nome, testo in TM.VERILOG.items():
+        f_v = os.path.join(d, nome + '.v')
+        open(f_v, 'w').write(testo)
+        mlir, _ = converti.mlir_da_verilog([f_v], nome)
+        casi.append((nome, 'verilog', mlir))
+    for w in TO.LARGHEZZE:
+        testo = '\n'.join(r for r in TO.verilog(w).split('\n') if not re.search(r'o_(divu|modu|divs|mods)\b', r))
+        f_v = os.path.join(d, f't{w}.v')
+        open(f_v, 'w').write(testo + '\n')
+        mlir, _ = converti.mlir_da_verilog([f_v], f't{w}')
+        casi.append((f't{w}', 'verilog', mlir))
+    return [(nome, converti.converti_testo(mlir, strada)[0]) for nome, strada, mlir in casi]
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--cicli', type=int, default=300)
     a = p.parse_args()
     esito, saltati = [], []
     with tempfile.TemporaryDirectory() as d:
-        casi = []
-        for nome, (testo, anno) in TM.FIRRTL.items():
-            f_fir = os.path.join(d, nome + '.fir')
-            open(f_fir, 'w').write(testo)
-            f_anno = None
-            if anno:
-                f_anno = os.path.join(d, nome + '.anno.json')
-                json.dump(anno, open(f_anno, 'w'))
-            mlir, _ = converti.mlir_da_firrtl(f_fir, f_anno)
-            casi.append((nome, 'firrtl', mlir))
-        for nome, testo in TM.VERILOG.items():
-            f_v = os.path.join(d, nome + '.v')
-            open(f_v, 'w').write(testo)
-            mlir, _ = converti.mlir_da_verilog([f_v], nome)
-            casi.append((nome, 'verilog', mlir))
-        for w in TO.LARGHEZZE:
-            testo = '\n'.join(r for r in TO.verilog(w).split('\n') if not re.search(r'o_(divu|modu|divs|mods)\b', r))
-            f_v = os.path.join(d, f't{w}.v')
-            open(f_v, 'w').write(testo + '\n')
-            mlir, _ = converti.mlir_da_verilog([f_v], f't{w}')
-            casi.append((f't{w}', 'verilog', mlir))
-        for k, (nome, strada, mlir) in enumerate(casi):
-            f, _rapporto = converti.converti_testo(mlir, strada)
+        casi = casi_fase1(d)
+        for k, (nome, f) in enumerate(casi):
             try:
                 W = T.confronta(f, cicli=a.cicli, ingressi=casuali(f, k))
             except in_fila.ErroreInFila as e:   # non sta in un core: lo prova M-GEN con più core

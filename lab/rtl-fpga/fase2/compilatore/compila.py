@@ -1,0 +1,140 @@
+"""Compilatore dentro una FPGA: FNX-W -> programma per il modello (COMPILATORE.md C1-C4, C6).
+
+compila(W, k=None, L=14) -> (doc, istruzioni, info). Con k = None prova k = 1, 2, 4, 8, ... e tiene il primo che sta
+(P parole di programma, R registri, W parole di memoria per core); salta subito un k se le istruzioni in media per
+core sono più di P (allora nessuna divisione sta: COMPILATORE.md C1, filtro corretto dopo la misura su Rocket).
+Il risultato va a `modello_rif.Programma` o a `modello_rif.scrivi_file`.
+"""
+import collections
+import os
+import sys
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(QUI, '..', 'motore'))
+import isa as ISA  # noqa: E402
+
+from calendario import ErroreCalendario, pianifica  # noqa: E402
+from dividi import ErroreDividi, Grafo, dividi  # noqa: E402
+from legalizza import CAMPI_REG  # noqa: E402
+
+R, P_MAX, W_MAX, NOP_MAX = 2048, 4096, 16384, 65535
+
+
+class ErroreCompila(Exception):
+    pass
+
+
+def _programma(Pn, W, membase, tab):
+    """C6: parole di 64 bit per core, con `NOP #n` nei buchi."""
+    per_core = collections.defaultdict(list)
+    for z in Pn.nodi:
+        per_core[z.core].append(z)
+    prog = {}
+    for c, zs in per_core.items():
+        zs.sort(key=lambda z: z.t)
+        out, ciclo = [], 0
+        for z in zs:
+            while z.t > ciclo:                   # `NOP #n` ha n da 16 bit: un buco lungo prende più NOP
+                n = min(z.t - ciclo, NOP_MAX)
+                out.append(ISA.codifica(tab, 'NOP', n=n))
+                ciclo += n
+            ciclo = z.t + 1
+            g = lambda x: Pn.reg[(c, x)]
+            if z.tipo == 'op':
+                d = W.istr[z.k]
+                campi = {f: v for f, v in d.items() if f not in ('nome', 'rd', 'mem', 'i')}
+                for f in CAMPI_REG:
+                    if f in d:
+                        campi[f] = g(d[f])
+                if 'mem' in d:
+                    campi['base'] = membase[d['mem']] + d['i']
+                if d['rd'] is not None:
+                    campi['rd'] = g(d['rd'])
+                out.append(ISA.codifica(tab, d['nome'], **campi))
+            elif z.tipo == 'invio':
+                out.append(ISA.codifica(tab, 'SEND', core=z.dest, rd=Pn.reg[(z.dest, z.x)], a=g(z.x)))
+            elif z.tipo == 'scrivi':
+                out.append(ISA.codifica(tab, 'OR', rd=g(z.x), a=g(z.legge[0]), b=g(z.legge[0])))
+            else:                                    # copia
+                out.append(ISA.codifica(tab, 'SEND', core=z.dest, rd=Pn.reg[(z.dest, z.x)], a=g(z.legge[0])))
+        prog[(0, c)] = out
+    return prog
+
+
+def compila_k(W, k, L=14, tab=None, disposizione='migliore'):
+    tab = tab or ISA.leggi_tabella()
+    div = dividi(W, k, W_MAX, disposizione=disposizione)
+    Pn = pianifica(W, div, L)
+    membase, uso = {}, collections.Counter()
+    memorie = {}
+    for m, d in W.memorie.items():
+        c = div.mem_core[m]
+        membase[m] = uso[c]
+        uso[c] += d['P'] * d['n']
+        memorie[d['nome']] = {'fpga': 0, 'core': c, 'base': membase[m], 'parole_per_voce': d['n'],
+                              'profondita': d['P'], 'w': d['w']}
+    if max(uso.values(), default=0) > W_MAX:
+        raise ErroreCompila(f'memoria locale oltre {W_MAX} parole')
+    prog = _programma(Pn, W, membase, tab)
+    lunghe = {c: len(p) for c, p in prog.items() if len(p) > P_MAX}
+    if lunghe:
+        raise ErroreCompila(f'programmi oltre {P_MAX} parole: {lunghe}')
+    init = collections.defaultdict(dict)                 # core -> registro -> valore
+    for s in W.stato.values():
+        for j, x in enumerate(s['parole']):
+            v = (s['init'] >> (16 * j)) & 0xFFFF
+            for c in [Pn.padrone[x]] + Pn.copie[x]:
+                if v:
+                    init[c][Pn.reg[(c, x)]] = v
+    for c, cs in Pn.cost.items():
+        for x, v in cs.items():
+            if v:
+                init[c][Pn.reg[(c, x)]] = v
+    cores = set(c for _f, c in prog) | set(init) | set(Pn.ingr) | {d['core'] for d in memorie.values()}
+    cores |= set(Pn.padrone.values()) | set(Pn.posto_uscita.values())
+
+    def posto(c, x):
+        return [0, c, Pn.reg[(c, x)]]
+    registri = {}
+    for s in W.stato.values():
+        padrone = [posto(Pn.padrone[x], x) for x in s['parole']]
+        copie = []
+        for c in sorted({c for x in s['parole'] for c in Pn.copie[x]}):
+            copie.append([posto(c, x) if c in Pn.copie[x] else posto(Pn.padrone[x], x) for x in s['parole']])
+        registri[s['nome']] = {'w': s['w'], 'padrone': padrone, 'copie': copie}
+    ingressi = {}
+    for d in W.ingressi.values():
+        ingressi[d['nome']] = {'w': d['w'], 'parole': [[[0, c, Pn.reg[(c, x)]] for c in sorted(Pn.ingr)
+                                                        if x in Pn.ingr[c]] for x in d['parole']]}
+    uscite = {n: {'w': w, 'parole': [posto(Pn.posto_uscita[x], x) for x in xs]} for n, w, xs in W.uscite}
+    doc = {'isa': 1, 'F': 1, 'NX': div.NX, 'NY': div.NY, 'R': R, 'W': max(max(uso.values(), default=1), 1),
+           'P': P_MAX, 'L': L, 'vcpl': Pn.vcpl,
+           'core': [{'fpga': 0, 'core': c, 'init': sorted([r, v] for r, v in init[c].items()), 'tabella': [0] * 32}
+                    for c in sorted(cores)],
+           'registri': registri, 'ingressi': ingressi, 'uscite': uscite, 'memorie': memorie}
+    conta = collections.Counter(z.tipo for z in Pn.nodi)
+    nop = {c: sum(1 for p in prog[(0, c)] if (p >> 59) == 0) for _f, c in prog}
+    info = {'k': k, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'km1': div.km1, 'kahypar_s': div.secondi,
+            'istruzioni': {c: len(p) for (_f, c), p in prog.items()}, 'nop': nop,
+            'invii': conta['invio'], 'copie': conta['copia'], 'scritture_padrone': conta['scrivi'],
+            'registri': dict(Pn.registri_usati)}
+    return doc, prog, info
+
+
+def compila(W, k=None, L=14, tab=None, disposizione='migliore'):
+    if k is not None:
+        return compila_k(W, k, L, tab, disposizione)
+    errori, k = [], 1
+    pesi = sum(Grafo(W).pesi)
+    while k <= 2048:
+        if pesi > k * P_MAX:
+            errori.append((k, f'in media più di {P_MAX} istruzioni per core'))
+        else:
+            try:
+                doc, prog, info = compila_k(W, k, L, tab, disposizione)
+                info['scartati'] = errori
+                return doc, prog, info
+            except (ErroreCompila, ErroreCalendario, ErroreDividi) as e:
+                errori.append((k, str(e)[:200]))
+        k *= 2
+    raise ErroreCompila(f'nessun k sta: {errori}')

@@ -1,0 +1,176 @@
+"""Prove del compilatore dentro una FPGA (COMPILATORE.md §3): FNX-IR legalizzato, compilato in k core, eseguito nel
+modello di riferimento (che si ferma a ogni regola dell'ISA violata: letture in volo, due effetti in volo, collisioni
+sulla rete, porta di arrivo, VCPL, copie diverse dal padrone) e confrontato a ogni ciclo con l'interprete.
+
+Uso (KaHyPar è nel venv della fase 1): /home/claude/strumenti/venv/bin/python test/test_compila.py   (da compilatore/).
+"""
+import os
+import random
+import sys
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, QUI)
+import test_legalizza as T  # noqa: E402  (mette compilatore/, motore/ e fase1/fnxir nel percorso)
+import compila  # noqa: E402
+import interprete  # noqa: E402
+import modello_rif  # noqa: E402
+
+COMP = compila             # test_guasti_compila.py lo sostituisce con un compilatore guasto
+COMBINAZIONI = [(k, L) for k in (1, 2, 4, 8) for L in (1, 14)]
+
+
+def confronta(f, k, L, cicli=6, ingressi=None, disposizione='migliore'):
+    """compila f in k core, lo esegue nel modello e nell'interprete; si ferma alla prima differenza."""
+    W = T.LEG.legalizza(f)
+    doc, prog, info = COMP.compila(W, k=k, L=L, tab=T.TAB, disposizione=disposizione)
+    m = modello_rif.Macchina(modello_rif.Programma(doc, prog, T.TAB))
+    rif = interprete.Interprete(f)
+    for c in range(cicli):
+        val = ingressi(c) if ingressi else {n: T.valore(w) for _i, n, w in f.ingressi}
+        rif.imposta(val)
+        atteso = rif.valuta()
+        rif.fronte()
+        if val:
+            m.scrivi_ingressi(val)
+        s = m.vcycle()
+        assert s['uscite'] == atteso, f'k={k} L={L} ciclo {c}: uscite {s["uscite"]} invece di {atteso}'
+        for n, v in rif.stato().items():
+            got = s['registri'].get(n, s['memorie'].get(n))
+            assert got == v, f'k={k} L={L} ciclo {c}: {n} = {got} invece di {v}'
+    return W, doc, info
+
+
+def prova_circuiti_a_caso():
+    # i 1.500 circuiti di test_legalizza.py, ognuno con una delle 8 combinazioni (k, L) a turno
+    r = random.Random(11)
+    for i in range(1500):
+        k, L = COMBINAZIONI[i % 8]
+        confronta(T.circuito_a_caso(r), k, L)
+
+
+def prova_bordi():
+    for k, L in COMBINAZIONI:
+        f = T.nuovo()
+        a = f.ingresso('a', 20)
+        f.ingresso('muto', 5)                                       # ingresso che nessuno legge
+        r1 = f.registro('r1', 20, 0x12345)
+        f.prossimo(r1, f.op('const', 20, [], [0xABCDE]))            # next costante
+        r2 = f.registro('r2', 20, 7)
+        f.prossimo(r2, a)                                           # next = ingresso
+        m = f.memoria('m', 16, 4, 'm')                              # memoria mai usata
+        assert m is not None
+        f.uscita('k', f.op('const', 20, [], [0x54321]))             # uscita costante
+        f.uscita('a', a)                                            # uscita = ingresso
+        f.uscita('s', f.op('add', 20, [r1, r2]))
+        confronta(f, k, L, cicli=5)
+
+
+def prova_registro_largo_letto_a_meta():
+    # un registro da 64 bit di cui altri core leggono solo una parola: la copia si completa con il padrone (C2)
+    copie = 0
+    for k, L in COMBINAZIONI:
+        f = T.nuovo()
+        r = f.registro('r', 64, 0x0123456789ABCDEF)
+        f.prossimo(r, f.op('add', 64, [r, f.op('const', 64, [], [0x10001])]))
+        b = f.ingresso('b', 16)
+        for j in range(4):
+            f.uscita(f'o{j}', f.op('xor', 16, [f.op('extract', 16, [r], [16 * j]), b]))
+        _W, doc, _i = confronta(f, k, L, cicli=6)
+        copie += sum(len(v['copie']) for v in doc['registri'].values())
+    assert copie > 0, 'nessuna copia: la prova non prova le copie per nome intero'
+
+
+def prova_legami():
+    # catene di riporto e memorie mai divise, una sola scrittura del padrone per parola di stato, registri ≤ 2.048
+    r = random.Random(5)
+    for i in range(300):
+        f = T.circuito_a_caso(r)
+        W = T.LEG.legalizza(f)
+        k = (2, 4, 8)[i % 3]
+        div = COMP.dividi(W, k)
+        prod = {d['rd']: j for j, d in enumerate(W.istr) if d['rd'] is not None}
+        mem = {}
+        for j, d in enumerate(W.istr):
+            if d['nome'] in ('ADDC', 'SUBB'):
+                assert div.core[j] == div.core[prod[d['c']]], 'catena di riporto divisa'
+            if d['nome'] == 'GETC':
+                assert div.core[j] == div.core[prod[d['a']]], 'GETC lontano dal suo riporto'
+            if 'mem' in d:
+                assert mem.setdefault(d['mem'], div.core[j]) == div.core[j], 'memoria divisa'
+                assert div.mem_core[d['mem']] == div.core[j], 'memoria lontana dalle sue LLD/LST'
+        _doc, _prog, info = COMP.compila(W, k=k, L=3, tab=T.TAB)
+        assert info['scritture_padrone'] == sum(len(s['parole']) for s in W.stato.values())
+        assert max(info['registri'].values(), default=0) <= 2048
+
+
+def prova_disposizioni():
+    # il risultato non dipende da dove stanno i pezzi sul toro (C1-bis è qualità, non correttezza)
+    r = random.Random(23)
+    for i in range(60):
+        f = T.circuito_a_caso(r)
+        for disp in ('in fila', 'a caso', 'migliore'):
+            confronta(f, 8, 3, disposizione=disp)
+
+
+def prova_memoria_troppo_grande():
+    f = T.nuovo()
+    for j in range(3):
+        m = f.memoria(f'm{j}', 16, 10000, f'm{j}')
+        f.uscita(f'q{j}', f.op('memr', 16, [m, f.ingresso(f'a{j}', 16)]))
+    try:
+        COMP.compila(T.LEG.legalizza(f), k=1, L=3, tab=T.TAB)
+    except (COMP.ErroreCompila, COMP.ErroreDividi):
+        pass
+    else:
+        raise AssertionError('30.000 parole di memoria accettate in un core da 16.384')
+    confronta(f, 4, 3, cicli=3)                                    # con 4 core stanno: le memorie si spostano
+
+
+def prova_due_memorie_in_un_core():
+    # due memorie nello stesso core: basi diverse, nessuna sovrapposizione (il modello la controlla)
+    for k, L in COMBINAZIONI:
+        f = T.nuovo()
+        for j, (w, P) in enumerate(((16, 5), (33, 3))):
+            m = f.memoria(f'm{j}', w, P, f'm{j}')
+            f.scrivi(m, f.ingresso(f'e{j}', 1), f.ingresso(f'i{j}', 3), f.ingresso(f'd{j}', w))
+            f.uscita(f'q{j}', f.op('memr', w, [m, f.ingresso(f'a{j}', 3)]))
+        confronta(f, k, L, cicli=12)
+
+
+def prova_memorie_spostate():
+    # C1: se KaHyPar mette troppe memorie in un pezzo, le più piccole vanno nei pezzi con meno memoria
+    f = T.nuovo()
+    for j in range(3):
+        m = f.memoria(f'm{j}', 16, 10000, f'm{j}')
+        f.uscita(f'q{j}', f.op('memr', 16, [m, f.ingresso(f'a{j}', 16)]))
+    W = T.LEG.legalizza(f)
+    D = COMP.dividi.__globals__
+    g = D['Grafo'](W)
+    pezzo = [0] * len(g.pesi)                                       # tutto nel pezzo 0, come una divisione cattiva
+    dove = D['_memorie'](W, g, pezzo, 4, 16384)
+    uso = {}
+    for m, p in dove.items():
+        uso[p] = uso.get(p, 0) + W.memorie[m]['P'] * W.memorie[m]['n']
+        assert pezzo[g.memoria_di[m]] == p, 'memoria spostata senza le sue LLD/LST'
+    assert max(uso.values()) <= 16384, f'memorie non spostate: {uso}'
+
+
+def prova_attesa_lunga():
+    # una catena di 7.000 XOR in 4 core con L = 14: l'ultimo core aspetta più di 65.535 cicli, che non stanno in un
+    # solo `NOP #n` (n da 16 bit): il buco si spezza in più NOP
+    f = T.nuovo()
+    c, b = f.ingresso('a', 16), f.ingresso('b', 16)
+    for i in range(7000):
+        c = f.op('xor', 16, [c, b if i % 2 else f.ingresso(f'x{i}', 16) if i < 7 else b])
+    f.uscita('o', c)
+    _W, _doc, info = confronta(f, 4, 14, cicli=2)
+    assert info['vcpl'] > 65535, info['vcpl']
+
+
+if __name__ == '__main__':
+    n = 0
+    for nome, fn in list(globals().items()):
+        if nome.startswith('prova_'):
+            fn()
+            n += 1
+    print(f'test_compila: {n} prove passate')

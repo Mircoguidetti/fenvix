@@ -1,0 +1,102 @@
+"""Traguardo M-GEN (PROGETTO-fase2, "Ordine dei lavori"; COMPILATORE.md §3): un chip FNX-IR compilato con il k più
+piccolo che sta, scritto su file (JSON + binario, ISA §8), riletto ed eseguito nel modello Python di riferimento,
+uguale all'interprete della fase 1 a ogni ciclo (uscite, registri, memorie, copie).
+
+Ingressi come `fase1/prova_rocket.py`: `reset` alto nei primi 20 cicli e di nuovo per 20 cicli a metà prova, gli
+altri ingressi (se ci sono) a caso con seme fisso.
+Uso (KaHyPar è nel venv): /home/claude/strumenti/venv/bin/python mgen.py FILE.fnx [--cicli N] [--L 14] [--k K]
+"""
+import argparse
+import collections
+import hashlib
+import os
+import random
+import resource
+import sys
+import tempfile
+import time
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, QUI)
+sys.path.insert(0, os.path.join(QUI, '..', 'motore'))
+sys.path.insert(0, os.path.join(QUI, '..', '..', 'fase1', 'fnxir'))
+import compila  # noqa: E402
+import fnx  # noqa: E402
+import interprete  # noqa: E402
+import isa as ISA  # noqa: E402
+import legalizza  # noqa: E402
+import modello_rif  # noqa: E402
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('fnx')
+    p.add_argument('--cicli', type=int, default=300)
+    p.add_argument('--L', type=int, default=14)
+    p.add_argument('--k', type=int, default=None)
+    a = p.parse_args()
+    testo = open(a.fnx).read()
+    print(f'chip {a.fnx}, sha256 {hashlib.sha256(testo.encode()).hexdigest()[:16]}, L = {a.L}, {a.cicli} cicli')
+    t0 = time.time()
+    f = fnx.leggi_testo(testo)
+    W = legalizza.legalizza(f)
+    t1 = time.time()
+    tab = ISA.leggi_tabella()
+    doc, prog, info = compila.compila(W, k=a.k, L=a.L, tab=tab)
+    t2 = time.time()
+    with tempfile.TemporaryDirectory() as d:
+        nome = os.path.join(d, 'chip')
+        modello_rif.scrivi_file(nome, doc, prog, tab)
+        byte = os.path.getsize(nome + '.fnxp.bin') + os.path.getsize(nome + '.fnxp.json')
+        m = modello_rif.Macchina(modello_rif.Programma.da_file(nome, tab))
+    rif = interprete.Interprete(f)
+    r = random.Random(1)
+    altri = [(n, w) for _i, n, w in f.ingressi if n != 'reset']
+    meta = a.cicli // 2
+    t3 = time.time()
+    for c in range(a.cicli):
+        val = {n: r.getrandbits(w) for n, w in altri}
+        if any(n == 'reset' for _i, n, _w in f.ingressi):
+            val['reset'] = 1 if c < 20 or meta <= c < meta + 20 else 0
+        rif.imposta(val)
+        atteso = rif.valuta()
+        rif.fronte()
+        if val:
+            m.scrivi_ingressi(val)
+        s = m.vcycle()
+        if s['uscite'] != atteso:
+            raise SystemExit(f'ciclo {c}: uscite diverse')
+        for n, v in rif.stato().items():
+            if s['registri'].get(n, s['memorie'].get(n)) != v:
+                raise SystemExit(f'ciclo {c}: {n} diverso')
+    t4 = time.time()
+    ist, nop, reg = info['istruzioni'], info['nop'], info['registri']
+    minimo = cammino(W) * a.L
+    print(f'legalizzazione: {len(f.nodi)} operazioni FNX-IR -> {len(W.istr)} istruzioni FNX-W, {t1 - t0:.1f} s')
+    print(f'compilazione: k = {info["k"]} (toro {info["NX"]} x {info["NY"]}), k scartati {info["scartati"]}, '
+          f'KaHyPar km1 {info["km1"]} in {info["kahypar_s"]:.1f} s, in tutto {t2 - t1:.1f} s')
+    print(f'VCPL {info["vcpl"]} cicli del core; minimo del cammino critico {minimo} ({cammino(W)} istruzioni x L), '
+          f'rapporto {info["vcpl"] / minimo:.3f}')
+    print(f'parole di programma per core: max {max(ist.values())}, min {min(ist.values())}, in tutto '
+          f'{sum(ist.values())}; di cui NOP: max {max(nop.values())}, in tutto {sum(nop.values())}')
+    print(f'invii {info["invii"]}, copie dello stato {info["copie"]}, scritture del padrone '
+          f'{info["scritture_padrone"]}; registri per core max {max(reg.values())}')
+    print(f'file del programma: {byte} byte (JSON + binario), riletto con da_file')
+    print(f'{a.cicli} cicli uguali all\'interprete (uscite, registri, memorie; copie controllate dal modello), '
+          f'{t4 - t3:.1f} s')
+    print(f'memoria massima del processo: {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6:.2f} GB')
+
+
+def cammino(W):
+    """cammino critico in istruzioni FNX-W senza le SET (le costanti sono in init, COMPILATORE.md C1)."""
+    prod = {d['rd']: k for k, d in enumerate(W.istr) if d['rd'] is not None}
+    prof = collections.defaultdict(int)
+    for k, d in enumerate(W.istr):
+        if d['nome'] == 'SET':
+            continue
+        prof[k] = 1 + max([prof[prod[d[c]]] for c in legalizza.CAMPI_REG if c in d and d[c] in prod], default=0)
+    return max(prof.values(), default=1)
+
+
+if __name__ == '__main__':
+    main()
