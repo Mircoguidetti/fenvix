@@ -138,6 +138,11 @@ Rifatti da lui: `misura_limite_rete.py` per k = 8, 32, 64 (limiti 1.284, 1.397, 
 
 Le correzioni vanno al giro 6 (revisore nuovo).
 
+## Giro 6: revisore esterno nuovo: PULITO, 0 rilievi
+Rifatti: `misura_limite_rete.py` e `misura_senza_rete.py` per k = 8, 32, 64 (1.284 / 1.397 / 1.516; 1.246 per tutti;
+fine su `scrivi`; 1.232 sugli `op`); controllato su `calendario.py:92-102` che lo script tolga solo il costo della
+rete. **Piano chiuso:** si scrive il codice di C0, poi C5a, poi C5.
+
 ## GSTACK REVIEW REPORT
 | Review | Trigger | Why | Runs | Status | Findings |
 |--------|---------|-----|------|--------|----------|
@@ -148,6 +153,6 @@ Le correzioni vanno al giro 6 (revisore nuovo).
 | DX Review | `/plan-devex-review` | Developer experience gaps | 0 | — | — |
 
 - **OUTSIDE COVERAGE:** Codex non installato; voce nativa (Claude) completata con VERDICT FINDINGS.
-- **VERDICT:** ENG applicata; il piano corretto va al revisore esterno nuovo (giro 2) prima del codice.
+- **VERDICT:** ENG applicata; piano corretto e riletto da revisori nuovi in 5 giri, l'ultimo (giro 6) senza rilievi.
 
 NO UNRESOLVED DECISIONS
