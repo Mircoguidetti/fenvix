@@ -1,0 +1,36 @@
+q = 1.1779 = (lavoro totale con copie / senza) 1.1773 x (squilibrio fra FPGA) 1.0005
+logica copiata sulle operazioni: 18.62%  (il rapporto dice 18,6%)
+modo 1: C = 25.06 us, T_V = 107.87 us
+modo 2 (Fable): C = 25.08 us, T_V = 108.04 us
+
+[modo 1]
+  L=2 us: quota dello scambio 7.4%; in coda 3.99x; nascosto 4.30x
+  L=10 us: quota dello scambio 28.5%; in coda 3.08x; nascosto 4.30x
+  tetto con L = 0: 4.30x
+  FireAxe via CPU host, L = 37,9 us (1/26,4 kHz): 1.71x
+  S2 f=10%, L=2: 4.39x
+  S2 f=20%, L=2: 4.89x
+  S3 conto di Fable: C = 18.84 us -> 5.18x con L=2 in coda
+  S3 corretto (senza copie, squilibrio 1,05): C = 22.34 us -> 4.43x con L=2 in coda, 3.34x con L=10 in coda, 4.83x nascosto
+  S3 senza copie con squilibrio misurato 1.0005: C = 21.29 us -> 4.63x con L=2 in coda, 3.45x con L=10 in coda, 5.07x nascosto
+  somma sovrapposizione + S3 a meta' + S2 f=10% (conto di Fable per S3): C = 19.75 us -> 5.46x
+  somma sovrapposizione + S3 a meta' + S2 f=10% (S3 corretto, squilibrio 1,05): C = 21.33 us -> 5.06x
+
+[modo 2]
+  L=2 us: quota dello scambio 7.4%; in coda 3.99x; nascosto 4.31x
+  L=10 us: quota dello scambio 28.5%; in coda 3.08x; nascosto 4.31x
+  tetto con L = 0: 4.31x
+  FireAxe via CPU host, L = 37,9 us (1/26,4 kHz): 1.72x
+  S2 f=10%, L=2: 4.40x
+  S2 f=20%, L=2: 4.90x
+  S3 conto di Fable: C = 18.85 us -> 5.18x con L=2 in coda
+  S3 corretto (senza copie, squilibrio 1,05): C = 22.35 us -> 4.44x con L=2 in coda, 3.34x con L=10 in coda, 4.83x nascosto
+  S3 senza copie con squilibrio misurato 1.0005: C = 21.30 us -> 4.64x con L=2 in coda, 3.45x con L=10 in coda, 5.07x nascosto
+  somma sovrapposizione + S3 a meta' + S2 f=10% (conto di Fable per S3): C = 19.77 us -> 5.47x
+  somma sovrapposizione + S3 a meta' + S2 f=10% (S3 corretto, squilibrio 1,05): C = 21.34 us -> 5.06x
+
+[modo 3, frequenze in serie]
+  D ribilanciato: 3.99x con L=2, 3.08x con L=10, 4.30x nascosto
+  S3 squilibrio 1,05: 4.43x con L=2, 3.34x con L=10, 4.83x nascosto
+  S3 squilibrio misurato: 4.63x con L=2, 3.45x con L=10, 5.07x nascosto
+  somma corretta (nascosto, S3 a meta', S2 f=10%): 5.06x
