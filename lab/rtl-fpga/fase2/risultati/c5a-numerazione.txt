@@ -1,0 +1,20 @@
+# C5a: stesso grafo bilanciato (cammino 88, 18.687 istruzioni), due numerazioni dei valori, k = 32 (MISURATO, 16/12/2026 07:39 UTC)
+# 1) script del revisore del piano (valori nuovi da max(rd)+1, argomenti nell'ordine di uscita dalla coda):
+$ venv/python analisi/misura_bilancia_k.py /tmp/c0/rocket2/rocket.fnx --k 32 --cicli 20 --senza-bilancia
+istruzioni 18687 -> 18687 cammino 88
+legalizzazione: 12477 operazioni FNX-IR -> 18687 istruzioni FNX-W; alberi bilanciati (C5a): no (--senza-bilancia); 18687 istruzioni, 0.2 s
+compilazione: k = 32 (toro 6 x 6), k scartati nessuno: k dato, VCPL dei k provati nessuno: k dato, KaHyPar km1 765 in 2.2 s, in tutto 2.8 s
+VCPL 1673 cicli del core; minimo del cammino critico 1232 (88 istruzioni x L), rapporto 1.358
+20 cicli uguali all'interprete (uscite, registri, memorie; copie controllate dal modello), 0.7 s
+# 2) compilatore/bilancia.py (valori nuovi in coda a W.origine, argomenti in ordine a <= b):
+$ venv/python compilatore/mgen.py /tmp/c0/rocket2/rocket.fnx --k 32 --cicli 20
+legalizzazione: 12477 operazioni FNX-IR -> 18687 istruzioni FNX-W; alberi bilanciati (C5a): 731; 18687 istruzioni, 0.2 s
+compilazione: k = 32 (toro 6 x 6), k scartati nessuno: k dato, VCPL dei k provati nessuno: k dato, KaHyPar km1 765 in 2.4 s, in tutto 3.0 s
+VCPL 1929 cicli del core; minimo del cammino critico 1232 (88 istruzioni x L), rapporto 1.566
+20 cicli uguali all'interprete (uscite, registri, memorie; copie controllate dal modello), 1.1 s
+# 3) script del revisore con la regola di k nuova (tutti i k fino a 256):
+$ venv/python analisi/misura_bilancia_k.py /tmp/c0/rocket2/rocket.fnx --cicli 20 --senza-bilancia
+compilazione: k = 32 (toro 6 x 6), k scartati [(1, 'in media più di 4096 istruzioni per core'), (2, 'in media più di 4096 istruzioni per core'), (4, 'in media più di 4096 istruzioni per core')], VCPL dei k provati {8: 2827, 16: 2130, 32: 1673, 64: 1687, 128: 1631, 256: 1819}, KaHyPar km1 765 in 2.2 s, in tutto 94.4 s
+VCPL 1673 cicli del core; minimo del cammino critico 1232 (88 istruzioni x L), rapporto 1.358
+20 cicli uguali all'interprete (uscite, registri, memorie; copie controllate dal modello), 0.9 s
+# con compilatore/bilancia.py la stessa regola dà k = 128, VCPL 1616 (VCPL dei k provati {8: 2846, 16: 2183, 32: 1929, 64: 1724, 128: 1616, 256: 1692}: risultati/m-gen.txt)

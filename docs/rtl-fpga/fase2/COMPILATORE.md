@@ -42,6 +42,22 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
   piccolo e grande tutti gli array letti per indice hanno 2^bit elementi (29 letture nel piccolo: 4, 8, 16, 32, 512
   elementi; 79 nel grande, anche 128: MISURATO sull'MLIR di firtool, `fase2/risultati/misura-array.txt`), e
   convertendoli l'avviso non scatta.
+- **C5a fatto (MISURATO, 16/12; `compilatore/bilancia.py`, regola di k in `compila.py`; `fase2/risultati/
+  compilatore.txt`, `m-gen.txt`, `c5a-numerazione.txt`):** `test_compila.py` 13 prove (nuove: bilanciamento diretto,
+  regola di k; i 1.500 circuiti a caso con il bilanciamento a giri alterni, 78 alberi rifatti); `test_guasti_compila.py`
+  37 guasti presi (nuovi: 5 in `bilancia.py`, 2 nella regola di k); casi della fase 1: 35 casi, 275 compilazioni
+  uguali all'interprete, metà con il bilanciamento. Cammino critico 88 (piccolo) e 125 (grande), come la misura.
+  **M-GEN:** Rocket piccolo k = 128, VCPL **1.616** (4,8 volte meno di 7.729; rapporto con il cammino × L 1,31),
+  300 cicli uguali; **Rocket grande** (FNX-IR con C0) k = 128, VCPL **1.918** (rapporto 1,10), 100 cicli uguali
+  all'interprete, compilazione 107 s. La regola di k compila tutti i k fino a 256: 75 s sul piccolo.
+  **Trovato facendolo (MISURATO, `c5a-numerazione.txt`):** lo stesso grafo bilanciato con un'altra numerazione dei
+  valori e un altro ordine degli argomenti (lo script del revisore del piano) dà a k = 32 VCPL 1.673 invece di 1.929,
+  con la stessa divisione (km1 765); con la regola di k quello sceglie k = 32 (1.673), `bilancia.py` k = 128 (1.616).
+  Quindi il calendario a lista è sensibile a dettagli che non contano (circa 15% a k = 32): è la voce C della
+  sezione 5 (calendario con priorità alla rete), già indicata sopra come il pezzo più grande che resta; non un difetto
+  di C5a (le due versioni sono uguali all'interprete e hanno lo stesso cammino).
+  *Deciso da Claude, da rivedere:* non scegliere l'ordine degli argomenti sul risultato di una misura (sarebbe
+  adattarsi al rumore); lo sistema la voce C.
 - **Cambi rispetto al piano scritto prima del codice, con il motivo (MISURATO):**
   - il filtro dei k "più di P / 2 istruzioni" era sbagliato: su Rocket a 8 core i `NOP` sono al più 188 per core, non
     circa 2.549 (le istruzioni sono fitte, i buchi pochi). Ora si salta un k solo se le istruzioni in media per core

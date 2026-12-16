@@ -1,10 +1,12 @@
-"""Traguardo M-GEN (PROGETTO-fase2, "Ordine dei lavori"; COMPILATORE.md §3): un chip FNX-IR compilato con il k più
-piccolo che sta, scritto su file (JSON + binario, ISA §8), riletto ed eseguito nel modello Python di riferimento,
+"""Traguardo M-GEN (PROGETTO-fase2, "Ordine dei lavori"; COMPILATORE.md §3): un chip FNX-IR legalizzato, con gli
+alberi bilanciati (C5a, `--senza-bilancia` per toglierli), compilato con il k scelto da `compila` (C5a: il più piccolo
+con VCPL al più 1,05 volte il migliore fino a `--k-max`), scritto su file (JSON + binario, ISA §8), riletto ed eseguito nel modello Python di riferimento,
 uguale all'interprete della fase 1 a ogni ciclo (uscite, registri, memorie, copie).
 
 Ingressi come `fase1/prova_rocket.py`: `reset` alto nei primi 20 cicli e di nuovo per 20 cicli a metà prova, gli
 altri ingressi (se ci sono) a caso con seme fisso.
 Uso (KaHyPar è nel venv): /home/claude/strumenti/venv/bin/python mgen.py FILE.fnx [--cicli N] [--L 14] [--k K]
+    [--k-max 256] [--senza-bilancia]
 """
 import argparse
 import collections
@@ -20,6 +22,7 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, QUI)
 sys.path.insert(0, os.path.join(QUI, '..', 'motore'))
 sys.path.insert(0, os.path.join(QUI, '..', '..', 'fase1', 'fnxir'))
+import bilancia  # noqa: E402
 import compila  # noqa: E402
 import fnx  # noqa: E402
 import interprete  # noqa: E402
@@ -34,15 +37,21 @@ def main():
     p.add_argument('--cicli', type=int, default=300)
     p.add_argument('--L', type=int, default=14)
     p.add_argument('--k', type=int, default=None)
+    p.add_argument('--k-max', type=int, default=compila.K_MAX)
+    p.add_argument('--senza-bilancia', action='store_true')
     a = p.parse_args()
     testo = open(a.fnx).read()
     print(f'chip {a.fnx}, sha256 {hashlib.sha256(testo.encode()).hexdigest()[:16]}, L = {a.L}, {a.cicli} cicli')
     t0 = time.time()
     f = fnx.leggi_testo(testo)
     W = legalizza.legalizza(f)
+    n_leg = len(W.istr)
+    bil = None
+    if not a.senza_bilancia:
+        W, bil = bilancia.bilancia(W)
     t1 = time.time()
     tab = ISA.leggi_tabella()
-    doc, prog, info = compila.compila(W, k=a.k, L=a.L, tab=tab)
+    doc, prog, info = compila.compila(W, k=a.k, L=a.L, tab=tab, k_max=a.k_max)
     t2 = time.time()
     with tempfile.TemporaryDirectory() as d:
         nome = os.path.join(d, 'chip')
@@ -72,8 +81,10 @@ def main():
     t4 = time.time()
     ist, nop, reg = info['istruzioni'], info['nop'], info['registri']
     minimo = cammino(W) * a.L
-    print(f'legalizzazione: {len(f.nodi)} operazioni FNX-IR -> {len(W.istr)} istruzioni FNX-W, {t1 - t0:.1f} s')
+    print(f'legalizzazione: {len(f.nodi)} operazioni FNX-IR -> {n_leg} istruzioni FNX-W; alberi bilanciati (C5a): '
+          f'{bil["alberi"] if bil else "no (--senza-bilancia)"}; {len(W.istr)} istruzioni, {t1 - t0:.1f} s')
     print(f'compilazione: k = {info["k"]} (toro {info["NX"]} x {info["NY"]}), k scartati {info.get("scartati", "nessuno: k dato")}, '
+          f'VCPL dei k provati {info.get("provati", "nessuno: k dato")}, '
           f'KaHyPar km1 {info["km1"]} in {info["kahypar_s"]:.1f} s, in tutto {t2 - t1:.1f} s')
     print(f'VCPL {info["vcpl"]} cicli del core; minimo del cammino critico {minimo} ({cammino(W)} istruzioni x L), '
           f'rapporto {info["vcpl"] / minimo:.3f}')

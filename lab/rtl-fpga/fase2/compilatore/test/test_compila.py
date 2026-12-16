@@ -12,17 +12,22 @@ import sys
 QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, QUI)
 import test_legalizza as T  # noqa: E402  (mette compilatore/, motore/ e fase1/fnxir nel percorso)
+import bilancia  # noqa: E402
 import compila  # noqa: E402
 import interprete  # noqa: E402
 import modello_rif  # noqa: E402
 
 COMP = compila             # test_guasti_compila.py lo sostituisce con un compilatore guasto
+BIL = bilancia             # e anche il bilanciamento (C5a)
 COMBINAZIONI = [(k, L) for k in (1, 2, 4, 8) for L in (1, 14)]
 
 
-def confronta(f, k, L, cicli=6, ingressi=None, disposizione='migliore'):
-    """compila f in k core, lo esegue nel modello e nell'interprete; si ferma alla prima differenza."""
+def confronta(f, k, L, cicli=6, ingressi=None, disposizione='migliore', bil=False):
+    """compila f in k core (con bil: dopo il bilanciamento C5a), lo esegue nel modello e nell'interprete; si ferma
+    alla prima differenza."""
     W = T.LEG.legalizza(f)
+    if bil:
+        W, _info = BIL.bilancia(W)
     doc, prog, info = COMP.compila(W, k=k, L=L, tab=T.TAB, disposizione=disposizione)
     m = modello_rif.Macchina(modello_rif.Programma(doc, prog, T.TAB))
     rif = interprete.Interprete(f)
@@ -42,11 +47,82 @@ def confronta(f, k, L, cicli=6, ingressi=None, disposizione='migliore'):
 
 
 def prova_circuiti_a_caso():
-    # i 1.500 circuiti di test_legalizza.py, ognuno con una delle 8 combinazioni (k, L) a turno
+    # i 1.500 circuiti di test_legalizza.py, ognuno con una delle 8 combinazioni (k, L) a turno, e il bilanciamento
+    # (C5a) a giri alterni di 8: ogni combinazione con e senza
     r = random.Random(11)
+    alberi = 0
     for i in range(1500):
         k, L = COMBINAZIONI[i % 8]
-        confronta(T.circuito_a_caso(r), k, L)
+        f = T.circuito_a_caso(r)
+        bil = (i // 8) % 2 == 1
+        if bil:
+            alberi += BIL.bilancia(T.LEG.legalizza(f))[1]['alberi']
+        confronta(f, k, L, bil=bil)
+    print(f'circuiti a caso: {alberi} alberi bilanciati (C5a) nei 748 con il bilanciamento')
+    assert alberi >= 50, f'solo {alberi} alberi nei circuiti a caso: la prova non prova il bilanciamento'
+
+
+def _cammino(W):
+    import mgen
+    return mgen.cammino(W)
+
+
+def prova_bilancia_diretta():
+    # C5a: casi scelti, con la profondità attesa e l'esecuzione nel modello
+    f = T.nuovo()                                   # catena di 64 OR: profondità 63 -> 6
+    xs = [f.ingresso(f'x{i}', 16) for i in range(64)]
+    c = xs[0]
+    for x in xs[1:]:
+        c = f.op('or', 16, [c, x])
+    f.uscita('o', c)
+    W0 = T.LEG.legalizza(f)
+    W, info = BIL.bilancia(W0)
+    assert (_cammino(W0), _cammino(W), info['alberi'], len(W.istr)) == (63, 6, 1, len(W0.istr)), \
+        (_cammino(W0), _cammino(W), info)
+    for k, L in ((1, 3), (4, 14)):
+        confronta(f, k, L, bil=True)
+    f = T.nuovo()                                   # foglie che arrivano in tempi diversi: la lenta va in cima
+    lenta = f.ingresso('a', 16)
+    for i in range(10):
+        lenta = f.op('add', 16, [lenta, f.ingresso(f'b{i}', 16)])
+    c = lenta
+    for i in range(7):
+        c = f.op('xor', 16, [c, f.ingresso(f'y{i}', 16)])
+    f.uscita('o', c)
+    W, info = BIL.bilancia(T.LEG.legalizza(f))
+    assert _cammino(W) == 11, _cammino(W)           # 10 ADD + 1 XOR: le 7 foglie veloci fatte prima
+    confronta(f, 2, 14, bil=True)
+    f = T.nuovo()                                   # figlio usato due volte, figlio che è un'uscita o un next: non
+    a, b, c_, d = (f.ingresso(n, 16) for n in 'abcd')   # entrano nell'albero (restano foglie); operazioni diverse
+    #                                                   non mescolate; l'unico albero è l'OR finale con o2 e o3 dentro
+    t = f.op('and', 16, [a, b])
+    u = f.op('and', 16, [t, c_])                    # t usato da u e da v
+    v = f.op('and', 16, [t, d])
+    f.uscita('u', u)
+    f.uscita('v', v)
+    o1 = f.op('or', 16, [a, b])
+    f.uscita('o1', o1)                              # o1 è un'uscita e figlio di o2
+    o2 = f.op('or', 16, [o1, c_])
+    r = f.registro('r', 16, 0)
+    n1 = f.op('or', 16, [c_, d])
+    f.prossimo(r, n1)                               # n1 è un next e figlio di o3
+    o3 = f.op('or', 16, [n1, o2])
+    x1 = f.op('xor', 16, [a, b])
+    x2 = f.op('and', 16, [x1, c_])                  # AND sopra XOR sopra AND: tre alberi diversi
+    x3 = f.op('xor', 16, [x2, d])
+    f.uscita('o3', f.op('or', 16, [o3, x3]))
+    W0 = T.LEG.legalizza(f)
+    W, info = BIL.bilancia(W0)
+    altre = lambda W: [d for d in W.istr if d['nome'] != 'OR']
+    assert info['alberi'] == 1 and altre(W) == altre(W0), (info, W.testo())   # AND e XOR come prima
+    vi = {n: x for x, o in enumerate(W0.origine) if o and o[0] == 'ingresso' for n in [W0.ingressi[o[1]]['nome']]}
+    rd = {(d['nome'], d['a'], d['b']): d['rd'] for d in W0.istr}
+    o1_, n1_ = rd[('OR', vi['a'], vi['b'])], rd[('OR', vi['c'], vi['d'])]
+    x3_ = [d['rd'] for d in W0.istr if d['nome'] == 'XOR'][-1]
+    ors = [d for d in W.istr if d['nome'] == 'OR' and d['rd'] not in (o1_, n1_)]
+    foglie = sorted(x for d in ors for x in (d['a'], d['b']) if x not in {e['rd'] for e in ors})
+    assert foglie == sorted([o1_, vi['c'], n1_, x3_]), (foglie, W.testo())   # o1 e n1 restano foglie
+    confronta(f, 2, 3, bil=True)
 
 
 def prova_bordi():
@@ -200,6 +276,25 @@ def esegui(W, doc, prog, cicli=3):
         m.vcycle()
 
 
+def prova_regola_di_k():
+    # C5a: con k = None si tiene il k più piccolo con VCPL al più 1,05 volte il migliore fra quelli provati
+    f = T.nuovo()                                   # 16 catene indipendenti di 40 ADD: più core, VCPL più corto
+    for j in range(16):
+        c = f.ingresso(f'a{j}', 16)
+        for i in range(40):
+            c = f.op('add', 16, [c, f.ingresso(f'b{j}_{i}', 16) if i < 2 else c])
+        f.uscita(f'o{j}', c)
+    W = T.LEG.legalizza(f)
+    doc, prog, info = COMP.compila(W, L=3, tab=T.TAB, k_max=32)
+    pr = info['provati']
+    assert sorted(pr) == [1, 2, 4, 8, 16, 32], pr
+    migliore = min(pr.values())
+    assert pr[info['k']] <= 1.05 * migliore, pr
+    assert all(pr[k] > 1.05 * migliore for k in pr if k < info['k']), (info['k'], pr)
+    assert info['k'] > 1 and pr[1] > 1.05 * migliore, pr
+    confronta(f, info['k'], 3, cicli=2)
+
+
 def prova_scelta_di_k():
     # compila(k=None): un k che non sta per le parole di programma o per i registri fa provare il k dopo (C1)
     f = T.nuovo()                                   # 4.000 XOR in catena con L = 14: 4.000 istruzioni e circa
@@ -208,7 +303,7 @@ def prova_scelta_di_k():
         c = f.op('xor', 16, [c, b if i % 2 else f.ingresso(f'x{i}', 16) if i < 7 else b])
     f.uscita('o', c)
     W = T.LEG.legalizza(f)
-    doc, prog, info = COMP.compila(W, L=14, tab=T.TAB)
+    doc, prog, info = COMP.compila(W, L=14, tab=T.TAB, k_max=16)
     assert info['k'] > 1 and 'parole' in info['scartati'][0][1], info['scartati']
     assert max(len(p) for p in prog.values()) <= 4096
     confronta(f, info['k'], 14, cicli=2)
@@ -217,7 +312,7 @@ def prova_scelta_di_k():
     f.prossimo(r, f.op('xor', 16 * 2200, [r, f.ingresso('a', 16 * 2200)]))
     f.uscita('o', f.op('extract', 16, [r], [0]))
     W = T.LEG.legalizza(f)
-    doc, prog, info = COMP.compila(W, L=3, tab=T.TAB)
+    doc, prog, info = COMP.compila(W, L=3, tab=T.TAB, k_max=16)
     assert any('registri' in m for _k, m in info['scartati']), info['scartati']
     assert max(info['registri'].values()) <= 2048
     esegui(W, doc, prog)

@@ -20,3 +20,25 @@ invii 209, copie dello stato 34, scritture del padrone 876; registri per core ma
 file del programma: 259385 byte (JSON + binario), riletto con da_file
 300 cicli uguali all'interprete (uscite, registri, memorie; copie controllate dal modello), 14.0 s
 memoria massima del processo: 0.12 GB
+
+# M-GEN dopo C0 + C5a (MISURATO, 16/12/2026 07:38 UTC, bilancia.py e regola di k: il più piccolo con VCPL <= 1,05 x il migliore fino a 256 core): $ venv/python compilatore/mgen.py /tmp/c0/rocket2/rocket.fnx --cicli 300
+chip /tmp/c0/rocket2/rocket.fnx, sha256 4041872d83d8be5f, L = 14, 300 cicli
+legalizzazione: 12477 operazioni FNX-IR -> 18687 istruzioni FNX-W; alberi bilanciati (C5a): 731; 18687 istruzioni, 0.2 s
+compilazione: k = 128 (toro 12 x 11), k scartati [(1, 'in media più di 4096 istruzioni per core'), (2, 'in media più di 4096 istruzioni per core'), (4, 'in media più di 4096 istruzioni per core')], VCPL dei k provati {8: 2846, 16: 2183, 32: 1929, 64: 1724, 128: 1616, 256: 1692}, KaHyPar km1 1931 in 5.3 s, in tutto 75.4 s
+VCPL 1616 cicli del core; minimo del cammino critico 1232 (88 istruzioni x L), rapporto 1.312
+parole di programma per core: max 260, min 160, in tutto 25906; di cui NOP: max 96, in tutto 5042
+invii 1691, copie dello stato 240, scritture del padrone 876; registri per core max 178
+file del programma: 342468 byte (JSON + binario), riletto con da_file
+300 cicli uguali all'interprete (uscite, registri, memorie; copie controllate dal modello), 14.6 s
+memoria massima del processo: 0.20 GB
+
+# Rocket grande con C0 + C5a (MISURATO, stesso codice; FNX-IR: converti.py firrtl gen-default-prova2 con C0 -> /tmp/c0/grande.fnx): $ venv/python compilatore/mgen.py /tmp/c0/grande.fnx --cicli 100
+chip /tmp/c0/grande.fnx, sha256 1a8dfeee7b60d3bd, L = 14, 100 cicli
+legalizzazione: 32565 operazioni FNX-IR -> 50020 istruzioni FNX-W; alberi bilanciati (C5a): 1954; 50020 istruzioni, 0.7 s
+compilazione: k = 128 (toro 12 x 11), k scartati [(1, 'in media più di 4096 istruzioni per core'), (2, 'in media più di 4096 istruzioni per core'), (4, 'in media più di 4096 istruzioni per core'), (8, 'in media più di 4096 istruzioni per core')], VCPL dei k provati {16: 3917, 32: 2773, 64: 2115, 128: 1918, 256: 1957}, KaHyPar km1 3242 in 9.0 s, in tutto 107.3 s
+VCPL 1918 cicli del core; minimo del cammino critico 1750 (125 istruzioni x L), rapporto 1.096
+parole di programma per core: max 601, min 404, in tutto 61149; di cui NOP: max 142, in tutto 6045
+invii 2823, copie dello stato 457, scritture del padrone 2518; registri per core max 336
+file del programma: 807236 byte (JSON + binario), riletto con da_file
+100 cicli uguali all'interprete (uscite, registri, memorie; copie controllate dal modello), 14.0 s
+memoria massima del processo: 0.52 GB

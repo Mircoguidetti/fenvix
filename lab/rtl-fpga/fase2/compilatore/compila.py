@@ -1,8 +1,9 @@
 """Compilatore dentro una FPGA: FNX-W -> programma per il modello (COMPILATORE.md C1-C4, C6).
 
-compila(W, k=None, L=14) -> (doc, istruzioni, info). Con k = None prova k = 1, 2, 4, 8, ... e tiene il primo che sta
-(P parole di programma, R registri, W parole di memoria per core); salta subito un k se le istruzioni in media per
-core sono più di P (allora nessuna divisione sta: COMPILATORE.md C1, filtro corretto dopo la misura su Rocket).
+compila(W, k=None, L=14) -> (doc, istruzioni, info). Con k = None compila k = 1, 2, 4, ... fino a K_MAX, tiene quelli
+che stanno (P parole di programma, R registri, W parole di memoria per core) e sceglie il più piccolo con VCPL al più
+TOLLERANZA volte il migliore (C5a); salta subito un k se le istruzioni in media per core sono più di P (allora nessuna
+divisione sta: COMPILATORE.md C1, filtro corretto dopo la misura su Rocket).
 Il risultato va a `modello_rif.Programma` o a `modello_rif.scrivi_file`.
 """
 import collections
@@ -18,6 +19,9 @@ from dividi import ErroreDividi, Grafo, dividi  # noqa: E402
 from legalizza import CAMPI_REG  # noqa: E402
 
 R, P_MAX, URAM, W_MAX, NOP_MAX = 2048, 4096, 16384, 32768, 65535
+# C5a, scelta di k (deciso da Claude, da rivedere): k della serie fino a K_MAX, il più piccolo con VCPL al più
+# TOLLERANZA volte il migliore. K_MAX = 256: la potenza di 2 sotto i circa 400 core del caso prudente (PROGETTO-fase2 T1).
+K_MAX, TOLLERANZA = 256, 1.05
 
 
 class ErroreCompila(Exception):
@@ -128,20 +132,25 @@ def compila_k(W, k, L=14, tab=None, disposizione='migliore'):
     return doc, prog, info
 
 
-def compila(W, k=None, L=14, tab=None, disposizione='migliore'):
+def compila(W, k=None, L=14, tab=None, disposizione='migliore', k_max=K_MAX, tolleranza=TOLLERANZA):
     if k is not None:
         return compila_k(W, k, L, tab, disposizione)
-    errori, k = [], 1
+    errori, provati, k = [], {}, 1
     pesi = sum(Grafo(W).pesi)
-    while k <= 2048:
+    while k <= k_max:
         if pesi > k * P_MAX:
             errori.append((k, f'in media più di {P_MAX} istruzioni per core'))
         else:
             try:
-                doc, prog, info = compila_k(W, k, L, tab, disposizione)
-                info['scartati'] = errori
-                return doc, prog, info
+                provati[k] = compila_k(W, k, L, tab, disposizione)
             except (ErroreCompila, ErroreCalendario, ErroreDividi) as e:
                 errori.append((k, str(e)[:200]))
         k *= 2
-    raise ErroreCompila(f'nessun k sta: {errori}')
+    if not provati:
+        raise ErroreCompila(f'nessun k fino a {k_max} sta: {errori}')
+    migliore = min(r[2]['vcpl'] for r in provati.values())
+    k = min(k for k, r in provati.items() if r[2]['vcpl'] <= tolleranza * migliore)
+    doc, prog, info = provati[k]
+    info['scartati'] = errori
+    info['provati'] = {k: r[2]['vcpl'] for k, r in sorted(provati.items())}
+    return doc, prog, info

@@ -1,5 +1,6 @@
-"""Prova delle prove del compilatore: ogni guasto messo apposta in `dividi.py`, `calendario.py` o `compila.py` deve
-far fallire almeno una prova di `test_compila.py` (regola del progetto: nessuna prova senza un errore che prenderebbe).
+"""Prova delle prove del compilatore: ogni guasto messo apposta in `dividi.py`, `calendario.py`, `compila.py` o
+`bilancia.py` (C5a) deve far fallire almeno una prova di `test_compila.py` (regola del progetto: nessuna prova senza
+un errore che prenderebbe).
 
 Uso: /home/claude/strumenti/venv/bin/python test/test_guasti_compila.py   (da compilatore/). Esce con 1 se un guasto
 passa.
@@ -12,7 +13,7 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, QUI)
 import test_compila as TC  # noqa: E402
 
-FILE = ('dividi', 'calendario', 'compila')          # in ordine: ognuno importa i precedenti
+FILE = ('dividi', 'calendario', 'compila', 'bilancia')   # in ordine: ognuno importa i precedenti
 SORGENTE = {n: open(os.path.join(QUI, '..', n + '.py')).read() for n in FILE}
 
 GUASTI = {
@@ -65,6 +66,22 @@ GUASTI = {
     'memoria più grande di una URAM rifiutata': ('compila', "return min(max(URAM, -(-piu_grande // URAM) * URAM), W_MAX)",
                                                  "return URAM"),
     'ingresso in un solo posto': ('compila', "for c in sorted(Pn.ingr)\n", "for c in sorted(Pn.ingr)[:1]\n"),
+    # compila.py, scelta di k (C5a)
+    'primo k che sta': ('compila', "k = min(k for k, r in provati.items() if r[2]['vcpl'] <= tolleranza * migliore)",
+                        "k = min(provati)"),
+    'k migliore invece del più piccolo vicino': ('compila', "k = min(k for k, r in provati.items() if r[2]['vcpl'] <= "
+                                                 "tolleranza * migliore)",
+                                                 "k = min(provati, key=lambda k: provati[k][2]['vcpl'])"),
+    # bilancia.py (C5a)
+    'figlio usato due volte nell\'albero': ('bilancia', "associativa(W.istr[j]) and usi[x] == 1",
+                                           "associativa(W.istr[j]) and usi[x] >= 1"),
+    'operazioni mescolate': ('bilancia', "return j is not None and W.istr[j]['nome'] == nome and",
+                             "return j is not None and"),
+    'foglia persa': ('bilancia', "        alberi += 1\n", "        alberi += 1\n        foglie = foglie[:-1]\n"),
+    'foglia ripetuta': ('bilancia', "            else:\n                foglie.append(x)",
+                        "            else:\n                foglie.append(x)\n                foglie += foglie[:1] * (len(foglie) == 2)"),
+    'ordine di arrivo ignorato': ('bilancia', "coda = [(prof.get(x, 0), next(ordine), x) for x in foglie]",
+                                  "coda = [(0, next(ordine), x) for x in foglie]"),
 }
 
 
@@ -79,7 +96,7 @@ def carica(nome, dove, vecchio, nuovo):
             testo = SORGENTE[n].replace(vecchio, nuovo) if n == dove else SORGENTE[n]
             sys.modules[n] = mod
             exec(compile(testo, n + '_guasto', 'exec'), mod.__dict__)
-        return sys.modules['compila']
+        return sys.modules['compila'], sys.modules['bilancia']
     finally:
         for n, m in vecchi.items():
             sys.modules[n] = m
@@ -90,12 +107,12 @@ def prove():
 
 
 def main():
-    giusto = TC.COMP
+    giusto = TC.COMP, TC.BIL
     for f in prove():
         f()
     persi = []
     for nome, (dove, vecchio, nuovo) in GUASTI.items():
-        TC.COMP = carica(nome, dove, vecchio, nuovo)
+        TC.COMP, TC.BIL = carica(nome, dove, vecchio, nuovo)
         preso = False
         for f in prove():
             try:
@@ -106,7 +123,7 @@ def main():
         print(f'{"preso    " if preso else "NON PRESO"} {nome}', flush=True)
         if not preso:
             persi.append(nome)
-    TC.COMP = giusto
+    TC.COMP, TC.BIL = giusto
     if persi:
         print(f'test_guasti_compila: {len(persi)} guasti non presi: {persi}')
         sys.exit(1)

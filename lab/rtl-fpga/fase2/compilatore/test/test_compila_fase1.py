@@ -1,6 +1,7 @@
-"""Compilatore sui casi della fase 1 (COMPILATORE.md §3): i 27 progetti di `fase1/test/test_memorie.py` e i 7 di
+"""Compilatore sui casi della fase 1 (COMPILATORE.md §3): i 28 progetti di `fase1/test/test_memorie.py` e i 7 di
 `fase1/test/test_operazioni.py` (senza divisione), compilati con k = 1, 2, 4, 8 e L = 1 e 14, eseguiti nel modello e
-uguali all'interprete a ogni ciclo. Un caso che non sta con un k (registri, programma) si prova con il k dopo; un caso
+uguali all'interprete a ogni ciclo; metà delle compilazioni con gli alberi bilanciati (C5a), a scacchiera su caso e
+combinazione (colonna "bil"). Un caso che non sta con un k (registri, programma) si prova con il k dopo; un caso
 che non sta con nessun k delle prove ferma la prova.
 
 Ha bisogno di CIRCT e Verilator nel PATH come `test_casi_fase1.py`, e del Python del venv (KaHyPar):
@@ -26,15 +27,16 @@ def main():
     with tempfile.TemporaryDirectory() as d:
         casi = TCF.casi_fase1(d)
         for j, (nome, f) in enumerate(casi):
-            for k, L in TC.COMBINAZIONI:
+            for i, (k, L) in enumerate(TC.COMBINAZIONI):
+                bil = (i + j) % 2 == 1
                 try:
-                    _W, doc, info = TC.confronta(f, k, L, cicli=a.cicli, ingressi=TCF.casuali(f, j))
+                    _W, doc, info = TC.confronta(f, k, L, cicli=a.cicli, ingressi=TCF.casuali(f, j), bil=bil)
                 except (TC.COMP.ErroreCompila, TC.COMP.ErroreCalendario, TC.COMP.ErroreDividi) as e:  # non sta
                     righe.append(f'{nome:10s} k={k} L={L:2d}: non sta ({str(e)[:90]})')
                     non_stanno.append((nome, k, L))
                     continue
                 uguali += 1
-                righe.append(f'{nome:10s} k={k} L={L:2d}: {a.cicli} cicli uguali, VCPL {info["vcpl"]}, '
+                righe.append(f'{nome:10s} k={k} L={L:2d} bil={int(bil)}: {a.cicli} cicli uguali, VCPL {info["vcpl"]}, '
                              f'parole max {max(info["istruzioni"].values(), default=0)}, invii {info["invii"]}, '
                              f'copie {info["copie"]}, registri max {max(info["registri"].values(), default=0)}')
             if all((nome, k, L) in non_stanno for k, L in TC.COMBINAZIONI):   # si prova con più core
