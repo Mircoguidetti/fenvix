@@ -7,7 +7,7 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
 - **Codice fatto e provato (MISURATO, 16/12, `fase2/risultati/compilatore.txt` e `m-gen.txt`):**
   `compilatore/dividi.py`, `calendario.py`, `compila.py`, `mgen.py`.
   - (numeri del compilatore prima di C5a; dopo C5a: 15 prove, 48 guasti, 35 casi e 275 compilazioni, vedi "C5a
-    fatto" sotto)
+    fatto" sotto; dopo C5, oggi: 17 prove, 64 guasti, 35 casi e 275 compilazioni, vedi "C5 fatto")
   - `test_compila.py`, 11 prove: 1.500 circuiti a caso (8 combinazioni di k e L a turno), casi di bordo di C2,
     registro largo letto a metà (copie per nome intero), legami (riporto, memorie, padrone, registri), tre
     disposizioni sul toro con lo stesso risultato, due memorie in un core, memorie spostate, memoria troppo grande,
@@ -29,7 +29,8 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
   LUT né il bilanciamento accorciano il cammino di più di circa l'1% (547 → 541). Con C0 e C5a nella versione dello
   script del revisore del piano (`analisi/misura_bilancia_k.py`), compilato e provato: VCPL 1.673 a k = 32 contro
   7.729 di M-GEN a k = 8, e 2.827 a k = 8. Con il codice consegnato (`bilancia.py`) i numeri sono 1.929 a k = 32,
-  2.846 a k = 8 e **1.616 a k = 128**, il k che sceglie la regola: vedi "C5a fatto".
+  2.846 a k = 8 e 1.616 a k = 128, il k che sceglie la regola con solo C5a: vedi "C5a fatto". **Oggi, con la LUT (C5)
+  di serie, la regola sceglie k = 32 con VCPL 1.531** (Rocket grande: k = 64, VCPL 1.847): vedi "C5 fatto".
 - **C0 fatto (MISURATO, 16/12; `fase1/fnxir/converti.py`, caso `create` di `_leggi_array_uno`):** prove della fase 1
   tutte passate (`fase1/risultati/test-*.txt`: memorie 28 casi con il nuovo `V_ARR_N`, operazioni, errori 77/77,
   banco 16/16 guasti, lettore 24/24, misura 5/5, divisore 28 casi × 3 k); `test_albero_c0.py`: lettura fuori misura
@@ -67,6 +68,33 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
   di C5a (le due versioni sono uguali all'interprete e hanno lo stesso cammino).
   *Deciso da Claude, da rivedere:* non scegliere l'ordine degli argomenti sul risultato di una misura (sarebbe
   adattarsi al rumore); lo sistema la voce C.
+- **C5 fatto (MISURATO, 16/12; `compilatore/lut.py`, di serie in `compila(..., lut=True)` e in `mgen.py`, che ha
+  `--senza-lut`; `fase2/risultati/compilatore.txt`, `m-gen.txt`, `lut-soglia.txt`):** `test_compila.py` 17 prove (nuove:
+  LUT diretta, con coni di 4, 2 e 1 foglia, costante e `NOT`, coni ripetuti, foglie in ordine non simmetrico, valori
+  usati due volte, `next` e uscite non fusi, riporto mai dentro un cono; 32 classi tenute su 54 e una classe ripetuta 3
+  volte che entra; le classi scelte per istruzioni tolte e non per numero di coni; riporto di `ADDC`, `SUBB` e
+  `GETC`; `W.origine` rifatta; una seconda passata di `fondi` o una tabella più lunga di 32 voci si fermano; catena di 4.000 `XOR` fusa, più di 3.900 istruzioni tolte; i 1.500 circuiti a caso con la LUT a
+  blocchi di 16 alterni, 286 coni fusi nei 748 con la LUT); `test_guasti_compila.py` **64 guasti presi** (nuovi: 15 in
+  `lut.py` e la tabella non scritta nei core in `compila.py`); casi della fase 1: 35 casi, 275 compilazioni uguali
+  all'interprete, a scacchiera con e senza bilanciamento e con e senza LUT (136 con la LUT, 510 coni fusi).
+  **Soglia del piano passata** (il 5%): a parità di k la LUT toglie VCPL da k = 8 a k = 128 nel Rocket piccolo (dal 6,1%
+  al 20,6%) e da k = 16 a k = 128 nel grande (dal 7,9% al 23,7%; k = 8 lì non sta); a k = 256 il VCPL del piccolo cresce
+  del 2,5% e quello del grande cala del 4,2%; con la regola di k: **Rocket piccolo k = 32,
+  VCPL 1.531** contro k = 128 e 1.616 (−5,3% e 4 volte meno core), 300 cicli uguali; **Rocket grande k = 64, VCPL
+  1.847** contro k = 128 e 1.918 (−3,7% e metà dei core), 100 cicli uguali. Parole di programma in tutto, ai k scelti
+  (32 contro 128 e 64 contro 128, quindi anche meno `NOP`): 18.093 contro 25.906 (−30%) e 49.022 contro 61.149 (−20%).
+  Istruzioni tolte dalla LUT: 14,0% (2.621 su 18.687) e 14,7% (7.341 su 50.020), un po' meno del 16% della misura
+  del piano, fatta prima di C5a e con la LUT senza il limite di 32 classi (il motivo preciso della differenza non è
+  misurato). Cammino critico 83 e 118 (88 e 125 con solo C5a). 32 classi
+  usate su 52 (piccolo) e 63 (grande); coni fusi 1.608 su 1.643 e 4.496 su 4.614; istruzioni tolte 2.621 e 7.341.
+  **Limite scritto, non un errore (revisione C5 giro 1):** un cono cresce un figlio alla volta e si ferma quando un
+  figlio porterebbe le foglie a 5, anche se un figlio dopo le riporterebbe a 4: per esempio
+  `((a&b)|(c&d)) ^ ((a|c)&(b^d))` (4 foglie, 7 istruzioni) toglie 2 istruzioni invece di 6. È la regola del piano;
+  quanto si perde su Rocket non è misurato: resta come voce B (coni cercati per insiemi di foglie).
+  **Trovato facendolo:** la tavola del cono calcolata con una funzione ricorsiva andava oltre il limite di Python su una
+  catena lunga (prova della scelta di k, 4.000 `XOR` con le stesse foglie): ora si calcola con una pila, e la catena
+  è una prova. Quella prova, e quella dei registri, ora girano con `lut=False`: provano la regola di k sulle parole e
+  sui registri, che con la LUT la catena non raggiungerebbe più.
 - **Cambi rispetto al piano scritto prima del codice, con il motivo (MISURATO):**
   - il filtro dei k "più di P / 2 istruzioni" era sbagliato: su Rocket a 8 core i `NOP` sono al più 188 per core, non
     circa 2.549 (le istruzioni sono fitte, i buchi pochi). Ora si salta un k solo se le istruzioni in media per core

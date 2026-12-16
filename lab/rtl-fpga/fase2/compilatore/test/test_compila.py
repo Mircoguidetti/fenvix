@@ -14,6 +14,7 @@ sys.path.insert(0, QUI)
 import test_legalizza as T  # noqa: E402  (mette compilatore/, motore/ e fase1/fnxir nel percorso)
 import bilancia  # noqa: E402
 import compila  # noqa: E402
+import lut  # noqa: E402
 import mgen  # noqa: E402
 import interprete  # noqa: E402
 import modello_rif  # noqa: E402
@@ -21,16 +22,17 @@ import modello_rif  # noqa: E402
 COMP = compila             # test_guasti_compila.py lo sostituisce con un compilatore guasto
 BIL = bilancia             # e anche il bilanciamento (C5a)
 MG = mgen                  # e mgen
+LT = lut                   # e la LUT (C5)
 COMBINAZIONI = [(k, L) for k in (1, 2, 4, 8) for L in (1, 14)]
 
 
-def confronta(f, k, L, cicli=6, ingressi=None, disposizione='migliore', bil=False):
-    """compila f in k core (con bil: dopo il bilanciamento C5a), lo esegue nel modello e nell'interprete; si ferma
-    alla prima differenza."""
+def confronta(f, k, L, cicli=6, ingressi=None, disposizione='migliore', bil=False, lut=False):
+    """compila f in k core (con bil: dopo il bilanciamento C5a; con lut: coni fusi in LUT, C5), lo esegue nel modello
+    e nell'interprete; si ferma alla prima differenza."""
     W = T.LEG.legalizza(f)
     if bil:
         W, _info = BIL.bilancia(W)
-    doc, prog, info = COMP.compila(W, k=k, L=L, tab=T.TAB, disposizione=disposizione)
+    doc, prog, info = COMP.compila(W, k=k, L=L, tab=T.TAB, disposizione=disposizione, lut=lut)
     m = modello_rif.Macchina(modello_rif.Programma(doc, prog, T.TAB))
     rif = interprete.Interprete(f)
     for c in range(cicli):
@@ -49,10 +51,10 @@ def confronta(f, k, L, cicli=6, ingressi=None, disposizione='migliore', bil=Fals
 
 
 def prova_circuiti_a_caso():
-    # i 1.500 circuiti di test_legalizza.py, ognuno con una delle 8 combinazioni (k, L) a turno, e il bilanciamento
-    # (C5a) a giri alterni di 8: ogni combinazione con e senza
+    # i 1.500 circuiti di test_legalizza.py, ognuno con una delle 8 combinazioni (k, L) a turno, il bilanciamento
+    # (C5a) a giri alterni di 8 e la LUT (C5) a giri alterni di 16: ogni combinazione con e senza tutti e due
     r = random.Random(11)
-    alberi = 0
+    alberi = fusi = 0
     for i in range(1500):
         k, L = COMBINAZIONI[i % 8]
         f = T.circuito_a_caso(r)
@@ -63,8 +65,13 @@ def prova_circuiti_a_caso():
             alberi += info['alberi']
             assert _cammino(W) == _cammino_ottimo(W0), (i, _cammino(W), _cammino_ottimo(W0))   # alberi più corti
             ottimo_per_valore(W0, W)
-        confronta(f, k, L, bil=bil)
-    print(f'circuiti a caso: {alberi} alberi bilanciati (C5a) nei 748 con il bilanciamento')
+        con_lut = (i // 16) % 2 == 1
+        if con_lut:
+            fusi += LT.fondi(BIL.bilancia(T.LEG.legalizza(f))[0] if bil else T.LEG.legalizza(f))[1]['coni_fusi']
+        confronta(f, k, L, bil=bil, lut=con_lut)
+    print(f'circuiti a caso: {alberi} alberi bilanciati (C5a) nei 748 con il bilanciamento, {fusi} coni fusi (C5) '
+          f'nei 748 con la LUT')
+    assert fusi >= 50, f'solo {fusi} coni fusi nei circuiti a caso: la prova non prova la LUT'
     assert alberi >= 50, f'solo {alberi} alberi nei circuiti a caso: la prova non prova il bilanciamento'
 
 
@@ -389,6 +396,161 @@ def esegui(W, doc, prog, cicli=3):
         m.vcycle()
 
 
+def _lut(W):
+    return [d for d in W.istr if d['nome'] == 'LUT']
+
+
+def _controlla_origine(W, W2):
+    # W2.origine rifatta come in togli_inutili: ogni istruzione al suo posto, i valori tolti a None, il resto uguale
+    for j, d in enumerate(W2.istr):
+        if d['rd'] is not None:
+            assert W2.origine[d['rd']] == ('istr', j), (d, W2.origine[d['rd']])
+    scritti = {d['rd'] for d in W2.istr}
+    for v, o in enumerate(W2.origine):
+        if o is not None and o[0] == 'istr':
+            assert v in scritti, (v, o)
+        elif W.origine[v] is None or W.origine[v][0] != 'istr':
+            assert o == W.origine[v], (v, o, W.origine[v])
+    tolti = {d['rd'] for d in W.istr} - scritti
+    assert all(W2.origine[v] is None for v in tolti), tolti
+
+
+def prova_lut_diretta():
+    # C5: casi scelti; ognuno compilato con la LUT ed eseguito nel modello contro l'interprete
+    def fai(costruisci, k=2):
+        f = T.nuovo()
+        costruisci(f)
+        W = T.LEG.legalizza(f)
+        prima = W.testo()
+        W2, info = LT.fondi(W)
+        assert W.testo() == prima, 'fondi ha cambiato l\'FNX-W di chi chiama'
+        _controlla_origine(W, W2)
+        confronta(f, k, 3, lut=True)
+        confronta(f, 1, 14, lut=True)
+        return W, W2, info
+    ing = lambda f, n, w=16: f.ingresso(n, w)
+
+    def quattro(f):                                 # 4 foglie: (a & b) | (c ^ d), 3 istruzioni -> 1 LUT
+        a, b, c, d = (ing(f, n) for n in 'abcd')
+        f.uscita('o', f.op('or', 16, [f.op('and', 16, [a, b]), f.op('xor', 16, [c, d])]))
+    W, W2, info = fai(quattro)
+    assert len(_lut(W2)) == 1 and len(W2.istr) == 1 and info['istruzioni_tolte'] == 2, (info, W2.testo())
+
+    def due(f):                                     # 2 foglie: i posti vuoti ripetono una foglia
+        a, b = ing(f, 'a'), ing(f, 'b')
+        f.uscita('o', f.op('or', 16, [f.op('and', 16, [a, b]), f.op('xor', 16, [a, b])]))
+    W, W2, info = fai(due)
+    (d,) = _lut(W2)
+    assert len({d['a'], d['b'], d['c'], d['d']}) == 2, W2.testo()
+
+    def costante(f):                                # costante qualsiasi = foglia; 0xFFFF in un XOR = NOT, non foglia
+        a, b, c = ing(f, 'a'), ing(f, 'b'), ing(f, 'c')
+        f.uscita('o', f.op('or', 16, [f.op('and', 16, [a, f.op('const', 16, [], [0x1234])]), b]))
+        f.uscita('p', f.op('and', 16, [f.op('xor', 16, [c, f.op('const', 16, [], [0xFFFF])]), a]))
+    W, W2, info = fai(costante)
+    assert len(_lut(W2)) == 2 and [d['v'] for d in W2.istr if d['nome'] == 'SET'] == [0x1234], W2.testo()
+
+    def ripetuta(f):                                # foglia ripetuta: (a & b) ^ (a | c), 3 foglie diverse
+        a, b, c = ing(f, 'a'), ing(f, 'b'), ing(f, 'c')
+        f.uscita('o', f.op('xor', 16, [f.op('and', 16, [a, b]), f.op('or', 16, [a, c])]))
+    W, W2, info = fai(ripetuta)
+    assert len(_lut(W2)) == 1 and len(W2.istr) == 1, W2.testo()
+
+    def asimmetrico(f):                             # (a & b) ^ c e c ^ (a & b) con larghezze diverse: la classe
+        a, b, c = ing(f, 'a', 20), ing(f, 'b', 20), ing(f, 'c', 20)   # chiede di spostare le foglie
+        f.uscita('o', f.op('xor', 20, [f.op('and', 20, [a, b]), c]))
+        f.uscita('p', f.op('xor', 20, [c, f.op('or', 20, [b, a])]))
+    W, W2, info = fai(asimmetrico)
+    assert len(_lut(W2)) == 4, W2.testo()
+
+    def condiviso(f):                               # figlio usato due volte, figlio che è un'uscita o un next: no
+        a, b, c, d = (ing(f, n) for n in 'abcd')
+        t = f.op('and', 16, [a, b])
+        f.uscita('u', f.op('or', 16, [t, c]))
+        f.uscita('v', f.op('xor', 16, [t, d]))
+        o = f.op('or', 16, [c, d])
+        f.uscita('o', o)
+        f.uscita('o2', f.op('and', 16, [o, a]))
+        r_ = f.registro('r', 16, 0)
+        n = f.op('xor', 16, [a, c])
+        f.prossimo(r_, n)
+        f.uscita('n2', f.op('or', 16, [n, r_]))
+    W, W2, info = fai(condiviso)
+    assert info['coni_fusi'] == 0 and W2.testo() == W.testo(), (info, W2.testo())
+    # valore letto come riporto: non entra in un cono (FNX-W scritto a mano: il passo controlla da sé)
+    from legalizza import FnxW
+    Wr = FnxW()
+    a, b, c = (Wr.valore(('ingresso', n, 0)) for n in range(3))
+    Wr.ingressi = {n: {'nome': f'i{n}', 'w': 16, 'parole': [x]} for n, x in enumerate((a, b, c))}
+    t = Wr.valore(('istr', 0))
+    u = Wr.valore(('istr', 1))
+    s_ = Wr.valore(('istr', 2))
+    Wr.istr = [{'nome': 'AND', 'rd': t, 'a': a, 'b': b}, {'nome': 'OR', 'rd': u, 'a': t, 'b': c},
+               {'nome': 'ADDC', 'rd': s_, 'a': a, 'b': b, 'c': u}]
+    Wr.uscite = [('s', 16, [s_])]
+    assert LT.trova_coni(Wr) == {}, LT.trova_coni(Wr)
+    Wr.istr[2]['c'] = a                             # senza riporto letto lo stesso cono si fonde
+    assert list(LT.trova_coni(Wr)) == [1], LT.trova_coni(Wr)
+    Wr.istr[2] = {'nome': 'SUBB', 'rd': s_, 'a': a, 'b': b, 'c': u}     # lo stesso con SUBB e con GETC
+    assert LT.trova_coni(Wr) == {}, LT.trova_coni(Wr)
+    Wr.istr[2] = {'nome': 'GETC', 'rd': s_, 'a': u}
+    assert LT.trova_coni(Wr) == {}, LT.trova_coni(Wr)
+    # si tengono le classi che tolgono più istruzioni, non quelle con più coni: con una voce sola, un cono che toglie
+    # 3 istruzioni vince su due coni di un'altra classe che ne tolgono 1 ciascuno
+    f = T.nuovo()
+    a, b, c, d = (ing(f, n) for n in 'abcd')
+    x = f.op('and', 16, [f.op('xor', 16, [f.op('or', 16, [f.op('and', 16, [a, b]), c]), d]), a])
+    f.uscita('x', x)
+    for n in range(2):
+        p, q, r_ = (ing(f, f'{m}{n}') for m in 'pqr')
+        f.uscita(f'y{n}', f.op('or', 16, [f.op('and', 16, [p, q]), r_]))
+    W = T.LEG.legalizza(f)
+    W2, info = LT.fondi(W, voci=1)
+    assert (info['classi'], info['istruzioni_tolte']) == (2, 3), info
+    _controlla_origine(W, W2)
+    for sbagliato in (lambda: LT.fondi(W2), lambda: LT.fondi(W, voci=33)):   # seconda passata, tabella più lunga
+        try:
+            sbagliato()
+        except ValueError:
+            continue
+        raise AssertionError('fondi doveva fermarsi')
+
+
+def _molte_classi(f, ripeti=None):
+    # 54 coni di 4 foglie con funzioni diverse (54 classi); ripeti = indice di un modello ripetuto 3 volte in più
+    import itertools
+    ops = ('and', 'or', 'xor')
+    modelli = [(o1, o2, o3, neg) for o1, o2, o3 in itertools.product(ops, ops, ops) for neg in (False, True)]
+    lista = list(range(len(modelli))) + ([ripeti] * 3 if ripeti is not None else [])
+    for n, m in enumerate(lista):
+        o1, o2, o3, neg = modelli[m]
+        xs = [f.ingresso(f'{c}{n}', 16) for c in 'abcd']
+        a = f.op('xor', 16, [xs[0], f.op('const', 16, [], [0xFFFF])]) if neg else xs[0]
+        f.uscita(f'o{n}', f.op(o3, 16, [f.op(o2, 16, [f.op(o1, 16, [a, xs[1]]), xs[2]]), xs[3]]))
+    return lista
+
+
+def prova_lut_32_classi():
+    # più di 32 classi: si tengono le 32 che tolgono più istruzioni, una tabella da 32 voci per tutti i core
+    f = T.nuovo()
+    lista = _molte_classi(f)
+    W = T.LEG.legalizza(f)
+    W2, info = LT.fondi(W)
+    assert (info['classi'], info['classi_usate'], len(W2.tabella)) == (54, 32, 32), info
+    _controlla_origine(W, W2)
+    radice = {nome: xs[0] for nome, _w, xs in W2.uscite}
+    tipo = {d['rd']: d['nome'] for d in W2.istr}
+    fuori = [n for n in range(len(lista)) if tipo[radice[f'o{n}']] != 'LUT']
+    assert len(fuori) == 54 - 32, fuori
+    f = T.nuovo()                                   # un modello rimasto fuori, ripetuto: ora toglie di più, si tiene
+    lista = _molte_classi(f, ripeti=fuori[-1])
+    W2, info = LT.fondi(T.LEG.legalizza(f))
+    radice = {nome: xs[0] for nome, _w, xs in W2.uscite}
+    tipo = {d['rd']: d['nome'] for d in W2.istr}
+    assert all(tipo[radice[f'o{n}']] == 'LUT' for n, m in enumerate(lista) if m == fuori[-1]), info
+    confronta(f, 4, 3, cicli=3, lut=True)
+
+
 def prova_scegli_k():
     # C5a: il bordo della tolleranza (uguale a 1,05 volte il migliore: preso), il più piccolo vicino, un k solo
     assert COMP.scegli_k({1: 105, 2: 100, 4: 100}) == 1
@@ -424,7 +586,8 @@ def prova_mgen():
     import contextlib
     import io
     import tempfile
-    assert (MG.argomenti(['x']).k_max, MG.argomenti(['x']).senza_bilancia) == (COMP.K_MAX, False)
+    g = MG.argomenti(['x'])
+    assert (g.k_max, g.senza_bilancia, g.senza_lut) == (COMP.K_MAX, False, False), g
     f = T.nuovo()
     c = f.ingresso('x0', 16)
     for i in range(1, 6):
@@ -433,12 +596,13 @@ def prova_mgen():
     with tempfile.TemporaryDirectory() as d:
         nome = os.path.join(d, 'c.fnx')
         open(nome, 'w').write(f.testo())
-        for extra, alberi in (([], '1'), (['--senza-bilancia'], 'no')):
+        for extra, alberi, coni in (([], '1', True), (['--senza-bilancia'], 'no', True), (['--senza-lut'], '1', False)):
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
                 MG.main([nome, '--cicli', '3', '--L', '3', '--k-max', '4'] + extra)
             testo = out.getvalue()
             assert f'alberi bilanciati (C5a): {alberi}' in testo and 'VCPL dei k provati {1:' in testo, testo
+            assert ('LUT (C5):' in testo) == coni and "'coni_fusi': 0," not in testo, testo
 
 
 def prova_scelta_di_k():
@@ -449,16 +613,19 @@ def prova_scelta_di_k():
         c = f.op('xor', 16, [c, b if i % 2 else f.ingresso(f'x{i}', 16) if i < 7 else b])
     f.uscita('o', c)
     W = T.LEG.legalizza(f)
-    doc, prog, info = COMP.compila(W, L=14, tab=T.TAB, k_max=16)
+    doc, prog, info = COMP.compila(W, L=14, tab=T.TAB, k_max=16, lut=False)   # con la LUT la catena si fonde
     assert info['k'] > 1 and 'parole' in info['scartati'][0][1], info['scartati']
     assert max(len(p) for p in prog.values()) <= 4096
     confronta(f, info['k'], 14, cicli=2)
+    # C5: la stessa catena con la LUT (coni lunghi migliaia di istruzioni con al più 4 foglie: niente ricorsione)
+    _W, doc, info = confronta(f, 1, 14, cicli=2, lut=True)
+    assert info['lut']['istruzioni_tolte'] > 3900, info['lut']
     f = T.nuovo()                                   # 2.200 parole di stato lette tutte: più di 2.048 registri
     r = f.registro('r', 16 * 2200, 1)
     f.prossimo(r, f.op('xor', 16 * 2200, [r, f.ingresso('a', 16 * 2200)]))
     f.uscita('o', f.op('extract', 16, [r], [0]))
     W = T.LEG.legalizza(f)
-    doc, prog, info = COMP.compila(W, L=3, tab=T.TAB, k_max=16)
+    doc, prog, info = COMP.compila(W, L=3, tab=T.TAB, k_max=16, lut=False)
     assert any('registri' in m for _k, m in info['scartati']), info['scartati']
     assert max(info['registri'].values()) <= 2048
     esegui(W, doc, prog)

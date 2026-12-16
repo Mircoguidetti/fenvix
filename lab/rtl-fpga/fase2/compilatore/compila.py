@@ -1,6 +1,7 @@
 """Compilatore dentro una FPGA: FNX-W -> programma per il modello (COMPILATORE.md C1-C4, C6).
 
-compila(W, k=None, L=14) -> (doc, istruzioni, info). Con k = None compila k = 1, 2, 4, ... fino a K_MAX, tiene quelli
+compila(W, k=None, L=14, lut=True) -> (doc, istruzioni, info). Con lut, prima fonde i coni in LUT (C5, `lut.py`).
+Con k = None compila k = 1, 2, 4, ... fino a K_MAX, tiene quelli
 che stanno (P parole di programma, R registri, W parole di memoria per core) e sceglie il più piccolo con VCPL al più
 TOLLERANZA volte il migliore (C5a); salta subito un k se le istruzioni in media per core sono più di P (allora nessuna
 divisione sta: COMPILATORE.md C1, filtro corretto dopo la misura su Rocket).
@@ -17,6 +18,7 @@ import isa as ISA  # noqa: E402
 from calendario import ErroreCalendario, pianifica  # noqa: E402
 from dividi import ErroreDividi, Grafo, dividi  # noqa: E402
 from legalizza import CAMPI_REG  # noqa: E402
+import lut as LUT  # noqa: E402
 
 R, P_MAX, URAM, W_MAX, NOP_MAX = 2048, 4096, 16384, 32768, 65535
 # C5a, scelta di k (deciso da Claude, da rivedere): k della serie fino a K_MAX, il più piccolo con VCPL al più
@@ -121,7 +123,8 @@ def compila_k(W, k, L=14, tab=None, disposizione='migliore'):
     uscite = {n: {'w': w, 'parole': [posto(Pn.posto_uscita[x], x) for x in xs]} for n, w, xs in W.uscite}
     doc = {'isa': 1, 'F': 1, 'NX': div.NX, 'NY': div.NY, 'R': R, 'W': W_core,
            'P': P_MAX, 'L': L, 'vcpl': Pn.vcpl,
-           'core': [{'fpga': 0, 'core': c, 'init': sorted([r, v] for r, v in init[c].items()), 'tabella': [0] * 32}
+           'core': [{'fpga': 0, 'core': c, 'init': sorted([r, v] for r, v in init[c].items()),
+                     'tabella': list(getattr(W, 'tabella', [0] * 32))}
                     for c in sorted(cores)],
            'registri': registri, 'ingressi': ingressi, 'uscite': uscite, 'memorie': memorie}
     conta = collections.Counter(z.tipo for z in Pn.nodi)
@@ -139,9 +142,14 @@ def scegli_k(vcpl, tolleranza=TOLLERANZA):
     return min(k for k, v in vcpl.items() if v <= tolleranza * migliore)
 
 
-def compila(W, k=None, L=14, tab=None, disposizione='migliore', k_max=K_MAX, tolleranza=TOLLERANZA):
+def compila(W, k=None, L=14, tab=None, disposizione='migliore', k_max=K_MAX, tolleranza=TOLLERANZA, lut=True):
+    info_lut = None
+    if lut:                                          # C5: coni fusi in LUT prima della divisione
+        W, info_lut = LUT.fondi(W)
     if k is not None:
-        return compila_k(W, k, L, tab, disposizione)
+        doc, prog, info = compila_k(W, k, L, tab, disposizione)
+        info['lut'] = info_lut
+        return doc, prog, info
     errori, provati, k = [], {}, 1
     pesi = sum(Grafo(W).pesi)
     while k <= k_max:
@@ -159,4 +167,5 @@ def compila(W, k=None, L=14, tab=None, disposizione='migliore', k_max=K_MAX, tol
     doc, prog, info = provati[k]
     info['scartati'] = errori
     info['provati'] = {k: r[2]['vcpl'] for k, r in sorted(provati.items())}
+    info['lut'] = info_lut
     return doc, prog, info
