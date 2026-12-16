@@ -149,3 +149,9 @@ dimensioni delle memorie, il banco di PicoRV32 e la fonte Manticore (nota 4, §7
   400, 480) con l'origine di ogni valore.
 - BASSO: "arrivava a 398 core" non è la fonte: 398 è il tetto dato dalle URAM, i core realizzati sono 225. Corretto.
 Le correzioni vanno a un revisore nuovo (giro 5).
+
+### Giro 5 (istanza nuova, sulle correzioni del giro 4): PULITO, 0 CRITICI, 0 ALTI, 1 MEDIO
+Ha riletto la fonte Manticore (nota 4, §7.2, §A.7, abstract: 225 core a 475 MHz) e i valori di T8 contro T1: coerenti.
+- MEDIO: riga 47 del registro con ora e durata sbagliate (03:00-10:00, 7 h). Prova: timeline gstack con avvio alle
+  01:50:12 UTC e commit dalle 01:50 alle 02:14. Corretto in 01:50-02:20, circa 30 min; corretta dai commit anche
+  l'ora della riga 46 (00:20-01:47). Le correzioni vanno a un revisore nuovo (giro 6).
