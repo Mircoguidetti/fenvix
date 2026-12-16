@@ -75,7 +75,7 @@ default; solo strada `firrtl`).
 
 **L4. Programma di prova con la FPU** (`fase1/rocket/prova/main.c`, `start.S`, `compila.sh`; opzione nuova, il
 programma di oggi resta uguale).
-- Variante a 64 bit con `-march=rv64imafdc -ffp-contract=off -fno-math-errno`: `start.S` accende la FPU (`mstatus.FS`), `main.c`
+- Variante a 64 bit con `-march=rv64imafdc -ffp-contract=off -fno-math-errno`: `start.S` accende la FPU (`mstatus.FS`) e azzera `fcsr` (frm e fflags non hanno reset: revisore L5 giro 4), `main.c`
   aggiunge un tratto con somme, prodotti, divisioni e radici in `double` e `float` su valori letti da variabili
   `volatile` **locali** (nella pila: `link.ld` scarta `.data`/`.sdata`, revisore giro 2), così il compilatore non li
   calcola prima (revisore giro 1); la radice con `__builtin_sqrt`/`__builtin_sqrtf` e `-fno-math-errno` (con

@@ -1,3 +1,4 @@
+NOTA (aggiunta dopo): prova fatta PRIMA che start.S azzerasse fcsr: frm restava X in Verilator, quindi i conti FPU non erano confrontati in modo stretto. Non vale come prova della FPU; quella valida è lavoro-comune-L4-40000cicli.txt.
 PASSO: firtool e conversione
 PASSO: compilazione Verilator (conversione 25.2 s)
 PASSO: confronto (Verilator 119.1 s)

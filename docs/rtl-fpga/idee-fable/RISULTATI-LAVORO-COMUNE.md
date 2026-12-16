@@ -48,24 +48,42 @@ Uscita in `fase1/risultati/lavoro-comune-L1.txt`.
 
 - `compila.sh 64fpu` (nuovo), tratto `#ifdef FPU` in `main.c` e `start.S`; la ROM di sempre (`64`) è uguale byte per
   byte a prima. FIRRTL e ROM nuovi con `idee-fable/genera_fpu.sh`.
-- Disassemblato: fadd.d 4, fadd.s 3, fmul.d 1, fmul.s 1, fdiv.d 1, fdiv.s 1, fsqrt.d 1, fsqrt.s 1, nessun fmadd.
+- Disassemblato: fscsr 1 (azzera fcsr), fadd.d 4, fadd.s 3, fsub.d 1, fsub.s 1, fmul.d 1, fmul.s 1, fdiv.d 1, fdiv.s 1,
+  fsqrt.d 1, fsqrt.s 1, fcvt.s.w 1 e fmv.d.x 1 (passano da ifpu), fmv.x.d 1 e fmv.x.w 1 (da fpiu), fld 10, flw 9, fsw 3;
+  nessun fmadd e nessuna istruzione di fpmu.
 - Controllo atteso del tratto FPU calcolato in Python (`controllo_fpu`, 0xe7435036); il revisore l'ha ritrovato
   compilando lo stesso C sul computer.
-- La FPU calcola (`idee-fable/fpu_calcola.py`, interprete, 13.000 cicli, stesso Rocket, due ROM): registri che
-  cambiano / registri del blocco.
+- La FPU calcola (`idee-fable/fpu_calcola.py`, interprete, 19.000 cicli, oltre la fine del programma FPU al ciclo
+  18.106; stesso Rocket, due ROM): registri che cambiano / registri del blocco.
 
   | blocco | ROM senza FPU | ROM con FPU |
   |---|---|---|
-  | fpuOpt/dfma (FMA double) | 0 / 37 | 20 / 37 (171 cambi) |
-  | fpuOpt/sfma (FMA float) | 0 / 34 | 17 / 34 (87 cambi) |
-  | fpuOpt/divSqrt | 0 / 15 | 9 / 15 (169 cambi) |
-  | fpuOpt/divSqrt_1 | 0 / 15 | 9 / 15 (671 cambi) |
-  | fpuOpt/fpiu | 0 / 8 | 8 / 8 |
-  | fpuOpt/ifpu | 0 / 8 | 4 / 8 |
+  | fpuOpt/dfma (FMA double) | 0 / 37 | 20 / 37 (2.240 cambi) |
+  | fpuOpt/sfma (FMA float) | 0 / 34 | 18 / 34 (1.937 cambi) |
+  | fpuOpt/divSqrt | 0 / 15 | 9 / 15 (3.981 cambi) |
+  | fpuOpt/divSqrt_1 | 0 / 15 | 9 / 15 (8.130 cambi) |
+  | fpuOpt/fpiu | 0 / 8 | 8 / 8 (497 cambi) |
+  | fpuOpt/ifpu | 0 / 8 | 5 / 8 (149 cambi) |
   | fpuOpt/fpmu | 0 / 9 | 0 / 9 (il programma non converte tra float e double) |
 
-- Contro Verilator, 26.000 cicli, `--controllo --fpu`:
-RISULTATO_L4
+- `start.S` azzera `fcsr` (frm = 0, arrotondamento al più vicino, e fflags = 0). Senza questa riga `frm`, registro
+  senza reset, restava X in Verilator: i conti FPU e il valore di controllo non erano confrontati in modo stretto
+  (revisore esterno giro 4, ALTO, provato: il Verilator con X = 1 non finiva il programma). La prova di prima della
+  correzione (26.000 cicli, `fase1/risultati/lavoro-comune-L4-26000cicli.txt`) resta come storia: non vale come prova
+  della FPU.
+- Contro Verilator, 40.000 cicli (20.000 per metà; con il solo interprete il programma FPU finisce al ciclo 18.106,
+  quello senza FPU all'11.869), `--controllo --fpu`: **stato e uscite uguali a ogni ciclo** (896 milioni di bit-ciclo
+  stretti), **segno di fine 0xc0ffee01 e valore di controllo 0xe5926dde, uguale a quello atteso da Python**
+  (0x2d13de8 della parte intera xor 0xe7435036 della parte FPU), mcycle 18.052, minstret 9.183, hash finale
+  `0f77317820cf948f` (`fase1/risultati/lavoro-comune-L4-40000cicli.txt`). Anche i due Verilator da soli (X = 0 e
+  X = 1) scrivono 0xe5926ddec0ffee01 in MMIO, con frm = 0.
+- Nomi mai confrontati in modo stretto: 512, elenco nuovo `fase1/rocket/mai-stretti-grande-fpu.txt`, controllato con
+  `rocket/verifica_mai_stretti.py`: 428 registri senza reset e 84 memorie. Della FPU restano solo 6 registri di
+  `fpmu` (conversioni, che il programma non fa); `reg_frm`, `reg_fflags` e i registri di arrotondamento sono ora
+  stretti. La prova è partita con l'elenco della prova precedente e ha segnalato 4 nomi fuori elenco (`reg_mepc`,
+  `reg_mtval`, `btb/stack_5`, già nell'elenco del programma senza FPU, e `btb/stack_4`, nuovo; tutti registri senza
+  reset); con
+  l'elenco nuovo i non dichiarati sono 0.
 
 ## Revisione
 
@@ -81,12 +99,20 @@ RISULTATO_L4
   - giro 2: PULITO, 1 MEDIO (valore `None` sbagliato con le annotazioni ma senza `--ignora`) → corretto;
   - giro 3: PULITO, 1 MEDIO (le `InlineAnnotation` scritte dentro il `.fir` non si contano; Rocket non ne ha) →
     scritto nel codice e nel piano con il motivo;
-  - GIRO4.
+  - giro 4: NON PULITO, 1 ALTO (`frm` mai scritto: la FPU non era confrontata in modo stretto) e 1 BASSO
+    (intestazione dell'elenco incompleta) → `start.S` azzera `fcsr`, ROM, FIRRTL e prova rifatti, elenco rifatto con
+    l'intestazione completa;
+  - giro 5: PULITO, 3 BASSI (frase su `btb/stack_4`, disassemblato incompleto, tabella FPU su 13.000 cicli cioè
+    prima della fine del tratto FPU) → corretti; tabella rifatta a 19.000 cicli;
+  - giro 6: PULITO, 0 rilievi (disassemblato, tabella a 19.000 cicli e nomi fuori elenco ricontrollati).
+
+In tutto: 6 giri del revisore esterno; ultimo giro PULITO senza rilievi.
 
 ## Tempo
 
-Stima del piano: 16-21 ore. Tempo vero: circa 1,5 ore di lavoro più circa 45 minuti di macchina (MISURATO, 13:59-15:30
-UTC). Per la regola del progetto il lavoro finito molto prima è da rivedere da capo: la revisione completa (10
-specialisti, audit, 3 giri del revisore esterno) l'ha confrontato punto per punto con il piano; mancava una sola cosa (il
-conteggio dei moduli fusi), aggiunta. La stima era in ore di una persona: per i prossimi piani stimo anche le ore di
-Claude e di macchina.
+Stima del piano: 16-21 ore. Tempo vero: circa 2,5 ore di lavoro più circa 3,5 ore di macchina per le prove contro
+Verilator (MISURATO, 13:59-17:45 UTC). Per la regola del progetto il lavoro finito molto prima è da rivedere da capo: la
+revisione completa (10 specialisti, audit dei casi limite, 6 giri del revisore esterno) l'ha confrontato punto per punto
+con il piano. Mancavano due cose, aggiunte: il conteggio dei moduli fusi nel `.ist.json` e l'azzeramento di `frm`
+nel programma FPU (senza, Verilator non controllava i conti FPU). La stima era in ore di una persona: nei prossimi
+piani stimo anche le ore di Claude e di macchina.
