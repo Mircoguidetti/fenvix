@@ -34,3 +34,4 @@ D ribilanciato, Rocket piccolo; guadagno selettivo 1.000x: 3.32x con 2 us, 2.67x
 13 giri, se una divisione bilanciasse ogni giro; guadagno selettivo 1.372x: 2.60x con 2 us, 0.74x con 10 us (due modi uguali)
 D: per stare a 3x con 2 us lo squilibrio q deve essere al massimo 1.596 (due modi uguali)
 D: per stare a 3x con 10 us lo squilibrio q deve essere al massimo 1.220 (due modi uguali)
+D ribilanciato, Rocket grande: resta a 3x se uno scambio costa al massimo 10.90 us (due modi uguali)

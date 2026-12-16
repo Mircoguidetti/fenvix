@@ -68,3 +68,13 @@ for s in (2, 10):
         lo, hi = (mid, hi) if modo2(Fr(1), 1, s, mid) > 3 else (lo, mid)
     assert abs(q1 - lo) < Fr(1, 10**6)
     print(f"D: per stare a 3x con {s} us lo squilibrio q deve essere al massimo {float(q1):.3f} (due modi uguali)")
+
+# Tempo massimo di uno scambio perché D ribilanciato (Rocket grande) resti a 3x: forma chiusa e ricerca binaria su modo1.
+q_rib = Fr(5090) / (Fr(32565 + 1917 + 87) / 8)
+s_chiuso = 1000 / (3 * VERILATOR_KHZ) - CALCOLO_US * q_rib
+lo, hi = Fr(0), Fr(100)
+for _ in range(80):
+    mid = (lo + hi) / 2
+    lo, hi = (mid, hi) if modo1(Fr(1), 1, mid, q_rib) > 3 else (lo, mid)
+assert abs(s_chiuso - lo) < Fr(1, 10**6)
+print(f"D ribilanciato, Rocket grande: resta a 3x se uno scambio costa al massimo {float(s_chiuso):.2f} us (due modi uguali)")

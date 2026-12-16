@@ -29,7 +29,9 @@ tutti e due i casi. In cambio:
 - la logica copiata sale da 14,4% a 18,6%;
 - i bit scambiati salgono del 24%.
 
-Il 3,08× vale solo se lo scambio costa lo stesso anche con più bit. Lo dice il passo 3a.
+Il margine a 10 µs è stretto. Il 3× regge finché uno scambio costa al massimo 10,9 µs (STIMATO, `conti_velocita.py`).
+Basta che i bit in più alzino il tempo dello scambio da 10 µs di circa il 9% per scendere sotto 3×. Lo dice il
+passo 3a.
 
 Il tempo di uno scambio non è pubblicato. Il piano lo misura nel passo 3a.
 
@@ -204,10 +206,10 @@ di Rocket.
 che rende più basso il nuovo massimo. I carichi si aggiornano con contatori incrementali, e dopo ogni mossa vengono
 ricalcolati da zero. Ci si ferma quando nessuna mossa migliora.
 
-| chip | q prima → dopo | logica copiata | bit scambiati per ciclo | mosse |
-|---|---|---|---|---|
-| Rocket grande | 1,289 → **1,178** | 14,4% → 18,6% | 14.423 → 17.885 (+24%) | 20 |
-| Rocket piccolo | 1,503 → 1,431 | 25,6% → 33,1% | 6.757 → 8.505 (+26%) | 20 |
+| chip | q prima → dopo | logica copiata | bit di memoria copiati | bit scambiati per ciclo | mosse |
+|---|---|---|---|---|---|
+| Rocket grande | 1,289 → **1,178** | 14,4% → 18,6% | 33,6% → 37,5% | 14.423 → 17.885 (+24%) | 20 |
+| Rocket piccolo | 1,503 → 1,431 | 25,6% → 33,1% | 83,4% → 83,9% | 6.757 → 8.505 (+26%) | 20 |
 
 Tutto MISURATO, da `risultati/ribilancia_d_rocket_*.txt`. Su Rocket grande i carichi finali vanno da 5.085 a 5.090.
 
@@ -270,3 +272,7 @@ dimensione: è un'ipotesi.
   specialisti, 0 CRITICO, 0 ALTO, 2 MEDIO (mosse di gruppo mai controllate: aggiunta la prova; mosse di gruppo inutili
   sul piccolo: scritto), 2 BASSO corretti. Revisore esterno sui risultati: PULITO (1 MEDIO: nota sui bit scambiati
   accanto al 3×, aggiunta; 1 BASSO).
+- Revisore esterno sul rapporto del ribilanciamento: PULITO (1 MEDIO: margine a 10 µs non detto, aggiunto il tempo
+  massimo 10,9 µs calcolato dal programma; 2 BASSO: memoria copiata aggiunta; i "due modi" di `conti_velocita.py` sono
+  la stessa formula riscritta, vero: il secondo modo indipendente è la ricerca binaria per le soglie, mentre le righe
+  di velocità restano verificate a mano dai revisori).
