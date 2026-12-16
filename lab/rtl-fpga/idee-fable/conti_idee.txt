@@ -1,0 +1,14 @@
+(a) velocita su Verilator togliendo una frazione f del calcolo (STIMATO)
+  f = 0.00:  3.99x con 2 us,  3.08x con 10 us
+  f = 0.03:  4.10x con 2 us,  3.15x con 10 us
+  f = 0.05:  4.18x con 2 us,  3.19x con 10 us
+  f = 0.10:  4.39x con 2 us,  3.31x con 10 us
+  f = 0.15:  4.63x con 2 us,  3.45x con 10 us
+  f = 0.30:  5.52x con 2 us,  3.92x con 10 us
+(b) idea 9: n di pareggio (sotto si guadagna, sopra si perde) (STIMATO)
+  W =  4, X =  2 us: n di pareggio 1.059; con n = 2,5 (soglia VIVA di Fable) velocita 1.69x contro 3.99x senza finestre
+  W =  4, X = 10 us: n di pareggio 1.272; con n = 2,5 (soglia VIVA di Fable) velocita 1.57x contro 3.08x senza finestre
+  W = 16, X =  2 us: n di pareggio 1.074; con n = 2,5 (soglia VIVA di Fable) velocita 1.71x contro 3.99x senza finestre
+  W = 16, X = 10 us: n di pareggio 1.365; con n = 2,5 (soglia VIVA di Fable) velocita 1.68x contro 3.08x senza finestre
+  W = 64, X =  2 us: n di pareggio 1.078; con n = 2,5 (soglia VIVA di Fable) velocita 1.72x contro 3.99x senza finestre
+  W = 64, X = 10 us: n di pareggio 1.390; con n = 2,5 (soglia VIVA di Fable) velocita 1.71x contro 3.08x senza finestre
