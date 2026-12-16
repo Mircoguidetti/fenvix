@@ -103,6 +103,13 @@ def prova_ciclo_che_decide():
     assert k == 300, k
     ciclo = R.ciclo_che_decide(pr, W, k)
     assert sorted(ciclo) == [(1, 2), (2, 1)], ciclo
+    # due componenti di taglia diversa, quasi pari (controesempio del revisore, giro 2): anello 3 e ciclo di media 10/3
+    U, V, W = grafo([(0, 0, 3), (1, 2, 3), (2, 3, 3), (3, 1, 4)])
+    for comp in (R.componenti(4, U, V), list(reversed(R.componenti(4, U, V)))):
+        pr = R.prepara(comp, U, V)
+        k = R.recmii(pr, W)
+        assert k == Fr(10, 3), k
+        assert sorted(R.ciclo_che_decide(pr, W, k)) == [(1, 2), (2, 3), (3, 1)]
 
 
 if __name__ == "__main__":

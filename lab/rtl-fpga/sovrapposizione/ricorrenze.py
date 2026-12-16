@@ -323,10 +323,12 @@ def ciclo_che_decide(prep, Wt, k):
     for c, m, u, v in prep:
         n = len(c)
         w = Wt[m].astype(np.int64)
-        P = k - Fr(1, 2 * n * n)
-        if not ciclo_positivo(n, u, v, w, P):
+        if karp(n, u, v, w) != k:         # solo la componente che ha il massimo (revisore codice giro 2, MEDIO)
             continue
+        P = k - Fr(1, 2 * n * n)
         a, b = P.numerator, P.denominator
+        if (int(np.abs(w).max()) * b + abs(a)) * (n + 1) >= 1 << 62:
+            raise Errore("ciclo che decide: interi troppo grandi per int64 (componente troppo grande)")
         ordine = np.argsort(v, kind="stable")
         uo, vo, ww = u[ordine], v[ordine], w[ordine] * b - a
         inizi = np.flatnonzero(np.r_[True, vo[1:] != vo[:-1]])
