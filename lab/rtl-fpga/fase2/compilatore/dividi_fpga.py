@@ -16,6 +16,7 @@ import os
 import random
 import time
 
+SCALA = 4                   # pesi degli iperarchi x 4 prima di arrotondare: alfa = 0,25 vale ancora 1 per parola
 INI = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'dl', 'km1_kKaHyPar_sea20.ini')
 
 
@@ -35,6 +36,7 @@ class DivisioneFpga:
         self.piu_grande = 0     # operazioni del vertice più grande (limite dei gruppi di memorie)
         self.km1 = 0
         self.secondi = 0.0
+        self.metodo = ''        # 'fissa', 'a caso', 'una', 'guardia' (senza iperarchi) o 'kahypar'
 
 
 def _parole(w):
@@ -93,10 +95,8 @@ def dividi_fpga(g, F, alfa=1.0, seme=1, epsilon=0.03, a_caso=None, fissa=None):
             a = padre[a]
         return a
     di_mem = {m: k for k, (t, m, _r) in enumerate(pozzi) if t == 'm'}
-    info = []
     for k, (_t, _i, radici) in enumerate(pozzi):
-        dentro, letti, mem = cono(k, radici)
-        info.append((letti, mem))
+        _dentro, _letti, mem = cono(k, radici)
         for m in mem:
             a, b = trova(k), trova(di_mem[m])
             if a != b:
@@ -174,6 +174,7 @@ def dividi_fpga(g, F, alfa=1.0, seme=1, epsilon=0.03, a_caso=None, fissa=None):
     pesi = [max(1, round(x)) for x in peso]
     t1 = time.time()
     if fissa is not None:
+        d.metodo = 'fissa'
         blocco = [None] * nv
         for k, (t, i, _r) in enumerate(pozzi):
             b = fissa[chiave(g, t, i)]
@@ -181,22 +182,26 @@ def dividi_fpga(g, F, alfa=1.0, seme=1, epsilon=0.03, a_caso=None, fissa=None):
                 raise ErroreDividiFpga(f'pozzi dello stesso vertice in due FPGA: {chiave(g, t, i)}')
             blocco[vert[k]] = b
     elif a_caso is not None:
+        d.metodo = 'a caso'
         blocco = [a_caso.randrange(F) for _ in range(nv)]
     elif F == 1 or nv <= 1:
+        d.metodo = 'una'
         blocco = [0] * nv
     elif not liste or nv <= F:                # KaHyPar 1.3.7 cade senza iperarchi: alla FPGA meno carica, in ordine
+        d.metodo = 'guardia'
         carico, blocco = [0] * F, []
         for p in pesi:
             q = carico.index(min(carico))
             blocco.append(q)
             carico[q] += p
     else:
+        d.metodo = 'kahypar'
         import kahypar
         ind, arc = [0], []
         for p, _w in liste:
             arc += list(p)
             ind.append(len(arc))
-        h = kahypar.Hypergraph(nv, len(liste), ind, arc, F, [max(1, round(w)) for _p, w in liste], pesi)
+        h = kahypar.Hypergraph(nv, len(liste), ind, arc, F, [max(1, round(SCALA * w)) for _p, w in liste], pesi)
         c = kahypar.Context()
         c.loadINIconfiguration(INI)
         c.setK(F)

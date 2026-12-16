@@ -5,7 +5,7 @@ all'interprete della fase 1 sul FNX-IR ORIGINALE a ogni ciclo.
 
 1. circuiti a caso di `test_anticipa` (valori iniziali anche diversi da 0, catene, letture non anticipabili), F 2-8,
    k 1-4, L 1, 3, 14; metà divisi da KaHyPar e metà con i vertici messi a caso nelle FPGA;
-2. con `--fase1`: i 35 casi della fase 1 con F = 2 e 4 (servono CIRCT e Verilator nel PATH, come test_compila_fase1);
+2. con `--fase1`: i casi della fase 1 con F = 2, 4 e 8 (servono CIRCT e Verilator nel PATH, come test_compila_fase1);
 3. un circuito senza iperarchi (registri indipendenti) diviso in 2 FPGA (guardia di KaHyPar);
 4. due compilazioni dello stesso circuito danno lo stesso programma (sha256); con F = 1 `compila_fpga` dà lo stesso
    programma di `compila` di oggi.
@@ -107,10 +107,10 @@ def senza_iperarchi():
     for j in range(4):
         r = f.registro(f'r{j}', 4, j)
         f.prossimo(r, f.op('xor', 4, [r, i]))
-        f.uscita(f'o{j}', r)
+    f.uscita('o', f.op('xor', 4, [i, i]))                # un'uscita che legge solo l'ingresso: nessun iperarco
     f = fnx.leggi_testo(f.testo())
     info = confronta(f, 2, 1, 3)
-    assert info['km1'] == 0 and len([x for x in info['operazioni_fpga'] if x]) == 2, info
+    assert info['divisione'] == 'guardia' and info['km1'] == 0 and len([x for x in info['operazioni_fpga'] if x]) == 2, info
     return info
 
 
@@ -129,7 +129,7 @@ def fase1(cicli):
     uguali, non_stanno = 0, []
     with tempfile.TemporaryDirectory() as d:
         for j, (nome, f) in enumerate(TCF.casi_fase1(d)):
-            for F, k, L in ((2, 2, 14), (4, 1, 1)):
+            for F, k, L in ((2, 2, 14), (4, 1, 1), (8, 1, 3)):
                 try:
                     confronta(f, F, k, L, cicli=cicli, seme=j)
                     uguali += 1
@@ -155,7 +155,7 @@ def main(argv=None):
     print('test_compila_fpga: due compilazioni uguali; con F = 1 lo stesso programma di compila')
     if a.fase1:
         u, ns = fase1(a.cicli)
-        print(f'test_compila_fpga: casi della fase 1 con F = 2 e 4: {u} compilazioni uguali all\'interprete, '
+        print(f'test_compila_fpga: casi della fase 1 con F = 2, 4 e 8: {u} compilazioni uguali all\'interprete, '
               f'{len(ns)} che non stanno: {ns}')
     return 0
 

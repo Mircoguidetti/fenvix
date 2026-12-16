@@ -2,10 +2,10 @@
 della fase 1, dà le stesse uscite, registri e memorie dell'originale a ogni ciclo, e ogni registro D vale la lettura
 originale. Circuiti a caso con memorie (catene di letture, più scritture nell'ordine del testo, profondità anche
 2^w e non potenze di 2, indirizzi fuori misura, larghezze diverse fra lettura e scrittura, letture con un ingresso
-nell'indirizzo che non si anticipano, valori iniziali diversi da 0), i 27 casi di `test_memorie` della fase 1
-(se `--fase1`) e un FNX dato (es. Rocket piccolo).
+nell'indirizzo che non si anticipano, valori iniziali diversi da 0), i casi della fase 1 di `test_casi_fase1`
+(se `--fase1`; servono CIRCT e Verilator nel PATH) e un FNX dato (es. Rocket piccolo).
 
-Uso (da compilatore/): python3 test/test_anticipa.py [N] [--fnx FILE --cicli C]. Esce con 1 se c'è una differenza.
+Uso (da compilatore/): python3 test/test_anticipa.py [N] [--fase1] [--fnx FILE --cicli C]. Esce con 1 se c'è una differenza.
 """
 import argparse
 import os
@@ -20,7 +20,7 @@ import fnx  # noqa: E402
 from interprete import Interprete  # noqa: E402
 from ops import OPS  # noqa: E402
 
-MOD = anticipa             # test_guasti_anticipa.py lo sostituisce con una copia guasta
+MOD = anticipa             # test_guasti_fpga.py lo sostituisce con una copia guasta
 
 
 def circuito(rnd):
@@ -148,12 +148,27 @@ def main(argv=None):
     p.add_argument('n', nargs='?', type=int, default=1500)
     p.add_argument('--seme', type=int, default=0)
     p.add_argument('--fnx')
+    p.add_argument('--fase1', action='store_true')
     p.add_argument('--cicli', type=int, default=2000)
     a = p.parse_args(argv)
     if a.n:
         diversi, letture, catene, non_ant = casuali(a.n, seme=a.seme)
         print(f'test_anticipa: {a.n} circuiti a caso, {letture} letture anticipate ({catene} in catena), {non_ant} non '
               f'anticipabili; circuiti diversi dall\'originale: {len(diversi)} {diversi[:3]}')
+        if diversi:
+            return 1
+    if a.fase1:
+        import tempfile
+        import test_casi_fase1 as TCF
+        with tempfile.TemporaryDirectory() as d:
+            casi = TCF.casi_fase1(d)
+        diversi, letture = [], 0
+        for j, (nome, f) in enumerate(casi):
+            letture += len(MOD.anticipabili(f))
+            e = confronta(f, 300, random.Random(j))
+            if e:
+                diversi.append((nome, e))
+        print(f'test_anticipa: {len(casi)} casi della fase 1, {letture} letture anticipate; diversi: {diversi}')
         if diversi:
             return 1
     if a.fnx:

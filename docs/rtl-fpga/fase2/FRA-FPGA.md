@@ -22,7 +22,7 @@
   circa 207.000 per FPGA a F = 8: lì il limite non morde. Operazioni totali nelle FPGA 1,124 volte il chip a F = 4
   (più carica 442.031, ideale 379.428; 15.452 parole scambiate, coppia più carica 3.548) e **1,169 volte a F = 8**
   (più carica 229.629, ideale 189.714, cioè 1,21 volte; 35.351 parole, coppia più carica 2.919). Ipergrafo in 168 s con
-  picco di 2.760 MiB; KaHyPar circa 5 min per ogni F.
+  picco di 2.760 MiB (picco del prototipo con numpy, non del compilatore: per il compilatore vero vedi §7); KaHyPar circa 5 min per ogni F.
   Il primo prototipo (prima della revisione) non faceva X1 e dava numeri troppo bassi (sul grande a F = 8 copie
   14,1%, FPGA più carica 5.333): era sbagliato, corretto qui (rilievo 1 dei due revisori).
 - **Verificato (MISURATO dal revisore della plan-eng-review, prototipi in `/tmp/per7`):** X1 è giusto: 1.500 circuiti a
@@ -38,10 +38,11 @@
 - **Verificato (lettura dei contratti):** FNX-IR §1: le memorie partono a 0, una lettura fuori misura dà 0, una
   scrittura fuori misura si ignora, le scritture si applicano nell'ordine del testo. ISA §5-6: `XSEND`, tabella degli
   scambi, padrone e copie fra FPGA esistono già, e i due modelli (Python e C++) li eseguono e li provano (prove di
-  `test_modello.py` con F = 2; `test_fuzz.py` del C++ con 2-6 caselle). Il compilatore oggi fa solo F = 1.
-- **NON verificato:** il VCPL vero dopo la compilazione di ogni FPGA (le copie sopra contano operazioni, non cicli; lo
-  misura il passo); il tempo dello scambio
-  t_x (lo misura la fase 3a); la qualità del calendario quando i registri arrivano dallo scambio (lo misura il passo).
+  `test_modello.py` con F = 2; `test_fuzz.py` del C++ con 2-6 caselle). Quando il piano è stato scritto il compilatore faceva solo F = 1; ora fa
+  F > 1 (§7).
+- **Verificato dopo (MISURATO, §7):** il VCPL vero dopo la compilazione di ogni FPGA, sui Rocket piccolo e grande e
+  sul PicoRV32.
+- **NON verificato:** il tempo dello scambio t_x (lo misura la fase 3a); il VCPL del Rocket a 64 core diviso (§7).
 
 **Revisioni del piano:** giro 1: plan-eng-review completa (`gstack/14-plan-eng-review-fra-fpga.md`: 0 critici, 1 alto,
 2 medi, 4 bassi) e revisore esterno nuovo (NON PULITO, 1 alto: lo stesso rilievo 1). Giro 2: plan-eng-review
@@ -204,19 +205,29 @@ F = 1: nessun cambio di comportamento (X1 non si applica; `esporta` vuoto). Tutt
   su 95.
 - **Prove (MISURATE):**
   1. `test_anticipa.py`: 1.500 circuiti a caso, 3.764 letture anticipate (857 in catena), 1.835 non anticipabili, 0
-     differenze; Rocket piccolo 2.000 cicli uguale (43 letture su 43).
+     differenze; Rocket piccolo 2.000 cicli uguale (43 letture su 43); con `--fase1` i 35 casi della fase 1 uguali
+     (6 letture anticipate).
   2. `test_compila_fpga.py`: 300 circuiti a caso (F 2-8, k 1-4, L 1-14; 150 con la divisione a caso; 286 con scambi e
-     valori iniziali diversi da 0) uguali all'interprete, anche nel modello C++ (`DOPPIO`, come fa `modello/test/test_compilati.py --fpga`); 68
-     compilazioni dei casi della fase 1 con F = 2 e 4 uguali (2 non stanno: `F_LARGO`, più di 2.048 registri in un
-     core, come con F = 1); circuito senza iperarchi; due compilazioni uguali; con F = 1 lo stesso programma di oggi.
+     valori iniziali diversi da 0) uguali all'interprete, anche nel modello C++ (`DOPPIO`, come fa `modello/test/test_compilati.py --fpga`); 102
+     compilazioni dei casi della fase 1 con F = 2, 4 e 8 uguali (3 non stanno: `F_LARGO`, più di 2.048 registri in un
+     core, come con F = 1); circuito senza iperarchi (la prova controlla che la divisione passi dalla guardia e non da
+     KaHyPar); due compilazioni uguali; con F = 1 lo stesso programma di oggi.
   3. Rocket piccolo (24.000 cicli) e grande (26.000) con F = 2, 4, 8 nel modello C++ (`corri`): stato per nome uguale
      all'interprete a ogni ciclo, e l'interprete sul FNX-IR con le letture anticipate uguale a quello sull'originale a
      ogni ciclo; programma di prova giusto (0xC0FFEE01, 0x2D13DE8) in tutte e 6. PicoRV32 con F = 2 col banco
      reattivo: 621.533 cicli uguali, firmware 'ok\n' (`risultati/fra-fpga.txt`).
-  4. `test_guasti_fpga.py`: 20 guasti, tutti presi (prima controlla che senza guasti le prove passino). Il guasto
+  4. `test_guasti_fpga.py`: 21 guasti, tutti presi (il 21° toglie la guardia senza iperarchi) (prima controlla che senza guasti le prove passino). Il guasto
      "peso delle copie ignorato" del piano non c'è: cambia la qualità della divisione, non il risultato, quindi nessuna
      prova di correttezza lo può prendere; la qualità la mostrano le misure.
-  5. Misure: sotto e in `risultati/fra-fpga.txt`.
+  5. Misure: sotto e in `risultati/fra-fpga.txt`. **alfa** (peso di una parola scambiata contro un'operazione
+     copiata; i pesi degli iperarchi sono moltiplicati per 4 prima di arrotondare, così alfa = 0,25 non diventa 1),
+     F = 4 con k fisso: Rocket piccolo (k 16) alfa 0,25 / 1 / 4: VCPL 1.498 / 1.987 / 1.987, operazioni 1,200 / 1,247 /
+     1,256 volte il chip, parole 720 / 624 / 606; Rocket grande (k 32): VCPL 2.215 / 1.789 / 1.747, operazioni 1,264 /
+     1,233 / 1,253, parole 2.185 / 1.935 / 1.941. Nessuna tendenza chiara oltre il rumore della divisione: resta
+     alfa = 1. **Memoria** (picco del processo, MISURATO): 66 MiB sul piccolo e 142-154 MiB sul grande con k fisso. Con
+     il k scelto dalla regola il compilatore teneva in memoria i programmi di tutti i k di tutte le FPGA: sul Rocket a
+     64 core a F = 8 il processo superava 6 GB senza finire (fermato). Correzione: di ogni k si tiene solo il VCPL e il k
+     scelto si compila una seconda volta (più tempo, meno memoria).
 - **Numeri (MISURATI, k uguale in ogni FPGA, scelto dalla regola di C5a; F = 1 da `risultati/modello-cpp.txt`):**
   | chip | F = 1 | F = 2 | F = 4 | F = 8 |
   |---|---|---|---|---|
@@ -227,3 +238,10 @@ F = 1: nessun cambio di comportamento (X1 non si applica; `esporta` vuoto). Tutt
   PicoRV32 F = 2: k = 4, VCPL 731 (come F = 1), 102 parole. Sui due Rocket, che stanno in una FPGA sola, più FPGA non
   abbassano il VCPL: il cammino critico resta, e le FPGA più cariche hanno il gruppo di memorie (§ in cima). Il Rocket
   a 64 core è il caso per cui servono più FPGA (T6).
+- **Revisione del codice, giro 1** (`gstack/17-review-fra-fpga-codice.md`): review completa con tutti gli specialisti
+  (A: PULITO, 2 medi e 2 bassi; B: PULITO, 1 medio e 5 bassi) e revisore esterno nuovo (PULITO, 1 basso). Corretti:
+  guardia senza iperarchi davvero provata e guasto nuovo; pesi degli iperarchi x 4; misure con alfa e di memoria;
+  `divisione` accetta anche una DivisioneFpga; errore chiaro per un ingresso del chip che comincia con `x:`; `--fase1`
+  in `test_anticipa`; F = 8 nei casi della fase 1; alfa passato anche alla divisione fissa della voce B; lista inutile
+  tolta; ricerca O(R²) del padrone tolta; commento sbagliato corretto. Scritto e non cambiato: la FPGA 0 riceve tutti
+  gli ingressi del chip (le altre solo quelli che leggono), come nel piano (rilievo 4).

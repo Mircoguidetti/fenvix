@@ -10,7 +10,8 @@
    oggi (legalizzazione, bilanciamento, `compila.compila` con le LUT) e `esporta` per i registri letti altrove.
 4. X4: unione (`unisci`): stessi NX, NY (stesso k), VCPL e W i più grandi, core con la FPGA, `scambi` = per (FPGA del
    padrone, casella) i posti di `x:NOME` nelle altre FPGA, copie fra FPGA con il valore iniziale del registro.
-5. X5: k della serie fino a 256, uguale per tutte le FPGA, il più piccolo con VCPL al più 1,05 volte il migliore.
+5. X5: k della serie fino a 256, uguale per tutte le FPGA, il più piccolo con VCPL al più 1,05 volte il migliore
+   (di ogni k si tiene solo il VCPL; il k scelto si compila una seconda volta: meno memoria, più tempo).
 
 compila_fpga(f, F, k=None, L=14, ...) -> (doc, prog, info). Con F = 1 usa il compilatore di oggi senza nessun cambio.
 """
@@ -149,25 +150,35 @@ def unisci(g, d, pezzi, risultati, caselle):
 
 def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=compila.TOLLERANZA, alfa=1.0,
                  lut=True, bil=True, divisione=None, solo_tagliate=True):
-    """divisione: una DivisioneFpga data (le prove dividono anche a caso); altrimenti X2."""
+    """divisione: una funzione g -> DivisioneFpga (le prove dividono anche a caso) o una DivisioneFpga già fatta sul
+    FNX-IR con TUTTE le letture anticipate (`anticipa.anticipa(f)`); se None, X2."""
     tab = tab or ISA.leggi_tabella()
     if F == 1:
         W = legalizza.legalizza(f)
         if bil:
             W, _b = bilancia.bilancia(W)
         return compila.compila(W, k=k, L=L, tab=tab, k_max=k_max, tolleranza=tolleranza, lut=lut)
+    nomi_x = [n for _i, n, _w in f.ingressi if n.startswith(COPIA)]
+    if nomi_x:
+        raise ErroreCompilaFpga(f'ingressi del chip con il prefisso {COPIA!r}, riservato alle copie fra FPGA: {nomi_x[:3]}')
     t0 = time.time()
     g, letture = ANT.anticipa(f)
     t1 = time.time()
-    d = divisione(g) if callable(divisione) else DF.dividi_fpga(g, F, alfa=alfa)
+    if divisione is None:
+        d = DF.dividi_fpga(g, F, alfa=alfa)
+    elif callable(divisione):
+        d = divisione(g)
+    else:
+        d = divisione
     n_anticipabili = len(letture)
+    metodo = d.metodo
     if solo_tagliate:                                        # X1 voce B
         nome_d = {n: i for i, n in letture.items()}
         id_d = {r['nome']: i for i, r in g.regs.items()}
         tagliate = [nome_d[n] for n in nome_d
                     if any(id_d[n] in d.letti[p] for p in range(F) if p != d.fpga_reg[id_d[n]])]
         g, letture = ANT.anticipa(f, solo=tagliate)
-        d = DF.dividi_fpga(g, F, fissa=d.blocco_pozzo)
+        d = DF.dividi_fpga(g, F, alfa=alfa, fissa=d.blocco_pozzo)
     t2 = time.time()
     pezzi = [pezzo(g, d, p) for p in range(F)]
     letto_da = collections.defaultdict(set)                  # registro -> FPGA che lo leggono come copia
@@ -175,9 +186,9 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
         for n in esterni:
             letto_da[n].add(p)
     caselle = [dict() for _ in range(F)]
-    for r in g.regs.values():
+    for i, r in g.regs.items():
         if letto_da[r['nome']]:
-            o = d.fpga_reg[next(i for i, x in g.regs.items() if x is r)]
+            o = d.fpga_reg[i]
             for j in range(-(-r['larghezza'] // 16)):
                 caselle[o][(r['nome'], j)] = len(caselle[o])
     if max(len(c) for c in caselle) > 0x10000:
@@ -203,18 +214,17 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
     if k is not None:
         risultati = tutte(k)
     else:
-        provati, errori, kk = {}, [], 1
+        vcpl, errori, kk = {}, [], 1        # di ogni k si tiene solo il VCPL (memoria), poi si ricompila il k scelto
         while kk <= k_max:
             try:
-                provati[kk] = tutte(kk)
+                vcpl[kk] = max(r[2]['vcpl'] for r in tutte(kk) if r)
             except (compila.ErroreCompila, compila.ErroreCalendario, compila.ErroreDividi) as e:
                 errori.append((kk, str(e)[:200]))
             kk *= 2
-        if not provati:
+        if not vcpl:
             raise ErroreCompilaFpga(f'nessun k fino a {k_max} sta: {errori}')
-        vcpl = {kk: max(r[2]['vcpl'] for r in rs if r) for kk, rs in provati.items()}
         k = compila.scegli_k(vcpl, tolleranza)
-        risultati = provati[k]
+        risultati = tutte(k)
     t3 = time.time()
     doc, prog, scambi = unisci(g, d, pezzi, risultati, caselle)
     coppie = collections.Counter()
@@ -225,7 +235,7 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
     info = {'F': F, 'k': k, 'vcpl': doc['vcpl'], 'vcpl_fpga': [r[2]['vcpl'] if r else 0 for r in risultati],
             'operazioni': len(f.nodi), 'dopo_anticipa': len(g.nodi), 'letture_anticipate': len(letture), 'letture_anticipabili': n_anticipabili,
             'operazioni_fpga': ops_f, 'copie': sum(ops_f) - len(g.nodi), 'vertici': d.vertici,
-            'vertice_piu_grande': d.piu_grande, 'km1': d.km1,
+            'vertice_piu_grande': d.piu_grande, 'km1': d.km1, 'divisione': metodo,
             'parole_scambiate': sum(coppie.values()), 'coppie': dict(coppie),
             'istruzioni': {(p, c): len(x) for (p, c), x in prog.items()},
             'secondi': {'anticipa': t1 - t0, 'dividi': t2 - t1, 'compila': t3 - t2},

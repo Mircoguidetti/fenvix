@@ -44,6 +44,7 @@ GUASTI = {
     # dividi_fpga.py (X2)
     'lettura non legata alla sua memoria': ('dividi_fpga', "                padre[max(a, b)] = min(a, b)",
                                             "                pass"),
+    'guardia senza iperarchi tolta': ('dividi_fpga', "elif not liste or nv <= F:", "elif nv <= F:"),
     'registri letti non contati': ('dividi_fpga', "                letti.add(x)\n", "                pass\n"),
     # compila_fpga.py (X3, X4)
     'XSEND tolto': ('compila_fpga', "                    esporta[x] = caselle[p][(s['nome'], j)]",

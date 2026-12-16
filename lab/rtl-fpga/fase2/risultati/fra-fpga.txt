@@ -69,3 +69,26 @@ compilazione: F = 2, k = 4, VCPL 731 (per FPGA [630, 731]), parole scambiate 102
 firmware: testo 'ok\n', valore di fine 3331305460, cicli 621533, accessi 153693; fase 1: {'testo': 'ok\n', 'fine': 3331305460, 'cicli': 621533}: uguale
 uscita 0
 
+
+## Prova 5, alfa (peso di una parola scambiata contro un'operazione copiata), MISURATO 16/12 dopo le correzioni del giro 1
+# venv/python analisi/misura_fra_fpga.py FILE 4 --k K --alfa A (k fisso per confrontare solo la divisione; picco = ru_maxrss del processo)
+# sorgenti:
+#   c0ffd2ee8cac226491f29624e1eb6a52386951805d59042662cdf8ebda17c805  compilatore/anticipa.py
+#   9caac6e8d525796a09911ed14be978403e6cb77cb4ada25ee7c0928a5962dd03  compilatore/dividi_fpga.py
+#   8e95cc2c2c4b8054c06a66665951c138a00609b401c55b032e1211c03460688f  compilatore/compila_fpga.py
+#   5adc2766228518281c4da623352519c1d2872c3ae112e21809bfcb94d5ae03db  compilatore/calendario.py
+#   9212c59c71c251b5bd38011e9ae6a90ab59f41aaacf2cff582a840cbdf1a3861  compilatore/compila.py
+# /tmp/c0/rocket2/rocket.fnx (sha 4041872d83d8be5f)
+F=4, alfa 0.25: k 16, VCPL 1498 (per FPGA [773, 1498, 891, 992]); operazioni 12477, con le letture anticipate 12621 (18 letture anticipate su 43); per FPGA [3875, 3753, 3766, 3574], totale 14968 = 1.200 x il chip; vertice più grande 3462; km1 2527; divisione kahypar; parole scambiate 720, coppia più carica [((0, 1), 242)]; tempi {anticipa: 0 s, dividi: 1 s, compila: 3 s}; in tutto 4 s, picco 63 MiB
+# /tmp/c0/rocket2/rocket.fnx (sha 4041872d83d8be5f)
+F=4, alfa 1.0: k 16, VCPL 1987 (per FPGA [1987, 1575, 991, 983]); operazioni 12477, con le letture anticipate 12796 (20 letture anticipate su 43); per FPGA [3660, 4442, 3621, 3833], totale 15556 = 1.247 x il chip; vertice più grande 3269; km1 3386; divisione kahypar; parole scambiate 624, coppia più carica [((0, 1), 227)]; tempi {anticipa: 0 s, dividi: 1 s, compila: 4 s}; in tutto 5 s, picco 66 MiB
+# /tmp/c0/rocket2/rocket.fnx (sha 4041872d83d8be5f)
+F=4, alfa 4.0: k 16, VCPL 1987 (per FPGA [958, 916, 1987, 1585]); operazioni 12477, con le letture anticipate 12772 (17 letture anticipate su 43); per FPGA [3607, 3794, 3778, 4492], totale 15671 = 1.256 x il chip; vertice più grande 3269; km1 5325; divisione kahypar; parole scambiate 606, coppia più carica [((2, 3), 222)]; tempi {anticipa: 0 s, dividi: 1 s, compila: 4 s}; in tutto 4 s, picco 66 MiB
+# /tmp/c0/grande.fnx (sha 1a8dfeee7b60d3bd)
+F=4, alfa 0.25: k 32, VCPL 2215 (per FPGA [1159, 1764, 2215, 1714]); operazioni 32565, con le letture anticipate 33240 (62 letture anticipate su 95); per FPGA [9061, 9659, 10612, 11829], totale 41161 = 1.264 x il chip; vertice più grande 2744; km1 8469; divisione kahypar; parole scambiate 2185, coppia più carica [((2, 3), 515)]; tempi {anticipa: 0 s, dividi: 4 s, compila: 11 s}; in tutto 15 s, picco 151 MiB
+# /tmp/c0/grande.fnx (sha 1a8dfeee7b60d3bd)
+F=4, alfa 1.0: k 32, VCPL 1789 (per FPGA [1197, 1789, 1626, 1580]); operazioni 32565, con le letture anticipate 33009 (54 letture anticipate su 95); per FPGA [9824, 8610, 11283, 10427], totale 40144 = 1.233 x il chip; vertice più grande 3200; km1 9070; divisione kahypar; parole scambiate 1935, coppia più carica [((3, 2), 617)]; tempi {anticipa: 0 s, dividi: 4 s, compila: 11 s}; in tutto 15 s, picco 147 MiB
+# /tmp/c0/grande.fnx (sha 1a8dfeee7b60d3bd)
+F=4, alfa 4.0: k 32, VCPL 1747 (per FPGA [1597, 1534, 1102, 1747]); operazioni 32565, con le letture anticipate 33073 (62 letture anticipate su 95); per FPGA [11058, 10820, 9585, 9347], totale 40810 = 1.253 x il chip; vertice più grande 2781; km1 15501; divisione kahypar; parole scambiate 1941, coppia più carica [((1, 0), 598)]; tempi {anticipa: 0 s, dividi: 4 s, compila: 11 s}; in tutto 15 s, picco 142 MiB
+# nota: /tmp/rifai/piccolo/rocket.fnx (M-GEN, sha 2c58738f9f454910, 14.252 operazioni) ha VCPL 7.651 già con F = 1 a k = 16:
+# il suo cammino critico è lungo di suo, non per T7 (stesso VCPL col codice di prima: 7.782 a F = 4). Corse in /tmp/t7/runs/alfa-rifai.txt, non tenute.
