@@ -1,0 +1,176 @@
+"""Prova delle prove del modello C++ (MODELLO-CPP.md §3 punto 2): ogni guasto messo apposta in `motore.cpp` (o in
+`veloce.py`) deve far fallire almeno una prova fra `test_doppio.py` (28 prove) e `test_fuzz.py` (programmi grezzi
+a caso, 2 semi da 3.000).
+
+Ogni guasto è una sostituzione di testo nel sorgente (che deve comparire una volta sola); il sorgente guasto si
+compila in una cartella a parte e le prove girano sulla sua libreria. Esce con 1 se un guasto passa inosservato.
+Uso: python3 test/test_guasti_cpp.py [nome del guasto]   (dalla cartella modello/).
+"""
+import importlib.util
+import os
+import subprocess
+import sys
+import tempfile
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [QUI, os.path.join(QUI, '..')]
+import veloce  # noqa: E402
+import test_doppio  # noqa: E402
+import test_fuzz  # noqa: E402
+
+CPP = open(veloce.SORGENTE).read()
+PY = open(os.path.join(QUI, '..', 'veloce.py')).read()
+
+GUASTI = {
+    # semantica delle istruzioni
+    'SET a 8 bit': ('cpp', 'case SET: val = (uint16_t)e.v;', 'case SET: val = (uint16_t)(e.v & 0xFF);'),
+    'riporto della somma perso': ('cpp', 'val = (uint16_t)s; carry = (uint8_t)(s >> 16);', 'val = (uint16_t)s; carry = 0;'),
+    'ADDC senza riporto in ingresso': ('cpp', '(e.op == ADDC ? gc(e.c) : 0)', '(e.op == ADDC ? 0 : 0)'),
+    'prestito al rovescio': ('cpp', 'carry = a < b + bi ? 1 : 0;', 'carry = a > b + bi ? 1 : 0;'),
+    'SUBB senza prestito in ingresso': ('cpp', 'int bi = e.op == SUBB ? gc(e.c) : 0;', 'int bi = 0;'),
+    'GETC legge V': ('cpp', 'case GETC: val = gc(e.a);', 'case GETC: val = g(e.a);'),
+    'MUL come somma': ('cpp', 'val = (uint16_t)(a * b); break; }', 'val = (uint16_t)(a + b); break; }'),
+    'MULH di 15': ('cpp', 'val = (uint16_t)((a * b) >> 16);', 'val = (uint16_t)((a * b) >> 15);'),
+    'AND come OR': ('cpp', 'val = a & b;', 'val = a | b;'),
+    'OR come XOR': ('cpp', 'val = a | b;', 'val = a ^ b;'),
+    'XOR come OR': ('cpp', 'val = a ^ b;', 'val = a | b;'),
+    'SHL corto': ('cpp', 'case SHL: val = (uint16_t)(g(e.a) << e.k);', 'case SHL: val = (uint16_t)(g(e.a) << (e.k & 7));'),
+    'SHR corto': ('cpp', 'case SHR: val = (uint16_t)(g(e.a) >> e.k);', 'case SHR: val = (uint16_t)(g(e.a) >> (e.k & 7));'),
+    'SRA senza segno': ('cpp', 'case SRA: val = (uint16_t)(s16(g(e.a)) >> e.k);', 'case SRA: val = (uint16_t)(g(e.a) >> e.k);'),
+    'FSHR con le parole scambiate': ('cpp', 'val = (uint16_t)(((b << 16) | a) >> e.k);', 'val = (uint16_t)(((a << 16) | b) >> e.k);'),
+    'SLICE un bit in meno': ('cpp', '& ((1u << e.w) - 1));', '& ((1u << (e.w - 1)) - 1));'),
+    'SEQ al rovescio': ('cpp', 'val = a == b;', 'val = a != b;'),
+    'SLTU con uguale': ('cpp', 'case SLTU: { int a = g(e.a), b = g(e.b); val = a < b;', 'case SLTU: { int a = g(e.a), b = g(e.b); val = a <= b;'),
+    'SLTS senza segno': ('cpp', 'int a = s16(g(e.a)), b = s16(g(e.b));', 'int a = g(e.a), b = g(e.b);'),
+    'MUX al rovescio': ('cpp', 'val = (cc & 1) ? a : b;', 'val = (cc & 1) ? b : a;'),
+    'LUT con a e b scambiati': ('cpp', 'int idx = ((a >> i) & 1) | (((b >> i) & 1) << 1)', 'int idx = ((b >> i) & 1) | (((a >> i) & 1) << 1)'),
+    # modo controllato: regole strette
+    'latenza L - 1': ('cpp', 'int core = e.core, vis = ciclo + L;', 'int core = e.core, vis = ciclo + L - 1;'),
+    'lettura in volo non controllata': ('cpp', 'it->second.first <= ciclo && ciclo < it->second.second)\n                throw Errore{chi + ": legge r"',
+                                        'false)\n                throw Errore{chi + ": legge r"'),
+    'doppio effetto non controllato': ('cpp', 'it != in_volo.end() && it->second.second > ciclo)', 'false)'),
+    'VCPL non controllato (registri)': ('cpp', 'if (visibile > p.vcpl)', 'if (false)'),
+    'VCPL non controllato (LST)': ('cpp', '                    if (vis > p.vcpl)\n                        throw Errore{chi + ": effetto visibile al ciclo " + std::to_string(vis) + ", dopo VCPL = " +\n                                     std::to_string(p.vcpl)};\n                    mem_volo',
+                                   '                    mem_volo'),
+    'collisione non controllata': ('cpp', 'if (ck != collegamenti.end())', 'if (false)'),
+    'arrivi doppi non controllati': ('cpp', 'if (ak != arrivi.end())', 'if (false)'),
+    'invio arriva un ciclo prima': ('cpp', 'scrivi(p.indice.at({f, e.dest}), e.rd, val, 0, ciclo + 1, cc + 1, chi);',
+                                    'scrivi(p.indice.at({f, e.dest}), e.rd, val, 0, ciclo + 1, cc, chi);'),
+    'percorso prima in y': ('cpp', 'int passi[2] = {((xd - x) % p.NX + p.NX) % p.NX, ((yd - y) % p.NY + p.NY) % p.NY};',
+                            'int passi[2] = {0, ((yd - y) % p.NY + p.NY) % p.NY + ((xd - x) % p.NX + p.NX) % p.NX};'),
+    'casella fuori tabella non controllata': ('cpp', 'if (kc == p.casella.end())\n                        throw',
+                                              'if (kc == p.casella.end() && false)\n                        throw'),
+    'casella doppia non controllata': ('cpp', 'if (scritte.count(kc->second))', 'if (false)'),
+    'LLD in volo non controllata (primo Vcycle)': ('cpp', 'mv != mem_volo.end() && mv->second.first <= ciclo', 'false && mv->second.first <= ciclo'),
+    'finestra LST corta (primo Vcycle)': ('cpp', 'mem_volo[chiave(core, ind)] = {ciclo + 1, vis};', 'mem_volo[chiave(core, ind)] = {ciclo + 2, vis};'),
+    'indirizzo fuori non controllato (LLD, primo Vcycle)': ('cpp', '                    int ind = e.base + g(e.a);\n                    if (ind >= p.W)',
+                                                            '                    int ind = e.base + g(e.a);\n                    if (false)'),
+    'LST senza predicato (primo Vcycle)': ('cpp', "if (pr & 1) effetti[vis].push_back({'m', core, ind, val, 0});",
+                                           "effetti[vis].push_back({'m', core, ind, val, 0});"),
+    # modo veloce
+    'primo Vcycle non controllato': ('cpp', 'if (k == 0 && !solo_veloce) controllato(); else veloce();', 'veloce();'),
+    'invio applicato subito (R3)': ('cpp', 'pend.push_back({e.dest_i, e.rd, VV[e.a], 0});',
+                                    'V[(size_t)e.dest_i * p.R + e.rd] = VV[e.a]; C[(size_t)e.dest_i * p.R + e.rd] = 0;'),
+    'indirizzo fuori non controllato (LLD, veloce)': ('cpp', '                    int ind = e.base + VV[e.a];\n                    if (ind >= p.W)',
+                                                      '                    int ind = e.base + VV[e.a] % p.W;\n                    if (ind >= p.W)'),
+    'indirizzo fuori non controllato (LST, veloce)': ('cpp', '                    int ind = e.base + VV[e.a];\n                    uint16_t val = VV[e.b], pr = VV[e.c];\n                    if (ind >= p.W)',
+                                                      '                    int ind = (e.base + VV[e.a]) % p.W;\n                    uint16_t val = VV[e.b], pr = VV[e.c];\n                    if (ind >= p.W)'),
+    'LLD in volo non controllata (veloce)': ('cpp', 'if (x.ind == ind && x.primo <= ciclo && ciclo < x.vis)', 'if (false)'),
+    'finestra LST corta (veloce)': ('cpp', 'q.push_back({ind, ciclo + 1, ciclo + L});', 'q.push_back({ind, ciclo + 1, ciclo + L - 1});'),
+    'LST senza predicato (veloce)': ('cpp', 'if (pr & 1) pend_m.push_back', 'pend_m.push_back'),
+    'riporto non scritto (veloce)': ('cpp', 'C[(size_t)s.core * p.R + s.r] = s.carry; }', '}'),
+    'LLD legge la memoria del core sbagliato (veloce)': ('cpp', 'pend.push_back({core, e.rd, M[(size_t)core * p.W + ind], 0});',
+                                                          'pend.push_back({core, e.rd, M[(size_t)(core ? core - 1 : 0) * p.W + ind], 0});'),
+    # fine del Vcycle
+    'bit sopra la larghezza non controllati': ('cpp', 'if (alti < 16 && (x >> alti))\n            throw Errore{nome', 'if (false)\n            throw Errore{nome'),
+    'bit sopra la larghezza della memoria non controllati': ('cpp', 'if (alti < 16 && (x >> alti))\n            throw Errore{mm.nome', 'if (false)\n            throw Errore{mm.nome'),
+    'caselle non scritte non controllate': ('cpp', 'if (!mancanti.empty()) {', 'if (false) {'),
+    'scambio senza C = 0': ('cpp', 'v(d.core, d.r) = (uint16_t)caselle[i]; c(d.core, d.r) = 0; }', 'v(d.core, d.r) = (uint16_t)caselle[i]; }'),
+    'scambio non consegnato': ('cpp', 'v(d.core, d.r) = (uint16_t)caselle[i]; c(d.core, d.r) = 0; }', 'c(d.core, d.r) = 0; }'),
+    'copie non controllate': ('cpp', 'if (v(cp[i].core, cp[i].r) != v(n.parole[i].core, n.parole[i].r))', 'if (false)'),
+    'stato delle memorie spostato': ('cpp', 'memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base]', 'memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base + 1]'),
+    # veloce.py
+    'ingresso senza C = 0': ('py', "                    self.so.fnxm_scrivi_c(self.h, j, r, 0)\n", ''),
+    'ingressi mancanti non controllati': ('py', '        if mancano:\n', '        if False:\n'),
+    'parole di un registro al rovescio': ('py', "                v |= parole[i + j] << (16 * j)", "                v |= parole[i + n - 1 - j] << (16 * j)"),
+}
+
+
+def carica(dove, vecchio, nuovo, cartella):
+    testo = CPP if dove == 'cpp' else PY
+    if testo.count(vecchio) != 1:
+        raise SystemExit(f'guasto non applicabile ({testo.count(vecchio)} volte): {vecchio!r}')
+    testo = testo.replace(vecchio, nuovo)
+    cpp = os.path.join(cartella, 'motore.cpp')
+    with open(cpp, 'w') as f:
+        f.write(CPP if dove == 'py' else testo)
+    mod = veloce
+    if dove == 'py':
+        nome = os.path.join(cartella, 'veloce_guasto.py')
+        with open(nome, 'w') as f:
+            f.write(testo)
+        spec = importlib.util.spec_from_file_location('veloce_guasto', nome)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod._SO = veloce.libreria()
+        return mod
+    vecchia = veloce._SO
+    so = veloce.costruisci(percorso=cpp, cartella=cartella)
+    return so, vecchia
+
+
+def preso(mod):
+    for prova in (lambda: test_doppio.main(mod), lambda: test_fuzz.prova(3000, 11, mod),
+                  lambda: test_fuzz.prova(3000, 12, mod)):
+        try:
+            prova()
+        except KeyboardInterrupt:
+            raise
+        except BaseException:              # anche SystemExit di test_fuzz e un crash della libreria in Python
+            return True
+    return False
+
+
+def uno(nome):
+    """un guasto, nel processo di adesso: esce con 0 se è preso, 3 se non è preso."""
+    dove, vecchio, nuovo = GUASTI[nome]
+    with tempfile.TemporaryDirectory() as d:
+        r = carica(dove, vecchio, nuovo, d)
+        if dove == 'cpp':
+            veloce._SO = r[0]
+            mod = veloce
+        else:
+            mod = r
+        esito = preso(mod)
+    raise SystemExit(0 if esito else 3)
+
+
+def main():
+    """ogni guasto in un processo a parte: un guasto che fa cadere la libreria (segnale) non ferma gli altri e conta
+    come preso, perché nessuna prova passa."""
+    if sys.argv[1:2] == ['--uno']:
+        uno(sys.argv[2])
+    scelti = [g for g in GUASTI if len(sys.argv) < 2 or g == sys.argv[1]]
+    if not scelti:
+        raise SystemExit(f'guasto sconosciuto: {sys.argv[1]}')
+    persi, cadute = [], []
+    for nome in scelti:
+        r = subprocess.run([sys.executable, os.path.abspath(__file__), '--uno', nome], capture_output=True, text=True)
+        if r.returncode == 0:
+            stato = 'preso    '
+        elif r.returncode == 3:
+            stato = 'NON PRESO'
+            persi.append(nome)
+        elif r.returncode < 0:
+            stato = f'preso (la libreria cade, segnale {-r.returncode})'
+            cadute.append(nome)
+        else:
+            raise SystemExit(f'{nome}: il guasto non si prova (uscita {r.returncode}):\n{r.stdout[-1500:]}{r.stderr[-1500:]}')
+        print(f'{stato} {nome}', flush=True)
+    if persi:
+        print(f'test_guasti_cpp: {len(persi)} guasti non presi: {persi}')
+        raise SystemExit(1)
+    print(f'test_guasti_cpp: {len(scelti)} guasti, tutti presi ({len(cadute)} facendo cadere la libreria)')
+
+if __name__ == '__main__':
+    main()

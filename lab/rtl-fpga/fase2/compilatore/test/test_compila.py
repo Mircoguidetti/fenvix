@@ -25,6 +25,15 @@ BIL = bilancia             # e anche il bilanciamento (C5a)
 MG = mgen                  # e mgen
 LT = lut                   # e la LUT (C5)
 COMBINAZIONI = [(k, L) for k in (1, 2, 4, 8) for L in (1, 14)]
+DOPPIO = False             # modello/test/test_compilati.py: ogni programma anche nel modello C++, stato uguale
+
+
+def _doppio(p):
+    if not DOPPIO:
+        return None
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'modello'))
+    import veloce
+    return veloce.Macchina(p)
 
 
 def confronta(f, k, L, cicli=6, ingressi=None, disposizione='migliore', bil=False, lut=False):
@@ -34,7 +43,8 @@ def confronta(f, k, L, cicli=6, ingressi=None, disposizione='migliore', bil=Fals
     if bil:
         W, _info = BIL.bilancia(W)
     doc, prog, info = COMP.compila(W, k=k, L=L, tab=T.TAB, disposizione=disposizione, lut=lut)
-    m = modello_rif.Macchina(modello_rif.Programma(doc, prog, T.TAB))
+    p = modello_rif.Programma(doc, prog, T.TAB)
+    m, m2 = modello_rif.Macchina(p), _doppio(p)
     rif = interprete.Interprete(f)
     for c in range(cicli):
         val = ingressi(c) if ingressi else {n: T.valore(w) for _i, n, w in f.ingressi}
@@ -44,6 +54,10 @@ def confronta(f, k, L, cicli=6, ingressi=None, disposizione='migliore', bil=Fals
         if val:
             m.scrivi_ingressi(val)
         s = m.vcycle()
+        if m2:
+            if val:
+                m2.scrivi_ingressi(val)
+            assert m2.vcycle() == s, f'k={k} L={L} ciclo {c}: il modello C++ dà un altro stato'
         assert s['uscite'] == atteso, f'k={k} L={L} ciclo {c}: uscite {s["uscite"]} invece di {atteso}'
         for n, v in rif.stato().items():
             got = s['registri'].get(n, s['memorie'].get(n))

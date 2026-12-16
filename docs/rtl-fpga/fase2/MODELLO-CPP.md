@@ -119,3 +119,37 @@ Contro: il numero di T8 esce con il calendario di oggi (scritto come tale).
   altrimenti contatori nel codice) e si rifà il ciclo interno, +2 h.
 - D: se `ctypes` per ciclo è troppo lento per le prove, le prove lunghe passano da `corri` con il confronto sugli hash.
 Tutte a 0 €.
+
+## 6. T4 fatto (16/12/2026, codice 12:32-13:16 UTC; numeri MISURATI in `lab/rtl-fpga/fase2/risultati/modello-cpp.txt`)
+- **Codice** (`lab/rtl-fpga/fase2/modello/`): `motore.cpp` (603 righe: lettore del `.fnxm`, modo controllato, modo
+  veloce, fine del Vcycle, API C), `esporta.py`, `veloce.py`, `corri.cpp` (corse lunghe con sha256 scritto a mano),
+  `prova_rocket_cpp.py`, `prova_pico_cpp.py`; prove in `modello/test/`. La catena B (coda degli effetti come in Python)
+  non è servita: la scorciatoia del modo veloce regge in tutte le prove.
+- **Prove (tutte MISURATE sul sorgente finale, sha in testa al file dei risultati):**
+  1. `test_doppio.py`: le 27 prove di `test_modello.py` più 2 sue (`SEND` verso un core numerato dopo, R3; finestra
+     dell'`LST` dal secondo Vcycle con un indirizzo che cambia coi dati), in due giri: come sono (primo Vcycle
+     controllato) e con tutto nel modo veloce (`fnxm_solo_veloce`, solo per le prove), dove un errore atteso di una
+     regola statica può mancare e tutto il resto deve essere uguale. Il secondo giro copre i programmi "scritti apposta
+     per la scorciatoia" del punto 4 (letture al ciclo di emissione e a t + L, `SEND` all'arrivo, `LST`/`LLD` vicini,
+     `NOP` lunghi sono già fra le 27 prove).
+  2. `test_guasti_cpp.py`: 55 guasti (ogni operazione, ogni regola stretta nei due modi, R3, predicato dell'`LST`,
+     controlli di fine Vcycle, C = 0 alla consegna e sugli ingressi, copie, primo Vcycle non controllato, stato per
+     nome), ognuno compilato a parte e provato in un processo a parte: tutti presi (uno facendo cadere la libreria con
+     un segnale). Il primo giro ne lasciava passare 2 (`LLD` con `LST` in volo nel modo veloce): i programmi a caso
+     non fanno collidere indirizzi che cambiano coi dati; aggiunta la prova `prova_finestra_lst_dopo_il_primo`.
+  3. `test_fuzz.py`: 60.000 programmi grezzi (semi 1-3), nessuna differenza di stato o di testo d'errore.
+  4. `test_compilati.py --fase1`: 17 prove del compilatore e 35 casi della fase 1 (275 compilazioni) con il C++
+     accanto a ogni Vcycle: uguali.
+  5. Rocket piccolo 24.000 cicli e grande 26.000: sha256 dello stato per nome (uscite, tutti i registri compresi gli
+     interni, memorie) uguale all'interprete della fase 1 a ogni ciclo; programma di prova giusto (0xC0FFEE01,
+     0x2D13DE8) letto dalla memoria del C++.
+  6. PicoRV32 col banco reattivo guidato dalle uscite del C++: 621.533 cicli uguali all'interprete, firmware 'ok\n'
+     e valore di fine uguali alla fase 1.
+  7. ASan e UBSan: prove 1, 3 (3.000 programmi) e 600 cicli di Rocket piccolo senza rilievi.
+- **Velocità:** motore da solo 2.834 Vcycle/s sul piccolo e 1.024 sul grande, 136 e 137 volte il modello Python
+  (obiettivo 100, raggiunto senza la catena C); circa 48 milioni di istruzioni del core al secondo.
+- **Tempo:** 44 min di codice e prove contro una stima di 6 h (fascia 3-12 h): molto prima della fascia. Per la regola
+  del progetto il codice si rivede da capo: lo fa la revisione gstack completa con tutti gli specialisti e un
+  revisore esterno nuovo a cui si chiede anche cosa manca rispetto a questo piano (`gstack/13-review-modello.md`).
+  La stima era fatta sul ritmo di C5 (codice nuovo nel compilatore); qui buona parte del lavoro era la traduzione di
+  un modello Python già scritto e provato, con le prove già pronte da riusare (27 prove, generatore nuovo piccolo).
