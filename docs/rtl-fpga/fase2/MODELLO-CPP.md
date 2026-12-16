@@ -5,7 +5,7 @@
   programmi un ciclo del core alla volta, con un dizionario per ogni effetto in volo; le sue prove sono
   `motore/test/test_modello.py` (27 prove) e `test_guasti.py` (67 guasti nel modello). M-GEN dopo C5: Rocket piccolo
   300 cicli in 14,8 s (circa 20 Vcycle/s), grande 100 cicli in 12,3 s (circa 8 Vcycle/s) (`risultati/m-gen.txt`). La
-  prova contro Verilator della fase 1 dura 24.000 cicli: con il modello Python sarebbero circa 20 minuti sul piccolo e
+  prova contro Verilator della fase 1 dura 24.000 cicli sul piccolo e 26.000 sul grande: con il modello Python sarebbero circa 20 minuti sul piccolo e
   50 sul grande, e i chip a 64 core non si possono provare.
 - **Verificato (MISURATO):** sulla macchina ci sono g++ 13.3 e clang++; 4 core, 15 GB.
 - **Non verificato (STIMATO, da misurare nel passo):** la velocità del modello C++ (obiettivo sotto).
@@ -15,7 +15,8 @@
 
 **Revisioni del piano:** gstack `plan-eng-review` completa (`gstack/12-plan-eng-review-modello.md`: 0 critici, 0 alti,
 8 medi, 6 bassi, tutti accettati e scritti qui sotto con la loro sigla R1-R14) e revisore esterno nuovo (PULITO, 1
-medio e 1 basso, gli stessi di R2 e R1).
+medio e 1 basso, gli stessi di R2 e R1); piano corretto riletto da un revisore esterno nuovo: PULITO, 3 bassi (testi,
+corretti; ha anche compilato PicoRV32 con `mgen`: k = 4, VCPL 731, 200 cicli uguali, MISURATO da lui).
 
 ## 1. Cosa fa
 Esegue gli stessi programmi del modello Python (stesso file `.fnxp.json` + `.fnxp.bin`, ISA §8) con la stessa
@@ -37,7 +38,9 @@ possono fare i 24.000 cicli dei Rocket, i chip a 64 core (T6) e il test del debu
   chiamata (leggerlo una parola alla volta con `ctypes` costa 5,3 ms per Vcycle, MISURATO dalla review, R4), ultimo
   errore. `modello/veloce.py` la avvolge con la stessa interfaccia di `modello_rif` (`Programma` è lo stesso;
   `Macchina` esporta il programma quando nasce, ha `scrivi_ingressi`, `vcycle` che dà lo stesso dizionario dello stato,
-  e `V`, `C` leggibili e scrivibili per core come nel modello Python; `ErroreModello` è la stessa classe), così le
+  e `V`, `C` leggibili e scrivibili per core come nel modello Python; `vcycle` passa da `self._vcycle` e un errore o
+  un'interruzione segnano la macchina come ferma, come nel Python (`prova_interruzione_ferma_la_macchina` sostituisce
+  `m._vcycle`); `ErroreModello` è la stessa classe), così le
   prove esistenti girano su tutti e due cambiando solo il modulo.
 - **Formato `.fnxm`:** ha un numero di versione; le operazioni sono scritte per nome nella testa del file e il C++
   rifiuta un nome che non conosce (niente lista di codici tenuta a mano in due file, R8).
@@ -84,7 +87,7 @@ possono fare i 24.000 cicli dei Rocket, i chip a 64 core (T6) e il test del debu
    programmi scritti apposta per la scorciatoia della sezione 2 (letture al ciclo di emissione, a t + L esatto, `SEND`
    letti all'arrivo, `LST`/`LLD` vicini, `NOP` lunghi).
 5. Rocket piccolo e grande (M-GEN): 300 e 100 cicli uguali al modello Python a ogni Vcycle (stato per nome), poi
-   24.000 cicli con `corri` contro l'interprete della fase 1 **a ogni ciclo, su tutti i bit** (PROGETTO T5): `corri`
+   24.000 cicli (piccolo) e 26.000 (grande) con `corri` contro l'interprete della fase 1 **a ogni ciclo, su tutti i bit** (PROGETTO T5): `corri`
    scrive un hash dello stato per nome per ogni ciclo, e lo stesso hash è calcolato in Python sullo stato
    dell'interprete. L'hash è definito nel piano del codice (sha256 di una forma fissa: nomi in ordine, parole a 16 bit
    in little endian) e scritto due volte, in C++ e in Python, con una prova che i due danno lo stesso numero (R4, R5).
@@ -97,7 +100,7 @@ possono fare i 24.000 cicli dei Rocket, i chip a 64 core (T6) e il test del debu
 
 ## 4. Voce C: rimandata (*deciso da Claude, da rivedere*)
 La soglia della catena era scritta su 547 × L, il cammino di prima di C0; qui la applico al cammino di oggi (83 × 14 =
-1.162), che è la lettura più severa (R14). Il calendario con priorità alla rete toglierebbe al più una parte dei 369
+1.162), che è la lettura più severa (R14): con la soglia scritta alla lettera (7.658) la voce C non scatterebbe proprio. Il calendario con priorità alla rete toglierebbe al più una parte dei 369
 cicli sopra il cammino × L del piccolo (MISURATO: 1.531 − 1.162), circa il 24% del VCPL; sul grande la soglia non
 scatta. 1,318 contro 1,30 è dentro la variazione di circa il 15% che il calendario a lista mostra per dettagli che non
 contano (MISURATO, `COMPILATORE.md`, "C5a fatto"). È un miglioramento del numero, non della correttezza: si fa dopo
@@ -107,7 +110,7 @@ Contro: il numero di T8 esce con il calendario di oggi (scritto come tale).
 ## 5. Stima (ritmo misurato) e catena
 - Stima: circa 6 h (esportazione e formato 0,5 h; C++ con i due modi 2 h; involucro, costruzione e prove doppie 1 h;
   generatore di programmi grezzi 0,5 h; guasti C++ 1 h; Rocket, PicoRV32 e velocità 1 h), più le revisioni. Base: C5
-  (513 righe cambiate con prove, MISURATO `git diff --numstat 8c2df36 c992995`, e 5 giri di revisione) 152 min
+  (513 righe aggiunte nei file di C5 con le prove, MISURATO `git diff --numstat 8c2df36 c992995` filtrato su `lut.py`, `compila.py`, `mgen.py` e le tre prove del compilatore, e 5 giri di revisione) 152 min
   (REGISTRO riga 55); qui il codice è circa 3 volte tanto. È anche la cifra di PROGETTO-fase2 per T4 (R13). Fascia per
   la regola: 3-12 h.
 - B: se l'equivalenza della scorciatoia (sezione 2) non regge in un caso, il C++ tiene gli effetti in volo come il
