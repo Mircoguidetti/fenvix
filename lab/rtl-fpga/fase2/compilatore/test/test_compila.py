@@ -14,11 +14,13 @@ sys.path.insert(0, QUI)
 import test_legalizza as T  # noqa: E402  (mette compilatore/, motore/ e fase1/fnxir nel percorso)
 import bilancia  # noqa: E402
 import compila  # noqa: E402
+import mgen  # noqa: E402
 import interprete  # noqa: E402
 import modello_rif  # noqa: E402
 
 COMP = compila             # test_guasti_compila.py lo sostituisce con un compilatore guasto
 BIL = bilancia             # e anche il bilanciamento (C5a)
+MG = mgen                  # e mgen
 COMBINAZIONI = [(k, L) for k in (1, 2, 4, 8) for L in (1, 14)]
 
 
@@ -406,6 +408,8 @@ def prova_regola_di_k():
         f.uscita(f'o{j}', c)
     W = T.LEG.legalizza(f)
     doc, prog, info = COMP.compila(W, L=3, tab=T.TAB, k_max=32)
+    assert doc['L'] == 3 and info['vcpl'] == COMP.compila(W, k=info['k'], L=3, tab=T.TAB)[2]['vcpl'], \
+        (doc['L'], info['vcpl'])                    # la ricerca di k compila con la L data
     pr = info['provati']
     assert sorted(pr) == [1, 2, 4, 8, 16, 32], pr
     migliore = min(pr.values())
@@ -413,6 +417,28 @@ def prova_regola_di_k():
     assert all(pr[k] > 1.05 * migliore for k in pr if k < info['k']), (info['k'], pr)
     assert info['k'] > 1 and pr[1] > 1.05 * migliore, pr
     confronta(f, info['k'], 3, cicli=2)
+
+
+def prova_mgen():
+    # mgen.py (C5a): di base bilancia e prova k fino a compila.K_MAX; --senza-bilancia lo toglie
+    import contextlib
+    import io
+    import tempfile
+    assert (MG.argomenti(['x']).k_max, MG.argomenti(['x']).senza_bilancia) == (COMP.K_MAX, False)
+    f = T.nuovo()
+    c = f.ingresso('x0', 16)
+    for i in range(1, 6):
+        c = f.op('or', 16, [c, f.ingresso(f'x{i}', 16)])
+    f.uscita('o', c)
+    with tempfile.TemporaryDirectory() as d:
+        nome = os.path.join(d, 'c.fnx')
+        open(nome, 'w').write(f.testo())
+        for extra, alberi in (([], '1'), (['--senza-bilancia'], 'no')):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                MG.main([nome, '--cicli', '3', '--L', '3', '--k-max', '4'] + extra)
+            testo = out.getvalue()
+            assert f'alberi bilanciati (C5a): {alberi}' in testo and 'VCPL dei k provati {1:' in testo, testo
 
 
 def prova_scelta_di_k():
