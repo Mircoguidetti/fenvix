@@ -54,6 +54,8 @@ GUASTI = {
     'copia senza valore iniziale': ('compila_fpga', "                        if valori[j]:", "                        if False:"),
     'ingresso del chip non mandato a chi lo legge': ('compila_fpga', "        if p == 0 or i in d.letti[p]:",
                                                      "        if p == 0:"),
+    'ingresso x: del chip accettato': ('compila_fpga', "    if nomi_x:\n", "    if False:\n"),
+    'DivisioneFpga data ignorata': ('compila_fpga', "        d = divisione\n", "        d = DF.dividi_fpga(g, F, alfa=alfa)\n"),
     'VCPL della prima FPGA': ('compila_fpga', "'vcpl': max(x['vcpl'] for x in docs)", "'vcpl': docs[0]['vcpl']"),
     'FPGA del padrone sbagliata nello scambio': ('compila_fpga', "                o = padrone[rn]\n",
                                                  "                o = (padrone[rn] + 1) % F\n"),
@@ -74,6 +76,7 @@ if diversi:
     sys.exit(f'test_anticipa: {len(diversi)} circuiti diversi, primo {diversi[0]}')
 TP.casuali(150)
 TP.senza_iperarchi()
+TP.rami_della_chiamata()
 '''
 
 

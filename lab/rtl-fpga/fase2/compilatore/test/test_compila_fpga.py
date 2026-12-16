@@ -7,7 +7,8 @@ all'interprete della fase 1 sul FNX-IR ORIGINALE a ogni ciclo.
    k 1-4, L 1, 3, 14; metà divisi da KaHyPar e metà con i vertici messi a caso nelle FPGA;
 2. con `--fase1`: i casi della fase 1 con F = 2, 4 e 8 (servono CIRCT e Verilator nel PATH, come test_compila_fase1);
 3. un circuito senza iperarchi (registri indipendenti) diviso in 2 FPGA (guardia di KaHyPar);
-4. due compilazioni dello stesso circuito danno lo stesso programma (sha256); con F = 1 `compila_fpga` dà lo stesso
+4. un ingresso del chip che comincia con `x:` si ferma; una DivisioneFpga già fatta dà lo stesso programma;
+5. due compilazioni dello stesso circuito danno lo stesso programma (sha256); con F = 1 `compila_fpga` dà lo stesso
    programma di `compila` di oggi.
 
 Uso (da compilatore/, venv con KaHyPar): /home/claude/strumenti/venv/bin/python test/test_compila_fpga.py [N] [--fase1]
@@ -25,6 +26,7 @@ sys.path.insert(0, QUI)
 sys.path.insert(0, os.path.join(QUI, '..'))
 sys.path.insert(0, os.path.join(QUI, '..', '..', 'motore'))
 import test_anticipa as TA  # noqa: E402
+import anticipa as ANT  # noqa: E402
 import bilancia  # noqa: E402
 import compila  # noqa: E402
 import compila_fpga  # noqa: E402
@@ -114,6 +116,30 @@ def senza_iperarchi():
     return info
 
 
+def rami_della_chiamata():
+    """un ingresso del chip col prefisso delle copie si ferma con ErroreCompilaFpga; una DivisioneFpga già fatta (sul
+    FNX-IR con tutte le letture anticipate) dà lo stesso programma della funzione che la fa."""
+    f = fnx.Fnx()
+    f.nome, f.clock = 'x', 'clk'
+    i = f.ingresso(CF.COPIA + 'a', 4)
+    r = f.registro('a', 4, 0)
+    f.prossimo(r, f.op('xor', 4, [r, i]))
+    f.uscita('o', r)
+    try:
+        CF.compila_fpga(fnx.leggi_testo(f.testo()), 2, k=1, L=3, tab=TAB)
+    except CF.ErroreCompilaFpga:
+        pass
+    else:
+        raise AssertionError('ingresso col prefisso delle copie accettato')
+    f = TA.circuito(random.Random(5))
+    g, _l = ANT.anticipa(f)
+    d = DF.dividi_fpga(g, 2, a_caso=random.Random(5))
+    a = CF.compila_fpga(f, 2, k=2, L=3, tab=TAB, divisione=d)
+    b = CF.compila_fpga(f, 2, k=2, L=3, tab=TAB, divisione=lambda g: DF.dividi_fpga(g, 2, a_caso=random.Random(5)))
+    assert sha(a[0], a[1]) == sha(b[0], b[1]), 'una DivisioneFpga data non dà il programma della funzione'
+    assert a[2]['divisione'] == 'a caso', a[2]['divisione']
+
+
 def stesso_programma(f):
     a = CF.compila_fpga(f, 2, k=2, L=3, tab=TAB)
     b = CF.compila_fpga(f, 2, k=2, L=3, tab=TAB)
@@ -151,6 +177,8 @@ def main(argv=None):
     assert parole > 0 and copie_init > 0
     info = senza_iperarchi()
     print(f'test_compila_fpga: circuito senza iperarchi diviso in 2 FPGA: uguale, operazioni per FPGA {info["operazioni_fpga"]}')
+    rami_della_chiamata()
+    print('test_compila_fpga: ingresso col prefisso delle copie fermato; DivisioneFpga data uguale alla funzione')
     stesso_programma(TA.circuito(random.Random(3)))
     print('test_compila_fpga: due compilazioni uguali; con F = 1 lo stesso programma di compila')
     if a.fase1:

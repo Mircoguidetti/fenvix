@@ -52,10 +52,7 @@ def pezzo(g, d, p):
             mp[i] = h.registro(r['nome'], r['larghezza'], r['init'], r['interno'])
     for i, r in g.regs.items():
         if d.fpga_reg[i] != p and i in d.letti[p]:
-            nome = COPIA + r['nome']
-            if any(nome == n for _i, n, _w in g.ingressi):
-                raise ErroreCompilaFpga(f'ingresso del chip con il nome {nome}')
-            mp[i] = h.ingresso(nome, r['larghezza'])
+            mp[i] = h.ingresso(COPIA + r['nome'], r['larghezza'])   # nessun ingresso del chip comincia con COPIA
             esterni.append(r['nome'])
     for m, md in g.mems.items():
         if d.fpga_mem[m] == p:

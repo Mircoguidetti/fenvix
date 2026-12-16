@@ -92,3 +92,24 @@ F=4, alfa 1.0: k 32, VCPL 1789 (per FPGA [1197, 1789, 1626, 1580]); operazioni 3
 F=4, alfa 4.0: k 32, VCPL 1747 (per FPGA [1597, 1534, 1102, 1747]); operazioni 32565, con le letture anticipate 33073 (62 letture anticipate su 95); per FPGA [11058, 10820, 9585, 9347], totale 40810 = 1.253 x il chip; vertice più grande 2781; km1 15501; divisione kahypar; parole scambiate 1941, coppia più carica [((1, 0), 598)]; tempi {anticipa: 0 s, dividi: 4 s, compila: 11 s}; in tutto 15 s, picco 142 MiB
 # nota: /tmp/rifai/piccolo/rocket.fnx (M-GEN, sha 2c58738f9f454910, 14.252 operazioni) ha VCPL 7.651 già con F = 1 a k = 16:
 # il suo cammino critico è lungo di suo, non per T7 (stesso VCPL col codice di prima: 7.782 a F = 4). Corse in /tmp/t7/runs/alfa-rifai.txt, non tenute.
+
+## Corse dopo il giro 2 della revisione (MISURATO 16/12, codice con i pesi x 4 e la memoria dei k ridotta)
+# sorgenti:
+#   c0ffd2ee8cac226491f29624e1eb6a52386951805d59042662cdf8ebda17c805  compilatore/anticipa.py
+#   9caac6e8d525796a09911ed14be978403e6cb77cb4ada25ee7c0928a5962dd03  compilatore/dividi_fpga.py
+#   5d8be55b87be4e7d861a8243c324e9541cf0d0fa96f883e4d520185f46fc18c7  compilatore/compila_fpga.py
+#   5adc2766228518281c4da623352519c1d2872c3ae112e21809bfcb94d5ae03db  compilatore/calendario.py
+#   9212c59c71c251b5bd38011e9ae6a90ab59f41aaacf2cff582a840cbdf1a3861  compilatore/compila.py
+### grande-F8 rifatto (sostituisce la corsa grande-F8 sopra, fatta prima dei pesi x 4)
+compilazione: F = 8, k = 32, VCPL 2174 (per FPGA [845, 1132, 1785, 1534, 2174, 844, 704, 1573]), letture anticipate 64 su 95, operazioni 32565 -> 33268, per FPGA [4579, 4884, 5249, 4687, 7233, 6894, 5446, 5592] (copie 11296), parole scambiate 3291, 648.4 s
+20 Vcycle uguali fra modello_rif e modello C++ (stato per nome a ogni Vcycle); modello_rif 5.1 Vcycle/s, modello C++ da Python (ctypes, stato per nome a ogni Vcycle) 119.9 Vcycle/s (MISURATO)
+corri: 26000 Vcycle in 68.084 s (381.9 Vcycle/s), VCPL 2174, 256 core, 66320 istruzioni per Vcycle
+senza hash: corri: 26000 Vcycle in 40.078 s (648.7 Vcycle/s), VCPL 2174, 256 core, 66320 istruzioni per Vcycle
+26000 cicli: stato per nome del modello C++ (corri) uguale all'interprete della fase 1 a ogni ciclo (sha256 di uscite, registri e memorie), hash finale 98c9558dcd1d6d15; corri 68.2 s compresa la lettura, interprete con l'hash 139.8 s (MISURATO)
+programma di prova (memoria MMIO del modello C++ all'ultimo ciclo): segno di fine 0xc0ffee01 (atteso 0xc0ffee01), valore di controllo 0x2d13de8 (atteso 0x2d13de8): giusto
+uscita 0
+### Rocket a 64 core, F = 8, k dalla regola (venv/python analisi/misura_fra_fpga.py /tmp/misura_core/64/rocket.fnx 8, ulimit -v 7000000; macchina con altre corse insieme)
+# /tmp/misura_core/64/rocket.fnx (sha 0875822c8ec822c9)
+F=8, alfa 1.0: k 256, VCPL 115982 (per FPGA [30197, 30260, 30138, 30270, 30328, 31811, 30163, 115982]); operazioni 1517711, con le letture anticipate 1519751 (259 letture anticipate su 1457); per FPGA [210162, 200347, 210232, 199094, 210299, 199379, 196342, 211736], totale 1637591 = 1.079 x il chip; vertice più grande 58516; km1 152799; divisione kahypar; parole scambiate 34959, coppia più carica [((5, 7), 2408)]; tempi {anticipa: 19 s, dividi: 504 s, compila: 2099 s}; in tutto 2623 s, picco 5999 MiB
+uscita 0
+# nota: la FPGA 7 ha VCPL 115.982 contro circa 30.000 delle altre con lo stesso numero di operazioni: da capire in T6 (il VCPL con F = 1 del 64 core non è ancora misurato).

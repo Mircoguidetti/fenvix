@@ -34,3 +34,20 @@ A: **PULITO** (2 MEDI, 2 BASSI). B: **PULITO** (1 MEDIO, 5 BASSI, 2 note). Revis
 
 Prove dopo le correzioni (MISURATO): `test_compila_fpga.py 300 --fase1` uguale (300 circuiti, 102 casi della fase 1);
 `test_anticipa.py 1500 --fase1` 0 differenze, Rocket piccolo 2.000 cicli uguale; `test_guasti_fpga.py` 21 su 21.
+
+## Giro 2 (sulle correzioni del giro 1, diff `cd00aaa..0b86091`)
+A: **PULITO** (1 MEDIO, 2 BASSI). B: **PULITO** (1 MEDIO, 2 BASSI). Revisore esterno nuovo: **PULITO** (1 MEDIO, 1
+BASSO). Rifatti da loro: tutte le prove (uguali), le misure alfa, la tabella di §7 col codice nuovo; A con 4 semi di
+KaHyPar per alfa; l'esterno con 3.000 + 2.000 + 1.500 circuiti in più (generatore più duro, 33-64 bit) e la corsa del
+grande a F = 8: 0 differenze.
+
+| # | Fonte | Voto | Rilievo | Azione |
+|---|---|---|---|---|
+| 1 | A e B | MEDIO | la correzione della memoria era scritta come la soluzione del 64 core: pesa il 10-13% (A: piccolo 116 -> 101 MiB, grande 269 -> 241) e il 64 core supera ancora 6 GB | §7 riscritto con i numeri di A; la corsa del 64 core è finita (44 min, picco 5.999 MiB) ed è scritta con i suoi numeri; memoria e VCPL della FPGA 7 passano a T6 |
+| 2 | esterno | MEDIO | i numeri del grande a F = 8 in §7 erano del codice prima dei pesi x 4 (ora VCPL 2.174, copie 11.296, 3.291 parole) | tabella corretta; corsa lunga rifatta col codice nuovo (26.000 cicli uguali, programma giusto) in `risultati/fra-fpga.txt` |
+| 3 | A, B, esterno | BASSO | picchi "66" e "142-154 MiB": nel file sono 63-66 e 142-151 (154 veniva da una corsa non tenuta) | corretti |
+| 4 | B | BASSO | controllo `x:` in `pezzo` ormai morto | tolto |
+| 5 | A | BASSO | rami nuovi senza prova (`x:` e DivisioneFpga data) | prova `rami_della_chiamata` e 2 guasti nuovi: presi (23 su 23) |
+
+Prove dopo le correzioni (MISURATO): `test_compila_fpga.py 300 --fase1` uguale (102 casi della fase 1);
+`test_guasti_fpga.py` 23 su 23.
