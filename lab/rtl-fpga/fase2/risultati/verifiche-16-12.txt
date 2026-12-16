@@ -6,6 +6,8 @@ Rocket grande:
   memorie 87 ; la più grande mem/srams/mem 64x8192 = 524288 bit; totale 848008 bit
 Rocket grande, memorie oltre 32 KiB (262144 bit):
   mem/srams/mem 64x8192
-## Contatori della CPU
-perf_event_open(PERF_COUNT_HW_INSTRUCTIONS): perf_event_open: No such file or directory
-valgrind: valgrind-3.22.0; callgrind su /tmp/pe/t (ciclo C di 10^6 giri): Collected : 251529
+## Contatori della CPU (rifatto dopo il revisore esterno: la prima versione usciva prima del ciclo)
+perf_event_open(PERF_COUNT_HW_INSTRUCTIONS): "perf_event_open: No such file or directory" (prova_perf.c, gcc -O1)
+valgrind-3.22.0, callgrind: prova_perf.c con il ciclo di 10^6 giri = 6.254.730 istruzioni; stesso programma con 0 giri
+= 254.554; differenza 6.000.176 = circa 6 istruzioni per giro (lettura, somma, scrittura della variabile volatile,
+incremento, confronto, salto). Il metodo "differenza fra due corse" toglie l'avvio, come in T9.

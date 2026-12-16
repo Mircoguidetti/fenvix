@@ -80,3 +80,20 @@ REALITY: pr-count pass nessuna PR: si lavora sul ramo claude/agenti (regola del 
 - Rischio T7 (divisione k = 8 a 64 core sopra il tetto): scritto nel piano con piano B.
 
 ## Revisore esterno (seconda opinione, istanza nuova): vedi sotto
+
+### Giro 1 (istanza nuova, solo file e domanda): NON PULITO, 1 CRITICO, 5 MEDI, 2 BASSI
+- CRITICO (provato con i risultati della fase 1 e Manticore): il divisore della fase 1 taglia la logica combinatoria,
+  quindi 5-13 giri di scambio per ciclo, e fra FPGA ogni giro passa dall'host; il piano contava t_x una volta sola.
+  Ho cercato di difendere il piano: non regge (i giri sono MISURATI, e con 7 giri × 10 µs lo scambio supera il ciclo
+  del traguardo). Correzione T2/T3: modello di Manticore (valori ricevuti leggibili al ciclo dopo, logica condivisa
+  copiata nei core che la usano, divisione per coni dei pozzi), un solo giro dall'host per ciclo; catena D cambiata.
+  Disaccordo con il PIANO-v4 scritto apertamente nel progetto.
+- MEDIO: prova di callgrind invalida (il programma usciva prima del ciclo). Rifatta: 6.254.730 contro 254.554
+  istruzioni, differenza circa 6 per giro (`fase2/risultati/verifiche-16-12.txt`, `prova_perf.c` corretto).
+- MEDIO: T5 prometteva "uguale a Verilator senza il limite delle X": corretto, il limite verso Verilator resta.
+- MEDIO: T1 e T3 si contraddicevano sulle memorie grandi: ora la divisione per bit alti dell'indirizzo è nel passo 3.
+- MEDIO: mancava il traguardo M-GEN: aggiunto l'ordine dei lavori con M-GEN su Rocket piccolo e l'avviso al
+  coordinatore.
+- MEDIO: regola della stima diversa da ±30% e base senza fonte: ora ±30% (45-83 h su 64 h) e base citata.
+- BASSO: URAM per core senza le istruzioni: ora 960 / 5 = 192 e 960 / 2 = 480.
+- BASSO: "il più grande che sta qui": ora "il più grande provato che sta", come la fonte.
