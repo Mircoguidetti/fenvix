@@ -19,3 +19,10 @@ fase 1, 20.000 cicli uguali, hash al ciclo 19.999 uguale a quello della fase 1 (
 | 2 | plan-eng-review | BASSO | nessun controllo di copertura delle uscite (due uscite di PicoRV32 sono già mai strette) | `valuta()` controlla le uscite; guasto (e) |
 | 3 | plan-eng-review, esterno | BASSO | i guasti (a), (b) non dicono quale bit: un bit X o un ciclo di reset passerebbero | bit stretti scelti e scritti; la prova controlla nome e ciclo nel messaggio |
 | 4 | esterno | BASSO (consiglio) | `valuta()` due volte farebbe due Vcycle | l'adattatore si ferma; guasto (c) |
+
+## Rilettura delle correzioni (revisore esterno nuovo)
+**PULITO** (2 BASSI). Ha rifatto con un adattatore in /tmp: (a) `reg_pc` al ciclo 299 preso con 3 bit; (b) `trap` e
+`mem_addr` presi, `pcpi_insn` no (giusto escluderla); controllo delle uscite necessario (`confronta` legge solo le
+uscite date). Rilievi: il `Programma` tiene le istruzioni decodificate in `p.core[fc]['prog']` e `Macchina` le esporta
+nel suo `__init__` (scritto in S5); una parola a caso non sempre dà una differenza (14 su 30): la prova ora usa 30
+parole con seme fisso e chiede almeno 10 `Differenza`.

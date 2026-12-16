@@ -47,10 +47,16 @@ del FNX-IR), nessuna prova lo vedrebbe. Questo passo toglie l'interprete dal mez
   bit di `reg_pc` cambiato al ciclo 299 (stretto dopo il reset: rifatto dal revisore esterno del giro 1, preso); (b)
   un bit di un'uscita stretta (`trap` o `mem_addr`, non `pcpi_insn` né `trace_data`, che sono mai strette) dopo il
   reset; (c) `fronte` senza `valuta` e `valuta` due volte (errore dell'adattatore); (d) un nome tolto dallo stato e
-  (e) un'uscita tolta (errore di copertura dell'adattatore). Più un guasto nel programma: una parola di istruzione
-  cambiata nel `Programma` **dopo** `da_file` (il file ha lo sha256 del binario: cambiarlo nel file si ferma al
-  caricamento, MISURATO dai revisori del giro 1), scelta fra quelle di un core che lavora dopo il reset, e la prova
-  chiede una `Differenza` entro i cicli della corsa breve.
+  (e) un'uscita tolta (errore di copertura dell'adattatore). Più guasti nel programma: istruzioni cambiate nel
+  `Programma` **dopo** `da_file` e **prima** di `veloce.Macchina(p)` (che esporta il programma nel suo `__init__`),
+  sostituendo la tupla `(ciclo, nome, val, testo)` in `p.core[fc]['prog']` con un campo (v, k, b, a) a cui si
+  inverte il bit 0 (il file ha lo sha256 del binario: cambiarlo nel file si ferma al caricamento, MISURATO dai
+  revisori del giro 1). Non ogni istruzione cambiata deve dare una differenza: una parte calcola logica che non
+  arriva a un bit stretto in pochi cicli (revisore della correzione: su 30 parole a caso, 400 cicli, 14 `Differenza`,
+  3 errori del modello, 13 nessuna differenza, MISURATO). Per questo la prova cambia 30 istruzioni scelte con un seme
+  fisso, una per corsa, e chiede: almeno 10 `Differenza`, ogni altra corsa finita senza differenze o con un errore
+  del modello (mai un'eccezione d'altro tipo), e stampa i tre conteggi; un modello che ignorasse le istruzioni
+  cambiate (per esempio uno che rilegge il file) darebbe 0 `Differenza` e fallirebbe.
 - **S6. Memoria e tempo:** `ulimit -v 4000000` come sempre; il Rocket grande in fase 1 è stato dentro con
   l'interprete, il modello C++ occupa meno. Le corse lunghe girano una alla volta.
 
