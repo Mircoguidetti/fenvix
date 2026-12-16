@@ -60,6 +60,8 @@ def _programma(Pn, W, membase, tab):
                 out.append(ISA.codifica(tab, d['nome'], **campi))
             elif z.tipo == 'invio':
                 out.append(ISA.codifica(tab, 'SEND', core=z.dest, rd=Pn.reg[(z.dest, z.x)], a=g(z.x)))
+            elif z.tipo == 'xinvio':                 # FRA-FPGA.md X3: valore nuovo allo scambio fra FPGA
+                out.append(ISA.codifica(tab, 'XSEND', slot=z.dest, a=g(z.legge[0])))
             elif z.tipo == 'scrivi':
                 out.append(ISA.codifica(tab, 'OR', rd=g(z.x), a=g(z.legge[0]), b=g(z.legge[0])))
             else:                                    # copia
@@ -74,11 +76,12 @@ def parole_per_core(W):
     return min(max(URAM, -(-piu_grande // URAM) * URAM), W_MAX)
 
 
-def compila_k(W, k, L=14, tab=None, disposizione='migliore'):
+def compila_k(W, k, L=14, tab=None, disposizione='migliore', esporta=None):
+    """esporta: {parola di stato: casella} delle parole lette da altre FPGA (FRA-FPGA.md X3); vuoto con F = 1."""
     tab = tab or ISA.leggi_tabella()
     W_core = parole_per_core(W)
     div = dividi(W, k, W_core, disposizione=disposizione)
-    Pn = pianifica(W, div, L)
+    Pn = pianifica(W, div, L, esporta)
     membase, uso = {}, collections.Counter()
     memorie = {}
     for m, d in W.memorie.items():
@@ -131,7 +134,7 @@ def compila_k(W, k, L=14, tab=None, disposizione='migliore'):
     nop = {c: sum(1 for p in prog[(0, c)] if (p >> 59) == 0) for _f, c in prog}
     info = {'k': k, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'km1': div.km1, 'kahypar_s': div.secondi,
             'istruzioni': {c: len(p) for (_f, c), p in prog.items()}, 'nop': nop,
-            'invii': conta['invio'], 'copie': conta['copia'], 'scritture_padrone': conta['scrivi'],
+            'invii': conta['invio'], 'copie': conta['copia'], 'xinvii': conta['xinvio'], 'scritture_padrone': conta['scrivi'],
             'registri': dict(Pn.registri_usati)}
     return doc, prog, info
 
@@ -142,12 +145,13 @@ def scegli_k(vcpl, tolleranza=TOLLERANZA):
     return min(k for k, v in vcpl.items() if v <= tolleranza * migliore)
 
 
-def compila(W, k=None, L=14, tab=None, disposizione='migliore', k_max=K_MAX, tolleranza=TOLLERANZA, lut=True):
+def compila(W, k=None, L=14, tab=None, disposizione='migliore', k_max=K_MAX, tolleranza=TOLLERANZA, lut=True,
+            esporta=None):
     info_lut = None
     if lut:                                          # C5: coni fusi in LUT prima della divisione
         W, info_lut = LUT.fondi(W)
     if k is not None:
-        doc, prog, info = compila_k(W, k, L, tab, disposizione)
+        doc, prog, info = compila_k(W, k, L, tab, disposizione, esporta)
         info['lut'] = info_lut
         return doc, prog, info
     errori, provati, k = [], {}, 1
@@ -157,7 +161,7 @@ def compila(W, k=None, L=14, tab=None, disposizione='migliore', k_max=K_MAX, tol
             errori.append((k, f'in media più di {P_MAX} istruzioni per core'))
         else:
             try:
-                provati[k] = compila_k(W, k, L, tab, disposizione)
+                provati[k] = compila_k(W, k, L, tab, disposizione, esporta)
             except (ErroreCompila, ErroreCalendario, ErroreDividi) as e:
                 errori.append((k, str(e)[:200]))
         k *= 2

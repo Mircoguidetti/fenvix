@@ -1,0 +1,233 @@
+"""Compilatore per F FPGA (FRA-FPGA.md X1-X6): FNX-IR -> un programma con F > 1 e la tabella degli scambi.
+
+1. X1: letture anticipate (`anticipa.py`), tutte quelle che si possono anticipare.
+2. X2: divisione fra FPGA con copia (`dividi_fpga.py`). Poi X1 voce B (`solo_tagliate`, di serie): si rifà X1 solo per
+   le letture il cui registro D è letto in un'altra FPGA (e la catena dei loro indirizzi), con la stessa divisione dei
+   pozzi: le altre restano `memr` nella FPGA della memoria, perché anticipare allunga il cammino critico (Rocket
+   piccolo, k = 32: cammino 83 -> 122 istruzioni, VCPL 1.531 -> 1.978, MISURATO).
+3. X3: per ogni FPGA un FNX-IR suo (`pezzo`): le sue operazioni (copie comprese), i suoi registri, memorie e uscite;
+   ogni registro letto ma con il padrone in un'altra FPGA diventa un ingresso `x:NOME`; compilato con la catena di
+   oggi (legalizzazione, bilanciamento, `compila.compila` con le LUT) e `esporta` per i registri letti altrove.
+4. X4: unione (`unisci`): stessi NX, NY (stesso k), VCPL e W i più grandi, core con la FPGA, `scambi` = per (FPGA del
+   padrone, casella) i posti di `x:NOME` nelle altre FPGA, copie fra FPGA con il valore iniziale del registro.
+5. X5: k della serie fino a 256, uguale per tutte le FPGA, il più piccolo con VCPL al più 1,05 volte il migliore.
+
+compila_fpga(f, F, k=None, L=14, ...) -> (doc, prog, info). Con F = 1 usa il compilatore di oggi senza nessun cambio.
+"""
+import collections
+import os
+import sys
+import time
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, QUI)
+sys.path.insert(0, os.path.join(QUI, '..', 'motore'))
+sys.path.insert(0, os.path.join(QUI, '..', '..', 'fase1', 'fnxir'))
+import anticipa as ANT  # noqa: E402
+import bilancia  # noqa: E402
+import compila  # noqa: E402
+import dividi_fpga as DF  # noqa: E402
+import fnx  # noqa: E402
+import isa as ISA  # noqa: E402
+import legalizza  # noqa: E402
+
+COPIA = 'x:'                 # prefisso degli ingressi che portano un registro di un'altra FPGA
+
+
+class ErroreCompilaFpga(Exception):
+    pass
+
+
+def pezzo(g, d, p):
+    """X3: il FNX-IR della FPGA p, e i nomi dei registri che legge da altre FPGA."""
+    h = fnx.Fnx()
+    h.nome, h.clock = f'{g.nome}_fpga{p}', g.clock
+    mp, esterni = {}, []
+    for i, n, w in g.ingressi:                  # gli ingressi del chip che legge; la FPGA 0 li ha tutti (rilievo 4)
+        if p == 0 or i in d.letti[p]:
+            mp[i] = h.ingresso(n, w)
+    for i, r in g.regs.items():
+        if d.fpga_reg[i] == p:
+            mp[i] = h.registro(r['nome'], r['larghezza'], r['init'], r['interno'])
+    for i, r in g.regs.items():
+        if d.fpga_reg[i] != p and i in d.letti[p]:
+            nome = COPIA + r['nome']
+            if any(nome == n for _i, n, _w in g.ingressi):
+                raise ErroreCompilaFpga(f'ingresso del chip con il nome {nome}')
+            mp[i] = h.ingresso(nome, r['larghezza'])
+            esterni.append(r['nome'])
+    for m, md in g.mems.items():
+        if d.fpga_mem[m] == p:
+            mp[m] = h.memoria(md['nome'], md['larghezza'], md['profondita'], md['vnome'])
+    for i, (op, w, args, interi) in g.nodi.items():   # in ordine topologico
+        if i in d.ops[p]:
+            mp[i] = h.op(op, w, [mp[a] for a in args], interi)
+    for i, r in g.regs.items():
+        if d.fpga_reg[i] == p:
+            h.prossimo(mp[i], mp[r['next']])
+    for m, md in g.mems.items():
+        if d.fpga_mem[m] == p:
+            for en, ind, dt in md['scritture']:
+                h.scrivi(mp[m], mp[en], mp[ind], mp[dt])
+    for j, (n, v) in enumerate(g.uscite):
+        if d.fpga_uscita[j] == p:
+            h.uscita(n, mp[v])
+    return fnx.leggi_testo(h.testo()), esterni
+
+
+def _parole(w, v):
+    return [(v >> (16 * j)) & 0xFFFF for j in range(-(-w // 16))]
+
+
+def unisci(g, d, pezzi, risultati, caselle):
+    """X4. pezzi[p] = (h, esterni); risultati[p] = (doc, prog, info) o None (FPGA vuota);
+    caselle[p] = {(nome del registro, parola): casella}."""
+    F = len(pezzi)
+    docs = [r[0] for r in risultati if r]
+    NX, NY = docs[0]['NX'], docs[0]['NY']
+    if any((x['NX'], x['NY']) != (NX, NY) for x in docs):
+        raise ErroreCompilaFpga('FPGA con toro diverso')
+    reg_di = {r['nome']: r for r in g.regs.values()}
+    padrone = {r['nome']: d.fpga_reg[i] for i, r in g.regs.items()}
+
+    def con_f(p, posto):
+        return [p, posto[1], posto[2]]
+    core, prog, registri, ingressi, uscite, memorie = [], {}, {}, {}, {}, {}
+    init = collections.defaultdict(dict)                     # (p, c) -> {registro: valore}
+    scambi = collections.defaultdict(list)                   # (FPGA, casella) -> destinazioni
+    copie_esterne = collections.defaultdict(list)            # nome -> copie in altre FPGA
+    for p, r in enumerate(risultati):
+        if not r:
+            continue
+        doc, pr, _info = r
+        for (_z, c), parole in pr.items():
+            prog[(p, c)] = parole
+        for cd in doc['core']:
+            init[(p, cd['core'])].update({a: b for a, b in cd['init']})
+        for nome, v in doc['ingressi'].items():
+            if nome.startswith(COPIA):
+                rn = nome[len(COPIA):]
+                o = padrone[rn]
+                valori = _parole(v['w'], reg_di[rn]['init'])
+                per_core = collections.defaultdict(dict)
+                for j, posti in enumerate(v['parole']):
+                    for posto in posti:
+                        scambi[(o, caselle[o][(rn, j)])].append(con_f(p, posto))
+                        if valori[j]:
+                            init[(p, posto[1])][posto[2]] = valori[j]
+                        per_core[posto[1]][j] = con_f(p, posto)
+                copie_esterne[rn] += [(p, c, ws) for c, ws in sorted(per_core.items())]
+            else:
+                e = ingressi.setdefault(nome, {'w': v['w'], 'parole': [[] for _ in v['parole']]})
+                for j, posti in enumerate(v['parole']):
+                    e['parole'][j] += [con_f(p, x) for x in posti]
+        for nome, v in doc['registri'].items():
+            registri[nome] = {'w': v['w'], 'padrone': [con_f(p, x) for x in v['padrone']],
+                              'copie': [[con_f(p, x) for x in cp] for cp in v['copie']]}
+        for nome, v in doc['uscite'].items():
+            uscite[nome] = {'w': v['w'], 'parole': [con_f(p, x) for x in v['parole']]}
+        for nome, v in doc['memorie'].items():
+            memorie[nome] = dict(v, fpga=p)
+        for cd in doc['core']:
+            core.append({'fpga': p, 'core': cd['core'], 'tabella': cd['tabella']})
+    for nome, lista in copie_esterne.items():                # copie fra FPGA, completate con i posti del padrone
+        pad = registri[nome]['padrone']
+        for _p, _c, ws in lista:
+            registri[nome]['copie'].append([ws.get(j, pad[j]) for j in range(len(pad))])
+    for cd in core:
+        cd['init'] = sorted([a, b] for a, b in init[(cd['fpga'], cd['core'])].items())
+    nuovi = {(p, c) for p, c in init} - {(cd['fpga'], cd['core']) for cd in core}
+    if nuovi:
+        raise ErroreCompilaFpga(f'core con valori iniziali ma senza programma: {sorted(nuovi)[:3]}')
+    doc = {'isa': 1, 'F': F, 'NX': NX, 'NY': NY, 'R': docs[0]['R'], 'W': max(x['W'] for x in docs),
+           'P': docs[0]['P'], 'L': docs[0]['L'], 'vcpl': max(x['vcpl'] for x in docs),
+           'core': core,
+           'scambi': [{'fpga': o, 'casella': s, 'destinazioni': dest} for (o, s), dest in sorted(scambi.items())],
+           'registri': registri, 'ingressi': ingressi, 'uscite': uscite, 'memorie': memorie}
+    return doc, prog, scambi
+
+
+def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=compila.TOLLERANZA, alfa=1.0,
+                 lut=True, bil=True, divisione=None, solo_tagliate=True):
+    """divisione: una DivisioneFpga data (le prove dividono anche a caso); altrimenti X2."""
+    tab = tab or ISA.leggi_tabella()
+    if F == 1:
+        W = legalizza.legalizza(f)
+        if bil:
+            W, _b = bilancia.bilancia(W)
+        return compila.compila(W, k=k, L=L, tab=tab, k_max=k_max, tolleranza=tolleranza, lut=lut)
+    t0 = time.time()
+    g, letture = ANT.anticipa(f)
+    t1 = time.time()
+    d = divisione(g) if callable(divisione) else DF.dividi_fpga(g, F, alfa=alfa)
+    n_anticipabili = len(letture)
+    if solo_tagliate:                                        # X1 voce B
+        nome_d = {n: i for i, n in letture.items()}
+        id_d = {r['nome']: i for i, r in g.regs.items()}
+        tagliate = [nome_d[n] for n in nome_d
+                    if any(id_d[n] in d.letti[p] for p in range(F) if p != d.fpga_reg[id_d[n]])]
+        g, letture = ANT.anticipa(f, solo=tagliate)
+        d = DF.dividi_fpga(g, F, fissa=d.blocco_pozzo)
+    t2 = time.time()
+    pezzi = [pezzo(g, d, p) for p in range(F)]
+    letto_da = collections.defaultdict(set)                  # registro -> FPGA che lo leggono come copia
+    for p, (_h, esterni) in enumerate(pezzi):
+        for n in esterni:
+            letto_da[n].add(p)
+    caselle = [dict() for _ in range(F)]
+    for r in g.regs.values():
+        if letto_da[r['nome']]:
+            o = d.fpga_reg[next(i for i, x in g.regs.items() if x is r)]
+            for j in range(-(-r['larghezza'] // 16)):
+                caselle[o][(r['nome'], j)] = len(caselle[o])
+    if max(len(c) for c in caselle) > 0x10000:
+        raise ErroreCompilaFpga('più di 65.536 caselle in una FPGA')
+    Ws = []
+    for p, (h, _e) in enumerate(pezzi):
+        if not (h.nodi or h.regs or h.mems or h.uscite or h.ingressi):
+            Ws.append(None)
+            continue
+        W = legalizza.legalizza(h)
+        if bil:
+            W, _b = bilancia.bilancia(W)
+        esporta = {}
+        for s in W.stato.values():
+            for j, x in enumerate(s['parole']):
+                if (s['nome'], j) in caselle[p]:
+                    esporta[x] = caselle[p][(s['nome'], j)]
+        Ws.append((W, esporta))
+
+    def tutte(kk):
+        return [compila.compila(W, k=kk, L=L, tab=tab, lut=lut, esporta=e) if W is not None else None
+                for W, e in ((x if x else (None, None)) for x in Ws)]
+    if k is not None:
+        risultati = tutte(k)
+    else:
+        provati, errori, kk = {}, [], 1
+        while kk <= k_max:
+            try:
+                provati[kk] = tutte(kk)
+            except (compila.ErroreCompila, compila.ErroreCalendario, compila.ErroreDividi) as e:
+                errori.append((kk, str(e)[:200]))
+            kk *= 2
+        if not provati:
+            raise ErroreCompilaFpga(f'nessun k fino a {k_max} sta: {errori}')
+        vcpl = {kk: max(r[2]['vcpl'] for r in rs if r) for kk, rs in provati.items()}
+        k = compila.scegli_k(vcpl, tolleranza)
+        risultati = provati[k]
+    t3 = time.time()
+    doc, prog, scambi = unisci(g, d, pezzi, risultati, caselle)
+    coppie = collections.Counter()
+    for (o, s), dest in scambi.items():
+        for p in {x[0] for x in dest}:
+            coppie[(o, p)] += 1
+    ops_f = [len(x) for x in d.ops]
+    info = {'F': F, 'k': k, 'vcpl': doc['vcpl'], 'vcpl_fpga': [r[2]['vcpl'] if r else 0 for r in risultati],
+            'operazioni': len(f.nodi), 'dopo_anticipa': len(g.nodi), 'letture_anticipate': len(letture), 'letture_anticipabili': n_anticipabili,
+            'operazioni_fpga': ops_f, 'copie': sum(ops_f) - len(g.nodi), 'vertici': d.vertici,
+            'vertice_piu_grande': d.piu_grande, 'km1': d.km1,
+            'parole_scambiate': sum(coppie.values()), 'coppie': dict(coppie),
+            'istruzioni': {(p, c): len(x) for (p, c), x in prog.items()},
+            'secondi': {'anticipa': t1 - t0, 'dividi': t2 - t1, 'compila': t3 - t2},
+            'fnx': g}                                       # il FNX-IR compilato (letture anticipate), riferimento delle prove
+    return doc, prog, info

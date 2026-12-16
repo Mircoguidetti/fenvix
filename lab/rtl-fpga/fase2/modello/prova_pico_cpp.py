@@ -39,19 +39,30 @@ def main():
     a.add_argument('--k', type=int)
     a.add_argument('--L', type=int, default=14)
     a.add_argument('--cicli', type=int, default=1000000)
+    a.add_argument('--F', type=int, default=1, help='FPGA (FRA-FPGA.md): con F > 1 compila con compila_fpga')
     a = a.parse_args()
     f = fnx.leggi_testo(open(a.fnx).read())
     t0 = time.time()
-    W, _ = bilancia.bilancia(legalizza.legalizza(f))
     tab = ISA.leggi_tabella()
-    doc, prog, info = compila.compila(W, k=a.k, L=a.L, tab=tab)
-    print(f'compilazione: k = {info["k"]}, VCPL {info["vcpl"]}, {time.time() - t0:.1f} s', flush=True)
+    f0 = f
+    if a.F > 1:                 # come prova_rocket_cpp: riferimento = interprete sul FNX-IR con le letture anticipate,
+        # confrontato a ogni ciclo con l'interprete sull'originale (nomi originali)
+        import compila_fpga
+        doc, prog, info = compila_fpga.compila_fpga(f, a.F, k=a.k, L=a.L, tab=tab)
+        f = info['fnx']
+        print(f'compilazione: F = {a.F}, k = {info["k"]}, VCPL {info["vcpl"]} (per FPGA {info["vcpl_fpga"]}), '
+              f'parole scambiate {info["parole_scambiate"]}, {time.time() - t0:.1f} s', flush=True)
+    else:
+        W, _ = bilancia.bilancia(legalizza.legalizza(f))
+        doc, prog, info = compila.compila(W, k=a.k, L=a.L, tab=tab)
+        print(f'compilazione: k = {info["k"]}, VCPL {info["vcpl"]}, {time.time() - t0:.1f} s', flush=True)
     with tempfile.TemporaryDirectory() as d:
         nome = os.path.join(d, 'chip')
         modello_rif.scrivi_file(nome, doc, prog, tab)
         p = modello_rif.Programma.da_file(nome, tab)
     m = veloce.Macchina(p)
     rif = interprete.Interprete(f)
+    rif0 = interprete.Interprete(f0) if f0 is not f else None
     banco = BancoPico(open(a.fw, 'rb').read())
     t_m = t_r = 0.0
     k = 0
@@ -64,6 +75,13 @@ def main():
         rif.imposta(ingressi)
         uscite = rif.valuta()
         rif.fronte()
+        if rif0:
+            rif0.imposta(ingressi)
+            u0 = rif0.valuta()
+            rif0.fronte()
+            s1, s0 = rif.stato(), rif0.stato()
+            if u0 != uscite or any(s1.get(n) != v for n, v in s0.items()):
+                raise SystemExit(f'ciclo {k}: il FNX-IR con le letture anticipate dà un altro stato dell\'originale')
         tutti = {dd['nome']: rif.R[i] for i, dd in f.regs.items()}
         tutti.update(rif.stato())
         h_r = veloce.hash_stato(p, uscite, tutti)

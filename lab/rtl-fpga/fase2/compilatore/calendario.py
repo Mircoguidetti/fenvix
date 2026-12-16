@@ -3,7 +3,9 @@
 Ogni istruzione FNX-W (non `SET`) è un nodo nel core che le dà `dividi.py`. In più:
 - `invio`: un valore fatto in un core e usato in un altro: un `SEND` per (valore, core di arrivo) (C2);
 - `scrivi`: la scrittura del padrone di una parola di stato, `OR stato, next, next`, dopo le letture nel suo core;
-- `copia`: il `SEND` del valore nuovo a una copia della parola di stato, non prima dell'ultima lettura della copia.
+- `copia`: il `SEND` del valore nuovo a una copia della parola di stato, non prima dell'ultima lettura della copia;
+- `xinvio`: l'`XSEND` del valore nuovo di una parola di stato letta da un'altra FPGA, nel core del padrone, verso la
+  sua casella dello scambio di fine Vcycle (FRA-FPGA.md X3; solo con F > 1).
 Il calendario è a lista su tutti i core insieme, ciclo per ciclo, con la rete del toro (ISA §4); poi i registri per
 core con la scansione lineare sui tempi veri (ISA §2: un effetto in volo per registro, nessuna lettura in volo).
 """
@@ -47,7 +49,7 @@ class Piano:
         self.registri_usati = {}
 
 
-def pianifica(W, div, L):
+def pianifica(W, div, L, esporta=None):
     I = W.istr
     prod = produttori(W)
     kost = costanti(W)
@@ -142,6 +144,10 @@ def pianifica(W, div, L):
             serve(n, o, s)
             for r in letture_stato[(x, c)]:
                 collega(r, s, 0)
+    for x, casella in sorted((esporta or {}).items()):   # FRA-FPGA.md X3: il valore nuovo va allo scambio
+        o = P.padrone[x]
+        z = nodo('xinvio', o, [next_di[x]], None, x=x, dest=casella)
+        serve(next_di[x], o, z)
     for _nome, _w, xs in W.uscite:                   # un'uscita costante o ingresso sta nel core c0
         for x in xs:
             if x in fatto:

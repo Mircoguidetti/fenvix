@@ -59,15 +59,27 @@ def main():
     a.add_argument('--L', type=int, default=14)
     a.add_argument('--reset', type=int, default=20)
     a.add_argument('--controllo', action='store_true')
+    a.add_argument('--F', type=int, default=1, help='FPGA (FRA-FPGA.md): con F > 1 compila con compila_fpga')
     a = a.parse_args()
     f = fnx.leggi_testo(open(a.fnx).read())
     if [n for _i, n, _w in f.ingressi] != ['reset']:
         raise SystemExit('ingressi attesi: solo reset')
     t0 = time.time()
-    W, _ = bilancia.bilancia(legalizza.legalizza(f))
     tab = ISA.leggi_tabella()
-    doc, prog, info = compila.compila(W, k=a.k, L=a.L, tab=tab)
-    print(f'compilazione: k = {info["k"]}, VCPL {info["vcpl"]}, {time.time() - t0:.1f} s', flush=True)
+    f0 = f
+    if a.F > 1:                    # FRA-FPGA.md: il riferimento è l'interprete sul FNX-IR con le letture anticipate
+        # (stessi nomi del programma, registri D compresi), confrontato a ogni ciclo con
+        import compila_fpga         # l'interprete sul FNX-IR originale sui nomi originali
+        doc, prog, info = compila_fpga.compila_fpga(f, a.F, k=a.k, L=a.L, tab=tab)
+        f = info['fnx']
+        print(f'compilazione: F = {a.F}, k = {info["k"]}, VCPL {info["vcpl"]} (per FPGA {info["vcpl_fpga"]}), '
+              f'letture anticipate {info["letture_anticipate"]} su {info["letture_anticipabili"]}, operazioni {info["operazioni"]} -> {info["dopo_anticipa"]}, per FPGA '
+              f'{info["operazioni_fpga"]} (copie {info["copie"]}), parole scambiate {info["parole_scambiate"]}, '
+              f'{time.time() - t0:.1f} s', flush=True)
+    else:
+        W, _ = bilancia.bilancia(legalizza.legalizza(f))
+        doc, prog, info = compila.compila(W, k=a.k, L=a.L, tab=tab)
+        print(f'compilazione: k = {info["k"]}, VCPL {info["vcpl"]}, {time.time() - t0:.1f} s', flush=True)
     meta = a.cicli // 2
     reset = lambda c: 1 if c < a.reset or meta <= c < meta + a.reset else 0   # noqa: E731
     with tempfile.TemporaryDirectory() as d:
@@ -118,11 +130,19 @@ def main():
         foto = {bytes.fromhex(ln.split()[2]).decode('utf-8', 'surrogatepass') if ln.split()[2] != '-' else '': ln.split()[3:]
                 for ln in righe if ln.startswith('stato ')}
         rif = interprete.Interprete(f)
+        rif0 = interprete.Interprete(f0) if f0 is not f else None
         x = time.time()
         for c in range(a.cicli):
             rif.imposta({'reset': reset(c)})
             uscite = rif.valuta()
             rif.fronte()
+            if rif0:
+                rif0.imposta({'reset': reset(c)})
+                u0 = rif0.valuta()
+                rif0.fronte()
+                s1, s0 = rif.stato(), rif0.stato()
+                if u0 != uscite or any(s1.get(n) != v for n, v in s0.items()):
+                    raise SystemExit(f'ciclo {c}: il FNX-IR con le letture anticipate dà un altro stato dell\'originale')
             tutti = {d['nome']: rif.R[i] for i, d in f.regs.items()}     # anche i registri interni (stato()
             tutti.update(rif.stato())                                      # li salta): tutti i bit
             h = veloce.hash_stato(p, uscite, tutti)
