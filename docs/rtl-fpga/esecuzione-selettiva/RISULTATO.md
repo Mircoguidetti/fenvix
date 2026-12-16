@@ -93,7 +93,8 @@ serie); uscita in `risultati/conti_velocita.txt`.
 | caso | scambi per ciclo | 2 µs a scambio | 10 µs a scambio |
 |---|---|---|---|
 | conto vecchio | 1 | 4,63-6,16× | 3,45-4,23× |
-| **alternativa D** (RepCut, +3,81% di logica, salto selettivo inutile) | 1 | **4,48×** | **3,36×** |
+| alternativa D stimata con i numeri di RepCut (+3,81% di logica, q 1) — superata | 1 | 4,48× | 3,36× |
+| **alternativa D misurata, Rocket grande (14,4% copiato, q 1,29)** | 1 | **3,66×** | **2,88×** |
 | disegno di oggi, con squilibrio 2,16 | 5-6 | 1,86-2,48× | 1,02-1,29× |
 | disegno di oggi, con squilibrio 2,16 | 7 | 1,80-2,27× | 0,93-1,04× |
 | disegno di oggi, con squilibrio 2,16 | 13 | 1,50-1,81× | 0,61-0,66× |
@@ -118,16 +119,16 @@ di D in fondo: sopra con 2 µs, appena sotto con 10 µs.] Le strade, in ordine:
 1. **Alternativa D, un solo scambio per ciclo** (`PIANO-v3.md` r. 128, +2-3 settimane, 0 €). Si copia nei pezzi la
    logica che serve, così ogni FPGA calcola tutto il suo ciclo da solo e scambia solo i registri al fronte. Non ci sono
    giri, quindi non c'è nemmeno lo squilibrio per giro. Risultato: 4,48× con 2 µs, 3,36× con 10 µs (STIMATO;
-   il salto selettivo qui non aggiunge niente). [Superato: misurato 3,66× e 2,88× su Rocket grande, vedi in fondo.] Il punto da misurare è quanta logica va copiata sui nostri chip a k=8. RepCut riporta 3,81% su un SoC
-   grande. Si misura gratis con il codice che c'è (coni di stato di `misura.py`).
+   il salto selettivo qui non aggiunge niente). [Superato: misurato 3,66× e 2,88× su Rocket grande, vedi in fondo.] La logica copiata è ora misurata: 14,4% su Rocket grande (sezione in fondo).
 2. **Misurare lo scambio** (passo 3a del piano, già previsto). Decide fra il caso 2 µs e il caso 10 µs.
 3. **Divisione bilanciata per giro**: KaHyPar pesato sui cammini, il piano B della fase 1. Se togliesse tutto lo
-   squilibrio, con 5-6 giri si arriverebbe a 3,24-4,23× con 2 µs (STIMATO). Resta sotto D.
+   squilibrio, con 5-6 giri si arriverebbe a 3,24-4,23× con 2 µs e 1,33-1,65× con 10 µs (STIMATO). Con 2 µs è simile a D misurato
+   (3,66×); con 10 µs resta molto sotto (D 2,88×).
 4. **Il trucco di Lotus vero** non è il salto selettivo, ma i pezzi che non si aspettano tutti a ogni giro (CMB) più le
    fibre a 200 ns. Su F2 le fibre non ci sono.
 
-Prossimo passo proposto, solo con il sì di Mirko: misurare la logica da copiare per l'alternativa D su Rocket, gratis,
-circa 1 giorno (STIMATO: il codice dei coni esiste già). Idea C (e-graphs, 4 giorni) viene dopo.
+Prossimo passo proposto all'inizio: misurare la logica da copiare per D. Fatto (sezione in fondo). Il passo dopo, solo
+con il sì di Mirko: ribilanciare D sul carico vero per portare q da 1,29 a 1,22 o meno. Idea C (e-graphs) viene dopo.
 
 ## Alternativa D misurata (16/12, `copia_d.py`, piano `PIANO-copia-D.md`)
 
@@ -218,3 +219,5 @@ di Rocket.
   non applicabili): 0 CRITICO, 0 ALTO, 2 MEDIO (ordine delle scritture multiple mai provato, memoria per 32 core),
   scritti come limiti. Revisore esterno sui risultati: PULITO (1 MEDIO: righe di D con il salto selettivo, corrette).
   Revisore esterno sul rapporto: PULITO (1 MEDIO: passaggi vecchi su D da marcare come superati; 2 BASSO), corretti.
+- Controllo finale di coerenza (revisore nuovo): PULITO, 2 MEDIO e 1 BASSO (tabella e passi vecchi su D non marcati),
+  corretti.
