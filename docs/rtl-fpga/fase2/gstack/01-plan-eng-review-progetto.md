@@ -125,3 +125,19 @@ sulla rete interna (divisore della fase 1 com'è, giri MISURATI 3-13, costo = la
 scambio per ciclo, taglio solo su registri e letture anticipate, logica copiata, gruppi di memorie (al più 8 memorie,
 64 KiB, MISURATO) interi in una FPGA. ISA: `SEND` a metà ciclo dentro la FPGA, `XSEND` per lo scambio di fine ciclo.
 Catena: titolo corretto, 6,20 etichettato, D ridefinita con stima motivata. Stima 66 h (±30%: 46-86 h).
+
+### Giro 3 (istanza nuova): PULITO, 0 CRITICI, 0 ALTI, 3 MEDI, 2 BASSI
+- MEDIO: T3 passo 3 non diceva che il vertice di una lettura anticipata contiene i coni dei `next` dei registri
+  dell'indirizzo e il cono dell'indirizzo, né dove stanno le porte di scrittura. Corretto: definizione del vertice
+  scritta; le scritture stanno nel vertice della memoria.
+- MEDIO: 960 URAM liberi è ottimistico. Corretto: caso prudente 800 URAM (Manticore sulla U200, nota 4 e §7.2,
+  RIPORTATO), cioè 400 core con 1 + 1 URAM e 266 con 2 + 1 (STIMATO).
+- MEDIO: mancava come il modello riceve gli ingressi a ogni ciclo; PicoRV32 ha un banco reattivo. Corretto: paragrafo
+  "Ingressi e uscite a ogni ciclo" prima di T5; la velocità di PicoRV32 non entra nel primo numero.
+- BASSO: etichette: 524.362 bit sono più di 64 KiB (sta in una FPGA, non in un core da 64 KiB); la memoria più grande
+  del Rocket piccolo è 8 KiB. Corretto nel testo di T1 e T2.
+- BASSO: `letture_anticipate.py` non contava il cono dell'indirizzo e non vedeva un indirizzo che è direttamente un
+  ingresso. Corretto e rifatto (MISURATO, `fase2/risultati/letture-anticipate.txt`): Rocket piccolo 4.266 (uguale),
+  grande 12.051 (era 12.042, come misurato dal revisore), 64 core 27.007 per i gruppi da 8 memorie (era 26.998), il
+  più pesante resta 39.646; letture con un ingresso nell'indirizzo: 0 in tutti.
+Le correzioni vanno a un revisore nuovo (giro 4).

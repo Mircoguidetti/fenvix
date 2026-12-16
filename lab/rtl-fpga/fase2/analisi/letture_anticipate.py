@@ -3,7 +3,7 @@ Una porta di lettura `memr M A` al ciclo n legge M[A_n]. Se A_n dipende solo da 
 può calcolare il dato alla fine del ciclo n-1 (dopo le scritture del ciclo n-1), usando i `next` dei registri
 dell'indirizzo, e mandarlo come un registro: chi legge il dato non deve stare nel core di M.
 Il core di M deve quindi contenere (copiate): i coni dei `next` dei registri che entrano negli indirizzi delle sue
-letture, e i coni di abilitazione/indirizzo/dato delle sue scritture. Due memorie devono stare nello stesso core
+letture, il cono dell'indirizzo stesso, e i coni di abilitazione/indirizzo/dato delle sue scritture. Due memorie devono stare nello stesso core
 solo se l'indirizzo di una lettura di una dipende, nello stesso ciclo, dal dato letto dall'altra (catena).
 Conta: per ogni chip, i gruppi di memorie legati da catene, e le operazioni che ogni core di memoria deve rifare.
 Uso: python3 letture_anticipate.py FILE.fnx"""
@@ -52,7 +52,8 @@ def main():
             for y in c:
                 if op[y][0] == 'memr' and y != l:
                     padre[trova(m)] = trova(op[y][1][0])
-            if any(a in ingressi for y in c for a in op[y][1]): ingresso_in_indirizzo += 1
+            # anche l'indirizzo che è direttamente un ingresso del chip (allora il cono è vuoto)
+            if op[l][1][1] in ingressi or any(a in ingressi for y in c for a in op[y][1]): ingresso_in_indirizzo += 1
     gruppi = defaultdict(list)
     for m in mem: gruppi[trova(m)].append(m)
     # lavoro del core di ogni gruppo: coni dei next dei registri negli indirizzi + coni delle scritture
@@ -65,6 +66,8 @@ def main():
                     regs.update(a for a in op[y][1] if a in reg)
                 regs.update(a for a in op[l][1][1:] if a in reg)
         radici = [nxt[r] for r in regs if r in nxt]
+        for m in ms:                             # il cono dell'indirizzo stesso, rifatto sui valori del ciclo dopo
+            radici += [op[l][1][1] for l in letture[m]]
         for m in ms:
             for e, a, d in memw[m]: radici += [e, a, d]
         c = cono(radici, op)

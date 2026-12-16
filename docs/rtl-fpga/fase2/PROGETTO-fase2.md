@@ -54,12 +54,16 @@ Un core come Manticore, perché è l'unico motore a processori su FPGA con numer
   nello stesso ciclo da altro), `XSEND` (valore per un'altra FPGA, raccolto per lo scambio di fine ciclo e leggibile
   dal ciclo RTL dopo), `NOP`/`SLEEP`.
   Gli spostamenti di quantità variabile, le moltiplicazioni larghe e le divisioni il compilatore le scompone;
-- memoria locale per core: parametro, la stessa per tutti i core; v1 la sceglie per chip come la più piccola potenza di
-  2 che contiene la memoria più grande del chip (Rocket piccolo e PicoRV32: 32 KiB, 1 URAM; Rocket grande: 64 KiB,
-  2 URAM, per `mem/srams/mem`, MISURATO sopra). Una memoria non si divide fra core (non serve sui chip delle prove);
+- memoria locale per core: parametro, la stessa per tutti i core; v1 usa il numero intero di URAM (da 32 KiB) che
+  contiene la memoria più grande del chip, almeno 1: Rocket piccolo (la più grande 8 KiB) e PicoRV32 (in FNX-IR
+  1.024 bit; la sua memoria da 64 KiB sta nel banco, vedi T4): 32 KiB, 1 URAM; Rocket grande: 64 KiB, 2 URAM, per
+  `mem/srams/mem` (MISURATO sopra). Una memoria non si divide fra core (non serve sui chip delle prove);
   un core può tenere più memorie, se la loro somma sta nella memoria locale (il passo 3 lo controlla e sposta le
-  memorie in più, come contava già il divisore della fase 1, "bit di memoria per pezzo"). Prezzo in core: con 1 URAM di dati + 1 di istruzioni la VU47P tiene circa 480
-  core, con 2 + 1 circa 320, con 4 + 1 circa 192 (960 URAM, STIMATO); i conti del piano usano 398 core. Il programma
+  memorie in più, come contava già il divisore della fase 1, "bit di memoria per pezzo"). Prezzo in core: con 1 URAM di dati + 1 di istruzioni la VU47P tiene al più circa 480
+  core, con 2 + 1 circa 320 (960 URAM, STIMATO). La shell AWS e la logica di contorno ne prendono una parte (non
+  misurato): sulla U200, con lo stesso numero di URAM, Manticore ne aveva 800 libere su 960 e arrivava a 398 core
+  (arXiv 2301.09413, nota 4 e §7.2, RIPORTATO). Caso prudente fino alla fase 3: 800 URAM, cioè 400 core con 1 + 1 e
+  266 con 2 + 1 (STIMATO); i conti del piano usano 398 core. Il programma
   della soglia (T8) usa il numero di core che esce dalla memoria scelta, non 398 fisso. Istruzioni per core: 4.096 in
   v1. Tutti e due i numeri si rivedono in fase 3 con le risorse vere della VU47P;
 - l'elenco delle istruzioni (nome, codice, campi, latenza) sta in una sola tabella (`contratti/isa.csv`): `ISA.md`,
@@ -90,9 +94,10 @@ registri, la FPGA di M può calcolare il dato alla fine del ciclo n-1 (dopo le s
 dell'indirizzo copiati, e mandarlo come un registro: chi usa il dato può stare in un'altra FPGA. Due memorie stanno
 nella stessa FPGA solo se l'indirizzo di una dipende dal dato letto dall'altra nello stesso ciclo. MISURATO
 (`lab/rtl-fpga/fase2/analisi/letture_anticipate.py`, uscita in `fase2/risultati/letture-anticipate.txt`): nessuna
-lettura ha un ingresso del chip nell'indirizzo; gruppi legati al più di 4 memorie (Rocket piccolo), 8 (Rocket grande
-e a 64 core); gruppo più grande 524.362 bit (64 KiB); logica da copiare per il gruppo più pesante 4.266 operazioni
-FNX-IR (Rocket piccolo), 12.042 (grande), 39.646 (64 core): si distribuisce fra i core della FPGA, non sta in un
+lettura ha un ingresso del chip nell'indirizzo (i Rocket hanno un solo ingresso, `reset`, quindi è atteso); gruppi legati al più di 4 memorie (Rocket piccolo), 8 (Rocket grande
+e a 64 core); gruppo più grande 524.362 bit (64 KiB più 74 bit: sta in una FPGA, non in un core da 64 KiB; dentro la FPGA ogni
+memoria va in un core suo); logica da copiare per il gruppo più pesante 4.266 operazioni
+FNX-IR (Rocket piccolo), 12.051 (grande), 39.646 (64 core): si distribuisce fra i core della FPGA, non sta in un
 core solo. Perché non "chi legge sta con la memoria" (giro 2 del revisore esterno, MISURATO da lui): sui Rocket
 legherebbe 39 memorie su 41 e l'85% delle operazioni a un solo core.
 
@@ -115,8 +120,10 @@ misurata (T8).
 2. **Funzioni a 4 ingressi:** gruppi di operazioni logiche con al più 4 ingressi diventano una `LUT` (come
    Manticore §6.2, ma con una regola golosa invece del MILP in v1; il MILP è la voce C della catena).
 3. **Divisione:** due livelli (T2). Prima fra 8 FPGA: vertici = coni dei pozzi (registri, porte di scrittura,
-   uscite, dati letti in anticipo) fermati a registri e letture anticipate; i gruppi di memorie legate (T2) restano
-   interi; KaHyPar non modificato divide, e ogni operazione che serve a due FPGA si copia. Poi dentro ogni FPGA:
+   uscite, dati letti in anticipo) fermati a registri e letture anticipate. Il vertice di una lettura anticipata
+   contiene il cono del dato del ciclo dopo espresso con i valori di questo ciclo: i coni dei `next` dei registri
+   del suo indirizzo e del cono dell'indirizzo stesso. Le porte di scrittura di una memoria stanno nel vertice della
+   memoria. I gruppi di memorie legate (T2) restano interi; KaHyPar non modificato divide, e ogni operazione che serve a due FPGA si copia. Poi dentro ogni FPGA:
    il divisore della fase 1 com'è, con k = core della FPGA; ogni memoria intera in un core.
 4. **Ordine delle istruzioni:** per core, lista per priorità del cammino critico, con la latenza `L` e l'arrivo
    dei valori dagli altri core della stessa FPGA (giri sulla rete); i valori dalle altre FPGA sono nei registri a
@@ -140,6 +147,13 @@ conta i cicli del core per ogni ciclo RTL, e a fine ciclo RTL scrive lo stato (r
 mappa dei nomi. In C++ perché deve girare milioni di cicli del core al secondo sui chip grandi; una versione Python di
 riferimento solo per i test piccoli. Le due versioni eseguono gli stessi binari nelle prove T3-bis e devono dare lo stesso
 stato e lo stesso numero di cicli, altrimenti la prova si ferma. Strumenti esterni: solo il compilatore C++ di sistema.
+
+**Ingressi e uscite a ogni ciclo.** I Rocket delle prove hanno un solo ingresso (`reset`), che il banco decide prima
+della corsa: il modello lo riceve come una tabella per ciclo. PicoRV32 invece ha un banco reattivo (la memoria da
+64 KiB con il firmware sta nel banco: `fase1/banco/banco_pico.py` righe 3-4; 8 ingressi in FNX-IR): il modello C++
+dà le uscite a fine ciclo e riceve gli ingressi del ciclo dopo da una funzione del banco, come l'interprete della
+fase 1. Le velocità di T8 valgono per i chip senza banco reattivo (i Rocket); per PicoRV32 sul motore vero ogni
+ciclo avrebbe un giro con l'host: la sua velocità non entra nel primo numero.
 
 ### T5. Riferimento del confronto: l'interprete della fase 1
 Lo stato del modello si confronta a ogni ciclo RTL con l'interprete FNX-IR, su **tutti** i bit (l'interprete non ha
