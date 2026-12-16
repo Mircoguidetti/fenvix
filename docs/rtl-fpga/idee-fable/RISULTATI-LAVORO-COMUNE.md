@@ -110,8 +110,8 @@ In tutto: 6 giri del revisore esterno; ultimo giro PULITO senza rilievi.
 
 ## Tempo
 
-Stima del piano: 16-21 ore. Tempo vero: circa 2,5 ore di lavoro più circa 3,5 ore di macchina per le prove contro
-Verilator (MISURATO, 13:59-17:45 UTC). Per la regola del progetto il lavoro finito molto prima è da rivedere da capo: la
+Stima del piano: 16-21 ore. Tempo vero: circa 2 ore di lavoro più circa 3 ore di macchina (in parte in parallelo) per le prove contro
+Verilator (MISURATO, 13:59-17:20 UTC). Per la regola del progetto il lavoro finito molto prima è da rivedere da capo: la
 revisione completa (10 specialisti, audit dei casi limite, 6 giri del revisore esterno) l'ha confrontato punto per punto
 con il piano. Mancavano due cose, aggiunte: il conteggio dei moduli fusi nel `.ist.json` e l'azzeramento di `frm`
 nel programma FPU (senza, Verilator non controllava i conti FPU). La stima era in ore di una persona: nei prossimi
