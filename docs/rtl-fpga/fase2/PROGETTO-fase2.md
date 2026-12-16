@@ -49,12 +49,16 @@ Un core come Manticore, perché è l'unico motore a processori su FPGA con numer
 - istruzioni: `SET` (costante), `ADD`/`ADDC`/`SUB`/`SUBB` (con riporto e prestito, per le somme larghe), `MUL` (16 × 16,
   parte bassa e alta), `AND`/`OR`/`XOR`, `SHL`/`SHR`/`SRA` di una quantità costante, `SLICE` (bit da posizione
   costante), `SEQ`/`SLTU`/`SLTS`, `MUX`, `LUT` (funzione a 4 ingressi da tabella, 32 per core), `LLD`/`LST`
-  (memoria locale, `LST` con predicato), `PRED`, `SEND` (valore a un registro di un altro core), `NOP`/`SLEEP`.
+  (memoria locale, `LST` con predicato), `PRED`, `SEND` (valore in un registro di un altro core della stessa FPGA: arriva dopo un numero di cicli del core
+  che il compilatore conosce dalla rete, e il compilatore garantisce che quel registro non sia letto prima né scritto
+  nello stesso ciclo da altro), `XSEND` (valore per un'altra FPGA, raccolto per lo scambio di fine ciclo e leggibile
+  dal ciclo RTL dopo), `NOP`/`SLEEP`.
   Gli spostamenti di quantità variabile, le moltiplicazioni larghe e le divisioni il compilatore le scompone;
 - memoria locale per core: parametro, la stessa per tutti i core; v1 la sceglie per chip come la più piccola potenza di
   2 che contiene la memoria più grande del chip (Rocket piccolo e PicoRV32: 32 KiB, 1 URAM; Rocket grande: 64 KiB,
-  2 URAM, per `mem/srams/mem`, MISURATO sopra). Una memoria non si divide fra core (T3, passo 3: chi la legge deve
-  stare con lei nello stesso ciclo). Prezzo in core: con 1 URAM di dati + 1 di istruzioni la VU47P tiene circa 480
+  2 URAM, per `mem/srams/mem`, MISURATO sopra). Una memoria non si divide fra core (non serve sui chip delle prove);
+  un core può tenere più memorie, se la loro somma sta nella memoria locale (il passo 3 lo controlla e sposta le
+  memorie in più, come contava già il divisore della fase 1, "bit di memoria per pezzo"). Prezzo in core: con 1 URAM di dati + 1 di istruzioni la VU47P tiene circa 480
   core, con 2 + 1 circa 320, con 4 + 1 circa 192 (960 URAM, STIMATO); i conti del piano usano 398 core. Il programma
   della soglia (T8) usa il numero di core che esce dalla memoria scelta, non 398 fisso. Istruzioni per core: 4.096 in
   v1. Tutti e due i numeri si rivedono in fase 3 con le risorse vere della VU47P;
@@ -67,29 +71,42 @@ Differenze da Manticore: niente cache della DRAM e niente core privilegiato in v
 memorie locali, MISURATO sopra); scambio tra FPGA dalla memoria dell'host (vincolo F2,
 piano v3) invece che dalla rete interna.
 
-### T2. Modello di esecuzione: BSP statico come Manticore, un ciclo RTL = calcolo + un solo scambio
-Ogni ciclo RTL ("Vcycle"): ogni core calcola i suoi registri del ciclo dopo partendo **solo** dai valori dei registri
-e delle memorie del ciclo prima (suoi o ricevuti), poi manda con `SEND` i valori nuovi dei registri che servono ad
-altri core. Un valore mandato diventa leggibile dal core che lo riceve solo al ciclo RTL dopo (come Manticore: "the
-register updates are delayed until the end of a Vcycle", arXiv 2301.09413, RIPORTATO). Per questo la logica
-combinatoria che serve a due core si **copia** in tutti e due (Manticore: "Partitioning can duplicate DAG nodes across
-multiple cores", RIPORTATO). Conseguenza voluta: fra le 8 FPGA c'è **un solo scambio per ciclo RTL** (i valori dei
-registri di confine), quindi il tempo di scambio vale t_x una volta per ciclo.
+### T2. Modello di esecuzione: BSP statico, più giri dentro la FPGA, un solo scambio fra FPGA
+Ogni ciclo RTL ("Vcycle") ha due livelli:
+- **dentro una FPGA:** i core si mandano valori anche a metà ciclo (`SEND` arriva nel registro del core che riceve in
+  un ciclo del core noto al compilatore, T1). Il chip si divide come in fase 1 (KaHyPar sui valori, logica
+  combinatoria tagliata dove conviene), quindi un ciclo RTL ha più giri di invii sulla rete interna: MISURATO in
+  fase 1, 3-5 giri a k = 2-8 sul Rocket piccolo e grande, 13 a k = 4 sul Rocket a 64 core. Un giro costa la latenza
+  della rete (parametro del modello; su un toro 2D di 20 × 20 core al più circa 20 salti, STIMATO), non un passaggio
+  dall'host;
+- **fra FPGA:** **un solo scambio per ciclo RTL**, perché ogni giro dall'host costa t_x (con 7 giri × 10 µs lo
+  scambio supererebbe da solo il ciclo di 35,96 µs del traguardo; rilievo CRITICO del revisore esterno, giro 1). Il
+  taglio fra FPGA passa quindi solo da valori del ciclo prima: registri e dati letti in anticipo dalle memorie
+  (sotto). La logica combinatoria che serve a due FPGA si copia in tutte e due (come Manticore, che copia la logica
+  fra core: "Partitioning can duplicate DAG nodes across multiple cores", arXiv 2301.09413, RIPORTATO).
+
+**Letture anticipate (memorie fra FPGA).** Una lettura `memr M A` al ciclo n legge M[A_n]. Se A_n dipende solo da
+registri, la FPGA di M può calcolare il dato alla fine del ciclo n-1 (dopo le scritture), con i `next` dei registri
+dell'indirizzo copiati, e mandarlo come un registro: chi usa il dato può stare in un'altra FPGA. Due memorie stanno
+nella stessa FPGA solo se l'indirizzo di una dipende dal dato letto dall'altra nello stesso ciclo. MISURATO
+(`lab/rtl-fpga/fase2/analisi/letture_anticipate.py`, uscita in `fase2/risultati/letture-anticipate.txt`): nessuna
+lettura ha un ingresso del chip nell'indirizzo; gruppi legati al più di 4 memorie (Rocket piccolo), 8 (Rocket grande
+e a 64 core); gruppo più grande 524.362 bit (64 KiB); logica da copiare per il gruppo più pesante 4.266 operazioni
+FNX-IR (Rocket piccolo), 12.042 (grande), 39.646 (64 core): si distribuisce fra i core della FPGA, non sta in un
+core solo. Perché non "chi legge sta con la memoria" (giro 2 del revisore esterno, MISURATO da lui): sui Rocket
+legherebbe 39 memorie su 41 e l'85% delle operazioni a un solo core.
 
 ```
-ciclo RTL n:  [calcolo da registri del ciclo n-1, logica copiata dove serve] -> [SEND dei registri nuovi, orario fisso]
-              -> [scambio fra FPGA via host: un giro, t_x]  =>  i valori ricevuti si leggono al ciclo n+1
+ciclo RTL n, in ogni FPGA:
+  [calcolo + invii fra core a metà ciclo: g giri sulla rete interna]
+  [fine ciclo: scritture di memoria, registri nuovi, dati letti in anticipo per il ciclo n+1]
+  -> [un solo scambio fra FPGA via host (t_x): registri di confine e letture anticipate]
 ```
 
-Perché non il divisore della fase 1 così com'è (rilievo CRITICO del revisore esterno, 16/12): taglia anche la logica
-combinatoria, quindi un ciclo RTL ha più giri di scambio (MISURATO in fase 1: 5 giri a k = 8 sul Rocket grande, 7 a
-k = 8 sul Rocket a 32 core, 13 a k = 4 sul Rocket a 64 core). Fra FPGA ogni giro è un passaggio dall'host: con 7 giri
-e t_x = 10 µs lo scambio da solo (70 µs) supera il ciclo di 35,96 µs del traguardo. Il PIANO-v4 contava un solo
-scambio per ciclo e metteva la copia della logica nella catena D (+14-21 g): qui la copia diventa la base, come in
-Manticore, e la catena D cambia (sotto). **Non sono d'accordo con il piano v4 su questo punto**: senza copia il
-traguardo non si raggiunge con più giri dall'host, ed è meglio saperlo ora. Il costo della copia (istruzioni in più)
-entra nell'efficienza misurata (T8): RepCut riporta 3,81% di logica copiata su un SoC grande (RIPORTATO, piano v4);
-con molti più pezzi può essere di più: si misura.
+Il PIANO-v4 contava un solo scambio per ciclo fra FPGA senza dire come ottenerlo, e metteva la copia della logica
+nella catena D: qui la copia fra FPGA diventa la base. **Su questo non sono d'accordo con il piano v4, e lo scrivo**:
+senza copia fra FPGA il traguardo non si raggiunge. Il costo della copia (istruzioni in più) entra nell'efficienza
+misurata (T8).
 
 ### T3. Passi del compilatore (`lab/rtl-fpga/fase2/compilatore/`, Python come il resto)
 1. **Legalizzazione:** ogni operazione FNX-IR larga `w` bit diventa operazioni su parole di 16 bit (somme con
@@ -97,20 +114,13 @@ con molti più pezzi può essere di più: si misura.
    su valori casuali, come `test_operazioni.py` della fase 1.
 2. **Funzioni a 4 ingressi:** gruppi di operazioni logiche con al più 4 ingressi diventano una `LUT` (come
    Manticore §6.2, ma con una regola golosa invece del MILP in v1; il MILP è la voce C della catena).
-3. **Divisione fra core (nuova, come Manticore §6.1):** a ogni "pozzo" (registro, porta di scrittura di memoria,
-   uscita) si associa il suo cono: le operazioni che lo calcolano dai registri, dalle memorie e dagli ingressi del
-   ciclo prima. I coni si uniscono in k gruppi (uno per core) con KaHyPar non modificato, usato con pesi = istruzioni
-   del cono e iperarchi = operazioni condivise fra coni (ciò che si copierebbe) e registri letti da altri gruppi (ciò
-   che si scambia); il formato dei file è quello del divisore della fase 1. Ogni operazione condivisa si copia nei
-   gruppi che la usano. **Memorie:** una lettura di memoria si usa nello stesso ciclo, quindi ogni cono che legge la
-   memoria M deve stare nel core di M; in v1 M e tutti i coni che la leggono diventano un solo vertice prima di
-   KaHyPar (le porte di scrittura di M stanno con lei). Rischio: una memoria letta da molti coni fa un vertice troppo
-   grande e pezzi sbilanciati; si misura sui chip; piano B: copiare la memoria nei core che la leggono, con i coni
-   delle sue scritture copiati anch'essi (tutte le copie ricevono le stesse scritture nello stesso ciclo). Una memoria
-   più grande della memoria locale ferma il compilatore con un messaggio (T1 sceglie la memoria locale perché non
-   succeda sui chip delle prove). Lo stesso schema due volte: prima fra 8 FPGA, poi fra i core di ognuna.
-4. **Ordine delle istruzioni:** per core, lista per priorità del cammino critico, con la latenza `L`; i valori
-   ricevuti sono già nei registri a inizio ciclo (T2).
+3. **Divisione:** due livelli (T2). Prima fra 8 FPGA: vertici = coni dei pozzi (registri, porte di scrittura,
+   uscite, dati letti in anticipo) fermati a registri e letture anticipate; i gruppi di memorie legate (T2) restano
+   interi; KaHyPar non modificato divide, e ogni operazione che serve a due FPGA si copia. Poi dentro ogni FPGA:
+   il divisore della fase 1 com'è, con k = core della FPGA; ogni memoria intera in un core.
+4. **Ordine delle istruzioni:** per core, lista per priorità del cammino critico, con la latenza `L` e l'arrivo
+   dei valori dagli altri core della stessa FPGA (giri sulla rete); i valori dalle altre FPGA sono nei registri a
+   inizio ciclo (T2).
 5. **Registri:** scansione lineare (come Manticore); se servono più di 2.048 registri si salva in memoria locale.
 6. **Orario degli invii:** modello della rete a toro 2D con instradamento per dimensioni (come Manticore); un invio
    parte solo se il collegamento è libero in quel ciclo.
@@ -145,7 +155,8 @@ scritto nel piano (ore r7i contate lì).
 
 ### T7. Programma degli scambi fra FPGA
 Il compilatore divide prima il chip in 8 parti (una per FPGA, T3 passo 3), poi ogni parte fra i core della sua FPGA.
-Fra FPGA: per ogni coppia, il pacchetto dei registri di confine del ciclo; un solo giro dall'host per ciclo (T2). Il
+Fra FPGA: per ogni coppia, il pacchetto dei registri di confine e dei dati letti in anticipo del ciclo; un solo giro
+dall'host per ciclo (T2). Il
 modello conta il tempo di scambio come `t_x` per ciclo RTL e misura i bit per coppia (i numeri della fase 1, per
 esempio 30.805 bit per ciclo a k = 4 sul Rocket a 64 core, valgono per il divisore vecchio e non si riusano).
 Rischio: in fase 1 k = 8 a 64 core ha superato il tetto di 10,7 GB (picco 10,83 GB) con interprete e pezzi insieme;
@@ -196,19 +207,20 @@ compilatore intero e un modello C++), e le prove su Rocket grande durano 30 minu
 | Questo progetto, gstack e revisore | - | 3 h | come il progetto della fase 1 (9 giri) |
 | `contratti/ISA.md` v1 + modello Python di riferimento | 2,5 g | 4 h | il contratto è la base della fase 3: va scritto bene e provato |
 | Legalizzazione a 16 bit + prove contro l'interprete | (dentro i 7 g) | 6 h | è la parte che si rompe più spesso (come il convertitore in fase 1) |
-| Funzioni a 4 ingressi, divisione con copia (nuova), ordine, registri, invii | 7 g | 14 h | cinque passi, ognuno con prove; la divisione per coni con copia è nuova (T2), +4 h |
+| Funzioni a 4 ingressi, divisione a due livelli con copia e letture anticipate, ordine, registri, invii | 7 g | 16 h | cinque passi, ognuno con prove; divisione fra FPGA con copia e letture anticipate nuove (T2), +6 h |
 | Programma degli scambi fra FPGA | 7 g | 4 h | il divisore c'è già; serve il pacchetto per coppia e il tempo |
 | Modello C++ | 3 g | 6 h | deve essere veloce sui chip grandi |
 | Confronto sui 3 chip + Rocket a 64 core | 3 g | 6 h | prove lunghe (30 min a corsa su Rocket grande) e correzioni |
 | Numeri (VCPL, efficienza, velocità), x86 di Verilator, gstack e revisore | 3 g | 5 h | due programmi per ogni conto |
 | Test del debug (alternativa A) | 7,5 g (memo) | 10 h | fstapi, ripartenza, ingressi, confronto FST, nomi |
 | Review completa di fine fase e revisori | - | 6 h | in fase 1 la revisione da capo ha trovato 10 errori gravi |
-| **Totale** | **26 g + 7,5 g** | **circa 64 h (circa 3-4 giorni di calendario)** | |
+| **Totale** | **26 g + 7,5 g** | **circa 66 h (circa 3-4 giorni di calendario)** | |
 
-Regola (PIANO-v4, ±30%): se il tempo vero esce fuori da 45-83 h, il codice si rivede da capo come in fase 1.
+Regola (PIANO-v4, ±30%): se il tempo vero esce fuori da 46-86 h, il codice si rivede da capo come in fase 1.
 
-## Catena (dal piano v4, invariata)
-B: clock 375-500 MHz (efficienza ammessa 6,20), +1 g; C: compilatore ottimizzato (MILP per le funzioni a 4 ingressi,
-ordine migliore), +14 g; D (cambiata, perché la copia è già la base, T2): se la copia costa troppe istruzioni, dentro una FPGA si permettono
-più giri di invii fra core nello stesso ciclo (la rete interna è veloce) e la copia resta solo fra FPGA, +7-14 g; E: obiettivo sui SoC medi (decisione di
+## Catena (dal piano v4; la voce D è cambiata)
+B: clock 375-500 MHz (efficienza ammessa 6,20 secondo il piano v3, RIPORTATO senza programma: T8 la ricalcola), +1 g; C: compilatore ottimizzato (MILP per le funzioni a 4 ingressi,
+ordine migliore), +14 g; D (cambiata, perché la copia fra FPGA è già la base, T2): se i giri dentro la FPGA costano troppo, copiare logica
+anche fra core per toglierne (come RepCut), +7-14 g (STIMATO: metà della voce D del piano v4, perché la copia fra
+FPGA esiste già e si riusa); E: obiettivo sui SoC medi (decisione di
 Mirco); F: si continua. Tutte a 0 €.

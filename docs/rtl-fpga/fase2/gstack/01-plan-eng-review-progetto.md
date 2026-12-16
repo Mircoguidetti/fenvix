@@ -109,3 +109,19 @@ REALITY: pr-count pass nessuna PR: si lavora sul ramo claude/agenti (regola del 
 - Due forme (di nuovo, per la divisione): A = coni con copia (scelta, come Manticore); B = divisore della fase 1 con
   più giri per ciclo dentro la FPGA e copia solo fra FPGA (diventa la catena D). A ha un solo modo di eseguire un
   ciclo (più semplice per il core della fase 3).
+
+### Giro 2 (istanza nuova): NON PULITO, 1 CRITICO, 2 ALTI, 1 BASSO
+- CRITICO (provato con FNX-IR dei Rocket, due script): "chi legge una memoria sta nel core della memoria" lega 39
+  memorie su 41 e l'85% delle operazioni del Rocket piccolo a un solo core; a 64 core 710.310 operazioni in un core.
+- ALTO: il piano B (copiare le memorie) trascina a catena 26-69 memorie e 6.300-9.518 operazioni per copia.
+- ALTO: "i chip stanno nelle memorie locali, MISURATO" falso con quella regola (103 KiB nello stesso core).
+- BASSO: catena detta "invariata" con D cambiata; 6,20 senza etichetta.
+Difesa prima di accettare: ho cercato un modo di tenere il modello a un solo scambio anche dentro la FPGA senza legare
+le memorie (letture anticipate) e l'ho misurato (`fase2/analisi/letture_anticipate.py`): i gruppi di memorie legate
+scendono a 4-8 memorie, ma la logica da copiare nel core della memoria resta 4.266-39.646 operazioni, troppa per un
+core. Quindi il rilievo è giusto per il livello "core".
+Correzione (plan-eng-review su T2/T3, *deciso da Claude, da rivedere*): due livelli. Dentro la FPGA più giri di invii
+sulla rete interna (divisore della fase 1 com'è, giri MISURATI 3-13, costo = latenza della rete); fra FPGA un solo
+scambio per ciclo, taglio solo su registri e letture anticipate, logica copiata, gruppi di memorie (al più 8 memorie,
+64 KiB, MISURATO) interi in una FPGA. ISA: `SEND` a metà ciclo dentro la FPGA, `XSEND` per lo scambio di fine ciclo.
+Catena: titolo corretto, 6,20 etichettato, D ridefinita con stima motivata. Stima 66 h (±30%: 46-86 h).

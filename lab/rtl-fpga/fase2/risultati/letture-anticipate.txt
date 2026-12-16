@@ -1,0 +1,31 @@
+# letture_anticipate.py, 16/12/2026 (MISURATO). FNX-IR dalle prove della fase 1: Rocket piccolo e grande rifatti il 16/12, Rocket a 64 core del 15/12 (/tmp/misura_core/64, prima della revisione da capo: sulla strada FIRRTL FNX-IR non cambia, vedi RISULTATI-fase1)
+/tmp/rifai/piccolo/rocket.fnx: operazioni 14252, memorie 41, porte di lettura 43
+  letture con un ingresso del chip nel cono dell indirizzo: 0
+  gruppi di memorie legate da catene nello stesso ciclo: 37; il più grande ha 4 memorie
+  i 5 core di memoria con più operazioni (operazioni da rifare, memorie, bit, prima memoria):
+    (4266, 4, 131384, '%305')
+    (2787, 1, 162, '%222')
+    (1337, 1, 992, '%535')
+    (1048, 1, 246, '%641')
+    (979, 1, 240, '%218')
+  bit del gruppo più grande: 131384
+/tmp/rifai/grande/rocket.fnx: operazioni 35293, memorie 87, porte di lettura 95
+  letture con un ingresso del chip nel cono dell indirizzo: 0
+  gruppi di memorie legate da catene nello stesso ciclo: 78; il più grande ha 8 memorie
+  i 5 core di memoria con più operazioni (operazioni da rifare, memorie, bit, prima memoria):
+    (12042, 8, 273902, '%1317')
+    (2952, 1, 162, '%257')
+    (2637, 1, 2080, '%1361')
+    (2421, 1, 1984, '%1659')
+    (1567, 1, 112, '%382')
+  bit del gruppo più grande: 524362
+/tmp/misura_core/64/rocket.fnx: operazioni 1517711, memorie 945, porte di lettura 1457
+  letture con un ingresso del chip nel cono dell indirizzo: 0
+  gruppi di memorie legate da catene nello stesso ciclo: 495; il più grande ha 8 memorie
+  i 5 core di memoria con più operazioni (operazioni da rifare, memorie, bit, prima memoria):
+    (39646, 1, 170, '%1237')
+    (26998, 8, 273902, '%8312')
+    (26998, 8, 273902, '%76162')
+    (26998, 8, 273902, '%75012')
+    (26998, 8, 273902, '%73862')
+  bit del gruppo più grande: 524362
