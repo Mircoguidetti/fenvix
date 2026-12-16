@@ -201,6 +201,20 @@ def prova_gruppi(B, quanti=200, seme=1):
     return len(casi)
 
 
+def ribilancia(B, massimo):
+    """La ricerca locale: mosse singole, poi di gruppo, finché una mossa migliora (al più `massimo`). Cambia B.pad."""
+    mosse = gruppo = 0
+    while mosse < massimo:
+        r = B.passo(singoli=True)
+        if r is None:
+            r = B.passo(singoli=False)
+            if r is None:
+                break
+            gruppo += 1
+        mosse += 1
+    return mosse, gruppo
+
+
 def main():
     a_p = argparse.ArgumentParser()
     a_p.add_argument("circuito", choices=["pico", "rocket"])
@@ -237,16 +251,8 @@ def main():
     n_gruppi = prova_gruppi(B)
     if B.pad != pad:
         raise Errore("le prove delle memorie e dei gruppi non hanno rimesso i padroni come prima")
-    mosse = gruppo = 0
     t1 = time.time()
-    while mosse < a.mosse:
-        r = B.passo(singoli=True)
-        if r is None:
-            r = B.passo(singoli=False)
-            if r is None:
-                break
-            gruppo += 1
-        mosse += 1
+    mosse, gruppo = ribilancia(B, a.mosse)
     sec_mosse = time.time() - t1
     S1 = copia_d.Schema(P, a.k, B.pad)
     finali = [B.carico(p) for p in range(a.k)]
