@@ -190,3 +190,40 @@ Se il tempo vero esce dalla fascia, il codice si rivede da capo (regola del prog
 
 ## 6. Cosa non cambia
 F = 1: nessun cambio di comportamento (X1 non si applica; `esporta` vuoto). Tutte le prove di oggi devono restare uguali.
+
+## 7. T7 fatto (16/12/2026)
+- **Codice** (`lab/rtl-fpga/fase2/compilatore/`): `anticipa.py` (X1), `dividi_fpga.py` (X2, forma compatta con `array`),
+  `compila_fpga.py` (X3-X5), nodo `xinvio` in `calendario.py` e `XSEND` in `compila.py` (`esporta`, vuoto con F = 1);
+  `--F` in `modello/prova_rocket_cpp.py` e `prova_pico_cpp.py`; `analisi/misura_fra_fpga.py` (prova 5).
+- **Differenza dal piano: X1 voce B attivata (deciso da Claude, da rivedere).** Anticipare tutte le letture allunga il
+  cammino critico: Rocket piccolo, k = 32, cammino 83 -> 122 istruzioni, VCPL 1.531 -> 1.978 (MISURATO,
+  `/tmp/t7/vcpl_ant.py`, scratch). Il piano diceva "il costo si misura; anticipare solo le tagliate è la voce B": dopo
+  X2 si rifà X1 solo per le letture il cui registro D è letto in un'altra FPGA, più la catena dei loro indirizzi, e si
+  ricalcolano i coni con la stessa divisione dei pozzi (`dividi_fpga(..., fissa=...)`, che si ferma se due pozzi dello
+  stesso vertice finiscono in due FPGA). Letture anticipate: piccolo 10, 20, 29 su 43 a F = 2, 4, 8; grande 53, 54, 64
+  su 95.
+- **Prove (MISURATE):**
+  1. `test_anticipa.py`: 1.500 circuiti a caso, 3.764 letture anticipate (857 in catena), 1.835 non anticipabili, 0
+     differenze; Rocket piccolo 2.000 cicli uguale (43 letture su 43).
+  2. `test_compila_fpga.py`: 300 circuiti a caso (F 2-8, k 1-4, L 1-14; 150 con la divisione a caso; 286 con scambi e
+     valori iniziali diversi da 0) uguali all'interprete, anche nel modello C++ (`DOPPIO`, come fa `modello/test/test_compilati.py --fpga`); 68
+     compilazioni dei casi della fase 1 con F = 2 e 4 uguali (2 non stanno: `F_LARGO`, più di 2.048 registri in un
+     core, come con F = 1); circuito senza iperarchi; due compilazioni uguali; con F = 1 lo stesso programma di oggi.
+  3. Rocket piccolo (24.000 cicli) e grande (26.000) con F = 2, 4, 8 nel modello C++ (`corri`): stato per nome uguale
+     all'interprete a ogni ciclo, e l'interprete sul FNX-IR con le letture anticipate uguale a quello sull'originale a
+     ogni ciclo; programma di prova giusto (0xC0FFEE01, 0x2D13DE8) in tutte e 6. PicoRV32 con F = 2 col banco
+     reattivo: 621.533 cicli uguali, firmware 'ok\n' (`risultati/fra-fpga.txt`).
+  4. `test_guasti_fpga.py`: 20 guasti, tutti presi (prima controlla che senza guasti le prove passino). Il guasto
+     "peso delle copie ignorato" del piano non c'è: cambia la qualità della divisione, non il risultato, quindi nessuna
+     prova di correttezza lo può prendere; la qualità la mostrano le misure.
+  5. Misure: sotto e in `risultati/fra-fpga.txt`.
+- **Numeri (MISURATI, k uguale in ogni FPGA, scelto dalla regola di C5a; F = 1 da `risultati/modello-cpp.txt`):**
+  | chip | F = 1 | F = 2 | F = 4 | F = 8 |
+  |---|---|---|---|---|
+  | Rocket piccolo: k, VCPL | 32, 1.531 | 16, 1.546 | 16, 1.987 | 8, 1.490 |
+  | copie (operazioni in più), parole scambiate per ciclo | - | 519, 168 | 2.760, 624 | 5.210, 1.220 |
+  | Rocket grande: k, VCPL | 64, 1.847 | 32, 1.855 | 32, 1.789 | 32, 2.168 |
+  | copie, parole scambiate | - | 2.277, 835 | 7.135, 1.935 | 11.279, 2.935 |
+  PicoRV32 F = 2: k = 4, VCPL 731 (come F = 1), 102 parole. Sui due Rocket, che stanno in una FPGA sola, più FPGA non
+  abbassano il VCPL: il cammino critico resta, e le FPGA più cariche hanno il gruppo di memorie (§ in cima). Il Rocket
+  a 64 core è il caso per cui servono più FPGA (T6).
