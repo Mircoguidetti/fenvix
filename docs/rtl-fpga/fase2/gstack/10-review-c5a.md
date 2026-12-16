@@ -59,3 +59,27 @@ prendono un guasto di velocità (il codice è giusto).
 | 5 | specialisti (nota) | con istruzioni morte nell'FNX-W il modello si ferma ("un altro effetto in volo") | fuori dal diff: oggi `legalizza` le toglie e `bilancia` non ne crea; segnato |
 
 Dopo le correzioni (MISURATO, `risultati/compilatore.txt`): 14 prove, 45 guasti presi, fase 1 come prima.
+
+## Giro 4 (diff `af5666e..0011aa7`, specialista e revisore esterno nuovi)
+Pre-Landing Review: **0 CRITICAL**, 2 INFORMATIONAL (24 guasti inventati: 14 presi, 6 senza danno misurabile su
+Rocket). Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 1 MEDIO, 1 BASSO. **Giro pulito.** I medi, i bassi e gli
+INFORMATIONAL si correggono e la correzione ripassa da un revisore nuovo (giro 5).
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | esterno (MEDIO) | il riassunto in cima a `COMPILATORE.md` dava 1.673 a k = 32 e 4,6 volte, numeri dello script del revisore del piano; il codice consegnato dà 1.929 a k = 32 | riassunto riscritto: numeri dello script segnati come tali, e quelli del codice (1.929, 2.846, 1.616 a k = 128) |
+| 2 | esterno (BASSO) | "Cosa ha verificato" diceva ancora 11 prove, 30 guasti, 34 casi, 267 compilazioni | nota in cima a quel punto con i numeri dopo C5a |
+| 3 | specialisti | guasto "L ignorata nella ricerca di k" non preso (danno solo con L ≠ 14: con L = 7 VCPL 1.616 invece di 1.004) | `prova_regola_di_k` controlla `doc['L']` e il VCPL contro la compilazione con quel k; guasto aggiunto: preso |
+| 4 | specialisti | `mgen.main` non era eseguito da nessuna prova (default di `--k-max` a 64: +6,7% su Rocket piccolo; bilanciamento al contrario: 2,4 volte) | `mgen.argomenti(argv)` e `main(argv)`; `prova_mgen` esegue `mgen` con e senza `--senza-bilancia` e controlla i default; `mgen` entra in `test_guasti_compila.py` con 2 guasti: presi |
+| 5 | specialisti (nota) | `disposizione` forzata nella ricerca di k: +1,5% su Rocket, buco che c'era già prima di C5a | non corretto: sotto soglia, segnato |
+
+Dopo le correzioni (MISURATO, `risultati/compilatore.txt`): 15 prove, 48 guasti presi, fase 1 come prima.
+
+## Giro 5 (diff `0011aa7..d75d465`, correzioni del giro 4; specialista e revisore esterno nuovi)
+Pre-Landing Review: **0 CRITICAL**, 1 INFORMATIONAL. Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI, 0 BASSI.
+Rifatti: le tre prove (15, 48, fase 1), `mgen` su Rocket piccolo (k = 128, VCPL 1.616; `--L 7` 1.004 e 1.616 con il
+guasto), tutti i numeri nuovi del documento. **Revisione chiusa al giro 5 (pulito).**
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | specialisti (INFORMATIONAL) | `prova_mgen` controlla solo il testo stampato: guasti in `mgen.py` sul passaggio di `--k`, `--L`, `--k-max`, sull'uso del W bilanciato e sul confronto con l'interprete non sono presi | non corretto ora, con il motivo: `mgen.py` è il programma di misura, non il compilatore; i suoi numeri (VCPL, cicli uguali) sono stati rifatti da revisori diversi in ogni giro e tornano con i file; le prove del compilatore e del bilanciamento sono in `test_compila.py`. Da fare nella revisione di fine fase 2: una prova di `mgen` con un modello guasto e con `--k`/`--L` |

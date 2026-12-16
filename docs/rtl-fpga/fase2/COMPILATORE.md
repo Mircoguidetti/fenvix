@@ -6,6 +6,8 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
 ## Cosa ha verificato / cosa NON ha verificato
 - **Codice fatto e provato (MISURATO, 16/12, `fase2/risultati/compilatore.txt` e `m-gen.txt`):**
   `compilatore/dividi.py`, `calendario.py`, `compila.py`, `mgen.py`.
+  - (numeri del compilatore prima di C5a; dopo C5a: 15 prove, 48 guasti, 35 casi e 275 compilazioni, vedi "C5a
+    fatto" sotto)
   - `test_compila.py`, 11 prove: 1.500 circuiti a caso (8 combinazioni di k e L a turno), casi di bordo di C2,
     registro largo letto a metà (copie per nome intero), legami (riporto, memorie, padrone, registri), tre
     disposizioni sul toro con lo stesso risultato, due memorie in un core, memorie spostate, memoria troppo grande,
@@ -19,13 +21,15 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
   - **M-GEN:** Rocket piccolo in 8 core (toro 3 × 3), 300 cicli uguali all'interprete con il programma scritto su
     file e riletto, VCPL 7.729 cicli contro il minimo del cammino critico 7.658 (1,009), parole di programma per core
     al più 2.785 (di cui 188 `NOP`), 210 invii, 31 copie dello stato, al più 839 registri, compilazione 1,2 s.
-- **Dopo M-GEN (MISURATO, 16/12, `fase2/risultati/misura-lut.txt`; piano, codice non ancora scritto):** il VCPL di
+- **Dopo M-GEN (MISURATO, 16/12, `fase2/risultati/misura-lut.txt`; misure fatte per il piano, prima del codice di
+  C0 e C5a, che è fatto sotto):** il VCPL di
   M-GEN è il cammino critico, e il cammino critico è una catena di 511 `MUX` che il convertitore fa per leggere un array
   di 512 elementi. Lettura ad albero (C0): cammino da 547 a 267 (Rocket piccolo) e 219 (grande); poi alberi
   bilanciati (C5a): 88 e 125; la LUT (C5) dopo C0 da sola: 128 e 133, e il 16% di istruzioni in meno. Senza C0 né la
-  LUT né il bilanciamento accorciano il cammino di più di circa l'1% (547 → 541). Con C0 e C5a, compilato e
-  provato: VCPL 1.673 a k = 32 contro 7.729 di oggi a k = 8 (4,6 volte più veloce, con 4 volte i core; oggi nessun k
-  scende sotto 7.658); a parità di core, k = 8: 2.827 (2,7 volte), vedi C5a.
+  LUT né il bilanciamento accorciano il cammino di più di circa l'1% (547 → 541). Con C0 e C5a nella versione dello
+  script del revisore del piano (`analisi/misura_bilancia_k.py`), compilato e provato: VCPL 1.673 a k = 32 contro
+  7.729 di M-GEN a k = 8, e 2.827 a k = 8. Con il codice consegnato (`bilancia.py`) i numeri sono 1.929 a k = 32,
+  2.846 a k = 8 e **1.616 a k = 128**, il k che sceglie la regola: vedi "C5a fatto".
 - **C0 fatto (MISURATO, 16/12; `fase1/fnxir/converti.py`, caso `create` di `_leggi_array_uno`):** prove della fase 1
   tutte passate (`fase1/risultati/test-*.txt`: memorie 28 casi con il nuovo `V_ARR_N`, operazioni, errori 77/77,
   banco 16/16 guasti, lettore 24/24, misura 5/5, divisore 28 casi × 3 k); `test_albero_c0.py`: lettura fuori misura
@@ -43,11 +47,11 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
   elementi; 79 nel grande, anche 128: MISURATO sull'MLIR di firtool, `fase2/risultati/misura-array.txt`), e
   convertendoli l'avviso non scatta.
 - **C5a fatto (MISURATO, 16/12; `compilatore/bilancia.py`, regola di k in `compila.py`; `fase2/risultati/
-  compilatore.txt`, `m-gen.txt`, `c5a-numerazione.txt`):** `test_compila.py` 14 prove (nuove: bilanciamento diretto,
-  bordo della regola di k, regola di k; i 1.500 circuiti a caso con il bilanciamento a giri alterni, 78 alberi
+  compilatore.txt`, `m-gen.txt`, `c5a-numerazione.txt`):** `test_compila.py` 15 prove (nuove: bilanciamento diretto,
+  bordo della regola di k, regola di k, `mgen`; i 1.500 circuiti a caso con il bilanciamento a giri alterni, 78 alberi
   rifatti, e per ognuno ogni valore al suo minimo ⌈log2 Σ 2^arrivo⌉ calcolato a parte; casi diretti con alberi
-  annidati e foglie lente); `test_guasti_compila.py` 45 guasti presi (nuovi: 10 in `bilancia.py`, 5 nella regola di
-  k); casi della
+  annidati e foglie lente); `test_guasti_compila.py` 48 guasti presi (nuovi: 10 in `bilancia.py`, 6 nella regola di
+  k, 2 in `mgen.py`); casi della
   fase 1: 35 casi, 275 compilazioni uguali all'interprete, metà con il bilanciamento (ma solo 13 casi hanno alberi da
   rifare, 31 in tutto: la prova vera del bilanciamento sono i circuiti a caso, le prove dirette e Rocket). Cammino critico 88 (piccolo) e 125 (grande), come la misura e
   uguale al minimo calcolato a parte.

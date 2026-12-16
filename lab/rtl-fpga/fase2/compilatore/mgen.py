@@ -32,7 +32,7 @@ import legalizza  # noqa: E402
 import modello_rif  # noqa: E402
 
 
-def main():
+def argomenti(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument('fnx')
     p.add_argument('--cicli', type=int, default=300)
@@ -40,7 +40,11 @@ def main():
     p.add_argument('--k', type=int, default=None)
     p.add_argument('--k-max', type=int, default=compila.K_MAX)
     p.add_argument('--senza-bilancia', action='store_true')
-    a = p.parse_args()
+    return p.parse_args(argv)
+
+
+def main(argv=None):
+    a = argomenti(argv)
     testo = open(a.fnx).read()
     print(f'chip {a.fnx}, sha256 {hashlib.sha256(testo.encode()).hexdigest()[:16]}, L = {a.L}, {a.cicli} cicli')
     t0 = time.time()
