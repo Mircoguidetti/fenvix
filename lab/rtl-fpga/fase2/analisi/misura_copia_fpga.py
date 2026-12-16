@@ -1,7 +1,7 @@
 """Misura per il piano T7 (FRA-FPGA.md): divisione fra F FPGA con copia (X2) sul FNX-IR DOPO le letture anticipate
 (X1, `anticipa_prototipo.py`, cono A* condiviso fra le letture). Pozzi uniti alla memoria quando il loro cono legge
 la memoria; iperarchi = operazioni in più coni e valori scambiati (alfa per parola). Scritto dal revisore della
-plan-eng-review (giro 1) e tenuto come programma della misura; modo 'x0' = senza X1 (il prototipo vecchio, sbagliato).
+plan-eng-review (giro 1) e tenuto come programma della misura; modo 'x0' = senza X1 (X2 senza X1: chi legge una memoria sta con la memoria; NON è il primo prototipo, che trattava la lettura come gratis).
 Uso: venv/python misura_copia_fpga.py FILE.fnx F [alfa] [x1|x0]"""
 import sys, collections, time
 import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,'/home/claude/fenvix/lab/rtl-fpga/fase1/fnxir')

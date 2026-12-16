@@ -6,3 +6,9 @@ x1 F=8 alfa=1: ops originali 12477, dopo X1 13545, vertici 757 (piu grande 4428 
 x1 F=2 alfa=1: ops originali 32565, dopo X1 35532, vertici 1996 (piu grande 12847 ops), copie 2362 (6.6% delle ops dopo X1), totale nelle FPGA 37894 = 1.164 x originale, per FPGA max 19604 (ideale 16282 sull originale), parole scambiate 863, kahypar 0.5s
 x1 F=4 alfa=1: ops originali 32565, dopo X1 35532, vertici 1996 (piu grande 12847 ops), copie 9294 (26.2% delle ops dopo X1), totale nelle FPGA 44826 = 1.377 x originale, per FPGA max 13931 (ideale 8141 sull originale), parole scambiate 2065, kahypar 1.5s
 x1 F=8 alfa=1: ops originali 32565, dopo X1 35532, vertici 1996 (piu grande 12847 ops), copie 15100 (42.5% delle ops dopo X1), totale nelle FPGA 50632 = 1.555 x originale, per FPGA max 12915 (ideale 4071 sull originale), parole scambiate 3490, kahypar 1.8s
+# Rocket a 64 core /tmp/misura_core/64/rocket.fnx (sha 0875822c8ec822c9), forma compatta
+passo 1 141 s
+passo 2 167 s
+vertici 78669, iperarchi a 89231, iperarchi b 78149, tempo 168s, picco MB 2760
+F=4 alfa=1: ops originali 1517711, dopo X1 1655839, totale nelle FPGA 1706107 = 1.124 x originale, per FPGA max 442031 min 407075 (ideale 379428), parole scambiate 15452, coppia max 3548, kahypar 305s
+F=8 alfa=1: ops originali 1517711, dopo X1 1655839, totale nelle FPGA 1774556 = 1.169 x originale, per FPGA max 229629 min 207666 (ideale 189714), parole scambiate 35351, coppia max 2919, kahypar 334s
