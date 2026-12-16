@@ -34,13 +34,18 @@ sola `eval` (`callgrind_annotate --inclusive`), perché il banco del PicoRV32 pe
 - **S1. Verilator così com'è**, lo stesso binario della fase 1, stesso Verilog di firtool con `SYNTHESIS`. Il `main` è
   nostro e non tocca il codice generato; legge solo campi pubblici del modello (`rootp`).
 - **S2. Controllo sul binario misurato, nella stessa corsa:** a N2 e alla fine il `main` stampa un'impronta (hash) di
-  uscite e, per il Rocket, della memoria MMIO letta da `rootp` (nome cercato con grep nell'header `___024root.h` di
-  ogni chip); la stessa impronta si confronta con una corsa dello stesso binario senza callgrind. Controlli di lavoro
-  giusto: Rocket a 1 core, in una corsa lunga dello stesso binario, 0xC0FFEE01 e 0x2D13DE8; PicoRV32 'ok\n' e trap al
-  ciclo 621.533 (contato da 1). **64 core:** il programma di prova non è mai stato provato su 64 hart (fase 1: 300
-  cicli senza controllo; `start.S` dà a tutti la stessa pila): il controllo è l'hash dello stato per nome dei
-  registri al ciclo 300 uguale a quello della fase 1 (`fase1/risultati/rocket-64core-300cicli.txt`) se il FNX-IR è lo
-  stesso, altrimenti un confronto di 300 cicli col banco della fase 1 (P1) prima della misura.
+  uscite, della memoria MMIO e **dei registri di ogni core** letti da `rootp` (per il Rocket `wb_reg_pc` e il banco dei
+  registri `rf_ext...Memory` di ogni core; nomi cercati con grep nell'header `___024root.h` di ogni chip): l'impronta
+  della sola MMIO non distingue un `main` senza fronte di clock su 1.200 cicli, quella con i registri sì (MISURATO dal
+  revisore del giro 2: con clock `wb_pc 10074`, senza 0). L'impronta si confronta (a) con una corsa dello stesso
+  binario senza callgrind e (b) per i primi 1.200 cicli con gli stessi registri letti via VPI da **un solo** modello
+  della fase 1 (`banco/verilator.py`, stesso Verilog, `--x-assign 0 --x-initial 0`, reset solo nei primi 20 cicli),
+  che fa da riferimento indipendente dal nostro `main`. Controlli di lavoro giusto in più: Rocket a 1 core, in una
+  corsa lunga dello stesso binario, 0xC0FFEE01 e 0x2D13DE8; PicoRV32 'ok\n' e trap al ciclo 621.533 (contato da 1).
+  Per il 64 core il programma di prova non è mai stato provato su 64 hart (`start.S` dà a tutti la stessa pila): vale
+  solo (a) e (b); l'hash della fase 1 non si può usare (altro reset, maschere di due modelli, nomi FNX-IR, FNX-IR di
+  prima di C0: rilievo del giro 2). Il modello VPI del 64 core gira da solo: in fase 1 interprete e due modelli
+  insieme facevano 9,75 GB (MISURATO, `rocket-64core-300cicli.txt`); uno solo ne farà meno (STIMATO, si misura).
 - **S3. Secondo modo:** il tempo vero senza callgrind (cicli al secondo, 3 corse, mediana) per ogni chip, scritto
   accanto con le istruzioni al secondo che ne vengono; forchetta indicativa (non una prova che fallisce): fra 0,5 e 5
   istruzioni per ciclo della CPU a 2,3 GHz, cioè 1,2-11,5 × 10^9 al secondo (il Rocket piccolo dà 11,2 × 10^9,
@@ -55,7 +60,8 @@ sola `eval` (`callgrind_annotate --inclusive`), perché il banco del PicoRV32 pe
 1. Impronta della corsa con callgrind uguale a quella della corsa senza callgrind dello stesso binario (un `main` che
    non gira o un binario diverso la cambia).
 2. I controlli di lavoro giusto di S2 per ogni chip.
-3. Guasto: un `main` senza fronte di clock deve fallire la prova 2 (la linearità di Ir in N non lo prenderebbe: un
+3. Guasto: un `main` senza fronte di clock, sul Rocket piccolo e sul 64 core, deve fallire la prova 2 o il punto (b)
+   di S2 (la linearità di Ir in N non lo prenderebbe: un
    ciclo vuoto è lineare, rilievo del giro 1; resta solo come informazione, scarto del punto di mezzo scritto).
 
 ## 4. Rischi e catena (tutte a 0 €)

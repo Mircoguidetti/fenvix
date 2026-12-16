@@ -19,3 +19,12 @@ della skill ha fatto un prototipo: Rocket piccolo 15.438 istruzioni per ciclo, P
 | 7 | skill | BASSO | "-O3" ambiguo (Verilator e C++) | due opzioni scritte |
 | 8 | skill | BASSO | nel PicoRV32 conta anche il banco (2,2%) | due numeri: processo e sola `eval` |
 | 9 | esterno | BASSO | reset a metà del banco della fase 1 non fatto | scritto con il motivo |
+
+## Giro 2
+plan-eng-review: **NON PULITO** (1 ALTO, 1 MEDIO). Revisore esterno nuovo: **NON PULITO** (1 ALTO, lo stesso).
+
+| # | Fonte | Voto | Rilievo | Azione |
+|---|---|---|---|---|
+| 1 | entrambi | ALTO | il controllo del 64 core con l'hash della fase 1 non si può fare (reset a metà, maschere di due modelli, nomi FNX-IR, FNX-IR prima di C0); l'impronta della sola MMIO non distingue un `main` senza clock | impronta con i registri di ogni core da `rootp`, confrontata con un solo modello VPI della fase 1 per 1.200 cicli; guasto senza clock anche sul 64 core |
+| 2 | skill | MEDIO | memoria del confronto P1 sul 64 core (9,75 GB in fase 1) | un solo modello VPI, da solo; memoria scritta e misurata |
+Verificato dal revisore: finestra 2.000-10.000 dentro il programma (fine fra 10.700 e 10.800 sul piccolo, 11.815 sul grande).
