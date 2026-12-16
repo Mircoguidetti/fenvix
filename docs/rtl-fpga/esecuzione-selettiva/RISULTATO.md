@@ -108,16 +108,17 @@ squilibrio contato qui è solo quello fra le 8 FPGA. Con lo stesso modello a gir
 
 Quindi la forbice 5,6-9,6× del documento sul 39× non regge così com'è: si basava su 2,3× di esecuzione selettiva e su
 un solo scambio per ciclo. Un solo scambio per ciclo però si può avere, con l'alternativa D: lì la forbice è
-**4,48× con 2 µs** e resta sopra 3× anche con 10 µs (3,36×).
+**4,48× con 2 µs** e resta sopra 3× anche con 10 µs (3,36×). [Superato dalla misura di D in fondo: 3,66× e 2,88×.]
 
 ## Come arrivare all'obiettivo
 
-Il disegno a giri sta sotto la soglia, ma l'alternativa D del piano ci porta sopra con margine. Le strade, in ordine:
+Il disegno a giri sta sotto la soglia, ma l'alternativa D del piano ci porta sopra con margine. [Superato dalla misura
+di D in fondo: sopra con 2 µs, appena sotto con 10 µs.] Le strade, in ordine:
 
 1. **Alternativa D, un solo scambio per ciclo** (`PIANO-v3.md` r. 128, +2-3 settimane, 0 €). Si copia nei pezzi la
    logica che serve, così ogni FPGA calcola tutto il suo ciclo da solo e scambia solo i registri al fronte. Non ci sono
    giri, quindi non c'è nemmeno lo squilibrio per giro. Risultato: 4,48× con 2 µs, 3,36× con 10 µs (STIMATO;
-   il salto selettivo qui non aggiunge niente). Il punto da misurare è quanta logica va copiata sui nostri chip a k=8. RepCut riporta 3,81% su un SoC
+   il salto selettivo qui non aggiunge niente). [Superato: misurato 3,66× e 2,88× su Rocket grande, vedi in fondo.] Il punto da misurare è quanta logica va copiata sui nostri chip a k=8. RepCut riporta 3,81% su un SoC
    grande. Si misura gratis con il codice che c'è (coni di stato di `misura.py`).
 2. **Misurare lo scambio** (passo 3a del piano, già previsto). Decide fra il caso 2 µs e il caso 10 µs.
 3. **Divisione bilanciata per giro**: KaHyPar pesato sui cammini, il piano B della fase 1. Se togliesse tutto lo
@@ -162,6 +163,8 @@ grande.
 - Un controllo di (b), "memr su memoria presente", è vero per costruzione.
 
 **Velocità con D (STIMATO, `conti_velocita.py`; in D il salto selettivo non aiuta).** Il carico copiato è già dentro q.
+È la velocità di lr10 (calcolo 21,3 µs, Verilator 9,27 kHz) con lo squilibrio q misurato su Rocket: non è la velocità
+di Rocket.
 
 | chip | 2 µs a scambio | 10 µs a scambio |
 |---|---|---|
@@ -181,6 +184,8 @@ grande.
 **Ipotesi ancora aperte.**
 - Lo scambio costa 2-10 µs qualunque sia la sua dimensione, mentre qui sono circa 14.000 bit per ciclo.
 - Il lavoro si divide alla perfezione fra i core dentro ogni FPGA.
+- Il carico conta ogni operazione, registro e memoria come 1, senza larghezza: la memoria copiata (33,6% dei bit su
+  Rocket grande) non pesa su q, ma occupa spazio nell'FPGA.
 - Il Rocket a 32 core non è stato misurato: le maschere dei coni costerebbero circa 7 GB (STIMATO dal revisore),
   vicino al tetto della macchina.
 
@@ -207,3 +212,9 @@ grande.
   conclusioni: (1) D suppone i pezzi bilanciati; con lo squilibrio vero di KaHyPar a k=8 (4.437 contro 4.321, 1,027)
   D scende a 4,37× con 2 µs e 3,30× con 10 µs; (2) il limite alto degli intervalli usa il guadagno di k=256 con i giri
   di k=8, quindi è ottimista; la conclusione "sotto 3×" vale già con il limite basso.
+- Alternativa D (piano `PIANO-copia-D.md`): `plan-eng-review` + revisore esterno, giro 1 (1 CRITICO, 1 ALTO, 2 MEDIO,
+  4 BASSO, corretti), giro 2 PULITO (1 MEDIO, 2 BASSO, corretti). Codice `copia_d.py`: `review` full con gli
+  specialisti (testing, edge-case, manutenibilità, semplificazione, prestazioni, affidabilità, cross-cutting; gli altri
+  non applicabili): 0 CRITICO, 0 ALTO, 2 MEDIO (ordine delle scritture multiple mai provato, memoria per 32 core),
+  scritti come limiti. Revisore esterno sui risultati: PULITO (1 MEDIO: righe di D con il salto selettivo, corrette).
+  Revisore esterno sul rapporto: PULITO (1 MEDIO: passaggi vecchi su D da marcare come superati; 2 BASSO), corretti.
