@@ -42,6 +42,7 @@ multithread, cioè 3 × 9,27 kHz = 27,8 kHz (RIPORTATO da Parendi tab. 3, riga l
 Architettura, concorrenti, vincolo F2 (le 8 FPGA si parlano solo tramite la memoria dell'host, issue 819) e prezzi
 restano quelli del piano v3, sezioni "Cosa costruiamo", "Concorrenti", "Vincolo F2" e "Prezzi": sono fatti
 verificati in 4 giri di revisore e non cambiano. Cambiano i costi (sezione 7).
+Aggiunta del 16/12/2026: Lotus (MIT, stesso metodo nostro su 8 FPGA) e FireAxe in `CONCORRENTI-16-12.md`.
 
 ## 3. Cosa dipende da cosa, e perché
 
@@ -322,7 +323,7 @@ Mirco.
 | Runtime host per 8 FPGA, provato sul modello software | 10,5 g | come v3; parte gratis, mentre la fase 3 sintetizza |
 | SoC grande compilato su r7i.8xlarge (60 h) | 2,5 g | questa macchina ha 15 GB, ne servono 256; 60 h di macchina sono 2,5 giorni |
 | 20 sintesi in 4 macchine parallele | 7 g | 20 × 11 h / 4 macchine = 55 h di macchina (2,3 giorni); il resto è correggere |
-| Misura e confronto con Verilator, GEM e Parendi (30 h di f2.48xlarge) | 7 g | come v3 |
+| Misura e confronto con Verilator, GEM e Parendi (30 h di f2.48xlarge); Lotus e FireAxe con i numeri pubblicati | 7 g | come v3; Lotus aggiunto il 16/12 (`CONCORRENTI-16-12.md`), nessuna ora in più |
 | gstack e revisore | 2 g | **mancava nel v3** come riga a sé |
 
 **Costo:** 876,22 € stimato, tetto 1.435,79 € (`costi_v4.py`). **Catena (dal v3, con costo e tempo):**
