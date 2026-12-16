@@ -88,8 +88,9 @@ nav.open .dd{border-bottom:1px solid var(--line);padding:6px 0 10px}nav.open .dd
 .hero{position:relative;background:var(--paper);color:var(--ink);padding:150px 0 130px;min-height:min(94vh,900px);display:flex;align-items:center;overflow:hidden;isolation:isolate}
 .hero>.wrap{width:100%}
 .chip{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
-.hero .chip{-webkit-mask-image:radial-gradient(ellipse 52% 46% at 50% 30%,rgba(0,0,0,.06) 20%,#000 100%);mask-image:radial-gradient(ellipse 52% 46% at 50% 30%,rgba(0,0,0,.06) 20%,#000 100%)}
-.final .chip{z-index:-1;-webkit-mask-image:radial-gradient(ellipse 46% 48% at 50% 50%,rgba(0,0,0,.06) 20%,#000 100%);mask-image:radial-gradient(ellipse 46% 48% at 50% 50%,rgba(0,0,0,.06) 20%,#000 100%)}
+.hero .chip{-webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 46%,transparent 55%,#000 100%);mask-image:radial-gradient(ellipse 62% 58% at 50% 46%,transparent 55%,#000 100%)}
+.final .chip{z-index:-1;-webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,transparent 55%,#000 100%);mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,transparent 55%,#000 100%)}
+@media (max-width:640px){.hero .chip,.final .chip{-webkit-mask-image:none;mask-image:none}}
 .pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px 6px 6px;font-size:13.5px;color:var(--mute);transition:border-color .2s,box-shadow .2s;box-shadow:0 1px 2px rgba(15,26,31,.05)}
 .pill:hover{border-color:#b8c3c2;box-shadow:0 4px 14px -6px rgba(15,26,31,.2)}
 .pill b{white-space:nowrap;background:var(--blue-t);color:var(--blue2);font-weight:500;border-radius:999px;padding:2px 10px}
@@ -653,7 +654,7 @@ function chipBuild(cv, pal){
   const g = cv.getContext('2d');
   let W = 0, H = 0, blocks = [], layers = [], t0 = performance.now(), on = false, seedC = 11;
   const R = () => (seedC = (seedC * 16807) % 2147483647) / 2147483647;
-  const P = 26, NL = 4, BLK = 1.4, STEP = 1.7, DRAW = 1.5, GLOW = 1.4, HOLD = 3.2, FADE = 1.4;
+  const P = 26, NL = 4, BLK = pal.blocks === 0 ? 0 : 1.4, STEP = pal.step || 1.7, DRAW = pal.draw || 1.5, GLOW = 1.4, HOLD = pal.hold || 3.2, FADE = pal.fade || 1.4;
   const CYCLE = BLK + NL * STEP + DRAW + HOLD + FADE;
   function gen(){
     const cols = Math.max(4, Math.floor(W / P)), rows = Math.max(4, Math.floor(H / P));
@@ -662,10 +663,15 @@ function chipBuild(cv, pal){
       const w = 3 + Math.floor(R() * 7), h = 2 + Math.floor(R() * 5);
       if (R() < (pal.blocks ?? 1)) blocks.push({x: Math.floor(R() * (cols - w)) * P, y: Math.floor(R() * (rows - h)) * P, w: w * P, h: h * P, d: R() * .8});
     }
+    // keep the text clear: no line may cross the text blocks (padded) or the nav band
+    const cr = cv.getBoundingClientRect(), PAD = 28;
+    const keep = [...cv.parentElement.querySelectorAll(pal.keep || '.rv')].map(e => { const r = e.getBoundingClientRect(); return [r.left - cr.left - PAD, r.top - cr.top - PAD - 24, r.right - cr.left + PAD, r.bottom - cr.top + PAD]; });
+    if (pal.top) keep.push([-1e4, -1e4, 1e4, pal.top]);
+    const hits = (ax, ay, bx, by) => keep.some(([l, t, r, b]) => Math.max(ax, bx) >= l && Math.min(ax, bx) <= r && Math.max(ay, by) >= t && Math.min(ay, by) <= b);
     layers = [];
     for (let L = 0; L < NL; L++){
       const nets = [], n = Math.round(cols * rows / ((34 + L * 10) * (pal.sparse || 1)));
-      for (let k = 0; k < n; k++){
+      for (let k = 0, tries = 0; k < n && tries < n * 30; tries++){
         let x = Math.floor(R() * cols), y = Math.floor(R() * rows), horiz = (L % 2 === 0);
         const pts = [[x * P, y * P]], legs = 2 + Math.floor(R() * 3);
         let len = 0;
@@ -676,7 +682,10 @@ function chipBuild(cv, pal){
           len += Math.abs(nx - px) + Math.abs(ny - py);
           pts.push([nx, ny]); horiz = !horiz;
         }
-        if (len > 0) nets.push({pts, len, d: R() * (STEP - .3)});
+        for (const q of pts){ q[0] += .5; q[1] += .5; }
+        let bad = false;
+        for (let j = 1; j < pts.length && !bad; j++) bad = hits(pts[j - 1][0], pts[j - 1][1], pts[j][0], pts[j][1]);
+        if (len > 0 && !bad){ nets.push({pts, len, d: R() * (STEP - .3)}); k++; }
       }
       layers.push(nets);
     }
@@ -719,6 +728,7 @@ function chipBuild(cv, pal){
           g.strokeStyle = pal.hot; path(n.pts, n.len * p);
           g.globalAlpha = fade;
         }
+        if (pal.plain) continue;
         if (p < 1){ g.fillStyle = pal.hot; g.beginPath(); g.arc(head[0], head[1], 2.2, 0, 7); g.fill(); }
         else { g.fillStyle = glow > 0 ? pal.hot : pal.via[L]; const e = n.pts[n.pts.length - 1], s0 = n.pts[0]; g.fillRect(e[0] - 2, e[1] - 2, 4, 4); g.fillRect(s0[0] - 2, s0[1] - 2, 4, 4); }
       }
@@ -734,20 +744,17 @@ function chipBuild(cv, pal){
     raf = requestAnimationFrame(loop);
   }
   new ResizeObserver(size).observe(cv);
+  if (document.fonts) document.fonts.ready.then(size);
   new IntersectionObserver(es => es.forEach(e => { const was = on; on = e.isIntersecting; if (on && !was && pal.restart && performance.now() - t0 > 400) { t0 = performance.now(); last = -1; } if (on && !reduce && !raf) raf = requestAnimationFrame(loop); })).observe(cv);
 }
-chipBuild(document.getElementById('hchip'), {
-  sparse:1.9, blocks:.7, hotA:.7,
-  block:'rgba(15,26,31,.22)', blockFill:'rgba(15,26,31,.03)', hot:'#2F64F0',
-  layer:['rgba(15,26,31,.13)','rgba(29,78,216,.18)','rgba(15,26,31,.10)','rgba(29,78,216,.14)'],
-  via:['rgba(15,26,31,.28)','rgba(29,78,216,.4)','rgba(15,26,31,.22)','rgba(29,78,216,.35)'], w:[1,1.2,1.6,2]
-});
-chipBuild(document.getElementById('fchip'), {
-  restart:true, sparse:1.6, blocks:.7, hotA:.7,
-  block:'rgba(15,26,31,.22)', blockFill:'rgba(15,26,31,.03)', hot:'#2F64F0',
-  layer:['rgba(15,26,31,.13)','rgba(29,78,216,.18)','rgba(15,26,31,.10)','rgba(29,78,216,.14)'],
-  via:['rgba(15,26,31,.28)','rgba(29,78,216,.4)','rgba(15,26,31,.22)','rgba(29,78,216,.35)'], w:[1,1.2,1.6,2]
-});
+const thin = {
+  plain:true, blocks:0, sparse:8, hotA:1, step:2.8, draw:3.2, hold:4, fade:2.4,
+  block:'rgba(0,0,0,0)', blockFill:'rgba(0,0,0,0)', hot:'rgba(15,26,31,.12)',
+  layer:['rgba(15,26,31,.075)','rgba(15,26,31,.075)','rgba(15,26,31,.075)','rgba(15,26,31,.075)'],
+  via:['rgba(0,0,0,0)','rgba(0,0,0,0)','rgba(0,0,0,0)','rgba(0,0,0,0)'], w:[1,1,1,1]
+};
+chipBuild(document.getElementById('hchip'), Object.assign({top:84}, thin));
+chipBuild(document.getElementById('fchip'), Object.assign({restart:true}, thin));
 
 /* bit-exact ticker */
 const hb = document.getElementById('hashes');
