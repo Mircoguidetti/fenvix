@@ -1,7 +1,8 @@
 """Ordinatore in fila, solo per le prove (LEGALIZZAZIONE.md §3, DL3).
 
 Mette tutte le istruzioni FNX-W in un solo core, nell'ordine della lista, con le attese giuste (`NOP` fino a quando
-gli argomenti sono visibili, latenza L); un registro si riusa dopo l'ultima lettura del suo valore; alla fine scrive i `next` dei registri FNX-IR con
+gli argomenti sono visibili, latenza L); un registro si riusa dopo l'ultima lettura
+del suo valore; alla fine scrive i `next` dei registri FNX-IR con
 una copia (`OR r, x, x`) nel registro fisso dello stato. Rispetta i legami di L14: tutte le `LLD` sono prima delle
 `LST` (la legalizzazione le mette alla fine), tutte le letture dello stato sono prima delle scritture dei `next`,
 le uscite e lo stato tengono il loro registro fino a fine Vcycle. Il risultato è un programma per `modello_rif.py`.

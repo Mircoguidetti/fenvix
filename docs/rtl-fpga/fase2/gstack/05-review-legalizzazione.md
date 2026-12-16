@@ -31,3 +31,19 @@ Rocket interi con un suo valutatore, 0 differenze).
 
 Dopo le correzioni (MISURATO, `risultati/legalizzazione.txt`): 7 prove (601 programmi), 27 guasti tutti presi,
 33 casi della fase 1 uguali (F_LARGO saltato, atteso). Le correzioni vanno a un revisore nuovo (giro 2).
+
+## Giro 2 (passata completa sulle correzioni `e3c8d97..b8230cd`, 10 specialisti + audit, e revisore esterno nuovo)
+Pre-Landing Review: **0 CRITICAL**, 4 INFORMATIONAL. Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 1 MEDIO,
+2 BASSI (25.000 circuiti casuali suoi, 0 differenze; memorie al confine eseguite, uguali).
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | esterno MEDIO + testing | 7 piegature di costanti (`FSHR`, `SRA`, `SLICE`, `SLTU`, `AND` di costanti, `MUX` con rami uguali, `LST` con abilitazione 0) si potevano rompere senza che una prova lo vedesse | prova nuova con 1.500 circuiti a caso salvata in `test_legalizza.py`; 12 guasti nuovi sulle piegature, tutti presi (39 in tutto) |
+| 2 | esterno BASSO | L13 non elencava `SLTU` di costanti, `AND`/`OR`/`XOR`/`SEQ` di costanti, `memw` con abilitazione 0 | L13 completo |
+| 3 | esterno BASSO + testing | il piano metteva le memorie al confine fra i programmi eseguiti, ma la prova controlla solo accetta/rifiuta | testo corretto |
+| 4 | testing | il controllo di `in_fila` sulle memorie insieme oltre 32.768 parole senza prova | prova nuova |
+| 5 | maintainability | due righe oltre 120 caratteri | spezzate |
+| — | gli altri specialisti | NO FINDINGS | — |
+
+Dopo le correzioni (MISURATO, `risultati/legalizzazione.txt`): 8 prove (2.101 programmi), 39 guasti tutti presi,
+33 casi della fase 1 uguali (F_LARGO saltato, atteso). Le correzioni vanno a un revisore nuovo (giro 3).

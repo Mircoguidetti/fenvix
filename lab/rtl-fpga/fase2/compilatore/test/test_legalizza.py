@@ -153,6 +153,17 @@ def prova_costanti():
             assert not ok and 'più di 32.768' in str(e), (w, P, e)
         else:
             assert ok, f'memoria {P} × {w} bit accettata'
+    # due memorie che insieme non stanno in un core: l'ordinatore in fila si ferma con il suo errore
+    f = nuovo()
+    for k in range(2):
+        m = f.memoria(f'm{k}', 16, 20000, f'm{k}')
+        f.uscita(f'q{k}', f.op('memr', 16, [m, f.ingresso(f'a{k}', 16)]))
+    try:
+        in_fila.in_fila(LEG.legalizza(f), tab=TAB)
+    except in_fila.ErroreInFila as e:
+        assert 'più di 32.768' in str(e)
+    else:
+        raise AssertionError('memorie oltre 32.768 parole accettate da in_fila')
     f = binaria('divu', 8)
     try:
         LEG.legalizza(f)
@@ -239,6 +250,85 @@ def prova_next_dopo_le_letture():
         pass
     else:
         raise AssertionError('next scritto prima della lettura non preso')
+
+
+def circuito_a_caso(r):
+    """un circuito FNX-IR a caso: tutte le operazioni tranne la divisione, molte costanti (piegature di L13),
+    argomenti uguali, registri, memorie (anche con abilitazione costante)."""
+    f = nuovo()
+    pool = []                                   # (id, larghezza)
+    for k in range(r.randint(1, 3)):
+        w = r.choice([1, 3, 8, 16, 17, 33])
+        pool.append((f.ingresso(f'i{k}', w), w))
+    regs = []
+    for k in range(r.randint(0, 2)):
+        w = r.choice([1, 5, 16, 20])
+        x = f.registro(f'r{k}', w, r.getrandbits(w))
+        regs.append((x, w))
+        pool.append((x, w))
+
+    def costante(w):
+        return f.op('const', w, [], [r.choice([0, 1, (1 << w) - 1, 1 << (w - 1), r.getrandbits(w)])])
+
+    def di(w):
+        """un valore largo w preso dal pool (tagliato o allungato) o una costante."""
+        if r.random() < 0.3:
+            return costante(w)
+        x, wx = r.choice(pool)
+        if wx == w:
+            return x
+        if wx > w:
+            return f.op('extract', w, [x], [r.randint(0, wx - w)])
+        return f.op('concat', w, [costante(w - wx), x])
+    mems = []
+    for k in range(r.randint(0, 1)):
+        w, P = r.choice([(1, 2), (16, 5), (20, 4), (33, 3)])
+        mems.append((f.memoria(f'm{k}', w, P, f'm{k}'), w, P))
+    for _ in range(r.randint(3, 12)):
+        nome = r.choice(['and', 'or', 'xor', 'add', 'sub', 'mul', 'shl', 'shru', 'shrs', 'mux', 'extract',
+                         'concat', 'repl'] + CONFRONTI + (['memr'] if mems else []))
+        w = r.choice([1, 2, 7, 16, 17, 31, 40])
+        if nome in CONFRONTI:
+            a = di(w)
+            x = f.op(nome, 1, [a, a if r.random() < 0.2 else di(w)])
+            w = 1
+        elif nome in ('and', 'or', 'xor', 'add', 'sub', 'mul'):
+            a = di(w)
+            x = f.op(nome, w, [a, a if r.random() < 0.2 else di(w)])
+        elif nome in ('shl', 'shru', 'shrs'):
+            x = f.op(nome, w, [di(w), di(r.choice([1, 3, 6, 17]))])
+        elif nome == 'mux':
+            a = di(w)
+            x = f.op('mux', w, [di(1), a, a if r.random() < 0.2 else di(w)])
+        elif nome == 'extract':
+            src = r.choice([w, w + 5, w + 20])
+            x = f.op('extract', w, [di(src)], [src - w])
+        elif nome == 'concat':
+            w1 = r.randint(1, 20)
+            x = f.op('concat', w + w1, [di(w), di(w1)])
+            w = w + w1
+        elif nome == 'repl':
+            x = f.op('repl', 2 * w, [di(w)])
+            w = 2 * w
+        else:
+            m, w, P = r.choice(mems)
+            x = f.op('memr', w, [m, di(r.choice([1, 2, 3, 16]))])
+        pool.append((x, w))
+    for x, w in regs:
+        f.prossimo(x, di(w))
+    for m, w, P in mems:
+        for _ in range(r.randint(0, 3)):
+            en = costante(1) if r.random() < 0.3 else di(1)
+            f.scrivi(m, en, di(r.choice([1, 2, 3, 16])), di(w))
+    for k, (x, w) in enumerate(r.sample(pool, min(len(pool), 4))):
+        f.uscita(f'o{k}', x)
+    return f
+
+
+def prova_circuiti_a_caso():
+    r = random.Random(11)
+    for _ in range(1500):
+        confronta(circuito_a_caso(r), cicli=6)
 
 
 if __name__ == '__main__':

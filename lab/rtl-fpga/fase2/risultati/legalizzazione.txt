@@ -1,7 +1,7 @@
-# Legalizzazione: prove e conteggi (MISURATO, 16/12/2026 03:33 UTC, dopo la review giro 1, partenza e3c8d97 + correzioni)
+# Legalizzazione: prove e conteggi (MISURATO, 16/12/2026 03:40 UTC, dopo la review giro 2, partenza b8230cd + correzioni)
 
 $ python3 test/test_legalizza.py
-test_legalizza: 7 prove passate
+test_legalizza: 8 prove passate
 
 $ python3 test/test_guasti_legalizza.py
 preso     riporto perso nella somma
@@ -30,8 +30,20 @@ preso     concat al rovescio
 preso     eq solo sulla prima parola
 preso     memoria troppo grande accettata
 preso     P = 2^wA - 1 senza controllo
+preso     AND di costanti
+preso     OR di costanti
+preso     XOR di costanti
+preso     SHL di costante
+preso     SHR di costante
+preso     SRA di costante senza segno
+preso     FSHR di costanti
+preso     SLICE di costante senza maschera
+preso     SEQ di costanti
+preso     SLTU di costanti
+preso     MUX con rami uguali
+preso     LST saltata con abilitazione 1
 preso     ule come uge
-test_guasti_legalizza: 27 guasti, tutti presi
+test_guasti_legalizza: 39 guasti, tutti presi
 
 $ python3 test/test_casi_fase1.py --cicli 300
 F_LAT0    : 300 cicli uguali, 3 operazioni, 4 istruzioni, 0 registri, 1 memorie

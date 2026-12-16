@@ -9,10 +9,11 @@ ogni scelta tecnica passa da gstack prima di essere applicata).
   variabile (nessuno con quantità costante: CIRCT le scrive già come `extract`/`concat`); 2 `mul` con un argomento
   costante su 5 (Rocket grande).
 - MISURATO dopo il codice (`lab/rtl-fpga/fase2/risultati/legalizzazione.txt`, codice in `lab/rtl-fpga/fase2/compilatore/`):
-  - `test_legalizza.py`, 7 prove: ogni operazione × 16 larghezze, spostamenti con 5 larghezze di s, registri, memorie,
-    costanti, memorie al confine di 32.768 parole, eseguiti nel modello di riferimento e uguali all'interprete a ogni
-    ciclo (601 programmi, più uno che deve fallire: il guasto "next prima della lettura");
-  - `test_guasti_legalizza.py`: 27 guasti messi apposta, tutti presi;
+  - `test_legalizza.py`, 8 prove: ogni operazione × 16 larghezze, spostamenti con 5 larghezze di s, registri, memorie,
+    costanti, 1.500 circuiti a caso (tutte le operazioni, molte costanti), eseguiti nel modello di riferimento e uguali
+    all'interprete a ogni ciclo (2.101 programmi, più uno che deve fallire: il guasto "next prima della lettura");
+    in più i controlli di misura delle memorie (32.768 parole: legalizzazione e ordinatore in fila);
+  - `test_guasti_legalizza.py`: 39 guasti messi apposta, tutti presi;
   - `test_casi_fase1.py`: i 27 progetti di `test_memorie.py` e i 7 di `test_operazioni.py` (senza divisione) uguali
     all'interprete per 300 cicli, tranne `F_LARGO` (registro da 20.000 bit: 1.250 parole di stato più 1.250 del
     `next` non stanno nei 2.048 registri di un core solo; si prova con più core in M-GEN);
@@ -136,8 +137,9 @@ passo dell'ordine (T3 passo 4), non per questo passo: qui si scrive solo nella f
 calcolano con `ops.py` della fase 1 e diventano `const`), `and` con 0 o con tutti 1, `or` con 0, `xor` con 0,
 `mux` con condizione costante, valori uguali riusati (stessa operazione con stessi argomenti); in più, a livello di
 parola: `or` con tutti 1 → tutti 1; `x and x`, `x or x` → x; `x xor x` → 0; `SEQ x x` → 1; `MUX` con i due rami
-uguali → il ramo; `FSHR` con una parola 0 → `SHR`/`SHL`; `SHL`/`SHR`/`SRA`/`SLICE`/`FSHR` di costanti calcolati
-(una riga di Python ciascuno, provati dalle prove e da 3 guasti). Nient'altro in v1 (il resto è la voce C della
+uguali → il ramo; `FSHR` con una parola 0 → `SHR`/`SHL`; `AND`/`OR`/`XOR`/`SEQ`/`SLTU`/`SHL`/`SHR`/`SRA`/`SLICE`/
+`FSHR` di costanti calcolati (una riga di Python ciascuno); `memw` con abilitazione costante 0 tolta. Ognuna ha un
+guasto in `test_guasti_legalizza.py` preso dalle prove (soprattutto dai 1.500 circuiti a caso). Nient'altro in v1 (il resto è la voce C della
 catena).
 
 ## 3. Prove (regola: nessuna prova senza un errore che prenderebbe)

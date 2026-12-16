@@ -43,6 +43,18 @@ GUASTI = {
     'eq solo sulla prima parola': ("r = e if r is None else self.AND(r, e)", "r = e if r is None else r"),
     'memoria troppo grande accettata': ("if d['profondita'] * n > 32768:", "if d['profondita'] * n > 32769:"),
     'P = 2^wA - 1 senza controllo': ("        if P < (1 << wA):\n", "        if P < (1 << wA) - 1:\n"),
+    'AND di costanti': ("return self.k(ka & kb)", "return self.k(ka | kb)"),
+    'OR di costanti': ("return self.k(ka | kb)\n        if ka == 0", "return self.k(ka & kb)\n        if ka == 0"),
+    'XOR di costanti': ("return self.k(ka ^ kb)", "return self.k(ka | kb)"),
+    'SHL di costante': ("return self.k(ka << k)", "return self.k(ka << (k + 1))"),
+    'SHR di costante': ("return self.k(ka >> k)", "return self.k(ka >> (k + 1))"),
+    'SRA di costante senza segno': ("return self.k(s >> k)", "return self.k(ka >> k)"),
+    'FSHR di costanti': ("return self.k(((kb << 16) | ka) >> k)", "return self.k(((kb << 16) | ka) >> (k + 1))"),
+    'SLICE di costante senza maschera': ("return self.k((ka >> lo) & ((1 << w) - 1))", "return self.k(ka >> lo)"),
+    'SEQ di costanti': ("return self.k(1 if ka == kb else 0)", "return self.k(1 if ka != kb else 0)"),
+    'SLTU di costanti': ("return self.k(1 if ka < kb else 0)", "return self.k(1 if ka <= kb else 0)"),
+    'MUX con rami uguali': ("        if a == b:\n            return a\n        return self.emetti('MUX'", "        if a == b:\n            return self.Z\n        return self.emetti('MUX'"),
+    'LST saltata con abilitazione 1': ("if self.cv(e) == 0:", "if self.cv(e) is not None:"),
     'ule come uge': ("return [self.NOT1(lt(b, a))]", "return [self.NOT1(lt(a, b))]"),
 }
 
