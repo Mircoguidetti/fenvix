@@ -577,6 +577,28 @@ def prova_lut_32_classi():
     tipo = {d['rd']: d['nome'] for d in W2.istr}
     assert all(tipo[radice[f'o{n}']] == 'LUT' for n, m in enumerate(lista) if m == fuori[-1]), info
     confronta(f, 4, 3, cicli=3, lut=True)
+    # la classe unisce i 24 ordini delle foglie: (x & y) | z scritto come OR(AND(x, y), z) (2 istruzioni, foglie in
+    # ordine z, x, y) e come AND(OR(x, z), OR(y, z)) (3 istruzioni, ordine x, z, y) dà due tavole e una classe sola, che
+    # toglie 1 + 1 + 2 + 2 = 6 istruzioni; con una voce vince su cinque coni (a & b) ^ c (5). Senza unire gli ordini
+    # le tavole della prima funzione toglierebbero 2 e 4 e vincerebbe la seconda.
+    f = T.nuovo()
+    for n in range(4):
+        x, y, z = (f.ingresso(f'{c}{n}', 16) for c in 'xyz')
+        if n < 2:
+            o = f.op('or', 16, [f.op('and', 16, [x, y]), z])
+        else:
+            o = f.op('and', 16, [f.op('or', 16, [x, z]), f.op('or', 16, [y, z])])
+        f.uscita(f'a{n}', o)
+    for n in range(5):
+        a, b, c = (f.ingresso(f'{m}b{n}', 16) for m in 'abc')
+        f.uscita(f'b{n}', f.op('xor', 16, [f.op('and', 16, [a, b]), c]))
+    W = T.LEG.legalizza(f)
+    prod = {d['rd']: k for k, d in enumerate(W.istr)}
+    tavole = {LT.tavola(W, prod, k, fo) for k, (_d, fo) in LT.trova_coni(W).items()}
+    assert len(tavole) == 3, tavole                 # 2 tavole per la prima funzione, 1 per la seconda
+    W2, info = LT.fondi(W, voci=1)
+    assert (info['classi'], info['istruzioni_tolte']) == (2, 6), info
+    confronta(f, 2, 3, cicli=3, lut=True)
 
 
 def prova_scegli_k():

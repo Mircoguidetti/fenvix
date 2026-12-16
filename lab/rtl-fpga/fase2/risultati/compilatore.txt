@@ -1,4 +1,4 @@
-# Compilatore dentro una FPGA: prove (MISURATO, 16/12/2026 11:27 UTC, codice C5 con le correzioni dei giri 1, 2 e 3 della revisione C5)
+# Compilatore dentro una FPGA: prove (MISURATO, 16/12/2026 11:53 UTC, codice C5 con le correzioni dei giri 1-4 della revisione C5; test_compila_fase1 del giro 3: lut.py non è cambiato dopo, solo le prove)
 
 $ venv/python test/test_compila.py
 circuiti a caso: 78 alberi bilanciati (C5a) nei 748 con il bilanciamento, 286 coni fusi (C5) nei 748 con la LUT
@@ -73,9 +73,10 @@ preso     LUT: seconda passata accettata
 preso     LUT: cono senza foglie accettato
 preso     LUT: nessuna voce accettata
 preso     LUT: origine di chi chiama cambiata
+preso     LUT: ordini delle foglie non uniti
 preso     LUT: tabella non scritta nei core
 preso     ordine di arrivo ignorato
-test_guasti_compila: 69 guasti, tutti presi
+test_guasti_compila: 70 guasti, tutti presi
 uscita 0
 
 $ venv/python test/test_compila_fase1.py --cicli 100

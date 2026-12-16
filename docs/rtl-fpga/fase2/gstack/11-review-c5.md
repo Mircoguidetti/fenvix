@@ -61,3 +61,18 @@ LUT (19.472 coni fusi), tutti uguali all'interprete; ogni numero di "C5 fatto"; 
 
 Dopo le correzioni (MISURATO, `risultati/compilatore.txt`): 17 prove, **69 guasti presi**, fase 1 35 casi e 275
 compilazioni uguali (136 con la LUT, 510 coni fusi). Le correzioni vanno a un revisore nuovo (giro 4).
+
+## Giro 4 (passata completa sul diff `8c2df36..60475c6`, specialisti e revisore esterno nuovi)
+Pre-Landing Review: **0 CRITICAL**, 2 BASSI (INFORMATIONAL). Revisore esterno: **PULITO**, 0 rilievi. Rifatti da loro:
+le tre prove (17, 69, 275), M-GEN grande (uguale al file), 9.400 compilazioni a caso con voci 1, 2, 3 e 32 (10.281
+coni fusi, nessuna differenza), ogni numero di "C5 fatto", le correzioni del giro 3 con i loro guasti; 32 guasti a mano
+(23 presi, 6 equivalenti, 3 senza effetto su un chiamante vero, più i 2 qui sotto).
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | specialisti (BASSO) | l'unione dei 24 ordini delle foglie in una classe non era provata: senza, Rocket piccolo avrebbe 62 classi e 2.555 istruzioni tolte invece di 52 e 2.621, e le prove restavano verdi | caso nuovo in `prova_lut_32_classi`: (x & y) \| z scritto in due modi (due tavole, una classe) contro un'altra classe, con una voce (6 tolte contro 5); guasto "ordini delle foglie non uniti" aggiunto: preso |
+| 2 | specialisti (BASSO) | `analisi/misura_bilancia_k.py` si fermava con un errore: `mgen` bilanciava sopra il bilanciamento dello script | lo script passa anche `--senza-bilancia`; rifatto su Rocket piccolo a k = 8: VCPL 2.827, come in `COMPILATORE.md` |
+
+Dopo le correzioni (MISURATO, `risultati/compilatore.txt`): 17 prove, **70 guasti presi**; `lut.py` non è cambiato in
+questo giro (solo prove e lo script di misura), quindi i casi della fase 1 del giro 3 valgono ancora. Le correzioni
+vanno a un revisore nuovo (giro 5).

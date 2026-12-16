@@ -139,6 +139,7 @@ GUASTI = {
     'LUT: cono senza foglie accettato': ('lut', "if len(dentro) > 1 and foglie:", "if len(dentro) > 1:"),
     'LUT: nessuna voce accettata': ('lut', "if not 1 <= voci <= VOCI:", "if not 0 <= voci <= VOCI:"),
     'LUT: origine di chi chiama cambiata': ('lut', "W2.origine = list(W.origine)", "W2.origine = W.origine"),
+    'LUT: ordini delle foglie non uniti': ('lut', "for p in ORDINI)", "for p in ORDINI[:1])"),
     'LUT: tabella non scritta nei core': ('compila', "'tabella': list(getattr(W, 'tabella', [0] * 32))",
                                           "'tabella': [0] * 32"),
     'ordine di arrivo ignorato': ('bilancia', "coda = [(prof.get(x, 0), next(ordine), x) for x in foglie]",
