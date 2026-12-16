@@ -24,9 +24,13 @@ def main():
     p.add_argument('--cicli', type=int, default=100)
     a = p.parse_args()
     righe, non_stanno, uguali = [], [], 0
+    alberi_tot, con_alberi = 0, 0
     with tempfile.TemporaryDirectory() as d:
         casi = TCF.casi_fase1(d)
         for j, (nome, f) in enumerate(casi):
+            alberi = TC.BIL.bilancia(TC.T.LEG.legalizza(f))[1]['alberi']   # quanti ne rifà C5a in questo caso
+            alberi_tot += alberi
+            con_alberi += alberi > 0
             for i, (k, L) in enumerate(TC.COMBINAZIONI):
                 bil = (i + j) % 2 == 1
                 try:
@@ -36,7 +40,8 @@ def main():
                     non_stanno.append((nome, k, L))
                     continue
                 uguali += 1
-                righe.append(f'{nome:10s} k={k} L={L:2d} bil={int(bil)}: {a.cicli} cicli uguali, VCPL {info["vcpl"]}, '
+                righe.append(f'{nome:10s} k={k} L={L:2d} bil={int(bil)} (alberi {alberi if bil else 0}): '
+                             f'{a.cicli} cicli uguali, VCPL {info["vcpl"]}, '
                              f'parole max {max(info["istruzioni"].values(), default=0)}, invii {info["invii"]}, '
                              f'copie {info["copie"]}, registri max {max(info["registri"].values(), default=0)}')
             if all((nome, k, L) in non_stanno for k, L in TC.COMBINAZIONI):   # si prova con più core
@@ -62,7 +67,7 @@ def main():
     if casi_mai:
         raise SystemExit(f'casi che non stanno con nessun k delle prove: {sorted(casi_mai)}')
     print(f'test_compila_fase1: {len(casi)} casi, {uguali} compilazioni uguali all\'interprete, '
-          f'{len(non_stanno)} che non stanno in k core: {non_stanno}')
+          f'{len(non_stanno)} che non stanno in k core: {non_stanno}; C5a: {alberi_tot} alberi in {con_alberi} casi')
 
 
 if __name__ == '__main__':

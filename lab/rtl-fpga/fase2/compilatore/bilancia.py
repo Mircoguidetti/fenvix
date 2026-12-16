@@ -98,5 +98,4 @@ def bilancia(W):
     for j, d in enumerate(nuove):
         if d['rd'] is not None:
             W2.origine[d['rd']] = ('istr', j)
-    profondita = max((p for p in prof.values() if p is not None), default=0)
-    return W2, {'alberi': alberi, 'istruzioni': len(nuove), 'cammino': profondita}
+    return W2, {'alberi': alberi, 'istruzioni': len(nuove)}

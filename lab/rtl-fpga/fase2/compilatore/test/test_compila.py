@@ -123,6 +123,26 @@ def prova_bilancia_diretta():
     foglie = sorted(x for d in ors for x in (d['a'], d['b']) if x not in {e['rd'] for e in ors})
     assert foglie == sorted([o1_, vi['c'], n1_, x3_]), (foglie, W.testo())   # o1 e n1 restano foglie
     confronta(f, 2, 3, bil=True)
+    f = T.nuovo()                                   # figlio letto anche come selettore di un MUX (campo c, non a o b)
+    a, b, c_, p, q = (f.ingresso(n, 1) for n in 'abcpq')
+    x = f.op('and', 1, [a, b])
+    f.uscita('y', f.op('and', 1, [x, c_]))
+    f.uscita('z', f.op('mux', 1, [x, p, q]))
+    W, info = BIL.bilancia(T.LEG.legalizza(f))
+    assert info['alberi'] == 0, info
+    confronta(f, 2, 3, bil=True)
+    for prima in (True, False):                     # costante come foglia: arriva a 0 come gli ingressi (C2), quindi
+        f = T.nuovo()                               # va con x0 e l'ADD resta in cima: cammino 2 (con la costante a 1
+        x0 = f.ingresso('x0', 16)                   # si mette l'ADD con x0 e il cammino è 3, MISURATO); le due
+        if prima:                                   # numerazioni cambiano l'ordine delle foglie a pari arrivo
+            c = f.op('const', 16, [], [0x1234])
+        lenta = f.op('add', 16, [f.ingresso('y', 16), f.ingresso('z', 16)])
+        if not prima:
+            c = f.op('const', 16, [], [0x1234])
+        f.uscita('o', f.op('or', 16, [f.op('or', 16, [lenta, c]), x0]))
+        W, info = BIL.bilancia(T.LEG.legalizza(f))
+        assert (_cammino(W), info['alberi']) == (2, 1), (prima, _cammino(W), info, W.testo())
+        confronta(f, 1, 3, bil=True)
 
 
 def prova_bordi():
@@ -274,6 +294,13 @@ def esegui(W, doc, prog, cicli=3):
     for _c in range(cicli):
         m.scrivi_ingressi({d['nome']: 1 for d in W.ingressi.values()})
         m.vcycle()
+
+
+def prova_scegli_k():
+    # C5a: il bordo della tolleranza (uguale a 1,05 volte il migliore: preso), il più piccolo vicino, un k solo
+    assert COMP.scegli_k({1: 105, 2: 100, 4: 100}) == 1
+    assert COMP.scegli_k({1: 106, 2: 103, 4: 100}) == 2
+    assert COMP.scegli_k({8: 7}) == 8
 
 
 def prova_regola_di_k():

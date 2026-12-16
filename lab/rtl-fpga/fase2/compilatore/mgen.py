@@ -1,6 +1,7 @@
 """Traguardo M-GEN (PROGETTO-fase2, "Ordine dei lavori"; COMPILATORE.md §3): un chip FNX-IR legalizzato, con gli
 alberi bilanciati (C5a, `--senza-bilancia` per toglierli), compilato con il k scelto da `compila` (C5a: il più piccolo
-con VCPL al più 1,05 volte il migliore fino a `--k-max`), scritto su file (JSON + binario, ISA §8), riletto ed eseguito nel modello Python di riferimento,
+con VCPL al più 1,05 volte il migliore fino a `--k-max`), scritto su file (JSON + binario, ISA §8), riletto ed
+eseguito nel modello Python di riferimento,
 uguale all'interprete della fase 1 a ogni ciclo (uscite, registri, memorie, copie).
 
 Ingressi come `fase1/prova_rocket.py`: `reset` alto nei primi 20 cicli e di nuovo per 20 cicli a metà prova, gli

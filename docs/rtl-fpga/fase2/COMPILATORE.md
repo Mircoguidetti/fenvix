@@ -43,10 +43,11 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
   elementi; 79 nel grande, anche 128: MISURATO sull'MLIR di firtool, `fase2/risultati/misura-array.txt`), e
   convertendoli l'avviso non scatta.
 - **C5a fatto (MISURATO, 16/12; `compilatore/bilancia.py`, regola di k in `compila.py`; `fase2/risultati/
-  compilatore.txt`, `m-gen.txt`, `c5a-numerazione.txt`):** `test_compila.py` 13 prove (nuove: bilanciamento diretto,
-  regola di k; i 1.500 circuiti a caso con il bilanciamento a giri alterni, 78 alberi rifatti); `test_guasti_compila.py`
-  37 guasti presi (nuovi: 5 in `bilancia.py`, 2 nella regola di k); casi della fase 1: 35 casi, 275 compilazioni
-  uguali all'interprete, metà con il bilanciamento. Cammino critico 88 (piccolo) e 125 (grande), come la misura.
+  compilatore.txt`, `m-gen.txt`, `c5a-numerazione.txt`):** `test_compila.py` 14 prove (nuove: bilanciamento diretto,
+  bordo della regola di k, regola di k; i 1.500 circuiti a caso con il bilanciamento a giri alterni, 78 alberi
+  rifatti); `test_guasti_compila.py` 40 guasti presi (nuovi: 7 in `bilancia.py`, 3 nella regola di k); casi della
+  fase 1: 35 casi, 275 compilazioni uguali all'interprete, metà con il bilanciamento (ma solo 13 casi hanno alberi da
+  rifare, 31 in tutto: la prova vera del bilanciamento sono i circuiti a caso, le prove dirette e Rocket). Cammino critico 88 (piccolo) e 125 (grande), come la misura.
   **M-GEN:** Rocket piccolo k = 128, VCPL **1.616** (4,8 volte meno di 7.729; rapporto con il cammino × L 1,31),
   300 cicli uguali; **Rocket grande** (FNX-IR con C0) k = 128, VCPL **1.918** (rapporto 1,10), 100 cicli uguali
   all'interprete, compilazione 107 s. La regola di k compila tutti i k fino a 256: 75 s sul piccolo.
@@ -237,8 +238,10 @@ da 547 a 541. Fa più della LUT sul cammino (128 e 133) e non cambia il numero d
   270), VCPL 1.687. Il pezzo più grande è la voce C della sezione 5
   (calendario con priorità che tiene conto della rete); la voce D (divisione che tiene il cammino in un core) chiude al
   più gli invii. Non la LUT.
-- **Scelta di k:** oggi `compila` prende il k più piccolo che sta. Dopo C5a: si compilano i k della serie fino ai core
-  della FPGA e si tiene il più piccolo con VCPL al più 1,05 volte il VCPL migliore trovato (su Rocket piccolo: k = 32)
+- **Scelta di k:** prima di C5a `compila` prendeva il k più piccolo che sta. Dopo C5a (fatto, `compila.scegli_k`):
+  si compilano i k della serie fino ai core della FPGA (256, `compila.K_MAX`) e si tiene il più piccolo con VCPL al più
+  1,05 volte il VCPL migliore trovato (su Rocket piccolo la misura del piano dava k = 32; con `bilancia.py` esce
+  k = 128, vedi "C5a fatto" in cima)
   (*deciso da Claude, da rivedere*; prima regola "10% dal cammino × L" tolta: non si raggiunge mai, rilievo del giro 3).
 - **Prove:** 1.500 circuiti a caso con il bilanciamento a turno, uguali all'interprete; prove dirette (catena di 64
   `OR` → profondità 6; foglie che arrivano in tempi diversi; figlio usato due volte non preso; `next` o uscita come

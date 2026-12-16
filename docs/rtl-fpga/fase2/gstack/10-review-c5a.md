@@ -1,0 +1,31 @@
+# gstack review (full, --all-specialists): C5a, alberi bilanciati e scelta di k
+
+- Skill: gstack `review` 1.111.7.0, "full review" con `--all-specialists`, 16/12/2026 (log
+  `d07df2ea-a837-4217-a441-f645b3f01190`). Diff `af5666e..ba069f5`: `compilatore/bilancia.py` (nuovo), `compila.py`
+  (k fino a 256, il più piccolo con VCPL ≤ 1,05 × il migliore), `mgen.py`, prove, risultati, `COMPILATORE.md`.
+- Specialisti in due agenti: A (checklist, testing, testing-reliability, reliability, state-machines, targeted,
+  security), B (checklist, maintainability, performance, api-contract, simplification, cross-cutting, data-migration).
+  Codex non installato: revisore esterno = istanza nuova di Claude (solo file e domanda).
+- Approvazioni dentro la skill: *deciso da Claude, da rivedere*; nessuna rientra nei casi 1-5.
+
+## Giro 1
+Pre-Landing Review: **0 CRITICAL** (A: 4 INFORMATIONAL; B: 3 INFORMATIONAL). Revisore esterno: **PULITO**, 0 CRITICI,
+0 ALTI, 0 MEDI, 1 BASSO. Rifatti da loro: 40.000 FNX-W a caso con un valutatore loro (31.000 alberi, nessuna
+differenza), 3.000 circuiti a caso con k e L a caso (2.111 alberi), profondità uguale al limite esatto
+⌈log2 Σ 2^arrivo⌉ su 2.120 alberi a caso e su tutti gli alberi di Rocket piccolo (731) e grande (1.954); M-GEN piccolo e
+grande, i comandi di `c5a-numerazione.txt`, le tre prove: tutto uguale ai file.
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | esterno (BASSO), B | `compilatore.txt` diceva "nei 752", il codice stampa 748 | file rifatto dal codice |
+| 2 | A | guasto "usi contati solo da a e b" (selettore di MUX, riporto, pred di LST) non preso; circuito minimo che lo prende | circuito aggiunto a `prova_bilancia_diretta`, guasto aggiunto: preso |
+| 3 | A | guasto "< invece di <=" sulla tolleranza non preso | regola spostata in `compila.scegli_k`; `prova_scegli_k` con il bordo esatto (105 contro 100); guasto aggiunto: preso |
+| 4 | A | guasto "SET con profondità 1" non preso | caso con una costante e un ADD fra le foglie, nelle due numerazioni (cammino 2 contro 3 con il guasto, MISURATO); guasto aggiunto: preso (la prima versione del caso non lo prendeva, trovato da `test_guasti_compila.py`) |
+| 5 | A | `info['cammino']` di `bilancia` non contava le LST e nessuno lo usava | tolto |
+| 6 | A | nei casi della fase 1 il bilanciamento rifà pochi alberi (31 in 13 casi su 35) | il numero ora è stampato (`test_compila_fase1.py`) e scritto in `COMPILATORE.md` |
+| 7 | A | K_MAX da 2.048 a 256: un chip che vuole più di 256 core ora si ferma | scelta già dichiarata (*deciso da Claude, da rivedere*), `mgen --k-max` |
+| 8 | B | il testo della sezione C5a diceva ancora "oggi `compila` prende il k più piccolo" e "k = 32" | corretto (fatto, k = 128 con `bilancia.py`) |
+| 9 | B | k = 256 prende circa il 74% del tempo della regola e non vince su nessuno dei due Rocket | non cambiato: fermarsi quando il VCPL cresce non è nel piano e su chip più grandi k = 256 può vincere; il tempo (75 s e 107 s) è scritto |
+
+Dopo le correzioni (MISURATO, `risultati/compilatore.txt`): 14 prove, 40 guasti presi, fase 1 35 casi e 275
+compilazioni uguali (31 alberi in 13 casi). Le correzioni vanno a un revisore nuovo (giro 2).

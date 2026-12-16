@@ -20,7 +20,8 @@ from legalizza import CAMPI_REG  # noqa: E402
 
 R, P_MAX, URAM, W_MAX, NOP_MAX = 2048, 4096, 16384, 32768, 65535
 # C5a, scelta di k (deciso da Claude, da rivedere): k della serie fino a K_MAX, il più piccolo con VCPL al più
-# TOLLERANZA volte il migliore. K_MAX = 256: la potenza di 2 sotto i circa 400 core del caso prudente (PROGETTO-fase2 T1).
+# TOLLERANZA volte il migliore. K_MAX = 256: la potenza di 2 sotto i circa 400 core del caso prudente
+# (PROGETTO-fase2 T1).
 K_MAX, TOLLERANZA = 256, 1.05
 
 
@@ -132,6 +133,12 @@ def compila_k(W, k, L=14, tab=None, disposizione='migliore'):
     return doc, prog, info
 
 
+def scegli_k(vcpl, tolleranza=TOLLERANZA):
+    """C5a: dato {k: VCPL}, il k più piccolo con VCPL al più tolleranza volte il migliore."""
+    migliore = min(vcpl.values())
+    return min(k for k, v in vcpl.items() if v <= tolleranza * migliore)
+
+
 def compila(W, k=None, L=14, tab=None, disposizione='migliore', k_max=K_MAX, tolleranza=TOLLERANZA):
     if k is not None:
         return compila_k(W, k, L, tab, disposizione)
@@ -148,8 +155,7 @@ def compila(W, k=None, L=14, tab=None, disposizione='migliore', k_max=K_MAX, tol
         k *= 2
     if not provati:
         raise ErroreCompila(f'nessun k fino a {k_max} sta: {errori}')
-    migliore = min(r[2]['vcpl'] for r in provati.values())
-    k = min(k for k, r in provati.items() if r[2]['vcpl'] <= tolleranza * migliore)
+    k = scegli_k({k: r[2]['vcpl'] for k, r in provati.items()}, tolleranza)
     doc, prog, info = provati[k]
     info['scartati'] = errori
     info['provati'] = {k: r[2]['vcpl'] for k, r in sorted(provati.items())}
