@@ -1,0 +1,82 @@
+# gstack plan-eng-review: progetto tecnico della fase 2 (`docs/rtl-fpga/fase2/PROGETTO-fase2.md`), 16/12/2026
+
+- Skill: gstack `plan-eng-review` (gstack 1.111.7.0, non modificato), sessione `409-1797385811-df61df73`.
+- Bersaglio (scope gate): il piano `docs/rtl-fpga/fase2/PROGETTO-fase2.md`, commit `f6a56e7` (scelta B, nominato da
+  Claude secondo la regola del progetto "ogni passo passa da gstack"; deciso da Claude, da rivedere).
+- Revisore esterno della skill (Codex): non installato; seconda opinione = altra istanza di Claude (sotto).
+
+## Scope Challenge
+
+### A. Cosa c'è già, cosa minimo, complessità
+- Già fatto e riusato: interprete FNX-IR (riferimento, T5), divisore con KaHyPar (T3 passo 3, T7), banco con regola
+  P1 (T5), progetti di prova della fase 1 (T3-bis), `tetti_fase2.py` (definizione di efficienza, T8).
+- Complessità: file nuovi proposti circa 15 (compilatore 7 passi, modello C++ e Python, numeri, soglia, test, ISA.md,
+  debug), servizi nuovi 2 (compilatore, modello). Sopra la soglia (8 file / 2 servizi): domanda di struttura.
+  **Decisione `plan-eng-review-structure`: "Original arrangement"** (compilatore a passi + modello separato), perché
+  il contratto ISA è il confine con la fase 3 e il modello deve leggere solo il binario; la forma più piccola (modello
+  dentro il compilatore) mescola i due lati del contratto. Nessun taglio di funzioni. *Deciso da Claude, da rivedere.*
+- Ricerca (WebFetch, 16/12): Manticore (arXiv 2301.09413) per ISA, pipeline, BSP e compilatore; Parendi (arXiv
+  2403.04714) per la definizione di lr10; guida di selezione AMD UltraScale+ per la VU47P. [Layer 1]: si riusa lo
+  schema pubblicato di Manticore e il BSP; niente di nuovo nell'architettura del core.
+- TODOS.md: non esiste nel repo.
+
+### Reality rows
+| Premessa | Affermazione | Ricevuta | Esito |
+| --- | --- | --- | --- |
+| memorie | la più grande 64 KiB, una sola oltre 32 KiB | `lab/rtl-fpga/fase2/risultati/verifiche-16-12.txt` | vera (era in /tmp: ora salvata) |
+| contatori | perf non c'è, callgrind sì | stesso file, righe "Contatori" | vera (salvata) |
+| Manticore | 16 bit, 2.048 registri, 14 stadi, 32 LUT, 4.096 istruzioni | arXiv 2301.09413 §4.2, §5.1 (WebFetch) | RIPORTATO; "128 KiB" contraddice 16.384 × 16 = 32 KiB: segnato non chiarito |
+| lr10 | 97 core Rocket grandi su maglia | arXiv 2403.04714 sez. 6 | RIPORTATO |
+| x86 lr10 | 5,12 M per ciclo | `lab/rtl-fpga/dati/fase2_ingressi.csv` riga `soc,lr10` | vera |
+| efficienza Manticore | "4,81 in media" | `risultato_tetti_fase2.txt` riga 1: 6,29 media, 1,71 migliore | **falsa: corretta** |
+| traguardo | ≤ 4,81 / ≤ 4,22 | PIANO-v3 riga 59; `soglia_fase3.py` non esiste | **senza programma: T8 lo ricalcola** |
+
+unverified=1 (il "128 KiB" di Manticore, che non cambia la scelta: v1 usa 32 KiB).
+
+REALITY: premise-table finding 2 premesse corrette (efficienza Manticore, traguardo senza programma) PROGETTO-fase2.md:T8
+REALITY: already-done pass nessun codice di fase 2 nel repo (`ls lab/rtl-fpga/fase2` = solo risultati di oggi) lab/rtl-fpga/fase2
+REALITY: surface-check finding `soglia_fase3.py` citato dal piano non esiste PIANO-v3.md:55
+REALITY: binding-decisions pass sì di Mirco al test del debug (15/12, 18:05 UTC) e regole del progetto rispettate (0 €, strumenti non modificati) PROGETTO-fase2.md:Obiettivo
+REALITY: numbers finding efficienza media Manticore corretta (6,29), URAM stimati 960 con il conto scritto risultato_tetti_fase2.txt:1
+REALITY: deferred-asks pass il memo del debug chiede A poi B: A in T10, B con un suo piano dopo PROGETTO-fase2.md:T10
+REALITY: pr-count pass nessuna PR: si lavora sul ramo claude/agenti (regola del progetto) CLAUDE.md
+
+### C. Rilievi dello Scope Challenge (tutti accettati e già applicati al piano)
+1. [ALTO] (9/10) T8: "per Manticore vale 4,81 in media" è falso (6,29 media, 1,71 migliore). Corretto.
+2. [ALTO] (9/10) T8: traguardo 4,81/4,22 senza programma nel repo. Aggiunto `numeri/soglia.py` con la formula scritta;
+   se non torna con 4,81/4,22 si dice perché (prova rapida a mano: C = 3.184, f = 250 MHz dà 5,28 con 2 µs e 4,04 con
+   10 µs, quindi il piano v2 usava altre ipotesi: va chiarito nel passo dei numeri).
+3. [MEDIO] (8/10) T1: 128 KiB per core (4 URAM) lascia al più circa 240 core per FPGA, meno dei 398 dei conti. Ora
+   32 KiB (1 URAM) e la sola memoria più grande divisa su 2 core con i bit alti dell'indirizzo.
+4. [MEDIO] (8/10) Ricevute in /tmp: salvate nel repo (`fase2/risultati/verifiche-16-12.txt`, `prova_perf.c`).
+
+## 1. Architettura
+- Due forme (design-twice). **Forma A (scelta):** compilatore a passi (legalizza → LUT → dividi → ordina → registri →
+  invii → binario) + modello separato che legge solo binario e mappa dei nomi. **Forma B:** un unico "programmatore"
+  che fa divisione, ordine e invii insieme su un grafo con il tempo (come un ILP di scheduling), e un modello che
+  esegue il grafo ordinato invece del binario. A nasconde di più dietro un'interfaccia piccola (il binario è il
+  contratto con la fase 3; il modello non vede il compilatore); B è più potente ma lega modello e compilatore e non
+  prova il contratto. Scelta A.
+- Bandierine: (6) "due modi per una cosa" — modello C++ e Python: il Python è solo riferimento per i test piccoli e
+  le due versioni si confrontano fra loro sugli stessi binari (aggiunto implicitamente da T3-bis: se differiscono, la
+  prova si ferma). (8) "lista copiata a mano" — l'elenco delle istruzioni vive in `ISA.md` e nel codice: il codice
+  dell'assemblatore e del modello si genera dalla stessa tabella (da fare nel passo ISA). Nessuna altra bandierina.
+- Un guasto realistico per strada nuova: un registro riusato prima che l'ultima lettura arrivi (latenza L): lo prende
+  T3-bis con L = 14 e il caso rotto di proposito.
+- Diagramma: aggiunto in T2.
+
+## 2. Qualità del codice
+- Struttura `fase2/compilatore`, `fase2/modello`, `fase2/numeri`: chiara. Riuso: `fnxir` della fase 1 come libreria,
+  nessuna copia. Errori: ogni caso non coperto ferma con un messaggio (come la fase 1). Nessun rilievo.
+
+## 3. Prove
+- Aggiunta T3-bis (prove di ogni passo contro l'interprete, casi rotti di proposito, k e L diversi).
+- Framework: script Python come in fase 1 (nessun pytest nel repo). Nessun rilievo oltre a T3-bis.
+
+## 4. Prestazioni
+- Modello C++ sul Rocket a 64 core: 1,5 M operazioni FNX-IR diventano qualche milione di istruzioni per ciclo RTL
+  (STIMATO); a 10^8 istruzioni al secondo sono decine di cicli RTL al secondo: bastano per 300 cicli. Memoria: il
+  confronto con l'interprete senza i due Verilator sta sotto il tetto (la fase 1 usava 10,23 GB con i due Verilator).
+- Rischio T7 (divisione k = 8 a 64 core sopra il tetto): scritto nel piano con piano B.
+
+## Revisore esterno (seconda opinione, istanza nuova): vedi sotto

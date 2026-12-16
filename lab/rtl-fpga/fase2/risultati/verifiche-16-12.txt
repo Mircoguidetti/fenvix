@@ -1,0 +1,11 @@
+# Verifiche del 16/12/2026 per il progetto della fase 2 (MISURATO su questa macchina)
+## Memorie dei chip (righe 'mem' di FNX-IR: nome, larghezza, profondità), dalle prove rifatte il 16/12
+Rocket piccolo:
+  memorie 41 ; la più grande ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0 32x2048 = 65536 bit; totale 205154 bit
+Rocket grande:
+  memorie 87 ; la più grande mem/srams/mem 64x8192 = 524288 bit; totale 848008 bit
+Rocket grande, memorie oltre 32 KiB (262144 bit):
+  mem/srams/mem 64x8192
+## Contatori della CPU
+perf_event_open(PERF_COUNT_HW_INSTRUCTIONS): perf_event_open: No such file or directory
+valgrind: valgrind-3.22.0; callgrind su /tmp/pe/t (ciclo C di 10^6 giri): Collected : 251529

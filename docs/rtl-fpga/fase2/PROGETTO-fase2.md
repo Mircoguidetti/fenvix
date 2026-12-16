@@ -7,10 +7,19 @@ Ogni scelta è numerata (T1, T2, ...); l'esito della revisione va nel registro `
 - **Verificato (MISURATO, su questa macchina, 16/12):**
   - le memorie dei chip della fase 1: la più grande del Rocket grande è `mem/srams/mem`, 64 bit × 8.192 = 524.288 bit
     (64 KiB); in tutto 848.008 bit di memoria; Rocket piccolo: la più grande 65.536 bit, in tutto 205.154 bit
-    (conteggio con `awk` sulle righe `mem` di FNX-IR, file di lavoro delle prove rifatte il 16/12);
+    (conteggio con `awk` sulle righe `mem` di FNX-IR; uscita salvata in `lab/rtl-fpga/fase2/risultati/verifiche-16-12.txt`);
+    solo una memoria supera 32 KiB: `mem/srams/mem` del Rocket grande;
   - i contatori di istruzioni della CPU non sono leggibili qui: `perf_event_open` risponde "No such file or directory"
     (macchina virtuale); `valgrind 3.22 --tool=callgrind` conta le istruzioni eseguite (prova su un ciclo C da 10^6
-    giri: 251.529 istruzioni). È il modo con cui si misurano le istruzioni x86 di Verilator (T9).
+    giri: 251.529 istruzioni; programma in `lab/rtl-fpga/fase2/risultati/prova_perf.c`). È il modo con cui si misurano
+    le istruzioni x86 di Verilator (T9);
+  - `lab/rtl-fpga/dati/risultato_tetti_fase2.txt`, riga 1: Manticore fa 1,71 cicli del core per istruzione x86 nel
+    benchmark migliore e 6,29 di media (media geometrica dei 9 benchmark).
+- **RIPORTATO senza programma nel repo:** il traguardo "efficienza ≤ 4,81 con 2 µs di scambio, ≤ 4,22 con 10 µs"
+  (PIANO-v3 riga 59, "tabella del piano v2"); il programma `soglia_fase3.py` citato dal piano non esiste (`git log
+  --all -S soglia_fase3` lo trova solo nei testi). T8 lo ricalcola con un programma nostro.
+- **RIPORTATO (AMD, guida di selezione UltraScale+):** VU47P con 270,0 Mb di UltraRAM, 70,9 Mb di Block RAM, 9.024 DSP,
+  1.304 K LUT. Blocchi URAM da 288 Kb: circa 960 (STIMATO: 270 × 1024 / 288; la guida non dà il numero).
 - **RIPORTATO (letto il 16/12):**
   - Manticore (arXiv 2301.09413, §4.2, §5.1-5.3, §6, tab. 7): parola di 16 bit per usare i DSP, 2.048 registri da
     17 bit (il bit in più è il riporto), pipeline di 14 stadi senza blocchi (il compilatore mette le attese),
@@ -41,23 +50,33 @@ Un core come Manticore, perché è l'unico motore a processori su FPGA con numer
   costante), `SEQ`/`SLTU`/`SLTS`, `MUX`, `LUT` (funzione a 4 ingressi da tabella, 32 per core), `LLD`/`LST`
   (memoria locale, `LST` con predicato), `PRED`, `SEND` (valore a un registro di un altro core), `NOP`/`SLEEP`.
   Gli spostamenti di quantità variabile, le moltiplicazioni larghe e le divisioni il compilatore le scompone;
-- memoria locale per core: parametro; v1 parte da 128 KiB (4 URAM da 288 Kb, STIMATO), perché la memoria più grande
-  dei chip delle prove è 64 KiB (MISURATO sopra) e deve stare in un core; una memoria più grande della memoria locale
-  ferma il compilatore con un messaggio in v1 (dividerla fra core è lavoro della fase 4). Istruzioni per core: 4.096
-  in v1. Tutti e due i numeri si rivedono in fase 3 con le risorse vere della VU47P;
+- memoria locale per core: parametro; v1 parte da 32 KiB (1 URAM rimodellata, come Manticore). Con 4 URAM per core
+  (128 KiB) la VU47P terrebbe al più circa 240 core (960 / 4, STIMATO), meno dei 398 su cui sono fatti i conti del
+  piano: per questo si resta a 1 URAM. Una memoria del chip più grande di una memoria locale si divide fra più core
+  con i bit alti dell'indirizzo (lettura in tutti, scelta con `MUX`; scrittura con predicato nel core giusto): nei
+  chip delle prove serve solo per `mem/srams/mem` (64 KiB, 2 core, MISURATO sopra). Istruzioni per core: 4.096 in v1.
+  Tutti e due i numeri si rivedono in fase 3 con le risorse vere della VU47P;
 - latenza fissa: un risultato è leggibile `L` istruzioni dopo; `L` è un parametro del modello (Manticore: pipeline
   di 14 stadi). Niente blocchi in hardware: le attese le mette il compilatore;
+- l'elenco delle istruzioni (nome, codice, campi, latenza) sta in una sola tabella (`contratti/isa.csv`): `ISA.md`,
+  l'assemblatore del compilatore e il decodificatore dei due modelli si fanno da quella, così non si possono
+  dividere (rilievo della plan-eng-review);
 - tutti i numeri sopra sono parametri del modello C++ e del compilatore, così la fase 3 li cambia senza rifare il
   codice. La v1 del contratto fissa i valori di partenza.
 Differenze da Manticore: niente cache della DRAM e niente core privilegiato in v1 (i chip delle prove stanno nelle
-memorie locali, MISURATO sopra: la memoria più grande è 64 KiB); scambio tra FPGA dalla memoria dell'host (vincolo F2,
+memorie locali, MISURATO sopra, con l'unica memoria da 64 KiB divisa su 2 core); scambio tra FPGA dalla memoria dell'host (vincolo F2,
 piano v3) invece che dalla rete interna.
 
 ### T2. Modello di esecuzione: BSP statico, un ciclo RTL = calcolo + scambio
 Ogni ciclo RTL: tutti i core eseguono il loro programma (calcolo), poi i valori che un altro core legge al ciclo dopo
 passano con `SEND` (scambio). Dentro una FPGA lo scambio usa la rete fra core con un orario fisso del compilatore
 (nessuna collisione: il compilatore ordina gli invii); fra FPGA i valori di confine passano una volta per ciclo
-dall'host. È lo schema di Manticore (dentro la FPGA) e di Parendi (BSP fra tile), RIPORTATO.
+dall'host.
+
+```
+ciclo RTL n:  [calcolo: ogni core esegue il suo programma] -> [invii fra core, orario fisso] -> [scambio fra FPGA via host, t_x]
+                     ^ registri e memorie del chip aggiornati a fine ciclo (come il fronte del clock) ^
+``` È lo schema di Manticore (dentro la FPGA) e di Parendi (BSP fra tile), RIPORTATO.
 
 ### T3. Passi del compilatore (`lab/rtl-fpga/fase2/compilatore/`, Python come il resto)
 1. **Legalizzazione:** ogni operazione FNX-IR larga `w` bit diventa operazioni su parole di 16 bit (somme con
@@ -75,11 +94,19 @@ dall'host. È lo schema di Manticore (dentro la FPGA) e di Parendi (BSP fra tile
 7. **Uscita:** binario per core + mappa dei nomi (registro FNX-IR → core, registro, parole), usata dal confronto e dal
    test del debug.
 
+### T3-bis. Prove del compilatore
+Ogni passo ha una prova contro l'interprete (regola: nessuna prova senza un errore che prenderebbe): legalizzazione
+con valori casuali su ogni operazione e larghezza (come `test_operazioni.py`); poi tutti i progetti di prova della
+fase 1 (`test_memorie.py`, 27 casi, e i casi di `test_operazioni.py`) compilati ed eseguiti nel modello, stato
+uguale all'interprete a ogni ciclo, con k = 1, 2, 4, 8 core e latenza L = 1 e 14; un caso che rompe di proposito
+ogni passo (un invio tolto, una latenza ignorata, un registro riusato troppo presto) deve fermare la prova.
+
 ### T4. Modello C++ del motore (`lab/rtl-fpga/fase2/modello/`)
 Esegue i binari ciclo per ciclo del core (una istruzione per core per ciclo, latenza `L`, rete con i suoi tempi),
 conta i cicli del core per ogni ciclo RTL, e a fine ciclo RTL scrive lo stato (registri e memorie del chip) dalla
 mappa dei nomi. In C++ perché deve girare milioni di cicli del core al secondo sui chip grandi; una versione Python di
-riferimento solo per i test piccoli. Strumenti esterni: solo il compilatore C++ di sistema.
+riferimento solo per i test piccoli. Le due versioni eseguono gli stessi binari nelle prove T3-bis e devono dare lo stesso
+stato e lo stesso numero di cicli, altrimenti la prova si ferma. Strumenti esterni: solo il compilatore C++ di sistema.
 
 ### T5. Riferimento del confronto: l'interprete della fase 1
 Lo stato del modello si confronta a ogni ciclo RTL con l'interprete FNX-IR (stato completo, senza X). L'interprete è
@@ -95,14 +122,22 @@ scritto nel piano (ore r7i contate lì).
 ### T7. Programma degli scambi fra FPGA
 Il compilatore divide prima il chip in 8 parti (una per FPGA, divisore con k = 8), poi ogni parte fra i core della sua
 FPGA. Fra FPGA: per ogni coppia, il pacchetto dei valori di confine del ciclo (bit misurati dal divisore della fase 1:
-a 64 core, k = 8 non misurato per il tetto; k = 4: 30.805 bit per ciclo). Il modello conta il tempo di scambio come
+a 64 core, k = 8 non misurato per il tetto; k = 4: 30.805 bit per ciclo). Rischio: k = 8 a 64 core ha superato il
+tetto di 10,7 GB (picco 10,83 GB) perché la prova del divisore teneva insieme interprete e pezzi; il programma degli
+scambi ha bisogno solo della divisione (KaHyPar e conteggi), non della prova ciclo per ciclo: si fa senza la prova.
+Piano B: Rocket a 32 core per i numeri a 8 FPGA. Il modello conta il tempo di scambio come
 `t_x` per ciclo RTL (un solo giro dall'host per ciclo, catena D della fase 3a se servono di più).
 
 ### T8. Il primo numero (`lab/rtl-fpga/fase2/numeri/`)
 - **VCPL** (cicli del core per ciclo RTL, il massimo fra i core, scambio dentro la FPGA compreso): MISURATO dal
   modello su ogni chip.
-- **Efficienza** = core × VCPL / istruzioni x86 di Verilator per ciclo RTL (la stessa misura di `tetti_fase2.py`, che
-  per Manticore vale 4,81 in media, piano v3); traguardo ≤ 4,81 con 2 µs di scambio, ≤ 4,22 con 10 µs.
+- **Efficienza** = core × VCPL / istruzioni x86 di Verilator per ciclo RTL (la stessa misura di `tetti_fase2.py`:
+  Manticore 1,71 nel benchmark migliore, 6,29 di media, MISURATO dal programma su dati RIPORTATI).
+- **Traguardo:** ricalcolato da un programma nostro (`numeri/soglia.py`, rifatto in awk) invece del 4,81 del piano v2
+  che non ha un programma nel repo: per arrivare a 27,8 kHz su lr10 (3 × 9,27 kHz) un ciclo RTL ha 35,96 µs; tolto
+  lo scambio t_x restano (35,96 − t_x) µs × f cicli del core; con C core in tutto e I istruzioni x86 per ciclo
+  (lr10: 5,12 M, RIPORTATO) l'efficienza ammessa è C × f × (35,96 µs − t_x) / I. Il programma stampa la tabella per
+  C = 8 × (225, 398), f = 250-500 MHz, t_x = 0-10 µs; se il risultato non torna con 4,81/4,22, si scrive perché.
 - **Velocità stimata** su 1 FPGA = f / VCPL; su 8 FPGA = 1 / (VCPL / f + t_x), con f = 250-500 MHz e
   t_x = 0, 2, 5, 10 µs finché la fase 3a non misura t_x; poi un numero solo.
 - Ogni conto in un programma salvato con i dati, rifatto in awk (regola del progetto).
