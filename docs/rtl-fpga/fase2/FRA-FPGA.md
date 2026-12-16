@@ -17,11 +17,12 @@
   sul grande il pozzo più grande ne ha 9.144 (MISURATO dal revisore esterno, giro 2): dividere il gruppo non basta.
   I chip per cui servono più FPGA sono il Rocket a 64 core (T6) e lr10. **Rocket a 64 core (MISURATO, stessi
   programmi in forma compatta, `misura_copia_64_scrivi.py` e `misura_copia_64_dividi.py`, stessa uscita):** X1 porta le
-  operazioni da 1.517.711 a 1.655.839 (+9,1%); il vertice più grande, memorie comprese, è 39.525 operazioni, contro
+  operazioni da 1.517.711 a 1.655.839 (+9,1%); il vertice più grande, memorie comprese, è 39.525 operazioni (un registro con una memoria da 35.516; MISURATO dai
+  revisori del giro 3, non stampato dai programmi: lo stampa il passo), contro
   circa 207.000 per FPGA a F = 8: lì il limite non morde. Operazioni totali nelle FPGA 1,124 volte il chip a F = 4
   (più carica 442.031, ideale 379.428; 15.452 parole scambiate, coppia più carica 3.548) e **1,169 volte a F = 8**
   (più carica 229.629, ideale 189.714, cioè 1,21 volte; 35.351 parole, coppia più carica 2.919). Ipergrafo in 168 s con
-  picco di 2,76 GB; KaHyPar circa 5 min per ogni F.
+  picco di 2.760 MiB; KaHyPar circa 5 min per ogni F.
   Il primo prototipo (prima della revisione) non faceva X1 e dava numeri troppo bassi (sul grande a F = 8 copie
   14,1%, FPGA più carica 5.333): era sbagliato, corretto qui (rilievo 1 dei due revisori).
 - **Verificato (MISURATO dal revisore della plan-eng-review, prototipi in `/tmp/per7`):** X1 è giusto: 1.500 circuiti a
@@ -64,8 +65,8 @@ con F > 1. Per ogni lettura `d = memr M A` il cui indirizzo non dipende da un in
   di memorie del T2 funzionano da sole); la copia di ogni operazione si fa **una volta sola** e serve a tutte le
   letture (meno 3,4% di operazioni sul piccolo e 8,0% sul grande rispetto a una copia per lettura, MISURATO dal
   revisore, rilievo 3); poi, per ogni scrittura di M **nell'ordine del testo**,
-  `dato = mux(en_p & (ind_p == A*) & (A* < profondità), dato_p, dato)` (la costante `profondità` larga quanto
-  serve a contenerla: `const` del FNX-IR taglia senza errore, e con profondità 2^w il bypass non scatterebbe mai;
+  `dato = mux(en_p & (ind_p == A*) & (A* < profondità), dato_p, dato)` (la costante `profondità` e `A*`, estesa con zeri, larghe quanto serve a contenere la profondità, perché `ult`
+  vuole due argomenti della stessa larghezza: `const` del FNX-IR taglia senza errore, e con profondità 2^w il bypass non scatterebbe mai;
   rilievo 1 del giro 2), con `ind_p` e `A*` estesi con zeri alla
   larghezza più grande se sono diversi (FNX-IR lo permette, `eq` vuole la stessa larghezza; tagliare alla più piccola
   sbaglia in 91 circuiti su 1.500, MISURATO dal revisore, rilievo 2) (le scritture del ciclo vanno prima della lettura
@@ -91,12 +92,14 @@ dell'originale a ogni ciclo, e ogni `D` vale la lettura originale.
 - KaHyPar 1.3.7 non modificato, stessa configurazione della fase 1 (km1, `km1_kKaHyPar_sea20.ini`), epsilon 3%, seme 1;
   ordine fisso di vertici e iperarchi (niente insiemi Python nell'ordine: il prototipo cambiava fra due corse);
   senza iperarchi (circuito piccolo) non si chiama KaHyPar, che in quel caso cade (segmentation fault, MISURATO dal
-  revisore in 11 circuiti su 1.500): si mettono i vertici in ordine, come fa già `dividi.py` (guardia esistente);
+  revisore in 11 circuiti su 1.500): ogni vertice va, uno dopo l'altro, alla FPGA meno carica, come fa già `dividi.py` (guardia esistente; la
+  prova 2 ha un circuito senza iperarchi);
 - **forma compatta** per i chip grandi: per ogni operazione la lista dei pozzi che la contengono si calcola una volta
   per pozzo con un array di marcature, e gli iperarchi (a) si raggruppano per insieme di pozzi (come
-  `misura_copia_64_scrivi.py`: firma di 128 bit dell'insieme, numpy del python3 di sistema, perché il venv con
-  KaHyPar non ha numpy; la divisione gira nel venv in un secondo processo, come la misura). Picco MISURATO sul 64
-  core: 2,76 GB.
+  `misura_copia_64_scrivi.py`: firma di 128 bit dell'insieme). Il compilatore gira tutto nel venv, che non ha numpy:
+  si usa `array` della libreria standard, niente pacchetti nuovi (*deciso da Claude, da rivedere*; la misura usa
+  numpy 2.5.3 del python3 di sistema in un processo a parte). Picco MISURATO sul 64
+  core: 2.760 MiB.
 Ogni registro ha un padrone: la FPGA del suo pozzo (ISA §6). Ogni ingresso del chip va a tutte le FPGA che lo leggono; un ingresso che nessuna FPGA legge va nella FPGA 0 (ISA §6
 vuole un posto per ogni parola; rilievo 4).
 
@@ -104,7 +107,7 @@ vuole un posto per ogni parola; rilievo 4).
 operazioni dei suoi coni (le copie comprese), i suoi registri, memorie e uscite; ogni registro letto in g ma con il
 padrone altrove diventa un ingresso `x:NOME` della stessa larghezza. Si compila con la stessa catena di oggi:
 legalizzazione e bilanciamento come in `mgen.py`, poi `compila.compila` (che fonde le LUT e chiama `compila_k`; da solo
-`compila_k` non fa LUT, rilievo 5 del giro 2), con due aggiunte piccole:
+`compila_k` non fa LUT, rilievo 5 del giro 2; `esporta` passa da `compila` a `compila_k`), con due aggiunte piccole:
 - `compila_k(..., esporta={parola di stato: casella})`: per ogni parola esportata, un nodo `xinvio` nel core del padrone
   che legge il `next` della parola e la manda con `XSEND #casella` (stesse regole di tempo di un `copia`: `t + L` ≤
   VCPL);
@@ -138,7 +141,7 @@ ed esce da una FPGA. Il tempo di scambio t_x resta un parametro di T8 (0, 2, 5, 
    caso con valori iniziali dei registri diversi da 0 (i Rocket non ne hanno: senza questi il guasto "copia senza
    `init`" non si vede, rilievo 5) e una divisione dei pozzi anche a caso; nessun registro con
    padrone in due FPGA; caselle scritte una volta; due corse danno la stessa divisione e lo stesso programma
-   (stesso sha256).
+   (stesso sha256); con F = 1 le istruzioni di ogni chip sono le stesse di `compila()` di oggi.
 3. Rocket piccolo e grande con F = 2, 4, 8 nel modello C++ (`corri`): 24.000 e 26.000 cicli, sha256 dello stato per
    nome uguale all'interprete a ogni ciclo, programma di prova giusto (0xC0FFEE01). PicoRV32 con F = 2 col banco reattivo.
 4. Guasti (ognuno deve far fallire una prova): `D` con valore iniziale 1; indirizzi tagliati alla larghezza più
