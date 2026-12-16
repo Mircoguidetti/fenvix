@@ -25,7 +25,11 @@ COPIA_D = Fr("1.0381")
 # Rocket 64 core k=4: 13 (k=8 non misurato) - fase1/risultati/divisore-rocket-*.txt. Lo squilibrio 2,159 è misurato
 # solo su Rocket grande e si usa anche per gli altri casi (STIMATO).
 CASI = [("conto vecchio, lavoro diviso alla perfezione", 1, Fr(1)),
-        ("alternativa D (RepCut, un solo scambio)", 1, COPIA_D)] + \
+        ("alternativa D (RepCut, un solo scambio)", 1, COPIA_D),
+        # D MISURATO con copia_d.py, M2 peso diviso, k=8: squilibrio = carico massimo / (carico senza copie / 8), la
+        # logica copiata è già dentro il carico (risultati/copia_d_rocket_*.txt)
+        ("D misurato, Rocket grande", 1, Fr(5572) / (Fr(32565 + 1917 + 87) / 8)),
+        ("D misurato, Rocket piccolo", 1, Fr(2487) / (Fr(12477 + 719 + 41) / 8))] + \
        [(f"{n} giri, squilibrio per giro", n, SQUILIBRIO_GIRI) for n in (5, 6, 7, 13)] + \
        [(f"{n} giri, se una divisione bilanciasse ogni giro", n, Fr(1)) for n in (5, 6, 7, 13)]
 
@@ -40,7 +44,7 @@ def modo2(g, n, s, q):
     return 1 / (1 / f_calcolo + n / f_scambio) / VERILATOR_KHZ
 
 
-print(f"squilibrio per giro {float(SQUILIBRIO_GIRI):.3f}")
+print(f"squilibrio per giro {float(SQUILIBRIO_GIRI):.3f}; per i casi D vale solo il guadagno selettivo 1,000 (revisore giro 4)")
 for nome, n, q in CASI:
     for g in (Fr(1), Fr("1.172"), Fr("1.372")):
         r = []
