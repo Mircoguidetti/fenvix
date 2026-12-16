@@ -98,3 +98,17 @@ per la riga della piegatura delle costanti né per il lato destro della pulizia 
 Il controllo `nome != 'memr'` sulla stessa riga non si può separare: una memoria non è mai fra le costanti (solo
 `legalizza.py:349` scrive `self.costante`, e solo per risultati di operazioni). Scritto in L13. Ora la frase del giro 5
 vale per tutte e 7 le righe, tranne quel controllo di difesa. 62 guasti, tutti presi. Le correzioni vanno al giro 7.
+
+## Giro 7 (passata completa sulle correzioni `e070a31..8635bdb`, specialisti + revisore esterno nuovo)
+Pre-Landing Review: 0 CRITICAL, 1 INFORMATIONAL. Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI, 1 BASSO.
+Il revisore ha confermato con un guasto che il controllo `nome != 'memr'` non si può separare (tutte le prove passano
+senza) e ha spiegato perché: gli id delle memorie non sono mai fra le costanti.
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | esterno BASSO | "Cosa ha verificato" diceva 2.101 programmi; con la prova nuova sono 2.117 (contati) | corretto |
+| 2 | specialisti | anche il controllo `args` sulla stessa riga non ha guasto (l'unica operazione senza argomenti è `const`) | scritto in L13 come difesa |
+| 3 | specialisti, nota | la prova sui conteggi accettava qualsiasi `OR` | ora accetta solo la copia (`OR` di un valore con sé stesso) |
+
+Provato e lasciato: un `OR` di costanti non piegato a livello di FNX-IR non arriva mai a `self.OR`, perché la riga 347
+lo piega prima; a livello di parola il guasto "OR di costanti" c'era già ed è preso.

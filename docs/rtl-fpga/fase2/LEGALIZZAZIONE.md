@@ -11,7 +11,7 @@ ogni scelta tecnica passa da gstack prima di essere applicata).
 - MISURATO dopo il codice (`lab/rtl-fpga/fase2/risultati/legalizzazione.txt`, codice in `lab/rtl-fpga/fase2/compilatore/`):
   - `test_legalizza.py`, 8 prove: ogni operazione × 16 larghezze, spostamenti con 5 larghezze di s, registri, memorie,
     costanti, 1.500 circuiti a caso (tutte le operazioni, molte costanti), eseguiti nel modello di riferimento e uguali
-    all'interprete a ogni ciclo (2.101 programmi, più uno che deve fallire: il guasto "next prima della lettura");
+    all'interprete a ogni ciclo (2.117 programmi, più uno che deve fallire: il guasto "next prima della lettura");
     in più i controlli di misura delle memorie (32.768 parole: legalizzazione e ordinatore in fila);
   - `test_guasti_legalizza.py`: 62 guasti messi apposta, tutti presi; `piegature_raggiunte.py`: le 3 piegature senza
     guasto non sono mai raggiunte;
@@ -143,10 +143,11 @@ uguali → il ramo; `FSHR` con una parola 0 → `SHR`/`SHL`; `AND`/`OR`/`XOR`/`S
 posizioni → x. Ognuna ha un guasto in `test_guasti_legalizza.py` preso dalle prove (soprattutto dai 1.500 circuiti
 a caso). Tre casi in `legalizza.py` restano senza guasto perché nessuna chiamata li raggiunge oggi: `SHL` e `SRA` di 0
 posizioni e `SLICE` da 0 a 16 bit (MISURATO con `test/piegature_raggiunte.py`: 0 chiamate in tutte le prove; i chiamanti passano sempre 1-15 posizioni e
-`maschera` salta w = 16). Restano come difesa: un guasto lì non cambia niente. Lo stesso vale per il controllo `nome != 'memr'` davanti alla
-piegatura delle costanti: una memoria non è mai fra le costanti (solo i risultati delle operazioni lo sono). La
+`maschera` salta w = 16). Restano come difesa: un guasto lì non cambia niente. Lo stesso vale per i controlli `nome != 'memr'` e `args` davanti alla
+piegatura delle costanti: una memoria non è mai fra le costanti (solo i risultati delle operazioni lo sono), e
+l'unica operazione senza argomenti è `const`, piegata comunque. La
 piegatura di un'operazione con tutti gli argomenti costanti è controllata anche contando le istruzioni (`prova_costanti`:
-restano solo `SET` e la copia dell'uscita). Nient'altro in v1 (il resto è la voce
+restano solo `SET` e la copia dell'uscita, cioè un `OR` di un valore con sé stesso). Nient'altro in v1 (il resto è la voce
 C della catena).
 
 ## 3. Prove (regola: nessuna prova senza un errore che prenderebbe)

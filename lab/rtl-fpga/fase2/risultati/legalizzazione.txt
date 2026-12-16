@@ -1,4 +1,4 @@
-# Legalizzazione: prove e conteggi (MISURATO, 16/12/2026 03:58 UTC, dopo la review giro 6, partenza e070a31 + correzioni)
+# Legalizzazione: prove e conteggi (MISURATO, 16/12/2026 04:02 UTC, dopo la review giro 7, partenza 8635bdb + correzioni)
 
 $ python3 test/test_legalizza.py
 test_legalizza: 8 prove passate

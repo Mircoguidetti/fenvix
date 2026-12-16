@@ -147,8 +147,9 @@ def prova_costanti():
         k1 = f.op('const', w, [], [rnd.getrandbits(w)])
         k2 = f.op('const', w, [], [rnd.getrandbits(w)])
         f.uscita('p', f.op('mul', w, [k1, f.op('add', w, [k1, k2])]))
-        nomi = {d['nome'] for d in LEG.legalizza(f).istr}
-        assert nomi <= {'SET', 'OR'}, f'operazioni di costanti non piegate (w={w}): {sorted(nomi)}'
+        altre = [d for d in LEG.legalizza(f).istr
+                 if d['nome'] != 'SET' and not (d['nome'] == 'OR' and d['a'] == d['b'])]
+        assert not altre, f'operazioni di costanti non piegate (w={w}): {altre}'
         confronta(f, cicli=2)
     # L11-bis: memorie al confine della memoria locale (32.768 parole)
     for w, P, ok in ((16, 32768, True), (16, 32769, False), (17, 16385, False), (200, 2520, True), (200, 2521, False)):
