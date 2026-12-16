@@ -76,4 +76,3 @@ ok       firrtl_mlir_scrittori_senza_port_order: memoria mm: più porte che scri
 ok       mlir_scrittori_fuori_da_firrtl: memoria mm: più porte che scrivono fuori dalla strada firrtl: il controllo dei clock nel modulo non si può fare (S8i-bis)
 ok       simbolo_interno_usato_fuori_da_hierpath: simboli interni o percorsi ancora usati dopo la pulizia: ['sym'] (S8l)
 77 su 77 casi con l'esito atteso
-uscita 0

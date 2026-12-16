@@ -26,6 +26,8 @@ Casi sulla strada Verilog (circt-verilog -> pulizia -> circt-opt -> converti.py;
   V_PEZZI  registro scritto a pezzi da due blocchi (CIRCT lo divide senza nome: non confrontato, avviso),
            memoria di profondità 1, registri di 1 bit con valore iniziale (preset true/false);
   V_ARR    array di fili costruito e letto con indice variabile, anche con mux sull'array (N2);
+  V_ARR_N  array di 2, 3, 5, 8 e 512 elementi letti con indice variabile giusto, più largo e più stretto del
+           necessario (lettura ad albero C0, fase2/COMPILATORE.md); il 512 anche dentro un registro;
   V_ACCENTI lettere accentate prima della dichiarazione di una memoria (colonne di CIRCT in byte, rapporto 16);
   V_LOCALI variabili locali di funzioni e blocchi always scritte tutte prima di essere lette (forma permessa Q2e),
            funzione automatic con valore iniziale, funzione Verilog-2001 con begin ... end (Q2e-bis).
@@ -687,6 +689,39 @@ endmodule
   assign q = r;
 endmodule
 """,
+    "V_ARR_N": """module V_ARR_N(input clk, input [7:0] a, input i1, input [1:0] i3, input [2:0] i5, input [3:0] i5w, input [1:0] i8n,
+               input [8:0] i512, input [9:0] i512w, input [6:0] i512n,
+               output [7:0] o2, o3, o5, o5w, o8n, o512, o512w, o512n, output [7:0] q);
+  wire [7:0] x2 [0:1];
+  wire [7:0] x3 [0:2];
+  wire [7:0] x5 [0:4];
+  wire [7:0] x8 [0:7];
+  wire [7:0] x512 [0:511];
+  genvar g;
+  generate
+    for (g = 0; g < 2; g = g + 1) begin : a2 assign x2[g] = a + g; end
+    for (g = 0; g < 3; g = g + 1) begin : a3 assign x3[g] = a ^ (g * 7); end
+    for (g = 0; g < 5; g = g + 1) begin : a5 assign x5[g] = a - g; end
+    for (g = 0; g < 8; g = g + 1) begin : a8 assign x8[g] = {a[3:0], a[7:4]} + g; end
+    for (g = 0; g < 512; g = g + 1) begin : a512 assign x512[g] = a ^ (g * 37); end
+  endgenerate
+  // indici sempre dentro l'array: fuori misura il Verilog dà X (H6-ter), il valore fuori misura si prova a parte
+  wire [1:0] j3 = (i3 == 2'd3) ? 2'd1 : i3;
+  wire [2:0] j5 = (i5 > 3'd4) ? i5 - 3'd4 : i5;
+  wire [3:0] j5w = {1'b0, (i5w[2:0] > 3'd4) ? i5w[2:0] - 3'd3 : i5w[2:0]};
+  assign o2 = x2[i1];
+  assign o3 = x3[j3];
+  assign o5 = x5[j5];
+  assign o5w = x5[j5w];
+  assign o8n = x8[i8n];
+  assign o512 = x512[i512];
+  assign o512w = x512[{i512w[9] & 1'b0, i512w[8:0]}];
+  assign o512n = x512[i512n];
+  reg [7:0] r = 8'd0;
+  always @(posedge clk) r <= x512[i512 ^ {1'b0, r}] + x5[j5] + r;
+  assign q = r;
+endmodule
+""",
     "V_LOCALI": """module V_LOCALI(input clk, input [7:0] a, output reg [7:0] o, output reg [7:0] p, output reg [7:0] q);
   function [7:0] f1(input [7:0] x);
     reg [7:0] t;
@@ -770,7 +805,10 @@ MEMORIE_ATTESE = {"F_LETTURA_MORTA": 2, "F_LETTURA_MORTA0": 2}
 # V_DIR: m_off ha l'indice ra + 3 a 5 bit su 16 elementi (sempre dentro, ma CIRCT lo restringe: avviso H6 prudente).
 # avvisi attesi per caso: un pezzo di testo per ogni avviso, nello stesso numero (rapporto 16: non solo il conto)
 AVVISI_ATTESI = {"V_PEZZI": ["registro senza nome"] * 3,
-                 "V_DIR": ["m_off: lettura con un indice", "m_off: scrittura con un indice"]}
+                 "V_DIR": ["m_off: lettura con un indice", "m_off: scrittura con un indice"],
+                 # H6-ter: x5 e x3 non sono potenze di 2; x512 letto con l'indice a 10 bit ristretto da CIRCT
+                 "V_ARR_N": ["array di 5 elementi letto con un indice a 3 bit", "array di 3 elementi letto con un indice a 2 bit",
+                             "array di 512 elementi letto con un indice a 9 bit"]}
 
 
 def prova(nome, strada, file_v, testo_mlir, cartella, cicli, esito, nomi=None):

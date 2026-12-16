@@ -1249,15 +1249,30 @@ class Convertitore:
             _, c, x, y = a
             return f.op("mux", w, [c, self._leggi_array(x, idx, w, memo), self._leggi_array(y, idx, w, memo)])
         if a[0] == "create":
+            # C0 (fase2/COMPILATORE.md): albero sui bit dell'indice, bit alto in cima, invece di una catena di
+            # len(el) mux; un indice oltre gli elementi dà el[0] (elemento 0 dell'array hw), come prima (la catena
+            # non trovava nessun k uguale).
             el = a[1]
             wi = f.larghezza(idx)
-            acc = el[0]
-            for k in range(1, len(el)):
-                if k >= (1 << wi):
-                    break
-                c = f.op("eq", 1, [idx, f.op("const", wi, [], [k])])
-                acc = f.op("mux", w, [c, el[k], acc])
-            return acc
+            bit = {}
+            if len(el) < (1 << wi) or self._indice_ristretto(idx):
+                # H6-ter: fuori misura il Verilog dà X; qui (prima e dopo C0) vale l'elemento 0 dell'array hw
+                msg = (f"array di {len(el)} elementi letto con un indice a {wi} bit che può uscire: fuori misura "
+                       f"qui vale l'elemento 0 dell'array hw, nel Verilog è X, quindi può differire da Verilator "
+                       f"(H6-ter)")
+                if msg not in self.rapporto["avvisi"]:
+                    self.rapporto["avvisi"].append(msg)
+
+            def nodo(lo, liv):                  # elementi lo .. lo + 2^liv - 1; sceglie con il bit liv - 1
+                if lo >= len(el):
+                    return el[0]
+                if liv == 0:
+                    return el[lo]
+                if liv - 1 not in bit:
+                    bit[liv - 1] = f.op("extract", 1, [idx], [liv - 1])
+                alto, basso = nodo(lo + (1 << (liv - 1)), liv - 1), nodo(lo, liv - 1)
+                return basso if alto == basso else f.op("mux", w, [bit[liv - 1], alto, basso])
+            return nodo(0, wi)
         raise ErroreConversione(f"forma di array {a[0]}")
 
     def _scritture(self, a, mid, memo):

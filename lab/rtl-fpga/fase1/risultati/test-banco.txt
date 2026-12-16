@@ -15,4 +15,3 @@ ok       F_RW2 memoria m con profondità dimezzata nel modello: copertura dei no
 ok       F_RW2 uscita rdata_0 più stretta di 1 bit: porte diverse fra Verilator e FNX-IR (H5): solo in Verilator [('OUT', 'rdata_0', 8)], solo in FNX-IR [('OUT', 
 ok       F_RW2 uscita rdata_0 mancante: porte diverse fra Verilator e FNX-IR (H5): solo in Verilator [('OUT', 'rdata_0', 8)], solo in FNX-IR []
 16 guasti visti su 16
-uscita 0
