@@ -1,0 +1,94 @@
+"""Prova delle prove: ogni guasto messo apposta nel modello (o in isa.py) deve far fallire almeno una prova.
+
+Regola del progetto: nessuna prova senza un errore che prenderebbe. Ogni guasto è una sostituzione di testo nel
+sorgente; il modulo guasto si carica a parte e le prove di `test_modello.py` girano su di lui.
+
+Uso: python3 test/test_guasti.py   (dalla cartella motore/). Esce con 1 se un guasto passa inosservato.
+"""
+import importlib.util
+import os
+import sys
+import types
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(QUI, '..'))
+import test_modello as T  # noqa: E402
+
+SORGENTE = open(os.path.join(QUI, '..', 'modello_rif.py')).read()
+
+GUASTI = {
+    'riporto della somma perso': ("scrivi(fc, v['rd'], s & M16, s >> 16,", "scrivi(fc, v['rd'], s & M16, 0,"),
+    'prestito al rovescio': ("1 if a < b + bi else 0", "1 if a > b + bi else 0"),
+    'ADDC senza riporto in ingresso': ("(leggi_c(fc, v['c'], ciclo, chi) if nome == 'ADDC' else 0)", "0"),
+    'latenza L - 1': ("vis = ciclo + L\n", "vis = ciclo + L - 1\n"),
+    'lettura in volo non controllata': ("if x and x[0] <= ciclo < x[1]:", "if False:"),
+    'doppio effetto non controllato': ("if x and x[1] > ciclo_ora[0]:", "if False:"),
+    'VCPL non controllato (registri)': ("if visibile > p.vcpl:", "if False:"),
+    'VCPL non controllato (LST)': ("if vis > p.vcpl:\n                        raise ErroreModello(f'{chi}: effetto visibile al ciclo {vis}, dopo VCPL = {p.vcpl}')\n                    mem_volo",
+                                  "if False:\n                        pass\n                    mem_volo"),
+    'SRA senza segno': ("a = a - 0x10000 if a & 0x8000 else a\n                    scrivi(fc, v['rd'], (a >> v['k'])",
+                        "a = a\n                    scrivi(fc, v['rd'], (a >> v['k'])"),
+    'FSHR con le parole scambiate': ("(((g('b') << 16) | g('a')) >> v['k'])", "(((g('a') << 16) | g('b')) >> v['k'])"),
+    'SLICE con un bit in più': ("& ((1 << v['w']) - 1), 0,", "& ((2 << v['w']) - 1), 0,"),
+    'MUX al rovescio': ("a if c & 1 else b", "b if c & 1 else a"),
+    'SLTS senza segno': ("b = b - 0x10000 if b & 0x8000 else b\n", "b = b\n"),
+    'LUT con c e d scambiati': ("((c >> i) & 1) << 2 | ((d >> i) & 1) << 3", "((d >> i) & 1) << 2 | ((c >> i) & 1) << 3"),
+    'MULH come MUL': ("(g('a') * g('b')) >> 16", "(g('a') * g('b')) & M16"),
+    'LST ignora il predicato': ("if pr & 1:", "if True:"),
+    'LLD nella finestra non controllata': ("if primo <= ciclo < visibile:", "if False:"),
+    'rete senza giro del toro': ("('x', (xd - x) % p.NX)", "('x', abs(xd - x))"),
+    'rete in y prima di x': ("(('x', (xd - x) % p.NX), ('y', (yd - y) % p.NY))", "(('y', (yd - y) % p.NY), ('x', (xd - x) % p.NX))"),
+    'collisioni non controllate': ("if k in collegamenti:", "if False:"),
+    'due arrivi non controllati': ("if ka in arrivi:", "if False:"),
+    'arrivo visibile subito': ("ciclo + 1, c + 1, chi)", "ciclo + 1, c, chi)"),
+    'scambio non consegnato': ("self.V[(f, c)][r], self.C[(f, c)][r] = caselle[k], 0", "pass"),
+    'copie non controllate': ("if self._valore(n, d['w'], copia) != stato['registri'][n]:", "if False:"),
+    'casella doppia non controllata': ("if k in caselle_scritte:", "if False:"),
+    'bit sopra la larghezza ignorati': ("if v >> w:\n            raise ErroreModello(f'{nome}", "if False:\n            raise ErroreModello(f'{nome}"),
+    'ingresso solo parola bassa': ("for i, posti in enumerate(d['parole']):", "for i, posti in enumerate(d['parole'][:1]):"),
+    'memoria fuori misura non controllata': ("if ind >= p.W:\n                        raise ErroreModello(f'{chi}: indirizzo {ind} fuori dalla memoria locale ({p.W} parole)')\n                    for",
+                                             "if False:\n                        raise ErroreModello('')\n                    for"),
+    'NOP lungo 1': ("ciclo += val['n'] if nome == 'NOP' else 1", "ciclo += 1"),
+    'GETC legge il valore': ("scrivi(fc, v['rd'], leggi_c(fc, v['a'], ciclo, chi), 0,", "scrivi(fc, v['rd'], g('a') & 1, 0,"),
+    'sovrapposizione delle memorie non controllata': ("and altra['base'] < v['base'] + ppv * v['profondita']:", "and False:"),
+}
+
+
+def carica_guasto(nome, vecchio, nuovo):
+    assert SORGENTE.count(vecchio) == 1, f'guasto "{nome}": il testo da cambiare compare {SORGENTE.count(vecchio)} volte'
+    mod = types.ModuleType('modello_guasto')
+    mod.__file__ = os.path.join(QUI, '..', 'modello_rif.py')
+    exec(compile(SORGENTE.replace(vecchio, nuovo), 'modello_guasto', 'exec'), mod.__dict__)
+    return mod
+
+
+def prove():
+    return [f for n, f in vars(T).items() if n.startswith('prova_')]
+
+
+def main():
+    # senza guasti tutte le prove passano
+    for f in prove():
+        f()
+    persi = []
+    for nome, (vecchio, nuovo) in GUASTI.items():
+        T.MOD = carica_guasto(nome, vecchio, nuovo)
+        preso = False
+        for f in prove():
+            try:
+                f()
+            except Exception:            # qualsiasi fallimento (assert o errore del modello) prende il guasto
+                preso = True
+                break
+        T.MOD = T.modello_rif
+        print(('preso    ' if preso else 'NON PRESO'), nome)
+        if not preso:
+            persi.append(nome)
+    if persi:
+        print(f'test_guasti: {len(persi)} guasti non presi: {persi}')
+        sys.exit(1)
+    print(f'test_guasti: {len(GUASTI)} guasti, tutti presi')
+
+
+if __name__ == '__main__':
+    main()

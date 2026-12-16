@@ -21,7 +21,7 @@ SLTU,63:59=18,rd:58:48 a:47:37 b:36:26,rd a b,L,V[rd] = 1 se a < b senza segno a
 SLTS,63:59=19,rd:58:48 a:47:37 b:36:26,rd a b,L,V[rd] = 1 se a < b con segno a 16 bit altrimenti 0
 MUX,63:59=20,rd:58:48 c:25:15 a:47:37 b:36:26,rd c a b,L,V[rd] = a se il bit 0 di c e 1 altrimenti b
 LLD,63:59=21,rd:58:48 a:47:37 base:14:0,rd a #base,L,V[rd] = M[base + a] letta al ciclo di emissione
-LST,63:59=22,a:47:37 base:14:0 v:36:26 p:25:15,a #base v p,L,se il bit 0 di p e 1: M[base + a] = v al ciclo t + L
+LST,63:59=22,a:47:37 base:14:0 b:36:26 c:25:15,a #base b c,L,se il bit 0 di c e 1: M[base + a] = b al ciclo t + L
 SEND,63:59=23,core:36:26 rd:58:48 a:47:37,#core #rd a,L,manda V[a] al registro rd del core core della stessa FPGA
 XSEND,63:59=24,slot:36:21 a:47:37,#slot a,L,mette V[a] nella casella slot dello scambio di fine Vcycle
 LUT,63:60=15,rd:58:48 a:47:37 b:36:26 c:25:15 d:14:4 f:59:59+3:0,rd a b c d #f,L,per ogni bit i: V[rd]_i = bit (a_i + 2 b_i + 4 c_i + 8 d_i) della voce f della tabella (f a 5 bit: bit 59 alto e bit 3-0)

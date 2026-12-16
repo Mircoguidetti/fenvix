@@ -51,7 +51,8 @@
 5. **Regole strette** (il modello di riferimento si ferma con un errore, mai un risultato sbagliato in silenzio):
    - leggere un registro che ha una scrittura in volo è un errore: per un'istruzione emessa al ciclo t i cicli in volo
      sono t + 1 ... t + L − 1 (al ciclo t l'istruzione stessa legge ancora il valore vecchio); per un invio vanno
-     dall'emissione del `SEND` all'arrivo compreso (§4). La v1 del compilatore non usa mai il valore vecchio di un
+     dal ciclo dopo l'emissione del `SEND` all'arrivo compreso (§4; al ciclo di emissione nessun core vede l'invio,
+     come per la pipeline). La v1 del compilatore non usa mai il valore vecchio di un
      registro mentre il nuovo è in viaggio;
    - un registro ha al più un effetto in volo alla volta: emettere un'istruzione (o un `SEND` da qualsiasi core) che
      scrive un registro mentre un altro effetto sullo stesso registro è ancora in volo è un errore. Così non serve una
@@ -86,7 +87,7 @@ tutte le altre.
 | scelta | `MUX rd, c, a, b` | V[rd] = a se il bit 0 di c è 1, altrimenti b |
 | funzione | `LUT rd, a, b, c, d, #f` | per ogni bit i: V[rd]_i = bit (a_i + 2 b_i + 4 c_i + 8 d_i) della voce f della tabella |
 | memoria | `LLD rd, a, #base` | V[rd] = M[base + a] (letta al ciclo di emissione) |
-| memoria | `LST a, #base, v, p` | se il bit 0 di p è 1: M[base + a] = v, al ciclo t + L |
+| memoria | `LST a, #base, b, c` | se il bit 0 di c è 1: M[base + a] = b (valore b, predicato c), al ciclo t + L |
 | invio | `SEND #core, #rd, a` | manda V[a] al registro rd del core `core` della stessa FPGA (§4) |
 | invio fra FPGA | `XSEND #slot, a` | mette V[a] nella casella `slot` dello scambio di fine Vcycle (§5) |
 | attesa | `NOP #n` (1 ≤ n) | non fa niente per n cicli |
