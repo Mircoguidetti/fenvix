@@ -1,0 +1,4 @@
+picorv32-fine-firmware: stretti 1219438271, liberi 82051831, quota stretta 93.70%
+rocket-piccolo-programma: stretti 204700702, liberi 4844803298, quota stretta 4.05%
+rocket-grande-programma: stretti 503574907, liberi 21976389093, quota stretta 2.24%
+rocket-64core-300cicli: stretti 143831557, liberi 5660697743, quota stretta 2.48%

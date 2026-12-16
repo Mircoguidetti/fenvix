@@ -174,3 +174,12 @@ Le correzioni vanno a un revisore nuovo (giro 28).
 Il revisore ha rifatto 112 casi: la tabella del §5 è vera per n variabile o costante passata da un filo; il conteggio
 40/44 è vero. BASSO (provato): con n numero scritto o `localparam` ogni selezione fuori si ferma già in circt-verilog
 (`-Wrange-oob`), il testo non lo diceva. Corretto nel contratto §5; va a un revisore nuovo (giro 29).
+
+### Giro 29 (istanza nuova): PULITO, 0 rilievi
+Il revisore ha rifatto 161 casi (n da 0 a 15, `+:` e `-:`, cinque forme di n): numero scritto, numero senza
+dimensione, `localparam` e `parameter` locale si fermano tutti in circt-verilog con `-Wrange-oob`; filo costante di 3
+e di 4 bit come la tabella del §5; nessun valore diverso da Verilator accettato. Lavoro chiuso.
+
+Conteggio dei giri del revisore esterno per questo passo: 8 (22-29). Rilievi per giro: 22 CRITICO 1, BASSO 1;
+23 CRITICO 1; 24 ALTO 2, MEDIO 1, BASSO 1; 25 ALTO 2, MEDIO 1; 26 MEDIO 2, BASSO 3; 27 MEDIO 1, BASSO 1;
+28 BASSO 1; 29 nessuno. Esito dell'ultimo giro: PULITO.
