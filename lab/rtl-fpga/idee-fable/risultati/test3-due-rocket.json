@@ -1,0 +1,484 @@
+{
+ "M1": {
+  "intero": {
+   "8": {
+    "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 3): 5611, (0, 4): 5929, (0, 2): 5738, (0, 6): 5667, (0, 0): 5427, (0, 5): 5367, (0, 1): 5717, (0, 7): 5771}",
+    "sta": false
+   },
+   "9": {
+    "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 7): 5030, (0, 0): 5175, (0, 8): 4863, (0, 2): 5099, (0, 5): 5233, (0, 1): 4750, (0, 6): 5019, (0, 3): 5097, (0, 4): 4922}",
+    "sta": false
+   },
+   "10": {
+    "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 8): 4615, (0, 0): 4329, (0, 5): 4526, (0, 4): 4415, (0, 9): 4668, (0, 10): 4233, (0, 1): 4652, (0, 3): 4578, (0, 2): 4635, (0,",
+    "sta": false
+   },
+   "11": {
+    "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 10): 4201, (0, 0): 4134, (0, 6): 4288, (0, 5): 4238, (0, 4): 4246, (0, 1): 4147}",
+    "sta": false
+   },
+   "12": {
+    "cammino_critico": 1666,
+    "istruzioni": 45328,
+    "nodi_core_max": 3939,
+    "nop": 1,
+    "parole_max": 3939,
+    "secondi": 4.1,
+    "sta": true,
+    "vcpl": 3952
+   },
+   "13": {
+    "cammino_critico": 1666,
+    "istruzioni": 45260,
+    "nodi_core_max": 3607,
+    "nop": 0,
+    "parole_max": 3607,
+    "secondi": 4.1,
+    "sta": true,
+    "vcpl": 3620
+   },
+   "14": {
+    "cammino_critico": 1666,
+    "istruzioni": 45345,
+    "nodi_core_max": 3372,
+    "nop": 11,
+    "parole_max": 3372,
+    "secondi": 4.2,
+    "sta": true,
+    "vcpl": 3385
+   },
+   "16": {
+    "cammino_critico": 1666,
+    "istruzioni": 45483,
+    "nodi_core_max": 2942,
+    "nop": 79,
+    "parole_max": 2942,
+    "secondi": 4.2,
+    "sta": true,
+    "vcpl": 2989
+   },
+   "20": {
+    "cammino_critico": 1666,
+    "istruzioni": 45568,
+    "nodi_core_max": 2361,
+    "nop": 130,
+    "parole_max": 2421,
+    "secondi": 4.6,
+    "sta": true,
+    "vcpl": 3126
+   },
+   "24": {
+    "cammino_critico": 1705,
+    "istruzioni": 45741,
+    "nodi_core_max": 2033,
+    "nop": 274,
+    "parole_max": 2099,
+    "secondi": 4.9,
+    "sta": true,
+    "vcpl": 2743
+   },
+   "32": {
+    "cammino_critico": 1666,
+    "istruzioni": 46246,
+    "nodi_core_max": 1521,
+    "nop": 531,
+    "parole_max": 1621,
+    "secondi": 5.3,
+    "sta": true,
+    "vcpl": 2375
+   },
+   "64": {
+    "cammino_critico": 1735,
+    "istruzioni": 49022,
+    "nodi_core_max": 829,
+    "nop": 2393,
+    "parole_max": 902,
+    "secondi": 7.7,
+    "sta": true,
+    "vcpl": 1847
+   },
+   "128": {
+    "cammino_critico": 1703,
+    "istruzioni": 53246,
+    "nodi_core_max": 435,
+    "nop": 5479,
+    "parole_max": 517,
+    "secondi": 18.5,
+    "sta": true,
+    "vcpl": 1767
+   }
+  },
+  "spento": {
+   "8": {
+    "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 6): 4424, (0, 7): 4816, (0, 0): 4899, (0, 4): 4824, (0, 1): 4802, (0, 5): 4599, (0, 2): 4819, (0, 3): 4702}",
+    "sta": false
+   },
+   "9": {
+    "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 4): 4287, (0, 7): 4097, (0, 3): 4202, (0, 8): 4112, (0, 0): 4159, (0, 1): 4115, (0, 6): 4307, (0, 2): 4276, (0, 5): 4242}",
+    "sta": false
+   },
+   "10": {
+    "cammino_critico": 1666,
+    "istruzioni": 37935,
+    "nodi_core_max": 3889,
+    "nop": 10,
+    "parole_max": 3889,
+    "secondi": 3.6,
+    "sta": true,
+    "vcpl": 3971
+   },
+   "11": {
+    "cammino_critico": 1666,
+    "istruzioni": 37906,
+    "nodi_core_max": 3606,
+    "nop": 2,
+    "parole_max": 3606,
+    "secondi": 3.5,
+    "sta": true,
+    "vcpl": 3619
+   },
+   "12": {
+    "cammino_critico": 1666,
+    "istruzioni": 37971,
+    "nodi_core_max": 3301,
+    "nop": 64,
+    "parole_max": 3325,
+    "secondi": 3.5,
+    "sta": true,
+    "vcpl": 3632
+   },
+   "13": {
+    "cammino_critico": 1666,
+    "istruzioni": 37980,
+    "nodi_core_max": 3014,
+    "nop": 59,
+    "parole_max": 3036,
+    "secondi": 3.6,
+    "sta": true,
+    "vcpl": 3185
+   },
+   "14": {
+    "cammino_critico": 1666,
+    "istruzioni": 37996,
+    "nodi_core_max": 2789,
+    "nop": 109,
+    "parole_max": 2791,
+    "secondi": 3.7,
+    "sta": true,
+    "vcpl": 3289
+   },
+   "16": {
+    "cammino_critico": 1666,
+    "istruzioni": 38138,
+    "nodi_core_max": 2491,
+    "nop": 147,
+    "parole_max": 2540,
+    "secondi": 3.7,
+    "sta": true,
+    "vcpl": 2979
+   },
+   "20": {
+    "cammino_critico": 1666,
+    "istruzioni": 38342,
+    "nodi_core_max": 2057,
+    "nop": 157,
+    "parole_max": 2133,
+    "secondi": 4.2,
+    "sta": true,
+    "vcpl": 2822
+   },
+   "24": {
+    "cammino_critico": 1685,
+    "istruzioni": 38568,
+    "nodi_core_max": 1699,
+    "nop": 281,
+    "parole_max": 1758,
+    "secondi": 4.3,
+    "sta": true,
+    "vcpl": 2471
+   },
+   "32": {
+    "cammino_critico": 1666,
+    "istruzioni": 38902,
+    "nodi_core_max": 1307,
+    "nop": 470,
+    "parole_max": 1377,
+    "secondi": 5.0,
+    "sta": true,
+    "vcpl": 2118
+   },
+   "64": {
+    "cammino_critico": 1666,
+    "istruzioni": 41588,
+    "nodi_core_max": 707,
+    "nop": 2354,
+    "parole_max": 840,
+    "secondi": 7.3,
+    "sta": true,
+    "vcpl": 1768
+   },
+   "128": {
+    "cammino_critico": 1706,
+    "istruzioni": 45673,
+    "nodi_core_max": 384,
+    "nop": 5301,
+    "parole_max": 464,
+    "secondi": 15.7,
+    "sta": true,
+    "vcpl": 1770
+   }
+  }
+ },
+ "M2": {
+  "intero": {
+   "16": {
+    "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 0): 5688, (0, 5): 5710, (0, 1): 5654, (0, 2): 5822, (0, 9): 5650, (0, 3): 5615, (0, 7): 5690, (0, 13): 5775, (0, 10): 5436, (0",
+    "sta": false
+   },
+   "20": {
+    "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 13): 4484, (0, 16): 4680, (0, 12): 4589, (0, 14): 4533, (0, 11): 4678, (0, 4): 4322, (0, 10): 4230, (0, 9): 4200, (0, 1): 4690",
+    "sta": false
+   },
+   "22": {
+    "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 15): 4195, (0, 14): 4175, (0, 13): 4142, (0, 4): 4156, (0, 10): 4160, (0, 12): 4222, (0, 8): 4245, (0, 24): 4149, (0, 2): 4128",
+    "sta": false
+   },
+   "24": {
+    "cammino_critico": 1669,
+    "istruzioni": 90581,
+    "nodi_core_max": 3915,
+    "nop": 51,
+    "parole_max": 3915,
+    "secondi": 8.6,
+    "sta": true,
+    "vcpl": 3928
+   },
+   "26": {
+    "cammino_critico": 1669,
+    "istruzioni": 90628,
+    "nodi_core_max": 3636,
+    "nop": 15,
+    "parole_max": 3636,
+    "secondi": 9.2,
+    "sta": true,
+    "vcpl": 3649
+   },
+   "28": {
+    "cammino_critico": 1684,
+    "istruzioni": 90816,
+    "nodi_core_max": 3396,
+    "nop": 154,
+    "parole_max": 3431,
+    "secondi": 8.7,
+    "sta": true,
+    "vcpl": 3852
+   },
+   "32": {
+    "cammino_critico": 1674,
+    "istruzioni": 90677,
+    "nodi_core_max": 2957,
+    "nop": 152,
+    "parole_max": 2965,
+    "secondi": 9.4,
+    "sta": true,
+    "vcpl": 3407
+   },
+   "64": {
+    "cammino_critico": 1686,
+    "istruzioni": 92382,
+    "nodi_core_max": 1539,
+    "nop": 864,
+    "parole_max": 1644,
+    "secondi": 12.7,
+    "sta": true,
+    "vcpl": 2364
+   },
+   "128": {
+    "cammino_critico": 1718,
+    "istruzioni": 97458,
+    "nodi_core_max": 837,
+    "nop": 4288,
+    "parole_max": 925,
+    "secondi": 27.6,
+    "sta": true,
+    "vcpl": 1903
+   }
+  },
+  "spento": {
+   "16": {
+    "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 2): 4768, (0, 0): 4721, (0, 6): 4767, (0, 10): 4911, (0, 7): 4144, (0, 3): 4805, (0, 9): 4829, (0, 11): 4868, (0, 15): 4777, (",
+    "sta": false
+   },
+   "20": {
+    "cammino_critico": 1666,
+    "istruzioni": 75836,
+    "nodi_core_max": 3937,
+    "nop": 25,
+    "parole_max": 3937,
+    "secondi": 7.4,
+    "sta": true,
+    "vcpl": 3950
+   },
+   "22": {
+    "cammino_critico": 1671,
+    "istruzioni": 75890,
+    "nodi_core_max": 3561,
+    "nop": 64,
+    "parole_max": 3561,
+    "secondi": 7.4,
+    "sta": true,
+    "vcpl": 3809
+   },
+   "24": {
+    "cammino_critico": 1666,
+    "istruzioni": 75900,
+    "nodi_core_max": 3313,
+    "nop": 87,
+    "parole_max": 3317,
+    "secondi": 7.5,
+    "sta": true,
+    "vcpl": 3427
+   },
+   "26": {
+    "cammino_critico": 1666,
+    "istruzioni": 76040,
+    "nodi_core_max": 3063,
+    "nop": 192,
+    "parole_max": 3088,
+    "secondi": 7.7,
+    "sta": true,
+    "vcpl": 3677
+   },
+   "28": {
+    "cammino_critico": 1666,
+    "istruzioni": 76113,
+    "nodi_core_max": 2824,
+    "nop": 238,
+    "parole_max": 2894,
+    "secondi": 7.9,
+    "sta": true,
+    "vcpl": 3322
+   },
+   "32": {
+    "cammino_critico": 1666,
+    "istruzioni": 76249,
+    "nodi_core_max": 2468,
+    "nop": 275,
+    "parole_max": 2525,
+    "secondi": 8.1,
+    "sta": true,
+    "vcpl": 3310
+   },
+   "64": {
+    "cammino_critico": 1666,
+    "istruzioni": 77927,
+    "nodi_core_max": 1322,
+    "nop": 940,
+    "parole_max": 1372,
+    "secondi": 10.7,
+    "sta": true,
+    "vcpl": 2158
+   },
+   "128": {
+    "cammino_critico": 1666,
+    "istruzioni": 83132,
+    "nodi_core_max": 724,
+    "nop": 4666,
+    "parole_max": 804,
+    "secondi": 26.2,
+    "sta": true,
+    "vcpl": 1752
+   }
+  }
+ },
+ "velocita_C=266": {
+  "guadagno": 1.1814836898823462,
+  "migliore_intero": 0.005612998522895126,
+  "migliore_spento": 0.0066316662061342915,
+  "tabella": {
+   "intero": {
+    "M1 k=12": 0.005566801619433198,
+    "M1 k=128": 0.0011318619128466328,
+    "M1 k=13": 0.0055248618784530384,
+    "M1 k=14": 0.005612998522895126,
+    "M1 k=16": 0.005352960856473737,
+    "M1 k=20": 0.004158669225847729,
+    "M1 k=24": 0.004010207801676996,
+    "M1 k=32": 0.003368421052631579,
+    "M1 k=64": 0.002165674066053059,
+    "M2 k=128": 0.0021019442984760903,
+    "M2 k=24": 0.00560081466395112,
+    "M2 k=26": 0.005480953685941353,
+    "M2 k=28": 0.004672897196261682,
+    "M2 k=32": 0.004696213677722336,
+    "M2 k=64": 0.00338409475465313
+   },
+   "spento": {
+    "M1 k=10": 0.006547469151347267,
+    "M1 k=11": 0.0066316662061342915,
+    "M1 k=12": 0.006057268722466961,
+    "M1 k=128": 0.0011299435028248588,
+    "M1 k=13": 0.006279434850863423,
+    "M1 k=14": 0.005776831863788386,
+    "M1 k=16": 0.005370929842228936,
+    "M1 k=20": 0.004606661941885188,
+    "M1 k=24": 0.004451639012545528,
+    "M1 k=32": 0.003777148253068933,
+    "M1 k=64": 0.0022624434389140274,
+    "M2 k=128": 0.00228310502283105,
+    "M2 k=20": 0.006582278481012658,
+    "M2 k=22": 0.006300866369125755,
+    "M2 k=24": 0.006419608987452583,
+    "M2 k=26": 0.005439216752787599,
+    "M2 k=28": 0.005418422636965683,
+    "M2 k=32": 0.004833836858006042,
+    "M2 k=64": 0.0037071362372567192
+   }
+  }
+ },
+ "velocita_C=None": {
+  "guadagno": 1.1913924050632911,
+  "migliore_intero": 2.1249468763280918e-05,
+  "migliore_spento": 2.5316455696202533e-05,
+  "tabella": {
+   "intero": {
+    "M1 k=12": 2.1086369770580296e-05,
+    "M1 k=128": 4.421335597057159e-06,
+    "M1 k=13": 2.1249468763280918e-05,
+    "M1 k=14": 2.110149820637265e-05,
+    "M1 k=16": 2.0910003345600535e-05,
+    "M1 k=20": 1.599488163787588e-05,
+    "M1 k=24": 1.5190181066958317e-05,
+    "M1 k=32": 1.3157894736842106e-05,
+    "M1 k=64": 8.459664320519762e-06,
+    "M2 k=128": 8.210719915922228e-06,
+    "M2 k=24": 2.121520706042091e-05,
+    "M2 k=26": 2.1080591099774438e-05,
+    "M2 k=28": 1.8543242842308262e-05,
+    "M2 k=32": 1.8344584678602875e-05,
+    "M2 k=64": 1.321912013536379e-05
+   },
+   "spento": {
+    "M1 k=10": 2.518257365902795e-05,
+    "M1 k=11": 2.511994775050868e-05,
+    "M1 k=12": 2.2944199706314243e-05,
+    "M1 k=128": 4.413841807909605e-06,
+    "M1 k=13": 2.4151672503320856e-05,
+    "M1 k=14": 2.1717413021760848e-05,
+    "M1 k=16": 2.098019469620678e-05,
+    "M1 k=20": 1.771793054571226e-05,
+    "M1 k=24": 1.686226898691488e-05,
+    "M1 k=32": 1.475448536355052e-05,
+    "M1 k=64": 8.83766968325792e-06,
+    "M2 k=128": 8.91837899543379e-06,
+    "M2 k=20": 2.5316455696202533e-05,
+    "M2 k=22": 2.3866918064870282e-05,
+    "M2 k=24": 2.4316700710047662e-05,
+    "M2 k=26": 2.0920064433798455e-05,
+    "M2 k=28": 2.1501677130816204e-05,
+    "M2 k=32": 1.8882175226586103e-05,
+    "M2 k=64": 1.448100092678406e-05
+   }
+  }
+ }
+}
