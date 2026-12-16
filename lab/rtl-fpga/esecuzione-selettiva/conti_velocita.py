@@ -1,6 +1,10 @@
 """Forbice di velocità su 8 FPGA rifatta con l'esecuzione selettiva MISURATA e con gli scambi contati per giro.
 
-Cosa si conta: tempo di un ciclo simulato = calcolo / guadagno + scambi per ciclo x tempo di uno scambio.
+Cosa si conta: tempo di un ciclo simulato = calcolo x squilibrio / guadagno + scambi per ciclo x tempo di uno scambio.
+- squilibrio per giro (revisore giro 3): con gli scambi a giri, ogni giro aspetta l'FPGA più carico in quel giro; sulla
+  divisione di KaHyPar a k=8 di Rocket grande la somma sui giri del pezzo più lento è 2,159 volte il lavoro totale / 8
+  (MISURATO: base 9330, totale 34569, Struttura di misura.py). Con un solo scambio per ciclo (alternativa D, RepCut) non
+  ci sono giri: squilibrio 1, più il 3,81% di logica copiata (RIPORTATO in PIANO-v3 r. 128), quindi 1,0381.
 - calcolo: 21,3 us = ciclo a 47 kHz, tetto medio di tetti_fase2.py senza scambi (STIMATO, ceo-review-39x-contro-3x.md);
 - guadagno dell'esecuzione selettiva (MISURATO su Rocket grande, metodo 2b, risultati/risultato_rocket_grande.txt, non su
   lr10): 1,00 (nessuno), 1,172 (k=8, la stessa divisione da cui vengono gli scambi) e 1,372 (k=256, più vicino ai core);
@@ -15,21 +19,33 @@ from fractions import Fraction as Fr
 
 VERILATOR_KHZ = Fr("9.27")
 CALCOLO_US = Fr(1000) / 47   # 47 kHz
-N_SCAMBI = (5, 6, 7, 13)  # giri MISURATI: Rocket grande k=8: 5 (fase 1) e 6 (oggi); Rocket 32 core k=8: 7;
-# Rocket 64 core k=4: 13 (k=8 non misurato, i giri crescono con k) - fase1/risultati/divisore-rocket-*.txt
+SQUILIBRIO_GIRI = Fr(9330) / (Fr(34569) / 8)
+COPIA_D = Fr("1.0381")
+# (nome, scambi per ciclo, squilibrio); giri MISURATI: Rocket grande k=8: 5 (fase 1) e 6 (oggi); Rocket 32 core k=8: 7;
+# Rocket 64 core k=4: 13 (k=8 non misurato) - fase1/risultati/divisore-rocket-*.txt. Lo squilibrio 2,159 è misurato
+# solo su Rocket grande e si usa anche per gli altri casi (STIMATO).
+CASI = [("conto vecchio, lavoro diviso alla perfezione", 1, Fr(1)),
+        ("alternativa D (RepCut, un solo scambio)", 1, COPIA_D)] + \
+       [(f"{n} giri, squilibrio per giro", n, SQUILIBRIO_GIRI) for n in (5, 6, 7, 13)] + \
+       [(f"{n} giri, se una divisione bilanciasse ogni giro", n, Fr(1)) for n in (5, 6, 7, 13)]
 
-def modo1(g, n, s):
-    return 1000 / (CALCOLO_US / g + n * s) / VERILATOR_KHZ
 
-def modo2(g, n, s):
-    f_calcolo = Fr(47) * g                  # kHz
+def modo1(g, n, s, q):
+    return 1000 / (CALCOLO_US * q / g + n * s) / VERILATOR_KHZ
+
+
+def modo2(g, n, s, q):
+    f_calcolo = Fr(47) * g / q              # kHz
     f_scambio = Fr(1000) / s                # kHz se ci fosse solo uno scambio per ciclo
     return 1 / (1 / f_calcolo + n / f_scambio) / VERILATOR_KHZ
 
-for n in (1, 3) + N_SCAMBI:  # 3: esempio con meno giri tra FPGA
+
+print(f"squilibrio per giro {float(SQUILIBRIO_GIRI):.3f}")
+for nome, n, q in CASI:
     for g in (Fr(1), Fr("1.172"), Fr("1.372")):
+        r = []
         for s in (2, 10):
-            a, b = modo1(g, n, s), modo2(g, n, s)
+            a, b = modo1(g, n, s, q), modo2(g, n, s, q)
             assert abs(a - b) < Fr(1, 10**9)
-            print(f"scambi per ciclo {n}, guadagno {float(g):.3f}x, scambio {s} us: {float(a):.2f}x Verilator "
-                  f"(due modi uguali)")
+            r.append(f"{float(a):.2f}x")
+        print(f"{nome}; guadagno selettivo {float(g):.3f}x: {r[0]} con 2 us, {r[1]} con 10 us (due modi uguali)")

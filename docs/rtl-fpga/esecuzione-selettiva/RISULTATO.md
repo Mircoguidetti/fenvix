@@ -7,14 +7,19 @@ Saltare i pezzi con gli ingressi fermi rende il calcolo **1,08-1,44× più veloc
 che abbiamo, sui cicli in cui il programma gira. Lotus dichiara fino a 2,3× (RIPORTATO in `ceo-review-39x-contro-3x.md`): noi stiamo in basso nella sua
 forbice.
 
-C'è però un fatto più importante, trovato durante la misura. **La velocità la decidono gli scambi tra FPGA, non il
-calcolo.** Nel nostro disegno ogni ciclo fa tanti scambi quanti sono i giri: 5-6 su Rocket a 1 core, 7 a 32 core, 13 a 64 core
-(giri MISURATI, scambi STIMATI dal modello di `a_pezzi.py`), non 1 come nel conto del 39×. lr10 non è misurato.
-Con 2 µs a scambio: **3,2-4,2× Verilator con 5-6 scambi**, sopra la soglia di 3×, ma **2,3-2,6× con 13**. Con 10 µs:
-1,3-1,7× e sotto 1× (STIMATO). La strada per tornare sopra è già nel piano: l'alternativa D (RepCut), un solo scambio
-per ciclo, che riporta a 4,6-6,2× con 2 µs.
+C'è però un fatto più importante, trovato durante la misura e la revisione. **Con gli scambi a giri, come nel
+disegno di oggi, la velocità la decidono gli scambi e lo squilibrio fra FPGA in ogni giro, non il calcolo.**
+- Ogni ciclo fa tanti scambi quanti sono i giri: 5-6 su Rocket a 1 core, 7 a 32 core, 13 a 64 core (giri MISURATI,
+  scambi STIMATI dal modello di `a_pezzi.py`). lr10 non è misurato.
+- In ogni giro si aspetta l'FPGA più carico: sulla divisione di Rocket grande in 8 il tempo di calcolo è 2,16 volte
+  quello con il lavoro diviso alla perfezione (MISURATO).
+- Risultato con 2 µs a scambio: **1,5-2,5× Verilator**, sotto la soglia di 3× (STIMATO).
 
-Il tempo di uno scambio non è pubblicato. Il piano lo misura nel passo 3a: è il numero che decide.
+**La strada per tornare sopra 3× è già nel piano: l'alternativa D (RepCut), un solo scambio per ciclo e niente giri.**
+Dà **4,5-6,0× con 2 µs e 3,4-4,1× con 10 µs** (STIMATO, `conti_velocita.py`), cioè sopra la soglia anche con lo scambio
+lento. Quanta logica va copiata sui nostri chip non è ancora misurato (RepCut riporta 3,81%).
+
+Il tempo di uno scambio non è pubblicato. Il piano lo misura nel passo 3a.
 
 ## Cosa abbiamo misurato
 
@@ -62,48 +67,58 @@ Le singole operazioni con gli argomenti fermi sono il 78-94% (MISURATO, 2c).
 
 ## La forbice di velocità rifatta (STIMATO)
 
-Il conto del 39× (`ceo-review-39x-contro-3x.md`) aggiungeva un solo scambio da 2-10 µs per ciclo. Ma nel nostro disegno
-un ciclo fa uno scambio per ogni attraversamento tra pezzi, più uno al fronte. In `a_pezzi.py` i giri sono
-1 + attraversamenti, quindi gli scambi per ciclo sono uguali ai giri (dopo l'ultimo giro non resta niente da scambiare:
-provato dal revisore con un contatore, 0 valori). Su 8 FPGA Rocket grande fa 6 giri (MISURATO con `misura.py` e
-`prova_divisore.py`); la fase 1 ne contava 5 su un FIRRTL precedente. Quindi 5-6 scambi per ciclo.
+Il conto del 39× (`ceo-review-39x-contro-3x.md`) aggiungeva un solo scambio da 2-10 µs per ciclo, con il lavoro diviso
+alla perfezione. Nel disegno di oggi non è così, per due motivi.
+1. **Più scambi.** Un ciclo fa uno scambio per ogni attraversamento tra pezzi, più uno al fronte. In `a_pezzi.py` i giri
+   sono 1 + attraversamenti, quindi gli scambi per ciclo sono uguali ai giri. Dopo l'ultimo giro non resta niente da
+   scambiare: il revisore l'ha provato con un contatore, 0 valori.
+   - Giri a k=8 su Rocket grande: 6 oggi (MISURATO con `misura.py` e `prova_divisore.py`), 5 in fase 1 su un FIRRTL
+     precedente.
+   - Giri a k=8 su Rocket a 32 core: 7. A 64 core già 13 con k=4 (`fase1/risultati/divisore-rocket-*.txt`).
+2. **Squilibrio per giro.** Ogni giro aspetta l'FPGA più carico in quel giro. KaHyPar bilancia il lavoro totale, non
+   quello di ogni giro. Su Rocket grande a k=8 la somma sui giri del pezzo più lento è 9.330, contro 34.569 / 8 =
+   4.321 con il lavoro diviso alla perfezione: 2,16 volte (MISURATO). Si usa lo stesso 2,16 per gli altri casi
+   (STIMATO).
 
 Programma: `lab/rtl-fpga/esecuzione-selettiva/conti_velocita.py`, rifatto in due modi (tempi sommati e frequenze in
-serie). Ipotesi: calcolo 21,3 µs a ciclo (47 kHz, tetto medio con il lavoro diviso alla perfezione su 3.184 core),
-Verilator 9,27 kHz. Il guadagno selettivo è preso in due modi: 1,17 (k=8, la stessa divisione degli scambi) e 1,37
-(k=256, più vicino a come il lavoro è diviso fra i core). Applicarlo al tetto è un'estrapolazione.
+serie); uscita in `risultati/conti_velocita.txt`.
+- Ipotesi: calcolo 21,3 µs a ciclo (47 kHz, tetto medio con il lavoro diviso alla perfezione su 3.184 core);
+  Verilator 9,27 kHz.
+- Il guadagno selettivo è 1,00, 1,17 (k=8) o 1,37 (k=256). Applicarlo al tetto è un'estrapolazione.
 
-| scambi per ciclo | guadagno selettivo | 2 µs a scambio | 10 µs a scambio |
+| caso | scambi per ciclo | 2 µs a scambio | 10 µs a scambio |
 |---|---|---|---|
-| 1 (conto vecchio) | 1,00 | 4,63× | 3,45× |
-| 1 (conto vecchio) | 1,37 | 6,16× | 4,23× |
-| 5-6 | 1,00 | 3,24-3,45× | 1,33-1,51× |
-| 5-6 | 1,17 | 3,58-3,83× | 1,38-1,58× |
-| 5-6 | 1,37 | 3,92-4,23× | 1,43-1,65× |
-| 7 (32 core) | 1,00-1,37 | 3,06-3,66× | 1,18-1,26× |
-| 13 (64 core, k=4) | 1,00-1,37 | 2,28-2,60× | 0,71-0,74× |
+| conto vecchio | 1 | 4,63-6,16× | 3,45-4,23× |
+| **alternativa D** (RepCut, +3,81% di logica) | 1 | **4,48-5,96×** | **3,36-4,13×** |
+| disegno di oggi, con squilibrio 2,16 | 5-6 | 1,86-2,48× | 1,02-1,29× |
+| disegno di oggi, con squilibrio 2,16 | 7 | 1,80-2,27× | 0,93-1,04× |
+| disegno di oggi, con squilibrio 2,16 | 13 | 1,50-1,81× | 0,61-0,66× |
+| se una divisione bilanciasse ogni giro | 5-6 | 3,24-4,23× | 1,33-1,65× |
+| se una divisione bilanciasse ogni giro | 7-13 | 2,28-3,66× | 0,71-1,26× |
 
-Quindi la forbice 5,6-9,6× del documento sul 39× non regge. Si basava su 2,3× di esecuzione selettiva e su un solo
-scambio per ciclo. Con i numeri misurati oggi il bersaglio realistico, con più scambi per ciclo, è **2,3-4,2× se lo scambio dura
-circa 2 µs**; con un solo scambio per ciclo (alternativa D) torna **4,6-6,2×**. I giri crescono con i core: su lr10
-saranno probabilmente più di 6 (non misurato).
+Ogni intervallo va dal guadagno selettivo 1,00 al guadagno 1,37.
+
+Quindi la forbice 5,6-9,6× del documento sul 39× non regge così com'è: si basava su 2,3× di esecuzione selettiva e su
+un solo scambio per ciclo. Un solo scambio per ciclo però si può avere, con l'alternativa D: lì la forbice è
+**4,5-6,0× con 2 µs** e resta sopra 3× anche con 10 µs.
 
 ## Come arrivare all'obiettivo
 
-Il risultato è vicino alla soglia di 3×, e la strada passa dagli scambi, non dal calcolo.
+Il disegno a giri sta sotto la soglia, ma l'alternativa D del piano ci porta sopra con margine. Le strade, in ordine:
 
-0. **Un solo scambio per ciclo (alternativa D del piano, `PIANO-v3.md` r. 128):** copiare un po' di logica nei pezzi
-   (RepCut, 3,81% di logica copiata, RIPORTATO) toglie gli scambi in mezzo al ciclo. Con 1 scambio: 4,63-6,16× a 2 µs e
-   3,45-4,23× a 10 µs (STIMATO, `conti_velocita.py`). È la strada più forte, ed è già prevista (+2-3 settimane, 0 €).
-1. **Misurare lo scambio** (passo 3a del piano, già previsto). Se dura circa 2 µs, siamo sopra la soglia.
-2. **Meno giri tra FPGA.** La fase 1 aveva già un piano B per "troppi giri": KaHyPar pesato sui cammini. Ogni giro in
-   meno toglie uno scambio su 5-6. Con 3 scambi invece di 6 si arriva a 3,95× con 2 µs e 2,10× con 10 µs; con anche
-   il salto selettivo, 5,02× e 2,37× (STIMATO, `conti_velocita.py`). Quanti giri si possono togliere non è misurato.
-3. **Il trucco di Lotus vero** non è il salto selettivo, ma i pezzi che non si aspettano tutti a ogni giro (CMB) più le
+1. **Alternativa D, un solo scambio per ciclo** (`PIANO-v3.md` r. 128, +2-3 settimane, 0 €). Si copia nei pezzi la
+   logica che serve, così ogni FPGA calcola tutto il suo ciclo da solo e scambia solo i registri al fronte. Non ci sono
+   giri, quindi non c'è nemmeno lo squilibrio per giro. Risultato: 4,48-5,96× con 2 µs, 3,36-4,13× con 10 µs
+   (STIMATO). Il punto da misurare è quanta logica va copiata sui nostri chip a k=8. RepCut riporta 3,81% su un SoC
+   grande. Si misura gratis con il codice che c'è (coni di stato di `misura.py`).
+2. **Misurare lo scambio** (passo 3a del piano, già previsto). Decide fra il caso 2 µs e il caso 10 µs.
+3. **Divisione bilanciata per giro**: KaHyPar pesato sui cammini, il piano B della fase 1. Se togliesse tutto lo
+   squilibrio, con 5-6 giri si arriverebbe a 3,24-4,23× con 2 µs (STIMATO). Resta sotto D.
+4. **Il trucco di Lotus vero** non è il salto selettivo, ma i pezzi che non si aspettano tutti a ogni giro (CMB) più le
    fibre a 200 ns. Su F2 le fibre non ci sono.
 
-Prossimo passo possibile, solo con il sì di Mirko: idea C (e-graphs, 4 giorni). Oppure, secondo me più utile, i giri
-tra FPGA (punto 2).
+Prossimo passo proposto, solo con il sì di Mirko: misurare la logica da copiare per l'alternativa D su Rocket, gratis,
+circa 1 giorno (STIMATO: il codice dei coni esiste già). Idea C (e-graphs, 4 giorni) viene dopo.
 
 ## gstack e revisori
 
@@ -118,3 +133,6 @@ tra FPGA (punto 2).
   tornavano; 3 BASSO). Tutti corretti qui sopra.
 - Giro 2 del revisore esterno: PULITO (1 MEDIO: i giri di Rocket a 1 core applicati a lr10, mancavano i 7 e 13 giri
   già misurati a 32 e 64 core; 1 BASSO: mancava l'alternativa D del piano). Corretti, passano a un revisore nuovo.
+- Giro 3 del revisore esterno: NON PULITO, 1 ALTO: il calcolo supponeva il lavoro diviso alla perfezione, ma con i giri
+  ogni giro aspetta l'FPGA più carico (2,16 volte, rifatto da me con `misura.Struttura`: base 9.330, totale 34.569).
+  2 BASSO: mancava il caso a 7 scambi con 10 µs; il costo della logica copiata in D non era contato. Corretti.
