@@ -58,3 +58,29 @@ Audit dei casi limite sulle sole correzioni del giro 1 (agente indipendente). 0 
 | 10 | codice negativo in `isa.csv` accettato | corretto: `0 ≤ codice`; prova in `test_isa.py` |
 
 Dopo le correzioni (MISURATO): `test_isa.py` 6 prove, `test_modello.py` 22 prove, `test_guasti.py` 55 guasti tutti presi.
+
+## Giro 3: review completa (10 specialisti + audit dei casi limite) e revisore esterno, su c5b1271..33778a0
+
+Pre-Landing Review: 0 CRITICAL. Revisore esterno di CLAUDE.md (istanza nuova, solo file e domanda): **PULITO**,
+0 CRITICI, 0 ALTI, 2 MEDI, 2 BASSI.
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | esterno MEDIO + testing | ISA.md diceva "ogni regola stretta" provata: tetto di W, registro di `init`, parole per voce, core con FPGA ≥ F, C = 0 per 7 istruzioni, bordi della finestra di LST, invii in due FPGA nello stesso ciclo non avevano una prova che li prendesse | prove nuove per tutti; 12 guasti nuovi, tutti presi; la frase di ISA.md ora dice "le regole che hanno un guasto" |
+| 2 | esterno MEDIO | valore di XSEND provato solo con numeri piccoli (un taglio a 8 bit passava) | prova con 0xABCD e guasto "XSEND a 8 bit" |
+| 3 | esterno BASSO | "64 bit scelta nostra": anche Manticore usa istruzioni da 64 bit | ISA.md corretto (RIPORTATO) |
+| 4 | esterno BASSO + maintainability + testing | `test_guasti.py` diceva di mettere guasti anche in `isa.py` | testo corretto: `isa.py` ha le sue prove in `test_isa.py` |
+| 5 | data-migration + audit | `isa` = `true` o `1.0` accettato | errore; prova e guasto |
+| 6 | api-contract + data-migration | il formato §8 è cambiato restando versione 1 | *deciso da Claude, da rivedere*: la versione 1 resta aperta finché nessun altro la usa (nessun file `.fnxp` fuori dalle prove); dal primo utilizzatore ogni cambio la alza (ISA.md, in cima) |
+| 7 | audit | JSON annidato molto in profondità → `RecursionError` | `ErroreModello`; prova e guasto aggiornato |
+| 8 | audit | `decodifica` con una parola non intera → `TypeError` | `ErroreISA`; prova in `test_isa.py` |
+| 9 | audit | la tabella delle funzioni restava legata al documento | copiata al caricamento; prova e guasto |
+| 10 | audit | `scrivi_ingressi` con una lista, nomi di ingresso non testo → errori grezzi | `ErroreModello`; prove |
+| 11 | performance | LLD dopo molti LST allo stesso indirizzo: costo quadratico | si tiene solo l'ultimo LST per indirizzo: un core emette un'istruzione per ciclo e le finestre hanno la stessa lunghezza, quindi un ciclo nella finestra di un LST di prima è anche nella finestra dell'ultimo; i guasti sui due bordi sono presi |
+| 12 | simplification + maintainability | `ciclo_ora` inutile; `Istruzione.latenza`/`sintassi` mai letti; `importlib` non usato | tolti |
+| 13 | security (nota, non rilievo) | `vcpl` senza tetto: un valore enorme fa girare a lungo | **non fatto**, *deciso da Claude, da rivedere*: i file li scrive il nostro compilatore e il modello gira in locale, non c'è un confine di fiducia; si mette un tetto se il modello leggerà file di altri |
+| 14 | cross-cutting | manca la sezione del revisore esterno e la riga del registro | questa sezione; riga 49 del registro |
+| — | design, state-machines | NO FINDINGS | — |
+
+Dopo le correzioni (MISURATO): `test_isa.py` 7 prove, `test_modello.py` 27 prove, `test_guasti.py` 67 guasti tutti presi.
+Le correzioni vanno a un revisore nuovo (giro 4).

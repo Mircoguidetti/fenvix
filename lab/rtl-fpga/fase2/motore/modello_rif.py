@@ -56,7 +56,7 @@ class Programma:
             raise ErroreModello(f'documento del programma malformato: {type(e).__name__} {e}')
 
     def _leggi(self, doc, istruzioni):
-        if doc.get('isa') != 1:
+        if type(doc.get('isa')) is not int or doc['isa'] != 1:
             raise ErroreModello(f'isa {doc.get("isa")!r}: questo modello esegue la versione 1')
         for p in PARAMETRI:
             if p not in doc:
@@ -83,6 +83,7 @@ class Programma:
                 raise ErroreModello(f'core {fc}: la tabella delle funzioni vuole 32 voci')
             for t in tabella:
                 intero(t, f'core {fc}: voce della tabella', 0, M16)
+            tabella = list(tabella)                    # copia: un cambio del documento dopo il controllo non conta
             init, visti = [], set()
             for r, v in voce['init']:
                 self._registro(r)
@@ -131,6 +132,8 @@ class Programma:
             self.scambi[k] = [posto_host(d, f'casella {k}') for d in voce['destinazioni']]
         self.ingressi = {}
         for n, v in doc.get('ingressi', {}).items():
+            if not isinstance(n, str):
+                raise ErroreModello(f'nome di ingresso {n!r} non è un testo')
             self.ingressi[n] = {'w': intero(v['w'], f'{n}: larghezza', 1),
                                 'parole': [[posto_host(d, f'ingresso {n}') for d in pz] for pz in v['parole']]}
         self.registri = {n: {'w': intero(v['w'], f'{n}: larghezza', 1), 'padrone': [self._posto(d) for d in v['padrone']],
@@ -189,7 +192,7 @@ class Programma:
                 doc = json.load(f, object_pairs_hook=_senza_doppioni)
             with open(nome + '.fnxp.bin', 'rb') as f:
                 dati = f.read()
-        except (OSError, ValueError) as e:              # ValueError comprende JSON e UTF-8 rotti
+        except (OSError, ValueError, RecursionError) as e:   # ValueError comprende JSON e UTF-8 rotti
             raise ErroreModello(f'file del programma illeggibile: {type(e).__name__} {e}')
         if not isinstance(doc, dict) or doc.get('bin_sha256') != hashlib.sha256(dati).hexdigest():
             raise ErroreModello('il file binario non è quello scritto con questo JSON (bin_sha256 diverso)')
@@ -275,6 +278,8 @@ class Macchina:
     def scrivi_ingressi(self, valori):
         """ISA.md §6: l'host scrive gli ingressi del ciclo che sta per partire (C = 0)."""
         self._sana()
+        if not isinstance(valori, dict):
+            raise ErroreModello('gli ingressi vanno dati come dizionario nome -> valore')
         for n, v in valori.items():                     # prima tutti i controlli: un errore qui non cambia niente
             if n not in self.p.ingressi:
                 raise ErroreModello(f'ingresso sconosciuto {n}')
@@ -319,7 +324,7 @@ class Macchina:
         self.scritti = set()
         effetti = defaultdict(list)          # ciclo da cui è visibile -> [(tipo, fc, chi, valore)]
         in_volo = {}                         # (fc, r) -> (primo ciclo in volo, ciclo da cui è visibile)
-        mem_volo = defaultdict(list)         # (fc, indirizzo) -> [(primo ciclo in volo, visibile)]
+        mem_volo = {}                        # (fc, indirizzo) -> (primo ciclo in volo, visibile) dell'ultimo LST
         collegamenti = {}                    # (ciclo, f, nodo, direzione) -> chi
         arrivi = {}                          # (ciclo, f, core) -> chi
         caselle = {}                         # (f, casella) -> valore, quando la scrittura è arrivata
@@ -338,7 +343,7 @@ class Macchina:
 
         def scrivi(fc, r, valore, carry, primo, visibile, chi):
             x = in_volo.get((fc, r))
-            if x and x[1] > ciclo_ora[0]:              # l'effetto di prima non è ancora visibile: è in volo
+            if x and x[1] > ciclo:              # l'effetto di prima non è ancora visibile: è in volo
                 raise ErroreModello(f'{chi}: scrive r{r} del core {fc} con un altro effetto in volo '
                                     f'(visibile dal ciclo {x[1]})')
             if visibile > p.vcpl:
@@ -346,9 +351,7 @@ class Macchina:
             in_volo[(fc, r)] = (primo, visibile)
             effetti[visibile].append(('r', fc, r, (valore, carry)))
 
-        ciclo_ora = [0]
         for ciclo in range(0, p.vcpl + 1):
-            ciclo_ora[0] = ciclo
             for tipo, fc, chi, val in effetti.pop(ciclo, ()):           # effetti visibili da questo ciclo
                 if tipo == 'r':
                     self.V[fc][chi], self.C[fc][chi] = val
@@ -418,9 +421,11 @@ class Macchina:
                     ind = v['base'] + g('a')
                     if ind >= p.W:
                         raise ErroreModello(f'{chi}: indirizzo {ind} fuori dalla memoria locale ({p.W} parole)')
-                    for primo, visibile in mem_volo.get((fc, ind), ()):
-                        if primo <= ciclo < visibile:
-                            raise ErroreModello(f'{chi}: legge l\'indirizzo {ind} con un LST in volo')
+                    # basta l'ultimo LST: un core emette un'istruzione per ciclo e le finestre sono lunghe uguali,
+                    # quindi se il ciclo cade nella finestra di un LST di prima cade anche in quella dell'ultimo
+                    primo, visibile = mem_volo.get((fc, ind), (0, 0))
+                    if primo <= ciclo < visibile:
+                        raise ErroreModello(f'{chi}: legge l\'indirizzo {ind} con un LST in volo')
                     scrivi(fc, v['rd'], self.M[fc][ind], 0, ciclo + 1, vis, chi)
                 elif nome == 'LST':
                     ind = v['base'] + g('a')
@@ -429,7 +434,7 @@ class Macchina:
                         raise ErroreModello(f'{chi}: indirizzo {ind} fuori dalla memoria locale ({p.W} parole)')
                     if vis > p.vcpl:
                         raise ErroreModello(f'{chi}: effetto visibile al ciclo {vis}, dopo VCPL = {p.vcpl}')
-                    mem_volo[(fc, ind)].append((ciclo + 1, vis))
+                    mem_volo[(fc, ind)] = (ciclo + 1, vis)
                     if pr & 1:
                         effetti[vis].append(('m', fc, ind, val))
                 elif nome == 'SEND':

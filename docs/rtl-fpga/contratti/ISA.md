@@ -1,7 +1,9 @@
 # Contratto ISA del motore, versione 1 (16/12/2026, dopo la plan-eng-review: rapporto `fase2/gstack/02-plan-eng-review-isa.md`)
 
-- Padrone: thread della fase 2 (PROGETTO-fase2, T1). Ogni cambio alza la versione (`isa 1` nella prima riga di un
-  programma) e il padrone avvisa i thread che la usano (fase 3: core vero su FPGA).
+- Padrone: thread della fase 2 (PROGETTO-fase2, T1). La versione 1 resta aperta finché nessun altro la usa: fino a
+  quel momento si corregge sul posto (nessun file `.fnxp` esiste fuori dalle prove: controllato con `git ls-files`).
+  Dal primo utilizzatore (fase 3: core vero su FPGA) ogni cambio alza la versione (`isa` nel JSON del programma) e
+  il padrone avvisa i thread che la usano. *Deciso da Claude, da revisionare* (review del modello, giro 3).
 - Tabella unica delle istruzioni: `contratti/isa.csv`. Questo testo, l'assemblatore del compilatore e il decodificatore
   dei modelli (Python di riferimento e C++) si fanno da quella tabella.
 - Codice di riferimento: `lab/rtl-fpga/fase2/motore/isa.py` (lettura della tabella, codifica e decodifica) e
@@ -9,15 +11,15 @@
 
 ## Cosa ha verificato / cosa NON ha verificato
 - Verificato con prove del codice (MISURATO, 16/12, `lab/rtl-fpga/fase2/motore/test/`): codifica e decodifica di ogni
-  istruzione, campi e intervalli, tabelle rotte (`test_isa.py`, 6 prove); semantica di ogni istruzione contro formule
-  scritte nelle prove, catene a 64 bit, tempi, rete, memoria, scambio, ingressi, mappa dei nomi e ogni regola
-  stretta del modello di riferimento (`test_modello.py`, 22 prove); 55 guasti messi apposta nel modello, tutti presi
+  istruzione, campi e intervalli, tabelle rotte (`test_isa.py`, 7 prove); semantica di ogni istruzione contro formule
+  scritte nelle prove, catene a 64 bit, tempi, rete, memoria, scambio, ingressi, mappa dei nomi e le regole
+  strette del modello di riferimento che hanno un guasto in `test_guasti.py` (`test_modello.py`, 27 prove); 67 guasti messi apposta nel modello, tutti presi
   (`test_guasti.py`). Velocità del modello Python: circa 578.000 istruzioni al secondo (`ADD`) e 305.000 (`LUT`) su
   32 core × 1.000 istruzioni (MISURATO, programma in `/tmp`, non salvato: solo un ordine di grandezza).
 - RIPORTATO (Manticore, arXiv 2301.09413, letto il 16/12): parola di 16 bit con riporto, 2.048 registri, pipeline di
   14 stadi senza blocchi, 32 funzioni a 4 ingressi da tabella, 4.096 istruzioni per core, rete a toro 2D, modello
-  BSP statico (PROGETTO-fase2, sezione in cima). La larghezza dell'istruzione (64 bit) e la codifica sono scelte
-  nostre (§7). Le differenze da Manticore sono scritte in ogni punto.
+  BSP statico (PROGETTO-fase2, sezione in cima). Anche Manticore ha istruzioni da 64 bit (memoria
+  delle istruzioni 4096 × 64 in URAM, RIPORTATO); la codifica dei campi è nostra (§7). Le differenze da Manticore sono scritte in ogni punto.
 - MISURATO (conteggio con `awk` delle righe di FNX-IR, 16/12): nei chip delle prove non ci sono divisioni
   (`divu`/`divs`/`modu`/`mods`); spostamenti di quantità variabile 165 (Rocket piccolo), 253 (grande), 2 (PicoRV32);
   operazioni più larghe di 64 bit 68 e 336 nei due Rocket. Rocket piccolo ha 14.252 operazioni: con P = 4.096

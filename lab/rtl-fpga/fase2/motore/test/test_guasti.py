@@ -1,11 +1,12 @@
-"""Prova delle prove: ogni guasto messo apposta nel modello (o in isa.py) deve far fallire almeno una prova.
+"""Prova delle prove: ogni guasto messo apposta nel modello (`modello_rif.py`) deve far fallire almeno una prova.
+
+`isa.py` non ha guasti qui: le sue prove sono in `test_isa.py` (anche con tabelle rotte apposta).
 
 Regola del progetto: nessuna prova senza un errore che prenderebbe. Ogni guasto è una sostituzione di testo nel
 sorgente; il modulo guasto si carica a parte e le prove di `test_modello.py` girano su di lui.
 
 Uso: python3 test/test_guasti.py   (dalla cartella motore/). Esce con 1 se un guasto passa inosservato.
 """
-import importlib.util
 import os
 import sys
 import types
@@ -22,7 +23,7 @@ GUASTI = {
     'ADDC senza riporto in ingresso': ("(leggi_c(fc, v['c'], ciclo, chi) if nome == 'ADDC' else 0)", "0"),
     'latenza L - 1': ("vis = ciclo + L\n", "vis = ciclo + L - 1\n"),
     'lettura in volo non controllata': ("if x and x[0] <= ciclo < x[1]:", "if False:"),
-    'doppio effetto non controllato': ("if x and x[1] > ciclo_ora[0]:", "if False:"),
+    'doppio effetto non controllato': ("if x and x[1] > ciclo:", "if False:"),
     'VCPL non controllato (registri)': ("if visibile > p.vcpl:", "if False:"),
     'VCPL non controllato (LST)': ("if vis > p.vcpl:\n                        raise ErroreModello(f'{chi}: effetto visibile al ciclo {vis}, dopo VCPL = {p.vcpl}')\n                    mem_volo",
                                   "if False:\n                        pass\n                    mem_volo"),
@@ -67,18 +68,32 @@ GUASTI = {
     'casella doppia non controllata': ("if k in caselle_scritte:", "if False:"),
     'bit sopra la larghezza ignorati': ("if v >> w:\n            raise ErroreModello(f'{nome}", "if False:\n            raise ErroreModello(f'{nome}"),
     'ingresso solo parola bassa': ("for i, posti in enumerate(d['parole']):", "for i, posti in enumerate(d['parole'][:1]):"),
-    'memoria fuori misura non controllata': ("if ind >= p.W:\n                        raise ErroreModello(f'{chi}: indirizzo {ind} fuori dalla memoria locale ({p.W} parole)')\n                    for",
-                                             "if False:\n                        raise ErroreModello('')\n                    for"),
+    'memoria fuori misura non controllata': ("if ind >= p.W:\n                        raise ErroreModello(f'{chi}: indirizzo {ind} fuori dalla memoria locale ({p.W} parole)')\n                    # basta",
+                                             "if False:\n                        raise ErroreModello('')\n                    # basta"),
     'NOP lungo 1': ("ciclo += val['n'] if nome == 'NOP' else 1", "ciclo += 1"),
     'GETC legge il valore': ("scrivi(fc, v['rd'], leggi_c(fc, v['a'], ciclo, chi), 0,", "scrivi(fc, v['rd'], g('a') & 1, 0,"),
     'sha del binario non controllato': ("if not isinstance(doc, dict) or doc.get('bin_sha256') != hashlib.sha256(dati).hexdigest():",
                                         "if not isinstance(doc, dict):"),
     'scrivi_file senza controllo': ("    Programma(doc, istruzioni, tab)\n    doc = json.loads", "    doc = json.loads"),
     'chiavi JSON ripetute accettate': ("        if k in d:\n            raise ErroreModello(f'chiave", "        if False:\n            raise ErroreModello(f'chiave"),
-    'file illeggibile come errore grezzo': ("except (OSError, ValueError) as e:", "except ZeroDivisionError as e:"),
+    'file illeggibile come errore grezzo': ("except (OSError, ValueError, RecursionError) as e:", "except ZeroDivisionError as e:"),
     'coordinate non intere': ("fc = (intero(f, 'fpga', 0), intero(c, 'core', 0))", "fc = (f, c)"),
     'inizio non intero': ("i = intero(voce['inizio'], 'inizio', 0)", "i = voce['inizio']"),
     'interruzione non ferma la macchina': ("            self.rotta = f'Vcycle {self.k}: interrotto da", "            pass  # f'Vcycle {self.k}: interrotto da"),
+    'finestra LST corta di un ciclo': ("mem_volo[(fc, ind)] = (ciclo + 1, vis)", "mem_volo[(fc, ind)] = (ciclo + 1, vis - 1)"),
+    'finestra LST lunga di un ciclo': ("mem_volo[(fc, ind)] = (ciclo + 1, vis)", "mem_volo[(fc, ind)] = (ciclo + 1, vis + 1)"),
+    'SET con riporto 1': ("scrivi(fc, v['rd'], v['v'], 0, ciclo + 1, vis, chi)", "scrivi(fc, v['rd'], v['v'], 1, ciclo + 1, vis, chi)"),
+    'SEND con riporto 1': ("scrivi((f, v['core']), v['rd'], val, 0, ciclo + 1, c + 1, chi)",
+                           "scrivi((f, v['core']), v['rd'], val, 1, ciclo + 1, c + 1, chi)"),
+    'core oltre F accettato': ("intero(voce['fpga'], 'fpga', 0, self.F - 1)", "intero(voce['fpga'], 'fpga', 0)"),
+    'parole per voce non controllate': ("if ppv != (w + 15) // 16:", "if False:"),
+    'collisioni fra FPGA diverse': ("k = (c, f, y * p.NX + x, direz)", "k = (c, y * p.NX + x, direz)"),
+    'W senza tetto': ("'R': 2048, 'W': 32768}", "'R': 2048, 'W': None}"),
+    'registro iniziale non controllato': ("            for r, v in voce['init']:\n                self._registro(r)\n",
+                                          "            for r, v in voce['init']:\n"),
+    'XSEND a 8 bit': ("effetti[vis].append(('x', fc, v['slot'], val))", "effetti[vis].append(('x', fc, v['slot'], val & 0xFF))"),
+    'isa booleano accettato': ("if type(doc.get('isa')) is not int or doc['isa'] != 1:", "if doc.get('isa') != 1:"),
+    'tabella non copiata': ("            tabella = list(tabella)  ", "            tabella = tabella  "),
     'sovrapposizione delle memorie non controllata': ("and altra['base'] < base + ppv * prof:", "and False:"),
 }
 

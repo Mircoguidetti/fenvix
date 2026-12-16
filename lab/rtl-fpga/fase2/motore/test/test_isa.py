@@ -103,6 +103,15 @@ def prova_intervalli():
     deve_fallire(ISA.decodifica, TAB, 0)                                       # NOP n = 0
 
 
+def prova_parola_non_intera():
+    for x in (1.5, '1', True, None):
+        try:
+            ISA.decodifica(TAB, x)
+        except ISA.ErroreISA:
+            continue
+        raise AssertionError(f'parola {x!r} accettata')
+
+
 def prova_tabelle_rotte():
     with open(ISA.TABELLA) as f:
         testo = f.read()

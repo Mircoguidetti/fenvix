@@ -32,8 +32,8 @@ def _pezzi(testo):
 
 
 class Istruzione:
-    def __init__(self, nome, codice, campi, sintassi, latenza):
-        self.nome, self.sintassi, self.latenza = nome, sintassi, latenza
+    def __init__(self, nome, codice, campi, sintassi):
+        self.nome = nome
         alto_basso, val = codice.split('=')
         (self.cod_alto, self.cod_basso), = _pezzi(alto_basso)
         self.cod_val = int(val)
@@ -80,7 +80,7 @@ def leggi_tabella(percorso=TABELLA):
         if r['latenza'] != 'L':
             raise ErroreISA(f'{r["nome"]}: latenza {r["latenza"]!r}, la v1 ha solo L')
         try:
-            i = Istruzione(r['nome'], r['codice'], r['campi'], r['sintassi'], r['latenza'])
+            i = Istruzione(r['nome'], r['codice'], r['campi'], r['sintassi'])
         except (ValueError, TypeError, AttributeError) as e:      # riga malformata
             raise ErroreISA(f'riga di isa.csv malformata ({r.get("nome")!r}): {type(e).__name__} {e}')
         # nessuna sovrapposizione fra campi e codice
@@ -148,6 +148,8 @@ def codifica(tab, nome, **valori):
 
 
 def decodifica(tab, parola):
+    if not isinstance(parola, int) or isinstance(parola, bool):
+        raise ErroreISA(f'parola {parola!r} non è un intero')
     if not 0 <= parola < 1 << 64:
         raise ErroreISA(f'parola fuori 64 bit: {parola}')
     trovate = [i for i in tab.values()

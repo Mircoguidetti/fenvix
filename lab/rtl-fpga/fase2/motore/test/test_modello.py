@@ -570,6 +570,80 @@ def prova_interruzione_ferma_la_macchina():
         raise AssertionError('la macchina è ripartita dopo un\'interruzione') from None
 
 
+def prova_bordi_della_finestra_lst():
+    # LST al ciclo 0 (L = 3): in volo nei cicli 1-2, il valore nuovo si legge dal ciclo 3
+    for nop, atteso in ((1, None), (2, 7)):
+        prog = [('LST', dict(a=0, base=5, b=1, c=3)), ('NOP', dict(n=nop)), ('LLD', dict(rd=2, a=0, base=5))]
+        p = un_core(prog, init=[(1, 7), (3, 1)], L=3, uscite={'y': (16, [2])})
+        if atteso is None:
+            errore(lambda: esegui(p), 'LST in volo')         # ciclo 2 = t + L - 1
+        else:
+            assert esegui(p)[1]['uscite']['y'] == atteso    # ciclo 3 = t + L
+
+
+def prova_riporto_zero_per_le_altre():
+    # ISA.md §3: C[rd] = 0 per ogni istruzione che non è ADD, ADDC, SUB, SUBB; si vede con un ADDC che legge C[5]
+    valori = {'k': 1, 'lo': 0, 'w': 1, 'n': 1, 'v': 1, 'base': 0, 'core': 0, 'f': 0}
+    provate = []
+    for nome, i in TAB.items():
+        if 'rd' not in i.campi or nome in ('ADD', 'ADDC', 'SUB', 'SUBB'):
+            continue
+        campi = {c: (5 if c == 'rd' else valori.get(c, 1)) for c in i.campi}
+        if nome == 'LLD':
+            campi['a'] = 0                                 # indirizzo 0, non 0xFFFF
+        prog = [(nome, campi), ('NOP', dict(n=5)), ('ADDC', dict(rd=6, a=0, b=0, c=5))]
+        p = un_core(prog, init=[(1, 0xFFFF)], L=3, uscite={'c': (16, [6])})
+        assert esegui(p)[1]['uscite']['c'] == 0, nome
+        provate.append(nome)
+    assert len(provate) == 19, provate                     # tutte le istruzioni che scrivono rd senza riporto
+
+
+def prova_controlli_del_documento():
+    errore(lambda: programma({(1, 0): {}}, F=1), 'fpga: 1 fuori 0-0')
+    errore(lambda: un_core([], memorie={'m': {'fpga': 0, 'core': 0, 'base': 0, 'parole_per_voce': 1,
+                                               'profondita': 1, 'w': 24}}), 'parole per voce 1 per 24 bit')
+    errore(lambda: un_core([], W=65536), 'parametro W: 65536 fuori 1-32768')
+    errore(lambda: un_core([], init=[(-1, 5)]), 'registro: -1 fuori')
+    errore(lambda: un_core([], isa=True), 'versione 1')
+    errore(lambda: un_core([], isa=1.0), 'versione 1')
+    errore(lambda: un_core([], ingressi={1: {'w': 8, 'parole': [[[0, 0, 1]]]}}), 'non è un testo')
+    # la tabella delle funzioni è copiata: cambiare il documento dopo il caricamento non cambia il programma
+    doc = {'isa': 1, 'F': 1, 'NX': 1, 'NY': 1, 'R': 64, 'W': 64, 'P': 16, 'L': 1, 'vcpl': 4,
+           'core': [{'fpga': 0, 'core': 0, 'init': [[1, 0xFFFF]], 'tabella': [0xFFFF] * 32}],
+           'uscite': {'y': {'w': 16, 'parole': [[0, 0, 2]]}}}
+    p = MOD.Programma(doc, {(0, 0): [asm('LUT', rd=2, a=1, b=1, c=1, d=1, f=0)]}, TAB)
+    doc['core'][0]['tabella'][0] = 0
+    assert esegui(p)[1]['uscite']['y'] == 0xFFFF
+    m = MOD.Macchina(p)
+    errore(lambda: m.scrivi_ingressi([('x', 1)]), 'dizionario')
+    d = tempfile.mkdtemp()
+    try:
+        with open(os.path.join(d, 'x.fnxp.json'), 'w') as f:
+            f.write('[' * 200000 + ']' * 200000)
+        with open(os.path.join(d, 'x.fnxp.bin'), 'wb') as f:
+            pass
+        errore(lambda: MOD.Programma.da_file(os.path.join(d, 'x'), TAB), 'illeggibile')
+    finally:
+        shutil.rmtree(d)
+
+
+def prova_invii_su_due_fpga_nello_stesso_ciclo():
+    # stesso collegamento e stesso arrivo, ma in due FPGA diverse: nessuna collisione
+    core = {(f, c): {} for f in (0, 1) for c in (0, 1)}
+    for f in (0, 1):
+        core[(f, 0)] = {'prog': [('SEND', dict(core=1, rd=9, a=1))], 'init': [(1, 0x100 + f)]}
+    reg = {'a': {'w': 16, 'padrone': [[0, 1, 9]]}, 'b': {'w': 16, 'padrone': [[1, 1, 9]]}}
+    p = programma(core, L=2, F=2, NX=2, registri=reg, scambi=[])
+    assert esegui(p)[1]['registri'] == {'a': 0x100, 'b': 0x101}
+
+
+def prova_scambio_a_16_bit():
+    p = due_fpga([('SET', dict(rd=1, v=0xABCD)), ('NOP', dict(n=1)), ('XSEND', dict(slot=0, a=1))])
+    m = MOD.Macchina(p)
+    assert m.vcycle()['registri']['cnt'] == 0xABCD
+    assert m.V[(1, 0)][1] == 0xABCD
+
+
 if __name__ == '__main__':
     n = 0
     for nome, f in list(globals().items()):
