@@ -1,0 +1,10 @@
+cicli: 19000 (reset nei primi 20); blocco: registri, che cambiano, cambi totali (MISURATO)
+blocco                                    ROM senza FPU            ROM con FPU
+fpuOpt                                       [48, 0, 0]        [48, 43, 12118]
+fpuOpt/dfma                                  [37, 0, 0]         [37, 20, 2240]
+fpuOpt/divSqrt                               [15, 0, 0]          [15, 9, 3981]
+fpuOpt/divSqrt_1                             [15, 0, 0]          [15, 9, 8130]
+fpuOpt/fpiu                                   [8, 0, 0]            [8, 8, 497]
+fpuOpt/fpmu                                   [9, 0, 0]              [9, 0, 0]
+fpuOpt/ifpu                                   [8, 0, 0]            [8, 5, 149]
+fpuOpt/sfma                                  [34, 0, 0]         [34, 18, 1937]
