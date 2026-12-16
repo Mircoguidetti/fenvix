@@ -13,7 +13,7 @@ Guadagno (correzione CRITICO del revisore): sum_cicli max_p peso(p) / sum_cicli 
 
 Uso: /home/claude/strumenti/venv/bin/python -I misura.py pico|rocket [--fir F --anno A] [--cicli N] [--finestra N]
      [--k 8,64,256] [--reset 20] [--etichetta NOME] [--uscita DIR]
-Una sola violazione dei controlli ferma la misura (SystemExit). Il programma rifiuta di partire se questa cartella ha
+Una sola violazione dei controlli ferma la misura (SystemExit). Il programma rifiuta di partire se misura.py o fase1 hanno
 modifiche non salvate in git, così il commit scritto nel risultato è quello che ha prodotto i numeri.
 """
 import argparse
@@ -257,10 +257,10 @@ def main():
         p.error("rocket vuole --fir, --anno e --etichetta (piccolo/grande, per non sovrascrivere i risultati)")
     if a.cicli <= a.reset + 2 or a.finestra < 1:
         p.error("--cicli deve superare --reset + 2 e --finestra deve essere almeno 1")
-    sporco = subprocess.run(["git", "-C", QUI, "status", "--porcelain", "--", QUI], capture_output=True,
+    sporco = subprocess.run(["git", "-C", QUI, "status", "--porcelain", "--", os.path.abspath(__file__), F1], capture_output=True,
                             text=True).stdout.strip()
     if sporco:
-        p.error("la cartella ha modifiche non salvate in git: fare il commit prima della misura\n" + sporco)
+        p.error("misura.py o fase1 hanno modifiche non salvate in git: fare il commit prima della misura\n" + sporco)
     os.makedirs(a.lavoro, exist_ok=True)
     ks = [int(x) for x in a.k.split(",")]
     f, nuovo_banco = circuito(a)
