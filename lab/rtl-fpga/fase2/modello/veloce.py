@@ -52,9 +52,10 @@ def costruisci(percorso=SORGENTE, cartella=CARTELLA, opzioni=OPZIONI):
     so.fnxm_errore_caricamento.restype = ctypes.c_char_p
     so.fnxm_libera.argtypes = [ctypes.c_void_p]
     so.fnxm_vcycle.argtypes = [ctypes.c_void_p]
-    so.fnxm_errore.restype = ctypes.c_char_p
+    so.fnxm_errore.restype = ctypes.c_void_p             # letto con la lunghezza: un nome può contenere NUL
     so.fnxm_errore.argtypes = [ctypes.c_void_p]
-    so.fnxm_indice_core.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_int]
+    so.fnxm_errore_lunghezza.restype = ctypes.c_long
+    so.fnxm_errore_lunghezza.argtypes = [ctypes.c_void_p]
     for n in ('fnxm_leggi_v', 'fnxm_leggi_c'):
         getattr(so, n).argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_int]
     for n in ('fnxm_scrivi_v', 'fnxm_scrivi_c'):
@@ -62,8 +63,6 @@ def costruisci(percorso=SORGENTE, cartella=CARTELLA, opzioni=OPZIONI):
     so.fnxm_parole_stato.restype = ctypes.c_long
     so.fnxm_parole_stato.argtypes = [ctypes.c_void_p]
     so.fnxm_stato.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
-    so.fnxm_vcycle_fatti.restype = ctypes.c_long
-    so.fnxm_vcycle_fatti.argtypes = [ctypes.c_void_p]
     so.fnxm_solo_veloce.argtypes = [ctypes.c_void_p]
     return so
 
@@ -156,7 +155,8 @@ class Macchina:
             raise ErroreModello(f'ingressi non scritti per questo ciclo: {mancano[:5]}')
         self.scritti = set()
         if self.so.fnxm_vcycle(self.h):
-            raise ErroreModello(self.so.fnxm_errore(self.h).decode())
+            testo = ctypes.string_at(self.so.fnxm_errore(self.h), self.so.fnxm_errore_lunghezza(self.h))
+            raise ErroreModello(testo.decode('utf-8', 'surrogatepass'))
         self.so.fnxm_stato(self.h, self.buf)
         parole = self.buf[:self.n_stato]
         stato = {'registri': {}, 'uscite': {}, 'memorie': {}, 'vcpl': p.vcpl}
@@ -193,10 +193,10 @@ def forma_stato(p, uscite, valori):
         n = (w + 15) // 16
         return v.to_bytes(2 * n, 'little')
     for n in sorted(uscite):
-        out += n.encode() + b'\0' + parole(uscite[n], p.uscite[n]['w'])
+        out += n.encode('utf-8', 'surrogatepass') + b'\0' + parole(uscite[n], p.uscite[n]['w'])
     out += b'S'
     for n in sorted(valori):
-        out += n.encode() + b'\0'
+        out += n.encode('utf-8', 'surrogatepass') + b'\0'
         if n in p.memorie:
             w = p.memorie[n]['w']
             for x in valori[n]:
