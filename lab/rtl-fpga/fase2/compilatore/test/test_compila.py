@@ -405,10 +405,14 @@ def prova_memoria_da_due_uram():
 
 
 def esegui(W, doc, prog, cicli=3):
-    m = modello_rif.Macchina(modello_rif.Programma(doc, prog, T.TAB))
+    p = modello_rif.Programma(doc, prog, T.TAB)
+    m, m2 = modello_rif.Macchina(p), _doppio(p)
     for _c in range(cicli):
         m.scrivi_ingressi({d['nome']: 1 for d in W.ingressi.values()})
-        m.vcycle()
+        s = m.vcycle()
+        if m2 is not None:                          # con DOPPIO anche il modello C++, stesso stato
+            m2.scrivi_ingressi({d['nome']: 1 for d in W.ingressi.values()})
+            assert m2.vcycle() == s
 
 
 def _lut(W):

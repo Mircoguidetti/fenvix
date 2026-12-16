@@ -5,6 +5,7 @@ del C++): stesso stato e stessi errori con lo stesso testo.
 Uso: python3 test/test_doppio.py   (dalla cartella modello/).
 """
 import os
+import re
 import sys
 import types
 
@@ -49,8 +50,42 @@ def prova_finestra_lst_dopo_il_primo():
             assert testi == [atteso, atteso], testi
 
 
+def prova_uscita_su_un_arrivo_dello_scambio():
+    """ISA §6: lo stato per nome si legge a fine Vcycle, prima dello scambio. L'uscita `o` sta sul registro (1, 0, r2)
+    che riceve la casella (0, 0): al primo Vcycle vale ancora 0, dal secondo 5 (revisione T4 giro 1, rilievo alto)."""
+    core = {(0, 0): {'prog': [('SET', dict(rd=1, v=5)), ('NOP', dict(n=3)), ('XSEND', dict(slot=0, a=1))]},
+            (1, 0): {'prog': [('SET', dict(rd=1, v=7)), ('NOP', dict(n=3)), ('XSEND', dict(slot=0, a=1))]}}
+    p = T.programma(core, L=2, F=2, scambi=[{'fpga': 0, 'casella': 0, 'destinazioni': [[1, 0, 2]]},
+                                           {'fpga': 1, 'casella': 0, 'destinazioni': [[0, 0, 3]]}],
+                    uscite={'o': {'w': 16, 'parole': [[1, 0, 2]]}, 'q': {'w': 16, 'parole': [[0, 0, 3]]}})
+    m = T.MOD.Macchina(p)
+    assert [tuple(m.vcycle()['uscite'].values()) for _ in range(3)] == [(0, 0), (5, 7), (5, 7)]
+
+
+def prova_nomi_con_caratteri_strani():
+    """un nome con NUL, con un surrogato isolato (il JSON accetta \\ud800) o con lettere accentate arriva intero nel
+    testo dell'errore e nello stato (revisione T4 giro 1)"""
+    for nome in ('a\x00b', 'x\ud800', 'é ä'):
+        p = T.un_core([('SET', dict(rd=1, v=3)), ('SET', dict(rd=2, v=1))], uscite={nome: (1, [1])})
+        T.errore(lambda: T.esegui(p), 'bit accesi')
+        p = T.un_core([('SET', dict(rd=2, v=1))], uscite={nome: (1, [2])})
+        assert T.esegui(p)[1]['uscite'] == {nome: 1}
+
+
+def prova_molte_caselle_mancanti():
+    """sei caselle non scritte: il testo ne elenca le prime 5, come modello_rif (il primo giro confronta il testo
+    intero; revisione T4 giro 2)"""
+    core = {(0, 0): {'prog': [('NOP', dict(n=1))]}, (1, 0): {'prog': [('NOP', dict(n=1))]}}
+    scambi = [{'fpga': f, 'casella': c, 'destinazioni': [[1 - f, 0, 10 + c]]} for f in (0, 1) for c in range(3)]
+    p = T.programma(core, L=2, F=2, scambi=scambi)
+    T.errore(lambda: T.esegui(p), '(0, 0), (0, 1), (0, 2), (1, 0), (1, 1)]')
+
+
 PROPRIE = [('prova_send_verso_core_dopo', prova_send_verso_core_dopo),
-           ('prova_finestra_lst_dopo_il_primo', prova_finestra_lst_dopo_il_primo)]
+           ('prova_finestra_lst_dopo_il_primo', prova_finestra_lst_dopo_il_primo),
+           ('prova_uscita_su_un_arrivo_dello_scambio', prova_uscita_su_un_arrivo_dello_scambio),
+           ('prova_nomi_con_caratteri_strani', prova_nomi_con_caratteri_strani),
+           ('prova_molte_caselle_mancanti', prova_molte_caselle_mancanti)]
 
 
 # Regole che non dipendono dai dati (MODELLO-CPP.md §2): il modo veloce non le guarda, perché il primo Vcycle
@@ -77,10 +112,31 @@ def main(mod=None):
     mod = mod or veloce
     prove = [(n, f) for n, f in list(vars(T).items()) + PROPRIE if n.startswith('prova_')]
     errore = T.errore
+    import modello_rif
+    testi = []
+
+    def errore_registra(fn, testo):
+        """come T.errore, e in più tiene il testo intero dell'errore"""
+        try:
+            fn()
+        except T.MOD.ErroreModello as e:
+            testi.append(re.sub(r'/tmp/tmp\w+', '/tmp/…', str(e)))     # cartelle temporanee diverse
+            assert testo in str(e), f'errore diverso: {e}'
+            return
+        raise AssertionError(f'doveva fermarsi con "{testo}"')
     try:
-        T.MOD = mod
-        for _n, f in prove:
-            f()
+        # primo giro: ogni prova gira con modello_rif e con il C++, e i testi interi degli errori che le prove
+        # aspettano devono essere uguali, uno per uno (non solo il pezzo che la prova cerca; revisione T4 giro 1)
+        T.errore = errore_registra
+        for nome, f in prove:
+            per_modello = []
+            for m in (modello_rif, mod):
+                T.MOD = m
+                testi.clear()
+                f()
+                per_modello.append(list(testi))
+            assert per_modello[0] == per_modello[1], f'{nome}: testi diversi\n rif {per_modello[0]}\n C++ {per_modello[1]}'
+        T.errore = errore
 
         def errore_veloce(fn, testo):
             if any(x in testo for x in STATICHE):
@@ -96,7 +152,9 @@ def main(mod=None):
     finally:
         T.errore = errore
     print(f'test_doppio: {len(prove)} prove passate sul modello C++ ({len(prove) - len(PROPRIE)} di test_modello e '
-          f'{len(PROPRIE)} sue), due giri: primo Vcycle controllato e tutto nel modo veloce')
+          f'{len(PROPRIE)} sue), due giri: primo Vcycle controllato (testi degli errori interi uguali a modello_rif) '
+          f'e tutto nel modo veloce')
+
 
 if __name__ == '__main__':
     main()
