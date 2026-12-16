@@ -2,8 +2,9 @@
 
 1. Lo sha256 che `corri` scrive a ogni ciclo è uguale a `veloce.hash_stato` sullo stato di modello_rif, per i
    programmi grezzi a caso di `test_fuzz.py` che finiscono senza errore (ingressi a caso a ogni ciclo, nomi con
-   lettere accentate); se modello_rif si ferma con un errore, anche `corri` si ferma allo stesso Vcycle con lo
-   stesso testo.
+   lettere accentate; in questi programmi gli ingressi stanno su registri che nessuno legge); se modello_rif si
+   ferma con un errore, anche `corri` si ferma allo stesso Vcycle con lo stesso testo. In più (`ingressi_letti`) un
+   ingresso di due parole che arriva nello stato, con il riporto rimesso a 0 a ogni ciclo.
 2. Ingressi sbagliati: un valore che non sta nella larghezza, cifre non esadecimali, una riga illeggibile, un
    ingresso sconosciuto: `corri` esce con 1 e lo dice.
 3. Un file `.fnxm` rovinato (ciclo di un'emissione dopo VCPL, posto fuori, larghezza che non sta nelle parole,
@@ -111,6 +112,9 @@ def fnxm_rovinati(corri, d, testo, x):
     campi[1] = '40'
     rovinato[i + 1] = ' '.join(campi)
     casi.append(rovinato)
+    rovinato = list(righe)                                      # W = 2^32 + 8: non si tronca a 8
+    rovinato[p] = 'P 1 1 1 8 4294967304 8 2 4'
+    casi.append(rovinato)
     rovinato = list(righe)                                      # R negativo nella testa
     rovinato[p] = 'P 1 1 1 -3 8 8 2 4'
     casi.append(rovinato)
@@ -153,17 +157,46 @@ def nomi_doppi(corri, d):
     assert r.returncode == 1 and 'sia da un registro sia da una memoria: x' in r.stdout, r.stdout
 
 
-def main():
-    n = int(sys.argv[1]) if len(sys.argv) > 1 else 300
-    seme = int(sys.argv[2]) if len(sys.argv) > 2 else 1
-    corri = prova_rocket_cpp.costruisci_corri()
+def ingressi_letti(corri, d, seme):
+    """ingressi che arrivano nello stato (revisione T4 giro 4): un ingresso di 20 bit su due parole, sommato a se
+    stesso parola per parola, e il riporto del suo registro letto con GETC dopo che il programma lo ha messo a 1 nel
+    Vcycle prima (l'host lo deve rimettere a 0); 8 cicli con valori a caso, hash uguali a modello_rif a ogni ciclo"""
+    rnd = random.Random(seme)
+    prog = [('GETC', dict(rd=5, a=1)), ('ADD', dict(rd=3, a=1, b=1)), ('ADD', dict(rd=4, a=2, b=2)),
+            ('NOP', dict(n=2)), ('ADD', dict(rd=1, a=1, b=6))]
+    doc = {'isa': 1, 'F': 1, 'NX': 1, 'NY': 1, 'R': 8, 'W': 8, 'P': 8, 'L': 2, 'vcpl': 10,
+           'core': [{'fpga': 0, 'core': 0, 'init': [[6, 0xFFFF]], 'tabella': [0] * 32}],
+           'ingressi': {'x': {'w': 20, 'parole': [[[0, 0, 1]], [[0, 0, 2]]]}},
+           'uscite': {'s0': {'w': 16, 'parole': [[0, 0, 3]]}, 's1': {'w': 16, 'parole': [[0, 0, 4]]},
+                      'c': {'w': 1, 'parole': [[0, 0, 5]]}}}
+    p = RIF.Programma(doc, {(0, 0): [test_fuzz.ISA.codifica(test_fuzz.TAB, n, **v) for n, v in prog]}, test_fuzz.TAB)
+    valori = [rnd.randrange(1, 1 << 20) for _ in range(8)]
+    m, attesi = RIF.Macchina(p), []
+    for v in valori:
+        m.scrivi_ingressi({'x': v})
+        s = m.vcycle()
+        attesi.append(veloce.hash_stato(p, s['uscite'], {**s['registri'], **s['memorie']}))
+    righe = ''.join(f'{c} {"x".encode().hex()} {v:x}\n' for c, v in enumerate(valori))
+    r = lancia(corri, d, esporta.testo(p), righe, len(valori))
+    assert r.returncode == 0 and [ln.split()[1] for ln in r.stdout.splitlines()] == attesi, r.stdout
+
+
+def tutte(corri, n, seme):
     with tempfile.TemporaryDirectory() as d:
         conti = hash_uguali(corri, d, n, seme)
+        ingressi_letti(corri, d, seme)
         testo, x = ingressi_sbagliati(corri, d)
         rovinati = fnxm_rovinati(corri, d, testo, x)
         nomi_strani(corri, d)
         nomi_doppi(corri, d)
-    print(f'test_corri (seme {seme}): hash di corri uguali a veloce.hash_stato su modello_rif {conti}; 6 ingressi '
+    return conti, rovinati
+
+
+def main():
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 300
+    seme = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+    conti, rovinati = tutte(prova_rocket_cpp.costruisci_corri(), n, seme)
+    print(f'test_corri (seme {seme}): hash di corri uguali a veloce.hash_stato su modello_rif {conti}; ingressi a 2 parole letti; 6 ingressi '
           f'sbagliati e {rovinati} file .fnxm rovinati fermati con un errore; 3 nomi strani con il testo intero; nomi doppi fermati')
 
 

@@ -104,6 +104,8 @@ struct Lettore {
     long n() {
         long x;
         if (!(in >> x)) throw Errore{"file .fnxm malformato: numero atteso"};
+        if (x < INT32_MIN || x > INT32_MAX)        // ogni numero del file sta in un int: nessun troncamento
+            throw Errore{"file .fnxm: numero fuori dai limiti"};
         return x;
     }
     std::string s() {
@@ -131,7 +133,8 @@ Programma leggi(const std::string &testo) {
     r.parola("P");
     p.F = r.n(); p.NX = r.n(); p.NY = r.n(); p.R = r.n(); p.W = r.n(); p.P = r.n(); p.L = r.n(); p.vcpl = r.n();
     limite(p.F >= 1 && p.F <= 8 && p.NX >= 1 && p.NY >= 1 && p.R >= 1 && p.R <= 2048 && p.W >= 1 && p.W <= 32768 &&  // tetti di modello_rif
-           p.L >= 1 && p.L <= (1 << 24) && p.vcpl >= 0 && p.vcpl <= (1 << 24), "parametro");
+           p.L >= 1 && p.L <= (1 << 24) && p.vcpl >= 0 && p.vcpl <= (1 << 24) && p.NX <= 2048 && p.NY <= 2048 &&
+           (long)p.NX * p.NY <= 2048, "parametro");
     r.parola("OPS");
     long nops = r.n();
     std::vector<int> mappa(nops);
@@ -146,6 +149,7 @@ Programma leggi(const std::string &testo) {
     long nc = r.n();
     for (long i = 0; i < nc; i++) {
         int f = r.n(), c = r.n();
+        limite(f >= 0 && f < p.F && c >= 0 && c < p.NX * p.NY && !p.indice.count({f, c}), "core");
         p.indice[{f, c}] = (int)i;
         p.fc.push_back({f, c});
         std::vector<uint16_t> t(32);
@@ -223,8 +227,8 @@ Programma leggi(const std::string &testo) {
     for (long i = 0; i < nm; i++) {
         Memoria m; m.nome = da_hex(r.s());
         m.core = r.n(); m.w = r.n(); m.prof = r.n(); m.ppv = r.n(); m.base = r.n();
-        limite(m.core >= 0 && m.core < nc && m.ppv >= 1 && m.w > 16 * (m.ppv - 1) && m.w <= 16 * m.ppv && m.prof >= 0 &&
-               m.base >= 0 && (long)m.base + (long)m.prof * m.ppv <= p.W, "memoria");
+        limite(m.core >= 0 && m.core < nc && m.ppv >= 1 && m.ppv <= 4096 && m.w > 16 * (m.ppv - 1) &&
+               m.w <= 16 * m.ppv && m.prof >= 1 && m.base >= 0 && (long)m.base + (long)m.prof * m.ppv <= p.W, "memoria");
         p.memorie.push_back(m);
     }
     r.parola("SCAMBI");
