@@ -129,6 +129,8 @@ GUASTI = {
                                      "if False and x in prod and I[prod[x]]['nome'] == 'SET'"),
     'LUT: riporto non controllato': ('lut', "            and d['rd'] not in riporti", "            and True"),
     'LUT: classi scelte per numero di coni': ('lut', "guadagno[c] += len(dentro) - 1", "guadagno[c] += 1"),
+    'LUT: classi scelte per coni più istruzioni': ('lut', "guadagno[c] += len(dentro) - 1", "guadagno[c] += len(dentro)"),
+    'M-GEN: cammino senza la LUT': ('mgen', "Wc = W if a.senza_lut else lut.fondi(W)[0]", "Wc = W"),
     'LUT: riporto di SUBB non controllato': ('lut', "if d['nome'] in ('ADDC', 'SUBB'):", "if d['nome'] in ('ADDC',):"),
     'LUT: riporto di GETC non controllato': ('lut', "        elif d['nome'] == 'GETC':", "        elif False:"),
     'LUT: origine dei valori tolti tenuta': ('lut', "    for k in tolte:\n", "    for k in []:\n"),

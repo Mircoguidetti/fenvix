@@ -7,7 +7,7 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
 - **Codice fatto e provato (MISURATO, 16/12, `fase2/risultati/compilatore.txt` e `m-gen.txt`):**
   `compilatore/dividi.py`, `calendario.py`, `compila.py`, `mgen.py`.
   - (numeri del compilatore prima di C5a; dopo C5a: 15 prove, 48 guasti, 35 casi e 275 compilazioni, vedi "C5a
-    fatto" sotto; dopo C5, oggi: 17 prove, 64 guasti, 35 casi e 275 compilazioni, vedi "C5 fatto")
+    fatto" sotto; dopo C5, oggi: 17 prove, 66 guasti, 35 casi e 275 compilazioni, vedi "C5 fatto")
   - `test_compila.py`, 11 prove: 1.500 circuiti a caso (8 combinazioni di k e L a turno), casi di bordo di C2,
     registro largo letto a metà (copie per nome intero), legami (riporto, memorie, padrone, registri), tre
     disposizioni sul toro con lo stesso risultato, due memorie in un core, memorie spostate, memoria troppo grande,
@@ -73,9 +73,9 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
   LUT diretta, con coni di 4, 2 e 1 foglia, costante e `NOT`, coni ripetuti, foglie in ordine non simmetrico, valori
   usati due volte, `next` e uscite non fusi, riporto mai dentro un cono; 32 classi tenute su 54 e una classe ripetuta 3
   volte che entra; le classi scelte per istruzioni tolte e non per numero di coni; riporto di `ADDC`, `SUBB` e
-  `GETC`; `W.origine` rifatta; una seconda passata di `fondi` o una tabella più lunga di 32 voci si fermano; catena di 4.000 `XOR` fusa, più di 3.900 istruzioni tolte; i 1.500 circuiti a caso con la LUT a
-  blocchi di 16 alterni, 286 coni fusi nei 748 con la LUT); `test_guasti_compila.py` **64 guasti presi** (nuovi: 15 in
-  `lut.py` e la tabella non scritta nei core in `compila.py`); casi della fase 1: 35 casi, 275 compilazioni uguali
+  `GETC`; `W.origine` rifatta; il cammino stampato da `mgen` uguale a quello del programma con la LUT; una seconda passata di `fondi` o una tabella più lunga di 32 voci si fermano; catena di 4.000 `XOR` fusa, più di 3.900 istruzioni tolte; i 1.500 circuiti a caso con la LUT a
+  blocchi di 16 alterni, 286 coni fusi nei 748 con la LUT); `test_guasti_compila.py` **66 guasti presi** (nuovi: 16 in
+  `lut.py`, la tabella non scritta nei core in `compila.py` e il cammino senza la LUT in `mgen.py`); casi della fase 1: 35 casi, 275 compilazioni uguali
   all'interprete, a scacchiera con e senza bilanciamento e con e senza LUT (136 con la LUT, 510 coni fusi).
   **Soglia del piano passata** (il 5%): a parità di k la LUT toglie VCPL da k = 8 a k = 128 nel Rocket piccolo (dal 6,1%
   al 20,6%) e da k = 16 a k = 128 nel grande (dal 7,9% al 23,7%; k = 8 lì non sta); a k = 256 il VCPL del piccolo cresce
