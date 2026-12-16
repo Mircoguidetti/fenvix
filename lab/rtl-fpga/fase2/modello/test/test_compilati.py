@@ -23,9 +23,9 @@ def main():
     print(f'test_compilati: {n} prove di test_compila con il modello C++ accanto, stato uguale a ogni Vcycle')
     if '--fase1' in sys.argv:
         import test_compila_fase1 as TF
-        sys.argv = [sys.argv[0], '--cicli', '20']
+        sys.argv = [sys.argv[0], '--cicli', '100']          # il valore di serie di test_compila_fase1
         TF.main()
-        print('test_compilati: casi della fase 1 con il modello C++ accanto, stato uguale a ogni Vcycle')
+        print('test_compilati: casi della fase 1 (100 cicli) con il modello C++ accanto, stato uguale a ogni Vcycle')
 
 
 if __name__ == '__main__':

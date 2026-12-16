@@ -115,7 +115,7 @@ def main():
         print(f'senza hash: {v.stderr.strip()}', flush=True)
         righe = r.stdout.splitlines()
         hash_c = [ln.split()[1] for ln in righe if not ln.startswith('stato ')]
-        foto = {bytes.fromhex(ln.split()[2]).decode() if ln.split()[2] != '-' else '': ln.split()[3:]
+        foto = {bytes.fromhex(ln.split()[2]).decode('utf-8', 'surrogatepass') if ln.split()[2] != '-' else '': ln.split()[3:]
                 for ln in righe if ln.startswith('stato ')}
         rif = interprete.Interprete(f)
         x = time.time()

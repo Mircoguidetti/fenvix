@@ -79,6 +79,12 @@ struct Voce {                       // un nome dello stato: dove sono le sue par
 
 }  // namespace
 
+// un messaggio d'errore su stdout con la sua lunghezza: un nome può contenere NUL (revisione T4 giro 2)
+static void di(const std::string &testo) {
+    fwrite(testo.data(), 1, testo.size(), stdout);
+    fputc('\n', stdout);
+}
+
 int main(int argc, char **argv) {
     if (argc < 4) {
         fprintf(stderr, "uso: corri PROGRAMMA.fnxm INGRESSI N [--stato C1,C2,...]\n");
@@ -100,10 +106,10 @@ int main(int argc, char **argv) {
     try {
         m = new Macchina(leggi(ss.str()));
     } catch (Errore &e) {
-        printf("errore caricamento: %s\n", e.testo.c_str());
+        di("errore caricamento: " + e.testo);
         return 1;
     } catch (std::exception &e) {
-        printf("errore caricamento: file .fnxm malformato: %s\n", e.what());
+        di(std::string("errore caricamento: file .fnxm malformato: ") + e.what());
         return 1;
     }
     Programma &p = m->p;
@@ -120,24 +126,24 @@ int main(int argc, char **argv) {
             std::string nome, val, resto;
             if (riga.find_first_not_of(" \t\r") == std::string::npos) continue;
             if (!(l >> ciclo >> nome >> val) || (l >> resto) || ciclo < 0) {
-                printf("errore: riga degli ingressi illeggibile: %s\n", riga.c_str());
+                di("errore: riga degli ingressi illeggibile: " + riga);
                 return 1;
             }
             std::string n = da_hex(nome);
-            if (!ix.count(n)) { printf("errore: ingresso sconosciuto %s\n", n.c_str()); return 1; }
+            if (!ix.count(n)) { di("errore: ingresso sconosciuto " + n); return 1; }
             const Ingresso &in = p.ingressi[ix[n]];
             // come modello_rif.scrivi_ingressi: solo cifre esadecimali, valore che sta in w bit
             size_t z = val.find_first_not_of('0');
             std::string cifre = z == std::string::npos ? "0" : val.substr(z);
             if (val.empty() || val.find_first_not_of("0123456789abcdefABCDEF") != std::string::npos) {
-                printf("errore: ingresso %s al ciclo %ld: valore non esadecimale %s\n", n.c_str(), ciclo, val.c_str());
+                di("errore: ingresso " + n + " al ciclo " + std::to_string(ciclo) + ": valore non esadecimale " + val);
                 return 1;
             }
             int d0 = (int)strtoul(cifre.substr(0, 1).c_str(), nullptr, 16), bit0 = 0;
             while (d0 >> bit0) bit0++;
             long bit = 4 * ((long)cifre.size() - 1) + bit0;
             if (bit > in.w) {
-                printf("errore: ingresso %s = 0x%s al ciclo %ld non sta in %d bit\n", n.c_str(), cifre.c_str(), ciclo, in.w);
+                di("errore: ingresso " + n + " = 0x" + cifre + " al ciclo " + std::to_string(ciclo) + " non sta in " + std::to_string(in.w) + " bit");
                 return 1;
             }
             val = cifre;
@@ -151,6 +157,15 @@ int main(int argc, char **argv) {
             cambi[ciclo].push_back({ix[n], parole});
         }
         if (!g.eof()) { printf("errore: file degli ingressi illeggibile\n"); return 1; }
+    }
+    {   // come veloce.forma_stato: la forma per nome non distingue un registro da una memoria con lo stesso nome
+        std::set<std::string> registri;
+        for (auto &x : p.registri) registri.insert(x.nome);
+        for (auto &mm : p.memorie)
+            if (registri.count(mm.nome)) {
+                di("errore: forma dello stato: nome usato sia da un registro sia da una memoria: " + mm.nome);
+                return 1;
+            }
     }
     // voci dello stato nella forma fissa: 'U' uscite per nome, 'S' registri e memorie per nome
     std::vector<Voce> uscite, resto;
@@ -170,17 +185,17 @@ int main(int argc, char **argv) {
         if (it != cambi.end())
             for (auto &cv : it->second) valore[cv.first] = cv.second;
         for (size_t i = 0; i < p.ingressi.size(); i++) {
-            if (valore[i].empty()) { printf("errore: ingresso %s senza valore al ciclo %ld\n", p.ingressi[i].nome.c_str(), ciclo); return 1; }
+            if (valore[i].empty()) { di("errore: ingresso " + p.ingressi[i].nome + " senza valore al ciclo " + std::to_string(ciclo)); return 1; }
             for (size_t j = 0; j < p.ingressi[i].parole.size(); j++)
                 for (auto &q : p.ingressi[i].parole[j]) { m->v(q.core, q.r) = valore[i][j]; m->c(q.core, q.r) = 0; }
         }
         try {
             m->vcycle();
         } catch (Errore &e) {
-            printf("errore Vcycle %ld: %s\n", ciclo, e.testo.c_str());
+            di("errore Vcycle " + std::to_string(ciclo) + ": " + e.testo);
             return 1;
         } catch (std::exception &e) {
-            printf("errore Vcycle %ld: errore interno del modello C++: %s\n", ciclo, e.what());
+            di("errore Vcycle " + std::to_string(ciclo) + ": errore interno del modello C++: " + e.what());
             return 1;
         }
         if (senza_hash) continue;

@@ -1,6 +1,7 @@
-"""Prova delle prove del modello C++ (MODELLO-CPP.md §3 punto 2): ogni guasto messo apposta in `motore.cpp` (o in
-`veloce.py`) deve far fallire almeno una prova fra `test_doppio.py` (29 prove, due giri) e `test_fuzz.py` (programmi
-grezzi a caso, 2 semi da 3.000).
+"""Prova delle prove del modello C++ (MODELLO-CPP.md §3 punto 2): ogni guasto messo apposta in `motore.cpp` o in
+`veloce.py` deve far fallire almeno una prova fra `test_doppio.py` (tutte le sue prove, due giri) e `test_fuzz.py`
+(programmi grezzi a caso, 2 semi da 3.000); ogni guasto in `corri.cpp` o nel lettore del `.fnxm` (`motore.cpp`
+compilato dentro `corri`) deve far fallire `test_corri.py` (300 programmi e le prove di `corri`).
 
 Ogni guasto è una sostituzione di testo nel sorgente (che deve comparire una volta sola); il sorgente guasto si
 compila in una cartella a parte e le prove girano sulla sua libreria. Esce con 1 se un guasto passa inosservato.
@@ -20,6 +21,7 @@ import test_fuzz  # noqa: E402
 
 CPP = open(veloce.SORGENTE).read()
 PY = open(os.path.join(QUI, '..', 'veloce.py')).read()
+CORRI = open(os.path.join(QUI, '..', 'corri.cpp')).read()
 
 GUASTI = {
     # semantica delle istruzioni
@@ -94,6 +96,28 @@ GUASTI = {
     'caselle mancanti: 4 nel testo': ('cpp', 'i < mancanti.size() && i < 5;', 'i < mancanti.size() && i < 4;'),
     'VCPL non controllato (XSEND)': ('cpp', 'scritta due volte nello stesso Vcycle"};\n                    if (vis > p.vcpl)', 'scritta due volte nello stesso Vcycle"};\n                    if (false)'),
     'uscite lette dopo lo scambio': ('cpp', 'if (foto.empty()) {', 'if (true) {'),
+    'prestito senza quello in ingresso': ('cpp', 'carry = a < b + bi ? 1 : 0;', 'carry = a < b ? 1 : 0;'),
+    'bit sopra la larghezza: resto 15 non controllato': ('cpp', 'if (alti < 16 && (x >> alti))\n            throw Errore{nome', 'if (alti < 15 && (x >> alti))\n            throw Errore{nome'),
+    'bit sopra la larghezza della memoria: resto 15 non controllato': ('cpp', 'if (alti < 16 && (x >> alti))\n            throw Errore{mm.nome', 'if (alti < 15 && (x >> alti))\n            throw Errore{mm.nome'),
+    'indirizzo fuori non controllato (LST, primo Vcycle)': ('cpp', 'uint16_t val = g(e.b), pr = g(e.c);\n                    if (ind >= p.W)', 'uint16_t val = g(e.b), pr = g(e.c);\n                    if (false)'),
+    'riporto letto in volo': ('cpp', '-> uint8_t { leggi(core, r, chi); return c(core, r); };', '-> uint8_t { return c(core, r); };'),
+    'istruzione sconosciuta non fermata': ('cpp', '                    if (e.op == NUM_OP)\n                        throw', '                    if (false)\n                        throw'),
+    'base limitata a W nel lettore': ('cpp', 'e.base <= 0x7FFF &&', 'e.base <= p.W &&'),
+    'lista degli LST non svuotata fra i Vcycle': ('cpp', 'for (auto &x : lst) x.clear();', ''),
+    'FSHR legge prima a': ('cpp', 'uint32_t b = g(e.b); uint32_t a = g(e.a);', 'uint32_t a = g(e.a); uint32_t b = g(e.b);'),
+    'numeri del file troncati a int': ('lettore', 'if (x < INT32_MIN || x > INT32_MAX)', 'if (false)'),
+    # corri.cpp (provato da test_corri)
+    'corri: parole degli ingressi da 3 cifre': ('corri', 'long ini = std::max(0L, fine - 4);', 'long ini = std::max(0L, fine - 3);'),
+    'corri: riporto degli ingressi non azzerato': ('corri', 'm->v(q.core, q.r) = valore[i][j]; m->c(q.core, q.r) = 0;', 'm->v(q.core, q.r) = valore[i][j];'),
+    'corri: larghezza degli ingressi non controllata': ('corri', 'if (bit > in.w) {', 'if (false) {'),
+    'corri: nomi doppi non controllati': ('corri', 'if (registri.count(mm.nome)) {', 'if (false) {'),
+    'lettore: core fuori da F e NX·NY': ('lettore', 'limite(f >= 0 && f < p.F && c >= 0 && c < p.NX * p.NY && !p.indice.count({f, c}), "core");', ''),
+    'lettore: NX·NY senza tetto': ('lettore', '(long)p.NX * p.NY <= 2048', 'true'),
+    'lettore: memoria di profondità 0': ('lettore', 'm.prof >= 1', 'm.prof >= 0'),
+    'lettore: parole per voce senza tetto': ('lettore', 'm.ppv <= 4096', 'true'),
+    'lettore: valori iniziali oltre 16 bit': ('lettore', 'a < p.R && b >= 0 && b <= 0xFFFF', 'a < p.R'),
+    'lettore: tabella oltre 16 bit': ('lettore', 'limite(y >= 0 && y <= 0xFFFF, "tabella");', ''),
+    'corri: ingresso non tenuto fra i cambi': ('corri', '        if (it != cambi.end())\n            for (auto &cv : it->second) valore[cv.first] = cv.second;', '        for (auto &x : valore) std::fill(x.begin(), x.end(), 0);\n        if (it != cambi.end())\n            for (auto &cv : it->second) valore[cv.first] = cv.second;'),
     'stato delle memorie spostato': ('cpp', 'memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base]', 'memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base + 1]'),
     # veloce.py
     'ingresso senza C = 0': ('py', "                    self.so.fnxm_scrivi_c(self.h, j, r, 0)\n", ''),
@@ -105,6 +129,19 @@ GUASTI = {
 
 
 def carica(dove, vecchio, nuovo, cartella):
+    if dove in ('corri', 'lettore'):       # un eseguibile corri nella cartella a parte, provato da test_corri:
+        base = CORRI if dove == 'corri' else CPP       # 'corri' = corri.cpp guasto, 'lettore' = motore.cpp guasto
+        if base.count(vecchio) != 1:                    # (il lettore del .fnxm si prova con i file rovinati)
+            raise SystemExit(f'guasto non applicabile ({base.count(vecchio)} volte): {vecchio!r}')
+        sorgente = os.path.join(cartella, 'corri.cpp')
+        with open(sorgente, 'w') as f:
+            f.write(CORRI.replace(vecchio, nuovo) if dove == 'corri' else CORRI)
+        with open(os.path.join(cartella, 'motore.cpp'), 'w') as f:      # corri.cpp include "motore.cpp" da qui
+            f.write(CPP.replace(vecchio, nuovo) if dove == 'lettore' else CPP)
+        eseguibile = os.path.join(cartella, 'corri')
+        subprocess.run(['g++', '-std=c++17', '-O2', '-DSORGENTE_SHA="guasto"', sorgente, '-o', eseguibile],
+                       check=True, capture_output=True)
+        return eseguibile
     testo = CPP if dove == 'cpp' else PY
     if testo.count(vecchio) != 1:
         raise SystemExit(f'guasto non applicabile ({testo.count(vecchio)} volte): {vecchio!r}')
@@ -128,6 +165,15 @@ def carica(dove, vecchio, nuovo, cartella):
 
 
 def preso(mod):
+    if isinstance(mod, str):               # un corri guasto
+        import test_corri
+        try:
+            test_corri.tutte(mod, 300, 1)
+        except KeyboardInterrupt:
+            raise
+        except BaseException:
+            return True
+        return False
     for prova in (lambda: test_doppio.main(mod), lambda: test_fuzz.prova(3000, 11, mod),
                   lambda: test_fuzz.prova(3000, 12, mod)):
         try:

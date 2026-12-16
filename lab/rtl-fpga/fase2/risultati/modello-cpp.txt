@@ -1,15 +1,16 @@
-# Modello C++ del motore (T4, MODELLO-CPP.md), MISURATO il 16/12/2026 dopo le correzioni del giro 1 della revisione, su questa macchina (4 core, 15 GB, con tre corse insieme)
+# Modello C++ del motore (T4, MODELLO-CPP.md), MISURATO il 16/12/2026 dopo le correzioni del giro 5 della revisione, su questa macchina (4 core, 15 GB, con tre corse insieme)
 # sorgenti (sha256):
-#   64c33a5ffc1e0862ebff1741a0ef93bcb91ad96993c636d6c846a7894a4193ad  modello/motore.cpp
-#   42c545b6984d1d891dff8af67a980673d3f13aca96d57d119ff7ff3e382b794d  modello/corri.cpp
-#   2ea5a1890766dcad046f05124aa900829a8f1142d5c0a138b8cd4f81e180298f  modello/veloce.py
-#   32a32eb7e05fc0ba59bfe2249ab0c3ff2a8235d3f509fafe2f30ac99fbb43589  modello/esporta.py
+#   ebe1bb1ca5755bc9a737eae9ea2c482c59ef148ffdce00be29b5f516ee12ff43  modello/motore.cpp
+#   143242ee174a1b12d426a03189e6f9fa8b957cdea7da4cecc1d8f2e0586f18af  modello/corri.cpp
+#   ce65cf871b41b528a823cde49620a966b50d371bcb2678d9d45f2766894b26f5  modello/veloce.py
+#   19b0f0a5021237d38e737115e2bd65339295a431e87cdbcf7fbfcbdd1323c0ba  modello/esporta.py
+#   dopo il giro 6 cambia solo veloce.py (sha256 fcbebe204d70b7042eb83f53fd78c9f65f868d5c5bab3e3893f2dbc85cdd7572: registri V e C con fette, bool, index, count, ==); rifatti con questo: test_doppio (38 prove), test_fuzz 2000 5 e test_guasti_cpp (84 guasti, tutti presi); il C++ è lo stesso
 
 ## 1. Prove del modello Python sul C++ (test_doppio.py; primo giro con i testi interi degli errori uguali a modello_rif, secondo giro tutto nel modo veloce)
-test_doppio: 32 prove passate sul modello C++ (27 di test_modello e 5 sue), due giri: primo Vcycle controllato (testi degli errori interi uguali a modello_rif) e tutto nel modo veloce
+test_doppio: 38 prove passate sul modello C++ (27 di test_modello e 11 sue), due giri: primo Vcycle controllato (testi degli errori interi uguali a modello_rif) e tutto nel modo veloce
 uscita 0
 
-## 2. Guasti messi apposta (test_guasti_cpp.py, ognuno compilato e provato in un processo a parte)
+## 2. Guasti messi apposta (test_guasti_cpp.py, ognuno compilato e provato in un processo a parte; quelli di corri.cpp e del lettore provati con test_corri)
 preso     SET a 8 bit
 preso     riporto della somma perso
 preso     ADDC senza riporto in ingresso
@@ -67,70 +68,91 @@ preso     scambio solo alla prima destinazione
 preso     caselle mancanti: 4 nel testo
 preso     VCPL non controllato (XSEND)
 preso     uscite lette dopo lo scambio
+preso     prestito senza quello in ingresso
+preso     bit sopra la larghezza: resto 15 non controllato
+preso     bit sopra la larghezza della memoria: resto 15 non controllato
+preso     indirizzo fuori non controllato (LST, primo Vcycle)
+preso     riporto letto in volo
+preso     istruzione sconosciuta non fermata
+preso     base limitata a W nel lettore
+preso     lista degli LST non svuotata fra i Vcycle
+preso     FSHR legge prima a
+preso     numeri del file troncati a int
+preso     corri: parole degli ingressi da 3 cifre
+preso     corri: riporto degli ingressi non azzerato
+preso     corri: larghezza degli ingressi non controllata
+preso     corri: nomi doppi non controllati
+preso     lettore: core fuori da F e NX·NY
+preso     lettore: NX·NY senza tetto
+preso     lettore: memoria di profondità 0
+preso     lettore: parole per voce senza tetto
+preso     lettore: valori iniziali oltre 16 bit
+preso     lettore: tabella oltre 16 bit
+preso     corri: ingresso non tenuto fra i cambi
 preso     stato delle memorie spostato
 preso     ingresso senza C = 0
 preso     ingressi mancanti non controllati
 preso     testo dell'errore senza surrogati
 preso     testo dell'errore tagliato al NUL
 preso     parole di un registro al rovescio
-test_guasti_cpp: 63 guasti, tutti presi (1 facendo cadere la libreria)
+test_guasti_cpp: 84 guasti, tutti presi (1 facendo cadere la libreria)
 uscita 0
 
-## 3. Programmi grezzi a caso (test_fuzz.py 20000 SEME; generatore del giro 1: copie, uscite sui posti di arrivo, 2-6 caselle con 1-3 destinazioni, memorie a più parole)
-test_fuzz (seme 1): {'programmi': 20000, 'senza errore': 2858, 'errore al primo Vcycle': 16801, 'errore dopo': 341, 'rifiutati': 0}, nessuna differenza fra i due modelli
-test_fuzz (seme 2): {'programmi': 20000, 'senza errore': 2907, 'errore al primo Vcycle': 16784, 'errore dopo': 309, 'rifiutati': 0}, nessuna differenza fra i due modelli
-test_fuzz (seme 3): {'programmi': 20000, 'senza errore': 2858, 'errore al primo Vcycle': 16775, 'errore dopo': 367, 'rifiutati': 0}, nessuna differenza fra i due modelli
+## 3. Programmi grezzi a caso (test_fuzz.py 20000 SEME: copie, uscite sui posti di arrivo, 2-6 caselle con 1-3 destinazioni, larghezze 1-32 anche 15 e 31, memorie a più parole)
+test_fuzz (seme 1): {'programmi': 20000, 'senza errore': 3065, 'errore al primo Vcycle': 16603, 'errore dopo': 332, 'rifiutati': 0}, nessuna differenza fra i due modelli
+test_fuzz (seme 2): {'programmi': 20000, 'senza errore': 3024, 'errore al primo Vcycle': 16648, 'errore dopo': 328, 'rifiutati': 0}, nessuna differenza fra i due modelli
+test_fuzz (seme 3): {'programmi': 20000, 'senza errore': 3063, 'errore al primo Vcycle': 16583, 'errore dopo': 354, 'rifiutati': 0}, nessuna differenza fra i due modelli
 uscita 0
 
-## 4. Programmi compilati (test_compilati.py: le 17 prove di test_compila; --fase1: i 35 casi della fase 1; il C++ accanto a ogni Vcycle)
+## 4. Programmi compilati (test_compilati.py: le 17 prove di test_compila; --fase1: i 35 casi della fase 1 a 100 cicli; il C++ accanto a ogni Vcycle)
 test_compilati: 17 prove di test_compila con il modello C++ accanto, stato uguale a ogni Vcycle
 uscita 0
 test_compila_fase1: 35 casi, 275 compilazioni uguali all'interprete, 11 che non stanno in k core: [('F_LARGO', 1, 1), ('F_LARGO', 1, 14), ('F_LARGO', 2, 1), ('F_LARGO', 2, 14), ('F_LARGO', 4, 1), ('F_LARGO', 4, 14), ('F_LARGO', 8, 1), ('F_LARGO', 8, 14), ('F_LARGO', 16, 1), ('F_LARGO', 16, 14), ('F_LARGO', 32, 14)]; C5a: 31 alberi in 13 casi; C5: 136 compilazioni con LUT, 510 coni fusi
-test_compilati: casi della fase 1 con il modello C++ accanto, stato uguale a ogni Vcycle
+test_compilati: casi della fase 1 (100 cicli) con il modello C++ accanto, stato uguale a ogni Vcycle
 uscita 0
 
 ## 5. corri contro veloce.hash_stato e controlli di corri (test_corri.py 2000 1)
-test_corri (seme 1): hash di corri uguali a veloce.hash_stato su modello_rif {'senza errore': 296, 'con errore': 1704, 'rifiutati': 0}; 6 ingressi sbagliati e 3 file .fnxm rovinati fermati con un errore
+test_corri (seme 1): hash di corri uguali a veloce.hash_stato su modello_rif {'senza errore': 310, 'con errore': 1690, 'rifiutati': 0}; ingressi a 2 parole letti; 6 ingressi sbagliati e 11 file .fnxm rovinati fermati con un errore; 3 nomi strani con il testo intero; nomi doppi fermati
 uscita 0
 
 ## 6. Rocket piccolo (/tmp/c0/rocket2/rocket.fnx sha 4041872d83d8be5f) e grande (/tmp/c0/grande.fnx sha 1a8dfeee7b60d3bd)
 # $ venv/python modello/prova_rocket_cpp.py FILE --cicli 24000|26000 --cicli-rif 300|100 --controllo
-compilazione: k = 32, VCPL 1531, 90.4 s
-300 Vcycle uguali fra modello_rif e modello C++ (stato per nome a ogni Vcycle); modello_rif 24.3 Vcycle/s, modello C++ da Python (ctypes, stato per nome a ogni Vcycle) 453.8 Vcycle/s (MISURATO)
-corri: 24000 Vcycle in 16.334 s (1469.3 Vcycle/s), VCPL 1531, 32 core, 17084 istruzioni per Vcycle
-senza hash: corri: 24000 Vcycle in 7.694 s (3119.3 Vcycle/s), VCPL 1531, 32 core, 17084 istruzioni per Vcycle
-24000 cicli: stato per nome del modello C++ (corri) uguale all'interprete della fase 1 a ogni ciclo (sha256 di uscite, registri e memorie), hash finale 240cdfe64af802f8; corri 16.4 s compresa la lettura, interprete con l'hash 43.2 s (MISURATO)
+compilazione: k = 32, VCPL 1531, 92.5 s
+300 Vcycle uguali fra modello_rif e modello C++ (stato per nome a ogni Vcycle); modello_rif 21.7 Vcycle/s, modello C++ da Python (ctypes, stato per nome a ogni Vcycle) 393.3 Vcycle/s (MISURATO)
+corri: 24000 Vcycle in 19.082 s (1257.7 Vcycle/s), VCPL 1531, 32 core, 17084 istruzioni per Vcycle
+senza hash: corri: 24000 Vcycle in 7.648 s (3138.2 Vcycle/s), VCPL 1531, 32 core, 17084 istruzioni per Vcycle
+24000 cicli: stato per nome del modello C++ (corri) uguale all'interprete della fase 1 a ogni ciclo (sha256 di uscite, registri e memorie), hash finale 240cdfe64af802f8; corri 19.1 s compresa la lettura, interprete con l'hash 35.5 s (MISURATO)
 programma di prova (memoria MMIO del modello C++ all'ultimo ciclo): segno di fine 0xc0ffee01 (atteso 0xc0ffee01), valore di controllo 0x2d13de8 (atteso 0x2d13de8): giusto
 uscita 0
 
-compilazione: k = 64, VCPL 1847, 133.4 s
-100 Vcycle uguali fra modello_rif e modello C++ (stato per nome a ogni Vcycle); modello_rif 6.7 Vcycle/s, modello C++ da Python (ctypes, stato per nome a ogni Vcycle) 122.6 Vcycle/s (MISURATO)
-corri: 26000 Vcycle in 60.617 s (428.9 Vcycle/s), VCPL 1847, 64 core, 46629 istruzioni per Vcycle
-senza hash: corri: 26000 Vcycle in 25.651 s (1013.6 Vcycle/s), VCPL 1847, 64 core, 46629 istruzioni per Vcycle
-26000 cicli: stato per nome del modello C++ (corri) uguale all'interprete della fase 1 a ogni ciclo (sha256 di uscite, registri e memorie), hash finale ae4abeadd458a451; corri 60.7 s compresa la lettura, interprete con l'hash 98.3 s (MISURATO)
+compilazione: k = 64, VCPL 1847, 125.9 s
+100 Vcycle uguali fra modello_rif e modello C++ (stato per nome a ogni Vcycle); modello_rif 7.5 Vcycle/s, modello C++ da Python (ctypes, stato per nome a ogni Vcycle) 133.7 Vcycle/s (MISURATO)
+corri: 26000 Vcycle in 52.403 s (496.2 Vcycle/s), VCPL 1847, 64 core, 46629 istruzioni per Vcycle
+senza hash: corri: 26000 Vcycle in 25.040 s (1038.3 Vcycle/s), VCPL 1847, 64 core, 46629 istruzioni per Vcycle
+26000 cicli: stato per nome del modello C++ (corri) uguale all'interprete della fase 1 a ogni ciclo (sha256 di uscite, registri e memorie), hash finale ae4abeadd458a451; corri 52.5 s compresa la lettura, interprete con l'hash 102.1 s (MISURATO)
 programma di prova (memoria MMIO del modello C++ all'ultimo ciclo): segno di fine 0xc0ffee01 (atteso 0xc0ffee01), valore di controllo 0x2d13de8 (atteso 0x2d13de8): giusto
 uscita 0
 
 ## 7. PicoRV32 col banco reattivo della fase 1 ($ venv/python modello/prova_pico_cpp.py)
-compilazione: k = 4, VCPL 731, 67.3 s
-621533 cicli col banco reattivo guidato dal modello C++: stato per nome (sha256 di uscite, registri e memorie) uguale all'interprete a ogni ciclo, hash finale 19d87a9f817c4267; modello C++ da Python 7223.1 Vcycle/s, interprete con l'hash 6112.5 cicli/s (MISURATO)
+compilazione: k = 4, VCPL 731, 56.4 s
+621533 cicli col banco reattivo guidato dal modello C++: stato per nome (sha256 di uscite, registri e memorie) uguale all'interprete a ogni ciclo, hash finale 19d87a9f817c4267; modello C++ da Python 8197.5 Vcycle/s, interprete con l'hash 6766.2 cicli/s (MISURATO)
 firmware: testo 'ok\n', valore di fine 3331305460, cicli 621533, accessi 153693; fase 1: {'testo': 'ok\n', 'fine': 3331305460, 'cicli': 621533}: uguale
 uscita 0
 
-## 8. Controlli di memoria (FNXM_OPZIONI='-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined', senza ulimit -v perché ASan riserva 15 TB di indirizzi; memoria vera sotto 1 GB). Fatti sui sorgenti C++ di sopra, prima di aggiungere a test_doppio la prova delle 6 caselle mancanti (solo Python)
-test_doppio: 31 prove passate sul modello C++ (27 di test_modello e 4 sue), due giri: primo Vcycle controllato (testi degli errori interi uguali a modello_rif) e tutto nel modo veloce
-test_fuzz (seme 21): {'programmi': 3000, 'senza errore': 389, 'errore al primo Vcycle': 2565, 'errore dopo': 46, 'rifiutati': 0}, nessuna differenza fra i due modelli
-test_corri (seme 3): hash di corri uguali a veloce.hash_stato su modello_rif {'senza errore': 25, 'con errore': 175, 'rifiutati': 0}; 6 ingressi sbagliati e 3 file .fnxm rovinati fermati con un errore
-compilazione: k = 32, VCPL 1531, 101.5 s
-20 Vcycle uguali fra modello_rif e modello C++ (stato per nome a ogni Vcycle); modello_rif 19.2 Vcycle/s, modello C++ da Python (ctypes, stato per nome a ogni Vcycle) 132.5 Vcycle/s (MISURATO)
-corri: 600 Vcycle in 2.241 s (267.7 Vcycle/s), VCPL 1531, 32 core, 17084 istruzioni per Vcycle
-senza hash: corri: 600 Vcycle in 1.310 s (457.9 Vcycle/s), VCPL 1531, 32 core, 17084 istruzioni per Vcycle
-600 cicli: stato per nome del modello C++ (corri) uguale all'interprete della fase 1 a ogni ciclo (sha256 di uscite, registri e memorie), hash finale 7a2a56f7b9523f25; corri 2.3 s compresa la lettura, interprete con l'hash 1.8 s (MISURATO)
+## 8. Controlli di memoria: FNXM_OPZIONI='-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined', LD_PRELOAD con libasan e libubsan, ASAN_OPTIONS=detect_leaks=0 (corri e Python non liberano tutto all'uscita), senza ulimit -v perché ASan riserva 15 TB di indirizzi (memoria vera sotto 1 GB)
+test_doppio: 38 prove passate sul modello C++ (27 di test_modello e 11 sue), due giri: primo Vcycle controllato (testi degli errori interi uguali a modello_rif) e tutto nel modo veloce
+test_fuzz (seme 21): {'programmi': 3000, 'senza errore': 455, 'errore al primo Vcycle': 2490, 'errore dopo': 55, 'rifiutati': 0}, nessuna differenza fra i due modelli
+test_corri (seme 3): hash di corri uguali a veloce.hash_stato su modello_rif {'senza errore': 39, 'con errore': 161, 'rifiutati': 0}; ingressi a 2 parole letti; 6 ingressi sbagliati e 11 file .fnxm rovinati fermati con un errore; 3 nomi strani con il testo intero; nomi doppi fermati
+compilazione: k = 32, VCPL 1531, 106.8 s
+20 Vcycle uguali fra modello_rif e modello C++ (stato per nome a ogni Vcycle); modello_rif 21.1 Vcycle/s, modello C++ da Python (ctypes, stato per nome a ogni Vcycle) 148.3 Vcycle/s (MISURATO)
+corri: 600 Vcycle in 1.921 s (312.4 Vcycle/s), VCPL 1531, 32 core, 17084 istruzioni per Vcycle
+senza hash: corri: 600 Vcycle in 1.158 s (517.9 Vcycle/s), VCPL 1531, 32 core, 17084 istruzioni per Vcycle
+600 cicli: stato per nome del modello C++ (corri) uguale all'interprete della fase 1 a ogni ciclo (sha256 di uscite, registri e memorie), hash finale 7a2a56f7b9523f25; corri 2.0 s compresa la lettura, interprete con l'hash 1.3 s (MISURATO)
 uscita 0
 
 ## 9. Velocità (MISURATO, dai numeri sopra)
-piccolo: motore da solo (corri --senza-hash) 3119.3 Vcycle/s, modello_rif 24.3 Vcycle/s: 128 volte (obiettivo del piano: almeno 100); 53.3 milioni di istruzioni del core al secondo
-grande:  motore da solo 1013.6 Vcycle/s, modello_rif 6.7 Vcycle/s: 151 volte; 47.3 milioni di istruzioni del core al secondo
-con lo sha256 di tutto lo stato a ogni ciclo: piccolo 1469.3, grande 428.9 Vcycle/s; l'interprete FNX-IR della fase 1 con lo stesso hash in Python fa 556 e 264 cicli/s (2.6 e 1.6 volte meno)
-da Python (ctypes, stato per nome a ogni Vcycle): piccolo 453.8, grande 122.6, PicoRV32 (k = 4) 7223.1 Vcycle/s
-le velocità cambiano di circa il 10-15% fra una corsa e l'altra con la macchina carica (giro 0: piccolo 2833.6, grande 1024.2 Vcycle/s)
+piccolo: motore da solo (corri --senza-hash) 3138.2 Vcycle/s, modello_rif 21.7 Vcycle/s: 145 volte (obiettivo del piano: almeno 100); 53.6 milioni di istruzioni del core al secondo
+grande:  motore da solo 1038.3 Vcycle/s, modello_rif 7.5 Vcycle/s: 138 volte; 48.4 milioni di istruzioni del core al secondo
+con lo sha256 di tutto lo stato a ogni ciclo: piccolo 1257.7, grande 496.2 Vcycle/s; l'interprete FNX-IR della fase 1 con lo stesso hash in Python fa 676 e 255 cicli/s (1.9 volte meno)
+da Python (ctypes, stato per nome a ogni Vcycle): piccolo 393.3, grande 133.7, PicoRV32 (k = 4) 8197.5 Vcycle/s
+le velocità cambiano di circa il 10-15% fra una corsa e l'altra con la macchina carica (corse precedenti: piccolo 2709-3119, grande 869-1024 Vcycle/s; i revisori: piccolo 2602-3006, grande 975-1018); il rapporto col Python è sempre sopra 100 (110-151)

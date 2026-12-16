@@ -1,0 +1,33 @@
+# rocket grande: k=8; codice 3ad1690; comando: ricorrenze.py rocket --fir /home/claude/strumenti/src-rocket/gen-default-prova2/FnxRocketTop.fir --anno /home/claude/strumenti/src-rocket/gen-default-prova2/FnxRocketTop.anno.json --etichetta grande
+Parte 0: D ribilanciato: logica copiata 18.6% (sulle operazioni in almeno un cono 18.6%); operazioni per pezzo [4688, 4944, 4928, 4813, 4756, 4684, 4861, 4953]; carico per pezzo [5087, 5090, 5088, 5088, 5090, 5085, 5085, 5086]; squilibrio q 1.178; bit di memoria copiati 37.5% (1165954 su 848008); bit scambiati per ciclo 17885 (registri ricevuti 1679, memorie copiate 68)
+Parte 0: numeri uguali a ribilancia_d_rocket_grande.txt (0.186, 1.178, 17885, 5085, 5090): ok
+Parte 0: mosse 20 (di gruppo 0); carichi [5087, 5090, 5088, 5088, 5090, 5085, 5085, 5086]; q = 1.1779 = copia 1.1773 x squilibrio 1.0005 (MISURATO)
+grafo: 2004 elementi di stato (1917 registri, 87 memorie), 174165 archi dal FNX-W, tutti nel FNX-IR; 1726 archi del FNX-IR piegati da legalizza; letture di ingressi del modulo saltate 766 (1 ingressi); 59730 archi attraversano FPGA; 36 componenti con cicli, la più grande 1949 nodi; FNX-W 50020 istruzioni, cammino critico 125; d massimo 125 istruzioni = 3.684 µs; d uguale in avanti e all'indietro (MISURATO)
+prova piccola: 12 nodi, 70 archi, L = 10 µs: Karp = enumerazione = 0.2063 µs, binaria [0.1984, 0.2078]: ok
+C = ResMII = 25.06 µs (1000/47 µs x q, STIMATO); T_V = 107.87 µs; δ = 14 cicli / 475 MHz = 29,47 ns
+| δ | L (µs) | RecMII Karp (µs) | RecMII binaria (µs) | P_min (µs) | C + L (µs) | in coda | sovrapposto | scambio nascosto | ciclo che decide: archi, di cui fra FPGA |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 x 29,47 ns | 0 | 2.476 | [2.470, 2.477] | 25.06 | 25.06 | 4.30x | 4.30x | - | 1, 0 |
+| 1 x 29,47 ns | 2 | 3.680 | [3.679, 3.684] | 25.06 | 27.06 | 3.99x | 4.30x | 100% | 2, 2 |
+| 1 x 29,47 ns | 5 | 6.680 | [6.672, 6.681] | 25.06 | 30.06 | 3.59x | 4.30x | 100% | 2, 2 |
+| 1 x 29,47 ns | 10 | 11.680 | [11.677, 11.684] | 25.06 | 35.06 | 3.08x | 4.30x | 100% | 2, 2 |
+| 1 x 29,47 ns | 20 | 21.680 | [21.674, 21.680] | 25.06 | 45.06 | 2.39x | 4.30x | 100% | 2, 2 |
+| 1 x 29,47 ns | 38 | 39.680 | [39.676, 39.681] | 39.68 | 63.06 | 1.71x | 2.72x | 62% | 2, 2 |
+| 2 x 29,47 ns | 0 | 4.952 | [4.948, 4.955] | 25.06 | 25.06 | 4.30x | 4.30x | - | 1, 0 |
+| 2 x 29,47 ns | 2 | 5.360 | [5.358, 5.367] | 25.06 | 27.06 | 3.99x | 4.30x | 100% | 2, 2 |
+| 2 x 29,47 ns | 5 | 8.360 | [8.359, 8.365] | 25.06 | 30.06 | 3.59x | 4.30x | 100% | 2, 2 |
+| 2 x 29,47 ns | 10 | 13.360 | [13.353, 13.362] | 25.06 | 35.06 | 3.08x | 4.30x | 100% | 2, 2 |
+| 2 x 29,47 ns | 20 | 23.360 | [23.354, 23.361] | 25.06 | 45.06 | 2.39x | 4.30x | 100% | 2, 2 |
+| 2 x 29,47 ns | 38 | 41.360 | [41.358, 41.364] | 41.36 | 63.06 | 1.71x | 2.61x | 57% | 2, 2 |
+| 4 x 29,47 ns | 0 | 9.903 | [9.896, 9.904] | 25.06 | 25.06 | 4.30x | 4.30x | - | 1, 0 |
+| 4 x 29,47 ns | 2 | 9.903 | [9.895, 9.903] | 25.06 | 27.06 | 3.99x | 4.30x | 100% | 1, 0 |
+| 4 x 29,47 ns | 5 | 11.720 | [11.718, 11.727] | 25.06 | 30.06 | 3.59x | 4.30x | 100% | 2, 2 |
+| 4 x 29,47 ns | 10 | 16.720 | [16.718, 16.724] | 25.06 | 35.06 | 3.08x | 4.30x | 100% | 2, 2 |
+| 4 x 29,47 ns | 20 | 26.720 | [26.716, 26.724] | 26.72 | 45.06 | 2.39x | 4.04x | 92% | 2, 2 |
+| 4 x 29,47 ns | 38 | 44.720 | [44.714, 44.720] | 44.72 | 63.06 | 1.71x | 2.41x | 48% | 2, 2 |
+ciclo che decide, δ x 1, L = 0 µs: ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/fq/valid_0 (FPGA 1) -[d 84]-> ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/fq/valid_0
+ciclo che decide, δ x 1, L = 10 µs: mem/axi4buf/nodeIn_b_deq_q/deq_ptr_value (FPGA 5) -[d 77]-> , ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/deq_id (FPGA 4) -[d 37]-> mem/axi4buf/nodeIn_b_deq_q/deq_ptr_value
+soglia δ: con L = 10 µs lo scambio si nasconde tutto finché δ <= 8.938 x 29,47 ns (passo 1/16)
+soglia L: con δ = 29,47 ns lo scambio si nasconde tutto finché L <= 23.38 µs
+guasto: senza attraversamenti RecMII(38) = 2.476 µs contro 39.680: preso
+tempo 266 s; memoria massima 0.66 GB (MISURATO)

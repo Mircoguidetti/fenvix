@@ -266,6 +266,58 @@ di Verilator a ogni ciclo.
   perché cambia l'obiettivo di vendita: è una decisione di Mirco, e prima si provano le strade che tengono l'obiettivo;
 - F: ultima voce: si continua con la catena (regola dei 4 mesi).
 
+**Primo passo dopo la fase 2: scambio sovrapposto al calcolo (sì di Mirco, 16/12/2026).** La misura S3 Parte 1
+(`docs/rtl-fpga/sovrapposizione/RISULTATO.md`) dice che, nel modello, uno scambio fino a circa 23 µs si nasconde
+tutto dietro il calcolo: 4,30× invece di 3,08× con 10 µs (STIMATO, limite alto). Per averlo davvero il compilatore deve
+tenere due cicli RTL in volo (schedule modulare) con lo stato in doppia copia, e ogni valore deve partire appena è
+pronto invece che in un blocco solo a fine ciclo. Si fa subito dopo la fine della fase 2, non prima, e non tocca i
+lavori della fase 2.
+
+**Cambia il contratto ISA (certo, non eventuale).** L'ISA v1 vieta due cicli in volo: "al Vcycle dopo non resta
+niente in volo" e l'host consegna gli scambi "fra due Vcycle" (`contratti/ISA.md` r. 54-56 e 135-136). Serve un'ISA
+v2, con la regola dei contratti della sezione 5: il thread della fase 2 ha finito, quindi il contratto passa a questo
+lavoro, che alza la versione e avvisa i thread che lo usano. Il cambio tocca anche il core della fase 3 (costruito
+sull'ISA v1) e il runtime host della fase 4 (consegna degli scambi): quei due costi non sono in questa tabella, si
+stimano quando l'ISA v2 è scritta.
+
+| Lavoro | Stima | Motivo |
+| --- | --- | --- |
+| Installazione nel thread nuovo | 0,5 g | come ogni fase (sezione 5) |
+| ISA v2: due Vcycle in volo, stato in doppia copia, consegna dell'host valore per valore; gstack e revisore | 2,5 g | come l'ISA v1 in fase 2 (2 g + 0,5 g di revisione) |
+| Schedule modulare a due cicli nel generatore di istruzioni | 5 g | algoritmo noto (modulo scheduling iterativo), meno dei 7 g del generatore intero; il limite RecMII di `lab/rtl-fpga/sovrapposizione/ricorrenze.py` fa da controllo |
+| Stato in doppia copia (registri che attraversano le FPGA) | 2 g | indirizzi alternati per ciclo pari e dispari |
+| Programma degli scambi: un messaggio per valore pronto invece di un blocco a fine ciclo | 4 g | si cambia il momento dell'invio, non il trasporto (il programma degli scambi intero in fase 2: 7 g) |
+| Modello C++ con due cicli in volo, confronto con Verilator sui 3 chip | 3 g | riusa modello e confronto della fase 2 |
+| Numeri con lo scambio misurato in 3a; gstack e revisore | 3 g | come la stessa riga della fase 2 |
+| **Totale** | **20 g, 0 €** | più core (fase 3) e runtime (fase 4) da stimare con l'ISA v2 |
+
+**Chi e dove.** Lo fa un thread nuovo, dopo che il thread della fase 2 ha chiuso. Scrive in
+`lab/rtl-fpga/sovrapposizione/` e `docs/rtl-fpga/sovrapposizione/`; il generatore e il modello della fase 2
+(`lab/rtl-fpga/fase2/compilatore/`, `lab/rtl-fpga/fase2/modello/`) si cambiano solo con un'opzione nuova, spenta per
+difetto, così i numeri della fase 2 restano rifacibili uguali. È un'eccezione dichiarata alla regola "ogni fase
+scrive solo nelle sue cartelle" (sezione 5): vale solo perché il thread della fase 2 ha chiuso; la fase 4 (F4.2), che
+usa lo stesso compilatore negli stessi giorni, lo usa con l'opzione spenta. Anche la fase 5 (F5.0-F5.1, giorni
+44,5-52) cambia l'ISA e il modello software ($display, $finish, memorie da file): nei giorni in cui i due lavori
+sono aperti insieme il padrone dell'ISA è questo lavoro, la fase 5 gli chiede i cambi e ciascuno alza la versione
+solo con l'altro avvisato (regola dei contratti, sezione 5).
+
+**Calendario (decisione di Mirco alla fine della fase 2).** Il lavoro parte al giorno 33, lo stesso giorno delle 30
+sintesi a pagamento della fase 3 (`lab/rtl-fpga/piano-v4/risultato_calendario.txt`: F2.7 finisce al giorno 33, F3.4
+va dal 33 al 47), che stanno sul cammino critico. Due strade: (1) aspettare l'ISA v2 (2,5 g) e il cambio del core prima
+delle sintesi: la fine si sposta di almeno 3 g (0,5 g di installazione e 2,5 g di ISA v2: pronta al giorno
+36) più il cambio del core; (2) sintetizzare il core v1 come da piano e
+rifare dopo le sintesi del core v2: niente ritardo ora, ma sintesi in più a pagamento. Thread insieme, contati come la
+sezione 4: con la strada (2), fra il giorno 47 e il 49,5 girerebbero 4 thread (F3.5, F4.2, F5.1 e questo), uno più
+del massimo di 3; con la strada (1) F3.4, F3.5 e F4.2 si spostano di 3 g più il cambio del core, e i 4 thread ci sono
+solo se il cambio del core dura meno di 3 g. Anche questo si decide con Mirco. Il calendario della sezione 4 non è aggiornato finché Mirco non sceglie.
+
+**Catena (se lo schedule a due cicli non arriva vicino al limite):**
+- B: niente due cicli in volo, solo l'invio valore per valore dentro lo stesso ciclo: nasconde una parte dello scambio;
+  +0 g, perché usa l'ISA v2 e il programma degli scambi già fatti sopra;
+- C: doppia copia solo per i registri dei cicli che decidono (le ricorrenze più lunghe), +2 g;
+- D: rimettere i registri dei cicli che decidono sulla stessa FPGA (ripartizione guidata dalle ricorrenze), +3 g;
+- E: si continua con la catena della fase 2 (regola dei 4 mesi).
+
 ### Fase 3a. Misura dello scambio tra le 8 FPGA (8 giorni di lavoro, primo passo a pagamento)
 
 **Alla fine esiste:** il tempo misurato di uno scambio FPGA → memoria host → FPGA fra tutte e 8, anche tra i due

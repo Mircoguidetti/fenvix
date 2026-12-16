@@ -6,7 +6,7 @@ Vcycle con ingressi a caso in modello_rif e nel modello C++: dopo ogni Vcycle st
 V e C di ogni core; oppure lo stesso errore con lo stesso testo. Copre il modo veloce (dal secondo Vcycle) e gli
 errori, che i programmi compilati non hanno mai. Dopo il giro 1 della revisione T4 il generatore fa anche: 2-6
 caselle per FPGA con 1-3 destinazioni ciascuna, uscite e copie dei registri sui posti di arrivo dello scambio,
-registri e memorie a più parole e di larghezza non multipla di 16, memorie con base diversa da 0.
+registri e memorie a più parole e di larghezza non multipla di 16 (anche 15 e 31), memorie con base diversa da 0.
 
 Uso: python3 test/test_fuzz.py [N] [seme]   (dalla cartella modello/).
 """
@@ -120,13 +120,13 @@ def programma(rnd):
     uscite = {}
     for i in range(rnd.randint(1, 4)):
         f, c = rnd.choice(core)
-        w = rnd.choice((1, 3, 16, 16, 16, 20))
+        w = rnd.choice((1, 3, 15, 16, 16, 16, 20, 31))
         uscite[f'u{i}'] = {'w': w, 'parole': [parola(f, c) for _ in range((w + 15) // 16)]}
     doc['uscite'] = uscite
     reg = {}
     for i in range(rnd.randint(0, 2)):
         f, c = rnd.choice(core)
-        w = rnd.choice((16, 16, 1, 5, 17, 32))
+        w = rnd.choice((16, 16, 1, 5, 15, 17, 31, 32))
         np = (w + 15) // 16
         reg[f'r{i}'] = {'w': w, 'padrone': [[f, c, rnd.randrange(nreg)] for _ in range(np)],
                         'copie': [[parola(*rnd.choice(core)[:2]) for _ in range(np)] for _ in range(rnd.choice((0, 0, 1, 2)))]}
@@ -134,7 +134,7 @@ def programma(rnd):
     mem = {}
     for f, c in core:                                                          # memoria locale per nome
         if rnd.random() < 0.8:
-            w = rnd.choice((16, 16, 12, 20, 32))
+            w = rnd.choice((16, 16, 12, 15, 20, 31, 32))
             ppv = (w + 15) // 16
             base = 0 if rnd.random() < 0.6 else rnd.randrange(W // 2)
             mem[f'm{f}_{c}'] = {'fpga': f, 'core': c, 'w': w, 'profondita': (W - base) // ppv,

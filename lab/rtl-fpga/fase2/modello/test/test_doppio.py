@@ -10,7 +10,8 @@ import sys
 import types
 
 QUI = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [os.path.join(QUI, '..'), os.path.join(QUI, '..', '..', 'motore', 'test')]
+sys.path[:0] = [os.path.join(QUI, '..'), os.path.join(QUI, '..', '..', 'motore', 'test'),
+                os.path.join(QUI, '..', '..', 'motore')]
 import veloce  # noqa: E402
 import test_modello as T  # noqa: E402
 
@@ -81,11 +82,92 @@ def prova_molte_caselle_mancanti():
     T.errore(lambda: T.esegui(p), '(0, 0), (0, 1), (0, 2), (1, 0), (1, 1)]')
 
 
+def prova_istruzione_che_il_modello_non_conosce():
+    """isa.csv con un'istruzione in più (FOO): un programma che non la usa gira come in modello_rif; uno che la usa
+    si ferma quando la esegue, con "senza semantica" e lo stesso testo (revisione T4 giro 2)"""
+    import tempfile
+    import isa as ISA
+    righe = open(ISA.TABELLA).read().rstrip('\n') + '\nFOO,63:59=25,rd:58:48 a:47:37,rd a,L,solo per la prova\n'
+    with tempfile.TemporaryDirectory() as d:
+        csv = os.path.join(d, 'isa.csv')
+        with open(csv, 'w') as f:
+            f.write(righe)
+        tab = ISA.leggi_tabella(csv)
+    doc = {'isa': 1, 'F': 1, 'NX': 1, 'NY': 1, 'R': 8, 'W': 8, 'P': 8, 'L': 2, 'vcpl': 6,
+           'core': [{'fpga': 0, 'core': 0, 'init': [], 'tabella': [0] * 32}],
+           'uscite': {'y': {'w': 16, 'parole': [[0, 0, 2]]}}}
+    senza = [ISA.codifica(tab, 'SET', rd=2, v=3)]
+    assert T.MOD.Macchina(T.MOD.Programma(doc, {(0, 0): senza}, tab)).vcycle()['uscite'] == {'y': 3}
+    con = senza + [ISA.codifica(tab, 'FOO', rd=1, a=2)]
+    T.errore(lambda: T.MOD.Macchina(T.MOD.Programma(doc, {(0, 0): con}, tab)).vcycle(), 'FOO r1, r2: istruzione FOO senza semantica')
+
+
+def prova_subb_con_prestito_e_operandi_uguali():
+    """SUBB con a = b e prestito in ingresso 1: 5 - 5 - 1 = 0xFFFF con prestito 1 (revisione T4 giro 2)"""
+    prog = [('SUBB', dict(rd=4, a=1, b=2, c=3)), ('NOP', dict(n=3)), ('GETC', dict(rd=5, a=4))]
+    p = T.un_core(prog, init=[(1, 5), (2, 5)], uscite={'y': (16, [4]), 'b': (1, [5])})
+    m = T.MOD.Macchina(p)
+    m.C[(0, 0)][3] = 1
+    assert m.vcycle()['uscite'] == {'y': 0xFFFF, 'b': 1}
+
+
+def prova_base_oltre_la_memoria():
+    """LLD e LST con base > W (il campo dell'ISA arriva a 0x7FFF): il programma si carica e il Vcycle si ferma con
+    "fuori dalla memoria locale", come modello_rif (revisione T4 giro 3)"""
+    for istr in (('LLD', dict(rd=2, a=0, base=100)), ('LST', dict(a=0, base=0x7FFF, b=1, c=1))):
+        p = T.un_core([istr], W=64)
+        T.errore(lambda: T.esegui(p), 'fuori dalla memoria locale (64 parole)')
+
+
+def prova_lst_di_un_vcycle_non_resta_in_volo():
+    """modo veloce: gli LST in volo di un Vcycle non restano nel Vcycle dopo. L = 4, LST all'indirizzo r1 al ciclo 0,
+    LLD dall'indirizzo r2 al ciclo 1; dopo due Vcycle l'host porta r1 da 0 a 2 e r2 da 1 a 0: l'LLD legge 7 senza
+    errore (revisione T4 giro 4)"""
+    prog = [('LST', dict(a=1, base=0, b=3, c=4)), ('LLD', dict(rd=5, a=2, base=0))]
+    p = T.un_core(prog, init=[(1, 0), (2, 1), (3, 7), (4, 1)], L=4, uscite={'y': (16, [5])})
+    m = T.MOD.Macchina(p)
+    y = [m.vcycle()['uscite']['y'] for _ in range(2)]
+    m.V[(0, 0)][1], m.V[(0, 0)][2] = 2, 0
+    y += [m.vcycle()['uscite']['y'] for _ in range(2)]
+    assert y == [0, 0, 7, 7], y
+
+
+def prova_registri_come_la_lista():
+    """m.V[fc] e m.C[fc] si leggono come la lista di modello_rif: len, indice negativo, list(), fette, bool, index,
+    count, in, ==, IndexError fuori (revisione T4 giri 5 e 6)"""
+    p = T.un_core([('NOP', dict(n=1))], init=[(1, 5)], R=8)
+    m = T.MOD.Macchina(p)
+    v, c = m.V[(0, 0)], m.C[(0, 0)]
+    v[7], c[7] = 9, 1
+    assert (len(v), len(c), v[-1], c[-1], list(v)[:2], list(c)[7]) == (8, 8, 9, 1, [0, 5], 1)
+    assert (v[0:2], v[::-3], v[True], v.index(5), v.count(0), 9 in v, v == [0, 5, 0, 0, 0, 0, 0, 9], v != [0] * 8) \
+        == ([0, 5], [9, 0, 5], 5, 1, 6, True, True, True)
+    for r in (8, -9):
+        try:
+            v[r]
+        except IndexError:
+            continue
+        raise AssertionError(f'v[{r}] senza IndexError')
+
+
+def prova_fshr_legge_prima_b():
+    """FSHR legge b prima di a, come modello_rif: con tutti e due in volo l'errore nomina b (revisione T4 giro 4)"""
+    prog = [('SET', dict(rd=1, v=1)), ('SET', dict(rd=2, v=2)), ('FSHR', dict(rd=3, a=1, b=2, k=0))]
+    p = T.un_core(prog, L=4)
+    T.errore(lambda: T.esegui(p), 'legge r2 del core (0, 0) al ciclo 2 con una scrittura in volo')
+
+
 PROPRIE = [('prova_send_verso_core_dopo', prova_send_verso_core_dopo),
            ('prova_finestra_lst_dopo_il_primo', prova_finestra_lst_dopo_il_primo),
            ('prova_uscita_su_un_arrivo_dello_scambio', prova_uscita_su_un_arrivo_dello_scambio),
            ('prova_nomi_con_caratteri_strani', prova_nomi_con_caratteri_strani),
-           ('prova_molte_caselle_mancanti', prova_molte_caselle_mancanti)]
+           ('prova_molte_caselle_mancanti', prova_molte_caselle_mancanti),
+           ('prova_istruzione_che_il_modello_non_conosce', prova_istruzione_che_il_modello_non_conosce),
+           ('prova_subb_con_prestito_e_operandi_uguali', prova_subb_con_prestito_e_operandi_uguali),
+           ('prova_registri_come_la_lista', prova_registri_come_la_lista),
+           ('prova_base_oltre_la_memoria', prova_base_oltre_la_memoria),
+           ('prova_lst_di_un_vcycle_non_resta_in_volo', prova_lst_di_un_vcycle_non_resta_in_volo),
+           ('prova_fshr_legge_prima_b', prova_fshr_legge_prima_b)]
 
 
 # Regole che non dipendono dai dati (MODELLO-CPP.md §2): il modo veloce non le guarda, perché il primo Vcycle
@@ -128,6 +210,7 @@ def main(mod=None):
         # primo giro: ogni prova gira con modello_rif e con il C++, e i testi interi degli errori che le prove
         # aspettano devono essere uguali, uno per uno (non solo il pezzo che la prova cerca; revisione T4 giro 1)
         T.errore = errore_registra
+        testi_rif = {}
         for nome, f in prove:
             per_modello = []
             for m in (modello_rif, mod):
@@ -136,19 +219,27 @@ def main(mod=None):
                 f()
                 per_modello.append(list(testi))
             assert per_modello[0] == per_modello[1], f'{nome}: testi diversi\n rif {per_modello[0]}\n C++ {per_modello[1]}'
+            testi_rif[nome] = per_modello[0]
         T.errore = errore
 
+        attesi = []
+
         def errore_veloce(fn, testo):
-            if any(x in testo for x in STATICHE):
-                try:
-                    fn()
-                except T.MOD.ErroreModello as e:
-                    assert testo in str(e), f'errore diverso: {e}'
+            """secondo giro: l'errore k-esimo della prova, se c'è, ha il testo intero dell'errore k-esimo di modello_rif
+            (revisione T4 giro 5); può mancare solo per una regola statica"""
+            atteso = attesi.pop(0)
+            try:
+                fn()
+            except T.MOD.ErroreModello as e:
+                testo_c = re.sub(r'/tmp/tmp\w+', '/tmp/…', str(e))
+                assert testo_c == atteso, f'testi diversi nel modo veloce\n rif {atteso}\n C++ {testo_c}'
                 return
-            errore(fn, testo)
+            assert any(x in testo for x in STATICHE), f'doveva fermarsi con "{testo}"'
         T.MOD, T.errore = solo_veloce(mod), errore_veloce
-        for _n, f in prove:
+        for nome, f in prove:
+            attesi[:] = testi_rif[nome]
             f()
+            assert not attesi, f'{nome}: errori attesi non arrivati: {attesi}'
     finally:
         T.errore = errore
     print(f'test_doppio: {len(prove)} prove passate sul modello C++ ({len(prove) - len(PROPRIE)} di test_modello e '
