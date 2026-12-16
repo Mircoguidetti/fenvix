@@ -25,7 +25,7 @@ def main(nomi):
         c = Counter(d['nome'] for d in W.istr)
         print(f'{os.path.basename(nome)} sha256 {hashlib.sha256(testo.encode()).hexdigest()[:16]}: '
               f'{len(f.nodi)} operazioni FNX-IR -> {len(W.istr)} istruzioni FNX-W '
-              f'({len(W.istr) / len(f.nodi):.2f} per operazione), {len(W.origine)} valori, {dt:.1f} s')
+              f'({len(W.istr) / len(f.nodi):.2f} per operazione), {sum(1 for o in W.origine if o is not None)} valori, {dt:.1f} s')
         print('  ' + ', '.join(f'{k} {v}' for k, v in c.most_common()))
 
 

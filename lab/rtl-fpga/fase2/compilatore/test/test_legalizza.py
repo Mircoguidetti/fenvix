@@ -142,6 +142,17 @@ def prova_costanti():
         f.uscita('o1', f.op('or', w, [k2, a]))
         f.uscita('o2', f.op('or', w, [a, k2]))
         confronta(f, cicli=10)
+    # L11-bis: memorie al confine della memoria locale (32.768 parole)
+    for w, P, ok in ((16, 32768, True), (16, 32769, False), (17, 16385, False), (200, 2520, True), (200, 2521, False)):
+        f = nuovo()
+        m = f.memoria('m', w, P, 'm')
+        f.uscita('q', f.op('memr', w, [m, f.ingresso('a', 16)]))
+        try:
+            LEG.legalizza(f)
+        except LEG.ErroreLegalizza as e:
+            assert not ok and 'più di 32.768' in str(e), (w, P, e)
+        else:
+            assert ok, f'memoria {P} × {w} bit accettata'
     f = binaria('divu', 8)
     try:
         LEG.legalizza(f)
@@ -192,7 +203,7 @@ def memoria(w, P, wA, porte_w=2, porte_r=2):
 
 def prova_memorie():
     for w, P, wA in ((1, 4, 2), (16, 8, 3), (16, 8, 5), (17, 5, 3), (40, 6, 16), (64, 16, 4), (8, 3, 20),
-                     (33, 4, 15), (128, 2, 1), (16, 0x40, 16)):
+                     (33, 4, 15), (128, 2, 1), (16, 0x40, 16), (16, 7, 3), (1, 1, 1)):
         f = memoria(w, P, wA)
 
         def ing(k, w=w, P=P, wA=wA):

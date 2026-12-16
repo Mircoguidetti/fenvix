@@ -10,13 +10,18 @@ ogni scelta tecnica passa da gstack prima di essere applicata).
   costante su 5 (Rocket grande).
 - MISURATO dopo il codice (`lab/rtl-fpga/fase2/risultati/legalizzazione.txt`, codice in `lab/rtl-fpga/fase2/compilatore/`):
   - `test_legalizza.py`, 7 prove: ogni operazione × 16 larghezze, spostamenti con 5 larghezze di s, registri, memorie,
-    costanti, eseguiti nel modello di riferimento e uguali all'interprete a ogni ciclo (599 programmi);
-  - `test_guasti_legalizza.py`: 25 guasti messi apposta, tutti presi;
+    costanti, memorie al confine di 32.768 parole, eseguiti nel modello di riferimento e uguali all'interprete a ogni
+    ciclo (601 programmi, più uno che deve fallire: il guasto "next prima della lettura");
+  - `test_guasti_legalizza.py`: 27 guasti messi apposta, tutti presi;
   - `test_casi_fase1.py`: i 27 progetti di `test_memorie.py` e i 7 di `test_operazioni.py` (senza divisione) uguali
     all'interprete per 300 cicli, tranne `F_LARGO` (registro da 20.000 bit: 1.250 parole di stato più 1.250 del
     `next` non stanno nei 2.048 registri di un core solo; si prova con più core in M-GEN);
   - istruzioni FNX-W: Rocket piccolo 14.252 operazioni → 20.938 istruzioni (1,47 per operazione), Rocket grande
     35.293 → 52.230 (1,48), sotto la stima di §4 (1,5-2,5).
+- RIPORTATO dai revisori della review (programmi loro in `/tmp`, non salvati): 4.300 + 5.200 + 6.300 circuiti FNX-IR
+  casuali, 0 differenze; un valutatore FNX-W indipendente ha eseguito Rocket piccolo e grande interi e `F_LARGO`
+  per 200-300 cicli, uguali all'interprete; legalizzazione lineare fino a 1,52 milioni di operazioni (14 s, circa
+  1,4 GB in più di memoria). La prova nostra sui Rocket interi è M-GEN.
 - NON verificato: i legami di L14 (riporto fra core, ordine `LLD → LST`, vita dei registri) con più core: si provano
   nei passi della divisione e dell'ordine, l'ordinatore in fila li rispetta per costruzione.
 - Semantica delle istruzioni: `contratti/ISA.md` v1 e `isa.csv` (provati dal modello di riferimento, 7 + 27 prove,
@@ -31,7 +36,9 @@ ogni scelta tecnica passa da gstack prima di essere applicata).
 - I passi dopo (funzioni a 4 ingressi, divisione, ordine, registri, invii) lavorano su FNX-W; nessuno di loro torna
   a FNX-IR.
 
-Operazioni nei chip (MISURATO, Rocket piccolo / grande): 14.252 / 35.296 in tutto; le più comuni sono `mux`, `const`,
+Operazioni nei chip (MISURATO, Rocket piccolo / grande): 14.252 / 35.296 in tutto (il 35.296 viene da una
+conversione più vecchia del Rocket grande, con la memoria esterna da 256 MB; quella finale della fase 1 ne ha 35.293:
+vedi i conteggi dopo il codice in cima); le più comuni sono `mux`, `const`,
 `and`, `extract`, `eq`, `or`, `concat`, `xor` (95,5% / 94,9%); larghe al più 16 bit: 83,8% / 86,7%; larghe più di
 64 bit: 68 / 336 (`concat`, `mux`, `memr`, `shl`/`shrs`, 3 `add`, 2 `mul`).
 
@@ -40,8 +47,9 @@ Operazioni nei chip (MISURATO, Rocket piccolo / grande): 14.252 / 35.296 in tutt
 **Rappresentazione (L1).** Un valore FNX-IR largo w bit è una lista di n = ⌈w/16⌉ valori FNX-W, dal bit più basso.
 I bit sopra w nella parola alta sono sempre 0 (la stessa regola D3 del contratto ISA, che il modello controlla sui
 nomi): ogni regola che può accendere quei bit (somma, sottrazione, moltiplicazione, `shl`, `shrs` anche nel ramo s ≥ w,
-`repl`, `xor` con costante) finisce con una maschera (`SLICE parola, #0, #w mod 16`; nessuna maschera se w mod 16 = 0). Un valore di 1 bit è una parola con
-il solo bit 0.
+`extract`) finisce con una maschera (`SLICE parola, #0, #w mod 16`; nessuna maschera se w mod 16 = 0). `repl`, `concat` e `xor` con
+costante non ne hanno bisogno: i pezzi e le costanti (L2) hanno già 0 sopra la loro larghezza. Un valore di 1 bit è
+una parola con il solo bit 0.
 
 **Costanti (L2).** `const` → il valore v mod 2^w (contratto FNX-IR §3; la maschera la fa questo passo, non il
 lettore), una `SET` per parola, con le costanti uguali riusate in tutto il programma (una sola
@@ -54,7 +62,7 @@ prima: in FNX-W l'argomento `c` è il valore che lo porta), poi maschera sulla p
 
 **Moltiplicazione (L5).** w ≤ 16: `MUL` e maschera. Oltre: prodotto a scuola solo per i prodotti parziali che
 cadono sotto w (`MUL` per la parte bassa, `MULH` per la parte alta di ogni coppia), sommati colonna per colonna con
-`ADD`/`ADDC` e riporti raccolti con `GETC`. Argomento costante: si saltano le parole costanti 0.
+`ADD`/`ADDC` (il riporto di ogni prodotto parziale corre fino alla parola alta). Argomento costante: si saltano le parole costanti 0.
 
 **Divisione e resto (L6).** `divu`/`divs`/`modu`/`mods`: **non supportati in v1**, la compilazione si ferma con un
 errore che nomina l'operazione (mai un risultato sbagliato in silenzio). Motivo: 0 nei chip delle prove (MISURATO in
@@ -64,8 +72,9 @@ istruzioni a passo, STIMATO), stessa prova a valori casuali.
 **Spostamenti (L7).** La quantità s è sempre variabile (MISURATO). Spostatore a stadi: per ogni bit j di s con
 2^j < w, un `MUX` per parola fra il valore e il valore spostato di 2^j; lo spostamento di 2^j è una scelta di parole
 (nessuna istruzione) per la parte multipla di 16 e un `FSHR` per parola per il resto (`SHL`/`SHR`/`SRA` sulla parola
-di bordo). Se s ≥ w (un bit di s dalla posizione ⌈log2 w⌉ in su acceso, in qualsiasi parola di s): risultato 0 (`shl`,
-`shru`) o la parola di segno (`shrs`, da `SRA #15` della parola alta allineata), scelto con un `MUX` finale per parola.
+di bordo). Se un bit di s dalla posizione J = ⌈log2 w⌉ in su è acceso (in qualsiasi parola di s), s ≥ 2^J ≥ w: risultato 0 (`shl`,
+`shru`) o la parola di segno (`shrs`, da `SRA #15` della parola alta allineata), scelto con un `MUX` finale per parola. Con w ≤ s < 2^J
+gli stadi bastano già: spostano fuori tutti i bit.
 Per `shrs` lo spostamento si fa sul valore con il segno esteso fino alla parola intera.
 
 **Confronti (L8).** `eq`/`ne`: `SEQ` per parola e `AND` dei risultati (`ne`: `XOR` con 1). `ult`/`ugt`/`ule`/`uge`:
@@ -125,8 +134,11 @@ passo dell'ordine (T3 passo 4), non per questo passo: qui si scrive solo nella f
 
 **Ottimizzazioni locali (L13), solo quelle esatte:** costanti piegate (operazioni con tutti gli argomenti costanti si
 calcolano con `ops.py` della fase 1 e diventano `const`), `and` con 0 o con tutti 1, `or` con 0, `xor` con 0,
-`mux` con condizione costante, valori uguali riusati (stessa operazione con stessi argomenti). Nient'altro in v1
-(il resto è la voce C della catena).
+`mux` con condizione costante, valori uguali riusati (stessa operazione con stessi argomenti); in più, a livello di
+parola: `or` con tutti 1 → tutti 1; `x and x`, `x or x` → x; `x xor x` → 0; `SEQ x x` → 1; `MUX` con i due rami
+uguali → il ramo; `FSHR` con una parola 0 → `SHR`/`SHL`; `SHL`/`SHR`/`SRA`/`SLICE`/`FSHR` di costanti calcolati
+(una riga di Python ciascuno, provati dalle prove e da 3 guasti). Nient'altro in v1 (il resto è la voce C della
+catena).
 
 ## 3. Prove (regola: nessuna prova senza un errore che prenderebbe)
 - **Esecuzione vera, non un secondo interprete:** un piccolo "ordinatore in fila" solo per le prove mette tutte le

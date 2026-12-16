@@ -1,0 +1,33 @@
+# gstack review (full, --all-specialists): legalizzazione (`fase2/compilatore/`)
+
+- Skill: gstack `review` 1.111.7.0, "full review" con `--all-specialists`, 16/12/2026 (sessione
+  `409-1797391498-be4b8717`). Diff `0b6e3e2..e3c8d97` (codice `legalizza.py`, `in_fila.py`, `conta_legalizza.py`,
+  prove, piano e risultati).
+- 10 specialisti (testing, api-contract, maintainability, simplification, performance, security, data-migration,
+  design, state-machines, cross-cutting) in tre agenti, più l'audit dei casi limite. Codex non installato: il revisore
+  esterno di CLAUDE.md è un'istanza nuova di Claude (solo file e domanda).
+- Approvazioni dentro la skill: *deciso da Claude, da rivedere*; nessuna rientra nei casi 1-5.
+
+## Giro 1
+Pre-Landing Review: **0 CRITICAL** (nessun risultato sbagliato in silenzio: 4.300 + 5.200 circuiti casuali dei
+revisori, 0 differenze). Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI, 3 BASSI (6.300 circuiti casuali e
+Rocket interi con un suo valutatore, 0 differenze).
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | testing | `test_casi_fase1.py` trasformava ogni `ErroreInFila` in "saltato" ed usciva con 0 | salta solo "più di 2.048 registri" e fallisce se i saltati non sono `['F_LARGO']` |
+| 2 | testing | L11-bis (memoria oltre 32.768 parole) senza prova | prova con 5 memorie al confine; guasto nuovo, preso |
+| 3 | testing | nessuna memoria con P = 2^wA − 1 | caso (16, 7, 3) e (1, 1, 1); guasto nuovo, preso |
+| 4 | audit | due memorie insieme oltre 32.768 parole: `in_fila` le passava al modello | `ErroreInFila` |
+| 5 | api-contract + cross-cutting + esterno | L13 diceva "nient'altro", il codice piega di più (tutto esatto) | L13 elenca tutte le piegature |
+| 6 | cross-cutting + esterno | 35.296 / 35.293 nello stesso piano | spiegato (conversione vecchia con la memoria esterna da 256 MB) |
+| 7 | cross-cutting | L5 parlava di `GETC`, il codice porta il riporto con `ADDC` | testo corretto |
+| 8 | esterno | L1 prometteva maschere per `repl` e `xor` con costante, che non servono | testo corretto (servono per `extract`) |
+| 9 | esterno | L7 confondeva "s ≥ w" con "un bit da ⌈log2 w⌉ in su" | testo corretto (w ≤ s < 2^J lo fanno gli stadi) |
+| 10 | maintainability + cross-cutting | `RIPORTO` mai usata; commento di `in_fila` superato; "valori" contava quelli tolti | tolta; commento corretto; conteggio dei valori vivi |
+| 11 | simplification (advisory) | catena `ADD`/`ADDC` scritta 4 volte | **non fatto**, *deciso da Claude, da rivedere*: 6 righe in meno, ma rompe 2 guasti di `test_guasti_legalizza.py` |
+| 12 | performance | 1,4 GB in più a 1,52 milioni di operazioni (tabella `_cse`) | **non fatto**, *deciso da Claude, da rivedere*: sta nei 10,7 GB; si guarda quando divisione e ordine girano nello stesso processo (Rocket a 64 core) |
+| — | security, data-migration, design, state-machines | NO FINDINGS | — |
+
+Dopo le correzioni (MISURATO, `risultati/legalizzazione.txt`): 7 prove (601 programmi), 27 guasti tutti presi,
+33 casi della fase 1 uguali (F_LARGO saltato, atteso). Le correzioni vanno a un revisore nuovo (giro 2).

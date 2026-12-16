@@ -18,7 +18,6 @@ from ops import OPS  # noqa: E402  (semantica di riferimento delle operazioni FN
 
 M16 = 0xFFFF
 CAMPI_REG = ('a', 'b', 'c', 'd')
-RIPORTO = {'ADD', 'ADDC', 'SUB', 'SUBB'}       # le uniche istruzioni con C[rd] diverso da 0 (ISA.md §3)
 NON_SUPPORTATE = {'divu', 'divs', 'modu', 'mods'}     # DL2: errore in v1
 
 

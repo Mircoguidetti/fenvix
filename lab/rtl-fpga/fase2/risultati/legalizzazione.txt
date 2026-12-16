@@ -1,4 +1,4 @@
-# Legalizzazione: prove e conteggi (MISURATO, 16/12/2026 03:24 UTC, commit di partenza 0b6e3e2)
+# Legalizzazione: prove e conteggi (MISURATO, 16/12/2026 03:33 UTC, dopo la review giro 1, partenza e3c8d97 + correzioni)
 
 $ python3 test/test_legalizza.py
 test_legalizza: 7 prove passate
@@ -28,8 +28,10 @@ preso     LST tolte come inutili
 preso     spostamento a sinistra senza la parola sotto
 preso     concat al rovescio
 preso     eq solo sulla prima parola
+preso     memoria troppo grande accettata
+preso     P = 2^wA - 1 senza controllo
 preso     ule come uge
-test_guasti_legalizza: 25 guasti, tutti presi
+test_guasti_legalizza: 27 guasti, tutti presi
 
 $ python3 test/test_casi_fase1.py --cicli 300
 F_LAT0    : 300 cicli uguali, 3 operazioni, 4 istruzioni, 0 registri, 1 memorie
@@ -69,7 +71,7 @@ t128      : 300 cicli uguali, 287 operazioni, 922 istruzioni, 1 registri, 0 memo
 test_casi_fase1: 33 casi uguali all'interprete, 1 saltati: ['F_LARGO']
 
 $ python3 conta_legalizza.py /tmp/rifai/piccolo/rocket.fnx /tmp/rifai/grande/rocket.fnx   (FNX-IR della fase 1 rifatto il 16/12, RISULTATI-fase1)
-rocket.fnx sha256 2c58738f9f454910: 14252 operazioni FNX-IR -> 20938 istruzioni FNX-W (1.47 per operazione), 21770 valori, 0.1 s
+rocket.fnx sha256 2c58738f9f454910: 14252 operazioni FNX-IR -> 20938 istruzioni FNX-W (1.47 per operazione), 21660 valori, 0.1 s
   MUX 5292, OR 4024, SEQ 1796, SHL 1780, SLICE 1688, AND 1549, SHR 1489, SET 1073, XOR 824, FSHR 763, LLD 163, LST 155, ADD 141, SUB 51, MUL 42, ADDC 34, SUBB 26, SLTU 22, GETC 21, MULH 3, SRA 2
-rocket.fnx sha256 3439282489036165: 35293 operazioni FNX-IR -> 52230 istruzioni FNX-W (1.48 per operazione), 54901 valori, 0.2 s
+rocket.fnx sha256 3439282489036165: 35293 operazioni FNX-IR -> 52230 istruzioni FNX-W (1.48 per operazione), 54465 valori, 0.3 s
   MUX 11968, OR 9987, AND 5272, SLICE 5102, SHL 4172, SHR 3650, SEQ 3333, FSHR 3249, XOR 2622, SET 1065, ADD 464, LLD 343, LST 284, SUB 222, ADDC 155, MUL 98, SUBB 86, SLTU 83, GETC 42, MULH 27, SRA 6

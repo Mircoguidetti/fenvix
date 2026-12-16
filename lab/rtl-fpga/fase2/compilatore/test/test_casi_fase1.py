@@ -25,6 +25,9 @@ import test_memorie as TM  # noqa: E402
 import test_operazioni as TO  # noqa: E402
 
 
+SALTATI_ATTESI = ['F_LARGO']      # registro da 20.000 bit: 2.500 parole fra stato e next, più di 2.048 registri
+
+
 def casuali(f, seme):
     r = random.Random(seme)
 
@@ -68,6 +71,8 @@ def main():
             try:
                 W = T.confronta(f, cicli=a.cicli, ingressi=casuali(f, k))
             except in_fila.ErroreInFila as e:   # non sta in un core: lo prova M-GEN con più core
+                if 'più di 2.048 registri' not in str(e):
+                    raise
                 saltati.append(nome)
                 esito.append(f'{nome:10s}: SALTATO, non sta nell\'ordinatore in fila ({e})')
                 print(esito[-1], flush=True)
@@ -75,6 +80,8 @@ def main():
             esito.append(f'{nome:10s}: {a.cicli} cicli uguali, {len(f.nodi)} operazioni, {len(W.istr)} istruzioni, '
                          f'{len(f.regs)} registri, {len(f.mems)} memorie')
             print(esito[-1], flush=True)
+    if saltati != SALTATI_ATTESI:
+        raise SystemExit(f'saltati {saltati}, attesi {SALTATI_ATTESI}')
     print(f'test_casi_fase1: {len(casi) - len(saltati)} casi uguali all\'interprete, {len(saltati)} saltati: {saltati}')
 
 

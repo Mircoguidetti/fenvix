@@ -41,6 +41,8 @@ GUASTI = {
                                                     "out.append(self.SHL(p(i - q), r))"),
     'concat al rovescio': ("reversed(list(zip(P, ws)))", "list(zip(P, ws))"),
     'eq solo sulla prima parola': ("r = e if r is None else self.AND(r, e)", "r = e if r is None else r"),
+    'memoria troppo grande accettata': ("if d['profondita'] * n > 32768:", "if d['profondita'] * n > 32769:"),
+    'P = 2^wA - 1 senza controllo': ("        if P < (1 << wA):\n", "        if P < (1 << wA) - 1:\n"),
     'ule come uge': ("return [self.NOT1(lt(b, a))]", "return [self.NOT1(lt(a, b))]"),
 }
 
