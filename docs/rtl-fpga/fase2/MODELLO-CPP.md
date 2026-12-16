@@ -13,6 +13,10 @@
   sopra il cammino × L") dopo C5 è appena passata sul Rocket piccolo (1.531 / 1.162 = 1,318, MISURATO) e non sul
   grande (1.847 / 1.652 = 1,118, MISURATO). Decisione sotto, sezione 4.
 
+**Revisioni del piano:** gstack `plan-eng-review` completa (`gstack/12-plan-eng-review-modello.md`: 0 critici, 0 alti,
+8 medi, 6 bassi, tutti accettati e scritti qui sotto con la loro sigla R1-R14) e revisore esterno nuovo (PULITO, 1
+medio e 1 basso, gli stessi di R2 e R1).
+
 ## 1. Cosa fa
 Esegue gli stessi programmi del modello Python (stesso file `.fnxp.json` + `.fnxp.bin`, ISA §8) con la stessa
 semantica e le stesse regole strette (ISA §2 punto 5), e dà lo stesso stato a ogni Vcycle; molto più veloce, così si
@@ -27,51 +31,85 @@ possono fare i 24.000 cicli dei Rocket, i chip a 64 core (T6) e il test del debu
   memorie e scambi. Strumenti esterni: solo g++ di sistema (regola del progetto), e `ctypes` della libreria standard
   di Python.
 - **Il C++** (`modello/motore.cpp`, circa 600 righe STIMATO) è una libreria condivisa (`libmotore.so`) con poche
-  funzioni C: carica, scrivi un ingresso, un Vcycle, leggi una parola di registro, di uscita e di memoria, ultimo
-  errore, un hash dello stato. `modello/veloce.py` la avvolge con la stessa interfaccia di `modello_rif`
-  (`Programma`, `Macchina` con `scrivi_ingressi` e `vcycle` che dà lo stesso dizionario dello stato, `ErroreModello`
-  con lo stesso testo per lo stesso errore), così le prove esistenti girano su tutti e due cambiando solo il modulo.
+  funzioni C: carica, scrivi un ingresso, un Vcycle, leggi e scrivi una parola di registro `V` e il suo riporto `C`
+  (le prove di `test_modello.py` li usano alle righe 322-326, 414-422 e 644: scambio, riporto azzerato dall'host,
+  scambio a 16 bit; plan-eng-review R2 e revisore esterno), copia di tutto lo stato per nome in un buffer con una sola
+  chiamata (leggerlo una parola alla volta con `ctypes` costa 5,3 ms per Vcycle, MISURATO dalla review, R4), ultimo
+  errore. `modello/veloce.py` la avvolge con la stessa interfaccia di `modello_rif` (`Programma` è lo stesso;
+  `Macchina` esporta il programma quando nasce, ha `scrivi_ingressi`, `vcycle` che dà lo stesso dizionario dello stato,
+  e `V`, `C` leggibili e scrivibili per core come nel modello Python; `ErroreModello` è la stessa classe), così le
+  prove esistenti girano su tutti e due cambiando solo il modulo.
+- **Formato `.fnxm`:** ha un numero di versione; le operazioni sono scritte per nome nella testa del file e il C++
+  rifiuta un nome che non conosce (niente lista di codici tenuta a mano in due file, R8).
+- **Costruzione:** `veloce.py` compila `motore.cpp` con g++ `-O2` in una cartella sua quando la libreria manca o è più
+  vecchia; la libreria porta lo sha256 del sorgente con cui è nata e `veloce.py` lo confronta a ogni caricamento: una
+  libreria vecchia non gira mai in silenzio (R7). Una volta per passo le prove girano anche con
+  `-fsanitize=address,undefined` (R12).
   Un programma a riga di comando (`modello/corri`) fa le corse lunghe senza Python per ciclo: ingressi da una tabella
   per ciclo (i Rocket hanno solo `reset`), hash dello stato a ogni ciclo e fotografia completa ai cicli chiesti.
-- **Esecuzione veloce, controlli uguali.** Le regole che non dipendono dai dati (letture in volo, un effetto in volo per
-  registro, collisioni sui collegamenti e sulle porte di arrivo, effetti dopo VCPL) dipendono solo dal programma
-  statico: il C++ le controlla una volta al caricamento con un suo codice (non quello Python), con la stessa
-  definizione di ISA §2 e §4. Con queste regole vere, applicare le scritture di un ciclo alla fine di quel ciclo dà lo
-  stesso risultato del ritardo di L cicli: chi legge prima di t + L o legge al ciclo t (valore vecchio, giusto) o
-  sarebbe un errore già trovato. Le regole che dipendono dai dati restano a ogni Vcycle: indirizzo di memoria ≥ W,
-  `LLD` di un indirizzo con un `LST` in volo (finestra per indirizzo), caselle di `XSEND`, bit sopra la larghezza
-  negli stati per nome, copie uguali al padrone dopo lo scambio. Questa equivalenza è la parte da provare di più
-  (sezione 3).
+- **Due modi: il primo Vcycle controllato, poi veloce (R1, revisore esterno).** Il primo Vcycle di ogni macchina gira
+  in **modo controllato**: il C++ fa, con un suo codice (non quello Python), tutti i controlli di ISA §2 punto 5 e §4
+  ciclo per ciclo nello stesso ordine del modello Python, così il primo errore è lo stesso e ha lo stesso testo
+  (con un errore che dipende dai dati prima di uno fisso, il Python dà quello dei dati: un controllo fatto tutto al
+  caricamento darebbe l'altro, controesempio della review e del revisore). Se il primo Vcycle finisce senza errori,
+  le regole che non dipendono dai dati (letture in volo, un effetto in volo per registro, collisioni sui collegamenti e
+  sulle porte di arrivo, effetti dopo VCPL, casella di `XSEND` scritta due volte o non scritta, R9) sono vere per ogni
+  Vcycle, perché dipendono solo dal programma statico; dal secondo Vcycle il C++ gira in **modo veloce** senza
+  ripeterle. Le regole che dipendono dai dati restano a ogni Vcycle: indirizzo di memoria ≥ W, `LLD` di un indirizzo
+  con un `LST` in volo (per core bastano le ultime L − 1 `LST`, R10), bit sopra la larghezza negli stati per nome,
+  copie uguali al padrone dopo lo scambio.
+- **Modo veloce: le scritture di un ciclo si applicano quando tutti i core hanno eseguito quel ciclo** (R3). Con le
+  regole sopra vere questo dà lo stesso risultato del ritardo di L cicli: chi legge il registro al ciclo t vede il
+  valore vecchio (giusto), chi legge fra t + 1 e l'arrivo sarebbe un errore già trovato. Vale anche per i `SEND`
+  verso altri core: applicarli subito, prima che il core di arrivo abbia eseguito lo stesso ciclo, dà un risultato
+  sbagliato senza errore (MISURATO dalla review: 20 programmi su 20.000). Prova della review su una copia del modello
+  Python con la scorciatoia: 27 prove passate, 150.000 programmi a caso senza differenze, Rocket piccolo 60 Vcycle
+  uguali (MISURATO, `12-plan-eng-review-modello.md`).
 - **Fra FPGA (F > 1):** `XSEND` e la consegna fra due Vcycle come nel modello Python (T7 li userà).
 
 ## 3. Prove (regola del progetto: nessuna prova senza un errore che prenderebbe)
-1. `motore/test/test_modello.py` (27 prove) gira due volte: con `modello_rif` e con `veloce`. Stesso stato, stessi
-   errori con lo stesso testo.
+1. `motore/test/test_modello.py` (27 prove) gira due volte: con `modello_rif` e con `veloce`, con lo stesso stato e gli
+   stessi errori con lo stesso testo; ogni prova gira con la macchina al primo Vcycle (modo controllato) e, dove ha
+   senso, dopo un Vcycle a vuoto (modo veloce). In più una prova con il core che riceve un `SEND` numerato prima del
+   core che lo manda (l'ordine che prende R3).
 2. `motore/test/test_guasti.py` resta per il modello Python; in più `modello/test/test_guasti_cpp.py`: guasti messi
    apposta nel sorgente C++ (ricompilato per ogni guasto in una cartella a parte): per ogni regola stretta e per ogni
    operazione almeno un guasto, tutti presi dalle prove del punto 1 o 3.
-3. Equivalenza con il modello Python su programmi veri: i circuiti a caso di `compilatore/test/test_compila.py` e i
+3. Programmi grezzi a caso (R6): un generatore di programmi di poche istruzioni su 1-4 core, con e senza errori
+   (letture in volo, collisioni, indirizzi fuori, `XSEND`, F = 2), eseguiti per alcuni Vcycle in tutti e due i
+   modelli: stesso stato o stesso errore. I programmi compilati non hanno mai errori, quindi solo questo prova gli
+   errori oltre le 27 prove.
+4. Equivalenza con il modello Python su programmi veri: i circuiti a caso di `compilatore/test/test_compila.py` e i
    casi della fase 1 (`test_compila_fase1.py`) eseguiti in tutti e due i modelli, stato uguale a ogni Vcycle; in più
    programmi scritti apposta per la scorciatoia della sezione 2 (letture al ciclo di emissione, a t + L esatto, `SEND`
    letti all'arrivo, `LST`/`LLD` vicini, `NOP` lunghi).
-4. Rocket piccolo e grande (M-GEN): 300 e 100 cicli uguali al modello Python a ogni Vcycle (hash e stato), poi 24.000
-   cicli con `corri` contro l'interprete della fase 1 a campione (stato completo ogni 1.000 cicli) e il segno di fine
-   del programma di prova (la prova completa contro Verilator è il passo dopo, T5).
-5. **Velocità (MISURATO nel passo, numero con etichetta):** Vcycle al secondo e istruzioni del core al secondo su
+5. Rocket piccolo e grande (M-GEN): 300 e 100 cicli uguali al modello Python a ogni Vcycle (stato per nome), poi
+   24.000 cicli con `corri` contro l'interprete della fase 1 **a ogni ciclo, su tutti i bit** (PROGETTO T5): `corri`
+   scrive un hash dello stato per nome per ogni ciclo, e lo stesso hash è calcolato in Python sullo stato
+   dell'interprete. L'hash è definito nel piano del codice (sha256 di una forma fissa: nomi in ordine, parole a 16 bit
+   in little endian) e scritto due volte, in C++ e in Python, con una prova che i due danno lo stesso numero (R4, R5).
+   Più il segno di fine del programma di prova (la prova completa contro Verilator è il passo dopo, T5).
+6. **PicoRV32** (T4, T6, R11): il banco reattivo della fase 1 guida `veloce.Macchina` ciclo per ciclo (gli ingressi
+   del ciclo dopo dipendono dalle uscite); stesso stato dell'interprete fino alla fine del firmware.
+7. **Velocità (MISURATO nel passo, numero con etichetta):** Vcycle al secondo e istruzioni del core al secondo su
    Rocket piccolo e grande. Obiettivo (STIMATO): almeno 100 volte il modello Python (2.000 Vcycle/s sul piccolo); il
    numero non entra nell'efficienza (T8 usa il VCPL, non la velocità del modello).
 
 ## 4. Voce C: rimandata (*deciso da Claude, da rivedere*)
-Il calendario con priorità alla rete toglierebbe al più una parte dei 369 cicli sopra il cammino × L del piccolo
-(MISURATO: 1.531 − 1.162), circa il 24% del VCPL; sul grande la soglia non scatta. È un miglioramento del numero, non
-della correttezza, e la catena lo mette dopo il resto: si fa dopo T4-T10, quando T8 dirà se l'efficienza ammessa è
-raggiunta; se T8 mostra che serve, si fa prima di chiudere la fase. Contro: il numero di T8 esce con il calendario di
-oggi (scritto come tale).
+La soglia della catena era scritta su 547 × L, il cammino di prima di C0; qui la applico al cammino di oggi (83 × 14 =
+1.162), che è la lettura più severa (R14). Il calendario con priorità alla rete toglierebbe al più una parte dei 369
+cicli sopra il cammino × L del piccolo (MISURATO: 1.531 − 1.162), circa il 24% del VCPL; sul grande la soglia non
+scatta. 1,318 contro 1,30 è dentro la variazione di circa il 15% che il calendario a lista mostra per dettagli che non
+contano (MISURATO, `COMPILATORE.md`, "C5a fatto"). È un miglioramento del numero, non della correttezza: si fa dopo
+T4-T10, quando T8 dirà se l'efficienza ammessa è raggiunta; se T8 mostra che serve, si fa prima di chiudere la fase.
+Contro: il numero di T8 esce con il calendario di oggi (scritto come tale).
 
 ## 5. Stima (ritmo misurato) e catena
-- Stima: circa 4 h (esportazione 0,5 h; C++ e controlli statici 1,5 h; involucro e prove doppie 1 h; guasti C++ e
-  Rocket 1 h), più le revisioni. Base: C5 (circa 250 righe con prove e 5 giri di revisione) 152 min (REGISTRO riga
-  55). Fascia per la regola: 2-8 h.
+- Stima: circa 6 h (esportazione e formato 0,5 h; C++ con i due modi 2 h; involucro, costruzione e prove doppie 1 h;
+  generatore di programmi grezzi 0,5 h; guasti C++ 1 h; Rocket, PicoRV32 e velocità 1 h), più le revisioni. Base: C5
+  (513 righe cambiate con prove, MISURATO `git diff --numstat 8c2df36 c992995`, e 5 giri di revisione) 152 min
+  (REGISTRO riga 55); qui il codice è circa 3 volte tanto. È anche la cifra di PROGETTO-fase2 per T4 (R13). Fascia per
+  la regola: 3-12 h.
 - B: se l'equivalenza della scorciatoia (sezione 2) non regge in un caso, il C++ tiene gli effetti in volo come il
   modello Python (una coda per ciclo): più lento, stessa semantica, +1 h.
 - C: se il C++ resta sotto 100 volte il Python, si misura dove va il tempo (callgrind di valgrind, già sulla macchina: `/usr/bin/valgrind`, perf no, MISURATO;
