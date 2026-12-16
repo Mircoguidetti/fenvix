@@ -69,7 +69,7 @@ def controllo_fpu():
 
     def f32(v):
         return struct.unpack("<f", struct.pack("<f", v))[0]
-    va, vb, vc = 1.1, 2.3, 0.7
+    va, vb, vc = 1.1, 2.3, 0.7               # uguali a rocket/prova/main.c (-DFPU): cambiarli insieme
     fa, fb, fc = f32(1.7), f32(0.9), f32(3.1)
     x, y = va, fa
     for i in range(24):
@@ -104,6 +104,8 @@ def main():
                    help="file con i nomi che possono restare sempre X in Verilator (uno per riga, # commento); un "
                         "nome mai confrontato in modo stretto che non c'è ferma la prova (come prova_pico)")
     a = p.parse_args()
+    if a.fpu and not a.controllo:
+        p.error("--fpu serve solo con --controllo")
     if a.controllo and not a.mai_stretti_permessi:
         p.error("--controllo vuole anche --mai-stretti-permessi (prova di fine fase: tutti i controlli)")
     permessi = None

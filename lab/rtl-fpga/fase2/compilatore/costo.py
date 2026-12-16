@@ -32,6 +32,7 @@ def costi(f, W=None):
         raise ErroreCosto(f'da_dove ({len(W.da_dove)}) e istr ({len(W.istr)}) non allineate')
     c = {k: collections.Counter() for k in ('op', 'next', 'memw', 'uscita')}
     n_set = 0
+    uscite = {n for n, _v in f.uscite}
     for d, (tipo, chi) in zip(W.istr, W.da_dove):
         if tipo == 'cost':
             if d['nome'] != 'SET':
@@ -46,7 +47,7 @@ def costi(f, W=None):
             raise ErroreCosto(f'origine next %{chi} non è un registro')
         if tipo == 'memw' and chi not in f.mems:
             raise ErroreCosto(f'origine memw %{chi} non è una memoria')
-        if tipo == 'uscita' and chi not in {n for n, _v in f.uscite}:
+        if tipo == 'uscita' and chi not in uscite:
             raise ErroreCosto(f'origine uscita {chi} non è un\'uscita')
         if tipo not in c:
             raise ErroreCosto(f'origine sconosciuta {tipo}')

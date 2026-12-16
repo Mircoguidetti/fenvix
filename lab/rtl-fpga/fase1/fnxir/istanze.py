@@ -177,7 +177,7 @@ def _moduli(righe):
 
 def rendi_unici(hw):
     """-> (testo nuovo, info). info: copie, porte marcate e non marcate (con il motivo), moduli tolti."""
-    if NOME_COPIA in hw or "fnxist:" in hw or "fnxporta" in hw:
+    if NOME_COPIA in hw or PREFISSO_IST in hw or PREFISSO_PORTA.rstrip(":") in hw:
         raise ErroreIstanze("il testo contiene già i nomi riservati del passo (__fnx, fnxist, fnxporta)")
     righe = hw.split("\n")
     alias = _alias(hw)
@@ -185,7 +185,7 @@ def rendi_unici(hw):
     cime = [n for n, (_a, _b, priv, est) in mod.items() if not priv and not est]
     if len(cime) != 1:
         raise ErroreIstanze(f"attesa una sola cima pubblica, trovate {cime}")
-    info = {"copie": 0, "porte_marcate": 0, "porte_non_marcate": {}, "moduli_tolti": []}
+    info = {"copie": 0, "porte_marcate": 0, "porte_non_marcate": {}, "moduli_tolti": [], "righe_senza_loc": 0}
     usati = set()
     uscita = []
     contatore = [0]
@@ -220,6 +220,8 @@ def rendi_unici(hw):
             if mo and mo.group(2):
                 r = _marca_uscita(r, mo, porte, percorso, fuori, n_porta, info, alias)
             r, ok = _avvolgi(r, marchio, alias)
+            if not ok and r.lstrip().startswith("%"):
+                info["righe_senza_loc"] += 1   # resterà senza istanza: il controllo (c) lo ferma
             fuori.append(r)
         fuori.append(corpo[-1])
         return fuori
@@ -227,8 +229,8 @@ def rendi_unici(hw):
     cima = cime[0]
     nuove_cima = copia(cima, "", cima)
     a_cima, b_cima = mod[cima][0], mod[cima][1]
-    togli = {n for n in usati}
-    info["moduli_tolti"] = sorted(togli)
+    info["moduli_tolti"] = sorted(usati)
+    inizio_tolti = {mod[n][0]: mod[n][1] for n in usati}
     risultato = []
     i = 0
     while i < len(righe):
@@ -237,16 +239,11 @@ def rendi_unici(hw):
             risultato.extend(nuove_cima)
             i = b_cima + 1
             continue
-        tolto = False
-        for n in togli:
-            a, b, _p, _e = mod[n]
-            if i == a:
-                i = b + 1
-                tolto = True
-                break
-        if not tolto:
-            risultato.append(righe[i])
-            i += 1
+        if i in inizio_tolti:
+            i = inizio_tolti[i] + 1
+            continue
+        risultato.append(righe[i])
+        i += 1
     return "\n".join(risultato), info
 
 
@@ -299,7 +296,7 @@ def controlla_mappa(mappa):
             if nome.startswith("_anonimo_"):
                 anonimi += 1
                 continue
-            if p and not nome.startswith(p + "/"):
+            if (p and not nome.startswith(p + "/")) or (not p and "/" in nome):
                 raise ErroreIstanze(f"{tipo[:-1]} {nome} dichiarato nell'istanza {p!r}: il percorso non è un prefisso "
                                     f"del nome (controllo b)")
     ist = {p for p in mappa["nodi"].values()} | set(mappa["registri"].values()) | set(mappa["memorie"].values())

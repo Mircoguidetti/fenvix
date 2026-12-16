@@ -41,6 +41,7 @@ int main(void) {
     /* L4 (idee-fable/LAVORO-COMUNE.md): tratto in virgola mobile, solo con -DFPU (Rocket grande, rv64imafdc,
      * -ffp-contract=off: un arrotondamento per operazione). Valori da volatile locali (in pila), così il compilatore
      * non li calcola prima; il controllo è rifatto in Python (prova_rocket.controllo_fpu). */
+    /* costanti e numero di giri ripetuti in prova_rocket.py, controllo_fpu(): cambiarli insieme */
     volatile double va = 1.1, vb = 2.3, vc = 0.7;
     volatile float fa = 1.7f, fb = 0.9f, fc = 3.1f;
     double xd = va;

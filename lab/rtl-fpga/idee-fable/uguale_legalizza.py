@@ -1,5 +1,5 @@
 """L2: la lista `da_dove` non cambia le istruzioni. Fa girare le prove di test_legalizza.py con una legalizzazione che
-chiama sia la versione di git REV (argomento, predefinito HEAD) sia quella di oggi e si ferma se W.testo() differisce.
+chiama sia la versione di git REV (argomento, predefinito edd0026: l'ultima senza da_dove) sia quella di oggi e si ferma se W.testo() differisce.
 Uso: python3 -I uguale_legalizza.py [REV]
 """
 import importlib.util
@@ -13,7 +13,7 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 COMP = os.path.join(QUI, '..', 'fase2', 'compilatore')
 sys.path.insert(0, COMP)
 sys.path.insert(0, os.path.join(COMP, 'test'))
-rev = sys.argv[1] if len(sys.argv) > 1 else 'HEAD'
+rev = sys.argv[1] if len(sys.argv) > 1 else 'edd0026'
 vecchio_testo = subprocess.run(['git', 'show', f'{rev}:lab/rtl-fpga/fase2/compilatore/legalizza.py'], cwd=QUI,
                                capture_output=True, text=True, check=True).stdout
 assert 'da_dove' not in vecchio_testo, 'la versione REV ha già da_dove: scegliere quella di prima'

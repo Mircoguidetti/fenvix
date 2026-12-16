@@ -3,7 +3,9 @@
 1. Caso scritto a mano con il costo atteso di ogni operazione (ragionato sulle regole di LEGALIZZAZIONE.md):
    add a 16 bit = 1 (ADD), add a 32 bit = 2 (ADD + ADDC), add di due costanti = 0 (piegata, L13), xor = 1,
    costante 7 = SET (non conta), next = registro letto direttamente = 1 copia (L12) attribuita al next.
-2. `da_dove` non cambia le istruzioni: W.testo() uguale con la legalizzazione di git HEAD~ (se data con --vecchia).
+2. Guasti: origine inesistente e liste non allineate danno ErroreCosto.
+3. Uscita e scrittura di memoria: istruzioni attribuite a ('uscita', nome) e ('memw', mem).
+Che `da_dove` non cambi le istruzioni lo prova idee-fable/uguale_legalizza.py.
 Uso: python3 test/test_costo.py   (dalla cartella compilatore/).
 """
 import os
@@ -64,7 +66,27 @@ def prova_guasti():
         raise AssertionError('liste non allineate non prese')
 
 
+def prova_uscita_memw_cse():
+    """uscita che legge un registro = 1 copia (L12) all'uscita; scrittura di memoria = 1 LST alla memoria;
+    due add uguali: la seconda è riusata dal CSE e non costa niente."""
+    f = fnx.Fnx()
+    f.nome, f.clock = 'q', 'clk'
+    en, ind, d, e = f.ingresso('en', 1), f.ingresso('ind', 2), f.ingresso('d', 16), f.ingresso('e', 16)
+    r, r2 = f.registro('r', 16, 0), f.registro('r2', 16, 0)
+    m = f.memoria('m', 16, 4, 'm')
+    x1, x2 = f.op('add', 16, [d, e]), f.op('add', 16, [d, e])
+    f.prossimo(r, x1)
+    f.prossimo(r2, f.op('xor', 16, [x1, x2]))
+    f.scrivi(m, en, ind, d)
+    f.uscita('o', r)
+    c = costo.costi(f)
+    assert c['uscita'] == {'o': 1} and c['memw'] == {m: 1}, c
+    assert c['op'].get(x1) == 1 and x2 not in c['op'], c['op']
+    print('uscita, memw, CSE: costi come attesi', c['op'], c['uscita'], c['memw'])
+
+
 if __name__ == '__main__':
     prova_caso()
     prova_guasti()
+    prova_uscita_memw_cse()
     print('test_costo: tutto passato')

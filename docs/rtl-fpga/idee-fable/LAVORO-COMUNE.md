@@ -43,15 +43,18 @@ default; solo strada `firrtl`).
   2. **marca ogni operazione della copia** con il percorso dell'istanza, avvolgendo la sua posizione:
      `loc(X)` → `loc("fnxist:<percorso>"(X))` (una NameLoc di MLIR, che le copie dell'appiattimento si portano dietro);
   3. **marca le porte di uscita intere**: prima di `hw.output` della copia, ogni valore intero in uscita passa da
-     un'operazione identità marcata `loc("fnxporta:<percorso>:<porta>"(X))` (decisione D1 sotto). Le porte di tipo
+     un'operazione identità marcata `loc("fnxporta:<percorso>|<porta>"(X))` (decisione D1 sotto). Le porte di tipo
      clock (`!seq.clock`, per esempio in `ClockGroup` di Rocket) **non si marcano** e si contano: `comb.or` non le
      accetta e un `hw.wire` sul clock fermerebbe `_usa_clock` (`converti.py:883-891`).
 - Il convertitore legge i marchi dalla posizione (`op.loc`, già letta da `leggi_mlir.py:211-215`) e scrive
   `FILE.ist.json`: istanza di ogni operazione FNX-IR, e (istanza, porta) → valore FNX-IR. Il percorso usa le stesse
   barre dei nomi dei registri (`ldut/tile_prci_domain/...`).
 - Controlli (una violazione ferma il programma):
-  - (a) **FNX-IR uguale**: con e senza l'opzione, il `.fnx` deve essere uguale byte per byte (i marchi stanno solo
-    nelle posizioni). Se l'ordine cambia, piano B: stesso hash dell'interprete per 26.000 cicli su Rocket grande.
+  - (a) **FNX-IR uguale**: con e senza l'opzione, il `.fnx` deve essere uguale (i marchi stanno solo nelle
+    posizioni). Fatto: uguale byte per byte tranne il numero di riga MLIR nei nomi dei registri interni delle memorie
+    (`_r/_w/_rw<riga>_`, `converti.py:1347,1440`), che le righe dei marchi spostano; `idee-fable/uguale_mappa.py`
+    rinumera quei nomi e confronta (Rocket grande: 7 numeri rinumerati, poi uguale). Il controllo non è dentro
+    `converti.py`: si fa con `uguale_mappa.py` a ogni Rocket nuovo (e nei test).
   - (b) **nomi coerenti**: per ogni registro e memoria, il percorso dell'istanza dell'operazione **che lo dichiara**
     (`seq.firreg`, `seq.firmem`, ...) deve essere un prefisso del suo nome. Non si controlla l'operazione del `next`:
     con `RegNext(ingresso)` il valore lo calcola il padre (`FPU.scala:774`, revisore giro 1).
@@ -61,8 +64,14 @@ default; solo strada `firrtl`).
     come "senza valore" e il conteggio va nel rapporto. Il test 3 dovrà trattarla come "non cambia mai" e dirlo.
   - (d) prova piccola scritta a mano in FIRRTL: due istanze dello stesso modulo con dentro un'altra istanza; mappa
     attesa scritta nel test.
+- Regole di attribuzione scoperte nella review (da riportare, non da correggere): il convertitore crea un solo
+  `extract` per (valore, bit) in tutto il modulo appiattito (`_bit_indice`); se due istanze leggono lo stesso
+  indice, l'`extract` va alla prima istanza convertita (audit, caso con due Leaf: 3 istruzioni su 15 solo ad `a`).
+  Allo stesso modo il CSE di `legalizza` dà il costo a chi fa nascere l'istruzione: due copie uguali dello stesso
+  modulo possono avere costi diversi (audit: 25 contro 17). I test per istanza (1, 2, 5 di Fable) devono confrontare
+  i costi tenendone conto.
 - Limite noto, da riportare e non da correggere: i moduli che firtool fonde nel padre (`InlineAnnotation`, 74 su
-  Rocket grande) non hanno un confine. Il conteggio si scrive nel `.ist.json`.
+  Rocket grande) non hanno un confine. Il conteggio si scrive nel `.ist.json` (`moduli_fusi_nel_padre_InlineAnnotation`: solo le annotazioni del file `--annotazioni`, dove Rocket le ha tutte; `None` senza file; quelle scritte dentro il `.fir` non si contano, revisore L5 giro 3).
 
 **L4. Programma di prova con la FPU** (`fase1/rocket/prova/main.c`, `start.S`, `compila.sh`; opzione nuova, il
 programma di oggi resta uguale).
@@ -73,7 +82,7 @@ programma di oggi resta uguale).
   `-fno-builtin` e `-nostdlib` `sqrt()` resta una chiamata senza libreria, revisore giro 2); il controllo si calcola anche in Python
   (IEEE 754, arrotondamento al più vicino, come la FPU con `frm` = 0, un arrotondamento per operazione grazie a
   `-ffp-contract=off`; `float` con `struct` a 32 bit dopo ogni operazione).
-- Nuova ROM e nuovo FIRRTL con `installa-rocket.sh` (opzione per la variante) e prova contro Verilator con
+- Nuova ROM e nuovo FIRRTL con `idee-fable/genera_fpu.sh` (script nuovo che chiama gli stessi passi: `installa-rocket.sh` resta com'è) e prova contro Verilator con
   `prova_rocket.py` (stato uguale a ogni ciclo, segno di fine e controllo attesi).
 - Prova che la FPU **calcola**: (1) nel disassemblato della ROM ci sono `fadd`, `fmul`, `fdiv`, `fsqrt` (contati,
   nessun `fmadd`); (2) con l'interprete cambiano registri dei blocchi di calcolo (FMA e divisione/radice sotto

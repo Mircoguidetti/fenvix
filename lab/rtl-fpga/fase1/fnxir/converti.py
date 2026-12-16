@@ -1666,8 +1666,9 @@ def main(argv):
     p.add_argument("--salva-mlir")
     p.add_argument("--annotazioni")
     p.add_argument("--mappa-istanze", metavar="FILE.ist.json",
-                   help="L3: scrive l'istanza di ogni nodo e le porte delle istanze (solo strada firrtl; il .fnx non "
-                        "cambia)")
+                   help="L3: scrive l'istanza di ogni nodo e le porte delle istanze (solo strada firrtl). Il .fnx "
+                        "non cambia, tranne il numero di riga MLIR nei nomi dei registri interni delle memorie "
+                        "(_r/_w/_rw<riga>_): confronto con idee-fable/uguale_mappa.py")
     p.add_argument("--ignora-annotazioni-sconosciute", action="store_true",
                    help="passa --disable-annotation-unknown a firtool (S8d); il Verilog per Verilator va fatto uguale")
     a = p.parse_args(argv)
@@ -1694,6 +1695,10 @@ def main(argv):
             mappa = rapporto.pop("mappa")
             conti = istanze.controlla_mappa(mappa)
             mappa["info"] = dict(info.get("istanze", {}), **conti)
+            # limite noto (L3): i moduli che firtool fonde nel padre non hanno confine. Conta solo le InlineAnnotation del
+            # file --annotazioni (Rocket le ha tutte lì); None = nessun file: quelle scritte dentro il .fir non si contano
+            mappa["info"]["moduli_fusi_nel_padre_InlineAnnotation"] = (
+                classi_annotazioni(a.annotazioni).get("firrtl.passes.InlineAnnotation", 0) if a.annotazioni else None)
             with open(a.mappa_istanze, "w") as g:
                 json.dump(mappa, g, indent=0, sort_keys=True)
             print(f"  mappa delle istanze (L3): {mappa['info']}")
