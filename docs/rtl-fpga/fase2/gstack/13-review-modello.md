@@ -60,3 +60,20 @@ scritture dell'host fra i Vcycle; B 45.000; esterno 12.800 più il confronto tut
 | 12 | esterno (BASSO) | con VCPL oltre 2^24 o L vicino a 2^31 il C++ rifiuta o dà un altro errore (in un caso overflow di un `int`) | limite scritto (DICHIARATO) in §6: il C++ accetta VCPL e L fino a 2^24 e oltre dice "parametro fuori dai limiti" al caricamento; con L <= 2^24 nessun conto trabocca. I programmi veri hanno L = 14 e VCPL sotto 2.000 (MISURATO, M-GEN) |
 
 Le correzioni vanno a un revisore nuovo (giro 3).
+
+## Giro 3 (passata completa sul diff `c74328c..0104cd4`, file di T4; specialista con i 12 specialisti e revisore esterno nuovi)
+Pre-Landing Review: **1 CRITICAL** (MEDIO) e 4 INFORMATIONAL (BASSI). Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI,
+1 MEDIO (lo stesso), 1 BASSO. Per la regola del progetto il giro è pulito (0 critici e 0 alti provati). Rifatti da loro:
+34 prove, fuzz (semi 1, 5, 9 e un fuzz con l'ordine dei core mescolato, 20.000 programmi), `test_corri`, 17 prove del
+compilatore, 69 guasti più 4 loro (presi), ASan e UBSan, Rocket piccolo e grande e PicoRV32 (stessi hash finali), ogni
+conto di §6 e dei risultati. Le 12 correzioni del giro 2 sono giuste, tranne le due dei rilievi 1 e 4.
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | specialista ed esterno (MEDIO) | la correzione 1 del giro 2 (`base <= W` nel lettore) faceva rifiutare al caricamento un `LLD`/`LST` con base oltre W, che modello_rif carica e ferma al Vcycle con "fuori dalla memoria locale" | tetto del lettore = campo dell'ISA (0x7FFF); `prova_base_oltre_la_memoria` (`LLD` base 100 e `LST` base 0x7FFF con W = 64, testo intero uguale); guasto "base limitata a W nel lettore": preso |
+| 2 | specialista ed esterno (BASSO) | tetto di 4.096 parole per nome non dichiarato | scritto in §6 fra i limiti DICHIARATI |
+| 3 | specialista (BASSO) | `corri` non aveva il controllo dei nomi doppi di `forma_stato` | `corri` si ferma con lo stesso motivo; `test_corri` lo prova |
+| 4 | specialista (BASSO) | `esporta.py` e §2 (R8) dicevano ancora "il C++ rifiuta un nome che non conosce" | testi aggiornati; la differenza dal piano scritta in §6 |
+| 5 | specialista (BASSO) | con un file fatto a mano con W oltre 1.000.003 la chiave degli indirizzi in volo si sovrappone | il lettore usa i tetti di modello_rif: F <= 8, R <= 2.048, W <= 32.768 |
+
+Le correzioni vanno a un revisore nuovo (giro 4).

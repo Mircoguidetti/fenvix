@@ -158,6 +158,15 @@ int main(int argc, char **argv) {
         }
         if (!g.eof()) { printf("errore: file degli ingressi illeggibile\n"); return 1; }
     }
+    {   // come veloce.forma_stato: la forma per nome non distingue un registro da una memoria con lo stesso nome
+        std::set<std::string> registri;
+        for (auto &x : p.registri) registri.insert(x.nome);
+        for (auto &mm : p.memorie)
+            if (registri.count(mm.nome)) {
+                di("errore: forma dello stato: nome usato sia da un registro sia da una memoria: " + mm.nome);
+                return 1;
+            }
+    }
     // voci dello stato nella forma fissa: 'U' uscite per nome, 'S' registri e memorie per nome
     std::vector<Voce> uscite, resto;
     size_t pos = 0;

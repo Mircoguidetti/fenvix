@@ -111,13 +111,22 @@ def prova_subb_con_prestito_e_operandi_uguali():
     assert m.vcycle()['uscite'] == {'y': 0xFFFF, 'b': 1}
 
 
+def prova_base_oltre_la_memoria():
+    """LLD e LST con base > W (il campo dell'ISA arriva a 0x7FFF): il programma si carica e il Vcycle si ferma con
+    "fuori dalla memoria locale", come modello_rif (revisione T4 giro 3)"""
+    for istr in (('LLD', dict(rd=2, a=0, base=100)), ('LST', dict(a=0, base=0x7FFF, b=1, c=1))):
+        p = T.un_core([istr], W=64)
+        T.errore(lambda: T.esegui(p), 'fuori dalla memoria locale (64 parole)')
+
+
 PROPRIE = [('prova_send_verso_core_dopo', prova_send_verso_core_dopo),
            ('prova_finestra_lst_dopo_il_primo', prova_finestra_lst_dopo_il_primo),
            ('prova_uscita_su_un_arrivo_dello_scambio', prova_uscita_su_un_arrivo_dello_scambio),
            ('prova_nomi_con_caratteri_strani', prova_nomi_con_caratteri_strani),
            ('prova_molte_caselle_mancanti', prova_molte_caselle_mancanti),
            ('prova_istruzione_che_il_modello_non_conosce', prova_istruzione_che_il_modello_non_conosce),
-           ('prova_subb_con_prestito_e_operandi_uguali', prova_subb_con_prestito_e_operandi_uguali)]
+           ('prova_subb_con_prestito_e_operandi_uguali', prova_subb_con_prestito_e_operandi_uguali),
+           ('prova_base_oltre_la_memoria', prova_base_oltre_la_memoria)]
 
 
 # Regole che non dipendono dai dati (MODELLO-CPP.md §2): il modo veloce non le guarda, perché il primo Vcycle

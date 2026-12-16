@@ -130,7 +130,7 @@ Programma leggi(const std::string &testo) {
     if (r.n() != 1) throw Errore{"file .fnxm: versione diversa da 1"};
     r.parola("P");
     p.F = r.n(); p.NX = r.n(); p.NY = r.n(); p.R = r.n(); p.W = r.n(); p.P = r.n(); p.L = r.n(); p.vcpl = r.n();
-    limite(p.F >= 1 && p.NX >= 1 && p.NY >= 1 && p.R >= 1 && p.R <= 65536 && p.W >= 1 && p.W <= (1 << 24) &&
+    limite(p.F >= 1 && p.F <= 8 && p.NX >= 1 && p.NY >= 1 && p.R >= 1 && p.R <= 2048 && p.W >= 1 && p.W <= 32768 &&  // tetti di modello_rif
            p.L >= 1 && p.L <= (1 << 24) && p.vcpl >= 0 && p.vcpl <= (1 << 24), "parametro");
     r.parola("OPS");
     long nops = r.n();
@@ -174,7 +174,7 @@ Programma leggi(const std::string &testo) {
         limite(e.ciclo >= 0 && e.ciclo <= p.vcpl && e.core >= 0 && e.core < nc, "ciclo o core di un'emissione");
         limite(reg(e.rd) && reg(e.a) && reg(e.b) && reg(e.c) && reg(e.d), "registro di un'emissione");
         limite(e.k >= 0 && e.k <= 16 && e.lo >= 0 && e.lo <= 16 && e.w >= 0 && e.w <= 16 && e.f >= 0 && e.f < 32 &&
-               e.base >= 0 && e.base <= p.W, "campo di un'emissione");
+               e.base >= 0 && e.base <= 0x7FFF, "campo di un'emissione");   // campo base dell'ISA
         if (!p.em.empty() && e.ciclo < p.em.back().ciclo) throw Errore{"file .fnxm: emissioni non in ordine"};
         p.em.push_back(e);
     }

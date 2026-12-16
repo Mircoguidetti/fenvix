@@ -2,7 +2,8 @@
 
 Testo a righe di numeri, letto da motore.cpp. I nomi e i testi delle istruzioni (per i messaggi di errore) sono in
 esadecimale, così uno spazio in un nome non rompe il file. Le istruzioni sono scritte per nome nella testa (`OPS`):
-il C++ rifiuta un nome che non conosce. Le emissioni sono ordinate per ciclo e, nello stesso ciclo, nell'ordine dei
+un nome che il C++ non conosce si carica e ferma il Vcycle solo se viene eseguito ("senza semantica", come
+modello_rif). Le emissioni sono ordinate per ciclo e, nello stesso ciclo, nell'ordine dei
 core del programma: lo stesso ordine di `modello_rif.Macchina.emissioni`.
 """
 VERSIONE = 1
