@@ -78,17 +78,32 @@ def libreria():
 
 
 class _Core:
-    """registri V o C di un core, leggibili e scrivibili come la lista di modello_rif."""
+    """registri V o C di un core, leggibili e scrivibili come la lista di modello_rif (indice, indice negativo, len,
+    iterazione); un valore scritto deve stare in 16 bit (V) o in un bit (C), più stretto della lista Python."""
 
     def __init__(self, m, i, quale):
         self.m, self.i, self.quale = m, i, quale
 
-    def __getitem__(self, r):
+    def __len__(self):
+        return self.m.p.R
+
+    def _indice(self, r):
+        if isinstance(r, int) and not isinstance(r, bool) and -self.m.p.R <= r < 0:
+            r += self.m.p.R
+        if isinstance(r, int) and not isinstance(r, bool) and not 0 <= r < self.m.p.R:
+            raise IndexError(f'registro {r} fuori 0-{self.m.p.R - 1}')   # come la lista: list() si ferma qui
         intero(r, 'registro', 0, self.m.p.R - 1)
+        return r
+
+    def __iter__(self):
+        return (self[r] for r in range(self.m.p.R))
+
+    def __getitem__(self, r):
+        r = self._indice(r)
         return getattr(self.m.so, f'fnxm_leggi_{self.quale}')(self.m.h, self.i, r)
 
     def __setitem__(self, r, x):
-        intero(r, 'registro', 0, self.m.p.R - 1)
+        r = self._indice(r)
         intero(x, 'valore', 0, M16 if self.quale == 'v' else 1)
         getattr(self.m.so, f'fnxm_scrivi_{self.quale}')(self.m.h, self.i, r, x)
 

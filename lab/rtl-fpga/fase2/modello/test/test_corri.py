@@ -79,9 +79,10 @@ def hash_uguali(corri, d, n, seme):
 
 def ingressi_sbagliati(corri, d):
     doc = {'isa': 1, 'F': 1, 'NX': 1, 'NY': 1, 'R': 8, 'W': 8, 'P': 8, 'L': 2, 'vcpl': 4,
-           'core': [{'fpga': 0, 'core': 0, 'init': [], 'tabella': [0] * 32}],
+           'core': [{'fpga': 0, 'core': 0, 'init': [[2, 5]], 'tabella': [0] * 32}],
            'ingressi': {'x': {'w': 5, 'parole': [[[0, 0, 1]]]}},
-           'uscite': {'y': {'w': 5, 'parole': [[0, 0, 1]]}}}
+           'uscite': {'y': {'w': 5, 'parole': [[0, 0, 1]]}},
+           'memorie': {'m': {'fpga': 0, 'core': 0, 'w': 16, 'profondita': 4, 'parole_per_voce': 1, 'base': 0}}}
     testo = esporta.testo(RIF.Programma(doc, {(0, 0): []}, test_fuzz.TAB))
     x = 'x'.encode().hex()
     giusti = lancia(corri, d, testo, f'0 {x} 1f\n1 {x} 001f\n', 2)
@@ -118,6 +119,29 @@ def fnxm_rovinati(corri, d, testo, x):
     rovinato = list(righe)                                      # R negativo nella testa
     rovinato[p] = 'P 1 1 1 -3 8 8 2 4'
     casi.append(rovinato)
+    rovinato = list(righe)                                      # NX·NY = 4.096 core per FPGA
+    rovinato[p] = 'P 1 64 64 8 8 8 2 4'
+    casi.append(rovinato)
+    c = righe.index(next(ln for ln in righe if ln.startswith('CORE '))) + 1
+    m = righe.index(next(ln for ln in righe if ln.startswith('MEM '))) + 1
+    for cambia in (lambda ln: '5 ' + ln.split(' ', 1)[1],                        # core nella FPGA 5 con F = 1
+                   lambda ln: ln.rsplit(' ', 1)[0] + ' 65541',                    # valore iniziale oltre 16 bit
+                   lambda ln: ' '.join(ln.split(' ')[:2] + ['70000'] + ln.split(' ')[3:])):   # voce di tabella
+        rovinato = list(righe)
+        rovinato[c] = cambia(righe[c])
+        casi.append(rovinato)
+    nome = righe[m].split(' ')[0]
+    rovinato = list(righe)                                      # memoria di profondità 0
+    rovinato[m] = f'{nome} 0 16 0 1 0'
+    casi.append(rovinato)
+    rovinato = list(righe)                                      # memoria di 4.097 parole per voce (W = 32.768)
+    rovinato[p] = 'P 1 1 1 8 32768 8 2 4'
+    rovinato[m] = f'{nome} 0 65537 1 4097 0'
+    casi.append(rovinato)
+    rovinato = list(righe)                                      # P oltre un int: P non è usato, si carica
+    rovinato[p] = 'P 1 1 1 8 8 4294967304 2 4'
+    r = lancia(corri, d, '\n'.join(rovinato) + '\n', f'0 {x} 1\n', 1)
+    assert r.returncode == 0, r.stdout
     for rovinato in casi:
         r = lancia(corri, d, '\n'.join(rovinato) + '\n', f'0 {x} 1\n', 1)
         assert r.returncode == 1 and 'fuori dai limiti' in r.stdout, (r.returncode, r.stdout, r.stderr[-300:])
@@ -160,7 +184,8 @@ def nomi_doppi(corri, d):
 def ingressi_letti(corri, d, seme):
     """ingressi che arrivano nello stato (revisione T4 giro 4): un ingresso di 20 bit su due parole, sommato a se
     stesso parola per parola, e il riporto del suo registro letto con GETC dopo che il programma lo ha messo a 1 nel
-    Vcycle prima (l'host lo deve rimettere a 0); 8 cicli con valori a caso, hash uguali a modello_rif a ogni ciclo"""
+    Vcycle prima (l'host lo deve rimettere a 0); 12 cicli con valori a caso tenuti 1-3 cicli e scritti a corri solo
+    quando cambiano, hash uguali a modello_rif a ogni ciclo"""
     rnd = random.Random(seme)
     prog = [('GETC', dict(rd=5, a=1)), ('ADD', dict(rd=3, a=1, b=1)), ('ADD', dict(rd=4, a=2, b=2)),
             ('NOP', dict(n=2)), ('ADD', dict(rd=1, a=1, b=6))]
@@ -170,13 +195,17 @@ def ingressi_letti(corri, d, seme):
            'uscite': {'s0': {'w': 16, 'parole': [[0, 0, 3]]}, 's1': {'w': 16, 'parole': [[0, 0, 4]]},
                       'c': {'w': 1, 'parole': [[0, 0, 5]]}}}
     p = RIF.Programma(doc, {(0, 0): [test_fuzz.ISA.codifica(test_fuzz.TAB, n, **v) for n, v in prog]}, test_fuzz.TAB)
-    valori = [rnd.randrange(1, 1 << 20) for _ in range(8)]
+    valori = []                                 # ogni valore tenuto 1-3 cicli: corri lo riceve solo quando cambia
+    while len(valori) < 12:
+        valori += [rnd.randrange(1, 1 << 20)] * rnd.randint(1, 3)
+    valori = valori[:12]
     m, attesi = RIF.Macchina(p), []
     for v in valori:
         m.scrivi_ingressi({'x': v})
         s = m.vcycle()
         attesi.append(veloce.hash_stato(p, s['uscite'], {**s['registri'], **s['memorie']}))
-    righe = ''.join(f'{c} {"x".encode().hex()} {v:x}\n' for c, v in enumerate(valori))
+    righe = ''.join(f'{c} {"x".encode().hex()} {v:x}\n' for c, v in enumerate(valori) if c == 0 or v != valori[c - 1])
+    assert righe.count('\n') < len(valori)
     r = lancia(corri, d, esporta.testo(p), righe, len(valori))
     assert r.returncode == 0 and [ln.split()[1] for ln in r.stdout.splitlines()] == attesi, r.stdout
 
