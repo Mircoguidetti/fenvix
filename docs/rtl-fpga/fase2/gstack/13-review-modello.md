@@ -21,7 +21,7 @@ larghezze 1/5/17/32, più destinazioni: solo la classe del rilievo 2).
 | # | Fonte | Rilievo | Azione |
 |---|---|---|---|
 | 1 | B ed esterno (ALTO) | le uscite si leggevano dopo lo scambio fra FPGA, modello_rif prima (ISA §6): con un'uscita su un posto di arrivo dello scambio (solo F > 1, che il compilatore oggi non fa) stato diverso senza errore | `fine()` fotografa registri e uscite prima dello scambio e `stato()` li dà da lì; prova `prova_uscita_su_un_arrivo_dello_scambio`; il fuzz mette uscite e copie sui posti di arrivo; guasto "uscite lette dopo lo scambio": preso |
-| 2 | A (ALTO), B ed esterno (MEDIO) | una copia con bit sopra la larghezza dava "copia diversa dal padrone" invece di "bit accesi sopra la larghezza" | la copia passa da `valore()` prima del confronto, come `_valore` in Python; il fuzz genera copie (anche a più parole e larghezze 1, 5, 17, 32); guasto: preso. Il codice di prima fallisce sul nuovo fuzz al programma 14 del seme 2 (MISURATO) |
+| 2 | A (ALTO), B ed esterno (MEDIO) | una copia con bit sopra la larghezza dava "copia diversa dal padrone" invece di "bit accesi sopra la larghezza" | la copia passa da `valore()` prima del confronto, come `_valore` in Python; il fuzz genera copie (anche a più parole e larghezze 1, 5, 17, 32); guasto: preso. Il codice di prima fallisce sul fuzz nuovo al seme 2 (MISURATO: programma 14 con il generatore di quel momento, 15 con quello finale, rifatto dal gruppo B nel giro 2) |
 | 3 | esterno (osservazione) | `test_doppio` controllava solo un pezzo del testo degli errori | primo giro di `test_doppio`: ogni prova gira con modello_rif e con il C++, e i testi interi di tutti gli errori attesi devono essere uguali uno per uno |
 | 4 | A (BASSO) | un nome con NUL tagliava il testo dell'errore; un surrogato isolato faceva `UnicodeEncodeError` | errore letto con la lunghezza (`fnxm_errore_lunghezza`), nomi codificati con `surrogatepass` in `esporta.py` e in `hash_stato`; prova `prova_nomi_con_caratteri_strani`; due guasti in `veloce.py`: presi |
 | 5 | A (MEDIO), B (BASSO) | `corri` non controllava gli ingressi (valore oltre la larghezza, cifre non esadecimali) | controllo come `scrivi_ingressi`, riga per riga con 3 campi esatti; `test_corri.py` (6 ingressi sbagliati) |
@@ -35,3 +35,28 @@ larghezze 1/5/17/32, più destinazioni: solo la classe del rilievo 2).
 | 13 | esterno (osservazione) | la funzione `esegui` di `test_compila.py` girava solo in Python | con `DOPPIO` anche il C++, stato uguale |
 
 Le correzioni vanno a un revisore nuovo (giro 2).
+
+## Giro 2 (passata completa sul diff `c74328c..83d8fda`, solo i file di T4; specialisti e revisore esterno nuovi)
+Pre-Landing Review: **0 CRITICAL** (A: 7 BASSI; B: 7 BASSI). Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI,
+1 BASSO. Nessuna differenza di stato o di testo fra il C++ e modello_rif. Rifatti da loro: tutte le prove (32, fuzz
+semi 1-3 con gli stessi conti del file, 63 guasti, `test_corri`, `test_compilati` anche a 100 cicli), Rocket piccolo e
+grande e PicoRV32 (esterno: stessi hash finali), ASan e UBSan; fuzz indipendenti (A 24.000 programmi con F fino a 3 e
+scritture dell'host fra i Vcycle; B 45.000; esterno 12.800 più il confronto tutto nel modo veloce dal Vcycle 0); 30
+(A), 2 (B) e 7 (esterno) guasti nuovi, presi tutti tranne i 3 dei rilievi 4 e 5.
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | A e B (BASSO) | il lettore `.fnxm` non controllava `base` delle emissioni e le larghezze di ingressi, registri, uscite e memorie (UBSan: shift negativo, overflow con un file fatto a mano) | `limite()` anche su `base <= W`, `16 (parole − 1) < w <= 16 parole` per ingressi, registri, uscite e memorie, `L <= 2^24`; `test_corri` con un'uscita di 40 bit su una parola |
+| 2 | A e B (BASSO) | `corri` tagliava al NUL il testo degli errori; `prova_rocket_cpp.py` non decodificava i surrogati | `corri` scrive i messaggi con la loro lunghezza; `surrogatepass` in `prova_rocket_cpp.py`; `test_corri` confronta il testo intero di modello_rif con tre nomi strani |
+| 3 | A (BASSO) | un registro e una memoria con lo stesso nome danno un hash diverso fra `corri` e `hash_stato` | `forma_stato` si ferma con un errore se un nome è sia di un registro sia di una memoria (la forma per nome non li distingue; la FNX-IR ha nomi unici) |
+| 4 | A (BASSO) | guasto "SUBB senza il prestito in ingresso nel confronto" non preso dalle prove dei guasti | `prova_subb_con_prestito_e_operandi_uguali`; guasto aggiunto: preso |
+| 5 | A (BASSO) | larghezze con resto 15 mai generate: guasti `alti < 15` non presi | il fuzz usa anche 15 e 31; prova a mano e due guasti: presi |
+| 6 | A (BASSO) | la riga ASan dei risultati non diceva `ASAN_OPTIONS=detect_leaks=0` (`corri` non libera la macchina) | scritto nell'intestazione della sezione dei risultati |
+| 7 | A e B (BASSO) | "29 prove" nel commento di `test_guasti_cpp.py` | ora "tutte le sue prove" (il numero lo stampa `test_doppio`) |
+| 8 | B (BASSO) | un'istruzione in più in `isa.csv` fermava il caricamento nel C++, modello_rif la rifiuta solo quando la esegue | il C++ accetta un nome che non conosce e si ferma solo quando lo esegue, con lo stesso testo ("senza semantica"); `prova_istruzione_che_il_modello_non_conosce`; guasto: preso |
+| 9 | B (BASSO) | `test_compilati --fase1` girava a 20 cicli senza dirlo | ora 100, il valore di serie di `test_compila_fase1` |
+| 10 | B (BASSO) | "programma 14" nella riga 2 del giro 1: con il generatore finale è il 15 | testo corretto |
+| 11 | B (BASSO) | §6 diceva "ogni regola stretta nei due modi" ma mancavano i guasti "indirizzo dell'`LST` nel modo controllato" e "riporto letto in volo" | aggiunti: presi |
+| 12 | esterno (BASSO) | con VCPL oltre 2^24 o L vicino a 2^31 il C++ rifiuta o dà un altro errore (in un caso overflow di un `int`) | limite scritto (DICHIARATO) in §6: il C++ accetta VCPL e L fino a 2^24 e oltre dice "parametro fuori dai limiti" al caricamento; con L <= 2^24 nessun conto trabocca. I programmi veri hanno L = 14 e VCPL sotto 2.000 (MISURATO, M-GEN) |
+
+Le correzioni vanno a un revisore nuovo (giro 3).

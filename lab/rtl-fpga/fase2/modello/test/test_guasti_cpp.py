@@ -1,5 +1,5 @@
 """Prova delle prove del modello C++ (MODELLO-CPP.md §3 punto 2): ogni guasto messo apposta in `motore.cpp` (o in
-`veloce.py`) deve far fallire almeno una prova fra `test_doppio.py` (29 prove, due giri) e `test_fuzz.py` (programmi
+`veloce.py`) deve far fallire almeno una prova fra `test_doppio.py` (tutte le sue prove, due giri) e `test_fuzz.py` (programmi
 grezzi a caso, 2 semi da 3.000).
 
 Ogni guasto è una sostituzione di testo nel sorgente (che deve comparire una volta sola); il sorgente guasto si
@@ -94,6 +94,12 @@ GUASTI = {
     'caselle mancanti: 4 nel testo': ('cpp', 'i < mancanti.size() && i < 5;', 'i < mancanti.size() && i < 4;'),
     'VCPL non controllato (XSEND)': ('cpp', 'scritta due volte nello stesso Vcycle"};\n                    if (vis > p.vcpl)', 'scritta due volte nello stesso Vcycle"};\n                    if (false)'),
     'uscite lette dopo lo scambio': ('cpp', 'if (foto.empty()) {', 'if (true) {'),
+    'prestito senza quello in ingresso': ('cpp', 'carry = a < b + bi ? 1 : 0;', 'carry = a < b ? 1 : 0;'),
+    'bit sopra la larghezza: resto 15 non controllato': ('cpp', 'if (alti < 16 && (x >> alti))\n            throw Errore{nome', 'if (alti < 15 && (x >> alti))\n            throw Errore{nome'),
+    'bit sopra la larghezza della memoria: resto 15 non controllato': ('cpp', 'if (alti < 16 && (x >> alti))\n            throw Errore{mm.nome', 'if (alti < 15 && (x >> alti))\n            throw Errore{mm.nome'),
+    'indirizzo fuori non controllato (LST, primo Vcycle)': ('cpp', 'uint16_t val = g(e.b), pr = g(e.c);\n                    if (ind >= p.W)', 'uint16_t val = g(e.b), pr = g(e.c);\n                    if (false)'),
+    'riporto letto in volo': ('cpp', '-> uint8_t { leggi(core, r, chi); return c(core, r); };', '-> uint8_t { return c(core, r); };'),
+    'istruzione sconosciuta non fermata': ('cpp', '                    if (e.op == NUM_OP)\n                        throw', '                    if (false)\n                        throw'),
     'stato delle memorie spostato': ('cpp', 'memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base]', 'memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base + 1]'),
     # veloce.py
     'ingresso senza C = 0': ('py', "                    self.so.fnxm_scrivi_c(self.h, j, r, 0)\n", ''),

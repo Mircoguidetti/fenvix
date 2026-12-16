@@ -10,7 +10,8 @@ import sys
 import types
 
 QUI = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [os.path.join(QUI, '..'), os.path.join(QUI, '..', '..', 'motore', 'test')]
+sys.path[:0] = [os.path.join(QUI, '..'), os.path.join(QUI, '..', '..', 'motore', 'test'),
+                os.path.join(QUI, '..', '..', 'motore')]
 import veloce  # noqa: E402
 import test_modello as T  # noqa: E402
 
@@ -81,11 +82,42 @@ def prova_molte_caselle_mancanti():
     T.errore(lambda: T.esegui(p), '(0, 0), (0, 1), (0, 2), (1, 0), (1, 1)]')
 
 
+def prova_istruzione_che_il_modello_non_conosce():
+    """isa.csv con un'istruzione in più (FOO): un programma che non la usa gira come in modello_rif; uno che la usa
+    si ferma quando la esegue, con "senza semantica" e lo stesso testo (revisione T4 giro 2)"""
+    import tempfile
+    import isa as ISA
+    righe = open(ISA.TABELLA).read().rstrip('\n') + '\nFOO,63:59=25,rd:58:48 a:47:37,rd a,L,solo per la prova\n'
+    with tempfile.TemporaryDirectory() as d:
+        csv = os.path.join(d, 'isa.csv')
+        with open(csv, 'w') as f:
+            f.write(righe)
+        tab = ISA.leggi_tabella(csv)
+    doc = {'isa': 1, 'F': 1, 'NX': 1, 'NY': 1, 'R': 8, 'W': 8, 'P': 8, 'L': 2, 'vcpl': 6,
+           'core': [{'fpga': 0, 'core': 0, 'init': [], 'tabella': [0] * 32}],
+           'uscite': {'y': {'w': 16, 'parole': [[0, 0, 2]]}}}
+    senza = [ISA.codifica(tab, 'SET', rd=2, v=3)]
+    assert T.MOD.Macchina(T.MOD.Programma(doc, {(0, 0): senza}, tab)).vcycle()['uscite'] == {'y': 3}
+    con = senza + [ISA.codifica(tab, 'FOO', rd=1, a=2)]
+    T.errore(lambda: T.MOD.Macchina(T.MOD.Programma(doc, {(0, 0): con}, tab)).vcycle(), 'FOO r1, r2: istruzione FOO senza semantica')
+
+
+def prova_subb_con_prestito_e_operandi_uguali():
+    """SUBB con a = b e prestito in ingresso 1: 5 - 5 - 1 = 0xFFFF con prestito 1 (revisione T4 giro 2)"""
+    prog = [('SUBB', dict(rd=4, a=1, b=2, c=3)), ('NOP', dict(n=3)), ('GETC', dict(rd=5, a=4))]
+    p = T.un_core(prog, init=[(1, 5), (2, 5)], uscite={'y': (16, [4]), 'b': (1, [5])})
+    m = T.MOD.Macchina(p)
+    m.C[(0, 0)][3] = 1
+    assert m.vcycle()['uscite'] == {'y': 0xFFFF, 'b': 1}
+
+
 PROPRIE = [('prova_send_verso_core_dopo', prova_send_verso_core_dopo),
            ('prova_finestra_lst_dopo_il_primo', prova_finestra_lst_dopo_il_primo),
            ('prova_uscita_su_un_arrivo_dello_scambio', prova_uscita_su_un_arrivo_dello_scambio),
            ('prova_nomi_con_caratteri_strani', prova_nomi_con_caratteri_strani),
-           ('prova_molte_caselle_mancanti', prova_molte_caselle_mancanti)]
+           ('prova_molte_caselle_mancanti', prova_molte_caselle_mancanti),
+           ('prova_istruzione_che_il_modello_non_conosce', prova_istruzione_che_il_modello_non_conosce),
+           ('prova_subb_con_prestito_e_operandi_uguali', prova_subb_con_prestito_e_operandi_uguali)]
 
 
 # Regole che non dipendono dai dati (MODELLO-CPP.md §2): il modo veloce non le guarda, perché il primo Vcycle

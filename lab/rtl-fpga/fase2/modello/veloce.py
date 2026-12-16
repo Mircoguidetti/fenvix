@@ -187,6 +187,9 @@ def forma_stato(p, uscite, valori):
     """byte della forma fissa: 'U', poi le uscite in ordine di nome; 'S', poi registri e memorie in ordine di nome.
     Ogni voce: nome in UTF-8, byte 0, le parole a 16 bit in little endian (ceil(w/16) per valore; una memoria tutte
     le voci in ordine). `valori` = registri e memorie insieme (come `Interprete.stato()`)."""
+    doppi = set(p.registri) & set(p.memorie)
+    if doppi:                 # la forma per nome non distingue un registro da una memoria con lo stesso nome
+        raise ValueError(f'forma dello stato: nomi usati sia da un registro sia da una memoria: {sorted(doppi)[:5]}')
     out = bytearray(b'U')
 
     def parole(v, w):

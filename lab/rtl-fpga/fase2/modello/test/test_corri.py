@@ -6,7 +6,8 @@
    stesso testo.
 2. Ingressi sbagliati: un valore che non sta nella larghezza, cifre non esadecimali, una riga illeggibile, un
    ingresso sconosciuto: `corri` esce con 1 e lo dice.
-3. Un file `.fnxm` rovinato (ciclo di un'emissione dopo VCPL, posto fuori, numero negativo nella testa): `corri`
+3. Un file `.fnxm` rovinato (ciclo di un'emissione dopo VCPL, posto fuori, larghezza che non sta nelle parole,
+   numero negativo nella testa): `corri`
    esce con 1 senza leggere o scrivere fuori dai vettori.
 Uso: python3 test/test_corri.py [N] [seme]   (dalla cartella modello/).
 """
@@ -30,8 +31,9 @@ def lancia(corri, d, testo, ingressi, n):
         f.write(testo)
     with open(os.path.join(d, 'p.ing'), 'w') as f:
         f.write(ingressi)
-    return subprocess.run([corri, os.path.join(d, 'p.fnxm'), os.path.join(d, 'p.ing'), str(n)],
-                          capture_output=True, text=True, errors='surrogateescape')
+    r = subprocess.run([corri, os.path.join(d, 'p.fnxm'), os.path.join(d, 'p.ing'), str(n)], capture_output=True)
+    r.stdout = r.stdout.decode('utf-8', 'surrogatepass')       # i nomi arrivano come byte, anche NUL e surrogati
+    return r
 
 
 def hash_uguali(corri, d, n, seme):
@@ -104,6 +106,11 @@ def fnxm_rovinati(corri, d, testo, x):
     i = rovinato.index(next(ln for ln in rovinato if ln.startswith('OUT ')))
     rovinato[i + 1] = rovinato[i + 1].rsplit(' ', 2)[0] + ' 5 1'
     casi.append(rovinato)
+    rovinato = list(righe)                                      # un'uscita di 40 bit su una parola
+    campi = rovinato[i + 1].split(' ')
+    campi[1] = '40'
+    rovinato[i + 1] = ' '.join(campi)
+    casi.append(rovinato)
     rovinato = list(righe)                                      # R negativo nella testa
     rovinato[p] = 'P 1 1 1 -3 8 8 2 4'
     casi.append(rovinato)
@@ -111,6 +118,23 @@ def fnxm_rovinati(corri, d, testo, x):
         r = lancia(corri, d, '\n'.join(rovinato) + '\n', f'0 {x} 1\n', 1)
         assert r.returncode == 1 and 'fuori dai limiti' in r.stdout, (r.returncode, r.stdout, r.stderr[-300:])
     return len(casi)
+
+
+def nomi_strani(corri, d):
+    """un'uscita con NUL, surrogato o lettere accentate e un bit sopra la larghezza: corri dà il testo intero di
+    modello_rif (revisione T4 giro 2)"""
+    for nome in ('a\x00b', 'x\ud800', 'é ä'):
+        doc = {'isa': 1, 'F': 1, 'NX': 1, 'NY': 1, 'R': 8, 'W': 8, 'P': 8, 'L': 2, 'vcpl': 4,
+               'core': [{'fpga': 0, 'core': 0, 'init': [[1, 3]], 'tabella': [0] * 32}],
+               'uscite': {nome: {'w': 1, 'parole': [[0, 0, 1]]}}}
+        p = RIF.Programma(doc, {(0, 0): []}, test_fuzz.TAB)
+        try:
+            RIF.Macchina(p).vcycle()
+            raise AssertionError('modello_rif doveva fermarsi')
+        except RIF.ErroreModello as e:
+            atteso = 'errore ' + str(e)
+        r = lancia(corri, d, esporta.testo(p), '', 1)
+        assert r.returncode == 1 and r.stdout.splitlines()[-1] == atteso, (r.stdout, atteso)
 
 
 def main():
@@ -121,8 +145,9 @@ def main():
         conti = hash_uguali(corri, d, n, seme)
         testo, x = ingressi_sbagliati(corri, d)
         rovinati = fnxm_rovinati(corri, d, testo, x)
+        nomi_strani(corri, d)
     print(f'test_corri (seme {seme}): hash di corri uguali a veloce.hash_stato su modello_rif {conti}; 6 ingressi '
-          f'sbagliati e {rovinati} file .fnxm rovinati fermati con un errore')
+          f'sbagliati e {rovinati} file .fnxm rovinati fermati con un errore; 3 nomi strani con il testo intero')
 
 
 if __name__ == '__main__':
