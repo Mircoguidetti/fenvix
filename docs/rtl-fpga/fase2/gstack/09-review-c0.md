@@ -43,3 +43,10 @@ della cache lo prende `V_ARR_N`.
 | 1 | specialisti (BASSO) | in questo file, giro 1 riga 4: "+40 / +130" extract; misurati 39 e 128 | corretto |
 | 2 | specialisti (nota) | nessun guasto fisso sulla chiave della cache | aggiunto a `test_albero_c0.py` come terzo guasto: preso da `V_ARR_N` (`fase1/risultati/test-albero-c0.txt`, 3 su 3) |
 | 3 | esterno (nota senza prova) | H6-ter usa `_indice_ristretto` durante la conversione: un registro con `next` non ancora impostato potrebbe non farlo scattare | non è un rilievo (nessun controesempio); riguarda solo l'avviso, non il valore |
+
+## Giro 3 (diff `43f5da5..53bfd1d`, specialisti e revisore esterno nuovi)
+Pre-Landing Review: **0 rilievi**. Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI, 0 BASSI. Rifatti: i 3
+guasti (ogni copia differisce dal `converti.py` del repo per la sola riga attesa, tutti presi con `confronto.Differenza`),
+gli extract in più senza cache (39 e 128). Nota senza voto del revisore esterno: `prova_guasti` conta come preso
+qualsiasi uscita diversa da 0, anche un crash; oggi tutti e tre escono con `Differenza` (risultati salvati), quindi
+non cambia l'esito. **Revisione chiusa al giro 3.**
