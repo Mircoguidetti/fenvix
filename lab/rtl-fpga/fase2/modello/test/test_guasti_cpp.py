@@ -1,6 +1,6 @@
 """Prova delle prove del modello C++ (MODELLO-CPP.md §3 punto 2): ogni guasto messo apposta in `motore.cpp` (o in
-`veloce.py`) deve far fallire almeno una prova fra `test_doppio.py` (28 prove) e `test_fuzz.py` (programmi grezzi
-a caso, 2 semi da 3.000).
+`veloce.py`) deve far fallire almeno una prova fra `test_doppio.py` (29 prove, due giri) e `test_fuzz.py` (programmi
+grezzi a caso, 2 semi da 3.000).
 
 Ogni guasto è una sostituzione di testo nel sorgente (che deve comparire una volta sola); il sorgente guasto si
 compila in una cartella a parte e le prove girano sulla sua libreria. Esce con 1 se un guasto passa inosservato.
@@ -88,10 +88,18 @@ GUASTI = {
     'scambio senza C = 0': ('cpp', 'v(d.core, d.r) = (uint16_t)caselle[i]; c(d.core, d.r) = 0; }', 'v(d.core, d.r) = (uint16_t)caselle[i]; }'),
     'scambio non consegnato': ('cpp', 'v(d.core, d.r) = (uint16_t)caselle[i]; c(d.core, d.r) = 0; }', 'c(d.core, d.r) = 0; }'),
     'copie non controllate': ('cpp', 'if (v(cp[i].core, cp[i].r) != v(n.parole[i].core, n.parole[i].r))', 'if (false)'),
+    'copia senza controllo della larghezza': ('cpp', '                valore(n.nome, n.w, cp);', ''),
+    'copie solo nella prima parola': ('cpp', 'for (size_t i = 0; i < cp.size(); i++)\n                    if (v(cp[i]', 'for (size_t i = 0; i < 1; i++)\n                    if (v(cp[i]'),
+    'scambio solo alla prima destinazione': ('cpp', 'c(d.core, d.r) = 0; }', 'c(d.core, d.r) = 0; break; }'),
+    'caselle mancanti: 4 nel testo': ('cpp', 'i < mancanti.size() && i < 5;', 'i < mancanti.size() && i < 4;'),
+    'VCPL non controllato (XSEND)': ('cpp', 'scritta due volte nello stesso Vcycle"};\n                    if (vis > p.vcpl)', 'scritta due volte nello stesso Vcycle"};\n                    if (false)'),
+    'uscite lette dopo lo scambio': ('cpp', 'if (foto.empty()) {', 'if (true) {'),
     'stato delle memorie spostato': ('cpp', 'memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base]', 'memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base + 1]'),
     # veloce.py
     'ingresso senza C = 0': ('py', "                    self.so.fnxm_scrivi_c(self.h, j, r, 0)\n", ''),
     'ingressi mancanti non controllati': ('py', '        if mancano:\n', '        if False:\n'),
+    'testo dell\'errore senza surrogati': ('py', "raise ErroreModello(testo.decode('utf-8', 'surrogatepass'))", "raise ErroreModello(testo.decode('utf-8', 'replace'))"),
+    'testo dell\'errore tagliato al NUL': ('py', "ctypes.string_at(self.so.fnxm_errore(self.h), self.so.fnxm_errore_lunghezza(self.h))", "ctypes.string_at(self.so.fnxm_errore(self.h))"),
     'parole di un registro al rovescio': ('py', "                v |= parole[i + j] << (16 * j)", "                v |= parole[i + n - 1 - j] << (16 * j)"),
 }
 

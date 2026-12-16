@@ -10,7 +10,7 @@ CAMPI = ('rd', 'a', 'b', 'c', 'd', 'k', 'lo', 'w', 'v', 'f', 'base', 'core', 'sl
 
 
 def _hex(s):
-    return s.encode('utf-8').hex() or '-'          # '-' = testo vuoto
+    return s.encode('utf-8', 'surrogatepass').hex() or '-'          # '-' = testo vuoto
 
 
 def testo(p):

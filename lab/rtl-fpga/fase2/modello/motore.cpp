@@ -115,6 +115,12 @@ struct Lettore {
     }
 };
 
+// il file viene da esporta.py (un Programma già controllato); questi controlli fermano un file fatto a mano o
+// rovinato prima che il modello legga o scriva fuori dai suoi vettori (revisione T4, giro 1)
+void limite(bool ok, const char *cosa) {
+    if (!ok) throw Errore{std::string("file .fnxm: ") + cosa + " fuori dai limiti"};
+}
+
 Programma leggi(const std::string &testo) {
     Lettore r(testo);
     Programma p;
@@ -122,6 +128,8 @@ Programma leggi(const std::string &testo) {
     if (r.n() != 1) throw Errore{"file .fnxm: versione diversa da 1"};
     r.parola("P");
     p.F = r.n(); p.NX = r.n(); p.NY = r.n(); p.R = r.n(); p.W = r.n(); p.P = r.n(); p.L = r.n(); p.vcpl = r.n();
+    limite(p.F >= 1 && p.NX >= 1 && p.NY >= 1 && p.R >= 1 && p.R <= 65536 && p.W >= 1 && p.W <= (1 << 24) &&
+           p.L >= 1 && p.vcpl >= 0 && p.vcpl <= (1 << 24), "parametro");
     r.parola("OPS");
     long nops = r.n();
     std::vector<int> mappa(nops);
@@ -143,7 +151,11 @@ Programma leggi(const std::string &testo) {
         p.tabella.push_back(t);
         long ni = r.n();
         std::vector<std::pair<int, int>> in;
-        for (long j = 0; j < ni; j++) { int a = r.n(); int b = r.n(); in.push_back({a, b}); }
+        for (long j = 0; j < ni; j++) {
+            int a = r.n(); int b = r.n();
+            limite(a >= 0 && a < p.R, "registro iniziale");
+            in.push_back({a, b});
+        }
         p.init.push_back(in);
     }
     r.parola("E");
@@ -156,13 +168,22 @@ Programma leggi(const std::string &testo) {
         e.rd = r.n(); e.a = r.n(); e.b = r.n(); e.c = r.n(); e.d = r.n(); e.k = r.n(); e.lo = r.n(); e.w = r.n();
         e.v = r.n(); e.f = r.n(); e.base = r.n(); e.dest = r.n(); e.slot = r.n();
         e.chi = da_hex(r.s());
+        auto reg = [&](int x) { return x >= 0 && x < p.R; };
+        limite(e.ciclo >= 0 && e.ciclo <= p.vcpl && e.core >= 0 && e.core < nc, "ciclo o core di un'emissione");
+        limite(reg(e.rd) && reg(e.a) && reg(e.b) && reg(e.c) && reg(e.d), "registro di un'emissione");
+        limite(e.k >= 0 && e.k <= 16 && e.lo >= 0 && e.lo <= 16 && e.w >= 0 && e.w <= 16 && e.f >= 0 && e.f < 32 &&
+               e.base >= 0, "campo di un'emissione");
         if (!p.em.empty() && e.ciclo < p.em.back().ciclo) throw Errore{"file .fnxm: emissioni non in ordine"};
         p.em.push_back(e);
     }
     p.inizio.assign(p.vcpl + 2, p.em.size());
     for (size_t i = p.em.size(); i-- > 0;) p.inizio[p.em[i].ciclo] = i;
     for (int t = p.vcpl; t >= 0; t--) p.inizio[t] = std::min(p.inizio[t], p.inizio[t + 1]);
-    auto posto = [&]() { Posto x; x.core = r.n(); x.r = r.n(); return x; };
+    auto posto = [&]() {
+        Posto x; x.core = r.n(); x.r = r.n();
+        limite(x.core >= 0 && x.core < nc && x.r >= 0 && x.r < p.R, "posto");
+        return x;
+    };
     r.parola("IN");
     long nin = r.n();
     for (long i = 0; i < nin; i++) {
@@ -198,6 +219,8 @@ Programma leggi(const std::string &testo) {
     for (long i = 0; i < nm; i++) {
         Memoria m; m.nome = da_hex(r.s());
         m.core = r.n(); m.w = r.n(); m.prof = r.n(); m.ppv = r.n(); m.base = r.n();
+        limite(m.core >= 0 && m.core < nc && m.w >= 1 && m.ppv >= 1 && m.w <= 16 * m.ppv && m.prof >= 0 &&
+               m.base >= 0 && (long)m.base + (long)m.prof * m.ppv <= p.W, "memoria");
         p.memorie.push_back(m);
     }
     r.parola("SCAMBI");
@@ -239,6 +262,7 @@ struct Macchina {
     bool solo_veloce = false;       // solo per le prove: anche il primo Vcycle nel modo veloce (test_doppio)
     std::vector<int32_t> caselle;   // valore della casella (-1 = non scritta)
     std::string errore;
+    std::vector<uint16_t> foto;     // registri (padrone) e uscite letti a fine Vcycle, prima dello scambio
 
     explicit Macchina(Programma &&q) : p(std::move(q)) {
         size_t n = p.fc.size();
@@ -500,13 +524,20 @@ struct Macchina {
             for (size_t i = 0; i < mancanti.size() && i < 5; i++) s += (i ? ", " : "") + mancanti[i];
             throw Errore{"caselle dello scambio non scritte in questo Vcycle: " + s + "]"};
         }
+        // lo stato per nome si legge prima dello scambio (ISA §6, come modello_rif): un'uscita può stare su un
+        // registro di arrivo dello scambio
+        foto.clear();
+        for (auto &x : p.registri) for (auto &q : x.parole) foto.push_back(v(q.core, q.r));
+        for (auto &x : p.uscite) for (auto &q : x.parole) foto.push_back(v(q.core, q.r));
         for (size_t i = 0; i < p.scambi.size(); i++)
             for (auto &d : p.scambi[i].dest) { v(d.core, d.r) = (uint16_t)caselle[i]; c(d.core, d.r) = 0; }
         for (auto &n : p.registri)
-            for (auto &cp : n.copie)
+            for (auto &cp : n.copie) {
+                valore(n.nome, n.w, cp);            // come modello_rif: prima i bit sopra la larghezza della copia
                 for (size_t i = 0; i < cp.size(); i++)
                     if (v(cp[i].core, cp[i].r) != v(n.parole[i].core, n.parole[i].r))
                         throw Errore{"registro " + n.nome + ": una copia dopo lo scambio è diversa dal padrone"};
+            }
         k++;
     }
     void valore(const std::string &nome, int w, const std::vector<Posto> &posti) {
@@ -539,8 +570,13 @@ struct Macchina {
     }
     void stato(uint16_t *out) {
         size_t i = 0;
-        for (auto &x : p.registri) for (auto &q : x.parole) out[i++] = v(q.core, q.r);
-        for (auto &x : p.uscite) for (auto &q : x.parole) out[i++] = v(q.core, q.r);
+        if (foto.empty()) {                         // prima del primo Vcycle: i valori di adesso
+            for (auto &x : p.registri) for (auto &q : x.parole) out[i++] = v(q.core, q.r);
+            for (auto &x : p.uscite) for (auto &q : x.parole) out[i++] = v(q.core, q.r);
+        } else {
+            memcpy(out, foto.data(), sizeof(uint16_t) * foto.size());
+            i = foto.size();
+        }
         for (auto &mm : p.memorie) {
             memcpy(out + i, &M[(size_t)mm.core * p.W + mm.base], sizeof(uint16_t) * mm.prof * mm.ppv);
             i += (size_t)mm.prof * mm.ppv;
@@ -586,18 +622,13 @@ int fnxm_vcycle(void *mm) {
     return 1;
 }
 const char *fnxm_errore(void *mm) { return ((Macchina *)mm)->errore.c_str(); }
-int fnxm_indice_core(void *mm, int f, int c) {
-    auto &ix = ((Macchina *)mm)->p.indice;
-    auto it = ix.find({f, c});
-    return it == ix.end() ? -1 : it->second;
-}
+long fnxm_errore_lunghezza(void *mm) { return (long)((Macchina *)mm)->errore.size(); }
 int fnxm_leggi_v(void *mm, int core, int r) { return ((Macchina *)mm)->v(core, r); }
 int fnxm_leggi_c(void *mm, int core, int r) { return ((Macchina *)mm)->c(core, r); }
 void fnxm_scrivi_v(void *mm, int core, int r, int x) { ((Macchina *)mm)->v(core, r) = (uint16_t)x; }
 void fnxm_scrivi_c(void *mm, int core, int r, int x) { ((Macchina *)mm)->c(core, r) = (uint8_t)x; }
 long fnxm_parole_stato(void *mm) { return (long)((Macchina *)mm)->parole_stato(); }
 void fnxm_stato(void *mm, uint16_t *out) { ((Macchina *)mm)->stato(out); }
-long fnxm_vcycle_fatti(void *mm) { return ((Macchina *)mm)->k; }
 void fnxm_solo_veloce(void *mm) { ((Macchina *)mm)->solo_veloce = true; }
 
 }  // extern "C"
