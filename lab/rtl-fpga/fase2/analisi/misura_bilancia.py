@@ -23,9 +23,15 @@ for k,d in enumerate(I):
     if d['nome'] in ASS:
         for c in ('a','b'):
             if interno(d[c],d['nome']): radice.discard(prod[d[c]])
+interni=set()                                   # nodi dentro un albero: dopo il bilanciamento non esistono più
+for k in radice:
+    st=[I[k]['a'],I[k]['b']]
+    while st:
+        x=st.pop()
+        if interno(x,I[k]['nome']): j=prod[x]; interni.add(j); st+=[I[j]['a'],I[j]['b']]
 prof={}; bil=0
 for k,d in enumerate(I):
-    if d['nome']=='SET': continue
+    if d['nome']=='SET' or k in interni: continue
     if k in radice:
         foglie=[]; st=[d['a'],d['b']]
         while st:
@@ -36,5 +42,7 @@ for k,d in enumerate(I):
         while len(t)>1: a=heapq.heappop(t); b=heapq.heappop(t); heapq.heappush(t,max(a,b)+1)
         prof[k]=t[0]; bil+= len(foglie)>2
     else:
-        prof[k]=1+max([prof.get(prod.get(d[c]),0) for c in CAMPI_REG if c in d],default=0)
+        args=[prod.get(d[c]) for c in CAMPI_REG if c in d]
+        assert not any(a in interni for a in args if a is not None), k   # nessuno legge un nodo interno
+        prof[k]=1+max([prof.get(a,0) for a in args],default=0)
 print(sys.argv[1],'cammino critico con alberi bilanciati',max(prof.values()),'alberi con più di 2 foglie',bil)

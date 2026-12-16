@@ -21,8 +21,9 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
     al più 2.785 (di cui 188 `NOP`), 210 invii, 31 copie dello stato, al più 839 registri, compilazione 1,2 s.
 - **Dopo M-GEN (MISURATO, 16/12, `fase2/risultati/misura-lut.txt`; piano, codice non ancora scritto):** il VCPL di
   M-GEN è il cammino critico, e il cammino critico è una catena di 511 `MUX` che il convertitore fa per leggere un array
-  di 512 elementi. Lettura ad albero (C0): cammino da 547 a 267 (Rocket piccolo) e 219 (grande); poi LUT (C5): 128 e
-  133. La LUT da sola, senza C0, accorcia il cammino solo dell'1%.
+  di 512 elementi. Lettura ad albero (C0): cammino da 547 a 267 (Rocket piccolo) e 219 (grande); poi alberi
+  bilanciati (C5a): 88 e 125; la LUT (C5) dopo C0 da sola: 128 e 133, e il 16% di istruzioni in meno. Senza C0 né la
+  LUT né il bilanciamento accorciano il cammino più dell'1%.
 - **Cambi rispetto al piano scritto prima del codice, con il motivo (MISURATO):**
   - il filtro dei k "più di P / 2 istruzioni" era sbagliato: su Rocket a 8 core i `NOP` sono al più 188 per core, non
     circa 2.549 (le istruzioni sono fitte, i buchi pochi). Ora si salta un k solo se le istruzioni in media per core
@@ -150,7 +151,7 @@ si fa solo se un chip delle prove non sta con nessun k (MISURATO prima).
 
 **C0. Letture di array ad albero (nel convertitore della fase 1; aggiunta del 16/12 dopo M-GEN).** M-GEN ha VCPL
 7.729 contro il minimo 547 × 14 = 7.658 (1,009): il VCPL **è** il cammino critico, e 519 delle sue 547 istruzioni sono
-`MUX` di una sola catena (MISURATO, `fase2/risultati/misura-lut.txt`). La catena viene da `converti.py`
+`MUX`, 512 dei quali in fila sul lato `b` della stessa catena (MISURATO, `fase2/risultati/misura-lut.txt`). La catena viene da `converti.py`
 (`_leggi_array_uno`, caso `create`, `fase1/fnxir/converti.py:1251-1260`): `hw.array_get` su un `hw.array_create` di 512
 elementi da 64 bit diventa `idx == 1 ? e1 : idx == 2 ? e2 : ...`, 511 `mux` uno dopo l'altro. La stessa lettura fatta
 ad albero sui bit dell'indice (bit alto in cima, ogni foglia un elemento, indici oltre il numero di elementi =
@@ -160,24 +161,47 @@ una sottoclasse senza toccare `converti.py`); Rocket piccolo convertito così è
 nell'interprete (uscite e stato a ogni ciclo, MISURATO).
 - **Cosa cambia:** solo il caso `create` di `_leggi_array_uno` (circa 15 righe). È codice nostro (il convertitore che
   legge l'MLIR di CIRCT), non uno strumento esterno.
-- **Prove:** quelle della fase 1 che passano per `converti.py` (`test_memorie.py`, `test_operazioni.py`, `test_misura.py`,
-  `test_errori.py`, `test_banco.py`) rifatte, più un caso nuovo in `test_memorie.py` con array letti per indice (2, 3, 5,
+- **Prove:** quelle della fase 1 che passano per `converti.py` (`test_memorie.py`, `test_operazioni.py`,
+  `test_divisore.py`, `test_errori.py`, `test_banco.py`) rifatte, più un caso nuovo in `test_memorie.py` con array letti per indice (2, 3, 5,
   8 e 512 elementi, indice più largo e più stretto del necessario) confrontato con Verilator come gli altri; un guasto
   (bit dell'indice rovesciato nell'albero) che la prova deve prendere; Rocket piccolo di nuovo con `prova_rocket.py`
   contro Verilator (circa 13 minuti, MISURATO in fase 1) e Rocket vecchio e nuovo uguali nell'interprete.
 - **Effetti:** i file `/tmp/rifai/*/rocket.fnx` cambiano (sha nuovi); M-GEN si rifà e i numeri vecchi restano nei
   risultati come "prima di C0". **Catena:** B se un altro progetto ha catene `mux(eq(x, k), v, ...)` scritte a mano
   (non da `array_create`): passo generale sull'FNX-IR che riconosce la catena e la rifà ad albero, +4 h.
-- **Stima (STIMATO, da senior):** codice 0,5 h, prove e guasto 1 h, Rocket contro Verilator 0,5 h (macchina), gstack e
-  revisori 1,5 h: circa 3,5 h.
+- **Stima:** sotto, sezione 4.
 
-**C5. Funzioni a 4 ingressi (`LUT`).** Dopo M-GEN, non prima (*deciso da Claude, da rivedere*), e **dopo C0**.
+**C5a. Alberi bilanciati (dopo C0; aggiunta del 16/12 dal giro 2 del revisore sul piano).** Un albero di `AND`, `OR`
+o `XOR` uguali, con i figli usati una volta sola (le stesse regole dei coni di C5, senza limite di foglie), si rifà
+mettendo insieme per prime le due foglie che arrivano prima (tempo = cammino più lungo fino alla foglia): stesse
+istruzioni (n − 1 per n foglie), cammino più corto. **MISURATO** (`misura_bilancia.py`, contando solo i nodi che restano
+dopo il bilanciamento; la prima versione dello script contava anche quelli tolti e dava 246 e 200, errore trovato dal
+revisore): dopo C0 il cammino critico scende da 267 a **88** (Rocket piccolo) e da 219 a **125** (grande); senza C0
+da 547 a 541. Fa più della LUT sul cammino (128 e 133) e non cambia il numero di istruzioni.
+- **Dove:** `compilatore/bilancia.py` sull'FNX-W, dopo la legalizzazione e prima di C5 e della divisione; dà un FNX-W
+  nuovo (come C5). Esatto: `AND`, `OR`, `XOR` a 16 bit sono associative e commutative.
+- **Limite che conta dopo C0 + C5a (MISURATO, Rocket piccolo con C0; conto del revisore rifatto):** 18.687
+  istruzioni − 630 `SET` + 874 scritture del padrone = 18.931 da emettere; con k = 8 sono almeno 2.367 cicli per core, più di 88 × 14 = 1.232.
+  Quindi a k = 8 il VCPL lo fanno le istruzioni per core, non il cammino: per scendere servono più core (k = 16:
+  almeno 1.184 cicli per core) o meno istruzioni (C5). La scelta di k si rifà su questo: oggi `compila` prende il k
+  più piccolo che sta; dopo C5a si prende il k più piccolo che sta **e** non allunga il VCPL di più del 10% rispetto
+  al cammino × L, fino ai core che ci sono sulla FPGA (*deciso da Claude, da rivedere*; il numero di core per FPGA è
+  di T1).
+- **Prove:** 1.500 circuiti a caso con il bilanciamento a turno, uguali all'interprete; prove dirette (catena di 64
+  `OR` → profondità 6; foglie che arrivano in tempi diversi; figlio usato due volte non preso; `next` o uscita come
+  figlio non preso; operazioni diverse non mescolate); guasti (figlio usato due volte preso, operazioni mescolate,
+  foglie perse o ripetute, ordine di arrivo ignorato).
+- **Stima e catena:** sotto, sezione 4. B: se il VCPL resta lontano dal cammino × L con tutti i core della FPGA,
+  calendario con priorità alle istruzioni del cammino (voce C della sezione 5).
+
+**C5. Funzioni a 4 ingressi (`LUT`).** Dopo M-GEN, non prima (*deciso da Claude, da rivedere*), e **dopo C0 e C5a**.
 *Piano rifatto il 16/12, con la misura `fase2/risultati/misura-lut.txt` (MISURATO).* Con la catena di C0 ancora lì la
-LUT toglie il 14-16% delle istruzioni ma accorcia il cammino critico solo da 547 a 541 (1%): non serve (rilievo 1
-della voce esterna, giusto). **Dopo C0** la LUT porta il cammino critico da 267 a **128** (Rocket piccolo) e da 219 a
-**133** (Rocket grande), e toglie il 15,8% e il 16,4% delle istruzioni con le 32 classi più utili: è lì che serve.
-Senza LUT, rifare solo gli alberi di operazioni uguali (`misura_bilancia.py`) dà 246 e 200: la LUT fa di più perché
-prende anche coni con `AND`, `OR` e `XOR` mescolati.
+LUT toglie il 14-16% delle istruzioni ma accorcia il cammino critico solo da 547 a 541 (1%) (rilievo 1 della voce
+esterna, giusto). Dopo C0 la LUT da sola porta il cammino da 267 a 128 e da 219 a 133: meno di C5a (88 e 125). Il suo
+valore vero è un altro: **16% di istruzioni in meno**, che dopo C5a sono il limite (vedi C5a). Si fa dopo C5a e si
+misura con k fissato quanto VCPL toglie; se toglie meno del 5% si ferma lì e resta scritta come voce B.
+- **`NOT`:** `XOR x, 0xFFFF` non lo piega L13 (`legalizza.py:121-131`; 80 su Rocket piccolo, MISURATO dal revisore):
+  dentro un cono la costante 0xFFFF non è una foglia, il `NOT` va nella tavola.
 - **Dove:** un passo nuovo `compilatore/lut.py` sull'FNX-W, **prima** della divisione (cambio rispetto al testo
   vecchio "per core"): un cono diventa una sola istruzione, quindi un vertice solo per KaHyPar, e non può finire
   diviso fra due core. La tabella delle funzioni è **una sola per tutti i core** (32 voci, ISA §1): il limite "al più 32
@@ -189,7 +213,7 @@ prende anche coni con `AND`, `OR` e `XOR` mescolati.
   fatte dopo tutte le altre istruzioni e le leggono solo `next` e uscite (`legalizza.py:455-464`), quindi non sono mai
   figlie usate una volta da un'istruzione, e come radice hanno una foglia sola (voce esterna, rilievo 2: per questo
   niente guasto "copia presa", che nessuna prova potrebbe vedere). Le costanti
-  sono foglie come le altre (0 e 0xFFFF non arrivano qui: L13 le piega già). Un cono di una istruzione sola resta com'è.
+  sono foglie come le altre, tranne 0xFFFF in un `XOR` (il `NOT`, sopra); 0 e 0xFFFF in `AND`/`OR` li piega già L13. Un cono di una istruzione sola resta com'è.
 - **Mai dentro un cono:** un valore letto come riporto (`c` di `ADDC`/`SUBB`, `a` di `GETC`): oggi sono sempre di somme
   e sottrazioni (ISA §3, solo loro scrivono C), ma il passo lo controlla da sé invece di fidarsi (plan-eng-review A2).
 - **Funzione:** la tavola di verità a 16 bit del cono, con le foglie in a, b, c, d (bit `a + 2b + 4c + 8d`); con meno
@@ -217,9 +241,8 @@ prende anche coni con `AND`, `OR` e `XOR` mescolati.
   foglie, bit della tavola nell'ordine sbagliato, foglie non messe nell'ordine della classe o nell'ordine rovesciato, limite
   di 32 tolto, tabella non scritta nei core). Misura: VCPL e parole di Rocket con e senza, in `risultati/m-gen.txt`,
   ognuno con il suo cammino critico (dopo la LUT il minimo non è più 547 × L).
-- **Stima (STIMATO, da senior):** codice 1 h, prove e guasti 1 h, misura 0,25 h, gstack e revisori 1,5 h: circa 4 h.
-  Il piano vecchio diceva 2 h senza gstack. **Catena:** B se il VCPL scende meno della misura (da 267 verso 128 × L):
-  coni scelti per il cammino critico invece che per il numero di istruzioni, +2 h; C: anche `MUX` con la
+- **Stima:** sotto, sezione 4. **Catena:** B se toglie meno del 5% del VCPL a k fissato: la `LUT` resta
+  scritta e non entra (si usano più core); C: anche `MUX` con la
   scelta fatta da una maschera piena (0 o 0xFFFF) dentro i coni, +3 h.
 
 **C6. Uscita.** `scrivi_file` di `modello_rif.py` (JSON + binario, ISA §8): core elencati, `init` (valore iniziale
@@ -255,8 +278,18 @@ Divisione, memorie e posto sul toro 2,5 h; calendario con la rete 3 h (è la par
 1,5 h; uscita 1 h; prove e guasti 2,5 h; M-GEN (Rocket in Python, 300 cicli: 30.000 istruzioni per Vcycle × 300 /
 500.000 al secondo, MISURATO in ISA.md, fa circa 18 s di modello, più l'interprete e la compilazione: minuti, non
 ore) 1 h; gstack e revisori 3 h. Totale circa 14,5 h,
-dentro le 16 h di PROGETTO-fase2 per i passi 2-6 (le 6 h del livello fra FPGA restano per il piano suo). Dopo M-GEN: C0
-circa 3,5 h e `LUT` circa 4 h (stime nelle loro voci; il piano vecchio diceva 2 h per la `LUT` senza gstack). Fuori da 10-18 h: si rivede da capo (regola del progetto).
+dentro le 16 h di PROGETTO-fase2 per i passi 2-6 (le 6 h del livello fra FPGA restano per il piano suo). Fuori da 10-18 h: si rivede da capo (regola del progetto).
+
+**Tempo vero (MISURATO dai commit, 16/12):** piano dopo la review dalle 04:05 alle 04:18, codice e prove fino alle
+04:41, review in 6 giri fino alle 05:26: circa **1 h 20 min contro 14,5 h stimate**. È fuori dalla fascia: per la
+regola del progetto il codice del compilatore si rivede **da capo**, contro il piano voce per voce, da un revisore
+nuovo, cercando quello che manca (non i difetti già cercati nei 6 giri); se manca qualcosa si butta e si rifà. Le
+stime di questo piano erano in "ore di una persona", non nel ritmo misurato di Claude con gstack: da qui le stime si
+fanno sul ritmo misurato (legalizzazione circa 50 min, compilatore circa 1 h 20 min, ognuno con piano, codice e review).
+
+**Stime dopo M-GEN (sul ritmo misurato):** C0 circa 1 h (15 righe, prove della fase 1 e Rocket contro Verilator, che da
+solo dura circa 13 min di macchina, MISURATO in fase 1); C5a circa 1 h (un passo piccolo, prove e guasti come la LUT);
+C5 circa 1,5 h. Fascia per la regola: metà-doppio di ognuna.
 
 ## 5. Catena (se qualcosa non va)
 - B: più di 2.048 registri con ogni k → salvataggio in memoria locale (T3 passo 5), +3 h.

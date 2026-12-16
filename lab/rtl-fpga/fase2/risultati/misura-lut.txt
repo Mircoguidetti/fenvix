@@ -46,10 +46,11 @@ profondità dei c: max 208 mediana 23
 catene MUX: più lunghe [54, 54, 55, 56, 57, 58, 59, 60, 61, 62] MUX totali 10821 con catena >= 32: 92
 origine ('istr', 16228)
 
-$ venv/python analisi/misura_bilancia.py (alberi di AND/OR/XOR uguali rifatti per tempo di arrivo, senza LUT)
-/tmp/rifai/piccolo/rocket.fnx cammino critico con alberi bilanciati 544 alberi con più di 2 foglie 731
-/tmp/albero/rocket.fnx cammino critico con alberi bilanciati 246 alberi con più di 2 foglie 731
-/tmp/albero/grande.fnx cammino critico con alberi bilanciati 200 alberi con più di 2 foglie 1954
+$ venv/python analisi/misura_bilancia.py (alberi di AND/OR/XOR uguali rifatti per tempo di arrivo, senza LUT; solo i nodi che restano)
+/tmp/rifai/piccolo/rocket.fnx cammino critico con alberi bilanciati 541 alberi con più di 2 foglie 731
+/tmp/albero/rocket.fnx cammino critico con alberi bilanciati 88 alberi con più di 2 foglie 731
+/tmp/rifai/grande/rocket.fnx cammino critico con alberi bilanciati 541 alberi con più di 2 foglie 1954
+/tmp/albero/grande.fnx cammino critico con alberi bilanciati 125 alberi con più di 2 foglie 1954
 
 $ python3 /tmp/albero/uguali.py /tmp/rifai/piccolo/rocket.fnx /tmp/albero/rocket.fnx 3000   (interprete della fase 1, stessi ingressi: reset per 20 cicli)
 3000 cicli uguali (uscite e stato)

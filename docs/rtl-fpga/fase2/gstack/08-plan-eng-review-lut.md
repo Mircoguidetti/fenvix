@@ -83,12 +83,25 @@ raccomandazione").
 ## NOT in scope
 - Passo generale sull'FNX-IR per catene `mux(eq(x, k), ...)` scritte a mano: voce B di C0.
 - Coni scelti per il cammino critico, `MUX` dentro i coni: voci B e C di C5.
-- Rifare gli alberi di operazioni uguali senza LUT (`misura_bilancia.py`: 246 e 200): la LUT fa di più.
 
 ## Completion summary
 - Step 0: scope accepted as-is; Reality rows 7/7 (2 finding corretti), unverified=0; Architecture 3; Code quality 1;
   Test 1 (diagramma, 8 rami); Performance 0; voce esterna FINDINGS (2 ALTI, 3 MEDI, 1 BASSO), tutti applicati;
   failure modes critici: 0; decisioni aperte: 0.
+
+## Giro 2: revisore esterno nuovo sul piano corretto (solo file e domanda): NON PULITO
+0 CRITICI, 1 ALTO, 2 MEDI, 3 BASSI. Rifatti da lui: tutte le uscite di `misura_lut.py` e `misura_cammino.py` (uguali al
+file), riconversione con e senza albero (sha uguali), 3.000 cicli uguali nell'interprete, array da 512 × 64 bit con
+indice a 9 bit, tutte le citazioni di codice.
+
+| # | Voto | Rilievo | Azione |
+|---|---|---|---|
+| E1 | ALTO | `misura_bilancia.py` prendeva il massimo anche sui nodi tolti dal bilanciamento: 246 e 200 sono sbagliati, il vero è 88 e 125, meglio della LUT; la ragione scritta per la LUT ("fa di più") era rovesciata | script corretto (solo nodi che restano, con un controllo che nessuno legga un nodo tolto): 88 e 125, MISURATO. Il piano ha una voce nuova C5a (alberi bilanciati) prima della LUT; la LUT resta per il 16% di istruzioni in meno |
+| E2 | MEDIO | a k = 8, dopo C0 e LUT, il limite sono le istruzioni per core (almeno 1.998 cicli), non il cammino × L (1.792): la voce B di C5 puntava male | scritto in C5a: dopo C0 + C5a il limite è 2.367 cicli per core a k = 8 (rifatto: 874 scritture del padrone, non 876); scelta di k rifatta sul VCPL; voce B di C5 cambiata |
+| E3 | MEDIO | la stima nuova (22 h) esce dalla fascia 10-18 h e il testo non lo dice | scritto il tempo vero (circa 1 h 20 min contro 14,5 h): fuori fascia dall'altra parte; revisione da capo del compilatore contro il piano; stime nuove sul ritmo misurato |
+| E4 | BASSO | `XOR x, 0xFFFF` (il `NOT`) non lo piega L13: 80 su Rocket piccolo | il `NOT` va nella tavola della LUT |
+| E5 | BASSO | "519 `MUX` di una sola catena": la catena è di 512-513, gli altri no | testo corretto |
+| E6 | BASSO | fra le prove di C0 `test_misura.py` non usa `converti.py`, `test_divisore.py` sì | elenco corretto |
 
 ## GSTACK REVIEW REPORT
 | Review | Trigger | Why | Runs | Status | Findings |
