@@ -323,7 +323,7 @@ Mirco.
 | Runtime host per 8 FPGA, provato sul modello software | 10,5 g | come v3; parte gratis, mentre la fase 3 sintetizza |
 | SoC grande compilato su r7i.8xlarge (60 h) | 2,5 g | questa macchina ha 15 GB, ne servono 256; 60 h di macchina sono 2,5 giorni |
 | 20 sintesi in 4 macchine parallele | 7 g | 20 × 11 h / 4 macchine = 55 h di macchina (2,3 giorni); il resto è correggere |
-| Misura e confronto con Verilator, GEM e Parendi (30 h di f2.48xlarge); Lotus e FireAxe con i numeri pubblicati | 7 g | come v3; Lotus aggiunto il 16/12 (`CONCORRENTI-16-12.md`), nessuna ora in più |
+| Misura e confronto con Verilator, GEM e Parendi (30 h di f2.48xlarge); Lotus e FireAxe con i numeri pubblicati | 7 g | come v3; Lotus aggiunto il 16/12 (`CONCORRENTI-16-12.md`), nessuna ora in più per i numeri pubblicati; il confronto sullo stesso design è da stimare |
 | gstack e revisore | 2 g | **mancava nel v3** come riga a sé |
 
 **Costo:** 876,22 € stimato, tetto 1.435,79 € (`costi_v4.py`). **Catena (dal v3, con costo e tempo):**
