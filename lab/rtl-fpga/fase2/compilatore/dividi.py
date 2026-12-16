@@ -14,7 +14,7 @@ import os
 from legalizza import CAMPI_REG
 
 INI = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'dl', 'km1_kKaHyPar_sea20.ini')
-TUTTE_LE_DISPOSIZIONI = 40320            # oltre, scambi a coppie (COMPILATORE.md C1-bis)
+TUTTE_LE_DISPOSIZIONI = 40320            # oltre, ricerca locale: scambi e spostamenti su core liberi (C1-bis)
 
 
 class ErroreDividi(Exception):

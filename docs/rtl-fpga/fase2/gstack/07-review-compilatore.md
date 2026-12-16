@@ -63,6 +63,18 @@ L = 14, 92 `NOP` da 65.535: l'etichetta è giusta; a 32 core il `NOP` più lungo
 | # | Fonte | Rilievo | Azione |
 |---|---|---|---|
 | 1 | specialisti (INFORMATIONAL) | "fino a k = 6: toro 3 × 2, 720" si leggeva come se valesse per ogni k ≤ 6 (k = 2 è 2 × 1, k = 3-4 è 2 × 2) | C1-bis elenca toro e disposizioni per ogni k fino a 9 |
-| 2 | specialisti + esterno (BASSO) | la ricerca locale non fa solo scambi: sposta anche un pezzo su un core libero (`dividi.py:173-178`) | C1-bis e "Cambi" descrivono le due mosse |
+| 2 | specialisti + esterno (BASSO) | la ricerca locale non fa solo scambi: sposta anche un pezzo su un core libero (`dividi.py:173-179`) | C1-bis e "Cambi" descrivono le due mosse |
 
 Le correzioni sono solo testo; vanno a un revisore nuovo (giro 5).
+
+## Giro 5 (passata completa sul diff `fa4cdfa..2590e5b`, specialisti e revisore esterno nuovo)
+Pre-Landing Review: **0 CRITICAL**, 1 INFORMATIONAL. Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI,
+2 BASSI. Rifatti da tutti e due: tori e disposizioni per k = 2-10, mosse della ricerca locale lette nel codice,
+`NOP` di `F_LARGO` (92 da 65.535 a 64 core con L = 14; il più lungo 16.373 a 32 core con L = 1).
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | specialisti + esterno (BASSO) | il commento di `dividi.py:17` diceva ancora "scambi a coppie" | commento corretto (scambi e spostamenti su core liberi); solo commento, codice uguale |
+| 2 | esterno (BASSO) | il giro 4 citava `dividi.py:173-178`, lo spostamento `prova[i] = q` è alla riga 179 | riferimento corretto in `173-179` |
+
+Le correzioni (un commento e un riferimento) vanno a un revisore nuovo (giro 6).
