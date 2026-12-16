@@ -87,6 +87,10 @@ GUASTI = {
                                   "        if ka is not None:\n            return self.k(ka >> k)",
                                   "        if k == 0:\n            return self.Z\n        ka = self.cv(a)\n"
                                   "        if ka is not None:\n            return self.k(ka >> k)"),
+    'x AND x non x': ("if ka == M16 or a == b:\n            return b",
+                      "if ka == M16:\n            return b\n        if a == b:\n            return self.Z"),
+    'x OR x non x': ("if ka == 0 or a == b:\n            return b",
+                     "if ka == 0:\n            return b\n        if a == b:\n            return self.Z"),
     'LST saltata con abilitazione 1': ("if self.cv(e) == 0:", "if self.cv(e) is not None:"),
     'ule come uge': ("return [self.NOT1(lt(b, a))]", "return [self.NOT1(lt(a, b))]"),
 }

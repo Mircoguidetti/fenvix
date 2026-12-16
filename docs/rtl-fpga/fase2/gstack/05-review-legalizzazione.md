@@ -61,3 +61,15 @@ piegature senza guasto salvato: tutti presi dalle prove.
 Scoperto correggendo: `SHL`/`SRA` di 0 posizioni e `SLICE` da 0 a 16 bit non sono mai raggiunti (MISURATO,
 `test/piegature_raggiunte.py`: 0 chiamate; i chiamanti passano 1-15 posizioni). Restano come difesa, scritto in L13.
 Le righe lunghe nei `.md` (tabelle e testo) restano: stile, nessun effetto. Le correzioni vanno al giro 4.
+
+## Giro 4 (passata completa sulle correzioni `ccb1903..2856f20`, specialisti + revisore esterno nuovo)
+Pre-Landing Review: **NO FINDINGS** (0 CRITICAL, 0 INFORMATIONAL). Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI,
+0 MEDI, 1 BASSO. Tutti e due hanno confermato, leggendo i chiamanti, che `SHL`/`SRA` di 0 e `SLICE` intera non sono
+raggiungibili.
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | esterno BASSO | `x and x` e `x or x` non avevano un guasto proprio: i guasti salvati cambiano `return b` in `return a`, uguali quando a == b | 2 guasti nuovi che separano il caso a == b, presi (54 in tutto) |
+
+Nota del giro 3 chiarita: i 13 guasti del giro 3 coprono le 9 piegature segnalate più 4 punti vicini (riuso, `SHR`
+di 0, `MUX` con condizione costante, `SEQ x x`). Le correzioni vanno al giro 5.
