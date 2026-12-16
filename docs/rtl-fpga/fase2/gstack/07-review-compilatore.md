@@ -31,7 +31,7 @@ circuiti a caso loro (k fino a 64, k dispari, L fino a 20, 3 disposizioni) e mem
 | # | Fonte | Rilievo | Azione |
 |---|---|---|---|
 | 1 | specialisti (INFORMATIONAL) | il campo `W` del file del programma era la memoria usata (per esempio 30.000), non la memoria del core della macchina (16.384 o 32.768, ISA §1 e §8): il file non diceva se servono 1 o 2 URAM | `'W': W_core` (`parole_per_core`); il modello controlla gli indirizzi contro W, che resta ≥ della memoria usata |
-| 2 | esterno (BASSO) | il testo di C1-bis diceva "per k ≤ 8 tutte le disposizioni (362.880)", il codice le prova tutte solo fino a 40.320 (`dividi.py:18`, `:150`) | testo di C1-bis corretto (su 3 × 3 tutte fino a k = 5) |
+| 2 | esterno (BASSO) | il testo di C1-bis diceva "per k ≤ 8 tutte le disposizioni (362.880)", il codice le prova tutte solo fino a 40.320 (`dividi.py:17`, `:165`) | testo di C1-bis corretto (corretto ancora nel giro 3) |
 | 3 | esterno (BASSO) | `test_compila_fase1.py` scriveva `'1 e 14'` per 16 e 32 core, ma se L = 1 falliva L = 14 non partiva | L = 1 e L = 14 provate ognuna da sola. **Dato nuovo (MISURATO):** `F_LARGO` con L = 1 sta in 32 core (100 cicli uguali, VCPL 21.393); con L = 14 a 32 core non sta (4.729 parole di programma). Conteggio ora 267 uguali e 11 che non stanno; `COMPILATORE.md` corretto ("non sta in 1-32 core" era vero solo per L = 14) |
 
 Il revisore esterno ha controllato anche la riga 50 di `REGISTRO-GSTACK.md` (legalizzazione) contro
@@ -39,3 +39,18 @@ Il revisore esterno ha controllato anche la riga 50 di `REGISTRO-GSTACK.md` (leg
 `risultati/compilatore.txt` e `m-gen.txt`): 11 prove, 29 guasti presi, fase 1 267 uguali e 11 che non stanno
 (tutti `F_LARGO`), M-GEN invariato (il file del programma passa da 282.121 a 282.122 byte per il campo W). Le
 correzioni vanno a un revisore nuovo (giro 3).
+
+## Giro 3 (passata completa sul diff `24b6735..13ff233`, specialisti e revisore esterno nuovo)
+Pre-Landing Review: **0 CRITICAL**, 2 INFORMATIONAL. Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI,
+1 BASSO. Rifatti da tutti e due: prove, guasti, fase 1 (uguale riga per riga, 267 + 11) e M-GEN (282.122 byte); in
+più 400 circuiti a caso con k = 3, 5, 6, 7, 9, 12 e L fino a 17, tutti uguali; `'W': W_core` controllato contro
+`modello_rif.py:157`, `:258`, `:422`, `:433`.
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | specialisti + esterno (BASSO) | C1-bis, corretto nel giro 2, era ancora sbagliato: il toro di k = 5 e 6 è 3 × 2 (720 disposizioni, tutte provate), non 3 × 3; tutte le disposizioni si provano fino a k = 6, non 5; e oltre si parte dalla disposizione in fila (`dividi.py:167`), non da una golosa; righe citate nel giro 2 sbagliate (17 e 165, non 18 e 150) | testo di C1-bis rifatto con i numeri del codice (k, NX × NY, disposizioni: 5-6 → 3 × 2, 720; 7 → 181.440; 8-9 → 362.880); righe corrette |
+| 2 | specialisti (INFORMATIONAL) | "(NOP lunghi spezzati)" scritto su ogni riga da 16 core in su, anche con VCPL 21.393 < 65.535 | scritto solo se un VCPL supera `NOP_MAX` |
+
+Dopo le correzioni (MISURATO, `risultati/compilatore.txt`): 11 prove, 29 guasti presi, fase 1 uguale a prima tranne
+l'etichetta tolta dalla riga di 32 core; M-GEN non cambia (codice del compilatore non toccato). Le correzioni vanno a un revisore nuovo
+(giro 4).

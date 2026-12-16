@@ -1,4 +1,4 @@
-# Compilatore dentro una FPGA: prove (MISURATO, 16/12/2026 05:05 UTC, codice 60fb002 + correzioni del giro 2 della review)
+# Compilatore dentro una FPGA: prove (MISURATO, 16/12/2026 05:16 UTC, codice 13ff233 + correzioni del giro 3 della review)
 
 $ venv/python test/test_compila.py
 test_compila: 11 prove passate
@@ -127,7 +127,7 @@ F_LARGO    k=8 L=14: non sta (core 0: 3486 registri, più di 2.048)
 F_LARGO    k=16 L= 1: non sta (core 3: 2211 registri, più di 2.048)
 F_LARGO    k=16 L=14: non sta (core 3: 2184 registri, più di 2.048)
 F_LARGO    k=32 L=14: non sta (programmi oltre 4096 parole: {(0, 0): 4729})
-F_LARGO    k=32: L=1: 100 cicli uguali, VCPL 21393 (NOP lunghi spezzati)
+F_LARGO    k=32: L=1: 100 cicli uguali, VCPL 21393
 F_LARGO    k=64: L=1: 100 cicli uguali, VCPL 20810; L=14: 20 cicli uguali, VCPL 281246 (NOP lunghi spezzati)
 F_DUE_ISTANZE k=1 L= 1: 100 cicli uguali, VCPL 10, parole max 10, invii 0, copie 0, registri max 9
 F_DUE_ISTANZE k=1 L=14: 100 cicli uguali, VCPL 57, parole max 13, invii 0, copie 0, registri max 9

@@ -99,8 +99,9 @@ core: W = il numero intero di URAM da 16.384 parole che contiene la memoria più
 
 **C1-bis. Posto dei pezzi sul toro.** KaHyPar non conosce la rete. Dopo la divisione, il pezzo i va sul core del toro
 che rende più piccola la somma, su tutti i valori mandati, dei salti h (pesati con il numero di valori fra due
-pezzi): si provano tutte le disposizioni quando sono al più 40.320 (su un toro 3 × 3 fino a k = 5: 15.120; k = 6, 7, 8 danno 60.480, 181.440, 362.880; cambio scritto in "Cambi"), oltre si parte da una disposizione golosa e si
-scambiano due pezzi finché la somma scende. È qualità, non correttezza: le prove girano anche con una disposizione a
+pezzi): si provano tutte le disposizioni quando sono al più 40.320 (fino a k = 6: toro 3 × 2, 720; da k = 7 il toro è 3 × 3
+e sono 181.440 o 362.880; cambio scritto in "Cambi"), oltre si parte dalla disposizione in fila (pezzo i sul core i)
+e si scambiano due pezzi finché la somma scende. È qualità, non correttezza: le prove girano anche con una disposizione a
 caso. Torus: NX = ⌈√k⌉, NY = ⌈k / NX⌉.
 
 **C2. Invii e copie.** Un valore usato in un core diverso dal suo produce un solo `SEND` per core di arrivo (non

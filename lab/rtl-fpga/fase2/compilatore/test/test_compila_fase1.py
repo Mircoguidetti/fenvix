@@ -50,7 +50,9 @@ def main():
                     if esiti:
                         righe.append(f'{nome:10s} k={k}: ' + '; '.join(
                             f'L={L}: {c} cicli uguali, VCPL {esiti[L]["vcpl"]}' for L, c in
-                            ((1, a.cicli), (14, min(a.cicli, 20))) if L in esiti) + ' (NOP lunghi spezzati)')
+                            ((1, a.cicli), (14, min(a.cicli, 20))) if L in esiti) +
+                            (' (NOP lunghi spezzati)' if any(e['vcpl'] > TC.COMP.NOP_MAX for e in esiti.values())
+                             else ''))
                     if len(esiti) == 2:
                         break
             print('\n'.join(r for r in righe if r.startswith(nome + ' ') or r.startswith(f'{nome:10s}')), flush=True)
