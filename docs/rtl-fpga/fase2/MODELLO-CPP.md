@@ -142,7 +142,7 @@ Tutte a 0 €.
      dell'`LST` dal secondo Vcycle con un indirizzo che cambia coi dati; uscita su un posto di arrivo dello scambio;
      nomi con NUL, surrogati e lettere accentate; sei caselle mancanti; un'istruzione di `isa.csv` che il modello non
      conosce; `SUBB` con prestito e operandi uguali; `LLD`/`LST` con base oltre W; LST di un Vcycle che non restano in volo nel
-     successivo; FSHR che legge prima b; registri `V` e `C` letti come la lista di modello_rif). Due giri: nel primo ogni prova gira con
+     successivo; FSHR che legge prima b; registri `V` e `C` letti come la lista di modello_rif nelle operazioni elencate in `_Core`: indice anche negativo o bool, fette in lettura, len, iterazione, index, count, in, ==; le altre, come `+`, `copy` o le fette in scrittura, non ci sono e nessun chiamante le usa). Due giri: nel primo ogni prova gira con
      modello_rif e con il C++ e i testi interi di tutti gli errori attesi devono essere uguali; nel secondo tutto
      nel modo veloce (`fnxm_solo_veloce`, solo per le prove), dove un errore atteso di una regola statica può
      mancare e tutto il resto deve essere uguale, testi interi degli errori compresi (revisione giro 5). Il secondo giro copre i programmi "scritti apposta per la

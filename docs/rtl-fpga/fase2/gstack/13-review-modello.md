@@ -127,3 +127,14 @@ correzioni 1-8 del giro 5 sono giuste e complete.
 | 2 | esterno (BASSO) | `m.V[fc]` del C++ ancora diverso dalla lista su fette, indice bool, `==` (False senza avviso), `index` | `_Core` è una `Sequence` con fette in lettura, bool, `==`, `index`, `count`, `in`; `prova_registri_come_la_lista` le prova sui due modelli; rifatti `test_doppio`, `test_fuzz 2000 5`, i guasti: passati |
 
 Le correzioni (solo testi e `veloce.py`) vanno a un revisore nuovo (rilettura breve).
+
+## Giro 7 (rilettura delle correzioni del giro 6, diff `2eaa107..a7921b1`; specialista con i 12 specialisti e revisore esterno nuovi)
+Pre-Landing Review: **0 CRITICAL**, 0 INFORMATIONAL. Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI, 1 BASSO.
+Rifatti da loro: `test_doppio` (38), fuzz (semi 5, 9 e 11), tutti gli 84 guasti, sha di `veloce.py` uguale a
+`modello-cpp.txt`, 26 operazioni su `m.V` confrontate fra i due modelli.
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | esterno (BASSO) | §6 diceva "registri letti come la lista", ma `+`, `*`, `<`, `copy`, `__index__`, `del`, `sort` danno errore nel C++ (nessun chiamante le usa) | testo di §6: "nelle operazioni elencate in `_Core`", con le altre dichiarate assenti. Solo testo: si rilegge nella revisione di fine fase 2 |
+
+Fine della revisione di T4: giri 2-7 puliti; tutti i rilievi provati corretti.
