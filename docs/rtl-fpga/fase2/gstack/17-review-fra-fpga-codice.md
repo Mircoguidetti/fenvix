@@ -51,3 +51,13 @@ grande a F = 8: 0 differenze.
 
 Prove dopo le correzioni (MISURATO): `test_compila_fpga.py 300 --fase1` uguale (102 casi della fase 1);
 `test_guasti_fpga.py` 23 su 23.
+
+## Giro 3 (sulle correzioni del giro 2, diff `0b86091..ba2e0e1`)
+A: **PULITO** (1 BASSO). B: **PULITO** (1 MEDIO, 1 BASSO). Revisore esterno nuovo: **PULITO** (0 rilievi). Rifatti da
+loro: prove (23 guasti su 23), tutta la tabella di §7 col codice di oggi (uguale), coerenza dei numeri del 64 core.
+
+| # | Fonte | Voto | Rilievo | Azione |
+|---|---|---|---|---|
+| 1 | B | MEDIO | §3 chiede il 64 core anche a F = 4 e un tentativo a F = 2; non fatti e tolti dal "NON verificato" | rimessi nel "NON verificato" e in §7, passano a T6 |
+| 2 | A | BASSO | la corsa del 64 core è partita col `compila_fpga.py` di `0b86091` (sha 8e95cc2c), non con lo sha scritto sopra | scritto nel file dei risultati (cambia solo il controllo `x:` morto) |
+| 3 | B | BASSO | "gli ultimi guasti": la guardia è a metà lista ed è presa perché KaHyPar cade | testo corretto |

@@ -42,8 +42,8 @@
   F > 1 (§7).
 - **Verificato dopo (MISURATO, §7):** il VCPL vero dopo la compilazione di ogni FPGA, sui Rocket piccolo e grande e
   sul PicoRV32.
-- **NON verificato:** il tempo dello scambio t_x (lo misura la fase 3a); il motivo del VCPL della FPGA 7 del Rocket a
-  64 core diviso e la sua corsa nel modello (§7: passa a T6).
+- **NON verificato:** il tempo dello scambio t_x (lo misura la fase 3a); Rocket a 64 core diviso: il motivo del VCPL della
+  FPGA 7 a F = 8, la corsa nel modello, F = 4 e il tentativo a F = 2 chiesti da §3 (§7: passano a T6).
 
 **Revisioni del piano:** giro 1: plan-eng-review completa (`gstack/14-plan-eng-review-fra-fpga.md`: 0 critici, 1 alto,
 2 medi, 4 bassi) e revisore esterno nuovo (NON PULITO, 1 alto: lo stesso rilievo 1). Giro 2: plan-eng-review
@@ -217,8 +217,9 @@ F = 1: nessun cambio di comportamento (X1 non si applica; `esporta` vuoto). Tutt
      all'interprete a ogni ciclo, e l'interprete sul FNX-IR con le letture anticipate uguale a quello sull'originale a
      ogni ciclo; programma di prova giusto (0xC0FFEE01, 0x2D13DE8) in tutte e 6. PicoRV32 con F = 2 col banco
      reattivo: 621.533 cicli uguali, firmware 'ok\n' (`risultati/fra-fpga.txt`).
-  4. `test_guasti_fpga.py`: 23 guasti, tutti presi (gli ultimi tolgono la guardia senza iperarchi, il controllo degli
-     ingressi `x:` e la DivisioneFpga data) (prima controlla che senza guasti le prove passino). Il guasto
+  4. `test_guasti_fpga.py`: 23 guasti, tutti presi (fra i nuovi: guardia senza iperarchi tolta, presa perché KaHyPar
+     cade con segmentation fault, cioè il caso che la guardia evita; controllo degli ingressi `x:` tolto; DivisioneFpga
+     data ignorata) (prima controlla che senza guasti le prove passino). Il guasto
      "peso delle copie ignorato" del piano non c'è: cambia la qualità della divisione, non il risultato, quindi nessuna
      prova di correttezza lo può prendere; la qualità la mostrano le misure.
   5. Misure: sotto e in `risultati/fra-fpga.txt`. **alfa** (peso di una parola scambiata contro un'operazione
@@ -234,7 +235,8 @@ F = 1: nessun cambio di comportamento (X1 non si applica; `esporta` vuoto). Tutt
      in 44 minuti (dividere 504 s, compilare 2.099 s) con picco 5.999 MiB: la memoria non viene dai k ma dalle 8 FPGA
      da circa 200.000 operazioni ciascuna. k = 256, operazioni 1,079 volte il chip, 34.959 parole scambiate, km1
      152.799. **VCPL 115.982, ma solo per la FPGA 7: le altre 7 sono fra 30.138 e 31.811** con lo stesso numero di
-     operazioni. Il motivo, il VCPL con F = 1, la riduzione della memoria e la corsa nel modello passano a T6 (Rocket a
+     operazioni. Il motivo, il VCPL con F = 1, F = 4 e il tentativo a F = 2 (chiesti da §3, non fatti), la riduzione della memoria
+     e la corsa nel modello passano a T6 (Rocket a
      64 core), con il Rocket a 32 core come piano B.
 - **Numeri (MISURATI, k uguale in ogni FPGA, scelto dalla regola di C5a; F = 1 da `risultati/modello-cpp.txt`):**
   | chip | F = 1 | F = 2 | F = 4 | F = 8 |

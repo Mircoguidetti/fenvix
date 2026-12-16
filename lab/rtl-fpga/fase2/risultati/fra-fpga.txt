@@ -109,6 +109,7 @@ senza hash: corri: 26000 Vcycle in 40.078 s (648.7 Vcycle/s), VCPL 2174, 256 cor
 programma di prova (memoria MMIO del modello C++ all'ultimo ciclo): segno di fine 0xc0ffee01 (atteso 0xc0ffee01), valore di controllo 0x2d13de8 (atteso 0x2d13de8): giusto
 uscita 0
 ### Rocket a 64 core, F = 8, k dalla regola (venv/python analisi/misura_fra_fpga.py /tmp/misura_core/64/rocket.fnx 8, ulimit -v 7000000; macchina con altre corse insieme)
+# partita prima del giro 2, con compila_fpga.py sha 8e95cc2c (versione 0b86091): rispetto agli sha sopra cambia solo il controllo x: in pezzo, che con un ingresso valido non si raggiunge
 # /tmp/misura_core/64/rocket.fnx (sha 0875822c8ec822c9)
 F=8, alfa 1.0: k 256, VCPL 115982 (per FPGA [30197, 30260, 30138, 30270, 30328, 31811, 30163, 115982]); operazioni 1517711, con le letture anticipate 1519751 (259 letture anticipate su 1457); per FPGA [210162, 200347, 210232, 199094, 210299, 199379, 196342, 211736], totale 1637591 = 1.079 x il chip; vertice più grande 58516; km1 152799; divisione kahypar; parole scambiate 34959, coppia più carica [((5, 7), 2408)]; tempi {anticipa: 19 s, dividi: 504 s, compila: 2099 s}; in tutto 2623 s, picco 5999 MiB
 uscita 0
