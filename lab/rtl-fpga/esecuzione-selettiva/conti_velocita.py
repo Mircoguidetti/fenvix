@@ -25,7 +25,11 @@ COPIA_D = Fr("1.0381")
 # Rocket 64 core k=4: 13 (k=8 non misurato) - fase1/risultati/divisore-rocket-*.txt. Lo squilibrio 2,159 è misurato
 # solo su Rocket grande e si usa anche per gli altri casi (STIMATO).
 CASI = [("conto vecchio, lavoro diviso alla perfezione", 1, Fr(1)),
-        ("alternativa D (RepCut, un solo scambio)", 1, COPIA_D)] + \
+        ("alternativa D (RepCut, un solo scambio)", 1, COPIA_D),
+        # D MISURATO con copia_d.py, M2 peso diviso, k=8: squilibrio = carico massimo / (carico senza copie / 8), la
+        # logica copiata è già dentro il carico (risultati/copia_d_rocket_*.txt)
+        ("D misurato, Rocket grande", 1, Fr(5572) / (Fr(32565 + 1917 + 87) / 8)),
+        ("D misurato, Rocket piccolo", 1, Fr(2487) / (Fr(12477 + 719 + 41) / 8))] + \
        [(f"{n} giri, squilibrio per giro", n, SQUILIBRIO_GIRI) for n in (5, 6, 7, 13)] + \
        [(f"{n} giri, se una divisione bilanciasse ogni giro", n, Fr(1)) for n in (5, 6, 7, 13)]
 
@@ -40,12 +44,22 @@ def modo2(g, n, s, q):
     return 1 / (1 / f_calcolo + n / f_scambio) / VERILATOR_KHZ
 
 
-print(f"squilibrio per giro {float(SQUILIBRIO_GIRI):.3f}")
+print(f"squilibrio per giro {float(SQUILIBRIO_GIRI):.3f}; nei casi D si usa solo il guadagno selettivo 1,000 (senza giri non aiuta, revisore giro 4)")
 for nome, n, q in CASI:
-    for g in (Fr(1), Fr("1.172"), Fr("1.372")):
+    for g in ((Fr(1),) if "D" in nome.split(",")[0].split() else (Fr(1), Fr("1.172"), Fr("1.372"))):
         r = []
         for s in (2, 10):
             a, b = modo1(g, n, s, q), modo2(g, n, s, q)
             assert abs(a - b) < Fr(1, 10**9)
             r.append(f"{float(a):.2f}x")
         print(f"{nome}; guadagno selettivo {float(g):.3f}x: {r[0]} con 2 us, {r[1]} con 10 us (due modi uguali)")
+
+# Squilibrio massimo di D per restare a 3x Verilator: modo 1 risolto per q, modo 2 per ricerca binaria.
+for s in (2, 10):
+    q1 = (1000 / (3 * VERILATOR_KHZ) - s) / CALCOLO_US
+    lo, hi = Fr(1, 10), Fr(10)
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if modo2(Fr(1), 1, s, mid) > 3 else (lo, mid)
+    assert abs(q1 - lo) < Fr(1, 10**6)
+    print(f"D: per stare a 3x con {s} us lo squilibrio q deve essere al massimo {float(q1):.3f} (due modi uguali)")
