@@ -13,8 +13,9 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
     per parole di programma o per registri;
   - `test_guasti_compila.py`: 29 guasti messi apposta in `dividi.py`, `calendario.py`, `compila.py`, tutti presi;
   - `test_compila_fase1.py`: i 34 casi della fase 1 × 8 combinazioni (k = 1, 2, 4, 8; L = 1, 14), 100 cicli, tutti
-    uguali all'interprete (266 compilazioni); `F_LARGO` (registro da 20.000 bit) non sta in 1-32 core per registri o
-    parole di programma e sta in 64 (100 cicli con L = 1, 20 con L = 14, VCPL 281.246);
+    uguali all'interprete (267 compilazioni, ognuna provata da sola); `F_LARGO` (registro da 20.000 bit) non sta in
+    1-16 core per registri, sta in 32 core con L = 1 (VCPL 21.393) ma non con L = 14 (4.729 parole di programma), e sta
+    in 64 con L = 1 e 14 (100 cicli con L = 1, 20 con L = 14, VCPL 281.246);
   - **M-GEN:** Rocket piccolo in 8 core (toro 3 × 3), 300 cicli uguali all'interprete con il programma scritto su
     file e riletto, VCPL 7.729 cicli contro il minimo del cammino critico 7.658 (1,009), parole di programma per core
     al più 2.785 (di cui 188 `NOP`), 210 invii, 31 copie dello stato, al più 839 registri, compilazione 1,2 s.
@@ -98,7 +99,7 @@ core: W = il numero intero di URAM da 16.384 parole che contiene la memoria più
 
 **C1-bis. Posto dei pezzi sul toro.** KaHyPar non conosce la rete. Dopo la divisione, il pezzo i va sul core del toro
 che rende più piccola la somma, su tutti i valori mandati, dei salti h (pesati con il numero di valori fra due
-pezzi): per k ≤ 8 si provano tutte le disposizioni (al più 9!/1! = 362.880 per k = 8 su un toro 3 × 3), oltre si parte da una disposizione golosa e si
+pezzi): si provano tutte le disposizioni quando sono al più 40.320 (su un toro 3 × 3 fino a k = 5: 15.120; k = 6, 7, 8 danno 60.480, 181.440, 362.880; cambio scritto in "Cambi"), oltre si parte da una disposizione golosa e si
 scambiano due pezzi finché la somma scende. È qualità, non correttezza: le prove girano anche con una disposizione a
 caso. Torus: NX = ⌈√k⌉, NY = ⌈k / NX⌉.
 

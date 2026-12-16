@@ -114,7 +114,7 @@ def compila_k(W, k, L=14, tab=None, disposizione='migliore'):
         ingressi[d['nome']] = {'w': d['w'], 'parole': [[[0, c, Pn.reg[(c, x)]] for c in sorted(Pn.ingr)
                                                         if x in Pn.ingr[c]] for x in d['parole']]}
     uscite = {n: {'w': w, 'parole': [posto(Pn.posto_uscita[x], x) for x in xs]} for n, w, xs in W.uscite}
-    doc = {'isa': 1, 'F': 1, 'NX': div.NX, 'NY': div.NY, 'R': R, 'W': max(max(uso.values(), default=1), 1),
+    doc = {'isa': 1, 'F': 1, 'NX': div.NX, 'NY': div.NY, 'R': R, 'W': W_core,
            'P': P_MAX, 'L': L, 'vcpl': Pn.vcpl,
            'core': [{'fpga': 0, 'core': c, 'init': sorted([r, v] for r, v in init[c].items()), 'tabella': [0] * 32}
                     for c in sorted(cores)],

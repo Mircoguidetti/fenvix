@@ -22,3 +22,20 @@ a 64, tutti uguali all'interprete). Revisore esterno: **PULITO**, 0 CRITICI, 0 A
 Dopo le correzioni (MISURATO, `fase2/risultati/compilatore.txt` e `m-gen.txt`): 11 prove passate, 29 guasti tutti
 presi, 34 casi della fase 1 (266 compilazioni uguali, 10 di `F_LARGO` che non stanno, attese); M-GEN invariato
 (k = 8, VCPL 7.729, 300 cicli uguali). Le correzioni vanno a un revisore nuovo (giro 2).
+
+## Giro 2 (passata completa sul diff `24b6735..60fb002`, specialisti e revisore esterno nuovo)
+Pre-Landing Review: **0 CRITICAL**, 1 INFORMATIONAL. Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI,
+2 BASSI. Rifatti da tutti e due: prove, guasti, fase 1 (uguale riga per riga) e M-GEN; in più 400 + 800 + 1.350
+circuiti a caso loro (k fino a 64, k dispari, L fino a 20, 3 disposizioni) e memorie da 1 o 2 URAM, 0 differenze.
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | specialisti (INFORMATIONAL) | il campo `W` del file del programma era la memoria usata (per esempio 30.000), non la memoria del core della macchina (16.384 o 32.768, ISA §1 e §8): il file non diceva se servono 1 o 2 URAM | `'W': W_core` (`parole_per_core`); il modello controlla gli indirizzi contro W, che resta ≥ della memoria usata |
+| 2 | esterno (BASSO) | il testo di C1-bis diceva "per k ≤ 8 tutte le disposizioni (362.880)", il codice le prova tutte solo fino a 40.320 (`dividi.py:18`, `:150`) | testo di C1-bis corretto (su 3 × 3 tutte fino a k = 5) |
+| 3 | esterno (BASSO) | `test_compila_fase1.py` scriveva `'1 e 14'` per 16 e 32 core, ma se L = 1 falliva L = 14 non partiva | L = 1 e L = 14 provate ognuna da sola. **Dato nuovo (MISURATO):** `F_LARGO` con L = 1 sta in 32 core (100 cicli uguali, VCPL 21.393); con L = 14 a 32 core non sta (4.729 parole di programma). Conteggio ora 267 uguali e 11 che non stanno; `COMPILATORE.md` corretto ("non sta in 1-32 core" era vero solo per L = 14) |
+
+Il revisore esterno ha controllato anche la riga 50 di `REGISTRO-GSTACK.md` (legalizzazione) contro
+`risultati/legalizzazione.txt`: torna (8 prove, 62 guasti, 33 casi). Dopo le correzioni (MISURATO,
+`risultati/compilatore.txt` e `m-gen.txt`): 11 prove, 29 guasti presi, fase 1 267 uguali e 11 che non stanno
+(tutti `F_LARGO`), M-GEN invariato (il file del programma passa da 282.121 a 282.122 byte per il campo W). Le
+correzioni vanno a un revisore nuovo (giro 3).

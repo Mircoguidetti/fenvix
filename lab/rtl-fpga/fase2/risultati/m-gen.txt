@@ -1,10 +1,10 @@
-# M-GEN (MISURATO, 16/12/2026 04:57 UTC, codice ad0c263 + correzioni del giro 1): $ venv/python compilatore/mgen.py /tmp/rifai/piccolo/rocket.fnx --cicli 300   (FNX-IR della fase 1 rifatto il 16/12)
+# M-GEN (MISURATO, 16/12/2026 05:08 UTC, codice 60fb002 + correzioni del giro 2): $ venv/python compilatore/mgen.py /tmp/rifai/piccolo/rocket.fnx --cicli 300   (FNX-IR della fase 1 rifatto il 16/12)
 chip /tmp/rifai/piccolo/rocket.fnx, sha256 2c58738f9f454910, L = 14, 300 cicli
-legalizzazione: 14252 operazioni FNX-IR -> 20938 istruzioni FNX-W, 0.2 s
-compilazione: k = 8 (toro 3 x 3), k scartati [(1, 'in media più di 4096 istruzioni per core'), (2, 'in media più di 4096 istruzioni per core'), (4, 'in media più di 4096 istruzioni per core')], KaHyPar km1 241 in 0.9 s, in tutto 1.2 s
+legalizzazione: 14252 operazioni FNX-IR -> 20938 istruzioni FNX-W, 0.1 s
+compilazione: k = 8 (toro 3 x 3), k scartati [(1, 'in media più di 4096 istruzioni per core'), (2, 'in media più di 4096 istruzioni per core'), (4, 'in media più di 4096 istruzioni per core')], KaHyPar km1 241 in 0.8 s, in tutto 1.2 s
 VCPL 7729 cicli del core; minimo del cammino critico 7658 (547 istruzioni x L), rapporto 1.009
 parole di programma per core: max 2785, min 2612, in tutto 21419; di cui NOP: max 188, in tutto 437
 invii 210, copie dello stato 31, scritture del padrone 876; registri per core max 839
-file del programma: 282121 byte (JSON + binario), riletto con da_file
-300 cicli uguali all'interprete (uscite, registri, memorie; copie controllate dal modello), 12.5 s
+file del programma: 282122 byte (JSON + binario), riletto con da_file
+300 cicli uguali all'interprete (uscite, registri, memorie; copie controllate dal modello), 12.6 s
 memoria massima del processo: 0.14 GB

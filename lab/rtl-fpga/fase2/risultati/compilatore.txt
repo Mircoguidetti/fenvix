@@ -1,4 +1,4 @@
-# Compilatore dentro una FPGA: prove (MISURATO, 16/12/2026 04:53 UTC, codice ad0c263 + correzioni del giro 1 della review)
+# Compilatore dentro una FPGA: prove (MISURATO, 16/12/2026 05:05 UTC, codice 60fb002 + correzioni del giro 2 della review)
 
 $ venv/python test/test_compila.py
 test_compila: 11 prove passate
@@ -124,9 +124,11 @@ F_LARGO    k=4 L= 1: non sta (core 0: 5638 registri, più di 2.048)
 F_LARGO    k=4 L=14: non sta (core 0: 5638 registri, più di 2.048)
 F_LARGO    k=8 L= 1: non sta (core 0: 3378 registri, più di 2.048)
 F_LARGO    k=8 L=14: non sta (core 0: 3486 registri, più di 2.048)
-F_LARGO    k=16: non sta (core 3: 2211 registri, più di 2.048)
-F_LARGO    k=32: non sta (programmi oltre 4096 parole: {(0, 0): 4729})
-F_LARGO    k=64 L= 1: 100 cicli uguali, VCPL 20810; L=14: 20 cicli uguali, VCPL 281246 (NOP lunghi spezzati)
+F_LARGO    k=16 L= 1: non sta (core 3: 2211 registri, più di 2.048)
+F_LARGO    k=16 L=14: non sta (core 3: 2184 registri, più di 2.048)
+F_LARGO    k=32 L=14: non sta (programmi oltre 4096 parole: {(0, 0): 4729})
+F_LARGO    k=32: L=1: 100 cicli uguali, VCPL 21393 (NOP lunghi spezzati)
+F_LARGO    k=64: L=1: 100 cicli uguali, VCPL 20810; L=14: 20 cicli uguali, VCPL 281246 (NOP lunghi spezzati)
 F_DUE_ISTANZE k=1 L= 1: 100 cicli uguali, VCPL 10, parole max 10, invii 0, copie 0, registri max 9
 F_DUE_ISTANZE k=1 L=14: 100 cicli uguali, VCPL 57, parole max 13, invii 0, copie 0, registri max 9
 F_DUE_ISTANZE k=2 L= 1: 100 cicli uguali, VCPL 5, parole max 5, invii 0, copie 0, registri max 5
@@ -311,4 +313,4 @@ t128       k=4 L= 1: 100 cicli uguali, VCPL 390, parole max 240, invii 17, copie
 t128       k=4 L=14: 100 cicli uguali, VCPL 1872, parole max 307, invii 17, copie 0, registri max 134
 t128       k=8 L= 1: 100 cicli uguali, VCPL 201, parole max 130, invii 37, copie 0, registri max 79
 t128       k=8 L=14: 100 cicli uguali, VCPL 1907, parole max 168, invii 37, copie 0, registri max 77
-test_compila_fase1: 34 casi, 266 compilazioni uguali all'interprete, 10 che non stanno in k core: [('F_LARGO', 1, 1), ('F_LARGO', 1, 14), ('F_LARGO', 2, 1), ('F_LARGO', 2, 14), ('F_LARGO', 4, 1), ('F_LARGO', 4, 14), ('F_LARGO', 8, 1), ('F_LARGO', 8, 14), ('F_LARGO', 16, '1 e 14'), ('F_LARGO', 32, '1 e 14')]
+test_compila_fase1: 34 casi, 267 compilazioni uguali all'interprete, 11 che non stanno in k core: [('F_LARGO', 1, 1), ('F_LARGO', 1, 14), ('F_LARGO', 2, 1), ('F_LARGO', 2, 14), ('F_LARGO', 4, 1), ('F_LARGO', 4, 14), ('F_LARGO', 8, 1), ('F_LARGO', 8, 14), ('F_LARGO', 16, 1), ('F_LARGO', 16, 14), ('F_LARGO', 32, 14)]

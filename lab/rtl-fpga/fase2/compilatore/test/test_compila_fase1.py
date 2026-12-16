@@ -39,17 +39,20 @@ def main():
                              f'copie {info["copie"]}, registri max {max(info["registri"].values(), default=0)}')
             if all((nome, k, L) in non_stanno for k, L in TC.COMBINAZIONI):   # si prova con più core
                 for k in (16, 32, 64):
-                    try:
-                        _W, doc, info = TC.confronta(f, k, 1, cicli=a.cicli, ingressi=TCF.casuali(f, j))
-                        _W, doc, info14 = TC.confronta(f, k, 14, cicli=min(a.cicli, 20), ingressi=TCF.casuali(f, j))
-                    except (TC.COMP.ErroreCompila, TC.COMP.ErroreCalendario, TC.COMP.ErroreDividi) as e:
-                        righe.append(f'{nome:10s} k={k}: non sta ({str(e)[:90]})')
-                        non_stanno.append((nome, k, '1 e 14'))
-                        continue
-                    uguali += 2
-                    righe.append(f'{nome:10s} k={k} L= 1: {a.cicli} cicli uguali, VCPL {info["vcpl"]}; L=14: '
-                                 f'{min(a.cicli, 20)} cicli uguali, VCPL {info14["vcpl"]} (NOP lunghi spezzati)')
-                    break
+                    esiti = {}
+                    for L, cicli in ((1, a.cicli), (14, min(a.cicli, 20))):     # ognuna provata da sola
+                        try:
+                            _W, doc, esiti[L] = TC.confronta(f, k, L, cicli=cicli, ingressi=TCF.casuali(f, j))
+                        except (TC.COMP.ErroreCompila, TC.COMP.ErroreCalendario, TC.COMP.ErroreDividi) as e:
+                            righe.append(f'{nome:10s} k={k} L={L:2d}: non sta ({str(e)[:90]})')
+                            non_stanno.append((nome, k, L))
+                    uguali += len(esiti)
+                    if esiti:
+                        righe.append(f'{nome:10s} k={k}: ' + '; '.join(
+                            f'L={L}: {c} cicli uguali, VCPL {esiti[L]["vcpl"]}' for L, c in
+                            ((1, a.cicli), (14, min(a.cicli, 20))) if L in esiti) + ' (NOP lunghi spezzati)')
+                    if len(esiti) == 2:
+                        break
             print('\n'.join(r for r in righe if r.startswith(nome + ' ') or r.startswith(f'{nome:10s}')), flush=True)
     casi_mai = {n for n, _f in casi} - {r.split()[0] for r in righe if 'uguali' in r}  # nessun k: ferma
     if casi_mai:
