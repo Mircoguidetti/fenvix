@@ -185,7 +185,7 @@ di Rocket.
 **Ipotesi ancora aperte.**
 - Lo scambio costa 2-10 µs qualunque sia la sua dimensione, mentre qui sono circa 14.000 bit per ciclo.
 - Il lavoro si divide alla perfezione fra i core dentro ogni FPGA.
-- Il carico conta ogni operazione, registro e memoria come 1, senza larghezza: la memoria copiata (33,6% dei bit su
+- Il carico conta ogni operazione, registro e memoria come 1, senza larghezza: la memoria copiata (33,6% di bit in più su
   Rocket grande) non pesa su q, ma occupa spazio nell'FPGA.
 - Il Rocket a 32 core non è stato misurato: le maschere dei coni costerebbero circa 7 GB (STIMATO dal revisore),
   vicino al tetto della macchina.
