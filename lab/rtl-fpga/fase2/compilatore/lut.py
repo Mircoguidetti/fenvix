@@ -131,7 +131,12 @@ def tavola(W, prod, radice, foglie):
 
 
 def fondi(W, voci=VOCI):
+    """voci: quante classi tenere (al più 32, la tabella resta sempre di 32 voci: le prove usano meno voci)."""
+    if not 1 <= voci <= VOCI:
+        raise ValueError(f'voci = {voci}: la tabella dei core ha {VOCI} voci (ISA §1)')
     I = W.istr
+    if hasattr(W, 'tabella') or any(d['nome'] == 'LUT' for d in I):   # una seconda passata riscriverebbe la tabella
+        raise ValueError('FNX-W già fuso in LUT: fondi si fa una volta sola')       # e le LUT vecchie cambierebbero
     prod = {d['rd']: k for k, d in enumerate(I) if d['rd'] is not None}
     coni = trova_coni(W)
     scelta = {}                                  # radice -> (classe, ordine delle foglie in a, b, c, d)

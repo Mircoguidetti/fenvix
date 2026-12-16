@@ -400,6 +400,21 @@ def _lut(W):
     return [d for d in W.istr if d['nome'] == 'LUT']
 
 
+def _controlla_origine(W, W2):
+    # W2.origine rifatta come in togli_inutili: ogni istruzione al suo posto, i valori tolti a None, il resto uguale
+    for j, d in enumerate(W2.istr):
+        if d['rd'] is not None:
+            assert W2.origine[d['rd']] == ('istr', j), (d, W2.origine[d['rd']])
+    scritti = {d['rd'] for d in W2.istr}
+    for v, o in enumerate(W2.origine):
+        if o is not None and o[0] == 'istr':
+            assert v in scritti, (v, o)
+        elif W.origine[v] is None or W.origine[v][0] != 'istr':
+            assert o == W.origine[v], (v, o, W.origine[v])
+    tolti = {d['rd'] for d in W.istr} - scritti
+    assert all(W2.origine[v] is None for v in tolti), tolti
+
+
 def prova_lut_diretta():
     # C5: casi scelti; ognuno compilato con la LUT ed eseguito nel modello contro l'interprete
     def fai(costruisci, k=2):
@@ -409,6 +424,7 @@ def prova_lut_diretta():
         prima = W.testo()
         W2, info = LT.fondi(W)
         assert W.testo() == prima, 'fondi ha cambiato l\'FNX-W di chi chiama'
+        _controlla_origine(W, W2)
         confronta(f, k, 3, lut=True)
         confronta(f, 1, 14, lut=True)
         return W, W2, info
@@ -475,6 +491,29 @@ def prova_lut_diretta():
     assert LT.trova_coni(Wr) == {}, LT.trova_coni(Wr)
     Wr.istr[2]['c'] = a                             # senza riporto letto lo stesso cono si fonde
     assert list(LT.trova_coni(Wr)) == [1], LT.trova_coni(Wr)
+    Wr.istr[2] = {'nome': 'SUBB', 'rd': s_, 'a': a, 'b': b, 'c': u}     # lo stesso con SUBB e con GETC
+    assert LT.trova_coni(Wr) == {}, LT.trova_coni(Wr)
+    Wr.istr[2] = {'nome': 'GETC', 'rd': s_, 'a': u}
+    assert LT.trova_coni(Wr) == {}, LT.trova_coni(Wr)
+    # si tengono le classi che tolgono più istruzioni, non quelle con più coni: con una voce sola, un cono che toglie
+    # 3 istruzioni vince su due coni di un'altra classe che ne tolgono 1 ciascuno
+    f = T.nuovo()
+    a, b, c, d = (ing(f, n) for n in 'abcd')
+    x = f.op('and', 16, [f.op('xor', 16, [f.op('or', 16, [f.op('and', 16, [a, b]), c]), d]), a])
+    f.uscita('x', x)
+    for n in range(2):
+        p, q, r_ = (ing(f, f'{m}{n}') for m in 'pqr')
+        f.uscita(f'y{n}', f.op('or', 16, [f.op('and', 16, [p, q]), r_]))
+    W = T.LEG.legalizza(f)
+    W2, info = LT.fondi(W, voci=1)
+    assert (info['classi'], info['istruzioni_tolte']) == (2, 3), info
+    _controlla_origine(W, W2)
+    for sbagliato in (lambda: LT.fondi(W2), lambda: LT.fondi(W, voci=33)):   # seconda passata, tabella più lunga
+        try:
+            sbagliato()
+        except ValueError:
+            continue
+        raise AssertionError('fondi doveva fermarsi')
 
 
 def _molte_classi(f, ripeti=None):
@@ -495,8 +534,10 @@ def prova_lut_32_classi():
     # più di 32 classi: si tengono le 32 che tolgono più istruzioni, una tabella da 32 voci per tutti i core
     f = T.nuovo()
     lista = _molte_classi(f)
-    W2, info = LT.fondi(T.LEG.legalizza(f))
+    W = T.LEG.legalizza(f)
+    W2, info = LT.fondi(W)
     assert (info['classi'], info['classi_usate'], len(W2.tabella)) == (54, 32, 32), info
+    _controlla_origine(W, W2)
     radice = {nome: xs[0] for nome, _w, xs in W2.uscite}
     tipo = {d['rd']: d['nome'] for d in W2.istr}
     fuori = [n for n in range(len(lista)) if tipo[radice[f'o{n}']] != 'LUT']
