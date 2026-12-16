@@ -1,4 +1,4 @@
-# Contratto ISA del motore, versione 1 (bozza del 16/12/2026, prima della plan-eng-review)
+# Contratto ISA del motore, versione 1 (16/12/2026, dopo la plan-eng-review: rapporto `fase2/gstack/02-plan-eng-review-isa.md`)
 
 - Padrone: thread della fase 2 (PROGETTO-fase2, T1). Ogni cambio alza la versione (`isa 1` nella prima riga di un
   programma) e il padrone avvisa i thread che la usano (fase 3: core vero su FPGA).
@@ -8,7 +8,7 @@
   `lab/rtl-fpga/fase2/motore/modello_rif.py` (modello Python di riferimento, ciclo del core per ciclo del core).
 
 ## Cosa ha verificato / cosa NON ha verificato
-- Verificato: niente ancora in questa bozza; la sezione si aggiorna quando ci sono le prove (`motore/test/`).
+- Verificato con prove del codice: niente ancora (le prove del modello di riferimento, `motore/test/`, aggiornano questa sezione); verificati solo i conteggi MISURATI sotto.
 - RIPORTATO (Manticore, arXiv 2301.09413, letto il 16/12): parola di 16 bit con riporto, 2.048 registri, pipeline di
   14 stadi senza blocchi, 32 funzioni a 4 ingressi da tabella, 4.096 istruzioni per core, rete a toro 2D, modello
   BSP statico (PROGETTO-fase2, sezione in cima). La larghezza dell'istruzione (64 bit) e la codifica sono scelte
@@ -120,7 +120,8 @@ Differenze da Manticore, e perché:
 ## 5. Scambio fra FPGA (`XSEND`)
 
 - Ogni FPGA ha caselle di uscita numerate. `XSEND #slot, a` emesso al ciclo t mette V[a] nella casella al ciclo t + L.
-  Ogni casella si scrive esattamente una volta per Vcycle (zero o due volte: errore).
+  Le caselle di una FPGA sono quelle che compaiono nella tabella `scambi` (§8). Ogni casella si scrive esattamente una
+  volta per Vcycle (zero o due volte: errore); un `XSEND` verso una casella che non è nella tabella è un errore.
 - La **tabella degli scambi** (nel programma) dice, per ogni (FPGA, casella), dove va il valore: una lista di
   (FPGA, core, registro). L'host consegna tutti i valori fra due Vcycle (§2 passo 4), con C = 0.
 - Un registro che riceve uno scambio contiene un valore del ciclo RTL prima (registro RTL o lettura anticipata, T2).

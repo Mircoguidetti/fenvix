@@ -204,3 +204,9 @@ Sequential implementation, no parallelization opportunity.
 - **VERDICT:** Eng review con rilievi tutti risolti nel contratto; pronto per il codice dopo il giro 2 PULITO.
 
 NO UNRESOLVED DECISIONS
+
+### Revisore esterno, giro 2 (istanza nuova, solo file e domanda): PULITO, 0 CRITICI, 0 ALTI, 3 BASSI
+Ha controllato con un suo programma la codifica (nessuna sovrapposizione, larghezze come §7), rifatto i conteggi
+MISURATI e la traduzione di ogni operazione FNX-IR. Bassi corretti: intestazione e "Verificato" di ISA.md aggiornati;
+PROGETTO-fase2 T1 allineato (niente `PRED` né `SLEEP`); `XSEND` verso una casella fuori da `scambi` è un errore.
+Le correzioni le rilegge il revisore del passo seguente (modello di riferimento), insieme al codice.

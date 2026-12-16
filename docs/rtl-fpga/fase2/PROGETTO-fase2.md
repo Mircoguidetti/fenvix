@@ -49,10 +49,10 @@ Un core come Manticore, perché è l'unico motore a processori su FPGA con numer
 - istruzioni: `SET` (costante), `ADD`/`ADDC`/`SUB`/`SUBB` (con riporto e prestito, per le somme larghe), `MUL` (16 × 16,
   parte bassa e alta), `AND`/`OR`/`XOR`, `SHL`/`SHR`/`SRA` di una quantità costante, `SLICE` (bit da posizione
   costante), `SEQ`/`SLTU`/`SLTS`, `MUX`, `LUT` (funzione a 4 ingressi da tabella, 32 per core), `LLD`/`LST`
-  (memoria locale, `LST` con predicato), `PRED`, `SEND` (valore in un registro di un altro core della stessa FPGA: arriva dopo un numero di cicli del core
+  (memoria locale, `LST` con predicato come operando: niente `PRED`, vedi `contratti/ISA.md`), `FSHR`, `GETC`, `SEND` (valore in un registro di un altro core della stessa FPGA: arriva dopo un numero di cicli del core
   che il compilatore conosce dalla rete, e il compilatore garantisce che quel registro non sia letto prima né scritto
   nello stesso ciclo da altro), `XSEND` (valore per un'altra FPGA, raccolto per lo scambio di fine ciclo e leggibile
-  dal ciclo RTL dopo), `NOP`/`SLEEP`.
+  dal ciclo RTL dopo), `NOP #n` (niente `SLEEP`). Il contratto completo è `contratti/ISA.md` v1 (rapporto gstack 02).
   Gli spostamenti di quantità variabile, le moltiplicazioni larghe e le divisioni il compilatore le scompone;
 - memoria locale per core: parametro, la stessa per tutti i core; v1 usa il numero intero di URAM (da 32 KiB) che
   contiene la memoria più grande del chip, almeno 1: Rocket piccolo (la più grande 8 KiB) e PicoRV32 (in FNX-IR
