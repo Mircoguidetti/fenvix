@@ -54,3 +54,15 @@ più 400 circuiti a caso con k = 3, 5, 6, 7, 9, 12 e L fino a 17, tutti uguali; 
 Dopo le correzioni (MISURATO, `risultati/compilatore.txt`): 11 prove, 29 guasti presi, fase 1 uguale a prima tranne
 l'etichetta tolta dalla riga di 32 core; M-GEN non cambia (codice del compilatore non toccato). Le correzioni vanno a un revisore nuovo
 (giro 4).
+
+## Giro 4 (passata completa sul diff `13ff233..fa4cdfa`, specialisti e revisore esterno nuovo)
+Pre-Landing Review: **0 CRITICAL**, 2 INFORMATIONAL. Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI,
+1 BASSO. Rifatti: le tre prove (file dei risultati identico); conteggio dei `NOP` di `F_LARGO` (a 64 core con
+L = 14, 92 `NOP` da 65.535: l'etichetta è giusta; a 32 core il `NOP` più lungo è 16.373).
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | specialisti (INFORMATIONAL) | "fino a k = 6: toro 3 × 2, 720" si leggeva come se valesse per ogni k ≤ 6 (k = 2 è 2 × 1, k = 3-4 è 2 × 2) | C1-bis elenca toro e disposizioni per ogni k fino a 9 |
+| 2 | specialisti + esterno (BASSO) | la ricerca locale non fa solo scambi: sposta anche un pezzo su un core libero (`dividi.py:173-178`) | C1-bis e "Cambi" descrivono le due mosse |
+
+Le correzioni sono solo testo; vanno a un revisore nuovo (giro 5).

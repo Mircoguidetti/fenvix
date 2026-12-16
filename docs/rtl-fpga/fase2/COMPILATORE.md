@@ -24,7 +24,8 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
     circa 2.549 (le istruzioni sono fitte, i buchi pochi). Ora si salta un k solo se le istruzioni in media per core
     superano P (allora nessuna divisione sta). Con il filtro vecchio M-GEN usava 16 core invece di 8;
   - le disposizioni sul toro si provano tutte solo fino a 40.320 (per k = 8 su 3 × 3 sono 362.880: troppo lento per
-    le prove, che compilano migliaia di volte); oltre, scambi a coppie;
+    le prove, che compilano migliaia di volte); oltre, ricerca locale da quella in fila (scambi a coppie e
+    spostamenti su core liberi, C1-bis);
   - un buco più lungo di 65.535 cicli prende più `NOP` (il campo `#n` è da 16 bit): trovato da `F_LARGO`;
   - KaHyPar 1.3.7 si ferma con un segmentation fault quando non ci sono iperarchi (trovato da un circuito a caso con
     3 istruzioni indipendenti e k = 2): allora la divisione si fa a mano, bilanciando i pesi;
@@ -99,9 +100,11 @@ core: W = il numero intero di URAM da 16.384 parole che contiene la memoria più
 
 **C1-bis. Posto dei pezzi sul toro.** KaHyPar non conosce la rete. Dopo la divisione, il pezzo i va sul core del toro
 che rende più piccola la somma, su tutti i valori mandati, dei salti h (pesati con il numero di valori fra due
-pezzi): si provano tutte le disposizioni quando sono al più 40.320 (fino a k = 6: toro 3 × 2, 720; da k = 7 il toro è 3 × 3
-e sono 181.440 o 362.880; cambio scritto in "Cambi"), oltre si parte dalla disposizione in fila (pezzo i sul core i)
-e si scambiano due pezzi finché la somma scende. È qualità, non correttezza: le prove girano anche con una disposizione a
+pezzi): si provano tutte le disposizioni quando sono al più 40.320 (tori e disposizioni: k = 2 → 2 × 1, 2; k = 3-4 → 2 × 2,
+24; k = 5-6 → 3 × 2, 720; k = 7 → 3 × 3, 181.440; k = 8-9 → 3 × 3, 362.880; quindi tutte fino a k = 6; cambio scritto
+in "Cambi"), oltre si parte dalla disposizione in fila (pezzo i sul core i) e si prova, per ogni pezzo e ogni core, a
+scambiarlo con il pezzo che sta lì o, se il core è libero, a spostarlo lì; si tiene ogni mossa che fa scendere la
+somma, finché nessuna la fa scendere. È qualità, non correttezza: le prove girano anche con una disposizione a
 caso. Torus: NX = ⌈√k⌉, NY = ⌈k / NX⌉.
 
 **C2. Invii e copie.** Un valore usato in un core diverso dal suo produce un solo `SEND` per core di arrivo (non
