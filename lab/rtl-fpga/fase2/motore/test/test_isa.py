@@ -116,6 +116,7 @@ def prova_tabelle_rotte():
         'colonna mancante': testo.replace('GETC,63:59=6,rd:58:48 a:47:37,rd a,L,', 'GETC,63:59=6,rd:58:48 a:47:37,rd a,L'),
         'codice senza =': testo.replace('SEQ,63:59=17', 'SEQ,63:59'),
         'campo senza :': testo.replace('MULH,63:59=8,rd:58:48', 'MULH,63:59=8,rd:58'),
+        'codice negativo': testo.replace('SEQ,63:59=17', 'SEQ,63:59=-1'),
         'latenza': testo.replace('XSEND,63:59=24,slot:36:21 a:47:37,#slot a,L', 'XSEND,63:59=24,slot:36:21 a:47:37,#slot a,2'),
     }
     d = tempfile.mkdtemp()

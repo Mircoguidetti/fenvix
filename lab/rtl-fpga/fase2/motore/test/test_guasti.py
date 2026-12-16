@@ -71,6 +71,14 @@ GUASTI = {
                                              "if False:\n                        raise ErroreModello('')\n                    for"),
     'NOP lungo 1': ("ciclo += val['n'] if nome == 'NOP' else 1", "ciclo += 1"),
     'GETC legge il valore': ("scrivi(fc, v['rd'], leggi_c(fc, v['a'], ciclo, chi), 0,", "scrivi(fc, v['rd'], g('a') & 1, 0,"),
+    'sha del binario non controllato': ("if not isinstance(doc, dict) or doc.get('bin_sha256') != hashlib.sha256(dati).hexdigest():",
+                                        "if not isinstance(doc, dict):"),
+    'scrivi_file senza controllo': ("    Programma(doc, istruzioni, tab)\n    doc = json.loads", "    doc = json.loads"),
+    'chiavi JSON ripetute accettate': ("        if k in d:\n            raise ErroreModello(f'chiave", "        if False:\n            raise ErroreModello(f'chiave"),
+    'file illeggibile come errore grezzo': ("except (OSError, ValueError) as e:", "except ZeroDivisionError as e:"),
+    'coordinate non intere': ("fc = (intero(f, 'fpga', 0), intero(c, 'core', 0))", "fc = (f, c)"),
+    'inizio non intero': ("i = intero(voce['inizio'], 'inizio', 0)", "i = voce['inizio']"),
+    'interruzione non ferma la macchina': ("            self.rotta = f'Vcycle {self.k}: interrotto da", "            pass  # f'Vcycle {self.k}: interrotto da"),
     'sovrapposizione delle memorie non controllata': ("and altra['base'] < base + ppv * prof:", "and False:"),
 }
 

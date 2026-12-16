@@ -39,3 +39,22 @@ Pre-Landing Review: 0 CRITICAL (nessun risultato sbagliato in silenzio trovato d
 Dopo le correzioni (MISURATO): `test_isa.py` 6 prove, `test_modello.py` 19 prove, `test_guasti.py` 48 guasti tutti presi.
 
 Gate edits: 3 listed, 3 read, 0 findings (file di prova nuovi, nessun gate allentato).
+
+## Rilievi e cosa ne ho fatto (giro 2, solo le correzioni 9bb70d8..e4374b2)
+
+Audit dei casi limite sulle sole correzioni del giro 1 (agente indipendente). 0 CRITICAL, 10 rilievi:
+
+| # | Rilievo | Azione |
+|---|---|---|
+| 1 | `scrivi_file` scriveva anche le istruzioni di un core non elencato, che poi il caricamento perdeva | corretto: `scrivi_file` prima controlla tutto con `Programma`; prova |
+| 2 | un JSON vecchio con un binario nuovo (o il contrario) passava se le lunghezze tornavano | corretto: `bin_sha256` nel JSON, controllato al caricamento (ISA.md §8); prova e guasto |
+| 3 | un'eccezione diversa da `ErroreModello` (anche un'interruzione) lasciava la macchina riusabile a metà | corretto: ogni eccezione ferma la macchina; prova e guasto |
+| 4 | coordinate dei posti bool o float accettate | corretto: `intero()` anche qui; prova e guasto |
+| 5 | `inizio`/`lunghezza` booleani accettati | corretto; prova e guasto |
+| 6 | chiavi JSON ripetute: vinceva l'ultima in silenzio | corretto: errore; prova e guasto |
+| 7 | `da_file` dava errori grezzi di Python (file mancante, JSON rotto) | corretto: `ErroreModello`; prova e guasto |
+| 8 | parole sbagliate e file `.tmp` lasciati da una scrittura fallita | coperto dal punto 1: il controllo viene prima di ogni scrittura; la prova verifica la cartella vuota |
+| 9 | un nome di ingresso sbagliato fermava per sempre la macchina | corretto: tutti i valori si controllano prima di scrivere; l'errore non cambia lo stato e non ferma; prova |
+| 10 | codice negativo in `isa.csv` accettato | corretto: `0 ≤ codice`; prova in `test_isa.py` |
+
+Dopo le correzioni (MISURATO): `test_isa.py` 6 prove, `test_modello.py` 22 prove, `test_guasti.py` 55 guasti tutti presi.

@@ -10,6 +10,7 @@ Uso:
     m.scrivi_ingressi({'reset': 1})             # ingressi del ciclo 0
     stato = m.vcycle()                          # registri, uscite, memorie (per nome) dopo il ciclo
 """
+import hashlib
 import json
 import os
 import struct
@@ -166,7 +167,8 @@ class Programma:
                     raise ErroreModello(f'{nome}: copia con {len(c)} parole')
 
     def _posto_core(self, fc):
-        fc = tuple(fc)
+        f, c = fc
+        fc = (intero(f, 'fpga', 0), intero(c, 'core', 0))
         if fc not in self.core:
             raise ErroreModello(f'core {fc} inesistente o non nel programma')
         return fc
@@ -182,18 +184,24 @@ class Programma:
 
     @classmethod
     def da_file(cls, nome, tab=None):
-        with open(nome + '.fnxp.json') as f:
-            doc = json.load(f)
-        with open(nome + '.fnxp.bin', 'rb') as f:
-            dati = f.read()
+        try:
+            with open(nome + '.fnxp.json', encoding='utf-8') as f:
+                doc = json.load(f, object_pairs_hook=_senza_doppioni)
+            with open(nome + '.fnxp.bin', 'rb') as f:
+                dati = f.read()
+        except (OSError, ValueError) as e:              # ValueError comprende JSON e UTF-8 rotti
+            raise ErroreModello(f'file del programma illeggibile: {type(e).__name__} {e}')
+        if not isinstance(doc, dict) or doc.get('bin_sha256') != hashlib.sha256(dati).hexdigest():
+            raise ErroreModello('il file binario non è quello scritto con questo JSON (bin_sha256 diverso)')
         if len(dati) % 8:
             raise ErroreModello('file binario non multiplo di 8 byte')
         tutte = struct.unpack(f'<{len(dati) // 8}Q', dati)
         istruzioni, atteso = {}, 0
         try:
             for voce in doc['core']:           # ISA.md §8: i programmi uno dopo l'altro, nell'ordine dei core
-                i, n = voce['inizio'], voce['lunghezza']
-                if i != atteso or not isinstance(n, int) or n < 0 or i + n > len(tutte):
+                i = intero(voce['inizio'], 'inizio', 0)
+                n = intero(voce['lunghezza'], 'lunghezza', 0)
+                if i != atteso or i + n > len(tutte):
                     raise ErroreModello(f'core {voce["fpga"], voce["core"]}: inizio {i} e lunghezza {n} non seguono '
                                         f'il programma prima (atteso inizio {atteso}) o escono dal file binario')
                 istruzioni[(voce['fpga'], voce['core'])] = list(tutte[i:i + n])
@@ -205,17 +213,32 @@ class Programma:
         return cls(doc, istruzioni, tab)
 
 
-def scrivi_file(nome, doc, istruzioni):
-    """Scrive NOME.fnxp.json e NOME.fnxp.bin (ISA.md §8) su file temporanei e poi li rinomina; `doc` non cambia."""
+def _senza_doppioni(coppie):
+    d = {}
+    for k, v in coppie:
+        if k in d:
+            raise ErroreModello(f'chiave {k!r} ripetuta nel JSON del programma')
+        d[k] = v
+    return d
+
+
+def scrivi_file(nome, doc, istruzioni, tab=None):
+    """Scrive NOME.fnxp.json e NOME.fnxp.bin (ISA.md §8); `doc` non cambia.
+
+    Prima controlla tutto come al caricamento (un programma che il modello rifiuterebbe non si scrive). Il JSON porta
+    lo sha256 del binario: se uno dei due file resta di una scrittura vecchia, `da_file` se ne accorge."""
+    Programma(doc, istruzioni, tab)
     doc = json.loads(json.dumps(doc))
     tutte = []
     for voce in doc['core']:
         p = istruzioni.get((voce['fpga'], voce['core']), [])
         voce['inizio'], voce['lunghezza'] = len(tutte), len(p)
         tutte.extend(p)
+    dati = struct.pack(f'<{len(tutte)}Q', *tutte)
+    doc['bin_sha256'] = hashlib.sha256(dati).hexdigest()
     with open(nome + '.fnxp.bin.tmp', 'wb') as f:
-        f.write(struct.pack(f'<{len(tutte)}Q', *tutte))
-    with open(nome + '.fnxp.json.tmp', 'w') as f:
+        f.write(dati)
+    with open(nome + '.fnxp.json.tmp', 'w', encoding='utf-8') as f:
         json.dump(doc, f)
     os.replace(nome + '.fnxp.bin.tmp', nome + '.fnxp.bin')
     os.replace(nome + '.fnxp.json.tmp', nome + '.fnxp.json')
@@ -252,20 +275,14 @@ class Macchina:
     def scrivi_ingressi(self, valori):
         """ISA.md §6: l'host scrive gli ingressi del ciclo che sta per partire (C = 0)."""
         self._sana()
-        try:
-            self._scrivi_ingressi(valori)
-        except ErroreModello as e:
-            self.rotta = str(e)
-            raise
-
-    def _scrivi_ingressi(self, valori):
-        for n, v in valori.items():
+        for n, v in valori.items():                     # prima tutti i controlli: un errore qui non cambia niente
             if n not in self.p.ingressi:
                 raise ErroreModello(f'ingresso sconosciuto {n}')
-            d = self.p.ingressi[n]
             intero(v, f'ingresso {n}')
-            if not 0 <= v < 1 << d['w']:
-                raise ErroreModello(f'ingresso {n} = {v} non sta in {d["w"]} bit')
+            if not 0 <= v < 1 << self.p.ingressi[n]['w']:
+                raise ErroreModello(f'ingresso {n} = {v} non sta in {self.p.ingressi[n]["w"]} bit')
+        for n, v in valori.items():
+            d = self.p.ingressi[n]
             for i, posti in enumerate(d['parole']):
                 for f, c, r in posti:
                     self.V[(f, c)][r] = (v >> (16 * i)) & M16
@@ -290,6 +307,9 @@ class Macchina:
         except ErroreModello as e:
             self.rotta = f'Vcycle {self.k}: {e}'
             raise ErroreModello(self.rotta) from None
+        except BaseException as e:                      # anche un'interruzione lascia lo stato a metà
+            self.rotta = f'Vcycle {self.k}: interrotto da {type(e).__name__}'
+            raise
 
     def _vcycle(self):
         p, L = self.p, self.p.L

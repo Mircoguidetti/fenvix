@@ -37,7 +37,7 @@ class Istruzione:
         alto_basso, val = codice.split('=')
         (self.cod_alto, self.cod_basso), = _pezzi(alto_basso)
         self.cod_val = int(val)
-        if self.cod_val >= 1 << (self.cod_alto - self.cod_basso + 1):
+        if not 0 <= self.cod_val < 1 << (self.cod_alto - self.cod_basso + 1):
             raise ErroreISA(f'{nome}: codice {self.cod_val} non sta nei bit {alto_basso}')
         self.campi = {}                    # nome -> [(alto, basso), ...]
         for c in campi.split():

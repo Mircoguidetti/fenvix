@@ -5,6 +5,7 @@ funzione `prova_*`; `test_guasti.py` le riesegue su copie del modello con un gua
 
 Uso: python3 test/test_modello.py   (dalla cartella motore/). Esce con 1 al primo errore.
 """
+import hashlib
 import json
 import os
 import random
@@ -358,6 +359,16 @@ def prova_ingressi_e_nomi():
     errore(lambda: un_core([], uscite={'y': (20, [3])}), 'parole per 20 bit')
 
 
+def nuovo_sha(base):
+    with open(base + '.fnxp.bin', 'rb') as f:
+        dati = f.read()
+    with open(base + '.fnxp.json') as f:
+        j = json.load(f)
+    j['bin_sha256'] = hashlib.sha256(dati).hexdigest()
+    with open(base + '.fnxp.json', 'w') as f:
+        json.dump(j, f)
+
+
 def prova_programma_su_file():
     d = tempfile.mkdtemp()
     try:
@@ -372,6 +383,8 @@ def prova_programma_su_file():
         assert esegui(p)[1]['uscite']['r'] == 0xABCD
         with open(os.path.join(d, 'x.fnxp.bin'), 'ab') as f:
             f.write(b'\0' * 3)
+        errore(lambda: MOD.Programma.da_file(os.path.join(d, 'x'), TAB), 'bin_sha256 diverso')
+        nuovo_sha(os.path.join(d, 'x'))                  # stesso sha: ora si vede il controllo sulla lunghezza
         errore(lambda: MOD.Programma.da_file(os.path.join(d, 'x'), TAB), 'multiplo di 8')
     finally:
         shutil.rmtree(d)
@@ -492,6 +505,69 @@ def prova_macchina_ferma_dopo_errore():
     m = MOD.Macchina(p)
     errore(lambda: m.vcycle(), 'Vcycle 0')
     errore(lambda: m.vcycle(), 'va ricreata')
+
+
+def prova_file_e_tipi_controllati():
+    d = tempfile.mkdtemp()
+    try:
+        base = os.path.join(d, 'x')
+        doc = {'isa': 1, 'F': 1, 'NX': 1, 'NY': 1, 'R': 64, 'W': 64, 'P': 16, 'L': 2, 'vcpl': 10,
+               'core': [{'fpga': 0, 'core': 0, 'init': [], 'tabella': [0] * 32}]}
+        # istruzioni per un core che il JSON non elenca: non si scrive niente
+        istr = {(0, 0): [asm('SET', rd=1, v=1)], (0, 1): [asm('SET', rd=1, v=2)]}
+        errore(lambda: MOD.scrivi_file(base, doc, istr, TAB), '(0, 1)')
+        assert not os.listdir(d)
+        MOD.scrivi_file(base, doc, {(0, 0): [asm('SET', rd=1, v=1)]}, TAB)
+        with open(base + '.fnxp.json') as f:
+            testo = f.read()
+        # chiave ripetuta, JSON rotto, file mancante: sempre ErroreModello
+        with open(base + '.fnxp.json', 'w') as f:
+            f.write(testo[:-1] + ', "L": 3}')
+        errore(lambda: MOD.Programma.da_file(base, TAB), "'L' ripetuta")
+        with open(base + '.fnxp.json', 'w') as f:
+            f.write(testo[:-1])
+        errore(lambda: MOD.Programma.da_file(base, TAB), 'illeggibile')
+        errore(lambda: MOD.Programma.da_file(os.path.join(d, 'nessuno'), TAB), 'illeggibile')
+        # inizio booleano (True == 0 non deve passare)
+        j = json.loads(testo)
+        j['core'][0]['inizio'] = False
+        with open(base + '.fnxp.json', 'w') as f:
+            json.dump(j, f)
+        errore(lambda: MOD.Programma.da_file(base, TAB), 'non è un intero')
+    finally:
+        shutil.rmtree(d)
+    # coordinate di un posto: bool e float rifiutati
+    errore(lambda: un_core([], uscite=None, registri={'q': {'w': 16, 'padrone': [[False, 0, 1]]}}), 'non è un intero')
+    errore(lambda: un_core([], uscite=None, registri={'q': {'w': 16, 'padrone': [[0, 0.0, 1]]}}), 'non è un intero')
+
+
+def prova_ingresso_sbagliato_non_ferma():
+    p = un_core([('ADD', dict(rd=2, a=1, b=1))], uscite={'y': (16, [2])},
+                ingressi={'a': {'w': 16, 'parole': [[[0, 0, 1]]]}})
+    m = MOD.Macchina(p)
+    errore(lambda: m.scrivi_ingressi({'a': 3, 'zz': 1}), 'sconosciuto')
+    errore(lambda: m.scrivi_ingressi({'a': 1 << 16}), 'non sta')
+    m.scrivi_ingressi({'a': 5})
+    assert m.vcycle()['uscite']['y'] == 10
+
+
+def prova_interruzione_ferma_la_macchina():
+    p = un_core([('SET', dict(rd=1, v=1))])
+    m = MOD.Macchina(p)
+
+    def interrotto():
+        raise KeyboardInterrupt
+    m._vcycle = interrotto
+    try:
+        m.vcycle()
+    except KeyboardInterrupt:
+        pass
+    else:
+        raise AssertionError('KeyboardInterrupt perso')
+    try:
+        errore(lambda: m.vcycle(), 'va ricreata')
+    except KeyboardInterrupt:              # la macchina è ripartita: è un errore della prova, non un'interruzione
+        raise AssertionError('la macchina è ripartita dopo un\'interruzione') from None
 
 
 if __name__ == '__main__':

@@ -11,7 +11,7 @@
 - Verificato con prove del codice (MISURATO, 16/12, `lab/rtl-fpga/fase2/motore/test/`): codifica e decodifica di ogni
   istruzione, campi e intervalli, tabelle rotte (`test_isa.py`, 6 prove); semantica di ogni istruzione contro formule
   scritte nelle prove, catene a 64 bit, tempi, rete, memoria, scambio, ingressi, mappa dei nomi e ogni regola
-  stretta del modello di riferimento (`test_modello.py`, 19 prove); 48 guasti messi apposta nel modello, tutti presi
+  stretta del modello di riferimento (`test_modello.py`, 22 prove); 55 guasti messi apposta nel modello, tutti presi
   (`test_guasti.py`). Velocità del modello Python: circa 578.000 istruzioni al secondo (`ADD`) e 305.000 (`LUT`) su
   32 core × 1.000 istruzioni (MISURATO, programma in `/tmp`, non salvato: solo un ordine di grandezza).
 - RIPORTATO (Manticore, arXiv 2301.09413, letto il 16/12): parola di 16 bit con riporto, 2.048 registri, pipeline di
@@ -173,7 +173,8 @@ Due file con lo stesso nome:
 - `NOME.fnxp.json`: `isa` (= 1), parametri della macchina (F, NX, NY, R, W, P, L), `vcpl`, la lista `core` con ogni
   core che compare nel programma (con istruzioni, come destinazione o nella mappa dei nomi; un core non elencato è
   un errore), e per ognuno `init` (lista di registro, valore; un registro al più una volta), `tabella` (32 voci,
-  obbligatoria), `inizio` e `lunghezza` del suo programma nel file binario;
+  obbligatoria), `inizio` e `lunghezza` del suo programma nel file binario; `bin_sha256`, lo sha256 del file
+  binario (se uno dei due file resta di una scrittura vecchia, il caricamento si ferma); nessuna chiave ripetuta;
   `scambi` (FPGA, casella → lista di destinazioni); `ingressi`, `registri`, `uscite`, `memorie` (§6). JSON perché è
   un documento che si scrive e si legge intero;
 - `NOME.fnxp.bin`: tutte le istruzioni di tutti i core, una dopo l'altra nell'ordine della lista `core`, senza buchi
