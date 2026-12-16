@@ -1,52 +1,67 @@
-# Piano T9: istruzioni x86 di Verilator per ciclo RTL (16/12/2026)
+# Piano T9: istruzioni x86 di Verilator per ciclo RTL (16/12/2026, corretto dopo il giro 1)
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato (MISURATO, PROGETTO-fase2 in cima):** `perf` non legge i contatori qui; `valgrind 3.22 --tool=callgrind`
   conta le istruzioni eseguite (prova con un ciclo di 10^6 giri: 6.000.176 istruzioni di differenza, circa 6 per giro).
 - **Verificato (lettura del codice, 16/12):** il banco della fase 1 compila Verilator con `--vpi --public-flat-rw`,
-  `-O1` e due modelli per la regola P1 (`fase1/banco/verilator.py`): non è il modello da misurare (VPI e `public`
-  tolgono ottimizzazioni, `-O1` non è `-O3`). Il Rocket ha un solo ingresso, `reset` (`fase1/prova_rocket.py`).
-- **RIPORTATO (Parendi, arXiv 2403.04714, tab. 3):** lr10 5,12 milioni di istruzioni x86 per ciclo RTL, un thread.
-- **NON verificato:** le istruzioni per ciclo dei nostri chip (le misura il passo); se il 64 core si compila con `-O3`
-  sotto il tetto di memoria (lo prova il passo: in fase 1 Verilator a 64 core è stato compilato con `-O1`).
+  C++ `-O1` e due modelli per la regola P1 (`fase1/banco/verilator.py:73`): non è il modello da misurare. Il Rocket ha
+  un solo ingresso, `reset`, e una sola uscita, `io.vivo := true.B`, che non dice nulla (`fase1/rocket/FnxRocket.scala`).
+- **Verificato (MISURATO dal revisore della plan-eng-review, giro 1, prototipo in `/tmp/rev_t9`):** con Verilator
+  5.054 e un `main` nostro, la memoria MMIO del Rocket si legge nel binario misurato senza VPI (`t->rootp->...Memory`,
+  `V<top>___024root.h`): 0xC0FFEE01 e 0x2D13DE8. Rocket piccolo 15.438 istruzioni per ciclo (finestra 2.000-12.000);
+  PicoRV32 1.965 (1.921 nella sola `eval`); nel `wfi` dopo la fine del programma 15.119 contro 15.381 durante (1,7%);
+  callgrind rallenta di circa 42 volte; senza callgrind il Rocket piccolo fa 200.000 cicli in 0,275 s (11,2 × 10^9
+  istruzioni al secondo, Xeon a 2,3 GHz). C++ `-Os` contro `-O3`: 0,4% di differenza.
+- **RIPORTATO (Parendi, arXiv 2403.04714 v2, §6 e tab. 3):** lr10 = maglia Constellation 10 × 10 con 97 core Rocket
+  grandi (FPU, VM), circa 20 M di porte; "#I" = 5,12 milioni di istruzioni x64 per ciclo RTL (Verilator), Verilator
+  5.006, g++ 10.5, "-O3". Il paper non dice come conta le istruzioni né le opzioni X.
+- **NON verificato:** il numero del Rocket grande e del 64 core (li misura il passo); se il 64 core si compila con
+  l'`-O3` di Verilator (inlining senza limite) sotto il tetto di memoria.
 
 ## 1. Cosa fa
-Per PicoRV32, Rocket piccolo, Rocket grande e Rocket a 64 core (FNX-IR di oggi, C0): un modello Verilator **solo per
-la misura**, compilato come Parendi (un thread, senza VPI né `--public`, `-O3`, `--x-assign 0 --x-initial 0`), con un
-`main` nostro in C++ (`fase2/numeri/vl_misura.cpp`) che fa N cicli di clock con lo stesso banco della fase 1 (Rocket:
-`reset` alto nei primi 20 cicli; PicoRV32: memoria da 64 KiB con il firmware e risposta al ciclo dopo, come
-`banco_pico.py`, scritta in C++). Istruzioni per ciclo = (Ir(N2) − Ir(N1)) / (N2 − N1) con callgrind, così l'avvio
-e la costruzione non contano (N1 = 2.000, N2 = 12.000 per i Rocket a 1 core e PicoRV32; 200 e 1.200 per il 64 core,
-perché callgrind rallenta di circa 50 volte, STIMATO).
+Per PicoRV32, Rocket piccolo, Rocket grande e Rocket a 64 core (FNX-IR e Verilog di oggi): un modello Verilator **solo
+per la misura**, un thread, senza VPI né `--public`, con due opzioni distinte e scritte: `-O3` **di Verilator**
+(inlining senza limite) e `-CFLAGS -O3` **del C++** (di serie `verilated.mk` usa `-Os`); `--x-assign 0 --x-initial 0`
+(scelta nostra: il paper non le dice). Un `main` nostro (`fase2/numeri/vl_misura.cpp`) fa N cicli di clock: Rocket con
+`reset` alto nei primi 20 cicli e basso dopo (il banco della fase 1 lo rialza anche a metà prova: qui no, perché la
+misura vuole un carico che gira); PicoRV32 con la memoria da 64 KiB e il firmware come `banco_pico.py`, in C++.
+Istruzioni per ciclo = (Ir(N2) − Ir(N1)) / (N2 − N1) con callgrind: Rocket a 1 core N1 = 2.000, N2 = 10.000 (il programma
+di prova finisce fra il ciclo 10.500 e 10.800, MISURATO dal revisore: la finestra resta dentro il programma); PicoRV32
+2.000 e 12.000; 64 core 200 e 1.200 (callgrind circa 42 volte più lento). Si riportano due numeri: processo intero e
+sola `eval` (`callgrind_annotate --inclusive`), perché il banco del PicoRV32 pesa circa il 2%.
 
 ## 2. Le scelte
-- **S1. Verilator così com'è**, lo stesso binario della fase 1 (`/home/claude/strumenti/inst/bin/verilator`), stesso
-  Verilog di firtool con `SYNTHESIS`. Il `main` è nostro e non tocca il codice generato.
-- **S2. Controllo che il modello misurato fa il lavoro giusto:** a fine corsa il `main` stampa per il Rocket il segno di
-  fine e il valore di controllo della memoria MMIO (con `--public-flat-rw` solo su quella memoria non si può senza
-  cambiare le ottimizzazioni: si legge l'uscita del chip se c'è, altrimenti si compila una seconda volta con VPI solo
-  per il controllo, non per la misura); per PicoRV32 il testo 'ok\n' scritto dal firmware e il ciclo di fine
-  (621.533 come in fase 1). Un modello che non fa il lavoro giusto non conta.
-- **S3. Due modi indipendenti (regola del progetto):** il secondo è il tempo vero senza callgrind (cicli al secondo con
-  `-O3`, 3 corse, mediana), scritto accanto: non dà istruzioni ma dice se l'ordine di grandezza torna con la
-  frequenza della CPU (istruzioni per ciclo × cicli al secondo ≈ istruzioni al secondo della macchina, fra 1 e 4 × 10^9,
-  STIMATO).
-- **S4. Programma salvato e conto rifatto:** `numeri/istruzioni_verilator.py` costruisce, lancia callgrind, legge
-  `Ir` dai file di uscita (`callgrind_annotate` o la riga `summary:`), scrive `risultati/istruzioni-verilator.txt`; il
-  rapporto si rifà in awk dalle due righe `summary` salvate.
+- **S1. Verilator così com'è**, lo stesso binario della fase 1, stesso Verilog di firtool con `SYNTHESIS`. Il `main` è
+  nostro e non tocca il codice generato; legge solo campi pubblici del modello (`rootp`).
+- **S2. Controllo sul binario misurato, nella stessa corsa:** a N2 e alla fine il `main` stampa un'impronta (hash) di
+  uscite e, per il Rocket, della memoria MMIO letta da `rootp` (nome cercato con grep nell'header `___024root.h` di
+  ogni chip); la stessa impronta si confronta con una corsa dello stesso binario senza callgrind. Controlli di lavoro
+  giusto: Rocket a 1 core, in una corsa lunga dello stesso binario, 0xC0FFEE01 e 0x2D13DE8; PicoRV32 'ok\n' e trap al
+  ciclo 621.533 (contato da 1). **64 core:** il programma di prova non è mai stato provato su 64 hart (fase 1: 300
+  cicli senza controllo; `start.S` dà a tutti la stessa pila): il controllo è l'hash dello stato per nome dei
+  registri al ciclo 300 uguale a quello della fase 1 (`fase1/risultati/rocket-64core-300cicli.txt`) se il FNX-IR è lo
+  stesso, altrimenti un confronto di 300 cicli col banco della fase 1 (P1) prima della misura.
+- **S3. Secondo modo:** il tempo vero senza callgrind (cicli al secondo, 3 corse, mediana) per ogni chip, scritto
+  accanto con le istruzioni al secondo che ne vengono; forchetta indicativa (non una prova che fallisce): fra 0,5 e 5
+  istruzioni per ciclo della CPU a 2,3 GHz, cioè 1,2-11,5 × 10^9 al secondo (il Rocket piccolo dà 11,2 × 10^9,
+  MISURATO dal revisore).
+- **S4. Programma salvato e conto rifatto:** `numeri/istruzioni_verilator.py` costruisce, lancia callgrind, legge la
+  riga `summary:` dei file di uscita, scrive `risultati/istruzioni-verilator.txt`; il rapporto si rifà in awk.
+- **S5. Confronto con lr10, onesto:** i nostri chip non hanno la maglia; il confronto si fa per core (5,12 M / 97 ≈
+  53.000 per core, maglia compresa) e come ordine di grandezza; si scrivono le differenze di versione (Verilator 5.054
+  contro 5.006, g++ 13.3 contro 10.5).
 
 ## 3. Prove (regola: nessuna prova senza un errore che prenderebbe)
-1. Linearità: Ir(N) per tre N (N1, (N1+N2)/2, N2) su una retta; scarto del punto di mezzo sotto l'1% (se il modello
-   facesse lavoro per un solo avvio o non girasse, la retta non torna).
-2. Il controllo di S2 per ogni chip (Rocket: 0xC0FFEE01 e 0x2D13DE8 dopo abbastanza cicli in una corsa senza
-   callgrind; PicoRV32: 'ok\n' al ciclo 621.533).
-3. Guasto: un `main` che non dà il fronte di clock (Ir per ciclo vicino a 0 e controllo di S2 sbagliato) deve fallire
-   la prova 1 o 2.
+1. Impronta della corsa con callgrind uguale a quella della corsa senza callgrind dello stesso binario (un `main` che
+   non gira o un binario diverso la cambia).
+2. I controlli di lavoro giusto di S2 per ogni chip.
+3. Guasto: un `main` senza fronte di clock deve fallire la prova 2 (la linearità di Ir in N non lo prenderebbe: un
+   ciclo vuoto è lineare, rilievo del giro 1; resta solo come informazione, scarto del punto di mezzo scritto).
 
 ## 4. Rischi e catena (tutte a 0 €)
-- 64 core con `-O3` oltre la memoria: B `-O2`, C `-O1` come in fase 1 (scritto con il motivo: dà più istruzioni, quindi
-  un numero prudente per noi), D Rocket a 32 core.
-- Il Rocket non ha un'uscita per il controllo: S2 con la seconda compilazione con VPI.
+- 64 core con l'`-O3` di Verilator oltre la memoria: B senza `-O3` di Verilator (inlining di serie), C C++ `-O1` come in
+  fase 1 (dà più istruzioni, quindi un numero prudente per noi), D Rocket a 32 core.
+- Nome della memoria MMIO diverso nel 64 core: si cerca con grep; se manca, S2 col confronto di 300 cicli.
 
 ## 5. Stima (da senior, STIMATO)
 Programma e `main` 1,5 h; compilazioni (64 core: decine di minuti) e corse 1,5 h di macchina; revisioni 1,5 h. Circa
