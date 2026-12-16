@@ -1,0 +1,9 @@
+# /tmp/c0/rocket2/rocket.fnx (sha 4041872d83d8be5f)
+F=2 alfa=1: ops 12477, copie 318 (2.5%), per FPGA max 6577 min 6218 (ideale 6238), parole scambiate 98, coppia max 52, kahypar 0.1s
+F=4 alfa=1: ops 12477, copie 1053 (8.4%), per FPGA max 3610 min 3294 (ideale 3119), parole scambiate 408, coppia max 122, kahypar 0.3s
+F=8 alfa=1: ops 12477, copie 3347 (26.8%), per FPGA max 2458 min 1679 (ideale 1560), parole scambiate 968, coppia max 141, kahypar 0.4s
+# /tmp/c0/grande.fnx (sha 1a8dfeee7b60d3bd)
+F=2 alfa=1: ops 32565, copie 557 (1.7%), per FPGA max 16779 min 16343 (ideale 16282), parole scambiate 265, coppia max 156, kahypar 0.8s
+F=4 alfa=1: ops 32565, copie 1661 (5.1%), per FPGA max 8860 min 8050 (ideale 8141), parole scambiate 778, coppia max 256, kahypar 1.3s
+F=8 alfa=1: ops 32565, copie 4600 (14.1%), per FPGA max 5333 min 4005 (ideale 4071), parole scambiate 1641, coppia max 189, kahypar 1.8s
+# Rocket a 64 core (/tmp/misura_core/64/rocket.fnx, 62 MB): MemoryError con i coni come insiemi Python sotto ulimit -v 8 GB
