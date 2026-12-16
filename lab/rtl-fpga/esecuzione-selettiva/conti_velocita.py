@@ -29,7 +29,10 @@ CASI = [("conto vecchio, lavoro diviso alla perfezione", 1, Fr(1)),
         # D MISURATO con copia_d.py, M2 peso diviso, k=8: squilibrio = carico massimo / (carico senza copie / 8), la
         # logica copiata è già dentro il carico (risultati/copia_d_rocket_*.txt)
         ("D misurato, Rocket grande", 1, Fr(5572) / (Fr(32565 + 1917 + 87) / 8)),
-        ("D misurato, Rocket piccolo", 1, Fr(2487) / (Fr(12477 + 719 + 41) / 8))] + \
+        ("D misurato, Rocket piccolo", 1, Fr(2487) / (Fr(12477 + 719 + 41) / 8)),
+        # D ribilanciato (ribilancia_d.py, risultati/ribilancia_d_rocket_*.txt), carico massimo / (carico senza copie / 8)
+        ("D ribilanciato, Rocket grande", 1, Fr(5090) / (Fr(32565 + 1917 + 87) / 8)),
+        ("D ribilanciato, Rocket piccolo", 1, Fr(2368) / (Fr(12477 + 719 + 41) / 8))] + \
        [(f"{n} giri, squilibrio per giro", n, SQUILIBRIO_GIRI) for n in (5, 6, 7, 13)] + \
        [(f"{n} giri, se una divisione bilanciasse ogni giro", n, Fr(1)) for n in (5, 6, 7, 13)]
 
@@ -44,6 +47,8 @@ def modo2(g, n, s, q):
     return 1 / (1 / f_calcolo + n / f_scambio) / VERILATOR_KHZ
 
 
+print("nota: 'D ribilanciato' scambia più bit di 'D misurato' (Rocket grande 17.885 contro 14.423 per ciclo, +24%); "
+      "qui lo scambio costa lo stesso qualunque sia la dimensione: lo conferma o smentisce il passo 3a")
 print(f"squilibrio per giro {float(SQUILIBRIO_GIRI):.3f}; nei casi D si usa solo il guadagno selettivo 1,000 (senza giri non aiuta, revisore giro 4)")
 for nome, n, q in CASI:
     for g in ((Fr(1),) if "D" in nome.split(",")[0].split() else (Fr(1), Fr("1.172"), Fr("1.372"))):
@@ -63,3 +68,13 @@ for s in (2, 10):
         lo, hi = (mid, hi) if modo2(Fr(1), 1, s, mid) > 3 else (lo, mid)
     assert abs(q1 - lo) < Fr(1, 10**6)
     print(f"D: per stare a 3x con {s} us lo squilibrio q deve essere al massimo {float(q1):.3f} (due modi uguali)")
+
+# Tempo massimo di uno scambio perché D ribilanciato (Rocket grande) resti a 3x: forma chiusa e ricerca binaria su modo1.
+q_rib = Fr(5090) / (Fr(32565 + 1917 + 87) / 8)
+s_chiuso = 1000 / (3 * VERILATOR_KHZ) - CALCOLO_US * q_rib
+lo, hi = Fr(0), Fr(100)
+for _ in range(80):
+    mid = (lo + hi) / 2
+    lo, hi = (mid, hi) if modo1(Fr(1), 1, mid, q_rib) > 3 else (lo, mid)
+assert abs(s_chiuso - lo) < Fr(1, 10**6)
+print(f"D ribilanciato, Rocket grande: resta a 3x se uno scambio costa al massimo {float(s_chiuso):.2f} us (due modi uguali)")
