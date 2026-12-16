@@ -45,8 +45,9 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
 - **C5a fatto (MISURATO, 16/12; `compilatore/bilancia.py`, regola di k in `compila.py`; `fase2/risultati/
   compilatore.txt`, `m-gen.txt`, `c5a-numerazione.txt`):** `test_compila.py` 14 prove (nuove: bilanciamento diretto,
   bordo della regola di k, regola di k; i 1.500 circuiti a caso con il bilanciamento a giri alterni, 78 alberi
-  rifatti, e per ognuno il cammino uguale al minimo ⌈log2 Σ 2^arrivo⌉ calcolato a parte); `test_guasti_compila.py`
-  41 guasti presi (nuovi: 8 in `bilancia.py`, 3 nella regola di k); casi della
+  rifatti, e per ognuno ogni valore al suo minimo ⌈log2 Σ 2^arrivo⌉ calcolato a parte; casi diretti con alberi
+  annidati e foglie lente); `test_guasti_compila.py` 45 guasti presi (nuovi: 10 in `bilancia.py`, 5 nella regola di
+  k); casi della
   fase 1: 35 casi, 275 compilazioni uguali all'interprete, metà con il bilanciamento (ma solo 13 casi hanno alberi da
   rifare, 31 in tutto: la prova vera del bilanciamento sono i circuiti a caso, le prove dirette e Rocket). Cammino critico 88 (piccolo) e 125 (grande), come la misura e
   uguale al minimo calcolato a parte.

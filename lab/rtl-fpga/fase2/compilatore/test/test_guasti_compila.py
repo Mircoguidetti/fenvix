@@ -16,6 +16,16 @@ import test_compila as TC  # noqa: E402
 FILE = ('dividi', 'calendario', 'compila', 'bilancia')   # in ordine: ognuno importa i precedenti
 SORGENTE = {n: open(os.path.join(QUI, '..', n + '.py')).read() for n in FILE}
 
+# C5a: la coda prende l'arrivo delle foglie dal grafo di prima del bilanciamento (rilievo del giro 3)
+_CODA = "        coda = [(prof.get(x, 0), next(ordine), x) for x in foglie]"
+_CODA_DAL_GRAFO_DI_PRIMA = (
+    "        p0 = {}\n"
+    "        for e in W.istr:\n"
+    "            if e['rd'] is not None:\n"
+    "                p0[e['rd']] = 0 if e['nome'] == 'SET' else 1 + max(\n"
+    "                    (p0.get(e[c], 0) for c in CAMPI_REG if c in e), default=0)\n"
+    "        coda = [(p0.get(x, 0), next(ordine), x) for x in foglie]")
+
 GUASTI = {
     # calendario.py
     'latenza ignorata': ('calendario', "collega(src, chi, L)", "collega(src, chi, 1)"),
@@ -89,6 +99,12 @@ GUASTI = {
                              "prof[d['rd']] = 1 if d['nome'] == 'SET' else"),
     'nodi nuovi a profondità 0 nella coda': ('bilancia', "heapq.heappush(coda, (prof[v], next(ordine), v))",
                                              "heapq.heappush(coda, (0, next(ordine), v))"),
+    'nodi nuovi in coda un passo dopo': ('bilancia', "heapq.heappush(coda, (prof[v], next(ordine), v))",
+                                         "heapq.heappush(coda, (prof[v] + 1, next(ordine), v))"),
+    'arrivo delle foglie dal grafo di prima': ('bilancia', _CODA, _CODA_DAL_GRAFO_DI_PRIMA),
+    'migliore = VCPL del k più grande': ('compila', "    migliore = min(vcpl.values())",
+                                         "    migliore = vcpl[max(vcpl)]"),
+    'K_MAX 64': ('compila', "K_MAX, TOLLERANZA = 256, 1.05", "K_MAX, TOLLERANZA = 64, 1.05"),
     'ordine di arrivo ignorato': ('bilancia', "coda = [(prof.get(x, 0), next(ordine), x) for x in foglie]",
                                   "coda = [(0, next(ordine), x) for x in foglie]"),
 }

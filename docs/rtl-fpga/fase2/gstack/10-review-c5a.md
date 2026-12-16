@@ -43,3 +43,19 @@ Il giro non è pulito per il rilievo degli specialisti.
 | 4 | specialisti (nota) | togliere `a != b` o non passare `tolleranza` non fa danni misurabili | non sono guasti veri: nessuna prova |
 
 Dopo le correzioni (MISURATO, `risultati/compilatore.txt`): 14 prove, 41 guasti presi, fase 1 come prima.
+
+## Giro 3 (diff `af5666e..a2bbe5c`, specialista e revisore esterno nuovi)
+Pre-Landing Review: **2 CRITICAL**, 1 INFORMATIONAL (25 guasti inventati dallo specialista, 9 dal revisore esterno;
+quasi tutti presi). Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 1 MEDIO (ricerca esaustiva su 456 insiemi di
+foglie: l'algoritmo dà sempre il minimo). Non pulito per gli specialisti: tutti i rilievi sono prove che non
+prendono un guasto di velocità (il codice è giusto).
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | specialisti (CRITICAL) | guasto "arrivo delle foglie dal grafo di prima" non preso: Rocket 88 → 97 e 125 → 136; `_cammino_ottimo` guardava solo il massimo e i circuiti a caso non hanno alberi annidati | `ottimo_per_valore`: ogni valore che resta deve arrivare al suo minimo; caso diretto con alberi annidati (8 OR dentro un albero di XOR con 5 ADD: cammino 6); guasto aggiunto: preso |
+| 2 | specialisti (CRITICAL) | guasto "migliore = VCPL del k più grande" in `scegli_k` non preso: su Rocket piccolo k = 64, VCPL 1.724 invece di 1.616 | caso `{1: 110, 2: 104, 4: 100, 8: 120}` → 2; guasto aggiunto: preso |
+| 3 | esterno (MEDIO) | guasto "nodi nuovi in coda un passo dopo" non preso (arrivi 0, 0, 0, 2: 4 invece di 3; Rocket grande 126) | caso diretto con quegli arrivi (cammino 3); guasto aggiunto: preso |
+| 4 | specialisti (INFORMATIONAL) | nessuna prova usa K_MAX di default (con 64 Rocket piccolo sceglierebbe k = 64) | `prova_scegli_k` controlla K_MAX = 256 e TOLLERANZA = 1,05, i valori del documento; guasto "K_MAX 64": preso |
+| 5 | specialisti (nota) | con istruzioni morte nell'FNX-W il modello si ferma ("un altro effetto in volo") | fuori dal diff: oggi `legalizza` le toglie e `bilancia` non ne crea; segnato |
+
+Dopo le correzioni (MISURATO, `risultati/compilatore.txt`): 14 prove, 45 guasti presi, fase 1 come prima.

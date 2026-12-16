@@ -1,4 +1,4 @@
-# Compilatore dentro una FPGA: prove (MISURATO, 16/12/2026 08:35 UTC, codice 204a135 + correzioni del giro 2 della revisione C5a)
+# Compilatore dentro una FPGA: prove (MISURATO, 16/12/2026 08:54 UTC, codice a2bbe5c + correzioni del giro 3 della revisione C5a)
 
 $ venv/python test/test_compila.py
 circuiti a caso: 78 alberi bilanciati (C5a) nei 748 con il bilanciamento
@@ -46,8 +46,12 @@ preso     foglia ripetuta
 preso     usi solo da a e b
 preso     SET con profondità 1
 preso     nodi nuovi a profondità 0 nella coda
+preso     nodi nuovi in coda un passo dopo
+preso     arrivo delle foglie dal grafo di prima
+preso     migliore = VCPL del k più grande
+preso     K_MAX 64
 preso     ordine di arrivo ignorato
-test_guasti_compila: 41 guasti, tutti presi
+test_guasti_compila: 45 guasti, tutti presi
 uscita 0
 
 $ venv/python test/test_compila_fase1.py --cicli 100
