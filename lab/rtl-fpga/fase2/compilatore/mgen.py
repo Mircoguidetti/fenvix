@@ -1,13 +1,13 @@
 """Traguardo M-GEN (PROGETTO-fase2, "Ordine dei lavori"; COMPILATORE.md §3): un chip FNX-IR legalizzato, con gli
-alberi bilanciati (C5a, `--senza-bilancia` per toglierli), compilato con il k scelto da `compila` (C5a: il più piccolo
-con VCPL al più 1,05 volte il migliore fino a `--k-max`), scritto su file (JSON + binario, ISA §8), riletto ed
-eseguito nel modello Python di riferimento,
+alberi bilanciati (C5a, `--senza-bilancia` per toglierli) e i coni fusi in LUT (C5, `--senza-lut`), compilato con
+il k scelto da `compila` (C5a: il più piccolo con VCPL al più 1,05 volte il migliore fino a `--k-max`), scritto su
+file (JSON + binario, ISA §8), riletto ed eseguito nel modello Python di riferimento,
 uguale all'interprete della fase 1 a ogni ciclo (uscite, registri, memorie, copie).
 
 Ingressi come `fase1/prova_rocket.py`: `reset` alto nei primi 20 cicli e di nuovo per 20 cicli a metà prova, gli
 altri ingressi (se ci sono) a caso con seme fisso.
 Uso (KaHyPar è nel venv): /home/claude/strumenti/venv/bin/python mgen.py FILE.fnx [--cicli N] [--L 14] [--k K]
-    [--k-max 256] [--senza-bilancia]
+    [--k-max 256] [--senza-bilancia] [--senza-lut]
 """
 import argparse
 import collections
@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.join(QUI, '..', 'motore'))
 sys.path.insert(0, os.path.join(QUI, '..', '..', 'fase1', 'fnxir'))
 import bilancia  # noqa: E402
 import compila  # noqa: E402
+import lut  # noqa: E402
 import fnx  # noqa: E402
 import interprete  # noqa: E402
 import isa as ISA  # noqa: E402
@@ -40,6 +41,7 @@ def argomenti(argv=None):
     p.add_argument('--k', type=int, default=None)
     p.add_argument('--k-max', type=int, default=compila.K_MAX)
     p.add_argument('--senza-bilancia', action='store_true')
+    p.add_argument('--senza-lut', action='store_true')
     return p.parse_args(argv)
 
 
@@ -56,7 +58,7 @@ def main(argv=None):
         W, bil = bilancia.bilancia(W)
     t1 = time.time()
     tab = ISA.leggi_tabella()
-    doc, prog, info = compila.compila(W, k=a.k, L=a.L, tab=tab, k_max=a.k_max)
+    doc, prog, info = compila.compila(W, k=a.k, L=a.L, tab=tab, k_max=a.k_max, lut=not a.senza_lut)
     t2 = time.time()
     with tempfile.TemporaryDirectory() as d:
         nome = os.path.join(d, 'chip')
@@ -85,18 +87,21 @@ def main(argv=None):
                 raise SystemExit(f'ciclo {c}: {n} diverso')
     t4 = time.time()
     ist, nop, reg = info['istruzioni'], info['nop'], info['registri']
-    minimo = cammino(W) * a.L
+    Wc = W if a.senza_lut else lut.fondi(W)[0]           # il cammino del programma compilato (dopo la LUT)
+    minimo = cammino(Wc) * a.L
     print(f'legalizzazione: {len(f.nodi)} operazioni FNX-IR -> {n_leg} istruzioni FNX-W; alberi bilanciati (C5a): '
           f'{bil["alberi"] if bil else "no (--senza-bilancia)"}; {len(W.istr)} istruzioni, {t1 - t0:.1f} s')
     print(f'compilazione: k = {info["k"]} (toro {info["NX"]} x {info["NY"]}), k scartati {info.get("scartati", "nessuno: k dato")}, '
           f'VCPL dei k provati {info.get("provati", "nessuno: k dato")}, '
           f'KaHyPar km1 {info["km1"]} in {info["kahypar_s"]:.1f} s, in tutto {t2 - t1:.1f} s')
-    print(f'VCPL {info["vcpl"]} cicli del core; minimo del cammino critico {minimo} ({cammino(W)} istruzioni x L), '
+    print(f'VCPL {info["vcpl"]} cicli del core; minimo del cammino critico {minimo} ({cammino(Wc)} istruzioni x L), '
           f'rapporto {info["vcpl"] / minimo:.3f}')
     print(f'parole di programma per core: max {max(ist.values())}, min {min(ist.values())}, in tutto '
           f'{sum(ist.values())}; di cui NOP: max {max(nop.values())}, in tutto {sum(nop.values())}')
     print(f'invii {info["invii"]}, copie dello stato {info["copie"]}, scritture del padrone '
           f'{info["scritture_padrone"]}; registri per core max {max(reg.values())}')
+    if info.get('lut'):
+        print(f'LUT (C5): {info["lut"]}')
     print(f'file del programma: {byte} byte (JSON + binario), riletto con da_file')
     print(f'{a.cicli} cicli uguali all\'interprete (uscite, registri, memorie; copie controllate dal modello), '
           f'{t4 - t3:.1f} s')

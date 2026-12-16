@@ -1,8 +1,8 @@
-# Compilatore dentro una FPGA: prove (MISURATO, 16/12/2026 09:23 UTC, codice 0011aa7 + correzioni del giro 4 della revisione C5a)
+# Compilatore dentro una FPGA: prove (MISURATO, 16/12/2026 10:05 UTC, codice dopo 8c2df36 con C5: lut.py, LUT di serie in compila e mgen)
 
 $ venv/python test/test_compila.py
-circuiti a caso: 78 alberi bilanciati (C5a) nei 748 con il bilanciamento
-test_compila: 15 prove passate
+circuiti a caso: 78 alberi bilanciati (C5a) nei 748 con il bilanciamento, 286 coni fusi (C5) nei 748 con la LUT
+test_compila: 17 prove passate
 uscita 0
 
 $ venv/python test/test_guasti_compila.py
@@ -53,295 +53,305 @@ preso     K_MAX 64
 preso     L ignorata nella ricerca di k
 preso     mgen: k-max di base 64
 preso     mgen: bilanciamento al contrario
+preso     LUT: figlio usato due volte preso
+preso     LUT: più di 4 foglie
+preso     LUT: bit della tavola nell'ordine sbagliato
+preso     LUT: foglie non nell'ordine della classe
+preso     LUT: foglie nell'ordine rovesciato
+preso     LUT: limite di 32 tolto
+preso     LUT: classi meno utili tenute
+preso     LUT: NOT come foglia normale
+preso     LUT: riporto non controllato
+preso     LUT: tabella non scritta nei core
 preso     ordine di arrivo ignorato
-test_guasti_compila: 48 guasti, tutti presi
+test_guasti_compila: 58 guasti, tutti presi
 uscita 0
 
 $ venv/python test/test_compila_fase1.py --cicli 100
-F_LAT0     k=1 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 3, parole max 3, invii 0, copie 0, registri max 7
-F_LAT0     k=1 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 28, parole max 4, invii 0, copie 0, registri max 7
-F_LAT0     k=2 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 5, parole max 3, invii 1, copie 0, registri max 5
-F_LAT0     k=2 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 44, parole max 4, invii 1, copie 0, registri max 5
-F_LAT0     k=4 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 5, parole max 3, invii 1, copie 0, registri max 5
-F_LAT0     k=4 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 44, parole max 4, invii 1, copie 0, registri max 5
-F_LAT0     k=8 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 5, parole max 3, invii 1, copie 0, registri max 5
-F_LAT0     k=8 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 44, parole max 4, invii 1, copie 0, registri max 5
-F_LAT1M    k=1 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 34, parole max 34, invii 0, copie 0, registri max 22
-F_LAT1M    k=1 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 113, parole max 43, invii 0, copie 0, registri max 22
-F_LAT1M    k=2 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 20, parole max 20, invii 3, copie 0, registri max 14
-F_LAT1M    k=2 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 144, parole max 27, invii 3, copie 0, registri max 15
-F_LAT1M    k=4 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 19, parole max 13, invii 9, copie 0, registri max 8
-F_LAT1M    k=4 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 148, parole max 19, invii 9, copie 0, registri max 8
-F_LAT1M    k=8 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 22, parole max 10, invii 15, copie 0, registri max 6
-F_LAT1M    k=8 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 178, parole max 12, invii 15, copie 0, registri max 7
-F_RW2      k=1 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 47, parole max 47, invii 0, copie 0, registri max 32
-F_RW2      k=1 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 113, parole max 54, invii 0, copie 0, registri max 34
-F_RW2      k=2 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 26, parole max 26, invii 4, copie 0, registri max 19
-F_RW2      k=2 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 130, parole max 36, invii 4, copie 0, registri max 19
-F_RW2      k=4 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 20, parole max 19, invii 9, copie 1, registri max 15
-F_RW2      k=4 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 145, parole max 22, invii 9, copie 1, registri max 18
-F_RW2      k=8 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 23, parole max 12, invii 12, copie 1, registri max 9
-F_RW2      k=8 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 179, parole max 13, invii 12, copie 1, registri max 10
-F_RESET    k=1 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 8, parole max 8, invii 0, copie 0, registri max 9
-F_RESET    k=1 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 56, parole max 11, invii 0, copie 0, registri max 9
-F_RESET    k=2 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 6, parole max 5, invii 0, copie 1, registri max 6
-F_RESET    k=2 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 58, parole max 8, invii 0, copie 1, registri max 6
-F_RESET    k=4 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 10, parole max 5, invii 1, copie 3, registri max 4
-F_RESET    k=4 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 75, parole max 6, invii 1, copie 3, registri max 4
-F_RESET    k=8 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 13, parole max 5, invii 2, copie 3, registri max 4
-F_RESET    k=8 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 91, parole max 6, invii 2, copie 3, registri max 4
-F_TABELLA  k=1 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 18, parole max 18, invii 0, copie 0, registri max 18
-F_TABELLA  k=1 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 51, parole max 21, invii 0, copie 0, registri max 18
-F_TABELLA  k=2 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 10, parole max 10, invii 0, copie 0, registri max 11
-F_TABELLA  k=2 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 47, parole max 12, invii 0, copie 0, registri max 11
-F_TABELLA  k=4 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 10, parole max 8, invii 5, copie 1, registri max 8
-F_TABELLA  k=4 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 75, parole max 11, invii 5, copie 1, registri max 8
-F_TABELLA  k=8 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 11, parole max 6, invii 9, copie 1, registri max 7
-F_TABELLA  k=8 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 75, parole max 8, invii 9, copie 1, registri max 7
-F_LETTURA_MORTA k=1 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 9, parole max 9, invii 0, copie 0, registri max 11
-F_LETTURA_MORTA k=1 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 29, parole max 10, invii 0, copie 0, registri max 11
-F_LETTURA_MORTA k=2 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 5, parole max 5, invii 0, copie 0, registri max 7
-F_LETTURA_MORTA k=2 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 29, parole max 6, invii 0, copie 0, registri max 7
-F_LETTURA_MORTA k=4 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 6, parole max 5, invii 1, copie 0, registri max 7
-F_LETTURA_MORTA k=4 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 45, parole max 6, invii 1, copie 0, registri max 7
-F_LETTURA_MORTA k=8 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 6, parole max 5, invii 1, copie 0, registri max 7
-F_LETTURA_MORTA k=8 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 45, parole max 6, invii 1, copie 0, registri max 7
-F_LETTURA_MORTA0 k=1 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 6, parole max 6, invii 0, copie 0, registri max 8
-F_LETTURA_MORTA0 k=1 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 19, parole max 6, invii 0, copie 0, registri max 8
-F_LETTURA_MORTA0 k=2 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 3, parole max 3, invii 0, copie 0, registri max 6
-F_LETTURA_MORTA0 k=2 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 16, parole max 3, invii 0, copie 0, registri max 6
-F_LETTURA_MORTA0 k=4 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 3, parole max 3, invii 0, copie 0, registri max 6
-F_LETTURA_MORTA0 k=4 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 16, parole max 3, invii 0, copie 0, registri max 6
-F_LETTURA_MORTA0 k=8 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 3, parole max 3, invii 0, copie 0, registri max 6
-F_LETTURA_MORTA0 k=8 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 16, parole max 3, invii 0, copie 0, registri max 6
-F_PAROLE   k=1 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 16, parole max 16, invii 0, copie 0, registri max 18
-F_PAROLE   k=1 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 43, parole max 18, invii 0, copie 0, registri max 18
-F_PAROLE   k=2 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 9, parole max 9, invii 0, copie 0, registri max 11
-F_PAROLE   k=2 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 42, parole max 11, invii 0, copie 0, registri max 11
-F_PAROLE   k=4 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 5, parole max 5, invii 0, copie 0, registri max 7
-F_PAROLE   k=4 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 42, parole max 6, invii 0, copie 0, registri max 7
-F_PAROLE   k=8 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 9, parole max 4, invii 3, copie 3, registri max 5
-F_PAROLE   k=8 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 61, parole max 5, invii 3, copie 3, registri max 5
-F_DOPPIO_VAR k=1 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 12, parole max 12, invii 0, copie 0, registri max 13
-F_DOPPIO_VAR k=1 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 59, parole max 16, invii 0, copie 0, registri max 14
-F_DOPPIO_VAR k=2 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 12, parole max 8, invii 2, copie 1, registri max 10
-F_DOPPIO_VAR k=2 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 76, parole max 11, invii 2, copie 1, registri max 10
-F_DOPPIO_VAR k=4 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 15, parole max 6, invii 6, copie 1, registri max 7
-F_DOPPIO_VAR k=4 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 92, parole max 8, invii 6, copie 1, registri max 7
-F_DOPPIO_VAR k=8 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 17, parole max 6, invii 9, copie 2, registri max 6
-F_DOPPIO_VAR k=8 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 94, parole max 7, invii 9, copie 2, registri max 6
-F_DOPPIA_ISTANZA k=1 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 7, parole max 7, invii 0, copie 0, registri max 10
-F_DOPPIA_ISTANZA k=1 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 29, parole max 8, invii 0, copie 0, registri max 10
-F_DOPPIA_ISTANZA k=2 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 6, parole max 5, invii 1, copie 0, registri max 7
-F_DOPPIA_ISTANZA k=2 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 45, parole max 5, invii 1, copie 0, registri max 7
-F_DOPPIA_ISTANZA k=4 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 6, parole max 4, invii 1, copie 0, registri max 5
-F_DOPPIA_ISTANZA k=4 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 45, parole max 5, invii 1, copie 0, registri max 5
-F_DOPPIA_ISTANZA k=8 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 6, parole max 4, invii 1, copie 0, registri max 5
-F_DOPPIA_ISTANZA k=8 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 45, parole max 5, invii 1, copie 0, registri max 5
+F_LAT0     k=1 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 3, parole max 3, invii 0, copie 0, registri max 7
+F_LAT0     k=1 L=14 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 28, parole max 4, invii 0, copie 0, registri max 7
+F_LAT0     k=2 L= 1 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 5, parole max 3, invii 1, copie 0, registri max 5
+F_LAT0     k=2 L=14 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 44, parole max 4, invii 1, copie 0, registri max 5
+F_LAT0     k=4 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 5, parole max 3, invii 1, copie 0, registri max 5
+F_LAT0     k=4 L=14 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 44, parole max 4, invii 1, copie 0, registri max 5
+F_LAT0     k=8 L= 1 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 5, parole max 3, invii 1, copie 0, registri max 5
+F_LAT0     k=8 L=14 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 44, parole max 4, invii 1, copie 0, registri max 5
+F_LAT1M    k=1 L= 1 bil=1 (alberi 0) lut=1 (coni 2): 100 cicli uguali, VCPL 30, parole max 30, invii 0, copie 0, registri max 20
+F_LAT1M    k=1 L=14 bil=0 (alberi 0) lut=1 (coni 2): 100 cicli uguali, VCPL 113, parole max 38, invii 0, copie 0, registri max 21
+F_LAT1M    k=2 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 20, parole max 20, invii 3, copie 0, registri max 14
+F_LAT1M    k=2 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 144, parole max 27, invii 3, copie 0, registri max 15
+F_LAT1M    k=4 L= 1 bil=1 (alberi 0) lut=1 (coni 2): 100 cicli uguali, VCPL 17, parole max 12, invii 8, copie 0, registri max 8
+F_LAT1M    k=4 L=14 bil=0 (alberi 0) lut=1 (coni 2): 100 cicli uguali, VCPL 160, parole max 16, invii 8, copie 0, registri max 8
+F_LAT1M    k=8 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 22, parole max 10, invii 15, copie 0, registri max 6
+F_LAT1M    k=8 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 178, parole max 12, invii 15, copie 0, registri max 7
+F_RW2      k=1 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 47, parole max 47, invii 0, copie 0, registri max 32
+F_RW2      k=1 L=14 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 113, parole max 54, invii 0, copie 0, registri max 34
+F_RW2      k=2 L= 1 bil=0 (alberi 0) lut=1 (coni 1): 100 cicli uguali, VCPL 28, parole max 28, invii 3, copie 0, registri max 26
+F_RW2      k=2 L=14 bil=1 (alberi 0) lut=1 (coni 1): 100 cicli uguali, VCPL 130, parole max 32, invii 3, copie 0, registri max 27
+F_RW2      k=4 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 20, parole max 19, invii 9, copie 1, registri max 15
+F_RW2      k=4 L=14 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 145, parole max 22, invii 9, copie 1, registri max 18
+F_RW2      k=8 L= 1 bil=0 (alberi 0) lut=1 (coni 1): 100 cicli uguali, VCPL 21, parole max 10, invii 11, copie 2, registri max 9
+F_RW2      k=8 L=14 bil=1 (alberi 0) lut=1 (coni 1): 100 cicli uguali, VCPL 164, parole max 14, invii 11, copie 2, registri max 10
+F_RESET    k=1 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 8, parole max 8, invii 0, copie 0, registri max 9
+F_RESET    k=1 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 56, parole max 11, invii 0, copie 0, registri max 9
+F_RESET    k=2 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 6, parole max 5, invii 0, copie 1, registri max 6
+F_RESET    k=2 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 58, parole max 8, invii 0, copie 1, registri max 6
+F_RESET    k=4 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 10, parole max 5, invii 1, copie 3, registri max 4
+F_RESET    k=4 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 75, parole max 6, invii 1, copie 3, registri max 4
+F_RESET    k=8 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 13, parole max 5, invii 2, copie 3, registri max 4
+F_RESET    k=8 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 91, parole max 6, invii 2, copie 3, registri max 4
+F_TABELLA  k=1 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 18, parole max 18, invii 0, copie 0, registri max 18
+F_TABELLA  k=1 L=14 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 51, parole max 21, invii 0, copie 0, registri max 18
+F_TABELLA  k=2 L= 1 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 10, parole max 10, invii 0, copie 0, registri max 11
+F_TABELLA  k=2 L=14 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 47, parole max 12, invii 0, copie 0, registri max 11
+F_TABELLA  k=4 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 10, parole max 8, invii 5, copie 1, registri max 8
+F_TABELLA  k=4 L=14 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 75, parole max 11, invii 5, copie 1, registri max 8
+F_TABELLA  k=8 L= 1 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 11, parole max 6, invii 9, copie 1, registri max 7
+F_TABELLA  k=8 L=14 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 75, parole max 8, invii 9, copie 1, registri max 7
+F_LETTURA_MORTA k=1 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 9, parole max 9, invii 0, copie 0, registri max 11
+F_LETTURA_MORTA k=1 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 29, parole max 10, invii 0, copie 0, registri max 11
+F_LETTURA_MORTA k=2 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 5, parole max 5, invii 0, copie 0, registri max 7
+F_LETTURA_MORTA k=2 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 29, parole max 6, invii 0, copie 0, registri max 7
+F_LETTURA_MORTA k=4 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 6, parole max 5, invii 1, copie 0, registri max 7
+F_LETTURA_MORTA k=4 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 45, parole max 6, invii 1, copie 0, registri max 7
+F_LETTURA_MORTA k=8 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 6, parole max 5, invii 1, copie 0, registri max 7
+F_LETTURA_MORTA k=8 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 45, parole max 6, invii 1, copie 0, registri max 7
+F_LETTURA_MORTA0 k=1 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 6, parole max 6, invii 0, copie 0, registri max 8
+F_LETTURA_MORTA0 k=1 L=14 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 19, parole max 6, invii 0, copie 0, registri max 8
+F_LETTURA_MORTA0 k=2 L= 1 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 3, parole max 3, invii 0, copie 0, registri max 6
+F_LETTURA_MORTA0 k=2 L=14 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 16, parole max 3, invii 0, copie 0, registri max 6
+F_LETTURA_MORTA0 k=4 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 3, parole max 3, invii 0, copie 0, registri max 6
+F_LETTURA_MORTA0 k=4 L=14 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 16, parole max 3, invii 0, copie 0, registri max 6
+F_LETTURA_MORTA0 k=8 L= 1 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 3, parole max 3, invii 0, copie 0, registri max 6
+F_LETTURA_MORTA0 k=8 L=14 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 16, parole max 3, invii 0, copie 0, registri max 6
+F_PAROLE   k=1 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 16, parole max 16, invii 0, copie 0, registri max 18
+F_PAROLE   k=1 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 43, parole max 18, invii 0, copie 0, registri max 18
+F_PAROLE   k=2 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 9, parole max 9, invii 0, copie 0, registri max 11
+F_PAROLE   k=2 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 42, parole max 11, invii 0, copie 0, registri max 11
+F_PAROLE   k=4 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 5, parole max 5, invii 0, copie 0, registri max 7
+F_PAROLE   k=4 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 42, parole max 6, invii 0, copie 0, registri max 7
+F_PAROLE   k=8 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 9, parole max 4, invii 3, copie 3, registri max 5
+F_PAROLE   k=8 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 61, parole max 5, invii 3, copie 3, registri max 5
+F_DOPPIO_VAR k=1 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 12, parole max 12, invii 0, copie 0, registri max 13
+F_DOPPIO_VAR k=1 L=14 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 59, parole max 16, invii 0, copie 0, registri max 14
+F_DOPPIO_VAR k=2 L= 1 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 12, parole max 8, invii 2, copie 1, registri max 10
+F_DOPPIO_VAR k=2 L=14 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 76, parole max 11, invii 2, copie 1, registri max 10
+F_DOPPIO_VAR k=4 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 15, parole max 6, invii 6, copie 1, registri max 7
+F_DOPPIO_VAR k=4 L=14 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 92, parole max 8, invii 6, copie 1, registri max 7
+F_DOPPIO_VAR k=8 L= 1 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 17, parole max 6, invii 9, copie 2, registri max 6
+F_DOPPIO_VAR k=8 L=14 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 94, parole max 7, invii 9, copie 2, registri max 6
+F_DOPPIA_ISTANZA k=1 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 7, parole max 7, invii 0, copie 0, registri max 10
+F_DOPPIA_ISTANZA k=1 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 29, parole max 8, invii 0, copie 0, registri max 10
+F_DOPPIA_ISTANZA k=2 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 6, parole max 5, invii 1, copie 0, registri max 7
+F_DOPPIA_ISTANZA k=2 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 45, parole max 5, invii 1, copie 0, registri max 7
+F_DOPPIA_ISTANZA k=4 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 6, parole max 4, invii 1, copie 0, registri max 5
+F_DOPPIA_ISTANZA k=4 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 45, parole max 5, invii 1, copie 0, registri max 5
+F_DOPPIA_ISTANZA k=8 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 6, parole max 4, invii 1, copie 0, registri max 5
+F_DOPPIA_ISTANZA k=8 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 45, parole max 5, invii 1, copie 0, registri max 5
 F_LARGO    k=1 L= 1: non sta (core 0: 2509 registri, più di 2.048)
 F_LARGO    k=1 L=14: non sta (core 0: 22505 registri, più di 2.048)
-F_LARGO    k=2 L= 1: non sta (core 1: 10527 registri, più di 2.048)
-F_LARGO    k=2 L=14: non sta (core 0: 11989 registri, più di 2.048)
+F_LARGO    k=2 L= 1: non sta (core 1: 11307 registri, più di 2.048)
+F_LARGO    k=2 L=14: non sta (core 0: 9586 registri, più di 2.048)
 F_LARGO    k=4 L= 1: non sta (core 0: 5638 registri, più di 2.048)
 F_LARGO    k=4 L=14: non sta (core 0: 5903 registri, più di 2.048)
-F_LARGO    k=8 L= 1: non sta (core 0: 3378 registri, più di 2.048)
-F_LARGO    k=8 L=14: non sta (core 0: 2596 registri, più di 2.048)
+F_LARGO    k=8 L= 1: non sta (core 0: 3120 registri, più di 2.048)
+F_LARGO    k=8 L=14: non sta (core 2: 2620 registri, più di 2.048)
 F_LARGO    k=16 L= 1: non sta (core 3: 2211 registri, più di 2.048)
 F_LARGO    k=16 L=14: non sta (core 3: 2184 registri, più di 2.048)
 F_LARGO    k=32 L=14: non sta (programmi oltre 4096 parole: {(0, 0): 4729})
 F_LARGO    k=32: L=1: 100 cicli uguali, VCPL 21393
 F_LARGO    k=64: L=1: 100 cicli uguali, VCPL 20810; L=14: 20 cicli uguali, VCPL 281246 (NOP lunghi spezzati)
-F_DUE_ISTANZE k=1 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 10, parole max 10, invii 0, copie 0, registri max 9
-F_DUE_ISTANZE k=1 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 57, parole max 13, invii 0, copie 0, registri max 9
-F_DUE_ISTANZE k=2 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 5, parole max 5, invii 0, copie 0, registri max 5
-F_DUE_ISTANZE k=2 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 56, parole max 8, invii 0, copie 0, registri max 5
-F_DUE_ISTANZE k=4 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 9, parole max 4, invii 2, copie 2, registri max 4
-F_DUE_ISTANZE k=4 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 74, parole max 6, invii 2, copie 2, registri max 5
-F_DUE_ISTANZE k=8 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 13, parole max 5, invii 4, copie 4, registri max 3
-F_DUE_ISTANZE k=8 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 91, parole max 6, invii 4, copie 4, registri max 3
-F_TRE_SCRITTORI k=1 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 172, parole max 172, invii 0, copie 0, registri max 47
-F_TRE_SCRITTORI k=1 L=14 bil=1 (alberi 6): 100 cicli uguali, VCPL 321, parole max 205, invii 0, copie 0, registri max 51
-F_TRE_SCRITTORI k=2 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 118, parole max 94, invii 9, copie 0, registri max 28
-F_TRE_SCRITTORI k=2 L=14 bil=1 (alberi 6): 100 cicli uguali, VCPL 381, parole max 116, invii 10, copie 0, registri max 34
-F_TRE_SCRITTORI k=4 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 80, parole max 53, invii 20, copie 0, registri max 24
-F_TRE_SCRITTORI k=4 L=14 bil=1 (alberi 6): 100 cicli uguali, VCPL 414, parole max 68, invii 18, copie 0, registri max 25
-F_TRE_SCRITTORI k=8 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 68, parole max 32, invii 37, copie 0, registri max 17
-F_TRE_SCRITTORI k=8 L=14 bil=1 (alberi 6): 100 cicli uguali, VCPL 481, parole max 45, invii 37, copie 0, registri max 19
-F_ASYNC    k=1 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 8, parole max 8, invii 0, copie 0, registri max 9
-F_ASYNC    k=1 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 70, parole max 12, invii 0, copie 0, registri max 9
-F_ASYNC    k=2 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 10, parole max 6, invii 1, copie 1, registri max 8
-F_ASYNC    k=2 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 88, parole max 9, invii 1, copie 1, registri max 8
-F_ASYNC    k=4 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 14, parole max 4, invii 3, copie 2, registri max 6
-F_ASYNC    k=4 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 105, parole max 6, invii 3, copie 2, registri max 6
-F_ASYNC    k=8 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 18, parole max 4, invii 4, copie 2, registri max 4
-F_ASYNC    k=8 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 122, parole max 5, invii 4, copie 2, registri max 4
-V_INDICI_E_FUNZIONI k=1 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 152, parole max 152, invii 0, copie 0, registri max 44
-V_INDICI_E_FUNZIONI k=1 L=14 bil=1 (alberi 1): 100 cicli uguali, VCPL 227, parole max 170, invii 0, copie 0, registri max 54
-V_INDICI_E_FUNZIONI k=2 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 81, parole max 81, invii 7, copie 0, registri max 27
-V_INDICI_E_FUNZIONI k=2 L=14 bil=1 (alberi 1): 100 cicli uguali, VCPL 258, parole max 117, invii 7, copie 0, registri max 38
-V_INDICI_E_FUNZIONI k=4 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 58, parole max 47, invii 17, copie 0, registri max 17
-V_INDICI_E_FUNZIONI k=4 L=14 bil=1 (alberi 1): 100 cicli uguali, VCPL 273, parole max 62, invii 18, copie 0, registri max 24
-V_INDICI_E_FUNZIONI k=8 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 56, parole max 30, invii 32, copie 0, registri max 13
-V_INDICI_E_FUNZIONI k=8 L=14 bil=1 (alberi 1): 100 cicli uguali, VCPL 293, parole max 38, invii 33, copie 0, registri max 13
-V_SEGNO_PORTA k=1 L= 1 bil=1 (alberi 1): 100 cicli uguali, VCPL 12, parole max 12, invii 0, copie 0, registri max 6
-V_SEGNO_PORTA k=1 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 126, parole max 20, invii 0, copie 0, registri max 7
-V_SEGNO_PORTA k=2 L= 1 bil=1 (alberi 1): 100 cicli uguali, VCPL 17, parole max 8, invii 2, copie 0, registri max 4
-V_SEGNO_PORTA k=2 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 158, parole max 12, invii 2, copie 0, registri max 4
-V_SEGNO_PORTA k=4 L= 1 bil=1 (alberi 1): 100 cicli uguali, VCPL 22, parole max 7, invii 5, copie 0, registri max 4
-V_SEGNO_PORTA k=4 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 175, parole max 9, invii 5, copie 0, registri max 4
-V_SEGNO_PORTA k=8 L= 1 bil=1 (alberi 1): 100 cicli uguali, VCPL 27, parole max 5, invii 8, copie 1, registri max 3
-V_SEGNO_PORTA k=8 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 192, parole max 7, invii 8, copie 1, registri max 3
-V_SEGNO    k=1 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 54, parole max 54, invii 0, copie 0, registri max 24
-V_SEGNO    k=1 L=14 bil=1 (alberi 1): 100 cicli uguali, VCPL 268, parole max 75, invii 0, copie 0, registri max 29
-V_SEGNO    k=2 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 28, parole max 28, invii 1, copie 0, registri max 16
-V_SEGNO    k=2 L=14 bil=1 (alberi 1): 100 cicli uguali, VCPL 284, parole max 47, invii 1, copie 0, registri max 17
-V_SEGNO    k=4 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 25, parole max 16, invii 4, copie 0, registri max 12
-V_SEGNO    k=4 L=14 bil=1 (alberi 1): 100 cicli uguali, VCPL 300, parole max 26, invii 4, copie 0, registri max 12
-V_SEGNO    k=8 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 39, parole max 11, invii 10, copie 1, registri max 8
-V_SEGNO    k=8 L=14 bil=1 (alberi 1): 100 cicli uguali, VCPL 320, parole max 17, invii 10, copie 2, registri max 9
-V_ASYNC    k=1 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 8, parole max 8, invii 0, copie 0, registri max 9
-V_ASYNC    k=1 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 70, parole max 12, invii 0, copie 0, registri max 9
-V_ASYNC    k=2 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 10, parole max 6, invii 1, copie 1, registri max 8
-V_ASYNC    k=2 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 88, parole max 9, invii 1, copie 1, registri max 8
-V_ASYNC    k=4 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 14, parole max 4, invii 3, copie 2, registri max 6
-V_ASYNC    k=4 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 105, parole max 6, invii 3, copie 2, registri max 6
-V_ASYNC    k=8 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 18, parole max 4, invii 4, copie 2, registri max 4
-V_ASYNC    k=8 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 122, parole max 5, invii 4, copie 2, registri max 4
-V_DIR      k=1 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 33, parole max 33, invii 0, copie 0, registri max 18
-V_DIR      k=1 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 127, parole max 41, invii 0, copie 0, registri max 18
-V_DIR      k=2 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 18, parole max 18, invii 1, copie 0, registri max 14
-V_DIR      k=2 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 143, parole max 26, invii 1, copie 0, registri max 13
-V_DIR      k=4 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 14, parole max 10, invii 2, copie 0, registri max 9
-V_DIR      k=4 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 143, parole max 18, invii 2, copie 0, registri max 10
-V_DIR      k=8 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 17, parole max 7, invii 6, copie 0, registri max 7
-V_DIR      k=8 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 159, parole max 11, invii 6, copie 0, registri max 7
-V_BYTE     k=1 L= 1 bil=1 (alberi 1): 100 cicli uguali, VCPL 26, parole max 26, invii 0, copie 0, registri max 16
-V_BYTE     k=1 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 113, parole max 35, invii 0, copie 0, registri max 17
-V_BYTE     k=2 L= 1 bil=1 (alberi 1): 100 cicli uguali, VCPL 19, parole max 16, invii 4, copie 0, registri max 10
-V_BYTE     k=2 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 145, parole max 26, invii 4, copie 0, registri max 10
-V_BYTE     k=4 L= 1 bil=1 (alberi 1): 100 cicli uguali, VCPL 17, parole max 11, invii 8, copie 0, registri max 8
-V_BYTE     k=4 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 178, parole max 17, invii 8, copie 0, registri max 8
-V_BYTE     k=8 L= 1 bil=1 (alberi 1): 100 cicli uguali, VCPL 26, parole max 8, invii 13, copie 0, registri max 6
-V_BYTE     k=8 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 197, parole max 12, invii 14, copie 0, registri max 6
-V_INIT     k=1 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 7, parole max 7, invii 0, copie 0, registri max 7
-V_INIT     k=1 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 42, parole max 9, invii 0, copie 0, registri max 7
-V_INIT     k=2 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 4, parole max 4, invii 0, copie 0, registri max 4
-V_INIT     k=2 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 42, parole max 6, invii 0, copie 0, registri max 4
-V_INIT     k=4 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 8, parole max 4, invii 1, copie 2, registri max 3
-V_INIT     k=4 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 60, parole max 5, invii 1, copie 2, registri max 4
-V_INIT     k=8 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 9, parole max 5, invii 1, copie 3, registri max 3
-V_INIT     k=8 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 61, parole max 6, invii 1, copie 3, registri max 3
-V_CATENA   k=1 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 17, parole max 17, invii 0, copie 0, registri max 10
-V_CATENA   k=1 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 140, parole max 26, invii 0, copie 0, registri max 11
-V_CATENA   k=2 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 16, parole max 11, invii 3, copie 0, registri max 7
-V_CATENA   k=2 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 156, parole max 19, invii 3, copie 0, registri max 7
-V_CATENA   k=4 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 17, parole max 7, invii 6, copie 0, registri max 5
-V_CATENA   k=4 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 173, parole max 11, invii 6, copie 0, registri max 5
-V_CATENA   k=8 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 27, parole max 7, invii 10, copie 0, registri max 5
-V_CATENA   k=8 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 222, parole max 9, invii 10, copie 0, registri max 5
-V_HIER     k=1 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 14, parole max 14, invii 0, copie 0, registri max 15
-V_HIER     k=1 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 47, parole max 16, invii 0, copie 0, registri max 15
-V_HIER     k=2 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 11, parole max 9, invii 2, copie 0, registri max 9
-V_HIER     k=2 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 61, parole max 11, invii 2, copie 0, registri max 9
-V_HIER     k=4 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 8, parole max 8, invii 6, copie 0, registri max 6
-V_HIER     k=4 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 60, parole max 10, invii 6, copie 0, registri max 6
-V_HIER     k=8 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 10, parole max 5, invii 9, copie 0, registri max 4
-V_HIER     k=8 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 62, parole max 7, invii 9, copie 0, registri max 4
-V_PEZZI    k=1 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 16, parole max 16, invii 0, copie 0, registri max 15
-V_PEZZI    k=1 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 56, parole max 19, invii 0, copie 0, registri max 15
-V_PEZZI    k=2 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 9, parole max 9, invii 0, copie 0, registri max 9
-V_PEZZI    k=2 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 56, parole max 12, invii 0, copie 0, registri max 9
-V_PEZZI    k=4 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 7, parole max 7, invii 1, copie 0, registri max 5
-V_PEZZI    k=4 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 72, parole max 9, invii 1, copie 0, registri max 6
-V_PEZZI    k=8 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 9, parole max 4, invii 2, copie 3, registri max 5
-V_PEZZI    k=8 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 74, parole max 5, invii 2, copie 3, registri max 5
-V_ARR      k=1 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 31, parole max 31, invii 0, copie 0, registri max 16
-V_ARR      k=1 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 130, parole max 44, invii 0, copie 0, registri max 19
-V_ARR      k=2 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 20, parole max 20, invii 4, copie 0, registri max 12
-V_ARR      k=2 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 145, parole max 27, invii 4, copie 0, registri max 13
-V_ARR      k=4 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 20, parole max 12, invii 9, copie 0, registri max 9
-V_ARR      k=4 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 174, parole max 17, invii 9, copie 0, registri max 9
-V_ARR      k=8 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 25, parole max 8, invii 14, copie 0, registri max 7
-V_ARR      k=8 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 194, parole max 11, invii 14, copie 0, registri max 7
-V_ARR_N    k=1 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 1453, parole max 1453, invii 0, copie 0, registri max 806
-V_ARR_N    k=1 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 1471, parole max 1456, invii 0, copie 0, registri max 806
-V_ARR_N    k=2 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 756, parole max 756, invii 45, copie 0, registri max 436
-V_ARR_N    k=2 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 783, parole max 762, invii 45, copie 0, registri max 427
-V_ARR_N    k=4 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 406, parole max 406, invii 107, copie 0, registri max 226
-V_ARR_N    k=4 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 464, parole max 415, invii 107, copie 0, registri max 219
-V_ARR_N    k=8 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 239, parole max 239, invii 182, copie 0, registri max 121
-V_ARR_N    k=8 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 330, parole max 254, invii 182, copie 0, registri max 120
-V_LOCALI   k=1 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 21, parole max 21, invii 0, copie 0, registri max 15
-V_LOCALI   k=1 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 85, parole max 26, invii 0, copie 0, registri max 16
-V_LOCALI   k=2 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 12, parole max 12, invii 0, copie 1, registri max 10
-V_LOCALI   k=2 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 86, parole max 17, invii 0, copie 1, registri max 10
-V_LOCALI   k=4 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 10, parole max 8, invii 2, copie 2, registri max 7
-V_LOCALI   k=4 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 100, parole max 13, invii 2, copie 2, registri max 7
-V_LOCALI   k=8 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 15, parole max 5, invii 6, copie 3, registri max 4
-V_LOCALI   k=8 L=14 bil=1 (alberi 0): 100 cicli uguali, VCPL 119, parole max 8, invii 6, copie 3, registri max 4
-V_ACCENTI  k=1 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 9, parole max 9, invii 0, copie 0, registri max 10
-V_ACCENTI  k=1 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 45, parole max 11, invii 0, copie 0, registri max 10
-V_ACCENTI  k=2 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 7, parole max 7, invii 2, copie 0, registri max 8
-V_ACCENTI  k=2 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 59, parole max 9, invii 2, copie 0, registri max 8
-V_ACCENTI  k=4 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 8, parole max 4, invii 4, copie 0, registri max 6
-V_ACCENTI  k=4 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 60, parole max 6, invii 4, copie 0, registri max 6
-V_ACCENTI  k=8 L= 1 bil=1 (alberi 0): 100 cicli uguali, VCPL 12, parole max 5, invii 7, copie 0, registri max 4
-V_ACCENTI  k=8 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 77, parole max 6, invii 7, copie 0, registri max 4
-t1         k=1 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 47, parole max 47, invii 0, copie 0, registri max 33
-t1         k=1 L=14 bil=1 (alberi 2): 100 cicli uguali, VCPL 113, parole max 53, invii 0, copie 0, registri max 35
-t1         k=2 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 24, parole max 24, invii 0, copie 0, registri max 19
-t1         k=2 L=14 bil=1 (alberi 2): 100 cicli uguali, VCPL 113, parole max 33, invii 0, copie 0, registri max 21
-t1         k=4 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 13, parole max 13, invii 1, copie 0, registri max 14
-t1         k=4 L=14 bil=1 (alberi 2): 100 cicli uguali, VCPL 129, parole max 20, invii 1, copie 0, registri max 13
-t1         k=8 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 14, parole max 8, invii 3, copie 0, registri max 8
-t1         k=8 L=14 bil=1 (alberi 2): 100 cicli uguali, VCPL 144, parole max 12, invii 3, copie 0, registri max 9
-t7         k=1 L= 1 bil=1 (alberi 3): 100 cicli uguali, VCPL 93, parole max 93, invii 0, copie 0, registri max 41
-t7         k=1 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 155, parole max 104, invii 0, copie 0, registri max 48
-t7         k=2 L= 1 bil=1 (alberi 3): 100 cicli uguali, VCPL 47, parole max 47, invii 1, copie 0, registri max 28
-t7         k=2 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 155, parole max 65, invii 1, copie 0, registri max 32
-t7         k=4 L= 1 bil=1 (alberi 3): 100 cicli uguali, VCPL 35, parole max 26, invii 4, copie 0, registri max 21
-t7         k=4 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 171, parole max 37, invii 4, copie 0, registri max 21
-t7         k=8 L= 1 bil=1 (alberi 3): 100 cicli uguali, VCPL 24, parole max 16, invii 10, copie 0, registri max 12
-t7         k=8 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 188, parole max 23, invii 10, copie 0, registri max 13
-t32        k=1 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 206, parole max 206, invii 0, copie 0, registri max 56
-t32        k=1 L=14 bil=1 (alberi 1): 100 cicli uguali, VCPL 219, parole max 206, invii 0, copie 0, registri max 61
-t32        k=2 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 105, parole max 105, invii 3, copie 0, registri max 38
-t32        k=2 L=14 bil=1 (alberi 1): 100 cicli uguali, VCPL 158, parole max 112, invii 2, copie 0, registri max 45
-t32        k=4 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 65, parole max 56, invii 8, copie 0, registri max 43
-t32        k=4 L=14 bil=1 (alberi 1): 100 cicli uguali, VCPL 163, parole max 77, invii 8, copie 0, registri max 33
-t32        k=8 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 58, parole max 33, invii 18, copie 0, registri max 22
-t32        k=8 L=14 bil=1 (alberi 1): 100 cicli uguali, VCPL 178, parole max 52, invii 16, copie 0, registri max 21
-t33        k=1 L= 1 bil=1 (alberi 4): 100 cicli uguali, VCPL 288, parole max 288, invii 0, copie 0, registri max 78
-t33        k=1 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 476, parole max 302, invii 0, copie 0, registri max 90
-t33        k=2 L= 1 bil=1 (alberi 4): 100 cicli uguali, VCPL 147, parole max 147, invii 4, copie 0, registri max 52
-t33        k=2 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 508, parole max 175, invii 4, copie 0, registri max 71
-t33        k=4 L= 1 bil=1 (alberi 4): 100 cicli uguali, VCPL 78, parole max 78, invii 12, copie 0, registri max 31
-t33        k=4 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 525, parole max 100, invii 11, copie 0, registri max 43
-t33        k=8 L= 1 bil=1 (alberi 4): 100 cicli uguali, VCPL 45, parole max 45, invii 21, copie 0, registri max 27
-t33        k=8 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 544, parole max 65, invii 22, copie 0, registri max 30
-t64        k=1 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 417, parole max 417, invii 0, copie 0, registri max 90
-t64        k=1 L=14 bil=1 (alberi 3): 100 cicli uguali, VCPL 430, parole max 417, invii 0, copie 0, registri max 117
-t64        k=2 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 214, parole max 214, invii 4, copie 0, registri max 74
-t64        k=2 L=14 bil=1 (alberi 3): 100 cicli uguali, VCPL 239, parole max 213, invii 4, copie 0, registri max 75
-t64        k=4 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 128, parole max 113, invii 13, copie 0, registri max 54
-t64        k=4 L=14 bil=1 (alberi 3): 100 cicli uguali, VCPL 185, parole max 126, invii 13, copie 0, registri max 44
-t64        k=8 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 93, parole max 64, invii 27, copie 0, registri max 37
-t64        k=8 L=14 bil=1 (alberi 3): 100 cicli uguali, VCPL 190, parole max 83, invii 25, copie 0, registri max 47
-t65        k=1 L= 1 bil=1 (alberi 4): 100 cicli uguali, VCPL 521, parole max 521, invii 0, copie 0, registri max 133
-t65        k=1 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 924, parole max 551, invii 0, copie 0, registri max 142
-t65        k=2 L= 1 bil=1 (alberi 4): 100 cicli uguali, VCPL 265, parole max 265, invii 5, copie 0, registri max 85
-t65        k=2 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 972, parole max 308, invii 6, copie 0, registri max 129
-t65        k=4 L= 1 bil=1 (alberi 4): 100 cicli uguali, VCPL 137, parole max 137, invii 15, copie 0, registri max 67
-t65        k=4 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 989, parole max 169, invii 16, copie 0, registri max 74
-t65        k=8 L= 1 bil=1 (alberi 4): 100 cicli uguali, VCPL 132, parole max 79, invii 30, copie 0, registri max 56
-t65        k=8 L=14 bil=0 (alberi 0): 100 cicli uguali, VCPL 1024, parole max 104, invii 31, copie 0, registri max 51
-t128       k=1 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 926, parole max 926, invii 0, copie 0, registri max 158
-t128       k=1 L=14 bil=1 (alberi 3): 100 cicli uguali, VCPL 939, parole max 926, invii 0, copie 0, registri max 224
-t128       k=2 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 475, parole max 475, invii 6, copie 0, registri max 124
-t128       k=2 L=14 bil=1 (alberi 3): 100 cicli uguali, VCPL 594, parole max 472, invii 5, copie 0, registri max 137
-t128       k=4 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 390, parole max 240, invii 17, copie 0, registri max 109
-t128       k=4 L=14 bil=1 (alberi 3): 100 cicli uguali, VCPL 594, parole max 266, invii 17, copie 0, registri max 108
-t128       k=8 L= 1 bil=0 (alberi 0): 100 cicli uguali, VCPL 201, parole max 130, invii 37, copie 0, registri max 79
-t128       k=8 L=14 bil=1 (alberi 3): 100 cicli uguali, VCPL 610, parole max 149, invii 35, copie 0, registri max 74
-test_compila_fase1: 35 casi, 275 compilazioni uguali all'interprete, 11 che non stanno in k core: [('F_LARGO', 1, 1), ('F_LARGO', 1, 14), ('F_LARGO', 2, 1), ('F_LARGO', 2, 14), ('F_LARGO', 4, 1), ('F_LARGO', 4, 14), ('F_LARGO', 8, 1), ('F_LARGO', 8, 14), ('F_LARGO', 16, 1), ('F_LARGO', 16, 14), ('F_LARGO', 32, 14)]; C5a: 31 alberi in 13 casi
+F_DUE_ISTANZE k=1 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 10, parole max 10, invii 0, copie 0, registri max 9
+F_DUE_ISTANZE k=1 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 57, parole max 13, invii 0, copie 0, registri max 9
+F_DUE_ISTANZE k=2 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 5, parole max 5, invii 0, copie 0, registri max 5
+F_DUE_ISTANZE k=2 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 56, parole max 8, invii 0, copie 0, registri max 5
+F_DUE_ISTANZE k=4 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 9, parole max 4, invii 2, copie 2, registri max 4
+F_DUE_ISTANZE k=4 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 74, parole max 6, invii 2, copie 2, registri max 5
+F_DUE_ISTANZE k=8 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 13, parole max 5, invii 4, copie 4, registri max 3
+F_DUE_ISTANZE k=8 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 91, parole max 6, invii 4, copie 4, registri max 3
+F_TRE_SCRITTORI k=1 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 172, parole max 172, invii 0, copie 0, registri max 47
+F_TRE_SCRITTORI k=1 L=14 bil=1 (alberi 6) lut=0 (coni 0): 100 cicli uguali, VCPL 321, parole max 205, invii 0, copie 0, registri max 51
+F_TRE_SCRITTORI k=2 L= 1 bil=0 (alberi 0) lut=1 (coni 6): 100 cicli uguali, VCPL 100, parole max 87, invii 10, copie 0, registri max 31
+F_TRE_SCRITTORI k=2 L=14 bil=1 (alberi 6) lut=1 (coni 6): 100 cicli uguali, VCPL 307, parole max 106, invii 10, copie 0, registri max 35
+F_TRE_SCRITTORI k=4 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 80, parole max 53, invii 20, copie 0, registri max 24
+F_TRE_SCRITTORI k=4 L=14 bil=1 (alberi 6) lut=0 (coni 0): 100 cicli uguali, VCPL 414, parole max 68, invii 18, copie 0, registri max 25
+F_TRE_SCRITTORI k=8 L= 1 bil=0 (alberi 0) lut=1 (coni 6): 100 cicli uguali, VCPL 64, parole max 32, invii 40, copie 0, registri max 17
+F_TRE_SCRITTORI k=8 L=14 bil=1 (alberi 6) lut=1 (coni 6): 100 cicli uguali, VCPL 404, parole max 43, invii 41, copie 0, registri max 17
+F_ASYNC    k=1 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 8, parole max 8, invii 0, copie 0, registri max 9
+F_ASYNC    k=1 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 70, parole max 12, invii 0, copie 0, registri max 9
+F_ASYNC    k=2 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 10, parole max 6, invii 1, copie 1, registri max 8
+F_ASYNC    k=2 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 88, parole max 9, invii 1, copie 1, registri max 8
+F_ASYNC    k=4 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 14, parole max 4, invii 3, copie 2, registri max 6
+F_ASYNC    k=4 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 105, parole max 6, invii 3, copie 2, registri max 6
+F_ASYNC    k=8 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 18, parole max 4, invii 4, copie 2, registri max 4
+F_ASYNC    k=8 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 122, parole max 5, invii 4, copie 2, registri max 4
+V_INDICI_E_FUNZIONI k=1 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 152, parole max 152, invii 0, copie 0, registri max 44
+V_INDICI_E_FUNZIONI k=1 L=14 bil=1 (alberi 1) lut=0 (coni 0): 100 cicli uguali, VCPL 227, parole max 170, invii 0, copie 0, registri max 54
+V_INDICI_E_FUNZIONI k=2 L= 1 bil=0 (alberi 0) lut=1 (coni 8): 100 cicli uguali, VCPL 87, parole max 74, invii 7, copie 0, registri max 27
+V_INDICI_E_FUNZIONI k=2 L=14 bil=1 (alberi 1) lut=1 (coni 7): 100 cicli uguali, VCPL 219, parole max 89, invii 7, copie 0, registri max 41
+V_INDICI_E_FUNZIONI k=4 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 58, parole max 47, invii 17, copie 0, registri max 17
+V_INDICI_E_FUNZIONI k=4 L=14 bil=1 (alberi 1) lut=0 (coni 0): 100 cicli uguali, VCPL 273, parole max 62, invii 18, copie 0, registri max 24
+V_INDICI_E_FUNZIONI k=8 L= 1 bil=0 (alberi 0) lut=1 (coni 8): 100 cicli uguali, VCPL 58, parole max 28, invii 34, copie 0, registri max 14
+V_INDICI_E_FUNZIONI k=8 L=14 bil=1 (alberi 1) lut=1 (coni 7): 100 cicli uguali, VCPL 267, parole max 33, invii 31, copie 0, registri max 13
+V_SEGNO_PORTA k=1 L= 1 bil=1 (alberi 1) lut=1 (coni 1): 100 cicli uguali, VCPL 10, parole max 10, invii 0, copie 0, registri max 6
+V_SEGNO_PORTA k=1 L=14 bil=0 (alberi 0) lut=1 (coni 1): 100 cicli uguali, VCPL 100, parole max 16, invii 0, copie 0, registri max 7
+V_SEGNO_PORTA k=2 L= 1 bil=1 (alberi 1) lut=0 (coni 0): 100 cicli uguali, VCPL 17, parole max 8, invii 2, copie 0, registri max 4
+V_SEGNO_PORTA k=2 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 158, parole max 12, invii 2, copie 0, registri max 4
+V_SEGNO_PORTA k=4 L= 1 bil=1 (alberi 1) lut=1 (coni 1): 100 cicli uguali, VCPL 19, parole max 5, invii 4, copie 1, registri max 4
+V_SEGNO_PORTA k=4 L=14 bil=0 (alberi 0) lut=1 (coni 1): 100 cicli uguali, VCPL 149, parole max 7, invii 4, copie 1, registri max 4
+V_SEGNO_PORTA k=8 L= 1 bil=1 (alberi 1) lut=0 (coni 0): 100 cicli uguali, VCPL 27, parole max 5, invii 8, copie 1, registri max 3
+V_SEGNO_PORTA k=8 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 192, parole max 7, invii 8, copie 1, registri max 3
+V_SEGNO    k=1 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 54, parole max 54, invii 0, copie 0, registri max 24
+V_SEGNO    k=1 L=14 bil=1 (alberi 1) lut=0 (coni 0): 100 cicli uguali, VCPL 268, parole max 75, invii 0, copie 0, registri max 29
+V_SEGNO    k=2 L= 1 bil=0 (alberi 0) lut=1 (coni 1): 100 cicli uguali, VCPL 27, parole max 27, invii 2, copie 0, registri max 19
+V_SEGNO    k=2 L=14 bil=1 (alberi 1) lut=1 (coni 1): 100 cicli uguali, VCPL 270, parole max 45, invii 2, copie 0, registri max 17
+V_SEGNO    k=4 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 25, parole max 16, invii 4, copie 0, registri max 12
+V_SEGNO    k=4 L=14 bil=1 (alberi 1) lut=0 (coni 0): 100 cicli uguali, VCPL 300, parole max 26, invii 4, copie 0, registri max 12
+V_SEGNO    k=8 L= 1 bil=0 (alberi 0) lut=1 (coni 1): 100 cicli uguali, VCPL 30, parole max 10, invii 11, copie 1, registri max 8
+V_SEGNO    k=8 L=14 bil=1 (alberi 1) lut=1 (coni 1): 100 cicli uguali, VCPL 305, parole max 17, invii 11, copie 0, registri max 10
+V_ASYNC    k=1 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 8, parole max 8, invii 0, copie 0, registri max 9
+V_ASYNC    k=1 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 70, parole max 12, invii 0, copie 0, registri max 9
+V_ASYNC    k=2 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 10, parole max 6, invii 1, copie 1, registri max 8
+V_ASYNC    k=2 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 88, parole max 9, invii 1, copie 1, registri max 8
+V_ASYNC    k=4 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 14, parole max 4, invii 3, copie 2, registri max 6
+V_ASYNC    k=4 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 105, parole max 6, invii 3, copie 2, registri max 6
+V_ASYNC    k=8 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 18, parole max 4, invii 4, copie 2, registri max 4
+V_ASYNC    k=8 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 122, parole max 5, invii 4, copie 2, registri max 4
+V_DIR      k=1 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 33, parole max 33, invii 0, copie 0, registri max 18
+V_DIR      k=1 L=14 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 127, parole max 41, invii 0, copie 0, registri max 18
+V_DIR      k=2 L= 1 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 18, parole max 18, invii 1, copie 0, registri max 14
+V_DIR      k=2 L=14 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 143, parole max 26, invii 1, copie 0, registri max 13
+V_DIR      k=4 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 14, parole max 10, invii 2, copie 0, registri max 9
+V_DIR      k=4 L=14 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 143, parole max 18, invii 2, copie 0, registri max 10
+V_DIR      k=8 L= 1 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 17, parole max 7, invii 6, copie 0, registri max 7
+V_DIR      k=8 L=14 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 159, parole max 11, invii 6, copie 0, registri max 7
+V_BYTE     k=1 L= 1 bil=1 (alberi 1) lut=1 (coni 2): 100 cicli uguali, VCPL 23, parole max 23, invii 0, copie 0, registri max 16
+V_BYTE     k=1 L=14 bil=0 (alberi 0) lut=1 (coni 2): 100 cicli uguali, VCPL 113, parole max 33, invii 0, copie 0, registri max 16
+V_BYTE     k=2 L= 1 bil=1 (alberi 1) lut=0 (coni 0): 100 cicli uguali, VCPL 19, parole max 16, invii 4, copie 0, registri max 10
+V_BYTE     k=2 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 145, parole max 26, invii 4, copie 0, registri max 10
+V_BYTE     k=4 L= 1 bil=1 (alberi 1) lut=1 (coni 2): 100 cicli uguali, VCPL 15, parole max 10, invii 8, copie 0, registri max 8
+V_BYTE     k=4 L=14 bil=0 (alberi 0) lut=1 (coni 2): 100 cicli uguali, VCPL 145, parole max 13, invii 8, copie 0, registri max 8
+V_BYTE     k=8 L= 1 bil=1 (alberi 1) lut=0 (coni 0): 100 cicli uguali, VCPL 26, parole max 8, invii 13, copie 0, registri max 6
+V_BYTE     k=8 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 197, parole max 12, invii 14, copie 0, registri max 6
+V_INIT     k=1 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 7, parole max 7, invii 0, copie 0, registri max 7
+V_INIT     k=1 L=14 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 42, parole max 9, invii 0, copie 0, registri max 7
+V_INIT     k=2 L= 1 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 4, parole max 4, invii 0, copie 0, registri max 4
+V_INIT     k=2 L=14 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 42, parole max 6, invii 0, copie 0, registri max 4
+V_INIT     k=4 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 8, parole max 4, invii 1, copie 2, registri max 3
+V_INIT     k=4 L=14 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 60, parole max 5, invii 1, copie 2, registri max 4
+V_INIT     k=8 L= 1 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 9, parole max 5, invii 1, copie 3, registri max 3
+V_INIT     k=8 L=14 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 61, parole max 6, invii 1, copie 3, registri max 3
+V_CATENA   k=1 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 17, parole max 17, invii 0, copie 0, registri max 10
+V_CATENA   k=1 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 140, parole max 26, invii 0, copie 0, registri max 11
+V_CATENA   k=2 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 16, parole max 11, invii 3, copie 0, registri max 7
+V_CATENA   k=2 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 156, parole max 19, invii 3, copie 0, registri max 7
+V_CATENA   k=4 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 17, parole max 7, invii 6, copie 0, registri max 5
+V_CATENA   k=4 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 173, parole max 11, invii 6, copie 0, registri max 5
+V_CATENA   k=8 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 27, parole max 7, invii 10, copie 0, registri max 5
+V_CATENA   k=8 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 222, parole max 9, invii 10, copie 0, registri max 5
+V_HIER     k=1 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 14, parole max 14, invii 0, copie 0, registri max 15
+V_HIER     k=1 L=14 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 47, parole max 16, invii 0, copie 0, registri max 15
+V_HIER     k=2 L= 1 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 11, parole max 9, invii 2, copie 0, registri max 9
+V_HIER     k=2 L=14 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 61, parole max 11, invii 2, copie 0, registri max 9
+V_HIER     k=4 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 8, parole max 8, invii 6, copie 0, registri max 6
+V_HIER     k=4 L=14 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 60, parole max 10, invii 6, copie 0, registri max 6
+V_HIER     k=8 L= 1 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 10, parole max 5, invii 9, copie 0, registri max 4
+V_HIER     k=8 L=14 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 62, parole max 7, invii 9, copie 0, registri max 4
+V_PEZZI    k=1 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 16, parole max 16, invii 0, copie 0, registri max 15
+V_PEZZI    k=1 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 56, parole max 19, invii 0, copie 0, registri max 15
+V_PEZZI    k=2 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 9, parole max 9, invii 0, copie 0, registri max 9
+V_PEZZI    k=2 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 56, parole max 12, invii 0, copie 0, registri max 9
+V_PEZZI    k=4 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 7, parole max 7, invii 1, copie 0, registri max 5
+V_PEZZI    k=4 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 72, parole max 9, invii 1, copie 0, registri max 6
+V_PEZZI    k=8 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 9, parole max 4, invii 2, copie 3, registri max 5
+V_PEZZI    k=8 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 74, parole max 5, invii 2, copie 3, registri max 5
+V_ARR      k=1 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 31, parole max 31, invii 0, copie 0, registri max 16
+V_ARR      k=1 L=14 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 130, parole max 44, invii 0, copie 0, registri max 19
+V_ARR      k=2 L= 1 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 20, parole max 20, invii 4, copie 0, registri max 12
+V_ARR      k=2 L=14 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 145, parole max 27, invii 4, copie 0, registri max 13
+V_ARR      k=4 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 20, parole max 12, invii 9, copie 0, registri max 9
+V_ARR      k=4 L=14 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 174, parole max 17, invii 9, copie 0, registri max 9
+V_ARR      k=8 L= 1 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 25, parole max 8, invii 14, copie 0, registri max 7
+V_ARR      k=8 L=14 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 194, parole max 11, invii 14, copie 0, registri max 7
+V_ARR_N    k=1 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 1453, parole max 1453, invii 0, copie 0, registri max 806
+V_ARR_N    k=1 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 1471, parole max 1456, invii 0, copie 0, registri max 806
+V_ARR_N    k=2 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 756, parole max 756, invii 45, copie 0, registri max 436
+V_ARR_N    k=2 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 783, parole max 762, invii 45, copie 0, registri max 427
+V_ARR_N    k=4 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 406, parole max 406, invii 107, copie 0, registri max 226
+V_ARR_N    k=4 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 464, parole max 415, invii 107, copie 0, registri max 219
+V_ARR_N    k=8 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 239, parole max 239, invii 182, copie 0, registri max 121
+V_ARR_N    k=8 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 330, parole max 254, invii 182, copie 0, registri max 120
+V_LOCALI   k=1 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 21, parole max 21, invii 0, copie 0, registri max 15
+V_LOCALI   k=1 L=14 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 85, parole max 26, invii 0, copie 0, registri max 16
+V_LOCALI   k=2 L= 1 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 12, parole max 12, invii 0, copie 1, registri max 10
+V_LOCALI   k=2 L=14 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 86, parole max 17, invii 0, copie 1, registri max 10
+V_LOCALI   k=4 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 10, parole max 8, invii 2, copie 2, registri max 7
+V_LOCALI   k=4 L=14 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 100, parole max 13, invii 2, copie 2, registri max 7
+V_LOCALI   k=8 L= 1 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 15, parole max 5, invii 6, copie 3, registri max 4
+V_LOCALI   k=8 L=14 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 119, parole max 8, invii 6, copie 3, registri max 4
+V_ACCENTI  k=1 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 9, parole max 9, invii 0, copie 0, registri max 10
+V_ACCENTI  k=1 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 45, parole max 11, invii 0, copie 0, registri max 10
+V_ACCENTI  k=2 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 7, parole max 7, invii 2, copie 0, registri max 8
+V_ACCENTI  k=2 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 59, parole max 9, invii 2, copie 0, registri max 8
+V_ACCENTI  k=4 L= 1 bil=1 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 8, parole max 4, invii 4, copie 0, registri max 6
+V_ACCENTI  k=4 L=14 bil=0 (alberi 0) lut=1 (coni 0): 100 cicli uguali, VCPL 60, parole max 6, invii 4, copie 0, registri max 6
+V_ACCENTI  k=8 L= 1 bil=1 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 12, parole max 5, invii 7, copie 0, registri max 4
+V_ACCENTI  k=8 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 77, parole max 6, invii 7, copie 0, registri max 4
+t1         k=1 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 47, parole max 47, invii 0, copie 0, registri max 33
+t1         k=1 L=14 bil=1 (alberi 2) lut=0 (coni 0): 100 cicli uguali, VCPL 113, parole max 53, invii 0, copie 0, registri max 35
+t1         k=2 L= 1 bil=0 (alberi 0) lut=1 (coni 3): 100 cicli uguali, VCPL 22, parole max 22, invii 0, copie 0, registri max 20
+t1         k=2 L=14 bil=1 (alberi 2) lut=1 (coni 3): 100 cicli uguali, VCPL 99, parole max 32, invii 0, copie 0, registri max 20
+t1         k=4 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 13, parole max 13, invii 1, copie 0, registri max 14
+t1         k=4 L=14 bil=1 (alberi 2) lut=0 (coni 0): 100 cicli uguali, VCPL 129, parole max 20, invii 1, copie 0, registri max 13
+t1         k=8 L= 1 bil=0 (alberi 0) lut=1 (coni 3): 100 cicli uguali, VCPL 13, parole max 8, invii 2, copie 0, registri max 9
+t1         k=8 L=14 bil=1 (alberi 2) lut=1 (coni 3): 100 cicli uguali, VCPL 130, parole max 11, invii 2, copie 0, registri max 9
+t7         k=1 L= 1 bil=1 (alberi 3) lut=1 (coni 3): 100 cicli uguali, VCPL 89, parole max 89, invii 0, copie 0, registri max 43
+t7         k=1 L=14 bil=0 (alberi 0) lut=1 (coni 4): 100 cicli uguali, VCPL 155, parole max 99, invii 0, copie 0, registri max 47
+t7         k=2 L= 1 bil=1 (alberi 3) lut=0 (coni 0): 100 cicli uguali, VCPL 47, parole max 47, invii 1, copie 0, registri max 28
+t7         k=2 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 155, parole max 65, invii 1, copie 0, registri max 32
+t7         k=4 L= 1 bil=1 (alberi 3) lut=1 (coni 3): 100 cicli uguali, VCPL 26, parole max 26, invii 5, copie 0, registri max 21
+t7         k=4 L=14 bil=0 (alberi 0) lut=1 (coni 4): 100 cicli uguali, VCPL 172, parole max 36, invii 5, copie 0, registri max 20
+t7         k=8 L= 1 bil=1 (alberi 3) lut=0 (coni 0): 100 cicli uguali, VCPL 24, parole max 16, invii 10, copie 0, registri max 12
+t7         k=8 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 188, parole max 23, invii 10, copie 0, registri max 13
+t32        k=1 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 206, parole max 206, invii 0, copie 0, registri max 56
+t32        k=1 L=14 bil=1 (alberi 1) lut=0 (coni 0): 100 cicli uguali, VCPL 219, parole max 206, invii 0, copie 0, registri max 61
+t32        k=2 L= 1 bil=0 (alberi 0) lut=1 (coni 10): 100 cicli uguali, VCPL 95, parole max 95, invii 3, copie 0, registri max 33
+t32        k=2 L=14 bil=1 (alberi 1) lut=1 (coni 5): 100 cicli uguali, VCPL 157, parole max 107, invii 2, copie 0, registri max 48
+t32        k=4 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 65, parole max 56, invii 8, copie 0, registri max 43
+t32        k=4 L=14 bil=1 (alberi 1) lut=0 (coni 0): 100 cicli uguali, VCPL 163, parole max 77, invii 8, copie 0, registri max 33
+t32        k=8 L= 1 bil=0 (alberi 0) lut=1 (coni 10): 100 cicli uguali, VCPL 48, parole max 33, invii 19, copie 0, registri max 25
+t32        k=8 L=14 bil=1 (alberi 1) lut=1 (coni 5): 100 cicli uguali, VCPL 162, parole max 47, invii 18, copie 0, registri max 20
+t33        k=1 L= 1 bil=1 (alberi 4) lut=1 (coni 9): 100 cicli uguali, VCPL 274, parole max 274, invii 0, copie 0, registri max 85
+t33        k=1 L=14 bil=0 (alberi 0) lut=1 (coni 14): 100 cicli uguali, VCPL 277, parole max 264, invii 0, copie 0, registri max 79
+t33        k=2 L= 1 bil=1 (alberi 4) lut=0 (coni 0): 100 cicli uguali, VCPL 147, parole max 147, invii 4, copie 0, registri max 52
+t33        k=2 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 508, parole max 175, invii 4, copie 0, registri max 71
+t33        k=4 L= 1 bil=1 (alberi 4) lut=1 (coni 9): 100 cicli uguali, VCPL 73, parole max 73, invii 11, copie 0, registri max 36
+t33        k=4 L=14 bil=0 (alberi 0) lut=1 (coni 14): 100 cicli uguali, VCPL 215, parole max 94, invii 12, copie 0, registri max 45
+t33        k=8 L= 1 bil=1 (alberi 4) lut=0 (coni 0): 100 cicli uguali, VCPL 45, parole max 45, invii 21, copie 0, registri max 27
+t33        k=8 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 544, parole max 65, invii 22, copie 0, registri max 30
+t64        k=1 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 417, parole max 417, invii 0, copie 0, registri max 90
+t64        k=1 L=14 bil=1 (alberi 3) lut=0 (coni 0): 100 cicli uguali, VCPL 430, parole max 417, invii 0, copie 0, registri max 117
+t64        k=2 L= 1 bil=0 (alberi 0) lut=1 (coni 23): 100 cicli uguali, VCPL 189, parole max 189, invii 5, copie 0, registri max 77
+t64        k=2 L=14 bil=1 (alberi 3) lut=1 (coni 23): 100 cicli uguali, VCPL 202, parole max 189, invii 4, copie 0, registri max 91
+t64        k=4 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 128, parole max 113, invii 13, copie 0, registri max 54
+t64        k=4 L=14 bil=1 (alberi 3) lut=0 (coni 0): 100 cicli uguali, VCPL 185, parole max 126, invii 13, copie 0, registri max 44
+t64        k=8 L= 1 bil=0 (alberi 0) lut=1 (coni 23): 100 cicli uguali, VCPL 97, parole max 60, invii 25, copie 0, registri max 45
+t64        k=8 L=14 bil=1 (alberi 3) lut=1 (coni 23): 100 cicli uguali, VCPL 202, parole max 79, invii 26, copie 0, registri max 39
+t65        k=1 L= 1 bil=1 (alberi 4) lut=1 (coni 24): 100 cicli uguali, VCPL 474, parole max 474, invii 0, copie 0, registri max 142
+t65        k=1 L=14 bil=0 (alberi 0) lut=1 (coni 24): 100 cicli uguali, VCPL 487, parole max 474, invii 0, copie 0, registri max 116
+t65        k=2 L= 1 bil=1 (alberi 4) lut=0 (coni 0): 100 cicli uguali, VCPL 265, parole max 265, invii 5, copie 0, registri max 85
+t65        k=2 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 972, parole max 308, invii 6, copie 0, registri max 129
+t65        k=4 L= 1 bil=1 (alberi 4) lut=1 (coni 24): 100 cicli uguali, VCPL 126, parole max 126, invii 14, copie 0, registri max 69
+t65        k=4 L=14 bil=0 (alberi 0) lut=1 (coni 24): 100 cicli uguali, VCPL 385, parole max 153, invii 15, copie 0, registri max 78
+t65        k=8 L= 1 bil=1 (alberi 4) lut=0 (coni 0): 100 cicli uguali, VCPL 132, parole max 79, invii 30, copie 0, registri max 56
+t65        k=8 L=14 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 1024, parole max 104, invii 31, copie 0, registri max 51
+t128       k=1 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 926, parole max 926, invii 0, copie 0, registri max 158
+t128       k=1 L=14 bil=1 (alberi 3) lut=0 (coni 0): 100 cicli uguali, VCPL 939, parole max 926, invii 0, copie 0, registri max 224
+t128       k=2 L= 1 bil=0 (alberi 0) lut=1 (coni 46): 100 cicli uguali, VCPL 422, parole max 422, invii 6, copie 0, registri max 126
+t128       k=2 L=14 bil=1 (alberi 3) lut=1 (coni 23): 100 cicli uguali, VCPL 594, parole max 452, invii 6, copie 0, registri max 141
+t128       k=4 L= 1 bil=0 (alberi 0) lut=0 (coni 0): 100 cicli uguali, VCPL 390, parole max 240, invii 17, copie 0, registri max 109
+t128       k=4 L=14 bil=1 (alberi 3) lut=0 (coni 0): 100 cicli uguali, VCPL 594, parole max 266, invii 17, copie 0, registri max 108
+t128       k=8 L= 1 bil=0 (alberi 0) lut=1 (coni 46): 100 cicli uguali, VCPL 181, parole max 116, invii 39, copie 0, registri max 89
+t128       k=8 L=14 bil=1 (alberi 3) lut=1 (coni 23): 100 cicli uguali, VCPL 610, parole max 143, invii 42, copie 0, registri max 67
+test_compila_fase1: 35 casi, 275 compilazioni uguali all'interprete, 11 che non stanno in k core: [('F_LARGO', 1, 1), ('F_LARGO', 1, 14), ('F_LARGO', 2, 1), ('F_LARGO', 2, 14), ('F_LARGO', 4, 1), ('F_LARGO', 4, 14), ('F_LARGO', 8, 1), ('F_LARGO', 8, 14), ('F_LARGO', 16, 1), ('F_LARGO', 16, 14), ('F_LARGO', 32, 14)]; C5a: 31 alberi in 13 casi; C5: 136 compilazioni con LUT, 510 coni fusi
 uscita 0

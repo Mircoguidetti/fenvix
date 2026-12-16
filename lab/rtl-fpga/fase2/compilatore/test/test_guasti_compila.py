@@ -13,7 +13,7 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, QUI)
 import test_compila as TC  # noqa: E402
 
-FILE = ('dividi', 'calendario', 'compila', 'bilancia', 'mgen')   # in ordine: ognuno importa i precedenti
+FILE = ('dividi', 'calendario', 'lut', 'compila', 'bilancia', 'mgen')   # in ordine: ognuno importa i precedenti
 SORGENTE = {n: open(os.path.join(QUI, '..', n + '.py')).read() for n in FILE}
 
 # C5a: la coda prende l'arrivo delle foglie dal grafo di prima del bilanciamento (rilievo del giro 3)
@@ -111,6 +111,25 @@ GUASTI = {
     'mgen: k-max di base 64': ('mgen', "p.add_argument('--k-max', type=int, default=compila.K_MAX)",
                                "p.add_argument('--k-max', type=int, default=64)"),
     'mgen: bilanciamento al contrario': ('mgen', "    if not a.senza_bilancia:", "    if a.senza_bilancia:"),
+    # lut.py (C5)
+    'LUT: figlio usato due volte preso': ('lut', "if j is not None and j not in preso and logica(j) and usi[x] == 1:",
+                                         "if j is not None and j not in preso and logica(j) and usi[x] >= 1:"),
+    'LUT: più di 4 foglie': ('lut', "                    if len(nuove) <= 4:", "                    if len(nuove) <= 5:"),
+    'LUT: bit della tavola nell\'ordine sbagliato': ('lut', "val0 = {x: (basso >> i) & 1 for i, x in enumerate(foglie)}",
+                                                    "val0 = {x: (basso >> (n - 1 - i)) & 1 for i, x in enumerate(foglie)}"),
+    'LUT: foglie non nell\'ordine della classe': ('lut', "            ordinate[p[i]] = posti[i]",
+                                                 "            ordinate[i] = posti[i]"),
+    'LUT: foglie nell\'ordine rovesciato': ('lut', "            ordinate[p[i]] = posti[i]",
+                                           "            ordinate[i] = posti[p[i]]"),
+    'LUT: limite di 32 tolto': ('lut', "tenute = sorted(guadagno, key=lambda c: (-guadagno[c], c))[:voci]",
+                                "tenute = sorted(guadagno, key=lambda c: (-guadagno[c], c))[:voci + 8]"),
+    'LUT: classi meno utili tenute': ('lut', "tenute = sorted(guadagno, key=lambda c: (-guadagno[c], c))[:voci]",
+                                      "tenute = sorted(guadagno, key=lambda c: (guadagno[c], c))[:voci]"),
+    'LUT: NOT come foglia normale': ('lut', "if d['nome'] == 'XOR' and x in prod and I[prod[x]]['nome'] == 'SET'",
+                                     "if False and x in prod and I[prod[x]]['nome'] == 'SET'"),
+    'LUT: riporto non controllato': ('lut', "            and d['rd'] not in riporti", "            and True"),
+    'LUT: tabella non scritta nei core': ('compila', "'tabella': list(getattr(W, 'tabella', [0] * 32))",
+                                          "'tabella': [0] * 32"),
     'ordine di arrivo ignorato': ('bilancia', "coda = [(prof.get(x, 0), next(ordine), x) for x in foglie]",
                                   "coda = [(0, next(ordine), x) for x in foglie]"),
 }
@@ -127,7 +146,7 @@ def carica(nome, dove, vecchio, nuovo):
             testo = SORGENTE[n].replace(vecchio, nuovo) if n == dove else SORGENTE[n]
             sys.modules[n] = mod
             exec(compile(testo, n + '_guasto', 'exec'), mod.__dict__)
-        return sys.modules['compila'], sys.modules['bilancia'], sys.modules['mgen']
+        return sys.modules['compila'], sys.modules['bilancia'], sys.modules['mgen'], sys.modules['lut']
     finally:
         for n, m in vecchi.items():
             sys.modules[n] = m
@@ -138,12 +157,12 @@ def prove():
 
 
 def main():
-    giusto = TC.COMP, TC.BIL, TC.MG
+    giusto = TC.COMP, TC.BIL, TC.MG, TC.LT
     for f in prove():
         f()
     persi = []
     for nome, (dove, vecchio, nuovo) in GUASTI.items():
-        TC.COMP, TC.BIL, TC.MG = carica(nome, dove, vecchio, nuovo)
+        TC.COMP, TC.BIL, TC.MG, TC.LT = carica(nome, dove, vecchio, nuovo)
         preso = False
         for f in prove():
             try:
@@ -154,7 +173,7 @@ def main():
         print(f'{"preso    " if preso else "NON PRESO"} {nome}', flush=True)
         if not preso:
             persi.append(nome)
-    TC.COMP, TC.BIL, TC.MG = giusto
+    TC.COMP, TC.BIL, TC.MG, TC.LT = giusto
     if persi:
         print(f'test_guasti_compila: {len(persi)} guasti non presi: {persi}')
         sys.exit(1)

@@ -67,6 +67,24 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
   di C5a (le due versioni sono uguali all'interprete e hanno lo stesso cammino).
   *Deciso da Claude, da rivedere:* non scegliere l'ordine degli argomenti sul risultato di una misura (sarebbe
   adattarsi al rumore); lo sistema la voce C.
+- **C5 fatto (MISURATO, 16/12; `compilatore/lut.py`, di serie in `compila(..., lut=True)` e in `mgen.py`, che ha
+  `--senza-lut`; `fase2/risultati/compilatore.txt`, `m-gen.txt`, `lut-soglia.txt`):** `test_compila.py` 17 prove (nuove:
+  LUT diretta, con coni di 4, 2 e 1 foglia, costante e `NOT`, coni ripetuti, foglie in ordine non simmetrico, valori
+  usati due volte, `next` e uscite non fusi, riporto mai dentro un cono; 32 classi tenute su 54 e una classe ripetuta 3
+  volte che entra; catena di 4.000 `XOR` fusa, più di 3.900 istruzioni tolte; i 1.500 circuiti a caso con la LUT a
+  blocchi di 16 alterni, 286 coni fusi nei 748 con la LUT); `test_guasti_compila.py` **58 guasti presi** (nuovi: 9 in
+  `lut.py` e la tabella non scritta nei core in `compila.py`); casi della fase 1: 35 casi, 275 compilazioni uguali
+  all'interprete, a scacchiera con e senza bilanciamento e con e senza LUT (136 con la LUT, 510 coni fusi).
+  **Soglia del piano passata** (il 5%): a parità di k la LUT toglie VCPL da k = 8 a k = 128 (Rocket piccolo dal 6,1% al
+  20,6%; grande dal 7,9% al 23,7%; a k = 256 piccolo +2,5%, grande −4,2%); con la regola di k: **Rocket piccolo k = 32,
+  VCPL 1.531** contro k = 128 e 1.616 (−5,3% e 4 volte meno core), 300 cicli uguali; **Rocket grande k = 64, VCPL
+  1.847** contro k = 128 e 1.918 (−3,7% e metà dei core), 100 cicli uguali. Parole di programma in tutto: 18.093
+  contro 25.906 (−30%) e 49.022 contro 61.149 (−20%). Cammino critico 83 e 118 (88 e 125 con solo C5a). 32 classi
+  usate su 52 (piccolo) e 63 (grande); coni fusi 1.608 su 1.643 e 4.496 su 4.614; istruzioni tolte 2.621 e 7.341.
+  **Trovato facendolo:** la tavola del cono calcolata con una funzione ricorsiva andava oltre il limite di Python su una
+  catena lunga (prova della scelta di k, 4.000 `XOR` con le stesse foglie): ora si calcola con una pila, e la catena
+  è una prova. Quella prova, e quella dei registri, ora girano con `lut=False`: provano la regola di k sulle parole e
+  sui registri, che con la LUT la catena non raggiungerebbe più.
 - **Cambi rispetto al piano scritto prima del codice, con il motivo (MISURATO):**
   - il filtro dei k "più di P / 2 istruzioni" era sbagliato: su Rocket a 8 core i `NOP` sono al più 188 per core, non
     circa 2.549 (le istruzioni sono fitte, i buchi pochi). Ora si salta un k solo se le istruzioni in media per core
