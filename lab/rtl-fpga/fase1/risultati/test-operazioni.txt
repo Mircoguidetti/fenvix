@@ -12,3 +12,4 @@ larghezza  65, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: 
 larghezza  65, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
 larghezza 128, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
 larghezza 128, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+uscita 0

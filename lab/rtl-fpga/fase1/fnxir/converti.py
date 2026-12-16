@@ -815,6 +815,7 @@ class Convertitore:
         self.strada = strada
         self.fnx = Fnx()
         self.rapporto = {"scartate": {}, "avvisi": []}
+        self._bit_indice = {}  # C0: idx -> {bit: extract}
         moduli = [o for o in self._appiattisci_alto(ops_alto) if o.nome == "hw.module"]
         if len(moduli) != 1:
             nomi = [L.prop(m.proprieta, "sym_name") for m in moduli]
@@ -1254,12 +1255,13 @@ class Convertitore:
             # non trovava nessun k uguale).
             el = a[1]
             wi = f.larghezza(idx)
-            bit = {}
+            bit = self._bit_indice.setdefault(idx, {})  # un extract per (idx, bit) in tutto il modulo
             if len(el) < (1 << wi) or self._indice_ristretto(idx):
-                # H6-ter: fuori misura il Verilog dà X; qui (prima e dopo C0) vale l'elemento 0 dell'array hw
+                # H6-ter (prudente, come H6): fuori misura il Verilog dà X; qui (prima e dopo C0) vale l'elemento 0
+                # dell'array hw, o quello che sceglie CIRCT quando restringe l'indice
                 msg = (f"array di {len(el)} elementi letto con un indice a {wi} bit che può uscire: fuori misura "
-                       f"qui vale l'elemento 0 dell'array hw, nel Verilog è X, quindi può differire da Verilator "
-                       f"(H6-ter)")
+                       f"qui vale un elemento scelto da CIRCT o dal convertitore, nel Verilog è X, quindi può "
+                       f"differire da Verilator (H6-ter)")
                 if msg not in self.rapporto["avvisi"]:
                     self.rapporto["avvisi"].append(msg)
 

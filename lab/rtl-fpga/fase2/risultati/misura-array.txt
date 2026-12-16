@@ -1,0 +1,16 @@
+# MISURA (16/12/2026): python3 -I analisi/misura_array.py ../fase1/fnxir <gen>/FnxRocketTop.fir <gen>/FnxRocketTop.anno.json (lunghezza, bit dell'indice, potenza di 2) conteggio
+== gen-tiny-prova2
+letture hw.array_get: 29
+(4, 2, True) 6
+(8, 3, True) 3
+(16, 4, True) 17
+(32, 5, True) 2
+(512, 9, True) 1
+== gen-default-prova2
+letture hw.array_get: 79
+(4, 2, True) 41
+(8, 3, True) 5
+(16, 4, True) 28
+(32, 5, True) 2
+(128, 7, True) 2
+(512, 9, True) 1

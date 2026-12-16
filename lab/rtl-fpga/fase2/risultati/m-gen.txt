@@ -9,13 +9,14 @@ file del programma: 282122 byte (JSON + binario), riletto con da_file
 300 cicli uguali all'interprete (uscite, registri, memorie; copie controllate dal modello), 12.6 s
 memoria massima del processo: 0.14 GB
 
-# M-GEN dopo C0 (MISURATO, 16/12/2026 06:19 UTC, converti.py con la lettura ad albero, non ancora nel commit): $ venv/python compilatore/mgen.py /tmp/c0/rocket/rocket.fnx --cicli 300   (FNX-IR rifatto da prova_rocket.py con C0; le righe sopra restano come 'prima di C0')
-chip /tmp/c0/rocket/rocket.fnx, sha256 a81e71c879452700, L = 14, 300 cicli
-legalizzazione: 12516 operazioni FNX-IR -> 18687 istruzioni FNX-W, 0.2 s
-compilazione: k = 8 (toro 3 x 3), k scartati [(1, 'in media più di 4096 istruzioni per core'), (2, 'in media più di 4096 istruzioni per core'), (4, 'in media più di 4096 istruzioni per core')], KaHyPar km1 243 in 0.8 s, in tutto 1.2 s
+
+# M-GEN dopo C0 (MISURATO, 16/12/2026 06:48 UTC, converti.py con la lettura ad albero e la cache dei bit dell'indice, revisione C0 giro 1): $ venv/python compilatore/mgen.py /tmp/c0/rocket2/rocket.fnx --cicli 300   (FNX-IR rifatto da prova_rocket.py; le righe sopra restano come 'prima di C0')
+chip /tmp/c0/rocket2/rocket.fnx, sha256 4041872d83d8be5f, L = 14, 300 cicli
+legalizzazione: 12477 operazioni FNX-IR -> 18687 istruzioni FNX-W, 0.2 s
+compilazione: k = 8 (toro 3 x 3), k scartati [(1, 'in media più di 4096 istruzioni per core'), (2, 'in media più di 4096 istruzioni per core'), (4, 'in media più di 4096 istruzioni per core')], KaHyPar km1 243 in 1.0 s, in tutto 1.3 s
 VCPL 3841 cicli del core; minimo del cammino critico 3738 (267 istruzioni x L), rapporto 1.028
 parole di programma per core: max 2507, min 2370, in tutto 19432; di cui NOP: max 101, in tutto 256
 invii 209, copie dello stato 34, scritture del padrone 876; registri per core max 738
 file del programma: 259385 byte (JSON + binario), riletto con da_file
-300 cicli uguali all'interprete (uscite, registri, memorie; copie controllate dal modello), 13.9 s
+300 cicli uguali all'interprete (uscite, registri, memorie; copie controllate dal modello), 14.0 s
 memoria massima del processo: 0.12 GB

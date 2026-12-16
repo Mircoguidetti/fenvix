@@ -1,0 +1,3 @@
+# C0: Rocket piccolo convertito prima di C0 (2c58738f9f454910) e dopo (4041872d83d8be5f) nell'interprete, MISURATO 16/12/2026: python3 ../../fase2/analisi/uguali_fnx.py /tmp/rifai/piccolo/rocket.fnx /tmp/c0/rocket2/rocket.fnx 24000
+24000 cicli uguali (uscite e stato)
+uscita 0

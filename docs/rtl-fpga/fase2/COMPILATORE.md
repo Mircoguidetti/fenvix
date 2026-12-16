@@ -31,16 +31,17 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
   banco 16/16 guasti, lettore 24/24, misura 5/5, divisore 28 casi × 3 k); `test_albero_c0.py`: lettura fuori misura
   (8 indici × 3 valori × 2 modi) e 2 guasti nell'albero (bit dell'indice rovesciato, figli del mux scambiati), presi
   tutti e due da `V_ARR_N`; Rocket piccolo convertito con C0 uguale a quello di prima per 24.000 cicli
-  nell'interprete (uscite e stato); Rocket piccolo con il programma di prova contro Verilator con `prova_rocket.py`:
+  nell'interprete (uscite e stato, `fase2/risultati/c0-uguale-prima.txt`); Rocket piccolo con il programma di prova contro Verilator con `prova_rocket.py`:
   24.000 cicli uguali, segno di fine e valore di controllo giusti, hash finale 19924d6d90606a1a uguale a quello della
-  fase 1 (`fase2/risultati/c0-rocket-piccolo.txt`, 13 minuti); cammino critico 267 (come la misura); M-GEN rifatto: VCPL **3.841** contro
+  fase 1 (`fase2/risultati/c0-rocket-piccolo.txt`, 13-15 minuti); cammino critico 267 (come la misura); M-GEN rifatto: VCPL **3.841** contro
   7.729 (2,0 volte più veloce, stessi 8 core), 300 cicli uguali all'interprete (`fase2/risultati/m-gen.txt`).
   Trovato facendo la prova: la lettura fuori misura di un array di fili Verilog (indice più largo dell'array) era già
-  diversa da Verilator prima di C0 (il Verilog dà X, CIRCT gira l'array e l'interprete dà l'elemento 0 dell'array hw,
-  che è l'ultimo del Verilog); C0 la lascia uguale e ora il convertitore lo dice con un avviso (H6-ter), come per le
-  memorie (H6). In Rocket piccolo e grande tutti gli array letti per indice hanno 2^bit elementi (piccolo 4, 16, 32,
-  512; grande anche 8 e 128: MISURATO sull'MLIR di firtool con `fase2/analisi/misura_array.py`), quindi l'avviso
-  non scatta.
+  diversa da Verilator prima di C0 (il Verilog dà X; l'interprete dà l'elemento 0 dell'array hw, che per CIRCT è
+  l'ultimo del Verilog, o quello che sceglie CIRCT quando restringe un indice più largo); C0 la lascia uguale e ora il convertitore lo dice con un avviso (H6-ter), come per le
+  memorie (H6). L'avviso è prudente: scatta anche quando CIRCT allarga un indice che non può uscire. In Rocket
+  piccolo e grande tutti gli array letti per indice hanno 2^bit elementi (29 letture nel piccolo: 4, 8, 16, 32, 512
+  elementi; 79 nel grande, anche 128: MISURATO sull'MLIR di firtool, `fase2/risultati/misura-array.txt`), e
+  convertendoli l'avviso non scatta.
 - **Cambi rispetto al piano scritto prima del codice, con il motivo (MISURATO):**
   - il filtro dei k "più di P / 2 istruzioni" era sbagliato: su Rocket a 8 core i `NOP` sono al più 188 per core, non
     circa 2.549 (le istruzioni sono fitte, i buchi pochi). Ora si salta un k solo se le istruzioni in media per core

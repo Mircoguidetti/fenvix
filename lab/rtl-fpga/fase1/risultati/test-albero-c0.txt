@@ -2,3 +2,4 @@ fuori misura: 8 indici x 3 valori x 2 modi, giusti (elemento 0 hw oltre la fine)
 guasto preso: bit dell'indice rovesciato: confronto.Differenza: ciclo 0: uscita o3 diversa su bit stretti: interprete 0x55, verilator 0x52 (x-assign 1: 0x52)
 guasto preso: figli del mux scambiati: confronto.Differenza: ciclo 0: uscita o2 diversa su bit stretti: interprete 0x52, verilator 0x53 (x-assign 1: 0x53)
 guasti presi: 2 su 2
+uscita 0

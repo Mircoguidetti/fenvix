@@ -27,7 +27,8 @@ Casi sulla strada Verilog (circt-verilog -> pulizia -> circt-opt -> converti.py;
            memoria di profondità 1, registri di 1 bit con valore iniziale (preset true/false);
   V_ARR    array di fili costruito e letto con indice variabile, anche con mux sull'array (N2);
   V_ARR_N  array di 2, 3, 5, 8 e 512 elementi letti con indice variabile giusto, più largo e più stretto del
-           necessario (lettura ad albero C0, fase2/COMPILATORE.md); il 512 anche dentro un registro;
+           necessario (lettura ad albero C0, fase2/COMPILATORE.md); il 512 anche dentro un registro; l'indice più
+           stretto CIRCT lo allarga prima (circt-opt vuole ceil(log2 N) bit), quindi all'albero arriva giusto;
   V_ACCENTI lettere accentate prima della dichiarazione di una memoria (colonne di CIRCT in byte, rapporto 16);
   V_LOCALI variabili locali di funzioni e blocchi always scritte tutte prima di essere lette (forma permessa Q2e),
            funzione automatic con valore iniziale, funzione Verilog-2001 con begin ... end (Q2e-bis).
