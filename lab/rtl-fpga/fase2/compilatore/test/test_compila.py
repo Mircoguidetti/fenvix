@@ -422,9 +422,9 @@ def prova_lut_diretta():
         f = T.nuovo()
         costruisci(f)
         W = T.LEG.legalizza(f)
-        prima = W.testo()
+        prima, origine = W.testo(), list(W.origine)
         W2, info = LT.fondi(W)
-        assert W.testo() == prima, 'fondi ha cambiato l\'FNX-W di chi chiama'
+        assert (W.testo(), W.origine) == (prima, origine), 'fondi ha cambiato l\'FNX-W di chi chiama'
         _controlla_origine(W, W2)
         confronta(f, k, 3, lut=True)
         confronta(f, 1, 14, lut=True)
@@ -504,6 +504,13 @@ def prova_lut_diretta():
     assert LT.trova_coni(Wr) == {}, LT.trova_coni(Wr)
     Wr.istr[2] = {'nome': 'GETC', 'rd': s_, 'a': u}
     assert LT.trova_coni(Wr) == {}, LT.trova_coni(Wr)
+    # un cono senza foglie (XOR di sole costanti 0xFFFF, che L13 piega prima: FNX-W scritto a mano) non si fonde
+    W0 = FnxW()
+    k1, k2, k3, t0, t1 = (W0.valore(('istr', n)) for n in range(5))
+    W0.istr = [{'nome': 'SET', 'rd': k, 'v': 0xFFFF} for k in (k1, k2, k3)] + [
+        {'nome': 'XOR', 'rd': t0, 'a': k1, 'b': k2}, {'nome': 'XOR', 'rd': t1, 'a': t0, 'b': k3}]
+    W0.uscite = [('s', 16, [t1])]
+    assert LT.trova_coni(W0) == {} and LT.fondi(W0)[1]['coni_fusi'] == 0, LT.trova_coni(W0)
     # si tengono le classi che tolgono più istruzioni, non quelle con più coni: con una voce sola, un cono che toglie
     # 3 istruzioni vince su due coni di un'altra classe che ne tolgono 1 ciascuno
     f = T.nuovo()
@@ -528,7 +535,8 @@ def prova_lut_diretta():
     W2, info = LT.fondi(W, voci=1)
     assert (info['classi'], info['istruzioni_tolte']) == (2, 4), info
     _controlla_origine(W, W2)
-    for sbagliato in (lambda: LT.fondi(W2), lambda: LT.fondi(W, voci=33)):   # seconda passata, tabella più lunga
+    for sbagliato in (lambda: LT.fondi(W2), lambda: LT.fondi(W, voci=33),
+                      lambda: LT.fondi(W, voci=0)):  # seconda passata, tabella più lunga, nessuna voce
         try:
             sbagliato()
         except ValueError:

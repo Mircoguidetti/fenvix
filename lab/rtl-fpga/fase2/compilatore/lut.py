@@ -93,7 +93,7 @@ def trova_coni(W):
                         dentro.append(j)
                         preso.add(j)
                         break
-        if len(dentro) > 1:
+        if len(dentro) > 1 and foglie:           # senza foglie (solo costanti 0xFFFF) non è un cono: resta com'è
             coni[k] = (dentro, foglie)
     return coni
 

@@ -45,3 +45,19 @@ correzioni del giro 1 provate con un guasto.
 Dopo le correzioni (MISURATO, `risultati/compilatore.txt`): 17 prove, **66 guasti presi**. `lut.py` non è cambiato
 in questo giro (solo prove), quindi i casi della fase 1 del giro 1 valgono ancora. Le correzioni vanno a un revisore
 nuovo (giro 3).
+
+## Giro 3 (passata completa sul diff `8c2df36..f0868f6`, specialisti e revisore esterno nuovi)
+Pre-Landing Review: **0 CRITICAL**, 3 BASSI (INFORMATIONAL). Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI,
+1 BASSO. Rifatti da loro: le tre prove (17, 66, 275), M-GEN piccolo (uguale al file); 12.000 FNX-W a caso con un
+valutatore della LUT scritto da `isa.csv` (circa 13.800 coni, 0 differenze); 20.300 circuiti a caso compilati con la
+LUT (19.472 coni fusi), tutti uguali all'interprete; ogni numero di "C5 fatto"; le correzioni del giro 2 con i loro guasti.
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | esterno (BASSO) | un cono senza foglie (XOR di sole costanti 0xFFFF, FNX-W scritto a mano) fa `IndexError`; dal flusso vero non si arriva (L13 piega le costanti, provato dai due revisori) | un cono senza foglie non si fonde; prova con l'FNX-W a mano; guasto aggiunto |
+| 2 | specialisti (BASSO) | la prova "fondi non cambia l'FNX-W di chi chiama" non guardava `W.origine` (guasto `W2.origine = W.origine` non preso) | la prova confronta anche `W.origine`; guasto aggiunto |
+| 3 | specialisti (BASSO) | `voci = 0` non provato | aggiunto alla lista dei casi che si fermano; guasto aggiunto |
+| 4 | specialisti (BASSO) | `analisi/misura_bilancia_k.py` chiama `mgen` che ora ha la LUT di serie: non rifarebbe i numeri "C0 + C5a" | lo script passa `--senza-lut` |
+
+Dopo le correzioni (MISURATO, `risultati/compilatore.txt`): 17 prove, **69 guasti presi**, fase 1 35 casi e 275
+compilazioni uguali (136 con la LUT, 510 coni fusi). Le correzioni vanno a un revisore nuovo (giro 4).

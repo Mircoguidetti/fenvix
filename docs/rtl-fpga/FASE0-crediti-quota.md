@@ -8,6 +8,10 @@ due domande di quota in us-east-1 (F 192 vCPU e Standard 64 vCPU). Risposta di A
 scadenza dei crediti dell'account: chiesti a Mirco, non ancora arrivati. La fase 0 per la parte nostra è finita;
 resta l'attesa della risposta di AWS (piano B se la quota F2 non arriva: sezione 3.2).
 
+**Stato (16/12 11:27 UTC, RIPORTATO da una schermata della console AWS mandata da Mirco):** caso 179734471400390
+(aperto 15/12 14:25) "Work in progress"; caso 179734468800442 (aperto 15/12 14:24) "Pending amazon action". Nessuno
+dei due è risolto. Quale dei due è la domanda F e quale la Standard non si legge dalla schermata (oggetto tagliato).
+
 Cosa ha verificato / cosa NON ha verificato:
 - **Verificato (RIPORTATO, pagine ufficiali AWS e AMD lette oggi):** requisiti e importi dei crediti AWS; i crediti
   non coprono le tasse; quota F di default a 0 vCPU; vCPU delle istanze F2; Vivado per la VU47P incluso nell'AMI.
