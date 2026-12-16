@@ -213,3 +213,4 @@ Conteggio dei giri del revisore esterno per questo passo: 8 (22-29). Rilievi per
   `risultati/misura-core-80.txt`); BASSI: "Verilator riempie a caso" (sono tutti 0 e tutti 1), memoria del divisore
   cambiata (0,09 → 0,13 GB), fonte delle 5 ore nella riga 45, conteggio dei progetti dei revisori ora RIPORTATO e
   "dopo le correzioni". Le correzioni vanno a un revisore nuovo (giro 2).
+- Revisore esterno del riepilogo, giro 2 (istanza nuova): PULITO, 0 rilievi. Lavoro chiuso.

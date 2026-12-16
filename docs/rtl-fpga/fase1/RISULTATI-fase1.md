@@ -65,7 +65,7 @@ piccolo e Rocket grande (rifatti il 16/12 sul codice finale) danno lo stesso has
 numeri di partizione e scambio, riga per riga (cambiano solo tempi e memoria del processo).
 
 ## gstack
-Registro `docs/rtl-fpga/REGISTRO-GSTACK.md`: 45 righe per fase 0 e 1, ognuna con una skill gstack; il revisore
+Registro `docs/rtl-fpga/REGISTRO-GSTACK.md`: 46 righe per fase 0 e 1, ognuna con una skill gstack; il revisore
 esterno è nella stessa riga o in quella dopo (righe 11, 22 e 25 hanno il revisore nelle righe seguenti). In più il
 confronto dei provider di FPGA (righe P1-P8). Rapporti completi in `docs/rtl-fpga/fase1/gstack/`.
 Rifare gli strumenti da zero: `lab/rtl-fpga/installa.sh` e `lab/rtl-fpga/installa-rocket.sh`.
