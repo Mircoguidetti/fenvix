@@ -29,8 +29,8 @@ anticipate, `XSEND`) ha un piano suo dopo M-GEN, come dice l'ordine dei lavori d
 - **C0 fatto (MISURATO, 16/12; `fase1/fnxir/converti.py`, caso `create` di `_leggi_array_uno`):** prove della fase 1
   tutte passate (`fase1/risultati/test-*.txt`: memorie 28 casi con il nuovo `V_ARR_N`, operazioni, errori 77/77,
   banco 16/16 guasti, lettore 24/24, misura 5/5, divisore 28 casi × 3 k); `test_albero_c0.py`: lettura fuori misura
-  (8 indici × 3 valori × 2 modi) e 2 guasti nell'albero (bit dell'indice rovesciato, figli del mux scambiati), presi
-  tutti e due da `V_ARR_N`; Rocket piccolo convertito con C0 uguale a quello di prima per 24.000 cicli
+  (8 indici × 3 valori × 2 modi) e 3 guasti (bit dell'indice rovesciato, figli del mux scambiati, cache dei bit unica), presi
+  tutti e tre da `V_ARR_N`; Rocket piccolo convertito con C0 uguale a quello di prima per 24.000 cicli
   nell'interprete (uscite e stato, `fase2/risultati/c0-uguale-prima.txt`); Rocket piccolo con il programma di prova contro Verilator con `prova_rocket.py`:
   24.000 cicli uguali, segno di fine e valore di controllo giusti, hash finale 19924d6d90606a1a uguale a quello della
   fase 1 (`fase2/risultati/c0-rocket-piccolo.txt`, 13-15 minuti); cammino critico 267 (come la misura); M-GEN rifatto: VCPL **3.841** contro

@@ -5,7 +5,8 @@
    Verilog non fissa: X, H6-ter). CIRCT gira gli array [0:N-1] (indice hw = N-1-i, MISURATO sull'MLIR di V_FUORI),
    quindi l'elemento 0 hw è l'ultimo del Verilog: x5[4] e x3[2]; prima di C0 l'interprete dava gli stessi valori.
 2. Guasti: copia della fase 1 in una cartella nuova, un guasto nell'albero di converti.py, e V_ARR_N di
-   test_memorie.py deve fallire. Guasti: bit dell'indice rovesciato; figli del mux scambiati.
+   test_memorie.py deve fallire. Guasti: bit dell'indice rovesciato; figli del mux scambiati; cache dei bit unica per
+   tutti gli indici.
 Uso: python3 -I test/test_albero_c0.py [--lavoro /tmp/test_albero_c0]
 """
 import os
@@ -37,6 +38,8 @@ GUASTI = {
                                    'bit[liv - 1] = f.op("extract", 1, [idx], [wi - liv])'),
     "figli del mux scambiati": ('f.op("mux", w, [bit[liv - 1], alto, basso])',
                                 'f.op("mux", w, [bit[liv - 1], basso, alto])'),
+    "cache dei bit unica per tutti gli indici": ("self._bit_indice.setdefault(idx, {})",
+                                                 "self._bit_indice.setdefault(0, {})"),
 }
 
 

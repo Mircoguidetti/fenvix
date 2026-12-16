@@ -22,9 +22,24 @@ H6-ter non scatta su Rocket piccolo e grande.
 | 1 | esterno (MEDIO), B | `analisi/misura_array.py` contava 9 letture su 29 (piccolo) e 48 su 79 (grande): la regex saltava le righe con attributi `{sv.namehint = ...}`; il documento non diceva gli array da 8 del piccolo | regex su ogni riga con `"hw.array_get"`, si ferma su una riga non riconosciuta; rifatta (29 e 79, come i revisori), salvata in `risultati/misura-array.txt`; testo di `COMPILATORE.md` corretto (la conclusione, tutti 2^bit, resta) |
 | 2 | B (BASSO) | la riga d'uso di `misura_array.py` non funzionava | "Uso (da fase2/): ... ../fase1/fnxir"; provata |
 | 3 | B (BASSO) | "Rocket nuovo uguale al vecchio per 24.000 cicli" senza file dei risultati; `uscita 0` tolta dai file delle prove | confronto salvato in `fase2/risultati/c0-uguale-prima.txt`; i file `fase1/risultati/test-*.txt` rifatti con `uscita N` in fondo |
-| 4 | B (BASSO) | gli `extract` dei bit dell'indice si ripetevano per ogni array letto con lo stesso indice (+40 piccolo, +130 grande) | cache per (indice, bit) in tutto il modulo (`self._bit_indice`) |
+| 4 | B (BASSO) | gli `extract` dei bit dell'indice si ripetevano per ogni array letto con lo stesso indice (+39 piccolo, +128 grande, MISURATO dal revisore del giro 2) | cache per (indice, bit) in tutto il modulo (`self._bit_indice`) |
 | 5 | A | il testo di H6-ter diceva "elemento 0 dell'array hw", ma con l'indice ristretto da CIRCT l'elemento lo sceglie CIRCT | testo dell'avviso e di `COMPILATORE.md`: "un elemento scelto da CIRCT o dal convertitore" |
 | 6 | A | H6-ter non dice quale array (avvisi con le stesse misure diventano uno) | non corretto: `_leggi_array_uno` non ha l'operazione MLIR; l'avviso serve a dire che il confronto può differire, e il confronto con Verilator dice poi il nome dell'uscita diversa |
 | 7 | A | H6-ter scatta anche quando l'indice non può uscire (CIRCT lo allarga) | scritto in `COMPILATORE.md` come avviso prudente, come H6 su `V_DIR` |
 | 8 | A | "indice più stretto" in `V_ARR_N`: l'albero non lo vede mai (circt-opt vuole ceil(log2 N) bit) | scritto nella descrizione del caso |
 | 9 | A (fuori dal diff) | array `reg` scritto in `always @*` dà un `RecursionError` invece di un `ErroreConversione`, prima e dopo C0 | non toccato in C0: c'era già; segnato qui |
+
+## Giro 2 (passata completa sul diff `13d0a73..43f5da5`, specialisti e revisore esterno nuovi)
+Pre-Landing Review: **0 CRITICAL**, 1 INFORMATIONAL. Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI,
+0 BASSI. Rifatti da loro: albero contro catena chiamando `_leggi_array_uno` direttamente (414 e 35.190 casi, con la
+cache condivisa fra due array), Rocket piccolo vecchio e nuovo 24.000 e 2 × 30.000 cicli casuali, Rocket grande 1.500
+e 10.000 cicli, M-GEN, `misura_array.py`, `test_memorie.py` completo (due volte), `test_divisore`, `test_errori`,
+`test_lettore`, `test_banco`, `test_operazioni`, `test_albero_c0`: tutto uguale ai file. Cache dei bit sicura: gli
+id FNX non si riusano, un convertitore per conversione, un solo modulo dopo l'appiattimento; un guasto sulla chiave
+della cache lo prende `V_ARR_N`.
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | specialisti (BASSO) | in questo file, giro 1 riga 4: "+40 / +130" extract; misurati 39 e 128 | corretto |
+| 2 | specialisti (nota) | nessun guasto fisso sulla chiave della cache | aggiunto a `test_albero_c0.py` come terzo guasto: preso da `V_ARR_N` (`fase1/risultati/test-albero-c0.txt`, 3 su 3) |
+| 3 | esterno (nota senza prova) | H6-ter usa `_indice_ristretto` durante la conversione: un registro con `next` non ancora impostato potrebbe non farlo scattare | non è un rilievo (nessun controesempio); riguarda solo l'avviso, non il valore |
