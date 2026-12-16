@@ -13,7 +13,7 @@ ogni scelta tecnica passa da gstack prima di essere applicata).
     costanti, 1.500 circuiti a caso (tutte le operazioni, molte costanti), eseguiti nel modello di riferimento e uguali
     all'interprete a ogni ciclo (2.101 programmi, più uno che deve fallire: il guasto "next prima della lettura");
     in più i controlli di misura delle memorie (32.768 parole: legalizzazione e ordinatore in fila);
-  - `test_guasti_legalizza.py`: 54 guasti messi apposta, tutti presi; `piegature_raggiunte.py`: le 3 piegature senza
+  - `test_guasti_legalizza.py`: 58 guasti messi apposta, tutti presi; `piegature_raggiunte.py`: le 3 piegature senza
     guasto non sono mai raggiunte;
   - `test_casi_fase1.py`: i 27 progetti di `test_memorie.py` e i 7 di `test_operazioni.py` (senza divisione) uguali
     all'interprete per 300 cicli, tranne `F_LARGO` (registro da 20.000 bit: 1.250 parole di stato più 1.250 del

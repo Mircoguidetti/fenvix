@@ -1,4 +1,4 @@
-# Legalizzazione: prove e conteggi (MISURATO, 16/12/2026 03:50 UTC, dopo la review giro 4, partenza 2856f20 + correzioni)
+# Legalizzazione: prove e conteggi (MISURATO, 16/12/2026 03:54 UTC, dopo la review giro 5, partenza ee01817 + correzioni)
 
 $ python3 test/test_legalizza.py
 test_legalizza: 8 prove passate
@@ -56,9 +56,13 @@ preso     riuso che ignora i campi
 preso     SHR di 0 non piegato bene
 preso     x AND x non x
 preso     x OR x non x
+preso     AND con 0 a sinistra piegato male
+preso     OR con 1...1 a sinistra piegato male
+preso     prodotto parziale saltato a sinistra
+preso     prodotto parziale saltato a destra
 preso     LST saltata con abilitazione 1
 preso     ule come uge
-test_guasti_legalizza: 54 guasti, tutti presi
+test_guasti_legalizza: 58 guasti, tutti presi
 
 $ python3 test/piegature_raggiunte.py
 piegature_raggiunte: {'SHL di 0': 0, 'SRA di 0': 0, 'SLICE intera': 0, 'SHR di 0': 1316}

@@ -91,6 +91,16 @@ GUASTI = {
                       "if ka == M16:\n            return b\n        if a == b:\n            return self.Z"),
     'x OR x non x': ("if ka == 0 or a == b:\n            return b",
                      "if ka == 0:\n            return b\n        if a == b:\n            return self.Z"),
+    'AND con 0 a sinistra piegato male': ("if ka == 0 or kb == 0:\n            return self.Z",
+                                          "if ka == 0:\n            return b\n        if kb == 0:\n"
+                                          "            return self.Z"),
+    'OR con 1...1 a sinistra piegato male': ("if ka == M16 or kb == M16:\n            return self.k(M16)",
+                                             "if ka == M16:\n            return b\n        if kb == M16:\n"
+                                             "            return self.k(M16)"),
+    'prodotto parziale saltato a sinistra': ("if self.cv(a[i]) == 0 or self.cv(b[j]) == 0:",
+                                             "if self.cv(a[i]) is not None or self.cv(b[j]) == 0:"),
+    'prodotto parziale saltato a destra': ("if self.cv(a[i]) == 0 or self.cv(b[j]) == 0:",
+                                           "if self.cv(a[i]) == 0 or self.cv(b[j]) is not None:"),
     'LST saltata con abilitazione 1': ("if self.cv(e) == 0:", "if self.cv(e) is not None:"),
     'ule come uge': ("return [self.NOT1(lt(b, a))]", "return [self.NOT1(lt(a, b))]"),
 }

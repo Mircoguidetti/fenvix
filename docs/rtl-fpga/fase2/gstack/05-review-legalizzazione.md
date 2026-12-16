@@ -73,3 +73,14 @@ raggiungibili.
 
 Nota del giro 3 chiarita: i 13 guasti del giro 3 coprono le 9 piegature segnalate più 4 punti vicini (riuso, `SHR`
 di 0, `MUX` con condizione costante, `SEQ x x`). Le correzioni vanno al giro 5.
+
+## Giro 5 (passata completa sulle correzioni `2856f20..ee01817`, specialisti + revisore esterno nuovo)
+Pre-Landing Review: **NO FINDINGS**. Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI, 1 BASSO.
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | esterno BASSO | `AND` con 0 a sinistra e `OR` con 1...1 a sinistra: il guasto salvato separava solo il lato destro | 2 guasti che separano il lato sinistro, presi |
+
+Per chiudere la serie, controllo di tutte le condizioni con `or` in `legalizza.py` (`grep " or "`, 7 righe): ogni
+lato di ogni condizione ha ora un guasto che lo separa, compreso il salto dei prodotti parziali con parola 0 (L5,
+2 guasti nuovi, presi). 58 guasti in tutto, tutti presi. Le correzioni vanno al giro 6.
