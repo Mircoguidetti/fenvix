@@ -19,7 +19,9 @@
   tutti dichiarati; Rocket piccolo con F = 2, 24.000 cicli, stesso hash. Picco 121-436 MiB (più 152-476 MiB dei
   processi di firtool e Verilator). Guasti (`modello/test/test_confronto_verilator.py`): (a)-(e) tutti presi con
   nome e ciclo giusti; 30 istruzioni cambiate: 14 `Differenza`, 6 errori del modello, 10 nessuna differenza (soglia
-  10). Il codice di T5 va ancora in review (`review` completa).
+  10). Dopo il giro 1 della review l'adattatore si ferma anche se una memoria ha meno voci del FNX-IR (`confronta`
+  usa `zip`) o se un valore ha bit oltre la larghezza; guasti (g) e (h) presi; PicoRV32 e Rocket piccolo rifatti con
+  i controlli nuovi, uguali e con lo stesso hash.
 
 ## 1. Cosa fa
 Regola del piano (PROGETTO-fase2 T5): "sui 3 chip, una corsa del modello direttamente contro Verilator con il banco

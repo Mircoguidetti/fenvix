@@ -3,6 +3,7 @@
 Ogni guasto deve fermare il confronto con Verilator, con il nome e il ciclo giusti; senza guasti la corsa passa:
 (a) un bit di `reg_pc` cambiato al ciclo 299; (b) un bit di `trap` al ciclo 20 e di `mem_addr` al ciclo 300;
 (c) `fronte` senza `valuta` e `valuta` due volte; (d) un registro tolto dallo stato; (e) un'uscita tolta;
+(g) una memoria più corta (confronta usa zip); (h) bit accesi oltre la larghezza in un registro e in un'uscita;
 (f) 30 istruzioni del programma cambiate dopo `da_file` (seme 1, non NOP, bit 0 del primo campo fra v, k, b, a), una
 per corsa da 400 cicli: almeno SOGLIA `Differenza`, le altre senza differenze o con un errore del modello.
 
@@ -45,6 +46,37 @@ class Guasta(CV.ModelloComeInterprete):
         if tipo == 'registro' and self.k == ciclo:
             s[nome] ^= 1 << bit
         self.k += 1
+        return s
+
+
+class MemoriaCorta(CV.ModelloComeInterprete):
+    def __init__(self, f, m):
+        super().__init__(f, m)
+        self.m = _Cambia(m, lambda s: s['memorie'].__setitem__('cpuregs', s['memorie']['cpuregs'][:16]))
+
+
+class BitAlti(CV.ModelloComeInterprete):
+    def __init__(self, f, m):
+        super().__init__(f, m)
+        self.m = _Cambia(m, lambda s: s['registri'].__setitem__('reg_pc', s['registri']['reg_pc'] | 1 << 32))
+
+
+class UscitaAlta(CV.ModelloComeInterprete):
+    def __init__(self, f, m):
+        super().__init__(f, m)
+        self.m = _Cambia(m, lambda s: s['uscite'].__setitem__('trap', s['uscite']['trap'] | 2))
+
+
+class _Cambia:
+    def __init__(self, m, fn):
+        self.m, self.fn = m, fn
+
+    def scrivi_ingressi(self, v):
+        self.m.scrivi_ingressi(v)
+
+    def vcycle(self):
+        s = self.m.vcycle()
+        self.fn(s)
         return s
 
 
@@ -98,6 +130,12 @@ def guasti_valori(pronto, p):
          'copertura', 'reg_pc')
     deve('(e) trap tolta dalle uscite', lambda: CV.corri(pronto, p, CICLI, SenzaUscita), CV.ErroreAdattatore,
          'uscite', 'trap')
+    deve('(g) cpuregs con 16 voci invece di 32', lambda: CV.corri(pronto, p, CICLI, MemoriaCorta),
+         CV.ErroreAdattatore, 'cpuregs', '16 voci')
+    deve('(h) bit 32 di reg_pc acceso', lambda: CV.corri(pronto, p, CICLI, BitAlti), CV.ErroreAdattatore,
+         'reg_pc', 'oltre la larghezza')
+    deve('(h) bit 1 di trap acceso', lambda: CV.corri(pronto, p, CICLI, UscitaAlta), CV.ErroreAdattatore,
+         'trap', 'oltre la larghezza')
     import veloce
     a = CV.ModelloComeInterprete(pronto['fnx'], veloce.Macchina(p))
     deve('(c) fronte senza valuta', a.fronte, CV.ErroreAdattatore, 'fronte senza valuta')
@@ -140,9 +178,6 @@ def main():
     print(f'senza guasti: {r["cicli"]} cicli uguali, hash {r["hash_finale"]} (k {info["k"]}, VCPL {info["vcpl"]})')
     guasti_valori(pronto, p)
     conti = guasti_programma(pronto, p)
-    if SOGLIA is None:
-        print('SOGLIA non ancora scritta: misura fatta, la soglia è il 70% delle Differenza')
-        return 1
     if conti['Differenza'] < SOGLIA:
         print(f'ERRORE: {conti["Differenza"]} Differenza, meno della soglia {SOGLIA}')
         return 1

@@ -15,7 +15,9 @@
   una FPGA sola**: per loro F > 1 serve solo a provare che il compilatore fra FPGA è giusto, non a guadagnare tempo.
   Sul piccolo il limite è quasi tutto una sola lettura anticipata (il suo pozzo ha 4.365 operazioni delle 4.428),
   sul grande il pozzo più grande ne ha 9.144 (MISURATO dal revisore esterno, giro 2): dividere il gruppo non basta.
-  I chip per cui servono più FPGA sono il Rocket a 64 core (T6) e lr10. **Rocket a 64 core (MISURATO, stessi
+  I chip per cui servono più FPGA sono il Rocket a 64 core (T6) e lr10. **Rocket a 64 core (SUPERATO: misurato sul FNX-IR
+  di prima del convertitore C0, 1.517.711 operazioni; quello di oggi ne ha 1.470.854 e non ha la catena di 8.191 mux,
+  `CATENE-MUX.md`; i numeri nuovi in §7 dopo T6) (MISURATO, stessi
   programmi in forma compatta, `misura_copia_64_scrivi.py` e `misura_copia_64_dividi.py`, stessa uscita):** X1 porta le
   operazioni da 1.517.711 a 1.655.839 (+9,1%); il vertice più grande, memorie comprese, è 39.525 operazioni (un registro con una memoria da 35.516; MISURATO dai
   revisori del giro 3, non stampato dai programmi: lo stampa il passo), contro
@@ -42,8 +44,8 @@
   F > 1 (§7).
 - **Verificato dopo (MISURATO, §7):** il VCPL vero dopo la compilazione di ogni FPGA, sui Rocket piccolo e grande e
   sul PicoRV32.
-- **NON verificato:** il tempo dello scambio t_x (lo misura la fase 3a); Rocket a 64 core diviso: il motivo del VCPL della
-  FPGA 7 a F = 8, la corsa nel modello, F = 4 e il tentativo a F = 2 chiesti da §3 (§7: passano a T6).
+- **NON verificato:** il tempo dello scambio t_x (lo misura la fase 3a); Rocket a 64 core diviso (sul FNX-IR di oggi
+  F = 8 dà VCPL 4.193, §7): la corsa nel modello, F = 4 e il tentativo a F = 2 chiesti da §3 (§7: passano a T6).
 
 **Revisioni del piano:** giro 1: plan-eng-review completa (`gstack/14-plan-eng-review-fra-fpga.md`: 0 critici, 1 alto,
 2 medi, 4 bassi) e revisore esterno nuovo (NON PULITO, 1 alto: lo stesso rilievo 1). Giro 2: plan-eng-review
@@ -236,8 +238,10 @@ F = 1: nessun cambio di comportamento (X1 non si applica; `esporta` vuoto). Tutt
      in 44 minuti (dividere 504 s, compilare 2.099 s) con picco 5.999 MiB: la memoria non viene dai k ma dalle 8 FPGA
      da circa 200.000 operazioni ciascuna. k = 256, operazioni 1,079 volte il chip, 34.959 parole scambiate, km1
      152.799. **VCPL 115.982, ma solo per la FPGA 7: le altre 7 sono fra 30.138 e 31.811** con lo stesso numero di
-     operazioni. Il motivo, il VCPL con F = 1, F = 4 e il tentativo a F = 2 (chiesti da §3, non fatti), la riduzione della memoria
-     e la corsa nel modello passano a T6 (Rocket a
+     operazioni. **Rifatto sul FNX-IR di oggi (MISURATO, `risultati/fra-fpga.txt` in fondo):** 1.470.854
+     operazioni, k = 256, **VCPL 4.193** (FPGA 2; le altre 2.613-2.683), operazioni 1,055 volte il chip, 34.770 parole
+     scambiate, picco 5.795 MiB, 37 minuti. Il VCPL con F = 1, F = 4 e il tentativo a F = 2 (chiesti da §3, non fatti), la
+     riduzione della memoria e la corsa nel modello passano a T6 (Rocket a
      64 core), con il Rocket a 32 core come piano B.
 - **Numeri (MISURATI, k uguale in ogni FPGA, scelto dalla regola di C5a; F = 1 da `risultati/modello-cpp.txt`):**
   | chip | F = 1 | F = 2 | F = 4 | F = 8 |

@@ -55,8 +55,11 @@ class ModelloComeInterprete:
     def __init__(self, f, macchina):
         self.m = macchina
         self.uscite = [n for n, _v in f.uscite]
+        self.w_uscita = {n: f.larghezza(v) for n, v in f.uscite}
         self.registri = [d['nome'] for d in f.regs.values() if not d['interno']]
+        self.w_reg = {d['nome']: d['larghezza'] for d in f.regs.values() if not d['interno']}
         self.memorie = [d['nome'] for d in f.mems.values()]
+        self.forma_mem = {d['nome']: (d['profondita'], d['larghezza']) for d in f.mems.values()}
         self.ingressi = {}
         self.ultimo = None
         self.valutato = False
@@ -76,6 +79,9 @@ class ModelloComeInterprete:
         if set(u) != set(self.uscite):
             raise ErroreAdattatore(f'uscite del modello diverse da quelle del FNX-IR: mancano '
                                    f'{sorted(set(self.uscite) - set(u))[:5]}, in più {sorted(set(u) - set(self.uscite))[:5]}')
+        for n in self.uscite:
+            if u[n] >> self.w_uscita[n]:
+                raise ErroreAdattatore(f'uscita {n}: bit accesi oltre la larghezza {self.w_uscita[n]}')
         return {n: u[n] for n in self.uscite}
 
     def fronte(self):
@@ -90,8 +96,19 @@ class ModelloComeInterprete:
         mancano = [n for n in self.registri if n not in r] + [n for n in self.memorie if n not in m]
         if mancano:
             raise ErroreAdattatore(f'nomi del FNX-IR che il modello non ha (copertura, H5): {mancano[:5]}')
-        out = {n: r[n] for n in self.registri}
-        out.update({n: list(m[n]) for n in self.memorie})
+        out = {}
+        for n in self.registri:                   # confronta guarda solo i bit sotto la larghezza: qui quelli sopra
+            if r[n] >> self.w_reg[n]:
+                raise ErroreAdattatore(f'registro {n}: bit accesi oltre la larghezza {self.w_reg[n]}')
+            out[n] = r[n]
+        for n in self.memorie:                    # confronta usa zip: una memoria corta passerebbe
+            prof, w = self.forma_mem[n]
+            voci = list(m[n])
+            if len(voci) != prof:
+                raise ErroreAdattatore(f'memoria {n}: {len(voci)} voci nel modello, {prof} nel FNX-IR')
+            if any(x >> w for x in voci):
+                raise ErroreAdattatore(f'memoria {n}: bit accesi oltre la larghezza {w}')
+            out[n] = voci
         return out
 
 
@@ -117,7 +134,8 @@ def prepara_pico(lavoro):
     os.makedirs(lavoro, exist_ok=True)
     subprocess.run(['bash', os.path.join(FASE1, 'banco', 'firmware', 'compila.sh'), os.path.join(lavoro, 'fw')],
                    capture_output=True, text=True, check=True)
-    firmware = open(os.path.join(lavoro, 'fw', 'firmware.bin'), 'rb').read()
+    with open(os.path.join(lavoro, 'fw', 'firmware.bin'), 'rb') as fw:
+        firmware = fw.read()
     pico = os.path.join(STRUMENTI, 'src-picorv32', 'picorv32.v')
     testo, _info = converti.mlir_da_verilog([pico], 'picorv32')
     f, _r = converti.converti_testo(testo, 'verilog')
@@ -215,7 +233,8 @@ def main():
             errori.append('firmware non finito con ok')
     else:
         from prova_rocket import MEMORIA_MMIO, controllo_atteso
-        permessi = {x.split('#', 1)[0].strip() for x in open(MAI_STRETTI[a.chip])} - {''}
+        with open(MAI_STRETTI[a.chip]) as fm:
+            permessi = {x.split('#', 1)[0].strip() for x in fm} - {''}
         parole = mod.stato()[MEMORIA_MMIO]
         fine, valore = parole[0] & 0xFFFFFFFF, parole[0] >> 32
         print(f'programma di prova (memoria MMIO del modello): segno di fine {fine:#x} (atteso 0xc0ffee01), valore '

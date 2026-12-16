@@ -55,3 +55,39 @@ preso     (c) fronte senza valuta: fronte senza valuta in questo ciclo
 preso     (c) valuta due volte: valuta chiamato due volte nello stesso ciclo (farebbe due Vcycle)
 (f) 30 istruzioni cambiate (seme 1, 400 cicli): {'Differenza': 14, 'ErroreModello': 6, 'nessuna': 10}
 test_confronto_verilator: tutti i guasti presi; dopo i guasti la corsa senza guasti passa (9747443736292d4d)
+
+## Dopo il giro 1 della revisione (controlli nuovi nell'adattatore: memorie della profondità giusta, bit oltre la larghezza), MISURATO 16/12
+# sorgenti:
+#   3ab816cc70473260e8041b0f480105ac603c4db10c42a07fb13a1d16d16223bc  modello/confronto_verilator.py
+#   b0e80951c569ae6a19006ac46e06edd4504bb99d28c37d2f7e944aa634e577ae  modello/test/test_confronto_verilator.py
+### pico rifatto
+pico: FNX-IR 1987 operazioni; F = 1, k = 4, VCPL 731; firtool, conversione e Verilator 5 s, compilazione 49 s
+cicli confrontati: 621533 (uscite e stato del modello uguali a Verilator sui bit stretti a ogni ciclo), hash finale 32d346e3f6534847; registri 142, memorie 1; bit-ciclo stretti 1219438271, dipendenti da X 82051831; confronto 475 s (1309 cicli/s, modello e due Verilator insieme) (MISURATO)
+firmware: testo 'ok\n', valore di fine 3331305460, accessi 153693
+nomi mai confrontati in modo stretto: 2, non dichiarati: []
+hash finale della fase 1 (interprete contro Verilator, stessi cicli): 32d346e3f6534847: uguale
+picco di memoria del processo 124 MiB, dei processi figli (firtool, Verilator) 153 MiB
+uscita 0
+### piccolo rifatto
+piccolo: FNX-IR 12477 operazioni; F = 1, k = 32, VCPL 1531; firtool, conversione e Verilator 37 s, compilazione 81 s
+cicli confrontati: 24000 (uscite e stato del modello uguali a Verilator sui bit stretti a ogni ciclo), hash finale 19924d6d90606a1a; registri 702, memorie 41; bit-ciclo stretti 204700702, dipendenti da X 4844803298; confronto 736 s (33 cicli/s, modello e due Verilator insieme) (MISURATO)
+programma di prova (memoria MMIO del modello): segno di fine 0xc0ffee01 (atteso 0xc0ffee01), valore 0x2d13de8 (atteso 0x2d13de8)
+nomi mai confrontati in modo stretto: 156, non dichiarati: []
+hash finale della fase 1 (interprete contro Verilator, stessi cicli): 19924d6d90606a1a: uguale
+picco di memoria del processo 181 MiB, dei processi figli (firtool, Verilator) 475 MiB
+uscita 0
+### prove dei guasti, con (g) e (h)
+senza guasti: 400 cicli uguali, hash 9747443736292d4d (k 4, VCPL 731)
+preso     (a) bit 0 di reg_pc al ciclo 299: ciclo 299: registro reg_pc diverso su bit stretti: interprete 0xfd, verilator 0xfc (x-assign 1: 0xfc)
+preso     (b) bit 0 di trap al ciclo 20: ciclo 20: uscita trap diversa su bit stretti: interprete 0x1, verilator 0x0 (x-assign 1: 0x0)
+preso     (b) bit 4 di mem_addr al ciclo 300: ciclo 300: uscita mem_addr diversa su bit stretti: interprete 0x110, verilator 0x100 (x-assign 1: 0x100)
+preso     (d) reg_pc tolto dallo stato: nomi del FNX-IR che il modello non ha (copertura, H5): ['reg_pc']
+preso     (e) trap tolta dalle uscite: uscite del modello diverse da quelle del FNX-IR: mancano ['trap'], in più []
+preso     (g) cpuregs con 16 voci invece di 32: memoria cpuregs: 16 voci nel modello, 32 nel FNX-IR
+preso     (h) bit 32 di reg_pc acceso: registro reg_pc: bit accesi oltre la larghezza 32
+preso     (h) bit 1 di trap acceso: uscita trap: bit accesi oltre la larghezza 1
+preso     (c) fronte senza valuta: fronte senza valuta in questo ciclo
+preso     (c) valuta due volte: valuta chiamato due volte nello stesso ciclo (farebbe due Vcycle)
+(f) 30 istruzioni cambiate (seme 1, 400 cicli): {'Differenza': 14, 'ErroreModello': 6, 'nessuna': 10}
+test_confronto_verilator: tutti i guasti presi; dopo i guasti la corsa senza guasti passa (9747443736292d4d)
+# il grande e il piccolo con F = 2 non sono rifatti: i controlli nuovi solo fermano, non cambiano i valori confrontati; le loro corse sopra hanno lo stesso hash della fase 1, che una memoria corta avrebbe cambiato.
