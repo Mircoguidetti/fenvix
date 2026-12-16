@@ -183,3 +183,28 @@ e di 4 bit come la tabella del §5; nessun valore diverso da Verilator accettato
 Conteggio dei giri del revisore esterno per questo passo: 8 (22-29). Rilievi per giro: 22 CRITICO 1, BASSO 1;
 23 CRITICO 1; 24 ALTO 2, MEDIO 1, BASSO 1; 25 ALTO 2, MEDIO 1; 26 MEDIO 2, BASSO 3; 27 MEDIO 1, BASSO 1;
 28 BASSO 1; 29 nessuno. Esito dell'ultimo giro: PULITO.
+
+## Riepilogo della fase 1 (`docs/rtl-fpga/fase1/RISULTATI-fase1.md`), 16/12/2026
+- Skill: gstack `review` "full review" `--all-specialists` sul diff `673e9b5..77ba53b` (riepilogo, `copertura_stretta.py`,
+  riga 45 del registro). Dispatching 10 specialists: security, data-migration, api-contract, design, performance,
+  state-machines, testing, maintainability, simplification, cross-cutting; più l'audit dei casi limite. Codex non
+  installato.
+- Esito: 0 CRITICAL nel codice; 7 NO FINDINGS (security, data-migration, api-contract, design, performance,
+  state-machines `STATE_MATRIX_CHECK: ok machines=0`, simplification). Rilievi (tutti corretti):
+  - audit casi limite, MEDIO bloccante: "Rocket piccolo e grande rifatti dopo le correzioni" non era vero (ultima
+    scrittura f7c6731). Correzione: rifatti davvero il 16/12 sul codice 77ba53b, insieme al divisore su PicoRV32,
+    Rocket piccolo e Rocket grande: stessi hash (`19924d6d90606a1a`, `931e949ea7e58ada`) e stessi numeri del divisore
+    riga per riga (MISURATO, `risultati/*.txt` con la riga "# rifatto il 16/12").
+  - audit, MEDIO: "il più grande in 15 GB" era una stima: ora dichiarato STIMATO (80 core non provati).
+  - audit, MEDIO: il riepilogo contraddiceva il contratto §5 (`+:`/`-:`): corretto.
+  - audit e testing, MEDIO/INFO: il secondo modo di `copertura_stretta.py` non era indipendente: ora legge la riga in
+    un altro modo, e il testo dice cosa controlla e cosa no (non esiste un'altra fonte dei conteggi).
+  - audit, BASSO: fragilità del programma (prima riga presa in silenzio, `assert`, file scritto a mano, uscita):
+    ora una sola riga per file o uscita 1, niente `assert`, il file lo scrive il programma con il commit.
+  - audit, BASSO: durata "dai commit f7c6731..673e9b5": ora detta con la sua fonte (riga 45 e commit 673e9b5).
+  - audit e cross-cutting, BASSO: divisore su Rocket grande, PicoRV32 e Rocket piccolo di prima della revisione:
+    rifatti (sopra).
+  - audit, BASSO: titolo della tabella che diceva "uguali" senza riserva: corretto.
+  - cross-cutting, INFO: k = 8 a 64 core fermato dal tetto della prova (10,7 GB), non dalla sessione: corretto.
+  - cross-cutting, INFO: "ogni riga con revisore esterno": righe 11, 22, 25 lo hanno nelle righe dopo: corretto.
+  - maintainability, INFO: `import sys` non usato: ora usato (file di uscita).

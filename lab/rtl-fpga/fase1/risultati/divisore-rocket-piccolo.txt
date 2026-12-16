@@ -1,5 +1,6 @@
-k=2: 3000 cicli uguali all'interprete (stato completo); km1 18; squilibrio 0.016 (pesi [7626, 7386]); giri per ciclo [3] (statici 3); valori scambiati per ciclo [18]; bit scambiati per ciclo [503]; bit di memoria per pezzo [167288, 37866]; KaHyPar 0.49 s; prova 35 s
-k=4: 3000 cicli uguali all'interprete (stato completo); km1 66; squilibrio 0.017 (pesi [3668, 3815, 3754, 3775]); giri per ciclo [4] (statici 4); valori scambiati per ciclo [66]; bit scambiati per ciclo [1049]; bit di memoria per pezzo [166296, 992, 540, 37326]; KaHyPar 0.51 s; prova 31 s
-k=8: 3000 cicli uguali all'interprete (stato completo); km1 148; squilibrio 0.022 (pesi [1911, 1918, 1918, 1785, 1906, 1826, 1875, 1873]); giri per ciclo [5] (statici 5); valori scambiati per ciclo [148]; bit scambiati per ciclo [2327]; bit di memoria per pezzo [0, 35104, 131466, 1028, 650, 36458, 0, 448]; KaHyPar 0.70 s; prova 35 s
+# rifatto il 16/12/2026 sul codice 77ba53b (dopo il giro 29 del revisore esterno)
+k=2: 3000 cicli uguali all'interprete (stato completo); km1 18; squilibrio 0.016 (pesi [7626, 7386]); giri per ciclo [3] (statici 3); valori scambiati per ciclo [18]; bit scambiati per ciclo [503]; bit di memoria per pezzo [167288, 37866]; KaHyPar 0.35 s; prova 29 s
+k=4: 3000 cicli uguali all'interprete (stato completo); km1 66; squilibrio 0.017 (pesi [3668, 3815, 3754, 3775]); giri per ciclo [4] (statici 4); valori scambiati per ciclo [66]; bit scambiati per ciclo [1049]; bit di memoria per pezzo [166296, 992, 540, 37326]; KaHyPar 0.48 s; prova 31 s
+k=8: 3000 cicli uguali all'interprete (stato completo); km1 148; squilibrio 0.022 (pesi [1911, 1918, 1918, 1785, 1906, 1826, 1875, 1873]); giri per ciclo [5] (statici 5); valori scambiati per ciclo [148]; bit scambiati per ciclo [2327]; bit di memoria per pezzo [0, 35104, 131466, 1028, 650, 36458, 0, 448]; KaHyPar 0.71 s; prova 34 s
 memoria massima del processo: 0.13 GB (MISURATO)
 uscita 0
