@@ -1,0 +1,147 @@
+# Progetto tecnico della fase 2: compilatore e modello software, primo numero (16/12/2026)
+
+Documento di progetto da far passare da gstack `plan-eng-review` e dal revisore esterno prima di scrivere il codice.
+Ogni scelta è numerata (T1, T2, ...); l'esito della revisione va nel registro `docs/rtl-fpga/REGISTRO-GSTACK.md`.
+
+## Cosa ha verificato / cosa NON ha verificato
+- **Verificato (MISURATO, su questa macchina, 16/12):**
+  - le memorie dei chip della fase 1: la più grande del Rocket grande è `mem/srams/mem`, 64 bit × 8.192 = 524.288 bit
+    (64 KiB); in tutto 848.008 bit di memoria; Rocket piccolo: la più grande 65.536 bit, in tutto 205.154 bit
+    (conteggio con `awk` sulle righe `mem` di FNX-IR, file di lavoro delle prove rifatte il 16/12);
+  - i contatori di istruzioni della CPU non sono leggibili qui: `perf_event_open` risponde "No such file or directory"
+    (macchina virtuale); `valgrind 3.22 --tool=callgrind` conta le istruzioni eseguite (prova su un ciclo C da 10^6
+    giri: 251.529 istruzioni). È il modo con cui si misurano le istruzioni x86 di Verilator (T9).
+- **RIPORTATO (letto il 16/12):**
+  - Manticore (arXiv 2301.09413, §4.2, §5.1-5.3, §6, tab. 7): parola di 16 bit per usare i DSP, 2.048 registri da
+    17 bit (il bit in più è il riporto), pipeline di 14 stadi senza blocchi (il compilatore mette le attese),
+    32 funzioni a 4 ingressi per core (tabelle di verità), memoria locale da una URAM rimodellata da 4.096 × 64 a
+    16.384 × 16 (cioè 32 KiB: conto nostro; il riassunto letto dice anche "fino a 128 KiB", non chiarito),
+    4.096 istruzioni per core, invio di un valore a un altro core con `Send`, modello BSP statico (calcolo, poi
+    scambio, un "Vcycle" per ciclo RTL), 225 core a 475 MHz su U200, 2 URAM per core;
+  - Parendi (arXiv 2403.04714, sez. 6): lrN = rete a maglia Constellation N × N con N × N − 3 core Rocket grandi
+    (FPU e memoria virtuale), generata con Chipyard; lr10 quindi ha 97 core Rocket. Tab. 3: lr10 5,12 milioni di
+    istruzioni x86 per ciclo RTL, binario di Verilator di 74 MiB (`lab/rtl-fpga/dati/fase2_ingressi.csv`).
+- **NON verificato:** che il nostro Rocket a 64 core sia paragonabile a lr10 (non ha la rete a maglia: è solo un
+  ordine di grandezza, T9); il tempo dello scambio tra FPGA (lo misura la fase 3a: fino ad allora il numero è un
+  intervallo, come dice il piano).
+
+## Obiettivo (PIANO-v4, fase 2, "Alla fine esiste")
+Compilatore nostro, modello C++ del motore ciclo per ciclo, stesso risultato di Verilator sui 3 chip, e il primo
+numero: efficienza del compilatore e velocità stimata su 1 e 8 FPGA con lo scambio misurato in 3a. In più (sì di
+Mirco del 15/12): il test gratuito del debug, alternativa A del memo `debug-fpga/memo-debug-v4.md`, alla fine della fase.
+
+## Le scelte
+
+### T1. Il motore che il compilatore deve servire (contratto `contratti/ISA.md` v1)
+Un core come Manticore, perché è l'unico motore a processori su FPGA con numeri pubblicati e un compilatore statico
+(RIPORTATO sopra); le differenze sono scritte e motivate:
+- parola di 16 bit con riporto (17° bit), 2.048 registri: come Manticore, per usare un DSP per core;
+- istruzioni: `SET` (costante), `ADD`/`ADDC`/`SUB`/`SUBB` (con riporto e prestito, per le somme larghe), `MUL` (16 × 16,
+  parte bassa e alta), `AND`/`OR`/`XOR`, `SHL`/`SHR`/`SRA` di una quantità costante, `SLICE` (bit da posizione
+  costante), `SEQ`/`SLTU`/`SLTS`, `MUX`, `LUT` (funzione a 4 ingressi da tabella, 32 per core), `LLD`/`LST`
+  (memoria locale, `LST` con predicato), `PRED`, `SEND` (valore a un registro di un altro core), `NOP`/`SLEEP`.
+  Gli spostamenti di quantità variabile, le moltiplicazioni larghe e le divisioni il compilatore le scompone;
+- memoria locale per core: parametro; v1 parte da 128 KiB (4 URAM da 288 Kb, STIMATO), perché la memoria più grande
+  dei chip delle prove è 64 KiB (MISURATO sopra) e deve stare in un core; una memoria più grande della memoria locale
+  ferma il compilatore con un messaggio in v1 (dividerla fra core è lavoro della fase 4). Istruzioni per core: 4.096
+  in v1. Tutti e due i numeri si rivedono in fase 3 con le risorse vere della VU47P;
+- latenza fissa: un risultato è leggibile `L` istruzioni dopo; `L` è un parametro del modello (Manticore: pipeline
+  di 14 stadi). Niente blocchi in hardware: le attese le mette il compilatore;
+- tutti i numeri sopra sono parametri del modello C++ e del compilatore, così la fase 3 li cambia senza rifare il
+  codice. La v1 del contratto fissa i valori di partenza.
+Differenze da Manticore: niente cache della DRAM e niente core privilegiato in v1 (i chip delle prove stanno nelle
+memorie locali, MISURATO sopra: la memoria più grande è 64 KiB); scambio tra FPGA dalla memoria dell'host (vincolo F2,
+piano v3) invece che dalla rete interna.
+
+### T2. Modello di esecuzione: BSP statico, un ciclo RTL = calcolo + scambio
+Ogni ciclo RTL: tutti i core eseguono il loro programma (calcolo), poi i valori che un altro core legge al ciclo dopo
+passano con `SEND` (scambio). Dentro una FPGA lo scambio usa la rete fra core con un orario fisso del compilatore
+(nessuna collisione: il compilatore ordina gli invii); fra FPGA i valori di confine passano una volta per ciclo
+dall'host. È lo schema di Manticore (dentro la FPGA) e di Parendi (BSP fra tile), RIPORTATO.
+
+### T3. Passi del compilatore (`lab/rtl-fpga/fase2/compilatore/`, Python come il resto)
+1. **Legalizzazione:** ogni operazione FNX-IR larga `w` bit diventa operazioni su parole di 16 bit (somme con
+   riporto, confronti a cascata, spostamenti e moltiplicazioni scomposti); prova: ogni regola contro l'interprete
+   su valori casuali, come `test_operazioni.py` della fase 1.
+2. **Funzioni a 4 ingressi:** gruppi di operazioni logiche con al più 4 ingressi diventano una `LUT` (come
+   Manticore §6.2, ma con una regola golosa invece del MILP in v1; il MILP è la voce C della catena).
+3. **Divisione fra core:** il divisore della fase 1 (KaHyPar, iperarchi sui valori) con k = numero di core; le
+   memorie restano intere in un core.
+4. **Ordine delle istruzioni:** per core, lista per priorità del cammino critico, con la latenza `L` e l'arrivo dei
+   valori dagli altri core.
+5. **Registri:** scansione lineare (come Manticore); se servono più di 2.048 registri si salva in memoria locale.
+6. **Orario degli invii:** modello della rete a toro 2D con instradamento per dimensioni (come Manticore); un invio
+   parte solo se il collegamento è libero in quel ciclo.
+7. **Uscita:** binario per core + mappa dei nomi (registro FNX-IR → core, registro, parole), usata dal confronto e dal
+   test del debug.
+
+### T4. Modello C++ del motore (`lab/rtl-fpga/fase2/modello/`)
+Esegue i binari ciclo per ciclo del core (una istruzione per core per ciclo, latenza `L`, rete con i suoi tempi),
+conta i cicli del core per ogni ciclo RTL, e a fine ciclo RTL scrive lo stato (registri e memorie del chip) dalla
+mappa dei nomi. In C++ perché deve girare milioni di cicli del core al secondo sui chip grandi; una versione Python di
+riferimento solo per i test piccoli. Strumenti esterni: solo il compilatore C++ di sistema.
+
+### T5. Riferimento del confronto: l'interprete della fase 1
+Lo stato del modello si confronta a ogni ciclo RTL con l'interprete FNX-IR (stato completo, senza X). L'interprete è
+uguale a Verilator sui bit stretti (fase 1, MISURATO): quindi "uguale all'interprete" + "interprete uguale a
+Verilator" dà "uguale a Verilator" senza il limite delle X della fase 1. In più, sui 3 chip, una corsa del modello
+direttamente contro Verilator con il banco della fase 1 (regola P1), come prova indipendente.
+
+### T6. Chip delle prove
+PicoRV32, Rocket piccolo, Rocket grande a 1 core (con il programma di prova), e il Rocket a 64 core (il più grande
+che sta qui, MISURATO) per i numeri sulle 8 FPGA. lr10 vero (97 core e rete a maglia) si compila in fase 4, come già
+scritto nel piano (ore r7i contate lì).
+
+### T7. Programma degli scambi fra FPGA
+Il compilatore divide prima il chip in 8 parti (una per FPGA, divisore con k = 8), poi ogni parte fra i core della sua
+FPGA. Fra FPGA: per ogni coppia, il pacchetto dei valori di confine del ciclo (bit misurati dal divisore della fase 1:
+a 64 core, k = 8 non misurato per il tetto; k = 4: 30.805 bit per ciclo). Il modello conta il tempo di scambio come
+`t_x` per ciclo RTL (un solo giro dall'host per ciclo, catena D della fase 3a se servono di più).
+
+### T8. Il primo numero (`lab/rtl-fpga/fase2/numeri/`)
+- **VCPL** (cicli del core per ciclo RTL, il massimo fra i core, scambio dentro la FPGA compreso): MISURATO dal
+  modello su ogni chip.
+- **Efficienza** = core × VCPL / istruzioni x86 di Verilator per ciclo RTL (la stessa misura di `tetti_fase2.py`, che
+  per Manticore vale 4,81 in media, piano v3); traguardo ≤ 4,81 con 2 µs di scambio, ≤ 4,22 con 10 µs.
+- **Velocità stimata** su 1 FPGA = f / VCPL; su 8 FPGA = 1 / (VCPL / f + t_x), con f = 250-500 MHz e
+  t_x = 0, 2, 5, 10 µs finché la fase 3a non misura t_x; poi un numero solo.
+- Ogni conto in un programma salvato con i dati, rifatto in awk (regola del progetto).
+
+### T9. Istruzioni x86 di Verilator per ciclo RTL
+`valgrind --tool=callgrind` sul modello di Verilator (un solo thread, `-O3` come Parendi) per N1 e N2 cicli; istruzioni
+per ciclo = (Ir(N2) − Ir(N1)) / (N2 − N1), così l'avvio non conta. MISURATO sui nostri chip; per lr10 si usa il
+5,12 M di Parendi (RIPORTATO), segnato come altra base.
+
+### T10. Test gratuito del debug (memo debug v4, alternativa A)
+Alla fine della fase, sul modello C++: fotografia di registri e memorie al ciclo N − 1024 (dalla mappa dei nomi),
+ripartenza dell'interprete da quello stato, 1.024 cicli rigiocati con gli ingressi registrati, scrittura FST con
+`fstapi` di GTKWave usata così com'è, confronto con la FST di Verilator sugli stessi cicli (bit X esclusi, regola P1).
+Prima versione: registri, memorie e porte di primo livello con i nomi di Verilator. I nomi dei fili combinatori solo
+se CIRCT li conserva (da verificare in quel passo; se no, piano B del memo). Poi l'alternativa B (fotografie periodiche),
+con un suo piano.
+
+## Stima (da senior, lavoro per lavoro, ore di lavoro di Claude, STIMATO)
+Base: in fase 1 il tempo vero è stato circa 18 ore, revisioni comprese, contro 12,5 giorni del piano (MISURATO,
+`fase1/RISULTATI-fase1.md`); più della metà è andata in gstack e revisori. Qui il lavoro nuovo è più grande (un
+compilatore intero e un modello C++), e le prove su Rocket grande durano 30 minuti l'una.
+
+| Lavoro | Piano v4 | Stima nuova | Motivo |
+| --- | --- | --- | --- |
+| Questo progetto, gstack e revisore | - | 3 h | come il progetto della fase 1 (9 giri) |
+| `contratti/ISA.md` v1 + modello Python di riferimento | 2,5 g | 4 h | il contratto è la base della fase 3: va scritto bene e provato |
+| Legalizzazione a 16 bit + prove contro l'interprete | (dentro i 7 g) | 6 h | è la parte che si rompe più spesso (come il convertitore in fase 1) |
+| Funzioni a 4 ingressi, divisione, ordine, registri, invii | 7 g | 10 h | cinque passi, ognuno con prove |
+| Programma degli scambi fra FPGA | 7 g | 4 h | il divisore c'è già; serve il pacchetto per coppia e il tempo |
+| Modello C++ | 3 g | 6 h | deve essere veloce sui chip grandi |
+| Confronto sui 3 chip + Rocket a 64 core | 3 g | 6 h | prove lunghe (30 min a corsa su Rocket grande) e correzioni |
+| Numeri (VCPL, efficienza, velocità), x86 di Verilator, gstack e revisore | 3 g | 5 h | due programmi per ogni conto |
+| Test del debug (alternativa A) | 7,5 g (memo) | 10 h | fstapi, ripartenza, ingressi, confronto FST, nomi |
+| Review completa di fine fase e revisori | - | 6 h | in fase 1 la revisione da capo ha trovato 10 errori gravi |
+| **Totale** | **26 g + 7,5 g** | **circa 60 h (circa 3-4 giorni di calendario)** | |
+
+Regola: se il tempo vero esce molto sotto o sopra (fuori da 30-120 h), il codice si rivede da capo come in fase 1.
+
+## Catena (dal piano v4, invariata)
+B: clock 375-500 MHz (efficienza ammessa 6,20), +1 g; C: compilatore ottimizzato (MILP per le funzioni a 4 ingressi,
+ordine migliore), +14 g; D: logica copiata nei pezzi (RepCut), +14-21 g; E: obiettivo sui SoC medi (decisione di
+Mirco); F: si continua. Tutte a 0 €.
