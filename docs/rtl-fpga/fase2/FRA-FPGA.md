@@ -231,7 +231,8 @@ F = 1: nessun cambio di comportamento (X1 non si applica; `esporta` vuoto). Tutt
      MISURATO dal revisore A del giro 2). **Memoria** (picco del processo, MISURATO): 63-66 MiB sul piccolo e 142-151
      MiB sul grande con k fisso. Con il k scelto dalla regola il compilatore teneva i programmi di tutti i k: ora di
      ogni k tiene solo il VCPL e ricompila il k scelto; a F = 4 il picco scende poco (piccolo 116 -> 101 MiB, grande
-     269 -> 241 MiB, MISURATO dal revisore A). **Rocket a 64 core a F = 8 (MISURATO, solo compilazione):** finisce
+     269 -> 241 MiB, MISURATO dal revisore A). **Rocket a 64 core a F = 8 (MISURATO, solo compilazione; SUPERATO: il FNX-IR era di prima del convertitore C0,
+     con una catena di 8.191 mux che C0 non fa più, vedi `CATENE-MUX.md`; si rifà in T6):** finisce
      in 44 minuti (dividere 504 s, compilare 2.099 s) con picco 5.999 MiB: la memoria non viene dai k ma dalle 8 FPGA
      da circa 200.000 operazioni ciascuna. k = 256, operazioni 1,079 volte il chip, 34.959 parole scambiate, km1
      152.799. **VCPL 115.982, ma solo per la FPGA 7: le altre 7 sono fra 30.138 e 31.811** con lo stesso numero di

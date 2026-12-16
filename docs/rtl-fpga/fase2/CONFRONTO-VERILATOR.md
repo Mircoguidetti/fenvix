@@ -13,7 +13,13 @@
   Verilator 28-51 s a compilare; PicoRV32 408 s di confronto con l'interprete.
 - **Verificato (16/12):** i FIR della fase 1 ci sono (`/home/claude/strumenti/src-rocket/gen-tiny-prova2/` e
   `gen-default-prova2/`).
-- **NON verificato:** il tempo del confronto con il modello C++ al posto dell'interprete (lo misura il passo).
+- **Fatto (MISURATO, 16/12, `fase2/risultati/confronto-verilator.txt`):** le 4 corse, tutte uguali a Verilator sui
+  bit stretti a ogni ciclo, con lo **stesso hash finale della fase 1**: PicoRV32 621.533 cicli, firmware 'ok\n'
+  (456 s); Rocket piccolo 24.000 cicli (759 s) e grande 26.000 (2.021 s), programma di prova giusto, nomi mai stretti
+  tutti dichiarati; Rocket piccolo con F = 2, 24.000 cicli, stesso hash. Picco 121-436 MiB (più 152-476 MiB dei
+  processi di firtool e Verilator). Guasti (`modello/test/test_confronto_verilator.py`): (a)-(e) tutti presi con
+  nome e ciclo giusti; 30 istruzioni cambiate: 14 `Differenza`, 6 errori del modello, 10 nessuna differenza (soglia
+  10). Il codice di T5 va ancora in review (`review` completa).
 
 ## 1. Cosa fa
 Regola del piano (PROGETTO-fase2 T5): "sui 3 chip, una corsa del modello direttamente contro Verilator con il banco

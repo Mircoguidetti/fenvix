@@ -1,6 +1,17 @@
 # Piano T6, passo 1: catene di mux riordinate ad albero (Rocket a 64 core) (16/12/2026)
 
-## Cosa ha verificato / cosa NON ha verificato
+## Stato (16/12, dopo il giro 2): il passo NON serve, non si fa
+Il revisore esterno del giro 2 ha provato (CRITICO) che il FNX-IR del 64 core usato qui
+(`/tmp/misura_core/64/rocket.fnx`, del 15/12) è di **prima del convertitore C0** (16/12, commit c4fe45b, che legge
+gli array ad albero). Riconvertito con il `converti.py` di oggi (`/tmp/c0/64/rocket.fnx`, sha cc58e7341675cf68,
+rifatto da Claude e uguale a quello del revisore): 1.470.854 operazioni, **cammino più lungo 269** (2 `mux`), nessuna
+catena da 512 in su (la più lunga 259); a 32 core il cammino scende da 4.115 a 209 (MISURATO dal revisore). La catena
+era un prodotto del convertitore vecchio, già tolto da C0. Il piano resta qui come storia (decisione *di Claude, da
+rivedere*: non scritto, non serve); le misure del 64 core in FRA-FPGA.md §7 si rifanno sul FNX-IR di oggi (T6). Errore
+di processo: il file non era stato controllato contro la versione del convertitore; da ora ogni FNX-IR usato in una
+misura porta lo sha e la versione di `converti.py` con cui è fatto.
+
+## Cosa ha verificato / cosa NON ha verificato (testo del giro 1, superato dallo stato qui sopra)
 - **Verificato (MISURATO, 16/12, programmi scratch in `/tmp/t6/`: `fpga7.py`, `pezzo.py`, `cammino.py`, `catena.py`):**
   il Rocket a 64 core diviso in 8 FPGA (FRA-FPGA.md §7) ha VCPL 115.982 solo per la FPGA 7 (le altre 30.138-31.811).
   Compilata da sola a k = 256, la FPGA 7 dà VCPL 115.980, ma il suo core più lungo ha solo 1.597 istruzioni (mediana

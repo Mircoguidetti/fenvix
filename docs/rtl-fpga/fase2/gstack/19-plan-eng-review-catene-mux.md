@@ -15,3 +15,10 @@ Il revisore della skill ha fatto una trasformazione di prova: FPGA 7 VCPL 115.98
 | 3 | skill | MEDIO | "la memoria non peggiora" falso: 1.238 -> 2.729 MiB con i due FNX-IR vivi | scritto; picco misurato nella prova 5; piano B |
 | 4 | skill | BASSO | operazioni in più 3,1%, non 0,5% | corretto |
 | 5 | entrambi | BASSO | n = 8.191, non 8.194; a 32 core l'ultimo mux ha condizione `extract` | corretto |
+
+## Giro 2
+plan-eng-review: **PULITO** (1 MEDIO, 3 BASSI). Revisore esterno nuovo: **NON PULITO**, 1 CRITICO: il FNX-IR del
+64 core era di prima del convertitore C0; riconvertito con HEAD il cammino è 269 e la catena non c'è. Claude ha rifatto
+la conversione (sha cc58e7341675cf68, uguale al revisore). Azione: il passo non si fa (*deciso da Claude, da
+rivedere*), il piano resta come storia con lo stato in cima; le misure del 64 core si rifanno sul FNX-IR di oggi. I
+rilievi MEDIO e BASSI del giro 2 riguardano il passo che non si fa: non applicabili.
