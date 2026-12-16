@@ -1,0 +1,7 @@
+# misura per COMPILATORE.md (MISURATO, 16/12/2026 04:09 UTC), Rocket piccolo /tmp/rifai/piccolo/rocket.fnx sha256 2c58738f9f454910
+istruzioni 20938 SET 1073 vertici 19507 gruppo max 16 archi 19667
+k=4: km1 132 invii 132 istruzioni per core max 5101 min 4763 kahypar 0.6s
+k=8: km1 242 invii 242 istruzioni per core max 2549 min 2392 kahypar 0.8s
+k=16: km1 426 invii 426 istruzioni per core max 1269 min 1198 kahypar 1.3s
+k=32: km1 705 invii 705 istruzioni per core max 639 min 563 kahypar 2.1s
+cammino critico (istruzioni) 547 -> con L=14 almeno 7658 cicli del core
