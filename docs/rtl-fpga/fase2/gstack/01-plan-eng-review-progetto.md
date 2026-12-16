@@ -157,3 +157,7 @@ Ha riletto la fonte Manticore (nota 4, §7.2, §A.7, abstract: 225 core a 475 MH
   del lavoro); riga 46 corretta in 00:21-01:47 (avvio della skill nella timeline, ultimo commit), circa 1,5 ore.
   Giro 6 (istanza nuova): PULITO, 2 MEDI e 1 BASSO sulle stesse ore (fine 02:20 prevista e non misurata, durata
   della riga 46 non allineata, inizio da un commit e non dalla skill), corretti come sopra. Rilettura: giro 7.
+  Giro 7 (istanza nuova): PULITO, 1 BASSO (la riga 47 del registro non nominava il giro 6): aggiunto. Questa ultima
+  riga la rilegge il revisore del passo seguente (contratto ISA v1).
+
+**Esito del progetto della fase 2: PULITO dal giro 3; giri 1-7 di revisori esterni, rilievi tutti corretti.**
