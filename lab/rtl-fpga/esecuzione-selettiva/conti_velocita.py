@@ -53,3 +53,13 @@ for nome, n, q in CASI:
             assert abs(a - b) < Fr(1, 10**9)
             r.append(f"{float(a):.2f}x")
         print(f"{nome}; guadagno selettivo {float(g):.3f}x: {r[0]} con 2 us, {r[1]} con 10 us (due modi uguali)")
+
+# Squilibrio massimo di D per restare a 3x Verilator: modo 1 risolto per q, modo 2 per ricerca binaria.
+for s in (2, 10):
+    q1 = (1000 / (3 * VERILATOR_KHZ) - s) / CALCOLO_US
+    lo, hi = Fr(1, 10), Fr(10)
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if modo2(Fr(1), 1, s, mid) > 3 else (lo, mid)
+    assert abs(q1 - lo) < Fr(1, 10**6)
+    print(f"D: per stare a 3x con {s} us lo squilibrio q deve essere al massimo {float(q1):.3f} (due modi uguali)")
