@@ -61,7 +61,7 @@ Un core come Manticore, perché è l'unico motore a processori su FPGA con numer
   un core può tenere più memorie, se la loro somma sta nella memoria locale (il passo 3 lo controlla e sposta le
   memorie in più, come contava già il divisore della fase 1, "bit di memoria per pezzo"). Prezzo in core: con 1 URAM di dati + 1 di istruzioni la VU47P tiene al più circa 480
   core, con 2 + 1 circa 320 (960 URAM, STIMATO). La shell AWS e la logica di contorno ne prendono una parte (non
-  misurato): sulla U200, con lo stesso numero di URAM, Manticore ne aveva 800 libere su 960 e arrivava a 398 core
+  misurato): sulla U200, con lo stesso numero di URAM, Manticore ne aveva 800 libere su 960, che limitavano a 398 core (ne ha realizzati 225)
   (arXiv 2301.09413, nota 4 e §7.2, RIPORTATO). Caso prudente fino alla fase 3: 800 URAM, cioè 400 core con 1 + 1 e
   266 con 2 + 1 (STIMATO); i conti del piano usano 398 core. Il programma
   della soglia (T8) usa il numero di core che esce dalla memoria scelta, non 398 fisso. Istruzioni per core: 4.096 in
@@ -186,7 +186,7 @@ per i numeri a 8 FPGA.
   che non ha un programma nel repo: per arrivare a 27,8 kHz su lr10 (3 × 9,27 kHz) un ciclo RTL ha 35,96 µs; tolto
   lo scambio t_x restano (35,96 − t_x) µs × f cicli del core; con C core in tutto e I istruzioni x86 per ciclo
   (lr10: 5,12 M, RIPORTATO) l'efficienza ammessa è C × f × (35,96 µs − t_x) / I. Il programma stampa la tabella per
-  C = 8 × (192, 225, 320, 398, 480) core (T1), f = 250-500 MHz, t_x = 0-10 µs; se il risultato non torna con 4,81/4,22, si scrive perché.
+  C = 8 × (225, 266, 320, 398, 400, 480) core (T1: 225 realizzati da Manticore, 266 e 400 caso prudente, 320 e 480 tetto con 960 URAM, 398 conti del piano), f = 250-500 MHz, t_x = 0-10 µs; se il risultato non torna con 4,81/4,22, si scrive perché.
 - **Velocità stimata** su 1 FPGA = f / VCPL; su 8 FPGA = 1 / (VCPL / f + t_x), con f = 250-500 MHz e
   t_x = 0, 2, 5, 10 µs finché la fase 3a non misura t_x; poi un numero solo.
 - Ogni conto in un programma salvato con i dati, rifatto in awk (regola del progetto).

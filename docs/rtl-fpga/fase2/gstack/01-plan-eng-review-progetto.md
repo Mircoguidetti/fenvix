@@ -141,3 +141,11 @@ Catena: titolo corretto, 6,20 etichettato, D ridefinita con stima motivata. Stim
   grande 12.051 (era 12.042, come misurato dal revisore), 64 core 27.007 per i gruppi da 8 memorie (era 26.998), il
   più pesante resta 39.646; letture con un ingresso nell'indirizzo: 0 in tutti.
 Le correzioni vanno a un revisore nuovo (giro 4).
+
+### Giro 4 (istanza nuova, sulle correzioni del giro 3): PULITO, 0 CRITICI, 0 ALTI, 1 MEDIO, 1 BASSO
+Ha rieseguito lo script (uscita identica), controllato con un suo programma gli ingressi negli indirizzi (0), le
+dimensioni delle memorie, il banco di PicoRV32 e la fonte Manticore (nota 4, §7.2, §A.7).
+- MEDIO: T8 citava ancora 192 core, tolto da T1, e non aveva il caso prudente. Corretto: C = 8 × (225, 266, 320, 398,
+  400, 480) con l'origine di ogni valore.
+- BASSO: "arrivava a 398 core" non è la fonte: 398 è il tetto dato dalle URAM, i core realizzati sono 225. Corretto.
+Le correzioni vanno a un revisore nuovo (giro 5).
