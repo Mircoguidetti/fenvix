@@ -19,9 +19,11 @@ def grafo(archi):
 
 def tre_modi(n, archi):
     U, V, W = grafo(archi)
-    comp = R.componenti(n, U, V)
-    k = R.recmii(comp, U, V, W)
-    lo, hi = R.recmii(comp, U, V, W, "binaria")
+    pr = R.prepara(R.componenti(n, U, V), U, V)
+    k = R.recmii(pr, W)
+    lo, hi = R.recmii(pr, W, "binaria")
+    ciclo = R.ciclo_che_decide(pr, W, k)
+    assert Fr(sum(dict(((a, b), w) for a, b, w in archi)[e] for e in ciclo), len(ciclo)) == k
     tutti = R.tutti_i_cicli(n, {(a, b): w for a, b, w in archi})
     assert k == tutti, (k, tutti)
     assert lo <= k <= hi, (lo, k, hi)
@@ -73,11 +75,34 @@ def prova_guasto():
     R.karp = lambda n, u, v, w: vero(n, u, v, w) + 1
     try:
         tre_modi(2, [(0, 1, 10), (1, 0, 20)])
-    except AssertionError:
+    except (AssertionError, SystemExit):
         return
     finally:
         R.karp = vero
     raise AssertionError("guasto non preso")
+
+
+def prova_guasto_bf():
+    # Bellman-Ford rotto (dice sempre "nessun ciclo positivo"): la ricerca binaria deve fermarsi
+    vero = R.ciclo_positivo
+    R.ciclo_positivo = lambda n, u, v, w, P: False
+    try:
+        tre_modi(2, [(0, 1, 10), (1, 0, 20)])
+    except (AssertionError, SystemExit):
+        return
+    finally:
+        R.ciclo_positivo = vero
+    raise AssertionError("guasto di Bellman-Ford non preso")
+
+
+def prova_ciclo_che_decide():
+    # il ciclo pesante 1 -> 2 -> 1 (media 300) deve uscire, non l'anello su 0 (100) né il ciclo 0 -> 1 -> 0 (60)
+    U, V, W = grafo([(0, 0, 100), (0, 1, 20), (1, 0, 100), (1, 2, 300), (2, 1, 300)])
+    pr = R.prepara(R.componenti(3, U, V), U, V)
+    k = R.recmii(pr, W)
+    assert k == 300, k
+    ciclo = R.ciclo_che_decide(pr, W, k)
+    assert sorted(ciclo) == [(1, 2), (2, 1)], ciclo
 
 
 if __name__ == "__main__":
@@ -86,4 +111,7 @@ if __name__ == "__main__":
     prova_mano_3()
     n = prova_casuali()
     prova_guasto()
-    print(f"ok: 3 grafi a mano, {n} grafi casuali (Karp = binaria = enumerazione), guasto preso")
+    prova_guasto_bf()
+    prova_ciclo_che_decide()
+    print(f"ok: 3 grafi a mano, {n} grafi casuali (Karp = binaria = enumerazione = ciclo che decide), "
+          f"guasti di Karp e di Bellman-Ford presi, ciclo che decide giusto")

@@ -33,6 +33,7 @@ sys.path[:0] = [ES, COMP]
 import copia_d  # noqa: E402
 import ribilancia_d  # noqa: E402
 import legalizza  # noqa: E402
+import mgen  # noqa: E402
 import bilancia  # noqa: E402
 
 LAT = 14                     # latenza di ogni istruzione, cicli del core (contratti/isa.csv, ISA.md r. 41)
@@ -91,7 +92,7 @@ def fnx_w(f):
 
 
 def _sorgenti_pozzi(W, idx):
-    """Parole di stato (sorgenti a profondità 0), LLD (sorgente della memoria, contano 1), next e LST (pozzi)."""
+    """Parole di stato (sorgenti a profondità 0) e parole next (pozzi). LLD e LST si trattano nelle visite."""
     parola_src = {}
     for r, d in W.stato.items():
         for x in d["parole"]:
@@ -107,8 +108,8 @@ def cammini_avanti(W, idx):
     """d[u, v] in avanti: per ogni valore, vettore (int16) della profondità massima da ogni sorgente."""
     S = len(idx)
     parola_src, next_di = _sorgenti_pozzi(W, idx)
-    neg = np.int16(-30000)
-    vuoto = np.full(S, neg, dtype=np.int16)
+    neg = np.int32(-(1 << 30))
+    vuoto = np.full(S, neg, dtype=np.int32)
     dist = {}
     for x, s in parola_src.items():
         v = vuoto.copy()
@@ -124,7 +125,7 @@ def cammini_avanti(W, idx):
         if d["nome"] == "SET":
             out = acc
         else:
-            out = np.where(acc > neg, acc + 1, neg).astype(np.int16)
+            out = np.where(acc > neg, acc + 1, neg).astype(np.int32)
             if d["nome"] == "LLD":
                 out[idx[("m", d["mem"])]] = max(out[idx[("m", d["mem"])]], 1)
         if d["nome"] == "LST":
@@ -138,8 +139,6 @@ def cammini_avanti(W, idx):
             col = np.where(dist[x] > neg, dist[x], -1)
             for v in vs:
                 D[:, v] = np.maximum(D[:, v], col)
-    if int(D.max()) > 30000 - 2:
-        raise Errore("profondità oltre int16")
     return D
 
 
@@ -147,8 +146,8 @@ def cammini_indietro(W, idx):
     """d[u, v] all'indietro: per ogni valore, vettore della profondità massima verso ogni pozzo (secondo modo)."""
     S = len(idx)
     parola_src, next_di = _sorgenti_pozzi(W, idx)
-    neg = np.int16(-30000)
-    vuoto = np.full(S, neg, dtype=np.int16)
+    neg = np.int32(-(1 << 30))
+    vuoto = np.full(S, neg, dtype=np.int32)
     back = {}
 
     def alza(x, vett):
@@ -170,7 +169,7 @@ def cammini_indietro(W, idx):
         if d["nome"] == "SET":
             pass_b = b
         else:
-            pass_b = np.where(b > neg, b + 1, neg).astype(np.int16)
+            pass_b = np.where(b > neg, b + 1, neg).astype(np.int32)
         if d["nome"] == "LLD":
             u = idx[("m", d["mem"])]
             D[u, :] = np.maximum(D[u, :], np.where(pass_b > neg, pass_b, -1))
@@ -233,14 +232,6 @@ def componenti(n, U, V):
     return [c for c in comp if len(c) > 1 or c[0] in anelli]
 
 
-def _sottografo(c, U, V, Wt):
-    pos = {x: i for i, x in enumerate(c)}
-    m = np.array([u in pos and v in pos for u, v in zip(U.tolist(), V.tolist())], dtype=bool)
-    u = np.array([pos[x] for x in U[m].tolist()], dtype=np.int64)
-    v = np.array([pos[x] for x in V[m].tolist()], dtype=np.int64)
-    return u, v, Wt[m].astype(np.int64)
-
-
 def karp(n, u, v, w):
     """Media massima dei cicli (esatta, Fraction) di un grafo fortemente connesso con n nodi."""
     ordine = np.argsort(v, kind="stable")
@@ -300,10 +291,22 @@ def binaria(n, u, v, w, passo=Fr(MHZ, 100)):
     return lo, hi
 
 
-def recmii(comp, U, V, Wt, modo="karp"):
-    best = None
+def prepara(comp, U, V):
+    """Per ogni componente: maschera degli archi interni e indici locali (una volta sola: revisione, prestazioni)."""
+    out = []
     for c in comp:
-        u, v, w = _sottografo(c, U, V, Wt)
+        pos = np.full(int(max(U.max(), V.max())) + 1, -1, dtype=np.int64)
+        pos[np.array(c, dtype=np.int64)] = np.arange(len(c))
+        m = (pos[U] >= 0) & (pos[V] >= 0)
+        out.append((c, m, pos[U[m]], pos[V[m]]))
+    return out
+
+
+def recmii(prep, Wt, modo="karp"):
+    """RecMII sul grafo intero: massimo sulle componenti. Karp: Fraction; binaria: (lo, hi). None se nessun ciclo."""
+    best = None
+    for c, m, u, v in prep:
+        w = Wt[m].astype(np.int64)
         if modo == "karp":
             r = karp(len(c), u, v, w)
         else:
@@ -312,6 +315,57 @@ def recmii(comp, U, V, Wt, modo="karp"):
         if best is None or (r > best if modo == "karp" else r[1] > best[1]):
             best = r
     return best
+
+
+def ciclo_che_decide(prep, Wt, k):
+    """Un ciclo di media k (massima): Bellman-Ford con P = k - 1/(2 n^2), che rende positivi solo i cicli di media
+    massima (due medie diverse distano almeno 1/n^2), poi si risale con i predecessori. Restituisce i nodi globali."""
+    for c, m, u, v in prep:
+        n = len(c)
+        w = Wt[m].astype(np.int64)
+        P = k - Fr(1, 2 * n * n)
+        if not ciclo_positivo(n, u, v, w, P):
+            continue
+        a, b = P.numerator, P.denominator
+        ordine = np.argsort(v, kind="stable")
+        uo, vo, ww = u[ordine], v[ordine], w[ordine] * b - a
+        inizi = np.flatnonzero(np.r_[True, vo[1:] != vo[:-1]])
+        gruppo = np.repeat(np.arange(len(inizi)), np.diff(np.r_[inizi, len(vo)]))
+        nodi = vo[inizi]
+        dist = np.zeros(n, dtype=np.int64)
+        pred = np.full(n, -1, dtype=np.int64)            # indice dell'arco (nell'ordine originale)
+        cambiati = np.array([], dtype=np.int64)
+        for _ in range(n):
+            cand = dist[uo] + ww
+            gm = np.maximum.reduceat(cand, inizi)
+            meglio = gm > dist[nodi]
+            if not meglio.any():
+                cambiati = np.array([], dtype=np.int64)
+                break
+            colpi = np.flatnonzero(cand == gm[gruppo])
+            primo = colpi[np.r_[True, gruppo[colpi][1:] != gruppo[colpi][:-1]]]
+            sel = primo[meglio[gruppo[primo]]]
+            cambiati = vo[sel]
+            dist[cambiati] = cand[sel]
+            pred[cambiati] = ordine[sel]
+        if len(cambiati) == 0:
+            raise Errore("ciclo che decide: Bellman-Ford non trova il ciclo")
+        x = int(cambiati[0])
+        for _ in range(n):
+            x = int(u[pred[x]])
+        ciclo, y = [], x
+        while True:
+            e = int(pred[y])
+            ciclo.append(e)
+            y = int(u[e])
+            if y == x:
+                break
+        ciclo.reverse()
+        media = Fr(sum(int(w[e]) for e in ciclo), len(ciclo))
+        if media != k:
+            raise Errore(f"ciclo che decide: media {media} diversa da Karp {k}")
+        return [(c[int(u[e])], c[int(v[e])]) for e in ciclo]
+    raise Errore("ciclo che decide: nessuna componente lo contiene")
 
 
 def tutti_i_cicli(n, archi):
@@ -374,8 +428,9 @@ def prova_piccola(D, U, V, cross, comp, righe):
         tutti = tutti_i_cicli(len(scelti), archi)
         if tutti is None:
             continue
-        k = recmii(sub, uu, vv, w0.astype(np.int64))
-        lo, hi = recmii(sub, uu, vv, w0.astype(np.int64), "binaria")
+        pr = prepara(sub, uu, vv)
+        k = recmii(pr, w0.astype(np.int64))
+        lo, hi = recmii(pr, w0.astype(np.int64), "binaria")
         if k != tutti or not (lo <= k <= hi):
             raise Errore(f"prova piccola ({len(scelti)} nodi): Karp {k}, enumerazione {tutti}, binaria [{lo}, {hi}]")
         righe.append(f"prova piccola: {len(scelti)} nodi, {len(archi)} archi, L = 10 µs: Karp = enumerazione = "
@@ -420,6 +475,12 @@ def main():
     copia, squil = Fr(tot, base), Fr(max(S.carico) * a.k, tot)
     q = Fr(max(S.carico) * a.k, base)
     righe.append(f"Parte 0: {S.riga('D ribilanciato')}")
+    attesi = {"grande": (0.186, 1.178, 17885, 5085, 5090)}.get(a.etichetta) if a.circuito == "rocket" else None
+    if attesi:   # numeri di ribilancia_d_rocket_grande.txt: se non tornano ci si ferma (piano, Parte 0)
+        trovati = (round(S.copiata, 3), round(float(q), 3), S.bit_scambio, min(S.carico), max(S.carico))
+        if trovati != attesi:
+            raise Errore(f"Parte 0: numeri diversi da ribilancia_d_rocket_grande.txt: {trovati} contro {attesi}")
+        righe.append(f"Parte 0: numeri uguali a ribilancia_d_rocket_grande.txt {attesi}: ok")
     righe.append(f"Parte 0: mosse {mosse} (di gruppo {gruppo}); carichi {S.carico}; q = {float(q):.4f} = copia "
                  f"{float(copia):.4f} x squilibrio {float(squil):.4f} (MISURATO)")
 
@@ -435,67 +496,97 @@ def main():
         diff = np.argwhere(D != D2)[:5].tolist()
         raise Errore(f"d in avanti e all'indietro diversi, per esempio {diff}")
     E_w = set(map(tuple, np.argwhere(D >= 0).tolist()))
-    if E_w != E_ir:
-        raise Errore(f"archi diversi: solo FNX-IR {len(E_ir - E_w)}, solo FNX-W {len(E_w - E_ir)}; esempi "
-                     f"{sorted(E_ir - E_w)[:3]} {sorted(E_w - E_ir)[:3]}")
+    if E_w - E_ir:
+        raise Errore(f"archi del FNX-W che il FNX-IR non ha: {len(E_w - E_ir)}, per esempio {sorted(E_w - E_ir)[:3]}")
+    piegati = len(E_ir - E_w)       # dipendenze tolte da legalizza (costanti piegate): non ci sono nel programma
+    ids_ingressi = {j for j, _n, _l in f.ingressi}
+    ingressi_letti = sum(1 for (_nome, _w, args, _int) in f.nodi.values() for x in args if x in ids_ingressi)
     UV = np.array(sorted(E_w), dtype=np.int64)
     U, V = UV[:, 0], UV[:, 1]
     cross = (padrone[U] != padrone[V]).astype(np.int64)
     comp = componenti(len(elem), U, V)
+    if not comp:
+        raise Errore("il grafo degli elementi di stato non ha cicli: RecMII non esiste, lo scambio si nasconde sempre")
+    prep = prepara(comp, U, V)
     dmax = int(D[U, V].max())
+    critico = mgen.cammino(W)
+    if dmax > critico:
+        raise Errore(f"d massimo {dmax} oltre il cammino critico del programma {critico}")
+    nome_e = [f.regs[x]["nome"] if t == "r" else f.mems[x]["nome"] for t, x in elem]
     righe.append(f"grafo: {len(elem)} elementi di stato ({len(f.regs)} registri, {len(f.mems)} memorie), {len(U)} "
-                 f"archi (uguali dal FNX-IR e dal FNX-W), {int(cross.sum())} attraversano FPGA; {len(comp)} "
-                 f"componenti con cicli, la più grande {max(map(len, comp))} nodi; FNX-W {len(W.istr)} istruzioni; "
-                 f"d massimo {dmax} istruzioni = {dmax * LAT / MHZ:.3f} µs; d uguale in avanti e all'indietro "
-                 f"(MISURATO)")
+                 f"archi dal FNX-W, tutti nel FNX-IR; {piegati} archi del FNX-IR piegati da legalizza; letture di "
+                 f"ingressi del modulo saltate {ingressi_letti} ({len(f.ingressi)} ingressi); {int(cross.sum())} archi "
+                 f"attraversano FPGA; {len(comp)} componenti con cicli, la più grande {max(map(len, comp))} nodi; "
+                 f"FNX-W {len(W.istr)} istruzioni, cammino critico {critico}; d massimo {dmax} istruzioni = "
+                 f"{dmax * LAT / MHZ:.3f} µs; d uguale in avanti e all'indietro (MISURATO)")
     prova_piccola(D, U, V, cross, comp, righe)
 
     # Parte 1
     C = Fr(1000, 47) * q * MHZ                      # cicli del core
     TV = Fr(100000, 927) * MHZ
-    righe.append(f"C = ResMII = {float(C / MHZ):.2f} µs (1000/47 µs x q, STIMATO); T_V = {float(TV / MHZ):.2f} µs")
+    ns = f"{LAT / MHZ * 1000:.2f} ns".replace(".", ",")
+    righe.append(f"C = ResMII = {float(C / MHZ):.2f} µs (1000/47 µs x q, STIMATO); T_V = {float(TV / MHZ):.2f} µs; "
+                 f"δ = {LAT} cicli / {MHZ} MHz = {ns}")
     righe.append("| δ | L (µs) | RecMII Karp (µs) | RecMII binaria (µs) | P_min (µs) | C + L (µs) | in coda | "
-                 "sovrapposto | scambio nascosto |")
-    righe.append("|---|---|---|---|---|---|---|---|---|")
+                 "sovrapposto | scambio nascosto | ciclo che decide: archi, di cui fra FPGA |")
+    righe.append("|---|---|---|---|---|---|---|---|---|---|")
+    decisivi = []
     for m in MULT:
         for L in L_US:
             w = pesi(D, U, V, cross, m, L * MHZ)
-            k = recmii(comp, U, V, w)
-            lo, hi = recmii(comp, U, V, w, "binaria")
+            k = recmii(prep, w)
+            lo, hi = recmii(prep, w, "binaria")
             if not (lo <= k <= hi):
                 raise Errore(f"Karp {k} fuori dall'intervallo della binaria [{lo}, {hi}] (m={m}, L={L})")
+            ciclo = ciclo_che_decide(prep, w, k)
+            nx = sum(1 for x, y in ciclo if padrone[x] != padrone[y])
             pm = max(C, k)
             coda = C + L * MHZ
-            nascosto = "tutto" if L == 0 or pm == C else f"{float((coda - pm) / (L * MHZ)):.0%}"
-            righe.append(f"| {m} x 29,47 ns | {L} | {float(k / MHZ):.3f} | [{float(lo / MHZ):.3f}, "
+            nascosto = "-" if L == 0 else f"{float((coda - pm) / (L * MHZ)):.0%}"
+            righe.append(f"| {m} x {ns} | {L} | {float(k / MHZ):.3f} | [{float(lo / MHZ):.3f}, "
                          f"{float(hi / MHZ):.3f}] | {float(pm / MHZ):.2f} | {float(coda / MHZ):.2f} | "
-                         f"{float(TV / coda):.2f}x | {float(TV / pm):.2f}x | {nascosto} |")
-    # soglie
+                         f"{float(TV / coda):.2f}x | {float(TV / pm):.2f}x | {nascosto} | {len(ciclo)}, {nx} |")
+            if m == 1 and L in (0, 10):
+                decisivi.append((L, ciclo))
+    for L, ciclo in decisivi:
+        pezzi = ", ".join(f"{nome_e[x]} (FPGA {padrone[x]}) -[d {int(D[x, y])}]-> " for x, y in ciclo)
+        righe.append(f"ciclo che decide, δ x 1, L = {L} µs: {pezzi}{nome_e[ciclo[0][0]]}")
+
+    # soglie, con gli estremi controllati
     def rec(m_num, m_den, Lc):
         w = D[U, V].astype(np.int64) * LAT * m_num + Lc * m_den * cross
-        return recmii(comp, U, V, w) / m_den
+        return recmii(prep, w) / m_den
     lo_m, hi_m = 1, 4096                             # m = p / 16
     if rec(lo_m, 16, 10 * MHZ) > C:
         righe.append("soglia δ: anche con δ / 16 lo scambio da 10 µs non si nasconde tutto")
+    elif rec(hi_m, 16, 10 * MHZ) <= C:
+        righe.append(f"soglia δ: con L = 10 µs lo scambio si nasconde tutto anche con δ x {hi_m // 16} (tetto della ricerca)")
     else:
         while hi_m - lo_m > 1:
             mid = (lo_m + hi_m) // 2
             lo_m, hi_m = (mid, hi_m) if rec(mid, 16, 10 * MHZ) <= C else (lo_m, mid)
-        righe.append(f"soglia δ: con L = 10 µs lo scambio si nasconde tutto finché δ <= {lo_m / 16:.4g} x 29,47 ns "
+        righe.append(f"soglia δ: con L = 10 µs lo scambio si nasconde tutto finché δ <= {lo_m / 16:.4g} x {ns} "
                      f"(passo 1/16)")
     lo_L, hi_L = 0, 200 * MHZ
-    while hi_L - lo_L > 1:
-        mid = (lo_L + hi_L) // 2
-        lo_L, hi_L = (mid, hi_L) if rec(1, 1, mid) <= C else (lo_L, mid)
-    righe.append(f"soglia L: con δ = 29,47 ns lo scambio si nasconde tutto finché L <= {lo_L / MHZ:.2f} µs")
+    if rec(1, 1, lo_L) > C:
+        righe.append("soglia L: anche con L = 0 il periodo supera C")
+    elif rec(1, 1, hi_L) <= C:
+        righe.append("soglia L: lo scambio si nasconde tutto anche con L = 200 µs (tetto della ricerca)")
+    else:
+        while hi_L - lo_L > 1:
+            mid = (lo_L + hi_L) // 2
+            lo_L, hi_L = (mid, hi_L) if rec(1, 1, mid) <= C else (lo_L, mid)
+        righe.append(f"soglia L: con δ = {ns} lo scambio si nasconde tutto finché L <= {lo_L / MHZ:.2f} µs")
     # guasto: senza attraversamenti il risultato a L = 38 deve cambiare (la misura dipende dai padroni)
-    w0 = pesi(D, U, V, cross * 0, 1, 38 * MHZ)
-    w1 = pesi(D, U, V, cross, 1, 38 * MHZ)
-    k0, k1 = recmii(comp, U, V, w0), recmii(comp, U, V, w1)
-    if k0 == k1:
-        raise Errore("guasto: togliere gli attraversamenti non cambia RecMII a L = 38 µs")
-    righe.append(f"guasto: senza attraversamenti RecMII(38) = {float(k0 / MHZ):.3f} µs contro {float(k1 / MHZ):.3f}: "
-                 f"preso")
+    if not any(cross[mm].any() for _c, mm, _u, _v in prep):
+        righe.append("guasto: nessun ciclo attraversa FPGA, prova non applicabile")
+    else:
+        k0 = recmii(prep, pesi(D, U, V, cross * 0, 1, 38 * MHZ))
+        k1 = recmii(prep, pesi(D, U, V, cross, 1, 38 * MHZ))
+        if k0 == k1:
+            raise Errore("guasto: togliere gli attraversamenti non cambia RecMII a L = 38 µs")
+        righe.append(f"guasto: senza attraversamenti RecMII(38) = {float(k0 / MHZ):.3f} µs contro "
+                     f"{float(k1 / MHZ):.3f}: preso")
     righe.append(f"tempo {time.time() - t0:.0f} s; memoria massima "
                  f"{resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6:.2f} GB (MISURATO)")
     testo = "\n".join(righe) + "\n"
