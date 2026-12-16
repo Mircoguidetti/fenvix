@@ -74,3 +74,12 @@ INFORMATIONAL si correggono e la correzione ripassa da un revisore nuovo (giro 5
 | 5 | specialisti (nota) | `disposizione` forzata nella ricerca di k: +1,5% su Rocket, buco che c'era già prima di C5a | non corretto: sotto soglia, segnato |
 
 Dopo le correzioni (MISURATO, `risultati/compilatore.txt`): 15 prove, 48 guasti presi, fase 1 come prima.
+
+## Giro 5 (diff `0011aa7..d75d465`, correzioni del giro 4; specialista e revisore esterno nuovi)
+Pre-Landing Review: **0 CRITICAL**, 1 INFORMATIONAL. Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI, 0 BASSI.
+Rifatti: le tre prove (15, 48, fase 1), `mgen` su Rocket piccolo (k = 128, VCPL 1.616; `--L 7` 1.004 e 1.616 con il
+guasto), tutti i numeri nuovi del documento. **Revisione chiusa al giro 5 (pulito).**
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | specialisti (INFORMATIONAL) | `prova_mgen` controlla solo il testo stampato: guasti in `mgen.py` sul passaggio di `--k`, `--L`, `--k-max`, sull'uso del W bilanciato e sul confronto con l'interprete non sono presi | non corretto ora, con il motivo: `mgen.py` è il programma di misura, non il compilatore; i suoi numeri (VCPL, cicli uguali) sono stati rifatti da revisori diversi in ogni giro e tornano con i file; le prove del compilatore e del bilanciamento sono in `test_compila.py`. Da fare nella revisione di fine fase 2: una prova di `mgen` con un modello guasto e con `--k`/`--L` |
