@@ -78,3 +78,13 @@ Pre-Landing Review: **0 CRITICAL**, 1 INFORMATIONAL. Revisore esterno: **PULITO*
 | 2 | esterno (BASSO) | il giro 4 citava `dividi.py:173-178`, lo spostamento `prova[i] = q` è alla riga 179 | riferimento corretto in `173-179` |
 
 Le correzioni (un commento e un riferimento) vanno a un revisore nuovo (giro 6).
+
+## Giro 6 (passata completa sul diff `2590e5b..58b914d`, specialisti e revisore esterno nuovo)
+Pre-Landing Review: **0 CRITICAL, 0 INFORMATIONAL**. Revisore esterno: **PULITO**, 0 rilievi (albero sintattico di
+`dividi.py` uguale prima e dopo: cambia solo il commento; 11 prove passate). **Review chiusa.**
+
+## Riassunto
+6 giri, tutti con 0 CRITICAL e revisore esterno PULITO. Rilievi corretti: giro 1: 5 (4 specialisti, 1 BASSO);
+giro 2: 3 (1 INFORMATIONAL, 2 BASSI); giro 3: 2; giro 4: 2; giro 5: 2; giro 6: 0. Due dei rilievi hanno cambiato il
+codice in modo che conta: la memoria per core fino a 2 URAM (Rocket grande) e il campo `W` della macchina nel file
+del programma. Un dato nuovo misurato: `F_LARGO` con L = 1 sta in 32 core.
