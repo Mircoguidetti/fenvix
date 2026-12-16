@@ -16,8 +16,9 @@ disegno di oggi, la velocità la decidono gli scambi e lo squilibrio fra FPGA in
 - Risultato con 2 µs a scambio: **1,5-2,5× Verilator**, sotto la soglia di 3× (STIMATO).
 
 **La strada per tornare sopra 3× è già nel piano: l'alternativa D (RepCut), un solo scambio per ciclo e niente giri.**
-Dà **4,5-6,0× con 2 µs e 3,4-4,1× con 10 µs** (STIMATO, `conti_velocita.py`), cioè sopra la soglia anche con lo scambio
-lento. Quanta logica va copiata sui nostri chip non è ancora misurato (RepCut riporta 3,81%).
+Dà **4,48× con 2 µs e 3,36× con 10 µs** (STIMATO, `conti_velocita.py`), cioè sopra la soglia anche con lo scambio
+lento, ma con poco margine a 10 µs. In D il salto selettivo non aiuta: senza giri conta il pezzo attivo più grande, e
+quasi sempre ce n'è uno attivo (guadagno 1,0001 a k=8, MISURATO dal revisore giro 4). Quanta logica va copiata sui nostri chip non è ancora misurato (RepCut riporta 3,81%).
 
 Il tempo di uno scambio non è pubblicato. Il piano lo misura nel passo 3a.
 
@@ -89,18 +90,22 @@ serie); uscita in `risultati/conti_velocita.txt`.
 | caso | scambi per ciclo | 2 µs a scambio | 10 µs a scambio |
 |---|---|---|---|
 | conto vecchio | 1 | 4,63-6,16× | 3,45-4,23× |
-| **alternativa D** (RepCut, +3,81% di logica) | 1 | **4,48-5,96×** | **3,36-4,13×** |
+| **alternativa D** (RepCut, +3,81% di logica, salto selettivo inutile) | 1 | **4,48×** | **3,36×** |
 | disegno di oggi, con squilibrio 2,16 | 5-6 | 1,86-2,48× | 1,02-1,29× |
 | disegno di oggi, con squilibrio 2,16 | 7 | 1,80-2,27× | 0,93-1,04× |
 | disegno di oggi, con squilibrio 2,16 | 13 | 1,50-1,81× | 0,61-0,66× |
 | se una divisione bilanciasse ogni giro | 5-6 | 3,24-4,23× | 1,33-1,65× |
 | se una divisione bilanciasse ogni giro | 7-13 | 2,28-3,66× | 0,71-1,26× |
 
-Ogni intervallo va dal guadagno selettivo 1,00 al guadagno 1,37.
+Ogni intervallo va dal guadagno selettivo 1,00 al guadagno 1,37 (per D solo 1,00).
+
+Ipotesi non verificata: il 21,3 µs suppone il lavoro diviso alla perfezione anche fra i core dentro ogni FPGA. Lo
+squilibrio contato qui è solo quello fra le 8 FPGA. Con lo stesso modello a giri, a k=256 lo squilibrio sarebbe 10,5
+(revisore giro 4). Se il compilatore non lo evita, tutti i numeri della tabella scendono, D compreso.
 
 Quindi la forbice 5,6-9,6× del documento sul 39× non regge così com'è: si basava su 2,3× di esecuzione selettiva e su
 un solo scambio per ciclo. Un solo scambio per ciclo però si può avere, con l'alternativa D: lì la forbice è
-**4,5-6,0× con 2 µs** e resta sopra 3× anche con 10 µs.
+**4,48× con 2 µs** e resta sopra 3× anche con 10 µs (3,36×).
 
 ## Come arrivare all'obiettivo
 
@@ -108,8 +113,8 @@ Il disegno a giri sta sotto la soglia, ma l'alternativa D del piano ci porta sop
 
 1. **Alternativa D, un solo scambio per ciclo** (`PIANO-v3.md` r. 128, +2-3 settimane, 0 €). Si copia nei pezzi la
    logica che serve, così ogni FPGA calcola tutto il suo ciclo da solo e scambia solo i registri al fronte. Non ci sono
-   giri, quindi non c'è nemmeno lo squilibrio per giro. Risultato: 4,48-5,96× con 2 µs, 3,36-4,13× con 10 µs
-   (STIMATO). Il punto da misurare è quanta logica va copiata sui nostri chip a k=8. RepCut riporta 3,81% su un SoC
+   giri, quindi non c'è nemmeno lo squilibrio per giro. Risultato: 4,48× con 2 µs, 3,36× con 10 µs (STIMATO;
+   il salto selettivo qui non aggiunge niente). Il punto da misurare è quanta logica va copiata sui nostri chip a k=8. RepCut riporta 3,81% su un SoC
    grande. Si misura gratis con il codice che c'è (coni di stato di `misura.py`).
 2. **Misurare lo scambio** (passo 3a del piano, già previsto). Decide fra il caso 2 µs e il caso 10 µs.
 3. **Divisione bilanciata per giro**: KaHyPar pesato sui cammini, il piano B della fase 1. Se togliesse tutto lo
@@ -136,3 +141,6 @@ circa 1 giorno (STIMATO: il codice dei coni esiste già). Idea C (e-graphs, 4 gi
 - Giro 3 del revisore esterno: NON PULITO, 1 ALTO: il calcolo supponeva il lavoro diviso alla perfezione, ma con i giri
   ogni giro aspetta l'FPGA più carico (2,16 volte, rifatto da me con `misura.Struttura`: base 9.330, totale 34.569).
   2 BASSO: mancava il caso a 7 scambi con 10 µs; il costo della logica copiata in D non era contato. Corretti.
+- Giro 4 del revisore esterno: PULITO. 1 MEDIO: il guadagno selettivo non vale per D, che non ha giri (misurato
+  1,0001): D scende a 4,48× e 3,36×. 1 BASSO: squilibrio fra i core dentro l'FPGA non contato, scritto come ipotesi.
+  Corretti, passano a un revisore nuovo.
