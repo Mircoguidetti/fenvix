@@ -23,6 +23,14 @@ ciclo, senza giri (PIANO-v3 r. 128, RepCut). Su Rocket grande:
 È sopra la soglia di 3× con lo scambio veloce, appena sotto con quello lento. La leva che resta è lo squilibrio:
 per 3× a 10 µs serve q ≤ 1,22 invece di 1,29.
 
+**Aggiornamento 2, stesso giorno: D ribilanciato.** Su Rocket grande lo squilibrio scende da 1,29 a 1,178 (MISURATO,
+`ribilancia_d.py`). Con questo valore D dà **3,99× con 2 µs e 3,08× con 10 µs** (STIMATO): sopra la soglia di 3× in
+tutti e due i casi. In cambio:
+- la logica copiata sale da 14,4% a 18,6%;
+- i bit scambiati salgono del 24%.
+
+Il 3,08× vale solo se lo scambio costa lo stesso anche con più bit. Lo dice il passo 3a.
+
 Il tempo di uno scambio non è pubblicato. Il piano lo misura nel passo 3a.
 
 ## Cosa abbiamo misurato
@@ -190,6 +198,42 @@ di Rocket.
 - Il Rocket a 32 core non è stato misurato: le maschere dei coni costerebbero circa 7 GB (STIMATO dal revisore),
   vicino al tetto della macchina.
 
+## D ribilanciato (16/12, `ribilancia_d.py`, piano `PIANO-ribilancia-D.md`)
+
+**Metodo.** Si parte da M2 con peso diviso. A ogni passo si sposta un elemento di stato dal pezzo più carico al pezzo
+che rende più basso il nuovo massimo. I carichi si aggiornano con contatori incrementali, e dopo ogni mossa vengono
+ricalcolati da zero. Ci si ferma quando nessuna mossa migliora.
+
+| chip | q prima → dopo | logica copiata | bit scambiati per ciclo | mosse |
+|---|---|---|---|---|
+| Rocket grande | 1,289 → **1,178** | 14,4% → 18,6% | 14.423 → 17.885 (+24%) | 20 |
+| Rocket piccolo | 1,503 → 1,431 | 25,6% → 33,1% | 6.757 → 8.505 (+26%) | 20 |
+
+Tutto MISURATO, da `risultati/ribilancia_d_rocket_*.txt`. Su Rocket grande i carichi finali vanno da 5.085 a 5.090.
+
+**Controlli, tutti passati:**
+- carichi ricalcolati da zero a ogni mossa;
+- vettore dei carichi uguale a `copia_d.Schema` prima e dopo, che rifà anche i controlli (a) coni e (b) chiusura;
+- prova delle memorie: ogni elemento memoria spostato e rimesso, con casi in cui il pezzo continua a leggerla o la perde;
+- 200 mosse di gruppo provate contro il ricalcolo;
+- 300 cicli uguali all'interprete.
+
+**Velocità (STIMATO, `conti_velocita.py`).**
+
+| chip | 2 µs a scambio | 10 µs a scambio |
+|---|---|---|
+| Rocket grande ribilanciato (q 1,178) | **3,99×** | **3,08×** |
+| Rocket piccolo ribilanciato (q 1,431) | 3,32× | 2,67× |
+
+Come nella sezione sopra, è la velocità di lr10 con il q di Rocket. Lo scambio costa lo stesso qualunque sia la sua
+dimensione: è un'ipotesi.
+
+**Limiti.**
+- Su Rocket piccolo la ricerca si ferma a 1,431, in un minimo locale. Le mosse di gruppo non aiutano: la migliore
+  porterebbe il massimo a 3.382 (review).
+- Il piccolo non è l'obiettivo. Il grande è il più vicino a lr10 dei chip misurati.
+- Le altre ipotesi restano quelle della sezione sopra: core dentro l'FPGA, peso 1 per elemento, scambio a tempo fisso.
+
 ## gstack e revisori
 
 - Piano: `plan-eng-review`, 3 giri di revisore esterno (R1: 1 CRITICO, 3 MEDIO, 3 BASSO; R2: 1 ALTO; R3: PULITO).
@@ -221,3 +265,8 @@ di Rocket.
   Revisore esterno sul rapporto: PULITO (1 MEDIO: passaggi vecchi su D da marcare come superati; 2 BASSO), corretti.
 - Controllo finale di coerenza (revisore nuovo): PULITO, 2 MEDIO e 1 BASSO (tabella e passi vecchi su D non marcati),
   corretti.
+- Ribilanciamento (piano `PIANO-ribilancia-D.md`): `plan-eng-review` (1 ALTO: la ricerca si blocca sul piccolo, aggiunte
+  le mosse di gruppo; 2 MEDIO; 2 BASSO) e revisore esterno PULITO, corretti. Codice `ribilancia_d.py`: `review` con gli
+  specialisti, 0 CRITICO, 0 ALTO, 2 MEDIO (mosse di gruppo mai controllate: aggiunta la prova; mosse di gruppo inutili
+  sul piccolo: scritto), 2 BASSO corretti. Revisore esterno sui risultati: PULITO (1 MEDIO: nota sui bit scambiati
+  accanto al 3×, aggiunta; 1 BASSO).
