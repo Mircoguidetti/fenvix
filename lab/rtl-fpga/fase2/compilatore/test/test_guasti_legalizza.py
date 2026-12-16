@@ -19,21 +19,27 @@ GUASTI = {
     'prestito perso nel confronto': ("else self.emetti('SUBB', a=a[i], b=b[i], c=t)\n        return self.emetti('GETC'",
                                      "else self.emetti('SUB', a=a[i], b=b[i])\n        return self.emetti('GETC'"),
     'maschera dimenticata': ("return a if w == 16 else self.SLICE(a, 0, w)", "return a"),
-    'FSHR con le parole scambiate': ("return self.emetti('FSHR', a=a, b=b, k=k)", "return self.emetti('FSHR', a=b, b=a, k=k)"),
+    'FSHR con le parole scambiate': ("return self.emetti('FSHR', a=a, b=b, k=k)",
+                                     "return self.emetti('FSHR', a=b, b=a, k=k)"),
     'stadio dello spostamento saltato': ("        for j in range(J):\n", "        for j in range(1, J):\n"),
     's >= w non controllato': ("        if pezzi:\n", "        if False:\n"),
     'segno non rovesciato': ("seg = self.k(1 << ((ws[0] - 1) % 16))", "seg = self.k(0)"),
     'shrs senza segno esteso': ("x[-1] = self.SRA(self.SHL(x[-1], 16 - wt), 16 - wt)", "pass"),
     'indirizzo fuori misura non controllato': ("        if P < (1 << wA):\n", "        if False:\n"),
-    'lettura fuori misura non azzerata': ("out.append(x if dentro is None else self.MUX(dentro, x, self.Z))", "out.append(x)"),
+    'lettura fuori misura non azzerata': ("out.append(x if dentro is None else self.MUX(dentro, x, self.Z))",
+                                          "out.append(x)"),
     'scrittura fuori misura non fermata': ("pred = e if dentro is None else self.AND(e, dentro)", "pred = e"),
-    'indirizzo fuori misura non portato a 0': ("a0 = A[0] if dentro is None else self.MUX(dentro, A[0], self.Z)", "a0 = A[0]"),
-    'ordine delle memw rovesciato': ("for en, ind, dato in d['scritture']:", "for en, ind, dato in reversed(d['scritture']):"),
+    'indirizzo fuori misura non portato a 0': ("a0 = A[0] if dentro is None else self.MUX(dentro, A[0], self.Z)",
+                                               "a0 = A[0]"),
+    'ordine delle memw rovesciato': ("for en, ind, dato in d['scritture']:",
+                                     "for en, ind, dato in reversed(d['scritture']):"),
     'costante piegata male': ("self.costante[fid] = v\n", "self.costante[fid] = v ^ 1\n"),
     'uscita senza copia': ("[senza_stato(x) for x in self.par[v]]", "list(self.par[v])"),
     'next senza copia': ("[senza_stato(x) for x in self.par[d['next']]]", "list(self.par[d['next']])"),
-    'AND con 1...1 piegato male': ("if ka == M16 or a == b:\n            return b", "if ka == M16 or a == b:\n            return a"),
-    'OR con 1...1 piegato male': ("if ka == M16 or kb == M16:\n            return self.k(M16)", "if ka == M16 or kb == M16:\n            return a"),
+    'AND con 1...1 piegato male': ("if ka == M16 or a == b:\n            return b",
+                                   "if ka == M16 or a == b:\n            return a"),
+    'OR con 1...1 piegato male': ("if ka == M16 or kb == M16:\n            return self.k(M16)",
+                                  "if ka == M16 or kb == M16:\n            return a"),
     'MULH come MUL': ("v[i + j + 1] = self.emetti('MULH'", "v[i + j + 1] = self.emetti('MUL'"),
     'extract sull ultima parola': ("else self.SHR(x[q], r))", "else self.SHR(x[q], r - 1))"),
     'LST tolte come inutili': ("if d['nome'] == 'LST' or d['rd'] in vivi:", "if d['rd'] in vivi:"),
@@ -53,14 +59,42 @@ GUASTI = {
     'SLICE di costante senza maschera': ("return self.k((ka >> lo) & ((1 << w) - 1))", "return self.k(ka >> lo)"),
     'SEQ di costanti': ("return self.k(1 if ka == kb else 0)", "return self.k(1 if ka != kb else 0)"),
     'SLTU di costanti': ("return self.k(1 if ka < kb else 0)", "return self.k(1 if ka <= kb else 0)"),
-    'MUX con rami uguali': ("        if a == b:\n            return a\n        return self.emetti('MUX'", "        if a == b:\n            return self.Z\n        return self.emetti('MUX'"),
+    'MUX con rami uguali': ("        if a == b:\n            return a\n        return self.emetti('MUX'",
+                            "        if a == b:\n            return self.Z\n        return self.emetti('MUX'"),
+    'AND con 0 piegato male': ("if ka == 0 or kb == 0:\n            return self.Z",
+                               "if ka == 0 or kb == 0:\n            return a"),
+    'AND con 1...1 a destra piegato male': ("if kb == M16:\n            return a",
+                                            "if kb == M16:\n            return b"),
+    'OR con 0 a sinistra piegato male': ("if ka == 0 or a == b:\n            return b",
+                                         "if ka == 0 or a == b:\n            return a"),
+    'OR con 0 a destra piegato male': ("if kb == 0:\n            return a\n        if ka == M16",
+                                       "if kb == 0:\n            return b\n        if ka == M16"),
+    'x XOR x non 0': ("if a == b:\n            return self.Z\n        if ka == 0",
+                      "if a == b:\n            return a\n        if ka == 0"),
+    'XOR con 0 a sinistra piegato male': ("if ka == 0:\n            return b\n        if kb == 0:\n"
+                                          "            return a\n        return self.emetti('XOR'",
+                                          "if ka == 0:\n            return a\n        if kb == 0:\n"
+                                          "            return a\n        return self.emetti('XOR'"),
+    'XOR con 0 a destra piegato male': ("if kb == 0:\n            return a\n        return self.emetti('XOR'",
+                                        "if kb == 0:\n            return b\n        return self.emetti('XOR'"),
+    'FSHR con parola alta 0 male': ("return self.SHR(a, k)", "return self.SHR(a, k - 1)"),
+    'FSHR con parola bassa 0 male': ("return self.SHL(b, 16 - k)", "return self.SHL(b, 15 - k)"),
+    'MUX con condizione costante rovesciato': ("return a if kc & 1 else b", "return b if kc & 1 else a"),
+    'SEQ x x non 1': ("if a == b:\n            return self.k(1)", "if a == b:\n            return self.Z"),
+    'riuso che ignora i campi': ("chiave = (nome, tuple(sorted(campi.items())))",
+                                 "chiave = (nome, tuple(sorted(campi)))"),
+    'SHR di 0 non piegato bene': ("        if k == 0:\n            return a\n        ka = self.cv(a)\n"
+                                  "        if ka is not None:\n            return self.k(ka >> k)",
+                                  "        if k == 0:\n            return self.Z\n        ka = self.cv(a)\n"
+                                  "        if ka is not None:\n            return self.k(ka >> k)"),
     'LST saltata con abilitazione 1': ("if self.cv(e) == 0:", "if self.cv(e) is not None:"),
     'ule come uge': ("return [self.NOT1(lt(b, a))]", "return [self.NOT1(lt(a, b))]"),
 }
 
 
 def carica(nome, vecchio, nuovo):
-    assert SORGENTE.count(vecchio) == 1, f'guasto "{nome}": il testo da cambiare compare {SORGENTE.count(vecchio)} volte'
+    volte = SORGENTE.count(vecchio)
+    assert volte == 1, f'guasto "{nome}": il testo da cambiare compare {volte} volte'
     mod = types.ModuleType('legalizza_guasta')
     mod.__file__ = os.path.join(QUI, '..', 'legalizza.py')
     exec(compile(SORGENTE.replace(vecchio, nuovo), 'legalizza_guasta', 'exec'), mod.__dict__)

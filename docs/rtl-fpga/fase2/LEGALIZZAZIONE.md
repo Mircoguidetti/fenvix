@@ -13,7 +13,8 @@ ogni scelta tecnica passa da gstack prima di essere applicata).
     costanti, 1.500 circuiti a caso (tutte le operazioni, molte costanti), eseguiti nel modello di riferimento e uguali
     all'interprete a ogni ciclo (2.101 programmi, più uno che deve fallire: il guasto "next prima della lettura");
     in più i controlli di misura delle memorie (32.768 parole: legalizzazione e ordinatore in fila);
-  - `test_guasti_legalizza.py`: 39 guasti messi apposta, tutti presi;
+  - `test_guasti_legalizza.py`: 52 guasti messi apposta, tutti presi; `piegature_raggiunte.py`: le 3 piegature senza
+    guasto non sono mai raggiunte;
   - `test_casi_fase1.py`: i 27 progetti di `test_memorie.py` e i 7 di `test_operazioni.py` (senza divisione) uguali
     all'interprete per 300 cicli, tranne `F_LARGO` (registro da 20.000 bit: 1.250 parole di stato più 1.250 del
     `next` non stanno nei 2.048 registri di un core solo; si prova con più core in M-GEN);
@@ -138,9 +139,12 @@ calcolano con `ops.py` della fase 1 e diventano `const`), `and` con 0 o con tutt
 `mux` con condizione costante, valori uguali riusati (stessa operazione con stessi argomenti); in più, a livello di
 parola: `or` con tutti 1 → tutti 1; `x and x`, `x or x` → x; `x xor x` → 0; `SEQ x x` → 1; `MUX` con i due rami
 uguali → il ramo; `FSHR` con una parola 0 → `SHR`/`SHL`; `AND`/`OR`/`XOR`/`SEQ`/`SLTU`/`SHL`/`SHR`/`SRA`/`SLICE`/
-`FSHR` di costanti calcolati (una riga di Python ciascuno); `memw` con abilitazione costante 0 tolta. Ognuna ha un
-guasto in `test_guasti_legalizza.py` preso dalle prove (soprattutto dai 1.500 circuiti a caso). Nient'altro in v1 (il resto è la voce C della
-catena).
+`FSHR` di costanti calcolati (una riga di Python ciascuno); `memw` con abilitazione costante 0 tolta; `SHR` di 0
+posizioni → x. Ognuna ha un guasto in `test_guasti_legalizza.py` preso dalle prove (soprattutto dai 1.500 circuiti
+a caso). Tre casi in `legalizza.py` restano senza guasto perché nessuna chiamata li raggiunge oggi: `SHL` e `SRA` di 0
+posizioni e `SLICE` da 0 a 16 bit (MISURATO con `test/piegature_raggiunte.py`: 0 chiamate in tutte le prove; i chiamanti passano sempre 1-15 posizioni e
+`maschera` salta w = 16). Restano come difesa: un guasto lì non cambia niente. Nient'altro in v1 (il resto è la voce
+C della catena).
 
 ## 3. Prove (regola: nessuna prova senza un errore che prenderebbe)
 - **Esecuzione vera, non un secondo interprete:** un piccolo "ordinatore in fila" solo per le prove mette tutte le

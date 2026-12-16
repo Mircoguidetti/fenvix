@@ -47,3 +47,17 @@ Pre-Landing Review: **0 CRITICAL**, 4 INFORMATIONAL. Revisore esterno: **PULITO*
 
 Dopo le correzioni (MISURATO, `risultati/legalizzazione.txt`): 8 prove (2.101 programmi), 39 guasti tutti presi,
 33 casi della fase 1 uguali (F_LARGO saltato, atteso). Le correzioni vanno a un revisore nuovo (giro 3).
+
+## Giro 3 (passata completa sulle correzioni `b8230cd..ccb1903`, specialisti + revisore esterno nuovo)
+Pre-Landing Review: **0 CRITICAL**, 2 INFORMATIONAL. Revisore esterno: **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI, 1 BASSO.
+Tutti e due hanno contato 2.102 chiamate a `confronta` (2.101 + quella che deve fallire) e messo guasti propri sulle
+piegature senza guasto salvato: tutti presi dalle prove.
+
+| # | Fonte | Rilievo | Azione |
+|---|---|---|---|
+| 1 | esterno BASSO + specialisti | L13 diceva "ognuna ha un guasto", ma 9 piegature non lo avevano | 13 guasti nuovi, 52 in tutto, tutti presi |
+| 2 | specialisti | righe oltre 120 caratteri in `test_guasti_legalizza.py` | spezzate (0 righe lunghe nel Python) |
+
+Scoperto correggendo: `SHL`/`SRA` di 0 posizioni e `SLICE` da 0 a 16 bit non sono mai raggiunti (MISURATO,
+`test/piegature_raggiunte.py`: 0 chiamate; i chiamanti passano 1-15 posizioni). Restano come difesa, scritto in L13.
+Le righe lunghe nei `.md` (tabelle e testo) restano: stile, nessun effetto. Le correzioni vanno al giro 4.

@@ -1,4 +1,4 @@
-# Legalizzazione: prove e conteggi (MISURATO, 16/12/2026 03:40 UTC, dopo la review giro 2, partenza b8230cd + correzioni)
+# Legalizzazione: prove e conteggi (MISURATO, 16/12/2026 03:47 UTC, dopo la review giro 3, partenza ccb1903 + correzioni)
 
 $ python3 test/test_legalizza.py
 test_legalizza: 8 prove passate
@@ -41,9 +41,25 @@ preso     SLICE di costante senza maschera
 preso     SEQ di costanti
 preso     SLTU di costanti
 preso     MUX con rami uguali
+preso     AND con 0 piegato male
+preso     AND con 1...1 a destra piegato male
+preso     OR con 0 a sinistra piegato male
+preso     OR con 0 a destra piegato male
+preso     x XOR x non 0
+preso     XOR con 0 a sinistra piegato male
+preso     XOR con 0 a destra piegato male
+preso     FSHR con parola alta 0 male
+preso     FSHR con parola bassa 0 male
+preso     MUX con condizione costante rovesciato
+preso     SEQ x x non 1
+preso     riuso che ignora i campi
+preso     SHR di 0 non piegato bene
 preso     LST saltata con abilitazione 1
 preso     ule come uge
-test_guasti_legalizza: 39 guasti, tutti presi
+test_guasti_legalizza: 52 guasti, tutti presi
+
+$ python3 test/piegature_raggiunte.py
+piegature_raggiunte: {'SHL di 0': 0, 'SRA di 0': 0, 'SLICE intera': 0, 'SHR di 0': 1316}
 
 $ python3 test/test_casi_fase1.py --cicli 300
 F_LAT0    : 300 cicli uguali, 3 operazioni, 4 istruzioni, 0 registri, 1 memorie
