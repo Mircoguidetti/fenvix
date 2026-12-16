@@ -97,3 +97,15 @@ REALITY: pr-count pass nessuna PR: si lavora sul ramo claude/agenti (regola del 
 - MEDIO: regola della stima diversa da ±30% e base senza fonte: ora ±30% (45-83 h su 64 h) e base citata.
 - BASSO: URAM per core senza le istruzioni: ora 960 / 5 = 192 e 960 / 2 = 480.
 - BASSO: "il più grande che sta qui": ora "il più grande provato che sta", come la fonte.
+
+### plan-eng-review, secondo passaggio sulle correzioni del giro 1 (stessa skill, sezione 1 Architettura)
+- Rilievo nuovo [ALTO] (9/10), trovato rileggendo T2/T3 corretti: con "valori ricevuti leggibili solo al ciclo dopo",
+  la lettura di una memoria si usa nello stesso ciclo, quindi un cono che legge la memoria M deve stare nel core di M;
+  la divisione di `mem/srams/mem` su 2 core (correzione del giro 1) non funziona, perché chi legge avrebbe bisogno
+  delle due metà nello stesso ciclo. Correzione: le memorie non si dividono; M e i coni che la leggono sono un solo
+  vertice per KaHyPar; la memoria locale per core si sceglie per chip (64 KiB per Rocket grande) e la soglia (T8) usa
+  il numero di core che ne esce (192-480, STIMATO); piano B per memorie lette da molti coni: copia della memoria con
+  le sue scritture. *Deciso da Claude, da rivedere.*
+- Due forme (di nuovo, per la divisione): A = coni con copia (scelta, come Manticore); B = divisore della fase 1 con
+  più giri per ciclo dentro la FPGA e copia solo fra FPGA (diventa la catena D). A ha un solo modo di eseguire un
+  ciclo (più semplice per il core della fase 3).

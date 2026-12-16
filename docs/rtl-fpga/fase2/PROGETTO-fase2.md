@@ -51,21 +51,20 @@ Un core come Manticore, perché è l'unico motore a processori su FPGA con numer
   costante), `SEQ`/`SLTU`/`SLTS`, `MUX`, `LUT` (funzione a 4 ingressi da tabella, 32 per core), `LLD`/`LST`
   (memoria locale, `LST` con predicato), `PRED`, `SEND` (valore a un registro di un altro core), `NOP`/`SLEEP`.
   Gli spostamenti di quantità variabile, le moltiplicazioni larghe e le divisioni il compilatore le scompone;
-- memoria locale per core: parametro; v1 parte da 32 KiB (1 URAM rimodellata, come Manticore). Con 4 URAM per core
-  (128 KiB) più 1 per le istruzioni la VU47P terrebbe al più circa 192 core (960 / 5, STIMATO); con 1 + 1, come
-  Manticore, circa 480: i conti del piano usano 398, quindi si resta a 1 URAM di dati. Una memoria del chip più grande di una memoria locale si divide fra più core
-  con i bit alti dell'indirizzo (lettura in tutti, scelta con `MUX`; scrittura con predicato nel core giusto): nei
-  chip delle prove serve solo per `mem/srams/mem` (64 KiB, 2 core, MISURATO sopra). Istruzioni per core: 4.096 in v1.
-  Tutti e due i numeri si rivedono in fase 3 con le risorse vere della VU47P;
-- latenza fissa: un risultato è leggibile `L` istruzioni dopo; `L` è un parametro del modello (Manticore: pipeline
-  di 14 stadi). Niente blocchi in hardware: le attese le mette il compilatore;
+- memoria locale per core: parametro, la stessa per tutti i core; v1 la sceglie per chip come la più piccola potenza di
+  2 che contiene la memoria più grande del chip (Rocket piccolo e PicoRV32: 32 KiB, 1 URAM; Rocket grande: 64 KiB,
+  2 URAM, per `mem/srams/mem`, MISURATO sopra). Una memoria non si divide fra core (T3, passo 3: chi la legge deve
+  stare con lei nello stesso ciclo). Prezzo in core: con 1 URAM di dati + 1 di istruzioni la VU47P tiene circa 480
+  core, con 2 + 1 circa 320, con 4 + 1 circa 192 (960 URAM, STIMATO); i conti del piano usano 398 core. Il programma
+  della soglia (T8) usa il numero di core che esce dalla memoria scelta, non 398 fisso. Istruzioni per core: 4.096 in
+  v1. Tutti e due i numeri si rivedono in fase 3 con le risorse vere della VU47P;
 - l'elenco delle istruzioni (nome, codice, campi, latenza) sta in una sola tabella (`contratti/isa.csv`): `ISA.md`,
   l'assemblatore del compilatore e il decodificatore dei due modelli si fanno da quella, così non si possono
   dividere (rilievo della plan-eng-review);
 - tutti i numeri sopra sono parametri del modello C++ e del compilatore, così la fase 3 li cambia senza rifare il
   codice. La v1 del contratto fissa i valori di partenza.
 Differenze da Manticore: niente cache della DRAM e niente core privilegiato in v1 (i chip delle prove stanno nelle
-memorie locali, MISURATO sopra, con l'unica memoria da 64 KiB divisa su 2 core); scambio tra FPGA dalla memoria dell'host (vincolo F2,
+memorie locali, MISURATO sopra); scambio tra FPGA dalla memoria dell'host (vincolo F2,
 piano v3) invece che dalla rete interna.
 
 ### T2. Modello di esecuzione: BSP statico come Manticore, un ciclo RTL = calcolo + un solo scambio
@@ -103,9 +102,13 @@ con molti più pezzi può essere di più: si misura.
    ciclo prima. I coni si uniscono in k gruppi (uno per core) con KaHyPar non modificato, usato con pesi = istruzioni
    del cono e iperarchi = operazioni condivise fra coni (ciò che si copierebbe) e registri letti da altri gruppi (ciò
    che si scambia); il formato dei file è quello del divisore della fase 1. Ogni operazione condivisa si copia nei
-   gruppi che la usano. Una memoria sta in un core; se è più grande della memoria locale si divide prima per i bit
-   alti dell'indirizzo in più memorie (`mem/srams/mem`, 64 KiB, in due da 32 KiB), ognuna con le sue porte, e le
-   letture si ricompongono con `MUX` (T1). Lo stesso schema due volte: prima fra 8 FPGA, poi fra i core di ognuna.
+   gruppi che la usano. **Memorie:** una lettura di memoria si usa nello stesso ciclo, quindi ogni cono che legge la
+   memoria M deve stare nel core di M; in v1 M e tutti i coni che la leggono diventano un solo vertice prima di
+   KaHyPar (le porte di scrittura di M stanno con lei). Rischio: una memoria letta da molti coni fa un vertice troppo
+   grande e pezzi sbilanciati; si misura sui chip; piano B: copiare la memoria nei core che la leggono, con i coni
+   delle sue scritture copiati anch'essi (tutte le copie ricevono le stesse scritture nello stesso ciclo). Una memoria
+   più grande della memoria locale ferma il compilatore con un messaggio (T1 sceglie la memoria locale perché non
+   succeda sui chip delle prove). Lo stesso schema due volte: prima fra 8 FPGA, poi fra i core di ognuna.
 4. **Ordine delle istruzioni:** per core, lista per priorità del cammino critico, con la latenza `L`; i valori
    ricevuti sono già nei registri a inizio ciclo (T2).
 5. **Registri:** scansione lineare (come Manticore); se servono più di 2.048 registri si salva in memoria locale.
@@ -158,7 +161,7 @@ per i numeri a 8 FPGA.
   che non ha un programma nel repo: per arrivare a 27,8 kHz su lr10 (3 × 9,27 kHz) un ciclo RTL ha 35,96 µs; tolto
   lo scambio t_x restano (35,96 − t_x) µs × f cicli del core; con C core in tutto e I istruzioni x86 per ciclo
   (lr10: 5,12 M, RIPORTATO) l'efficienza ammessa è C × f × (35,96 µs − t_x) / I. Il programma stampa la tabella per
-  C = 8 × (225, 398), f = 250-500 MHz, t_x = 0-10 µs; se il risultato non torna con 4,81/4,22, si scrive perché.
+  C = 8 × (192, 225, 320, 398, 480) core (T1), f = 250-500 MHz, t_x = 0-10 µs; se il risultato non torna con 4,81/4,22, si scrive perché.
 - **Velocità stimata** su 1 FPGA = f / VCPL; su 8 FPGA = 1 / (VCPL / f + t_x), con f = 250-500 MHz e
   t_x = 0, 2, 5, 10 µs finché la fase 3a non misura t_x; poi un numero solo.
 - Ogni conto in un programma salvato con i dati, rifatto in awk (regola del progetto).
