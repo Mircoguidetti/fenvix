@@ -178,3 +178,12 @@ Codex non è installato: revisore = un'altra istanza di Claude con solo i file e
   per la somma aggiunto a `conti_fable.py` (modo 3, frequenze in serie: stessi numeri); etichette STIMATO aggiunte.
   Le correzioni del giro 5 non sono state rilette: è il quinto giro, quindi per la regola di CLAUDE.md mi fermo e lo
   dico a Mirko.
+- **Giro 6: PULITO** (0 CRITICI, 0 ALTI, 1 MEDIO, 5 BASSI). Mirko ha scelto "solo giro 6, poi mi fermo": i rilievi sono
+  scritti qui e **non ancora corretti** (motivo: stop chiesto da Mirko; nessuno cambia una conclusione, il revisore
+  ha rifatto i valori e sono giusti).
+  - MEDIO: +11%, +16%, +0/+40%, 71-93% e 0,25-0,56 µs non sono nel programma (rifatti a mano dal revisore: giusti); la
+    riga REALITY "ogni numero rifatto in due modi" è troppo forte; il modo 3 non copre 5,46× "di Fable", S2 e FireAxe.
+  - BASSI: Verilator 9,27 kHz è RIPORTATO, non STIMATO; banda 4-9 GB/s e probabilità di Fable (40%, 8%, 3%) sono
+    DICHIARATE; "novità bassa" di S1 va scritto "non verificata"; il 9% di margine è sul tempo dello scambio
+    (10,9 µs contro 10), sulla velocità è +2,7% (3,08 / 3).
+
