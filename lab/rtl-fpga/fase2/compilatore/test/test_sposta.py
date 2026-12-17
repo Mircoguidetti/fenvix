@@ -36,7 +36,7 @@ import modello_rif  # noqa: E402
 import sposta as SP  # noqa: E402
 
 BASE = 'dd28282'           # ultimo commit prima dello spostamento nel compilatore
-SP_ = SP                   # test_guasti_compila.py lo sostituisce con uno spostamento guasto
+SP_ = SP                   # i guasti (test_guasti_sposta.py) cambiano invece una copia dei file sorgente
 COMP = compila
 
 
@@ -74,8 +74,9 @@ def gira(f, doc, prog, cicli=8, seme=0):
             assert got == v, f'ciclo {c}: {n} = {got} invece di {v}'
 
 
-def albero(r, foglie, w=16, altro=True):
-    """un albero di MUX su `foglie` ingressi e un registro; con altro, un po' di logica a caso accanto."""
+def albero(r, foglie, w=16, altro=True, somme=False):
+    """un albero di MUX su `foglie` ingressi e un registro; con altro, un po' di logica a caso accanto; con somme
+    (e w > 16), un nodo su quattro è una somma, cioè una catena di riporto (un gruppo di più istruzioni)."""
     f = T.nuovo()
     xs = [f.ingresso(f'i{j}', w) for j in range(foglie)]
     sel = [f.ingresso(f's{j}', 1) for j in range(8)]
@@ -83,7 +84,7 @@ def albero(r, foglie, w=16, altro=True):
     xs.append(reg)
     while len(xs) > 1:
         a, b = xs.pop(0), xs.pop(0)
-        xs.append(f.op('mux', w, [r.choice(sel), a, b]))
+        xs.append(f.op('add', w, [a, b]) if somme and r.random() < 0.25 else f.op('mux', w, [r.choice(sel), a, b]))
     f.prossimo(reg, xs[0])
     f.uscita('o', xs[0])
     if altro:
@@ -154,17 +155,21 @@ def prova_casuali(n=300):
         a = COMP.compila(W, k=k, L=L, tab=T.TAB, lut=con_lut, sposta=False)
         b = vecchio.compila(W, k=k, L=L, tab=T.TAB, lut=con_lut)
         assert a[0] == b[0] and a[1] == b[1], f'circuito {i}: sposta=False diverso dal compilatore di {BASE}'
+        if i % 10 == 0:                             # anche la scansione dei k (mgen --senza-sposta)
+            a = COMP.compila(W, L=L, tab=T.TAB, lut=con_lut, k_max=8, sposta=False)
+            b = vecchio.compila(W, L=L, tab=T.TAB, lut=con_lut, k_max=8)
+            assert a[0] == b[0] and a[1] == b[1], f'circuito {i}: scansione con sposta=False diversa da {BASE}'
     print(f'test_sposta: {n} circuiti a caso uguali all\'interprete con lo spostamento ({tenuti} con un passo tenuto); '
-          f'con sposta=False uguali bit per bit al commit {BASE}')
+          f'con sposta=False uguali bit per bit al commit {BASE} (k dato, e 30 con la scansione dei k)')
 
 
 def prova_alberi(n=60):
     r = random.Random(5)
-    tenuti, scesi_255 = 0, None
+    tenuti, scesi_255, catene = 0, None, 0
     for i in range(n):
         foglie = 255 if i == 0 else r.choice([16, 64, 200, 300, 500])
         k = [4, 8, 16][i % 3]
-        f = albero(r, foglie, altro=i % 2 == 0)
+        f = albero(r, foglie, altro=i % 2 == 0, w=32 if i % 3 == 1 else 16, somme=i % 3 == 1)
         W = T.LEG.legalizza(f)
         if i % 4 == 3:
             W = lut.fondi(W)[0]
@@ -174,12 +179,15 @@ def prova_alberi(n=60):
         controlla_regole(W, div0, core0, info)
         gira(f, doc, prog, seme=i)
         tenuti += info['sposta']['passi_tenuti'] > 0
+        g = D.Grafo(W)                              # catene di riporto spostate: la regola dei gruppi interi conta
+        catene += sum(1 for ist in g.gruppi if len(ist) > 1 and info['div'].core[ist[0]] != core0[ist[0]])
         if i == 0:
             scesi_255 = (info['sposta']['vcpl_prima'], info['sposta']['vcpl_dopo'])
     assert scesi_255[1] < scesi_255[0], f'l\'albero di 255 MUX non scende: {scesi_255}'
     assert tenuti >= 30, f'solo {tenuti} alberi su {n} con un passo tenuto: la prova non esercita lo spostamento'
+    assert catene >= 20, f'solo {catene} catene di riporto spostate: la prova non esercita i gruppi interi'
     print(f'test_sposta: {n} alberi di MUX da una divisione sbilanciata uguali all\'interprete, {tenuti} con un passo '
-          f'tenuto; albero di 255 MUX: VCPL {scesi_255[0]} -> {scesi_255[1]}')
+          f'tenuto, {catene} catene di riporto spostate intere; albero di 255 MUX: VCPL {scesi_255[0]} -> {scesi_255[1]}')
 
 
 def prova_scansione_f1():
@@ -196,6 +204,7 @@ def prova_scansione_f1():
         COMP.dividi = vera
     s = info['sposta']
     assert info['vcpl'] == s['vcpl_dopo'] < s['vcpl_prima'] == info['provati'][info['k']], (info['provati'], s)
+    assert s['applicato'], s
     gira(f, doc, prog)
     print(f'test_sposta: F = 1 con la scansione dei k: k {info["k"]}, VCPL {s["vcpl_prima"]} -> {s["vcpl_dopo"]}')
 

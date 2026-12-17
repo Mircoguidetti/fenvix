@@ -27,12 +27,11 @@ MIN_SOTTOALBERO = 2                            # un nodo solo non si sposta come
 
 
 def jackson(nodi):
-    """(minimo per core, core collo, insieme critico del collo).
+    """(minimo per core, core collo).
 
     Teste: il primo ciclo possibile di ogni nodo rispettando le latenze degli archi (e +1 nello stesso core). Per
     ogni core, la regola di Jackson (si fa per primo, fra i nodi già arrivati, quello con la coda più lunga) dà la
-    fine più tarda t + coda; il core con il massimo è il collo. L'insieme critico sono i nodi del tratto di lavoro
-    continuo che finisce sul nodo che dà il massimo, con coda almeno uguale alla sua.
+    fine più tarda t + coda; il core con il massimo è il collo (a parità il numero più basso).
     """
     testa = [0] * len(nodi)
     manca = [z.pred for z in nodi]
@@ -47,33 +46,23 @@ def jackson(nodi):
     per_core = collections.defaultdict(list)
     for z in nodi:
         per_core[z.core].append((testa[z.n], -z.prio, z.n))
-    minimo, dettagli = {}, {}
+    minimo = {}
     for c, v in per_core.items():
         v.sort()
-        h, i, t, fine, arg, sched = [], 0, 0, -1, None, []
+        h, i, t, fine = [], 0, 0, -1
         while i < len(v) or h:
             if not h and v[i][0] > t:
                 t = v[i][0]
             while i < len(v) and v[i][0] <= t:
                 heapq.heappush(h, (v[i][1], v[i][2]))
                 i += 1
-            mq, n = heapq.heappop(h)
-            sched.append((t, n, -mq))
-            if t - mq > fine:
-                fine, arg = t - mq, len(sched) - 1
+            mq, _n = heapq.heappop(h)
+            fine = max(fine, t - mq)
             t += 1
         minimo[c] = fine
-        dettagli[c] = (sched, arg)
     if not minimo:                               # nessun nodo nel calendario
-        return minimo, None, []
-    collo = max(sorted(minimo), key=lambda c: minimo[c])
-    sched, j = dettagli[collo]
-    qj = sched[j][2]
-    k = j
-    while k > 0 and sched[k - 1][0] == sched[k][0] - 1:
-        k -= 1
-    critico = [nodi[n] for (_t, n, q) in sched[k:j + 1] if q >= qj]
-    return minimo, collo, critico
+        return minimo, None
+    return minimo, max(sorted(minimo), key=lambda c: minimo[c])
 
 
 def taglia(nodi, core, collo, minimo, g, con_mem, S, V, NX, NY):
@@ -141,7 +130,7 @@ def sposta(W, div, prova, S=S_SERIE, V=V_SERIE, passi=PASSI_SERIE, errori=(Excep
     risultato = prova(div)
     vcpl0 = vcpl = risultato[2]['vcpl']
     core = div.core
-    minimo, collo, _critico = jackson(risultato[2]['piano'].nodi)
+    minimo, collo = jackson(risultato[2]['piano'].nodi)
     info = {'vcpl_prima': vcpl0, 'passi_tenuti': 0, 'passi_buttati': 0, 'sottoalberi': 0, 'istruzioni': 0,
             'fine': f'dopo {passi} passi', 'S': S, 'V': V, 'core_dividi': dict(div.core), 'km1_kahypar': True}
     for _passo in range(passi):
@@ -153,7 +142,7 @@ def sposta(W, div, prova, S=S_SERIE, V=V_SERIE, passi=PASSI_SERIE, errori=(Excep
         div2 = D.Divisione(nuovo, dict(div.mem_core), div.NX, div.NY, div.k, div.km1, div.secondi)
         try:
             r2 = prova(div2)
-            m2, c2, _cr2 = jackson(r2[2]['piano'].nodi)
+            m2, c2 = jackson(r2[2]['piano'].nodi)
             tieni = r2[2]['vcpl'] < vcpl or (r2[2]['vcpl'] == vcpl and m2[c2] < minimo[collo])
         except errori as e:
             tieni, info['errore'] = False, str(e)[:200]

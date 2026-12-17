@@ -96,7 +96,7 @@ def compila_spostando(W, div, L, tab, esporta):
         return _compila_divisione(W, d, L, tab, esporta, con_piano=True)
     _div2, (doc, prog, info), inf = SP.sposta(W, div, prova, errori=(ErroreCompila, ErroreCalendario))
     del info['piano']
-    info['sposta'] = inf
+    info['sposta'] = dict(inf, applicato=inf['passi_tenuti'] > 0)
     return doc, prog, info
 
 
@@ -198,10 +198,10 @@ def compila(W, k=None, L=14, tab=None, disposizione='migliore', k_max=K_MAX, tol
     if sposta:                                       # SPOSTA.md §4, F = 1: si sposta solo il k scelto
         tab = tab or ISA.leggi_tabella()
         r2 = compila_spostando(W, info['div'], L, tab, esporta)
-        if r2[2]['vcpl'] < info['vcpl']:
+        if r2[2]['vcpl'] < info['vcpl']:             # SPOSTA.md §4: si tiene se il VCPL scende
             doc, prog, info = r2
-        else:
-            info['sposta'] = r2[2]['sposta']
+        else:                                        # passi tenuti solo sul minimo di Jackson: non applicati
+            info['sposta'] = dict(r2[2]['sposta'], applicato=False)
     info['scartati'] = errori
     info['provati'] = {k: r[2]['vcpl'] for k, r in sorted(provati.items())}
     info['lut'] = info_lut

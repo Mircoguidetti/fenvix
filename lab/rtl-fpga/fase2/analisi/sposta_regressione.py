@@ -20,12 +20,16 @@ ATTESI = ['/tmp/sposta/g8_2.pkl:2083', '/tmp/sposta/f64_3.pkl:2927']
 
 def main():
     tab = ISA.leggi_tabella()
+    fatte = 0
     for voce in sys.argv[1:] or ATTESI:
         nome, atteso = voce.rsplit(':', 1)
         if not os.path.exists(nome):
             print(f'{nome}: manca, prova saltata')
             continue
+        if os.stat(nome).st_uid != os.getuid():          # /tmp è di tutti: si legge solo un pickle nostro
+            raise SystemExit(f'{nome}: non è di questo utente, non lo leggo')
         d = pickle.load(open(nome, 'rb'))
+        fatte += 1
         t0 = time.time()
         core0 = dict(d['div'].core)
         doc, _prog, info = compila.compila_spostando(d['W'], d['div'], d['L'], tab, d['esporta'])
@@ -36,7 +40,9 @@ def main():
               f'fine: {s["fine"]}, {time.time() - t0:.0f} s; programma più lungo {max(info["istruzioni"].values())}, '
               f'registri max {max(info["registri"].values())}', flush=True)
         assert doc['vcpl'] == s['vcpl_dopo'] == int(atteso), (doc['vcpl'], s['vcpl_dopo'], atteso)
-    print('regressione: ok')
+    if not fatte:
+        raise SystemExit('regressione: saltata, nessun pickle (non è un via libera)')
+    print(f'regressione: ok ({fatte} FPGA)')
 
 
 if __name__ == '__main__':

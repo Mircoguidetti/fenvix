@@ -105,8 +105,8 @@ GUASTI = {
     'migliore = VCPL del k più grande': ('compila', "    migliore = min(vcpl.values())",
                                          "    migliore = vcpl[max(vcpl)]"),
     'K_MAX 64': ('compila', "K_MAX, TOLLERANZA = 256, 1.05", "K_MAX, TOLLERANZA = 64, 1.05"),
-    'L ignorata nella ricerca di k': ('compila', "provati[k] = compila_k(W, k, L, tab, disposizione)",
-                                      "provati[k] = compila_k(W, k, 14, tab, disposizione)"),
+    'L ignorata nella ricerca di k': ('compila', "provati[k] = compila_k(W, k, L, tab, disposizione, esporta)",
+                                      "provati[k] = compila_k(W, k, 14, tab, disposizione, esporta)"),
     # mgen.py (C5a)
     'mgen: k-max di base 64': ('mgen', "p.add_argument('--k-max', type=int, default=compila.K_MAX)",
                                "p.add_argument('--k-max', type=int, default=64)"),

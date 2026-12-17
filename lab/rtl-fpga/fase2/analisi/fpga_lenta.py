@@ -81,7 +81,7 @@ def main():
         return r
     compila.compila = avvolta
     t0 = time.time()
-    _doc, _prog, info = compila_fpga.compila_fpga(f, x.F, k=x.k, catene=not x.senza_catene)
+    _doc, _prog, info = compila_fpga.compila_fpga(f, x.F, k=x.k, catene=not x.senza_catene, sposta=False)
     compila.compila = originale
     print(f'VCPL {info["vcpl"]}, per FPGA {info["vcpl_fpga"]}; {time.time() - t0:.0f} s')
     for p, (W, (_d, _pr, i)) in enumerate(visti[-x.F:]):

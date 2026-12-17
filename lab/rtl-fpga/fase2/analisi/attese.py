@@ -100,7 +100,7 @@ def main():
         return r
     calendario._registri = avvolta
     t0 = time.time()
-    _d, _p, info = compila_fpga.compila_fpga(f, x.F, k=x.k, L=x.L, catene=not x.senza_catene)
+    _d, _p, info = compila_fpga.compila_fpga(f, x.F, k=x.k, L=x.L, catene=not x.senza_catene, sposta=False)
     print(f'VCPL {info["vcpl"]}, per FPGA {info.get("vcpl_fpga", [info["vcpl"]])}; {time.time() - t0:.0f} s')
     PIANI.sort(key=lambda v: v[0])
     riassunto('FPGA più lenta', PIANI[-1][2], x.L)

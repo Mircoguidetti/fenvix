@@ -34,7 +34,7 @@ def main():
         return P
     compila.pianifica = avvolta
     f = fnx.leggi_testo(open(nome).read())
-    _d, _p, info = compila_fpga.compila_fpga(f, F, k=k)
+    _d, _p, info = compila_fpga.compila_fpga(f, F, k=k, sposta=False)
     print('VCPL', info['vcpl'], 'per FPGA', info.get('vcpl_fpga'))
 
 

@@ -34,4 +34,4 @@ def piano(W, div, L, esporta=None):
 calendario.pianifica=piano
 import compila; compila.pianifica=piano
 f=fnx.leggi_testo(open(sys.argv[1]).read()); F=int(sys.argv[2]); k=int(sys.argv[3])
-compila_fpga.compila_fpga(f,F,k=k)
+compila_fpga.compila_fpga(f,F,k=k, sposta=False)
