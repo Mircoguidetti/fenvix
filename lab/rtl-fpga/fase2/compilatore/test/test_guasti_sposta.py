@@ -29,6 +29,7 @@ GUASTI = {
     'core fuori da quelli usati': ('sposta', "    cand = [c for c in sorted(minimo) if c != collo and D.salti(c, collo, NX, NY) <= V]",
                                    "    minimo = collections.defaultdict(int, minimo)\n"
                                    "    cand = [c for c in range(NX * NY) if c != collo and D.salti(c, collo, NX, NY) <= V]"),
+    'F > 1: applicato non aggiornato': ('compila_fpga', "        r2[2]['sposta']['applicato'] = tenuto ", "        pass "),
     'F > 1: risultato spostato non sostituito': ('compila_fpga', "        risultati[p] = r2\n", "        pass\n"),
     'divisione di partenza modificata': ('sposta', "    nuovo = dict(core)\n", "    nuovo = core\n"),
     'non si ferma al primo passo buttato': ('sposta', "            info['fine'] = 'primo passo buttato'\n            break",

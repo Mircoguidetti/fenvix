@@ -353,6 +353,15 @@ def prova_fpga(n=12):
         pass
     else:
         raise AssertionError('divisione rifatta diversa accettata')
+    # passi tenuti solo sul minimo di Jackson (VCPL uguale): la FPGA non si tiene e `applicato` deve dire False
+    def jackson_solo(W_, **kw):
+        doc, prog, info = COMP.compila(W_, **kw)
+        info['sposta'] = dict(info['sposta'], passi_tenuti=1, applicato=True)
+        info['vcpl'] = ris[0][2]['vcpl']
+        return doc, prog, info
+    ris = [COMP.compila(W, k=4, L=14, tab=T.TAB, lut=False, sposta=False)]
+    sp = TCF.CF.sposta_piu_lente([(W, None)], ris, 4, 14, T.TAB, False, compila_=jackson_solo)
+    assert len(sp) == 1 and sp[0][2] is False and sp[0][1]['applicato'] is False, sp
     print(f'test_sposta: F > 1 su {n} circuiti, spostamenti al più quante le FPGA (la scansione non sposta); '
           f'{tenute} FPGA spostate e tenute su 4 alberi grandi, uguali all\'interprete')
 
