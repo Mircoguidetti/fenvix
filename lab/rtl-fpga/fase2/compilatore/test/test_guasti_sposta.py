@@ -42,8 +42,8 @@ GUASTI = {
                                    "esporta=e, sposta=True) if W is not None"),
     'F > 1: divisione rifatta non controllata': ('compila_fpga', "        if r2[2]['sposta']['core_dividi'] != prima['div'].core",
                                                  "        if False and r2[2]['sposta']['core_dividi'] != prima['div'].core"),
-    'sposta=False non è il compilatore di prima': ('compila', "    if sposta:\n        return compila_spostando(W, div, L, tab, esporta)\n    return _compila_divisione",
-                                                   "    return compila_spostando(W, div, L, tab, esporta)\n    return _compila_divisione"),
+    'sposta=False non è il compilatore di prima': ('compila', "    div, primo = _riparando(W, div, L, tab, esporta, con_piano=sposta)\n    if sposta:\n        return compila_spostando(W, div, L, tab, esporta, primo=primo)\n    return primo",
+                                                   "    div, primo = _riparando(W, div, L, tab, esporta, con_piano=True)\n    return compila_spostando(W, div, L, tab, esporta, primo=primo)"),
 }
 
 

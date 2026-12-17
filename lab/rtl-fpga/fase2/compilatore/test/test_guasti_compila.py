@@ -13,7 +13,7 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, QUI)
 import test_compila as TC  # noqa: E402
 
-FILE = ('dividi', 'calendario', 'lut', 'compila', 'bilancia', 'mgen')   # in ordine: ognuno importa i precedenti
+FILE = ('dividi', 'calendario', 'registri', 'lut', 'compila', 'bilancia', 'mgen')   # in ordine: ognuno importa i precedenti
 SORGENTE = {n: open(os.path.join(QUI, '..', n + '.py')).read() for n in FILE}
 
 # C5a: la coda prende l'arrivo delle foglie dal grafo di prima del bilanciamento (rilievo del giro 3)

@@ -220,7 +220,8 @@ ciclo in cui è emessa l'istruzione che lo scrive (per un valore arrivato, il ci
 istruzione del core che lo legge; un registro passa a un valore nuovo solo se la scrittura nuova è emessa non prima
 dell'ultima lettura del valore vecchio (ISA §2: un effetto in volo per registro, nessuna lettura in volo). Fissi per
 tutto il Vcycle: parole di stato (padrone e copie), ingressi, costanti (C1, scritte una volta al caricamento); uscite dal ciclo in cui sono scritte fino alla fine.
-Più di 2.048 registri in un core: il k sale (C1). Salvare in memoria locale (T3 passo 5) è la voce B di questo piano:
+Più di 2.048 registri in un core: prima il riparto dei lettori di valori fissi sullo stesso k (`compilatore/registri.py`,
+`REGISTRI.md`), poi, se non basta, il k sale (C1). Salvare in memoria locale (T3 passo 5) è la voce B di questo piano:
 si fa solo se un chip delle prove non sta con nessun k (MISURATO prima).
 
 **C0. Letture di array ad albero (nel convertitore della fase 1; aggiunta del 16/12 dopo M-GEN).** M-GEN ha VCPL

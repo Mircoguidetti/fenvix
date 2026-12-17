@@ -22,6 +22,10 @@ class ErroreCalendario(Exception):
     pass
 
 
+class ErroreRegistri(ErroreCalendario):
+    """Un core oltre 2.048 registri (REGISTRI.md §2 punto 1): si riconosce senza leggere il testo."""
+
+
 class Nodo:
     __slots__ = ('n', 'tipo', 'core', 'k', 'x', 'dest', 'h', 'legge', 'scrive', 'succ', 'pred', 'prio', 't')
 
@@ -49,7 +53,9 @@ class Piano:
         self.registri_usati = {}
 
 
-def pianifica(W, div, L, esporta=None):
+def pianifica(W, div, L, esporta=None, solo_conto=False):
+    """solo_conto (REGISTRI.md §2 punto 1): registri contati per core in P.registri_usati senza fermarsi oltre 2.048
+    (il Piano non va usato per un programma)."""
     I = W.istr
     prod = produttori(W)
     kost = costanti(W)
@@ -165,7 +171,10 @@ def pianifica(W, div, L, esporta=None):
         ingr[c0].add(x)
     P.cost, P.ingr = dict(cost), dict(ingr)
     _calendario(P, NX, NY, L)
-    _registri(P, W)
+    if solo_conto:
+        _conta_registri(P, W)
+    else:
+        _registri(P, W)
     return P
 
 
@@ -258,6 +267,15 @@ def _calendario(P, NX, NY, L):
 
 def _registri(P, W):
     """C4: scansione lineare per core sui tempi veri; fissi stato, ingressi, costanti; uscite fino alla fine."""
+    _alloca(P, W, True)
+
+
+def _conta_registri(P, W):
+    """Come `_registri`, senza fermarsi oltre 2.048 (REGISTRI.md §2 punto 1)."""
+    _alloca(P, W, False)
+
+
+def _alloca(P, W, ferma):
     nodi = P.nodi
     fine_lettura = collections.defaultdict(lambda: -1)          # (core, valore) -> ultima emissione che lo legge
     for z in nodi:
@@ -296,6 +314,7 @@ def _registri(P, W):
         n = max(reg.values(), default=-1) + 1
         P.registri_usati[c] = n
         if n > 2048:
-            raise ErroreCalendario(f'core {c}: {n} registri, più di 2.048')
+            if ferma:
+                raise ErroreRegistri(f'core {c}: {n} registri, più di 2.048')
         for x, r in reg.items():
             P.reg[(c, x)] = r

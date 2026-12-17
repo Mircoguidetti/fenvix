@@ -20,6 +20,7 @@ import time
 QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(QUI, '..', 'compilatore'), os.path.join(QUI, '..', '..', 'fase1', 'fnxir')]
 import calendario  # noqa: E402
+import compila  # noqa: E402
 import compila_fpga  # noqa: E402
 import fnx  # noqa: E402
 
@@ -90,6 +91,7 @@ def misura(P, W):
 
 
 def main():
+    compila.RIPARO_REGISTRI = False             # REGISTRI.md §3 punto 4: si misura la divisione di KaHyPar com'è
     a = argparse.ArgumentParser()
     a.add_argument('fnx')
     a.add_argument('F', type=int)

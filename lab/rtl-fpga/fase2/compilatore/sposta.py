@@ -12,7 +12,7 @@ spostano interi; i gruppi con una memoria non si spostano mai (`mem_core` non ca
 sottoalberi si muove solo con il primo; il core di arrivo è fra i core già usati dal calendario; la `Divisione` di
 partenza non si tocca.
 
-sposta(W, div, prova, S, V, passi, errori) -> (div2, risultato, info)
+sposta(W, div, prova, S, V, passi, errori, primo=None) -> (div2, risultato, info)
   prova(div) -> (doc, prog, info) con info['vcpl'] e info['piano'] (il Piano del calendario); solleva un'eccezione
   di `errori` se la divisione non sta (registri, P_MAX, memoria). `risultato` è la prova della divisione tenuta.
 """
@@ -121,13 +121,13 @@ def taglia(nodi, core, collo, minimo, g, con_mem, S, V, NX, NY):
     return nuovo, scelti, istruzioni
 
 
-def sposta(W, div, prova, S=S_SERIE, V=V_SERIE, passi=PASSI_SERIE, errori=(Exception,)):
+def sposta(W, div, prova, S=S_SERIE, V=V_SERIE, passi=PASSI_SERIE, errori=(Exception,), primo=None):
     if V < 1:
         raise ValueError('V deve essere almeno 1 (la regola di fermata è misurata solo con V > 0)')
     t0 = time.time()
     g = D.Grafo(W)
     con_mem = set(g.memoria_di.values())
-    risultato = prova(div)
+    risultato = primo if primo is not None else prova(div)    # primo: la prova di `div` già fatta
     vcpl0 = vcpl = risultato[2]['vcpl']
     core = div.core
     minimo, collo = jackson(risultato[2]['piano'].nodi)

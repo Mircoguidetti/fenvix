@@ -17,10 +17,11 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(QUI, '..', 'motore'))
 import isa as ISA  # noqa: E402
 
-from calendario import ErroreCalendario, pianifica  # noqa: E402
+from calendario import ErroreCalendario, ErroreRegistri, pianifica  # noqa: E402
 from dividi import ErroreDividi, Grafo, dividi  # noqa: E402
 from legalizza import CAMPI_REG  # noqa: E402
 import lut as LUT  # noqa: E402
+import registri as RG  # noqa: E402
 import sposta as SP  # noqa: E402
 
 R, P_MAX, URAM, W_MAX, NOP_MAX = 2048, 4096, 16384, 32768, 65535
@@ -28,6 +29,9 @@ R, P_MAX, URAM, W_MAX, NOP_MAX = 2048, 4096, 16384, 32768, 65535
 # TOLLERANZA volte il migliore. K_MAX = 256: la potenza di 2 sotto i circa 400 core del caso prudente
 # (PROGETTO-fase2 T1).
 K_MAX, TOLLERANZA = 256, 1.05
+# REGISTRI.md §2: se un core supera 2.048 registri si spostano i lettori di valori fissi (`registri.py`) prima dello
+# spostamento di alberi. Le analisi che misurano la divisione di KaHyPar com'è la mettono a False.
+RIPARO_REGISTRI = True
 
 
 class ErroreCompila(Exception):
@@ -84,18 +88,36 @@ def compila_k(W, k, L=14, tab=None, disposizione='migliore', esporta=None, spost
     sposta: dopo la divisione, lo spostamento di alberi fra core (`sposta.py`, SPOSTA.md §4)."""
     tab = tab or ISA.leggi_tabella()
     div = dividi(W, k, parole_per_core(W), disposizione=disposizione)
+    div, primo = _riparando(W, div, L, tab, esporta, con_piano=sposta)
     if sposta:
-        return compila_spostando(W, div, L, tab, esporta)
-    return _compila_divisione(W, div, L, tab, esporta)
+        return compila_spostando(W, div, L, tab, esporta, primo=primo)
+    return primo
 
 
-def compila_spostando(W, div, L, tab, esporta):
+def _riparando(W, div, L, tab, esporta, con_piano):
+    """REGISTRI.md §2 punto 6: compila `div`; se un core supera 2.048 registri ripara la divisione (`registri.py`) e
+    ricompila. -> (divisione compilata, (doc, prog, info)); con il riparto info['riparto_registri']."""
+    try:
+        return div, _compila_divisione(W, div, L, tab, esporta, con_piano=con_piano)
+    except ErroreRegistri:
+        if not RIPARO_REGISTRI:
+            raise
+    div2, inf = RG.ripara(W, div, L, esporta)
+    r = _compila_divisione(W, div2, L, tab, esporta, con_piano=con_piano)
+    r[2]['riparto_registri'] = inf
+    return div2, r
+
+
+def compila_spostando(W, div, L, tab, esporta, primo=None):
     """Sposta alberi partendo da `div` (non toccata) e restituisce la compilazione della divisione tenuta, con
-    info['sposta']. info['km1'] resta quello di KaHyPar (info['sposta']['km1_kahypar'])."""
+    info['sposta']. info['km1'] resta quello di KaHyPar (info['sposta']['km1_kahypar']). primo: la compilazione di
+    `div` già fatta (con il Piano), per non rifarla."""
     def prova(d):
         return _compila_divisione(W, d, L, tab, esporta, con_piano=True)
-    _div2, (doc, prog, info), inf = SP.sposta(W, div, prova, errori=(ErroreCompila, ErroreCalendario))
-    del info['piano']
+    _div2, (doc, prog, info), inf = SP.sposta(W, div, prova, errori=(ErroreCompila, ErroreCalendario), primo=primo)
+    info.pop('piano', None)
+    if primo is not None and 'riparto_registri' in primo[2]:
+        info['riparto_registri'] = primo[2]['riparto_registri']
     info['sposta'] = dict(inf, applicato=inf['passi_tenuti'] > 0)
     return doc, prog, info
 
@@ -199,6 +221,8 @@ def compila(W, k=None, L=14, tab=None, disposizione='migliore', k_max=K_MAX, tol
         tab = tab or ISA.leggi_tabella()
         r2 = compila_spostando(W, info['div'], L, tab, esporta)
         if r2[2]['vcpl'] < info['vcpl']:             # SPOSTA.md §4: si tiene se il VCPL scende
+            if 'riparto_registri' in info:           # la divisione di partenza era già riparata
+                r2[2]['riparto_registri'] = info['riparto_registri']
             doc, prog, info = r2
         else:                                        # passi tenuti solo sul minimo di Jackson: non applicati
             info['sposta'] = dict(r2[2]['sposta'], applicato=False)

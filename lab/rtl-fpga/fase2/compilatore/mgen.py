@@ -106,6 +106,10 @@ def main(argv=None):
           f'{info["scritture_padrone"]}; registri per core max {max(reg.values())}')
     if info.get('sposta'):
         print(f'spostamento di alberi (voce C): {dict((x, y) for x, y in info["sposta"].items() if x != "core_dividi")}')
+    if info.get('riparto_registri'):
+        rr = info['riparto_registri']
+        print(f'riparto dei registri: giri {rr["giri"]}, candidati {rr["candidati"]}, istruzioni {rr["istruzioni"]}, '
+              f'prima {rr["prima"]}, dopo {rr["dopo"]}')
     if info.get('lut'):
         print(f'LUT (C5): {info["lut"]}')
     print(f'file del programma: {byte} byte (JSON + binario), riletto con da_file')

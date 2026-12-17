@@ -93,7 +93,7 @@ programma nel repo.
   programma. La corsa del 64 core con F = 8 e k 80 (640 core, 2.298 operazioni per core, come lr10 a 266 core per
   FPGA), con catene e spostamento, si ferma con `ErroreCalendario "core 28: 2604 registri, più di 2.048"`
   (`risultati/t8-64core-k80.txt`, MISURATO il 17/12). Il salvataggio dei registri in memoria locale è nel piano
-  (`PROGETTO-fase2.md` T3 passo 5) ma non è scritto nel compilatore (`calendario.py` si ferma con l'errore). È lavoro
+  (`PROGETTO-fase2.md` T3 passo 5) ma non è scritto nel compilatore (`calendario.py` si ferma con l'errore; il passo che lo affronta è il riparto dei lettori di valori fissi, `REGISTRI.md` e `compilatore/registri.py`, 17/12). È lavoro
   della fase 2, non voce C; aggiunge letture e scritture in memoria, quindi può alzare R proprio al carico di lr10.
   Anche il tetto di 4.096 istruzioni per core (`compila.py` P_MAX) potrebbe non bastare a quel carico: due stime di
   revisori fatte prima delle catene non sono d'accordo (4.290-5.112 istruzioni sul core più carico a 256-266 core per

@@ -260,6 +260,9 @@ def main(argv=None):
         u, ns = fase1(a.cicli)
         print(f'test_compila_fpga: casi della fase 1 con F = 2, 4 e 8: {u} compilazioni uguali all\'interprete, '
               f'{len(ns)} che non stanno: {ns}')
+        # REGISTRI.md §2 punto 7: le stesse 3 di prima (risultati/catene-mux.txt riga 13), ora fermate dal riparto
+        assert [(n, F, k) for n, F, k, _m in ns] == [('F_LARGO', 2, 2), ('F_LARGO', 4, 1), ('F_LARGO', 8, 1)], ns
+        assert all('riparto dei registri' in m for *_x, m in ns), ns
     return 0
 
 

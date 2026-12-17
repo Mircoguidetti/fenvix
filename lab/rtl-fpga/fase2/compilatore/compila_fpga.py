@@ -289,5 +289,7 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
             'istruzioni': {(p, c): len(x) for (p, c), x in prog.items()},
             'secondi': {'anticipa': t1 - t0, 'dividi': t2 - t1, 'compila': t3 - t2},
             'sposta': spostate,
+            'riparto_registri': {p: r[2]['riparto_registri'] for p, r in enumerate(risultati)
+                                 if r and 'riparto_registri' in r[2]},     # REGISTRI.md §2 punto 8
             'fnx': g}                                       # il FNX-IR compilato (letture anticipate), riferimento delle prove
     return doc, prog, info

@@ -186,3 +186,47 @@ Tutte gratis.
 | review completa + revisore esterno, giri di correzione | 2 | come T6 e voce C |
 | **Totale** | **16,5** | |
 Se il lavoro finisce sotto 8 h o sopra 33 h, si rilegge tutto da capo (regola del progetto).
+
+## 6. Cambi durante il codice (17/12, da rileggere nella review del codice)
+1. **Uscite nel guadagno.** Il guadagno conta anche le uscite del chip scritte dal candidato e lette da nessun altro
+   nodo del core (vivono fino alla fine del Vcycle, come un valore fisso) e il core d'arrivo le conta fra quello che
+   riceve. Misura che l'ha chiesto: caso (c), 2.200 `xor` con un'uscita ciascuno, guadagno vero 2 per lettore; senza
+   questo conto il core 0 scendeva solo a 2.202 stimati e non si riparava. Contare tutti i temporanei invece (prova
+   fatta) faceva rimbalzare gli spostamenti fra due core nel caso (d), perché i temporanei corti di un albero non
+   contano davvero: tolto.
+2. **Esiti attesi aggiornati con le misure:** (e) sposta 1.209 nodi (ne servono 1.208, ognuno ne toglie 2; prima del
+   punto 5 qui sotto li spostava tutti e 2.200), VCPL 4.413 → 1.995; (j) 1 giro;
+   (h) "giro 8 senza spostamenti" con 8 giri (prima del punto 5 "giro 2"), e il tetto dei giri si prova con `giri_max=1` ("dopo 1 giri"): con il
+   conto nuovo nessun caso semplice arriva a 3 giri; (k) sul caso (c) il conto stimato finale è fra 1.982 e 1.983 (ogni
+   lettore toglie 2).
+3. **(d) con la divisione fra FPGA fissata** (`dividi_fpga(..., fissa=...)`): albero e catene nella FPGA 0, un
+   registro piccolo nella FPGA 1, così la FPGA riparata è la più lenta e `sposta_piu_lente` la ricontrolla.
+4. **Limite trovato, non nel piano (MISURATO):** con F > 1 la FPGA 0 tiene tutti gli ingressi del chip
+   (`compila_fpga.pezzo`, "rilievo 4"), e `calendario` mette gli ingressi che nessuno nella FPGA legge nel primo core
+   usato. Con l'albero nella FPGA 1 (divisione di KaHyPar sullo stesso circuito) il core 0 della FPGA 0 ha 2.502
+   registri, 2.500 dei quali ingressi non letti: il riparto non li può spostare (non hanno lettori) e si ferma dopo 8
+   giri. Non è la causa del Rocket (core 28 con 2.049 ingressi letti, `registri-k80.txt`), ma lo diventa per un chip
+   con migliaia di ingressi di primo livello. Correzione possibile (non fatta, chiede la sua plan-eng-review):
+   tenere nella FPGA 0 solo gli ingressi che nessuna FPGA legge.
+5. **Valori `next` nel conto (MISURATO).** Il valore `next` di una parola di stato vive dalla sua scrittura fino alla
+   `scrivi` alla fine del Vcycle (`calendario._alloca`, `fine_lettura` del nodo `scrivi`), come un'uscita. Caso nuovo
+   (m) `scrive_stato` (registri con `next = i xor q`, letti da altri nodi): senza contarlo un core d'arrivo stimato a
+   1.984 ne aveva 2.718 e il riparto si fermava al giro 4. Ora guadagno e core d'arrivo contano anche i `next` scritti
+   dal candidato e letti da nessun altro nodo del core (`lunghi = uscite | next`); sul caso (m) a k 8 la stima dei
+   core d'arrivo è uguale al vero (1.101 in tutti e 8, prima della versione finale del caso).
+6. **Tre guasti non presi alla prima corsa dei 16** ("guadagno contato male", "padrone ignorato nel core d'arrivo",
+   "memoria spostata") e uno perso dopo il punto 5 ("parole di stato non contate nel guadagno"): regola del piano,
+   si aggiungono casi finché ogni guasto è preso. Casi nuovi in `test_registri.py`: (l) 300 lettori di ingressi
+   condivisi da 24 che non si spostano prima dei lettori singoli; (m) chi scrive il `next` senza leggere la parola,
+   k 8: si spostano solo gli `xor` e il conto stimato di ogni core d'arrivo non è sotto il vero (chiave nuova
+   `info['riparto_registri']['stima_arrivo']`); (n) memoria con 40 porte di scrittura (il guadagno più alto del core)
+   che resta ferma; (o) (e) più 300 `xor` su ingressi condivisi da due: si spostano gli `add` che scrivono il `next`.
+   Esito: 16 guasti, tutti presi (MISURATO, `test_guasti_registri.py`).
+7. **Casi del §2 punto 7 (MISURATO):** F_LARGO in `test_compila_fase1.py` non sta nelle stesse 11 combinazioni di
+   prima (cambia il motivo: riparto senza spostamenti o dopo 8 giri; k 16 L 1 ora sui programmi oltre 4.096
+   parole); in `test_compila_fpga.py --fase1` le stesse 3 (F 2 k 2, F 4 k 1, F 8 k 1), fermate dal riparto. Tutte e due
+   le liste ora hanno un'asserzione. F_LARGO ha registri pieni di temporanei che il riparto non conta: resta alla voce E.
+8. **Prove più strette dopo il revisore esterno (MISURATO):** casi (p) margine del core d'arrivo con k 2, (q) uscite
+   lette da altri nodi, (r) k 64 e arrivo entro V salti; in ogni caso riparato a mano si controllano giri, salti,
+   margine d'arrivo e istruzioni spostate, e nei casi di lettori semplici i conti stimati contro il vero. 22 guasti,
+   tutti presi (`gstack/28-review-registri.md`).

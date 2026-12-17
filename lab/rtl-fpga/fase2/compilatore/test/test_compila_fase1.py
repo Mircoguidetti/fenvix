@@ -77,6 +77,11 @@ def main():
           f'{len(non_stanno)} che non stanno in k core: {non_stanno}; C5a: {alberi_tot} alberi in {con_alberi} casi; '
           f'C5: {con_lut} compilazioni con LUT, {coni_tot} coni fusi')
     assert coni_tot > 0, 'C5: nessun cono fuso nei casi della fase 1'
+    # REGISTRI.md §2 punto 7: con il riparto dei registri F_LARGO resta fuori con le stesse 11 combinazioni del commit
+    # cbcccf9 (risultati/compilatore.txt righe 163-172); cambia il motivo (riparto senza spostamenti o dopo 8 giri;
+    # k 16 L 1 ora sui programmi oltre 4.096 parole); un cambio della lista si vede qui
+    attesi = [('F_LARGO', k, L) for k in (1, 2, 4, 8, 16) for L in (1, 14)] + [('F_LARGO', 32, 14)]
+    assert non_stanno == attesi, f'combinazioni che non stanno cambiate: {non_stanno}'
 
 
 if __name__ == '__main__':

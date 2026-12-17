@@ -3,8 +3,10 @@ import sys, collections, heapq
 import os; Q=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[os.path.join(Q,'..',d) for d in ('compilatore','motore','../fase1/fnxir','analisi')]
 import calendario, compila_fpga, fnx, limite_calendario as LC
 orig = calendario.pianifica
-def piano(W, div, L, esporta=None):
-    P = orig(W, div, L, esporta)
+def piano(W, div, L, esporta=None, solo_conto=False):
+    P = orig(W, div, L, esporta, solo_conto=solo_conto)
+    if solo_conto:                  # conto dei registri del riparto (compilatore/registri.py): niente analisi
+        return P
     cam, car, core, quale = LC.limiti(P.nodi, L)
     nodi=[z for z in P.nodi if z.core==quale]
     tipi=collections.Counter(z.tipo for z in nodi)
