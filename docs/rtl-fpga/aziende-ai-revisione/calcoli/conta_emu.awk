@@ -16,3 +16,6 @@ END {
 END { }
 FNR>1 && $6=="N" && $1 !~ /big tech/ { nN++; if ($8 ~ /VCS|Xcelium|Questa|Cadence/) nc++; if ($11=="1"||$11=="si") nu++ }
 END { printf "gruppo N: %d; simulatore commerciale %d; UVM %d\n", nN, nc, nu }
+FNR>1 && $1 !~ /big tech/ && $9=="1" { coc++ }
+FNR>1 && $1 !~ /big tech/ && $10=="1" { f=tolower($3); if (f ~ /^seed/ || f ~ /^series a/ || f ~ /^series b/) vp++ }
+END { printf "cocotb: %d; Verilator fra seed/A/B: %d\n", coc, vp }

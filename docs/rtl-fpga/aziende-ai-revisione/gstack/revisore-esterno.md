@@ -21,3 +21,11 @@
   Corretti tutti.
 - Controllato e giusto: tutti i programmi (diff vuoto), Fisher rifatto (0,4823), numeri del testo, fatti del repo,
   7 citazioni web nuove (Fractile, Rebellions, Ampere, DeepX, d-Matrix, Syntiant, EdgeCortix).
+
+## Giro 3 (17/12/2026, revisore nuovo)
+**PULITO**: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO.
+- BASSO: "circa 185 = 169 + 18 meno AWS e Sapeon": AWS non è fra le 18 (è già nel censimento); il totale è 186.
+  Corretto.
+- Controllato e giusto: 12 programmi (diff vuoto), censimento, tabella §3.2, gruppo N, seed/A/B, Fisher, pareggio,
+  fatti del repo, 8 citazioni web nuove (Electronic Design, TechNode, Axelera, SiMa.ai, Tensordyne, Eliyan, Enflame,
+  Black Sesame).

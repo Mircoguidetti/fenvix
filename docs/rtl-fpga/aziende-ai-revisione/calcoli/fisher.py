@@ -1,5 +1,5 @@
 """Fisher esatto a due code: le 13 di Mirco (11 nominano l'emulatore su 13 con dati) contro le 79 nuove (34 su 48).
-Uso: python3 -I fisher.py. Secondo modo: scipy non installato; il conto e' rifatto dal revisore esterno a parte."""
+Uso: python3 -I fisher.py. Secondo modo: fisher.awk (stessa somma con log-fattoriali)."""
 from math import comb
 def fisher(a, b, c, d):
     n = a + b + c + d; r1 = a + b; c1 = a + c
