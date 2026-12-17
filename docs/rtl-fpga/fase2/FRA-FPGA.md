@@ -299,3 +299,6 @@ F = 1: nessun cambio di comportamento (X1 non si applica; `esporta` vuoto). Tutt
   di `CATENE-MUX.md` torna necessario (vedi il suo "Stato" del 17/12).
 - **Dopo le catene ad albero (17/12, MISURATO, `risultati/catene-mux.txt`):** F = 8, k 256: VCPL 4.193 -> 3.394; la
   FPGA con `mem/srams/mem` resta la più lenta (3.394, cammino 104), le altre 2.521-2.734 (cammino 93, 114 sulla FPGA 6).
+- **Dopo lo spostamento di alberi (voce C, 17/12, MISURATO, `risultati/sposta-64core-cpp.txt`, SPOSTA.md §4):**
+  3.394 -> 2.927; la FPGA 3 resta la più lenta, le altre uguali; modello C++ uguale all'interprete per 300 cicli,
+  5,2 Vcycle/s con l'hash e 8,0 senza (una corsa sola).

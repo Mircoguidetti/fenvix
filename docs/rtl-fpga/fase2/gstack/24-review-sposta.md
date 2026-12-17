@@ -49,3 +49,22 @@ Ha applicato a mano i guasti nuovi e cambiati: presi dalle prove, non da errori 
 esattamente 2 FPGA tenute contro la soglia 2 (deterministica, seme 7).
 
 Esito: review gstack completa (10 specialisti + casi limite) e 2 giri di revisore esterno, ultimo PULITO.
+
+## Misure del codice vero (review gstack sui file prodotti + revisore esterno)
+Dispatching 3 specialists: testing, maintainability, cross-cutting, più l'audit dei casi limite (diff di soli
+documenti e risultati, sotto 200 righe: gli specialisti del codice non si applicano; *deciso da Claude, da rivedere*).
+Rilievi: testing 2 CRITICAL (rapporto col cammino esteso a F 2 senza dato; −0,8% confrontato con il −14,2% di una
+FPGA sola) e 3 INFORMATIONAL; maintainability 6 INFORMATIONAL (intestazione e "Prossimo passo" vecchi, base dei tempi
+non citata, F 2/8 del Rocket piccolo mancanti); cross-cutting 7 INFORMATIONAL (NUMERI.md e FRA-FPGA.md col 3.394, causa
+del −0,8% non provata, calo di Vcycle/s non spiegato); casi limite 2 INFORMATIONAL (istruzioni per Vcycle "uguali" ma
++339; file grezzi senza comando e sha). Tutti corretti; misurati in più il Rocket piccolo F 2/8 e il Rocket grande F 8
+k 8 (−14,2% sul chip intero, due FPGA spostate).
+
+Revisore esterno, giro 1 (misure e controllo da capo delle voci del §4, perché il lavoro è finito molto prima della
+stima): PULITO, 2 MEDIO (intestazione non aggiornata al Rocket piccolo; la prova "passo oltre P_MAX" non provava
+niente) e 4 BASSO (frase su k non misurata; determinismo su un caso senza passi; file dei guasti sbagliato nel §4;
+`applicato` falso con F > 1). Nessuna voce del §4 mancante nel codice. Corretti.
+Giro 2: NON PULITO, 1 ALTO: la prova nuova di `applicato` con F > 1 non prendeva l'errore (nessun caso esercitato).
+Corretto con una prova deterministica su `sposta_piu_lente` e un guasto nuovo.
+Giro 3: PULITO, 0 rilievi (ha tolto la riga in una copia: la prova fallisce; copia intatta: passa).
+Guasti: 15 su 15 presi (test_guasti_sposta.py, ultima corsa).

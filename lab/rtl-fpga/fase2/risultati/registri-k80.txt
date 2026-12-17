@@ -1,0 +1,18 @@
+# T3 passo 5, misura prima del piano (17/12/2026, MISURATO): di che cosa sono fatti i registri dei core più carichi, 64 core F 8 k 80 (carico di lr10)
+# comando: ulimit -v 13000000; analisi/registri.py /tmp/c0/64/rocket.fnx 8 80 (compilatore al commit fba3cd5, non modificato; script corretto dopo il giro 1 del piano: stesso conto di calendario._registri, 2604 come il compilatore)
+# /tmp/c0/64/rocket.fnx (sha cc58e7341675cf68), F 8, k 80 per FPGA
+ErroreCalendario: core 28: 2604 registri, più di 2.048; 749 s; chiamate a pianifica misurate 1 (con F > 1 una per FPGA; i passi dello spostamento ne aggiungono)
+per chiamata a pianifica (colonna FPGA: numero della chiamata), i core con più registri (oggi = fissi + picco dei temporanei):
+  FPGA core  oggi  stato costanti ingressi  temporanei  con-buchi  valori-scritti
+     0   28  2604    188       29     2049         338       2602            3241
+     0   51  1169     42       58      459         610       1169            3451
+     0   23  1026     26      185      324         491       1016            3444
+     0   50  1022     52      117      551         302       1017            3469
+     0    9   922    123      186        1         612        893            3292
+     0   18   905     14       44      520         327        905            3300
+     0   37   867    115      180        6         566        852            3429
+     0   63   863    371       14        1         477        820            3068
+     0   27   853    374       58        1         420        719            3139
+     0   45   847    333       29        3         482        797            3190
+  FPGA 0: core sopra 2.048 oggi 1, con i buchi 1, su 80
+  FPGA 0: ingressi del pezzo 3766 (4693 parole); il core 28 legge parole di 2049 ingressi, i primi [('reset', 1), ('x:ldut/mbus/coupler_to_memory_controller_port_named_axi4/tl2axi4/count', 1), ('x:ldut/mbus/coupler_to_memory_controller_port_named_axi4/tl2axi4/count_1', 1), ('x:ldut/mbus/coupler_to_memory_controller_port_named_axi4/tl2axi4/count_2', 1), ('x:ldut/mbus/coupler_to_memory_controller_port_named_axi4/tl2axi4/count_3', 1), ('x:ldut/mbus/coupler_to_memory_controller_port_named_axi4/tl2axi4/count_4', 1), ('x:ldut/mbus/coupler_to_memory_controller_port_named_axi4/tl2axi4/count_5', 1), ('x:ldut/mbus/coupler_to_memory_controller_port_named_axi4/tl2axi4/count_6', 1)]

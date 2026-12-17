@@ -1,0 +1,8 @@
+compilazione nostra 2202 s, Verilator 9.27 kHz, noi 27.8 kHz: pareggio 25.4 milioni di cicli = 46 min di Verilator
+compilazione nostra 2202 s, Verilator 9.27 kHz, noi 13.9 kHz: pareggio 50.8 milioni di cicli = 91 min di Verilator
+compilazione nostra 2202 s, Verilator 12.52 kHz, noi 37.56 kHz: pareggio 34.3 milioni di cicli = 46 min di Verilator
+compilazione nostra 2202 s, Verilator 12.52 kHz, noi 18.78 kHz: pareggio 68.5 milioni di cicli = 91 min di Verilator
+compilazione nostra 2711 s, Verilator 9.27 kHz, noi 27.8 kHz: pareggio 32.5 milioni di cicli = 58 min di Verilator
+compilazione nostra 2711 s, Verilator 9.27 kHz, noi 13.9 kHz: pareggio 65.0 milioni di cicli = 117 min di Verilator
+compilazione nostra 2711 s, Verilator 12.52 kHz, noi 37.56 kHz: pareggio 43.8 milioni di cicli = 58 min di Verilator
+compilazione nostra 2711 s, Verilator 12.52 kHz, noi 18.78 kHz: pareggio 87.7 milioni di cicli = 117 min di Verilator

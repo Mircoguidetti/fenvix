@@ -1,0 +1,6 @@
+== g_new F 8 k 8 
+# /tmp/esterno2/g_new.fnx (sha 1a8dfeee7b60d3bd)
+F=8, alfa 1.0: k 8, VCPL 2083 (per FPGA [2043, 1361, 2083, 1993, 1217, 1459, 1216, 1066]); operazioni 32565, con le letture anticipate 33833 (69 letture anticipate su 95); per FPGA [6483, 6029, 6653, 8262, 4677, 5583, 5670, 3931], totale 47288 = 1.452 x il chip; vertice più grande 2792; km1 16957; divisione kahypar; parole scambiate 3491, coppia più carica [((1, 3), 402)]; spostate [(2, 2427, 2083, True), (3, 2375, 1993, True)]; tempi {anticipa: 1 s, dividi: 8 s, compila: 18 s}; in tutto 27 s, picco 182 MiB
+== g_new F 8 k 8 --senza-sposta
+# /tmp/esterno2/g_new.fnx (sha 1a8dfeee7b60d3bd)
+F=8, alfa 1.0: k 8, VCPL 2427 (per FPGA [2043, 1361, 2427, 2375, 1217, 1459, 1216, 1066]); operazioni 32565, con le letture anticipate 33833 (69 letture anticipate su 95); per FPGA [6483, 6029, 6653, 8262, 4677, 5583, 5670, 3931], totale 47288 = 1.452 x il chip; vertice più grande 2792; km1 16957; divisione kahypar; parole scambiate 3491, coppia più carica [((1, 3), 402)]; spostate []; tempi {anticipa: 1 s, dividi: 8 s, compila: 13 s}; in tutto 21 s, picco 163 MiB

@@ -241,8 +241,11 @@ def prova_determinismo_e_bordi():
     r = random.Random(9)
     f = albero(r, 128)
     W = T.LEG.legalizza(f)
-    a = spostando(W, sbilanciata(W, 8))
-    b = spostando(W, sbilanciata(W, 8))
+    fg = albero(random.Random(0), 300, w=32, somme=True)   # un caso in cui lo spostamento tiene dei passi
+    Wg = T.LEG.legalizza(fg)
+    a = spostando(Wg, sbilanciata(Wg, 8))
+    b = spostando(Wg, sbilanciata(Wg, 8))
+    assert a[2]['sposta']['passi_tenuti'] > 0, a[2]['sposta']
     assert a[0] == b[0] and a[1] == b[1], 'due spostamenti dello stesso circuito danno programmi diversi'
     # k = 1: nessun core di arrivo, nessun passo
     doc, prog, info = COMP.compila(W, k=1, L=14, tab=T.TAB, lut=False)
@@ -269,16 +272,22 @@ def prova_determinismo_e_bordi():
         div2, ris, inf = SP_.sposta(W, div0, prova, errori=(compila.ErroreCompila, compila.ErroreCalendario))
         assert inf['passi_buttati'] == 1 and inf['passi_tenuti'] == 0 and 'finto' in inf['errore'], inf
         assert div2 is div0 and ris[2]['vcpl'] == inf['vcpl_prima'] == inf['vcpl_dopo']
-    # P_MAX piccolo: nessun programma oltre, anche dopo lo spostamento
-    div0 = sbilanciata(W, 8)
-    lungo = max(compila._compila_divisione(W, div0, 14, T.TAB, None)[2]['istruzioni'].values())
-    vecchio_pmax = compila.P_MAX
-    compila.P_MAX = lungo
+    # un passo oltre P_MAX si butta, con il controllo vero di `_compila_divisione`: P_MAX si abbassa dopo la prova
+    # della divisione di partenza (sul caso grande i passi tengono e accorciano i programmi: 611 -> 423 parole)
+    div0 = sbilanciata(Wg, 8)
+    vecchio_pmax, chiamate = compila.P_MAX, []
+
+    def prova_corta(d):
+        chiamate.append(d)
+        if len(chiamate) == 2:
+            compila.P_MAX = 300
+        return compila._compila_divisione(Wg, d, 14, T.TAB, None, con_piano=True)
     try:
-        _doc, _prog, info = spostando(W, div0)
+        div2, ris, inf = SP_.sposta(Wg, div0, prova_corta, errori=(compila.ErroreCompila, compila.ErroreCalendario))
     finally:
         compila.P_MAX = vecchio_pmax
-    assert max(info['istruzioni'].values()) <= lungo
+    assert inf['passi_tenuti'] == 0 and inf['passi_buttati'] == 1 and 'programmi oltre 300' in inf['errore'], inf
+    assert div2 is div0 and ris[2]['vcpl'] == inf['vcpl_prima'] == inf['vcpl_dopo']
     # V = 0 non si usa (regola di fermata misurata solo con V > 0)
     try:
         SP_.sposta(W, div0, lambda d: None, V=0)
@@ -316,6 +325,7 @@ def prova_fpga(n=12):
             assert primo[1]['vcpl_prima'] == max(prima), (info['sposta'], info['vcpl_fpga'])
             for j, (_p, s, t) in enumerate(info['sposta']):    # tenuta solo se scende; dopo una non tenuta ci si ferma
                 assert t == (s['vcpl_dopo'] < s['vcpl_prima']) and (t or j == len(info['sposta']) - 1), info['sposta']
+                assert s['applicato'] == t, info['sposta']           # applicato dice se è il risultato unito
     finally:
         compila.compila_spostando = vera
     r = random.Random(7)
@@ -343,6 +353,15 @@ def prova_fpga(n=12):
         pass
     else:
         raise AssertionError('divisione rifatta diversa accettata')
+    # passi tenuti solo sul minimo di Jackson (VCPL uguale): la FPGA non si tiene e `applicato` deve dire False
+    def jackson_solo(W_, **kw):
+        doc, prog, info = COMP.compila(W_, **kw)
+        info['sposta'] = dict(info['sposta'], passi_tenuti=1, applicato=True)
+        info['vcpl'] = ris[0][2]['vcpl']
+        return doc, prog, info
+    ris = [COMP.compila(W, k=4, L=14, tab=T.TAB, lut=False, sposta=False)]
+    sp = TCF.CF.sposta_piu_lente([(W, None)], ris, 4, 14, T.TAB, False, compila_=jackson_solo)
+    assert len(sp) == 1 and sp[0][2] is False and sp[0][1]['applicato'] is False, sp
     print(f'test_sposta: F > 1 su {n} circuiti, spostamenti al più quante le FPGA (la scansione non sposta); '
           f'{tenute} FPGA spostate e tenute su 4 alberi grandi, uguali all\'interprete')
 

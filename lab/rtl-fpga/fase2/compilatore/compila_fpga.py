@@ -173,6 +173,7 @@ def sposta_piu_lente(Ws, risultati, k, L, tab, lut, compila_=None):
         if r2[2]['sposta']['core_dividi'] != prima['div'].core or r2[2]['km1'] != prima['km1']:
             raise ErroreCompilaFpga(f'FPGA {p}: la divisione rifatta per lo spostamento non è quella della scansione')
         tenuto = r2[2]['vcpl'] < prima['vcpl']
+        r2[2]['sposta']['applicato'] = tenuto              # passi tenuti solo sul minimo di Jackson: non applicati
         spostate.append((p, r2[2]['sposta'], tenuto))
         if not tenuto:
             return spostate
