@@ -1,23 +1,26 @@
-costo 8 FPGA 1.1071
+costo 8 FPGA 1.1071 (somma/chip 1.0767, max/media 1.0282)
 core 2+1: 266 / 320; 1+1: 400 / 480; BRAM 420 / 504; LUT 2392; DSP 9024
 porte/op lr10 x86_per_op_64core 4.09
 porte/op lr10 x86_per_op_grande 4.86
 porte/op lr2 x86_per_op_64core 3.73
 porte/op lr2 x86_per_op_grande 4.42
 conto diretto lr2: 9.83; x86 lr2 / x86 grande 2.22
-carico rocket128 2825 si tetto 2873
+carico rocket128 2825 si tetto 2873 (ist/op 1.384, max/media 1.030)
 carico grande 2035 si
 carico piccolo 1560 si
-carico gem_piccolo 1902 si tetto 2581
+carico gem_piccolo 1902 si tetto 2581 (ist/op 1.436, max/media 1.105)
 carico gem_piccolo_no 2092 no
-carico gem_serie 1539 si tetto 2137
+carico gem_serie 1539 si tetto 2137 (ist/op 1.763, max/media 1.088)
 carico gem_serie_no 1710 no
 carico r64 718 si
 carico r64_no 2298 no
+tetto 8 FPGA dal 64 core 2277
+core in piu: 22830 dopo C0, 23530 prima; registri 4.25 KiB
+lr10 operazioni 4115756-4885496
 per core: nostri 22982; lr10 42430-50366 (1.85-2.19 volte)
-cap r64 C 266: 1 FPGA 191039 (0.71-0.93 M porte, 8 core); 8 FPGA 1380508 (5.1-6.7 M porte, 60 core, 27-33 core lr10)
-cap r64 C 320: 1 FPGA 229821 (0.86-1.12 M porte, 10 core); 8 FPGA 1660761 (6.2-8.1 M porte, 72 core, 33-39 core lr10)
-cap r64 C 398: 1 FPGA 285840 (1.07-1.39 M porte, 12 core); 8 FPGA 2065572 (7.7-10.0 M porte, 90 core, 41-49 core lr10)
+8 FPGA diretto C 266: provato 1528309, limite 4890590 (18.2-23.8 M porte, 213 core), tetto8 4845166 (18.1-23.5 M porte, 211 core, 96-114 lr10)
+8 FPGA diretto C 320: provato 1838568, limite 5883416 (21.9-28.6 M porte, 256 core), tetto8 5828771 (21.7-28.3 M porte, 254 core, 116-137 lr10)
+8 FPGA diretto C 398: provato 2286718, limite 7317499 (27.3-35.6 M porte, 318 core), tetto8 7249534 (27.0-35.2 M porte, 315 core, 144-171 lr10)
 cap gem_serie C 266: 1 FPGA 409457 (1.53-1.99 M porte, 18 core); 8 FPGA 2958871 (11.0-14.4 M porte, 129 core, 59-70 core lr10)
 cap gem_serie C 320: 1 FPGA 492580 (1.84-2.39 M porte, 21 core); 8 FPGA 3559545 (13.3-17.3 M porte, 155 core, 71-84 core lr10)
 cap gem_serie C 398: 1 FPGA 612646 (2.28-2.98 M porte, 27 core); 8 FPGA 4427184 (16.5-21.5 M porte, 193 core, 88-104 core lr10)

@@ -72,13 +72,21 @@ def main():
     w(f"  costo delle 8 FPGA (64 core): operazioni messe / operazioni del chip {costo8:.4f}, "
       f"FPGA piu carica / media {sbil8:.4f}, insieme {f8:.4f} (MISURATO); in piu del {(f8 - 1) * 100:.1f}%")
 
+    # tetto del programma a 8 FPGA dal 64 core: parole del core piu pieno a 718 operazioni per core, scalate (lineare)
+    tetto8 = v["p_max"] * car["r64"] / v["r64_parole_core_max"]
+    w(f"  tetto della memoria di programma a 8 FPGA dal 64 core: {v['p_max']:.0f} x {car['r64']:.1f} / "
+      f"{v['r64_parole_core_max']:.0f} = {tetto8:.0f} operazioni del chip per core (STIMATO, lineare)")
+    # livelli: (nome, carico, base). base 8 = carico gia in operazioni del chip su 8 FPGA (costo dentro);
+    # base 1 = carico misurato a 1 FPGA: su 8 FPGA si divide per il costo f8.
     livelli = [
-        ("A provato su 8 FPGA (64 core, k 256)", car["r64"]),
-        ("B1 oggi, Gemmini 16x16 (k 80)", car["gem_serie"]),
-        ("B2 oggi, Gemmini 8x8 (k 44)", car["gem_piccolo"]),
-        ("B3 oggi, Rocket grande bus 128 (k 12)", car["rocket128"]),
-        ("C1 tetto programma, Gemmini 16x16", c["gem_serie"]["tetto"]),
-        ("C2 tetto programma, Rocket bus 128", c["rocket128"]["tetto"]),
+        ("A provato su 8 FPGA (64 core, k 256)", car["r64"], 8),
+        ("L limite di oggi a 8 FPGA (64 core k 80 si ferma)", car["r64_no"], 8),
+        ("B1 dopo salvataggio registri, Gemmini 16x16 (k 80 a 1 FPGA)", car["gem_serie"], 1),
+        ("B2 dopo salvataggio registri, Gemmini 8x8 (k 44 a 1 FPGA)", car["gem_piccolo"], 1),
+        ("B3 dopo salvataggio registri, Rocket bus 128 (k 12 a 1 FPGA)", car["rocket128"], 1),
+        ("C1 tetto programma, Gemmini 16x16 (da 1 FPGA)", c["gem_serie"]["tetto"], 1),
+        ("C2 tetto programma, Rocket bus 128 (da 1 FPGA)", c["rocket128"]["tetto"], 1),
+        ("C3 tetto programma, Rocket 64 core (da 8 FPGA)", tetto8, 8),
     ]
 
     # 3. porte per operazione
@@ -115,18 +123,30 @@ def main():
     w("## 5. Capacita (STIMATO; la riga A a 256 core e MISURATA)")
     w("  livello | core/FPGA | carico | ops 1 FPGA | porte 1 FPGA | core nostri 1 FPGA | ops 8 FPGA | porte 8 FPGA | core nostri 8 | core lr10 8")
     tab = []
-    for nome, carico in livelli:
+    for nome, carico, base in livelli:
         for C in core_casi:
-            o1 = C * carico
-            o8 = v["fpga"] * C * carico / f8
+            o8 = v["fpga"] * C * carico / (f8 if base == 1 else 1)
+            if base == 1:   # carico misurato a 1 FPGA: vale per 1 FPGA cosi com'e
+                o1 = C * carico
+                uno = f"{o1:,.0f} | {o1 * g_min / 1e6:.2f}-{o1 * g_max / 1e6:.2f} M | {o1 / per_core_64:.0f}"
+            else:           # carico misurato a 8 FPGA: per 1 FPGA non si usa
+                o1 = None
+                uno = "- | - | -"
             tab.append((nome, C, o1, o8))
-            w(f"  {nome} | {C} | {carico:.0f} | {o1:,.0f} | {o1 * g_min / 1e6:.2f}-{o1 * g_max / 1e6:.2f} M | {o1 / per_core_64:.0f} | "
+            w(f"  {nome} | {C} | {carico:.0f} | {uno} | "
               f"{o8:,.0f} | {o8 * g_min / 1e6:.1f}-{o8 * g_max / 1e6:.1f} M | {o8 / per_core_64:.0f} | "
               f"{o8 / lr10_pc[1]:.0f}-{o8 / lr10_pc[0]:.0f}")
     r64 = v["r64_dopo_c0"]
     w(f"  riga A a 256 core per FPGA (MISURATA): {r64:,.0f} operazioni, 64 core Rocket, "
       f"{r64 * g_min / 1e6:.1f}-{r64 * g_max / 1e6:.1f} M porte, {r64 / lr10_pc[1]:.0f}-{r64 / lr10_pc[0]:.0f} core lr10")
     t2 = [t for t in tab if t[1] in C2]
+    lim = [t for t in t2 if t[0].startswith("L")]
+    w(f"  limite di oggi a 8 FPGA a {C2} core: sotto {lim[0][3] / 1e6:.2f}-{lim[1][3] / 1e6:.2f} M operazioni, "
+      f"sotto {lim[0][3] * g_min / 1e6:.1f}-{lim[1][3] * g_max / 1e6:.1f} M porte, sotto {lim[0][3] / per_core_64:.0f}-{lim[1][3] / per_core_64:.0f} core nostri")
+    c3 = [t for t in t2 if t[0].startswith("C3")]
+    w(f"  tetto programma a 8 FPGA (C3) a {C2} core: {c3[0][3] / 1e6:.2f}-{c3[1][3] / 1e6:.2f} M operazioni, "
+      f"{c3[0][3] * g_min / 1e6:.1f}-{c3[1][3] * g_max / 1e6:.1f} M porte, {c3[0][3] / per_core_64:.0f}-{c3[1][3] / per_core_64:.0f} core nostri, "
+      f"{c3[0][3] / lr10_pc[1]:.0f}-{c3[1][3] / lr10_pc[0]:.0f} core lr10")
     b = [t for t in t2 if t[0].startswith("B")]
     o1min, o1max = min(t[2] for t in b), max(t[2] for t in b)
     o8min, o8max = min(t[3] for t in b), max(t[3] for t in b)
@@ -135,7 +155,7 @@ def main():
       f"{o1min * g_min / 1e6:.1f}-{o1max * g_max / 1e6:.1f} M porte, {o1min / per_core_64:.0f}-{o1max / per_core_64:.0f} core nostri; "
       f"8 FPGA {o8min / 1e6:.2f}-{o8max / 1e6:.2f} M operazioni, {o8min * g_min / 1e6:.1f}-{o8max * g_max / 1e6:.1f} M porte, "
       f"{o8min / per_core_64:.0f}-{o8max / per_core_64:.0f} core nostri, {o8min / lr10_pc[1]:.0f}-{o8max / lr10_pc[0]:.0f} core lr10")
-    w(f"  massimo con il tetto del programma a {C2} core: {o8tet / 1e6:.2f} M operazioni, {o8tet * g_max / 1e6:.1f} M porte")
+    w(f"  massimo della tabella a {C2} core (tetto C2): {o8tet / 1e6:.2f} M operazioni, {o8tet * g_max / 1e6:.1f} M porte")
 
     # 5b. lr10 al bordo
     w("")
@@ -143,7 +163,8 @@ def main():
     for C in C2:
         s1 = (lr10_ops[0] / (8 * C), lr10_ops[1] / (8 * C))
         s8 = (s1[0] * f8, s1[1] * f8)
-        w(f"  {C} core per FPGA: {s1[0]:.0f}-{s1[1]:.0f} senza il costo delle 8 FPGA, {s8[0]:.0f}-{s8[1]:.0f} con il costo {f8:.3f} "
+        w(f"  {C} core per FPGA: {s1[0]:.0f}-{s1[1]:.0f} operazioni del chip per core (da confrontare con i carichi a 8 FPGA: "
+          f"718 riesce, {car['r64_no']:.0f} si ferma, tetto C3 {tetto8:.0f}); {s8[0]:.0f}-{s8[1]:.0f} con il costo {f8:.3f} "
           f"(da confrontare con i carichi a 1 FPGA)")
 
     # 6. memoria di programma condivisibile
@@ -187,7 +208,7 @@ def main():
       f"solo Gemmini {v['gemmini_serie_ops_gemmini'] * g_min / 1e6:.2f}-{v['gemmini_serie_ops_gemmini'] * g_max / 1e6:.2f} M; "
       f"parte Gemmini / Rocket a 128 bit {v['gemmini_serie_ops_gemmini'] / c['rocket128']['ops']:.2f}")
     pmin, pmax = o8min * g_min, o8tet * g_max
-    w(f"  capacita in porte usata per i rapporti: {pmin / 1e6:.1f} M (minimo livello B) - {pmax / 1e6:.1f} M (tetto del programma)")
+    w(f"  capacita in porte usata per i rapporti: {pmin / 1e6:.1f} M (minimo livello B) - {pmax / 1e6:.1f} M (massimo della tabella)")
     for nome, p in (("SoC 1 miliardo (Samsung, non IA)", v["soc_porte_min"]), ("SoC 2 miliardi (Samsung, non IA)", v["soc_porte_max"]),
                     ("ZeBu Server 5 (un rack)", v["zebu5_porte"])):
         w(f"  {nome}: {p / pmax:.0f}-{p / pmin:.0f} volte la capacita")

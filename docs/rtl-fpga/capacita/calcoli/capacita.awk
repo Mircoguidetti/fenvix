@@ -15,7 +15,7 @@ function fl(x) { return int(x) }
 END {
   Fn = v["fpga"]
   f8 = Fn * v["r64_fpga_max"] / v["r64_dopo_c0"]
-  printf "costo 8 FPGA %.4f\n", f8
+  printf "costo 8 FPGA %.4f (somma/chip %.4f, max/media %.4f)\n", f8, v["r64_somma_fpga"]/v["r64_dopo_c0"], Fn*v["r64_fpga_max"]/v["r64_somma_fpga"]
   up = v["uram_prudenti"]; ut = v["uram_tutte"]
   brt = fl(v["bram36_tutte"] / v["manticore_bram"]); brp = fl(v["bram36_tutte"] * up / ut / v["manticore_bram"])
   printf "core 2+1: %d / %d; 1+1: %d / %d; BRAM %d / %d; LUT %d; DSP %d\n", fl(up/3), fl(ut/3), fl(up/2), fl(ut/2), brp, brt, fl(v["lut_tutte"]/v["manticore_lut"]), fl(v["dsp_tutte"]/v["manticore_dsp"])
@@ -31,21 +31,31 @@ END {
     x = nomi[i]; carico[x] = ops[x] / (F[x] * k[x])
     printf "carico %s %.0f %s", x, carico[x], ok[x]
     # tetto: P / (istruzioni/ops x parole_max x k / istruzioni) = P x ops / (parole_max x k)
-    if (ist[x] > 0) { tetto[x] = v["p_max"] * ops[x] / (pm[x] * k[x]); printf " tetto %.0f", tetto[x] }
+    if (ist[x] > 0) { tetto[x] = v["p_max"] * ops[x] / (pm[x] * k[x]); printf " tetto %.0f (ist/op %.3f, max/media %.3f)", tetto[x], ist[x]/ops[x], pm[x]*k[x]/ist[x] }
     printf "\n"
   }
   pc = v["r64_dopo_c0"] / 64
+  # tetto a 8 FPGA dal 64 core: parole del core piu pieno per operazione del chip per core
+  t8 = v["p_max"] / (v["r64_parole_core_max"] * (F["r64"] * k["r64"]) / ops["r64"])
+  printf "tetto 8 FPGA dal 64 core %.0f\n", t8
+  printf "core in piu: %.0f dopo C0, %.0f prima; registri %.2f KiB\n", (v["r64_dopo_c0"]-v["r1_dopo_c0"])/63, (v["r64_prima_c0"]-v["r1_prima_c0"])/63, v["registri"]*17/8192
+  printf "lr10 operazioni %.0f-%.0f\n", v["lr10_x86"]/v["x86_per_op_grande"], v["lr10_x86"]/v["x86_per_op_64core"]
   ulr = v["lr10_x86"] / v["x86_per_op_grande"]; ulr2 = v["lr10_x86"] / v["x86_per_op_64core"]
   printf "per core: nostri %.0f; lr10 %.0f-%.0f (%.2f-%.2f volte)\n", pc, ulr/v["lr10_core"], ulr2/v["lr10_core"], ulr/v["lr10_core"]/pc, ulr2/v["lr10_core"]/pc
-  split("r64 gem_serie gem_piccolo rocket128 Tgem_serie Trocket128", L, " ")
+  # righe a 8 FPGA gia in operazioni del chip (niente costo): provato, limite, tetto da 8 FPGA
+  for (j = 1; j <= nc; j++) {
+    C = cc[j]
+    printf "8 FPGA diretto C %d: provato %.0f, limite %.0f (%.1f-%.1f M porte, %.0f core), tetto8 %.0f (%.1f-%.1f M porte, %.0f core, %.0f-%.0f lr10)\n", C, Fn*C*carico["r64"], Fn*C*carico["r64_no"], Fn*C*carico["r64_no"]*gmin/1e6, Fn*C*carico["r64_no"]*gmax/1e6, Fn*C*carico["r64_no"]/pc, Fn*C*t8, Fn*C*t8*gmin/1e6, Fn*C*t8*gmax/1e6, Fn*C*t8/pc, Fn*C*t8*v["lr10_core"]/(v["lr10_x86"]/v["x86_per_op_64core"]), Fn*C*t8*v["lr10_core"]/(v["lr10_x86"]/v["x86_per_op_grande"])
+  }
+  split("gem_serie gem_piccolo rocket128 Tgem_serie Trocket128", L, " ")
   bmin1 = 1e18; bmax1 = 0; bmin8 = 1e18; bmax8 = 0; tmax8 = 0
-  for (i = 1; i <= 6; i++) for (j = 1; j <= nc; j++) {
+  for (i = 1; i <= 5; i++) for (j = 1; j <= nc; j++) {
     C = cc[j]; nm = L[i]
     cr = (substr(nm, 1, 1) == "T") ? tetto[substr(nm, 2)] : carico[nm]
     o1 = C * cr; o8 = Fn * C * cr / f8
     printf "cap %s C %d: 1 FPGA %.0f (%.2f-%.2f M porte, %.0f core); 8 FPGA %.0f (%.1f-%.1f M porte, %.0f core, %.0f-%.0f core lr10)\n", nm, C, o1, o1*gmin/1e6, o1*gmax/1e6, o1/pc, o8, o8*gmin/1e6, o8*gmax/1e6, o8/pc, o8*v["lr10_core"]/ulr2, o8*v["lr10_core"]/ulr
     if (C != 398) {
-      if (i >= 2 && i <= 4) { if (o1 < bmin1) bmin1 = o1; if (o1 > bmax1) bmax1 = o1; if (o8 < bmin8) bmin8 = o8; if (o8 > bmax8) bmax8 = o8 }
+      if (i <= 3) { if (o1 < bmin1) bmin1 = o1; if (o1 > bmax1) bmax1 = o1; if (o8 < bmin8) bmin8 = o8; if (o8 > bmax8) bmax8 = o8 }
       if (o8 > tmax8) tmax8 = o8
     }
   }
