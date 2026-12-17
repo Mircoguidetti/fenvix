@@ -260,14 +260,16 @@ fase 5b facoltativa con i numeri della fase 4 in mano. Decisione di Mirco.
   bassi: intervalli di velocità del riassunto presi con criteri diversi, ora tutti su viaggi 0-10 µs; 35,96 µs è in
   PIANO-v3 e NUMERI.md, non in PIANO-v4). Corretti tutti e tre nel testo; nel riassunto cocotb passa da 1,3-2,3× a
   1,25-2,3× (il minimo della tabella con viaggio 10 µs), la tabella non cambia.
-- **Esito: 6 giri; giri 3, 4, 5 e 6 puliti sia per gstack sia per il revisore esterno; giro 2 pulito per il revisore
+- **Esito: 7 giri; giri 3, 4, 5, 6 e 7 puliti sia per gstack sia per il revisore esterno; giro 2 pulito per il revisore
   esterno, non per gstack (1 alto). Rilievi per giro (critici / alti /
-  medi / bassi), gstack + revisore: giro 1 0/5/8/7, giro 2 0/1/6/8, giro 3 0/0/1/4, giro 4 0/0/0/3, giro 5 0/0/0/3, giro 6 0/0/2/3.**
+  medi / bassi), gstack + revisore: giro 1 0/5/8/7, giro 2 0/1/6/8, giro 3 0/0/1/4, giro 4 0/0/0/3, giro 5 0/0/0/3, giro 6 0/0/2/3, giro 7 0/0/0/0.**
 - Giro 6 (rilettura dei bassi del giro 5): gstack `review` (`gstack/06-review-rilettura-finale.md`): PULITO, 1 medio
   (questa riga di esito diceva "giro 2 pulito per tutti e due"), 1 basso ("nessun numero cambia" non era vero per il
   riassunto). Revisore esterno giro 6: PULITO, 1 medio (lo stesso), 2 bassi (lo stesso rimando "sotto" senza seguito;
   lo scenario "solo clock" fuori dall'intervallo cocotb del riassunto, ora detto). Corretti tutti: sono frasi di questa
   cronologia e una mezza riga del riassunto; la rilettura è il giro 7.
+- Giro 7: gstack `review` (`gstack/07-review-giro7.md`): PULITO, 0 rilievi. Revisore esterno giro 7: PULITO, 0 rilievi.
+  Lavoro chiuso.
 
 ## Fonti
 - Annunci: link per riga in `lab/rtl-fpga/testbench-clienti/aziende.csv` (letti il 17/12/2026).
