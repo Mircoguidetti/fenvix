@@ -1,0 +1,27 @@
+# Estratto da https://pricing.us-east-1.amazonaws.com/savingsPlan/v1.0/aws/AWSComputeSavingsPlan/20261217002643/us-east-1/index.json (pubblicato 2026-12-17T00:26:43Z): righe BoxUsage:f2.48xlarge RunInstances (Linux)
+famiglia,durata_anni,pagamento,usd_h
+ComputeSavingsPlans,1,All Upfront,11.6424
+ComputeSavingsPlans,1,No Upfront,12.474
+ComputeSavingsPlans,1,Partial Upfront,11.88
+ComputeSavingsPlans,3,All Upfront,7.7616
+ComputeSavingsPlans,3,No Upfront,8.5536
+ComputeSavingsPlans,3,Partial Upfront,7.92
+EC2InstanceSavingsPlans,1,All Upfront,9.31392
+EC2InstanceSavingsPlans,1,No Upfront,9.9792
+EC2InstanceSavingsPlans,1,Partial Upfront,9.504
+EC2InstanceSavingsPlans,3,All Upfront,5.95584
+EC2InstanceSavingsPlans,3,No Upfront,6.84288
+EC2InstanceSavingsPlans,3,Partial Upfront,6.336
+# stesso file, righe BoxUsage:c7i.16xlarge RunInstances (Linux), per confronto
+c7i.16xlarge ComputeSavingsPlans,1,All Upfront,1.9263
+c7i.16xlarge ComputeSavingsPlans,1,No Upfront,2.06389
+c7i.16xlarge ComputeSavingsPlans,1,Partial Upfront,1.96561
+c7i.16xlarge ComputeSavingsPlans,3,All Upfront,1.25127
+c7i.16xlarge ComputeSavingsPlans,3,No Upfront,1.37895
+c7i.16xlarge ComputeSavingsPlans,3,Partial Upfront,1.2768
+c7i.16xlarge EC2InstanceSavingsPlans,1,All Upfront,1.76329
+c7i.16xlarge EC2InstanceSavingsPlans,1,No Upfront,1.88924
+c7i.16xlarge EC2InstanceSavingsPlans,1,Partial Upfront,1.79928
+c7i.16xlarge EC2InstanceSavingsPlans,3,All Upfront,1.09439
+c7i.16xlarge EC2InstanceSavingsPlans,3,No Upfront,1.25739
+c7i.16xlarge EC2InstanceSavingsPlans,3,Partial Upfront,1.16425

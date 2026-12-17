@@ -1,0 +1,8 @@
+Asia Pacific (Tokyo): 21.3888 USD/h, 2.6736 USD per FPGA-ora
+Asia Pacific (Seoul): 19.0080 USD/h, 2.3760 USD per FPGA-ora
+Asia Pacific (Sydney): 19.0080 USD/h, 2.3760 USD per FPGA-ora
+Canada (Central): 17.4240 USD/h, 2.1780 USD per FPGA-ora
+EU (Frankfurt): 19.8000 USD/h, 2.4750 USD per FPGA-ora
+EU (London): 20.5920 USD/h, 2.5740 USD per FPGA-ora
+US East (N. Virginia): 15.8400 USD/h, 1.9800 USD per FPGA-ora
+US West (Oregon): 15.8400 USD/h, 1.9800 USD per FPGA-ora
