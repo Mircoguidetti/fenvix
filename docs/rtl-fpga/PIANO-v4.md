@@ -69,7 +69,8 @@ Regola: un lavoro aspetta un altro solo se usa la sua uscita. Altrimenti va in p
 | Fase 5, parte gratis | runtime host (fase 4, giorno 44) | $display e $finish passano dal runtime host |
 | Fase 5, prova finale | fine fase 4 | la prova è sul SoC grande sulle 8 FPGA |
 | Giro "corri da solo", parte 1 (fase 4) | regola nell'ISA (padrone dell'ISA, aggiunta del 17/12) | il giro tiene fermi gli ingressi, che l'ISA v1 oggi vieta (§6) |
-| Fase 5b (UVM) | guscio della fase 5 (K1-K2), numeri della fase 4, lavoro sui più clock | UVM gira sul guscio; si decide dopo il numero vero; FNX-IR oggi ha un solo clock |
+| UVM (fase 5, U0 e U3-U5) | guscio della fase 5 (G0-G4, stesso thread) | UVM gira sul guscio; come tutto il motore oggi vale solo per chip con un clock (FNX-IR §1); per i chip con più clock serve prima il lavoro sui più clock (U6, sezione 9 voce 9) |
+| Fase 5b (cocotb, K0-K2) | guscio della fase 5 (G1-G4); per ordine, UVM finita e prova finale della fase 5 | il motivo tecnico è il guscio, che cocotb usa così com'è; il resto è un ordine, non un fatto tecnico: Mirco ha deciso il 17/12/2026 prima UVM e poi cocotb, e dopo la prova finale cocotb non sta né nel margine della fase 5 né sul cammino critico (sezione 6, fase 5b) |
 | Fase 6, riga di comando e CI | sintesi della fase 4 (giorno 63,5) | la riga di comando avvia l'immagine FPGA finale |
 | Fase 6, prova di un estraneo | fine fase 5 | l'estraneo usa i testbench veri |
 | Lavori dello stesso thread | il lavoro prima | un thread fa un lavoro alla volta: per esempio Chipyard aspetta M1 non perché usi FNX-IR, ma perché M1 sblocca la fase 2 e va fatto prima |
@@ -111,14 +112,14 @@ modi (visita ricorsiva in Python, rilassamento avanti e indietro in awk): stesso
 fino al 09/01/2027); quota Standard 15,5 g; sì di Mirco alla fase 2 e alla fase 3: 0,5 g ciascuno, quindi su quei due
 sì ogni giorno di ritardo oltre la mezza giornata sposta la fine di un giorno; sì alla 3a 19,5 g, alla fase 4 10 g,
 alla fase 5 13,5 g, alla fase 6 8 g. Le aggiunte del 17/12 ("corri da solo", cocotb, UVM) non sono in questo
-calendario: il loro effetto è scritto nella fase 5, sotto la tabella di cocotb.
+calendario: il loro effetto è scritto nella fase 5, sotto la tabella del banco del cliente (UVM, poi cocotb).
 
 **Quanti thread insieme:** al massimo 3 thread di costruzione nello stesso momento, in tre periodi: 24-25/12/2026
 (fasi 1, 2, 3a), 02-03/01/2027 (fasi 2, 3a, 3) e 01-03/02/2027 (fasi 3, 4, 5).
 
 ## 5. Organizzazione del lavoro
 
-- **Un thread per fase:** fase 0, 1, 2, 3a, 3, 4, 5, 6, e 5b se Mirco dice sì (sezione 9). Ogni thread lavora solo sulla sua fase. Il thread lo apre il
+- **Un thread per fase:** fase 0, 1, 2, 3a, 3, 4, 5, 6, e 5b (cocotb, dopo UVM: ordine deciso da Mirco il 17/12/2026). Ogni thread lavora solo sulla sua fase. Il thread lo apre il
   coordinatore quando Mirco dà il sì alla fase.
 - **Il coordinatore non scrive ai thread di costruzione.** Mirco parla con ogni thread direttamente. I thread si
   scrivono tra loro solo quando uno aspetta l'altro (tabella 3): chi consegna un traguardo lo dice a chi lo aspetta.
@@ -439,67 +440,87 @@ sopra), da chiedere a Mirco. Con la stima (441,67 € contro 713,80 € di tetto
   riserva, +21 g;
 - E: ultima voce: il prodotto non si ferma per i testbench; si spedisce con B e si continua.
 
-**Aggiunta (sì di Mirco, 17/12/2026): cocotb con il "guscio".** Base: `docs/rtl-fpga/testbench-clienti/STIMA.md` §3.
-Il guscio è un modulo SystemVerilog generato da noi con le stesse porte del chip: a ogni fronte di clock passa gli
-ingressi al motore e prende le uscite via DPI-C. Si compila con Verilator così com'è e cocotb gira con Verilator così
-com'è (nessuno strumento esterno modificato). Lo stesso guscio serve a UVM (fase 5b) ed è lo stesso meccanismo della
-voce D qui sopra: se si attiva D, il guscio è in buona parte dentro D e non si conta due volte. Vale solo per chip con
-un clock, come tutto il motore oggi. Chi lo usa subito: aziende che lavorano già con cocotb (2 su 19 negli annunci
-letti, MISURATO in `STIMA.md` §1).
+**Aggiunta (sì di Mirco, 17/12/2026): il banco del cliente con il "guscio", prima UVM e poi cocotb.** Base:
+`docs/rtl-fpga/testbench-clienti/STIMA.md` §3 e §4. Il guscio è un modulo SystemVerilog generato da noi con le stesse
+porte del chip: a ogni fronte di clock passa gli ingressi al motore e prende le uscite via DPI-C. Si compila con
+Verilator così com'è, e il banco UVM o cocotb del cliente gira con Verilator così com'è (nessuno strumento esterno
+modificato). È lo stesso meccanismo della voce D qui sopra: se si attiva D, il guscio è in buona parte dentro D e non
+si conta due volte. Vale solo per chip con un clock, come tutto il motore oggi (per i chip con più clock: U6 qui
+sotto).
+
+**Ordine (deciso da Mirco il 17/12/2026): prima UVM, in questa fase; poi cocotb, nella fase 5b.** Motivo: UVM è lo
+strumento chiesto da 10 delle 14 aziende di chip IA che non nominano un emulatore, cioè il cliente del piano
+(MISURATO negli annunci, `docs/rtl-fpga/aziende-ai-revisione/REVISIONE.md` §3.3, conteggio di
+`calcoli/conta_emu.py`, proposta S2 dello stesso file), e il metodo principale in 15 aziende su 19 del primo campione
+(MISURATO, `STIMA.md` §1); cocotb lo usano 2 su 19 (`STIMA.md` §1) e 3 su 92 nel campione largo (`REVISIONE.md` §3.2).
+Così il primo prodotto va bene per la maggior parte dei clienti, e la velocità con un banco UVM, che scende a 1,4-2,1×
+su lr10 quando il banco tocca il chip a ogni ciclo (STIMATO, `lab/rtl-fpga/testbench-clienti/velocita.py`, rifatto in
+`velocita.awk`), si misura in questa fase e non dopo la fase 6.
 
 | Lavoro | Stima | Motivo |
 | --- | --- | --- |
-| G0: prova di fattibilità (Verilator da sorgente, cocotb 2.0 a versione fissa, un test su PicoRV32, guscio a mano, misura del costo di cocotb per ciclo) | 6-10 h | toglie il rischio più grande prima di scrivere codice |
+| G0: prova di fattibilità (Verilator da sorgente, guscio a mano su PicoRV32, misura del costo del banco per ciclo) | 6-10 h | toglie il rischio più grande prima di scrivere codice; il banco della prova è quello di U0 (UVM), non più cocotb |
+| U0: prova con Verilator 5 e UVM 2017 (gratis), esempio Antmicro, prima tutto in Verilator poi con il guscio | 6-10 h | Antmicro dichiara che UVM 2017 si elabora, non che ogni banco funziona; ore tenute intere anche se in parte si sovrappone a G0 (prudente) |
 | G1-G2: generatore del guscio dal FNX-IR, DPI-C sopra `libmotore.so`, ricerca dei nomi in C++ | 11-17 h | le porte sono già nel FNX-IR; oggi i nomi si risolvono solo in Python |
 | G3: tempi intorno al fronte e uscite che dipendono da ingressi dello stesso ciclo (fotografia, `vcycle`, ripristino) | 10-15 h | la parte dove si sbaglia in silenzio |
 | G4: prove del guscio contro Verilator sui 3 chip della fase 1 | 6-10 h | hash per ciclo uguale |
-| K1-K2: cocotb sul guscio e prove per ogni caso di G3 | 9-15 h | flusso normale di cocotb con Verilator |
-| C6: su FPGA, il guscio usa il giro "corri da solo" (fase 3 e 4) | 10-20 h | prove su 1 FPGA (PicoRV32, Rocket, SoC medi): 5-10 h di f2.6xlarge dentro le 40 h già previste (sezione 7); prova sul SoC grande sulle 8 FPGA: il test cocotb fa da banco della prova finale, dentro le sue 5 h di f2.48xlarge. 0 € in più, deciso da Claude, da rivedere; se servono ore in più, 2,23 €/h su f2.6xlarge e 17,80 €/h su f2.48xlarge, con il sì di Mirco. Nessuna sintesi in più. Su FPGA la fotografia di G3 non si può ripristinare: l'host scrive solo le parole degli ingressi e le destinazioni degli scambi (ISA §2 punto 4 e §6, "Posti dell'host"); quindi su FPGA vale il piano B di G3 (uscite solo al fronte) finché il padrone dell'ISA non aggiunge la scrittura dello stato (da stimare) |
-| **Totale** | **52-87 h di lavoro, 0 € in più** | 42-67 h sul modello C++, il resto su FPGA dentro le ore della prova finale |
+| U3: accesso "da dietro" ai registri (`uvm_hdl_*`): UVM compilato senza `UVM_NO_DPI`, con le funzioni C `uvm_hdl_*` scritte da noi sopra la ricerca dei nomi; `force` e `release` fermati con un messaggio | 5-8 h | i banchi UVM usano spesso il backdoor; NON VERIFICATO che Verilator accetti questa variante; vale sul modello C++: su FPGA l'host scrive solo ingressi e scambi (ISA §2 punto 4 e §6, "Posti dell'host"), quindi lì il deposito si ferma con un messaggio finché l'ISA non lo permette (da stimare) |
+| U4: asserzioni legate al chip con `bind`: restano solo quelle sulle porte, le altre si elencano | 3-5 h | metterle nel motore è un lavoro grande (40-80 h), dopo |
+| U5: prove su 2-3 banchi UVM pubblici che girano in Verilator, su chip con un clock, e per ogni caso di G3 | 12-20 h | stesso esito e stessa copertura con e senza guscio |
+| C6: su FPGA, il guscio usa il giro "corri da solo" (fase 3 e 4) | 10-20 h | prove su 1 FPGA (PicoRV32, Rocket, SoC medi): 5-10 h di f2.6xlarge dentro le 40 h già previste (sezione 7); prova sul SoC grande sulle 8 FPGA: il test UVM fa da banco della prova finale, dentro le sue 5 h di f2.48xlarge. 0 € in più, deciso da Claude, da rivedere; se servono ore in più, 2,23 €/h su f2.6xlarge e 17,80 €/h su f2.48xlarge, con il sì di Mirco. Nessuna sintesi in più. Su FPGA la fotografia di G3 non si può ripristinare: l'host scrive solo le parole degli ingressi e le destinazioni degli scambi (ISA §2 punto 4 e §6, "Posti dell'host"); quindi su FPGA vale il piano B di G3 (uscite solo al fronte) finché il padrone dell'ISA non aggiunge la scrittura dello stato (da stimare) |
+| **Totale** | **69-115 h di lavoro, 0 € in più** | 59-95 h sul modello C++ (guscio 33-52 h più UVM 26-43 h, come "UVM da solo, con il guscio" in `STIMA.md` §4), il resto su FPGA dentro le ore della prova finale |
 
-**Ordine nel thread della fase 5** (un lavoro alla volta): G0 all'inizio, dopo l'installazione (dice subito se la
-strada regge); G1-K2 dopo le primitive e i riscv-tests sul modello, prima della prova finale; C6 dentro la prova
-finale. Calendario non ricalcolato (STIMATO, `lab/rtl-fpga/testbench-clienti/calendario_tre_passi.py`, rifatto in
-awk con lo stesso risultato): G0-K2 (42-67 h) e la parte 1 nel runtime host (6-10 h; F4.1 ha 3 g prima di spostare F4.2 e 10 g prima di
-spostare la fine, e la fase 5 la aspetta) usano il margine della fase 5: con 8 h al giorno sono 6-9,6 giorni e stanno nei 13,5 giorni, che
-scendono a 3,9-7,5 giorni (sezione 4 non aggiornata); con il ritmo della fase 2 (66 h per 33,5 giorni del piano)
-sarebbero 24-39 giorni e sposterebbero la fine. Sul cammino critico stanno invece regola ISA (2-3 h), parte 2 (6-10 h,
-F3.1 ha 0,5 g di margine) e C6 (10-20 h, dentro F5.3): 18-33 h, cioè fino a 2,25-4,1 giorni in più sulla fine del
-progetto con 8 h al giorno, fino a 9-17 giorni con il ritmo della fase 2.
+**Ordine nel thread della fase 5** (un lavoro alla volta): G0 e U0 all'inizio, dopo l'installazione (dicono subito se
+la strada regge con UVM); G1-G4 e U3-U5 dopo le primitive e i riscv-tests sul modello, prima della prova finale; C6
+dentro la prova finale. Calendario non ricalcolato (STIMATO, `lab/rtl-fpga/ordine-uvm/margine.py`, rifatto in
+`margine.awk` con lo stesso risultato): guscio e UVM (59-95 h) e la parte 1 nel runtime host (6-10 h; F4.1 ha 3 g prima
+di spostare F4.2 e 10 g prima di spostare la fine, e la fase 5 la aspetta) usano il margine della fase 5: con 8 h al
+giorno sono 8,1-13,1 giorni e stanno nei 13,5 giorni, che scendono a 0,4-5,4 giorni (con cocotb al posto di UVM erano
+6-9,6 giorni e restavano 3,9-7,5 giorni; sezione 4 non aggiornata); con il ritmo della fase 2 (66 h per 33,5 giorni
+del piano) sarebbero 33-53 giorni e sposterebbero la fine. Sul cammino critico stanno invece regola ISA (2-3 h), parte
+2 (6-10 h, F3.1 ha 0,5 g di margine) e C6 (10-20 h, dentro F5.3): 18-33 h, cioè fino a 2,25-4,1 giorni in più sulla
+fine del progetto con 8 h al giorno, fino a 9-17 giorni con il ritmo della fase 2 (`lab/rtl-fpga/testbench-clienti/calendario_tre_passi.py`,
+non cambiato dall'ordine nuovo). Se il margine non basta (caso alto, o ritmo più lento): U4 e la parte di U5 oltre il
+primo banco pubblico passano nella fase 5b, prima di cocotb (fino a 3-5 h più 6-13 h fuori dal margine, STIMATO: U5
+diviso in parti uguali fra 2 o 3 banchi), deciso da Claude, da rivedere.
 
 Le ore sono di lavoro (8 h = un giorno di lavoro), non giorni di calendario del piano, che contano con un altro ritmo
 (fase 2: 26 g del piano più 7,5 g di un memo per circa 66 h, `fase2/PROGETTO-fase2.md` r. 231).
 
-**Piano B:** se G0 mostra che cocotb non regge il guscio, una libreria VPI nostra che carica la libreria VPI di cocotb
-così com'è (+30-45 h, 0 €); se anche quella non va, un adattatore Python sopra `veloce.Macchina` con la forma dei
-driver di cocotb, dichiarato come ripiego e non come supporto a cocotb. Se G3 non va, v1 aggiorna le uscite solo al
-fronte e ferma con un messaggio i test che le leggono prima. Con lo scambio sovrapposto (ISA v2) lo stato è in doppia copia:
-la fotografia di G3 va rifatta su quella forma (da stimare con l'ISA v2).
+**Più clock (U6, prima di vendere UVM su chip con più clock).** Il motore ha un solo clock (FNX-IR §1), e lo stesso
+limite vale per UVM e per cocotb. Prima dell'ordine nuovo era un prerequisito della 5b; ora UVM si fa e si prova su chip
+con un clock (i 3 chip della fase 1 e banchi UVM pubblici a un clock), e il lavoro sui più clock serve prima di
+offrire UVM o cocotb su un chip del cliente con più clock. Non ha ancora fase né padrone: si stima e si chiede a Mirco
+(sezione 9, voce 9). Deciso da Claude, da rivedere.
 
-### Fase 5b. UVM (facoltativa, dopo i numeri della fase 4; aggiunta con il sì di Mirco, 17/12/2026)
+**Piano B (UVM):** se Verilator non regge i banchi UVM (G0, U0 o U5), la stessa strada con il simulatore commerciale
+del cliente (VCS, Xcelium, Questa): il nostro lavoro non cambia, ma le licenze in un servizio cloud sono NON VERIFICATE
+e ogni passo che costa si chiede prima a Mirco; intanto la fase 5b (cocotb) si anticipa e parte subito dopo G4, così
+il primo prodotto ha comunque un banco del cliente. Se U3 non va, il banco usa l'accesso "dal davanti" (bus del chip)
+e si dichiarano i registri non visibili (+2-4 h). Se G3 non va, v1 aggiorna le uscite solo al fronte e ferma con un
+messaggio i test che le leggono prima. Se 1,4-2,1× è troppo poco, si vende il test lungo (3×) e la strada "a
+transazioni" degli emulatori (driver sintetizzabili nel motore, 80-160 h più il lavoro del cliente, STIMATO molto
+incerto) si valuta dopo la fase 6. Con lo scambio sovrapposto (ISA v2) lo stato è in doppia copia: la fotografia di G3
+va rifatta su quella forma (da stimare con l'ISA v2).
 
-Base: `docs/rtl-fpga/testbench-clienti/STIMA.md` §4. UVM è il metodo principale in 15 aziende su 19 negli annunci
-letti (MISURATO); il primo prodotto (test lungo) non ne ha bisogno. Strada A, "a segnali": il banco UVM del cliente
-gira in un simulatore SystemVerilog sulla CPU della stessa macchina, con il guscio della fase 5 al posto del chip.
-Con il banco che tocca il chip a ogni ciclo la velocità su lr10 è 1,4-2,1× (STIMATO). Parte solo con un sì di Mirco dopo i
-numeri della fase 4, con un thread suo, e dopo il lavoro sui più clock nel motore (prerequisito: oggi FNX-IR ha un
-solo clock; quel lavoro non ha ancora fase né padrone, si stima e si chiede a Mirco prima della 5b).
+### Fase 5b. cocotb (dopo UVM; aggiunta con il sì di Mirco, 17/12/2026; ordine deciso da Mirco il 17/12/2026)
+
+Base: `docs/rtl-fpga/testbench-clienti/STIMA.md` §3. cocotb gira con Verilator così com'è sullo stesso guscio della
+fase 5. Chi lo usa subito: aziende che lavorano già con cocotb (2 su 19 negli annunci letti, MISURATO in `STIMA.md`
+§1), per esempio Fractile, che nomina anche Verilator (`REVISIONE.md` §3.3). Parte dopo la prova finale della fase 5,
+con un thread suo o nello stesso thread se la fase 5 ha chiuso; fuori dal margine della fase 5 e fuori dal cammino
+critico: nessun lavoro della fase 6 usa cocotb.
 
 | Lavoro | Stima | Motivo |
 | --- | --- | --- |
-| U0: prova con Verilator 5 e UVM 2017 (gratis), esempio Antmicro, prima tutto in Verilator poi con il guscio | 6-10 h | Antmicro dichiara che UVM 2017 si elabora, non che ogni banco funziona |
-| U3: accesso "da dietro" ai registri (`uvm_hdl_*`): UVM compilato senza `UVM_NO_DPI`, con le funzioni C `uvm_hdl_*` scritte da noi sopra la ricerca dei nomi; `force` e `release` fermati con un messaggio | 5-8 h | i banchi UVM usano spesso il backdoor; NON VERIFICATO che Verilator accetti questa variante; vale sul modello C++: su FPGA l'host scrive solo ingressi e scambi (ISA §2 punto 4 e §6, "Posti dell'host"), quindi lì il deposito si ferma con un messaggio finché l'ISA non lo permette (da stimare) |
-| U4: asserzioni legate al chip con `bind`: restano solo quelle sulle porte, le altre si elencano | 3-5 h | metterle nel motore è un lavoro grande (40-80 h), dopo |
-| U5: prove su 2-3 banchi UVM pubblici che girano in Verilator | 12-20 h | stesso esito e stessa copertura con e senza guscio |
-| **Totale** | **26-43 h di lavoro, 0 € con Verilator** | sopra la fase 5 (guscio già fatto) |
+| K0: cocotb 2.0 a versione fissa, un test su PicoRV32 sul guscio già fatto, misura del costo di cocotb per ciclo (la parte cocotb della vecchia G0) | 2-3 h | Verilator e guscio esistono già dalla fase 5; resta solo l'installazione di cocotb e un test (STIMATO, stima nuova del 17/12) |
+| K1-K2: cocotb sul guscio e prove per ogni caso di G3 | 9-15 h | flusso normale di cocotb con Verilator |
+| **Totale** | **11-18 h di lavoro, 0 € con Verilator** | sopra la fase 5 (guscio già fatto): 1,4-2,3 giorni con 8 h al giorno, 5,6-9,1 giorni con il ritmo della fase 2 (`lab/rtl-fpga/ordine-uvm/margine.py`) |
 | In più, su FPGA: giro "corri da solo" già fatto in fase 3-5, solo prove | 0-4 h: su 1 FPGA fino a 8,90 € (f2.6xlarge), sul SoC grande fino a 71,21 € (f2.48xlarge) | da chiedere con la 5b |
 
-**Piano B:** se Verilator non regge i banchi UVM, la stessa strada con il simulatore commerciale del cliente (VCS,
-Xcelium, Questa): il nostro lavoro non cambia, ma le licenze in un servizio cloud sono NON VERIFICATE e ogni passo che
-costa si chiede prima a Mirco. Se U3 non va, il banco usa l'accesso "dal davanti" (bus del chip) e si dichiarano i
-registri non visibili (+2-4 h). Se 1,4-2,1× è troppo poco, si vende il test lungo (3×) e la strada "a transazioni"
-degli emulatori (driver sintetizzabili nel motore, 80-160 h più il lavoro del cliente, STIMATO molto incerto) si
-valuta dopo la fase 6.
+**Piano B:** se K0 mostra che cocotb non regge il guscio, una libreria VPI nostra che carica la libreria VPI di cocotb
+così com'è (+30-45 h, 0 €); se anche quella non va, un adattatore Python sopra `veloce.Macchina` con la forma dei
+driver di cocotb, dichiarato come ripiego e non come supporto a cocotb.
 
 ### Fase 6. Prodotto pronto da mostrare (14,5 giorni)
 
@@ -536,7 +557,7 @@ indirizzi IPv4 e S3.
 | **Totale** | **1.752,40** | **3.818,16** |
 
 Fuori da questa tabella, ciascuna con un sì a parte: il piano B della parte 2 del "corri da solo" (fino a 29,00 €,
-fase 3), le prove su FPGA della fase 5b, le ore in più di C6 (fase 5) e, nel piano B della 5b, le licenze del simulatore
+fase 3), le prove su FPGA della fase 5b (cocotb), le ore in più di C6 (fase 5) e, nel piano B di UVM (fase 5), le licenze del simulatore
 commerciale (non stimate), aggiunte del 17/12.
 
 **Con i crediti (STIMATO, ipotesi prudente: l'IVA si paga su tutto il consumo):** da pagare 1.660,27 € con 100 $;
@@ -575,8 +596,10 @@ numero vero esiste già. Con questo calendario il numero vero arriva il 26/02/20
 8. **Decisioni grandi, quando arrivano:** cambiare l'obiettivo di vendita (fase 2, voce E); fermarsi dopo 4 mesi
    bloccati in fase 3 o 4 (sezione 8); approvare la proposta "il sì a una fase a pagamento copre la sua spesa fino al
    tetto" (sezione 7), da decidere insieme al sì alla 3a.
-9. **Sì alla fase 5b (UVM)** dopo i numeri della fase 4, con un thread suo, e prima il sì al lavoro sui più clock nel
-   motore (da stimare) che le serve.
+9. **Sì al lavoro sui più clock nel motore (U6, fase 5)**, da stimare, prima di offrire UVM o cocotb su un chip con
+   più clock; sì alle prove su FPGA della fase 5b (cocotb). Ordine già deciso da Mirco il 17/12/2026: UVM in fase 5,
+   cocotb dopo, nella 5b. Voce precedente: sì alla 5b (UVM) dopo i numeri della fase 4, e prima il sì al lavoro sui
+   più clock nel motore.
 
 ## 10. Revisione gstack e revisore esterno
 
