@@ -1,0 +1,7 @@
+FPGA 2: VCPL 2427 (salvato 2427), minimo di Jackson più alto 2271 nel core 3, insieme critico 953 (0 s)
+passo 1: 128 sottoalberi, tenuto: VCPL 2178, minimo più alto 2058 (core 3); VCPL 2178, S 128 (0 s)
+passo 2: 12 sottoalberi, tenuto: VCPL 2121, minimo più alto 2000 (core 3); VCPL 2121, S 128 (0 s)
+passo 3: 4 sottoalberi, tenuto: VCPL 2092, minimo più alto 1963 (core 3); VCPL 2092, S 128 (0 s)
+passo 4: 3 sottoalberi, tenuto: VCPL 2083, minimo più alto 1948 (core 3); VCPL 2083, S 128 (0 s)
+nessun sottoalbero: fine
+RISULTATO: VCPL 2427 -> 2083 (-14.2%), sottoalberi spostati 147

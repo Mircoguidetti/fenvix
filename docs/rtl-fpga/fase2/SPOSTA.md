@@ -1,4 +1,4 @@
-# Piano T6, voce C: calendario e spostamento di istruzioni fra core (17/12/2026, giro 4)
+# Piano T6, voce C: calendario e spostamento di istruzioni fra core (17/12/2026, giro 7)
 
 Voce C di COMPILATORE.md §5 ("priorità con la rete, spostamento di istruzioni fra core vicini, +1 g"). Prima di
 scrivere codice si è misurato quanto può guadagnare (§1). Il risultato cambia il lavoro: sui Rocket di prova (piccolo,
@@ -121,28 +121,90 @@ prototipi lavorano su quelli in pochi minuti. Programma: `analisi/salva_fpga.py`
 - Differenze dal §3 (scritte nei programmi): P2 sposta B gruppi alla volta con B che si dimezza invece di uno solo, e
   ha il modo `alberi` nato dalla misura; la variante (a) toglie solo i collegamenti, non gli arrivi; i valori S = 128 e
   V = 4 sono *decisi da Claude, da rivedere* (misurati solo sulle FPGA 3 e 6).
-- **Prossimo passo:** piano del codice vero (§4) per lo spostamento di alberi in `compilatore/sposta.py`, con una
-  plan-eng-review nuova, poi la misura del 64 core intero e il modello C++.
+- **Prossimo passo:** il piano del codice vero (§4) è fatto e rivisto (giri 5-7); si scrive `compilatore/sposta.py`,
+  poi la misura del 64 core intero e il modello C++.
 
-## 4. Il codice vero (solo dopo i criteri del §3), con i vincoli già trovati
-Questi punti valgono per qualunque dei due entri nel compilatore:
-- **Dove:** il calendario nuovo (P1) dentro `calendario._calendario`, spegnibile (`compila(..., cal_rete=...)`); lo
-  spostamento (P2) in `compilatore/sposta.py`, una funzione `sposta(W, div, L, esporta, W_core) -> (div2, info)` che
-  restituisce una `Divisione` nuova con `core` e `mem_core` coerenti (`compila.py:88` usa `mem_core`); `km1` resta
-  quello di KaHyPar e `info` lo dice. Teste, code e Jackson stanno in un posto solo e `limite_calendario.py` li
-  importa da lì.
-- **Vincoli di ogni giro dello spostamento:** gruppi interi; parole di memoria per core ≤ W_core; solo i k core già
-  usati, mai una casella vuota del toro; registri ≤ 2.048 (`_registri`) e programma ≤ P_MAX = 4.096 parole NOP
-  compresi (`compila.py:96`): un giro che li supera si butta.
-- **Quale k (rilievo dell'outside voice):** `compila_k` non sa se il suo k è quello scelto. Regola: la scansione dei
-  k resta com'è, senza spostamento; poi una compilazione finale del k scelto con lo spostamento. Con F > 1
-  (`compila_fpga.tutte`) lo stesso: scansione senza, finale con.
-- **Con F > 1 conta solo la FPGA più lenta:** lo spostamento si fa sulla FPGA con il VCPL più alto; se dopo un'altra
-  diventa la più lenta, si passa a quella; ci si ferma quando la più lenta non scende più.
-- **Spegnibile e uguale a oggi da spento:** `sposta=False` dà il programma di oggi bit per bit (test); `mgen.py
-  --senza-sposta`.
-- **Deterministico:** nessun numero a caso; core e gruppi visitati in ordine (`sorted`); a parità il core di numero
-  più basso.
+## 4. Il codice vero: lo spostamento di alberi (P2) nel compilatore (piano del 17/12, giro 5, corretto dopo outside voice e revisore)
+P1 non entra (§3, risultati). Entra P2 nel modo `alberi` (S = 128, V = 4), che è quello misurato. Sul Rocket grande
+F 8 k 8, FPGA 2, il modo `alberi` (prima misurato solo nel modo "un gruppo per volta") dà 2.427 → 2.083 (−14,2%,
+MISURATO 17/12, `risultati/sposta-g8_2-alberi.txt`, 4 passi tenuti); sulla FPGA 1 1.361 → 1.350 (−0,8%, MISURATO dal
+revisore del giro 5).
+
+**Forma.**
+- `compilatore/sposta.py`, una funzione pubblica `sposta(W, div, L, esporta, prova, S=128, V=4, passi=8) ->
+  (div2, info)`. `prova(div)` è la compilazione vera della divisione data e restituisce `(vcpl, piano)`: il Piano
+  serve al passo dopo (Jackson e `taglia` lavorano su `piano.nodi`) e alla regola per tenere un passo; così un passo
+  tenuto non rifà il calendario (outside voice 1, revisore B4). Se la divisione non sta (registri, P_MAX, memoria)
+  `prova` solleva `ErroreCompila`/`ErroreCalendario` e il passo si butta.
+- Ogni prova lavora su una `Divisione` nuova con una copia di `core` (il prototipo cambiava `div.core` sul posto):
+  `div` di partenza non si tocca. `sposta` restituisce `core` cambiato, `mem_core` uguale (le memorie non si spostano
+  mai); `km1` resta quello di KaHyPar e si segna `info['sposta']['km1_kahypar'] = True` (non descrive più la divisione
+  compilata; outside voice 9).
+- **Regola di un passo** (quella del prototipo, scritta qui): un passo si tiene se il VCPL scende, oppure resta uguale e
+  scende il minimo di Jackson più alto. **Ci si ferma al primo passo buttato**, o quando non c'è nessun sottoalbero, o
+  dopo `passi` passi. Il prototipo dimezzava S dopo un passo buttato: nelle corse misurate con V > 0 (FPGA 3 con V 2, 4, 8;
+  FPGA 6 con V 4; Rocket FPGA 2 con V 2 e 4; FPGA 1 con V 2, 4, 8) nessun passo è stato tenuto dopo un passo buttato, quindi il dimezzamento e
+  `S_MIN` non entrano (outside voice 4: stesso risultato, circa 60% di prove in meno). Con V = 0 la regola
+  non regge: su g8_2 il passo 5 viene tenuto dopo 4 buttati (revisori dei giri 6 e 7); il codice usa V = 4.
+- Dentro: `jackson(nodi)` (teste, code, minimo per core, insieme critico, come in `analisi/sposta_prova.py`) e
+  `taglia(...)` (il modo `alberi` del prototipo, con le correzioni della review: gruppi interi, un gruppo mosso da un
+  solo sottoalbero, memorie mai, core di arrivo solo fra i core già usati, nessun core a V salti → il sottoalbero
+  resta). `analisi/limite_calendario.py` **non** cambia: la sua `limiti()` è un'altra funzione (restituisce cammino,
+  carico e core, `fine` da 0, altri pareggi) e unirle obbligherebbe a rifare le misure del §1 (outside voice 8,
+  revisore). Due funzioni con scopi diversi restano due.
+- `compila.compila_k` si divide in due: `dividi` + `_compila_divisione(W, div, L, tab, esporta, con_piano=False)`
+  (calendario, controllo della memoria, programma, P_MAX, documento), che è il codice di oggi spostato senza cambiarlo;
+  con `con_piano=True` mette il Piano in `info['piano']`. `compila_k` mette la divisione in `info['div']` (non
+  `info['divisione']`, che in `compila_fpga` è già il nome del metodo, una stringa: `compila_fpga.py:255`,
+  `test_compila_fpga.py:121` e `:146`; outside voice 2c). `prova` = `_compila_divisione(..., con_piano=True)`, quindi
+  ogni passo è controllato esattamente come la compilazione finale (registri, P_MAX con i NOP, memoria per core).
+- `compila_k(..., sposta=False)`: con `True` fa `dividi`, poi `sposta`, poi `_compila_divisione` sulla divisione
+  spostata (o tiene quella di partenza se nessun passo è stato tenuto).
+- **F = 1** (`compila.compila`): la scansione dei k chiama `compila_k(..., sposta=False)`; poi il k scelto si sposta
+  partendo da `info['div']` con il W già fuso che `compila` ha in mano (`compila.py:152`): KaHyPar non si rifà.
+  `compila_fpga` con F = 1 passa da `compila.compila` e lo eredita.
+- **F > 1** (`compila_fpga`): `tutte(kk)` chiama sempre `compila.compila(..., sposta=False)`, quindi la scansione dei k
+  resta com'è (outside voice 2a, revisore M2). Con il k scelto: si prende la FPGA più lenta p e la si ricompila con
+  `compila.compila(W_p, k=k, ..., sposta=True)` (stesso W non fuso di oggi, `compila` rifà `LUT.fondi` e `dividi`, che
+  sono deterministici: il revisore del giro 5 lo ha controllato su `p_new.fnx`, True e True; una prova lo tiene
+  controllato: `compila_k(sposta=True)` salva il `core` uscito da `dividi`, prima dello spostamento, in
+  `info['sposta']['core_dividi']`, e la prova confronta quello e `km1` con il risultato senza spostamento (revisore del
+  giro 6, M1); outside voice 2b,
+  revisore M1). Se il VCPL di p scende si tiene; si passa alla nuova FPGA più lenta; ci si ferma quando la più lenta è
+  già stata spostata o non scende. Al più F FPGA spostate, ognuna con un `LUT.fondi` + `dividi`, una `prova` iniziale (la
+  scansione non tiene il Piano), al più `passi` = 8 prove e la compilazione finale (revisore B3, revisore del giro 6).
+- `compila(..., sposta=True)` e `compila_fpga(..., sposta=True)` di serie; `sposta=False` dà il compilatore di oggi
+  bit per bit; `mgen.py --senza-sposta` (solo F = 1, come oggi `mgen.py`); `analisi/misura_fra_fpga.py` prende
+  `--senza-sposta` per le misure con F 2 e F 8 (outside voice 5). `info['sposta']` con i numeri.
+
+**Tempo:** un passo circa 8 s su una FPGA del 64 core (calendario 4,4-4,8 s + `_programma` 1,9 s, MISURATO dal
+revisore del giro 6 su f64_3, + Jackson); due calendari in più per FPGA spostata (prova iniziale e compilazione finale); un passo
+tenuto non rifà il calendario, perché `prova` restituisce il Piano. Il programma pesa meno del calendario (1,9 s contro 4,4-4,8 s), quindi `prova` lo scrive davvero (plan-eng-review A3, chiusa). Con F > 1 si aggiunge un `LUT.fondi` + `dividi` per FPGA spostata (si misura e si scrive nella prima corsa del 64
+core). Al più 8 passi per FPGA e al più F FPGA: sul 64 core qualche minuto contro i 2.359 s di oggi.
+
+**Prove** (in `test/test_sposta.py`, nuovo, e nei test di oggi):
+1. 300 circuiti a caso compilati con `sposta=True` uguali all'interprete (F = 1, e 60 con F 2/4/8 in
+   `test_compila_fpga.py`); con `sposta=False` programma uguale a oggi bit per bit. La prova conta i circuiti con
+   almeno un passo tenuto e chiede che siano almeno 30 (se sono meno, si costruiscono circuiti con un albero di `MUX`
+   grande in un core; outside voice 7).
+2. Divisioni legali a caso (sottoalberi e gruppi spostati a caso fra i core usati) su 300 circuiti, uguali
+   all'interprete: il resto del compilatore accetta qualsiasi divisione legale.
+3. Il guadagno c'è: un circuito costruito apposta (un albero di 255 `MUX` in un core, core vicini liberi) scende di
+   VCPL. **Regressione veloce** prima della corsa intera: `sposta()` sui pickle salvati `f64_3.pkl` e `g8_2.pkl` deve
+   dare 2.927 e 2.083 (i valori del prototipo; outside voice 6). I pickle non sono nel repo (stanno in `/tmp/sposta/`,
+   13 MB): la prova si salta con un messaggio esplicito se mancano, e il suo esito si scrive nel file dei risultati. Il pickle salva il W fuso così come `pianifica` lo
+   riceve, quindi è lo stesso W del codice vero.
+4. Gruppi interi, memorie e `mem_core` uguali, core solo fra quelli usati, `div` di partenza non toccata.
+5. Deterministico (due compilazioni, stesso programma); bordi: k = 1, circuito senza nodi `op`, nessun sottoalbero,
+   un passo con `ErroreCalendario` (registri) e uno oltre P_MAX (P_MAX piccolo in prova) buttati.
+6. Casi della fase 1 (`test_compila_fase1.py`) con lo spostamento acceso.
+7. Guasti in `test_guasti_compila.py`: gruppo spezzato, memoria spostata, passo peggiore tenuto, passo con errore
+   tenuto, core fuori da quelli usati, `div` di partenza modificata, F > 1 che sposta una FPGA che non è la più lenta
+   e tiene un peggioramento, scansione dei k con F > 1 che sposta (si contano le chiamate a `sposta`: devono essere al
+   più F), divisione rifatta diversa da quella del risultato senza spostamento: tutti presi.
+8. Misure: Rocket piccolo e grande F 1 (`mgen.py` con e senza) e F 2/8 (`misura_fra_fpga.py` con e senza), 64 core F 8
+   intero (corsa di circa 40 minuti) e modello C++ (`prova_rocket_cpp.py`) sul Rocket grande F 8 e sul 64 core (300
+   cicli) uguali all'interprete.
 
 ## 5. Lavori e stima da senior
 | lavoro | ore | motivo |
@@ -152,8 +214,16 @@ Questi punti valgono per qualunque dei due entri nel compilatore:
 | C. P1 | 2 | due varianti del calendario su un grafo salvato |
 | D. P2 | 3 | un giro semplice, uno spostamento alla volta |
 | E. review e revisore sui prototipi | 2 | |
-| F. codice vero di quello che passa (per ognuno) | 8-12 | codice 3-4, prove e guasti 4, misure e modello C++ 1-2, review 2 |
-Prototipi: circa 8 ore (1 giorno) più le corse. Il codice vero si stima di nuovo con i numeri dei prototipi.
+| F. codice vero di quello che passa (per ognuno) | 8-12 (prima stima; per P2 rifatta: 16,5, sotto) | codice 3-4, prove e guasti 4, misure e modello C++ 1-2, review 2 |
+Prototipi: circa 8 ore (1 giorno) più le corse. Fatti in circa 6 ore più le corse (17/12).
+
+**Stima del codice vero (giro 5, rifatta dopo outside voice e revisore, lavoro per lavoro):** `sposta.py` dal
+prototipo 2 h (il prototipo c'è, si pulisce, `prova` con il Piano, copia della divisione, regola di fermata più
+semplice); `compila_k` in due e F = 1 1,5 h (`con_piano`, `info['div']`); F > 1 in `compila_fpga` 2 h (ricompilare la
+più lenta, controllo della divisione rifatta); `mgen.py` e `misura_fra_fpga.py` 0,5 h; prove 1-7 con la regressione
+sui pickle 5 h; misure e modello C++ 1,5 h più le corse (64 core circa 40 minuti, modello C++ sul 64 core circa 40
+minuti); review e revisori 3 h; margine per una seconda corsa del 64 core se non riproduce 2.927 (la regressione sui
+pickle lo rende poco probabile) 1 h. Totale circa 16,5 ore, cioè poco più di 2 giorni. (L'outside voice stimava 16-18 h.)
 
 ## 6. Piano B (catena, dalla meno cara)
 - **B. Divisione con pesi:** KaHyPar (così com'è) con peso più alto sui nodi urgenti del primo calendario; +1 g.
@@ -163,7 +233,7 @@ Prototipi: circa 8 ore (1 giorno) più le corse. Il codice vero si stima di nuov
 - **D. Voce E:** copia di logica fra core, +7-14 g.
 Tutte a 0 €.
 
-## 7. Prove del codice vero (quando ci si arriva)
+## 7. Prove del codice vero (prima versione, superata dalle prove del §4)
 1. 300 circuiti a caso con la funzione accesa, uguali all'interprete; spenta, programma uguale a oggi bit per bit.
 2. Divisioni a caso legali (gruppi a caso spostati rispettando gruppi e memoria) su 300 circuiti, uguali
    all'interprete: il resto del compilatore accetta qualsiasi divisione legale.
@@ -203,17 +273,31 @@ Tutte a 0 €.
 - **Revisore esterno giro 1 (nuovo, solo file e domanda):** PULITO; 1 MEDIO (file dei risultati mancante: scritto), 2 BASSO
   ("non aggiunge invii" falso: tolto; "il cammino non si accorcia" falso: tolto).
 
+## Revisione del giro 5 (17/12, piano del codice vero, §4)
+- plan-eng-review (gstack, completa): A1 KaHyPar non si rifà con F = 1 (`info['div']`); A3 tempo di `_programma` per
+  passo da misurare; struttura: 8+ file toccati, tenuta la disposizione originale (deciso da Claude, da rivedere).
+- Outside voice (Plan agent): 3 High, 3 Medium, 3 Low. High: `prova` deve dare anche il Piano; F > 1 non scrivibile
+  come descritto (scansione che sposta, W fuso mancante, nome `info['divisione']` già usato); prova 3 sul Rocket senza
+  misura del modo `alberi`. Tutti corretti nel §4; la misura del Rocket ora c'è (−14,2%).
+- Revisore esterno (nuovo, solo file e domanda): **PULITO**, 2 MEDIO (W fuso per F > 1; scansione con F > 1 che
+  sposta) e 2 BASSO ("al più F compilazioni" sbagliato; doppio calendario con `prova` che dà solo il VCPL). Corretti.
+- Giro 6, revisore nuovo: **PULITO**, 1 MEDIO (il controllo della divisione rifatta confrontava il `core` dopo lo
+  spostamento: ora si salva `core_dividi`) e 3 BASSO (calendari in più per FPGA spostata e passo da 8 s; regola di
+  fermata misurata solo con V > 0; pickle fuori dal repo). Corretti.
+- Giro 7, revisore nuovo: **PULITO**, 4 BASSO (frase sulle 6 corse con V = 0; frase vecchia su `_programma`;
+  intestazioni e report non aggiornati; riga F della tabella). Corretti in questo stesso commit (solo testo).
+
 ## GSTACK REVIEW REPORT
 
 | Review | Trigger | Why | Runs | Status | Findings |
 |--------|---------|-----|------|--------|----------|
 | CEO Review | `/plan-ceo-review` | Scope & strategy | 0 | — | — |
-| Outside Review | Claude subagent (nativo; Codex non installato) | Independent 2nd opinion | 1 | completed (in-host) | 2 Critical, 3 High, 2 Medium, 1 Low; presi tutti tranne "rimandare tutto" (smentito dal 64 core) |
-| Eng Review | `/plan-eng-review` | Architecture & tests (required) | 1 | issues_open → corretti | 6 issues (A1-A4, C1, C2), 0 critical gaps; poi 4 giri di revisore esterno nuovo: PULITO, NON PULITO (1 ALTO), PULITO, PULITO |
+| Outside Review | Claude subagent (nativo; Codex non installato) | Independent 2nd opinion | 2 | completed (in-host) | giro 1: 2 Critical, 3 High, 2 Medium, 1 Low, presi tutti tranne "rimandare tutto" (smentito dal 64 core); giro 2 (§4): 3 High, 3 Medium, 3 Low, tutti corretti |
+| Eng Review | `/plan-eng-review` | Architecture & tests (required) | 2 | clean | giro 1 (prototipi): 6 issues (A1-A4, C1, C2), 0 critical gaps; giro 2 (codice vero, §4): A1, A3 e struttura; revisori esterni nuovi in 7 giri: PULITO, NON PULITO (1 ALTO), PULITO, PULITO, PULITO (2 MEDIO), PULITO (1 MEDIO), PULITO (4 BASSO) |
 | Design Review | `/plan-design-review` | UI/UX gaps | 0 | — | — |
 | DX Review | `/plan-devex-review` | Developer experience gaps | 0 | — | — |
 
 - **OUTSIDE COVERAGE:** outside voice di Claude nativo (Plan, entro i 5 minuti), completato; Codex non installato.
-- **VERDICT:** ENG pronta per i prototipi P1 e P2 (§3); il codice vero passa da una plan-eng-review nuova con i numeri dei prototipi.
+- **VERDICT:** ENG CLEARED per il codice vero di P2 (§4), dopo i prototipi (§3).
 
 NO UNRESOLVED DECISIONS
