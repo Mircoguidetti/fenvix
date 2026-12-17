@@ -47,7 +47,7 @@ Non ho trovato un conteggio indipendente da JPR con un numero esplicito di azien
 
 | Numero | Anno | Fonte | Note |
 |---|---|---|---|
-| Cina: **3.901** aziende di progettazione di chip (+7,6%) | 2025 | TechNode https://technode.com/2025/12/01/chinas-chip-design-progress-in-2025-positive-signs-but-some-old-problems/ | Cifre presentate alla fiera ICCAD. Il testo non nomina Wei Shaojun né la CSIA (l'associazione cinese dei semiconduttori) |
+| Cina: **3.901** aziende di progettazione di chip (+7,6%) | 2025 | TechNode https://technode.com/2025/12/01/chinas-chip-design-progress-in-2025-positive-signs-but-some-old-problems/ | La pagina non dice chi ha presentato le cifre (nomina ICCAD solo come fiera visitata dall'autore), né Wei Shaojun né la CSIA (l'associazione cinese dei semiconduttori) |
 | Cina: **3.626** (2024) e **3.451** (2023) | 2024 | TechNode https://technode.com/2024/12/17/chinas-chip-design-progress-in-2024/ | stessa origine |
 | Cina: **831** aziende con fatturato sopra 100 milioni di yuan (731 nel 2024). Fatturato del settore 835,73 mld yuan (+29,4%) | 2025 | C114, da Wei Shaojun a ICCAD 2025 https://m.c114.com.cn/w16-1300706.html | attribuzione a Wei confermata solo per queste cifre |
 | Cina: **1.380** aziende di progettazione di chip | 2017 | Statista (PwC/Tencent) https://statista.com/statistics/548606/china-semiconductor-industry-integrated-circuit-design-enterprises | |

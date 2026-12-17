@@ -36,3 +36,10 @@
   TechNode non dice che le cifre vengono da ICCAD. Corretti tutti.
 - Controllato e giusto: 12 programmi (diff vuoto), censimento, §3, Fisher, pareggio, fatti del repo, 6 citazioni web
   nuove (Tachyum, Velaura, Quadric, NextSilicon, Speedata, Electronic Design).
+
+## Giro 5 (17/12/2026, revisore nuovo)
+**PULITO**: 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO.
+- BASSO: "sotto circa 6 core" (lr3 a 6 core vale 0,96, perde ancora: ora "fino a circa 6 core"); riga del giro 4
+  fuori dalla tabella del §7 ed "Esito" con 3 giri. Corretti; non riletti (limite di 5 giri).
+- Controllato e giusto: 12 programmi (diff vuoto), §2, §3, 186, Fisher, pareggio, fatti del repo, 6 citazioni web
+  nuove (Snowcap, Efficient Computer, Neurophos, Semron, Electronic Design, TechNode).
