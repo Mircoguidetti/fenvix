@@ -14,8 +14,8 @@ Qui si misura solo Verilator, il termine di confronto. I nostri numeri sono quel
   **identiche all'unità** sulle macchine 3, 4 e 5 (1.712, 15.483, 40.511, 1.541.605, scarto +0,00%); le macchine 1 e 2
   hanno girato la prima versione di `rapporto.py`, che non stampava questa colonna, e il dato è solo negli artefatti
   (non scaricabili da qui). Su tutte e 5 le macchine la riga `ESITO tutti i controlli passati` c'è per tutti e 4 i chip:
-  impronta uguale con e senza callgrind, valori dei registri uguali al modello VPI della fase 1 (il programma si ferma
-  se il numero di valori è diverso, `istruzioni_verilator.py:322`; i 2.560 valori del 64 core sono il conto della
+  impronta uguale con e senza callgrind, valori dei registri uguali al modello VPI della fase 1 (se il numero di valori è
+  diverso l'esito diventa ERRORI, `istruzioni_verilator.py:322`; i 2.560 valori del 64 core sono il conto della
   fase 2, qui non stampato), guasto senza clock preso, fine del programma giusta sui chip a 1 core.
 - **NON spiegato:** lo sha256 del `rocket.sv` del 64 core è diverso da quello della fase 2 (`276dcff7...` contro
   `5d28d25a...`). Il `sed` di `misura.sh` che toglie i localizzatori `@[...]` non cambia niente (sha uguale prima e
@@ -36,7 +36,8 @@ Qui si misura solo Verilator, il termine di confronto. I nostri numeri sono quel
 
 - **Sul chip grande il vantaggio resta grande:** 56 volte Verilator con t_x 2 µs, 35-66 con t_x da 10 a 0 µs (prima
   66-121). Sulla macchina GitHub più veloce delle 5: 55 (35-64).
-- **Sui chip piccoli Verilator vince ancora di più**: come sapevamo, lì Verilator basta.
+- **Sui chip piccoli Verilator resta più veloce di noi**: sul Rocket piccolo ancora di più (0,43 → 0,26), sul
+  PicoRV32 di poco meno (0,061 → 0,064, perché lì la macchina GitHub non è più veloce). Come sapevamo, lì Verilator basta.
 - La variabilità fra macchine con la stessa CPU (massimo / minimo) è 1,22 sul 64 core (1,09-1,33 kHz), 1,26 sul
   PicoRV32, 1,33 sul Rocket grande, 1,41 sul Rocket piccolo. Causa STIMATA, non misurata: macchine virtuali condivise.
 - Il PicoRV32 non è più veloce sulla macchina GitHub (0,945): è un modello piccolo che sta nella cache, conta il clock
@@ -58,3 +59,5 @@ Qui si misura solo Verilator, il termine di confronto. I nostri numeri sono quel
   della skill e MEDIO del revisore, testo corretto); il `sed` sui localizzatori non cambia niente (MEDIO, testo e
   commento di `misura.sh` corretti); 2.560 valori non stampati qui (BASSO); 66-121 (BASSO); variabilità per chip e
   "2 core fisici" con l'etichetta giusta (BASSO); `rapporto.awk` scrive MANCA se manca la riga RISULTATO (nota).
+- **Giro 2** (commit 8854756f): revisore esterno nuovo **PULITO** (0 CRITICO, 0 ALTO, 2 BASSO): "Verilator vince ancora
+  di più" vero solo per il Rocket piccolo; la riga 322 non ferma il programma, fa fallire l'esito. Corretti tutti e due.
