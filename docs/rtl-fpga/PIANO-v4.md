@@ -18,7 +18,8 @@ mostrare: 12/03/2027, 12,4 settimane (STIMATO). Fatto tutto in fila, una fase do
 fa risparmiare 9,3 settimane senza spendere un euro in più: si spendono gli stessi soldi, solo prima.
 
 **Quanto costa:** 1.752,40 € con IVA stimati nelle fasi 3a-6, tetto bloccato 3.818,16 € (STIMATO,
-`lab/rtl-fpga/piano-v4/costi_v4.py`, rifatto in `costi_v4_awk.sh`: stesso risultato). Il v3 diceva 1.548,48 €: era
+`lab/rtl-fpga/piano-v4/costi_v4.py`, rifatto in `costi_v4_awk.sh`: stesso risultato). Le aggiunte del 17/12 hanno voci a pagamento fuori
+da questo tetto, ciascuna con un sì a parte (sezione 7, sotto la tabella). Il v3 diceva 1.548,48 €: era
 basso, perché contava le sintesi a 6 ore (fase 3) e a 8 ore (fase 4) quando lo stesso piano dice 6-16 ore, e non contava la simulazione con il
 kit AWS (sezione 7). Fasi 0, 1 e 2: 0 €.
 
@@ -67,6 +68,8 @@ Regola: un lavoro aspetta un altro solo se usa la sua uscita. Altrimenti va in p
 | Fase 4, sintesi e misura | fine fase 3 | le 8 FPGA usano il core già provato su 1 FPGA |
 | Fase 5, parte gratis | runtime host (fase 4, giorno 44) | $display e $finish passano dal runtime host |
 | Fase 5, prova finale | fine fase 4 | la prova è sul SoC grande sulle 8 FPGA |
+| Giro "corri da solo", parte 1 (fase 4) | regola nell'ISA (padrone dell'ISA, aggiunta del 17/12) | il giro tiene fermi gli ingressi, che l'ISA v1 oggi vieta (§6) |
+| Fase 5b (UVM) | guscio della fase 5 (K1-K2), numeri della fase 4, lavoro sui più clock | UVM gira sul guscio; si decide dopo il numero vero; FNX-IR oggi ha un solo clock |
 | Fase 6, riga di comando e CI | sintesi della fase 4 (giorno 63,5) | la riga di comando avvia l'immagine FPGA finale |
 | Fase 6, prova di un estraneo | fine fase 5 | l'estraneo usa i testbench veri |
 | Lavori dello stesso thread | il lavoro prima | un thread fa un lavoro alla volta: per esempio Chipyard aspetta M1 non perché usi FNX-IR, ma perché M1 sblocca la fase 2 e va fatto prima |
@@ -107,14 +110,15 @@ modi (visita ricorsiva in Python, rilassamento avanti e indietro in awk): stesso
 **Margini (STIMATI, giorni che un'attesa può durare in più senza spostare la fine):** quota F2 10 g (può arrivare
 fino al 09/01/2027); quota Standard 15,5 g; sì di Mirco alla fase 2 e alla fase 3: 0,5 g ciascuno, quindi su quei due
 sì ogni giorno di ritardo oltre la mezza giornata sposta la fine di un giorno; sì alla 3a 19,5 g, alla fase 4 10 g,
-alla fase 5 13,5 g, alla fase 6 8 g.
+alla fase 5 13,5 g, alla fase 6 8 g. Le aggiunte del 17/12 ("corri da solo", cocotb, UVM) non sono in questo
+calendario: il loro effetto è scritto nella fase 5, sotto la tabella di cocotb.
 
 **Quanti thread insieme:** al massimo 3 thread di costruzione nello stesso momento, in tre periodi: 24-25/12/2026
 (fasi 1, 2, 3a), 02-03/01/2027 (fasi 2, 3a, 3) e 01-03/02/2027 (fasi 3, 4, 5).
 
 ## 5. Organizzazione del lavoro
 
-- **Un thread per fase:** fase 0, 1, 2, 3a, 3, 4, 5, 6. Ogni thread lavora solo sulla sua fase. Il thread lo apre il
+- **Un thread per fase:** fase 0, 1, 2, 3a, 3, 4, 5, 6, e 5b se Mirco dice sì (sezione 9). Ogni thread lavora solo sulla sua fase. Il thread lo apre il
   coordinatore quando Mirco dà il sì alla fase.
 - **Il coordinatore non scrive ai thread di costruzione.** Mirco parla con ogni thread direttamente. I thread si
   scrivono tra loro solo quando uno aspetta l'altro (tabella 3): chi consegna un traguardo lo dice a chi lo aspetta.
@@ -256,6 +260,7 @@ di Verilator a ogni ciclo.
 | Modello C++ del motore ciclo per ciclo | 3 g | riusa l'interprete come riferimento |
 | Confronto con Verilator sui 3 chip | 3 g | come v3 |
 | Numeri con lo scambio misurato; gstack e revisore | 3 g | come v3 |
+| Su richiesta della fase 3 (aggiunta del 17/12, vedi fase 3): regola del giro di N Vcycle nell'ISA; logica della parte 2 nel modello C++ con un'opzione spenta | 2-3 h di lavoro; la logica del modello dentro le 6-10 h della parte 2 | la fase 2 è padrone dell'ISA e del modello (sezione 5) |
 
 **Catena (stima sotto 3×):**
 - B: clock extra della shell (375-500 MHz): l'efficienza ammessa sale da 4,81 a 6,20 (STIMATO, piano v3), +1 g, 0 €;
@@ -367,6 +372,36 @@ C: clock extra fino a 450-500 MHz, 5 sintesi, 72,51 €, +7 g; D: istruzioni in 
 +14 g; E: core con registri in LUT, 10 sintesi, 145,01 €, +7-14 g; F: ultima voce: dopo 4 mesi bloccati qui, decide
 Mirco.
 
+**Aggiunta (sì di Mirco, 17/12/2026): "corri da solo per N cicli o finché un segnale cambia".** Base:
+`docs/rtl-fpga/testbench-clienti/STIMA.md` §2 (7 giri di revisione, ultimo PULITO). Quando il banco di prova del
+cliente (cocotb o UVM) gira sulla CPU, ogni suo intervento costa un viaggio host-FPGA e il tempo del banco. Se il banco
+interviene ogni 100 cicli o più, il 3× su lr10 resta 2,9-3,0×, ma solo se fra due interventi il motore va avanti
+senza Python e senza fermarsi (STIMATO, `velocita.py`); con il banco a ogni ciclo si scende a 1,25-2,3× (cocotb, senza il banco che dà solo
+il clock, che resta a 2,2-2,8×) e 1,4-2,1× (UVM), e questo il comando non lo cambia. Il calendario della sezione 4 non è stato ricalcolato: Mirco ha
+detto nel progetto (17/12/2026) che conta l'ordine dei passi, non la data.
+
+**Su 8 FPGA il comando sta nel runtime host, non solo nel core** (revisione gstack, `testbench-clienti/gstack/08-...`):
+con l'ISA v1 l'host consegna gli `XSEND` e scrive gli ingressi fra ogni Vcycle (`contratti/ISA.md` §2 punto 4, §5,
+§6). Quindi:
+- **parte 1, runtime host in C (fase 4, insieme al runtime):** un giro di N Vcycle con gli scambi consegnati a ogni
+  Vcycle come oggi e gli ingressi tenuti fermi, che si ferma prima se un segnale scelto cambia; nessun Python nel giro.
+  Su lr10 tiene il 2,9-3,0× se il controllo del segnale viaggia con lo scambio che c'è già a ogni Vcycle (NON
+  VERIFICATO, dipende dalla CL); se costa un viaggio in più per ciclo, 2,35-2,84× (STIMATO, `velocita.py`);
+- **parte 2, core (solo per 1 FPGA, ottimizzazione):** contatore di cicli e confronto su un segnale nel core, così su
+  1 FPGA il giro non passa dall'host.
+
+| Lavoro | Stima | Motivo |
+| --- | --- | --- |
+| Regola nell'ISA: con il giro di N Vcycle gli ingressi restano quelli dell'ultimo ciclo scritto (oggi "un ingresso non scritto per un ciclo è un errore", ISA §6); la fermata su un segnale | 2-3 h di lavoro | il cambio lo fa il padrone dell'ISA (la fase 2 finché è aperta, regola dei contratti della sezione 5), su richiesta: chi fa la fase 3 non tocca l'ISA né il modello della fase 2. Il cambio alza la versione (campo `isa` = 2: ISA.md r. 5 e r. 175, e `lab/rtl-fpga/fase2/motore/modello_rif.py` r. 59 accetta solo interi); nel piano "ISA v2" resta il nome dell'ISA dello scambio sovrapposto, che quando arriva prende il numero dopo |
+| Parte 1: giro nel runtime host in C, con prove (N cicli uguali a N Vcycle chiamati uno alla volta; fermata al ciclo giusto; segnale che non cambia mai; N = 0 e N = 1; segnale che cambia al primo ciclo; segnale letto dal padrone e non da una copia; segnale di più parole; fuori dal giro un ingresso non scritto resta un errore; non regressione: stessi hash dei 3 chip con il giro spento) | 6-10 h di lavoro, il resto da stimare con la CL | dentro il runtime host della fase 4; quanto costa la parte che parla con la CL si sa quando la CL è fissata |
+| Parte 2: contatore e confronto nel core RTL, stesse prove su 1 FPGA; la stessa logica nel modello C++ la scrive il padrone del modello su richiesta, con un'opzione spenta per difetto: la fase 2 finché è aperta; se la parte 2 arriva dopo (piano B qui sotto), il lavoro dello scambio sovrapposto, che dopo la fase 2 cambia il modello con la stessa regola; se anche quel lavoro ha chiuso (giorno 53), la fase 3 stessa, con la stessa opzione spenta e avvisando i thread aperti, come eccezione dichiarata alla regola delle cartelle | 6-10 h di lavoro | logica piccola, dentro il "Core in RTL provato con Verilator", 0 €; passa nelle 30 sintesi già in piano |
+| Con lo scambio sovrapposto (ISA v2, due cicli in volo): la fermata arriva al ciclo k+1; il runtime deve tornare al ciclo k (o dirlo al banco) | da stimare con l'ISA v2 | senza questa regola il banco vedrebbe un ciclo in più senza errore |
+
+**Piano B:** se la parte 2 non entra nel core (tempi della sintesi o spazio), su 8 FPGA non cambia niente (il giro è
+già nella parte 1); su 1 FPGA il giro passa dall'host a ogni ciclo, senza Python (velocità per 1 FPGA non stimata).
+Se la parte 2 va aggiunta dopo le sintesi della fase 3: 1-2 sintesi sue, 14,50-29 € (72,51 € per 5 sintesi, come
+sopra), da chiedere a Mirco. Con la stima (441,67 € contro 713,80 € di tetto) sta nel tetto della fase 3; nel caso peggiore su cui è fatto il tetto no: allora è una voce della riserva con il suo sì (sezione 9, voce 7), contata come le altre voci della riserva (16 h a sintesi, senza il +10%). Non è ancora sommata nella tabella della sezione 7: con questa voce il tetto bloccato sale da 3.818,16 € a 3.847,16 € (STIMATO, `lab/rtl-fpga/testbench-clienti/costo_parte2.py`, rifatto in awk). Restano fuori dal tetto, e si chiedono a parte, anche le prove su FPGA della fase 5b e le ore in più di C6.
+
 ### Fase 4. 8 FPGA e SoC grande: il numero vero (29,5 giorni)
 
 | Lavoro | Stima | Motivo |
@@ -377,6 +412,7 @@ Mirco.
 | 20 sintesi in 4 macchine parallele | 7 g | 20 × 11 h / 4 macchine = 55 h di macchina (2,3 giorni); il resto è correggere |
 | Misura e confronto con Verilator, GEM e Parendi (30 h di f2.48xlarge); Lotus e FireAxe con i numeri pubblicati | 7 g | come v3; Lotus aggiunto il 16/12 (`CONCORRENTI-16-12.md`), nessuna ora in più per i numeri pubblicati; il confronto sullo stesso design è da stimare |
 | gstack e revisore | 2 g | **mancava nel v3** come riga a sé |
+| Giro "corri da solo" nel runtime host (parte 1, vedi fase 3) | 6-10 h di lavoro, il resto con la CL | aggiunta del 17/12 (sì di Mirco), dentro il runtime host |
 
 **Costo:** 876,22 € stimato, tetto 1.435,79 € (`costi_v4.py`). **Catena (dal v3, con costo e tempo):**
 - B: regressione con 8 test in parallelo, uno per FPGA, senza scambi: si misura con le ore già previste, 0 € in più,
@@ -402,6 +438,68 @@ Mirco.
 - D: la parte C++/DPI gira sulla CPU e parla con le FPGA come i "bridge" di FireSim, 45 h di f2.6xlarge 100,14 € nella
   riserva, +21 g;
 - E: ultima voce: il prodotto non si ferma per i testbench; si spedisce con B e si continua.
+
+**Aggiunta (sì di Mirco, 17/12/2026): cocotb con il "guscio".** Base: `docs/rtl-fpga/testbench-clienti/STIMA.md` §3.
+Il guscio è un modulo SystemVerilog generato da noi con le stesse porte del chip: a ogni fronte di clock passa gli
+ingressi al motore e prende le uscite via DPI-C. Si compila con Verilator così com'è e cocotb gira con Verilator così
+com'è (nessuno strumento esterno modificato). Lo stesso guscio serve a UVM (fase 5b) ed è lo stesso meccanismo della
+voce D qui sopra: se si attiva D, il guscio è in buona parte dentro D e non si conta due volte. Vale solo per chip con
+un clock, come tutto il motore oggi. Chi lo usa subito: aziende che lavorano già con cocotb (2 su 19 negli annunci
+letti, MISURATO in `STIMA.md` §1).
+
+| Lavoro | Stima | Motivo |
+| --- | --- | --- |
+| G0: prova di fattibilità (Verilator da sorgente, cocotb 2.0 a versione fissa, un test su PicoRV32, guscio a mano, misura del costo di cocotb per ciclo) | 6-10 h | toglie il rischio più grande prima di scrivere codice |
+| G1-G2: generatore del guscio dal FNX-IR, DPI-C sopra `libmotore.so`, ricerca dei nomi in C++ | 11-17 h | le porte sono già nel FNX-IR; oggi i nomi si risolvono solo in Python |
+| G3: tempi intorno al fronte e uscite che dipendono da ingressi dello stesso ciclo (fotografia, `vcycle`, ripristino) | 10-15 h | la parte dove si sbaglia in silenzio |
+| G4: prove del guscio contro Verilator sui 3 chip della fase 1 | 6-10 h | hash per ciclo uguale |
+| K1-K2: cocotb sul guscio e prove per ogni caso di G3 | 9-15 h | flusso normale di cocotb con Verilator |
+| C6: su FPGA, il guscio usa il giro "corri da solo" (fase 3 e 4) | 10-20 h | prove su 1 FPGA (PicoRV32, Rocket, SoC medi): 5-10 h di f2.6xlarge dentro le 40 h già previste (sezione 7); prova sul SoC grande sulle 8 FPGA: il test cocotb fa da banco della prova finale, dentro le sue 5 h di f2.48xlarge. 0 € in più, deciso da Claude, da rivedere; se servono ore in più, 2,23 €/h su f2.6xlarge e 17,80 €/h su f2.48xlarge, con il sì di Mirco. Nessuna sintesi in più. Su FPGA la fotografia di G3 non si può ripristinare: l'host scrive solo le parole degli ingressi e le destinazioni degli scambi (ISA §2 punto 4 e §6, "Posti dell'host"); quindi su FPGA vale il piano B di G3 (uscite solo al fronte) finché il padrone dell'ISA non aggiunge la scrittura dello stato (da stimare) |
+| **Totale** | **52-87 h di lavoro, 0 € in più** | 42-67 h sul modello C++, il resto su FPGA dentro le ore della prova finale |
+
+**Ordine nel thread della fase 5** (un lavoro alla volta): G0 all'inizio, dopo l'installazione (dice subito se la
+strada regge); G1-K2 dopo le primitive e i riscv-tests sul modello, prima della prova finale; C6 dentro la prova
+finale. Calendario non ricalcolato (STIMATO, `lab/rtl-fpga/testbench-clienti/calendario_tre_passi.py`, rifatto in
+awk con lo stesso risultato): G0-K2 (42-67 h) e la parte 1 nel runtime host (6-10 h; F4.1 ha 3 g prima di spostare F4.2 e 10 g prima di
+spostare la fine, e la fase 5 la aspetta) usano il margine della fase 5: con 8 h al giorno sono 6-9,6 giorni e stanno nei 13,5 giorni, che
+scendono a 3,9-7,5 giorni (sezione 4 non aggiornata); con il ritmo della fase 2 (66 h per 33,5 giorni del piano)
+sarebbero 24-39 giorni e sposterebbero la fine. Sul cammino critico stanno invece regola ISA (2-3 h), parte 2 (6-10 h,
+F3.1 ha 0,5 g di margine) e C6 (10-20 h, dentro F5.3): 18-33 h, cioè fino a 2,25-4,1 giorni in più sulla fine del
+progetto con 8 h al giorno, fino a 9-17 giorni con il ritmo della fase 2.
+
+Le ore sono di lavoro (8 h = un giorno di lavoro), non giorni di calendario del piano, che contano con un altro ritmo
+(fase 2: 26 g del piano più 7,5 g di un memo per circa 66 h, `fase2/PROGETTO-fase2.md` r. 231).
+
+**Piano B:** se G0 mostra che cocotb non regge il guscio, una libreria VPI nostra che carica la libreria VPI di cocotb
+così com'è (+30-45 h, 0 €); se anche quella non va, un adattatore Python sopra `veloce.Macchina` con la forma dei
+driver di cocotb, dichiarato come ripiego e non come supporto a cocotb. Se G3 non va, v1 aggiorna le uscite solo al
+fronte e ferma con un messaggio i test che le leggono prima. Con lo scambio sovrapposto (ISA v2) lo stato è in doppia copia:
+la fotografia di G3 va rifatta su quella forma (da stimare con l'ISA v2).
+
+### Fase 5b. UVM (facoltativa, dopo i numeri della fase 4; aggiunta con il sì di Mirco, 17/12/2026)
+
+Base: `docs/rtl-fpga/testbench-clienti/STIMA.md` §4. UVM è il metodo principale in 15 aziende su 19 negli annunci
+letti (MISURATO); il primo prodotto (test lungo) non ne ha bisogno. Strada A, "a segnali": il banco UVM del cliente
+gira in un simulatore SystemVerilog sulla CPU della stessa macchina, con il guscio della fase 5 al posto del chip.
+Con il banco che tocca il chip a ogni ciclo la velocità su lr10 è 1,4-2,1× (STIMATO). Parte solo con un sì di Mirco dopo i
+numeri della fase 4, con un thread suo, e dopo il lavoro sui più clock nel motore (prerequisito: oggi FNX-IR ha un
+solo clock; quel lavoro non ha ancora fase né padrone, si stima e si chiede a Mirco prima della 5b).
+
+| Lavoro | Stima | Motivo |
+| --- | --- | --- |
+| U0: prova con Verilator 5 e UVM 2017 (gratis), esempio Antmicro, prima tutto in Verilator poi con il guscio | 6-10 h | Antmicro dichiara che UVM 2017 si elabora, non che ogni banco funziona |
+| U3: accesso "da dietro" ai registri (`uvm_hdl_*`): UVM compilato senza `UVM_NO_DPI`, con le funzioni C `uvm_hdl_*` scritte da noi sopra la ricerca dei nomi; `force` e `release` fermati con un messaggio | 5-8 h | i banchi UVM usano spesso il backdoor; NON VERIFICATO che Verilator accetti questa variante; vale sul modello C++: su FPGA l'host scrive solo ingressi e scambi (ISA §2 punto 4 e §6, "Posti dell'host"), quindi lì il deposito si ferma con un messaggio finché l'ISA non lo permette (da stimare) |
+| U4: asserzioni legate al chip con `bind`: restano solo quelle sulle porte, le altre si elencano | 3-5 h | metterle nel motore è un lavoro grande (40-80 h), dopo |
+| U5: prove su 2-3 banchi UVM pubblici che girano in Verilator | 12-20 h | stesso esito e stessa copertura con e senza guscio |
+| **Totale** | **26-43 h di lavoro, 0 € con Verilator** | sopra la fase 5 (guscio già fatto) |
+| In più, su FPGA: giro "corri da solo" già fatto in fase 3-5, solo prove | 0-4 h: su 1 FPGA fino a 8,90 € (f2.6xlarge), sul SoC grande fino a 71,21 € (f2.48xlarge) | da chiedere con la 5b |
+
+**Piano B:** se Verilator non regge i banchi UVM, la stessa strada con il simulatore commerciale del cliente (VCS,
+Xcelium, Questa): il nostro lavoro non cambia, ma le licenze in un servizio cloud sono NON VERIFICATE e ogni passo che
+costa si chiede prima a Mirco. Se U3 non va, il banco usa l'accesso "dal davanti" (bus del chip) e si dichiarano i
+registri non visibili (+2-4 h). Se 1,4-2,1× è troppo poco, si vende il test lungo (3×) e la strada "a transazioni"
+degli emulatori (driver sintetizzabili nel motore, 80-160 h più il lavoro del cliente, STIMATO molto incerto) si
+valuta dopo la fase 6.
 
 ### Fase 6. Prodotto pronto da mostrare (14,5 giorni)
 
@@ -437,6 +535,10 @@ indirizzi IPv4 e S3.
 | S3, 12 mesi | - | 15,51 (v3) |
 | **Totale** | **1.752,40** | **3.818,16** |
 
+Fuori da questa tabella, ciascuna con un sì a parte: il piano B della parte 2 del "corri da solo" (fino a 29,00 €,
+fase 3), le prove su FPGA della fase 5b, le ore in più di C6 (fase 5) e, nel piano B della 5b, le licenze del simulatore
+commerciale (non stimate), aggiunte del 17/12.
+
 **Con i crediti (STIMATO, ipotesi prudente: l'IVA si paga su tutto il consumo):** da pagare 1.660,27 € con 100 $;
 1.568,15 € con 200 $; 646,92 € con 1.200 $.
 
@@ -465,13 +567,16 @@ numero vero esiste già. Con questo calendario il numero vero arriva il 26/02/20
 5. **Sì alla fase 3a**, che copre la sua spesa (78,46 € stimati, tetto 129,46 €), verso il giorno 1.
 6. **Sì alla fase 2** quando la fase 1 arriva a M1 (verso il 22/12) e a ogni fase dopo, quando il suo thread lo
    chiede. I sì alla fase 2 e alla fase 3 hanno solo mezza giornata di margine.
-7. **Sì a parte, quando servono:** ogni voce a pagamento della riserva (catene); ogni contatto con terzi (Open Cloud
+7. **Sì a parte, quando servono:** ogni voce a pagamento della riserva (catene); le voci a pagamento delle aggiunte
+   del 17/12 fuori dal tetto (sezione 7, sotto la tabella); ogni contatto con terzi (Open Cloud
    Testbed, EPCC, l'estraneo della fase 6); ogni nuova domanda ad AWS (quota in un'altra regione, richieste
    ripetute); l'uso dei minuti di GitHub Actions per l'azione CI (fase 6); la pagina
    pubblica con i numeri (fase 6).
 8. **Decisioni grandi, quando arrivano:** cambiare l'obiettivo di vendita (fase 2, voce E); fermarsi dopo 4 mesi
    bloccati in fase 3 o 4 (sezione 8); approvare la proposta "il sì a una fase a pagamento copre la sua spesa fino al
    tetto" (sezione 7), da decidere insieme al sì alla 3a.
+9. **Sì alla fase 5b (UVM)** dopo i numeri della fase 4, con un thread suo, e prima il sì al lavoro sui più clock nel
+   motore (da stimare) che le serve.
 
 ## 10. Revisione gstack e revisore esterno
 

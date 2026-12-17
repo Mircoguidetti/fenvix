@@ -1,0 +1,45 @@
+rocket128 {'operazioni': 33898, 'registri': 2022, 'memorie': 90, 'operazioni_gemmini': 0, 'registri_gemmini': 0, 'memorie_gemmini': 0}
+piccolo {'operazioni': 83694, 'registri': 8896, 'memorie': 161, 'operazioni_gemmini': 46034, 'registri_gemmini': 6566, 'memorie_gemmini': 28}
+serie {'operazioni': 123145, 'registri': 13030, 'memorie': 161, 'operazioni_gemmini': 85485, 'registri_gemmini': 10700, 'memorie_gemmini': 28}
+rocket128 12 {"sta": true, "vcpl": 4054, "parole_max": 4028, "nop": 6, "istruzioni": 46908, "secondi": 9.9, "cammino_critico": 1230, "nodi_core_max": 4424, "core_per_ciclo": 48648, "copie_C": 22, "velocita_C": 0.005426739023186976}
+rocket128 13 {"sta": true, "vcpl": 3758, "parole_max": 3745, "nop": 12, "istruzioni": 46920, "secondi": 11.0, "cammino_critico": 1248, "nodi_core_max": 4009, "core_per_ciclo": 48854, "copie_C": 20, "velocita_C": 0.005321979776476849}
+rocket128 14 {"sta": true, "vcpl": 3503, "parole_max": 3490, "nop": 28, "istruzioni": 47092, "secondi": 8.9, "cammino_critico": 1236, "nodi_core_max": 3830, "core_per_ciclo": 49042, "copie_C": 19, "velocita_C": 0.005423922352269483}
+rocket128 16 {"sta": true, "vcpl": 3206, "parole_max": 3054, "nop": 39, "istruzioni": 47054, "secondi": 9.4, "cammino_critico": 1257, "nodi_core_max": 3280, "core_per_ciclo": 51296, "copie_C": 16, "velocita_C": 0.004990642545227698}
+rocket128 20 {"sta": true, "vcpl": 2732, "parole_max": 2669, "nop": 61, "istruzioni": 48723, "secondi": 10.4, "cammino_critico": 1473, "nodi_core_max": 2727, "core_per_ciclo": 54640, "copie_C": 13, "velocita_C": 0.004758418740849195}
+rocket128 24 {"sta": true, "vcpl": 2410, "parole_max": 2255, "nop": 279, "istruzioni": 48880, "secondi": 11.3, "cammino_critico": 1222, "nodi_core_max": 2229, "core_per_ciclo": 57840, "copie_C": 11, "velocita_C": 0.004564315352697096}
+rocket128 32 {"sta": true, "vcpl": 1987, "parole_max": 1761, "nop": 415, "istruzioni": 48992, "secondi": 9.4, "cammino_critico": 1353, "nodi_core_max": 1758, "core_per_ciclo": 63584, "copie_C": 8, "velocita_C": 0.004026170105686965}
+piccolo 24 {"sta": false, "errore": "ErroreCalendario: core 6: 3416 registri, pi\u00f9 di 2.048"}
+piccolo 26 {"sta": false, "errore": "ErroreCalendario: core 1: 3519 registri, pi\u00f9 di 2.048"}
+piccolo 28 {"sta": false, "errore": "ErroreCalendario: core 9: 3037 registri, pi\u00f9 di 2.048"}
+piccolo 30 {"sta": false, "errore": "ErroreCalendario: core 15: 2986 registri, pi\u00f9 di 2.048"}
+piccolo 32 {"sta": false, "errore": "ErroreCalendario: core 6: 2512 registri, pi\u00f9 di 2.048"}
+piccolo 36 {"sta": false, "errore": "ErroreCalendario: core 2: 2487 registri, pi\u00f9 di 2.048"}
+piccolo 40 {"sta": false, "errore": "ErroreCalendario: core 29: 2193 registri, pi\u00f9 di 2.048"}
+piccolo 48 {"sta": true, "vcpl": 3710, "parole_max": 2746, "nop": 1061, "istruzioni": 120418, "secondi": 30.5, "cammino_critico": 3990, "nodi_core_max": 2696, "core_per_ciclo": 178080, "copie_C": 5, "velocita_C": 0.0013477088948787063}
+piccolo 64 {"sta": true, "vcpl": 3921, "parole_max": 2129, "nop": 1368, "istruzioni": 121975, "secondi": 39.1, "cammino_critico": 3356, "nodi_core_max": 2125, "core_per_ciclo": 250944, "copie_C": 4, "velocita_C": 0.00102014792144861}
+serie 32 {"sta": false, "errore": "ErroreCalendario: core 10: 2976 registri, pi\u00f9 di 2.048"}
+serie 36 {"sta": false, "errore": "ErroreCalendario: core 1: 2581 registri, pi\u00f9 di 2.048"}
+serie 40 {"sta": false, "errore": "ErroreCalendario: core 1: 2505 registri, pi\u00f9 di 2.048"}
+serie 44 {"sta": false, "errore": "ErroreDividi: le memorie (219680 parole) non stanno in 44 core da 32768 parole"}
+serie 48 {"sta": false, "errore": "ErroreDividi: le memorie (219680 parole) non stanno in 48 core da 32768 parole"}
+serie 56 {"sta": false, "errore": "ErroreDividi: le memorie (219680 parole) non stanno in 56 core da 32768 parole"}
+serie 64 {"sta": false, "errore": "ErroreCalendario: core 9: 2396 registri, pi\u00f9 di 2.048"}
+serie 80 {"sta": true, "vcpl": 3969, "parole_max": 2951, "nop": 1372, "istruzioni": 217064, "secondi": 45.9, "cammino_critico": 4170, "nodi_core_max": 2951, "core_per_ciclo": 317520, "copie_C": 3, "velocita_C": 0.0007558578987150416}
+serie 96 {"sta": true, "vcpl": 4037, "parole_max": 2527, "nop": 2129, "istruzioni": 218284, "secondi": 48.8, "cammino_critico": 2985, "nodi_core_max": 2513, "core_per_ciclo": 387552, "copie_C": 2, "velocita_C": 0.0004954173891503591}
+{
+ "rocket128": {
+  "k_minimo": "12",
+  "costo_minimo_k": "12",
+  "velocita_C_migliore_k": "12"
+ },
+ "piccolo": {
+  "k_minimo": "48",
+  "costo_minimo_k": "48",
+  "velocita_C_migliore_k": "48"
+ },
+ "serie": {
+  "k_minimo": "80",
+  "costo_minimo_k": "80",
+  "velocita_C_migliore_k": "80"
+ }
+}

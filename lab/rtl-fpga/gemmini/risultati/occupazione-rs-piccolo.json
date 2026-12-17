@@ -1,0 +1,27 @@
+{
+ "cicli": 12500,
+ "voci": {
+  "ld": 8,
+  "ex": 16,
+  "st": 4
+ },
+ "occupazione_massima": {
+  "ld": {
+   "voci": 8,
+   "ciclo": 9488
+  },
+  "ex": {
+   "voci": 16,
+   "ciclo": 9558
+  },
+  "st": {
+   "voci": 4,
+   "ciclo": 9571
+  }
+ },
+ "voci_mai_valide": {
+  "ld": [],
+  "ex": [],
+  "st": []
+ }
+}
