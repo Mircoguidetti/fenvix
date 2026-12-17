@@ -1,0 +1,56 @@
+cambio GBP->USD 1.2760
+costo annuo ingegnere (Olix Bristol, minimo dell'annuncio) 144,390 GBP = 184,246 USD
+costo orario ingegnere ING 108.22 USD/h
+stima fase 2 vcpl_lr10_alto: 18.0 kHz, S = 1.94
+stima fase 2 vcpl_lr10_basso: 32.8 kHz, S = 3.54
+stima a 375 MHz, FPGA lenta corretta, vcpl_lr10_corretta_266: 40.2 kHz, S = 4.34
+stima a 375 MHz, FPGA lenta corretta, vcpl_lr10_basso: 47.6 kHz, S = 5.13
+
+prezzo massimo di Fenvix (USD per ora di f2.48xlarge) = V - F2; negativo = il cliente perde anche a prezzo 0
+S      w=0.0    w=0.1    w=0.25   w=0.5  
+1.5      -11.56     -6.14      1.97     15.50
+1.9      -10.41     -0.67     13.94     38.29
+3.0       -7.27     14.37     46.84    100.95
+3.5       -5.84     21.21     61.79    129.43
+5.0       -1.56     41.73    106.66    214.88
+10.0      12.72    110.12    256.22    499.71
+30.0      69.84    383.68    854.44   1639.05
+
+S di pareggio a prezzo 0 (solo hardware): w=0 -> 5.55
+regressione (tanti test in parallelo, 1 thread per core): c7i.16xlarge fa 14.40 kHz in tutto contro 9.27 kHz del multithread: S efficace = S x 0.644
+S di pareggio a prezzo 0 in regressione: 8.62
+S di pareggio a prezzo 0, w=0, con Savings Plan 3 anni su tutte e due: 5.44
+
+caso di riferimento S=3.0, w=0.25: V = 62.68, netto V-F2 = 46.84 USD/h
+prezzo basso: 25% del netto -> 11 USD/h = 0.183 USD/min
+prezzo medio: 50% del netto -> 23 USD/h = 0.383 USD/min
+prezzo alto: 75% del netto -> 35 USD/h = 0.583 USD/min
+
+S minimo perche' il cliente non perda, per prezzo e w: da V(S,w) = F2 + p, S = (F2 + p + w*ING) / (CPU + w*ING)
+prezzo  w=0.0    w=0.1    w=0.25   w=0.5  
+basso      9.40     2.75     1.80     1.42
+medio     13.60     3.63     2.20     1.63
+alto      17.80     4.51     2.60     1.84
+
+incasso nostro all'anno per cliente (USD), dopo la commissione privata del 3%
+ore per macchina 2000
+  basso  1 macch.       21,340  3 macch.       64,020  5 macch.      106,700
+  medio  1 macch.       44,620  3 macch.      133,860  5 macch.      223,100
+  alto   1 macch.       67,900  3 macch.      203,700  5 macch.      339,500
+ore per macchina 8760
+  basso  1 macch.       93,469  3 macch.      280,408  5 macch.      467,346
+  medio  1 macch.      195,436  3 macch.      586,307  5 macch.      977,178
+  alto   1 macch.      297,402  3 macch.      892,206  5 macch.    1,487,010
+
+lato cliente, caso di riferimento, 2000 ore per macchina: spesa totale (AWS + Fenvix) e guadagno netto per macchina
+  basso  spesa     53,680  guadagno netto     71,677  (quota nostra del netto 23%)
+  medio  spesa     77,680  guadagno netto     47,677  (quota nostra del netto 49%)
+  alto   spesa    101,680  guadagno netto     23,677  (quota nostra del netto 75%)
+
+sensibilita': stipendio medio Payscale UK -> ING 42.34 USD/h, netto di riferimento 13.90 USD/h, prezzi 25/50/75% = 3, 6, 10 USD/h
+
+Tokyo (regione piu' cara): prezzo massimo nel caso di riferimento 41.29
+DRAGEN su F2: software / hardware = 15.15 (f2.6xlarge), 11.36 (f2.12xlarge)
+  Fenvix basso: software / hardware = 0.69
+  Fenvix medio: software / hardware = 1.45
+  Fenvix alto: software / hardware = 2.21

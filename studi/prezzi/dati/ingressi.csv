@@ -1,0 +1,31 @@
+# nome,valore,etichetta,fonte
+# Ogni numero usato da calcoli/valore.py e calcoli/per_test.awk. Le etichette seguono PREZZI.md.
+f2_usd_h,15.84,RIPORTATO,listino AWS bulk 17/12/2026 us-east-1 (calcoli/uscita_prezzi_f2.txt); regione piu' cara Tokyo 21.3888
+f2_tokyo_usd_h,21.3888,RIPORTATO,listino AWS bulk 17/12/2026 ap-northeast-1 (calcoli/uscita_prezzi_f2.txt)
+cpu_usd_h,2.856,RIPORTATO,listino AWS bulk 17/12/2026 c7i.16xlarge us-east-1 (dati/aws-c7i-us-east-1.csv): 64 vCPU = 32 core fisici
+verilator_mt_khz,9.27,RIPORTATO,Parendi arXiv 2403.04714 tab. 3: lr10 su ix3 (Xeon 6348) a 28 thread (lab/rtl-fpga/dati/parendi_tab3.csv)
+verilator_1t_khz,0.45,RIPORTATO,Parendi tab. 3: lr10 su ix3 a 1 thread
+core_cpu,32,RIPORTATO,c7i.16xlarge 64 vCPU / 2 thread per core
+stipendio_gbp,123000,DICHIARATO,annuncio Olix DV engineer Bristol "starting from 123K" (olix.com/careersatolix/digital-design-verification-engineer)
+ni_aliquota,0.15,RIPORTATO,gov.uk rates and thresholds for employers 2026-27: secondary Class 1 15%
+ni_soglia_gbp,5000,RIPORTATO,gov.uk: secondary threshold 5000 GBP/anno
+pensione_aliquota,0.03,STIMATO,minimo legale del datore (auto-enrolment) applicato a tutto lo stipendio: semplificazione per eccesso
+ore_anno,1702.5,STIMATO,7.5 h x (260 giorni - 25 ferie (annuncio Fractile) - 8 festivi in Inghilterra)
+usd_per_eur,1.0704,RIPORTATO,BCE tassi di riferimento 16/12/2026
+gbp_per_eur,0.83885,RIPORTATO,BCE tassi di riferimento 16/12/2026
+commissione_privata,0.03,RIPORTATO,AWS Marketplace listing fees: offerte private sotto 1 M$ (docs/rtl-fpga/vendita/COME-VENDERE.md sez. 3.3)
+ore_macchina_anno,2000,STIMATO,8 h x 250 giorni lavorativi: la macchina gira quando qualcuno aspetta
+ore_macchina_anno_max,8760,STIMATO,24 h x 365: tetto fisico
+vcpl_lr10_alto,13402,STIMATO,docs/rtl-fpga/fase2/NUMERI.md par. 2: VCPL lr10 a 266 core per FPGA con R di oggi (stima non approvata)
+vcpl_lr10_basso,7129,STIMATO,docs/rtl-fpga/fase2/NUMERI.md par. 2: VCPL lr10 a 320 core per FPGA con la FPGA lenta corretta
+clock_mhz,250,STIMATO,docs/rtl-fpga/fase2/NUMERI.md par. 1: clock del caso del piano
+t_x_us,2,STIMATO,docs/rtl-fpga/fase2/NUMERI.md par. 1: tempo di scambio fra FPGA del caso del piano (lo misura la fase 3a)
+dragen_f2_6xl_usd_h,30,DICHIARATO,AWS Marketplace DRAGEN Complete Suite (Illumina) prodview-ypz2tpzy6f5xq: software su f2.6xlarge
+dragen_f2_12xl_usd_h,45,DICHIARATO,AWS Marketplace DRAGEN Complete Suite: software su f2.12xlarge
+f2_6xl_usd_h,1.98,RIPORTATO,listino AWS 14/12/2026 us-east-1 (lab/rtl-fpga/dati/prezzi.csv)
+f2_12xl_usd_h,3.96,RIPORTATO,listino AWS 14/12/2026 us-east-1 (lab/rtl-fpga/dati/prezzi.csv)
+f2_sp3_usd_h,5.95584,RIPORTATO,Savings Plan EC2 Instance 3 anni tutto anticipato f2.48xlarge us-east-1 (dati/aws-savings-plan-f2-48xlarge-us-east-1.csv)
+cpu_sp3_usd_h,1.09439,RIPORTATO,Savings Plan EC2 Instance 3 anni tutto anticipato c7i.16xlarge us-east-1 (stesso file)
+stipendio_payscale_gbp,48508,RIPORTATO,Payscale UK Design Verification Engineer, media 39 profili, aggiornato 28/01/2024 (sensibilita')
+vcpl_lr10_corretta_266,8576,STIMATO,docs/rtl-fpga/fase2/NUMERI.md par. 2: VCPL lr10 a 266 core per FPGA con la FPGA lenta corretta
+clock_alto_mhz,375,STIMATO,docs/rtl-fpga/fase2/NUMERI.md par. 2: clock della voce C di fase 3 (non gratis)

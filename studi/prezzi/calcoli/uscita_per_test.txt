@@ -1,0 +1,16 @@
+costo ingegnere: 811.66 USD al giorno, 108.22 USD/h
+prezzo massimo (USD/h) per S (righe) e w (colonne), per bisezione su un test di 1e9 cicli
+S=1.5       -11.56      -6.14       1.97      15.50
+S=1.9       -10.41      -0.67      13.94      38.29
+S=3          -7.27      14.37      46.84     100.95
+S=3.5        -5.84      21.21      61.79     129.43
+S=5          -1.56      41.73     106.66     214.88
+S=10         12.72     110.12     256.22     499.71
+S=30         69.84     383.68     854.44    1639.05
+netto di riferimento (S=3, w=0,25): 46.84 USD/h
+basso 11 USD/h: 1 macchina 21340, 3 macchine 64020, 5 macchine 106700 USD/anno
+medio 23 USD/h: 1 macchina 44620, 3 macchine 133860, 5 macchine 223100 USD/anno
+alto 35 USD/h: 1 macchina 67900, 3 macchine 203700, 5 macchine 339500 USD/anno
+sensibilita' Payscale: netto di riferimento 13.90 USD/h
+S di pareggio a prezzo 0, w=0: 5.55
+S di pareggio a prezzo 0 in regressione (1 thread per core): 8.62
