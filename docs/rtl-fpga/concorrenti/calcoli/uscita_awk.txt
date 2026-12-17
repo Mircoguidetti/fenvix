@@ -1,0 +1,10 @@
+fattore dichiarato VeriFire / simulazione tradizionale: 1000000.00
+VeriFire 125 MHz / Verilator F1 1 kHz: 125000.00
+VeriFire 125 MHz / Verilator F1 300 Hz: 416666.67
+riduzione tempo di costruzione F1->F2 (%): 80.00
+VeriFire 125 MHz / vecchio tetto Fenvix 47 kHz: 2659.57
+VeriFire 125 MHz / soglia Fenvix 3x 27,8 kHz: 4496.40
+IPOTESI: VeriFire 'typically 10x' su Verilator a 1 kHz (Hz): 10000.00
+Aldec Cloud Edition $/h (730 h/mese): 3.23
+sintesi in piu su m7i.4xlarge, 11 h (EUR con IVA): 9.97
+sintesi in piu su m7i.4xlarge, 16 h (EUR con IVA): 14.50
