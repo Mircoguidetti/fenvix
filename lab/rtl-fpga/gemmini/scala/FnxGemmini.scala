@@ -21,3 +21,6 @@ class FnxGemminiPiccoloProvaConfig extends Config(
   new DefaultGemminiConfig(GemminiConfigs.defaultConfig.copy(meshRows = 8, meshColumns = 8, dataflow = Dataflow.WS,
     sp_capacity = CapacityInKilobytes(64), acc_capacity = CapacityInKilobytes(32))) ++
   new WithSbus128 ++ new FnxDefaultProvaConfig)
+
+/** Base per il confronto (L6): Rocket grande con lo stesso bus a 128 bit delle configurazioni Gemmini, senza Gemmini. */
+class FnxRocketSbus128ProvaConfig extends Config(new WithSbus128 ++ new FnxDefaultProvaConfig)

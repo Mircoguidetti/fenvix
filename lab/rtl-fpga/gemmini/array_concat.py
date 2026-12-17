@@ -40,29 +40,29 @@ def riscrivi(testo):
     if "hw.array_concat" not in testo:
         return testo, 0
     defs = {m.group(1): (m.group(2), m.group(3)) for m in DEF.finditer(testo)}
-    costanti = {"false": "%fnx_concat_0", "true": "%fnx_concat_1"}
     n = 0
 
     def uno(m):
         nonlocal n
+        n += 1
+        # costanti di bit proprie di questo array_concat, subito prima, con la sua stessa posizione (loc): così la
+        # mappa delle istanze (--mappa-istanze) le mette nella stessa istanza
+        costanti = {"false": f"%fnx_concat{n}_0", "true": f"%fnx_concat{n}_1"}
         ops = [x.strip() for x in m.group(2).split(",")]
         el = [e for o in ops for e in _elementi(o, defs, costanti)]
         if len(el) != int(m.group(5)):
             raise ErroreConcat(f"{m.group(1)}: {len(el)} elementi invece di {m.group(5)}")
         if m.group(6) != "i1" and any(e in costanti.values() for e in el):
             raise ErroreConcat(f"{m.group(1)}: costanti di bit in un array di {m.group(6)}")
-        n += 1
+        loc = re.search(r" (loc\([^)]*\))\s*$", m.group(7))
+        coda = f" {loc.group(1)}" if loc else ""
+        righe = [f'    {costanti["false"]} = "hw.constant"() <{{value = false}}> : () -> i1{coda}',
+                 f'    {costanti["true"]} = "hw.constant"() <{{value = true}}> : () -> i1{coda}']
         tipi = ", ".join([m.group(6)] * len(el))
-        return (f'    {m.group(1)} = "hw.array_create"({", ".join(el)}) : ({tipi}) -> {m.group(4)}{m.group(7)}')
+        righe.append(f'    {m.group(1)} = "hw.array_create"({", ".join(el)}) : ({tipi}) -> {m.group(4)}{m.group(7)}')
+        return "\n".join(righe)
 
     nuovo = CONCAT.sub(uno, testo)
     if "hw.array_concat" in nuovo:
         raise ErroreConcat("resta un hw.array_concat di forma non attesa")
-    # le due costanti di bit, all'inizio del corpo del modulo appiattito (dopo la prima riga con "^bb0" o "hw.module")
-    righe = nuovo.split("\n")
-    for i, r in enumerate(righe):
-        if r.startswith("    %") and "=" in r:
-            righe.insert(i, '    %fnx_concat_1 = "hw.constant"() <{value = true}> : () -> i1')
-            righe.insert(i, '    %fnx_concat_0 = "hw.constant"() <{value = false}> : () -> i1')
-            break
-    return "\n".join(righe), n
+    return nuovo, n

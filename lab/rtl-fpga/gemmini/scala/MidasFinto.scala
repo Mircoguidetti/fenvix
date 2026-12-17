@@ -1,5 +1,7 @@
 // Sostituto nostro di midas.targetutils (FireSim), solo per compilare Gemmini fuori da Chipyard senza modificarlo.
-// Gemmini usa PerfCounter e SynthesizePrintf solo per contatori e stampe di FireSim: qui non generano hardware.
+// Gemmini usa PerfCounter e SynthesizePrintf solo per contatori e stampe di FireSim. PerfCounter qui non genera
+// hardware; SynthesizePrintf restituisce il testo e Gemmini ne fa una printf normale (solo stampa: il convertitore
+// la scarta, la logica non cambia).
 package midas.targetutils
 
 import chisel3._

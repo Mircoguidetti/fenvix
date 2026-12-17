@@ -1,0 +1,26 @@
+piccolo {'operazioni': 83694, 'registri': 8896, 'memorie': 161, 'operazioni_gemmini': 46034, 'registri_gemmini': 6566, 'memorie_gemmini': 28}
+serie {'operazioni': 123145, 'registri': 13030, 'memorie': 161, 'operazioni_gemmini': 85485, 'registri_gemmini': 10700, 'memorie_gemmini': 28}
+piccolo 44 {"sta": true, "vcpl": 4020, "parole_max": 3019, "nop": 799, "istruzioni": 120187, "secondi": 29.0, "cammino_critico": 4049, "nodi_core_max": 3019, "core_per_ciclo": 176880, "copie_C": 6, "velocita_C": 0.0014925373134328358}
+piccolo 52 {"sta": true, "vcpl": 3712, "parole_max": 2617, "nop": 1299, "istruzioni": 120935, "secondi": 34.2, "cammino_critico": 3697, "nodi_core_max": 2617, "core_per_ciclo": 193024, "copie_C": 5, "velocita_C": 0.0013469827586206897}
+piccolo 56 {"sta": true, "vcpl": 3417, "parole_max": 2441, "nop": 1532, "istruzioni": 121787, "secondi": 59.1, "cammino_critico": 3336, "nodi_core_max": 2438, "core_per_ciclo": 191352, "copie_C": 4, "velocita_C": 0.001170617500731636}
+piccolo 72 {"sta": true, "vcpl": 3367, "parole_max": 1919, "nop": 2367, "istruzioni": 122504, "secondi": 51.9, "cammino_critico": 4575, "nodi_core_max": 1953, "core_per_ciclo": 242424, "copie_C": 3, "velocita_C": 0.000891000891000891}
+piccolo 80 {"sta": true, "vcpl": 3628, "parole_max": 1752, "nop": 2550, "istruzioni": 122758, "secondi": 31.6, "cammino_critico": 3216, "nodi_core_max": 1705, "core_per_ciclo": 290240, "copie_C": 3, "velocita_C": 0.0008269018743109151}
+piccolo 96 {"sta": true, "vcpl": 3343, "parole_max": 1478, "nop": 2749, "istruzioni": 123489, "secondi": 37.1, "cammino_critico": 3377, "nodi_core_max": 1478, "core_per_ciclo": 320928, "copie_C": 2, "velocita_C": 0.0005982650314089142}
+piccolo 128 {"sta": true, "vcpl": 3479, "parole_max": 1209, "nop": 4502, "istruzioni": 126111, "secondi": 55.2, "cammino_critico": 3207, "nodi_core_max": 1185, "core_per_ciclo": 445312, "copie_C": 2, "velocita_C": 0.0005748778384593274}
+serie 72 {"sta": false, "errore": "ErroreCalendario: core 19: 2110 registri, pi\u00f9 di 2.048"}
+serie 88 {"sta": true, "vcpl": 3925, "parole_max": 2892, "nop": 1711, "istruzioni": 217620, "secondi": 56.9, "cammino_critico": 4189, "nodi_core_max": 2733, "core_per_ciclo": 345400, "copie_C": 3, "velocita_C": 0.0007643312101910828}
+serie 112 {"sta": true, "vcpl": 3867, "parole_max": 2193, "nop": 2930, "istruzioni": 219302, "secondi": 62.4, "cammino_critico": 3035, "nodi_core_max": 2114, "core_per_ciclo": 433104, "copie_C": 2, "velocita_C": 0.000517196793379881}
+serie 128 {"sta": true, "vcpl": 3873, "parole_max": 1970, "nop": 2858, "istruzioni": 219643, "secondi": 68.3, "cammino_critico": 2964, "nodi_core_max": 1965, "core_per_ciclo": 495744, "copie_C": 2, "velocita_C": 0.0005163955589981926}
+serie 160 {"sta": true, "vcpl": 3368, "parole_max": 1634, "nop": 4244, "istruzioni": 221608, "secondi": 84.7, "cammino_critico": 3403, "nodi_core_max": 1634, "core_per_ciclo": 538880, "copie_C": 1, "velocita_C": 0.0002969121140142518}
+{
+ "piccolo": {
+  "k_minimo": "44",
+  "costo_minimo_k": "44",
+  "velocita_C_migliore_k": "44"
+ },
+ "serie": {
+  "k_minimo": "88",
+  "costo_minimo_k": "88",
+  "velocita_C_migliore_k": "88"
+ }
+}

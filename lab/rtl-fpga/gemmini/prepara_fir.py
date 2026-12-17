@@ -38,8 +38,14 @@ def main():
     plusarg = {r.split()[1] for r in testo.splitlines() if r.startswith("  extmodule ") and "plusarg_reader" in r}
     nuovo, n = sostituisci(testo)
     tenute, tolte = filtra(json.load(open(ai)), plusarg)
-    open(fo, "w").write(nuovo)
-    json.dump(tenute, open(ao, "w"), indent=1)
+    # file temporanei e poi rinomina, il .fir per ultimo: un .fir esistente vuol dire che entrambi sono completi
+    # (installa-gemmini.sh decide se rigenerare guardando il .fir)
+    with open(ao + ".tmp", "w") as f:
+        json.dump(tenute, f, indent=1)
+    with open(fo + ".tmp", "w") as f:
+        f.write(nuovo)
+    os.replace(ao + ".tmp", ao)
+    os.replace(fo + ".tmp", fo)
     print(f"plusarg_reader sostituiti: {n}; annotazioni tolte: {tolte}; tenute: {len(tenute)}")
 
 

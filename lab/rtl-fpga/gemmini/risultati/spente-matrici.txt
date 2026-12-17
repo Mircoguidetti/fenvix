@@ -1,0 +1,91 @@
+{
+ "N": 12500,
+ "K": 1250,
+ "costo_totale_L2": 121404,
+ "costo_gemmini": 65312,
+ "costo_spente": 28173,
+ "costo_spente_dentro_gemmini": 12636,
+ "top20": [
+  [
+   2200,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma"
+  ],
+  [
+   1625,
+   "ldut/fbus_coupler_from_port_named_slave_port_axi4"
+  ],
+  [
+   1364,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma"
+  ],
+  [
+   1244,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/gemmini/mod/ld_input"
+  ],
+  [
+   1175,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/ptw"
+  ],
+  [
+   1167,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/gemmini/spad/vsm/pipe_3"
+  ],
+  [
+   1167,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/gemmini/spad/vsm/pipe_2"
+  ],
+  [
+   1167,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/gemmini/spad/vsm/pipe_1"
+  ],
+  [
+   1167,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/gemmini/spad/vsm/pipe"
+  ],
+  [
+   1159,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu"
+  ],
+  [
+   1010,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/gemmini/counters"
+  ],
+  [
+   935,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu"
+  ],
+  [
+   917,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1"
+  ],
+  [
+   887,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/gemmini/mod/ex"
+  ],
+  [
+   758,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt"
+  ],
+  [
+   534,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu"
+  ],
+  [
+   495,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp"
+  ],
+  [
+   487,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder"
+  ],
+  [
+   458,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/gemmini/tlb/tlbs_0/tlb/pmp"
+  ],
+  [
+   425,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/gemmini/mod/st"
+  ]
+ ],
+ "secondi": 107
+}

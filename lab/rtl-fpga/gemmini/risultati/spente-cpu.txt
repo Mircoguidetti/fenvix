@@ -1,0 +1,91 @@
+{
+ "N": 12500,
+ "K": 1250,
+ "costo_totale_L2": 121263,
+ "costo_gemmini": 65312,
+ "costo_spente": 81949,
+ "costo_spente_dentro_gemmini": 65312,
+ "top20": [
+  [
+   65312,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/gemmini"
+  ],
+  [
+   2200,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma"
+  ],
+  [
+   1625,
+   "ldut/fbus_coupler_from_port_named_slave_port_axi4"
+  ],
+  [
+   1364,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma"
+  ],
+  [
+   1175,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/ptw"
+  ],
+  [
+   1159,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu"
+  ],
+  [
+   935,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu"
+  ],
+  [
+   917,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1"
+  ],
+  [
+   758,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt"
+  ],
+  [
+   534,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu"
+  ],
+  [
+   495,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp"
+  ],
+  [
+   487,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder"
+  ],
+  [
+   393,
+   "ldut/plic_domain"
+  ],
+  [
+   305,
+   "ldut/sbus/coupler_from_bus_named_fbus"
+  ],
+  [
+   229,
+   "ldut/cbus/wrapped_error_device"
+  ],
+  [
+   216,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/cmdRouter"
+  ],
+  [
+   186,
+   "ldut/fbus_buffer"
+  ],
+  [
+   184,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pmp"
+  ],
+  [
+   111,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma"
+  ],
+  [
+   108,
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/core/bpu"
+  ]
+ ],
+ "secondi": 102
+}
