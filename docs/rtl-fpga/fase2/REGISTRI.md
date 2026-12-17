@@ -13,6 +13,8 @@ memoria locale") e `NUMERI.md` §3 punto 1 (prerequisito della stima di lr10). M
   del core 28 sono `reset` e i 2.048 registri da 1 bit `ldut/mbus/coupler_to_memory_controller_port_named_axi4/
   tl2axi4/count…count_2047`, che stanno in un'altra FPGA e arrivano come `x:` (una parola ciascuno a ogni Vcycle);
   li legge un albero di 2.047 `mux` (1.024 foglie) che sta nella FPGA 0 (letto nel FNX dai due revisori del giro 1).
+  **Corretto il 17/12 notte (MISURATO, §6 punto 10):** le 1.165 operazioni (`mux`, `ne`, `eq`) che leggono i contatori (di `mbus` e di `sbus`) sono
+  copiate in tutte e 8 le FPGA, non solo nella 0 (gli `add` dei contatori stanno solo nel padrone).
 - **MISURATO:** le altre 7 FPGA non sono state misurate (la corsa si ferma alla prima FPGA che fallisce, come il
   compilatore); la corsa k 96 non è stata fatta. **Superato il 17/12 sera dal codice del riparto (commit 9407c5b e
   0534d2e):** 64 core F 8 k 80 compila, tutte e 8 le FPGA riparate in 1 giro (prima 2.273-2.606 registri, core 28
@@ -24,6 +26,11 @@ memoria locale") e `NUMERI.md` §3 punto 1 (prerequisito della stima di lr10). M
   registro)).
 - **Dal codice:** ingressi e costanti non fanno iperarchi nella divisione (`COMPILATORE.md`, riga 168; `dividi.py`),
   quindi KaHyPar non vede quanti ingressi legge un core.
+- **NON verificato (misura A2, §6 punto 10):** in nessuna FPGA dove stanno i nodi interni dell'albero (quelli che
+  non leggono un contatore); dove stanno i lettori dei 2.048 contatori di `mbus` nella FPGA 3 (il loro padrone, la
+  più lenta) e quelli dei 194 di `sbus` nella FPGA 6 (il loro padrone). Quindi non è misurato se l'albero intero pesa
+  sul VCPL. MISURATO: i core che leggono copie dei contatori (`mbus` nelle 7 FPGA diverse dalla 3, `sbus` nelle 7
+  diverse dalla 6) non sono il core più lento della loro FPGA.
 - **NON verificato** (scritto prima del codice; il piano A basta sul Rocket a k 80 e k 96, sopra; la vecchia corsa F = 4
   k 256 non è rifatta; il modello C++ sulla corsa k 80 dà 300 cicli uguali all'interprete, `risultati/t8-64core-k80-cpp.txt`): che il piano A basti per questo caso (servono circa 5 sottoalberi da 128 nodi per togliere
   621 registri, stima di un revisore); che la causa sia la stessa nella vecchia corsa F = 4 k 256 (core 194, 3.082 registri, prima
@@ -167,7 +174,10 @@ rivedere*).
   2.048 contatori stanno in un'altra FPGA e passano tutti a ogni Vcycle (almeno 2.048 delle 4.693 parole d'ingresso
   della FPGA 0, `risultati/registri-k80.txt`). Tenere l'albero nella FPGA dei contatori (peso degli ingressi `x:` nella
   divisione fra FPGA, passo X2 di `FRA-FPGA.md`) toglierebbe tutti e due. Dopo A si misura quante parole scambiate e
-  quanto VCPL costa quell'albero; se è il collo, si pianifica A2 con la sua plan-eng-review. +1-2 g.
+  quanto VCPL costa quell'albero; se è il collo, si pianifica A2 con la sua plan-eng-review. +1-2 g. **Misurata
+  (§6 punto 10):** i core che leggono copie dei contatori non sono il core più lento della loro FPGA (non misurati: i nodi interni
+  dell'albero in tutte le FPGA, i lettori locali nei padroni, FPGA 3 per `mbus` e FPGA 6 per `sbus`); i contatori sono il 45% delle parole scambiate; A2 aspetta la misura di
+  t_x della fase 3a.
 - **B:** ingressi presi "in ritardo": l'host scrive l'ingresso in un core vicino con posto, che lo manda con `SEND` al
   core che lo legge poco prima della lettura (il registro è vivo solo dall'arrivo all'ultima lettura). Costa invii e
   traffico sulla rete; nessun cambio al contratto. +1 g.
@@ -235,3 +245,56 @@ Se il lavoro finisce sotto 8 h o sopra 33 h, si rilegge tutto da capo (regola de
    lette da altri nodi, (r) k 64 e arrivo entro V salti; in ogni caso riparato a mano si controllano giri, salti,
    margine d'arrivo e istruzioni spostate, e nei casi di lettori semplici i conti stimati contro il vero. 22 guasti,
    tutti presi (`gstack/28-review-registri.md`).
+9. **Rilettura da capo (il passo è finito in circa 4 ore contro 16,5 stimate; revisore nuovo su ogni voce del piano,
+   `gstack/28-review-registri.md` in fondo).** Mancavano tre pezzi del piano, ora fatti (MISURATO):
+   - **(g)** come scritto nel piano: il caso di prima (un ingresso letto da un `and` e da un `or`) non spostava i due
+     candidati, perché i 2.200 lettori singoli bastavano prima. Caso nuovo `coppie`: 450 ingressi letti ciascuno da un
+     `and` e da un `or` con un ingresso proprio. Spostate tutte e due 53 coppie, 35 delle quali in due core d'arrivo
+     diversi (l'ingresso va in tutti e due: modello di riferimento uguale all'interprete, conti stimati dei core
+     d'arrivo uguali al vero); una coppia spezzata.
+   - **(i)** come scritto nel piano, con una differenza: il core d'arrivo è a 2.048 − M − 2, non − 1. Con la scelta
+     del core d'arrivo di oggi (il più scarico dopo l'arrivo) un core a − 1 respinge sia chi scrive il `next` (3
+     registri nuovi) sia lo stesso nodo contato senza il padrone (2), quindi non distingue il guasto. Caso
+     `padrone_vicino`, k 16 con V = 1 (vicini del core 0: 3 e 12): il core 3 a 1.982 prende un `sub` (2 registri) e
+     nessuno `xor`; con il guasto "padrone ignorato nel core d'arrivo" uno `xor` va nel core 3, che arriva a 1.985
+     contro 1.984 stimati.
+   - **Misura A2:** al punto 10.
+   Prove più strette: `giri` controllato anche in (a) con e senza spostamento, nella scansione dei k e nei due casi
+   forzati, e in (d) F = 2; (h) controlla "giro 8 senza spostamenti"; in (d) F = 2 `info['div']` della FPGA riparata
+   si controlla direttamente (ricompilata dà lo stesso programma, ed è diversa dalla divisione di KaHyPar), non
+   tramite `sposta_piu_lente`; `prova_scelta_di_k` (`test_compila.py`) ora controlla la differenza voluta del §2
+   punto 7 (misurata sui due commit: k 2 scartato prima con "core 0: 3301 registri", ora con il messaggio del
+   riparto; stessi k provati {4, 8, 16} e stesso k scelto 16). Chip della fase 1 contro il compilatore di `cbcccf9`
+   in uno script salvato (`analisi/registri_base_fase1.py`, chiede CIRCT e Verilator, 15 minuti; `risultati/registri-base-fase1.txt`):
+   2.240 compilazioni, 2.176 uguali bit per bit, le 64 diverse tutte di F_LARGO, ferma sui registri prima e dopo
+   (cambia il messaggio; nei casi che il riparto non ripara il core indicato è quello dopo i suoi giri, che può
+   avere più registri di prima: per esempio F_LARGO bilanciato k 8 L 1 con LUT, 5.353 contro 2.260). Due guasti ("`solo_conto` lasciato di serie", "tetto dei registri largo") restano presi
+   dal codificatore ISA (`ErroreISA`, registro oltre 2.047) e non da un'asserzione della prova: la regola del §3.5
+   li ammette (non sono KeyError, NameError o TypeError) e il codificatore è il controllo vero che fermerebbe un
+   programma con registri oltre il tetto. Guasti: 24, tutti presi.
+10. **Misura A2 (§4; MISURATO, `analisi/albero_contatori.py`, `risultati/a2-contatori-k80.txt` e `-k96.txt`).**
+   L'albero che legge i 2.048 contatori `mbus/.../tl2axi4/count*` (padrone la FPGA 3; con i 194 di `sbus`, padrone
+   la FPGA 6, sono 2.242) non sta in una FPGA sola: la divisione fra FPGA copia in **tutte e 8** le FPGA le 1.165
+   operazioni che leggono i contatori di `mbus` e di `sbus` (1.161 `mux`, 2 `ne`, 2 `eq`); gli `add` dei contatori (2.242) stanno solo nel
+   padrone. Per questo ognuna delle altre 7 FPGA riceve tutti i 2.048 contatori e ha un core oltre 2.048 registri prima
+   del riparto (la FPGA 3 è il padrone: a k 80 è riparata per un altro core, il 33; a k 96 non ne ha bisogno).
+   - **Parole scambiate:** i contatori sono 15.694 delle 34.865 parole scambiate a ogni Vcycle (45%); ognuna delle 7
+     coppie (3, x) porta 2.539-2.545 parole, 2.048 delle quali contatori (80-81%); la coppia più carica è (3, 6) con
+     2.545. Uguale a k 80 e k 96 (la divisione fra FPGA non dipende da k).
+   - **VCPL:** in nessuna FPGA, né a k 80 né a k 96, il core che finisce per ultimo (quello che dà il VCPL della
+     FPGA) tiene copie dei contatori. Il core dell'albero (1.408-1.536 copie, quello riparato) finisce fra 3.546 e
+     3.967 a k 80 (VCPL della macchina 6.084: al più il 65%) e fra 3.554 e 3.998 a k 96 (VCPL 5.376: al più il 74%).
+     Il core con contatori che finisce più tardi è il core 6 della FPGA 3 a k 80 (194 contatori di `sbus`, 5.220).
+   - **Cosa la misura NON vede:** lo script trova i core dalle copie dei contatori (ingressi `x:`), quindi vede i
+     core che leggono copie dei contatori: di `mbus` nelle 7 FPGA diverse dalla 3, di `sbus` nelle 7 diverse dalla 6.
+     Non vede dove stanno nei padroni gli `add` e i lettori locali (FPGA 3 per `mbus`, FPGA 6 per `sbus`), né, in nessuna FPGA, i nodi interni dell'albero che non leggono un contatore (il loro
+     numero nel FNX-IR compilato non è contato; lo script non ricostruisce il legame fra i nodi del FNX-IR e le
+     istruzioni dopo legalizzazione e LUT, che servirebbe per localizzarli). Il
+     core 24 della FPGA 3, che dà il VCPL della macchina a k 80, non ha copie di contatori, ma non è misurato se
+     tiene parte dell'albero.
+   - **Esito:** i core che leggono copie dei contatori non sono il core più lento della loro FPGA; per i lettori
+     locali nei padroni (FPGA 3 e 6) e per i nodi interni dell'albero resta aperto (sopra). L'albero è il collo dello scambio solo se il tempo di scambio t_x cresce con le
+     parole: nel conto di oggi (`NUMERI.md`) t_x è un valore per Vcycle (2-10 µs), lo misura la fase 3a. A2 non si
+     pianifica ora (*deciso da Claude, da rivedere*); si pianifica, con la sua plan-eng-review, se la misura di t_x in
+     fase 3a dipende dalle parole della coppia più carica: tenere l'albero solo nella FPGA 3 toglierebbe fino a 14.336
+     parole (le 7 × 2.048, meno le uscite dell'albero che andrebbero mandate) e il riparto in 7 FPGA.

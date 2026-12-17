@@ -90,3 +90,35 @@ stesso circuito e divisione, che i due guasti della numerazione e quello dell'in
 Esito: review gstack completa (10 specialisti + casi limite) e specialista testing sulle correzioni; revisore esterno
 3 giri: giro 1 PULITO (0/0/4 medi/3 bassi), giro 2 PULITO (0/0/1 medio/0), giro 3 PULITO (0 rilievi). Medi e bassi
 corretti o scritti con il motivo sopra.
+
+## Rilettura da capo (17/12 notte): il passo è finito molto prima della stima
+Stima del §5 di `REGISTRI.md`: 16,5 ore. Tempo vero (STIMATO dai commit e dai rapporti di questa sessione): codice in
+circa 2 ore, tutto il passo (codice, prove, guasti, corse, revisioni) in circa 4 ore. Regola del progetto: si rilegge
+da capo e, se manca qualcosa del piano, si rifà.
+
+**Revisore nuovo su ogni voce del piano (§2, §3, §4, §6; solo file e domanda): NON PULITO**, 0 CRITICO, 1 ALTO,
+2 MEDI, 5 BASSI. ALTO: la misura A2 del §4 ("da misurare insieme ad A") non c'era. MEDI: il caso (i) mancava; l'esito
+atteso di (g) ("i due candidati spostati") non era raggiunto né controllato (si spostava solo l'`or`). BASSI: `giri`
+non controllato in tutti i casi riparati; (d) F = 2 senza controllo diretto di `info['div']`; `prova_scelta_di_k` non
+aggiornata (§2 punto 7); bit per bit della fase 1 non in uno script salvato; due guasti presi solo dal codificatore
+ISA. Nessuna prova "che non controlla niente" né numero senza fonte.
+
+**Fatto** (dettagli in `REGISTRI.md` §6 punti 9 e 10): caso (g) nuovo (`coppie`), caso (i) nuovo
+(`padrone_vicino`, con il motivo della differenza − 2 invece di − 1), `giri` in tutti i casi, controllo diretto di
+`info['div']` in (d), differenza voluta in `prova_scelta_di_k` misurata sui due commit, `analisi/registri_base_fase1.py`
+(2.176 su 2.240 uguali, 64 diverse tutte F_LARGO ferma prima e dopo), motivo scritto per i due guasti presi da
+`ErroreISA`, misura A2 (`analisi/albero_contatori.py`, k 80 e k 96). Prove: `test_registri.py` passa (33 s),
+`test_compila.py` 17 prove, `test_guasti_registri.py` 24 guasti tutti presi (alla prima corsa uno era perso perché un
+controllo nuovo dava KeyError: riscritto come asserzione).
+
+**Review gstack `review` completa, `--all-specialists`** (10 specialisti, in linea perché l'agente non poteva lanciare
+subagent; voce esterna della skill non disponibile, sostituita dai revisori esterni qui sotto): 0 critici, 6
+informativi (1 MEDIO: la frase su A2 diceva più di quello che lo script misura; 5 BASSI: un numero, 3.558 invece di
+3.554; "ogni FPGA" invece di "le altre 7"; messaggi di F_LARGO; docstring; stampa con `--con-sposta`). Tutti corretti.
+
+**Revisori esterni nuovi sulle correzioni:** giro 1 PULITO (2 BASSI, gli stessi due della review); giro 2 NON PULITO
+(1 ALTO: intestazione e §4 dicevano "l'albero non è nel core più lento" mentre lo script vede solo i lettori con copie
+`x:`, non i nodi interni; 2 BASSI); giro 3 PULITO (1 MEDIO: la FPGA 6 è padrone dei contatori di `sbus`, i suoi
+lettori locali non sono visti; 2 BASSI); giro 4 PULITO (2 BASSI di parole); giro 5 PULITO (1 MEDIO: questo rapporto
+mancava; 2 BASSI di parole). Tutto corretto; le correzioni del giro 5 sono passate a un revisore nuovo: giro 6 PULITO, 0
+rilievi (riga 87 di `REGISTRO-GSTACK.md`).

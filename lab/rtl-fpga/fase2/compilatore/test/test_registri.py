@@ -7,13 +7,17 @@ stesso programma bit per bit) ed è diversa da quella di partenza.
 Casi: (a) albero di OR su 2.500 ingressi + 3 catene, k 4, con e senza spostamento, e la scansione dei k;
 (b) albero di OR in un core (divisione a mano); (c) 2.200 lettori singoli; (e) 2.200 registri con `next = r + r`
 senza ingressi; gruppi (catene di riporto) e una memoria; (f) un core fra 1.985 e 2.048 registri: niente riparto,
-programma uguale bit per bit; (g) un ingresso letto da due candidati; (j) due alberi sugli stessi ingressi;
+programma uguale bit per bit; (g) ingressi letti ciascuno da due candidati: spostati tutti e due, anche in core
+d'arrivo diversi; (i) k 16 con V = 1: il core d'arrivo a 2.048 - M - 2 prende un lettore (2 registri) e non chi scrive
+il `next` (3, con il padrone della parola); (j) due alberi sugli stessi ingressi;
 (h) (e) con k 2: giro senza spostamenti; `giri_max` 1; (k) margine: conto stimato finale fra 1.982 e 1.983 sul caso (c);
 (l) lettori di ingressi condivisi; (m) chi scrive il `next` senza leggere la parola (stima dei core d'arrivo);
 (o) parola di stato nel guadagno; (q) uscite lette da un altro nodo; (r) k 64, arrivo entro V salti;
 (p) k 2, margine del core d'arrivo; in ogni caso riparato a mano: giri attesi, salti, margine d'arrivo, e nei casi di
 lettori semplici conti stimati uguali al vero;
-(n) memoria dal guadagno più alto; (d) F = 2 con `compila_fpga`; bit per bit sui 300 circuiti a caso contro il commit BASE.
+(n) memoria dal guadagno più alto; (d) F = 2 con `compila_fpga` (info['div'] della FPGA riparata controllata
+direttamente); giri attesi anche nei casi dal punto di chiamata; bit per bit sui 300 circuiti a caso contro il commit
+BASE (i chip della fase 1 contro BASE: `analisi/registri_base_fase1.py`, chiede CIRCT).
 
 Uso (da compilatore/, venv con KaHyPar): /home/claude/strumenti/venv/bin/python test/test_registri.py
 """
@@ -68,18 +72,24 @@ def albero_catene(N=2500, catene=3, giri=800):
     return f
 
 
-def singoli(N=2200, condiviso=False):
-    """(c): N `xor` che leggono ciascuno un ingresso diverso e un registro, ognuno un'uscita; con condiviso, (g):
-    un ingresso in più letto da due `xor`."""
+def singoli(N=2200):
+    """(c): N `xor` che leggono ciascuno un ingresso diverso e un registro, ognuno un'uscita."""
     f = T.nuovo()
     r = f.registro('r', 16, 3)
     f.prossimo(r, f.op('add', 16, [r, f.ingresso('q', 16)]))
     for j in range(N):
         f.uscita(f'o{j}', f.op('xor', 16, [f.ingresso(f'i{j}', 16), r]))
-    if condiviso:
-        x = f.ingresso('x', 16)
-        f.uscita('g0', f.op('and', 16, [x, r]))
-        f.uscita('g1', f.op('or', 16, [x, f.ingresso('y', 16)]))
+    return f
+
+
+def coppie(N=450):
+    """(g): N ingressi x_j letti ciascuno da due candidati, `and` e `or` con un ingresso proprio, ognuno un'uscita
+    (guadagno 2,5; dopo lo spostamento di uno dei due, l'altro sale a 3 e si sposta subito dopo)."""
+    f = T.nuovo()
+    for j in range(N):
+        x = f.ingresso(f'x{j}', 16)
+        f.uscita(f'a{j}', f.op('and', 16, [x, f.ingresso(f'p{j}', 16)]))
+        f.uscita(f'o{j}', f.op('or', 16, [x, f.ingresso(f'q{j}', 16)]))
     return f
 
 
@@ -178,6 +188,40 @@ def uscite_lette(N=1500):
     return f
 
 
+def padrone_vicino(NW=10, NS=1009, K3=990, K12=991):
+    """(i), k 16 con V = 1 (vicini del core 0: 3 e 12): nel core 0 NW `xor` che scrivono il `next` di r_j
+    (ingresso proprio, padrone di r_j, letto solo dall'albero di `and` nel core 5, e `next`) e NS `sub` su un ingresso
+    proprio; tutti leggono anche s3, l'ingresso condiviso dei riempitivi (`or`) del core 3, che è a 2.048 - M - 2
+    registri; il core 12 (`add`) è a 2.048 - M. Nel core 3 un `sub` porta 2 registri nuovi, uno `xor` 3: lo `xor` non
+    entra in nessun core; contando male la parola di stato (2) entrerebbe nel core 3. Il primo riempitivo di ogni core
+    legge un ingresso suo, z{c}, al posto di quello condiviso (+1, per arrivare a un numero pari)."""
+    f = T.nuovo()
+    s3 = f.ingresso('s3', 16)
+    rs = []
+    for j in range(NW):
+        r = f.registro(f'r{j}', 16, j + 1)
+        f.prossimo(r, f.op('xor', 16, [f.ingresso(f'i{j}', 16), s3]))
+        rs.append(r)
+    while len(rs) > 1:
+        ys = [f.op('and', 16, [rs[a], rs[a + 1]]) for a in range(0, len(rs) - 1, 2)]
+        rs = ys + rs[len(rs) - len(rs) % 2:]
+    f.uscita('t', rs[0])
+    for j in range(NS):
+        f.uscita(f'o{j}', f.op('sub', 16, [f.ingresso(f'b{j}', 16), s3]))
+    for c, K, op in ((3, K3, 'or'), (12, K12, 'add')):
+        s1, s2 = (s3 if c == 3 else f.ingresso(f's{c}', 16)), f.ingresso(f'z{c}', 16)
+        for t in range(K):
+            f.uscita(f'f{c}_{t}', f.op(op, 16, [f.ingresso(f'a{c}_{t}', 16), s2 if t == 0 else s1]))
+    return f
+
+
+def divisione_padrone_vicino(W):
+    div = D.dividi(W, 16, compila.parole_per_core(W))
+    dove = {'XOR': 0, 'SUB': 0, 'AND': 5, 'OR': 3, 'ADD': 12}
+    return D.Divisione({i: dove[W.istr[i]['nome']] for i in div.core}, dict(div.mem_core), div.NX, div.NY, 16,
+                       div.km1, div.secondi)
+
+
 def tutto_in(W, k, c=0):
     """divisione a mano: tutte le istruzioni e le memorie nel core c (toro di KaHyPar per k)."""
     div = D.dividi(W, k, compila.parole_per_core(W))
@@ -265,11 +309,39 @@ def prova_casi_a_mano():
     rr = controlla(f, W, div0, r, div2, giri=1)
     righe.append(f'(e) {msg} -> {rr["dopo"]}, giri {rr["giri"]}, istruzioni spostate {rr["istruzioni"]} '
                  f'(servono 1.208: ogni spostamento ne toglie 2), VCPL {vcpl0} -> {r[2]["vcpl"]}')
-    # (g) un ingresso letto da due candidati
-    f = singoli(condiviso=True)
+    # (g) ingressi letti da due candidati: si spostano tutti e due, anche in core d'arrivo diversi (l'ingresso va in
+    # tutti e due: lo controlla il modello di riferimento, e il conto esatto dei core d'arrivo)
+    f = coppie()
     W, div0, div2, r, msg = ripara_a_mano(f, 4)
     rr = controlla(f, W, div0, r, div2, giri=1, esatta=True)
-    righe.append(f'(g) {msg} -> {rr["dopo"]}, giri {rr["giri"]}')
+    per_x = {}
+    for i, d in enumerate(W.istr):
+        per_x.setdefault(d['a'], []).append(i)
+    assert all(len(ii) == 2 for ii in per_x.values()), 'coppie: ogni ingresso x_j letto da due istruzioni'
+    mosse = [[div2.core[i] for i in ii if div2.core[i] != div0.core[i]] for ii in per_x.values()]
+    tutte_e_due = [m for m in mosse if len(m) == 2]
+    diversi = [m for m in tutte_e_due if m[0] != m[1]]
+    sole = [m for m in mosse if len(m) == 1]
+    assert diversi and len(sole) <= 1, ('coppie spostate intere, in core diversi, spezzate', len(tutte_e_due),
+                                        len(diversi), len(sole))
+    righe.append(f'(g) {msg} -> {rr["dopo"]}, giri {rr["giri"]}: coppie spostate tutte e due {len(tutte_e_due)} '
+                 f'(in due core diversi {len(diversi)}), spezzate {len(sole)}')
+    # (i) padrone del `next` contato nel core d'arrivo: il core 3 a 2.048 - M - 2 prende un `sub` (2 registri) e
+    # non uno `xor` (3: ingresso, `next`, padrone della parola di stato), il core 12 è pieno; V = 1
+    f = padrone_vicino()
+    W = T.LEG.legalizza(f)
+    div0 = divisione_padrone_vicino(W)
+    usati0 = C.pianifica(W, div0, 14, None, solo_conto=True).registri_usati
+    assert (usati0[0], usati0[3], usati0[12]) == (TETTO + 1, TETTO - M - 2, TETTO - M), dict(usati0)
+    assert sorted(d for d in range(16) if 0 < D.salti(d, 0, div0.NX, div0.NY) <= 1) == [3, 12]
+    msg = oggi_si_ferma(W, div0)
+    div2, inf = RG_.ripara(W, div0, 14, V=1)
+    r = COMP._compila_divisione(W, div2, 14, T.TAB, None)
+    r[2]['riparto_registri'] = inf
+    rr = controlla(f, W, div0, r, div2, giri=1, esatta=True)
+    mossi = sorted((W.istr[i]['nome'], div2.core[i]) for i in div2.core if div2.core[i] != div0.core[i])
+    assert mossi == [('SUB', 3)] and r[2]['registri'][3] == TETTO - M, (mossi, r[2]['registri'])
+    righe.append(f'(i) {msg} -> {rr["dopo"]}, giri 1: spostato un sub nel core 3 (a {TETTO - M}), nessuno xor')
     # (j) due alberi sugli stessi ingressi
     f = due_alberi()
     W, div0, div2, r, msg = ripara_a_mano(f, 4)
@@ -334,7 +406,7 @@ def prova_casi_a_mano():
     f = stato()
     W = T.LEG.legalizza(f)
     div0 = tutto_in(W, 2)
-    for giri_max, atteso in ((RG.GIRI_SERIE, 'senza spostamenti'), (1, 'dopo 1 giri')):
+    for giri_max, atteso in ((RG.GIRI_SERIE, f'giro {RG.GIRI_SERIE} senza spostamenti'), (1, 'dopo 1 giri')):
         try:
             RG_.ripara(W, div0, 14, giri_max=giri_max)
         except C.ErroreRegistri as e:
@@ -390,15 +462,16 @@ def prova_punti_di_chiamata():
             rip = COMP._riparando(W, div0, 14, T.TAB, None, False)[0]
             assert r[2]['sposta']['core_dividi'] == rip.core, 'lo spostamento non parte dalla divisione riparata'
             TS.gira(f, r[0], r[1], cicli=50)
-            assert 'riparto_registri' in r[2]
+            assert r[2].get('riparto_registri', {}).get('giri') == 1, r[2].get('riparto_registri')
         else:
-            controlla(f, W, div0, r, div2)
+            controlla(f, W, div0, r, div2, giri=1)
         print(f'test_registri: (a) k 4 sposta={sp}: {msg} -> {r[2]["riparto_registri"]["dopo"]} registri, VCPL '
               f'{r[2]["vcpl"]}, programmi al più {max(len(p) for p in r[1].values())} parole')
     # scansione dei k: un k riparato
     r = COMP.compila(W, L=14, tab=T.TAB, lut=False, sposta=False, k_max=16)
     print(f'test_registri: (a) scansione: k scelto {r[2]["k"]}, provati {r[2]["provati"]}, scartati {r[2]["scartati"]}')
     assert 4 in r[2]['provati'], 'il k 4 riparato non è fra i provati'
+    assert r[2]['k'] == 4 and r[2].get('riparto_registri', {}).get('giri') == 1, (r[2]['k'], r[2].get('riparto_registri'))
     # scansione con lo spostamento tenuto sul k riparato (compila.py, ramo F = 1 della scansione): nessun caso piccolo
     # misurato ha lo spostamento che abbassa il VCPL dopo il riparto (provati albero_catene, due_alberi, gruppi,
     # singoli, albero di OR con k_max 2 e 4), quindi si forza: compila_spostando dà un VCPL più basso di 1
@@ -413,7 +486,8 @@ def prova_punti_di_chiamata():
     finally:
         COMP.compila_spostando = orig
     assert r[2]['k'] == 4 and r[2]['vcpl'] == r[2]['provati'][4] - 1, (r[2]['k'], r[2]['vcpl'])   # tenuto quello spostato
-    assert 'riparto_registri' in r[2] and r[2]['riparto_registri']['dopo'] <= TETTO, sorted(r[2])
+    rr_ = r[2].get('riparto_registri', {})
+    assert rr_.get('giri') == 1 and rr_['dopo'] <= TETTO, rr_
     # k dato e spostamento tenuto (il ramo di `compila_spostando` con `primo`, quello di `sposta_piu_lente` con F > 1):
     # si forza `sposta` a tenere un passo, con un risultato che è una compilazione nuova (non `primo`)
     orig_sp = COMP.SP.sposta
@@ -427,7 +501,8 @@ def prova_punti_di_chiamata():
     finally:
         COMP.SP.sposta = orig_sp
     assert r[2]['sposta']['applicato'], r[2]['sposta']['applicato']
-    assert 'riparto_registri' in r[2] and r[2]['riparto_registri']['dopo'] <= TETTO, sorted(r[2])
+    rr_ = r[2].get('riparto_registri', {})
+    assert rr_.get('giri') == 1 and rr_['dopo'] <= TETTO, rr_
     # (d) F = 2: l'albero e le catene nella FPGA 0 (che oggi si ferma sui registri), un registro piccolo nella FPGA 1;
     # la FPGA 0 è la più lenta, quindi `sposta_piu_lente` la ricompila con lo spostamento e controlla che la divisione
     # rifatta (riparata) sia quella della scansione
@@ -440,8 +515,29 @@ def prova_punti_di_chiamata():
         fissa = {('r', r['nome']): int(r['nome'] == 'rx') for r in g.regs.values()}
         fissa.update({('o', j): int(n == 'ux') for j, (n, _v) in enumerate(g.uscite)})
         return DF.dividi_fpga(g, 2, fissa=fissa)
-    d, p, i = compila_fpga.compila_fpga(f, 2, k=4, divisione=div)
+    chiamate, orig_c = [], COMP.compila
+
+    def tiene_traccia(W_, **kw):                # ogni compilazione di una FPGA: W, argomenti, risultato
+        r_ = orig_c(W_, **kw)
+        chiamate.append((W_, kw, r_))
+        return r_
+    COMP.compila = tiene_traccia
+    try:
+        d, p, i = compila_fpga.compila_fpga(f, 2, k=4, divisione=div)
+    finally:
+        COMP.compila = orig_c
     assert 0 in i['riparto_registri'] and i['riparto_registri'][0]['dopo'] <= TETTO, i['riparto_registri']
+    assert i['riparto_registri'][0]['giri'] == 1, i['riparto_registri']
+    # controllo diretto di info['div'] della FPGA 0 nella scansione (sposta=False), non affidato a sposta_piu_lente:
+    # ricompilata dà lo stesso programma, ed è diversa dalla divisione di KaHyPar
+    riparate = [(W_, kw, r_) for W_, kw, r_ in chiamate if not kw.get('sposta') and 'riparto_registri' in r_[2]]
+    assert len(riparate) == 1, len(riparate)
+    W0, kw, r0 = riparate[0]
+    if kw.get('lut', True):                     # compila fonde le LUT prima della divisione (deterministico)
+        W0 = compila.LUT.fondi(W0)[0]
+    assert r0[2]['div'].core != D.dividi(W0, 4, compila.parole_per_core(W0)).core, 'FPGA 0: div non riparata'
+    di_nuovo = COMP._compila_divisione(W0, r0[2]['div'], kw['L'], kw['tab'], kw['esporta'])
+    assert di_nuovo[0] == r0[0] and di_nuovo[1] == r0[1], "FPGA 0: info['div'] non dà il programma uscito"
     assert i['vcpl_fpga'][0] > i['vcpl_fpga'][1] and i['sposta'] and i['sposta'][0][0] == 0, i['sposta']
     TS.gira(f, d, p, cicli=30)
     print(f'test_registri: (d) F = 2, k 4: FPGA riparate {sorted(i["riparto_registri"])} '

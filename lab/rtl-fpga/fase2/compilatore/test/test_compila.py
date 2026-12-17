@@ -707,6 +707,12 @@ def prova_scelta_di_k():
     W = T.LEG.legalizza(f)
     doc, prog, info = COMP.compila(W, L=3, tab=T.TAB, k_max=16, lut=False)
     assert any('registri' in m for _k, m in info['scartati']), info['scartati']
+    # REGISTRI.md §2 punto 7, differenza voluta (MISURATO): prima del riparto (commit cbcccf9) il k 2 era scartato
+    # con "core 0: 3301 registri, più di 2.048"; ora passa dal riparto, che al giro 1 non sposta niente e lo scarta con
+    # il suo messaggio. Stessi k provati e stesso k scelto (16), misurati sui due commit.
+    k2 = dict(info['scartati'])[2]
+    assert k2.startswith('riparto dei registri: giro 1 senza spostamenti, core 0: 3301 registri'), k2
+    assert info['k'] == 16 and sorted(info['provati']) == [4, 8, 16] and 'riparto_registri' not in info, info['k']
     assert max(info['registri'].values()) <= 2048
     esegui(W, doc, prog)
 
