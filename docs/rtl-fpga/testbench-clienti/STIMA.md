@@ -5,6 +5,11 @@ Programmi e dati: `lab/rtl-fpga/testbench-clienti/` (`mappa.py` + `mappa.awk`, `
 uguali nei due modi). Nessun file del motore, del compilatore, dell'interprete o della fase 2 è stato toccato.
 Piano di riferimento: `PIANO-v4.md` (in vigore; fase 5 di 21,5 giorni con la catena B-E per i banchi C++/DPI).
 
+**Nota (17/12, dopo il sì di Mirco):** i tre passi sono entrati in `PIANO-v4.md` (fasi 3, 4, 5 e 5b) con alcune
+correzioni venute dalla sua revisione, che valgono sopra a questo file: su 8 FPGA il "corri da solo" sta nel runtime
+host (non solo nel core) e ha ore sue; C6 si prova su 1 FPGA dentro le 40 h di f2.6xlarge e sul SoC grande dentro le
+5 h di f2.48xlarge della prova finale, non con 11-22 € a parte.
+
 **Cosa vendiamo e a chi (riga del CLAUDE.md):** un servizio a ore che fa girare la simulazione RTL di chip grandi più
 veloce di Verilator, per startup di chip (RISC-V, IA) che usano Verilator e non comprano emulatori. Qui si conta solo
 come le aziende di chip scrivono i test di verifica.
