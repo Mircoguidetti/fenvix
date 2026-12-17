@@ -107,8 +107,8 @@ def lavoro_per_core(voci, chip, ops, periodo, x86):
             print(f'    se la FPGA più carica scendesse al VCPL più alto delle altre ({o["vcpl_altre"]}): R {rf:.2f}, '
                   f'efficienza {core * o["vcpl_altre"] / c["x86"]:.2f}')
             x86_op, r_oggi, r_fix = c['x86'] / o['tot'], R[c['nome']], rf
-            print(f'    x86 per operazione {x86_op:.3f}; lr10 / 64 core in x86 per ciclo {x86 / c["x86"]:.2f}; copie '
-                  f'fra FPGA {o["somma_fpga"] / o["tot"]:.4f} volte il chip, FPGA più carica {o["max"] * c["fpga"] / o["somma_fpga"]:.4f} volte la media')
+            print(f'    x86 per operazione {x86_op:.3f}; lr10 / 64 core in x86 per ciclo {x86 / c["x86"]:.2f}; operazioni '
+                  f'nelle FPGA (copie, catene e letture anticipate) {o["somma_fpga"] / o["tot"]:.4f} volte il chip, FPGA più carica {o["max"] * c["fpga"] / o["somma_fpga"]:.4f} volte la media')
     if 'x86_op' not in locals():
         raise SystemExit('serve una riga ops con più FPGA (il 64 core) in dati.txt')
     op_lr10 = x86 / x86_op

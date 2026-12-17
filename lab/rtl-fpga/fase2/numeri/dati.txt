@@ -4,14 +4,14 @@ obiettivo_hz 27810 RIPORTATO 3 x 9,27 kHz (PIANO-v3, obiettivo 3 volte Parendi s
 lr10_x86 5120000 RIPORTATO Parendi arXiv 2403.04714 v2 tab. 3, "#I" istruzioni x64 per ciclo RTL, Verilator 5.006
 # Chip misurati: nome, core per FPGA (k del compilatore: per FPGA, non in tutto), VCPL dal compilatore (FNX-IR dopo C0), istruzioni x86 di Verilator per ciclo (T9),
 # cicli al secondo di Verilator su questa macchina (T9, mediana di 3 corse arrotondata a 3 cifre, Xeon a 2,3 GHz), FPGA
-chip pico 4 731 1712 6490000 1 MISURATO risultati/confronto-verilator.txt e risultati/istruzioni-verilator.txt
-chip piccolo 32 1531 15483 470000 1 MISURATO risultati/confronto-verilator.txt e risultati/istruzioni-verilator.txt
-chip grande 64 1847 40511 170000 1 MISURATO risultati/confronto-verilator.txt e risultati/istruzioni-verilator.txt
-chip 64core-F8 256 4193 1541605 703 8 MISURATO risultati/fra-fpga.txt (F=8, k 256, FNX-IR dopo C0) e risultati/istruzioni-verilator.txt
+chip pico 4 635 1712 6490000 1 MISURATO risultati/t8-pico-oggi.txt (compilatore di oggi, 50.000 cicli uguali a Verilator) e risultati/istruzioni-verilator.txt
+chip piccolo 64 1232 15483 470000 1 MISURATO risultati/catene-mux.txt (k 64, con le catene; spostamento: nessun cambio, risultati/sposta-rocket-f1.txt) e risultati/istruzioni-verilator.txt
+chip grande 128 1465 40511 170000 1 MISURATO risultati/catene-mux.txt (k 128, con le catene; spostamento: nessun cambio, risultati/sposta-rocket-f1.txt) e risultati/istruzioni-verilator.txt
+chip 64core-F8 256 2927 1541605 703 8 MISURATO risultati/sposta-64core-cpp.txt (F=8, k 256, FNX-IR dopo C0, catene e spostamento) e risultati/istruzioni-verilator.txt
 # Operazioni FNX-IR (dopo C0) per il VCPL di lr10 stimato dal lavoro per core: nome, operazioni del chip, operazioni
 # della FPGA più carica (per F = 1 = tutte), VCPL della stessa FPGA, operazioni della FPGA più carica fra le altre (0 se F = 1), VCPL più alto
-# fra le altre (0 se F = 1), somma delle operazioni delle FPGA con le copie (= operazioni del chip se F = 1)
-ops pico 1987 1987 731 0 0 1987 MISURATO risultati/confronto-verilator.txt
-ops piccolo 12477 12477 1531 0 0 12477 MISURATO risultati/confronto-verilator.txt
-ops grande 32565 32565 1847 0 0 32565 MISURATO risultati/confronto-verilator.txt
-ops 64core-F8 1470854 199624 4193 198635 2683 1551125 MISURATO risultati/fra-fpga.txt riga di F=8 k 256 (FPGA 2 la più carica; le altre 7)
+# fra le altre (0 se F = 1), somma delle operazioni delle FPGA (copie, catene e letture anticipate comprese; = operazioni del chip se F = 1)
+ops pico 1987 1987 635 0 0 1987 MISURATO risultati/t8-pico-oggi.txt
+ops piccolo 12477 12477 1232 0 0 12477 MISURATO risultati/confronto-verilator.txt (operazioni) e risultati/catene-mux.txt (VCPL)
+ops grande 32565 32565 1465 0 0 32565 MISURATO risultati/confronto-verilator.txt (operazioni) e risultati/catene-mux.txt (VCPL)
+ops 64core-F8 1470854 203541 2927 202818 2734 1583657 MISURATO risultati/sposta-64core-cpp.txt (somma delle 8 FPGA = 1504983 dopo catene e letture anticipate + 78674 copie; FPGA 3 la più lenta e la più carica; le altre 7: operazioni max 202818 della FPGA 0, VCPL max 2734 della FPGA 6)

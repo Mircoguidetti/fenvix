@@ -1,0 +1,9 @@
+# T8, 17/12/2026: PicoRV32 ricompilato con il compilatore di oggi (commit 561ad72: catene di mux e spostamento di alberi di serie). MISURATO su questa macchina.
+# comando: modello/confronto_verilator.py pico --cicli 50000 --lavoro /tmp/pico_t8 (una prima corsa senza --cicli, fermata dal timeout a 15 min, aveva dato lo stesso VCPL 635)
+# l'ERRORE in fondo dice solo che in 50.000 cicli il firmware non arriva alla fine (servono 621.533 cicli, risultati/confronto-verilator.txt): i 50.000 cicli confrontati sono uguali a Verilator
+pico: FNX-IR 1987 operazioni; F = 1, k = 4, VCPL 635; firtool, conversione e Verilator 19 s, compilazione 92 s
+cicli confrontati: 50000 (uscite e stato del modello uguali a Verilator sui bit stretti a ogni ciclo), hash finale 4b288b7212c47496; registri 142, memorie 1; bit-ciclo stretti 97696236, dipendenti da X 7003764; confronto 60 s (837 cicli/s, modello e due Verilator insieme) (MISURATO)
+firmware: testo '', valore di fine None, accessi 7735
+nomi mai confrontati in modo stretto: 2, non dichiarati: []
+picco di memoria del processo 115 MiB, dei processi figli (firtool, Verilator) 385 MiB
+ERRORE: ['firmware non finito con ok']
