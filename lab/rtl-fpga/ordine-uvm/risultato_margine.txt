@@ -2,5 +2,6 @@ guscio G0-G4: 33-52 h; UVM U0,U3-U5: 26-43 h; cocotb K1-K2: 9-15 h
 vecchio: G0-K2 + parte 1 (margine fase 5) | 48-77 h | 8 h/g: 6.00-9.62 g, resta 3.88..7.50 g | ritmo fase 2: 24.36-39.08 g, resta -25.58..-10.86 g
 nuovo: G0-G4 + U0,U3-U5,U5b + parte 1 (margine fase 5) | 71-115 h | 8 h/g: 8.88-14.38 g, resta -0.88..4.62 g | ritmo fase 2: 36.04-58.37 g, resta -44.87..-22.54 g
 nuovo senza parte 1 (UVM da solo con il guscio, STIMA §4: 59-95, piu' U5b): 65-105 h
-rimedio (U4 e U5 oltre il primo banco nella 5b): 9-18 h; caso alto con il rimedio: 97 h = 12.12 g, resta 1.38 g
+rimedio, caso alto, 2 banchi: tolte 15.00 h; restano 100.00 h = 12.50 g, margine 1.00 g
+rimedio, caso alto, 3 banchi: tolte 18.33 h; restano 96.67 h = 12.08 g, margine 1.42 g
 cocotb dopo la prova finale (K0 + K1-K2): 11-18 h | 8 h/g: 1.38-2.25 g | ritmo fase 2: 5.58-9.14 g

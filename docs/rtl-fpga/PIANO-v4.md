@@ -477,13 +477,13 @@ dentro la prova finale. Calendario non ricalcolato (STIMATO, `lab/rtl-fpga/ordin
 `margine.awk` con lo stesso risultato): guscio e UVM (65-105 h) e la parte 1 nel runtime host (6-10 h; F4.1 ha 3 g prima
 di spostare F4.2 e 10 g prima di spostare la fine, e la fase 5 la aspetta) usano il margine della fase 5: con 8 h al
 giorno sono 8,9-14,4 giorni: nel caso basso stanno nei 13,5 giorni (restano 4,6 giorni), nel caso alto li superano di
-0,9 giorni senza il rimedio qui sotto, e con il rimedio sono 12,1 giorni e restano 1,4 giorni (con cocotb al posto di
+0,9 giorni senza il rimedio qui sotto, e con il rimedio sono 12,1-12,5 giorni e restano 1,0-1,4 giorni (U5 su 3 o 2 banchi) (con cocotb al posto di
 UVM erano 6-9,6 giorni e restavano 3,9-7,5 giorni; sezione 4 non aggiornata); con il ritmo della fase 2 (66 h per 33,5
 giorni del piano) sarebbero 36-58 giorni e sposterebbero la fine. Sul cammino critico stanno invece regola ISA (2-3 h), parte
 2 (6-10 h, F3.1 ha 0,5 g di margine) e C6 (10-20 h, dentro F5.3): 18-33 h, cioè fino a 2,25-4,1 giorni in più sulla
 fine del progetto con 8 h al giorno, fino a 9-17 giorni con il ritmo della fase 2 (`lab/rtl-fpga/testbench-clienti/calendario_tre_passi.py`,
 non cambiato dall'ordine nuovo). Rimedio se il margine non basta (caso alto, o ritmo più lento): U4 e la parte di U5 oltre il
-primo banco pubblico passano nella fase 5b, prima di cocotb (3-5 h più 6-13 h, cioè 9-18 h fuori dal margine, STIMATO: U5
+primo banco pubblico passano nella fase 5b, prima di cocotb (3-5 h più 6-13,3 h, cioè 9-18,3 h fuori dal margine, STIMATO: U5
 diviso in parti uguali fra 2 o 3 banchi), deciso da Claude, da rivedere.
 
 Le ore sono di lavoro (8 h = un giorno di lavoro), non giorni di calendario del piano, che contano con un altro ritmo
@@ -598,7 +598,7 @@ numero vero esiste già. Con questo calendario il numero vero arriva il 26/02/20
 8. **Decisioni grandi, quando arrivano:** cambiare l'obiettivo di vendita (fase 2, voce E); fermarsi dopo 4 mesi
    bloccati in fase 3 o 4 (sezione 8); approvare la proposta "il sì a una fase a pagamento copre la sua spesa fino al
    tetto" (sezione 7), da decidere insieme al sì alla 3a.
-9. **Sì al lavoro sui più clock nel motore (U6, fase 5)**, da stimare, prima di offrire UVM o cocotb su un chip con
+9. **Sì al lavoro sui più clock nel motore (U6, senza fase né padrone: da stimare e collocare)**, prima di offrire UVM o cocotb su un chip con
    più clock; sì alle prove su FPGA della fase 5b (cocotb). Ordine già deciso da Mirco il 17/12/2026: UVM in fase 5,
    cocotb dopo, nella 5b. Voce precedente: sì alla 5b (UVM) dopo i numeri della fase 4, e prima il sì al lavoro sui
    più clock nel motore.

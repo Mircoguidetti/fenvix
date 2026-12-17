@@ -9,8 +9,8 @@ END {
   printf "vecchio: G0-K2 + parte 1 (margine fase 5) | %d-%d h | 8 h/g: %.2f-%.2f g, resta %.2f..%.2f g | ritmo fase 2: %.2f-%.2f g, resta %.2f..%.2f g\n", va, vb, va/8, vb/8, M-vb/8, M-va/8, va*R, vb*R, M-vb*R, M-va*R
   printf "nuovo: G0-G4 + U0,U3-U5,U5b + parte 1 (margine fase 5) | %d-%d h | 8 h/g: %.2f-%.2f g, resta %.2f..%.2f g | ritmo fase 2: %.2f-%.2f g, resta %.2f..%.2f g\n", na, nb, na/8, nb/8, M-nb/8, M-na/8, na*R, nb*R, M-nb*R, M-na*R
   printf "nuovo senza parte 1 (UVM da solo con il guscio, STIMA §4: 59-95, piu' U5b): %d-%d h\n", a["G"]+a["U"]+a["UG3"], b["G"]+b["U"]+b["UG3"]
-  ra = a["R4"] + a["R5"]; rb = b["R4"] + b["R5"]
-  printf "rimedio (U4 e U5 oltre il primo banco nella 5b): %d-%d h; caso alto con il rimedio: %d h = %.2f g, resta %.2f g\n", ra, rb, nb-rb, (nb-rb)/8, M-(nb-rb)/8
+  for (n = 2; n <= 3; n++) { via = b["U5"] * (n - 1) / n; resto = nb - b["U4"] - via
+    printf "rimedio, caso alto, %d banchi: tolte %.2f h; restano %.2f h = %.2f g, margine %.2f g\n", n, b["U4"] + via, resto, resto/8, M-resto/8 }
   ca = a["K"] + a["K0"]; cb = b["K"] + b["K0"]
   printf "cocotb dopo la prova finale (K0 + K1-K2): %d-%d h | 8 h/g: %.2f-%.2f g | ritmo fase 2: %.2f-%.2f g\n", ca, cb, ca/8, cb/8, ca*R, cb*R
 }
