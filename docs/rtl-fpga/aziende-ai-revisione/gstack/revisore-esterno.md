@@ -29,3 +29,10 @@
 - Controllato e giusto: 12 programmi (diff vuoto), censimento, tabella §3.2, gruppo N, seed/A/B, Fisher, pareggio,
   fatti del repo, 8 citazioni web nuove (Electronic Design, TechNode, Axelera, SiMa.ai, Tensordyne, Eliyan, Enflame,
   Black Sesame).
+
+## Giro 4 (17/12/2026, revisore nuovo)
+**PULITO**: 0 CRITICO, 0 ALTO, 0 MEDIO, 3 BASSO.
+- BASSO: "15" invece di "14" seed/A/B in C5; Sapeon contata anche fra le 92 (X, percentuali invariate);
+  TechNode non dice che le cifre vengono da ICCAD. Corretti tutti.
+- Controllato e giusto: 12 programmi (diff vuoto), censimento, §3, Fisher, pareggio, fatti del repo, 6 citazioni web
+  nuove (Tachyum, Velaura, Quadric, NextSilicon, Speedata, Electronic Design).
