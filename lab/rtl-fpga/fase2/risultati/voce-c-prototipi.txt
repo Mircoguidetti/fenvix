@@ -1,0 +1,87 @@
+# Voce C, prototipi P1 e P2 (SPOSTA.md §3), 17/12/2026, MISURATO (rifatto dopo le correzioni della review)
+# FPGA salvate con analisi/salva_fpga.py: 64 core /tmp/c0/64/rocket.fnx (sha cc58e7341675cf68) F 8 k 256, FPGA 3 e 6;
+# Rocket grande /tmp/esterno2/g_new.fnx F 8 k 8, FPGA 1 e 2. Ogni corsa controlla che il VCPL rifatto sia quello salvato.
+
+## Com'è fatto il core collo della FPGA 3 (analisi/pezzi_core.py)
+FPGA 3, core 31: 1067 nodi {'op': 1027, 'invio': 40}
+  istruzioni [('MUX', 999), ('OR', 12), ('LUT', 5), ('SLICE', 4), ('SHR', 3), ('LLD', 2), ('LST', 2)]
+  pezzi connessi dei nodi op: 2, dimensioni [1023, 4]
+  pezzo di 1023 nodi: 1552 archi interni, 21 nodi con più di un lettore, 2 senza lettore nel pezzo; archi da fuori 525, i primi [((15, 'invio'), 483), ((24, 'invio'), 10), ((19, 'invio'), 5), ((13, 'invio'), 4)]; coda più lunga 802
+  pezzo di 4 nodi: 5 archi interni, 2 nodi con più di un lettore, 1 senza lettore nel pezzo; archi da fuori 8, i primi [((4, 'invio'), 4), ((15, 'invio'), 2), ((12, 'invio'), 2)]; coda più lunga 77
+
+## P1: avanti_indietro_prova.py (oggi, (a) collegamenti ignorati, (b) avanti e indietro, (c) calendario ripetuto; (b) e (c) con il controllo dei registri)
+# f64_3, 8 giri
+FPGA 3: nodi 267184; VCPL salvato 3394, oggi rifatto 3394 (4 s)
+(a) collegamenti ignorati (non valido): VCPL 3392 (2 s)
+(b) giro 8: indietro 3211 cicli, avanti VCPL 3212, registri al più 1158, migliore 3212 (5 s)
+RISULTATO (b): oggi 3394 -> 3212 (-5.4%)
+(c) giro 8: VCPL 3345, migliore 3345
+RISULTATO (c): oggi 3394 -> 3345 (-1.4%)
+# f64_6, 8 giri
+FPGA 6: nodi 277780; VCPL salvato 2734, oggi rifatto 2734 (4 s)
+(a) collegamenti ignorati (non valido): VCPL 2734 (2 s)
+(b) giro 8: indietro 2665 cicli, avanti VCPL 2665, registri al più 1196, migliore 2665 (4 s)
+RISULTATO (b): oggi 2734 -> 2665 (-2.5%)
+(c) giro 8: VCPL 2665, migliore 2664
+RISULTATO (c): oggi 2734 -> 2664 (-2.6%)
+# g8_1, 8 giri
+FPGA 1: nodi 6973; VCPL salvato 1361, oggi rifatto 1361 (0 s)
+(a) collegamenti ignorati (non valido): VCPL 1361 (0 s)
+(b) giro 8: indietro 1175 cicli, avanti VCPL 1175, registri al più 272, migliore 1175 (0 s)
+RISULTATO (b): oggi 1361 -> 1175 (-13.7%)
+(c) giro 8: VCPL 1301, migliore 1215
+RISULTATO (c): oggi 1361 -> 1215 (-10.7%)
+# g8_2, 8 giri
+FPGA 2: nodi 11572; VCPL salvato 2427, oggi rifatto 2427 (0 s)
+(a) collegamenti ignorati (non valido): VCPL 2427 (0 s)
+(b) giro 8: indietro 2427 cicli, avanti VCPL 2427, registri al più 662, migliore 2427 (0 s)
+RISULTATO (b): oggi 2427 -> 2427 (+0.0%)
+(c) giro 8: VCPL 2433, migliore 2427
+RISULTATO (c): oggi 2427 -> 2427 (+0.0%)
+# f64_3, 16 giri
+RISULTATO (b): oggi 3394 -> 3212 (-5.4%)
+RISULTATO (c): oggi 3394 -> 3223 (-5.0%)
+
+## P2: sposta_prova.py
+# un gruppo per volta (B che si dimezza da 32), 80 passi, f64_3 (corsa del 17/12 prima delle correzioni, che non toccano questo modo; uscita copiata da /tmp/sposta/p2_f3.txt)
+FPGA 3: VCPL 3394 (salvato 3394), minimo di Jackson più alto 2373 nel core 31, insieme critico 989 (4 s)
+passo 1: 32 gruppi, buttato: VCPL 3404, minimo più alto 2383 (core 31); VCPL 3394, B 16 (5 s)
+RISULTATO: VCPL 3394 -> 3390 (-0.1%), gruppi spostati 2
+# un gruppo per volta, 40 passi, B 8: g8_1 e g8_2
+RISULTATO: VCPL 1361 -> 1358 (-0.2%), gruppi spostati 5
+RISULTATO: VCPL 2427 -> 2247 (-7.4%), gruppi spostati 167
+# alberi, S 128, V 0 (fra i core che mandano valori: minimo di Jackson + istruzioni già mandate - valori ricevuti), f64_3
+passo 4: 69 sottoalberi, buttato: VCPL 3941, minimo più alto 2936 (core 15); VCPL 3394, S 8 (6 s)
+passo 5: 131 sottoalberi, buttato: VCPL 3944, minimo più alto 2935 (core 15); S al minimo: fine
+RISULTATO: VCPL 3394 -> 3394 (+0.0%), sottoalberi spostati 0
+# alberi, S 128, V 2 (il core più scarico fra quelli da cui il collo si raggiunge in al più V salti), f64_3
+passo 1: 17 sottoalberi, tenuto: VCPL 3152, minimo più alto 2398 (core 255); VCPL 3152, S 128 (7 s)
+passo 2: 149 sottoalberi, tenuto: VCPL 3093, minimo più alto 2420 (core 25); VCPL 3093, S 128 (5 s)
+passo 3: 1 sottoalberi, tenuto: VCPL 3086, minimo più alto 2452 (core 25); VCPL 3086, S 128 (6 s)
+passo 8: 4 sottoalberi, buttato: VCPL 3086, minimo più alto 2483 (core 25); S al minimo: fine
+RISULTATO: VCPL 3394 -> 3086 (-9.1%), sottoalberi spostati 167
+# alberi, S 128, V 4 (il core più scarico fra quelli da cui il collo si raggiunge in al più V salti), f64_3
+passo 1: 17 sottoalberi, tenuto: VCPL 3032, minimo più alto 2398 (core 255); VCPL 3032, S 128 (6 s)
+passo 2: 149 sottoalberi, tenuto: VCPL 2929, minimo più alto 2454 (core 25); VCPL 2929, S 128 (5 s)
+passo 3: 1 sottoalberi, tenuto: VCPL 2927, minimo più alto 2486 (core 25); VCPL 2927, S 128 (6 s)
+passo 8: 4 sottoalberi, buttato: VCPL 2928, minimo più alto 2517 (core 25); S al minimo: fine
+RISULTATO: VCPL 3394 -> 2927 (-13.8%), sottoalberi spostati 167
+# alberi, S 128, V 8 (il core più scarico fra quelli da cui il collo si raggiunge in al più V salti), f64_3
+passo 1: 17 sottoalberi, tenuto: VCPL 3063, minimo più alto 2414 (core 255); VCPL 3063, S 128 (6 s)
+passo 2: 149 sottoalberi, tenuto: VCPL 2985, minimo più alto 2493 (core 27); VCPL 2985, S 128 (5 s)
+passo 7: 4 sottoalberi, buttato: VCPL 2987, minimo più alto 2525 (core 27); S al minimo: fine
+RISULTATO: VCPL 3394 -> 2985 (-12.1%), sottoalberi spostati 166
+# alberi, S 128, V 4, f64_6
+FPGA 6: VCPL 2734 (salvato 2734), minimo di Jackson più alto 2371 nel core 249, insieme critico 1011 (5 s)
+passo 1: 6 sottoalberi, tenuto: VCPL 2715, minimo più alto 2353 (core 250); VCPL 2715, S 128 (6 s)
+passo 2: 27 sottoalberi, tenuto: VCPL 2467, minimo più alto 1990 (core 29); VCPL 2467, S 128 (5 s)
+passo 7: 4 sottoalberi, buttato: VCPL 2495, minimo più alto 2014 (core 29); S al minimo: fine
+RISULTATO: VCPL 2734 -> 2467 (-9.8%), sottoalberi spostati 33
+
+## P2 poi P1: la FPGA 3 con la divisione di P2 (alberi, S 128, V 4), poi avanti e indietro
+RISULTATO: VCPL 3394 -> 2927 (-13.8%), sottoalberi spostati 167
+FPGA 3: nodi 267523; VCPL salvato 2927, oggi rifatto 2927 (4 s)
+(b) giro 8: indietro 2865 cicli, avanti VCPL 2871, registri al più 657, migliore 2868 (4 s)
+RISULTATO (b): oggi 2927 -> 2868 (-2.0%)
+(c) giro 8: VCPL 2920, migliore 2909
+RISULTATO (c): oggi 2927 -> 2909 (-0.6%)

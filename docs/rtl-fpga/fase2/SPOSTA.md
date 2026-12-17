@@ -91,6 +91,39 @@ prototipi lavorano su quelli in pochi minuti. Programma: `analisi/salva_fpga.py`
   **Criterio:** se il VCPL della FPGA scende almeno del 3% con un tempo di compilazione in più al massimo uguale a
   quello di oggi, si scrive nel compilatore; altrimenti P2 si chiude e si passa al piano B (§6).
 
+### Risultati dei prototipi (17/12, MISURATO, `risultati/voce-c-prototipi.txt`, rifatto dopo la review)
+- **P1 (`analisi/avanti_indietro_prova.py`, ogni calendario con il controllo vero dei registri):** FPGA 3 del 64 core
+  3.394 → **3.212 (−5,4%)** con avanti e indietro (fermo dal giro 4 al 16; registri al più 1.158); (a) collegamenti
+  ignorati 3.392: **la contesa sui collegamenti non è la causa** (gli arrivi e il ritardo degli invii restano, quindi
+  non esclude tutta la rete); (c) calendario ripetuto −1,4% in 8 giri, −5,0% in 16. FPGA 6: −2,5%. Rocket grande
+  F 8 k 8: FPGA 1 −13,7%, FPGA 2 (la più lenta) 0%.
+- **Cosa tiene ferma la FPGA 3 (MISURATO, `analisi/pezzi_core.py`):** il core collo 31 ha 1.067 nodi, di cui 999
+  `MUX` della lettura di una coda da 128 voci (`Queue128_BundleMap_14`): **un pezzo connesso di 1.023 nodi** (1.552
+  archi interni; 21 nodi hanno più di un lettore, gli altri uno solo), che riceve 525 valori da fuori, 483 dal core 15. Mille
+  nodi legati in un core escono uno per ciclo: è il limite.
+- **P2 (`analisi/sposta_prova.py`), un gruppo per volta:** FPGA 3 −0,1% (spostare pochi `MUX` di un albero aggiunge
+  invii sui suoi cammini e peggiora); Rocket grande F 8 k 8 FPGA 2 −7,4%. Quindi sul 64 core serve spostare alberi
+  interi: **modo `alberi`** (pezzo connesso più grande del core collo tagliato in sottoalberi di al più S = 128 nodi,
+  ognuno nel core più scarico da cui il collo si raggiunge in al più V salti). Una versione precedente (ogni
+  sottoalbero nel core che gli manda più valori, non più nel programma) mandava tutto nel core 15 e peggiorava
+  (numeri non salvati); con V = 0 (fra i core che mandano valori, con un punteggio di carico) nessun passo
+  tenuto. Con V = 2, 4, 8: FPGA 3 **3.394 → 2.927 (−13,8%, V = 4)**, 3.086 (V = 2), 2.985 (V = 8), in 3 passi tenuti (2 con V = 8);
+  FPGA 6 2.734 → **2.467 (−9,8%)**. Dopo pochi passi il core collo cambia e il suo pezzo non si taglia più bene.
+- **P2 poi P1:** FPGA 3 con la divisione di P2 e poi avanti e indietro: 2.927 → 2.868 (−2,0%); in tutto 3.394 →
+  2.868 (−15,5%).
+- **Il 64 core intero:** il suo VCPL è il massimo delle 8 FPGA. Con P2 la FPGA 3 va a 2.927 e le altre restano a
+  2.521-2.734 (e la 6 scende a 2.467 con P2), quindi il 64 core passa da 3.394 a **2.927 (−13,8%)** con la sola P2; lo
+  misura il codice vero sulla compilazione intera.
+- **Criteri (§3):** **P2 passato** (−13,8% e −9,8% contro il 3% richiesto, circa 6 s a passo). **P1 non passato alla
+  lettera:** da sola −5,4% (il criterio chiedeva al più 3.190, è arrivata a 3.212), dopo P2 solo −2,0%. Per la regola
+  del §3 P1 si chiude per ora e non entra nel compilatore; resta il prototipo, e si rimisura dopo P2 sulle 8 FPGA del
+  64 core (è piccola, circa 60 righe, e su una FPGA del Rocket grande dava −13,7%). *Deciso da Claude, da rivedere.*
+- Differenze dal §3 (scritte nei programmi): P2 sposta B gruppi alla volta con B che si dimezza invece di uno solo, e
+  ha il modo `alberi` nato dalla misura; la variante (a) toglie solo i collegamenti, non gli arrivi; i valori S = 128 e
+  V = 4 sono *decisi da Claude, da rivedere* (misurati solo sulle FPGA 3 e 6).
+- **Prossimo passo:** piano del codice vero (§4) per lo spostamento di alberi in `compilatore/sposta.py`, con una
+  plan-eng-review nuova, poi la misura del 64 core intero e il modello C++.
+
 ## 4. Il codice vero (solo dopo i criteri del §3), con i vincoli già trovati
 Questi punti valgono per qualunque dei due entri nel compilatore:
 - **Dove:** il calendario nuovo (P1) dentro `calendario._calendario`, spegnibile (`compila(..., cal_rete=...)`); lo
