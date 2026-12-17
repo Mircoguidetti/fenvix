@@ -18,7 +18,8 @@ mostrare: 12/03/2027, 12,4 settimane (STIMATO). Fatto tutto in fila, una fase do
 fa risparmiare 9,3 settimane senza spendere un euro in più: si spendono gli stessi soldi, solo prima.
 
 **Quanto costa:** 1.752,40 € con IVA stimati nelle fasi 3a-6, tetto bloccato 3.818,16 € (STIMATO,
-`lab/rtl-fpga/piano-v4/costi_v4.py`, rifatto in `costi_v4_awk.sh`: stesso risultato). Il v3 diceva 1.548,48 €: era
+`lab/rtl-fpga/piano-v4/costi_v4.py`, rifatto in `costi_v4_awk.sh`: stesso risultato). Le aggiunte del 17/12 hanno voci a pagamento fuori
+da questo tetto, ciascuna con un sì a parte (sezione 7, sotto la tabella). Il v3 diceva 1.548,48 €: era
 basso, perché contava le sintesi a 6 ore (fase 3) e a 8 ore (fase 4) quando lo stesso piano dice 6-16 ore, e non contava la simulazione con il
 kit AWS (sezione 7). Fasi 0, 1 e 2: 0 €.
 
@@ -391,7 +392,7 @@ con l'ISA v1 l'host consegna gli `XSEND` e scrive gli ingressi fra ogni Vcycle (
 
 | Lavoro | Stima | Motivo |
 | --- | --- | --- |
-| Regola nell'ISA: con il giro di N Vcycle gli ingressi restano quelli dell'ultimo ciclo scritto (oggi "un ingresso non scritto per un ciclo è un errore", ISA §6); la fermata su un segnale | 2-3 h di lavoro | il cambio lo fa il padrone dell'ISA (la fase 2 finché è aperta, regola dei contratti della sezione 5), su richiesta: chi fa la fase 3 non tocca l'ISA né il modello della fase 2. Il cambio alza la versione (v1.1, sezione 5); nel piano "ISA v2" resta il nome dell'ISA dello scambio sovrapposto, che quando arriva prende il numero dopo |
+| Regola nell'ISA: con il giro di N Vcycle gli ingressi restano quelli dell'ultimo ciclo scritto (oggi "un ingresso non scritto per un ciclo è un errore", ISA §6); la fermata su un segnale | 2-3 h di lavoro | il cambio lo fa il padrone dell'ISA (la fase 2 finché è aperta, regola dei contratti della sezione 5), su richiesta: chi fa la fase 3 non tocca l'ISA né il modello della fase 2. Il cambio alza la versione (campo `isa` = 2, ISA.md r. 5: la versione è un numero intero); nel piano "ISA v2" resta il nome dell'ISA dello scambio sovrapposto, che quando arriva prende il numero dopo (`isa` = 3) |
 | Parte 1: giro nel runtime host in C, con prove (N cicli uguali a N Vcycle chiamati uno alla volta; fermata al ciclo giusto; segnale che non cambia mai; N = 0 e N = 1; segnale che cambia al primo ciclo; segnale letto dal padrone e non da una copia; segnale di più parole; fuori dal giro un ingresso non scritto resta un errore; non regressione: stessi hash dei 3 chip con il giro spento) | 6-10 h di lavoro, il resto da stimare con la CL | dentro il runtime host della fase 4; quanto costa la parte che parla con la CL si sa quando la CL è fissata |
 | Parte 2: contatore e confronto nel core RTL, stesse prove su 1 FPGA; la stessa logica nel modello C++ la scrive il padrone del modello su richiesta, con un'opzione spenta per difetto: la fase 2 finché è aperta; se la parte 2 arriva dopo (piano B qui sotto), il lavoro dello scambio sovrapposto, che dopo la fase 2 cambia il modello con la stessa regola; se anche quel lavoro ha chiuso (giorno 53), la fase 3 stessa, con la stessa opzione spenta e avvisando i thread aperti, come eccezione dichiarata alla regola delle cartelle | 6-10 h di lavoro | logica piccola, dentro il "Core in RTL provato con Verilator", 0 €; passa nelle 30 sintesi già in piano |
 | Con lo scambio sovrapposto (ISA v2, due cicli in volo): la fermata arriva al ciclo k+1; il runtime deve tornare al ciclo k (o dirlo al banco) | da stimare con l'ISA v2 | senza questa regola il banco vedrebbe un ciclo in più senza errore |
@@ -533,6 +534,9 @@ indirizzi IPv4 e S3.
 | Riserva per le catene (somma delle voci a pagamento, supporto AWS compreso) | 0 | 936,12 |
 | S3, 12 mesi | - | 15,51 (v3) |
 | **Totale** | **1.752,40** | **3.818,16** |
+
+Fuori da questa tabella, ciascuna con un sì a parte: il piano B della parte 2 del "corri da solo" (fino a 29,00 €,
+fase 3), le prove su FPGA della fase 5b e le ore in più di C6 (fase 5), aggiunte del 17/12.
 
 **Con i crediti (STIMATO, ipotesi prudente: l'IVA si paga su tutto il consumo):** da pagare 1.660,27 € con 100 $;
 1.568,15 € con 200 $; 646,92 € con 1.200 $.
