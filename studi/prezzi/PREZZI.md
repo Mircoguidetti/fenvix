@@ -40,8 +40,10 @@ contratto.
    decide Mirko:** scegliere il prezzo è una decisione grande (`CLAUDE.md`, Autorizzazione punto 3).
    **Attenzione:** S = 3 è la velocità del solo chip. Con un banco cocotb che tocca il chip a ogni ciclo, la stima già
    nel repo dà S 1,29-2,21 (`docs/rtl-fpga/testbench-clienti/STIMA.md` §2), e sotto 2,20 il prezzo medio non regge.
-   La soluzione è già scritta lì: un comando nel motore "corri N cicli o finché questo segnale cambia" (S torna a 2,9)
-   o un runtime in C senza Python (2,84). Va fatto prima di vendere a chi usa cocotb (sez. 5).
+   Due casi (sez. 5). Banchi che **aspettano** molti cicli (test lunghi): il comando già proposto lì, "corri N cicli o
+   finché questo segnale cambia", riporta S a circa 2,9; va fatto prima di vendere a chi usa cocotb. Banchi che
+   **agiscono davvero a ogni ciclo**: il comando non aiuta, S resta 1,29-2,21; lì vale il prezzo basso (regge da S 1,80)
+   o, più avanti, la strada "a transazioni" di `STIMA.md` §4 (driver del banco dentro il motore).
 2. **Incasso per cliente all'anno, con il prezzo medio e 2.000 ore per macchina, dopo il 3% ad AWS:** 44.620 $ con
    1 macchina, 133.860 $ con 3, 223.100 $ con 5 (STIMATO, sez. 4.2).
 3. **Al minuto, non all'ora:** il prodotto AMI a ore del Marketplace arrotonda all'ora intera (RIPORTATO, `COME-VENDERE.md`
@@ -133,8 +135,8 @@ sez. 5bis); con i costi per porta sopra vuol dire 50.000-200.000 $ di ZeBu o 400
 sola capacità. Non lo uso nei conti: la fonte è debole e gli emulatori si comprano a contratto. Serve solo a dire che
 **il nostro cliente è chi non può comprare un emulatore**, come già scritto nel piano.
 
-**Attenzione: il concorrente veloce e gratuito è FireAxe** (metodo FireSim diviso su più FPGA): 800 kHz-1 MHz su AWS
-F1 (1,6 MHz con FPGA proprie), cioè 24-56 volte la nostra stima di fase 2 (18-33 kHz; fino a 89 con FPGA proprie) e
+**Attenzione: il concorrente veloce e gratuito è FireAxe** (metodo FireSim diviso su più FPGA): 1 MHz su AWS F1;
+0,8-1,6 MHz con FPGA proprie collegate direttamente (0,8 in modo cycle-exact, il numero usato da Lotus), cioè 24-56 volte la nostra stima di fase 2 (18-33 kHz; fino a 89 con FPGA proprie) e
 28,8-36 volte il traguardo di 27,8 kHz. Il suo limite, già scritto
 nel repo, sono le ore di sintesi a ogni modifica del chip (`docs/rtl-fpga/CONCORRENTI-16-12.md`), e sulle F2 oggi non
 c'è: le note delle versioni 1.21.0 e 1.22.0 di FireSim danno su F2 solo simulazioni su una FPGA, FireAxe solo su schede
@@ -284,8 +286,9 @@ Lato cliente, prezzo medio, 1 macchina, 2.000 ore: spende 77.680 $ (AWS + noi) e
 ### 4.4 Olix e Fractile non sono uguali
 
 - **Fractile** usa cocotb per tutti i banchi, più Verilator e Icarus (DICHIARATO, annuncio): è il caso di questo
-  documento (alternativa = Verilator gratis). Serve cocotb sul motore (lavoro I7 di `ANALISI.md`), e con il comando "corri
-  N cicli" di `STIMA.md`: senza, un banco cocotb a ogni ciclo porta S a 1,29-2,21 (sez. 5).
+  documento (alternativa = Verilator gratis). Serve cocotb sul motore (lavoro I7 di `ANALISI.md`) con il comando "corri
+  N cicli" di `STIMA.md`, che aiuta solo i banchi che aspettano; un banco cocotb che agisce a ogni ciclo porta S a
+  1,29-2,21 con o senza comando (sez. 5). Quanti banchi di Fractile agiscono a ogni ciclo non si sa: lo dice I7 o il pilot.
 - **Olix** usa SystemVerilog/UVM e cocotb, più prototipi su FPGA (DICHIARATO, annuncio): i banchi UVM oggi non girano
   sul motore, e i suoi domini di clock a GHz sono quello che il motore non fa ancora (un solo clock, `ANALISI.md`
   §4.6). Se la sua alternativa è un simulatore commerciale, il valore per ora sale del costo della licenza (sez. 2.2),
@@ -323,7 +326,11 @@ Lato cliente, prezzo medio, 1 macchina, 2.000 ore: spende 77.680 $ (AWS + noi) e
   | cocotb ogni 100 cicli (avvio del sistema operativo che guarda la seriale) | 2,94 | 45,04 | sì / sì / sì |
 
   Quindi: **prima di vendere a chi usa cocotb serve il comando "corri N cicli o finché questo segnale cambia"** (già
-  proposto in `STIMA.md`), o almeno il runtime in C. Se anche il chip da solo va meno di 3, questi S scendono ancora.
+  proposto in `STIMA.md`: "quando il banco aspetta N cicli o aspetta che un segnale cambi, il motore corre da solo").
+  Porta S a circa 2,9 **solo per i banchi che aspettano** (riga "ogni 100 cicli"); la riga del runtime in C (2,84) vale
+  solo se il banco non costa niente a ogni ciclo. Per un banco che agisce a ogni ciclo S resta 1,29-2,21 con o senza
+  comando: (107,87 + 114) / (35,97 + 114 + 2) = 1,46 µs/µs con i tempi di `STIMA.md` (conto a mano). Lì vale il prezzo
+  basso o la strada "a transazioni" (`STIMA.md` §4). Se anche il chip da solo va meno di 3, questi S scendono ancora.
   Quanto scende davvero si misura con il lavoro I7 (banco cocotb vero sul motore, `ANALISI.md`).
 - **Come arrivarci (piano già scritto, tutto gratis):** in `NUMERI.md` §3 l'ordine è salvataggio dei registri, corse
   del 64 core al carico di lr10, FPGA lenta del 64 core; poi il clock a 375 MHz in fase 3 (a 375 MHz, con la FPGA lenta
@@ -379,3 +386,4 @@ ufficiale AWS filtrate (versione in `dati/aws-listino-versione.txt`).
 |---|---|---|---|---|
 | 1 | 16:10-16:19 | **PULITO** | 0 CRITICO, 0 ALTO, 3 MEDIO, 4 BASSO | tutti corretti: regressione con la macchina più conveniente (c7a, soglie 12,32 e 30,21); 800 kHz attribuiti a FireAxe e FireAxe fra i concorrenti; Tokyo con la CPU di Tokyo (43,51); S di oggi diviso fra compilatore di oggi (1,94-2,32) e FPGA lenta corretta (3,54), riscalato 2,74-3,26; minuti del modello a consumo STIMATO; etichette del listino coerenti; pensione "sopra il minimo legale" |
 | 2 | 16:22-16:28 | NON PULITO | 0 CRITICO, 1 ALTO, 1 MEDIO, 2 BASSO | ALTO accettato con la prova del repo (`STIMA.md` §2: con cocotb a ogni ciclo S scende a 1,25-2,3): aggiunta la tabella "S con il banco del cliente", l'avviso al punto 1 e la soluzione (comando "corri N cicli", runtime in C); MEDIO: regressione con la hpc7a (9,87 kHz per $/h, soglie 16,86 e 41,34); BASSI: FireAxe 24-56 volte (89 con FPGA proprie), S con la FPGA lenta corretta 2,97-3,54 |
+| 3 | 16:30-16:33 | **PULITO** | 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO | corretti: il comando "corri N cicli" aiuta solo i banchi che aspettano, per quelli che agiscono a ogni ciclo S resta 1,29-2,21 (prezzo basso o strada a transazioni); FireAxe: 1 MHz su F1, 0,8-1,6 MHz con FPGA proprie |
