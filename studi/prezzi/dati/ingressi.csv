@@ -29,3 +29,7 @@ cpu_sp3_usd_h,1.09439,RIPORTATO,Savings Plan EC2 Instance 3 anni tutto anticipat
 stipendio_payscale_gbp,48508,RIPORTATO,Payscale UK Design Verification Engineer, media 39 profili, aggiornato 28/01/2024 (sensibilita')
 vcpl_lr10_corretta_266,8576,STIMATO,docs/rtl-fpga/fase2/NUMERI.md par. 2: VCPL lr10 a 266 core per FPGA con la FPGA lenta corretta
 clock_alto_mhz,375,STIMATO,docs/rtl-fpga/fase2/NUMERI.md par. 2: clock della voce C di fase 3 (non gratis)
+s_rif,3,STIMATO,traguardo del piano: 3 volte il miglior Verilator multithread su lr10 (docs/rtl-fpga/PIANO-v3.md riga 11)
+w_rif,0.25,STIMATO,parte del tempo di attesa che e' lavoro perso; nessuna fonte pubblica, si misura nel pilot (PREZZI.md sez. 3.2)
+vcpl_64core_vecchio,4193,MISURATO,docs/rtl-fpga/fase2/NUMERI.md: VCPL del Rocket a 64 core usato nella stima di lr10
+vcpl_64core_nuovo,2927,MISURATO,docs/rtl-fpga/fase2/NUMERI.md righe 7-12: VCPL del 64 core dopo catene di mux e spostamento di alberi (17/12)

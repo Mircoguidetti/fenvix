@@ -29,18 +29,10 @@ def filtro_base(r):
             and r["CapacityStatus"] == "Used" and r["Unit"] in ("Hrs", "Quantity"))
 
 
-def prezzo(righe, termine, durata=None, opzione=None):
-    trovati = set()
-    for r in righe:
-        if not filtro_base(r) or r["TermType"] != termine:
-            continue
-        if termine == "Reserved":
-            if (r["LeaseContractLength"] != durata or r["PurchaseOption"] != opzione
-                    or r["OfferingClass"] != "standard" or r["Unit"] != "Hrs"):
-                continue
-        trovati.add(float(r["PricePerUnit"]))
+def prezzo(righe):
+    trovati = {float(r["PricePerUnit"]) for r in righe if filtro_base(r) and r["TermType"] == "OnDemand"}
     if len(trovati) != 1:
-        raise SystemExit(f"atteso 1 prezzo, trovati {sorted(trovati)} ({termine} {durata} {opzione})")
+        raise SystemExit(f"atteso 1 prezzo on-demand, trovati {sorted(trovati)}")
     return trovati.pop()
 
 
@@ -51,7 +43,7 @@ def main():
     for reg in REGIONI:
         righe = leggi(os.path.join(cartella, f"aws-f2-48xlarge-{reg}.csv"))
         luogo = {r["Location"] for r in righe if filtro_base(r)}
-        p = prezzo(righe, "OnDemand")
+        p = prezzo(righe)
         ris = sum(1 for r in righe if r["TermType"] == "Reserved" and r["Operating System"] == "Linux")
         od.append(p)
         print(f"{reg},{'/'.join(sorted(luogo))},{p:.4f},{p/8:.4f},{ris}")
