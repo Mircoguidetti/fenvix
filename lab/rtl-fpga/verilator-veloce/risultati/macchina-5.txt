@@ -1,0 +1,43 @@
+# macchina 5: run 50104220426, job 154483624075 (log intero di GitHub Actions, righe della misura; https://github.com/Mircoguidetti/fenvix/actions/runs/50104220426)
+# macchina (MISURATO, 2026-12-17T16:44:18Z)
+immagine: ubuntu24 20261129.29.1; runner: GitHub Actions 1000016612
+model name	: AMD EPYC 9V45 96-Core Processor
+Architecture:                            x86_64
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Socket(s):                               1
+Virtualization:                          AMD-V
+Hypervisor vendor:                       Microsoft
+Virtualization type:                     full
+L1d cache:                               96 KiB (2 instances)
+L2 cache:                                2 MiB (2 instances)
+L3 cache:                                32 MiB (1 instance)
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           2          14
+7.0.0-1020-azure
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+strumenti: 725 s (MISURATO)
+Verilator 5.054 2026-11-01 rev v5.054
+elaborazione 64 core: 50 s (MISURATO)
+corsa pico: 16 s (MISURATO)
+corsa piccolo: 34 s (MISURATO)
+rocket.sv piccolo: sha256 9a321be6806790376bd69e36277ac216b6c37c154c2e5b40976be66f74d9add1; senza localizzatori 9a321be680679037
+corsa grande: 66 s (MISURATO)
+rocket.sv grande: sha256 b7e033da77b7de7931efc166a7c36b428bb8a768393698c3cfbc9160da7e7221; senza localizzatori b7e033da77b7de79
+corsa 64: 2079 s (MISURATO)
+rocket.sv 64: sha256 276dcff7d3c4491673bf11bc8c38d4012c9a5ed08034a261491eaeada577dbf7; senza localizzatori 276dcff7d3c44916
+  sha del 64 core DIVERSO (vedi le istruzioni per ciclo nel rapporto) rispetto alla fase 2
+# rapporto noi/Verilator (rapporto.py): noi STIMATO (NUMERI.md §2), Verilator MISURATO
+chip | Verilator vecchia (cicli/s) | Verilator GitHub (cicli/s) | GitHub / vecchia | noi/Verilator vecchia | noi/Verilator GitHub | istruzioni/ciclo GitHub (vecchia) | esito controlli
+pico | 6490000 | 4940000 | 0.761 | 0.0607 | 0.0798 | 1712 (1712, +0.00%) | ESITO tutti i controlli passati
+piccolo | 470000 | 697000 | 1.48 | 0.432 | 0.291 | 15483 (15483, +0.00%) | ESITO tutti i controlli passati
+grande | 170000 | 215000 | 1.26 | 1.01 | 0.795 | 40511 (40511, +0.00%) | ESITO tutti i controlli passati
+64 | 703 | 1090 | 1.55 | 104 65.6 121 | 67 42.3 78.3 | 1541605 (1541605, +0.00%) | ESITO tutti i controlli passati
+# per il 64 core i tre rapporti sono con t_x 2 µs, 10 µs e 0 µs
+# rapporto rifatto in awk (rapporto.awk): chip, cicli/s GitHub, GitHub/vecchia, noi/Verilator GitHub, istruzioni/ciclo e scarto dalla vecchia
+pico 4940000 0.761 0.0798 istruzioni/ciclo 1712 scarto +0.00%
+piccolo 697000 1.48 0.291 istruzioni/ciclo 15483 scarto +0.00%
+grande 215000 1.26 0.795 istruzioni/ciclo 40511 scarto +0.00%
+64 1090 1.55 67 42.3 78.3 istruzioni/ciclo 1541605 scarto +0.00%

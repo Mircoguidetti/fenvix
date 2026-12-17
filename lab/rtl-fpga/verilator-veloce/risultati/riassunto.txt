@@ -1,0 +1,9 @@
+# 5 macchine, CPU: ['AMD EPYC 9V45 96-Core Processor']
+pico: cicli/s [4940000, 5660000, 6130000, 6130000, 6220000] min 4940000 mediana 6130000 max 6220000; GitHub/vecchia (mediana) 0.945; noi/Verilator con la mediana 0.0643; con la macchina più veloce 0.0633
+piccolo: cicli/s [593000, 697000, 784000, 809000, 836000] min 593000 mediana 784000 max 836000; GitHub/vecchia (mediana) 1.67; noi/Verilator con la mediana 0.259; con la macchina più veloce 0.243
+grande: cicli/s [215000, 261000, 276000, 276000, 285000] min 215000 mediana 276000 max 285000; GitHub/vecchia (mediana) 1.62; noi/Verilator con la mediana 0.62; con la macchina più veloce 0.6
+64: cicli/s [1090, 1230, 1300, 1320, 1330] min 1090 mediana 1300 max 1330; GitHub/vecchia (mediana) 1.85; noi/Verilator con la mediana 56.2 35.5 65.7; con la macchina più veloce 54.9 34.7 64.2
+pico macchine 5 mediana 6130000 noi/Verilator (t_x 2 us) 0.0643
+piccolo macchine 5 mediana 784000 noi/Verilator (t_x 2 us) 0.259
+grande macchine 5 mediana 276000 noi/Verilator (t_x 2 us) 0.62
+64 macchine 5 mediana 1300 noi/Verilator (t_x 2 us) 56.2
