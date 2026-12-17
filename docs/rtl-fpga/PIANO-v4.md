@@ -392,7 +392,7 @@ con l'ISA v1 l'host consegna gli `XSEND` e scrive gli ingressi fra ogni Vcycle (
 
 | Lavoro | Stima | Motivo |
 | --- | --- | --- |
-| Regola nell'ISA: con il giro di N Vcycle gli ingressi restano quelli dell'ultimo ciclo scritto (oggi "un ingresso non scritto per un ciclo è un errore", ISA §6); la fermata su un segnale | 2-3 h di lavoro | il cambio lo fa il padrone dell'ISA (la fase 2 finché è aperta, regola dei contratti della sezione 5), su richiesta: chi fa la fase 3 non tocca l'ISA né il modello della fase 2. Il cambio alza la versione (campo `isa` = 2, ISA.md r. 5: la versione è un numero intero); nel piano "ISA v2" resta il nome dell'ISA dello scambio sovrapposto, che quando arriva prende il numero dopo (`isa` = 3) |
+| Regola nell'ISA: con il giro di N Vcycle gli ingressi restano quelli dell'ultimo ciclo scritto (oggi "un ingresso non scritto per un ciclo è un errore", ISA §6); la fermata su un segnale | 2-3 h di lavoro | il cambio lo fa il padrone dell'ISA (la fase 2 finché è aperta, regola dei contratti della sezione 5), su richiesta: chi fa la fase 3 non tocca l'ISA né il modello della fase 2. Il cambio alza la versione (campo `isa` = 2: ISA.md r. 5 e r. 175, e `lab/rtl-fpga/fase2/motore/modello_rif.py` r. 59 accetta solo interi); nel piano "ISA v2" resta il nome dell'ISA dello scambio sovrapposto, che quando arriva prende il numero dopo |
 | Parte 1: giro nel runtime host in C, con prove (N cicli uguali a N Vcycle chiamati uno alla volta; fermata al ciclo giusto; segnale che non cambia mai; N = 0 e N = 1; segnale che cambia al primo ciclo; segnale letto dal padrone e non da una copia; segnale di più parole; fuori dal giro un ingresso non scritto resta un errore; non regressione: stessi hash dei 3 chip con il giro spento) | 6-10 h di lavoro, il resto da stimare con la CL | dentro il runtime host della fase 4; quanto costa la parte che parla con la CL si sa quando la CL è fissata |
 | Parte 2: contatore e confronto nel core RTL, stesse prove su 1 FPGA; la stessa logica nel modello C++ la scrive il padrone del modello su richiesta, con un'opzione spenta per difetto: la fase 2 finché è aperta; se la parte 2 arriva dopo (piano B qui sotto), il lavoro dello scambio sovrapposto, che dopo la fase 2 cambia il modello con la stessa regola; se anche quel lavoro ha chiuso (giorno 53), la fase 3 stessa, con la stessa opzione spenta e avvisando i thread aperti, come eccezione dichiarata alla regola delle cartelle | 6-10 h di lavoro | logica piccola, dentro il "Core in RTL provato con Verilator", 0 €; passa nelle 30 sintesi già in piano |
 | Con lo scambio sovrapposto (ISA v2, due cicli in volo): la fermata arriva al ciclo k+1; il runtime deve tornare al ciclo k (o dirlo al banco) | da stimare con l'ISA v2 | senza questa regola il banco vedrebbe un ciclo in più senza errore |
@@ -536,7 +536,8 @@ indirizzi IPv4 e S3.
 | **Totale** | **1.752,40** | **3.818,16** |
 
 Fuori da questa tabella, ciascuna con un sì a parte: il piano B della parte 2 del "corri da solo" (fino a 29,00 €,
-fase 3), le prove su FPGA della fase 5b e le ore in più di C6 (fase 5), aggiunte del 17/12.
+fase 3), le prove su FPGA della fase 5b, le ore in più di C6 (fase 5) e, nel piano B della 5b, le licenze del simulatore
+commerciale (non stimate), aggiunte del 17/12.
 
 **Con i crediti (STIMATO, ipotesi prudente: l'IVA si paga su tutto il consumo):** da pagare 1.660,27 € con 100 $;
 1.568,15 € con 200 $; 646,92 € con 1.200 $.
@@ -566,7 +567,8 @@ numero vero esiste già. Con questo calendario il numero vero arriva il 26/02/20
 5. **Sì alla fase 3a**, che copre la sua spesa (78,46 € stimati, tetto 129,46 €), verso il giorno 1.
 6. **Sì alla fase 2** quando la fase 1 arriva a M1 (verso il 22/12) e a ogni fase dopo, quando il suo thread lo
    chiede. I sì alla fase 2 e alla fase 3 hanno solo mezza giornata di margine.
-7. **Sì a parte, quando servono:** ogni voce a pagamento della riserva (catene); ogni contatto con terzi (Open Cloud
+7. **Sì a parte, quando servono:** ogni voce a pagamento della riserva (catene); le voci a pagamento delle aggiunte
+   del 17/12 fuori dal tetto (sezione 7, sotto la tabella); ogni contatto con terzi (Open Cloud
    Testbed, EPCC, l'estraneo della fase 6); ogni nuova domanda ad AWS (quota in un'altra regione, richieste
    ripetute); l'uso dei minuti di GitHub Actions per l'azione CI (fase 6); la pagina
    pubblica con i numeri (fase 6).
