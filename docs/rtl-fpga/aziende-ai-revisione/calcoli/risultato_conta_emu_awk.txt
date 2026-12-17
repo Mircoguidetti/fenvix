@@ -2,6 +2,6 @@
 altre: 79; P 8 A 26 F 1 N 13 X 31
 tutte: 92; con dati 61; P+A 73.8%; N 23.0%
 big tech: 6; A 6
-presto: 23; P 1 A 9 F 1 N 4 X 8
+presto: 24; P 1 A 9 F 1 N 4 X 9
 Verilator: 2 su 92
 gruppo N: 14; simulatore commerciale 3; UVM 10

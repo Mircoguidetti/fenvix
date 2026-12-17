@@ -12,3 +12,12 @@
   68,5-87,7 milioni di cicli; in minuti di Verilator uguale).
 - Controllato e giusto: tutti i programmi (diff vuoto), tabella §3.2, Fisher, censimento, pareggio, fatti del repo,
   9 citazioni web.
+
+## Giro 2 (17/12/2026, revisore nuovo)
+**PULITO**: 0 CRITICO, 0 ALTO, 1 MEDIO, 3 BASSO.
+- MEDIO: "nel campione largo 72%" in A4 e C1, i programmi danno 74% (45/61). Corretto.
+- BASSO: "2 volte all'1,5×" è 3 volte (i minuti 91-117 erano giusti); le 18 aziende fuori dal censimento comprendono
+  AWS Annapurna e Sapeon, già dentro (totale circa 185); Houmo AI ha fase B nel censimento (seed/A/B 24, X 9).
+  Corretti tutti.
+- Controllato e giusto: tutti i programmi (diff vuoto), Fisher rifatto (0,4823), numeri del testo, fatti del repo,
+  7 citazioni web nuove (Fractile, Rebellions, Ampere, DeepX, d-Matrix, Syntiant, EdgeCortix).
