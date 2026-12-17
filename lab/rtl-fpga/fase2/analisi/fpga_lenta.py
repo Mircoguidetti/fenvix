@@ -67,6 +67,7 @@ def main():
     a.add_argument('F', type=int, nargs='?', default=8)
     a.add_argument('--k', type=int, default=256)
     a.add_argument('--cammino', action='store_true', help='stampa il cammino più lungo della FPGA più lenta')
+    a.add_argument('--senza-catene', action='store_true', help='compilatore di prima di T6 (catene di mux non toccate)')
     x = a.parse_args()
     testo = open(x.fnx).read()
     print(f'# {x.fnx} (sha {hashlib.sha256(testo.encode()).hexdigest()[:16]}), F {x.F}, k {x.k} per FPGA')
@@ -80,7 +81,7 @@ def main():
         return r
     compila.compila = avvolta
     t0 = time.time()
-    _doc, _prog, info = compila_fpga.compila_fpga(f, x.F, k=x.k)
+    _doc, _prog, info = compila_fpga.compila_fpga(f, x.F, k=x.k, catene=not x.senza_catene)
     compila.compila = originale
     print(f'VCPL {info["vcpl"]}, per FPGA {info["vcpl_fpga"]}; {time.time() - t0:.0f} s')
     for p, (W, (_d, _pr, i)) in enumerate(visti[-x.F:]):

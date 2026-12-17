@@ -54,4 +54,4 @@ if __name__=='__main__':
         for p in sys.argv[2:]:
             W=orig(fnx.leggi_testo(open(p).read())); a=mgen.cammino(W); n=len(W.istr); W=bilancia(W); print(p,'prima',a,n,'dopo',mgen.cammino(W),len(W.istr))
     else:
-        legalizza.legalizza=nuova; sys.argv=[sys.argv[0]]+sys.argv[1:]+['--senza-lut','--senza-bilancia']; mgen.main()  # C0 + C5a di questo script: senza la LUT (C5) e senza il bilanciamento di mgen
+        legalizza.legalizza=nuova; sys.argv=[sys.argv[0]]+sys.argv[1:]+['--senza-lut','--senza-bilancia','--senza-catene']; mgen.main()  # C0 + C5a di questo script: senza la LUT (C5) e senza il bilanciamento di mgen

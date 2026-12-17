@@ -1,7 +1,7 @@
 """Rocket nel modello C++ (MODELLO-CPP.md §3 punto 5 e punto 7).
 
-1. compila il chip FNX-IR come mgen.py (legalizzazione, C5a, C5, regola di k o `--k`), scrive il programma su file e
-   lo rilegge;
+1. compila il chip FNX-IR come mgen.py (catene di mux ad albero, legalizzazione, C5a, C5, regola di k o `--k`),
+   scrive il programma su file e lo rilegge;
 2. `--cicli-rif` Vcycle in modello_rif e nel modello C++ insieme, stato uguale a ogni Vcycle (con i tempi dei due);
 3. `--cicli` Vcycle con `corri` (C++, senza Python per ciclo) e l'interprete della fase 1 con gli stessi ingressi:
    lo sha256 dello stato per nome (uscite, registri, memorie; `veloce.forma_stato`) uguale a ogni ciclo, cioè tutti i
@@ -21,13 +21,12 @@ import time
 QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [QUI, os.path.join(QUI, '..', 'compilatore'), os.path.join(QUI, '..', 'motore'),
                 os.path.join(QUI, '..', '..', 'fase1', 'fnxir'), os.path.join(QUI, '..', '..', 'fase1')]
-import bilancia  # noqa: E402
+import compila_fpga  # noqa: E402
 import compila  # noqa: E402
 import esporta  # noqa: E402
 import fnx  # noqa: E402
 import interprete  # noqa: E402
 import isa as ISA  # noqa: E402
-import legalizza  # noqa: E402
 import modello_rif  # noqa: E402
 import veloce  # noqa: E402
 
@@ -69,7 +68,7 @@ def main():
     f0 = f
     if a.F > 1:                    # FRA-FPGA.md: il riferimento è l'interprete sul FNX-IR con le letture anticipate
         # (stessi nomi del programma, registri D compresi), confrontato a ogni ciclo con
-        import compila_fpga         # l'interprete sul FNX-IR originale sui nomi originali
+        # l'interprete sul FNX-IR originale sui nomi originali
         doc, prog, info = compila_fpga.compila_fpga(f, a.F, k=a.k, L=a.L, tab=tab)
         f = info['fnx']
         print(f'compilazione: F = {a.F}, k = {info["k"]}, VCPL {info["vcpl"]} (per FPGA {info["vcpl_fpga"]}), '
@@ -77,7 +76,7 @@ def main():
               f'{info["operazioni_fpga"]} (copie {info["copie"]}), parole scambiate {info["parole_scambiate"]}, '
               f'{time.time() - t0:.1f} s', flush=True)
     else:
-        W, _ = bilancia.bilancia(legalizza.legalizza(f))
+        W = compila_fpga.prepara(f)          # T6: catene di mux ad albero, legalizzazione, C5a
         doc, prog, info = compila.compila(W, k=a.k, L=a.L, tab=tab)
         print(f'compilazione: k = {info["k"]}, VCPL {info["vcpl"]}, {time.time() - t0:.1f} s', flush=True)
     meta = a.cicli // 2

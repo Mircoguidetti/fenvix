@@ -24,6 +24,7 @@ sys.path.insert(0, QUI)
 sys.path.insert(0, os.path.join(QUI, '..', 'motore'))
 sys.path.insert(0, os.path.join(QUI, '..', '..', 'fase1', 'fnxir'))
 import bilancia  # noqa: E402
+import catene_mux  # noqa: E402
 import compila  # noqa: E402
 import lut  # noqa: E402
 import fnx  # noqa: E402
@@ -41,6 +42,7 @@ def argomenti(argv=None):
     p.add_argument('--k', type=int, default=None)
     p.add_argument('--k-max', type=int, default=compila.K_MAX)
     p.add_argument('--senza-bilancia', action='store_true')
+    p.add_argument('--senza-catene', action='store_true')       # T6: senza le catene di mux ad albero
     p.add_argument('--senza-lut', action='store_true')
     return p.parse_args(argv)
 
@@ -51,7 +53,7 @@ def main(argv=None):
     print(f'chip {a.fnx}, sha256 {hashlib.sha256(testo.encode()).hexdigest()[:16]}, L = {a.L}, {a.cicli} cicli')
     t0 = time.time()
     f = fnx.leggi_testo(testo)
-    W = legalizza.legalizza(f)
+    W = legalizza.legalizza(f if a.senza_catene else catene_mux.catene_mux(f)[0])
     n_leg = len(W.istr)
     bil = None
     if not a.senza_bilancia:

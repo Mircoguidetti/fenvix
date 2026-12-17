@@ -7,9 +7,13 @@ all'interprete della fase 1 sul FNX-IR ORIGINALE a ogni ciclo.
    k 1-4, L 1, 3, 14; metà divisi da KaHyPar e metà con i vertici messi a caso nelle FPGA;
 2. con `--fase1`: i casi della fase 1 con F = 2, 4 e 8 (servono CIRCT e Verilator nel PATH, come test_compila_fase1);
 3. un circuito senza iperarchi (registri indipendenti) diviso in 2 FPGA (guardia di KaHyPar);
-4. un ingresso del chip che comincia con `x:` si ferma; una DivisioneFpga già fatta dà lo stesso programma;
-5. due compilazioni dello stesso circuito danno lo stesso programma (sha256); con F = 1 `compila_fpga` dà lo stesso
-   programma di `compila` di oggi.
+4. un ingresso del chip che comincia con `x:` si ferma; una DivisioneFpga già fatta dà lo stesso programma; una
+   DivisioneFpga fatta su `anticipa(f)` per un circuito con catene (FNX-IR diverso da quello compilato) si ferma;
+5. due compilazioni dello stesso circuito danno lo stesso programma (sha256); con F = 1 e `catene=False`
+   `compila_fpga` dà lo stesso programma di `compila` di oggi, e con `catene=True` lo stesso su un circuito senza
+   catene da almeno N_MIN;
+6. (T6, CATENE-MUX.md prova 4) circuiti con catene di priorità lunghe (`test_catene_mux.circuito`, catene 8-300),
+   F 2, 4, 8, contro l'interprete sul FNX-IR originale.
 
 Uso (da compilatore/, venv con KaHyPar): /home/claude/strumenti/venv/bin/python test/test_compila_fpga.py [N] [--fase1]
 """
@@ -26,6 +30,8 @@ sys.path.insert(0, QUI)
 sys.path.insert(0, os.path.join(QUI, '..'))
 sys.path.insert(0, os.path.join(QUI, '..', '..', 'motore'))
 import test_anticipa as TA  # noqa: E402
+import test_catene_mux as TCM  # noqa: E402
+import catene_mux  # noqa: E402
 import anticipa as ANT  # noqa: E402
 import bilancia  # noqa: E402
 import compila  # noqa: E402
@@ -146,8 +152,68 @@ def stesso_programma(f):
     assert sha(a[0], a[1]) == sha(b[0], b[1]), 'due compilazioni danno programmi diversi'
     W, _ = bilancia.bilancia(legalizza.legalizza(f))
     c = compila.compila(W, k=2, L=3, tab=TAB)
-    d = CF.compila_fpga(f, 1, k=2, L=3, tab=TAB)
-    assert sha(c[0], c[1]) == sha(d[0], d[1]), 'con F = 1 compila_fpga non dà il programma di compila'
+    d = CF.compila_fpga(f, 1, k=2, L=3, tab=TAB, catene=False)
+    assert sha(c[0], c[1]) == sha(d[0], d[1]), 'con F = 1 e catene=False compila_fpga non dà il programma di compila'
+    assert catene_mux.catene_mux(f)[0] is f, 'il circuito della prova ha catene: scegline un altro'
+    e = CF.compila_fpga(f, 1, k=2, L=3, tab=TAB)
+    assert sha(c[0], c[1]) == sha(e[0], e[1]), 'senza catene, catene=True cambia il programma'
+
+
+def divisione_sbagliata():
+    """una DivisioneFpga fatta su anticipa(f) di un circuito con catene: il FNX-IR compilato è un altro, si ferma."""
+    for s in range(50):
+        f, attese = TCM.circuito(random.Random(s), catene_mux.N_MIN)
+        if attese:
+            break
+    g, _l = ANT.anticipa(f)
+    d = DF.dividi_fpga(g, 2, a_caso=random.Random(1))
+    try:
+        CF.compila_fpga(f, 2, k=4, L=3, tab=TAB, divisione=d)
+    except CF.ErroreCompilaFpga:
+        pass
+    else:
+        raise AssertionError('divisione fatta su un altro FNX-IR accettata')
+    g2, _l = ANT.anticipa(catene_mux.catene_mux(f)[0])          # quella giusta passa
+    CF.compila_fpga(f, 2, k=4, L=3, tab=TAB, divisione=DF.dividi_fpga(g2, 2, a_caso=random.Random(1)))
+
+
+def con_catene(n, seme=0):
+    """circuiti con catene lunghe, F 2, 4, 8, contro l'interprete sul FNX-IR originale."""
+    uguali, mux, non_stanno = 0, 0, 0
+    for s in range(seme, seme + n):
+        r = random.Random(s)
+        f, _a = TCM.circuito(random.Random(s), catene_mux.N_MIN)
+        F, k = r.choice([2, 4, 8]), r.choice([2, 4])
+        a_caso = random.Random(s) if s % 2 else None
+        try:
+            info = confronta(f, F, k, 3, seme=s, a_caso=a_caso)
+        except (compila.ErroreCompila, compila.ErroreCalendario, compila.ErroreDividi):
+            non_stanno += 1
+            continue
+        uguali += 1
+        mux += info['catene']['mux']
+        # la trasformazione è davvero applicata: l'albero aggiunge n − 1 `or` per catena; `anticipa` tiene tutte le
+        # operazioni tranne le letture anticipate e può ricopiarne (il cono di un indirizzo che passa per un albero),
+        # quindi nel FNX-IR compilato ci sono almeno gli `or` di f più mux − catene (una catena non applicata: 0 in più)
+        n_or = lambda h: sum(1 for o in h.nodi.values() if o[0] == 'or')                  # noqa: E731
+        attesi = n_or(f) + info['catene']['mux'] - info['catene']['catene']
+        assert n_or(info['fnx']) >= attesi, f'seme {s}: {n_or(info["fnx"])} `or` nel FNX-IR compilato, attesi almeno {attesi}'
+    return uguali, mux, non_stanno
+
+
+def prepara_con_catene():
+    """F = 1: `prepara` con le catene accese deve dare un FNX-W diverso e un cammino più corto di catene=False."""
+    import mgen
+    for s in range(50):
+        f, attese = TCM.circuito(random.Random(s), catene_mux.N_MIN)
+        if attese >= 16:
+            break
+    else:
+        raise AssertionError('nessun circuito con almeno 16 mux in catene senza rotture nei primi 50 semi')
+    a, b = CF.prepara(f, catene=True), CF.prepara(f, catene=False)
+    ca, cb = mgen.cammino(a), mgen.cammino(b)
+    assert ca < cb, f'prepara con le catene non accorcia il cammino ({ca} contro {cb})'
+    return ca, cb
 
 
 def fase1(cicli):
@@ -180,7 +246,16 @@ def main(argv=None):
     rami_della_chiamata()
     print('test_compila_fpga: ingresso col prefisso delle copie fermato; DivisioneFpga data uguale alla funzione')
     stesso_programma(TA.circuito(random.Random(3)))
-    print('test_compila_fpga: due compilazioni uguali; con F = 1 lo stesso programma di compila')
+    print('test_compila_fpga: due compilazioni uguali; con F = 1 lo stesso programma di compila (catene=False, e '
+          'catene=True senza catene)')
+    divisione_sbagliata()
+    print('test_compila_fpga: divisione fatta su un altro FNX-IR fermata; quella giusta passa')
+    ca, cb = prepara_con_catene()
+    print(f'test_compila_fpga: F = 1, prepara con le catene: cammino {cb} -> {ca}')
+    u, mux, ns = con_catene(max(20, a.n // 5), a.seme)
+    print(f'test_compila_fpga: circuiti con catene lunghe, F 2/4/8: {u} uguali all\'interprete, {mux} mux in catene '
+          f'trasformate, {ns} che non stanno in k core')
+    assert u > 0 and mux > 0
     if a.fase1:
         u, ns = fase1(a.cicli)
         print(f'test_compila_fpga: casi della fase 1 con F = 2, 4 e 8: {u} compilazioni uguali all\'interprete, '

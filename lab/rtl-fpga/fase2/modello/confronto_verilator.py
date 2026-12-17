@@ -24,11 +24,10 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 FASE1 = os.path.join(QUI, '..', '..', 'fase1')
 sys.path[:0] = [QUI, os.path.join(QUI, '..', 'compilatore'), os.path.join(QUI, '..', 'motore'),
                 os.path.join(FASE1, 'fnxir'), os.path.join(FASE1, 'banco'), FASE1]
-import bilancia  # noqa: E402
+import compila_fpga  # noqa: E402
 import compila  # noqa: E402
 import converti  # noqa: E402
 import isa as ISA  # noqa: E402
-import legalizza  # noqa: E402
 import modello_rif  # noqa: E402
 import veloce  # noqa: E402
 import verilator as V  # noqa: E402
@@ -113,13 +112,12 @@ class ModelloComeInterprete:
 
 
 def compila_programma(f, F=1, k=None, L=14):
-    """come le prove lunghe: F = 1 legalizza, bilancia, compila; F > 1 compila_fpga. Il programma passa dal file."""
+    """come le prove lunghe: F = 1 prepara (catene, legalizzazione, C5a) e compila; F > 1 compila_fpga. Il programma passa dal file."""
     tab = ISA.leggi_tabella()
     if F > 1:
-        import compila_fpga
         doc, prog, info = compila_fpga.compila_fpga(f, F, k=k, L=L, tab=tab)
     else:
-        W, _ = bilancia.bilancia(legalizza.legalizza(f))
+        W = compila_fpga.prepara(f)          # T6: catene di mux ad albero, legalizzazione, C5a
         doc, prog, info = compila.compila(W, k=k, L=L, tab=tab)
     with tempfile.TemporaryDirectory() as d:
         nome = os.path.join(d, 'chip')

@@ -1,0 +1,143 @@
+# T6 passo 1: catene di mux ad albero (compilatore/catene_mux.py), 17/12/2026. MISURATO su questa macchina.
+
+## Prove (compilatore/test)
+test_catene_mux: prove fisse (catene da 1 a 300, stesso oggetto, deterministica): OK
+test_catene_mux: 600 circuiti a caso, 4639 catene trasformate (47899 mux); diversi dall'originale: 0 []; mux trasformati meno degli attesi: []
+test_compila_fpga: 300 circuiti a caso uguali all'interprete (150 con la divisione a caso), 1878 parole scambiate in tutto, 286 con scambi e valori iniziali diversi da 0
+test_compila_fpga: circuito senza iperarchi diviso in 2 FPGA: uguale, operazioni per FPGA [3, 2]
+test_compila_fpga: ingresso col prefisso delle copie fermato; DivisioneFpga data uguale alla funzione
+test_compila_fpga: due compilazioni uguali; con F = 1 lo stesso programma di compila (catene=False, e catene=True senza catene)
+test_compila_fpga: divisione fatta su un altro FNX-IR fermata; quella giusta passa
+test_compila_fpga: F = 1, prepara con le catene: cammino 40 -> 15
+test_compila_fpga: circuiti con catene lunghe, F 2/4/8: 60 uguali all'interprete, 3588 mux in catene trasformate, 0 che non stanno in k core
+test_compila_fpga: casi della fase 1 con F = 2, 4 e 8: 102 compilazioni uguali all'interprete, 3 che non stanno: [('F_LARGO', 2, 2, 'core 0: 11012 registri, più di 2.048'), ('F_LARGO', 4, 1, 'core 0: 2505 registri, più di 2.048'), ('F_LARGO', 8, 1, 'core 0: 2505 registri, più di 2.048')]
+test_guasti_fpga: 35 guasti, 35 presi; non presi: []
+
+## Rocket piccolo e grande dopo C0 (/tmp/esterno2/p_new.fnx, g_new.fnx), compilatore/mgen.py --cicli 50, con e senza catene
+== p_new 
+legalizzazione: 12477 operazioni FNX-IR -> 18773 istruzioni FNX-W; alberi bilanciati (C5a): 759; 18773 istruzioni, 0.4 s
+compilazione: k = 64 (toro 8 x 8), k scartati [(1, 'in media più di 4096 istruzioni per core'), (2, 'in media più di 4096 istruzioni per core'), (4, 'programmi oltre 4096 parole: {(0, 1): 4177, (0, 0): 4153, (0, 3): 4136}')], VCPL dei k provati {8: 2283, 16: 1811, 32: 1493, 64: 1232, 128: 1322, 256: 1437}, KaHyPar km1 1227 in 4.2 s, in tutto 103.3 s
+VCPL 1232 cicli del core; minimo del cammino critico 924 (66 istruzioni x L), rapporto 1.333
+LUT (C5): {'coni': 1671, 'coni_fusi': 1636, 'classi': 52, 'classi_usate': 32, 'istruzioni_tolte': 2667}
+== p_new --senza-catene
+legalizzazione: 12477 operazioni FNX-IR -> 18687 istruzioni FNX-W; alberi bilanciati (C5a): 731; 18687 istruzioni, 0.3 s
+compilazione: k = 32 (toro 6 x 6), k scartati [(1, 'in media più di 4096 istruzioni per core'), (2, 'in media più di 4096 istruzioni per core'), (4, 'programmi oltre 4096 parole: {(0, 2): 4187, (0, 0): 4196, (0, 1): 4200}')], VCPL dei k provati {8: 2340, 16: 1879, 32: 1531, 64: 1565, 128: 1518, 256: 1734}, KaHyPar km1 772 in 2.5 s, in tutto 115.6 s
+VCPL 1531 cicli del core; minimo del cammino critico 1162 (83 istruzioni x L), rapporto 1.318
+LUT (C5): {'coni': 1643, 'coni_fusi': 1608, 'classi': 52, 'classi_usate': 32, 'istruzioni_tolte': 2621}
+== g_new 
+legalizzazione: 32565 operazioni FNX-IR -> 50397 istruzioni FNX-W; alberi bilanciati (C5a): 2067; 50397 istruzioni, 1.1 s
+compilazione: k = 128 (toro 12 x 11), k scartati [(1, 'in media più di 4096 istruzioni per core'), (2, 'in media più di 4096 istruzioni per core'), (4, 'in media più di 4096 istruzioni per core'), (8, 'in media più di 4096 istruzioni per core')], VCPL dei k provati {16: 3052, 32: 2231, 64: 1764, 128: 1465, 256: 1421}, KaHyPar km1 3262 in 11.4 s, in tutto 168.1 s
+VCPL 1465 cicli del core; minimo del cammino critico 1134 (81 istruzioni x L), rapporto 1.292
+LUT (C5): {'coni': 4745, 'coni_fusi': 4627, 'classi': 63, 'classi_usate': 32, 'istruzioni_tolte': 7542}
+== g_new --senza-catene
+legalizzazione: 32565 operazioni FNX-IR -> 50020 istruzioni FNX-W; alberi bilanciati (C5a): 1954; 50020 istruzioni, 0.7 s
+compilazione: k = 64 (toro 8 x 8), k scartati [(1, 'in media più di 4096 istruzioni per core'), (2, 'in media più di 4096 istruzioni per core'), (4, 'in media più di 4096 istruzioni per core'), (8, 'in media più di 4096 istruzioni per core')], VCPL dei k provati {16: 2989, 32: 2375, 64: 1847, 128: 1767, 256: 1874}, KaHyPar km1 2110 in 7.1 s, in tutto 157.3 s
+VCPL 1847 cicli del core; minimo del cammino critico 1652 (118 istruzioni x L), rapporto 1.118
+LUT (C5): {'coni': 4614, 'coni_fusi': 4496, 'classi': 63, 'classi_usate': 32, 'istruzioni_tolte': 7341}
+
+## Modello C++ con le catene (modello/prova_rocket_cpp.py --cicli 2000 --cicli-rif 100)
+== /tmp/esterno2/p_new.fnx
+compilazione: k = 64, VCPL 1232, 104.0 s
+100 Vcycle uguali fra modello_rif e modello C++ (stato per nome a ogni Vcycle); modello_rif 18.7 Vcycle/s, modello C++ da Python (ctypes, stato per nome a ogni Vcycle) 306.2 Vcycle/s (MISURATO)
+corri: 2000 Vcycle in 1.667 s (1200.0 Vcycle/s), VCPL 1232, 64 core, 17579 istruzioni per Vcycle
+senza hash: corri: 2000 Vcycle in 0.924 s (2164.1 Vcycle/s), VCPL 1232, 64 core, 17579 istruzioni per Vcycle
+2000 cicli: stato per nome del modello C++ (corri) uguale all'interprete della fase 1 a ogni ciclo (sha256 di uscite, registri e memorie), hash finale eca5970422258c40; corri 1.7 s compresa la lettura, interprete con l'hash 4.1 s (MISURATO)
+uscita 0
+== /tmp/esterno2/g_new.fnx
+compilazione: k = 128, VCPL 1465, 160.8 s
+100 Vcycle uguali fra modello_rif e modello C++ (stato per nome a ogni Vcycle); modello_rif 6.6 Vcycle/s, modello C++ da Python (ctypes, stato per nome a ogni Vcycle) 114.1 Vcycle/s (MISURATO)
+corri: 2000 Vcycle in 5.260 s (380.2 Vcycle/s), VCPL 1465, 128 core, 47947 istruzioni per Vcycle
+senza hash: corri: 2000 Vcycle in 2.649 s (755.1 Vcycle/s), VCPL 1465, 128 core, 47947 istruzioni per Vcycle
+2000 cicli: stato per nome del modello C++ (corri) uguale all'interprete della fase 1 a ogni ciclo (sha256 di uscite, registri e memorie), hash finale 03a00e156bf0dff1; corri 5.4 s compresa la lettura, interprete con l'hash 9.0 s (MISURATO)
+uscita 0
+== /tmp/esterno2/g_new.fnx --F 2
+compilazione: F = 2, k = 128, VCPL 1393 (per FPGA [1393, 1211]), letture anticipate 53 su 95, operazioni 32565 -> 33508, per FPGA [17910, 18155] (copie 2557), parole scambiate 1028, 285.0 s
+100 Vcycle uguali fra modello_rif e modello C++ (stato per nome a ogni Vcycle); modello_rif 5.8 Vcycle/s, modello C++ da Python (ctypes, stato per nome a ogni Vcycle) 111.2 Vcycle/s (MISURATO)
+corri: 2000 Vcycle in 5.789 s (345.5 Vcycle/s), VCPL 1393, 256 core, 53806 istruzioni per Vcycle
+senza hash: corri: 2000 Vcycle in 2.951 s (677.7 Vcycle/s), VCPL 1393, 256 core, 53806 istruzioni per Vcycle
+2000 cicli: stato per nome del modello C++ (corri) uguale all'interprete della fase 1 a ogni ciclo (sha256 di uscite, registri e memorie), hash finale b0226855b4ccf4e0; corri 5.9 s compresa la lettura, interprete con l'hash 13.1 s (MISURATO)
+uscita 0
+== /tmp/esterno2/g_new.fnx --F 8 --k 8
+compilazione: F = 8, k = 8, VCPL 2427 (per FPGA [2043, 1361, 2427, 2375, 1217, 1459, 1216, 1066]), letture anticipate 69 su 95, operazioni 32565 -> 33833, per FPGA [6483, 6029, 6653, 8262, 4677, 5583, 5670, 3931] (copie 13455), parole scambiate 3491, 16.3 s
+100 Vcycle uguali fra modello_rif e modello C++ (stato per nome a ogni Vcycle); modello_rif 5.0 Vcycle/s, modello C++ da Python (ctypes, stato per nome a ogni Vcycle) 111.6 Vcycle/s (MISURATO)
+corri: 2000 Vcycle in 6.285 s (318.2 Vcycle/s), VCPL 2427, 64 core, 67499 istruzioni per Vcycle
+senza hash: corri: 2000 Vcycle in 3.577 s (559.1 Vcycle/s), VCPL 2427, 64 core, 67499 istruzioni per Vcycle
+2000 cicli: stato per nome del modello C++ (corri) uguale all'interprete della fase 1 a ogni ciclo (sha256 di uscite, registri e memorie), hash finale d3d1bc0fbab1e212; corri 6.5 s compresa la lettura, interprete con l'hash 13.4 s (MISURATO)
+uscita 0
+
+## Rocket grande vero, interprete trasformato contro originale (test_catene_mux.py --fnx, 1000 cicli)
+test_catene_mux: /tmp/esterno2/g_new.fnx: {'catene': 24, 'mux': 531, 'piu_lunga': 62}, profondità 209 -> 193, 1000 cicli: uguale
+
+## Rocket a 64 core, F = 8, k 256 per FPGA, con le catene (analisi/fpga_lenta.py --cammino); prima: risultati/fpga-lenta.txt (VCPL 4193)
+# /tmp/c0/64/rocket.fnx (sha cc58e7341675cf68), F 8, k 256 per FPGA
+VCPL 3394, per FPGA [2580, 2583, 2550, 3394, 2657, 2612, 2734, 2521]; 2004 s
+FPGA 0: VCPL 2580, cammino critico 93 istruzioni, istruzioni del programma 312307, per core max 1282 media 1129 (256 core), NOP max 121, registri max 1246, invii 8788, copie 1934, memorie 116, bit 2505546, le più grandi [('ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_12/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_15/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072)]
+FPGA 1: VCPL 2583, cammino critico 93 istruzioni, istruzioni del programma 311400, per core max 1292 media 1125 (256 core), NOP max 119, registri max 1233, invii 8170, copie 1782, memorie 104, bit 2227360, le più grandi [('ldut/tile_prci_domain_31/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_36/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_40/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072)]
+FPGA 2: VCPL 2550, cammino critico 93 istruzioni, istruzioni del programma 294657, per core max 1226 media 1068 (256 core), NOP max 89, registri max 1212, invii 8411, copie 2040, memorie 104, bit 2227360, le più grandi [('ldut/tile_prci_domain_5/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_9/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_11/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072)]
+FPGA 3: VCPL 3394, cammino critico 104 istruzioni, istruzioni del programma 288223, per core max 1268 media 1067 (256 core), NOP max 93, registri max 1156, invii 8566, copie 1627, memorie 125, bit 2288702, le più grandi [('mem/srams/mem', 524288), ('ldut/tile_prci_domain_8/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_21/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072)]
+FPGA 4: VCPL 2657, cammino critico 93 istruzioni, istruzioni del programma 310132, per core max 1272 media 1122 (256 core), NOP max 104, registri max 1184, invii 8802, copie 1912, memorie 117, bit 2505780, le più grandi [('ldut/tile_prci_domain_2/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_7/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_20/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072)]
+FPGA 5: VCPL 2612, cammino critico 93 istruzioni, istruzioni del programma 312430, per core max 1284 media 1128 (256 core), NOP max 98, registri max 1187, invii 8166, copie 1898, memorie 104, bit 2227360, le più grandi [('ldut/tile_prci_domain_4/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_6/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_22/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072)]
+FPGA 6: VCPL 2734, cammino critico 114 istruzioni, istruzioni del programma 305182, per core max 1246 media 1106 (256 core), NOP max 91, registri max 1196, invii 8441, copie 1955, memorie 163, bit 2279452, le più grandi [('ldut/tile_prci_domain_1/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_18/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_19/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072)]
+FPGA 7: VCPL 2521, cammino critico 93 istruzioni, istruzioni del programma 296764, per core max 1233 media 1077 (256 core), NOP max 88, registri max 1109, invii 8342, copie 1981, memorie 112, bit 2228316, le più grandi [('ldut/tile_prci_domain_3/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_10/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_13/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072)]
+cammino più lungo della FPGA 3: 104 istruzioni; per nome {'MUX': 40, 'OR': 23, 'SLICE': 12, 'AND': 7, 'SHR': 7, 'SHL': 5, 'XOR': 3, 'FSHR': 3, 'SEQ': 2, 'ADD': 1, 'SUB': 1}
+    0 SEQ   a=1183 b=1184 rd=23316
+    1 AND   a=23316 b=23317 rd=23318
+    2 XOR   a=16498 b=23318 rd=23319
+    3 SHR   a=23319 k=15 rd=23573
+    4 OR    a=23259 b=23573 rd=310437
+    5 OR    a=23660 b=310437 rd=310452
+    6 OR    a=310452 b=310453 rd=310460
+    7 OR    a=310460 b=310461 rd=310464
+    8 OR    a=310464 b=310465 rd=23661
+    9 AND   a=23196 b=23661 rd=23665
+   10 SLICE a=23665 lo=0 rd=23666 w=15
+   11 SHR   a=23666 k=1 rd=23906
+   12 OR    a=23906 b=24144 rd=24154
+   13 SHR   a=24154 k=2 rd=24165
+   14 SLICE a=24165 lo=0 rd=24166 w=12
+   15 OR    a=24166 b=310702 rd=24176
+   16 SHR   a=24176 k=4 rd=24187
+   17 SLICE a=24187 lo=0 rd=24188 w=9
+   18 OR    a=24188 b=310704 rd=24200
+   19 SHR   a=24200 k=8 rd=24211
+   20 SLICE a=24211 lo=0 rd=24212 w=3
+   21 OR    a=24212 b=310707 rd=24226
+   22 SLICE a=24226 lo=0 rd=24230 w=7
+   23 OR    a=24230 b=24231 rd=310711
+   24 OR    a=310710 b=310711 rd=24245
+   25 FSHR  a=24244 b=24245 k=15 rd=24246
+   26 SHR   a=24246 k=1 rd=24263
+   27 OR    a=24263 b=310722 rd=24268
+   28 AND   a=24258 b=24268 rd=24272
+   29 XOR   a=16520 b=24272 rd=24276
+   30 FSHR  a=24276 b=24277 k=14 rd=24597
+   31 SLICE a=24597 lo=0 rd=24598 w=1
+   32 AND   a=23267 b=24598 rd=24599
+   33 MUX   a=24599 b=120 c=23188 rd=24600
+   34 MUX   a=24602 b=0 c=24600 rd=24603
+   35 OR    a=24603 b=24610 rd=310733
+   36 OR    a=310733 b=310734 rd=310760
+   37 OR    a=310759 b=310760 rd=310773
+   38 OR    a=310773 b=310774 rd=310780
+   39 OR    a=310779 b=310780 rd=310783
+   40 OR    a=310783 b=310784 rd=24784
+   41 SEQ   a=24784 b=25279 rd=29025
+   42 OR    a=29025 b=29026 rd=29027
+   43 AND   a=24979 b=29027 rd=29028
+   44 SHL   a=29028 k=1 rd=29332
+   45 OR    a=29332 b=311750 rd=29337
+   46 SLICE a=29337 lo=0 rd=29338 w=2
+   47 SHL   a=29338 k=2 rd=29339
+   48 OR    a=29337 b=29339 rd=29340
+   49 XOR   a=25241 b=29340 rd=29341
+   50 SHR   a=29341 k=2 rd=29367
+   51 SLICE a=29367 lo=0 rd=29368 w=1
+   52 AND   a=29315 b=29368 rd=29369
+   53 MUX   a=29369 b=673 c=29024 rd=29370
+   54 MUX   a=29378 b=0 c=29370 rd=29379
+   55 OR    a=29379 b=29397 rd=311752
+   56 OR    a=311752 b=311753 rd=29401
+   57 SLICE a=29401 lo=0 rd=29422 w=1
+   58 MUX   a=41554 b=41555 c=29422 rd=43479
+   59 MUX   a=43479 b=43480 c=29421 rd=43481
+uscita 0

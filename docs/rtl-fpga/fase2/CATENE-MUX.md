@@ -1,5 +1,35 @@
 # Piano T6, passo 1: catene di mux riordinate ad albero (Rocket a 64 core) (16/12/2026)
 
+## Risultati (17/12): fatto; il 64 core scende da 4.193 a 3.394 (MISURATO, `risultati/catene-mux.txt`)
+- **Codice:** `compilatore/catene_mux.py`; `compila_fpga.prepara` (catene, legalizzazione, C5a) e `catene=` in
+  `compila_fpga` (di serie acceso); impronta della divisione in `dividi_fpga` (S5); `mgen.py --senza-catene`,
+  `analisi/fpga_lenta.py --senza-catene`; `modello/prova_rocket_cpp.py`, `prova_pico_cpp.py`,
+  `confronto_verilator.py` passano da `prepara`. Restano su `legalizza` senza catene, perché misurano la
+  legalizzazione del FNX-IR dato: `costo.py`, `conta_legalizza.py`, `analisi/misura_bilancia.py`, `misura_cammino.py`,
+  `misura_lut.py`, `misura_limite_rete.py`, `misura_divisione.py` (e `misura_bilancia_k.py` con `--senza-catene`), i
+  test di `legalizza`, `compila` e `costo`. Chi chiama `compila_fpga` senza `catene=` (per esempio `analisi/misura_fra_fpga.py`)
+  ora ha le catene accese: rifatto, non ridà più i numeri di `risultati/fra-fpga.txt` (che sono "prima").
+- **Prove (MISURATO):** `test_catene_mux.py`: catene isolate da 1 a 300 con profondità al più ceil(log2 n) + 1,
+  stesso oggetto senza catene, deterministica; 600 circuiti a caso (4.639 catene, 47.899 mux) uguali
+  all'originale a ogni ciclo. `test_compila_fpga.py`: 300 circuiti di prima, divisione sbagliata fermata, F = 1
+  cammino 40 -> 15, 60 circuiti con catene a F 2/4/8 uguali all'interprete sul FNX-IR originale, 102 casi della fase
+  1 con F 2/4/8 uguali (3 non stanno nei registri, come prima). `test_guasti_fpga.py`: 35 guasti presi su 35 (12
+  nuovi). Rocket grande: interprete trasformato uguale all'originale per 1.000 cicli. Modello C++
+  (`prova_rocket_cpp`, 2.000 cicli, stato per nome uguale all'interprete a ogni ciclo): Rocket piccolo F 1, grande F
+  1, 2 e 8.
+- **Misure (MISURATO, `mgen.py` con e senza catene):** Rocket piccolo VCPL 1.531 -> 1.232 (−19,5%; cammino 83 -> 66
+  istruzioni; k 32 -> 64); Rocket grande 1.847 -> 1.465 (−20,7%; cammino 118 -> 81; k 64 -> 128). Istruzioni dopo la
+  legalizzazione +0,5% (piccolo) e +0,8% (grande).
+- **64 core, F = 8, k 256 per FPGA:** VCPL 4.193 -> **3.394** (−19%). La FPGA lenta (quella con `mem/srams/mem`, ora
+  la 3) ha cammino 104 invece di 273 e VCPL 3.394; le altre sette 2.521-2.734 (prima 2.613-2.683), cammino 93 (114
+  sulla FPGA 6; prima 125). Compilazione 2.004 s.
+- **Vicino all'obiettivo, non ancora lì.** La stima era circa 2.700: sette FPGA su otto ci sono già. La FPGA della
+  memoria grande resta a 3.394, ma ora non per il cammino (104; la FPGA 6 ha 114 e VCPL 2.734) né per il carico (core più
+  carico 1.268 istruzioni contro 1.226-1.292): il limite è altrove. Per arrivare a circa 2.700 (−20% ancora sul 64
+  core) il passo dopo è capire cosa ferma quella FPGA (attese sulle letture della memoria da 524.288 bit o sugli
+  invii verso i core che la leggono) con lo stesso metodo di oggi: `fpga_lenta.py` sui tempi dei core di quella FPGA.
+  È analisi gratis, si fa subito.
+
 ## Stato (17/12): il passo SERVE, si fa (decisione *di Claude, da rivedere*, dopo plan-eng-review e revisore esterno)
 - **Dato nuovo (MISURATO, 17/12, `analisi/fpga_lenta.py --cammino` e `analisi/catene_mux_misura.py`, uscita in
   `risultati/fpga-lenta.txt`; FNX-IR del 64 core dopo C0, `/tmp/c0/64/rocket.fnx`, sha cc58e7341675cf68):** a F = 8,

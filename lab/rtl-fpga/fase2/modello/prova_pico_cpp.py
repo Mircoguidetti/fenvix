@@ -19,12 +19,11 @@ import time
 QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [QUI, os.path.join(QUI, '..', 'compilatore'), os.path.join(QUI, '..', 'motore'),
                 os.path.join(QUI, '..', '..', 'fase1', 'fnxir'), os.path.join(QUI, '..', '..', 'fase1', 'banco')]
-import bilancia  # noqa: E402
+import compila_fpga  # noqa: E402
 import compila  # noqa: E402
 import fnx  # noqa: E402
 import interprete  # noqa: E402
 import isa as ISA  # noqa: E402
-import legalizza  # noqa: E402
 import modello_rif  # noqa: E402
 import veloce  # noqa: E402
 from banco_pico import BancoPico  # noqa: E402
@@ -47,13 +46,12 @@ def main():
     f0 = f
     if a.F > 1:                 # come prova_rocket_cpp: riferimento = interprete sul FNX-IR con le letture anticipate,
         # confrontato a ogni ciclo con l'interprete sull'originale (nomi originali)
-        import compila_fpga
         doc, prog, info = compila_fpga.compila_fpga(f, a.F, k=a.k, L=a.L, tab=tab)
         f = info['fnx']
         print(f'compilazione: F = {a.F}, k = {info["k"]}, VCPL {info["vcpl"]} (per FPGA {info["vcpl_fpga"]}), '
               f'parole scambiate {info["parole_scambiate"]}, {time.time() - t0:.1f} s', flush=True)
     else:
-        W, _ = bilancia.bilancia(legalizza.legalizza(f))
+        W = compila_fpga.prepara(f)          # T6: catene di mux ad albero, legalizzazione, C5a
         doc, prog, info = compila.compila(W, k=a.k, L=a.L, tab=tab)
         print(f'compilazione: k = {info["k"]}, VCPL {info["vcpl"]}, {time.time() - t0:.1f} s', flush=True)
     with tempfile.TemporaryDirectory() as d:

@@ -12,6 +12,7 @@ dividi_fpga(g, F, alfa=1.0) -> DivisioneFpga: fpga del padrone di ogni registro,
 """
 import array
 import collections
+import hashlib
 import os
 import random
 import time
@@ -37,6 +38,12 @@ class DivisioneFpga:
         self.km1 = 0
         self.secondi = 0.0
         self.metodo = ''        # 'fissa', 'a caso', 'una', 'guardia' (senza iperarchi) o 'kahypar'
+        self.impronta = None    # sha256 del testo del FNX-IR su cui è fatta (CATENE-MUX.md S5)
+
+
+def impronta(g):
+    """sha256 del testo FNX-IR (il testo porta gli id: due FNX-IR con id diversi hanno impronte diverse)."""
+    return hashlib.sha256(g.testo().encode()).hexdigest()
 
 
 def _parole(w):
@@ -171,6 +178,7 @@ def dividi_fpga(g, F, alfa=1.0, seme=1, epsilon=0.03, a_caso=None, fissa=None):
     liste = sorted((p, w) for p, w in reti.items() if len(p) > 1 and w > 0)
     d = DivisioneFpga()
     d.F, d.vertici, d.piu_grande = F, nv, max(dimensione, default=0)
+    d.impronta = impronta(g)
     pesi = [max(1, round(x)) for x in peso]
     t1 = time.time()
     if fissa is not None:

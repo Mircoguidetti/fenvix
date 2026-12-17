@@ -4,6 +4,11 @@ Base: `PROGETTO-fase2.md` §T8 (piano già passato da plan-eng-review). Programm
 rifatto in `numeri/soglia.awk`, dati in `numeri/dati.txt`; uscita in `lab/rtl-fpga/fase2/risultati/soglia.txt`.
 
 ## Cosa ha verificato / cosa NON ha verificato
+- **Numeri SUPERATI (17/12, T6 passo 1, catene di mux ad albero nel compilatore, MISURATO,
+  `risultati/catene-mux.txt`):** Rocket piccolo VCPL 1.531 -> 1.232 (k 64), Rocket grande 1.847 -> 1.465 (k 128),
+  Rocket a 64 core su 8 FPGA (k 256 per FPGA) 4.193 -> 3.394. I conti qui sotto sono ancora sui numeri di prima:
+  la stima di lr10 resta ferma in attesa della decisione di Mirco sul sesto giro, e quando ripartirà si rifà con i
+  numeri nuovi.
 - **MISURATO:** VCPL e core usati di ogni chip dal compilatore sul FNX-IR dopo C0 (PicoRV32 k 4, VCPL 731; Rocket
   piccolo k 32, VCPL 1.531; Rocket grande k 64, VCPL 1.847: `risultati/confronto-verilator.txt`, corse uguali a
   Verilator; Rocket a 64 core su 8 FPGA con 256 core per FPGA (il `k` del compilatore è per FPGA: 2.048 core in tutto), VCPL 4.193: `risultati/fra-fpga.txt`); istruzioni x86 di Verilator per

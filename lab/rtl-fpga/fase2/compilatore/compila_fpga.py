@@ -13,7 +13,11 @@
 5. X5: k della serie fino a 256, uguale per tutte le FPGA, il più piccolo con VCPL al più 1,05 volte il migliore
    (di ogni k si tiene solo il VCPL; il k scelto si compila una seconda volta: meno memoria, più tempo).
 
-compila_fpga(f, F, k=None, L=14, ...) -> (doc, prog, info). Con F = 1 usa il compilatore di oggi senza nessun cambio.
+0. (T6, CATENE-MUX.md) con `catene=True` (di serie) le catene di priorità di `mux` diventano alberi (`catene_mux.py`)
+   prima di tutto il resto, con F = 1 e con F > 1; `catene=False` dà il compilatore di prima.
+
+compila_fpga(f, F, k=None, L=14, ...) -> (doc, prog, info). Con F = 1: `prepara` (catene, legalizzazione, C5a), poi
+`compila.compila`.
 """
 import collections
 import os
@@ -26,6 +30,7 @@ sys.path.insert(0, os.path.join(QUI, '..', 'motore'))
 sys.path.insert(0, os.path.join(QUI, '..', '..', 'fase1', 'fnxir'))
 import anticipa as ANT  # noqa: E402
 import bilancia  # noqa: E402
+import catene_mux  # noqa: E402
 import compila  # noqa: E402
 import dividi_fpga as DF  # noqa: E402
 import fnx  # noqa: E402
@@ -145,20 +150,32 @@ def unisci(g, d, pezzi, risultati, caselle):
     return doc, prog, scambi
 
 
+def prepara(f, catene=True, bil=True):
+    """FNX-IR -> programma legalizzato: catene di mux ad albero (se catene), legalizzazione, C5a (se bil)."""
+    if catene:
+        f, _i = catene_mux.catene_mux(f)
+    W = legalizza.legalizza(f)
+    if bil:
+        W, _b = bilancia.bilancia(W)
+    return W
+
+
 def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=compila.TOLLERANZA, alfa=1.0,
-                 lut=True, bil=True, divisione=None, solo_tagliate=True):
+                 lut=True, bil=True, divisione=None, solo_tagliate=True, catene=True):
     """divisione: una funzione g -> DivisioneFpga (le prove dividono anche a caso) o una DivisioneFpga già fatta sul
-    FNX-IR con TUTTE le letture anticipate (`anticipa.anticipa(f)`); se None, X2."""
+    FNX-IR con TUTTE le letture anticipate dopo le catene: `anticipa.anticipa(catene_mux.catene_mux(f)[0])` (con
+    catene=False: `anticipa.anticipa(f)`); se None, X2. Una divisione fatta su un altro FNX-IR dà errore (impronta)."""
     tab = tab or ISA.leggi_tabella()
     if F == 1:
-        W = legalizza.legalizza(f)
-        if bil:
-            W, _b = bilancia.bilancia(W)
-        return compila.compila(W, k=k, L=L, tab=tab, k_max=k_max, tolleranza=tolleranza, lut=lut)
+        return compila.compila(prepara(f, catene, bil), k=k, L=L, tab=tab, k_max=k_max, tolleranza=tolleranza, lut=lut)
     nomi_x = [n for _i, n, _w in f.ingressi if n.startswith(COPIA)]
     if nomi_x:
         raise ErroreCompilaFpga(f'ingressi del chip con il prefisso {COPIA!r}, riservato alle copie fra FPGA: {nomi_x[:3]}')
     t0 = time.time()
+    n_originale = len(f.nodi)
+    info_catene = {'catene': 0, 'mux': 0, 'piu_lunga': 0}
+    if catene:
+        f, info_catene = catene_mux.catene_mux(f)
     g, letture = ANT.anticipa(f)
     t1 = time.time()
     if divisione is None:
@@ -167,6 +184,9 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
         d = divisione(g)
     else:
         d = divisione
+    if divisione is not None and d.impronta != DF.impronta(g):
+        raise ErroreCompilaFpga('la divisione data è fatta su un altro FNX-IR (impronta diversa): va fatta su '
+                                '`anticipa(catene_mux(f))`, o su `anticipa(f)` con catene=False')
     n_anticipabili = len(letture)
     metodo = d.metodo
     if solo_tagliate:                                        # X1 voce B
@@ -230,7 +250,7 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
             coppie[(o, p)] += 1
     ops_f = [len(x) for x in d.ops]
     info = {'F': F, 'k': k, 'vcpl': doc['vcpl'], 'vcpl_fpga': [r[2]['vcpl'] if r else 0 for r in risultati],
-            'operazioni': len(f.nodi), 'dopo_anticipa': len(g.nodi), 'letture_anticipate': len(letture), 'letture_anticipabili': n_anticipabili,
+            'operazioni': n_originale, 'dopo_catene': len(f.nodi), 'catene': info_catene, 'dopo_anticipa': len(g.nodi), 'letture_anticipate': len(letture), 'letture_anticipabili': n_anticipabili,
             'operazioni_fpga': ops_f, 'copie': sum(ops_f) - len(g.nodi), 'vertici': d.vertici,
             'vertice_piu_grande': d.piu_grande, 'km1': d.km1, 'divisione': metodo,
             'parole_scambiate': sum(coppie.values()), 'coppie': dict(coppie),

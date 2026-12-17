@@ -280,3 +280,5 @@ F = 1: nessun cambio di comportamento (X1 non si applica; `esporta` vuoto). Tutt
   ("altrimenti"), con condizioni `eq` (259 su 261), ogni mux intermedio letto una sola volta: è esattamente la forma
   di `CATENE-MUX.md` §1. La FPGA 2 è quella con la memoria `mem/srams/mem` (la più grande, 524.288 bit). Il passo
   di `CATENE-MUX.md` torna necessario (vedi il suo "Stato" del 17/12).
+- **Dopo le catene ad albero (17/12, MISURATO, `risultati/catene-mux.txt`):** F = 8, k 256: VCPL 4.193 -> 3.394; la
+  FPGA con `mem/srams/mem` resta la più lenta (3.394, cammino 104), le altre 2.521-2.734 (cammino 93, 114 sulla FPGA 6).
