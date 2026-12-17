@@ -12,6 +12,8 @@ carico gem_piccolo 1902 si tetto 2581 (ist/op 1.436, max/media 1.105)
 carico gem_piccolo_no 2092 no
 carico gem_serie 1539 si tetto 2137 (ist/op 1.763, max/media 1.088)
 carico gem_serie_no 1710 no
+carico gem_serie_mem44 2799 mem
+carico gem_serie_mem56 2199 mem
 carico r64 718 si
 carico r64_no 2298 no
 tetto 8 FPGA dal 64 core 2277
@@ -55,6 +57,10 @@ dati 1 G 2: 420 / 504 core, +5% / +5%
 dati 1 G 4: 420 / 504 core, +5% / +5%
 dati 1 G 8: 420 / 504 core, +5% / +5%
 dati 1 G 64: 420 / 504 core, +5% / +5%
+memoria usata: programma/usata 72-73%, programma/URAM 27.5-29.8%, dati/URAM dati 1.66-1.87%
+memoria dati diversa per core: URAM di dati 10-326; core 420-420 (800), 504-504 (960); guadagno +58% / +57%
+1 FPGA tetto: 0.57-0.92 M ops, 2.1-4.5 M porte, 25-40 core
+provato 1 FPGA: 123145 operazioni su 80 core
 gemmini16 copie a 266 core: 3
 gemmini16 copie a 320 core: 4
 gemmini16 copie a 398 core: 4

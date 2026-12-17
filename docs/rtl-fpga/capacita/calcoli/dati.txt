@@ -27,6 +27,8 @@ corsa gem_piccolo 83694 1 44 si 3019 120187 MISURATO lab/rtl-fpga/gemmini/risult
 corsa gem_piccolo_no 83694 1 40 no 0 0 MISURATO lab/rtl-fpga/gemmini/risultati/compilatore-corsa.txt (registri)
 corsa gem_serie 123145 1 80 si 2951 217064 MISURATO lab/rtl-fpga/gemmini/risultati/compilatore-corsa.txt riga 27 (k_minimo 80, riga 41; la corsa 2 non prova k 80)
 corsa gem_serie_no 123145 1 72 no 0 0 MISURATO lab/rtl-fpga/gemmini/risultati/compilatore-corsa-2.txt (registri)
+corsa gem_serie_mem44 123145 1 44 mem 0 0 MISURATO compilatore-corsa.txt riga 23 (ErroreDividi: le memorie non stanno)
+corsa gem_serie_mem56 123145 1 56 mem 0 0 MISURATO compilatore-corsa.txt riga 25 (ErroreDividi)
 corsa r64 1470854 8 256 si 0 0 MISURATO lab/rtl-fpga/fase2/risultati/sposta-64core-cpp.txt
 corsa r64_no 1470854 8 80 no 0 0 MISURATO lab/rtl-fpga/fase2/risultati/t8-64core-k80.txt (registri)
 # --- 8 FPGA: costo misurato sul Rocket a 64 core (sposta-64core-cpp.txt, numeri/dati.txt)
@@ -34,11 +36,22 @@ r64_somma_fpga 1583657 MISURATO operazioni messe nelle 8 FPGA (copie, catene, le
 r64_fpga_max 203541 MISURATO operazioni della FPGA piu carica
 r64_parole_core_max 1292 MISURATO fase2/risultati/catene-mux.txt riga 75 (64 core F 8 k 256 con le catene, prima dello spostamento: istruzioni del core piu pieno, FPGA 1; massimo delle righe 74-81)
 # --- stime dei revisori in NUMERI.md righe 98-100 (prima delle catene, non misurate), al carico di lr10 (2.296 operazioni per core)
-numeri_carico 2296 RIPORTATO fase2/NUMERI.md righe 98-100 (2.296 operazioni per core)
+numeri_carico 2296 RIPORTATO per le parole (NUMERI.md riga 100, "a 2.296 operazioni per core"); STIMATO per le istruzioni (riga 99 dice solo "a 256-266 core per FPGA": si assume lo stesso carico)
 numeri_ist_min 4290 RIPORTATO NUMERI.md riga 99 (istruzioni sul core piu carico a 256-266 core per FPGA, stima)
 numeri_ist_max 5112 RIPORTATO NUMERI.md riga 99
 numeri_parole_min 3934 RIPORTATO NUMERI.md riga 100 (parole a 2.296 operazioni per core, stima)
 numeri_parole_max 4070 RIPORTATO NUMERI.md riga 100
+# --- memoria usata dal 64 core a 8 FPGA, 256 core per FPGA (catene-mux.txt righe 74-81, MISURATO): una riga per FPGA
+# usata FPGA istruzioni_del_programma registri_max_di_un_core memorie_del_chip bit_delle_memorie
+usata 0 312307 1246 116 2505546
+usata 1 311400 1233 104 2227360
+usata 2 294657 1212 104 2227360
+usata 3 288223 1156 125 2288702
+usata 4 310132 1184 117 2505780
+usata 5 312430 1187 104 2227360
+usata 6 305182 1196 163 2279452
+usata 7 296764 1109 112 2228316
+r64_k 256 MISURATO core per FPGA della corsa (catene-mux.txt riga 71)
 # --- Rocket: operazioni per core
 r1_prima_c0 35293 MISURATO docs/rtl-fpga/fase1/RISULTATI-fase1.md riga 33
 r64_prima_c0 1517711 MISURATO docs/rtl-fpga/fase1/RISULTATI-fase1.md riga 34

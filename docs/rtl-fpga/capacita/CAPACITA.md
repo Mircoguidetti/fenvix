@@ -17,9 +17,9 @@ punti, 4-8 h in tutto). Durata vera nel §9.
 
 ## 0. Cosa ha verificato / cosa NON ha verificato
 
-- **MISURATO (file salvati):** operazioni FNX-IR e core usati di 9 corse del compilatore (6 riuscite, 3 fermate sui
-  registri); il costo delle 8 FPGA sul Rocket a 64 core (1,107); le parole di programma del core più pieno del 64 core
-  a 8 FPGA (1.292, `fase2/risultati/catene-mux.txt` righe 74-81, una decima corsa con le catene, prima dello
+- **MISURATO (file salvati):** operazioni FNX-IR e core usati di 11 corse del compilatore (6 riuscite, 3 fermate sui
+  registri, 2 sulle memorie); il costo delle 8 FPGA sul Rocket a 64 core (1,107); le parole di programma del core più pieno del 64 core
+  a 8 FPGA (1.292, `fase2/risultati/catene-mux.txt` righe 74-81, un'altra corsa, con le catene, prima dello
   spostamento).
 - **RIPORTATO e letto il 17/12 (da me e dai revisori):** Parendi (arXiv 2403.04714): lr10 "about 20 million gates
   (excluding SRAMs)", lr2 "about 320 thousand gates", tab. 3 (lr10 5,12 M e lr2 0,09 M istruzioni x86 per ciclo);
@@ -49,7 +49,9 @@ punti, 4-8 h in tutto). Durata vera nel §9.
    core Rocket come i nostri). Il limite esatto fra 718 e 2.298 non è misurato (servirebbero compilazioni nuove).
 3. **Su una FPGA, oggi** (STIMATO: carichi misurati su chip fino a 123.145 operazioni e fino a 80 core, portati a
    266-320 core per FPGA; un chip più grande potrebbe fermarsi prima, come il 64 core a 8 FPGA): **0,41-0,90 milioni di
-   operazioni, circa 1,5-4,4 milioni di porte, 18-39 core Rocket nostri**. Il numero dipende dal chip: Gemmini 16×16,
+   operazioni, circa 1,5-4,4 milioni di porte, 18-39 core Rocket nostri**. Provato su una FPGA, il chip più grande è
+   Gemmini 16×16 + Rocket: 123.145 operazioni su 80 core (MISURATO). Dopo il salvataggio dei registri, con il tetto del
+   programma: 0,57-0,92 milioni di operazioni, 2,1-4,5 milioni di porte, 25-40 core Rocket nostri (STIMATO). Il numero dipende dal chip: Gemmini 16×16,
    con tanti registri, riempie meno ogni core (1.539 operazioni per core) di Rocket (2.825).
 4. **Dopo il salvataggio dei registri** (lavoro già nel piano, `PROGETTO-fase2.md` T3 passo 5, STIMATO, §4): il tetto
    diventa la memoria di programma. Dal 64 core su 8 FPGA il tetto è **2.277 operazioni per core**, cioè **4,85-5,83
@@ -68,7 +70,8 @@ punti, 4-8 h in tutto). Durata vera nel §9.
    misurare (O2).
 6. **Un chip intero da miliardi di porte non ci sta (punto C3), ora con un ordine di grandezza.** I SoC grandi con un
    numero pubblico (Samsung, 1-2 miliardi di porte, RIPORTATO) sono **35-181 volte** la nostra capacità (11-28 milioni di
-   porte, dal livello più basso al tetto a 8 FPGA); un solo rack ZeBu Server 5 dichiara 3,8 miliardi, 134-345 volte. Attenzione: quei SoC Samsung sono un chip per auto e un SoC
+   porte, dal livello più basso dopo il salvataggio dei registri al tetto a 8 FPGA; rispetto al chip provato oggi, 5,5-7,1
+   milioni, ancora di più); un solo rack ZeBu Server 5 dichiara 3,8 miliardi, 134-345 volte. Attenzione: quei SoC Samsung sono un chip per auto e un SoC
    Exynos per telefoni, **non chip IA**; per un chip IA commerciale non ho trovato un numero pubblico di porte (§7).
 7. **Un pezzo di chip IA ci sta, anche molte volte.** Gemmini 16×16 con il suo Rocket (123.145 operazioni, 0,46-0,60
    milioni di porte) si compila oggi su 80 core: **3-4 copie per FPGA, 24-32 nelle 8 FPGA** (MISURATO il k, STIMATO il
@@ -80,7 +83,12 @@ punti, 4-8 h in tutto). Durata vera nel §9.
    64 core. Per un chip con un solo core (Rocket grande) il guadagno è zero; per Gemmini la quota ripetuta non è
    misurata. Oggi ogni core ha la sua memoria di programma e `SEND` ha l'indirizzo assoluto del core: servono cambi del
    core della fase 3 (§6). Quindi C7 è giusto per I1 così com'è (risparmia tempo di compilazione, non posto), ma il
-   posto si può guadagnare con un cambio del core.
+   posto si può guadagnare con un cambio del core. **Misurato sul 64 core (la parte di C7 sui programmi già
+   compilati):** il programma è almeno il 72-73% della memoria davvero usata da un core; riempie il 27,5-29,8% della
+   sua URAM; le 2 URAM di dati per core sono piene solo all'1,66-1,87%, perché oggi ogni core prende tanta memoria dati
+   quanta ne serve alla memoria più grande del chip. **Quindi la leva più grande non è il programma ma i dati:** se solo i
+   core che tengono memorie prendessero URAM di dati, i core per FPGA salirebbero da 266 a 420 (+58%) e da 320 a 504
+   (+57%), fermati dalle BRAM (STIMATO, §6; anche questo è un cambio del core e del compilatore).
 
 ## 2. Core per FPGA (STIMATO dalle risorse)
 
@@ -112,12 +120,13 @@ Carico = operazioni del chip / core usati, alla corsa più carica che riesce.
 | Gemmini 8×8 + Rocket | 83.694 | 1, 40 | 2.092 | si ferma sui registri | `compilatore-corsa.txt` |
 | Gemmini 16×16 + Rocket | 123.145 | 1, 80 | **1.539** | riesce (k minimo) | `compilatore-corsa.txt` riga 27 |
 | Gemmini 16×16 + Rocket | 123.145 | 1, 72 | 1.710 | si ferma sui registri | `compilatore-corsa-2.txt` |
+| Gemmini 16×16 + Rocket | 123.145 | 1, 44-56 | 2.199-2.799 | si ferma sulle memorie ("le memorie (219680 parole) non stanno in 44 core") | `compilatore-corsa.txt` righe 23-25 |
 | Rocket a 64 core | 1.470.854 | 8, 256 | **718** | riesce | `fase2/risultati/sposta-64core-cpp.txt` |
 | Rocket a 64 core | 1.470.854 | 8, 80 | 2.298 | si ferma sui registri | `fase2/risultati/t8-64core-k80.txt` |
 
 - **Oggi, nei chip grandi, il limite sono i 2.048 registri** (Gemmini 8×8 si ferma a 2.092, Gemmini 16×16 a 1.710, il
   64 core a 8 FPGA a 2.298). Nei Rocket piccoli a 1 FPGA arriva prima la memoria di programma (Rocket piccolo a k 4:
-  4.177 parole su 4.096, `fase2/risultati/catene-mux.txt` riga 17). Il salvataggio dei registri in memoria è già nel
+  4.177 parole su 4.096, `fase2/risultati/catene-mux.txt` riga 19). Il salvataggio dei registri in memoria è già nel
   piano (T3 passo 5).
 - **Dopo, il limite è la memoria di programma** (STIMATO): 4.096 parole / (istruzioni per operazione × parola più
   piena / media), dalle stesse corse: Rocket 128 bit 4.096 / (1,384 × 1,030) = **2.873**; Gemmini 8×8 2.581; Gemmini
@@ -127,8 +136,9 @@ Carico = operazioni del chip / core usati, alla corsa più carica che riesce.
   operazioni del chip per core (`fase2/risultati/catene-mux.txt` righe 74-81, corsa con le catene, prima dello
   spostamento); scalando in modo lineare, 4.096 parole bastano per **2.277** operazioni del chip per core. Questo tetto
   ha già dentro le copie fra FPGA e lo sbilanciamento. Le stime più vecchie dei revisori in `fase2/NUMERI.md` righe 98-100
-  (4.290-5.112 istruzioni sul core più carico e 3.934-4.070 parole, a 2.296 operazioni per core, prima delle catene)
-  danno un tetto di 1.840-2.391: lo decide la corsa O2.
+  (4.290-5.112 istruzioni sul core più carico "a 256-266 core per FPGA" e 3.934-4.070 parole "a 2.296 operazioni per
+  core", prima delle catene; per le istruzioni il carico non è scritto e si assume lo stesso 2.296) danno un tetto di
+  1.840-2.391: lo decide la corsa O2.
 - **Su 8 FPGA costa l'11% in più** (MISURATO sul 64 core): copie fra FPGA, catene e letture anticipate 1,077 volte le
   operazioni del chip, FPGA più carica 1,028 volte la media; insieme 1,107.
 
@@ -172,9 +182,10 @@ istruzioni x86 per operazione sul 64 core (1,048) e sul Rocket grande (1,244). P
 | lr2 | 320 mila | 0,09 M | 3,73-4,42 |
 
 Intervallo usato: **3,73-4,86 porte per operazione**. I due chip danno intervalli che si sovrappongono (4,09-4,86 e 3,73-4,42): buon segno.
-Limiti: Parendi usa Verilator 5.006, noi un'altra versione; le sue porte sono "excluding SRAMs" (le memorie si contano
-a parte, nelle URAM dei dati); nessuna delle fonti dice se le "porte" di Parendi e quelle di ZeBu sono la stessa
-unità. **Il conto diretto dà di più, e non si può ancora escludere:** lr2 ha un solo core Rocket grande, come il
+Limiti: Parendi usa Verilator 5.006, noi un'altra versione; le porte di lr10 sono "excluding SRAMs" (per lr2 Parendi
+dice solo "Using a generic gate library, we estimated sr2 and lr2 to have about 200 and 320 thousand gates", senza dire
+delle SRAM); sono porte di una libreria generica, e nessuna delle fonti dice se le "porte" di Parendi e quelle di ZeBu
+sono la stessa unità. **Il conto diretto dà di più, e non si può ancora escludere:** lr2 ha un solo core Rocket grande, come il
 nostro; dire "lr2 = il nostro Rocket grande" dà 320.000 / 32.565 = 9,8 porte per operazione. Ma lr2 ha 2,2 volte le
 istruzioni x86 del nostro Rocket grande (90.000 contro 40.511). Se la differenza è nel chip (rete a maglia e altro
 intorno al core), vale l'intervallo 3,7-4,9; se è solo nella versione di Verilator (Parendi 5.006, noi 5.054), vale 9,8,
@@ -191,7 +202,17 @@ Rocket grande contate con Yosys). Le conclusioni del §1 non cambiano verso: con
   ripetuti sono il **99,3%** delle operazioni (99,2% con i numeri prima di C0; modello lineare, STIMATO). I chip IA sono
   fatti di blocchi uguali (Gemmini: 256 PE nella matrice 16×16; Tenstorrent p150: 120 tile Tensix attive, RIPORTATO in
   `../aziende-ai/FONTI-GREZZE.md` riga 17 da arXiv 2611.04740), ma per Gemmini la quota non è misurata (§8).
-- **Cosa si guadagna.** Se G copie uguali di un blocco leggono una sola memoria di programma, le URAM per core
+- **Quanta memoria è davvero usata (MISURATO, 64 core a 8 FPGA, 256 core per FPGA, `fase2/risultati/catene-mux.txt`
+  righe 74-81).** Per FPGA: programma 18,4-20,0 Mbit, memorie del chip 2,23-2,51 Mbit, registri al più 4,8-5,4 Mbit
+  (registri del core più pieno × 256 × 17 bit). Quindi il programma è **almeno il 72-73%** della memoria usata; riempie
+  il 27,5-29,8% delle URAM di programma; le memorie del chip riempiono l'**1,66-1,87%** delle 2 URAM di dati per core.
+- **Leva sui dati (STIMATO).** Oggi tutti i core hanno la stessa memoria dati, quanto la memoria più grande del chip
+  (`PROGETTO-fase2.md` T1). Se solo i core con memorie prendessero URAM di dati, nel 64 core servirebbero 10-326 URAM di
+  dati per FPGA (10 se le memorie si mettessero insieme, 326 se ogni memoria avesse un core suo da 2 URAM), e i core per
+  FPGA sarebbero fermati dalle BRAM: **420 invece di 266 (+58%) e 504 invece di 320 (+57%)**. Condizioni: memoria dati
+  diversa per core (oggi è un parametro uguale per tutti nell'ISA) e un compilatore che metta le memorie solo in alcuni
+  core. È un cambio della fase 3, come il programma condiviso, e i due guadagni non si sommano oltre il tetto delle BRAM.
+- **Cosa si guadagna con il programma condiviso.** Se G copie uguali di un blocco leggono una sola memoria di programma, le URAM per core
   scendono da dati + 1 a dati + (1 − s) + s / G (s = quota ripetuta, qui quella del 64 core). Vale solo per chip fatti
   di copie uguali come il 64 core: per un chip con un solo core G = 1 e il guadagno è zero.
 
@@ -235,8 +256,8 @@ Rocket grande contate con Yosys). Le conclusioni del §1 non cambiano verso: con
   tile (cercato: NVDLA, Tensix, TPU; NVDLA dà solo MAC e mm²: 1.024 MAC int8 in 2,4 mm² a 16 nm, RIPORTATO da WikiChip).
   I pezzi con un numero pubblico sono Gemmini (aperto, misurato da noi) e lr10. Quindi: **un acceleratore della
   taglia di Gemmini ci sta molte volte; oggi su 8 FPGA è provato un chip da circa 5,5-7,1 milioni di porte; dopo il
-  salvataggio dei registri si arriva a circa 18-28 milioni (tetto dal 64 core), cioè lr10 a 320 core per FPGA; un chip
-  da miliardi di porte no.**
+  salvataggio dei registri si arriva a circa 18-28 milioni (tetto dal 64 core), cioè lr10 a 320 core per FPGA se la sua
+  memoria più grande sta in 64 KiB; un chip da miliardi di porte no.**
 - Riscontro sulle dimensioni di Gemmini (secondo modo, solo d'ordine): in area la matrice 16×16 è 116K µm² contro 171K
   µm² della "CPU (Rocket, 1 core)" (Gemmini, fig. 6a); in operazioni la parte Gemmini (con controllo, DMA, ROB) è 2,52
   volte il Rocket a 128 bit. Le due misure non si confrontano direttamente (l'area è della sola matrice, mentre le
@@ -253,6 +274,7 @@ Rocket grande contate con Yosys). Le conclusioni del §1 non cambiano verso: con
 | O4 | Quota ripetuta di Gemmini | Rifare `conta()` di `misura_compilatore.py` filtrando `mesh` sui file di Gemmini quando ci sono (oggi fuori dal repo) | 0 €, circa 0,5 h | Stima dall'area pubblica della matrice |
 | O5 | Programma condiviso nel core | Scriverlo come voce del progetto della fase 3 (indirizzo relativo di `SEND`, istruzione distribuita) | decisione di Mirco | Restare a una memoria per core |
 | O6 | Porte di un chip IA commerciale | Cercare numeri pubblici (presentazioni Hot Chips, articoli di emulazione) | 0 €, 1 h | Restare all'ordine di grandezza dei SoC grandi (non IA) e dirlo |
+| O8 | Memoria dati diversa per core (leva +57-58% sui core per FPGA) | Contare, sui programmi già compilati, quante URAM di dati servono mettendo le memorie solo in alcuni core; poi scriverlo come voce del progetto della fase 3 | 0 €, circa 1 h la conta; decisione di Mirco per il cambio | Restare a una memoria dati uguale per tutti |
 | O7 | Memoria più grande di lr10 (deve stare in 64 KiB) | Contarla dal FNX-IR di lr10 quando c'è | 0 €, nel lavoro su lr10 | Se non sta: una memoria divisa fra core (non c'è oggi nel compilatore) |
 
 ## 9. Revisione gstack e revisore esterno
@@ -268,10 +290,13 @@ rapporto). Revisore esterno: a ogni giro un'istanza di Claude nuova con solo i f
 | 1 | PULITO: 0 CRITICO, 0 ALTO, 4 MEDIO (lr10 senza il costo delle 8 FPGA; Gemmini 16×16 riesce già a k 80; i SoC Samsung non sono IA; guadagno del programma condiviso applicato a chip senza copie), 4 BASSO (FPU e memoria virtuale; numeri fatti a mano; awk con valori scritti a mano; etichetta dei 97 core e fonte di Tenstorrent) | PULITO: 0 CRITICO, 0 ALTO, 3 MEDIO (gli stessi primi tre), 3 BASSO | tutte fatte |
 | 2 | PULITO: 1 MEDIO (frase "20-30 milioni ci sta"), 1 BASSO (dieci numeri solo in Python) | **NON PULITO**: 1 ALTO (il carico 2.825 a 1 FPGA presentato come "oggi" su 8 FPGA, smentito dalla corsa k 80 del 64 core), 2 BASSO (fonte Samsung; "stesso intervallo") | tutte fatte: limite di oggi dalla corsa k 80, tetto del programma dal 64 core a 8 FPGA |
 | 3 | PULITO: 2 MEDIO (rapporti con il massimo C2 invece del tetto a 8 FPGA; etichetta "oggi" a 1 FPGA), 2 BASSO (§0 senza il dato nuovo; 718 scritto a mano) | PULITO: 3 MEDIO (etichetta a 1 FPGA; "il conto diretto è sbagliato" non provato; condizione sulla memoria di lr10), 1 BASSO (limite dei registri non vale per i Rocket a 1 FPGA) | tutte fatte, più i tetti di `NUMERI.md` e le BRAM 2.016 |
-| 4 | (in corso) | (in corso) | |
+| 4 (da capo) | PULITO: 3 BASSO (massimo dipendente dall'ordine dei casi; carico delle istruzioni di `NUMERI.md` non scritto; condizione sui 64 KiB mancante nel §7) | PULITO: 1 MEDIO (manca la memoria davvero usata, chiesta da C7), 5 BASSO ("livello più basso"; riga 17 invece di 19; "excluding SRAMs" solo per lr10; 1 FPGA senza tetto e senza riga provata; Gemmini 16×16 a k 44-56 si ferma sulle memorie) | tutte fatte: memoria usata misurata e leva sui dati (§6) |
+| 5 | (in corso) | (in corso) | |
 
 **Durata (MISURATA dagli orari dei file e dei commit):** inizio 15:50 UTC, gstack installato 15:52, prima versione
 16:01, giri 1-3 fino a circa 16:40. Circa 1 ora contro 5-6 ore STIMATE: **molto prima della stima, quindi per la
 regola del progetto il lavoro si rivede da capo.** La stima era sbagliata soprattutto perché contava le revisioni una
 dopo l'altra, mentre gstack e revisore esterno sono stati lanciati insieme. La revisione da capo è il giro 4: un
-revisore nuovo rifà tutti i numeri dai file di partenza e controlla se alla domanda di Mirco manca qualcosa.
+revisore nuovo rifà tutti i numeri dai file di partenza e controlla se alla domanda di Mirco manca qualcosa. Il giro 4
+ha rifatto i numeri principali da zero (tutti uguali) e ha trovato una parte mancante (la memoria davvero usata), ora
+aggiunta.

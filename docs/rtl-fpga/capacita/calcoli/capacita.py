@@ -24,8 +24,10 @@ def leggi(nome):
             continue
         p = riga.split()
         if p[0] == "corsa":
-            corse[p[1]] = dict(ops=int(p[2]), F=int(p[3]), k=int(p[4]), ok=p[5] == "si",
+            corse[p[1]] = dict(ops=int(p[2]), F=int(p[3]), k=int(p[4]), ok=p[5] == "si", esito=p[5],
                                parole_max=int(p[6]), istruzioni=int(p[7]))
+        elif p[0] == "usata":
+            liste.setdefault("usata", []).append([int(x) for x in p[1:6]])
         elif p[0].startswith("casi_"):
             liste[p[0]] = [int(x) for x in p[1:]]
         else:
@@ -64,7 +66,7 @@ def main():
             x["tetto"] = v["p_max"] / (ipo * sbil)
             extra = (f"; istruzioni per operazione {ipo:.3f}, parole max / media {sbil:.3f}, "
                      f"tetto della memoria di programma {x['tetto']:.0f} operazioni per core (STIMATO)")
-        w(f"  {nome}: {x['ops']} operazioni, F {x['F']}, k {x['k']}, {'riesce' if x['ok'] else 'si ferma sui registri'}: "
+        w(f"  {nome}: {x['ops']} operazioni, F {x['F']}, k {x['k']}, {dict(si='riesce', no='si ferma sui registri', mem='si ferma sulle memorie')[x['esito']]}: "
           f"{car[nome]:.0f} operazioni per core{extra}")
     costo8 = v["r64_somma_fpga"] / v["r64_dopo_c0"]
     sbil8 = v["r64_fpga_max"] / (v["r64_somma_fpga"] / v["fpga"])
@@ -162,13 +164,19 @@ def main():
       f"{o1min * g_min / 1e6:.1f}-{o1max * g_max / 1e6:.1f} M porte, {o1min / per_core_64:.0f}-{o1max / per_core_64:.0f} core nostri; "
       f"8 FPGA {o8min / 1e6:.2f}-{o8max / 1e6:.2f} M operazioni, {o8min * g_min / 1e6:.1f}-{o8max * g_max / 1e6:.1f} M porte, "
       f"{o8min / per_core_64:.0f}-{o8max / per_core_64:.0f} core nostri, {o8min / lr10_pc[1]:.0f}-{o8max / lr10_pc[0]:.0f} core lr10")
+    cu = [t for t in t2 if t[0].startswith("C") and t[2] is not None]
+    u1min, u1max = min(t[2] for t in cu), max(t[2] for t in cu)
+    w(f"  1 FPGA con il tetto del programma (C1, C2) a {C2} core: {u1min / 1e6:.2f}-{u1max / 1e6:.2f} M operazioni, "
+      f"{u1min * g_min / 1e6:.1f}-{u1max * g_max / 1e6:.1f} M porte, {u1min / per_core_64:.0f}-{u1max / per_core_64:.0f} core nostri")
+    gsp = c["gem_serie"]
+    w(f"  provato su 1 FPGA, il chip piu grande: Gemmini 16x16 + Rocket, {gsp['ops']:,} operazioni su {gsp['k']} core")
     w(f"  massimo della tabella a {C2} core (tetto C2): {o8tet / 1e6:.2f} M operazioni, {o8tet * g_max / 1e6:.1f} M porte")
 
     # 5b. lr10 al bordo
     w("")
     w("## 5b. Carico per core che serve a lr10")
     for C in C2:
-        s1 = (lr10_ops[0] / (8 * C), lr10_ops[1] / (8 * C))
+        s1 = (lr10_ops[0] / (v["fpga"] * C), lr10_ops[1] / (v["fpga"] * C))
         s8 = (s1[0] * f8, s1[1] * f8)
         w(f"  {C} core per FPGA: {s1[0]:.0f}-{s1[1]:.0f} operazioni del chip per core (da confrontare con i carichi a 8 FPGA: "
           f"{car['r64']:.0f} riesce, {car['r64_no']:.0f} si ferma, tetto C3 {tetto8:.0f}, tetti di NUMERI {tn[0]:.0f}-{tn[-1]:.0f}); "
@@ -192,6 +200,29 @@ def main():
         prog = v["fpga"] * C * kib_prog / 1024
         tot = v["fpga"] * uram * v["kib_uram"] / 1024
         w(f"  {C} core per FPGA ({uram:.0f} URAM): programma in tutto {prog:.1f} MiB su {tot:.1f} MiB di URAM nelle 8 FPGA")
+    us = liste["usata"]
+    kc = v["r64_k"]
+    bit_prog_all = kc * v["p_max"] * v["bit_istruzione"]
+    bit_dati_uram = v["kib_uram"] * 1024 * 8      # 32 KiB di dati usabili per URAM (ISA)
+    bit_dati_all = kc * 2 * bit_dati_uram
+    w(f"  memoria usata dal 64 core a 8 FPGA ({kc:.0f} core per FPGA, MISURATO; registri al piu {kc:.0f} x max x 17 bit):")
+    righe = []
+    for f_, ist, rmax, nmem, bitm in us:
+        bp, br = ist * v["bit_istruzione"], kc * rmax * 17
+        righe.append((bp / 1e6, bitm / 1e6, br / 1e6, bp / (bp + bitm + br), bp / bit_prog_all, bitm / bit_dati_all, nmem, bitm))
+    mn = [min(r[i] for r in righe) for i in range(8)]
+    mx = [max(r[i] for r in righe) for i in range(8)]
+    w(f"    programma {mn[0]:.1f}-{mx[0]:.1f} Mbit, memorie del chip {mn[1]:.2f}-{mx[1]:.2f} Mbit, registri al piu {mn[2]:.1f}-{mx[2]:.1f} Mbit")
+    w(f"    programma / memoria usata almeno {mn[3] * 100:.0f}-{mx[3] * 100:.0f}%; programma / URAM di programma {mn[4] * 100:.1f}-{mx[4] * 100:.1f}%; "
+      f"dati usati / URAM di dati (2 per core) {mn[5] * 100:.2f}-{mx[5] * 100:.2f}%")
+    # leva: memoria dati diversa per core (solo i core con memorie prendono URAM di dati)
+    dati_min = -(-mx[7] // bit_dati_uram)          # se le memorie si potessero impacchettare tutte
+    dati_max = mx[6] * 2                             # ogni memoria in un core suo da 2 URAM (caso peggiore)
+    for uram, br_ in ((v["uram_prudenti"], bram_p), (v["uram_tutte"], bram)):
+        lo = min(int(uram - dati_max), br_)
+        hi = min(int(uram - dati_min), br_)
+        w(f"    memoria dati diversa per core, {uram:.0f} URAM: URAM di dati {dati_min:.0f}-{dati_max:.0f} per FPGA -> "
+          f"{lo}-{hi} core per FPGA con il tetto BRAM (oggi {int(uram // 3)}, guadagno {(lo / int(uram // 3) - 1) * 100:+.0f}%)")
     w("  URAM per core = dati + (1 - s) + s / G; vale solo per chip fatti di copie uguali (s del 64 core)")
     base = {}
     for dati in (2, 1):
@@ -211,11 +242,11 @@ def main():
     copie = {C: C // gs["k"] for C in core_casi}
     w(f"  Gemmini 16x16 + Rocket: {gs['ops']:,} operazioni (Gemmini {v['gemmini_serie_ops_gemmini']:,.0f}), "
       f"riesce con k {gs['k']} su 1 FPGA: copie per FPGA " + ", ".join(f"{C} core: {n}" for C, n in copie.items())
-      + f"; nelle 8 FPGA {8 * copie[C2[0]]}-{8 * copie[C2[1]]} (a {C2})")
+      + f"; nelle 8 FPGA {int(v['fpga']) * copie[C2[0]]}-{int(v['fpga']) * copie[C2[1]]} (a {C2})")
     w(f"  Gemmini 16x16 + Rocket in porte: {gs['ops'] * g_min / 1e6:.2f}-{gs['ops'] * g_max / 1e6:.2f} M; "
       f"solo Gemmini {v['gemmini_serie_ops_gemmini'] * g_min / 1e6:.2f}-{v['gemmini_serie_ops_gemmini'] * g_max / 1e6:.2f} M; "
       f"parte Gemmini / Rocket a 128 bit {v['gemmini_serie_ops_gemmini'] / c['rocket128']['ops']:.2f}")
-    pmin, pmax = o8min * g_min, c3[1][3] * g_max   # massimo: tetto C3 a 8 FPGA, il piu fondato per chip grandi
+    pmin, pmax = o8min * g_min, max(t[3] for t in c3) * g_max   # massimo: tetto C3 a 8 FPGA, il piu fondato per chip grandi
     w(f"  capacita in porte usata per i rapporti: {pmin / 1e6:.1f} M (minimo livello B) - {pmax / 1e6:.1f} M (tetto C3 a 8 FPGA)")
     for nome, p in (("SoC 1 miliardo (Samsung, non IA)", v["soc_porte_min"]), ("SoC 2 miliardi (Samsung, non IA)", v["soc_porte_max"]),
                     ("ZeBu Server 5 (un rack)", v["zebu5_porte"])):

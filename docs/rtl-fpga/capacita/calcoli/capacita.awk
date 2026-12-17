@@ -8,6 +8,7 @@
 #  - core lr10 = operazioni / (operazioni lr10 / core lr10) scritto come operazioni x core lr10 / operazioni lr10.
 /^#/ || NF == 0 { next }
 $1 == "corsa" { ops[$2] = $3; F[$2] = $4; k[$2] = $5; ok[$2] = $6; pm[$2] = $7; ist[$2] = $8; n++; nomi[n] = $2; next }
+$1 == "usata" { nu++; uist[nu] = $3; ureg[nu] = $4; umem[nu] = $5; ubit[nu] = $6; next }
 $1 == "casi_core" { nc = NF - 1; for (i = 2; i <= NF; i++) cc[i-1] = $i; next }
 $1 == "casi_g" { ng = NF - 1; for (i = 2; i <= NF; i++) gg[i-1] = $i; next }
 { v[$1] = $2 }
@@ -82,6 +83,25 @@ END {
     if (i == 1) { a0 = a; b0 = b }
     printf "dati %d G %d: %d / %d core, %+.0f%% / %+.0f%%\n", d, gg[i], a, b, (a/a0-1)*100, (b/b0-1)*100
   }
+  # memoria usata dal 64 core (righe "usata"): percentuali calcolate per core medio invece che per FPGA
+  kc = v["r64_k"]; pmn = 1e9; pmx = 0; fmn = 1e9; fmx = 0; dmn = 1e9; dmx = 0; bmx = 0; mmx = 0
+  for (i = 1; i <= nu; i++) {
+    pcore = uist[i] / kc * v["bit_istruzione"]; dcore = ubit[i] / kc; rcore = ureg[i] * 17
+    q = pcore / (pcore + dcore + rcore); if (q < pmn) pmn = q; if (q > pmx) pmx = q
+    q = (uist[i] / kc) / v["p_max"]; if (q < fmn) fmn = q; if (q > fmx) fmx = q
+    q = dcore / (2 * v["kib_uram"] * 8192); if (q < dmn) dmn = q; if (q > dmx) dmx = q
+    if (ubit[i] > bmx) bmx = ubit[i]; if (umem[i] > mmx) mmx = umem[i]
+  }
+  printf "memoria usata: programma/usata %.0f-%.0f%%, programma/URAM %.1f-%.1f%%, dati/URAM dati %.2f-%.2f%%\n", pmn*100, pmx*100, fmn*100, fmx*100, dmn*100, dmx*100
+  dl = int((bmx + v["kib_uram"]*8192 - 1) / (v["kib_uram"]*8192)); dh = 2 * mmx
+  a1 = up - dh; if (a1 > brp) a1 = brp; a2 = up - dl; if (a2 > brp) a2 = brp
+  b1 = ut - dh; if (b1 > brt) b1 = brt; b2 = ut - dl; if (b2 > brt) b2 = brt
+  printf "memoria dati diversa per core: URAM di dati %d-%d; core %d-%d (800), %d-%d (960); guadagno %+.0f%% / %+.0f%%\n", dl, dh, a1, a2, b1, b2, (a1/fl(up/3)-1)*100, (b1/fl(ut/3)-1)*100
+  # 1 FPGA con il tetto del programma e riga provata a 1 FPGA
+  u1 = 1e18; u2 = 0
+  for (j = 1; j <= nc; j++) if (cc[j] != 398) { x1 = cc[j]*tetto["gem_serie"]; x2 = cc[j]*tetto["rocket128"]; if (x1 < u1) u1 = x1; if (x2 < u1) u1 = x2; if (x1 > u2) u2 = x1; if (x2 > u2) u2 = x2 }
+  printf "1 FPGA tetto: %.2f-%.2f M ops, %.1f-%.1f M porte, %.0f-%.0f core\n", u1/1e6, u2/1e6, u1*gmin/1e6, u2*gmax/1e6, u1/pc, u2/pc
+  printf "provato 1 FPGA: %d operazioni su %d core\n", ops["gem_serie"], k["gem_serie"]
   for (j = 1; j <= nc; j++) printf "gemmini16 copie a %d core: %d\n", cc[j], fl(cc[j]/k["gem_serie"])
   printf "gemmini16 porte %.2f-%.2f M, solo Gemmini %.2f-%.2f M, rapporto con rocket128 %.2f\n", ops["gem_serie"]*gmin/1e6, ops["gem_serie"]*gmax/1e6, v["gemmini_serie_ops_gemmini"]*gmin/1e6, v["gemmini_serie_ops_gemmini"]*gmax/1e6, v["gemmini_serie_ops_gemmini"]/ops["rocket128"]
   cg = 0; for (j = 1; j <= nc; j++) if (cc[j] != 398 && cc[j] > cg) cg = cc[j]

@@ -15,6 +15,8 @@
   gem_piccolo_no: 83694 operazioni, F 1, k 40, si ferma sui registri: 2092 operazioni per core
   gem_serie: 123145 operazioni, F 1, k 80, riesce: 1539 operazioni per core; istruzioni per operazione 1.763, parole max / media 1.088, tetto della memoria di programma 2137 operazioni per core (STIMATO)
   gem_serie_no: 123145 operazioni, F 1, k 72, si ferma sui registri: 1710 operazioni per core
+  gem_serie_mem44: 123145 operazioni, F 1, k 44, si ferma sulle memorie: 2799 operazioni per core
+  gem_serie_mem56: 123145 operazioni, F 1, k 56, si ferma sulle memorie: 2199 operazioni per core
   r64: 1470854 operazioni, F 8, k 256, riesce: 718 operazioni per core
   r64_no: 1470854 operazioni, F 8, k 80, si ferma sui registri: 2298 operazioni per core
   costo delle 8 FPGA (64 core): operazioni messe / operazioni del chip 1.0767, FPGA piu carica / media 1.0282, insieme 1.1071 (MISURATO); in piu del 10.7%
@@ -64,6 +66,8 @@
   limite di oggi a 8 FPGA a [266, 320] core: sotto 4.89-5.88 M operazioni, sotto 18.2-28.6 M porte, sotto 213-256 core nostri
   tetto programma a 8 FPGA (C3) a [266, 320] core: 4.85-5.83 M operazioni, 18.1-28.3 M porte, 211-254 core nostri, 96-137 core lr10
   riassunto livello B a [266, 320] core: 1 FPGA 0.41-0.90 M operazioni, 1.5-4.4 M porte, 18-39 core nostri; 8 FPGA 2.96-6.53 M operazioni, 11.0-31.7 M porte, 129-284 core nostri, 59-154 core lr10
+  1 FPGA con il tetto del programma (C1, C2) a [266, 320] core: 0.57-0.92 M operazioni, 2.1-4.5 M porte, 25-40 core nostri
+  provato su 1 FPGA, il chip piu grande: Gemmini 16x16 + Rocket, 123,145 operazioni su 80 core
   massimo della tabella a [266, 320] core (tetto C2): 6.64 M operazioni, 32.3 M porte
 
 ## 5b. Carico per core che serve a lr10
@@ -76,6 +80,11 @@
   parte ripetuta del 64 core (64 copie del core): 99.3% dopo C0, 99.2% prima di C0
   266 core per FPGA (800 URAM): programma in tutto 66.5 MiB su 200.0 MiB di URAM nelle 8 FPGA
   320 core per FPGA (960 URAM): programma in tutto 80.0 MiB su 240.0 MiB di URAM nelle 8 FPGA
+  memoria usata dal 64 core a 8 FPGA (256 core per FPGA, MISURATO; registri al piu 256 x max x 17 bit):
+    programma 18.4-20.0 Mbit, memorie del chip 2.23-2.51 Mbit, registri al piu 4.8-5.4 Mbit
+    programma / memoria usata almeno 72-73%; programma / URAM di programma 27.5-29.8%; dati usati / URAM di dati (2 per core) 1.66-1.87%
+    memoria dati diversa per core, 800 URAM: URAM di dati 10-326 per FPGA -> 420-420 core per FPGA con il tetto BRAM (oggi 266, guadagno +58%)
+    memoria dati diversa per core, 960 URAM: URAM di dati 10-326 per FPGA -> 504-504 core per FPGA con il tetto BRAM (oggi 320, guadagno +57%)
   URAM per core = dati + (1 - s) + s / G; vale solo per chip fatti di copie uguali (s del 64 core)
     dati 2, G 1: 3.000 URAM per core -> 266 core (800) / 320 (960) con il tetto BRAM; guadagno +0% / +0%
     dati 2, G 2: 2.503 URAM per core -> 319 core (800) / 383 (960) con il tetto BRAM; guadagno +20% / +20%
