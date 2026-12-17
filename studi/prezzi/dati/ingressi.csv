@@ -33,3 +33,8 @@ s_rif,3,STIMATO,traguardo del piano: 3 volte il miglior Verilator multithread su
 w_rif,0.25,STIMATO,parte del tempo di attesa che e' lavoro perso; nessuna fonte pubblica, si misura nel pilot (PREZZI.md sez. 3.2)
 vcpl_64core_vecchio,4193,MISURATO,docs/rtl-fpga/fase2/NUMERI.md: VCPL del Rocket a 64 core usato nella stima di lr10
 vcpl_64core_nuovo,2927,MISURATO,docs/rtl-fpga/fase2/NUMERI.md righe 7-12: VCPL del 64 core dopo catene di mux e spostamento di alberi (17/12)
+cpu_reg_usd_h,3.28448,RIPORTATO,listino AWS bulk 17/12/2026 c7a.16xlarge us-east-1 (dati/aws-c7a-16xlarge-us-east-1.csv), EPYC 9R14
+core_reg,64,RIPORTATO,c7a.16xlarge 64 vCPU; "A vCPU on a C7a instance maps to a physical core" (repost.aws, domanda QUkZjnTJKsSziPqHAd4TEUew)
+verilator_1t_amd_khz,0.37,RIPORTATO,Parendi tab. 3: lr10 su ae4 (EPYC 9554, Zen4) a 1 thread
+cpu_tokyo_usd_h,3.5952,RIPORTATO,listino AWS bulk 17/12/2026 c7i.16xlarge ap-northeast-1 (dati/aws-c7i-16xlarge-ap-northeast-1.csv)
+vcpl_lr10_320_oggi,11141,STIMATO,docs/rtl-fpga/fase2/NUMERI.md par. 2: VCPL lr10 a 320 core per FPGA con R di oggi

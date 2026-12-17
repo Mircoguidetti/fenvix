@@ -1,7 +1,9 @@
 costo ingegnere: 811.66 USD al giorno, 108.22 USD/h
 S fase 2 vcpl_lr10_alto: 1.94
+S fase 2 vcpl_lr10_320_oggi: 2.32
 S fase 2 vcpl_lr10_basso: 3.54
-S limite basso riscalato: 2.74
+S vcpl_lr10_alto riscalato: 2.74
+S vcpl_lr10_320_oggi riscalato: 3.26
 S a 375 MHz vcpl_lr10_corretta_266: 4.34
 S a 375 MHz vcpl_lr10_basso: 5.13
 prezzo massimo (USD/h) per S (righe) e w (colonne), per bisezione su un test di 1e9 cicli
@@ -13,19 +15,19 @@ S=5          -1.56      41.73     106.66     214.88
 S=10         12.72     110.12     256.22     499.71
 S=30         69.84     383.68     854.44    1639.05
 netto di riferimento (S=3, w=0.25): 46.84 USD/h
-S di pareggio a prezzo 0, w=0: 5.55; in regressione: 8.62; Savings Plan 3 anni: 5.44
-basso 11 USD/h, S minimo con w=0/0.1/0.25/0.5: 9.40 2.75 1.80 1.42; regressione 14.60
+S di pareggio a prezzo 0, w=0: 5.55; in regressione: 12.32 (solo c7i 8.62); Savings Plan 3 anni: 5.44
+basso 11 USD/h, S minimo con w=0/0.1/0.25/0.5: 9.40 2.75 1.80 1.42; regressione 20.87 (solo c7i 14.60)
   2000 ore: 1 macchina 21340, 3 macchine 64020, 5 macchine 106700 USD/anno
   8760 ore: 1 macchina 93469, 3 macchine 280408, 5 macchine 467346 USD/anno
   cliente: spesa 53680, guadagno netto 71677 USD/anno per macchina
-medio 23 USD/h, S minimo con w=0/0.1/0.25/0.5: 13.60 3.63 2.20 1.63; regressione 21.13
+medio 23 USD/h, S minimo con w=0/0.1/0.25/0.5: 13.60 3.63 2.20 1.63; regressione 30.21 (solo c7i 21.13)
   2000 ore: 1 macchina 44620, 3 macchine 133860, 5 macchine 223100 USD/anno
   8760 ore: 1 macchina 195436, 3 macchine 586307, 5 macchine 977178 USD/anno
   cliente: spesa 77680, guadagno netto 47677 USD/anno per macchina
-alto 35 USD/h, S minimo con w=0/0.1/0.25/0.5: 17.80 4.51 2.60 1.84; regressione 27.65
+alto 35 USD/h, S minimo con w=0/0.1/0.25/0.5: 17.80 4.51 2.60 1.84; regressione 39.54 (solo c7i 27.65)
   2000 ore: 1 macchina 67900, 3 macchine 203700, 5 macchine 339500 USD/anno
   8760 ore: 1 macchina 297402, 3 macchine 892206, 5 macchine 1487010 USD/anno
   cliente: spesa 101680, guadagno netto 23677 USD/anno per macchina
 sensibilita' Payscale: netto 13.90 USD/h, prezzi 3 6 10
-Tokyo: prezzo massimo di riferimento 41.29 USD/h
+Tokyo (F2 e CPU di Tokyo): prezzo massimo di riferimento 43.51 USD/h
 DRAGEN software/hardware: 15.15 e 11.36

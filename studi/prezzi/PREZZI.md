@@ -10,8 +10,9 @@ Verilator, sulle f2.48xlarge nel conto AWS del cliente, con offerta privata sul 
 oggi usano Verilator o cocotb (`docs/rtl-fpga/HANDOFF.md`, `docs/rtl-fpga/vendita/COME-VENDERE.md`). Ogni numero
 fuori da questa riga non entra nei conti.
 
-Etichette: **MISURATO** = l'ho letto o contato io oggi da un file o dal listino; **RIPORTATO** = scritto in una
-fonte pubblica o in un file del repo (link); **DICHIARATO** = un'azienda lo dice di sé stessa; **STIMATO** = mio
+Etichette: **MISURATO** = l'ho contato o calcolato io oggi (per esempio le righe del listino, o un conto su soli
+ingressi RIPORTATI); **RIPORTATO** = un valore scritto in una fonte pubblica o in un file del repo (link), anche se
+l'ho letto io oggi, come i prezzi del listino AWS; **DICHIARATO** = un'azienda lo dice di sé stessa; **STIMATO** = mio
 ragionamento, e anche ogni risultato di programma che usa un ingresso STIMATO (per esempio tutto quello che dipende da
 `w`, dalle ore o da S): il programma garantisce il conto, non l'ingresso. Le pagine web lette con lo strumento che riassume vanno ricontrollate sull'originale prima di un
 contratto.
@@ -23,7 +24,8 @@ contratto.
   secondo modo (`calcoli/per_test.awk`: conto per test, prezzi e S minimi per bisezione, incassi e spese sommati ora
   per ora): tutti i numeri della sez. 3, 4 e 5 escono uguali dai due. Non è indipendente il costo dell'ingegnere
   (stessa somma, divisa per giorni invece che per ore; controllata anche a mano: 123.000 + 17.700 + 3.690 = 144.390 £).
-  Tutti gli ingressi, compresi S, w e ore, sono in `dati/ingressi.csv`, letti da tutti e due i programmi.
+  Tutti gli ingressi, compresi S, w e ore, sono in `dati/ingressi.csv`, letti da tutti e due i programmi. I due
+  programmi usano lo stesso modello (stesse ipotesi): il secondo controlla i conti, non le ipotesi.
 - **NON verificato, e non verificabile oggi:** quanta parte del tempo di attesa è lavoro perso dell'ingegnere (`w`,
   sez. 3.2): nessuna fonte pubblica lo dà, si misura solo con un cliente; la velocità vera di Fenvix (`S`, sez. 5):
   arriva dalla fase 2 e dalla fase 4; se un cliente paga e quanto.
@@ -38,19 +40,22 @@ contratto.
    decide Mirko:** scegliere il prezzo è una decisione grande (`CLAUDE.md`, Autorizzazione punto 3).
 2. **Incasso per cliente all'anno, con il prezzo medio e 2.000 ore per macchina, dopo il 3% ad AWS:** 44.620 $ con
    1 macchina, 133.860 $ con 3, 223.100 $ con 5 (STIMATO, sez. 4.2).
-3. **Al minuto, non all'ora:** il prodotto AMI a ore del Marketplace arrotonda all'ora intera; il modello a consumo
-   con unità nostre no (RIPORTATO, `COME-VENDERE.md` sez. 3.3). La CI fa tanti lavori corti: l'ora intera li
+3. **Al minuto, non all'ora:** il prodotto AMI a ore del Marketplace arrotonda all'ora intera (RIPORTATO, `COME-VENDERE.md`
+   sez. 3.3); il modello a consumo accetta quantità con decimali, quindi i minuti si possono contare (STIMATO: la
+   pagina AWS sulla misura a consumo non parla di arrotondamenti; i minuti vanno dichiarati come unità "Units" o come
+   "Host hours" con decimali, [pagina AWS](https://docs.aws.amazon.com/marketplace/latest/userguide/custom-metering-pricing-ami-products.html)). La CI fa tanti lavori corti: l'ora intera li
    penalizza.
 4. **Il numero che cambia tutto è S, la nostra velocità contro il miglior Verilator multithread.** Oggi la stima di
-   fase 2 dice 1,9-3,5 volte, e il limite basso riscalato con il 64 core di oggi circa 2,7 (STIMATO, non approvata,
-   sez. 5). Con S = 10 lo stesso conto darebbe un prezzo medio
+   fase 2 dice 1,94-2,32 volte con il compilatore di oggi (3,54 solo con la FPGA lenta corretta), e 2,74-3,26 se la
+   si riscala con il 64 core misurato oggi (STIMATO, non approvata, sez. 5). Con S = 10 lo stesso conto darebbe un prezzo medio
    di circa 128 $/h invece di 23.
 5. **Non sono d'accordo con un'idea che gira nel progetto:** a 3 volte Verilator, Fenvix **non** si vende come
    risparmio di calcolo. Se nessuno aspetta il test (regressione di notte), il cliente perde anche se il nostro prezzo
    è 0: la f2.48xlarge costa come 5,55 ore della CPU che fa girare Verilator (sez. 3.3). Il valore a 3 volte viene
    tutto dal tempo dell'ingegnere che aspetta. Quindi si vende per i test lunghi che qualcuno aspetta (debug, avvio
    del sistema operativo, carichi lunghi), non per le regressioni notturne: per venderle al prezzo medio servono
-   S ≥ 13,6 contro Verilator multithread e S ≥ 21,1 contro Verilator a 1 thread su tutti i core (sez. 3.3).
+   S ≥ 13,6 contro Verilator multithread e S ≥ 30,2 contro Verilator a 1 thread su tutti i core della macchina AMD
+   più conveniente (sez. 3.3).
 
 ## 2. I prezzi veri
 
@@ -86,8 +91,9 @@ AWS, letto il 14/12); Virginia 15,84 coincide con [instances.vantage.sh](https:/
   = 87.418 $ del più economico a 1 anno senza anticipo, conto a mano).
 - **Spot:** 5,909 $/h (RIPORTATO da Vantage, regione non indicata); la macchina può essere tolta in ogni momento,
   quindi non va bene per un test lungo che qualcuno aspetta (STIMATO).
-- La Virginia costa meno di tutte: nei conti uso 15,84 $/h. In Tokyo il prezzo massimo del caso di riferimento scende
-  da 46,84 a 41,29 $/h (`uscita_valore.txt`): il prezzo medio di 23 $/h regge in tutte le regioni.
+- La Virginia costa meno di tutte: nei conti uso 15,84 $/h. A Tokyo, con la F2 e la CPU di Tokyo (c7i.16xlarge 3,5952
+  $/h, RIPORTATO, `dati/aws-c7i-16xlarge-ap-northeast-1.csv`), il prezzo massimo del caso di riferimento scende da 46,84 a
+  43,51 $/h (`uscita_valore.txt`): il prezzo medio di 23 $/h regge in tutte le regioni.
 
 ### 2.2 Licenze VCS e Xcelium: nessun listino pubblico
 
@@ -116,13 +122,21 @@ di 32 M porte (DICHIARATO, citato in `COME-VENDERE.md` sez. 4). Quello che c'è:
 |---|---|---|
 | Costo per porta | ZeBu 0,0025-0,01 $; Veloce 0,005-0,02 $; Palladium 0,02-0,05 $ | RIPORTATO, fonte debole (blog di una società di servizi, [ACL Digital](https://www.acldigital.com/blogs/emulation-platform-comparison), 2025) |
 | Mercato degli emulatori | circa 2 miliardi $; costosi, solo per le aziende grandi | RIPORTATO, Lotus (MIT, ISCA 2026), introduzione, rif. [33] ([PDF](https://people.csail.mit.edu/sanchez/papers/2026.lotus.isca.pdf)) |
-| Velocità di un emulatore | stimata 800 kHz | RIPORTATO, Lotus tab. IV (`docs/rtl-fpga/CONCORRENTI-16-12.md`) |
+| Velocità usata da Lotus al posto di un emulatore | 800 kHz, presa da **FireAxe** (gratuito, Berkeley), non da Palladium o ZeBu: "Commercial emulator platforms are expensive and unavailable for academic research. Instead, we estimate performance using the results from FireAxe" | RIPORTATO, Lotus ([PDF](https://people.csail.mit.edu/sanchez/papers/2026.lotus.isca.pdf)); FireAxe 1 MHz su AWS F1 ([rapporto Berkeley](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2024/EECS-2024-220.html)) |
 
 Ordine di grandezza (STIMATO, conto a mano): lr10 ha circa 20 milioni di porte (`docs/memos/rtl-fpga-verifica-14-12.md`
 sez. 5bis); con i costi per porta sopra vuol dire 50.000-200.000 $ di ZeBu o 400.000-1.000.000 $ di Palladium per la
-sola capacità. Non lo uso nei conti: la fonte è debole e un emulatore è circa 24-44 volte più veloce della nostra
-stima di fase 2 (800 kHz contro 18-33 kHz) e 28,8 volte il traguardo di 27,8 kHz, quindi è un altro prodotto. Serve solo a dire che **il nostro cliente è chi non
-può comprare un emulatore**, come già scritto nel piano.
+sola capacità. Non lo uso nei conti: la fonte è debole e gli emulatori si comprano a contratto. Serve solo a dire che
+**il nostro cliente è chi non può comprare un emulatore**, come già scritto nel piano.
+
+**Attenzione: il concorrente veloce e gratuito è FireAxe** (metodo FireSim diviso su più FPGA): 800 kHz-1 MHz, cioè
+24-44 volte la nostra stima di fase 2 (18-33 kHz) e 28,8 volte il traguardo di 27,8 kHz. Il suo limite, già scritto
+nel repo, sono le ore di sintesi a ogni modifica del chip (`docs/rtl-fpga/CONCORRENTI-16-12.md`), e sulle F2 oggi non
+c'è: le note delle versioni 1.21.0 e 1.22.0 di FireSim danno su F2 solo simulazioni su una FPGA, FireAxe solo su schede
+Corigine (RIPORTATO in `docs/rtl-fpga/concorrenti/gstack/01-plan-ceo-review.md`, rilievo 1). Quindi: per il debug (il
+chip cambia spesso) il vantaggio resta nostro; per l'avvio del sistema operativo su un chip che non cambia, l'alternativa
+vera non è Verilator ma FireSim/FireAxe, e lì il nostro valore per ora è più basso di quello della sez. 3 (STIMATO, non
+calcolato: servirebbe la velocità di FireSim su F2 per un chip come lr10, che non c'è).
 
 ### 2.4 Simulatori e prodotti simili già sul Marketplace
 
@@ -154,7 +168,7 @@ ricerca e aperto le schede trovate.
 | Stesso annuncio, Austin | da 217.000 $ | DICHIARATO, stesso annuncio (non usato: Fractile e Olix-Bristol sono nel Regno Unito) |
 | Fractile | stipendio non pubblicato; uso lo stesso di Olix | annuncio [Fractile](https://job-boards.eu.greenhouse.io/fractile/jobs/4874020101) (DICHIARATO "competitive"); STIMATO |
 | Contributi del datore | 15% sopra 5.000 £ | RIPORTATO, [gov.uk 2026-27](https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027) |
-| Pensione | 3% dello stipendio | STIMATO (minimo legale, applicato per semplicità a tutto lo stipendio) |
+| Pensione | 3% su tutto lo stipendio | STIMATO, sopra il minimo legale (che si calcola solo su una fascia dello stipendio): semplificazione per eccesso, pesa meno del 2% del costo |
 | Ore lavorate all'anno | 1.702,5 | STIMATO: 7,5 h × (260 − 25 ferie dell'annuncio Fractile − 8 festivi) |
 | Cambio | 1 £ = 1,2760 $ | RIPORTATO, [BCE 16/12/2026](https://www.ecb.europa.eu/stats/shared/pdf/eurofxref.pdf): 1,0704 $ e 0,83885 £ per euro |
 
@@ -206,19 +220,23 @@ Cosa dice la tabella:
 - **Colonna w = 0 (nessuno aspetta):** sotto S = 5,55 il cliente perde anche a prezzo 0 (15,84 / 2,856). Con i
   Savings Plan a 3 anni su tutte e due le macchine il pareggio è 5,44: quasi uguale (prezzi RIPORTATI dal listino).
   **Con un prezzo nostro il pareggio sale:** al prezzo medio di 23 $/h serve S ≥ 13,60 (tab. 4.1).
-- **In regressione** (tanti test in parallelo) Verilator si fa girare a 1 thread su tutti i 32 core: 14,4 kHz in tutto
-  contro 9,27 del multithread. Il pareggio a prezzo 0 sale a **S = 8,62**, e al prezzo medio a **S = 21,13**
-  (STIMATO: 1 thread misurato da Parendi su un altro processore; uguale nei due programmi).
+- **In regressione** (tanti test in parallelo) Verilator si fa girare a 1 thread su ogni core, e il cliente sceglie la
+  macchina con più cicli per dollaro. c7i.16xlarge: 32 core × 0,45 kHz = 14,4 kHz per 2,856 $/h (5,04 kHz per $/h);
+  c7a.16xlarge (AMD, 64 core fisici: "A vCPU on a C7a instance maps to a physical core", [re:Post](https://www.repost.aws/questions/QUkZjnTJKsSziPqHAd4TEUew/what-is-a-vcpu-on-a-c7a-instance)):
+  64 × 0,37 kHz = 23,7 kHz per 3,28448 $/h (7,21 kHz per $/h). Vale la c7a: il pareggio a prezzo 0 sale a
+  **S = 12,32** (8,62 con la c7i), al prezzo medio a **S = 30,21** (21,13 con la c7i). STIMATO: le velocità a 1 thread
+  sono di Parendi su processori della stessa famiglia (Xeon 6348 e EPYC 9554), non sulle macchine AWS; non ho
+  controllato se 64 copie di lr10 stanno nei 128 GiB della c7a (aperto). Uguale nei due programmi.
 
 ## 4. Tre prezzi e quanto incassiamo
 
 ### 4.1 I tre prezzi (STIMATO; regola: quota del valore netto nel caso S = 3, w = 0,25, cioè 46,84 $/h)
 
-| Prezzo | Quota nostra del netto | $ per ora di f2.48xlarge | $ al minuto | Cliente paga in tutto (Virginia) | S minimo perché il cliente non perda, con w = 0 / 0,1 / 0,25 / 0,5 | S minimo in regressione (w = 0, 1 thread per core) |
+| Prezzo | Quota nostra del netto | $ per ora di f2.48xlarge | $ al minuto | Cliente paga in tutto (Virginia) | S minimo perché il cliente non perda, con w = 0 / 0,1 / 0,25 / 0,5 | S minimo in regressione (w = 0, 1 thread per core; c7a, fra parentesi c7i) |
 |---|---|---|---|---|---|---|
-| Basso | 25% | 11 | 0,183 | 26,84 $/h | 9,40 / 2,75 / 1,80 / 1,42 | 14,60 |
-| **Medio** | 50% | **23** | **0,383** | 38,84 $/h | 13,60 / 3,63 / 2,20 / 1,63 | 21,13 |
-| Alto | 75% | 35 | 0,583 | 50,84 $/h | 17,80 / 4,51 / 2,60 / 1,84 | 27,65 |
+| Basso | 25% | 11 | 0,183 | 26,84 $/h | 9,40 / 2,75 / 1,80 / 1,42 | 20,87 (14,60) |
+| **Medio** | 50% | **23** | **0,383** | 38,84 $/h | 13,60 / 3,63 / 2,20 / 1,63 | 30,21 (21,13) |
+| Alto | 75% | 35 | 0,583 | 50,84 $/h | 17,80 / 4,51 / 2,60 / 1,84 | 39,54 (27,65) |
 
 La "percentuale del risparmio verificato" di `CLAUDE.md` diventa così un prezzo orario: il Marketplace fattura ore o
 unità, non percentuali (RIPORTATO, `COME-VENDERE.md` sez. 6 punto 2). Dopo il pilot si rifà il conto con S e w misurati
@@ -236,7 +254,7 @@ Con **2.000 ore per macchina** (STIMATO: 8 h × 250 giorni, cioè quando qualcun
 
 Tetto fisico con 8.760 ore (24 h su 24): medio 195.436 / 586.307 / 977.178 $. Non è un caso realistico a S = 3: di
 notte nessuno aspetta, quindi w = 0 e il cliente perde (sez. 3.3). Al prezzo medio diventa realistico solo con
-S ≥ 13,60 (test lunghi di notte) o S ≥ 21,13 (regressioni), tab. 4.1.
+S ≥ 13,60 (test lunghi di notte) o S ≥ 30,21 (regressioni), tab. 4.1.
 
 Lato cliente, prezzo medio, 1 macchina, 2.000 ore: spende 77.680 $ (AWS + noi) e guadagna 47.677 $ netti (STIMATO,
 `uscita_valore.txt`). Per una startup con 312 M$ (Olix, DICHIARATO) o 720 M$ (Fractile, RIPORTATO) raccolti
@@ -244,9 +262,10 @@ Lato cliente, prezzo medio, 1 macchina, 2.000 ore: spende 77.680 $ (AWS + noi) e
 
 ### 4.3 Ora o minuto, e come si vende
 
-- **Al minuto, con il modello a consumo del Marketplace** (unità nostra, per esempio "minuti di f2.48xlarge con
-  Fenvix", inviata dal nostro programma al servizio di misura di AWS) e **offerta privata** (3%). Il prodotto a ore
-  arrotonda all'ora intera (RIPORTATO, `COME-VENDERE.md` sez. 3.3).
+- **Al minuto, con il modello a consumo del Marketplace** (unità "Units" = minuti di f2.48xlarge con Fenvix, oppure
+  "Host hours" con decimali, inviata dal nostro programma al servizio di misura di AWS, che la raccoglie una volta
+  all'ora) e **offerta privata** (3%). Il prodotto a ore arrotonda all'ora intera (RIPORTATO, `COME-VENDERE.md` sez.
+  3.3). Che la revisione del Marketplace accetti i minuti su un'AMI per F2 è STIMATO: si vede solo quando si pubblica.
 - **Pilot a prezzo fisso** (regola di `CLAUDE.md`): un'offerta privata a contratto, pagata in anticipo, per esempio un
   mese con un tetto di ore. Serve a misurare S e w sui test del cliente. La cifra del pilot non la propongo qui: è parte
   della decisione sul prezzo di Mirko.
@@ -264,20 +283,22 @@ Lato cliente, prezzo medio, 1 macchina, 2.000 ore: spende 77.680 $ (AWS + noi) e
 
 ## 5. Il numero che cambia tutto: S (velocità contro il miglior Verilator multithread)
 
-- **Oggi:** la stima di fase 2 per lr10 dà 18,0-32,8 kHz, cioè **S = 1,94-3,54** (STIMATO e non approvata,
-  `docs/rtl-fpga/fase2/NUMERI.md` §2: VCPL 13.402 e 7.129 a 250 MHz con 2 µs di scambio; conto nei due programmi).
+- **Oggi:** la stima di fase 2 per lr10 (STIMATO e non approvata, `docs/rtl-fpga/fase2/NUMERI.md` §2, a 250 MHz con
+  2 µs di scambio; conto nei due programmi) dà **S = 1,94-2,32 con il compilatore di oggi** (VCPL 13.402 e 11.141, a
+  266 e 320 core per FPGA, 18,0-21,5 kHz) e S = 3,54 solo con la FPGA lenta del 64 core corretta (VCPL 7.129, 32,8 kHz),
+  che è un lavoro ancora da fare.
   Attenzione, scritto in `NUMERI.md` righe 7-12: questa stima usa il VCPL vecchio del 64 core (4.193); oggi è 2.927
   (MISURATO dalla fase 2, 17/12) e la stima di lr10 si rifarà quando Mirko deciderà il sesto giro. Riscalando in
-  proporzione il limite basso (13.402 × 2.927 / 4.193 = 9.356) si ha 25,4 kHz, **S circa 2,74** (STIMATO, proporzione
-  mia, non passata dal processo di `NUMERI.md`). Inoltre, al carico di lr10 il compilatore di oggi non produce ancora un
+  proporzione (× 2.927 / 4.193) i due VCPL di oggi si ha 9.356-7.777, cioè 25,4-30,2 kHz, **S = 2,74-3,26** (STIMATO,
+  proporzione mia, non passata dal processo di `NUMERI.md`). Inoltre, al carico di lr10 il compilatore di oggi non produce ancora un
   programma (registri oltre 2.048, `NUMERI.md` §2): il salvataggio dei registri è il primo lavoro in lista.
-  Il risultato è **vicino al traguardo di 3** del piano: in alto già sopra, in basso fra due terzi e nove decimi.
+  Il risultato è **vicino al traguardo di 3** del piano: riscalato, fra 0,91 e 1,09 volte il traguardo.
 - **Cosa cambia con S** (caso w = 0,25, sez. 3.3): S = 1,9 → prezzo massimo 13,94 $/h (il medio di 23 non regge, il
   basso sì); S = 3 → 46,84; S = 5 → 106,66; S = 10 → 256,22. Il prezzo medio (metà del netto) a S = 10 sarebbe circa
   128 $/h, oltre 5 volte quello di oggi.
 - **Soglie da guardare, al prezzo medio:** S ≥ 2,20 perché convenga a w = 0,25; S ≥ 13,60 perché convenga anche a
-  chi non aspetta; S ≥ 21,13 per le regressioni contro Verilator a 1 thread su tutti i core (tab. 4.1). A prezzo 0 le
-  ultime due sarebbero 5,55 e 8,62.
+  chi non aspetta; S ≥ 30,21 per le regressioni contro Verilator a 1 thread su tutti i core della c7a (tab. 4.1). A prezzo 0
+  le ultime due sarebbero 5,55 e 12,32.
 - **Come arrivarci (piano già scritto, tutto gratis):** in `NUMERI.md` §3 l'ordine è salvataggio dei registri, corse
   del 64 core al carico di lr10, FPGA lenta del 64 core; poi il clock a 375 MHz in fase 3 (a 375 MHz, con la FPGA lenta
   corretta, la stessa stima dà 40,2-47,6 kHz, cioè **S = 4,34-5,13**, STIMATO, `valore.py`; il clock a 375 MHz costa
@@ -293,7 +314,7 @@ Lato cliente, prezzo medio, 1 macchina, 2.000 ore: spende 77.680 $ (AWS + noi) e
 | S misurato sotto 2,2 | alto: il medio non regge | vendere al basso (11 $/h, regge fino a S 1,8) solo per i test lunghi in debug; nel frattempo le voci della catena di fase 2 e 3 (`NUMERI.md` §3) |
 | w più basso di 0,25 | medio | il prezzo è una quota del netto misurato nel pilot: scende da solo, il cliente non perde |
 | Stipendi più bassi (Payscale) | medio: prezzi 3-10 $/h | puntare alle startup con stipendi alti (Olix, Fractile) e ai chip dove il test lungo blocca più persone |
-| Concorrenti gratis (Verilator, GEM su GPU) | alto, fissano il tetto | il prezzo resta una quota del risparmio contro il miglior strumento gratuito, mai sopra |
+| Concorrenti gratis (Verilator, GEM su GPU, FireSim/FireAxe) | alto, fissano il tetto | il prezzo resta una quota del risparmio contro il miglior strumento gratuito, mai sopra |
 | Il Marketplace rifiuta la misura a consumo | non verificato (regole complete da leggere prima della fase 6, `COME-VENDERE.md` sez. 7) | piano B: prodotto a ore con offerta privata e prezzo per ora intera, cioè 23 $/h arrotondato all'ora |
 
 ## 7. Come rifare i conti
@@ -325,4 +346,9 @@ ufficiale AWS filtrate (versione in `dati/aws-listino-versione.txt`).
   medio con S = 5); secondo modo che copriva meno di quanto scritto (esteso); "traguardo" scambiato con la stima;
   codice morto in `prezzi_f2.py` tolto. Gli specialisti della skill sono stati applicati da una sola istanza (lo
   strumento per lanciarli separati non c'era in quella istanza): scritto nel rapporto.
-- **Revisore esterno:** (giri sotto)
+- **Revisore esterno** (un'altra istanza di Claude con solo i file e la domanda "contiene errori seri?", senza le
+  revisioni gstack):
+
+| Giro | Ora (UTC) | Esito | Rilievi | Cosa ho fatto |
+|---|---|---|---|---|
+| 1 | 16:10-16:19 | **PULITO** | 0 CRITICO, 0 ALTO, 3 MEDIO, 4 BASSO | tutti corretti: regressione con la macchina più conveniente (c7a, soglie 12,32 e 30,21); 800 kHz attribuiti a FireAxe e FireAxe fra i concorrenti; Tokyo con la CPU di Tokyo (43,51); S di oggi diviso fra compilatore di oggi (1,94-2,32) e FPGA lenta corretta (3,54), riscalato 2,74-3,26; minuti del modello a consumo STIMATO; etichette del listino coerenti; pensione "sopra il minimo legale" |

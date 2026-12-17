@@ -17,7 +17,8 @@ Cosa conta:
   ingressi.csv); arrotondati al dollaro sotto. E' la "percentuale del risparmio" di CLAUDE.md scritta
   come prezzo orario.
 - In regressione (tanti test in parallelo) la CPU fa girare Verilator a 1 thread su ogni core: un'ora
-  di Fenvix vale S x (multithread / (core x 1 thread)) ore di CPU.
+  di Fenvix vale S x (multithread / (core x 1 thread)) ore di CPU. Si confrontano due macchine
+  (c7i.16xlarge Intel e c7a.16xlarge AMD) e vale quella con piu' kHz per dollaro.
 - Incasso nostro = prezzo x (1 - commissione 3%) x ore per macchina x macchine.
 Tutti i numeri d'ingresso, compresi S, w e ore, sono in dati/ingressi.csv.
 Uso: python3 -I valore.py ../dati/ingressi.csv
@@ -59,13 +60,14 @@ def main():
     def khz(vcpl, mhz):
         return 1e3 / (vcpl / mhz + d["t_x_us"])
     fv = d["verilator_mt_khz"]
-    for nome in ("vcpl_lr10_alto", "vcpl_lr10_basso"):
+    for nome in ("vcpl_lr10_alto", "vcpl_lr10_320_oggi", "vcpl_lr10_basso"):
         k = khz(d[nome], d["clock_mhz"])
         print(f"stima fase 2 {nome}: {k:.1f} kHz, S = {k/fv:.2f}")
     scala = d["vcpl_64core_nuovo"] / d["vcpl_64core_vecchio"]
-    k = khz(d["vcpl_lr10_alto"] * scala, d["clock_mhz"])
-    print(f"limite basso riscalato con il 64 core di oggi (x {scala:.4f}, proporzione mia): "
-          f"VCPL {d['vcpl_lr10_alto']*scala:.0f}, {k:.1f} kHz, S = {k/fv:.2f}")
+    for nome in ("vcpl_lr10_alto", "vcpl_lr10_320_oggi"):
+        k = khz(d[nome] * scala, d["clock_mhz"])
+        print(f"{nome} riscalato con il 64 core di oggi (x {scala:.4f}, proporzione mia): "
+              f"VCPL {d[nome]*scala:.0f}, {k:.1f} kHz, S = {k/fv:.2f}")
     for nome in ("vcpl_lr10_corretta_266", "vcpl_lr10_basso"):
         k = khz(d[nome], d["clock_alto_mhz"])
         print(f"stima a 375 MHz, FPGA lenta corretta, {nome}: {k:.1f} kHz, S = {k/fv:.2f}")
@@ -78,10 +80,16 @@ def main():
     for S in SS:
         print(f"{S:<6} " + "  ".join(f"{V(S, w) - F2:8.2f}" for w in W))
 
-    farm = d["core_cpu"] * d["verilator_1t_khz"]
-    reg = fv / farm
-    print(f"\nregressione: c7i.16xlarge fa {farm:.2f} kHz in tutto a 1 thread per core, contro {fv} kHz del multithread: fattore {reg:.4f}")
-    print(f"S di pareggio a prezzo 0, w=0: {F2/CPU:.2f}; in regressione: {F2/(CPU*reg):.2f}")
+    farm_i = d["core_cpu"] * d["verilator_1t_khz"]
+    farm_a = d["core_reg"] * d["verilator_1t_amd_khz"]
+    print(f"\nregressione: c7i.16xlarge {farm_i:.2f} kHz in tutto ({farm_i/CPU:.2f} kHz per $/h); "
+          f"c7a.16xlarge {farm_a:.2f} kHz ({farm_a/d['cpu_reg_usd_h']:.2f} kHz per $/h)")
+    # costo CPU per kHz-ora in regressione: si prende la macchina piu' conveniente
+    usd_per_khz = min(CPU / farm_i, d["cpu_reg_usd_h"] / farm_a)
+    # un'ora di Fenvix fa S x fv kHz-ore: vale S x fv x usd_per_khz
+    print(f"costo di regressione {usd_per_khz:.4f} USD per kHz-ora (macchina piu' conveniente)")
+    print(f"S di pareggio a prezzo 0, w=0: {F2/CPU:.2f}; in regressione: {F2/(fv*usd_per_khz):.2f} "
+          f"(con la c7i: {F2/(fv*CPU/farm_i):.2f})")
     print(f"S di pareggio a prezzo 0, w=0, con Savings Plan 3 anni su tutte e due: {d['f2_sp3_usd_h']/d['cpu_sp3_usd_h']:.2f}")
 
     Sr, wr = d["s_rif"], d["w_rif"]
@@ -94,10 +102,11 @@ def main():
         print(f"prezzo {nome}: {quota:.0%} del netto -> {p} USD/h = {p/60:.3f} USD/min")
 
     print("\nS minimo perche' il cliente non perda, per prezzo e w: da V(S,w) = F2 + p, S = (F2 + p + w*ING) / (CPU + w*ING)")
-    print("prezzo  " + "  ".join(f"w={w:<5}" for w in W) + "  regressione(w=0)")
+    print("prezzo  " + "  ".join(f"w={w:<5}" for w in W) + "  regressione(w=0)  regressione solo c7i")
     for nome, p in prezzi.items():
         riga = [(F2 + p + w * ING) / (CPU + w * ING) for w in W]
-        print(f"{nome:<7} " + "  ".join(f"{s:7.2f}" for s in riga) + f"  {(F2 + p)/(CPU*reg):7.2f}")
+        print(f"{nome:<7} " + "  ".join(f"{s:7.2f}" for s in riga) +
+              f"  {(F2 + p)/(fv*usd_per_khz):7.2f}  {(F2 + p)/(fv*CPU/farm_i):7.2f}")
 
     print("\nincasso nostro all'anno per cliente (USD), dopo la commissione privata")
     comm = 1 - d["commissione_privata"]
@@ -117,7 +126,8 @@ def main():
     netto_p = V(Sr, wr, ING_p) - F2
     print(f"\nsensibilita': stipendio medio Payscale UK -> ING {ING_p:.2f} USD/h, netto di riferimento {netto_p:.2f} USD/h, "
           f"prezzi 25/50/75% = {math.floor(0.25*netto_p)}, {math.floor(0.5*netto_p)}, {math.floor(0.75*netto_p)} USD/h")
-    print(f"\nTokyo (regione piu' cara): prezzo massimo nel caso di riferimento {V(Sr, wr) - d['f2_tokyo_usd_h']:.2f}")
+    vt = Sr * d["cpu_tokyo_usd_h"] + (Sr - 1) * wr * ING
+    print(f"\nTokyo (regione piu' cara, F2 e CPU di Tokyo): prezzo massimo nel caso di riferimento {vt - d['f2_tokyo_usd_h']:.2f}")
     print("DRAGEN su F2: software / hardware = {:.2f} (f2.6xlarge), {:.2f} (f2.12xlarge)".format(
         d["dragen_f2_6xl_usd_h"] / d["f2_6xl_usd_h"], d["dragen_f2_12xl_usd_h"] / d["f2_12xl_usd_h"]))
     for nome, p in prezzi.items():

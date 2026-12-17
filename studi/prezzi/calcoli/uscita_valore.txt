@@ -2,8 +2,10 @@ cambio GBP->USD 1.2760
 costo annuo ingegnere (Olix Bristol, minimo dell'annuncio) 144,390 GBP = 184,246 USD
 costo orario ingegnere ING 108.22 USD/h
 stima fase 2 vcpl_lr10_alto: 18.0 kHz, S = 1.94
+stima fase 2 vcpl_lr10_320_oggi: 21.5 kHz, S = 2.32
 stima fase 2 vcpl_lr10_basso: 32.8 kHz, S = 3.54
-limite basso riscalato con il 64 core di oggi (x 0.6981, proporzione mia): VCPL 9356, 25.4 kHz, S = 2.74
+vcpl_lr10_alto riscalato con il 64 core di oggi (x 0.6981, proporzione mia): VCPL 9356, 25.4 kHz, S = 2.74
+vcpl_lr10_320_oggi riscalato con il 64 core di oggi (x 0.6981, proporzione mia): VCPL 7777, 30.2 kHz, S = 3.26
 stima a 375 MHz, FPGA lenta corretta, vcpl_lr10_corretta_266: 40.2 kHz, S = 4.34
 stima a 375 MHz, FPGA lenta corretta, vcpl_lr10_basso: 47.6 kHz, S = 5.13
 
@@ -17,8 +19,9 @@ S      w=0.0    w=0.1    w=0.25   w=0.5
 10.0      12.72    110.12    256.22    499.71
 30.0      69.84    383.68    854.44   1639.05
 
-regressione: c7i.16xlarge fa 14.40 kHz in tutto a 1 thread per core, contro 9.27 kHz del multithread: fattore 0.6437
-S di pareggio a prezzo 0, w=0: 5.55; in regressione: 8.62
+regressione: c7i.16xlarge 14.40 kHz in tutto (5.04 kHz per $/h); c7a.16xlarge 23.68 kHz (7.21 kHz per $/h)
+costo di regressione 0.1387 USD per kHz-ora (macchina piu' conveniente)
+S di pareggio a prezzo 0, w=0: 5.55; in regressione: 12.32 (con la c7i: 8.62)
 S di pareggio a prezzo 0, w=0, con Savings Plan 3 anni su tutte e due: 5.44
 
 caso di riferimento S=3.0, w=0.25: V = 62.68, netto V-F2 = 46.84 USD/h
@@ -27,10 +30,10 @@ prezzo medio: 50% del netto -> 23 USD/h = 0.383 USD/min
 prezzo alto: 75% del netto -> 35 USD/h = 0.583 USD/min
 
 S minimo perche' il cliente non perda, per prezzo e w: da V(S,w) = F2 + p, S = (F2 + p + w*ING) / (CPU + w*ING)
-prezzo  w=0.0    w=0.1    w=0.25   w=0.5    regressione(w=0)
-basso      9.40     2.75     1.80     1.42    14.60
-medio     13.60     3.63     2.20     1.63    21.13
-alto      17.80     4.51     2.60     1.84    27.65
+prezzo  w=0.0    w=0.1    w=0.25   w=0.5    regressione(w=0)  regressione solo c7i
+basso      9.40     2.75     1.80     1.42    20.87    14.60
+medio     13.60     3.63     2.20     1.63    30.21    21.13
+alto      17.80     4.51     2.60     1.84    39.54    27.65
 
 incasso nostro all'anno per cliente (USD), dopo la commissione privata
 ore per macchina 2000
@@ -49,7 +52,7 @@ lato cliente, caso di riferimento, 2000 ore per macchina: spesa totale (AWS + Fe
 
 sensibilita': stipendio medio Payscale UK -> ING 42.34 USD/h, netto di riferimento 13.90 USD/h, prezzi 25/50/75% = 3, 6, 10 USD/h
 
-Tokyo (regione piu' cara): prezzo massimo nel caso di riferimento 41.29
+Tokyo (regione piu' cara, F2 e CPU di Tokyo): prezzo massimo nel caso di riferimento 43.51
 DRAGEN su F2: software / hardware = 15.15 (f2.6xlarge), 11.36 (f2.12xlarge)
   Fenvix basso: software / hardware = 0.69
   Fenvix medio: software / hardware = 1.45

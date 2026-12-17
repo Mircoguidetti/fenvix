@@ -2,7 +2,8 @@
 # trovati per BISEZIONE (mai con le formule chiuse di valore.py), e incassi e spese SOMMATI test per test.
 # Un test di N cicli di lr10. Con Verilator multithread dura N/f_v secondi su una c7i.16xlarge;
 # con Fenvix dura N/(S f_v) secondi su una f2.48xlarge. L'ingegnere perde w x durata in entrambi i casi.
-# In regressione la CPU fa N cicli in N/(core x f_1thread) secondi (un test per core).
+# In regressione la CPU fa N cicli in N/(core x f_1thread) secondi (un test per core); si provano la
+# c7i.16xlarge e la c7a.16xlarge e si tiene il test meno caro.
 # Cosa NON e' indipendente: il costo dell'ingegnere e' la stessa somma (stipendio + contributi + pensione),
 # qui divisa per giorni lavorativi invece che per ore; e' aritmetica, controllata anche a mano in PREZZI.md.
 # Tutti gli ingressi, compresi S, w e ore, da dati/ingressi.csv.
@@ -10,9 +11,11 @@
 !/^#/ && NF >= 2 { v[$1] = $2 + 0 }
 
 # costo di un test (USD) con Verilator (reg = 1: regressione, 1 thread per core) e con Fenvix
-function costo_ver(N, w, reg,    t) {
-  t = reg ? N / farm : N / fv
-  return t * CPU / 3600 + w * t * ING_s
+function costo_ver(N, w, reg,    t, ci, ca) {
+  if (!reg) { t = N / fv; return t * CPU / 3600 + w * t * ING_s }
+  ci = N / farm * CPU / 3600; ca = N / farm_a * v["cpu_reg_usd_h"] / 3600
+  if (reg == 2) return ci                     # solo c7i, per confronto
+  return ci < ca ? ci : ca
 }
 function costo_fen(N, S, w, p, f2,    t) { t = N / (S * fv); return t * (f2 + p) / 3600 + w * t * ING_s }
 # prezzo massimo per bisezione su p
@@ -26,8 +29,10 @@ function smin(p, w, f2c, cpuc, reg,    lo, hi, k, S, cv, cf, tv, tf) {
   lo = 1; hi = 1000
   for (k = 0; k < 200; k++) {
     S = (lo + hi) / 2
-    tv = reg ? N / farm : N / fv; tf = N / (S * fv)
-    cv = tv * cpuc / 3600 + w * tv * ING_s; cf = tf * (f2c + p) / 3600 + w * tf * ING_s
+    tf = N / (S * fv)
+    if (reg) cv = costo_ver(N, 0, reg)
+    else { tv = N / fv; cv = tv * cpuc / 3600 + w * tv * ING_s }
+    cf = tf * (f2c + p) / 3600 + w * tf * ING_s
     if (cf > cv) lo = S; else hi = S
   }
   return S
@@ -35,6 +40,7 @@ function smin(p, w, f2c, cpuc, reg,    lo, hi, k, S, cv, cf, tv, tf) {
 END {
   F2 = v["f2_usd_h"]; CPU = v["cpu_usd_h"]; fv = v["verilator_mt_khz"] * 1000
   farm = v["core_cpu"] * v["verilator_1t_khz"] * 1000
+  farm_a = v["core_reg"] * v["verilator_1t_amd_khz"] * 1000
   cambio = v["usd_per_eur"] / v["gbp_per_eur"]
   giorni = v["ore_anno"] / 7.5
   sal = v["stipendio_gbp"]
@@ -44,9 +50,9 @@ END {
   printf "costo ingegnere: %.2f USD al giorno, %.2f USD/h\n", ing_giorno, ING_s * 3600
   N = 1e9
   # S di oggi: cicli al secondo = clock / (VCPL + t_x x clock), diviso f_v
-  split("vcpl_lr10_alto vcpl_lr10_basso", VN, " ")
-  for (i = 1; i <= 2; i++) printf "S fase 2 %s: %.2f\n", VN[i], v["clock_mhz"] * 1e6 / (v[VN[i]] + v["t_x_us"] * v["clock_mhz"]) / fv
-  printf "S limite basso riscalato: %.2f\n", v["clock_mhz"] * 1e6 / (v["vcpl_lr10_alto"] * v["vcpl_64core_nuovo"] / v["vcpl_64core_vecchio"] + v["t_x_us"] * v["clock_mhz"]) / fv
+  split("vcpl_lr10_alto vcpl_lr10_320_oggi vcpl_lr10_basso", VN, " ")
+  for (i = 1; i <= 3; i++) printf "S fase 2 %s: %.2f\n", VN[i], v["clock_mhz"] * 1e6 / (v[VN[i]] + v["t_x_us"] * v["clock_mhz"]) / fv
+  for (i = 1; i <= 2; i++) printf "S %s riscalato: %.2f\n", VN[i], v["clock_mhz"] * 1e6 / (v[VN[i]] * v["vcpl_64core_nuovo"] / v["vcpl_64core_vecchio"] + v["t_x_us"] * v["clock_mhz"]) / fv
   split("vcpl_lr10_corretta_266 vcpl_lr10_basso", VN, " ")
   for (i = 1; i <= 2; i++) printf "S a 375 MHz %s: %.2f\n", VN[i], v["clock_alto_mhz"] * 1e6 / (v[VN[i]] + v["t_x_us"] * v["clock_alto_mhz"]) / fv
   split("1.5 1.9 3 3.5 5 10 30", SS, " "); split("0 0.1 0.25 0.5", WW, " ")
@@ -59,8 +65,8 @@ END {
   Sr = v["s_rif"]; wr = v["w_rif"]
   netto = pmax(Sr, wr, F2, 0)
   printf "netto di riferimento (S=%s, w=%s): %.2f USD/h\n", Sr, wr, netto
-  printf "S di pareggio a prezzo 0, w=0: %.2f; in regressione: %.2f; Savings Plan 3 anni: %.2f\n", \
-    smin(0, 0, F2, CPU, 0), smin(0, 0, F2, CPU, 1), smin(0, 0, v["f2_sp3_usd_h"], v["cpu_sp3_usd_h"], 0)
+  printf "S di pareggio a prezzo 0, w=0: %.2f; in regressione: %.2f (solo c7i %.2f); Savings Plan 3 anni: %.2f\n", \
+    smin(0, 0, F2, CPU, 0), smin(0, 0, F2, CPU, 1), smin(0, 0, F2, CPU, 2), smin(0, 0, v["f2_sp3_usd_h"], v["cpu_sp3_usd_h"], 0)
   split("0.25 0.5 0.75", Q, " "); split("basso medio alto", NOMI, " ")
   comm = 1 - v["commissione_privata"]
   split("ore_macchina_anno ore_macchina_anno_max", ON, " ")
@@ -68,7 +74,7 @@ END {
     p = int(Q[q] * netto)
     riga = sprintf("%s %d USD/h, S minimo con w=0/0.1/0.25/0.5:", NOMI[q], p)
     for (j = 1; j <= 4; j++) riga = riga sprintf(" %.2f", smin(p, WW[j], F2, CPU, 0))
-    print riga sprintf("; regressione %.2f", smin(p, 0, F2, CPU, 1))
+    print riga sprintf("; regressione %.2f (solo c7i %.2f)", smin(p, 0, F2, CPU, 1), smin(p, 0, F2, CPU, 2))
     # incasso: ore di Fenvix sommate una per una
     for (o = 1; o <= 2; o++) {
       inc = 0
@@ -89,6 +95,8 @@ END {
   np = pmax(Sr, wr, F2, 0)
   printf "sensibilita' Payscale: netto %.2f USD/h, prezzi %d %d %d\n", np, int(0.25 * np), int(0.5 * np), int(0.75 * np)
   ING_s = ING_vero
-  printf "Tokyo: prezzo massimo di riferimento %.2f USD/h\n", pmax(Sr, wr, v["f2_tokyo_usd_h"], 0)
+  CPU = v["cpu_tokyo_usd_h"]
+  printf "Tokyo (F2 e CPU di Tokyo): prezzo massimo di riferimento %.2f USD/h\n", pmax(Sr, wr, v["f2_tokyo_usd_h"], 0)
+  CPU = v["cpu_usd_h"]
   printf "DRAGEN software/hardware: %.2f e %.2f\n", v["dragen_f2_6xl_usd_h"] / v["f2_6xl_usd_h"], v["dragen_f2_12xl_usd_h"] / v["f2_12xl_usd_h"]
 }
