@@ -1,0 +1,8 @@
+comp 2202 s, Verilator 9270 Hz, noi 27800 Hz: 25.4 Mcicli, 46 min Verilator
+comp 2202 s, Verilator 9270 Hz, noi 13900 Hz: 50.8 Mcicli, 91 min Verilator
+comp 2202 s, Verilator 12520 Hz, noi 37560 Hz: 34.3 Mcicli, 46 min Verilator
+comp 2202 s, Verilator 12520 Hz, noi 18780 Hz: 68.5 Mcicli, 91 min Verilator
+comp 2711.4 s, Verilator 9270 Hz, noi 27800 Hz: 32.5 Mcicli, 58 min Verilator
+comp 2711.4 s, Verilator 9270 Hz, noi 13900 Hz: 65.0 Mcicli, 117 min Verilator
+comp 2711.4 s, Verilator 12520 Hz, noi 37560 Hz: 43.8 Mcicli, 58 min Verilator
+comp 2711.4 s, Verilator 12520 Hz, noi 18780 Hz: 87.7 Mcicli, 117 min Verilator

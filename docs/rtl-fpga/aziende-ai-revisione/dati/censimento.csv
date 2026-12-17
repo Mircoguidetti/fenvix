@@ -1,0 +1,170 @@
+azienda;paese;anno_fondazione;tipo;stato;fase_finanziamento;raccolto_totale_usd;data_dato;fonte_url;nota
+Etched;USA;2022;acceleratore datacenter;privata;C;1600;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;round piu recente $700M ago 2026 senza serie, valueaddvc dice almeno 1800
+SambaNova Systems;USA;2017;acceleratore datacenter;privata;D+;2500;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;Series F $1B lug 2026, valueaddvc 1500 non verificato
+Fractile;UK;n;acceleratore datacenter;privata;C;955;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;Series C $720M nov 2026, Series B $220M mag 2026 (tech.eu)
+Tenstorrent;USA;n;acceleratore datacenter;privata;D+;2500;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;Series E $1.5B ott 2026, paese come da fonte (nata in Canada, non verificato qui)
+Positron AI;USA;2023;acceleratore datacenter;privata;C;1200;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;Series C $875M set 2026, valueaddvc 1105
+Olix;UK;n;fotonica/analogico;privata;B;532;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;$220M feb 2026 + $312M Series B ago 2026 (tech.eu)
+Cerebras Systems;USA;2016;acceleratore datacenter;quotata;quotata;4000;2026-11-14;https://valueaddvc.com/ai-chip-startups;Nasdaq CBRS dal 2026-05-14, 4000 segnato dalla fonte come non verificato
+Groq;USA;n;acceleratore datacenter;licenza;D+;n;2025-12-24;https://techcrunch.com/2025/12/24/nvidia-acquires-ai-chip-challenger-groq-for-20b-report-says/;Nvidia licenza tecnologia + assume dirigenti (~$20B riportato), aimultiple riporta $350M Series A ago 2026 (entita residua?) non verificato
+FuriosaAI;Corea del Sud;n;acceleratore datacenter;privata;D;968;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;Series D $620M ott 2026
+Taalas;Canada;2023;acceleratore datacenter;acquisita da AMD;acquisita;207;2026-08;https://ir.amd.com/news-events/press-releases/detail/1296;raccolto 207 da newmarketpitch
+Lightmatter;USA;2017;fotonica/analogico;privata;D+;850;2024-10-16;https://valueaddvc.com/ai-chip-startups;
+Celestial AI;USA;2020;interconnessione;acquisita da Marvell;acquisita;515;2026-02-02;https://valueaddvc.com/ai-chip-startups;
+Enfabrica;USA;n;interconnessione;licenza;n;n;2025-09;https://www.tomshardware.com/tech-industry/nvidia-drops-a-cool-usd900-million-on-enfabrica-tech-and-hiring-its-ceo-report-claims-ai-networking-chip-company-boasts-capacity-to-connect-100-000-gpus-together;Nvidia ~$900M per assumere CEO + licenza (riportato)
+MatX;USA;2024;acceleratore datacenter;privata;B;620;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;anno 2024 come da valueaddvc (non verificato), Series B $500M feb 2026
+d-Matrix;USA;2019;acceleratore datacenter;privata;C;450;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;Series C $275M nov 2025
+Unconventional AI;USA;2025;acceleratore datacenter;privata;seed;475;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;seed $475M dic 2025
+Ayar Labs;USA;2015;interconnessione;privata;D+;1020;2026-09-10;https://valueaddvc.com/ai-chip-startups;Series E $500M mar 2026 (Crunchbase News)
+SiMa.ai;USA;2018;edge/embedded;privata;C;512;2026-12-08;https://newmarketpitch.com/blogs/news/edge-ai-top-startups-fundraising;Series C $150M set 2026
+Mythic;USA;2012;fotonica/analogico;privata;D+;278;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;analogico in-memory, $125M dic 2025
+Blaize;USA;2011;edge/embedded;quotata;quotata;258;2026-12-08;https://newmarketpitch.com/blogs/news/edge-ai-top-startups-fundraising;Nasdaq BZAI via SPAC, valueaddvc almeno 330
+Rain AI;USA;n;acceleratore datacenter;chiusa;A;n;2025;https://crypto.news/openai-acquires-rain-ai-patents-takeover-talks-fail/;brevetti comprati da OpenAI dopo vendita fallita, Series A $25M mag 2024 (newmarketpitch)
+EnCharge AI;USA;n;fotonica/analogico;privata;B;144;2026-12-08;https://newmarketpitch.com/blogs/news/edge-ai-top-startups-fundraising;analogico in-memory per PC, Series B $100M feb 2025
+Lightelligence;Cina;n;fotonica/analogico;privata;C;n;2025-09-08;https://en.tmtpost.com/post/7686104;Series C oltre $210M, paese come da newmarketpitch (origine Boston, non verificato)
+Normal Computing;USA;2023;fotonica/analogico;privata;n;85;2026-03-27;https://valueaddvc.com/ai-chip-startups;termodinamico, 85 e un minimo
+Extropic;USA;n;fotonica/analogico;privata;seed;14;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;termodinamico, LOI $75M Dip. Commercio USA lug 2026 (theaiinsider)
+Quadric;USA;2016;IP;privata;n;90;2026-07-13;https://valueaddvc.com/ai-chip-startups;
+Rivos;USA;2021;acceleratore datacenter;acquisita da Meta;acquisita;250;2025-10;https://www.lw.com/en/news/2025/10/latham-watkins-advises-meta-in-acquisition-of-rivos;raccolto da valueaddvc
+Ampere Computing;USA;n;acceleratore datacenter;acquisita da SoftBank;acquisita;n;2025-11-26;https://group.softbank/en/news/press/20251126;CPU server con focus AI, non acceleratore puro, prezzo $6.5B
+Tensordyne (ex Recogni);USA;n;acceleratore datacenter;privata;C;174;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;Series C $100M feb 2024
+NeuReality;Israele;n;acceleratore datacenter;privata;n;n;n;https://datacenterdynamics.com/en/news/ai-inferencing-startup-neureality-raises-20m-in-latest-funding-round;round da $35M e $20M riportati, totale non trovato
+Efficient Computer;USA;n;edge/embedded;privata;A;n;2026-02-18;https://siliconangle.com/2026/02/18/efficient-computer-raises-60m-keep-ai-devices-running-months-end/;Series A $60M, seed $16M (yahoo), totale non dichiarato
+Neurophos;USA;2022;fotonica/analogico;privata;A;117;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;Series A $110M gen 2026
+Eliyan;USA;2021;interconnessione;privata;B;n;2024-03-25;https://www.datacenterdynamics.com/en/news/chiplet-interconnect-startup-eliyan-closes-60-million-funding-round;Series B $60M
+Untether AI;Canada;n;acceleratore datacenter;chiusa;n;n;2025-06;https://www.tomshardware.com/tech-industry/amd-scoops-entire-untether-ai-chip-team-canada-ai-inference-outfit-will-cease-product-support;team assunto da AMD, supporto prodotti cessato
+Esperanto Technologies;USA;n;acceleratore datacenter;chiusa;n;n;2025;https://www.jonpeddie.com/news/ainekko-acquires-esperanto-ip/;IP ceduta ad Ainekko
+Ainekko;USA;n;edge/embedded;privata;seed;17;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;usa IP Esperanto
+Velaura AI (ex Auradine);USA;2022;acceleratore datacenter;privata;n;414;2026-08-18;https://valueaddvc.com/ai-chip-startups;
+Kneron;USA;n;edge/embedded;privata;B;165;2026-12-08;https://newmarketpitch.com/blogs/news/edge-ai-top-startups-fundraising;
+Syntiant;USA;n;edge/embedded;privata;D;120;2026-12-08;https://newmarketpitch.com/blogs/news/edge-ai-top-startups-fundraising;
+MemryX;USA;n;edge/embedded;privata;B;n;2025-03-28;https://siliconangle.com/2025/03/28/edge-ai-semiconductor-maker-memryx-raises-44m;Series B $44M
+Expedera;USA;n;IP;privata;B;n;2024-05;https://design-reuse.com/news/56253/expedera-series-b-funding-indie-semiconductor.html;Series B $20M
+Xscape Photonics;USA;n;interconnessione;privata;A;n;2026-03-11;https://optics.org/news/xscape-adds-37m-to-series-a-round;Series A $44M (2024) + $37M (2026)
+Luminous Computing;USA;n;fotonica/analogico;n;A;114;2022-03;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;dato vecchio (2022), stato attuale non verificato
+Majestic Labs;USA;n;acceleratore datacenter;privata;A;71;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;
+Ceremorphic;USA;n;acceleratore datacenter;n;A;50;2022-01;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;paese non dato dalla fonte, dato 2022
+Tachyum;n;n;acceleratore datacenter;n;C;n;2025-10-14;https://www.tachyum.com/media/press-releases/2025/10/14/tachyum-signs-220-million-funding-and-500-million-purchase-order/;serie C da 220 M$ (comunicato Tachyum 14/10/2025, riportato dalla revisione giro 2), prima: B, 25 nel 2021 (newmarketpitch, ai-chip-top-startups-valuation)
+Tenspresso;USA;n;acceleratore datacenter;privata;n;20;2026-11;https://newmarketpitch.com/blogs/news/ai-chip-list-deals;tipo non verificato
+Tsavorite Scalable Intelligence;USA;n;acceleratore datacenter;privata;n;23;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;tipo non verificato
+OptiCore;USA;n;n;privata;seed;13;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;tipo non verificato
+DensityAI;USA;n;n;privata;seed;n;2025;https://newmarketpitch.com/blogs/news/ai-chip-list-deals;tipo non verificato
+Astera Labs;USA;n;interconnessione;quotata;quotata;n;2026-11-14;https://valueaddvc.com/ai-chip-startups;citata come esclusa/da verificare dalla fonte
+Nvidia;USA;n;acceleratore datacenter;quotata;quotata;n;2026-10-13;https://aimultiple.com/accelerated-computing;
+AMD;USA;n;acceleratore datacenter;quotata;quotata;n;2026-10-13;https://aimultiple.com/accelerated-computing;
+Intel (Gaudi/Habana);USA;n;acceleratore datacenter;quotata;quotata;n;2026-05-21;https://www.tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia;
+Qualcomm;USA;n;acceleratore datacenter;quotata;quotata;n;2026-10-13;https://aimultiple.com/accelerated-computing;anche NPU edge
+Broadcom (XPU custom);USA;n;chip interno di big tech;quotata;quotata;n;2026-05-21;https://www.tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia;progetta ASIC per Google, Meta, ByteDance, Fujitsu, OpenAI
+Marvell (custom);USA;n;chip interno di big tech;quotata;quotata;n;2026-05-21;https://www.tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia;partner Trainium e Maia secondo la fonte
+MediaTek (custom);Taiwan;n;chip interno di big tech;quotata;quotata;n;2026-05-21;https://www.tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia;co-progetta TPU secondo la fonte, stato quotata non verificato qui
+Arm;UK;n;IP;quotata;quotata;n;2026-10-13;https://aimultiple.com/accelerated-computing;controllata SoftBank
+IBM;USA;n;acceleratore datacenter;quotata;quotata;n;2026-10-13;https://aimultiple.com/accelerated-computing;
+Apple (Neural Engine);USA;n;chip interno di big tech;quotata;quotata;n;2026-10-13;https://aimultiple.com/accelerated-computing;
+Samsung;Corea del Sud;n;edge/embedded;quotata;quotata;n;n;https://en.wikipedia.org/wiki/AI_accelerator;NPU negli smartphone
+Google (TPU);USA;n;chip interno di big tech;quotata;quotata;n;2026-05-21;https://www.tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia;
+Amazon AWS (Trainium/Inferentia);USA;n;chip interno di big tech;quotata;quotata;n;2026-05-21;https://www.tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia;Annapurna Labs
+Meta (MTIA);USA;n;chip interno di big tech;quotata;quotata;n;2026-05-21;https://www.tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia;
+Microsoft (Maia);USA;n;chip interno di big tech;quotata;quotata;n;2026-05-21;https://www.tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia;Maia 200 gen 2026
+OpenAI (chip con Broadcom);USA;n;chip interno di big tech;privata;n;n;2025-10-13;https://www.nbcnews.com/business/business-news/openai-taps-broadcom-build-first-ai-processor-latest-chip-deal-rcna237300;
+Anthropic (acceleratore inferenza);USA;n;chip interno di big tech;privata;n;n;2026-05-21;https://www.tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia;solo riportato, nessun nome chip
+Tesla (AI5/AI6);USA;n;chip interno di big tech;quotata;quotata;n;2026-05-21;https://www.tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia;Dojo sciolto
+ByteDance;Cina;n;chip interno di big tech;privata;n;n;2026-05-21;https://www.tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia;cliente XPU Broadcom
+Fujitsu;Giappone;n;chip interno di big tech;quotata;quotata;n;2026-05-21;https://www.tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia;cliente XPU Broadcom, stato quotata non verificato qui
+Tencent;Cina;n;chip interno di big tech;quotata;quotata;n;n;https://github.com/basicmi/AI-Chip;solo citata in lista
+Alibaba (T-Head);Cina;n;chip interno di big tech;quotata;quotata;n;2026-10-13;https://aimultiple.com/accelerated-computing;
+Kunlunxin (Baidu);Cina;n;cinese GPU/AI;privata;n;n;2026;https://www.thestandard.com.hk/finance/article/320625/Baidus-AI-chip-arm-Kunlunxin-files-confidentially-for-Hong-Kong-listing/;IPO HK depositata, possibile rinvio al 2027
+Huawei HiSilicon (Ascend);Cina;n;cinese GPU/AI;privata;n;n;2026-05-21;https://www.tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia;Huawei non quotata (non verificato qui)
+Cambricon;Cina;n;cinese GPU/AI;quotata;quotata;n;2026-01-19;https://en.jiemian.com/article/13904948.html;quotata A-share dal 2020
+Moore Threads;Cina;n;cinese GPU/AI;quotata;quotata;n;2025-12;https://en.jiemian.com/article/13724679.html;STAR Market dic 2025
+MetaX;Cina;n;cinese GPU/AI;quotata;quotata;n;2025-12;https://www2.yicaiglobal.com/news/chinese-gpu-maker-metax-surges-nearly-700-on-trading-debut-in-shanghai;
+Biren Technology;Cina;n;cinese GPU/AI;quotata;quotata;n;2026-01;https://www.tomshardware.com/tech-industry/biren-kicks-off-hong-kong-ipo;Hong Kong
+Iluvatar CoreX;Cina;n;cinese GPU/AI;quotata;quotata;n;2026-01-08;https://www.caixinglobal.com/2026-01-08/chinese-gpu-maker-iluvatar-corex-climbs-in-hong-kong-debut-with-53-billion-valuation-102401708.html;Hong Kong
+Enflame;Cina;n;cinese GPU/AI;quotata;quotata;n;2026-09;https://scmp.com/tech/big-tech/article/3366025/enflames-us900m-ipo-tests-appetite-chinas-little-dragon-ai-chipmakers;STAR Market (aimultiple)
+Axera;Cina;n;edge/embedded;quotata;quotata;n;2026-02-10;https://www.kirkland.com/news/press-release/2026/02/kirkland-represents-axera-on-its-hong-kong-ipo;Hong Kong
+Horizon Robotics;Cina;n;edge/embedded;n;n;n;2026-01-19;https://en.jiemian.com/article/13904948.html;valutazione 120 mld yuan (Hurun), stato quotazione non letto
+Rockchip;Cina;n;edge/embedded;n;n;n;2026-01-19;https://en.jiemian.com/article/13904948.html;citata da Hurun come azienda di chip AI
+VeriSilicon;Cina;n;IP;n;n;n;2026-01-19;https://en.jiemian.com/article/13904948.html;
+Canaan;Cina;n;edge/embedded;n;n;n;n;https://arxiv.org/html/2510.20931v1;in survey LAICS
+DenglinAI;Cina;n;cinese GPU/AI;privata;D+;n;2026-01;https://newmarketpitch.com/blogs/news/ai-chip-list-deals;
+Innosilicon;Cina;n;cinese GPU/AI;privata;n;n;2025-06-25;https://www.tomshardware.com/pc-components/gpus/blacklisted-chinese-gpu-makers-line-up-to-file-for-ipos-as-us-sanctions-and-trade-war-take-toll-on-ai-hardware-market;
+Lisuan Tech;Cina;n;cinese GPU/AI;n;n;n;n;https://en.wikipedia.org/wiki/Lisuan_Tech;
+Sunrise AI;Cina;n;cinese GPU/AI;privata;D+;858;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;growth equity $298M ago 2026
+EVAS Intelligence;Cina;n;cinese GPU/AI;privata;D+;545;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;
+Eastern Computing;Cina;n;cinese GPU/AI;privata;A;n;2026-02;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;valutazione ~1.72B
+SUNMMIO;Cina;n;cinese GPU/AI;privata;A;57;2026-10;https://newmarketpitch.com/blogs/news/ai-chip-list-deals;57 e un minimo
+Fangqing Technology;Cina;n;cinese GPU/AI;privata;A;n;2026-08;https://newmarketpitch.com/blogs/news/ai-chip-list-deals;
+Moffett AI;Cina;n;cinese GPU/AI;privata;C;290;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;
+NanoCoreChip;Cina;n;cinese GPU/AI;privata;C;356;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;
+Yizhu Technology;Cina;n;cinese GPU/AI;privata;n;140;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;
+Xingyun Integrated Circuit;Cina;n;cinese GPU/AI;privata;A;171;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;
+Vastai;Cina;n;cinese GPU/AI;privata;D+;378;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;
+AIGCIC;Cina;n;cinese GPU/AI;privata;n;177;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;
+Lightening AGI;Cina;n;cinese GPU/AI;privata;seed;75;2026-11;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;
+ZHCL Tech;Cina;n;cinese GPU/AI;privata;B;35;2024-09;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;
+Reexen Technology;Cina;n;edge/embedded;privata;C;45;2026-10;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;
+D-Robotics;Cina;n;edge/embedded;privata;C;770;2026-12-08;https://newmarketpitch.com/blogs/news/edge-ai-top-startups-fundraising;
+HOUMO.AI;Cina;n;edge/embedded;privata;B;336;2026-12-08;https://newmarketpitch.com/blogs/news/edge-ai-top-startups-fundraising;
+Huixi Technology;Cina;n;edge/embedded;privata;B;305;2026-12-08;https://newmarketpitch.com/blogs/news/edge-ai-top-startups-fundraising;
+TsingMicro;Cina;n;edge/embedded;privata;C;300;2026-12-08;https://newmarketpitch.com/blogs/news/edge-ai-top-startups-fundraising;
+Mahexin Technology;Cina;n;edge/embedded;privata;n;244;2026-12-08;https://newmarketpitch.com/blogs/news/edge-ai-top-startups-fundraising;
+Imvision Innovation;Cina;n;edge/embedded;privata;C;149;2026-12-08;https://newmarketpitch.com/blogs/news/edge-ai-top-startups-fundraising;
+StreamComputing;Cina;n;cinese GPU/AI;n;n;n;n;https://github.com/gglin001/AIChips;solo citata in lista
+Visinextek;Cina;n;edge/embedded;n;n;n;n;https://github.com/gglin001/AIChips;solo citata in lista
+Hailo;Israele;n;edge/embedded;acquisita da Microchip;acquisita;332;2026-12-08;https://newmarketpitch.com/blogs/news/edge-ai-top-startups-fundraising;chiusura: https://www.morningstar.com/news/globe-newswire/9830195/microchip-technology-completes-acquisition-of-hailo
+NextSilicon;Israele;n;acceleratore datacenter;privata;C;n;2021-06;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;newmarketpitch: 120+, Calcalist: oltre 200, fonti in contraddizione
+Speedata;Israele;n;acceleratore datacenter;privata;B;114;2026-10-13;https://aimultiple.com/accelerated-computing;acceleratore analytics, Series B $44M giu 2025
+NeuroBlade;Israele;n;acceleratore datacenter;n;B;n;n;https://kr-asia.com/neuroblade-raises-usd-83-million-in-series-b-funding-to-accelerate-data-analytics;Series B $83M, acceleratore analytics
+CogniFiber;Israele;n;fotonica/analogico;privata;n;14;2024-07;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;
+Axelera AI;Paesi Bassi;n;edge/embedded;privata;C;380;2026-12-08;https://newmarketpitch.com/blogs/news/edge-ai-top-startups-fundraising;aimultiple: oltre 450 totale, fonti in contraddizione
+EUCLYD;Paesi Bassi;n;acceleratore datacenter;privata;A;231;2026-09;https://newmarketpitch.com/blogs/news/ai-chip-list-deals;231 e un minimo
+Innatera;Paesi Bassi;n;edge/embedded;privata;A;n;2024-06;https://datacenterdynamics.com/en/news/neuromorphic-processor-startup-innatera-raises-21m;neuromorfico, Series A $21M
+Graphcore;UK;n;acceleratore datacenter;acquisita da SoftBank;acquisita;n;2024-07;https://aimultiple.com/accelerated-computing;
+Lumai;UK;n;fotonica/analogico;privata;A;14;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;
+Vaire Computing;UK;n;acceleratore datacenter;privata;seed;10;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;computing reversibile
+Optalysys;UK;n;fotonica/analogico;n;n;n;n;https://github.com/basicmi/AI-Chip;solo citata in lista
+XMOS;UK;n;edge/embedded;n;n;n;n;https://github.com/basicmi/AI-Chip;solo citata in lista
+VSORA;Francia;n;acceleratore datacenter;privata;n;n;2025-04-29;https://www.globenewswire.com/news-release/2025/04/29/3070480/0/en/VSORA-Raises-46-Million-to-Bring-World-s-Most-Powerful-AI-Inference-Chip-to-Market.html;round $46M
+Arago;Francia;n;fotonica/analogico;privata;seed;26;2025-07;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;tipo fotonico non verificato
+Kalray;Francia;n;acceleratore datacenter;n;n;n;n;https://arxiv.org/html/2510.20931v1;in survey LAICS
+GreenWaves Technologies;Francia;n;edge/embedded;n;n;n;n;https://arxiv.org/html/2510.20931v1;in survey LAICS
+Q.ANT;Germania;n;fotonica/analogico;privata;A;80;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;Series A EUR62M lug 2025
+SEMRON;Germania;n;fotonica/analogico;privata;seed;n;2024-01-30;https://tech.eu/2024/01/30/semron-secures-eur73m-seed-funding/;seed EUR7.3M
+Ubitium;Germania;n;edge/embedded;privata;n;n;2026-10-13;https://tech.eu/2026/10/13/ubitium-lands-14m-to-bring-universal-computing-to-physical-ai/;round $14M ott 2026 + $3.7M seed precedente
+Openchip;Spagna;n;acceleratore datacenter;privata;n;n;2026-06-30;https://en.ara.cat/economy/the-spanish-government-enters-the-shareholding-of-openchip-to-boost-the-catalan-microchip-project_1_5783902.html;prestiti Generalitat + ingresso SETT
+Semidynamics;Spagna;n;IP;n;n;n;n;https://github.com/gglin001/AIChips;solo citata in lista
+Mastiska;Emirati Arabi;n;n;privata;seed;10;2025-11;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;
+Rebellions;Corea del Sud;n;acceleratore datacenter;privata;D+;850;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;pre-IPO $400M mar 2026, IPO Corea prevista 2027
+DeepX;Corea del Sud;n;edge/embedded;privata;D;159;2026-12-08;https://newmarketpitch.com/blogs/news/edge-ai-top-startups-fundraising;
+Mobilint;Corea del Sud;n;edge/embedded;privata;C;n;2026-04-07;https://en.wowtale.net/2026/04/07/233820;Series C $46.4M
+HyperAccel;Corea del Sud;n;acceleratore datacenter;privata;B;181;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;
+XCENA;Corea del Sud;n;acceleratore datacenter;privata;B;180;2026-12-08;https://newmarketpitch.com/blogs/news/ai-chip-top-startups-valuation;tipo non verificato
+Preferred Networks;Giappone;n;acceleratore datacenter;privata;n;n;2024-12-23;https://preferred.jp/en/news/pr20241223;MN-Core, raccolta 19 mld yen incl. debito (thebridge.jp)
+EdgeCortix;Giappone;n;edge/embedded;privata;B;110;2025-11;https://theaiinsider.tech/?p=40868;oltre $110M
+Toshiba;Giappone;n;edge/embedded;n;n;n;n;https://arxiv.org/html/2510.20931v1;in survey LAICS
+Netrasemi;India;n;edge/embedded;privata;A;n;2025-07;https://yourstory.com/2025/07/netrasemi-rs-107-crore-series-a-funding-zoho-unicorn-india-ventures;Series A INR 107 crore
+Agrani Labs;India;n;n;privata;seed;8;2026-01;https://newmarketpitch.com/blogs/news/ai-chip-list-deals;
+Hrdwyr;India;n;edge/embedded;privata;n;n;2026-05-12;https://business-standard.com/companies/start-ups/hrdwyr-raises-13-mn-to-scale-ai-native-chips-for-edge-devices-globally-126051200964_1.html;round $13M
+Neuchips;Taiwan;n;acceleratore datacenter;privata;B;n;2022-10;https://design-reuse.com/news/52847/neuchips-series-b2-funding.html;Series B2 $20M
+BrainChip;Australia;n;edge/embedded;n;n;n;n;https://github.com/basicmi/AI-Chip;solo citata in lista
+Synopsys;USA;n;IP;n;n;n;n;https://github.com/basicmi/AI-Chip;IP vendor in lista
+Cadence;USA;n;IP;n;n;n;n;https://github.com/basicmi/AI-Chip;IP vendor in lista
+CEVA;USA;n;IP;n;n;n;n;https://github.com/basicmi/AI-Chip;IP vendor in lista
+Imagination Technologies;UK;n;IP;n;n;n;n;https://github.com/basicmi/AI-Chip;IP vendor in lista
+Gyrfalcon Technology;USA;n;edge/embedded;n;n;n;n;https://arxiv.org/html/2510.20931v1;stato attuale non verificato
+Perceive;USA;n;edge/embedded;n;n;n;n;https://arxiv.org/html/2510.20931v1;stato attuale non verificato
+AIStorm;USA;n;edge/embedded;n;n;n;n;https://arxiv.org/html/2510.20931v1;
+Aspinity;USA;n;fotonica/analogico;n;n;n;n;https://arxiv.org/html/2510.20931v1;analogico
+HyperX Logic;n;n;n;n;n;n;n;https://arxiv.org/html/2510.20931v1;
+NovuMind;n;n;n;n;n;n;n;https://arxiv.org/html/2510.20931v1;
+GrAI Matter Labs;n;n;edge/embedded;n;n;n;n;https://github.com/basicmi/AI-Chip;stato attuale non verificato
+Flex Logix;USA;n;IP;acquisita da Analog Devices;acquisita;n;2024-11;https://design-reuse.com/news/57030/flex-logix-analog-devices-acquisition.html;
+EdgeQ;USA;n;edge/embedded;n;n;n;n;https://github.com/basicmi/AI-Chip;
+Cornami;USA;n;n;n;n;n;n;https://github.com/basicmi/AI-Chip;
+Analog Inference;USA;n;fotonica/analogico;n;n;n;n;https://github.com/basicmi/AI-Chip;
+Applied Brain Research;Canada;n;edge/embedded;n;n;n;n;https://github.com/basicmi/AI-Chip;
+AlphaICs;India;n;edge/embedded;n;n;n;n;https://github.com/basicmi/AI-Chip;
+LeapMind;Giappone;n;IP;n;n;n;n;https://github.com/basicmi/AI-Chip;
+Koniku;USA;n;n;n;n;n;n;https://github.com/basicmi/AI-Chip;
+Anaflash;USA;n;fotonica/analogico;n;n;n;n;https://github.com/basicmi/AI-Chip;
+Eta Compute;USA;n;edge/embedded;n;n;n;n;https://github.com/basicmi/AI-Chip;
+SimpleMachines;USA;n;n;n;n;n;n;https://github.com/basicmi/AI-Chip;
