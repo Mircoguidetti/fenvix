@@ -26,8 +26,10 @@ GUASTI = {
                               "tieni = True"),
     'passo con errore tenuto': ('sposta', "            tieni, info['errore'] = False, str(e)[:200]",
                                 "            r2, m2, c2, tieni = risultato, minimo, collo, True"),
-    'core fuori da quelli usati': ('sposta', "cand = [c for c in sorted(minimo) if c != collo",
-                                   "cand = [c for c in range(NX * NY) if c != collo"),
+    'core fuori da quelli usati': ('sposta', "    cand = [c for c in sorted(minimo) if c != collo and D.salti(c, collo, NX, NY) <= V]",
+                                   "    minimo = collections.defaultdict(int, minimo)\n"
+                                   "    cand = [c for c in range(NX * NY) if c != collo and D.salti(c, collo, NX, NY) <= V]"),
+    'F > 1: risultato spostato non sostituito': ('compila_fpga', "        risultati[p] = r2\n", "        pass\n"),
     'divisione di partenza modificata': ('sposta', "    nuovo = dict(core)\n", "    nuovo = core\n"),
     'non si ferma al primo passo buttato': ('sposta', "            info['fine'] = 'primo passo buttato'\n            break",
                                             "            info['fine'] = 'primo passo buttato'\n            continue"),
@@ -73,6 +75,8 @@ def main():
             shutil.rmtree(radice)
         preso = r.returncode != 0
         ultima = (r.stderr.strip().splitlines() or [''])[-1][:150]
+        if preso and ('KeyError' in ultima or 'NameError' in ultima or 'TypeError' in ultima):
+            preso = False                           # preso da un errore di Python, non da una prova: non conta
         print(f'{"preso    " if preso else "NON PRESO"} {nome}: {ultima}', flush=True)
         if not preso:
             persi.append(nome)

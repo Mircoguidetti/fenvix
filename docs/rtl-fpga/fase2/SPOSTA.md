@@ -177,6 +177,12 @@ revisore del giro 5).
   bit per bit; `mgen.py --senza-sposta` (solo F = 1, come oggi `mgen.py`); `analisi/misura_fra_fpga.py` prende
   `--senza-sposta` per le misure con F 2 e F 8 (outside voice 5). `info['sposta']` con i numeri.
 
+**Forma scritta nel codice (17/12, dopo il codice):** `sposta(W, div, prova, S, V, passi, errori) -> (div2,
+risultato, info)`, con `prova(div) -> (doc, prog, info)` e il Piano in `info['piano']`: `L` ed `esporta` stanno dentro
+`prova`, e la compilazione della divisione tenuta torna in `risultato`, così `compila_k` non la rifà (una compilazione
+in meno per FPGA spostata; deterministica, quindi lo stesso programma). `info['sposta']['applicato']` dice se il
+risultato spostato è quello compilato.
+
 **Tempo:** un passo circa 8 s su una FPGA del 64 core (calendario 4,4-4,8 s + `_programma` 1,9 s, MISURATO dal
 revisore del giro 6 su f64_3, + Jackson); due calendari in più per FPGA spostata (prova iniziale e compilazione finale); un passo
 tenuto non rifà il calendario, perché `prova` restituisce il Piano. Il programma pesa meno del calendario (1,9 s contro 4,4-4,8 s), quindi `prova` lo scrive davvero (plan-eng-review A3, chiusa). Con F > 1 si aggiunge un `LUT.fondi` + `dividi` per FPGA spostata (si misura e si scrive nella prima corsa del 64

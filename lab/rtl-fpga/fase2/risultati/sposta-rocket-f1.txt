@@ -1,0 +1,46 @@
+== p_new 
+chip /tmp/esterno2/p_new.fnx, sha256 4041872d83d8be5f, L = 14, 300 cicli
+legalizzazione: 12477 operazioni FNX-IR -> 18773 istruzioni FNX-W; alberi bilanciati (C5a): 759; 18773 istruzioni, 0.4 s
+compilazione: k = 64 (toro 8 x 8), k scartati [(1, 'in media più di 4096 istruzioni per core'), (2, 'in media più di 4096 istruzioni per core'), (4, 'programmi oltre 4096 parole: {(0, 1): 4177, (0, 0): 4153, (0, 3): 4136}')], VCPL dei k provati {8: 2283, 16: 1811, 32: 1493, 64: 1232, 128: 1322, 256: 1437}, KaHyPar km1 1227 in 4.8 s, in tutto 120.1 s
+VCPL 1232 cicli del core; minimo del cammino critico 924 (66 istruzioni x L), rapporto 1.333
+parole di programma per core: max 414, min 265, in tutto 19920; di cui NOP: max 99, in tutto 2341
+invii 1057, copie dello stato 170, scritture del padrone 876; registri per core max 371
+spostamento di alberi (voce C): {'vcpl_prima': 1232, 'passi_tenuti': 0, 'passi_buttati': 1, 'sottoalberi': 0, 'istruzioni': 0, 'fine': 'primo passo buttato', 'S': 128, 'V': 4, 'km1_kahypar': True, 'vcpl_dopo': 1232, 'secondi': 1.0671255588531494, 'applicato': False}
+LUT (C5): {'coni': 1671, 'coni_fusi': 1636, 'classi': 52, 'classi_usate': 32, 'istruzioni_tolte': 2667}
+file del programma: 287047 byte (JSON + binario), riletto con da_file
+300 cicli uguali all'interprete (uscite, registri, memorie; copie controllate dal modello), 20.2 s
+memoria massima del processo: 0.19 GB
+== p_new --senza-sposta
+chip /tmp/esterno2/p_new.fnx, sha256 4041872d83d8be5f, L = 14, 300 cicli
+legalizzazione: 12477 operazioni FNX-IR -> 18773 istruzioni FNX-W; alberi bilanciati (C5a): 759; 18773 istruzioni, 0.5 s
+compilazione: k = 64 (toro 8 x 8), k scartati [(1, 'in media più di 4096 istruzioni per core'), (2, 'in media più di 4096 istruzioni per core'), (4, 'programmi oltre 4096 parole: {(0, 1): 4177, (0, 0): 4153, (0, 3): 4136}')], VCPL dei k provati {8: 2283, 16: 1811, 32: 1493, 64: 1232, 128: 1322, 256: 1437}, KaHyPar km1 1227 in 5.0 s, in tutto 135.7 s
+VCPL 1232 cicli del core; minimo del cammino critico 924 (66 istruzioni x L), rapporto 1.333
+parole di programma per core: max 414, min 265, in tutto 19920; di cui NOP: max 99, in tutto 2341
+invii 1057, copie dello stato 170, scritture del padrone 876; registri per core max 371
+LUT (C5): {'coni': 1671, 'coni_fusi': 1636, 'classi': 52, 'classi_usate': 32, 'istruzioni_tolte': 2667}
+file del programma: 287047 byte (JSON + binario), riletto con da_file
+300 cicli uguali all'interprete (uscite, registri, memorie; copie controllate dal modello), 20.3 s
+memoria massima del processo: 0.19 GB
+== g_new 
+chip /tmp/esterno2/g_new.fnx, sha256 1a8dfeee7b60d3bd, L = 14, 300 cicli
+legalizzazione: 32565 operazioni FNX-IR -> 50397 istruzioni FNX-W; alberi bilanciati (C5a): 2067; 50397 istruzioni, 1.6 s
+compilazione: k = 128 (toro 12 x 11), k scartati [(1, 'in media più di 4096 istruzioni per core'), (2, 'in media più di 4096 istruzioni per core'), (4, 'in media più di 4096 istruzioni per core'), (8, 'in media più di 4096 istruzioni per core')], VCPL dei k provati {16: 3052, 32: 2231, 64: 1764, 128: 1465, 256: 1421}, KaHyPar km1 3262 in 13.5 s, in tutto 203.6 s
+VCPL 1465 cicli del core; minimo del cammino critico 1134 (81 istruzioni x L), rapporto 1.292
+parole di programma per core: max 500, min 346, in tutto 52955; di cui NOP: max 126, in tutto 5008
+invii 2807, copie dello stato 481, scritture del padrone 2518; registri per core max 306
+spostamento di alberi (voce C): {'vcpl_prima': 1465, 'passi_tenuti': 0, 'passi_buttati': 1, 'sottoalberi': 0, 'istruzioni': 0, 'fine': 'primo passo buttato', 'S': 128, 'V': 4, 'km1_kahypar': True, 'vcpl_dopo': 1465, 'secondi': 2.7111730575561523, 'applicato': False}
+LUT (C5): {'coni': 4745, 'coni_fusi': 4627, 'classi': 63, 'classi_usate': 32, 'istruzioni_tolte': 7542}
+file del programma: 756876 byte (JSON + binario), riletto con da_file
+300 cicli uguali all'interprete (uscite, registri, memorie; copie controllate dal modello), 52.8 s
+memoria massima del processo: 0.50 GB
+== g_new --senza-sposta
+chip /tmp/esterno2/g_new.fnx, sha256 1a8dfeee7b60d3bd, L = 14, 300 cicli
+legalizzazione: 32565 operazioni FNX-IR -> 50397 istruzioni FNX-W; alberi bilanciati (C5a): 2067; 50397 istruzioni, 1.3 s
+compilazione: k = 128 (toro 12 x 11), k scartati [(1, 'in media più di 4096 istruzioni per core'), (2, 'in media più di 4096 istruzioni per core'), (4, 'in media più di 4096 istruzioni per core'), (8, 'in media più di 4096 istruzioni per core')], VCPL dei k provati {16: 3052, 32: 2231, 64: 1764, 128: 1465, 256: 1421}, KaHyPar km1 3262 in 12.3 s, in tutto 174.3 s
+VCPL 1465 cicli del core; minimo del cammino critico 1134 (81 istruzioni x L), rapporto 1.292
+parole di programma per core: max 500, min 346, in tutto 52955; di cui NOP: max 126, in tutto 5008
+invii 2807, copie dello stato 481, scritture del padrone 2518; registri per core max 306
+LUT (C5): {'coni': 4745, 'coni_fusi': 4627, 'classi': 63, 'classi_usate': 32, 'istruzioni_tolte': 7542}
+file del programma: 756876 byte (JSON + binario), riletto con da_file
+300 cicli uguali all'interprete (uscite, registri, memorie; copie controllate dal modello), 47.8 s
+memoria massima del processo: 0.46 GB

@@ -642,6 +642,8 @@ def prova_regola_di_k():
         (doc['L'], info['vcpl'])                    # la ricerca di k compila con la L data
     pr = info['provati']
     assert sorted(pr) == [1, 2, 4, 8, 16, 32], pr
+    for kk in pr:                                   # ogni k della ricerca con la L data (lo spostamento del k scelto,
+        assert pr[kk] == COMP.compila(W, k=kk, L=3, tab=T.TAB, sposta=False)[2]['vcpl'], (kk, pr)   # voce C, lo nasconderebbe)
     migliore = min(pr.values())
     assert pr[info['k']] <= 1.05 * migliore, pr
     assert all(pr[k] > 1.05 * migliore for k in pr if k < info['k']), (info['k'], pr)

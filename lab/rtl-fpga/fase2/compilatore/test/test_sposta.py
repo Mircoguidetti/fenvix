@@ -290,6 +290,8 @@ def prova_determinismo_e_bordi():
 
 
 def prova_fpga(n=12):
+    """F > 1: la scansione non sposta; più 4 alberi grandi (32 bit con somme, F 2 e 4) in cui lo spostamento viene
+    tenuto: il risultato tenuto è quello unito nel programma (vcpl_fpga) e il programma è uguale all'interprete."""
     chiamate = collections.Counter()
     vera = compila.compila_spostando
 
@@ -316,6 +318,17 @@ def prova_fpga(n=12):
                 assert t == (s['vcpl_dopo'] < s['vcpl_prima']) and (t or j == len(info['sposta']) - 1), info['sposta']
     finally:
         compila.compila_spostando = vera
+    r = random.Random(7)
+    tenute = 0
+    for i in range(4):
+        f = albero(r, r.choice([300, 500]), w=32, somme=True)
+        F, k = [(2, 8), (4, 16)][i % 2]
+        info = TCF.confronta(f, F, k, 14, seme=i)
+        for p, s, t in info['sposta']:
+            if t:
+                tenute += 1
+                assert info['vcpl_fpga'][p] == s['vcpl_dopo'] < s['vcpl_prima'], (p, s, info['vcpl_fpga'])
+    assert tenute >= 2, f'solo {tenute} FPGA spostate e tenute: la prova non esercita F > 1'
     # la divisione rifatta diversa da quella della scansione si ferma
     W = T.LEG.legalizza(albero(random.Random(3), 32))
     ris = [COMP.compila(W, k=4, L=14, tab=T.TAB, lut=False, sposta=False)]
@@ -330,7 +343,8 @@ def prova_fpga(n=12):
         pass
     else:
         raise AssertionError('divisione rifatta diversa accettata')
-    print(f'test_sposta: F > 1 su {n} circuiti, spostamenti al più quante le FPGA (la scansione non sposta)')
+    print(f'test_sposta: F > 1 su {n} circuiti, spostamenti al più quante le FPGA (la scansione non sposta); '
+          f'{tenute} FPGA spostate e tenute su 4 alberi grandi, uguali all\'interprete')
 
 
 def main():
