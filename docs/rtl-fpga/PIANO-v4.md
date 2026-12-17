@@ -367,6 +367,23 @@ C: clock extra fino a 450-500 MHz, 5 sintesi, 72,51 €, +7 g; D: istruzioni in 
 +14 g; E: core con registri in LUT, 10 sintesi, 145,01 €, +7-14 g; F: ultima voce: dopo 4 mesi bloccati qui, decide
 Mirco.
 
+**Aggiunta (sì di Mirco, 17/12/2026; il calendario della sezione 4 non cambia, conta l'ordine dei passi): comando "corri da solo per N cicli o finché un segnale cambia".** Base:
+`docs/rtl-fpga/testbench-clienti/STIMA.md` §2 (7 giri di revisione, ultimo PULITO). Quando il banco di prova del
+cliente (cocotb, UVM o C/DPI) gira sulla CPU e tocca il chip a ogni ciclo, il 3× su lr10 scende a circa 1,25-2,3× con
+cocotb e 1,4-2,1× con UVM; se il banco interviene ogni 100 cicli o più resta 2,9-3,0× (STIMATO, `velocita.py`). Per
+questo il core deve poter correre da solo per N cicli, o finché un segnale scelto cambia valore, e fermarsi solo lì.
+Va scritto nel progetto del core **prima** del "Core in RTL provato con Verilator", così passa nelle 30 sintesi già in
+piano e non costa sintesi in più.
+
+| Lavoro | Stima | Motivo |
+| --- | --- | --- |
+| Comando nel progetto del core e nell'ISA (contatore di cicli, confronto su un segnale, fermata) | 4-6 h di lavoro | logica piccola: un contatore e un confronto; il cambio dell'ISA segue la regola dei contratti (sezione 5) |
+| Comando nel core RTL e nel modello C++, con prove contro il modello | 6-10 h di lavoro | dentro il "Core in RTL provato con Verilator", 0 € |
+
+**Piano B:** se il comando non entra nel core (tempi della sintesi o spazio), il runtime in C fa un viaggio host-FPGA
+per ciclo senza Python: resta 2,35-2,84× (STIMATO), +4-6 h nel runtime della fase 4, 0 € in più. Se va aggiunto dopo
+le sintesi della fase 3: 1-2 sintesi sue, 14,50-29 € (72,51 € per 5 sintesi, come sopra).
+
 ### Fase 4. 8 FPGA e SoC grande: il numero vero (29,5 giorni)
 
 | Lavoro | Stima | Motivo |
@@ -402,6 +419,56 @@ Mirco.
 - D: la parte C++/DPI gira sulla CPU e parla con le FPGA come i "bridge" di FireSim, 45 h di f2.6xlarge 100,14 € nella
   riserva, +21 g;
 - E: ultima voce: il prodotto non si ferma per i testbench; si spedisce con B e si continua.
+
+**Aggiunta (sì di Mirco, 17/12/2026): cocotb con il "guscio".** Base: `docs/rtl-fpga/testbench-clienti/STIMA.md` §3.
+Il guscio è un modulo SystemVerilog generato da noi con le stesse porte del chip: a ogni fronte di clock passa gli
+ingressi al motore e prende le uscite via DPI-C. Si compila con Verilator così com'è e cocotb gira con Verilator così
+com'è (nessuno strumento esterno modificato). Lo stesso guscio serve a UVM (fase 5b) ed è lo stesso meccanismo della
+voce D qui sopra: se si attiva D, il guscio è in buona parte dentro D e non si conta due volte. Vale solo per chip con
+un clock, come tutto il motore oggi. Chi lo usa subito: aziende che lavorano già con cocotb (2 su 19 negli annunci
+letti, MISURATO in `STIMA.md` §1).
+
+| Lavoro | Stima | Motivo |
+| --- | --- | --- |
+| G0: prova di fattibilità (Verilator da sorgente, cocotb 2.0 a versione fissa, un test su PicoRV32, guscio a mano, misura del costo di cocotb per ciclo) | 6-10 h | toglie il rischio più grande prima di scrivere codice |
+| G1-G2: generatore del guscio dal FNX-IR, DPI-C sopra `libmotore.so`, ricerca dei nomi in C++ | 11-17 h | le porte sono già nel FNX-IR; oggi i nomi si risolvono solo in Python |
+| G3: tempi intorno al fronte e uscite che dipendono da ingressi dello stesso ciclo (fotografia, `vcycle`, ripristino) | 10-15 h | la parte dove si sbaglia in silenzio |
+| G4: prove del guscio contro Verilator sui 3 chip della fase 1 | 6-10 h | hash per ciclo uguale |
+| K1-K2: cocotb sul guscio e prove per ogni caso di G3 | 9-15 h | flusso normale di cocotb con Verilator |
+| C6: su FPGA, il guscio usa il comando "corri da solo" (fase 3); prove sul SoC grande | 10-20 h, 5-10 h di f2.6xlarge = 11-22 € | dentro la prova finale; nessuna sintesi in più |
+| **Totale** | **52-87 h di lavoro, 11-22 €** | 42-67 h a 0 € sul modello C++, il resto su FPGA |
+
+Le ore sono di lavoro (8 h = un giorno di lavoro), non giorni di calendario del piano, che contano con un altro ritmo
+(fase 2: 33,5 g per circa 66 h, `fase2/PROGETTO-fase2.md`).
+
+**Piano B:** se G0 mostra che cocotb non regge il guscio, una libreria VPI nostra che carica la libreria VPI di cocotb
+così com'è (+30-45 h, 0 €); se anche quella non va, un adattatore Python sopra `veloce.Macchina` con la forma dei
+driver di cocotb, dichiarato come ripiego e non come supporto a cocotb. Se G3 non va, v1 aggiorna le uscite solo al
+fronte e ferma con un messaggio i test che le leggono prima.
+
+### Fase 5b. UVM (facoltativa, dopo i numeri della fase 4; aggiunta con il sì di Mirco, 17/12/2026)
+
+Base: `docs/rtl-fpga/testbench-clienti/STIMA.md` §4. UVM è il metodo principale in 15 aziende su 19 negli annunci
+letti (MISURATO); il primo prodotto (test lungo) non ne ha bisogno. Strada A, "a segnali": il banco UVM del cliente
+gira in un simulatore SystemVerilog sulla CPU della stessa macchina, con il guscio della fase 5 al posto del chip.
+Con il banco che tocca il chip a ogni ciclo la velocità su lr10 è 1,4-2,1× (STIMATO). Parte solo dopo i numeri della
+fase 4 e dopo il lavoro sui più clock nel motore (prerequisito, oggi FNX-IR ha un solo clock: da stimare a parte).
+
+| Lavoro | Stima | Motivo |
+| --- | --- | --- |
+| U0: prova con Verilator 5 e UVM 2017 (gratis), esempio Antmicro, prima tutto in Verilator poi con il guscio | 6-10 h | Antmicro dichiara che UVM 2017 si elabora, non che ogni banco funziona |
+| U3: accesso "da dietro" ai registri (`uvm_hdl_*`): UVM compilato senza `UVM_NO_DPI`, con le funzioni C `uvm_hdl_*` scritte da noi sopra la ricerca dei nomi; `force` e `release` fermati con un messaggio | 5-8 h | i banchi UVM usano spesso il backdoor; NON VERIFICATO che Verilator accetti questa variante |
+| U4: asserzioni legate al chip con `bind`: restano solo quelle sulle porte, le altre si elencano | 3-5 h | metterle nel motore è un lavoro grande (40-80 h), dopo |
+| U5: prove su 2-3 banchi UVM pubblici che girano in Verilator | 12-20 h | stesso esito e stessa copertura con e senza guscio |
+| Su FPGA: comando "corri da solo" già fatto in fase 3 e 5 | 0-4 h | riuso |
+| **Totale** | **26-47 h di lavoro, 0 € con Verilator** | sopra la fase 5 (guscio già fatto) |
+
+**Piano B:** se Verilator non regge i banchi UVM, la stessa strada con il simulatore commerciale del cliente (VCS,
+Xcelium, Questa): il nostro lavoro non cambia, ma le licenze in un servizio cloud sono NON VERIFICATE e ogni passo che
+costa si chiede prima a Mirco. Se U3 non va, il banco usa l'accesso "dal davanti" (bus del chip) e si dichiarano i
+registri non visibili (+2-4 h). Se 1,4-2,1× è troppo poco, si vende il test lungo (3×) e la strada "a transazioni"
+degli emulatori (driver sintetizzabili nel motore, 80-160 h più il lavoro del cliente, STIMATO molto incerto) si
+valuta dopo la fase 6.
 
 ### Fase 6. Prodotto pronto da mostrare (14,5 giorni)
 
