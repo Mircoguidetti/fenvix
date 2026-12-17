@@ -1,0 +1,14 @@
+# Verdetti del revisore esterno (nuova istanza di Claude a ogni giro, solo file e domanda)
+
+## Giro 1 (17/12/2026, circa 15:35-15:38 UTC)
+**NON PULITO**: 0 CRITICO, 1 ALTO, 2 MEDIO, 3 BASSO.
+- ALTO: "le aziende N usano simulatori commerciali e UVM, non Verilator" non è nei CSV: simulatore commerciale
+  nominato da 4 su 15 (DeepX, EdgeCortix, Normal Computing, Unconventional AI generico), UVM 11 su 15, Fractile usa
+  Verilator. Corretto: §1 punto 4, §3.3, S2 riscritti sui conteggi del programma (ora 3 su 14 e 10 su 14).
+- MEDIO: Normal Computing è A, non N (annuncio drivecapital: "or emulation"; già nel CSV del repo). Corretto.
+- MEDIO: C5 usava "nominano" come prova di "hanno"; le tre aziende del noleggio non sono seed/A/B. Corretto.
+- BASSO: "più di 100 startup" non confermato nella pagina (tolto); Biren è nel censimento (18 aziende fuori, non
+  circa 20: corretto); pareggio con compilazione del 64 core e velocità di lr10 (aggiunto lr8: 34,3-43,8 e
+  68,5-87,7 milioni di cicli; in minuti di Verilator uguale).
+- Controllato e giusto: tutti i programmi (diff vuoto), tabella §3.2, Fisher, censimento, pareggio, fatti del repo,
+  9 citazioni web.

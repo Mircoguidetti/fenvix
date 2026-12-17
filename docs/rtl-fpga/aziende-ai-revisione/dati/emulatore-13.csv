@@ -1,0 +1,14 @@
+azienda;paese;fase_finanziamento;raccolto_usd_M;dipendenti_circa;emulatore(P/A/F/N/X);quale_emulatore;simulatori_nominati;cocotb;verilator;uvm;citazione;fonte_url;data_fonte
+Etched;USA;n;800;400+;P;ZeBu Server 5 (16 unita) + HAPS;n;0;0;1;Etched deployed 16 units of ZeBu Server 5 for complete Sohu chip emulation;https://www.synopsys.com/blogs/chip-design/bumblebee-moment-ai-silicon.html;n
+SambaNova;USA;n;n;n;A;Palladium/Veloce/ZeBu;n;0;0;1;Depth on Cadence Palladium;https://jobs.abven.com/companies/sambanova-systems-2/jobs/90329119-senior-principal-hardware-emulation-engineer;n
+Fractile;UK;C;720 (serie C);23 (2024);N;nessuno;Verilator, Icarus;1;1;desiderabile;Cocotb (used for all our testbench collateral), Verilator, Icarus Verilog;https://job-boards.eu.greenhouse.io/fractile/jobs/4874020101;n
+Tenstorrent;Canada;n;n;n;A;Palladium/Veloce/ZeBu/HAPS;VCS, Xcelium, Verilator;1;1;1;Palladium, Veloce, ZeBu, HAPS, custom FPGA emulation solutions;https://jobs.entrepreneurs.utoronto.ca/companies/tenstorrent/jobs/51112239-sr-staff-engineer-emulation-validation-lead;n
+Positron;USA;n;n;n;A;Palladium Z1/Z2/Z3 multi-rack;Verdi, SimVision;0;0;n;partizione e compilazione su Palladium multi-rack (parafrasi, pagina tolta);https://builtin.com/job/lead-emulation-engineer/8431701;2026-04
+Olix;UK;Series B (dal censimento);312 (ultimo round);n;F;solo prototipo FPGA;n;1;0;1;modern verification methodologies (e.g. UVM. CocoTB);https://olix.com/careersatolix/digital-design-verification-engineer;n
+Cerebras;USA;quotata;n;n;A;ZeBu/Palladium/Veloce;n;0;0;1;ZeBu/Palladium/Veloce in modo TBA e ICE;https://builtin.com/job/emulation-engineer/3966589;2025-03
+Groq;USA;licenza;n;n;A;n;n;0;0;non richiesto;simulation, emulation and silicon;https://job-boards.greenhouse.io/groq/jobs/6623938003;n
+FuriosaAI;Corea;n;n;n;A;ZeBu, Palladium;n;0;0;1;ZeBu e Palladium per il prossimo NPU;https://furiosa.ai/careers/hardware---senior-emulation-engineer;n
+Taalas;Canada;n;n;25;A;n (potentially);n;0;0;1;emulazione potentially;https://taalas.com/position/digital-design-verification-engineer/;n
+Lightmatter;USA;n;n;n;A;n;Xcelium, ModelSim, Questa, VCS;0;0;1;strong emphasis on emulation;https://job-boards.greenhouse.io/lightmatter/jobs/5026014008;n
+CelestialAI;USA;acquisita (Marvell);n;n;A;Palladium/Protium, ZeBu, Veloce;Xcelium, VCS, Questa;0;0;1;Palladium/Protium, ZeBu, Veloce;https://jobs.engine.xyz/companies/celestial-ai/jobs/58262876-verification-emulation-methodology-engineer;n
+Enfabrica;USA;acquisita (Nvidia);n;77;A;Palladium/ZeBu/Veloce;n;0;0;preferito;correlate stimulus between simulation and emulation;https://builtin.com/job/hardware-emulation-engineer/2722018;n
