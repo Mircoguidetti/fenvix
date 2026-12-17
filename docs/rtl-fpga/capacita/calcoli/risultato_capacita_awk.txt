@@ -1,0 +1,41 @@
+costo 8 FPGA 1.1071
+core: 266 320 400 480; BRAM 504 / 420
+porte/op lr10 x86_per_op_64core 4.09
+porte/op lr10 x86_per_op_grande 4.86
+porte/op lr2 x86_per_op_64core 3.73
+porte/op lr2 x86_per_op_grande 4.42
+carico rocket128 2825 si tetto 2873
+carico grande 2035 si
+carico piccolo 1560 si
+carico gem_piccolo 1902 si tetto 2581
+carico gem_piccolo_no 2092 no
+carico gem_serie 1399 si tetto 1982
+carico gem_serie_no 1710 no
+carico r64 718 si
+carico r64_no 2298 no
+cap r64 C 266 ops8 1380508 porte 5.1-6.7 M core 60
+cap r64 C 320 ops8 1660761 porte 6.2-8.1 M core 72
+cap gem_serie C 266 ops8 2689883 porte 10.0-13.1 M core 117
+cap gem_serie C 320 ops8 3235950 porte 12.1-15.7 M core 141
+cap gem_piccolo C 266 ops8 3656293 porte 13.6-17.8 M core 159
+cap gem_piccolo C 320 ops8 4398548 porte 16.4-21.4 M core 191
+cap rocket128 C 266 ops8 5429904 porte 20.2-26.4 M core 236
+cap rocket128 C 320 ops8 6532215 porte 24.3-31.7 M core 284
+cap tetto gem_serie C 266 ops8 3809738
+cap tetto rocket128 C 266 ops8 5521570
+cap tetto gem_serie C 320 ops8 4583143
+cap tetto rocket128 C 320 ops8 6642491
+quota ripetuta 0.9934
+programma su memoria core: 0.469 (1 URAM dati), 0.319 (2)
+dati 2 G 1: 266 / 320 core
+dati 2 G 2: 319 / 383 core
+dati 2 G 4: 354 / 425 core
+dati 2 G 8: 375 / 450 core
+dati 2 G 64: 395 / 474 core
+dati 1 G 1: 400 / 480 core
+dati 1 G 2: 420 / 504 core
+dati 1 G 4: 420 / 504 core
+dati 1 G 8: 420 / 504 core
+dati 1 G 64: 420 / 504 core
+SoC 1 mld: 31-100 volte; 2 mld: 62-200; ZeBu5: 118-379
+gemmini16 copie 266: 3, porte 0.46-0.60 M

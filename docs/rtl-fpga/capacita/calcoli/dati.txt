@@ -1,0 +1,48 @@
+# Dati per CAPACITA.md. Una riga per voce: nome valore etichetta fonte. Letti da capacita.py e capacita.awk.
+# --- FPGA VU47P (una per FPGA di f2.48xlarge, 8 FPGA)
+fpga 8 RIPORTATO HANDOFF.md §3 (f2.48xlarge, 8 FPGA)
+uram_tutte 960 STIMATO PROGETTO-fase2.md riga 23 (270 Mb / 288 Kb; la guida AMD non da il numero)
+uram_prudenti 800 STIMATO PROGETTO-fase2.md righe 63-66 (Manticore su U200: 800 libere su 960)
+bram36_tutte 2017 STIMATO 70,9 Mb di Block RAM (guida AMD, PROGETTO-fase2.md riga 22) / 36 Kb
+lut_tutte 1304000 RIPORTATO guida AMD, PROGETTO-fase2.md riga 22
+dsp_tutte 9024 RIPORTATO guida AMD, PROGETTO-fase2.md riga 22
+# --- core del motore (contratti/ISA.md v1) e core di Manticore (arXiv 2301.09413 tab. 7)
+p_max 4096 RIPORTATO contratti/ISA.md riga 37 (istruzioni da 64 bit per core)
+bit_istruzione 64 RIPORTATO contratti/ISA.md riga 37
+registri 2048 RIPORTATO contratti/ISA.md riga 34 (16 bit + 1 di riporto)
+kib_uram 32 RIPORTATO contratti/ISA.md riga 35 (16.384 parole da 16 bit)
+manticore_lut 545 RIPORTATO arXiv 2301.09413 tab. 7, un core su U200
+manticore_bram 4 RIPORTATO arXiv 2301.09413 tab. 7
+manticore_dsp 1 RIPORTATO arXiv 2301.09413 tab. 7
+# --- chip compilati (operazioni FNX-IR, core usati per FPGA k, F, esito). ops_dopo_C0 dove scritto.
+# nome operazioni F k esito parole_max istruzioni etichetta fonte
+corsa rocket128 33898 1 12 si 4028 46908 MISURATO lab/rtl-fpga/gemmini/risultati/compilatore-corsa.txt (k piu basso provato)
+corsa grande 32565 1 16 si 0 0 MISURATO docs/rtl-fpga/fase2/NUMERI.md (VCPL dei k provati, risultati/catene-mux.txt)
+corsa piccolo 12477 1 8 si 0 0 MISURATO docs/rtl-fpga/fase2/NUMERI.md
+corsa gem_piccolo 83694 1 44 si 3019 120187 MISURATO lab/rtl-fpga/gemmini/risultati/compilatore-corsa-2.txt
+corsa gem_piccolo_no 83694 1 40 no 0 0 MISURATO lab/rtl-fpga/gemmini/risultati/compilatore-corsa.txt (registri)
+corsa gem_serie 123145 1 88 si 2892 217620 MISURATO lab/rtl-fpga/gemmini/risultati/compilatore-corsa-2.txt
+corsa gem_serie_no 123145 1 72 no 0 0 MISURATO lab/rtl-fpga/gemmini/risultati/compilatore-corsa-2.txt (registri)
+corsa r64 1470854 8 256 si 0 0 MISURATO lab/rtl-fpga/fase2/risultati/sposta-64core-cpp.txt
+corsa r64_no 1470854 8 80 no 0 0 MISURATO lab/rtl-fpga/fase2/risultati/t8-64core-k80.txt (registri)
+# --- 8 FPGA: costo misurato sul Rocket a 64 core (sposta-64core-cpp.txt, numeri/dati.txt)
+r64_somma_fpga 1583657 MISURATO operazioni messe nelle 8 FPGA (copie, catene, letture anticipate)
+r64_fpga_max 203541 MISURATO operazioni della FPGA piu carica
+# --- Rocket: operazioni per core
+r1_prima_c0 35293 MISURATO docs/rtl-fpga/fase1/RISULTATI-fase1.md riga 33
+r64_prima_c0 1517711 MISURATO docs/rtl-fpga/fase1/RISULTATI-fase1.md riga 34
+r1_dopo_c0 32565 MISURATO numeri/dati.txt
+r64_dopo_c0 1470854 MISURATO numeri/dati.txt
+# --- porte: fonti pubbliche
+lr10_porte 20000000 RIPORTATO Parendi arXiv 2403.04714 sez. 6: "sr15 and lr10 have about 20 million gates (excluding SRAMs)"
+lr2_porte 320000 RIPORTATO Parendi sez. 6: "lr2 ... about ... 320 thousand gates"
+lr10_x86 5120000 RIPORTATO Parendi tab. 3 (istruzioni x86 per ciclo)
+lr2_x86 90000 RIPORTATO Parendi tab. 3 (0,09 M)
+lr10_core 97 RIPORTATO Parendi sez. 6 (N x N - 3 con N = 10)
+x86_per_op_64core 1.048 MISURATO NUMERI.md §2 (1.541.605 / 1.470.854)
+x86_per_op_grande 1.244 MISURATO NUMERI.md (40.511 / 32.565)
+# --- confronti
+gemmini_serie_ops_gemmini 85485 MISURATO compilatore-corsa-2.txt (operazioni sotto /gemmini)
+zebu5_porte 3800000000 DICHIARATO Synopsys, scheda ZeBu Server 5 (mar 2023): "Up to 3.8 billion gates, single rack"
+soc_ai_porte_min 1000000000 RIPORTATO Samsung DVCon India 2024 (aziende-ai/FONTI-GREZZE.md riga 58): SoC da 1-2 miliardi di porte
+soc_ai_porte_max 2000000000 RIPORTATO idem
