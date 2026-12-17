@@ -19,6 +19,7 @@
   r64_no: 1470854 operazioni, F 8, k 80, si ferma sui registri: 2298 operazioni per core
   costo delle 8 FPGA (64 core): operazioni messe / operazioni del chip 1.0767, FPGA piu carica / media 1.0282, insieme 1.1071 (MISURATO); in piu del 10.7%
   tetto della memoria di programma a 8 FPGA dal 64 core: 4096 x 718.2 / 1292 = 2277 operazioni del chip per core (STIMATO, lineare)
+  tetto dalle stime dei revisori in NUMERI.md (4.096 x 2296 / istruzioni o parole stimate): 1840-2391 operazioni per core (STIMATO)
 
 ## 3. Porte per operazione FNX-IR (STIMATO: porte di Parendi / operazioni stimate dalle istruzioni x86)
   lr10 con 1.048 x86 per operazione (64core): 4,885,496 operazioni, 4.09 porte per operazione
@@ -26,7 +27,8 @@
   lr2 con 1.048 x86 per operazione (64core): 85,878 operazioni, 3.73 porte per operazione
   lr2 con 1.244 x86 per operazione (grande): 72,347 operazioni, 4.42 porte per operazione
   intervallo usato: 3.73-4.86 porte per operazione
-  conto diretto (lr2 = nostro Rocket grande, 320000 / 32565): 9.83; ma lr2 ha 2.22 volte le istruzioni x86 del nostro Rocket grande, quindi non e lo stesso chip
+  conto diretto (lr2 = nostro Rocket grande, 320000 / 32565): 9.83; ma lr2 ha 2.22 volte le istruzioni x86 del nostro Rocket grande (core piu grande o Verilator diverso: non si sa)
+  se la differenza fosse solo la versione di Verilator: 9.83 porte per operazione, 2.02-2.64 volte l'intervallo; lr10 sarebbe 2,035,312 operazioni
 
 ## 4. Operazioni per core Rocket
   nostro 64 core: 22,982 per core in media; core in piu (64 - 1)/63: 22,830 dopo C0, 23,530 prima di C0; uncore 9,735 dopo C0
@@ -65,8 +67,8 @@
   massimo della tabella a [266, 320] core (tetto C2): 6.64 M operazioni, 32.3 M porte
 
 ## 5b. Carico per core che serve a lr10
-  266 core per FPGA: 1934-2296 operazioni del chip per core (da confrontare con i carichi a 8 FPGA: 718 riesce, 2298 si ferma, tetto C3 2277); 2141-2542 con il costo 1.107 (da confrontare con i carichi a 1 FPGA)
-  320 core per FPGA: 1608-1908 operazioni del chip per core (da confrontare con i carichi a 8 FPGA: 718 riesce, 2298 si ferma, tetto C3 2277); 1780-2113 con il costo 1.107 (da confrontare con i carichi a 1 FPGA)
+  266 core per FPGA: 1934-2296 operazioni del chip per core (da confrontare con i carichi a 8 FPGA: 718 riesce, 2298 si ferma, tetto C3 2277, tetti di NUMERI 1840-2391); 2141-2542 con il costo 1.107 (da confrontare con i carichi a 1 FPGA)
+  320 core per FPGA: 1608-1908 operazioni del chip per core (da confrontare con i carichi a 8 FPGA: 718 riesce, 2298 si ferma, tetto C3 2277, tetti di NUMERI 1840-2391); 1780-2113 con il costo 1.107 (da confrontare con i carichi a 1 FPGA)
 
 ## 6. Memoria di programma condivisibile fra copie uguali (STIMATO)
   core con 1 URAM di dati: programma 32 KiB, dati 32 KiB, registri 4.25 KiB: programma = 46.9% della memoria del core, 50.0% delle URAM
@@ -89,7 +91,7 @@
 ## 7. Confronti
   Gemmini 16x16 + Rocket: 123,145 operazioni (Gemmini 85,485), riesce con k 80 su 1 FPGA: copie per FPGA 266 core: 3, 320 core: 4, 398 core: 4; nelle 8 FPGA 24-32 (a [266, 320])
   Gemmini 16x16 + Rocket in porte: 0.46-0.60 M; solo Gemmini 0.32-0.42 M; parte Gemmini / Rocket a 128 bit 2.52
-  capacita in porte usata per i rapporti: 11.0 M (minimo livello B) - 32.3 M (massimo della tabella)
-  SoC 1 miliardo (Samsung, non IA): 31-91 volte la capacita
-  SoC 2 miliardi (Samsung, non IA): 62-181 volte la capacita
-  ZeBu Server 5 (un rack): 118-345 volte la capacita
+  capacita in porte usata per i rapporti: 11.0 M (minimo livello B) - 28.3 M (tetto C3 a 8 FPGA)
+  SoC 1 miliardo (Samsung, non IA): 35-91 volte la capacita
+  SoC 2 miliardi (Samsung, non IA): 71-181 volte la capacita
+  ZeBu Server 5 (un rack): 134-345 volte la capacita

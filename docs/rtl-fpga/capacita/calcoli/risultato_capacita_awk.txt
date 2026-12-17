@@ -4,7 +4,7 @@ porte/op lr10 x86_per_op_64core 4.09
 porte/op lr10 x86_per_op_grande 4.86
 porte/op lr2 x86_per_op_64core 3.73
 porte/op lr2 x86_per_op_grande 4.42
-conto diretto lr2: 9.83; x86 lr2 / x86 grande 2.22
+conto diretto lr2: 9.83; x86 lr2 / x86 grande 2.22; volte l'intervallo 2.02-2.64; lr10 2035312 operazioni
 carico rocket128 2825 si tetto 2873 (ist/op 1.384, max/media 1.030)
 carico grande 2035 si
 carico piccolo 1560 si
@@ -15,6 +15,7 @@ carico gem_serie_no 1710 no
 carico r64 718 si
 carico r64_no 2298 no
 tetto 8 FPGA dal 64 core 2277
+tetti NUMERI 1840-2391
 core in piu: 22830 dopo C0, 23530 prima; registri 4.25 KiB
 lr10 operazioni 4115756-4885496
 per core: nostri 22982; lr10 42430-50366 (1.85-2.19 volte)
@@ -39,8 +40,8 @@ cap Trocket128 C 398: 1 FPGA 1143264 (4.26-5.56 M porte, 50 core); 8 FPGA 826159
 provato: 5.5-7.1 M porte, 29-35 core lr10
 livello B: 1 FPGA 0.41-0.90 M ops, 1.5-4.4 M porte, 18-39 core; 8 FPGA 2.96-6.53 M ops, 11.0-31.7 M porte, 129-284 core, 59-154 lr10
 tetto max 6.64 M ops, 32.3 M porte
-lr10 serve a 266 core: 1934-2296 (1 FPGA), 2141-2542 (con costo)
-lr10 serve a 320 core: 1608-1908 (1 FPGA), 1780-2113 (con costo)
+lr10 serve a 266 core: 1934-2296 (operazioni del chip per core, 8 FPGA), 2141-2542 (con il costo, per i carichi a 1 FPGA)
+lr10 serve a 320 core: 1608-1908 (operazioni del chip per core, 8 FPGA), 1780-2113 (con il costo, per i carichi a 1 FPGA)
 programma su memoria core: 0.469 (1 URAM dati), 0.319 (2)
 MiB programma: 66.5 su 200.0; 80.0 su 240.0
 quota ripetuta 0.9934 (prima di C0 0.9922); uncore 9735
@@ -58,4 +59,4 @@ gemmini16 copie a 266 core: 3
 gemmini16 copie a 320 core: 4
 gemmini16 copie a 398 core: 4
 gemmini16 porte 0.46-0.60 M, solo Gemmini 0.32-0.42 M, rapporto con rocket128 2.52
-SoC 1 mld: 31-91 volte; 2 mld: 62-181; ZeBu5: 118-345
+SoC 1 mld: 35-91 volte; 2 mld: 71-181; ZeBu5: 134-345

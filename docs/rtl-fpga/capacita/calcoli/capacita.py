@@ -76,6 +76,10 @@ def main():
     tetto8 = v["p_max"] * car["r64"] / v["r64_parole_core_max"]
     w(f"  tetto della memoria di programma a 8 FPGA dal 64 core: {v['p_max']:.0f} x {car['r64']:.1f} / "
       f"{v['r64_parole_core_max']:.0f} = {tetto8:.0f} operazioni del chip per core (STIMATO, lineare)")
+    tn = sorted(v["p_max"] * v["numeri_carico"] / v[x] for x in
+                ("numeri_ist_min", "numeri_ist_max", "numeri_parole_min", "numeri_parole_max"))
+    w(f"  tetto dalle stime dei revisori in NUMERI.md (4.096 x {v['numeri_carico']:.0f} / istruzioni o parole stimate): "
+      f"{tn[0]:.0f}-{tn[-1]:.0f} operazioni per core (STIMATO)")
     # livelli: (nome, carico, base). base 8 = carico gia in operazioni del chip su 8 FPGA (costo dentro);
     # base 1 = carico misurato a 1 FPGA: su 8 FPGA si divide per il costo f8.
     livelli = [
@@ -102,7 +106,10 @@ def main():
     w(f"  intervallo usato: {g_min:.2f}-{g_max:.2f} porte per operazione")
     w(f"  conto diretto (lr2 = nostro Rocket grande, {v['lr2_porte']:.0f} / {v['r1_dopo_c0']:.0f}): "
       f"{v['lr2_porte'] / v['r1_dopo_c0']:.2f}; ma lr2 ha {v['lr2_x86'] / (v['r1_dopo_c0'] * v['x86_per_op_grande']):.2f} "
-      f"volte le istruzioni x86 del nostro Rocket grande, quindi non e lo stesso chip")
+      f"volte le istruzioni x86 del nostro Rocket grande (core piu grande o Verilator diverso: non si sa)")
+    g_alt = v["lr2_porte"] / v["r1_dopo_c0"]
+    w(f"  se la differenza fosse solo la versione di Verilator: {g_alt:.2f} porte per operazione, "
+      f"{g_alt / g_max:.2f}-{g_alt / g_min:.2f} volte l'intervallo; lr10 sarebbe {v['lr10_porte'] / g_alt:,.0f} operazioni")
 
     # 4. core Rocket
     tile = (v["r64_dopo_c0"] - v["r1_dopo_c0"]) / 63
@@ -164,7 +171,8 @@ def main():
         s1 = (lr10_ops[0] / (8 * C), lr10_ops[1] / (8 * C))
         s8 = (s1[0] * f8, s1[1] * f8)
         w(f"  {C} core per FPGA: {s1[0]:.0f}-{s1[1]:.0f} operazioni del chip per core (da confrontare con i carichi a 8 FPGA: "
-          f"718 riesce, {car['r64_no']:.0f} si ferma, tetto C3 {tetto8:.0f}); {s8[0]:.0f}-{s8[1]:.0f} con il costo {f8:.3f} "
+          f"{car['r64']:.0f} riesce, {car['r64_no']:.0f} si ferma, tetto C3 {tetto8:.0f}, tetti di NUMERI {tn[0]:.0f}-{tn[-1]:.0f}); "
+          f"{s8[0]:.0f}-{s8[1]:.0f} con il costo {f8:.3f} "
           f"(da confrontare con i carichi a 1 FPGA)")
 
     # 6. memoria di programma condivisibile
@@ -207,8 +215,8 @@ def main():
     w(f"  Gemmini 16x16 + Rocket in porte: {gs['ops'] * g_min / 1e6:.2f}-{gs['ops'] * g_max / 1e6:.2f} M; "
       f"solo Gemmini {v['gemmini_serie_ops_gemmini'] * g_min / 1e6:.2f}-{v['gemmini_serie_ops_gemmini'] * g_max / 1e6:.2f} M; "
       f"parte Gemmini / Rocket a 128 bit {v['gemmini_serie_ops_gemmini'] / c['rocket128']['ops']:.2f}")
-    pmin, pmax = o8min * g_min, o8tet * g_max
-    w(f"  capacita in porte usata per i rapporti: {pmin / 1e6:.1f} M (minimo livello B) - {pmax / 1e6:.1f} M (massimo della tabella)")
+    pmin, pmax = o8min * g_min, c3[1][3] * g_max   # massimo: tetto C3 a 8 FPGA, il piu fondato per chip grandi
+    w(f"  capacita in porte usata per i rapporti: {pmin / 1e6:.1f} M (minimo livello B) - {pmax / 1e6:.1f} M (tetto C3 a 8 FPGA)")
     for nome, p in (("SoC 1 miliardo (Samsung, non IA)", v["soc_porte_min"]), ("SoC 2 miliardi (Samsung, non IA)", v["soc_porte_max"]),
                     ("ZeBu Server 5 (un rack)", v["zebu5_porte"])):
         w(f"  {nome}: {p / pmax:.0f}-{p / pmin:.0f} volte la capacita")

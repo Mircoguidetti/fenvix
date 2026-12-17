@@ -26,7 +26,8 @@ END {
     printf "porte/op %s %s %.2f\n", P[i], R[j], g
     if (g < gmin) gmin = g; if (g > gmax) gmax = g
   }
-  printf "conto diretto lr2: %.2f; x86 lr2 / x86 grande %.2f\n", v["lr2_porte"]/v["r1_dopo_c0"], v["lr2_x86"]/(v["r1_dopo_c0"]*v["x86_per_op_grande"])
+  ga = v["lr2_porte"]/v["r1_dopo_c0"]
+  printf "conto diretto lr2: %.2f; x86 lr2 / x86 grande %.2f; volte l'intervallo %.2f-%.2f; lr10 %.0f operazioni\n", ga, v["lr2_x86"]/(v["r1_dopo_c0"]*v["x86_per_op_grande"]), ga/gmax, ga/gmin, v["lr10_porte"]/ga
   for (i = 1; i <= n; i++) {
     x = nomi[i]; carico[x] = ops[x] / (F[x] * k[x])
     printf "carico %s %.0f %s", x, carico[x], ok[x]
@@ -38,6 +39,10 @@ END {
   # tetto a 8 FPGA dal 64 core: parole del core piu pieno per operazione del chip per core
   t8 = v["p_max"] / (v["r64_parole_core_max"] * (F["r64"] * k["r64"]) / ops["r64"])
   printf "tetto 8 FPGA dal 64 core %.0f\n", t8
+  nmin = 1e9; nmax = 0
+  split("numeri_ist_min numeri_ist_max numeri_parole_min numeri_parole_max", Q, " ")
+  for (i = 1; i <= 4; i++) { t = v["numeri_carico"] / (v[Q[i]] / v["p_max"]); if (t < nmin) nmin = t; if (t > nmax) nmax = t }
+  printf "tetti NUMERI %.0f-%.0f\n", nmin, nmax
   printf "core in piu: %.0f dopo C0, %.0f prima; registri %.2f KiB\n", (v["r64_dopo_c0"]-v["r1_dopo_c0"])/63, (v["r64_prima_c0"]-v["r1_prima_c0"])/63, v["registri"]*17/8192
   printf "lr10 operazioni %.0f-%.0f\n", v["lr10_x86"]/v["x86_per_op_grande"], v["lr10_x86"]/v["x86_per_op_64core"]
   ulr = v["lr10_x86"] / v["x86_per_op_grande"]; ulr2 = v["lr10_x86"] / v["x86_per_op_64core"]
@@ -63,7 +68,7 @@ END {
   printf "provato: %.1f-%.1f M porte, %.0f-%.0f core lr10\n", r64*gmin/1e6, r64*gmax/1e6, r64*v["lr10_core"]/ulr2, r64*v["lr10_core"]/ulr
   printf "livello B: 1 FPGA %.2f-%.2f M ops, %.1f-%.1f M porte, %.0f-%.0f core; 8 FPGA %.2f-%.2f M ops, %.1f-%.1f M porte, %.0f-%.0f core, %.0f-%.0f lr10\n", bmin1/1e6, bmax1/1e6, bmin1*gmin/1e6, bmax1*gmax/1e6, bmin1/pc, bmax1/pc, bmin8/1e6, bmax8/1e6, bmin8*gmin/1e6, bmax8*gmax/1e6, bmin8/pc, bmax8/pc, bmin8*v["lr10_core"]/ulr2, bmax8*v["lr10_core"]/ulr
   printf "tetto max %.2f M ops, %.1f M porte\n", tmax8/1e6, tmax8*gmax/1e6
-  for (j = 1; j <= nc; j++) if (cc[j] != 398) printf "lr10 serve a %d core: %.0f-%.0f (1 FPGA), %.0f-%.0f (con costo)\n", cc[j], ulr/(Fn*cc[j]), ulr2/(Fn*cc[j]), ulr*f8/(Fn*cc[j]), ulr2*f8/(Fn*cc[j])
+  for (j = 1; j <= nc; j++) if (cc[j] != 398) printf "lr10 serve a %d core: %.0f-%.0f (operazioni del chip per core, 8 FPGA), %.0f-%.0f (con il costo, per i carichi a 1 FPGA)\n", cc[j], ulr/(Fn*cc[j]), ulr2/(Fn*cc[j]), ulr*f8/(Fn*cc[j]), ulr2*f8/(Fn*cc[j])
   # memoria di programma
   kp = v["p_max"] * v["bit_istruzione"] / 8192; kr = v["registri"] * 17 / 8192
   printf "programma su memoria core: %.3f (1 URAM dati), %.3f (2)\n", kp/(kp+v["kib_uram"]+kr), kp/(kp+2*v["kib_uram"]+kr)
@@ -79,6 +84,7 @@ END {
   }
   for (j = 1; j <= nc; j++) printf "gemmini16 copie a %d core: %d\n", cc[j], fl(cc[j]/k["gem_serie"])
   printf "gemmini16 porte %.2f-%.2f M, solo Gemmini %.2f-%.2f M, rapporto con rocket128 %.2f\n", ops["gem_serie"]*gmin/1e6, ops["gem_serie"]*gmax/1e6, v["gemmini_serie_ops_gemmini"]*gmin/1e6, v["gemmini_serie_ops_gemmini"]*gmax/1e6, v["gemmini_serie_ops_gemmini"]/ops["rocket128"]
-  cmin = bmin8 * gmin; cmax = tmax8 * gmax
+  cg = 0; for (j = 1; j <= nc; j++) if (cc[j] != 398 && cc[j] > cg) cg = cc[j]
+  cmin = bmin8 * gmin; cmax = Fn * cg * t8 * gmax
   printf "SoC 1 mld: %.0f-%.0f volte; 2 mld: %.0f-%.0f; ZeBu5: %.0f-%.0f\n", v["soc_porte_min"]/cmax, v["soc_porte_min"]/cmin, v["soc_porte_max"]/cmax, v["soc_porte_max"]/cmin, v["zebu5_porte"]/cmax, v["zebu5_porte"]/cmin
 }

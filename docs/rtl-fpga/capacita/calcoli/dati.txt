@@ -3,7 +3,7 @@
 fpga 8 RIPORTATO HANDOFF.md §3 (f2.48xlarge, 8 FPGA)
 uram_tutte 960 STIMATO PROGETTO-fase2.md riga 23 (270 Mb / 288 Kb; la guida AMD non da il numero)
 uram_prudenti 800 STIMATO PROGETTO-fase2.md righe 63-66 (Manticore su U200: 800 libere su 960)
-bram36_tutte 2017 STIMATO 70,9 Mb di Block RAM (guida AMD, PROGETTO-fase2.md riga 22) / 36 Kb
+bram36_tutte 2016 STIMATO 70,9 Mb di Block RAM (guida AMD, PROGETTO-fase2.md riga 22) / 36 Kb
 lut_tutte 1304000 RIPORTATO guida AMD, PROGETTO-fase2.md riga 22
 dsp_tutte 9024 RIPORTATO guida AMD, PROGETTO-fase2.md riga 22
 # --- core del motore (contratti/ISA.md v1) e core di Manticore (arXiv 2301.09413 tab. 7)
@@ -33,6 +33,12 @@ corsa r64_no 1470854 8 80 no 0 0 MISURATO lab/rtl-fpga/fase2/risultati/t8-64core
 r64_somma_fpga 1583657 MISURATO operazioni messe nelle 8 FPGA (copie, catene, letture anticipate)
 r64_fpga_max 203541 MISURATO operazioni della FPGA piu carica
 r64_parole_core_max 1292 MISURATO fase2/risultati/catene-mux.txt riga 75 (64 core F 8 k 256 con le catene, prima dello spostamento: istruzioni del core piu pieno, FPGA 1; massimo delle righe 74-81)
+# --- stime dei revisori in NUMERI.md righe 98-100 (prima delle catene, non misurate), al carico di lr10 (2.296 operazioni per core)
+numeri_carico 2296 RIPORTATO fase2/NUMERI.md righe 98-100 (2.296 operazioni per core)
+numeri_ist_min 4290 RIPORTATO NUMERI.md riga 99 (istruzioni sul core piu carico a 256-266 core per FPGA, stima)
+numeri_ist_max 5112 RIPORTATO NUMERI.md riga 99
+numeri_parole_min 3934 RIPORTATO NUMERI.md riga 100 (parole a 2.296 operazioni per core, stima)
+numeri_parole_max 4070 RIPORTATO NUMERI.md riga 100
 # --- Rocket: operazioni per core
 r1_prima_c0 35293 MISURATO docs/rtl-fpga/fase1/RISULTATI-fase1.md riga 33
 r64_prima_c0 1517711 MISURATO docs/rtl-fpga/fase1/RISULTATI-fase1.md riga 34
