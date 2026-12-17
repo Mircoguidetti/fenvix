@@ -1,11 +1,11 @@
 ## 1. Core per FPGA (STIMATO dalle risorse)
-  800 URAM (prudente), 1 URAM di dati + 1 di istruzioni: 400 core
-  800 URAM (prudente), 2 URAM di dati + 1 di istruzioni: 266 core
-  960 URAM (tetto), 1 URAM di dati + 1 di istruzioni: 480 core
-  960 URAM (tetto), 2 URAM di dati + 1 di istruzioni: 320 core
+  800 URAM (prudente), 1 URAM di dati + 1 di programma: 400 core
+  800 URAM (prudente), 2 URAM di dati + 1 di programma: 266 core
+  960 URAM (tetto), 1 URAM di dati + 1 di programma: 480 core
+  960 URAM (tetto), 2 URAM di dati + 1 di programma: 320 core
   BRAM: 504 core (tutte), 420 core (stessa quota prudente delle URAM, 800/960)
   LUT: 2392 core; DSP: 9024 core
-  casi usati: [266, 320, 398] (266 e 320 con 2+1 URAM, 398 dei conti del piano)
+  casi usati: [266, 320, 398]
 
 ## 2. Carico per core (operazioni FNX-IR / core usati), MISURATO dalle corse salvate
   rocket128: 33898 operazioni, F 1, k 12, riesce: 2825 operazioni per core; istruzioni per operazione 1.384, parole max / media 1.030, tetto della memoria di programma 2873 operazioni per core (STIMATO)
@@ -13,11 +13,11 @@
   piccolo: 12477 operazioni, F 1, k 8, riesce: 1560 operazioni per core
   gem_piccolo: 83694 operazioni, F 1, k 44, riesce: 1902 operazioni per core; istruzioni per operazione 1.436, parole max / media 1.105, tetto della memoria di programma 2581 operazioni per core (STIMATO)
   gem_piccolo_no: 83694 operazioni, F 1, k 40, si ferma sui registri: 2092 operazioni per core
-  gem_serie: 123145 operazioni, F 1, k 88, riesce: 1399 operazioni per core; istruzioni per operazione 1.767, parole max / media 1.169, tetto della memoria di programma 1982 operazioni per core (STIMATO)
+  gem_serie: 123145 operazioni, F 1, k 80, riesce: 1539 operazioni per core; istruzioni per operazione 1.763, parole max / media 1.088, tetto della memoria di programma 2137 operazioni per core (STIMATO)
   gem_serie_no: 123145 operazioni, F 1, k 72, si ferma sui registri: 1710 operazioni per core
   r64: 1470854 operazioni, F 8, k 256, riesce: 718 operazioni per core
   r64_no: 1470854 operazioni, F 8, k 80, si ferma sui registri: 2298 operazioni per core
-  costo delle 8 FPGA (64 core): operazioni messe / operazioni del chip 1.0767, FPGA piu carica / media 1.0282, insieme 1.1071 (MISURATO)
+  costo delle 8 FPGA (64 core): operazioni messe / operazioni del chip 1.0767, FPGA piu carica / media 1.0282, insieme 1.1071 (MISURATO); in piu del 10.7%
 
 ## 3. Porte per operazione FNX-IR (STIMATO: porte di Parendi / operazioni stimate dalle istruzioni x86)
   lr10 con 1.048 x86 per operazione (64core): 4,885,496 operazioni, 4.09 porte per operazione
@@ -25,33 +25,39 @@
   lr2 con 1.048 x86 per operazione (64core): 85,878 operazioni, 3.73 porte per operazione
   lr2 con 1.244 x86 per operazione (grande): 72,347 operazioni, 4.42 porte per operazione
   intervallo usato: 3.73-4.86 porte per operazione
-  conto ingenuo (lr2 = nostro Rocket grande, 320000 / 32565): 9.83; ma lr2 ha 2.22 volte le istruzioni x86 del nostro Rocket grande, quindi non e lo stesso chip
+  conto diretto (lr2 = nostro Rocket grande, 320000 / 32565): 9.83; ma lr2 ha 2.22 volte le istruzioni x86 del nostro Rocket grande, quindi non e lo stesso chip
 
 ## 4. Operazioni per core Rocket
-  nostro 64 core: 22,982 per core in media; core in piu (64 - 1)/63: 22,830 dopo C0, 23,530 prima di C0
-  lr10 (con la rete a maglia): 4,115,756-4,885,496 operazioni, 42,430-50,366 per core
+  nostro 64 core: 22,982 per core in media; core in piu (64 - 1)/63: 22,830 dopo C0, 23,530 prima di C0; uncore 9,735 dopo C0
+  lr10: 4,115,756-4,885,496 operazioni, 42,430-50,366 per core (1.85-2.19 volte i nostri)
 
-## 5. Capacita (STIMATO, salvo la riga A a 256 core che e MISURATA)
-  livello | core/FPGA | carico | ops 1 FPGA | ops 8 FPGA | porte 8 FPGA (min-max) | core nostri | core lr10
-  A provato su 8 FPGA (64 core, k 256) | 266 | 718 | 191,039 | 1,380,508 | 5.1-6.7 M | 60 | 27-33
-  A provato su 8 FPGA (64 core, k 256) | 320 | 718 | 229,821 | 1,660,761 | 6.2-8.1 M | 72 | 33-39
-  A provato su 8 FPGA (64 core, k 256) | 398 | 718 | 285,840 | 2,065,572 | 7.7-10.0 M | 90 | 41-49
-  B1 oggi, chip piu difficile (Gemmini 16x16, k 88) | 266 | 1399 | 372,234 | 2,689,883 | 10.0-13.1 M | 117 | 53-63
-  B1 oggi, chip piu difficile (Gemmini 16x16, k 88) | 320 | 1399 | 447,800 | 3,235,950 | 12.1-15.7 M | 141 | 64-76
-  B1 oggi, chip piu difficile (Gemmini 16x16, k 88) | 398 | 1399 | 556,951 | 4,024,712 | 15.0-19.6 M | 175 | 80-95
-  B2 oggi, Gemmini 8x8 (k 44) | 266 | 1902 | 505,968 | 3,656,293 | 13.6-17.8 M | 159 | 73-86
-  B2 oggi, Gemmini 8x8 (k 44) | 320 | 1902 | 608,684 | 4,398,548 | 16.4-21.4 M | 191 | 87-104
-  B2 oggi, Gemmini 8x8 (k 44) | 398 | 1902 | 757,050 | 5,470,693 | 20.4-26.6 M | 238 | 109-129
-  B3 oggi, Rocket grande bus 128 (k 12) | 266 | 2825 | 751,406 | 5,429,904 | 20.2-26.4 M | 236 | 108-128
-  B3 oggi, Rocket grande bus 128 (k 12) | 320 | 2825 | 903,947 | 6,532,215 | 24.3-31.7 M | 284 | 130-154
-  B3 oggi, Rocket grande bus 128 (k 12) | 398 | 2825 | 1,124,284 | 8,124,442 | 30.3-39.5 M | 354 | 161-191
-  C1 tetto programma, Gemmini 16x16 | 266 | 1982 | 527,202 | 3,809,738 | 14.2-18.5 M | 166 | 76-90
-  C1 tetto programma, Gemmini 16x16 | 320 | 1982 | 634,228 | 4,583,143 | 17.1-22.3 M | 199 | 91-108
-  C1 tetto programma, Gemmini 16x16 | 398 | 1982 | 788,822 | 5,700,284 | 21.2-27.7 M | 248 | 113-134
-  C2 tetto programma, Rocket bus 128 | 266 | 2873 | 764,091 | 5,521,570 | 20.6-26.8 M | 240 | 110-130
-  C2 tetto programma, Rocket bus 128 | 320 | 2873 | 919,207 | 6,642,491 | 24.8-32.3 M | 289 | 132-157
-  C2 tetto programma, Rocket bus 128 | 398 | 2873 | 1,143,264 | 8,261,598 | 30.8-40.1 M | 359 | 164-195
-  riga A a 256 core per FPGA (misurata): 1,470,854 operazioni, 64 core Rocket, 5.5-7.1 M porte
+## 5. Capacita (STIMATO; la riga A a 256 core e MISURATA)
+  livello | core/FPGA | carico | ops 1 FPGA | porte 1 FPGA | core nostri 1 FPGA | ops 8 FPGA | porte 8 FPGA | core nostri 8 | core lr10 8
+  A provato su 8 FPGA (64 core, k 256) | 266 | 718 | 191,039 | 0.71-0.93 M | 8 | 1,380,508 | 5.1-6.7 M | 60 | 27-33
+  A provato su 8 FPGA (64 core, k 256) | 320 | 718 | 229,821 | 0.86-1.12 M | 10 | 1,660,761 | 6.2-8.1 M | 72 | 33-39
+  A provato su 8 FPGA (64 core, k 256) | 398 | 718 | 285,840 | 1.07-1.39 M | 12 | 2,065,572 | 7.7-10.0 M | 90 | 41-49
+  B1 oggi, Gemmini 16x16 (k 80) | 266 | 1539 | 409,457 | 1.53-1.99 M | 18 | 2,958,871 | 11.0-14.4 M | 129 | 59-70
+  B1 oggi, Gemmini 16x16 (k 80) | 320 | 1539 | 492,580 | 1.84-2.39 M | 21 | 3,559,545 | 13.3-17.3 M | 155 | 71-84
+  B1 oggi, Gemmini 16x16 (k 80) | 398 | 1539 | 612,646 | 2.28-2.98 M | 27 | 4,427,184 | 16.5-21.5 M | 193 | 88-104
+  B2 oggi, Gemmini 8x8 (k 44) | 266 | 1902 | 505,968 | 1.89-2.46 M | 22 | 3,656,293 | 13.6-17.8 M | 159 | 73-86
+  B2 oggi, Gemmini 8x8 (k 44) | 320 | 1902 | 608,684 | 2.27-2.96 M | 26 | 4,398,548 | 16.4-21.4 M | 191 | 87-104
+  B2 oggi, Gemmini 8x8 (k 44) | 398 | 1902 | 757,050 | 2.82-3.68 M | 33 | 5,470,693 | 20.4-26.6 M | 238 | 109-129
+  B3 oggi, Rocket grande bus 128 (k 12) | 266 | 2825 | 751,406 | 2.80-3.65 M | 33 | 5,429,904 | 20.2-26.4 M | 236 | 108-128
+  B3 oggi, Rocket grande bus 128 (k 12) | 320 | 2825 | 903,947 | 3.37-4.39 M | 39 | 6,532,215 | 24.3-31.7 M | 284 | 130-154
+  B3 oggi, Rocket grande bus 128 (k 12) | 398 | 2825 | 1,124,284 | 4.19-5.46 M | 49 | 8,124,442 | 30.3-39.5 M | 354 | 161-191
+  C1 tetto programma, Gemmini 16x16 | 266 | 2137 | 568,328 | 2.12-2.76 M | 25 | 4,106,926 | 15.3-20.0 M | 179 | 82-97
+  C1 tetto programma, Gemmini 16x16 | 320 | 2137 | 683,703 | 2.55-3.32 M | 30 | 4,940,662 | 18.4-24.0 M | 215 | 98-116
+  C1 tetto programma, Gemmini 16x16 | 398 | 2137 | 850,356 | 3.17-4.13 M | 37 | 6,144,949 | 22.9-29.9 M | 267 | 122-145
+  C2 tetto programma, Rocket bus 128 | 266 | 2873 | 764,091 | 2.85-3.71 M | 33 | 5,521,570 | 20.6-26.8 M | 240 | 110-130
+  C2 tetto programma, Rocket bus 128 | 320 | 2873 | 919,207 | 3.43-4.47 M | 40 | 6,642,491 | 24.8-32.3 M | 289 | 132-157
+  C2 tetto programma, Rocket bus 128 | 398 | 2873 | 1,143,264 | 4.26-5.56 M | 50 | 8,261,598 | 30.8-40.1 M | 359 | 164-195
+  riga A a 256 core per FPGA (MISURATA): 1,470,854 operazioni, 64 core Rocket, 5.5-7.1 M porte, 29-35 core lr10
+  riassunto livello B a [266, 320] core: 1 FPGA 0.41-0.90 M operazioni, 1.5-4.4 M porte, 18-39 core nostri; 8 FPGA 2.96-6.53 M operazioni, 11.0-31.7 M porte, 129-284 core nostri, 59-154 core lr10
+  massimo con il tetto del programma a [266, 320] core: 6.64 M operazioni, 32.3 M porte
+
+## 5b. Carico per core che serve a lr10
+  266 core per FPGA: 1934-2296 senza il costo delle 8 FPGA, 2141-2542 con il costo 1.107 (da confrontare con i carichi a 1 FPGA)
+  320 core per FPGA: 1608-1908 senza il costo delle 8 FPGA, 1780-2113 con il costo 1.107 (da confrontare con i carichi a 1 FPGA)
 
 ## 6. Memoria di programma condivisibile fra copie uguali (STIMATO)
   core con 1 URAM di dati: programma 32 KiB, dati 32 KiB, registri 4.25 KiB: programma = 46.9% della memoria del core, 50.0% delle URAM
@@ -59,23 +65,22 @@
   parte ripetuta del 64 core (64 copie del core): 99.3% dopo C0, 99.2% prima di C0
   266 core per FPGA (800 URAM): programma in tutto 66.5 MiB su 200.0 MiB di URAM nelle 8 FPGA
   320 core per FPGA (960 URAM): programma in tutto 80.0 MiB su 240.0 MiB di URAM nelle 8 FPGA
-  copie G che condividono un programma, quota ripetuta s; URAM per core = dati + (1 - s) + s / G
-    dati 2, G 1: 3.000 URAM per core -> 266 core (800) / 320 (960); con il tetto BRAM 266 / 320
-    dati 2, G 2: 2.503 URAM per core -> 319 core (800) / 383 (960); con il tetto BRAM 319 / 383
-    dati 2, G 4: 2.255 URAM per core -> 354 core (800) / 425 (960); con il tetto BRAM 354 / 425
-    dati 2, G 8: 2.131 URAM per core -> 375 core (800) / 450 (960); con il tetto BRAM 375 / 450
-    dati 2, G 64: 2.022 URAM per core -> 395 core (800) / 474 (960); con il tetto BRAM 395 / 474
-    dati 1, G 1: 2.000 URAM per core -> 400 core (800) / 480 (960); con il tetto BRAM 400 / 480
-    dati 1, G 2: 1.503 URAM per core -> 532 core (800) / 638 (960); con il tetto BRAM 420 / 504
-    dati 1, G 4: 1.255 URAM per core -> 637 core (800) / 764 (960); con il tetto BRAM 420 / 504
-    dati 1, G 8: 1.131 URAM per core -> 707 core (800) / 848 (960); con il tetto BRAM 420 / 504
-    dati 1, G 64: 1.022 URAM per core -> 782 core (800) / 939 (960); con il tetto BRAM 420 / 504
+  URAM per core = dati + (1 - s) + s / G; vale solo per chip fatti di copie uguali (s del 64 core)
+    dati 2, G 1: 3.000 URAM per core -> 266 core (800) / 320 (960) con il tetto BRAM; guadagno +0% / +0%
+    dati 2, G 2: 2.503 URAM per core -> 319 core (800) / 383 (960) con il tetto BRAM; guadagno +20% / +20%
+    dati 2, G 4: 2.255 URAM per core -> 354 core (800) / 425 (960) con il tetto BRAM; guadagno +33% / +33%
+    dati 2, G 8: 2.131 URAM per core -> 375 core (800) / 450 (960) con il tetto BRAM; guadagno +41% / +41%
+    dati 2, G 64: 2.022 URAM per core -> 395 core (800) / 474 (960) con il tetto BRAM; guadagno +48% / +48%
+    dati 1, G 1: 2.000 URAM per core -> 400 core (800) / 480 (960) con il tetto BRAM; guadagno +0% / +0%
+    dati 1, G 2: 1.503 URAM per core -> 420 core (800) / 504 (960) con il tetto BRAM; guadagno +5% / +5%
+    dati 1, G 4: 1.255 URAM per core -> 420 core (800) / 504 (960) con il tetto BRAM; guadagno +5% / +5%
+    dati 1, G 8: 1.131 URAM per core -> 420 core (800) / 504 (960) con il tetto BRAM; guadagno +5% / +5%
+    dati 1, G 64: 1.022 URAM per core -> 420 core (800) / 504 (960) con il tetto BRAM; guadagno +5% / +5%
 
 ## 7. Confronti
-  Gemmini 16x16 + Rocket: 123,145 operazioni (Gemmini 85,485), riesce con k 88 su 1 FPGA: copie in una FPGA con 266 core 3, con 320 3, con 398 4; in 8 FPGA 24-32 (ognuna dentro una FPGA)
-  Gemmini 16x16 + Rocket in porte: 0.46-0.60 M; solo Gemmini 0.32-0.42 M
-  capacita in porte (266-320 core per FPGA): livello B 10.0-31.7 M, massimo con il tetto del programma 32.3 M
-  lr10: 20 M porte; carico per core per lr10 a 266 / 320 core: 1934-2296 / 1608-1908 operazioni
-  SoC IA 1 miliardo: 31-100 volte la capacita (dal massimo al minimo del livello B)
-  SoC IA 2 miliardi: 62-200 volte la capacita (dal massimo al minimo del livello B)
-  ZeBu Server 5 (un rack): 118-379 volte la capacita (dal massimo al minimo del livello B)
+  Gemmini 16x16 + Rocket: 123,145 operazioni (Gemmini 85,485), riesce con k 80 su 1 FPGA: copie per FPGA 266 core: 3, 320 core: 4, 398 core: 4; nelle 8 FPGA 24-32 (a [266, 320])
+  Gemmini 16x16 + Rocket in porte: 0.46-0.60 M; solo Gemmini 0.32-0.42 M; parte Gemmini / Rocket a 128 bit 2.52
+  capacita in porte usata per i rapporti: 11.0 M (minimo livello B) - 32.3 M (tetto del programma)
+  SoC 1 miliardo (Samsung, non IA): 31-91 volte la capacita
+  SoC 2 miliardi (Samsung, non IA): 62-181 volte la capacita
+  ZeBu Server 5 (un rack): 118-345 volte la capacita
