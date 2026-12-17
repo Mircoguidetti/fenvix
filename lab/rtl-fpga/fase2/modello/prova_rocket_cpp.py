@@ -12,6 +12,7 @@ Ingressi: solo `reset`, alto nei cicli [0, 20) e [N/2, N/2 + 20) come il banco d
 Uso: venv/python modello/prova_rocket_cpp.py FILE.fnx --cicli 24000 [--cicli-rif 300] [--k K] [--controllo]
 """
 import argparse
+import gc
 import os
 import subprocess
 import sys
@@ -128,6 +129,10 @@ def main():
         hash_c = [ln.split()[1] for ln in righe if not ln.startswith('stato ')]
         foto = {bytes.fromhex(ln.split()[2]).decode('utf-8', 'surrogatepass') if ln.split()[2] != '-' else '': ln.split()[3:]
                 for ln in righe if ln.startswith('stato ')}
+        del m1, m2, doc, prog, info          # memoria (64 core: i due interpreti non stanno con la compilazione viva)
+        if a.F == 1:
+            del W
+        gc.collect()
         rif = interprete.Interprete(f)
         rif0 = interprete.Interprete(f0) if f0 is not f else None
         x = time.time()

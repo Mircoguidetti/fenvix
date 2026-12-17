@@ -1,0 +1,31 @@
+# T6: cosa ferma le FPGA (analisi/attese.py) e un prototipo di calendario ripetuto (analisi/calendario_ripetuto_prova.py), 17/12/2026, MISURATO
+
+Nota (17/12, dopo la review): la sezione del 64 core qui sotto è della versione di attese.py di prima, che non contava come attesa il ritardo del primo nodo della catena (non rifatta sul 64 core, corsa di 36 minuti; sul Rocket grande F 8 k 8 la FPGA più lenta passa da 1.120 a 1.121 cicli persi).
+## Rocket a 64 core, F = 8, k 256 per FPGA, con le catene ad albero
+# /tmp/c0/64/rocket.fnx (sha cc58e7341675cf68), F 8, k 256 per FPGA, catene sì
+VCPL 3394, per FPGA [2580, 2583, 2550, 3394, 2657, 2612, 2734, 2521]; 2165 s
+FPGA più lenta: VCPL 3394, ultimo nodo xinvio nel core 1 al ciclo 3380; catena di 80 nodi; cicli persi in attesa 2187 per tipo {'xinvio': 144, 'op': 1865, 'invio': 178}; passi {('attesa', 'invio'): 1, ('attesa', 'op'): 34, ('attesa', 'xinvio'): 1, ('dipendenza', 'invio'): 7, ('dipendenza', 'op'): 36, ('inizio', 'op'): 1}; core toccati 8, i più presenti [(255, 16, 1225), (13, 15, 1171), (118, 13, 1059), (122, 12, 1059), (31, 10, 1067)] (core, nodi sulla catena, nodi del core)
+    attesa 970 cicli: op nel core 31 al ciclo 1895 (predecessore op nel core 31 al ciclo 911)
+    attesa 178 cicli: invio nel core 255 al ciclo 2581 (predecessore op nel core 255 al ciclo 2389, destinazione 1)
+    attesa 144 cicli: xinvio nel core 1 al ciclo 3380 (predecessore op nel core 1 al ciclo 3222, destinazione 677)
+    attesa 140 cicli: op nel core 118 al ciclo 210 (predecessore invio nel core 138 al ciclo 28)
+    attesa 70 cicli: op nel core 1 al ciclo 2669 (predecessore invio nel core 255 al ciclo 2581)
+    attesa 70 cicli: op nel core 255 al ciclo 2389 (predecessore op nel core 255 al ciclo 2305)
+    attesa 65 cicli: op nel core 1 al ciclo 3222 (predecessore op nel core 1 al ciclo 3143)
+    attesa 65 cicli: op nel core 1 al ciclo 3143 (predecessore op nel core 1 al ciclo 3064)
+FPGA più veloce: VCPL 2521, ultimo nodo xinvio nel core 166 al ciclo 2507; catena di 52 nodi; cicli persi in attesa 1643 per tipo {'xinvio': 14, 'op': 1629}; passi {('attesa', 'op'): 12, ('attesa', 'xinvio'): 1, ('dipendenza', 'invio'): 9, ('dipendenza', 'op'): 29, ('inizio', 'op'): 1}; core toccati 6, i più presenti [(24, 19, 984), (23, 10, 1075), (255, 8, 961), (241, 7, 1028), (166, 6, 999)] (core, nodi sulla catena, nodi del core)
+    attesa 881 cicli: op nel core 255 al ciclo 1993 (predecessore invio nel core 241 al ciclo 1083)
+    attesa 430 cicli: op nel core 23 al ciclo 492 (predecessore op nel core 23 al ciclo 48)
+    attesa 231 cicli: op nel core 23 al ciclo 737 (predecessore op nel core 23 al ciclo 492)
+    attesa 29 cicli: op nel core 23 al ciclo 780 (predecessore op nel core 23 al ciclo 737)
+    attesa 26 cicli: op nel core 255 al ciclo 2033 (predecessore op nel core 255 al ciclo 1993)
+    attesa 14 cicli: xinvio nel core 166 al ciclo 2507 (predecessore op nel core 166 al ciclo 2479, destinazione 376)
+    attesa 13 cicli: op nel core 23 al ciclo 48 (predecessore op nel core 23 al ciclo 21)
+    attesa 6 cicli: op nel core 255 al ciclo 2053 (predecessore op nel core 255 al ciclo 2033)
+uscita 0
+
+## Prototipo del calendario ripetuto (8 giri), prima/dopo per ogni calendario
+Rocket grande F 8 k 8: VCPL 2427 -> 2427; per FPGA (2043, 2037), (1361, 1215), (2427, 2427), (2375, 2375), (1217, 1212), (1459, 1401), (1216, 1216), (1066, 1066)
+Rocket grande F 1 k 128: 1465 -> 1458
+Rocket piccolo F 1 k 64: 1232 -> 1230
+Prima prova (priorità dal tempo realizzato con l'ordine dei core): 0 nodi spostati, stesso calendario (la misura rifà l'ordine di prima). Variante non salvata: non riproducibile da un programma del repo.

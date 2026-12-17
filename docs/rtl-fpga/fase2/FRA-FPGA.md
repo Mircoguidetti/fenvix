@@ -271,7 +271,24 @@ F = 1: nessun cambio di comportamento (X1 non si applica; `esporta` vuoto). Tutt
   memoria sia con 8 GB sia con 11,5 GB (macchina libera). Solo F = 8 si compila (VCPL 4.193, §7).
 - Piano B per F = 1, 2, 4 (non necessario per il traguardo, che usa 8 FPGA): meno core per FPGA (k 128 o 64), o
   KaHyPar con una configurazione che usa meno memoria. Si fa solo se serve un confronto fra numeri di FPGA.
-- Resta da fare in T6: la corsa del 64 core a F = 8 nel modello C++ (memoria e durata).
+- **Corsa del 64 core a F = 8 nel modello C++ (17/12, MISURATO, `risultati/catene-mux.txt` in fondo):** con le catene
+  ad albero, k 256 per FPGA (2.048 core), VCPL 3.394, 2.212.748 istruzioni per Vcycle. 2 Vcycle uguali fra
+  `modello_rif` e modello C++; 300 cicli con `corri` uguali all'interprete della fase 1 a ogni ciclo (sha256 di
+  uscite, registri e memorie), e il FNX-IR con le letture anticipate uguale all'originale a ogni ciclo (finestra
+  corta: reset alto in [0, 20) e [150, 170), programma di prova non controllato). `corri` 6,0
+  Vcycle/s con l'hash, 9,1 senza; compilazione 2.058 s; corsa intera 2.474 s con `ulimit -v` 13 GB. Memoria: la prima
+  corsa si è fermata (MemoryError) alla costruzione dell'interprete con compilazione e `modello_rif` ancora vivi;
+  `prova_rocket_cpp.py` ora li libera prima. Il picco non è stato misurato con uno strumento (RSS visto a mano fino
+  a 6,6 GB durante la compilazione).
+- **Cosa ferma le FPGA dopo le catene (17/12, MISURATO, `analisi/attese.py`, `risultati/attese.txt`):** sulla catena
+  di nodi che decide il VCPL, la FPGA più lenta (3.394) perde 2.187 cicli in attesa (1.865 di operazioni che
+  aspettano un core occupato da altro lavoro, 178 di un invio, 144 dello scambio finale); la più veloce (2.521) ne
+  perde 1.643 (versione di `attese.py` che non contava il ritardo del primo nodo della catena, 1 ciclo su 1.121 sul
+  Rocket grande; il 64 core non è stato rifatto). Le dipendenze vere pesano circa un terzo. È il caso della voce C di `COMPILATORE.md` §5 (calendario a
+  lista lontano dal cammino critico). Un primo prototipo (priorità rifatte dai cicli persi sulla catena, 8 giri,
+  `analisi/calendario_ripetuto_prova.py`) guadagna poco: Rocket grande F = 8 k 8 da 2.427 a 2.427 (singole FPGA fino
+  a −11%), F = 1 da 1.465 a 1.458, Rocket piccolo da 1.232 a 1.230. Serve un'idea migliore (per esempio spostare
+  istruzioni fra core o dividere tenendo conto del calendario): si pianifica come voce C, con plan-eng-review.
 - **Perché la FPGA 2 è lenta (17/12, MISURATO, `analisi/fpga_lenta.py --cammino` e `analisi/catene_mux_misura.py`,
   uscita in `risultati/fpga-lenta.txt`):** a F = 8, k 256, la FPGA 2 ha un cammino critico di 273 istruzioni, le
   altre sette di 125. Il carico dei core è simile (core più carico 1.246 istruzioni sulla FPGA 2, 1.251-1.296 sulle

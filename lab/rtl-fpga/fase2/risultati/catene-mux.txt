@@ -141,3 +141,12 @@ cammino più lungo della FPGA 3: 104 istruzioni; per nome {'MUX': 40, 'OR': 23, 
    58 MUX   a=41554 b=41555 c=29422 rd=43479
    59 MUX   a=43479 b=43480 c=29421 rd=43481
 uscita 0
+
+## Rocket a 64 core, F = 8, k 256 per FPGA, nel modello C++ (modello/prova_rocket_cpp.py --F 8 --k 256 --cicli 300 --cicli-rif 2, ulimit 13 GB)
+Prima corsa (17/12): fermata per memoria (MemoryError) alla costruzione dell'interprete, con compilazione e modello_rif ancora vivi; corretta liberandoli prima dei due interpreti.
+compilazione: F = 8, k = 256, VCPL 3394 (per FPGA [2580, 2583, 2550, 3394, 2657, 2612, 2734, 2521]), letture anticipate 258 su 1457, operazioni 1470854 -> 1504983, per FPGA [202818, 198228, 189641, 203541, 202711, 197639, 197850, 191229] (copie 78674), parole scambiate 34865, 2058.4 s
+2 Vcycle uguali fra modello_rif e modello C++ (stato per nome a ogni Vcycle); modello_rif 0.1 Vcycle/s, modello C++ da Python (ctypes, stato per nome a ogni Vcycle) 0.9 Vcycle/s (MISURATO)
+corri: 300 Vcycle in 49.796 s (6.0 Vcycle/s), VCPL 3394, 2048 core, 2212748 istruzioni per Vcycle
+senza hash: corri: 300 Vcycle in 32.809 s (9.1 Vcycle/s), VCPL 3394, 2048 core, 2212748 istruzioni per Vcycle
+300 cicli: stato per nome del modello C++ (corri) uguale all'interprete della fase 1 a ogni ciclo (sha256 di uscite, registri e memorie), hash finale c43068a106cc65de; corri 55.6 s compresa la lettura, interprete con l'hash 130.4 s (MISURATO)
+uscita 0 in 2474 s
