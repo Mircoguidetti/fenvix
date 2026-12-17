@@ -1,0 +1,73 @@
+# Voce C: limiti del calendario con la stessa divisione (analisi/limite_calendario.py), 17/12/2026, MISURATO
+# FNX-IR: Rocket piccolo /tmp/esterno2/p_new.fnx, grande /tmp/esterno2/g_new.fnx (dopo C0), 64 core /tmp/c0/64/rocket.fnx
+
+# /tmp/esterno2/p_new.fnx (sha 4041872d83d8be5f), F 1, k 64 per FPGA, catene sì, L 14
+VCPL 1232, per FPGA [1232]; 8 s
+FPGA 0: VCPL 1232; limiti cammino 1164, carico 342, core 1221 (core 7); nodi 17579; VCPL / limite 1.01
+Tutto: VCPL 1232, limite (la FPGA con il limite più alto) 1221, VCPL / limite 1.01
+
+# /tmp/esterno2/g_new.fnx (sha 1a8dfeee7b60d3bd), F 1, k 128 per FPGA, catene sì, L 14
+VCPL 1465, per FPGA [1465]; 41 s
+FPGA 0: VCPL 1465; limiti cammino 1309, carico 452, core 1377 (core 5); nodi 47947; VCPL / limite 1.06
+Tutto: VCPL 1465, limite (la FPGA con il limite più alto) 1377, VCPL / limite 1.06
+
+# /tmp/esterno2/g_new.fnx (sha 1a8dfeee7b60d3bd), F 1, k 256 per FPGA, catene sì, L 14
+VCPL 1421, per FPGA [1421]; 157 s
+FPGA 0: VCPL 1421; limiti cammino 1335, carico 273, core 1369 (core 34); nodi 49659; VCPL / limite 1.04
+Tutto: VCPL 1421, limite (la FPGA con il limite più alto) 1369, VCPL / limite 1.04
+
+# /tmp/esterno2/g_new.fnx (sha 1a8dfeee7b60d3bd), F 2, k 64 per FPGA, catene sì, L 14
+VCPL 1496, per FPGA [1496, 1183]; 26 s
+FPGA 0: VCPL 1496; limiti cammino 1295, carico 504, core 1369 (core 48); nodi 26346; VCPL / limite 1.09
+FPGA 1: VCPL 1183; limiti cammino 1144, carico 455, core 1173 (core 56); nodi 25793; VCPL / limite 1.01
+Tutto: VCPL 1496, limite (la FPGA con il limite più alto) 1369, VCPL / limite 1.09
+
+# /tmp/esterno2/g_new.fnx (sha 1a8dfeee7b60d3bd), F 8, k 8 per FPGA, catene sì, L 14
+VCPL 2427, per FPGA [2043, 1361, 2427, 2375, 1217, 1459, 1216, 1066]; 21 s
+FPGA 0: VCPL 2043; limiti cammino 1165, carico 1236, core 1842 (core 2); nodi 9421; VCPL / limite 1.11
+FPGA 1: VCPL 1361; limiti cammino 591, carico 922, core 973 (core 2); nodi 6973; VCPL / limite 1.40
+FPGA 2: VCPL 2427; limiti cammino 1543, carico 1568, core 2271 (core 3); nodi 11572; VCPL / limite 1.07
+FPGA 3: VCPL 2375; limiti cammino 1008, carico 1634, core 2250 (core 2); nodi 12457; VCPL / limite 1.06
+FPGA 4: VCPL 1217; limiti cammino 730, carico 774, core 1162 (core 8); nodi 5898; VCPL / limite 1.05
+FPGA 5: VCPL 1459; limiti cammino 1061, carico 979, core 1398 (core 6); nodi 7368; VCPL / limite 1.04
+FPGA 6: VCPL 1216; limiti cammino 1134, carico 1180, core 1180 (core 3); nodi 9018; VCPL / limite 1.03
+FPGA 7: VCPL 1066; limiti cammino 1063, carico 646, core 1064 (core 0); nodi 4792; VCPL / limite 1.00
+Tutto: VCPL 2427, limite (la FPGA con il limite più alto) 2271, VCPL / limite 1.07
+
+# /tmp/esterno2/g_new.fnx (sha 1a8dfeee7b60d3bd), F 8, k 32 per FPGA, catene sì, L 14
+VCPL 1906, per FPGA [1378, 693, 1906, 1494, 862, 1160, 1336, 1143]; 34 s
+FPGA 0: VCPL 1378; limiti cammino 1219, carico 375, core 1248 (core 31); nodi 9936; VCPL / limite 1.10
+FPGA 1: VCPL 693; limiti cammino 686, carico 304, core 689 (core 33); nodi 7348; VCPL / limite 1.01
+FPGA 2: VCPL 1906; limiti cammino 1792, carico 455, core 1868 (core 11); nodi 12115; VCPL / limite 1.02
+FPGA 3: VCPL 1494; limiti cammino 1182, carico 505, core 1310 (core 4); nodi 12952; VCPL / limite 1.14
+FPGA 4: VCPL 862; limiti cammino 808, carico 244, core 840 (core 12); nodi 6198; VCPL / limite 1.03
+FPGA 5: VCPL 1160; limiti cammino 1110, carico 290, core 1159 (core 11); nodi 7684; VCPL / limite 1.00
+FPGA 6: VCPL 1336; limiti cammino 1255, carico 347, core 1289 (core 15); nodi 9324; VCPL / limite 1.04
+FPGA 7: VCPL 1143; limiti cammino 1139, carico 187, core 1141 (core 21); nodi 4965; VCPL / limite 1.00
+Tutto: VCPL 1906, limite (la FPGA con il limite più alto) 1868, VCPL / limite 1.02
+
+# /tmp/c0/64/rocket.fnx (sha cc58e7341675cf68), F 8, k 256 per FPGA, catene sì, L 14
+VCPL 3394, per FPGA [2580, 2583, 2550, 3394, 2657, 2612, 2734, 2521]; 2359 s
+FPGA 0: VCPL 2580; limiti cammino 1507, carico 1214, core 2310 (core 178); nodi 282916; VCPL / limite 1.12
+FPGA 1: VCPL 2583; limiti cammino 1470, carico 1228, core 2288 (core 196); nodi 282723; VCPL / limite 1.13
+FPGA 2: VCPL 2550; limiti cammino 1503, carico 1160, core 2305 (core 185); nodi 267794; VCPL / limite 1.11
+FPGA 3: VCPL 3394; limiti cammino 1655, carico 1241, core 2373 (core 31); nodi 267184; VCPL / limite 1.43
+FPGA 4: VCPL 2657; limiti cammino 1521, carico 1227, core 2327 (core 252); nodi 281055; VCPL / limite 1.14
+FPGA 5: VCPL 2612; limiti cammino 1489, carico 1245, core 2303 (core 222); nodi 283621; VCPL / limite 1.13
+FPGA 6: VCPL 2734; limiti cammino 1714, carico 1196, core 2371 (core 249); nodi 277780; VCPL / limite 1.15
+FPGA 7: VCPL 2521; limiti cammino 1537, carico 1196, core 2282 (core 255); nodi 269675; VCPL / limite 1.10
+Tutto: VCPL 3394, limite (la FPGA con il limite più alto) 2373, VCPL / limite 1.43
+
+## Il core collo e il suo insieme critico (analisi/collo_core.py)
+# p_new.fnx F 1 k 64
+VCPL 1232 limiti 1164 342 1221 core 7 nodi 290 {'op': 257, 'invio': 33}
+  istruzioni [('SHR', 59), ('SHL', 58), ('LUT', 50), ('OR', 44), ('SLICE', 31), ('FSHR', 9), ('SEQ', 4), ('XOR', 2)] memorie []
+  insieme critico 228 tipi Counter({'op': 216, 'invio': 12}) nomi [('SHL', 58), ('SHR', 52), ('OR', 39), ('LUT', 35), ('SLICE', 23), ('FSHR', 8)] blocco da 624 a 851
+# g_new.fnx F 1 k 128
+VCPL 1465 limiti 1309 452 1377 core 5 nodi 385 {'op': 277, 'invio': 30, 'scrivi': 76, 'copia': 2}
+  istruzioni [('MUX', 170), ('SLICE', 25), ('LUT', 15), ('OR', 12), ('AND', 10), ('XOR', 9), ('SHL', 8), ('SHR', 7)] memorie [('ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_30/ram', 2)]
+  insieme critico 165 tipi Counter({'op': 86, 'scrivi': 76, 'copia': 2, 'invio': 1}) nomi [('MUX', 85), ('AND', 1)] blocco da 1199 a 1363
+# g_new.fnx F 1 k 256
+VCPL 1421 limiti 1335 273 1369 core 34 nodi 184 {'op': 175, 'invio': 9}
+  istruzioni [('SHL', 46), ('OR', 43), ('SHR', 38), ('LUT', 29), ('MUX', 12), ('SEQ', 3), ('FSHR', 3), ('SLICE', 1)] memorie []
+  insieme critico 49 tipi Counter({'op': 49}) nomi [('SHL', 15), ('SHR', 15), ('OR', 15), ('LUT', 4)] blocco da 372 a 420
