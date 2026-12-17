@@ -16,39 +16,13 @@ emulatore o prototipo FPGA: 12 su 13
 nessun emulatore nominato: Fractile,Olix
 indipendenti: 10
 emulatore 600 kHz / noi 27,8 kHz = 21.6 volte
-emulatore 780 kHz / noi 27,8 kHz = 28.1 volte
 emulatore 1400 kHz / noi 27,8 kHz = 50.4 volte
 emulatore 2000 kHz / noi 27,8 kHz = 71.9 volte
-comp noi 0.0072 h, emu 18 h a 600 kHz: N* = 1.888e+09 cicli = 18.9 h di corsa nostra
-comp noi 0.0072 h, emu 12 h a 1100 kHz: N* = 1.231e+09 cicli = 12.3 h di corsa nostra
-comp noi 0.0072 h, emu 8 h a 1400 kHz: N* = 8.161e+08 cicli = 8.2 h di corsa nostra
-comp noi 0.0072 h, emu 18 h a 780 kHz: N* = 1.867e+09 cicli = 18.7 h di corsa nostra
-comp noi 0.0072 h, emu 13 h a 1050 kHz: N* = 1.336e+09 cicli = 13.3 h di corsa nostra
-comp noi 0.0072 h, emu 24 h a 2000 kHz: N* = 2.435e+09 cicli = 24.3 h di corsa nostra
-comp noi 0.6667 h, emu 18 h a 600 kHz: N* = 1.819e+09 cicli = 18.2 h di corsa nostra
-comp noi 0.6667 h, emu 12 h a 1100 kHz: N* = 1.164e+09 cicli = 11.6 h di corsa nostra
-comp noi 0.6667 h, emu 8 h a 1400 kHz: N* = 7.488e+08 cicli = 7.5 h di corsa nostra
-comp noi 0.6667 h, emu 18 h a 780 kHz: N* = 1.799e+09 cicli = 18.0 h di corsa nostra
-comp noi 0.6667 h, emu 13 h a 1050 kHz: N* = 1.268e+09 cicli = 12.7 h di corsa nostra
-comp noi 0.6667 h, emu 24 h a 2000 kHz: N* = 2.368e+09 cicli = 23.7 h di corsa nostra
-comp noi 0.6117 h, emu 18 h a 600 kHz: N* = 1.825e+09 cicli = 18.2 h di corsa nostra
-comp noi 0.6117 h, emu 12 h a 1100 kHz: N* = 1.169e+09 cicli = 11.7 h di corsa nostra
-comp noi 0.6117 h, emu 8 h a 1400 kHz: N* = 7.544e+08 cicli = 7.5 h di corsa nostra
-comp noi 0.6117 h, emu 18 h a 780 kHz: N* = 1.805e+09 cicli = 18.0 h di corsa nostra
-comp noi 0.6117 h, emu 13 h a 1050 kHz: N* = 1.274e+09 cicli = 12.7 h di corsa nostra
-comp noi 0.6117 h, emu 24 h a 2000 kHz: N* = 2.374e+09 cicli = 23.7 h di corsa nostra
-comp noi 0.7531 h, emu 18 h a 600 kHz: N* = 1.810e+09 cicli = 18.1 h di corsa nostra
-comp noi 0.7531 h, emu 12 h a 1100 kHz: N* = 1.155e+09 cicli = 11.5 h di corsa nostra
-comp noi 0.7531 h, emu 8 h a 1400 kHz: N* = 7.400e+08 cicli = 7.4 h di corsa nostra
-comp noi 0.7531 h, emu 18 h a 780 kHz: N* = 1.790e+09 cicli = 17.9 h di corsa nostra
-comp noi 0.7531 h, emu 13 h a 1050 kHz: N* = 1.259e+09 cicli = 12.6 h di corsa nostra
-comp noi 0.7531 h, emu 24 h a 2000 kHz: N* = 2.359e+09 cicli = 23.6 h di corsa nostra
-comp noi 8.0000 h, emu 18 h a 600 kHz: N* = 1.049e+09 cicli = 10.5 h di corsa nostra
-comp noi 8.0000 h, emu 12 h a 1100 kHz: N* = 4.107e+08 cicli = 4.1 h di corsa nostra
-comp noi 8.0000 h, emu 8 h a 1400 kHz: N* = 0.000e+00 cicli = 0.0 h di corsa nostra
-comp noi 8.0000 h, emu 18 h a 780 kHz: N* = 1.038e+09 cicli = 10.4 h di corsa nostra
-comp noi 8.0000 h, emu 13 h a 1050 kHz: N* = 5.140e+08 cicli = 5.1 h di corsa nostra
-comp noi 8.0000 h, emu 24 h a 2000 kHz: N* = 1.624e+09 cicli = 16.2 h di corsa nostra
+Cadence 140 Mporte/h: in 2202 s si compilano 85.6 milioni di porte
+Cadence 140 Mporte/h: in 2711 s si compilano 105.4 milioni di porte
+flusso 64 core: 2202 s e 2711.4 s
+64 core / 1 core: 11.9 - 15.0 volte
+Positron 16 Tbps a 2 GHz: 8000 bit per ciclo
 parendi sr2: 91.20 / 176.49 = 0.52
 parendi sr3: 83.95 / 77.66 = 1.08
 parendi sr4: 85.09 / 54.79 = 1.55
@@ -72,11 +46,3 @@ parendi lr7: 39.00 / 14.73 = 2.65
 parendi lr8: 39.02 / 12.52 = 3.12
 parendi lr9: 38.22 / 10.63 = 3.60
 parendi lr10: 38.24 / 9.27 = 4.13
-finestra r=3.0: battiamo Verilator sopra 0.25-0.32 h di corsa nostra, l'emulatore sotto 7.4-18.2 h
-finestra r=2.3: battiamo Verilator sopra 0.39-0.50 h di corsa nostra, l'emulatore sotto 7.4-18.0 h
-finestra r=2.0: battiamo Verilator sopra 0.51-0.65 h di corsa nostra, l'emulatore sotto 7.3-17.9 h
-finestra r=1.4: battiamo Verilator sopra 1.27-1.62 h di corsa nostra, l'emulatore sotto 7.3-17.8 h
-finestra r=1.25: battiamo Verilator sopra 2.03-2.59 h di corsa nostra, l'emulatore sotto 7.3-17.7 h
-flusso 64 core: 2202 s e 2711.4 s
-64 core / 1 core: 11.9 - 15.0 volte
-Positron 16 Tbps a 2 GHz: 8000.0 bit per ciclo

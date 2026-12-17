@@ -36,3 +36,11 @@
   Lightmatter, Celestial).
 - Controllato e giusto: tutti gli script, i numeri del testo, CSV = tabella, liste "Per chi" di I1, I5, I7, Samsung,
   60 h come budget, tempi nostri, fonti web principali, fattibilità delle prove.
+
+## Giro 4 (revisore esterno nuovo, solo file e domanda)
+
+**NON PULITO**: 0 CRITICO, 1 ALTO, 1 MEDIO, 2 BASSO.
+- ALTO: il conto "finestra" confrontava blocchi con la compilazione dell'emulatore su un chip intero (Samsung) e ometteva i numeri pubblici Cadence (Z1 140 milioni di porte/ora; Z2 10 miliardi in meno di 10 h). Correzione: conto "finestra" tolto; §1 punto 3 riscritto (fonti in contraddizione, tre misure che mancano); numeri Cadence in `conta.py` punto 3 e in FONTI-GREZZE.md.
+- MEDIO: le 60 h di PIANO-v4.md:411 sono un budget di macchina con 2,5 giorni di calendario, non un tempo di compilazione. Correzione: testo riscritto.
+- BASSO: titolo di I6 senza SambaNova; nel §6 mancava il caso cocotb. Corretti.
+Le correzioni passano al giro 5 (skill gstack + revisore nuovo).

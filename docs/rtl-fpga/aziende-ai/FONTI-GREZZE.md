@@ -62,3 +62,8 @@
 - SiliconANGLE 22/06/2026 (Groq 650 M$): Groq cloud su 13 data center; LPU 3 presentata da Nvidia.
 - Marvell 02/02/2026: acquisto di Celestial AI chiuso.
 - Next Platform/The Register via tollbit (stesse pagine dei link nel testo).
+
+## Fonti aggiunte dopo il giro 4 (numeri DICHIARATI da Cadence sulla compilazione dell'emulatore)
+
+- Cadence, Palladium Z1, annuncio 16/11/2015 (eejournal.com/archives/news/20151116-05; scheda palladium-z1-ds.pdf su cadence.com): "Up to 140 million gates per hour with a single workstation for RTL" (DICHIARATO). Conto in `calcoli/conta.py` punto 3: nel tempo del nostro flusso misurato (2.202-2.711 s) Z1 compilerebbe 85,6-105,4 milioni di porte (STIMATO dal numero DICHIARATO).
+- Cadence, Palladium Z2 e Protium X2, annuncio 05-06/04/2021 (businesswire.com/news/home/20210405005185/en/): "compiling 10 billion gates in under 10 hours" (DICHIARATO). In contrasto di ordine di grandezza con i tempi misurati da Samsung (DVCon India 2024, sopra): per questo nel §1 punto 3 la compilazione dell'emulatore sui blocchi resta "non pubblica, fonti in contraddizione".

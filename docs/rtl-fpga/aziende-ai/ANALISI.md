@@ -3,8 +3,9 @@
 Richiesta di Mirco (17/12, 13:34 UTC, thread "Analizzare aziende chip AI per Fenvix", sì inoltrato dal coordinatore
 alle 13:35): analisi delle 13 aziende, solo fonti pubbliche, 0 €, niente contatti. Solo ricerca: nessun file del
 motore, del compilatore, dell'interprete o della fase in corso è stato toccato o fatto girare. Conti in
-`calcoli/conta.py`, rifatti a parte in `calcoli/conta.awk` (stessi numeri, formato un po' diverso: `risultato_conta.txt` e
-`risultato_conta_awk.txt`). Etichette: MISURATO (l'ho contato io sulle fonti), DICHIARATO (lo dice l'azienda o il
+`calcoli/conta.py`, rifatti a parte in `calcoli/conta.awk` e `calcoli/parendi.awk` (stessi numeri, formato un po' diverso:
+`risultato_conta.txt`, `risultato_conta_awk.txt`, `risultato_parendi_awk.txt`); ore delle prove in `calcoli/ore.py`
+e `calcoli/ore.awk`; conti piccoli in `conta.py` punto 4 e `calcoli/piccoli.awk`. Etichette: MISURATO (l'ho contato io sulle fonti), DICHIARATO (lo dice l'azienda o il
 venditore di strumenti), RIPORTATO (lo dice una fonte terza o un altro file del repo), STIMATO (ragionamento mio).
 
 **Cosa vendiamo e a chi (riga di riferimento, `PIANO-v4.md` §2):** ore di simulazione RTL più veloci di Verilator,
@@ -41,40 +42,40 @@ queste 13 aziende fanno i chip e li verificano.
    campione: sono 13 aziende scelte da Mirco e quasi tutte molto finanziate (Fractile 720 M$ di serie C, Etched 800 M$
    raccolti); il campione più largo di `../testbench-clienti/STIMA.md` ha 5 aziende su 19 senza
    emulazione né prototipi. Non è un motivo per fermare niente: cambia **dove** ci mettiamo con chi ha l'emulatore.
-   Il posto possibile è **in mezzo**, fra il simulatore (lento) e l'emulatore (veloce, si compila in ore e si divide
-   fra molti): blocchi e sottosistemi, regressioni che ripartono a ogni modifica dell'RTL. Lì l'emulatore paga la
-   compilazione e la coda, e Verilator paga la velocità. **Il posto "in mezzo" ha due bordi, e li ho calcolati**
-   (STIMATO, `conta.py` punto 5, rifatto in `finestra.awk`): sotto, dobbiamo battere Verilator anche contando che lui
-   si compila prima di noi; sopra, l'emulatore che si compila tardi ma corre di più. Se andiamo 3 volte Verilator (il
-   traguardo, senza banco del cliente) vinciamo contro tutti e due per corse fra **0,25-0,32 h e 7,4-18,2 h** di corsa
-   nostra; a 2 volte fra 0,51-0,65 h e 7,3-17,9 h; con un banco UVM che ci porta a 1,4 volte (`../testbench-clienti/STIMA.md`)
-   fra 1,27-1,62 h e 7,3-17,8 h. È una finestra larga in tutti i casi, ma esiste solo se andiamo **davvero** più di
-   Verilator: a 1 volta non c'è. E qui conta la taglia: il metodo "molti core" perde contro il miglior Verilator sui
-   design piccoli e vince su quelli grandi. Nei dati di Parendi (RIPORTATO, `lab/rtl-fpga/dati/parendi_tab3.csv`;
-   rapporti calcolati in `conta.py` e `parendi.awk`) Parendi diviso il miglior Verilator vale 0,49-0,52 sui Rocket a
-   2 core, 0,96-1,08 a 3 core, 1,31-1,55 a 4 core, 2,10-2,13 a 5 core, fino a 4,13 su lr10. Usare la stessa soglia
-   per il nostro motore è una stima mia (STIMATO): il posto "in mezzo" vale per blocchi grandi almeno come un Rocket
-   a 5 core, non per i blocchi piccoli. Con i banchi dei clienti (UVM richiesto in 9 su 13) il nostro vantaggio
-   scende a 1,4-2,1 volte con UVM e 1,25-2,3 con cocotb (STIMATO in `../testbench-clienti/STIMA.md`), e UVM nel
-   piano viene dopo la fase 4 e dopo il lavoro sui più clock, che non ha ancora una fase.
-3. **Sul tempo di corsa l'emulatore vince di molto: 21,6-50,4 volte il nostro traguardo** (Palladium Z2 a 600-1.400
-   kHz nell'articolo Samsung, contro 27,8 kHz su lr10; 71,9 volte con l'emulatore su FPGA a 2.000 kHz, che però si
-   compila in 24 h; STIMATO con `conta.py`). **Sul tempo dalla modifica al risultato potremmo vincere noi per i test
-   corti, e la nostra compilazione misurata va bene:** sul Rocket a 64 core il nostro flusso fa elaborazione 54 s,
-   conversione 144-298 s e compilazione per 8 FPGA 2.004-2.359 s, in tutto 0,61-0,75 h (MISURATO nel repo:
-   `lab/rtl-fpga/fase1/risultati/misura-core-64.txt`, `../fase2/CATENE-MUX.md`, `../fase2/SPOSTA.md`). Con
-   l'emulatore che compila in 8-18 h, finiamo prima sotto **0,74-1,83 miliardi di cicli**, cioè 7,4-18,2 ore di corsa
-   nostra (STIMATO, `conta.py`). È un buon margine: un test di regressione dura in genere molto meno (STIMATO, nessuna
-   fonte pubblica sulla durata dei test di queste aziende). Per tenerlo, la compilazione deve restare sotto le 8 h
-   anche sul chip del cliente: a 8 h il margine scende a 0-1,05 miliardi di cicli. Attenzione: il Rocket a 64 core non
-   è lr10 né un chip IA (taglie diverse), e Verilator sullo stesso Rocket a 64 core si compila in 755 s, più in fretta
-   di noi (MISURATO, stesso file, ma sono **due** compilazioni Verilator di fila, con `x_assign` 0 e 1:
-   `lab/rtl-fpga/fase1/prova_rocket.py`; una sola vale circa la metà, 377 s, STIMATO): il confronto sul tempo di
-   compilazione lo vinciamo contro l'emulatore, non contro Verilator. Le parti della somma vengono da corse diverse
-   (conversione di prima di C0, compilazione con le catene di mux, una corsa che fa anche analisi): l'ordine di
-   grandezza è giusto, il numero preciso no. La compilazione sotto le 8 h vale anche per la memoria: questa macchina
-   ha 15 GB e il piano mette a budget una macchina da 256 GB per il SoC grande. Nota: le "60 h" di r7i.8xlarge in `../PIANO-v4.md` sono ore di macchina messe a budget per un problema
-   di memoria (256 GB), non una stima della durata di una compilazione (`../PIANO.md`, voce di costo).
+   Il posto possibile è **in mezzo**, fra il simulatore (lento) e l'emulatore (veloce, ma si compila in ore e si
+   divide fra molti): blocchi e sottosistemi, regressioni che ripartono a ogni modifica dell'RTL. **Oggi però non
+   posso dire se lì vinciamo**: dipende da tre numeri che non ci sono (punto 3), quindi è un'ipotesi da misurare, non
+   una conclusione.
+3. **Cosa sappiamo e cosa no sul confronto con emulatore e Verilator.**
+   - **Velocità di corsa: l'emulatore vince di molto,** 21,6-50,4 volte il nostro traguardo (Palladium Z2 a 600-1.400
+     kHz nell'articolo Samsung, contro 27,8 kHz su lr10; 71,9 volte con l'emulatore su FPGA a 2.000 kHz; STIMATO con
+     `conta.py`).
+   - **Compilazione dell'emulatore: le fonti si contraddicono.** Samsung (RIPORTATO, a livello di porte) misura 8-18 h
+     su SoC da 1-2 miliardi di porte e 42:36 h su un flusso RTL; Cadence dichiara "Up to 140 million gates per hour
+     with a single workstation for RTL" per Palladium Z1 ([scheda](https://newstaging.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/system-design-verification/palladium-z1-ds.pdf))
+     e "compiling 10 billion gates in under 10 hours" per Palladium Z2 (DICHIARATO, [annuncio 06/04/2021](https://eejournal.com/industry_news/cadence-unveils-next-generation-palladium-z2-and-protium-x2-systems-to-dramatically-accelerate-pre-silicon-hardware-debug-and-software-validation)).
+     E la compilazione cresce con la taglia: su un **blocco** (il nostro posto) può essere molto più corta che su un chip
+     intero. Con 140 milioni di porte all'ora, un blocco sotto circa 86-105 milioni di porte si compila prima del
+     nostro flusso misurato (conto in `conta.py` punto 3, STIMATO dal numero DICHIARATO).
+   - **Compilazione nostra: una sola misura.** Sul Rocket a 64 core: elaborazione 54 s, conversione 144-298 s,
+     compilazione per 8 FPGA 2.004-2.359 s, in tutto 0,61-0,75 h (MISURATO nel repo:
+     `lab/rtl-fpga/fase1/risultati/misura-core-64.txt`, `lab/rtl-fpga/fase2/risultati/catene-mux.txt`,
+     `../fase2/SPOSTA.md`; le parti vengono da corse diverse, quindi vale l'ordine di grandezza). Verilator sullo stesso
+     chip: 754,9 s per **due** compilazioni di fila (`lab/rtl-fpga/fase1/prova_rocket.py`, con `x_assign` 0 e 1), circa
+     377 s per una (STIMATO): Verilator si compila prima di noi. Per il SoC grande il piano mette 60 h di macchina
+     r7i.8xlarge (256 GB) e 2,5 giorni di calendario (`../PIANO-v4.md`, fase 4): è un budget del piano, non una misura.
+   - **Velocità nostra con i banchi dei clienti:** scende da 3 a 1,4-2,1 volte Verilator con UVM e 1,25-2,3 con cocotb
+     (STIMATO in `../testbench-clienti/STIMA.md`); UVM nel piano viene dopo la fase 4 e dopo il lavoro sui più clock.
+   - **La taglia conta anche contro Verilator:** il metodo "molti core" perde sui design piccoli e vince su quelli
+     grandi. Nei dati di Parendi (RIPORTATO, `lab/rtl-fpga/dati/parendi_tab3.csv`; rapporti in `conta.py` e
+     `parendi.awk`) Parendi diviso il miglior Verilator vale 0,49-0,52 sui Rocket a 2 core, 0,96-1,08 a 3 core,
+     1,31-1,55 a 4 core, 2,10-2,13 a 5 core, fino a 4,13 su lr10. Il nostro motore punta a 3,0 su lr10, sotto Parendi:
+     la soglia per noi è più alta, e non è misurata.
+   - **Conclusione da CEO:** il posto "in mezzo" esiste solo per blocchi abbastanza grandi da battere Verilator con il
+     banco del cliente, e abbastanza piccoli da entrare nelle nostre FPGA, **e** solo se l'emulatore su quei blocchi
+     si compila più lentamente di noi. Nessuna delle tre cose è dimostrata. Non è un motivo per chiudere niente: sono
+     tre misure, due delle quali (la nostra compilazione al crescere della taglia, I1, e la nostra velocità sui chip
+     del banco) sono già nelle prove proposte o nel piano.
 4. **Il chip intero di queste aziende non entra nelle nostre 8 FPGA** (STIMATO: Etched usa 16 emulatori per Sohu
    intero; noi puntiamo a lr10 su 8 FPGA). Quindi l'offerta per loro è a livello di **tile, cluster e sottosistema**,
    non di chip intero. Questo è un limite da dire, non da nascondere.
@@ -137,7 +138,7 @@ Le frasi sono citate dagli annunci e dalle storie dei venditori; i dolori sono q
 | Clock e domini diversi | Olix, Taalas, SambaNova | "verifying designs operating in GHz-class clock domains, including CDC/RDC analysis" ([Olix](https://olix.com/careersatolix/digital-design-verification-engineer)); "clock domain crossing" ([Taalas](https://taalas.com/position/digital-design-verification-engineer/)); "clocking, and recovery across multiple subsystems" ([SambaNova DV](https://jobs.abven.com/companies/sambanova-systems-2/jobs/90433780-design-verification-engineer)) |
 | Analogico e fotonico | Lightmatter | "Real Number Modeling (RNM) and AMS verification methods", "strong emphasis on emulation" ([annuncio](https://job-boards.greenhouse.io/lightmatter/jobs/5026014008)) |
 
-**Numeri di riferimento sugli emulatori (RIPORTATO, unica fonte pubblica trovata con numeri):** Samsung, "Expedited
+**Numeri di riferimento sugli emulatori (RIPORTATO, unica fonte pubblica trovata con numeri misurati da un utente; i numeri DICHIARATI da Cadence sono nel §1 punto 3):** Samsung, "Expedited
 Gate Level Verification", [DVCon India 2024](https://dvcon-proceedings.org/wp-content/uploads/5B1-DVCon_India_2024_Final_Paper_3974.pdf):
 tabella I ("FPGA vs ASIC Emulators Comparison", SoC di circa 1,5 miliardi di porte): emulatore "ASIC" (Palladium Z2
 per deduzione: l'articolo dice di lavorare su Palladium Z2, la tabella dice solo ASIC)
@@ -145,19 +146,13 @@ per deduzione: l'articolo dice di lavorare su Palladium Z2, la tabella dice solo
 porte 12 h a 1.100 kHz e 8 h a 1.400 kHz (con le loro ottimizzazioni), SoC da 2 miliardi 18 h a 780 kHz e 13 h a
 1.050 kHz (coppie lette come nella tabella). Sono SoC Samsung, non chip IA, e **tutti questi numeri sono di
 emulazione a livello di porte (netlist)**, non di RTL: la stessa tabella II dà 42:36 h per il flusso RTL e 4:57 h per
-quello netlist, su un design non detto. Uso solo l'ordine di grandezza; non ho trovato numeri pubblici di
-compilazione RTL su Palladium o ZeBu per un chip noto, quindi non so se Samsung sia il caso migliore o peggiore.
+quello netlist, su un design non detto. Uso solo l'ordine di grandezza della velocità.
 
-**Il conto di §1 punto 3 (STIMATO, `conta.py`):** tempo dalla modifica al risultato = compilazione + cicli/velocità.
-Con le coppie Palladium qui sopra (8-18 h, 600-1.400 kHz) e noi a 27,8 kHz: con la nostra compilazione a 26 s - 40
-min (Parendi) i due tempi sono uguali a N* = 0,75-1,89 miliardi di cicli; con la nostra misurata sul Rocket a 64
-core (0,61-0,75 h) N* = 0,74-1,83 miliardi (7,4-18,2 ore di corsa nostra); con un'ipotesi di 8 h, N* = 0-1,05
-miliardi. Limiti, tutti contro di noi o non misurati: (a) i design sono diversi (lr10 contro SoC da 1-2 miliardi di
-porte; un chip IA intero non entra nelle nostre 8 FPGA); (b) una compilazione dell'emulatore serve a molti test: il
-conto vale solo per il primo test dopo ogni modifica dell'RTL; (c) la coda per avere l'emulatore non è contata
-(Etched: 16 unità per 40 sviluppatori, nessun tempo di attesa pubblico); (d) la nostra compilazione su questi chip
-non è misurata: l'unica misura nostra è il Rocket a 64 core; 26 s - 40 min è Parendi su IPU (RIPORTATO in
-`docs/memos/rtl-fpga-verifica-14-12.md`).
+**Perché non c'è più un conto "noi contro l'emulatore" sul tempo al risultato.** Le versioni precedenti di questo
+file lo facevano con i tempi di Samsung (chip interi, a livello di porte); la revisione (giri 2-4) ha mostrato che
+sui blocchi non vale: la compilazione dell'emulatore cresce con la taglia e Cadence dichiara tempi molto più corti.
+Senza un numero di compilazione dell'emulatore sui blocchi, il conto sarebbe solo una scelta di ipotesi. Resta la
+domanda, scritta nel §1 punto 3 con le tre misure che servono.
 
 ## 4. Schede delle aziende
 
@@ -331,7 +326,7 @@ della §5). Numeri DICHIARATI dall'azienda salvo dove scritto.
 
 Regole valide per tutte: costo 0 €, su questa macchina; file nuovi solo in una cartella propria (per esempio
 `lab/rtl-fpga/aziende-ai/`); motore, compilatore e interprete usati **da fuori**, così come sono; ogni prova ha una
-prova che fallirebbe se il risultato fosse sbagliato; ogni prova parte solo con il sì di Mirco. Le ore sono STIMATE da
+prova che fallirebbe se il risultato fosse sbagliato; ogni prova parte solo con il sì di Mirco. Le ore sono ore di lavoro di Claude, STIMATE da
 senior, lavoro per lavoro, con il motivo. Controllato nei memo e nel repo (`grep` su `docs/`): I2 riusa un metodo già
 provato (knock-out, `../idee-fable/`), I6 si appoggia al debug a fotografia (`../debug-e-luce/`, parte A già fatta e
 misurata in `../fase2/DEBUG-A.md`); le altre non ci sono. I4 è stata tolta dopo il giro 1 della revisione (in fondo
@@ -349,16 +344,18 @@ alla sezione, con il motivo).
   cautela perché le impostazioni sono diverse: Rocket grande a 1 core su una FPGA 107 s (`../fase2/COMPILATORE.md`),
   Rocket a 64 core su 8 FPGA 2.004-2.359 s; con il compilatore di oggi il Rocket grande a 1 core fa 157,3-168,1 s
   (`lab/rtl-fpga/fase2/risultati/catene-mux.txt`), quindi circa 12-15 volte il tempo per 64 volte i core (conto in
-  `conta.py` punto 6: 2.004/168,1 = 11,9; 2.359/157,3 = 15,0). La crescita sembra meno che lineare: il risparmio sulla compilazione potrebbe essere più piccolo
+  `conta.py` punto 4 e `piccoli.awk`: 2.004/168,1 = 11,9; 2.359/157,3 = 15,0). La crescita sembra meno che lineare: il risparmio sulla compilazione potrebbe essere più piccolo
   del previsto, e il passo 1 serve proprio a misurarlo con le stesse impostazioni.
 - **Prova (passo 1, solo misura):** Rocket con N core (N = 1, 2, 4, 8; configurazione nostra `FnxRocket`, come il
   Rocket a 64 core già misurato) e Gemmini piccolo (8×8 PE, già nel banco, `../gemmini/PIANO-GEMMINI.md`): misurare
   tempo di compilazione e VCPL del compilatore di oggi al crescere di N. **Passo 2:** compilare la sola tile come
   FNX-IR a parte e confrontare con il pezzo corrispondente del chip appiattito (operazioni e VCPL).
-- **Criterio:** l'idea vale se il tempo di compilazione di oggi a N = 8 è almeno 4 volte quello a N = 1 (allora
-  compilare una tile e copiarla fa risparmiare almeno 4 volte, anche se la crescita è solo lineare) e se il VCPL della
-  tile compilata da sola non è peggiore del 5% di quello del suo pezzo nel chip intero. Questo è anche il modo più
-  diretto di tenere la compilazione sotto le 8 h sui chip dei clienti (§1 punto 3).
+- **Criterio:** il passo 1 misura il tempo di compilazione a N = 1, 2, 4, 8 con lo stesso compilatore e le stesse
+  impostazioni. Il passo 2 vale se compilare una tile più la rete che collega le tile (che non è ripetuta) costa al
+  massimo un terzo del chip intero a N = 8, e se il VCPL della tile compilata da sola non è peggiore del 5% di quello
+  del suo pezzo nel chip intero. Dai dati già nel repo (12-15 volte per 64 volte i core, impostazioni diverse) a N = 8
+  ci si aspetta un risparmio di circa 3-4 volte (STIMATO), più grande al crescere di N. Questo è anche il modo più
+  diretto di tenere corta la nostra compilazione sui chip dei clienti (§1 punto 3).
 - **Ore:** 8-14 in tutto: passo 1 5-7 h (configurazione `FnxMultiProvaConfig` già scritta, con il numero di core da
   `FNX_CORE`: 2 h; 4 compilazioni e misure: 3-5 h); passo 2 3-7 h (taglio della tile da fuori, la parte incerta è
   collegare le porte della tile).
@@ -416,7 +413,7 @@ alla sezione, con il motivo).
 - **Piano B:** se KaHyPar trova già il confine da solo (risultato possibile e buono), scriverlo come prova che il
   compilatore di oggi va bene per i sistemi a più die.
 
-### I6. Primo ciclo diverso dal modello di riferimento (Etched, Tenstorrent, Groq, Olix)
+### I6. Primo ciclo diverso dal modello di riferimento (Etched, SambaNova, Tenstorrent, Groq, Olix)
 - **Per chi:** Etched (confronto bit per bit con un modello C), Tenstorrent (ISS in passo con l'RTL), Groq e Olix
   (esecuzione e compilatore deterministici), SambaNova (guasti del silicio da rigiocare con visibilità piena).
 - **Cosa non fanno gli altri:** quando un confronto bit per bit fallisce dopo milioni di cicli, bisogna trovare il
@@ -466,15 +463,13 @@ alla sezione, con il motivo).
 
 ## 6. Cosa propongo a Mirco
 
-1. **Una scelta (decide Mirco):** tenere il cliente del piano com'è ("non comprano emulatori") oppure scrivere anche
-   il posto "in mezzo" (blocchi e regressioni corte per chi ha già l'emulatore). Io consiglio di scrivere tutti e due:
-   il primo cliente resta chi usa Verilator (Fractile, e in parte Olix), ma 11 aziende su 13 nominano un emulatore e
-   il messaggio per loro sarebbe "dalla modifica al risultato prima, sui blocchi", non "più veloce". **Condizione:**
-   quel messaggio regge solo su blocchi grandi (almeno come un Rocket a 5 core, STIMATO dai dati di Parendi), se
-   andiamo davvero più di Verilator anche con il banco del cliente (con UVM 1,4-2,1 volte, e UVM viene dopo la fase 4
-   e dopo i più clock), e se la nostra compilazione resta sotto le 8 h sui loro chip (oggi 0,61-0,75 h misurate sul
-   Rocket a 64 core). Dentro queste condizioni la finestra è larga: da 0,25-1,6 h a 7,3-18,2 h di corsa (§1 punto 2).
-   Per questo I1 viene prima.
+1. **Una scelta (decide Mirco):** tenere il cliente del piano com'è ("non comprano emulatori") oppure aggiungere il
+   posto "in mezzo" (blocchi grandi, regressioni che ripartono a ogni modifica, per chi ha già l'emulatore). Io
+   consiglio di **tenere il cliente del piano come primo** (Fractile, e in parte Olix, sono l'esempio in questo
+   gruppo) e di scrivere il posto "in mezzo" **solo come ipotesi**, da confermare con tre misure: la nostra
+   compilazione al crescere della taglia (I1), la nostra velocità con il banco del cliente (fase 5 e STIMA.md: il vantaggio su Verilator scende a 1,4-2,1 volte con un banco UVM e a 1,25-2,3 volte con un banco cocotb, STIMATO) e la
+   compilazione dell'emulatore sui blocchi (non pubblica: fonti in contraddizione, §1 punto 3). Per questo I1 viene
+   prima.
 2. **Prove, in quest'ordine (ognuna con il suo sì):** I7 passo 0 (1-2 h, solo lettura) → I1 passo 1 (5-7 h) → I5
    (5-8 h). Poi il resto di I1 (3-7 h), I2 (5-10 h), I3 (4-6 h sul piano B, 8-14 h su Gemmini); I6 (4-7 h) dopo il
    piano Gemmini; I7 passo 1 (8-15 h). Totale STIMATO 35-62 h di lavoro di Claude (con I3 sul piano B; senza I7 passo 2, che è il guscio cocotb già
@@ -492,4 +487,5 @@ solo i file e la domanda. Verdetti salvati in `gstack/revisore-esterno.md`, rapp
 | --- | --- | --- | --- |
 | 1 | `plan-ceo-review` HOLD SCOPE, avvio 13:47 UTC (`gstack/01-plan-ceo-review.md`) | 0 CRITICO, 1 ALTO (12/13 "hanno l'emulatore"), 9 MEDIO, 12 BASSO: corretti (M4, M5, B8 e il 20-70 volte solo in parte, finiti al giro 2) (M1 campione, M2 nostra compilazione 60 h, M3 2.000 kHz, M4-M5 celle del CSV, M6 criterio I1, M7 ore I3, M8 bit fra die, M9 `$readmemh`) | **NON PULITO**: 0 CRITICO, 2 ALTO (I4 non fattibile; 2.000 kHz non è Palladium), 2 MEDIO, 4 BASSO: corretti tutti |
 | 2 | `plan-ceo-review` HOLD SCOPE, avvio 14:00 UTC (`gstack/02-plan-ceo-review-giro2.md`) | 0 CRITICO, 2 ALTO (le 60 h erano un budget di macchina e c'era già una nostra misura: 0,61-0,75 h sul Rocket a 64 core; il posto "in mezzo" non diceva la soglia di taglia), 4 MEDIO, 10 BASSO: corretti, tranne B6 (fonte per ogni cella del CSV: le fonti sono per azienda in FONTI-GREZZE.md e nelle schede, scelta tenuta) | **NON PULITO**: 0 CRITICO, 1 ALTO (stesse 60 h), 3 MEDIO (I5 Cerebras al posto di Groq; Samsung tutto netlist; secondo calcolo delle ore mancante), 2 BASSO: corretti tutti |
-| 3 | `plan-ceo-review` HOLD SCOPE, avvio 14:10 UTC (`gstack/03-plan-ceo-review-giro3.md`) | 0 CRITICO, 2 ALTO (il posto "in mezzo" non aveva il bordo contro Verilator; il 3× non vale con i banchi dei clienti), 2 MEDIO, 7 BASSO: corretti tutti (finestra calcolata in `conta.py` punto 5 e `finestra.awk`; fonti aggiunte in FONTI-GREZZE.md; conti piccoli nel punto 6) | **PULITO**: 0 CRITICO, 0 ALTO, 2 MEDIO (nota su Olix nel file vecchio sbagliata; 755 s sono due compilazioni Verilator), 3 BASSO (12-15 volte invece di 19-22; somma da corse diverse; schede e liste "Per chi"): corretti tutti |
+| 3 | `plan-ceo-review` HOLD SCOPE, avvio 14:10 UTC (`gstack/03-plan-ceo-review-giro3.md`) | 0 CRITICO, 2 ALTO (il posto "in mezzo" non aveva il bordo contro Verilator; il 3× non vale con i banchi dei clienti), 2 MEDIO, 7 BASSO: corretti al giro 3 con un conto "finestra" che il giro 4 ha mostrato non provabile: tolto al giro 4 (fonti aggiunte in FONTI-GREZZE.md) | **PULITO**: 0 CRITICO, 0 ALTO, 2 MEDIO (nota su Olix nel file vecchio sbagliata; 755 s sono due compilazioni Verilator), 3 BASSO (12-15 volte invece di 19-22; somma da corse diverse; schede e liste "Per chi"): corretti tutti |
+| 4 | `plan-ceo-review` HOLD SCOPE (`gstack/04-plan-ceo-review-giro4.md`) | 0 CRITICO, 2 ALTO (taglia e banco UVM insieme possono lasciare vuoto il posto "in mezzo"; "test corti" in contraddizione), 2 MEDIO (criterio 4× di I1 non raggiungibile coi conti attesi; "corretti tutti" del giro 3 non vero), 7 BASSO: corretti (tolto il conto "finestra"; §1 punto 3 riscritto come tre misure che mancano; criterio I1 con la rete; programma `piccoli.awk`; titolo I6; intestazioni) | **NON PULITO**: 0 CRITICO, 1 ALTO (la finestra usava la compilazione dell'emulatore su un chip intero per dei blocchi, e ometteva i numeri pubblici Cadence), 1 MEDIO (le 60 h sono budget e 2,5 giorni di calendario), 2 BASSO (titolo I6; caso cocotb nel §6): corretti tutti |
