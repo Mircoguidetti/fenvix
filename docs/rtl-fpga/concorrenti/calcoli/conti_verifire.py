@@ -6,12 +6,12 @@ verifire_hz = 125e6
 sim_trad_hz = 125.0
 # DICHIARATO, stesso blog: ambienti Verilator di esempio su F1 a 300 Hz - 1 kHz
 verilator_f1_min, verilator_f1_max = 300.0, 1000.0
-# DICHIARATO, blog AWS 20/05/2025: costruzione 2,5 h su F1, 30 min su F2, "accelerated by 80%"
+# DICHIARATO, blog AWS 20/05/2025: costruzione 2,5 h su F1, 30 min su F2 ("80%" solo nei metadati della pagina)
 build_f1_min, build_f2_min = 150.0, 30.0
 # STIMATO (nostro), HANDOFF.md: vecchio tetto del motore su 8 FPGA, lr10 = 47 kHz (giudicato ottimista in PIANO.md,
 # tenuto solo per confronto); OBIETTIVO del piano: 27,8 kHz = 3x del miglior Verilator multithread (fase2/NUMERI.md)
 fenvix_tetto_hz, fenvix_3x_hz = 47e3, 27.8e3
-# RIPORTATO, comunicato Aldec 02/06/2021: HES-DVM Proto Cloud Edition 2.359,50 $ al mese
+# DICHIARATO, comunicato Aldec 02/06/2021: HES-DVM Proto Cloud Edition 2.359,50 $ al mese
 aldec_mese = 2359.50
 ore_mese = 730.0  # 8.760 h / 12, convenzione AWS per i prezzi mensili
 

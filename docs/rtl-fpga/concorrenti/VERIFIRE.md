@@ -4,9 +4,10 @@ Richiesta di Mirco (17/12, 9:52): "sì" allo studio a fondo di SilverLining, dop
 concorrenti?". Solo ricerca, 0 €. Fonti lette il 17/12/2026. Etichette: MISURATO (l'ho misurato io), DICHIARATO (lo dice
 il venditore), RIPORTATO (lo dice una fonte terza), STIMATO (ragionamento mio). I conti sono in
 `calcoli/conti_verifire.py`, rifatti a parte in `calcoli/conti_verifire.awk` (stessi risultati, controllato). I conti
-sono divisioni semplici: l'awk ricontrolla solo la trascrizione dei numeri, non è un metodo diverso. Secondo
-modo vero, fatto dal revisore gstack al giro 3: dal piano v4, 72,51 € / 5 sintesi = 14,50 € a 16 h e × 11/16 = 9,97 €;
-27.800 Hz × 4.496,40 ≈ 125 milioni; Aldec 2.359,50 × 12 / 8.760 = 3,23 $/h: tornano tutti.
+sono divisioni semplici: l'awk ricontrolla solo la trascrizione dei numeri, non è un metodo diverso. Controlli
+fatti dal revisore gstack al giro 3: costo della sintesi da un altro programma con gli stessi prezzi (`costi_v4.py`
+del piano v4: 72,51 € / 5 sintesi = 14,50 € a 16 h, × 11/16 = 9,97 €); conto inverso 27.800 Hz × 4.496,40 ≈ 125
+milioni; Aldec con la stessa formula (controlla solo la trascrizione): tornano tutti.
 
 **Cosa ha verificato / cosa NON ha verificato.** Verificato: tutto quello che dicono le pagine pubbliche citate (sito
 di SilverLining, due blog AWS, GitHub, banche dati aziendali, FireSim, Siemens, Aldec), letto il 17/12/2026; i conti
@@ -64,17 +65,21 @@ Due pezzi (DICHIARATO, [blog AWS 06/11/2024](https://aws.amazon.com/blogs/indust
 - **FireBolt:** programmi sull'host basati su GDB: compilano i test, li caricano, leggono pass/fail e log, permettono
   breakpoint e passo-passo sul banco di prova (comandi `firebolt build`, `firebolt debug`, OpenOCD, GDB in tmux).
 
+Il blog dice anche che l'ambiente di simulazione sotto VeriFire è costruito su Verilator (DICHIARATO): i test falliti si
+rigiocano lì, alla velocità di Verilator (lo stesso blog: 125 milioni di cicli = 125.000 s, circa 1,5 giorni, DICHIARATO;
+cioè circa 1 kHz, conto).
+
 Quindi, STIMATO dalla descrizione: è **prototipazione su FPGA con un banco di prova su processore**, non un emulatore
-alla Palladium/Veloce e non un simulatore. L'esempio pubblico è un'unità di somma in virgola mobile, un circuito
+alla Palladium/Veloce; la simulazione con Verilator serve solo a rigiocare i test falliti. L'esempio pubblico è un'unità di somma in virgola mobile, un circuito
 piccolo. Nessuna fonte parla di SoC grandi, di divisione su più FPGA, di SystemVerilog/UVM o di DPI.
 
 ### Velocità
 
 | Numero | Etichetta e fonte | Commento |
 | --- | --- | --- |
-| "up to 125 MHz" sulla FPGA | DICHIARATO, blog AWS 2024 e [pagina VeriFire](https://silverliningeda.cloud/verifire) | l'esempio del blog è una FPU aperta provata con la somma; il blog non dice esplicitamente che i 125 MHz siano misurati su quella; un SoC grande sulla stessa FPGA andrebbe più piano (STIMATO) |
+| "up to 125 MHz" sulla FPGA | DICHIARATO, blog AWS 2024 e [pagina VeriFire](https://silverliningeda.cloud/verifire) | l'esempio del blog è una FPU aperta provata con la somma; lì il blog dice che il VeriFire Engine calcola i valori di riferimento "running at 125 MHz"; la frequenza della FPU stessa non è data; un SoC grande sulla stessa FPGA andrebbe più piano (STIMATO) |
 | "up to 1 million times" contro una simulazione tradizionale a 125 Hz | DICHIARATO, blog AWS 2024 | 125 MHz / 125 Hz = 1.000.000 (conto) |
-| "VeriFire and Verilator-based environments" su F1: 300 Hz - 1 kHz | DICHIARATO, blog AWS 2024 | design non detto; la frase non chiarisce se si riferisce all'ambiente Verilator o a entrambi (letto qui come Verilator, STIMATO) |
+| "VeriFire and Verilator-based environments" su F1: 300 Hz - 1 kHz | DICHIARATO, blog AWS 2024 | design non detto; la frase non chiarisce se si riferisce all'ambiente Verilator o a entrambi; letto qui come Verilator (STIMATO), coerente con il conto del blog stesso (125.000 s per 125 milioni di cicli = 1 kHz) |
 | "typically 10x simulation speed up" | DICHIARATO, blog AWS 2025 | contraddice il milione; probabilmente conta tutto il flusso (sintesi, caricamento, test) e non solo i cicli (STIMATO) |
 | Costruzione dell'immagine FPGA: 2,5 h su F1, 30 min su F2 ("80%" solo nei metadati della pagina, non nel titolo né nel testo) | DICHIARATO, blog AWS 2025 | (150-30)/150 = 80%, il conto torna; design non detto, quasi certamente il sommatore piccolo (STIMATO) |
 
@@ -94,7 +99,7 @@ Nessun numero MISURATO da terzi esiste: non ho trovato articoli, recensioni o pr
 ### Clienti
 
 **Nessun cliente nominato** in nessuna fonte (MISURATO sulle pagine lette). Il comunicato AWS sulle F2 cita altri
-clienti (NeuroBlade, AstraZeneca su F1) ma nessuno per l'emulazione di chip
+clienti (NeuroBlade su F2, AstraZeneca su F1) ma nessuno per l'emulazione di chip
 ([AWS, F2](https://aws.amazon.com/blogs/aws/now-available-second-generation-fpga-powered-amazon-ec2-instances-f2)).
 
 ## 4. Cosa gli manca rispetto al nostro piano
@@ -125,7 +130,7 @@ clienti (NeuroBlade, AstraZeneca su F1) ma nessuno per l'emulazione di chip
 | --- | --- | --- | --- | --- |
 | **FireSim** (UC Berkeley) | chip messo sulla FPGA con modelli attorno (memoria, rete), open source | 1 MHz su AWS F1 diviso su più FPGA con FireAxe (DICHIARATO dagli autori, già in `../CONCORRENTI-16-12.md`) | gratis; **gira sulle F2 dalla versione 1.21.0 (22/06/2026)**, solo simulazioni su una macchina; la 1.22.0 (15/10/2026) aggiunge i trasferimenti veloci FPGA→host, che il PR 1894 chiama "experimental"; FireAxe sulle F2 non compare in nessuna delle due (RIPORTATO: [annuncio 1.21.0](https://groups.google.com/g/firesim/c/7iS2a-VTZuo), [release](https://github.com/firesim/firesim/releases), [PR 1894](https://github.com/firesim/firesim/pull/1894)) | stesso metodo di VeriFire, gratis e più maturo: per un cliente esperto è l'alternativa "fai da te" più forte; stesse ore di sintesi a ogni modifica |
 | **Siemens Veloce** | emulatore grande (Strato CS), prototipazione (Primo CS, proFPGA CS) | da 40 milioni a "40+ miliardi" di porte; "fino a 5×" Strato (DICHIARATO, [comunicato 20/02/2024](https://news.siemens.com/pl-pl/siemens-veloce-cs/)); nessun MHz pubblico | "Veloce Cloud Capacity": abbonamento con livello base e di picco, per chi è già cliente Veloce; prezzo non pubblico; cloud non nominato (DICHIARATO, [blog Siemens 12/01/2026](https://blogs.sw.siemens.com/hardware-assisted-verification/2026/01/12/veloce-cloud-capacity/)) | compete dall'alto: vende a chi ha già Veloce, non a startup che usano Verilator |
-| **Aldec HES-DVM** | software che divide il chip su più FPGA per la prototipazione | "Cloud Edition" su AWS Marketplace dal 02/06/2021: fino a 4 FPGA, **2.359,50 $ al mese** (DICHIARATO, [comunicato Aldec](https://www.aldec.com/en/company/news/2021-06-02)) = circa 3,23 $/h su 730 h (conto) | AMI per compilare e dividere; le schede FPGA sono del cliente, in ufficio (Aldec, di terzi o fatte in casa, DICHIARATO dal comunicato, che non nomina F1) | indiretto: prototipazione con sintesi; l'unico dei quattro con un **prezzo pubblico** |
+| **Aldec HES-DVM** | software che divide il chip su più FPGA per la prototipazione | "Cloud Edition" su AWS Marketplace dal 02/06/2021: fino a 4 FPGA, **2.359,50 $ al mese** (DICHIARATO, [comunicato Aldec](https://www.aldec.com/en/company/news/2021-06-02)) = circa 3,23 $/h su 730 h (conto) | AMI per compilare e dividere; le schede FPGA sono del cliente (Aldec, di terzi o fatte in casa, DICHIARATO dal comunicato, che non nomina F1); che stiano in ufficio è STIMATO | indiretto: prototipazione con sintesi; l'unico dei quattro con un **prezzo pubblico** |
 
 Trovati per caso nella ricerca, solo nominati (non studiati, nessuna ricerca nuova): **Oboe** ("RTL to prototype in
 just minutes", emulatore FPGA "semplice ed economico" che si collega alla CI, DICHIARATO da Oboe, letto su
@@ -168,5 +173,9 @@ usava 1.111.7.0, che non è più scaricabile per commit).
 | 1 | `plan-ceo-review` HOLD SCOPE, avvio 09:58 UTC (`gstack/01-plan-ceo-review.md`) | 0 CRITICO, 2 ALTO (FireAxe divide già su più FPGA; Oboe "in minuti"), 5 MEDIO, 4 BASSO: corretti, 3 solo in parte (visti al giro 2) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 3 BASSO (etichetta prezzo F2; "su F2 da due anni"; awk non indipendente): corretti |
 | 2 | `plan-ceo-review` HOLD SCOPE, avvio 10:08 UTC (`gstack/02-plan-ceo-review-giro2.md`) | 0 CRITICO, 1 ALTO (sez. 6 usava ancora "chip più grandi" contro FireSim), 1 MEDIO (FireAxe non è su AWS oggi), 5 BASSO: corretti | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO (stesso punto FireAxe), 4 BASSO (etichette DICHIARATO, fonte prezzi F2, "80%", bio, Aldec): corretti |
 | 3 | `plan-ceo-review` HOLD SCOPE, avvio 10:15 UTC (`gstack/03-plan-ceo-review-giro3.md`) | **PULITO**: 0 CRITICO, 0 ALTO, 0 MEDIO, 5 BASSO ("80%", data del listino, data FireSim, secondo modo dei conti, rapporti del revisore non salvati): corretti | **PULITO**: 0 CRITICO, 0 ALTO, 0 MEDIO, 5 BASSO (frase 300 Hz-1 kHz, FPU, commento del .py, elenco GitHub, nome Mirco/Mirko: tenuto "Mirco", come nelle istruzioni del progetto): corretti |
+| 4 | `plan-ceo-review` HOLD SCOPE, avvio 10:21 UTC (`gstack/04-plan-ceo-review-giro4.md`) | **PULITO**: 0 CRITICO, 0 ALTO, 0 MEDIO, 4 BASSO (commento "80%" nel .py, frase sui 125 MHz, Verilator sotto VeriFire, "secondo modo" dei conti): corretti | **PULITO**: 0 CRITICO, 0 ALTO, 0 MEDIO, 4 BASSO (125 MHz nell'esempio FPU, NeuroBlade su F2, schede Aldec "in ufficio" STIMATO, etichetta Aldec nel .py): corretti |
+| 5 | `plan-ceo-review` HOLD SCOPE, avvio 10:28 UTC (`gstack/05-plan-ceo-review-giro5.md`), sulle correzioni del giro 4 | **PULITO**: 0 CRITICO, 0 ALTO, 0 MEDIO, 3 BASSO (tabella spezzata, "non un simulatore", etichette): corretti | **PULITO**: 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO (tabella spezzata, etichetta DICHIARATO): corretti |
 
-I verdetti del revisore esterno di ogni giro sono salvati in `gstack/revisore-esterno.md`.
+I verdetti del revisore esterno di ogni giro sono salvati in `gstack/revisore-esterno.md`. Le ultime correzioni del
+giro 5 sono solo di forma (tabella, etichette, una frase) e non sono state rilette da un sesto giro: CLAUDE.md fissa
+il limite a 5 giri, e l'ultimo è pulito per entrambi.

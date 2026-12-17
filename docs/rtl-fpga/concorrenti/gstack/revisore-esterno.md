@@ -28,3 +28,16 @@ da 5 a 12 h) confermano la conclusione.
 5. BASSO: nome "Mirco" nel documento, "Mirko" in CLAUDE.md.
 
 ## Giro 4: vedi sotto (rilettura delle correzioni del giro 3).
+
+## Giro 4 (circa 10:21-10:24 UTC): PULITO
+0 CRITICO, 0 ALTO, 0 MEDIO, 4 BASSO. Conti uguali (10) e rifatti a mano; fonti e file del repo confermati.
+1. BASSO: nell'esempio FPU il blog scrive "running at 125 MHz": la frase del giro 3 andava oltre la fonte.
+2. BASSO: NeuroBlade è su F2, AstraZeneca su F1.
+3. BASSO: le schede Aldec "in ufficio" sono un'inferenza (STIMATO).
+4. BASSO: prezzo Aldec RIPORTATO nel .py, DICHIARATO nel documento.
+
+## Giro 5 (circa 10:28-10:29 UTC, solo il diff delle correzioni del giro 4): PULITO
+0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO. Fonti delle frasi nuove confermate (blog AWS 2024, comunicato F2, comunicato Aldec);
+conti uguali.
+1. BASSO: la riga del giro 4 era finita fuori dalla tabella della sezione 8.
+2. BASSO: la frase su Verilator sotto VeriFire non aveva l'etichetta DICHIARATO.
