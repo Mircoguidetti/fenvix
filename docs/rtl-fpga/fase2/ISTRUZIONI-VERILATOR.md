@@ -1,4 +1,4 @@
-# Piano T9: istruzioni x86 di Verilator per ciclo RTL (16/12/2026, corretto dopo il giro 1)
+# Piano T9: istruzioni x86 di Verilator per ciclo RTL (16/12/2026, corretto dopo i giri 1-3)
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato (MISURATO, PROGETTO-fase2 in cima):** `perf` non legge i contatori qui; `valgrind 3.22 --tool=callgrind`
@@ -22,7 +22,8 @@
 Per PicoRV32, Rocket piccolo, Rocket grande e Rocket a 64 core (FNX-IR e Verilog di oggi): un modello Verilator **solo
 per la misura**, un thread, senza VPI né `--public`, con due opzioni distinte e scritte: `-O3` **di Verilator**
 (inlining senza limite) e `-CFLAGS -O3` **del C++** (di serie `verilated.mk` usa `-Os`); `--x-assign 0 --x-initial 0`
-(scelta nostra: il paper non le dice). Un `main` nostro (`fase2/numeri/vl_misura.cpp`) fa N cicli di clock: Rocket con
+(scelta nostra: il paper non le dice). Un ciclo RTL = due `eval` (fronte che sale e che scende), scritto nel
+risultato accanto al confronto con lr10 (il paper non dice cosa conta). Un `main` nostro (`fase2/numeri/vl_misura.cpp`) fa N cicli di clock: Rocket con
 `reset` alto nei primi 20 cicli e basso dopo (il banco della fase 1 lo rialza anche a metà prova: qui no, perché la
 misura vuole un carico che gira); PicoRV32 con la memoria da 64 KiB e il firmware come `banco_pico.py`, in C++.
 Istruzioni per ciclo = (Ir(N2) − Ir(N1)) / (N2 − N1) con callgrind: Rocket a 1 core N1 = 2.000, N2 = 10.000 (il programma
@@ -31,11 +32,14 @@ di prova finisce fra il ciclo 10.500 e 10.800, MISURATO dal revisore: la finestr
 sola `eval` (`callgrind_annotate --inclusive`), perché il banco del PicoRV32 pesa circa il 2%.
 
 ## 2. Le scelte
-- **S1. Verilator così com'è**, lo stesso binario della fase 1, stesso Verilog di firtool con `SYNTHESIS`. Il `main` è
+- **S1. Verilator così com'è**, lo stesso binario della fase 1, stesso Verilog della fase 1 (firtool con `SYNTHESIS`
+  per i Rocket, `picorv32.v` per PicoRV32). Il `main` è
   nostro e non tocca il codice generato; legge solo campi pubblici del modello (`rootp`).
-- **S2. Controllo sul binario misurato, nella stessa corsa:** a N2 e alla fine il `main` stampa un'impronta (hash) di
+- **S2. Controllo sul binario misurato, nella stessa corsa:** al ciclo 1.200, a N2 e alla fine il `main` stampa un'impronta (hash) di
   uscite, della memoria MMIO e **dei registri di ogni core** letti da `rootp` (per il Rocket `wb_reg_pc` e il banco dei
-  registri `rf_ext...Memory` di ogni core; nomi cercati con grep nell'header `___024root.h` di ogni chip): l'impronta
+  registri `rf_ext...Memory` di ogni core; nomi cercati con grep in tutti gli header `V<top>*.h`: con l'`-O3` di Verilator stanno in `___024root.h`, nel
+  ripiego B in `V<top>_TilePRCIDomain.h` e si raggiungono dai puntatori `__PVT__...tile_prci_domain_N` di `rootp`,
+  MISURATO dal revisore del giro 3; il `main` conta i core trovati e si ferma se sono meno di quelli del chip): l'impronta
   della sola MMIO non distingue un `main` senza fronte di clock su 1.200 cicli, quella con i registri sì (MISURATO dal
   revisore del giro 2: con clock `wb_pc 10074`, senza 0). L'impronta si confronta (a) con una corsa dello stesso
   binario senza callgrind e (b) per i primi 1.200 cicli con gli stessi registri letti via VPI da **un solo** modello
@@ -45,7 +49,7 @@ sola `eval` (`callgrind_annotate --inclusive`), perché il banco del PicoRV32 pe
   Per il 64 core il programma di prova non è mai stato provato su 64 hart (`start.S` dà a tutti la stessa pila): vale
   solo (a) e (b); l'hash della fase 1 non si può usare (altro reset, maschere di due modelli, nomi FNX-IR, FNX-IR di
   prima di C0: rilievo del giro 2). Il modello VPI del 64 core gira da solo: in fase 1 interprete e due modelli
-  insieme facevano 9,75 GB (MISURATO, `rocket-64core-300cicli.txt`); uno solo ne farà meno (STIMATO, si misura).
+  insieme facevano 9,75 GB (MISURATO, `rocket-64core-300cicli.txt`); uno solo fa 1.200 cicli in 4,8 s con 139 MB (MISURATO dal revisore del giro 3).
 - **S3. Secondo modo:** il tempo vero senza callgrind (cicli al secondo, 3 corse, mediana) per ogni chip, scritto
   accanto con le istruzioni al secondo che ne vengono; forchetta indicativa (non una prova che fallisce): fra 0,5 e 5
   istruzioni per ciclo della CPU a 2,3 GHz, cioè 1,2-11,5 × 10^9 al secondo (il Rocket piccolo dà 11,2 × 10^9,

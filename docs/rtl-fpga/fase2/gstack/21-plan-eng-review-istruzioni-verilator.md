@@ -28,3 +28,10 @@ plan-eng-review: **NON PULITO** (1 ALTO, 1 MEDIO). Revisore esterno nuovo: **NON
 | 1 | entrambi | ALTO | il controllo del 64 core con l'hash della fase 1 non si può fare (reset a metà, maschere di due modelli, nomi FNX-IR, FNX-IR prima di C0); l'impronta della sola MMIO non distingue un `main` senza clock | impronta con i registri di ogni core da `rootp`, confrontata con un solo modello VPI della fase 1 per 1.200 cicli; guasto senza clock anche sul 64 core |
 | 2 | skill | MEDIO | memoria del confronto P1 sul 64 core (9,75 GB in fase 1) | un solo modello VPI, da solo; memoria scritta e misurata |
 Verificato dal revisore: finestra 2.000-10.000 dentro il programma (fine fra 10.700 e 10.800 sul piccolo, 11.815 sul grande).
+
+## Giro 3
+plan-eng-review: **PULITO** (1 MEDIO, 2 BASSI). Revisore esterno nuovo: **PULITO** (2 BASSI). Provato dal revisore della
+skill: registri del Rocket piccolo da `rootp` al ciclo 1.200 identici a quelli via VPI del modello della fase 1; senza
+clock tutti 0; 64 core: modello VPI da solo 139 MB, header `-O3` con i 64 `wb_reg_pc`.
+Corretti: nomi anche negli header del ripiego B e conteggio dei core (MEDIO); Verilog di PicoRV32; titolo; impronta
+anche al ciclo 1.200; "2 eval per ciclo". Queste correzioni le rilegge il revisore della review del codice di T9.
