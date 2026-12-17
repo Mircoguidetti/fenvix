@@ -121,3 +121,10 @@ uscita 0
 # /tmp/c0/64/rocket.fnx rifatto con fase1/fnxir/converti.py (ultimo commit 0aeaa85) dal FIR di /tmp/misura_core/64/el; sha cc58e7341675cf68
 # /tmp/c0/64/rocket.fnx (sha cc58e7341675cf68)
 F=8, alfa 1.0: k 256, VCPL 4193 (per FPGA [2663, 2683, 4193, 2654, 2613, 2625, 2628, 2617]); operazioni 1470854, con le letture anticipate 1472862 (255 letture anticipate su 1457); per FPGA [198061, 193199, 199624, 190650, 186561, 192648, 198635, 191747], totale 1551125 = 1.055 x il chip; vertice più grande 56540; km1 113033; divisione kahypar; parole scambiate 34770, coppia più carica [((2, 3), 2570)]; tempi {anticipa: 19 s, dividi: 372 s, compila: 1819 s}; in tutto 2214 s, picco 5795 MiB
+
+## T6, Rocket a 64 core sullo stesso FNX-IR (sha cc58e7341675cf68), --k 256 = 256 core PER FPGA (MISURATO 16-17/12)
+# il k di compila_fpga è per FPGA: F=8 con k 256 sono 2.048 core in tutto
+# F=1, k 256 (256 core), tetto 8 GB: MemoryError std::bad_alloc in KaHyPar (dividi.py _kahypar)
+# F=4, k 256 (1.024 core), tetto 8 GB: ErroreCalendario "core 194: 3082 registri, più di 2.048" (non entra nei registri)
+# F=2, k 256 (512 core), tetto 8 GB: MemoryError std::bad_alloc in KaHyPar (dividi.py riga 120, divisione dentro una FPGA)
+# F=2, k 256, tetto 11,5 GB (macchina libera): stesso MemoryError in KaHyPar (log /tmp/t6/m64-F2-12g.txt)

@@ -15,8 +15,12 @@
 - **RIPORTATO (Parendi, arXiv 2403.04714 v2, §6 e tab. 3):** lr10 = maglia Constellation 10 × 10 con 97 core Rocket
   grandi (FPU, VM), circa 20 M di porte; "#I" = 5,12 milioni di istruzioni x64 per ciclo RTL (Verilator), Verilator
   5.006, g++ 10.5, "-O3". Il paper non dice come conta le istruzioni né le opzioni X.
-- **NON verificato:** il numero del Rocket grande e del 64 core (li misura il passo); se il 64 core si compila con
-  l'`-O3` di Verilator (inlining senza limite) sotto il tetto di memoria.
+- **MISURATO (17/12, `lab/rtl-fpga/fase2/risultati/istruzioni-verilator.txt`, §6):** istruzioni x86 per ciclo RTL
+  PicoRV32 1.712, Rocket piccolo 15.483, Rocket grande 40.511, Rocket a 64 core 1.541.605 (24.088 per core); il 64
+  core si compila con l'`-O3` di Verilator sotto il tetto (verilator 125 s, g++ 1.856 s con 3 lavori, corsa scritta nel file dei risultati); tutti i
+  controlli di S2 e il guasto passati su tutti e 4 i chip.
+- **NON verificato:** il numero su una CPU diversa da questa (Xeon a 2,3 GHz in macchina virtuale); quanto il numero
+  del 64 core dipende dal programma (sui 64 hart il programma di prova non finisce, `start.S`: §6).
 
 ## 1. Cosa fa
 Per PicoRV32, Rocket piccolo, Rocket grande e Rocket a 64 core (FNX-IR e Verilog di oggi): un modello Verilator **solo
@@ -29,7 +33,7 @@ misura vuole un carico che gira); PicoRV32 con la memoria da 64 KiB e il firmwar
 Istruzioni per ciclo = (Ir(N2) − Ir(N1)) / (N2 − N1) con callgrind: Rocket a 1 core N1 = 2.000, N2 = 10.000 (il programma
 di prova finisce fra il ciclo 10.500 e 10.800, MISURATO dal revisore: la finestra resta dentro il programma); PicoRV32
 2.000 e 12.000; 64 core 200 e 1.200 (callgrind circa 42 volte più lento). Si riportano due numeri: processo intero e
-sola `eval` (`callgrind_annotate --inclusive`), perché il banco del PicoRV32 pesa circa il 2%.
+sola `eval` (`callgrind_annotate --inclusive`), perché il banco del PicoRV32 pesa circa il 2% nel prototipo (nella misura del §6 il 3,6%: 1.712 contro 1.650 della sola `eval`).
 
 ## 2. Le scelte
 - **S1. Verilator così com'è**, lo stesso binario della fase 1, stesso Verilog della fase 1 (firtool con `SYNTHESIS`
@@ -76,3 +80,45 @@ sola `eval` (`callgrind_annotate --inclusive`), perché il banco del PicoRV32 pe
 ## 5. Stima (da senior, STIMATO)
 Programma e `main` 1,5 h; compilazioni (64 core: decine di minuti) e corse 1,5 h di macchina; revisioni 1,5 h. Circa
 4-5 h, dentro le 5 h della riga "Numeri" del progetto insieme a T8.
+
+## 6. Risultati (17/12/2026, MISURATO, `lab/rtl-fpga/fase2/risultati/istruzioni-verilator.txt`)
+Programma `lab/rtl-fpga/fase2/numeri/istruzioni_verilator.py` con `numeri/vl_misura.cpp`; rapporto rifatto in awk in
+fondo al file dei risultati (stessi numeri).
+
+| Chip | Istruzioni x86 per ciclo RTL | sola eval | per core | cicli/s senza callgrind (mediana di 3, 3 cifre) | istruzioni/s (STIMATO) |
+| --- | --- | --- | --- | --- | --- |
+| PicoRV32 | 1.712 | 1.650 | 1.712 | 6.490.000 (622.000 cicli) | 11,1 × 10^9 |
+| Rocket piccolo | 15.483 | 15.460 | 15.483 | 470.000 (200.000 cicli) | 7,3 × 10^9 |
+| Rocket grande | 40.511 | 40.487 | 40.511 | 170.000 (50.000 cicli) | 6,9 × 10^9 |
+| Rocket a 64 core | 1.541.605 | 1.541.556 | 24.088 | 703 (3.000 cicli) | 1,08 × 10^9 |
+
+Controlli (S2, §3), tutti passati: (a) impronta con e senza callgrind uguale a 1.200 cicli e a N2; (b) valori dei
+registri dei core (e MMIO) a 1.200 cicli uguali a quelli VPI del modello della fase 1 (33, 544, 544, 2.560 valori;
+non nulli 12, 14, 17, 640); guasto senza fronte di clock preso su tutti e 4; PicoRV32 'ok\n', trap al ciclo 621.533 e
+valore 3331305460; Rocket piccolo e grande 0xC0FFEE01 e 0x2D13DE8 (mcycle 10.692 e 11.815, come la fase 1); core trovati
+64 su 64.
+
+Cose da sapere per leggere i numeri:
+- **Cicli al secondo:** l'avvio del processo è compreso (PicoRV32 circa 4% del tempo, 64 core trascurabile) e fra
+  corse il tempo cambia di circa il 5% (MISURATO dal revisore A del giro 1): per questo 3 cifre. Le istruzioni per
+  ciclo (callgrind) si ripetono esatte (Ir della sola eval uguale fra corse).
+- **Linearità** (informazione, piano §3 prova 3): punto di mezzo a −0,010%, +0,308%, +0,094%, +0,073% del tratto N1-N2 per
+  PicoRV32, Rocket piccolo, Rocket grande, Rocket a 64 core.
+- **Differenze dal piano, scritte (review giro 1):** l'impronta ha i registri dei core e la MMIO, non le uscite (il
+  Rocket ha una sola uscita costante, `io.vivo`; le uscite del PicoRV32 sono registri del chip, confrontati
+  indirettamente dal controllo di fine); il ripiego B è scritto nel codice solo con i nomi nella radice (sul 64 core
+  si fermerebbe con un errore esplicito: non è servito); sul 64 core manca un controllo di fine, quindi uno
+  spostamento di un ciclo del reset non si vedrebbe (sui chip a 1 core lo prende il controllo di fine, provato dal
+  revisore A con `resetn` a 9 cicli: trap 621.534 e ESITO ERRORI); effetto sul numero trascurabile (1,7% fra `wfi` e
+  programma attivo).
+- **Forchetta di S3:** il 64 core sta sotto (1,08 × 10^9 istruzioni al secondo, circa 0,47 istruzioni per ciclo della
+  CPU contro 0,5-5): il modello è grande (498 MB di C++ generato, binario di 22,5 MB) e la CPU aspetta la memoria (STIMATO: causa non misurata). Il numero di istruzioni
+  (callgrind) non dipende da questo; il tempo sì. Scritto, non è un errore della misura: la forchetta era indicativa.
+- **64 core:** il programma di prova non finisce su 64 hart (segno 0 alla fine, come previsto nel piano); a 1.200
+  cicli 640 valori su 2.560 sono non nulli, quindi i core girano. Se Verilator salta parte del lavoro quando i core
+  sono fermi, con un programma vero il numero può salire: non verificato.
+- **Confronto con lr10 (S5):** Parendi dà 5,12 M per 97 core grandi con maglia, circa 53.000 per core (RIPORTATO);
+  qui 24.088 per core sul 64 core (core piccoli, bus) e 40.511 sul Rocket grande a 1 core. Stesso ordine di
+  grandezza; Verilator 5.054 contro 5.006, g++ 13.3 contro 10.5.
+- Il PicoRV32 dà 1.712 contro i 1.965 del prototipo del revisore (altro `main`, altre opzioni): il numero valido è
+  questo, fatto dal programma salvato.

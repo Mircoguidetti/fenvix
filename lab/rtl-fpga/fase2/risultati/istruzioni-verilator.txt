@@ -1,0 +1,70 @@
+# T9: istruzioni x86 di Verilator per ciclo RTL (numeri/istruzioni_verilator.py, 17/12/2026)
+# Verilator 5.054, g++ 13.3, valgrind 3.22, Xeon a 2,3 GHz (4 core, macchina virtuale). Un ciclo RTL = due eval.
+# Uscita del programma così com'è; il rapporto rifatto in awk (numeri/istruzioni.awk) è in fondo.
+
+# T9 pico: /home/claude/strumenti/src-picorv32/picorv32.v (top picorv32), Verilator 5.054, ripiego nessuno
+Verilator -O3, C++ -O3 su 4 file; verilator 0 s, g++ 7 s (MISURATO); voci nell'impronta 2, core trovati 1
+callgrind 2000 cicli: Ir processo 5772372, Ir eval 3307545, 0 s (MISURATO)
+callgrind 7000 cicli: Ir processo 14330067, Ir eval 11556080, 0 s (MISURATO)
+callgrind 12000 cicli: Ir processo 22891291, Ir eval 19804978, 1 s (MISURATO)
+controllo (a) ciclo 1200: impronta con callgrind ced8464ac5110363, senza ced8464ac5110363: uguali
+controllo (a) ciclo 12000: impronta con callgrind 080546ce9106cc8d, senza 080546ce9106cc8d: uguali
+controllo (b) ciclo 1200: 33 valori letti via VPI (modello della fase 1, 1 s), tutti uguali; valori non nulli 12
+guasto senza clock: impronta 299eff347ce0dde3, preso (valori diversi da VPI)
+linearità (informazione): Ir a 7000 cicli 14330067, retta fra N1 e N2 14331832, scarto -0.010% del tratto N1-N2
+tempo 622000 cicli senza callgrind: 0.096, 0.093, 0.096 s, mediana 0.096 s, 6490000 cicli/s (MISURATO, avvio del processo compreso; fra corse circa ±5%); con 1712 istruzioni per ciclo: 11.11 x 10^9 istruzioni/s (STIMATO: misura su finestre diverse)
+corsa a tempo: fine testo ok\n trap 621533 valore 3331305460
+RISULTATO pico n1 2000 n2 12000 ir1 5772372 ir2 22891291 ev1 3307545 ev2 19804978 core 1 istruzioni/ciclo 1712 eval 1650 per-core 1712 (MISURATO)
+ESITO tutti i controlli passati
+
+# T9 piccolo: /tmp/t9/piccolo/rocket.sv (top FnxRocketTop), Verilator 5.054, ripiego nessuno
+Verilator -O3, C++ -O3 su 14 file; verilator 1 s, g++ 11 s (MISURATO); voci nell'impronta 3, core trovati 1
+callgrind 2000 cicli: Ir processo 33911781, Ir eval 30822282, 1 s (MISURATO)
+callgrind 6000 cicli: Ir processo 96226290, Ir eval 93045496, 1 s (MISURATO)
+callgrind 10000 cicli: Ir processo 157777993, Ir eval 154505096, 1 s (MISURATO)
+controllo (a) ciclo 1200: impronta con callgrind c5a9cb886fce3760, senza c5a9cb886fce3760: uguali
+controllo (a) ciclo 10000: impronta con callgrind 3fc26a8fa3770b5d, senza 3fc26a8fa3770b5d: uguali
+controllo (b) ciclo 1200: 544 valori letti via VPI (modello della fase 1, 1 s), tutti uguali; valori non nulli 14
+guasto senza clock: impronta 13f5e200dd66cf83, preso (valori diversi da VPI)
+linearità (informazione): Ir a 6000 cicli 96226290, retta fra N1 e N2 95844887, scarto +0.308% del tratto N1-N2
+tempo 200000 cicli senza callgrind: 0.426, 0.425, 0.430 s, mediana 0.426 s, 470000 cicli/s (MISURATO, avvio del processo compreso; fra corse circa ±5%); con 15483 istruzioni per ciclo: 7.28 x 10^9 istruzioni/s (STIMATO: misura su finestre diverse)
+corsa a tempo: fine segno 0xc0ffee01 valore 0x2d13de8 mcycle 10692
+RISULTATO piccolo n1 2000 n2 10000 ir1 33911781 ir2 157777993 ev1 30822282 ev2 154505096 core 1 istruzioni/ciclo 15483 eval 15460 per-core 15483 (MISURATO)
+ESITO tutti i controlli passati
+
+# T9 grande: /tmp/t9/grande/rocket.sv (top FnxRocketTop), Verilator 5.054, ripiego nessuno
+Verilator -O3, C++ -O3 su 18 file; verilator 3 s, g++ 28 s (MISURATO); voci nell'impronta 3, core trovati 1
+callgrind 2000 cicli: Ir processo 83437070, Ir eval 80259454, 1 s (MISURATO)
+callgrind 6000 cicli: Ir processo 245784316, Ir eval 242513262, 2 s (MISURATO)
+callgrind 10000 cicli: Ir processo 407521860, Ir eval 404159439, 3 s (MISURATO)
+controllo (a) ciclo 1200: impronta con callgrind afc9c0049c80410b, senza afc9c0049c80410b: uguali
+controllo (a) ciclo 10000: impronta con callgrind 9011d64edef686b2, senza 9011d64edef686b2: uguali
+controllo (b) ciclo 1200: 544 valori letti via VPI (modello della fase 1, 1 s), tutti uguali; valori non nulli 17
+guasto senza clock: impronta 13f5e200dd66cf83, preso (valori diversi da VPI)
+linearità (informazione): Ir a 6000 cicli 245784316, retta fra N1 e N2 245479465, scarto +0.094% del tratto N1-N2
+tempo 50000 cicli senza callgrind: 0.293, 0.293, 0.298 s, mediana 0.293 s, 170000 cicli/s (MISURATO, avvio del processo compreso; fra corse circa ±5%); con 40511 istruzioni per ciclo: 6.90 x 10^9 istruzioni/s (STIMATO: misura su finestre diverse)
+corsa a tempo: fine segno 0xc0ffee01 valore 0x2d13de8 mcycle 11815
+RISULTATO grande n1 2000 n2 10000 ir1 83437070 ir2 407521860 ev1 80259454 ev2 404159439 core 1 istruzioni/ciclo 40511 eval 40487 per-core 40511 (MISURATO)
+ESITO tutti i controlli passati
+
+# T9 64: /tmp/t9/64/rocket.sv (top FnxRocketTop), Verilator 5.054, ripiego nessuno
+Verilator -O3, C++ -O3 su 311 file; verilator 125 s, g++ 1856 s (MISURATO); voci nell'impronta 129, core trovati 64
+callgrind 200 cicli: Ir processo 312585764, Ir eval 306013450, 20 s (MISURATO)
+callgrind 700 cicli: Ir processo 1084520792, Ir eval 1077911173, 29 s (MISURATO)
+callgrind 1200 cicli: Ir processo 1854190500, Ir eval 1847569865, 36 s (MISURATO)
+controllo (a) ciclo 1200: impronta con callgrind c261eae64733ea47, senza c261eae64733ea47: uguali
+controllo (b) ciclo 1200: 2560 valori letti via VPI (modello della fase 1, 5 s), tutti uguali; valori non nulli 640
+guasto senza clock: impronta 7945fe51bdf0c383, preso (valori diversi da VPI)
+linearità (informazione): Ir a 700 cicli 1084520792, retta fra N1 e N2 1083388132, scarto +0.073% del tratto N1-N2
+tempo 3000 cicli senza callgrind: 4.250, 4.303, 4.265 s, mediana 4.265 s, 703 cicli/s (MISURATO, avvio del processo compreso; fra corse circa ±5%); con 1541605 istruzioni per ciclo: 1.08 x 10^9 istruzioni/s (STIMATO: misura su finestre diverse)
+corsa a tempo: fine segno 0 valore 0 mcycle 0
+RISULTATO 64 n1 200 n2 1200 ir1 312585764 ir2 1854190500 ev1 306013450 ev2 1847569865 core 64 istruzioni/ciclo 1541605 eval 1541556 per-core 24088 (MISURATO)
+ESITO tutti i controlli passati
+
+# rapporto rifatto in awk (numeri/istruzioni.awk), stessi numeri delle righe RISULTATO
+pico istruzioni/ciclo 1712 eval 1650 per-core 1712
+piccolo istruzioni/ciclo 15483 eval 15460 per-core 15483
+grande istruzioni/ciclo 40511 eval 40487 per-core 40511
+64 istruzioni/ciclo 1541605 eval 1541556 per-core 24088
+# corsa del 64 core: istruzioni_verilator.py 64 --lavoro /tmp/t9/64 --lavori 3 --riusa-vl0 /tmp/q2k/64/vl0 con ulimit -v 7500000 (rocket.sv riusato dalla cartella di lavoro, sha in fondo)
+# rocket.sv del 64 core: sha256 5d28d25a5a77259a..., uguale a /tmp/q2k/64/rocket.sv (fase 1, 15/12); che venga dallo stesso FIR del FNX-IR cc58e734 non è ricontrollato qui, ma il controllo (b) contro il modello VPI della fase 1 è passato (2.560 valori uguali al ciclo 1.200)

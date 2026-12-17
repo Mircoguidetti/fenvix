@@ -262,3 +262,14 @@ F = 1: nessun cambio di comportamento (X1 non si applica; `esporta` vuoto). Tutt
   in `test_anticipa`; F = 8 nei casi della fase 1; alfa passato anche alla divisione fissa della voce B; lista inutile
   tolta; ricerca O(R²) del padrone tolta; commento sbagliato corretto. Scritto e non cambiato: la FPGA 0 riceve tutti
   gli ingressi del chip (le altre solo quelli che leggono), come nel piano (rilievo 4).
+
+## 8. T6: Rocket a 64 core con F = 1, 2, 4 (16-17/12/2026, MISURATO, `risultati/fra-fpga.txt` in fondo)
+- **Il `k` del compilatore fra FPGA è per FPGA:** F = 8 con k 256 vuol dire 2.048 core in tutto (rilievo del
+  revisore esterno di T8, 17/12; la tabella del §7 va letta così: il Rocket grande a F = 8 con k 32 ha 256 core).
+- Stesso FNX-IR (sha cc58e7341675cf68), k 256 per FPGA: **F = 1** si ferma in KaHyPar per memoria (tetto 8 GB);
+  **F = 4** non entra nei registri (un core con 3.082 registri, il massimo è 2.048); **F = 2** si ferma in KaHyPar per
+  memoria sia con 8 GB sia con 11,5 GB (macchina libera). Solo F = 8 si compila (VCPL 4.193, §7).
+- Piano B per F = 1, 2, 4 (non necessario per il traguardo, che usa 8 FPGA): meno core per FPGA (k 128 o 64), o
+  KaHyPar con una configurazione che usa meno memoria. Si fa solo se serve un confronto fra numeri di FPGA.
+- Resta da fare in T6: la corsa del 64 core a F = 8 nel modello C++ (memoria e durata) e capire perché la FPGA 2 ha
+  VCPL 4.193 contro 2.613-2.683 delle altre (`NUMERI.md` §2: è il primo modo per scendere).
