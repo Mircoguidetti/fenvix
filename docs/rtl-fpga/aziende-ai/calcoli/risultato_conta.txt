@@ -1,0 +1,45 @@
+aziende: 13
+tile_ripetute: 8 su 13 -> Etched,SambaNova,Tenstorrent,Positron,Cerebras,Groq,FuriosaAI,Lightmatter
+riscv: 1 su 13 -> Tenstorrent
+memoria_impilata_o_hbm: 5 su 13 -> Etched,SambaNova,Fractile,Olix,FuriosaAI
+multi_chip: 8 su 13 -> Etched,SambaNova,Tenstorrent,Positron,Olix,Groq,Lightmatter,CelestialAI
+uvm: 12 su 13 -> Etched,SambaNova,Fractile,Tenstorrent,Olix,Cerebras,Groq,FuriosaAI,Taalas,Lightmatter,CelestialAI,Enfabrica
+cocotb: 3 su 13 -> Fractile,Tenstorrent,Olix
+verilator: 2 su 13 -> Fractile,Tenstorrent
+sim_commerciale: 3 su 13 -> Tenstorrent,Lightmatter,CelestialAI
+emulatore: 11 su 13 -> Etched,SambaNova,Tenstorrent,Positron,Cerebras,Groq,FuriosaAI,Taalas,Lightmatter,CelestialAI,Enfabrica
+fpga_prototipo: 5 su 13 -> Etched,SambaNova,Tenstorrent,Olix,CelestialAI
+analogico: 1 su 13 -> Lightmatter
+zebu_o_palladium: 8 su 13 -> Etched,SambaNova,Tenstorrent,Positron,Cerebras,FuriosaAI,CelestialAI,Enfabrica
+uvm_richiesto: 9 su 13 -> Etched,SambaNova,Tenstorrent,Olix,Cerebras,FuriosaAI,Taalas,Lightmatter,CelestialAI
+emulatore o prototipo FPGA: 12 su 13
+nessun emulatore nominato: Fractile,Olix
+indipendenti: 10
+emulatore 600 kHz / noi 27,8 kHz = 21.6 volte
+emulatore 780 kHz / noi 27,8 kHz = 28.1 volte
+emulatore 1400 kHz / noi 27,8 kHz = 50.4 volte
+emulatore 2000 kHz / noi 27,8 kHz = 71.9 volte
+comp noi 0.0072 h, emu 18 h a 600 kHz: N* = 1.888e+09 cicli = 18.9 h di corsa nostra
+comp noi 0.0072 h, emu 12 h a 1100 kHz: N* = 1.231e+09 cicli = 12.3 h di corsa nostra
+comp noi 0.0072 h, emu 8 h a 1400 kHz: N* = 8.161e+08 cicli = 8.2 h di corsa nostra
+comp noi 0.0072 h, emu 18 h a 780 kHz: N* = 1.867e+09 cicli = 18.7 h di corsa nostra
+comp noi 0.0072 h, emu 13 h a 1050 kHz: N* = 1.336e+09 cicli = 13.3 h di corsa nostra
+comp noi 0.0072 h, emu 24 h a 2000 kHz: N* = 2.435e+09 cicli = 24.3 h di corsa nostra
+comp noi 0.6667 h, emu 18 h a 600 kHz: N* = 1.819e+09 cicli = 18.2 h di corsa nostra
+comp noi 0.6667 h, emu 12 h a 1100 kHz: N* = 1.164e+09 cicli = 11.6 h di corsa nostra
+comp noi 0.6667 h, emu 8 h a 1400 kHz: N* = 7.488e+08 cicli = 7.5 h di corsa nostra
+comp noi 0.6667 h, emu 18 h a 780 kHz: N* = 1.799e+09 cicli = 18.0 h di corsa nostra
+comp noi 0.6667 h, emu 13 h a 1050 kHz: N* = 1.268e+09 cicli = 12.7 h di corsa nostra
+comp noi 0.6667 h, emu 24 h a 2000 kHz: N* = 2.368e+09 cicli = 23.7 h di corsa nostra
+comp noi 8.0000 h, emu 18 h a 600 kHz: N* = 1.049e+09 cicli = 10.5 h di corsa nostra
+comp noi 8.0000 h, emu 12 h a 1100 kHz: N* = 4.107e+08 cicli = 4.1 h di corsa nostra
+comp noi 8.0000 h, emu 8 h a 1400 kHz: N* = 0.000e+00 cicli = 0.0 h di corsa nostra
+comp noi 8.0000 h, emu 18 h a 780 kHz: N* = 1.038e+09 cicli = 10.4 h di corsa nostra
+comp noi 8.0000 h, emu 13 h a 1050 kHz: N* = 5.140e+08 cicli = 5.1 h di corsa nostra
+comp noi 8.0000 h, emu 24 h a 2000 kHz: N* = 1.624e+09 cicli = 16.2 h di corsa nostra
+comp noi 60.0000 h, emu 18 h a 600 kHz: N* = 0.000e+00 cicli = 0.0 h di corsa nostra
+comp noi 60.0000 h, emu 12 h a 1100 kHz: N* = 0.000e+00 cicli = 0.0 h di corsa nostra
+comp noi 60.0000 h, emu 8 h a 1400 kHz: N* = 0.000e+00 cicli = 0.0 h di corsa nostra
+comp noi 60.0000 h, emu 18 h a 780 kHz: N* = 0.000e+00 cicli = 0.0 h di corsa nostra
+comp noi 60.0000 h, emu 13 h a 1050 kHz: N* = 0.000e+00 cicli = 0.0 h di corsa nostra
+comp noi 60.0000 h, emu 24 h a 2000 kHz: N* = 0.000e+00 cicli = 0.0 h di corsa nostra
