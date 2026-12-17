@@ -1,8 +1,8 @@
 """Quanto resta del 3x su lr10 quando il banco gira fuori dal motore (cocotb o UVM), per scenario.
 Cosa si conta: tempo per ciclo RTL = tempo del chip + tempo del banco + viaggio host<->FPGA, mediato su N cicli fra
 due interventi del banco. Velocita' relativa = tempo con Verilator / tempo con noi, con lo stesso banco.
-Il chip in Verilator costa sempre T_VER, con noi T_NOI = T_VER / 3: senza banco il rapporto e' 3 esatto.
-Rifatto in velocita.awk con frequenze invece che tempi.
+Il chip in Verilator costa sempre T_VER, con noi T_NOI = 1/27,8 kHz: senza banco il rapporto e' 2,999 (3 arrotondato).
+Rifatto in velocita.awk con frequenze invece che tempi (stesso modello riscritto: controlla i conti, non il modello).
 
 Dati (etichette in STIMA.md):
   T_VER  = 1/9,27 kHz: miglior Verilator multithread su lr10, solo chip (RIPORTATO, Parendi, PIANO.md)

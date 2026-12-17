@@ -1,13 +1,37 @@
-aziende: 19
-UVM nominato: 17 su 19 = 89.5%
-cocotb nominato: 2 su 19 = 10.5%
-C/C++ per i test: 6 su 19 = 31.6%
-Verilator: 1 su 19 = 5.3%
-simulatore commerciale nominato: 5 su 19 = 26.3%
-emulazione o prototipo FPGA: 14 su 19 = 73.7%
-metodo principale UVM+cocotb: 1 su 19 = 5.3%
-metodo principale UVM: 15 su 19 = 78.9%
-metodo principale cocotb: 1 su 19 = 5.3%
-metodo principale nessuno: 2 su 19 = 10.5%
-UVM come metodo principale (anche con cocotb): 16 su 19 = 84.2%
-cocotb come metodo principale (anche con UVM): 2 su 19 = 10.5%
+tutte: 19 aziende
+  UVM nominato: 17 su 19 = 89.5%
+  cocotb nominato: 2 su 19 = 10.5%
+  C/C++ per i test: 7 su 19 = 36.8%
+  Verilator: 1 su 19 = 5.3%
+  simulatore commerciale nominato: 5 su 19 = 26.3%
+  emulazione o prototipo FPGA: 14 su 19 = 73.7%
+  metodo principale UVM+cocotb: 1 su 19 = 5.3%
+  metodo principale UVM: 14 su 19 = 73.7%
+  metodo principale cocotb: 1 su 19 = 5.3%
+  metodo principale nessuno: 3 su 19 = 15.8%
+  UVM come metodo principale (anche con cocotb): 15 su 19 = 78.9%
+  cocotb come metodo principale (anche con UVM): 2 su 19 = 10.5%
+nominano emulazione o prototipo FPGA: 14 aziende
+  UVM nominato: 14 su 14 = 100.0%
+  cocotb nominato: 1 su 14 = 7.1%
+  C/C++ per i test: 2 su 14 = 14.3%
+  Verilator: 0 su 14 = 0.0%
+  simulatore commerciale nominato: 5 su 14 = 35.7%
+  emulazione o prototipo FPGA: 14 su 14 = 100.0%
+  metodo principale UVM+cocotb: 1 su 14 = 7.1%
+  metodo principale UVM: 12 su 14 = 85.7%
+  metodo principale nessuno: 1 su 14 = 7.1%
+  UVM come metodo principale (anche con cocotb): 13 su 14 = 92.9%
+  cocotb come metodo principale (anche con UVM): 1 su 14 = 7.1%
+non la nominano: 5 aziende
+  UVM nominato: 3 su 5 = 60.0%
+  cocotb nominato: 1 su 5 = 20.0%
+  C/C++ per i test: 5 su 5 = 100.0%
+  Verilator: 1 su 5 = 20.0%
+  simulatore commerciale nominato: 0 su 5 = 0.0%
+  emulazione o prototipo FPGA: 0 su 5 = 0.0%
+  metodo principale UVM: 2 su 5 = 40.0%
+  metodo principale cocotb: 1 su 5 = 20.0%
+  metodo principale nessuno: 2 su 5 = 40.0%
+  UVM come metodo principale (anche con cocotb): 2 su 5 = 40.0%
+  cocotb come metodo principale (anche con UVM): 1 su 5 = 20.0%

@@ -11,23 +11,26 @@ come le aziende di chip scrivono i test di verifica.
 
 ## In breve
 
-1. **UVM domina.** È il metodo principale per 16 aziende su 19 (84%) e lo nominano in 17 su 19 (89%). cocotb è metodo
-   principale per 2 su 19 (11%), da solo solo per 1 (Fractile) (MISURATO sugli annunci letti; campione piccolo, vedi
-   limiti). Lo studio Wilson va nella stessa direzione (RIPORTATO di seconda mano, sotto).
+1. **UVM domina.** È il metodo principale (chiesto come requisito o detto in uso) per 15 aziende su 19 (79%) e lo
+   nominano 17 su 19 (89%). cocotb è metodo principale per 2 su 19 (11%), da solo solo per 1 (Fractile) (MISURATO sugli
+   annunci letti; campione piccolo, vedi limiti). Lo studio Wilson va nella stessa direzione (RIPORTATO di seconda mano).
+   **Ma nel gruppo più vicino al nostro cliente** (le 5 aziende che non nominano emulazione né prototipi su FPGA) UVM è
+   principale solo per 2 su 5 e C/C++ è nominato da 5 su 5: lì contano di più i banchi C/DPI (già in fase 5) e cocotb.
 2. **cocotb costa circa 42-67 ore di lavoro di Claude (5-8,5 giorni), a 0 €** sul modello C++ del motore (STIMATO,
-   tabella §3). Di queste, 33-52 ore sono un "guscio" comune che serve anche a UVM e alla voce D della fase 5.
+   tabella §3), più 10-20 ore e 11-22 € su FPGA in fase 5. Di queste, 33-52 ore sono un "guscio" comune che serve
+   anche a UVM e alla voce D della fase 5. Vale per chip con un solo clock, come tutto il motore oggi.
 3. **UVM "a segnali" costa altre 26-43 ore (3-5,5 giorni) sopra cocotb, o 59-95 ore da solo** (STIMATO, §4). Ha un
    prerequisito che non è in questa stima: il motore oggi ha un solo clock, e molti chip dei clienti ne hanno di più.
 4. **Velocità (STIMATO, `velocita.py`): se il banco del cliente tocca il chip a ogni ciclo, il 3× su lr10 scende a
-   1,3-1,5× con cocotb e a 1,4-2,1× con UVM.** Se il banco interviene ogni 100 cicli o più (un test lungo che fa partire
+   1,3-2,3× con cocotb (1,4-1,5× con il banco misurato da coreblocks) e a 1,4-2,1× con UVM.** Se il banco interviene ogni 100 cicli o più (un test lungo che fa partire
    un sistema operativo e guarda solo la seriale), il 3× resta (2,9-3,0×). Serve un comando nel motore "corri N cicli o
    finché questo segnale cambia".
 
 **Da CEO, quello che penso:**
 - **Il primo prodotto non ha bisogno di UVM.** Il "test lungo" su cui ci misuriamo (avvio di un sistema operativo su un
   SoC) si fa con software sul core e banchi C/DPI (il flusso di Chipyard "heavily uses DPI calls", memo di verifica
-  §5.3), ed è già nella fase 5 del piano.
-- **UVM serve per il lavoro di tutti i giorni dei team di verifica** (16 su 19): regressioni corte sui blocchi. Lì il
+  §5bis, da Parendi sez. 5.3), ed è già nella fase 5 del piano.
+- **UVM serve per il lavoro di tutti i giorni dei team di verifica** (15 su 19 come metodo principale): regressioni corte sui blocchi. Lì il
   banco tocca il chip spesso e il nostro vantaggio scende a 1,4-2,1×. Non è da chiudere: è la strada per allargare il
   mercato dopo, con i numeri veri della fase 4.
 - **Non sono d'accordo che cocotb sia la porta d'ingresso principale.** È la parte facile, e la propongo in fase 5
@@ -42,7 +45,8 @@ come le aziende di chip scrivono i test di verifica.
 
 - **MISURATO (da me, 17/12):** i 19 annunci letti (link e citazione per riga in `aziende.csv`); i conteggi
   (`risultato_mappa.txt` = `risultato_mappa_awk.txt`); i conti di velocità (`risultato_velocita.txt` =
-  `risultato_velocita_awk.txt`, il secondo fatto con le frequenze invece che con i tempi); l'interfaccia del motore
+  `risultato_velocita_awk.txt`; il secondo modo usa le frequenze invece dei tempi ma è lo stesso modello riscritto:
+  controlla i conti, non il modello); l'interfaccia del motore
   letta nel codice: `fase2/modello/veloce.py` (`scrivi_ingressi`, `vcycle` che restituisce uscite, registri e memorie
   per nome, ma il nome si risolve in Python; la libreria C `libmotore.so` lavora per core e registro) e
   `contratti/FNX-IR.md` §1 (un solo clock, niente X e Z).
@@ -54,7 +58,7 @@ come le aziende di chip scrivono i test di verifica.
   intervento del banco (0, 2, 10 µs: stesso ordine del t_x di `NUMERI.md`, ma è un'altra cosa: t_x è lo scambio fra FPGA
   già dentro i 35,96 µs del ciclo; il viaggio del banco si aggiunge); la quota del banco UVM nel tempo (20% e 50%).
 - **NON verificato:** che un banco cocotb o UVM giri con Verilator su un guscio che chiama il motore via DPI (è il
-  primo lavoro, G0); che UVM compilato con `UVM_NO_DPI` accetti funzioni `uvm_hdl_*` nostre (U3); le licenze dei
+  primo lavoro, G0); che Verilator accetti le funzioni `uvm_hdl_*` scritte da noi in C al posto del file C di UVM (U3); le licenze dei
   simulatori commerciali in un servizio cloud; quanto pesa davvero il banco dei clienti (non pubblico); la velocità dei
   simulatori commerciali.
 
@@ -66,23 +70,29 @@ desiderabile; **"metodo principale"** = quello che l'annuncio chiede come requis
 
 | Cosa | Aziende | % | Etichetta |
 | --- | --- | --- | --- |
-| UVM metodo principale (anche insieme a cocotb) | 16 su 19 | 84,2% | MISURATO |
+| UVM metodo principale (anche insieme a cocotb) | 15 su 19 | 78,9% | MISURATO |
 | cocotb metodo principale (anche insieme a UVM) | 2 su 19 (Olix, Fractile) | 10,5% | MISURATO |
-| nessun metodo nominato (SystemVerilog con C/C++ o Python) | 2 su 19 (Axelera, Codasip) | 10,5% | MISURATO |
+| nessun metodo chiesto come requisito | 3 su 19 (Axelera, Codasip; Groq ha UVM solo fra i "Highly valued, not required") | 15,8% | MISURATO |
 | UVM nominato | 17 su 19 | 89,5% | MISURATO |
-| C/C++ per i test nominato | 6 su 19 | 31,6% | MISURATO |
+| C/C++ per i test nominato | 7 su 19 | 36,8% | MISURATO |
 | Verilator nominato | 1 su 19 (Fractile) | 5,3% | MISURATO |
 | simulatore commerciale nominato (VCS, Xcelium, Questa) | 5 su 19 | 26,3% | MISURATO |
 | emulazione o prototipo su FPGA nominato | 14 su 19 | 73,7% | MISURATO |
 
 - **cocotb da solo:** Fractile ("Cocotb (used for all our testbench collateral), Verilator, Icarus Verilog"); nomina
   UVM solo come competenza gradita. Olix chiede tutti e due.
+- **Il gruppo più vicino al cliente del piano** (regola del CLAUDE.md: il cliente non compra emulatori). Le 14 aziende
+  che nominano emulazione o prototipi su FPGA hanno UVM principale in 13 su 14; le 5 che non li nominano (Tenstorrent,
+  d-Matrix, Fractile, Axelera, Codasip) hanno UVM principale in 2 su 5, cocotb in 1 su 5, nessun metodo in 2 su 5, e
+  C/C++ nominato in 5 su 5 (MISURATO, `risultato_mappa.txt`). Cinque aziende sono troppo poche per una percentuale, e
+  "nominare l'emulazione" non vuol dire comprare un emulatore (Olix e Ventana nominano prototipi su FPGA). Ma indica che
+  per il nostro cliente la strada C/DPI della fase 5 pesa almeno quanto UVM.
 - **Progetti pubblici:** OpenTitan usa UVM 1.2 con VCS per la firma, Verilator non per UVM; CORE-V-VERIF (OpenHW,
   CVA6) ha i banchi principali in UVM per simulatori commerciali e un banco "core" a parte per Verilator.
 - **Wilson (RIPORTATO di seconda mano):** UVM "expected to saturate ... in the mid- to upper-70 percent range" (Harry
   Foster su semiengineering.com, maggio 2019, sui dati dello studio 2018: è una previsione, non un dato 2024); il 27%
   dei progetti ASIC usa Python per i test ma l'11% un metodo Python come cocotb (Lars Asplund, "GitHub facts", pagina
-  scritta sui dati Wilson 2018-2020; l'anno esatto di questa frase la pagina non lo dice). Il nostro 84% e 11% sono
+  scritta sui dati Wilson 2018-2020; l'anno esatto di questa frase la pagina non lo dice). Il nostro 79% e 11% sono
   nello stesso ordine.
 - **Limiti del campione:** 19 aziende, un annuncio ciascuna; trovate con ricerche che contenevano "UVM cocotb", quindi
   c'è una spinta verso chi nomina questi strumenti; un annuncio dice cosa si chiede a chi entra, non tutto il flusso;
@@ -94,7 +104,7 @@ desiderabile; **"metodo principale"** = quello che l'annuncio chiede come requis
 Oggi il motore fa un ciclo alla volta guidato da Python (`veloce.Macchina`). cocotb e UVM girano sulla CPU, il chip sul
 motore: il tempo di un ciclo diventa chip + banco + viaggio host-FPGA. Il banco costa anche a Verilator, quindi il
 nostro vantaggio si diluisce. Conto su lr10 (`velocita.py`; il chip costa sempre 107,87 µs in Verilator e 35,97 µs da
-noi, cioè 3× senza banco):
+noi, cioè 2,999× senza banco, 3× arrotondato; il piano scrive 35,96 µs per lo stesso ciclo):
 
 | Scenario | Velocità contro Verilator MT, viaggio 0 / 2 / 10 µs | Etichetta |
 | --- | --- | --- |
@@ -115,8 +125,9 @@ Da dove vengono i numeri del banco:
   stessa prova con cxxsim fa 0,886 s): è un po' più alto del solo Python, quindi prudente. Per questo la tabella dà anche
   20 e 200 µs.
 - **4,7 µs:** (580 − 17) s diviso 1,2·10^8 cicli; 580 e 17 s sono RIPORTATI (discussione cocotb #3579: cocotb che
-  genera solo il clock contro Verilator in C++), i 1,2·10^8 cicli sono un conto nostro ("10 s simulati a 12 MHz"). È
-  cocotb 1.x: cocotb 2.0 ha il clock in C++ ("higher performance due to less handshaking"), quindi lo scenario è
+  genera solo il clock contro Verilator in C++; il dato sicuro è il rapporto 580/17 = 34×). I 1,2·10^8 cicli sono
+  un'ipotesi nostra: "10 s a 12 MHz" la discussione lo dice per la prova con Icarus, e le due prove dopo potrebbero avere
+  un'altra durata. È cocotb 1.x: cocotb 2.0 ha il clock in C++ ("higher performance due to less handshaking"), quindi lo scenario è
   pessimista.
 - **UVM 20%:** esempio di van der Schoot e Yehia (DVCon): con l'80% del tempo nel chip e il 20% nel banco anche un
   emulatore infinitamente veloce non supera 5×.
@@ -130,7 +141,7 @@ della fase 3 (piccolo: un contatore e un confronto).
 **Strada scelta (cambiata dopo la revisione gstack, deciso da Claude, da rivedere):** un solo **guscio** per cocotb e
 per UVM. Il guscio è un modulo SystemVerilog generato da noi con le stesse porte del chip; a ogni fronte di clock passa
 gli ingressi al motore e prende le uscite via DPI-C. Lo si compila con Verilator così com'è, e cocotb gira con Verilator
-così com'è (cocotb supporta Verilator da 5.036 in su). Nessuno strumento esterno modificato. Costa meno di una libreria
+così com'è (cocotb 2.0 vuole Verilator 5.036 o più nuovo; cocotb 1.9.2 diceva 5.022). Nessuno strumento esterno modificato. Costa meno di una libreria
 VPI nostra (che resta come seconda versione, per vedere i segnali interni) e serve anche a UVM e alla voce D della fase 5.
 
 | # | Lavoro | Ore | Perché |
@@ -144,7 +155,7 @@ VPI nostra (che resta come seconda versione, per vedere i segnali interni) e ser
 | K1 | cocotb sul guscio: avvio con `cocotb_tools.runner` o Makefile di cocotb, solo porte visibili in v1 | 3-5 | è il flusso normale di cocotb con Verilator |
 | K2 | Prove cocotb: test scritti apposta per ogni caso di G3 (attese di fronte, di tempo, ReadOnly), più i test di cocotb che usano solo le porte | 6-10 | i casi limite sono quelli di G3 visti da cocotb |
 | | **Totale cocotb sul modello C++, a 0 €** | **42-67 (5-8,5 giorni)** | |
-| C6 | Su FPGA (fase 5): comando "corri N cicli o finché il segnale cambia" nel core RTL, usato dal guscio quando il banco aspetta | 10-20 | logica piccola, ma ogni prova passa da una sintesi; 5-10 h di f2.6xlarge = 11-22 € (prezzo di PIANO-v4: 100,14 € per 45 h) |
+| C6 | Su FPGA (fase 5): il guscio usa il comando "corri N cicli o finché il segnale cambia" quando il banco aspetta; prove sul SoC grande | 10-20 | il comando entra nel core già dal progetto della fase 3 e passa nelle sue sintesi (nessuna sintesi in più qui); restano il runtime e le prove: 5-10 h di f2.6xlarge = 11-22 € (prezzo di PIANO-v4: 100,14 € per 45 h). Se il comando va aggiunto dopo, servono 1-2 sintesi sue: +14,50-29 € (72,51 € per 5 sintesi in PIANO-v4) |
 | v2 | Libreria VPI nostra, così cocotb vede anche i segnali interni (`dut.blocco.segnale`) | 30-45 | dopo, solo se un cliente lo chiede: circa 800-1.200 righe C++ e la semantica di G3 rifatta per la VPI |
 
 **Il registro gstack** mostra che la fase 1 è finita molto prima della stima in settimane; qui stimo in ore come il
@@ -169,7 +180,7 @@ simulatore SystemVerilog sulla CPU della stessa macchina, con il guscio di §3 a
 | --- | --- | --- | --- |
 | G0-G4 | Guscio comune (se cocotb non è già fatto) | 33-52 | §3 |
 | U0 | Prova con Verilator 5 e UVM 2017 (gratis): l'esempio UVM di Antmicro su un piccolo chip, prima tutto in Verilator, poi con il chip dietro il guscio | 6-10 | Antmicro dichiara che UVM 2017 si elabora, non che ogni banco funziona; il suo esempio usa `+define+UVM_NO_DPI` |
-| U3 | Accesso "da dietro" ai registri che UVM usa (`uvm_hdl_read`, `uvm_hdl_deposit`, `uvm_reg`): con `UVM_NO_DPI` si danno funzioni nostre che usano G2; `force` e `release` fermati con un messaggio | 5-8 | i banchi UVM usano spesso il backdoor; NON VERIFICATO che UVM accetti funzioni nostre in questo modo |
+| U3 | Accesso "da dietro" ai registri che UVM usa (`uvm_hdl_read`, `uvm_hdl_deposit`, `uvm_reg`): UVM si compila **senza** `UVM_NO_DPI` (che spegne le `uvm_hdl_*` con un errore fatale, revisore giro 2 dal sorgente di UVM 2017), con le sole `UVM_REGEX_NO_DPI` e `UVM_CMDLINE_NO_DPI`; le funzioni C `uvm_hdl_*` le scriviamo noi sopra G2 e si collegano al posto del file C di UVM, senza toccare i sorgenti di UVM; `force` e `release` fermati con un messaggio | 5-8 | i banchi UVM usano spesso il backdoor; NON VERIFICATO che Verilator accetti questa variante |
 | U4 | Asserzioni (SVA) legate al chip con `bind`: restano nel simulatore solo quelle sulle porte; quelle sui segnali interni si elencano e si dichiarano | 3-5 | metterle nel motore (come fanno gli emulatori) è un lavoro grande, 40-80 h STIMATO: dopo |
 | U5 | Prove: stesso esito e stessa copertura del banco UVM tutto in Verilator e con il chip dietro il guscio, su 2-3 banchi UVM pubblici che girano in Verilator | 12-20 | trovare banchi UVM pubblici che girano interi in Verilator è già una parte del lavoro |
 | | **Totale UVM sopra cocotb** | **26-43 (3-5,5 giorni)** | |
@@ -180,13 +191,13 @@ simulatore SystemVerilog sulla CPU della stessa macchina, con il guscio di §3 a
 
 **Strada B, "a transazioni" (quella degli emulatori, dopo):** i driver e i monitor del banco diventano logica
 sintetizzabile dentro il motore, e UVM manda solo transazioni. Così gli emulatori arrivano a 60-491× sui banchi UVM (van
-der Schoot e Yehia, tab. I, RIPORTATO), ma il cliente deve dividere il banco in due e noi dovremmo compilare quei driver
+der Schoot e Yehia, tab. I, RIPORTATO: contro un simulatore commerciale, non contro Verilator multithread), ma il cliente deve dividere il banco in due e noi dovremmo compilare quei driver
 nel motore. Stima larga: 80-160 h più il lavoro del cliente (STIMATO, molto incerto). Non prima dei numeri della fase 4.
 
 **Piani B UVM:**
 - **Se Verilator non regge i banchi UVM (U0 o U5):** stessa strada A con il simulatore commerciale del cliente (U8): il
   nostro lavoro non cambia, cambia chi paga la licenza. Ogni passo che costa si chiede prima a Mirco.
-- **Se U3 non va** (UVM non accetta funzioni nostre, o un registro è stato tolto dal compilatore e non ha più un nome):
+- **Se U3 non va** (Verilator non accetta le funzioni nostre, o un registro è stato tolto dal compilatore e non ha più un nome):
   il banco usa l'accesso "dal davanti" (scritture e letture sul bus del chip), che UVM ha sempre; si dichiara quali
   registri non si vedono. +2-4 h per l'elenco dei nomi persi.
 - **Se la velocità a segnali è troppo bassa (1,4-2,1×):** si vende il test lungo, dove resta il 3×, e la strada B si
@@ -202,14 +213,14 @@ guscio comune (33-52 h) è in buona parte dentro D e non si conta due volte.
 
 | Lavoro | Dove | Costo | Etichetta |
 | --- | --- | --- | --- |
-| comando "corri a blocchi / fino a un segnale" | progetto del core, prima della fase 3 | una riga nel progetto, 0 € | STIMATO |
-| cocotb sul modello C++ (G0-G4, K1-K2) | fase 5, in parallelo alle primitive (si può anche partire prima, a 0 €) | 42-67 h (5-8,5 g), 0 € | STIMATO |
+| comando "corri a blocchi / fino a un segnale" | progetto del core, prima della fase 3; passa nelle sintesi della fase 3 | una riga nel progetto, 0 € in più | STIMATO |
+| cocotb sul modello C++ (G0-G4, K1-K2), solo chip a un clock | fase 5, in parallelo alle primitive (si può anche partire prima, a 0 €) | 42-67 h (5-8,5 g), 0 € | STIMATO |
 | cocotb su FPGA (C6) | fase 5, con la prova finale | 10-20 h, 11-22 € | STIMATO |
 | più clock nel motore (U6) | prima della fase 5b | da stimare | - |
 | UVM strada A (U0, U3-U5) | fase 5b, opzione, dopo cocotb | 26-43 h (3-5,5 g), 0 € con Verilator | STIMATO |
 | UVM strada B (transazioni) | dopo la fase 6, con i numeri della fase 4 | 80-160 h | STIMATO, molto incerto |
 
-Il piano dice oggi "Non copre ... UVM" (PIANO.md §8). Proposta: cocotb dentro la fase 5 (+5-8,5 giorni), UVM come
+Il piano dice oggi "Non copre ... UVM" (PIANO.md §8). Proposta: cocotb dentro la fase 5 (+6,5-11 giorni con C6: 52-87 h), UVM come
 fase 5b facoltativa con i numeri della fase 4 in mano. Decisione di Mirco.
 
 ## Revisione
@@ -219,7 +230,15 @@ fase 5b facoltativa con i numeri della fase 4 in mano. Decisione di Mirco.
   R9 etichette del banco cocotb, R10 nomi in C++, R11 regola "nomina", R12 viaggio e t_x, R13 testi, R14 piani B).
 - Revisore esterno giro 1: NON PULITO (1 alto: modello UVM; 3 medi: tre righe di `aziende.csv`, anno della fonte Wilson,
   ore UVM; 2 bassi: etichetta dei 114 µs, cicli di #3579), tutti corretti.
-- Giri successivi: sotto.
+  Le tre righe: Fractile UVM nominato 0 → 1; Olix emulazione 0 → 1; Groq emulazione 0 → 1 (in più, controllando
+  da me: Ventana emulazione 0 → 1 per "prototyping platforms").
+- Giro 2: gstack `review` completa con tutti gli specialisti (`gstack/02-review-correzioni.md`): NON PULITO, 0 critici,
+  1 alto (mappa non divisa per il cliente del piano), 4 medi (un clock anche per cocotb, giorni senza C6, sintesi di C6,
+  riassunto cocotb 1,3-1,5), 7 bassi (rimando al memo, ipotesi dei 1,2·10^8 cicli, 2,999 e 35,96/35,97, casi limite dei
+  programmi, secondo modo uguale al primo, versione di Verilator e base dei 60-491×, righe cambiate non nominate); tutti
+  corretti in questa versione. Revisore esterno giro 2: PULITO (0 critici, 0 alti; 2 medi: Groq non è UVM principale
+  per la regola del §1, U3 impossibile con `UVM_NO_DPI`; 1 basso: Neurophos nomina banchi in C), tutti corretti.
+- Giro 3: sotto.
 
 ## Fonti
 - Annunci: link per riga in `lab/rtl-fpga/testbench-clienti/aziende.csv` (letti il 17/12/2026).
