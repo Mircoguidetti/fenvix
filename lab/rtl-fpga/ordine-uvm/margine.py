@@ -34,3 +34,7 @@ for nb in (2, 3):
     print(f"rimedio, caso alto, {nb} banchi: tolte {U['U4'][1] + via:.2f} h; restano {resto:.2f} h = {resto/8:.2f} g, margine {MARGINE_F5-resto/8:.2f} g")
 c = (k[0] + K0[0], k[1] + K0[1])
 print(f"cocotb dopo la prova finale (K0 + K1-K2): {c[0]}-{c[1]} h | 8 h/g: {c[0]/8:.2f}-{c[1]/8:.2f} g | ritmo fase 2: {c[0]*RITMO:.2f}-{c[1]*RITMO:.2f} g")
+# ore del rimedio, intervallo intero: minimo = U4 basso + U5 basso su 2 banchi; massimo = U4 alto + U5 alto su 3 banchi
+rmin = U["U4"][0] + U["U5"][0] * 1 / 2
+rmax = U["U4"][1] + U["U5"][1] * 2 / 3
+print(f"rimedio, ore spostate: U5 {U['U5'][0]/2:.2f}-{U['U5'][1]*2/3:.2f} h; con U4 {rmin:.2f}-{rmax:.2f} h")

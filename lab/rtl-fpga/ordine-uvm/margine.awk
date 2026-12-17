@@ -13,4 +13,5 @@ END {
     printf "rimedio, caso alto, %d banchi: tolte %.2f h; restano %.2f h = %.2f g, margine %.2f g\n", n, b["U4"] + via, resto, resto/8, M-resto/8 }
   ca = a["K"] + a["K0"]; cb = b["K"] + b["K0"]
   printf "cocotb dopo la prova finale (K0 + K1-K2): %d-%d h | 8 h/g: %.2f-%.2f g | ritmo fase 2: %.2f-%.2f g\n", ca, cb, ca/8, cb/8, ca*R, cb*R
+  printf "rimedio, ore spostate: U5 %.2f-%.2f h; con U4 %.2f-%.2f h\n", a["U5"]/2, b["U5"]*2/3, a["U4"] + a["U5"]/2, b["U4"] + b["U5"]*2/3
 }
