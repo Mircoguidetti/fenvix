@@ -1,0 +1,6 @@
+compilazione: F = 8, k = 256, VCPL 2927 (per FPGA [2580, 2583, 2550, 2927, 2657, 2612, 2734, 2521]), letture anticipate 258 su 1457, operazioni 1470854 -> 1504983, per FPGA [202818, 198228, 189641, 203541, 202711, 197639, 197850, 191229] (copie 78674), parole scambiate 34865, 2440.3 s
+2 Vcycle uguali fra modello_rif e modello C++ (stato per nome a ogni Vcycle); modello_rif 0.1 Vcycle/s, modello C++ da Python (ctypes, stato per nome a ogni Vcycle) 0.9 Vcycle/s (MISURATO)
+corri: 300 Vcycle in 57.197 s (5.2 Vcycle/s), VCPL 2927, 2048 core, 2213087 istruzioni per Vcycle
+senza hash: corri: 300 Vcycle in 37.657 s (8.0 Vcycle/s), VCPL 2927, 2048 core, 2213087 istruzioni per Vcycle
+300 cicli: stato per nome del modello C++ (corri) uguale all'interprete della fase 1 a ogni ciclo (sha256 di uscite, registri e memorie), hash finale c43068a106cc65de; corri 64.0 s compresa la lettura, interprete con l'hash 149.0 s (MISURATO)
+in tutto 2930 s

@@ -13,6 +13,8 @@ con un criterio di stop (§3), poi il codice vero solo per quello che i prototip
   piccoli a caso: 0 violazioni.
 - **Verificato (MISURATO, stessa uscita):** i numeri della tabella del §1, compreso il 64 core F 8 k 256 (corsa di
   2.359 s); `analisi/collo_core.py` per il contenuto del core collo.
+- **Verificato (MISURATO, 17/12, codice vero, §4 "Risultati del codice vero"):** 64 core F 8 da 3.394 a 2.927 con il
+  modello C++ uguale all'interprete per 300 cicli; Rocket senza guadagno a F 1 e F 2, −0,8% a F 8.
 - **NON verificato:** il guadagno dei due prototipi (§3 è STIMATO, lo misurano i prototipi); la causa del +43% della
   FPGA lenta del 64 core (rete o priorità: lo dice il prototipo P1).
 
@@ -211,6 +213,27 @@ core). Al più 8 passi per FPGA e al più F FPGA: sul 64 core qualche minuto con
 8. Misure: Rocket piccolo e grande F 1 (`mgen.py` con e senza) e F 2/8 (`misura_fra_fpga.py` con e senza), 64 core F 8
    intero (corsa di circa 40 minuti) e modello C++ (`prova_rocket_cpp.py`) sul Rocket grande F 8 e sul 64 core (300
    cicli) uguali all'interprete.
+
+### Risultati del codice vero (17/12, MISURATO)
+| circuito | senza spostamento | con spostamento | file |
+|---|---|---|---|
+| 64 core, F 8, k 256 (FPGA 3 la più lenta) | 3.394 | **2.927 (−13,8%)**; le altre FPGA uguali | `risultati/sposta-64core-cpp.txt` |
+| Rocket grande, F 8 (k 32 scelto dalla scansione) | 1.906 | 1.891 (−0,8%) | `risultati/sposta-rocket-fx.txt` |
+| Rocket grande, F 2 (k 128) | 1.393 | 1.393 (primo passo buttato) | `risultati/sposta-rocket-fx.txt` |
+| Rocket piccolo, F 1 (k 64) | 1.232 | 1.232 (primo passo buttato) | `risultati/sposta-rocket-f1.txt` |
+| Rocket grande, F 1 (k 128) | 1.465 | 1.465 (primo passo buttato) | `risultati/sposta-rocket-f1.txt` |
+| FPGA salvate (regressione) | 3.394 e 2.427 | 2.927 e 2.083, come il prototipo | `risultati/sposta-regressione.txt` |
+
+- Il 64 core F 8 compilato con lo spostamento gira nel modello C++ per 300 cicli con stato uguale all'interprete della
+  fase 1 a ogni ciclo (hash finale c43068a106cc65de); compilazione 2.440 s contro 2.058 s della corsa precedente
+  (+382 s, +19%, dentro "qualche minuto"); 5,2 Vcycle/s con l'hash, 8,0 senza (prima 6,0 e 9,1: il VCPL è più corto ma
+  le istruzioni per Vcycle sono le stesse). Il Rocket grande F 8 con lo spostamento: 300 cicli uguali all'interprete nel
+  modello C++ (`risultati/sposta-rocket-f8-cpp.txt`).
+- Il guadagno c'è dove il prototipo lo aveva visto: un core collo con un albero di MUX grande (64 core). Sui Rocket
+  piccoli e grandi a F 1 e F 2 il VCPL è già all'1,29-1,33 del cammino critico e il primo passo peggiora: lo
+  spostamento non cambia nulla, come deve (è al più uguale per costruzione). Sul Rocket grande F 8 la scansione sceglie
+  k 32, dove il core collo non è un albero solo: −0,8% invece del −14,2% misurato a k 8.
+- Prossimo collo del 64 core: dopo lo spostamento la più lenta resta la FPGA 3 (2.927), poi le altre a 2.521-2.734.
 
 ## 5. Lavori e stima da senior
 | lavoro | ore | motivo |
