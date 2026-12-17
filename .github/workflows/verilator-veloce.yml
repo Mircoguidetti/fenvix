@@ -1,0 +1,42 @@
+# Misura di Verilator su una macchina GitHub Actions gratuita (lab/rtl-fpga/verilator-veloce/PIANO.md).
+# Parte da sola a ogni push della cartella o di questo file sul ramo claude/agenti; due corse su due macchine.
+name: verilator-veloce
+on:
+  push:
+    branches: [claude/agenti]
+    paths:
+      - lab/rtl-fpga/verilator-veloce/misura.sh
+      - lab/rtl-fpga/verilator-veloce/rapporto.*
+      - .github/workflows/verilator-veloce.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  misura:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        corsa: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - name: pacchetti di sistema e spazio su disco
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo apt-get update -q
+          sudo apt-get install -y -q autoconf bison clang lld llvm valgrind python3-venv make g++ perl
+          df -h / | tail -1
+      - name: cache di coursier dove la cerca fase1/rocket/compila.sh
+        run: |
+          mkdir -p "$HOME/.cache/coursier"
+          sudo chmod 755 /root
+          sudo mkdir -p /root/.cache
+          sudo ln -sfn "$HOME/.cache/coursier" /root/.cache/coursier
+      - name: misura
+        run: bash lab/rtl-fpga/verilator-veloce/misura.sh "$RUNNER_TEMP/uscita"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verilator-veloce-corsa-${{ matrix.corsa }}
+          path: ${{ runner.temp }}/uscita
