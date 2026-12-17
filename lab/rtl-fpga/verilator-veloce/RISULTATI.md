@@ -61,3 +61,4 @@ Qui si misura solo Verilator, il termine di confronto. I nostri numeri sono quel
   "2 core fisici" con l'etichetta giusta (BASSO); `rapporto.awk` scrive MANCA se manca la riga RISULTATO (nota).
 - **Giro 2** (commit 8854756f): revisore esterno nuovo **PULITO** (0 CRITICO, 0 ALTO, 2 BASSO): "Verilator vince ancora
   di più" vero solo per il Rocket piccolo; la riga 322 non ferma il programma, fa fallire l'esito. Corretti tutti e due.
+- **Giro 3** (commit 5e5ff45b): revisore esterno nuovo sulle correzioni del giro 2: **PULITO** (0 rilievi).
