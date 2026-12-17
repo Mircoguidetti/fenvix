@@ -1,0 +1,70 @@
+costo 8 FPGA 1.1071 (somma/chip 1.0767, max/media 1.0282)
+core 2+1: 266 / 320; 1+1: 400 / 480; BRAM 420 / 504; LUT 2392; DSP 9024
+porte/op lr10 x86_per_op_64core 4.09
+porte/op lr10 x86_per_op_grande 4.86
+porte/op lr2 x86_per_op_64core 3.73
+porte/op lr2 x86_per_op_grande 4.42
+conto diretto lr2: 9.83; x86 lr2 / x86 grande 2.22; volte l'intervallo 2.02-2.64; lr10 2035312 operazioni
+carico rocket128 2825 si tetto 2873 (ist/op 1.384, max/media 1.030)
+carico grande 2035 si
+carico piccolo 1560 si
+carico gem_piccolo 1902 si tetto 2581 (ist/op 1.436, max/media 1.105)
+carico gem_piccolo_no 2092 no
+carico gem_serie 1539 si tetto 2137 (ist/op 1.763, max/media 1.088)
+carico gem_serie_no 1710 no
+carico gem_serie_mem44 2799 mem
+carico gem_serie_mem48 2566 mem
+carico gem_serie_mem56 2199 mem
+carico r64 718 si
+carico r64_no 2298 no
+tetto 8 FPGA dal 64 core 2277
+tetti NUMERI 1840-2391
+core in piu: 22830 dopo C0, 23530 prima; registri 4.25 KiB
+lr10 operazioni 4115756-4885496
+per core: nostri 22982; lr10 42430-50366 (1.85-2.19 volte)
+8 FPGA diretto C 266: provato 1528309, limite 4890590 (18.2-23.8 M porte, 213 core), tetto8 4845166 (18.1-23.5 M porte, 211 core, 96-114 lr10)
+8 FPGA diretto C 320: provato 1838568, limite 5883416 (21.9-28.6 M porte, 256 core), tetto8 5828771 (21.7-28.3 M porte, 254 core, 116-137 lr10)
+8 FPGA diretto C 398: provato 2286718, limite 7317499 (27.3-35.6 M porte, 318 core), tetto8 7249534 (27.0-35.2 M porte, 315 core, 144-171 lr10)
+cap gem_serie C 266: 1 FPGA 409457 (1.53-1.99 M porte, 18 core); 8 FPGA 2958871 (11.0-14.4 M porte, 129 core, 59-70 core lr10)
+cap gem_serie C 320: 1 FPGA 492580 (1.84-2.39 M porte, 21 core); 8 FPGA 3559545 (13.3-17.3 M porte, 155 core, 71-84 core lr10)
+cap gem_serie C 398: 1 FPGA 612646 (2.28-2.98 M porte, 27 core); 8 FPGA 4427184 (16.5-21.5 M porte, 193 core, 88-104 core lr10)
+cap gem_piccolo C 266: 1 FPGA 505968 (1.89-2.46 M porte, 22 core); 8 FPGA 3656293 (13.6-17.8 M porte, 159 core, 73-86 core lr10)
+cap gem_piccolo C 320: 1 FPGA 608684 (2.27-2.96 M porte, 26 core); 8 FPGA 4398548 (16.4-21.4 M porte, 191 core, 87-104 core lr10)
+cap gem_piccolo C 398: 1 FPGA 757050 (2.82-3.68 M porte, 33 core); 8 FPGA 5470693 (20.4-26.6 M porte, 238 core, 109-129 core lr10)
+cap rocket128 C 266: 1 FPGA 751406 (2.80-3.65 M porte, 33 core); 8 FPGA 5429904 (20.2-26.4 M porte, 236 core, 108-128 core lr10)
+cap rocket128 C 320: 1 FPGA 903947 (3.37-4.39 M porte, 39 core); 8 FPGA 6532215 (24.3-31.7 M porte, 284 core, 130-154 core lr10)
+cap rocket128 C 398: 1 FPGA 1124284 (4.19-5.46 M porte, 49 core); 8 FPGA 8124442 (30.3-39.5 M porte, 354 core, 161-191 core lr10)
+cap Tgem_serie C 266: 1 FPGA 568328 (2.12-2.76 M porte, 25 core); 8 FPGA 4106926 (15.3-20.0 M porte, 179 core, 82-97 core lr10)
+cap Tgem_serie C 320: 1 FPGA 683703 (2.55-3.32 M porte, 30 core); 8 FPGA 4940662 (18.4-24.0 M porte, 215 core, 98-116 core lr10)
+cap Tgem_serie C 398: 1 FPGA 850356 (3.17-4.13 M porte, 37 core); 8 FPGA 6144949 (22.9-29.9 M porte, 267 core, 122-145 core lr10)
+cap Trocket128 C 266: 1 FPGA 764091 (2.85-3.71 M porte, 33 core); 8 FPGA 5521570 (20.6-26.8 M porte, 240 core, 110-130 core lr10)
+cap Trocket128 C 320: 1 FPGA 919207 (3.43-4.47 M porte, 40 core); 8 FPGA 6642491 (24.8-32.3 M porte, 289 core, 132-157 core lr10)
+cap Trocket128 C 398: 1 FPGA 1143264 (4.26-5.56 M porte, 50 core); 8 FPGA 8261598 (30.8-40.1 M porte, 359 core, 164-195 core lr10)
+provato: 5.5-7.1 M porte, 29-35 core lr10
+livello B: 1 FPGA 0.41-0.90 M ops, 1.5-4.4 M porte, 18-39 core; 8 FPGA 2.96-6.53 M ops, 11.0-31.7 M porte, 129-284 core, 59-154 lr10
+tetto max 6.64 M ops, 32.3 M porte
+lr10 serve a 266 core: 1934-2296 (operazioni del chip per core, 8 FPGA), 2141-2542 (con il costo, per i carichi a 1 FPGA)
+lr10 serve a 320 core: 1608-1908 (operazioni del chip per core, 8 FPGA), 1780-2113 (con il costo, per i carichi a 1 FPGA)
+programma su memoria core: 0.469 (1 URAM dati), 0.319 (2)
+MiB programma: 66.5 su 200.0; 80.0 su 240.0
+quota ripetuta 0.9934 (prima di C0 0.9922); uncore 9735
+dati 2 G 1: 266 / 320 core, +0% / +0%
+dati 2 G 2: 319 / 383 core, +20% / +20%
+dati 2 G 4: 354 / 425 core, +33% / +33%
+dati 2 G 8: 375 / 450 core, +41% / +41%
+dati 2 G 64: 395 / 474 core, +48% / +48%
+dati 1 G 1: 400 / 480 core, +0% / +0%
+dati 1 G 2: 420 / 504 core, +5% / +5%
+dati 1 G 4: 420 / 504 core, +5% / +5%
+dati 1 G 8: 420 / 504 core, +5% / +5%
+dati 1 G 64: 420 / 504 core, +5% / +5%
+memoria usata per FPGA: programma 17.5-18.5 Mbit, memorie 2.23-2.51 Mbit, registri al piu 4.8-5.4 Mbit
+memoria usata: programma/usata 70-71%, programma/URAM 26.0-27.6%, dati/URAM dati 1.66-1.87%
+memoria dati diversa per core: URAM di dati 10-326; core 420-420 (800), 504-504 (960); guadagno +58% / +57%
+1 FPGA tetto: 0.57-0.92 M ops, 2.1-4.5 M porte, 25-40 core
+provato 1 FPGA: 123145 operazioni su 80 core
+gemmini16 copie a 266 core: 3
+gemmini16 copie a 320 core: 4
+gemmini16 copie a 398 core: 4
+gemmini16 porte 0.46-0.60 M, solo Gemmini 0.32-0.42 M, rapporto con rocket128 2.52
+SoC 1 mld: 35-91 volte; 2 mld: 71-181; ZeBu5: 134-345

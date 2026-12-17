@@ -1,0 +1,74 @@
+# Dati per CAPACITA.md. Una riga per voce: nome valore etichetta fonte. Letti da capacita.py e capacita.awk.
+# --- FPGA VU47P (una per FPGA di f2.48xlarge, 8 FPGA)
+fpga 8 RIPORTATO HANDOFF.md §3 (f2.48xlarge, 8 FPGA)
+uram_tutte 960 STIMATO PROGETTO-fase2.md riga 23 (270 Mb / 288 Kb; la guida AMD non da il numero)
+uram_prudenti 800 STIMATO PROGETTO-fase2.md righe 63-66 (Manticore su U200: 800 libere su 960)
+bram36_tutte 2016 STIMATO 70,9 Mb di Block RAM (guida AMD, PROGETTO-fase2.md riga 22) / 36 Kb
+lut_tutte 1304000 RIPORTATO guida AMD, PROGETTO-fase2.md riga 22
+dsp_tutte 9024 RIPORTATO guida AMD, PROGETTO-fase2.md riga 22
+# --- core del motore (contratti/ISA.md v1) e core di Manticore (arXiv 2301.09413 tab. 7)
+p_max 4096 RIPORTATO contratti/ISA.md riga 37 (istruzioni da 64 bit per core)
+bit_istruzione 64 RIPORTATO contratti/ISA.md riga 37
+registri 2048 RIPORTATO contratti/ISA.md riga 34 (16 bit + 1 di riporto)
+kib_uram 32 RIPORTATO contratti/ISA.md riga 35 (16.384 parole da 16 bit)
+manticore_lut 545 RIPORTATO arXiv 2301.09413 tab. 7, un core su U200
+manticore_bram 4 RIPORTATO arXiv 2301.09413 tab. 7
+manticore_dsp 1 RIPORTATO arXiv 2301.09413 tab. 7
+# casi di core per FPGA usati nelle tabelle (266 e 320: 2+1 URAM con 800 e 960 URAM; 398: conti del piano, solo con 1 URAM di dati)
+casi_core 266 320 398
+# copie G che condividono un programma
+casi_g 1 2 4 8 64
+# --- chip compilati (operazioni FNX-IR, core usati per FPGA k, F, esito). ops_dopo_C0 dove scritto.
+# nome operazioni F k esito parole_max istruzioni etichetta fonte
+corsa rocket128 33898 1 12 si 4028 46908 MISURATO lab/rtl-fpga/gemmini/risultati/compilatore-corsa.txt (k piu basso provato)
+corsa grande 32565 1 16 si 0 0 MISURATO docs/rtl-fpga/fase2/NUMERI.md (VCPL dei k provati, risultati/catene-mux.txt)
+corsa piccolo 12477 1 8 si 0 0 MISURATO docs/rtl-fpga/fase2/NUMERI.md
+corsa gem_piccolo 83694 1 44 si 3019 120187 MISURATO lab/rtl-fpga/gemmini/risultati/compilatore-corsa-2.txt
+corsa gem_piccolo_no 83694 1 40 no 0 0 MISURATO lab/rtl-fpga/gemmini/risultati/compilatore-corsa.txt (registri)
+corsa gem_serie 123145 1 80 si 2951 217064 MISURATO lab/rtl-fpga/gemmini/risultati/compilatore-corsa.txt riga 27 (k_minimo 80, riga 41; la corsa 2 non prova k 80)
+corsa gem_serie_no 123145 1 72 no 0 0 MISURATO lab/rtl-fpga/gemmini/risultati/compilatore-corsa-2.txt (registri)
+corsa gem_serie_mem44 123145 1 44 mem 0 0 MISURATO lab/rtl-fpga/gemmini/risultati/compilatore-corsa.txt riga 23 (ErroreDividi: le memorie non stanno)
+corsa gem_serie_mem48 123145 1 48 mem 0 0 MISURATO lab/rtl-fpga/gemmini/risultati/compilatore-corsa.txt riga 24 (ErroreDividi)
+corsa gem_serie_mem56 123145 1 56 mem 0 0 MISURATO lab/rtl-fpga/gemmini/risultati/compilatore-corsa.txt riga 25 (ErroreDividi)
+corsa r64 1470854 8 256 si 0 0 MISURATO lab/rtl-fpga/fase2/risultati/sposta-64core-cpp.txt
+corsa r64_no 1470854 8 80 no 0 0 MISURATO lab/rtl-fpga/fase2/risultati/t8-64core-k80.txt (registri)
+# --- 8 FPGA: costo misurato sul Rocket a 64 core (sposta-64core-cpp.txt, numeri/dati.txt)
+r64_somma_fpga 1583657 MISURATO operazioni messe nelle 8 FPGA (copie, catene, letture anticipate)
+r64_fpga_max 203541 MISURATO operazioni della FPGA piu carica
+r64_parole_core_max 1292 MISURATO fase2/risultati/catene-mux.txt riga 75 (64 core F 8 k 256 con le catene, prima dello spostamento: istruzioni del core piu pieno, FPGA 1; massimo delle righe 74-81)
+# --- stime dei revisori in NUMERI.md righe 98-100 (prima delle catene, non misurate), al carico di lr10 (2.296 operazioni per core)
+numeri_carico 2296 RIPORTATO per le parole (NUMERI.md riga 100, "a 2.296 operazioni per core"); STIMATO per le istruzioni (riga 99 dice solo "a 256-266 core per FPGA": si assume lo stesso carico)
+numeri_ist_min 4290 RIPORTATO NUMERI.md riga 99 (istruzioni sul core piu carico a 256-266 core per FPGA, stima)
+numeri_ist_max 5112 RIPORTATO NUMERI.md riga 99
+numeri_parole_min 3934 RIPORTATO NUMERI.md riga 100 (parole a 2.296 operazioni per core, stima)
+numeri_parole_max 4070 RIPORTATO NUMERI.md riga 100
+# --- memoria usata dal 64 core a 8 FPGA, 256 core per FPGA (catene-mux.txt righe 74-81, MISURATO): una riga per FPGA
+# usata FPGA parole_medie_per_core ("per core ... media", len(p) del programma, compila.py riga 160) registri_max_di_un_core memorie_del_chip bit_delle_memorie
+# (non "istruzioni del programma": e len(W.istr) prima della fusione in LUT e conta anche i SET, che non vanno nel programma)
+usata 0 1129 1246 116 2505546
+usata 1 1125 1233 104 2227360
+usata 2 1068 1212 104 2227360
+usata 3 1067 1156 125 2288702
+usata 4 1122 1184 117 2505780
+usata 5 1128 1187 104 2227360
+usata 6 1106 1196 163 2279452
+usata 7 1077 1109 112 2228316
+r64_k 256 MISURATO core per FPGA della corsa (catene-mux.txt riga 71)
+# --- Rocket: operazioni per core
+r1_prima_c0 35293 MISURATO docs/rtl-fpga/fase1/RISULTATI-fase1.md riga 33
+r64_prima_c0 1517711 MISURATO docs/rtl-fpga/fase1/RISULTATI-fase1.md riga 34
+r1_dopo_c0 32565 MISURATO numeri/dati.txt
+r64_dopo_c0 1470854 MISURATO numeri/dati.txt
+# --- porte: fonti pubbliche
+lr10_porte 20000000 RIPORTATO Parendi arXiv 2403.04714 sez. 6: "sr15 and lr10 have about 20 million gates (excluding SRAMs)"
+lr2_porte 320000 RIPORTATO Parendi sez. 6: "lr2 ... about ... 320 thousand gates"
+lr10_x86 5120000 RIPORTATO Parendi tab. 3 (istruzioni x86 per ciclo)
+lr2_x86 90000 RIPORTATO Parendi tab. 3 (0,09 M)
+lr10_core 97 STIMATO Parendi sez. 6 da N x N - 3 con N = 10 (la formula e scritta per srN; per lrN Parendi dice "similar to srN")
+x86_per_op_64core 1.048 MISURATO NUMERI.md §2 (1.541.605 / 1.470.854)
+x86_per_op_grande 1.244 MISURATO NUMERI.md (40.511 / 32.565)
+# --- confronti
+gemmini_serie_ops_gemmini 85485 MISURATO compilatore-corsa-2.txt (operazioni sotto /gemmini)
+zebu5_porte 3800000000 DICHIARATO Synopsys, scheda ZeBu Server 5 (mar 2023): "Up to 3.8 billion gates, single rack"
+soc_porte_min 1000000000 RIPORTATO Samsung, DVCon India 2024, "Expedited Gate Level Verification..." (aziende-ai/FONTI-GREZZE.md riga 58): SoC da 1-2 miliardi di porte; l'articolo dice "An Automotive chipset and an Exynos Premium Mobile SoC", NON chip IA (anche aziende-ai/ANALISI.md riga 153)
+soc_porte_max 2000000000 RIPORTATO idem
