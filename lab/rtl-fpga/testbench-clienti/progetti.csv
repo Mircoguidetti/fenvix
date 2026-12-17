@@ -1,0 +1,3 @@
+progetto;metodo;simulatori;fonte
+OpenTitan (lowRISC);UVM 1.2;VCS (firma), Xcelium parziale; Verilator non per UVM;https://opensecura.googlesource.com/3p/lowrisc/opentitan/+/e7bc9e2fbbda697cb190ca166e331799ce1c1d01/doc/ug/dv_methodology/index.md
+CORE-V-VERIF (OpenHW, CVA6/CV32E40P);UVM (banco principale) + banco core per Verilator;xrun, vcs, vsim, riviera, dsim; Verilator solo banco core;https://core-v-verif-verification-strategy.readthedocs.io/en/latest/quick_start.html
