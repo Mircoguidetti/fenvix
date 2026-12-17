@@ -42,8 +42,8 @@ contratto.
    nel repo dà S 1,29-2,21 (`docs/rtl-fpga/testbench-clienti/STIMA.md` §2), e sotto 2,20 il prezzo medio non regge.
    Due casi (sez. 5). Banchi che **aspettano** molti cicli (test lunghi): il comando già proposto lì, "corri N cicli o
    finché questo segnale cambia", riporta S a circa 2,9; va fatto prima di vendere a chi usa cocotb. Banchi che
-   **agiscono davvero a ogni ciclo**: il comando non aiuta, S resta 1,29-2,21. Il prezzo basso regge solo da S 1,80 (banco sotto circa 49 µs
-   per ciclo, conto a mano); sotto, compreso il banco misurato su coreblocks (114 µs, S 1,46), con w = 0,25 nessuno dei
+   **agiscono davvero a ogni ciclo**: il comando non aiuta, S resta 1,29-2,21. Con w = 0,25 il prezzo basso regge solo da S 1,80 (banco sotto
+   circa 49 µs per ciclo, conto a mano); sotto, compreso il banco misurato su coreblocks (114 µs, S 1,46), con w = 0,25 nessuno dei
    tre prezzi regge (con w = 0,5 il basso regge da S 1,42) e resta solo, più avanti, una strada "a transazioni" come quella che `STIMA.md` §4 scrive per UVM (driver del
    banco dentro il motore; per cocotb è una mia estensione, la fonte la stima 80-160 h e la mette dopo la fase 6, `STIMA.md` §5).
 2. **Incasso per cliente all'anno, con il prezzo medio e 2.000 ore per macchina, dopo il 3% ad AWS:** 44.620 $ con
@@ -331,8 +331,8 @@ Lato cliente, prezzo medio, 1 macchina, 2.000 ore: spende 77.680 $ (AWS + noi) e
   proposto in `STIMA.md`: "quando il banco aspetta N cicli o aspetta che un segnale cambi, il motore corre da solo").
   Porta S a circa 2,9 **solo per i banchi che aspettano** (riga "ogni 100 cicli"); la riga del runtime in C (2,84) vale
   solo se il banco non costa niente a ogni ciclo. Per un banco che agisce a ogni ciclo S resta 1,29-2,21 con o senza
-  comando: (107,87 + 114) / (35,97 + 114 + 2) = 1,46 volte, con i tempi di `STIMA.md` (conto a mano). Lì il prezzo
-  basso regge solo da S 1,80, cioè con un banco sotto circa 49 µs per ciclo ((107,87 − 1,80 × 37,97) / 0,80, conto a
+  comando: (107,87 + 114) / (35,97 + 114 + 2) = 1,46 volte, con i tempi di `STIMA.md` (conto a mano). Lì, con w = 0,25, il
+  prezzo basso regge solo da S 1,80, cioè con un banco sotto circa 49 µs per ciclo ((107,87 − 1,80 × 37,97) / 0,80, conto a
   mano); sotto, compreso il banco misurato da 114 µs, con w = 0,25 nessuno dei tre prezzi regge (con w = 0,5 il
   basso regge da S 1,42) e resta solo una strada "a
   transazioni" come quella di `STIMA.md` §4 (scritta lì per UVM; per cocotb è una mia estensione). Se anche il chip da solo va meno di 3, questi S scendono ancora.
@@ -394,3 +394,4 @@ ufficiale AWS filtrate (versione in `dati/aws-listino-versione.txt`).
 | 3 | 16:30-16:33 | **PULITO** | 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO | corretti: il comando "corri N cicli" aiuta solo i banchi che aspettano, per quelli che agiscono a ogni ciclo S resta 1,29-2,21 (prezzo basso o strada a transazioni); FireAxe: 1 MHz su F1, 0,8-1,6 MHz con FPGA proprie |
 | 4 | 16:34-16:36 (solo le correzioni del giro 3) | **PULITO** | 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO | corretti: per i banchi che agiscono a ogni ciclo il prezzo basso regge solo da S 1,80 (banco sotto circa 49 µs), sotto nessun prezzo regge; rapporti con FireAxe rifatti (30-56 su F1, 24-89 con FPGA proprie) |
 | 5 | 16:36-16:37 (solo le correzioni del giro 4) | **PULITO** | 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO | corretti: "nessun prezzo regge" vale con w = 0,25 (con w = 0,5 il basso regge da S 1,42); rapporti con FireAxe scritti fuori dalla parentesi dei kHz; strada a transazioni "dopo la fase 6" |
+| 6 | 16:38 (solo le correzioni del giro 5) | **PULITO** | 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO | corretto: "con w = 0,25" davanti a "il prezzo basso regge solo da S 1,80" |
