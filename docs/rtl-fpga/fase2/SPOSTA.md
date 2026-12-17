@@ -14,7 +14,8 @@ con un criterio di stop (§3), poi il codice vero solo per quello che i prototip
 - **Verificato (MISURATO, stessa uscita):** i numeri della tabella del §1, compreso il 64 core F 8 k 256 (corsa di
   2.359 s); `analisi/collo_core.py` per il contenuto del core collo.
 - **Verificato (MISURATO, 17/12, codice vero, §4 "Risultati del codice vero"):** 64 core F 8 da 3.394 a 2.927 con il
-  modello C++ uguale all'interprete per 300 cicli; Rocket senza guadagno a F 1 e F 2, −0,8% a F 8.
+  modello C++ uguale all'interprete per 300 cicli; Rocket grande: nulla a F 1 e F 2, −0,8% a F 8 con k 32 (il k della
+  scansione), −14,2% a F 8 con k 8; Rocket piccolo: nulla a F 1, −1,2% a F 2, −6,4% a F 8.
 - **Verificato (MISURATO, §3 risultati, `risultati/voce-c-prototipi.txt`, `analisi/pezzi_core.py`):** i prototipi
   (P1 −5,4%, P2 −13,8% sulla FPGA 3 del 64 core); la causa del +43%: il core 31 tiene un albero di 999 MUX (non la
   rete: ignorando i collegamenti il VCPL resta 3.392).
@@ -211,7 +212,7 @@ corsa di confronto in `risultati/catene-mux.txt`). Al più 8 passi per FPGA e al
 5. Deterministico (due compilazioni, stesso programma); bordi: k = 1, circuito senza nodi `op`, nessun sottoalbero,
    un passo con `ErroreCalendario` (registri) e uno oltre P_MAX (P_MAX piccolo in prova) buttati.
 6. Casi della fase 1 (`test_compila_fase1.py`) con lo spostamento acceso.
-7. Guasti in `test_guasti_compila.py`: gruppo spezzato, memoria spostata, passo peggiore tenuto, passo con errore
+7. Guasti in `test/test_guasti_sposta.py` (scritto così dopo il piano): gruppo spezzato, memoria spostata, passo peggiore tenuto, passo con errore
    tenuto, core fuori da quelli usati, `div` di partenza modificata, F > 1 che sposta una FPGA che non è la più lenta
    e tiene un peggioramento, scansione dei k con F > 1 che sposta (si contano le chiamate a `sposta`: devono essere al
    più F), divisione rifatta diversa da quella del risultato senza spostamento: tutti presi.
@@ -246,8 +247,8 @@ corsa di confronto in `risultati/catene-mux.txt`). Al più 8 passi per FPGA e al
   uguale per costruzione). Sul Rocket grande F 8 la scansione sceglie k 32: −0,8% sul chip intero. A k 8 dato il
   codice vero porta il chip da 2.427 a **2.083 (−14,2%)**: sposta la FPGA 2 (2.427 → 2.083), poi la nuova più lenta,
   la FPGA 3 (2.375 → 1.993), poi la più lenta è di nuovo la 2, già spostata, e si ferma
-  (`risultati/sposta-rocket-f8-k8.txt`). Con lo spostamento k 32 (1.891) resta comunque migliore di k 8 (2.083), quindi
-  la scelta della scansione senza spostamento non costa nulla qui. Perché a k 32 guadagna poco: NON verificato (il core
+  (`risultati/sposta-rocket-f8-k8.txt`). Con lo spostamento k 32 (1.891) resta migliore di k 8 (2.083); gli altri k con
+  lo spostamento non sono stati misurati. Perché a k 32 guadagna poco: NON verificato (il core
   collo non è stato analizzato).
 - Prossimo collo del 64 core: dopo lo spostamento la più lenta resta la FPGA 3 (2.927), poi le altre a 2.521-2.734.
 
