@@ -1,1 +1,1 @@
-minimo 37 massimo 65
+minimo 35 massimo 62

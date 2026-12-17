@@ -11,8 +11,8 @@ END {
   split("600000 780000 1400000 2000000", fe, " ")
   for (k=1;k<=4;k++) printf "emulatore %.0f kHz / noi 27,8 kHz = %.1f volte\n", fe[k]/1000, fe[k]/fn
   split("18 12 8 18 13 24", ce, " "); split("600000 1100000 1400000 780000 1050000 2000000", fc, " ")
-  split("0.0072222222 0.6666666667 8 60", cn, " ")
-  for (b=1;b<=4;b++) for (a=1;a<=6;a++) {
+  split("0.0072222222 0.6666666667 0.6116666667 0.7530555556 8", cn, " ")
+  for (b=1;b<=5;b++) for (a=1;a<=6;a++) {
     dc=(ce[a]-cn[b])*3600; n=dc*fn*fc[a]/(fc[a]-fn); if (n<0) n=0
     printf "comp noi %.4f h, emu %s h a %.0f kHz: N* = %.3e cicli = %.1f h di corsa nostra\n", cn[b], ce[a], fc[a]/1000, n, n/fn/3600
   }

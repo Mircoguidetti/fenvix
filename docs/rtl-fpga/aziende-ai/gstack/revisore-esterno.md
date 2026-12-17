@@ -15,3 +15,14 @@
 - Controllato e giusto: script rilanciati (uscite uguali), citazioni Synopsys/Etched, SambaNova, Fractile,
   Tenstorrent, EPCC, Cadence, TNW, Chips and Cheese, Cerebras, Taalas; file del repo citati; `dividi_fpga` accetta
   già una divisione data (`fissa=`).
+
+## Giro 2 (17/12/2026, circa 14:00-14:04 UTC, 3,2 min)
+**NON PULITO**: 0 CRITICO, 1 ALTO, 3 MEDIO, 2 BASSO.
+- ALTO: le "60 h" di r7i.8xlarge sono un budget di noleggio (PIANO.md:117, costi_piano.py:16, costi_v4.py:24,
+  PIANO-v4.md:411 "ne servono 256"), non la durata di una compilazione: N* = 0 e "l'emulatore vince sempre" poggiano
+  su un numero letto male.
+- MEDIO: I5 "Per chi" con Cerebras (multi_chip n) e senza Groq (1); Samsung: tutti i numeri usati sono di emulazione
+  a livello di porte, non "una parte"; il secondo calcolo delle ore dichiarato non esiste.
+- BASSO: Positron "non tile ripetute" contro CSV = 1; "Palladium Z2" nella tabella I è una deduzione.
+- Controllato e giusto: conti rilanciati, coppie della tabella IV di Samsung, CSV = tabella, file del repo, motivo
+  per togliere I4, fattibilità di I1-I3, I5-I7 (converti.py accetta `--top`), citazioni Synopsys/Etched.
