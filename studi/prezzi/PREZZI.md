@@ -43,7 +43,7 @@ contratto.
    Due casi (sez. 5). Banchi che **aspettano** molti cicli (test lunghi): il comando già proposto lì, "corri N cicli o
    finché questo segnale cambia", riporta S a circa 2,9; va fatto prima di vendere a chi usa cocotb. Banchi che
    **agiscono davvero a ogni ciclo**: il comando non aiuta, S resta 1,29-2,21. Con w = 0,25 il prezzo basso regge solo da S 1,80 (banco sotto
-   circa 49 µs per ciclo, conto a mano); sotto, compreso il banco misurato su coreblocks (114 µs, S 1,46), con w = 0,25 nessuno dei
+   circa 49 µs per ciclo, conto a mano); sotto, compreso il banco misurato su coreblocks (114 µs, S 1,46), nessuno dei
    tre prezzi regge (con w = 0,5 il basso regge da S 1,42) e resta solo, più avanti, una strada "a transazioni" come quella che `STIMA.md` §4 scrive per UVM (driver del
    banco dentro il motore; per cocotb è una mia estensione, la fonte la stima 80-160 h e la mette dopo la fase 6, `STIMA.md` §5).
 2. **Incasso per cliente all'anno, con il prezzo medio e 2.000 ore per macchina, dopo il 3% ad AWS:** 44.620 $ con
@@ -349,7 +349,7 @@ Lato cliente, prezzo medio, 1 macchina, 2.000 ore: spende 77.680 $ (AWS + noi) e
 
 | Rischio | Quanto pesa (STIMATO) | Soluzione |
 |---|---|---|
-| S misurato sotto 2,2 (anche per il banco del cliente) | alto: il medio non regge | vendere al basso (11 $/h, regge fino a S 1,8) solo per i test lunghi in debug; nel frattempo le voci della catena di fase 2 e 3 (`NUMERI.md` §3) |
+| S misurato sotto 2,2 (anche per il banco del cliente) | alto: il medio non regge | vendere al basso (11 $/h, con w = 0,25 regge da S 1,80 in su) solo per i test lunghi in debug; nel frattempo le voci della catena di fase 2 e 3 (`NUMERI.md` §3) |
 | w più basso di 0,25 | medio | il prezzo è una quota del netto misurato nel pilot: scende da solo, il cliente non perde |
 | Stipendi più bassi (Payscale) | medio: prezzi 3-10 $/h | puntare alle startup con stipendi alti (Olix, Fractile) e ai chip dove il test lungo blocca più persone |
 | Concorrenti gratis (Verilator, GEM su GPU, FireSim/FireAxe) | alto, fissano il tetto | il prezzo resta una quota del risparmio contro il miglior strumento gratuito, mai sopra |
@@ -395,3 +395,4 @@ ufficiale AWS filtrate (versione in `dati/aws-listino-versione.txt`).
 | 4 | 16:34-16:36 (solo le correzioni del giro 3) | **PULITO** | 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO | corretti: per i banchi che agiscono a ogni ciclo il prezzo basso regge solo da S 1,80 (banco sotto circa 49 µs), sotto nessun prezzo regge; rapporti con FireAxe rifatti (30-56 su F1, 24-89 con FPGA proprie) |
 | 5 | 16:36-16:37 (solo le correzioni del giro 4) | **PULITO** | 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO | corretti: "nessun prezzo regge" vale con w = 0,25 (con w = 0,5 il basso regge da S 1,42); rapporti con FireAxe scritti fuori dalla parentesi dei kHz; strada a transazioni "dopo la fase 6" |
 | 6 | 16:38 (solo le correzioni del giro 5) | **PULITO** | 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO | corretto: "con w = 0,25" davanti a "il prezzo basso regge solo da S 1,80" |
+| 7 | 16:39 (solo la correzione del giro 6) | **PULITO** | 0 rilievi sulla correzione; segnalato fuori dal diff: la riga dei rischi diceva "regge fino a S 1,8" | corretto in "con w = 0,25 regge da S 1,80 in su"; tolto un "con w = 0,25" ripetuto |
