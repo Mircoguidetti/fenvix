@@ -44,3 +44,10 @@
 - MEDIO: le 60 h di PIANO-v4.md:411 sono un budget di macchina con 2,5 giorni di calendario, non un tempo di compilazione. Correzione: testo riscritto.
 - BASSO: titolo di I6 senza SambaNova; nel §6 mancava il caso cocotb. Corretti.
 Le correzioni passano al giro 5 (skill gstack + revisore nuovo).
+
+## Giro 5 (revisore esterno nuovo, solo file e domanda, senza leggere gstack/)
+
+**PULITO**: 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO.
+- MEDIO: la soglia "86-105 milioni di porte" usava solo Palladium Z1; con Z2 (10 miliardi in meno di 10 h) è 612-753 milioni. Corretto in §1 punto 3 e in `conta.py`/`conta.awk` punto 3.
+- BASSO: Groq secondo la fonte resta indipendente (11/13 con Groq). Nota aggiunta nel §2.
+Nello stesso giro la skill gstack ha trovato 1 ALTO (core di Parendi = N × N − 3), corretto. Le correzioni del giro 5 non sono ancora state rilette da un revisore nuovo: siamo al quinto giro, il limite di CLAUDE.md.

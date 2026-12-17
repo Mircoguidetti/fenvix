@@ -11,4 +11,5 @@ END {
   for (k=1;k<=3;k++) printf "emulatore %.0f kHz / noi 27,8 kHz = %.1f volte\n", fe[k]/1000, fe[k]/27800
   split("2202 2711", cn, " ")
   for (k=1;k<=2;k++) printf "Cadence 140 Mporte/h: in %d s si compilano %.1f milioni di porte\n", cn[k], cn[k]/3600*140
+  for (k=1;k<=2;k++) printf "Cadence Z2 1.000 Mporte/h: in %d s si compilano %.1f milioni di porte\n", cn[k], cn[k]/3600*1000
 }

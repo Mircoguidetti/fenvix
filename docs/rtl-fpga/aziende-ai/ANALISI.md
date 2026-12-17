@@ -3,7 +3,7 @@
 Richiesta di Mirco (17/12, 13:34 UTC, thread "Analizzare aziende chip AI per Fenvix", sì inoltrato dal coordinatore
 alle 13:35): analisi delle 13 aziende, solo fonti pubbliche, 0 €, niente contatti. Solo ricerca: nessun file del
 motore, del compilatore, dell'interprete o della fase in corso è stato toccato o fatto girare. Conti in
-`calcoli/conta.py`, rifatti a parte in `calcoli/conta.awk` e `calcoli/parendi.awk` (stessi numeri, formato un po' diverso:
+`calcoli/conta.py` (uso: `cd calcoli; python3 -I conta.py aziende.csv`), rifatti a parte in `calcoli/conta.awk` e `calcoli/parendi.awk` (stessi numeri, formato un po' diverso:
 `risultato_conta.txt`, `risultato_conta_awk.txt`, `risultato_parendi_awk.txt`); ore delle prove in `calcoli/ore.py`
 e `calcoli/ore.awk`; conti piccoli in `conta.py` punto 4 e `calcoli/piccoli.awk`. Etichette: MISURATO (l'ho contato io sulle fonti), DICHIARATO (lo dice l'azienda o il
 venditore di strumenti), RIPORTATO (lo dice una fonte terza o un altro file del repo), STIMATO (ragionamento mio).
@@ -55,8 +55,11 @@ queste 13 aziende fanno i chip e li verificano.
      with a single workstation for RTL" per Palladium Z1 ([scheda](https://newstaging.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/system-design-verification/palladium-z1-ds.pdf))
      e "compiling 10 billion gates in under 10 hours" per Palladium Z2 (DICHIARATO, [annuncio 06/04/2021](https://eejournal.com/industry_news/cadence-unveils-next-generation-palladium-z2-and-protium-x2-systems-to-dramatically-accelerate-pre-silicon-hardware-debug-and-software-validation)).
      E la compilazione cresce con la taglia: su un **blocco** (il nostro posto) può essere molto più corta che su un chip
-     intero. Con 140 milioni di porte all'ora, un blocco sotto circa 86-105 milioni di porte si compila prima del
-     nostro flusso misurato (conto in `conta.py` punto 3, STIMATO dal numero DICHIARATO).
+     intero. Nel tempo del nostro flusso misurato (2.202-2.711 s) Palladium Z1, con 140 milioni di porte all'ora, compila
+     circa 86-105 milioni di porte; Palladium Z2, con circa 1 miliardo di porte all'ora (10 miliardi in 10 h), ne compila
+     circa 612-753 milioni (conto in `conta.py` punto 3, STIMATO dai numeri DICHIARATI). Con i numeri di Cadence, quindi,
+     sotto qualche centinaio di milioni di porte l'emulatore attuale compila già più in fretta di noi; con quelli di
+     Samsung no. Per questo il punto resta aperto.
    - **Compilazione nostra: una sola misura.** Sul Rocket a 64 core: elaborazione 54 s, conversione 144-298 s,
      compilazione per 8 FPGA 2.004-2.359 s, in tutto 0,61-0,75 h (MISURATO nel repo:
      `lab/rtl-fpga/fase1/risultati/misura-core-64.txt`, `lab/rtl-fpga/fase2/risultati/catene-mux.txt`,
@@ -68,8 +71,10 @@ queste 13 aziende fanno i chip e li verificano.
      (STIMATO in `../testbench-clienti/STIMA.md`); UVM nel piano viene dopo la fase 4 e dopo il lavoro sui più clock.
    - **La taglia conta anche contro Verilator:** il metodo "molti core" perde sui design piccoli e vince su quelli
      grandi. Nei dati di Parendi (RIPORTATO, `lab/rtl-fpga/dati/parendi_tab3.csv`; rapporti in `conta.py` e
-     `parendi.awk`) Parendi diviso il miglior Verilator vale 0,49-0,52 sui Rocket a 2 core, 0,96-1,08 a 3 core,
-     1,31-1,55 a 4 core, 2,10-2,13 a 5 core, fino a 4,13 su lr10. Il nostro motore punta a 3,0 su lr10, sotto Parendi:
+     `parendi.awk`; nei design srN e lrN di Parendi N è il lato della maglia e i core Rocket sono N × N − 3, come in
+     `../fase2/PROGETTO-fase2.md`) Parendi diviso il miglior Verilator vale 0,49-0,52 a 1 core (sr2, lr2), 0,96-1,08 a
+     6 core (sr3, lr3), 1,31-1,55 a 13 core, 2,10-2,13 a 22 core, e supera 3 da sr7 (46 core piccoli) e lr8 (61 core
+     grandi), fino a 4,13 su lr10 (97 core). Il nostro motore punta a 3,0 su lr10, sotto Parendi:
      la soglia per noi è più alta, e non è misurata.
    - **Conclusione da CEO:** il posto "in mezzo" esiste solo per blocchi abbastanza grandi da battere Verilator con il
      banco del cliente, e abbastanza piccoli da entrare nelle nostre FPGA, **e** solo se l'emulatore su quei blocchi
@@ -113,7 +118,8 @@ Totali (MISURATO, `risultato_conta.txt`, uguale a `risultato_conta_awk.txt`): ti
 sistolica conta come blocchi ripetuti, quindi anche Positron); memoria impilata o HBM 5/13; più chip o die 8/13;
 UVM nominato 12/13, richiesto davvero 9/13; cocotb 3/13; Verilator 2/13; simulatore commerciale nominato 3/13;
 emulatore 11/13 (10 senza il "potentially" di Taalas); ZeBu o Palladium per nome 8/13; emulatore o prototipo FPGA
-12/13; RISC-V trovato 1/13 (Tenstorrent); indipendenti 10/13.
+12/13; RISC-V trovato 1/13 (Tenstorrent); indipendenti 10/13 (Groq è contata a parte per la licenza a Nvidia, ma la fonte dice
+che resta una società indipendente: con Groq sono 11/13).
 Nota sul file vecchio `lab/rtl-fpga/testbench-clienti/aziende.csv`: lì Olix ha emulazione = 1, ed è giusto, perché
 quella colonna vuol dire "emulazione o prototipo FPGA" (`mappa.py`); qui le due cose sono in colonne separate.
 
@@ -342,19 +348,22 @@ alla sezione, con il motivo).
   fermo al crescere di N, e carico uguale fra i core per costruzione (STIMATO). Resta da compilare a parte la rete che
   collega le tile (bus o NoC), che non è ripetuta: il passo 2 la deve contare. Dati già nel repo, da prendere con
   cautela perché le impostazioni sono diverse: Rocket grande a 1 core su una FPGA 107 s (`../fase2/COMPILATORE.md`),
-  Rocket a 64 core su 8 FPGA 2.004-2.359 s; con il compilatore di oggi il Rocket grande a 1 core fa 157,3-168,1 s
-  (`lab/rtl-fpga/fase2/risultati/catene-mux.txt`), quindi circa 12-15 volte il tempo per 64 volte i core (conto in
-  `conta.py` punto 4 e `piccoli.awk`: 2.004/168,1 = 11,9; 2.359/157,3 = 15,0). La crescita sembra meno che lineare: il risparmio sulla compilazione potrebbe essere più piccolo
-  del previsto, e il passo 1 serve proprio a misurarlo con le stesse impostazioni.
-- **Prova (passo 1, solo misura):** Rocket con N core (N = 1, 2, 4, 8; configurazione nostra `FnxRocket`, come il
+  Rocket a 64 core su 8 FPGA 2.004-2.359 s (un solo k, 256 per FPGA); con il compilatore di oggi e le catene il
+  Rocket grande a 1 core fa 168,1 s (`lab/rtl-fpga/fase2/risultati/catene-mux.txt`), ma quel tempo comprende la
+  compilazione di cinque valori di k (16-256) e la scelta del migliore. Il rapporto 64 core / 1 core è quindi **almeno**
+  11,9-14,0 volte (conto in `conta.py` punto 4 e `piccoli.awk`: 2.004/168,1 e 2.359/168,1, tutti e due con le catene);
+  il vero rapporto è più alto e oggi non si sa di quanto. In operazioni FNX-IR il 64 core è circa 45 volte il 1 core
+  (1.470.854 contro 32.565 in `catene-mux.txt`). Non si può dire se la crescita sia meno o più che lineare: il passo 1
+  serve proprio a misurarla con le stesse impostazioni.
+- **Prova (passo 1, solo misura):** Rocket con N core (N = 1, 2, 4, 8, con k fisso e lo stesso spostamento a ogni N; configurazione nostra `FnxRocket`, come il
   Rocket a 64 core già misurato) e Gemmini piccolo (8×8 PE, già nel banco, `../gemmini/PIANO-GEMMINI.md`): misurare
   tempo di compilazione e VCPL del compilatore di oggi al crescere di N. **Passo 2:** compilare la sola tile come
   FNX-IR a parte e confrontare con il pezzo corrispondente del chip appiattito (operazioni e VCPL).
 - **Criterio:** il passo 1 misura il tempo di compilazione a N = 1, 2, 4, 8 con lo stesso compilatore e le stesse
   impostazioni. Il passo 2 vale se compilare una tile più la rete che collega le tile (che non è ripetuta) costa al
   massimo un terzo del chip intero a N = 8, e se il VCPL della tile compilata da sola non è peggiore del 5% di quello
-  del suo pezzo nel chip intero. Dai dati già nel repo (12-15 volte per 64 volte i core, impostazioni diverse) a N = 8
-  ci si aspetta un risparmio di circa 3-4 volte (STIMATO), più grande al crescere di N. Questo è anche il modo più
+  del suo pezzo nel chip intero. Quanto risparmio aspettarsi a N = 8 non si può stimare dai dati di oggi (impostazioni
+  diverse, vedi sopra): lo dice il passo 1. Questo è anche il modo più
   diretto di tenere corta la nostra compilazione sui chip dei clienti (§1 punto 3).
 - **Ore:** 8-14 in tutto: passo 1 5-7 h (configurazione `FnxMultiProvaConfig` già scritta, con il numero di core da
   `FNX_CORE`: 2 h; 4 compilazioni e misure: 3-5 h); passo 2 3-7 h (taglio della tile da fuori, la parte incerta è
@@ -404,10 +413,10 @@ alla sezione, con il motivo).
   sempre "poco" in assoluto: Positron dichiara 16 Tbps fra chip, cioè circa 8.000 bit per ciclo a 2 GHz (conto
   16.000 / 2). Per noi lo scambio fra le 8 FPGA è il punto aperto tecnico più grande (`../HANDOFF.md` §3; il rischio
   esterno più grosso del piano resta la quota F2, `../PIANO-v4.md` fase 0).
-- **Prova:** il Rocket a N core, dove il confine è la porta TileLink di ogni tile, scritta da rocket-chip e non da
+- **Prova:** il Rocket a N = 8 core su F = 8 FPGA (una tile per FPGA), dove il confine è la porta TileLink di ogni tile, scritta da rocket-chip e non da
   noi (così la prova non vince per costruzione); con `dividi_fpga` usato da fuori (accetta già una divisione data con
   il parametro `fissa`, revisore esterno giro 1), confrontare i bit scambiati per ciclo e il VCPL fra (a) KaHyPar di
-  oggi e (b) divisione fissata sul confine delle tile.
+  oggi e (b) divisione fissata sul confine delle tile, con lo stesso seme di KaHyPar nelle due corse.
 - **Criterio:** utile se (b) scambia almeno il 30% di bit in meno di (a) a VCPL non peggiore del 5%.
 - **Ore:** 5-8 (configurazione e compilazioni 2-3 h; divisione fissata con `fissa` e misure 3-5 h).
 - **Piano B:** se KaHyPar trova già il confine da solo (risultato possibile e buono), scriverlo come prova che il
@@ -489,3 +498,4 @@ solo i file e la domanda. Verdetti salvati in `gstack/revisore-esterno.md`, rapp
 | 2 | `plan-ceo-review` HOLD SCOPE, avvio 14:00 UTC (`gstack/02-plan-ceo-review-giro2.md`) | 0 CRITICO, 2 ALTO (le 60 h erano un budget di macchina e c'era già una nostra misura: 0,61-0,75 h sul Rocket a 64 core; il posto "in mezzo" non diceva la soglia di taglia), 4 MEDIO, 10 BASSO: corretti, tranne B6 (fonte per ogni cella del CSV: le fonti sono per azienda in FONTI-GREZZE.md e nelle schede, scelta tenuta) | **NON PULITO**: 0 CRITICO, 1 ALTO (stesse 60 h), 3 MEDIO (I5 Cerebras al posto di Groq; Samsung tutto netlist; secondo calcolo delle ore mancante), 2 BASSO: corretti tutti |
 | 3 | `plan-ceo-review` HOLD SCOPE, avvio 14:10 UTC (`gstack/03-plan-ceo-review-giro3.md`) | 0 CRITICO, 2 ALTO (il posto "in mezzo" non aveva il bordo contro Verilator; il 3× non vale con i banchi dei clienti), 2 MEDIO, 7 BASSO: corretti al giro 3 con un conto "finestra" che il giro 4 ha mostrato non provabile: tolto al giro 4 (fonti aggiunte in FONTI-GREZZE.md) | **PULITO**: 0 CRITICO, 0 ALTO, 2 MEDIO (nota su Olix nel file vecchio sbagliata; 755 s sono due compilazioni Verilator), 3 BASSO (12-15 volte invece di 19-22; somma da corse diverse; schede e liste "Per chi"): corretti tutti |
 | 4 | `plan-ceo-review` HOLD SCOPE (`gstack/04-plan-ceo-review-giro4.md`) | 0 CRITICO, 2 ALTO (taglia e banco UVM insieme possono lasciare vuoto il posto "in mezzo"; "test corti" in contraddizione), 2 MEDIO (criterio 4× di I1 non raggiungibile coi conti attesi; "corretti tutti" del giro 3 non vero), 7 BASSO: corretti (tolto il conto "finestra"; §1 punto 3 riscritto come tre misure che mancano; criterio I1 con la rete; programma `piccoli.awk`; titolo I6; intestazioni) | **NON PULITO**: 0 CRITICO, 1 ALTO (la finestra usava la compilazione dell'emulatore su un chip intero per dei blocchi, e ometteva i numeri pubblici Cadence), 1 MEDIO (le 60 h sono budget e 2,5 giorni di calendario), 2 BASSO (titolo I6; caso cocotb nel §6): corretti tutti |
+| 5 | `plan-ceo-review` HOLD SCOPE (`gstack/05-plan-ceo-review-giro5.md`) | 0 CRITICO, 1 ALTO (nei dati di Parendi srN/lrN ha N × N − 3 core, non N: soglie di taglia sbagliate di 2-4 volte), 1 MEDIO (12-15 volte confrontava 5 compilazioni a 1 core con una a 64 core), 3 BASSO (2.359/157,3 con impostazioni diverse; numerazione e uso dei programmi; I5 senza N, F e seme): corretti tutti, **non ancora riletti da un revisore nuovo** | **PULITO**: 0 CRITICO, 0 ALTO, 1 MEDIO (soglia solo con Palladium Z1, non Z2: aggiunta 612-753 milioni di porte), 1 BASSO (Groq resta indipendente secondo la fonte): corretti |
