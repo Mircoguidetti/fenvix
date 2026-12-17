@@ -1,0 +1,23 @@
+aziende: 13
+tile_ripetute: 8 su 13
+riscv: 1 su 13
+memoria_impilata_o_hbm: 5 su 13
+multi_chip: 8 su 13
+uvm: 12 su 13
+cocotb: 3 su 13
+verilator: 2 su 13
+sim_commerciale: 3 su 13
+emulatore: 11 su 13
+fpga_prototipo: 5 su 13
+analogico: 1 su 13
+zebu_o_palladium: 8 su 13
+uvm_richiesto: 9 su 13
+emulatore o prototipo FPGA: 12 su 13
+indipendenti: 10
+emulatore 600 kHz / noi 27,8 kHz = 21.6 volte
+emulatore 1400 kHz / noi 27,8 kHz = 50.4 volte
+emulatore 2000 kHz / noi 27,8 kHz = 71.9 volte
+Cadence 140 Mporte/h: in 2202 s si compilano 85.6 milioni di porte
+Cadence 140 Mporte/h: in 2711 s si compilano 105.4 milioni di porte
+Cadence Z2 1.000 Mporte/h: in 2202 s si compilano 611.7 milioni di porte
+Cadence Z2 1.000 Mporte/h: in 2711 s si compilano 753.1 milioni di porte

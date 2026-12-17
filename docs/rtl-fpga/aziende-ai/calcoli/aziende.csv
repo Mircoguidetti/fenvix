@@ -1,0 +1,14 @@
+azienda;stato_dic_2026;tile_ripetute;riscv;memoria_impilata_o_hbm;multi_chip;uvm;cocotb;verilator;sim_commerciale;emulatore;fpga_prototipo;analogico;zebu_o_palladium;uvm_richiesto
+Etched;indipendente;1;n;1;1;1;0;0;0;1;1;0;1;1
+SambaNova;indipendente;1;n;1;1;1;0;0;0;1;1;0;1;1
+Fractile;indipendente;n;n;1;n;1;1;1;0;0;0;0;0;0
+Tenstorrent;indipendente;1;1;n;1;1;1;1;1;1;1;0;1;1
+Positron;indipendente;1;0;0;1;n;0;0;0;1;0;0;1;n
+Olix;indipendente;n;n;1;1;1;1;0;0;0;1;0;0;1
+Cerebras;indipendente;1;n;0;n;1;0;0;0;1;0;0;1;1
+Groq;licenza_nvidia;1;n;0;1;1;0;0;0;1;0;0;0;0
+FuriosaAI;indipendente;1;n;1;n;1;0;0;0;1;0;0;1;1
+Taalas;indipendente;n;n;n;n;1;0;0;0;1;0;0;0;1
+Lightmatter;indipendente;1;n;0;1;1;0;0;1;1;0;1;0;1
+CelestialAI;marvell;n;n;0;1;1;0;0;1;1;1;0;1;1
+Enfabrica;nvidia;n;n;n;n;1;0;0;0;1;0;0;1;0
