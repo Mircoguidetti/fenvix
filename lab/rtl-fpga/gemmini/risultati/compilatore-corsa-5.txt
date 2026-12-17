@@ -1,0 +1,37 @@
+piccolo {'operazioni': 83694, 'registri': 8896, 'memorie': 161, 'operazioni_gemmini': 46034, 'registri_gemmini': 6566, 'memorie_gemmini': 28}
+serie {'operazioni': 123145, 'registri': 13030, 'memorie': 161, 'operazioni_gemmini': 85485, 'registri_gemmini': 10700, 'memorie_gemmini': 28}
+piccolo 16 {"sta": false, "errore": "ErroreCalendario: core 0: 4668 registri, pi\u00f9 di 2.048"}
+piccolo 18 {"sta": false, "errore": "ErroreCalendario: core 3: 2122 registri, pi\u00f9 di 2.048"}
+piccolo 20 {"sta": false, "errore": "ErroreCalendario: core 3: 2167 registri, pi\u00f9 di 2.048"}
+piccolo 21 {"sta": false, "errore": "ErroreCalendario: core 10: 2674 registri, pi\u00f9 di 2.048"}
+piccolo 22 {"sta": false, "errore": "ErroreCalendario: core 5: 2871 registri, pi\u00f9 di 2.048"}
+piccolo 23 {"sta": false, "errore": "ErroreCalendario: core 20: 2094 registri, pi\u00f9 di 2.048"}
+serie 16 {"sta": false, "errore": "ErroreDividi: le memorie (219680 parole) non stanno in 16 core da 32768 parole"}
+serie 20 {"sta": false, "errore": "ErroreDividi: le memorie (219680 parole) non stanno in 20 core da 32768 parole"}
+serie 24 {"sta": false, "errore": "ErroreDividi: le memorie (219680 parole) non stanno in 24 core da 32768 parole"}
+serie 25 {"sta": false, "errore": "ErroreDividi: le memorie (219680 parole) non stanno in 25 core da 32768 parole"}
+serie 26 {"sta": false, "errore": "ErroreDividi: le memorie (219680 parole) non stanno in 26 core da 32768 parole"}
+serie 27 {"sta": false, "errore": "ErroreDividi: le memorie (219680 parole) non stanno in 27 core da 32768 parole"}
+serie 28 {"sta": false, "errore": "ErroreCalendario: core 2: 3116 registri, pi\u00f9 di 2.048"}
+serie 29 {"sta": false, "errore": "ErroreDividi: le memorie (219680 parole) non stanno in 29 core da 32768 parole"}
+serie 30 {"sta": false, "errore": "ErroreDividi: le memorie (219680 parole) non stanno in 30 core da 32768 parole"}
+serie 31 {"sta": false, "errore": "ErroreDividi: le memorie (219680 parole) non stanno in 31 core da 32768 parole"}
+serie 33 {"sta": false, "errore": "ErroreCalendario: core 0: 2585 registri, pi\u00f9 di 2.048"}
+serie 34 {"sta": false, "errore": "ErroreDividi: le memorie (219680 parole) non stanno in 34 core da 32768 parole"}
+serie 35 {"sta": false, "errore": "ErroreCalendario: core 14: 2677 registri, pi\u00f9 di 2.048"}
+serie 37 {"sta": false, "errore": "ErroreDividi: le memorie (219680 parole) non stanno in 37 core da 32768 parole"}
+serie 38 {"sta": false, "errore": "ErroreCalendario: core 0: 2886 registri, pi\u00f9 di 2.048"}
+serie 39 {"sta": false, "errore": "ErroreCalendario: core 5: 2261 registri, pi\u00f9 di 2.048"}
+serie 41 {"sta": false, "errore": "ErroreCalendario: core 1: 2082 registri, pi\u00f9 di 2.048"}
+serie 42 {"sta": false, "errore": "ErroreDividi: le memorie (219680 parole) non stanno in 42 core da 32768 parole"}
+serie 43 {"sta": false, "errore": "ErroreCalendario: core 23: 2979 registri, pi\u00f9 di 2.048"}
+serie 45 {"sta": false, "errore": "ErroreCalendario: core 28: 2117 registri, pi\u00f9 di 2.048"}
+serie 46 {"sta": false, "errore": "ErroreCalendario: core 1: 3240 registri, pi\u00f9 di 2.048"}
+serie 47 {"sta": false, "errore": "ErroreCalendario: core 0: 2359 registri, pi\u00f9 di 2.048"}
+serie 49 {"sta": false, "errore": "ErroreCalendario: core 15: 2205 registri, pi\u00f9 di 2.048"}
+serie 50 {"sta": false, "errore": "ErroreCalendario: core 1: 2927 registri, pi\u00f9 di 2.048"}
+serie 51 {"sta": false, "errore": "ErroreCalendario: core 5: 2856 registri, pi\u00f9 di 2.048"}
+serie 53 {"sta": false, "errore": "ErroreDividi: le memorie (219680 parole) non stanno in 53 core da 32768 parole"}
+serie 54 {"sta": false, "errore": "ErroreCalendario: core 1: 2743 registri, pi\u00f9 di 2.048"}
+serie 55 {"sta": false, "errore": "ErroreCalendario: core 36: 2809 registri, pi\u00f9 di 2.048"}
+null
