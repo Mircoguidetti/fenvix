@@ -54,8 +54,8 @@ for c in $CHIP; do
   echo "corsa $c: $(( $(date +%s) - t0 )) s (MISURATO)" | tee -a "$USCITA/macchina.txt"
   if [ -f "$L/rocket.sv" ]; then
     SHA=$(sha256sum "$L/rocket.sv" | cut -d' ' -f1)
-    # S3: il 64 core della fase 2 aveva 5d28d25a5a77259a...; uno sha diverso può venire solo dai localizzatori @[...]
-    # (percorso diverso): allora si confrontano i file senza localizzatori e le istruzioni per ciclo nel rapporto
+    # S3: il 64 core della fase 2 aveva 5d28d25a5a77259a...; se lo sha è diverso la prova dello stesso lavoro sono le
+    # istruzioni per ciclo nel rapporto (il sed sui localizzatori @[...] non cambia il Verilog: RISULTATI.md)
     echo "rocket.sv $c: sha256 $SHA; senza localizzatori $(sed 's| *// *@\[[^]]*\]||g; s| *@\[[^]]*\]||g' "$L/rocket.sv" | sha256sum | cut -c1-16)" | tee -a "$USCITA/macchina.txt"
     if [ "$c" = 64 ]; then
       if [[ "$SHA" == 5d28d25a5a77259a* ]]; then E="uguale"; else E="DIVERSO (vedi le istruzioni per ciclo nel rapporto)"; fi

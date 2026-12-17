@@ -14,7 +14,7 @@ END {
   split("pico piccolo grande 64", ordine, " ")
   for (k = 1; k <= 4; k++) {
     c = ordine[k]
-    if (!(c in cs)) { print c, "MANCA"; continue }
+    if (!(c in cs) || !(c in ip)) { print c, "MANCA"; continue }
     n = split(noi[c], v, " ")
     r = ""
     for (j = 1; j <= n; j++) r = r sprintf(" %.3g", v[j] / cs[c])
