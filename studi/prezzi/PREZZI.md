@@ -329,7 +329,7 @@ Lato cliente, prezzo medio, 1 macchina, 2.000 ore: spende 77.680 $ (AWS + noi) e
   proposto in `STIMA.md`: "quando il banco aspetta N cicli o aspetta che un segnale cambi, il motore corre da solo").
   Porta S a circa 2,9 **solo per i banchi che aspettano** (riga "ogni 100 cicli"); la riga del runtime in C (2,84) vale
   solo se il banco non costa niente a ogni ciclo. Per un banco che agisce a ogni ciclo S resta 1,29-2,21 con o senza
-  comando: (107,87 + 114) / (35,97 + 114 + 2) = 1,46 µs/µs con i tempi di `STIMA.md` (conto a mano). Lì vale il prezzo
+  comando: (107,87 + 114) / (35,97 + 114 + 2) = 1,46 volte, con i tempi di `STIMA.md` (conto a mano). Lì vale il prezzo
   basso o la strada "a transazioni" (`STIMA.md` §4). Se anche il chip da solo va meno di 3, questi S scendono ancora.
   Quanto scende davvero si misura con il lavoro I7 (banco cocotb vero sul motore, `ANALISI.md`).
 - **Come arrivarci (piano già scritto, tutto gratis):** in `NUMERI.md` §3 l'ordine è salvataggio dei registri, corse
