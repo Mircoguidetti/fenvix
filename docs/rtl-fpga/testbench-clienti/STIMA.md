@@ -22,7 +22,8 @@ come le aziende di chip scrivono i test di verifica.
 3. **UVM "a segnali" costa altre 26-43 ore (3-5,5 giorni di lavoro) sopra cocotb, o 59-95 ore da solo** (STIMATO, §4). Ha un
    prerequisito che non è in questa stima: il motore oggi ha un solo clock, e molti chip dei clienti ne hanno di più.
 4. **Velocità (STIMATO, `velocita.py`): se il banco del cliente tocca il chip a ogni ciclo, il 3× su lr10 scende a
-   1,3-2,3× con cocotb (1,4-1,5× con il banco misurato da coreblocks) e a 1,4-2,1× con UVM.** Se il banco interviene ogni 100 cicli o più (un test lungo che fa partire
+   1,25-2,3× con cocotb (1,4-1,5× con il banco misurato da coreblocks) e a 1,4-2,1× con UVM** (intervalli su tutti i
+   viaggi host-FPGA, da 0 a 10 µs). Se il banco interviene ogni 100 cicli o più (un test lungo che fa partire
    un sistema operativo e guarda solo la seriale), il 3× resta (2,9-3,0×). Serve un comando nel motore "corri N cicli o
    finché questo segnale cambia".
 
@@ -86,7 +87,7 @@ desiderabile; **"metodo principale"** = quello che l'annuncio chiede come requis
 - **cocotb da solo:** Fractile ("Cocotb (used for all our testbench collateral), Verilator, Icarus Verilog"); nomina
   UVM solo come competenza gradita. Olix chiede tutti e due.
 - **Il gruppo più vicino al cliente del piano** (regola del CLAUDE.md: il cliente non compra emulatori). Le 14 aziende
-  che nominano emulazione o prototipi su FPGA hanno UVM principale in 13 su 14; le 5 che non li nominano (Tenstorrent,
+  che nominano emulazione o prototipi hanno UVM principale in 13 su 14; le 5 che non li nominano (Tenstorrent,
   d-Matrix, Fractile, Axelera, Codasip) hanno UVM principale in 2 su 5, cocotb in 1 su 5, nessun metodo in 2 su 5; C/C++
   lo nominano tutte e 5 come linguaggio, ma solo Axelera parla di banchi in C (MISURATO, `risultato_mappa.txt`). Cinque
   aziende sono troppo poche per una percentuale, e "nominare l'emulazione" non vuol dire comprare un emulatore (Olix
@@ -109,7 +110,7 @@ desiderabile; **"metodo principale"** = quello che l'annuncio chiede come requis
 Oggi il motore fa un ciclo alla volta guidato da Python (`veloce.Macchina`). cocotb e UVM girano sulla CPU, il chip sul
 motore: il tempo di un ciclo diventa chip + banco + viaggio host-FPGA. Il banco costa anche a Verilator, quindi il
 nostro vantaggio si diluisce. Conto su lr10 (`velocita.py`; il chip costa sempre 107,87 µs in Verilator e 35,97 µs da
-noi, cioè 2,999× senza banco, 3× arrotondato; il piano scrive 35,96 µs per lo stesso ciclo):
+noi, cioè 2,999× senza banco, 3× arrotondato; PIANO-v3 e `NUMERI.md` scrivono 35,96 µs per lo stesso ciclo):
 
 | Scenario | Velocità contro Verilator MT, viaggio 0 / 2 / 10 µs | Etichetta |
 | --- | --- | --- |
@@ -254,7 +255,13 @@ fase 5b facoltativa con i numeri della fase 4 in mano. Decisione di Mirco.
   26 g del piano più 7,5 g del progetto; etichetta "su FPGA" per Ventana). Revisore esterno giro 4: PULITO (0 critici,
   0 alti, 0 medi; 1 basso: la frase "chi usa UVM lavora quasi sempre con VCS, Xcelium o Questa" non aveva dati). Tutti e
   tre corretti nel testo (nessun numero cambia); la rilettura è il giro 5.
-- Giro 5 (rilettura dei tre bassi del giro 4): sotto.
+- Giro 5: gstack `review` completa (`gstack/05-review-correzioni-giro5.md`): PULITO, 0 critici, 0 alti, 0 medi, 1 basso
+  (una riga del §1 diceva ancora "prototipi su FPGA"). Revisore esterno giro 5: PULITO (0 critici, 0 alti, 0 medi; 2
+  bassi: intervalli di velocità del riassunto presi con criteri diversi, ora tutti su viaggi 0-10 µs; 35,96 µs è in
+  PIANO-v3 e NUMERI.md, non in PIANO-v4). Corretti tutti e tre nel testo, nessun numero cambia.
+- **Esito: 5 giri; giri 2, 3, 4 e 5 puliti sia per gstack sia per il revisore esterno. Rilievi per giro (critici / alti /
+  medi / bassi), gstack + revisore: giro 1 0/5/8/7, giro 2 0/1/6/8, giro 3 0/0/1/4, giro 4 0/0/0/3, giro 5 0/0/0/3.**
+  La rilettura dei tre bassi del giro 5: sotto.
 
 ## Fonti
 - Annunci: link per riga in `lab/rtl-fpga/testbench-clienti/aziende.csv` (letti il 17/12/2026).
