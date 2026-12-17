@@ -17,8 +17,8 @@ punti, 4-8 h in tutto). Durata vera nel §9.
 
 ## 0. Cosa ha verificato / cosa NON ha verificato
 
-- **MISURATO (file salvati):** operazioni FNX-IR e core usati di 11 corse del compilatore (6 riuscite, 3 fermate sui
-  registri, 2 sulle memorie); il costo delle 8 FPGA sul Rocket a 64 core (1,107); le parole di programma del core più pieno del 64 core
+- **MISURATO (file salvati):** operazioni FNX-IR e core usati di 12 corse del compilatore (6 riuscite, 3 fermate sui
+  registri, 3 sulle memorie); il costo delle 8 FPGA sul Rocket a 64 core (1,107); le parole di programma del core più pieno del 64 core
   a 8 FPGA (1.292, `fase2/risultati/catene-mux.txt` righe 74-81, un'altra corsa, con le catene, prima dello
   spostamento).
 - **RIPORTATO e letto il 17/12 (da me e dai revisori):** Parendi (arXiv 2403.04714): lr10 "about 20 million gates
@@ -84,7 +84,7 @@ punti, 4-8 h in tutto). Durata vera nel §9.
    misurata. Oggi ogni core ha la sua memoria di programma e `SEND` ha l'indirizzo assoluto del core: servono cambi del
    core della fase 3 (§6). Quindi C7 è giusto per I1 così com'è (risparmia tempo di compilazione, non posto), ma il
    posto si può guadagnare con un cambio del core. **Misurato sul 64 core (la parte di C7 sui programmi già
-   compilati):** il programma è almeno il 72-73% della memoria davvero usata da un core; riempie il 27,5-29,8% della
+   compilati):** il programma è almeno il 70-71% della memoria davvero usata da un core; riempie il 26,0-27,6% della
    sua URAM; le 2 URAM di dati per core sono piene solo all'1,66-1,87%, perché oggi ogni core prende tanta memoria dati
    quanta ne serve alla memoria più grande del chip. **Quindi la leva più grande non è il programma ma i dati:** se solo i
    core che tengono memorie prendessero URAM di dati, i core per FPGA salirebbero da 266 a 420 (+58%) e da 320 a 504
@@ -120,10 +120,14 @@ Carico = operazioni del chip / core usati, alla corsa più carica che riesce.
 | Gemmini 8×8 + Rocket | 83.694 | 1, 40 | 2.092 | si ferma sui registri | `compilatore-corsa.txt` |
 | Gemmini 16×16 + Rocket | 123.145 | 1, 80 | **1.539** | riesce (k minimo) | `compilatore-corsa.txt` riga 27 |
 | Gemmini 16×16 + Rocket | 123.145 | 1, 72 | 1.710 | si ferma sui registri | `compilatore-corsa-2.txt` |
-| Gemmini 16×16 + Rocket | 123.145 | 1, 44-56 | 2.199-2.799 | si ferma sulle memorie ("le memorie (219680 parole) non stanno in 44 core") | `compilatore-corsa.txt` righe 23-25 |
+| Gemmini 16×16 + Rocket | 123.145 | 1, 44, 48, 56 | 2.799, 2.566, 2.199 | si ferma sulle memorie ("le memorie (219680 parole) non stanno in 44 core") | `compilatore-corsa.txt` righe 23-25 |
 | Rocket a 64 core | 1.470.854 | 8, 256 | **718** | riesce | `fase2/risultati/sposta-64core-cpp.txt` |
 | Rocket a 64 core | 1.470.854 | 8, 80 | 2.298 | si ferma sui registri | `fase2/risultati/t8-64core-k80.txt` |
 
+- Una corsa più vecchia del 64 core (4 FPGA, 256 core per FPGA, 1.436 operazioni per core) si fermava già sui
+  registri ("core 194: 3082 registri", `fase2/risultati/fra-fpga.txt` riga 128), ma con il compilatore di prima delle
+  catene e dello spostamento: oggi a 2.298 operazioni per core servono 2.604 registri. Non è usata per il limite di
+  oggi; va nella stessa direzione (il limite a 8 FPGA lo dà la corsa O2).
 - **Oggi, nei chip grandi, il limite sono i 2.048 registri** (Gemmini 8×8 si ferma a 2.092, Gemmini 16×16 a 1.710, il
   64 core a 8 FPGA a 2.298). Nei Rocket piccoli a 1 FPGA arriva prima la memoria di programma (Rocket piccolo a k 4:
   4.177 parole su 4.096, `fase2/risultati/catene-mux.txt` riga 19). Il salvataggio dei registri in memoria è già nel
@@ -203,9 +207,9 @@ Rocket grande contate con Yosys). Le conclusioni del §1 non cambiano verso: con
   fatti di blocchi uguali (Gemmini: 256 PE nella matrice 16×16; Tenstorrent p150: 120 tile Tensix attive, RIPORTATO in
   `../aziende-ai/FONTI-GREZZE.md` riga 17 da arXiv 2611.04740), ma per Gemmini la quota non è misurata (§8).
 - **Quanta memoria è davvero usata (MISURATO, 64 core a 8 FPGA, 256 core per FPGA, `fase2/risultati/catene-mux.txt`
-  righe 74-81).** Per FPGA: programma 18,4-20,0 Mbit, memorie del chip 2,23-2,51 Mbit, registri al più 4,8-5,4 Mbit
-  (registri del core più pieno × 256 × 17 bit). Quindi il programma è **almeno il 72-73%** della memoria usata; riempie
-  il 27,5-29,8% delle URAM di programma; le memorie del chip riempiono l'**1,66-1,87%** delle 2 URAM di dati per core.
+  righe 74-81).** Per FPGA: programma 17,5-18,5 Mbit (parole medie per core × 256 × 64 bit), memorie del chip
+  2,23-2,51 Mbit, registri al più 4,8-5,4 Mbit (registri del core più pieno × 256 × 17 bit). Quindi il programma è
+  **almeno il 70-71%** della memoria usata; riempie il 26,0-27,6% delle URAM di programma; le memorie del chip riempiono l'**1,66-1,87%** delle 2 URAM di dati per core.
 - **Leva sui dati (STIMATO).** Oggi tutti i core hanno la stessa memoria dati, quanto la memoria più grande del chip
   (`PROGETTO-fase2.md` T1). Se solo i core con memorie prendessero URAM di dati, nel 64 core servirebbero 10-326 URAM di
   dati per FPGA (10 se le memorie si mettessero insieme, 326 se ogni memoria avesse un core suo da 2 URAM), e i core per
@@ -291,7 +295,7 @@ rapporto). Revisore esterno: a ogni giro un'istanza di Claude nuova con solo i f
 | 2 | PULITO: 1 MEDIO (frase "20-30 milioni ci sta"), 1 BASSO (dieci numeri solo in Python) | **NON PULITO**: 1 ALTO (il carico 2.825 a 1 FPGA presentato come "oggi" su 8 FPGA, smentito dalla corsa k 80 del 64 core), 2 BASSO (fonte Samsung; "stesso intervallo") | tutte fatte: limite di oggi dalla corsa k 80, tetto del programma dal 64 core a 8 FPGA |
 | 3 | PULITO: 2 MEDIO (rapporti con il massimo C2 invece del tetto a 8 FPGA; etichetta "oggi" a 1 FPGA), 2 BASSO (§0 senza il dato nuovo; 718 scritto a mano) | PULITO: 3 MEDIO (etichetta a 1 FPGA; "il conto diretto è sbagliato" non provato; condizione sulla memoria di lr10), 1 BASSO (limite dei registri non vale per i Rocket a 1 FPGA) | tutte fatte, più i tetti di `NUMERI.md` e le BRAM 2.016 |
 | 4 (da capo) | PULITO: 3 BASSO (massimo dipendente dall'ordine dei casi; carico delle istruzioni di `NUMERI.md` non scritto; condizione sui 64 KiB mancante nel §7) | PULITO: 1 MEDIO (manca la memoria davvero usata, chiesta da C7), 5 BASSO ("livello più basso"; riga 17 invece di 19; "excluding SRAMs" solo per lr10; 1 FPGA senza tetto e senza riga provata; Gemmini 16×16 a k 44-56 si ferma sulle memorie) | tutte fatte: memoria usata misurata e leva sui dati (§6) |
-| 5 | (in corso) | (in corso) | |
+| 5 | PULITO: 1 MEDIO (programma usato contato con la colonna "istruzioni del programma", che non sono le parole nella URAM), 2 BASSO (Mbit solo in Python; ordine dei casi) | PULITO: 1 BASSO (lo stesso campo sbagliato), 2 aperti (corsa vecchia a 1.436; x86 di lr2 arrotondato) | fatte (70-71% invece di 72-73%, 26,0-27,6% invece di 27,5-29,8%; Mbit in awk; casi ordinati; corsa vecchia citata); **non rilette** da un revisore nuovo, perché la regola si ferma a 5 giri |
 
 **Durata (MISURATA dagli orari dei file e dei commit):** inizio 15:50 UTC, gstack installato 15:52, prima versione
 16:01, giri 1-3 fino a circa 16:40. Circa 1 ora contro 5-6 ore STIMATE: **molto prima della stima, quindi per la
@@ -300,3 +304,9 @@ dopo l'altra, mentre gstack e revisore esterno sono stati lanciati insieme. La r
 revisore nuovo rifà tutti i numeri dai file di partenza e controlla se alla domanda di Mirco manca qualcosa. Il giro 4
 ha rifatto i numeri principali da zero (tutti uguali) e ha trovato una parte mancante (la memoria davvero usata), ora
 aggiunta.
+
+**Esito:** 5 giri. Revisore esterno PULITO ai giri 1, 3, 4 e 5, NON PULITO al giro 2 (1 ALTO, corretto); gstack PULITO
+a tutti i giri (nessun CRITICO o ALTO; al giro 5 la skill ha marcato come CRITICAL un numero di uscita sbagliato, che
+nella scala del progetto è MEDIO perché non cambia conclusioni). Le correzioni del giro 5 cambiano due percentuali del
+§6 (meno di 3 punti) e non le conclusioni; non sono state rilette perché la regola si ferma a 5 giri.
+**Durata finale (MISURATA):** 15:50-16:55 UTC circa, poco più di 1 ora, contro 5-6 ore STIMATE.

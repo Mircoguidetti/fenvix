@@ -38,7 +38,7 @@ def leggi(nome):
 def main():
     v, c, liste = leggi(sys.argv[1])
     core_casi, casi_g = liste["casi_core"], liste["casi_g"]
-    C2 = [x for x in core_casi if x != 398]          # 266 e 320: quelli validi con 2 URAM di dati
+    C2 = sorted(x for x in core_casi if x != 398)    # 266 e 320: quelli validi con 2 URAM di dati
     out = []
     w = out.append
 
@@ -207,8 +207,8 @@ def main():
     bit_dati_all = kc * 2 * bit_dati_uram
     w(f"  memoria usata dal 64 core a 8 FPGA ({kc:.0f} core per FPGA, MISURATO; registri al piu {kc:.0f} x max x 17 bit):")
     righe = []
-    for f_, ist, rmax, nmem, bitm in us:
-        bp, br = ist * v["bit_istruzione"], kc * rmax * 17
+    for f_, media, rmax, nmem, bitm in us:
+        bp, br = media * kc * v["bit_istruzione"], kc * rmax * 17
         righe.append((bp / 1e6, bitm / 1e6, br / 1e6, bp / (bp + bitm + br), bp / bit_prog_all, bitm / bit_dati_all, nmem, bitm))
     mn = [min(r[i] for r in righe) for i in range(8)]
     mx = [max(r[i] for r in righe) for i in range(8)]

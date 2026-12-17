@@ -86,12 +86,16 @@ END {
   # memoria usata dal 64 core (righe "usata"): percentuali calcolate per core medio invece che per FPGA
   kc = v["r64_k"]; pmn = 1e9; pmx = 0; fmn = 1e9; fmx = 0; dmn = 1e9; dmx = 0; bmx = 0; mmx = 0
   for (i = 1; i <= nu; i++) {
-    pcore = uist[i] / kc * v["bit_istruzione"]; dcore = ubit[i] / kc; rcore = ureg[i] * 17
+    pcore = uist[i] * v["bit_istruzione"]; dcore = ubit[i] / kc; rcore = ureg[i] * 17   # uist = parole medie per core
+    mb = uist[i] * kc * v["bit_istruzione"] / 1e6; if (i == 1 || mb < mbmn) mbmn = mb; if (mb > mbmx) mbmx = mb
+    md = ubit[i] / 1e6; if (i == 1 || md < mdmn) mdmn = md; if (md > mdmx) mdmx = md
+    mr = kc * ureg[i] * 17 / 1e6; if (i == 1 || mr < mrmn) mrmn = mr; if (mr > mrmx) mrmx = mr
     q = pcore / (pcore + dcore + rcore); if (q < pmn) pmn = q; if (q > pmx) pmx = q
-    q = (uist[i] / kc) / v["p_max"]; if (q < fmn) fmn = q; if (q > fmx) fmx = q
+    q = uist[i] / v["p_max"]; if (q < fmn) fmn = q; if (q > fmx) fmx = q
     q = dcore / (2 * v["kib_uram"] * 8192); if (q < dmn) dmn = q; if (q > dmx) dmx = q
     if (ubit[i] > bmx) bmx = ubit[i]; if (umem[i] > mmx) mmx = umem[i]
   }
+  printf "memoria usata per FPGA: programma %.1f-%.1f Mbit, memorie %.2f-%.2f Mbit, registri al piu %.1f-%.1f Mbit\n", mbmn, mbmx, mdmn, mdmx, mrmn, mrmx
   printf "memoria usata: programma/usata %.0f-%.0f%%, programma/URAM %.1f-%.1f%%, dati/URAM dati %.2f-%.2f%%\n", pmn*100, pmx*100, fmn*100, fmx*100, dmn*100, dmx*100
   dl = int((bmx + v["kib_uram"]*8192 - 1) / (v["kib_uram"]*8192)); dh = 2 * mmx
   a1 = up - dh; if (a1 > brp) a1 = brp; a2 = up - dl; if (a2 > brp) a2 = brp
