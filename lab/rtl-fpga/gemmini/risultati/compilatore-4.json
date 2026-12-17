@@ -1,0 +1,139 @@
+{
+ "C": 266,
+ "conti": {
+  "piccolo": {
+   "memorie": 161,
+   "memorie_gemmini": 28,
+   "operazioni": 83694,
+   "operazioni_gemmini": 46034,
+   "registri": 8896,
+   "registri_gemmini": 6566
+  },
+  "serie": {
+   "memorie": 161,
+   "memorie_gemmini": 28,
+   "operazioni": 123145,
+   "operazioni_gemmini": 85485,
+   "registri": 13030,
+   "registri_gemmini": 10700
+  }
+ },
+ "k": {
+  "piccolo": {
+   "25": {
+    "errore": "ErroreCalendario: core 11: 3694 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "27": {
+    "errore": "ErroreCalendario: core 1: 2234 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "29": {
+    "errore": "ErroreCalendario: core 12: 2865 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "31": {
+    "errore": "ErroreCalendario: core 22: 2813 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "33": {
+    "errore": "ErroreCalendario: core 12: 2357 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "34": {
+    "errore": "ErroreCalendario: core 17: 2517 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "35": {
+    "errore": "ErroreCalendario: core 19: 2577 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "37": {
+    "errore": "ErroreCalendario: core 17: 2281 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "38": {
+    "errore": "ErroreCalendario: core 25: 2413 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "39": {
+    "errore": "ErroreCalendario: core 2: 2221 registri, pi\u00f9 di 2.048",
+    "sta": false
+   }
+  },
+  "serie": {
+   "57": {
+    "errore": "ErroreDividi: le memorie (219680 parole) non stanno in 57 core da 32768 parole",
+    "sta": false
+   },
+   "58": {
+    "errore": "ErroreCalendario: core 12: 2363 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "59": {
+    "errore": "ErroreDividi: le memorie (219680 parole) non stanno in 59 core da 32768 parole",
+    "sta": false
+   },
+   "60": {
+    "errore": "ErroreDividi: le memorie (219680 parole) non stanno in 60 core da 32768 parole",
+    "sta": false
+   },
+   "61": {
+    "errore": "ErroreCalendario: core 55: 2597 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "62": {
+    "errore": "ErroreCalendario: core 5: 2598 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "63": {
+    "errore": "ErroreCalendario: core 12: 2294 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "65": {
+    "errore": "ErroreCalendario: core 27: 2307 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "66": {
+    "errore": "ErroreCalendario: core 36: 2197 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "67": {
+    "errore": "ErroreDividi: le memorie (219680 parole) non stanno in 67 core da 32768 parole",
+    "sta": false
+   },
+   "68": {
+    "errore": "ErroreCalendario: core 21: 2193 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "69": {
+    "errore": "ErroreCalendario: core 71: 2277 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "70": {
+    "cammino_critico": 4451,
+    "copie_C": 3,
+    "core_per_ciclo": 305480,
+    "istruzioni": 217233,
+    "nodi_core_max": 3488,
+    "nop": 1161,
+    "parole_max": 3511,
+    "secondi": 41.0,
+    "sta": true,
+    "vcpl": 4364,
+    "velocita_C": 0.000687442713107241
+   },
+   "71": {
+    "errore": "ErroreCalendario: core 64: 2114 registri, pi\u00f9 di 2.048",
+    "sta": false
+   }
+  }
+ },
+ "migliore": {
+  "serie": {
+   "costo_minimo_k": "70",
+   "k_minimo": "70",
+   "velocita_C_migliore_k": "70"
+  }
+ }
+}

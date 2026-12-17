@@ -1,0 +1,2 @@
+finito entro il ciclo 12500 (controllo ogni 500); valore 0x6dbde01e, atteso 0x6dbde01e, GIUSTO; mcycle 12453; registri d'errore di Gemmini non a zero: {}
+rc=0

@@ -1,0 +1,136 @@
+{
+ "C": 266,
+ "conti": {
+  "piccolo": {
+   "memorie": 161,
+   "memorie_gemmini": 28,
+   "operazioni": 83694,
+   "operazioni_gemmini": 46034,
+   "registri": 8896,
+   "registri_gemmini": 6566
+  },
+  "rocket128": {
+   "memorie": 90,
+   "memorie_gemmini": 0,
+   "operazioni": 33898,
+   "operazioni_gemmini": 0,
+   "registri": 2022,
+   "registri_gemmini": 0
+  },
+  "serie": {
+   "memorie": 161,
+   "memorie_gemmini": 28,
+   "operazioni": 123145,
+   "operazioni_gemmini": 85485,
+   "registri": 13030,
+   "registri_gemmini": 10700
+  }
+ },
+ "k": {
+  "piccolo": {
+   "41": {
+    "errore": "ErroreCalendario: core 39: 2069 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "42": {
+    "cammino_critico": 4039,
+    "copie_C": 6,
+    "core_per_ciclo": 172494,
+    "istruzioni": 119994,
+    "nodi_core_max": 3124,
+    "nop": 642,
+    "parole_max": 3128,
+    "secondi": 23.4,
+    "sta": true,
+    "vcpl": 4107,
+    "velocita_C": 0.0014609203798392988
+   },
+   "43": {
+    "errore": "ErroreCalendario: core 19: 2071 registri, pi\u00f9 di 2.048",
+    "sta": false
+   }
+  },
+  "rocket128": {
+   "10": {
+    "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 7): 4422, (0, 0): 4642, (0, 4): 4732, (0, 8): 4822, (0, 5): 4746, (0, 3): 4707, (0, 6): 4818, (0, 9): 4634, (0, 1): 4709, (0, ",
+    "sta": false
+   },
+   "11": {
+    "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 3): 4384, (0, 0): 4294, (0, 4): 4214, (0, 2): 4420, (0, 1): 4373, (0, 8): 4445, (0, 10): 4357, (0, 9): 4257, (0, 5): 4272}",
+    "sta": false
+   },
+   "8": {
+    "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 3): 5602, (0, 1): 6037, (0, 6): 5942, (0, 0): 5870, (0, 7): 5837, (0, 4): 5765, (0, 8): 5917, (0, 2): 5821}",
+    "sta": false
+   },
+   "9": {
+    "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 5): 5212, (0, 7): 5303, (0, 2): 5339, (0, 0): 5166, (0, 3): 4982, (0, 4): 5347, (0, 6): 5203, (0, 8): 5051, (0, 1): 5205}",
+    "sta": false
+   }
+  },
+  "serie": {
+   "52": {
+    "errore": "ErroreDividi: le memorie (219680 parole) non stanno in 52 core da 32768 parole",
+    "sta": false
+   },
+   "73": {
+    "errore": "ErroreCalendario: core 2: 2073 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "74": {
+    "errore": "ErroreCalendario: core 11: 2179 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "75": {
+    "errore": "ErroreCalendario: core 25: 2126 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "76": {
+    "errore": "ErroreCalendario: core 10: 2178 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "77": {
+    "cammino_critico": 4163,
+    "copie_C": 3,
+    "core_per_ciclo": 315161,
+    "istruzioni": 217006,
+    "nodi_core_max": 2988,
+    "nop": 1292,
+    "parole_max": 3022,
+    "secondi": 42.4,
+    "sta": true,
+    "vcpl": 4093,
+    "velocita_C": 0.0007329587099926704
+   },
+   "78": {
+    "errore": "ErroreCalendario: core 0: 2285 registri, pi\u00f9 di 2.048",
+    "sta": false
+   },
+   "79": {
+    "cammino_critico": 4172,
+    "copie_C": 3,
+    "core_per_ciclo": 311734,
+    "istruzioni": 217108,
+    "nodi_core_max": 2979,
+    "nop": 1412,
+    "parole_max": 2979,
+    "secondi": 44.3,
+    "sta": true,
+    "vcpl": 3946,
+    "velocita_C": 0.0007602635580334517
+   }
+  }
+ },
+ "migliore": {
+  "piccolo": {
+   "costo_minimo_k": "42",
+   "k_minimo": "42",
+   "velocita_C_migliore_k": "42"
+  },
+  "serie": {
+   "costo_minimo_k": "79",
+   "k_minimo": "77",
+   "velocita_C_migliore_k": "79"
+  }
+ }
+}
