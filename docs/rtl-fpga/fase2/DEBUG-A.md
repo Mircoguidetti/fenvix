@@ -32,7 +32,8 @@ Piano da far passare da gstack `plan-eng-review` e dal revisore esterno prima de
     delle letture anticipate esistono solo con F > 1; riempire `R` e `M` dell'interprete ridà uscite e stato uguali;
   - il PicoRV32 ha 0 registri `interno` (142 registri); il Rocket piccolo 17, di cui 12 valgono 0 al ciclo 8.976.
 - **NON verificato:** che GTKWave apra le nostre FST (GTKWave non c'è); quanti nomi di fili combinatori CIRCT conserva
-  (fuori da questo passo, vedi §5); la dimensione delle forme d'onda del Rocket grande.
+  (fuori da questo passo, vedi §5). La dimensione delle forme d'onda del Rocket grande ora è MISURATA (`risultati/debug-a.txt`: VCD
+  nostra 2.073.458 byte, FST 102.497, VCD di Verilator 3.235.010 e 4.199.629).
 
 ## 1. Cosa prova (e cosa no)
 Prova che **fotografia + ricalcolo nell'interprete** danno le stesse forme d'onda di Verilator negli ultimi 1.024 cicli
@@ -102,7 +103,7 @@ grande (N = 10.000) se la prima coppia passa. Finestra W = 1.024 cicli, F = 1.
    metà non cambiano uscite né stato: per questo il ciclo è fissato; deve fermarsi.
 4. Guasto "scrittore che perde un segnale": la copertura deve fermarsi.
 5. Guasto "VCD di Verilator spostata di un ciclo": il confronto deve fermarsi (prova che i tempi sono allineati).
-6. Le prove 1, 3, 4, 5 sono in `fase2/debug/test/test_debug_a.py` e girano sul PicoRV32 (svelto), la 2 sul Rocket
+6. Le prove 1, 3, 4, 5 (e la prova della porta invertita aggiunta dopo la review del codice, §12) sono in `fase2/debug/test/test_debug_a.py` e girano sul PicoRV32 (svelto), la 2 sul Rocket
    piccolo; i chip veri nel risultato
    `fase2/risultati/debug-a.txt`.
 
@@ -149,3 +150,60 @@ prove dei guasti: 1 h; corse su 3 chip e correzioni: 1,5 h; revisioni: 2 h. Circ
 Il revisore ha provato la regola (b) sui due chip (Rocket piccolo: 163 nomi mai stretti nella finestra, tutti passano;
 PicoRV32: 11 registri con la (b), 2 porte con la (a)) e le prove 1 e 2. BASSO: la (b) vale anche per un registro
 scritto con X → frase corretta (§2 punto 5); la correzione si rilegge insieme al codice, nella review del codice.
+
+## 11. Risultati (MISURATO, 17/12/2026, `lab/rtl-fpga/fase2/risultati/debug-a.txt`)
+Codice: `lab/rtl-fpga/fase2/debug/` (`debug_a.py`, `vl_traccia.cpp`, `fst_scrivi.cpp`, `lz4/lz4.h`,
+`test/test_debug_a.py`). Finestra di 1.024 cicli che finisce all'ultimo ciclo della corsa; fotografia dello stato che
+entra nel primo ciclo della finestra, presa dal modello C++, rigiocata nell'interprete della fase 1.
+
+| chip | cicli | segnali nella VCD (nomi FNX-IR) | bit-ciclo stretti | valori diversi | mai stretti (a) / (b) | tempo |
+|---|---|---|---|---|---|---|
+| PicoRV32 | 12.000 | 192 (161) | 2.226.809 (89,53%) | 0 | 2 / 0 | 103 s |
+| Rocket piccolo | 10.000 | 6.555 (745) | 8.579.072 (3,98%) | 0 | 156 / 7 | 212 s |
+| Rocket grande | 10.000 | 13.275 (1.987) | 19.344.384 (2,18%) | 0 | 558 / 155 | 431 s |
+
+- Su tutti e tre i chip: le uscite del rigioco sono uguali al modello ciclo per ciclo, lo stato finale è uguale, la
+  VCD nostra ha tutti i nomi del FNX-IR (copertura), e su ogni bit stretto il valore è uguale a quello dei due Verilator.
+- FST scritta con lo scrittore di Verilator non modificato, unità di tempo 1 ns come la VCD (12.787 / 45.482 / 102.497 byte); non riletta (nessun
+  lettore FST qui, §7 punto 5).
+- Le percentuali di bit stretti sono basse sui Rocket perché la maggior parte dei bit dipende dal valore iniziale
+  casuale (X): con due Verilator a valori iniziali diversi quei bit si escludono, come dice la regola P1 (§2 punto 5).
+  Il confronto sui bit stretti resta di 8,6 e 19,3 milioni di bit-ciclo.
+- Prove dei guasti (§3): tutte e 6 fermate (la 6 aggiunta dopo la review del codice, §12).
+  1. fotografia sbagliata: uscite diverse al ciclo 10.976 (`pcpi_rs1`);
+  2. `interno` del Rocket piccolo (`icache_tag_array_rw6946_ind_d0`, bit invertiti): 25 valori diversi su bit
+     stretti, visti solo dal confronto con Verilator, come previsto dal piano;
+  3. ingresso `mem_rdata` invertito al ciclo 11.497: uscite diverse al ciclo 11.510;
+  4. nome tolto dalla VCD (`reg_pc`): fermata dalla copertura;
+  5. VCD spostata di un ciclo: 11.127 valori diversi su bit stretti (11.594 prima di togliere i nomi doppi);
+  6. porta `trap` scritta con i bit invertiti: 1.024 valori diversi su bit stretti (prima della correzione passava).
+- Sul Rocket grande la regola (b) accetta 155 nomi (valore iniziale in entrambi i Verilator per tutta la finestra):
+  restano al valore iniziale per tutti i 1.024 cicli; ogni nome (anche quelli della regola (a)) è scritto per intero nel file dei risultati.
+- **NON verificato da queste corse:** che GTKWave apra la FST; la velocità del rigioco sulla FPGA (qui gira
+  l'interprete in Python, il tempo in tabella non è un numero del prodotto).
+
+## 12. Review del codice, giro 1 (gstack `review` full, specialisti A e B, più revisore esterno)
+Esito: specialista A PULITO (1 MEDIO, 4 BASSO); specialista B NON PULITO (2 ALTO, 1 MEDIO, 4 BASSO); revisore esterno
+PULITO (2 MEDIO, 2 BASSO). Stessi rilievi visti da più revisori contati una volta:
+1. ALTO (B; MEDIO per l'esterno), corretto: sul PicoRV32 8 porte `output reg` hanno lo stesso nome Verilator del loro
+   registro; la VCD aveva 8 nomi doppi e il lettore ne confrontava una copia sola (il revisore esterno ha mostrato che
+   una porta invertita passava). Ora si scrive una voce per nome; il registro gemello si controlla uguale alla porta a
+   ogni ciclo; il lettore VCD si ferma se un nome compare due volte con codici diversi (nella nostra VCD ogni voce ha un codice suo); prova 6 nuova (porta invertita). Numeri del
+   PicoRV32 rifatti: 192 segnali, 2.226.809 bit-ciclo stretti (prima 200 e 2.301.561, con 74.752 contati due volte).
+2. ALTO (B; MEDIO per A e l'esterno), corretto: il file dei risultati scriveva solo 8 nomi mai stretti per regola;
+   ora li scrive tutti.
+3. MEDIO/BASSO, corretto: la FST aveva unità di tempo 1 s (`setTimecale(0)`), ora 1 ns come la VCD.
+4. BASSO, corretto: la prova 2 ora controlla che il guasto `interno` sia visto solo dal confronto con Verilator.
+5. BASSO, corretto: `libfst.so` si ricompila se `fst_scrivi.cpp` o `lz4.h` sono più nuovi.
+6. BASSO, corretto: `--w` < 1 o N ≤ W + 1 dà un errore chiaro.
+7. BASSO, corretto: in `vl_traccia.cpp` il controllo dell'indirizzo `a + 4` traboccava a 32 bit; ora in 64 bit.
+8. BASSO, scritto: il piano (§2) nomina `ripartenza.py`, `onde.py`, `confronta_onde.py`; il codice è tutto in
+   `debug_a.py` (il commento di `fst_scrivi.cpp` è corretto). Il §2 resta com'era approvato.
+9. Nota: la frase della regola (b) corretta al giro 3 del piano (§2 punto 5, "o è stato scritto solo con valori X") era da rileggere con il codice: nessuno dei tre revisori ha rilievi su di essa.
+Le correzioni ripassano da una review nuova (giro 2).
+
+## 13. Review del codice, giro 2: PULITO
+gstack `review` full (tutti gli specialisti, applicati da un solo agente: lo strumento per lanciare sotto-agenti non
+c'era) PULITO, 2 BASSO; revisore esterno nuovo PULITO, 2 BASSO (con 4 guasti suoi di un bit in un ciclo, tutti presi
+tranne `cpuregs[0]`, che è X). BASSO corretti: controllo di `--w` anche con la N di serie; prova 6 scritta nel §3 e
+nel test; dimensione delle onde del Rocket grande spostata fra i dati misurati; frase del lettore VCD precisata.
