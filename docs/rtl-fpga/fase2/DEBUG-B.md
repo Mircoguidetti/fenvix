@@ -119,3 +119,39 @@ errore se due `interno` vanno sullo stesso nome; stato iniziale nella coda; nome
 Queste correzioni ripassano da un revisore nuovo.
 Revisore esterno nuovo sulle correzioni (giro 4): PULITO, 2 BASSO (stima con 8.106 invece di 8.242; corsa della
 prova 6 non detta, con K = 4.096 la prova non può fermarsi): corretti. Piano approvato per il codice.
+
+## 9. Risultati (MISURATO, 17/12/2026, `lab/rtl-fpga/fase2/risultati/debug-b.txt`)
+Codice: `lab/rtl-fpga/fase2/debug/debug_b.py` (riusa `debug_a.py`), `vl_rigioca.cpp`, `test/test_debug_b.py`.
+
+| corsa | s (atteso) | cicli rigiocati | B1: bit-ciclo stretti, diversi | B2: nomi (senza nome FNX-IR), bit-ciclo stretti, diversi |
+|---|---|---|---|---|
+| PicoRV32, N 12.000, K 4.096 | 8.192 (8.192) | 3.808 | 8.284.582, 0 | 327 (135), 14.430.345, 0 |
+| PicoRV32, N 12.000, K 1.024 | 10.240 (10.240) | 1.760 | 3.829.749, 0 | 327 (135), 6.670.375, 0 |
+| PicoRV32, N 12.288, K 1.024 (s = N − W) | 11.264 (11.264) | 1.024 | 2.229.087, 0 | 327 (135), 3.883.140, 0 |
+| Rocket piccolo, N 10.000, K 4.096 | 8.192 (8.192) | 1.808 | 15.147.424, 0 | 14.817 (8.245), 91.633.556, 0 |
+| Rocket piccolo, N 10.000, K 1.024 | 8.192 (8.192) | 1.808 | 15.147.424, 0 | 14.817 (8.245), 91.633.556, 0 |
+| Rocket piccolo, s fisso 8.242 | 8.242 (8.242) | 1.758 | 14.728.524, 0 | 14.817 (8.245), 89.099.876, 0 |
+
+- B2: il modello Verilator nuovo, che riceve solo la nostra fotografia (nomi della `Mappa` più i 17 `interno` del
+  Rocket con la regola di nome), dà gli stessi valori della corsa da 0 su tutti i bit stretti di tutti i nomi della
+  VCD (fili combinatori compresi) e su tutti i cicli da s. Fili senza nome FNX-IR mai stretti: 12 sul PicoRV32,
+  1.633 sul Rocket piccolo (contati, non fermano, §2).
+- Fotografia del modello: 266 parole da 16 bit (532 byte) sul PicoRV32 (la memoria da 64 KiB del PicoRV32 sta nel
+  banco, non nel chip: con gli ingressi registrati il rigioco non la usa), 13.785 parole (27.570 byte) sul Rocket
+  piccolo; rigioco nell'interprete 0,1-0,4 s (PicoRV32) e circa 4 s (Rocket piccolo) per 1.000-3.800 cicli.
+  Le parole sono `Macchina.n_stato`, che conta registri, memorie e anche le uscite (stesso buffer): è un tetto
+  della fotografia, non la sola parte di stato. Tempo per fotografia: misurata solo la copia in Python (al più
+  0,1 ms, MISURATO); la lettura dello stato dal modello C++ avviene a ogni ciclo dentro `vcycle` e non è misurata
+  a parte, quindi il costo vero di una fotografia non è misurato (vedi NON verificato).
+- Fotografia del ciclo 0 (`--s 0`): corsa in più sul PicoRV32 (N 3.000, K 4.096), aggiunta dopo la revisione:
+  passata; B1 6.455.003 bit-ciclo stretti, 0 diversi; B2 11.299.549, 0 diversi, 10 fili senza nome FNX-IR mai
+  stretti (MISURATO, `risultati/debug-b.txt`). Con `--s S` l'anello tiene tutti i cicli da S a N, quindi S può
+  essere qualunque ciclo con S ≤ N − W.
+- La corsa Rocket piccolo è stata rifatta il 17/12 con la stampa intera: stessi esiti (tutte passate, prova 3 8/8),
+  e il file dei risultati ha la lista completa dei 1.633 fili mai stretti.
+- Prove dei guasti (§3), tutte fermate: fotografia s − 1 (uscite diverse al ciclo 10.242); anello corto (errore
+  chiaro); memoria `cpuregs` con indice rovesciato (155.494 valori diversi); VCD spostata (32.469); scelta della
+  fotografia sbagliata (controllo s ≤ N − W); prova 3: 38 registri su 38 diversi da 0 presi sul PicoRV32 (104 a 0),
+  8 `interno` su 8 sul Rocket piccolo (9 a 0).
+- **NON verificato:** Rocket grande (non nel piano); che GTKWave apra le onde; costo di una fotografia nel motore
+  vero (fase 3).

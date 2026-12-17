@@ -1,0 +1,79 @@
+# /tmp/c0/64/rocket.fnx (sha cc58e7341675cf68), F 8, k 256 per FPGA
+VCPL 4193, per FPGA [2663, 2683, 4193, 2654, 2613, 2625, 2628, 2617]; 1683 s
+FPGA 0: VCPL 2663, cammino critico 125 istruzioni, istruzioni del programma 306735, per core max 1296 media 1119 (256 core), NOP max 200, registri max 1611, invii 9032, copie 1858, memorie 117, bit 2505780, le più grandi [('ldut/tile_prci_domain_4/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_14/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_18/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072)]
+FPGA 1: VCPL 2683, cammino critico 125 istruzioni, istruzioni del programma 309065, per core max 1282 media 1132 (256 core), NOP max 183, registri max 1638, invii 8291, copie 1859, memorie 104, bit 2227360, le più grandi [('ldut/tile_prci_domain_1/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_2/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_9/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072)]
+FPGA 2: VCPL 4193, cammino critico 273 istruzioni, istruzioni del programma 285934, per core max 1246 media 1068 (256 core), NOP max 200, registri max 1471, invii 8367, copie 1569, memorie 132, bit 2289424, le più grandi [('mem/srams/mem', 524288), ('ldut/tile_prci_domain_39/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_52/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072)]
+FPGA 3: VCPL 2654, cammino critico 125 istruzioni, istruzioni del programma 297930, per core max 1260 media 1094 (256 core), NOP max 194, registri max 1588, invii 8385, copie 1902, memorie 105, bit 2227594, le più grandi [('ldut/tile_prci_domain_7/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_8/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_16/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072)]
+FPGA 4: VCPL 2613, cammino critico 125 istruzioni, istruzioni del programma 292684, per core max 1251 media 1077 (256 core), NOP max 207, registri max 1555, invii 8296, copie 1991, memorie 104, bit 2227360, le più grandi [('ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_5/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_6/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072)]
+FPGA 5: VCPL 2625, cammino critico 125 istruzioni, istruzioni del programma 300977, per core max 1269 media 1107 (256 core), NOP max 213, registri max 1590, invii 8559, copie 1897, memorie 163, bit 2279452, le più grandi [('ldut/tile_prci_domain_3/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_10/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_12/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072)]
+FPGA 6: VCPL 2628, cammino critico 125 istruzioni, istruzioni del programma 308268, per core max 1286 media 1126 (256 core), NOP max 202, registri max 1563, invii 8794, copie 1937, memorie 116, bit 2505546, le più grandi [('ldut/tile_prci_domain_23/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_24/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_25/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072)]
+FPGA 7: VCPL 2617, cammino critico 125 istruzioni, istruzioni del programma 305652, per core max 1278 media 1122 (256 core), NOP max 200, registri max 1570, invii 8334, copie 1854, memorie 104, bit 2227360, le più grandi [('ldut/tile_prci_domain_15/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_17/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072), ('ldut/tile_prci_domain_21/element_reset_domain_rockettile/dcache/data/rockettile_dcache_data_arrays_0', 131072)]
+cammino più lungo della FPGA 2: 273 istruzioni; per nome {'MUX': 262, 'OR': 4, 'SLICE': 2, 'SHL': 2, 'SHR': 1, 'FSHR': 1, 'SEQ': 1}
+    0 SHR   a=15867 k=7 rd=276128
+    1 SLICE a=276128 lo=0 rd=276129 w=7
+    2 FSHR  a=276127 b=276129 k=4 rd=276132
+    3 SLICE a=276132 lo=0 rd=276133 w=12
+    4 SHL   a=276133 k=1 rd=276135
+    5 OR    a=276134 b=276135 rd=349981
+    6 OR    a=276138 b=349981 rd=276140
+    7 SEQ   a=276140 b=288849 rd=288850
+    8 MUX   a=15473 b=0 c=288850 rd=289245
+    9 MUX   a=15472 b=289245 c=288848 rd=289247
+   10 MUX   a=15471 b=289247 c=288846 rd=289249
+   11 MUX   a=15470 b=289249 c=288844 rd=289251
+   12 MUX   a=15469 b=289251 c=288842 rd=289253
+   13 MUX   a=15468 b=289253 c=288840 rd=289255
+   14 MUX   a=15467 b=289255 c=288838 rd=289257
+   15 MUX   a=15466 b=289257 c=288836 rd=289259
+   16 MUX   a=15465 b=289259 c=288834 rd=289261
+   17 MUX   a=15464 b=289261 c=288832 rd=289263
+   18 MUX   a=15463 b=289263 c=288830 rd=289265
+   19 MUX   a=15462 b=289265 c=288828 rd=289267
+   20 MUX   a=15461 b=289267 c=288826 rd=289269
+   21 MUX   a=15460 b=289269 c=288824 rd=289271
+   22 MUX   a=15459 b=289271 c=288822 rd=289273
+   23 MUX   a=15458 b=289273 c=288820 rd=289275
+   24 MUX   a=15457 b=289275 c=288818 rd=289277
+   25 MUX   a=15456 b=289277 c=288816 rd=289279
+   26 MUX   a=15455 b=289279 c=288814 rd=289281
+   27 MUX   a=15454 b=289281 c=288812 rd=289283
+   28 MUX   a=15453 b=289283 c=288810 rd=289285
+   29 MUX   a=15452 b=289285 c=288808 rd=289287
+   30 MUX   a=15451 b=289287 c=288806 rd=289289
+   31 MUX   a=15450 b=289289 c=288804 rd=289291
+   32 MUX   a=15449 b=289291 c=288802 rd=289293
+   33 MUX   a=15448 b=289293 c=288800 rd=289295
+   34 MUX   a=15447 b=289295 c=288798 rd=289297
+   35 MUX   a=15446 b=289297 c=288796 rd=289299
+   36 MUX   a=15445 b=289299 c=288795 rd=289301
+   37 MUX   a=15444 b=289301 c=288793 rd=289303
+   38 MUX   a=15443 b=289303 c=288791 rd=289305
+   39 MUX   a=15442 b=289305 c=288789 rd=289307
+   40 MUX   a=15441 b=289307 c=288787 rd=289309
+   41 MUX   a=15440 b=289309 c=288785 rd=289311
+   42 MUX   a=15439 b=289311 c=288783 rd=289313
+   43 MUX   a=15438 b=289313 c=288781 rd=289315
+   44 MUX   a=15437 b=289315 c=288779 rd=289317
+   45 MUX   a=15436 b=289317 c=288777 rd=289319
+   46 MUX   a=15435 b=289319 c=288775 rd=289321
+   47 MUX   a=15434 b=289321 c=288773 rd=289323
+   48 MUX   a=15433 b=289323 c=288771 rd=289325
+   49 MUX   a=15432 b=289325 c=288769 rd=289327
+   50 MUX   a=15431 b=289327 c=288767 rd=289329
+   51 MUX   a=15430 b=289329 c=288765 rd=289331
+   52 MUX   a=15429 b=289331 c=288763 rd=289333
+   53 MUX   a=15428 b=289333 c=288761 rd=289335
+   54 MUX   a=15427 b=289335 c=288759 rd=289337
+   55 MUX   a=15426 b=289337 c=288757 rd=289339
+   56 MUX   a=15425 b=289339 c=288756 rd=289341
+   57 MUX   a=15424 b=289341 c=288754 rd=289343
+   58 MUX   a=15423 b=289343 c=288752 rd=289345
+   59 MUX   a=15422 b=289345 c=288750 rd=289347
+uscita 0
+
+## catene di mux nel FNX-IR (analisi/catene_mux_misura.py)
+# /tmp/c0/64/rocket.fnx (sha cc58e7341675cf68), 17/12
+arg 1 catene più lunghe [14, 13, 12, 12, 11, 11, 11, 11] catene >= 8: 100
+arg 2 catene più lunghe [259, 258, 257, 256, 255, 254, 253, 252] catene >= 8: 23325
+mista: più lunga 261 top [261, 260, 259, 258, 257, 256, 255, 254]
+posizione che continua Counter({2: 258, 1: 2}) condizioni [('eq', 259), ('mux', 1), ('or', 1)] larghezza 64

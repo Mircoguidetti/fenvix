@@ -271,5 +271,12 @@ F = 1: nessun cambio di comportamento (X1 non si applica; `esporta` vuoto). Tutt
   memoria sia con 8 GB sia con 11,5 GB (macchina libera). Solo F = 8 si compila (VCPL 4.193, §7).
 - Piano B per F = 1, 2, 4 (non necessario per il traguardo, che usa 8 FPGA): meno core per FPGA (k 128 o 64), o
   KaHyPar con una configurazione che usa meno memoria. Si fa solo se serve un confronto fra numeri di FPGA.
-- Resta da fare in T6: la corsa del 64 core a F = 8 nel modello C++ (memoria e durata) e capire perché la FPGA 2 ha
-  VCPL 4.193 contro 2.613-2.683 delle altre (`NUMERI.md` §2: è il primo modo per scendere).
+- Resta da fare in T6: la corsa del 64 core a F = 8 nel modello C++ (memoria e durata).
+- **Perché la FPGA 2 è lenta (17/12, MISURATO, `analisi/fpga_lenta.py --cammino` e `analisi/catene_mux_misura.py`,
+  uscita in `risultati/fpga-lenta.txt`):** a F = 8, k 256, la FPGA 2 ha un cammino critico di 273 istruzioni, le
+  altre sette di 125. Il carico dei core è simile (core più carico 1.246 istruzioni sulla FPGA 2, 1.251-1.296 sulle
+  altre), quindi i 4.193 cicli contro 2.613-2.683 vengono dal cammino, non dal carico. Il cammino è fatto di 262 `MUX`
+  su 273. Nel FNX-IR è una catena di priorità di 259 `mux` da 64 bit che continua nel terzo argomento
+  ("altrimenti"), con condizioni `eq` (259 su 261), ogni mux intermedio letto una sola volta: è esattamente la forma
+  di `CATENE-MUX.md` §1. La FPGA 2 è quella con la memoria `mem/srams/mem` (la più grande, 524.288 bit). Il passo
+  di `CATENE-MUX.md` torna necessario (vedi il suo "Stato" del 17/12).
