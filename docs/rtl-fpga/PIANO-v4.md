@@ -69,7 +69,7 @@ Regola: un lavoro aspetta un altro solo se usa la sua uscita. Altrimenti va in p
 | Fase 5, parte gratis | runtime host (fase 4, giorno 44) | $display e $finish passano dal runtime host |
 | Fase 5, prova finale | fine fase 4 | la prova è sul SoC grande sulle 8 FPGA |
 | Giro "corri da solo", parte 1 (fase 4) | regola nell'ISA (padrone dell'ISA, aggiunta del 17/12) | il giro tiene fermi gli ingressi, che l'ISA v1 oggi vieta (§6) |
-| UVM (fase 5, U0 e U3-U5) | guscio della fase 5 (G0-G4, stesso thread) | UVM gira sul guscio; come tutto il motore oggi vale solo per chip con un clock (FNX-IR §1); per i chip con più clock serve prima il lavoro sui più clock (U6, sezione 9 voce 9) |
+| UVM (fase 5, U0 e U3-U5b) | U0: guscio a mano di G0; U3-U5b: guscio generato (G1-G4); stesso thread | UVM gira sul guscio; come tutto il motore oggi vale solo per chip con un clock (FNX-IR §1); per i chip con più clock serve prima il lavoro sui più clock (U6, sezione 9 voce 9) |
 | Fase 5b (cocotb, K0-K2) | guscio della fase 5 (G1-G4); per ordine, UVM finita e prova finale della fase 5 | il motivo tecnico è il guscio, che cocotb usa così com'è; il resto è un ordine, non un fatto tecnico: Mirco ha deciso il 17/12/2026 prima UVM e poi cocotb, e dopo la prova finale cocotb non sta né nel margine della fase 5 né sul cammino critico (sezione 6, fase 5b) |
 | Fase 6, riga di comando e CI | sintesi della fase 4 (giorno 63,5) | la riga di comando avvia l'immagine FPGA finale |
 | Fase 6, prova di un estraneo | fine fase 5 | l'estraneo usa i testbench veri |
@@ -449,13 +449,13 @@ si conta due volte. Vale solo per chip con un clock, come tutto il motore oggi (
 sotto).
 
 **Ordine (deciso da Mirco il 17/12/2026): prima UVM, in questa fase; poi cocotb, nella fase 5b.** Motivo: UVM è lo
-strumento chiesto da 10 delle 14 aziende di chip IA che non nominano un emulatore, cioè il cliente del piano
-(MISURATO negli annunci, `docs/rtl-fpga/aziende-ai-revisione/REVISIONE.md` §3.3, conteggio di
+strumento chiesto da 10 delle 14 aziende di chip IA che negli annunci letti non nominano un emulatore (il gruppo
+vicino al cliente della sezione 2, non uguale: di queste solo Fractile nomina Verilator; MISURATO negli annunci, `docs/rtl-fpga/aziende-ai-revisione/REVISIONE.md` §3.3, conteggio di
 `calcoli/conta_emu.py`, proposta S2 dello stesso file), e il metodo principale in 15 aziende su 19 del primo campione
 (MISURATO, `STIMA.md` §1); cocotb lo usano 2 su 19 (`STIMA.md` §1) e 3 su 92 nel campione largo (`REVISIONE.md` §3.2).
 Così il primo prodotto va bene per la maggior parte dei clienti, e la velocità con un banco UVM, che scende a 1,4-2,1×
 su lr10 quando il banco tocca il chip a ogni ciclo (STIMATO, `lab/rtl-fpga/testbench-clienti/velocita.py`, rifatto in
-`velocita.awk`), si misura in questa fase e non dopo la fase 6.
+`velocita.awk`), si misura in questa fase e non in una fase 5b facoltativa dopo i numeri della fase 4.
 
 | Lavoro | Stima | Motivo |
 | --- | --- | --- |
@@ -466,22 +466,24 @@ su lr10 quando il banco tocca il chip a ogni ciclo (STIMATO, `lab/rtl-fpga/testb
 | G4: prove del guscio contro Verilator sui 3 chip della fase 1 | 6-10 h | hash per ciclo uguale |
 | U3: accesso "da dietro" ai registri (`uvm_hdl_*`): UVM compilato senza `UVM_NO_DPI`, con le funzioni C `uvm_hdl_*` scritte da noi sopra la ricerca dei nomi; `force` e `release` fermati con un messaggio | 5-8 h | i banchi UVM usano spesso il backdoor; NON VERIFICATO che Verilator accetti questa variante; vale sul modello C++: su FPGA l'host scrive solo ingressi e scambi (ISA §2 punto 4 e §6, "Posti dell'host"), quindi lì il deposito si ferma con un messaggio finché l'ISA non lo permette (da stimare) |
 | U4: asserzioni legate al chip con `bind`: restano solo quelle sulle porte, le altre si elencano | 3-5 h | metterle nel motore è un lavoro grande (40-80 h), dopo |
-| U5: prove su 2-3 banchi UVM pubblici che girano in Verilator, su chip con un clock, e per ogni caso di G3 | 12-20 h | stesso esito e stessa copertura con e senza guscio |
+| U5: prove su 2-3 banchi UVM pubblici che girano in Verilator, su chip con un clock | 12-20 h | stesso esito e stessa copertura con e senza guscio |
+| U5b: prove UVM scritte apposta per ogni caso di G3 (attese di fronte, uscite dello stesso ciclo) | 6-10 h | le prove che prima faceva K2 con cocotb (`STIMA.md` §3, K2: 6-10 h); K2 resta nella 5b per cocotb |
 | C6: su FPGA, il guscio usa il giro "corri da solo" (fase 3 e 4) | 10-20 h | prove su 1 FPGA (PicoRV32, Rocket, SoC medi): 5-10 h di f2.6xlarge dentro le 40 h già previste (sezione 7); prova sul SoC grande sulle 8 FPGA: il test UVM fa da banco della prova finale, dentro le sue 5 h di f2.48xlarge. 0 € in più, deciso da Claude, da rivedere; se servono ore in più, 2,23 €/h su f2.6xlarge e 17,80 €/h su f2.48xlarge, con il sì di Mirco. Nessuna sintesi in più. Su FPGA la fotografia di G3 non si può ripristinare: l'host scrive solo le parole degli ingressi e le destinazioni degli scambi (ISA §2 punto 4 e §6, "Posti dell'host"); quindi su FPGA vale il piano B di G3 (uscite solo al fronte) finché il padrone dell'ISA non aggiunge la scrittura dello stato (da stimare) |
-| **Totale** | **69-115 h di lavoro, 0 € in più** | 59-95 h sul modello C++ (guscio 33-52 h più UVM 26-43 h, come "UVM da solo, con il guscio" in `STIMA.md` §4), il resto su FPGA dentro le ore della prova finale |
+| **Totale** | **75-125 h di lavoro, 0 € in più** | 65-105 h sul modello C++ (guscio 33-52 h più UVM 26-43 h, come "UVM da solo, con il guscio" in `STIMA.md` §4, più U5b 6-10 h), il resto su FPGA dentro le ore della prova finale |
 
 **Ordine nel thread della fase 5** (un lavoro alla volta): G0 e U0 all'inizio, dopo l'installazione (dicono subito se
-la strada regge con UVM); G1-G4 e U3-U5 dopo le primitive e i riscv-tests sul modello, prima della prova finale; C6
+la strada regge con UVM); G1-G4 e U3-U5b dopo le primitive e i riscv-tests sul modello, prima della prova finale; C6
 dentro la prova finale. Calendario non ricalcolato (STIMATO, `lab/rtl-fpga/ordine-uvm/margine.py`, rifatto in
-`margine.awk` con lo stesso risultato): guscio e UVM (59-95 h) e la parte 1 nel runtime host (6-10 h; F4.1 ha 3 g prima
+`margine.awk` con lo stesso risultato): guscio e UVM (65-105 h) e la parte 1 nel runtime host (6-10 h; F4.1 ha 3 g prima
 di spostare F4.2 e 10 g prima di spostare la fine, e la fase 5 la aspetta) usano il margine della fase 5: con 8 h al
-giorno sono 8,1-13,1 giorni e stanno nei 13,5 giorni, che scendono a 0,4-5,4 giorni (con cocotb al posto di UVM erano
-6-9,6 giorni e restavano 3,9-7,5 giorni; sezione 4 non aggiornata); con il ritmo della fase 2 (66 h per 33,5 giorni
-del piano) sarebbero 33-53 giorni e sposterebbero la fine. Sul cammino critico stanno invece regola ISA (2-3 h), parte
+giorno sono 8,9-14,4 giorni: nel caso basso stanno nei 13,5 giorni (restano 4,6 giorni), nel caso alto li superano di
+0,9 giorni senza il rimedio qui sotto, e con il rimedio sono 12,1 giorni e restano 1,4 giorni (con cocotb al posto di
+UVM erano 6-9,6 giorni e restavano 3,9-7,5 giorni; sezione 4 non aggiornata); con il ritmo della fase 2 (66 h per 33,5
+giorni del piano) sarebbero 36-58 giorni e sposterebbero la fine. Sul cammino critico stanno invece regola ISA (2-3 h), parte
 2 (6-10 h, F3.1 ha 0,5 g di margine) e C6 (10-20 h, dentro F5.3): 18-33 h, cioè fino a 2,25-4,1 giorni in più sulla
 fine del progetto con 8 h al giorno, fino a 9-17 giorni con il ritmo della fase 2 (`lab/rtl-fpga/testbench-clienti/calendario_tre_passi.py`,
-non cambiato dall'ordine nuovo). Se il margine non basta (caso alto, o ritmo più lento): U4 e la parte di U5 oltre il
-primo banco pubblico passano nella fase 5b, prima di cocotb (fino a 3-5 h più 6-13 h fuori dal margine, STIMATO: U5
+non cambiato dall'ordine nuovo). Rimedio se il margine non basta (caso alto, o ritmo più lento): U4 e la parte di U5 oltre il
+primo banco pubblico passano nella fase 5b, prima di cocotb (3-5 h più 6-13 h, cioè 9-18 h fuori dal margine, STIMATO: U5
 diviso in parti uguali fra 2 o 3 banchi), deciso da Claude, da rivedere.
 
 Le ore sono di lavoro (8 h = un giorno di lavoro), non giorni di calendario del piano, che contano con un altro ritmo

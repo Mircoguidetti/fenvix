@@ -9,6 +9,7 @@ MARGINE_F5 = 13.5
 RITMO = 33.5 / 66
 G = {"G0": (6, 10), "G1-G2": (11, 17), "G3": (10, 15), "G4": (6, 10)}
 U = {"U0": (6, 10), "U3": (5, 8), "U4": (3, 5), "U5": (12, 20)}
+UG3 = {"U5b": (6, 10)}   # prove UVM per ogni caso di G3: come K2 in STIMA.md §3 (revisore giro 1, MEDIO 1)
 K = {"K1-K2": (9, 15)}
 K0 = (2, 3)        # prova cocotb 2.0 sul guscio gia' fatto (la parte cocotb di G0), stima nuova
 PARTE1 = (6, 10)
@@ -21,9 +22,12 @@ def stampa(nome, h, margine=MARGINE_F5):
 g, u, k = somma(G), somma(U), somma(K)
 print(f"guscio G0-G4: {g[0]}-{g[1]} h; UVM U0,U3-U5: {u[0]}-{u[1]} h; cocotb K1-K2: {k[0]}-{k[1]} h")
 vecchio = (g[0] + k[0] + PARTE1[0], g[1] + k[1] + PARTE1[1])
-nuovo = (g[0] + u[0] + PARTE1[0], g[1] + u[1] + PARTE1[1])
+ug = somma(UG3)
+nuovo = (g[0] + u[0] + ug[0] + PARTE1[0], g[1] + u[1] + ug[1] + PARTE1[1])
 stampa("vecchio: G0-K2 + parte 1 (margine fase 5)", vecchio)
-stampa("nuovo: G0-G4 + U0,U3-U5 + parte 1 (margine fase 5)", nuovo)
-print(f"nuovo senza parte 1 (UVM da solo con il guscio, STIMA §4: 59-95): {g[0]+u[0]}-{g[1]+u[1]} h")
+stampa("nuovo: G0-G4 + U0,U3-U5,U5b + parte 1 (margine fase 5)", nuovo)
+print(f"nuovo senza parte 1 (UVM da solo con il guscio, STIMA §4: 59-95, piu' U5b): {g[0]+u[0]+ug[0]}-{g[1]+u[1]+ug[1]} h")
+r = (3 + 6, 5 + 13)
+print(f"rimedio (U4 e U5 oltre il primo banco nella 5b): {r[0]}-{r[1]} h; caso alto con il rimedio: {nuovo[1]-r[1]} h = {(nuovo[1]-r[1])/8:.2f} g, resta {MARGINE_F5-(nuovo[1]-r[1])/8:.2f} g")
 c = (k[0] + K0[0], k[1] + K0[1])
 print(f"cocotb dopo la prova finale (K0 + K1-K2): {c[0]}-{c[1]} h | 8 h/g: {c[0]/8:.2f}-{c[1]/8:.2f} g | ritmo fase 2: {c[0]*RITMO:.2f}-{c[1]*RITMO:.2f} g")
