@@ -396,3 +396,7 @@ ufficiale AWS filtrate (versione in `dati/aws-listino-versione.txt`).
 | 5 | 16:36-16:37 (solo le correzioni del giro 4) | **PULITO** | 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO | corretti: "nessun prezzo regge" vale con w = 0,25 (con w = 0,5 il basso regge da S 1,42); rapporti con FireAxe scritti fuori dalla parentesi dei kHz; strada a transazioni "dopo la fase 6" |
 | 6 | 16:38 (solo le correzioni del giro 5) | **PULITO** | 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO | corretto: "con w = 0,25" davanti a "il prezzo basso regge solo da S 1,80" |
 | 7 | 16:39 (solo la correzione del giro 6) | **PULITO** | 0 rilievi sulla correzione; segnalato fuori dal diff: la riga dei rischi diceva "regge fino a S 1,8" | corretto in "con w = 0,25 regge da S 1,80 in su"; tolto un "con w = 0,25" ripetuto |
+| 8 | 16:39 (solo la correzione del giro 7) | **PULITO** | 0 rilievi | nessuna correzione: lavoro finito |
+
+Esito: 8 giri del revisore esterno, l'ultimo PULITO con 0 rilievi; un solo giro NON PULITO (il 2, 1 ALTO sul banco
+del cliente, corretto con la prova del repo).
