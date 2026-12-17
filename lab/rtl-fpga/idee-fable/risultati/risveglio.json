@@ -1,0 +1,811 @@
+{
+ "A": {
+  "N": 11869,
+  "primo_diverso_da_K_S": null,
+  "ultimo_diverso": 88
+ },
+ "B": {
+  "N": 18106,
+  "primo_diverso_da_K_S": null,
+  "ultimo_diverso": 87
+ },
+ "K_S": 89,
+ "S": 101,
+ "S_primo": {
+  "compilato": {
+   "con_ingressi": {
+    "guadagno_C_266": 1.0943919820026133,
+    "guadagno_C_libero": 1.0950043046280569,
+    "tabella": {
+     "10": {
+      "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 10): 4112, (0, 7): 4227, (0, 11): 4154, (0, 5): 4217, (0, 1): 4206, (0, 0): 4097, (0, 4): 4248}",
+      "sta": false
+     },
+     "11": {
+      "cammino_critico": 1169,
+      "istruzioni": 41323,
+      "nodi_core_max": 3894,
+      "nop": 0,
+      "parole_max": 3894,
+      "secondi": 4.2,
+      "sta": true,
+      "vcpl": 3907
+     },
+     "12": {
+      "cammino_critico": 1152,
+      "istruzioni": 41528,
+      "nodi_core_max": 3564,
+      "nop": 59,
+      "parole_max": 3564,
+      "secondi": 4.2,
+      "sta": true,
+      "vcpl": 3770
+     },
+     "13": {
+      "cammino_critico": 1152,
+      "istruzioni": 41453,
+      "nodi_core_max": 3298,
+      "nop": 15,
+      "parole_max": 3298,
+      "secondi": 4.3,
+      "sta": true,
+      "vcpl": 3311
+     },
+     "14": {
+      "cammino_critico": 1151,
+      "istruzioni": 41467,
+      "nodi_core_max": 3082,
+      "nop": 65,
+      "parole_max": 3085,
+      "secondi": 4.3,
+      "sta": true,
+      "vcpl": 3355
+     },
+     "15": {
+      "cammino_critico": 1184,
+      "istruzioni": 41499,
+      "nodi_core_max": 2877,
+      "nop": 66,
+      "parole_max": 2892,
+      "secondi": 4.5,
+      "sta": true,
+      "vcpl": 3151
+     },
+     "16": {
+      "cammino_critico": 1150,
+      "istruzioni": 41574,
+      "nodi_core_max": 2709,
+      "nop": 117,
+      "parole_max": 2748,
+      "secondi": 4.3,
+      "sta": true,
+      "vcpl": 3033
+     },
+     "9": {
+      "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 1): 4508, (0, 0): 4683, (0, 3): 4718, (0, 2): 4618, (0, 6): 4763, (0, 8): 4575, (0, 4): 4657, (0, 7): 4374, (0, 5): 4494}",
+      "sta": false
+     }
+    }
+   },
+   "senza_ingressi": {
+    "guadagno_C_266": 1.0800721111660632,
+    "guadagno_C_libero": 1.097302212791755,
+    "tabella": {
+     "10": {
+      "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 5): 4170, (0, 4): 4151, (0, 0): 4114, (0, 9): 4209, (0, 1): 4185, (0, 7): 4249, (0, 3): 4199}",
+      "sta": false
+     },
+     "11": {
+      "cammino_critico": 1169,
+      "istruzioni": 41062,
+      "nodi_core_max": 3890,
+      "nop": 21,
+      "parole_max": 3906,
+      "secondi": 4.0,
+      "sta": true,
+      "vcpl": 4011
+     },
+     "12": {
+      "cammino_critico": 1151,
+      "istruzioni": 41047,
+      "nodi_core_max": 3543,
+      "nop": 49,
+      "parole_max": 3569,
+      "secondi": 4.5,
+      "sta": true,
+      "vcpl": 3773
+     },
+     "13": {
+      "cammino_critico": 1170,
+      "istruzioni": 41123,
+      "nodi_core_max": 3260,
+      "nop": 45,
+      "parole_max": 3260,
+      "secondi": 4.3,
+      "sta": true,
+      "vcpl": 3299
+     },
+     "14": {
+      "cammino_critico": 1157,
+      "istruzioni": 41203,
+      "nodi_core_max": 3051,
+      "nop": 119,
+      "parole_max": 3087,
+      "secondi": 4.3,
+      "sta": true,
+      "vcpl": 3642
+     },
+     "15": {
+      "cammino_critico": 1229,
+      "istruzioni": 41169,
+      "nodi_core_max": 2851,
+      "nop": 68,
+      "parole_max": 2867,
+      "secondi": 4.4,
+      "sta": true,
+      "vcpl": 3161
+     },
+     "16": {
+      "cammino_critico": 1152,
+      "istruzioni": 41191,
+      "nodi_core_max": 2662,
+      "nop": 90,
+      "parole_max": 2687,
+      "secondi": 4.5,
+      "sta": true,
+      "vcpl": 3246
+     },
+     "9": {
+      "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 6): 4778, (0, 3): 4576, (0, 4): 4180, (0, 5): 4401, (0, 0): 4748, (0, 8): 4663, (0, 1): 4581, (0, 7): 4711, (0, 2): 4433}",
+      "sta": false
+     }
+    }
+   }
+  },
+  "istanze": 85,
+  "primo_diverso": {
+   "A": null,
+   "B": null,
+   "C0": null,
+   "C1": null,
+   "C2": null,
+   "C3": null,
+   "C4": null,
+   "C5": null,
+   "C6": null,
+   "C7": null,
+   "C8": null
+  },
+  "tenuto_fuori_regge": true,
+  "tenuto_fuori_sveglia": [],
+  "tolte": [
+   "ldut/cbus/wrapped_error_device",
+   "ldut/clint_domain/intsource",
+   "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_16",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_18",
+   "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_2",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeIn_r_deq_q",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeOut_ar_deq_q",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_3",
+   "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue1_BundleMap_1",
+   "ldut/tile_prci_domain/buffer/nodeIn_b_q",
+   "ldut/tile_prci_domain/buffer/nodeOut_c_q",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma",
+   "ldut/tile_prci_domain/element_reset_domain_rockettile/ptw"
+  ]
+ },
+ "carichi": {
+  "C0": {
+   "N": 13584,
+   "controllo": 47267304,
+   "controllo_atteso": 47267304,
+   "cosa_diverso": "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/s2_tlb_resp_cacheable",
+   "incrocio_ok": true,
+   "primo_diverso": 1579,
+   "primo_sveglio": 1578,
+   "secondi": 22,
+   "segno": 0,
+   "segno_atteso": 0,
+   "sveglie": {
+    "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_18": {
+     "cicli": 70,
+     "primo": 1594
+    },
+    "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_2": {
+     "cicli": 70,
+     "primo": 1605
+    },
+    "ldut/tile_prci_domain/buffer/nodeIn_b_q": {
+     "cicli": 11939,
+     "primo": 1587
+    },
+    "ldut/tile_prci_domain/buffer/nodeOut_c_q": {
+     "cicli": 11992,
+     "primo": 1593
+    },
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp": {
+     "cicli": 283,
+     "primo": 1588
+    },
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma": {
+     "cicli": 12007,
+     "primo": 1578
+    }
+   },
+   "ultimo_diverso": 13584,
+   "valido": true
+  },
+  "C1": {
+   "N": 14405,
+   "controllo": 47267304,
+   "controllo_atteso": 47267304,
+   "cosa_diverso": "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/s2_tlb_resp_cacheable",
+   "incrocio_ok": true,
+   "primo_diverso": 1799,
+   "primo_sveglio": 1798,
+   "secondi": 26,
+   "segno": 1075419546,
+   "segno_atteso": 1075419546,
+   "sveglie": {
+    "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_18": {
+     "cicli": 103,
+     "primo": 1814
+    },
+    "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_2": {
+     "cicli": 92,
+     "primo": 1825
+    },
+    "ldut/tile_prci_domain/buffer/nodeIn_b_q": {
+     "cicli": 12540,
+     "primo": 1807
+    },
+    "ldut/tile_prci_domain/buffer/nodeOut_c_q": {
+     "cicli": 12593,
+     "primo": 1813
+    },
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp": {
+     "cicli": 322,
+     "primo": 1808
+    },
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu": {
+     "cicli": 12435,
+     "primo": 1971
+    },
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma": {
+     "cicli": 12608,
+     "primo": 1798
+    }
+   },
+   "ultimo_diverso": 14405,
+   "valido": true
+  },
+  "C2": {
+   "N": 14894,
+   "controllo": 47267304,
+   "controllo_atteso": 47267304,
+   "cosa_diverso": "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/s2_tlb_resp_cacheable",
+   "incrocio_ok": true,
+   "primo_diverso": 1919,
+   "primo_sveglio": 1918,
+   "secondi": 24,
+   "segno": 1,
+   "segno_atteso": 1,
+   "sveglie": {
+    "ldut/clint_domain/intsource": {
+     "cicli": 12659,
+     "primo": 2088
+    },
+    "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_18": {
+     "cicli": 2888,
+     "primo": 1934
+    },
+    "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_2": {
+     "cicli": 2877,
+     "primo": 1945
+    },
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeIn_r_deq_q": {
+     "cicli": 12418,
+     "primo": 2103
+    },
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeOut_ar_deq_q": {
+     "cicli": 12422,
+     "primo": 2099
+    },
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_3": {
+     "cicli": 3,
+     "primo": 2104
+    },
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue1_BundleMap_1": {
+     "cicli": 12796,
+     "primo": 2099
+    },
+    "ldut/tile_prci_domain/buffer/nodeIn_b_q": {
+     "cicli": 12909,
+     "primo": 1927
+    },
+    "ldut/tile_prci_domain/buffer/nodeOut_c_q": {
+     "cicli": 12962,
+     "primo": 1933
+    },
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp": {
+     "cicli": 312,
+     "primo": 1928
+    },
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma": {
+     "cicli": 12977,
+     "primo": 1918
+    }
+   },
+   "ultimo_diverso": 14894,
+   "valido": true
+  },
+  "C3": {
+   "N": 18630,
+   "controllo": 47267304,
+   "controllo_atteso": 47267304,
+   "cosa_diverso": "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/s2_tlb_resp_cacheable",
+   "incrocio_ok": true,
+   "primo_diverso": 2543,
+   "primo_sveglio": 2542,
+   "secondi": 34,
+   "segno": 816,
+   "segno_atteso": 816,
+   "sveglie": {
+    "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_16": {
+     "cicli": 30,
+     "primo": 3040
+    },
+    "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_18": {
+     "cicli": 2890,
+     "primo": 2558
+    },
+    "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_2": {
+     "cicli": 12380,
+     "primo": 2569
+    },
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeIn_r_deq_q": {
+     "cicli": 1,
+     "primo": 6232
+    },
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeOut_ar_deq_q": {
+     "cicli": 1,
+     "primo": 6228
+    },
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_3": {
+     "cicli": 1,
+     "primo": 6233
+    },
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue1_BundleMap_1": {
+     "cicli": 12403,
+     "primo": 6228
+    },
+    "ldut/tile_prci_domain/buffer/nodeIn_b_q": {
+     "cicli": 16021,
+     "primo": 2551
+    },
+    "ldut/tile_prci_domain/buffer/nodeOut_c_q": {
+     "cicli": 16074,
+     "primo": 2557
+    },
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp": {
+     "cicli": 126,
+     "primo": 2552
+    },
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma": {
+     "cicli": 16089,
+     "primo": 2542
+    },
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/ptw": {
+     "cicli": 12629,
+     "primo": 6002
+    }
+   },
+   "ultimo_diverso": 18630,
+   "valido": true
+  },
+  "C4": {
+   "N": 14234,
+   "controllo": 47267304,
+   "controllo_atteso": 47267304,
+   "cosa_diverso": "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/s2_tlb_resp_cacheable",
+   "incrocio_ok": true,
+   "primo_diverso": 1675,
+   "primo_sveglio": 1674,
+   "secondi": 23,
+   "segno": 64,
+   "segno_atteso": 64,
+   "sveglie": {
+    "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_18": {
+     "cicli": 70,
+     "primo": 1690
+    },
+    "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_2": {
+     "cicli": 70,
+     "primo": 1701
+    },
+    "ldut/tile_prci_domain/buffer/nodeIn_b_q": {
+     "cicli": 12493,
+     "primo": 1683
+    },
+    "ldut/tile_prci_domain/buffer/nodeOut_c_q": {
+     "cicli": 12546,
+     "primo": 1689
+    },
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp": {
+     "cicli": 272,
+     "primo": 1684
+    },
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma": {
+     "cicli": 12561,
+     "primo": 1674
+    }
+   },
+   "ultimo_diverso": 14234,
+   "valido": true
+  },
+  "C5": {
+   "N": 14350,
+   "controllo": 47267304,
+   "controllo_atteso": 47267304,
+   "cosa_diverso": "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/s2_tlb_resp_cacheable",
+   "incrocio_ok": true,
+   "primo_diverso": 1799,
+   "primo_sveglio": 1798,
+   "secondi": 23,
+   "segno": 80,
+   "segno_atteso": 80,
+   "sveglie": {
+    "ldut/cbus/wrapped_error_device": {
+     "cicli": 1,
+     "primo": 1949
+    },
+    "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_18": {
+     "cicli": 70,
+     "primo": 1814
+    },
+    "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_2": {
+     "cicli": 70,
+     "primo": 1825
+    },
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeIn_r_deq_q": {
+     "cicli": 1,
+     "primo": 1961
+    },
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeOut_ar_deq_q": {
+     "cicli": 1,
+     "primo": 1957
+    },
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_3": {
+     "cicli": 1,
+     "primo": 1962
+    },
+    "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue1_BundleMap_1": {
+     "cicli": 12394,
+     "primo": 1957
+    },
+    "ldut/tile_prci_domain/buffer/nodeIn_b_q": {
+     "cicli": 12485,
+     "primo": 1807
+    },
+    "ldut/tile_prci_domain/buffer/nodeOut_c_q": {
+     "cicli": 12538,
+     "primo": 1813
+    },
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp": {
+     "cicli": 277,
+     "primo": 1808
+    },
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma": {
+     "cicli": 12553,
+     "primo": 1798
+    }
+   },
+   "ultimo_diverso": 14350,
+   "valido": true
+  },
+  "C6": {
+   "N": 147884,
+   "controllo": 2112460845,
+   "controllo_atteso": 2112460845,
+   "cosa_diverso": "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/s2_tlb_resp_cacheable",
+   "incrocio_ok": true,
+   "primo_diverso": 1591,
+   "primo_sveglio": 1590,
+   "secondi": 189,
+   "segno": 0,
+   "segno_atteso": 0,
+   "sveglie": {
+    "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_18": {
+     "cicli": 70,
+     "primo": 1606
+    },
+    "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_2": {
+     "cicli": 70,
+     "primo": 1617
+    },
+    "ldut/tile_prci_domain/buffer/nodeIn_b_q": {
+     "cicli": 146227,
+     "primo": 1599
+    },
+    "ldut/tile_prci_domain/buffer/nodeOut_c_q": {
+     "cicli": 146280,
+     "primo": 1605
+    },
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp": {
+     "cicli": 286,
+     "primo": 1600
+    },
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma": {
+     "cicli": 146295,
+     "primo": 1590
+    }
+   },
+   "ultimo_diverso": 147884,
+   "valido": true
+  },
+  "C7": {
+   "N": 205209,
+   "controllo": 2867831171,
+   "controllo_atteso": 2867831171,
+   "cosa_diverso": "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/s2_tlb_resp_cacheable",
+   "incrocio_ok": true,
+   "primo_diverso": 2067,
+   "primo_sveglio": 2066,
+   "secondi": 267,
+   "segno": 0,
+   "segno_atteso": 0,
+   "sveglie": {
+    "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1": {
+     "cicli": 203038,
+     "primo": 2172
+    },
+    "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_16": {
+     "cicli": 178321,
+     "primo": 21951
+    },
+    "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_18": {
+     "cicli": 48,
+     "primo": 2082
+    },
+    "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_2": {
+     "cicli": 2919,
+     "primo": 2093
+    },
+    "ldut/tile_prci_domain/buffer/nodeIn_b_q": {
+     "cicli": 203076,
+     "primo": 2075
+    },
+    "ldut/tile_prci_domain/buffer/nodeOut_c_q": {
+     "cicli": 203129,
+     "primo": 2081
+    },
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp": {
+     "cicli": 277,
+     "primo": 2076
+    },
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma": {
+     "cicli": 203144,
+     "primo": 2066
+    }
+   },
+   "ultimo_diverso": 205209,
+   "valido": true
+  },
+  "C8": {
+   "N": 76072,
+   "controllo": 4191404648,
+   "controllo_atteso": 4191404648,
+   "cosa_diverso": "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/s2_tlb_resp_cacheable",
+   "incrocio_ok": true,
+   "primo_diverso": 2191,
+   "primo_sveglio": 2190,
+   "secondi": 100,
+   "segno": 0,
+   "segno_atteso": 0,
+   "sveglie": {
+    "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_16": {
+     "cicli": 66465,
+     "primo": 3006
+    },
+    "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_18": {
+     "cicli": 40,
+     "primo": 2206
+    },
+    "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_2": {
+     "cicli": 3037,
+     "primo": 2217
+    },
+    "ldut/tile_prci_domain/buffer/nodeIn_b_q": {
+     "cicli": 73815,
+     "primo": 2199
+    },
+    "ldut/tile_prci_domain/buffer/nodeOut_c_q": {
+     "cicli": 73868,
+     "primo": 2205
+    },
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp": {
+     "cicli": 292,
+     "primo": 2200
+    },
+    "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma": {
+     "cicli": 73883,
+     "primo": 2190
+    }
+   },
+   "ultimo_diverso": 76072,
+   "valido": true
+  }
+ },
+ "porte_a_costante": 453,
+ "ritorno": {
+  "c_i": 47390,
+  "c_s": 39809,
+  "carichi": {
+   "C0": {
+    "N": 13584,
+    "caso_peggiore_t_K_S": {
+     "P10000_D0": 1.0,
+     "P10000_D1000": 0.9314317059791553,
+     "P1000_D0": 1.0,
+     "P1000_D1000": 0.9314317059791553
+    },
+    "guadagno": {
+     "P10000_D0": 0.9156844951116642,
+     "P10000_D1000": 0.8578571613603275,
+     "P1000_D0": 0.9468970865062237,
+     "P1000_D1000": 0.8851931127531789
+    },
+    "t": 1578,
+    "t_su_N": 0.11616607773851591
+   },
+   "C1": {
+    "N": 14405,
+    "caso_peggiore_t_K_S": {
+     "P10000_D0": 1.0,
+     "P10000_D1000": 0.9350860110353781,
+     "P1000_D0": 1.0,
+     "P1000_D1000": 0.9350860110353781
+    },
+    "guadagno": {
+     "P10000_D0": 0.9093715176834577,
+     "P10000_D1000": 0.8553727913094089,
+     "P1000_D0": 0.9519806243990017,
+     "P1000_D1000": 0.8929672589858002
+    },
+    "t": 1798,
+    "t_su_N": 0.12481777160708088
+   },
+   "C2": {
+    "N": 14894,
+    "caso_peggiore_t_K_S": {
+     "P10000_D0": 1.0,
+     "P10000_D1000": 0.9370831760412734,
+     "P1000_D0": 1.0,
+     "P1000_D1000": 0.9370831760412734
+    },
+    "guadagno": {
+     "P10000_D0": 0.9064896338304339,
+     "P10000_D1000": 0.85448343178954,
+     "P1000_D0": 0.9546570566601957,
+     "P1000_D1000": 0.8971524938084103
+    },
+    "t": 1918,
+    "t_su_N": 0.128776688599436
+   },
+   "C3": {
+    "N": 18630,
+    "caso_peggiore_t_K_S": {
+     "P10000_D0": 1.0,
+     "P10000_D1000": 0.9490575649516046,
+     "P1000_D0": 1.0,
+     "P1000_D1000": 0.9490575649516046
+    },
+    "guadagno": {
+     "P10000_D0": 0.9004092091574939,
+     "P10000_D1000": 0.8588977008601929,
+     "P1000_D0": 0.9684163978515078,
+     "P1000_D1000": 0.9205640458762482
+    },
+    "t": 2542,
+    "t_su_N": 0.13644659151905528
+   },
+   "C4": {
+    "N": 14234,
+    "caso_peggiore_t_K_S": {
+     "P10000_D0": 1.0,
+     "P10000_D1000": 0.9343573585401077,
+     "P1000_D0": 1.0,
+     "P1000_D1000": 0.9343573585401077
+    },
+    "guadagno": {
+     "P10000_D0": 0.9144613810795083,
+     "P10000_D1000": 0.859258440236268,
+     "P1000_D0": 0.9501719252447491,
+     "P1000_D1000": 0.8907135173731746
+    },
+    "t": 1674,
+    "t_su_N": 0.11760573275256428
+   },
+   "C5": {
+    "N": 14350,
+    "caso_peggiore_t_K_S": {
+     "P10000_D0": 1.0,
+     "P10000_D1000": 0.9348534201954397,
+     "P1000_D0": 1.0,
+     "P1000_D1000": 0.9348534201954397
+    },
+    "guadagno": {
+     "P10000_D0": 0.9090557512117476,
+     "P10000_D1000": 0.8548989034824555,
+     "P1000_D0": 0.9518054480448567,
+     "P1000_D1000": 0.8926010872258774
+    },
+    "t": 1798,
+    "t_su_N": 0.12529616724738676
+   },
+   "C6": {
+    "N": 147884,
+    "caso_peggiore_t_K_S": {
+     "P10000_D0": 1.0,
+     "P10000_D1000": 0.9932833615432148,
+     "P1000_D0": 1.0,
+     "P1000_D1000": 0.9932833615432148
+    },
+    "guadagno": {
+     "P10000_D0": 0.9915459095479855,
+     "P10000_D1000": 0.9849419821888296,
+     "P1000_D0": 0.9948878869383118,
+     "P1000_D1000": 0.9882395171014263
+    },
+    "t": 1590,
+    "t_su_N": 0.010751670228016553
+   },
+   "C7": {
+    "N": 205209,
+    "caso_peggiore_t_K_S": {
+     "P10000_D0": 1.0,
+     "P10000_D1000": 0.995150551139863,
+     "P1000_D0": 1.0,
+     "P1000_D1000": 0.995150551139863
+    },
+    "guadagno": {
+     "P10000_D0": 0.9919720573074946,
+     "P10000_D1000": 0.9871999723233104,
+     "P1000_D0": 0.9966791524071009,
+     "P1000_D1000": 0.9918617810479506
+    },
+    "t": 2066,
+    "t_su_N": 0.010067784551359833
+   },
+   "C8": {
+    "N": 76072,
+    "caso_peggiore_t_K_S": {
+     "P10000_D0": 1.0,
+     "P10000_D1000": 0.9870251193689018,
+     "P1000_D0": 1.0,
+     "P1000_D1000": 0.9870251193689018
+    },
+    "guadagno": {
+     "P10000_D0": 0.9773256383404599,
+     "P10000_D1000": 0.9649288341446516,
+     "P1000_D0": 0.9913482209753791,
+     "P1000_D1000": 0.9785954491594829
+    },
+    "t": 2190,
+    "t_su_N": 0.028788516142601746
+   }
+  }
+ },
+ "rom_nel_fnx": {
+  "controllo_con_B": "uguale",
+  "dtb_byte": 2388,
+  "valori": [
+   31887,
+   32398
+  ]
+ },
+ "secondi": 1364
+}
