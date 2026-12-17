@@ -38,3 +38,11 @@ core_reg,64,RIPORTATO,c7a.16xlarge 64 vCPU; "A vCPU on a C7a instance maps to a 
 verilator_1t_amd_khz,0.37,RIPORTATO,Parendi tab. 3: lr10 su ae4 (EPYC 9554, Zen4) a 1 thread
 cpu_tokyo_usd_h,3.5952,RIPORTATO,listino AWS bulk 17/12/2026 c7i.16xlarge ap-northeast-1 (dati/aws-c7i-16xlarge-ap-northeast-1.csv)
 vcpl_lr10_320_oggi,11141,STIMATO,docs/rtl-fpga/fase2/NUMERI.md par. 2: VCPL lr10 a 320 core per FPGA con R di oggi
+cpu_hpc_usd_h,7.2,RIPORTATO,listino AWS bulk 17/12/2026 hpc7a.96xlarge us-east-2 Ohio (dati/aws-hpc7a-96xlarge-us-east-2.csv), EPYC 9R14, 768 GiB; non c'e' in Virginia
+core_hpc,192,STIMATO,192 CPU (listino) con SMT spento ("these instances have Simultaneous Multithreading (SMT) disabled", AWS News Blog hpc7a): quindi 192 core fisici
+s_banco_cocotb_20us,2.21,STIMATO,docs/rtl-fpga/testbench-clienti/STIMA.md par. 2: cocotb attivo a ogni ciclo, banco 20 us, viaggio 2 us
+s_banco_cocotb_114us,1.46,STIMATO,STIMA.md par. 2: cocotb a ogni ciclo, banco 114 us (misurato da coreblocks), viaggio 2 us
+s_banco_cocotb_200us,1.29,STIMATO,STIMA.md par. 2: cocotb a ogni ciclo, banco 200 us, viaggio 2 us
+s_banco_cocotb_10cicli,2.51,STIMATO,STIMA.md par. 2: cocotb ogni 10 cicli, banco 114 us, viaggio 2 us
+s_banco_cocotb_100cicli,2.94,STIMATO,STIMA.md par. 2: cocotb ogni 100 cicli, banco 114 us, viaggio 2 us
+s_banco_runtime_c,2.84,STIMATO,STIMA.md par. 2: runtime in C con un viaggio per ciclo senza Python, viaggio 2 us

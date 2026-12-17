@@ -38,6 +38,10 @@ contratto.
    che il cliente paga ad AWS (Virginia). È il **prezzo medio**: metà del valore netto che il cliente ottiene nel caso
    di riferimento (S = 3, il traguardo del piano; w = 0,25). Basso 11 $/h, alto 35 $/h (sez. 4). **Proposta di Claude;
    decide Mirko:** scegliere il prezzo è una decisione grande (`CLAUDE.md`, Autorizzazione punto 3).
+   **Attenzione:** S = 3 è la velocità del solo chip. Con un banco cocotb che tocca il chip a ogni ciclo, la stima già
+   nel repo dà S 1,29-2,21 (`docs/rtl-fpga/testbench-clienti/STIMA.md` §2), e sotto 2,20 il prezzo medio non regge.
+   La soluzione è già scritta lì: un comando nel motore "corri N cicli o finché questo segnale cambia" (S torna a 2,9)
+   o un runtime in C senza Python (2,84). Va fatto prima di vendere a chi usa cocotb (sez. 5).
 2. **Incasso per cliente all'anno, con il prezzo medio e 2.000 ore per macchina, dopo il 3% ad AWS:** 44.620 $ con
    1 macchina, 133.860 $ con 3, 223.100 $ con 5 (STIMATO, sez. 4.2).
 3. **Al minuto, non all'ora:** il prodotto AMI a ore del Marketplace arrotonda all'ora intera (RIPORTATO, `COME-VENDERE.md`
@@ -46,7 +50,7 @@ contratto.
    "Host hours" con decimali, [pagina AWS](https://docs.aws.amazon.com/marketplace/latest/userguide/custom-metering-pricing-ami-products.html)). La CI fa tanti lavori corti: l'ora intera li
    penalizza.
 4. **Il numero che cambia tutto è S, la nostra velocità contro il miglior Verilator multithread.** Oggi la stima di
-   fase 2 dice 1,94-2,32 volte con il compilatore di oggi (3,54 solo con la FPGA lenta corretta), e 2,74-3,26 se la
+   fase 2 dice 1,94-2,32 volte con il compilatore di oggi (2,97-3,54 solo con la FPGA lenta corretta), e 2,74-3,26 se la
    si riscala con il 64 core misurato oggi (STIMATO, non approvata, sez. 5). Con S = 10 lo stesso conto darebbe un prezzo medio
    di circa 128 $/h invece di 23.
 5. **Non sono d'accordo con un'idea che gira nel progetto:** a 3 volte Verilator, Fenvix **non** si vende come
@@ -54,8 +58,8 @@ contratto.
    è 0: la f2.48xlarge costa come 5,55 ore della CPU che fa girare Verilator (sez. 3.3). Il valore a 3 volte viene
    tutto dal tempo dell'ingegnere che aspetta. Quindi si vende per i test lunghi che qualcuno aspetta (debug, avvio
    del sistema operativo, carichi lunghi), non per le regressioni notturne: per venderle al prezzo medio servono
-   S ≥ 13,6 contro Verilator multithread e S ≥ 30,2 contro Verilator a 1 thread su tutti i core della macchina AMD
-   più conveniente (sez. 3.3).
+   S ≥ 13,6 contro Verilator multithread e S ≥ 41,3 contro Verilator a 1 thread su tutti i core della macchina più
+   conveniente fra quelle provate (hpc7a, sez. 3.3).
 
 ## 2. I prezzi veri
 
@@ -129,8 +133,9 @@ sez. 5bis); con i costi per porta sopra vuol dire 50.000-200.000 $ di ZeBu o 400
 sola capacità. Non lo uso nei conti: la fonte è debole e gli emulatori si comprano a contratto. Serve solo a dire che
 **il nostro cliente è chi non può comprare un emulatore**, come già scritto nel piano.
 
-**Attenzione: il concorrente veloce e gratuito è FireAxe** (metodo FireSim diviso su più FPGA): 800 kHz-1 MHz, cioè
-24-44 volte la nostra stima di fase 2 (18-33 kHz) e 28,8 volte il traguardo di 27,8 kHz. Il suo limite, già scritto
+**Attenzione: il concorrente veloce e gratuito è FireAxe** (metodo FireSim diviso su più FPGA): 800 kHz-1 MHz su AWS
+F1 (1,6 MHz con FPGA proprie), cioè 24-56 volte la nostra stima di fase 2 (18-33 kHz; fino a 89 con FPGA proprie) e
+28,8-36 volte il traguardo di 27,8 kHz. Il suo limite, già scritto
 nel repo, sono le ore di sintesi a ogni modifica del chip (`docs/rtl-fpga/CONCORRENTI-16-12.md`), e sulle F2 oggi non
 c'è: le note delle versioni 1.21.0 e 1.22.0 di FireSim danno su F2 solo simulazioni su una FPGA, FireAxe solo su schede
 Corigine (RIPORTATO in `docs/rtl-fpga/concorrenti/gstack/01-plan-ceo-review.md`, rilievo 1). Quindi: per il debug (il
@@ -223,20 +228,24 @@ Cosa dice la tabella:
 - **In regressione** (tanti test in parallelo) Verilator si fa girare a 1 thread su ogni core, e il cliente sceglie la
   macchina con più cicli per dollaro. c7i.16xlarge: 32 core × 0,45 kHz = 14,4 kHz per 2,856 $/h (5,04 kHz per $/h);
   c7a.16xlarge (AMD, 64 core fisici: "A vCPU on a C7a instance maps to a physical core", [re:Post](https://www.repost.aws/questions/QUkZjnTJKsSziPqHAd4TEUew/what-is-a-vcpu-on-a-c7a-instance)):
-  64 × 0,37 kHz = 23,7 kHz per 3,28448 $/h (7,21 kHz per $/h). Vale la c7a: il pareggio a prezzo 0 sale a
-  **S = 12,32** (8,62 con la c7i), al prezzo medio a **S = 30,21** (21,13 con la c7i). STIMATO: le velocità a 1 thread
-  sono di Parendi su processori della stessa famiglia (Xeon 6348 e EPYC 9554), non sulle macchine AWS; non ho
-  controllato se 64 copie di lr10 stanno nei 128 GiB della c7a (aperto). Uguale nei due programmi.
+  64 × 0,37 kHz = 23,7 kHz per 3,28448 $/h (7,21 kHz per $/h); hpc7a.96xlarge (stesso EPYC 9R14, 192 CPU con SMT
+  spento, "these instances have Simultaneous Multithreading (SMT) disabled", [AWS](https://aws.amazon.com/blogs/aws/new-amazon-ec2-hpc7a-instances-powered-by-4th-gen-amd-epyc-processors-optimized-for-high-performance-computing);
+  7,20 $/h in Ohio, non c'è in Virginia, RIPORTATO, `dati/aws-hpc7a-96xlarge-us-east-2.csv`): 192 × 0,37 = 71,0 kHz
+  (9,87 kHz per $/h). Vale la hpc7a: il pareggio a prezzo 0 sale a **S = 16,86** (8,62 con la c7i), al prezzo medio a
+  **S = 41,34** (21,13 con la c7i). STIMATO: le velocità a 1 thread sono di Parendi su processori della stessa famiglia
+  (Xeon 6348 e EPYC 9554), non sulle macchine AWS; Graviton e Zen5 (c8a) potrebbero costare ancora meno per ciclo, ma la
+  loro velocità su lr10 non è pubblicata (aperto); la memoria (768 GiB per 192 copie, 4 GiB l'una) non l'ho controllata
+  contro la taglia di lr10 (aperto). Uguale nei due programmi.
 
 ## 4. Tre prezzi e quanto incassiamo
 
 ### 4.1 I tre prezzi (STIMATO; regola: quota del valore netto nel caso S = 3, w = 0,25, cioè 46,84 $/h)
 
-| Prezzo | Quota nostra del netto | $ per ora di f2.48xlarge | $ al minuto | Cliente paga in tutto (Virginia) | S minimo perché il cliente non perda, con w = 0 / 0,1 / 0,25 / 0,5 | S minimo in regressione (w = 0, 1 thread per core; c7a, fra parentesi c7i) |
+| Prezzo | Quota nostra del netto | $ per ora di f2.48xlarge | $ al minuto | Cliente paga in tutto (Virginia) | S minimo perché il cliente non perda, con w = 0 / 0,1 / 0,25 / 0,5 | S minimo in regressione (w = 0, 1 thread per core; hpc7a, fra parentesi c7i) |
 |---|---|---|---|---|---|---|
-| Basso | 25% | 11 | 0,183 | 26,84 $/h | 9,40 / 2,75 / 1,80 / 1,42 | 20,87 (14,60) |
-| **Medio** | 50% | **23** | **0,383** | 38,84 $/h | 13,60 / 3,63 / 2,20 / 1,63 | 30,21 (21,13) |
-| Alto | 75% | 35 | 0,583 | 50,84 $/h | 17,80 / 4,51 / 2,60 / 1,84 | 39,54 (27,65) |
+| Basso | 25% | 11 | 0,183 | 26,84 $/h | 9,40 / 2,75 / 1,80 / 1,42 | 28,57 (14,60) |
+| **Medio** | 50% | **23** | **0,383** | 38,84 $/h | 13,60 / 3,63 / 2,20 / 1,63 | 41,34 (21,13) |
+| Alto | 75% | 35 | 0,583 | 50,84 $/h | 17,80 / 4,51 / 2,60 / 1,84 | 54,11 (27,65) |
 
 La "percentuale del risparmio verificato" di `CLAUDE.md` diventa così un prezzo orario: il Marketplace fattura ore o
 unità, non percentuali (RIPORTATO, `COME-VENDERE.md` sez. 6 punto 2). Dopo il pilot si rifà il conto con S e w misurati
@@ -254,7 +263,7 @@ Con **2.000 ore per macchina** (STIMATO: 8 h × 250 giorni, cioè quando qualcun
 
 Tetto fisico con 8.760 ore (24 h su 24): medio 195.436 / 586.307 / 977.178 $. Non è un caso realistico a S = 3: di
 notte nessuno aspetta, quindi w = 0 e il cliente perde (sez. 3.3). Al prezzo medio diventa realistico solo con
-S ≥ 13,60 (test lunghi di notte) o S ≥ 30,21 (regressioni), tab. 4.1.
+S ≥ 13,60 (test lunghi di notte) o S ≥ 41,34 (regressioni), tab. 4.1.
 
 Lato cliente, prezzo medio, 1 macchina, 2.000 ore: spende 77.680 $ (AWS + noi) e guadagna 47.677 $ netti (STIMATO,
 `uscita_valore.txt`). Per una startup con 312 M$ (Olix, DICHIARATO) o 720 M$ (Fractile, RIPORTATO) raccolti
@@ -275,7 +284,8 @@ Lato cliente, prezzo medio, 1 macchina, 2.000 ore: spende 77.680 $ (AWS + noi) e
 ### 4.4 Olix e Fractile non sono uguali
 
 - **Fractile** usa cocotb per tutti i banchi, più Verilator e Icarus (DICHIARATO, annuncio): è il caso di questo
-  documento (alternativa = Verilator gratis). Serve cocotb sul motore (lavoro I7 di `ANALISI.md`).
+  documento (alternativa = Verilator gratis). Serve cocotb sul motore (lavoro I7 di `ANALISI.md`), e con il comando "corri
+  N cicli" di `STIMA.md`: senza, un banco cocotb a ogni ciclo porta S a 1,29-2,21 (sez. 5).
 - **Olix** usa SystemVerilog/UVM e cocotb, più prototipi su FPGA (DICHIARATO, annuncio): i banchi UVM oggi non girano
   sul motore, e i suoi domini di clock a GHz sono quello che il motore non fa ancora (un solo clock, `ANALISI.md`
   §4.6). Se la sua alternativa è un simulatore commerciale, il valore per ora sale del costo della licenza (sez. 2.2),
@@ -285,8 +295,8 @@ Lato cliente, prezzo medio, 1 macchina, 2.000 ore: spende 77.680 $ (AWS + noi) e
 
 - **Oggi:** la stima di fase 2 per lr10 (STIMATO e non approvata, `docs/rtl-fpga/fase2/NUMERI.md` §2, a 250 MHz con
   2 µs di scambio; conto nei due programmi) dà **S = 1,94-2,32 con il compilatore di oggi** (VCPL 13.402 e 11.141, a
-  266 e 320 core per FPGA, 18,0-21,5 kHz) e S = 3,54 solo con la FPGA lenta del 64 core corretta (VCPL 7.129, 32,8 kHz),
-  che è un lavoro ancora da fare.
+  266 e 320 core per FPGA, 18,0-21,5 kHz) e S = 2,97-3,54 solo con la FPGA lenta del 64 core corretta (VCPL 8.576 e 7.129, 27,5-32,8
+  kHz), che è un lavoro ancora da fare.
   Attenzione, scritto in `NUMERI.md` righe 7-12: questa stima usa il VCPL vecchio del 64 core (4.193); oggi è 2.927
   (MISURATO dalla fase 2, 17/12) e la stima di lr10 si rifarà quando Mirko deciderà il sesto giro. Riscalando in
   proporzione (× 2.927 / 4.193) i due VCPL di oggi si ha 9.356-7.777, cioè 25,4-30,2 kHz, **S = 2,74-3,26** (STIMATO,
@@ -297,8 +307,24 @@ Lato cliente, prezzo medio, 1 macchina, 2.000 ore: spende 77.680 $ (AWS + noi) e
   basso sì); S = 3 → 46,84; S = 5 → 106,66; S = 10 → 256,22. Il prezzo medio (metà del netto) a S = 10 sarebbe circa
   128 $/h, oltre 5 volte quello di oggi.
 - **Soglie da guardare, al prezzo medio:** S ≥ 2,20 perché convenga a w = 0,25; S ≥ 13,60 perché convenga anche a
-  chi non aspetta; S ≥ 30,21 per le regressioni contro Verilator a 1 thread su tutti i core della c7a (tab. 4.1). A prezzo 0
-  le ultime due sarebbero 5,55 e 12,32.
+  chi non aspetta; S ≥ 41,34 per le regressioni contro Verilator a 1 thread su tutti i core della hpc7a (tab. 4.1). A prezzo 0
+  le ultime due sarebbero 5,55 e 16,86.
+- **S è la velocità con il banco del cliente, non solo del chip.** Il traguardo 3 del piano è del solo chip. Per un banco
+  cocotb la stima di `docs/rtl-fpga/testbench-clienti/STIMA.md` §2 (STIMATO, viaggio host-FPGA 2 µs, con il chip a 3×)
+  dà questi S; prezzo massimo con w = 0,25 dai due programmi:
+
+  | Banco del cliente | S | Prezzo massimo $/h | Basso / medio / alto |
+  |---|---|---|---|
+  | cocotb a ogni ciclo, banco 200 µs | 1,29 | −4,31 | no / no / no |
+  | cocotb a ogni ciclo, banco 114 µs (misurato su coreblocks) | 1,46 | 0,78 | no / no / no |
+  | cocotb a ogni ciclo, banco 20 µs | 2,21 | 23,21 | sì / sì / no |
+  | cocotb ogni 10 cicli | 2,51 | 32,18 | sì / sì / no |
+  | runtime in C, un viaggio per ciclo senza Python | 2,84 | 42,05 | sì / sì / sì |
+  | cocotb ogni 100 cicli (avvio del sistema operativo che guarda la seriale) | 2,94 | 45,04 | sì / sì / sì |
+
+  Quindi: **prima di vendere a chi usa cocotb serve il comando "corri N cicli o finché questo segnale cambia"** (già
+  proposto in `STIMA.md`), o almeno il runtime in C. Se anche il chip da solo va meno di 3, questi S scendono ancora.
+  Quanto scende davvero si misura con il lavoro I7 (banco cocotb vero sul motore, `ANALISI.md`).
 - **Come arrivarci (piano già scritto, tutto gratis):** in `NUMERI.md` §3 l'ordine è salvataggio dei registri, corse
   del 64 core al carico di lr10, FPGA lenta del 64 core; poi il clock a 375 MHz in fase 3 (a 375 MHz, con la FPGA lenta
   corretta, la stessa stima dà 40,2-47,6 kHz, cioè **S = 4,34-5,13**, STIMATO, `valore.py`; il clock a 375 MHz costa
@@ -311,7 +337,7 @@ Lato cliente, prezzo medio, 1 macchina, 2.000 ore: spende 77.680 $ (AWS + noi) e
 
 | Rischio | Quanto pesa (STIMATO) | Soluzione |
 |---|---|---|
-| S misurato sotto 2,2 | alto: il medio non regge | vendere al basso (11 $/h, regge fino a S 1,8) solo per i test lunghi in debug; nel frattempo le voci della catena di fase 2 e 3 (`NUMERI.md` §3) |
+| S misurato sotto 2,2 (anche per il banco del cliente) | alto: il medio non regge | vendere al basso (11 $/h, regge fino a S 1,8) solo per i test lunghi in debug; nel frattempo le voci della catena di fase 2 e 3 (`NUMERI.md` §3) |
 | w più basso di 0,25 | medio | il prezzo è una quota del netto misurato nel pilot: scende da solo, il cliente non perde |
 | Stipendi più bassi (Payscale) | medio: prezzi 3-10 $/h | puntare alle startup con stipendi alti (Olix, Fractile) e ai chip dove il test lungo blocca più persone |
 | Concorrenti gratis (Verilator, GEM su GPU, FireSim/FireAxe) | alto, fissano il tetto | il prezzo resta una quota del risparmio contro il miglior strumento gratuito, mai sopra |
@@ -352,3 +378,4 @@ ufficiale AWS filtrate (versione in `dati/aws-listino-versione.txt`).
 | Giro | Ora (UTC) | Esito | Rilievi | Cosa ho fatto |
 |---|---|---|---|---|
 | 1 | 16:10-16:19 | **PULITO** | 0 CRITICO, 0 ALTO, 3 MEDIO, 4 BASSO | tutti corretti: regressione con la macchina più conveniente (c7a, soglie 12,32 e 30,21); 800 kHz attribuiti a FireAxe e FireAxe fra i concorrenti; Tokyo con la CPU di Tokyo (43,51); S di oggi diviso fra compilatore di oggi (1,94-2,32) e FPGA lenta corretta (3,54), riscalato 2,74-3,26; minuti del modello a consumo STIMATO; etichette del listino coerenti; pensione "sopra il minimo legale" |
+| 2 | 16:22-16:28 | NON PULITO | 0 CRITICO, 1 ALTO, 1 MEDIO, 2 BASSO | ALTO accettato con la prova del repo (`STIMA.md` §2: con cocotb a ogni ciclo S scende a 1,25-2,3): aggiunta la tabella "S con il banco del cliente", l'avviso al punto 1 e la soluzione (comando "corri N cicli", runtime in C); MEDIO: regressione con la hpc7a (9,87 kHz per $/h, soglie 16,86 e 41,34); BASSI: FireAxe 24-56 volte (89 con FPGA proprie), S con la FPGA lenta corretta 2,97-3,54 |
