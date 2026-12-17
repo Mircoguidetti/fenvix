@@ -36,8 +36,9 @@ come le aziende di chip scrivono i test di verifica.
 - **Non sono d'accordo che cocotb sia la porta d'ingresso principale.** È la parte facile, e la propongo in fase 5
   perché il guscio serve comunque; ma da sola parla a 2 aziende su 19.
 - **Un fatto scomodo da dire:** solo 1 annuncio su 19 nomina Verilator, 5 nominano simulatori commerciali e 14
-  emulazione o prototipi su FPGA. Chi usa UVM lavora quasi sempre con VCS, Xcelium o Questa, non con Verilator: per
-  loro il confronto giusto è con il simulatore commerciale, la cui velocità non è pubblica (NON VERIFICATO). Il nostro
+  emulazione o prototipi. Dei 15 con UVM principale, 5 nominano un simulatore commerciale e nessuno Verilator; che gli
+  altri usino VCS, Xcelium o Questa è probabile (Verilator regge UVM solo in parte, Antmicro) ma l'annuncio non lo dice. Per loro il
+  confronto giusto è con il simulatore commerciale, la cui velocità non è pubblica (NON VERIFICATO). Il nostro
   cliente del piano ("usa Verilator") negli annunci di verifica si vede poco. Può darsi che Verilator lo usi chi
   progetta e non chi verifica, ma questo non l'ho provato.
 
@@ -55,8 +56,8 @@ come le aziende di chip scrivono i test di verifica.
   tutte e due con cocotb 1.x); UVM in Verilator (Antmicro, ottobre 2025); speedup degli emulatori a transazioni (van der
   Schoot e Yehia, DVCon); requisiti di cocotb 2.0 (note di rilascio).
 - **STIMATO:** le ore di lavoro (motivo per riga; i giorni sono giorni di lavoro da 8 h, ore divise per 8: non sono i
-  giorni di calendario di PIANO-v4, che contano con un altro ritmo, per esempio 33,5 g del piano per circa 66 h nella
-  fase 2); il viaggio host-FPGA per
+  giorni di calendario di PIANO-v4, che contano con un altro ritmo, per esempio nella fase 2: 26 g del piano più 7,5 g del
+  progetto, 33,5 g, per circa 66 h); il viaggio host-FPGA per
   intervento del banco (0, 2, 10 µs: stesso ordine del t_x di `NUMERI.md`, ma è un'altra cosa: t_x è lo scambio fra FPGA
   già dentro i 35,96 µs del ciclo; il viaggio del banco si aggiunge); la quota del banco UVM nel tempo (20% e 50%).
 - **NON verificato:** che un banco cocotb o UVM giri con Verilator su un guscio che chiama il motore via DPI (è il
@@ -80,7 +81,7 @@ desiderabile; **"metodo principale"** = quello che l'annuncio chiede come requis
 | banchi di prova in C/C++ o DPI detti esplicitamente | 3 su 19 (Axelera, Cerebras, Neurophos) | 15,8% | MISURATO |
 | Verilator nominato | 1 su 19 (Fractile) | 5,3% | MISURATO |
 | simulatore commerciale nominato (VCS, Xcelium, Questa) | 5 su 19 | 26,3% | MISURATO |
-| emulazione o prototipo su FPGA nominato | 14 su 19 | 73,7% | MISURATO |
+| emulazione o prototipo nominato (FPGA, emulatore o "prototyping platforms" come Ventana) | 14 su 19 | 73,7% | MISURATO |
 
 - **cocotb da solo:** Fractile ("Cocotb (used for all our testbench collateral), Verilator, Icarus Verilog"); nomina
   UVM solo come competenza gradita. Olix chiede tutti e due.
@@ -158,7 +159,7 @@ VPI nostra (che resta come seconda versione, per vedere i segnali interni) e ser
 | | **Guscio comune (serve a cocotb, UVM e voce D)** | **33-52** | |
 | K1 | cocotb sul guscio: avvio con `cocotb_tools.runner` o Makefile di cocotb, solo porte visibili in v1 | 3-5 | è il flusso normale di cocotb con Verilator |
 | K2 | Prove cocotb: test scritti apposta per ogni caso di G3 (attese di fronte, di tempo, ReadOnly), più i test di cocotb che usano solo le porte | 6-10 | i casi limite sono quelli di G3 visti da cocotb |
-| | **Totale cocotb sul modello C++, a 0 €** | **42-67 (5-8,5 giorni)** | |
+| | **Totale cocotb sul modello C++, a 0 €** | **42-67 (5-8,5 giorni di lavoro)** | |
 | C6 | Su FPGA (fase 5): il guscio usa il comando "corri N cicli o finché il segnale cambia" quando il banco aspetta; prove sul SoC grande | 10-20 | il comando entra nel core già dal progetto della fase 3 e passa nelle sue sintesi (nessuna sintesi in più qui); restano il runtime e le prove: 5-10 h di f2.6xlarge = 11-22 € (prezzo di PIANO-v4: 100,14 € per 45 h). Se il comando va aggiunto dopo, servono 1-2 sintesi sue: +14,50-29 € (72,51 € per 5 sintesi in PIANO-v4) |
 | v2 | Libreria VPI nostra, così cocotb vede anche i segnali interni (`dut.blocco.segnale`) | 30-45 | dopo, solo se un cliente lo chiede: circa 800-1.200 righe C++ e la semantica di G3 rifatta per la VPI |
 
@@ -187,8 +188,8 @@ simulatore SystemVerilog sulla CPU della stessa macchina, con il guscio di §3 a
 | U3 | Accesso "da dietro" ai registri che UVM usa (`uvm_hdl_read`, `uvm_hdl_deposit`, `uvm_reg`): UVM si compila **senza** `UVM_NO_DPI` (che spegne le `uvm_hdl_*` con un errore fatale, revisore giro 2 dal sorgente di UVM 2017), con le sole `UVM_REGEX_NO_DPI` e `UVM_CMDLINE_NO_DPI`; le funzioni C `uvm_hdl_*` le scriviamo noi sopra G2 e si collegano al posto del file C di UVM, senza toccare i sorgenti di UVM; `force` e `release` fermati con un messaggio | 5-8 | i banchi UVM usano spesso il backdoor; NON VERIFICATO che Verilator accetti questa variante |
 | U4 | Asserzioni (SVA) legate al chip con `bind`: restano nel simulatore solo quelle sulle porte; quelle sui segnali interni si elencano e si dichiarano | 3-5 | metterle nel motore (come fanno gli emulatori) è un lavoro grande, 40-80 h STIMATO: dopo |
 | U5 | Prove: stesso esito e stessa copertura del banco UVM tutto in Verilator e con il chip dietro il guscio, su 2-3 banchi UVM pubblici che girano in Verilator | 12-20 | trovare banchi UVM pubblici che girano interi in Verilator è già una parte del lavoro |
-| | **Totale UVM sopra cocotb** | **26-43 (3-5,5 giorni)** | |
-| | **Totale UVM da solo (con il guscio)** | **59-95 (7,5-12 giorni)** | |
+| | **Totale UVM sopra cocotb** | **26-43 (3-5,5 giorni di lavoro)** | |
+| | **Totale UVM da solo (con il guscio)** | **59-95 (7,5-12 giorni di lavoro)** | |
 | U7 | Su FPGA: lo stesso comando a blocchi di C6 | 0-4 | riuso di C6 |
 | U8 | Simulatore commerciale (VCS, Xcelium, Questa) accanto al motore su AWS | da verificare | serve la licenza del cliente nel nostro cloud: NON VERIFICATO; senza, la strada gratuita è solo Verilator, con UVM parziale |
 | U6 | Più clock e reset asincroni nel motore | prerequisito, non stimato qui | il motore ha un solo clock (FNX-IR §1); è un lavoro del motore, va stimato a parte prima della fase 5b |
@@ -218,10 +219,10 @@ guscio comune (33-52 h) è in buona parte dentro D e non si conta due volte.
 | Lavoro | Dove | Costo | Etichetta |
 | --- | --- | --- | --- |
 | comando "corri a blocchi / fino a un segnale" | progetto del core, prima della fase 3; passa nelle sintesi della fase 3 | una riga nel progetto, 0 € in più | STIMATO |
-| cocotb sul modello C++ (G0-G4, K1-K2), solo chip a un clock | fase 5, in parallelo alle primitive (si può anche partire prima, a 0 €) | 42-67 h (5-8,5 g), 0 € | STIMATO |
+| cocotb sul modello C++ (G0-G4, K1-K2), solo chip a un clock | fase 5, in parallelo alle primitive (si può anche partire prima, a 0 €) | 42-67 h (5-8,5 g di lavoro), 0 € | STIMATO |
 | cocotb su FPGA (C6) | fase 5, con la prova finale | 10-20 h, 11-22 € | STIMATO |
 | più clock nel motore (U6) | prima della fase 5b | da stimare | - |
-| UVM strada A (U0, U3-U5) | fase 5b, opzione, dopo cocotb | 26-43 h (3-5,5 g), 0 € con Verilator | STIMATO |
+| UVM strada A (U0, U3-U5) | fase 5b, opzione, dopo cocotb | 26-43 h (3-5,5 g di lavoro), 0 € con Verilator | STIMATO |
 | UVM strada B (transazioni) | dopo la fase 6, con i numeri della fase 4 | 80-160 h | STIMATO, molto incerto |
 
 Il piano dice oggi "Non copre ... UVM" (PIANO.md §8). Proposta: cocotb dentro la fase 5 (52-87 h con C6, cioè 6,5-11 giorni di lavoro da 8 h, non giorni del piano), UVM come
@@ -248,7 +249,12 @@ fase 5b facoltativa con i numeri della fase 4 in mano. Decisione di Mirco.
   la colonna C/C++ contava anche il C++ come semplice linguaggio, e su quella poggiava una frase del riassunto; 2 bassi:
   Ventana non dice "FPGA", giorni di lavoro diversi dai giorni del piano). Corretti tutti: colonna nuova `banco_c`
   (banchi in C/C++ o DPI detti esplicitamente: Axelera, Cerebras, Neurophos), frase del riassunto ridimensionata.
-- Giro 4 (rilettura delle correzioni del giro 3): sotto.
+- Giro 4: gstack `review` completa con tutti gli specialisti (`gstack/04-review-correzioni-giro4.md`): PULITO, 0 critici,
+  0 alti, 0 medi, 2 bassi (giorni del piano e giorni di lavoro ancora mescolati nel §5, e "33,5 g del piano" che sono
+  26 g del piano più 7,5 g del progetto; etichetta "su FPGA" per Ventana). Revisore esterno giro 4: PULITO (0 critici,
+  0 alti, 0 medi; 1 basso: la frase "chi usa UVM lavora quasi sempre con VCS, Xcelium o Questa" non aveva dati). Tutti e
+  tre corretti nel testo (nessun numero cambia); la rilettura è il giro 5.
+- Giro 5 (rilettura dei tre bassi del giro 4): sotto.
 
 ## Fonti
 - Annunci: link per riga in `lab/rtl-fpga/testbench-clienti/aziende.csv` (letti il 17/12/2026).
