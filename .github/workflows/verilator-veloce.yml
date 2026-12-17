@@ -1,5 +1,5 @@
 # Misura di Verilator su una macchina GitHub Actions gratuita (lab/rtl-fpga/verilator-veloce/PIANO.md).
-# Parte da sola a ogni push della cartella o di questo file sul ramo claude/agenti; due corse su due macchine.
+# Parte da sola a ogni push della cartella o di questo file sul ramo claude/agenti; tre corse su tre macchine.
 name: verilator-veloce
 on:
   push:
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        corsa: [1, 2]
+        corsa: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - name: pacchetti di sistema e spazio su disco

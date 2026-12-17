@@ -52,9 +52,20 @@ for c in $CHIP; do
   python3 "$RTL/fase2/numeri/istruzioni_verilator.py" "$c" --lavoro "$L" --uscita "$R" "${extra[@]}" \
     > "$USCITA/corsa-$c.log" 2>&1 || { echo "corsa $c fallita"; tail -30 "$USCITA/corsa-$c.log"; }
   echo "corsa $c: $(( $(date +%s) - t0 )) s (MISURATO)" | tee -a "$USCITA/macchina.txt"
-  [ -f "$L/rocket.sv" ] && echo "rocket.sv $c: sha256 $(sha256sum "$L/rocket.sv" | cut -c1-16)" | tee -a "$USCITA/macchina.txt"
+  if [ -f "$L/rocket.sv" ]; then
+    SHA=$(sha256sum "$L/rocket.sv" | cut -d' ' -f1)
+    # S3: il 64 core della fase 2 aveva 5d28d25a5a77259a...; uno sha diverso può venire solo dai localizzatori @[...]
+    # (percorso diverso): allora si confrontano i file senza localizzatori e le istruzioni per ciclo nel rapporto
+    echo "rocket.sv $c: sha256 $SHA; senza localizzatori $(sed 's| *// *@\[[^]]*\]||g; s| *@\[[^]]*\]||g' "$L/rocket.sv" | sha256sum | cut -c1-16)" | tee -a "$USCITA/macchina.txt"
+    if [ "$c" = 64 ]; then
+      if [[ "$SHA" == 5d28d25a5a77259a* ]]; then E="uguale"; else E="DIVERSO (vedi le istruzioni per ciclo nel rapporto)"; fi
+      echo "  sha del 64 core $E rispetto alla fase 2" | tee -a "$USCITA/macchina.txt"
+    fi
+  fi
 done
 
 # 5. rapporto noi/Verilator (due modi)
 python3 -I "$QUI/rapporto.py" "$R" | tee "$USCITA/rapporto.txt"
 awk -f "$QUI/rapporto.awk" "$R" | tee -a "$USCITA/rapporto.txt"
+# il job fallisce se un chip non ha passato tutti i controlli (rilievo 4 del revisore)
+[ "$(grep -c '^ESITO tutti i controlli passati' "$R")" -eq "$(echo $CHIP | wc -w)" ]

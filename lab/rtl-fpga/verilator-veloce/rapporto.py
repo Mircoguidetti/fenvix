@@ -12,6 +12,9 @@ import sys
 NOI = {'pico': (394e3,), 'piccolo': (203e3,), 'grande': (171e3,), '64': (73.0e3, 46.1e3, 85.4e3)}
 # fase2/risultati/istruzioni-verilator.txt, Xeon 2,3 GHz in macchina virtuale, MISURATO
 VECCHIA = {'pico': 6490000, 'piccolo': 470000, 'grande': 170000, '64': 703}
+# istruzioni x86 per ciclo (callgrind) sulla macchina vecchia, stesso file: se il chip e il binario sono gli stessi
+# devono restare quasi uguali (S3 di PIANO.md)
+IPC_VECCHIA = {'pico': 1712, 'piccolo': 15483, 'grande': 40511, '64': 1541605}
 ORDINE = ['pico', 'piccolo', 'grande', '64']
 
 
@@ -38,15 +41,18 @@ def main():
     d = leggi(sys.argv[1])
     print('# rapporto noi/Verilator (rapporto.py): noi STIMATO (NUMERI.md §2), Verilator MISURATO')
     print('chip | Verilator vecchia (cicli/s) | Verilator GitHub (cicli/s) | GitHub / vecchia | '
-          'noi/Verilator vecchia | noi/Verilator GitHub | esito controlli')
+          'noi/Verilator vecchia | noi/Verilator GitHub | istruzioni/ciclo GitHub (vecchia) | esito controlli')
     for c in ORDINE:
         if c not in d or d[c][0] is None:
-            print(f'{c} | {VECCHIA[c]} | MANCA | - | - | - | {d.get(c, (0, 0, "nessuna corsa"))[2]}')
+            print(f'{c} | {VECCHIA[c]} | MANCA | - | - | - | - | {d.get(c, (0, 0, "nessuna corsa"))[2]}')
             continue
         cs = d[c][0]
-        vecchio = ' '.join(f'{n / VECCHIA[c]:.2f}' for n in NOI[c])
-        nuovo = ' '.join(f'{n / cs:.2f}' for n in NOI[c])
-        print(f'{c} | {VECCHIA[c]} | {cs} | {cs / VECCHIA[c]:.2f} | {vecchio} | {nuovo} | {d[c][2]}')
+        vecchio = ' '.join(f'{n / VECCHIA[c]:.3g}' for n in NOI[c])
+        nuovo = ' '.join(f'{n / cs:.3g}' for n in NOI[c])
+        ipc = d[c][1]
+        scarto = f'{(ipc - IPC_VECCHIA[c]) / IPC_VECCHIA[c] * 100:+.2f}%' if ipc else 'MANCA'
+        print(f'{c} | {VECCHIA[c]} | {cs} | {cs / VECCHIA[c]:.3g} | {vecchio} | {nuovo} | {ipc} ({IPC_VECCHIA[c]}, '
+              f'{scarto}) | {d[c][2]}')
     print('# per il 64 core i tre rapporti sono con t_x 2 µs, 10 µs e 0 µs')
 
 

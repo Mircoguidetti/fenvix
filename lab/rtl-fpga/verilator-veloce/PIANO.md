@@ -22,8 +22,21 @@ workflow, sul ramo `claude/agenti`, e lancia `misura.sh`:
 5. `rapporto.py` (rifatto in `rapporto.awk`) prende i cicli al secondo misurati e li divide per le nostre velocità
    STIMATE di `NUMERI.md` §2.
 
-Tutti e 4 i chip sulla stessa macchina, uno dopo l'altro. Due corse in parallelo (matrice `corsa: [1, 2]`) su due
-macchine diverse, per vedere quanto cambia il numero da una macchina GitHub all'altra.
+Tutti e 4 i chip sulla stessa macchina, uno dopo l'altro. Più corse in parallelo (matrice `corsa: [1, 2, 3]`; la
+prima versione ne aveva 2), ognuna su una macchina GitHub diversa: 5 macchine in tutto, per vedere quanto cambia il
+numero da una macchina all'altra (rilievo 3 del revisore: 2 non bastano).
+
+## Revisione (gstack plan-eng-review + revisore esterno, giro 1, 17/12 16:38 UTC)
+Revisore esterno: **PULITO** (0 ALTO, 3 MEDIO, 3 BASSO). Confermati: stesse opzioni, cicli e FIRRTL del 64 core
+(le modifiche al programma di prova dopo il 15/12 sono tutte dentro `#ifdef FPU`); velocità STIMATE copiate giuste;
+conti del rapporto rifatti (103,84 / 65,58 / 121,48 sul file vecchio). Corretti:
+1. MEDIO, sha256 del 64 core può cambiare per i localizzatori `@[...]` (`fase1/risultati/installa-rocket.txt`):
+   sha intero, confronto scritto, sha anche senza localizzatori; la prova decisiva è il punto 2.
+2. MEDIO, confronto delle istruzioni per ciclo mancante: ora nel rapporto, in tutti e due i modi, con lo scarto.
+3. MEDIO, due corse poche: tre per giro, cinque macchine in tutto.
+4. BASSO, job verde con un chip fallito: ora fallisce se un ESITO non è "tutti i controlli passati".
+5. BASSO, due decimali: ora 3 cifre.
+6. BASSO, `llvm-objcopy` e disco non verificati: li verifica la corsa (installa-rocket.sh si ferma se manca).
 
 ## Scelte
 - **S1. Stesso metodo, niente di nuovo:** un thread, `-O3` di Verilator e del C++, mediana di 3 corse. Non si prova
