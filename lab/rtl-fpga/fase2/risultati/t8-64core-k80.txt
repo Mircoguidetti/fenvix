@@ -1,0 +1,29 @@
+# T8 sesto giro, 17/12/2026 15:19-15:3x UTC: Rocket a 64 core su 8 FPGA con k 80 per FPGA (1.470.854 / 640 = 2.298 operazioni per core, il carico di lr10 a 266 core per FPGA), compilatore di oggi (commit 561ad72, catene e spostamento). MISURATO.
+# comando: ulimit -v 13000000; analisi/misura_fra_fpga.py /tmp/c0/64/rocket.fnx 8 --k 80
+# esito: nessun programma, il calendario si ferma sui registri (salvataggio in memoria non ancora scritto, PROGETTO-fase2.md T3 passo 5)
+# /tmp/c0/64/rocket.fnx (sha cc58e7341675cf68)
+Traceback (most recent call last):
+  File "/home/claude/fenvix/lab/rtl-fpga/fase2/analisi/misura_fra_fpga.py", line 51, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/fenvix/lab/rtl-fpga/fase2/analisi/misura_fra_fpga.py", line 36, in main
+    _doc, _prog, i = compila_fpga.compila_fpga(f, F, k=a.k, alfa=a.alfa, sposta=not a.senza_sposta)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/fenvix/lab/rtl-fpga/fase2/analisi/../compilatore/compila_fpga.py", line 263, in compila_fpga
+    risultati = tutte(k)
+  File "/home/claude/fenvix/lab/rtl-fpga/fase2/analisi/../compilatore/compila_fpga.py", line 260, in tutte
+    return [compila.compila(W, k=kk, L=L, tab=tab, lut=lut, esporta=e, sposta=False) if W is not None else None
+            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/fenvix/lab/rtl-fpga/fase2/compilatore/compila.py", line 180, in compila
+    doc, prog, info = compila_k(W, k, L, tab, disposizione, esporta, sposta=sposta)
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/fenvix/lab/rtl-fpga/fase2/compilatore/compila.py", line 89, in compila_k
+    return _compila_divisione(W, div, L, tab, esporta)
+  File "/home/claude/fenvix/lab/rtl-fpga/fase2/compilatore/compila.py", line 108, in _compila_divisione
+    Pn = pianifica(W, div, L, esporta)
+  File "/home/claude/fenvix/lab/rtl-fpga/fase2/compilatore/calendario.py", line 168, in pianifica
+    _registri(P, W)
+    ~~~~~~~~~^^^^^^
+  File "/home/claude/fenvix/lab/rtl-fpga/fase2/compilatore/calendario.py", line 299, in _registri
+    raise ErroreCalendario(f'core {c}: {n} registri, più di 2.048')
+calendario.ErroreCalendario: core 28: 2604 registri, più di 2.048

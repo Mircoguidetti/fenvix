@@ -44,7 +44,7 @@ END {
         printf "lavoro %s per core %.0f R %.2f", onome[q], otot[q] / cc, vcpl[i] * cc / otot[q]
         if (oalt[q] > 0) {
             ro = vcpl[i] * cc / otot[q]; rc = ovalt[q] * cc / otot[q]; xop = vx[i] / otot[q]
-            printf " | corretta R %.2f efficienza %.2f | x86/op %.3f lr10/64core %.2f copie %.4f carico %.4f", rc, cc * ovalt[q] / vx[i], xop, x86 / vx[i], osom[q] / otot[q], omax[q] * fpga[i] / osom[q]
+            printf " | corretta R %.2f efficienza %.2f | x86/op %.3f lr10/64core %.2f ops nelle FPGA %.4f carico %.4f", rc, cc * ovalt[q] / vx[i], xop, x86 / vx[i], osom[q] / otot[q], omax[q] * fpga[i] / osom[q]
         }
         printf "\n"
     }

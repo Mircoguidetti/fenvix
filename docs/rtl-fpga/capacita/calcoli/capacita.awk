@@ -1,0 +1,74 @@
+# Secondo modo di capacita.py, scritto a parte con formule chiuse (awk, nessun codice in comune). Tutto da dati.txt.
+# Uso: awk -f capacita.awk dati.txt
+# Differenze di metodo rispetto a capacita.py:
+#  - costo delle 8 FPGA = F x FPGA piu carica / operazioni del chip (senza passare dalla somma delle FPGA);
+#  - porte per operazione = porte x (x86 per operazione) / x86;
+#  - tetto del programma = P x operazioni / (parole_max x k), invece di P / (istruzioni per operazione x sbilanciamento);
+#  - quota ripetuta s = 1 - uncore / chip, con uncore = (64 x r1 - r64) / 63;
+#  - core lr10 = operazioni / (operazioni lr10 / core lr10) scritto come operazioni x core lr10 / operazioni lr10.
+/^#/ || NF == 0 { next }
+$1 == "corsa" { ops[$2] = $3; F[$2] = $4; k[$2] = $5; ok[$2] = $6; pm[$2] = $7; ist[$2] = $8; n++; nomi[n] = $2; next }
+$1 == "casi_core" { nc = NF - 1; for (i = 2; i <= NF; i++) cc[i-1] = $i; next }
+$1 == "casi_g" { ng = NF - 1; for (i = 2; i <= NF; i++) gg[i-1] = $i; next }
+{ v[$1] = $2 }
+function fl(x) { return int(x) }
+END {
+  Fn = v["fpga"]
+  f8 = Fn * v["r64_fpga_max"] / v["r64_dopo_c0"]
+  printf "costo 8 FPGA %.4f\n", f8
+  up = v["uram_prudenti"]; ut = v["uram_tutte"]
+  brt = fl(v["bram36_tutte"] / v["manticore_bram"]); brp = fl(v["bram36_tutte"] * up / ut / v["manticore_bram"])
+  printf "core 2+1: %d / %d; 1+1: %d / %d; BRAM %d / %d; LUT %d; DSP %d\n", fl(up/3), fl(ut/3), fl(up/2), fl(ut/2), brp, brt, fl(v["lut_tutte"]/v["manticore_lut"]), fl(v["dsp_tutte"]/v["manticore_dsp"])
+  gmin = 1e9; gmax = 0
+  split("lr10 lr2", P, " "); split("x86_per_op_64core x86_per_op_grande", R, " ")
+  for (i = 1; i <= 2; i++) for (j = 1; j <= 2; j++) {
+    g = v[P[i] "_porte"] * v[R[j]] / v[P[i] "_x86"]
+    printf "porte/op %s %s %.2f\n", P[i], R[j], g
+    if (g < gmin) gmin = g; if (g > gmax) gmax = g
+  }
+  printf "conto diretto lr2: %.2f; x86 lr2 / x86 grande %.2f\n", v["lr2_porte"]/v["r1_dopo_c0"], v["lr2_x86"]/(v["r1_dopo_c0"]*v["x86_per_op_grande"])
+  for (i = 1; i <= n; i++) {
+    x = nomi[i]; carico[x] = ops[x] / (F[x] * k[x])
+    printf "carico %s %.0f %s", x, carico[x], ok[x]
+    # tetto: P / (istruzioni/ops x parole_max x k / istruzioni) = P x ops / (parole_max x k)
+    if (ist[x] > 0) { tetto[x] = v["p_max"] * ops[x] / (pm[x] * k[x]); printf " tetto %.0f", tetto[x] }
+    printf "\n"
+  }
+  pc = v["r64_dopo_c0"] / 64
+  ulr = v["lr10_x86"] / v["x86_per_op_grande"]; ulr2 = v["lr10_x86"] / v["x86_per_op_64core"]
+  printf "per core: nostri %.0f; lr10 %.0f-%.0f (%.2f-%.2f volte)\n", pc, ulr/v["lr10_core"], ulr2/v["lr10_core"], ulr/v["lr10_core"]/pc, ulr2/v["lr10_core"]/pc
+  split("r64 gem_serie gem_piccolo rocket128 Tgem_serie Trocket128", L, " ")
+  bmin1 = 1e18; bmax1 = 0; bmin8 = 1e18; bmax8 = 0; tmax8 = 0
+  for (i = 1; i <= 6; i++) for (j = 1; j <= nc; j++) {
+    C = cc[j]; nm = L[i]
+    cr = (substr(nm, 1, 1) == "T") ? tetto[substr(nm, 2)] : carico[nm]
+    o1 = C * cr; o8 = Fn * C * cr / f8
+    printf "cap %s C %d: 1 FPGA %.0f (%.2f-%.2f M porte, %.0f core); 8 FPGA %.0f (%.1f-%.1f M porte, %.0f core, %.0f-%.0f core lr10)\n", nm, C, o1, o1*gmin/1e6, o1*gmax/1e6, o1/pc, o8, o8*gmin/1e6, o8*gmax/1e6, o8/pc, o8*v["lr10_core"]/ulr2, o8*v["lr10_core"]/ulr
+    if (C != 398) {
+      if (i >= 2 && i <= 4) { if (o1 < bmin1) bmin1 = o1; if (o1 > bmax1) bmax1 = o1; if (o8 < bmin8) bmin8 = o8; if (o8 > bmax8) bmax8 = o8 }
+      if (o8 > tmax8) tmax8 = o8
+    }
+  }
+  r64 = v["r64_dopo_c0"]
+  printf "provato: %.1f-%.1f M porte, %.0f-%.0f core lr10\n", r64*gmin/1e6, r64*gmax/1e6, r64*v["lr10_core"]/ulr2, r64*v["lr10_core"]/ulr
+  printf "livello B: 1 FPGA %.2f-%.2f M ops, %.1f-%.1f M porte, %.0f-%.0f core; 8 FPGA %.2f-%.2f M ops, %.1f-%.1f M porte, %.0f-%.0f core, %.0f-%.0f lr10\n", bmin1/1e6, bmax1/1e6, bmin1*gmin/1e6, bmax1*gmax/1e6, bmin1/pc, bmax1/pc, bmin8/1e6, bmax8/1e6, bmin8*gmin/1e6, bmax8*gmax/1e6, bmin8/pc, bmax8/pc, bmin8*v["lr10_core"]/ulr2, bmax8*v["lr10_core"]/ulr
+  printf "tetto max %.2f M ops, %.1f M porte\n", tmax8/1e6, tmax8*gmax/1e6
+  for (j = 1; j <= nc; j++) if (cc[j] != 398) printf "lr10 serve a %d core: %.0f-%.0f (1 FPGA), %.0f-%.0f (con costo)\n", cc[j], ulr/(Fn*cc[j]), ulr2/(Fn*cc[j]), ulr*f8/(Fn*cc[j]), ulr2*f8/(Fn*cc[j])
+  # memoria di programma
+  kp = v["p_max"] * v["bit_istruzione"] / 8192; kr = v["registri"] * 17 / 8192
+  printf "programma su memoria core: %.3f (1 URAM dati), %.3f (2)\n", kp/(kp+v["kib_uram"]+kr), kp/(kp+2*v["kib_uram"]+kr)
+  printf "MiB programma: %.1f su %.1f; %.1f su %.1f\n", Fn*fl(up/3)*kp/1024, Fn*up*v["kib_uram"]/1024, Fn*fl(ut/3)*kp/1024, Fn*ut*v["kib_uram"]/1024
+  s = 1 - (64 * v["r1_dopo_c0"] - r64) / (63 * r64)
+  sb = 1 - (64 * v["r1_prima_c0"] - v["r64_prima_c0"]) / (63 * v["r64_prima_c0"])
+  printf "quota ripetuta %.4f (prima di C0 %.4f); uncore %.0f\n", s, sb, (64 * v["r1_dopo_c0"] - r64) / 63
+  for (d = 2; d >= 1; d--) for (i = 1; i <= ng; i++) {
+    u = d + 1 - s + s / gg[i]
+    a = fl(up / u); b = fl(ut / u); if (a > brp) a = brp; if (b > brt) b = brt
+    if (i == 1) { a0 = a; b0 = b }
+    printf "dati %d G %d: %d / %d core, %+.0f%% / %+.0f%%\n", d, gg[i], a, b, (a/a0-1)*100, (b/b0-1)*100
+  }
+  for (j = 1; j <= nc; j++) printf "gemmini16 copie a %d core: %d\n", cc[j], fl(cc[j]/k["gem_serie"])
+  printf "gemmini16 porte %.2f-%.2f M, solo Gemmini %.2f-%.2f M, rapporto con rocket128 %.2f\n", ops["gem_serie"]*gmin/1e6, ops["gem_serie"]*gmax/1e6, v["gemmini_serie_ops_gemmini"]*gmin/1e6, v["gemmini_serie_ops_gemmini"]*gmax/1e6, v["gemmini_serie_ops_gemmini"]/ops["rocket128"]
+  cmin = bmin8 * gmin; cmax = tmax8 * gmax
+  printf "SoC 1 mld: %.0f-%.0f volte; 2 mld: %.0f-%.0f; ZeBu5: %.0f-%.0f\n", v["soc_porte_min"]/cmax, v["soc_porte_min"]/cmin, v["soc_porte_max"]/cmax, v["soc_porte_max"]/cmin, v["zebu5_porte"]/cmax, v["zebu5_porte"]/cmin
+}
