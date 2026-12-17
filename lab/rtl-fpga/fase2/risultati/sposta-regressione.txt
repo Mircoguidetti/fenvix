@@ -1,0 +1,3 @@
+/tmp/sposta/g8_2.pkl: VCPL 2427 -> 2083 (atteso 2083), passi tenuti 4, buttati 0, sottoalberi 147, istruzioni 1195, fine: nessun sottoalbero, 1 s; programma più lungo 1751, registri max 687
+/tmp/sposta/f64_3.pkl: VCPL 3394 -> 2927 (atteso 2927), passi tenuti 3, buttati 1, sottoalberi 167, istruzioni 1807, fine: primo passo buttato, 38 s; programma più lungo 1407, registri max 645
+regressione: ok

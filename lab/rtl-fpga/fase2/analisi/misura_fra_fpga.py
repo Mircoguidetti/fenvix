@@ -26,20 +26,22 @@ def main():
     a.add_argument('F', type=int, nargs='+')
     a.add_argument('--k', type=int)
     a.add_argument('--alfa', type=float, default=1.0)
+    a.add_argument('--senza-sposta', action='store_true')     # voce C (SPOSTA.md §4)
     a = a.parse_args()
     testo = open(a.fnx).read()
     print(f'# {a.fnx} (sha {hashlib.sha256(testo.encode()).hexdigest()[:16]})', flush=True)
     f = fnx.leggi_testo(testo)
     for F in a.F:
         t = time.time()
-        _doc, _prog, i = compila_fpga.compila_fpga(f, F, k=a.k, alfa=a.alfa)
+        _doc, _prog, i = compila_fpga.compila_fpga(f, F, k=a.k, alfa=a.alfa, sposta=not a.senza_sposta)
         coppie = sorted(i['coppie'].items(), key=lambda x: -x[1])[:1] if F > 1 else []
         print(f'F={F}, alfa {a.alfa}: k {i["k"]}, VCPL {i["vcpl"]}' + (
             f' (per FPGA {i["vcpl_fpga"]}); operazioni {i["operazioni"]}, con le letture anticipate '
             f'{i["dopo_anticipa"]} ({i["letture_anticipate"]} letture anticipate su {i["letture_anticipabili"]}); '
             f'per FPGA {i["operazioni_fpga"]}, totale {sum(i["operazioni_fpga"])} = '
             f'{sum(i["operazioni_fpga"]) / i["operazioni"]:.3f} x il chip; vertice più grande {i["vertice_piu_grande"]}; km1 {i["km1"]:.0f}; divisione {i["divisione"]}; '
-            f'parole scambiate {i["parole_scambiate"]}, coppia più carica {coppie}; tempi {{{", ".join(f"{x}: {y:.0f} s" for x, y in i["secondi"].items())}}}'
+            f'parole scambiate {i["parole_scambiate"]}, coppia più carica {coppie}; '
+            f'spostate {[(p, s["vcpl_prima"], s["vcpl_dopo"], t) for p, s, t in i["sposta"]]}; tempi {{{", ".join(f"{x}: {y:.0f} s" for x, y in i["secondi"].items())}}}'
             if F > 1 else '') +
             f'; in tutto {time.time() - t:.0f} s, picco {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024} MiB',
             flush=True)

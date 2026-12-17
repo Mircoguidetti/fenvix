@@ -44,6 +44,7 @@ def argomenti(argv=None):
     p.add_argument('--senza-bilancia', action='store_true')
     p.add_argument('--senza-catene', action='store_true')       # T6: senza le catene di mux ad albero
     p.add_argument('--senza-lut', action='store_true')
+    p.add_argument('--senza-sposta', action='store_true')     # voce C: senza lo spostamento di alberi (SPOSTA.md §4)
     return p.parse_args(argv)
 
 
@@ -60,7 +61,8 @@ def main(argv=None):
         W, bil = bilancia.bilancia(W)
     t1 = time.time()
     tab = ISA.leggi_tabella()
-    doc, prog, info = compila.compila(W, k=a.k, L=a.L, tab=tab, k_max=a.k_max, lut=not a.senza_lut)
+    doc, prog, info = compila.compila(W, k=a.k, L=a.L, tab=tab, k_max=a.k_max, lut=not a.senza_lut,
+                                    sposta=not a.senza_sposta)
     t2 = time.time()
     with tempfile.TemporaryDirectory() as d:
         nome = os.path.join(d, 'chip')
@@ -102,6 +104,8 @@ def main(argv=None):
           f'{sum(ist.values())}; di cui NOP: max {max(nop.values())}, in tutto {sum(nop.values())}')
     print(f'invii {info["invii"]}, copie dello stato {info["copie"]}, scritture del padrone '
           f'{info["scritture_padrone"]}; registri per core max {max(reg.values())}')
+    if info.get('sposta'):
+        print(f'spostamento di alberi (voce C): {dict((x, y) for x, y in info["sposta"].items() if x != "core_dividi")}')
     if info.get('lut'):
         print(f'LUT (C5): {info["lut"]}')
     print(f'file del programma: {byte} byte (JSON + binario), riletto con da_file')

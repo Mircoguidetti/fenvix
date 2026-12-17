@@ -5,6 +5,8 @@ Con k = None compila k = 1, 2, 4, ... fino a K_MAX, tiene quelli
 che stanno (P parole di programma, R registri, W parole di memoria per core) e sceglie il più piccolo con VCPL al più
 TOLLERANZA volte il migliore (C5a); salta subito un k se le istruzioni in media per core sono più di P (allora nessuna
 divisione sta: COMPILATORE.md C1, filtro corretto dopo la misura su Rocket).
+Con sposta (di serie), dopo la scelta di k la divisione si migliora spostando alberi fra core (`sposta.py`,
+docs/rtl-fpga/fase2/SPOSTA.md §4); la scansione dei k resta senza spostamento. sposta=False dà il compilatore di prima.
 Il risultato va a `modello_rif.Programma` o a `modello_rif.scrivi_file`.
 """
 import collections
@@ -19,6 +21,7 @@ from calendario import ErroreCalendario, pianifica  # noqa: E402
 from dividi import ErroreDividi, Grafo, dividi  # noqa: E402
 from legalizza import CAMPI_REG  # noqa: E402
 import lut as LUT  # noqa: E402
+import sposta as SP  # noqa: E402
 
 R, P_MAX, URAM, W_MAX, NOP_MAX = 2048, 4096, 16384, 32768, 65535
 # C5a, scelta di k (deciso da Claude, da rivedere): k della serie fino a K_MAX, il più piccolo con VCPL al più
@@ -76,11 +79,32 @@ def parole_per_core(W):
     return min(max(URAM, -(-piu_grande // URAM) * URAM), W_MAX)
 
 
-def compila_k(W, k, L=14, tab=None, disposizione='migliore', esporta=None):
-    """esporta: {parola di stato: casella} delle parole lette da altre FPGA (FRA-FPGA.md X3); vuoto con F = 1."""
+def compila_k(W, k, L=14, tab=None, disposizione='migliore', esporta=None, sposta=False):
+    """esporta: {parola di stato: casella} delle parole lette da altre FPGA (FRA-FPGA.md X3); vuoto con F = 1.
+    sposta: dopo la divisione, lo spostamento di alberi fra core (`sposta.py`, SPOSTA.md §4)."""
     tab = tab or ISA.leggi_tabella()
+    div = dividi(W, k, parole_per_core(W), disposizione=disposizione)
+    if sposta:
+        return compila_spostando(W, div, L, tab, esporta)
+    return _compila_divisione(W, div, L, tab, esporta)
+
+
+def compila_spostando(W, div, L, tab, esporta):
+    """Sposta alberi partendo da `div` (non toccata) e restituisce la compilazione della divisione tenuta, con
+    info['sposta']. info['km1'] resta quello di KaHyPar (info['sposta']['km1_kahypar'])."""
+    def prova(d):
+        return _compila_divisione(W, d, L, tab, esporta, con_piano=True)
+    _div2, (doc, prog, info), inf = SP.sposta(W, div, prova, errori=(ErroreCompila, ErroreCalendario))
+    del info['piano']
+    info['sposta'] = inf
+    return doc, prog, info
+
+
+def _compila_divisione(W, div, L, tab, esporta, con_piano=False):
+    """Calendario, memoria, programma, P_MAX e documento di una divisione data (il codice di `compila_k` prima
+    dello spostamento, invariato). con_piano: il Piano del calendario in info['piano']."""
     W_core = parole_per_core(W)
-    div = dividi(W, k, W_core, disposizione=disposizione)
+    k = div.k
     Pn = pianifica(W, div, L, esporta)
     membase, uso = {}, collections.Counter()
     memorie = {}
@@ -135,7 +159,9 @@ def compila_k(W, k, L=14, tab=None, disposizione='migliore', esporta=None):
     info = {'k': k, 'NX': div.NX, 'NY': div.NY, 'vcpl': Pn.vcpl, 'km1': div.km1, 'kahypar_s': div.secondi,
             'istruzioni': {c: len(p) for (_f, c), p in prog.items()}, 'nop': nop,
             'invii': conta['invio'], 'copie': conta['copia'], 'xinvii': conta['xinvio'], 'scritture_padrone': conta['scrivi'],
-            'registri': dict(Pn.registri_usati)}
+            'registri': dict(Pn.registri_usati), 'div': div}
+    if con_piano:
+        info['piano'] = Pn
     return doc, prog, info
 
 
@@ -146,12 +172,12 @@ def scegli_k(vcpl, tolleranza=TOLLERANZA):
 
 
 def compila(W, k=None, L=14, tab=None, disposizione='migliore', k_max=K_MAX, tolleranza=TOLLERANZA, lut=True,
-            esporta=None):
+            esporta=None, sposta=True):
     info_lut = None
     if lut:                                          # C5: coni fusi in LUT prima della divisione
         W, info_lut = LUT.fondi(W)
     if k is not None:
-        doc, prog, info = compila_k(W, k, L, tab, disposizione, esporta)
+        doc, prog, info = compila_k(W, k, L, tab, disposizione, esporta, sposta=sposta)
         info['lut'] = info_lut
         return doc, prog, info
     errori, provati, k = [], {}, 1
@@ -169,6 +195,13 @@ def compila(W, k=None, L=14, tab=None, disposizione='migliore', k_max=K_MAX, tol
         raise ErroreCompila(f'nessun k fino a {k_max} sta: {errori}')
     k = scegli_k({k: r[2]['vcpl'] for k, r in provati.items()}, tolleranza)
     doc, prog, info = provati[k]
+    if sposta:                                       # SPOSTA.md §4, F = 1: si sposta solo il k scelto
+        tab = tab or ISA.leggi_tabella()
+        r2 = compila_spostando(W, info['div'], L, tab, esporta)
+        if r2[2]['vcpl'] < info['vcpl']:
+            doc, prog, info = r2
+        else:
+            info['sposta'] = r2[2]['sposta']
     info['scartati'] = errori
     info['provati'] = {k: r[2]['vcpl'] for k, r in sorted(provati.items())}
     info['lut'] = info_lut

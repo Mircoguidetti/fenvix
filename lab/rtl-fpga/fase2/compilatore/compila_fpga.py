@@ -18,6 +18,8 @@
 
 compila_fpga(f, F, k=None, L=14, ...) -> (doc, prog, info). Con F = 1: `prepara` (catene, legalizzazione, C5a), poi
 `compila.compila`.
+Con sposta (di serie): con F = 1 lo fa `compila.compila`; con F > 1 la scansione dei k resta senza spostamento e
+poi si spostano le FPGA più lente (`sposta_piu_lente`, docs/rtl-fpga/fase2/SPOSTA.md §4).
 """
 import collections
 import os
@@ -150,6 +152,33 @@ def unisci(g, d, pezzi, risultati, caselle):
     return doc, prog, scambi
 
 
+def sposta_piu_lente(Ws, risultati, k, L, tab, lut, compila_=None):
+    """SPOSTA.md §4, F > 1: la FPGA più lenta si ricompila con lo spostamento di alberi (stesso W, `compila` rifà
+    `LUT.fondi` e `dividi`, deterministici: la divisione rifatta deve essere quella del risultato senza spostamento);
+    se il suo VCPL scende si tiene e si passa alla nuova più lenta; ci si ferma quando la più lenta è già stata
+    spostata o non scende. Cambia `risultati` sul posto; restituisce [(FPGA, info['sposta'], tenuto)]."""
+    compila_ = compila_ or compila.compila
+    fatte, spostate = set(), []
+    while True:
+        vivi = [p for p, r in enumerate(risultati) if r]
+        if not vivi:
+            return spostate
+        p = max(vivi, key=lambda p: (risultati[p][2]['vcpl'], -p))
+        if p in fatte:
+            return spostate
+        fatte.add(p)
+        W, e = Ws[p]
+        r2 = compila_(W, k=k, L=L, tab=tab, lut=lut, esporta=e, sposta=True)
+        prima = risultati[p][2]
+        if r2[2]['sposta']['core_dividi'] != prima['div'].core or r2[2]['km1'] != prima['km1']:
+            raise ErroreCompilaFpga(f'FPGA {p}: la divisione rifatta per lo spostamento non è quella della scansione')
+        tenuto = r2[2]['vcpl'] < prima['vcpl']
+        spostate.append((p, r2[2]['sposta'], tenuto))
+        if not tenuto:
+            return spostate
+        risultati[p] = r2
+
+
 def prepara(f, catene=True, bil=True):
     """FNX-IR -> programma legalizzato: catene di mux ad albero (se catene), legalizzazione, C5a (se bil)."""
     if catene:
@@ -161,13 +190,14 @@ def prepara(f, catene=True, bil=True):
 
 
 def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=compila.TOLLERANZA, alfa=1.0,
-                 lut=True, bil=True, divisione=None, solo_tagliate=True, catene=True):
+                 lut=True, bil=True, divisione=None, solo_tagliate=True, catene=True, sposta=True):
     """divisione: una funzione g -> DivisioneFpga (le prove dividono anche a caso) o una DivisioneFpga già fatta sul
     FNX-IR con TUTTE le letture anticipate dopo le catene: `anticipa.anticipa(catene_mux.catene_mux(f)[0])` (con
     catene=False: `anticipa.anticipa(f)`); se None, X2. Una divisione fatta su un altro FNX-IR dà errore (impronta)."""
     tab = tab or ISA.leggi_tabella()
     if F == 1:
-        return compila.compila(prepara(f, catene, bil), k=k, L=L, tab=tab, k_max=k_max, tolleranza=tolleranza, lut=lut)
+        return compila.compila(prepara(f, catene, bil), k=k, L=L, tab=tab, k_max=k_max, tolleranza=tolleranza, lut=lut,
+                               sposta=sposta)
     nomi_x = [n for _i, n, _w in f.ingressi if n.startswith(COPIA)]
     if nomi_x:
         raise ErroreCompilaFpga(f'ingressi del chip con il prefisso {COPIA!r}, riservato alle copie fra FPGA: {nomi_x[:3]}')
@@ -226,7 +256,7 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
         Ws.append((W, esporta))
 
     def tutte(kk):
-        return [compila.compila(W, k=kk, L=L, tab=tab, lut=lut, esporta=e) if W is not None else None
+        return [compila.compila(W, k=kk, L=L, tab=tab, lut=lut, esporta=e, sposta=False) if W is not None else None
                 for W, e in ((x if x else (None, None)) for x in Ws)]
     if k is not None:
         risultati = tutte(k)
@@ -242,6 +272,7 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
             raise ErroreCompilaFpga(f'nessun k fino a {k_max} sta: {errori}')
         k = compila.scegli_k(vcpl, tolleranza)
         risultati = tutte(k)
+    spostate = sposta_piu_lente(Ws, risultati, k, L, tab, lut) if sposta else []
     t3 = time.time()
     doc, prog, scambi = unisci(g, d, pezzi, risultati, caselle)
     coppie = collections.Counter()
@@ -256,5 +287,6 @@ def compila_fpga(f, F, k=None, L=14, tab=None, k_max=compila.K_MAX, tolleranza=c
             'parole_scambiate': sum(coppie.values()), 'coppie': dict(coppie),
             'istruzioni': {(p, c): len(x) for (p, c), x in prog.items()},
             'secondi': {'anticipa': t1 - t0, 'dividi': t2 - t1, 'compila': t3 - t2},
+            'sposta': spostate,
             'fnx': g}                                       # il FNX-IR compilato (letture anticipate), riferimento delle prove
     return doc, prog, info
