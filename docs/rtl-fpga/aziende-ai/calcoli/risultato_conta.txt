@@ -72,3 +72,11 @@ parendi lr7: 39.00 / 14.73 = 2.65
 parendi lr8: 39.02 / 12.52 = 3.12
 parendi lr9: 38.22 / 10.63 = 3.60
 parendi lr10: 38.24 / 9.27 = 4.13
+finestra r=3.0: battiamo Verilator sopra 0.25-0.32 h di corsa nostra, l'emulatore sotto 7.4-18.2 h
+finestra r=2.3: battiamo Verilator sopra 0.39-0.50 h di corsa nostra, l'emulatore sotto 7.4-18.0 h
+finestra r=2.0: battiamo Verilator sopra 0.51-0.65 h di corsa nostra, l'emulatore sotto 7.3-17.9 h
+finestra r=1.4: battiamo Verilator sopra 1.27-1.62 h di corsa nostra, l'emulatore sotto 7.3-17.8 h
+finestra r=1.25: battiamo Verilator sopra 2.03-2.59 h di corsa nostra, l'emulatore sotto 7.3-17.7 h
+flusso 64 core: 2202 s e 2711.4 s
+64 core / 1 core: 11.9 - 15.0 volte
+Positron 16 Tbps a 2 GHz: 8000.0 bit per ciclo

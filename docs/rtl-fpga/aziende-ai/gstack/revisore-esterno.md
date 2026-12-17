@@ -26,3 +26,13 @@
 - BASSO: Positron "non tile ripetute" contro CSV = 1; "Palladium Z2" nella tabella I è una deduzione.
 - Controllato e giusto: conti rilanciati, coppie della tabella IV di Samsung, CSV = tabella, file del repo, motivo
   per togliere I4, fattibilità di I1-I3, I5-I7 (converti.py accetta `--top`), citazioni Synopsys/Etched.
+
+## Giro 3 (17/12/2026, circa 14:10-14:15 UTC, 4,8 min)
+**PULITO**: 0 CRITICO, 0 ALTO, 2 MEDIO, 3 BASSO.
+- MEDIO: la nota "Olix emulazione = 1 sbagliato" nel vecchio CSV è sbagliata (lì la colonna è "emulazione o
+  prototipo FPGA", `mappa.py:21`); i 754,9 s di Verilator sono due compilazioni (`prova_rocket.py:131-137`).
+- BASSO: rapporto 64 core / 1 core con il compilatore di oggi 12-15 volte (157,3-168,1 s, `catene-mux.txt`); la
+  somma 0,61-0,75 h unisce corse diverse; schede e liste "Per chi" non coincidono del tutto (SambaNova in I6, Groq,
+  Lightmatter, Celestial).
+- Controllato e giusto: tutti gli script, i numeri del testo, CSV = tabella, liste "Per chi" di I1, I5, I7, Samsung,
+  60 h come budget, tempi nostri, fonti web principali, fattibilità delle prove.

@@ -54,3 +54,11 @@
 ## Enfabrica
 - Blocks&Files 19/09/2025: Nvidia acquisisce team e IP, >900M$ cash+azioni (CNBC/Reuters 18/09/2025).
 - builtin 2722018 HW Emulation Engineer (Enfabrica, ~77 dipendenti): Palladium/Zebu/Veloce; "correlate stimulus between simulation and emulation"; riprodurre guasti del silicio sull'emulatore; UVM e C/C++ preferiti.
+## Fonti aggiunte dopo il giro 3 della revisione (usate in ANALISI.md)
+- Samsung, "Expedited Gate Level Verification: Unleashing the Potential of Netlist Integrated Emulation Platforms", DVCon India 2024 (dvcon-proceedings.org/wp-content/uploads/5B1-DVCon_India_2024_Final_Paper_3974.pdf): tab. I "FPGA vs ASIC Emulators Comparison", ~1,5 mld porte: FPGA 24 h a 2.000 kHz, ASIC 18 h a 600 kHz; tab. IV flusso ASIC: SoC1 (1 mld) 12 h a 1.100 kHz e 8 h a 1.400 kHz; SoC2 (2 mld) 18 h a 780 kHz e 13 h a 1.050 kHz; tab. II 42:36 h RTL, 4:57 h netlist; "implemented on the Cadence Palladium Z2 emulator"; tutto a livello di porte.
+- TNW 30/06/2026 (thenextweb.com/news/etched-800-million-jane-street-tsmc-inference-chip): Etched 800 M$ raccolti, >1 mld $ contratti, A0 al primo giro su TSMC N4P, >400 persone, spedizioni estate 2026.
+- Antmicro 27/05/2025 (antmicro.com/blog/2025/05/improving-verilator-hierarchical-mode): modalità gerarchica di Verilator, blocchi `hier_block` compilati a parte e ricompilati solo se cambiano; nessun numero nel testo.
+- SiliconANGLE 24/02/2026 (sambanova SN50): memoria a 3 livelli, fino a 256 acceleratori, 350 M$ serie E, collaborazione con Intel.
+- SiliconANGLE 22/06/2026 (Groq 650 M$): Groq cloud su 13 data center; LPU 3 presentata da Nvidia.
+- Marvell 02/02/2026: acquisto di Celestial AI chiuso.
+- Next Platform/The Register via tollbit (stesse pagine dei link nel testo).

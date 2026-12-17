@@ -45,3 +45,22 @@ for riga in open(tab3, encoding="utf-8"):
     c = riga.strip().split(",")
     migliore = max(float(x) for x in c[1:5])
     print(f"parendi {c[0]}: {float(c[5]):.2f} / {migliore:.2f} = {float(c[5])/migliore:.2f}")
+
+# 5) Finestra in cui vinciamo contro TUTTI E DUE (giro 3 della revisione): sopra N_min battiamo Verilator, sotto N* l'emulatore.
+#    f_v = 9,27 kHz (miglior Verilator su lr10, PIANO-v4); r = quante volte andiamo più di Verilator (3 = traguardo senza
+#    banco; 2,3-1,25 con i banchi cocotb/UVM di testbench-clienti/STIMA.md). C_v = 377,45 s = metà dei 754,9 s misurati per
+#    DUE compilazioni Verilator (STIMATO); C_n = 2.202-2.711 s (Rocket a 64 core, sopra). Emulatore: coppie Palladium.
+#    N_min = (C_n - C_v) / (1/f_v - 1/f_noi), f_noi = r * f_v.  Ore = N / f_noi / 3600.
+f_v = 9270.0
+c_v = 754.9 / 2
+pall = [(18.0, 600_000.0), (12.0, 1_100_000.0), (8.0, 1_400_000.0), (18.0, 780_000.0), (13.0, 1_050_000.0)]
+for r in (3.0, 2.3, 2.0, 1.4, 1.25):
+    f_n = r * f_v
+    tmin = [((c_n - c_v) / (1/f_v - 1/f_n)) / f_n / 3600 for c_n in (2202.0, 2711.0)]
+    tmax = [max(0.0, (c_e*3600 - c_n) / (1/f_n - 1/f_e)) / f_n / 3600 for c_n in (2202.0, 2711.0) for c_e, f_e in pall]
+    print(f"finestra r={r}: battiamo Verilator sopra {min(tmin):.2f}-{max(tmin):.2f} h di corsa nostra, l'emulatore sotto {min(tmax):.1f}-{max(tmax):.1f} h")
+
+# 6) Conti piccoli citati nel testo (giro 3, B7): somme dei tempi del nostro flusso, rapporto 64 core / 1 core, bit per ciclo Positron.
+print("flusso 64 core:", 54 + 144 + 2004, "s e", 54 + 298.4 + 2359, "s")
+print("64 core / 1 core:", round(2004 / 168.1, 1), "-", round(2359 / 157.3, 1), "volte")
+print("Positron 16 Tbps a 2 GHz:", 16e12 / 2e9, "bit per ciclo")
