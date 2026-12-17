@@ -3,7 +3,7 @@
 # efficienza, proiezione su lr10, velocità e rapporto con Verilator, VCPL di lr10 dal lavoro per core (righe ops).
 # Uso: awk -f soglia.awk dati.txt
 $1 == "obiettivo_hz" { periodo = 1000000 / $2 }
-$1 == "lr10_x86"     { x86 = $2 }
+$1 == "lr10_x86"     { x86 = $2; split("250 250 375 375", cf2, " "); split("2 10 2 10", ct2, " ") }
 $1 == "ops"          { m++; onome[m] = $2; otot[m] = $3; omax[m] = $4; ovm[m] = $5; oalt[m] = $6; ovalt[m] = $7; osom[m] = $8 }
 $1 == "chip"         { n++; nome[n] = $2; cpf[n] = $3; vcpl[n] = $4; vx[n] = $5; vhz[n] = $6; fpga[n] = $7 }
 END {
@@ -49,6 +49,15 @@ END {
         printf "\n"
     }
     if (xop == 0) { print "ERRORE: manca la riga ops del 64 core"; exit 1 }
+    # R al carico per core di lr10: per ogni riga ops con più FPGA, lr10 con le stesse operazioni per core
+    for (q = 1; q <= m; q++) {
+        if (oalt[q] == 0) continue
+        for (i = 1; i <= n; i++) if (nome[i] == onome[q]) break
+        cc = cpf[i] * fpga[i]; pq = otot[q] / cc; nq = x86 / xop / (8 * pq)
+        r = sprintf("carico %s per core %.0f R %.2f/%.2f lr10 %.1f core/FPGA VCPL %.0f/%.0f", onome[q], pq, vcpl[i] * cc / otot[q], ovalt[q] * cc / otot[q], nq, vcpl[i] * cc / otot[q] * x86 / xop / (8 * nq), ovalt[q] * cc / otot[q] * x86 / xop / (8 * nq))
+        for (v = 1; v <= 4; v++) { am = cf2[v] * (periodo - ct2[v]); r = r sprintf(" | %d/%d %.2f/%.2f", cf2[v], ct2[v], am / vcpl[i], am / ovalt[q]) }
+        print r sprintf(" | MHz min %.0f/%.0f", vcpl[i] / (periodo - 2), ovalt[q] / (periodo - 2))
+    }
     split("250 250 375 375", cf, " "); split("2 10 2 10", ct, " "); split("256 266 320 398", cn, " ")
     for (u = 1; u <= 4; u++) {
         pc = x86 / xop / (8 * cn[u])

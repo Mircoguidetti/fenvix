@@ -14,13 +14,18 @@ memoria locale") e `NUMERI.md` §3 punto 1 (prerequisito della stima di lr10). M
   tl2axi4/count…count_2047`, che stanno in un'altra FPGA e arrivano come `x:` (una parola ciascuno a ogni Vcycle);
   li legge un albero di 2.047 `mux` (1.024 foglie) che sta nella FPGA 0 (letto nel FNX dai due revisori del giro 1).
 - **MISURATO:** le altre 7 FPGA non sono state misurate (la corsa si ferma alla prima FPGA che fallisce, come il
-  compilatore); la corsa k 96 non è stata fatta.
+  compilatore); la corsa k 96 non è stata fatta. **Superato il 17/12 sera dal codice del riparto (commit 9407c5b e
+  0534d2e):** 64 core F 8 k 80 compila, tutte e 8 le FPGA riparate in 1 giro (prima 2.273-2.606 registri, core 28
+  della FPGA 0 a 2.604 come sopra; dopo al più 1.894), VCPL 6.084 con e senza spostamento; k 96 compila, 7 FPGA su 8
+  riparate (la 3 non ne ha bisogno), VCPL 5.376 senza spostamento e 5.135 con (`risultati/t8-64core-k80-riparato.txt`,
+  `t8-64core-k80-sposta.txt`, `t8-64core-k96-senza-sposta.txt`, `t8-64core-k96-sposta.txt`).
 - **Dal contratto (ISA.md §2 passo 4, §5, §6):** l'host scrive ingressi e valori dello scambio fra FPGA nei
   **registri** prima del ciclo 0 di ogni Vcycle; lo stesso valore può andare in più posti (lista di (FPGA, core,
   registro)).
 - **Dal codice:** ingressi e costanti non fanno iperarchi nella divisione (`COMPILATORE.md`, riga 168; `dividi.py`),
   quindi KaHyPar non vede quanti ingressi legge un core.
-- **NON verificato:** che il piano A basti per questo caso (servono circa 5 sottoalberi da 128 nodi per togliere
+- **NON verificato** (scritto prima del codice; il piano A basta sul Rocket a k 80 e k 96, sopra; la vecchia corsa F = 4
+  k 256 non è rifatta; il modello C++ sulla corsa k 80 dà 300 cicli uguali all'interprete, `risultati/t8-64core-k80-cpp.txt`): che il piano A basti per questo caso (servono circa 5 sottoalberi da 128 nodi per togliere
   621 registri, stima di un revisore); che la causa sia la stessa nella vecchia corsa F = 4 k 256 (core 194, 3.082 registri, prima
   delle catene) e a k 96; lo dirà la prima corsa del codice nuovo.
 

@@ -4,6 +4,14 @@ Base: `PROGETTO-fase2.md` §T8 (piano già passato da plan-eng-review). Programm
 rifatto in `numeri/soglia.awk`, dati in `numeri/dati.txt`; uscita in `lab/rtl-fpga/fase2/risultati/soglia.txt`.
 
 ## Cosa ha verificato / cosa NON ha verificato
+- **Aggiornato il 17/12 sera (riparto dei registri, `REGISTRI.md`, commit 0534d2e):** il compilatore produce il
+  programma al carico per core di lr10. **R misurato a quel carico** (64 core su 8 FPGA, k dato): k 80 (2.298
+  operazioni per core, come lr10 a 266 core per FPGA) VCPL 6.084, **R 2,65**; k 96 (1.915, come lr10 a 320) VCPL 5.135,
+  **R 2,68** (MISURATO, `risultati/t8-64core-k80-sposta.txt`, `t8-64core-k96-sposta.txt`; conto in `soglia.py`,
+  rifatto in `soglia.awk`, `risultati/soglia.txt`, sezioni "R misurato al carico" e "carico"). Margine per lr10 a 250
+  MHz e t_x 2 µs: **1,40 a 266 core per FPGA e 1,65 a 320** (prima, stimati con R 4,08: 0,91 e 1,09). Superati: il
+  prerequisito "il compilatore non produce un programma a k 80" (`risultati/t8-64core-k80.txt`, oggi compila) e la
+  stima di lr10 con R a 718 operazioni per core, che resta scritta sotto come confronto.
 - **Aggiornato il 17/12 (sesto giro, sì di Mirco):** tutti i chip sono compilati con il compilatore di oggi, cioè con
   le catene di mux ad albero (T6 passo 1) e lo spostamento di alberi (voce C di `SPOSTA.md`). Le corse sono dei commit
   f7adf5b e precedenti, il PicoRV32 di 561ad72 (i Rocket a 1 FPGA rifatti con lo spostamento in `sposta-rocket-f1.txt`); fino a 561ad72 il
@@ -33,8 +41,11 @@ rifatto in `numeri/soglia.awk`, dati in `numeri/dati.txt`; uscita in `lab/rtl-fp
   in tutto / operazioni (§2): Rocket grande k 16, 32, 64 a 1 FPGA 1,50, 2,19, 3,47 (2.035, 1.018, 509 operazioni per
   core); Rocket piccolo k 8 e 32 a 1 FPGA 1,46 e 3,83 (1.560, 390); Rocket grande a 8 FPGA k 8 4,09 (2.083 × 64 /
   32.565, 509 per core); Rocket piccolo a 8 FPGA k 4 4,41 (1.721 × 32 / 12.477, 390 per core).
-- **NON verificato:** il VCPL di lr10 (non c'è il suo FNX-IR: si stima sotto); R al carico per core di lr10 (oggi il
-  compilatore non produce un programma a quel carico: corsa k 80, `risultati/t8-64core-k80.txt`, §2).
+- **NON verificato:** il VCPL di lr10 (non c'è il suo FNX-IR: si stima sotto, con R del 64 core misurato allo stesso
+  carico per core; R non è costante fra chip diversi); la velocità sulle FPGA vere (fase 3).
+- **MISURATO, programma giusto al carico di lr10:** il modello C++ con il programma della corsa k 80 (riparato) dà
+  per 300 cicli lo stesso stato dell'interprete della fase 1 a ogni ciclo (hash finale c43068a106cc65de, lo stesso
+  della corsa k 256; `risultati/t8-64core-k80-cpp.txt`).
 
 ## 1. Traguardo ricalcolato (STIMATO)
 Il traguardo si dice meglio in **VCPL**: lr10 arriva a 27,8 kHz se il suo VCPL è al più f × (35,96 µs − t_x):
@@ -61,7 +72,23 @@ programma nel repo.
   contro 5,28 ammessa con 398 core per FPGA, e contro 3,40 con i 256 di oggi (14% sopra). Ma l'efficienza dipende da quanti core si danno al chip: i Rocket piccolo e grande oggi usano il doppio
   dei core di prima (k 64 e 128 contro 32 e 64), quindi la loro efficienza sale (3,16 -> 5,09 e 2,92 -> 4,63) anche
   se il VCPL scende. Per questo il traguardo si guarda in VCPL.
-- **Il VCPL di lr10 non è noto (non c'è il suo FNX-IR); stima dal lavoro per core (STIMATO, `soglia.py`, rifatto in
+- **R misurato al carico di lr10 (17/12 sera, MISURATO il VCPL, STIMATO lr10; `risultati/soglia.txt`, sezione "R
+  misurato al carico").** A pari operazioni per core il VCPL stimato di lr10 è il VCPL misurato della corsa:
+
+  | corsa del 64 core, 8 FPGA | operazioni per core | lr10 con lo stesso carico | VCPL (MISURATO) | R | margine 250 MHz, 2 µs | con la FPGA lenta corretta | clock minimo, 2 µs |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | k 80 (640 core) | 2.298 | 265,7 core per FPGA | 6.084 | 2,65 | **1,40** | 1,65 (VCPL 5.151) | 179 MHz |
+  | k 96 (768 core) | 1.915 | 318,8 core per FPGA | 5.135 | 2,68 | **1,65** | 1,88 (VCPL 4.522) | 151 MHz |
+
+  **lr10 sta dentro il traguardo con margine anche nel caso prudente (266 core per FPGA, 250 MHz, t_x 2 µs), e anche
+  con t_x 10 µs (1,07 e 1,26).** R scende da 4,08 a 718 operazioni per core a 2,65-2,68 a 1.915-2.298 (fra k 96 e k 80 è piatto: 1%, dentro
+  la variazione di una divisione di KaHyPar), come era il segnale dei Rocket a 1 FPGA (sotto). Tutte e 8 le FPGA hanno avuto bisogno del riparto a k 80 (1 giro, 3-5 sottoalberi, al più 1.894 registri
+  dopo), 7 su 8 a k 96. Lo spostamento di alberi tiene un passo a k 96 (FPGA 3 da 5.376 a 5.135) e nessuno a k 80. La
+  FPGA 3 resta la più lenta (6.084 contro al più 5.151 delle altre a k 80, 5.135 contro 4.522 a k 96): è il margine
+  in più della colonna "corretta". Limiti: lr10 non è il 64 core (R non è costante fra chip; x86 per operazione del 64
+  core, 1,048); la riga "64core-F8" a 718 operazioni per core di quella sezione corrisponderebbe a 850 core per FPGA, che
+  non esistono: non conta.
+- **Stima di prima, con R a 718 operazioni per core (superata dalla misura qui sopra, tenuta per confronto).** Il VCPL di lr10 non è noto (non c'è il suo FNX-IR); stima dal lavoro per core (STIMATO, `soglia.py`, rifatto in
   `soglia.awk`, tabella in `risultati/soglia.txt`).** R = VCPL × core in tutto / operazioni del chip: PicoRV32 1,28,
   Rocket piccolo 6,32, grande 5,76, 64 core **4,08** (prima 5,84; sul 64 core le operazioni messe nelle FPGA, 1,077 volte
   quelle del chip: 78.674 copie fra FPGA, 1,053 volte, più 34.129 operazioni di catene e letture anticipate, e lo
@@ -89,25 +116,27 @@ programma nel repo.
   minimo di 276 MHz invece di 250; a 320 core ci siamo già. Le stime hanno la precisione della prima cifra (R non è
   costante). Il clock a 375 MHz **non è gratis**: la voce B della fase 2 è solo rifare il conto (`PIANO-v3.md`,
   "+1 g, 0 €"); il clock vero è la voce C della fase 3 (5 sintesi, 54,38 €, una spesa che chiede il sì di Mirco).
-  **Prerequisito misurato, prima di tutto questo:** al carico per core di lr10 il compilatore di oggi non produce un
-  programma. La corsa del 64 core con F = 8 e k 80 (640 core, 2.298 operazioni per core, come lr10 a 266 core per
+  **Prerequisito misurato, prima di tutto questo (risolto il 17/12 sera dal riparto dei registri: k 80 e k 96 compilano,
+  vedi sopra):** al carico per core di lr10 il compilatore di allora non produceva un programma. La corsa del 64 core con F = 8 e k 80 (640 core, 2.298 operazioni per core, come lr10 a 266 core per
   FPGA), con catene e spostamento, si ferma con `ErroreCalendario "core 28: 2604 registri, più di 2.048"`
   (`risultati/t8-64core-k80.txt`, MISURATO il 17/12). Il salvataggio dei registri in memoria locale è nel piano
   (`PROGETTO-fase2.md` T3 passo 5) ma non è scritto nel compilatore (`calendario.py` si ferma con l'errore; il passo che lo affronta è il riparto dei lettori di valori fissi, `REGISTRI.md` e `compilatore/registri.py`, 17/12). È lavoro
   della fase 2, non voce C; aggiunge letture e scritture in memoria, quindi può alzare R proprio al carico di lr10.
   Anche il tetto di 4.096 istruzioni per core (`compila.py` P_MAX) potrebbe non bastare a quel carico: due stime di
   revisori fatte prima delle catene non sono d'accordo (4.290-5.112 istruzioni sul core più carico a 256-266 core per
-  FPGA; 3.934-4.070 parole a 2.296 operazioni per core) e nessuna è misurata; lo dirà la corsa dopo il salvataggio.
-  **R a più operazioni per core: un segnale buono, non ancora valido per lr10.** R del 64 core è misurato con 718
+  FPGA; 3.934-4.070 parole a 2.296 operazioni per core) e nessuna era misurata; le corse k 80 e k 96 del 17/12 sera compilano, quindi nessun core supera 4.096 istruzioni
+  (`compila.py` si ferma con `ErroreCompila` sopra `P_MAX`).
+  **R a più operazioni per core: un segnale buono (confermato il 17/12 sera sul 64 core: R 2,65-2,68 a 1.915-2.298
+  operazioni per core).** R del 64 core è misurato con 718
   operazioni per core; lr10 ne avrebbe 1.908-2.296. Sui Rocket a 1 FPGA, con il compilatore di oggi, le corse con
   k 8-32 sul piccolo e 16-32 sul grande riescono e danno R molto più basso (MISURATO, VCPL dei k provati in `risultati/catene-mux.txt`; R =
   VCPL × k / operazioni): Rocket grande k 16, 2.035 operazioni per core, R 1,50; k 32, 1.018, R 2,19; Rocket piccolo
   k 8, 1.560, R 1,46. Se il 64 core seguisse lo stesso andamento, R a 2.298 operazioni per core (la corsa k 80, come lr10 a 266 core) starebbe sotto 3,70 e
   lr10 sarebbe dentro il traguardo anche a 266 core. Ma sono chip a 1 FPGA, senza scambi fra FPGA, e le loro corse non si
-  fermano sui registri mentre la corsa k 80 del 64 core sì. A pari operazioni per core 8 FPGA danno R più alto di 1
+  fermavano sui registri mentre la corsa k 80 del 64 core sì (prima del riparto). A pari operazioni per core 8 FPGA danno R più alto di 1
   FPGA (Rocket grande a 509 operazioni per core 4,09 contro 3,47; Rocket piccolo a 390, 4,41 contro 3,83: circa il 15-18%
   in più, `risultati/sposta-rocket-f8-k8.txt`, `sposta-rocket-piccolo-fx.txt`, `catene-mux.txt`), quindi il dato
-  non si trasferisce così com'è: lo misurerà la corsa k 80 dopo il salvataggio dei registri. Inoltre la stima usa 1,048 istruzioni x86 per
+  non si trasferiva così com'è: l'hanno misurato le corse k 80 e k 96 del 17/12 sera (sopra). Inoltre la stima usa 1,048 istruzioni x86 per
   operazione del 64 core (coerente con il suo R); con quella del Rocket grande (1,244) il VCPL di lr10 scenderebbe di
   circa il 16%.
 - **Come scendere ancora:** nel 64 core la FPGA 3 ha VCPL 2.927, le altre sette 2.521-2.734
@@ -123,10 +152,11 @@ programma nel repo.
   misurato).
 
 ## 3. Decisione sulla voce C (compilatore ottimizzato, MILP, +14 g, 0 €)
-La voce C della catena serve se il VCPL non arriva al traguardo. **Raccomandazione: non decidere adesso, misurare
-prima** ("deciso da Claude, da rivedere"). Oggi la stima dice "vicino al traguardo" (0,91-1,09 a 250 MHz con R di
+La voce C della catena serve se il VCPL non arriva al traguardo. Quello che segue fino all'esito è lo stato prima
+del 17/12 sera, tenuto com'era. **Raccomandazione: non decidere adesso, misurare
+prima** ("deciso da Claude, da rivedere"). Allora la stima diceva "vicino al traguardo" (0,91-1,09 a 250 MHz con R di
 oggi, 0,97-1,17 con la FPGA lenta corretta) e poggia su un R misurato a 718 operazioni per core, mentre lr10 ne avrebbe 1.908-2.296 e a quel carico il
-compilatore non produce ancora un programma. Ordine dei lavori, tutti gratis:
+compilatore non produceva ancora un programma. Ordine dei lavori, tutti gratis:
 1. **salvataggio dei registri in memoria** (T3 passo 5 del piano, non ancora scritto: è lavoro della fase 2);
 2. **corse del 64 core al carico di lr10** (k esplicito, accettato da `compila_fpga`): F = 8 con k 80 (2.298
    operazioni per core, come lr10 a 266 core per FPGA) e k 96 (1.915, come a 320): danno R misurato al carico vero;
@@ -134,13 +164,23 @@ compilatore non produce ancora un programma. Ordine dei lavori, tutti gratis:
 Poi si decide con R misurato. Fra le due voci che restano, la C della fase 2 (0 €, +14 g) viene prima del clock a
 375 MHz della fase 3 (54,38 €): regola del progetto "si parte gratis".
 
+**Esito delle soglie con R misurato (17/12 sera, *deciso da Claude, da rivedere*):** il punto 1 è stato
+sostituito dal riparto dei registri (piano A di `REGISTRI.md`, che spiega perché il salvataggio in memoria non basta:
+è la voce E della sua catena e non serve); punto 2 fatto (corse k 80 e k 96); punto 3 non fatto (la soglia 1 si
+controlla quindi senza, con il R di oggi, che è il caso peggiore); R misurato 2,65 a 266 core per FPGA e 2,68 a 320, sotto la
+soglia 1 (3,70 e 4,45) con margine: **la voce C della fase 2 non si pianifica**; la soglia 3 non scatta (le corse
+compilano: nessun core oltre 2.048 registri né oltre 4.096 istruzioni). Resta la soglia 4 (t_x e clock misurati in
+fase 3a e 3). L'esito vale se i programmi riparati sono giusti: le prove del riparto lo controllano sui circuiti di
+prova (modello contro interprete) e il modello C++ sulla corsa k 80 dà 300 cicli uguali all'interprete
+(`risultati/t8-64core-k80-cpp.txt`, MISURATO). Il punto 3 (FPGA lenta) non serve al traguardo: dà margine in più (colonna "corretta").
+
 **Soglie** (R massimo da `risultati/soglia.txt`, alla riga dei core per FPGA che si potranno usare, 266 finché la
 memoria di lr10 non è nota):
-1. R misurato al punto 2, dopo i punti 1 e 3, sopra **3,70** (oggi, a 718 operazioni per core, 4,08) (266 core, 250 MHz, 2 µs) o **4,45** (320) → si
+1. R misurato al punto 2, dopo i punti 1 e 3, sopra **3,70** (prima del 17/12 sera, a 718 operazioni per core, 4,08; misurato al carico 2,65-2,68) (266 core, 250 MHz, 2 µs) o **4,45** (320) → si
    pianifica la voce C della fase 2, prima di qualsiasi spesa della fase 3;
 2. R sopra **5,55** (266, 375 MHz, 2 µs) o **6,67** (320) → la C da sola potrebbe non bastare nemmeno con il clock a
    375 MHz: si scrive a Mirco con i numeri (decisione grande, voci D ed E della catena);
-3. le corse del punto 2 non si compilano nemmeno con il salvataggio dei registri (oggi, senza salvataggio, k 80 si
+3. le corse del punto 2 non si compilano nemmeno con il salvataggio dei registri (prima del 17/12 sera, senza riparto, k 80 si
    ferma sui registri, `risultati/t8-64core-k80.txt`; poi può fermarsi su `P_MAX` di 4.096 istruzioni) → prima si
    corregge il compilatore (piano v1), poi si rifà il conto;
 4. in fase 3a (t_x) e in fase 3 (clock) i valori misurati si mettono in `soglia.py` con R misurato; se il VCPL

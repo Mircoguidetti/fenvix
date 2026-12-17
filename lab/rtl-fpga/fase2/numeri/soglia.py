@@ -112,6 +112,7 @@ def lavoro_per_core(voci, chip, ops, periodo, x86):
     if 'x86_op' not in locals():
         raise SystemExit('serve una riga ops con più FPGA (il 64 core) in dati.txt')
     op_lr10 = x86 / x86_op
+    al_carico(chip, ops, op_lr10, periodo)
     print(f'  lr10: {op_lr10:.0f} operazioni (STIMATO). VCPL di lr10 con R di oggi {r_oggi:.2f} e con la FPGA lenta '
           f'corretta {r_fix:.2f}, contro il VCPL ammesso:')
     casi = [(250, 2), (250, 10), (375, 2), (375, 10)]
@@ -124,6 +125,26 @@ def lavoro_per_core(voci, chip, ops, periodo, x86):
         print(f'      R massimo per stare nel caso: ' + ', '.join(f'{f}/{t} {f * (periodo - t) / pc:.2f}' for f, t in casi)
               + f'; t_x massimo a 250 MHz {periodo - v1 / 250:.2f} µs (oggi), {periodo - v2 / 250:.2f} µs (corretta); '
               f'clock minimo con t_x 2 µs {v1 / (periodo - 2):.0f} MHz (oggi), {v2 / (periodo - 2):.0f} MHz (corretta)')
+
+def al_carico(chip, ops, op_lr10, periodo):
+    """R misurato al carico per core di lr10 (REGISTRI.md, corse k 80 e k 96 del 64 core): a pari operazioni per core
+    il VCPL stimato di lr10 è R x operazioni per core, cioè il VCPL misurato della corsa; i core per FPGA di lr10 con
+    quel carico sono operazioni di lr10 / (8 x operazioni per core della corsa)."""
+    print('R misurato al carico per core di lr10 (corse del 64 core su 8 FPGA con k dato; MISURATO il VCPL, STIMATO lr10):')
+    for c in chip:
+        o = ops.get(c['nome'])
+        if not o or not o['altre']:
+            continue
+        core = c['core_fpga'] * c['fpga']
+        pc = o['tot'] / core
+        n = op_lr10 / (FPGA * pc)
+        r, rf = c['vcpl'] * core / o['tot'], o['vcpl_altre'] * core / o['tot']
+        print(f'  {c["nome"]}: {pc:.0f} operazioni per core, R {r:.2f} (FPGA lenta corretta {rf:.2f}); lr10 a '
+              f'{n:.1f} core per FPGA: VCPL {r * op_lr10 / (FPGA * n):.0f} / {rf * op_lr10 / (FPGA * n):.0f}; margini ' +
+              ', '.join(f'{f}/{t} {f * (periodo - t) / c["vcpl"]:.2f}/{f * (periodo - t) / o["vcpl_altre"]:.2f}'
+                        for f, t in ((250, 2), (250, 10), (375, 2), (375, 10))) +
+              f'; clock minimo con t_x 2 µs {c["vcpl"] / (periodo - 2):.0f}/{o["vcpl_altre"] / (periodo - 2):.0f} MHz')
+
 
 if __name__ == '__main__':
     main()

@@ -30,6 +30,16 @@ chip misurati: efficienza = core in tutto x VCPL / x86 di Verilator (dai numeri 
     250 MHz: 170.6 kHz (STIMATO), Verilator su questa macchina 170.0 kHz (MISURATO): 1.00 volte
     375 MHz: 256.0 kHz (STIMATO), Verilator su questa macchina 170.0 kHz (MISURATO): 1.51 volte
     500 MHz: 341.3 kHz (STIMATO), Verilator su questa macchina 170.0 kHz (MISURATO): 2.01 volte
+  64core-F8-k80: 80 core per FPGA x 8 FPGA = 640 core, VCPL 6084, x86 1541605: efficienza 2.53
+    proiezione su lr10 (STIMATO): VCPL 6314 con 2048 core, 4062 con 3184 core
+    250 MHz: t_x 0 µs 41.1 kHz, t_x 2 µs 38.0 kHz, t_x 5 µs 34.1 kHz, t_x 10 µs 29.1 kHz (STIMATO); Verilator su questa macchina 0.70 kHz (MISURATO): 58.5-41.4 volte
+    375 MHz: t_x 0 µs 61.6 kHz, t_x 2 µs 54.9 kHz, t_x 5 µs 47.1 kHz, t_x 10 µs 38.1 kHz (STIMATO); Verilator su questa macchina 0.70 kHz (MISURATO): 87.7-54.2 volte
+    500 MHz: t_x 0 µs 82.2 kHz, t_x 2 µs 70.6 kHz, t_x 5 µs 58.2 kHz, t_x 10 µs 45.1 kHz (STIMATO); Verilator su questa macchina 0.70 kHz (MISURATO): 116.9-64.2 volte
+  64core-F8-k96: 96 core per FPGA x 8 FPGA = 768 core, VCPL 5135, x86 1541605: efficienza 2.56
+    proiezione su lr10 (STIMATO): VCPL 6395 con 2048 core, 4114 con 3184 core
+    250 MHz: t_x 0 µs 48.7 kHz, t_x 2 µs 44.4 kHz, t_x 5 µs 39.2 kHz, t_x 10 µs 32.7 kHz (STIMATO); Verilator su questa macchina 0.70 kHz (MISURATO): 69.3-46.6 volte
+    375 MHz: t_x 0 µs 73.0 kHz, t_x 2 µs 63.7 kHz, t_x 5 µs 53.5 kHz, t_x 10 µs 42.2 kHz (STIMATO); Verilator su questa macchina 0.70 kHz (MISURATO): 103.9-60.0 volte
+    500 MHz: t_x 0 µs 97.4 kHz, t_x 2 µs 81.5 kHz, t_x 5 µs 65.5 kHz, t_x 10 µs 49.3 kHz (STIMATO); Verilator su questa macchina 0.70 kHz (MISURATO): 138.5-70.2 volte
   64core-F8: 256 core per FPGA x 8 FPGA = 2048 core, VCPL 2927, x86 1541605: efficienza 3.89
     proiezione su lr10 (STIMATO): VCPL 9721 con 2048 core, 6253 con 3184 core
     250 MHz: t_x 0 µs 85.4 kHz, t_x 2 µs 73.0 kHz, t_x 5 µs 59.9 kHz, t_x 10 µs 46.1 kHz (STIMATO); Verilator su questa macchina 0.70 kHz (MISURATO): 121.5-65.5 volte
@@ -39,9 +49,19 @@ VCPL di lr10 dal lavoro per core (STIMATO): R = VCPL x core in tutto / operazion
   pico: 1987 operazioni / 4 core = 497 per core, VCPL 635: R 1.28
   piccolo: 12477 operazioni / 64 core = 195 per core, VCPL 1232: R 6.32
   grande: 32565 operazioni / 128 core = 254 per core, VCPL 1465: R 5.76
+  64core-F8-k80: 1470854 operazioni / 640 core = 2298 per core, VCPL 6084: R 2.65
+    se la FPGA più carica scendesse al VCPL più alto delle altre (5151): R 2.24, efficienza 2.14
+    x86 per operazione 1.048; lr10 / 64 core in x86 per ciclo 3.32; operazioni nelle FPGA (copie, catene e letture anticipate) 1.0767 volte il chip, FPGA più carica 1.0282 volte la media
+  64core-F8-k96: 1470854 operazioni / 768 core = 1915 per core, VCPL 5135: R 2.68
+    se la FPGA più carica scendesse al VCPL più alto delle altre (4522): R 2.36, efficienza 2.25
+    x86 per operazione 1.048; lr10 / 64 core in x86 per ciclo 3.32; operazioni nelle FPGA (copie, catene e letture anticipate) 1.0767 volte il chip, FPGA più carica 1.0282 volte la media
   64core-F8: 1470854 operazioni / 2048 core = 718 per core, VCPL 2927: R 4.08
     se la FPGA più carica scendesse al VCPL più alto delle altre (2734): R 3.81, efficienza 3.63
     x86 per operazione 1.048; lr10 / 64 core in x86 per ciclo 3.32; operazioni nelle FPGA (copie, catene e letture anticipate) 1.0767 volte il chip, FPGA più carica 1.0282 volte la media
+R misurato al carico per core di lr10 (corse del 64 core su 8 FPGA con k dato; MISURATO il VCPL, STIMATO lr10):
+  64core-F8-k80: 2298 operazioni per core, R 2.65 (FPGA lenta corretta 2.24); lr10 a 265.7 core per FPGA: VCPL 6084 / 5151; margini 250/2 1.40/1.65, 250/10 1.07/1.26, 375/2 2.09/2.47, 375/10 1.60/1.89; clock minimo con t_x 2 µs 179/152 MHz
+  64core-F8-k96: 1915 operazioni per core, R 2.68 (FPGA lenta corretta 2.36); lr10 a 318.8 core per FPGA: VCPL 5135 / 4522; margini 250/2 1.65/1.88, 250/10 1.26/1.44, 375/2 2.48/2.82, 375/10 1.90/2.15; clock minimo con t_x 2 µs 151/133 MHz
+  64core-F8: 718 operazioni per core, R 4.08 (FPGA lenta corretta 3.81); lr10 a 850.2 core per FPGA: VCPL 2927 / 2734; margini 250/2 2.90/3.11, 250/10 2.22/2.37, 375/2 4.35/4.66, 375/10 3.33/3.56; clock minimo con t_x 2 µs 86/81 MHz
   lr10: 4885021 operazioni (STIMATO). VCPL di lr10 con R di oggi 4.08 e con la FPGA lenta corretta 3.81, contro il VCPL ammesso:
     core/FPGA  per core  VCPL oggi  VCPL corretta | 250/2: ammesso, margini  250/10: ammesso, margini  375/2: ammesso, margini  375/10: ammesso, margini
           256      2385       9721           9080 | 8490, 0.87/0.93  6490, 0.67/0.71  12734, 1.31/1.40  9734, 1.00/1.07
@@ -66,11 +86,18 @@ piano v2 contro questo conto (398, 250 MHz): 4.81/5.28 4.61/4.81 4.22/4.04; pend
 pico core 4 efficienza 1.48 lr10 VCPL 3709 (2048) 2386 (3184) | 250 MHz 393.7 kHz 0.06x | 375 MHz 590.6 kHz 0.09x | 500 MHz 787.4 kHz 0.12x
 piccolo core 64 efficienza 5.09 lr10 VCPL 12731 (2048) 8189 (3184) | 250 MHz 202.9 kHz 0.43x | 375 MHz 304.4 kHz 0.65x | 500 MHz 405.8 kHz 0.86x
 grande core 128 efficienza 4.63 lr10 VCPL 11572 (2048) 7443 (3184) | 250 MHz 170.6 kHz 1.00x | 375 MHz 256.0 kHz 1.51x | 500 MHz 341.3 kHz 2.01x
+64core-F8-k80 core 640 efficienza 2.53 lr10 VCPL 6314 (2048) 4062 (3184) | 250/0 41.1 kHz | 250/2 38.0 kHz | 250/5 34.1 kHz | 250/10 29.1 kHz (58.5-41.4x) | 375/0 61.6 kHz | 375/2 54.9 kHz | 375/5 47.1 kHz | 375/10 38.1 kHz (87.7-54.2x) | 500/0 82.2 kHz | 500/2 70.6 kHz | 500/5 58.2 kHz | 500/10 45.1 kHz (116.9-64.2x)
+64core-F8-k96 core 768 efficienza 2.56 lr10 VCPL 6395 (2048) 4114 (3184) | 250/0 48.7 kHz | 250/2 44.4 kHz | 250/5 39.2 kHz | 250/10 32.7 kHz (69.3-46.6x) | 375/0 73.0 kHz | 375/2 63.7 kHz | 375/5 53.5 kHz | 375/10 42.2 kHz (103.9-60.0x) | 500/0 97.4 kHz | 500/2 81.5 kHz | 500/5 65.5 kHz | 500/10 49.3 kHz (138.5-70.2x)
 64core-F8 core 2048 efficienza 3.89 lr10 VCPL 9721 (2048) 6253 (3184) | 250/0 85.4 kHz | 250/2 73.0 kHz | 250/5 59.9 kHz | 250/10 46.1 kHz (121.5-65.5x) | 375/0 128.1 kHz | 375/2 102.0 kHz | 375/5 78.1 kHz | 375/10 56.2 kHz (182.2-79.9x) | 500/0 170.8 kHz | 500/2 127.3 kHz | 500/5 92.1 kHz | 500/10 63.1 kHz (243.0-89.7x)
 lavoro pico per core 497 R 1.28
 lavoro piccolo per core 195 R 6.32
 lavoro grande per core 254 R 5.76
+lavoro 64core-F8-k80 per core 2298 R 2.65 | corretta R 2.24 efficienza 2.14 | x86/op 1.048 lr10/64core 3.32 ops nelle FPGA 1.0767 carico 1.0282
+lavoro 64core-F8-k96 per core 1915 R 2.68 | corretta R 2.36 efficienza 2.25 | x86/op 1.048 lr10/64core 3.32 ops nelle FPGA 1.0767 carico 1.0282
 lavoro 64core-F8 per core 718 R 4.08 | corretta R 3.81 efficienza 3.63 | x86/op 1.048 lr10/64core 3.32 ops nelle FPGA 1.0767 carico 1.0282
+carico 64core-F8-k80 per core 2298 R 2.65/2.24 lr10 265.7 core/FPGA VCPL 6084/5151 | 250/2 1.40/1.65 | 250/10 1.07/1.26 | 375/2 2.09/2.47 | 375/10 1.60/1.89 | MHz min 179/152
+carico 64core-F8-k96 per core 1915 R 2.68/2.36 lr10 318.8 core/FPGA VCPL 5135/4522 | 250/2 1.65/1.88 | 250/10 1.26/1.44 | 375/2 2.48/2.82 | 375/10 1.90/2.15 | MHz min 151/133
+carico 64core-F8 per core 718 R 4.08/3.81 lr10 850.2 core/FPGA VCPL 2927/2734 | 250/2 2.90/3.11 | 250/10 2.22/2.37 | 375/2 4.35/4.66 | 375/10 3.33/3.56 | MHz min 86/81
 lr10 256 core/FPGA per core 2385 VCPL 9721 / 9080 | 250/2 8490 0.87/0.93 Rmax 3.56 | 250/10 6490 0.67/0.71 Rmax 2.72 | 375/2 12734 1.31/1.40 Rmax 5.34 | 375/10 9734 1.00/1.07 Rmax 4.08 | t_x max -2.93/-0.36 | MHz min 286/267
 lr10 266 core/FPGA per core 2296 VCPL 9356 / 8739 | 250/2 8490 0.91/0.97 Rmax 3.70 | 250/10 6490 0.69/0.74 Rmax 2.83 | 375/2 12734 1.36/1.46 Rmax 5.55 | 375/10 9734 1.04/1.11 Rmax 4.24 | t_x max -1.46/1.00 | MHz min 276/257
 lr10 320 core/FPGA per core 1908 VCPL 7777 / 7264 | 250/2 8490 1.09/1.17 Rmax 4.45 | 250/10 6490 0.83/0.89 Rmax 3.40 | 375/2 12734 1.64/1.75 Rmax 6.67 | 375/10 9734 1.25/1.34 Rmax 5.10 | t_x max 4.85/6.90 | MHz min 229/214

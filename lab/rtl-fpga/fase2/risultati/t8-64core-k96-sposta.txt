@@ -1,0 +1,5 @@
+# 17/12/2026, commit 0534d2e (riparto dei registri); comando (da fase2/, ulimit -v 13000000):
+# /home/claude/strumenti/venv/bin/python analisi/misura_fra_fpga.py /tmp/c0/64/rocket.fnx 8 --k 96
+# riparto dei registri per FPGA: (giri, candidati, istruzioni spostate, prima {core: registri}, dopo = registri max)
+# /tmp/c0/64/rocket.fnx (sha cc58e7341675cf68)
+F=8, alfa 1.0: k 96, VCPL 5135 (per FPGA [3909, 3829, 3794, 5135, 3873, 3832, 4522, 3833]); operazioni 1470854, con le letture anticipate 1504983 (258 letture anticipate su 1457); per FPGA [202818, 198228, 189641, 203541, 202711, 197639, 197850, 191229], totale 1583657 = 1.077 x il chip; vertice più grande 57056; km1 113539; divisione kahypar; parole scambiate 34865, coppia più carica [((3, 6), 2545)]; spostate [(3, 5376, 5135, True)]; riparto dei registri {0: (1, 5, 635, {16: 2586}, 1874), 1: (1, 4, 508, {19: 2391}, 1809), 2: (1, 4, 508, {86: 2457}, 1875), 4: (1, 4, 508, {98: 2437}, 1855), 5: (1, 4, 508, {42: 2395}, 1813), 6: (1, 5, 635, {64: 2519}, 1807), 7: (1, 4, 508, {99: 2411}, 1829)}; tempi {anticipa: 48 s, dividi: 596 s, compila: 685 s}; in tutto 1331 s, picco 6056 MiB

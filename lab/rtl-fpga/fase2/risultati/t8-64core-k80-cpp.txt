@@ -1,0 +1,6 @@
+# /tmp/c0/64/rocket.fnx (sha cc58e7341675cf68), comando: cd modello && ulimit -v 13000000 && prova_rocket_cpp.py /tmp/c0/64/rocket.fnx --F 8 --k 80 --cicli 300 --cicli-rif 2 (commit 0534d2e, riparto dei registri, spostamento di serie), 17/12
+compilazione: F = 8, k = 80, VCPL 6084 (per FPGA [4470, 3780, 3981, 6084, 3830, 3829, 5151, 3969]), letture anticipate 258 su 1457, operazioni 1470854 -> 1504983, per FPGA [202818, 198228, 189641, 203541, 202711, 197639, 197850, 191229] (copie 78674), parole scambiate 34865, 1259.3 s
+2 Vcycle uguali fra modello_rif e modello C++ (stato per nome a ogni Vcycle); modello_rif 0.1 Vcycle/s, modello C++ da Python (ctypes, stato per nome a ogni Vcycle) 1.0 Vcycle/s (MISURATO)
+corri: 300 Vcycle in 50.253 s (6.0 Vcycle/s), VCPL 6084, 640 core, 2168135 istruzioni per Vcycle
+senza hash: corri: 300 Vcycle in 31.086 s (9.7 Vcycle/s), VCPL 6084, 640 core, 2168135 istruzioni per Vcycle
+300 cicli: stato per nome del modello C++ (corri) uguale all'interprete della fase 1 a ogni ciclo (sha256 di uscite, registri e memorie), hash finale c43068a106cc65de; corri 56.7 s compresa la lettura, interprete con l'hash 146.3 s (MISURATO)
