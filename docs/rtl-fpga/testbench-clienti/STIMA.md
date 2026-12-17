@@ -23,7 +23,7 @@ come le aziende di chip scrivono i test di verifica.
    prerequisito che non è in questa stima: il motore oggi ha un solo clock, e molti chip dei clienti ne hanno di più.
 4. **Velocità (STIMATO, `velocita.py`): se il banco del cliente tocca il chip a ogni ciclo, il 3× su lr10 scende a
    1,25-2,3× con cocotb (1,4-1,5× con il banco misurato da coreblocks) e a 1,4-2,1× con UVM** (intervalli su tutti i
-   viaggi host-FPGA, da 0 a 10 µs). Se il banco interviene ogni 100 cicli o più (un test lungo che fa partire
+   viaggi host-FPGA, da 0 a 10 µs; esclusi i banchi che danno solo il clock: 2,2-2,8×). Se il banco interviene ogni 100 cicli o più (un test lungo che fa partire
    un sistema operativo e guarda solo la seriale), il 3× resta (2,9-3,0×). Serve un comando nel motore "corri N cicli o
    finché questo segnale cambia".
 
@@ -258,10 +258,16 @@ fase 5b facoltativa con i numeri della fase 4 in mano. Decisione di Mirco.
 - Giro 5: gstack `review` completa (`gstack/05-review-correzioni-giro5.md`): PULITO, 0 critici, 0 alti, 0 medi, 1 basso
   (una riga del §1 diceva ancora "prototipi su FPGA"). Revisore esterno giro 5: PULITO (0 critici, 0 alti, 0 medi; 2
   bassi: intervalli di velocità del riassunto presi con criteri diversi, ora tutti su viaggi 0-10 µs; 35,96 µs è in
-  PIANO-v3 e NUMERI.md, non in PIANO-v4). Corretti tutti e tre nel testo, nessun numero cambia.
-- **Esito: 5 giri; giri 2, 3, 4 e 5 puliti sia per gstack sia per il revisore esterno. Rilievi per giro (critici / alti /
-  medi / bassi), gstack + revisore: giro 1 0/5/8/7, giro 2 0/1/6/8, giro 3 0/0/1/4, giro 4 0/0/0/3, giro 5 0/0/0/3.**
-  La rilettura dei tre bassi del giro 5: sotto.
+  PIANO-v3 e NUMERI.md, non in PIANO-v4). Corretti tutti e tre nel testo; nel riassunto cocotb passa da 1,3-2,3× a
+  1,25-2,3× (il minimo della tabella con viaggio 10 µs), la tabella non cambia.
+- **Esito: 6 giri; giri 3, 4, 5 e 6 puliti sia per gstack sia per il revisore esterno; giro 2 pulito per il revisore
+  esterno, non per gstack (1 alto). Rilievi per giro (critici / alti /
+  medi / bassi), gstack + revisore: giro 1 0/5/8/7, giro 2 0/1/6/8, giro 3 0/0/1/4, giro 4 0/0/0/3, giro 5 0/0/0/3, giro 6 0/0/2/3.**
+- Giro 6 (rilettura dei bassi del giro 5): gstack `review` (`gstack/06-review-rilettura-finale.md`): PULITO, 1 medio
+  (questa riga di esito diceva "giro 2 pulito per tutti e due"), 1 basso ("nessun numero cambia" non era vero per il
+  riassunto). Revisore esterno giro 6: PULITO, 1 medio (lo stesso), 2 bassi (lo stesso rimando "sotto" senza seguito;
+  lo scenario "solo clock" fuori dall'intervallo cocotb del riassunto, ora detto). Corretti tutti: sono frasi di questa
+  cronologia e una mezza riga del riassunto; la rilettura è il giro 7.
 
 ## Fonti
 - Annunci: link per riga in `lab/rtl-fpga/testbench-clienti/aziende.csv` (letti il 17/12/2026).
