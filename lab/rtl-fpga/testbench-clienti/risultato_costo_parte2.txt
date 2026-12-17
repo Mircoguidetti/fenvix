@@ -1,0 +1,2 @@
+parte2_sintesi_1_eur,14.50,tetto_con_la_voce_eur,3832.66
+parte2_sintesi_2_eur,29.00,tetto_con_la_voce_eur,3847.16

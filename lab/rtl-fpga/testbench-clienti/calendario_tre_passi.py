@@ -24,4 +24,4 @@ for nome, (a, b) in critici.items():
     print(f"critico: {nome} | {a}-{b} h")
 print(f"critici totale | {ta}-{tb} h | 8 h/g: {ta/8:.2f}-{tb/8:.2f} g | ritmo fase 2: {ta*RITMO:.2f}-{tb*RITMO:.2f} g (al massimo, se nessuno sta in un margine)")
 a, b = 6, 10
-print(f"parte 1 oltre i 3 g di margine di F4.1 | 8 h/g: {max(0,a/8-MARGINE_F41):.2f}-{max(0,b/8-MARGINE_F41):.2f} g | ritmo fase 2: {max(0,a*RITMO-MARGINE_F41):.2f}-{max(0,b*RITMO-MARGINE_F41):.2f} g")
+print(f"parte 1 oltre i 3 g prima di spostare F4.2 (la fine si sposta solo oltre 10 g) | 8 h/g: {max(0,a/8-MARGINE_F41):.2f}-{max(0,b/8-MARGINE_F41):.2f} g | ritmo fase 2: {max(0,a*RITMO-MARGINE_F41):.2f}-{max(0,b*RITMO-MARGINE_F41):.2f} g")

@@ -391,7 +391,7 @@ con l'ISA v1 l'host consegna gli `XSEND` e scrive gli ingressi fra ogni Vcycle (
 
 | Lavoro | Stima | Motivo |
 | --- | --- | --- |
-| Regola nell'ISA: con il giro di N Vcycle gli ingressi restano quelli dell'ultimo ciclo scritto (oggi "un ingresso non scritto per un ciclo è un errore", ISA §6); la fermata su un segnale | 2-3 h di lavoro | il cambio lo fa il padrone dell'ISA (la fase 2 finché è aperta, regola dei contratti della sezione 5), su richiesta: chi fa la fase 3 non tocca l'ISA né il modello della fase 2 |
+| Regola nell'ISA: con il giro di N Vcycle gli ingressi restano quelli dell'ultimo ciclo scritto (oggi "un ingresso non scritto per un ciclo è un errore", ISA §6); la fermata su un segnale | 2-3 h di lavoro | il cambio lo fa il padrone dell'ISA (la fase 2 finché è aperta, regola dei contratti della sezione 5), su richiesta: chi fa la fase 3 non tocca l'ISA né il modello della fase 2. Il cambio alza la versione (v1.1, sezione 5); nel piano "ISA v2" resta il nome dell'ISA dello scambio sovrapposto, che quando arriva prende il numero dopo |
 | Parte 1: giro nel runtime host in C, con prove (N cicli uguali a N Vcycle chiamati uno alla volta; fermata al ciclo giusto; segnale che non cambia mai; N = 0 e N = 1; segnale che cambia al primo ciclo; segnale letto dal padrone e non da una copia; segnale di più parole; fuori dal giro un ingresso non scritto resta un errore; non regressione: stessi hash dei 3 chip con il giro spento) | 6-10 h di lavoro, il resto da stimare con la CL | dentro il runtime host della fase 4; quanto costa la parte che parla con la CL si sa quando la CL è fissata |
 | Parte 2: contatore e confronto nel core RTL, stesse prove su 1 FPGA; la stessa logica nel modello C++ la scrive il padrone del modello su richiesta, con un'opzione spenta per difetto: la fase 2 finché è aperta; se la parte 2 arriva dopo (piano B qui sotto), il lavoro dello scambio sovrapposto, che dopo la fase 2 cambia il modello con la stessa regola; se anche quel lavoro ha chiuso (giorno 53), la fase 3 stessa, con la stessa opzione spenta e avvisando i thread aperti, come eccezione dichiarata alla regola delle cartelle | 6-10 h di lavoro | logica piccola, dentro il "Core in RTL provato con Verilator", 0 €; passa nelle 30 sintesi già in piano |
 | Con lo scambio sovrapposto (ISA v2, due cicli in volo): la fermata arriva al ciclo k+1; il runtime deve tornare al ciclo k (o dirlo al banco) | da stimare con l'ISA v2 | senza questa regola il banco vedrebbe un ciclo in più senza errore |
@@ -399,7 +399,7 @@ con l'ISA v1 l'host consegna gli `XSEND` e scrive gli ingressi fra ogni Vcycle (
 **Piano B:** se la parte 2 non entra nel core (tempi della sintesi o spazio), su 8 FPGA non cambia niente (il giro è
 già nella parte 1); su 1 FPGA il giro passa dall'host a ogni ciclo, senza Python (velocità per 1 FPGA non stimata).
 Se la parte 2 va aggiunta dopo le sintesi della fase 3: 1-2 sintesi sue, 14,50-29 € (72,51 € per 5 sintesi, come
-sopra), da chiedere a Mirco. Con la stima (441,67 € contro 713,80 € di tetto) sta nel tetto della fase 3; nel caso peggiore su cui è fatto il tetto no (+31,90 € oltre, revisione gstack giro 3): allora è una voce della riserva con il suo sì (sezione 9, voce 7). Non è ancora sommata nella tabella della sezione 7: con tutte le voci usate il tetto bloccato salirebbe da 3.818,16 € a 3.850,06 €.
+sopra), da chiedere a Mirco. Con la stima (441,67 € contro 713,80 € di tetto) sta nel tetto della fase 3; nel caso peggiore su cui è fatto il tetto no: allora è una voce della riserva con il suo sì (sezione 9, voce 7), contata come le altre voci della riserva (16 h a sintesi, senza il +10%). Non è ancora sommata nella tabella della sezione 7: con questa voce il tetto bloccato sale da 3.818,16 € a 3.847,16 € (STIMATO, `lab/rtl-fpga/testbench-clienti/costo_parte2.py`, rifatto in awk). Restano fuori dal tetto, e si chiedono a parte, anche le prove su FPGA della fase 5b e le ore in più di C6.
 
 ### Fase 4. 8 FPGA e SoC grande: il numero vero (29,5 giorni)
 
@@ -459,8 +459,8 @@ letti, MISURATO in `STIMA.md` §1).
 **Ordine nel thread della fase 5** (un lavoro alla volta): G0 all'inizio, dopo l'installazione (dice subito se la
 strada regge); G1-K2 dopo le primitive e i riscv-tests sul modello, prima della prova finale; C6 dentro la prova
 finale. Calendario non ricalcolato (STIMATO, `lab/rtl-fpga/testbench-clienti/calendario_tre_passi.py`, rifatto in
-awk con lo stesso risultato): G0-K2 (42-67 h) e la parte 1 nel runtime host (6-10 h, F4.1 ha 3 g di margine e la
-fase 5 la aspetta) usano il margine della fase 5: con 8 h al giorno sono 6-9,6 giorni e stanno nei 13,5 giorni, che
+awk con lo stesso risultato): G0-K2 (42-67 h) e la parte 1 nel runtime host (6-10 h; F4.1 ha 3 g prima di spostare F4.2 e 10 g prima di
+spostare la fine, e la fase 5 la aspetta) usano il margine della fase 5: con 8 h al giorno sono 6-9,6 giorni e stanno nei 13,5 giorni, che
 scendono a 3,9-7,5 giorni (sezione 4 non aggiornata); con il ritmo della fase 2 (66 h per 33,5 giorni del piano)
 sarebbero 24-39 giorni e sposterebbero la fine. Sul cammino critico stanno invece regola ISA (2-3 h), parte 2 (6-10 h,
 F3.1 ha 0,5 g di margine) e C6 (10-20 h, dentro F5.3): 18-33 h, cioè fino a 2,25-4,1 giorni in più sulla fine del

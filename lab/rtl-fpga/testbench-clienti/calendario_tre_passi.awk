@@ -7,5 +7,5 @@ $1=="critico" { printf "critico: %s | %d-%d h\n", $2, $3, $4; a+=$3; b+=$4 }
 $1=="oltre"   { o=1; oa=$3; ob=$4 }
 END {
   printf "critici totale | %d-%d h | 8 h/g: %.2f-%.2f g | ritmo fase 2: %.2f-%.2f g (al massimo, se nessuno sta in un margine)\n", a, b, a/8, b/8, a*R, b*R
-  if (o) printf "parte 1 oltre i 3 g di margine di F4.1 | 8 h/g: %.2f-%.2f g | ritmo fase 2: %.2f-%.2f g\n", pos(oa/8-F41), pos(ob/8-F41), pos(oa*R-F41), pos(ob*R-F41)
+  if (o) printf "parte 1 oltre i 3 g prima di spostare F4.2 (la fine si sposta solo oltre 10 g) | 8 h/g: %.2f-%.2f g | ritmo fase 2: %.2f-%.2f g\n", pos(oa/8-F41), pos(ob/8-F41), pos(oa*R-F41), pos(ob*R-F41)
 }
