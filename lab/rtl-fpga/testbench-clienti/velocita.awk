@@ -17,7 +17,7 @@ BEGIN {
   split("0.2 0.5", S, " ")
   for (j = 1; j <= 2; j++) {
     bu = 1000000 / (9270 * (1 - S[j])) - 1000000 / 9270
-    printf "  s=%d%% (banco %.2f us): %.2f / %.2f / %.2f\n", S[j]*100, bu, rapp(1, bu, 0), rapp(1, bu, 2), rapp(1, bu, 10)
+    printf "  s=%.0f%% (banco %.2f us): %.2f / %.2f / %.2f\n", S[j]*100, bu, rapp(1, bu, 0), rapp(1, bu, 2), rapp(1, bu, 10)
   }
   print "senza comando a blocchi ma senza Python a ogni ciclo (il runtime in C fa N=1 viaggi): banco 0, RT 2 / 10 us"
   printf "  %.2f / %.2f\n", rapp(1, 0, 2), rapp(1, 0, 10)

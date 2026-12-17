@@ -14,12 +14,12 @@ come le aziende di chip scrivono i test di verifica.
 1. **UVM domina.** È il metodo principale (chiesto come requisito o detto in uso) per 15 aziende su 19 (79%) e lo
    nominano 17 su 19 (89%). cocotb è metodo principale per 2 su 19 (11%), da solo solo per 1 (Fractile) (MISURATO sugli
    annunci letti; campione piccolo, vedi limiti). Lo studio Wilson va nella stessa direzione (RIPORTATO di seconda mano).
-   **Ma nel gruppo più vicino al nostro cliente** (le 5 aziende che non nominano emulazione né prototipi su FPGA) UVM è
-   principale solo per 2 su 5 e C/C++ è nominato da 5 su 5: lì contano di più i banchi C/DPI (già in fase 5) e cocotb.
-2. **cocotb costa circa 42-67 ore di lavoro di Claude (5-8,5 giorni), a 0 €** sul modello C++ del motore (STIMATO,
+   Nel gruppo più vicino al nostro cliente (le 5 aziende che non nominano emulazione né prototipi) UVM è principale
+   solo per 2 su 5; ma 5 aziende sono troppo poche per dire quale strada pesi di più lì.
+2. **cocotb costa circa 42-67 ore di lavoro di Claude (5-8,5 giorni di lavoro da 8 h), a 0 €** sul modello C++ del motore (STIMATO,
    tabella §3), più 10-20 ore e 11-22 € su FPGA in fase 5. Di queste, 33-52 ore sono un "guscio" comune che serve
    anche a UVM e alla voce D della fase 5. Vale per chip con un solo clock, come tutto il motore oggi.
-3. **UVM "a segnali" costa altre 26-43 ore (3-5,5 giorni) sopra cocotb, o 59-95 ore da solo** (STIMATO, §4). Ha un
+3. **UVM "a segnali" costa altre 26-43 ore (3-5,5 giorni di lavoro) sopra cocotb, o 59-95 ore da solo** (STIMATO, §4). Ha un
    prerequisito che non è in questa stima: il motore oggi ha un solo clock, e molti chip dei clienti ne hanno di più.
 4. **Velocità (STIMATO, `velocita.py`): se il banco del cliente tocca il chip a ogni ciclo, il 3× su lr10 scende a
    1,3-2,3× con cocotb (1,4-1,5× con il banco misurato da coreblocks) e a 1,4-2,1× con UVM.** Se il banco interviene ogni 100 cicli o più (un test lungo che fa partire
@@ -54,7 +54,9 @@ come le aziende di chip scrivono i test di verifica.
   due fonti di seconda mano, con il loro anno); velocità di cocotb (discussione cocotb #3579, PR coreblocks #1110,
   tutte e due con cocotb 1.x); UVM in Verilator (Antmicro, ottobre 2025); speedup degli emulatori a transazioni (van der
   Schoot e Yehia, DVCon); requisiti di cocotb 2.0 (note di rilascio).
-- **STIMATO:** le ore di lavoro (motivo per riga; i giorni sono le ore divise per 8); il viaggio host-FPGA per
+- **STIMATO:** le ore di lavoro (motivo per riga; i giorni sono giorni di lavoro da 8 h, ore divise per 8: non sono i
+  giorni di calendario di PIANO-v4, che contano con un altro ritmo, per esempio 33,5 g del piano per circa 66 h nella
+  fase 2); il viaggio host-FPGA per
   intervento del banco (0, 2, 10 µs: stesso ordine del t_x di `NUMERI.md`, ma è un'altra cosa: t_x è lo scambio fra FPGA
   già dentro i 35,96 µs del ciclo; il viaggio del banco si aggiunge); la quota del banco UVM nel tempo (20% e 50%).
 - **NON verificato:** che un banco cocotb o UVM giri con Verilator su un guscio che chiama il motore via DPI (è il
@@ -74,7 +76,8 @@ desiderabile; **"metodo principale"** = quello che l'annuncio chiede come requis
 | cocotb metodo principale (anche insieme a UVM) | 2 su 19 (Olix, Fractile) | 10,5% | MISURATO |
 | nessun metodo chiesto come requisito | 3 su 19 (Axelera, Codasip; Groq ha UVM solo fra i "Highly valued, not required") | 15,8% | MISURATO |
 | UVM nominato | 17 su 19 | 89,5% | MISURATO |
-| C/C++ per i test nominato | 7 su 19 | 36,8% | MISURATO |
+| C/C++ nominato come linguaggio | 7 su 19 | 36,8% | MISURATO |
+| banchi di prova in C/C++ o DPI detti esplicitamente | 3 su 19 (Axelera, Cerebras, Neurophos) | 15,8% | MISURATO |
 | Verilator nominato | 1 su 19 (Fractile) | 5,3% | MISURATO |
 | simulatore commerciale nominato (VCS, Xcelium, Questa) | 5 su 19 | 26,3% | MISURATO |
 | emulazione o prototipo su FPGA nominato | 14 su 19 | 73,7% | MISURATO |
@@ -83,10 +86,11 @@ desiderabile; **"metodo principale"** = quello che l'annuncio chiede come requis
   UVM solo come competenza gradita. Olix chiede tutti e due.
 - **Il gruppo più vicino al cliente del piano** (regola del CLAUDE.md: il cliente non compra emulatori). Le 14 aziende
   che nominano emulazione o prototipi su FPGA hanno UVM principale in 13 su 14; le 5 che non li nominano (Tenstorrent,
-  d-Matrix, Fractile, Axelera, Codasip) hanno UVM principale in 2 su 5, cocotb in 1 su 5, nessun metodo in 2 su 5, e
-  C/C++ nominato in 5 su 5 (MISURATO, `risultato_mappa.txt`). Cinque aziende sono troppo poche per una percentuale, e
-  "nominare l'emulazione" non vuol dire comprare un emulatore (Olix e Ventana nominano prototipi su FPGA). Ma indica che
-  per il nostro cliente la strada C/DPI della fase 5 pesa almeno quanto UVM.
+  d-Matrix, Fractile, Axelera, Codasip) hanno UVM principale in 2 su 5, cocotb in 1 su 5, nessun metodo in 2 su 5; C/C++
+  lo nominano tutte e 5 come linguaggio, ma solo Axelera parla di banchi in C (MISURATO, `risultato_mappa.txt`). Cinque
+  aziende sono troppo poche per una percentuale, e "nominare l'emulazione" non vuol dire comprare un emulatore (Olix
+  nomina prototipi su FPGA, Ventana "prototyping platforms"). Dice solo che lì UVM domina meno: non dice quale strada
+  pesi di più.
 - **Progetti pubblici:** OpenTitan usa UVM 1.2 con VCS per la firma, Verilator non per UVM; CORE-V-VERIF (OpenHW,
   CVA6) ha i banchi principali in UVM per simulatori commerciali e un banco "core" a parte per Verilator.
 - **Wilson (RIPORTATO di seconda mano):** UVM "expected to saturate ... in the mid- to upper-70 percent range" (Harry
@@ -220,7 +224,7 @@ guscio comune (33-52 h) è in buona parte dentro D e non si conta due volte.
 | UVM strada A (U0, U3-U5) | fase 5b, opzione, dopo cocotb | 26-43 h (3-5,5 g), 0 € con Verilator | STIMATO |
 | UVM strada B (transazioni) | dopo la fase 6, con i numeri della fase 4 | 80-160 h | STIMATO, molto incerto |
 
-Il piano dice oggi "Non copre ... UVM" (PIANO.md §8). Proposta: cocotb dentro la fase 5 (+6,5-11 giorni con C6: 52-87 h), UVM come
+Il piano dice oggi "Non copre ... UVM" (PIANO.md §8). Proposta: cocotb dentro la fase 5 (52-87 h con C6, cioè 6,5-11 giorni di lavoro da 8 h, non giorni del piano), UVM come
 fase 5b facoltativa con i numeri della fase 4 in mano. Decisione di Mirco.
 
 ## Revisione
@@ -238,7 +242,13 @@ fase 5b facoltativa con i numeri della fase 4 in mano. Decisione di Mirco.
   programmi, secondo modo uguale al primo, versione di Verilator e base dei 60-491×, righe cambiate non nominate); tutti
   corretti in questa versione. Revisore esterno giro 2: PULITO (0 critici, 0 alti; 2 medi: Groq non è UVM principale
   per la regola del §1, U3 impossibile con `UVM_NO_DPI`; 1 basso: Neurophos nomina banchi in C), tutti corretti.
-- Giro 3: sotto.
+- Giro 3: gstack `review` completa con tutti gli specialisti (`gstack/03-review-correzioni-giro3.md`): PULITO, 0 critici,
+  0 alti, 0 medi, 2 bassi (tre correzioni del giro 2 fatte a metà: rimando al memo, "ipotesi" in `velocita.py`, `%d`
+  in `velocita.awk`; frase su C/C++ "5 su 5" troppo forte). Revisore esterno giro 3: PULITO (0 critici, 0 alti; 1 medio:
+  la colonna C/C++ contava anche il C++ come semplice linguaggio, e su quella poggiava una frase del riassunto; 2 bassi:
+  Ventana non dice "FPGA", giorni di lavoro diversi dai giorni del piano). Corretti tutti: colonna nuova `banco_c`
+  (banchi in C/C++ o DPI detti esplicitamente: Axelera, Cerebras, Neurophos), frase del riassunto ridimensionata.
+- Giro 4 (rilettura delle correzioni del giro 3): sotto.
 
 ## Fonti
 - Annunci: link per riga in `lab/rtl-fpga/testbench-clienti/aziende.csv` (letti il 17/12/2026).
@@ -251,4 +261,4 @@ fase 5b facoltativa con i numeri della fase 4 in mano. Decisione di Mirco.
   https://github.com/kuznia-rdzeni/coreblocks/pull/1110
 - UVM in Verilator: https://antmicro.com/blog/2025/10/support-for-upstream-uvm-2017-in-verilator
 - UVM ed emulazione: https://dvcon-proceedings.org/wp-content/uploads/uvm-and-emulation-how-to-get-your-ultimate-testbench-acceleration-speed-up.pdf
-- Chipyard e DPI: `docs/memos/rtl-fpga-verifica-14-12.md` §5.3 (Parendi, arXiv 2403.04714).
+- Chipyard e DPI: `docs/memos/rtl-fpga-verifica-14-12.md` §5bis (Parendi, arXiv 2403.04714, sez. 5.3).

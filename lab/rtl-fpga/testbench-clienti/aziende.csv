@@ -1,20 +1,20 @@
-azienda;tipo;uvm;principale;cocotb;cpp;verilator;sim_commerciale;emulazione;fonte;citazione
-Olix;startup IA;1;UVM+cocotb;1;0;0;0;1;https://olix.com/careersatolix/digital-design-verification-engineer;modern verification methodologies (e.g. UVM. CocoTB)
-Tenstorrent;startup IA/RISC-V;1;UVM;0;1;0;0;0;https://job-boards.greenhouse.io/tenstorrent/jobs/5004671007;Proficient in SystemVerilog/UVM, Python, and C/C++
-Etched;startup IA;1;UVM;0;0;0;0;1;https://builtin.com/job/design-verification-engineer/6461601;Proficiency with UVM and SystemVerilog
-Groq;startup IA;1;nessuno;0;0;0;0;1;https://job-boards.greenhouse.io/groq/jobs/6623938003;Highly valued, not required: Good familiarity with SystemVerilog and UVM ... simulation, emulation and silicon
-MatX;startup IA;1;UVM;0;1;0;0;1;https://job-boards.greenhouse.io/matx/jobs/5357466008;advanced verification methodologies such as UVM
-SiFive;RISC-V (non startup);1;UVM;0;0;0;0;1;https://builtin.com/job/staff-design-verification-engineer-coherent-interconnect/9426734;SystemVerilog and UVM-based verification
-Cerebras;startup IA;1;UVM;0;0;0;0;1;https://builtin.com/job/design-verification-engineer/9617530;SystemVerilog testbench, DPI and UVM
-Semidynamics;RISC-V;1;UVM;0;0;0;1;1;https://semiwiki.com/job/senior-verification-engineer-core-testbench-dv-methodology-lead-2/;Expert SystemVerilog and UVM ... Questa (our primary simulator)
-d-Matrix;startup IA;1;UVM;0;1;0;0;0;https://builtin.com/job/staff-design-verification-engineer/7431900;verification methodologies such as UVM/OVM
-Fractile;startup IA;1;cocotb;1;1;1;0;0;https://job-boards.eu.greenhouse.io/fractile/jobs/4874020101;Whether in UVM, SystemC or another methodology (desiderabile) ... Cocotb (used for all our testbench collateral), Verilator, Icarus Verilog
-Ventana;RISC-V;1;UVM;0;0;0;0;1;https://jobgether.com/offer/6859561efbead379e9aa579f-principal-cpu-design-verification-engineer;Testbench construction using UVM or analogous methodologies
-Axelera AI;startup IA/RISC-V;0;nessuno;0;1;0;0;0;https://www.workingnomads.com/jobs/processor-verification-engineer-all-seniority-levels-axelera-ai-1506874;SystemVerilog and C/C++ or Python for designing and implementing testbenches
-Codasip;RISC-V;0;nessuno;0;1;0;0;0;https://talent.octopusventures.com/companies/codasip/jobs/48773454-verification-engineer;SystemVerilog, Python, C++, Rust, or Go
-Lightmatter;startup IA (fotonica);1;UVM;0;0;0;1;1;https://job-boards.greenhouse.io/lightmatter/jobs/5026014008;Expertise in developing with the UVM library ... Xcelium, ModelSim, Questa, or VCS
-Rivos;RISC-V;1;UVM;0;0;0;0;1;https://jobs.lever.co/rivosinc/33680b71-5c39-470f-97f4-d625abd05780;scoreboard in SystemVerilog/UVM
-Normal Computing;startup IA;1;UVM;0;0;0;1;1;https://jobs.drivecapital.com/companies/normal-computing-2-dc61d412-1057-4f1d-bfec-c34ac239d7db/jobs/71353378-design-verification-engineer;SystemVerilog/UVM ... Synopsys VCS ... Cadence Xcelium
-SiMa.ai;startup IA;1;UVM;0;0;0;0;1;https://careers.wing.vc/companies/sima-ai/jobs/84179075-principal-engineer-ai-ml-design-verification-ai2517-san-jose-california;UVM and System Verilog based verification methodology is a must
-OpenAI (chip);IA (chip interno, non startup);1;UVM;0;0;0;1;1;https://openai.com/careers/design-verification-engineer-san-francisco/;SystemVerilog, UVM ... (e.g., VCS, Questa, Verdi)
-Neurophos;startup IA (fotonica);1;UVM;0;1;0;1;1;https://jobs.dukecapitalpartners.duke.edu/companies/neurophos-2/jobs/69225464-lead-verification-engineer;scalable UVM-based testbenches ... Xcelium ... SystemVerilog C-based testbenches
+azienda;tipo;uvm;principale;cocotb;cpp;banco_c;verilator;sim_commerciale;emulazione;fonte;citazione
+Olix;startup IA;1;UVM+cocotb;1;0;0;0;0;1;https://olix.com/careersatolix/digital-design-verification-engineer;modern verification methodologies (e.g. UVM. CocoTB)
+Tenstorrent;startup IA/RISC-V;1;UVM;0;1;0;0;0;0;https://job-boards.greenhouse.io/tenstorrent/jobs/5004671007;Proficient in SystemVerilog/UVM, Python, and C/C++
+Etched;startup IA;1;UVM;0;0;0;0;0;1;https://builtin.com/job/design-verification-engineer/6461601;Proficiency with UVM and SystemVerilog
+Groq;startup IA;1;nessuno;0;0;0;0;0;1;https://job-boards.greenhouse.io/groq/jobs/6623938003;Highly valued, not required: Good familiarity with SystemVerilog and UVM ... simulation, emulation and silicon
+MatX;startup IA;1;UVM;0;1;0;0;0;1;https://job-boards.greenhouse.io/matx/jobs/5357466008;advanced verification methodologies such as UVM
+SiFive;RISC-V (non startup);1;UVM;0;0;0;0;0;1;https://builtin.com/job/staff-design-verification-engineer-coherent-interconnect/9426734;SystemVerilog and UVM-based verification
+Cerebras;startup IA;1;UVM;0;0;1;0;0;1;https://builtin.com/job/design-verification-engineer/9617530;SystemVerilog testbench, DPI and UVM
+Semidynamics;RISC-V;1;UVM;0;0;0;0;1;1;https://semiwiki.com/job/senior-verification-engineer-core-testbench-dv-methodology-lead-2/;Expert SystemVerilog and UVM ... Questa (our primary simulator)
+d-Matrix;startup IA;1;UVM;0;1;0;0;0;0;https://builtin.com/job/staff-design-verification-engineer/7431900;verification methodologies such as UVM/OVM
+Fractile;startup IA;1;cocotb;1;1;0;1;0;0;https://job-boards.eu.greenhouse.io/fractile/jobs/4874020101;Whether in UVM, SystemC or another methodology (desiderabile) ... Cocotb (used for all our testbench collateral), Verilator, Icarus Verilog
+Ventana;RISC-V;1;UVM;0;0;0;0;0;1;https://jobgether.com/offer/6859561efbead379e9aa579f-principal-cpu-design-verification-engineer;Testbench construction using UVM or analogous methodologies
+Axelera AI;startup IA/RISC-V;0;nessuno;0;1;1;0;0;0;https://www.workingnomads.com/jobs/processor-verification-engineer-all-seniority-levels-axelera-ai-1506874;SystemVerilog and C/C++ or Python for designing and implementing testbenches
+Codasip;RISC-V;0;nessuno;0;1;0;0;0;0;https://talent.octopusventures.com/companies/codasip/jobs/48773454-verification-engineer;SystemVerilog, Python, C++, Rust, or Go
+Lightmatter;startup IA (fotonica);1;UVM;0;0;0;0;1;1;https://job-boards.greenhouse.io/lightmatter/jobs/5026014008;Expertise in developing with the UVM library ... Xcelium, ModelSim, Questa, or VCS
+Rivos;RISC-V;1;UVM;0;0;0;0;0;1;https://jobs.lever.co/rivosinc/33680b71-5c39-470f-97f4-d625abd05780;scoreboard in SystemVerilog/UVM
+Normal Computing;startup IA;1;UVM;0;0;0;0;1;1;https://jobs.drivecapital.com/companies/normal-computing-2-dc61d412-1057-4f1d-bfec-c34ac239d7db/jobs/71353378-design-verification-engineer;SystemVerilog/UVM ... Synopsys VCS ... Cadence Xcelium
+SiMa.ai;startup IA;1;UVM;0;0;0;0;0;1;https://careers.wing.vc/companies/sima-ai/jobs/84179075-principal-engineer-ai-ml-design-verification-ai2517-san-jose-california;UVM and System Verilog based verification methodology is a must
+OpenAI (chip);IA (chip interno, non startup);1;UVM;0;0;0;0;1;1;https://openai.com/careers/design-verification-engineer-san-francisco/;SystemVerilog, UVM ... (e.g., VCS, Questa, Verdi)
+Neurophos;startup IA (fotonica);1;UVM;0;1;1;0;1;1;https://jobs.dukecapitalpartners.duke.edu/companies/neurophos-2/jobs/69225464-lead-verification-engineer;scalable UVM-based testbenches ... Xcelium ... SystemVerilog C-based testbenches

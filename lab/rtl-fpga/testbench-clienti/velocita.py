@@ -8,7 +8,7 @@ Dati (etichette in STIMA.md):
   T_VER  = 1/9,27 kHz: miglior Verilator multithread su lr10, solo chip (RIPORTATO, Parendi, PIANO.md)
   T_NOI  = 1/27,8 kHz: obiettivo del motore su lr10 (STIMATO, traguardo del piano: 3x)
   banco cocotb per intervento: 4,7 us (solo clock, cocotb 1.x: conto nostro su discussione cocotb #3579, (580-17) s
-           su 1,2e8 cicli, cicli calcolati da noi da "10 s a 12 MHz"), 20, 114, 200 us (114 = (5,116-1) s / 36.167
+           su 1,2e8 cicli, cicli = ipotesi nostra: stessa durata della prova Icarus, "10 s a 12 MHz"), 20, 114, 200 us (114 = (5,116-1) s / 36.167
            cicli di coreblocks PR 1110: tempo totale meno 1 s fisso, comprende anche la simulazione del core)
   RT = 0, 2, 10 us: viaggio host<->FPGA per intervento (STIMATO, stesso ordine del t_x di NUMERI.md; 0 = caso limite)
   UVM a segnali: quota s del tempo TOTALE di Verilator spesa nel banco, 20% e 50% (20%: esempio di van der Schoot e
