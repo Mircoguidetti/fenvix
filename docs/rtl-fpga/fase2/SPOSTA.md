@@ -15,8 +15,12 @@ con un criterio di stop (§3), poi il codice vero solo per quello che i prototip
   2.359 s); `analisi/collo_core.py` per il contenuto del core collo.
 - **Verificato (MISURATO, 17/12, codice vero, §4 "Risultati del codice vero"):** 64 core F 8 da 3.394 a 2.927 con il
   modello C++ uguale all'interprete per 300 cicli; Rocket senza guadagno a F 1 e F 2, −0,8% a F 8.
-- **NON verificato:** il guadagno dei due prototipi (§3 è STIMATO, lo misurano i prototipi); la causa del +43% della
-  FPGA lenta del 64 core (rete o priorità: lo dice il prototipo P1).
+- **Verificato (MISURATO, §3 risultati, `risultati/voce-c-prototipi.txt`, `analisi/pezzi_core.py`):** i prototipi
+  (P1 −5,4%, P2 −13,8% sulla FPGA 3 del 64 core); la causa del +43%: il core 31 tiene un albero di 999 MUX (non la
+  rete: ignorando i collegamenti il VCPL resta 3.392).
+- **NON verificato:** il tempo di `LUT.fondi` + `dividi` per FPGA spostata da solo (si è misurato solo il tempo totale
+  della compilazione); perché sul Rocket grande F 8 k 32 lo spostamento guadagna poco (non si è analizzato il suo core
+  collo); se il calo di Vcycle/s del modello C++ sul 64 core (6,0 → 5,2) è rumore (una corsa sola).
 
 ## 1. I dati che decidono
 Per ogni core, il problema "un nodo per ciclo, ogni nodo ha una testa (il primo ciclo in cui può partire, dal cammino
@@ -114,8 +118,9 @@ prototipi lavorano su quelli in pochi minuti. Programma: `analisi/salva_fpga.py`
 - **P2 poi P1:** FPGA 3 con la divisione di P2 e poi avanti e indietro: 2.927 → 2.868 (−2,0%); in tutto 3.394 →
   2.868 (−15,5%).
 - **Il 64 core intero:** il suo VCPL è il massimo delle 8 FPGA. Con P2 la FPGA 3 va a 2.927 e le altre restano a
-  2.521-2.734 (e la 6 scende a 2.467 con P2), quindi il 64 core passa da 3.394 a **2.927 (−13,8%)** con la sola P2; lo
-  misura il codice vero sulla compilazione intera.
+  2.521-2.734 (e la 6 scende a 2.467 con P2, solo nel prototipo: il codice vero sposta solo la FPGA più lenta, e la 6
+  resta a 2.734), quindi il 64 core passa da 3.394 a **2.927 (−13,8%)** con la sola P2; misurato poi con il codice
+  vero sulla compilazione intera (§4, "Risultati del codice vero").
 - **Criteri (§3):** **P2 passato** (−13,8% e −9,8% contro il 3% richiesto, circa 6 s a passo). **P1 non passato alla
   lettera:** da sola −5,4% (il criterio chiedeva al più 3.190, è arrivata a 3.212), dopo P2 solo −2,0%. Per la regola
   del §3 P1 si chiude per ora e non entra nel compilatore; resta il prototipo, e si rimisura dopo P2 sulle 8 FPGA del
@@ -123,8 +128,8 @@ prototipi lavorano su quelli in pochi minuti. Programma: `analisi/salva_fpga.py`
 - Differenze dal §3 (scritte nei programmi): P2 sposta B gruppi alla volta con B che si dimezza invece di uno solo, e
   ha il modo `alberi` nato dalla misura; la variante (a) toglie solo i collegamenti, non gli arrivi; i valori S = 128 e
   V = 4 sono *decisi da Claude, da rivedere* (misurati solo sulle FPGA 3 e 6).
-- **Prossimo passo:** il piano del codice vero (§4) è fatto e rivisto (giri 5-7); si scrive `compilatore/sposta.py`,
-  poi la misura del 64 core intero e il modello C++.
+- **Prossimo passo (aggiornato 17/12):** codice vero scritto, rivisto e misurato (§4, "Risultati del codice vero").
+  Dopo: rimisurare P1 dopo P2 sulla FPGA 3 del 64 core (ora 2.927) e guardare il nuovo collo.
 
 ## 4. Il codice vero: lo spostamento di alberi (P2) nel compilatore (piano del 17/12, giro 5, corretto dopo outside voice e revisore)
 P1 non entra (§3, risultati). Entra P2 nel modo `alberi` (S = 128, V = 4), che è quello misurato. Sul Rocket grande
@@ -187,8 +192,8 @@ risultato spostato è quello compilato.
 
 **Tempo:** un passo circa 8 s su una FPGA del 64 core (calendario 4,4-4,8 s + `_programma` 1,9 s, MISURATO dal
 revisore del giro 6 su f64_3, + Jackson); due calendari in più per FPGA spostata (prova iniziale e compilazione finale); un passo
-tenuto non rifà il calendario, perché `prova` restituisce il Piano. Il programma pesa meno del calendario (1,9 s contro 4,4-4,8 s), quindi `prova` lo scrive davvero (plan-eng-review A3, chiusa). Con F > 1 si aggiunge un `LUT.fondi` + `dividi` per FPGA spostata (si misura e si scrive nella prima corsa del 64
-core). Al più 8 passi per FPGA e al più F FPGA: sul 64 core qualche minuto contro i 2.359 s di oggi.
+tenuto non rifà il calendario, perché `prova` restituisce il Piano. Il programma pesa meno del calendario (1,9 s contro 4,4-4,8 s), quindi `prova` lo scrive davvero (plan-eng-review A3, chiusa). Con F > 1 si aggiunge un `LUT.fondi` + `dividi` per FPGA spostata (non misurato da solo: la prima corsa del 64 core dà solo il totale, 2.440 s contro 2.058 s della
+corsa di confronto in `risultati/catene-mux.txt`). Al più 8 passi per FPGA e al più F FPGA: sul 64 core qualche minuto contro i 2.359 s di oggi.
 
 **Prove** (in `test/test_sposta.py`, nuovo, e nei test di oggi):
 1. 300 circuiti a caso compilati con `sposta=True` uguali all'interprete (F = 1, e 60 con F 2/4/8 in
@@ -217,22 +222,33 @@ core). Al più 8 passi per FPGA e al più F FPGA: sul 64 core qualche minuto con
 ### Risultati del codice vero (17/12, MISURATO)
 | circuito | senza spostamento | con spostamento | file |
 |---|---|---|---|
-| 64 core, F 8, k 256 (FPGA 3 la più lenta) | 3.394 | **2.927 (−13,8%)**; le altre FPGA uguali | `risultati/sposta-64core-cpp.txt` |
-| Rocket grande, F 8 (k 32 scelto dalla scansione) | 1.906 | 1.891 (−0,8%) | `risultati/sposta-rocket-fx.txt` |
-| Rocket grande, F 2 (k 128) | 1.393 | 1.393 (primo passo buttato) | `risultati/sposta-rocket-fx.txt` |
+| 64 core, F 8, k 256 (FPGA 3 la più lenta) | 3.394 (`risultati/catene-mux.txt`, stesso ingresso sha cc58e7341675cf68, stessi comandi) | **2.927 (−13,8%)**; le altre FPGA uguali | `risultati/sposta-64core-cpp.txt` |
+| Rocket grande, F 8 (k 32, dalla scansione dei k senza spostamento) | 1.906 | 1.891 (−0,8%) | `risultati/sposta-rocket-fx.txt` |
+| Rocket grande, F 8, k 8 dato | 2.427 | **2.083 (−14,2%)**, FPGA 2 e 3 spostate | `risultati/sposta-rocket-f8-k8.txt` |
+| Rocket grande, F 2 (k 128) | 1.393 | 1.393 (non applicato: nessun guadagno di VCPL) | `risultati/sposta-rocket-fx.txt` |
+| Rocket piccolo, F 8 (k 4, dalla scansione) | 1.839 | **1.721 (−6,4%)**, FPGA 4 e 5 spostate | `risultati/sposta-rocket-piccolo-fx.txt` |
+| Rocket piccolo, F 2 (k 32) | 1.261 | 1.246 (−1,2%) | `risultati/sposta-rocket-piccolo-fx.txt` |
 | Rocket piccolo, F 1 (k 64) | 1.232 | 1.232 (primo passo buttato) | `risultati/sposta-rocket-f1.txt` |
 | Rocket grande, F 1 (k 128) | 1.465 | 1.465 (primo passo buttato) | `risultati/sposta-rocket-f1.txt` |
 | FPGA salvate (regressione) | 3.394 e 2.427 | 2.927 e 2.083, come il prototipo | `risultati/sposta-regressione.txt` |
 
 - Il 64 core F 8 compilato con lo spostamento gira nel modello C++ per 300 cicli con stato uguale all'interprete della
-  fase 1 a ogni ciclo (hash finale c43068a106cc65de); compilazione 2.440 s contro 2.058 s della corsa precedente
-  (+382 s, +19%, dentro "qualche minuto"); 5,2 Vcycle/s con l'hash, 8,0 senza (prima 6,0 e 9,1: il VCPL è più corto ma
-  le istruzioni per Vcycle sono le stesse). Il Rocket grande F 8 con lo spostamento: 300 cicli uguali all'interprete nel
+  fase 1 a ogni ciclo (hash finale c43068a106cc65de, lo stesso della corsa senza spostamento); compilazione 2.440 s
+  contro 2.058 s della corsa di confronto (`risultati/catene-mux.txt`; +382 s, +19%; un'altra corsa senza spostamento
+  aveva dato 2.359 s, `risultati/limite-calendario.txt`: i tempi cambiano di qualche centinaio di secondi fra corse);
+  5,2 Vcycle/s con l'hash e 8,0 senza, contro 6,0 e 9,1 della corsa di confronto, con istruzioni per Vcycle quasi
+  uguali (2.213.087 contro 2.212.748): il calo è misurato su una corsa sola e la causa non è spiegata (NON verificato
+  se è rumore). Il VCPL più corto non rende il modello C++ più veloce: il modello esegue le istruzioni, non i cicli. Il Rocket grande F 8 con lo spostamento: 300 cicli uguali all'interprete nel
   modello C++ (`risultati/sposta-rocket-f8-cpp.txt`).
-- Il guadagno c'è dove il prototipo lo aveva visto: un core collo con un albero di MUX grande (64 core). Sui Rocket
-  piccoli e grandi a F 1 e F 2 il VCPL è già all'1,29-1,33 del cammino critico e il primo passo peggiora: lo
-  spostamento non cambia nulla, come deve (è al più uguale per costruzione). Sul Rocket grande F 8 la scansione sceglie
-  k 32, dove il core collo non è un albero solo: −0,8% invece del −14,2% misurato a k 8.
+- Il guadagno c'è dove il prototipo lo aveva visto: un core collo con un albero di MUX grande (64 core). Sui Rocket a
+  F 1 il VCPL è già a 1,33 e 1,29 volte il cammino critico (`sposta-rocket-f1.txt`) e il primo passo è buttato; a F 2
+  (grande) 1.393 contro il cammino del chip a F 1 di 1.134 (`sposta-rocket-f1.txt`), 1,23 volte; lo spostamento non cambia nulla, come deve (è al più
+  uguale per costruzione). Sul Rocket grande F 8 la scansione sceglie k 32: −0,8% sul chip intero. A k 8 dato il
+  codice vero porta il chip da 2.427 a **2.083 (−14,2%)**: sposta la FPGA 2 (2.427 → 2.083), poi la nuova più lenta,
+  la FPGA 3 (2.375 → 1.993), poi la più lenta è di nuovo la 2, già spostata, e si ferma
+  (`risultati/sposta-rocket-f8-k8.txt`). Con lo spostamento k 32 (1.891) resta comunque migliore di k 8 (2.083), quindi
+  la scelta della scansione senza spostamento non costa nulla qui. Perché a k 32 guadagna poco: NON verificato (il core
+  collo non è stato analizzato).
 - Prossimo collo del 64 core: dopo lo spostamento la più lenta resta la FPGA 3 (2.927), poi le altre a 2.521-2.734.
 
 ## 5. Lavori e stima da senior

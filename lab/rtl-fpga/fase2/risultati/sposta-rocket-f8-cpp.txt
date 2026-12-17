@@ -1,3 +1,4 @@
+# /tmp/esterno2/g_new.fnx (sha 1a8dfeee7b60d3bd), comando: cd modello && ulimit -v 13000000 && prova_rocket_cpp.py /tmp/esterno2/g_new.fnx --F 8 --k 32 --cicli 300 --cicli-rif 300 (commit f7adf5b, spostamento di serie), 17/12
 compilazione: F = 8, k = 32, VCPL 1891 (per FPGA [1378, 693, 1891, 1494, 862, 1160, 1336, 1143]), letture anticipate 69 su 95, operazioni 32565 -> 33833, per FPGA [6483, 6029, 6653, 8262, 4677, 5583, 5670, 3931] (copie 13455), parole scambiate 3491, 35.7 s
 300 Vcycle uguali fra modello_rif e modello C++ (stato per nome a ogni Vcycle); modello_rif 4.0 Vcycle/s, modello C++ da Python (ctypes, stato per nome a ogni Vcycle) 92.0 Vcycle/s (MISURATO)
 corri: 300 Vcycle in 1.240 s (241.9 Vcycle/s), VCPL 1891, 256 core, 70678 istruzioni per Vcycle
