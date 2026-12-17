@@ -1,0 +1,180 @@
+intero M1 9 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 6): 4820, (0, 0): 5213, (0, 7): 5118, (0, 3): 4835, (0, 4): 5304, (0, 5): 5022, (0, 1): 5176, (0, 2): 5194, (0, 8): 4749}"}
+intero M1 10 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 2): 4475, (0, 8): 4660, (0, 0): 4621, (0, 7): 4205, (0, 6): 4444, (0, 1): 4658, (0, 4): 4650, (0, 3): 4511, (0, 11): 4585, (0,"}
+intero M1 11 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 3): 4184, (0, 4): 4121, (0, 6): 4206, (0, 0): 4201, (0, 5): 4242, (0, 8): 4272, (0, 2): 4098, (0, 1): 4147}"}
+intero M1 12 {"sta": true, "vcpl": 3954, "parole_max": 3941, "nop": 0, "istruzioni": 45501, "secondi": 4.5, "cammino_critico": 1160, "nodi_core_max": 3941}
+intero M1 13 {"sta": true, "vcpl": 3649, "parole_max": 3636, "nop": 5, "istruzioni": 45499, "secondi": 4.6, "cammino_critico": 1161, "nodi_core_max": 3636}
+intero M1 14 {"sta": true, "vcpl": 4095, "parole_max": 3388, "nop": 63, "istruzioni": 45566, "secondi": 4.7, "cammino_critico": 1162, "nodi_core_max": 3370}
+intero M1 15 {"sta": true, "vcpl": 3186, "parole_max": 3173, "nop": 21, "istruzioni": 45593, "secondi": 4.9, "cammino_critico": 1184, "nodi_core_max": 3173}
+intero M1 16 {"sta": true, "vcpl": 3052, "parole_max": 2964, "nop": 61, "istruzioni": 45619, "secondi": 4.8, "cammino_critico": 1188, "nodi_core_max": 2961}
+intero M1 17 {"sta": true, "vcpl": 3059, "parole_max": 2845, "nop": 106, "istruzioni": 45495, "secondi": 4.9, "cammino_critico": 1188, "nodi_core_max": 2807}
+intero M1 18 {"sta": true, "vcpl": 2903, "parole_max": 2702, "nop": 127, "istruzioni": 45652, "secondi": 5.0, "cammino_critico": 1193, "nodi_core_max": 2682}
+intero M1 19 {"sta": true, "vcpl": 2962, "parole_max": 2532, "nop": 163, "istruzioni": 45597, "secondi": 5.1, "cammino_critico": 1201, "nodi_core_max": 2496}
+intero M1 20 {"sta": true, "vcpl": 2913, "parole_max": 2463, "nop": 151, "istruzioni": 45795, "secondi": 5.2, "cammino_critico": 1189, "nodi_core_max": 2415}
+intero M1 21 {"sta": true, "vcpl": 2923, "parole_max": 2299, "nop": 146, "istruzioni": 45758, "secondi": 5.1, "cammino_critico": 1197, "nodi_core_max": 2259}
+intero M1 22 {"sta": true, "vcpl": 2749, "parole_max": 2194, "nop": 170, "istruzioni": 45741, "secondi": 5.3, "cammino_critico": 1202, "nodi_core_max": 2159}
+intero M1 23 {"sta": true, "vcpl": 2731, "parole_max": 2139, "nop": 194, "istruzioni": 45763, "secondi": 5.5, "cammino_critico": 1208, "nodi_core_max": 2084}
+intero M1 24 {"sta": true, "vcpl": 2993, "parole_max": 2109, "nop": 173, "istruzioni": 45845, "secondi": 5.7, "cammino_critico": 1165, "nodi_core_max": 2034}
+intero M1 25 {"sta": true, "vcpl": 2608, "parole_max": 1985, "nop": 226, "istruzioni": 45957, "secondi": 5.7, "cammino_critico": 1181, "nodi_core_max": 1934}
+intero M1 26 {"sta": true, "vcpl": 2563, "parole_max": 1961, "nop": 210, "istruzioni": 45956, "secondi": 6.0, "cammino_critico": 1198, "nodi_core_max": 1874}
+intero M1 27 {"sta": true, "vcpl": 2647, "parole_max": 1897, "nop": 331, "istruzioni": 46072, "secondi": 5.6, "cammino_critico": 1213, "nodi_core_max": 1797}
+intero M1 28 {"sta": true, "vcpl": 2583, "parole_max": 1784, "nop": 320, "istruzioni": 46213, "secondi": 5.9, "cammino_critico": 1202, "nodi_core_max": 1750}
+intero M1 29 {"sta": true, "vcpl": 2524, "parole_max": 1758, "nop": 377, "istruzioni": 46330, "secondi": 6.3, "cammino_critico": 1160, "nodi_core_max": 1681}
+intero M1 30 {"sta": true, "vcpl": 2343, "parole_max": 1768, "nop": 370, "istruzioni": 46318, "secondi": 6.3, "cammino_critico": 1163, "nodi_core_max": 1647}
+intero M1 31 {"sta": true, "vcpl": 2276, "parole_max": 1665, "nop": 345, "istruzioni": 46280, "secondi": 6.5, "cammino_critico": 1173, "nodi_core_max": 1595}
+intero M1 32 {"sta": true, "vcpl": 2231, "parole_max": 1600, "nop": 329, "istruzioni": 46256, "secondi": 6.5, "cammino_critico": 1175, "nodi_core_max": 1534}
+spento M1 9 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 3): 4310, (0, 6): 4171, (0, 8): 4395, (0, 0): 4195, (0, 4): 4323, (0, 7): 4341, (0, 2): 4293}"}
+spento M1 10 {"sta": true, "vcpl": 3972, "parole_max": 3959, "nop": 3, "istruzioni": 38084, "secondi": 3.7, "cammino_critico": 1184, "nodi_core_max": 3959}
+spento M1 11 {"sta": true, "vcpl": 3613, "parole_max": 3600, "nop": 4, "istruzioni": 38078, "secondi": 3.8, "cammino_critico": 1170, "nodi_core_max": 3600}
+spento M1 12 {"sta": true, "vcpl": 3294, "parole_max": 3281, "nop": 3, "istruzioni": 38063, "secondi": 3.7, "cammino_critico": 1151, "nodi_core_max": 3281}
+spento M1 13 {"sta": true, "vcpl": 3202, "parole_max": 3017, "nop": 47, "istruzioni": 38130, "secondi": 3.9, "cammino_critico": 1150, "nodi_core_max": 3005}
+spento M1 14 {"sta": true, "vcpl": 3060, "parole_max": 2827, "nop": 39, "istruzioni": 38133, "secondi": 4.0, "cammino_critico": 1172, "nodi_core_max": 2817}
+spento M1 15 {"sta": true, "vcpl": 3166, "parole_max": 2642, "nop": 78, "istruzioni": 38225, "secondi": 3.9, "cammino_critico": 1169, "nodi_core_max": 2642}
+spento M1 16 {"sta": true, "vcpl": 3142, "parole_max": 2475, "nop": 70, "istruzioni": 38202, "secondi": 3.8, "cammino_critico": 1169, "nodi_core_max": 2466}
+spento M1 17 {"sta": true, "vcpl": 2936, "parole_max": 2421, "nop": 111, "istruzioni": 38329, "secondi": 4.2, "cammino_critico": 1186, "nodi_core_max": 2368}
+spento M1 18 {"sta": true, "vcpl": 2845, "parole_max": 2220, "nop": 78, "istruzioni": 38326, "secondi": 4.2, "cammino_critico": 1152, "nodi_core_max": 2209}
+spento M1 19 {"sta": true, "vcpl": 2751, "parole_max": 2177, "nop": 123, "istruzioni": 38343, "secondi": 4.3, "cammino_critico": 1187, "nodi_core_max": 2112}
+spento M1 20 {"sta": true, "vcpl": 2735, "parole_max": 2075, "nop": 154, "istruzioni": 38464, "secondi": 4.5, "cammino_critico": 1159, "nodi_core_max": 2030}
+spento M1 21 {"sta": true, "vcpl": 2649, "parole_max": 2001, "nop": 208, "istruzioni": 38539, "secondi": 4.4, "cammino_critico": 1190, "nodi_core_max": 1934}
+spento M1 22 {"sta": true, "vcpl": 2579, "parole_max": 1926, "nop": 201, "istruzioni": 38583, "secondi": 4.7, "cammino_critico": 1188, "nodi_core_max": 1853}
+spento M1 23 {"sta": true, "vcpl": 2456, "parole_max": 1840, "nop": 253, "istruzioni": 38689, "secondi": 4.7, "cammino_critico": 1152, "nodi_core_max": 1768}
+spento M1 24 {"sta": true, "vcpl": 2587, "parole_max": 1767, "nop": 317, "istruzioni": 38795, "secondi": 4.7, "cammino_critico": 1185, "nodi_core_max": 1708}
+spento M1 25 {"sta": true, "vcpl": 2455, "parole_max": 1707, "nop": 288, "istruzioni": 38781, "secondi": 4.8, "cammino_critico": 1241, "nodi_core_max": 1653}
+spento M1 26 {"sta": true, "vcpl": 2380, "parole_max": 1635, "nop": 323, "istruzioni": 38815, "secondi": 4.7, "cammino_critico": 1228, "nodi_core_max": 1589}
+spento M1 27 {"sta": true, "vcpl": 2222, "parole_max": 1568, "nop": 220, "istruzioni": 38726, "secondi": 4.9, "cammino_critico": 1188, "nodi_core_max": 1531}
+spento M1 28 {"sta": true, "vcpl": 2251, "parole_max": 1521, "nop": 295, "istruzioni": 38855, "secondi": 5.1, "cammino_critico": 1214, "nodi_core_max": 1477}
+spento M1 29 {"sta": true, "vcpl": 2268, "parole_max": 1430, "nop": 260, "istruzioni": 38798, "secondi": 4.8, "cammino_critico": 1151, "nodi_core_max": 1417}
+spento M1 30 {"sta": true, "vcpl": 2142, "parole_max": 1438, "nop": 432, "istruzioni": 39012, "secondi": 4.8, "cammino_critico": 1191, "nodi_core_max": 1390}
+spento M1 31 {"sta": true, "vcpl": 2055, "parole_max": 1357, "nop": 461, "istruzioni": 39074, "secondi": 5.1, "cammino_critico": 1209, "nodi_core_max": 1317}
+spento M1 32 {"sta": true, "vcpl": 2240, "parole_max": 1358, "nop": 437, "istruzioni": 39064, "secondi": 5.3, "cammino_critico": 1204, "nodi_core_max": 1302}
+S_primo M1 9 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 1): 4508, (0, 0): 4683, (0, 3): 4718, (0, 2): 4618, (0, 6): 4763, (0, 8): 4575, (0, 4): 4657, (0, 7): 4374, (0, 5): 4494}"}
+S_primo M1 10 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 10): 4112, (0, 7): 4227, (0, 11): 4154, (0, 5): 4217, (0, 1): 4206, (0, 0): 4097, (0, 4): 4248}"}
+S_primo M1 11 {"sta": true, "vcpl": 3907, "parole_max": 3894, "nop": 0, "istruzioni": 41323, "secondi": 4.1, "cammino_critico": 1169, "nodi_core_max": 3894}
+S_primo M1 12 {"sta": true, "vcpl": 3770, "parole_max": 3564, "nop": 59, "istruzioni": 41528, "secondi": 4.1, "cammino_critico": 1152, "nodi_core_max": 3564}
+S_primo M1 13 {"sta": true, "vcpl": 3311, "parole_max": 3298, "nop": 15, "istruzioni": 41453, "secondi": 4.5, "cammino_critico": 1152, "nodi_core_max": 3298}
+S_primo M1 14 {"sta": true, "vcpl": 3355, "parole_max": 3085, "nop": 65, "istruzioni": 41467, "secondi": 4.3, "cammino_critico": 1151, "nodi_core_max": 3082}
+S_primo M1 15 {"sta": true, "vcpl": 3151, "parole_max": 2892, "nop": 66, "istruzioni": 41499, "secondi": 4.4, "cammino_critico": 1184, "nodi_core_max": 2877}
+S_primo M1 16 {"sta": true, "vcpl": 3033, "parole_max": 2748, "nop": 117, "istruzioni": 41574, "secondi": 5.0, "cammino_critico": 1150, "nodi_core_max": 2709}
+S_primo M1 17 {"sta": true, "vcpl": 2771, "parole_max": 2540, "nop": 85, "istruzioni": 41575, "secondi": 5.3, "cammino_critico": 1154, "nodi_core_max": 2538}
+S_primo M1 18 {"sta": true, "vcpl": 2862, "parole_max": 2450, "nop": 129, "istruzioni": 41606, "secondi": 4.3, "cammino_critico": 1188, "nodi_core_max": 2423}
+S_primo M1 19 {"sta": true, "vcpl": 2815, "parole_max": 2349, "nop": 102, "istruzioni": 41612, "secondi": 5.9, "cammino_critico": 1188, "nodi_core_max": 2301}
+S_primo M1 20 {"sta": true, "vcpl": 2791, "parole_max": 2219, "nop": 139, "istruzioni": 41652, "secondi": 5.4, "cammino_critico": 1165, "nodi_core_max": 2173}
+S_primo M1 21 {"sta": true, "vcpl": 2730, "parole_max": 2153, "nop": 134, "istruzioni": 41705, "secondi": 5.4, "cammino_critico": 1186, "nodi_core_max": 2091}
+S_primo M1 22 {"sta": true, "vcpl": 2680, "parole_max": 2084, "nop": 167, "istruzioni": 41769, "secondi": 5.8, "cammino_critico": 1186, "nodi_core_max": 2025}
+S_primo M1 23 {"sta": true, "vcpl": 2836, "parole_max": 1995, "nop": 232, "istruzioni": 41906, "secondi": 5.0, "cammino_critico": 1215, "nodi_core_max": 1916}
+S_primo M1 24 {"sta": true, "vcpl": 2604, "parole_max": 1895, "nop": 255, "istruzioni": 41994, "secondi": 5.6, "cammino_critico": 1187, "nodi_core_max": 1832}
+S_primo M1 25 {"sta": true, "vcpl": 2729, "parole_max": 1912, "nop": 334, "istruzioni": 42104, "secondi": 5.6, "cammino_critico": 1186, "nodi_core_max": 1778}
+S_primo M1 26 {"sta": true, "vcpl": 2594, "parole_max": 1831, "nop": 268, "istruzioni": 42052, "secondi": 5.8, "cammino_critico": 1151, "nodi_core_max": 1705}
+S_primo M1 27 {"sta": true, "vcpl": 2413, "parole_max": 1749, "nop": 333, "istruzioni": 42191, "secondi": 5.6, "cammino_critico": 1202, "nodi_core_max": 1663}
+S_primo M1 28 {"sta": true, "vcpl": 2343, "parole_max": 1686, "nop": 347, "istruzioni": 42191, "secondi": 5.6, "cammino_critico": 1268, "nodi_core_max": 1598}
+S_primo M1 29 {"sta": true, "vcpl": 2243, "parole_max": 1595, "nop": 305, "istruzioni": 42189, "secondi": 5.5, "cammino_critico": 1191, "nodi_core_max": 1552}
+S_primo M1 30 {"sta": true, "vcpl": 2242, "parole_max": 1556, "nop": 382, "istruzioni": 42258, "secondi": 5.5, "cammino_critico": 1184, "nodi_core_max": 1492}
+S_primo M1 31 {"sta": true, "vcpl": 2142, "parole_max": 1536, "nop": 396, "istruzioni": 42328, "secondi": 5.5, "cammino_critico": 1194, "nodi_core_max": 1438}
+S_primo M1 32 {"sta": true, "vcpl": 2175, "parole_max": 1422, "nop": 432, "istruzioni": 42383, "secondi": 5.7, "cammino_critico": 1173, "nodi_core_max": 1397}
+intero M2 16 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 1): 5856, (0, 3): 5882, (0, 7): 5810, (0, 2): 5751, (0, 15): 5699, (0, 14): 5675, (0, 10): 5407, (0, 6): 5165, (0, 0): 5899, ("}
+intero M2 17 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 9): 5356, (0, 5): 5110, (0, 8): 5531, (0, 15): 5545, (0, 13): 5449, (0, 10): 5619, (0, 7): 5362, (0, 17): 5327, (0, 6): 5136, "}
+intero M2 18 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 0): 5104, (0, 3): 5142, (0, 18): 5113, (0, 1): 5093, (0, 6): 4919, (0, 4): 4895, (0, 16): 5251, (0, 11): 5181, (0, 2): 4947, ("}
+intero M2 19 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 10): 4773, (0, 18): 4852, (0, 12): 4789, (0, 17): 4830, (0, 7): 4946, (0, 2): 4839, (0, 15): 4606, (0, 19): 4938, (0, 13): 485"}
+intero M2 20 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 8): 4400, (0, 3): 4722, (0, 7): 4607, (0, 0): 4587, (0, 9): 4511, (0, 13): 4650, (0, 6): 4550, (0, 11): 4681, (0, 19): 4431, ("}
+intero M2 21 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 22): 4261, (0, 13): 4477, (0, 16): 4425, (0, 17): 4181, (0, 18): 4274, (0, 8): 4526, (0, 14): 4505, (0, 9): 4456, (0, 0): 4476"}
+intero M2 22 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 14): 4146, (0, 15): 4254, (0, 10): 4205, (0, 11): 4134, (0, 12): 4270, (0, 8): 4305, (0, 5): 4118, (0, 18): 4176, (0, 22): 415"}
+intero M2 23 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 0): 4118}"}
+intero M2 24 {"sta": true, "vcpl": 3923, "parole_max": 3910, "nop": 2, "istruzioni": 90883, "secondi": 10.2, "cammino_critico": 1161, "nodi_core_max": 3910}
+intero M2 25 {"sta": true, "vcpl": 4002, "parole_max": 3796, "nop": 52, "istruzioni": 91008, "secondi": 10.9, "cammino_critico": 1198, "nodi_core_max": 3796}
+intero M2 26 {"sta": true, "vcpl": 3800, "parole_max": 3692, "nop": 76, "istruzioni": 91027, "secondi": 10.2, "cammino_critico": 1187, "nodi_core_max": 3692}
+intero M2 27 {"sta": true, "vcpl": 3801, "parole_max": 3505, "nop": 89, "istruzioni": 91091, "secondi": 10.8, "cammino_critico": 1185, "nodi_core_max": 3502}
+intero M2 28 {"sta": true, "vcpl": 3807, "parole_max": 3376, "nop": 90, "istruzioni": 91060, "secondi": 10.6, "cammino_critico": 1180, "nodi_core_max": 3376}
+intero M2 29 {"sta": true, "vcpl": 3755, "parole_max": 3292, "nop": 186, "istruzioni": 91074, "secondi": 10.6, "cammino_critico": 1195, "nodi_core_max": 3274}
+intero M2 30 {"sta": true, "vcpl": 3459, "parole_max": 3206, "nop": 142, "istruzioni": 91156, "secondi": 11.0, "cammino_critico": 1227, "nodi_core_max": 3190}
+intero M2 31 {"sta": true, "vcpl": 3220, "parole_max": 3077, "nop": 161, "istruzioni": 91282, "secondi": 10.8, "cammino_critico": 1191, "nodi_core_max": 3077}
+intero M2 32 {"sta": true, "vcpl": 3367, "parole_max": 3006, "nop": 222, "istruzioni": 91212, "secondi": 11.3, "cammino_critico": 1195, "nodi_core_max": 2981}
+intero M2 33 {"sta": true, "vcpl": 3349, "parole_max": 2910, "nop": 202, "istruzioni": 91149, "secondi": 11.3, "cammino_critico": 1169, "nodi_core_max": 2892}
+intero M2 34 {"sta": true, "vcpl": 3516, "parole_max": 2825, "nop": 139, "istruzioni": 91068, "secondi": 11.0, "cammino_critico": 1163, "nodi_core_max": 2806}
+intero M2 35 {"sta": true, "vcpl": 3537, "parole_max": 2756, "nop": 189, "istruzioni": 91170, "secondi": 11.1, "cammino_critico": 1186, "nodi_core_max": 2734}
+intero M2 36 {"sta": true, "vcpl": 3202, "parole_max": 2665, "nop": 165, "istruzioni": 91148, "secondi": 11.4, "cammino_critico": 1190, "nodi_core_max": 2665}
+intero M2 37 {"sta": true, "vcpl": 3392, "parole_max": 2634, "nop": 213, "istruzioni": 91261, "secondi": 11.4, "cammino_critico": 1204, "nodi_core_max": 2619}
+intero M2 38 {"sta": true, "vcpl": 3182, "parole_max": 2553, "nop": 284, "istruzioni": 91314, "secondi": 11.4, "cammino_critico": 1210, "nodi_core_max": 2519}
+intero M2 39 {"sta": true, "vcpl": 3300, "parole_max": 2497, "nop": 286, "istruzioni": 91335, "secondi": 11.5, "cammino_critico": 1192, "nodi_core_max": 2466}
+intero M2 40 {"sta": true, "vcpl": 3023, "parole_max": 2427, "nop": 250, "istruzioni": 91479, "secondi": 11.3, "cammino_critico": 1255, "nodi_core_max": 2401}
+spento M2 16 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 0): 4818, (0, 6): 4953, (0, 1): 4474, (0, 4): 4802, (0, 8): 4704, (0, 5): 4762, (0, 9): 4600, (0, 13): 4796, (0, 11): 4971, (0"}
+spento M2 17 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 9): 4324, (0, 6): 4629, (0, 1): 4310, (0, 7): 4651, (0, 14): 4638, (0, 8): 4647, (0, 18): 4558, (0, 13): 4480, (0, 12): 4543, "}
+spento M2 18 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 0): 4204, (0, 18): 4227, (0, 4): 4128, (0, 13): 4319, (0, 17): 4159, (0, 14): 4266, (0, 12): 4344, (0, 11): 4284, (0, 10): 427"}
+spento M2 19 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 3): 4137, (0, 12): 4169, (0, 8): 4126, (0, 14): 4133}"}
+spento M2 20 {"sta": true, "vcpl": 3984, "parole_max": 3971, "nop": 2, "istruzioni": 76189, "secondi": 8.0, "cammino_critico": 1193, "nodi_core_max": 3971}
+spento M2 21 {"sta": true, "vcpl": 3864, "parole_max": 3827, "nop": 17, "istruzioni": 76139, "secondi": 8.1, "cammino_critico": 1171, "nodi_core_max": 3827}
+spento M2 22 {"sta": true, "vcpl": 3633, "parole_max": 3605, "nop": 16, "istruzioni": 76114, "secondi": 8.4, "cammino_critico": 1186, "nodi_core_max": 3603}
+spento M2 23 {"sta": true, "vcpl": 3647, "parole_max": 3498, "nop": 35, "istruzioni": 76257, "secondi": 8.4, "cammino_critico": 1223, "nodi_core_max": 3488}
+spento M2 24 {"sta": true, "vcpl": 3919, "parole_max": 3352, "nop": 181, "istruzioni": 76412, "secondi": 8.6, "cammino_critico": 1187, "nodi_core_max": 3314}
+spento M2 25 {"sta": true, "vcpl": 3799, "parole_max": 3212, "nop": 166, "istruzioni": 76290, "secondi": 8.7, "cammino_critico": 1172, "nodi_core_max": 3184}
+spento M2 26 {"sta": true, "vcpl": 3588, "parole_max": 3044, "nop": 138, "istruzioni": 76343, "secondi": 8.5, "cammino_critico": 1188, "nodi_core_max": 3037}
+spento M2 27 {"sta": true, "vcpl": 3658, "parole_max": 2938, "nop": 109, "istruzioni": 76251, "secondi": 8.6, "cammino_critico": 1152, "nodi_core_max": 2920}
+spento M2 28 {"sta": true, "vcpl": 3406, "parole_max": 2869, "nop": 132, "istruzioni": 76317, "secondi": 9.1, "cammino_critico": 1188, "nodi_core_max": 2849}
+spento M2 29 {"sta": true, "vcpl": 3269, "parole_max": 2803, "nop": 211, "istruzioni": 76451, "secondi": 8.9, "cammino_critico": 1170, "nodi_core_max": 2775}
+spento M2 30 {"sta": true, "vcpl": 3245, "parole_max": 2684, "nop": 293, "istruzioni": 76506, "secondi": 8.8, "cammino_critico": 1187, "nodi_core_max": 2646}
+spento M2 31 {"sta": true, "vcpl": 3159, "parole_max": 2603, "nop": 215, "istruzioni": 76459, "secondi": 9.1, "cammino_critico": 1186, "nodi_core_max": 2568}
+spento M2 32 {"sta": true, "vcpl": 2998, "parole_max": 2544, "nop": 140, "istruzioni": 76428, "secondi": 8.8, "cammino_critico": 1190, "nodi_core_max": 2518}
+spento M2 33 {"sta": true, "vcpl": 3196, "parole_max": 2464, "nop": 160, "istruzioni": 76566, "secondi": 9.6, "cammino_critico": 1187, "nodi_core_max": 2421}
+spento M2 34 {"sta": true, "vcpl": 3177, "parole_max": 2391, "nop": 196, "istruzioni": 76607, "secondi": 9.7, "cammino_critico": 1206, "nodi_core_max": 2365}
+spento M2 35 {"sta": true, "vcpl": 3204, "parole_max": 2358, "nop": 225, "istruzioni": 76651, "secondi": 9.9, "cammino_critico": 1190, "nodi_core_max": 2326}
+spento M2 36 {"sta": true, "vcpl": 2905, "parole_max": 2336, "nop": 254, "istruzioni": 76723, "secondi": 9.5, "cammino_critico": 1190, "nodi_core_max": 2289}
+spento M2 37 {"sta": true, "vcpl": 3081, "parole_max": 2232, "nop": 228, "istruzioni": 76687, "secondi": 9.5, "cammino_critico": 1172, "nodi_core_max": 2180}
+spento M2 38 {"sta": true, "vcpl": 2890, "parole_max": 2216, "nop": 207, "istruzioni": 76708, "secondi": 9.9, "cammino_critico": 1191, "nodi_core_max": 2164}
+spento M2 39 {"sta": true, "vcpl": 2865, "parole_max": 2163, "nop": 268, "istruzioni": 76808, "secondi": 9.8, "cammino_critico": 1233, "nodi_core_max": 2108}
+spento M2 40 {"sta": true, "vcpl": 2815, "parole_max": 2110, "nop": 226, "istruzioni": 76835, "secondi": 10.2, "cammino_critico": 1233, "nodi_core_max": 2057}
+S_primo M2 16 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 12): 5261, (0, 14): 5228, (0, 8): 4823, (0, 15): 5354, (0, 2): 5318, (0, 9): 5279, (0, 10): 5236, (0, 11): 5187, (0, 6): 4947,"}
+S_primo M2 17 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 19): 4866, (0, 4): 4522, (0, 1): 4862, (0, 8): 4873, (0, 6): 4749, (0, 11): 4691, (0, 2): 4991, (0, 18): 4943, (0, 13): 4868, "}
+S_primo M2 18 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 19): 4385, (0, 9): 4596, (0, 15): 4734, (0, 6): 4749, (0, 7): 4780, (0, 5): 4771, (0, 4): 4504, (0, 0): 4716, (0, 11): 4135, ("}
+S_primo M2 19 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 6): 4282, (0, 9): 4405, (0, 1): 4480, (0, 14): 4232, (0, 19): 4463, (0, 11): 4238, (0, 4): 4460, (0, 5): 4483, (0, 0): 4263, ("}
+S_primo M2 20 {"sta": false, "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 9): 4199, (0, 8): 4123, (0, 3): 4256, (0, 1): 4109, (0, 0): 4295, (0, 5): 4162, (0, 6): 4165, (0, 11): 4177, (0, 19): 4278, (0"}
+S_primo M2 21 {"sta": true, "vcpl": 4093, "parole_max": 4079, "nop": 24, "istruzioni": 82631, "secondi": 10.2, "cammino_critico": 1187, "nodi_core_max": 4079}
+S_primo M2 22 {"sta": true, "vcpl": 4315, "parole_max": 3897, "nop": 55, "istruzioni": 82676, "secondi": 9.6, "cammino_critico": 1173, "nodi_core_max": 3891}
+S_primo M2 23 {"sta": true, "vcpl": 3725, "parole_max": 3712, "nop": 51, "istruzioni": 82792, "secondi": 9.5, "cammino_critico": 1150, "nodi_core_max": 3712}
+S_primo M2 24 {"sta": true, "vcpl": 3591, "parole_max": 3578, "nop": 37, "istruzioni": 82598, "secondi": 9.7, "cammino_critico": 1153, "nodi_core_max": 3578}
+S_primo M2 25 {"sta": true, "vcpl": 3912, "parole_max": 3440, "nop": 139, "istruzioni": 82875, "secondi": 10.2, "cammino_critico": 1153, "nodi_core_max": 3440}
+S_primo M2 26 {"sta": true, "vcpl": 3392, "parole_max": 3305, "nop": 15, "istruzioni": 82848, "secondi": 9.2, "cammino_critico": 1170, "nodi_core_max": 3305}
+S_primo M2 27 {"sta": true, "vcpl": 3302, "parole_max": 3206, "nop": 84, "istruzioni": 82951, "secondi": 10.4, "cammino_critico": 1170, "nodi_core_max": 3206}
+S_primo M2 28 {"sta": true, "vcpl": 3626, "parole_max": 3101, "nop": 110, "istruzioni": 82963, "secondi": 9.7, "cammino_critico": 1152, "nodi_core_max": 3098}
+S_primo M2 29 {"sta": true, "vcpl": 3295, "parole_max": 3003, "nop": 161, "istruzioni": 83124, "secondi": 9.8, "cammino_critico": 1187, "nodi_core_max": 2994}
+S_primo M2 30 {"sta": true, "vcpl": 3162, "parole_max": 2894, "nop": 106, "istruzioni": 83027, "secondi": 10.1, "cammino_critico": 1171, "nodi_core_max": 2886}
+S_primo M2 31 {"sta": true, "vcpl": 3277, "parole_max": 2824, "nop": 159, "istruzioni": 83086, "secondi": 10.2, "cammino_critico": 1186, "nodi_core_max": 2787}
+S_primo M2 32 {"sta": true, "vcpl": 3004, "parole_max": 2743, "nop": 149, "istruzioni": 83094, "secondi": 10.4, "cammino_critico": 1209, "nodi_core_max": 2719}
+S_primo M2 33 {"sta": true, "vcpl": 3323, "parole_max": 2685, "nop": 264, "istruzioni": 83245, "secondi": 10.2, "cammino_critico": 1186, "nodi_core_max": 2643}
+S_primo M2 34 {"sta": true, "vcpl": 3279, "parole_max": 2573, "nop": 205, "istruzioni": 83212, "secondi": 10.5, "cammino_critico": 1206, "nodi_core_max": 2561}
+S_primo M2 35 {"sta": true, "vcpl": 3206, "parole_max": 2517, "nop": 156, "istruzioni": 83118, "secondi": 10.2, "cammino_critico": 1224, "nodi_core_max": 2495}
+S_primo M2 36 {"sta": true, "vcpl": 3010, "parole_max": 2452, "nop": 298, "istruzioni": 83256, "secondi": 10.9, "cammino_critico": 1185, "nodi_core_max": 2421}
+S_primo M2 37 {"sta": true, "vcpl": 3176, "parole_max": 2368, "nop": 155, "istruzioni": 83221, "secondi": 10.8, "cammino_critico": 1187, "nodi_core_max": 2357}
+S_primo M2 38 {"sta": true, "vcpl": 3091, "parole_max": 2348, "nop": 287, "istruzioni": 83352, "secondi": 10.4, "cammino_critico": 1194, "nodi_core_max": 2314}
+S_primo M2 39 {"sta": true, "vcpl": 2877, "parole_max": 2277, "nop": 328, "istruzioni": 83429, "secondi": 10.8, "cammino_critico": 1201, "nodi_core_max": 2242}
+S_primo M2 40 {"sta": true, "vcpl": 3239, "parole_max": 2249, "nop": 269, "istruzioni": 83349, "secondi": 11.0, "cammino_critico": 1199, "nodi_core_max": 2194}
+{
+ "compilatore": "lo stesso per tutti (dopo ea5d8d5)",
+ "S_primo_uguale_a_risveglio_json": true,
+ "C_libero": {
+  "migliore": {
+   "intero": "M2 k=24",
+   "spento": "M1 k=12",
+   "S_primo": "M2 k=23"
+  },
+  "S_contro_intero": 1.1909532483302976,
+  "S_primo_contro_intero": 1.0989436825211556
+ },
+ "C_266": {
+  "migliore": {
+   "intero": "M2 k=24",
+   "spento": "M1 k=12",
+   "S_primo": "M1 k=11"
+  },
+  "S_contro_intero": 1.1909532483302976,
+  "S_primo_contro_intero": 1.0953765967843263
+ },
+ "soglia_1_15": {
+  "intero": "M2 k=24",
+  "S_primo": "M1 k=11",
+  "copie_S_primo": 24,
+  "vcpl_S_primo": 3907,
+  "vcpl_max": 3721.4229249011855,
+  "istruzioni_S_primo": 41323,
+  "istruzioni_obiettivo": 39360.21487732063,
+  "tetto_S_primo_meno_S_M1_stesso_k": 3245
+ }
+}
+c_i 47076.0 M2 k=24 c_s 39528.0 M1 k=12
