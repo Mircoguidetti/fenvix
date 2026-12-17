@@ -35,11 +35,38 @@ def cammino(W):
     return max(prof.values()) if prof else 0
 
 
+def descrivi_cammino(W, n_righe=60):
+    """Le istruzioni del cammino più lungo (dall'inizio alla fine): conto per nome d'istruzione e le prime n_righe."""
+    import collections
+    I = W.istr
+    prod = {d['rd']: k for k, d in enumerate(I) if d['rd'] is not None}
+    prof, da = {}, {}
+    for k, d in enumerate(I):
+        if d['nome'] == 'SET':
+            continue
+        best, chi = 0, None
+        for c in CAMPI_REG:
+            if c in d and d[c] in prod and prod[d[c]] in prof and prof[prod[d[c]]] > best:
+                best, chi = prof[prod[d[c]]], prod[d[c]]
+        prof[k], da[k] = best + 1, chi
+    k = max(prof, key=prof.get)
+    via = []
+    while k is not None:
+        via.append(k)
+        k = da[k]
+    via.reverse()
+    conto = collections.Counter(I[k]['nome'] for k in via)
+    righe = [f'  {j:3d} {I[k]["nome"]:5s} ' + ' '.join(f'{c}={I[k][c]}' for c in sorted(I[k]) if c not in ('nome',))
+             for j, k in enumerate(via[:n_righe])]
+    return len(via), conto, righe
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('fnx')
     a.add_argument('F', type=int, nargs='?', default=8)
     a.add_argument('--k', type=int, default=256)
+    a.add_argument('--cammino', action='store_true', help='stampa il cammino più lungo della FPGA più lenta')
     x = a.parse_args()
     testo = open(x.fnx).read()
     print(f'# {x.fnx} (sha {hashlib.sha256(testo.encode()).hexdigest()[:16]}), F {x.F}, k {x.k} per FPGA')
@@ -64,6 +91,12 @@ def main():
               f'{len(W.istr)}, per core max {max(istr)} media {statistics.mean(istr):.0f} ({len(istr)} core), NOP max '
               f'{max(nop.values()) if nop else 0}, registri max {max(i["registri"].values()) if i["registri"] else 0}, invii {i["invii"]}, '
               f'copie {i["copie"]}, memorie {len(mem)}, bit {sum(z[1] for z in mem)}, le più grandi {sorted(mem, key=lambda z: -z[1])[:3]}')
+
+    if x.cammino:
+        p = max(range(x.F), key=lambda q: visti[-x.F:][q][1][2]['vcpl'])
+        n, conto, righe = descrivi_cammino(visti[-x.F:][p][0])
+        print(f'cammino più lungo della FPGA {p}: {n} istruzioni; per nome {dict(conto.most_common())}')
+        print('\n'.join(righe))
 
 
 if __name__ == '__main__':
