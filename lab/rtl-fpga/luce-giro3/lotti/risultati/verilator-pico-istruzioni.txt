@@ -1,0 +1,14 @@
+# T9 pico: /home/claude/strumenti/src-picorv32/picorv32.v (top picorv32), Verilator 5.054, ripiego nessuno
+Verilator -O3, C++ -O3 su 4 file; verilator 0 s, g++ 9 s (MISURATO); voci nell'impronta 2, core trovati 1
+callgrind 2000 cicli: Ir processo 5774191, Ir eval 3307545, 1 s (MISURATO)
+callgrind 7000 cicli: Ir processo 14333451, Ir eval 11556080, 0 s (MISURATO)
+callgrind 12000 cicli: Ir processo 22893304, Ir eval 19804978, 1 s (MISURATO)
+controllo (a) ciclo 1200: impronta con callgrind ced8464ac5110363, senza ced8464ac5110363: uguali
+controllo (a) ciclo 12000: impronta con callgrind 080546ce9106cc8d, senza 080546ce9106cc8d: uguali
+controllo (b) ciclo 1200: 33 valori letti via VPI (modello della fase 1, 11 s), tutti uguali; valori non nulli 12
+guasto senza clock: impronta 299eff347ce0dde3, preso (valori diversi da VPI)
+linearità (informazione): Ir a 7000 cicli 14333451, retta fra N1 e N2 14333748, scarto -0.002% del tratto N1-N2
+tempo 622000 cicli senza callgrind: 0.148, 0.141, 0.164 s, mediana 0.148 s, 4190000 cicli/s (MISURATO, avvio del processo compreso; fra corse circa ±5%); con 1712 istruzioni per ciclo: 7.18 x 10^9 istruzioni/s (STIMATO: misura su finestre diverse)
+corsa a tempo: fine testo ok\n trap 621533 valore 3331305460
+RISULTATO pico n1 2000 n2 12000 ir1 5774191 ir2 22893304 ev1 3307545 ev2 19804978 core 1 istruzioni/ciclo 1712 eval 1650 per-core 1712 (MISURATO)
+ESITO tutti i controlli passati
