@@ -10,7 +10,9 @@ Codice: `lab/rtl-fpga/luce-giro3/` (solo file nuovi; motore, compilatore e inter
 
 - **MISURATO su questa macchina** (Xeon 2,1 GHz, 4 core, AVX-512; un thread): velocità del prototipo "lotti" e di
   Verilator 5.054 sullo stesso chip e con lo stesso banco, con 1, 2 e 8 PicoRV32; risultati identici a Verilator a
-  fine programma (1 e 2 core; 8 core: stessa impronta, trap al ciclo 621.533, testo "ok"). VCPL del compilatore vero
+  fine programma in tutte le 16 corsie, con 1, 2 e 8 core (`lotti/risultati/prova-multi-intero.txt`); equivalenza
+  con l'interprete di riferimento su 40 circuiti casuali con stimoli diversi in ogni corsia (`lotti/prova_lotti.py`,
+  `lotti/risultati/prova-lotti.txt`, 40 su 40 uguali). VCPL del compilatore vero
   con la "catena" su PicoRV32 e su 16 PicoRV32 (k 32-256, K 1-14), registri e parole per core.
 - **STIMATO:** tutto quello che riguarda F2 (velocità in kHz, dollari): le FPGA non ci sono, si calcola dai VCPL.
   Applicare al Rocket a 64 core il rapporto VCPL/lavoro misurato su 16 PicoRV32 è una stima.
@@ -60,7 +62,10 @@ le strade). Banco uguale a quello della fase 1 per ogni corsia. Chip: 1, 2 e 8 P
 e due, un thread. Programmi: `prova_multi.sh`, uscite in `lotti/risultati/prova-multi.txt`.
 
 **Correttezza (MISURATO).** Programma intero (700.000 cicli): stessa impronta di Verilator, trap al ciclo 621.533,
-testo "ok", in ogni corsia, con 1, 2 e 8 core.
+testo "ok", 16 corsie su 16, con 1, 2 e 8 core (`prova-multi-intero.txt`). Qui tutte le corsie hanno lo stesso
+firmware; l'indipendenza delle corsie è provata a parte da `prova_lotti.py` (stimoli diversi per corsia, 40 circuiti
+casuali da 1 a 130 bit, 0 differenze dall'interprete). Il generatore rifiuta, fermandosi con un messaggio, alcune
+operazioni che PicoRV32 non usa (mul, div e shrs larghi, confronti con segno larghi): per il Rocket vanno aggiunte.
 
 **Velocità, cicli simulati al secondo con un core della CPU (MISURATO, 300.000 cicli):**
 
@@ -70,12 +75,16 @@ testo "ok", in ogni corsia, con 1, 2 e 8 core.
 | 2 PicoRV32 (3.972 op.) | 4,15 M | 0,60 M | 1,83 M | **2,80 M** | 1,39 M | **0,68** |
 | 8 PicoRV32 (15.888 op.) | 0,698 M | 0,123 M | 0,366 M | **0,561 M** | 0,169 M | **0,80** |
 
-(Con il programma intero, 8 core: Verilator 0,761 M, lotti B=8 0,544 M, 0,72.)
+(Con il programma intero, 8 core: Verilator 0,761 M, lotti B=8 0,544-0,577 M, 0,72-0,76.) **Attenzione al rumore
+(revisore esterno, giro 1):** con il processo fissato su un core, Verilator su questa macchina va da 3,9 a 7,5 M cicli/s
+fra una corsa e l'altra; il rapporto lotti/Verilator sta fra 0,73 e 1,23 (mediana circa 0,91) con 1 core, 0,55-0,83
+(mediana circa 0,66) con 2 core, 0,76-0,82 con 8 core. Con 1 core quindi è circa pari, dentro il rumore; con 2 e 8
+core è sotto.
 
 **Perché non regge.** Le istruzioni SIMD fanno davvero 8 test con una istruzione: B=8 è 2,6-4,7 volte B=1. Ma il
 codice senza salti costa 3-7 volte quello di Verilator per un test (B=1 contro Verilator: 3,0, 6,9 e 5,7). Il motivo
 probabile (giudizio, non misurato) è che Verilator salta i rami non presi e ottimizza il codice, mentre qui ogni
-operazione si calcola sempre. Le due cose si mangiano: resta 0,68-0,88×. B=16 è
+operazione si calcola sempre. Le due cose si mangiano: resta 0,68-0,88× in queste corse (0,66-0,91 come mediane del revisore). B=16 è
 peggio di B=8 (due registri AVX-512 per valore: il compilatore spilla). **Butto L1 come luce.** Piano B provato
 solo a parole: valori da 32 bit (16 corsie) potrebbero dare fino a 2× su PicoRV32, ma il punto di partenza è sotto
 Verilator e non arriva a una differenza "da Olix" (giudizio, STIMATO).
@@ -92,7 +101,7 @@ La latenza dei salti della rete non è divisa per K: il conto è prudente.
 
 | k (core) | K=1 VCPL | K=2 | K=4 | K=14 | lavoro core più carico | registri per core | **totale K=14 / K=1, stessi core** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 32 | 1.077 | 1.070 | 1.067 | 1.064 | 1.064 | 369-377 | 1,01 |
+| 32 | 1.077 | 1.070 | 1.067 | 1.064 | 1.064 | 364-377 | 1,01 |
 | 64 | 699 | 652 | 643 | 627 | 590 | 246-268 | 1,12 |
 | 128 | 659 | 407 | 368 | 359 | 322 | 148-179 | 1,84 |
 | 256 | 732 | 424 | 310 | 282 | 211 | 99-104 | **2,60** |
@@ -113,16 +122,18 @@ La latenza dei salti della rete non è divisa per K: il conto è prudente.
 | Verilator, c7a.48xlarge, 192 test insieme | 249,6 | 9,85 | 1,00 |
 | F2 oggi, 1 test, t_x 2 µs | 73,0 | 15,84 | 0,18 |
 | F2 oggi + Verilator sui core dell'host | 169,0 | 15,84 | 0,42 |
-| F2 con catena K=14 + host | 331,3 | 15,84 | **0,83** |
+| F2 con catena K=14 + host | 317,7 | 15,84 | **0,79** |
 
-La catena porta F2 da 0,18 a 0,83 di Verilator per dollaro, ma non sopra. In regressione la CPU resta più economica
+La catena porta F2 da 0,18 a 0,79 di Verilator per dollaro, ma non sopra. (Giro 1 di revisione: prima era 0,83,
+perché il conto usava la media per core della FPGA più carica al posto del core più carico; ora il VCPL di oggi,
+2.927, si moltiplica per il guadagno misurato della catena a k 256, così K = 1 torna uguale al motore di oggi.) In regressione la CPU resta più economica
 (e il conto la favorisce già, perché non conta la contesa della memoria fra 192 copie). **Non è una luce.**
 
 ## 5. Risposta: c'è una luce come Olix?
 
 **No.** In questo giro ho costruito e misurato due idee nuove (L1, L2). Tutte e due funzionano come meccanismo e danno
-risultati identici a Verilator, ma nessuna batte il leader dove conta: L1 sta a 0,68-0,88× di Verilator per core,
-L2 arriva a 0,83× per dollaro in regressione. È un fallimento di questo giro, detto apertamente.
+risultati identici a Verilator, ma nessuna batte il leader dove conta: L1 sta a 0,66-0,91× di Verilator per core
+(mediane), L2 arriva a 0,79× per dollaro in regressione. È un fallimento di questo giro, detto apertamente.
 
 Cosa ho imparato, misurato:
 1. **Il nostro vantaggio vero resta il test singolo veloce sui chip grandi** (Rocket a 64 core: 56× Verilator a un
@@ -154,4 +165,14 @@ Cosa ho imparato, misurato:
 
 ## Revisione
 
-(compilata dopo i giri di revisione, sotto)
+**Giro 1** (commit 7087bb6). Skill gstack `review`, revisione completa con tutti gli specialisti (applicati in linea
+da un'altra istanza di Claude: gstack non è installato come skill, gli script di telemetria sono saltati; Codex non
+installato): 0 CRITICAL, 5 INFORMATIONAL. Ha scritto una prova differenziale (64 semi, 0 differenze; divisioni con
+segno 22.742 casi, 0 differenze). Rilievi: prova di equivalenza citata ma assente; corse del programma intero con 1 e
+2 core non salvate; operazioni rifiutate non dichiarate; registri a k 32 "369-377" invece di 364-377; righe della
+catena non tarate sul motore di oggi. Revisore esterno nuovo (solo file e domanda): **PULITO**, 1 MEDIO (conto in
+dollari: 0,83 troppo favorevole, giusto circa 0,79), 2 BASSO (corse con 1 e 2 core non nel file; controllo di
+correttezza più debole del detto: stesso firmware in ogni corsia, stampate solo 3 corsie). Ha trovato anche il rumore
+di Verilator (sopra, §3) e nessun lavoro precedente mancante (ha aggiunto FoldSim e RTeAAL Sim, stessa categoria).
+Correzioni: tutte applicate (`prova_lotti.py` nel repo, `prova-multi-intero.txt` con le 16 corsie contate, rifiuti
+scritti nel generatore e qui, 364-377, `economia.py` tarato, rumore scritto).

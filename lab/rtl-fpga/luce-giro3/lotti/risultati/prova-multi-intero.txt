@@ -1,0 +1,24 @@
+### N=1, 700000 cicli (programma intero), Verilator e lotti B=8 con 16 corsie
+verilator impronta 2f1b82574ca77735 trap0 621533 testo0 ok
+tempo 0.096 s, cicli 700000, core 1, cicli al secondo 7317415
+corsie con la stessa impronta della corsia 0: 16 su 16
+corsia 0 impronta 2f1b82574ca77735 trap0 621533 testo0 ok
+corsia 1 impronta 2f1b82574ca77735 trap0 621533 testo0 ok
+corsia 15 impronta 2f1b82574ca77735 trap0 621533 testo0 ok
+tempo 1.832 s, cicli 700000, corsie 16, B 8, core 1, cicli*corsie al secondo 6114430
+### N=2, 700000 cicli (programma intero), Verilator e lotti B=8 con 16 corsie
+verilator impronta 4713e5cf90880a5b trap0 621533 testo0 ok
+tempo 0.153 s, cicli 700000, core 2, cicli al secondo 4570902
+corsie con la stessa impronta della corsia 0: 16 su 16
+corsia 0 impronta 4713e5cf90880a5b trap0 621533 testo0 ok
+corsia 1 impronta 4713e5cf90880a5b trap0 621533 testo0 ok
+corsia 15 impronta 4713e5cf90880a5b trap0 621533 testo0 ok
+tempo 4.148 s, cicli 700000, corsie 16, B 8, core 2, cicli*corsie al secondo 2700111
+### N=8, 700000 cicli (programma intero), Verilator e lotti B=8 con 16 corsie
+verilator impronta 67ce1eb921834ee3 trap0 621533 testo0 ok
+tempo 0.919 s, cicli 700000, core 8, cicli al secondo 761696
+corsie con la stessa impronta della corsia 0: 16 su 16
+corsia 0 impronta 67ce1eb921834ee3 trap0 621533 testo0 ok
+corsia 1 impronta 67ce1eb921834ee3 trap0 621533 testo0 ok
+corsia 15 impronta 67ce1eb921834ee3 trap0 621533 testo0 ok
+tempo 19.398 s, cicli 700000, corsie 16, B 8, core 8, cicli*corsie al secondo 577373

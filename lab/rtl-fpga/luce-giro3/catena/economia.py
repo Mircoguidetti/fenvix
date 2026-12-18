@@ -11,9 +11,11 @@ Numeri (etichette):
 - f2.48xlarge: 8 FPGA, 192 vCPU (96 core con SMT, STIMATO), 15,84 $/h (RIPORTATO, HANDOFF.md).
 - Motore oggi, 1 test sul 64 core a 8 FPGA: 73,0 kHz con t_x 2 µs, 46,1 kHz con 10 µs (STIMATO da VCPL MISURATO,
   fase2/NUMERI.md §2).
-- Catena: velocità totale = f / VCPL(L'); VCPL(L') = rapporto MISURATO sul chip di 16 PicoRV32 a k 256
-  (misura_catena.py, risultati/catena_m16.json) x istruzioni del core più carico del 64 core a k 256 (203.541 / 256 =
-  795, MISURATO in fase2/numeri/dati.txt). Applicare il rapporto di un altro chip è STIMATO.
+- Catena: velocità totale = f / VCPL_K, con VCPL_K = 2.927 (VCPL MISURATO del 64 core a k 256, fase2/numeri/dati.txt)
+  x VCPL(k 256, K) / VCPL(k 256, K 1) MISURATI sul chip di 16 PicoRV32 (misura_catena.py, risultati/catena_m16.json).
+  Così con K = 1 la catena è il motore di oggi (correzione del giro 1: prima si usava 203.541 / 256, che è la media
+  per core della FPGA più carica, non il core più carico). Applicare il guadagno di un altro chip è STIMATO. Con K >= 2
+  lo scambio t_x si suppone coperto dagli altri test (STIMATO).
 - Host di F2 che fa girare anche Verilator: 96 core a 1,0 kHz (STIMATO, CPU più vecchia).
 """
 import json
@@ -22,7 +24,7 @@ import sys
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 F_MOTORE = 250e6
-OP_CORE_MAX_64 = 203541 / 256
+VCPL_64 = 2927
 VL_KHZ = 1.30
 C7A = (192, 9.853)
 F2_PREZZO, F2_HOST_CORE, F2_HOST_KHZ = 15.84, 96, 1.0
@@ -30,8 +32,8 @@ F2_PREZZO, F2_HOST_CORE, F2_HOST_KHZ = 15.84, 96, 1.0
 
 def rapporti_catena(percorso):
     d = json.load(open(percorso))
-    r = {x['K']: x['vcpl'] / x['op_core_max'] for x in d['righe'] if x.get('k') == 256 and 'vcpl' in x}
-    return r
+    v = {x['K']: x['vcpl'] for x in d['righe'] if x.get('k') == 256 and 'vcpl' in x}
+    return {K: v[K] / v[1] for K in v}
 
 
 def main():
@@ -41,8 +43,10 @@ def main():
             ('F2 oggi, 1 test, t_x 10 µs', 46.1, F2_PREZZO),
             ('F2 oggi + Verilator sull\'host, t_x 2 µs', 73.0 + F2_HOST_CORE * F2_HOST_KHZ, F2_PREZZO)]
     for K in sorted(rap):
-        v = F_MOTORE / (OP_CORE_MAX_64 * rap[K]) / 1e3
-        casi.append((f'F2 catena K={K} (VCPL/lavoro {rap[K]:.2f}) + host', v + F2_HOST_CORE * F2_HOST_KHZ, F2_PREZZO))
+        if K == 1:
+            continue                                 # K = 1 è "F2 oggi"
+        v = F_MOTORE / (VCPL_64 * rap[K]) / 1e3
+        casi.append((f'F2 catena K={K} (VCPL x {rap[K]:.3f}) + host', v + F2_HOST_CORE * F2_HOST_KHZ, F2_PREZZO))
     base1 = casi[0][1] / casi[0][2]
     base2 = casi[0][2] / (casi[0][1] * 1e3 * 3600) * 1e9
     print('caso | kHz in tutto | $/h | kHz per $/h (modo 1) | $ per 10^9 cicli (modo 2) | rispetto a Verilator (1) | (2)')

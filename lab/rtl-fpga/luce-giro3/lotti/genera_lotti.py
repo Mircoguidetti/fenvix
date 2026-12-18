@@ -11,7 +11,9 @@ Il file generato definisce la classe `Lotti` (B = BL corsie per blocco, scelto c
   - eval(blocco): calcola tutte le operazioni, le uscite e i valori futuri di quel blocco;
   - fronte(blocco): registri <- valori futuri, scritture delle memorie nell'ordine del file (l'ultima vince);
   - imposta / leggi: ingressi e uscite di una corsia.
-Semantica uguale a fase1/fnxir/interprete.py (stesso contratto FNX-IR v0): si controlla con prova_lotti.py.
+Semantica uguale a fase1/fnxir/interprete.py sulle operazioni accettate: si controlla con prova_lotti.py. Rifiuta
+(si ferma con un messaggio) mul, div e shrs larghi, confronti con segno larghi, spostamenti con quantità oltre 64 bit
+su valori fino a 64 bit, scritture di memoria con en/indirizzo/dato presi da un registro.
 Non tocca i file del motore, del compilatore né dell'interprete: li legge da fuori (fnx.py).
 """
 import os

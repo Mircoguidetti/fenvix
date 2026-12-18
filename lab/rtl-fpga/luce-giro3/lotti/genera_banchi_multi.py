@@ -86,6 +86,8 @@ lotti = ['// Generato da genera_banchi_multi.py: banco dei lotti per multi_pico 
          '        m.fronte(b);',
          '    }',
          '    double sec = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();',
+         '    { int uguali = 0; for (int c = 0; c < nc; ++c) uguali += impronta(cs, c * N, N) == impronta(cs, 0, N);',
+         '      std::printf("corsie con la stessa impronta della corsia 0: %d su %d\\n", uguali, nc); }',
          '    for (int c = 0; c < nc; ++c) if (c < 2 || c == nc - 1) std::printf("corsia %d impronta %016llx trap0 %ld testo0 %s\\n", c,',
          '        (unsigned long long)impronta(cs, c * N, N), cs[(size_t)c * N].trap, cs[(size_t)c * N].testo == "ok\\n" ? "ok" : "ALTRO");',
          '    std::printf("tempo %.3f s, cicli %ld, corsie %d, B %d, core %d, cicli*corsie al secondo %.0f\\n", sec, n, nc, Lotti::B, N, n * (double)nc / sec);',
