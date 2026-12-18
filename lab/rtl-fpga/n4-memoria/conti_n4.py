@@ -100,7 +100,7 @@ def main():
     corti = sum(1 for _f, _c, pp, _pm, _n in core if pp <= 2048)
     print(f'due programmi in una URAM (una porta per core, al più 2.048 parole ciascuno): core che stanno {corti} su {n}'
           f" ({'tutti: URAM di programma ' + str(n) + ' -> ' + str(-(-n // 2)) if corti == n else 'non tutti'}); "
-          f'core per FPGA con programma 0,5 URAM: oggi {core_per_fpga(0.5, W // URAM)}, 1 su 4 {core_per_fpga(0.5, 0.5)}, '
+          f'core per FPGA con programma 0,5 URAM: oggi {core_per_fpga(0.5, W // URAM)}, 1 su 2 {core_per_fpga(0.5, 1.0)}, 1 su 4 {core_per_fpga(0.5, 0.5)}, '
           f'1 su 8 {core_per_fpga(0.5, 0.25)}')
     print(f'O8, core per FPGA (800 / 960 URAM libere, {o.bram:g} BRAM per core: tetto {BRAM_TETTO[0]} / {BRAM_TETTO[1]}), '
           'densità della FPGA più carica:')
@@ -124,7 +124,7 @@ def main():
         prog = (1 - s) + s / G
         print(f'O5, s {s:.4f}, G {G}: programma per core {prog:.4f} URAM; URAM di programma {n} -> {n * prog:.0f} '
               f'(risparmio {n * (1 - prog):.0f}, {100 * (1 - prog):.1f}%)')
-        for nome, d in casi + [('1 su 4', 0.5), ('1 su 8', 0.25)]:
+        for nome, d in casi + [('1 su 2', 1.0), ('1 su 4', 0.5), ('1 su 8', 0.25)]:
             c = core_per_fpga(prog, d)
             print(f'  con O8 {nome:11s}: {c[0]} / {c[1]} core per FPGA')
     return 0

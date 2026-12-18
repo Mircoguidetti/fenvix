@@ -11,22 +11,22 @@ core per FPGA (800/960 URAM, 4 BRAM per core: 420/504): oggi 266/320, al_posto 4
 1 core su 2 con 2 URAM: dati per FPGA 256, insieme 10 basta, al posto 68 core con memoria basta, core per FPGA 400/480
 1 core su 4 con 2 URAM: dati per FPGA 128, insieme 10 basta, al posto 68 core con memoria NON basta, core per FPGA 420/504
 1 core su 8 con 2 URAM: dati per FPGA 64, insieme 10 basta, al posto 68 core con memoria NON basta, core per FPGA 420/504
-due programmi per URAM: core con al più 2048 parole 2048 su 2048; core per FPGA con 0,5 URAM di programma: oggi 320/384, 1 su 4 420/504, 1 su 8 420/504
-programma condiviso s 0.9452 G 2: 0.5274 URAM per core, URAM di programma 2048 -> 1080; core per FPGA oggi 316/379, al_posto 420/504, insieme 420/504, 1 su 4 420/504, 1 su 8 420/504
-programma condiviso s 0.9452 G 4: 0.2911 URAM per core, URAM di programma 2048 -> 596; core per FPGA oggi 349/419, al_posto 420/504, insieme 420/504, 1 su 4 420/504, 1 su 8 420/504
-programma condiviso s 0.9452 G 8: 0.1729 URAM per core, URAM di programma 2048 -> 354; core per FPGA oggi 368/441, al_posto 420/504, insieme 420/504, 1 su 4 420/504, 1 su 8 420/504
-programma condiviso s 0.9583 G 2: 0.5209 URAM per core, URAM di programma 2048 -> 1067; core per FPGA oggi 317/380, al_posto 420/504, insieme 420/504, 1 su 4 420/504, 1 su 8 420/504
-programma condiviso s 0.9583 G 4: 0.2813 URAM per core, URAM di programma 2048 -> 576; core per FPGA oggi 350/420, al_posto 420/504, insieme 420/504, 1 su 4 420/504, 1 su 8 420/504
-programma condiviso s 0.9583 G 8: 0.1615 URAM per core, URAM di programma 2048 -> 331; core per FPGA oggi 370/444, al_posto 420/504, insieme 420/504, 1 su 4 420/504, 1 su 8 420/504
+due programmi per URAM: core con al più 2048 parole 2048 su 2048; core per FPGA con 0,5 URAM di programma: oggi 320/384, 1 su 2 420/504, 1 su 4 420/504, 1 su 8 420/504
+programma condiviso s 0.9452 G 2: 0.5274 URAM per core, URAM di programma 2048 -> 1080; core per FPGA oggi 316/379, al_posto 420/504, insieme 420/504, 1 su 2 420/504, 1 su 4 420/504, 1 su 8 420/504
+programma condiviso s 0.9452 G 4: 0.2911 URAM per core, URAM di programma 2048 -> 596; core per FPGA oggi 349/419, al_posto 420/504, insieme 420/504, 1 su 2 420/504, 1 su 4 420/504, 1 su 8 420/504
+programma condiviso s 0.9452 G 8: 0.1729 URAM per core, URAM di programma 2048 -> 354; core per FPGA oggi 368/441, al_posto 420/504, insieme 420/504, 1 su 2 420/504, 1 su 4 420/504, 1 su 8 420/504
+programma condiviso s 0.9583 G 2: 0.5209 URAM per core, URAM di programma 2048 -> 1067; core per FPGA oggi 317/380, al_posto 420/504, insieme 420/504, 1 su 2 420/504, 1 su 4 420/504, 1 su 8 420/504
+programma condiviso s 0.9583 G 4: 0.2813 URAM per core, URAM di programma 2048 -> 576; core per FPGA oggi 350/420, al_posto 420/504, insieme 420/504, 1 su 2 420/504, 1 su 4 420/504, 1 su 8 420/504
+programma condiviso s 0.9583 G 8: 0.1615 URAM per core, URAM di programma 2048 -> 331; core per FPGA oggi 370/444, al_posto 420/504, insieme 420/504, 1 su 2 420/504, 1 su 4 420/504, 1 su 8 420/504
 FPGA 0: core 80, URAM dati oggi 160, al_posto 69, insieme 14, una_a_testa 166
 core per FPGA (800/960 URAM, 4 BRAM per core: 420/504): oggi 266/320, al_posto 420/504, insieme 420/504, una_a_testa 260/312
 1 core su 2 con 2 URAM: dati per FPGA 80, insieme 14 basta, al posto 62 core con memoria NON basta, core per FPGA 400/480
 1 core su 4 con 2 URAM: dati per FPGA 40, insieme 14 basta, al posto 62 core con memoria NON basta, core per FPGA 420/504
 1 core su 8 con 2 URAM: dati per FPGA 20, insieme 14 basta, al posto 62 core con memoria NON basta, core per FPGA 420/504
-due programmi per URAM: core con al più 2048 parole 0 su 80; core per FPGA con 0,5 URAM di programma: oggi 320/384, 1 su 4 420/504, 1 su 8 420/504
-programma condiviso s 0.2391 G 32: 0.7684 URAM per core, URAM di programma 80 -> 61; core per FPGA oggi 288/346, al_posto 420/504, insieme 420/504, 1 su 4 420/504, 1 su 8 420/504
-programma condiviso s 0.3851 G 32: 0.6269 URAM per core, URAM di programma 80 -> 50; core per FPGA oggi 304/365, al_posto 420/504, insieme 420/504, 1 su 4 420/504, 1 su 8 420/504
-programma condiviso s 0.4760 G 8: 0.5835 URAM per core, URAM di programma 80 -> 47; core per FPGA oggi 309/371, al_posto 420/504, insieme 420/504, 1 su 4 420/504, 1 su 8 420/504
+due programmi per URAM: core con al più 2048 parole 0 su 80; core per FPGA con 0,5 URAM di programma: oggi 320/384, 1 su 2 420/504, 1 su 4 420/504, 1 su 8 420/504
+programma condiviso s 0.2391 G 32: 0.7684 URAM per core, URAM di programma 80 -> 61; core per FPGA oggi 288/346, al_posto 420/504, insieme 420/504, 1 su 2 420/504, 1 su 4 420/504, 1 su 8 420/504
+programma condiviso s 0.3851 G 32: 0.6269 URAM per core, URAM di programma 80 -> 50; core per FPGA oggi 304/365, al_posto 420/504, insieme 420/504, 1 su 2 420/504, 1 su 4 420/504, 1 su 8 420/504
+programma condiviso s 0.4760 G 8: 0.5835 URAM per core, URAM di programma 80 -> 47; core per FPGA oggi 309/371, al_posto 420/504, insieme 420/504, 1 su 2 420/504, 1 su 4 420/504, 1 su 8 420/504
 FPGA 3: core 256, URAM dati oggi 512, al_posto 72, insieme 10, una_a_testa 126
 FPGA 6: core 256, URAM dati oggi 512, al_posto 68, insieme 10, una_a_testa 163
 FPGA 5: core 256, URAM dati oggi 512, al_posto 61, insieme 9, una_a_testa 104
@@ -39,22 +39,22 @@ core per FPGA (800/960 URAM, 3 BRAM per core: 560/672): oggi 266/320, al_posto 5
 1 core su 2 con 2 URAM: dati per FPGA 256, insieme 10 basta, al posto 68 core con memoria basta, core per FPGA 400/480
 1 core su 4 con 2 URAM: dati per FPGA 128, insieme 10 basta, al posto 68 core con memoria NON basta, core per FPGA 533/640
 1 core su 8 con 2 URAM: dati per FPGA 64, insieme 10 basta, al posto 68 core con memoria NON basta, core per FPGA 560/672
-due programmi per URAM: core con al più 2048 parole 2048 su 2048; core per FPGA con 0,5 URAM di programma: oggi 320/384, 1 su 4 560/672, 1 su 8 560/672
-programma condiviso s 0.9452 G 2: 0.5274 URAM per core, URAM di programma 2048 -> 1080; core per FPGA oggi 316/379, al_posto 560/672, insieme 560/672, 1 su 4 560/672, 1 su 8 560/672
-programma condiviso s 0.9452 G 4: 0.2911 URAM per core, URAM di programma 2048 -> 596; core per FPGA oggi 349/419, al_posto 560/672, insieme 560/672, 1 su 4 560/672, 1 su 8 560/672
-programma condiviso s 0.9452 G 8: 0.1729 URAM per core, URAM di programma 2048 -> 354; core per FPGA oggi 368/441, al_posto 560/672, insieme 560/672, 1 su 4 560/672, 1 su 8 560/672
-programma condiviso s 0.9583 G 2: 0.5209 URAM per core, URAM di programma 2048 -> 1067; core per FPGA oggi 317/380, al_posto 560/672, insieme 560/672, 1 su 4 560/672, 1 su 8 560/672
-programma condiviso s 0.9583 G 4: 0.2813 URAM per core, URAM di programma 2048 -> 576; core per FPGA oggi 350/420, al_posto 560/672, insieme 560/672, 1 su 4 560/672, 1 su 8 560/672
-programma condiviso s 0.9583 G 8: 0.1615 URAM per core, URAM di programma 2048 -> 331; core per FPGA oggi 370/444, al_posto 560/672, insieme 560/672, 1 su 4 560/672, 1 su 8 560/672
+due programmi per URAM: core con al più 2048 parole 2048 su 2048; core per FPGA con 0,5 URAM di programma: oggi 320/384, 1 su 2 533/640, 1 su 4 560/672, 1 su 8 560/672
+programma condiviso s 0.9452 G 2: 0.5274 URAM per core, URAM di programma 2048 -> 1080; core per FPGA oggi 316/379, al_posto 560/672, insieme 560/672, 1 su 2 523/628, 1 su 4 560/672, 1 su 8 560/672
+programma condiviso s 0.9452 G 4: 0.2911 URAM per core, URAM di programma 2048 -> 596; core per FPGA oggi 349/419, al_posto 560/672, insieme 560/672, 1 su 2 560/672, 1 su 4 560/672, 1 su 8 560/672
+programma condiviso s 0.9452 G 8: 0.1729 URAM per core, URAM di programma 2048 -> 354; core per FPGA oggi 368/441, al_posto 560/672, insieme 560/672, 1 su 2 560/672, 1 su 4 560/672, 1 su 8 560/672
+programma condiviso s 0.9583 G 2: 0.5209 URAM per core, URAM di programma 2048 -> 1067; core per FPGA oggi 317/380, al_posto 560/672, insieme 560/672, 1 su 2 526/631, 1 su 4 560/672, 1 su 8 560/672
+programma condiviso s 0.9583 G 4: 0.2813 URAM per core, URAM di programma 2048 -> 576; core per FPGA oggi 350/420, al_posto 560/672, insieme 560/672, 1 su 2 560/672, 1 su 4 560/672, 1 su 8 560/672
+programma condiviso s 0.9583 G 8: 0.1615 URAM per core, URAM di programma 2048 -> 331; core per FPGA oggi 370/444, al_posto 560/672, insieme 560/672, 1 su 2 560/672, 1 su 4 560/672, 1 su 8 560/672
 FPGA 0: core 80, URAM dati oggi 160, al_posto 69, insieme 14, una_a_testa 166
 core per FPGA (800/960 URAM, 3 BRAM per core: 560/672): oggi 266/320, al_posto 429/515, insieme 560/672, una_a_testa 260/312
 1 core su 2 con 2 URAM: dati per FPGA 80, insieme 14 basta, al posto 62 core con memoria NON basta, core per FPGA 400/480
 1 core su 4 con 2 URAM: dati per FPGA 40, insieme 14 basta, al posto 62 core con memoria NON basta, core per FPGA 533/640
 1 core su 8 con 2 URAM: dati per FPGA 20, insieme 14 basta, al posto 62 core con memoria NON basta, core per FPGA 560/672
-due programmi per URAM: core con al più 2048 parole 0 su 80; core per FPGA con 0,5 URAM di programma: oggi 320/384, 1 su 4 560/672, 1 su 8 560/672
-programma condiviso s 0.2391 G 32: 0.7684 URAM per core, URAM di programma 80 -> 61; core per FPGA oggi 288/346, al_posto 490/588, insieme 560/672, 1 su 4 560/672, 1 su 8 560/672
-programma condiviso s 0.3851 G 32: 0.6269 URAM per core, URAM di programma 80 -> 50; core per FPGA oggi 304/365, al_posto 537/644, insieme 560/672, 1 su 4 560/672, 1 su 8 560/672
-programma condiviso s 0.4760 G 8: 0.5835 URAM per core, URAM di programma 80 -> 47; core per FPGA oggi 309/371, al_posto 553/663, insieme 560/672, 1 su 4 560/672, 1 su 8 560/672
+due programmi per URAM: core con al più 2048 parole 0 su 80; core per FPGA con 0,5 URAM di programma: oggi 320/384, 1 su 2 533/640, 1 su 4 560/672, 1 su 8 560/672
+programma condiviso s 0.2391 G 32: 0.7684 URAM per core, URAM di programma 80 -> 61; core per FPGA oggi 288/346, al_posto 490/588, insieme 560/672, 1 su 2 452/542, 1 su 4 560/672, 1 su 8 560/672
+programma condiviso s 0.3851 G 32: 0.6269 URAM per core, URAM di programma 80 -> 50; core per FPGA oggi 304/365, al_posto 537/644, insieme 560/672, 1 su 2 491/590, 1 su 4 560/672, 1 su 8 560/672
+programma condiviso s 0.4760 G 8: 0.5835 URAM per core, URAM di programma 80 -> 47; core per FPGA oggi 309/371, al_posto 553/663, insieme 560/672, 1 su 2 505/606, 1 su 4 560/672, 1 su 8 560/672
 FPGA 3: core 256, URAM dati oggi 512, al_posto 72, insieme 10, una_a_testa 126
 FPGA 6: core 256, URAM dati oggi 512, al_posto 68, insieme 10, una_a_testa 163
 FPGA 5: core 256, URAM dati oggi 512, al_posto 61, insieme 9, una_a_testa 104
@@ -67,19 +67,19 @@ core per FPGA (800/960 URAM, 2 BRAM per core: 840/1008): oggi 266/320, al_posto 
 1 core su 2 con 2 URAM: dati per FPGA 256, insieme 10 basta, al posto 68 core con memoria basta, core per FPGA 400/480
 1 core su 4 con 2 URAM: dati per FPGA 128, insieme 10 basta, al posto 68 core con memoria NON basta, core per FPGA 533/640
 1 core su 8 con 2 URAM: dati per FPGA 64, insieme 10 basta, al posto 68 core con memoria NON basta, core per FPGA 640/768
-due programmi per URAM: core con al più 2048 parole 2048 su 2048; core per FPGA con 0,5 URAM di programma: oggi 320/384, 1 su 4 800/960, 1 su 8 840/1008
-programma condiviso s 0.9452 G 2: 0.5274 URAM per core, URAM di programma 2048 -> 1080; core per FPGA oggi 316/379, al_posto 840/1008, insieme 840/1008, 1 su 4 778/934, 1 su 8 840/1008
-programma condiviso s 0.9452 G 4: 0.2911 URAM per core, URAM di programma 2048 -> 596; core per FPGA oggi 349/419, al_posto 840/1008, insieme 840/1008, 1 su 4 840/1008, 1 su 8 840/1008
-programma condiviso s 0.9452 G 8: 0.1729 URAM per core, URAM di programma 2048 -> 354; core per FPGA oggi 368/441, al_posto 840/1008, insieme 840/1008, 1 su 4 840/1008, 1 su 8 840/1008
-programma condiviso s 0.9583 G 2: 0.5209 URAM per core, URAM di programma 2048 -> 1067; core per FPGA oggi 317/380, al_posto 840/1008, insieme 840/1008, 1 su 4 783/940, 1 su 8 840/1008
-programma condiviso s 0.9583 G 4: 0.2813 URAM per core, URAM di programma 2048 -> 576; core per FPGA oggi 350/420, al_posto 840/1008, insieme 840/1008, 1 su 4 840/1008, 1 su 8 840/1008
-programma condiviso s 0.9583 G 8: 0.1615 URAM per core, URAM di programma 2048 -> 331; core per FPGA oggi 370/444, al_posto 840/1008, insieme 840/1008, 1 su 4 840/1008, 1 su 8 840/1008
+due programmi per URAM: core con al più 2048 parole 2048 su 2048; core per FPGA con 0,5 URAM di programma: oggi 320/384, 1 su 2 533/640, 1 su 4 800/960, 1 su 8 840/1008
+programma condiviso s 0.9452 G 2: 0.5274 URAM per core, URAM di programma 2048 -> 1080; core per FPGA oggi 316/379, al_posto 840/1008, insieme 840/1008, 1 su 2 523/628, 1 su 4 778/934, 1 su 8 840/1008
+programma condiviso s 0.9452 G 4: 0.2911 URAM per core, URAM di programma 2048 -> 596; core per FPGA oggi 349/419, al_posto 840/1008, insieme 840/1008, 1 su 2 619/743, 1 su 4 840/1008, 1 su 8 840/1008
+programma condiviso s 0.9452 G 8: 0.1729 URAM per core, URAM di programma 2048 -> 354; core per FPGA oggi 368/441, al_posto 840/1008, insieme 840/1008, 1 su 2 682/818, 1 su 4 840/1008, 1 su 8 840/1008
+programma condiviso s 0.9583 G 2: 0.5209 URAM per core, URAM di programma 2048 -> 1067; core per FPGA oggi 317/380, al_posto 840/1008, insieme 840/1008, 1 su 2 526/631, 1 su 4 783/940, 1 su 8 840/1008
+programma condiviso s 0.9583 G 4: 0.2813 URAM per core, URAM di programma 2048 -> 576; core per FPGA oggi 350/420, al_posto 840/1008, insieme 840/1008, 1 su 2 624/749, 1 su 4 840/1008, 1 su 8 840/1008
+programma condiviso s 0.9583 G 8: 0.1615 URAM per core, URAM di programma 2048 -> 331; core per FPGA oggi 370/444, al_posto 840/1008, insieme 840/1008, 1 su 2 688/826, 1 su 4 840/1008, 1 su 8 840/1008
 FPGA 0: core 80, URAM dati oggi 160, al_posto 69, insieme 14, una_a_testa 166
 core per FPGA (800/960 URAM, 2 BRAM per core: 840/1008): oggi 266/320, al_posto 429/515, insieme 680/817, una_a_testa 260/312
 1 core su 2 con 2 URAM: dati per FPGA 80, insieme 14 basta, al posto 62 core con memoria NON basta, core per FPGA 400/480
 1 core su 4 con 2 URAM: dati per FPGA 40, insieme 14 basta, al posto 62 core con memoria NON basta, core per FPGA 533/640
 1 core su 8 con 2 URAM: dati per FPGA 20, insieme 14 basta, al posto 62 core con memoria NON basta, core per FPGA 640/768
-due programmi per URAM: core con al più 2048 parole 0 su 80; core per FPGA con 0,5 URAM di programma: oggi 320/384, 1 su 4 800/960, 1 su 8 840/1008
-programma condiviso s 0.2391 G 32: 0.7684 URAM per core, URAM di programma 80 -> 61; core per FPGA oggi 288/346, al_posto 490/588, insieme 840/1008, 1 su 4 630/756, 1 su 8 785/942
-programma condiviso s 0.3851 G 32: 0.6269 URAM per core, URAM di programma 80 -> 50; core per FPGA oggi 304/365, al_posto 537/644, insieme 840/1008, 1 su 4 709/851, 1 su 8 840/1008
-programma condiviso s 0.4760 G 8: 0.5835 URAM per core, URAM di programma 80 -> 47; core per FPGA oggi 309/371, al_posto 553/663, insieme 840/1008, 1 su 4 738/886, 1 su 8 840/1008
+due programmi per URAM: core con al più 2048 parole 0 su 80; core per FPGA con 0,5 URAM di programma: oggi 320/384, 1 su 2 533/640, 1 su 4 800/960, 1 su 8 840/1008
+programma condiviso s 0.2391 G 32: 0.7684 URAM per core, URAM di programma 80 -> 61; core per FPGA oggi 288/346, al_posto 490/588, insieme 840/1008, 1 su 2 452/542, 1 su 4 630/756, 1 su 8 785/942
+programma condiviso s 0.3851 G 32: 0.6269 URAM per core, URAM di programma 80 -> 50; core per FPGA oggi 304/365, al_posto 537/644, insieme 840/1008, 1 su 2 491/590, 1 su 4 709/851, 1 su 8 840/1008
+programma condiviso s 0.4760 G 8: 0.5835 URAM per core, URAM di programma 80 -> 47; core per FPGA oggi 309/371, al_posto 553/663, insieme 840/1008, 1 su 2 505/606, 1 su 4 738/886, 1 su 8 840/1008
