@@ -35,11 +35,14 @@ Nessun file della v0 cambia, tranne D7. Motivo: la fase 2 e gemmini importano la
 `.fnx` v0 **identico byte per byte** a oggi (prova in T8).
 
 **D2. FNX-IR v2 (solo dentro convertitore e interprete).** Testo `fnxir 2`, uguale alla v0 più:
-- `clock NOME PERIODO FASE` una riga per clock (periodo e fase in tick base, periodo pari ≥ 2, 0 ≤ FASE < PERIODO).
-  **Calendario (D11):** livello del clock al tick `t` = 1 se `(t - FASE) mod PERIODO < PERIODO/2`, altrimenti 0,
-  anche per `t = -1` (prima del tick 0); fronte di salita al tick `t ≥ 0` se il livello passa da 0 (a `t-1`) a 1 (a
-  `t`), di discesa se passa da 1 a 0. Con questa regola il tick 0 ha un fronte solo se c'è davvero un passaggio, come
-  in Verilator quando il banco mette i livelli di `t = -1` prima del primo `eval`;
+- `clock NOME PERIODO FASE` una riga per clock (periodo e fase in tick base, periodo pari ≥ 2, **0 ≤ FASE < PERIODO/2**).
+  **Calendario (D11):** livello del clock al tick `t` = 1 se `(t - FASE) mod PERIODO < PERIODO/2`, altrimenti 0;
+  fronte di salita al tick `t` se il livello passa da 0 (a `t-1`) a 1 (a `t`), di discesa se passa da 1 a 0.
+  **Prima del tick 0 ogni clock vale 0**, come le porte di Verilator all'avvio: in Verilator un clock messo a 1 prima
+  del primo `eval` dà comunque una salita (MISURATO dai revisori del giro 2: 25 corse su 25 con fase ≥ PERIODO/2
+  diverse). Con FASE < PERIODO/2 la formula dà già 0 a `t = -1`, quindi il calendario resta periodico dal tick 0 e il
+  primo fronte di ogni clock è una salita, uguale a Verilator. FASE ≥ PERIODO/2 (clock che parte alto) → errore con
+  messaggio;
 - `reg ... dominio D` e `memw ... dominio D`, con `D = NOME` (salita) o `NOME~` (discesa, da `seq.clock_inv`);
 - riga `areset %REG %R %V` (reset asincrono: R 1 bit attivo alto, V costante), in una sezione nuova **dopo** le
   `next` e prima delle `memw`, perché R e V sono operazioni definite dopo la riga `reg` (ordine del contratto,
@@ -63,9 +66,8 @@ non dichiarato o non intero non si può scrivere: è la regola "solo rapporti in
 
 **D5. Cosa si ferma nella v1 (messaggio, mai risultato sbagliato).** Clock generati da registri o logica (misura del
 passo 1: il risultato dipende da `<=`/`=` e dal simulatore); reset asincrono che non viene da una porta (quattro
-controesempi del passo 1); clock usati come dati; `seq.clock_mux`; porte di clock con abilitazione scritte come logica nel Verilog
-(`assign gclk = clk & en`: sono clock generati, stesso problema del divisore). Le porte di clock con abilitazione
-**come cella** (`seq.clock_gate`, da Chisel `ClockGate`, approvate in CONTROLLO.md r. 274) entrano nella v1: vedi D12.
+controesempi del passo 1); clock usati come dati; `seq.clock_mux`; porte di clock con abilitazione, sia scritte come logica (`assign gclk =
+clk & en`: clock generati) sia come cella (`seq.clock_gate`): vedi D12.
 
 **D6. Reset asincrono da porta, anche attivo basso.** Si accetta `comb.xor(porta, 1)` come reset attivo basso
 (oggi fermato da S8c-bis). Valore V costante come oggi. Limite scritto: un ingresso di reset asincrono cambia solo all'inizio di un tick **attivo**;
@@ -74,12 +76,16 @@ plan-eng-review giro 1). Il guscio (D10) e il banco controllano questo limite e 
 reset asincrono cambia fuori da un tick attivo.
 **Tick 0 (corretto dopo il giro 1):** in Verilator le porte partono da 0, quindi `rst_n = 0` all'avvio è un reset
 già attivo **senza fronte**, e Verilator non resetta finché non arriva un fronte di clock; lo schema di oggi resetta
-subito (20.000 tick diversi su 20.000, RIPORTATO, revisore esterno giro 1). Correzione (provata dal revisore con 0
-differenze): per ogni reset R che può partire attivo senza fronte (attivo basso, valore di R prima del tick 0 = 1)
+subito (20.000 tick diversi su 20.000, RIPORTATO, revisore esterno giro 1). Correzione (provata con 0 differenze dal revisore esterno
+del giro 1 con un registro "R del tick prima", e nella forma qui sotto dalla plan-eng-review del giro 2: 85 corse
+contro Verilator, reset attivo basso partito a 0, impulsi a caso ai tick attivi, due clock con salita e discesa,
+RIPORTATO): per ogni reset R che può partire attivo senza fronte (attivo basso, valore di R prima del tick 0 = 1)
 un registro `interno` `Rp` = R del tick prima (iniziale = 1) e uno `e` ("il reset è arrivato con un fronte",
 iniziale 0): `e_ora = R and (not Rp or e)`; lettura `mux(e_ora, V, q)`; `next = mux(e_ora, V, mux(en_D, mux(R, V, d),
 q))`. Per un reset attivo alto da porta (valore prima del tick 0 = 0) `e_ora = R` sempre, quindi lo schema resta
-quello di oggi e l'uscita v0 non cambia.
+quello di oggi e l'uscita v0 non cambia. **Condizione:** clock e porte di reset valgono 0 prima del tick 0 (come in
+Verilator). Se un banco o il guscio mettono un reset a 1 prima del tick 0, lo schema sbaglia (6.000 differenze,
+RIPORTATO, giro 2): il guscio (D10) lo controlla e si ferma con un errore.
 
 **D7. Correzione del controllo Q5 nella v0** (buco trovato al passo 1: 5 design accettati e sbagliati in silenzio).
 Controllo rovesciato: una variabile scritta con `=` in un blocco con fronte, direttamente o in una funzione o task
@@ -90,28 +96,37 @@ ogni `=` su una variabile che sopravvive al blocco (più severo).
 
 **D8. Interprete2 (giudice indipendente).** Simula la v2 direttamente, senza passare da `abbassa.py`: a ogni tick
 attivo calcola tutto dai valori di inizio tick, poi aggiorna solo registri e memorie dei domini con un fronte; reset
-asincrono con priorità. Tre modi che devono dare lo stesso risultato: Verilator; Interprete2 sulla v2; interprete
+asincrono con priorità e con la regola del tick 0 di D6 (stato `Rp`/`e` per ogni reset attivo basso), scritta a
+parte da quella di `abbassa.py` (non la stessa funzione: è il secondo modo). Tre modi che devono dare lo stesso risultato: Verilator; Interprete2 sulla v2; interprete
 v0 (non cambiato) sul `.fnx` abbassato.
 
 **D9. Banco a più clock con Verilator.** Sottoclasse di `ModelloVerilator`: i clock oltre al primo passano come
-ingressi di 1 bit (così `compila()` non cambia); `valuta()` e `fronte()` riscritti. **Prima del primo `eval`, in
-tutte e due le copie di Verilator (P1, anche quella con `rand_reset` 1):** livelli di tutti i clock al tick -1 e
-ingressi al loro valore di partenza dichiarato (0, come le porte di Verilator); senza questo la seconda copia perde
-il primo fronte dei clock oltre al primo (rilievo ALTO della plan-eng-review giro 1: 1.999 cicli diversi su 2.000
-non visti). A ogni tick base **reale** (anche quelli non attivi, perché una discesa non usata non deve sparire) si
+ingressi di 1 bit (così `compila()` non cambia); `__init__` (che fa già un `eval`, `verilator.py` r. 110-111),
+`valuta()` e `fronte()` riscritti. Copia 0 (porte a 0 all'avvio, come il modello): primo `eval` con tutti i clock e
+gli ingressi a 0. Copia 1 della regola P1 (`rand_reset` 1, porte a 1 all'avvio): portare clock e reset a 0 dà fronti
+falsi (discese e reset attivi bassi al primo `eval`, MISURATO dai revisori del giro 2), quindi **il tick 0 si
+confronta in modo stretto solo con la copia 0** (nessuna maschera P1 al tick 0), e la copia 1 entra nella maschera
+dal tick 1. Limite scritto: i registri toccati da un fronte falso della copia 1 restano mascherati finché un fronte
+vero li riallinea (per un reset attivo basso: il primo fronte del suo dominio con il reset attivo); il banco conta e
+stampa i bit-ciclo stretti per nome, come oggi, e un nome mai stretto va dichiarato. A ogni tick base **reale** (anche quelli non attivi, perché una discesa non usata non deve sparire) si
 mettono i livelli dei clock e si chiama `eval`; gli ingressi cambiano solo all'inizio di un tick attivo, prima dei
 fronti; le uscite si leggono prima dei fronti, come oggi. Guasti messi apposta al tick 0 (fronte perso, reset
 senza fronte, fase sbagliata) per provare che il banco li vede.
 
-**D10. Guscio della fase 5 con più clock.** Controlla anche che i clock arrivino col calendario di `--clock` e che i
-reset asincroni cambino solo a un tick attivo: altrimenti si ferma con un errore. Il guscio non esiste ancora (grep in `lab/`: solo le stime di `ordine-uvm/margine.py`, nessun codice). Lavoro di N5: scrivere
+**D10. Guscio della fase 5 con più clock.** Controlla anche che i clock arrivino col calendario di `--clock`, che
+clock e reset asincroni valgano 0 prima del tick 0 e che i reset asincroni cambino solo a un tick attivo: altrimenti
+si ferma con un errore. Il guscio non esiste ancora (grep in `lab/`: solo le stime di `ordine-uvm/margine.py`, nessun codice). Lavoro di N5: scrivere
 la regola nel contratto e una funzione `tick_da_fronti()` provata nel banco D9: il guscio passa gli ingressi al
 motore a ogni tick attivo (cioè a ogni fronte usato di qualsiasi clock), con i valori di prima del fronte.
 
-**D12. Porte di clock con abilitazione (`seq.clock_gate`).** Registro sul clock `gclk = clock_gate(clk, en[,
-test_en])`: dominio di `clk` con abilitazione in più `en or test_en`, letta a inizio tick (la cella tiene `en` mentre
-`clk` è basso, quindi vale il valore di prima del fronte). Da provare contro Verilator (strada FIRRTL, con il
-Verilog della cella fatto da firtool); se la prova dà differenze, piano B: fermata con messaggio e limite scritto.
+**D12. Porte di clock con abilitazione (fuori dalla v1, cambiato dopo il giro 2).** Erano nel piano (CONTROLLO.md
+r. 274). Ma firtool 1.165 non scrive il Verilog della cella: lascia un'istanza `EICG_wrapper` che il cliente deve
+dare (MISURATO dai revisori del giro 2: `grep -c "module EICG_wrapper"` = 0). Il risultato dipende da com'è fatta la
+cella: con una cella a latch (come quella di rocket-chip) lo schema "abilitazione letta a inizio tick" dà 0
+differenze; con una porta AND 409-4.497 tick diversi; con un flip-flop 1.268-1.328 (RIPORTATO, giro 2). Il
+convertitore non vede la cella, quindi nella v1 **si ferma con un messaggio** (come oggi). Piano B per una v2 (0,5 g,
+STIMATO): accettare solo la cella a latch di rocket-chip riconosciuta dal suo testo esatto, con la prova contro
+Verilator.
 
 ## Lavori, stime e motivi (stime da senior, STIMATO)
 
@@ -120,19 +135,19 @@ Verilog della cella fatto da firtool); se la prova dà differenze, piano B: ferm
 | T1 | `Fnx2`, testo v2, lettore stretto, contratto `contratti/FNX-IR-v2.md` | 1 g | come la v0, più 3 righe nuove |
 | T2 | `Convertitore2`: domini per registro, porta di memoria e ritardi; `--clock`; negedge; fermate D5 | 1,5-2 g | il convertitore v0 chiama `_usa_clock` in 5 punti; domini anche nei registri di ritardo |
 | T3 | `abbassa.py` (D3) | 0,5-1 g | logica semplice, ma tick attivi e memorie vanno provati |
-| T4 | `Interprete2`, `calendario.py` e banco Verilator a più clock (D8, D9, D11), con i guasti al tick 0 | 1,25-1,75 g | il banco della fase 1 si usa da fuori; +0,25 g per il tick 0 (revisione) |
+| T4 | `Interprete2`, `calendario.py` e banco Verilator a più clock (D8, D9, D11), con i guasti al tick 0 e il tick 0 solo sulla copia 0 | 1,5-2 g | il banco della fase 1 si usa da fuori; +0,5 g per il tick 0 (revisioni giri 1 e 2) |
 | T5 | Reset attivo basso (D6), con il registro del tick 0 e il controllo degli impulsi fuori tick | 0,5-0,75 g | piano 0,5 g, più il tick 0 trovato in revisione |
-| T5b | Porte di clock con abilitazione (D12), prova contro Verilator | 0,5 g | erano nel piano (CONTROLLO.md r. 274) senza stima a parte |
 | T6 | Prove contro Verilator: chip nostro (2-3 clock, negedge, memoria fra domini, reset attivo basso) e `dpretet/async_fifo` (2 clock, reset attivi bassi), 3 modi (D8), rapporti diversi (1:1, 1:2, 2:3) | 1,5-2 g | come da piano (3-4 g per T4+T6) |
 | T7 | Misura del costo: istruzioni in più per le abilitazioni sul chip nostro e sul FIFO (compilatore della fase 2 usato da fuori) | 0,25 g | "costo nascosto da misurare" in CONTROLLO.md |
 | T8 | Uguaglianza v0: chip a un clock danno lo stesso `.fnx` (test della fase 1, PicoRV32) | 0,25 g | D1 |
 | T9 | Correzione Q5 (D7) | 0,5-1 g | nuovo, nato al passo 1 |
 | T10 | Guscio con più clock (D10) | 0,5 g | il guscio non esiste: solo regola e funzione |
 | T11 | gstack e revisore (questo piano, codice, risultati) | 1,5 g | come da piano |
-| | **Totale** | **10-12,75 g, 0 €** | piano: 8,5-11,5 g; +0,5-1 T9 (nuovo), +0,5 T5b, +0,25 T4 e +0-0,25 T5 (revisione) |
+| | **Totale** | **9,5-12,25 g, 0 €** | piano: 8,5-11,5 g; +0,5-1 T9 (nuovo), +0,5 T4 e +0-0,25 T5 (revisioni); le porte di clock con abilitazione escono (D12) |
 
-Ordine: T1 → T2 → T3 → T4 → T5 → T5b → T6 → T7, T8; T9 in mezzo (non dipende dagli altri); T10 dopo T6.
-T6 prova anche fasi diverse da 0 (anche ≥ PERIODO/2), L = 1 (rapporto 1:1) e reset attivo basso partito a 0.
+Ordine: T1 → T2 → T3 → T4 → T5 → T6 → T7, T8; T9 in mezzo (non dipende dagli altri); T10 dopo T6.
+T6 prova anche fasi diverse da 0 (fino a PERIODO/2 - 1; FASE ≥ PERIODO/2 deve dare l'errore), L = 1 (rapporto 1:1)
+e reset attivo basso partito a 0.
 
 ## Piani B
 
@@ -168,3 +183,13 @@ T6 prova anche fasi diverse da 0 (anche ≥ PERIODO/2), L = 1 (rapporto 1:1) e r
   memoria fra domini; reset). Correzioni: D2 calendario (D11), `areset` in una sezione dopo le `next`, D6 tick 0 e
   impulsi fuori tick, D9 livelli prima del primo `eval` e guasti al tick 0, D12 porte di clock con abilitazione, L = 1,
   stime rifatte.
+- Giro 2: `plan-eng-review` (`gstack/15-plan-eng-review-progetto-giro2.md`): **non pulito**, 2 alti (un clock a 1
+  prima del primo `eval` dà una salita in Verilator; la copia P1 parte con le porte a 1 e ha fronti falsi), 2 medi
+  (reset a 1 prima del tick 0; cella del clock gate non scritta da firtool), 3 bassi (somma; regola del tick 0 non
+  data a Interprete2 e citazione; `__init__` fa già un `eval`). Revisore esterno
+  (`gstack/16-revisore-esterno-progetto-giro2.md`): **non pulito**, 2 alti (gli stessi due: fronti falsi al primo
+  `eval`; cella del clock gate), 1 medio (reset a 1 prima del tick 0), 1 basso (`__init__`); `misura_q5.sh` pulito.
+  Tutti e due: lo schema D3/D6/D11 dà 0 differenze contro Verilator (24 e 85 corse) quando Verilator parte davvero
+  dai livelli del modello. Correzioni: FASE < PERIODO/2 e clock a 0 prima del tick 0; tick 0 confrontato solo con
+  la copia 0; il guscio si ferma se un reset non è 0 prima del tick 0; porte di clock con abilitazione fuori dalla
+  v1 (D12); regola del tick 0 in Interprete2; somma rifatta.
