@@ -1,0 +1,33 @@
+--- clock {'clka': (2, 0), 'clkb': (6, 1)}: 4 tick attivi in 6, primo tick attivo 0
+OK  giusto v2 seme 1: 0 differenze
+OK  giusto v0 seme 1: 0 differenze
+OK  giusto v2 seme 2: 0 differenze
+OK  giusto v0 seme 2: 0 differenze
+OK  fronte perso al primo tick attivo: DIFFERENZA tick attivo 0 (tick base 0): registro a diverso: interprete 0x0, verilator 0x22
+OK  reset attivo basso senza fronte (E = R): DIFFERENZA tick attivo 0 (tick base 0): uscita yc diversa: interprete 0x3, verilator 0x0
+OK  Rp sbagliato (iniziale0): DIFFERENZA tick attivo 0 (tick base 0): uscita yc diversa: interprete 0x3, verilator 0x0
+OK  Rp sbagliato (next_costante): DIFFERENZA tick attivo 3 (tick base 4): uscita yc diversa: interprete 0xa, verilator 0x3
+OK  Rp sbagliato (dominio_clkb): DIFFERENZA tick attivo 3 (tick base 4): uscita yc diversa: interprete 0xa, verilator 0x3
+OK  giusto v2 seme 1, reset che cambiano spesso: 0 differenze
+OK  giusto v0 seme 1, reset che cambiano spesso: 0 differenze
+OK  giusto v2 seme 2, reset che cambiano spesso: 0 differenze
+OK  giusto v0 seme 2, reset che cambiano spesso: 0 differenze
+OK  fase sbagliata in calendario.py: DIFFERENZA tick attivo 1: il banco vede fronti usati al tick 1 (['clkb']), l'interprete salta a 2
+OK  abilitazione sbagliata in abbassa: DIFFERENZA tick attivo 1 (tick base 1): registro a diverso: interprete 0x32, verilator 0x22
+--- clock {'clka': (4, 1), 'clkb': (10, 2)}: 8 tick attivi in 20, primo tick attivo 1
+OK  giusto v2 seme 1: 0 differenze
+OK  giusto v0 seme 1: 0 differenze
+OK  giusto v2 seme 2: 0 differenze
+OK  giusto v0 seme 2: 0 differenze
+OK  fronte perso al primo tick attivo: DIFFERENZA tick attivo 0 (tick base 1): registro a diverso: interprete 0x0, verilator 0x22
+OK  reset attivo basso senza fronte (E = R): DIFFERENZA tick attivo 0 (tick base 1): uscita yc diversa: interprete 0x3, verilator 0x0
+OK  Rp sbagliato (iniziale0): DIFFERENZA tick attivo 0 (tick base 1): uscita yc diversa: interprete 0x3, verilator 0x0
+OK  Rp sbagliato (next_costante): DIFFERENZA tick attivo 3 (tick base 7): uscita yc diversa: interprete 0xa, verilator 0x3
+OK  Rp sbagliato (dominio_clkb): DIFFERENZA tick attivo 3 (tick base 7): uscita yc diversa: interprete 0xa, verilator 0x3
+OK  giusto v2 seme 1, reset che cambiano spesso: 0 differenze
+OK  giusto v0 seme 1, reset che cambiano spesso: 0 differenze
+OK  giusto v2 seme 2, reset che cambiano spesso: 0 differenze
+OK  giusto v0 seme 2, reset che cambiano spesso: 0 differenze
+OK  fase sbagliata in calendario.py: DIFFERENZA tick attivo 1: il banco vede fronti usati al tick 2 (['clkb']), l'interprete salta a 3
+OK  abilitazione sbagliata in abbassa: DIFFERENZA tick attivo 1 (tick base 2): registro a diverso: interprete 0x32, verilator 0x22
+risultati: 30 su 30 come atteso
