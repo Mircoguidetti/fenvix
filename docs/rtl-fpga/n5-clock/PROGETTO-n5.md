@@ -335,3 +335,12 @@ corse per giro, RIPORTATO dai revisori).
   di `Rp` ed E messi apposta (T4) mostrano che il banco li vede.
 - Giro 1 dei revisori del codice: memoria scritta da due clock e blocchi lasciati come `llhd.process` ora si fermano
   con un messaggio che dice il motivo (prima "nome ripetuto" e "porta non usata").
+- T5 (scostamento da D6, scritto dopo il giro 2 dei revisori del codice): D6 dice "con 0 blocchi o più di uno la
+  conversione si ferma"; `converti2` accetta più blocchi alla stessa posizione (per esempio lo stesso modulo
+  istanziato più volte) se hanno tutti la stessa forma (`negedge porta` o `posedge`, sulle porte di ingresso, con lo
+  stesso numero di discese), e si ferma se sono diversi o se non ce n'è nessuno. Prova del revisore del giro 1
+  (`gstack/25-review-codice.md`): modulo con discesa e reset attivo basso istanziato due volte, 6 corse, 0
+  differenze.
+- Giro 2 dei revisori del codice: Q5 conta come "scritta con `=`" ogni riferimento in scrittura che non sta a
+  sinistra di un `<=` (anche argomenti `output` di funzioni); il guscio di prova scrive un contatore aggiornato con
+  `<=` in ogni riga F per vedere i fronti arrivati dopo le `<=`.

@@ -2,7 +2,8 @@
 
 Ogni caso è un modulo `q(clk, a, y_o, r_o)` con registri di 1 bit scritti in blocchi `always @(posedge clk)` con `=`
 o `<=`, letti da altri blocchi, fili, `always @*`, funzioni e uscite in modo casuale; in 4 casi su 10 c'è anche un
-sotto-modulo `ch` con una porta di uscita registrata (scritta con `=` o `<=`) letta dal padre. Per ogni caso: convertitore v0
+sotto-modulo `ch` con una porta di uscita registrata (scritta con `=` o `<=`) letta dal padre; in 3 su 10 una
+`function void` con un argomento `output` usata per scrivere i registri. Per ogni caso: convertitore v0
 (converti.py); se accetta, interprete FNX-IR contro Verilator (banco e confronto di controesempi/, 10.000 cicli).
 Conta: accettati uguali, accettati DIVERSI (deve essere 0), fermati da Q5, fermati da altro.
 Uso (dopo source $FNX_STRUMENTI/ambiente.sh): python3 -I casi_q5.py [N] [SEME] [PARALLELI] [CONVERTITORE]
@@ -49,6 +50,10 @@ def genera(r):
         righe.append("  wire yw;")
         righe.append(f"  ch u(.clk(clk), .d({r.choice(fonti)}), .y(yw));")
         lettori.append("yw")
+    fout = r.random() < 0.3
+    if fout:
+        # registro scritto attraverso l'argomento `output` di una function void (revisore esterno del codice, giro 2)
+        righe.append("  function automatic void setv(output logic o, input logic i); o = i; endfunction")
     # blocchi: ogni registro in un solo blocco
     resto = regs[:]
     r.shuffle(resto)
@@ -57,10 +62,13 @@ def genera(r):
         mie, resto = resto[:quanti], resto[quanti:]
         corpo = []
         for x in mie:
-            op = r.choice(["=", "<="])
+            op = r.choice(["=", "<="] + (["setv"] if fout else []))
             e1 = r.choice(fonti + lettori)
             e2 = r.choice(fonti + lettori)
-            corpo.append(f"{x} {op} {e1} {r.choice(['^', '&', '|'])} {e2};")
+            if op == "setv":
+                corpo.append(f"setv({x}, {e1} {r.choice(['^', '&', '|'])} {e2});")
+            else:
+                corpo.append(f"{x} {op} {e1} {r.choice(['^', '&', '|'])} {e2};")
         righe.append(f"  always @(posedge clk) begin {' '.join(corpo)} end")
         k += 1
     righe.append(f"  assign y_o = {r.choice(regs + [x for x in lettori if not x.endswith('()')])};")

@@ -62,7 +62,14 @@ CASI = {
         "always @(posedge clk2) s <= s + p; assign y = q ^ p ^ s;", ["clk=2", "clk2=6@1"], "llhd.process"),
     "memoria scritta da due clock": ("reg [7:0] m [0:3]; always @(posedge clk) m[x[1:0]] <= x; "
                                      "always @(posedge clk2) m[x[3:2]] <= x; assign y = m[x[5:4]];",
-                                     ["clk=2", "clk2=6@1"], "clock diversi"),
+                                     ["clk=2", "clk2=6@1"], "più di un blocco"),
+    "memoria scritta da due blocchi con lo stesso clock": ("reg [7:0] m [0:3]; always @(posedge clk) m[x[1:0]] <= x; "
+                                                           "always @(posedge clk) m[x[3:2]] <= x; assign y = m[x[5:4]];",
+                                                           ["clk=2"], "più di un blocco"),
+    "variabile temporanea con `=` e reset attivo basso": (
+        "reg [7:0] q, p, t; always @(posedge clk or negedge rst_n) if (!rst_n) q <= 8'd4; "
+        "else begin t = x + q; q <= t ^ p; end always @(posedge clk2) p <= p + q; assign y = q ^ p;",
+        ["clk=2", "clk2=6@1"], "variabile temporanea"),
     "65535 tick attivi, al limite": ("reg [7:0] r, s; always @(posedge clk) r <= x; always @(posedge clk2) s <= r; "
                                     "assign y = s;", ["clk=2", "clk2=131070"], None),
     "65537 tick attivi, oltre il limite": ("reg [7:0] r, s; always @(posedge clk) r <= x; "

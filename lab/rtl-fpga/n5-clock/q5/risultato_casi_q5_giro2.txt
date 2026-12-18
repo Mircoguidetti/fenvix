@@ -1,0 +1,54 @@
+convertitore: fase1/fnxir/converti.py con D7 e i collegamenti PIN, senza gli argomenti output delle funzioni (commit b2494300, giro 2 dei revisori del codice)
+caso 19: accettato_DIVERSO: 4982
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0, r4 = 1'b0;
+  reg t0;
+  always @* t0 = r4;
+  function automatic void setv(output logic o, input logic i); o = i; endfunction
+  always @(posedge clk) begin setv(r3, a ^ t0); r4 <= t0 | r2; end
+  always @(posedge clk) begin r2 <= r3 | r3; end
+  always @(posedge clk) begin r1 <= t0 ^ t0; end
+  assign y_o = r4;
+  assign r_o = r2;
+endmodule
+
+caso 139: accettato_DIVERSO: 2560
+module ch(input clk, input d, output reg y);
+  always @(posedge clk) y <= d;
+endmodule
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0;
+  wire w0 = r1;
+  wire yw;
+  ch u(.clk(clk), .d(r2), .y(yw));
+  function automatic void setv(output logic o, input logic i); o = i; endfunction
+  always @(posedge clk) begin setv(r2, a ^ w0); setv(r1, yw | a); end
+  assign y_o = w0;
+  assign r_o = r1;
+endmodule
+
+caso 180: accettato_DIVERSO: 3949
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0;
+  wire w0 = r1;
+  function automatic void setv(output logic o, input logic i); o = i; endfunction
+  always @(posedge clk) begin r3 <= w0 & r2; setv(r1, r2 ^ w0); end
+  always @(posedge clk) begin setv(r2, w0 | a); end
+  assign y_o = w0;
+  assign r_o = r1;
+endmodule
+
+caso 237: accettato_DIVERSO: 7459
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0, r4 = 1'b0;
+  wire w0 = r2;
+  reg t0;
+  always @* t0 = r1;
+  function automatic void setv(output logic o, input logic i); o = i; endfunction
+  always @(posedge clk) begin setv(r4, r3 ^ r1); setv(r3, r4 ^ a); end
+  always @(posedge clk) begin r1 <= r2 ^ r3; r2 <= r3 & r3; end
+  assign y_o = t0;
+  assign r_o = r4;
+endmodule
+
+300 casi (seme 1): accettato_DIVERSO 4, accettato_uguale 52, fermato_q5 244

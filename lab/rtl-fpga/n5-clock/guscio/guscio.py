@@ -71,11 +71,17 @@ def genera_sv(f, nome_modulo="fnx_guscio"):
     usc = [(n, f.larghezza(v)) for n, v in f.uscite]
     porte = [f"input wire {c}" for c in f.clocks] + \
             [f"input wire {'[' + str(w - 1) + ':0] ' if w > 1 else ''}{n}" for n, w in ingr + usc]
-    valori = " ".join(["%h"] * len(ingr)) + " | " + " ".join(["%h"] * len(usc))
-    argomenti = ", ".join(n for n, _w in ingr + usc)
+    # in coda a ogni riga F il contatore fnx_n, che cresce con `<=` a ogni fronte usato: due righe F dello stesso
+    # istante con contatori diversi vuol dire che un fronte è arrivato dopo le `<=` (clock fatto con `<=` nel banco;
+    # revisore esterno del codice, giro 2: senza contatore la forma (g) si vedeva solo se le uscite cambiavano)
+    valori = " ".join(["%h"] * len(ingr)) + " | " + " ".join(["%h"] * len(usc)) + " | %0d"
+    argomenti = ", ".join([n for n, _w in ingr + usc] + ["fnx_n"])
     r = [f"module {nome_modulo} #(parameter string FILE = \"guscio.log\") ({', '.join(porte)});",
          "  integer fd;",
+         "  reg [31:0] fnx_n = 0;",
          "  initial fd = $fopen(FILE, \"w\");"]
+    sens = " or ".join(("negedge " if d.endswith("~") else "posedge ") + d.rstrip("~") for d in sorted(f.domini_usati()))
+    r.append(f"  always @({sens}) fnx_n <= fnx_n + 1;")
     for dom in sorted(f.domini_usati()):
         clk = dom.rstrip("~")
         fr = "negedge" if dom.endswith("~") else "posedge"
@@ -101,14 +107,16 @@ def leggi_registro(testo, f):
         if not p:
             continue
         if p[0] == "F":
-            sep = p.index("|")
-            vi, vu = p[3:sep], p[sep + 1:]
+            seps = [j for j, x in enumerate(p) if x == "|"]
+            if len(seps) != 2 or seps[1] != len(p) - 2 or not p[-1].isdigit():
+                raise ErroreGuscio(f"riga {k + 1} del registro malformata: {riga}")
+            vi, vu = p[3:seps[0]], p[seps[0] + 1:seps[1]]
             if len(vi) != len(ingr) or len(vu) != len(usc):
                 raise ErroreGuscio(f"riga {k + 1} del registro malformata: {riga}")
             if any(re.search(r"[xzXZ]", x) for x in vi + vu):
                 raise ErroreGuscio(f"riga {k + 1}: valore X o Z campionato: {riga}")
             righe.append(("F", int(p[1]), p[2], dict(zip(ingr, (int(x, 16) for x in vi))),
-                          dict(zip(usc, (int(x, 16) for x in vu)))))
+                          dict(zip(usc, (int(x, 16) for x in vu))), int(p[-1])))
         elif p[0] in ("C", "R"):
             righe.append((p[0], int(p[1]), p[2], int(p[3], 2) if re.fullmatch(r"[01]", p[3]) else None, None))
         elif p[0] == "I":
@@ -134,9 +142,10 @@ def tick_da_fronti(righe, f, t_base, t_zero=0):
     usati = f.domini_usati()
     # 1. calendario: ogni cambio di livello di ogni clock al tempo giusto
     livello = {c: 0 for c in f.clocks}
-    for tipo, t, nome, v, _x in righe:
-        if tipo != "C":
+    for riga in righe:
+        if riga[0] != "C":
             continue
+        _tipo, t, nome, v, _x = riga
         if v is None:
             raise ErroreGuscio(f"clock {nome} a X o Z al tempo {t}")
         if v == livello[nome]:
@@ -158,15 +167,19 @@ def tick_da_fronti(righe, f, t_base, t_zero=0):
     for riga in righe:
         if riga[0] == "F":
             if attuale is None or attuale[0] != riga[1]:
-                attuale = [riga[1], [], riga[3], riga[4]]
+                attuale = [riga[1], [], riga[3], riga[4], riga[5]]
                 gruppi.append(attuale)
+            if riga[5] != attuale[4]:
+                raise ErroreGuscio(f"tempo {riga[1]}: il fronte di {riga[2]} arriva dopo le `<=` dello stesso istante "
+                                   f"(clock fatto con `<=` nel banco o in un altro modulo): i blocchi del chip su "
+                                   f"quel fronte vedono valori già aggiornati, il modello no")
             if riga[3] != attuale[2] or riga[4] != attuale[3]:
                 raise ErroreGuscio(f"tempo {riga[1]}: due fronti dello stesso istante vedono valori diversi (un "
                                    f"ingresso o un clock è cambiato con `=` o in un altro passo dello stesso istante)")
             attuale[1].append(riga[2])
     h, attivi = cal.tick_attivi(f.clocks, usati)
     risultato = []
-    for k, (t, doms, ingr, usc) in enumerate(gruppi):
+    for k, (t, doms, ingr, usc, _n) in enumerate(gruppi):
         atteso = cal.tick_reale(attivi, h, k)
         if t != t_zero + atteso * t_base or set(doms) != set(attivi[k % len(attivi)][1]):
             raise ErroreGuscio(f"tick attivo {k}: fronti {sorted(doms)} al tempo {t}, il calendario vuole "
@@ -191,13 +204,12 @@ def tick_da_fronti(righe, f, t_base, t_zero=0):
             if riga[1] in per_istante:
                 cambi_istante.setdefault(riga[1], set()).add(riga[2])
     alti, bassi = porte_reset_tipo(f)
-    # 5. reset prima del tick 0: cambi registrati prima di t_zero
-    for p in resets:
-        v = 0
-        for riga in righe:
-            if riga[0] == "R" and riga[2] == p and riga[1] < t_zero and riga[3] != v:
-                _reset_prima_del_tick0(p, v, riga[3], f"tempo {riga[1]}", alti, bassi)
-                v = riga[3]
+    # 5. reset prima del tick 0: una riga R è sempre un cambio (il valore iniziale della dichiarazione non scrive
+    #    righe), quindi una riga a 0 di un reset attivo basso è una discesa anche se il guscio non sa da quanto valeva
+    #    1 (revisori del codice, giro 2: `rst_n = 1` nella dichiarazione e poi 0 prima del tick 0)
+    for riga in righe:
+        if riga[0] == "R" and riga[1] < t_zero:
+            _reset_prima_del_tick0(riga[2], 1 - riga[3], riga[3], f"tempo {riga[1]}", alti, bassi)
     valore = {n: 0 for _i, n, _w in f.ingressi}       # valore di ogni porta prima dell'istante guardato
     iniziale = {p: 0 for p in resets}
     lista = sorted((x for x in righe if x[0] in ("I", "R")), key=lambda x: x[1])

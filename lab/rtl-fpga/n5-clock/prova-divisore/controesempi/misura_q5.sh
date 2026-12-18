@@ -8,7 +8,7 @@ L=$(mktemp -d /tmp/n5_q5.XXXXXX)   # cartella nuova a ogni avvio: due misure ins
 CONV="$C/../../../fase1/fnxir/converti.py"
 [ -f "$CONV" ] || { echo "ERRORE: convertitore $CONV non trovato"; exit 1; }
 errori=0
-for f in q q2 qf qc qvf po2; do
+for f in q q2 qf qc qvf po2 fo; do
   for var in r2 r1; do
     v="$L/${f}_$var.v"
     sed "s/assign r_o = r2;/assign r_o = $var;/" "$C/$f.v" > "$v"

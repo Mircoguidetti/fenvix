@@ -78,11 +78,12 @@ class _Fnx2Conv(fnx2.Fnx2):
     def memoria(self, nome, w, profondita, vnome):
         base = self.conv._base
         if base is not None and base.nome == "seq.firreg" and any(d["nome"] == nome for d in self.mems.values()):
-            # circt-verilog 1.165 divide una memoria scritta da blocchi con clock diversi in due seq.firreg con lo
-            # stesso nome (MISURATO dai revisori del codice, giro 1): senza questo controllo la v0 si fermava con
-            # "nome ripetuto", senza dire perché
-            raise ErroreConversione(f"memoria {nome}: scritta da blocchi con clock diversi (circt-verilog la divide "
-                                    f"in due registri-array con lo stesso nome): non supportato (D5)")
+            # circt-verilog 1.165 divide una memoria scritta da più blocchi (con clock diversi, giro 1, o uguali,
+            # giro 2 dei revisori del codice) in più seq.firreg con lo stesso nome: senza questo controllo la v0 si
+            # fermava con "nome ripetuto", senza dire perché
+            raise ErroreConversione(f"memoria {nome}: scritta da più di un blocco always (con clock diversi o "
+                                    f"uguali: circt-verilog la divide in più registri-array con lo stesso nome): "
+                                    f"non supportato (D5); scriverla da un blocco solo")
         m = super().memoria(nome, w, profondita, vnome)
         base = self.conv._base
         if base is not None and base.nome == "seq.firreg":     # memoria fatta da un registro-array: un dominio solo
@@ -155,7 +156,10 @@ class Convertitore2(C.Convertitore):
             if nome in porte_dato:
                 raise ErroreConversione(f"--clock {nome}: per CIRCT è un ingresso di dati, non di clock: è usato in "
                                         f"logica (clock negato con un filo, porta di clock fatta con logica, clock "
-                                        f"letto come dato) o non è un clock: non supportato (D5)")
+                                        f"letto come dato), o circt-verilog ha tradotto un blocco in una forma che "
+                                        f"usa il clock come segnale (per esempio una variabile temporanea scritta "
+                                        f"con `=` in un blocco con reset asincrono), o non è un clock: non "
+                                        f"supportato (D5)")
             if nome not in porte_clock:
                 raise ErroreConversione(f"--clock {nome}: non è un ingresso di clock del modulo "
                                         f"(clock: {sorted(porte_clock)})")

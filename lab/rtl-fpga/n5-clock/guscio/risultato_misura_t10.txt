@@ -25,9 +25,9 @@ chip: ../fnxir2/chip/due.v; tick base = 10 unità di tempo; 3000 tick base per c
     seme 2: 2000 tick attivi, 0 differenze
     seme 3: 2000 tick attivi, 0 differenze
 (g) clkb fatto nel banco da clka con `<=` (diviso per 2) [clock clka=2 clkb=4@0]
-    seme 1: guscio FERMATO (tempo 10: due fronti dello stesso istante vedono valori diversi (un ingresso o un clock è cambiato con `=` o in un altro passo dello stesso istante)); senza la fermata: tick attivo 3 (tempo 70, fronti ['clka']): uscita yb: modello 0x77, chip 0x6a
-    seme 2: guscio FERMATO (tempo 10: due fronti dello stesso istante vedono valori diversi (un ingresso o un clock è cambiato con `=` o in un altro passo dello stesso istante)); senza la fermata: tick attivo 3 (tempo 70, fronti ['clka']): uscita yb: modello 0x47, chip 0x8e
-    seme 3: guscio FERMATO (tempo 10: due fronti dello stesso istante vedono valori diversi (un ingresso o un clock è cambiato con `=` o in un altro passo dello stesso istante)); senza la fermata: tick attivo 4 (tempo 90, fronti ['clka']): uscita yc: modello 0xb, chip 0x1c
+    seme 1: guscio FERMATO (tempo 10: il fronte di clkb arriva dopo le `<=` dello stesso istante (clock fatto con `<=` nel banco o in un altro modulo): i blocchi del chip su quel); senza la fermata: tick attivo 3 (tempo 70, fronti ['clka']): uscita yb: modello 0x77, chip 0x6a
+    seme 2: guscio FERMATO (tempo 10: il fronte di clkb arriva dopo le `<=` dello stesso istante (clock fatto con `<=` nel banco o in un altro modulo): i blocchi del chip su quel); senza la fermata: tick attivo 3 (tempo 70, fronti ['clka']): uscita yb: modello 0x47, chip 0x8e
+    seme 3: guscio FERMATO (tempo 10: il fronte di clkb arriva dopo le `<=` dello stesso istante (clock fatto con `<=` nel banco o in un altro modulo): i blocchi del chip su quel); senza la fermata: tick attivo 4 (tempo 90, fronti ['clka']): uscita yc: modello 0xb, chip 0x1c
 (g2) clkb fatto nel banco da clka con `=` (diviso per 2) [clock clka=2 clkb=4@0]
     seme 1: 1500 tick attivi, 0 differenze
     seme 2: 1500 tick attivi, 0 differenze
@@ -56,6 +56,22 @@ chip: ../fnxir2/chip/due.v; tick base = 10 unità di tempo; 3000 tick base per c
     seme 1: guscio FERMATO (clock clkb va a 0 al tempo 50 ma valeva già 0 per il guscio: un clock deve valere 0 prima del tick 0 (D11)); senza la fermata: il calendario stesso non torna: tick attivo 1: Interprete2 è al tick base 1, il guscio al tempo 30
     seme 2: guscio FERMATO (clock clkb va a 0 al tempo 50 ma valeva già 0 per il guscio: un clock deve valere 0 prima del tick 0 (D11)); senza la fermata: il calendario stesso non torna: tick attivo 1: Interprete2 è al tick base 1, il guscio al tempo 30
     seme 3: guscio FERMATO (clock clkb va a 0 al tempo 50 ma valeva già 0 per il guscio: un clock deve valere 0 prima del tick 0 (D11)); senza la fermata: il calendario stesso non torna: tick attivo 1: Interprete2 è al tick base 1, il guscio al tempo 30
+(n1) reset attivo basso a 1 dal valore iniziale, poi a 0 prima del tick 0 (a T/2) [clock clka=2 clkb=6@1]
+    seme 1: guscio FERMATO (reset attivo basso rst_n scende prima del tick 0 (tempo 5): reset del chip che il modello non vede (D6)); senza la fermata: tick attivo 0 (tempo 10, fronti ['clka']): uscita yc: modello 0x0, chip 0x3
+    seme 2: guscio FERMATO (reset attivo basso rst_n scende prima del tick 0 (tempo 5): reset del chip che il modello non vede (D6)); senza la fermata: tick attivo 0 (tempo 10, fronti ['clka']): uscita yc: modello 0x0, chip 0x3
+    seme 3: guscio FERMATO (reset attivo basso rst_n scende prima del tick 0 (tempo 5): reset del chip che il modello non vede (D6)); senza la fermata: tick attivo 0 (tempo 10, fronti ['clka']): uscita yc: modello 0x0, chip 0x3
+(n4) reset attivo basso a 1 dal valore iniziale, poi a 0 al tempo 0 [clock clka=2 clkb=6@1]
+    seme 1: guscio FERMATO (reset attivo basso rst_n scende prima del tick 0 (tempo 0): reset del chip che il modello non vede (D6)); senza la fermata: tick attivo 0 (tempo 10, fronti ['clka']): uscita yc: modello 0x0, chip 0x3
+    seme 2: guscio FERMATO (reset attivo basso rst_n scende prima del tick 0 (tempo 0): reset del chip che il modello non vede (D6)); senza la fermata: tick attivo 0 (tempo 10, fronti ['clka']): uscita yc: modello 0x0, chip 0x3
+    seme 3: guscio FERMATO (reset attivo basso rst_n scende prima del tick 0 (tempo 0): reset del chip che il modello non vede (D6)); senza la fermata: tick attivo 0 (tempo 10, fronti ['clka']): uscita yc: modello 0x0, chip 0x3
+(g3) chip g1 (registro di clka non su un'uscita), clkb fatto nel banco con `<=` [clock clka=2 clkb=4@0]
+    seme 1: guscio FERMATO (tempo 10: il fronte di clkb arriva dopo le `<=` dello stesso istante (clock fatto con `<=` nel banco o in un altro modulo): i blocchi del chip su quel); senza la fermata: tick attivo 3 (tempo 70, fronti ['clka']): uscita y: modello 0x59, chip 0xd0
+    seme 2: guscio FERMATO (tempo 10: il fronte di clkb arriva dopo le `<=` dello stesso istante (clock fatto con `<=` nel banco o in un altro modulo): i blocchi del chip su quel); senza la fermata: tick attivo 3 (tempo 70, fronti ['clka']): uscita y: modello 0xe1, chip 0x28
+    seme 3: guscio FERMATO (tempo 10: il fronte di clkb arriva dopo le `<=` dello stesso istante (clock fatto con `<=` nel banco o in un altro modulo): i blocchi del chip su quel); senza la fermata: tick attivo 3 (tempo 70, fronti ['clka']): uscita y: modello 0xad, chip 0xde
+(g4) chip g1, clkb fatto nel banco con `=` [clock clka=2 clkb=4@0]
+    seme 1: 1500 tick attivi, 0 differenze
+    seme 2: 1500 tick attivi, 0 differenze
+    seme 3: 1500 tick attivi, 0 differenze
 (i) monitor del banco che legge le uscite dopo #0 sul fronte di clka (forma (a) per gli ingressi) [clock clka=2 clkb=6@1]
     seme 1: 2000 tick attivi, 0 differenze; monitor dopo #0: uscite del chip uguali a quelle di prima del fronte in 1500 su 1500; uscita scritta con `<=` letta col valore vecchio in 1500 su 1500
     seme 2: 2000 tick attivi, 0 differenze; monitor dopo #0: uscite del chip uguali a quelle di prima del fronte in 1500 su 1500; uscita scritta con `<=` letta col valore vecchio in 1500 su 1500

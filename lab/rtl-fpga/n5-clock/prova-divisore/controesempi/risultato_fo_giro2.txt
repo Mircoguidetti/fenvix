@@ -1,0 +1,3 @@
+convertitore: fase1/fnxir/converti.py del commit b2494300 (giro 1 corretto, senza gli argomenti output delle funzioni), misura_q5.sh con CONV cambiato
+fo.v r_o=r2: ACCETTATO dal convertitore, differenze semi 7/11/23: 5061/5092/5006
+fo.v r_o=r1: ACCETTATO dal convertitore, differenze semi 7/11/23: 5061/5092/5006

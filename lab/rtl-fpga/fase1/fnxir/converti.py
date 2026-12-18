@@ -363,12 +363,15 @@ def bloccanti_letti_da_altri_blocchi(sempre, per_indirizzo, albero=None):
         for parte in regione:
             locali = {x.get("addr") for x in _nodi(parte) if x.get("type") == "VAR"} \
                 if isinstance(parte, dict) and parte.get("type") in ("FUNC", "TASK") else set()
-            for x in _nodi(parte):
-                if x.get("type") == "ASSIGN":
-                    for y in _nodi(x.get("lhsp", [])):
-                        if y.get("type") in ("VARREF", "VARXREF") and y.get("access") in ("WR", "RW") \
-                                and y.get("varp") not in locali:
-                            scritte[y.get("varp")] = parte
+            # scritta con `=` = ogni riferimento in scrittura (WR, RW) che non sta a sinistra di un `<=`
+            # (ASSIGNDLY): anche gli argomenti `output`/`inout` di una funzione o task (VARREF WR sotto
+            # TASKREF/ARG, revisore esterno del codice giro 2: 5.061 differenze su 10.000 cicli), `++`, `+=`
+            nonbloccanti = {id(y) for x in _nodi(parte) if x.get("type") == "ASSIGNDLY"
+                            for y in _nodi(x.get("lhsp", []))}
+            for y in _nodi(parte):
+                if y.get("type") in ("VARREF", "VARXREF") and y.get("access") in ("WR", "RW") \
+                        and id(y) not in nonbloccanti and y.get("varp") not in locali:
+                    scritte[y.get("varp")] = parte
         for v in scritte:
             var = per_indirizzo.get(v, {})
             nome = var.get("origName", var.get("name", "?"))
