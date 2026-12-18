@@ -1,0 +1,27 @@
+# Programmi del compilatore di oggi (catene, spostamento, riparto dei registri) contro Verilator fino alla fine del programma di prova
+# comando (cartella lab/rtl-fpga/fase2): python modello/confronto_verilator.py CHIP --k K, con ulimit -v 8000000; codice d033cf6 + correzioni della revisione di fine fase (non toccano compilatore né modello: solo prove, corri.cpp, debug, soglia.awk); 17-18/12/2026
+# grande rifatto da solo dopo un riavvio della macchina che aveva fermato la prima corsa
+## pico (k 4)
+pico: FNX-IR 1987 operazioni; F = 1, k = 4, VCPL 635; firtool, conversione e Verilator 7 s, compilazione 1 s
+cicli confrontati: 621533 (uscite e stato del modello uguali a Verilator sui bit stretti a ogni ciclo), hash finale 32d346e3f6534847; registri 142, memorie 1; bit-ciclo stretti 1219438271, dipendenti da X 82051831; confronto 713 s (872 cicli/s, modello e due Verilator insieme) (MISURATO)
+firmware: testo 'ok\n', valore di fine 3331305460, accessi 153693
+nomi mai confrontati in modo stretto: 2, non dichiarati: []
+hash finale della fase 1 (interprete contro Verilator, stessi cicli): 32d346e3f6534847: uguale
+picco di memoria del processo 104 MiB, dei processi figli (firtool, Verilator) 152 MiB
+uscita 0
+## piccolo (k 64)
+piccolo: FNX-IR 12477 operazioni; F = 1, k = 64, VCPL 1232; firtool, conversione e Verilator 72 s, compilazione 7 s
+cicli confrontati: 24000 (uscite e stato del modello uguali a Verilator sui bit stretti a ogni ciclo), hash finale 19924d6d90606a1a; registri 702, memorie 41; bit-ciclo stretti 204700702, dipendenti da X 4844803298; confronto 951 s (25 cicli/s, modello e due Verilator insieme) (MISURATO)
+programma di prova (memoria MMIO del modello): segno di fine 0xc0ffee01 (atteso 0xc0ffee01), valore 0x2d13de8 (atteso 0x2d13de8)
+nomi mai confrontati in modo stretto: 156, non dichiarati: []
+hash finale della fase 1 (interprete contro Verilator, stessi cicli): 19924d6d90606a1a: uguale
+picco di memoria del processo 109 MiB, dei processi figli (firtool, Verilator) 475 MiB
+uscita 0
+## grande (k 128)
+grande: FNX-IR 32565 operazioni; F = 1, k = 128, VCPL 1465; firtool, conversione e Verilator 68 s, compilazione 23 s
+cicli confrontati: 26000 (uscite e stato del modello uguali a Verilator sui bit stretti a ogni ciclo), hash finale 931e949ea7e58ada; registri 1898, memorie 87; bit-ciclo stretti 503574907, dipendenti da X 21976389093; confronto 2017 s (13 cicli/s, modello e due Verilator insieme) (MISURATO)
+programma di prova (memoria MMIO del modello): segno di fine 0xc0ffee01 (atteso 0xc0ffee01), valore 0x2d13de8 (atteso 0x2d13de8)
+nomi mai confrontati in modo stretto: 558, non dichiarati: []
+hash finale della fase 1 (interprete contro Verilator, stessi cicli): 931e949ea7e58ada: uguale
+picco di memoria del processo 287 MiB, dei processi figli (firtool, Verilator) 461 MiB
+uscita 0

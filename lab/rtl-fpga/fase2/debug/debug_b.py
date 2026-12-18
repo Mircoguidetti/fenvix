@@ -312,7 +312,8 @@ def prova(chip, lavoro, n, w, k_foto, s_fisso=None, guasto=None, ctx=None):
                  f'cicli nell\'interprete {time.time() - t_r:.1f} s (MISURATO, questa macchina)')
     vcd, fst = os.path.join(lavoro, 'b1.vcd'), os.path.join(lavoro, 'b1.fst')
     libfst = os.path.join(lavoro, 'libfst.so')
-    if not os.path.exists(libfst):
+    sorgenti = [os.path.join(A.QUI, 'fst_scrivi.cpp'), os.path.join(A.QUI, 'lz4', 'lz4.h')]   # come debug_a.py
+    if not os.path.exists(libfst) or any(os.path.getmtime(x) > os.path.getmtime(libfst) for x in sorgenti):
         libfst = A.libreria_fst(lavoro)
     A.scrivi_onde(vcd, fst, sig, valori, s, libfst)
     chiave = ('tracce', s, n)

@@ -92,6 +92,9 @@ def ingressi_sbagliati(corri, d):
                           (f'zero {x} 1\n', 'illeggibile'), (f'0 {"z".encode().hex()} 1\n', 'sconosciuto')):
         r = lancia(corri, d, testo, righe, 1)
         assert r.returncode == 1 and parola in r.stdout, (righe, r.returncode, r.stdout)
+    for n in ('abc', '-5', '', '3x'):                  # numero di Vcycle non valido: exit 2, niente Vcycle
+        r = lancia(corri, d, testo, f'0 {x} 1f\n', n)
+        assert r.returncode == 2 and 'numero di Vcycle non valido' in r.stdout, (n, r.returncode, r.stdout)
     return testo, x
 
 
@@ -226,7 +229,7 @@ def main():
     seme = int(sys.argv[2]) if len(sys.argv) > 2 else 1
     conti, rovinati = tutte(prova_rocket_cpp.costruisci_corri(), n, seme)
     print(f'test_corri (seme {seme}): hash di corri uguali a veloce.hash_stato su modello_rif {conti}; ingressi a 2 parole letti; 6 ingressi '
-          f'sbagliati e {rovinati} file .fnxm rovinati fermati con un errore; 3 nomi strani con il testo intero; nomi doppi fermati')
+          f'sbagliati, 4 numeri di Vcycle non validi e {rovinati} file .fnxm rovinati fermati con un errore; 3 nomi strani con il testo intero; nomi doppi fermati')
 
 
 if __name__ == '__main__':

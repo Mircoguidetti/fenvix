@@ -104,8 +104,9 @@ dell'originale a ogni ciclo, e ogni `D` vale la lettura originale.
   si usa `array` della libreria standard, niente pacchetti nuovi (*deciso da Claude, da rivedere*; la misura usa
   numpy 2.5.3 del python3 di sistema in un processo a parte). Picco MISURATO sul 64
   core: 2.760 MiB.
-Ogni registro ha un padrone: la FPGA del suo pozzo (ISA §6). Ogni ingresso del chip va a tutte le FPGA che lo leggono; un ingresso che nessuna FPGA legge va nella FPGA 0 (ISA §6
-vuole un posto per ogni parola; rilievo 4).
+Ogni registro ha un padrone: la FPGA del suo pozzo (ISA §6). Ogni ingresso del chip va a tutte le FPGA che lo leggono, e in più la FPGA 0 li riceve tutti, anche quelli che nessuna
+FPGA legge (ISA §6 vuole un posto per ogni parola; rilievo 4; codice `compila_fpga.pezzo`, `p == 0 or i in d.letti[p]`;
+corretto il 17/12 alla revisione di fine fase: prima qui c'era scritto solo "un ingresso che nessuna FPGA legge").
 
 **X3. Una FPGA = un FNX-IR suo, compilato dal compilatore di oggi.** Per ogni FPGA g si scrive un FNX-IR con le
 operazioni dei suoi coni (le copie comprese), i suoi registri, memorie e uscite; ogni registro letto in g ma con il

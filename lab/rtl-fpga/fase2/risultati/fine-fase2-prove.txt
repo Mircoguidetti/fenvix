@@ -1,0 +1,36 @@
+# Prove della fase 2 rifatte alla revisione di fine fase (17-18/12/2026, codice d033cf6 + correzioni della revisione)
+# comando: `prove_tutte.sh` e `prove_tutte.sh guasti` (ogni file di prova con il python del venv, cartella lab/rtl-fpga/fase2); esito = codice di uscita (MISURATO)
+## prove
+motore/test/test_isa.py esito 0 secondi 0 ultima: test_isa: 7 prove passate
+motore/test/test_modello.py esito 0 secondi 0 ultima: test_modello: 27 prove passate
+compilatore/test/test_anticipa.py esito 0 secondi 6 ultima: test_anticipa: 1500 circuiti a caso, 3764 letture anticipate (857 in catena), 1835 non anticipabili; circuiti diversi dall'originale: 0 []
+compilatore/test/test_casi_fase1.py esito 0 secondi 14 ultima: test_casi_fase1: 34 casi uguali all'interprete, 1 saltati: ['F_LARGO']
+compilatore/test/test_catene_mux.py esito 0 secondi 12 ultima: test_catene_mux: 600 circuiti a caso, 4639 catene trasformate (47899 mux); diversi dall'originale: 0 []; mux trasformati meno degli attesi: []
+compilatore/test/test_compila.py esito 0 secondi 19 ultima: test_compila: 17 prove passate
+compilatore/test/test_compila_fase1.py esito 0 secondi 227 ultima: test_compila_fase1: 35 casi, 275 compilazioni uguali all'interprete, 11 che non stanno in k core: [('F_LARGO', 1, 1), ('F_LARGO', 1, 14), ('F_LARGO', 
+compilatore/test/test_compila_fpga.py esito 0 secondi 21 ultima: test_compila_fpga: circuiti con catene lunghe, F 2/4/8: 60 uguali all'interprete, 3588 mux in catene trasformate, 0 che non stanno in k core
+compilatore/test/test_costo.py esito 0 secondi 0 ultima: test_costo: tutto passato
+compilatore/test/test_legalizza.py esito 0 secondi 4 ultima: test_legalizza: 8 prove passate
+compilatore/test/test_registri.py esito 0 secondi 32 ultima: test_registri: tutte le prove passate
+compilatore/test/test_sposta.py esito 0 secondi 114 ultima: test_sposta: tutte le prove passate
+modello/test/test_compilati.py esito 0 secondi 20 ultima: test_compilati: 17 prove di test_compila con il modello C++ accanto, stato uguale a ogni Vcycle
+modello/test/test_confronto_verilator.py esito 0 secondi 106 ultima: test_confronto_verilator: tutti i guasti presi; dopo i guasti la corsa senza guasti passa (9747443736292d4d)
+modello/test/test_corri.py esito 0 secondi 2 ultima: test_corri (seme 1): hash di corri uguali a veloce.hash_stato su modello_rif {'senza errore': 48, 'con errore': 252, 'rifiutati': 0}; ingressi a 2 par
+modello/test/test_doppio.py esito 0 secondi 1 ultima: test_doppio: 38 prove passate sul modello C++ (27 di test_modello e 11 sue), due giri: primo Vcycle controllato (testi degli errori interi uguali a mo
+modello/test/test_fuzz.py esito 0 secondi 2 ultima: test_fuzz (seme 1): {'programmi': 3000, 'senza errore': 473, 'errore al primo Vcycle': 2468, 'errore dopo': 59, 'rifiutati': 0}, nessuna differenza fr
+debug/test/test_debug_a.py esito 0 secondi 108 ultima: TUTTE PASSATE
+debug/test/test_debug_b.py esito 0 secondi 133 ultima: TUTTE PASSATE
+## guasti (357 in tutto: 67+70+35+62+24+15+84)
+motore/test/test_guasti.py esito 0 secondi 14 ultima: test_guasti: 67 guasti, tutti presi
+compilatore/test/test_guasti_compila.py esito 0 secondi 575 ultima: test_guasti_compila: 70 guasti, tutti presi
+compilatore/test/test_guasti_fpga.py esito 0 secondi 217 ultima: test_guasti_fpga: 35 guasti, 35 presi; non presi: []
+compilatore/test/test_guasti_legalizza.py esito 0 secondi 60 ultima: test_guasti_legalizza: 62 guasti, tutti presi
+compilatore/test/test_guasti_registri.py esito 0 secondi 192 ultima: test_guasti_registri: 24 guasti, tutti presi
+compilatore/test/test_guasti_sposta.py esito 0 secondi 528 ultima: test_guasti_sposta: 15 guasti, tutti presi
+modello/test/test_guasti_cpp.py esito 0 secondi 358 ultima: test_guasti_cpp: 84 guasti, tutti presi (1 facendo cadere la libreria)
+## rifatte dopo le correzioni della revisione (test_compila_fpga, test_corri; ultime righe di test_debug_b)
+compilatore/test/test_compila_fpga.py esito 0 secondi 21 ultima: test_compila_fpga: circuiti con catene lunghe, F 2/4/8: 60 uguali all'interprete, 3588 mux in catene trasformate, 0 che non stanno in k core
+modello/test/test_corri.py esito 0 secondi 1 ultima: test_corri (seme 1): hash di corri uguali a veloce.hash_stato su modello_rif {'senza errore': 48, 'con errore': 252, 'rifiutati': 0}; ingressi a 2 parole letti; 6 ingressi sbagliati, 4 numeri di Vcycle non validi e 11 file .fnxm rovinati fermati con un errore; 3 nomi strani con il testo intero; nomi doppi fermati
+   B2: nomi 327 (135 senza nome FNX-IR), bit-ciclo stretti 3883140 (84.59%), valori diversi 0; mai stretti FNX-IR (a) 2 (b) 0; fili senza nome FNX-IR mai stretti 12 (contati, non fermano): ['TOP.pcpi_insn', 'TOP.picorv32.current_pc', 'TOP.picorv32.decoded_rs', 'TOP.picorv32.i', 'TOP.picorv32.irq_pending', 'TOP.picorv32.mem_16bit_buffer', 'TOP.picorv32.next_irq_pending', 'TOP.picorv32.pcpi_div_rd', 'TOP.picorv32.pcpi_int_rd', 'TOP.picorv32.pcpi_mul_rd', 'TOP.picorv32.pcpi_timeout_counter', 'TOP.trace_data']
+   B2 passata; 2 s
+TUTTE PASSATE

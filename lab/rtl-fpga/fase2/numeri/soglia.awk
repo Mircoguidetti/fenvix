@@ -36,6 +36,10 @@ END {
         }
         printf "\n"
     }
+    for (i = 1; i <= n; i++) {          # come soglia.py: ogni chip ha la sua riga ops
+        for (q = 1; q <= m; q++) if (onome[q] == nome[i]) break
+        if (q > m) { print "ERRORE: manca la riga ops di " nome[i] " in dati.txt"; exit 1 }
+    }
     # VCPL di lr10: R = VCPL x core in tutto / operazioni del chip; lr10 = R x (x86 lr10 / x86 per operazione del 64 core) / core
     for (q = 1; q <= m; q++) {
         for (i = 1; i <= n; i++) if (nome[i] == onome[q]) break

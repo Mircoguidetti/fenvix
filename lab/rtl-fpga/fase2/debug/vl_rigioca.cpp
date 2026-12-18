@@ -7,6 +7,7 @@
 // File di stato: una riga per voce, "R nome esadecimale" o "M nome indice esadecimale".
 // File degli ingressi: prima riga il numero di ingressi, poi una riga per ciclo con i valori in esadecimale.
 // Uso: vl_rigioca stato ingressi s N uscita.vcd
+#include <cctype>
 #include "vl_top.h"
 #include "verilated.h"
 #include "verilated_vcd_c.h"
@@ -21,6 +22,13 @@
 
 static int errori = 0;
 
+static std::string pulito(const std::string& esa) {   // cifre esadecimali minuscole, senza zeri in testa
+    std::string x;
+    for (char ch : esa) x += (char)std::tolower((unsigned char)ch);
+    size_t i = x.find_first_not_of('0');
+    return i == std::string::npos ? "0" : x.substr(i);
+}
+
 static void metti(vpiHandle h, const std::string& esa, const std::string& nome) {
     s_vpi_value v;
     v.format = vpiHexStrVal;
@@ -29,7 +37,7 @@ static void metti(vpiHandle h, const std::string& esa, const std::string& nome) 
     s_vpi_value r;                              // rilettura: la scrittura deve essere arrivata
     r.format = vpiHexStrVal;
     vpi_get_value(h, &r);
-    if (std::strtoull(r.value.str, nullptr, 16) != std::strtoull(esa.c_str(), nullptr, 16) && esa.size() <= 16) {
+    if (pulito(r.value.str) != pulito(esa)) {     // tutte le larghezze, anche oltre 64 bit
         std::fprintf(stderr, "rilettura diversa: %s scritto %s letto %s\n", nome.c_str(), esa.c_str(), r.value.str);
         ++errori;
     }

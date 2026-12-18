@@ -240,6 +240,8 @@ def main(argv=None):
     uguali, parole, a_caso_n, copie_init = casuali(a.n, a.seme)
     print(f'test_compila_fpga: {uguali} circuiti a caso uguali all\'interprete ({a_caso_n} con la divisione a caso), '
           f'{parole} parole scambiate in tutto, {copie_init} con scambi e valori iniziali diversi da 0')
+    # come test_sposta: una compilazione che fallisce non deve passare in silenzio (oggi stanno tutti, MISURATO)
+    assert uguali >= 0.9 * a.n, f'solo {uguali} circuiti su {a.n} compilati'
     assert parole > 0 and copie_init > 0
     info = senza_iperarchi()
     print(f'test_compila_fpga: circuito senza iperarchi diviso in 2 FPGA: uguale, operazioni per FPGA {info["operazioni_fpga"]}')
@@ -255,7 +257,7 @@ def main(argv=None):
     u, mux, ns = con_catene(max(20, a.n // 5), a.seme)
     print(f'test_compila_fpga: circuiti con catene lunghe, F 2/4/8: {u} uguali all\'interprete, {mux} mux in catene '
           f'trasformate, {ns} che non stanno in k core')
-    assert u > 0 and mux > 0
+    assert u > 0 and mux > 0 and ns == 0, (u, mux, ns)      # oggi stanno tutti (MISURATO)
     if a.fase1:
         u, ns = fase1(a.cicli)
         print(f'test_compila_fpga: casi della fase 1 con F = 2, 4 e 8: {u} compilazioni uguali all\'interprete, '

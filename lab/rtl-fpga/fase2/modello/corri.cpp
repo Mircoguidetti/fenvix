@@ -178,7 +178,9 @@ int main(int argc, char **argv) {
     std::sort(resto.begin(), resto.end(), per_nome);
     std::vector<uint16_t> buf(m->parole_stato() + 1);
     std::vector<std::vector<uint16_t>> valore(p.ingressi.size());
-    long N = atol(argv[3]);
+    char *fine_n = nullptr;
+    long N = std::strtol(argv[3], &fine_n, 10);
+    if (*argv[3] == 0 || *fine_n != 0 || N < 0) { di(std::string("errore: numero di Vcycle non valido: ") + argv[3]); return 2; }
     auto t0 = std::chrono::steady_clock::now();
     for (long ciclo = 0; ciclo < N; ciclo++) {
         auto it = cambi.find(ciclo);

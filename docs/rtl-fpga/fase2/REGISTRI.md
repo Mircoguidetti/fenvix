@@ -298,3 +298,12 @@ Se il lavoro finisce sotto 8 h o sopra 33 h, si rilegge tutto da capo (regola de
      pianifica ora (*deciso da Claude, da rivedere*); si pianifica, con la sua plan-eng-review, se la misura di t_x in
      fase 3a dipende dalle parole della coppia più carica: tenere l'albero solo nella FPGA 3 toglierebbe fino a 14.336
      parole (le 7 × 2.048, meno le uscite dell'albero che andrebbero mandate) e il riparto in 7 FPGA.
+11. **Differenza dal §2 punto 3 trovata alla revisione di fine fase (MISURATO dal revisore, script in
+   `/tmp/rev-fine-comp/s/`, non salvato nel repo):** il piano dice che gli ingressi che sono anche uscite del chip restano
+   nel primo core usato e non contano; il codice (`registri.py`, `guadagno` e `liberati`) li conta invece come liberati
+   quando il loro lettore si sposta. Caso del revisore: k 16, tutto nel core 0, 2.200 ingressi letti ciascuno da uno
+   `xor` dentro un albero di `or`, 1.100 dei quali anche uscite: stima a fine giro 1 2.032, vero 3.219 (senza le
+   uscite, stesse mosse, vero 2.119). Effetto: solo giri in più o un `ErroreRegistri` dopo i giri; il programma non
+   diventa sbagliato, perché il tetto vero lo controlla `calendario._alloca` dopo il riparto. Sul Rocket i riparti
+   chiudono in 1 giro a k 80 e k 96, quindi lì non ha dato giri in più (MISURATO). Non corretto ora (*deciso da Claude, da rivedere*): la
+   correzione cambia il riparto e chiede il suo giro di review; si fa se un chip si ferma per questo.

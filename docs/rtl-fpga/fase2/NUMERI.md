@@ -4,6 +4,10 @@ Base: `PROGETTO-fase2.md` §T8 (piano già passato da plan-eng-review). Programm
 rifatto in `numeri/soglia.awk`, dati in `numeri/dati.txt`; uscita in `lab/rtl-fpga/fase2/risultati/soglia.txt`.
 
 ## Cosa ha verificato / cosa NON ha verificato
+- **Aggiornato alla revisione di fine fase (18/12, `RISULTATI-fase2.md`):** i programmi di oggi (VCPL 635, 1.232,
+  1.465) sono confrontati con Verilator fino alla fine del programma di prova (`risultati/confronto-verilator-oggi.txt`,
+  MISURATO); il 64 core a k 96 (VCPL 5.135, da cui il margine 1,65) dà 300 cicli del modello C++ uguali
+  all'interprete, stesso hash di k 80 (`risultati/t8-64core-k96-cpp.txt`, MISURATO).
 - **Aggiornato il 17/12 sera (riparto dei registri, `REGISTRI.md`, commit 0534d2e):** il compilatore produce il
   programma al carico per core di lr10. **R misurato a quel carico** (64 core su 8 FPGA, k dato): k 80 (2.298
   operazioni per core, come lr10 a 266 core per FPGA) VCPL 6.084, **R 2,65**; k 96 (1.915, come lr10 a 320) VCPL 5.135,
@@ -58,6 +62,10 @@ Tabella intera in `lab/rtl-fpga/fase2/risultati/soglia.txt`.
 tre punti sono −0,0667 e −0,0780 per µs: diverse, quindi nessuna formula lineare in t_x (come questa, che è il conto
 del tempo di un ciclo) dà quei tre numeri. Il nostro 4,81 cade a 5 µs. Vale questo programma; il piano v2 non ha un
 programma nel repo.
+**Il 6,20 della voce B (clock 375-500 MHz, piano v3, RIPORTATO senza programma; `PROGETTO-fase2.md`, catena) non
+torna nemmeno lui:** con questo programma, a 375 MHz e 398 core per FPGA, l'efficienza ammessa è 8,39 (t_x 0), 7,92
+(2 µs), 7,22 (5 µs) e 6,05 (10 µs) (`risultati/soglia.txt`, riga 398); 6,20 vorrebbe t_x di circa 9,4 µs (conto a mano,
+lineare fra 0 e 10 µs). Vale questo programma (aggiunto alla revisione di fine fase, 17/12).
 
 ## 2. Numeri misurati (MISURATO dai dati del §0) e velocità (STIMATO)
 
