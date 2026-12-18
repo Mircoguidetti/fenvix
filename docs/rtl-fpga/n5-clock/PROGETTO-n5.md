@@ -43,7 +43,12 @@ Nessun file della v0 cambia, tranne D7. Motivo: la fase 2 e gemmini importano la
   giro 2: 25 corse su 25 con fase ≥ PERIODO/2 diverse; senza quell'opzione la salita non c'è, giro 3). Con FASE < PERIODO/2 la formula dà già 0 a `t = -1`, quindi il calendario resta periodico dal tick 0 e il
   primo fronte di ogni clock è una salita, uguale a Verilator. FASE ≥ PERIODO/2 (clock che parte alto) → errore con
   messaggio;
-- `reg ... dominio D` e `memw ... dominio D`, con `D = NOME` (salita) o `NOME~` (discesa, da `seq.clock_inv`);
+- `reg ... dominio D` e `memw ... dominio D`, con `D = NOME` (salita) o `NOME~` (discesa, da `seq.clock_inv`).
+  **La discesa si accetta solo nella forma `negedge porta` del sorgente**, letta nell'albero di Verilator come per
+  il reset (D6): `wire nclk = ~clk; always @(posedge nclk)` dà lo stesso `seq.clock_inv`, ma con `--public-flat-rw`
+  Verilator fa una salita in più al primo `eval` (2.000 tick diversi su 2.000; senza l'opzione 0; RIPORTATO,
+  revisore esterno giro 6). Sulla strada FIRRTL firtool scrive la discesa proprio in quella forma e l'albero non c'è:
+  lì `seq.clock_inv` **si ferma con un messaggio**;
 - riga `areset %REG %R %V` (reset asincrono: R 1 bit attivo alto, V costante), in una sezione nuova **dopo** le
   `next` e prima delle `memw`, perché R e V sono operazioni definite dopo la riga `reg` (ordine del contratto,
   FNX-IR.md §2); oggi S8c-bis lo scrive solo come mux.
@@ -76,11 +81,14 @@ già al primo `eval`, senza fronte di `rst_n`, mentre senza quell'opzione non re
 con lo schema qui sotto, RIPORTATO, revisore esterno giro 5): la risposta di Verilator dipende da un'opzione, quindi
 non c'è un risultato unico da copiare. Regola (sesto giro): sulla strada Verilog il convertitore legge nell'albero
 `--json-only` di Verilator (che legge già per Q2d-Q2g) la lista di sensibilità del blocco del registro, trovata
-con la posizione nel sorgente (file e riga, come fa Q2g); accetta il reset attivo basso solo se è `negedge` di una
+con (riga, colonna) nel testo unico preprocessato, come fa Q2g (l'albero numera le righe di quel testo: per esempio
+`wptr_full.v` r. 27 diventa la riga 162, e su una riga possono stare registri con forme diverse; RIPORTATO,
+plan-eng-review giro 6); la porta si riconosce da `direction INPUT` (nel FIFO le porte `input wire` hanno
+`varType WIRE`); con 0 blocchi o più di uno la conversione si ferma; accetta il reset attivo basso solo se è `negedge` di una
 porta di ingresso, e **ferma con un messaggio** ogni altra forma (`posedge` di un filo negato, logica). Sulla strada
 FIRRTL l'albero di Verilator non c'è e Chisel scrive il reset attivo basso come filo negato: lì resta solo il reset
-attivo alto da porta, come oggi. Il FIFO pubblico di T6 usa la forma `negedge` (`sync_r2w.v` r. 20, `wptr_full.v`
-r. 27 e 52, `rptr_empty.v` r. 29 e 50, MISURATO con grep). Valore V costante come oggi. Limite scritto: un ingresso di reset asincrono cambia solo all'inizio di un tick **attivo**;
+attivo alto da porta, come oggi. Il FIFO pubblico di T6 usa la forma `negedge` (`sync_r2w.v` r. 20, `sync_w2r.v` r. 20,
+`wptr_full.v` r. 27 e 52, `rptr_empty.v` r. 29 e 50, MISURATO con grep). Valore V costante come oggi. Limite scritto: un ingresso di reset asincrono cambia solo all'inizio di un tick **attivo**;
 un impulso fra due tick attivi non esiste nel modello (in Verilator resetta: 374 cicli diversi su 400, RIPORTATO,
 plan-eng-review giro 1). Il guscio (D10) e il banco controllano questo limite e si **fermano con un errore** se un
 reset asincrono cambia fuori da un tick attivo.
@@ -97,7 +105,9 @@ serve un secondo registro: il revisore esterno del giro 4 ha misurato 0 differen
 tolto (prima c'era `e_ora = R and (not Rp or e)`). Per un reset attivo alto da porta (valore prima del tick 0 = 0) `e_ora = R` sempre, quindi lo schema resta
 quello di oggi e l'uscita v0 non cambia. **Condizione:** clock e porte di reset valgono 0 prima del tick 0 (come in
 Verilator). Limite scritto: la regola del tick 0 copia Verilator con le opzioni del banco; per la forma `negedge`
-T5 la prova anche senza `--public-flat-rw` (una seconda compilazione solo per questo confronto) e, se le due
+T5 la prova anche senza `--public-flat-rw` (una seconda compilazione solo per questo confronto; senza l'opzione
+VPI non vede lo stato, quindi lì si confrontano solo le uscite; il giro 6 ha misurato 0 differenze in 72 + 72 corse
+con e senza l'opzione) e, se le due
 compilazioni non danno lo stesso risultato, anche questa forma si ferma quando il reset può essere attivo prima del
 primo fronte. Se un banco o il guscio mettono un reset a 1 prima del tick 0, lo schema sbaglia (6.000 differenze,
 RIPORTATO, giro 2): il guscio (D10) lo controlla e si ferma con un errore.
@@ -124,13 +134,18 @@ nascondere un errore nella finestra in cui lavora il tick 0 di D6 (giro 3: un gu
 Quindi **nel banco di N5 il confronto è stretto con la copia 0 a ogni tick** (nessuna maschera P1): FNX-IR e la copia
 0 partono tutti e due con registri e memorie a 0 (`--x-initial 0`), quindi un bit diverso è un errore. Sui chip di
 prova di N5 il confronto stretto con la copia 0 non dà fermate false (90 corse, RIPORTATO, plan-eng-review giro 3).
-La copia 1 resta solo come **informazione**: il banco stampa i nomi in cui la copia 1 è diversa dalla copia 0,
+Il banco di N5 ha un suo ciclo di confronto in `fnxir2/` (usa `Mappa` e `hash_stato` di `confronto.py` senza
+cambiarli; `confronta()` della fase 1 applica sempre la maschera della copia 1 e quindi non si usa qui). Il banco
+mette i livelli dei clock con un **suo** calcolo del calendario scritto a parte dalla formula D11 (non
+`calendario.py`), così un errore di fase nel calendario si vede (giro 6: con una funzione sola, 0 differenze su 12
+corse con la fase sbagliata; scritto a parte, 400 tick diversi su 400). La copia 1 resta solo come **informazione**: il banco stampa i nomi in cui la copia 1 è diversa dalla copia 0,
 contati dal secondo tick attivo: sono bit che dipendono da X **oppure** registri toccati dai fronti falsi della
 copia 1 al primo `eval` (giro 4: compaiono anche `q`, `ra`, `rb` per il reset falso); l'elenco non distingue i due
 casi e non entra nel confronto. Se un design vero ha bit che dipendono da X e si ferma per questo, piano B: maschera P1 solo sui nomi
 senza reset asincrono, con il limite scritto. I guasti messi apposta del banco (T4) comprendono: fronte perso al
 primo tick attivo, reset senza fronte (anche quando il primo tick attivo non è il tick 0, con fasi ≥ 1), `Rp`
-aggiornato male in D6, fase sbagliata, e il registro con valore iniziale e reset attivo basso del revisore esterno
+aggiornato male in D6 (con stimoli in cui il reset è attivo al primo tick attivo: con il reset già tolto al primo
+tick i guasti di `Rp` non si vedono, 0 su 18 contro 18 su 18, giro 6), fase sbagliata nel calendario, e il registro con valore iniziale e reset attivo basso del revisore esterno
 del giro 3 (con il confronto stretto il giro 4 ha visto i guasti di allora, 132 corse senza fermate false; il giro 5
 ha visto i 4 guasti di `Rp`, 330 corse senza fermate false; RIPORTATO). A ogni
 tick base **reale** (anche quelli non attivi, perché una discesa non usata non deve sparire) si
@@ -153,20 +168,26 @@ esempio diviso con `<=`). **Ogni forma si misura con due banchi:** quello C++ di
 istanzia il chip e lo guida con `<=` (come sarà il guscio, `PIANO-v4.md` r. 444): con le stesse porte nello stesso
 `eval`, un ingresso cambiato dal C++ e uno cambiato con `<=` da un banco SystemVerilog non danno lo stesso valore
 (RIPORTATO, plan-eng-review giro 5), quindi una regola vale solo se torna nei due. Ogni forma diventa una regola provata (0 differenze su più semi) oppure una **fermata con errore** del
-guscio. Il guscio guarda ogni `eval` e controlla anche il calendario di `--clock` e che clock e reset valgano 0
-prima del tick 0. Uscita di T10: tabella delle forme con il risultato misurato, regole nel contratto v2, funzione
+guscio. Forma del guscio da provare in T10 (giro 6, RIPORTATO): un modulo SystemVerilog che **campiona gli ingressi
+nel suo `always @(posedge ...)`** del clock del tick e scrive le uscite con `<=`; è risultato giusto nelle tre
+forme provate (ingressi cambiati dal C++, con `<=` e con `=` dal banco SV), mentre un guscio che guarda gli `eval`
+o scrive le uscite con `=` sbaglia (un ingresso cambiato con `=` dà il contrario della forma (b); un monitor dopo
+`#0` legge un valore sbagliato). T10 misura anche (h) ingressi cambiati con `=` sul fronte e (i) un monitor del
+banco che legge le uscite dopo `#0`. Il guscio controlla anche il calendario di `--clock` e che clock e reset
+valgano 0 prima del tick 0. **Le forme di banco che T10 non prova non si possono riconoscere tutte dal guscio:**
+la tabella delle forme provate va nel contratto v2 e nella documentazione per il cliente come limite. Uscita di T10: tabella delle forme con il risultato misurato, regole nel contratto v2, funzione
 `tick_da_fronti()` provata nel banco. Il guscio vero si costruisce nella fase 5.
 
-**D12. Porte di clock con abilitazione (fuori dalla v1, cambiato dopo il giro 2).** Erano nel piano (CONTROLLO.md
-r. 274). Ma firtool 1.165 non scrive il Verilog della cella: lascia un'istanza `EICG_wrapper` che il cliente deve
-dare (MISURATO dai revisori del giro 2: `grep -c "module EICG_wrapper"` = 0). Il risultato dipende da com'è fatta la
-cella: con una cella a latch (come quella di rocket-chip) lo schema "abilitazione letta a inizio tick" dà 0
-differenze; con una porta AND 409-4.497 tick diversi; con un flip-flop 1.268-1.328 (RIPORTATO, giro 2). Il
-convertitore non vede la cella, quindi nella v1 **si ferma con un messaggio** (come oggi). Togliere questo pezzo dal
-compito approvato è una decisione di Mirco: chiesta il 18/12; finché non risponde si lavora sulla raccomandazione
-(fuori dalla v1), che non cambia gli altri lavori. Piano B per una v2 (0,5 g,
-STIMATO): accettare solo la cella a latch di rocket-chip riconosciuta dal suo testo esatto, con la prova contro
-Verilator.
+**D12. Porte di clock con abilitazione: solo la cella a latch di rocket-chip (decisione di Mirco, 18/12 12:46
+UTC).** firtool 1.165 non scrive il Verilog della cella: lascia un'istanza `EICG_wrapper` che il cliente deve dare
+(MISURATO dai revisori del giro 2: `grep -c "module EICG_wrapper"` = 0). Con una cella a latch (come quella di
+rocket-chip) lo schema "abilitazione letta a inizio tick" dà 0 differenze; con una porta AND 409-4.497 tick diversi;
+con un flip-flop 1.268-1.328 (RIPORTATO, giro 2). Quindi: strada FIRRTL, opzione `--cella-clock-gate FILE`; il
+convertitore accetta `seq.clock_gate(clk, en[, test_en])` solo se `FILE` è byte per byte il `EICG_wrapper.v` di
+rocket-chip a un commit fissato (controllo con sha256), e lo stesso file va a Verilator; altrimenti si ferma con un
+messaggio. Dominio del registro: quello di `clk` con abilitazione in più `en or test_en` letta a inizio tick
+(in `abbassa.py`: `en_D and (en or test_en)`; in Interprete2 scritto a parte). Sulla strada Verilog la cella
+scritta a mano è logica o latch sul clock: si ferma, come oggi. Prova in T5b contro Verilator con il banco D9.
 
 ## Lavori, stime e motivi (stime da senior, STIMATO)
 
@@ -176,16 +197,17 @@ Verilator.
 | T2 | `Convertitore2`: domini per registro, porta di memoria e ritardi; `--clock`; negedge; fermate D5 | 1,5-2 g | il convertitore v0 chiama `_usa_clock` in 5 punti; domini anche nei registri di ritardo |
 | T3 | `abbassa.py` (D3) | 0,5-1 g | logica semplice, ma tick attivi e memorie vanno provati |
 | T4 | `Interprete2`, `calendario.py` e banco Verilator a più clock (D8, D9, D11), confronto stretto con la copia 0 e i guasti messi apposta di D9 | 1,5-2 g | il banco della fase 1 si usa da fuori; +0,5 g per il tick 0 (revisioni giri 1 e 2) |
-| T5 | Reset attivo basso (D6): registro `Rp`, controllo degli impulsi fuori tick, lettura della forma `negedge` nell'albero di Verilator, prova con e senza `--public-flat-rw` | 0,75-1 g | piano 0,5 g, più tick 0 e forma trovati in revisione |
+| T5 | Reset attivo basso e discesa (D6, D2): registro `Rp`, controllo degli impulsi fuori tick, lettura della forma `negedge` nell'albero di Verilator per reset e clock, prova con e senza `--public-flat-rw` | 0,75-1 g | piano 0,5 g, più tick 0 e forma trovati in revisione |
+| T5b | Porte di clock con abilitazione con la cella di rocket-chip (D12): controllo del file, dominio con abilitazione, prova contro Verilator (strada FIRRTL) | 0,5 g | decisione di Mirco; stima della card |
 | T6 | Prove contro Verilator: chip nostro (2-3 clock, negedge, memoria fra domini, reset attivo basso) e `dpretet/async_fifo` (2 clock, reset attivi bassi), 3 modi (D8), rapporti diversi (1:1, 1:2, 2:3) | 1,5-2 g | come da piano (3-4 g per T4+T6) |
 | T7 | Misura del costo: istruzioni in più per le abilitazioni sul chip nostro e sul FIFO (compilatore della fase 2 usato da fuori) | 0,25 g | "costo nascosto da misurare" in CONTROLLO.md |
 | T8 | Uguaglianza v0: chip a un clock danno lo stesso `.fnx` (test della fase 1, PicoRV32) | 0,25 g | D1 |
 | T9 | Correzione Q5 (D7) | 0,5-1 g | nuovo, nato al passo 1 |
-| T10 | Guscio con più clock (D10): misura delle 7 forme con banco C++ e banco SystemVerilog, regole o fermate, funzione | 1-1,5 g | il guscio non esiste; le regole si misurano (giri 4-5); piano 0,5-1,5 g |
+| T10 | Guscio con più clock (D10): misura delle 9 forme con banco C++ e banco SystemVerilog, guscio che campiona nel suo `always`, tabella dei limiti | 1-1,5 g | il guscio non esiste; le regole si misurano (giri 4-5); piano 0,5-1,5 g |
 | T11 | gstack e revisore (questo piano, codice, risultati) | 1,5 g | come da piano |
-| | **Totale** | **10,25-13,5 g, 0 €** | piano: 8,5-11,5 g; +0,5-1 T9 (nuovo), +0,5 T4, +0,25-0,5 T5 e +0,5 T10 (revisioni); le porte di clock con abilitazione escono (D12) |
+| | **Totale** | **10,75-14 g, 0 €** | piano: 8,5-11,5 g (con T10 a 0,5-1,5 g); in più: T9 +0,5-1 (nuovo), T4 +0,5, T5 +0,25-0,5, T10 +0,5 / +0 (revisioni), T5b +0,5 (porte di clock con abilitazione, che nel piano non avevano una riga a parte) |
 
-Ordine: T1 → T2 → T3 → T4 → T5 → T6 → T7, T8; T9 in mezzo (non dipende dagli altri); T10 dopo T6.
+Ordine: T1 → T2 → T3 → T4 → T5 → T5b → T6 → T7, T8; T9 in mezzo (non dipende dagli altri); T10 dopo T6.
 T6 prova anche fasi diverse da 0 (fino a PERIODO/2 - 1; FASE ≥ PERIODO/2 deve dare l'errore), L = 1 (rapporto 1:1)
 e reset attivo basso partito a 0.
 
@@ -258,7 +280,8 @@ e reset attivo basso partito a 0.
 
 ## Stato dopo 5 giri (non pulito: fermo e chiedo a Mirco, regola di CLAUDE.md; Mirco ha scelto il sesto giro, 18/12 12:45 UTC)
 
-Restano 2 alti, ognuno con la correzione proposta (non ancora applicata):
+Restavano 2 alti, ognuno con la correzione proposta; **applicate per il sesto giro in una forma diversa da
+quella scritta qui sotto** (D6 attuale: solo la forma `negedge porta`, le altre si fermano; T10: forme (a)-(i)):
 1. **T10 (guscio):** aggiungere le forme (f) ingressi cambiati dal C++ nello stesso `eval` del fronte e (g) clock
    fatto dentro il banco, e misurare ogni forma anche con un banco SystemVerilog (come sarà il guscio), non solo con
    il banco C++. Costo +0,25-0,5 g (STIMATO, rapporto 21).
@@ -274,3 +297,14 @@ corse per giro, RIPORTATO dai revisori).
 - Correzioni per il sesto giro (sì di Mirco, 18/12 12:45 UTC): D6 accetta il reset attivo basso solo nella forma
   `negedge porta` letta nell'albero di Verilator, ferma le altre, prova con e senza `--public-flat-rw`; T10 con le
   forme (f) e (g) e con un banco SystemVerilog accanto a quello C++; citazione dei guasti di `Rp` sistemata; stime.
+- Giro 6: `plan-eng-review` (`gstack/23-plan-eng-review-progetto-giro6.md`): **non pulito**, 1 alto (T10: un guscio
+  che guarda gli `eval` o scrive con `=` sbaglia; manca una regola per le forme fuori tabella), 1 medio (D6: il blocco
+  non si trova con file e riga), 3 bassi (stimolo dei guasti di `Rp`; sezione "Stato" vecchia; senza
+  `--public-flat-rw` VPI non vede lo stato). D6 `negedge` con `Rp`: 0 differenze in 72 + 72 corse con e senza
+  l'opzione; la forma `posedge` di un filo negato giustamente fermata. Revisore esterno
+  (`gstack/24-revisore-esterno-progetto-giro6.md`): **non pulito**, 1 alto (`seq.clock_inv` sulla strada FIRRTL:
+  firtool scrive `~clock`, 2.000 tick diversi su 2.000 con `--public-flat-rw`), 1 medio (calendario unico: il banco
+  non vede un errore di fase), 2 bassi (blocco per nome/posizione; `confronta()` applica sempre la maschera).
+  Correzioni: discesa solo `negedge porta` e fermata sulla strada FIRRTL; blocco per (riga, colonna) del testo
+  preprocessato; calendario del banco scritto a parte; ciclo di confronto proprio di N5; guscio che campiona nel suo
+  `always` e forme (h)-(i); stimoli dei guasti; D12 con la cella di rocket-chip (decisione di Mirco); stime.
