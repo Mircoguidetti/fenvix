@@ -28,35 +28,35 @@ L  4: VCPL   796 (k 256; cammino 656, carico 186); L 14 / L = 2.08
 L  2: VCPL   673 (k 256; cammino 463, carico 184); L 14 / L = 2.46
 
 # E2: corsia veloce, limite del VCPL (STIMATO dal modello sul grafo MISURATO); nf = 8 core veloci
-br1_k128_Lf2_s2.json: k 128, Lf 2, salto 2, FPGA 0: VCPL oggi 1626, limite oggi 1586 -> 834 (veloci 3522, cammino 603, carico 538, core 834, corsia 581); guadagno sul limite 1.902
-br1_k128_Lf4_s4.json: k 128, Lf 4, salto 4, FPGA 0: VCPL oggi 1626, limite oggi 1586 -> 1054 (veloci 1799, cammino 833, carico 536, core 1054, corsia 304); guadagno sul limite 1.505
-br1_k64_Lf2_s2.json: k 64, Lf 2, salto 2, FPGA 0: VCPL oggi 1970, limite oggi 1849 -> 1507 (veloci 572, cammino 990, carico 969, core 1507, corsia 106); guadagno sul limite 1.227
-br1_k64_Lf4_s4.json: k 64, Lf 4, salto 4, FPGA 0: VCPL oggi 1970, limite oggi 1849 -> 1505 (veloci 884, cammino 942, carico 962, core 1505, corsia 160); guadagno sul limite 1.229
-br6_k256_Lf2_s2.json: k 256, Lf 2, salto 2, FPGA 0: VCPL oggi 3889, limite oggi 3873 -> 2098 (veloci 444, cammino 2073, carico 1485, core 2098, corsia 73); guadagno sul limite 1.846
-br6_k256_Lf4_s4.json: k 256, Lf 4, salto 4, FPGA 0: VCPL oggi 3889, limite oggi 3873 -> 2202 (veloci 1062, cammino 2197, carico 1485, core 2202, corsia 173); guadagno sul limite 1.759
-m16_k128_Lf2_s2.json: k 128, Lf 2, salto 2, FPGA 0: VCPL oggi 659, limite oggi 655 -> 407 (veloci 1893, cammino 384, carico 351, core 407, corsia 363); guadagno sul limite 1.609
-m16_k128_Lf4_s4.json: k 128, Lf 4, salto 4, FPGA 0: VCPL oggi 659, limite oggi 655 -> 417 (veloci 1996, cammino 404, carico 351, core 417, corsia 381); guadagno sul limite 1.571
-m1_k16_Lf2_s2.json: k 16, Lf 2, salto 2, FPGA 0: VCPL oggi 658, limite oggi 657 -> 297 (veloci 378, cammino 292, carico 181, core 297, corsia 66); guadagno sul limite 2.212
-m1_k4_Lf2_s2.json: k 4, Lf 2, salto 2, FPGA 0: VCPL oggi 620, limite oggi 601 -> 601 (veloci 0, cammino 540, carico 558, core 601, corsia 0); guadagno sul limite 1.0
-sr1_k64_Lf2_s2.json: k 64, Lf 2, salto 2, FPGA 0: VCPL oggi 1656, limite oggi 1534 -> 816 (veloci 1923, cammino 592, carico 590, core 816, corsia 321); guadagno sul limite 1.88
-sr1_k64_Lf2_s4.json: k 64, Lf 2, salto 4, FPGA 0: VCPL oggi 1656, limite oggi 1534 -> 807 (veloci 2232, cammino 593, carico 591, core 807, corsia 371); guadagno sul limite 1.901
-sr1_k64_Lf2_s8.json: k 64, Lf 2, salto 8, FPGA 0: VCPL oggi 1656, limite oggi 1534 -> 838 (veloci 2110, cammino 675, carico 590, core 838, corsia 343); guadagno sul limite 1.831
-sr1_k64_Lf4_s2.json: k 64, Lf 4, salto 2, FPGA 0: VCPL oggi 1656, limite oggi 1534 -> 891 (veloci 1745, cammino 681, carico 591, core 891, corsia 292); guadagno sul limite 1.722
-sr1_k64_Lf4_s4.json: k 64, Lf 4, salto 4, FPGA 0: VCPL oggi 1656, limite oggi 1534 -> 932 (veloci 1633, cammino 733, carico 590, core 932, corsia 272); guadagno sul limite 1.646
+br1_k128_Lf2_s2.json: k 128, Lf 2, salto 2, FPGA 0: VCPL oggi 1626, limite oggi 1586 -> 818 (veloci 3863, cammino 601, carico 540, core 818, corsia 632); guadagno sul limite 1.939, massimo (VCPL oggi / limite) 1.988
+br1_k128_Lf4_s4.json: k 128, Lf 4, salto 4, FPGA 0: VCPL oggi 1626, limite oggi 1586 -> 913 (veloci 3737, cammino 831, carico 547, core 913, corsia 599); guadagno sul limite 1.737, massimo (VCPL oggi / limite) 1.781
+br1_k64_Lf2_s2.json: k 64, Lf 2, salto 2, FPGA 0: VCPL oggi 1970, limite oggi 1849 -> 1112 (veloci 4353, cammino 525, carico 975, core 1112, corsia 707); guadagno sul limite 1.663, massimo (VCPL oggi / limite) 1.772
+br1_k64_Lf4_s4.json: k 64, Lf 4, salto 4, FPGA 0: VCPL oggi 1970, limite oggi 1849 -> 1205 (veloci 4098, cammino 700, carico 973, core 1205, corsia 647); guadagno sul limite 1.534, massimo (VCPL oggi / limite) 1.635
+br6_k256_Lf2_s2.json: k 256, Lf 2, salto 2, FPGA 0: VCPL oggi 3889, limite oggi 3873 -> 1948 (veloci 4369, cammino 1645, carico 1485, core 1948, corsia 716); guadagno sul limite 1.988, massimo (VCPL oggi / limite) 1.996
+br6_k256_Lf4_s4.json: k 256, Lf 4, salto 4, FPGA 0: VCPL oggi 3889, limite oggi 3873 -> 2197 (veloci 1174, cammino 2197, carico 1485, core 2197, corsia 192); guadagno sul limite 1.763, massimo (VCPL oggi / limite) 1.77
+m16_k128_Lf2_s2.json: k 128, Lf 2, salto 2, FPGA 0: VCPL oggi 659, limite oggi 655 -> 407 (veloci 1909, cammino 384, carico 350, core 407, corsia 373); guadagno sul limite 1.609, massimo (VCPL oggi / limite) 1.619
+m16_k128_Lf4_s4.json: k 128, Lf 4, salto 4, FPGA 0: VCPL oggi 659, limite oggi 655 -> 417 (veloci 2006, cammino 404, carico 351, core 417, corsia 387); guadagno sul limite 1.571, massimo (VCPL oggi / limite) 1.58
+m1_k16_Lf2_s2.json: k 16, Lf 2, salto 2, FPGA 0: VCPL oggi 658, limite oggi 657 -> 296 (veloci 359, cammino 292, carico 180, core 296, corsia 64); guadagno sul limite 2.22, massimo (VCPL oggi / limite) 2.223
+m1_k4_Lf2_s2.json: k 4, Lf 2, salto 2, FPGA 0: VCPL oggi 620, limite oggi 601 -> 502 (veloci 783, cammino 150, carico 502, core 448, corsia 125); guadagno sul limite 1.197, massimo (VCPL oggi / limite) 1.235
+sr1_k64_Lf2_s2.json: k 64, Lf 2, salto 2, FPGA 0: VCPL oggi 1656, limite oggi 1534 -> 738 (veloci 2526, cammino 535, carico 591, core 738, corsia 419); guadagno sul limite 2.079, massimo (VCPL oggi / limite) 2.244
+sr1_k64_Lf2_s4.json: k 64, Lf 2, salto 4, FPGA 0: VCPL oggi 1656, limite oggi 1534 -> 752 (veloci 2728, cammino 563, carico 583, core 752, corsia 446); guadagno sul limite 2.04, massimo (VCPL oggi / limite) 2.202
+sr1_k64_Lf2_s8.json: k 64, Lf 2, salto 8, FPGA 0: VCPL oggi 1656, limite oggi 1534 -> 786 (veloci 3117, cammino 675, carico 584, core 786, corsia 497); guadagno sul limite 1.952, massimo (VCPL oggi / limite) 2.107
+sr1_k64_Lf4_s2.json: k 64, Lf 4, salto 2, FPGA 0: VCPL oggi 1656, limite oggi 1534 -> 780 (veloci 3206, cammino 677, carico 594, core 780, corsia 519); guadagno sul limite 1.967, massimo (VCPL oggi / limite) 2.123
+sr1_k64_Lf4_s4.json: k 64, Lf 4, salto 4, FPGA 0: VCPL oggi 1656, limite oggi 1534 -> 811 (veloci 3160, cammino 733, carico 586, core 811, corsia 505); guadagno sul limite 1.891, massimo (VCPL oggi / limite) 2.042
 
 # E2 prudente: VCPL oggi / (limite con la corsia x distacco del calendario vero dal limite in E1, L 2 e 4)
-br1_k128_Lf2_s2.json: VCPL oggi 1626, limite con la corsia 834, distacco E1 1.51-1.74 -> guadagno prudente 1.12-1.29 (massimo, sul limite: 1.902)
-br1_k128_Lf4_s4.json: VCPL oggi 1626, limite con la corsia 1054, distacco E1 1.51-1.74 -> guadagno prudente 0.88-1.02 (massimo, sul limite: 1.505)
-br1_k64_Lf2_s2.json: VCPL oggi 1970, limite con la corsia 1507, distacco E1 1.34-1.42 -> guadagno prudente 0.92-0.97 (massimo, sul limite: 1.227)
-br1_k64_Lf4_s4.json: VCPL oggi 1970, limite con la corsia 1505, distacco E1 1.34-1.42 -> guadagno prudente 0.93-0.98 (massimo, sul limite: 1.229)
-br6_k256_Lf2_s2.json: VCPL oggi 3889, limite con la corsia 2098, distacco E1 1.21-1.21 -> guadagno prudente 1.53-1.53 (massimo, sul limite: 1.846)
-br6_k256_Lf4_s4.json: VCPL oggi 3889, limite con la corsia 2202, distacco E1 1.21-1.21 -> guadagno prudente 1.46-1.46 (massimo, sul limite: 1.759)
-m16_k128_Lf2_s2.json: VCPL oggi 659, limite con la corsia 407, distacco E1 1.09-1.09 -> guadagno prudente 1.49-1.49 (massimo, sul limite: 1.609)
-m16_k128_Lf4_s4.json: VCPL oggi 659, limite con la corsia 417, distacco E1 1.09-1.09 -> guadagno prudente 1.45-1.46 (massimo, sul limite: 1.571)
+br1_k128_Lf2_s2.json: VCPL oggi 1626, limite con la corsia 818, distacco E1 1.51-1.74 -> guadagno prudente 1.14-1.31 (massimo: 1.988)
+br1_k128_Lf4_s4.json: VCPL oggi 1626, limite con la corsia 913, distacco E1 1.51-1.74 -> guadagno prudente 1.02-1.18 (massimo: 1.781)
+br1_k64_Lf2_s2.json: VCPL oggi 1970, limite con la corsia 1112, distacco E1 1.34-1.42 -> guadagno prudente 1.25-1.32 (massimo: 1.772)
+br1_k64_Lf4_s4.json: VCPL oggi 1970, limite con la corsia 1205, distacco E1 1.34-1.42 -> guadagno prudente 1.16-1.22 (massimo: 1.635)
+br6_k256_Lf2_s2.json: VCPL oggi 3889, limite con la corsia 1948, distacco E1 1.21-1.21 -> guadagno prudente 1.65-1.65 (massimo: 1.996)
+br6_k256_Lf4_s4.json: VCPL oggi 3889, limite con la corsia 2197, distacco E1 1.21-1.21 -> guadagno prudente 1.46-1.46 (massimo: 1.77)
+m16_k128_Lf2_s2.json: VCPL oggi 659, limite con la corsia 407, distacco E1 1.09-1.09 -> guadagno prudente 1.49-1.49 (massimo: 1.619)
+m16_k128_Lf4_s4.json: VCPL oggi 659, limite con la corsia 417, distacco E1 1.09-1.09 -> guadagno prudente 1.45-1.46 (massimo: 1.58)
 m1_k16_Lf2_s2.json: nessuna misura E1 per questo chip, stima prudente non fatta
 m1_k4_Lf2_s2.json: nessuna misura E1 per questo chip, stima prudente non fatta
-sr1_k64_Lf2_s2.json: VCPL oggi 1656, limite con la corsia 816, distacco E1 1.41-1.62 -> guadagno prudente 1.25-1.44 (massimo, sul limite: 1.88)
-sr1_k64_Lf2_s4.json: VCPL oggi 1656, limite con la corsia 807, distacco E1 1.41-1.62 -> guadagno prudente 1.26-1.45 (massimo, sul limite: 1.901)
-sr1_k64_Lf2_s8.json: VCPL oggi 1656, limite con la corsia 838, distacco E1 1.41-1.62 -> guadagno prudente 1.22-1.40 (massimo, sul limite: 1.831)
-sr1_k64_Lf4_s2.json: VCPL oggi 1656, limite con la corsia 891, distacco E1 1.41-1.62 -> guadagno prudente 1.14-1.31 (massimo, sul limite: 1.722)
-sr1_k64_Lf4_s4.json: VCPL oggi 1656, limite con la corsia 932, distacco E1 1.41-1.62 -> guadagno prudente 1.09-1.26 (massimo, sul limite: 1.646)
+sr1_k64_Lf2_s2.json: VCPL oggi 1656, limite con la corsia 738, distacco E1 1.41-1.62 -> guadagno prudente 1.38-1.59 (massimo: 2.244)
+sr1_k64_Lf2_s4.json: VCPL oggi 1656, limite con la corsia 752, distacco E1 1.41-1.62 -> guadagno prudente 1.36-1.56 (massimo: 2.202)
+sr1_k64_Lf2_s8.json: VCPL oggi 1656, limite con la corsia 786, distacco E1 1.41-1.62 -> guadagno prudente 1.30-1.49 (massimo: 2.107)
+sr1_k64_Lf4_s2.json: VCPL oggi 1656, limite con la corsia 780, distacco E1 1.41-1.62 -> guadagno prudente 1.31-1.50 (massimo: 2.123)
+sr1_k64_Lf4_s4.json: VCPL oggi 1656, limite con la corsia 811, distacco E1 1.41-1.62 -> guadagno prudente 1.26-1.44 (massimo: 2.042)

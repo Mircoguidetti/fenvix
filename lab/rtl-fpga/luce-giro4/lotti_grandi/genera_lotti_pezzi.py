@@ -43,8 +43,8 @@ class GeneratorePezzi(G3.Generatore):
     DEL_GIRO3 = {'add', 'sub', 'ult', 'ule', 'ugt', 'uge'}    # larghe già fatte dal giro 3: restano sue
 
     def op(self, i, nome, w, args, interi):
-        """Aggiunta al giro 3: le operazioni aritmetiche, i confronti e `shrs` con valori fra 65 e 127 bit (Rocket:
-        moltiplicatore 64 x 64 con segno esteso a 66 bit, spostamento con segno a 65 bit), corsia per corsia con
+        """Aggiunta al giro 3: le operazioni aritmetiche, i confronti e `shrs` con valori fra 65 e 127 bit (Rocket a 64 core:
+        mul a 73 e 106 bit, shrs a 65 e 78 bit, slt/sgt a 65 bit), corsia per corsia con
         __int128, con la semantica di `fase1/fnxir/ops.py`. Il resto va al giro 3 senza cambi."""
         ws = [self.f.larghezze[a] for a in args] if nome != 'memr' else []
         largo = w > 64 or any(x > 64 for x in ws)

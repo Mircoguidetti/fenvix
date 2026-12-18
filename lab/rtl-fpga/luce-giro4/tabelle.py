@@ -28,7 +28,7 @@ for f in sorted(glob.glob(os.path.join(QUI, 'corsia', 'risultati', '*.json'))):
         print(f'{os.path.basename(f)}: k {d["k"]}, Lf {d["Lf"]}, salto {d["salto"]}, FPGA {i}: VCPL oggi {x["vcpl"]}, '
               f'limite oggi {x["limite_oggi"]} -> {m["limite"]} (veloci {m["veloci"]}, cammino {m["cammino"]}, '
               f'carico {m["carico"]}, core {m.get("core")}, corsia {m["corsia"]}); guadagno sul limite '
-              f'{x["guadagno_limite"]}')
+              f'{x["guadagno_limite"]}, massimo (VCPL oggi / limite) {x["guadagno_massimo"]}')
 
 # Stima prudente della corsia: con latenze corte il calendario vero sta sopra il suo limite più che con L 14 (E1, stesso
 # chip e stesso k, L 2 e L 4: VCPL / max(cammino, carico, core)). VCPL di oggi / (limite con la corsia x quel rapporto).
@@ -52,4 +52,4 @@ for f in sorted(glob.glob(os.path.join(QUI, 'corsia', 'risultati', '*.json'))):
     lo, hi = x['vcpl'] / (lim * max(distacchi)), x['vcpl'] / (lim * min(distacchi))
     print(f'{os.path.basename(f)}: VCPL oggi {x["vcpl"]}, limite con la corsia {lim}, distacco E1 '
           f'{min(distacchi):.2f}-{max(distacchi):.2f} -> guadagno prudente {lo:.2f}-{hi:.2f} '
-          f'(massimo, sul limite: {x["guadagno_limite"]})')
+          f'(massimo: {x["guadagno_massimo"]})')

@@ -1,3 +1,3 @@
-# 2026-12-18T16:04:03+00:00 /tmp/multi16/multi.fnx k 128 Lf 4 salto 4
+# 2026-12-18T16:52:50+00:00 /tmp/multi16/multi.fnx k 128 Lf 4 salto 4
 controllo ok: cammino 654, carico 344, core 655 come limite_calendario
-FPGA 0: VCPL 659, nodi 36231, limite oggi 655 (cammino 654, carico 344, core 655); con la corsia: {'veloci': 1996, 'cammino': 404, 'carico': 351, 'core': 417, 'corsia': 381, 'limite': 417}; guadagno sul limite 1.57
+FPGA 0: VCPL 659, nodi 36231, limite oggi 655 (cammino 654, carico 344, core 655); con la corsia: {'veloci': 2006, 'cammino': 404, 'carico': 351, 'core': 417, 'corsia': 387, 'limite': 417}; guadagno sul limite 1.57, massimo (VCPL oggi / limite) 1.58
