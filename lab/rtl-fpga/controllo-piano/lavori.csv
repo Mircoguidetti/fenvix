@@ -25,40 +25,42 @@ F2.7,2,3,F2.6 3a.4,numeri con lo scambio misurato; gstack e revisore
 S3a,si,0.5,F0.2,attesa del si di Mirco alla fase 3a (copre la sua spesa fino al tetto)
 3a.0,3a,0.5,S3a F1.1,installazione dal nostro script
 3a.1,3a,2,3a.0,circuito di misura in Verilator e protezioni di spesa (0 euro)
-3a.2,3a,1.5,QS C3,simulazione con il kit AWS (5 h) 2 sintesi brevi e immagine AFI su m7i
+3a.2,3a,1.5,QS N3,simulazione con il kit AWS (5 h) 2 sintesi brevi e immagine AFI su m7i
 3a.3,3a,2,3a.2 Q,misura dello scambio sulle 8 FPGA
 3a.4,3a,2,3a.3,gstack e revisore della misura
 S3,si,0.5,F2.3,attesa del si di Mirco alla fase 3
 F3.0,3,0.5,S3,installazione nel thread nuovo
-F3.1,3,10.5,F3.0 C4,core in RTL provato con Verilator (0 euro)
-F3.2,3,3,3a.4 C1,integrazione con la shell F2 (CL e DMA ripresi dalla 3a)
+F3.1,3,10.5,F3.0 N4,core in RTL provato con Verilator (0 euro)
+F3.2,3,3,3a.4 N1,integrazione con la shell F2 (CL e DMA ripresi dalla 3a)
 F3.3,3,1,F3.2,simulazione della CL con il kit AWS
 F3.4,3,14,F3.3 F2.7,30 sintesi in 3 macchine parallele
 F3.5,3,7,F3.4,prove su 1 FPGA
-F3.6,3,2.5,C6b,gstack e revisore fase 3
+F3.6,3,2.5,N6b,gstack e revisore fase 3
 S4,si,0.5,F3.3,attesa del si di Mirco alla fase 4
 F4.0,4,0.5,S4,installazione nel thread nuovo
 F4.1,4,10.5,F4.0,runtime host per 8 FPGA provato sul modello
 F4.2,4,2.5,F4.1 F2.7 F3.4,SoC grande compilato su r7i.8xlarge
 F4.3,4,7,F4.2 F3.6,20 sintesi in 4 macchine parallele
-F4.4,4,7,F4.3 C7 C8,misura e confronto (numero vero)
+F4.4,4,7,F4.3 N7f N8 N10,misura e confronto (numero vero)
 F4.5,4,2,F4.4,gstack e revisore fase 4
 S5,si,0.5,F4.1,attesa del si di Mirco alla fase 5
 F5.0,5,0.5,S5,installazione nel thread nuovo
 F5.1,5,7,F5.0,primitive di testbench nel modello software
 F5.2,5,7,F5.1,riscv-tests e benchmark sul modello
-F5.3,5,7,F4.5 C2,DPI e prova finale sul SoC grande in FPGA; revisione
+F5.3,5,7,F5.2 F4.5,DPI e prova finale sul SoC grande in FPGA; revisione
 S6,si,0.5,F4.3,attesa del si di Mirco alla fase 6
 F6.0,6,0.5,S6,installazione nel thread nuovo
 F6.1,6,7,F6.0,riga di comando e azione CI
-F6.2,6,7,F5.3 C9 C5,pagina numeri e prova di un estraneo; revisione
-C4,ctl,1.5,,"controllo: memoria piu grande di lr10, memoria dati per core, programma condiviso (prima del core)"
-C6a,ctl,0.5,,controllo: Gemmini rimisurato con il compilatore di fine fase 2
-C3,3a,2,3a.1,"3a: conto del carico 8x8 e secondo modo di scambio (avviato dalla FPGA, attesa attiva)"
-C1,3,4,F3.1,fase 3: lettura e scrittura dello stato dei core dall'host (core e CL)
-C6b,3,1,F3.5,fase 3: Gemmini sulla FPGA dentro le 60 h
-C7,4,3.5,F4.2,"fase 4: Lotus sullo stesso design (Vl-NTT, Vl-Chronos) con il nostro motore"
-C8,4,1,F4.2,fase 4: tempo da modifica dell'RTL a test finito
-C2,5,7,F5.2 C1,fase 5: debug a fotografia sul motore vero (A poi B)
-C9,6,2.5,F6.1,fase 6: pacchetto chiuso senza chiamate a noi e comando debug
-C5,U6,10,F1.10,piu clock e reset asincrono (U6)
+F6.2,6,7,F5.3 N9 N5,pagina numeri e prova di un estraneo; revisione
+N4,ctl,1.5,,"controllo: memoria piu grande di lr10, memoria dati per core, programma condiviso (prima del core)"
+N6a,ctl,0.5,,controllo: Gemmini rimisurato con il compilatore di fine fase 2
+N3,3a,2,3a.1,"3a: conto del carico 8x8 e secondo modo di scambio (avviato dalla FPGA, attesa attiva)"
+N1,3,4,F3.1,fase 3: lettura e scrittura dello stato dei core dall'host (core e CL)
+N6b,3,1,F3.5,fase 3: Gemmini sulla FPGA dentro le 60 h
+N7,4,2.75,F4.1,"fase 4: Lotus sullo stesso design, controllo dei sorgenti e flusso sul modello"
+N8,4,1,F4.2 N7,fase 4: tempo da modifica dell'RTL a test finito
+N2,5b,7,F5.3 N1,"5b: debug a fotografia sul motore vero (A poi B), dopo la prova finale"
+N9,6,2,F6.1,fase 6: pacchetto chiuso senza chiamate a noi
+N5,U6,11.5,F2.7,piu clock e reset asincrono (U6)
+N7f,4,1,F4.3 N7,"fase 4: Lotus, velocita sulle FPGA dentro le 30 h"
+N10,ctl,1,,termine di confronto: Verilator a 2 e 4 thread su macchina GitHub (minuti: si di Mirco)

@@ -268,7 +268,7 @@ di Verilator a ogni ciclo.
 - C: ottimizzare il compilatore, +14 g, 0 €;
 - D: copiare un po' di logica nei pezzi per avere un solo scambio piccolo per ciclo (metodo RepCut, 3,81% di logica
   copiata su un SoC grande, RIPORTATO), +14-21 g, 0 € **fatta** (controllo del 18/12: è il compilatore della fase 2, `fase2/FRA-FPGA.md` r. 85);
-- E: obiettivo sui SoC medi su 1 FPGA e sulla regressione, +0 g, 0 €. Viene dopo B, C e D anche se è la più breve,
+- E: obiettivo sui SoC medi su 1 FPGA e sulla regressione, +0 g, 0 € (a 3× le regressioni notturne non si vendono, `studi/prezzi/PREZZI.md` r. 60-66: vale come numero tecnico, non come prodotto). Viene dopo B, C e D anche se è la più breve,
   perché cambia l'obiettivo di vendita: è una decisione di Mirco, e prima si provano le strade che tengono l'obiettivo;
 - F: ultima voce: si continua con la catena (regola dei 4 mesi).
 
@@ -344,7 +344,7 @@ la licenza completa per la XCVU47P c'è solo nell'immagine AWS (RIPORTATO, team 
 da solo si prova gratis in Verilator. **Costo:** 78,46 € stimato, tetto 129,46 € (`costi_v4.py`).
 
 **Catena (scambio troppo lento):** come v3. B: regressione con 8 test in parallelo, uno per FPGA, senza scambi, +0 g,
-0 €; C: solo le 4 FPGA dello stesso socket, misurate nella stessa sessione, +2 g, 0 € in più; D: scambiare solo i
+0 € (a 3× le regressioni notturne non si vendono, `studi/prezzi/PREZZI.md` r. 60-66: vale come numero tecnico, non come prodotto); C: solo le 4 FPGA dello stesso socket, misurate nella stessa sessione, +2 g, 0 € in più; D: scambiare solo i
 segnali che cambiano, compressi, un solo DMA per FPGA per ciclo, +14 g, 0 €; E: Open Cloud Testbed, 0 € se l'accesso
 viene concesso (contatto esterno: sì di Mirco), +21-28 g; F: f2.12xlarge 4 h, 17,80 € nella riserva, +7 g; G:
 ultima voce: si continua (regola dei 4 mesi).
@@ -417,7 +417,7 @@ sopra), da chiedere a Mirco. Con la stima (441,67 € contro 713,80 € di tetto
 
 **Costo:** 876,22 € stimato, tetto 1.435,79 € (`costi_v4.py`). **Catena (dal v3, con costo e tempo):**
 - B: regressione con 8 test in parallelo, uno per FPGA, senza scambi: si misura con le ore già previste, 0 € in più,
-  +0 g;
+  +0 g (a 3× le regressioni notturne non si vendono, `studi/prezzi/PREZZI.md` r. 60-66: vale come numero tecnico, non come prodotto);
 - C: SoC medi su 1 FPGA, 0 € in più, +0 g;
 - D: solo le 4 FPGA dello stesso socket per il SoC grande, dentro le ore della fase, +7 g;
 - E: un risultato vicino (2-3×) è già buono: si mostra così e si lavora sul compilatore per arrivare a 3×, 15 h di
@@ -599,7 +599,8 @@ numero vero esiste già. Con questo calendario il numero vero arriva il 26/02/20
    bloccati in fase 3 o 4 (sezione 8); approvare la proposta "il sì a una fase a pagamento copre la sua spesa fino al
    tetto" (sezione 7), da decidere insieme al sì alla 3a.
    Aggiunte del controllo del 18/12, dopo i numeri della fase 4: forma della prima vendita (Marketplace con offerta
-   privata, `vendita/COME-VENDERE.md` r. 190) e prezzo (`studi/prezzi/PREZZI.md`).
+   privata, `vendita/COME-VENDERE.md` r. 190), prezzo (`studi/prezzi/PREZZI.md`) e prova gratuita per il cliente
+   (`vendita/COME-VENDERE.md` r. 227-232).
 9. **Sì al lavoro sui più clock nel motore (U6, senza fase né padrone: da stimare e collocare)**, prima di offrire UVM o cocotb su un chip con
    più clock; sì alle prove su FPGA della fase 5b (cocotb). Ordine già deciso da Mirco il 17/12/2026: UVM in fase 5,
    cocotb dopo, nella 5b. Voce precedente: sì alla 5b (UVM) dopo i numeri della fase 4, e prima il sì al lavoro sui
@@ -630,25 +631,27 @@ sintesi della fase 3; soglia ±30% per "molto prima o molto dopo"; un sì per fa
 
 ## 11. Controllo del 18/12/2026: aggiunte (0 €)
 
-Rapporto completo, con la tabella di 58 idee e decisioni e dove sta ognuna: `controllo-piano/CONTROLLO.md`. Le aggiunte
+Rapporto completo, con la tabella di 60 idee e decisioni e dove sta ognuna: `controllo-piano/CONTROLLO.md`. Le aggiunte
 qui sotto sono in quel rapporto lavoro per lavoro, con motivo e piano B. Durate STIMATE, giorni del piano. Sul
-calendario della sezione 4 spostano la fine di 2,5-4,5 giorni (`lab/rtl-fpga/controllo-piano/`, rifatto in awk); la
+calendario della sezione 4 spostano la fine di 3-5,5 giorni (`lab/rtl-fpga/controllo-piano/`, rifatto in awk); la
 sezione 4 non è aggiornata (Mirco: conta l'ordine, non la data).
 
 | Voce | Fase | Cosa | Stima |
 | --- | --- | --- | --- |
-| C1 | 3 | lettura e scrittura dello stato dei core dall'host, nel core e in `CL.md`, prima delle 30 sintesi | 2,5-4 g |
-| C2 | 5 | debug a fotografia sul motore vero (A, poi B), registrazione degli ingressi | 5-7 g |
-| C3 | 3a | conto del carico 8 × 8; secondo modo di scambio avviato dalla FPGA (PCIM, attesa attiva); catena voce E in ordine E1-E4 | 1,5-2 g |
-| C4 | prima di F3.1 | tre misure per la forma del core: memoria più grande di lr10, memoria dati per core, programma condiviso | 1-1,5 g |
-| C5 | thread suo | più clock e reset asincrono (U6, sezione 9 voce 9) | 8-10 g |
-| C6 | ora e fase 3 | Gemmini rimisurato col compilatore di fine fase 2; Gemmini sulla FPGA dentro le 60 h; limiti del compilatore condizionati | 0,5-1,5 g |
-| C7 | 4 | Lotus sullo stesso design (Vl-NTT, Vl-Chronos) | 2-3,5 g |
-| C8 | 4 | numero "da modifica dell'RTL a test finito" | 1 g |
-| C9 | 4 e 6 | nessuna chiamata a noi; pacchetto chiuso; comando `debug` | 1,5-2,5 g |
+| N1 | 3 | lettura e scrittura dello stato dei core dall'host, nel core e in `CL.md`, prima delle 30 sintesi | 2,5-4 g |
+| N2 | 5b | debug a fotografia sul motore vero (A, poi B), registrazione degli ingressi, comando `debug`; dopo la prova finale | 5-7 g |
+| N3 | 3a | conto del carico 8 × 8; secondo modo di scambio avviato dalla FPGA (PCIM, attesa attiva); catena voce E in ordine E1-E4 | 1,5-2 g |
+| N4 | prima di F3.1 | tre misure per la forma del core: memoria più grande di lr10, memoria dati per core, programma condiviso (le ultime due le decide Mirco con i numeri) | 1-1,5 g |
+| N5 | thread suo, dopo la fase 2 | più clock e reset asincrono (U6, sezione 9 voce 9), solo clock che arrivano da fuori | 8,5-11,5 g |
+| N6 | ora e fase 3 | Gemmini rimisurato col compilatore di fine fase 2; Gemmini sulla FPGA dentro le 60 h; limiti del compilatore condizionati | 1-1,5 g |
+| N7 | 4 | Lotus sullo stesso design (Vl-NTT, Vl-Chronos); la prova sulle FPGA dopo le 20 sintesi | 2-3,75 g |
+| N8 | 4 | numero "da modifica dell'RTL a test finito" | 1 g |
+| N9 | 4 e 6 | nessuna chiamata a noi; pacchetto chiuso | 1-2 g |
+| N10 | prima della 4 | Verilator a 2 e 4 thread sulla macchina GitHub (termine di confronto del 3×); minuti di Actions con il sì di Mirco | 0,5-1 g |
 
 Riserva delle leve di velocità (nessun lavoro finché la 3a non misura t_x): `controllo-piano/CONTROLLO.md` §2.
-Decisioni aperte di Mirco (esecuzione selettiva, misura insieme allo spento, spesa della 3a, quando scrivere l'ISA v2):
+Decisioni aperte di Mirco (esecuzione selettiva, misura insieme allo spento, spesa della 3a, quando scrivere l'ISA v2,
+programma condiviso e memoria dati per core):
 stesso file, §3.
 
 ## Rapporto con `PARALLELO-fasi.md`
