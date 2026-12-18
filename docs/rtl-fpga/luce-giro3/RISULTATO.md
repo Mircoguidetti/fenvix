@@ -133,10 +133,12 @@ dagli altri test; se si paga una volta per giro, K = 14 dà 0,77, se si paga per
 tabella); (2) 14 banchi di registri per core nel Rocket a 64 core a k 256 non sono misurati (a k 80 un test usa già
 1.818-1.894 registri su 2.048); con K = 2 il rapporto è 0,61, e con K = 2 e t_x pagato scende a 0,52-0,56; (3) il
 VCPL stimato per il Rocket con K = 14 (2.927 × 0,385 = 1.128) è probabilmente sotto il lavoro del suo core più carico
-(almeno 1.173 istruzioni vere in una compilazione precedente, `fase2/risultati/catene-mux.txt`, trovato dal revisore
-esterno al giro 3): con quel limite 0,77. Quindi per dollaro: **0,52-0,79**, sempre sotto Verilator. Controllo dei
-conti: il secondo modo di `economia.py` controlla unità e costanti scritte a mano; i dati misurati della catena si
-controllano leggendo il guadagno da due campi diversi del JSON. In regressione la CPU resta più economica
+(almeno 1.186 istruzioni vere in una compilazione precedente: in `fase2/risultati/catene-mux.txt`, FPGA 5, "per core
+max" 1.284 meno "NOP max" 98; trovato dal revisore esterno al giro 3, limite corretto al giro 4): con quel limite
+250e6/1.186 + 96 = 306,8 kHz, cioè 0,76. Quindi per dollaro: **0,52-0,79**, sempre sotto Verilator. Controllo dei
+conti: il secondo modo di `economia.py` controlla unità e costanti scritte a mano; il confronto fra due campi del
+JSON controlla solo che `economia.py` legga le righe giuste (il secondo campo è calcolato dagli stessi VCPL), non la
+misura, che viene dal compilatore vero. In regressione la CPU resta più economica
 (e il conto la favorisce già, perché non conta la contesa della memoria fra 192 copie). **Non è una luce.**
 
 ## 5. Risposta: c'è una luce come Olix?
@@ -206,3 +208,12 @@ del JSON, tolleranza 1e-3, frase sui due modi corretta, `misura_rumore.sh` salva
 
 **Riepilogo dei giri:** giro 1 PULITO (1 MEDIO, 2 BASSO; gstack 5 INFO); giro 2 PULITO (3 BASSO; gstack 2 INFO);
 giro 3 PULITO (2 BASSO; gstack 4 INFO). Giro 4 sulle correzioni del giro 3: sotto.
+
+**Giro 4** (sulle correzioni del giro 3; skill gstack `review` completa con tutti gli specialisti, eseguita da
+un'istanza di Claude perché gli script di gstack non sono installati e la skill non ha un revisore esterno suo; più un
+revisore esterno nuovo, che ha ricevuto solo i file e la domanda). Revisore esterno: **PULITO**, 1 BASSO (il limite
+"almeno 1.173" non è il più stretto: FPGA 5 dà 1.186, quindi 0,76 invece di 0,77). gstack: 0 CRITICI, 3 INFO (lo
+stesso limite; il confronto fra due campi del JSON controlla la lettura, non la misura; `misura_rumore.sh` senza
+`set -euo pipefail`, senza data e senza riga nel README). Correzioni: limite 1.186 e 0,76 con il calcolo, frase sul
+controllo del JSON corretta (anche in `economia.py`), `misura_rumore.sh` si ferma se manca una misura, scrive la data
+ed è nel README. L'intervallo 0,52-0,79 non cambia. Giro 5 sulle correzioni del giro 4: sotto.

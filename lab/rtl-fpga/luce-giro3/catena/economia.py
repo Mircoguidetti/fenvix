@@ -18,7 +18,7 @@ Numeri (etichette):
   lo scambio t_x si suppone coperto dagli altri test (STIMATO).
 - Controllo dei due modi: il modo 2 riparte dalle velocità per core e dal tempo per ciclo; per le righe della catena
   è la stessa formula girata, quindi controlla unità e costanti scritte a mano (73,0 e 46,1 kHz), non i dati
-  misurati. I dati della catena si controllano a parte: il guadagno si legge in due campi diversi del JSON.
+  misurati. Il confronto fra due campi del JSON controlla solo la lettura delle righe giuste, non la misura.
 - Host di F2 che fa girare anche Verilator: 96 core a 1,0 kHz (STIMATO, CPU più vecchia).
 """
 import json
