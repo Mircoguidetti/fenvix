@@ -27,7 +27,9 @@ programma invece "parole" vuol dire istruzioni da 64 bit: una URAM ne tiene 4.09
   per l'IPU con `ROCKET_SIZE=Big`, `DIMS=10x10`.
 - **STIMATO:** core per FPGA (800-960 URAM libere e 4 BRAM per core, come in `CAPACITA.md` §2: la sintesi del core
   non c'è ancora); il guadagno del programma condiviso (vale solo con un compilatore che compila un blocco una volta,
-  idea I1); i giorni di lavoro.
+  idea I1); i giorni di lavoro; (aggiunto il 18/12 con A2) i core per FPGA della variante a frequenza doppia e il suo
+  tetto di 368 MHz per il core (metà dei 737 MHz dei BRAM in NO_CHANGE del grado -2, RIPORTATO da AMD DS923 tab. 33;
+  grado -2 della FPGA di F2 RIPORTATO dall'HDK di AWS; dettagli e fonti in `RISULTATI-A4-A2.md`).
 - **NON verificato:** (che lr10 con il banco di prova a 64 KiB dia gli stessi cicli di quello a 128 KiB: fatto dopo,
   la corsa A4 del 18/12 lo conferma, `RISULTATI-A4-A2.md`); il VCPL quando le memorie stanno solo in alcuni core (serve il cambio del compilatore: la prova
   è scritta al §5, punto aperto A1); quanti BRAM usa davvero il nostro core (lo dice la sintesi della fase 3, O1; A2 del 18/12 ha sintetizzato solo il
