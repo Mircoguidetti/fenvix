@@ -86,9 +86,14 @@ A zero nodi veloci il programma ridà cammino, carico e core di `limite_calendar
 Come leggere i due guadagni:
 - **trovato** = VCPL di oggi / limite con l'insieme di nodi veloci trovato. Il limite è ottimista per la corsia (non
   conta la rete, non mette "un nodo per ciclo" sui core veloci, conta Lf anche fra due core veloci diversi), ma il
-  passo goloso non trova per forza l'insieme migliore: il trovato non è il tetto del modello.
+  passo goloso non trova per forza l'insieme migliore: il trovato non è il tetto del modello. Errori del conteggio
+  noti, misurati dai revisori del giro 4 e lasciati come sono perché piccoli: le copie delle parole di stato lette
+  dalla corsia non sono contate (a favore della corsia: Rocket piccolo da 557 a 561); alcuni invii sono contati due
+  volte e, quando comanda il carico, il passo goloso mira il core del limite `core` invece di quello del carico (a
+  sfavore della corsia: fino a 905 → 873 sul Rocket grande k 64).
 - **prudente** = VCPL di oggi / (limite con la corsia × distacco del calendario vero dal suo limite misurato in E1 a
-  L 2 e 4, stesso chip e stesso k). Il distacco è 1,00-1,08 a L 14 ma 1,21-1,74 a L 2-4 sui Rocket (MISURATO): il
+  L 2 e 4, stesso chip e stesso k). Il distacco è 1,00-1,08 a L 14 ma 1,21-1,74 a L 2-4 sui Rocket ai k della tabella (MISURATO; su tutti i k
+  provati il minimo a L 2-4 è 1,12): il
   calendario a lista di oggi, con latenze corte, si allontana dal limite.
 Tutti e due sono calcolati da `tabelle.py` dai `.json`; la tabella qui sotto è scritta da un programma dai `.json`.
 
@@ -115,8 +120,9 @@ in E1, purché i core veloci tengano la stessa frequenza (NON verificato, vedi s
 stanno in una FPGA: **trovato 2,2-3,0×, prudente 1,4-2,2×**, con il 2-13% dei nodi nella corsia (Rocket a 1 core:
 trovato 2,16-2,97, prudente 1,41-2,10; Rocket a 6 core: trovato 2,63-2,69, prudente 2,17-2,22). Lf e salto contano
 poco (Rocket piccolo: da 2,97 con Lf 2 e salto 2 a 2,88 con Lf 4 e salto 4): conta di più quanti nodi la corsia può
-prendere. Quasi tutte le corse si fermano perché comanda la corsia: con più di 8 core veloci il trovato salirebbe (non
-misurato). Sul PicoRV32 da solo il trovato è 2,7-4,4×, ma lì la corsia prende il 42-76% dei nodi: non è più "pochi
+prendere. Quasi tutte le corse si fermano perché a un certo punto comanda la corsia, anche se nella riga migliore comanda
+quasi sempre il carico o il limite `core`. Con 16 core veloci invece di 8 il trovato sale: Rocket piccolo, Lf 2 e
+salto 2, da 2,97 a 3,44 (prudente 2,12-2,44), con il 21% dei nodi nella corsia (STIMATO, `sr1_k64_Lf2_s2_nf16`). Sul PicoRV32 da solo il trovato è 2,7-4,4×, ma lì la corsia prende il 42-76% dei nodi: non è più "pochi
 core veloci", è un motore quasi tutto veloce, e vale quello che dice E1 sulla frequenza. Storia dei numeri: giro 1
 2,0-2,6× (mancava il limite `core`), giro 2 1,65-1,9× (il passo goloso si fermava troppo presto), giro 3 1,6-2,2×
 (scelta dei nodi non mirata al core che frena, invii dei valori veloci fatti passare dal core normale): vedi
@@ -191,7 +197,7 @@ Sulla CPU con test diversi nelle corsie SIMD non l'ho trovato.
 
 ## 6. Risposta: c'è una luce come Olix?
 
-**No, non ancora una luce come Olix**: nessuna delle due idee dà da sola il salto grande di Olix (ognuna fra 2 e 3×, non 10×).
+**No, non ancora una luce come Olix**: nessuna delle due idee dà da sola il salto grande di Olix (lotti 1,7-2,4×, corsia 1,4-3,0×, non 10×).
 Ma questo giro ha due risultati veri, che il giro 3 non aveva:
 1. **Lotti sulla CPU, chip grandi: 1,7-2,4× Verilator sullo stesso core sul Rocket a 64 core (MISURATO, risultati
    uguali all'interprete).** È la prima volta che una nostra idea batte Verilator su un chip grande, a 0 € e senza FPGA.
@@ -263,7 +269,7 @@ domanda). Esito: **NON PULITO**.
   quindi il "massimo" non era un tetto (prova: Rocket grande k 128 Lf 4 da 913 a 822 senza quel costo).
 - gstack: **2 CRITICAL**. C1: il "massimo" non è un massimo: mirando il nodo del core che dà il limite `core` il
   limite scende fino al 19% (Rocket piccolo 738 → 599, PicoRV32 k 4 502 → 270). C2: la fermata dopo 15 passi non
-  scattava sui tratti piatti, 11 corse su 15 finivano al tetto di 400 passi (una ancora in discesa: 913 → 872 a 1.200
+  scattava sui tratti piatti, 10 corse su 15 finivano al tetto di 400 passi (una ancora in discesa: 913 → 872 a 1.200
   passi). Più informativi: la frase "Lf anche fra due core veloci diversi" tolta ma ancora vera; confronti fra Lf da
   ricontrollare.
 - Correzioni: classe `Modello` (inoltro diretto degli invii e delle copie di un valore veloce: Lf dal produttore, 0
@@ -272,3 +278,16 @@ domanda). Esito: **NON PULITO**.
   ragione della fermata scritta in ogni `.json`; il numero si chiama "trovato" (raggiunto dal modello, non un tetto);
   la frase sui core veloci diversi rimessa; 15 corse rifatte con `rifai.sh`; tabella del §4 con la quota di nodi nella
   corsia e la fermata, scritta da un programma.
+
+**Giro 4** (stessa skill gstack completa, eseguita da un'istanza di Claude, + revisore esterno nuovo).
+- Revisore esterno: **PULITO**. 2 BASSI: copie dello stato lette dalla corsia non contate (557 → 561, trovato 2,97 →
+  2,95); forchetta del distacco da riferire ai k della tabella (minimo su tutti i k 1,12).
+- gstack: **0 CRITICAL**, 6 informativi: quando comanda il carico il passo goloso mira il core sbagliato (a sfavore
+  della corsia, fino a 905 → 873); invii contati due volte (a sfavore, fino a 7 cicli); "11 corse" erano 10; "fra 2
+  e 3×" non vale per i lotti (1,7-2,4); "quasi tutte le corse si fermano perché comanda la corsia" vale per la
+  fermata, non per la riga migliore, e la prova con 16 core veloci si poteva fare (fatta: 3,44); nessun test sulle
+  regole d'inoltro. Ha verificato i limiti con un calendario a lista costruito da sé (mai sotto il limite).
+- Correzioni: testi corretti; corsa con 16 core veloci aggiunta a `rifai.sh` e alla tabella dei risultati; gli errori
+  del conteggio scritti nel §4 con il loro peso. Non corretti, con il motivo: i due errori a sfavore della corsia e le
+  copie dello stato (insieme spostano il trovato di pochi per cento e non cambiano nessuna conclusione); il test delle
+  regole d'inoltro va con il calendario vero della corsia (§7 punto 3), che le userà.

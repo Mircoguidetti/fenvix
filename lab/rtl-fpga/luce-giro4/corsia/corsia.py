@@ -14,7 +14,8 @@ Limite del VCPL per un insieme di nodi veloci = max(cammino, carico dei core nor
 (regola di Jackson, un nodo per ciclo per core, teste e code dal grafo) con le latenze del modello. A zero nodi
 veloci ridà cammino, carico e core di `limite_calendario.py` (controllato: `--controllo`).
 Il limite è ottimista per la corsia: non conta la rete del toro, non mette "un nodo per ciclo" sui core veloci e
-conta Lf anche fra due nodi veloci su core veloci diversi. Nessun calendario con QUEL insieme di nodi veloci scende
+conta Lf anche fra due nodi veloci su core veloci diversi, non conta le copie delle parole di stato lette dalla
+corsia. (A sfavore della corsia: alcuni invii contati due volte.) Nessun calendario con QUEL insieme di nodi veloci scende
 sotto il suo limite. Il passo goloso non trova per forza l'insieme migliore: VCPL di oggi / limite del migliore
 insieme trovato (`guadagno_trovato`) è un guadagno che il modello raggiunge, non il suo tetto (un insieme migliore
 può dare di più). Il calendario vero con latenze corte sta più sopra il suo limite che con L 14 (prova E1:
@@ -187,8 +188,8 @@ def cammino_per_nodo(M, quale, testa, coda, da, va):
 
 
 def analizza(nodi, L, Lf, nf, salto, passi=1500, pazienza=40):
-    """Passo goloso. Se comanda il cammino si sposta il cammino più lungo; se comanda il limite `core` o il carico,
-    il cammino più lungo che passa per il nodo del core che frena con testa + coda più grande. Si ferma (e scrive
+    """Passo goloso. Se comanda il cammino si sposta il cammino più lungo; altrimenti il cammino più lungo che passa
+    per il nodo con testa + coda più grande del core che dà il limite `core` (anche quando comanda il carico). Si ferma (e scrive
     perché in `fermata`) quando: il migliore degli ultimi `pazienza` passi non è sotto il migliore di prima
     ("piatto"); comanda la corsia ("corsia"); non resta niente da spostare ("niente"); `passi` passi ("tetto")."""
     ordine = ordine_topologico(nodi)
