@@ -79,7 +79,11 @@ def genera_sv(f, nome_modulo="fnx_guscio"):
     r = [f"module {nome_modulo} #(parameter string FILE = \"guscio.log\") ({', '.join(porte)});",
          "  integer fd;",
          "  reg [31:0] fnx_n = 0;",
-         "  initial fd = $fopen(FILE, \"w\");"]
+         # valori iniziali degli ingressi che non sono reset (righe V): i valori delle dichiarazioni sono già messi
+         # prima di ogni initial (IEEE 1800 §6.8) e non scrivono righe I (revisore esterno del codice, giro 4)
+         "  initial begin fd = $fopen(FILE, \"w\");" +
+         "".join(f" $fwrite(fd, \"V %0t {n} %h\\n\", $time, {n});" for n, _w in ingr if n not in porte_reset(f)) +
+         " end"]
     sens = " or ".join(("negedge " if d.endswith("~") else "posedge ") + d.rstrip("~") for d in sorted(f.domini_usati()))
     r.append(f"  always @({sens}) fnx_n <= fnx_n + 1;")
     for dom in sorted(f.domini_usati()):
@@ -119,8 +123,8 @@ def leggi_registro(testo, f):
                           dict(zip(usc, (int(x, 16) for x in vu))), int(p[-1])))
         elif p[0] in ("C", "R"):
             righe.append((p[0], int(p[1]), p[2], int(p[3], 2) if re.fullmatch(r"[01]", p[3]) else None, None))
-        elif p[0] == "I":
-            righe.append(("I", int(p[1]), p[2], int(p[3], 16) if re.fullmatch(r"[0-9a-fA-F]+", p[3]) else None,
+        elif p[0] in ("I", "V"):
+            righe.append((p[0], int(p[1]), p[2], int(p[3], 16) if re.fullmatch(r"[0-9a-fA-F]+", p[3]) else None,
                           None))
     return righe
 
@@ -219,9 +223,17 @@ def tick_da_fronti(righe, f, t_base, t_zero=0):
     for p in resets:
         prime = [x for x in righe if x[0] == "R" and x[2] == p]
         iniziale[p] = 1 - prime[0][3] if prime else (per_istante[tempi[0]].get(p, 0) if tempi else 0)
-        if iniziale[p]:
-            _reset_prima_del_tick0(p, 0, iniziale[p], "valore iniziale del banco, nessun cambio visto", alti, bassi)
+        # un reset attivo alto che vale 1 dall'inizio è un errore solo se vale ancora 1 al primo campionamento senza
+        # un cambio visto (il modello resetterebbe, il chip no); se torna a 0 prima, il modello è giusto (revisione
+        # gstack del codice, giro 4)
+        if iniziale[p] and p in alti and tempi and not any(x[1] < tempi[0] for x in prime):
+            _reset_prima_del_tick0(p, 0, 1, "valore iniziale del banco, nessun cambio visto", alti, bassi)
     valore = {n: iniziale.get(n, 0) for _i, n, _w in f.ingressi}   # valore di ogni porta prima dell'istante
+    for x in righe:
+        if x[0] == "V":
+            if x[3] is None:
+                raise ErroreGuscio(f"{x[2]} a X o Z all'avvio")
+            valore[x[2]] = x[3]
     lista = sorted((x for x in righe if x[0] in ("I", "R")), key=lambda x: x[1])
     j_ev = 0
     for t in sorted(per_istante):
@@ -242,7 +254,10 @@ def tick_da_fronti(righe, f, t_base, t_zero=0):
     for p in resets:
         cambi = [(j, riga[1], riga[3]) for j, riga in enumerate(righe) if riga[0] == "R" and riga[2] == p]
         k = 0
-        visti = 1 if iniziale[p] else 0     # valore iniziale 1: un cambio (da 0) prima del primo campionamento
+        # valore iniziale 1 di un reset attivo basso: un cambio (da 0) prima del primo campionamento, perché il
+        # modello suppone la porta a 0 prima del tick 0 (Rp = 1); per un reset solo attivo alto no (una sua discesa
+        # non è un fronte che il chip usa)
+        visti = 1 if iniziale[p] and p in bassi else 0
         precedente = iniziale[p]
         for j, t, v in cambi:
             if v is None:

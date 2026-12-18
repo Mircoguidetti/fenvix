@@ -1,5 +1,4 @@
 convertitore: fase1/fnxir/converti.py di prima della correzione D7 (commit 88e5282e, estratto con git archive)
-caso 4: accettato_DIVERSO: 4982
 module ch(input clk, input d, output reg y);
   always @(posedge clk) y = d;
 endmodule
@@ -323,6 +322,25 @@ module q(input clk, input a, output y_o, output r_o);
   assign r_o = r2;
 endmodule
 
+caso 193: accettato_DIVERSO: 5000
+module ch(input clk, input d, output reg y);
+  always @(posedge clk) y = d;
+endmodule
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0, r4 = 1'b0;
+  reg t0;
+  always @* t0 = r2;
+  wire yw;
+  ch u(.clk(clk), .d(r2), .y(yw));
+  function automatic void setv(output logic o, input logic i); o = i; endfunction
+  always @(posedge clk) begin setv(r3, r2 ^ r2); r1 <= r3 & r3; end
+  always @(posedge clk) begin setv(r4, t0 ^ r4); setv(r2, yw & r3); end
+  reg [1:0] mm = 2'b0; reg kq = 1'b0;
+  always @(posedge clk) setv(mm[kq++], r3);
+  assign y_o = r1;
+  assign r_o = kq;
+endmodule
+
 caso 196: accettato_DIVERSO: 2491
 module q(input clk, input a, output y_o, output r_o);
   reg r1 = 1'b0, r2 = 1'b0;
@@ -383,7 +401,7 @@ module q(input clk, input a, output y_o, output r_o);
   assign r_o = kq;
 endmodule
 
-caso 221: accettato_DIVERSO: 6016
+caso 221: accettato_DIVERSO: 4243
 module ch(input clk, input d, output reg y);
   always @(posedge clk) y <= d;
 endmodule
@@ -397,9 +415,9 @@ module q(input clk, input a, output y_o, output r_o);
   always @(posedge clk) begin r1 <= a | t0; end
   always @(posedge clk) begin setv(r2, r1 ^ r2); end
   reg [1:0] mm = 2'b0; reg kq = 1'b0;
-  always @(posedge clk) mm[kq++] <= a;
-  assign y_o = kq;
-  assign r_o = r1;
+  always @(posedge clk) mm[kq++] <= r1;
+  assign y_o = r1;
+  assign r_o = mm[0];
 endmodule
 
 caso 230: accettato_DIVERSO: 2
@@ -437,6 +455,23 @@ module q(input clk, input a, output y_o, output r_o);
   assign r_o = r1;
 endmodule
 
+caso 243: accettato_DIVERSO: 5000
+module ch(input clk, input d, output reg y);
+  always @(posedge clk) y <= d;
+endmodule
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0;
+  wire yw;
+  ch u(.clk(clk), .d(r2), .y(yw));
+  function automatic void setv(output logic o, input logic i); o = i; endfunction
+  always @(posedge clk) begin r2 <= r1 | yw; setv(r3, yw | r3); end
+  always @(posedge clk) begin setv(r1, a & r3); end
+  reg [1:0] mm = 2'b0; reg kq = 1'b0;
+  always @(posedge clk) mm[kq++] <= a;
+  assign y_o = r1;
+  assign r_o = kq;
+endmodule
+
 caso 240: accettato_DIVERSO: 3
 module ch(input clk, input d, output reg y);
   always @(posedge clk) y <= d;
@@ -461,7 +496,7 @@ module q(input clk, input a, output y_o, output r_o);
   always @(posedge clk) begin r1 = r2 | r1; end
   always begin @(posedge clk); r2 = r3 | r2; end
   reg [1:0] mm = 2'b0; reg kq = 1'b0;
-  always @(posedge clk) mm[kq++] <= r3;
+  always @(posedge clk) mm[kq++] <= a;
   assign y_o = r1;
   assign r_o = r1;
 endmodule
@@ -531,4 +566,5 @@ module q(input clk, input a, output y_o, output r_o);
   assign r_o = mm[0];
 endmodule
 
-300 casi (seme 1): accettato_DIVERSO 36, accettato_uguale 146, fermato_q5 118
+convertitore ../../../../../../../tmp/n5fix/vecchio/lab/rtl-fpga/fase1/fnxir/converti.py
+300 casi (seme 1): accettato_DIVERSO 38, accettato_uguale 145, fermato_q5 117

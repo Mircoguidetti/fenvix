@@ -72,6 +72,18 @@ chip: ../fnxir2/chip/due.v; tick base = 10 unità di tempo; 3000 tick base per c
     seme 1: 1500 tick attivi, 0 differenze
     seme 2: 1500 tick attivi, 0 differenze
     seme 3: 1500 tick attivi, 0 differenze
+(b2) forma (b) con x = 8'h55 nella dichiarazione [clock clka=2 clkb=6@1]
+    seme 1: 2000 tick attivi, 0 differenze
+    seme 2: 2000 tick attivi, 0 differenze
+    seme 3: 2000 tick attivi, 0 differenze
+(h2) x = 8'h55 nella dichiarazione, poi x = 0 con `=` sul primo fronte di clka [clock clka=2 clkb=6@1]
+    seme 1: guscio FERMATO (tempo 10: x cambia nello stesso istante dei fronti e il guscio campiona già il valore nuovo (cambiato con `=` sul fronte, corsa con i blocchi del chip); senza la fermata: 0 differenze
+    seme 2: guscio FERMATO (tempo 10: x cambia nello stesso istante dei fronti e il guscio campiona già il valore nuovo (cambiato con `=` sul fronte, corsa con i blocchi del chip); senza la fermata: 0 differenze
+    seme 3: guscio FERMATO (tempo 10: x cambia nello stesso istante dei fronti e il guscio campiona già il valore nuovo (cambiato con `=` sul fronte, corsa con i blocchi del chip); senza la fermata: 0 differenze
+(p1) reset attivo alto a 1 dal valore iniziale, tolto prima del tick 0 (a T/2), poi come (a) [clock clka=2 clkb=6@1]
+    seme 1: 2000 tick attivi, 0 differenze
+    seme 2: 2000 tick attivi, 0 differenze
+    seme 3: 2000 tick attivi, 0 differenze
 (o1) chip rb, fasi >= 1: reset attivo basso a 1 dal valore iniziale, a 0 dopo il tempo del tick 0 e prima del primo tick attivo [clock clka=4@1 clkb=8@3]
     seme 1: guscio FERMATO (reset rst_n cambia più di una volta prima del tick attivo 0 (tempo 15): un impulso fra due tick attivi non esiste nel modello (D6; prima del primo tic); senza la fermata: tick attivo 0 (tempo 20, fronti ['clka']): uscita yd: modello 0x0, chip 0x3
     seme 2: guscio FERMATO (reset rst_n cambia più di una volta prima del tick attivo 0 (tempo 15): un impulso fra due tick attivi non esiste nel modello (D6; prima del primo tic); senza la fermata: tick attivo 0 (tempo 20, fronti ['clka']): uscita yd: modello 0x0, chip 0x3

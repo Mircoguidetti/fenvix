@@ -1,5 +1,4 @@
 convertitore: fase1/fnxir/converti.py con D7 e i collegamenti PIN, senza gli argomenti output delle funzioni (commit b2494300, giro 2 dei revisori del codice)
-caso 19: accettato_DIVERSO: 2
 module q(input clk, input a, output y_o, output r_o);
   reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0, r4 = 1'b0;
   reg t0;
@@ -89,4 +88,24 @@ module q(input clk, input a, output y_o, output r_o);
   assign r_o = r3;
 endmodule
 
-300 casi (seme 1): accettato_DIVERSO 7, accettato_uguale 63, fermato_q5 230
+caso 221: accettato_DIVERSO: 4243
+module ch(input clk, input d, output reg y);
+  always @(posedge clk) y <= d;
+endmodule
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0;
+  reg t0;
+  always @* t0 = r2;
+  wire yw;
+  ch u(.clk(clk), .d(r1), .y(yw));
+  function automatic void setv(output logic o, input logic i); o = i; endfunction
+  always @(posedge clk) begin r1 <= a | t0; end
+  always @(posedge clk) begin setv(r2, r1 ^ r2); end
+  reg [1:0] mm = 2'b0; reg kq = 1'b0;
+  always @(posedge clk) mm[kq++] <= r1;
+  assign y_o = r1;
+  assign r_o = mm[0];
+endmodule
+
+convertitore ../../../../../../../tmp/n5fix2/g2/lab/rtl-fpga/fase1/fnxir/converti.py
+300 casi (seme 1): accettato_DIVERSO 8, accettato_uguale 63, fermato_q5 229

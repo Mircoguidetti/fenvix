@@ -349,3 +349,9 @@ corse per giro, RIPORTATO dai revisori).
   assegnamento in un blocco con fronte (`mm[k++] <= ...`) si ferma sempre (c'era già prima di N5: 6.320 differenze
   su 10.000 cicli anche con k usata solo nel suo blocco); il guscio ricava il valore iniziale di ogni reset dalla
   prima riga R (ogni riga è un cambio) e conta un valore iniziale 1 come un cambio prima del primo tick attivo.
+- Giro 4 dei revisori del codice: in Q5 si ferma anche una scrittura dentro un argomento di una funzione o task in un
+  blocco con fronte (`setv(mm[k++], v)`, c'era già prima di N5: 6.258 differenze su 10.000 cicli al seme 7); il
+  guscio scrive in righe `V` i valori iniziali degli ingressi che non sono reset (prima li supponeva 0); un reset
+  attivo alto a 1 dalla dichiarazione si ferma solo se vale ancora 1 al primo campionamento senza un cambio visto
+  (prima si fermava anche quando tornava a 0 in tempo, con il modello giusto); il controllo del registro scritto da
+  più blocchi usa insiemi (prima il tempo cresceva col quadrato dei registri).

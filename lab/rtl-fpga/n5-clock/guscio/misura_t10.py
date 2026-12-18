@@ -1,4 +1,4 @@
-"""T10: misura delle forme di banco (a)-(o3) per il guscio a più clock (D10).
+"""T10: misura delle forme di banco (a)-(p1) per il guscio a più clock (D10).
 
 Per ogni forma: un banco SystemVerilog (Verilator --binary --timing) istanzia il chip `due` (chip/due.v: 2 clock,
 discesa, reset attivo alto e attivo basso) e il guscio di prova (guscio.py), che campiona ingressi e uscite nei suoi
@@ -93,6 +93,12 @@ FORME = {
            [GEN_A, "initial clkb = 0;", "always @(posedge clka) clkb <= ~clkb;", X_PRIMA], None, "g1"),
     "g4": ("chip g1, clkb fatto nel banco con `=`", ["clka=2", "clkb=4@0"],
            [GEN_A, "initial clkb = 0;", "always @(posedge clka) clkb = ~clkb;", X_PRIMA], None, "g1"),
+    "b2": ("forma (b) con x = 8'h55 nella dichiarazione", CLOCK_STD,
+           [GEN_A, GEN_B, "always @(posedge clka) x <= $urandom;", R_PRIMA], {"x": 0x55}),
+    "h2": ("x = 8'h55 nella dichiarazione, poi x = 0 con `=` sul primo fronte di clka", CLOCK_STD,
+           [GEN_A, GEN_B, "initial begin #(T); x = 0; end", X_PRIMA, R_PRIMA], {"x": 0x55}),
+    "p1": ("reset attivo alto a 1 dal valore iniziale, tolto prima del tick 0 (a T/2), poi come (a)", CLOCK_STD,
+           [GEN_A, GEN_B, X_PRIMA, R_PRIMA, "initial begin #(T/2); rst = 0; end"], {"rst": 1}),
     "o1": ("chip rb, fasi >= 1: reset attivo basso a 1 dal valore iniziale, a 0 dopo il tempo del tick 0 e prima "
            "del primo tick attivo", CLOCK_FASI, [GEN_A_F, GEN_B_F, X_F, "initial begin #15; rst_n = 0; end"], None,
            "rb1"),
@@ -116,7 +122,7 @@ def banco_sv(righe, iniziali=None, chip=None):
     if chip is None:
         top = "due"
         dich = ["  reg " + ", ".join(f"{n} = {v[n]}" for n in ("clka", "clkb", "rst", "rst_n")) +
-                "; reg [7:0] x = 0; reg [7:0] og = 0;", "  wire [7:0] ya, yb, yc;"]
+                f"; reg [7:0] x = 8'h{v.get('x', 0):02x}; reg [7:0] og = 0;", "  wire [7:0] ya, yb, yc;"]
         porte = ["clka", "clkb", "rst", "rst_n", "x", "ya", "yb", "yc"]
     else:
         _f, d, porte, top = CHIP_ALTRI[chip]

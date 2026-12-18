@@ -346,7 +346,7 @@ def _bersagli(lato_sinistro):
             t = x.get("type")
             if t in ("VARREF", "VARXREF"):
                 out.append(x)
-            elif t in ("SEL", "ARRAYSEL", "ASSOCSEL", "WILDCARDSEL", "WORDSEL", "MEMBERSEL", "STRUCTSEL"):
+            elif t in ("SEL", "ARRAYSEL", "ASSOCSEL", "WILDCARDSEL", "WORDSEL", "MEMBERSEL", "STRUCTSEL", "SLICESEL"):
                 pila.append(x.get("fromp", []))
             elif t == "CONCAT":
                 pila.extend([x.get("lhsp", []), x.get("rhsp", [])])
@@ -395,15 +395,19 @@ def bloccanti_letti_da_altri_blocchi(sempre, per_indirizzo, albero=None):
             # una scrittura dentro il lato sinistro di un assegnamento che non è il suo bersaglio (`mm[k++] <= ...`,
             # `mm[k++] = ...`): circt-verilog la traduce diversa da Verilator anche se k non esce dal blocco
             # (revisori del codice N5, giro 3: 6.320 differenze su 10.000 cicli)
+            # lo stesso per l'espressione di un argomento di una funzione o task (`setv(mm[k++], v)` con un
+            # argomento output: revisione gstack del codice N5, giro 4, 6.258 differenze su 10.000 cicli)
             for x in _nodi(parte):
-                if x.get("type") in ("ASSIGN", "ASSIGNDLY"):
-                    mie = {id(y) for y in _bersagli(x.get("lhsp", []))}
-                    for y in _nodi(x.get("lhsp", [])):
+                if x.get("type") in ("ASSIGN", "ASSIGNDLY", "ARG"):
+                    sinistra = x.get("exprp", []) if x.get("type") == "ARG" else x.get("lhsp", [])
+                    mie = {id(y) for y in _bersagli(sinistra)}
+                    for y in _nodi(sinistra):
                         if y.get("type") in ("VARREF", "VARXREF") and y.get("access") in ("WR", "RW") \
                                 and id(y) not in mie:
-                            trovate.add(f"scrittura dentro il lato sinistro di un assegnamento (per esempio un `++` "
-                                        f"nell'indice) in un blocco con fronte ({x.get('loc', '?')}): l'ordine "
-                                        f"delle scritture non è tradotto come in Verilator (Q5)")
+                            trovate.add(f"scrittura dentro il lato sinistro di un assegnamento o dentro un "
+                                        f"argomento di una funzione (per esempio un `++` nell'indice) in un blocco "
+                                        f"con fronte ({x.get('loc', '?')}): l'ordine delle scritture non è "
+                                        f"tradotto come in Verilator (Q5)")
                             break
             for y in _nodi(parte):
                 if y.get("type") in ("VARREF", "VARXREF") and y.get("access") in ("WR", "RW") \

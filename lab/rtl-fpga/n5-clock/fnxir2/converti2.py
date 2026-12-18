@@ -66,15 +66,17 @@ class _Fnx2Conv(fnx2.Fnx2):
     def __init__(self, conv):
         super().__init__()
         self.conv = conv
+        self._nomi_reg, self._nomi_mem = set(), set()
 
     def registro(self, nome, w, init, interno=False):
-        if any(d["nome"] == nome for d in self.regs.values()):
+        if nome in self._nomi_reg:
             # un registro scritto da più blocchi always (per esempio con clock diversi): circt-verilog fa più
             # seq.firreg con lo stesso nome; senza questo controllo la v0 si fermava con "nome ripetuto" (revisore
             # esterno del codice, giro 3)
             raise ErroreConversione(f"registro {nome}: scritto da più di un blocco always (per esempio con clock "
                                     f"diversi): non supportato (D5); scriverlo da un blocco solo")
         r = super().registro(nome, w, init, interno)
+        self._nomi_reg.add(nome)    # insieme: il controllo resta lineare (78.173 registri in rocket a 64 core)
         d = self.conv._dom
         if d is None:
             raise ErroreConversione(f"registro {nome} creato senza dominio di clock (errore interno di converti2)")
@@ -83,7 +85,7 @@ class _Fnx2Conv(fnx2.Fnx2):
 
     def memoria(self, nome, w, profondita, vnome):
         base = self.conv._base
-        if base is not None and base.nome == "seq.firreg" and any(d["nome"] == nome for d in self.mems.values()):
+        if base is not None and base.nome == "seq.firreg" and nome in self._nomi_mem:
             # circt-verilog 1.165 divide una memoria scritta da più blocchi (con clock diversi, giro 1, o uguali,
             # giro 2 dei revisori del codice) in più seq.firreg con lo stesso nome: senza questo controllo la v0 si
             # fermava con "nome ripetuto", senza dire perché
@@ -91,6 +93,7 @@ class _Fnx2Conv(fnx2.Fnx2):
                                     f"uguali: circt-verilog la divide in più registri-array con lo stesso nome): "
                                     f"non supportato (D5); scriverla da un blocco solo")
         m = super().memoria(nome, w, profondita, vnome)
+        self._nomi_mem.add(nome)
         base = self.conv._base
         if base is not None and base.nome == "seq.firreg":     # memoria fatta da un registro-array: un dominio solo
             self.conv._dom_mem_stato[m] = self.conv._dom
@@ -246,7 +249,8 @@ class Convertitore2(C.Convertitore):
                                     f"supportato (D2: firtool scrive ~clock, e Verilator con --public-flat-rw dà una "
                                     f"salita in più al primo eval)")
         if base is None or base.nome != "seq.firreg" or not self._sorgente_negedge(base):
-            raise ErroreConversione(f"{dove}: clock in discesa non scritto come `negedge porta` nel sorgente: non "
+            raise ErroreConversione(f"{dove}: clock in discesa non scritto come `negedge porta` nel sorgente, o "
+                                    f"registro scritto da più di un blocco always (con fronti diversi): non "
                                     f"supportato (D2)")
 
     def _controlla_cella(self, op, dove):

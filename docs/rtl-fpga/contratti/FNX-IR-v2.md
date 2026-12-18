@@ -103,6 +103,12 @@ Verilator `--binary --timing`):
 - clock fatto nel banco con `=` (un clock fatto con `<=` si ferma);
 - un reset attivo basso che parte da 1 (valore iniziale della dichiarazione) o che sale (0 -> 1) prima del tick 0,
   se poi non cambia più prima del primo tick attivo;
+- un reset attivo alto che parte da 1 (valore iniziale della dichiarazione) e torna a 0 prima del primo
+  campionamento;
+- ingressi (non reset) con un valore iniziale nella dichiarazione diverso da 0: il guscio lo scrive in una riga `V`
+  nello stesso `initial` che apre il suo file (i valori delle dichiarazioni sono messi prima di ogni `initial`,
+  IEEE 1800 §6.8). Limite non provato: un ingresso cambiato al tempo 0 da un altro `initial` (l'ordine fra gli
+  `initial` non è definito);
 - un monitor del banco che legge le uscite dopo `#0` sul fronte legge i valori di prima del fronte.
 
 Il guscio si ferma con un messaggio (fermate provate: senza fermata il modello sbaglia, o la forma è una corsa):
@@ -114,8 +120,9 @@ Il guscio si ferma con un messaggio (fermate provate: senza fermata il modello s
 - un reset che cambia più di una volta fra due tick attivi (impulso: non esiste nel modello, D6); prima del primo
   tick attivo un valore iniziale 1 conta come un cambio da 0 (quindi un reset attivo basso a 1 dalla dichiarazione
   che scende prima del primo tick attivo si ferma, anche quando il primo tick attivo non è il tick 0);
-- un reset attivo alto a 1 prima del tick 0, anche dal valore iniziale della dichiarazione (il modello suppone le
-  porte a 0 prima del tick 0 e resetterebbe al tick 0, il chip no), o un reset attivo basso che scende prima del
+- un reset attivo alto che sale prima del tick 0, o che vale 1 dal valore iniziale della dichiarazione e vale ancora 1
+  al primo campionamento senza un cambio visto (il modello suppone le porte a 0 prima del tick 0 e resetterebbe al
+  tick 0, il chip no), o un reset attivo basso che scende prima del
   tick 0 (anche se valeva 1 per il valore iniziale della dichiarazione);
 - un clock che vale 1 prima del tick 0 (anche dal valore iniziale: la sua prima discesa non ha una salita prima);
 - un reset campionato con un valore diverso dall'ultimo cambio che il guscio ha visto.

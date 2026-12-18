@@ -4,7 +4,8 @@ Ogni caso è un modulo `q(clk, a, y_o, r_o)` con registri di 1 bit scritti in bl
 o `<=`, letti da altri blocchi, fili, `always @*`, funzioni e uscite in modo casuale; in 4 casi su 10 c'è anche un
 sotto-modulo `ch` con una porta di uscita registrata (scritta con `=` o `<=`) letta dal padre; in 3 su 10 una
 `function void` con un argomento `output` usata per scrivere i registri; in 2 su 10 un blocco con il fronte nel
-corpo (`always begin @(posedge clk); ... end`) e in 2 su 10 un `mm[kq++] <= ...` (Verilator con --timing). Per ogni caso: convertitore v0
+corpo (`always begin @(posedge clk); ... end`) e in 2 su 10 un `mm[kq++] <= ...` o, se c'è la funzione, a volte
+`setv(mm[kq++], ...)` (Verilator con --timing). Per ogni caso: convertitore v0
 (converti.py); se accetta, interprete FNX-IR contro Verilator (banco e confronto di controesempi/, 10.000 cicli).
 Conta: accettati uguali, accettati DIVERSI (deve essere 0), fermati da Q5, fermati da altro.
 Uso (dopo source $FNX_STRUMENTI/ambiente.sh): python3 -I casi_q5.py [N] [SEME] [PARALLELI] [CONVERTITORE]
@@ -79,7 +80,11 @@ def genera(r):
     if r.random() < 0.2:
         # `++` dentro l'indice di un `<=` (revisori del codice, giro 3)
         righe.append("  reg [1:0] mm = 2'b0; reg kq = 1'b0;")
-        righe.append(f"  always @(posedge clk) mm[kq++] <= {r.choice(fonti)};")
+        if fout and r.random() < 0.5:
+            # `++` dentro l'argomento output di una funzione (revisione gstack del codice, giro 4)
+            righe.append(f"  always @(posedge clk) setv(mm[kq++], {r.choice(fonti)});")
+        else:
+            righe.append(f"  always @(posedge clk) mm[kq++] <= {r.choice(fonti)};")
         regs = regs + ["mm[0]", "kq"]
     righe.append(f"  assign y_o = {r.choice(regs + [x for x in lettori if not x.endswith('()')])};")
     righe.append(f"  assign r_o = {r.choice(regs)};")
