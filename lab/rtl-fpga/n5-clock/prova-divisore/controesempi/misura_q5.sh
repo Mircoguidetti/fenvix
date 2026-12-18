@@ -16,9 +16,10 @@ for f in q q2 qf qc qvf; do
     python3 -I "$CONV" verilog "$v" --top q -o "$L/${f}_$var.fnx" > "$L/${f}_$var.log" 2>&1
     cod=$?   # converti.py: 0 = convertito, 2 = ErroreConversione; python3 esce con 2 anche se il file non c'è
     prima=$(head -1 "$L/${f}_$var.log")
-    # rifiuto vero: codice 2, riga "ERRORE: ..." del convertitore, e non uno strumento esterno fallito ("è fallito")
-    if [ $cod -eq 2 ] && [[ "$prima" == ERRORE:* ]] && ! grep -q "è fallito" "$L/${f}_$var.log"; then
-      echo "$f.v r_o=$var: FERMATO dal convertitore: $prima"; continue
+    # rifiuto atteso: codice 2 e messaggio del controllo Q5. Ogni altro rifiuto su questi file (anche uno strumento
+    # esterno rotto che fa fallire la lettura del MLIR) è un'anomalia: ERRORE, uscita 1
+    if [ $cod -eq 2 ] && [[ "$prima" == ERRORE:* ]] && grep -q "(Q5)" "$L/${f}_$var.log"; then
+      echo "$f.v r_o=$var: FERMATO dal convertitore (Q5): $prima"; continue
     fi
     if [ $cod -ne 0 ] || [ ! -s "$L/${f}_$var.fnx" ]; then
       echo "$f.v r_o=$var: ERRORE del convertitore (uscita $cod): $(tail -1 "$L/${f}_$var.log")"; errori=1; continue
