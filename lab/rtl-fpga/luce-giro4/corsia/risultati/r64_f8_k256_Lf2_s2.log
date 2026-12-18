@@ -1,0 +1,5 @@
+bash: line 1:  9105 Killed                  /home/claude/strumenti/venv/bin/python corsia.py /tmp/gen/rocket64.fnx 8 256 risultati/r64_f8_k256_Lf2_s2.json
+
+real	17m41.917s
+user	17m25.661s
+sys	0m11.545s

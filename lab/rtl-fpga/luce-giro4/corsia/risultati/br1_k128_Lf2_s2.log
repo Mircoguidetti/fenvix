@@ -1,0 +1,3 @@
+# 2026-12-18T17:33:50+00:00 /tmp/br1/dt.fnx k 128 Lf 2 salto 2
+controllo ok: cammino 1533, carico 532, core 1586 come limite_calendario
+FPGA 0: VCPL 1626, nodi 55937, limite oggi 1586 (cammino 1533, carico 532, core 1586); con la corsia: {'veloci': 3468, 'inoltro': 667, 'cammino': 633, 'carico': 510, 'core': 635, 'corsia': 632, 'limite': 635}; guadagno sul limite 2.50, trovato (VCPL oggi / limite) 2.56; fermata: corsia, passi 87

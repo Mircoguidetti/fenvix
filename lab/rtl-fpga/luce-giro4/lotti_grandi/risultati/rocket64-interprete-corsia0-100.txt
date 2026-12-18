@@ -1,0 +1,8 @@
+interprete pronto in 0 s
+111 cicli in 129 s
+parole di registro uguali 79468, diverse 0; primo diverso None
+ESITO UGUALI
+
+real	2m28.861s
+user	2m19.440s
+sys	0m8.481s
