@@ -35,8 +35,8 @@ misure sono in una copia di `SimRAMLoadHex.sv` che conta e non cambia il circuit
 | Impronta dei primi 64 KiB alla fine | 400aef3865d9d447 | 400aef3865d9d447 |
 | Tempo della corsa | 1.529 s | 1.789 s (girava insieme a un'altra compilazione) |
 
-File: `a4/risultati/corsa-s16384.txt`, `corsa-s8192.txt`; Verilator `verilator-*.txt` (660 file C++ da 1,29 GB in tutto; Verilator
-ha usato 7,2 GB di memoria e 319-347 s).
+File: `a4/risultati/corsa-s16384.txt`, `corsa-s8192.txt`; Verilator `verilator-*.txt` (660 file C++, "1287.410 MB";
+memoria "allocated 7180.594 MB"; 319-347 s. I "MB" di Verilator sono MiB: 1,35 GB di file e 7,5 GB di memoria).
 Tutta l'uscita delle due corse è uguale, tolti tempo e `SIZE` (confronto con `diff`).
 
 **Cosa vuol dire:**
@@ -60,7 +60,7 @@ celle; non piazza e non dice la frequenza.
 
 **Cosa si sintetizza:** solo il banco dei registri del core: 2.048 registri da 17 bit (`V` 16 bit + `C`, `ISA.md`
 §1), 4 letture per ciclo (`LUT` legge 4 registri), lettura sincrona. Il contratto chiede **2 scritture per ciclo**:
-"una porta di scrittura dalla rete, oltre a quella della pipeline" (`ISA.md` §4 r. 122-123).
+"una porta di scrittura dalla rete, oltre a quella della pipeline" (`ISA.md` §4 r. 123).
 
 **Risultato (MISURATO, `a2/sintesi_a2.sh`, `risultati/a2-sintesi.txt` e `a2-*.stat`; il banco dei registri sta sempre in
 RAMB, mai in LUTRAM o flip-flop):**
@@ -105,8 +105,9 @@ scontro sullo stesso registro.
 - **Frequenza della variante 4 (RIPORTATO, AMD DS923 tab. 33):** i BRAM della Virtex UltraScale+ arrivano a 718 / 637 /
   575 MHz in modo READ_FIRST (gradi -3 / -2 / -1) e a 825 / 737 / 645 MHz in WRITE_FIRST o NO_CHANGE. A frequenza
   doppia il core va al più alla metà: 359 / 318 / 287 MHz (READ_FIRST, quello dei nostri banchi) o 412 / 368 / 322 MHz;
-  con il grado -2 a 0,72 V (510 MHz in READ_FIRST) 255 MHz. Il grado della VU47P di AWS F2 non l'ho
-  trovato: la guida dell'HDK di F2 (awsdocs-fpga-f2.readthedocs-hosted.com) e AWS re:Post dicono solo "VU47P".
+  con il grado -2 a 0,72 V (510 MHz in READ_FIRST) 255 MHz. **La FPGA di AWS F2 è grado -2, versione E**
+  (RIPORTATO, HDK di AWS, `aws/aws-fpga` ramo `f2`, `hdk/common/shell_stable/build/scripts/build_all.tcl`:
+  `set DEVICE_TYPE "xcvu47p-fsvh2892-2-e"`): lì il core della variante 4 va al più a **318 MHz** (READ_FIRST).
   Sono tetti del solo BRAM: il core intero si vede con la sintesi della fase 3 (O1).
 - Manticore non ha questo problema: i messaggi della rete diventano istruzioni `SET` scritte nella memoria di
   programma, quindi il banco ha una sola porta di scrittura (RIPORTATO, arXiv 2301.09413, app. A.2: "Each message is
@@ -115,10 +116,11 @@ scontro sullo stesso registro.
   una differenza.
 - **Raccomandazione (decisione di Mirco, perché cambia il contratto `ISA.md` §4):** tenere 4 BRAM per core in uno di
   due modi. (a) Come Manticore: la porta della rete scrive nella memoria di programma come `SET` (1 scrittura nel
-  banco, variante 1); costa un'istruzione per messaggio ricevuto. (b) Banco diviso (variante 3): i `SEND` scrivono solo
+  banco, variante 1); costa un'istruzione per messaggio ricevuto e una porta di scrittura sulla memoria di programma
+  (da mettere d'accordo con A5, che vuole la seconda porta della URAM di programma per un secondo programma). (b) Banco diviso (variante 3): i `SEND` scrivono solo
   nei registri 1.024-2.047, la pipeline solo in 0-1.023; nessuna istruzione in più, ma metà dei registri per ciascuno.
   Con tutti e due restano i 420 / 504 core per FPGA usati per O8. La variante 4 (2 BRAM, 2 scritture, `ISA.md` com'è)
-  darebbe 533 / 640 senza cambiare il contratto, ma con il core al più a 287-359 MHz (grado -1 / -3, sopra): va bene
+  darebbe 533 / 640 senza cambiare il contratto, ma con il core al più a 318 MHz sulla FPGA di F2 (sopra): va bene
   solo se la frequenza scelta per il core nella fase 3 sta sotto quel tetto. Con il contratto com'è e un clock solo:
   210 / 252 (variante 2d).
 
@@ -132,3 +134,4 @@ esterno (`gstack/revisore-esterno-piano-a4-a2.md`, PULITO: 2 MEDIO, 1 BASSO); tu
 | 1 | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO (95 / 114 dipende da come è scritta la tabella LVT: come array 144 / 173, XOR in LUTRAM 186 / 223; la doppia frequenza regge 2 scritture), 1 BASSO (`sintesi_a2.sh` ricopiava `.stat` vecchi se Yosys non li scriveva) — `gstack/11-review-a4-a2.md` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO (con XOR sui dati 168 / 201, non 95 / 114), 2 BASSO (1.303.640 attribuito a `CAPACITA.md` §2; celle `INV` non contate) — `gstack/revisore-esterno-a4-a2.md` | varianti 2b e 2c sintetizzate e provate in simulazione contro un modello; XOR sui dati scritto con i motivi per cui non è preso; doppia frequenza con 2 scritture; controllo delle statistiche in `sintesi_a2.sh` (provato con `YOSYS=/bin/true`: si ferma); fonte di 1.303.640; `INV` e LUTRAM nei conti |
 | 2 | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO (36,7 Mb contati in decimale, sono binari: 195 / 234, non 186 / 223; il tetto LUTRAM suppone tutta la LUTRAM libera, non scritto) — `gstack/12-review-a4-a2-giro2.md` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO (186 / 223 viene da come Yosys mette le tabelle: a mano con 64 RAM64M8 si arriva a 210 / 252), 2 BASSO (Mb binari; il tetto di frequenza dei BRAM per la variante 4 c'è già nel DS923) — `gstack/revisore-esterno-a4-a2-giro2.md` | variante 2d sintetizzata e provata in simulazione; Mb binari nei conti; tetto LUTRAM scritto fra i NON verificato; frequenza dei BRAM (DS923 tab. 33) per la variante 4; "nelle forme provate" in `N4-MEMORIA.md`; 2b e 2c attribuite al revisore gstack; nella prova "letture controllate" e "cicli con errori" |
 | 3 | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`a2-sintesi.txt` scritto prima dell'ultima riga di commento dello script) — `gstack/13-review-a4-a2-giro3.md` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO (non era scritto che con `ISA.md` §4 com'è i core scendono a 210 / 252, sotto i 266 / 320 di oggi, e O8 non aggiunge core), 2 BASSO (stesso `a2-sintesi.txt`; "7,2 GB" era la memoria di Verilator, non i file) — `gstack/revisore-esterno-a4-a2-giro3.md` | script rilanciato (celle uguali); 210 / 252 contro 266 / 320 scritto in A2 e in `N4-MEMORIA.md` "In breve" punto 2; Verilator 1,29 GB di file e 7,2 GB di memoria; 2d "5 delle 8 letture"; grado -2 a 0,72 V (255 MHz) e grado di F2 cercato e non trovato |
+| 4 | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO (il grado della FPGA di F2 si trova: -2, nell'HDK di AWS), 2 BASSO ("In breve" punto 2 senza "un clock solo"; i "MB" di Verilator sono MiB) — `gstack/14-review-a4-a2-giro4.md` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO ("In breve" punto 2 senza "un clock solo" e "nelle forme provate", senza banco diviso e variante 4), 0 BASSO — `gstack/revisore-esterno-a4-a2-giro4.md` | grado -2 di F2 (controllato nell'HDK) e tetto 318 MHz; frase di "In breve" spostata in fondo al punto 2 con tutti i limiti; unità di Verilator; nota sulla porta della memoria di programma e A5; `ISA.md` r. 123 |

@@ -34,7 +34,7 @@ Le due prove sono descritte in `N4-MEMORIA.md` §5. Costo 0 €, questa macchina
   seconda corsa è una conferma.
 - **Limite:** prova il programma di Parendi sul suo chip, non il chip a 64 KiB del nostro flusso (quello è A3).
 - **Memoria:** `ulimit -v` sotto l'80% della RAM della macchina (`CLAUDE.md`). La prima corsa è partita con 14 GB
-  (85%): la correzione vale dalla seconda; Verilator ha usato 7,2 GB (48%).
+  (85%): la correzione vale dalla seconda; Verilator ha usato "7180.594 MB" (MiB: 7,5 GB, circa metà della RAM).
 - **Rifare la prova dal repo:** `a4/prepara_a4.sh` (cartelle in `/tmp/a4`) e poi `a4/corsa_a4.sh`.
 - **Piano B se Verilator non ci sta in 15 GB:** `-O0` o `--output-split` più piccolo; se non basta, lr10 più piccolo
   della stessa famiglia (`BigRocket5x5CoreMeshConfig`, stesso banco di prova) e lo si scrive.
