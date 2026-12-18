@@ -181,7 +181,9 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
                 estensioni.setdefault((int(m.group(2)), int(m.group(3))), set()).add(t)
         if t == "PIN":
             pin.append(n)
-        if t == "ALWAYS":
+        if t in ("ALWAYS", "INITIAL"):
+            # INITIAL: `initial forever @(posedge clk) ...` è un blocco con fronte (revisore esterno del codice N5,
+            # giro 3); un initial senza fronti non conta come blocco con fronte in Q5
             sempre.append(n)
         if t in ("ASSIGN", "ASSIGNDLY", "ASSIGNW"):
             sinistra = (n.get("lhsp") or [None])[0]
@@ -332,6 +334,25 @@ def _conta_riferimenti(radice, salta=("INITIALSTATIC",)):
     return var, chiam
 
 
+def _bersagli(lato_sinistro):
+    """Riferimenti (VARREF, VARXREF) che un assegnamento scrive: la variabile in fondo alle selezioni (SEL,
+    ARRAYSEL, ...) e i pezzi di una concatenazione; non quelli dentro gli indici."""
+    out, pila = [], [lato_sinistro]
+    while pila:
+        x = pila.pop()
+        if isinstance(x, list):
+            pila.extend(x)
+        elif isinstance(x, dict):
+            t = x.get("type")
+            if t in ("VARREF", "VARXREF"):
+                out.append(x)
+            elif t in ("SEL", "ARRAYSEL", "ASSOCSEL", "WILDCARDSEL", "WORDSEL", "MEMBERSEL", "STRUCTSEL"):
+                pila.append(x.get("fromp", []))
+            elif t == "CONCAT":
+                pila.extend([x.get("lhsp", []), x.get("rhsp", [])])
+    return out
+
+
 def bloccanti_letti_da_altri_blocchi(sempre, per_indirizzo, albero=None):
     """Q5 (controllo rovesciato, D7 del progetto N5, docs/rtl-fpga/n5-clock/PROGETTO-n5.md): una variabile scritta
     con `=` in un blocco con fronte, direttamente o in una funzione o task chiamati da lì, si accetta solo se nessun'altra
@@ -340,9 +361,11 @@ def bloccanti_letti_da_altri_blocchi(sempre, per_indirizzo, albero=None):
     fermava solo il caso "nominata in un altro blocco con fronte": il passo 1 di N5 ha trovato 5 forme accettate e
     sbagliate in silenzio (filo, always @*, funzione, porta di un sotto-modulo, function void; MISURATO,
     n5-clock/prova-divisore/controesempi/). L'ordine fra blocchi non è fissato dallo standard (IEEE 1800 §4.7)."""
+    # blocco con fronte: il fronte può stare nella lista di sensibilità o nel corpo (`always begin @(posedge clk);
+    # ... end`, `initial forever @(posedge clk) ...`: revisore esterno del codice N5, giro 3)
     con_fronte = [b for b in sempre
                   if any(x.get("type") == "SENITEM" and x.get("edgeType") in ("POS", "NEG", "BOTH")
-                         for x in _nodi(b.get("sentreep", [])))]
+                         for x in _nodi(b))]
     if albero is None:
         raise ErroreConversione("Q5: controllo senza l'albero di Verilator (errore interno)")
     tot_var, tot_chiam = _conta_riferimenti(albero)
@@ -363,11 +386,25 @@ def bloccanti_letti_da_altri_blocchi(sempre, per_indirizzo, albero=None):
         for parte in regione:
             locali = {x.get("addr") for x in _nodi(parte) if x.get("type") == "VAR"} \
                 if isinstance(parte, dict) and parte.get("type") in ("FUNC", "TASK") else set()
-            # scritta con `=` = ogni riferimento in scrittura (WR, RW) che non sta a sinistra di un `<=`
+            # scritta con `=` = ogni riferimento in scrittura (WR, RW) che non è il bersaglio di un `<=`
             # (ASSIGNDLY): anche gli argomenti `output`/`inout` di una funzione o task (VARREF WR sotto
-            # TASKREF/ARG, revisore esterno del codice giro 2: 5.061 differenze su 10.000 cicli), `++`, `+=`
+            # TASKREF/ARG, revisore esterno del codice giro 2: 5.061 differenze su 10.000 cicli), `++`, `+=`, e un
+            # `++` dentro l'indice di un `<=` (giro 3: `mm[k++] <= ...`)
             nonbloccanti = {id(y) for x in _nodi(parte) if x.get("type") == "ASSIGNDLY"
-                            for y in _nodi(x.get("lhsp", []))}
+                            for y in _bersagli(x.get("lhsp", []))}
+            # una scrittura dentro il lato sinistro di un assegnamento che non è il suo bersaglio (`mm[k++] <= ...`,
+            # `mm[k++] = ...`): circt-verilog la traduce diversa da Verilator anche se k non esce dal blocco
+            # (revisori del codice N5, giro 3: 6.320 differenze su 10.000 cicli)
+            for x in _nodi(parte):
+                if x.get("type") in ("ASSIGN", "ASSIGNDLY"):
+                    mie = {id(y) for y in _bersagli(x.get("lhsp", []))}
+                    for y in _nodi(x.get("lhsp", [])):
+                        if y.get("type") in ("VARREF", "VARXREF") and y.get("access") in ("WR", "RW") \
+                                and id(y) not in mie:
+                            trovate.add(f"scrittura dentro il lato sinistro di un assegnamento (per esempio un `++` "
+                                        f"nell'indice) in un blocco con fronte ({x.get('loc', '?')}): l'ordine "
+                                        f"delle scritture non è tradotto come in Verilator (Q5)")
+                            break
             for y in _nodi(parte):
                 if y.get("type") in ("VARREF", "VARXREF") and y.get("access") in ("WR", "RW") \
                         and id(y) not in nonbloccanti and y.get("varp") not in locali:

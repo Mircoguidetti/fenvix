@@ -344,3 +344,8 @@ corse per giro, RIPORTATO dai revisori).
 - Giro 2 dei revisori del codice: Q5 conta come "scritta con `=`" ogni riferimento in scrittura che non sta a
   sinistra di un `<=` (anche argomenti `output` di funzioni); il guscio di prova scrive un contatore aggiornato con
   `<=` in ogni riga F per vedere i fronti arrivati dopo le `<=`.
+- Giro 3 dei revisori del codice: in Q5 sono blocchi con fronte anche quelli con il fronte nel corpo (`always begin
+  @(posedge clk); ... end`, `initial forever @(posedge clk)`); una scrittura dentro il lato sinistro di un
+  assegnamento in un blocco con fronte (`mm[k++] <= ...`) si ferma sempre (c'era già prima di N5: 6.320 differenze
+  su 10.000 cicli anche con k usata solo nel suo blocco); il guscio ricava il valore iniziale di ogni reset dalla
+  prima riga R (ogni riga è un cambio) e conta un valore iniziale 1 come un cambio prima del primo tick attivo.

@@ -210,34 +210,39 @@ def tick_da_fronti(righe, f, t_base, t_zero=0):
     for riga in righe:
         if riga[0] == "R" and riga[1] < t_zero:
             _reset_prima_del_tick0(riga[2], 1 - riga[3], riga[3], f"tempo {riga[1]}", alti, bassi)
-    valore = {n: 0 for _i, n, _w in f.ingressi}       # valore di ogni porta prima dell'istante guardato
-    iniziale = {p: 0 for p in resets}
+    # valore iniziale di ogni reset (prima di ogni riga R): una riga R è sempre un cambio, quindi è il contrario
+    # della prima riga; senza righe è il valore del primo campionamento. Il modello suppone 0 prima del tick 0: un
+    # valore iniziale 1 (dalla dichiarazione del banco, senza evento) conta come un cambio prima del primo
+    # campionamento (revisore esterno del codice, giro 3: `rst_n = 1` nella dichiarazione, poi 0 dopo il tempo del
+    # tick 0 ma prima del primo tick attivo, con tutte le fasi >= 1)
+    iniziale = {}
+    for p in resets:
+        prime = [x for x in righe if x[0] == "R" and x[2] == p]
+        iniziale[p] = 1 - prime[0][3] if prime else (per_istante[tempi[0]].get(p, 0) if tempi else 0)
+        if iniziale[p]:
+            _reset_prima_del_tick0(p, 0, iniziale[p], "valore iniziale del banco, nessun cambio visto", alti, bassi)
+    valore = {n: iniziale.get(n, 0) for _i, n, _w in f.ingressi}   # valore di ogni porta prima dell'istante
     lista = sorted((x for x in righe if x[0] in ("I", "R")), key=lambda x: x[1])
     j_ev = 0
-    for j_t, t in enumerate(sorted(per_istante)):
+    for t in sorted(per_istante):
         while j_ev < len(lista) and lista[j_ev][1] < t:
             valore[lista[j_ev][2]] = lista[j_ev][3]
             j_ev += 1
-        # 6. un reset campionato diverso dall'ultimo cambio registrato, senza un cambio in questo istante: al primo
-        #    campionamento è il valore iniziale della dichiarazione nel banco (nessun evento), dopo è un errore
+        # 6. un reset campionato diverso dall'ultimo cambio registrato, senza un cambio in questo istante
         for n in resets:
             if n in cambi_istante.get(t, ()) or per_istante[t].get(n) == valore[n]:
-                continue
-            if j_t == 0 and not any(x[0] == "R" and x[2] == n and x[1] < t for x in righe):
-                _reset_prima_del_tick0(n, 0, per_istante[t][n], "valore iniziale del banco, nessun cambio visto",
-                                       alti, bassi)
-                valore[n] = iniziale[n] = per_istante[t][n]
                 continue
             raise ErroreGuscio(f"tempo {t}: reset {n} campionato a {per_istante[t].get(n)} ma l'ultimo cambio visto "
                                f"dal guscio lo mette a {valore[n]}")
         for n in sorted(cambi_istante.get(t, ())):
             if per_istante[t].get(n) != valore[n] and t > 0:
                 raise ErroreGuscio(f"tempo {t}: {n} cambia nello stesso istante dei fronti e il guscio campiona già il "
-                                   f"valore nuovo (cambiato con `=` sul fronte: corsa con i blocchi del chip)")
+                                   f"valore nuovo (cambiato con `=` sul fronte, corsa con i blocchi del chip; oppure "
+                                   f"cambiato con `<=` prima di un fronte di un clock fatto anche lui con `<=`)")
     for p in resets:
         cambi = [(j, riga[1], riga[3]) for j, riga in enumerate(righe) if riga[0] == "R" and riga[2] == p]
         k = 0
-        visti = 0
+        visti = 1 if iniziale[p] else 0     # valore iniziale 1: un cambio (da 0) prima del primo campionamento
         precedente = iniziale[p]
         for j, t, v in cambi:
             if v is None:
@@ -252,7 +257,8 @@ def tick_da_fronti(righe, f, t_base, t_zero=0):
             visti += 1
             if visti > 1:
                 raise ErroreGuscio(f"reset {p} cambia più di una volta prima del tick attivo {k} (tempo {t}): "
-                                   f"un impulso fra due tick attivi non esiste nel modello (D6)")
+                                   f"un impulso fra due tick attivi non esiste nel modello (D6; prima del primo tick "
+                                   f"attivo un valore iniziale 1 conta come un cambio da 0)")
             precedente = v
     return risultato
 

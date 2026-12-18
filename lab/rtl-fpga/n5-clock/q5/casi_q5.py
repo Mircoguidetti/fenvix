@@ -3,7 +3,8 @@
 Ogni caso è un modulo `q(clk, a, y_o, r_o)` con registri di 1 bit scritti in blocchi `always @(posedge clk)` con `=`
 o `<=`, letti da altri blocchi, fili, `always @*`, funzioni e uscite in modo casuale; in 4 casi su 10 c'è anche un
 sotto-modulo `ch` con una porta di uscita registrata (scritta con `=` o `<=`) letta dal padre; in 3 su 10 una
-`function void` con un argomento `output` usata per scrivere i registri. Per ogni caso: convertitore v0
+`function void` con un argomento `output` usata per scrivere i registri; in 2 su 10 un blocco con il fronte nel
+corpo (`always begin @(posedge clk); ... end`) e in 2 su 10 un `mm[kq++] <= ...` (Verilator con --timing). Per ogni caso: convertitore v0
 (converti.py); se accetta, interprete FNX-IR contro Verilator (banco e confronto di controesempi/, 10.000 cicli).
 Conta: accettati uguali, accettati DIVERSI (deve essere 0), fermati da Q5, fermati da altro.
 Uso (dopo source $FNX_STRUMENTI/ambiente.sh): python3 -I casi_q5.py [N] [SEME] [PARALLELI] [CONVERTITORE]
@@ -69,8 +70,17 @@ def genera(r):
                 corpo.append(f"setv({x}, {e1} {r.choice(['^', '&', '|'])} {e2});")
             else:
                 corpo.append(f"{x} {op} {e1} {r.choice(['^', '&', '|'])} {e2};")
-        righe.append(f"  always @(posedge clk) begin {' '.join(corpo)} end")
+        if r.random() < 0.2:
+            # fronte nel corpo del blocco (revisore esterno del codice, giro 3)
+            righe.append(f"  always begin @(posedge clk); {' '.join(corpo)} end")
+        else:
+            righe.append(f"  always @(posedge clk) begin {' '.join(corpo)} end")
         k += 1
+    if r.random() < 0.2:
+        # `++` dentro l'indice di un `<=` (revisori del codice, giro 3)
+        righe.append("  reg [1:0] mm = 2'b0; reg kq = 1'b0;")
+        righe.append(f"  always @(posedge clk) mm[kq++] <= {r.choice(fonti)};")
+        regs = regs + ["mm[0]", "kq"]
     righe.append(f"  assign y_o = {r.choice(regs + [x for x in lettori if not x.endswith('()')])};")
     righe.append(f"  assign r_o = {r.choice(regs)};")
     return sotto + "module q(input clk, input a, output y_o, output r_o);\n" + "\n".join(righe) + "\nendmodule\n"
@@ -89,7 +99,7 @@ def un_caso(arg):
         if c.returncode != 0:
             err = (c.stderr.strip().split("\n") or [""])[-1]
             return i, ("fermato_q5" if "(Q5)" in err else "fermato_altro"), err[:200], testo
-        b = subprocess.run(["verilator", "--cc", "--exe", "--build", "-Wno-fatal", "-O1", "--prefix", "Vq",
+        b = subprocess.run(["verilator", "--cc", "--exe", "--build", "--timing", "-Wno-fatal", "-O1", "--prefix", "Vq",
                             "--Mdir", os.path.join(d, "o"), v, os.path.join(CONTRO, "banco_q.cpp"), "-o", "banco"],
                            capture_output=True, text=True)
         if b.returncode != 0:

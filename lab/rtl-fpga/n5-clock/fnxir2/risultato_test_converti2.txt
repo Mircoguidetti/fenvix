@@ -20,8 +20,9 @@ OK  fase troppo grande: clock clk: fase 2 fuori da 0..1 (un clock che parte alto
 OK  registri con e senza reset nello stesso always (llhd.process): --clock clk: la porta non è usata fuori da un blocco che circt-verilog non ha trasformato in registri (llhd.process): o il blocco ha una forma non supportata (per esempio registri con e senza reset ne
 OK  memoria scritta da due clock: memoria m: scritta da più di un blocco always (con clock diversi o uguali: circt-verilog la divide in più registri-array con lo stesso nome): non supportato (D5); scriverla da un blocco solo
 OK  memoria scritta da due blocchi con lo stesso clock: memoria m: scritta da più di un blocco always (con clock diversi o uguali: circt-verilog la divide in più registri-array con lo stesso nome): non supportato (D5); scriverla da un blocco solo
+OK  registro scritto da due clock: registro q: scritto da più di un blocco always (per esempio con clock diversi): non supportato (D5); scriverlo da un blocco solo
 OK  variabile temporanea con `=` e reset attivo basso: --clock clk: per CIRCT è un ingresso di dati, non di clock: è usato in logica (clock negato con un filo, porta di clock fatta con logica, clock letto come dato), o circt-verilog ha tradotto un blocco 
 OK  65535 tick attivi, al limite: accettato: domini ['clk', 'clk2'], areset 0, 65535 tick attivi
 OK  65537 tick attivi, oltre il limite: 65537 tick attivi nel periodo comune: più di 65536
 OK  clock scelto con un mux (FIRRTL): registro alla riga 11: clock scelto con un mux (seq.clock_mux): non supportato (D5)
-risultati: 26 su 26 come atteso
+risultati: 27 su 27 come atteso

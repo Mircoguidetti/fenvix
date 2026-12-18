@@ -1,4 +1,4 @@
-"""T10: misura delle forme di banco (a)-(n4) per il guscio a più clock (D10).
+"""T10: misura delle forme di banco (a)-(o3) per il guscio a più clock (D10).
 
 Per ogni forma: un banco SystemVerilog (Verilator --binary --timing) istanzia il chip `due` (chip/due.v: 2 clock,
 discesa, reset attivo alto e attivo basso) e il guscio di prova (guscio.py), che campiona ingressi e uscite nei suoi
@@ -36,6 +36,20 @@ GEN_B_DELTA = "initial begin clkb = 0; #(2*T); forever begin #0 clkb = 1; #(3*T)
 X_PRIMA = "always @(negedge clka) begin #(T-1); x = $urandom; end"
 R_PRIMA = ("always @(negedge clka) begin #(T-1); if ($urandom % 30 == 0) rst = ~rst; "
            "if ($urandom % 30 == 0) rst_n = ~rst_n; end")
+
+_RB = (os.path.join(QUI, "chip", "rb.v"), ["clka", "clkb", "rst_n", "x", "ya", "yd"], "rb")
+CHIP_ALTRI = {   # nome: (file, dichiarazioni del banco, porte, modulo)
+    "g1": (os.path.join(QUI, "chip", "g1.v"), "reg clka = 0, clkb = 0; reg [7:0] x = 0, og = 0; wire [7:0] y;",
+           ["clka", "clkb", "x", "y"], "g1"),
+    "rb1": (_RB[0], "reg clka = 0, clkb = 0, rst_n = 1; reg [7:0] x = 0, og = 0; wire [7:0] ya, yd;", _RB[1], _RB[2]),
+    "rb0": (_RB[0], "reg clka = 0, clkb = 0, rst_n = 0; reg [7:0] x = 0, og = 0; wire [7:0] ya, yd;", _RB[1], _RB[2]),
+}
+# clock con tutte le fasi >= 1 (primo tick attivo al tick base 1): clka=4@1, clkb=8@3
+CLOCK_FASI = ["clka=4@1", "clkb=8@3"]
+GEN_A_F = "initial begin clka = 0; #(2*T); forever begin clka = 1; #(2*T); clka = 0; #(2*T); end end"
+GEN_B_F = "initial begin clkb = 0; #(4*T); forever begin clkb = 1; #(4*T); clkb = 0; #(4*T); end end"
+X_F = "always @(negedge clka) begin #(T-1); x = $urandom; end"
+R_F = "always @(negedge clka) begin #(T-1); if ($urandom % 5 == 0) rst_n = ~rst_n; end"
 
 # forma: (descrizione, clock dichiarati, righe del banco)
 FORME = {
@@ -79,6 +93,13 @@ FORME = {
            [GEN_A, "initial clkb = 0;", "always @(posedge clka) clkb <= ~clkb;", X_PRIMA], None, "g1"),
     "g4": ("chip g1, clkb fatto nel banco con `=`", ["clka=2", "clkb=4@0"],
            [GEN_A, "initial clkb = 0;", "always @(posedge clka) clkb = ~clkb;", X_PRIMA], None, "g1"),
+    "o1": ("chip rb, fasi >= 1: reset attivo basso a 1 dal valore iniziale, a 0 dopo il tempo del tick 0 e prima "
+           "del primo tick attivo", CLOCK_FASI, [GEN_A_F, GEN_B_F, X_F, "initial begin #15; rst_n = 0; end"], None,
+           "rb1"),
+    "o2": ("chip rb, fasi >= 1: reset attivo basso a 1 dal valore iniziale, poi cambiato con `=` fra i fronti",
+           CLOCK_FASI, [GEN_A_F, GEN_B_F, X_F, R_F], None, "rb1"),
+    "o3": ("chip rb, fasi >= 1: reset attivo basso da 0, impulso 1 -> 0 prima del primo tick attivo", CLOCK_FASI,
+           [GEN_A_F, GEN_B_F, X_F, "initial begin #15; rst_n = 1; #2; rst_n = 0; end"], None, "rb0"),
     "i": ("monitor del banco che legge le uscite dopo #0 sul fronte di clka (forma (a) per gli ingressi)",
           CLOCK_STD, [GEN_A, GEN_B, X_PRIMA, R_PRIMA,
                       "always @(posedge clka) begin #0; $fwrite(mon, \"M %0t %h %h %h %h\\n\", $time, ya, yb, yc, og); "
@@ -88,8 +109,6 @@ FORME = {
 }
 
 
-CHIP_ALTRI = {"g1": (os.path.join(QUI, "chip", "g1.v"), "reg clka = 0, clkb = 0; reg [7:0] x = 0, og = 0; "
-                                                         "wire [7:0] y;", ["clka", "clkb", "x", "y"])}
 
 
 def banco_sv(righe, iniziali=None, chip=None):
@@ -100,8 +119,7 @@ def banco_sv(righe, iniziali=None, chip=None):
                 "; reg [7:0] x = 0; reg [7:0] og = 0;", "  wire [7:0] ya, yb, yc;"]
         porte = ["clka", "clkb", "rst", "rst_n", "x", "ya", "yb", "yc"]
     else:
-        top = chip
-        _f, d, porte = CHIP_ALTRI[chip]
+        _f, d, porte, top = CHIP_ALTRI[chip]
         dich = ["  " + d]
     colleg = ", ".join(f".{n}({n})" for n in porte)
     return "\n".join([
@@ -123,7 +141,7 @@ def misura_sv(nome, cartella):
     descr, clock, righe, *resto = FORME[nome]
     iniziali = resto[0] if resto else None
     altro = resto[1] if len(resto) > 1 else None
-    file_chip, top = (CHIP_ALTRI[altro][0], altro) if altro else (CHIP, "due")
+    file_chip, top = (CHIP_ALTRI[altro][0], CHIP_ALTRI[altro][3]) if altro else (CHIP, "due")
     d = os.path.join(cartella, "sv_" + nome)
     os.makedirs(d, exist_ok=True)
     p = P.prepara([file_chip], top, clock, os.path.join(d, "prep"))

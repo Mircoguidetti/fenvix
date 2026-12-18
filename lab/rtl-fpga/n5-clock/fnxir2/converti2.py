@@ -68,6 +68,12 @@ class _Fnx2Conv(fnx2.Fnx2):
         self.conv = conv
 
     def registro(self, nome, w, init, interno=False):
+        if any(d["nome"] == nome for d in self.regs.values()):
+            # un registro scritto da più blocchi always (per esempio con clock diversi): circt-verilog fa più
+            # seq.firreg con lo stesso nome; senza questo controllo la v0 si fermava con "nome ripetuto" (revisore
+            # esterno del codice, giro 3)
+            raise ErroreConversione(f"registro {nome}: scritto da più di un blocco always (per esempio con clock "
+                                    f"diversi): non supportato (D5); scriverlo da un blocco solo")
         r = super().registro(nome, w, init, interno)
         d = self.conv._dom
         if d is None:

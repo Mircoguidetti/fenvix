@@ -66,6 +66,9 @@ CASI = {
     "memoria scritta da due blocchi con lo stesso clock": ("reg [7:0] m [0:3]; always @(posedge clk) m[x[1:0]] <= x; "
                                                            "always @(posedge clk) m[x[3:2]] <= x; assign y = m[x[5:4]];",
                                                            ["clk=2"], "più di un blocco"),
+    "registro scritto da due clock": ("reg [7:0] q; always @(posedge clk) if (a) q <= x; "
+                                      "always @(posedge clk2) if (!a) q <= ~x; assign y = q;",
+                                      ["clk=2", "clk2=6@1"], "più di un blocco"),
     "variabile temporanea con `=` e reset attivo basso": (
         "reg [7:0] q, p, t; always @(posedge clk or negedge rst_n) if (!rst_n) q <= 8'd4; "
         "else begin t = x + q; q <= t ^ p; end always @(posedge clk2) p <= p + q; assign y = q ^ p;",

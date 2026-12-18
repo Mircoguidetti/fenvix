@@ -87,7 +87,7 @@ misura, costa uguale o più istruzioni (`RISULTATI-n5.md` §3).
 Clock generati da registri o logica; reset asincrono che non viene da una porta; reset attivo basso non nella forma
 `negedge porta`; discesa non nella forma `negedge porta`; clock usati come dati; `seq.clock_mux`; porte di clock
 con abilitazione diverse dalla cella `EICG_wrapper` di rocket-chip; clock non dichiarati con `--clock` o con
-rapporto non intero; più di 65.536 tick attivi in H; H oltre 4.194.304 tick base; memoria scritta da più di un
+rapporto non intero; più di 65.536 tick attivi in H; H oltre 4.194.304 tick base; registro scritto da più di un blocco `always`; memoria scritta da più di un
 blocco `always`, con clock diversi o uguali (circt-verilog la divide in più registri-array con lo stesso nome);
 blocchi che circt-verilog lascia come processo (`llhd.process`, per esempio registri con e senza reset nello stesso
 `always`) o traduce usando il clock come segnale (variabile temporanea scritta con `=` in un blocco con reset
@@ -101,7 +101,8 @@ Verilator `--binary --timing`):
 - ingressi e reset cambiati con `=` in un istante senza fronti, o con `<=` sul fronte (valgono dal tick dopo);
 - fronti di più clock dello stesso istante anche in passi diversi (`#0`);
 - clock fatto nel banco con `=` (un clock fatto con `<=` si ferma);
-- un reset attivo basso che parte da 1 (valore iniziale della dichiarazione) o che sale (0 -> 1) prima del tick 0;
+- un reset attivo basso che parte da 1 (valore iniziale della dichiarazione) o che sale (0 -> 1) prima del tick 0,
+  se poi non cambia più prima del primo tick attivo;
 - un monitor del banco che legge le uscite dopo `#0` sul fronte legge i valori di prima del fronte.
 
 Il guscio si ferma con un messaggio (fermate provate: senza fermata il modello sbaglia, o la forma è una corsa):
@@ -110,7 +111,9 @@ Il guscio si ferma con un messaggio (fermate provate: senza fermata il modello s
   dello stesso istante), o un fronte che arriva dopo le `<=` dello stesso istante (per esempio un clock diviso con
   `<=`: il guscio lo vede con un suo contatore che cresce con `<=` a ogni fronte, anche se le uscite non cambiano);
 - un ingresso cambiato con `=` nello stesso istante del fronte (corsa con i blocchi del chip);
-- un reset che cambia più di una volta fra due tick attivi (impulso: non esiste nel modello, D6);
+- un reset che cambia più di una volta fra due tick attivi (impulso: non esiste nel modello, D6); prima del primo
+  tick attivo un valore iniziale 1 conta come un cambio da 0 (quindi un reset attivo basso a 1 dalla dichiarazione
+  che scende prima del primo tick attivo si ferma, anche quando il primo tick attivo non è il tick 0);
 - un reset attivo alto a 1 prima del tick 0, anche dal valore iniziale della dichiarazione (il modello suppone le
   porte a 0 prima del tick 0 e resetterebbe al tick 0, il chip no), o un reset attivo basso che scende prima del
   tick 0 (anche se valeva 1 per il valore iniziale della dichiarazione);

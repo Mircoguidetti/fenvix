@@ -1,0 +1,5 @@
+convertitore: fase1/fnxir/converti.py del commit 02f40286 (giro 2), CONV=... misura_q5_giro3.sh
+kk.v: ACCETTATO dal convertitore, differenze semi 7/11/23: 2483/2469/2528
+kl.v: ACCETTATO dal convertitore, differenze semi 7/11/23: 6320/6389/6291
+qa.v: ACCETTATO dal convertitore, differenze semi 7/11/23: 5061/5092/5006
+qe.v: ACCETTATO dal convertitore, differenze semi 7/11/23: 5061/5092/5006

@@ -17,9 +17,9 @@ chip: ../fnxir2/chip/due.v; tick base = 10 unità di tempo; 3000 tick base per c
     seme 2: 2000 tick attivi, 0 differenze
     seme 3: 2000 tick attivi, 0 differenze
 (d) reset con un impulso fra due tick attivi [clock clka=2 clkb=6@1]
-    seme 1: guscio FERMATO (reset rst_n cambia più di una volta prima del tick attivo 15 (tempo 225): un impulso fra due tick attivi non esiste nel modello (D6)); senza la fermata: tick attivo 15 (tempo 230, fronti ['clka']): uscita yc: modello 0x40, chip 0xa8
-    seme 2: guscio FERMATO (reset rst_n cambia più di una volta prima del tick attivo 3 (tempo 45): un impulso fra due tick attivi non esiste nel modello (D6)); senza la fermata: tick attivo 3 (tempo 50, fronti ['clka']): uscita yc: modello 0x0, chip 0x3
-    seme 3: guscio FERMATO (reset rst_n cambia più di una volta prima del tick attivo 4 (tempo 65): un impulso fra due tick attivi non esiste nel modello (D6)); senza la fermata: tick attivo 4 (tempo 70, fronti ['clka']): uscita yc: modello 0x1, chip 0x2
+    seme 1: guscio FERMATO (reset rst_n cambia più di una volta prima del tick attivo 15 (tempo 225): un impulso fra due tick attivi non esiste nel modello (D6; prima del primo t); senza la fermata: tick attivo 15 (tempo 230, fronti ['clka']): uscita yc: modello 0x40, chip 0xa8
+    seme 2: guscio FERMATO (reset rst_n cambia più di una volta prima del tick attivo 3 (tempo 45): un impulso fra due tick attivi non esiste nel modello (D6; prima del primo tic); senza la fermata: tick attivo 3 (tempo 50, fronti ['clka']): uscita yc: modello 0x0, chip 0x3
+    seme 3: guscio FERMATO (reset rst_n cambia più di una volta prima del tick attivo 4 (tempo 65): un impulso fra due tick attivi non esiste nel modello (D6; prima del primo tic); senza la fermata: tick attivo 4 (tempo 70, fronti ['clka']): uscita yc: modello 0x1, chip 0x2
 (e) fronti di clka e clkb dello stesso istante in due passi diversi (#0) [clock clka=2 clkb=6@1]
     seme 1: 2000 tick attivi, 0 differenze
     seme 2: 2000 tick attivi, 0 differenze
@@ -33,9 +33,9 @@ chip: ../fnxir2/chip/due.v; tick base = 10 unità di tempo; 3000 tick base per c
     seme 2: 1500 tick attivi, 0 differenze
     seme 3: 1500 tick attivi, 0 differenze
 (h) ingressi cambiati con `=` sul fronte di clka [clock clka=2 clkb=6@1]
-    seme 1: guscio FERMATO (tempo 10: x cambia nello stesso istante dei fronti e il guscio campiona già il valore nuovo (cambiato con `=` sul fronte: corsa con i blocchi del chip); senza la fermata: 0 differenze
-    seme 2: guscio FERMATO (tempo 10: x cambia nello stesso istante dei fronti e il guscio campiona già il valore nuovo (cambiato con `=` sul fronte: corsa con i blocchi del chip); senza la fermata: 0 differenze
-    seme 3: guscio FERMATO (tempo 10: x cambia nello stesso istante dei fronti e il guscio campiona già il valore nuovo (cambiato con `=` sul fronte: corsa con i blocchi del chip); senza la fermata: 0 differenze
+    seme 1: guscio FERMATO (tempo 10: x cambia nello stesso istante dei fronti e il guscio campiona già il valore nuovo (cambiato con `=` sul fronte, corsa con i blocchi del chip); senza la fermata: 0 differenze
+    seme 2: guscio FERMATO (tempo 10: x cambia nello stesso istante dei fronti e il guscio campiona già il valore nuovo (cambiato con `=` sul fronte, corsa con i blocchi del chip); senza la fermata: 0 differenze
+    seme 3: guscio FERMATO (tempo 10: x cambia nello stesso istante dei fronti e il guscio campiona già il valore nuovo (cambiato con `=` sul fronte, corsa con i blocchi del chip); senza la fermata: 0 differenze
 (k) forma (a) con --clock sbagliato (clkb=6@2, il banco ha fase 1): il guscio deve fermarsi [clock clka=2 clkb=6@2]
     seme 1: guscio FERMATO (clock clkb va a 1 al tick base 1: fuori dal calendario --clock clkb=6@2); senza la fermata: il calendario stesso non torna: tick attivo 1: Interprete2 è al tick base 2, il guscio al tempo 20
     seme 2: guscio FERMATO (clock clkb va a 1 al tick base 1: fuori dal calendario --clock clkb=6@2); senza la fermata: il calendario stesso non torna: tick attivo 1: Interprete2 è al tick base 2, il guscio al tempo 20
@@ -72,6 +72,18 @@ chip: ../fnxir2/chip/due.v; tick base = 10 unità di tempo; 3000 tick base per c
     seme 1: 1500 tick attivi, 0 differenze
     seme 2: 1500 tick attivi, 0 differenze
     seme 3: 1500 tick attivi, 0 differenze
+(o1) chip rb, fasi >= 1: reset attivo basso a 1 dal valore iniziale, a 0 dopo il tempo del tick 0 e prima del primo tick attivo [clock clka=4@1 clkb=8@3]
+    seme 1: guscio FERMATO (reset rst_n cambia più di una volta prima del tick attivo 0 (tempo 15): un impulso fra due tick attivi non esiste nel modello (D6; prima del primo tic); senza la fermata: tick attivo 0 (tempo 20, fronti ['clka']): uscita yd: modello 0x0, chip 0x3
+    seme 2: guscio FERMATO (reset rst_n cambia più di una volta prima del tick attivo 0 (tempo 15): un impulso fra due tick attivi non esiste nel modello (D6; prima del primo tic); senza la fermata: tick attivo 0 (tempo 20, fronti ['clka']): uscita yd: modello 0x0, chip 0x3
+    seme 3: guscio FERMATO (reset rst_n cambia più di una volta prima del tick attivo 0 (tempo 15): un impulso fra due tick attivi non esiste nel modello (D6; prima del primo tic); senza la fermata: tick attivo 0 (tempo 20, fronti ['clka']): uscita yd: modello 0x0, chip 0x3
+(o2) chip rb, fasi >= 1: reset attivo basso a 1 dal valore iniziale, poi cambiato con `=` fra i fronti [clock clka=4@1 clkb=8@3]
+    seme 1: 1125 tick attivi, 0 differenze
+    seme 2: 1125 tick attivi, 0 differenze
+    seme 3: 1125 tick attivi, 0 differenze
+(o3) chip rb, fasi >= 1: reset attivo basso da 0, impulso 1 -> 0 prima del primo tick attivo [clock clka=4@1 clkb=8@3]
+    seme 1: guscio FERMATO (reset rst_n cambia più di una volta prima del tick attivo 0 (tempo 17): un impulso fra due tick attivi non esiste nel modello (D6; prima del primo tic); senza la fermata: tick attivo 0 (tempo 20, fronti ['clka']): uscita yd: modello 0x0, chip 0x3
+    seme 2: guscio FERMATO (reset rst_n cambia più di una volta prima del tick attivo 0 (tempo 17): un impulso fra due tick attivi non esiste nel modello (D6; prima del primo tic); senza la fermata: tick attivo 0 (tempo 20, fronti ['clka']): uscita yd: modello 0x0, chip 0x3
+    seme 3: guscio FERMATO (reset rst_n cambia più di una volta prima del tick attivo 0 (tempo 17): un impulso fra due tick attivi non esiste nel modello (D6; prima del primo tic); senza la fermata: tick attivo 0 (tempo 20, fronti ['clka']): uscita yd: modello 0x0, chip 0x3
 (i) monitor del banco che legge le uscite dopo #0 sul fronte di clka (forma (a) per gli ingressi) [clock clka=2 clkb=6@1]
     seme 1: 2000 tick attivi, 0 differenze; monitor dopo #0: uscite del chip uguali a quelle di prima del fronte in 1500 su 1500; uscita scritta con `<=` letta col valore vecchio in 1500 su 1500
     seme 2: 2000 tick attivi, 0 differenze; monitor dopo #0: uscite del chip uguali a quelle di prima del fronte in 1500 su 1500; uscita scritta con `<=` letta col valore vecchio in 1500 su 1500
