@@ -14,7 +14,35 @@ questa macchina. Programmi in `lab/rtl-fpga/n4-memoria/a4/` e `lab/rtl-fpga/n4-m
 
 ## A4: lr10 con il banco di prova a 64 KiB
 
-(in corso)
+**Esito: sì.** Con il banco di prova a 64 KiB lr10 fa la stessa corsa che a 128 KiB.
+
+**Come (MISURATO, `a4/prepara_a4.sh` e `a4/corsa_a4.sh`):** Verilog di Parendi (`BigRocket10x10CoreMeshConfig`,
+commit 46cb8a7), Verilator 5.054 con le opzioni del Makefile di Parendi per x86, programma `mt-mm_32.hex`,
+`+max-cycles=1000000`. Due corse: `SIZE(16384)` (128 KiB, com'è) e `SIZE(8192)` (64 KiB, `SimTLRAM.sv` r. 318). Le
+misure sono in una copia di `SimRAMLoadHex.sv` che conta e non cambia il circuito.
+
+| Misura (MISURATO) | 128 KiB | 64 KiB |
+| --- | --- | --- |
+| "Test passed" al ciclo | 451.524 | 451.524 |
+| Voce più alta letta o scritta (voci da 8 byte) | 4.935 | 4.935 |
+| Letture / scritture del banco di prova | 2.312 / 24 | 2.312 / 24 |
+| Ultima scrittura al ciclo | 430.699 | 430.699 |
+| Impronta delle scritture (FNV-1a) | 599429b53407891f | 599429b53407891f |
+| Impronta dei primi 64 KiB alla fine | 400aef3865d9d447 | 400aef3865d9d447 |
+| Tempo della corsa | 1.529 s | 1.789 s (girava insieme a un'altra compilazione) |
+
+File: `a4/risultati/corsa-s16384.txt`, `corsa-s8192.txt`; Verilator `verilator-*.txt` (660 file C++, 7,2 GB, 319-347 s).
+Tutta l'uscita delle due corse è uguale, tolti tempo e `SIZE` (confronto con `diff`).
+
+**Cosa vuol dire:**
+- La voce più alta è 4.935: il programma tocca i byte fino a (4.935 + 1) × 8 = **39.488** (38,6 KiB), lo stesso numero
+  letto prima dal dump del programma (`N4-MEMORIA.md`, "In breve" punto 1 e §1). È sotto le 8.192 voci dei 64 KiB: nessun accesso sopra.
+  Quindi la corsa a 64 KiB accede alle stesse voci per costruzione, e la seconda corsa lo conferma: stesso ciclo e
+  stesse impronte.
+- **O7, soluzione A confermata per il programma:** il banco di prova a 64 KiB basta, la memoria più grande sta in 2 URAM
+  per core come oggi.
+- **Limite:** prova il programma di Parendi sul suo chip, non il chip a 64 KiB del nostro flusso: quello resta A3
+  (FIRRTL di lr10 con `WithExtMemSize(0x10000)`, memorie e operazioni nel nostro FNX-IR).
 
 ## A2: quanti BRAM per core usa il banco dei registri
 
