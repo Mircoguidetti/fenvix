@@ -1,0 +1,16 @@
+solo_verilator.sv: errori 0, funzioni di sistema sconosciute 1 -> NON STANDARD
+solo_verilator.sv:2:33: warning: unknown system name '$c' [-Wunknown-sys-name]
+  always_ff @(posedge clk) q <= $c("valore()");
+                                ^~
+standard.sv: errori 0, funzioni di sistema sconosciute 0 -> ok
+standard.sv:3:33: warning: implicit conversion changes signedness from 'logic signed[31:0]' to 'logic[31:0]' [-Wsign-conversion]
+  always_ff @(posedge clk) q <= fnx_passo(1);
+                             ~~ ^~~~~~~~~~~~
+misto.sv: errori 0, funzioni di sistema sconosciute 1 -> NON STANDARD
+misto.sv:4:33: warning: implicit conversion changes signedness from 'logic signed[31:0]' to 'logic[31:0]' [-Wsign-conversion]
+  always_ff @(posedge clk) q <= fnx_passo(1);
+                             ~~ ^~~~~~~~~~~~
+misto.sv:5:48: warning: unknown system name '$c' [-Wunknown-sys-name]
+  always_ff @(posedge clk) r <= fnx_leggi(2) + $c("extra()");
+                                               ^~
+uscita 1

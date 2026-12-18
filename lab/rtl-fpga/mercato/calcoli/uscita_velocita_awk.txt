@@ -1,0 +1,14 @@
+GEM comm/V1: 18 righe min 1.094 geo 3.200 max 24.259
+GEM comm/V8: 13 righe min 0.538 geo 1.443 max 7.098
+GEM comm/V1 design OpenPiton8: 3 righe geo 12.046
+GEM comm/V1 design OpenPiton1: 3 righe geo 2.756
+GEM comm/V1 design NVDLA: 5 righe geo 2.919
+GEM comm/V1 design Gemmini: 2 righe geo 3.313
+GEM comm/V1 design RocketChip: 5 righe geo 1.708
+GEM V8/V1 design OpenPiton8: 3 righe geo 3.373
+GEM V8/V1 design OpenPiton1: 3 righe geo 1.589
+GEM V8/V1 design Gemmini: 2 righe geo 4.037
+GEM V8/V1 design RocketChip: 5 righe geo 1.814
+GEM V8/V1 geo 2.296
+ESSENT comm/V1: 9 righe min 0.095 geo 0.284 max 0.917
+ESSENT comm/V8 stimato: min 0.042 geo 0.124 max 0.399

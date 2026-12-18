@@ -1,0 +1,11 @@
+--- ot/hw/dv/sv/tl_agent/seq_lib/tl_host_protocol_err_seq.sv	2026-12-18 16:02:29.628398534 +0000
++++ diag1/tl_host_protocol_err_seq.sv	2026-12-18 16:08:37.556176595 +0000
+@@ -9,7 +9,7 @@
+   `uvm_object_new
+ 
+   // forever randomize the item until we find one that violates the TL protocol
+-  virtual function void randomize_req(REQ req, int idx);
++  virtual function void randomize_req(REQ_T req, int idx);
+     req.a_valid_delay = $urandom_range(min_req_delay, max_req_delay);
+     req.a_valid_delay.rand_mode(0);
+     req.randomize_a_chan_with_protocol_error();

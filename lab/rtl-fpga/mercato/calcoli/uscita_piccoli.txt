@@ -1,0 +1,9 @@
+aziende A+B: 19; A fuori dalla Cina: 4
+incasso 1 macchina: 19 x 44620 = 847780 $; raddoppiato: 1695560 $
+incasso 3 macchine: 19 x 133860 = 2543340 $; raddoppiato: 5086680 $
+compilazione 2202 s / 377 s = 5.84
+compilazione 2711 s / 377 s = 7.19
+D1 fuori dalla Cina: 99 su 217 = 45.6%
+D fuori dalla Cina: 105 su 217; senza Cadence e Synopsys: 103 su 215 = 47.9%
+S minimo al prezzo 23, w 0,25: 2.203
+Vendr 28.000 $/anno: 3.20 $/h su 8.760 ore, 14.00 $/h su 2.000 ore

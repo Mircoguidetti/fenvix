@@ -1,0 +1,8 @@
+A+B 19, A fuori 4
+1 macchina: 847780 $, raddoppiato 1695560 $
+3 macchine: 2543340 $, raddoppiato 5086680 $
+compilazione: 5.84-7.19 volte
+D1 fuori: 99 / 217 = 45.6%
+D fuori 105 / 217; senza Cadence e Synopsys 103 / 215 = 47.9%
+S minimo prezzo 23 w 0,25: 2.203
+Vendr: 3.20 e 14.00 $/h

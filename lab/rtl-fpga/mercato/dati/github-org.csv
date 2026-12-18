@@ -1,0 +1,125 @@
+azienda;org
+Etched;etched|etched-ai
+Fractile;fractile|fractile-ai
+Tenstorrent;tenstorrent
+Positron AI;positron-ai
+Olix;OLIX-Computing
+Groq;groq
+FuriosaAI;furiosaai|furiosa-ai
+Lightmatter;Lightmatter
+Enfabrica;enfabrica
+MatX;MatX-inc
+d-Matrix;d-matrix-ai
+Unconventional AI;unconv-ai
+Ayar Labs;AyarLabs
+SiMa.ai;SiMa-ai
+Blaize;blaize-tech
+EnCharge AI;EnChargeAI
+Lightelligence;Lightelligence
+Normal Computing;normal-computing|normal-computing-oss
+Extropic;extropic-ai
+Quadric;quadric-io
+Rivos;rivosinc
+Ampere Computing;AmpereComputing
+Tensordyne (ex Recogni);tensordyne-ai
+NeuReality;neureality
+Neurophos;Neurophos
+Untether AI;untetherai
+Esperanto Technologies;esperantotech
+Ainekko;nekkoai|ainekko-elt
+Velaura AI (ex Auradine);Velaura-AI
+Kneron;kneron
+Syntiant;syntiant
+MemryX;memryx
+Expedera;expedera
+Ceremorphic;Ceremorphic
+Tachyum;tachyum|Tachyum-Open-Source
+Tsavorite Scalable Intelligence;tsavoritesi
+Astera Labs;AsteraLabs
+Nvidia;NVIDIA
+AMD;amd
+Intel (Gaudi/Habana);intel
+Qualcomm;qualcomm
+Broadcom (XPU custom);Broadcom
+Marvell (custom);MarvellEmbeddedProcessors
+MediaTek (custom);mediatek
+Arm;arm|ARM-software
+IBM;IBM
+Apple (Neural Engine);apple
+Samsung;Samsung
+Google (TPU);google|chipsalliance
+Amazon AWS (Trainium/Inferentia);aws|awslabs
+Meta (MTIA);facebookresearch|pytorch
+Microsoft (Maia);microsoft
+OpenAI (chip con Broadcom);openai
+Tesla (AI5/AI6);teslamotors
+ByteDance;bytedance
+Fujitsu;fujitsu
+Alibaba (T-Head);alibaba|T-head-Semi|XUANTIE-RV
+Kunlunxin (Baidu);Kunlunxin-XPU
+Cambricon;Cambricon
+Moore Threads;MooreThreads
+MetaX;MetaX-MACA
+Enflame;EnflameTechnology
+Axera;AXERA-TECH
+Horizon Robotics;HorizonRobotics
+Rockchip;rockchip-linux
+VeriSilicon;VeriSilicon
+Canaan;kendryte
+SUNMMIO;SUNMMIO
+Moffett AI;Moffett-System
+Vastai;VASTAITECH
+D-Robotics;D-Robotics
+TsingMicro;tsingmicro-toolchain
+Hailo;hailo-ai
+NextSilicon;nextsilicon
+Speedata;speedata
+NeuroBlade;Neuroblade
+Axelera AI;axelera-ai
+Innatera;Innatera
+Graphcore;graphcore
+Vaire Computing;vaire-computing
+Optalysys;Optalysys-Ltd
+XMOS;xmos
+VSORA;vsora
+Kalray;kalray
+GreenWaves Technologies;GreenWaves-Technologies
+Q.ANT;Q-ANT-GmbH
+SEMRON;SEMRON
+Openchip;openchip
+Semidynamics;semidynamics
+Rebellions;rebellions-sw
+DeepX;DEEPX-AI
+Mobilint;mobilint
+HyperAccel;Hyper-Accel
+XCENA;xcena-dev
+Preferred Networks;pfnet
+EdgeCortix;Edgecortix-Inc
+Hrdwyr;HrdWyr
+BrainChip;Brainchip-Inc
+CEVA;ceva-dsp
+Imagination Technologies;imaginationtech
+Aspinity;Aspinity|Aspinity-Hardware
+Cornami;Cornami
+AlphaICs;AlphaICs
+LeapMind;LeapMind
+Anaflash;anaflash
+Akeana;akeana-git|akeana-sw
+Ventana Micro Systems;ventanamicro
+Baya Systems;Baya-Systems
+Upscale AI;upscale-ai-network|upscale-ai
+Snowcap Compute;SnowcapCompute
+TetraMem;tetramem
+femtoAI (ex Femtosense);femtosense
+Kinara;KinaraAi
+Hygon;HYGON-AI
+Codasip;Codasip
+Black Semiconductor;blacksemicon
+Salience Labs;Salience-Labs
+Xsight Labs;xsightlabs
+Cornelis Networks;cornelisnetworks
+Delos Data;Delos-Data|delosdata
+Point2 Technology;Point2Tech
+OXMIQ Labs;oxmiq
+SCI Semiconductor;SCISemi
+TYLsemi;Tylsemi-git

@@ -1,0 +1,20 @@
+--- ot/hw/dv/sv/tl_agent/seq_lib/tl_host_base_seq.sv	2026-12-18 16:02:29.628398534 +0000
++++ diag1/tl_host_base_seq.sv	2026-12-18 16:08:37.560123653 +0000
+@@ -61,7 +61,7 @@
+ 
+   // Overrides the base class implementation to late randomize / set a_source.
+   virtual task finish_item(uvm_sequence_item item, int set_priority = -1);
+-    REQ req;
++    REQ_T req;
+ 
+     `downcast(req, item)
+     if (cfg == null) get_cfg(req);
+@@ -76,7 +76,7 @@
+ 
+   // Called after the rsp is received.
+   virtual task get_base_response(output uvm_sequence_item response, input int transaction_id = -1);
+-    REQ rsp;
++    REQ_T rsp;
+     super.get_base_response(response, transaction_id);
+     `downcast(rsp, response)
+     if (cfg == null) get_cfg(rsp);

@@ -1,0 +1,11 @@
+--- ot/hw/dv/sv/tl_agent/seq_lib/tl_host_custom_seq.sv	2026-12-18 16:02:29.628398534 +0000
++++ diag1/tl_host_custom_seq.sv	2026-12-18 16:08:37.564168416 +0000
+@@ -9,7 +9,7 @@
+   `uvm_object_param_utils(tl_host_custom_seq #(REQ_T))
+   `uvm_object_new
+ 
+-  virtual function void randomize_req(REQ req, int idx);
++  virtual function void randomize_req(REQ_T req, int idx);
+     control_addr_alignment = 1;
+     control_rand_size      = 1;
+     control_rand_opcode    = 1;

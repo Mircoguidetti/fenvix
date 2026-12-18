@@ -1,0 +1,20 @@
+%Error: ot/hw/dv/sv/dv_base_reg/dv_base_reg_pkg.sv:126:324: Syntax error: Not expecting SFORMATF under a DOT in dotted expression
+%Error: ot/hw/dv/sv/dv_base_reg/dv_base_reg_pkg.sv:126:334: Syntax error: Not expecting CONST under a SFORMATF in dotted expression
+%Error: ot/hw/dv/sv/dv_base_reg/dv_base_reg_pkg.sv:126:351: Syntax error: Not expecting SFORMATF under a DOT in dotted expression
+%Error: ot/hw/dv/sv/dv_base_reg/dv_base_reg_pkg.sv:126:361: Syntax error: Not expecting CONST under a SFORMATF in dotted expression
+%Error: ot/hw/dv/sv/dv_base_reg/csr_excl_item.sv:82:39: Syntax error: Not expecting SFORMATF under a DOT in dotted expression
+%Error: ot/hw/dv/sv/dv_base_reg/csr_excl_item.sv:82:49: Syntax error: Not expecting CONST under a SFORMATF in dotted expression
+%Error: ot/hw/dv/sv/dv_base_reg/csr_excl_item.sv:84:37: Syntax error: Not expecting SFORMATF under a DOT in dotted expression
+%Error: ot/hw/dv/sv/dv_base_reg/csr_excl_item.sv:84:47: Syntax error: Not expecting CONST under a SFORMATF in dotted expression
+%Error: ot/hw/dv/sv/dv_base_reg/csr_excl_item.sv:91:24: Syntax error: Not expecting SFORMATF under a DOT in dotted expression
+%Error: ot/hw/dv/sv/dv_base_reg/csr_excl_item.sv:91:34: Syntax error: Not expecting CONST under a SFORMATF in dotted expression
+%Error: ot/hw/dv/sv/dv_lib/dv_base_scoreboard.sv:70:9: Can't find definition of task/function: 'has_uvm_fatal_occurred'
+%Error: ot/hw/dv/sv/dv_lib/dv_base_vseq.sv:297:26: Can't find definition of task/function: 'create_seq_by_name'
+%Error: ot/hw/dv/sv/dv_lib/dv_base_test.sv:29:5: Can't find typedef/interface: 'dv_report_server'
+%Error: ot/hw/dv/sv/dv_lib/dv_base_test.sv:30:5: Can't find typedef/interface: 'dv_report_catcher'
+%Error: ot/hw/dv/sv/dv_lib/dv_base_test.sv:34:24: Package/class for ':: reference' not found: 'dv_report_catcher'
+%Error: ot/hw/dv/sv/dv_lib/dv_base_test.sv:118:5: Can't find definition of task/function: 'set_max_quit_count'
+%Error: ot/hw/dv/sv/dv_lib/dv_base_test.sv:150:45: Can't find typedef/interface: 'dv_report_catcher'
+%Error: ot/hw/dv/sv/dv_lib/dv_base_test.sv:154:29: Can't find definition of task/function: 'create_seq_by_name'
+%Error: Internal Error: ot/hw/dv/sv/tl_agent/seq_lib/tl_host_seq.sv:87:39: ../V3AstNodes.cpp:2927: REFDTYPE 'REQ' not linked to type
+uscita 1 secondi 2
