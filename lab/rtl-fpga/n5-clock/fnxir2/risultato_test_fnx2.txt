@@ -1,0 +1,30 @@
+fnxir 2
+modulo prova
+clock clka 2 0
+clock clkb 6 1
+in %0 x 8
+in %1 rst_n 1
+in %2 gate 1
+reg %3 ra 8 3
+reg %4 rb 8 0
+reg %5 rp 1 1 interno
+mem %6 m 8 4 m
+%7 = const 1 #1
+%8 = xor 1 %1 %7
+%9 = and 1 %1 %1
+%10 = const 8 #5
+%11 = add 8 %0 %3
+%12 = extract 2 %4 #0
+%13 = memr 8 %6 %12
+next %3 %11
+next %4 %13
+next %5 %1
+dom %3 clka
+dom %4 clkb~ %2
+dom %5 *
+areset %4 %8 %10 %9
+memw %6 %2 %12 %0 clka
+memw %6 %5 %12 %11 clkb %2
+out y %4
+
+FALLITI: 0

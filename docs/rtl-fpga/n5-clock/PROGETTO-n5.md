@@ -308,3 +308,15 @@ corse per giro, RIPORTATO dai revisori).
   Correzioni: discesa solo `negedge porta` e fermata sulla strada FIRRTL; blocco per (riga, colonna) del testo
   preprocessato; calendario del banco scritto a parte; ciclo di confronto proprio di N5; guscio che campiona nel suo
   `always` e forme (h)-(i); stimoli dei guasti; D12 con la cella di rocket-chip (decisione di Mirco); stime.
+- Dopo il giro 6 (non pulito, correzioni applicate) Mirco ha scelto "No, parto con il codice" (18/12 13:07 UTC): il
+  progetto resta **non pulito** al giro 6; i punti aperti si decidono con i test contro Verilator di T4-T10 (regola
+  del progetto: "i punti aperti non si decidono con un'altra revisione ma con un test o una misura").
+
+## Scelte prese scrivendo il codice (deciso da Claude, da rivedere)
+
+- T1: il dominio sta in una riga `dom %REG DOMINIO [%PORTA]` dopo le `next`, non nella riga `reg` (D2): la riga
+  `reg` viene prima delle operazioni e la porta di clock (D12) è un'operazione. `areset %REG %R %V %E` ha anche E
+  ("reset arrivato con un fronte", D6). Il registro `Rp` di D6 è scritto **nel testo v2** come registro `interno`
+  di dominio nuovo `*` (ogni tick attivo), non tenuto a parte dentro Interprete2 (D8): così abbassa.py e
+  Interprete2 non hanno una regola del tick 0 nascosta; il giudice indipendente della regola resta Verilator
+  (copia 0). Contratto: `docs/rtl-fpga/contratti/FNX-IR-v2.md`.

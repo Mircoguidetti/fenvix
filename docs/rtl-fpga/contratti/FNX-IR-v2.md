@@ -1,0 +1,85 @@
+# Contratto FNX-IR, versione 2 (più clock e reset asincrono)
+
+- Padrone: thread N5 (`docs/rtl-fpga/n5-clock/PROGETTO-n5.md`, D2). La v2 vive **solo dentro convertitore e
+  interprete**: verso il compilatore esce sempre una v0 (`abbassa.py`, D3). La v0 (`FNX-IR.md`) non cambia.
+- Codice di riferimento: `lab/rtl-fpga/n5-clock/fnxir2/` (`fnx2.py` modello, scrittura e lettore stretto;
+  `calendario.py` calendario dei clock; le operazioni sono quelle di `lab/rtl-fpga/fase1/fnxir/ops.py`).
+- Cosa è provato (MISURATO, 18/12/2026): andata e ritorno del testo, 24 casi di testo sbagliato e 3 di modello sbagliato fermati con errore
+  (`lab/rtl-fpga/n5-clock/fnxir2/test_fnx2.py`); calendario contro un calcolo dei livelli scritto a parte nello
+  stesso test. La semantica contro Verilator si prova in T4-T6 (non ancora fatta a questa data).
+
+## 1. Modello
+
+Il tempo è contato in **tick base**. Ogni clock ha periodo P (pari, ≥ 2) e fase F (0 ≤ F < P/2), in tick base.
+Livello al tick t: 1 se `(t - F) mod P < P/2`, altrimenti 0; **prima del tick 0 ogni clock vale 0** (come le porte
+di Verilator all'avvio). Fronte di salita al tick t (dominio `NOME`): livello 0 a t-1 e 1 a t; discesa (dominio
+`NOME~`): da 1 a 0. Con F < P/2 il primo fronte di ogni clock è una salita e il calendario è periodico dal tick 0
+con periodo H = mcm dei periodi.
+
+Un **tick attivo** è un tick con almeno un fronte di un dominio usato da un registro o da una scrittura di memoria.
+Il modello avanza solo di tick attivi (fra due tick attivi niente cambia). A ogni tick attivo k:
+
+1. gli ingressi sono dati dal banco (un ingresso di reset asincrono cambia solo a inizio di un tick attivo, D6);
+2. tutte le operazioni si calcolano dai valori di inizio tick: ingressi, registri, memorie;
+3. le uscite sono i valori di `out`;
+4. ogni registro: se ha `areset` ed E = 1, prende V; altrimenti, se il suo dominio ha un fronte in questo tick e la
+   sua porta di clock (se c'è) vale 1, prende V se ha `areset` e R = 1, altrimenti il suo `next`; altrimenti resta.
+   Il dominio `*` ha un fronte a ogni tick attivo;
+5. poi le `memw` il cui dominio ha un fronte (e la cui porta, se c'è, vale 1) si applicano nell'ordine del testo,
+   come nella v0.
+
+Le letture di un registro con reset asincrono **non** sono speciali: il convertitore scrive nelle operazioni
+`mux(E, V, q)`, come la v0 scrive oggi `mux(R, V, q)`.
+
+**Reset asincrono (D6).** R è il livello del reset, attivo alto (per un reset attivo basso R = `xor(porta, 1)`).
+E dice "il reset è arrivato con un fronte in questo tick": per un reset attivo alto da porta E = R; per un reset
+attivo basso (forma `negedge porta`) E = `and(R, xor(Rp, 1))`, dove `Rp` è un registro `interno` di dominio `*`
+con `next = R` e valore iniziale 1 (R del tick attivo prima; prima del tick 0 la porta vale 0, quindi R = 1). Così
+`rst_n = 0` all'avvio non resetta finché non arriva un fronte di clock, come Verilator. V è una costante.
+
+**Porta di clock con abilitazione (D12).** Un registro o una `memw` può avere una porta: un valore di 1 bit letto a
+inizio tick (`en or test_en` della cella `EICG_wrapper` di rocket-chip). Si aggiorna solo se dominio e porta
+dicono sì.
+
+## 2. Testo
+
+Come la v0 (`FNX-IR.md` §2), con queste differenze:
+
+```
+fnxir 2
+modulo NOME
+clock NOME PERIODO FASE                 (una o più righe; al posto della riga `clock NOME` della v0)
+in / reg / mem                          (come la v0)
+%ID = OP ...                            (come la v0)
+next %REG %DATO                         (con areset: il dato senza il reset)
+dom %REG DOMINIO [%PORTA]               (una riga per ogni registro; DOMINIO = NOME, NOME~ o *)
+areset %REG %R %V %E                    (al più una per registro)
+memw %MEM %EN %IND %DATO DOMINIO [%PORTA]
+out NOME %VALORE
+```
+
+Ordine delle sezioni: modulo, clock, dichiarazioni, operazioni, next, dom, areset, memw, out (le righe `dom` e
+`areset` stanno dopo le operazioni perché R, V, E e le porte sono operazioni; scostamento da D2, che metteva il
+dominio nella riga `reg`: deciso da Claude, da rivedere, perché la riga `reg` viene prima delle operazioni).
+
+**Lettore stretto** (`fnx2.leggi_testo`): la parte uguale alla v0 la legge il lettore stretto della v0, con gli
+stessi numeri di riga; si fermano con errore, tra l'altro: intestazione diversa da `fnxir 2`; nessuna riga `clock`;
+periodo dispari o < 2; fase ≥ P/2; clock ripetuto o con lo stesso nome di un ingresso; nome di clock fuori da
+`[A-Za-z_][A-Za-z0-9_$.]*`; registro senza `dom` o con due; dominio senza clock; porta assente o non di 1 bit;
+porta sul dominio `*`; `areset` con R o E non di 1 bit, V non costante o larghezza diversa; `memw` senza dominio;
+righe fuori ordine; clock dichiarato e mai usato.
+
+## 3. Da v2 a v0 (`abbassa.py`, D3)
+
+L = numero di tick attivi in H; un registro `interno` `fnx_tick` di `max(1, ⌈log2 L⌉)` bit conta 0..L-1 (nessun
+contatore se L = 1); abilitazione del dominio D = OR di `eq(fnx_tick, s)` per i tick attivi s con un fronte di D
+(`const 1` se D ha un fronte in ogni tick attivo; il dominio `*` ha sempre `const 1`); registro:
+`next = mux(E, V, mux(en, mux(R, V, d), q))` (senza areset `mux(en, d, q)`), con `en = en_D and porta`; `memw`:
+abilitazione `and` en_D (e porta). Clock della v0: `fnx_clock_base`. Un tick della v0 = un tick attivo della v2.
+
+## 4. Fuori dalla v2 (il convertitore si ferma con un messaggio, D5)
+
+Clock generati da registri o logica; reset asincrono che non viene da una porta; reset attivo basso non nella forma
+`negedge porta`; discesa non nella forma `negedge porta`; clock usati come dati; `seq.clock_mux`; porte di clock
+con abilitazione diverse dalla cella `EICG_wrapper` di rocket-chip; clock non dichiarati con `--clock` o con
+rapporto non intero; più di 65.536 tick attivi in H.
