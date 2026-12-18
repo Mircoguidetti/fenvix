@@ -1,0 +1,16 @@
+A fuori 4 Cina 3 totale 7
+B fuori 12 Cina 0 totale 12
+C1 fuori 81 Cina 1 totale 82
+C2 fuori 15 Cina 2 totale 17
+D1 fuori 99 Cina 57 totale 156
+D2 fuori 6 Cina 0 totale 6
+verilator nominato fuori 16 Cina 3, con fonte fuori 118 Cina 6
+cocotb nominato fuori 8 Cina 1, con fonte fuori 116 Cina 4
+uvm nominato fuori 89 Cina 2, con fonte fuori 116 Cina 4
+sim_comm nominato fuori 25 Cina 0, con fonte fuori 116 Cina 3
+emulatore nominato fuori 68 Cina 2, con fonte fuori 117 Cina 3
+fpga nominato fuori 34 Cina 1, con fonte fuori 116 Cina 3
+A: Fractile, Alibaba (T-Head), Morphing Machines, Morse Micro, Western Digital, Beijing Institute of Open Source Chip, Loongson Technology, 
+B: Tenstorrent, FuriosaAI, Enfabrica, Tachyum, Nvidia, AMD, Intel (Gaudi/Habana), Marvell (custom), Google (TPU), Microsoft (Maia), Axelera AI, SiFive, 
+peso D Cina: 57/63 = 90.5%
+peso D fuori: 105/217 = 48.4%

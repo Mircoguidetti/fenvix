@@ -1,0 +1,33 @@
+# Fonte: https://semiengineering.com/startup-funding-q1-2026/ (letta 18/12/2026, copia del 17/12/2026; primi 100.000 di 115.612 caratteri)
+Kandou AI | Switzerland | SerDes/retimer chips | $225M
+Eridu | USA | AI data center network switch silicon | $200M Series A
+Ethernovia | USA | automotive Ethernet packet processor | >$90M Series B
+Primemas | USA | chiplet hub SoC | $72M Series B
+Efficient Computer | USA | dataflow processor | $60M Series A
+Eliyan | USA | chiplet PHY | $50M
+AheadComputing | USA | 64-bit RISC-V application processor | $30M seed
+Cerebras Systems | USA | wafer-scale AI | $1B Series H
+MatX | USA | LLM accelerator | $500M Series B
+Rebellions | South Korea | AI NPU | $400M
+SambaNova | USA | RDU | Series E
+Axelera AI | Netherlands | in-memory inference | >$250M
+Positron AI | USA | inference | Series B
+Upscale AI | USA | AI networking silicon | Series A
+Taalas | Canada | hard-wired AI chips | $169M
+Quadric | USA | NPU IP | Series C
+Great Sky | USA | superconducting AI chip | seed
+Vertical Compute | Belgium | memory-compute chiplets | seed
+Qualinx | Netherlands | GNSS SoCs | €20M
+Vervesemi Microelectronics | India | analog ICs | Series A
+Amber Semiconductor | USA | power | Series C
+Claros | USA | voltage regulator | seed
+Ayar Labs | USA | optical I/O chiplets | Series E
+Olix | UK | tensor processing unit | Series A
+Neurophos | USA | optical processing unit | Series A
+Mesh Optical Technologies | USA | optical transceiver | Series A
+Xscape Photonics | USA | photonic laser | Series A
+Optalysys | UK | photonic encrypted compute | Series A
+Lenzo | Japan | AI hardware | seed
+optoML | Singapore | AI hardware | pre-A
+SPARK Microsystems | Canada | wireless | Series B
+INCIRT | Germany | analog/mixed-signal | seed

@@ -1,0 +1,5 @@
+      1 uscita 1 secondi 0
+      1 %Error: Exiting due to 3 error(s)
+      1 %Error: /home/claude/uvmprova2/ot/hw/dv/sv/tl_agent/tl_seq_item.sv:190:19: syntax error, unexpected automatic, expecting IDENTIFIER-for-instance or IDENTIFIER-for-type
+      1 %Error: /home/claude/uvmprova2/ot/hw/dv/sv/sec_cm/sec_cm_base_if_proxy.sv:22:21: syntax error, unexpected automatic
+      1 %Error: /home/claude/uvmprova2/ot/hw/dv/sv/sec_cm/sec_cm_base_if_proxy.sv:21:21: syntax error, unexpected automatic

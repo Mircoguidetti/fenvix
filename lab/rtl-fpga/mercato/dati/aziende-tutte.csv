@@ -1,0 +1,281 @@
+azienda;origine;paese;cina;segmento;ia
+Etched;censimento-169;USA;n;acceleratore datacenter;s
+SambaNova Systems;censimento-169;USA;n;acceleratore datacenter;s
+Fractile;censimento-169;UK;n;acceleratore datacenter;s
+Tenstorrent;censimento-169;USA;n;acceleratore datacenter;s
+Positron AI;censimento-169;USA;n;acceleratore datacenter;s
+Olix;censimento-169;UK;n;fotonica/analogico;s
+Cerebras Systems;censimento-169;USA;n;acceleratore datacenter;s
+Groq;censimento-169;USA;n;acceleratore datacenter;s
+FuriosaAI;censimento-169;Corea del Sud;n;acceleratore datacenter;s
+Taalas;censimento-169;Canada;n;acceleratore datacenter;s
+Lightmatter;censimento-169;USA;n;fotonica/analogico;s
+Celestial AI;censimento-169;USA;n;interconnessione;s
+Enfabrica;censimento-169;USA;n;interconnessione;s
+MatX;censimento-169;USA;n;acceleratore datacenter;s
+d-Matrix;censimento-169;USA;n;acceleratore datacenter;s
+Unconventional AI;censimento-169;USA;n;acceleratore datacenter;s
+Ayar Labs;censimento-169;USA;n;interconnessione;s
+SiMa.ai;censimento-169;USA;n;edge/embedded;s
+Mythic;censimento-169;USA;n;fotonica/analogico;s
+Blaize;censimento-169;USA;n;edge/embedded;s
+Rain AI;censimento-169;USA;n;acceleratore datacenter;s
+EnCharge AI;censimento-169;USA;n;fotonica/analogico;s
+Lightelligence;censimento-169;Cina;s;fotonica/analogico;s
+Normal Computing;censimento-169;USA;n;fotonica/analogico;s
+Extropic;censimento-169;USA;n;fotonica/analogico;s
+Quadric;censimento-169;USA;n;IP;s
+Rivos;censimento-169;USA;n;acceleratore datacenter;s
+Ampere Computing;censimento-169;USA;n;acceleratore datacenter;s
+Tensordyne (ex Recogni);censimento-169;USA;n;acceleratore datacenter;s
+NeuReality;censimento-169;Israele;n;acceleratore datacenter;s
+Efficient Computer;censimento-169;USA;n;edge/embedded;s
+Neurophos;censimento-169;USA;n;fotonica/analogico;s
+Eliyan;censimento-169;USA;n;interconnessione;s
+Untether AI;censimento-169;Canada;n;acceleratore datacenter;s
+Esperanto Technologies;censimento-169;USA;n;acceleratore datacenter;s
+Ainekko;censimento-169;USA;n;edge/embedded;s
+Velaura AI (ex Auradine);censimento-169;USA;n;acceleratore datacenter;s
+Kneron;censimento-169;USA;n;edge/embedded;s
+Syntiant;censimento-169;USA;n;edge/embedded;s
+MemryX;censimento-169;USA;n;edge/embedded;s
+Expedera;censimento-169;USA;n;IP;s
+Xscape Photonics;censimento-169;USA;n;interconnessione;s
+Luminous Computing;censimento-169;USA;n;fotonica/analogico;s
+Majestic Labs;censimento-169;USA;n;acceleratore datacenter;s
+Ceremorphic;censimento-169;USA;n;acceleratore datacenter;s
+Tachyum;censimento-169;n;n;acceleratore datacenter;s
+Tenspresso;censimento-169;USA;n;acceleratore datacenter;s
+Tsavorite Scalable Intelligence;censimento-169;USA;n;acceleratore datacenter;s
+OptiCore;censimento-169;USA;n;n;s
+DensityAI;censimento-169;USA;n;n;s
+Astera Labs;censimento-169;USA;n;interconnessione;s
+Nvidia;censimento-169;USA;n;acceleratore datacenter;s
+AMD;censimento-169;USA;n;acceleratore datacenter;s
+Intel (Gaudi/Habana);censimento-169;USA;n;acceleratore datacenter;s
+Qualcomm;censimento-169;USA;n;acceleratore datacenter;s
+Broadcom (XPU custom);censimento-169;USA;n;chip interno di big tech;s
+Marvell (custom);censimento-169;USA;n;chip interno di big tech;s
+MediaTek (custom);censimento-169;Taiwan;n;chip interno di big tech;s
+Arm;censimento-169;UK;n;IP;s
+IBM;censimento-169;USA;n;acceleratore datacenter;s
+Apple (Neural Engine);censimento-169;USA;n;chip interno di big tech;s
+Samsung;censimento-169;Corea del Sud;n;edge/embedded;s
+Google (TPU);censimento-169;USA;n;chip interno di big tech;s
+Amazon AWS (Trainium/Inferentia);censimento-169;USA;n;chip interno di big tech;s
+Meta (MTIA);censimento-169;USA;n;chip interno di big tech;s
+Microsoft (Maia);censimento-169;USA;n;chip interno di big tech;s
+OpenAI (chip con Broadcom);censimento-169;USA;n;chip interno di big tech;s
+Anthropic (acceleratore inferenza);censimento-169;USA;n;chip interno di big tech;s
+Tesla (AI5/AI6);censimento-169;USA;n;chip interno di big tech;s
+ByteDance;censimento-169;Cina;s;chip interno di big tech;s
+Fujitsu;censimento-169;Giappone;n;chip interno di big tech;s
+Tencent;censimento-169;Cina;s;chip interno di big tech;s
+Alibaba (T-Head);censimento-169;Cina;s;chip interno di big tech;s
+Kunlunxin (Baidu);censimento-169;Cina;s;cinese GPU/AI;s
+Huawei HiSilicon (Ascend);censimento-169;Cina;s;cinese GPU/AI;s
+Cambricon;censimento-169;Cina;s;cinese GPU/AI;s
+Moore Threads;censimento-169;Cina;s;cinese GPU/AI;s
+MetaX;censimento-169;Cina;s;cinese GPU/AI;s
+Biren Technology;censimento-169;Cina;s;cinese GPU/AI;s
+Iluvatar CoreX;censimento-169;Cina;s;cinese GPU/AI;s
+Enflame;censimento-169;Cina;s;cinese GPU/AI;s
+Axera;censimento-169;Cina;s;edge/embedded;s
+Horizon Robotics;censimento-169;Cina;s;edge/embedded;s
+Rockchip;censimento-169;Cina;s;edge/embedded;s
+VeriSilicon;censimento-169;Cina;s;IP;s
+Canaan;censimento-169;Cina;s;edge/embedded;s
+DenglinAI;censimento-169;Cina;s;cinese GPU/AI;s
+Innosilicon;censimento-169;Cina;s;cinese GPU/AI;s
+Lisuan Tech;censimento-169;Cina;s;cinese GPU/AI;s
+Sunrise AI;censimento-169;Cina;s;cinese GPU/AI;s
+EVAS Intelligence;censimento-169;Cina;s;cinese GPU/AI;s
+Eastern Computing;censimento-169;Cina;s;cinese GPU/AI;s
+SUNMMIO;censimento-169;Cina;s;cinese GPU/AI;s
+Fangqing Technology;censimento-169;Cina;s;cinese GPU/AI;s
+Moffett AI;censimento-169;Cina;s;cinese GPU/AI;s
+NanoCoreChip;censimento-169;Cina;s;cinese GPU/AI;s
+Yizhu Technology;censimento-169;Cina;s;cinese GPU/AI;s
+Xingyun Integrated Circuit;censimento-169;Cina;s;cinese GPU/AI;s
+Vastai;censimento-169;Cina;s;cinese GPU/AI;s
+AIGCIC;censimento-169;Cina;s;cinese GPU/AI;s
+Lightening AGI;censimento-169;Cina;s;cinese GPU/AI;s
+ZHCL Tech;censimento-169;Cina;s;cinese GPU/AI;s
+Reexen Technology;censimento-169;Cina;s;edge/embedded;s
+D-Robotics;censimento-169;Cina;s;edge/embedded;s
+HOUMO.AI;censimento-169;Cina;s;edge/embedded;s
+Huixi Technology;censimento-169;Cina;s;edge/embedded;s
+TsingMicro;censimento-169;Cina;s;edge/embedded;s
+Mahexin Technology;censimento-169;Cina;s;edge/embedded;s
+Imvision Innovation;censimento-169;Cina;s;edge/embedded;s
+StreamComputing;censimento-169;Cina;s;cinese GPU/AI;s
+Visinextek;censimento-169;Cina;s;edge/embedded;s
+Hailo;censimento-169;Israele;n;edge/embedded;s
+NextSilicon;censimento-169;Israele;n;acceleratore datacenter;s
+Speedata;censimento-169;Israele;n;acceleratore datacenter;s
+NeuroBlade;censimento-169;Israele;n;acceleratore datacenter;s
+CogniFiber;censimento-169;Israele;n;fotonica/analogico;s
+Axelera AI;censimento-169;Paesi Bassi;n;edge/embedded;s
+EUCLYD;censimento-169;Paesi Bassi;n;acceleratore datacenter;s
+Innatera;censimento-169;Paesi Bassi;n;edge/embedded;s
+Graphcore;censimento-169;UK;n;acceleratore datacenter;s
+Lumai;censimento-169;UK;n;fotonica/analogico;s
+Vaire Computing;censimento-169;UK;n;acceleratore datacenter;s
+Optalysys;censimento-169;UK;n;fotonica/analogico;s
+XMOS;censimento-169;UK;n;edge/embedded;s
+VSORA;censimento-169;Francia;n;acceleratore datacenter;s
+Arago;censimento-169;Francia;n;fotonica/analogico;s
+Kalray;censimento-169;Francia;n;acceleratore datacenter;s
+GreenWaves Technologies;censimento-169;Francia;n;edge/embedded;s
+Q.ANT;censimento-169;Germania;n;fotonica/analogico;s
+SEMRON;censimento-169;Germania;n;fotonica/analogico;s
+Ubitium;censimento-169;Germania;n;edge/embedded;s
+Openchip;censimento-169;Spagna;n;acceleratore datacenter;s
+Semidynamics;censimento-169;Spagna;n;IP;s
+Mastiska;censimento-169;Emirati Arabi;n;n;s
+Rebellions;censimento-169;Corea del Sud;n;acceleratore datacenter;s
+DeepX;censimento-169;Corea del Sud;n;edge/embedded;s
+Mobilint;censimento-169;Corea del Sud;n;edge/embedded;s
+HyperAccel;censimento-169;Corea del Sud;n;acceleratore datacenter;s
+XCENA;censimento-169;Corea del Sud;n;acceleratore datacenter;s
+Preferred Networks;censimento-169;Giappone;n;acceleratore datacenter;s
+EdgeCortix;censimento-169;Giappone;n;edge/embedded;s
+Toshiba;censimento-169;Giappone;n;edge/embedded;s
+Netrasemi;censimento-169;India;n;edge/embedded;s
+Agrani Labs;censimento-169;India;n;n;s
+Hrdwyr;censimento-169;India;n;edge/embedded;s
+Neuchips;censimento-169;Taiwan;n;acceleratore datacenter;s
+BrainChip;censimento-169;Australia;n;edge/embedded;s
+Synopsys;censimento-169;USA;n;IP;s
+Cadence;censimento-169;USA;n;IP;s
+CEVA;censimento-169;USA;n;IP;s
+Imagination Technologies;censimento-169;UK;n;IP;s
+Gyrfalcon Technology;censimento-169;USA;n;edge/embedded;s
+Perceive;censimento-169;USA;n;edge/embedded;s
+AIStorm;censimento-169;USA;n;edge/embedded;s
+Aspinity;censimento-169;USA;n;fotonica/analogico;s
+HyperX Logic;censimento-169;n;n;n;s
+NovuMind;censimento-169;n;n;n;s
+GrAI Matter Labs;censimento-169;n;n;edge/embedded;s
+Flex Logix;censimento-169;USA;n;IP;s
+EdgeQ;censimento-169;USA;n;edge/embedded;s
+Cornami;censimento-169;USA;n;n;s
+Analog Inference;censimento-169;USA;n;fotonica/analogico;s
+Applied Brain Research;censimento-169;Canada;n;edge/embedded;s
+AlphaICs;censimento-169;India;n;edge/embedded;s
+LeapMind;censimento-169;Giappone;n;IP;s
+Koniku;censimento-169;USA;n;n;s
+Anaflash;censimento-169;USA;n;fotonica/analogico;s
+Eta Compute;censimento-169;USA;n;edge/embedded;s
+SimpleMachines;censimento-169;USA;n;n;s
+Akeana;emulatore-usa-canada;USA;n;n;s
+Ventana Micro Systems;emulatore-usa-canada;USA;n;n;s
+Baya Systems;emulatore-usa-canada;USA;n;n;s
+Upscale AI;emulatore-usa-canada;USA;n;n;s
+Snowcap Compute;emulatore-usa-canada;USA;n;n;s
+TetraMem;emulatore-usa-canada;USA;n;n;s
+femtoAI (ex Femtosense);emulatore-usa-canada;USA;n;n;s
+Eridu AI;emulatore-usa-canada;USA;n;n;s
+Kinara;emulatore-usa-canada;USA;n;n;s
+Black Sesame;emulatore-resto-del-mondo;Cina;s;n;s
+Chain Reaction;emulatore-resto-del-mondo;Israele;n;n;s
+Hygon;emulatore-resto-del-mondo;Cina;s;n;s
+SpiNNcloud;emulatore-resto-del-mondo;Germania;n;n;s
+Codasip;emulatore-resto-del-mondo;Rep. Ceca;n;n;s
+Black Semiconductor;emulatore-resto-del-mondo;Germania;n;n;s
+Salience Labs;emulatore-resto-del-mondo;Regno Unito;n;n;s
+Bitfury;emulatore-resto-del-mondo;Paesi Bassi;n;n;s
+Xsight Labs;nuovo;Israele;n;rete (switch, DPU);n
+Celero Communications;nuovo;USA;n;rete (DSP per collegamenti ottici);n
+Cornelis Networks;nuovo;USA;n;rete (switch, SuperNIC);n
+Delos Data;nuovo;USA;n;chiplet (interfaccia);n
+Point2 Technology;nuovo;USA;n;interconnessione (SoC e retimer);n
+OXMIQ Labs;nuovo;USA;n;GPU IP con RISC-V;n
+SCI Semiconductor;nuovo;Regno Unito;n;RISC-V sicurezza (MCU CHERI);n
+TYLsemi;nuovo;USA;n;chiplet;n
+InfiniNode;nuovo;Svezia;n;IP spostamento dati su chip;n
+Fortaegis;nuovo;Paesi Bassi;n;sicurezza;n
+Acrab;nuovo;Singapore;n;SoC IA edge;s
+AttoTude;nuovo;USA;n;interconnessione (ASIC 200-800G);n
+HYFIX Spatial Intelligence;nuovo;USA;n;SoC droni e robotica;n
+BigEndian Semiconductors;nuovo;India;n;SoC telecamere;n
+Morphing Machines;nuovo;India;n;SoC many-core riconfigurabile;n
+Dnotitia;nuovo;Corea del Sud;n;acceleratore dati vettoriali;s
+GreatAsic Technology;nuovo;Malesia;n;processori e SoC;n
+Mosaic SoC;nuovo;Svizzera;n;IA edge;s
+Articron;nuovo;Corea del Sud;n;IP IA;s
+Kandou AI;nuovo;Svizzera;n;interconnessione (SerDes, retimer);n
+Ethernovia;nuovo;USA;n;auto (Ethernet);n
+Primemas;nuovo;USA;n;chiplet (hub SoC);n
+AheadComputing;nuovo;USA;n;RISC-V (processore applicativo);n
+Qualinx;nuovo;Paesi Bassi;n;IoT (SoC GNSS);n
+Vertical Compute;nuovo;Belgio;n;chiplet memoria-calcolo;s
+Lenzo;nuovo;Giappone;n;IA;s
+optoML;nuovo;Singapore;n;IA;s
+Axiado;nuovo;USA;n;sicurezza (SoC);n
+Niobium Microsystems;nuovo;USA;n;sicurezza (acceleratore FHE);n
+Belfort;nuovo;Belgio;n;sicurezza (acceleratore FHE);n
+Mueon;nuovo;USA;n;processori e rete datacenter;n
+Ettifos;nuovo;Corea del Sud;n;auto (V2X);n
+EDGX;nuovo;Belgio;n;IA per satelliti;s
+NeoLogic;nuovo;Israele;n;CPU server (logica CMOS+);n
+SiPearl;nuovo;Francia;n;processore HPC (Arm);n
+Morse Micro;nuovo;Australia;n;IoT (Wi-Fi HaLow);n
+proteanTecs;nuovo;Israele;n;IP di monitoraggio su chip;n
+Realtek;nuovo;Taiwan;n;rete, audio, multimedia;n
+OmniVision;nuovo;Cina;s;sensori immagine e SoC;n
+Novatek;nuovo;Taiwan;n;display e SoC TV;n
+NXP Semiconductors;nuovo;Paesi Bassi;n;auto, IoT, MCU;n
+Infineon Technologies;nuovo;Germania;n;auto, MCU, sicurezza;n
+STMicroelectronics;nuovo;Svizzera;n;MCU, auto;n
+Texas Instruments;nuovo;USA;n;MCU, DSP, analogico;n
+Renesas Electronics;nuovo;Giappone;n;MCU, auto;n
+Mobileye;nuovo;Israele;n;auto (ADAS);n
+Nordic Semiconductor;nuovo;Norvegia;n;IoT (wireless);n
+Silicon Labs;nuovo;USA;n;IoT (wireless);n
+Synaptics;nuovo;USA;n;IoT, interfacce;n
+MaxLinear;nuovo;USA;n;rete e banda larga;n
+Microchip Technology;nuovo;USA;n;MCU, FPGA;n
+Ambiq;nuovo;USA;n;IoT (MCU a bassissimo consumo);n
+Atmosic Technologies;nuovo;USA;n;IoT (Bluetooth);n
+u-blox;nuovo;Svizzera;n;IoT (GNSS, cellulare);n
+Sequans Communications;nuovo;Francia;n;IoT (cellulare);n
+GCT Semiconductor;nuovo;Corea del Sud;n;IoT (cellulare);n
+Newracom;nuovo;USA;n;IoT (Wi-Fi HaLow);n
+Sony Semiconductor Israel;nuovo;Israele;n;IoT (cellulare);n
+Airoha Technology;nuovo;Taiwan;n;IoT (Bluetooth, rete);n
+UNISOC;nuovo;Cina;s;SoC mobili;n
+Espressif Systems;nuovo;Cina;s;IoT (Wi-Fi MCU);n
+Bestechnic;nuovo;Cina;s;IoT (audio Bluetooth);n
+Actions Technology;nuovo;Cina;s;IoT (audio);n
+Beken;nuovo;Cina;s;IoT (wireless);n
+ASR Microelectronics;nuovo;Cina;s;IoT (cellulare);n
+Eigencomm;nuovo;Cina;s;IoT (cellulare);n
+Lattice Semiconductor;nuovo;USA;n;FPGA;n
+Achronix;nuovo;USA;n;FPGA;n
+Alchip;nuovo;Taiwan;n;servizi di progetto ASIC;n
+Rambus;nuovo;USA;n;IP interfacce e sicurezza;n
+Silicon Motion;nuovo;Taiwan;n;controllori di memoria SSD;n
+Phison;nuovo;Taiwan;n;controllori di memoria SSD;n
+Western Digital;nuovo;USA;n;controllori di memoria, RISC-V;n
+Nuvoton;nuovo;Taiwan;n;MCU;n
+Telechips;nuovo;Corea del Sud;n;auto (SoC);n
+MIPS;nuovo;USA;n;RISC-V (IP);n
+SiFive;nuovo;USA;n;RISC-V (IP);n
+Allwinner Technology;nuovo;Cina;s;SoC;n
+Ingenic Semiconductor;nuovo;Cina;s;SoC e MCU;n
+Socionext;nuovo;Giappone;n;SoC su misura;n
+Andes Technology;nuovo;Taiwan;n;RISC-V (IP);n
+ESWIN Computing;nuovo;Cina;s;SoC RISC-V;n
+Beijing Institute of Open Source Chip;nuovo;Cina;s;RISC-V (XiangShan, istituto);n
+Phytium Technology;nuovo;Cina;s;CPU server;n
+Zhaoxin;nuovo;Cina;s;CPU x86;n
+Loongson Technology;nuovo;Cina;s;CPU;n
+GigaDevice;nuovo;Cina;s;MCU e memoria;n
+SpacemiT;nuovo;Cina;s;RISC-V (SoC);n
+Sophgo;nuovo;Cina;s;IA edge (RISC-V);s
+GreenWave Radios;nuovo;USA;n;rete (radio 5G, SoC);n
+E-Space;nuovo;USA;n;ASIC per satelliti;n
+Nuvacore;nuovo;USA;n;CPU;n
+Signaloid;nuovo;Regno Unito;n;processori (piattaforma su FPGA e IP);n
+StarFive;nuovo;Cina;s;RISC-V (IP e SoC);n

@@ -1,0 +1,17 @@
+azienda;verilator;cocotb;uvm;sim_comm;emulatore;fpga;fonte;data;citazione
+Tenstorrent;1;1;1;n;n;n;https://github.com/tenstorrent/tt-oca-harness;letto 2026-12-18 (ricerca nel codice);hw/ip/aou/dv/uvm_dpi_verilator.cc, flows/lint/verilator.mk, hw/sys/smc/dv/cocotb/dv_sim_prestage.py, hw/ip/aou/dv/uvm/env/*.svh
+FuriosaAI;1;1;n;1;n;n;https://github.com/furiosa-ai/cocotbext-fcov;letto 2026-12-18 (README);"A cocotb extension that allows defining functional coverage" / "Executable pilots (Verilator + VCS + Questa)"
+Enfabrica;1;n;n;n;n;n;https://github.com/enfabrica/monorepo;letto 2026-12-18 (ricerca nel codice);bazel/eda/examples/verilator/BUILD.bazel (regole bazel/eda per Verilog), infra/dev_container/hw_dev_v3/ubuntu_pkgs.bzl
+Tachyum;1;n;n;n;n;n;https://github.com/Tachyum-Open-Source/fma-rtl;letto 2026-12-18 (tb/README.md);"f_mul_add Verilator testbench" / "verilator (tested with 5.020, Ubuntu package)"
+AMD;1;1;n;n;n;n;https://github.com/amd/mini-isp;letto 2026-12-18 (ricerca nel codice);Makefile, docker/Dockerfile e python/tb/test_*.py (cocotb) del progetto mini-isp; progetto piccolo, non dice quale gruppo di AMD
+Intel (Gaudi/Habana);1;1;n;n;n;n;https://github.com/intel/rohd;letto 2026-12-18 (ricerca nel codice);tool/gh_actions/install_verilator.sh (ROHD, strumento di Intel per l'hardware); intel/rohd-cosim per cocotb; non è il gruppo Gaudi
+Morse Micro;n;1;n;n;n;n;https://github.com/MorseMicro/sdio-host-model;letto 2026-12-18 (ricerca nel codice);modello SDIO host in cocotb (sdio_host.py, example/sdio_example.py)
+Google (TPU);1;n;n;n;n;n;https://github.com/google/CFU-Playground;letto 2026-12-18 (ricerca nel codice);common/renode-verilator-integration/CMakeLists.txt; progetto di ricerca di Google, non il gruppo TPU
+Microsoft (Maia);1;n;1;n;n;n;https://github.com/microsoft/cheriot-ibex;letto 2026-12-18 (ricerca nel codice);lint/verilator_waiver.vlt e dv/uvm/core_ibex/env/*.sv (core CHERIoT derivato da Ibex di lowRISC); non il gruppo Maia
+SiFive;1;n;n;n;n;n;https://github.com/sifive/riscv-vector-intrinsic-fuzzing;letto 2026-12-18 (ricerca nel codice);prebuilt/metal-run/simulator/verilator.py; SiFive tiene anche una copia propria di Verilator (sifive/verilator)
+Beijing Institute of Open Source Chip;1;1;1;n;n;n;https://github.com/OpenXiangShan/XiangShan;letto 2026-12-18 (ricerca nel codice);OpenXiangShan/difftest:verilator.mk, xs-env/install-scripts/verilator.sh; ChiselAIA/test/axi/main.py (cocotb); Penglai-SagittaVerificationPlatform (UVM)
+Morphing Machines;1;n;n;n;n;n;https://github.com/morphingmachines/emitrtl;letto 2026-12-18 (ricerca nel codice);src/main/scala/VerilatorSimulator.scala; SwitchboardAdapter/sb_sim
+Loongson Technology;1;n;n;n;n;n;https://github.com/loongson/OpenLACores;letto 2026-12-18 (ricerca nel codice);verify/verilator/src/verilator_main.cpp; loongson-community/chiplab: sims/verilator
+Nvidia;1;n;n;n;n;n;https://github.com/nvdla/hw;letto 2026-12-18 (ricerca nel codice);verif/verilator/Makefile, verif/verilator/nvdla.cpp (NVDLA, progetto aperto di NVIDIA del 2017-2018: dato vecchio)
+Axelera AI;1;n;n;n;n;n;https://github.com/axelera-ai/tools.hw.eda;letto 2026-12-18 (README);"common build infrastructure for EDA tools" / "Supported Tools ... verilator" (.github/workflows/verilator.yml)
+Alibaba (T-Head);1;n;n;n;n;n;https://github.com/XUANTIE-RV/openc910;letto 2026-12-18 (ricerca nel codice);smart_run/logical/filelists/tb_verilator.fl, smart_run/logical/tb/sim_main1.cpp (core aperto C910 di T-Head)

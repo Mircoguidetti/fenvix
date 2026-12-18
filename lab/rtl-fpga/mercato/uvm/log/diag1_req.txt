@@ -1,0 +1,5 @@
+ot/hw/dv/sv/tl_agent/seq_lib/tl_host_single_seq.sv
+ot/hw/dv/sv/tl_agent/seq_lib/tl_host_seq.sv
+ot/hw/dv/sv/tl_agent/seq_lib/tl_host_protocol_err_seq.sv
+ot/hw/dv/sv/tl_agent/seq_lib/tl_host_base_seq.sv
+ot/hw/dv/sv/tl_agent/seq_lib/tl_host_custom_seq.sv

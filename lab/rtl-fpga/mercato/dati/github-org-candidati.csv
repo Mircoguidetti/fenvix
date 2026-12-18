@@ -1,0 +1,573 @@
+azienda;candidato;totale_risultati
+Etched;etched;21
+Etched;etched-ai;21
+Etched;etched-network;21
+SambaNova Systems;;0
+Fractile;fractile;7
+Fractile;fractile-ai;7
+Fractile;FractileMVP;7
+Tenstorrent;tenstorrent;11
+Tenstorrent;tenstorrent-metal;11
+Tenstorrent;tenstorrent-riscv-software;11
+Positron AI;positron-ai;5
+Positron AI;Positron-AI-TSMC;5
+Positron AI;Positronikal;5
+Olix;OLIX-Computing;23
+Olix;olixid;23
+Olix;olixcorp;23
+Cerebras Systems;;0
+Groq;groq;22
+Groq;build-with-groq;22
+Groq;quantiome;22
+FuriosaAI;furiosaai;2
+FuriosaAI;furiosa-ai;2
+Taalas;Taalash;1
+Lightmatter;Lightmatter;5
+Lightmatter;lightmatter-ai;5
+Lightmatter;LightMatterGroup;5
+Celestial AI;inorganicintelligence;8
+Celestial AI;Top-Celestial-Company-Ltd;8
+Celestial AI;voyancy;8
+Enfabrica;enfabrica;1
+MatX;MatX-inc;17
+MatX;matxin;17
+MatX;MatX-Ext;17
+d-Matrix;d-matrix-ai;2
+d-Matrix;D-Matrixs;2
+Unconventional AI;unconv-ai;4
+Unconventional AI;unconventional-inc;4
+Unconventional AI;cef-u3a;4
+Ayar Labs;AyarLabs;1
+SiMa.ai;SiMa-ai;2
+SiMa.ai;sima-neat;2
+Mythic;mythic;375
+Mythic;MythicApp;375
+Mythic;MythicAgents;375
+Blaize;blaize-tech;30
+Blaize;Blaize-Keeper;30
+Blaize;blaize-it;30
+Rain AI;raintree-technology;38
+Rain AI;RainbowMeteo-Technologies;38
+Rain AI;rainway-ai-gateway;38
+EnCharge AI;EnChargeAI;1
+Lightelligence;Lightelligence;1
+Normal Computing;normal-computing;5
+Normal Computing;OpenMICG;5
+Normal Computing;normal-computing-oss;5
+Extropic;extropic-ai;2
+Extropic;extropic;2
+Quadric;quadric-io;17
+Quadric;QuadricIT2018;17
+Quadric;Quadrics-RDi;17
+Rivos;rivosinc;7
+Rivos;rivos-inc;7
+Rivos;RivoSaaSProject;7
+Ampere Computing;AmpereComputing;4
+Ampere Computing;AmpereComputingInternal;4
+Ampere Computing;AmpereSLT;4
+Tensordyne (ex Recogni);tensordyne-ai;1
+NeuReality;neureality;11
+NeuReality;Ultra-Neureality;11
+NeuReality;neureality-AI-access-opus;11
+Efficient Computer;SJTU-ReArch-Group;17
+Efficient Computer;pncel;17
+Efficient Computer;CodeX-SFIT;17
+Neurophos;Neurophos;1
+Eliyan;Eliyana-Ventures;1
+Untether AI;untetherai;2
+Untether AI;Untetherd-ai;2
+Esperanto Technologies;esperantotech;1
+Ainekko;nekkoai;2
+Ainekko;ainekko-elt;2
+Velaura AI (ex Auradine);Velaura-AI;1
+Kneron;kneron;3
+Kneron;Kneron-NCTU-ICT;3
+Kneron;kneron-test-team;3
+Syntiant;syntiant;2
+Syntiant;SyntiantCorp;2
+MemryX;memryx;1
+Expedera;expedera;3
+Expedera;expedera-sg;3
+Expedera;expedera-tw;3
+Xscape Photonics;;0
+Luminous Computing;;0
+Majestic Labs;majesticlabs-dev;3
+Majestic Labs;Majestic-Labs-ai;3
+Majestic Labs;Majestic-Labs;3
+Ceremorphic;Ceremorphic;2
+Ceremorphic;Ceremorphic-Inc;2
+Tachyum;tachyum;3
+Tachyum;Tachyum-Open-Source;3
+Tachyum;tachyum-web;3
+Tenspresso;tenspresso;1
+Tsavorite Scalable Intelligence;tsavoritesi;2
+Tsavorite Scalable Intelligence;tsisw;2
+OptiCore;opticore;20
+OptiCore;opticore-internal;20
+OptiCore;OptiCore-inc;20
+DensityAI;DensityAI;1
+Astera Labs;AsteraLabs;4
+Astera Labs;Astera-Labs-Copilot-Evaluators;4
+Astera Labs;astera-digital-labs;4
+Nvidia;NVIDIA;335
+Nvidia;NVIDIA-Omniverse;335
+Nvidia;NVIDIA-AI-IOT;335
+AMD;amd;702
+AMD;ROCm;702
+AMD;AMD-AGI;702
+Intel (Gaudi/Habana);intel;6751
+Intel (Gaudi/Habana);intel-innersource;6751
+Intel (Gaudi/Habana);intel-sandbox;6751
+Qualcomm;qualcomm;102
+Qualcomm;qualcomm-linux;102
+Qualcomm;Qualcomm-AI-research;102
+Broadcom (XPU custom);Broadcom;46
+Broadcom (XPU custom);Broadcom-Network-Switching-Software;46
+Broadcom (XPU custom);BroadcomMFD;46
+Marvell (custom);MarvellEmbeddedProcessors;66
+Marvell (custom);Marvell-switching;66
+Marvell (custom);Kinoma;66
+MediaTek (custom);mediatek;91
+MediaTek (custom);MediaTek-Labs;91
+MediaTek (custom);MediaTek-NeuroPilot;91
+Arm;arm;4385
+Arm;ARM-software;4385
+Arm;ARMmbed;4385
+IBM;IBM;2009
+IBM;ibm-developer-skills-network;2009
+IBM;IBM-Cloud;2009
+Apple (Neural Engine);apple;2377
+Apple (Neural Engine);apple-oss-distributions;2377
+Apple (Neural Engine);apple-aiml-research;2377
+Samsung;Samsung;839
+Samsung;SamsungLabs;839
+Samsung;SamsungSAILMontreal;839
+Google (TPU);google;4357
+Google (TPU);GoogleCloudPlatform;4357
+Google (TPU);google-deepmind;4357
+Amazon AWS (Trainium/Inferentia);aws;47
+Amazon AWS (Trainium/Inferentia);awslabs;47
+Amazon AWS (Trainium/Inferentia);awsdocs;47
+Meta (MTIA);meta;8892
+Meta (MTIA);facebookresearch;8892
+Meta (MTIA);MetaMask;8892
+Microsoft (Maia);microsoft;2441
+Microsoft (Maia);MicrosoftDocs;2441
+Microsoft (Maia);MicrosoftLearning;2441
+OpenAI (chip con Broadcom);openai;560
+OpenAI (chip con Broadcom);openairinterface;560
+OpenAI (chip con Broadcom);openai-php;560
+Anthropic (acceleratore inferenza);anthropics;125
+Anthropic (acceleratore inferenza);anthropic-experimental;125
+Anthropic (acceleratore inferenza);anthropic-labs;125
+Tesla (AI5/AI6);tesla;553
+Tesla (AI5/AI6);teslamotors;553
+Tesla (AI5/AI6);tesla-android;553
+ByteDance;bytedance;117
+ByteDance;ByteDance-Seed;117
+ByteDance;ByteDance-Doubao-Office;117
+Fujitsu;fujitsu;144
+Fujitsu;FujitsuResearch;144
+Fujitsu;MonakaResearch;144
+Tencent;Tencent;329
+Tencent;Tencent-Hunyuan;329
+Tencent;TencentARC;329
+Alibaba (T-Head);alibaba;320
+Alibaba (T-Head);aliyun;320
+Alibaba (T-Head);AlibabaResearch;320
+Kunlunxin (Baidu);Kunlunxin-AD;3
+Kunlunxin (Baidu);KunlunxinAD;3
+Kunlunxin (Baidu);Kunlunxin-XPU;3
+Huawei HiSilicon (Ascend);;0
+Cambricon;Cambricon;2
+Cambricon;CambriconTeam;2
+Moore Threads;MooreThreads;4
+Moore Threads;mthreads;4
+Moore Threads;MooreThreadsNDA;4
+MetaX;MetaX-MACA;73
+MetaX;MetaxisResearch;73
+MetaX;MetaXRLab;73
+Biren Technology;;0
+Iluvatar CoreX;;0
+Enflame;enflame;12
+Enflame;EnflameTechnology;12
+Enflame;Enflame-Media-LLC;12
+Axera;AXERA-TECH;15
+Axera;axera-team;15
+Axera;axeradio;15
+Horizon Robotics;HorizonRobotics;5
+Horizon Robotics;HorizonRDK;5
+Horizon Robotics;openhorizonrobotics;5
+Rockchip;Rockchip;42
+Rockchip;rockchip-linux;42
+Rockchip;rockchip-android;42
+VeriSilicon;VeriSilicon;2
+VeriSilicon;verisilicon-inc;2
+Canaan;Canaan-Creative;35
+Canaan;kendryte;35
+Canaan;CANAAN-MINING;35
+DenglinAI;;0
+Innosilicon;;0
+Lisuan Tech;;0
+Sunrise AI;human-centric-engineering;10
+Sunrise AI;sunriseai;10
+Sunrise AI;Sunrise-OS;10
+EVAS Intelligence;;0
+Eastern Computing;EasternACM;5
+Eastern Computing;Eastern-International-University-SCIT;5
+Eastern Computing;SERC-Computing;5
+SUNMMIO;SUNMMIO;1
+Fangqing Technology;bioinfo-biols;1
+Moffett AI;Moffett-System;1
+NanoCoreChip;;0
+Yizhu Technology;;0
+Xingyun Integrated Circuit;;0
+Vastai;Vastai;5
+Vastai;VASTAITECH;5
+Vastai;vastainfotech;5
+AIGCIC;AIGCIC;1
+Lightening AGI;;0
+ZHCL Tech;;0
+Reexen Technology;;0
+D-Robotics;D-Robotics;2
+D-Robotics;D-Robotics-AI-Lab;2
+HOUMO.AI;;0
+Huixi Technology;HuiXiangTechnology;1
+TsingMicro;tsingmicro-toolchain;3
+TsingMicro;tsingmicro-pub;3
+TsingMicro;tsingmicro-algorithmgroup;3
+Mahexin Technology;;0
+Imvision Innovation;;0
+StreamComputing;;0
+Visinextek;;0
+Hailo;hailo;58
+Hailo;hailo-ai;58
+Hailo;hailocab;58
+NextSilicon;nextsilicon;1
+Speedata;speedata;5
+Speedata;SpeedataG;5
+Speedata;SpeedataApp;5
+NeuroBlade;Neuroblade;3
+NeuroBlade;Neuroblade-Meta;3
+NeuroBlade;neuroblade-spark;3
+CogniFiber;Cognifiber;1
+Axelera AI;axelera-ai;3
+Axelera AI;axelera-ai-hub;3
+Axelera AI;axelera-ai-cst;3
+EUCLYD;;0
+Innatera;Innatera;2
+Innatera;InnateraNanosystems;2
+Graphcore;graphcore;4
+Graphcore;graphcore-research;4
+Graphcore;GRAPHCORE-JS;4
+Lumai;LUMAIS;22
+Lumai;lumai-ltd;22
+Lumai;lumai-tech;22
+Vaire Computing;vaire-computing;2
+Vaire Computing;vaire-computing-old;2
+Optalysys;Optalysys-Ltd;1
+XMOS;xmos;12
+XMOS;xmos-cfae;12
+XMOS;xmosnotes;12
+VSORA;vsora;2
+VSORA;VSORAR;2
+Arago;arago;112
+Arago;aragon;112
+Arago;aragonzkresearch;112
+Kalray;kalray;2
+Kalray;kalray-settings;2
+GreenWaves Technologies;GreenWaves-Technologies;1
+Q.ANT;Q-ANT-GmbH;1
+SEMRON;SEMRON;1
+Ubitium;;0
+Openchip;openchip;9
+Openchip;openchip-sw;9
+Openchip;openchips;9
+Semidynamics;semidynamics;1
+Mastiska;;0
+Rebellions;rebellions-sw;7
+Rebellions;RBLN-SW;7
+Rebellions;rebellions-sw-internal;7
+DeepX;DEEPX-AI;52
+DeepX;DeepX-inc;52
+DeepX;deepxfinance;52
+Mobilint;mobilint;4
+Mobilint;mobilintechnology;4
+Mobilint;mobilint-es-team-OG;4
+HyperAccel;Hyper-Accel;1
+XCENA;xcena-dev;3
+XCENA;xcena-pe;3
+XCENA;xcena-dev1;3
+Preferred Networks;pfnet;4
+Preferred Networks;preferred-ext;4
+Preferred Networks;pfedu;4
+EdgeCortix;Edgecortix-Inc;1
+Toshiba;toshiba;64
+Toshiba;Toshiba-26;64
+Toshiba;TGCS-ELERA;64
+Netrasemi;;0
+Agrani Labs;;0
+Hrdwyr;HrdWyr;2
+Hrdwyr;HrdWyr-Internal;2
+Neuchips;;0
+BrainChip;Brainchip-Inc;2
+BrainChip;BrainChips-TechnoSolution;2
+Synopsys;synopsys-sig;32
+Synopsys;synopsys-sig-community;32
+Synopsys;Synopsys-SIG-RnD;32
+Cadence;Cadence;292
+Cadence;cadence-workflow;292
+Cadence;pointwise;292
+CEVA;CEVA-AI-Labs;78
+CEVA;ceva-dsp;78
+CEVA;ceva-sante-animale;78
+Imagination Technologies;imaginationtech;16
+Imagination Technologies;KalpanikSystems;16
+Imagination Technologies;cerexio;16
+Gyrfalcon Technology;;0
+Perceive;perceivelab;73
+Perceive;bethgelab;73
+Perceive;GEBcore;73
+AIStorm;AiStormCloud;4
+AIStorm;aiStormHack;4
+AIStorm;git-aistorm;4
+Aspinity;Aspinity;2
+Aspinity;Aspinity-Hardware;2
+HyperX Logic;;0
+NovuMind;;0
+GrAI Matter Labs;;0
+Flex Logix;;0
+EdgeQ;edgequota;10
+EdgeQ;edgequery;10
+EdgeQ;edgequarkorg;10
+Cornami;Cornami;1
+Analog Inference;;0
+Applied Brain Research;abr;5
+Applied Brain Research;GroupBrainAI;5
+Applied Brain Research;braintrust-applied-research;5
+AlphaICs;AlphaICs;1
+LeapMind;LeapMind;4
+LeapMind;Leapmind-Labs;4
+LeapMind;leapmindstudio;4
+Koniku;Koniku-Corporation;2
+Koniku;KonikuXChip;2
+Anaflash;anaflash;1
+Eta Compute;;0
+SimpleMachines;SimpleMachines;3
+SimpleMachines;simplemachines-italy;3
+SimpleMachines;SimpleMachinesInc;3
+Akeana;akeana-git;5
+Akeana;akeana-sw;5
+Akeana;akeana-axiomise;5
+Ventana Micro Systems;ventanamicro;1
+Baya Systems;Baya-Systems;3
+Baya Systems;Bayanat-Systems;3
+Baya Systems;bayanata-software;3
+Upscale AI;upscale-ai-network;25
+Upscale AI;upscale-ai;25
+Upscale AI;AIImageUpscale;25
+Snowcap Compute;SnowcapCompute;1
+TetraMem;tetramem;1
+femtoAI (ex Femtosense);femtosense;1
+Eridu AI;;0
+Kinara;KinaraAi;25
+Kinara;kinarasystems;25
+Kinara;Kisantra;25
+Black Sesame;;0
+Chain Reaction;ChainReaction-LTD;8
+Chain Reaction;FRC-Chain-Reaction-Robotics;8
+Chain Reaction;FTC-12586;8
+Hygon;HYGON-AI;11
+Hygon;HygonNetwork;11
+Hygon;Potato-s-Family-Minecraft-Server;11
+SpiNNcloud;;0
+Codasip;Codasip;1
+Black Semiconductor;blacksemicon;1
+Salience Labs;Salience-Labs;2
+Salience Labs;Salience-Labs-External;2
+Bitfury;LightningPeach;3
+Bitfury;BitfuryDev;3
+Bitfury;BitfurySurround;3
+Xsight Labs;xsightlabs;2
+Xsight Labs;xsight-ai;2
+Celero Communications;;0
+Cornelis Networks;cornelisnetworks;1
+Delos Data;Delos-Data;2
+Delos Data;delosdata;2
+Point2 Technology;Point2Tech;1
+OXMIQ Labs;oxmiq;2
+OXMIQ Labs;Oxmiq-Labs-Architects;2
+SCI Semiconductor;SCISemi;4
+SCI Semiconductor;SCICustomer;4
+SCI Semiconductor;Quantenna;4
+TYLsemi;Tylsemi-git;1
+InfiniNode;InfiniNode;2
+InfiniNode;Infininode-tech;2
+Fortaegis;;0
+Acrab;Acrab-Agentic-Labs;10
+Acrab;Acrab-Team4;10
+Acrab;Acrab-Homa;10
+AttoTude;;0
+HYFIX Spatial Intelligence;HYFIX;1
+BigEndian Semiconductors;;0
+Morphing Machines;morphingmachines;1
+Dnotitia;dnotitia;2
+Dnotitia;dnotitia-data;2
+GreatAsic Technology;;0
+Mosaic SoC;;0
+Articron;articrondev;3
+Articron;Articronhub;3
+Articron;articron777;3
+Kandou AI;kandou-ai;1
+Ethernovia;Ethernovia;2
+Ethernovia;ethernoviainc;2
+Primemas;;0
+AheadComputing;AheadComputing;1
+Qualinx;Qualinx;1
+Vertical Compute;verticalcomputer;2
+Vertical Compute;seabed-to-space;2
+Lenzo;CALL-Lenzo;11
+Lenzo;Lenzo-app;11
+Lenzo;lenzora;11
+optoML;optoml;1
+Axiado;axiado;3
+Axiado;Axiado-Hackathon;3
+Axiado;axiadogroup;3
+Niobium Microsystems;;0
+Belfort;belfortlabs;22
+Belfort;belfortIabs;22
+Belfort;ae-utbm;22
+Mueon;mueon-corp;1
+Ettifos;;0
+EDGX;edgx;3
+EDGX;edgxhq;3
+EDGX;EdgxCloud;3
+NeoLogic;neologicx-resources-india;10
+NeoLogic;neologic-labs;10
+NeoLogic;Neologic-Engineers;10
+SiPearl;SiPearl;1
+Morse Micro;MorseMicro;2
+Morse Micro;MorseMicroLabs;2
+proteanTecs;proteantecs;1
+Realtek;Realtek-OpenSource;32
+Realtek;XpressReal;32
+Realtek;Realtek-Package-Department;32
+OmniVision;OMNIVISION;11
+OmniVision;oasdk;11
+OmniVision;Omnivision-Projects;11
+Novatek;Novatek-multiway;26
+Novatek;Novatek-OSS;26
+Novatek;NovaTeknologiAwani;26
+NXP Semiconductors;;0
+Infineon Technologies;Infineon-X;1
+STMicroelectronics;STMicroelectronics;8
+STMicroelectronics;stm32-hotspot;8
+STMicroelectronics;STMicroelectronics-CentralLabs;8
+Texas Instruments;TexasInstruments;11
+Texas Instruments;TexasInstruments-Sandbox;11
+Texas Instruments;ticepd;11
+Renesas Electronics;renesas;6
+Renesas Electronics;Renesas-Electronics-Corp;6
+Renesas Electronics;Renesas-US-Connectivity;6
+Mobileye;mobileye;2
+Mobileye;Mobileye-Assignment;2
+Nordic Semiconductor;NordicSemiconductor;9
+Nordic Semiconductor;NordicPlayground;9
+Nordic Semiconductor;nrfconnect;9
+Silicon Labs;SiliconLabs;39
+Silicon Labs;SiliconLabsSoftware;39
+Silicon Labs;SiliconLabsInternal;39
+Synaptics;synaptics;54
+Synaptics;synaptics-astra;54
+Synaptics;synapticsim;54
+MaxLinear;maxlinear;1
+Microchip Technology;MicrochipTech;4
+Microchip Technology;microchip-pic-avr-examples;4
+Microchip Technology;microchip-ais;4
+Ambiq;AmbiqAI;5
+Ambiq;AmbiqMicro;5
+Ambiq;AmbiqMicroFAEs;5
+Atmosic Technologies;Atmosic;1
+u-blox;u-blox;4
+u-blox;u-blox-salesforce;4
+u-blox;u-blox-website;4
+Sequans Communications;;0
+GCT Semiconductor;;0
+Newracom;NEWRACOM-INC;4
+Newracom;Newracom-HaLow;4
+Newracom;newracom-ns3;4
+Sony Semiconductor Israel;ssi-research;2
+Sony Semiconductor Israel;ssi-dnn;2
+Airoha Technology;;0
+UNISOC;unisoc;41
+UNISOC;unisoc-android;41
+UNISOC;UNISOC-WOA-DEV;41
+Espressif Systems;espressif;1
+Bestechnic;;0
+Actions Technology;CivicActions;5
+Actions Technology;TECHRITOMA-Mentorship;5
+Actions Technology;condorlabs-actions;5
+Beken;OpenBekenIOT;11
+Beken;Bekenweb;11
+Beken;bekenRelease;11
+ASR Microelectronics;;0
+Eigencomm;eigencomm;1
+Lattice Semiconductor;LSCC-LPG;2
+Lattice Semiconductor;Lattice-Semiconductor-Applications;2
+Achronix;achronix-internal;1
+Alchip;;0
+Rambus;RambusDevPilot;12
+Rambus;RambusSENG;12
+Rambus;RambusKMSBlueSky;12
+Silicon Motion;AlightMotionHub;1
+Phison;aiDAPTIV-Phison;8
+Phison;Phison-MiPhi-Collaboration;8
+Phison;phison-ai;8
+Western Digital;westerndigitalcorporation;14
+Western Digital;networkrail-ww;14
+Western Digital;Western-Digital-Health;14
+Nuvoton;Nuvoton;11
+Nuvoton;OpenNuvoton;11
+Nuvoton;Nuvoton-Israel;11
+Telechips;Telechips-Embedded-Project;16
+Telechips;TelechipsFinal;16
+Telechips;TelechipsSchool1;16
+MIPS;MIPS;86
+MIPS;MIPSfpga;86
+MIPS;trivialmips;86
+SiFive;sifive;5
+SiFive;sifiveinc;5
+SiFive;sifiveacademy;5
+Allwinner Technology;Allwinner-Technology;1
+Ingenic Semiconductor;ingenic-official;1
+Socionext;socionextkor;2
+Socionext;uniphier;2
+Andes Technology;andestech;2
+Andes Technology;UANDES-4103-201910;2
+ESWIN Computing;eswincomputing;1
+Beijing Institute of Open Source Chip;;0
+Phytium Technology;;0
+Zhaoxin;zhaoxing1;28
+Zhaoxin;zhaoxinwo;28
+Zhaoxin;zhaoxinyang;28
+Loongson Technology;;0
+GigaDevice;GIGADEVICE;2
+GigaDevice;GigaDevice-GD32-MCU;2
+SpacemiT;spacemit-com;9
+SpacemiT;spacemit-robotics;9
+SpacemiT;spacemit-dev;9
+Sophgo;sophgo;4
+Sophgo;sophgocommunity;4
+Sophgo;sophgowu;4
+GreenWave Radios;;0
+E-Space;E-space;8
+E-Space;e-space-organization;8
+E-Space;e-space-code;8
+Nuvacore;nuvacore-sw;3
+Nuvacore;nuvacore-ai;3
+Nuvacore;nuvacoreai;3
+Signaloid;signaloid;2
+Signaloid;signaloid-test;2
+StarFive;starfive-tech;3
+StarFive;starfive-openpj;3
+StarFive;starfive-privatepj;3

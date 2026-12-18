@@ -1,0 +1,8 @@
+%Warning-DEFOVERRIDE: ot/hw/ip/prim/rtl/prim_assert.sv:112:1: Overriding define: 'INC_ASSERT' with value: '' to existing command line define value: ''
+%Error: ot/hw/dv/sv/alert_agent/alert_agent.sv:35:23: Expecting expression to be constant, but can't convert a PARSEREF 'CFG_T' to constant.
+%Error: ot/hw/dv/sv/alert_agent/alert_agent.sv:35:23: Parameter type pin value isn't a type: Param '__paramNumber1' of 'uvm_config_db'
+%Error-PINNOTFOUND: uvm12/src/base/uvm_pool.svh:39:22: Parameter not found: '__paramNumber1'
+%Error-PINNOTFOUND: uvm12/src/base/uvm_pool.svh:39:26: Parameter not found: '__paramNumber2'
+%Error-PINNOTFOUND: uvm12/src/base/uvm_pool.svh:249:36: Parameter not found: '__paramNumber1'
+%Error: Internal Error: uvm12/src/base/uvm_pool.svh:247:59: ../V3AstNodes.cpp:1154: Extended class is unresolved
+uscita 1 secondi 3

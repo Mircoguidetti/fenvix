@@ -1,0 +1,5 @@
+%Error-PINNOTFOUND: diag1/tl_host_base_seq.sv:34:6: Parameter not found: 'REQ_T'
+%Error: ot/hw/dv/sv/dv_utils/dv_test_status_pkg.sv:14:24: Can't find definition of scope/variable/func: 'end_of_simulation'
+%Error: ot/hw/dv/sv/dv_utils/dv_test_status_pkg.sv:18:20: Can't find definition of scope/variable/func: 'end_of_simulation'
+%Error: Exiting due to 3 error(s)
+uscita 1 secondi 2

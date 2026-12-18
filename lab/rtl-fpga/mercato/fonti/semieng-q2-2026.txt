@@ -1,0 +1,27 @@
+# Fonte: https://semiengineering.com/startup-funding-q2-2026/ (letta 18/12/2026, copia del 17/12/2026; primi 100.000 di 103.927 caratteri)
+SiFive | USA | RISC-V processor core IP | $400M Series G
+AttoTude | USA | ASIC for 200G/400G/800G interconnect | $52M Series C
+HYFIX Spatial Intelligence | USA | SoC for drones and robotics | $15M seed
+BigEndian Semiconductors | India | surveillance camera SoCs | $6M pre-A
+Morphing Machines | India | reconfigurable many-core SoC | Series A
+Etched | USA | transformer inference chip | $500M
+Acrab | Singapore | edge agentic AI SoC | >$350M
+Fractile | UK | LLM inference chips | $220M
+Upscale AI | USA | AI networking silicon | $190M Series A-1
+XCENA | South Korea | CXL computational memory chips | $135M Series B
+Dnotitia | South Korea | vector data processing unit | Series A
+HrdWyr | India | domain-specific AI SoCs | $13M Series A
+Stathera | Canada | MEMS timing chips | $55M Series B
+Point2 Technology | USA | RF mixed-signal interconnect SoCs | Series B
+Reed Semiconductor | USA | power management chips | $100M
+HyperLight | USA | photonic ICs | Series C
+nEye | USA | optical circuit switch chip | Series C
+Eyeo | Netherlands | image sensor | Series A
+Prophesee | France | event-based image sensors | 
+Openchip | Spain | processors and SoCs | $132M government
+GreatAsic Technology | Malaysia | processors and SoCs | Pre-A
+Tsavorite Scalable Intelligence | USA | AI hardware | $5M
+Mosaic SoC | Switzerland | edge AI semiconductors | seed
+AlpSemi | France | power switches |
+ANELLO Photonics | USA | photonic gyroscope |
+Articron | South Korea | AI IP | Pre-A

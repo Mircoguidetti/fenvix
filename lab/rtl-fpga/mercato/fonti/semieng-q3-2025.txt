@@ -1,0 +1,23 @@
+# Fonte: https://semiengineering.com/startup-funding-q3-2025/ (letta 18/12/2026, copia del 18/12/2026; primi 100.000 di 112.715 caratteri)
+Cerebras Systems | USA | wafer scale AI | Series G
+Groq | USA | LPU | $750M
+Rebellions | South Korea | AI SoC | Series C
+FuriosaAI | South Korea | LLM accelerator | Series C
+Upscale AI | USA | AI networking | seed
+SiMa.ai | USA | edge ML SoC | $85M
+Morse Micro | Australia | Wi-Fi HaLow SoCs | Series C
+Positron AI | USA | inference | Series A
+proteanTecs | Israel | on-chip monitoring IP | Series D
+Omni Design Technologies | USA | ADC/DAC chiplets | Series A
+Arago | France | photonic AI | seed
+Oxmiq Labs | USA | GPU IP RISC-V | seed
+Celera Semiconductor | USA | analog | Series A
+SiPearl | France | HPC processor (Arm) | Series A
+Netrasemi | India | edge AI IoT SoCs | Series A
+NeoLogic | Israel | CMOS+ logic server CPUs | Series A
+Nanopower Semiconductor | Norway | PMIC | 
+Mueon | USA | data center processors and networking | seed
+Ettifos | South Korea | automotive chips | Series B
+SpiNNcloud | Germany | AI hardware | grant
+EDGX | Belgium | satellite AI compute | seed
+Belfort | Belgium | encrypted compute accelerator | seed

@@ -1,0 +1,11 @@
+--- ot/hw/dv/sv/tl_agent/seq_lib/tl_host_single_seq.sv	2026-12-18 16:02:29.628398534 +0000
++++ diag1/tl_host_single_seq.sv	2026-12-18 16:08:37.547876038 +0000
+@@ -24,7 +24,7 @@
+ 
+   constraint req_cnt_eq_1_c { req_cnt == 1; }
+ 
+-  virtual function void randomize_req(REQ req, int idx);
++  virtual function void randomize_req(REQ_T req, int idx);
+     if (!(req.randomize() with {
+         a_valid_delay inside {[min_req_delay:max_req_delay]};
+         a_data == data;

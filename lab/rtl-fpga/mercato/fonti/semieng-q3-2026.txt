@@ -1,0 +1,39 @@
+# Fonte: https://semiengineering.com/startup-funding-q3-2026/ (letta 18/12/2026 con WebFetch, copia del 17/12/2026; primi 100.000 caratteri di 118.722)
+# Estratto: startup che progettano chip (nome | paese | chip | round)
+Xsight Labs | Israel | DPUs and Ethernet switches | >$300M
+Celero Communications | USA | coherent DSPs for AI optical links | $275M Series C
+Cornelis | USA | scale-out networking switch silicon and SuperNICs | $205M
+Eliyan | USA | die-to-die chiplet interconnect PHY | $145M Series C
+Delos Data | USA | interface chiplets and near-packaged optics | >$100M
+Efficient Computer | USA | reconfigurable dataflow processor | $97M Series B
+Point2 Technology | USA | mmWave RF interconnect SoCs and retimers | $60M Series B ext
+OXMIQ Labs | USA | GPU IP with tensor and RISC-V engines | $35M Series A
+Celera Semiconductor | USA | custom analog ICs | $30M Series B
+SCI Semiconductor | UK | CHERI-based memory-safe RISC-V microcontrollers | £5M
+Etched | USA | transformer inference chips | $1B
+SambaNova | USA | RDU inference chips | $1B Series F
+Positron AI | USA | inference accelerators | Series C
+OLIX | UK | decode accelerator | $312M Series B
+SiMa.ai | USA | ML SoC edge | $150M Series C
+HyperAccel | South Korea | LLM chips (LPU) | ~$111M Series B
+Velaura AI | USA | ultra-low-power digital chip IP | $110M Series A
+Quadric | USA | NPU IP | $16M Series C
+Kepler Computing | USA | AI memory | $468M
+TeRAM | USA | custom 3D SRAM | $37M seed
+Lumilens | USA | optics ICs | $700M Series C
+Ayar Labs | USA | silicon photonics optical engines | $150M
+iPronics | Spain | photonic switching chips | $125M Series B
+Polaris Electro-Optics | USA | electro-optic modulators | $50M Series B
+Quintessent | USA | quantum-dot comb laser chip | $40M Series A
+EUCLYD | Netherlands | AI hardware | $230.8M Series A
+Acrab | Singapore | AI hardware | $130M Series B
+CScale | USA | photonics | $145M Series C
+TYLsemi | USA | chiplet platform for custom AI silicon | $43M
+PicoJool | USA | optical connectivity | $27.5M Series A
+e-peas | Belgium | ambient IoT power chips | $22M
+Overlord Labs | USA | battery-intelligence power chips | $4.4M seed
+Soctera | USA | power semiconductors defense/space | $4M seed
+TopoLogic | Japan | memory | $1.8M
+InfiniNode | Sweden | on-chip data movement | $2.3M
+TUSK IC | Belgium | satellite comms ICs | $17.2M Series A
+Fortaegis | Netherlands | security | $50M Series A

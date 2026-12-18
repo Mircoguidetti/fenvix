@@ -1,0 +1,62 @@
+--- ot/hw/dv/sv/tl_agent/seq_lib/tl_host_seq.sv	2026-12-18 16:02:29.628398534 +0000
++++ diag1/tl_host_seq.sv	2026-12-18 16:08:37.552451619 +0000
+@@ -12,7 +12,7 @@
+   // chance to abort req
+   int               req_abort_pct = 0;
+ 
+-  REQ               pending_req[$];
++  REQ_T               pending_req[$];
+   int               min_req_delay = 0;
+   int               max_req_delay = 10;
+ 
+@@ -35,7 +35,7 @@
+     fork
+       begin : wait_response_thread
+         for (int i = 0; i < req_cnt; i++) begin
+-          REQ req;
++          REQ_T req;
+           bit found_req;
+           get_response(rsp);
+           `uvm_info(`gfn, $sformatf("Received rsp[%0d] : %0s",
+@@ -59,7 +59,7 @@
+       begin : request_thread
+         `uvm_info(`gfn, $sformatf("Start sending %0d host requests", req_cnt), UVM_HIGH)
+         for (int i = 0; i < req_cnt; i++) begin
+-          req = REQ::type_id::create("req");
++          req = REQ_T::type_id::create("req");
+           pre_start_item(req);
+           start_item(req);
+           reqs_started++;
+@@ -77,14 +77,14 @@
+ 
+   // Invoked after creating the req and before invoking start_item(req). Suitable for inserting
+   // delays before start_item(). Example: avoid running out of source IDs.
+-  virtual task pre_start_item(REQ req);
++  virtual task pre_start_item(REQ_T req);
+   endtask
+ 
+   // Request randomization, override this function to do custom request generation. Invoked after
+   // start_item(). Not suitable for setting a_source, since that is handled in
+   // `tl_host_base_seq::finish_item()` instead, to facilitate late randomization when accesses are
+   // initiated from UVM RAL.
+-  virtual function void randomize_req(REQ req, int idx);
++  virtual function void randomize_req(REQ_T req, int idx);
+     if (!(req.randomize() with {
+         a_valid_delay inside {[min_req_delay:max_req_delay]};})) begin
+       `uvm_fatal(`gfn, "Cannot randomize req")
+@@ -92,13 +92,13 @@
+   endfunction
+ 
+   // callback after randomize seq, extened seq can override it to handle some non-rand variables
+-  virtual function void post_randomize_req(REQ req, int idx);
++  virtual function void post_randomize_req(REQ_T req, int idx);
+     `DV_CHECK_MEMBER_RANDOMIZE_FATAL(req_abort_after_a_valid_len)
+     req.req_abort_after_a_valid_len = req_abort_after_a_valid_len;
+   endfunction
+ 
+   // A reserved function that can be extended to process response packet
+-  virtual function void process_response(REQ req, REQ rsp);
++  virtual function void process_response(REQ_T req, REQ_T rsp);
+   endfunction
+ 
+ endclass : tl_host_seq

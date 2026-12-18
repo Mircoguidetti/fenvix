@@ -1,0 +1,11 @@
+fonte;design;test;commerciale_s;verilator_s;macchina;nota
+ESSENT-DAC2020;r16;dhrystone;37.13;3.68;i7-7820X 8 core;CommVer anonimo, 2 stati, opzioni scelte per la massima velocità; thread non detti
+ESSENT-DAC2020;r16;matmul;54.21;5.17;i7-7820X 8 core;
+ESSENT-DAC2020;r16;pchase;457.87;52.90;i7-7820X 8 core;
+ESSENT-DAC2020;r18;dhrystone;46.21;40.97;i7-7820X 8 core;
+ESSENT-DAC2020;r18;matmul;71.71;65.77;i7-7820X 8 core;
+ESSENT-DAC2020;r18;pchase;831.26;743.03;i7-7820X 8 core;
+ESSENT-DAC2020;boom;dhrystone;381.32;76.29;i7-7820X 8 core;
+ESSENT-DAC2020;boom;matmul;431.67;109.70;i7-7820X 8 core;
+ESSENT-DAC2020;boom;pchase;5529.25;1650.41;i7-7820X 8 core;
+BSG-PR797;bsg_manycore pod_4x4;cbo_test;18;713;n;banco SystemVerilog di VCS con bind fatto girare su Verilator; compilazione 3 min VCS contro 55 min Verilator
