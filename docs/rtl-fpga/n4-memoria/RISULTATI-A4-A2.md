@@ -35,7 +35,8 @@ misure sono in una copia di `SimRAMLoadHex.sv` che conta e non cambia il circuit
 | Impronta dei primi 64 KiB alla fine | 400aef3865d9d447 | 400aef3865d9d447 |
 | Tempo della corsa | 1.529 s | 1.789 s (girava insieme a un'altra compilazione) |
 
-File: `a4/risultati/corsa-s16384.txt`, `corsa-s8192.txt`; Verilator `verilator-*.txt` (660 file C++, 7,2 GB, 319-347 s).
+File: `a4/risultati/corsa-s16384.txt`, `corsa-s8192.txt`; Verilator `verilator-*.txt` (660 file C++ da 1,29 GB in tutto; Verilator
+ha usato 7,2 GB di memoria e 319-347 s).
 Tutta l'uscita delle due corse è uguale, tolti tempo e `SIZE` (confronto con `diff`).
 
 **Cosa vuol dire:**
@@ -70,7 +71,7 @@ RAMB, mai in LUTRAM o flip-flop):**
 | 2. Tabella "chi ha scritto per ultimo" (LVT) in flip-flop, vettore `reg [2047:0]`; 2 banchi × 4 copie | 2 | 8 (8 RAMB36E2) | 10.836 | 2.052 | 95 / 114 (tetto LUT) |
 | 2b. Come la 2, tabella scritta come array `reg lvt [0:2047]` | 2 | 8 | 6.959 | 2.052 | 144 / 173 (tetto LUT) |
 | 2c. Come la 2, tabella col metodo XOR (LaForest e Steffan): due tabelle da 1 scrittura in LUTRAM, messe da Yosys | 2 | 8 | 2.872 (312 di logica + 320 RAM64M8 da 8 LUT) | 4 | 195 / 234 (tetto LUTRAM; BRAM 210 / 252) |
-| 2d. Come la 2c, tabelle fatte a mano con 64 RAM64M8 (8 letture per blocco) | 2 | 8 | 797 (285 di logica + 64 RAM64M8) | 4 | **210 / 252** (tetto BRAM) |
+| 2d. Come la 2c, tabelle fatte a mano con 64 RAM64M8 (5 delle 8 letture di ogni blocco usate) | 2 | 8 | 797 (285 di logica + 64 RAM64M8) | 4 | **210 / 252** (tetto BRAM) |
 | 3. Banco diviso: registri 0-1.023 scritti dalla pipeline, 1.024-2.047 dalla rete | 2 | **4** (8 RAMB18E2) | 68 | 4 | **420 / 504** (tetto BRAM) |
 | 4. 2 copie a frequenza doppia, porta doppia (non sintetizzata) | 2 | 2 (STIMATO) | — | — | 533 / 640 (tetto URAM), con il core a metà della frequenza dei BRAM (sotto) |
 
@@ -98,11 +99,14 @@ scontro sullo stesso registro.
 
 **Cosa vuol dire:**
 - Con il contratto di oggi (2 scritture) e un clock solo, tutte le forme sintetizzate usano 8 BRAM per core: il tetto
-  è **210 / 252 core per FPGA**, e la 2d lo raggiunge. Con 1 scrittura o con il banco diviso si resta a 4 BRAM e
-  **420 / 504**: il doppio.
+  è **210 / 252 core per FPGA**, e la 2d lo raggiunge. È **meno dei 266 / 320 di oggi** (`CAPACITA.md` r. 101, -21%):
+  con `ISA.md` §4 com'è, O8 non aggiunge core (il tetto passa dalle URAM ai BRAM) e il +58% di O8 non c'è. Con 1
+  scrittura o con il banco diviso si resta a 4 BRAM e **420 / 504**: il doppio di 210 / 252.
 - **Frequenza della variante 4 (RIPORTATO, AMD DS923 tab. 33):** i BRAM della Virtex UltraScale+ arrivano a 718 / 637 /
   575 MHz in modo READ_FIRST (gradi -3 / -2 / -1) e a 825 / 737 / 645 MHz in WRITE_FIRST o NO_CHANGE. A frequenza
-  doppia il core va al più alla metà: 359 / 318 / 287 MHz (READ_FIRST, quello dei nostri banchi) o 412 / 368 / 322 MHz.
+  doppia il core va al più alla metà: 359 / 318 / 287 MHz (READ_FIRST, quello dei nostri banchi) o 412 / 368 / 322 MHz;
+  con il grado -2 a 0,72 V (510 MHz in READ_FIRST) 255 MHz. Il grado della VU47P di AWS F2 non l'ho
+  trovato: la guida dell'HDK di F2 (awsdocs-fpga-f2.readthedocs-hosted.com) e AWS re:Post dicono solo "VU47P".
   Sono tetti del solo BRAM: il core intero si vede con la sintesi della fase 3 (O1).
 - Manticore non ha questo problema: i messaggi della rete diventano istruzioni `SET` scritte nella memoria di
   programma, quindi il banco ha una sola porta di scrittura (RIPORTATO, arXiv 2301.09413, app. A.2: "Each message is
@@ -127,3 +131,4 @@ esterno (`gstack/revisore-esterno-piano-a4-a2.md`, PULITO: 2 MEDIO, 1 BASSO); tu
 | --- | --- | --- | --- |
 | 1 | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO (95 / 114 dipende da come è scritta la tabella LVT: come array 144 / 173, XOR in LUTRAM 186 / 223; la doppia frequenza regge 2 scritture), 1 BASSO (`sintesi_a2.sh` ricopiava `.stat` vecchi se Yosys non li scriveva) — `gstack/11-review-a4-a2.md` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO (con XOR sui dati 168 / 201, non 95 / 114), 2 BASSO (1.303.640 attribuito a `CAPACITA.md` §2; celle `INV` non contate) — `gstack/revisore-esterno-a4-a2.md` | varianti 2b e 2c sintetizzate e provate in simulazione contro un modello; XOR sui dati scritto con i motivi per cui non è preso; doppia frequenza con 2 scritture; controllo delle statistiche in `sintesi_a2.sh` (provato con `YOSYS=/bin/true`: si ferma); fonte di 1.303.640; `INV` e LUTRAM nei conti |
 | 2 | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO (36,7 Mb contati in decimale, sono binari: 195 / 234, non 186 / 223; il tetto LUTRAM suppone tutta la LUTRAM libera, non scritto) — `gstack/12-review-a4-a2-giro2.md` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO (186 / 223 viene da come Yosys mette le tabelle: a mano con 64 RAM64M8 si arriva a 210 / 252), 2 BASSO (Mb binari; il tetto di frequenza dei BRAM per la variante 4 c'è già nel DS923) — `gstack/revisore-esterno-a4-a2-giro2.md` | variante 2d sintetizzata e provata in simulazione; Mb binari nei conti; tetto LUTRAM scritto fra i NON verificato; frequenza dei BRAM (DS923 tab. 33) per la variante 4; "nelle forme provate" in `N4-MEMORIA.md`; 2b e 2c attribuite al revisore gstack; nella prova "letture controllate" e "cicli con errori" |
+| 3 | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`a2-sintesi.txt` scritto prima dell'ultima riga di commento dello script) — `gstack/13-review-a4-a2-giro3.md` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO (non era scritto che con `ISA.md` §4 com'è i core scendono a 210 / 252, sotto i 266 / 320 di oggi, e O8 non aggiunge core), 2 BASSO (stesso `a2-sintesi.txt`; "7,2 GB" era la memoria di Verilator, non i file) — `gstack/revisore-esterno-a4-a2-giro3.md` | script rilanciato (celle uguali); 210 / 252 contro 266 / 320 scritto in A2 e in `N4-MEMORIA.md` "In breve" punto 2; Verilator 1,29 GB di file e 7,2 GB di memoria; 2d "5 delle 8 letture"; grado -2 a 0,72 V (255 MHz) e grado di F2 cercato e non trovato |

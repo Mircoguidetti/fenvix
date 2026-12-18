@@ -5,7 +5,7 @@ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-
        68   OBUF
         4   RAMB36E2
   (memorie in LUTRAM: righe RAM64M/RAM64M8/RAM32M/RAM128X1D/RAM256X1D sopra; il banco dei registri deve stare in
-   RAMB; in rf_2w4r_lvt_xor la LUTRAM è voluta: sono le due tabelle t0 e t1)
+   RAMB; in rf_2w4r_lvt_xor e _xor_m8 la LUTRAM è voluta: sono le tabelle t0 e t1)
 # rf_2w4r_lvt
         1   BUFG
         6   CARRY4
@@ -20,7 +20,7 @@ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-
        68   OBUF
         8   RAMB36E2
   (memorie in LUTRAM: righe RAM64M/RAM64M8/RAM32M/RAM128X1D/RAM256X1D sopra; il banco dei registri deve stare in
-   RAMB; in rf_2w4r_lvt_xor la LUTRAM è voluta: sono le due tabelle t0 e t1)
+   RAMB; in rf_2w4r_lvt_xor e _xor_m8 la LUTRAM è voluta: sono le tabelle t0 e t1)
 # rf_2w4r_lvt_array
         1   BUFG
      2052   FDRE
@@ -33,7 +33,7 @@ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-
        68   OBUF
         8   RAMB36E2
   (memorie in LUTRAM: righe RAM64M/RAM64M8/RAM32M/RAM128X1D/RAM256X1D sopra; il banco dei registri deve stare in
-   RAMB; in rf_2w4r_lvt_xor la LUTRAM è voluta: sono le due tabelle t0 e t1)
+   RAMB; in rf_2w4r_lvt_xor e _xor_m8 la LUTRAM è voluta: sono le tabelle t0 e t1)
 # rf_2w4r_lvt_xor
         1   BUFG
         4   FDRE
@@ -47,7 +47,7 @@ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-
       320   RAM64M8
         8   RAMB36E2
   (memorie in LUTRAM: righe RAM64M/RAM64M8/RAM32M/RAM128X1D/RAM256X1D sopra; il banco dei registri deve stare in
-   RAMB; in rf_2w4r_lvt_xor la LUTRAM è voluta: sono le due tabelle t0 e t1)
+   RAMB; in rf_2w4r_lvt_xor e _xor_m8 la LUTRAM è voluta: sono le tabelle t0 e t1)
 # rf_2w4r_lvt_xor_m8
         1   BUFG
         4   FDRE
@@ -61,7 +61,7 @@ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-
        64   RAM64M8
         8   RAMB36E2
   (memorie in LUTRAM: righe RAM64M/RAM64M8/RAM32M/RAM128X1D/RAM256X1D sopra; il banco dei registri deve stare in
-   RAMB; in rf_2w4r_lvt_xor la LUTRAM è voluta: sono le due tabelle t0 e t1)
+   RAMB; in rf_2w4r_lvt_xor e _xor_m8 la LUTRAM è voluta: sono le tabelle t0 e t1)
 # rf_2w4r_diviso
         1   BUFG
         4   FDRE
@@ -70,4 +70,4 @@ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-
        68   OBUF
         8   RAMB18E2
   (memorie in LUTRAM: righe RAM64M/RAM64M8/RAM32M/RAM128X1D/RAM256X1D sopra; il banco dei registri deve stare in
-   RAMB; in rf_2w4r_lvt_xor la LUTRAM è voluta: sono le due tabelle t0 e t1)
+   RAMB; in rf_2w4r_lvt_xor e _xor_m8 la LUTRAM è voluta: sono le tabelle t0 e t1)

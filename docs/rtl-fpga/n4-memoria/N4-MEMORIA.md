@@ -49,7 +49,9 @@ programma invece "parole" vuol dire istruzioni da 64 bit: una URAM ne tiene 4.09
    (W oltre 32.768, `ISA.md` r. 38-40; il posto per un `#base` a 16 bit c'è in `LLD` e `LST`), 0,5-1 g in più con O8
    (STIMATO). Piano C: memoria divisa fra due core nel compilatore (3-5 g, `CONTROLLO.md` N4).
 2. **O8: le URAM di dati sono quasi tutte vuote; se le memorie stanno solo in alcuni core, i core per FPGA passano da
-   266 a 420 (+58%) e da 320 a 504 (+57%)**, e lì si fermano sul tetto dei BRAM (STIMATO, 4 BRAM per core). Lo
+   266 a 420 (+58%) e da 320 a 504 (+57%)**, e lì si fermano sul tetto dei BRAM (STIMATO, 4 BRAM per core). Le 4 BRAM
+   valgono solo se cambia `ISA.md` §4 (una scrittura nel banco): con le 2 scritture di oggi il banco usa 8 BRAM e i
+   core scendono a 210 / 252, con O8 o senza (prova A2 del 18/12, `RISULTATI-A4-A2.md`). Lo
    confermano i programmi veri (MISURATO il posto delle memorie):
    - 64 core su 8 FPGA: oggi 512 URAM di dati per FPGA; ne servono 60-72 lasciando le memorie dove le mette il
      compilatore di oggi, 9-10 mettendole insieme. Su 2.048 core solo 518 hanno una memoria.
