@@ -130,8 +130,8 @@ sbagliato in silenzio"). In tutti `r1 <= a` e `r2 = r1` stanno su `clk`, e `r2` 
 (MISURATO, `controesempi/misura_q5.sh`, uscita in `risultato_q5.txt`; ogni file anche nella variante con
 `assign r_o = r1`, cioè senza `r2` su un filo verso l'uscita: stessi numeri, sempre accettato.)
 
-**Questi sono i casi trovati finora, non un elenco completo.** In quattro giri ogni revisore ne ha trovato uno
-nuovo: un controllo che elenca le forme una per una resta aggirabile.
+**Questi sono i casi trovati finora, non un elenco completo.** Nei giri 2, 3 e 4 ogni giro ha trovato almeno un
+buco nuovo (4 revisori su 8 in tutto): un controllo che elenca le forme una per una resta aggirabile.
 
 Soluzione proposta (non ancora provata): rovesciare il controllo. Una variabile scritta con `=` dentro un blocco
 con fronte, **direttamente o in una funzione o un task chiamati da lì**, si accetta solo se nessun'altra parte del
@@ -142,8 +142,8 @@ che mescola le strade. Sui sorgenti di PicoRV32 il controllo rovesciato trova 0 
 Il convertitore passa a questo lavoro (CONTROLLO.md N5: "contratto del padrone FNX-IR (fase 1 chiusa: passa a questo
 lavoro)"). Un controllo in più ferma solo design nuovi e non cambia il FNX-IR dei design già accettati: da
 verificare rifacendo i test della fase 1 e confrontando i `.fnx` di PicoRV32 prima e dopo. **Piano B** se non si
-riesce a renderlo sicuro: fermare ogni `=` dentro un blocco con fronte su una variabile che sopravvive al blocco
-(più severo, da misurare quanti design veri ferma).
+riesce a renderlo sicuro: fermare ogni `=` su una variabile che sopravvive al blocco, scritto dentro un blocco con
+fronte direttamente o in una funzione o un task chiamati da lì (più severo, da misurare quanti design veri ferma).
 
 ## Durata
 
@@ -179,3 +179,8 @@ programmi mentre Verilator si compilava; dentro i "circa 10 minuti" della stima.
   `CONTROLLO.md`: dice 284-285; controllato con `grep -n`, sono 283-284, lasciato) —
   `gstack/08-revisore-esterno-prova-giro4.md`. Corretti: `qc.v` sostituito con un sotto-modulo vero, `qvf.v`
   aggiunto, varianti con `r_o = r1` misurate, tabella dichiarata non completa, frasi sistemate.
+- Giro 5: skill gstack `review` (a mano): **pulito**, 3 bassi (frase "in quattro giri ogni revisore"; `misura_q5.sh`
+  cancellava una cartella fissa e scriveva "ACCETTATO" anche con una misura fallita, successo davvero con due
+  misure lanciate insieme; piano B senza "funzione o task") — `gstack/09-review-prova-giro5.md`. Revisore esterno
+  nuovo: **pulito**, 1 basso (la stessa frase) — `gstack/10-revisore-esterno-prova-giro5.md`. Corretti: frase,
+  cartella nuova a ogni avvio ed errore esplicito con uscita diversa da 0, piano B.
