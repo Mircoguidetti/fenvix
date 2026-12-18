@@ -1,0 +1,19 @@
+# O7 secondo modo, stessa fonte; comando: bash memorie_verilog.sh $V $B/mt-mm_32.dump $B/mt-mm_32.hex (B = workloads/src/chipyard-common/bench/mt-mm, il programma del Makefile di Parendi)
+# /tmp/ext/parendi-paperspace-demo/workloads/src/rocket/BigRocket10x10CoreMeshConfig
+1. banco di prova:
+   SIZE 16384 x 8 bit x 8 corsie = 1048576 bit = 128 KiB, parole da 16 bit 65536 = 4.00 URAM; indirizzo [16:3]
+2. memorie *_ext (parti sommate), le 5 più grandi in parole da 16 bit:
+   parole larghezza profondità modulo: 8192 64 2048 cc_banks_0_ext
+   parole larghezza profondità modulo: 8192 256 512 data_arrays_0_ext
+   parole larghezza profondità modulo: 6656 832 128 cc_dir_ext
+   parole larghezza profondità modulo: 4096 128 512 data_arrays_0_0_ext
+   parole larghezza profondità modulo: 384 88 64 tag_array_ext
+3. array nei moduli *_combMem e simili, il più grande (parole da 16 bit):
+   200 parole:   reg [72:0] Memory[0:39];	// @[ListBuffer.scala:51:18]
+4. istanze di TilePRCIDomain (un core Rocket ciascuna): 97
+5. totali con la gerarchia rifatta in awk (istanze contate dal modulo di cima, memorie spezzate rimesse insieme):
+   memorie 5604, parole 1848809 (112.84 URAM insieme), memorie sotto 64 parole 4423; più il banco di prova SimRAMLoadHex
+6. programma di prova (/tmp/ext/parendi-paperspace-demo/workloads/src/chipyard-common/bench/mt-mm/mt-mm_32.dump): quanta memoria del banco può toccare (lettura statica del dump)
+   _end+0x3f = 0x80005a7f; solo l hart 0 va avanti (gli altri girano su bgeu a0,a1 verso se stessa): sì
+   pila dell hart 0: 16384 byte sopra tp = 0x80005a40; indirizzo più alto toccato al più 0x80009a40, cioè 39488 byte dall inizio (sotto 64 KiB)
+   righe del file .hex: 8192, l ultima non zero: 2368 (righe da 64 bit)

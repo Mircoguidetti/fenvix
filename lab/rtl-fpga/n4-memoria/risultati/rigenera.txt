@@ -1,0 +1,17 @@
+# Rigenerazione dei programmi della fase 2 (18/12/2026, MISURATO; comandi in ../esegui.sh)
+I FNX-IR e i programmi compilati della fase 2 non sono nel repo (stavano in /tmp di un'altra macchina): rifatti qui.
+Strumenti: installa.sh 09:30:41-09:35:37 UTC, installa-rocket.sh fino alle 09:41:43, installa-gemmini.sh fino alle 09:42:28
+(rocket-chip 052ab7b5bfc4, Gemmini 25809f78323a, CIRCT firtool-1.165.0, KaHyPar 1.3.7: le versioni fissate dagli script).
+
+Rocket a 64 core (FnxMultiProvaConfig, FNX_CORE=64):
+  FNX-IR: 1470854 operazioni (uguale a fase2/risultati/sposta-64core-cpp.txt; fase1/risultati/rocket-64core-300cicli.txt,
+  di prima di C0, ne aveva 1517711), 78173 registri e 945 memorie (uguali al file di fase 1); sha256 8c776d27000c6f7c
+  (quello vecchio era cc58e7341675cf68: il file è scritto con la mappa delle istanze, che rende unici i moduli e cambia
+  l'ordine delle righe; il numero di operazioni è lo stesso).
+  Compilazione F 8, k 256 (compilatore di oggi, spostamento di serie): VCPL 2927, uguale alla corsa salvata
+  fase2/risultati/sposta-64core-cpp.txt (VCPL 2927, per FPGA [2580, 2583, 2550, 2927, 2657, 2612, 2734, 2521]); 1546 s.
+Gemmini 16×16 + Rocket (gen-serie):
+  FNX-IR: 123145 operazioni, 13030 registri, 161 memorie (uguali a gemmini/risultati/compilatore-corsa.txt riga 3,
+  che non scrive lo sha); sha256 028ab908a756c89e.
+  Compilazione F 1, k 80: VCPL 3969, 217064 parole di programma in tutto, core più pieno 2951 parole: uguale a
+  gemmini/risultati/compilatore-corsa.txt (serie 80: vcpl 3969, istruzioni 217064, parole_max 2951); 44 s.
