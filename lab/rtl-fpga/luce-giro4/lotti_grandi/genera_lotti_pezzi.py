@@ -5,8 +5,10 @@ Differenza dal giro 3: i nodi sono divisi in pezzi di `--pezzo` nodi nell'ordine
 usa solo valori già definiti, `fnx.py`). Dentro un pezzo i nodi sono variabili locali come nel giro 3; un nodo letto
 da un pezzo successivo, o che serve dopo eval (uscite, valori futuri, scritture di memoria), si salva in T alla fine
 del suo pezzo. Ogni pezzo è una funzione `eval_J` in un file .cpp suo (si compilano in parallelo); `eval` le chiama in
-ordine. Il fronte è lo stesso del giro 3, spezzato in funzioni da 20.000 righe. La semantica delle operazioni è quella
-del giro 3 (stesse funzioni `op`), controllata da `luce-giro3/lotti/prova_lotti.py` e qui da `prova_pezzi.py`.
+ordine. Il fronte è quello del giro 3 con le scritture delle memorie messe prima della copia dei registri, spezzato in
+funzioni da circa 20.000 righe. Le operazioni sono quelle del giro 3, più le operazioni larghe (65-127 bit) e lo
+shrs oltre 127 bit; prove contro l'interprete: `prova_larghe.py` (operazioni larghe, anche con eval in pezzi piccoli e
+poche uscite) e `prova_giro3_con_pezzi.py` (le prove casuali del giro 3 con questo generatore).
 
 Uso: python3 -I genera_lotti_pezzi.py CHIP.fnx CARTELLA [--pezzo 4000]
   -> CARTELLA/lotti.h, CARTELLA/pezzo_J.cpp, CARTELLA/fronte_J.cpp, CARTELLA/modello.mappa
@@ -110,17 +112,30 @@ class GeneratorePezzi(G3.Generatore):
         self.emetti(f'  {self.p(i, 0)}[l] = (uint64_t)r_;' + (f' {self.p(i, 1)}[l] = (uint64_t)(r_ >> 64);'
                                                               if w > 64 else '') + ' }')
 
+    PEZZO_PROVA = None      # per le prove: eval in pezzi di questa misura, ognuno in un blocco { } suo
+
     def genera(self):
-        """eval intero in un pezzo solo (lo usa genera_file del giro 3 e la prova): stessa strada dei pezzi."""
-        return self.pezzi(len(self.f.nodi) + 1)[0]
+        """eval per genera_file del giro 3 e per le prove: stessa strada dei pezzi. Con PEZZO_PROVA i pezzi stanno in
+        blocchi { } separati, così un valore letto da un altro pezzo deve passare da T come nei file dei pezzi."""
+        if not self.PEZZO_PROVA:
+            return self.pezzi(len(self.f.nodi) + 1)[0]
+        out = []
+        for corpo in self.pezzi(self.PEZZO_PROVA):
+            out += ['{'] + corpo + ['}']
+        return out
+
+    def _scritture(self):
+        """le scritture delle memorie; durante genera_file sono tolte da f.mems e messe da parte in f._scritture_vere"""
+        vere = getattr(self.f, '_scritture_vere', None)
+        return vere if vere is not None else {mid: md['scritture'] for mid, md in self.f.mems.items()}
 
     def pezzi(self, n):
         f = self.f
         ordine = list(f.nodi)
         pos = {i: j // n for j, i in enumerate(ordine)}
         dopo = {v for _n, v in f.uscite} | {d['next'] for d in f.regs.values()}
-        for md in f.mems.values():
-            for en, ind, dato in md['scritture']:
+        for scritture in self._scritture().values():
+            for en, ind, dato in scritture:
                 dopo |= {en, ind, dato}
         letto_fuori = set()
         for i, (_nome, _w, args, _interi) in f.nodi.items():
@@ -154,11 +169,13 @@ def genera_file(f, sorgente):
     scritture = {mid: list(md['scritture']) for mid, md in f.mems.items()}
     for md in f.mems.values():
         md['scritture'] = []
+    f._scritture_vere = scritture           # pezzi() salva in T anche en/indirizzo/dato delle scritture
     try:
         testo, g = _G3_GENERA_FILE(f, sorgente)
     finally:
         for mid, md in f.mems.items():
             md['scritture'] = scritture[mid]
+        del f._scritture_vere
     fr = []
     for mid, md in f.mems.items():
         nwm = G3.nparole(md['larghezza'])

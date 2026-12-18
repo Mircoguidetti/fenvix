@@ -1,1 +1,3 @@
-FPGA 0: VCPL 1626, nodi 55937, limite oggi 1533 (cammino 1533, carico 532); con la corsia: {'veloci': 1858, 'cammino': 831, 'carico': 536, 'corsia': 315, 'limite': 831}; guadagno sul limite 1.84
+# 2026-12-18T16:02:10+00:00 /tmp/br1/dt.fnx k 128 Lf 4 salto 4
+controllo ok: cammino 1533, carico 532, core 1586 come limite_calendario
+FPGA 0: VCPL 1626, nodi 55937, limite oggi 1586 (cammino 1533, carico 532, core 1586); con la corsia: {'veloci': 1799, 'cammino': 833, 'carico': 536, 'core': 1054, 'corsia': 304, 'limite': 1054}; guadagno sul limite 1.50

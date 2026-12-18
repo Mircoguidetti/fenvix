@@ -12,624 +12,712 @@
   {
    "vcpl": 1656,
    "nodi": 29930,
-   "limite_oggi": 1471,
+   "limite_oggi": 1534,
    "migliore": {
-    "veloci": 2248,
-    "cammino": 591,
+    "veloci": 2232,
+    "cammino": 593,
     "carico": 591,
-    "corsia": 373,
-    "limite": 591
+    "core": 807,
+    "corsia": 371,
+    "limite": 807
    },
-   "guadagno_limite": 2.489,
+   "guadagno_limite": 1.901,
    "passi": [
     {
      "veloci": 0,
      "cammino": 1471,
      "carico": 583,
+     "core": 1534,
      "corsia": 0,
-     "limite": 1471
+     "limite": 1534
     },
     {
      "veloci": 85,
      "cammino": 1353,
      "carico": 583,
+     "core": 1534,
      "corsia": 17,
-     "limite": 1353
+     "limite": 1534
     },
     {
      "veloci": 165,
      "cammino": 1093,
      "carico": 583,
+     "core": 1292,
      "corsia": 32,
-     "limite": 1093
+     "limite": 1292
     },
     {
      "veloci": 219,
      "cammino": 1079,
      "carico": 583,
+     "core": 1217,
      "corsia": 41,
-     "limite": 1079
+     "limite": 1217
     },
     {
      "veloci": 263,
      "cammino": 1061,
      "carico": 583,
+     "core": 1217,
      "corsia": 48,
-     "limite": 1061
+     "limite": 1217
     },
     {
      "veloci": 325,
      "cammino": 1011,
      "carico": 583,
+     "core": 1217,
      "corsia": 59,
-     "limite": 1011
+     "limite": 1217
     },
     {
      "veloci": 379,
      "cammino": 996,
      "carico": 583,
+     "core": 1217,
      "corsia": 69,
-     "limite": 996
+     "limite": 1217
     },
     {
      "veloci": 425,
      "cammino": 968,
      "carico": 583,
+     "core": 1168,
      "corsia": 76,
-     "limite": 968
+     "limite": 1168
     },
     {
      "veloci": 477,
      "cammino": 912,
      "carico": 583,
+     "core": 1051,
      "corsia": 85,
-     "limite": 912
+     "limite": 1051
     },
     {
      "veloci": 509,
      "cammino": 904,
      "carico": 583,
+     "core": 1051,
      "corsia": 90,
-     "limite": 904
+     "limite": 1051
     },
     {
      "veloci": 565,
      "cammino": 893,
      "carico": 583,
+     "core": 1051,
      "corsia": 100,
-     "limite": 893
+     "limite": 1051
     },
     {
      "veloci": 618,
      "cammino": 878,
      "carico": 583,
+     "core": 1051,
      "corsia": 110,
-     "limite": 878
+     "limite": 1051
     },
     {
      "veloci": 655,
      "cammino": 876,
      "carico": 583,
+     "core": 1034,
      "corsia": 115,
-     "limite": 876
+     "limite": 1034
     },
     {
      "veloci": 692,
      "cammino": 869,
      "carico": 583,
+     "core": 1034,
      "corsia": 122,
-     "limite": 869
+     "limite": 1034
     },
     {
      "veloci": 732,
      "cammino": 847,
      "carico": 583,
+     "core": 1034,
      "corsia": 128,
-     "limite": 847
+     "limite": 1034
     },
     {
      "veloci": 770,
      "cammino": 847,
      "carico": 583,
+     "core": 1015,
      "corsia": 134,
-     "limite": 847
+     "limite": 1015
     },
     {
      "veloci": 795,
      "cammino": 838,
      "carico": 583,
+     "core": 1015,
      "corsia": 137,
-     "limite": 838
+     "limite": 1015
     },
     {
      "veloci": 840,
      "cammino": 829,
      "carico": 583,
+     "core": 1015,
      "corsia": 145,
-     "limite": 829
+     "limite": 1015
     },
     {
      "veloci": 893,
      "cammino": 824,
      "carico": 583,
+     "core": 1015,
      "corsia": 154,
-     "limite": 824
+     "limite": 1015
     },
     {
      "veloci": 920,
      "cammino": 808,
      "carico": 583,
+     "core": 988,
      "corsia": 158,
-     "limite": 808
+     "limite": 988
     },
     {
      "veloci": 964,
      "cammino": 808,
      "carico": 583,
+     "core": 988,
      "corsia": 165,
-     "limite": 808
+     "limite": 988
     },
     {
      "veloci": 985,
      "cammino": 800,
      "carico": 583,
+     "core": 988,
      "corsia": 168,
-     "limite": 800
+     "limite": 988
     },
     {
      "veloci": 1028,
      "cammino": 782,
      "carico": 583,
+     "core": 988,
      "corsia": 177,
-     "limite": 782
+     "limite": 988
     },
     {
      "veloci": 1056,
      "cammino": 781,
      "carico": 583,
+     "core": 932,
      "corsia": 180,
-     "limite": 781
+     "limite": 932
     },
     {
      "veloci": 1087,
      "cammino": 779,
      "carico": 583,
+     "core": 932,
      "corsia": 185,
-     "limite": 779
+     "limite": 932
     },
     {
      "veloci": 1117,
      "cammino": 765,
      "carico": 583,
+     "core": 932,
      "corsia": 189,
-     "limite": 765
+     "limite": 932
     },
     {
      "veloci": 1149,
      "cammino": 760,
      "carico": 583,
+     "core": 932,
      "corsia": 193,
-     "limite": 760
+     "limite": 932
     },
     {
      "veloci": 1167,
      "cammino": 729,
      "carico": 583,
+     "core": 932,
      "corsia": 195,
-     "limite": 729
+     "limite": 932
     },
     {
      "veloci": 1214,
      "cammino": 728,
      "carico": 583,
+     "core": 923,
      "corsia": 203,
-     "limite": 728
+     "limite": 923
     },
     {
      "veloci": 1229,
      "cammino": 713,
      "carico": 583,
+     "core": 923,
      "corsia": 205,
-     "limite": 713
+     "limite": 923
     },
     {
      "veloci": 1271,
      "cammino": 707,
      "carico": 583,
+     "core": 923,
      "corsia": 211,
-     "limite": 707
+     "limite": 923
     },
     {
      "veloci": 1306,
      "cammino": 702,
      "carico": 583,
+     "core": 923,
      "corsia": 217,
-     "limite": 702
+     "limite": 923
     },
     {
      "veloci": 1325,
      "cammino": 702,
      "carico": 583,
+     "core": 901,
      "corsia": 220,
-     "limite": 702
+     "limite": 901
     },
     {
      "veloci": 1350,
      "cammino": 699,
      "carico": 583,
+     "core": 901,
      "corsia": 224,
-     "limite": 699
+     "limite": 901
     },
     {
      "veloci": 1376,
      "cammino": 699,
      "carico": 583,
+     "core": 901,
      "corsia": 227,
-     "limite": 699
+     "limite": 901
     },
     {
      "veloci": 1393,
      "cammino": 688,
      "carico": 583,
+     "core": 901,
      "corsia": 229,
-     "limite": 688
+     "limite": 901
     },
     {
      "veloci": 1412,
      "cammino": 686,
      "carico": 583,
+     "core": 901,
      "corsia": 232,
-     "limite": 686
+     "limite": 901
     },
     {
      "veloci": 1429,
      "cammino": 685,
      "carico": 583,
+     "core": 901,
      "corsia": 235,
-     "limite": 685
+     "limite": 901
     },
     {
      "veloci": 1443,
      "cammino": 678,
      "carico": 583,
+     "core": 897,
      "corsia": 236,
-     "limite": 678
+     "limite": 897
     },
     {
      "veloci": 1461,
      "cammino": 671,
      "carico": 583,
+     "core": 887,
      "corsia": 239,
-     "limite": 671
+     "limite": 887
     },
     {
      "veloci": 1505,
      "cammino": 671,
      "carico": 583,
+     "core": 887,
      "corsia": 246,
-     "limite": 671
+     "limite": 887
     },
     {
      "veloci": 1546,
      "cammino": 669,
      "carico": 583,
+     "core": 887,
      "corsia": 253,
-     "limite": 669
+     "limite": 887
     },
     {
      "veloci": 1567,
      "cammino": 668,
      "carico": 583,
+     "core": 877,
      "corsia": 257,
-     "limite": 668
+     "limite": 877
     },
     {
      "veloci": 1584,
      "cammino": 666,
      "carico": 583,
+     "core": 877,
      "corsia": 260,
-     "limite": 666
+     "limite": 877
     },
     {
      "veloci": 1599,
      "cammino": 662,
      "carico": 583,
+     "core": 877,
      "corsia": 262,
-     "limite": 662
+     "limite": 877
     },
     {
      "veloci": 1614,
      "cammino": 659,
      "carico": 583,
+     "core": 877,
      "corsia": 264,
-     "limite": 659
+     "limite": 877
     },
     {
      "veloci": 1653,
      "cammino": 654,
      "carico": 583,
+     "core": 877,
      "corsia": 271,
-     "limite": 654
+     "limite": 877
     },
     {
      "veloci": 1670,
      "cammino": 654,
      "carico": 583,
+     "core": 871,
      "corsia": 274,
-     "limite": 654
+     "limite": 871
     },
     {
      "veloci": 1678,
      "cammino": 652,
      "carico": 583,
+     "core": 871,
      "corsia": 275,
-     "limite": 652
+     "limite": 871
     },
     {
      "veloci": 1695,
      "cammino": 651,
      "carico": 583,
+     "core": 860,
      "corsia": 278,
-     "limite": 651
+     "limite": 860
     },
     {
      "veloci": 1716,
      "cammino": 643,
      "carico": 583,
+     "core": 860,
      "corsia": 281,
-     "limite": 643
+     "limite": 860
     },
     {
      "veloci": 1733,
      "cammino": 642,
      "carico": 583,
+     "core": 860,
      "corsia": 284,
-     "limite": 642
+     "limite": 860
     },
     {
      "veloci": 1747,
      "cammino": 632,
      "carico": 583,
+     "core": 849,
      "corsia": 287,
-     "limite": 632
+     "limite": 849
     },
     {
      "veloci": 1786,
      "cammino": 631,
      "carico": 583,
+     "core": 849,
      "corsia": 293,
-     "limite": 631
+     "limite": 849
     },
     {
      "veloci": 1803,
      "cammino": 630,
      "carico": 583,
+     "core": 849,
      "corsia": 296,
-     "limite": 630
+     "limite": 849
     },
     {
      "veloci": 1815,
      "cammino": 629,
      "carico": 583,
+     "core": 846,
      "corsia": 298,
-     "limite": 629
+     "limite": 846
     },
     {
      "veloci": 1846,
      "cammino": 628,
      "carico": 583,
+     "core": 846,
      "corsia": 302,
-     "limite": 628
+     "limite": 846
     },
     {
      "veloci": 1862,
      "cammino": 628,
      "carico": 585,
+     "core": 846,
      "corsia": 305,
-     "limite": 628
+     "limite": 846
     },
     {
      "veloci": 1878,
      "cammino": 627,
      "carico": 585,
+     "core": 846,
      "corsia": 308,
-     "limite": 627
+     "limite": 846
     },
     {
      "veloci": 1894,
      "cammino": 626,
      "carico": 586,
+     "core": 846,
      "corsia": 312,
-     "limite": 626
+     "limite": 846
     },
     {
      "veloci": 1910,
      "cammino": 626,
      "carico": 588,
+     "core": 846,
      "corsia": 315,
-     "limite": 626
+     "limite": 846
     },
     {
      "veloci": 1926,
      "cammino": 625,
      "carico": 590,
+     "core": 846,
      "corsia": 318,
-     "limite": 625
+     "limite": 846
     },
     {
      "veloci": 1940,
      "cammino": 624,
      "carico": 590,
+     "core": 846,
      "corsia": 321,
-     "limite": 624
+     "limite": 846
     },
     {
      "veloci": 1954,
      "cammino": 623,
      "carico": 590,
+     "core": 835,
      "corsia": 323,
-     "limite": 623
+     "limite": 835
     },
     {
      "veloci": 1959,
      "cammino": 623,
      "carico": 590,
+     "core": 835,
      "corsia": 324,
-     "limite": 623
+     "limite": 835
     },
     {
      "veloci": 1997,
      "cammino": 620,
      "carico": 590,
+     "core": 835,
      "corsia": 331,
-     "limite": 620
+     "limite": 835
     },
     {
      "veloci": 2020,
      "cammino": 620,
      "carico": 590,
+     "core": 835,
      "corsia": 335,
-     "limite": 620
+     "limite": 835
     },
     {
      "veloci": 2045,
      "cammino": 620,
      "carico": 590,
+     "core": 835,
      "corsia": 339,
-     "limite": 620
+     "limite": 835
     },
     {
      "veloci": 2050,
      "cammino": 620,
      "carico": 590,
+     "core": 835,
      "corsia": 339,
-     "limite": 620
+     "limite": 835
     },
     {
      "veloci": 2055,
      "cammino": 620,
      "carico": 590,
+     "core": 835,
      "corsia": 340,
-     "limite": 620
+     "limite": 835
     },
     {
      "veloci": 2060,
      "cammino": 619,
      "carico": 590,
+     "core": 835,
      "corsia": 341,
-     "limite": 619
+     "limite": 835
     },
     {
      "veloci": 2066,
      "cammino": 618,
      "carico": 590,
+     "core": 835,
      "corsia": 342,
-     "limite": 618
+     "limite": 835
     },
     {
      "veloci": 2080,
      "cammino": 617,
      "carico": 590,
+     "core": 834,
      "corsia": 345,
-     "limite": 617
+     "limite": 834
     },
     {
      "veloci": 2091,
      "cammino": 613,
      "carico": 590,
+     "core": 834,
      "corsia": 346,
-     "limite": 613
+     "limite": 834
     },
     {
      "veloci": 2109,
      "cammino": 613,
      "carico": 590,
+     "core": 829,
      "corsia": 350,
-     "limite": 613
+     "limite": 829
     },
     {
      "veloci": 2114,
      "cammino": 608,
      "carico": 590,
+     "core": 829,
      "corsia": 350,
-     "limite": 608
+     "limite": 829
     },
     {
      "veloci": 2130,
      "cammino": 608,
      "carico": 591,
+     "core": 829,
      "corsia": 354,
-     "limite": 608
+     "limite": 829
     },
     {
      "veloci": 2146,
      "cammino": 606,
      "carico": 591,
+     "core": 829,
      "corsia": 357,
-     "limite": 606
+     "limite": 829
     },
     {
      "veloci": 2156,
      "cammino": 606,
      "carico": 591,
+     "core": 826,
      "corsia": 359,
-     "limite": 606
+     "limite": 826
     },
     {
      "veloci": 2169,
      "cammino": 602,
      "carico": 591,
+     "core": 822,
      "corsia": 361,
-     "limite": 602
+     "limite": 822
     },
     {
      "veloci": 2179,
      "cammino": 601,
      "carico": 591,
+     "core": 820,
      "corsia": 363,
-     "limite": 601
+     "limite": 820
     },
     {
      "veloci": 2187,
      "cammino": 600,
      "carico": 591,
+     "core": 820,
      "corsia": 364,
-     "limite": 600
+     "limite": 820
     },
     {
      "veloci": 2198,
      "cammino": 600,
      "carico": 591,
+     "core": 817,
      "corsia": 366,
-     "limite": 600
+     "limite": 817
     },
     {
      "veloci": 2209,
      "cammino": 597,
      "carico": 591,
+     "core": 815,
      "corsia": 368,
-     "limite": 597
+     "limite": 815
     },
     {
      "veloci": 2220,
      "cammino": 596,
      "carico": 591,
+     "core": 808,
      "corsia": 369,
-     "limite": 596
+     "limite": 808
     },
     {
      "veloci": 2232,
      "cammino": 593,
      "carico": 591,
+     "core": 807,
      "corsia": 371,
-     "limite": 593
+     "limite": 807
     },
     {
      "veloci": 2248,
      "cammino": 591,
      "carico": 591,
+     "core": 807,
      "corsia": 373,
-     "limite": 591
+     "limite": 807
     }
    ]
   }

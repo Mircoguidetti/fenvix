@@ -16,7 +16,7 @@ git -C $DEMO checkout -q 46cb8a77c078a2ff19369894f2f8b80c55cd0037
 mkdir -p $OUT/src && rm -f $OUT/src/*
 cp $DEMO/workloads/src/rocket/$CFG/*.sv $OUT/src/
 cp $DEMO/workloads/src/rocket/$CFG/*top.mems.v $OUT/src/
-n=$(grep -l "posedge clock or posedge reset" $OUT/src/* | wc -l)
+n=$( (grep -l "posedge clock or posedge reset" $OUT/src/* || true) | wc -l)   # 0 file: grep esce con 1
 sed -i 's/always @(posedge clock or posedge reset)/always @(posedge clock)/' $OUT/src/*
 echo "file con reset asincrono resi sincroni: $n" > $OUT/prepara.txt
 python3 -I $QUI/involucro.py $OUT/src/DigitalTop.sv > $OUT/src/fnx_top.sv

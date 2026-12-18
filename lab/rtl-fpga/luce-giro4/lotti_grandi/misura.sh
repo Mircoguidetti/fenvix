@@ -1,6 +1,7 @@
 #!/bin/bash
 # Luce giro 4, idea 1 sui chip grandi: 5 corse alternate, processo fissato sul core 2, Verilator (1 test) contro i
-# lotti (B = 4, 8, 16 se costruiti; 16 corsie). Stesso numero di cicli dopo il reset per tutti.
+# lotti (B = 4, 8, 16 se costruiti; 16 corsie). I cicli di Verilator e dei lotti si danno a parte (CICLI_VL, CICLI_LOTTI):
+# si confrontano i cicli al secondo, non i tempi.
 # Uso: bash misura.sh NOME VERILATOR CARTELLA_LOTTI CICLI_VL CICLI_LOTTI USCITA
 set -euo pipefail
 [ $# -eq 6 ] || { echo "uso: bash misura.sh NOME VERILATOR CARTELLA_LOTTI CICLI_VL CICLI_LOTTI USCITA" >&2; exit 1; }

@@ -27,4 +27,29 @@ for f in sorted(glob.glob(os.path.join(QUI, 'corsia', 'risultati', '*.json'))):
         m = x['migliore']
         print(f'{os.path.basename(f)}: k {d["k"]}, Lf {d["Lf"]}, salto {d["salto"]}, FPGA {i}: VCPL oggi {x["vcpl"]}, '
               f'limite oggi {x["limite_oggi"]} -> {m["limite"]} (veloci {m["veloci"]}, cammino {m["cammino"]}, '
-              f'carico {m["carico"]}, corsia {m["corsia"]}); guadagno sul limite {x["guadagno_limite"]}')
+              f'carico {m["carico"]}, core {m.get("core")}, corsia {m["corsia"]}); guadagno sul limite '
+              f'{x["guadagno_limite"]}')
+
+# Stima prudente della corsia: con latenze corte il calendario vero sta sopra il suo limite più che con L 14 (E1, stesso
+# chip e stesso k, L 2 e L 4: VCPL / max(cammino, carico, core)). VCPL di oggi / (limite con la corsia x quel rapporto).
+LATENZA = {'sr1': 'L_srocket1', 'br1': 'L_brocket1', 'br6': 'L_brocket6', 'm16': 'L_multi16'}
+print()
+print('# E2 prudente: VCPL oggi / (limite con la corsia x distacco del calendario vero dal limite in E1, L 2 e 4)')
+for f in sorted(glob.glob(os.path.join(QUI, 'corsia', 'risultati', '*.json'))):
+    d = json.load(open(f))
+    sigla = os.path.basename(f).split('_')[0]
+    if sigla not in LATENZA:
+        print(f'{os.path.basename(f)}: nessuna misura E1 per questo chip, stima prudente non fatta')
+        continue
+    e1 = json.load(open(os.path.join(QUI, 'latenza', 'risultati', LATENZA[sigla] + '.json')))
+    distacchi = [r['vcpl'] / max(r['fpga_cammino'], r['fpga_carico'], r['fpga_core'])
+                 for r in e1 if r['k'] == d['k'] and r['L'] in (2, 4)]
+    if not distacchi:
+        print(f'{os.path.basename(f)}: nessuna misura E1 a k {d["k"]}, stima prudente non fatta')
+        continue
+    x = d['fpga'][0]
+    lim = x['migliore']['limite']
+    lo, hi = x['vcpl'] / (lim * max(distacchi)), x['vcpl'] / (lim * min(distacchi))
+    print(f'{os.path.basename(f)}: VCPL oggi {x["vcpl"]}, limite con la corsia {lim}, distacco E1 '
+          f'{min(distacchi):.2f}-{max(distacchi):.2f} -> guadagno prudente {lo:.2f}-{hi:.2f} '
+          f'(massimo, sul limite: {x["guadagno_limite"]})')

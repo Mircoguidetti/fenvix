@@ -1,6 +1,6 @@
 // Luce giro 4: banco dei lotti per un chip con soli ingressi clock e reset (FnxRocketTop di Rocket 64 core e di
 // Gemmini). Corsia l: reset alto per 8 + (l % 4) cicli, poi CICLI cicli. Fuori dal tempo misurato: impronta FNV-1a
-// di tutti i registri e di tutte le memorie di ogni corsia, e (con DUMP) i registri di una corsia in un file di testo
+// di tutti i registri di ogni corsia (le memorie no), e (con DUMP) i registri di una corsia in un file di testo
 // "nome parola valore" per il confronto con l'interprete della fase 1.
 // Uso: banco CICLI NC MAPPA [DUMP_CORSIA FILE]
 #include "lotti.h"

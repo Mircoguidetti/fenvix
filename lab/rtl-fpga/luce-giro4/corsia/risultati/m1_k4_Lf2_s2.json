@@ -12,13 +12,14 @@
   {
    "vcpl": 620,
    "nodi": 2153,
-   "limite_oggi": 558,
+   "limite_oggi": 601,
    "migliore": {
     "veloci": 0,
     "cammino": 540,
     "carico": 558,
+    "core": 601,
     "corsia": 0,
-    "limite": 558
+    "limite": 601
    },
    "guadagno_limite": 1.0,
    "passi": [
@@ -26,8 +27,9 @@
      "veloci": 0,
      "cammino": 540,
      "carico": 558,
+     "core": 601,
      "corsia": 0,
-     "limite": 558
+     "limite": 601
     }
    ]
   }

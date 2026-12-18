@@ -1,1 +1,3 @@
-FPGA 0: VCPL 658, nodi 2374, limite oggi 654 (cammino 654, carico 178); con la corsia: {'veloci': 378, 'cammino': 292, 'carico': 181, 'corsia': 66, 'limite': 292}; guadagno sul limite 2.24
+# 2026-12-18T16:04:57+00:00 /tmp/multi1/multi.fnx k 16 Lf 2 salto 2
+controllo ok: cammino 654, carico 178, core 657 come limite_calendario
+FPGA 0: VCPL 658, nodi 2374, limite oggi 657 (cammino 654, carico 178, core 657); con la corsia: {'veloci': 378, 'cammino': 292, 'carico': 181, 'core': 297, 'corsia': 66, 'limite': 297}; guadagno sul limite 2.21

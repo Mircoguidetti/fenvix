@@ -5,7 +5,9 @@ metà valori limite, confronto di ogni nodo a ogni ciclo con l'interprete della 
 - il FNX-IR casuale ha soprattutto mul, add, sub, divu, divs, modu, mods, shrs e confronti con o senza segno a
   65, 66, 70, 96, 127 bit (più valori stretti mescolati);
 - il generatore è quello del giro 4 (classe GeneratorePezzi), con le stesse operazioni del giro 3 per il resto.
-Uso: python3 -I prova_larghe.py SEME_DA SEME_A
+Opzione --pezzi N: eval in pezzi di N nodi (blocchi { } separati) e uscite solo sui registri e su pochi nodi, così
+si provano anche i valori salvati in T fra un pezzo e l'altro e gli operandi delle scritture che non sono uscite.
+Uso: python3 -I prova_larghe.py SEME_DA SEME_A [--pezzi N]
 """
 import os
 import random
@@ -72,15 +74,25 @@ def build(seed, nops=60, allow=None):
     f.prossimo(r2, R.choice([v for v in nodes if W[v] == 3] or [f.op('extract', 3, [r], [R.randint(0, 63)])]))
     f.scrivi(mem, r1, r2, r)                  # scrittura con en, indirizzo e dato presi da registri
     f.scrivi(mem, R.choice(uno), r2, R.choice([v for v in nodes if W[v] == 66] or [r]))
-    for v in list(f.nodi) + [r, r1, r2]:
-        f.uscita(f'o{v}', v)
+    if POCHE_USCITE:
+        for v in [r, r1, r2] + R.sample(nodes, min(3, len(nodes))):
+            f.uscita(f'o{v}', v)
+    else:
+        for v in list(f.nodi) + [r, r1, r2]:
+            f.uscita(f'o{v}', v)
     return f
+
+
+POCHE_USCITE = False
 
 
 PL.build = build
 
 if __name__ == '__main__':
     a, b = int(sys.argv[1]), int(sys.argv[2])
+    if '--pezzi' in sys.argv:
+        GP.GeneratorePezzi.PEZZO_PROVA = int(sys.argv[sys.argv.index('--pezzi') + 1])
+        POCHE_USCITE = True
     tot = {'ok': 0, 'BAD': 0, 'skip': 0}
     for s in range(a, b):
         st, info = PL.run(s)

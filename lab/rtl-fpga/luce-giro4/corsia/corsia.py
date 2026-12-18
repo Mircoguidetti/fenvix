@@ -10,15 +10,21 @@ i nodi di calcolo di quel cammino e li mette nella corsia veloce; ogni arco fra 
 `--salto` cicli in più (rete fino alla corsia) e un invio (un posto di emissione) al core che produce il valore,
 una volta per valore. Si ferma quando il cammino non scende più sotto il limite di carico.
 
-Limite stimato del VCPL dopo il passo = max(cammino del modello, carico dei core normali, nodi veloci / nf + Lf).
-Il VCPL di oggi si confronta con il suo limite (stesse tre voci a S vuoto): il rapporto fra i due limiti è il
-guadagno STIMATO (il calendario vero oggi sta fra 1,00 e 1,11 sopra il suo limite: `fase2/risultati/limite-calendario.txt`).
+Limite stimato del VCPL dopo il passo = max(cammino del modello, carico dei core normali, limite `core` dei core
+normali, (nodi veloci + invii veloci) / nf - 1 + Lf). Il limite `core` è quello di `fase2/analisi/limite_calendario.py`
+(regola di Jackson, un nodo per ciclo per core, teste e code dal grafo), calcolato con le latenze del modello (L, Lf,
+salto). A zero nodi veloci ridà il limite `core` di `limite_calendario.py` (controllato: `--controllo`).
+È un LIMITE, cioè ottimista per la corsia: non conta la rete del toro, non mette "un nodo per ciclo" sui core veloci
+e conta Lf anche fra due nodi veloci su core veloci diversi. Il rapporto limite di oggi / limite dopo è quindi un
+guadagno MASSIMO (STIMATO); il calendario vero con latenze corte sta più sopra il suo limite che con L 14 (prova E1:
+`risultati/tabelle.txt`), quindi il guadagno vero può essere più basso.
 
 Uso: venv/python corsia.py CHIP.fnx F K USCITA.json [--Lf 2] [--nf 8] [--salto 2]
 """
 import argparse
 import collections
 import hashlib
+import heapq
 import json
 import os
 import sys
@@ -80,6 +86,52 @@ def cammino(nodi, ordine, veloce, L, Lf, salto):
     return fine, via
 
 
+def jackson(per_core):
+    """come limite_calendario.limiti: minimo esatto di max(t + coda) per ogni core da solo, un nodo per ciclo"""
+    migliore = 0
+    for v in per_core.values():
+        v.sort()
+        h, i, t, fine = [], 0, 0, 0
+        while i < len(v) or h:
+            if not h and v[i][0] > t:
+                t = v[i][0]
+            while i < len(v) and v[i][0] <= t:
+                heapq.heappush(h, -v[i][1])
+                i += 1
+            q = -heapq.heappop(h)
+            fine = max(fine, t + q)
+            t += 1
+        migliore = max(migliore, fine)
+    return migliore
+
+
+def limite_core(nodi, ordine, veloce, L, Lf, salto):
+    """limite `core` dei core normali con le latenze del modello (teste e code dal grafo, come limite_calendario)"""
+    def lat(z):
+        return Lf if z.n in veloce else L
+
+    def contributo(z, s, c):
+        if c >= durata(z, L):
+            c = c - L + lat(z)
+            if (z.n in veloce) != (s.n in veloce):
+                c += salto
+        return c
+    testa = [0] * len(nodi)
+    for z in ordine:
+        for s, c in z.succ:
+            stesso = s.core == z.core and z.n not in veloce and s.n not in veloce
+            testa[s.n] = max(testa[s.n], testa[z.n] + contributo(z, s, c), testa[z.n] + 1 if stesso else 0)
+    coda = [0] * len(nodi)
+    for z in reversed(ordine):
+        propria = durata(z, L) if z.tipo in ('invio', 'copia') else lat(z)
+        coda[z.n] = max([propria] + [contributo(z, s, c) + coda[s.n] for s, c in z.succ])
+    per_core = collections.defaultdict(list)
+    for z in nodi:
+        if z.n not in veloce:
+            per_core[z.core].append((testa[z.n], coda[z.n]))
+    return jackson(per_core)
+
+
 def analizza(nodi, L, Lf, nf, salto, passi=400):
     ordine = ordine_topologico(nodi)
     per_core = collections.Counter(z.core for z in nodi)
@@ -99,10 +151,11 @@ def analizza(nodi, L, Lf, nf, salto, passi=400):
                     resto[z.core] += 1
         carico = max(resto.values()) - 1 + L
         corsia = (-(-(len(veloce) + invii_veloci) // nf) - 1 + Lf) if veloce else 0
-        righe.append(dict(veloci=len(veloce), cammino=c, carico=carico, corsia=corsia,
-                          limite=max(c, carico, corsia)))
+        core = limite_core(nodi, ordine, veloce, L, Lf, salto)
+        righe.append(dict(veloci=len(veloce), cammino=c, carico=carico, core=core, corsia=corsia,
+                          limite=max(c, carico, core, corsia)))
         nuovi = [z.n for z in via if z.tipo not in CALCOLO_NO and z.n not in veloce]
-        if not nuovi or c <= carico:
+        if not nuovi or c <= carico:          # spostare la catena abbassa anche le code, quindi il limite `core`
             break
         veloce.update(nuovi)
     return righe, max(per_core.values()) - 1 + L
@@ -118,6 +171,7 @@ def main():
     a.add_argument('--Lf', type=int, default=2)
     a.add_argument('--nf', type=int, default=8)
     a.add_argument('--salto', type=int, default=2)
+    a.add_argument('--controllo', action='store_true', help='confronta il limite a zero nodi veloci con limite_calendario')
     x = a.parse_args()
     testo = open(x.fnx).read()
     sha = hashlib.sha256(testo.encode()).hexdigest()[:16]
@@ -126,8 +180,15 @@ def main():
     originale = calendario._registri
 
     def avvolta(P, W):
-        catturati.append((P.vcpl, len(P.nodi), analizza(P.nodi, x.L, x.Lf, x.nf, x.salto)))
-        return originale(P, W)
+        r = originale(P, W)             # prima il calendario vero (calcola le prio usate dal controllo)
+        a = analizza(P.nodi, x.L, x.Lf, x.nf, x.salto)
+        if x.controllo:
+            import limite_calendario as LC
+            cam, car, cor, _q = LC.limiti(P.nodi, x.L)
+            assert (a[0][0]['cammino'], a[0][0]['carico'], a[0][0]['core']) == (cam, car, cor), (a[0][0], cam, car, cor)
+            print(f'controllo ok: cammino {cam}, carico {car}, core {cor} come limite_calendario')
+        catturati.append((P.vcpl, len(P.nodi), a))
+        return r
     calendario._registri = avvolta
     _d, _p, info = compila_fpga.compila_fpga(f, x.F, k=x.k, L=x.L, catene=True, sposta=False)
     calendario._registri = originale
@@ -139,7 +200,7 @@ def main():
         out['fpga'].append(dict(vcpl=v, nodi=len(nodi), limite_oggi=r0['limite'], migliore=rf,
                                 guadagno_limite=round(r0['limite'] / rf['limite'], 3), passi=righe))
         print(f'FPGA {i}: VCPL {v}, nodi {len(nodi)}, limite oggi {r0["limite"]} (cammino {r0["cammino"]}, '
-              f'carico {r0["carico"]}); con la corsia: {rf}; guadagno sul limite {r0["limite"] / rf["limite"]:.2f}')
+              f'carico {r0["carico"]}, core {r0["core"]}); con la corsia: {rf}; guadagno sul limite {r0["limite"] / rf["limite"]:.2f}')
     json.dump(out, open(x.uscita, 'w'), indent=1)
 
 
