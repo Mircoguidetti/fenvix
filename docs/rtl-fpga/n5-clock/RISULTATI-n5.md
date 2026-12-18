@@ -25,6 +25,11 @@ Verificato (MISURATO, programmi e risultati in `lab/rtl-fpga/n5-clock/`):
 - Guscio (T10): 25 forme di banco SystemVerilog e 5 forme di banco C++ misurate contro Verilator.
 
 NON verificato:
+- **Rilievi aperti dopo 5 giri dei revisori del codice (sezione 8, giro 5): 2 alti che c'erano già prima di N5.**
+  Il convertitore accetta e il modello sbaglia in silenzio (1) con un `++` o `--` su una variabile di 1 bit in un
+  blocco con fronte (circt-verilog 1.165 toglie la scrittura; `g3.v` del revisore: 5.000 differenze su 10.000 cicli,
+  rifatto qui) e (2) con una scrittura nel lato destro di un assegnamento la cui variabile è anche nell'indice a
+  sinistra (`mm[k] <= a ^ (k += 1)`: ~4.900 differenze). Fino alla correzione sono limiti della v1.
 - Velocità e risorse sulla FPGA: N5 non tocca compilatore né motore; nessuna prova su FPGA o su AWS (0 €).
 - Chip dei clienti: i chip provati sono 4 più 2×PicoRV32; altri stili (più di 3 clock, clock gate diversi dalla
   cella di rocket-chip, reset sincronizzati a mano) non sono provati.
@@ -241,3 +246,15 @@ giorni-persona della stima non si confrontano con il tempo di Claude.
   Correzioni: ogni scrittura dentro un argomento di una funzione o task in un blocco con fronte si ferma (`fa.v`,
   `fi.v`, generatore dei casi casuali); righe `V` del guscio; regola del reset attivo alto a 1 dall'inizio; insiemi nel
   controllo dei registri; messaggi; 3 forme del guscio nuove misurate.
+- Giro 5 (ultimo concesso da CLAUDE.md): gstack `review` completo (`gstack/33-review-codice-giro5.md`): **non
+  pulito**, 2 alti, tutti e due già presenti prima di N5 (stesso esito con `converti.py` di db4cba6b): (1) `++`/`--`
+  su un valore di 1 bit in un blocco con fronte sparisce in circt-verilog 1.165 (`g3.v`: accettato, 5.000/5.000/5.000
+  differenze, rifatto anche da chi scrive; con k di 2 bit o con `k = k + 1` 0 differenze); secondo il revisore è la
+  causa vera dei buchi dei giri 3 e 4, che le regole di quei giri fermano solo in due posti; (2) scrittura nel lato
+  destro con la stessa variabile nell'indice a sinistra (`g8.v` 4.961/5.046/4.956, `f10.v` 4.938/4.907/4.993).
+  Rilievi del giro 4: tutti e 5 corretti. Revisore esterno nuovo (`gstack/34-revisore-esterno-codice-giro5.md`):
+  **pulito**, 0 critici, 0 alti, 2 bassi (registro senza valore iniziale con reset, costante dopo il reset, tolto da
+  circt-verilog: differenza solo prima del primo reset e dipendente da X, c'era già nella v0; i limiti di 65.536 tick
+  attivi e del periodo comune li ferma `abbassa.py`, non `converti2`, e il limite del periodo comune non ha un caso
+  di test). 13 misure rifatte dal revisore esterno, tutte uguali ai file. Correzioni non fatte: dopo 5 giri il lavoro
+  si ferma e passa a Mirco.
