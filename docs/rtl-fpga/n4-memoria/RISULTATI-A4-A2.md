@@ -8,10 +8,13 @@ questa macchina. Programmi in `lab/rtl-fpga/n4-memoria/a4/` e `lab/rtl-fpga/n4-m
 - **MISURATO:** A4 con due corse di Verilator 5.054 sul Verilog di lr10 di Parendi; A2 con Yosys 0.72 per
   UltraScale+ (celle dopo la sintesi).
 - **RIPORTATO:** come Manticore porta i messaggi della rete nel banco dei registri (arXiv 2301.09413); quali FPGA ha il
-  Vivado gratuito (pagina AMD "Vivado licensing options"); LUT e RAM distribuita della VU47P (guida AMD UltraScale+).
+  Vivado gratuito (pagina AMD "Vivado licensing options"); LUT e RAM distribuita della VU47P (guida AMD UltraScale+);
+  frequenza massima dei BRAM (AMD DS923 tab. 33).
 - **STIMATO:** i core per FPGA (formula del piano); la variante a doppia frequenza (non sintetizzata).
-- **MISURATO con una simulazione:** che le varianti 2b e 2c del banco dei registri facciano la stessa cosa della 2.
-- **NON verificato:** i tempi (frequenza) di tutte le varianti: Yosys non piazza; i LUT che darebbe Vivado.
+- **MISURATO con una simulazione:** che le varianti 2b, 2c e 2d del banco dei registri facciano la stessa cosa della 2
+  (sull'RTL).
+- **NON verificato:** i tempi (frequenza) di tutte le varianti: Yosys non piazza; i LUT che darebbe Vivado; quanta
+  LUTRAM resta libera per i banchi (il tetto LUTRAM suppone tutta).
 
 ## A4: lr10 con il banco di prova a 64 KiB
 
@@ -66,33 +69,41 @@ RAMB, mai in LUTRAM o flip-flop):**
 | 1. 4 copie da 1 lettura e 1 scrittura (come Manticore) | 1 | **4** (4 RAMB36E2) | 0 | 0 | **420 / 504** (tetto BRAM) |
 | 2. Tabella "chi ha scritto per ultimo" (LVT) in flip-flop, vettore `reg [2047:0]`; 2 banchi × 4 copie | 2 | 8 (8 RAMB36E2) | 10.836 | 2.052 | 95 / 114 (tetto LUT) |
 | 2b. Come la 2, tabella scritta come array `reg lvt [0:2047]` | 2 | 8 | 6.959 | 2.052 | 144 / 173 (tetto LUT) |
-| 2c. Come la 2, tabella col metodo XOR (LaForest e Steffan): due tabelle da 1 scrittura in LUTRAM | 2 | 8 | 2.872 (312 di logica + 320 RAM64M8 da 8 LUT) | 4 | **186 / 223** (tetto LUTRAM; BRAM 210 / 252) |
+| 2c. Come la 2, tabella col metodo XOR (LaForest e Steffan): due tabelle da 1 scrittura in LUTRAM, messe da Yosys | 2 | 8 | 2.872 (312 di logica + 320 RAM64M8 da 8 LUT) | 4 | 195 / 234 (tetto LUTRAM; BRAM 210 / 252) |
+| 2d. Come la 2c, tabelle fatte a mano con 64 RAM64M8 (8 letture per blocco) | 2 | 8 | 797 (285 di logica + 64 RAM64M8) | 4 | **210 / 252** (tetto BRAM) |
 | 3. Banco diviso: registri 0-1.023 scritti dalla pipeline, 1.024-2.047 dalla rete | 2 | **4** (8 RAMB18E2) | 68 | 4 | **420 / 504** (tetto BRAM) |
-| 4. 2 copie a frequenza doppia, porta doppia (non sintetizzata) | 2 | 2 (STIMATO) | — | — | 533 / 640 (tetto URAM), se i BRAM reggono il doppio della frequenza |
+| 4. 2 copie a frequenza doppia, porta doppia (non sintetizzata) | 2 | 2 (STIMATO) | — | — | 533 / 640 (tetto URAM), con il core a metà della frequenza dei BRAM (sotto) |
 
 Core per FPGA = min(URAM, BRAM, LUT, LUTRAM) (STIMATO, `a2/conti_a2.sh`, `risultati/a2-conti.txt`, due modi con gli
 stessi numeri): URAM con O8 "1 core su 4" 533 / 640; BRAM floor(1.680 / b) e floor(2.016 / b); LUT con 1.303.640 LUT
 (= 2.392 core × 545, `CAPACITA.md` r. 104; la VU47P ne ha 1.304K, guida AMD UltraScale+) e 545 LUT per core di
 Manticore più i LUT in più della variante (anche le celle `INV` e gli 8 LUT di ogni RAM64M8); LUTRAM con 36,7 Mb di RAM
-distribuita della VU47P (RIPORTATO, guida AMD UltraScale+) e 512 bit per RAM64M8. Il secondo modo conta i BRAM dalla
+distribuita della VU47P (RIPORTATO, guida AMD UltraScale+; Mb binari, 2^20 bit, come i 70,9 Mb di BRAM = 2.016 × 36.864
+bit) e 512 bit per RAM64M8, supponendo tutta la LUTRAM libera per i banchi (è un tetto). Il secondo modo conta i BRAM dalla
 forma dei blocchi (RAMB36E2 = 2.048 × 18, RAMB18E2 = 1.024 × 18) e rilegge LUT e LUTRAM con awk: stessi numeri.
 
-**Le varianti 2b e 2c fanno la stessa cosa della 2** (MISURATO, `a2/equivalenza_a2.sh`, `risultati/a2-equivalenza.txt`):
+**Le varianti 2b, 2c e 2d fanno la stessa cosa della 2** (MISURATO, `a2/equivalenza_a2.sh`, `risultati/a2-equivalenza.txt`):
 Verilator 5.054, 200.000 cicli con scritture casuali su pochi registri (lo stesso registro scritto dalle due porte in
-cicli vicini, mai nello stesso ciclo) e confronto con un modello di riferimento: 0 errori su 799.996 controlli per le
-varianti 2, 2b e 2c. La stessa prova con la 2c rotta apposta (metà delle scritture della rete perse) dà 133.216 errori:
-la prova vede gli errori. Le varianti 2b e 2c vengono dai due revisori del giro 1.
+cicli vicini, mai nello stesso ciclo) e confronto con un modello di riferimento: 799.996 letture controllate, 0 cicli con errori
+per le varianti 2, 2b, 2c e 2d (RAM64M8 simulata con il modello di Yosys). La stessa prova con la 2c e la 2d rotte
+apposta (metà delle scritture della rete perse) dà 133.216 cicli con errori: la prova vede gli errori. È una prova
+sull'RTL, non sulla rete dopo la sintesi. Le varianti 2b e 2c vengono dal revisore gstack del giro 1, la 2d dal
+revisore esterno del giro 2.
 
 **Una quarta forma con 2 scritture, non presa:** XOR sui dati (banco P scritto dalla pipeline, banco N dalla rete,
-valore = P ^ N, 10 RAMB36E2, proposta dal revisore esterno: 168 / 201 core, tetto BRAM). Dà meno core della 2c, la
+valore = P ^ N, 10 RAMB36E2, proposta dal revisore esterno del giro 1: 168 / 201 core, tetto BRAM). Dà meno core della 2d, la
 scrittura arriva un ciclo dopo (serve un ciclo in più o un inoltro, lo dice il revisore stesso) e la sua prova teneva le
 due porte su registri diversi (pipeline in 0x00-0x3f, rete in 0x40-0x7f di ogni blocco da 128), quindi non provava lo
 scontro sullo stesso registro.
 
 **Cosa vuol dire:**
 - Con il contratto di oggi (2 scritture) e un clock solo, tutte le forme sintetizzate usano 8 BRAM per core: il tetto
-  è **210 / 252 core per FPGA** anche con zero LUT in più; la migliore misurata (2c) dà **186 / 223**. Con 1 scrittura
-  o con il banco diviso si resta a 4 BRAM e **420 / 504**: circa 2,3 volte di più.
+  è **210 / 252 core per FPGA**, e la 2d lo raggiunge. Con 1 scrittura o con il banco diviso si resta a 4 BRAM e
+  **420 / 504**: il doppio.
+- **Frequenza della variante 4 (RIPORTATO, AMD DS923 tab. 33):** i BRAM della Virtex UltraScale+ arrivano a 718 / 637 /
+  575 MHz in modo READ_FIRST (gradi -3 / -2 / -1) e a 825 / 737 / 645 MHz in WRITE_FIRST o NO_CHANGE. A frequenza
+  doppia il core va al più alla metà: 359 / 318 / 287 MHz (READ_FIRST, quello dei nostri banchi) o 412 / 368 / 322 MHz.
+  Sono tetti del solo BRAM: il core intero si vede con la sintesi della fase 3 (O1).
 - Manticore non ha questo problema: i messaggi della rete diventano istruzioni `SET` scritte nella memoria di
   programma, quindi il banco ha una sola porta di scrittura (RIPORTATO, arXiv 2301.09413, app. A.2: "Each message is
   translated on the fly to a SET instruction and is written into instruction memory"; §5.1: "four write-mirrored and
@@ -103,8 +114,9 @@ scontro sullo stesso registro.
   banco, variante 1); costa un'istruzione per messaggio ricevuto. (b) Banco diviso (variante 3): i `SEND` scrivono solo
   nei registri 1.024-2.047, la pipeline solo in 0-1.023; nessuna istruzione in più, ma metà dei registri per ciascuno.
   Con tutti e due restano i 420 / 504 core per FPGA usati per O8. La variante 4 (2 BRAM, 2 scritture, `ISA.md` com'è)
-  darebbe 533 / 640, ma solo se i BRAM reggono il doppio della frequenza del core: si vede solo con la sintesi vera
-  della fase 3 (O1); se lì regge, è la strada che non cambia il contratto.
+  darebbe 533 / 640 senza cambiare il contratto, ma con il core al più a 287-359 MHz (grado -1 / -3, sopra): va bene
+  solo se la frequenza scelta per il core nella fase 3 sta sotto quel tetto. Con il contratto com'è e un clock solo:
+  210 / 252 (variante 2d).
 
 ## Revisione
 
@@ -114,3 +126,4 @@ esterno (`gstack/revisore-esterno-piano-a4-a2.md`, PULITO: 2 MEDIO, 1 BASSO); tu
 | Giro | gstack `review` (full, `--all-specialists`) | Revisore esterno (altra istanza di Claude, solo file e domanda) | Correzioni |
 | --- | --- | --- | --- |
 | 1 | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO (95 / 114 dipende da come è scritta la tabella LVT: come array 144 / 173, XOR in LUTRAM 186 / 223; la doppia frequenza regge 2 scritture), 1 BASSO (`sintesi_a2.sh` ricopiava `.stat` vecchi se Yosys non li scriveva) — `gstack/11-review-a4-a2.md` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO (con XOR sui dati 168 / 201, non 95 / 114), 2 BASSO (1.303.640 attribuito a `CAPACITA.md` §2; celle `INV` non contate) — `gstack/revisore-esterno-a4-a2.md` | varianti 2b e 2c sintetizzate e provate in simulazione contro un modello; XOR sui dati scritto con i motivi per cui non è preso; doppia frequenza con 2 scritture; controllo delle statistiche in `sintesi_a2.sh` (provato con `YOSYS=/bin/true`: si ferma); fonte di 1.303.640; `INV` e LUTRAM nei conti |
+| 2 | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO (36,7 Mb contati in decimale, sono binari: 195 / 234, non 186 / 223; il tetto LUTRAM suppone tutta la LUTRAM libera, non scritto) — `gstack/12-review-a4-a2-giro2.md` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO (186 / 223 viene da come Yosys mette le tabelle: a mano con 64 RAM64M8 si arriva a 210 / 252), 2 BASSO (Mb binari; il tetto di frequenza dei BRAM per la variante 4 c'è già nel DS923) — `gstack/revisore-esterno-a4-a2-giro2.md` | variante 2d sintetizzata e provata in simulazione; Mb binari nei conti; tetto LUTRAM scritto fra i NON verificato; frequenza dei BRAM (DS923 tab. 33) per la variante 4; "nelle forme provate" in `N4-MEMORIA.md`; 2b e 2c attribuite al revisore gstack; nella prova "letture controllate" e "cicli con errori" |
