@@ -230,3 +230,26 @@ e reset attivo basso partito a 0.
   18.672 tick su 20.000), 1 basso (il registro `e` di D6 non serve: 0 differenze senza). Lo schema D3+D6+D11 regge:
   0 differenze in 60 corse. Correzioni: D10 riscritto come misura (T10) delle 5 forme di banco, con regola provata o
   fermata per ognuna; `e` tolto da D6; clock dello stesso tick nello stesso `eval` in D9; testi sistemati; stime.
+- Giro 5: `plan-eng-review` (`gstack/21-plan-eng-review-progetto-giro5.md`): **non pulito**, 1 alto (T10 misura solo
+  con il banco C++, ma il guscio è un modulo SystemVerilog: un ingresso cambiato con `<=` da un banco SV e un clock
+  diviso nel banco danno risultati che le forme (a)-(e) non coprono), 1 basso (citazione del giro 4 sui guasti di
+  `Rp`; il fatto è vero, misurato al giro 5). D6 senza `e`: 0 differenze in 330 corse; D9: 0 fermate false in 330.
+  Revisore esterno (`gstack/22-revisore-esterno-progetto-giro5.md`): **non pulito**, 1 alto (reset attivo basso
+  scritto come `wire rst = ~rst_n; posedge rst`: stesso MLIR di `negedge rst_n`, ma Verilator con
+  `--public-flat-rw` resetta già al primo `eval`: 2.500 tick diversi su 2.500; senza quell'opzione non resetta).
+
+## Stato dopo 5 giri (non pulito: fermo e chiedo a Mirco, regola di CLAUDE.md)
+
+Restano 2 alti, ognuno con la correzione proposta (non ancora applicata):
+1. **T10 (guscio):** aggiungere le forme (f) ingressi cambiati dal C++ nello stesso `eval` del fronte e (g) clock
+   fatto dentro il banco, e misurare ogni forma anche con un banco SystemVerilog (come sarà il guscio), non solo con
+   il banco C++. Costo +0,25-0,5 g (STIMATO, rapporto 21).
+2. **D6 (tick 0 del reset attivo basso):** Verilator stesso dà due risposte diverse per lo stesso MLIR, secondo
+   come è scritto il reset e secondo l'opzione `--public-flat-rw`. Correzione: il convertitore legge la forma
+   nell'albero `--json-only` di Verilator (lo legge già per altri controlli) e sceglie `Rp` iniziale 1 per
+   `negedge rst_n` e 0 per `posedge (~rst_n)`; la forma di firtool (Chisel) si prova a parte; ogni forma non provata
+   si ferma con un messaggio. In più il limite si scrive: prima del primo fronte del dominio, un registro con reset
+   attivo basso già attivo all'avvio può differire da un Verilator compilato con altre opzioni. Costo +0,25 g
+   (STIMATO).
+Il cuore del piano (D3, D6 con `Rp`, D9, D11) ha dato 0 differenze contro Verilator in tutti i giri (fino a 330
+corse per giro, RIPORTATO dai revisori).
