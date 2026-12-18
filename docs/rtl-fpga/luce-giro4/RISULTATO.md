@@ -72,47 +72,55 @@ arriva sopra 250 MHz su F2: è un dato per la fase 3, non una luce.
 ## 4. E2: corsia veloce (STIMATO dal modello, sul grafo MISURATO)
 
 Programma `lab/rtl-fpga/luce-giro4/corsia/corsia.py`: compila il chip (L 14), prende il grafo del calendario di ogni
-FPGA, e a passi mette nella corsia i nodi di calcolo del cammino più lungo; quando il cammino non comanda più, il
-cammino più lungo che passa per il nodo normale con testa + coda più grande (quello che tiene alto il limite `core`);
-si ferma quando il limite non scende da 15 passi o quando comanda la corsia. Conta: latenza Lf per i nodi veloci;
-`salto` cicli in più su ogni arco fra un nodo normale e uno veloce; un invio (un posto di emissione) per ogni valore che
-passa fra le due parti; 8 core veloci (nf). Il limite del VCPL è il massimo fra quattro voci: cammino, carico dei
-core normali, limite `core` dei core normali (la regola di Jackson di `fase2/analisi/limite_calendario.py`, un nodo
-per ciclo per core, con le latenze del modello) e carico della corsia. A zero nodi veloci il programma ridà gli stessi
-cammino, carico e core di `limite_calendario.py` (controllo `--controllo` in ogni corsa: "controllo ok" nei `.log`).
+FPGA e a passi sceglie i nodi di calcolo da mettere nella corsia: il cammino più lungo quando comanda il cammino,
+altrimenti il cammino più lungo che passa per il core che dà il limite `core`. Si ferma quando comanda la corsia
+("corsia"), quando il migliore degli ultimi 40 passi non scende sotto il migliore di prima ("piatto"), quando non resta
+niente da spostare o dopo 1.500 passi (la colonna "fermata" dice quale; nessuna corsa è arrivata al tetto).
+Latenze del modello: Lf per i nodi veloci; `salto` cicli in più su ogni arco di dato fra corsia e core normali; un
+invio di un valore veloce lo fa la corsia (inoltro diretto). Ogni valore che passa fra le due parti costa un invio
+(un posto di emissione) a chi lo produce; 8 core veloci (nf). Il limite del VCPL è il massimo fra quattro voci:
+cammino, carico dei core normali, limite `core` dei core normali (la regola di Jackson di
+`fase2/analisi/limite_calendario.py`, un nodo per ciclo per core, con le latenze del modello) e carico della corsia.
+A zero nodi veloci il programma ridà cammino, carico e core di `limite_calendario.py` ("controllo ok" in ogni `.log`).
 
-Il limite è **ottimista per la corsia**: non conta la rete e non mette "un nodo per ciclo" sui core veloci. E il calendario vero, con latenze corte, sta più sopra il suo limite che con L 14:
-in E1, stesso chip e stesso k, VCPL / limite è 1,00-1,08 a L 14 ma 1,21-1,74 a L 2-4 sui Rocket (MISURATO,
-`risultati/tabelle.txt`). Per questo la tabella dà due numeri: il **massimo** (VCPL di oggi / limite con la corsia: nessun calendario
-con la corsia scende sotto il suo limite)
-e una stima **prudente** (VCPL di oggi / (limite con la corsia × distacco misurato in E1 a L 2 e 4)), tutti e due
-calcolati da `tabelle.py`.
+Come leggere i due guadagni:
+- **trovato** = VCPL di oggi / limite con l'insieme di nodi veloci trovato. Il limite è ottimista per la corsia (non
+  conta la rete, non mette "un nodo per ciclo" sui core veloci, conta Lf anche fra due core veloci diversi), ma il
+  passo goloso non trova per forza l'insieme migliore: il trovato non è il tetto del modello.
+- **prudente** = VCPL di oggi / (limite con la corsia × distacco del calendario vero dal suo limite misurato in E1 a
+  L 2 e 4, stesso chip e stesso k). Il distacco è 1,00-1,08 a L 14 ma 1,21-1,74 a L 2-4 sui Rocket (MISURATO): il
+  calendario a lista di oggi, con latenze corte, si allontana dal limite.
+Tutti e due sono calcolati da `tabelle.py` dai `.json`; la tabella qui sotto è scritta da un programma dai `.json`.
 
-| Chip, k | Lf, salto | VCPL oggi | limite oggi | limite con la corsia | guadagno massimo | guadagno prudente |
-| --- | --- | --- | --- | --- | --- | --- |
-| Rocket piccolo a 1 core, k 64 | 2, 2 | 1.656 | 1.534 | 738 | 2,24 | 1,38-1,59 |
-| Rocket piccolo a 1 core, k 64 | 2, 4 | 1.656 | 1.534 | 752 | 2,20 | 1,36-1,56 |
-| Rocket piccolo a 1 core, k 64 | 2, 8 | 1.656 | 1.534 | 786 | 2,11 | 1,30-1,49 |
-| Rocket piccolo a 1 core, k 64 | 4, 2 | 1.656 | 1.534 | 780 | 2,12 | 1,31-1,50 |
-| Rocket piccolo a 1 core, k 64 | 4, 4 | 1.656 | 1.534 | 811 | 2,04 | 1,26-1,44 |
-| Rocket grande a 1 core, k 128 | 2, 2 | 1.626 | 1.586 | 818 | 1,99 | 1,14-1,31 |
-| Rocket grande a 1 core, k 128 | 4, 4 | 1.626 | 1.586 | 913 | 1,78 | 1,02-1,18 |
-| Rocket grande a 1 core, k 64 | 2, 2 | 1.970 | 1.849 | 1.112 | 1,77 | 1,25-1,32 |
-| Rocket grande a 1 core, k 64 | 4, 4 | 1.970 | 1.849 | 1.205 | 1,64 | 1,16-1,22 |
-| Rocket grande a 6 core, k 256 | 2, 2 | 3.889 | 3.873 | 1.948 | 2,00 | 1,65 (E1 solo a L 4) |
-| Rocket grande a 6 core, k 256 | 4, 4 | 3.889 | 3.873 | 2.197 | 1,77 | 1,46 (E1 solo a L 4) |
-| 16 PicoRV32, k 128 | 2, 2 | 659 | 655 | 407 | 1,62 | 1,49 |
-| 16 PicoRV32, k 128 | 4, 4 | 659 | 655 | 417 | 1,58 | 1,45-1,46 |
-| PicoRV32, k 16 | 2, 2 | 658 | 657 | 296 | 2,22 | non fatta (E1 non misurata su questo chip) |
-| PicoRV32, k 4 | 2, 2 | 620 | 601 | 502 | 1,24 | non fatta (E1 non misurata su questo chip) |
+| Chip, k | Lf, salto | VCPL oggi | limite oggi | limite con la corsia | nodi nella corsia | guadagno trovato | guadagno prudente | fermata |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Rocket piccolo a 1 core, k 64 | 2, 2 | 1.656 | 1.534 | 557 | 12% | 2,97 | 1,83-2,10 | corsia |
+| Rocket piccolo a 1 core, k 64 | 2, 4 | 1.656 | 1.534 | 562 | 13% | 2,95 | 1,81-2,08 | corsia |
+| Rocket piccolo a 1 core, k 64 | 2, 8 | 1.656 | 1.534 | 563 | 12% | 2,94 | 1,81-2,08 | corsia |
+| Rocket piccolo a 1 core, k 64 | 4, 2 | 1.656 | 1.534 | 571 | 12% | 2,90 | 1,79-2,05 | corsia |
+| Rocket piccolo a 1 core, k 64 | 4, 4 | 1.656 | 1.534 | 575 | 13% | 2,88 | 1,77-2,04 | corsia |
+| Rocket grande a 1 core, k 128 | 2, 2 | 1.626 | 1.586 | 635 | 7% | 2,56 | 1,47-1,69 | corsia |
+| Rocket grande a 1 core, k 128 | 4, 4 | 1.626 | 1.586 | 663 | 8% | 2,45 | 1,41-1,62 | corsia |
+| Rocket grande a 1 core, k 64 | 2, 2 | 1.970 | 1.849 | 905 | 10% | 2,18 | 1,54-1,62 | corsia |
+| Rocket grande a 1 core, k 64 | 4, 4 | 1.970 | 1.849 | 912 | 8% | 2,16 | 1,53-1,61 | piatto |
+| Rocket grande a 6 core, k 256 | 2, 2 | 3.889 | 3.873 | 1.448 | 3% | 2,69 | 2,22 (E1 solo a L 4) | corsia |
+| Rocket grande a 6 core, k 256 | 4, 4 | 3.889 | 3.873 | 1.479 | 2% | 2,63 | 2,17 (E1 solo a L 4) | piatto |
+| 16 PicoRV32, k 128 | 2, 2 | 659 | 655 | 390 | 6% | 1,69 | 1,55-1,56 | corsia |
+| 16 PicoRV32, k 128 | 4, 4 | 659 | 655 | 393 | 7% | 1,68 | 1,54 | corsia |
+| PicoRV32, k 16 | 2, 2 | 658 | 657 | 149 | 42% | 4,42 | non fatta (E1 non misurata) | corsia |
+| PicoRV32, k 4 | 2, 2 | 620 | 601 | 226 | 76% | 2,74 | non fatta (E1 non misurata) | corsia |
 
 Con la corsia **i core normali restano a 14 stadi e alla frequenza alta**: il guadagno non si paga in frequenza come
 in E1, purché i core veloci tengano la stessa frequenza (NON verificato, vedi sotto). Guadagno STIMATO sui Rocket che
-stanno in una FPGA: **al massimo 1,6-2,2×, prudente 1,0-1,6×** (Rocket a 1 core: massimo 1,64-2,24, prudente
-1,02-1,59; Rocket a 6 core: massimo 1,77-2,00, prudente 1,46-1,65). Lf 2 rende sempre più di Lf 4; il salto da 2 a 8
-cicli costa poco (2,24 → 2,11 sul Rocket piccolo). Nel giro 1 di revisione questa tabella diceva 2,0-2,6× (il modello
-non contava il limite `core`), nel giro 2 1,65-1,9× (il passo goloso si fermava quando il cammino scendeva sotto il
-carico, anche se comandava il limite `core`): vedi "Revisione".
+stanno in una FPGA: **trovato 2,2-3,0×, prudente 1,4-2,2×**, con il 2-13% dei nodi nella corsia (Rocket a 1 core:
+trovato 2,16-2,97, prudente 1,41-2,10; Rocket a 6 core: trovato 2,63-2,69, prudente 2,17-2,22). Lf e salto contano
+poco (Rocket piccolo: da 2,97 con Lf 2 e salto 2 a 2,88 con Lf 4 e salto 4): conta di più quanti nodi la corsia può
+prendere. Quasi tutte le corse si fermano perché comanda la corsia: con più di 8 core veloci il trovato salirebbe (non
+misurato). Sul PicoRV32 da solo il trovato è 2,7-4,4×, ma lì la corsia prende il 42-76% dei nodi: non è più "pochi
+core veloci", è un motore quasi tutto veloce, e vale quello che dice E1 sulla frequenza. Storia dei numeri: giro 1
+2,0-2,6× (mancava il limite `core`), giro 2 1,65-1,9× (il passo goloso si fermava troppo presto), giro 3 1,6-2,2×
+(scelta dei nodi non mirata al core che frena, invii dei valori veloci fatti passare dal core normale): vedi
+"Revisione".
 
 **Punti aperti, ognuno con la sua prova:**
 1. *Frequenza del core veloce.* VexRiscv con inoltro fa 224 MHz su Artix-7, il modello più lento (RIPORTATO,
@@ -183,17 +191,18 @@ Sulla CPU con test diversi nelle corsie SIMD non l'ho trovato.
 
 ## 6. Risposta: c'è una luce come Olix?
 
-**No, non ancora una luce come Olix**: nessuna delle due idee dà da sola il salto grande di Olix (circa 2×, non 10×).
+**No, non ancora una luce come Olix**: nessuna delle due idee dà da sola il salto grande di Olix (ognuna fra 2 e 3×, non 10×).
 Ma questo giro ha due risultati veri, che il giro 3 non aveva:
 1. **Lotti sulla CPU, chip grandi: 1,7-2,4× Verilator sullo stesso core sul Rocket a 64 core (MISURATO, risultati
    uguali all'interprete).** È la prima volta che una nostra idea batte Verilator su un chip grande, a 0 € e senza FPGA.
    Per la regressione dei chip grandi vuol dire circa metà del costo di Verilator sulla stessa CPU (STIMATO, con il
    limite della banda di memoria sopra), contro 0,52-0,79 della catena su F2 (giro 3). Su Gemmini perde (0,44).
-2. **Corsia veloce per il singolo test: al massimo 1,6-2,2×, prudente 1,0-1,6× (STIMATO sul grafo vero)** sui Rocket
-   che stanno in una FPGA, senza perdere frequenza; non l'ho trovata in nessun simulatore simile. Il massimo arriva
-   vicino a 2× (2,24 sul Rocket piccolo, 2,00 sul Rocket a 6 core): è un risultato buono. Per sapere quanto resta
-   davvero serve il calendario vero con la corsia (§7 punto 3): il prudente dice che il calendario a lista di oggi,
-   con latenze corte, ne perde una parte, e un calendario migliore per le latenze corte è la strada per tenerla.
+2. **Corsia veloce per il singolo test: trovato 2,2-3,0×, prudente 1,4-2,2× (STIMATO sul grafo vero)** sui Rocket
+   che stanno in una FPGA, con il 2-13% dei nodi su 8 core veloci e i core normali alla frequenza alta; non l'ho
+   trovata in nessun simulatore simile. È un risultato buono: sul Rocket a 6 core anche il prudente supera 2×. Per
+   sapere quanto resta davvero serve il calendario vero con la corsia (§7 punto 3): il prudente dice che il
+   calendario a lista di oggi, con latenze corte, ne perde una parte, e un calendario migliore per le latenze corte
+   è la strada per tenerla.
 
 Supera il test di Olix (pezzi esistenti, messi insieme in un modo che non ho trovato fatto, contro il collo del
 leader)? Le combinazioni sì; il salto no. Lo dico come fallimento di questo giro sul "salto", non come una chiusura.
@@ -208,7 +217,7 @@ leader)? Le combinazioni sì; il salto no. Lo dico come fallimento di questo gir
    serve una macchina a pagamento (chiede il sì di Mirco). Piano B gratuito: misurare la banda di memoria usata per
    ciclo e stimare il punto dove satura.
 3. **Corsia veloce con il calendario vero:** calendario con latenza per core, in un file che usa il compilatore da
-   fuori (stesso metodo del giro 3): dice dove cade il guadagno vero fra il prudente e il massimo. Poi la frequenza
+   fuori (stesso metodo del giro 3): dice quanto del guadagno trovato resta con un calendario vero. Poi la frequenza
    con la sintesi nella fase 3. Piano B: corsia a 250 MHz (tutti i numeri della tabella valgono anche lì).
 
 ## Revisione
@@ -248,3 +257,18 @@ domanda). Esito: **NON PULITO**.
   quando il limite non scende da 15 passi o comanda la corsia; il massimo ora è VCPL di oggi / limite
   (`guadagno_massimo`); 15 corse rifatte (le due del Rocket a 6 core in parallelo, stessa riga di comando di
   `rifai.sh`), tabella del §4 scritta da un programma dai `.json`; testi del §4, §5, §6 corretti.
+
+**Giro 3** (stessa skill gstack completa, eseguita da un'istanza di Claude, + revisore esterno nuovo).
+- Revisore esterno: **PULITO**. 1 MEDIO: gli invii dei valori veloci passavano dal core normale (L + h + 1 in più),
+  quindi il "massimo" non era un tetto (prova: Rocket grande k 128 Lf 4 da 913 a 822 senza quel costo).
+- gstack: **2 CRITICAL**. C1: il "massimo" non è un massimo: mirando il nodo del core che dà il limite `core` il
+  limite scende fino al 19% (Rocket piccolo 738 → 599, PicoRV32 k 4 502 → 270). C2: la fermata dopo 15 passi non
+  scattava sui tratti piatti, 11 corse su 15 finivano al tetto di 400 passi (una ancora in discesa: 913 → 872 a 1.200
+  passi). Più informativi: la frase "Lf anche fra due core veloci diversi" tolta ma ancora vera; confronti fra Lf da
+  ricontrollare.
+- Correzioni: classe `Modello` (inoltro diretto degli invii e delle copie di un valore veloce: Lf dal produttore, 0
+  verso la corsia, `salto` verso un core normale; contano nel carico della corsia); scelta mirata al core che dà il
+  limite `core`; fermata "piatto" sul migliore degli ultimi 40 passi contro quello di prima, tetto 1.500 passi, la
+  ragione della fermata scritta in ogni `.json`; il numero si chiama "trovato" (raggiunto dal modello, non un tetto);
+  la frase sui core veloci diversi rimessa; 15 corse rifatte con `rifai.sh`; tabella del §4 con la quota di nodi nella
+  corsia e la fermata, scritta da un programma.

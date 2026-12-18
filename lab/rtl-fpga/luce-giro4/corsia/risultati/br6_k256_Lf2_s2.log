@@ -1,3 +1,3 @@
-# 2026-12-18T16:53:57+00:00 /tmp/br6/dt.fnx k 256 Lf 2 salto 2
+# 2026-12-18T17:37:04+00:00 /tmp/br6/dt.fnx k 256 Lf 2 salto 2
 controllo ok: cammino 3871, carico 1485, core 3873 come limite_calendario
-FPGA 0: VCPL 3889, nodi 333092, limite oggi 3873 (cammino 3871, carico 1485, core 3873); con la corsia: {'veloci': 4369, 'cammino': 1645, 'carico': 1485, 'core': 1948, 'corsia': 716, 'limite': 1948}; guadagno sul limite 1.99, massimo (VCPL oggi / limite) 2.00
+FPGA 0: VCPL 3889, nodi 333092, limite oggi 3873 (cammino 3871, carico 1485, core 3873); con la corsia: {'veloci': 7833, 'inoltro': 932, 'cammino': 1280, 'carico': 1448, 'core': 1379, 'corsia': 1385, 'limite': 1448}; guadagno sul limite 2.67, trovato (VCPL oggi / limite) 2.69; fermata: corsia, passi 172
