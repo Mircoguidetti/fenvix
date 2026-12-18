@@ -292,8 +292,9 @@ class Convertitore2(C.Convertitore):
     def _reset_basso(self, op, r_ssa, porta):
         """D6: R = xor(porta, 1); Rp registro interno di dominio * con next = R e iniziale 1; E = R and not Rp."""
         f = self.fnx
+        r = self.val(r_ssa)     # sempre: la v0 legge self.valori[r_ssa] (dopo l'appiattimento ogni sotto-modulo ha
+        # il suo comb.xor della stessa porta: R diversi con lo stesso valore, un solo Rp per porta)
         if porta not in self._rp:
-            r = self.val(r_ssa)
             salvato, self._dom = self._dom, (fnx2.OGNI_TICK, None)
             try:
                 rp = f.registro(f"fnx_rp_{self.clock_nome_porta(porta)}", 1, 1, interno=True)

@@ -156,6 +156,7 @@ def confronta2(interp, vl0, vl1, f, top, banco, n_attivi, strada="verilog", regi
     diversi_copia1 = set()
     t_banco = -1
     hash_finale = None
+    visti = set()       # hash di stato diversi: dice se il chip si è mosso davvero (non fermo nel reset)
     for k in range(n_attivi):
         t = interp.tick_reale()
         # tick non attivi prima di t: solo livelli dei clock; il calendario del banco non deve vedere fronti usati
@@ -198,9 +199,10 @@ def confronta2(interp, vl0, vl1, f, top, banco, n_attivi, strada="verilog", regi
         maschere = {n: ([(1 << 4096) - 1] * len(v) if isinstance(v, list) else (1 << 4096) - 1)
                     for n, v in si.items()}
         hash_finale = CF.hash_stato(si, maschere)
+        visti.add(hash_finale)
         if registro is not None:
             registro.write(f"{k} {t} {hash_finale}\n")
-    return {"tick_attivi": n_attivi, "ultimo_tick_base": t_banco, "hash_finale": hash_finale,
+    return {"tick_attivi": n_attivi, "ultimo_tick_base": t_banco, "hash_finale": hash_finale, "stati_diversi": len(visti),
             "registri_confrontati": len(mappa.regs), "memorie_confrontate": len(mappa.mems),
             "solo_verilator": mappa.solo_verilator, "copia1_diversa": sorted(diversi_copia1)}
 
