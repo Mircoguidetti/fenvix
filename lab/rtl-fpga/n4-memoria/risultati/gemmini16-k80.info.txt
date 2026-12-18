@@ -1,0 +1,2 @@
+# compila_e_misura.py /tmp/n4/gem/serie.fnx --F 1 --k 80
+sha256 FNX-IR 028ab908a756c89e; F 1; NX x NY 9 x 9; VCPL 3969; W per core (parole) 32768; core con programma 80; memorie 161; operazioni FNX-IR 123145; 44 s

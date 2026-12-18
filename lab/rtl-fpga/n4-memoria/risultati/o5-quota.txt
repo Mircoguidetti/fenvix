@@ -1,0 +1,15 @@
+# 18/12/2026; FNX-IR rigenerati in questa macchina (vedi rigenera.txt)
+# /tmp/n4/c64/rocket.fnx; blocco: /ldut/tile_prci_domain(_[0-9]+|)/
+operazioni FNX-IR: 1470854; copie 64; operazioni per copia {21723: 64}; nelle copie 1390272 (94.52%); fuori 80582
+istruzioni FNX-W (legalizza, senza catene né LUT): 2280813; per copia {34153: 63, 34150: 1}; nelle copie 2185789 (95.83%); fuori 95024
+# /tmp/n4/gem/serie.fnx; blocco: /mesh/mesh/mesh_[0-9]+_[0-9]+/
+operazioni FNX-IR: 123145; copie 256; operazioni per copia {115: 256}; nelle copie 29440 (23.91%); fuori 93705
+istruzioni FNX-W (legalizza, senza catene né LUT): 220701; per copia {332: 256}; nelle copie 84992 (38.51%); fuori 135709
+# /tmp/n4/gem/serie.fnx; blocco: /acc_scale_unit/activated_data_e_scaled_(?:muladder|in_to_rec_fn|rec_fn_to_in)(_[0-9]+|)/
+operazioni FNX-IR: 123145; copie 16; operazioni per copia {841: 16}; nelle copie 13456 (10.93%); fuori 109689
+istruzioni FNX-W (legalizza, senza catene né LUT): 220701; per copia {1274: 1, 1252: 15}; nelle copie 20054 (9.09%); fuori 200647
+# PE e corsie insieme (somma delle due righe sopra, fatta dal programma; le copie hanno dimensioni diverse, quindi l'avviso è atteso)
+# /tmp/n4/gem/serie.fnx; blocco: (/mesh/mesh/mesh_[0-9]+_[0-9]+/|/acc_scale_unit/activated_data_e_scaled_)
+operazioni FNX-IR: 123145; copie 257; operazioni per copia {13456: 1, 115: 256}; nelle copie 42896 (34.83%); fuori 80249
+ATTENZIONE: copie con numeri di operazioni diversi (non tutte uguali)
+istruzioni FNX-W (legalizza, senza catene né LUT): 220701; per copia {20054: 1, 332: 256}; nelle copie 105046 (47.60%); fuori 115655

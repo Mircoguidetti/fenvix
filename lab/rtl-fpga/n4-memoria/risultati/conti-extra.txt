@@ -1,0 +1,6 @@
+# comando: bash conti_extra.sh (18/12/2026)
+# dati: s PE 0.3851, corsie 0.0909, insieme 0.476; core Gemmini 80; memorie 64 core 945; core con memorie 64 core 518; memorie lr10 5605
+python: G 8 per tutto 46.7 URAM; G 32 PE + G 8 corsie 43.8 URAM; differenza 2.9
+python: memorie per core con memoria: 64 core 1.82; lr10 1 su 4 su 8 FPGA da 320 core 8.76
+awk: G 8 per tutto 46.7 URAM; G 32 PE + G 8 corsie 43.8 URAM; differenza 2.9
+awk: memorie per core con memoria: 64 core 1.82; lr10 1 su 4 su 8 FPGA da 320 core 8.76
