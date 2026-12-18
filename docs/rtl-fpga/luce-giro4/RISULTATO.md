@@ -298,7 +298,13 @@ domanda). Esito: **NON PULITO**.
 **Giro 5** (stessa skill gstack completa, eseguita da un'istanza di Claude, + revisore esterno nuovo, sulle correzioni
 del giro 4). Revisore esterno: **PULITO**, 1 BASSO (l'intestazione di `tabelle.txt` diceva "nf = 8" anche sopra la
 corsa con 16). gstack: **0 CRITICAL**, 4 informativi: la stessa intestazione; il docstring di `corsia.py` diceva "nessun
-calendario scende sotto il limite" senza l'eccezione degli invii doppi (fino a 2 cicli sul limite lungo i passi, la
-riga migliore non cambia); la tabella del §4 non è scritta da un programma salvato e non ha la corsa con 16 core
+calendario scende sotto il limite" senza l'eccezione degli invii doppi (fino a 2 cicli per tipo sui passi della
+corsa; tolti tutti e rifatta la corsa, la riga migliore scende di 4-7 cicli: Rocket piccolo 557 → 550); la tabella del §4 non è scritta da un programma salvato e non ha la corsa con 16 core
 veloci; "fino a 905 → 873" vale per il solo core mirato (circa 870 togliendo anche gli invii doppi). Correzioni: tutte
 e quattro fatte nel testo (nessun numero dei risultati cambia); riletta da un revisore nuovo (sotto).
+
+**Rilettura delle correzioni del giro 5** (skill gstack completa + revisore esterno nuovo). Revisore esterno:
+**PULITO**, nessun rilievo (ha rifatto 905 → 873 → 870). gstack: **0 CRITICAL**, 1 informativo: la frase "fino a 2
+cicli, la riga migliore non cambia" vale per un solo tipo di invio doppio; tolti tutti e rifatta la corsa la riga
+migliore scende di 4-7 cicli (Rocket piccolo 557 → 550, trovato 2,97 → 3,01, misurato dal revisore). Corretta la frase
+con i suoi numeri; nessun numero dei risultati cambia. Esito finale: pulito (zero critici e zero alti provati).
