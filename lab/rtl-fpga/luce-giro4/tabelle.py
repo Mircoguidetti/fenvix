@@ -25,7 +25,7 @@ for f in sorted(glob.glob(os.path.join(QUI, 'corsia', 'risultati', '*.json'))):
     d = json.load(open(f))
     for i, x in enumerate(d['fpga']):
         m = x['migliore']
-        print(f'{os.path.basename(f)}: k {d["k"]}, Lf {d["Lf"]}, salto {d["salto"]}, FPGA {i}: VCPL oggi {x["vcpl"]}, '
+        print(f'{os.path.basename(f)}: k {d["k"]}, Lf {d["Lf"]}, salto {d["salto"]}, nf {d["nf"]}, FPGA {i}: VCPL oggi {x["vcpl"]}, '
               f'limite oggi {x["limite_oggi"]} -> {m["limite"]} (veloci {m["veloci"]}, cammino {m["cammino"]}, '
               f'carico {m["carico"]}, core {m.get("core")}, corsia {m["corsia"]}); guadagno sul limite '
               f'{x["guadagno_limite"]}, quota di nodi nella corsia {(m["veloci"] + m.get("inoltro", 0)) / x["nodi"]:.2f}, trovato (VCPL oggi / limite) {x["guadagno_trovato"]}, fermata {x["fermata"]}')
