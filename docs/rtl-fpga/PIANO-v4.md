@@ -601,7 +601,7 @@ numero vero esiste già. Con questo calendario il numero vero arriva il 26/02/20
    Aggiunte del controllo del 18/12, dopo i numeri della fase 4: forma della prima vendita (Marketplace con offerta
    privata, `vendita/COME-VENDERE.md` r. 190), prezzo (`studi/prezzi/PREZZI.md`) e prova gratuita per il cliente
    (`vendita/COME-VENDERE.md` r. 227-232).
-9. **Sì al lavoro sui più clock nel motore (U6, senza fase né padrone: da stimare e collocare)**, prima di offrire UVM o cocotb su un chip con
+9. **Sì al lavoro sui più clock nel motore (U6: stimato e collocato come N5 nella sezione 11)**, prima di offrire UVM o cocotb su un chip con
    più clock; sì alle prove su FPGA della fase 5b (cocotb). Ordine già deciso da Mirco il 17/12/2026: UVM in fase 5,
    cocotb dopo, nella 5b. Voce precedente: sì alla 5b (UVM) dopo i numeri della fase 4, e prima il sì al lavoro sui
    più clock nel motore.
@@ -629,29 +629,28 @@ Decisioni prese da Claude ai punti di approvazione, da rivedere: fase 0 e fase 1
 sintesi della fase 3; soglia ±30% per "molto prima o molto dopo"; un sì per fase che copre la spesa fino al tetto
 (questa ultima è una proposta: decide Mirco).
 
-## 11. Controllo del 18/12/2026: aggiunte (0 €)
+## 11. Controllo del 18/12/2026: aggiunte (0 €, tranne fino a 8,92 € di FPGA per N2)
 
 Rapporto completo, con la tabella di 60 idee e decisioni e dove sta ognuna: `controllo-piano/CONTROLLO.md`. Le aggiunte
 qui sotto sono in quel rapporto lavoro per lavoro, con motivo e piano B. Durate STIMATE, giorni del piano. Sul
-calendario della sezione 4 spostano la fine di 3-5,5 giorni (`lab/rtl-fpga/controllo-piano/`, rifatto in awk); la
+calendario della sezione 4 spostano la fine di 3-6 giorni (`lab/rtl-fpga/controllo-piano/`, rifatto in awk); la
 sezione 4 non è aggiornata (Mirco: conta l'ordine, non la data).
 
 | Voce | Fase | Cosa | Stima |
 | --- | --- | --- | --- |
 | N1 | 3 | lettura e scrittura dello stato dei core dall'host, nel core e in `CL.md`, prima delle 30 sintesi | 2,5-4 g |
-| N2 | 5b | debug a fotografia sul motore vero (A, poi B), registrazione degli ingressi, comando `debug`; dopo la prova finale | 5-7 g |
+| N2 | 5b | debug a fotografia sul motore vero (A, poi B), registrazione degli ingressi, comando `debug`; dopo la prova finale; sì di Mirco | 5,5-7,5 g |
 | N3 | 3a | conto del carico 8 × 8; secondo modo di scambio avviato dalla FPGA (PCIM, attesa attiva); catena voce E in ordine E1-E4 | 1,5-2 g |
 | N4 | prima di F3.1 | tre misure per la forma del core: memoria più grande di lr10, memoria dati per core, programma condiviso (le ultime due le decide Mirco con i numeri) | 1-1,5 g |
 | N5 | thread suo, dopo la fase 2 | più clock e reset asincrono (U6, sezione 9 voce 9), solo clock che arrivano da fuori | 8,5-11,5 g |
 | N6 | ora e fase 3 | Gemmini rimisurato col compilatore di fine fase 2; Gemmini sulla FPGA dentro le 60 h; limiti del compilatore condizionati | 1-1,5 g |
-| N7 | 4 | Lotus sullo stesso design (Vl-NTT, Vl-Chronos); la prova sulle FPGA dopo le 20 sintesi | 2-3,75 g |
+| N7 | 4 | Lotus sullo stesso design (Vl-NTT, Vl-Chronos); la prova sulle FPGA dopo le 20 sintesi; sì di Mirco | 2-3,75 g |
 | N8 | 4 | numero "da modifica dell'RTL a test finito" | 1 g |
 | N9 | 4 e 6 | nessuna chiamata a noi; pacchetto chiuso | 1-2 g |
-| N10 | prima della 4 | Verilator a 2 e 4 thread sulla macchina GitHub (termine di confronto del 3×); minuti di Actions con il sì di Mirco | 0,5-1 g |
 
 Riserva delle leve di velocità (nessun lavoro finché la 3a non misura t_x): `controllo-piano/CONTROLLO.md` §2.
 Decisioni aperte di Mirco (esecuzione selettiva, misura insieme allo spento, spesa della 3a, quando scrivere l'ISA v2,
-programma condiviso e memoria dati per core):
+programma condiviso e memoria dati per core, sì a N2 e N7):
 stesso file, §3.
 
 ## Rapporto con `PARALLELO-fasi.md`

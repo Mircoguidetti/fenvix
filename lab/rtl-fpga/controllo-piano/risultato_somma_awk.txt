@@ -1,2 +1,2 @@
-aggiunte_g_basso,24.0
-aggiunte_g_alto,35.2
+aggiunte_g_basso,24.00
+aggiunte_g_alto,34.75

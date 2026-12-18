@@ -41,7 +41,7 @@ F4.0,4,0.5,S4,installazione nel thread nuovo
 F4.1,4,10.5,F4.0,runtime host per 8 FPGA provato sul modello
 F4.2,4,2.5,F4.1 F2.7 F3.4,SoC grande compilato su r7i.8xlarge
 F4.3,4,7,F4.2 F3.6,20 sintesi in 4 macchine parallele
-F4.4,4,7,F4.3 N7f N8 N10,misura e confronto (numero vero)
+F4.4,4,7,F4.3 N7f N8,misura e confronto (numero vero)
 F4.5,4,2,F4.4,gstack e revisore fase 4
 S5,si,0.5,F4.1,attesa del si di Mirco alla fase 5
 F5.0,5,0.5,S5,installazione nel thread nuovo
@@ -53,14 +53,13 @@ F6.0,6,0.5,S6,installazione nel thread nuovo
 F6.1,6,7,F6.0,riga di comando e azione CI
 F6.2,6,7,F5.3 N9 N5,pagina numeri e prova di un estraneo; revisione
 N4,ctl,1,,"controllo: memoria piu grande di lr10, memoria dati per core, programma condiviso (prima del core)"
-N6a,ctl,0.5,,controllo: Gemmini rimisurato con il compilatore di fine fase 2
+N6a,ctl,0.5,N4,controllo: Gemmini rimisurato con il compilatore di fine fase 2
 N3,3a,1.5,3a.1,"3a: conto del carico 8x8 e secondo modo di scambio (avviato dalla FPGA, attesa attiva)"
 N1,3,2.5,F3.1,fase 3: lettura e scrittura dello stato dei core dall'host (core e CL)
 N6b,3,0.5,F3.5,fase 3: Gemmini sulla FPGA dentro le 60 h
 N7,4,1.5,F4.1,"fase 4: Lotus sullo stesso design, controllo dei sorgenti e flusso sul modello"
 N8,4,1,F4.2 N7,fase 4: tempo da modifica dell'RTL a test finito
-N2,5b,5,F5.3 N1,"5b: debug a fotografia sul motore vero (A poi B), dopo la prova finale"
+N2,5b,5.5,F5.3 N1,"5b: debug a fotografia sul motore vero (A poi B), dopo la prova finale"
 N9,6,1,F6.1,fase 6: pacchetto chiuso senza chiamate a noi
 N5,U6,8.5,F2.7,piu clock e reset asincrono (U6)
 N7f,4,0.5,F4.3 N7,"fase 4: Lotus, velocita sulle FPGA dentro le 30 h"
-N10,ctl,0.5,,termine di confronto: Verilator a 2 e 4 thread su macchina GitHub (minuti: si di Mirco)
