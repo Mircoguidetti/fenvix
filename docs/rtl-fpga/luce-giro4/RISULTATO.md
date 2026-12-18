@@ -90,12 +90,15 @@ Come leggere i due guadagni:
   noti, misurati dai revisori del giro 4 e lasciati come sono perché piccoli: le copie delle parole di stato lette
   dalla corsia non sono contate (a favore della corsia: Rocket piccolo da 557 a 561); alcuni invii sono contati due
   volte e, quando comanda il carico, il passo goloso mira il core del limite `core` invece di quello del carico (a
-  sfavore della corsia: fino a 905 → 873 sul Rocket grande k 64).
+  sfavore della corsia: Rocket grande k 64 da 905 a 873 mirando il core del carico, circa 870 togliendo anche gli
+  invii doppi).
 - **prudente** = VCPL di oggi / (limite con la corsia × distacco del calendario vero dal suo limite misurato in E1 a
   L 2 e 4, stesso chip e stesso k). Il distacco è 1,00-1,08 a L 14 ma 1,21-1,74 a L 2-4 sui Rocket ai k della tabella (MISURATO; su tutti i k
   provati il minimo a L 2-4 è 1,12): il
   calendario a lista di oggi, con latenze corte, si allontana dal limite.
-Tutti e due sono calcolati da `tabelle.py` dai `.json`; la tabella qui sotto è scritta da un programma dai `.json`.
+Tutti e due sono calcolati da `tabelle.py` dai `.json` (`risultati/tabelle.txt`); la tabella qui sotto è stata
+scritta da uno script usa e getta dagli stessi `.json` (non salvato) e riporta le corse con 8 core veloci; la corsa
+con 16 è nel testo sotto la tabella e in `tabelle.txt`.
 
 | Chip, k | Lf, salto | VCPL oggi | limite oggi | limite con la corsia | nodi nella corsia | guadagno trovato | guadagno prudente | fermata |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -291,3 +294,11 @@ domanda). Esito: **NON PULITO**.
   del conteggio scritti nel §4 con il loro peso. Non corretti, con il motivo: i due errori a sfavore della corsia e le
   copie dello stato (insieme spostano il trovato di pochi per cento e non cambiano nessuna conclusione); il test delle
   regole d'inoltro va con il calendario vero della corsia (§7 punto 3), che le userà.
+
+**Giro 5** (stessa skill gstack completa, eseguita da un'istanza di Claude, + revisore esterno nuovo, sulle correzioni
+del giro 4). Revisore esterno: **PULITO**, 1 BASSO (l'intestazione di `tabelle.txt` diceva "nf = 8" anche sopra la
+corsa con 16). gstack: **0 CRITICAL**, 4 informativi: la stessa intestazione; il docstring di `corsia.py` diceva "nessun
+calendario scende sotto il limite" senza l'eccezione degli invii doppi (fino a 2 cicli sul limite lungo i passi, la
+riga migliore non cambia); la tabella del §4 non è scritta da un programma salvato e non ha la corsa con 16 core
+veloci; "fino a 905 → 873" vale per il solo core mirato (circa 870 togliendo anche gli invii doppi). Correzioni: tutte
+e quattro fatte nel testo (nessun numero dei risultati cambia); riletta da un revisore nuovo (sotto).
