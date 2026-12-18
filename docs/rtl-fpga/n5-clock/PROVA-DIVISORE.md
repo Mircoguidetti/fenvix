@@ -186,6 +186,10 @@ programmi mentre Verilator si compilava; dentro i "circa 10 minuti" della stima.
   cartella nuova a ogni avvio ed errore esplicito con uscita diversa da 0, piano B.
 - Rilettura delle correzioni del giro 5 (skill gstack `review` a mano, `gstack/11-rilettura-giro5.md`): **pulito**,
   1 medio (`misura_q5.sh` scriveva "FERMATO" e usciva con 0 anche se il convertitore si rompeva). Corretto: lo script
-  legge il codice di uscita del convertitore (2 = rifiuto vero, altro = ERRORE con uscita 1) e a misura riuscita
+  legge il codice di uscita del convertitore (0 = convertito, altro = ERRORE con uscita 1, tranne il rifiuto) e a misura riuscita
   cancella la sua cartella. La parte "revisore esterno" di quel rapporto l'ha fatta la stessa istanza: non conta,
   il revisore esterno nuovo è nel rapporto 12.
+- Revisore esterno nuovo sulla rilettura (`gstack/12-revisore-esterno-rilettura.md`): **pulito**, 1 medio (convertitore
+  mancante: python3 esce con 2 e lo script scriveva "FERMATO"), 1 basso (strumento esterno rotto scritto "FERMATO").
+  Corretto: "FERMATO" solo con codice 2, riga `ERRORE:` del convertitore e senza "è fallito" (strumento esterno
+  fallito); controllo che il convertitore esista. Questa correzione la rilegge il revisore del passo successivo.

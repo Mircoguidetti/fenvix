@@ -6,6 +6,7 @@ set -u
 C=$(cd "$(dirname "$0")" && pwd)
 L=$(mktemp -d /tmp/n5_q5.XXXXXX)   # cartella nuova a ogni avvio: due misure insieme non si disturbano
 CONV="$C/../../../fase1/fnxir/converti.py"
+[ -f "$CONV" ] || { echo "ERRORE: convertitore $CONV non trovato"; exit 1; }
 errori=0
 for f in q q2 qf qc qvf; do
   for var in r2 r1; do
@@ -13,8 +14,12 @@ for f in q q2 qf qc qvf; do
     sed "s/assign r_o = r2;/assign r_o = $var;/" "$C/$f.v" > "$v"
     grep -q "assign r_o = $var;" "$v" || { echo "$f $var: ERRORE, riga r_o non trovata"; errori=1; continue; }
     python3 -I "$CONV" verilog "$v" --top q -o "$L/${f}_$var.fnx" > "$L/${f}_$var.log" 2>&1
-    cod=$?   # converti.py: 0 = convertito, 2 = rifiuto con ErroreConversione, altro = guasto
-    if [ $cod -eq 2 ]; then echo "$f.v r_o=$var: FERMATO dal convertitore: $(head -1 "$L/${f}_$var.log")"; continue; fi
+    cod=$?   # converti.py: 0 = convertito, 2 = ErroreConversione; python3 esce con 2 anche se il file non c'è
+    prima=$(head -1 "$L/${f}_$var.log")
+    # rifiuto vero: codice 2, riga "ERRORE: ..." del convertitore, e non uno strumento esterno fallito ("è fallito")
+    if [ $cod -eq 2 ] && [[ "$prima" == ERRORE:* ]] && ! grep -q "è fallito" "$L/${f}_$var.log"; then
+      echo "$f.v r_o=$var: FERMATO dal convertitore: $prima"; continue
+    fi
     if [ $cod -ne 0 ] || [ ! -s "$L/${f}_$var.fnx" ]; then
       echo "$f.v r_o=$var: ERRORE del convertitore (uscita $cod): $(tail -1 "$L/${f}_$var.log")"; errori=1; continue
     fi
