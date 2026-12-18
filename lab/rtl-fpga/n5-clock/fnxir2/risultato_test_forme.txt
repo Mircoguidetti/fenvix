@@ -1,0 +1,11 @@
+posedge semplice: clock {'clk': (2, 0)}, 0 fermate su 32 corse
+negedge porta: clock {'clk': (2, 0)}, 0 fermate su 32 corse
+negedge clock + negedge reset: clock {'clk': (2, 0)}, 0 fermate su 32 corse
+    guasto E = R visto con --public-flat-rw: tick attivo 0 (tick base 1): uscita y diversa: interprete 0x1, verilator 0x0
+    guasto E = R visto senza --public-flat-rw: tick attivo 0 (tick base 1): uscita y diversa: interprete 0x1, verilator senza --public-flat-rw 0x0
+negedge clock + posedge reset: clock {'clk': (2, 0)}, 0 fermate su 32 corse
+posedge clock + negedge reset: clock {'clk': (2, 0)}, 0 fermate su 32 corse
+    guasto E = R visto con --public-flat-rw: tick attivo 0 (tick base 0): uscita y diversa: interprete 0x5, verilator 0x0
+    guasto E = R visto senza --public-flat-rw: tick attivo 0 (tick base 0): uscita y diversa: interprete 0x5, verilator senza --public-flat-rw 0x0
+due clock: clock {'clk': (2, 0), 'clk2': (4, 1)}, 0 fermate su 32 corse
+totale: 192 corse da 400 tick attivi, 0 fermate

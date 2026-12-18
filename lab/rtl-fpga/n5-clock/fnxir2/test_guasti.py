@@ -56,10 +56,10 @@ def reg_per_nome(f, nome):
     return next(i for i, d in f.regs.items() if d["nome"] == nome)
 
 
-def senza_fronte_reset(f):
+def senza_fronte_reset(f, nome="d"):
     """Reset attivo basso con lo schema di oggi (E = R): resetta subito, anche senza fronte."""
     g = copy.deepcopy(f)
-    d = reg_per_nome(g, "d")
+    d = reg_per_nome(g, nome)
     r, v, e = g.areset[d]
     g.areset[d] = (r, v, r)
     # la lettura mux(E, V, q) torna mux(R, V, q)

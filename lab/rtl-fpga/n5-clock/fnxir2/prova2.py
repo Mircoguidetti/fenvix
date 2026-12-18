@@ -41,17 +41,34 @@ def prepara(file_v, top, clock_testi, cartella, definizioni=()):
             "so0": so0, "so1": so1, "top": top, "rapporto": rapporto}
 
 
-def corsa(p, modo, seme, n_tick, reset=(), p_reset=0.05, interp=None):
+def nuovo_interprete(p, modo):
+    if modo == "v2":
+        return I2.Interprete2(p["f2"])
+    return B2.InterpreteV0Abbassato(I0.Interprete(p["g"], "tabella"), p["info"]["attivi"],
+                                    p["info"]["periodo_comune"])
+
+
+def prepara_senza_pfrw(p, file_v, cartella, definizioni=()):
+    p["so_senza"] = B2.compila_senza_pfrw(file_v, p["top"], os.path.join(cartella, "vl_senza"), p["ingressi"],
+                                          p["uscite"], p["clock_banco"], definizioni)
+
+
+def corsa_senza_pfrw(p, modo, seme, n_tick, reset=(), p_reset=0.05, iniziali=None):
+    vl = B2.ModelloVerilator2(p["so_senza"], p["top"], p["ingressi"], p["uscite"], p["clock_banco"], 0)
+    banco = B2.BancoCasuale(p["ingressi"], seme, reset, p_reset, iniziali)
+    try:
+        return B2.confronta_uscite(nuovo_interprete(p, modo), vl, p["f2"], banco, n_tick)
+    finally:
+        vl.chiudi()
+
+
+def corsa(p, modo, seme, n_tick, reset=(), p_reset=0.05, interp=None, iniziali=None):
     """Una corsa; ritorna il dizionario dei risultati o solleva Differenza."""
     if interp is None:
-        if modo == "v2":
-            interp = I2.Interprete2(p["f2"])
-        else:
-            interp = B2.InterpreteV0Abbassato(I0.Interprete(p["g"], "tabella"), p["info"]["attivi"],
-                                              p["info"]["periodo_comune"])
+        interp = nuovo_interprete(p, modo)
     vl0 = B2.ModelloVerilator2(p["so0"], p["top"], p["ingressi"], p["uscite"], p["clock_banco"], 0)
     vl1 = B2.ModelloVerilator2(p["so1"], p["top"], p["ingressi"], p["uscite"], p["clock_banco"], 1)
-    banco = B2.BancoCasuale(p["ingressi"], seme, reset, p_reset)
+    banco = B2.BancoCasuale(p["ingressi"], seme, reset, p_reset, iniziali)
     try:
         return B2.confronta2(interp, vl0, vl1, p["f2"], p["top"], banco, n_tick)
     finally:

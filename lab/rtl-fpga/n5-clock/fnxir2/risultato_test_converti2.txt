@@ -1,0 +1,20 @@
+OK  posedge semplice: accettato: domini ['clk'], areset 0
+OK  negedge porta: accettato: domini ['clk~'], areset 0
+OK  negedge clock + negedge reset: accettato: domini ['*', 'clk~'], areset 1
+OK  negedge clock + posedge reset: accettato: domini ['clk~'], areset 1
+OK  posedge clock + negedge reset: accettato: domini ['*', 'clk'], areset 1
+OK  due clock: accettato: domini ['clk', 'clk2'], areset 0
+OK  discesa da filo negato: --clock clk: per CIRCT è un ingresso di dati, non di clock: è usato in logica (clock negato con un filo, porta di clock fatta con logica, clock letto come dato) o non è un clock: non supportato (D5)
+OK  reset basso da filo negato: registro r: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --public-flat-rw)
+OK  reset da logica: registro r: reset asincrono non preso da una porta di 1 bit (logica o registro sul reset): non supportato (D5)
+OK  reset basso da logica: registro r: reset asincrono non preso da una porta di 1 bit (logica o registro sul reset): non supportato (D5)
+OK  clock generato (divisore): registro alla riga 15: il clock non è un ingresso del modulo (clock generato da registro o logica: non supportato nella v1, D5; il risultato dipende da come è scritto e dal simulatore, misura del pass
+OK  porta di clock a mano (and): --clock clk: per CIRCT è un ingresso di dati, non di clock: è usato in logica (clock negato con un filo, porta di clock fatta con logica, clock letto come dato) o non è un clock: non supportato (D5)
+OK  clock non dichiarato: registro alla riga 12: clock clk2 non dichiarato: aggiungere --clock clk2=PERIODO[@FASE] (tick base; solo rapporti interi, D4)
+OK  --clock su porta non clock: --clock a: per CIRCT è un ingresso di dati, non di clock: è usato in logica (clock negato con un filo, porta di clock fatta con logica, clock letto come dato) o non è un clock: non supportato (D5)
+OK  clock usato come dato: clock usato come dato alla riga 12: non supportato in v0
+OK  discesa da filo negato, secondo clock: --clock clk2: per CIRCT è un ingresso di dati, non di clock: è usato in logica (clock negato con un filo, porta di clock fatta con logica, clock letto come dato) o non è un clock: non supportato (D5)
+OK  clock dichiarato e non usato: --clock clk2: la porta non è usata da niente; togliere --clock clk2 (resta un ingresso di 1 bit senza effetto)
+OK  periodo dispari: clock clk: periodo 3 non pari o minore di 2
+OK  fase troppo grande: clock clk: fase 2 fuori da 0..1 (un clock che parte alto non è supportato: in Verilator darebbe una salita in più al primo eval, D11)
+risultati: 19 su 19 come atteso

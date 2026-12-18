@@ -119,7 +119,17 @@ class Convertitore2(C.Convertitore):
                 raise ErroreConversione("id degli ingressi diversi (errore interno di converti2)")
         self.fnx = nuovo
         porte_clock = set(self.clock_ingressi.values())
+        porte_dato = {nm for _i, nm, _w in nuovo.ingressi}
+        nuovo._nomi_id = {nm: i for i, nm, _w in nuovo.ingressi}
         for nome in self.dich:
+            if nome in porte_dato and not any(self.usi.get(ssa) for ssa in self.ssa_ingressi
+                                              if self.valori[ssa] == nuovo._nomi_id[nome]):
+                raise ErroreConversione(f"--clock {nome}: la porta non è usata da niente; togliere --clock {nome} "
+                                        f"(resta un ingresso di 1 bit senza effetto)")
+            if nome in porte_dato:
+                raise ErroreConversione(f"--clock {nome}: per CIRCT è un ingresso di dati, non di clock: è usato in "
+                                        f"logica (clock negato con un filo, porta di clock fatta con logica, clock "
+                                        f"letto come dato) o non è un clock: non supportato (D5)")
             if nome not in porte_clock:
                 raise ErroreConversione(f"--clock {nome}: non è un ingresso di clock del modulo "
                                         f"(clock: {sorted(porte_clock)})")

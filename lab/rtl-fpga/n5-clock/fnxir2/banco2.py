@@ -50,6 +50,40 @@ def compila2(file_v, top, cartella, ingressi, uscite, clock, definizioni=(), x_a
                      definizioni, x_assign, x_initial)
 
 
+def compila_senza_pfrw(file_v, top, cartella, ingressi, uscite, clock, definizioni=()):
+    """Come compila2, ma senza --public-flat-rw (T5, D6): stessi passi di verilator.compila (copiati qui, il file
+    della fase 1 non cambia). Senza l'opzione VPI non vede lo stato: si confrontano solo le uscite."""
+    import subprocess
+    nomi = list(clock)
+    ingr = list(ingressi) + [(n, 1) for n in nomi[1:]]
+    os.makedirs(cartella, exist_ok=True)
+    obj = os.path.join(cartella, "obj")
+    cartelle = sorted({os.path.dirname(os.path.abspath(x)) for x in file_v})
+    cmd = [V._verilator(), "--cc", "--build", "-j", "4", "--vpi", "--x-initial", "0", "--x-assign", "0",
+           "--no-timing", "-Wno-fatal", "-Wno-lint", "-Wno-style", "--top-module", top,
+           "-CFLAGS", "-fPIC -O1 -fno-gnu-unique", "--Mdir", obj, *[f"-I{c}" for c in cartelle],
+           *[f"-D{d}" for d in definizioni], *file_v]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise V.ErroreVerilator(r.stderr[-3000:])
+    radice = subprocess.run([V._verilator(), "--getenv", "VERILATOR_ROOT"], capture_output=True,
+                            text=True).stdout.strip()
+    classe = f"V{top}"
+    V.controlla_porte(os.path.join(obj, classe + ".h"), ingr, uscite, nomi[0])
+    libs = [os.path.join(obj, f"lib{classe}.a"), os.path.join(obj, "libverilated.a")]
+    so = os.path.join(cartella, "libvl.so")
+    with open(os.path.join(cartella, "porte.inc"), "w") as f:
+        f.write(V._porte_inc(ingr, uscite, nomi[0]))
+    cmd = ["g++", "-shared", "-fPIC", "-O1", "-std=c++17", "-fno-gnu-unique", "-Wl,-Bsymbolic",
+           f"-DVTOP_H=\"{classe}.h\"", f"-DVTOP={classe}", f"-I{cartella}", f"-I{obj}", f"-I{radice}/include",
+           f"-I{radice}/include/vltstd", os.path.join(V.QUI, "vlib.cpp"), "-Wl,--whole-archive", *libs,
+           "-Wl,--no-whole-archive", "-pthread", "-o", so]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise V.ErroreVerilator(r.stderr[-3000:])
+    return so
+
+
 class ModelloVerilator2(V.ModelloVerilator):
     def __init__(self, so, top, ingressi, uscite, clock, rand_reset=0):
         # come ModelloVerilator.__init__ (verilator.py), ma con tutti i clock e gli ingressi a 0 prima del primo eval
@@ -169,6 +203,33 @@ def confronta2(interp, vl0, vl1, f, top, banco, n_attivi, strada="verilog", regi
     return {"tick_attivi": n_attivi, "ultimo_tick_base": t_banco, "hash_finale": hash_finale,
             "registri_confrontati": len(mappa.regs), "memorie_confrontate": len(mappa.mems),
             "solo_verilator": mappa.solo_verilator, "copia1_diversa": sorted(diversi_copia1)}
+
+
+def confronta_uscite(interp, vl, f, banco, n_attivi):
+    """Solo uscite, stretto, per il modello compilato senza --public-flat-rw (VPI non vede lo stato)."""
+    usati = domini_usati(f)
+    clock = dict(f.clocks)
+    t_banco = -1
+    for k in range(n_attivi):
+        t = interp.tick_reale()
+        for u in range(t_banco + 1, t):
+            if fronti_banco(clock, u) & usati:
+                raise Differenza(f"tick attivo {k}: il banco vede fronti usati al tick {u}, l'interprete salta a {t}")
+            vl.livelli(u)
+        if not fronti_banco(clock, t) & usati:
+            raise Differenza(f"tick attivo {k}: l'interprete è al tick {t}, dove il banco non vede fronti usati")
+        ingressi = banco.ingressi(k)
+        interp.imposta(ingressi)
+        vl.imposta(ingressi)
+        oi, o0 = interp.valuta(), vl.valuta()
+        for n in oi:
+            if oi[n] != o0[n]:
+                raise Differenza(f"tick attivo {k} (tick base {t}): uscita {n} diversa: interprete {oi[n]:#x}, "
+                                 f"verilator senza --public-flat-rw {o0[n]:#x}")
+        interp.fronte()
+        vl.livelli(t)
+        t_banco = t
+    return {"tick_attivi": n_attivi, "ultimo_tick_base": t_banco}
 
 
 class InterpreteV0Abbassato:
