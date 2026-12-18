@@ -1,0 +1,18 @@
+misura;righe;minimo;media_geometrica;massimo
+GEM commerciale/Verilator1;18;1.094;3.200;24.259
+GEM commerciale/Verilator1 senza NVDLA (Verilator 3.912 vecchio);13;1.094;3.315;24.259
+GEM commerciale/Verilator1 design Gemmini;2;2.109;3.313;5.205
+GEM commerciale/Verilator1 design NVDLA;5;1.113;2.919;6.713
+GEM commerciale/Verilator1 design OpenPiton1;3;1.637;2.756;4.062
+GEM commerciale/Verilator1 design OpenPiton8;3;4.709;12.046;24.259
+GEM commerciale/Verilator1 design RocketChip;5;1.094;1.708;2.437
+GEM Verilator8/Verilator1 design Gemmini;2;3.918;4.037;4.160
+GEM Verilator8/Verilator1 design OpenPiton1;3;1.568;1.589;1.609
+GEM Verilator8/Verilator1 design OpenPiton8;3;3.281;3.373;3.422
+GEM Verilator8/Verilator1 design RocketChip;5;1.597;1.814;2.052
+GEM commerciale/Verilator8;13;0.538;1.443;7.098
+GEM Verilator8/Verilator1;13;1.568;2.296;4.160
+ESSENT commerciale/Verilator1;9;0.095;0.284;0.917
+ESSENT commerciale/Verilator8 STIMATO (q1 ESSENT / (V8/V1 di GEM), thread di ESSENT non detti);9;0.042;0.124;0.399
+BSG commerciale/Verilator (banco scritto per VCS);1;39.611;;
+SNYDER commerciale/Verilator (DICHIARATO, autore di Verilator, slide);1;0.233;;0.417

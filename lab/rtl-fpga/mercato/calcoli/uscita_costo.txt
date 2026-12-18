@@ -1,0 +1,60 @@
+== Gruppi A e B (oggi Verilator): prezzo massimo che il cliente può pagarci = V - F2, $/h; guadagno netto al prezzo medio 23
+S;max_w0;netto23_w0;max_w0.1;netto23_w0.1;max_w0.25;netto23_w0.25;max_w0.5;netto23_w0.5
+1.25 (cocotb basso);-12.27;-35.27;-9.56;-32.56;-5.51;-28.51;1.26;-21.74
+1.94 (fase2 basso);-10.30;-33.30;-0.13;-23.13;15.13;-7.87;40.56;17.56
+2.3 (cocotb alto);-9.27;-32.27;4.80;-18.20;25.90;2.90;61.07;38.07
+2.32 (fase2 alto);-9.21;-32.21;5.07;-17.93;26.50;3.50;62.21;39.21
+3 (traguardo);-7.27;-30.27;14.37;-8.63;46.84;23.84;100.95;77.95
+pareggio a prezzo 0 e w=0: S = F2/CPU = 5.55
+
+G lr10 = 20.600
+S contro Verilator multithread negli stessi scenari (motore al traguardo): UVM 50% RT10 1.40; UVM 20% RT0 2.14
+== Gruppo C (oggi simulatore commerciale a 1 core), DOPO la fase 5, motore al traguardo, w = 0,25.
+   Prezzo massimo V - F2 con il Piano B (licenza accesa anche con noi); L* Piano B e L* strada Verilator
+scenario;G;q1;S_c;L0;AWS3x;AWS5x;DSim;LstarB_P0;LstarB_P23;LstarV_P0;LstarV_P23
+UVM 50% RT10;lr10 (coerente con S) 20.600;GEM media 3.2;5.22;98.66;99.79;100.55;108.78;3.65;9.10;2.95;7.36
+UVM 50% RT10;lr10 (coerente con S) 20.600;GEM peggiore 24.259;1.30;-7.70;-7.62;-7.57;-6.99;53.01;130.55;12.13;29.87
+UVM 50% RT10;lr10 (coerente con S) 20.600;Snyder alto 0.417;35.34;916.39;925.58;931.71;998.80;0.37;1.04;0.36;1.01
+UVM 50% RT10;lr10 (coerente con S) 20.600;Snyder basso 0.233;62.69;1658.90;1675.42;1686.43;1806.97;0.17;0.54;0.16;0.53
+UVM 50% RT10;lr10 (coerente con S) 20.600;ESSENT media 0.284;51.56;1356.71;1370.25;1379.28;1478.06;0.22;0.68;0.22;0.66
+UVM 50% RT10;lr10 (coerente con S) 20.600;GEM OpenPiton8 12.046;1.90;8.69;8.93;9.09;10.85;17.41;42.95;8.25;20.35
+UVM 20% RT0;lr10 (coerente con S) 20.600;GEM media 3.2;11.46;268.23;271.03;272.90;293.34;1.42;3.61;1.29;3.30
+UVM 20% RT0;lr10 (coerente con S) 20.600;GEM peggiore 24.259;1.88;8.24;8.48;8.64;10.36;17.73;43.75;8.32;20.53
+UVM 20% RT0;lr10 (coerente con S) 20.600;Snyder alto 0.417;85.10;2267.02;2289.53;2304.54;2468.85;0.10;0.37;0.10;0.37
+UVM 20% RT0;lr10 (coerente con S) 20.600;Snyder basso 0.233;151.96;4081.97;4122.39;4149.33;4444.27;0.02;0.17;0.01;0.17
+UVM 20% RT0;lr10 (coerente con S) 20.600;ESSENT media 0.284;124.75;3343.32;3376.46;3398.55;3640.32;0.04;0.22;0.04;0.22
+UVM 20% RT0;lr10 (coerente con S) 20.600;GEM OpenPiton8 12.046;3.36;48.30;48.93;49.35;53.96;6.59;16.33;4.63;11.47
+UVM 50% RT10;GEM 8 thread (sensibilita) 2.296;GEM media 3.2;1.20;-10.21;-10.15;-10.11;-9.72;77.01;189.60;13.06;32.16
+UVM 50% RT10;GEM 8 thread (sensibilita) 2.296;GEM peggiore 24.259;0.77;-22.06;-22.12;-22.16;-22.62;mai;mai;20.55;50.51
+UVM 50% RT10;GEM 8 thread (sensibilita) 2.296;Snyder alto 0.417;4.56;80.93;81.89;82.52;89.48;4.33;10.79;3.38;8.42
+UVM 50% RT10;GEM 8 thread (sensibilita) 2.296;Snyder basso 0.233;7.61;163.69;165.46;166.64;179.56;2.29;5.77;1.99;5.01
+UVM 50% RT10;GEM 8 thread (sensibilita) 2.296;ESSENT media 0.284;6.37;130.01;131.45;132.41;142.90;2.84;7.13;2.40;6.01
+UVM 50% RT10;GEM 8 thread (sensibilita) 2.296;GEM OpenPiton8 12.046;0.83;-20.23;-20.28;-20.31;-20.63;mai;mai;18.88;46.43
+UVM 20% RT0;GEM 8 thread (sensibilita) 2.296;GEM media 3.2;1.66;2.12;2.29;2.41;3.70;23.84;58.78;9.46;23.33
+UVM 20% RT0;GEM 8 thread (sensibilita) 2.296;GEM peggiore 24.259;0.59;-26.86;-26.97;-27.04;-27.84;mai;mai;26.73;65.66
+UVM 20% RT0;GEM 8 thread (sensibilita) 2.296;Snyder alto 0.417;9.87;224.89;227.27;228.85;246.17;1.69;4.28;1.52;3.85
+UVM 20% RT0;GEM 8 thread (sensibilita) 2.296;Snyder basso 0.233;17.32;427.18;431.55;434.46;466.34;0.88;2.29;0.83;2.15
+UVM 20% RT0;GEM 8 thread (sensibilita) 2.296;ESSENT media 0.284;14.28;344.85;348.41;350.78;376.74;1.10;2.83;1.02;2.63
+UVM 20% RT0;GEM 8 thread (sensibilita) 2.296;GEM OpenPiton8 12.046;0.76;-22.40;-22.46;-22.51;-22.98;mai;mai;20.89;51.34
+== Gruppo C con il motore della stima di fase 2 (S_c e prezzo massimo con L = 0, w = 0,25), GEM media e OpenPiton8
+fase 2 basso 1,94x;UVM 50% RT10;lr10 (coerente con S) 20.600;GEM media 3.2;S_c 4.62;max 82.64
+fase 2 basso 1,94x;UVM 50% RT10;lr10 (coerente con S) 20.600;GEM OpenPiton8 12.046;S_c 1.69;max 2.85
+fase 2 basso 1,94x;UVM 20% RT0;lr10 (coerente con S) 20.600;GEM media 3.2;S_c 8.74;max 194.25
+fase 2 basso 1,94x;UVM 20% RT0;lr10 (coerente con S) 20.600;GEM OpenPiton8 12.046;S_c 2.56;max 26.61
+fase 2 basso 1,94x;UVM 50% RT10;GEM 8 thread (sensibilita) 2.296;GEM media 3.2;S_c 1.07;max -13.91
+fase 2 basso 1,94x;UVM 50% RT10;GEM 8 thread (sensibilita) 2.296;GEM OpenPiton8 12.046;S_c 0.74;max -22.80
+fase 2 basso 1,94x;UVM 20% RT0;GEM 8 thread (sensibilita) 2.296;GEM media 3.2;S_c 1.26;max -8.59
+fase 2 basso 1,94x;UVM 20% RT0;GEM 8 thread (sensibilita) 2.296;GEM OpenPiton8 12.046;S_c 0.58;max -27.27
+fase 2 alto 2,32x;UVM 50% RT10;lr10 (coerente con S) 20.600;GEM media 3.2;S_c 4.88;max 89.60
+fase 2 alto 2,32x;UVM 50% RT10;lr10 (coerente con S) 20.600;GEM OpenPiton8 12.046;S_c 1.78;max 5.38
+fase 2 alto 2,32x;UVM 20% RT0;lr10 (coerente con S) 20.600;GEM media 3.2;S_c 9.82;max 223.65
+fase 2 alto 2,32x;UVM 20% RT0;lr10 (coerente con S) 20.600;GEM OpenPiton8 12.046;S_c 2.88;max 35.23
+fase 2 alto 2,32x;UVM 50% RT10;GEM 8 thread (sensibilita) 2.296;GEM media 3.2;S_c 1.13;max -12.30
+fase 2 alto 2,32x;UVM 50% RT10;GEM 8 thread (sensibilita) 2.296;GEM OpenPiton8 12.046;S_c 0.78;max -21.69
+fase 2 alto 2,32x;UVM 20% RT0;GEM 8 thread (sensibilita) 2.296;GEM media 3.2;S_c 1.42;max -4.33
+fase 2 alto 2,32x;UVM 20% RT0;GEM 8 thread (sensibilita) 2.296;GEM OpenPiton8 12.046;S_c 0.65;max -25.33
+OpenPiton8 con il suo G di GEM (8 thread / 1 thread = 3,373, calcoli/uscita_velocita.txt), traguardo, L = 0: UVM 50% RT10 S_c 0.90 max -18.53; UVM 20% RT0 S_c 0.91 max -18.24
+sensibilita, banco b/q1 su tutti e due i lati (G lr10, GEM media, traguardo): UVM 50% RT10 S_c 9.14; UVM 20% RT0 S_c 15.83
+Lstar = licenza minima per ora di lavoro perché in regressione (w = 0) il cliente non perda, a prezzo 0 e 23 (B = Piano B, V = strada Verilator)
+riferimenti: core c7i 0.0892 $/h; AWS 3x-5x = 0.27-0.45 $/h; DSim 2018 2,40 $/h
+pareggio S_c (L=0, w=0,25, prezzo 0) = 1.58; al prezzo 23 = 2.43

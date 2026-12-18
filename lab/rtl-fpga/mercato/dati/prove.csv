@@ -1,0 +1,771 @@
+azienda;strumento;valore;tipo_fonte;fonte;data
+Etched;verilator;0;revisione-17-12:emulatore-13.csv;https://www.synopsys.com/blogs/chip-design/bumblebee-moment-ai-silicon.html;n
+Etched;cocotb;0;revisione-17-12:emulatore-13.csv;https://www.synopsys.com/blogs/chip-design/bumblebee-moment-ai-silicon.html;n
+Etched;uvm;1;revisione-17-12:emulatore-13.csv;https://www.synopsys.com/blogs/chip-design/bumblebee-moment-ai-silicon.html;n
+Etched;sim_comm;0;revisione-17-12:emulatore-13.csv;https://www.synopsys.com/blogs/chip-design/bumblebee-moment-ai-silicon.html;n
+Etched;emulatore;1;revisione-17-12:emulatore-13.csv;https://www.synopsys.com/blogs/chip-design/bumblebee-moment-ai-silicon.html;n
+Etched;fpga;1;revisione-17-12:emulatore-13.csv;https://www.synopsys.com/blogs/chip-design/bumblebee-moment-ai-silicon.html;n
+SambaNova Systems;verilator;0;revisione-17-12:emulatore-13.csv;https://jobs.abven.com/companies/sambanova-systems-2/jobs/90329119-senior-principal-hardware-emulation-engineer;n
+SambaNova Systems;cocotb;0;revisione-17-12:emulatore-13.csv;https://jobs.abven.com/companies/sambanova-systems-2/jobs/90329119-senior-principal-hardware-emulation-engineer;n
+SambaNova Systems;uvm;1;revisione-17-12:emulatore-13.csv;https://jobs.abven.com/companies/sambanova-systems-2/jobs/90329119-senior-principal-hardware-emulation-engineer;n
+SambaNova Systems;sim_comm;0;revisione-17-12:emulatore-13.csv;https://jobs.abven.com/companies/sambanova-systems-2/jobs/90329119-senior-principal-hardware-emulation-engineer;n
+SambaNova Systems;emulatore;1;revisione-17-12:emulatore-13.csv;https://jobs.abven.com/companies/sambanova-systems-2/jobs/90329119-senior-principal-hardware-emulation-engineer;n
+SambaNova Systems;fpga;0;revisione-17-12:emulatore-13.csv;https://jobs.abven.com/companies/sambanova-systems-2/jobs/90329119-senior-principal-hardware-emulation-engineer;n
+Fractile;verilator;1;revisione-17-12:emulatore-13.csv;https://job-boards.eu.greenhouse.io/fractile/jobs/4874020101;n
+Fractile;cocotb;1;revisione-17-12:emulatore-13.csv;https://job-boards.eu.greenhouse.io/fractile/jobs/4874020101;n
+Fractile;uvm;1;revisione-17-12:emulatore-13.csv;https://job-boards.eu.greenhouse.io/fractile/jobs/4874020101;n
+Fractile;sim_comm;0;revisione-17-12:emulatore-13.csv;https://job-boards.eu.greenhouse.io/fractile/jobs/4874020101;n
+Fractile;emulatore;0;revisione-17-12:emulatore-13.csv;https://job-boards.eu.greenhouse.io/fractile/jobs/4874020101;n
+Fractile;fpga;0;revisione-17-12:emulatore-13.csv;https://job-boards.eu.greenhouse.io/fractile/jobs/4874020101;n
+Tenstorrent;verilator;1;revisione-17-12:emulatore-13.csv;https://jobs.entrepreneurs.utoronto.ca/companies/tenstorrent/jobs/51112239-sr-staff-engineer-emulation-validation-lead;n
+Tenstorrent;cocotb;1;revisione-17-12:emulatore-13.csv;https://jobs.entrepreneurs.utoronto.ca/companies/tenstorrent/jobs/51112239-sr-staff-engineer-emulation-validation-lead;n
+Tenstorrent;uvm;1;revisione-17-12:emulatore-13.csv;https://jobs.entrepreneurs.utoronto.ca/companies/tenstorrent/jobs/51112239-sr-staff-engineer-emulation-validation-lead;n
+Tenstorrent;sim_comm;1;revisione-17-12:emulatore-13.csv;https://jobs.entrepreneurs.utoronto.ca/companies/tenstorrent/jobs/51112239-sr-staff-engineer-emulation-validation-lead;n
+Tenstorrent;emulatore;1;revisione-17-12:emulatore-13.csv;https://jobs.entrepreneurs.utoronto.ca/companies/tenstorrent/jobs/51112239-sr-staff-engineer-emulation-validation-lead;n
+Tenstorrent;fpga;1;revisione-17-12:emulatore-13.csv;https://jobs.entrepreneurs.utoronto.ca/companies/tenstorrent/jobs/51112239-sr-staff-engineer-emulation-validation-lead;n
+Positron AI;verilator;0;revisione-17-12:emulatore-13.csv;https://builtin.com/job/lead-emulation-engineer/8431701;2026-04
+Positron AI;cocotb;0;revisione-17-12:emulatore-13.csv;https://builtin.com/job/lead-emulation-engineer/8431701;2026-04
+Positron AI;uvm;0;revisione-17-12:emulatore-13.csv;https://builtin.com/job/lead-emulation-engineer/8431701;2026-04
+Positron AI;sim_comm;0;revisione-17-12:emulatore-13.csv;https://builtin.com/job/lead-emulation-engineer/8431701;2026-04
+Positron AI;emulatore;1;revisione-17-12:emulatore-13.csv;https://builtin.com/job/lead-emulation-engineer/8431701;2026-04
+Positron AI;fpga;0;revisione-17-12:emulatore-13.csv;https://builtin.com/job/lead-emulation-engineer/8431701;2026-04
+Olix;verilator;0;revisione-17-12:emulatore-13.csv;https://olix.com/careersatolix/digital-design-verification-engineer;n
+Olix;cocotb;1;revisione-17-12:emulatore-13.csv;https://olix.com/careersatolix/digital-design-verification-engineer;n
+Olix;uvm;1;revisione-17-12:emulatore-13.csv;https://olix.com/careersatolix/digital-design-verification-engineer;n
+Olix;sim_comm;0;revisione-17-12:emulatore-13.csv;https://olix.com/careersatolix/digital-design-verification-engineer;n
+Olix;emulatore;0;revisione-17-12:emulatore-13.csv;https://olix.com/careersatolix/digital-design-verification-engineer;n
+Olix;fpga;1;revisione-17-12:emulatore-13.csv;https://olix.com/careersatolix/digital-design-verification-engineer;n
+Cerebras Systems;verilator;0;revisione-17-12:emulatore-13.csv;https://builtin.com/job/emulation-engineer/3966589;2025-03
+Cerebras Systems;cocotb;0;revisione-17-12:emulatore-13.csv;https://builtin.com/job/emulation-engineer/3966589;2025-03
+Cerebras Systems;uvm;1;revisione-17-12:emulatore-13.csv;https://builtin.com/job/emulation-engineer/3966589;2025-03
+Cerebras Systems;sim_comm;0;revisione-17-12:emulatore-13.csv;https://builtin.com/job/emulation-engineer/3966589;2025-03
+Cerebras Systems;emulatore;1;revisione-17-12:emulatore-13.csv;https://builtin.com/job/emulation-engineer/3966589;2025-03
+Cerebras Systems;fpga;0;revisione-17-12:emulatore-13.csv;https://builtin.com/job/emulation-engineer/3966589;2025-03
+Groq;verilator;0;revisione-17-12:emulatore-13.csv;https://job-boards.greenhouse.io/groq/jobs/6623938003;n
+Groq;cocotb;0;revisione-17-12:emulatore-13.csv;https://job-boards.greenhouse.io/groq/jobs/6623938003;n
+Groq;uvm;0;revisione-17-12:emulatore-13.csv;https://job-boards.greenhouse.io/groq/jobs/6623938003;n
+Groq;sim_comm;0;revisione-17-12:emulatore-13.csv;https://job-boards.greenhouse.io/groq/jobs/6623938003;n
+Groq;emulatore;1;revisione-17-12:emulatore-13.csv;https://job-boards.greenhouse.io/groq/jobs/6623938003;n
+Groq;fpga;0;revisione-17-12:emulatore-13.csv;https://job-boards.greenhouse.io/groq/jobs/6623938003;n
+FuriosaAI;verilator;0;revisione-17-12:emulatore-13.csv;https://furiosa.ai/careers/hardware---senior-emulation-engineer;n
+FuriosaAI;cocotb;0;revisione-17-12:emulatore-13.csv;https://furiosa.ai/careers/hardware---senior-emulation-engineer;n
+FuriosaAI;uvm;1;revisione-17-12:emulatore-13.csv;https://furiosa.ai/careers/hardware---senior-emulation-engineer;n
+FuriosaAI;sim_comm;0;revisione-17-12:emulatore-13.csv;https://furiosa.ai/careers/hardware---senior-emulation-engineer;n
+FuriosaAI;emulatore;1;revisione-17-12:emulatore-13.csv;https://furiosa.ai/careers/hardware---senior-emulation-engineer;n
+FuriosaAI;fpga;0;revisione-17-12:emulatore-13.csv;https://furiosa.ai/careers/hardware---senior-emulation-engineer;n
+Taalas;verilator;0;revisione-17-12:emulatore-13.csv;https://taalas.com/position/digital-design-verification-engineer/;n
+Taalas;cocotb;0;revisione-17-12:emulatore-13.csv;https://taalas.com/position/digital-design-verification-engineer/;n
+Taalas;uvm;1;revisione-17-12:emulatore-13.csv;https://taalas.com/position/digital-design-verification-engineer/;n
+Taalas;sim_comm;0;revisione-17-12:emulatore-13.csv;https://taalas.com/position/digital-design-verification-engineer/;n
+Taalas;emulatore;1;revisione-17-12:emulatore-13.csv;https://taalas.com/position/digital-design-verification-engineer/;n
+Taalas;fpga;0;revisione-17-12:emulatore-13.csv;https://taalas.com/position/digital-design-verification-engineer/;n
+Lightmatter;verilator;0;revisione-17-12:emulatore-13.csv;https://job-boards.greenhouse.io/lightmatter/jobs/5026014008;n
+Lightmatter;cocotb;0;revisione-17-12:emulatore-13.csv;https://job-boards.greenhouse.io/lightmatter/jobs/5026014008;n
+Lightmatter;uvm;1;revisione-17-12:emulatore-13.csv;https://job-boards.greenhouse.io/lightmatter/jobs/5026014008;n
+Lightmatter;sim_comm;1;revisione-17-12:emulatore-13.csv;https://job-boards.greenhouse.io/lightmatter/jobs/5026014008;n
+Lightmatter;emulatore;1;revisione-17-12:emulatore-13.csv;https://job-boards.greenhouse.io/lightmatter/jobs/5026014008;n
+Lightmatter;fpga;0;revisione-17-12:emulatore-13.csv;https://job-boards.greenhouse.io/lightmatter/jobs/5026014008;n
+Celestial AI;verilator;0;revisione-17-12:emulatore-13.csv;https://jobs.engine.xyz/companies/celestial-ai/jobs/58262876-verification-emulation-methodology-engineer;n
+Celestial AI;cocotb;0;revisione-17-12:emulatore-13.csv;https://jobs.engine.xyz/companies/celestial-ai/jobs/58262876-verification-emulation-methodology-engineer;n
+Celestial AI;uvm;1;revisione-17-12:emulatore-13.csv;https://jobs.engine.xyz/companies/celestial-ai/jobs/58262876-verification-emulation-methodology-engineer;n
+Celestial AI;sim_comm;1;revisione-17-12:emulatore-13.csv;https://jobs.engine.xyz/companies/celestial-ai/jobs/58262876-verification-emulation-methodology-engineer;n
+Celestial AI;emulatore;1;revisione-17-12:emulatore-13.csv;https://jobs.engine.xyz/companies/celestial-ai/jobs/58262876-verification-emulation-methodology-engineer;n
+Celestial AI;fpga;1;revisione-17-12:emulatore-13.csv;https://jobs.engine.xyz/companies/celestial-ai/jobs/58262876-verification-emulation-methodology-engineer;n
+Enfabrica;verilator;0;revisione-17-12:emulatore-13.csv;https://builtin.com/job/hardware-emulation-engineer/2722018;n
+Enfabrica;cocotb;0;revisione-17-12:emulatore-13.csv;https://builtin.com/job/hardware-emulation-engineer/2722018;n
+Enfabrica;uvm;1;revisione-17-12:emulatore-13.csv;https://builtin.com/job/hardware-emulation-engineer/2722018;n
+Enfabrica;sim_comm;0;revisione-17-12:emulatore-13.csv;https://builtin.com/job/hardware-emulation-engineer/2722018;n
+Enfabrica;emulatore;1;revisione-17-12:emulatore-13.csv;https://builtin.com/job/hardware-emulation-engineer/2722018;n
+Enfabrica;fpga;0;revisione-17-12:emulatore-13.csv;https://builtin.com/job/hardware-emulation-engineer/2722018;n
+SiMa.ai;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://synopsys.com/blogs/chip-design/cloud-ai-chip-emulation.html | https://www.synopsys.com/blogs/chip-design/sima-ai-bug-free-physical-ai-silicon.html | totale: https://secure.businesswire.com/news/home/20260928291227/en/;2024-10-21 / 2026-01-22
+SiMa.ai;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://synopsys.com/blogs/chip-design/cloud-ai-chip-emulation.html | https://www.synopsys.com/blogs/chip-design/sima-ai-bug-free-physical-ai-silicon.html | totale: https://secure.businesswire.com/news/home/20260928291227/en/;2024-10-21 / 2026-01-22
+SiMa.ai;uvm;0;revisione-17-12:emulatore-usa-canada.csv;https://synopsys.com/blogs/chip-design/cloud-ai-chip-emulation.html | https://www.synopsys.com/blogs/chip-design/sima-ai-bug-free-physical-ai-silicon.html | totale: https://secure.businesswire.com/news/home/20260928291227/en/;2024-10-21 / 2026-01-22
+SiMa.ai;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://synopsys.com/blogs/chip-design/cloud-ai-chip-emulation.html | https://www.synopsys.com/blogs/chip-design/sima-ai-bug-free-physical-ai-silicon.html | totale: https://secure.businesswire.com/news/home/20260928291227/en/;2024-10-21 / 2026-01-22
+SiMa.ai;emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://synopsys.com/blogs/chip-design/cloud-ai-chip-emulation.html | https://www.synopsys.com/blogs/chip-design/sima-ai-bug-free-physical-ai-silicon.html | totale: https://secure.businesswire.com/news/home/20260928291227/en/;2024-10-21 / 2026-01-22
+SiMa.ai;fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://synopsys.com/blogs/chip-design/cloud-ai-chip-emulation.html | https://www.synopsys.com/blogs/chip-design/sima-ai-bug-free-physical-ai-silicon.html | totale: https://secure.businesswire.com/news/home/20260928291227/en/;2024-10-21 / 2026-01-22
+Ampere Computing;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://community.cadence.com/cadence_blogs_8/b/corporate-news/posts/ampere-is-creating-cloud-native-processors;2024-06-27
+Ampere Computing;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://community.cadence.com/cadence_blogs_8/b/corporate-news/posts/ampere-is-creating-cloud-native-processors;2024-06-27
+Ampere Computing;uvm;0;revisione-17-12:emulatore-usa-canada.csv;https://community.cadence.com/cadence_blogs_8/b/corporate-news/posts/ampere-is-creating-cloud-native-processors;2024-06-27
+Ampere Computing;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://community.cadence.com/cadence_blogs_8/b/corporate-news/posts/ampere-is-creating-cloud-native-processors;2024-06-27
+Ampere Computing;emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://community.cadence.com/cadence_blogs_8/b/corporate-news/posts/ampere-is-creating-cloud-native-processors;2024-06-27
+Ampere Computing;fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://community.cadence.com/cadence_blogs_8/b/corporate-news/posts/ampere-is-creating-cloud-native-processors;2024-06-27
+Akeana;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://www.cadence.com/en_US/home/resources/success-stories/akeana-case-study-ss.html | fondi: https://www.datacenterdynamics.com/en/news/risc-v-startup-akeana-raises-100m-exits-stealth-mode-and-launches-processor-and-ip-portfolios/;2025-04-02
+Akeana;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://www.cadence.com/en_US/home/resources/success-stories/akeana-case-study-ss.html | fondi: https://www.datacenterdynamics.com/en/news/risc-v-startup-akeana-raises-100m-exits-stealth-mode-and-launches-processor-and-ip-portfolios/;2025-04-02
+Akeana;uvm;0;revisione-17-12:emulatore-usa-canada.csv;https://www.cadence.com/en_US/home/resources/success-stories/akeana-case-study-ss.html | fondi: https://www.datacenterdynamics.com/en/news/risc-v-startup-akeana-raises-100m-exits-stealth-mode-and-launches-processor-and-ip-portfolios/;2025-04-02
+Akeana;sim_comm;1;revisione-17-12:emulatore-usa-canada.csv;https://www.cadence.com/en_US/home/resources/success-stories/akeana-case-study-ss.html | fondi: https://www.datacenterdynamics.com/en/news/risc-v-startup-akeana-raises-100m-exits-stealth-mode-and-launches-processor-and-ip-portfolios/;2025-04-02
+Akeana;emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://www.cadence.com/en_US/home/resources/success-stories/akeana-case-study-ss.html | fondi: https://www.datacenterdynamics.com/en/news/risc-v-startup-akeana-raises-100m-exits-stealth-mode-and-launches-processor-and-ip-portfolios/;2025-04-02
+Akeana;fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://www.cadence.com/en_US/home/resources/success-stories/akeana-case-study-ss.html | fondi: https://www.datacenterdynamics.com/en/news/risc-v-startup-akeana-raises-100m-exits-stealth-mode-and-launches-processor-and-ip-portfolios/;2025-04-02
+EnCharge AI;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/senior-emulation-engineer/8996237 | fondi: https://techcrunch.com/2025/02/13/encharge-raises-100m-to-accelerate-ai-using-analog-chips/;2026 (reposted 4 mesi fa, sede lavoro India remote)
+EnCharge AI;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/senior-emulation-engineer/8996237 | fondi: https://techcrunch.com/2025/02/13/encharge-raises-100m-to-accelerate-ai-using-analog-chips/;2026 (reposted 4 mesi fa, sede lavoro India remote)
+EnCharge AI;uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/senior-emulation-engineer/8996237 | fondi: https://techcrunch.com/2025/02/13/encharge-raises-100m-to-accelerate-ai-using-analog-chips/;2026 (reposted 4 mesi fa, sede lavoro India remote)
+EnCharge AI;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/senior-emulation-engineer/8996237 | fondi: https://techcrunch.com/2025/02/13/encharge-raises-100m-to-accelerate-ai-using-analog-chips/;2026 (reposted 4 mesi fa, sede lavoro India remote)
+EnCharge AI;emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/senior-emulation-engineer/8996237 | fondi: https://techcrunch.com/2025/02/13/encharge-raises-100m-to-accelerate-ai-using-analog-chips/;2026 (reposted 4 mesi fa, sede lavoro India remote)
+EnCharge AI;fpga;1;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/senior-emulation-engineer/8996237 | fondi: https://techcrunch.com/2025/02/13/encharge-raises-100m-to-accelerate-ai-using-analog-chips/;2026 (reposted 4 mesi fa, sede lavoro India remote)
+MatX;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://job-boards.greenhouse.io/matx/jobs/5229975008 | fondi: https://techcrunch.com/2026/02/24/nvidia-challenger-ai-chip-startup-matx-raised-500m/;n (data annuncio non mostrata)
+MatX;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://job-boards.greenhouse.io/matx/jobs/5229975008 | fondi: https://techcrunch.com/2026/02/24/nvidia-challenger-ai-chip-startup-matx-raised-500m/;n (data annuncio non mostrata)
+MatX;uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://job-boards.greenhouse.io/matx/jobs/5229975008 | fondi: https://techcrunch.com/2026/02/24/nvidia-challenger-ai-chip-startup-matx-raised-500m/;n (data annuncio non mostrata)
+MatX;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://job-boards.greenhouse.io/matx/jobs/5229975008 | fondi: https://techcrunch.com/2026/02/24/nvidia-challenger-ai-chip-startup-matx-raised-500m/;n (data annuncio non mostrata)
+MatX;emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://job-boards.greenhouse.io/matx/jobs/5229975008 | fondi: https://techcrunch.com/2026/02/24/nvidia-challenger-ai-chip-startup-matx-raised-500m/;n (data annuncio non mostrata)
+MatX;fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://job-boards.greenhouse.io/matx/jobs/5229975008 | fondi: https://techcrunch.com/2026/02/24/nvidia-challenger-ai-chip-startup-matx-raised-500m/;n (data annuncio non mostrata)
+d-Matrix;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/emulation-engineer-senior-staff/2694601 | fondi: https://www.hpcwire.com/off-the-wire/d-matrix-closes-275m-series-c-funding-bringing-total-raised-to-450m;rimosso 2024-08-21
+d-Matrix;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/emulation-engineer-senior-staff/2694601 | fondi: https://www.hpcwire.com/off-the-wire/d-matrix-closes-275m-series-c-funding-bringing-total-raised-to-450m;rimosso 2024-08-21
+d-Matrix;uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/emulation-engineer-senior-staff/2694601 | fondi: https://www.hpcwire.com/off-the-wire/d-matrix-closes-275m-series-c-funding-bringing-total-raised-to-450m;rimosso 2024-08-21
+d-Matrix;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/emulation-engineer-senior-staff/2694601 | fondi: https://www.hpcwire.com/off-the-wire/d-matrix-closes-275m-series-c-funding-bringing-total-raised-to-450m;rimosso 2024-08-21
+d-Matrix;emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/emulation-engineer-senior-staff/2694601 | fondi: https://www.hpcwire.com/off-the-wire/d-matrix-closes-275m-series-c-funding-bringing-total-raised-to-450m;rimosso 2024-08-21
+d-Matrix;fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/emulation-engineer-senior-staff/2694601 | fondi: https://www.hpcwire.com/off-the-wire/d-matrix-closes-275m-series-c-funding-bringing-total-raised-to-450m;rimosso 2024-08-21
+Rain AI;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.somacap.com/companies/rain-neuromorphics-2/jobs/39795871-design-verification-engineer | stato: https://crypto.news/openai-acquires-rain-ai-patents-takeover-talks-fail/;n / 2026-08-06
+Rain AI;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.somacap.com/companies/rain-neuromorphics-2/jobs/39795871-design-verification-engineer | stato: https://crypto.news/openai-acquires-rain-ai-patents-takeover-talks-fail/;n / 2026-08-06
+Rain AI;uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://jobs.somacap.com/companies/rain-neuromorphics-2/jobs/39795871-design-verification-engineer | stato: https://crypto.news/openai-acquires-rain-ai-patents-takeover-talks-fail/;n / 2026-08-06
+Rain AI;sim_comm;1;revisione-17-12:emulatore-usa-canada.csv;https://jobs.somacap.com/companies/rain-neuromorphics-2/jobs/39795871-design-verification-engineer | stato: https://crypto.news/openai-acquires-rain-ai-patents-takeover-talks-fail/;n / 2026-08-06
+Rain AI;emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://jobs.somacap.com/companies/rain-neuromorphics-2/jobs/39795871-design-verification-engineer | stato: https://crypto.news/openai-acquires-rain-ai-patents-takeover-talks-fail/;n / 2026-08-06
+Rain AI;fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.somacap.com/companies/rain-neuromorphics-2/jobs/39795871-design-verification-engineer | stato: https://crypto.news/openai-acquires-rain-ai-patents-takeover-talks-fail/;n / 2026-08-06
+Rivos;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://simplify.jobs/p/0dabc640-cad5-4f01-ac26-c828311129c9/Silicon-Emulation-Engineer | https://jobs.lever.co/rivosinc/40e4091f-8c02-4715-9c58-0c7162cfd1bc;2024-06-27
+Rivos;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://simplify.jobs/p/0dabc640-cad5-4f01-ac26-c828311129c9/Silicon-Emulation-Engineer | https://jobs.lever.co/rivosinc/40e4091f-8c02-4715-9c58-0c7162cfd1bc;2024-06-27
+Rivos;uvm;0;revisione-17-12:emulatore-usa-canada.csv;https://simplify.jobs/p/0dabc640-cad5-4f01-ac26-c828311129c9/Silicon-Emulation-Engineer | https://jobs.lever.co/rivosinc/40e4091f-8c02-4715-9c58-0c7162cfd1bc;2024-06-27
+Rivos;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://simplify.jobs/p/0dabc640-cad5-4f01-ac26-c828311129c9/Silicon-Emulation-Engineer | https://jobs.lever.co/rivosinc/40e4091f-8c02-4715-9c58-0c7162cfd1bc;2024-06-27
+Rivos;emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://simplify.jobs/p/0dabc640-cad5-4f01-ac26-c828311129c9/Silicon-Emulation-Engineer | https://jobs.lever.co/rivosinc/40e4091f-8c02-4715-9c58-0c7162cfd1bc;2024-06-27
+Rivos;fpga;1;revisione-17-12:emulatore-usa-canada.csv;https://simplify.jobs/p/0dabc640-cad5-4f01-ac26-c828311129c9/Silicon-Emulation-Engineer | https://jobs.lever.co/rivosinc/40e4091f-8c02-4715-9c58-0c7162cfd1bc;2024-06-27
+Ventana Micro Systems;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://www.career.com/job/ventana-micro-systems/senior-emulation-engineer/j202512301504382883689;2025-12-29
+Ventana Micro Systems;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://www.career.com/job/ventana-micro-systems/senior-emulation-engineer/j202512301504382883689;2025-12-29
+Ventana Micro Systems;uvm;0;revisione-17-12:emulatore-usa-canada.csv;https://www.career.com/job/ventana-micro-systems/senior-emulation-engineer/j202512301504382883689;2025-12-29
+Ventana Micro Systems;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://www.career.com/job/ventana-micro-systems/senior-emulation-engineer/j202512301504382883689;2025-12-29
+Ventana Micro Systems;emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://www.career.com/job/ventana-micro-systems/senior-emulation-engineer/j202512301504382883689;2025-12-29
+Ventana Micro Systems;fpga;1;revisione-17-12:emulatore-usa-canada.csv;https://www.career.com/job/ventana-micro-systems/senior-emulation-engineer/j202512301504382883689;2025-12-29
+Velaura AI (ex Auradine);verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.lever.co/velaura/8cb2f568-3617-46d3-af01-d90170dca6f5 | fondi: https://www.datacenterdynamics.com/en/news/former-cryptomining-startup-velaura-ai-raises-110m-for-its-ultra-low-power-offerings/;letto 2026-11
+Velaura AI (ex Auradine);cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.lever.co/velaura/8cb2f568-3617-46d3-af01-d90170dca6f5 | fondi: https://www.datacenterdynamics.com/en/news/former-cryptomining-startup-velaura-ai-raises-110m-for-its-ultra-low-power-offerings/;letto 2026-11
+Velaura AI (ex Auradine);uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://jobs.lever.co/velaura/8cb2f568-3617-46d3-af01-d90170dca6f5 | fondi: https://www.datacenterdynamics.com/en/news/former-cryptomining-startup-velaura-ai-raises-110m-for-its-ultra-low-power-offerings/;letto 2026-11
+Velaura AI (ex Auradine);sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.lever.co/velaura/8cb2f568-3617-46d3-af01-d90170dca6f5 | fondi: https://www.datacenterdynamics.com/en/news/former-cryptomining-startup-velaura-ai-raises-110m-for-its-ultra-low-power-offerings/;letto 2026-11
+Velaura AI (ex Auradine);emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://jobs.lever.co/velaura/8cb2f568-3617-46d3-af01-d90170dca6f5 | fondi: https://www.datacenterdynamics.com/en/news/former-cryptomining-startup-velaura-ai-raises-110m-for-its-ultra-low-power-offerings/;letto 2026-11
+Velaura AI (ex Auradine);fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.lever.co/velaura/8cb2f568-3617-46d3-af01-d90170dca6f5 | fondi: https://www.datacenterdynamics.com/en/news/former-cryptomining-startup-velaura-ai-raises-110m-for-its-ultra-low-power-offerings/;letto 2026-11
+Efficient Computer;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://www.builtinsf.com/job/design-verification-and-emulation-manager/8531560 | fondi: https://siliconangle.com/2026/02/18/efficient-computer-raises-60m-keep-ai-devices-running-months-end/;rimosso 2026-08-10
+Efficient Computer;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://www.builtinsf.com/job/design-verification-and-emulation-manager/8531560 | fondi: https://siliconangle.com/2026/02/18/efficient-computer-raises-60m-keep-ai-devices-running-months-end/;rimosso 2026-08-10
+Efficient Computer;uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://www.builtinsf.com/job/design-verification-and-emulation-manager/8531560 | fondi: https://siliconangle.com/2026/02/18/efficient-computer-raises-60m-keep-ai-devices-running-months-end/;rimosso 2026-08-10
+Efficient Computer;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://www.builtinsf.com/job/design-verification-and-emulation-manager/8531560 | fondi: https://siliconangle.com/2026/02/18/efficient-computer-raises-60m-keep-ai-devices-running-months-end/;rimosso 2026-08-10
+Efficient Computer;emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://www.builtinsf.com/job/design-verification-and-emulation-manager/8531560 | fondi: https://siliconangle.com/2026/02/18/efficient-computer-raises-60m-keep-ai-devices-running-months-end/;rimosso 2026-08-10
+Efficient Computer;fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://www.builtinsf.com/job/design-verification-and-emulation-manager/8531560 | fondi: https://siliconangle.com/2026/02/18/efficient-computer-raises-60m-keep-ai-devices-running-months-end/;rimosso 2026-08-10
+Neurophos;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/lead-verification-engineer/8580798 | fondi: https://techcrunch.com/2026/01/22/from-invisibility-cloaks-to-ai-chips-neurophos-raises-110m-to-build-tiny-optical-processors-for-inferencing;rimosso 2026-04-24
+Neurophos;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/lead-verification-engineer/8580798 | fondi: https://techcrunch.com/2026/01/22/from-invisibility-cloaks-to-ai-chips-neurophos-raises-110m-to-build-tiny-optical-processors-for-inferencing;rimosso 2026-04-24
+Neurophos;uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/lead-verification-engineer/8580798 | fondi: https://techcrunch.com/2026/01/22/from-invisibility-cloaks-to-ai-chips-neurophos-raises-110m-to-build-tiny-optical-processors-for-inferencing;rimosso 2026-04-24
+Neurophos;sim_comm;1;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/lead-verification-engineer/8580798 | fondi: https://techcrunch.com/2026/01/22/from-invisibility-cloaks-to-ai-chips-neurophos-raises-110m-to-build-tiny-optical-processors-for-inferencing;rimosso 2026-04-24
+Neurophos;emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/lead-verification-engineer/8580798 | fondi: https://techcrunch.com/2026/01/22/from-invisibility-cloaks-to-ai-chips-neurophos-raises-110m-to-build-tiny-optical-processors-for-inferencing;rimosso 2026-04-24
+Neurophos;fpga;1;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/lead-verification-engineer/8580798 | fondi: https://techcrunch.com/2026/01/22/from-invisibility-cloaks-to-ai-chips-neurophos-raises-110m-to-build-tiny-optical-processors-for-inferencing;rimosso 2026-04-24
+Ayar Labs;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.insightpartners.com/companies/ayar-labs/jobs/81681044-director-asic-design-verification | fondi: https://www.servethehome.com/ayar-labs-closes-a-155m-series-d-from-amd-intel-nvidia-and-more/;n (posted 6+ mesi fa)
+Ayar Labs;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.insightpartners.com/companies/ayar-labs/jobs/81681044-director-asic-design-verification | fondi: https://www.servethehome.com/ayar-labs-closes-a-155m-series-d-from-amd-intel-nvidia-and-more/;n (posted 6+ mesi fa)
+Ayar Labs;uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://jobs.insightpartners.com/companies/ayar-labs/jobs/81681044-director-asic-design-verification | fondi: https://www.servethehome.com/ayar-labs-closes-a-155m-series-d-from-amd-intel-nvidia-and-more/;n (posted 6+ mesi fa)
+Ayar Labs;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.insightpartners.com/companies/ayar-labs/jobs/81681044-director-asic-design-verification | fondi: https://www.servethehome.com/ayar-labs-closes-a-155m-series-d-from-amd-intel-nvidia-and-more/;n (posted 6+ mesi fa)
+Ayar Labs;emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://jobs.insightpartners.com/companies/ayar-labs/jobs/81681044-director-asic-design-verification | fondi: https://www.servethehome.com/ayar-labs-closes-a-155m-series-d-from-amd-intel-nvidia-and-more/;n (posted 6+ mesi fa)
+Ayar Labs;fpga;1;revisione-17-12:emulatore-usa-canada.csv;https://jobs.insightpartners.com/companies/ayar-labs/jobs/81681044-director-asic-design-verification | fondi: https://www.servethehome.com/ayar-labs-closes-a-155m-series-d-from-amd-intel-nvidia-and-more/;n (posted 6+ mesi fa)
+Mythic;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/senior-design-verification-engineer/9567122 | fondi: https://www.dcvc.com/news-insights/mythic-raises-125m-to-break-through-ais-power-wall/;2026 (reposted 3 mesi fa)
+Mythic;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/senior-design-verification-engineer/9567122 | fondi: https://www.dcvc.com/news-insights/mythic-raises-125m-to-break-through-ais-power-wall/;2026 (reposted 3 mesi fa)
+Mythic;uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/senior-design-verification-engineer/9567122 | fondi: https://www.dcvc.com/news-insights/mythic-raises-125m-to-break-through-ais-power-wall/;2026 (reposted 3 mesi fa)
+Mythic;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/senior-design-verification-engineer/9567122 | fondi: https://www.dcvc.com/news-insights/mythic-raises-125m-to-break-through-ais-power-wall/;2026 (reposted 3 mesi fa)
+Mythic;emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/senior-design-verification-engineer/9567122 | fondi: https://www.dcvc.com/news-insights/mythic-raises-125m-to-break-through-ais-power-wall/;2026 (reposted 3 mesi fa)
+Mythic;fpga;1;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/senior-design-verification-engineer/9567122 | fondi: https://www.dcvc.com/news-insights/mythic-raises-125m-to-break-through-ais-power-wall/;2026 (reposted 3 mesi fa)
+Blaize;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://www.foundit.in/job/senior-verification-engineer-blaize-hyderabad-secunderabad-telangana-52598257 | https://siliconangle.com/2025/01/14/ai-chip-startup-blaize-goes-public-via-1-2b-spac-merger/;2026-03-12
+Blaize;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://www.foundit.in/job/senior-verification-engineer-blaize-hyderabad-secunderabad-telangana-52598257 | https://siliconangle.com/2025/01/14/ai-chip-startup-blaize-goes-public-via-1-2b-spac-merger/;2026-03-12
+Blaize;uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://www.foundit.in/job/senior-verification-engineer-blaize-hyderabad-secunderabad-telangana-52598257 | https://siliconangle.com/2025/01/14/ai-chip-startup-blaize-goes-public-via-1-2b-spac-merger/;2026-03-12
+Blaize;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://www.foundit.in/job/senior-verification-engineer-blaize-hyderabad-secunderabad-telangana-52598257 | https://siliconangle.com/2025/01/14/ai-chip-startup-blaize-goes-public-via-1-2b-spac-merger/;2026-03-12
+Blaize;emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://www.foundit.in/job/senior-verification-engineer-blaize-hyderabad-secunderabad-telangana-52598257 | https://siliconangle.com/2025/01/14/ai-chip-startup-blaize-goes-public-via-1-2b-spac-merger/;2026-03-12
+Blaize;fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://www.foundit.in/job/senior-verification-engineer-blaize-hyderabad-secunderabad-telangana-52598257 | https://siliconangle.com/2025/01/14/ai-chip-startup-blaize-goes-public-via-1-2b-spac-merger/;2026-03-12
+Esperanto Technologies;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.almazcapital.com/companies/esperanto-technologies/jobs/38678518-soc-design-verification-engineer | https://www.jonpeddie.com/news/ainekko-acquires-esperanto-ip/;n (posted 6+ mesi fa)
+Esperanto Technologies;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.almazcapital.com/companies/esperanto-technologies/jobs/38678518-soc-design-verification-engineer | https://www.jonpeddie.com/news/ainekko-acquires-esperanto-ip/;n (posted 6+ mesi fa)
+Esperanto Technologies;uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://jobs.almazcapital.com/companies/esperanto-technologies/jobs/38678518-soc-design-verification-engineer | https://www.jonpeddie.com/news/ainekko-acquires-esperanto-ip/;n (posted 6+ mesi fa)
+Esperanto Technologies;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.almazcapital.com/companies/esperanto-technologies/jobs/38678518-soc-design-verification-engineer | https://www.jonpeddie.com/news/ainekko-acquires-esperanto-ip/;n (posted 6+ mesi fa)
+Esperanto Technologies;emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://jobs.almazcapital.com/companies/esperanto-technologies/jobs/38678518-soc-design-verification-engineer | https://www.jonpeddie.com/news/ainekko-acquires-esperanto-ip/;n (posted 6+ mesi fa)
+Esperanto Technologies;fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.almazcapital.com/companies/esperanto-technologies/jobs/38678518-soc-design-verification-engineer | https://www.jonpeddie.com/news/ainekko-acquires-esperanto-ip/;n (posted 6+ mesi fa)
+Baya Systems;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://job-boards.greenhouse.io/bayasystems/jobs/4508417008;letto 2026-09-30
+Baya Systems;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://job-boards.greenhouse.io/bayasystems/jobs/4508417008;letto 2026-09-30
+Baya Systems;uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://job-boards.greenhouse.io/bayasystems/jobs/4508417008;letto 2026-09-30
+Baya Systems;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://job-boards.greenhouse.io/bayasystems/jobs/4508417008;letto 2026-09-30
+Baya Systems;emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://job-boards.greenhouse.io/bayasystems/jobs/4508417008;letto 2026-09-30
+Baya Systems;fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://job-boards.greenhouse.io/bayasystems/jobs/4508417008;letto 2026-09-30
+Upscale AI;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.lever.co/upscale-ai/9149e72d-ee97-498a-a587-3546d293afb2 | fondi: https://qz.com/upscale-ai-raises-190-million-2-billion-valuation-062226;letto 2026-10-06
+Upscale AI;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.lever.co/upscale-ai/9149e72d-ee97-498a-a587-3546d293afb2 | fondi: https://qz.com/upscale-ai-raises-190-million-2-billion-valuation-062226;letto 2026-10-06
+Upscale AI;uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://jobs.lever.co/upscale-ai/9149e72d-ee97-498a-a587-3546d293afb2 | fondi: https://qz.com/upscale-ai-raises-190-million-2-billion-valuation-062226;letto 2026-10-06
+Upscale AI;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.lever.co/upscale-ai/9149e72d-ee97-498a-a587-3546d293afb2 | fondi: https://qz.com/upscale-ai-raises-190-million-2-billion-valuation-062226;letto 2026-10-06
+Upscale AI;emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://jobs.lever.co/upscale-ai/9149e72d-ee97-498a-a587-3546d293afb2 | fondi: https://qz.com/upscale-ai-raises-190-million-2-billion-valuation-062226;letto 2026-10-06
+Upscale AI;fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.lever.co/upscale-ai/9149e72d-ee97-498a-a587-3546d293afb2 | fondi: https://qz.com/upscale-ai-raises-190-million-2-billion-valuation-062226;letto 2026-10-06
+Snowcap Compute;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://careers.playground.global/companies/snowcap-compute-inc-2/jobs/83467955-digital-verification-engineer | fondi: https://www.businesswire.com/news/home/20250623688438/en;n (posted 6+ mesi fa)
+Snowcap Compute;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://careers.playground.global/companies/snowcap-compute-inc-2/jobs/83467955-digital-verification-engineer | fondi: https://www.businesswire.com/news/home/20250623688438/en;n (posted 6+ mesi fa)
+Snowcap Compute;uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://careers.playground.global/companies/snowcap-compute-inc-2/jobs/83467955-digital-verification-engineer | fondi: https://www.businesswire.com/news/home/20250623688438/en;n (posted 6+ mesi fa)
+Snowcap Compute;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://careers.playground.global/companies/snowcap-compute-inc-2/jobs/83467955-digital-verification-engineer | fondi: https://www.businesswire.com/news/home/20250623688438/en;n (posted 6+ mesi fa)
+Snowcap Compute;emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://careers.playground.global/companies/snowcap-compute-inc-2/jobs/83467955-digital-verification-engineer | fondi: https://www.businesswire.com/news/home/20250623688438/en;n (posted 6+ mesi fa)
+Snowcap Compute;fpga;1;revisione-17-12:emulatore-usa-canada.csv;https://careers.playground.global/companies/snowcap-compute-inc-2/jobs/83467955-digital-verification-engineer | fondi: https://www.businesswire.com/news/home/20250623688438/en;n (posted 6+ mesi fa)
+Tachyum;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://www.tomshardware.com/pc-components/cpus/tachyum-builds-the-final-prodigy-fpga-prototype-delays-prodigy-processor-to-2025 | fondi: https://www.tachyum.com/media/press-releases/2025/10/14/tachyum-signs-220-million-funding-and-500-million-purchase-order/;2024-08-14
+Tachyum;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://www.tomshardware.com/pc-components/cpus/tachyum-builds-the-final-prodigy-fpga-prototype-delays-prodigy-processor-to-2025 | fondi: https://www.tachyum.com/media/press-releases/2025/10/14/tachyum-signs-220-million-funding-and-500-million-purchase-order/;2024-08-14
+Tachyum;uvm;0;revisione-17-12:emulatore-usa-canada.csv;https://www.tomshardware.com/pc-components/cpus/tachyum-builds-the-final-prodigy-fpga-prototype-delays-prodigy-processor-to-2025 | fondi: https://www.tachyum.com/media/press-releases/2025/10/14/tachyum-signs-220-million-funding-and-500-million-purchase-order/;2024-08-14
+Tachyum;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://www.tomshardware.com/pc-components/cpus/tachyum-builds-the-final-prodigy-fpga-prototype-delays-prodigy-processor-to-2025 | fondi: https://www.tachyum.com/media/press-releases/2025/10/14/tachyum-signs-220-million-funding-and-500-million-purchase-order/;2024-08-14
+Tachyum;emulatore;0;revisione-17-12:emulatore-usa-canada.csv;https://www.tomshardware.com/pc-components/cpus/tachyum-builds-the-final-prodigy-fpga-prototype-delays-prodigy-processor-to-2025 | fondi: https://www.tachyum.com/media/press-releases/2025/10/14/tachyum-signs-220-million-funding-and-500-million-purchase-order/;2024-08-14
+Tachyum;fpga;1;revisione-17-12:emulatore-usa-canada.csv;https://www.tomshardware.com/pc-components/cpus/tachyum-builds-the-final-prodigy-fpga-prototype-delays-prodigy-processor-to-2025 | fondi: https://www.tachyum.com/media/press-releases/2025/10/14/tachyum-signs-220-million-funding-and-500-million-purchase-order/;2024-08-14
+Normal Computing;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.drivecapital.com/companies/normal-computing-2-dc61d412-1057-4f1d-bfec-c34ac239d7db/jobs/71353378-design-verification-engineer | https://builtin.com/job/digital-verification-engineer/7944568 | fondi: https://siliconangle.com/2026/03/25/normal-computing-raises-50m-tackle-soaring-energy-demands-ai-chips/;rimosso 2026-03-13
+Normal Computing;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.drivecapital.com/companies/normal-computing-2-dc61d412-1057-4f1d-bfec-c34ac239d7db/jobs/71353378-design-verification-engineer | https://builtin.com/job/digital-verification-engineer/7944568 | fondi: https://siliconangle.com/2026/03/25/normal-computing-raises-50m-tackle-soaring-energy-demands-ai-chips/;rimosso 2026-03-13
+Normal Computing;uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://jobs.drivecapital.com/companies/normal-computing-2-dc61d412-1057-4f1d-bfec-c34ac239d7db/jobs/71353378-design-verification-engineer | https://builtin.com/job/digital-verification-engineer/7944568 | fondi: https://siliconangle.com/2026/03/25/normal-computing-raises-50m-tackle-soaring-energy-demands-ai-chips/;rimosso 2026-03-13
+Normal Computing;sim_comm;1;revisione-17-12:emulatore-usa-canada.csv;https://jobs.drivecapital.com/companies/normal-computing-2-dc61d412-1057-4f1d-bfec-c34ac239d7db/jobs/71353378-design-verification-engineer | https://builtin.com/job/digital-verification-engineer/7944568 | fondi: https://siliconangle.com/2026/03/25/normal-computing-raises-50m-tackle-soaring-energy-demands-ai-chips/;rimosso 2026-03-13
+Normal Computing;emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://jobs.drivecapital.com/companies/normal-computing-2-dc61d412-1057-4f1d-bfec-c34ac239d7db/jobs/71353378-design-verification-engineer | https://builtin.com/job/digital-verification-engineer/7944568 | fondi: https://siliconangle.com/2026/03/25/normal-computing-raises-50m-tackle-soaring-energy-demands-ai-chips/;rimosso 2026-03-13
+Normal Computing;fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.drivecapital.com/companies/normal-computing-2-dc61d412-1057-4f1d-bfec-c34ac239d7db/jobs/71353378-design-verification-engineer | https://builtin.com/job/digital-verification-engineer/7944568 | fondi: https://siliconangle.com/2026/03/25/normal-computing-raises-50m-tackle-soaring-energy-demands-ai-chips/;rimosso 2026-03-13
+Tensordyne (ex Recogni);verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/sr-staff-asic-verification-engineer/9616385 | fondi: https://www.datacenterdynamics.com/en/news/recogni-raises-102m-to-develop-ai-inference-chip;2026 (reposted 4 mesi fa)
+Tensordyne (ex Recogni);cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/sr-staff-asic-verification-engineer/9616385 | fondi: https://www.datacenterdynamics.com/en/news/recogni-raises-102m-to-develop-ai-inference-chip;2026 (reposted 4 mesi fa)
+Tensordyne (ex Recogni);uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/sr-staff-asic-verification-engineer/9616385 | fondi: https://www.datacenterdynamics.com/en/news/recogni-raises-102m-to-develop-ai-inference-chip;2026 (reposted 4 mesi fa)
+Tensordyne (ex Recogni);sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/sr-staff-asic-verification-engineer/9616385 | fondi: https://www.datacenterdynamics.com/en/news/recogni-raises-102m-to-develop-ai-inference-chip;2026 (reposted 4 mesi fa)
+Tensordyne (ex Recogni);emulatore;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/sr-staff-asic-verification-engineer/9616385 | fondi: https://www.datacenterdynamics.com/en/news/recogni-raises-102m-to-develop-ai-inference-chip;2026 (reposted 4 mesi fa)
+Tensordyne (ex Recogni);fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/sr-staff-asic-verification-engineer/9616385 | fondi: https://www.datacenterdynamics.com/en/news/recogni-raises-102m-to-develop-ai-inference-chip;2026 (reposted 4 mesi fa)
+Eliyan;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/dv-director-design-verification/9678550 | fondi: https://www.eenewseurope.com/en/eliyan-tops-100m-for-chiplet-interconnect/;2026 (reposted 3 mesi fa)
+Eliyan;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/dv-director-design-verification/9678550 | fondi: https://www.eenewseurope.com/en/eliyan-tops-100m-for-chiplet-interconnect/;2026 (reposted 3 mesi fa)
+Eliyan;uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/dv-director-design-verification/9678550 | fondi: https://www.eenewseurope.com/en/eliyan-tops-100m-for-chiplet-interconnect/;2026 (reposted 3 mesi fa)
+Eliyan;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/dv-director-design-verification/9678550 | fondi: https://www.eenewseurope.com/en/eliyan-tops-100m-for-chiplet-interconnect/;2026 (reposted 3 mesi fa)
+Eliyan;emulatore;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/dv-director-design-verification/9678550 | fondi: https://www.eenewseurope.com/en/eliyan-tops-100m-for-chiplet-interconnect/;2026 (reposted 3 mesi fa)
+Eliyan;fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/dv-director-design-verification/9678550 | fondi: https://www.eenewseurope.com/en/eliyan-tops-100m-for-chiplet-interconnect/;2026 (reposted 3 mesi fa)
+Quadric;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/senior-design-verification-engineer/7359388 | https://jobs.uncorkcapital.com/companies/quadric-io/jobs/19287241-verification-systems-engineer;rimosso 2026-08-12
+Quadric;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/senior-design-verification-engineer/7359388 | https://jobs.uncorkcapital.com/companies/quadric-io/jobs/19287241-verification-systems-engineer;rimosso 2026-08-12
+Quadric;uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/senior-design-verification-engineer/7359388 | https://jobs.uncorkcapital.com/companies/quadric-io/jobs/19287241-verification-systems-engineer;rimosso 2026-08-12
+Quadric;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/senior-design-verification-engineer/7359388 | https://jobs.uncorkcapital.com/companies/quadric-io/jobs/19287241-verification-systems-engineer;rimosso 2026-08-12
+Quadric;emulatore;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/senior-design-verification-engineer/7359388 | https://jobs.uncorkcapital.com/companies/quadric-io/jobs/19287241-verification-systems-engineer;rimosso 2026-08-12
+Quadric;fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/senior-design-verification-engineer/7359388 | https://jobs.uncorkcapital.com/companies/quadric-io/jobs/19287241-verification-systems-engineer;rimosso 2026-08-12
+Unconventional AI;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.a16z.com/jobs/unconventional-ai/4508721009--ai-silicon-design-verification | fondi: https://techcrunch.com/2025/12/09/unconventional-ai-confirms-its-massive-475m-seed-round;2026-11-17
+Unconventional AI;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.a16z.com/jobs/unconventional-ai/4508721009--ai-silicon-design-verification | fondi: https://techcrunch.com/2025/12/09/unconventional-ai-confirms-its-massive-475m-seed-round;2026-11-17
+Unconventional AI;uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://jobs.a16z.com/jobs/unconventional-ai/4508721009--ai-silicon-design-verification | fondi: https://techcrunch.com/2025/12/09/unconventional-ai-confirms-its-massive-475m-seed-round;2026-11-17
+Unconventional AI;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.a16z.com/jobs/unconventional-ai/4508721009--ai-silicon-design-verification | fondi: https://techcrunch.com/2025/12/09/unconventional-ai-confirms-its-massive-475m-seed-round;2026-11-17
+Unconventional AI;emulatore;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.a16z.com/jobs/unconventional-ai/4508721009--ai-silicon-design-verification | fondi: https://techcrunch.com/2025/12/09/unconventional-ai-confirms-its-massive-475m-seed-round;2026-11-17
+Unconventional AI;fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://jobs.a16z.com/jobs/unconventional-ai/4508721009--ai-silicon-design-verification | fondi: https://techcrunch.com/2025/12/09/unconventional-ai-confirms-its-massive-475m-seed-round;2026-11-17
+TetraMem;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/asic-soc-design-verification-engineer/9053893;2026 (reposted 2 mesi fa)
+TetraMem;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/asic-soc-design-verification-engineer/9053893;2026 (reposted 2 mesi fa)
+TetraMem;uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/asic-soc-design-verification-engineer/9053893;2026 (reposted 2 mesi fa)
+TetraMem;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/asic-soc-design-verification-engineer/9053893;2026 (reposted 2 mesi fa)
+TetraMem;emulatore;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/asic-soc-design-verification-engineer/9053893;2026 (reposted 2 mesi fa)
+TetraMem;fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/asic-soc-design-verification-engineer/9053893;2026 (reposted 2 mesi fa)
+femtoAI (ex Femtosense);verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/hardware-engineer/9404264;rimosso 2026-09-02
+femtoAI (ex Femtosense);cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/hardware-engineer/9404264;rimosso 2026-09-02
+femtoAI (ex Femtosense);uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/hardware-engineer/9404264;rimosso 2026-09-02
+femtoAI (ex Femtosense);sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/hardware-engineer/9404264;rimosso 2026-09-02
+femtoAI (ex Femtosense);emulatore;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/hardware-engineer/9404264;rimosso 2026-09-02
+femtoAI (ex Femtosense);fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://builtin.com/job/hardware-engineer/9404264;rimosso 2026-09-02
+Syntiant;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://www.career.com/job/syntiant-corp/soc-verification-engineer/j202301151651354104829;2023-01-08
+Syntiant;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://www.career.com/job/syntiant-corp/soc-verification-engineer/j202301151651354104829;2023-01-08
+Syntiant;uvm;0;revisione-17-12:emulatore-usa-canada.csv;https://www.career.com/job/syntiant-corp/soc-verification-engineer/j202301151651354104829;2023-01-08
+Syntiant;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://www.career.com/job/syntiant-corp/soc-verification-engineer/j202301151651354104829;2023-01-08
+Syntiant;emulatore;0;revisione-17-12:emulatore-usa-canada.csv;https://www.career.com/job/syntiant-corp/soc-verification-engineer/j202301151651354104829;2023-01-08
+Syntiant;fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://www.career.com/job/syntiant-corp/soc-verification-engineer/j202301151651354104829;2023-01-08
+EdgeQ;verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://icsdweb.aegean.gr/ccsl/wp-content/uploads/2023/10/Job-Description-EdgeQ-_ASIC-Engineer.pdf;2023-04-20
+EdgeQ;cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://icsdweb.aegean.gr/ccsl/wp-content/uploads/2023/10/Job-Description-EdgeQ-_ASIC-Engineer.pdf;2023-04-20
+EdgeQ;uvm;0;revisione-17-12:emulatore-usa-canada.csv;https://icsdweb.aegean.gr/ccsl/wp-content/uploads/2023/10/Job-Description-EdgeQ-_ASIC-Engineer.pdf;2023-04-20
+EdgeQ;sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://icsdweb.aegean.gr/ccsl/wp-content/uploads/2023/10/Job-Description-EdgeQ-_ASIC-Engineer.pdf;2023-04-20
+EdgeQ;emulatore;0;revisione-17-12:emulatore-usa-canada.csv;https://icsdweb.aegean.gr/ccsl/wp-content/uploads/2023/10/Job-Description-EdgeQ-_ASIC-Engineer.pdf;2023-04-20
+EdgeQ;fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://icsdweb.aegean.gr/ccsl/wp-content/uploads/2023/10/Job-Description-EdgeQ-_ASIC-Engineer.pdf;2023-04-20
+Google (TPU);verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://themuse.com/jobs/google/aiml-silicon-emulation-engineer-tpu-google-cloud;n
+Google (TPU);cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://themuse.com/jobs/google/aiml-silicon-emulation-engineer-tpu-google-cloud;n
+Google (TPU);uvm;0;revisione-17-12:emulatore-usa-canada.csv;https://themuse.com/jobs/google/aiml-silicon-emulation-engineer-tpu-google-cloud;n
+Google (TPU);sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://themuse.com/jobs/google/aiml-silicon-emulation-engineer-tpu-google-cloud;n
+Google (TPU);emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://themuse.com/jobs/google/aiml-silicon-emulation-engineer-tpu-google-cloud;n
+Google (TPU);fpga;1;revisione-17-12:emulatore-usa-canada.csv;https://themuse.com/jobs/google/aiml-silicon-emulation-engineer-tpu-google-cloud;n
+Meta (MTIA);verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://metacareers.com/jobs/1392491115044875;n
+Meta (MTIA);cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://metacareers.com/jobs/1392491115044875;n
+Meta (MTIA);uvm;0;revisione-17-12:emulatore-usa-canada.csv;https://metacareers.com/jobs/1392491115044875;n
+Meta (MTIA);sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://metacareers.com/jobs/1392491115044875;n
+Meta (MTIA);emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://metacareers.com/jobs/1392491115044875;n
+Meta (MTIA);fpga;1;revisione-17-12:emulatore-usa-canada.csv;https://metacareers.com/jobs/1392491115044875;n
+Microsoft (Maia);verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://resumegeni.com/jobs/senior-emulation-engineer-at-microsoft-united-states-california-mountain-view-united-states-texas-austin-united-states-washington-redmond;2026-11-06
+Microsoft (Maia);cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://resumegeni.com/jobs/senior-emulation-engineer-at-microsoft-united-states-california-mountain-view-united-states-texas-austin-united-states-washington-redmond;2026-11-06
+Microsoft (Maia);uvm;0;revisione-17-12:emulatore-usa-canada.csv;https://resumegeni.com/jobs/senior-emulation-engineer-at-microsoft-united-states-california-mountain-view-united-states-texas-austin-united-states-washington-redmond;2026-11-06
+Microsoft (Maia);sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://resumegeni.com/jobs/senior-emulation-engineer-at-microsoft-united-states-california-mountain-view-united-states-texas-austin-united-states-washington-redmond;2026-11-06
+Microsoft (Maia);emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://resumegeni.com/jobs/senior-emulation-engineer-at-microsoft-united-states-california-mountain-view-united-states-texas-austin-united-states-washington-redmond;2026-11-06
+Microsoft (Maia);fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://resumegeni.com/jobs/senior-emulation-engineer-at-microsoft-united-states-california-mountain-view-united-states-texas-austin-united-states-washington-redmond;2026-11-06
+Amazon AWS (Trainium/Inferentia);verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://amazon.jobs/en/jobs/2943009/emulation-engineer-aws-annapurna-labs;n
+Amazon AWS (Trainium/Inferentia);cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://amazon.jobs/en/jobs/2943009/emulation-engineer-aws-annapurna-labs;n
+Amazon AWS (Trainium/Inferentia);uvm;0;revisione-17-12:emulatore-usa-canada.csv;https://amazon.jobs/en/jobs/2943009/emulation-engineer-aws-annapurna-labs;n
+Amazon AWS (Trainium/Inferentia);sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://amazon.jobs/en/jobs/2943009/emulation-engineer-aws-annapurna-labs;n
+Amazon AWS (Trainium/Inferentia);emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://amazon.jobs/en/jobs/2943009/emulation-engineer-aws-annapurna-labs;n
+Amazon AWS (Trainium/Inferentia);fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://amazon.jobs/en/jobs/2943009/emulation-engineer-aws-annapurna-labs;n
+OpenAI (chip con Broadcom);verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://openai.com/careers/design-verification-engineer-san-francisco/;n
+OpenAI (chip con Broadcom);cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://openai.com/careers/design-verification-engineer-san-francisco/;n
+OpenAI (chip con Broadcom);uvm;1;revisione-17-12:emulatore-usa-canada.csv;https://openai.com/careers/design-verification-engineer-san-francisco/;n
+OpenAI (chip con Broadcom);sim_comm;1;revisione-17-12:emulatore-usa-canada.csv;https://openai.com/careers/design-verification-engineer-san-francisco/;n
+OpenAI (chip con Broadcom);emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://openai.com/careers/design-verification-engineer-san-francisco/;n
+OpenAI (chip con Broadcom);fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://openai.com/careers/design-verification-engineer-san-francisco/;n
+Tesla (AI5/AI6);verilator;0;revisione-17-12:emulatore-usa-canada.csv;https://www.career.com/job/tesla/sr-soc-emulation-engineer-ai-hardware/j202601310206247537248;2026-05-28
+Tesla (AI5/AI6);cocotb;0;revisione-17-12:emulatore-usa-canada.csv;https://www.career.com/job/tesla/sr-soc-emulation-engineer-ai-hardware/j202601310206247537248;2026-05-28
+Tesla (AI5/AI6);uvm;0;revisione-17-12:emulatore-usa-canada.csv;https://www.career.com/job/tesla/sr-soc-emulation-engineer-ai-hardware/j202601310206247537248;2026-05-28
+Tesla (AI5/AI6);sim_comm;0;revisione-17-12:emulatore-usa-canada.csv;https://www.career.com/job/tesla/sr-soc-emulation-engineer-ai-hardware/j202601310206247537248;2026-05-28
+Tesla (AI5/AI6);emulatore;1;revisione-17-12:emulatore-usa-canada.csv;https://www.career.com/job/tesla/sr-soc-emulation-engineer-ai-hardware/j202601310206247537248;2026-05-28
+Tesla (AI5/AI6);fpga;0;revisione-17-12:emulatore-usa-canada.csv;https://www.career.com/job/tesla/sr-soc-emulation-engineer-ai-hardware/j202601310206247537248;2026-05-28
+Rebellions;verilator;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://synopsys.com/success-stories/rebellions-transforms-energy-efficient-ai-computing.html | https://www.synopsys.com/blogs/chip-design/south-korean-startup-rebellions-redefines-energy-efficient-ai-computing.html | https://rebellions.career.greetinghr.com/en/o/174361;2024-07-10 (blog) / 2025-05-08 (pagina)
+Rebellions;cocotb;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://synopsys.com/success-stories/rebellions-transforms-energy-efficient-ai-computing.html | https://www.synopsys.com/blogs/chip-design/south-korean-startup-rebellions-redefines-energy-efficient-ai-computing.html | https://rebellions.career.greetinghr.com/en/o/174361;2024-07-10 (blog) / 2025-05-08 (pagina)
+Rebellions;uvm;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://synopsys.com/success-stories/rebellions-transforms-energy-efficient-ai-computing.html | https://www.synopsys.com/blogs/chip-design/south-korean-startup-rebellions-redefines-energy-efficient-ai-computing.html | https://rebellions.career.greetinghr.com/en/o/174361;2024-07-10 (blog) / 2025-05-08 (pagina)
+Rebellions;sim_comm;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://synopsys.com/success-stories/rebellions-transforms-energy-efficient-ai-computing.html | https://www.synopsys.com/blogs/chip-design/south-korean-startup-rebellions-redefines-energy-efficient-ai-computing.html | https://rebellions.career.greetinghr.com/en/o/174361;2024-07-10 (blog) / 2025-05-08 (pagina)
+Rebellions;emulatore;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://synopsys.com/success-stories/rebellions-transforms-energy-efficient-ai-computing.html | https://www.synopsys.com/blogs/chip-design/south-korean-startup-rebellions-redefines-energy-efficient-ai-computing.html | https://rebellions.career.greetinghr.com/en/o/174361;2024-07-10 (blog) / 2025-05-08 (pagina)
+Rebellions;fpga;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://synopsys.com/success-stories/rebellions-transforms-energy-efficient-ai-computing.html | https://www.synopsys.com/blogs/chip-design/south-korean-startup-rebellions-redefines-energy-efficient-ai-computing.html | https://rebellions.career.greetinghr.com/en/o/174361;2024-07-10 (blog) / 2025-05-08 (pagina)
+NeuReality;verilator;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://synopsys.com/blogs/chip-design/ai-chip-design-cloud-eda-tools-neureality.html | https://www.synopsys.com/success-stories/neureality-ml-driven-simulation-faster-coverage-bug-detection.html;2024-03-18
+NeuReality;cocotb;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://synopsys.com/blogs/chip-design/ai-chip-design-cloud-eda-tools-neureality.html | https://www.synopsys.com/success-stories/neureality-ml-driven-simulation-faster-coverage-bug-detection.html;2024-03-18
+NeuReality;uvm;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://synopsys.com/blogs/chip-design/ai-chip-design-cloud-eda-tools-neureality.html | https://www.synopsys.com/success-stories/neureality-ml-driven-simulation-faster-coverage-bug-detection.html;2024-03-18
+NeuReality;sim_comm;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://synopsys.com/blogs/chip-design/ai-chip-design-cloud-eda-tools-neureality.html | https://www.synopsys.com/success-stories/neureality-ml-driven-simulation-faster-coverage-bug-detection.html;2024-03-18
+NeuReality;emulatore;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://synopsys.com/blogs/chip-design/ai-chip-design-cloud-eda-tools-neureality.html | https://www.synopsys.com/success-stories/neureality-ml-driven-simulation-faster-coverage-bug-detection.html;2024-03-18
+NeuReality;fpga;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://synopsys.com/blogs/chip-design/ai-chip-design-cloud-eda-tools-neureality.html | https://www.synopsys.com/success-stories/neureality-ml-driven-simulation-faster-coverage-bug-detection.html;2024-03-18
+Enflame;verilator;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://us.design-reuse.com/news/48536/cadence-palladium-z1.html | https://community.cadence.com/cadence_blogs_8/b/fv/posts/enflame-achieves-dft-and-dfd-verification-acceleration-using-palladium;2020-08-26 / 2022-05-05
+Enflame;cocotb;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://us.design-reuse.com/news/48536/cadence-palladium-z1.html | https://community.cadence.com/cadence_blogs_8/b/fv/posts/enflame-achieves-dft-and-dfd-verification-acceleration-using-palladium;2020-08-26 / 2022-05-05
+Enflame;uvm;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://us.design-reuse.com/news/48536/cadence-palladium-z1.html | https://community.cadence.com/cadence_blogs_8/b/fv/posts/enflame-achieves-dft-and-dfd-verification-acceleration-using-palladium;2020-08-26 / 2022-05-05
+Enflame;sim_comm;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://us.design-reuse.com/news/48536/cadence-palladium-z1.html | https://community.cadence.com/cadence_blogs_8/b/fv/posts/enflame-achieves-dft-and-dfd-verification-acceleration-using-palladium;2020-08-26 / 2022-05-05
+Enflame;emulatore;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://us.design-reuse.com/news/48536/cadence-palladium-z1.html | https://community.cadence.com/cadence_blogs_8/b/fv/posts/enflame-achieves-dft-and-dfd-verification-acceleration-using-palladium;2020-08-26 / 2022-05-05
+Enflame;fpga;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://us.design-reuse.com/news/48536/cadence-palladium-z1.html | https://community.cadence.com/cadence_blogs_8/b/fv/posts/enflame-achieves-dft-and-dfd-verification-acceleration-using-palladium;2020-08-26 / 2022-05-05
+Black Sesame;verilator;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://www.synopsys.com/zh-cn/blogs/chip-design/black-sesame-automotive-chip.html | https://s2cinc.com/customer-case/black-sesame-intelligent-technologyshanghaico-ltd;2020-07-06
+Black Sesame;cocotb;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://www.synopsys.com/zh-cn/blogs/chip-design/black-sesame-automotive-chip.html | https://s2cinc.com/customer-case/black-sesame-intelligent-technologyshanghaico-ltd;2020-07-06
+Black Sesame;uvm;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://www.synopsys.com/zh-cn/blogs/chip-design/black-sesame-automotive-chip.html | https://s2cinc.com/customer-case/black-sesame-intelligent-technologyshanghaico-ltd;2020-07-06
+Black Sesame;sim_comm;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://www.synopsys.com/zh-cn/blogs/chip-design/black-sesame-automotive-chip.html | https://s2cinc.com/customer-case/black-sesame-intelligent-technologyshanghaico-ltd;2020-07-06
+Black Sesame;emulatore;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://www.synopsys.com/zh-cn/blogs/chip-design/black-sesame-automotive-chip.html | https://s2cinc.com/customer-case/black-sesame-intelligent-technologyshanghaico-ltd;2020-07-06
+Black Sesame;fpga;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://www.synopsys.com/zh-cn/blogs/chip-design/black-sesame-automotive-chip.html | https://s2cinc.com/customer-case/black-sesame-intelligent-technologyshanghaico-ltd;2020-07-06
+NextSilicon;verilator;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://www.nextsilicon.com/careers/emulation-engineer | https://www.nextsilicon.com/careers/verification-engineer;n (letto 2026)
+NextSilicon;cocotb;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://www.nextsilicon.com/careers/emulation-engineer | https://www.nextsilicon.com/careers/verification-engineer;n (letto 2026)
+NextSilicon;uvm;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://www.nextsilicon.com/careers/emulation-engineer | https://www.nextsilicon.com/careers/verification-engineer;n (letto 2026)
+NextSilicon;sim_comm;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://www.nextsilicon.com/careers/emulation-engineer | https://www.nextsilicon.com/careers/verification-engineer;n (letto 2026)
+NextSilicon;emulatore;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://www.nextsilicon.com/careers/emulation-engineer | https://www.nextsilicon.com/careers/verification-engineer;n (letto 2026)
+NextSilicon;fpga;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://www.nextsilicon.com/careers/emulation-engineer | https://www.nextsilicon.com/careers/verification-engineer;n (letto 2026)
+Speedata;verilator;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://careers.viola-group.com/companies/speedata/jobs/58298118-emulation-engineer;n (>6 mesi, chiuso)
+Speedata;cocotb;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://careers.viola-group.com/companies/speedata/jobs/58298118-emulation-engineer;n (>6 mesi, chiuso)
+Speedata;uvm;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://careers.viola-group.com/companies/speedata/jobs/58298118-emulation-engineer;n (>6 mesi, chiuso)
+Speedata;sim_comm;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://careers.viola-group.com/companies/speedata/jobs/58298118-emulation-engineer;n (>6 mesi, chiuso)
+Speedata;emulatore;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://careers.viola-group.com/companies/speedata/jobs/58298118-emulation-engineer;n (>6 mesi, chiuso)
+Speedata;fpga;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://careers.viola-group.com/companies/speedata/jobs/58298118-emulation-engineer;n (>6 mesi, chiuso)
+Chain Reaction;verilator;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://jobr.pro/job/28080263/emulation-prototyping-engineer;2025-09-16
+Chain Reaction;cocotb;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://jobr.pro/job/28080263/emulation-prototyping-engineer;2025-09-16
+Chain Reaction;uvm;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://jobr.pro/job/28080263/emulation-prototyping-engineer;2025-09-16
+Chain Reaction;sim_comm;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://jobr.pro/job/28080263/emulation-prototyping-engineer;2025-09-16
+Chain Reaction;emulatore;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://jobr.pro/job/28080263/emulation-prototyping-engineer;2025-09-16
+Chain Reaction;fpga;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://jobr.pro/job/28080263/emulation-prototyping-engineer;2025-09-16
+Hailo;verilator;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://echojobs.io/job/hailo-senior-soc-verification-engineer-54ixd | https://jobgether.com/offer/682d10f94b0758e18401d297-verification-tl;n
+Hailo;cocotb;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://echojobs.io/job/hailo-senior-soc-verification-engineer-54ixd | https://jobgether.com/offer/682d10f94b0758e18401d297-verification-tl;n
+Hailo;uvm;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://echojobs.io/job/hailo-senior-soc-verification-engineer-54ixd | https://jobgether.com/offer/682d10f94b0758e18401d297-verification-tl;n
+Hailo;sim_comm;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://echojobs.io/job/hailo-senior-soc-verification-engineer-54ixd | https://jobgether.com/offer/682d10f94b0758e18401d297-verification-tl;n
+Hailo;emulatore;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://echojobs.io/job/hailo-senior-soc-verification-engineer-54ixd | https://jobgether.com/offer/682d10f94b0758e18401d297-verification-tl;n
+Hailo;fpga;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://echojobs.io/job/hailo-senior-soc-verification-engineer-54ixd | https://jobgether.com/offer/682d10f94b0758e18401d297-verification-tl;n
+Axelera AI;verilator;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://hightechcampus.com/vacancies/axelera/director-of-verification-m-f-d;n
+Axelera AI;cocotb;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://hightechcampus.com/vacancies/axelera/director-of-verification-m-f-d;n
+Axelera AI;uvm;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://hightechcampus.com/vacancies/axelera/director-of-verification-m-f-d;n
+Axelera AI;sim_comm;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://hightechcampus.com/vacancies/axelera/director-of-verification-m-f-d;n
+Axelera AI;emulatore;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://hightechcampus.com/vacancies/axelera/director-of-verification-m-f-d;n
+Axelera AI;fpga;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://hightechcampus.com/vacancies/axelera/director-of-verification-m-f-d;n
+Openchip;verilator;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://openchip.factorial.com/job_posting/emulation-prototyping-senior-engineer-276411;n (letto 2026-12-08)
+Openchip;cocotb;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://openchip.factorial.com/job_posting/emulation-prototyping-senior-engineer-276411;n (letto 2026-12-08)
+Openchip;uvm;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://openchip.factorial.com/job_posting/emulation-prototyping-senior-engineer-276411;n (letto 2026-12-08)
+Openchip;sim_comm;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://openchip.factorial.com/job_posting/emulation-prototyping-senior-engineer-276411;n (letto 2026-12-08)
+Openchip;emulatore;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://openchip.factorial.com/job_posting/emulation-prototyping-senior-engineer-276411;n (letto 2026-12-08)
+Openchip;fpga;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://openchip.factorial.com/job_posting/emulation-prototyping-senior-engineer-276411;n (letto 2026-12-08)
+VSORA;verilator;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://semiwiki.com/job/digital-design-and-verification-engineer-asic-soc/;2026-11-02
+VSORA;cocotb;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://semiwiki.com/job/digital-design-and-verification-engineer-asic-soc/;2026-11-02
+VSORA;uvm;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://semiwiki.com/job/digital-design-and-verification-engineer-asic-soc/;2026-11-02
+VSORA;sim_comm;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://semiwiki.com/job/digital-design-and-verification-engineer-asic-soc/;2026-11-02
+VSORA;emulatore;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://semiwiki.com/job/digital-design-and-verification-engineer-asic-soc/;2026-11-02
+VSORA;fpga;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://semiwiki.com/job/digital-design-and-verification-engineer-asic-soc/;2026-11-02
+Semidynamics;verilator;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://semiwiki.com/job/senior-verification-engineer-core-testbench-dv-methodology-lead/;2026-07-13
+Semidynamics;cocotb;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://semiwiki.com/job/senior-verification-engineer-core-testbench-dv-methodology-lead/;2026-07-13
+Semidynamics;uvm;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://semiwiki.com/job/senior-verification-engineer-core-testbench-dv-methodology-lead/;2026-07-13
+Semidynamics;sim_comm;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://semiwiki.com/job/senior-verification-engineer-core-testbench-dv-methodology-lead/;2026-07-13
+Semidynamics;emulatore;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://semiwiki.com/job/senior-verification-engineer-core-testbench-dv-methodology-lead/;2026-07-13
+Semidynamics;fpga;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://semiwiki.com/job/senior-verification-engineer-core-testbench-dv-methodology-lead/;2026-07-13
+Innatera;verilator;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://builtin.com/job/staff-soc-verification-engineer/7569530;rimosso 2026-02-23
+Innatera;cocotb;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://builtin.com/job/staff-soc-verification-engineer/7569530;rimosso 2026-02-23
+Innatera;uvm;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://builtin.com/job/staff-soc-verification-engineer/7569530;rimosso 2026-02-23
+Innatera;sim_comm;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://builtin.com/job/staff-soc-verification-engineer/7569530;rimosso 2026-02-23
+Innatera;emulatore;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://builtin.com/job/staff-soc-verification-engineer/7569530;rimosso 2026-02-23
+Innatera;fpga;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://builtin.com/job/staff-soc-verification-engineer/7569530;rimosso 2026-02-23
+Graphcore;verilator;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://job-boards.greenhouse.io/graphcore/jobs/8331005002 | https://news.siemens.com/en-us/siemens-mentor-graphcore-leveraged-mentors-questa-technologies-to-verify-massive-colossus-gc2-ai-processor/ | https://design-reuse.com/news/48338/synopsys-vcs-graphcore-colossus-gc200-ipu.html;n / 2019-11-19 / 2020-07-20
+Graphcore;cocotb;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://job-boards.greenhouse.io/graphcore/jobs/8331005002 | https://news.siemens.com/en-us/siemens-mentor-graphcore-leveraged-mentors-questa-technologies-to-verify-massive-colossus-gc2-ai-processor/ | https://design-reuse.com/news/48338/synopsys-vcs-graphcore-colossus-gc200-ipu.html;n / 2019-11-19 / 2020-07-20
+Graphcore;uvm;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://job-boards.greenhouse.io/graphcore/jobs/8331005002 | https://news.siemens.com/en-us/siemens-mentor-graphcore-leveraged-mentors-questa-technologies-to-verify-massive-colossus-gc2-ai-processor/ | https://design-reuse.com/news/48338/synopsys-vcs-graphcore-colossus-gc200-ipu.html;n / 2019-11-19 / 2020-07-20
+Graphcore;sim_comm;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://job-boards.greenhouse.io/graphcore/jobs/8331005002 | https://news.siemens.com/en-us/siemens-mentor-graphcore-leveraged-mentors-questa-technologies-to-verify-massive-colossus-gc2-ai-processor/ | https://design-reuse.com/news/48338/synopsys-vcs-graphcore-colossus-gc200-ipu.html;n / 2019-11-19 / 2020-07-20
+Graphcore;emulatore;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://job-boards.greenhouse.io/graphcore/jobs/8331005002 | https://news.siemens.com/en-us/siemens-mentor-graphcore-leveraged-mentors-questa-technologies-to-verify-massive-colossus-gc2-ai-processor/ | https://design-reuse.com/news/48338/synopsys-vcs-graphcore-colossus-gc200-ipu.html;n / 2019-11-19 / 2020-07-20
+Graphcore;fpga;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://job-boards.greenhouse.io/graphcore/jobs/8331005002 | https://news.siemens.com/en-us/siemens-mentor-graphcore-leveraged-mentors-questa-technologies-to-verify-massive-colossus-gc2-ai-processor/ | https://design-reuse.com/news/48338/synopsys-vcs-graphcore-colossus-gc200-ipu.html;n / 2019-11-19 / 2020-07-20
+DeepX;verilator;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://refresh.cv/jobs/deepx/ee02f4ca-70d4-40dc-8b3a-a1f1f60ac2d7;circa 2026-05
+DeepX;cocotb;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://refresh.cv/jobs/deepx/ee02f4ca-70d4-40dc-8b3a-a1f1f60ac2d7;circa 2026-05
+DeepX;uvm;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://refresh.cv/jobs/deepx/ee02f4ca-70d4-40dc-8b3a-a1f1f60ac2d7;circa 2026-05
+DeepX;sim_comm;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://refresh.cv/jobs/deepx/ee02f4ca-70d4-40dc-8b3a-a1f1f60ac2d7;circa 2026-05
+DeepX;emulatore;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://refresh.cv/jobs/deepx/ee02f4ca-70d4-40dc-8b3a-a1f1f60ac2d7;circa 2026-05
+DeepX;fpga;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://refresh.cv/jobs/deepx/ee02f4ca-70d4-40dc-8b3a-a1f1f60ac2d7;circa 2026-05
+Mobilint;verilator;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://career.rememberapp.co.kr/job/posting/242054;scadenza 2026-08-31
+Mobilint;cocotb;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://career.rememberapp.co.kr/job/posting/242054;scadenza 2026-08-31
+Mobilint;uvm;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://career.rememberapp.co.kr/job/posting/242054;scadenza 2026-08-31
+Mobilint;sim_comm;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://career.rememberapp.co.kr/job/posting/242054;scadenza 2026-08-31
+Mobilint;emulatore;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://career.rememberapp.co.kr/job/posting/242054;scadenza 2026-08-31
+Mobilint;fpga;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://career.rememberapp.co.kr/job/posting/242054;scadenza 2026-08-31
+EdgeCortix;verilator;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://builtin.com/job/japan-design-verification-engineer/8069223 | https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2021/edgecortix-collaborates-with-cadence-to-accelerate-ai-chip-desig.html;2021-06-02 / 2026
+EdgeCortix;cocotb;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://builtin.com/job/japan-design-verification-engineer/8069223 | https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2021/edgecortix-collaborates-with-cadence-to-accelerate-ai-chip-desig.html;2021-06-02 / 2026
+EdgeCortix;uvm;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://builtin.com/job/japan-design-verification-engineer/8069223 | https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2021/edgecortix-collaborates-with-cadence-to-accelerate-ai-chip-desig.html;2021-06-02 / 2026
+EdgeCortix;sim_comm;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://builtin.com/job/japan-design-verification-engineer/8069223 | https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2021/edgecortix-collaborates-with-cadence-to-accelerate-ai-chip-desig.html;2021-06-02 / 2026
+EdgeCortix;emulatore;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://builtin.com/job/japan-design-verification-engineer/8069223 | https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2021/edgecortix-collaborates-with-cadence-to-accelerate-ai-chip-desig.html;2021-06-02 / 2026
+EdgeCortix;fpga;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://builtin.com/job/japan-design-verification-engineer/8069223 | https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2021/edgecortix-collaborates-with-cadence-to-accelerate-ai-chip-desig.html;2021-06-02 / 2026
+Preferred Networks;verilator;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://www.bizreach.jp/job/view/5734847/;n
+Preferred Networks;cocotb;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://www.bizreach.jp/job/view/5734847/;n
+Preferred Networks;uvm;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://www.bizreach.jp/job/view/5734847/;n
+Preferred Networks;sim_comm;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://www.bizreach.jp/job/view/5734847/;n
+Preferred Networks;emulatore;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://www.bizreach.jp/job/view/5734847/;n
+Preferred Networks;fpga;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://www.bizreach.jp/job/view/5734847/;n
+SEMRON;verilator;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://semron.jobs.personio.de/job/1433618;n
+SEMRON;cocotb;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://semron.jobs.personio.de/job/1433618;n
+SEMRON;uvm;1;revisione-17-12:emulatore-resto-del-mondo.csv;https://semron.jobs.personio.de/job/1433618;n
+SEMRON;sim_comm;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://semron.jobs.personio.de/job/1433618;n
+SEMRON;emulatore;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://semron.jobs.personio.de/job/1433618;n
+SEMRON;fpga;0;revisione-17-12:emulatore-resto-del-mondo.csv;https://semron.jobs.personio.de/job/1433618;n
+Ethernovia;verilator;0;annuncio;https://job-boards.greenhouse.io/ethernovia/jobs/4533921007;copia senza data (bacheca aggiornata 2026-08-19)
+Ethernovia;cocotb;0;annuncio;https://job-boards.greenhouse.io/ethernovia/jobs/4533921007;copia senza data (bacheca aggiornata 2026-08-19)
+Ethernovia;uvm;1;annuncio;https://job-boards.greenhouse.io/ethernovia/jobs/4533921007;copia senza data (bacheca aggiornata 2026-08-19)
+Ethernovia;sim_comm;0;annuncio;https://job-boards.greenhouse.io/ethernovia/jobs/4533921007;copia senza data (bacheca aggiornata 2026-08-19)
+Ethernovia;emulatore;0;annuncio;https://job-boards.greenhouse.io/ethernovia/jobs/4533921007;copia senza data (bacheca aggiornata 2026-08-19)
+Ethernovia;fpga;0;annuncio;https://job-boards.greenhouse.io/ethernovia/jobs/4533921007;copia senza data (bacheca aggiornata 2026-08-19)
+Astera Labs;verilator;0;annuncio;https://job-boards.greenhouse.io/asteralabs/jobs/4676963005 | https://boards-api.greenhouse.io/v1/boards/asteralabs/jobs?content=true;bacheca 2026-09-28
+Astera Labs;cocotb;0;annuncio;https://job-boards.greenhouse.io/asteralabs/jobs/4676963005 | https://boards-api.greenhouse.io/v1/boards/asteralabs/jobs?content=true;bacheca 2026-09-28
+Astera Labs;uvm;1;annuncio;https://job-boards.greenhouse.io/asteralabs/jobs/4676963005 | https://boards-api.greenhouse.io/v1/boards/asteralabs/jobs?content=true;bacheca 2026-09-28
+Astera Labs;sim_comm;0;annuncio;https://job-boards.greenhouse.io/asteralabs/jobs/4676963005 | https://boards-api.greenhouse.io/v1/boards/asteralabs/jobs?content=true;bacheca 2026-09-28
+Astera Labs;emulatore;1;annuncio;https://job-boards.greenhouse.io/asteralabs/jobs/4676963005 | https://boards-api.greenhouse.io/v1/boards/asteralabs/jobs?content=true;bacheca 2026-09-28
+Astera Labs;fpga;0;annuncio;https://job-boards.greenhouse.io/asteralabs/jobs/4676963005 | https://boards-api.greenhouse.io/v1/boards/asteralabs/jobs?content=true;bacheca 2026-09-28
+GreenWave Radios;verilator;0;annuncio;https://job-boards.greenhouse.io/greenwaveradios/jobs/5473529004;copia senza data
+GreenWave Radios;cocotb;0;annuncio;https://job-boards.greenhouse.io/greenwaveradios/jobs/5473529004;copia senza data
+GreenWave Radios;uvm;1;annuncio;https://job-boards.greenhouse.io/greenwaveradios/jobs/5473529004;copia senza data
+GreenWave Radios;sim_comm;1;annuncio;https://job-boards.greenhouse.io/greenwaveradios/jobs/5473529004;copia senza data
+GreenWave Radios;emulatore;1;annuncio;https://job-boards.greenhouse.io/greenwaveradios/jobs/5473529004;copia senza data
+GreenWave Radios;fpga;0;annuncio;https://job-boards.greenhouse.io/greenwaveradios/jobs/5473529004;copia senza data
+Groq;verilator;0;annuncio;https://job-boards.greenhouse.io/groq/jobs/6623938003;copia senza data
+Groq;cocotb;0;annuncio;https://job-boards.greenhouse.io/groq/jobs/6623938003;copia senza data
+Groq;uvm;1;annuncio;https://job-boards.greenhouse.io/groq/jobs/6623938003;copia senza data
+Groq;sim_comm;0;annuncio;https://job-boards.greenhouse.io/groq/jobs/6623938003;copia senza data
+Groq;emulatore;1;annuncio;https://job-boards.greenhouse.io/groq/jobs/6623938003;copia senza data
+Groq;fpga;0;annuncio;https://job-boards.greenhouse.io/groq/jobs/6623938003;copia senza data
+Cerebras Systems;verilator;0;annuncio;https://job-boards.greenhouse.io/cerebrassystems/jobs/7522566003;copia senza data
+Cerebras Systems;cocotb;0;annuncio;https://job-boards.greenhouse.io/cerebrassystems/jobs/7522566003;copia senza data
+Cerebras Systems;uvm;1;annuncio;https://job-boards.greenhouse.io/cerebrassystems/jobs/7522566003;copia senza data
+Cerebras Systems;sim_comm;0;annuncio;https://job-boards.greenhouse.io/cerebrassystems/jobs/7522566003;copia senza data
+Cerebras Systems;emulatore;1;annuncio;https://job-boards.greenhouse.io/cerebrassystems/jobs/7522566003;copia senza data
+Cerebras Systems;fpga;0;annuncio;https://job-boards.greenhouse.io/cerebrassystems/jobs/7522566003;copia senza data
+E-Space;verilator;0;annuncio;https://jobs.lever.co/espace/ae80a32a-a9ff-411a-a4b9-3f477ed0a7ae;copia del 2026-10-27
+E-Space;cocotb;0;annuncio;https://jobs.lever.co/espace/ae80a32a-a9ff-411a-a4b9-3f477ed0a7ae;copia del 2026-10-27
+E-Space;uvm;1;annuncio;https://jobs.lever.co/espace/ae80a32a-a9ff-411a-a4b9-3f477ed0a7ae;copia del 2026-10-27
+E-Space;sim_comm;0;annuncio;https://jobs.lever.co/espace/ae80a32a-a9ff-411a-a4b9-3f477ed0a7ae;copia del 2026-10-27
+E-Space;emulatore;0;annuncio;https://jobs.lever.co/espace/ae80a32a-a9ff-411a-a4b9-3f477ed0a7ae;copia del 2026-10-27
+E-Space;fpga;0;annuncio;https://jobs.lever.co/espace/ae80a32a-a9ff-411a-a4b9-3f477ed0a7ae;copia del 2026-10-27
+Nuvacore;verilator;0;annuncio;https://jobs.lever.co/nuvacore/a892ab10-565f-4368-a7c8-8d766f692972;copia del 2026-10-09
+Nuvacore;cocotb;0;annuncio;https://jobs.lever.co/nuvacore/a892ab10-565f-4368-a7c8-8d766f692972;copia del 2026-10-09
+Nuvacore;uvm;0;annuncio;https://jobs.lever.co/nuvacore/a892ab10-565f-4368-a7c8-8d766f692972;copia del 2026-10-09
+Nuvacore;sim_comm;0;annuncio;https://jobs.lever.co/nuvacore/a892ab10-565f-4368-a7c8-8d766f692972;copia del 2026-10-09
+Nuvacore;emulatore;1;annuncio;https://jobs.lever.co/nuvacore/a892ab10-565f-4368-a7c8-8d766f692972;copia del 2026-10-09
+Nuvacore;fpga;1;annuncio;https://jobs.lever.co/nuvacore/a892ab10-565f-4368-a7c8-8d766f692972;copia del 2026-10-09
+Velaura AI (ex Auradine);verilator;0;annuncio;https://jobs.lever.co/velaura/d8dc2cc7-eae8-4626-bbaa-6303532f5162;copia del 2026-10-08
+Velaura AI (ex Auradine);cocotb;0;annuncio;https://jobs.lever.co/velaura/d8dc2cc7-eae8-4626-bbaa-6303532f5162;copia del 2026-10-08
+Velaura AI (ex Auradine);uvm;1;annuncio;https://jobs.lever.co/velaura/d8dc2cc7-eae8-4626-bbaa-6303532f5162;copia del 2026-10-08
+Velaura AI (ex Auradine);sim_comm;0;annuncio;https://jobs.lever.co/velaura/d8dc2cc7-eae8-4626-bbaa-6303532f5162;copia del 2026-10-08
+Velaura AI (ex Auradine);emulatore;1;annuncio;https://jobs.lever.co/velaura/d8dc2cc7-eae8-4626-bbaa-6303532f5162;copia del 2026-10-08
+Velaura AI (ex Auradine);fpga;1;annuncio;https://jobs.lever.co/velaura/d8dc2cc7-eae8-4626-bbaa-6303532f5162;copia del 2026-10-08
+Delos Data;verilator;0;annuncio;https://wellfound.com/jobs/4855447-verification-engineer;letta 2026-12-18 (pubblicata circa 2 mesi prima)
+Delos Data;cocotb;0;annuncio;https://wellfound.com/jobs/4855447-verification-engineer;letta 2026-12-18 (pubblicata circa 2 mesi prima)
+Delos Data;uvm;1;annuncio;https://wellfound.com/jobs/4855447-verification-engineer;letta 2026-12-18 (pubblicata circa 2 mesi prima)
+Delos Data;sim_comm;1;annuncio;https://wellfound.com/jobs/4855447-verification-engineer;letta 2026-12-18 (pubblicata circa 2 mesi prima)
+Delos Data;emulatore;0;annuncio;https://wellfound.com/jobs/4855447-verification-engineer;letta 2026-12-18 (pubblicata circa 2 mesi prima)
+Delos Data;fpga;0;annuncio;https://wellfound.com/jobs/4855447-verification-engineer;letta 2026-12-18 (pubblicata circa 2 mesi prima)
+Eridu AI;verilator;0;annuncio;https://ats.rippling.com/eridu-ai/jobs/41d4ff2d-d516-4518-9625-8cc9436f9162;copia del 2026-10-19
+Eridu AI;cocotb;0;annuncio;https://ats.rippling.com/eridu-ai/jobs/41d4ff2d-d516-4518-9625-8cc9436f9162;copia del 2026-10-19
+Eridu AI;uvm;1;annuncio;https://ats.rippling.com/eridu-ai/jobs/41d4ff2d-d516-4518-9625-8cc9436f9162;copia del 2026-10-19
+Eridu AI;sim_comm;0;annuncio;https://ats.rippling.com/eridu-ai/jobs/41d4ff2d-d516-4518-9625-8cc9436f9162;copia del 2026-10-19
+Eridu AI;emulatore;0;annuncio;https://ats.rippling.com/eridu-ai/jobs/41d4ff2d-d516-4518-9625-8cc9436f9162;copia del 2026-10-19
+Eridu AI;fpga;0;annuncio;https://ats.rippling.com/eridu-ai/jobs/41d4ff2d-d516-4518-9625-8cc9436f9162;copia del 2026-10-19
+Signaloid;verilator;0;annuncio;https://echojobs.io/job/signaloid-hardware-rtl-tools-and-verification-engineer-gb-7jjwd;copia senza data
+Signaloid;cocotb;1;annuncio;https://echojobs.io/job/signaloid-hardware-rtl-tools-and-verification-engineer-gb-7jjwd;copia senza data
+Signaloid;uvm;0;annuncio;https://echojobs.io/job/signaloid-hardware-rtl-tools-and-verification-engineer-gb-7jjwd;copia senza data
+Signaloid;sim_comm;0;annuncio;https://echojobs.io/job/signaloid-hardware-rtl-tools-and-verification-engineer-gb-7jjwd;copia senza data
+Signaloid;emulatore;0;annuncio;https://echojobs.io/job/signaloid-hardware-rtl-tools-and-verification-engineer-gb-7jjwd;copia senza data
+Signaloid;fpga;1;annuncio;https://echojobs.io/job/signaloid-hardware-rtl-tools-and-verification-engineer-gb-7jjwd;copia senza data
+SiFive;verilator;0;annuncio;https://wellfound.com/jobs/4432070-senior-staff-design-verification-engineer-coherent-interconnect;letta 2026-12-18 (pubblicata circa 5 mesi prima)
+SiFive;cocotb;0;annuncio;https://wellfound.com/jobs/4432070-senior-staff-design-verification-engineer-coherent-interconnect;letta 2026-12-18 (pubblicata circa 5 mesi prima)
+SiFive;uvm;0;annuncio;https://wellfound.com/jobs/4432070-senior-staff-design-verification-engineer-coherent-interconnect;letta 2026-12-18 (pubblicata circa 5 mesi prima)
+SiFive;sim_comm;0;annuncio;https://wellfound.com/jobs/4432070-senior-staff-design-verification-engineer-coherent-interconnect;letta 2026-12-18 (pubblicata circa 5 mesi prima)
+SiFive;emulatore;1;annuncio;https://wellfound.com/jobs/4432070-senior-staff-design-verification-engineer-coherent-interconnect;letta 2026-12-18 (pubblicata circa 5 mesi prima)
+SiFive;fpga;1;annuncio;https://wellfound.com/jobs/4432070-senior-staff-design-verification-engineer-coherent-interconnect;letta 2026-12-18 (pubblicata circa 5 mesi prima)
+Cornelis Networks;verilator;0;annuncio;https://wellfound.com/jobs/4109897-asic-verification-engineer;letta 2026-12-18 (pubblicata circa 4 mesi prima)
+Cornelis Networks;cocotb;0;annuncio;https://wellfound.com/jobs/4109897-asic-verification-engineer;letta 2026-12-18 (pubblicata circa 4 mesi prima)
+Cornelis Networks;uvm;1;annuncio;https://wellfound.com/jobs/4109897-asic-verification-engineer;letta 2026-12-18 (pubblicata circa 4 mesi prima)
+Cornelis Networks;sim_comm;0;annuncio;https://wellfound.com/jobs/4109897-asic-verification-engineer;letta 2026-12-18 (pubblicata circa 4 mesi prima)
+Cornelis Networks;emulatore;0;annuncio;https://wellfound.com/jobs/4109897-asic-verification-engineer;letta 2026-12-18 (pubblicata circa 4 mesi prima)
+Cornelis Networks;fpga;0;annuncio;https://wellfound.com/jobs/4109897-asic-verification-engineer;letta 2026-12-18 (pubblicata circa 4 mesi prima)
+Mobileye;verilator;0;annuncio;https://jobs.eu.lever.co/mobileye/d41387e9-f9c3-4a72-8f4b-8ecfad129907 | https://jobs.eu.lever.co/mobileye/f751e03f-ee48-4907-956d-6a8df4a1d19e;copia del 2026-11-04
+Mobileye;cocotb;0;annuncio;https://jobs.eu.lever.co/mobileye/d41387e9-f9c3-4a72-8f4b-8ecfad129907 | https://jobs.eu.lever.co/mobileye/f751e03f-ee48-4907-956d-6a8df4a1d19e;copia del 2026-11-04
+Mobileye;uvm;1;annuncio;https://jobs.eu.lever.co/mobileye/d41387e9-f9c3-4a72-8f4b-8ecfad129907 | https://jobs.eu.lever.co/mobileye/f751e03f-ee48-4907-956d-6a8df4a1d19e;copia del 2026-11-04
+Mobileye;sim_comm;0;annuncio;https://jobs.eu.lever.co/mobileye/d41387e9-f9c3-4a72-8f4b-8ecfad129907 | https://jobs.eu.lever.co/mobileye/f751e03f-ee48-4907-956d-6a8df4a1d19e;copia del 2026-11-04
+Mobileye;emulatore;1;annuncio;https://jobs.eu.lever.co/mobileye/d41387e9-f9c3-4a72-8f4b-8ecfad129907 | https://jobs.eu.lever.co/mobileye/f751e03f-ee48-4907-956d-6a8df4a1d19e;copia del 2026-11-04
+Mobileye;fpga;1;annuncio;https://jobs.eu.lever.co/mobileye/d41387e9-f9c3-4a72-8f4b-8ecfad129907 | https://jobs.eu.lever.co/mobileye/f751e03f-ee48-4907-956d-6a8df4a1d19e;copia del 2026-11-04
+AheadComputing;verilator;0;annuncio;https://jobs.eclipse.capital/companies/aheadcomputing/jobs/69806111-soc-design-verification-lead;letta 2026-12-18 (pubblicata 6+ mesi prima)
+AheadComputing;cocotb;0;annuncio;https://jobs.eclipse.capital/companies/aheadcomputing/jobs/69806111-soc-design-verification-lead;letta 2026-12-18 (pubblicata 6+ mesi prima)
+AheadComputing;uvm;1;annuncio;https://jobs.eclipse.capital/companies/aheadcomputing/jobs/69806111-soc-design-verification-lead;letta 2026-12-18 (pubblicata 6+ mesi prima)
+AheadComputing;sim_comm;0;annuncio;https://jobs.eclipse.capital/companies/aheadcomputing/jobs/69806111-soc-design-verification-lead;letta 2026-12-18 (pubblicata 6+ mesi prima)
+AheadComputing;emulatore;1;annuncio;https://jobs.eclipse.capital/companies/aheadcomputing/jobs/69806111-soc-design-verification-lead;letta 2026-12-18 (pubblicata 6+ mesi prima)
+AheadComputing;fpga;1;annuncio;https://jobs.eclipse.capital/companies/aheadcomputing/jobs/69806111-soc-design-verification-lead;letta 2026-12-18 (pubblicata 6+ mesi prima)
+Nordic Semiconductor;verilator;0;annuncio;https://careers.nordicsemi.com/jobs/7201205-soc-verification-engineer;copia senza data
+Nordic Semiconductor;cocotb;0;annuncio;https://careers.nordicsemi.com/jobs/7201205-soc-verification-engineer;copia senza data
+Nordic Semiconductor;uvm;0;annuncio;https://careers.nordicsemi.com/jobs/7201205-soc-verification-engineer;copia senza data
+Nordic Semiconductor;sim_comm;0;annuncio;https://careers.nordicsemi.com/jobs/7201205-soc-verification-engineer;copia senza data
+Nordic Semiconductor;emulatore;0;annuncio;https://careers.nordicsemi.com/jobs/7201205-soc-verification-engineer;copia senza data
+Nordic Semiconductor;fpga;0;annuncio;https://careers.nordicsemi.com/jobs/7201205-soc-verification-engineer;copia senza data
+Morse Micro;verilator;1;annuncio;https://jobs.blackbird.vc/companies/morse-micro/jobs/80993533-senior-verification-engineer;letta 2026-12-18 (pubblicata 6+ mesi prima, chiusa)
+Morse Micro;cocotb;1;annuncio;https://jobs.blackbird.vc/companies/morse-micro/jobs/80993533-senior-verification-engineer;letta 2026-12-18 (pubblicata 6+ mesi prima, chiusa)
+Morse Micro;uvm;1;annuncio;https://jobs.blackbird.vc/companies/morse-micro/jobs/80993533-senior-verification-engineer;letta 2026-12-18 (pubblicata 6+ mesi prima, chiusa)
+Morse Micro;sim_comm;0;annuncio;https://jobs.blackbird.vc/companies/morse-micro/jobs/80993533-senior-verification-engineer;letta 2026-12-18 (pubblicata 6+ mesi prima, chiusa)
+Morse Micro;emulatore;0;annuncio;https://jobs.blackbird.vc/companies/morse-micro/jobs/80993533-senior-verification-engineer;letta 2026-12-18 (pubblicata 6+ mesi prima, chiusa)
+Morse Micro;fpga;0;annuncio;https://jobs.blackbird.vc/companies/morse-micro/jobs/80993533-senior-verification-engineer;letta 2026-12-18 (pubblicata 6+ mesi prima, chiusa)
+Andes Technology;verilator;0;annuncio;https://riscv.org/job/andes-technology-vancouver-bc-canada-98-design-verification-manager/;pubblicata circa 4 anni prima (circa 2022)
+Andes Technology;cocotb;0;annuncio;https://riscv.org/job/andes-technology-vancouver-bc-canada-98-design-verification-manager/;pubblicata circa 4 anni prima (circa 2022)
+Andes Technology;uvm;1;annuncio;https://riscv.org/job/andes-technology-vancouver-bc-canada-98-design-verification-manager/;pubblicata circa 4 anni prima (circa 2022)
+Andes Technology;sim_comm;0;annuncio;https://riscv.org/job/andes-technology-vancouver-bc-canada-98-design-verification-manager/;pubblicata circa 4 anni prima (circa 2022)
+Andes Technology;emulatore;0;annuncio;https://riscv.org/job/andes-technology-vancouver-bc-canada-98-design-verification-manager/;pubblicata circa 4 anni prima (circa 2022)
+Andes Technology;fpga;0;annuncio;https://riscv.org/job/andes-technology-vancouver-bc-canada-98-design-verification-manager/;pubblicata circa 4 anni prima (circa 2022)
+Silicon Labs;verilator;0;annuncio;https://themuse.com/jobs/siliconlabs/digital-verification-engineer;copia senza data
+Silicon Labs;cocotb;0;annuncio;https://themuse.com/jobs/siliconlabs/digital-verification-engineer;copia senza data
+Silicon Labs;uvm;1;annuncio;https://themuse.com/jobs/siliconlabs/digital-verification-engineer;copia senza data
+Silicon Labs;sim_comm;0;annuncio;https://themuse.com/jobs/siliconlabs/digital-verification-engineer;copia senza data
+Silicon Labs;emulatore;1;annuncio;https://themuse.com/jobs/siliconlabs/digital-verification-engineer;copia senza data
+Silicon Labs;fpga;0;annuncio;https://themuse.com/jobs/siliconlabs/digital-verification-engineer;copia senza data
+SiPearl;verilator;0;annuncio;https://careers.sipearl.com/jobs/6531642-senior-verification-engineer;pubblicata 2025-09-29
+SiPearl;cocotb;0;annuncio;https://careers.sipearl.com/jobs/6531642-senior-verification-engineer;pubblicata 2025-09-29
+SiPearl;uvm;1;annuncio;https://careers.sipearl.com/jobs/6531642-senior-verification-engineer;pubblicata 2025-09-29
+SiPearl;sim_comm;1;annuncio;https://careers.sipearl.com/jobs/6531642-senior-verification-engineer;pubblicata 2025-09-29
+SiPearl;emulatore;0;annuncio;https://careers.sipearl.com/jobs/6531642-senior-verification-engineer;pubblicata 2025-09-29
+SiPearl;fpga;0;annuncio;https://careers.sipearl.com/jobs/6531642-senior-verification-engineer;pubblicata 2025-09-29
+MIPS;verilator;0;annuncio;https://jobs.lever.co/mips/b81524d2-84e9-4aba-8390-6f054a139b6f;copia senza data
+MIPS;cocotb;0;annuncio;https://jobs.lever.co/mips/b81524d2-84e9-4aba-8390-6f054a139b6f;copia senza data
+MIPS;uvm;0;annuncio;https://jobs.lever.co/mips/b81524d2-84e9-4aba-8390-6f054a139b6f;copia senza data
+MIPS;sim_comm;0;annuncio;https://jobs.lever.co/mips/b81524d2-84e9-4aba-8390-6f054a139b6f;copia senza data
+MIPS;emulatore;1;annuncio;https://jobs.lever.co/mips/b81524d2-84e9-4aba-8390-6f054a139b6f;copia senza data
+MIPS;fpga;1;annuncio;https://jobs.lever.co/mips/b81524d2-84e9-4aba-8390-6f054a139b6f;copia senza data
+Lattice Semiconductor;verilator;0;annuncio;https://careers-latticesemi.icims.com/jobs/3487/design-eng-3/job;copia senza data
+Lattice Semiconductor;cocotb;0;annuncio;https://careers-latticesemi.icims.com/jobs/3487/design-eng-3/job;copia senza data
+Lattice Semiconductor;uvm;1;annuncio;https://careers-latticesemi.icims.com/jobs/3487/design-eng-3/job;copia senza data
+Lattice Semiconductor;sim_comm;0;annuncio;https://careers-latticesemi.icims.com/jobs/3487/design-eng-3/job;copia senza data
+Lattice Semiconductor;emulatore;0;annuncio;https://careers-latticesemi.icims.com/jobs/3487/design-eng-3/job;copia senza data
+Lattice Semiconductor;fpga;0;annuncio;https://careers-latticesemi.icims.com/jobs/3487/design-eng-3/job;copia senza data
+OXMIQ Labs;verilator;0;annuncio;https://www.mediabistro.com/jobs/1790872056-gpu-pipeline-microarchitect-rtl-designer;copia senza data
+OXMIQ Labs;cocotb;0;annuncio;https://www.mediabistro.com/jobs/1790872056-gpu-pipeline-microarchitect-rtl-designer;copia senza data
+OXMIQ Labs;uvm;1;annuncio;https://www.mediabistro.com/jobs/1790872056-gpu-pipeline-microarchitect-rtl-designer;copia senza data
+OXMIQ Labs;sim_comm;1;annuncio;https://www.mediabistro.com/jobs/1790872056-gpu-pipeline-microarchitect-rtl-designer;copia senza data
+OXMIQ Labs;emulatore;1;annuncio;https://www.mediabistro.com/jobs/1790872056-gpu-pipeline-microarchitect-rtl-designer;copia senza data
+OXMIQ Labs;fpga;1;annuncio;https://www.mediabistro.com/jobs/1790872056-gpu-pipeline-microarchitect-rtl-designer;copia senza data
+Codasip;verilator;0;annuncio;https://jobs.b2venture.vc/companies/codasip/jobs/83495114-verification-engineer;letta 2026-12-18 (pubblicata 6+ mesi prima)
+Codasip;cocotb;0;annuncio;https://jobs.b2venture.vc/companies/codasip/jobs/83495114-verification-engineer;letta 2026-12-18 (pubblicata 6+ mesi prima)
+Codasip;uvm;0;annuncio;https://jobs.b2venture.vc/companies/codasip/jobs/83495114-verification-engineer;letta 2026-12-18 (pubblicata 6+ mesi prima)
+Codasip;sim_comm;0;annuncio;https://jobs.b2venture.vc/companies/codasip/jobs/83495114-verification-engineer;letta 2026-12-18 (pubblicata 6+ mesi prima)
+Codasip;emulatore;0;annuncio;https://jobs.b2venture.vc/companies/codasip/jobs/83495114-verification-engineer;letta 2026-12-18 (pubblicata 6+ mesi prima)
+Codasip;fpga;0;annuncio;https://jobs.b2venture.vc/companies/codasip/jobs/83495114-verification-engineer;letta 2026-12-18 (pubblicata 6+ mesi prima)
+Western Digital;verilator;0;annuncio;https://builtin.com/job/staff-engineer-asic-development-engineering-soc-verification/3593885;copia senza data
+Western Digital;cocotb;0;annuncio;https://builtin.com/job/staff-engineer-asic-development-engineering-soc-verification/3593885;copia senza data
+Western Digital;uvm;1;annuncio;https://builtin.com/job/staff-engineer-asic-development-engineering-soc-verification/3593885;copia senza data
+Western Digital;sim_comm;0;annuncio;https://builtin.com/job/staff-engineer-asic-development-engineering-soc-verification/3593885;copia senza data
+Western Digital;emulatore;0;annuncio;https://builtin.com/job/staff-engineer-asic-development-engineering-soc-verification/3593885;copia senza data
+Western Digital;fpga;0;annuncio;https://builtin.com/job/staff-engineer-asic-development-engineering-soc-verification/3593885;copia senza data
+Rambus;verilator;0;annuncio;https://careers-rambus.icims.com/jobs/21462/sr-verification-engineer/job;copia senza data
+Rambus;cocotb;0;annuncio;https://careers-rambus.icims.com/jobs/21462/sr-verification-engineer/job;copia senza data
+Rambus;uvm;1;annuncio;https://careers-rambus.icims.com/jobs/21462/sr-verification-engineer/job;copia senza data
+Rambus;sim_comm;0;annuncio;https://careers-rambus.icims.com/jobs/21462/sr-verification-engineer/job;copia senza data
+Rambus;emulatore;0;annuncio;https://careers-rambus.icims.com/jobs/21462/sr-verification-engineer/job;copia senza data
+Rambus;fpga;0;annuncio;https://careers-rambus.icims.com/jobs/21462/sr-verification-engineer/job;copia senza data
+NXP Semiconductors;verilator;0;annuncio;https://builtin.com/job/senior-design-verification-engineer/9668813;tolta il 2026-08-06
+NXP Semiconductors;cocotb;0;annuncio;https://builtin.com/job/senior-design-verification-engineer/9668813;tolta il 2026-08-06
+NXP Semiconductors;uvm;1;annuncio;https://builtin.com/job/senior-design-verification-engineer/9668813;tolta il 2026-08-06
+NXP Semiconductors;sim_comm;0;annuncio;https://builtin.com/job/senior-design-verification-engineer/9668813;tolta il 2026-08-06
+NXP Semiconductors;emulatore;0;annuncio;https://builtin.com/job/senior-design-verification-engineer/9668813;tolta il 2026-08-06
+NXP Semiconductors;fpga;0;annuncio;https://builtin.com/job/senior-design-verification-engineer/9668813;tolta il 2026-08-06
+Kandou AI;verilator;0;annuncio;https://builtin.com/job/digital-verification-engineers-7-openings/8625996;tolta il 2026-09-30
+Kandou AI;cocotb;0;annuncio;https://builtin.com/job/digital-verification-engineers-7-openings/8625996;tolta il 2026-09-30
+Kandou AI;uvm;1;annuncio;https://builtin.com/job/digital-verification-engineers-7-openings/8625996;tolta il 2026-09-30
+Kandou AI;sim_comm;0;annuncio;https://builtin.com/job/digital-verification-engineers-7-openings/8625996;tolta il 2026-09-30
+Kandou AI;emulatore;0;annuncio;https://builtin.com/job/digital-verification-engineers-7-openings/8625996;tolta il 2026-09-30
+Kandou AI;fpga;0;annuncio;https://builtin.com/job/digital-verification-engineers-7-openings/8625996;tolta il 2026-09-30
+proteanTecs;verilator;0;annuncio;https://builtin.com/job/senior-design-verification-engineer/8972046;letta 2026-12-18 (ripubblicata 4 mesi prima)
+proteanTecs;cocotb;0;annuncio;https://builtin.com/job/senior-design-verification-engineer/8972046;letta 2026-12-18 (ripubblicata 4 mesi prima)
+proteanTecs;uvm;1;annuncio;https://builtin.com/job/senior-design-verification-engineer/8972046;letta 2026-12-18 (ripubblicata 4 mesi prima)
+proteanTecs;sim_comm;0;annuncio;https://builtin.com/job/senior-design-verification-engineer/8972046;letta 2026-12-18 (ripubblicata 4 mesi prima)
+proteanTecs;emulatore;0;annuncio;https://builtin.com/job/senior-design-verification-engineer/8972046;letta 2026-12-18 (ripubblicata 4 mesi prima)
+proteanTecs;fpga;0;annuncio;https://builtin.com/job/senior-design-verification-engineer/8972046;letta 2026-12-18 (ripubblicata 4 mesi prima)
+Infineon Technologies;verilator;0;annuncio;https://www.infineon.com/cms/pdflink/en/36335d6f-c1c6-11e6-9920-40f2e90e8d04/HRC0538471-Senior-Staff-Digital-Verification-Engineer-f-m-div.pdf;copia senza data
+Infineon Technologies;cocotb;0;annuncio;https://www.infineon.com/cms/pdflink/en/36335d6f-c1c6-11e6-9920-40f2e90e8d04/HRC0538471-Senior-Staff-Digital-Verification-Engineer-f-m-div.pdf;copia senza data
+Infineon Technologies;uvm;1;annuncio;https://www.infineon.com/cms/pdflink/en/36335d6f-c1c6-11e6-9920-40f2e90e8d04/HRC0538471-Senior-Staff-Digital-Verification-Engineer-f-m-div.pdf;copia senza data
+Infineon Technologies;sim_comm;0;annuncio;https://www.infineon.com/cms/pdflink/en/36335d6f-c1c6-11e6-9920-40f2e90e8d04/HRC0538471-Senior-Staff-Digital-Verification-Engineer-f-m-div.pdf;copia senza data
+Infineon Technologies;emulatore;0;annuncio;https://www.infineon.com/cms/pdflink/en/36335d6f-c1c6-11e6-9920-40f2e90e8d04/HRC0538471-Senior-Staff-Digital-Verification-Engineer-f-m-div.pdf;copia senza data
+Infineon Technologies;fpga;0;annuncio;https://www.infineon.com/cms/pdflink/en/36335d6f-c1c6-11e6-9920-40f2e90e8d04/HRC0538471-Senior-Staff-Digital-Verification-Engineer-f-m-div.pdf;copia senza data
+Synaptics;verilator;0;annuncio;https://www.themuse.com/jobs/synaptics/staff-verification-engineer-cc2ce3;copia senza data
+Synaptics;cocotb;0;annuncio;https://www.themuse.com/jobs/synaptics/staff-verification-engineer-cc2ce3;copia senza data
+Synaptics;uvm;1;annuncio;https://www.themuse.com/jobs/synaptics/staff-verification-engineer-cc2ce3;copia senza data
+Synaptics;sim_comm;0;annuncio;https://www.themuse.com/jobs/synaptics/staff-verification-engineer-cc2ce3;copia senza data
+Synaptics;emulatore;1;annuncio;https://www.themuse.com/jobs/synaptics/staff-verification-engineer-cc2ce3;copia senza data
+Synaptics;fpga;0;annuncio;https://www.themuse.com/jobs/synaptics/staff-verification-engineer-cc2ce3;copia senza data
+Achronix;verilator;0;annuncio;https://job-boards.greenhouse.io/achronixsemiconductor/jobs/4394633006;copia senza data
+Achronix;cocotb;0;annuncio;https://job-boards.greenhouse.io/achronixsemiconductor/jobs/4394633006;copia senza data
+Achronix;uvm;1;annuncio;https://job-boards.greenhouse.io/achronixsemiconductor/jobs/4394633006;copia senza data
+Achronix;sim_comm;0;annuncio;https://job-boards.greenhouse.io/achronixsemiconductor/jobs/4394633006;copia senza data
+Achronix;emulatore;0;annuncio;https://job-boards.greenhouse.io/achronixsemiconductor/jobs/4394633006;copia senza data
+Achronix;fpga;0;annuncio;https://job-boards.greenhouse.io/achronixsemiconductor/jobs/4394633006;copia senza data
+Niobium Microsystems;verilator;0;annuncio;https://remoterocketship.com/company/niobiummicrosystems/jobs/senior-design-verification-engineer-united-states;pubblicata il 7 ottobre (anno non scritto)
+Niobium Microsystems;cocotb;0;annuncio;https://remoterocketship.com/company/niobiummicrosystems/jobs/senior-design-verification-engineer-united-states;pubblicata il 7 ottobre (anno non scritto)
+Niobium Microsystems;uvm;1;annuncio;https://remoterocketship.com/company/niobiummicrosystems/jobs/senior-design-verification-engineer-united-states;pubblicata il 7 ottobre (anno non scritto)
+Niobium Microsystems;sim_comm;1;annuncio;https://remoterocketship.com/company/niobiummicrosystems/jobs/senior-design-verification-engineer-united-states;pubblicata il 7 ottobre (anno non scritto)
+Niobium Microsystems;emulatore;0;annuncio;https://remoterocketship.com/company/niobiummicrosystems/jobs/senior-design-verification-engineer-united-states;pubblicata il 7 ottobre (anno non scritto)
+Niobium Microsystems;fpga;0;annuncio;https://remoterocketship.com/company/niobiummicrosystems/jobs/senior-design-verification-engineer-united-states;pubblicata il 7 ottobre (anno non scritto)
+Neurophos;verilator;0;annuncio;https://jobs.dukecapitalpartners.duke.edu/companies/neurophos-2/jobs/69225464-lead-verification-engineer;letta 2026-12-18 (pubblicata 6+ mesi prima, chiusa)
+Neurophos;cocotb;0;annuncio;https://jobs.dukecapitalpartners.duke.edu/companies/neurophos-2/jobs/69225464-lead-verification-engineer;letta 2026-12-18 (pubblicata 6+ mesi prima, chiusa)
+Neurophos;uvm;1;annuncio;https://jobs.dukecapitalpartners.duke.edu/companies/neurophos-2/jobs/69225464-lead-verification-engineer;letta 2026-12-18 (pubblicata 6+ mesi prima, chiusa)
+Neurophos;sim_comm;1;annuncio;https://jobs.dukecapitalpartners.duke.edu/companies/neurophos-2/jobs/69225464-lead-verification-engineer;letta 2026-12-18 (pubblicata 6+ mesi prima, chiusa)
+Neurophos;emulatore;1;annuncio;https://jobs.dukecapitalpartners.duke.edu/companies/neurophos-2/jobs/69225464-lead-verification-engineer;letta 2026-12-18 (pubblicata 6+ mesi prima, chiusa)
+Neurophos;fpga;1;annuncio;https://jobs.dukecapitalpartners.duke.edu/companies/neurophos-2/jobs/69225464-lead-verification-engineer;letta 2026-12-18 (pubblicata 6+ mesi prima, chiusa)
+Celero Communications;verilator;0;annuncio;https://boards-api.greenhouse.io/v1/boards/celerocommunicationsinc/jobs?content=true;bacheca aggiornata 2026-11-02 (11 annunci letti)
+Celero Communications;cocotb;0;annuncio;https://boards-api.greenhouse.io/v1/boards/celerocommunicationsinc/jobs?content=true;bacheca aggiornata 2026-11-02 (11 annunci letti)
+Celero Communications;uvm;1;annuncio;https://boards-api.greenhouse.io/v1/boards/celerocommunicationsinc/jobs?content=true;bacheca aggiornata 2026-11-02 (11 annunci letti)
+Celero Communications;sim_comm;0;annuncio;https://boards-api.greenhouse.io/v1/boards/celerocommunicationsinc/jobs?content=true;bacheca aggiornata 2026-11-02 (11 annunci letti)
+Celero Communications;emulatore;1;annuncio;https://boards-api.greenhouse.io/v1/boards/celerocommunicationsinc/jobs?content=true;bacheca aggiornata 2026-11-02 (11 annunci letti)
+Celero Communications;fpga;1;annuncio;https://boards-api.greenhouse.io/v1/boards/celerocommunicationsinc/jobs?content=true;bacheca aggiornata 2026-11-02 (11 annunci letti)
+MaxLinear;verilator;0;annuncio;https://careersintl-maxlinear.icims.com/jobs/3001/senior-staff-asic-design-verification-engineer/job;senza data (3001 è il numero dell'annuncio), letto 2026-12-18
+MaxLinear;cocotb;0;annuncio;https://careersintl-maxlinear.icims.com/jobs/3001/senior-staff-asic-design-verification-engineer/job;senza data (3001 è il numero dell'annuncio), letto 2026-12-18
+MaxLinear;uvm;1;annuncio;https://careersintl-maxlinear.icims.com/jobs/3001/senior-staff-asic-design-verification-engineer/job;senza data (3001 è il numero dell'annuncio), letto 2026-12-18
+MaxLinear;sim_comm;0;annuncio;https://careersintl-maxlinear.icims.com/jobs/3001/senior-staff-asic-design-verification-engineer/job;senza data (3001 è il numero dell'annuncio), letto 2026-12-18
+MaxLinear;emulatore;0;annuncio;https://careersintl-maxlinear.icims.com/jobs/3001/senior-staff-asic-design-verification-engineer/job;senza data (3001 è il numero dell'annuncio), letto 2026-12-18
+MaxLinear;fpga;0;annuncio;https://careersintl-maxlinear.icims.com/jobs/3001/senior-staff-asic-design-verification-engineer/job;senza data (3001 è il numero dell'annuncio), letto 2026-12-18
+Microchip Technology;verilator;0;annuncio;https://builtin.com/job/technical-staff-engineer-verification/8266726;letta 2026-12-18 (ripubblicata 4 mesi prima)
+Microchip Technology;cocotb;0;annuncio;https://builtin.com/job/technical-staff-engineer-verification/8266726;letta 2026-12-18 (ripubblicata 4 mesi prima)
+Microchip Technology;uvm;1;annuncio;https://builtin.com/job/technical-staff-engineer-verification/8266726;letta 2026-12-18 (ripubblicata 4 mesi prima)
+Microchip Technology;sim_comm;0;annuncio;https://builtin.com/job/technical-staff-engineer-verification/8266726;letta 2026-12-18 (ripubblicata 4 mesi prima)
+Microchip Technology;emulatore;1;annuncio;https://builtin.com/job/technical-staff-engineer-verification/8266726;letta 2026-12-18 (ripubblicata 4 mesi prima)
+Microchip Technology;fpga;1;annuncio;https://builtin.com/job/technical-staff-engineer-verification/8266726;letta 2026-12-18 (ripubblicata 4 mesi prima)
+StarFive;verilator;0;annuncio;https://www.founditgulf.com/job/design-verification-engineer-starfive-technology-co-ltd-penang-22766912;aggiornata 2026-12-01 (chiusa)
+StarFive;cocotb;0;annuncio;https://www.founditgulf.com/job/design-verification-engineer-starfive-technology-co-ltd-penang-22766912;aggiornata 2026-12-01 (chiusa)
+StarFive;uvm;1;annuncio;https://www.founditgulf.com/job/design-verification-engineer-starfive-technology-co-ltd-penang-22766912;aggiornata 2026-12-01 (chiusa)
+StarFive;sim_comm;0;annuncio;https://www.founditgulf.com/job/design-verification-engineer-starfive-technology-co-ltd-penang-22766912;aggiornata 2026-12-01 (chiusa)
+StarFive;emulatore;0;annuncio;https://www.founditgulf.com/job/design-verification-engineer-starfive-technology-co-ltd-penang-22766912;aggiornata 2026-12-01 (chiusa)
+StarFive;fpga;0;annuncio;https://www.founditgulf.com/job/design-verification-engineer-starfive-technology-co-ltd-penang-22766912;aggiornata 2026-12-01 (chiusa)
+TYLsemi;verilator;0;annuncio;https://ats.rippling.com/tylsemi/jobs/14a1114d-5e27-4d06-871c-4085ad0a84c0;copia senza data
+TYLsemi;cocotb;0;annuncio;https://ats.rippling.com/tylsemi/jobs/14a1114d-5e27-4d06-871c-4085ad0a84c0;copia senza data
+TYLsemi;uvm;0;annuncio;https://ats.rippling.com/tylsemi/jobs/14a1114d-5e27-4d06-871c-4085ad0a84c0;copia senza data
+TYLsemi;sim_comm;0;annuncio;https://ats.rippling.com/tylsemi/jobs/14a1114d-5e27-4d06-871c-4085ad0a84c0;copia senza data
+TYLsemi;emulatore;1;annuncio;https://ats.rippling.com/tylsemi/jobs/14a1114d-5e27-4d06-871c-4085ad0a84c0;copia senza data
+TYLsemi;fpga;0;annuncio;https://ats.rippling.com/tylsemi/jobs/14a1114d-5e27-4d06-871c-4085ad0a84c0;copia senza data
+Nvidia;verilator;0;annuncio;https://jobs.anitab.org/companies/nvidia/jobs/102362691-senior-asic-verification-engineer;2026-12-09
+Nvidia;cocotb;0;annuncio;https://jobs.anitab.org/companies/nvidia/jobs/102362691-senior-asic-verification-engineer;2026-12-09
+Nvidia;uvm;1;annuncio;https://jobs.anitab.org/companies/nvidia/jobs/102362691-senior-asic-verification-engineer;2026-12-09
+Nvidia;sim_comm;1;annuncio;https://jobs.anitab.org/companies/nvidia/jobs/102362691-senior-asic-verification-engineer;2026-12-09
+Nvidia;emulatore;0;annuncio;https://jobs.anitab.org/companies/nvidia/jobs/102362691-senior-asic-verification-engineer;2026-12-09
+Nvidia;fpga;0;annuncio;https://jobs.anitab.org/companies/nvidia/jobs/102362691-senior-asic-verification-engineer;2026-12-09
+AMD;verilator;0;annuncio;https://www.monster.com/job-openings/design-verification-engineer-asic-uvm-systemverilog-santa-clara-ca--aaa687ae-6ae2-4fbb-afd5-355bf5c59fe0;30+ giorni prima del 2026-12-18
+AMD;cocotb;0;annuncio;https://www.monster.com/job-openings/design-verification-engineer-asic-uvm-systemverilog-santa-clara-ca--aaa687ae-6ae2-4fbb-afd5-355bf5c59fe0;30+ giorni prima del 2026-12-18
+AMD;uvm;1;annuncio;https://www.monster.com/job-openings/design-verification-engineer-asic-uvm-systemverilog-santa-clara-ca--aaa687ae-6ae2-4fbb-afd5-355bf5c59fe0;30+ giorni prima del 2026-12-18
+AMD;sim_comm;1;annuncio;https://www.monster.com/job-openings/design-verification-engineer-asic-uvm-systemverilog-santa-clara-ca--aaa687ae-6ae2-4fbb-afd5-355bf5c59fe0;30+ giorni prima del 2026-12-18
+AMD;emulatore;1;annuncio;https://www.monster.com/job-openings/design-verification-engineer-asic-uvm-systemverilog-santa-clara-ca--aaa687ae-6ae2-4fbb-afd5-355bf5c59fe0;30+ giorni prima del 2026-12-18
+AMD;fpga;1;annuncio;https://www.monster.com/job-openings/design-verification-engineer-asic-uvm-systemverilog-santa-clara-ca--aaa687ae-6ae2-4fbb-afd5-355bf5c59fe0;30+ giorni prima del 2026-12-18
+Qualcomm;verilator;0;annuncio;https://jobs.anitab.org/companies/qualcomm/jobs/49885415-soc-verification-and-methodology-engineer;2025-04-27
+Qualcomm;cocotb;0;annuncio;https://jobs.anitab.org/companies/qualcomm/jobs/49885415-soc-verification-and-methodology-engineer;2025-04-27
+Qualcomm;uvm;1;annuncio;https://jobs.anitab.org/companies/qualcomm/jobs/49885415-soc-verification-and-methodology-engineer;2025-04-27
+Qualcomm;sim_comm;0;annuncio;https://jobs.anitab.org/companies/qualcomm/jobs/49885415-soc-verification-and-methodology-engineer;2025-04-27
+Qualcomm;emulatore;0;annuncio;https://jobs.anitab.org/companies/qualcomm/jobs/49885415-soc-verification-and-methodology-engineer;2025-04-27
+Qualcomm;fpga;0;annuncio;https://jobs.anitab.org/companies/qualcomm/jobs/49885415-soc-verification-and-methodology-engineer;2025-04-27
+Broadcom (XPU custom);verilator;0;annuncio;https://www.theladders.com/job/design-verification-engineer-broadcom-san-jose-ca_87426876;senza data, letto 2026-12-18
+Broadcom (XPU custom);cocotb;0;annuncio;https://www.theladders.com/job/design-verification-engineer-broadcom-san-jose-ca_87426876;senza data, letto 2026-12-18
+Broadcom (XPU custom);uvm;1;annuncio;https://www.theladders.com/job/design-verification-engineer-broadcom-san-jose-ca_87426876;senza data, letto 2026-12-18
+Broadcom (XPU custom);sim_comm;0;annuncio;https://www.theladders.com/job/design-verification-engineer-broadcom-san-jose-ca_87426876;senza data, letto 2026-12-18
+Broadcom (XPU custom);emulatore;1;annuncio;https://www.theladders.com/job/design-verification-engineer-broadcom-san-jose-ca_87426876;senza data, letto 2026-12-18
+Broadcom (XPU custom);fpga;1;annuncio;https://www.theladders.com/job/design-verification-engineer-broadcom-san-jose-ca_87426876;senza data, letto 2026-12-18
+Arm;verilator;0;annuncio;https://careers.arm.com/job/cambridge/staff-verification-engineer/33099/96857705968;2026-06-24
+Arm;cocotb;0;annuncio;https://careers.arm.com/job/cambridge/staff-verification-engineer/33099/96857705968;2026-06-24
+Arm;uvm;1;annuncio;https://careers.arm.com/job/cambridge/staff-verification-engineer/33099/96857705968;2026-06-24
+Arm;sim_comm;0;annuncio;https://careers.arm.com/job/cambridge/staff-verification-engineer/33099/96857705968;2026-06-24
+Arm;emulatore;0;annuncio;https://careers.arm.com/job/cambridge/staff-verification-engineer/33099/96857705968;2026-06-24
+Arm;fpga;0;annuncio;https://careers.arm.com/job/cambridge/staff-verification-engineer/33099/96857705968;2026-06-24
+Apple (Neural Engine);verilator;0;annuncio;https://jobs.apple.com/en-us/details/200294300/design-verification-engineer;senza data, letto 2026-12-18
+Apple (Neural Engine);cocotb;0;annuncio;https://jobs.apple.com/en-us/details/200294300/design-verification-engineer;senza data, letto 2026-12-18
+Apple (Neural Engine);uvm;1;annuncio;https://jobs.apple.com/en-us/details/200294300/design-verification-engineer;senza data, letto 2026-12-18
+Apple (Neural Engine);sim_comm;0;annuncio;https://jobs.apple.com/en-us/details/200294300/design-verification-engineer;senza data, letto 2026-12-18
+Apple (Neural Engine);emulatore;0;annuncio;https://jobs.apple.com/en-us/details/200294300/design-verification-engineer;senza data, letto 2026-12-18
+Apple (Neural Engine);fpga;0;annuncio;https://jobs.apple.com/en-us/details/200294300/design-verification-engineer;senza data, letto 2026-12-18
+Samsung;verilator;0;annuncio;https://job-boards.greenhouse.io/samsungsemiconductor/jobs/7727395003;senza data, copia letta 2026-10-11
+Samsung;cocotb;0;annuncio;https://job-boards.greenhouse.io/samsungsemiconductor/jobs/7727395003;senza data, copia letta 2026-10-11
+Samsung;uvm;1;annuncio;https://job-boards.greenhouse.io/samsungsemiconductor/jobs/7727395003;senza data, copia letta 2026-10-11
+Samsung;sim_comm;0;annuncio;https://job-boards.greenhouse.io/samsungsemiconductor/jobs/7727395003;senza data, copia letta 2026-10-11
+Samsung;emulatore;0;annuncio;https://job-boards.greenhouse.io/samsungsemiconductor/jobs/7727395003;senza data, copia letta 2026-10-11
+Samsung;fpga;0;annuncio;https://job-boards.greenhouse.io/samsungsemiconductor/jobs/7727395003;senza data, copia letta 2026-10-11
+MediaTek (custom);verilator;0;annuncio;https://www.cakeresume.com/companies/mediatek/jobs/dv-methodology-engineer?locale=en;senza data, letto 2026-12-18
+MediaTek (custom);cocotb;0;annuncio;https://www.cakeresume.com/companies/mediatek/jobs/dv-methodology-engineer?locale=en;senza data, letto 2026-12-18
+MediaTek (custom);uvm;0;annuncio;https://www.cakeresume.com/companies/mediatek/jobs/dv-methodology-engineer?locale=en;senza data, letto 2026-12-18
+MediaTek (custom);sim_comm;0;annuncio;https://www.cakeresume.com/companies/mediatek/jobs/dv-methodology-engineer?locale=en;senza data, letto 2026-12-18
+MediaTek (custom);emulatore;1;annuncio;https://www.cakeresume.com/companies/mediatek/jobs/dv-methodology-engineer?locale=en;senza data, letto 2026-12-18
+MediaTek (custom);fpga;0;annuncio;https://www.cakeresume.com/companies/mediatek/jobs/dv-methodology-engineer?locale=en;senza data, letto 2026-12-18
+STMicroelectronics;verilator;0;annuncio;https://stcareers.talent-soft.com/job/job-digital-verification-engineer-m-f_35537.aspx;2024-04-28
+STMicroelectronics;cocotb;0;annuncio;https://stcareers.talent-soft.com/job/job-digital-verification-engineer-m-f_35537.aspx;2024-04-28
+STMicroelectronics;uvm;1;annuncio;https://stcareers.talent-soft.com/job/job-digital-verification-engineer-m-f_35537.aspx;2024-04-28
+STMicroelectronics;sim_comm;0;annuncio;https://stcareers.talent-soft.com/job/job-digital-verification-engineer-m-f_35537.aspx;2024-04-28
+STMicroelectronics;emulatore;0;annuncio;https://stcareers.talent-soft.com/job/job-digital-verification-engineer-m-f_35537.aspx;2024-04-28
+STMicroelectronics;fpga;0;annuncio;https://stcareers.talent-soft.com/job/job-digital-verification-engineer-m-f_35537.aspx;2024-04-28
+Texas Instruments;verilator;0;annuncio;https://builtin.com/job/digital-design-verification-engineer/9279323;senza data, tolto 2026-07-16
+Texas Instruments;cocotb;0;annuncio;https://builtin.com/job/digital-design-verification-engineer/9279323;senza data, tolto 2026-07-16
+Texas Instruments;uvm;1;annuncio;https://builtin.com/job/digital-design-verification-engineer/9279323;senza data, tolto 2026-07-16
+Texas Instruments;sim_comm;0;annuncio;https://builtin.com/job/digital-design-verification-engineer/9279323;senza data, tolto 2026-07-16
+Texas Instruments;emulatore;1;annuncio;https://builtin.com/job/digital-design-verification-engineer/9279323;senza data, tolto 2026-07-16
+Texas Instruments;fpga;1;annuncio;https://builtin.com/job/digital-design-verification-engineer/9279323;senza data, tolto 2026-07-16
+Renesas Electronics;verilator;0;annuncio;https://jobs.renesas.com/job/staff-design-verification-engineer-in-edinburgh-united-kingdom-jid-3828;circa 2026-01-12 (dal codice dell'annuncio), scaduto
+Renesas Electronics;cocotb;0;annuncio;https://jobs.renesas.com/job/staff-design-verification-engineer-in-edinburgh-united-kingdom-jid-3828;circa 2026-01-12 (dal codice dell'annuncio), scaduto
+Renesas Electronics;uvm;1;annuncio;https://jobs.renesas.com/job/staff-design-verification-engineer-in-edinburgh-united-kingdom-jid-3828;circa 2026-01-12 (dal codice dell'annuncio), scaduto
+Renesas Electronics;sim_comm;1;annuncio;https://jobs.renesas.com/job/staff-design-verification-engineer-in-edinburgh-united-kingdom-jid-3828;circa 2026-01-12 (dal codice dell'annuncio), scaduto
+Renesas Electronics;emulatore;0;annuncio;https://jobs.renesas.com/job/staff-design-verification-engineer-in-edinburgh-united-kingdom-jid-3828;circa 2026-01-12 (dal codice dell'annuncio), scaduto
+Renesas Electronics;fpga;0;annuncio;https://jobs.renesas.com/job/staff-design-verification-engineer-in-edinburgh-united-kingdom-jid-3828;circa 2026-01-12 (dal codice dell'annuncio), scaduto
+Realtek;verilator;0;annuncio;https://www.cakeresume.com/companies/realtek-semiconductor/jobs/digital-ic-verification-engineer-r2;senza data, letto 2026-12-18
+Realtek;cocotb;0;annuncio;https://www.cakeresume.com/companies/realtek-semiconductor/jobs/digital-ic-verification-engineer-r2;senza data, letto 2026-12-18
+Realtek;uvm;1;annuncio;https://www.cakeresume.com/companies/realtek-semiconductor/jobs/digital-ic-verification-engineer-r2;senza data, letto 2026-12-18
+Realtek;sim_comm;0;annuncio;https://www.cakeresume.com/companies/realtek-semiconductor/jobs/digital-ic-verification-engineer-r2;senza data, letto 2026-12-18
+Realtek;emulatore;0;annuncio;https://www.cakeresume.com/companies/realtek-semiconductor/jobs/digital-ic-verification-engineer-r2;senza data, letto 2026-12-18
+Realtek;fpga;0;annuncio;https://www.cakeresume.com/companies/realtek-semiconductor/jobs/digital-ic-verification-engineer-r2;senza data, letto 2026-12-18
+Kalray;verilator;0;annuncio;https://www.kalrayinc.com/?p=40787;senza data, letto 2026-12-18
+Kalray;cocotb;0;annuncio;https://www.kalrayinc.com/?p=40787;senza data, letto 2026-12-18
+Kalray;uvm;1;annuncio;https://www.kalrayinc.com/?p=40787;senza data, letto 2026-12-18
+Kalray;sim_comm;0;annuncio;https://www.kalrayinc.com/?p=40787;senza data, letto 2026-12-18
+Kalray;emulatore;0;annuncio;https://www.kalrayinc.com/?p=40787;senza data, letto 2026-12-18
+Kalray;fpga;0;annuncio;https://www.kalrayinc.com/?p=40787;senza data, letto 2026-12-18
+Novatek;verilator;0;annuncio;https://www.foundit.hk/job/design-verification-engineer-novatek-microelectronics-taiwan-53698523;senza data, pagina aggiornata 2026-01-12, chiuso
+Novatek;cocotb;0;annuncio;https://www.foundit.hk/job/design-verification-engineer-novatek-microelectronics-taiwan-53698523;senza data, pagina aggiornata 2026-01-12, chiuso
+Novatek;uvm;1;annuncio;https://www.foundit.hk/job/design-verification-engineer-novatek-microelectronics-taiwan-53698523;senza data, pagina aggiornata 2026-01-12, chiuso
+Novatek;sim_comm;1;annuncio;https://www.foundit.hk/job/design-verification-engineer-novatek-microelectronics-taiwan-53698523;senza data, pagina aggiornata 2026-01-12, chiuso
+Novatek;emulatore;0;annuncio;https://www.foundit.hk/job/design-verification-engineer-novatek-microelectronics-taiwan-53698523;senza data, pagina aggiornata 2026-01-12, chiuso
+Novatek;fpga;0;annuncio;https://www.foundit.hk/job/design-verification-engineer-novatek-microelectronics-taiwan-53698523;senza data, pagina aggiornata 2026-01-12, chiuso
+Intel (Gaudi/Habana);verilator;0;annuncio;https://jobs.intel.com/en/job/-/emulation-engineer/41147/76368383552;senza data, letto 2026-12-18
+Intel (Gaudi/Habana);cocotb;0;annuncio;https://jobs.intel.com/en/job/-/emulation-engineer/41147/76368383552;senza data, letto 2026-12-18
+Intel (Gaudi/Habana);uvm;0;annuncio;https://jobs.intel.com/en/job/-/emulation-engineer/41147/76368383552;senza data, letto 2026-12-18
+Intel (Gaudi/Habana);sim_comm;0;annuncio;https://jobs.intel.com/en/job/-/emulation-engineer/41147/76368383552;senza data, letto 2026-12-18
+Intel (Gaudi/Habana);emulatore;1;annuncio;https://jobs.intel.com/en/job/-/emulation-engineer/41147/76368383552;senza data, letto 2026-12-18
+Intel (Gaudi/Habana);fpga;1;annuncio;https://jobs.intel.com/en/job/-/emulation-engineer/41147/76368383552;senza data, letto 2026-12-18
+Axiado;verilator;0;annuncio;https://jobs.smartrecruiters.com/Axiado/744000020881745;senza data, scaduto, copia del 2026-12-02
+Axiado;cocotb;0;annuncio;https://jobs.smartrecruiters.com/Axiado/744000020881745;senza data, scaduto, copia del 2026-12-02
+Axiado;uvm;0;annuncio;https://jobs.smartrecruiters.com/Axiado/744000020881745;senza data, scaduto, copia del 2026-12-02
+Axiado;sim_comm;0;annuncio;https://jobs.smartrecruiters.com/Axiado/744000020881745;senza data, scaduto, copia del 2026-12-02
+Axiado;emulatore;0;annuncio;https://jobs.smartrecruiters.com/Axiado/744000020881745;senza data, scaduto, copia del 2026-12-02
+Axiado;fpga;0;annuncio;https://jobs.smartrecruiters.com/Axiado/744000020881745;senza data, scaduto, copia del 2026-12-02
+MemryX;verilator;0;annuncio;https://builtin.com/job/design-verification-engineer/2643470;Posted 6 Days Ago, copia senza data
+MemryX;cocotb;0;annuncio;https://builtin.com/job/design-verification-engineer/2643470;Posted 6 Days Ago, copia senza data
+MemryX;uvm;1;annuncio;https://builtin.com/job/design-verification-engineer/2643470;Posted 6 Days Ago, copia senza data
+MemryX;sim_comm;0;annuncio;https://builtin.com/job/design-verification-engineer/2643470;Posted 6 Days Ago, copia senza data
+MemryX;emulatore;0;annuncio;https://builtin.com/job/design-verification-engineer/2643470;Posted 6 Days Ago, copia senza data
+MemryX;fpga;0;annuncio;https://builtin.com/job/design-verification-engineer/2643470;Posted 6 Days Ago, copia senza data
+Fractile;verilator;1;sponsor;https://verilator.org/guide/latest/contributors.html;letto 2026-12-18, sponsor passato senza data
+Intel (Gaudi/Habana);verilator;1;sponsor;https://verilator.org/guide/latest/contributors.html;letto 2026-12-18, sponsor passato senza data
+Marvell (custom);verilator;1;sponsor;https://verilator.org/guide/latest/contributors.html;letto 2026-12-18, sponsor passato senza data
+Tenstorrent;verilator;1;sponsor;https://verilator.org/guide/latest/contributors.html;letto 2026-12-18, sponsor passato senza data
+Western Digital;verilator;1;sponsor;https://verilator.org/guide/latest/contributors.html;letto 2026-12-18, sponsor passato senza data
+Nvidia;fpga;1;altra-fonte;https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2019/nvidia-deploys-the-new-cadence-protium-x1-platform-to-accelerate.html;2019-05-28
+Marvell (custom);emulatore;1;altra-fonte;https://www.dice.com/job-detail/df224e0f-572f-4dd5-b7ba-71356ee795b9;60+ giorni prima del 2026-12-18, chiuso
+Tenstorrent;verilator;1;github;https://github.com/tenstorrent/tt-oca-harness;letto 2026-12-18 (ricerca nel codice)
+Tenstorrent;cocotb;1;github;https://github.com/tenstorrent/tt-oca-harness;letto 2026-12-18 (ricerca nel codice)
+Tenstorrent;uvm;1;github;https://github.com/tenstorrent/tt-oca-harness;letto 2026-12-18 (ricerca nel codice)
+FuriosaAI;verilator;1;github;https://github.com/furiosa-ai/cocotbext-fcov;letto 2026-12-18 (README)
+FuriosaAI;cocotb;1;github;https://github.com/furiosa-ai/cocotbext-fcov;letto 2026-12-18 (README)
+FuriosaAI;sim_comm;1;github;https://github.com/furiosa-ai/cocotbext-fcov;letto 2026-12-18 (README)
+Enfabrica;verilator;1;github;https://github.com/enfabrica/monorepo;letto 2026-12-18 (ricerca nel codice)
+Tachyum;verilator;1;github;https://github.com/Tachyum-Open-Source/fma-rtl;letto 2026-12-18 (tb/README.md)
+AMD;verilator;1;github;https://github.com/amd/mini-isp;letto 2026-12-18 (ricerca nel codice)
+AMD;cocotb;1;github;https://github.com/amd/mini-isp;letto 2026-12-18 (ricerca nel codice)
+Intel (Gaudi/Habana);verilator;1;github;https://github.com/intel/rohd;letto 2026-12-18 (ricerca nel codice)
+Intel (Gaudi/Habana);cocotb;1;github;https://github.com/intel/rohd;letto 2026-12-18 (ricerca nel codice)
+Morse Micro;cocotb;1;github;https://github.com/MorseMicro/sdio-host-model;letto 2026-12-18 (ricerca nel codice)
+Google (TPU);verilator;1;github;https://github.com/google/CFU-Playground;letto 2026-12-18 (ricerca nel codice)
+Microsoft (Maia);verilator;1;github;https://github.com/microsoft/cheriot-ibex;letto 2026-12-18 (ricerca nel codice)
+Microsoft (Maia);uvm;1;github;https://github.com/microsoft/cheriot-ibex;letto 2026-12-18 (ricerca nel codice)
+SiFive;verilator;1;github;https://github.com/sifive/riscv-vector-intrinsic-fuzzing;letto 2026-12-18 (ricerca nel codice)
+Beijing Institute of Open Source Chip;verilator;1;github;https://github.com/OpenXiangShan/XiangShan;letto 2026-12-18 (ricerca nel codice)
+Beijing Institute of Open Source Chip;cocotb;1;github;https://github.com/OpenXiangShan/XiangShan;letto 2026-12-18 (ricerca nel codice)
+Beijing Institute of Open Source Chip;uvm;1;github;https://github.com/OpenXiangShan/XiangShan;letto 2026-12-18 (ricerca nel codice)
+Morphing Machines;verilator;1;github;https://github.com/morphingmachines/emitrtl;letto 2026-12-18 (ricerca nel codice)
+Loongson Technology;verilator;1;github;https://github.com/loongson/OpenLACores;letto 2026-12-18 (ricerca nel codice)
+Nvidia;verilator;1;github;https://github.com/nvdla/hw;letto 2026-12-18 (ricerca nel codice)
+Axelera AI;verilator;1;github;https://github.com/axelera-ai/tools.hw.eda;letto 2026-12-18 (README)
+Alibaba (T-Head);verilator;1;github;https://github.com/XUANTIE-RV/openc910;letto 2026-12-18 (ricerca nel codice)

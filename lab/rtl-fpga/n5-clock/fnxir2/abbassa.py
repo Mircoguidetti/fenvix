@@ -23,8 +23,10 @@ CLOCK_BASE = "fnx_clock_base"
 CONTATORE = "fnx_tick"
 
 
-def abbassa(f):
-    """f: Fnx2 (già controllato). Ritorna (Fnx v0, informazioni)."""
+def abbassa(f, abilitazioni="eq"):
+    """f: Fnx2 (già controllato). Ritorna (Fnx v0, informazioni).
+    abilitazioni: "eq" = OR di eq(fnx_tick, s) (D3); "maschera" = bit `fnx_tick` di una costante di L bit
+    (shru + extract: 2 operazioni per dominio qualunque sia il numero dei suoi tick; misura in T7)."""
     f.controlla()
     h, attivi = cal.tick_attivi(f.clocks, f.domini_usati())
     n_att = len(attivi)
@@ -68,6 +70,10 @@ def abbassa(f):
         """None = sempre abilitato (const 1)."""
         if d == fnx2.OGNI_TICK or len(tick_di.get(d, [])) == n_att:
             return None
+        if d not in abil and abilitazioni == "maschera" and len(tick_di[d]) >= 2:
+            maschera = sum(1 << s for s in tick_di[d])
+            sp = g.op("shru", n_att, [g.op("const", n_att, [], [maschera]), tick])
+            abil[d] = g.op("extract", 1, [sp], [0])
         if d not in abil:
             wt = g.larghezza(tick)
             termini = [g.op("eq", 1, [tick, g.op("const", wt, [], [s])]) for s in tick_di[d]]
@@ -117,7 +123,7 @@ def abbassa(f):
     g2 = fnx0.leggi_testo(testo)            # il risultato deve passare il lettore stretto della v0
     if g2.testo() != testo:
         raise fnx2.ErroreFnx2("abbassa: il testo v0 non torna uguale dal lettore (errore interno)")
-    info = {"periodo_comune": h, "tick_attivi": n_att, "contatore_bit": g.larghezza(tick) if tick is not None else 0,
+    info = {"abilitazioni": abilitazioni, "periodo_comune": h, "tick_attivi": n_att, "contatore_bit": g.larghezza(tick) if tick is not None else 0,
             "attivi": attivi}
     return g, info
 

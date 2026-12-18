@@ -1,0 +1,2 @@
+convertitore: fase1/fnxir/converti.py del commit 8f1a7ef1 (giro 4 dei revisori del codice; ++ dentro un argomento output di una funzione non visto)
+300 casi (seme 1): accettato_uguale 32, fermato_q5 268

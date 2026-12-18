@@ -1,0 +1,4 @@
+@              451524: Test passed
+- src/SimMMIOToHostSnooper.sv:46: Verilog $finish
+Finished after 451524 cycles in 1528.557 seconds (0.295)
+N4A4 SIZE 16384 max_addr 4935 letture 2312 scritture 24 ultimo_ciclo_scrittura 430699 impronta_scritture 599429b53407891f impronta_64KiB 400aef3865d9d447

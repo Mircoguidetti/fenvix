@@ -143,9 +143,13 @@ def domini_usati(f):
     return d - {"*"}
 
 
-def confronta2(interp, vl0, vl1, f, top, banco, n_attivi, strada="verilog", registro=None):
+def confronta2(interp, vl0, vl1, f, top, banco, n_attivi, strada="verilog", registro=None, maschera_p1=False):
     """Interprete (Interprete2, o l'interprete v0 sul testo abbassato con `tick_reale` dato dal chiamante) contro la
-    copia 0 di Verilator, stretto. Solleva Differenza alla prima differenza. Ritorna un dizionario di risultati."""
+    copia 0 di Verilator, stretto. Solleva Differenza alla prima differenza. Ritorna un dizionario di risultati.
+    maschera_p1 (piano B di D9, per i design con bit che dipendono da X come PicoRV32): sui registri e sulle memorie
+    **senza reset asincrono e non nel dominio di discesa** si confrontano solo i bit uguali nelle copie 0 e 1 (regola
+    P1 della fase 1); tutto il resto e le uscite restano stretti. Limite: un errore su un bit che dipende da X non si
+    vede, come nella fase 1."""
     regs_v, mems_v = vl0.stato_grezzo()
     mappa = CF.Mappa(f, top, regs_v, mems_v, strada, None, getattr(vl0, "cifre", None))
     if mappa.mancanti:
@@ -154,8 +158,16 @@ def confronta2(interp, vl0, vl1, f, top, banco, n_attivi, strada="verilog", regi
     usati = domini_usati(f)
     clock = dict(f.clocks)
     diversi_copia1 = set()
+    mascherabili = set()
+    if maschera_p1:
+        mascherabili = {d["nome"] for i, d in f.regs.items()
+                        if i not in f.areset and not f.dom_reg[i][0].endswith("~")}
+        mascherabili |= {d["nome"] for m, d in f.mems.items()
+                         if not any(x.endswith("~") for x, _p in f.dom_memw.get(m, []))}
+    bit_liberi = 0
     t_banco = -1
     hash_finale = None
+    visti = set()       # hash di stato diversi: dice se il chip si è mosso davvero (non fermo nel reset)
     for k in range(n_attivi):
         t = interp.tick_reale()
         # tick non attivi prima di t: solo livelli dei clock; il calendario del banco non deve vedere fronti usati
@@ -186,6 +198,22 @@ def confronta2(interp, vl0, vl1, f, top, banco, n_attivi, strada="verilog", regi
         s0 = mappa.da_verilator(*vl0.stato_grezzo(), prof)
         s1 = mappa.da_verilator(*vl1.stato_grezzo(), prof)
         for n, vi in si.items():
+            if n in mascherabili:
+                if isinstance(vi, list):
+                    ms = [~(a ^ b) for a, b in zip(s0[n], s1[n])]
+                    cattivi = [j for j, (x, y, m) in enumerate(zip(vi, s0[n], ms)) if (x ^ y) & m]
+                    bit_liberi += sum(bin(a ^ b).count("1") for a, b in zip(s0[n], s1[n]))
+                    if cattivi:
+                        j = cattivi[0]
+                        raise Differenza(f"tick attivo {k} (tick base {t}): memoria {n}[{j}] diversa su bit "
+                                         f"stretti (P1): interprete {vi[j]:#x}, verilator {s0[n][j]:#x}")
+                else:
+                    m = ~(s0[n] ^ s1[n])
+                    bit_liberi += bin(s0[n] ^ s1[n]).count("1")
+                    if (vi ^ s0[n]) & m:
+                        raise Differenza(f"tick attivo {k} (tick base {t}): registro {n} diverso su bit stretti "
+                                         f"(P1): interprete {vi:#x}, verilator {s0[n]:#x} (copia 1 {s1[n]:#x})")
+                continue
             if vi != s0[n]:
                 if isinstance(vi, list):
                     j = next(j for j, (x, y) in enumerate(zip(vi, s0[n])) if x != y)
@@ -195,14 +223,21 @@ def confronta2(interp, vl0, vl1, f, top, banco, n_attivi, strada="verilog", regi
                                  f"verilator {s0[n]:#x}")
             if k >= 1 and s0[n] != s1[n]:
                 diversi_copia1.add(n)
-        maschere = {n: ([(1 << 4096) - 1] * len(v) if isinstance(v, list) else (1 << 4096) - 1)
-                    for n, v in si.items()}
+        maschere = {}
+        for n, v in si.items():
+            if n in mascherabili:
+                maschere[n] = ([~(a ^ b) & ((1 << 4096) - 1) for a, b in zip(s0[n], s1[n])] if isinstance(v, list)
+                               else ~(s0[n] ^ s1[n]) & ((1 << 4096) - 1))
+            else:
+                maschere[n] = [(1 << 4096) - 1] * len(v) if isinstance(v, list) else (1 << 4096) - 1
         hash_finale = CF.hash_stato(si, maschere)
+        visti.add(hash_finale)
         if registro is not None:
             registro.write(f"{k} {t} {hash_finale}\n")
-    return {"tick_attivi": n_attivi, "ultimo_tick_base": t_banco, "hash_finale": hash_finale,
+    return {"tick_attivi": n_attivi, "ultimo_tick_base": t_banco, "hash_finale": hash_finale, "stati_diversi": len(visti),
             "registri_confrontati": len(mappa.regs), "memorie_confrontate": len(mappa.mems),
-            "solo_verilator": mappa.solo_verilator, "copia1_diversa": sorted(diversi_copia1)}
+            "solo_verilator": mappa.solo_verilator, "copia1_diversa": sorted(diversi_copia1),
+            "maschera_p1": sorted(mascherabili), "bit_tick_liberi_p1": bit_liberi}
 
 
 def confronta_uscite(interp, vl, f, banco, n_attivi):

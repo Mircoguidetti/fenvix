@@ -1,0 +1,34 @@
+%Warning-WIDTHTRUNC: ex/sig_item.svh:5:42: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+%Warning-WIDTHTRUNC: ex/sig_item.svh:5:72: Logical operator LOGAND expects 1 bit on the RHS, but RHS's AND generates 28 bits.
+%Warning-WIDTHTRUNC: ex/sig_item.svh:5:40: Logical operator LOGAND expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+%Warning-WIDTHTRUNC: ex/sig_item.svh:5:13: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+%Warning-WIDTHTRUNC: ex/sig_item.svh:5:35: Logical operator LOGAND expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+%Warning-WIDTHTRUNC: ex/sig_item.svh:5:7: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+%Warning-WIDTHEXPAND: ex/sig_item.svh:5:150: Operator AND expects 32 bits on the LHS, but LHS's VARREF 'UVM_DEFAULT' generates 28 bits.
+%Warning-WIDTHEXPAND: ex/sig_item.svh:5:33: Operator METHODCALL 'compare_field_int' expects 64 bits on the Function Argument, but Function Argument's VARREF 'sig_length' generates 4 bits.
+%Warning-WIDTHEXPAND: ex/sig_item.svh:5:33: Operator METHODCALL 'compare_field_int' expects 64 bits on the Function Argument, but Function Argument's MEMBERSEL 'sig_length' generates 4 bits.
+%Warning-WIDTHEXPAND: ex/sig_item.svh:5:146: Operator AND expects 32 bits on the LHS, but LHS's VARREF 'UVM_DEFAULT' generates 28 bits.
+%Warning-WIDTHEXPAND: ex/sig_item.svh:5:33: Operator METHODCALL 'compare_field' expects 4096 bits on the Function Argument, but Function Argument's VARREF 'sig_length' generates 4 bits.
+%Warning-WIDTHEXPAND: ex/sig_item.svh:5:33: Operator METHODCALL 'compare_field' expects 4096 bits on the Function Argument, but Function Argument's MEMBERSEL 'sig_length' generates 4 bits.
+%Warning-WIDTHTRUNC: ex/sig_item.svh:5:8: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's METHODCALL 'get_threshold' generates 32 bits.
+%Warning-WIDTHTRUNC: ex/sig_item.svh:5:38: Logical operator LOGAND expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+%Warning-WIDTHEXPAND: ex/sig_item.svh:5:23: Operator METHODCALL 'pack_field_int' expects 64 bits on the Function Argument, but Function Argument's VARREF 'sig_length' generates 4 bits.
+%Warning-WIDTHEXPAND: ex/sig_item.svh:5:23: Operator METHODCALL 'pack_field' expects 4096 bits on the Function Argument, but Function Argument's VARREF 'sig_length' generates 4 bits.
+%Warning-WIDTHTRUNC: ex/sig_item.svh:5:16: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's METHODCALL 'unpack_field_int' generates 64 bits.
+%Warning-WIDTHTRUNC: ex/sig_item.svh:5:16: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's METHODCALL 'unpack_field' generates 4096 bits.
+%Warning-WIDTHTRUNC: ex/sig_item.svh:5:37: Logical operator LOGAND expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+%Warning-WIDTHEXPAND: ex/sig_item.svh:5:117: Operator AND expects 32 bits on the LHS, but LHS's VARREF 'UVM_DEFAULT' generates 28 bits.
+%Warning-WIDTHEXPAND: ex/sig_item.svh:5:30: Operator METHODCALL 'record_field' expects 4096 bits on the Function Argument, but Function Argument's VARREF 'sig_length' generates 4 bits.
+%Warning-WIDTHEXPAND: ex/sig_item.svh:5:121: Operator AND expects 32 bits on the LHS, but LHS's VARREF 'UVM_DEFAULT' generates 28 bits.
+%Warning-WIDTHEXPAND: ex/sig_item.svh:5:30: Operator METHODCALL 'record_field_int' expects 64 bits on the Function Argument, but Function Argument's VARREF 'sig_length' generates 4 bits.
+%Warning-WIDTHEXPAND: ex/sig_item.svh:5:107: Operator AND expects 32 bits on the LHS, but LHS's VARREF 'UVM_DEFAULT' generates 28 bits.
+%Warning-WIDTHEXPAND: ex/sig_item.svh:5:21: Operator METHODCALL 'print_field' expects 4096 bits on the Function Argument, but Function Argument's VARREF 'sig_length' generates 4 bits.
+%Warning-WIDTHEXPAND: ex/sig_item.svh:5:111: Operator AND expects 32 bits on the LHS, but LHS's VARREF 'UVM_DEFAULT' generates 28 bits.
+%Warning-WIDTHEXPAND: ex/sig_item.svh:5:21: Operator METHODCALL 'print_field_int' expects 64 bits on the Function Argument, but Function Argument's VARREF 'sig_length' generates 4 bits.
+%Warning-WIDTHTRUNC: ex/sig_item.svh:5:36: Logical operator LOGAND expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+%Warning-WIDTHTRUNC: ex/sig_item.svh:5:16: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's METHODCALL 'read' generates 64 bits.
+%Warning-WIDTHTRUNC: ex/sig_item.svh:5:16: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's METHODCALL 'read' generates 4096 bits.
+%Warning-WIDTHTRUNC: ex/sig_item.svh:5:16: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's METHODCALL 'read' generates 32 bits.
+%Warning-WIDTHTRUNC: ex/sig_item.svh:5:34: Logical operator LOGAND expects 1 bit on the LHS, but LHS's AND generates 28 bits.
+- Verilator: Built from 11.360 MB sources in 371 modules, into 16.358 MB in 2160 C++ files needing 0.016 MB
+- Verilator: Walltime 78.184 s (elab=1.392, cvt=7.430, bld=68.816); cpu 9.518 s on 4 threads; allocated 557.055 MB

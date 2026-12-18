@@ -66,9 +66,17 @@ class _Fnx2Conv(fnx2.Fnx2):
     def __init__(self, conv):
         super().__init__()
         self.conv = conv
+        self._nomi_reg, self._nomi_mem = set(), set()
 
     def registro(self, nome, w, init, interno=False):
+        if nome in self._nomi_reg:
+            # un registro scritto da più blocchi always (per esempio con clock diversi): circt-verilog fa più
+            # seq.firreg con lo stesso nome; senza questo controllo la v0 si fermava con "nome ripetuto" (revisore
+            # esterno del codice, giro 3)
+            raise ErroreConversione(f"registro {nome}: scritto da più di un blocco always (per esempio con clock "
+                                    f"diversi): non supportato (D5); scriverlo da un blocco solo")
         r = super().registro(nome, w, init, interno)
+        self._nomi_reg.add(nome)    # insieme: il controllo resta lineare (78.173 registri in rocket a 64 core)
         d = self.conv._dom
         if d is None:
             raise ErroreConversione(f"registro {nome} creato senza dominio di clock (errore interno di converti2)")
@@ -76,7 +84,16 @@ class _Fnx2Conv(fnx2.Fnx2):
         return r
 
     def memoria(self, nome, w, profondita, vnome):
+        base = self.conv._base
+        if base is not None and base.nome == "seq.firreg" and nome in self._nomi_mem:
+            # circt-verilog 1.165 divide una memoria scritta da più blocchi (con clock diversi, giro 1, o uguali,
+            # giro 2 dei revisori del codice) in più seq.firreg con lo stesso nome: senza questo controllo la v0 si
+            # fermava con "nome ripetuto", senza dire perché
+            raise ErroreConversione(f"memoria {nome}: scritta da più di un blocco always (con clock diversi o "
+                                    f"uguali: circt-verilog la divide in più registri-array con lo stesso nome): "
+                                    f"non supportato (D5); scriverla da un blocco solo")
         m = super().memoria(nome, w, profondita, vnome)
+        self._nomi_mem.add(nome)
         base = self.conv._base
         if base is not None and base.nome == "seq.firreg":     # memoria fatta da un registro-array: un dominio solo
             self.conv._dom_mem_stato[m] = self.conv._dom
@@ -136,12 +153,22 @@ class Convertitore2(C.Convertitore):
         for nome in self.dich:
             if nome in porte_dato and not any(self.usi.get(ssa) for ssa in self.ssa_ingressi
                                               if self.valori[ssa] == nuovo._nomi_id[nome]):
+                if any(op.nome.startswith("llhd.") for op in self.corpo):
+                    # CIRCT ha lasciato un blocco come processo (llhd.process): la porta può essere usata lì dentro,
+                    # dove la conversione non guarda (revisore esterno del codice, giro 1)
+                    raise ErroreConversione(f"--clock {nome}: la porta non è usata fuori da un blocco che "
+                                            f"circt-verilog non ha trasformato in registri (llhd.process): o il "
+                                            f"blocco ha una forma non supportata (per esempio registri con e senza "
+                                            f"reset nello stesso always), o la porta non è usata (togliere --clock)")
                 raise ErroreConversione(f"--clock {nome}: la porta non è usata da niente; togliere --clock {nome} "
                                         f"(resta un ingresso di 1 bit senza effetto)")
             if nome in porte_dato:
                 raise ErroreConversione(f"--clock {nome}: per CIRCT è un ingresso di dati, non di clock: è usato in "
                                         f"logica (clock negato con un filo, porta di clock fatta con logica, clock "
-                                        f"letto come dato) o non è un clock: non supportato (D5)")
+                                        f"letto come dato), o circt-verilog ha tradotto un blocco in una forma che "
+                                        f"usa il clock come segnale (per esempio una variabile temporanea scritta "
+                                        f"con `=` in un blocco con reset asincrono), o non è un clock: non "
+                                        f"supportato (D5)")
             if nome not in porte_clock:
                 raise ErroreConversione(f"--clock {nome}: non è un ingresso di clock del modulo "
                                         f"(clock: {sorted(porte_clock)})")
@@ -222,7 +249,8 @@ class Convertitore2(C.Convertitore):
                                     f"supportato (D2: firtool scrive ~clock, e Verilator con --public-flat-rw dà una "
                                     f"salita in più al primo eval)")
         if base is None or base.nome != "seq.firreg" or not self._sorgente_negedge(base):
-            raise ErroreConversione(f"{dove}: clock in discesa non scritto come `negedge porta` nel sorgente: non "
+            raise ErroreConversione(f"{dove}: clock in discesa non scritto come `negedge porta` nel sorgente, o "
+                                    f"registro scritto da più di un blocco always (con fronti diversi): non "
                                     f"supportato (D2)")
 
     def _controlla_cella(self, op, dove):
@@ -292,8 +320,9 @@ class Convertitore2(C.Convertitore):
     def _reset_basso(self, op, r_ssa, porta):
         """D6: R = xor(porta, 1); Rp registro interno di dominio * con next = R e iniziale 1; E = R and not Rp."""
         f = self.fnx
+        r = self.val(r_ssa)     # sempre: la v0 legge self.valori[r_ssa] (dopo l'appiattimento ogni sotto-modulo ha
+        # il suo comb.xor della stessa porta: R diversi con lo stesso valore, un solo Rp per porta)
         if porta not in self._rp:
-            r = self.val(r_ssa)
             salvato, self._dom = self._dom, (fnx2.OGNI_TICK, None)
             try:
                 rp = f.registro(f"fnx_rp_{self.clock_nome_porta(porta)}", 1, 1, interno=True)

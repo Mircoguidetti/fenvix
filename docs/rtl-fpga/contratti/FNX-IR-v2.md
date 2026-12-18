@@ -6,7 +6,9 @@
   `calendario.py` calendario dei clock; le operazioni sono quelle di `lab/rtl-fpga/fase1/fnxir/ops.py`).
 - Cosa è provato (MISURATO, 18/12/2026): andata e ritorno del testo, 24 casi di testo sbagliato e 3 di modello sbagliato fermati con errore
   (`lab/rtl-fpga/n5-clock/fnxir2/test_fnx2.py`); calendario contro un calcolo dei livelli scritto a parte nello
-  stesso test. La semantica contro Verilator si prova in T4-T6 (non ancora fatta a questa data).
+  stesso test. Semantica contro Verilator (copia 0, confronto stretto a ogni tick attivo, nei modi v2 e v0
+  abbassato): 4 chip più 2×PicoRV32, 0 differenze; 17 guasti messi apposta tutti visti. Numeri e file in
+  `docs/rtl-fpga/n5-clock/RISULTATI-n5.md` §2; regole del guscio in §5 qui sotto.
 
 ## 1. Modello
 
@@ -76,10 +78,56 @@ contatore se L = 1); abilitazione del dominio D = OR di `eq(fnx_tick, s)` per i 
 (`const 1` se D ha un fronte in ogni tick attivo; il dominio `*` ha sempre `const 1`); registro:
 `next = mux(E, V, mux(en, mux(R, V, d), q))` (senza areset `mux(en, d, q)`), con `en = en_D and porta`; `memw`:
 abilitazione `and` en_D (e porta). Clock della v0: `fnx_clock_base`. Un tick della v0 = un tick attivo della v2.
+Se E e R sono lo stesso valore (reset attivo alto da porta) il registro è `mux(R, V, mux(en, d, q))`. Forma
+alternativa delle abilitazioni (`abilitazioni="maschera"`, bit `fnx_tick` di una costante di L bit): tenuta solo per
+misura, costa uguale o più istruzioni (`RISULTATI-n5.md` §3).
 
 ## 4. Fuori dalla v2 (il convertitore si ferma con un messaggio, D5)
 
 Clock generati da registri o logica; reset asincrono che non viene da una porta; reset attivo basso non nella forma
 `negedge porta`; discesa non nella forma `negedge porta`; clock usati come dati; `seq.clock_mux`; porte di clock
 con abilitazione diverse dalla cella `EICG_wrapper` di rocket-chip; clock non dichiarati con `--clock` o con
-rapporto non intero; più di 65.536 tick attivi in H.
+rapporto non intero; più di 65.536 tick attivi in H; H oltre 4.194.304 tick base; registro scritto da più di un blocco `always`; memoria scritta da più di un
+blocco `always`, con clock diversi o uguali (circt-verilog la divide in più registri-array con lo stesso nome);
+blocchi che circt-verilog lascia come processo (`llhd.process`, per esempio registri con e senza reset nello stesso
+`always`) o traduce usando il clock come segnale (variabile temporanea scritta con `=` in un blocco con reset
+asincrono).
+
+## 5. Banco e guscio a più clock (D9, D10; MISURATO in T10, `lab/rtl-fpga/n5-clock/guscio/`)
+
+Il guscio della fase 5 campiona clock, reset e ingressi nel suo `always` e passa al modello solo i tick attivi
+(`guscio.tick_da_fronti()`). Regole provate contro Verilator (0 differenze su 3 semi, banco SystemVerilog con
+Verilator `--binary --timing`):
+- ingressi e reset cambiati con `=` in un istante senza fronti, o con `<=` sul fronte (valgono dal tick dopo);
+- fronti di più clock dello stesso istante anche in passi diversi (`#0`);
+- clock fatto nel banco con `=` (un clock fatto con `<=` si ferma);
+- un reset attivo basso che parte da 1 (valore iniziale della dichiarazione) o che sale (0 -> 1) prima del tick 0,
+  se poi non cambia più prima del primo tick attivo;
+- un reset attivo alto che parte da 1 (valore iniziale della dichiarazione) e torna a 0 prima del primo
+  campionamento;
+- ingressi (non reset) con un valore iniziale nella dichiarazione diverso da 0: il guscio lo scrive in una riga `V`
+  nello stesso `initial` che apre il suo file (i valori delle dichiarazioni sono messi prima di ogni `initial`,
+  IEEE 1800 §6.8). Limite non provato: un ingresso cambiato al tempo 0 da un altro `initial` (l'ordine fra gli
+  `initial` non è definito);
+- un monitor del banco che legge le uscite dopo `#0` sul fronte legge i valori di prima del fronte.
+
+Il guscio si ferma con un messaggio (fermate provate: senza fermata il modello sbaglia, o la forma è una corsa):
+- clock fuori dal calendario di `--clock`;
+- due fronti dello stesso istante che vedono valori diversi (clock o ingresso cambiato con `<=` o in un altro passo
+  dello stesso istante), o un fronte che arriva dopo le `<=` dello stesso istante (per esempio un clock diviso con
+  `<=`: il guscio lo vede con un suo contatore che cresce con `<=` a ogni fronte, anche se le uscite non cambiano);
+- un ingresso cambiato con `=` nello stesso istante del fronte (corsa con i blocchi del chip);
+- un reset che cambia più di una volta fra due tick attivi (impulso: non esiste nel modello, D6); prima del primo
+  tick attivo un valore iniziale 1 conta come un cambio da 0 (quindi un reset attivo basso a 1 dalla dichiarazione
+  che scende prima del primo tick attivo si ferma, anche quando il primo tick attivo non è il tick 0);
+- un reset attivo alto che sale prima del tick 0, o che vale 1 dal valore iniziale della dichiarazione e vale ancora 1
+  al primo campionamento senza un cambio visto (il modello suppone le porte a 0 prima del tick 0 e resetterebbe al
+  tick 0, il chip no), o un reset attivo basso che scende prima del
+  tick 0 (anche se valeva 1 per il valore iniziale della dichiarazione);
+- un clock che vale 1 prima del tick 0 (anche dal valore iniziale: la sua prima discesa non ha una salita prima);
+- un reset campionato con un valore diverso dall'ultimo cambio che il guscio ha visto.
+
+Banco C++ (D9): ingressi in un `eval` prima dei fronti, o (solo ingressi che non sono reset) nello stesso `eval` dei
+fronti: 0 differenze. Non supportati, con differenze misurate e senza un guscio che li veda: fronti dello stesso
+tick in `eval` diversi; reset cambiati nello stesso `eval` dei fronti; impulso di reset a un tick non attivo.
+Le forme di banco non in questa lista non sono provate: limite da scrivere nella documentazione per il cliente.

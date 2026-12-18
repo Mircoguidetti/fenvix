@@ -1,0 +1,281 @@
+azienda;paese;zona;ia;verilator;cocotb;uvm;sim_comm;emulatore;fpga;gruppo
+Etched;USA;fuori;s;0;0;1;0;1;1;C1
+SambaNova Systems;USA;fuori;s;0;0;1;0;1;0;C1
+Fractile;UK;fuori;s;1;1;1;0;0;0;A
+Tenstorrent;USA;fuori;s;1;1;1;1;1;1;B
+Positron AI;USA;fuori;s;0;0;0;0;1;0;C2
+Olix;UK;fuori;s;0;1;1;0;0;1;C1
+Cerebras Systems;USA;fuori;s;0;0;1;0;1;0;C1
+Groq;USA;fuori;s;0;0;1;0;1;0;C1
+FuriosaAI;Corea del Sud;fuori;s;1;1;1;1;1;0;B
+Taalas;Canada;fuori;s;0;0;1;0;1;0;C1
+Lightmatter;USA;fuori;s;0;0;1;1;1;0;C1
+Celestial AI;USA;fuori;s;0;0;1;1;1;1;C1
+Enfabrica;USA;fuori;s;1;0;1;0;1;0;B
+MatX;USA;fuori;s;0;0;1;0;1;0;C1
+d-Matrix;USA;fuori;s;0;0;1;0;1;0;C1
+Unconventional AI;USA;fuori;s;0;0;1;0;0;0;C1
+Ayar Labs;USA;fuori;s;0;0;1;0;1;1;C1
+SiMa.ai;USA;fuori;s;0;0;0;0;1;0;C2
+Mythic;USA;fuori;s;0;0;1;0;1;1;C1
+Blaize;USA;fuori;s;0;0;1;0;1;0;C1
+Rain AI;USA;fuori;s;0;0;1;1;1;0;C1
+EnCharge AI;USA;fuori;s;0;0;1;0;1;1;C1
+Lightelligence;Cina;Cina;s;n;n;n;n;n;n;D1
+Normal Computing;USA;fuori;s;0;0;1;1;1;0;C1
+Extropic;USA;fuori;s;n;n;n;n;n;n;D1
+Quadric;USA;fuori;s;0;0;1;0;0;0;C1
+Rivos;USA;fuori;s;0;0;0;0;1;1;C2
+Ampere Computing;USA;fuori;s;0;0;0;0;1;0;C2
+Tensordyne (ex Recogni);USA;fuori;s;0;0;1;0;0;0;C1
+NeuReality;Israele;fuori;s;0;0;0;1;1;0;C1
+Efficient Computer;USA;fuori;s;0;0;1;0;1;0;C1
+Neurophos;USA;fuori;s;0;0;1;1;1;1;C1
+Eliyan;USA;fuori;s;0;0;1;0;0;0;C1
+Untether AI;Canada;fuori;s;n;n;n;n;n;n;D1
+Esperanto Technologies;USA;fuori;s;0;0;1;0;1;0;C1
+Ainekko;USA;fuori;s;n;n;n;n;n;n;D1
+Velaura AI (ex Auradine);USA;fuori;s;0;0;1;0;1;1;C1
+Kneron;USA;fuori;s;n;n;n;n;n;n;D1
+Syntiant;USA;fuori;s;0;0;0;0;0;0;D2
+MemryX;USA;fuori;s;0;0;1;0;0;0;C1
+Expedera;USA;fuori;s;n;n;n;n;n;n;D1
+Xscape Photonics;USA;fuori;s;n;n;n;n;n;n;D1
+Luminous Computing;USA;fuori;s;n;n;n;n;n;n;D1
+Majestic Labs;USA;fuori;s;n;n;n;n;n;n;D1
+Ceremorphic;USA;fuori;s;n;n;n;n;n;n;D1
+Tachyum;n;fuori;s;1;0;0;0;0;1;B
+Tenspresso;USA;fuori;s;n;n;n;n;n;n;D1
+Tsavorite Scalable Intelligence;USA;fuori;s;n;n;n;n;n;n;D1
+OptiCore;USA;fuori;s;n;n;n;n;n;n;D1
+DensityAI;USA;fuori;s;n;n;n;n;n;n;D1
+Astera Labs;USA;fuori;s;0;0;1;0;1;0;C1
+Nvidia;USA;fuori;s;1;0;1;1;0;1;B
+AMD;USA;fuori;s;1;1;1;1;1;1;B
+Intel (Gaudi/Habana);USA;fuori;s;1;1;0;0;1;1;B
+Qualcomm;USA;fuori;s;0;0;1;0;0;0;C1
+Broadcom (XPU custom);USA;fuori;s;0;0;1;0;1;1;C1
+Marvell (custom);USA;fuori;s;1;n;n;n;1;n;B
+MediaTek (custom);Taiwan;fuori;s;0;0;0;0;1;0;C2
+Arm;UK;fuori;s;0;0;1;0;0;0;C1
+IBM;USA;fuori;s;n;n;n;n;n;n;D1
+Apple (Neural Engine);USA;fuori;s;0;0;1;0;0;0;C1
+Samsung;Corea del Sud;fuori;s;0;0;1;0;0;0;C1
+Google (TPU);USA;fuori;s;1;0;0;0;1;1;B
+Amazon AWS (Trainium/Inferentia);USA;fuori;s;0;0;0;0;1;0;C2
+Meta (MTIA);USA;fuori;s;0;0;0;0;1;1;C2
+Microsoft (Maia);USA;fuori;s;1;0;1;0;1;0;B
+OpenAI (chip con Broadcom);USA;fuori;s;0;0;1;1;1;0;C1
+Anthropic (acceleratore inferenza);USA;fuori;s;n;n;n;n;n;n;D1
+Tesla (AI5/AI6);USA;fuori;s;0;0;0;0;1;0;C2
+ByteDance;Cina;Cina;s;n;n;n;n;n;n;D1
+Fujitsu;Giappone;fuori;s;n;n;n;n;n;n;D1
+Tencent;Cina;Cina;s;n;n;n;n;n;n;D1
+Alibaba (T-Head);Cina;Cina;s;1;n;n;n;n;n;A
+Kunlunxin (Baidu);Cina;Cina;s;n;n;n;n;n;n;D1
+Huawei HiSilicon (Ascend);Cina;Cina;s;n;n;n;n;n;n;D1
+Cambricon;Cina;Cina;s;n;n;n;n;n;n;D1
+Moore Threads;Cina;Cina;s;n;n;n;n;n;n;D1
+MetaX;Cina;Cina;s;n;n;n;n;n;n;D1
+Biren Technology;Cina;Cina;s;n;n;n;n;n;n;D1
+Iluvatar CoreX;Cina;Cina;s;n;n;n;n;n;n;D1
+Enflame;Cina;Cina;s;0;0;0;0;1;0;C2
+Axera;Cina;Cina;s;n;n;n;n;n;n;D1
+Horizon Robotics;Cina;Cina;s;n;n;n;n;n;n;D1
+Rockchip;Cina;Cina;s;n;n;n;n;n;n;D1
+VeriSilicon;Cina;Cina;s;n;n;n;n;n;n;D1
+Canaan;Cina;Cina;s;n;n;n;n;n;n;D1
+DenglinAI;Cina;Cina;s;n;n;n;n;n;n;D1
+Innosilicon;Cina;Cina;s;n;n;n;n;n;n;D1
+Lisuan Tech;Cina;Cina;s;n;n;n;n;n;n;D1
+Sunrise AI;Cina;Cina;s;n;n;n;n;n;n;D1
+EVAS Intelligence;Cina;Cina;s;n;n;n;n;n;n;D1
+Eastern Computing;Cina;Cina;s;n;n;n;n;n;n;D1
+SUNMMIO;Cina;Cina;s;n;n;n;n;n;n;D1
+Fangqing Technology;Cina;Cina;s;n;n;n;n;n;n;D1
+Moffett AI;Cina;Cina;s;n;n;n;n;n;n;D1
+NanoCoreChip;Cina;Cina;s;n;n;n;n;n;n;D1
+Yizhu Technology;Cina;Cina;s;n;n;n;n;n;n;D1
+Xingyun Integrated Circuit;Cina;Cina;s;n;n;n;n;n;n;D1
+Vastai;Cina;Cina;s;n;n;n;n;n;n;D1
+AIGCIC;Cina;Cina;s;n;n;n;n;n;n;D1
+Lightening AGI;Cina;Cina;s;n;n;n;n;n;n;D1
+ZHCL Tech;Cina;Cina;s;n;n;n;n;n;n;D1
+Reexen Technology;Cina;Cina;s;n;n;n;n;n;n;D1
+D-Robotics;Cina;Cina;s;n;n;n;n;n;n;D1
+HOUMO.AI;Cina;Cina;s;n;n;n;n;n;n;D1
+Huixi Technology;Cina;Cina;s;n;n;n;n;n;n;D1
+TsingMicro;Cina;Cina;s;n;n;n;n;n;n;D1
+Mahexin Technology;Cina;Cina;s;n;n;n;n;n;n;D1
+Imvision Innovation;Cina;Cina;s;n;n;n;n;n;n;D1
+StreamComputing;Cina;Cina;s;n;n;n;n;n;n;D1
+Visinextek;Cina;Cina;s;n;n;n;n;n;n;D1
+Hailo;Israele;fuori;s;0;0;1;0;1;0;C1
+NextSilicon;Israele;fuori;s;0;0;1;0;1;0;C1
+Speedata;Israele;fuori;s;0;0;0;0;1;0;C2
+NeuroBlade;Israele;fuori;s;n;n;n;n;n;n;D1
+CogniFiber;Israele;fuori;s;n;n;n;n;n;n;D1
+Axelera AI;Paesi Bassi;fuori;s;1;0;1;0;1;1;B
+EUCLYD;Paesi Bassi;fuori;s;n;n;n;n;n;n;D1
+Innatera;Paesi Bassi;fuori;s;0;0;1;0;1;0;C1
+Graphcore;UK;fuori;s;0;0;1;1;1;1;C1
+Lumai;UK;fuori;s;n;n;n;n;n;n;D1
+Vaire Computing;UK;fuori;s;n;n;n;n;n;n;D1
+Optalysys;UK;fuori;s;n;n;n;n;n;n;D1
+XMOS;UK;fuori;s;n;n;n;n;n;n;D1
+VSORA;Francia;fuori;s;0;0;0;0;1;0;C2
+Arago;Francia;fuori;s;n;n;n;n;n;n;D1
+Kalray;Francia;fuori;s;0;0;1;0;0;0;C1
+GreenWaves Technologies;Francia;fuori;s;n;n;n;n;n;n;D1
+Q.ANT;Germania;fuori;s;n;n;n;n;n;n;D1
+SEMRON;Germania;fuori;s;0;0;1;0;0;0;C1
+Ubitium;Germania;fuori;s;n;n;n;n;n;n;D1
+Openchip;Spagna;fuori;s;0;0;1;1;1;1;C1
+Semidynamics;Spagna;fuori;s;0;0;1;1;1;0;C1
+Mastiska;Emirati Arabi;fuori;s;n;n;n;n;n;n;D1
+Rebellions;Corea del Sud;fuori;s;0;0;1;1;1;1;C1
+DeepX;Corea del Sud;fuori;s;0;0;1;1;0;0;C1
+Mobilint;Corea del Sud;fuori;s;0;0;1;0;0;0;C1
+HyperAccel;Corea del Sud;fuori;s;n;n;n;n;n;n;D1
+XCENA;Corea del Sud;fuori;s;n;n;n;n;n;n;D1
+Preferred Networks;Giappone;fuori;s;0;0;0;0;0;0;D2
+EdgeCortix;Giappone;fuori;s;0;0;1;1;0;0;C1
+Toshiba;Giappone;fuori;s;n;n;n;n;n;n;D1
+Netrasemi;India;fuori;s;n;n;n;n;n;n;D1
+Agrani Labs;India;fuori;s;n;n;n;n;n;n;D1
+Hrdwyr;India;fuori;s;n;n;n;n;n;n;D1
+Neuchips;Taiwan;fuori;s;n;n;n;n;n;n;D1
+BrainChip;Australia;fuori;s;n;n;n;n;n;n;D1
+Synopsys;USA;fuori;s;n;n;n;n;n;n;D1
+Cadence;USA;fuori;s;n;n;n;n;n;n;D1
+CEVA;USA;fuori;s;n;n;n;n;n;n;D1
+Imagination Technologies;UK;fuori;s;n;n;n;n;n;n;D1
+Gyrfalcon Technology;USA;fuori;s;n;n;n;n;n;n;D1
+Perceive;USA;fuori;s;n;n;n;n;n;n;D1
+AIStorm;USA;fuori;s;n;n;n;n;n;n;D1
+Aspinity;USA;fuori;s;n;n;n;n;n;n;D1
+HyperX Logic;n;fuori;s;n;n;n;n;n;n;D1
+NovuMind;n;fuori;s;n;n;n;n;n;n;D1
+GrAI Matter Labs;n;fuori;s;n;n;n;n;n;n;D1
+Flex Logix;USA;fuori;s;n;n;n;n;n;n;D1
+EdgeQ;USA;fuori;s;0;0;0;0;0;0;D2
+Cornami;USA;fuori;s;n;n;n;n;n;n;D1
+Analog Inference;USA;fuori;s;n;n;n;n;n;n;D1
+Applied Brain Research;Canada;fuori;s;n;n;n;n;n;n;D1
+AlphaICs;India;fuori;s;n;n;n;n;n;n;D1
+LeapMind;Giappone;fuori;s;n;n;n;n;n;n;D1
+Koniku;USA;fuori;s;n;n;n;n;n;n;D1
+Anaflash;USA;fuori;s;n;n;n;n;n;n;D1
+Eta Compute;USA;fuori;s;n;n;n;n;n;n;D1
+SimpleMachines;USA;fuori;s;n;n;n;n;n;n;D1
+Akeana;USA;fuori;s;0;0;0;1;1;0;C1
+Ventana Micro Systems;USA;fuori;s;0;0;0;0;1;1;C2
+Baya Systems;USA;fuori;s;0;0;1;0;1;0;C1
+Upscale AI;USA;fuori;s;0;0;1;0;1;0;C1
+Snowcap Compute;USA;fuori;s;0;0;1;0;1;1;C1
+TetraMem;USA;fuori;s;0;0;1;0;0;0;C1
+femtoAI (ex Femtosense);USA;fuori;s;0;0;1;0;0;0;C1
+Eridu AI;USA;fuori;s;0;0;1;0;0;0;C1
+Kinara;USA;fuori;s;n;n;n;n;n;n;D1
+Black Sesame;Cina;Cina;s;0;0;0;0;1;1;C2
+Chain Reaction;Israele;fuori;s;0;0;1;0;1;1;C1
+Hygon;Cina;Cina;s;n;n;n;n;n;n;D1
+SpiNNcloud;Germania;fuori;s;n;n;n;n;n;n;D1
+Codasip;Rep. Ceca;fuori;s;0;0;0;0;0;0;D2
+Black Semiconductor;Germania;fuori;s;n;n;n;n;n;n;D1
+Salience Labs;Regno Unito;fuori;s;n;n;n;n;n;n;D1
+Bitfury;Paesi Bassi;fuori;s;n;n;n;n;n;n;D1
+Xsight Labs;Israele;fuori;n;n;n;n;n;n;n;D1
+Celero Communications;USA;fuori;n;0;0;1;0;1;1;C1
+Cornelis Networks;USA;fuori;n;0;0;1;0;0;0;C1
+Delos Data;USA;fuori;n;0;0;1;1;0;0;C1
+Point2 Technology;USA;fuori;n;n;n;n;n;n;n;D1
+OXMIQ Labs;USA;fuori;n;0;0;1;1;1;1;C1
+SCI Semiconductor;Regno Unito;fuori;n;n;n;n;n;n;n;D1
+TYLsemi;USA;fuori;n;0;0;0;0;1;0;C2
+InfiniNode;Svezia;fuori;n;n;n;n;n;n;n;D1
+Fortaegis;Paesi Bassi;fuori;n;n;n;n;n;n;n;D1
+Acrab;Singapore;fuori;s;n;n;n;n;n;n;D1
+AttoTude;USA;fuori;n;n;n;n;n;n;n;D1
+HYFIX Spatial Intelligence;USA;fuori;n;n;n;n;n;n;n;D1
+BigEndian Semiconductors;India;fuori;n;n;n;n;n;n;n;D1
+Morphing Machines;India;fuori;n;1;n;n;n;n;n;A
+Dnotitia;Corea del Sud;fuori;s;n;n;n;n;n;n;D1
+GreatAsic Technology;Malesia;fuori;n;n;n;n;n;n;n;D1
+Mosaic SoC;Svizzera;fuori;s;n;n;n;n;n;n;D1
+Articron;Corea del Sud;fuori;s;n;n;n;n;n;n;D1
+Kandou AI;Svizzera;fuori;n;0;0;1;0;0;0;C1
+Ethernovia;USA;fuori;n;0;0;1;0;0;0;C1
+Primemas;USA;fuori;n;n;n;n;n;n;n;D1
+AheadComputing;USA;fuori;n;0;0;1;0;1;1;C1
+Qualinx;Paesi Bassi;fuori;n;n;n;n;n;n;n;D1
+Vertical Compute;Belgio;fuori;s;n;n;n;n;n;n;D1
+Lenzo;Giappone;fuori;s;n;n;n;n;n;n;D1
+optoML;Singapore;fuori;s;n;n;n;n;n;n;D1
+Axiado;USA;fuori;n;0;0;0;0;0;0;D2
+Niobium Microsystems;USA;fuori;n;0;0;1;1;0;0;C1
+Belfort;Belgio;fuori;n;n;n;n;n;n;n;D1
+Mueon;USA;fuori;n;n;n;n;n;n;n;D1
+Ettifos;Corea del Sud;fuori;n;n;n;n;n;n;n;D1
+EDGX;Belgio;fuori;s;n;n;n;n;n;n;D1
+NeoLogic;Israele;fuori;n;n;n;n;n;n;n;D1
+SiPearl;Francia;fuori;n;0;0;1;1;0;0;C1
+Morse Micro;Australia;fuori;n;1;1;1;0;0;0;A
+proteanTecs;Israele;fuori;n;0;0;1;0;0;0;C1
+Realtek;Taiwan;fuori;n;0;0;1;0;0;0;C1
+OmniVision;Cina;Cina;n;n;n;n;n;n;n;D1
+Novatek;Taiwan;fuori;n;0;0;1;1;0;0;C1
+NXP Semiconductors;Paesi Bassi;fuori;n;0;0;1;0;0;0;C1
+Infineon Technologies;Germania;fuori;n;0;0;1;0;0;0;C1
+STMicroelectronics;Svizzera;fuori;n;0;0;1;0;0;0;C1
+Texas Instruments;USA;fuori;n;0;0;1;0;1;1;C1
+Renesas Electronics;Giappone;fuori;n;0;0;1;1;0;0;C1
+Mobileye;Israele;fuori;n;0;0;1;0;1;1;C1
+Nordic Semiconductor;Norvegia;fuori;n;0;0;0;0;0;0;D2
+Silicon Labs;USA;fuori;n;0;0;1;0;1;0;C1
+Synaptics;USA;fuori;n;0;0;1;0;1;0;C1
+MaxLinear;USA;fuori;n;0;0;1;0;0;0;C1
+Microchip Technology;USA;fuori;n;0;0;1;0;1;1;C1
+Ambiq;USA;fuori;n;n;n;n;n;n;n;D1
+Atmosic Technologies;USA;fuori;n;n;n;n;n;n;n;D1
+u-blox;Svizzera;fuori;n;n;n;n;n;n;n;D1
+Sequans Communications;Francia;fuori;n;n;n;n;n;n;n;D1
+GCT Semiconductor;Corea del Sud;fuori;n;n;n;n;n;n;n;D1
+Newracom;USA;fuori;n;n;n;n;n;n;n;D1
+Sony Semiconductor Israel;Israele;fuori;n;n;n;n;n;n;n;D1
+Airoha Technology;Taiwan;fuori;n;n;n;n;n;n;n;D1
+UNISOC;Cina;Cina;n;n;n;n;n;n;n;D1
+Espressif Systems;Cina;Cina;n;n;n;n;n;n;n;D1
+Bestechnic;Cina;Cina;n;n;n;n;n;n;n;D1
+Actions Technology;Cina;Cina;n;n;n;n;n;n;n;D1
+Beken;Cina;Cina;n;n;n;n;n;n;n;D1
+ASR Microelectronics;Cina;Cina;n;n;n;n;n;n;n;D1
+Eigencomm;Cina;Cina;n;n;n;n;n;n;n;D1
+Lattice Semiconductor;USA;fuori;n;0;0;1;0;0;0;C1
+Achronix;USA;fuori;n;0;0;1;0;0;0;C1
+Alchip;Taiwan;fuori;n;n;n;n;n;n;n;D1
+Rambus;USA;fuori;n;0;0;1;0;0;0;C1
+Silicon Motion;Taiwan;fuori;n;n;n;n;n;n;n;D1
+Phison;Taiwan;fuori;n;n;n;n;n;n;n;D1
+Western Digital;USA;fuori;n;1;0;1;0;0;0;A
+Nuvoton;Taiwan;fuori;n;n;n;n;n;n;n;D1
+Telechips;Corea del Sud;fuori;n;n;n;n;n;n;n;D1
+MIPS;USA;fuori;n;0;0;0;0;1;1;C2
+SiFive;USA;fuori;n;1;0;0;0;1;1;B
+Allwinner Technology;Cina;Cina;n;n;n;n;n;n;n;D1
+Ingenic Semiconductor;Cina;Cina;n;n;n;n;n;n;n;D1
+Socionext;Giappone;fuori;n;n;n;n;n;n;n;D1
+Andes Technology;Taiwan;fuori;n;0;0;1;0;0;0;C1
+ESWIN Computing;Cina;Cina;n;n;n;n;n;n;n;D1
+Beijing Institute of Open Source Chip;Cina;Cina;n;1;1;1;n;n;n;A
+Phytium Technology;Cina;Cina;n;n;n;n;n;n;n;D1
+Zhaoxin;Cina;Cina;n;n;n;n;n;n;n;D1
+Loongson Technology;Cina;Cina;n;1;n;n;n;n;n;A
+GigaDevice;Cina;Cina;n;n;n;n;n;n;n;D1
+SpacemiT;Cina;Cina;n;n;n;n;n;n;n;D1
+Sophgo;Cina;Cina;s;n;n;n;n;n;n;D1
+GreenWave Radios;USA;fuori;n;0;0;1;1;1;0;C1
+E-Space;USA;fuori;n;0;0;1;0;0;0;C1
+Nuvacore;USA;fuori;n;0;0;0;0;1;1;C2
+Signaloid;Regno Unito;fuori;n;0;1;0;0;0;1;C2
+StarFive;Cina;Cina;n;0;0;1;0;0;0;C1

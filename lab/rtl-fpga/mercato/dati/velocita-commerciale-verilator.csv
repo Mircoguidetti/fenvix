@@ -1,0 +1,19 @@
+fonte;design;test;porte;commerciale_hz;commerciale_thread;verilator1_hz;verilator8_hz;macchina;nota
+GEM-DAC2025;NVDLA;dc 6x3x76x270 int8 0;668746;2956;1;1010;;Xeon Gold 6136;Verilator 3.912 senza thread (unica versione che simula NVDLA)
+GEM-DAC2025;NVDLA;dc 6x3x76x16 int8 0;668746;4712;1;1060;;Xeon Gold 6136;idem
+GEM-DAC2025;NVDLA;img 51x96x4 int8 0;668746;7848;1;1169;;Xeon Gold 6136;idem
+GEM-DAC2025;NVDLA;cdp 8x8x32 lrn3 int8 2;668746;1683;1;1512;;Xeon Gold 6136;idem
+GEM-DAC2025;NVDLA;pdp max int8 0;668746;3391;1;1555;;Xeon Gold 6136;idem
+GEM-DAC2025;RocketChip;dhrystone;346687;7262;1;4639;9517;Xeon Gold 6136;
+GEM-DAC2025;RocketChip;mt-memcpy;346687;11672;1;4790;8845;Xeon Gold 6136;
+GEM-DAC2025;RocketChip;pmp;346687;4955;1;4529;8220;Xeon Gold 6136;
+GEM-DAC2025;RocketChip;qsort;346687;6764;1;4657;8342;Xeon Gold 6136;
+GEM-DAC2025;RocketChip;spmv;346687;11305;1;4719;7534;Xeon Gold 6136;
+GEM-DAC2025;Gemmini;tiled matmul ws full C;1831381;5188;1;2460;9638;Xeon Gold 6136;
+GEM-DAC2025;Gemmini;tiled matmul ws perf;1831381;13205;1;2537;10554;Xeon Gold 6136;
+GEM-DAC2025;OpenPiton1;ldst quad2;682646;13871;1;3415;5355;Xeon Gold 6136;
+GEM-DAC2025;OpenPiton1;fp mt combo0;682646;10569;1;3358;5402;Xeon Gold 6136;
+GEM-DAC2025;OpenPiton1;asi notused priv;682646;5167;1;3157;5025;Xeon Gold 6136;
+GEM-DAC2025;OpenPiton8;ldst quad2;5479795;4820;1;315;1078;Xeon Gold 6136;
+GEM-DAC2025;OpenPiton8;fp mt combo0;5479795;7666;1;316;1080;Xeon Gold 6136;
+GEM-DAC2025;OpenPiton8;asi notused priv;5479795;1441;1;306;1004;Xeon Gold 6136;

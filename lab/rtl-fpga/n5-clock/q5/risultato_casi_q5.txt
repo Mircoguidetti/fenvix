@@ -1,0 +1,2 @@
+convertitore ../../fase1/fnxir/converti.py
+300 casi (seme 1): accettato_uguale 32, fermato_q5 268

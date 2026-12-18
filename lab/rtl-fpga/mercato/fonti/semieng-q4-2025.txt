@@ -1,0 +1,18 @@
+# Fonte: https://semiengineering.com/startup-funding-q4-2025/ (letta 18/12/2026, copia del 18/12/2026; primi 100.000 di 104.342 caratteri)
+Celero Communications | USA | DSP optical | Series B
+Movandi | USA | RF mmWave beamforming | $40M
+Magics Technologies | Belgium | rad-hard ICs | €9.7M
+Morphing Machines | India | many-core SoC | Series A
+Unconventional AI | USA | analog AI chips | $475M seed
+d-Matrix | USA | in-memory inference chiplets | $275M Series C
+Tachyum | Slovakia/USA | universal processor | $220M Series C
+Mythic | USA | analog CIM | $125M
+Majestic Labs | Israel/USA | memory-disaggregation chips | >$100M
+Teradar | USA | terahertz sensor | Series B
+Axiado | USA | security SoC | >$100M Series C+
+Niobium Microsystems | USA | FHE accelerator chips | >$23M seed
+Ferroelectric Memory Company | Germany | memory cells | Series C
+RAAAM Memory Technologies | Israel | GCRAM memory | Series A
+PowerLattice | USA | power chiplet | Series A
+NcodiN | France | optical interposer | seed
+xMEMS Labs | USA | MEMS | Series D

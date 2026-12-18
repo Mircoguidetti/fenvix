@@ -320,3 +320,38 @@ corse per giro, RIPORTATO dai revisori).
   di dominio nuovo `*` (ogni tick attivo), non tenuto a parte dentro Interprete2 (D8): così abbassa.py e
   Interprete2 non hanno una regola del tick 0 nascosta; il giudice indipendente della regola resta Verilator
   (copia 0). Contratto: `docs/rtl-fpga/contratti/FNX-IR-v2.md`.
+- T4/T7: 2×PicoRV32 si ferma nel confronto stretto su un bit che dipende da X (`A/alu_out_0_q`): usato il piano B
+  P1 di D9 (opzione `--maschera-p1` di `prova2.py`, solo per quel chip; gli altri chip senza maschera).
+- T5b: il file `EICG_wrapper.v` di rocket-chip non entra nel repo: i test lo scaricano al commit fissato e
+  controllano lo sha256 (è un file di terzi; il convertitore lo vuole byte per byte).
+- T7: la forma "maschera" delle abilitazioni costa uguale o più istruzioni della forma `eq` di D3: resta `eq`.
+- T10: il guscio di prova campiona un tick dopo il tempo 0 (`t_zero` = un tick base) perché al tempo 0 il suo
+  `always` non aspetta ancora (corsa del tempo 0 in Verilator `--timing`); la regola "valore, non ordine delle
+  righe" per la forma (h). Risultati in `RISULTATI-n5.md`.
+- T4 (scostamento da D8, scritto dopo il giro 1 dei revisori del codice): Interprete2 non ha un suo stato `Rp` né
+  una regola del tick 0 scritta a parte: usa la E e il registro `Rp` che il convertitore scrive nel testo v2, come
+  `abbassa.py`. Quindi Interprete2 e `abbassa.py` non sono due modi indipendenti per la regola del tick 0: il
+  giudice indipendente di quella regola è solo Verilator (copia 0, con e senza `--public-flat-rw` in T5), e i guasti
+  di `Rp` ed E messi apposta (T4) mostrano che il banco li vede.
+- Giro 1 dei revisori del codice: memoria scritta da due clock e blocchi lasciati come `llhd.process` ora si fermano
+  con un messaggio che dice il motivo (prima "nome ripetuto" e "porta non usata").
+- T5 (scostamento da D6, scritto dopo il giro 2 dei revisori del codice): D6 dice "con 0 blocchi o più di uno la
+  conversione si ferma"; `converti2` accetta più blocchi alla stessa posizione (per esempio lo stesso modulo
+  istanziato più volte) se hanno tutti la stessa forma (`negedge porta` o `posedge`, sulle porte di ingresso, con lo
+  stesso numero di discese), e si ferma se sono diversi o se non ce n'è nessuno. Prova del revisore del giro 1
+  (`gstack/25-review-codice.md`): modulo con discesa e reset attivo basso istanziato due volte, 6 corse, 0
+  differenze.
+- Giro 2 dei revisori del codice: Q5 conta come "scritta con `=`" ogni riferimento in scrittura che non sta a
+  sinistra di un `<=` (anche argomenti `output` di funzioni); il guscio di prova scrive un contatore aggiornato con
+  `<=` in ogni riga F per vedere i fronti arrivati dopo le `<=`.
+- Giro 3 dei revisori del codice: in Q5 sono blocchi con fronte anche quelli con il fronte nel corpo (`always begin
+  @(posedge clk); ... end`, `initial forever @(posedge clk)`); una scrittura dentro il lato sinistro di un
+  assegnamento in un blocco con fronte (`mm[k++] <= ...`) si ferma sempre (c'era già prima di N5: 6.320 differenze
+  su 10.000 cicli anche con k usata solo nel suo blocco); il guscio ricava il valore iniziale di ogni reset dalla
+  prima riga R (ogni riga è un cambio) e conta un valore iniziale 1 come un cambio prima del primo tick attivo.
+- Giro 4 dei revisori del codice: in Q5 si ferma anche una scrittura dentro un argomento di una funzione o task in un
+  blocco con fronte (`setv(mm[k++], v)`, c'era già prima di N5: 6.258 differenze su 10.000 cicli al seme 7); il
+  guscio scrive in righe `V` i valori iniziali degli ingressi che non sono reset (prima li supponeva 0); un reset
+  attivo alto a 1 dalla dichiarazione si ferma solo se vale ancora 1 al primo campionamento senza un cambio visto
+  (prima si fermava anche quando tornava a 0 in tempo, con il modello giusto); il controllo del registro scritto da
+  più blocchi usa insiemi (prima il tempo cresceva col quadrato dei registri).
