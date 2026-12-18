@@ -49,8 +49,8 @@ repo), DICHIARATO (detto da un venditore). "r." = riga del file al commit `924dc
    le sintesi della fase 4) e N2 solo come fine del progetto nel caso alto (nessun lavoro dipende da N2). Il debug sul motore vero va nella
    5b, dopo la prova finale, perché la fase 5 ha già il
    margine occupato da guscio e UVM (r. 478-481). Come nel piano, il calendario non conta le aggiunte del 17/12. Se Mirco dice no a N2 e N7 (D6), la fine si sposta
-   di 2,5-4,5 giorni (89,0-91,0, rifatto dal revisore del giro 3 togliendo quelle righe). N4 e N6a nel calendario
-   cadono prima di oggi perché il calendario parte dal 16/12: si fanno adesso, prima del core.
+   di 2,5-4,5 giorni (89,0-91,0, `lab/rtl-fpga/controllo-piano/senza-d6/`, nei due modi). N4 e N6a nel calendario
+   cadono prima di oggi perché il calendario parte dal 16/12: si fanno appena le aggiunte sono approvate, prima del core.
 3. **Due correzioni al messaggio del coordinatore di stamattina, con la prova:**
    - **Esecuzione selettiva e scambio sovrapposto "si sommano": i dati del repo dicono di no, con il compilatore che
      abbiamo.** Il compilatore della fase 2 usa l'alternativa D (copia della logica, un solo scambio per ciclo,
@@ -311,7 +311,7 @@ limite. Piano B per b: se Gemmini di serie non sta con il core vero, Gemmini pic
 | gstack e revisore | 0,25-0,5 g | |
 
 Va approvato da Mirco prima della fase 4 (`CONCORRENTI-16-12.md` r. 20: "va stimata e approvata da Mirco"): qui c'è la
-stima, il sì è D6. Piano B: senza sorgenti, o senza il sì, solo i numeri pubblicati (come oggi). La strada (b) (lr10 nel compilatore di Lotus) la propongo dopo la (a), e la decide Mirco (D6): al nostro compilatore lr10 chiede 256 GiB (r. 412); quanta memoria serva a quello di Lotus non è misurato
+stima, il sì è D6. Piano B: senza sorgenti, o senza il sì, solo i numeri pubblicati (come oggi). La strada (b) (lr10 nel compilatore di Lotus) la propongo solo se la (a) non si può fare, e la decide Mirco (D6): al nostro compilatore lr10 chiede 256 GiB (r. 412); quanta memoria serva a quello di Lotus non è misurato
 (STIMATO: simile), quindi probabilmente ore di r7i a pagamento, con il sì di Mirco.
 
 ### N8. Fase 4: il numero "da modifica dell'RTL a test finito" (1 g)
@@ -377,7 +377,7 @@ giro un'istanza di Claude nuova con solo i file e la domanda (Codex non è insta
 | 1 | plan-eng-review | 0 | 0 | 4 | 5 | (stesso giro) | PULITO; corretti |
 | 2 | plan-ceo-review | 0 | 0 | 3 | 6 | 0 C, 1 A, 2 M, 5 B | NON PULITO (esterno); corretti tutti (`07-...`) |
 | 3 | plan-ceo-review | 0 | 0 | 1 | 3 | 0 C, 0 A, 2 M, 5 B | **PULITO** tutti e due; medi e bassi corretti (`10-...`) |
-| 4 | rilettura delle correzioni del giro 3 | | | | | | vedi `11-...` |
+| 4 | plan-ceo-review sulle correzioni del giro 3 | 0 | 0 | 0 | 3 | (stessa istanza, solo file e domanda) | **PULITO**; i 3 BASSI corretti nel testo, non riletti |
 
 Decisioni prese da Claude ai punti di approvazione, da rivedere: N2 nella 5b; N10 tolta; ordine delle leve di riserva;
 raccomandazioni di D1-D6 (sono raccomandazioni, le decisioni restano di Mirco).

@@ -633,7 +633,8 @@ sintesi della fase 3; soglia ±30% per "molto prima o molto dopo"; un sì per fa
 
 Rapporto completo, con la tabella di 60 idee e decisioni e dove sta ognuna: `controllo-piano/CONTROLLO.md`. Le aggiunte
 qui sotto sono in quel rapporto lavoro per lavoro, con motivo e piano B. Durate STIMATE, giorni del piano. Sul
-calendario della sezione 4 spostano la fine della fase 6 di 3-5,5 giorni (`lab/rtl-fpga/controllo-piano/`, rifatto in awk); la
+calendario della sezione 4 spostano la fine della fase 6 di 3-5,5 giorni (`lab/rtl-fpga/controllo-piano/`, rifatto in awk; nel caso alto N2,
+nella 5b, finisce mezza giornata dopo; senza N2 e N7, se Mirco dice no, +2,5-4,5 giorni); la
 sezione 4 non è aggiornata (Mirco: conta l'ordine, non la data).
 
 | Voce | Fase | Cosa | Stima |
