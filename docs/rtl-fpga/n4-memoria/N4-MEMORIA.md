@@ -62,14 +62,15 @@ programma invece "parole" vuol dire istruzioni da 64 bit: una URAM ne tiene 4.09
    in meno core (A1).
 3. **O5: con il programma condiviso le URAM di programma scendono molto (64 core: -47% a -84% con 2-8 copie per
    URAM), ma dopo O8 non danno core in più**, perché il limite diventa il BRAM, non le URAM. Senza O8, O5 da solo dà
-   316-370 core per FPGA invece di 266 (+19% / +39%) sul 64 core e 288-309 su Gemmini (+8% / +16%), meno di O8 da
+   316-370 core per FPGA invece di 266 (da +19% a +39%) sul 64 core e 288-309 su Gemmini (da +8% a +16%), meno di O8 da
    solo. Quota in copie uguali (MISURATA): 64 core **94,5%** delle operazioni (95,8% delle istruzioni), non il 99,3%
    STIMATO in `CAPACITA.md`; Gemmini 16×16 **23,9%** (38,5% delle istruzioni) nelle 256 PE della matrice, 34,8% con
    le 16 corsie dell'unità di scala. **Raccomandazione: No per ora** (una memoria di programma per core, come oggi):
    costa di più (indirizzo relativo di `SEND`/`XSEND`, istruzione distribuita a più core, compilatore che compila un
-   blocco una volta) e con O8 a "1 su 4" o "1 su 8" oggi non aggiunge core (con 3 BRAM per core nemmeno: O8 "1 su 8"
-   arriva già al tetto, 560 / 672). Si riapre in due casi (STIMATO, §4): se la sintesi della fase 3 mostra 2 BRAM per
-   core o meno (O5 porta i core per FPGA da 640 / 768 di O8 "1 su 8" a 785-840 / 942-1.008, +23% / +31%); oppure se A1
+   blocco una volta) e con O8 a "1 su 4" o "1 su 8" e 4 BRAM per core non aggiunge core (con 3 BRAM aggiunge il 5% a
+   "1 su 4", da 533 / 640 a 560 / 672, e niente a "1 su 8", già al tetto 560 / 672). Si riapre in due casi (STIMATO,
+   §4): se la sintesi della fase 3 mostra 2 BRAM per core o meno (O5 porta i core per FPGA da 640 / 768 di O8 "1 su 8"
+   a 785-840 / 942-1.008, da +23% a +31%); oppure se A1
    costringe al piano B "1 su 2" (O8 da solo 400 / 480; con O5 e 3 BRAM 523-560 / 628-672 nel 64 core e 452-505 /
    542-606 in Gemmini, da +13% a +40%; con 4 BRAM solo +5%, 420 / 504). Una variante più semplice, due programmi in una URAM (una porta per core, senza cambio dell'ISA),
    dimezza le URAM di programma del 64 core, ma solo finché ogni programma sta in 2.048 parole (§4).
@@ -235,8 +236,8 @@ G 8 per le corsie (80 × (0,524 + 0,3851 / 32 + 0,0909 / 8)): circa 3 URAM in pi
 
 Le colonne "Con O8" usano la forma "1 core su 4 con 2 URAM". Con 2 BRAM per core la forma migliore di O8 da sola è
 "1 su 8" (640 / 768): con O5 sopra, "1 su 8" arriva a 785-840 / 942-1.008 (Gemmini con G 32 e s 23,9% 785 / 942, tutti
-gli altri casi al tetto 840 / 1.008), cioè +23% / +31% su O8 da solo (`o8-o5-conti.txt`, `--bram 2`). Con 3 BRAM per
-core O8 "1 su 8" è già al tetto (560 / 672) e O5 aggiunge 0. Con 2 BRAM anche A5 (due programmi in una URAM, sotto)
+gli altri casi al tetto 840 / 1.008), cioè da +23% a +31% su O8 da solo (`o8-o5-conti.txt`, `--bram 2`). Con 3 BRAM
+per core O8 "1 su 8" è già al tetto (560 / 672) e O5 aggiunge 0; a "1 su 4" (533 / 640) O5 aggiunge il 5% (560 / 672). Con 2 BRAM anche A5 (due programmi in una URAM, sotto)
 con O8 dà 800 / 960 ("1 su 4") e 840 / 1.008 ("1 su 8") nel 64 core, senza cambiare l'ISA.
 
 **Variante più semplice (aperta, A5): due programmi in una URAM.** Una URAM ha due porte (A e B; RIPORTATO dal revisore
@@ -250,13 +251,14 @@ lr10 (1.608-2.296 operazioni per core, `CAPACITA.md` §1) i programmi sono più 
 non usa la seconda porta per caricare il programma (lo dice la sintesi, O1).
 
 **Perché la raccomandazione è No per ora:** con 4 BRAM per core (la stima di oggi) O8 da solo arriva già al tetto dei
-BRAM, e O5 non aggiunge core; senza O8, O5 dà meno di O8 (+19-39% contro +57-58%) e solo sui chip fatti di copie (sul
+BRAM, e O5 non aggiunge core; senza O8, O5 dà meno di O8 (da +19% a +39% contro +57-58%) e solo sui chip fatti di copie (sul
 Rocket grande, un core solo, zero). In più costa di più: `SEND #core` e le caselle di `XSEND` con indirizzo relativo,
 una URAM che manda la stessa istruzione a G core nello stesso ciclo (da progettare e misurare in sintesi), e un
 compilatore che compila il blocco una volta e lo mette G volte con lo stesso schema (idea I1) (`CAPACITA.md` §6). Si
 riapre in due casi. Primo: la sintesi della fase 3 (O1) mostra 2 BRAM per core o meno; allora O5 + O8 "1 su 8" danno
-785-840 / 942-1.008 core per FPGA contro 640 / 768 di O8 "1 su 8" da solo (+23% / +31%); nel 64 core la stessa cifra si
-ha anche con A5, che costa meno. Secondo: A1 mostra che il VCPL regge solo con il piano B "1 su 2" (O8 da solo 400 /
+785-840 / 942-1.008 core per FPGA contro 640 / 768 di O8 "1 su 8" da solo (da +23% a +31%); nel 64 core la stessa cifra
+si ha anche con A5, che costa meno. Con 3 BRAM e "1 su 4" O5 aggiunge il 5% (533 / 640 → 560 / 672): troppo poco
+per il suo costo, e "1 su 8" ci arriva senza O5. Secondo: A1 mostra che il VCPL regge solo con il piano B "1 su 2" (O8 da solo 400 /
 480 con ogni numero di BRAM da 2 a 4). Con 3 BRAM per core O5 dà 523-560 / 628-672 nel 64 core e 452-505 / 542-606 in
 Gemmini (da +13% a +40%) e A5 533 / 640 nel 64 core (+33%); con 2 BRAM O5 dà 523-688 / 628-826 nel 64 core; con 4
 BRAM O5 arriva al tetto 420 / 504 (+5%). Righe "con O8 1 su 2" di `o8-o5-conti.txt` e `o8-o5-conti-awk.txt`.
@@ -325,4 +327,5 @@ Codex non installato). Revisore esterno: a ogni giro un'istanza di Claude nuova 
 | 1 | revisione 10:20-10:31, correzioni fino alle 10:42 | PULITO: 0 CRITICO, 0 ALTO, 3 MEDIO (confronto O5 + O8 con BRAM diversi; durata scritta prima della fine; quote in istruzioni e somme senza secondo modo), 6 BASSO (memoria BHT da 1 bit persa: 5.605 memorie, non 5.508; G 16 di Gemmini; "uguale a" un file con 1.517.711 operazioni; "Tutto MISURATO" anche per colonne ipotetiche; uso di `conti_n4.py` sbagliato; totali di lr10 senza programma) | **NON PULITO**: 1 ALTO (O7: la soluzione a costo zero, banco di prova a 64 KiB, scartata senza prova; il dump di Parendi la dimostra), 1 MEDIO (stesso del gstack), 1 BASSO (G 16); 3 aperti (due programmi per URAM; VCPL con il vincolo; corsa di conferma per O7) | tutte fatte: O7 riscritta con la memoria usata (verificata con un programma nostro, punto 6), secondi modi per tutte le quote, regex della BHT, G 32 e 8, colonne etichettate, tabella O5 con la forma proposta, variante A5 e aperto A4 |
 | 2 | revisione 10:42-10:52, correzioni fino alle 10:59 | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO (controllo "al posto basta" che confrontava URAM invece di core con memoria; orario futuro scritto come MISURATO), 2 BASSO (5.497 invece di 5.502; `esegui.sh` e l'intestazione di `o5-quota-jq.txt` senza i comandi) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO (con 2 BRAM O5 confrontato con O8 "1 su 4" invece di "1 su 8"), 3 BASSO (5.502; A5 con O8 a 2 BRAM; G 8 di Gemmini: circa 3 URAM, non meno di 1); 3 aperti (A1 su lr10; banco dei registri sintetizzato prima; `WithExtMemSize` è del chip nel nostro flusso) | tutte fatte: controllo "al posto" sui core con memoria in tutti e due i programmi (64 core 68 contro 64, Gemmini 62 contro 20: non basta), forma "1 su N" con N dopo A1 e A2, casi O5 e A5 con "1 su 8", conti con 3 BRAM, orari misurati, comandi esatti in `esegui.sh` (rifatti e confrontati: stessi numeri), aperti P1-P3 in A1, A2, A4 |
 | 3 | revisione 10:59-11:08, correzioni fino alle 11:09 | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO (`WithExtMemSize` non portato in A3 e A4; A1 provava solo N = 4), 3 BASSO (riga 42 invece di 47 di `FnxRocket.scala`; orari promessi nella tabella e non scritti; il passo 1 di `esegui.sh` dà una riga diversa, il percorso del dump) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 4 BASSO (riga 42 invece di 47; A4 descritta in due modi; "cade dentro" con 9 URAM sotto il 10; 43,8 e 8,8 fatti a mano); 3 aperti (copie uguali solo con I1; G con copie intere nei core; memoria esterna del chip di Parendi) | tutte fatte: A3 conta operazioni e memorie di lr10 a 64 KiB, A4 prova il programma e non il chip; A1 con N = 4 e N = 8; riga 47; colonna degli orari; nota sul percorso in `esegui.sh`; 9-10 "sul minimo o appena sotto"; `conti_extra.sh` (due modi) per 43,8 e 8,8; P3 del giro 2 portato anche in A3 |
-| 4 | revisione 11:09-11:16, correzioni dalle 11:17 | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO ("In breve" e §1 dicevano ancora che A si conferma solo con A4), 2 BASSO (riga del giro 2 riscritta con A3, che al giro 2 non c'era; `conti_extra.sh` con le quote scritte a mano) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO (O5 si riapre anche con il piano B "1 su 2": +13% a +40% con 3 BRAM), 1 BASSO ("parole" sia da 16 bit sia istruzioni da 64 bit); 3 aperti (G del 64 core, 7-9 copie per FPGA con il compilatore di oggi; seconda porta di scrittura per `SEND` nel banco dei registri; memoria esterna del chip di Parendi) | tutte fatte: A3 e A4 in "In breve" e §1; riga del giro 2 rimessa com'era; `conti_extra.sh` legge le quote da `o5-quota.txt`; caso "1 su 2" aggiunto a O5 e A5 in `conti_n4.py` e `conti_n4.awk` (stessi numeri) e nel testo; definizione di "parole" del programma; aperti su G e sulla porta di `SEND` scritti in §4 e A2 |
+| 4 | revisione 11:09-11:16, correzioni fino alle 11:18 | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO ("In breve" e §1 dicevano ancora che A si conferma solo con A4), 2 BASSO (riga del giro 2 riscritta con A3, che al giro 2 non c'era; `conti_extra.sh` con le quote scritte a mano) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO (O5 si riapre anche con il piano B "1 su 2": +13% a +40% con 3 BRAM), 1 BASSO ("parole" sia da 16 bit sia istruzioni da 64 bit); 3 aperti (G del 64 core, 7-9 copie per FPGA con il compilatore di oggi; seconda porta di scrittura per `SEND` nel banco dei registri; memoria esterna del chip di Parendi) | tutte fatte: A3 e A4 in "In breve" e §1; riga del giro 2 rimessa com'era; `conti_extra.sh` legge le quote da `o5-quota.txt`; caso "1 su 2" aggiunto a O5 e A5 in `conti_n4.py` e `conti_n4.awk` (stessi numeri) e nel testo; definizione di "parole" del programma; aperti su G e sulla porta di `SEND` scritti in §4 e A2 |
+| 5 | revisione 11:18-11:23, correzioni dalle 11:23 (rilette dal giro 6, sotto) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (con 3 BRAM e "1 su 4" O5 aggiunge il 5%, il testo diceva "nemmeno") | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO (stesso del gstack; "+23% / +31%" letto come prudente / tetto invece che come intervallo); 2 aperti (posto uguale delle memorie in ogni copia con O5 e O8 insieme, solo con I1; tile su due FPGA confermato solo dal posto delle memorie) | fatte: caso 3 BRAM "1 su 4" (+5%) in "In breve" e §4; intervalli scritti "da +x% a +y%" |
