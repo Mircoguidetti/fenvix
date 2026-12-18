@@ -38,6 +38,32 @@ def porte_reset(f):
     return sorted(out)
 
 
+def porte_reset_tipo(f):
+    """(alti, bassi): porte usate come reset attivo alto (R = porta) e attivo basso (R = xor(porta, 1)). Una porta
+    può stare in tutti e due gli insiemi (blocchi diversi)."""
+    nomi = {i: n for i, n, _w in f.ingressi}
+    alti, bassi = set(), set()
+    for r, _v, _e in f.areset.values():
+        if r in nomi:
+            alti.add(nomi[r])
+        elif r in f.nodi and f.nodi[r][0] == "xor":
+            bassi |= {nomi[a] for a in f.nodi[r][2] if a in nomi}
+    return alti, bassi
+
+
+def _reset_prima_del_tick0(p, da, a, quando, alti, bassi):
+    """Un reset che cambia prima del tick 0 (o che parte da un valore diverso da 0 senza un cambio visto): il modello
+    suppone porta = 0 prima del tick 0 (D6). Va bene solo un reset attivo basso tolto (0 -> 1): non dà fronti che il
+    chip usa. Un reset attivo alto a 1 resetterebbe nel modello al tick 0 e nel chip no (nessun fronte del reset);
+    un reset attivo basso che scende darebbe nel chip un reset prima del tick 0 che il modello non vede."""
+    if a == 1 and p in alti:
+        raise ErroreGuscio(f"reset {p} vale 1 prima del tick 0 ({quando}): il modello suppone 0 prima del tick 0 e "
+                           f"resetterebbe al tick 0, il chip no (D6); mettere il reset a 1 dopo il primo tick")
+    if a == 0 and da == 1 and p in bassi:
+        raise ErroreGuscio(f"reset attivo basso {p} scende prima del tick 0 ({quando}): reset del chip che il modello "
+                           f"non vede (D6)")
+
+
 def genera_sv(f, nome_modulo="fnx_guscio"):
     """Modulo SystemVerilog del guscio di prova per il chip f (Fnx2). Porte: tutti i clock, ingressi e uscite del
     chip come ingressi; parametro FILE (nome del file di registro)."""
@@ -100,7 +126,10 @@ def tick_da_fronti(righe, f, t_base, t_zero=0):
       stesso istante dei fronti);
     - un reset asincrono cambia più di una volta fra due campionamenti (impulso che il modello non vede), o cambia
       nello stesso istante dei fronti prima del campionamento di quell'istante con un valore diverso da quello
-      campionato.
+      campionato;
+    - un reset vale 1 prima del tick 0 (attivo alto) o scende prima del tick 0 (attivo basso), anche quando il banco
+      lo mette con il valore iniziale della dichiarazione (nessun cambio registrato: si vede dal primo campionamento);
+    - un reset campionato con un valore diverso dall'ultimo cambio registrato (cambio che il guscio non ha visto).
     """
     usati = f.domini_usati()
     # 1. calendario: ogni cambio di livello di ogni clock al tempo giusto
@@ -111,7 +140,10 @@ def tick_da_fronti(righe, f, t_base, t_zero=0):
         if v is None:
             raise ErroreGuscio(f"clock {nome} a X o Z al tempo {t}")
         if v == livello[nome]:
-            continue
+            # un cambio verso il livello che il guscio credeva già: il clock valeva 1 senza un cambio visto (valore
+            # iniziale del banco), e la sua prima discesa sarebbe un fronte che il modello non ha
+            raise ErroreGuscio(f"clock {nome} va a {v} al tempo {t} ma valeva già {v} per il guscio: un clock deve "
+                               f"valere 0 prima del tick 0 (D11)")
         if (t - t_zero) % t_base or t < t_zero:
             raise ErroreGuscio(f"clock {nome} cambia al tempo {t}, fuori dai tick base ({t_zero} + multipli di "
                                f"{t_base})")
@@ -158,13 +190,34 @@ def tick_da_fronti(righe, f, t_base, t_zero=0):
                 raise ErroreGuscio(f"{riga[2]} a X o Z al tempo {riga[1]}")
             if riga[1] in per_istante:
                 cambi_istante.setdefault(riga[1], set()).add(riga[2])
+    alti, bassi = porte_reset_tipo(f)
+    # 5. reset prima del tick 0: cambi registrati prima di t_zero
+    for p in resets:
+        v = 0
+        for riga in righe:
+            if riga[0] == "R" and riga[2] == p and riga[1] < t_zero and riga[3] != v:
+                _reset_prima_del_tick0(p, v, riga[3], f"tempo {riga[1]}", alti, bassi)
+                v = riga[3]
     valore = {n: 0 for _i, n, _w in f.ingressi}       # valore di ogni porta prima dell'istante guardato
+    iniziale = {p: 0 for p in resets}
     lista = sorted((x for x in righe if x[0] in ("I", "R")), key=lambda x: x[1])
     j_ev = 0
-    for t in sorted(per_istante):
+    for j_t, t in enumerate(sorted(per_istante)):
         while j_ev < len(lista) and lista[j_ev][1] < t:
             valore[lista[j_ev][2]] = lista[j_ev][3]
             j_ev += 1
+        # 6. un reset campionato diverso dall'ultimo cambio registrato, senza un cambio in questo istante: al primo
+        #    campionamento è il valore iniziale della dichiarazione nel banco (nessun evento), dopo è un errore
+        for n in resets:
+            if n in cambi_istante.get(t, ()) or per_istante[t].get(n) == valore[n]:
+                continue
+            if j_t == 0 and not any(x[0] == "R" and x[2] == n and x[1] < t for x in righe):
+                _reset_prima_del_tick0(n, 0, per_istante[t][n], "valore iniziale del banco, nessun cambio visto",
+                                       alti, bassi)
+                valore[n] = iniziale[n] = per_istante[t][n]
+                continue
+            raise ErroreGuscio(f"tempo {t}: reset {n} campionato a {per_istante[t].get(n)} ma l'ultimo cambio visto "
+                               f"dal guscio lo mette a {valore[n]}")
         for n in sorted(cambi_istante.get(t, ())):
             if per_istante[t].get(n) != valore[n] and t > 0:
                 raise ErroreGuscio(f"tempo {t}: {n} cambia nello stesso istante dei fronti e il guscio campiona già il "
@@ -173,7 +226,7 @@ def tick_da_fronti(righe, f, t_base, t_zero=0):
         cambi = [(j, riga[1], riga[3]) for j, riga in enumerate(righe) if riga[0] == "R" and riga[2] == p]
         k = 0
         visti = 0
-        precedente = 0
+        precedente = iniziale[p]
         for j, t, v in cambi:
             if v is None:
                 raise ErroreGuscio(f"reset {p} a X o Z al tempo {t}")

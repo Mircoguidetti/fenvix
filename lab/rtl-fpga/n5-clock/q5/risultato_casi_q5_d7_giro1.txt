@@ -1,0 +1,30 @@
+convertitore: fase1/fnxir/converti.py con D7 ma senza il conteggio dei collegamenti PIN (commit 2f2a04f4, giro 1 dei revisori del codice)
+caso 11: accettato_DIVERSO: 9997
+module ch(input clk, input d, output reg y);
+  always @(posedge clk) y = d;
+endmodule
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0;
+  function automatic logic f0(); f0 = r2; endfunction
+  wire yw;
+  ch u(.clk(clk), .d(a), .y(yw));
+  always @(posedge clk) begin r2 <= yw ^ a; r1 <= r1 | f0(); end
+  assign y_o = r1;
+  assign r_o = r1;
+endmodule
+
+caso 192: accettato_DIVERSO: 4945
+module ch(input clk, input d, output reg y);
+  always @(posedge clk) y = d;
+endmodule
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0;
+  wire w0 = r2;
+  wire yw;
+  ch u(.clk(clk), .d(a), .y(yw));
+  always @(posedge clk) begin r1 = r1 ^ a; r2 <= w0 ^ yw; end
+  assign y_o = r2;
+  assign r_o = r2;
+endmodule
+
+300 casi (seme 1): accettato_DIVERSO 2, accettato_uguale 64, fermato_q5 234

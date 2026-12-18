@@ -76,6 +76,13 @@ class _Fnx2Conv(fnx2.Fnx2):
         return r
 
     def memoria(self, nome, w, profondita, vnome):
+        base = self.conv._base
+        if base is not None and base.nome == "seq.firreg" and any(d["nome"] == nome for d in self.mems.values()):
+            # circt-verilog 1.165 divide una memoria scritta da blocchi con clock diversi in due seq.firreg con lo
+            # stesso nome (MISURATO dai revisori del codice, giro 1): senza questo controllo la v0 si fermava con
+            # "nome ripetuto", senza dire perché
+            raise ErroreConversione(f"memoria {nome}: scritta da blocchi con clock diversi (circt-verilog la divide "
+                                    f"in due registri-array con lo stesso nome): non supportato (D5)")
         m = super().memoria(nome, w, profondita, vnome)
         base = self.conv._base
         if base is not None and base.nome == "seq.firreg":     # memoria fatta da un registro-array: un dominio solo
@@ -136,6 +143,13 @@ class Convertitore2(C.Convertitore):
         for nome in self.dich:
             if nome in porte_dato and not any(self.usi.get(ssa) for ssa in self.ssa_ingressi
                                               if self.valori[ssa] == nuovo._nomi_id[nome]):
+                if any(op.nome.startswith("llhd.") for op in self.corpo):
+                    # CIRCT ha lasciato un blocco come processo (llhd.process): la porta può essere usata lì dentro,
+                    # dove la conversione non guarda (revisore esterno del codice, giro 1)
+                    raise ErroreConversione(f"--clock {nome}: la porta non è usata fuori da un blocco che "
+                                            f"circt-verilog non ha trasformato in registri (llhd.process): o il "
+                                            f"blocco ha una forma non supportata (per esempio registri con e senza "
+                                            f"reset nello stesso always), o la porta non è usata (togliere --clock)")
                 raise ErroreConversione(f"--clock {nome}: la porta non è usata da niente; togliere --clock {nome} "
                                         f"(resta un ingresso di 1 bit senza effetto)")
             if nome in porte_dato:

@@ -1,7 +1,8 @@
 """Generatore di casi a caso per il controllo Q5 rovesciato (T9, D7 del progetto N5).
 
 Ogni caso è un modulo `q(clk, a, y_o, r_o)` con registri di 1 bit scritti in blocchi `always @(posedge clk)` con `=`
-o `<=`, letti da altri blocchi, fili, `always @*`, funzioni e uscite in modo casuale. Per ogni caso: convertitore v0
+o `<=`, letti da altri blocchi, fili, `always @*`, funzioni e uscite in modo casuale; in 4 casi su 10 c'è anche un
+sotto-modulo `ch` con una porta di uscita registrata (scritta con `=` o `<=`) letta dal padre. Per ogni caso: convertitore v0
 (converti.py); se accetta, interprete FNX-IR contro Verilator (banco e confronto di controesempi/, 10.000 cicli).
 Conta: accettati uguali, accettati DIVERSI (deve essere 0), fermati da Q5, fermati da altro.
 Uso (dopo source $FNX_STRUMENTI/ambiente.sh): python3 -I casi_q5.py [N] [SEME] [PARALLELI] [CONVERTITORE]
@@ -39,6 +40,15 @@ def genera(r):
     if r.random() < 0.3:
         righe.append(f"  function automatic logic f0(); f0 = {r.choice(regs)}; endfunction")
         lettori.append("f0()")
+    sotto = ""
+    if r.random() < 0.4:
+        # sotto-modulo con una porta di uscita scritta con `=` o `<=` in un blocco con fronte, letta dal padre
+        # (revisori del codice N5, giro 1: il collegamento della porta non era contato come riferimento)
+        sotto = (f"module ch(input clk, input d, output reg y);\n  always @(posedge clk) y {r.choice(['=', '<='])} d;"
+                 f"\nendmodule\n")
+        righe.append("  wire yw;")
+        righe.append(f"  ch u(.clk(clk), .d({r.choice(fonti)}), .y(yw));")
+        lettori.append("yw")
     # blocchi: ogni registro in un solo blocco
     resto = regs[:]
     r.shuffle(resto)
@@ -55,7 +65,7 @@ def genera(r):
         k += 1
     righe.append(f"  assign y_o = {r.choice(regs + [x for x in lettori if not x.endswith('()')])};")
     righe.append(f"  assign r_o = {r.choice(regs)};")
-    return "module q(input clk, input a, output y_o, output r_o);\n" + "\n".join(righe) + "\nendmodule\n"
+    return sotto + "module q(input clk, input a, output y_o, output r_o);\n" + "\n".join(righe) + "\nendmodule\n"
 
 
 def un_caso(arg):

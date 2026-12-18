@@ -40,6 +40,22 @@ chip: ../fnxir2/chip/due.v; tick base = 10 unità di tempo; 3000 tick base per c
     seme 1: guscio FERMATO (clock clkb va a 1 al tick base 1: fuori dal calendario --clock clkb=6@2); senza la fermata: il calendario stesso non torna: tick attivo 1: Interprete2 è al tick base 2, il guscio al tempo 20
     seme 2: guscio FERMATO (clock clkb va a 1 al tick base 1: fuori dal calendario --clock clkb=6@2); senza la fermata: il calendario stesso non torna: tick attivo 1: Interprete2 è al tick base 2, il guscio al tempo 20
     seme 3: guscio FERMATO (clock clkb va a 1 al tick base 1: fuori dal calendario --clock clkb=6@2); senza la fermata: il calendario stesso non torna: tick attivo 1: Interprete2 è al tick base 2, il guscio al tempo 20
+(l) reset attivo alto a 1 dal valore iniziale della dichiarazione, tolto al tick 40 [clock clka=2 clkb=6@1]
+    seme 1: guscio FERMATO (reset rst vale 1 prima del tick 0 (valore iniziale del banco, nessun cambio visto): il modello suppone 0 prima del tick 0 e resetterebbe al tick 0, il); senza la fermata: tick attivo 0 (tempo 10, fronti ['clka']): uscita yb: modello 0x7, chip 0x0
+    seme 2: guscio FERMATO (reset rst vale 1 prima del tick 0 (valore iniziale del banco, nessun cambio visto): il modello suppone 0 prima del tick 0 e resetterebbe al tick 0, il); senza la fermata: tick attivo 0 (tempo 10, fronti ['clka']): uscita yb: modello 0x7, chip 0x0
+    seme 3: guscio FERMATO (reset rst vale 1 prima del tick 0 (valore iniziale del banco, nessun cambio visto): il modello suppone 0 prima del tick 0 e resetterebbe al tick 0, il); senza la fermata: tick attivo 0 (tempo 10, fronti ['clka']): uscita yb: modello 0x7, chip 0x0
+(l2) reset attivo basso a 1 (tolto) dal valore iniziale della dichiarazione, poi come (a) [clock clka=2 clkb=6@1]
+    seme 1: 2000 tick attivi, 0 differenze
+    seme 2: 2000 tick attivi, 0 differenze
+    seme 3: 2000 tick attivi, 0 differenze
+(l3) reset attivo basso tolto prima del tick 0 (0 -> 1 a T/2), poi come (a) [clock clka=2 clkb=6@1]
+    seme 1: 2000 tick attivi, 0 differenze
+    seme 2: 2000 tick attivi, 0 differenze
+    seme 3: 2000 tick attivi, 0 differenze
+(m) clkb a 1 dal valore iniziale della dichiarazione (prima discesa senza salita prima) [clock clka=2 clkb=6@1]
+    seme 1: guscio FERMATO (clock clkb va a 0 al tempo 50 ma valeva già 0 per il guscio: un clock deve valere 0 prima del tick 0 (D11)); senza la fermata: il calendario stesso non torna: tick attivo 1: Interprete2 è al tick base 1, il guscio al tempo 30
+    seme 2: guscio FERMATO (clock clkb va a 0 al tempo 50 ma valeva già 0 per il guscio: un clock deve valere 0 prima del tick 0 (D11)); senza la fermata: il calendario stesso non torna: tick attivo 1: Interprete2 è al tick base 1, il guscio al tempo 30
+    seme 3: guscio FERMATO (clock clkb va a 0 al tempo 50 ma valeva già 0 per il guscio: un clock deve valere 0 prima del tick 0 (D11)); senza la fermata: il calendario stesso non torna: tick attivo 1: Interprete2 è al tick base 1, il guscio al tempo 30
 (i) monitor del banco che legge le uscite dopo #0 sul fronte di clka (forma (a) per gli ingressi) [clock clka=2 clkb=6@1]
     seme 1: 2000 tick attivi, 0 differenze; monitor dopo #0: uscite del chip uguali a quelle di prima del fronte in 1500 su 1500; uscita scritta con `<=` letta col valore vecchio in 1500 su 1500
     seme 2: 2000 tick attivi, 0 differenze; monitor dopo #0: uscite del chip uguali a quelle di prima del fronte in 1500 su 1500; uscita scritta con `<=` letta col valore vecchio in 1500 su 1500

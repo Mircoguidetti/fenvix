@@ -7,7 +7,7 @@
 - Cosa è provato (MISURATO, 18/12/2026): andata e ritorno del testo, 24 casi di testo sbagliato e 3 di modello sbagliato fermati con errore
   (`lab/rtl-fpga/n5-clock/fnxir2/test_fnx2.py`); calendario contro un calcolo dei livelli scritto a parte nello
   stesso test. Semantica contro Verilator (copia 0, confronto stretto a ogni tick attivo, nei modi v2 e v0
-  abbassato): 4 chip più 2×PicoRV32, 0 differenze; 30 guasti messi apposta tutti visti. Numeri e file in
+  abbassato): 4 chip più 2×PicoRV32, 0 differenze; 17 guasti messi apposta tutti visti. Numeri e file in
   `docs/rtl-fpga/n5-clock/RISULTATI-n5.md` §2; regole del guscio in §5 qui sotto.
 
 ## 1. Modello
@@ -87,7 +87,9 @@ misura, costa uguale o più istruzioni (`RISULTATI-n5.md` §3).
 Clock generati da registri o logica; reset asincrono che non viene da una porta; reset attivo basso non nella forma
 `negedge porta`; discesa non nella forma `negedge porta`; clock usati come dati; `seq.clock_mux`; porte di clock
 con abilitazione diverse dalla cella `EICG_wrapper` di rocket-chip; clock non dichiarati con `--clock` o con
-rapporto non intero; più di 65.536 tick attivi in H.
+rapporto non intero; più di 65.536 tick attivi in H; memoria scritta da blocchi con clock diversi (circt-verilog la
+divide in due registri-array con lo stesso nome); blocchi che circt-verilog lascia come processo (`llhd.process`,
+per esempio registri con e senza reset nello stesso `always`).
 
 ## 5. Banco e guscio a più clock (D9, D10; MISURATO in T10, `lab/rtl-fpga/n5-clock/guscio/`)
 
@@ -97,6 +99,7 @@ Verilator `--binary --timing`):
 - ingressi e reset cambiati con `=` in un istante senza fronti, o con `<=` sul fronte (valgono dal tick dopo);
 - fronti di più clock dello stesso istante anche in passi diversi (`#0`);
 - clock fatto nel banco con `=` (un clock fatto con `<=` si ferma);
+- un reset attivo basso che parte da 1 (valore iniziale della dichiarazione) o che sale (0 -> 1) prima del tick 0;
 - un monitor del banco che legge le uscite dopo `#0` sul fronte legge i valori di prima del fronte.
 
 Il guscio si ferma con un messaggio (fermate provate: senza fermata il modello sbaglia, o la forma è una corsa):
@@ -104,7 +107,12 @@ Il guscio si ferma con un messaggio (fermate provate: senza fermata il modello s
 - due fronti dello stesso istante che vedono valori diversi (clock o ingresso cambiato con `<=` o in un altro passo
   dello stesso istante, per esempio un clock diviso con `<=`);
 - un ingresso cambiato con `=` nello stesso istante del fronte (corsa con i blocchi del chip);
-- un reset che cambia più di una volta fra due tick attivi (impulso: non esiste nel modello, D6).
+- un reset che cambia più di una volta fra due tick attivi (impulso: non esiste nel modello, D6);
+- un reset attivo alto a 1 prima del tick 0, anche dal valore iniziale della dichiarazione (il modello suppone le
+  porte a 0 prima del tick 0 e resetterebbe al tick 0, il chip no), o un reset attivo basso che scende prima del
+  tick 0;
+- un clock che vale 1 prima del tick 0 (anche dal valore iniziale: la sua prima discesa non ha una salita prima);
+- un reset campionato con un valore diverso dall'ultimo cambio che il guscio ha visto.
 
 Banco C++ (D9): ingressi in un `eval` prima dei fronti, o (solo ingressi che non sono reset) nello stesso `eval` dei
 fronti: 0 differenze. Non supportati, con differenze misurate e senza un guscio che li veda: fronti dello stesso

@@ -1,9 +1,9 @@
-OK  posedge semplice: accettato: domini ['clk'], areset 0
-OK  negedge porta: accettato: domini ['clk~'], areset 0
-OK  negedge clock + negedge reset: accettato: domini ['*', 'clk~'], areset 1
-OK  negedge clock + posedge reset: accettato: domini ['clk~'], areset 1
-OK  posedge clock + negedge reset: accettato: domini ['*', 'clk'], areset 1
-OK  due clock: accettato: domini ['clk', 'clk2'], areset 0
+OK  posedge semplice: accettato: domini ['clk'], areset 0, 1 tick attivi
+OK  negedge porta: accettato: domini ['clk~'], areset 0, 1 tick attivi
+OK  negedge clock + negedge reset: accettato: domini ['*', 'clk~'], areset 1, 1 tick attivi
+OK  negedge clock + posedge reset: accettato: domini ['clk~'], areset 1, 1 tick attivi
+OK  posedge clock + negedge reset: accettato: domini ['*', 'clk'], areset 1, 1 tick attivi
+OK  due clock: accettato: domini ['clk', 'clk2'], areset 0, 3 tick attivi
 OK  discesa da filo negato: --clock clk: per CIRCT è un ingresso di dati, non di clock: è usato in logica (clock negato con un filo, porta di clock fatta con logica, clock letto come dato) o non è un clock: non supportato (D5)
 OK  reset basso da filo negato: registro r: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --public-flat-rw)
 OK  reset da logica: registro r: reset asincrono non preso da una porta di 1 bit (logica o registro sul reset): non supportato (D5)
@@ -17,4 +17,9 @@ OK  discesa da filo negato, secondo clock: --clock clk2: per CIRCT è un ingress
 OK  clock dichiarato e non usato: --clock clk2: la porta non è usata da niente; togliere --clock clk2 (resta un ingresso di 1 bit senza effetto)
 OK  periodo dispari: clock clk: periodo 3 non pari o minore di 2
 OK  fase troppo grande: clock clk: fase 2 fuori da 0..1 (un clock che parte alto non è supportato: in Verilator darebbe una salita in più al primo eval, D11)
-risultati: 19 su 19 come atteso
+OK  registri con e senza reset nello stesso always (llhd.process): --clock clk: la porta non è usata fuori da un blocco che circt-verilog non ha trasformato in registri (llhd.process): o il blocco ha una forma non supportata (per esempio registri con e senza reset ne
+OK  memoria scritta da due clock: memoria m: scritta da blocchi con clock diversi (circt-verilog la divide in due registri-array con lo stesso nome): non supportato (D5)
+OK  65535 tick attivi, al limite: accettato: domini ['clk', 'clk2'], areset 0, 65535 tick attivi
+OK  65537 tick attivi, oltre il limite: 65537 tick attivi nel periodo comune: più di 65536
+OK  clock scelto con un mux (FIRRTL): registro alla riga 11: clock scelto con un mux (seq.clock_mux): non supportato (D5)
+risultati: 24 su 24 come atteso

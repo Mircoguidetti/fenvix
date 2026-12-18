@@ -1,4 +1,4 @@
-"""T10: misura delle forme di banco (a)-(i) per il guscio a più clock (D10).
+"""T10: misura delle forme di banco (a)-(m) per il guscio a più clock (D10).
 
 Per ogni forma: un banco SystemVerilog (Verilator --binary --timing) istanzia il chip `due` (chip/due.v: 2 clock,
 discesa, reset attivo alto e attivo basso) e il guscio di prova (guscio.py), che campiona ingressi e uscite nei suoi
@@ -62,6 +62,15 @@ FORME = {
           [GEN_A, GEN_B, "always @(posedge clka) x = $urandom;", R_PRIMA]),
     "k": ("forma (a) con --clock sbagliato (clkb=6@2, il banco ha fase 1): il guscio deve fermarsi",
           ["clka=2", "clkb=6@2"], [GEN_A, GEN_B, X_PRIMA, R_PRIMA]),
+    "l": ("reset attivo alto a 1 dal valore iniziale della dichiarazione, tolto al tick 40", CLOCK_STD,
+          [GEN_A, GEN_B, X_PRIMA, "initial begin #(41*T - 1); rst = 0; end"], {"rst": 1}),
+    "l2": ("reset attivo basso a 1 (tolto) dal valore iniziale della dichiarazione, poi come (a)", CLOCK_STD,
+           [GEN_A, GEN_B, X_PRIMA, R_PRIMA], {"rst_n": 1}),
+    "l3": ("reset attivo basso tolto prima del tick 0 (0 -> 1 a T/2), poi come (a)", CLOCK_STD,
+           [GEN_A, GEN_B, X_PRIMA, R_PRIMA, "initial begin #(T/2); rst_n = 1; end"]),
+    "m": ("clkb a 1 dal valore iniziale della dichiarazione (prima discesa senza salita prima)", CLOCK_STD,
+          [GEN_A, "initial begin #(2*T); forever begin clkb = 1; #(3*T); clkb = 0; #(3*T); end end", X_PRIMA,
+           R_PRIMA], {"clkb": 1}),
     "i": ("monitor del banco che legge le uscite dopo #0 sul fronte di clka (forma (a) per gli ingressi)",
           CLOCK_STD, [GEN_A, GEN_B, X_PRIMA, R_PRIMA,
                       "always @(posedge clka) begin #0; $fwrite(mon, \"M %0t %h %h %h %h\\n\", $time, ya, yb, yc, og); "
@@ -71,12 +80,14 @@ FORME = {
 }
 
 
-def banco_sv(righe):
+def banco_sv(righe, iniziali=None):
+    v = {"clka": 0, "clkb": 0, "rst": 0, "rst_n": 0, **(iniziali or {})}
     return "\n".join([
         "`timescale 1ns/1ns",
         "module tb;",
         f"  localparam T = {T};",
-        "  reg clka = 0, clkb = 0, rst = 0, rst_n = 0; reg [7:0] x = 0; reg [7:0] og = 0;",
+        "  reg " + ", ".join(f"{n} = {v[n]}" for n in ("clka", "clkb", "rst", "rst_n")) +
+        "; reg [7:0] x = 0; reg [7:0] og = 0;",
         "  wire [7:0] ya, yb, yc;",
         "  integer seme, mon;",
         "  due dut(.clka(clka), .clkb(clkb), .rst(rst), .rst_n(rst_n), .x(x), .ya(ya), .yb(yb), .yc(yc));",
@@ -90,13 +101,13 @@ def banco_sv(righe):
 
 
 def misura_sv(nome, cartella):
-    descr, clock, righe = FORME[nome]
+    descr, clock, righe, *iniziali = FORME[nome]
     d = os.path.join(cartella, "sv_" + nome)
     os.makedirs(d, exist_ok=True)
     p = P.prepara([CHIP], "due", clock, os.path.join(d, "prep"))
     f = p["f2"]
     G.scrivi(os.path.join(d, "guscio.sv"), G.genera_sv(f))
-    G.scrivi(os.path.join(d, "tb.sv"), banco_sv(righe))
+    G.scrivi(os.path.join(d, "tb.sv"), banco_sv(righe, iniziali[0] if iniziali else None))
     r = subprocess.run(["verilator", "--binary", "--timing", "-Wno-fatal", "-Wno-lint", "-Wno-style",
                         "--top-module", "tb", "-Mdir", os.path.join(d, "o"), os.path.join(d, "tb.sv"),
                         os.path.join(d, "guscio.sv"), CHIP], capture_output=True, text=True)

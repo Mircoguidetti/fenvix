@@ -15,12 +15,13 @@ Verificato (MISURATO, programmi e risultati in `lab/rtl-fpga/n5-clock/`):
   (copia 0, confronto stretto di tutti i registri e memorie a ogni tick attivo) nei due modi "v2" (Interprete2) e
   "v0" (interprete della fase 1 sul `.fnx` abbassato), su 4 chip: `due.v`, `tre.v`, `cg2.fir` (nostri),
   `dpretet/async_fifo` (pubblico, commit 606b27e), più 2×PicoRV32 su due clock con la maschera P1 (piano B di D9).
-- Che il banco veda gli errori: 30 casi con guasti messi apposta, tutti visti (`risultato_test_guasti.txt`).
+- Che il banco veda gli errori: 17 guasti messi apposta tutti visti, e 19 corse giuste senza differenze
+  (`risultato_test_guasti.txt`).
 - Costo delle abilitazioni in istruzioni FNX-W (compilatore della fase 2 usato da fuori, non cambiato).
 - Chip a un clock: stesso `.fnx` di prima (PicoRV32 sha256 identico) e test della fase 1 uguali prima e dopo.
-- Correzione Q5 del convertitore v0 (D7): 10 controesempi su 10 fermati, 300 casi casuali senza risultati sbagliati.
-- Guscio (T10): 11 forme di banco (8 SystemVerilog, 4 C++; una forma C++ coincide per nome con una SV) misurate
-  contro Verilator.
+- Correzione Q5 del convertitore v0 (D7): 12 controesempi su 12 fermati, 300 casi casuali (anche con sotto-moduli)
+  senza risultati sbagliati.
+- Guscio (T10): 15 forme di banco SystemVerilog e 5 forme di banco C++ misurate contro Verilator.
 
 NON verificato:
 - Velocità e risorse sulla FPGA: N5 non tocca compilatore né motore; nessuna prova su FPGA o su AWS (0 €).
@@ -42,18 +43,20 @@ NON verificato:
   Verilator sui file originali); discesa del clock solo nella forma `negedge porta`.
 - Porte di clock con abilitazione: solo la cella `EICG_wrapper.v` di rocket-chip (commit 052ab7b, controllo sha256),
   strada FIRRTL (decisione di Mirco D12). Il file si scarica nei test, non è nel repo.
-- Si fermano con un messaggio (MISURATO in `risultato_test_converti2.txt`, 19 casi su 19 come atteso): clock
-  generati dentro il chip (divisore), clock usati come dati, `clock_mux`, discesa o reset attivo basso in altre
-  forme, clock non dichiarati o dichiarati e non usati, periodo dispari, fase ≥ P/2, più di 65.536 tick attivi.
+- Si fermano con un messaggio (MISURATO in `risultato_test_converti2.txt`: 24 casi su 24 come atteso, 18 fermate e
+  6 forme accettate): clock generati dentro il chip (divisore), clock usati come dati, `clock_mux` (strada FIRRTL),
+  discesa o reset attivo basso in altre forme, reset da logica, porte di clock fatte con logica, clock non dichiarati
+  o dichiarati e non usati, periodo dispari, fase ≥ P/2, memoria scritta da blocchi con clock diversi, blocchi che
+  circt-verilog lascia come processo (`llhd.process`), più di 65.536 tick attivi (65.535 passa).
 
 ## 2. Prove contro Verilator (MISURATO)
 
 | Prova | File | Corse | Esito |
 |---|---|---|---|
 | Testo v2, lettore stretto, calendario | `fnxir2/risultato_test_fnx2.txt` | 24 testi + 3 modelli sbagliati + 3 calendari | 0 falliti |
-| Convertitore v2, fermate | `fnxir2/risultato_test_converti2.txt` | 19 casi | 19 come atteso |
-| Guasti messi apposta (fronte perso, E=R, `Rp` sbagliato in 3 modi, fase sbagliata, abilitazione spostata) | `fnxir2/risultato_test_guasti.txt` | 30 | 30 come atteso (guasti visti, versioni giuste 0 differenze) |
-| `negedge` clock e reset, con e senza `--public-flat-rw` | `fnxir2/risultato_test_forme.txt` | 192 × 400 tick attivi | 0 fermate; guasto E=R visto nei due |
+| Convertitore v2, fermate | `fnxir2/risultato_test_converti2.txt` | 24 casi | 24 come atteso |
+| Guasti messi apposta (fronte perso, E=R, `Rp` sbagliato in 3 modi, fase sbagliata, abilitazione spostata, registro con valore iniziale e reset attivo basso) | `fnxir2/risultato_test_guasti.txt` | 17 guasti + 19 corse giuste | 36 come atteso (guasti visti, corse giuste 0 differenze) |
+| Forme accettate da `test_converti2` (anche `negedge` clock e reset, e il caso a 65.535 tick attivi), con e senza `--public-flat-rw` | `fnxir2/risultato_test_forme.txt` | 224 × 400 tick attivi | 0 fermate; guasto E=R visto nei due |
 | Cella di rocket-chip (`cg2.fir`) | `fnxir2/risultato_test_cella.txt` | 9 | 9 come atteso; con una porta AND Verilator dà differenze e il convertitore si ferma |
 | `tre.v` (3 clock: 1:1:1, 1:2:3, 2:3:5 con fasi) e `async_fifo` (1:1, 1:1 sfasati, 1:2, 2:1, 2:3, 1:5) | `fnxir2/risultato_test_t6.txt` | 108 × 1000 tick attivi | 0 fermate; 322-952 stati diversi per corsa |
 | 2×PicoRV32, clka=2, clkb=6@1, maschera P1 | `fnxir2/risultato_due_pico.txt` | 3 semi × 2 modi × 1000 tick attivi | 0 differenze, 284 registri e 2 memorie confrontati |
@@ -73,7 +76,7 @@ Istruzioni FNX-W del `.fnx` abbassato contro lo stesso senza abilitazioni (compi
 |---|---|---|---|
 | tre (41 istr.) | 1:1:1 / 1:2:3 / 2:3:5 | 2 / 12 / 36 | +13 (32%) / +41 (100%) / +120 (293%) |
 | async_fifo (88) | 1:1 / 1:2 / 2:3 / 1:5 | 1 / 3 / 5 / 6 | +0 / +21 (24%) / +26 (30%) / +29 (33%) |
-| 2×PicoRV32 (4620) | 1:1 / 1:3 / 2:3 / 3 clock | 1 / 4 / 5 / 7 | +0 / +355 (8%) / +357 (8%) / +361 (8%) |
+| 2×PicoRV32 (4620) | 1:1 / 1:3 / 2:3 / 2:5 | 1 / 4 / 5 / 7 | +0 / +355 (8%) / +357 (8%) / +361 (8%) |
 
 Lettura: il costo cresce con L (numero di tick attivi nel periodo comune), non con la grandezza del chip; sui chip
 piccoli pesa molto, su un chip vero (2×PicoRV32) è ~8% (MISURATO su un solo chip grande: per altri chip STIMATO).
@@ -93,15 +96,23 @@ righe finali, `test_divisore` 28×3 uguali. PicoRV32: `.fnx` con sha256 identico
 
 File cambiato: `lab/rtl-fpga/fase1/fnxir/converti.py` (`_conta_riferimenti`, `bloccanti_letti_da_altri_blocchi`).
 Regola nuova (rovesciata): una variabile scritta con `=` in un blocco con fronte (o in una funzione o task chiamata
-da lì) si accetta solo se nessun altro la nomina (filo, altro blocco, `always @*`, funzione, porta, uscita); si
-ferma anche se una funzione che la nomina è chiamata da fuori.
-- Controesempi del passo 1 (`prova-divisore/controesempi/`): prima 10 su 10 accettati con ~5.000 differenze
-  (`risultato_q5.txt`), dopo 10 su 10 fermati con "(Q5)" (`risultato_q5_dopo_D7.txt`).
-- 300 casi casuali (`q5/casi_q5.py`, seme 1): convertitore vecchio 4 accettati con risultato DIVERSO da Verilator,
-  145 accettati uguali, 151 fermati; nuovo 0 diversi, 68 accettati uguali, 232 fermati.
-- Costo: la regola nuova ferma 77 casi che il vecchio traduceva giusti (più stretta, scelta di D7: meglio fermarsi
-  che sbagliare in silenzio). Il messaggio di errore porta in coda i consigli generici già presenti nella v0 (Q2g,
-  H6-bis), che qui non servono: non cambiato perché è codice comune della fase 1.
+da lì) si accetta solo se nessun altro la nomina (filo, altro blocco, `always @*`, funzione, collegamento di una
+porta di un sotto-modulo, uscita); si ferma anche se una funzione che la nomina è chiamata da fuori. Il collegamento
+di una porta (`PIN` nell'albero di Verilator) nomina la variabile del sotto-modulo solo con `modVarp`: contato dal
+giro 1 dei revisori del codice, che hanno trovato il buco (`po2.v`).
+- Controesempi (`prova-divisore/controesempi/`): prima della correzione 10 su 10 accettati con ~5.000 differenze
+  (`risultato_q5.txt`); `po2.v` (porta di uscita di un sotto-modulo) accettato anche dalla prima versione di D7
+  con 5.061/5.092/5.006 differenze (`risultato_po2_d7_giro1.txt`); ora 12 su 12 fermati con "(Q5)"
+  (`risultato_q5_dopo_D7.txt`).
+- 300 casi casuali (`q5/casi_q5.py`, seme 1; in 4 casi su 10 c'è un sotto-modulo con una porta di uscita
+  registrata): convertitore di prima di D7 11 accettati con risultato DIVERSO da Verilator, 145 uguali, 144 fermati
+  (`risultato_casi_q5_vecchio.txt`); prima versione di D7 2 DIVERSI, 64 uguali, 234 fermati
+  (`risultato_casi_q5_d7_giro1.txt`); ora 0 DIVERSI, 50 uguali, 250 fermati (`risultato_casi_q5.txt`).
+- Costo: il convertitore di prima traduceva giusti 145 casi su 300, quello nuovo ne accetta 50 (tutti giusti): più
+  stretto, scelta di D7 (meglio fermarsi che sbagliare in silenzio). Il messaggio di errore porta in coda i consigli generici già
+  presenti nella v0 (Q2g, H6-bis), che qui non servono: non cambiato perché è codice comune della fase 1.
+- Chip a un clock dopo la correzione del giro 1: test della fase 1 uguali e PicoRV32 con lo stesso sha256
+  (`q5/risultato_t8_test_fase1.txt`, ultima sezione).
 
 ## 6. Guscio con più clock (T10, D10, MISURATO, `guscio/risultato_misura_t10.txt`)
 
@@ -121,16 +132,21 @@ nel suo `always` e scrive un registro, poi `tick_da_fronti()` ricava i tick atti
 | (g2) clock diviso nel banco con `=` | SV | 0 differenze | provata |
 | (h) ingressi cambiati con `=` sul fronte | SV | guscio FERMATO (corsa) | fermata |
 | (k) `--clock` diverso dal banco | SV | guscio FERMATO | fermata |
+| (l) reset attivo alto a 1 dal valore iniziale della dichiarazione | SV | guscio FERMATO; senza fermata il modello sbaglia al tick 0 | fermata |
+| (l2) reset attivo basso a 1 (tolto) dal valore iniziale | SV | 0 differenze | provata |
+| (l3) reset attivo basso tolto (0 -> 1) prima del tick 0 | SV | 0 differenze | provata |
+| (m) clock a 1 dal valore iniziale (prima discesa senza salita) | SV | guscio FERMATO | fermata |
 | (i) monitor del banco che legge le uscite dopo `#0` | SV | 0 differenze; il monitor legge le uscite di prima del fronte (1500/1500) | provata, con il limite scritto |
 | (a) ingressi in un `eval` prima dei fronti (D9) | C++ | 0 differenze | provata |
 | (f) ingressi (non reset) nello stesso `eval` dei fronti | C++ | 0 differenze | provata |
-| (e) fronti dello stesso tick in `eval` diversi | C++ | differenze | non supportata (non riconoscibile dal guscio SV: la fase 5 usa il banco SV) |
+| (e) fronti dello stesso tick in `eval` diversi | C++ | differenze | non supportata (nessun guscio la vede) |
 | (c) reset nello stesso `eval` dei fronti | C++ | differenze | non supportata (idem) |
 | (d) impulso di reset a un tick non attivo | C++ | differenze | non supportata (idem) |
 
-Totale: 11 forme SV (7 provate, 4 fermate dal guscio). Le 3 forme C++ con differenze non passano dal guscio SV: un
-banco C++ che guida il chip direttamente non ha un guscio che le veda, quindi vanno nel contratto come limite.
-Regole del guscio nel contratto v2 §5.
+Totale: 15 forme SV (9 provate, 6 fermate dal guscio) e 5 forme C++ (2 provate, 3 non supportate). Le 3 forme C++
+con differenze non passano dal guscio SV: un banco C++ che guida il chip direttamente non ha un guscio che le veda,
+quindi vanno nel contratto come limite. Le forme (l), (l2), (l3), (m) sono state aggiunte al giro 1 dei revisori
+del codice (il guscio non si fermava con un reset attivo alto a 1 dall'inizio). Regole nel contratto v2 §5.
 
 ## 7. Stime contro tempo usato
 
@@ -139,4 +155,15 @@ giorni-persona della stima non si confrontano con il tempo di Claude.
 
 ## 8. Revisioni del codice
 
-(Da riempire con T11: gstack `review` completo con `--all-specialists` e revisore esterno.)
+- Giro 1: gstack `review` completo con `--all-specialists`, eseguito a mano da un'altra istanza di Claude
+  (`gstack/25-review-codice.md`): **non pulito**, 2 alti (Q5: porta di uscita di un sotto-modulo accettata e
+  sbagliata; guscio: reset attivo alto a 1 dall'inizio non fermato), 3 bassi (guasto di D9 sul registro con valore
+  iniziale mancante; fermate scritte come misurate senza un test; conteggi sbagliati). Revisore esterno
+  (`gstack/26-revisore-esterno-codice.md`): **non pulito**, 1 alto (lo stesso buco di Q5), 4 bassi (messaggio
+  "porta non usata" sbagliato con un `llhd.process`; memoria scritta da due clock fermata con un messaggio che non
+  spiega; conteggi; Interprete2 senza un suo `Rp`, scostamento da D8 non scritto). Il revisore esterno ha provato
+  9 chip Verilog e 2 FIRRTL suoi nei casi supportati: 0 differenze.
+  Correzioni: collegamenti `PIN` contati in Q5 con `po2.v` e casi con sotto-moduli; fermate del guscio "reset a 1 /
+  clock a 1 prima del tick 0" con 4 forme nuove misurate; guasto sul registro `e` di `tre.v`; casi nuovi nel test
+  del convertitore (`clock_mux`, limite 65.536, memoria a due clock, `llhd.process`) con messaggi chiari; conteggi;
+  scostamento da D8 scritto nel progetto.

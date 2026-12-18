@@ -45,7 +45,7 @@ def main(argv):
             ("due_pico", [os.path.join(QUI, "chip", "due_pico.v"), os.path.join(
                 os.environ.get("FNX_STRUMENTI", "/home/claude/strumenti"), "src-picorv32", "picorv32.v")], "due_pico",
              [("1:1", ["clka=2", "clkb=2"]), ("1:3", ["clka=2", "clkb=6@1"]), ("2:3", ["clka=4", "clkb=6@1"]),
-              ("2:3:5 come tre", ["clka=4@1", "clkb=10@4"])])]
+              ("2:5 (clka=4@1, clkb=10@4)", ["clka=4@1", "clkb=10@4"])])]
     print("chip rapporto: tick attivi L, bit contatore | operazioni FNX-IR con/senza abilitazioni | istruzioni FNX-W "
           "con/senza | in più")
     for nome, file_v, top, rapporti in casi:

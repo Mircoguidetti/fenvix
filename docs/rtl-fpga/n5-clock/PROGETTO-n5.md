@@ -328,3 +328,10 @@ corse per giro, RIPORTATO dai revisori).
 - T10: il guscio di prova campiona un tick dopo il tempo 0 (`t_zero` = un tick base) perché al tempo 0 il suo
   `always` non aspetta ancora (corsa del tempo 0 in Verilator `--timing`); la regola "valore, non ordine delle
   righe" per la forma (h). Risultati in `RISULTATI-n5.md`.
+- T4 (scostamento da D8, scritto dopo il giro 1 dei revisori del codice): Interprete2 non ha un suo stato `Rp` né
+  una regola del tick 0 scritta a parte: usa la E e il registro `Rp` che il convertitore scrive nel testo v2, come
+  `abbassa.py`. Quindi Interprete2 e `abbassa.py` non sono due modi indipendenti per la regola del tick 0: il
+  giudice indipendente di quella regola è solo Verilator (copia 0, con e senza `--public-flat-rw` in T5), e i guasti
+  di `Rp` ed E messi apposta (T4) mostrano che il banco li vede.
+- Giro 1 dei revisori del codice: memoria scritta da due clock e blocchi lasciati come `llhd.process` ora si fermano
+  con un messaggio che dice il motivo (prima "nome ripetuto" e "porta non usata").

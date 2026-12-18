@@ -321,6 +321,11 @@ def _conta_riferimenti(radice, salta=("INITIALSTATIC",)):
                 continue
             if t in ("VARREF", "VARXREF"):
                 var[x.get("varp")] = var.get(x.get("varp"), 0) + 1
+            elif t == "PIN" and x.get("modVarp"):
+                # collegamento di una porta di un sotto-modulo: nomina la variabile del sotto-modulo solo con
+                # `modVarp`, senza VARREF (revisori del codice N5, giro 1: porta di uscita scritta con `=` e
+                # letta dal modulo padre, 5.061 differenze su 10.000 cicli)
+                var[x.get("modVarp")] = var.get(x.get("modVarp"), 0) + 1
             elif t in ("FUNCREF", "TASKREF"):
                 chiam[x.get("taskp")] = chiam.get(x.get("taskp"), 0) + 1
             pila.extend(v for v in x.values() if isinstance(v, (dict, list)))

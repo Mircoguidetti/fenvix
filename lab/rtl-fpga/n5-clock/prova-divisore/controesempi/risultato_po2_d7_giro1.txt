@@ -1,0 +1,3 @@
+convertitore: fase1/fnxir/converti.py del commit 2f2a04f4 (D7 senza il conteggio dei collegamenti PIN), misura_q5.sh con CONV cambiato
+po2.v r_o=r2: ACCETTATO dal convertitore, differenze semi 7/11/23: 5061/5092/5006
+po2.v r_o=r1: ACCETTATO dal convertitore, differenze semi 7/11/23: 5061/5092/5006
