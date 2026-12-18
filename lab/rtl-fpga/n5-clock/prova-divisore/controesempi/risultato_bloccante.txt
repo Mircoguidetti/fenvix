@@ -1,0 +1,9 @@
+seme 5
+V (inizio ciclo, FNX-IR con abilitazione): cicli 10000, differenze su b 0, su c 0, su dv/a 0
+N (stato nuovo): cicli 10000, differenze su b 9954, su c 0, su dv/a 0
+seme 11
+V (inizio ciclo, FNX-IR con abilitazione): cicli 10000, differenze su b 0, su c 0, su dv/a 0
+N (stato nuovo): cicli 10000, differenze su b 9966, su c 0, su dv/a 0
+seme 23
+V (inizio ciclo, FNX-IR con abilitazione): cicli 10000, differenze su b 0, su c 0, su dv/a 0
+N (stato nuovo): cicli 10000, differenze su b 9946, su c 0, su dv/a 0

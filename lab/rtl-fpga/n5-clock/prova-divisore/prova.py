@@ -1,7 +1,7 @@
 """Prova N5 passo 1 (CONTROLLO.md N5, rilievo 3 di controllo-piano/gstack/02-plan-eng-review.md).
 
 Domanda: un registro sul clock fatto da un registro del chip (divisore) legge il valore di inizio ciclo (come FNX-IR
-con un'abilitazione) o quello nuovo (come dice SystemVerilog)? Si confronta Verilator con due modelli a un clock:
+con un'abilitazione) o quello nuovo (come fa Verilator con questo div.v; lo standard lascia libero l'ordine)? Si confronta Verilator con due modelli a un clock:
   V: b_next = sale ? a_k     : b     (FNX-IR "ingenuo": abilitazione, valori di inizio ciclo)
   N: b_next = sale ? a_{k+1} : b     (valori dopo il fronte veloce: lo stato nuovo)
 dove sale = (dv_k == 0 and dv_{k+1} == 1). Ingressi d casuali (seme fisso). Uso: python3 -I prova.py BANCO N [SEME]
