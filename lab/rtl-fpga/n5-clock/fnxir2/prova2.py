@@ -41,6 +41,29 @@ def prepara(file_v, top, clock_testi, cartella, definizioni=()):
             "so0": so0, "so1": so1, "top": top, "rapporto": rapporto}
 
 
+def prepara_firrtl(file_fir, top, clock_testi, cartella, cella=None):
+    """Strada FIRRTL: MLIR da firtool per il convertitore, Verilog da firtool (stesse opzioni) per Verilator; la
+    cella delle porte di clock (D12) va a Verilator così com'è."""
+    clock = C2.leggi_clock(clock_testi)
+    testo, _info = C.mlir_da_firrtl(file_fir)
+    f2, rapporto = C2.converti2_testo(testo, "firrtl", clock, None, cella)
+    g, info = AB.abbassa(f2)
+    os.makedirs(cartella, exist_ok=True)
+    sv = os.path.join(cartella, top + ".sv")
+    C._esegui(C.comando_firtool(file_fir, None, False, "-o", sv))
+    file_v = [sv] + ([cella] if cella else [])
+    ingressi = [(n, w) for _i, n, w in f2.ingressi]
+    uscite = [(n, f2.larghezza(v)) for n, v in f2.uscite]
+    clock_banco = dict(f2.clocks)
+    for n, pf in clock.items():
+        clock_banco.setdefault(n, pf)
+    so0 = B2.compila2(file_v, top, os.path.join(cartella, "vl0"), ingressi, uscite, clock_banco)
+    so1 = B2.compila2(file_v, top, os.path.join(cartella, "vl1"), ingressi, uscite, clock_banco,
+                      x_assign="1", x_initial="unique")
+    return {"f2": f2, "g": g, "info": info, "ingressi": ingressi, "uscite": uscite, "clock_banco": clock_banco,
+            "so0": so0, "so1": so1, "top": top, "rapporto": rapporto, "strada": "firrtl", "file_v": file_v}
+
+
 def nuovo_interprete(p, modo):
     if modo == "v2":
         return I2.Interprete2(p["f2"])
@@ -70,7 +93,7 @@ def corsa(p, modo, seme, n_tick, reset=(), p_reset=0.05, interp=None, iniziali=N
     vl1 = B2.ModelloVerilator2(p["so1"], p["top"], p["ingressi"], p["uscite"], p["clock_banco"], 1)
     banco = B2.BancoCasuale(p["ingressi"], seme, reset, p_reset, iniziali)
     try:
-        return B2.confronta2(interp, vl0, vl1, p["f2"], p["top"], banco, n_tick)
+        return B2.confronta2(interp, vl0, vl1, p["f2"], p["top"], banco, n_tick, p.get("strada", "verilog"))
     finally:
         vl0.chiudi()
         vl1.chiudi()

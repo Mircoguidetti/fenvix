@@ -29,6 +29,16 @@ import fnx2  # noqa: E402
 
 ErroreConversione = C.ErroreConversione
 
+# D12: la sola cella di porta di clock accettata (rocket-chip, src/main/resources/vsrc/EICG_wrapper.v)
+ROCKET_COMMIT = "052ab7b5bfc43d21022399bdb3561874286a3eaa"
+SHA256_EICG = "8532a50a212f146f10208717be24168a2de73a9754786da272d0dbfcd556c307"
+
+
+def sha256_file(percorso):
+    import hashlib
+    with open(percorso, "rb") as g:
+        return hashlib.sha256(g.read()).hexdigest()
+
 
 def leggi_clock(testi):
     """['clka=2', 'clkb=6@1'] -> {'clka': (2, 0), 'clkb': (6, 1)} (ordine della riga di comando)."""
@@ -98,13 +108,15 @@ class _Fnx2Conv(fnx2.Fnx2):
 
 
 class Convertitore2(C.Convertitore):
-    def __init__(self, ops_alto, strada, clock, forme_negedge=None):
+    def __init__(self, ops_alto, strada, clock, forme_negedge=None, cella_clock_gate=None):
         """clock: {nome: (periodo, fase)} da --clock. forme_negedge: posizioni (file, riga, colonna) dei blocchi con
         `negedge porta` lette nell'albero di Verilator (T5); None = nessuna (discesa e reset attivo basso si
         fermano)."""
         self.dich = dict(clock)
         self.forme_negedge = forme_negedge
-        self._dom = None             # dominio corrente (dall'ultimo _usa_clock)
+        self.cella_clock_gate = cella_clock_gate    # percorso del file della cella (D12), o None
+        self._dom = None             # (dominio, porta) corrente, dall'ultimo _usa_clock; porta = SSA della
+        # seq.clock_gate (la sua abilitazione si calcola alla fine, D12) o None
         self._dom_reg, self._dom_memw, self._dom_mem_stato = {}, {}, {}
         self._areset_attesa = {}     # registro -> (R, V, E), finché la v0 non scrive il suo next
         self._rp = {}                # porta del reset attivo basso -> (R, E)
@@ -153,9 +165,17 @@ class Convertitore2(C.Convertitore):
             self.usate.add(id(op))
             discesa = True
             ssa, op = self._risali(op.operandi[0])
+        porta = None
         if op is not None and op.nome == "seq.clock_gate":
-            raise ErroreConversione(f"{dove}: porta di clock con abilitazione (seq.clock_gate): non ancora "
-                                    f"supportata (D12, T5b)")
+            if discesa:
+                raise ErroreConversione(f"{dove}: discesa di una porta di clock con abilitazione: non supportata")
+            self._controlla_cella(op, dove)
+            self.usate.add(id(op))
+            porta = op.risultati[0]
+            ssa, op = self._risali(op.operandi[0])
+            if op is not None and op.nome in ("seq.clock_inv", "seq.clock_gate", "seq.clock_mux"):
+                raise ErroreConversione(f"{dove}: porta di clock con abilitazione su un clock che non è una porta "
+                                        f"({op.nome}): non supportata (D12)")
         if op is not None and op.nome == "seq.clock_mux":
             raise ErroreConversione(f"{dove}: clock scelto con un mux (seq.clock_mux): non supportato (D5)")
         if ssa not in self.clock_ingressi:
@@ -166,7 +186,7 @@ class Convertitore2(C.Convertitore):
         if nome not in self.dich:
             raise ErroreConversione(f"{dove}: clock {nome} non dichiarato: aggiungere --clock {nome}=PERIODO[@FASE] "
                                     f"(tick base; solo rapporti interi, D4)")
-        self._dom = nome + ("~" if discesa else "")
+        self._dom = (nome + ("~" if discesa else ""), porta)
 
     def _negedge_attesi(self, op):
         """Quanti `negedge` deve avere la lista di sensibilità del registro: 1 per il clock in discesa, 1 per il
@@ -204,6 +224,21 @@ class Convertitore2(C.Convertitore):
         if base is None or base.nome != "seq.firreg" or not self._sorgente_negedge(base):
             raise ErroreConversione(f"{dove}: clock in discesa non scritto come `negedge porta` nel sorgente: non "
                                     f"supportato (D2)")
+
+    def _controlla_cella(self, op, dove):
+        """D12: seq.clock_gate solo sulla strada FIRRTL e solo se la cella data a Verilator è byte per byte
+        EICG_wrapper.v di rocket-chip al commit fissato."""
+        if self.strada != "firrtl":
+            raise ErroreConversione(f"{dove}: seq.clock_gate fuori dalla strada firrtl: non supportato (D12)")
+        if self.cella_clock_gate is None:
+            raise ErroreConversione(f"{dove}: porta di clock con abilitazione (seq.clock_gate): serve "
+                                    f"--cella-clock-gate EICG_wrapper.v (rocket-chip {ROCKET_COMMIT[:7]}), lo "
+                                    f"stesso file dato a Verilator (D12)")
+        h = sha256_file(self.cella_clock_gate)
+        if h != SHA256_EICG:
+            raise ErroreConversione(f"{dove}: --cella-clock-gate {self.cella_clock_gate}: sha256 {h[:16]}... non è "
+                                    f"EICG_wrapper.v di rocket-chip {ROCKET_COMMIT[:7]} (D12: solo la cella a latch "
+                                    f"provata; con una porta AND o un flip-flop il risultato cambia)")
 
     def _porta_lettura(self, op):
         salvato = self._dom
@@ -259,7 +294,7 @@ class Convertitore2(C.Convertitore):
         f = self.fnx
         if porta not in self._rp:
             r = self.val(r_ssa)
-            salvato, self._dom = self._dom, fnx2.OGNI_TICK
+            salvato, self._dom = self._dom, (fnx2.OGNI_TICK, None)
             try:
                 rp = f.registro(f"fnx_rp_{self.clock_nome_porta(porta)}", 1, 1, interno=True)
             finally:
@@ -292,20 +327,32 @@ class Convertitore2(C.Convertitore):
     # ---------- tutto ----------
     def converti(self):
         f = super().converti()
-        usati = {d.rstrip("~") for d in list(self._dom_reg.values()) + [x for l in self._dom_memw.values()
-                                                                        for x in l]} - {fnx2.OGNI_TICK}
+        tutti = list(self._dom_reg.values()) + [x for l in self._dom_memw.values() for x in l]
+        usati = {d.rstrip("~") for d, _p in tutti} - {fnx2.OGNI_TICK}
+        # D12: abilitazione di ogni cella = en or test_en, calcolata qui (dopo tutto il resto: può leggere registri
+        # creati dopo il registro della cella; le righe dom vengono dopo le operazioni)
+        abil = {}
+        for _d, porta in tutti:
+            if porta is not None and porta not in abil:
+                cella = self.defs[porta]
+                en = self.val(cella.operandi[1])
+                if len(cella.operandi) == 3:
+                    en = f.op("or", 1, [en, self.val(cella.operandi[2])])
+                elif len(cella.operandi) != 2:
+                    raise ErroreConversione(f"seq.clock_gate con {len(cella.operandi)} operandi (D12)")
+                abil[porta] = en
         for nome, (p, fa) in self.dich.items():
             if nome in usati:
                 f.aggiungi_clock(nome, p, fa)
             else:
                 self.rapporto["avvisi"].append(f"--clock {nome}: nessun registro o memoria lo usa (tolto)")
         try:
-            for reg, d in self._dom_reg.items():
-                f.metti_dominio(reg, d)
+            for reg, (d, porta) in self._dom_reg.items():
+                f.metti_dominio(reg, d, abil.get(porta))
             for m, lst in self._dom_memw.items():
-                f.dom_memw[m] = [(d, None) for d in lst]
-                for d in lst:
-                    f._controlla_dominio(d, None)
+                f.dom_memw[m] = [(d, abil.get(porta)) for d, porta in lst]
+                for d, porta in lst:
+                    f._controlla_dominio(d, abil.get(porta))
             f.controlla()
         except fnx2.ErroreFnx2 as e:
             raise ErroreConversione(str(e))
@@ -329,12 +376,12 @@ def _forme_negedge(file_v, top, definizioni):
     return FN.forme_negedge(file_v, top, definizioni)
 
 
-def converti2_testo(testo_mlir, strada, clock, forme_negedge=None):
+def converti2_testo(testo_mlir, strada, clock, forme_negedge=None, cella_clock_gate=None):
     risultato = {}
 
     def lavoro():
         try:
-            c = Convertitore2(L.leggi(testo_mlir), strada, clock, forme_negedge)
+            c = Convertitore2(L.leggi(testo_mlir), strada, clock, forme_negedge, cella_clock_gate)
             risultato["fnx"] = c.converti()
             risultato["rapporto"] = c.rapporto
         except BaseException as e:  # passato al chiamante
@@ -361,6 +408,8 @@ def main(argv):
     p.add_argument("-o", required=True)
     p.add_argument("--salva-mlir")
     p.add_argument("--annotazioni")
+    p.add_argument("--cella-clock-gate", metavar="EICG_wrapper.v",
+                   help="D12: cella delle porte di clock con abilitazione (solo quella di rocket-chip, sha256 fisso)")
     a = p.parse_args(argv)
     if a.strada == "verilog" and not a.top:
         p.error("la strada verilog vuole --top")
@@ -376,7 +425,7 @@ def main(argv):
             testo, info = C.mlir_da_firrtl(a.file[0], a.annotazioni)
         if a.salva_mlir:
             open(a.salva_mlir, "w").write(testo)
-        fnx, rapporto = converti2_testo(testo, a.strada, clock, forme)
+        fnx, rapporto = converti2_testo(testo, a.strada, clock, forme, a.cella_clock_gate)
     except (ErroreConversione, ErroreFnx, fnx2.ErroreFnx2) as e:
         print(f"ERRORE: {e}", file=sys.stderr)
         return 2
