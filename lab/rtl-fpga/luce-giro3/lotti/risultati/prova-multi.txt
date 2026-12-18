@@ -1,0 +1,94 @@
+### N=1, 300000 cicli, 16 corsie
+FNX-IR: 1986 operazioni, 142 registri, 1 memorie
+/tmp/multi1/multi.fnx: 1986 operazioni, 2131 parole per corsia -> /tmp/multi1/modello.h
+banchi per 1 core in /tmp/multi1
+g++ lotti B=1: 2.101 s
+g++ lotti B=4: 1.609 s
+g++ lotti B=8: 1.648 s
+g++ lotti B=16: 3.859 s
+verilator+g++: 7.640 s
+make: Leaving directory '/tmp/multi1/vl'
+== Verilator (1 test, 1 thread)
+verilator impronta 4b8632d5f50d031b trap0 -1 testo0 ALTRO
+tempo 0.044 s, cicli 300000, core 1, cicli al secondo 6862196
+== lotti B=1, 16 corsie (1 thread)
+corsia 0 impronta 4b8632d5f50d031b trap0 -1 testo0 ALTRO
+corsia 15 impronta 4b8632d5f50d031b trap0 -1 testo0 ALTRO
+tempo 2.088 s, cicli 300000, corsie 16, B 1, core 1, cicli*corsie al secondo 2299078
+== lotti B=4, 16 corsie (1 thread)
+corsia 0 impronta 4b8632d5f50d031b trap0 -1 testo0 ALTRO
+corsia 15 impronta 4b8632d5f50d031b trap0 -1 testo0 ALTRO
+tempo 0.814 s, cicli 300000, corsie 16, B 4, core 1, cicli*corsie al secondo 5893221
+== lotti B=8, 16 corsie (1 thread)
+corsia 0 impronta 4b8632d5f50d031b trap0 -1 testo0 ALTRO
+corsia 15 impronta 4b8632d5f50d031b trap0 -1 testo0 ALTRO
+tempo 0.799 s, cicli 300000, corsie 16, B 8, core 1, cicli*corsie al secondo 6008761
+== lotti B=16, 16 corsie (1 thread)
+corsia 0 impronta 4b8632d5f50d031b trap0 -1 testo0 ALTRO
+corsia 15 impronta 4b8632d5f50d031b trap0 -1 testo0 ALTRO
+tempo 1.622 s, cicli 300000, corsie 16, B 16, core 1, cicli*corsie al secondo 2959556
+### N=2, 300000 cicli, 16 corsie
+FNX-IR: 3972 operazioni, 284 registri, 2 memorie
+/tmp/multi2/multi.fnx: 3972 operazioni, 4261 parole per corsia -> /tmp/multi2/modello.h
+banchi per 2 core in /tmp/multi2
+g++ lotti B=1: 3.535 s
+g++ lotti B=4: 2.623 s
+g++ lotti B=8: 2.566 s
+g++ lotti B=16: 7.558 s
+verilator+g++: 7.610 s
+make: Leaving directory '/tmp/multi2/vl'
+== Verilator (1 test, 1 thread)
+verilator impronta 797daa2105d9efb3 trap0 -1 testo0 ALTRO
+tempo 0.072 s, cicli 300000, core 2, cicli al secondo 4145074
+== lotti B=1, 16 corsie (1 thread)
+corsia 0 impronta 797daa2105d9efb3 trap0 -1 testo0 ALTRO
+corsia 15 impronta 797daa2105d9efb3 trap0 -1 testo0 ALTRO
+tempo 8.011 s, cicli 300000, corsie 16, B 1, core 2, cicli*corsie al secondo 599187
+== lotti B=4, 16 corsie (1 thread)
+corsia 0 impronta 797daa2105d9efb3 trap0 -1 testo0 ALTRO
+corsia 15 impronta 797daa2105d9efb3 trap0 -1 testo0 ALTRO
+tempo 2.628 s, cicli 300000, corsie 16, B 4, core 2, cicli*corsie al secondo 1826448
+== lotti B=8, 16 corsie (1 thread)
+corsia 0 impronta 797daa2105d9efb3 trap0 -1 testo0 ALTRO
+corsia 15 impronta 797daa2105d9efb3 trap0 -1 testo0 ALTRO
+tempo 1.713 s, cicli 300000, corsie 16, B 8, core 2, cicli*corsie al secondo 2802689
+== lotti B=16, 16 corsie (1 thread)
+corsia 0 impronta 797daa2105d9efb3 trap0 -1 testo0 ALTRO
+corsia 15 impronta 797daa2105d9efb3 trap0 -1 testo0 ALTRO
+tempo 3.450 s, cicli 300000, corsie 16, B 16, core 2, cicli*corsie al secondo 1391347
+### N=8, 300000 cicli, 16 corsie
+FNX-IR: 15888 operazioni, 1136 registri, 8 memorie
+/tmp/multi8/multi.fnx: 15888 operazioni, 17041 parole per corsia -> /tmp/multi8/modello.h
+banchi per 8 core in /tmp/multi8
+g++ lotti B=1: 31.711 s
+g++ lotti B=4: 14.183 s
+g++ lotti B=8: 15.177 s
+g++ lotti B=16: 55.282 s
+verilator+g++: 13.935 s
+make: Leaving directory '/tmp/multi8/vl'
+== Verilator (1 test, 1 thread)
+verilator impronta 197097f9a0034043 trap0 -1 testo0 ALTRO
+tempo 0.430 s, cicli 300000, core 8, cicli al secondo 698198
+== lotti B=1, 16 corsie (1 thread)
+corsia 0 impronta 197097f9a0034043 trap0 -1 testo0 ALTRO
+corsia 15 impronta 197097f9a0034043 trap0 -1 testo0 ALTRO
+tempo 39.088 s, cicli 300000, corsie 16, B 1, core 8, cicli*corsie al secondo 122800
+== lotti B=4, 16 corsie (1 thread)
+corsia 0 impronta 197097f9a0034043 trap0 -1 testo0 ALTRO
+corsia 15 impronta 197097f9a0034043 trap0 -1 testo0 ALTRO
+tempo 13.113 s, cicli 300000, corsie 16, B 4, core 8, cicli*corsie al secondo 366051
+== lotti B=8, 16 corsie (1 thread)
+corsia 0 impronta 197097f9a0034043 trap0 -1 testo0 ALTRO
+corsia 15 impronta 197097f9a0034043 trap0 -1 testo0 ALTRO
+tempo 8.562 s, cicli 300000, corsie 16, B 8, core 8, cicli*corsie al secondo 560606
+== lotti B=16, 16 corsie (1 thread)
+corsia 0 impronta 197097f9a0034043 trap0 -1 testo0 ALTRO
+corsia 15 impronta 197097f9a0034043 trap0 -1 testo0 ALTRO
+tempo 28.415 s, cicli 300000, corsie 16, B 16, core 8, cicli*corsie al secondo 168927
+### N=8, 700000 cicli (programma intero), controllo di correttezza
+verilator impronta 67ce1eb921834ee3 trap0 621533 testo0 ok
+tempo 0.920 s, cicli 700000, core 8, cicli al secondo 760791
+corsia 0 impronta 67ce1eb921834ee3 trap0 621533 testo0 ok
+corsia 1 impronta 67ce1eb921834ee3 trap0 621533 testo0 ok
+corsia 15 impronta 67ce1eb921834ee3 trap0 621533 testo0 ok
+tempo 20.580 s, cicli 700000, corsie 16, B 8, core 8, cicli*corsie al secondo 544214
