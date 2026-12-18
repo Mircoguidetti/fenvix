@@ -320,3 +320,11 @@ corse per giro, RIPORTATO dai revisori).
   di dominio nuovo `*` (ogni tick attivo), non tenuto a parte dentro Interprete2 (D8): così abbassa.py e
   Interprete2 non hanno una regola del tick 0 nascosta; il giudice indipendente della regola resta Verilator
   (copia 0). Contratto: `docs/rtl-fpga/contratti/FNX-IR-v2.md`.
+- T4/T7: 2×PicoRV32 si ferma nel confronto stretto su un bit che dipende da X (`A/alu_out_0_q`): usato il piano B
+  P1 di D9 (opzione `--maschera-p1` di `prova2.py`, solo per quel chip; gli altri chip senza maschera).
+- T5b: il file `EICG_wrapper.v` di rocket-chip non entra nel repo: i test lo scaricano al commit fissato e
+  controllano lo sha256 (è un file di terzi; il convertitore lo vuole byte per byte).
+- T7: la forma "maschera" delle abilitazioni costa uguale o più istruzioni della forma `eq` di D3: resta `eq`.
+- T10: il guscio di prova campiona un tick dopo il tempo 0 (`t_zero` = un tick base) perché al tempo 0 il suo
+  `always` non aspetta ancora (corsa del tempo 0 in Verilator `--timing`); la regola "valore, non ordine delle
+  righe" per la forma (h). Risultati in `RISULTATI-n5.md`.

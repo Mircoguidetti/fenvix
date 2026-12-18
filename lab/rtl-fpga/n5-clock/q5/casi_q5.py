@@ -1,0 +1,106 @@
+"""Generatore di casi a caso per il controllo Q5 rovesciato (T9, D7 del progetto N5).
+
+Ogni caso è un modulo `q(clk, a, y_o, r_o)` con registri di 1 bit scritti in blocchi `always @(posedge clk)` con `=`
+o `<=`, letti da altri blocchi, fili, `always @*`, funzioni e uscite in modo casuale. Per ogni caso: convertitore v0
+(converti.py); se accetta, interprete FNX-IR contro Verilator (banco e confronto di controesempi/, 10.000 cicli).
+Conta: accettati uguali, accettati DIVERSI (deve essere 0), fermati da Q5, fermati da altro.
+Uso (dopo source $FNX_STRUMENTI/ambiente.sh): python3 -I casi_q5.py [N] [SEME] [PARALLELI] [CONVERTITORE]
+(CONVERTITORE: un altro converti.py, per esempio una copia di prima della correzione, per vedere che i casi trovano
+il buco)
+"""
+import os
+import random
+import shutil
+import subprocess
+import sys
+import tempfile
+from multiprocessing import Pool
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+CONTRO = os.path.join(QUI, "..", "prova-divisore", "controesempi")
+CONV = os.path.join(QUI, "..", "..", "fase1", "fnxir", "converti.py")
+
+
+def genera(r):
+    n = r.randint(2, 4)
+    regs = [f"r{i}" for i in range(1, n + 1)]
+    righe = [f"  reg {', '.join(x + ' = 1' + chr(39) + 'b0' for x in regs)};"]
+    fonti = ["a"] + regs
+    lettori = []                     # nomi leggibili da altri blocchi (registri o fili, always @*, funzioni)
+    k = 0
+    if r.random() < 0.5:
+        w = r.choice(regs)
+        righe.append(f"  wire w0 = {w};")
+        lettori.append("w0")
+    if r.random() < 0.4:
+        righe.append("  reg t0;")
+        righe.append(f"  always @* t0 = {r.choice(regs)};")
+        lettori.append("t0")
+    if r.random() < 0.3:
+        righe.append(f"  function automatic logic f0(); f0 = {r.choice(regs)}; endfunction")
+        lettori.append("f0()")
+    # blocchi: ogni registro in un solo blocco
+    resto = regs[:]
+    r.shuffle(resto)
+    while resto:
+        quanti = r.randint(1, min(2, len(resto)))
+        mie, resto = resto[:quanti], resto[quanti:]
+        corpo = []
+        for x in mie:
+            op = r.choice(["=", "<="])
+            e1 = r.choice(fonti + lettori)
+            e2 = r.choice(fonti + lettori)
+            corpo.append(f"{x} {op} {e1} {r.choice(['^', '&', '|'])} {e2};")
+        righe.append(f"  always @(posedge clk) begin {' '.join(corpo)} end")
+        k += 1
+    righe.append(f"  assign y_o = {r.choice(regs + [x for x in lettori if not x.endswith('()')])};")
+    righe.append(f"  assign r_o = {r.choice(regs)};")
+    return "module q(input clk, input a, output y_o, output r_o);\n" + "\n".join(righe) + "\nendmodule\n"
+
+
+def un_caso(arg):
+    i, seme, conv = arg
+    r = random.Random(seme * 100003 + i)
+    testo = genera(r)
+    d = tempfile.mkdtemp(prefix="q5caso_")
+    try:
+        v = os.path.join(d, "q.v")
+        open(v, "w").write(testo)
+        c = subprocess.run([sys.executable, "-I", conv, "verilog", v, "--top", "q", "-o", os.path.join(d, "q.fnx")],
+                           capture_output=True, text=True)
+        if c.returncode != 0:
+            err = (c.stderr.strip().split("\n") or [""])[-1]
+            return i, ("fermato_q5" if "(Q5)" in err else "fermato_altro"), err[:200], testo
+        b = subprocess.run(["verilator", "--cc", "--exe", "--build", "-Wno-fatal", "-O1", "--prefix", "Vq",
+                            "--Mdir", os.path.join(d, "o"), v, os.path.join(CONTRO, "banco_q.cpp"), "-o", "banco"],
+                           capture_output=True, text=True)
+        if b.returncode != 0:
+            return i, "errore_verilator", b.stderr[-200:], testo
+        p = subprocess.run([sys.executable, "-I", os.path.join(CONTRO, "prova_q.py"), os.path.join(d, "o", "banco"),
+                            os.path.join(d, "q.fnx"), "1"], capture_output=True, text=True)
+        ultima = p.stdout.strip().split(" ")[-1]
+        if p.returncode != 0 or not ultima.isdigit():
+            return i, "errore_misura", (p.stderr or p.stdout)[-200:], testo
+        return i, ("accettato_uguale" if ultima == "0" else "accettato_DIVERSO"), ultima, testo
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def main(argv):
+    n = int(argv[0]) if argv else 100
+    seme = int(argv[1]) if len(argv) > 1 else 1
+    par = int(argv[2]) if len(argv) > 2 else 4
+    conv = os.path.abspath(argv[3]) if len(argv) > 3 else CONV
+    conti = {}
+    with Pool(par) as p:
+        for i, esito, info, testo in p.imap_unordered(un_caso, [(i, seme, conv) for i in range(n)]):
+            conti[esito] = conti.get(esito, 0) + 1
+            if esito not in ("accettato_uguale", "fermato_q5"):
+                print(f"caso {i}: {esito}: {info}\n{testo}")
+    print(f"convertitore {os.path.relpath(conv)}")
+    print(f"{n} casi (seme {seme}): " + ", ".join(f"{k} {v}" for k, v in sorted(conti.items())))
+    return 1 if conti.get("accettato_DIVERSO") or conti.get("errore_misura") or conti.get("errore_verilator") else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

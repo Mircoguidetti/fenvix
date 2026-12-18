@@ -85,7 +85,7 @@ def corsa_senza_pfrw(p, modo, seme, n_tick, reset=(), p_reset=0.05, iniziali=Non
         vl.chiudi()
 
 
-def corsa(p, modo, seme, n_tick, reset=(), p_reset=0.05, interp=None, iniziali=None):
+def corsa(p, modo, seme, n_tick, reset=(), p_reset=0.05, interp=None, iniziali=None, maschera_p1=False):
     """Una corsa; ritorna il dizionario dei risultati o solleva Differenza."""
     if interp is None:
         interp = nuovo_interprete(p, modo)
@@ -93,7 +93,8 @@ def corsa(p, modo, seme, n_tick, reset=(), p_reset=0.05, interp=None, iniziali=N
     vl1 = B2.ModelloVerilator2(p["so1"], p["top"], p["ingressi"], p["uscite"], p["clock_banco"], 1)
     banco = B2.BancoCasuale(p["ingressi"], seme, reset, p_reset, iniziali)
     try:
-        return B2.confronta2(interp, vl0, vl1, p["f2"], p["top"], banco, n_tick, p.get("strada", "verilog"))
+        return B2.confronta2(interp, vl0, vl1, p["f2"], p["top"], banco, n_tick, p.get("strada", "verilog"),
+                             maschera_p1=maschera_p1)
     finally:
         vl0.chiudi()
         vl1.chiudi()
@@ -108,6 +109,8 @@ def main(argv):
     a.add_argument("--semi", default="1,2,3")
     a.add_argument("--tick", type=int, default=2000)
     a.add_argument("--cartella")
+    a.add_argument("--maschera-p1", action="store_true",
+                   help="piano B di D9: bit che dipendono da X liberi sui registri senza reset asincrono e non in discesa")
     x = a.parse_args(argv)
     cartella = x.cartella or tempfile.mkdtemp(prefix="n5prova_")
     p = prepara([os.path.abspath(f) for f in x.file], x.top, x.clock, cartella)
@@ -117,11 +120,13 @@ def main(argv):
     for seme in [int(s) for s in x.semi.split(",")]:
         for modo in ("v2", "v0"):
             try:
-                r = corsa(p, modo, seme, x.tick, x.reset)
+                r = corsa(p, modo, seme, x.tick, x.reset, maschera_p1=x.maschera_p1)
                 print(f"  seme {seme} modo {modo}: 0 differenze in {r['tick_attivi']} tick attivi (fino al tick "
                       f"base {r['ultimo_tick_base']}), {r['registri_confrontati']} registri, "
-                      f"{r['memorie_confrontate']} memorie, hash {r['hash_finale']}; copia 1 diversa: "
-                      f"{r['copia1_diversa']}")
+                      f"{r['memorie_confrontate']} memorie, hash {r['hash_finale']}, stati diversi "
+                      f"{r['stati_diversi']}" + (f", maschera P1 su {len(r['maschera_p1'])} nomi, bit-tick liberi "
+                                                 f"{r['bit_tick_liberi_p1']}" if x.maschera_p1 else
+                                                 f"; copia 1 diversa: {r['copia1_diversa']}"))
             except B2.Differenza as e:
                 fermate += 1
                 print(f"  seme {seme} modo {modo}: DIFFERENZA: {e}")

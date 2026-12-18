@@ -1,0 +1,67 @@
+chip: ../fnxir2/chip/due.v; tick base = 10 unità di tempo; 3000 tick base per corsa
+== banco SystemVerilog (Verilator --binary --timing) + guscio di prova
+(a) ingressi e reset cambiati con `=` prima del fronte (istante senza fronti) [clock clka=2 clkb=6@1]
+    seme 1: 2000 tick attivi, 0 differenze
+    seme 2: 2000 tick attivi, 0 differenze
+    seme 3: 2000 tick attivi, 0 differenze
+(b) ingressi cambiati con `<=` sul fronte di clka [clock clka=2 clkb=6@1]
+    seme 1: 2000 tick attivi, 0 differenze
+    seme 2: 2000 tick attivi, 0 differenze
+    seme 3: 2000 tick attivi, 0 differenze
+(c) reset cambiati con `<=` sul fronte di clka (attivati e tolti insieme a un fronte usato) [clock clka=2 clkb=6@1]
+    seme 1: 2000 tick attivi, 0 differenze
+    seme 2: 2000 tick attivi, 0 differenze
+    seme 3: 2000 tick attivi, 0 differenze
+(c2) reset cambiati con `<=` sul fronte di clkb (dominio di b e c) [clock clka=2 clkb=6@1]
+    seme 1: 2000 tick attivi, 0 differenze
+    seme 2: 2000 tick attivi, 0 differenze
+    seme 3: 2000 tick attivi, 0 differenze
+(d) reset con un impulso fra due tick attivi [clock clka=2 clkb=6@1]
+    seme 1: guscio FERMATO (reset rst_n cambia più di una volta prima del tick attivo 15 (tempo 225): un impulso fra due tick attivi non esiste nel modello (D6)); senza la fermata: tick attivo 15 (tempo 230, fronti ['clka']): uscita yc: modello 0x40, chip 0xa8
+    seme 2: guscio FERMATO (reset rst_n cambia più di una volta prima del tick attivo 3 (tempo 45): un impulso fra due tick attivi non esiste nel modello (D6)); senza la fermata: tick attivo 3 (tempo 50, fronti ['clka']): uscita yc: modello 0x0, chip 0x3
+    seme 3: guscio FERMATO (reset rst_n cambia più di una volta prima del tick attivo 4 (tempo 65): un impulso fra due tick attivi non esiste nel modello (D6)); senza la fermata: tick attivo 4 (tempo 70, fronti ['clka']): uscita yc: modello 0x1, chip 0x2
+(e) fronti di clka e clkb dello stesso istante in due passi diversi (#0) [clock clka=2 clkb=6@1]
+    seme 1: 2000 tick attivi, 0 differenze
+    seme 2: 2000 tick attivi, 0 differenze
+    seme 3: 2000 tick attivi, 0 differenze
+(g) clkb fatto nel banco da clka con `<=` (diviso per 2) [clock clka=2 clkb=4@0]
+    seme 1: guscio FERMATO (tempo 10: due fronti dello stesso istante vedono valori diversi (un ingresso o un clock è cambiato con `=` o in un altro passo dello stesso istante)); senza la fermata: tick attivo 3 (tempo 70, fronti ['clka']): uscita yb: modello 0x77, chip 0x6a
+    seme 2: guscio FERMATO (tempo 10: due fronti dello stesso istante vedono valori diversi (un ingresso o un clock è cambiato con `=` o in un altro passo dello stesso istante)); senza la fermata: tick attivo 3 (tempo 70, fronti ['clka']): uscita yb: modello 0x47, chip 0x8e
+    seme 3: guscio FERMATO (tempo 10: due fronti dello stesso istante vedono valori diversi (un ingresso o un clock è cambiato con `=` o in un altro passo dello stesso istante)); senza la fermata: tick attivo 4 (tempo 90, fronti ['clka']): uscita yc: modello 0xb, chip 0x1c
+(g2) clkb fatto nel banco da clka con `=` (diviso per 2) [clock clka=2 clkb=4@0]
+    seme 1: 1500 tick attivi, 0 differenze
+    seme 2: 1500 tick attivi, 0 differenze
+    seme 3: 1500 tick attivi, 0 differenze
+(h) ingressi cambiati con `=` sul fronte di clka [clock clka=2 clkb=6@1]
+    seme 1: guscio FERMATO (tempo 10: x cambia nello stesso istante dei fronti e il guscio campiona già il valore nuovo (cambiato con `=` sul fronte: corsa con i blocchi del chip); senza la fermata: 0 differenze
+    seme 2: guscio FERMATO (tempo 10: x cambia nello stesso istante dei fronti e il guscio campiona già il valore nuovo (cambiato con `=` sul fronte: corsa con i blocchi del chip); senza la fermata: 0 differenze
+    seme 3: guscio FERMATO (tempo 10: x cambia nello stesso istante dei fronti e il guscio campiona già il valore nuovo (cambiato con `=` sul fronte: corsa con i blocchi del chip); senza la fermata: 0 differenze
+(k) forma (a) con --clock sbagliato (clkb=6@2, il banco ha fase 1): il guscio deve fermarsi [clock clka=2 clkb=6@2]
+    seme 1: guscio FERMATO (clock clkb va a 1 al tick base 1: fuori dal calendario --clock clkb=6@2); senza la fermata: il calendario stesso non torna: tick attivo 1: Interprete2 è al tick base 2, il guscio al tempo 20
+    seme 2: guscio FERMATO (clock clkb va a 1 al tick base 1: fuori dal calendario --clock clkb=6@2); senza la fermata: il calendario stesso non torna: tick attivo 1: Interprete2 è al tick base 2, il guscio al tempo 20
+    seme 3: guscio FERMATO (clock clkb va a 1 al tick base 1: fuori dal calendario --clock clkb=6@2); senza la fermata: il calendario stesso non torna: tick attivo 1: Interprete2 è al tick base 2, il guscio al tempo 20
+(i) monitor del banco che legge le uscite dopo #0 sul fronte di clka (forma (a) per gli ingressi) [clock clka=2 clkb=6@1]
+    seme 1: 2000 tick attivi, 0 differenze; monitor dopo #0: uscite del chip uguali a quelle di prima del fronte in 1500 su 1500; uscita scritta con `<=` letta col valore vecchio in 1500 su 1500
+    seme 2: 2000 tick attivi, 0 differenze; monitor dopo #0: uscite del chip uguali a quelle di prima del fronte in 1500 su 1500; uscita scritta con `<=` letta col valore vecchio in 1500 su 1500
+    seme 3: 2000 tick attivi, 0 differenze; monitor dopo #0: uscite del chip uguali a quelle di prima del fronte in 1500 su 1500; uscita scritta con `<=` letta col valore vecchio in 1500 su 1500
+== banco C++ (eval, come D9)
+(a) ingressi in un eval prima dei fronti (forma di D9)
+    seme 1: 0 differenze in 1500 tick attivi (stato)
+    seme 2: 0 differenze in 1500 tick attivi (stato)
+    seme 3: 0 differenze in 1500 tick attivi (stato)
+(e) fronti dello stesso tick in eval diversi
+    seme 1: DIFFERENZA al tick attivo 11 (tick base 16): c modello 35, chip 228
+    seme 2: DIFFERENZA al tick attivo 3 (tick base 4): c modello 245, chip 177
+    seme 3: DIFFERENZA al tick attivo 3 (tick base 4): c modello 61, chip 77
+(f) ingressi (non reset) cambiati nello stesso eval dei fronti
+    seme 1: 0 differenze in 1500 tick attivi (stato)
+    seme 2: 0 differenze in 1500 tick attivi (stato)
+    seme 3: 0 differenze in 1500 tick attivi (stato)
+(c) reset cambiati nello stesso eval dei fronti
+    seme 1: DIFFERENZA al tick attivo 6 (tick base 8): d modello 44, chip 226
+    seme 2: DIFFERENZA al tick attivo 44 (tick base 66): d modello 165, chip 134
+    seme 3: DIFFERENZA al tick attivo 98 (tick base 146): d modello 136, chip 2
+(d) impulso di reset a un tick base non attivo
+    seme 1: DIFFERENZA al tick attivo 4 (tick base 6): d modello 102, chip 37
+    seme 2: DIFFERENZA al tick attivo 8 (tick base 12): d modello 188, chip 163
+    seme 3: DIFFERENZA al tick attivo 71 (tick base 106): d modello 59, chip 10

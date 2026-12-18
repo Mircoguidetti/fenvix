@@ -1,0 +1,43 @@
+caso 6: accettato_DIVERSO: 2926
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0, r4 = 1'b0;
+  wire w0 = r4;
+  always @(posedge clk) begin r3 <= r3 | r3; end
+  always @(posedge clk) begin r1 = r2 & r2; r2 <= w0 ^ a; end
+  always @(posedge clk) begin r4 = r2 & a; end
+  assign y_o = r1;
+  assign r_o = r3;
+endmodule
+
+caso 79: accettato_DIVERSO: 604
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0, r4 = 1'b0;
+  wire w0 = r4;
+  always @(posedge clk) begin r4 = r3 | a; r1 <= w0 & r4; end
+  always @(posedge clk) begin r2 = w0 ^ r1; r3 <= r2 ^ a; end
+  assign y_o = r4;
+  assign r_o = r4;
+endmodule
+
+caso 94: accettato_DIVERSO: 4909
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0;
+  wire w0 = r3;
+  always @(posedge clk) begin r3 = r1 ^ a; r2 <= w0 & r1; end
+  always @(posedge clk) begin r1 <= r2 ^ w0; end
+  assign y_o = r1;
+  assign r_o = r1;
+endmodule
+
+caso 188: accettato_DIVERSO: 2583
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0;
+  function automatic logic f0(); f0 = r3; endfunction
+  always @(posedge clk) begin r1 = f0() & f0(); r3 = r2 & a; end
+  always @(posedge clk) begin r2 <= a ^ f0(); end
+  assign y_o = r3;
+  assign r_o = r1;
+endmodule
+
+convertitore: copia di fase1/fnxir/converti.py di prima della correzione (commit 88e5282e)
+300 casi (seme 1): accettato_DIVERSO 4, accettato_uguale 145, fermato_q5 151
