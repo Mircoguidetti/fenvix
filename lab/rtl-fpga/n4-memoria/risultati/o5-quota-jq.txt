@@ -1,0 +1,6 @@
+# /tmp/n4/c64/rocket.ist.json, blocco ^ldut/tile_prci_domain(_[0-9]+)?/
+operazioni: 1470854, nelle copie: 1390272
+operazioni per copia (valori diversi): [21723], copie: 64
+# /tmp/n4/gem/serie.ist.json, blocco /mesh/mesh/mesh_[0-9]+_[0-9]+(/|$)
+operazioni: 123145, nelle copie: 29440
+operazioni per copia (valori diversi): [115], copie: 256

@@ -1,0 +1,13 @@
+# O7 secondo modo, stessa fonte; comando: bash memorie_verilog.sh $V
+# /tmp/ext/parendi-paperspace-demo/workloads/src/rocket/BigRocket10x10CoreMeshConfig
+1. banco di prova:
+   SIZE 16384 x 8 bit x 8 corsie = 1048576 bit = 128 KiB, parole da 16 bit 65536 = 4.00 URAM; indirizzo [16:3]
+2. memorie *_ext (parti sommate), le 5 più grandi in parole da 16 bit:
+   parole larghezza profondità modulo: 8192 64 2048 cc_banks_0_ext
+   parole larghezza profondità modulo: 8192 256 512 data_arrays_0_ext
+   parole larghezza profondità modulo: 6656 832 128 cc_dir_ext
+   parole larghezza profondità modulo: 4096 128 512 data_arrays_0_0_ext
+   parole larghezza profondità modulo: 384 88 64 tag_array_ext
+3. array nei moduli *_combMem e simili, il più grande (parole da 16 bit):
+   200 parole:   reg [72:0] Memory[0:39];	// @[ListBuffer.scala:51:18]
+4. istanze di TilePRCIDomain (un core Rocket ciascuna): 97

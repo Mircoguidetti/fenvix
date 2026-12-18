@@ -1,0 +1,2 @@
+# compila_e_misura.py /tmp/n4/c64/rocket.fnx --F 8 --k 256
+sha256 FNX-IR 8c776d27000c6f7c; F 8; NX x NY 16 x 16; VCPL 2927; W per core (parole) 32768; core con programma 2048; memorie 945; operazioni FNX-IR 1470854; 1546 s

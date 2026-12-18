@@ -1,0 +1,57 @@
+# comando: conti_n4.awk con BR 4 e 2, stessi s e G di o8-o5-conti.txt (secondo modo)
+1 core su 2 con 2 URAM: dati per FPGA 256, insieme 10 basta, al_posto 72 basta, core per FPGA 400/480
+1 core su 4 con 2 URAM: dati per FPGA 128, insieme 10 basta, al_posto 72 basta, core per FPGA 420/504
+1 core su 8 con 2 URAM: dati per FPGA 64, insieme 10 basta, al_posto 72 NON basta, core per FPGA 420/504
+FPGA 0: core 256, URAM dati oggi 512, al_posto 66, insieme 10, una_a_testa 116
+FPGA 1: core 256, URAM dati oggi 512, al_posto 60, insieme 9, una_a_testa 104
+FPGA 2: core 256, URAM dati oggi 512, al_posto 63, insieme 9, una_a_testa 104
+FPGA 3: core 256, URAM dati oggi 512, al_posto 72, insieme 10, una_a_testa 126
+FPGA 4: core 256, URAM dati oggi 512, al_posto 66, insieme 10, una_a_testa 117
+FPGA 5: core 256, URAM dati oggi 512, al_posto 61, insieme 9, una_a_testa 104
+FPGA 6: core 256, URAM dati oggi 512, al_posto 68, insieme 10, una_a_testa 163
+FPGA 7: core 256, URAM dati oggi 512, al_posto 68, insieme 9, una_a_testa 112
+core per FPGA (800/960 URAM, 4 BRAM per core: 420/504): oggi 266/320, al_posto 420/504, insieme 420/504, una_a_testa 420/504
+programma condiviso s 0.9452 G 2: 0.5274 URAM per core, URAM di programma 2048 -> 1080; core per FPGA oggi 316/379, al_posto 420/504, insieme 420/504
+programma condiviso s 0.9452 G 4: 0.2911 URAM per core, URAM di programma 2048 -> 596; core per FPGA oggi 349/419, al_posto 420/504, insieme 420/504
+programma condiviso s 0.9452 G 8: 0.1729 URAM per core, URAM di programma 2048 -> 354; core per FPGA oggi 368/441, al_posto 420/504, insieme 420/504
+programma condiviso s 0.9583 G 2: 0.5209 URAM per core, URAM di programma 2048 -> 1067; core per FPGA oggi 317/380, al_posto 420/504, insieme 420/504
+programma condiviso s 0.9583 G 4: 0.2813 URAM per core, URAM di programma 2048 -> 576; core per FPGA oggi 350/420, al_posto 420/504, insieme 420/504
+programma condiviso s 0.9583 G 8: 0.1615 URAM per core, URAM di programma 2048 -> 331; core per FPGA oggi 370/444, al_posto 420/504, insieme 420/504
+
+FPGA 0: core 80, URAM dati oggi 160, al_posto 69, insieme 14, una_a_testa 166
+core per FPGA (800/960 URAM, 4 BRAM per core: 420/504): oggi 266/320, al_posto 420/504, insieme 420/504, una_a_testa 260/312
+1 core su 2 con 2 URAM: dati per FPGA 80, insieme 14 basta, al_posto 69 basta, core per FPGA 400/480
+1 core su 4 con 2 URAM: dati per FPGA 40, insieme 14 basta, al_posto 69 NON basta, core per FPGA 420/504
+1 core su 8 con 2 URAM: dati per FPGA 20, insieme 14 basta, al_posto 69 NON basta, core per FPGA 420/504
+programma condiviso s 0.2391 G 16: 0.7758 URAM per core, URAM di programma 80 -> 62; core per FPGA oggi 288/345, al_posto 420/504, insieme 420/504
+programma condiviso s 0.3851 G 16: 0.6390 URAM per core, URAM di programma 80 -> 51; core per FPGA oggi 303/363, al_posto 420/504, insieme 420/504
+programma condiviso s 0.4760 G 16: 0.5537 URAM per core, URAM di programma 80 -> 44; core per FPGA oggi 313/375, al_posto 420/504, insieme 420/504
+
+1 core su 2 con 2 URAM: dati per FPGA 256, insieme 10 basta, al_posto 72 basta, core per FPGA 400/480
+1 core su 4 con 2 URAM: dati per FPGA 128, insieme 10 basta, al_posto 72 basta, core per FPGA 533/640
+1 core su 8 con 2 URAM: dati per FPGA 64, insieme 10 basta, al_posto 72 NON basta, core per FPGA 640/768
+FPGA 0: core 256, URAM dati oggi 512, al_posto 66, insieme 10, una_a_testa 116
+FPGA 1: core 256, URAM dati oggi 512, al_posto 60, insieme 9, una_a_testa 104
+FPGA 2: core 256, URAM dati oggi 512, al_posto 63, insieme 9, una_a_testa 104
+FPGA 3: core 256, URAM dati oggi 512, al_posto 72, insieme 10, una_a_testa 126
+FPGA 4: core 256, URAM dati oggi 512, al_posto 66, insieme 10, una_a_testa 117
+FPGA 5: core 256, URAM dati oggi 512, al_posto 61, insieme 9, una_a_testa 104
+FPGA 6: core 256, URAM dati oggi 512, al_posto 68, insieme 10, una_a_testa 163
+FPGA 7: core 256, URAM dati oggi 512, al_posto 68, insieme 9, una_a_testa 112
+core per FPGA (800/960 URAM, 2 BRAM per core: 840/1008): oggi 266/320, al_posto 624/749, insieme 769/923, una_a_testa 488/586
+programma condiviso s 0.9452 G 2: 0.5274 URAM per core, URAM di programma 2048 -> 1080; core per FPGA oggi 316/379, al_posto 840/1008, insieme 840/1008
+programma condiviso s 0.9452 G 4: 0.2911 URAM per core, URAM di programma 2048 -> 596; core per FPGA oggi 349/419, al_posto 840/1008, insieme 840/1008
+programma condiviso s 0.9452 G 8: 0.1729 URAM per core, URAM di programma 2048 -> 354; core per FPGA oggi 368/441, al_posto 840/1008, insieme 840/1008
+programma condiviso s 0.9583 G 2: 0.5209 URAM per core, URAM di programma 2048 -> 1067; core per FPGA oggi 317/380, al_posto 840/1008, insieme 840/1008
+programma condiviso s 0.9583 G 4: 0.2813 URAM per core, URAM di programma 2048 -> 576; core per FPGA oggi 350/420, al_posto 840/1008, insieme 840/1008
+programma condiviso s 0.9583 G 8: 0.1615 URAM per core, URAM di programma 2048 -> 331; core per FPGA oggi 370/444, al_posto 840/1008, insieme 840/1008
+
+FPGA 0: core 80, URAM dati oggi 160, al_posto 69, insieme 14, una_a_testa 166
+core per FPGA (800/960 URAM, 2 BRAM per core: 840/1008): oggi 266/320, al_posto 429/515, insieme 680/817, una_a_testa 260/312
+1 core su 2 con 2 URAM: dati per FPGA 80, insieme 14 basta, al_posto 69 basta, core per FPGA 400/480
+1 core su 4 con 2 URAM: dati per FPGA 40, insieme 14 basta, al_posto 69 NON basta, core per FPGA 533/640
+1 core su 8 con 2 URAM: dati per FPGA 20, insieme 14 basta, al_posto 69 NON basta, core per FPGA 640/768
+programma condiviso s 0.2391 G 16: 0.7758 URAM per core, URAM di programma 80 -> 62; core per FPGA oggi 288/345, al_posto 488/585, insieme 840/1008
+programma condiviso s 0.3851 G 16: 0.6390 URAM per core, URAM di programma 80 -> 51; core per FPGA oggi 303/363, al_posto 532/639, insieme 840/1008
+programma condiviso s 0.4760 G 16: 0.5537 URAM per core, URAM di programma 80 -> 44; core per FPGA oggi 313/375, al_posto 564/677, insieme 840/1008
+
