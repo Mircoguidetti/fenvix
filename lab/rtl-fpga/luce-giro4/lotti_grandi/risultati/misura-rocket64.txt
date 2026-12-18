@@ -1,0 +1,6 @@
+# Rocket a 64 core (FnxRocketTop, rocket64.fnx sha cc58e734): 5 corse alternate, taskset -c 2; Verilator 1500 cicli (+8 di reset), lotti 1000 cicli (+11) con 16 corsie. MISURATO 18/12/2026.
+corsa 1 verilator 612 lotti_b4 670 rapporto_b4 1.095 lotti_b8 1462 rapporto_b8 2.389
+corsa 2 verilator 669 lotti_b4 777 rapporto_b4 1.161 lotti_b8 1207 rapporto_b8 1.804
+corsa 3 verilator 679 lotti_b4 786 rapporto_b4 1.158 lotti_b8 1519 rapporto_b8 2.237
+corsa 4 verilator 677 lotti_b4 802 rapporto_b4 1.185 lotti_b8 1435 rapporto_b8 2.120
+corsa 5 verilator 690 lotti_b4 835 rapporto_b4 1.210 lotti_b8 1586 rapporto_b8 2.299

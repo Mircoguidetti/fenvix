@@ -1,0 +1,112 @@
+{
+ "chip": "/tmp/br1/dt.fnx",
+ "sha": "7063d8547a2fc822",
+ "F": 1,
+ "k": 64,
+ "L": 14,
+ "Lf": 2,
+ "nf": 8,
+ "salto": 2,
+ "vcpl": 1970,
+ "fpga": [
+  {
+   "vcpl": 1970,
+   "nodi": 54513,
+   "limite_oggi": 1425,
+   "migliore": {
+    "veloci": 745,
+    "cammino": 970,
+    "carico": 971,
+    "corsia": 135,
+    "limite": 971
+   },
+   "guadagno_limite": 1.468,
+   "passi": [
+    {
+     "veloci": 0,
+     "cammino": 1425,
+     "carico": 954,
+     "corsia": 0,
+     "limite": 1425
+    },
+    {
+     "veloci": 84,
+     "cammino": 1340,
+     "carico": 954,
+     "corsia": 17,
+     "limite": 1340
+    },
+    {
+     "veloci": 167,
+     "cammino": 1216,
+     "carico": 965,
+     "corsia": 32,
+     "limite": 1216
+    },
+    {
+     "veloci": 244,
+     "cammino": 1170,
+     "carico": 965,
+     "corsia": 46,
+     "limite": 1170
+    },
+    {
+     "veloci": 318,
+     "cammino": 1150,
+     "carico": 965,
+     "corsia": 61,
+     "limite": 1150
+    },
+    {
+     "veloci": 382,
+     "cammino": 1076,
+     "carico": 972,
+     "corsia": 73,
+     "limite": 1076
+    },
+    {
+     "veloci": 452,
+     "cammino": 1044,
+     "carico": 972,
+     "corsia": 85,
+     "limite": 1044
+    },
+    {
+     "veloci": 520,
+     "cammino": 1022,
+     "carico": 972,
+     "corsia": 97,
+     "limite": 1022
+    },
+    {
+     "veloci": 572,
+     "cammino": 990,
+     "carico": 969,
+     "corsia": 106,
+     "limite": 990
+    },
+    {
+     "veloci": 635,
+     "cammino": 987,
+     "carico": 969,
+     "corsia": 117,
+     "limite": 987
+    },
+    {
+     "veloci": 697,
+     "cammino": 980,
+     "carico": 971,
+     "corsia": 128,
+     "limite": 980
+    },
+    {
+     "veloci": 745,
+     "cammino": 970,
+     "carico": 971,
+     "corsia": 135,
+     "limite": 971
+    }
+   ]
+  }
+ ]
+}

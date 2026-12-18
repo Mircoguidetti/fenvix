@@ -1,0 +1,133 @@
+{
+ "chip": "/tmp/br1/dt.fnx",
+ "sha": "7063d8547a2fc822",
+ "F": 1,
+ "k": 64,
+ "L": 14,
+ "Lf": 4,
+ "nf": 8,
+ "salto": 4,
+ "vcpl": 1970,
+ "fpga": [
+  {
+   "vcpl": 1970,
+   "nodi": 54513,
+   "limite_oggi": 1425,
+   "migliore": {
+    "veloci": 884,
+    "cammino": 942,
+    "carico": 962,
+    "corsia": 160,
+    "limite": 962
+   },
+   "guadagno_limite": 1.481,
+   "passi": [
+    {
+     "veloci": 0,
+     "cammino": 1425,
+     "carico": 954,
+     "corsia": 0,
+     "limite": 1425
+    },
+    {
+     "veloci": 84,
+     "cammino": 1340,
+     "carico": 954,
+     "corsia": 19,
+     "limite": 1340
+    },
+    {
+     "veloci": 167,
+     "cammino": 1216,
+     "carico": 965,
+     "corsia": 34,
+     "limite": 1216
+    },
+    {
+     "veloci": 244,
+     "cammino": 1170,
+     "carico": 965,
+     "corsia": 48,
+     "limite": 1170
+    },
+    {
+     "veloci": 318,
+     "cammino": 1153,
+     "carico": 965,
+     "corsia": 63,
+     "limite": 1153
+    },
+    {
+     "veloci": 378,
+     "cammino": 1078,
+     "carico": 969,
+     "corsia": 74,
+     "limite": 1078
+    },
+    {
+     "veloci": 419,
+     "cammino": 1077,
+     "carico": 969,
+     "corsia": 81,
+     "limite": 1077
+    },
+    {
+     "veloci": 475,
+     "cammino": 1076,
+     "carico": 969,
+     "corsia": 90,
+     "limite": 1076
+    },
+    {
+     "veloci": 545,
+     "cammino": 1044,
+     "carico": 969,
+     "corsia": 103,
+     "limite": 1044
+    },
+    {
+     "veloci": 613,
+     "cammino": 1019,
+     "carico": 969,
+     "corsia": 115,
+     "limite": 1019
+    },
+    {
+     "veloci": 661,
+     "cammino": 990,
+     "carico": 964,
+     "corsia": 122,
+     "limite": 990
+    },
+    {
+     "veloci": 724,
+     "cammino": 987,
+     "carico": 964,
+     "corsia": 133,
+     "limite": 987
+    },
+    {
+     "veloci": 786,
+     "cammino": 978,
+     "carico": 966,
+     "corsia": 144,
+     "limite": 978
+    },
+    {
+     "veloci": 850,
+     "cammino": 967,
+     "carico": 966,
+     "corsia": 155,
+     "limite": 967
+    },
+    {
+     "veloci": 884,
+     "cammino": 942,
+     "carico": 962,
+     "corsia": 160,
+     "limite": 962
+    }
+   ]
+  }
+ ]
+}

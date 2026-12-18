@@ -1,0 +1,197 @@
+# Luce, giro 4: la velocità di UN test, con prototipi misurati (18/12/2026)
+
+Richiesta: Mirco, 18/12 12:52 UTC ("Sì... iniziamo sull'idea 2"): quarto giro sulla velocità del singolo test su chip
+grandi, con lo stesso metodo del giro 3 (idee, controllo "già fatta?", prototipi a 0 €, si chiude quello che non
+regge). Poi, 13:35 UTC ("dai il sì anche per la 1"): ripetere l'idea 1 del giro 3 (lotti SIMD) su Rocket a 64 core e
+Gemmini con i file salvati in `lab/rtl-fpga/n4-memoria/generati/`. Costo: 0 €. Nessun file del motore, del
+compilatore, dell'interprete o di altre fasi cambiato: tutto è in `lab/rtl-fpga/luce-giro4/` e li usa da fuori.
+
+**Cosa vendiamo e a chi** (`PIANO-v4.md`): ore di simulazione RTL più veloci di Verilator, dentro la CI, a startup di
+chip che usano Verilator. Qui non ci sono numeri di mercato.
+
+Etichette: MISURATO (oggi, da noi), STIMATO (calcolo o modello nostro), RIPORTATO (fonte terza o altro file del repo),
+DICHIARATO (venditore).
+
+## Cosa ha verificato / cosa NON ha verificato
+
+- **MISURATO:** VCPL del compilatore della fase 2 (usato da fuori) con latenza L da 14 a 1 su 8 e 16 PicoRV32 e su un
+  Rocket a 1 core preso dal Verilog pubblicato da Parendi; il grafo vero del calendario di ogni compilazione; i lotti
+  del Rocket a 64 core e di Gemmini 16×16 uguali all'interprete della fase 1 su tutti i registri (Rocket: 79.468
+  parole dopo 111 e 311 cicli, due corsie con reset diversi; Gemmini: 13.188 parole dopo 311 cicli); 80 prove casuali
+  del generatore nuovo contro l'interprete; tempi di compilazione e velocità (sezione 5).
+- **STIMATO:** il guadagno della corsia veloce (modello sul grafo vero, non un calendario costruito); le frequenze.
+- **NON verificato:** che un core con inoltro (latenza 2-4) giri alla stessa frequenza dei core a 14 stadi sulla
+  VU47P di F2 (lo dice solo la sintesi, fase 3); il calendario vero con la corsia (serve un calendario nuovo); la
+  corsia sul Rocket a 64 core su 8 FPGA (non entra in memoria qui, §4); i lotti su un server da 192 core (§5).
+
+## 1. Cosa limita oggi la velocità di un test
+
+Sui chip che stanno in una FPGA il ciclo simulato è fermato dalla **catena di istruzioni dipendenti**, non dal lavoro:
+ogni istruzione aspetta L = 14 cicli il risultato della precedente (contratto `contratti/ISA.md` r. 41, come Manticore).
+Dati già nel repo (`fase2/risultati/limite-calendario.txt`, MISURATO): Rocket grande a k 256, cammino 1.335 contro
+carico 273; Rocket piccolo a k 64, cammino 1.164 contro carico 342. Con più core il lavoro per core scende, la
+catena no: il VCPL resta fermo. Manticore non dice perché ha scelto 14 stadi senza inoltro: dice solo che toglie
+"interlocks and scoreboards" e che il compilatore mette le attese (RIPORTATO, [arXiv 2301.09413](https://arxiv.org/pdf/2301.09413)).
+
+## 2. Idee e controllo "già fatta da qualcuno?"
+
+| Idea | Già fatta? | Esito |
+| --- | --- | --- |
+| Ibrido: chip fermo sintetizzato sulla FPGA, parte cambiata sui nostri processori (era P2 di Fable, `verifica-fable/verdetto-fable.md` r. 58, mai misurata) | **Sì.** Brevetto Synopsys US11853668B1 (priorità 24/09/2018, attivo fino al 2041): parte del progetto su "overlay" (CGRA) e parte direttamente sulla FPGA, collegate, con lo scambio quando la sintesi finisce (RIPORTATO, [Google Patents](https://patents.google.com/patent/US11853668)). Anche Cascade (VMware, ASPLOS 2019) fa partire il codice in software e lo sposta in hardware | **Scartata**: già fatta e brevettata |
+| E1. Latenza più corta in tutti i core (inoltro) | Idea di progetto comune (i core RISC-V lo fanno, Lotus usa core a 4 stadi con inoltro) | Misurata (§3): utile, ma è un parametro, non una luce |
+| E2. **Corsia veloce**: pochi core con inoltro (latenza 2-4) solo per le istruzioni della catena critica, tutti gli altri core restano a 14 stadi e alla frequenza alta | Non trovata: Manticore, Parendi, Lotus, ASH, RAMP (DATE 2026), Illinium hanno tutti core uguali (RIPORTATO: [Lotus](https://people.csail.mit.edu/sanchez/papers/2026.lotus.isca.pdf) mette "core specializzati piccoli" solo nel lavoro futuro; [ASH](https://people.csail.mit.edu/emer/media/papers/2023.10.micro.ash.pdf) 256 core uguali; [RAMP/CCSS](https://arxiv.org/html/2507.08406v1) core LUT uguali, ASIC simulato; [Illinium](https://courses.grainger.illinois.edu/ece427/fa2026/proposals/illinium.pdf) core uguali). Ricerca su 6 lavori, non su tutta la letteratura | Misurata sul grafo vero (§4) |
+| Idea 1 del giro 3 (lotti SIMD) sui chip grandi | Già controllata nel giro 3 (`luce-giro3/RISULTATO.md` §2) | Rifatta su Rocket 64 e Gemmini (§5) |
+
+## 3. E1: latenza più corta in tutti i core (MISURATO, compilatore vero)
+
+I Rocket vengono dal Verilog pubblicato con Parendi (repository `epfl-vlsc/parendi-paperspace-demo`, commit 46cb8a7,
+come `n4-memoria/esegui.sh`), convertito senza Maven da `luce-giro4/rocket/prepara_rocket.sh`: involucro con un
+clock e un reset, `plusarg_reader` sostituito, convertitore v0 usato da fuori con meno memoria e due passi standard di
+CIRCT in più (`converti_leggero.py`). **Approssimazione dichiarata:** i 3 file con reset asincrono preso da logica
+(celle AsyncResetReg) diventano a reset sincrono (il convertitore li rifiuta); per il calendario cambia un MUX per
+registro in quelle celle. Questi FNX-IR servono solo a misurare il calendario: non sono simulati. Nella sigla di
+Parendi "3×3" vuol dire 3 × 3 − 3 = 6 core (`n4-memoria/N4-MEMORIA.md`).
+
+Programma `lab/rtl-fpga/luce-giro4/latenza/sweep_L.py` (compila con L dato e calcola i limiti con le funzioni di
+`fase2/analisi/limite_calendario.py`); uscite in `latenza/risultati/`; tabella in `risultati/tabelle.txt` (da
+`tabelle.py`). VCPL migliore fra i k provati:
+
+| Chip | L 14 | L 7 | L 4 | L 2 | L 14 / L 4 |
+| --- | --- | --- | --- | --- | --- |
+| 8 PicoRV32 | 627 | 386 | 294 | 264 | 2,13 |
+| 16 PicoRV32 | 659 | 407 | 310 | 305 | 2,13 |
+| Rocket piccolo a 1 core (Parendi) | 1.656 | 995 | 796 | 673 | 2,08 |
+| Rocket grande a 1 core (Parendi) | 1.626 | 1.070 | 923 | 844 | 1,76 |
+| Rocket grande a 6 core (Parendi, rete 3×3) | 3.889 | - | 1.923 | - | 2,02 (solo k 256) |
+
+**Ma la velocità è f / VCPL**, e un core con meno stadi gira più piano. Manticore fa 475 MHz con 14 stadi
+(RIPORTATO); il piano conta 250 MHz. Se un core con L 4 arriva a 250 MHz e uno con L 14 a 475 MHz, il guadagno netto
+sul Rocket piccolo a 1 core è (250 / 796) / (475 / 1.656) = 1,09 (STIMATO). Quindi E1 conviene solo se il core a 14 stadi non
+arriva sopra 250 MHz su F2: è un dato per la fase 3, non una luce.
+
+## 4. E2: corsia veloce (STIMATO dal modello, sul grafo MISURATO)
+
+Programma `lab/rtl-fpga/luce-giro4/corsia/corsia.py`: compila il chip (L 14), prende il grafo del calendario di ogni
+FPGA, e a passi mette nella corsia i nodi di calcolo del cammino più lungo. Conta: latenza Lf per i nodi veloci;
+`salto` cicli in più su ogni arco fra un nodo normale e uno veloce; un invio (un posto di emissione) per ogni valore che
+passa fra le due parti; 8 core veloci (nf). Il limite del VCPL è il massimo fra cammino, carico dei core normali e
+carico della corsia. Il calendario vero di oggi sta fra 1,00 e 1,13 sopra il suo limite (`limite-calendario.txt`;
+1.656 / 1.471 sul Rocket piccolo a 1 core).
+
+| Chip, k | Lf, salto | limite oggi | limite con la corsia | guadagno sul limite |
+| --- | --- | --- | --- | --- |
+| Rocket piccolo a 1 core, k 64 | 2, 2 | 1.471 | 590 | 2,49 |
+| Rocket piccolo a 1 core, k 64 | 2, 4 | 1.471 | 591 | 2,49 |
+| Rocket piccolo a 1 core, k 64 | 4, 2 | 1.471 | 677 | 2,17 |
+| Rocket piccolo a 1 core, k 64 | 4, 4 | 1.471 | 733 | 2,01 |
+| Rocket piccolo a 1 core, k 64 | 2, 8 | 1.471 | 675 | 2,18 |
+| Rocket grande a 1 core, k 128 | 2, 2 | 1.533 | 601 | 2,55 |
+| Rocket grande a 1 core, k 128 | 4, 4 | 1.533 | 831 | 1,84 |
+| Rocket grande a 1 core, k 64 | 2, 2 | 1.425 | 971 | 1,47 (comanda il carico) |
+| **Rocket grande a 6 core, k 256** | 2, 2 | 3.871 | 1.645 | **2,35** |
+| Rocket grande a 6 core, k 256 | 4, 4 | 3.871 | 2.197 | 1,76 |
+| PicoRV32, k 16 | 2, 2 | 654 | 292 | 2,24 |
+| 16 PicoRV32, k 128 | 2, 2 | 654 | 380 | 1,72 |
+| 16 PicoRV32, k 128 | 4, 4 | 654 | 395 | 1,66 |
+| PicoRV32, k 4 | 2, 2 | 558 | 558 | 1,00 (lì comanda il carico) |
+
+Con la corsia **i core normali restano a 14 stadi e alla frequenza alta**: il guadagno non si paga in frequenza come
+in E1, purché i core veloci tengano la stessa frequenza (NON verificato, vedi sotto). Guadagno STIMATO: 2,0-2,6× con
+Lf 2, 1,8-2,2× con Lf 4, sui Rocket da 1 e 6 core che stanno in una FPGA; poi comanda il carico o la rete. Il chip
+più grande (6 core) ha il cammino più lungo (3.871 contro 1.533) perché la catena attraversa più core sulla rete: lì
+la corsia rende ancora 2,35× (Lf 2).
+
+**Punti aperti, ognuno con la sua prova:**
+1. *Frequenza del core veloce.* VexRiscv con inoltro fa 224 MHz su Artix-7, il modello più lento (RIPORTATO,
+   [README](https://github.com/SpinalHDL/VexRiscv)); la VU47P è UltraScale+, più veloce, ma il numero a 475 MHz non c'è.
+   Prova: sintesi del core veloce a 16 bit nella fase 3. Piano B: corsia a 250 MHz con Lf 2 e tutto il motore a
+   250 MHz (il piano di oggi), che dà comunque i numeri della tabella.
+2. *Calendario vero.* Il modello conta un limite, non costruisce il calendario. Prova: un calendario con latenza per
+   core, in un file separato che usa il compilatore da fuori (stesso metodo di `misura_catena.py` del giro 3).
+3. *Chip su 8 FPGA.* Il Rocket a 64 core su 8 FPGA non entra nella memoria di questa macchina: la compilazione con
+   il grafo è stata fermata dal sistema a 6,6 GB (MISURATO, 18/12, `dmesg`). Lì il ciclo dipende anche dallo scambio
+   fra FPGA. Soluzione: `corsia.py` ora analizza ogni FPGA subito e non tiene i grafi; se non basta, la stessa misura
+   va su una macchina più grande (spesa: chiede il sì di Mirco).
+
+## 5. Idea 1 (lotti SIMD) su Rocket a 64 core e Gemmini 16×16: **sul Rocket a 64 core batte Verilator**
+
+File: `n4-memoria/generati/` (non modificati), decompressi in `/tmp/gen`, `sha256sum -c` giusto. FNX-IR del Rocket a
+64 core dal FIRRTL con il convertitore del repo: sha `cc58e734…`, lo stesso della fase 2 (MISURATO). Gemmini con
+`gemmini/converti_gemmini.py` senza mappa delle istanze: sha `4fdde121…` (123.145 operazioni).
+
+**Cosa ho dovuto costruire** (in `lab/rtl-fpga/luce-giro4/lotti_grandi/`, il generatore del giro 3 usato da fuori):
+`genera_lotti_pezzi.py` spezza eval in funzioni da 4.000 nodi in file separati (il Rocket ha 1,5 milioni di
+operazioni: un file solo non si compila), aggiunge le operazioni larghe che il Rocket usa (moltiplicazione a 66 bit,
+spostamento con segno a 65 e 165 bit, divisioni e confronti con segno fino a 127 bit) e le scritture di memoria con
+operandi presi da registri (fatte prima della copia dei registri). Banchi: `banco_lotti_rocket.cpp` (corsia l con
+reset per 8 + l mod 4 cicli, così le corsie non sono uguali) e `banco_vl_rocket.cpp` (Verilator con le sole porte).
+
+**Correttezza (MISURATO):** 40 prove casuali sulle operazioni larghe (`prova_larghe.py`) e le 40 del giro 3 con il
+generatore nuovo (`prova_giro3_con_pezzi.py`): tutte uguali all'interprete. Rocket a 64 core: tutte le 79.468 parole
+di registro uguali all'interprete dopo 111 cicli (corsia 0) e dopo 311 cicli (corsia 3, reset diverso). Gemmini:
+13.188 parole uguali dopo 311 cicli. File in `lotti_grandi/risultati/`.
+
+**Velocità (MISURATO, 5 corse alternate sullo stesso core, `misura.sh`; Verilator 5.054 `-O3`, `-DSYNTHESIS` come in
+fase 2, C++ `-O3 -march=native` per tutti e due; Xeon 2,1 GHz, 4 core):**
+
+| Chip | Verilator, 1 test (cicli/s) | Lotti B=8, 16 corsie (cicli × test / s) | **Lotti / Verilator, stesso core** |
+| --- | --- | --- | --- |
+| Rocket a 64 core | 612-690 | 1.207-1.586 | **1,80-2,39 (mediana 2,24)** |
+| Rocket a 64 core, B=4 | 612-690 | 670-835 | 1,10-1,21 |
+| Rocket a 64 core, 4 core occupati insieme (`misura_parallelo.sh`) | 2.445-2.569 in tutto | 4.316-4.678 in tutto | **1,69-1,87** |
+| Gemmini 16×16 + Rocket | 37.196-44.711 | 17.422-18.414 | 0,40-0,47 |
+
+**Perché vince sul Rocket e perde su Gemmini (giudizio con i dati):** il codice di Verilator del Rocket a 64 core è
+22,3 MB, quello di Gemmini 2,4 MB (`size`, MISURATO); la cache L2 di questa CPU è 2 MB per core. Sul Rocket Verilator
+legge 22 MB di istruzioni per ogni ciclo di UN test; i lotti ne leggono 33 MB ma per 8 test insieme. È il collo
+"front-end" che ARMOR misura su Verilator (76,1% degli slot vuoti, RIPORTATO nel giro 3). Su Gemmini il codice di
+Verilator sta quasi in cache e Verilator fa meno lavoro per ciclo del FNX-IR (ottimizza di più): vince Verilator.
+Nel giro 3, sui chip piccoli, i lotti erano 0,63-0,88: il risultato cambia con la grandezza del chip, come scritto
+nel giro 3 ("rifare su Rocket grande").
+
+**Compilazione (MISURATO, con altre corse sulla macchina, quindi solo indicativa):** Rocket a 64 core, g++ dei lotti
+23 minuti di CPU (12 min 50 s con 2 processi) contro 81 minuti di CPU di Verilator (29 min 46 s con 3 processi); in
+più per i lotti la conversione dal FIRRTL (5 min) e la generazione (48 s). Gemmini: 2 min 53 s contro 5 min 40 s di CPU.
+
+**Limiti:** le corsie differiscono solo per il momento del reset (il chip ha la ROM dentro: niente programmi
+diversi); i cicli misurati sono i primi 1.000-1.500 dopo il reset; la memoria dei lotti è 300 MB per 16 corsie
+(Verilator 27 MB): su un server da 192 core la banda della memoria può pesare più che su 4 core (con 4 core occupati
+il vantaggio scende da 2,24 a 1,69-1,87). Gemmini è misurato solo con B=8. B=16 non è misurato sul Rocket (nel giro 3
+era sempre peggio di B=8).
+
+**Già fatto da qualcuno?** Il controllo del giro 3 resta: RTLflow fa i lotti su GPU, BatchSim mette insieme cicli, non
+test. La sezione 5.2.3 della tesi UCSC ("Batch-Stimulus Transpilation") non l'ho letta intera, ma è nel capitolo
+dell'accelerazione su GPU: il titolo della tesi è "High-Performance RTL Simulation: Replication-Aided Partitioning,
+Deduplication, and RTL-Native GPU Acceleration" (H. Wang, 2026, RIPORTATO da [eScholarship](https://escholarship.org/uc/item/5gs863q7)).
+Sulla CPU con test diversi nelle corsie SIMD non l'ho trovato.
+
+## 6. Risposta: c'è una luce come Olix?
+
+**No, non ancora una luce come Olix**: nessuna delle due idee dà da sola il salto grande di Olix (circa 2×, non 10×).
+Ma questo giro ha due risultati veri, che il giro 3 non aveva:
+1. **Lotti sulla CPU, chip grandi: 1,7-2,4× Verilator sullo stesso core sul Rocket a 64 core (MISURATO, risultati
+   uguali all'interprete).** È la prima volta che una nostra idea batte Verilator su un chip grande, a 0 € e senza FPGA.
+   Per la regressione dei chip grandi vuol dire circa metà del costo di Verilator sulla stessa CPU (STIMATO, con il
+   limite della banda di memoria sopra), contro 0,52-0,79 della catena su F2 (giro 3). Su Gemmini perde (0,44).
+2. **Corsia veloce per il singolo test: 1,8-2,6× (STIMATO sul grafo vero)** sui chip che stanno in una FPGA, senza
+   perdere frequenza, e non l'ho trovata in nessun simulatore simile.
+
+Supera il test di Olix (pezzi esistenti, messi insieme in un modo che non ho trovato fatto, contro il collo del
+leader)? Le combinazioni sì; il salto no. Lo dico come fallimento di questo giro sul "salto", non come una chiusura.
+
+## 7. Prossimo passo (a 0 €, con il piano B)
+
+1. **Lotti più veloci prendendo le ottimizzazioni di Verilator.** Su Gemmini Verilator vince perché ottimizza di più.
+   Idea: trasformare il C++ già ottimizzato da Verilator (strumento usato così com'è, il nostro passo viene dopo) in
+   codice a corsie SIMD, invece di partire dal FNX-IR. Prova a 0 €: su PicoRV32 e Gemmini, contro Verilator. Piano B:
+   le stesse ottimizzazioni (costanti, codice morto, fusioni) sul FNX-IR prima dei lotti.
+2. **Lotti con tutti i core di una macchina grande.** Prova gratuita già fatta su 4 core (1,69-1,87); su 192 core
+   serve una macchina a pagamento (chiede il sì di Mirco). Piano B gratuito: misurare la banda di memoria usata per
+   ciclo e stimare il punto dove satura.
+3. **Corsia veloce con il calendario vero:** calendario con latenza per core, in un file che usa il compilatore da
+   fuori (stesso metodo del giro 3); poi la frequenza con la sintesi nella fase 3. Piano B: corsia a 250 MHz (tutti i
+   numeri della tabella valgono anche lì).
+
+## Revisione
+
+Giro 1 in corso (skill gstack `review` completa + revisore esterno nuovo).
