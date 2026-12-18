@@ -1,0 +1,3 @@
+seme 7: cicli 10000, differenze 1904
+seme 11: cicli 10000, differenze 1146
+seme 23: cicli 10000, differenze 1505

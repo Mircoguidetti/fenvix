@@ -1,0 +1,10 @@
+q.v r_o=r2: ACCETTATO dal convertitore, differenze semi 7/11/23: 5061/5092/5006
+q.v r_o=r1: ACCETTATO dal convertitore, differenze semi 7/11/23: 5061/5092/5006
+q2.v r_o=r2: ACCETTATO dal convertitore, differenze semi 7/11/23: 5061/5092/5006
+q2.v r_o=r1: ACCETTATO dal convertitore, differenze semi 7/11/23: 5061/5092/5006
+qf.v r_o=r2: ACCETTATO dal convertitore, differenze semi 7/11/23: 5061/5092/5006
+qf.v r_o=r1: ACCETTATO dal convertitore, differenze semi 7/11/23: 5061/5092/5006
+qc.v r_o=r2: ACCETTATO dal convertitore, differenze semi 7/11/23: 5061/5092/5006
+qc.v r_o=r1: ACCETTATO dal convertitore, differenze semi 7/11/23: 5061/5092/5006
+qvf.v r_o=r2: ACCETTATO dal convertitore, differenze semi 7/11/23: 5061/5092/5006
+qvf.v r_o=r1: ACCETTATO dal convertitore, differenze semi 7/11/23: 5061/5092/5006
