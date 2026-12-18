@@ -27,7 +27,7 @@ L  7: VCPL   995 (k 256; cammino 961, carico 189); L 14 / L = 1.66
 L  4: VCPL   796 (k 256; cammino 656, carico 186); L 14 / L = 2.08
 L  2: VCPL   673 (k 256; cammino 463, carico 184); L 14 / L = 2.46
 
-# E2: corsia veloce, limite del VCPL (STIMATO dal modello sul grafo MISURATO); nf = 8 core veloci
+# E2: corsia veloce, limite del VCPL (STIMATO dal modello sul grafo MISURATO); nf (core veloci) su ogni riga
 br1_k128_Lf2_s2.json: k 128, Lf 2, salto 2, nf 8, FPGA 0: VCPL oggi 1626, limite oggi 1586 -> 635 (veloci 3468, cammino 633, carico 510, core 635, corsia 632); guadagno sul limite 2.498, quota di nodi nella corsia 0.07, trovato (VCPL oggi / limite) 2.561, fermata corsia
 br1_k128_Lf4_s4.json: k 128, Lf 4, salto 4, nf 8, FPGA 0: VCPL oggi 1626, limite oggi 1586 -> 663 (veloci 3667, cammino 641, carico 498, core 663, corsia 659); guadagno sul limite 2.392, quota di nodi nella corsia 0.08, trovato (VCPL oggi / limite) 2.452, fermata corsia
 br1_k64_Lf2_s2.json: k 64, Lf 2, salto 2, nf 8, FPGA 0: VCPL oggi 1970, limite oggi 1849 -> 905 (veloci 4872, cammino 724, carico 905, core 848, corsia 855); guadagno sul limite 2.043, quota di nodi nella corsia 0.10, trovato (VCPL oggi / limite) 2.177, fermata corsia

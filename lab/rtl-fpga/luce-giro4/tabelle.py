@@ -20,7 +20,7 @@ for f in sorted(glob.glob(os.path.join(QUI, 'latenza', 'risultati', 'L_*.log')))
         print(f'L {L:2d}: VCPL {b["vcpl"]:5d} (k {b["k"]:3d}; cammino {b["fpga_cammino"]}, carico {b["fpga_carico"]}); '
               f'L 14 / L = {base["vcpl"] / b["vcpl"]:.2f}')
 print()
-print('# E2: corsia veloce, limite del VCPL (STIMATO dal modello sul grafo MISURATO); nf = 8 core veloci')
+print('# E2: corsia veloce, limite del VCPL (STIMATO dal modello sul grafo MISURATO); nf (core veloci) su ogni riga')
 for f in sorted(glob.glob(os.path.join(QUI, 'corsia', 'risultati', '*.json'))):
     d = json.load(open(f))
     for i, x in enumerate(d['fpga']):

@@ -16,7 +16,7 @@ veloci ridà cammino, carico e core di `limite_calendario.py` (controllato: `--c
 Il limite è ottimista per la corsia: non conta la rete del toro, non mette "un nodo per ciclo" sui core veloci e
 conta Lf anche fra due nodi veloci su core veloci diversi, non conta le copie delle parole di stato lette dalla
 corsia. (A sfavore della corsia: alcuni invii contati due volte.) Nessun calendario con QUEL insieme di nodi veloci scende
-sotto il suo limite. Il passo goloso non trova per forza l'insieme migliore: VCPL di oggi / limite del migliore
+sotto il suo limite, a parte gli invii contati due volte (pochi cicli). Il passo goloso non trova per forza l'insieme migliore: VCPL di oggi / limite del migliore
 insieme trovato (`guadagno_trovato`) è un guadagno che il modello raggiunge, non il suo tetto (un insieme migliore
 può dare di più). Il calendario vero con latenze corte sta più sopra il suo limite che con L 14 (prova E1:
 `risultati/tabelle.txt`), quindi il guadagno vero può essere più basso del trovato.
