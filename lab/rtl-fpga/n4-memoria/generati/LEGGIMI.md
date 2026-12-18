@@ -1,9 +1,10 @@
 # FIRRTL e Verilog dei due chip della fase 2, già generati (18/12/2026)
 
 Richiesta: Mirco, 18/12 12:48 UTC: salvare i Verilog di Rocket e Gemmini rigenerati, con le versioni degli strumenti,
-così le altre sessioni li riusano senza Maven/mill (installazione di JDK, mill, rocket-chip e Gemmini più
-l'elaborazione Scala: dalle 09:30 alle 09:43 UTC del 18/12 (ultimo FIRRTL scritto alle 09:43:29) su questa macchina, `../risultati/rigenera.txt` e orari dei
-file).
+così le altre sessioni li riusano senza Maven/mill. Risparmiano `installa-rocket.sh`, `gemmini/installa-gemmini.sh` e
+l'elaborazione Scala: circa 8 minuti su questa macchina (dalle 09:35:37, fine di `installa.sh`, alle 09:43:29, ultimo
+FIRRTL scritto; `../risultati/rigenera.txt` e orari dei file). `installa.sh` (CIRCT, KaHyPar, Verilator) serve ancora
+per usarli.
 
 ## Cosa c'è (compresso con `xz -9`; impronte dei file NON compressi in `SHA256SUMS`)
 
@@ -25,7 +26,8 @@ file).
 Il Verilog è fatto con le stesse opzioni del convertitore e dei banchi Verilator del repo
 (`fase1/fnxir/converti.py`, `comando_firtool`):
 `firtool X.fir --annotation-file X.anno.json --disable-annotation-unknown --lowering-options=disallowPackedArrays -o X.sv`.
-Tutto si rifà con `../esegui.sh` (passi 0-3) e poi `../salva_generati.sh`.
+Si rifà tutto con i comandi dei passi 0-3 di `../esegui.sh` (lo script intero lancia anche i passi 4-7 e riscrive
+`../risultati/`) e poi `../salva_generati.sh`.
 
 ## Controlli fatti (MISURATO, 18/12)
 
@@ -34,16 +36,20 @@ Tutto si rifà con `../esegui.sh` (passi 0-3) e poi `../salva_generati.sh`.
   su tutti e due i `.sv` (14 s e 90 s).
 - Dai file salvati, decompressi, `sha256sum -c` torna, e il convertitore del repo dà gli stessi FNX-IR usati finora:
   - `fase1/fnxir/converti.py firrtl rocket64.fir --annotazioni rocket64.anno.json --ignora-annotazioni-sconosciute`
-    → sha256 `cc58e7341675cf68…`, lo stesso FNX-IR di tutti i risultati della fase 2 (per esempio
-    `fase2/risultati/fpga-lenta.txt` r. 1). Con `--mappa-istanze` esce `8c776d27000c6f7c…` (vedi `../risultati/rigenera.txt`).
+    → sha256 `cc58e7341675cf68…`, lo stesso FNX-IR dei risultati della fase 2 sul 64 core dopo C0 (per esempio
+    `fase2/risultati/fpga-lenta.txt` r. 1). Non è quello di prima di C0 (sha `0875822c8ec822c9…`, 1.517.711
+    operazioni), usato per esempio in `fase2/risultati/copia-fpga.txt` r. 9. Con `--mappa-istanze` esce `8c776d27000c6f7c…` (vedi `../risultati/rigenera.txt`).
   - `gemmini/converti_gemmini.py firrtl gemmini16.fir --annotazioni gemmini16.anno.json --ignora-annotazioni-sconosciute
     --mappa-istanze …` → sha256 `028ab908a756c89e…` e la stessa mappa delle istanze di N4.
 
 ## Come si usano
 
+Si decomprimono fuori dal repo, per esempio in `/tmp/gen` (il FIRRTL del 64 core è 743 MB):
+
 ```
-xz -dk lab/rtl-fpga/n4-memoria/generati/rocket64.sv.xz      # oppure: xz -dc FILE.xz > /tmp/FILE
-cd lab/rtl-fpga/n4-memoria/generati && sha256sum -c SHA256SUMS   # dopo aver decompresso tutti i file
+mkdir -p /tmp/gen && for f in lab/rtl-fpga/n4-memoria/generati/*.xz; do xz -dc "$f" > /tmp/gen/$(basename "$f" .xz); done
+cp lab/rtl-fpga/n4-memoria/generati/SHA256SUMS /tmp/gen/ && (cd /tmp/gen && sha256sum -c SHA256SUMS)
 ```
 
-Non decomprimere dentro il repo senza toglierli poi: i file non compressi sono grandi (743 MB il FIRRTL del 64 core).
+Se per errore si decomprimono dentro `generati/`, il `.gitignore` della cartella tiene fuori da git i file non
+compressi.

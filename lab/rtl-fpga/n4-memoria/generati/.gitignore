@@ -1,0 +1,4 @@
+# file non compressi (grandi): non vanno nel repo
+*.fir
+*.sv
+*.anno.json
