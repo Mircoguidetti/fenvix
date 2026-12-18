@@ -94,9 +94,31 @@ ha a sua volta un reset asincrono da un altro registro del chip, può fare un im
 sincronizzatore di reset classico (asserzione asincrona dalla porta) dà invece 0 differenze (RIPORTATO, review gstack
 e revisore esterno giro 1).
 
+**Non basta neanche quello (rilievo ALTO del revisore esterno, giro 2, rifatto da me):** se il registro del reset è
+scritto con `=` (bloccante) e il reset passa da un filo (`controesempi/rsC.v`: `always @(posedge clk) r2 = r1;
+wire rr = r2;`), Verilator fa leggere il valore nuovo di `r2` e lo schema sbaglia: 4.973, 5.578 e 4.913 differenze
+su 10.000 cicli (semi 7, 11, 23; MISURATO, `controesempi/risultato_rsC.txt`; la stessa cosa con `<=` dà 0). Il MLIR
+è uguale a quello con `<=`, e il controllo Q5 del convertitore di oggi (`bloccanti_letti_da_altri_blocchi`) guarda
+solo i corpi dei blocchi, non i fili.
+
 Regola da portare nel progetto di N5 (da passare da plan-eng-review prima del codice): reset asincrono preso da un
 registro accettato solo se quel registro sta su un clock che arriva da fuori, non ha reset asincrono oppure ce l'ha
-da una porta, e non parte già attivo; ogni altra forma ferma la conversione con un messaggio. Il convertitore di oggi
+da una porta, non parte già attivo, **ed è scritto solo con `<=`** (controllato sull'albero di Verilator, che il
+convertitore legge già); ogni altra forma ferma la conversione con un messaggio. Se il controllo non si riesce a
+fare in modo sicuro, piano B: il reset da registro resta fuori dalla v1 (come oggi) e si scrive come limite.
+
+## Buco trovato nel convertitore di oggi (fuori da N5, ma da sistemare)
+
+Il revisore esterno del giro 2 ha trovato che lo stesso buco di Q5 c'è già nella v0, senza reset e senza clock
+nuovi: `controesempi/q.v` (`r2 = r1` in un blocco suo, `wire rr = r2`, `y <= rr`). **Il convertitore di oggi lo
+accetta senza errore e il risultato è sbagliato in silenzio:** 5.061, 5.092 e 5.006 differenze fra l'interprete
+FNX-IR e Verilator su 10.000 cicli (semi 7, 11, 23; MISURATO, `controesempi/prova_q.py`,
+`controesempi/risultato_q.txt`). Va contro il contratto FNX-IR §5 ("mai un risultato sbagliato in silenzio").
+Soluzione proposta: allargare Q5 ai fili (`assign`/`wire`, anche a catena) e alle liste di sensibilità, con un test
+su `q.v` e `rsC.v`. Il convertitore passa a questo lavoro (CONTROLLO.md N5: "contratto del padrone FNX-IR (fase 1
+chiusa: passa a questo lavoro)"), quindi la correzione entra nel progetto di N5 con il suo plan-eng-review. Un
+controllo in più ferma solo design nuovi e non cambia il FNX-IR dei design già accettati: da verificare rifacendo i
+test della fase 1 e confrontando i `.fnx` di PicoRV32 e Rocket prima e dopo. Il convertitore di oggi
 ferma tutti questi casi (MISURATO: `reset asincrono non preso direttamente da un ingresso di 1 bit ... (S8c-bis)`).
 
 ## Durata
@@ -111,6 +133,12 @@ programmi mentre Verilator si compilava; dentro i "circa 10 minuti" della stima.
   (`CONTROLLO.md` N5 non aggiornato; etichetta in `risultato.txt`) — `gstack/01-review-prova.md`.
   Revisore esterno (istanza di Claude nuova, solo file e domanda): **non pulito**, 1 alto (reset a catena), 1 medio
   (lo standard non dice quello che avevo scritto), 1 basso (etichetta in `risultato.txt`) —
-  `gstack/02-revisore-esterno-prova.md`. Tutti corretti qui sopra. `CONTROLLO.md` è un file del thread del
-  controllo del piano: non lo cambio io; la frase su N5 "(STIMATO dalla regola dello standard, non provato con
-  Verilator)" è superata da questo file.
+  `gstack/02-revisore-esterno-prova.md`. Corretti qui sopra, tranne `CONTROLLO.md`: è un file del thread del
+  controllo del piano e non lo cambio io. Le sue frasi su N5 (r. 281-282: "legge il valore nuovo secondo
+  SystemVerilog" e "STIMATO dalla regola dello standard, non provato con Verilator") sono superate da questo file:
+  lo standard lascia libero l'ordine e Verilator dà il valore nuovo o quello vecchio secondo come è scritto il
+  divisore.
+- Giro 2: skill gstack `review` (full, `--all-specialists`, a mano): **pulito**, 1 basso (la frase "Tutti corretti"
+  con `CONTROLLO.md` ancora vecchio, corretta qui sopra) — `gstack/03-review-prova-giro2.md`. Revisore esterno nuovo:
+  **non pulito**, 1 alto (registro del reset scritto con `=` e filo, `rsC.v`), più il buco di Q5 nella v0 (`q.v`,
+  senza voto perché fuori dal documento) — `gstack/04-revisore-esterno-prova-giro2.md`. Corretti qui sopra.
