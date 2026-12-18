@@ -629,11 +629,11 @@ Decisioni prese da Claude ai punti di approvazione, da rivedere: fase 0 e fase 1
 sintesi della fase 3; soglia ±30% per "molto prima o molto dopo"; un sì per fase che copre la spesa fino al tetto
 (questa ultima è una proposta: decide Mirco).
 
-## 11. Controllo del 18/12/2026: aggiunte (0 €, tranne fino a 8,92 € di FPGA per N2)
+## 11. Controllo del 18/12/2026: aggiunte (0 €, tranne fino a 8,90 € di FPGA per N2)
 
 Rapporto completo, con la tabella di 60 idee e decisioni e dove sta ognuna: `controllo-piano/CONTROLLO.md`. Le aggiunte
 qui sotto sono in quel rapporto lavoro per lavoro, con motivo e piano B. Durate STIMATE, giorni del piano. Sul
-calendario della sezione 4 spostano la fine di 3-6 giorni (`lab/rtl-fpga/controllo-piano/`, rifatto in awk); la
+calendario della sezione 4 spostano la fine della fase 6 di 3-5,5 giorni (`lab/rtl-fpga/controllo-piano/`, rifatto in awk); la
 sezione 4 non è aggiornata (Mirco: conta l'ordine, non la data).
 
 | Voce | Fase | Cosa | Stima |

@@ -41,14 +41,16 @@ repo), DICHIARATO (detto da un venditore). "r." = riga del file al commit `924dc
    correzioni di testo N0), 4 righe sono decisioni aperte di Mirco; in tutto le decisioni da prendere sono D1-D6, più tre non urgenti. Conteggio fatto da
    `lab/rtl-fpga/controllo-piano/conta_stati.py`, rifatto in `conta_stati.awk`: stesso risultato. Tabella nella
    sezione 1.
-2. **Le aggiunte costano 0 €, tranne N2 (fino a 8,92 € di FPGA, da chiedere con la 5b), e 24-34,75 giorni di
+2. **Le aggiunte costano 0 €, tranne N2 (fino a 8,90 € di FPGA, da chiedere con la 5b), e 24-34,75 giorni di
    lavoro** (STIMATO, `lab/rtl-fpga/controllo-piano/somma.py`,
-   rifatto in `somma.awk`: stesso numero). Sul calendario del piano spostano la fine di **3-6 giorni** (da 86,5 a
-   89,5-92,5, STIMATO, `calendario.py` del piano rifatto con le righe nuove, secondo modo `calendario_awk.sh`: stesso
+   rifatto in `somma.awk`: stesso numero). Sul calendario del piano spostano la fine della fase 6 di **3-5,5 giorni** (da 86,5 a
+   89,5-92,0; nel caso alto N2, nella 5b, finisce mezza giornata dopo, a 92,5; STIMATO, `calendario.py` del piano rifatto con le righe nuove, secondo modo `calendario_awk.sh`: stesso
    risultato). Sul cammino critico stanno N1 (core della fase 3), N6 parte b, N7f (prova di Lotus sulle FPGA, dopo
-   le sintesi della fase 4) e, nel caso alto, N2: il debug sul motore vero va nella 5b, dopo la prova finale, e lì
-   finisce insieme alla fase 6 o mezza giornata dopo, perché la fase 5 ha già il
-   margine occupato da guscio e UVM (r. 478-481). Come nel piano, il calendario non conta le aggiunte del 17/12.
+   le sintesi della fase 4) e N2 solo come fine del progetto nel caso alto (nessun lavoro dipende da N2). Il debug sul motore vero va nella
+   5b, dopo la prova finale, perché la fase 5 ha già il
+   margine occupato da guscio e UVM (r. 478-481). Come nel piano, il calendario non conta le aggiunte del 17/12. Se Mirco dice no a N2 e N7 (D6), la fine si sposta
+   di 2,5-4,5 giorni (89,0-91,0, rifatto dal revisore del giro 3 togliendo quelle righe). N4 e N6a nel calendario
+   cadono prima di oggi perché il calendario parte dal 16/12: si fanno adesso, prima del core.
 3. **Due correzioni al messaggio del coordinatore di stamattina, con la prova:**
    - **Esecuzione selettiva e scambio sovrapposto "si sommano": i dati del repo dicono di no, con il compilatore che
      abbiamo.** Il compilatore della fase 2 usa l'alternativa D (copia della logica, un solo scambio per ciclo,
@@ -121,7 +123,7 @@ risultato dopo; **FUORI** = non nel piano, con il motivo; **MANCA** = dovrebbe e
 | 30 | UVM in fase 5, cocotb in 5b (ordine di Mirco 17/12) | `STIMA.md` §3-4; `ordine-uvm/gstack/` | PIANO | r. 443-525 |
 | 31 | UVM "a transazioni" | `STIMA.md` r. 232 | PIANO | piano B dopo la fase 6 (r. 503-505) |
 | 32 | Più clock e reset asincrono (U6) | `STIMA.md` r. 201; `aziende-ai/ANALISI.md` r. 469 | MANCA | nel piano solo come voce 9 della sezione 9, "senza fase né padrone" (r. 492-496, r. 601) → N5 |
-| 33 | Valori X (quattro stati) | `fase1/RISULTATI-fase1.md` r. 43; memo r. 64 | FUORI | il cliente usa Verilator, che è a due stati come noi (RIPORTATO, manuale Verilator, sopra) |
+| 33 | Valori X (quattro stati) | `fase1/RISULTATI-fase1.md` r. 43; memo r. 67 | FUORI | il cliente usa Verilator, che è a due stati come noi (RIPORTATO, manuale Verilator, sopra) |
 | 34 | Memorie caricate da file | `aziende-ai/ANALISI.md` r. 460 | PIANO | r. 432 (primitive della fase 5) |
 
 ### Chip IA e capacità
@@ -155,7 +157,7 @@ risultato dopo; **FUORI** = non nel piano, con il motivo; **MANCA** = dovrebbe e
 | 54 | Restare su F2; testbed solo per una misura pubblicabile | `provider/CONFRONTO-PROVIDER-FPGA.md` r. 41 | PIANO | tutto il piano; ma l'ordine dei testbed della 3a (E1-E4) non è entrato (r. 348-349 ha solo OCT) → N3 |
 | 55 | Misurare anche lo scambio avviato dalla FPGA, non solo con il driver | stesso file r. 67-71 | MANCA | → N3 |
 | 56 | GEM e Parendi nel confronto | piano v3 | PIANO | r. 414 |
-| 57 | Verilator su macchine GitHub gratuite: 1,62-1,85 volte la nostra macchina vecchia sui chip grandi; aperti Verilator a più thread e CPU da banco | `lab/rtl-fpga/verilator-veloce/RISULTATI.md` r. 35, r. 47-53 | FUORI | il termine di confronto del piano è il 9,27 kHz di Parendi su lr10, preso su un server Xeon 6348 da 56 core; sulla stessa riga l'EPYC 9554, più nuovo, dà 6,27 kHz (RIPORTATO dal revisore del giro 2, Parendi tab. 2, non riletto da me). Una misura su 4 vCPU e sul 64 core non si confronta con quel numero: nessun lavoro di piano |
+| 57 | Verilator su macchine GitHub gratuite: 1,62-1,85 volte la nostra macchina vecchia sui chip grandi; aperti Verilator a più thread e CPU da banco | `lab/rtl-fpga/verilator-veloce/RISULTATI.md` r. 35, r. 47-53 | FUORI | il termine di confronto del piano è il 9,27 kHz di Parendi su lr10, preso su un server Xeon 6348 da 56 core; sulla stessa riga l'EPYC 9554, più nuovo, dà 6,27 kHz (RIPORTATO, Parendi tab. 3, `lab/rtl-fpga/dati/parendi_tab3.csv` riga lr10; le due macchine sono nella tab. 2 dell'articolo: 2 × 28 e 2 × 64 core). Toglierla è deciso da Claude, da rivedere. Una misura su 4 vCPU e sul 64 core non si confronta con quel numero: nessun lavoro di piano |
 | 58 | Sette pagine del sito | `vendita/landing/PIANO-PAGINE.md` r. 107-109 | APERTO (non urgente) | sito, non motore; la domanda "Sì a questo piano?" aspetta Mirco (oggi c'è solo la Home, repo `fenvix-landing`) |
 | 59 | A 3× le regressioni notturne non si vendono: servono S ≥ 13,6 contro Verilator multithread, S ≥ 41,3 contro Verilator a 1 thread su tutti i core | `studi/prezzi/PREZZI.md` r. 60-66, r. 229-239 | MANCA | il piano usa la regressione come ripiego in tre catene (r. 271, r. 346, r. 419) senza dirlo → nota nelle tre voci (N0) |
 | 60 | Più cicli per ogni scambio (BatchSim) | `verifica-fable/verdetto-fable.md` r. 48 | FUORI | solo se lo scambio misurato supera 15-20 µs: leva di riserva R8 |
@@ -170,7 +172,7 @@ aggiunte N0-N9.
 
 ## 2. Aggiunte al piano (stime da senior, lavoro per lavoro)
 
-Tutte 0 €, tranne le ore di FPGA di N2 (fino a 8,92 €). Durate in giorni del piano (la stessa unità delle tabelle della sezione 6 del piano), STIMATE. Le righe
+Tutte 0 €, tranne le ore di FPGA di N2 (fino a 8,90 €). Durate in giorni del piano (la stessa unità delle tabelle della sezione 6 del piano), STIMATE. Le righe
 sono in `lab/rtl-fpga/controllo-piano/lavori.csv` (caso alto) e `minimo/lavori.csv` (caso basso).
 
 ### N0. Testo del piano (0 g)
@@ -201,7 +203,7 @@ dopo le 30 sintesi, servono 1-2 sintesi in più (14,50-29 €, stesso prezzo di 
 Piano B: se una porta in più non entra (le URAM sono a due porte e il core le usa già: NON VERIFICATO), un programma di
 "scarico" che l'host carica fra due Vcycle e che manda fuori lo stato con `XSEND`: nessun RTL, 1-2 g nel runtime della
 fase 4, più lento (da misurare in fase 3). Serve una regola nuova nell'ISA, perché oggi il programma si carica una volta
-sola (`contratti/ISA.md` r. 45).
+sola (`contratti/ISA.md` r. 46).
 
 Con l'ISA v2 (due cicli in volo, stato in doppia copia, r. 282-287) la regola "a motore fermo fra due Vcycle" va
 riscritta: la lettura deve prendere la copia del ciclo giusto. Si stima con l'ISA v2, come gli altri costi che l'ISA
@@ -218,14 +220,14 @@ Perché: memo r. 71 (registrare gli ingressi), r. 115 (A poi B), r. 145 (le part
 | Collegare `debug_a.py` e `debug_b.py` della fase 2, usati da fuori, alla fotografia letta dalla FPGA | 0,5-1 g | oggi leggono la fotografia dal modello C++ |
 | Prova su 1 FPGA: errore messo apposta al ciclo N, forme d'onda uguali a Verilator nella finestra | 1-1,5 g | 2-4 h di f2.6xlarge (sotto) |
 | gstack e revisore | 1 g | come le altre righe |
-| **Totale** | **5,5-7,5 g, fino a 8,92 € di FPGA** | |
+| **Totale** | **5,5-7,5 g, fino a 8,90 € di FPGA** | |
 
 Piano B: se gli ingressi da registrare sono troppi, prima versione solo con test sintetizzabili (memo r. 119-120, già
 voce B della fase 5); se le fotografie periodiche costano troppo, solo A (rilancio fino a N − W). Dove: nella 5b, dopo la
 prova finale della fase 5, come cocotb. Motivo: la fase 5 ha già il margine occupato da guscio e UVM (12,08-12,50 g col
 rimedio su 13,5, r. 478-481): anche con la sola parte A dentro la fase 5 mancherebbero 3,6-4 g (conto della revisione,
 `gstack/02-plan-eng-review.md`), e nessun lavoro della fase 6 usa il debug. Deciso da Claude, da rivedere. Le ore su
-FPGA (2-4 h di f2.6xlarge) non sono più dentro le 40 h della prova finale: fino a 8,92 € (4 h × 2,23 €/h, r. 471),
+FPGA (2-4 h di f2.6xlarge) non sono più dentro le 40 h della prova finale: fino a 8,90 € (4 h × 1,98 $/h ÷ 1,0855 × 1,22, come `PIANO-v4.md` r. 191),
 da chiedere con la 5b. Anche il lavoro stesso va approvato da Mirco: il memo dice "questo memo propone, Mirco decide"
 (memo r. 6), e il suo sì del 15/12 copriva solo la prova gratis della fase 2 (D6).
 
@@ -309,8 +311,7 @@ limite. Piano B per b: se Gemmini di serie non sta con il core vero, Gemmini pic
 | gstack e revisore | 0,25-0,5 g | |
 
 Va approvato da Mirco prima della fase 4 (`CONCORRENTI-16-12.md` r. 20: "va stimata e approvata da Mirco"): qui c'è la
-stima, il sì è D6. Piano B: senza sorgenti, o senza il sì, solo i numeri pubblicati (come oggi). La strada (b) (lr10 nel compilatore di Lotus) resta
-fuori: al nostro compilatore lr10 chiede 256 GiB (r. 412); quanta memoria serva a quello di Lotus non è misurato
+stima, il sì è D6. Piano B: senza sorgenti, o senza il sì, solo i numeri pubblicati (come oggi). La strada (b) (lr10 nel compilatore di Lotus) la propongo dopo la (a), e la decide Mirco (D6): al nostro compilatore lr10 chiede 256 GiB (r. 412); quanta memoria serva a quello di Lotus non è misurato
 (STIMATO: simile), quindi probabilmente ore di r7i a pagamento, con il sì di Mirco.
 
 ### N8. Fase 4: il numero "da modifica dell'RTL a test finito" (1 g)
@@ -359,11 +360,24 @@ L'esecuzione selettiva non è nella riserva finché Mirco non decide D1: su D va
 | D3 | Sì alla spesa della fase 3a | 78,46 € stimati, tetto 129,46 € (`PIANO-v4.md` r. 344); N3 non cambia la spesa | Sì: è l'unico dato che manca al numero (margine a 10 µs 1,07-1,26) |
 | D4 | ISA v2 prima o dopo il core della fase 3? | strada 1: ISA v2 prima delle sintesi (+3 g più il cambio del core); strada 2: core v1, poi sintesi in più (r. 310-318). Il core parte solo quando il generatore ha compilato un chip vero con la sua ISA (r. 63): con l'ISA v2 vuol dire almeno 8 g dopo (0,5 + 2,5 + 5, r. 291-293) | Il core parte sull'ISA v1 adesso (regola r. 63 rispettata, nessun ritardo); l'ISA v2 si scrive in parallelo; prima delle 30 sintesi si confrontano il costo del cambio del core e quello delle sintesi in più, e si sceglie con quei due numeri |
 | D5 | Programma condiviso fra core (O5) e memoria dati solo in alcuni core (O8)? | da misurare in N4 (0 €) | decidere con i numeri di N4, prima del core della fase 3 |
-| D6 | Sì a N2 (debug sul motore vero, 5b) e a N7 (Lotus sullo stesso design, fase 4)? | i file li lasciano a Mirco (memo-debug-v4 r. 6; `CONCORRENTI-16-12.md` r. 20); stime e piani B in §2 | sì a tutti e due: 0 € per N7, fino a 8,92 € per N2 chiesti con la 5b |
+| D6 | Sì a N2 (debug sul motore vero, 5b) e a N7 (Lotus sullo stesso design, fase 4), e quale strada per Lotus: (a) i loro design nel nostro motore, (b) lr10 nel loro compilatore? | i file li lasciano a Mirco (memo-debug-v4 r. 6; `CONCORRENTI-16-12.md` r. 18-21); stime e piani B in §2; la (b) non è stimata in memoria e probabilmente chiede ore di r7i | sì a N2 (fino a 8,90 € chiesti con la 5b) e a N7 strada (a), 0 €; la (b) solo se la (a) non si può fare. Se no a N2: si spedisce senza debug sul motore vero e resta la prova sul modello della fase 2 |
 | - | Riga del cliente nuova (S1) | `aziende-ai-revisione/REVISIONE.md` r. 187 | non urgente: serve in fase 6 |
 | - | Sette pagine del sito | `vendita/landing/PIANO-PAGINE.md` r. 109 | non urgente: non tocca il motore |
 | - | Sì a N5 (più clock) | già voce 9 della sezione 9 | sì, in parallelo, prima della fase 6 |
 
 ## 4. gstack e revisore esterno
 
-(compilato dopo la revisione, sotto)
+Skill gstack (repo garrytan/gstack, commit `a7273c0`, non installata: sezioni lette e seguite a mano da istanze di
+Claude separate; gli script `bin` saltati): `plan-ceo-review` (HOLD SCOPE) e `plan-eng-review`. Revisore esterno: ogni
+giro un'istanza di Claude nuova con solo i file e la domanda (Codex non è installato). Rapporti in `gstack/`.
+
+| Giro | Skill | CRITICO | ALTO | MEDIO | BASSO | Revisore esterno | Esito |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | plan-ceo-review | 0 | 4 | 3 | 5 | 0 C, 0 A, 3 M, 3 B | NON PULITO (skill); corretti tutti (`04-...`) |
+| 1 | plan-eng-review | 0 | 0 | 4 | 5 | (stesso giro) | PULITO; corretti |
+| 2 | plan-ceo-review | 0 | 0 | 3 | 6 | 0 C, 1 A, 2 M, 5 B | NON PULITO (esterno); corretti tutti (`07-...`) |
+| 3 | plan-ceo-review | 0 | 0 | 1 | 3 | 0 C, 0 A, 2 M, 5 B | **PULITO** tutti e due; medi e bassi corretti (`10-...`) |
+| 4 | rilettura delle correzioni del giro 3 | | | | | | vedi `11-...` |
+
+Decisioni prese da Claude ai punti di approvazione, da rivedere: N2 nella 5b; N10 tolta; ordine delle leve di riserva;
+raccomandazioni di D1-D6 (sono raccomandazioni, le decisioni restano di Mirco).
