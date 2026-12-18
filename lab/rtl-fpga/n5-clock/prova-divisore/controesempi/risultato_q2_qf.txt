@@ -1,0 +1,8 @@
+q2.v:
+seme 7: cicli 10000, differenze interprete FNX-IR contro Verilator 5061
+seme 11: cicli 10000, differenze interprete FNX-IR contro Verilator 5092
+seme 23: cicli 10000, differenze interprete FNX-IR contro Verilator 5006
+qf.v:
+seme 7: cicli 10000, differenze interprete FNX-IR contro Verilator 5061
+seme 11: cicli 10000, differenze interprete FNX-IR contro Verilator 5092
+seme 23: cicli 10000, differenze interprete FNX-IR contro Verilator 5006
