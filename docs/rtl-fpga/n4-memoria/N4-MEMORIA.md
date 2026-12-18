@@ -40,7 +40,7 @@ del repo), DICHIARATO (detto da un venditore). 1 URAM = 16.384 parole da 16 bit 
    KiB** (MISURATO dal suo dump: solo il core 0 va avanti, gli altri 96 girano fermi su un salto a se stessi; dati e pila
    finiscono a 39.488 byte dall'inizio). **Soluzione A (0 giorni):** banco di prova a 64 KiB, come nel nostro 64 core
    (`SIZE` 8.192 invece di 16.384); nel Verilog di Parendi cambia solo il banco di prova (nel nostro flusso è il
-   parametro `WithExtMemSize` del chip, `FnxRocket.scala` r. 42, già a 64 KiB nel 64 core) e lr10 sta nelle 2 URAM
+   parametro `WithExtMemSize` del chip, `FnxRocket.scala` r. 47, già a 64 KiB nel 64 core) e lr10 sta nelle 2 URAM
    di oggi. Da confermare con una corsa (A4). **Soluzione B, se A non regge:** un core con 4 URAM per quella memoria; vuol dire una nuova versione dell'ISA
    (W oltre 32.768, `ISA.md` r. 38-40; il posto per un `#base` a 16 bit c'è in `LLD` e `LST`), 0,5-1 g in più con O8
    (STIMATO). Piano C: memoria divisa fra due core nel compilatore (3-5 g, `CONTROLLO.md` N4).
@@ -121,9 +121,10 @@ altro (nel dump non ci sono `malloc` né `sbrk`), dà gli stessi cicli: è la so
 - **A (0 g):** banco di prova a 64 KiB (`SIZE(8192)` in `SimTLRAM.sv` r. 318 del Verilog di Parendi; quando
   genereremo il FIRRTL di lr10, la memoria esterna si fissa a 64 KiB come nel nostro 64 core, che ha
   `memory@80000000` fino a 0x80010000). Nel Verilog di Parendi il chip è lo stesso e cambia solo il banco di prova;
-  nel nostro flusso la misura è il parametro `WithExtMemSize(0x10000)` del chip (`FnxRocket.scala` r. 42), quindi la
-  corsa A4 deve contare anche le operazioni, oltre ai cicli. La memoria più grande diventa 32.768 parole e sta nelle
-  2 URAM di oggi.
+  nel nostro flusso la misura è il parametro `WithExtMemSize(0x10000)` del chip (`lab/rtl-fpga/fase1/rocket/
+  FnxRocket.scala` r. 47, `FnxMultiProvaConfig` del 64 core), quindi quando genereremo il FNX-IR di lr10 a 64 KiB
+  bisogna contare anche le sue operazioni e memorie (A3), oltre ai cicli della corsa A4. La memoria più grande diventa
+  32.768 parole e sta nelle 2 URAM di oggi.
 - **B, se A4 mostra che serve la memoria intera (STIMATO 0,5-1 g in più con O8):** un core con 4 URAM per quella sola
   memoria. Passare W ≤ 32.768 è una nuova versione dell'ISA (`ISA.md` r. 38-40): `#base` a 16 bit (in `LLD` i bit
   36-15 sono liberi, in `LST` i bit 58-48, `isa.csv`; un campo in due pezzi è già previsto, `ISA.md` §7), W per core nel
@@ -176,8 +177,8 @@ caso prudente e 960 nel tetto, `CAPACITA.md` §2; densità della FPGA più caric
 | **Proposta con 4 BRAM per core: 1 core su 4 con 2 URAM** (memorie messe insieme) | **420 / 504** | 533 / 640 |
 | 1 core su 8 con 2 URAM (memorie messe insieme) | 420 / 504 | **640 / 768** |
 
-`CAPACITA.md` §6 aveva STIMATO 10-326 URAM di dati per FPGA e 420 / 504 core: la misura cade dentro (60-72 al posto,
-9-10 insieme) e conferma i 420 / 504.
+`CAPACITA.md` §6 aveva STIMATO 10-326 URAM di dati per FPGA e 420 / 504 core: "al posto" cade dentro (60-72),
+"insieme" sul minimo o appena sotto (9-10: 4 FPGA su 8 ne usano 9), e i 420 / 504 sono confermati.
 
 Le righe "1 core su N" escono da `conti_n4.py` e `conti_n4.awk`: "1 core su 2" dà 400 / 480 core per FPGA, "1 core su
 4" e "1 core su 8" 420 / 504 (tetto BRAM) con 4 BRAM per core; con 3 BRAM 533 / 640 e 560 / 672; con 2 BRAM 533 / 640 e
@@ -215,7 +216,8 @@ che leggono la stessa URAM di programma; deve stare **nella stessa FPGA**, quind
 (8 copie per FPGA). In Gemmini una PE pesa 332 istruzioni e un core ne tiene circa 8 (2.713 parole in media a k 80):
 le 256 PE stanno in circa 32 core uguali, G = 32; con le corsie dell'unità di scala (16 copie, circa 2 per core) si usa
 G = 8 per tutti e due (STIMATO): 80 × (0,524 + 0,476 / 8) = 46,7 URAM di programma, contro 43,8 con G 32 per le PE e
-G 8 per le corsie (80 × (0,524 + 0,3851 / 32 + 0,0909 / 8)): circa 3 URAM in più, nella direzione prudente.
+G 8 per le corsie (80 × (0,524 + 0,3851 / 32 + 0,0909 / 8)): circa 3 URAM in più, nella direzione prudente
+(`conti_extra.sh`, due modi, `risultati/conti-extra.txt`).
 
 | Chip | G | URAM di programma | Core per FPGA senza O8 | Con O8, 4 BRAM per core | Con O8, 2 BRAM per core |
 | --- | --- | --- | --- | --- | --- |
@@ -264,13 +266,14 @@ con A5, che costa meno.
 | **Totale** | **3-4 g** | **8-11,5 g** | |
 
 **Punti aperti, con la prova che li chiude (non con un'altra revisione):**
-- **A1 (O8):** mettere le memorie solo in 1 core su 4 concentra le loro letture e scritture in meno core: nel 64 core
-  oggi le memorie stanno in 60-68 core per FPGA, con la proposta in 64; in Gemmini oggi in 62 core, con la proposta in
-  20. Il VCPL può salire. Prova: compilare 64 core e Gemmini con il vincolo (dopo il cambio del compilatore, 0 €,
-  circa 1 h di macchina) e confrontare il VCPL con 2.927 e 3.969. La stessa prova va rifatta su lr10 quando ci sarà
+- **A1 (O8):** mettere le memorie solo in 1 core su N concentra le loro letture e scritture in meno core: nel 64 core
+  oggi le memorie stanno in 60-68 core per FPGA, con N = 4 in 64 e con N = 8 in 32; in Gemmini oggi in 62 core, con
+  N = 4 in 20 e con N = 8 in 10. Il VCPL può salire. Prova: compilare 64 core e Gemmini con il vincolo, sia con N = 4
+  sia con N = 8 (dopo il cambio del compilatore, 0 €, circa 1 h di macchina: 4 compilazioni, il 64 core circa 26 minuti
+  l'una, Gemmini meno di 1) e confrontare il VCPL con 2.927 e 3.969. La stessa prova va rifatta su lr10 quando ci sarà
   il suo FNX-IR (A3): nel Verilog ha 5.605 memorie, e con "1 su 4" su 8 FPGA da 320 core (640 core con memoria) sono
   circa 8,8 memorie per core con memoria, contro 1,8 nel 64 core (945 su 518) (STIMATO, conto del revisore esterno
-  del giro 2; nel nostro FNX-IR le code piccole possono essere meno). Piano B se il VCPL sale troppo: 1 core su 2 con
+  del giro 2, rifatto in `conti_extra.sh`; nel nostro FNX-IR le code piccole possono essere meno). Piano B se il VCPL sale troppo: 1 core su 2 con
   memoria (400 / 480 core per FPGA, STIMATO, `o8-o5-conti.txt`) oppure le memorie piccole in BRAM nei core senza
   URAM.
 - **A2 (O5 e O8):** BRAM per core del nostro core vero: lo dice la sintesi della fase 3 (O1, già nel piano). Si può
@@ -278,12 +281,14 @@ con A5, che costa meno.
   perché `LUT` legge 4 registri, `isa.csv`): è la parte che decide i BRAM. Con 1 lettura per porta servono 4 copie del
   banco, quindi 2 BRAM per core è il caso meno probabile (STIMATO, revisore esterno del giro 2). 0 € con uno strumento
   di sintesi gratuito, ma è un lavoro nuovo, quindi chiede il sì di Mirco.
-- **A3 (O7):** memorie di lr10 nel nostro FNX-IR (numero di code piccole): lo dice il FIRRTL di lr10 quando lo si
-  genera (Chipyard con `BigRocket10x10CoreMeshConfig`); la memoria più grande non cambia, perché è un parametro del
-  banco di prova (`SIZE 16384`).
+- **A3 (O7):** memorie e operazioni di lr10 nel nostro FNX-IR: lo dice il FIRRTL di lr10 quando lo si genera
+  (Chipyard con `BigRocket10x10CoreMeshConfig` e `WithExtMemSize(0x10000)`, come il nostro 64 core). Si contano le
+  code piccole, la memoria più grande (attesa 32.768 parole con 64 KiB) e le operazioni, da confrontare con il FNX-IR
+  a 128 KiB: nel nostro flusso la misura della memoria è un parametro del chip, non solo del banco di prova.
 - **A4 (O7):** che lr10 con il banco di prova a 64 KiB dia gli stessi cicli: corsa di Verilator sul Verilog di Parendi
   con `SIZE(8192)` contro `SIZE(16384)` (`SimTLRAM.sv` r. 318), stesse uscite e stesso numero di cicli fino alla fine
-  del programma. 0 €, su questa macchina; è un lavoro nuovo (compilare lr10 con Verilator), quindi chiede il sì di
+  del programma. Prova il programma di prova, non il chip: se anche il chip di Parendi ha la memoria esterna a 128 KiB,
+  il chip a 64 KiB del nostro flusso si controlla con A3. 0 €, su questa macchina; è un lavoro nuovo (compilare lr10 con Verilator), quindi chiede il sì di
   Mirco. Piano B se differisce: soluzione B.
 - **A5 (O5):** due programmi per URAM: se il core della fase 3 lascia libera la seconda porta della URAM (sintesi, O1).
 
@@ -292,8 +297,9 @@ con A5, che costa meno.
 **Stima (CONTROLLO.md N4):** 1-1,5 g (O7 0,5 g, O8 0,25-0,5 g, O5 0,25-0,5 g). **Durata vera (MISURATA dagli orari):**
 inizio 09:26 UTC, strumenti 09:30-09:42, programmi rifatti 09:42-10:13, conti e prima versione del documento fino alle
 10:19 (commit `ca32cfd`): circa 0,9 h prima della revisione; giro 1 di revisione 10:20-10:31, correzioni fino alle
-10:42 (commit `d0ca4d2`); giro 2 10:42-10:52, correzioni del giro 2 dalle 10:52 (gli orari dei giri dopo sono nella
-tabella qui sotto, scritti a giro finito). **Molto prima della stima, quindi per la regola del progetto il lavoro si rivede da
+10:42 (commit `d0ca4d2`); giro 2 10:42-10:52, correzioni del giro 2 fino alle 10:59 (commit `0c91836`); giro 3
+10:59-11:08 (ora dei due rapporti), correzioni del giro 3 dalle 11:08 (orari dei giri dopo nella colonna "Orari" della
+tabella qui sotto). **Molto prima della stima, quindi per la regola del progetto il lavoro si rivede da
 capo:** il revisore esterno rifà i numeri dai file di partenza (vedi sotto). Motivi del tempo corto: il Verilog di lr10
 era già pubblicato dagli autori (la stima contava di ricostruirlo dalla configurazione), e gli script di installazione
 e di compilazione del repo hanno funzionato al primo colpo.
@@ -303,7 +309,8 @@ e di compilazione del repo hanno funzionato al primo colpo.
 prodotti, eseguita da un'altra istanza di Claude (specialisti in linea: quell'istanza non può lanciare sotto-agenti;
 Codex non installato). Revisore esterno: a ogni giro un'istanza di Claude nuova con solo i file e la domanda.
 
-| Giro | gstack `review` | Revisore esterno | Correzioni |
-| --- | --- | --- | --- |
-| 1 | PULITO: 0 CRITICO, 0 ALTO, 3 MEDIO (confronto O5 + O8 con BRAM diversi; durata scritta prima della fine; quote in istruzioni e somme senza secondo modo), 6 BASSO (memoria BHT da 1 bit persa: 5.605 memorie, non 5.508; G 16 di Gemmini; "uguale a" un file con 1.517.711 operazioni; "Tutto MISURATO" anche per colonne ipotetiche; uso di `conti_n4.py` sbagliato; totali di lr10 senza programma) | **NON PULITO**: 1 ALTO (O7: la soluzione a costo zero, banco di prova a 64 KiB, scartata senza prova; il dump di Parendi la dimostra), 1 MEDIO (stesso del gstack), 1 BASSO (G 16); 3 aperti (due programmi per URAM; VCPL con il vincolo; corsa di conferma per O7) | tutte fatte: O7 riscritta con la memoria usata (verificata con un programma nostro, punto 6), secondi modi per tutte le quote, regex della BHT, G 32 e 8, colonne etichettate, tabella O5 con la forma proposta, variante A5 e aperto A4 |
-| 2 | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO (controllo "al posto basta" che confrontava URAM invece di core con memoria; orario futuro scritto come MISURATO), 2 BASSO (5.497 invece di 5.502; `esegui.sh` e l'intestazione di `o5-quota-jq.txt` senza i comandi) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO (con 2 BRAM O5 confrontato con O8 "1 su 4" invece di "1 su 8"), 3 BASSO (5.502; A5 con O8 a 2 BRAM; G 8 di Gemmini: circa 3 URAM, non meno di 1); 3 aperti (A1 su lr10; banco dei registri sintetizzato prima; `WithExtMemSize` è del chip nel nostro flusso) | tutte fatte: controllo "al posto" sui core con memoria in tutti e due i programmi (64 core 68 contro 64, Gemmini 62 contro 20: non basta), forma "1 su N" con N dopo A1 e A2, casi O5 e A5 con "1 su 8", conti con 3 BRAM, orari misurati, comandi esatti in `esegui.sh` (rifatti e confrontati: stessi numeri), aperti P1-P3 in A1, A2, A4 |
+| Giro | Orari (UTC) | gstack `review` | Revisore esterno | Correzioni |
+| --- | --- | --- | --- | --- |
+| 1 | revisione 10:20-10:31, correzioni fino alle 10:42 | PULITO: 0 CRITICO, 0 ALTO, 3 MEDIO (confronto O5 + O8 con BRAM diversi; durata scritta prima della fine; quote in istruzioni e somme senza secondo modo), 6 BASSO (memoria BHT da 1 bit persa: 5.605 memorie, non 5.508; G 16 di Gemmini; "uguale a" un file con 1.517.711 operazioni; "Tutto MISURATO" anche per colonne ipotetiche; uso di `conti_n4.py` sbagliato; totali di lr10 senza programma) | **NON PULITO**: 1 ALTO (O7: la soluzione a costo zero, banco di prova a 64 KiB, scartata senza prova; il dump di Parendi la dimostra), 1 MEDIO (stesso del gstack), 1 BASSO (G 16); 3 aperti (due programmi per URAM; VCPL con il vincolo; corsa di conferma per O7) | tutte fatte: O7 riscritta con la memoria usata (verificata con un programma nostro, punto 6), secondi modi per tutte le quote, regex della BHT, G 32 e 8, colonne etichettate, tabella O5 con la forma proposta, variante A5 e aperto A4 |
+| 2 | revisione 10:42-10:52, correzioni fino alle 10:59 | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO (controllo "al posto basta" che confrontava URAM invece di core con memoria; orario futuro scritto come MISURATO), 2 BASSO (5.497 invece di 5.502; `esegui.sh` e l'intestazione di `o5-quota-jq.txt` senza i comandi) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO (con 2 BRAM O5 confrontato con O8 "1 su 4" invece di "1 su 8"), 3 BASSO (5.502; A5 con O8 a 2 BRAM; G 8 di Gemmini: circa 3 URAM, non meno di 1); 3 aperti (A1 su lr10; banco dei registri sintetizzato prima; `WithExtMemSize` è del chip nel nostro flusso) | tutte fatte: controllo "al posto" sui core con memoria in tutti e due i programmi (64 core 68 contro 64, Gemmini 62 contro 20: non basta), forma "1 su N" con N dopo A1 e A2, casi O5 e A5 con "1 su 8", conti con 3 BRAM, orari misurati, comandi esatti in `esegui.sh` (rifatti e confrontati: stessi numeri), aperti P1-P3 in A1, A2, A3 e A4 |
+| 3 | revisione 10:59-11:08, correzioni dalle 11:08 | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO (`WithExtMemSize` non portato in A3 e A4; A1 provava solo N = 4), 3 BASSO (riga 42 invece di 47 di `FnxRocket.scala`; orari promessi nella tabella e non scritti; il passo 1 di `esegui.sh` dà una riga diversa, il percorso del dump) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 4 BASSO (riga 42 invece di 47; A4 descritta in due modi; "cade dentro" con 9 URAM sotto il 10; 43,8 e 8,8 fatti a mano); 3 aperti (copie uguali solo con I1; G con copie intere nei core; memoria esterna del chip di Parendi) | tutte fatte: A3 conta operazioni e memorie di lr10 a 64 KiB, A4 prova il programma e non il chip; A1 con N = 4 e N = 8; riga 47; colonna degli orari; nota sul percorso in `esegui.sh`; 9-10 "sul minimo o appena sotto"; `conti_extra.sh` (due modi) per 43,8 e 8,8 |

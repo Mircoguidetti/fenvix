@@ -13,7 +13,8 @@ mkdir -p $T/ext && [ -d $T/ext/demo ] || git clone -q https://github.com/epfl-vl
 git -C $T/ext/demo checkout -q 46cb8a77c078a2ff19369894f2f8b80c55cd0037
 V=$T/ext/demo/workloads/src/rocket/BigRocket10x10CoreMeshConfig
 B=$T/ext/demo/workloads/src/chipyard-common/bench/mt-mm   # programma di prova del Makefile di Parendi (dump e hex)
-O=$T/rifatti; mkdir -p $O   # le uscite rifatte vanno qui: si confrontano con risultati/ (diff senza le righe che iniziano con #)
+O=$T/rifatti; mkdir -p $O   # le uscite rifatte vanno qui: si confrontano con risultati/ (diff senza le righe che iniziano con #;
+#   in o7-lr10-awk.txt cambia anche la riga del percorso del dump, che dipende da $T: i numeri sono gli stessi)
 N4_LISTA=$O/o7-lr10-lista.tsv python3 -I $QUI/memorie_verilog.py $V --quante 15 > $O/o7-lr10.txt
 bash $QUI/memorie_verilog.sh $V $B/mt-mm_32.dump $B/mt-mm_32.hex > $O/o7-lr10-awk.txt
 # 2. FNX-IR del Rocket a 64 core (come rocket/misura_core.sh 64, passi "elaborazione" e "conversione", più la mappa delle istanze)
@@ -57,3 +58,5 @@ for b in 4 3 2; do
   awk -v W=32768 -v BR=$b -v S="0.9452 0.9452 0.9452 0.9583 0.9583 0.9583" -v G="2 4 8 2 4 8" -f $QUI/conti_n4.awk $P/c64-f8-k256.core.tsv $P/c64-f8-k256.memorie.tsv
   awk -v W=32768 -v BR=$b -v S="0.2391 0.3851 0.4760" -v G="32 32 8" -f $QUI/conti_n4.awk $P/gemmini16-k80.core.tsv $P/gemmini16-k80.memorie.tsv
 done > $O/o8-o5-conti-awk.txt
+# 7. due conti piccoli del documento (43,8 URAM di Gemmini; 8,8 memorie per core con memoria di lr10), in due modi
+bash $QUI/conti_extra.sh > $O/conti-extra.txt
