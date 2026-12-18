@@ -13,7 +13,7 @@ Cosa conta (per FPGA; 1 URAM = 16.384 parole da 16 bit, `contratti/ISA.md`, `com
     tetto BRAM 420 e 504 (4 BRAM per core come Manticore; tutti STIMATI in `capacita/CAPACITA.md` §2).
   O5, programma condiviso fra G copie uguali con quota s nelle copie: programma per core = (1 - s) + s / G URAM
     (formula di `CAPACITA.md` §6), con s MISURATO da quota_ripetuta.py.
-Uso: python3 -I conti_n4.py PREFISSO --s 0.993 --G 64 [--s2 ... --G2 ...] [--nome NOME]
+Uso: python3 -I conti_n4.py PREFISSO [--s 0.9583 --G 8 ...] (--s e --G ripetibili, a coppie) [--bram 4] [--nome NOME]
 """
 import argparse
 import collections
@@ -97,6 +97,10 @@ def main():
     n = tot['core']
     print(f"in tutto: core {n}; URAM di dati oggi {tot['oggi']}, al_posto {tot['posto']}, insieme {tot['insieme']}, "
           f"una_a_testa {tot['una']}; riempimento del programma {100 * tot['prog'] / (n * 4096):.1f}% di {n} URAM")
+    corti = sum(1 for _f, _c, pp, _pm, _n in core if pp <= 2048)
+    print(f'due programmi in una URAM (una porta per core, al più 2.048 parole ciascuno): core che stanno {corti} su {n}'
+          f" ({'tutti: URAM di programma ' + str(n) + ' -> ' + str(-(-n // 2)) if corti == n else 'non tutti'}); "
+          f'core per FPGA con programma 0,5 URAM: oggi {core_per_fpga(0.5, W // URAM)}, 1 su 4 {core_per_fpga(0.5, 0.5)}')
     print(f'O8, core per FPGA (800 / 960 URAM libere, {o.bram:g} BRAM per core: tetto {BRAM_TETTO[0]} / {BRAM_TETTO[1]}), '
           'densità della FPGA più carica:')
     casi = [('oggi', W // URAM), ('al_posto', tot['max_posto']), ('insieme', tot['max_insieme']),
@@ -117,7 +121,7 @@ def main():
         prog = (1 - s) + s / G
         print(f'O5, s {s:.4f}, G {G}: programma per core {prog:.4f} URAM; URAM di programma {n} -> {n * prog:.0f} '
               f'(risparmio {n * (1 - prog):.0f}, {100 * (1 - prog):.1f}%)')
-        for nome, d in casi:
+        for nome, d in casi + [('1 su 4', 0.5)]:
             c = core_per_fpga(prog, d)
             print(f'  con O8 {nome:11s}: {c[0]} / {c[1]} core per FPGA')
     return 0

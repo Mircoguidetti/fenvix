@@ -1,4 +1,4 @@
-# comando: for b in 4 2: conti_n4.py c64-f8-k256 --s 0.9452/0.9583 --G 2/4/8 --bram $b; conti_n4.py gemmini16-k80 --s 0.2391/0.3851/0.4760 --G 16 --bram $b (s da o5-quota.txt)
+# comando: for b in 4 2: conti_n4.py c64-f8-k256 --s 0.9452 --G 2 --s 0.9452 --G 4 --s 0.9452 --G 8 --s 0.9583 --G 2 --s 0.9583 --G 4 --s 0.9583 --G 8 --bram $b; conti_n4.py gemmini16-k80 --s 0.2391 --G 32 --s 0.3851 --G 32 --s 0.4760 --G 8 --bram $b (s da o5-quota.txt; G: 8 copie del 64 core per FPGA; Gemmini 8 PE per core su 256 -> G 32, con le corsie G 8)
 # Rocket a 64 core, 8 FPGA, k 256 (risultati/c64-f8-k256); W per core oggi 32768 parole = 2 URAM di dati
 FPGA | core | core con memorie | memorie | parole di memoria | URAM dati: oggi, al_posto, insieme, una_a_testa | parole di programma (media per core, massimo)
 0 | 256 | 66 | 116 | 161948 | 512, 66, 10, 116 | 1129, 1282
@@ -10,6 +10,7 @@ FPGA | core | core con memorie | memorie | parole di memoria | URAM dati: oggi, 
 6 | 256 | 68 | 163 | 147688 | 512, 68, 10, 163 | 1106, 1246
 7 | 256 | 68 | 112 | 144040 | 512, 68, 9, 112 | 1077, 1233
 in tutto: core 2048; URAM di dati oggi 4096, al_posto 524, insieme 76, una_a_testa 946; riempimento del programma 26.9% di 2048 URAM
+due programmi in una URAM (una porta per core, al più 2.048 parole ciascuno): core che stanno 2048 su 2048 (tutti: URAM di programma 2048 -> 1024); core per FPGA con programma 0,5 URAM: oggi [320, 384], 1 su 4 [420, 504]
 O8, core per FPGA (800 / 960 URAM libere, 4 BRAM per core: tetto 420 / 504), densità della FPGA più carica:
   oggi        delta 2.0000 URAM di dati per core -> 266 / 320 core per FPGA (+0% / +0%)
   al_posto    delta 0.2812 URAM di dati per core -> 420 / 504 core per FPGA (+58% / +57%)
@@ -23,36 +24,43 @@ O5, s 0.9452, G 2: programma per core 0.5274 URAM; URAM di programma 2048 -> 108
   con O8 al_posto   : 420 / 504 core per FPGA
   con O8 insieme    : 420 / 504 core per FPGA
   con O8 una_a_testa: 420 / 504 core per FPGA
+  con O8 1 su 4     : 420 / 504 core per FPGA
 O5, s 0.9452, G 4: programma per core 0.2911 URAM; URAM di programma 2048 -> 596 (risparmio 1452, 70.9%)
   con O8 oggi       : 349 / 419 core per FPGA
   con O8 al_posto   : 420 / 504 core per FPGA
   con O8 insieme    : 420 / 504 core per FPGA
   con O8 una_a_testa: 420 / 504 core per FPGA
+  con O8 1 su 4     : 420 / 504 core per FPGA
 O5, s 0.9452, G 8: programma per core 0.1729 URAM; URAM di programma 2048 -> 354 (risparmio 1694, 82.7%)
   con O8 oggi       : 368 / 441 core per FPGA
   con O8 al_posto   : 420 / 504 core per FPGA
   con O8 insieme    : 420 / 504 core per FPGA
   con O8 una_a_testa: 420 / 504 core per FPGA
+  con O8 1 su 4     : 420 / 504 core per FPGA
 O5, s 0.9583, G 2: programma per core 0.5209 URAM; URAM di programma 2048 -> 1067 (risparmio 981, 47.9%)
   con O8 oggi       : 317 / 380 core per FPGA
   con O8 al_posto   : 420 / 504 core per FPGA
   con O8 insieme    : 420 / 504 core per FPGA
   con O8 una_a_testa: 420 / 504 core per FPGA
+  con O8 1 su 4     : 420 / 504 core per FPGA
 O5, s 0.9583, G 4: programma per core 0.2813 URAM; URAM di programma 2048 -> 576 (risparmio 1472, 71.9%)
   con O8 oggi       : 350 / 420 core per FPGA
   con O8 al_posto   : 420 / 504 core per FPGA
   con O8 insieme    : 420 / 504 core per FPGA
   con O8 una_a_testa: 420 / 504 core per FPGA
+  con O8 1 su 4     : 420 / 504 core per FPGA
 O5, s 0.9583, G 8: programma per core 0.1615 URAM; URAM di programma 2048 -> 331 (risparmio 1717, 83.9%)
   con O8 oggi       : 370 / 444 core per FPGA
   con O8 al_posto   : 420 / 504 core per FPGA
   con O8 insieme    : 420 / 504 core per FPGA
   con O8 una_a_testa: 420 / 504 core per FPGA
+  con O8 1 su 4     : 420 / 504 core per FPGA
 
 # Gemmini 16x16 + Rocket, 1 FPGA, k 80 (risultati/gemmini16-k80); W per core oggi 32768 parole = 2 URAM di dati
 FPGA | core | core con memorie | memorie | parole di memoria | URAM dati: oggi, al_posto, insieme, una_a_testa | parole di programma (media per core, massimo)
 0 | 80 | 62 | 161 | 219680 | 160, 69, 14, 166 | 2713, 2951
 in tutto: core 80; URAM di dati oggi 160, al_posto 69, insieme 14, una_a_testa 166; riempimento del programma 66.2% di 80 URAM
+due programmi in una URAM (una porta per core, al più 2.048 parole ciascuno): core che stanno 0 su 80 (non tutti); core per FPGA con programma 0,5 URAM: oggi [320, 384], 1 su 4 [420, 504]
 O8, core per FPGA (800 / 960 URAM libere, 4 BRAM per core: tetto 420 / 504), densità della FPGA più carica:
   oggi        delta 2.0000 URAM di dati per core -> 266 / 320 core per FPGA (+0% / +0%)
   al_posto    delta 0.8625 URAM di dati per core -> 420 / 504 core per FPGA (+58% / +57%)
@@ -61,21 +69,24 @@ O8, core per FPGA (800 / 960 URAM libere, 4 BRAM per core: tetto 420 / 504), den
 1 core su 2 con 2 URAM: URAM di dati per FPGA 80; servono insieme al più 14 (basta), al_posto al più 69 (basta); core per FPGA 400 / 480
 1 core su 4 con 2 URAM: URAM di dati per FPGA 40; servono insieme al più 14 (basta), al_posto al più 69 (NON basta); core per FPGA 420 / 504
 1 core su 8 con 2 URAM: URAM di dati per FPGA 20; servono insieme al più 14 (basta), al_posto al più 69 (NON basta); core per FPGA 420 / 504
-O5, s 0.2391, G 16: programma per core 0.7758 URAM; URAM di programma 80 -> 62 (risparmio 18, 22.4%)
-  con O8 oggi       : 288 / 345 core per FPGA
+O5, s 0.2391, G 32: programma per core 0.7684 URAM; URAM di programma 80 -> 61 (risparmio 19, 23.2%)
+  con O8 oggi       : 288 / 346 core per FPGA
   con O8 al_posto   : 420 / 504 core per FPGA
   con O8 insieme    : 420 / 504 core per FPGA
-  con O8 una_a_testa: 280 / 336 core per FPGA
-O5, s 0.3851, G 16: programma per core 0.6390 URAM; URAM di programma 80 -> 51 (risparmio 29, 36.1%)
-  con O8 oggi       : 303 / 363 core per FPGA
+  con O8 una_a_testa: 281 / 337 core per FPGA
+  con O8 1 su 4     : 420 / 504 core per FPGA
+O5, s 0.3851, G 32: programma per core 0.6269 URAM; URAM di programma 80 -> 50 (risparmio 30, 37.3%)
+  con O8 oggi       : 304 / 365 core per FPGA
   con O8 al_posto   : 420 / 504 core per FPGA
   con O8 insieme    : 420 / 504 core per FPGA
-  con O8 una_a_testa: 294 / 353 core per FPGA
-O5, s 0.4760, G 16: programma per core 0.5537 URAM; URAM di programma 80 -> 44 (risparmio 36, 44.6%)
-  con O8 oggi       : 313 / 375 core per FPGA
+  con O8 una_a_testa: 296 / 355 core per FPGA
+  con O8 1 su 4     : 420 / 504 core per FPGA
+O5, s 0.4760, G 8: programma per core 0.5835 URAM; URAM di programma 80 -> 47 (risparmio 33, 41.6%)
+  con O8 oggi       : 309 / 371 core per FPGA
   con O8 al_posto   : 420 / 504 core per FPGA
   con O8 insieme    : 420 / 504 core per FPGA
-  con O8 una_a_testa: 304 / 365 core per FPGA
+  con O8 una_a_testa: 300 / 361 core per FPGA
+  con O8 1 su 4     : 420 / 504 core per FPGA
 
 # Rocket a 64 core, 8 FPGA, k 256 (risultati/c64-f8-k256); W per core oggi 32768 parole = 2 URAM di dati
 FPGA | core | core con memorie | memorie | parole di memoria | URAM dati: oggi, al_posto, insieme, una_a_testa | parole di programma (media per core, massimo)
@@ -88,6 +99,7 @@ FPGA | core | core con memorie | memorie | parole di memoria | URAM dati: oggi, 
 6 | 256 | 68 | 163 | 147688 | 512, 68, 10, 163 | 1106, 1246
 7 | 256 | 68 | 112 | 144040 | 512, 68, 9, 112 | 1077, 1233
 in tutto: core 2048; URAM di dati oggi 4096, al_posto 524, insieme 76, una_a_testa 946; riempimento del programma 26.9% di 2048 URAM
+due programmi in una URAM (una porta per core, al più 2.048 parole ciascuno): core che stanno 2048 su 2048 (tutti: URAM di programma 2048 -> 1024); core per FPGA con programma 0,5 URAM: oggi [320, 384], 1 su 4 [800, 960]
 O8, core per FPGA (800 / 960 URAM libere, 2 BRAM per core: tetto 840 / 1008), densità della FPGA più carica:
   oggi        delta 2.0000 URAM di dati per core -> 266 / 320 core per FPGA (+0% / +0%)
   al_posto    delta 0.2812 URAM di dati per core -> 624 / 749 core per FPGA (+135% / +134%)
@@ -101,36 +113,43 @@ O5, s 0.9452, G 2: programma per core 0.5274 URAM; URAM di programma 2048 -> 108
   con O8 al_posto   : 840 / 1008 core per FPGA
   con O8 insieme    : 840 / 1008 core per FPGA
   con O8 una_a_testa: 687 / 824 core per FPGA
+  con O8 1 su 4     : 778 / 934 core per FPGA
 O5, s 0.9452, G 4: programma per core 0.2911 URAM; URAM di programma 2048 -> 596 (risparmio 1452, 70.9%)
   con O8 oggi       : 349 / 419 core per FPGA
   con O8 al_posto   : 840 / 1008 core per FPGA
   con O8 insieme    : 840 / 1008 core per FPGA
   con O8 una_a_testa: 840 / 1008 core per FPGA
+  con O8 1 su 4     : 840 / 1008 core per FPGA
 O5, s 0.9452, G 8: programma per core 0.1729 URAM; URAM di programma 2048 -> 354 (risparmio 1694, 82.7%)
   con O8 oggi       : 368 / 441 core per FPGA
   con O8 al_posto   : 840 / 1008 core per FPGA
   con O8 insieme    : 840 / 1008 core per FPGA
   con O8 una_a_testa: 840 / 1008 core per FPGA
+  con O8 1 su 4     : 840 / 1008 core per FPGA
 O5, s 0.9583, G 2: programma per core 0.5209 URAM; URAM di programma 2048 -> 1067 (risparmio 981, 47.9%)
   con O8 oggi       : 317 / 380 core per FPGA
   con O8 al_posto   : 840 / 1008 core per FPGA
   con O8 insieme    : 840 / 1008 core per FPGA
   con O8 una_a_testa: 691 / 829 core per FPGA
+  con O8 1 su 4     : 783 / 940 core per FPGA
 O5, s 0.9583, G 4: programma per core 0.2813 URAM; URAM di programma 2048 -> 576 (risparmio 1472, 71.9%)
   con O8 oggi       : 350 / 420 core per FPGA
   con O8 al_posto   : 840 / 1008 core per FPGA
   con O8 insieme    : 840 / 1008 core per FPGA
   con O8 una_a_testa: 840 / 1008 core per FPGA
+  con O8 1 su 4     : 840 / 1008 core per FPGA
 O5, s 0.9583, G 8: programma per core 0.1615 URAM; URAM di programma 2048 -> 331 (risparmio 1717, 83.9%)
   con O8 oggi       : 370 / 444 core per FPGA
   con O8 al_posto   : 840 / 1008 core per FPGA
   con O8 insieme    : 840 / 1008 core per FPGA
   con O8 una_a_testa: 840 / 1008 core per FPGA
+  con O8 1 su 4     : 840 / 1008 core per FPGA
 
 # Gemmini 16x16 + Rocket, 1 FPGA, k 80 (risultati/gemmini16-k80); W per core oggi 32768 parole = 2 URAM di dati
 FPGA | core | core con memorie | memorie | parole di memoria | URAM dati: oggi, al_posto, insieme, una_a_testa | parole di programma (media per core, massimo)
 0 | 80 | 62 | 161 | 219680 | 160, 69, 14, 166 | 2713, 2951
 in tutto: core 80; URAM di dati oggi 160, al_posto 69, insieme 14, una_a_testa 166; riempimento del programma 66.2% di 80 URAM
+due programmi in una URAM (una porta per core, al più 2.048 parole ciascuno): core che stanno 0 su 80 (non tutti); core per FPGA con programma 0,5 URAM: oggi [320, 384], 1 su 4 [800, 960]
 O8, core per FPGA (800 / 960 URAM libere, 2 BRAM per core: tetto 840 / 1008), densità della FPGA più carica:
   oggi        delta 2.0000 URAM di dati per core -> 266 / 320 core per FPGA (+0% / +0%)
   al_posto    delta 0.8625 URAM di dati per core -> 429 / 515 core per FPGA (+61% / +61%)
@@ -139,19 +158,22 @@ O8, core per FPGA (800 / 960 URAM libere, 2 BRAM per core: tetto 840 / 1008), de
 1 core su 2 con 2 URAM: URAM di dati per FPGA 80; servono insieme al più 14 (basta), al_posto al più 69 (basta); core per FPGA 400 / 480
 1 core su 4 con 2 URAM: URAM di dati per FPGA 40; servono insieme al più 14 (basta), al_posto al più 69 (NON basta); core per FPGA 533 / 640
 1 core su 8 con 2 URAM: URAM di dati per FPGA 20; servono insieme al più 14 (basta), al_posto al più 69 (NON basta); core per FPGA 640 / 768
-O5, s 0.2391, G 16: programma per core 0.7758 URAM; URAM di programma 80 -> 62 (risparmio 18, 22.4%)
-  con O8 oggi       : 288 / 345 core per FPGA
-  con O8 al_posto   : 488 / 585 core per FPGA
+O5, s 0.2391, G 32: programma per core 0.7684 URAM; URAM di programma 80 -> 61 (risparmio 19, 23.2%)
+  con O8 oggi       : 288 / 346 core per FPGA
+  con O8 al_posto   : 490 / 588 core per FPGA
   con O8 insieme    : 840 / 1008 core per FPGA
-  con O8 una_a_testa: 280 / 336 core per FPGA
-O5, s 0.3851, G 16: programma per core 0.6390 URAM; URAM di programma 80 -> 51 (risparmio 29, 36.1%)
-  con O8 oggi       : 303 / 363 core per FPGA
-  con O8 al_posto   : 532 / 639 core per FPGA
+  con O8 una_a_testa: 281 / 337 core per FPGA
+  con O8 1 su 4     : 630 / 756 core per FPGA
+O5, s 0.3851, G 32: programma per core 0.6269 URAM; URAM di programma 80 -> 50 (risparmio 30, 37.3%)
+  con O8 oggi       : 304 / 365 core per FPGA
+  con O8 al_posto   : 537 / 644 core per FPGA
   con O8 insieme    : 840 / 1008 core per FPGA
-  con O8 una_a_testa: 294 / 353 core per FPGA
-O5, s 0.4760, G 16: programma per core 0.5537 URAM; URAM di programma 80 -> 44 (risparmio 36, 44.6%)
-  con O8 oggi       : 313 / 375 core per FPGA
-  con O8 al_posto   : 564 / 677 core per FPGA
+  con O8 una_a_testa: 296 / 355 core per FPGA
+  con O8 1 su 4     : 709 / 851 core per FPGA
+O5, s 0.4760, G 8: programma per core 0.5835 URAM; URAM di programma 80 -> 47 (risparmio 33, 41.6%)
+  con O8 oggi       : 309 / 371 core per FPGA
+  con O8 al_posto   : 553 / 663 core per FPGA
   con O8 insieme    : 840 / 1008 core per FPGA
-  con O8 una_a_testa: 304 / 365 core per FPGA
+  con O8 una_a_testa: 300 / 361 core per FPGA
+  con O8 1 su 4     : 738 / 886 core per FPGA
 

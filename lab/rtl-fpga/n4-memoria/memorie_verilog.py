@@ -19,7 +19,7 @@ PAROLA, URAM, W_MAX = 16, 16384, 32768
 
 RE_MOD = re.compile(r'^\s*module\s+(\w+)\s*(#\s*\((.*?)\))?\s*[(;]', re.S | re.M)
 RE_PAR = re.compile(r'parameter\s+(?:\w+\s+)?(\w+)\s*=\s*([^,)\n]+)')
-RE_MEM = re.compile(r'^\s*(?:reg|logic)\s*\[([^\]]+):([^\]]+)\]\s*(\w+)\s*\[([^\]]+):([^\]]+)\]\s*;', re.M)
+RE_MEM = re.compile(r'^\s*(?:reg|logic)\s*(?:\[([^\]]+):([^\]]+)\])?\s*(\w+)\s*\[([^\]]+):([^\]]+)\]\s*;', re.M)
 RE_IST = re.compile(r'^\s*(\w+)\s*(#\s*\((?:[^()]|\([^()]*\))*\))?\s*(\w+)\s*\(', re.M)
 RE_OVR = re.compile(r'\.(\w+)\s*\(\s*([^()]+?)\s*\)')
 
@@ -65,7 +65,7 @@ def cammina(moduli, cima):
         for m in RE_MEM.finditer(d['testo']):
             if m.group(3).startswith('_RAND'):
                 continue
-            w = abs(valuta(m.group(1), par) - valuta(m.group(2), par)) + 1
+            w = abs(valuta(m.group(1), par) - valuta(m.group(2), par)) + 1 if m.group(1) else 1  # `reg x[0:N]`: 1 bit
             p = abs(valuta(m.group(5), par) - valuta(m.group(4), par)) + 1
             memorie.append((percorso + '/' + m.group(3), mod, w, p))
         for m in RE_IST.finditer(d['testo']):
@@ -108,6 +108,11 @@ def main():
     print(f'# {os.path.abspath(o.cartella)}, cima {o.cima}')
     print(f'moduli letti {len(moduli)}, istanze di RocketTile {core}')
     print(f'memorie fisiche {len(memorie)}, memorie logiche {len(logiche)}, bit in tutto {bit} ({bit / 8 / 1024:.1f} KiB)')
+    tot = sum(x['parole'] for x in logiche.values())
+    banco = sum(x['parole'] for k, x in logiche.items() if k.endswith('/srams/mem/storage'))  # SimRAMLoadHex
+    piccole = sum(1 for x in logiche.values() if x['parole'] < 64)
+    print(f'parole da 16 bit in tutto {tot} ({tot / URAM:.2f} URAM se messe insieme); senza la memoria del banco di prova '
+          f'(SimRAMLoadHex) {tot - banco} ({(tot - banco) / URAM:.2f} URAM); memorie sotto 64 parole {piccole}')
     ordine = sorted(logiche.items(), key=lambda kv: -kv[1]['parole'])
     print(f'le {o.quante} memorie logiche più grandi (parole da 16 bit; 1 URAM = {URAM}, massimo per core {W_MAX}):')
     for k, x in ordine[:o.quante]:

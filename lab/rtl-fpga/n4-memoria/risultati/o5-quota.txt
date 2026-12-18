@@ -8,3 +8,8 @@ istruzioni FNX-W (legalizza, senza catene né LUT): 220701; per copia {332: 256}
 # /tmp/n4/gem/serie.fnx; blocco: /acc_scale_unit/activated_data_e_scaled_(?:muladder|in_to_rec_fn|rec_fn_to_in)(_[0-9]+|)/
 operazioni FNX-IR: 123145; copie 16; operazioni per copia {841: 16}; nelle copie 13456 (10.93%); fuori 109689
 istruzioni FNX-W (legalizza, senza catene né LUT): 220701; per copia {1274: 1, 1252: 15}; nelle copie 20054 (9.09%); fuori 200647
+# PE e corsie insieme (somma delle due righe sopra, fatta dal programma; le copie hanno dimensioni diverse, quindi l'avviso è atteso)
+# /tmp/n4/gem/serie.fnx; blocco: (/mesh/mesh/mesh_[0-9]+_[0-9]+/|/acc_scale_unit/activated_data_e_scaled_)
+operazioni FNX-IR: 123145; copie 257; operazioni per copia {13456: 1, 115: 256}; nelle copie 42896 (34.83%); fuori 80249
+ATTENZIONE: copie con numeri di operazioni diversi (non tutte uguali)
+istruzioni FNX-W (legalizza, senza catene né LUT): 220701; per copia {20054: 1, 332: 256}; nelle copie 105046 (47.60%); fuori 115655

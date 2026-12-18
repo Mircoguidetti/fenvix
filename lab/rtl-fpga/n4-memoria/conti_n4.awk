@@ -1,12 +1,12 @@
 # O8 e O5, secondo modo indipendente da conti_n4.py: legge PREFISSO.memorie.tsv (non la colonna parole_memoria di
 # core.tsv, che usa il Python) e PREFISSO.core.tsv solo per contare i core; rifà i quattro conti delle URAM di dati
 # (oggi, al_posto, insieme, una_a_testa), i core per FPGA e il programma condiviso.
-# Uso: awk -v W=32768 [-v BR=4] -v S="0.3851 0.4760" -v G="16 16" -f conti_n4.awk PREFISSO.core.tsv PREFISSO.memorie.tsv
+# Uso (S e G: quote e copie del programma condiviso): awk -v W=32768 [-v BR=4] -v S="0.3851 0.4760" -v G="16 16" -f conti_n4.awk PREFISSO.core.tsv PREFISSO.memorie.tsv
 function ceil_u(p) { return int((p + 16383) / 16384) }
 function minimo(a, b) { return a < b ? a : b }
 function core_fpga(prog, d, L, B) { return minimo(int(L / (prog + d) + 1e-9), B) }
 FNR == 1 { file++; next }
-file == 1 { core[$1]++; ncore++; next }
+file == 1 { core[$1]++; ncore++; if ($3 <= 2048) corti++; next }
 file == 2 {
   f = $1; c = $2; p = $3
   uso[f SUBSEP c] += p
@@ -45,11 +45,13 @@ END {
     for (f in core) { d = int(core[f] / N) * 2; if (d < mi) mi = d; if (insieme[f] > mxi) mxi = insieme[f]; if (posto[f] > mxp) mxp = posto[f] }
     printf "1 core su %d con 2 URAM: dati per FPGA %d, insieme %d %s, al_posto %d %s, core per FPGA %d/%d\n", N, mi, mxi, (mxi <= mi ? "basta" : "NON basta"), mxp, (mxp <= mi ? "basta" : "NON basta"), core_fpga(1, 2 / N, 800, B1), core_fpga(1, 2 / N, 960, B2)
   }
+  printf "due programmi per URAM: core con al più 2048 parole %d su %d; core per FPGA con 0,5 URAM di programma: oggi %d/%d, 1 su 4 %d/%d\n", corti, ncore, core_fpga(0.5, du, 800, B1), core_fpga(0.5, du, 960, B2), core_fpga(0.5, 0.5, 800, B1), core_fpga(0.5, 0.5, 960, B2)
   ns = split(S, ss, " "); split(G, gg, " ")
   for (i = 1; i <= ns; i++) {
     pr = (1 - ss[i]) + ss[i] / gg[i]
-    printf "programma condiviso s %s G %s: %.4f URAM per core, URAM di programma %d -> %.0f; core per FPGA oggi %d/%d, al_posto %d/%d, insieme %d/%d\n", \
+    printf "programma condiviso s %s G %s: %.4f URAM per core, URAM di programma %d -> %.0f; core per FPGA oggi %d/%d, al_posto %d/%d, insieme %d/%d, 1 su 4 %d/%d\n", \
       ss[i], gg[i], pr, ncore, ncore * pr, core_fpga(pr, du, 800, B1), core_fpga(pr, du, 960, B2), \
-      core_fpga(pr, dp, 800, B1), core_fpga(pr, dp, 960, B2), core_fpga(pr, di, 800, B1), core_fpga(pr, di, 960, B2)
+      core_fpga(pr, dp, 800, B1), core_fpga(pr, dp, 960, B2), core_fpga(pr, di, 800, B1), core_fpga(pr, di, 960, B2), \
+      core_fpga(pr, 0.5, 800, B1), core_fpga(pr, 0.5, 960, B2)
   }
 }

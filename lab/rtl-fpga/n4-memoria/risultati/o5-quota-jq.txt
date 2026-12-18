@@ -1,6 +1,18 @@
+# secondo modo: jq per le operazioni (quota_ripetuta.sh), jq + awk per le istruzioni (quota_w.sh, sull'elenco di quota_ripetuta.py --scrivi-w)
 # /tmp/n4/c64/rocket.ist.json, blocco ^ldut/tile_prci_domain(_[0-9]+)?/
 operazioni: 1470854, nelle copie: 1390272
 operazioni per copia (valori diversi): [21723], copie: 64
 # /tmp/n4/gem/serie.ist.json, blocco /mesh/mesh/mesh_[0-9]+_[0-9]+(/|$)
 operazioni: 123145, nelle copie: 29440
 operazioni per copia (valori diversi): [115], copie: 256
+# /tmp/n4/gem/serie.ist.json, blocco /acc_scale_unit/activated_data_e_scaled_(muladder|in_to_rec_fn|rec_fn_to_in)(_[0-9]+)?(/|$)
+operazioni: 123145, nelle copie: 13456
+operazioni per copia (valori diversi): [841], copie: 16
+# /tmp/n4/gem/serie.ist.json, blocco (/mesh/mesh/mesh_[0-9]+_[0-9]+|/acc_scale_unit/activated_data_e_scaled_[a-z_0-9]+)(/|$)
+operazioni: 123145, nelle copie: 42896
+operazioni per copia (valori diversi): [11,35,83,110,115,602], copie: 336
+# istruzioni FNX-W
+istruzioni FNX-W 2280813; copie 64; nelle copie 2185789 (95.83%); istruzioni per copia: 63 x 34153 1 x 34150
+istruzioni FNX-W 220701; copie 256; nelle copie 84992 (38.51%); istruzioni per copia: 256 x 332
+istruzioni FNX-W 220701; copie 16; nelle copie 20054 (9.09%); istruzioni per copia: 1 x 1274 15 x 1252
+istruzioni FNX-W 220701; copie 257; nelle copie 105046 (47.60%); istruzioni per copia: 256 x 332 1 x 20054

@@ -9,7 +9,8 @@ Blocco ripetuto = istanza il cui percorso corrisponde all'espressione data (es. 
      del registro, della memoria o di nessuno (uscite).
 Se l'espressione ha un gruppo, la copia è il gruppo (pezzi con nomi diversi della stessa copia, es. le 16 corsie
 dell'unità di scala di Gemmini). Controlla che tutte le copie abbiano lo stesso numero di operazioni (se no, non sono uguali e lo scrive).
-Uso: python -I quota_ripetuta.py X.fnx X.ist.json ESPRESSIONE [--senza-w]
+Uso: python -I quota_ripetuta.py X.fnx X.ist.json ESPRESSIONE [--senza-w] [--scrivi-w FILE]
+--scrivi-w scrive, per ogni istruzione FNX-W, da dove nasce (tipo e nome o numero), per il secondo modo (quota_w.sh).
 """
 import argparse
 import collections
@@ -31,6 +32,7 @@ def main():
     a.add_argument('ist')
     a.add_argument('espressione')
     a.add_argument('--senza-w', action='store_true')
+    a.add_argument('--scrivi-w')
     o = a.parse_args()
     rx = re.compile(o.espressione)
     m = json.load(open(o.ist))
@@ -61,6 +63,11 @@ def main():
     regs = {i: r['nome'] for i, r in f.regs.items()}
     mems = {i: x['nome'] for i, x in f.mems.items()}
     ist_reg, ist_mem = m['registri'], m['memorie']
+    if o.scrivi_w:
+        with open(o.scrivi_w, 'w') as out:
+            for tipo, chi in W.da_dove:
+                nome = regs.get(chi, '') if tipo == 'next' else mems.get(chi, '') if tipo == 'memw' else chi
+                out.write(f'{tipo}\t{nome}\n')
     cw = collections.Counter()
     for tipo, chi in W.da_dove:
         if tipo == 'op':
