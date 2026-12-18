@@ -47,16 +47,30 @@ def main():
             continue                                 # K = 1 è "F2 oggi"
         v = F_MOTORE / (VCPL_64 * rap[K]) / 1e3
         casi.append((f'F2 catena K={K} (VCPL x {rap[K]:.3f}) + host', v + F2_HOST_CORE * F2_HOST_KHZ, F2_PREZZO))
-    base1 = casi[0][1] / casi[0][2]
-    base2 = casi[0][2] / (casi[0][1] * 1e3 * 3600) * 1e9
+    # Modo 1: kHz in tutto / prezzo orario. Modo 2 (indipendente, da zero dai dati di partenza): tempo di macchina
+    # per un ciclo simulato (secondi), poi dollari per 10^9 cicli = prezzo al secondo x tempo per ciclo x 10^9.
+    def tempo_ciclo(nome):
+        if nome.startswith('Verilator'):
+            return 1 / (VL_KHZ * 1e3) / C7A[0]                      # un ciclo su un core, 192 core in parallelo
+        host = 1 / (F2_HOST_CORE * F2_HOST_KHZ * 1e3)
+        if 'catena' in nome:
+            K = int(nome.split('K=')[1].split()[0])
+            t_k = K * VCPL_64 * rap[K] / F_MOTORE                   # K test a turno: K x VCPL_K cicli di macchina
+            fpga = t_k / K
+        else:
+            t_x = 2e-6 if '2 µs' in nome else 10e-6
+            fpga = VCPL_64 / F_MOTORE + t_x
+        if 'host' not in nome:
+            return fpga
+        return 1 / (1 / fpga + 1 / host)                            # FPGA e host lavorano insieme
+    m2_vl = C7A[1] / 3600 * tempo_ciclo(casi[0][0]) * 1e9
     print('caso | kHz in tutto | $/h | kHz per $/h (modo 1) | $ per 10^9 cicli (modo 2) | rispetto a Verilator (1) | (2)')
     for nome, khz, prezzo in casi:
         m1 = khz / prezzo
-        m2 = prezzo / (khz * 1e3 * 3600) * 1e9
-        r1, r2 = m1 / base1, base2 / m2
-        assert abs(r1 - r2) < 1e-9, (r1, r2)
+        m2 = prezzo / 3600 * tempo_ciclo(nome) * 1e9
+        r1, r2 = m1 / (casi[0][1] / casi[0][2]), m2_vl / m2
+        assert abs(r1 - r2) < 0.01, (nome, r1, r2)                  # i due modi devono dare lo stesso rapporto
         print(f'{nome} | {khz:.1f} | {prezzo:.2f} | {m1:.2f} | {m2:.3f} | {r1:.2f} | {r2:.2f}')
-
 
 if __name__ == '__main__':
     main()

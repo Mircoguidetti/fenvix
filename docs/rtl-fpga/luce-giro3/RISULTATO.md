@@ -76,16 +76,17 @@ operazioni che PicoRV32 non usa (mul, div e shrs larghi, confronti con segno lar
 | 8 PicoRV32 (15.888 op.) | 0,698 M | 0,123 M | 0,366 M | **0,561 M** | 0,169 M | **0,80** |
 
 (Con il programma intero, 8 core: Verilator 0,761 M, lotti B=8 0,544-0,577 M, 0,72-0,76.) **Attenzione al rumore
-(revisore esterno, giro 1):** con il processo fissato su un core, Verilator su questa macchina va da 3,9 a 7,5 M cicli/s
-fra una corsa e l'altra; il rapporto lotti/Verilator sta fra 0,73 e 1,23 (mediana circa 0,91) con 1 core, 0,55-0,83
-(mediana circa 0,66) con 2 core, 0,76-0,82 con 8 core. Con 1 core quindi è circa pari, dentro il rumore; con 2 e 8
-core è sotto.
+(trovato dal revisore esterno al giro 1, poi misurato da me: `lotti/risultati/rumore.txt`, 5 corse alternate per
+chip, processo fissato su un core).** Verilator su questa macchina va da 3,9 a 7,6 M cicli/s fra una corsa e l'altra
+(1 core). Rapporto lotti B=8 / Verilator, mediana (minimo-massimo): 0,88 (0,75-1,38) con 1 core, 0,85 (0,61-1,09) con
+2 core, 0,79 (0,74-0,96) con 8 core. Migliore corsa contro migliore corsa: 6,35/7,58 = 0,84, 2,74/4,34 = 0,63,
+0,587/0,790 = 0,74. Con 1 core quindi è vicino alla pari ma sotto; con 2 e 8 core è sotto.
 
 **Perché non regge.** Le istruzioni SIMD fanno davvero 8 test con una istruzione: B=8 è 2,6-4,7 volte B=1. Ma il
 codice senza salti costa 3-7 volte quello di Verilator per un test (B=1 contro Verilator: 3,0, 6,9 e 5,7). Il motivo
 probabile (giudizio, non misurato) è che Verilator salta i rami non presi e ottimizza il codice, mentre qui ogni
-operazione si calcola sempre. Le due cose si mangiano: resta 0,68-0,88× in queste corse (0,66-0,91 come mediane del revisore). B=16 è
-peggio di B=8 (due registri AVX-512 per valore: il compilatore spilla). **Butto L1 come luce.** Piano B provato
+operazione si calcola sempre. Le due cose si mangiano: resta 0,68-0,88× in queste corse (0,63-0,84 migliore contro migliore, sopra). B=16 è
+peggio di B=8 (due registri AVX-512 per valore; motivo probabile: il compilatore spilla, giudizio non misurato). **Butto L1 come luce.** Piano B provato
 solo a parole: valori da 32 bit (16 corsie) potrebbero dare fino a 2× su PicoRV32, ma il punto di partenza è sotto
 Verilator e non arriva a una differenza "da Olix" (giudizio, STIMATO).
 
@@ -102,8 +103,8 @@ La latenza dei salti della rete non è divisa per K: il conto è prudente.
 | k (core) | K=1 VCPL | K=2 | K=4 | K=14 | lavoro core più carico | registri per core | **totale K=14 / K=1, stessi core** |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 32 | 1.077 | 1.070 | 1.067 | 1.064 | 1.064 | 364-377 | 1,01 |
-| 64 | 699 | 652 | 643 | 627 | 590 | 246-268 | 1,12 |
-| 128 | 659 | 407 | 368 | 359 | 322 | 148-179 | 1,84 |
+| 64 | 699 | 652 | 643 | 627 | 590 | 243-268 | 1,12 |
+| 128 | 659 | 407 | 368 | 359 | 322 | 144-179 | 1,84 |
 | 256 | 732 | 424 | 310 | 282 | 211 | 99-104 | **2,60** |
 
 - **Funziona:** sui core sparsi (k 256) la catena dà 2,6 volte i cicli simulati con gli stessi core, e il VCPL per
@@ -126,14 +127,20 @@ La latenza dei salti della rete non è divisa per K: il conto è prudente.
 
 La catena porta F2 da 0,18 a 0,79 di Verilator per dollaro, ma non sopra. (Giro 1 di revisione: prima era 0,83,
 perché il conto usava la media per core della FPGA più carica al posto del core più carico; ora il VCPL di oggi,
-2.927, si moltiplica per il guadagno misurato della catena a k 256, così K = 1 torna uguale al motore di oggi.) In regressione la CPU resta più economica
+2.927, si moltiplica per il guadagno misurato della catena a k 256, così il calcolo è lo stesso del motore di oggi.)
+**Due ipotesi che favoriscono F2 (STIMATO):** (1) con K ≥ 2 lo scambio fra FPGA (t_x 2 µs) si suppone tutto
+nascosto dagli altri test; se si paga una volta per giro resta 0,78, se si paga per ogni test scende a 0,62 (conto del
+revisore gstack, giro 2); (2) 14 banchi di registri per core nel Rocket a 64 core a k 256 non sono misurati (a k 80 un
+test usa già 1.818-1.894 registri su 2.048); con K = 2 il rapporto è 0,61. Quindi per dollaro: **0,61-0,79**, sempre
+sotto Verilator. Il conto è rifatto in un secondo modo indipendente (tempo per ciclo e dollari per 10^9 cicli,
+`economia.py`): stessi rapporti. In regressione la CPU resta più economica
 (e il conto la favorisce già, perché non conta la contesa della memoria fra 192 copie). **Non è una luce.**
 
 ## 5. Risposta: c'è una luce come Olix?
 
 **No.** In questo giro ho costruito e misurato due idee nuove (L1, L2). Tutte e due funzionano come meccanismo e danno
-risultati identici a Verilator, ma nessuna batte il leader dove conta: L1 sta a 0,66-0,91× di Verilator per core
-(mediane), L2 arriva a 0,79× per dollaro in regressione. È un fallimento di questo giro, detto apertamente.
+risultati identici a Verilator, ma nessuna batte il leader dove conta: L1 sta a 0,63-0,84× di Verilator per core
+(migliore corsa contro migliore; mediane 0,79-0,88), L2 arriva al massimo a 0,79× per dollaro in regressione. È un fallimento di questo giro, detto apertamente.
 
 Cosa ho imparato, misurato:
 1. **Il nostro vantaggio vero resta il test singolo veloce sui chip grandi** (Rocket a 64 core: 56× Verilator a un
@@ -176,3 +183,12 @@ correttezza più debole del detto: stesso firmware in ogni corsia, stampate solo
 di Verilator (sopra, §3) e nessun lavoro precedente mancante (ha aggiunto FoldSim e RTeAAL Sim, stessa categoria).
 Correzioni: tutte applicate (`prova_lotti.py` nel repo, `prova-multi-intero.txt` con le 16 corsie contate, rifiuti
 scritti nel generatore e qui, 364-377, `economia.py` tarato, rumore scritto).
+
+**Giro 2** (commit 8c20cba). Skill gstack `review` (una passata in linea, gli specialisti applicati da un'altra istanza
+di Claude senza leggere uno per uno i file delle sezioni: scostamento dichiarato da lei; script di gstack saltati):
+0 CRITICAL, 2 INFORMATIONAL (ipotesi su t_x non scritta qui; numeri del rumore senza file). Ha provato che
+`prova_lotti.py` prende errori messi apposta (`ule` sbagliato, corsie mescolate). Revisore esterno nuovo: **PULITO**,
+3 BASSO (intervalli dei registri a k 64 e 128; i due modi di `economia.py` non indipendenti; "il compilatore spilla"
+non misurato). Correzioni: rumore misurato e salvato (`lotti/risultati/rumore.txt`), ipotesi su t_x e sui registri
+scritte (0,61-0,79), intervalli 243-268 e 144-179, secondo modo di `economia.py` rifatto da zero, "spilla" segnato come
+giudizio.
