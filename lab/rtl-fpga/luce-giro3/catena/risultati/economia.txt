@@ -7,3 +7,12 @@ F2 catena K=2 (VCPL x 0.579) + host | 243.5 | 15.84 | 15.37 | 18.073 | 0.61 | 0.
 F2 catena K=4 (VCPL x 0.423) + host | 297.7 | 15.84 | 18.79 | 14.781 | 0.74 | 0.74
 F2 catena K=7 (VCPL x 0.417) + host | 301.0 | 15.84 | 19.00 | 14.619 | 0.75 | 0.75
 F2 catena K=14 (VCPL x 0.385) + host | 317.7 | 15.84 | 20.06 | 13.849 | 0.79 | 0.79
+catena con t_x pagato | K | kHz in tutto (con host) | rispetto a Verilator per $
+una volta per giro | 2 | 224.5 | 0.56
+per ogni test | 2 | 209.9 | 0.52
+una volta per giro | 4 | 279.2 | 0.70
+per ogni test | 4 | 239.7 | 0.60
+una volta per giro | 7 | 289.6 | 0.72
+per ogni test | 7 | 241.4 | 0.60
+una volta per giro | 14 | 310.9 | 0.77
+per ogni test | 14 | 249.6 | 0.62

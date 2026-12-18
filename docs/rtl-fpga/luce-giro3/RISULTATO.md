@@ -125,22 +125,25 @@ La latenza dei salti della rete non è divisa per K: il conto è prudente.
 | F2 oggi + Verilator sui core dell'host | 169,0 | 15,84 | 0,42 |
 | F2 con catena K=14 + host | 317,7 | 15,84 | **0,79** |
 
-La catena porta F2 da 0,18 a 0,79 di Verilator per dollaro, ma non sopra. (Giro 1 di revisione: prima era 0,83,
+La catena porta F2 da 0,18 a 0,52-0,79 di Verilator per dollaro, ma non sopra. (Giro 1 di revisione: prima era 0,83,
 perché il conto usava la media per core della FPGA più carica al posto del core più carico; ora il VCPL di oggi,
 2.927, si moltiplica per il guadagno misurato della catena a k 256, così il calcolo è lo stesso del motore di oggi.)
-**Due ipotesi che favoriscono F2 (STIMATO):** (1) con K ≥ 2 lo scambio fra FPGA (t_x 2 µs) si suppone tutto
-nascosto dagli altri test; se si paga una volta per giro resta 0,78, se si paga per ogni test scende a 0,62 (conto del
-revisore gstack, giro 2); (2) 14 banchi di registri per core nel Rocket a 64 core a k 256 non sono misurati (a k 80 un
-test usa già 1.818-1.894 registri su 2.048); con K = 2 il rapporto è 0,61. Quindi per dollaro: **0,61-0,79**, sempre
-sotto Verilator. Il conto è rifatto in un secondo modo indipendente (tempo per ciclo e dollari per 10^9 cicli,
-`economia.py`): stessi rapporti. In regressione la CPU resta più economica
+**Ipotesi che favoriscono F2 (STIMATO):** (1) con K ≥ 2 lo scambio fra FPGA (t_x 2 µs) si suppone tutto nascosto
+dagli altri test; se si paga una volta per giro, K = 14 dà 0,77, se si paga per ogni test 0,62 (`economia.py`, seconda
+tabella); (2) 14 banchi di registri per core nel Rocket a 64 core a k 256 non sono misurati (a k 80 un test usa già
+1.818-1.894 registri su 2.048); con K = 2 il rapporto è 0,61, e con K = 2 e t_x pagato scende a 0,52-0,56; (3) il
+VCPL stimato per il Rocket con K = 14 (2.927 × 0,385 = 1.128) è probabilmente sotto il lavoro del suo core più carico
+(almeno 1.173 istruzioni vere in una compilazione precedente, `fase2/risultati/catene-mux.txt`, trovato dal revisore
+esterno al giro 3): con quel limite 0,77. Quindi per dollaro: **0,52-0,79**, sempre sotto Verilator. Controllo dei
+conti: il secondo modo di `economia.py` controlla unità e costanti scritte a mano; i dati misurati della catena si
+controllano leggendo il guadagno da due campi diversi del JSON. In regressione la CPU resta più economica
 (e il conto la favorisce già, perché non conta la contesa della memoria fra 192 copie). **Non è una luce.**
 
 ## 5. Risposta: c'è una luce come Olix?
 
 **No.** In questo giro ho costruito e misurato due idee nuove (L1, L2). Tutte e due funzionano come meccanismo e danno
 risultati identici a Verilator, ma nessuna batte il leader dove conta: L1 sta a 0,63-0,84× di Verilator per core
-(migliore corsa contro migliore; mediane 0,79-0,88), L2 arriva al massimo a 0,79× per dollaro in regressione. È un fallimento di questo giro, detto apertamente.
+(migliore corsa contro migliore; mediane 0,79-0,88), L2 sta a 0,52-0,79× per dollaro in regressione. È un fallimento di questo giro, detto apertamente.
 
 Cosa ho imparato, misurato:
 1. **Il nostro vantaggio vero resta il test singolo veloce sui chip grandi** (Rocket a 64 core: 56× Verilator a un
@@ -192,3 +195,14 @@ di Claude senza leggere uno per uno i file delle sezioni: scostamento dichiarato
 non misurato). Correzioni: rumore misurato e salvato (`lotti/risultati/rumore.txt`), ipotesi su t_x e sui registri
 scritte (0,61-0,79), intervalli 243-268 e 144-179, secondo modo di `economia.py` rifatto da zero, "spilla" segnato come
 giudizio.
+
+**Giro 3** (commit 0e34241). Skill gstack `review` completa (questa volta con tutti i file degli specialisti letti
+uno per uno; script di gstack saltati): 0 CRITICAL, 4 INFORMATIONAL (secondo modo di `economia.py` ancora non
+indipendente per le righe della catena; caso combinato delle ipotesi non scritto e casi di t_x senza programma;
+`rumore.txt` senza script; tolleranza del controllo larga). Revisore esterno nuovo: **PULITO**, 2 BASSO (stesso punto
+sui due modi; VCPL del Rocket con K = 14 probabilmente sotto il lavoro del core più carico: 0,77 invece di 0,79).
+Correzioni: casi di t_x e caso combinato calcolati in `economia.py` (0,52-0,79), controllo del guadagno da due campi
+del JSON, tolleranza 1e-3, frase sui due modi corretta, `misura_rumore.sh` salvato.
+
+**Riepilogo dei giri:** giro 1 PULITO (1 MEDIO, 2 BASSO; gstack 5 INFO); giro 2 PULITO (3 BASSO; gstack 2 INFO);
+giro 3 PULITO (2 BASSO; gstack 4 INFO). Giro 4 sulle correzioni del giro 3: sotto.

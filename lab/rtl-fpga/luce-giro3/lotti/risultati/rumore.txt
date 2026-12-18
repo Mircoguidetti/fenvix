@@ -1,4 +1,4 @@
-# Rumore: 5 corse alternate per chip, 300.000 cicli, processo fissato sul core 2 (taskset -c 2); Verilator 1 test, lotti B=8 con 16 corse. MISURATO 18/12/2026.
+# Rumore: 5 corse alternate per chip, 300.000 cicli, processo fissato sul core 2 (taskset -c 2); Verilator 1 test, lotti B=8 con 16 corsie. MISURATO 18/12/2026.
 N=1 corsa 1 verilator 3938311 lotti 5443057 rapporto 1.382
 N=1 corsa 2 verilator 7213819 lotti 6349762 rapporto 0.880
 N=1 corsa 3 verilator 7416376 lotti 5532641 rapporto 0.746

@@ -16,6 +16,9 @@ Numeri (etichette):
   Così con K = 1 la catena è il motore di oggi (correzione del giro 1: prima si usava 203.541 / 256, che è la media
   per core della FPGA più carica, non il core più carico). Applicare il guadagno di un altro chip è STIMATO. Con K >= 2
   lo scambio t_x si suppone coperto dagli altri test (STIMATO).
+- Controllo dei due modi: il modo 2 riparte dalle velocità per core e dal tempo per ciclo; per le righe della catena
+  è la stessa formula girata, quindi controlla unità e costanti scritte a mano (73,0 e 46,1 kHz), non i dati
+  misurati. I dati della catena si controllano a parte: il guadagno si legge in due campi diversi del JSON.
 - Host di F2 che fa girare anche Verilator: 96 core a 1,0 kHz (STIMATO, CPU più vecchia).
 """
 import json
@@ -32,8 +35,13 @@ F2_PREZZO, F2_HOST_CORE, F2_HOST_KHZ = 15.84, 96, 1.0
 
 def rapporti_catena(percorso):
     d = json.load(open(percorso))
-    v = {x['K']: x['vcpl'] for x in d['righe'] if x.get('k') == 256 and 'vcpl' in x}
-    return {K: v[K] / v[1] for K in v}
+    righe = [x for x in d['righe'] if x.get('k') == 256 and 'vcpl' in x]
+    v = {x['K']: x['vcpl'] for x in righe}
+    r = {K: v[K] / v[1] for K in v}
+    # controllo da un'altra strada: il campo totale_rel_stesso_k che misura_catena.py ha calcolato da sé
+    for x in righe:
+        assert abs(r[x['K']] - 1 / x['totale_rel_stesso_k']) < 2e-3, (x['K'], r[x['K']], x['totale_rel_stesso_k'])
+    return r
 
 
 def main():
@@ -63,14 +71,26 @@ def main():
         if 'host' not in nome:
             return fpga
         return 1 / (1 / fpga + 1 / host)                            # FPGA e host lavorano insieme
+    base1 = casi[0][1] / casi[0][2]
     m2_vl = C7A[1] / 3600 * tempo_ciclo(casi[0][0]) * 1e9
     print('caso | kHz in tutto | $/h | kHz per $/h (modo 1) | $ per 10^9 cicli (modo 2) | rispetto a Verilator (1) | (2)')
     for nome, khz, prezzo in casi:
         m1 = khz / prezzo
         m2 = prezzo / 3600 * tempo_ciclo(nome) * 1e9
         r1, r2 = m1 / (casi[0][1] / casi[0][2]), m2_vl / m2
-        assert abs(r1 - r2) < 0.01, (nome, r1, r2)                  # i due modi devono dare lo stesso rapporto
+        assert abs(r1 - r2) < 1e-3, (nome, r1, r2)                  # controlla unità e costanti scritte a mano
         print(f'{nome} | {khz:.1f} | {prezzo:.2f} | {m1:.2f} | {m2:.3f} | {r1:.2f} | {r2:.2f}')
+    # Casi peggiori per la catena (STIMATO): lo scambio t_x = 2 µs non tutto nascosto
+    print('catena con t_x pagato | K | kHz in tutto (con host) | rispetto a Verilator per $')
+    for K in sorted(rap):
+        if K == 1:
+            continue
+        t_ciclo = VCPL_64 * rap[K] / F_MOTORE                       # secondi per ciclo di un test, senza t_x
+        giro = K / (K * t_ciclo + 2e-6) / 1e3                       # t_x una volta per giro di K test
+        ogni = 1 / (t_ciclo + 2e-6) / 1e3                           # t_x per ogni test
+        for nome, khz in (('una volta per giro', giro), ('per ogni test', ogni)):
+            tot = khz + F2_HOST_CORE * F2_HOST_KHZ
+            print(f'{nome} | {K} | {tot:.1f} | {tot / F2_PREZZO / base1:.2f}')
 
 if __name__ == '__main__':
     main()
