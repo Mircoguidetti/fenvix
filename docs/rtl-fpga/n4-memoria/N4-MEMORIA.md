@@ -297,8 +297,9 @@ BRAM O5 arriva al tetto 420 / 504 (+5%). Righe "con O8 1 su 2" di `o8-o5-conti.t
   anche una seconda porta di scrittura, se serve per `SEND` che scrive nel registro di un altro core (revisore esterno
   del giro 4): va nella stessa direzione. 0 € con uno strumento
   di sintesi gratuito, ma è un lavoro nuovo, quindi chiede il sì di Mirco. **Fatta il 18/12 (`RISULTATI-A4-A2.md`,
-  Yosys):** 4 BRAM con 1 scrittura; con 2 scritture nel modo diretto 8 BRAM e circa 10.800 LUT (95 / 114 core per
-  FPGA); con il banco diviso o con i messaggi come `SET` (Manticore) 4 BRAM. Cambiare `ISA.md` §4 è da decidere.
+  Yosys):** 4 BRAM con 1 scrittura; con le 2 scritture di `ISA.md` §4 e un clock solo 8 BRAM (al più 210 / 252 core per
+  FPGA, 186 / 223 la forma migliore misurata); con il banco diviso o con i messaggi come `SET` (Manticore) 4 BRAM.
+  Cambiare `ISA.md` §4 è da decidere.
 - **A3 (O7):** memorie e operazioni di lr10 nel nostro FNX-IR: lo dice il FIRRTL di lr10 quando lo si genera
   (Chipyard con `BigRocket10x10CoreMeshConfig` e `WithExtMemSize(0x10000)`, come il nostro 64 core). Si contano le
   code piccole, la memoria più grande (attesa 32.768 parole con 64 KiB) e le operazioni, da confrontare con il FNX-IR

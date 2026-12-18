@@ -1,0 +1,3 @@
+Verilator 5.054 2026-11-01 rev v5.054
+# ok: cicli 202048 controlli 799996 errori lvt 0 lvt_array 0 lvt_xor 0
+# rotto: cicli 202048 controlli 799996 errori lvt 0 lvt_array 0 lvt_xor 133216

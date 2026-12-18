@@ -1,8 +1,11 @@
-# comando: bash conti_a2.sh (18/12/2026)
-python rf_1w4r: BRAM36 4 LUT in più 0 FF 0 | tetti URAM 533/640 BRAM 420/504 LUT 1993/2392 | core per FPGA 420/504
-python rf_2w4r_lvt: BRAM36 8 LUT in più 10814 FF 2052 | tetti URAM 533/640 BRAM 210/252 LUT 95/114 | core per FPGA 95/114
-python rf_2w4r_diviso: BRAM36 4 LUT in più 68 FF 4 | tetti URAM 533/640 BRAM 420/504 LUT 1772/2126 | core per FPGA 420/504
-awk rf_1w4r: BRAM36 4 LUT in più 0 | tetti URAM 533/640 BRAM 420/504 LUT 1993/2392 | core per FPGA 420/504
-awk rf_2w4r_lvt: BRAM36 8 LUT in più 10814 | tetti URAM 533/640 BRAM 210/252 LUT 95/114 | core per FPGA 95/114
-awk rf_2w4r_diviso: BRAM36 4 LUT in più 68 | tetti URAM 533/640 BRAM 420/504 LUT 1772/2126 | core per FPGA 420/504
-awk rf_doppia_frequenza: BRAM36 2 LUT in più 0 | tetti URAM 533/640 BRAM 840/1008 LUT 1993/2392 | core per FPGA 533/640
+python rf_1w4r: BRAM36 4 LUT in più 0 FF 0 bit LUTRAM 0 | tetti URAM 533/640 BRAM 420/504 LUT 1993/2392 | core per FPGA 420/504
+python rf_2w4r_lvt: BRAM36 8 LUT in più 10836 FF 2052 bit LUTRAM 0 | tetti URAM 533/640 BRAM 210/252 LUT 95/114 | core per FPGA 95/114
+python rf_2w4r_lvt_array: BRAM36 8 LUT in più 6959 FF 2052 bit LUTRAM 0 | tetti URAM 533/640 BRAM 210/252 LUT 144/173 | core per FPGA 144/173
+python rf_2w4r_lvt_xor: BRAM36 8 LUT in più 2872 FF 4 bit LUTRAM 163840 | tetti URAM 533/640 BRAM 210/252 LUT 317/381 LUTRAM 186/223 | core per FPGA 186/223
+python rf_2w4r_diviso: BRAM36 4 LUT in più 68 FF 4 bit LUTRAM 0 | tetti URAM 533/640 BRAM 420/504 LUT 1772/2126 | core per FPGA 420/504
+awk rf_1w4r: BRAM36 4 LUT in più 0 bit LUTRAM 0 | tetti URAM 533/640 BRAM 420/504 LUT 1993/2392 | core per FPGA 420/504
+awk rf_2w4r_lvt: BRAM36 8 LUT in più 10836 bit LUTRAM 0 | tetti URAM 533/640 BRAM 210/252 LUT 95/114 | core per FPGA 95/114
+awk rf_2w4r_lvt_array: BRAM36 8 LUT in più 6959 bit LUTRAM 0 | tetti URAM 533/640 BRAM 210/252 LUT 144/173 | core per FPGA 144/173
+awk rf_2w4r_lvt_xor: BRAM36 8 LUT in più 2872 bit LUTRAM 163840 | tetti URAM 533/640 BRAM 210/252 LUT 317/381 LUTRAM 186/223 | core per FPGA 186/223
+awk rf_2w4r_diviso: BRAM36 4 LUT in più 68 bit LUTRAM 0 | tetti URAM 533/640 BRAM 420/504 LUT 1772/2126 | core per FPGA 420/504
+awk rf_doppia_frequenza: BRAM36 2 LUT in più 0 bit LUTRAM 0 | tetti URAM 533/640 BRAM 840/1008 LUT 1993/2392 | core per FPGA 533/640

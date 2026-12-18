@@ -1,0 +1,1938 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `read_verilog rf_2w4r_lvt_array.v; synth_xilinx -family xcup -top rf_2w4r_lvt_array; tee -q -o rf_2w4r_lvt_array.stat stat' --
+
+1. Executing Verilog-2005 frontend: rf_2w4r_lvt_array.v
+Parsing Verilog input from `rf_2w4r_lvt_array.v' to AST representation.
+Generating RTLIL representation for module `\copia_1r1w'.
+Generating RTLIL representation for module `\rf_2w4r_lvt_array'.
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH_XILINX pass.
+
+2.1. Executing Verilog-2005 frontend: /share/xilinx/cells_sim.v
+Parsing Verilog input from `/share/xilinx/cells_sim.v' to AST representation.
+Generating RTLIL representation for module `\VCC'.
+Generating RTLIL representation for module `\GND'.
+Generating RTLIL representation for module `\IBUF'.
+Generating RTLIL representation for module `\IBUFG'.
+Generating RTLIL representation for module `\OBUF'.
+Generating RTLIL representation for module `\IOBUF'.
+Generating RTLIL representation for module `\OBUFT'.
+Generating RTLIL representation for module `\BUFG'.
+Generating RTLIL representation for module `\BUFGCTRL'.
+Generating RTLIL representation for module `\BUFHCE'.
+Generating RTLIL representation for module `\INV'.
+Generating RTLIL representation for module `\LUT1'.
+Generating RTLIL representation for module `\LUT2'.
+Generating RTLIL representation for module `\LUT3'.
+Generating RTLIL representation for module `\LUT4'.
+Generating RTLIL representation for module `\LUT5'.
+Generating RTLIL representation for module `\LUT6'.
+Generating RTLIL representation for module `\LUT6_2'.
+Generating RTLIL representation for module `\$__ABC9_LUT7'.
+Generating RTLIL representation for module `\$__ABC9_LUT8'.
+Generating RTLIL representation for module `\MUXCY'.
+Generating RTLIL representation for module `\MUXF5'.
+Generating RTLIL representation for module `\MUXF6'.
+Generating RTLIL representation for module `\MUXF7'.
+Generating RTLIL representation for module `\MUXF8'.
+Generating RTLIL representation for module `\MUXF9'.
+Generating RTLIL representation for module `\XORCY'.
+Generating RTLIL representation for module `\CARRY4'.
+Generating RTLIL representation for module `\CARRY8'.
+Generating RTLIL representation for module `\ORCY'.
+Generating RTLIL representation for module `\MULT_AND'.
+Generating RTLIL representation for module `\FDRE'.
+Generating RTLIL representation for module `\FDRE_1'.
+Generating RTLIL representation for module `\FDSE'.
+Generating RTLIL representation for module `\FDSE_1'.
+Generating RTLIL representation for module `\FDRSE'.
+Generating RTLIL representation for module `\FDRSE_1'.
+Generating RTLIL representation for module `\FDCE'.
+Generating RTLIL representation for module `\FDCE_1'.
+Generating RTLIL representation for module `\FDPE'.
+Generating RTLIL representation for module `\FDPE_1'.
+Generating RTLIL representation for module `\FDCPE'.
+Generating RTLIL representation for module `\FDCPE_1'.
+Generating RTLIL representation for module `\LDCE'.
+Generating RTLIL representation for module `\LDPE'.
+Generating RTLIL representation for module `\LDCPE'.
+Generating RTLIL representation for module `\AND2B1L'.
+Generating RTLIL representation for module `\OR2L'.
+Generating RTLIL representation for module `\RAM16X1S'.
+Generating RTLIL representation for module `\RAM16X1S_1'.
+Generating RTLIL representation for module `\RAM32X1S'.
+Generating RTLIL representation for module `\RAM32X1S_1'.
+Generating RTLIL representation for module `\RAM64X1S'.
+Generating RTLIL representation for module `\RAM64X1S_1'.
+Generating RTLIL representation for module `\RAM128X1S'.
+Generating RTLIL representation for module `\RAM128X1S_1'.
+Generating RTLIL representation for module `\RAM256X1S'.
+Generating RTLIL representation for module `\RAM512X1S'.
+Generating RTLIL representation for module `\RAM16X2S'.
+Generating RTLIL representation for module `\RAM32X2S'.
+Generating RTLIL representation for module `\RAM64X2S'.
+Generating RTLIL representation for module `\RAM16X4S'.
+Generating RTLIL representation for module `\RAM32X4S'.
+Generating RTLIL representation for module `\RAM16X8S'.
+Generating RTLIL representation for module `\RAM32X8S'.
+Generating RTLIL representation for module `\RAM16X1D'.
+Generating RTLIL representation for module `\RAM16X1D_1'.
+Generating RTLIL representation for module `\RAM32X1D'.
+Generating RTLIL representation for module `\RAM32X1D_1'.
+Generating RTLIL representation for module `\RAM64X1D'.
+Generating RTLIL representation for module `\RAM64X1D_1'.
+Generating RTLIL representation for module `\RAM128X1D'.
+Generating RTLIL representation for module `\RAM256X1D'.
+Generating RTLIL representation for module `\RAM32M'.
+Generating RTLIL representation for module `\RAM32M16'.
+Generating RTLIL representation for module `\RAM64M'.
+Generating RTLIL representation for module `\RAM64M8'.
+Generating RTLIL representation for module `\RAM32X16DR8'.
+Generating RTLIL representation for module `\RAM64X8SW'.
+Generating RTLIL representation for module `\ROM16X1'.
+Generating RTLIL representation for module `\ROM32X1'.
+Generating RTLIL representation for module `\ROM64X1'.
+Generating RTLIL representation for module `\ROM128X1'.
+Generating RTLIL representation for module `\ROM256X1'.
+Generating RTLIL representation for module `\SRL16'.
+Generating RTLIL representation for module `\SRL16E'.
+Generating RTLIL representation for module `\SRLC16'.
+Generating RTLIL representation for module `\SRLC16E'.
+Generating RTLIL representation for module `\SRLC32E'.
+Generating RTLIL representation for module `\CFGLUT5'.
+Generating RTLIL representation for module `\MULT18X18'.
+Generating RTLIL representation for module `\MULT18X18S'.
+Generating RTLIL representation for module `\MULT18X18SIO'.
+Generating RTLIL representation for module `\DSP48A'.
+Generating RTLIL representation for module `\DSP48A1'.
+Generating RTLIL representation for module `\DSP48'.
+Generating RTLIL representation for module `\DSP48E1'.
+Generating RTLIL representation for module `\RAMB18E1'.
+Generating RTLIL representation for module `\RAMB36E1'.
+Successfully finished Verilog frontend.
+
+2.2. Executing Verilog-2005 frontend: /share/xilinx/cells_xtra.v
+Parsing Verilog input from `/share/xilinx/cells_xtra.v' to AST representation.
+Generating RTLIL representation for module `\RAMB4_S1'.
+Generating RTLIL representation for module `\RAMB4_S2'.
+Generating RTLIL representation for module `\RAMB4_S4'.
+Generating RTLIL representation for module `\RAMB4_S8'.
+Generating RTLIL representation for module `\RAMB4_S16'.
+Generating RTLIL representation for module `\RAMB4_S1_S1'.
+Generating RTLIL representation for module `\RAMB4_S1_S2'.
+Generating RTLIL representation for module `\RAMB4_S1_S4'.
+Generating RTLIL representation for module `\RAMB4_S1_S8'.
+Generating RTLIL representation for module `\RAMB4_S1_S16'.
+Generating RTLIL representation for module `\RAMB4_S2_S2'.
+Generating RTLIL representation for module `\RAMB4_S2_S4'.
+Generating RTLIL representation for module `\RAMB4_S2_S8'.
+Generating RTLIL representation for module `\RAMB4_S2_S16'.
+Generating RTLIL representation for module `\RAMB4_S4_S4'.
+Generating RTLIL representation for module `\RAMB4_S4_S8'.
+Generating RTLIL representation for module `\RAMB4_S4_S16'.
+Generating RTLIL representation for module `\RAMB4_S8_S8'.
+Generating RTLIL representation for module `\RAMB4_S8_S16'.
+Generating RTLIL representation for module `\RAMB4_S16_S16'.
+Generating RTLIL representation for module `\RAMB16_S1'.
+Generating RTLIL representation for module `\RAMB16_S2'.
+Generating RTLIL representation for module `\RAMB16_S4'.
+Generating RTLIL representation for module `\RAMB16_S9'.
+Generating RTLIL representation for module `\RAMB16_S18'.
+Generating RTLIL representation for module `\RAMB16_S36'.
+Generating RTLIL representation for module `\RAMB16_S1_S1'.
+Generating RTLIL representation for module `\RAMB16_S1_S2'.
+Generating RTLIL representation for module `\RAMB16_S1_S4'.
+Generating RTLIL representation for module `\RAMB16_S1_S9'.
+Generating RTLIL representation for module `\RAMB16_S1_S18'.
+Generating RTLIL representation for module `\RAMB16_S1_S36'.
+Generating RTLIL representation for module `\RAMB16_S2_S2'.
+Generating RTLIL representation for module `\RAMB16_S2_S4'.
+Generating RTLIL representation for module `\RAMB16_S2_S9'.
+Generating RTLIL representation for module `\RAMB16_S2_S18'.
+Generating RTLIL representation for module `\RAMB16_S2_S36'.
+Generating RTLIL representation for module `\RAMB16_S4_S4'.
+Generating RTLIL representation for module `\RAMB16_S4_S9'.
+Generating RTLIL representation for module `\RAMB16_S4_S18'.
+Generating RTLIL representation for module `\RAMB16_S4_S36'.
+Generating RTLIL representation for module `\RAMB16_S9_S9'.
+Generating RTLIL representation for module `\RAMB16_S9_S18'.
+Generating RTLIL representation for module `\RAMB16_S9_S36'.
+Generating RTLIL representation for module `\RAMB16_S18_S18'.
+Generating RTLIL representation for module `\RAMB16_S18_S36'.
+Generating RTLIL representation for module `\RAMB16_S36_S36'.
+Generating RTLIL representation for module `\RAMB16BWE_S18'.
+Generating RTLIL representation for module `\RAMB16BWE_S36'.
+Generating RTLIL representation for module `\RAMB16BWE_S18_S9'.
+Generating RTLIL representation for module `\RAMB16BWE_S18_S18'.
+Generating RTLIL representation for module `\RAMB16BWE_S36_S9'.
+Generating RTLIL representation for module `\RAMB16BWE_S36_S18'.
+Generating RTLIL representation for module `\RAMB16BWE_S36_S36'.
+Generating RTLIL representation for module `\RAMB16BWER'.
+Generating RTLIL representation for module `\RAMB8BWER'.
+Generating RTLIL representation for module `\FIFO16'.
+Generating RTLIL representation for module `\RAMB16'.
+Generating RTLIL representation for module `\RAMB32_S64_ECC'.
+Generating RTLIL representation for module `\FIFO18'.
+Generating RTLIL representation for module `\FIFO18_36'.
+Generating RTLIL representation for module `\FIFO36'.
+Generating RTLIL representation for module `\FIFO36_72'.
+Generating RTLIL representation for module `\RAMB18'.
+Generating RTLIL representation for module `\RAMB36'.
+Generating RTLIL representation for module `\RAMB18SDP'.
+Generating RTLIL representation for module `\RAMB36SDP'.
+Generating RTLIL representation for module `\FIFO18E1'.
+Generating RTLIL representation for module `\FIFO36E1'.
+Generating RTLIL representation for module `\FIFO18E2'.
+Generating RTLIL representation for module `\FIFO36E2'.
+Generating RTLIL representation for module `\RAMB18E2'.
+Generating RTLIL representation for module `\RAMB36E2'.
+Generating RTLIL representation for module `\URAM288'.
+Generating RTLIL representation for module `\URAM288_BASE'.
+Generating RTLIL representation for module `\DSP48E'.
+Generating RTLIL representation for module `\DSP48E2'.
+Generating RTLIL representation for module `\FDDRCPE'.
+Generating RTLIL representation for module `\FDDRRSE'.
+Generating RTLIL representation for module `\IFDDRCPE'.
+Generating RTLIL representation for module `\IFDDRRSE'.
+Generating RTLIL representation for module `\OFDDRCPE'.
+Generating RTLIL representation for module `\OFDDRRSE'.
+Generating RTLIL representation for module `\OFDDRTCPE'.
+Generating RTLIL representation for module `\OFDDRTRSE'.
+Generating RTLIL representation for module `\IDDR2'.
+Generating RTLIL representation for module `\ODDR2'.
+Generating RTLIL representation for module `\IDDR'.
+Generating RTLIL representation for module `\IDDR_2CLK'.
+Generating RTLIL representation for module `\ODDR'.
+Generating RTLIL representation for module `\IDELAYCTRL'.
+Generating RTLIL representation for module `\IDELAY'.
+Generating RTLIL representation for module `\ISERDES'.
+Generating RTLIL representation for module `\OSERDES'.
+Generating RTLIL representation for module `\IODELAY'.
+Generating RTLIL representation for module `\ISERDES_NODELAY'.
+Generating RTLIL representation for module `\IODELAYE1'.
+Generating RTLIL representation for module `\ISERDESE1'.
+Generating RTLIL representation for module `\OSERDESE1'.
+Generating RTLIL representation for module `\IDELAYE2'.
+Generating RTLIL representation for module `\ODELAYE2'.
+Generating RTLIL representation for module `\ISERDESE2'.
+Generating RTLIL representation for module `\OSERDESE2'.
+Generating RTLIL representation for module `\PHASER_IN'.
+Generating RTLIL representation for module `\PHASER_IN_PHY'.
+Generating RTLIL representation for module `\PHASER_OUT'.
+Generating RTLIL representation for module `\PHASER_OUT_PHY'.
+Generating RTLIL representation for module `\PHASER_REF'.
+Generating RTLIL representation for module `\PHY_CONTROL'.
+Generating RTLIL representation for module `\IDDRE1'.
+Generating RTLIL representation for module `\ODDRE1'.
+Generating RTLIL representation for module `\IDELAYE3'.
+Generating RTLIL representation for module `\ODELAYE3'.
+Generating RTLIL representation for module `\ISERDESE3'.
+Generating RTLIL representation for module `\OSERDESE3'.
+Generating RTLIL representation for module `\BITSLICE_CONTROL'.
+Generating RTLIL representation for module `\RIU_OR'.
+Generating RTLIL representation for module `\RX_BITSLICE'.
+Generating RTLIL representation for module `\RXTX_BITSLICE'.
+Generating RTLIL representation for module `\TX_BITSLICE'.
+Generating RTLIL representation for module `\TX_BITSLICE_TRI'.
+Generating RTLIL representation for module `\IODELAY2'.
+Generating RTLIL representation for module `\IODRP2'.
+Generating RTLIL representation for module `\IODRP2_MCB'.
+Generating RTLIL representation for module `\ISERDES2'.
+Generating RTLIL representation for module `\OSERDES2'.
+Generating RTLIL representation for module `\IBUF_DLY_ADJ'.
+Generating RTLIL representation for module `\IBUF_IBUFDISABLE'.
+Generating RTLIL representation for module `\IBUF_INTERMDISABLE'.
+Generating RTLIL representation for module `\IBUF_ANALOG'.
+Generating RTLIL representation for module `\IBUFE3'.
+Generating RTLIL representation for module `\IBUFDS'.
+Generating RTLIL representation for module `\IBUFDS_DLY_ADJ'.
+Generating RTLIL representation for module `\IBUFDS_IBUFDISABLE'.
+Generating RTLIL representation for module `\IBUFDS_INTERMDISABLE'.
+Generating RTLIL representation for module `\IBUFDS_DIFF_OUT'.
+Generating RTLIL representation for module `\IBUFDS_DIFF_OUT_IBUFDISABLE'.
+Generating RTLIL representation for module `\IBUFDS_DIFF_OUT_INTERMDISABLE'.
+Generating RTLIL representation for module `\IBUFDSE3'.
+Generating RTLIL representation for module `\IBUFDS_DPHY'.
+Generating RTLIL representation for module `\IBUFGDS'.
+Generating RTLIL representation for module `\IBUFGDS_DIFF_OUT'.
+Generating RTLIL representation for module `\IOBUF_DCIEN'.
+Generating RTLIL representation for module `\IOBUF_INTERMDISABLE'.
+Generating RTLIL representation for module `\IOBUFE3'.
+Generating RTLIL representation for module `\IOBUFDS'.
+Generating RTLIL representation for module `\IOBUFDS_DCIEN'.
+Generating RTLIL representation for module `\IOBUFDS_INTERMDISABLE'.
+Generating RTLIL representation for module `\IOBUFDS_DIFF_OUT'.
+Generating RTLIL representation for module `\IOBUFDS_DIFF_OUT_DCIEN'.
+Generating RTLIL representation for module `\IOBUFDS_DIFF_OUT_INTERMDISABLE'.
+Generating RTLIL representation for module `\IOBUFDSE3'.
+Generating RTLIL representation for module `\OBUFDS'.
+Generating RTLIL representation for module `\OBUFDS_DPHY'.
+Generating RTLIL representation for module `\OBUFTDS'.
+Generating RTLIL representation for module `\KEEPER'.
+Generating RTLIL representation for module `\PULLDOWN'.
+Generating RTLIL representation for module `\PULLUP'.
+Generating RTLIL representation for module `\DCIRESET'.
+Generating RTLIL representation for module `\HPIO_VREF'.
+Generating RTLIL representation for module `\BUFGCE'.
+Generating RTLIL representation for module `\BUFGCE_1'.
+Generating RTLIL representation for module `\BUFGMUX'.
+Generating RTLIL representation for module `\BUFGMUX_1'.
+Generating RTLIL representation for module `\BUFGMUX_CTRL'.
+Generating RTLIL representation for module `\BUFGMUX_VIRTEX4'.
+Generating RTLIL representation for module `\BUFG_GT'.
+Generating RTLIL representation for module `\BUFG_GT_SYNC'.
+Generating RTLIL representation for module `\BUFG_PS'.
+Generating RTLIL representation for module `\BUFGCE_DIV'.
+Generating RTLIL representation for module `\BUFH'.
+Generating RTLIL representation for module `\BUFIO2'.
+Generating RTLIL representation for module `\BUFIO2_2CLK'.
+Generating RTLIL representation for module `\BUFIO2FB'.
+Generating RTLIL representation for module `\BUFPLL'.
+Generating RTLIL representation for module `\BUFPLL_MCB'.
+Generating RTLIL representation for module `\BUFIO'.
+Generating RTLIL representation for module `\BUFIODQS'.
+Generating RTLIL representation for module `\BUFR'.
+Generating RTLIL representation for module `\BUFMR'.
+Generating RTLIL representation for module `\BUFMRCE'.
+Generating RTLIL representation for module `\DCM'.
+Generating RTLIL representation for module `\DCM_SP'.
+Generating RTLIL representation for module `\DCM_CLKGEN'.
+Generating RTLIL representation for module `\DCM_ADV'.
+Generating RTLIL representation for module `\DCM_BASE'.
+Generating RTLIL representation for module `\DCM_PS'.
+Generating RTLIL representation for module `\PMCD'.
+Generating RTLIL representation for module `\PLL_ADV'.
+Generating RTLIL representation for module `\PLL_BASE'.
+Generating RTLIL representation for module `\MMCM_ADV'.
+Generating RTLIL representation for module `\MMCM_BASE'.
+Generating RTLIL representation for module `\MMCME2_ADV'.
+Generating RTLIL representation for module `\MMCME2_BASE'.
+Generating RTLIL representation for module `\PLLE2_ADV'.
+Generating RTLIL representation for module `\PLLE2_BASE'.
+Generating RTLIL representation for module `\MMCME3_ADV'.
+Generating RTLIL representation for module `\MMCME3_BASE'.
+Generating RTLIL representation for module `\PLLE3_ADV'.
+Generating RTLIL representation for module `\PLLE3_BASE'.
+Generating RTLIL representation for module `\MMCME4_ADV'.
+Generating RTLIL representation for module `\MMCME4_BASE'.
+Generating RTLIL representation for module `\PLLE4_ADV'.
+Generating RTLIL representation for module `\PLLE4_BASE'.
+Generating RTLIL representation for module `\BUFT'.
+Generating RTLIL representation for module `\IN_FIFO'.
+Generating RTLIL representation for module `\OUT_FIFO'.
+Generating RTLIL representation for module `\HARD_SYNC'.
+Generating RTLIL representation for module `\STARTUP_SPARTAN3'.
+Generating RTLIL representation for module `\STARTUP_SPARTAN3E'.
+Generating RTLIL representation for module `\STARTUP_SPARTAN3A'.
+Generating RTLIL representation for module `\STARTUP_SPARTAN6'.
+Generating RTLIL representation for module `\STARTUP_VIRTEX4'.
+Generating RTLIL representation for module `\STARTUP_VIRTEX5'.
+Generating RTLIL representation for module `\STARTUP_VIRTEX6'.
+Generating RTLIL representation for module `\STARTUPE2'.
+Generating RTLIL representation for module `\STARTUPE3'.
+Generating RTLIL representation for module `\CAPTURE_SPARTAN3'.
+Generating RTLIL representation for module `\CAPTURE_SPARTAN3A'.
+Generating RTLIL representation for module `\CAPTURE_VIRTEX4'.
+Generating RTLIL representation for module `\CAPTURE_VIRTEX5'.
+Generating RTLIL representation for module `\CAPTURE_VIRTEX6'.
+Generating RTLIL representation for module `\CAPTUREE2'.
+Generating RTLIL representation for module `\ICAP_SPARTAN3A'.
+Generating RTLIL representation for module `\ICAP_SPARTAN6'.
+Generating RTLIL representation for module `\ICAP_VIRTEX4'.
+Generating RTLIL representation for module `\ICAP_VIRTEX5'.
+Generating RTLIL representation for module `\ICAP_VIRTEX6'.
+Generating RTLIL representation for module `\ICAPE2'.
+Generating RTLIL representation for module `\ICAPE3'.
+Generating RTLIL representation for module `\BSCAN_SPARTAN3'.
+Generating RTLIL representation for module `\BSCAN_SPARTAN3A'.
+Generating RTLIL representation for module `\BSCAN_SPARTAN6'.
+Generating RTLIL representation for module `\BSCAN_VIRTEX4'.
+Generating RTLIL representation for module `\BSCAN_VIRTEX5'.
+Generating RTLIL representation for module `\BSCAN_VIRTEX6'.
+Generating RTLIL representation for module `\BSCANE2'.
+Generating RTLIL representation for module `\DNA_PORT'.
+Generating RTLIL representation for module `\DNA_PORTE2'.
+Generating RTLIL representation for module `\FRAME_ECC_VIRTEX4'.
+Generating RTLIL representation for module `\FRAME_ECC_VIRTEX5'.
+Generating RTLIL representation for module `\FRAME_ECC_VIRTEX6'.
+Generating RTLIL representation for module `\FRAME_ECCE2'.
+Generating RTLIL representation for module `\FRAME_ECCE3'.
+Generating RTLIL representation for module `\FRAME_ECCE4'.
+Generating RTLIL representation for module `\USR_ACCESS_VIRTEX4'.
+Generating RTLIL representation for module `\USR_ACCESS_VIRTEX5'.
+Generating RTLIL representation for module `\USR_ACCESS_VIRTEX6'.
+Generating RTLIL representation for module `\USR_ACCESSE2'.
+Generating RTLIL representation for module `\POST_CRC_INTERNAL'.
+Generating RTLIL representation for module `\SUSPEND_SYNC'.
+Generating RTLIL representation for module `\KEY_CLEAR'.
+Generating RTLIL representation for module `\MASTER_JTAG'.
+Generating RTLIL representation for module `\SPI_ACCESS'.
+Generating RTLIL representation for module `\EFUSE_USR'.
+Generating RTLIL representation for module `\SYSMON'.
+Generating RTLIL representation for module `\XADC'.
+Generating RTLIL representation for module `\SYSMONE1'.
+Generating RTLIL representation for module `\SYSMONE4'.
+Generating RTLIL representation for module `\GTPA1_DUAL'.
+Generating RTLIL representation for module `\GT11_CUSTOM'.
+Generating RTLIL representation for module `\GT11_DUAL'.
+Generating RTLIL representation for module `\GT11CLK'.
+Generating RTLIL representation for module `\GT11CLK_MGT'.
+Generating RTLIL representation for module `\GTP_DUAL'.
+Generating RTLIL representation for module `\GTX_DUAL'.
+Generating RTLIL representation for module `\CRC32'.
+Generating RTLIL representation for module `\CRC64'.
+Generating RTLIL representation for module `\GTHE1_QUAD'.
+Generating RTLIL representation for module `\GTXE1'.
+Generating RTLIL representation for module `\IBUFDS_GTXE1'.
+Generating RTLIL representation for module `\IBUFDS_GTHE1'.
+Generating RTLIL representation for module `\GTHE2_CHANNEL'.
+Generating RTLIL representation for module `\GTHE2_COMMON'.
+Generating RTLIL representation for module `\GTPE2_CHANNEL'.
+Generating RTLIL representation for module `\GTPE2_COMMON'.
+Generating RTLIL representation for module `\GTXE2_CHANNEL'.
+Generating RTLIL representation for module `\GTXE2_COMMON'.
+Generating RTLIL representation for module `\IBUFDS_GTE2'.
+Generating RTLIL representation for module `\GTHE3_CHANNEL'.
+Generating RTLIL representation for module `\GTHE3_COMMON'.
+Generating RTLIL representation for module `\GTYE3_CHANNEL'.
+Generating RTLIL representation for module `\GTYE3_COMMON'.
+Generating RTLIL representation for module `\IBUFDS_GTE3'.
+Generating RTLIL representation for module `\OBUFDS_GTE3'.
+Generating RTLIL representation for module `\OBUFDS_GTE3_ADV'.
+Generating RTLIL representation for module `\GTHE4_CHANNEL'.
+Generating RTLIL representation for module `\GTHE4_COMMON'.
+Generating RTLIL representation for module `\GTYE4_CHANNEL'.
+Generating RTLIL representation for module `\GTYE4_COMMON'.
+Generating RTLIL representation for module `\IBUFDS_GTE4'.
+Generating RTLIL representation for module `\OBUFDS_GTE4'.
+Generating RTLIL representation for module `\OBUFDS_GTE4_ADV'.
+Generating RTLIL representation for module `\GTM_DUAL'.
+Generating RTLIL representation for module `\IBUFDS_GTM'.
+Generating RTLIL representation for module `\OBUFDS_GTM'.
+Generating RTLIL representation for module `\OBUFDS_GTM_ADV'.
+Generating RTLIL representation for module `\HSDAC'.
+Generating RTLIL representation for module `\HSADC'.
+Generating RTLIL representation for module `\RFDAC'.
+Generating RTLIL representation for module `\RFADC'.
+Generating RTLIL representation for module `\PCIE_A1'.
+Generating RTLIL representation for module `\PCIE_EP'.
+Generating RTLIL representation for module `\PCIE_2_0'.
+Generating RTLIL representation for module `\PCIE_2_1'.
+Generating RTLIL representation for module `\PCIE_3_0'.
+Generating RTLIL representation for module `\PCIE_3_1'.
+Generating RTLIL representation for module `\PCIE40E4'.
+Generating RTLIL representation for module `\PCIE4CE4'.
+Generating RTLIL representation for module `\EMAC'.
+Generating RTLIL representation for module `\TEMAC'.
+Generating RTLIL representation for module `\TEMAC_SINGLE'.
+Generating RTLIL representation for module `\CMAC'.
+Generating RTLIL representation for module `\CMACE4'.
+Generating RTLIL representation for module `\MCB'.
+Generating RTLIL representation for module `\HBM_REF_CLK'.
+Generating RTLIL representation for module `\HBM_SNGLBLI_INTF_APB'.
+Generating RTLIL representation for module `\HBM_SNGLBLI_INTF_AXI'.
+Generating RTLIL representation for module `\HBM_ONE_STACK_INTF'.
+Generating RTLIL representation for module `\HBM_TWO_STACK_INTF'.
+Generating RTLIL representation for module `\PPC405_ADV'.
+Generating RTLIL representation for module `\PPC440'.
+Generating RTLIL representation for module `\PS7'.
+Generating RTLIL representation for module `\PS8'.
+Generating RTLIL representation for module `\ILKN'.
+Generating RTLIL representation for module `\ILKNE4'.
+Generating RTLIL representation for module `\VCU'.
+Generating RTLIL representation for module `\FE'.
+Successfully finished Verilog frontend.
+
+2.3. Executing HIERARCHY pass (managing design hierarchy).
+
+2.3.1. Analyzing design hierarchy..
+Top module:  \rf_2w4r_lvt_array
+Used module:     \copia_1r1w
+
+2.3.2. Analyzing design hierarchy..
+Top module:  \rf_2w4r_lvt_array
+Used module:     \copia_1r1w
+Removed 0 unused modules.
+Mapping positional arguments of cell rf_2w4r_lvt_array.cn3 (copia_1r1w).
+Mapping positional arguments of cell rf_2w4r_lvt_array.cn2 (copia_1r1w).
+Mapping positional arguments of cell rf_2w4r_lvt_array.cn1 (copia_1r1w).
+Mapping positional arguments of cell rf_2w4r_lvt_array.cn0 (copia_1r1w).
+Mapping positional arguments of cell rf_2w4r_lvt_array.cp3 (copia_1r1w).
+Mapping positional arguments of cell rf_2w4r_lvt_array.cp2 (copia_1r1w).
+Mapping positional arguments of cell rf_2w4r_lvt_array.cp1 (copia_1r1w).
+Mapping positional arguments of cell rf_2w4r_lvt_array.cp0 (copia_1r1w).
+
+2.4. Executing PROC pass (convert processes to netlists).
+
+2.4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $rf_2w4r_lvt_array.v:29$proc$12 in module rf_2w4r_lvt_array.
+Marked 1 switch rules as full_case in process $rf_2w4r_lvt_array.v:7$proc$2 in module copia_1r1w.
+Removed a total of 0 dead cases.
+
+2.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 12 assignments to connections.
+
+2.4.4. Executing PROC_INIT pass (extract init attributes).
+
+2.4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~3 debug messages>
+
+2.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\rf_2w4r_lvt_array.$rf_2w4r_lvt_array.v:29$proc$12'.
+     1/4: $1$memwr$\lvt$rf_2w4r_lvt_array.v:31$11_EN[0:0]$20
+     2/4: $1$memwr$\lvt$rf_2w4r_lvt_array.v:31$11_ADDR[10:0]$19
+     3/4: $1$memwr$\lvt$rf_2w4r_lvt_array.v:30$10_EN[0:0]$18
+     4/4: $1$memwr$\lvt$rf_2w4r_lvt_array.v:30$10_ADDR[10:0]$17
+Creating decoders for process `\copia_1r1w.$rf_2w4r_lvt_array.v:7$proc$2'.
+     1/3: $1$memwr$\m$rf_2w4r_lvt_array.v:8$1_EN[16:0]$8
+     2/3: $1$memwr$\m$rf_2w4r_lvt_array.v:8$1_DATA[16:0]$7
+     3/3: $1$memwr$\m$rf_2w4r_lvt_array.v:8$1_ADDR[10:0]$6
+
+2.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\rf_2w4r_lvt_array.\s0' using process `\rf_2w4r_lvt_array.$rf_2w4r_lvt_array.v:29$proc$12'.
+  created $dff cell `$procdff$1146' with positive edge clock.
+Creating register for signal `\rf_2w4r_lvt_array.\s1' using process `\rf_2w4r_lvt_array.$rf_2w4r_lvt_array.v:29$proc$12'.
+  created $dff cell `$procdff$1147' with positive edge clock.
+Creating register for signal `\rf_2w4r_lvt_array.\s2' using process `\rf_2w4r_lvt_array.$rf_2w4r_lvt_array.v:29$proc$12'.
+  created $dff cell `$procdff$1148' with positive edge clock.
+Creating register for signal `\rf_2w4r_lvt_array.\s3' using process `\rf_2w4r_lvt_array.$rf_2w4r_lvt_array.v:29$proc$12'.
+  created $dff cell `$procdff$1149' with positive edge clock.
+Creating register for signal `\rf_2w4r_lvt_array.$memwr$\lvt$rf_2w4r_lvt_array.v:30$10_ADDR' using process `\rf_2w4r_lvt_array.$rf_2w4r_lvt_array.v:29$proc$12'.
+  created $dff cell `$procdff$1150' with positive edge clock.
+Creating register for signal `\rf_2w4r_lvt_array.$memwr$\lvt$rf_2w4r_lvt_array.v:30$10_EN' using process `\rf_2w4r_lvt_array.$rf_2w4r_lvt_array.v:29$proc$12'.
+  created $dff cell `$procdff$1151' with positive edge clock.
+Creating register for signal `\rf_2w4r_lvt_array.$memwr$\lvt$rf_2w4r_lvt_array.v:31$11_ADDR' using process `\rf_2w4r_lvt_array.$rf_2w4r_lvt_array.v:29$proc$12'.
+  created $dff cell `$procdff$1152' with positive edge clock.
+Creating register for signal `\rf_2w4r_lvt_array.$memwr$\lvt$rf_2w4r_lvt_array.v:31$11_EN' using process `\rf_2w4r_lvt_array.$rf_2w4r_lvt_array.v:29$proc$12'.
+  created $dff cell `$procdff$1153' with positive edge clock.
+Creating register for signal `\copia_1r1w.\rd' using process `\copia_1r1w.$rf_2w4r_lvt_array.v:7$proc$2'.
+  created $dff cell `$procdff$1154' with positive edge clock.
+Creating register for signal `\copia_1r1w.$memwr$\m$rf_2w4r_lvt_array.v:8$1_ADDR' using process `\copia_1r1w.$rf_2w4r_lvt_array.v:7$proc$2'.
+  created $dff cell `$procdff$1155' with positive edge clock.
+Creating register for signal `\copia_1r1w.$memwr$\m$rf_2w4r_lvt_array.v:8$1_DATA' using process `\copia_1r1w.$rf_2w4r_lvt_array.v:7$proc$2'.
+  created $dff cell `$procdff$1156' with positive edge clock.
+Creating register for signal `\copia_1r1w.$memwr$\m$rf_2w4r_lvt_array.v:8$1_EN' using process `\copia_1r1w.$rf_2w4r_lvt_array.v:7$proc$2'.
+  created $dff cell `$procdff$1157' with positive edge clock.
+
+2.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\rf_2w4r_lvt_array.$rf_2w4r_lvt_array.v:29$proc$12'.
+Removing empty process `rf_2w4r_lvt_array.$rf_2w4r_lvt_array.v:29$proc$12'.
+Found and cleaned up 1 empty switch in `\copia_1r1w.$rf_2w4r_lvt_array.v:7$proc$2'.
+Removing empty process `copia_1r1w.$rf_2w4r_lvt_array.v:7$proc$2'.
+Cleaned up 3 empty switches.
+
+2.4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module rf_2w4r_lvt_array.
+Optimizing module copia_1r1w.
+
+2.5. Executing TRIBUF pass.
+
+2.6. Executing DEMINOUT pass (demote inout ports to input or output).
+
+2.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module rf_2w4r_lvt_array.
+Optimizing module copia_1r1w.
+
+2.8. Executing CHECK pass (checking for obvious problems).
+Checking module rf_2w4r_lvt_array...
+Checking module copia_1r1w...
+Found and reported 0 problems.
+
+2.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \rf_2w4r_lvt_array..
+Finding unused cells or wires in module \copia_1r1w..
+Removed 7 unused cells and 37 unused wires.
+<suppressed ~9 debug messages>
+
+2.10. Executing OPT pass (performing simple optimizations).
+
+2.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module rf_2w4r_lvt_array.
+Optimizing module copia_1r1w.
+
+2.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\rf_2w4r_lvt_array'.
+Computing hashes of 26 cells of `\rf_2w4r_lvt_array'.
+Finding duplicate cells in `\rf_2w4r_lvt_array'.
+Finding identical cells in module `\copia_1r1w'.
+Computing hashes of 6 cells of `\copia_1r1w'.
+Finding duplicate cells in `\copia_1r1w'.
+Removed a total of 0 cells.
+
+2.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \rf_2w4r_lvt_array..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \copia_1r1w..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+2.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \rf_2w4r_lvt_array.
+  Optimizing cells in module \copia_1r1w.
+    Consolidated identical input bits for $mux cell $procmux$1138:
+      Old ports: A=17'00000000000000000, B=17'11111111111111111, Y=$0$memwr$\m$rf_2w4r_lvt_array.v:8$1_EN[16:0]$5
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\m$rf_2w4r_lvt_array.v:8$1_EN[16:0]$5 [0]
+      New connections: $0$memwr$\m$rf_2w4r_lvt_array.v:8$1_EN[16:0]$5 [16:1] = { $0$memwr$\m$rf_2w4r_lvt_array.v:8$1_EN[16:0]$5 [0] $0$memwr$\m$rf_2w4r_lvt_array.v:8$1_EN[16:0]$5 [0] $0$memwr$\m$rf_2w4r_lvt_array.v:8$1_EN[16:0]$5 [0] $0$memwr$\m$rf_2w4r_lvt_array.v:8$1_EN[16:0]$5 [0] $0$memwr$\m$rf_2w4r_lvt_array.v:8$1_EN[16:0]$5 [0] $0$memwr$\m$rf_2w4r_lvt_array.v:8$1_EN[16:0]$5 [0] $0$memwr$\m$rf_2w4r_lvt_array.v:8$1_EN[16:0]$5 [0] $0$memwr$\m$rf_2w4r_lvt_array.v:8$1_EN[16:0]$5 [0] $0$memwr$\m$rf_2w4r_lvt_array.v:8$1_EN[16:0]$5 [0] $0$memwr$\m$rf_2w4r_lvt_array.v:8$1_EN[16:0]$5 [0] $0$memwr$\m$rf_2w4r_lvt_array.v:8$1_EN[16:0]$5 [0] $0$memwr$\m$rf_2w4r_lvt_array.v:8$1_EN[16:0]$5 [0] $0$memwr$\m$rf_2w4r_lvt_array.v:8$1_EN[16:0]$5 [0] $0$memwr$\m$rf_2w4r_lvt_array.v:8$1_EN[16:0]$5 [0] $0$memwr$\m$rf_2w4r_lvt_array.v:8$1_EN[16:0]$5 [0] $0$memwr$\m$rf_2w4r_lvt_array.v:8$1_EN[16:0]$5 [0] }
+  Optimizing cells in module \copia_1r1w.
+Performed a total of 1 changes.
+
+2.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\rf_2w4r_lvt_array'.
+Computing hashes of 26 cells of `\rf_2w4r_lvt_array'.
+Finding duplicate cells in `\rf_2w4r_lvt_array'.
+Finding identical cells in module `\copia_1r1w'.
+Computing hashes of 6 cells of `\copia_1r1w'.
+Finding duplicate cells in `\copia_1r1w'.
+Removed a total of 0 cells.
+
+2.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \rf_2w4r_lvt_array..
+Finding unused cells or wires in module \copia_1r1w..
+
+2.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module rf_2w4r_lvt_array.
+Optimizing module copia_1r1w.
+
+2.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \rf_2w4r_lvt_array..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \copia_1r1w..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+2.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \rf_2w4r_lvt_array.
+  Optimizing cells in module \copia_1r1w.
+Performed a total of 0 changes.
+
+2.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\rf_2w4r_lvt_array'.
+Computing hashes of 26 cells of `\rf_2w4r_lvt_array'.
+Finding duplicate cells in `\rf_2w4r_lvt_array'.
+Finding identical cells in module `\copia_1r1w'.
+Computing hashes of 6 cells of `\copia_1r1w'.
+Finding duplicate cells in `\copia_1r1w'.
+Removed a total of 0 cells.
+
+2.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \rf_2w4r_lvt_array..
+Finding unused cells or wires in module \copia_1r1w..
+
+2.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module rf_2w4r_lvt_array.
+Optimizing module copia_1r1w.
+
+2.10.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.11. Executing FSM pass (extract and optimize FSM).
+
+2.11.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+2.11.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+2.11.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.11.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \rf_2w4r_lvt_array..
+Finding unused cells or wires in module \copia_1r1w..
+
+2.11.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.11.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+2.11.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+2.11.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+2.12. Executing OPT pass (performing simple optimizations).
+
+2.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module rf_2w4r_lvt_array.
+Optimizing module copia_1r1w.
+
+2.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\rf_2w4r_lvt_array'.
+Computing hashes of 26 cells of `\rf_2w4r_lvt_array'.
+Finding duplicate cells in `\rf_2w4r_lvt_array'.
+Finding identical cells in module `\copia_1r1w'.
+Computing hashes of 6 cells of `\copia_1r1w'.
+Finding duplicate cells in `\copia_1r1w'.
+Removed a total of 0 cells.
+
+2.12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \rf_2w4r_lvt_array..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \copia_1r1w..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+2.12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \rf_2w4r_lvt_array.
+  Optimizing cells in module \copia_1r1w.
+Performed a total of 0 changes.
+
+2.12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\rf_2w4r_lvt_array'.
+Computing hashes of 26 cells of `\rf_2w4r_lvt_array'.
+Finding duplicate cells in `\rf_2w4r_lvt_array'.
+Finding identical cells in module `\copia_1r1w'.
+Computing hashes of 6 cells of `\copia_1r1w'.
+Finding duplicate cells in `\copia_1r1w'.
+Removed a total of 0 cells.
+
+2.12.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \rf_2w4r_lvt_array..
+Finding unused cells or wires in module \copia_1r1w..
+
+2.12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module rf_2w4r_lvt_array.
+Optimizing module copia_1r1w.
+
+2.12.9. Finished fast OPT passes. (There is nothing left to do.)
+
+2.13. Executing WREDUCE pass (reducing word size of cells).
+
+2.14. Executing PEEPOPT pass (run peephole optimizers).
+
+2.15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \rf_2w4r_lvt_array..
+Finding unused cells or wires in module \copia_1r1w..
+
+2.16. Executing PMUX2SHIFTX pass.
+
+2.17. Executing SORT pass.
+
+2.18. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\m'[0] in module `\copia_1r1w':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+Checking read port `\lvt'[0] in module `\rf_2w4r_lvt_array':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+    Write port 1: non-transparent.
+Checking read port `\lvt'[1] in module `\rf_2w4r_lvt_array':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+    Write port 1: non-transparent.
+Checking read port `\lvt'[2] in module `\rf_2w4r_lvt_array':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+    Write port 1: non-transparent.
+Checking read port `\lvt'[3] in module `\rf_2w4r_lvt_array':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+    Write port 1: non-transparent.
+
+2.19. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module copia_1r1w:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module rf_2w4r_lvt_array:
+  created 0 $alu and 0 $macc cells.
+
+2.20. Executing MACCMAP pass (map $macc cells).
+
+2.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \copia_1r1w..
+Finding unused cells or wires in module \rf_2w4r_lvt_array..
+Removed 5 unused cells and 26 unused wires.
+<suppressed ~7 debug messages>
+
+2.22. Executing TECHMAP pass (map to technology primitives).
+
+2.22.1. Executing Verilog-2005 frontend: /share/mul2dsp.v
+Parsing Verilog input from `/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+2.22.2. Executing Verilog-2005 frontend: /share/xilinx/xcu_dsp_map.v
+Parsing Verilog input from `/share/xilinx/xcu_dsp_map.v' to AST representation.
+Generating RTLIL representation for module `$__MUL27X18'.
+Successfully finished Verilog frontend.
+
+2.22.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~5 debug messages>
+
+2.23. Executing OPT_EXPR pass (perform const folding).
+
+2.24. Executing WREDUCE pass (reducing word size of cells).
+
+2.25. Executing XILINX_DSP pass (pack resources into DSPs).
+
+2.26. Executing TECHMAP pass (map to technology primitives).
+
+2.26.1. Executing Verilog-2005 frontend: /share/cmp2lut.v
+Parsing Verilog input from `/share/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+2.26.2. Executing Verilog-2005 frontend: /share/cmp2lcu.v
+Parsing Verilog input from `/share/cmp2lcu.v' to AST representation.
+Generating RTLIL representation for module `\_80_lcu_cmp_'.
+Generating RTLIL representation for module `$__CMP2LCU'.
+Successfully finished Verilog frontend.
+
+2.26.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~7 debug messages>
+
+2.27. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module copia_1r1w:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module rf_2w4r_lvt_array:
+  created 0 $alu and 0 $macc cells.
+
+2.28. Executing SHARE pass (SAT-based resource sharing).
+
+2.29. Executing OPT pass (performing simple optimizations).
+
+2.29.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module copia_1r1w.
+Optimizing module rf_2w4r_lvt_array.
+
+2.29.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\copia_1r1w'.
+Computing hashes of 5 cells of `\copia_1r1w'.
+Finding duplicate cells in `\copia_1r1w'.
+Finding identical cells in module `\rf_2w4r_lvt_array'.
+Computing hashes of 22 cells of `\rf_2w4r_lvt_array'.
+Finding duplicate cells in `\rf_2w4r_lvt_array'.
+Removed a total of 0 cells.
+
+2.29.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \copia_1r1w..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \rf_2w4r_lvt_array..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+2.29.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \copia_1r1w.
+  Optimizing cells in module \rf_2w4r_lvt_array.
+Performed a total of 0 changes.
+
+2.29.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\copia_1r1w'.
+Computing hashes of 5 cells of `\copia_1r1w'.
+Finding duplicate cells in `\copia_1r1w'.
+Finding identical cells in module `\rf_2w4r_lvt_array'.
+Computing hashes of 22 cells of `\rf_2w4r_lvt_array'.
+Finding duplicate cells in `\rf_2w4r_lvt_array'.
+Removed a total of 0 cells.
+
+2.29.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.29.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \copia_1r1w..
+Finding unused cells or wires in module \rf_2w4r_lvt_array..
+
+2.29.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module copia_1r1w.
+Optimizing module rf_2w4r_lvt_array.
+
+2.29.9. Finished fast OPT passes. (There is nothing left to do.)
+
+2.30. Executing MEMORY pass.
+
+2.30.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.30.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.30.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.30.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.30.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+2.30.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \copia_1r1w..
+Finding unused cells or wires in module \rf_2w4r_lvt_array..
+
+2.30.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory rf_2w4r_lvt_array.lvt by address:
+Consolidating write ports of memory rf_2w4r_lvt_array.lvt by address:
+Consolidating write ports of memory rf_2w4r_lvt_array.lvt using sat-based resource sharing:
+  Checking group clocked with posedge \clk, width 1: ports 0, 1.
+  Common input cone for all EN signals: 2 cells.
+  Size of unconstrained SAT problem: 16 variables, 34 clauses
+  According to SAT solver sharing of port 0 with port 1 is not possible.
+
+2.30.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.30.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \copia_1r1w..
+Finding unused cells or wires in module \rf_2w4r_lvt_array..
+
+2.30.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.31. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \copia_1r1w..
+Finding unused cells or wires in module \rf_2w4r_lvt_array..
+
+2.32. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+mapping memory copia_1r1w.m via $__XILINX_BLOCKRAM_TDP_
+using FF mapping for memory rf_2w4r_lvt_array.lvt
+<suppressed ~1094 debug messages>
+
+2.33. Executing TECHMAP pass (map to technology primitives).
+
+2.33.1. Executing Verilog-2005 frontend: /share/xilinx/lutrams_xc5v_map.v
+Parsing Verilog input from `/share/xilinx/lutrams_xc5v_map.v' to AST representation.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_SP_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_DP_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_QP_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_OP_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_SDP_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_64X8SW_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_32X16DR8_'.
+Successfully finished Verilog frontend.
+
+2.33.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~9 debug messages>
+
+2.34. Executing TECHMAP pass (map to technology primitives).
+
+2.34.1. Executing Verilog-2005 frontend: /share/xilinx/brams_xcu_map.v
+Parsing Verilog input from `/share/xilinx/brams_xcu_map.v' to AST representation.
+Generating RTLIL representation for module `$__XILINX_BLOCKRAM_TDP_'.
+Generating RTLIL representation for module `$__XILINX_BLOCKRAM_SDP_'.
+Successfully finished Verilog frontend.
+
+2.34.2. Continuing TECHMAP pass.
+Using template $paramod$8d68cb11570e065d60698fa6f6998c3e0d716a7b$__XILINX_BLOCKRAM_TDP_ for cells of type $__XILINX_BLOCKRAM_TDP_.
+No more expansions possible.
+<suppressed ~48 debug messages>
+
+2.35. Executing TECHMAP pass (map to technology primitives).
+
+2.35.1. Executing Verilog-2005 frontend: /share/xilinx/urams_map.v
+Parsing Verilog input from `/share/xilinx/urams_map.v' to AST representation.
+Generating RTLIL representation for module `$__XILINX_URAM_'.
+Generating RTLIL representation for module `$__XILINX_URAM_SP_'.
+Successfully finished Verilog frontend.
+
+2.35.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+2.36. Executing OPT pass (performing simple optimizations).
+
+2.36.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module copia_1r1w.
+<suppressed ~3 debug messages>
+Optimizing module rf_2w4r_lvt_array.
+<suppressed ~4 debug messages>
+
+2.36.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\copia_1r1w'.
+Computing hashes of 1 cells of `\copia_1r1w'.
+Finding duplicate cells in `\copia_1r1w'.
+Finding identical cells in module `\rf_2w4r_lvt_array'.
+Computing hashes of 13 cells of `\rf_2w4r_lvt_array'.
+Finding duplicate cells in `\rf_2w4r_lvt_array'.
+Removed a total of 0 cells.
+
+2.36.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.36.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \copia_1r1w..
+Finding unused cells or wires in module \rf_2w4r_lvt_array..
+Removed 0 unused cells and 27 unused wires.
+<suppressed ~2 debug messages>
+
+2.36.5. Finished fast OPT passes.
+
+2.37. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \lvt in module \rf_2w4r_lvt_array:
+  created 2048 $dff cells and 0 static cells of width 1.
+Extracted data FF from read port 0 of rf_2w4r_lvt_array.lvt: $\lvt$rdreg[0]
+Extracted data FF from read port 1 of rf_2w4r_lvt_array.lvt: $\lvt$rdreg[1]
+Extracted data FF from read port 2 of rf_2w4r_lvt_array.lvt: $\lvt$rdreg[2]
+Extracted data FF from read port 3 of rf_2w4r_lvt_array.lvt: $\lvt$rdreg[3]
+  read interface: 4 $dff and 8188 $mux cells.
+  write interface: 4096 write mux blocks.
+
+2.38. Executing OPT pass (performing simple optimizations).
+
+2.38.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module copia_1r1w.
+Optimizing module rf_2w4r_lvt_array.
+<suppressed ~2092 debug messages>
+
+2.38.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\copia_1r1w'.
+Computing hashes of 1 cells of `\copia_1r1w'.
+Finding duplicate cells in `\copia_1r1w'.
+Finding identical cells in module `\rf_2w4r_lvt_array'.
+Computing hashes of 22834 cells of `\rf_2w4r_lvt_array'.
+Finding duplicate cells in `\rf_2w4r_lvt_array'.
+Removed a total of 0 cells.
+
+2.38.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \copia_1r1w..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \rf_2w4r_lvt_array..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~12296 debug messages>
+
+2.38.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \copia_1r1w.
+  Optimizing cells in module \rf_2w4r_lvt_array.
+Performed a total of 0 changes.
+
+2.38.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\copia_1r1w'.
+Computing hashes of 1 cells of `\copia_1r1w'.
+Finding duplicate cells in `\copia_1r1w'.
+Finding identical cells in module `\rf_2w4r_lvt_array'.
+Computing hashes of 22834 cells of `\rf_2w4r_lvt_array'.
+Finding duplicate cells in `\rf_2w4r_lvt_array'.
+Removed a total of 0 cells.
+
+2.38.6. Executing OPT_SHARE pass.
+
+2.38.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.38.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \copia_1r1w..
+Finding unused cells or wires in module \rf_2w4r_lvt_array..
+Removed 0 unused cells and 10262 unused wires.
+<suppressed ~1 debug messages>
+
+2.38.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module copia_1r1w.
+Optimizing module rf_2w4r_lvt_array.
+
+2.38.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.38.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \copia_1r1w..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \rf_2w4r_lvt_array..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~12296 debug messages>
+
+2.38.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \copia_1r1w.
+  Optimizing cells in module \rf_2w4r_lvt_array.
+Performed a total of 0 changes.
+
+2.38.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\copia_1r1w'.
+Computing hashes of 1 cells of `\copia_1r1w'.
+Finding duplicate cells in `\copia_1r1w'.
+Finding identical cells in module `\rf_2w4r_lvt_array'.
+Computing hashes of 22834 cells of `\rf_2w4r_lvt_array'.
+Finding duplicate cells in `\rf_2w4r_lvt_array'.
+Removed a total of 0 cells.
+
+2.38.14. Executing OPT_SHARE pass.
+
+2.38.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.38.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \copia_1r1w..
+Finding unused cells or wires in module \rf_2w4r_lvt_array..
+
+2.38.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module copia_1r1w.
+Optimizing module rf_2w4r_lvt_array.
+
+2.38.18. Finished fast OPT passes. (There is nothing left to do.)
+
+2.39. Executing XILINX_SRL pass (Xilinx shift register extraction).
+
+2.40. Executing TECHMAP pass (map to technology primitives).
+
+2.40.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.40.2. Executing Verilog-2005 frontend: /share/xilinx/arith_map.v
+Parsing Verilog input from `/share/xilinx/arith_map.v' to AST representation.
+Generating RTLIL representation for module `\_80_xilinx_lcu'.
+Generating RTLIL representation for module `\_80_xilinx_alu'.
+Successfully finished Verilog frontend.
+
+2.40.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $or.
+No more expansions possible.
+<suppressed ~22903 debug messages>
+
+2.41. Executing OPT pass (performing simple optimizations).
+
+2.41.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module copia_1r1w.
+Optimizing module rf_2w4r_lvt_array.
+
+2.41.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\copia_1r1w'.
+Computing hashes of 1 cells of `\copia_1r1w'.
+Finding duplicate cells in `\copia_1r1w'.
+Finding identical cells in module `\rf_2w4r_lvt_array'.
+Computing hashes of 22898 cells of `\rf_2w4r_lvt_array'.
+Finding duplicate cells in `\rf_2w4r_lvt_array'.
+Removed a total of 0 cells.
+
+2.41.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.41.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \copia_1r1w..
+Finding unused cells or wires in module \rf_2w4r_lvt_array..
+
+2.41.5. Finished fast OPT passes.
+
+2.42. Executing IOPADMAP pass (mapping inputs/outputs to IO-PAD cells).
+Mapping port rf_2w4r_lvt_array.clk using IBUF.
+Mapping port rf_2w4r_lvt_array.ra0 using IBUF.
+Mapping port rf_2w4r_lvt_array.ra1 using IBUF.
+Mapping port rf_2w4r_lvt_array.ra2 using IBUF.
+Mapping port rf_2w4r_lvt_array.ra3 using IBUF.
+Mapping port rf_2w4r_lvt_array.rd0 using OBUF.
+Mapping port rf_2w4r_lvt_array.rd1 using OBUF.
+Mapping port rf_2w4r_lvt_array.rd2 using OBUF.
+Mapping port rf_2w4r_lvt_array.rd3 using OBUF.
+Mapping port rf_2w4r_lvt_array.wan using IBUF.
+Mapping port rf_2w4r_lvt_array.wap using IBUF.
+Mapping port rf_2w4r_lvt_array.wdn using IBUF.
+Mapping port rf_2w4r_lvt_array.wdp using IBUF.
+Mapping port rf_2w4r_lvt_array.wen using IBUF.
+Mapping port rf_2w4r_lvt_array.wep using IBUF.
+
+2.43. Executing TECHMAP pass (map to technology primitives).
+
+2.43.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.43.2. Executing Verilog-2005 frontend: /share/xilinx/cells_map.v
+Parsing Verilog input from `/share/xilinx/cells_map.v' to AST representation.
+Generating RTLIL representation for module `$__SHREG_'.
+Generating RTLIL representation for module `$__XILINX_SHREG_'.
+Generating RTLIL representation for module `$__XILINX_MUXF78'.
+Successfully finished Verilog frontend.
+
+2.43.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~80 debug messages>
+
+2.44. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+
+2.45. Executing TECHMAP pass (map to technology primitives).
+
+2.45.1. Executing Verilog-2005 frontend: /share/xilinx/ff_map.v
+Parsing Verilog input from `/share/xilinx/ff_map.v' to AST representation.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFSRE_NPPP_'.
+Generating RTLIL representation for module `$_DFFSRE_PPPP_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_DLATCH_NP0_'.
+Generating RTLIL representation for module `$_DLATCH_PP0_'.
+Generating RTLIL representation for module `$_DLATCH_NP1_'.
+Generating RTLIL representation for module `$_DLATCH_PP1_'.
+Generating RTLIL representation for module `$_DLATCH_NPP_'.
+Generating RTLIL representation for module `$_DLATCH_PPP_'.
+Successfully finished Verilog frontend.
+
+2.45.2. Continuing TECHMAP pass.
+Using template $paramod$_SDFFE_PP0P_\_TECHMAP_WIREINIT_Q_=1'x for cells of type $_SDFFE_PP0P_.
+No more expansions possible.
+<suppressed ~2079 debug messages>
+
+2.46. Executing OPT_EXPR pass (perform const folding).
+Optimizing module copia_1r1w.
+Optimizing module rf_2w4r_lvt_array.
+
+2.47. Executing Verilog-2005 frontend: /share/xilinx/abc9_model.v
+Parsing Verilog input from `/share/xilinx/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__XILINX_MUXF78'.
+Successfully finished Verilog frontend.
+
+2.48. Executing ABC9 pass.
+
+2.48.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.48.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.48.3. Executing SCC pass (detecting logic loops).
+Found 0 SCCs in module copia_1r1w.
+Found 0 SCCs in module rf_2w4r_lvt_array.
+Found 0 SCCs.
+
+2.48.4. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.48.5. Executing TECHMAP pass (map to technology primitives).
+
+2.48.5.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.48.5.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~507 debug messages>
+
+2.48.6. Executing OPT pass (performing simple optimizations).
+
+2.48.6.1. Executing OPT_EXPR pass (perform const folding).
+
+2.48.6.2. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+2.48.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Removed 0 multiplexer ports.
+
+2.48.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+Performed a total of 0 changes.
+
+2.48.6.5. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+2.48.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.48.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+
+2.48.6.8. Executing OPT_EXPR pass (perform const folding).
+
+2.48.6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+2.48.7. Executing TECHMAP pass (map to technology primitives).
+
+2.48.7.1. Executing Verilog-2005 frontend: /share/abc9_map.v
+Parsing Verilog input from `/share/abc9_map.v' to AST representation.
+Lexer warning: The SystemVerilog keyword `bit' (at /share/abc9_map.v:35) is not recognized unless read_verilog is called with -sv!
+Generating RTLIL representation for module `$__ABC9_BARRIER_MAP'.
+Successfully finished Verilog frontend.
+
+2.48.7.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+2.48.8. Executing Verilog-2005 frontend: /share/abc9_model.v
+Parsing Verilog input from `/share/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+2.48.9. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.48.10. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.48.11. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+2.48.12. Executing AIGMAP pass (map logic to AIG).
+Module copia_1r1w: replaced 0 cells with 0 new cells, skipped 1 cells.
+  not replaced 1 cell types:
+       1 RAMB36E2
+Module rf_2w4r_lvt_array: replaced 12352 cells with 80320 new cells, skipped 10717 cells.
+  replaced 2 cell types:
+   10304 $_MUX_
+    2048 $_OR_
+  not replaced 6 cell types:
+    8464 $_AND_
+      22 $_NOT_
+    2052 FDRE
+     103 IBUF
+       8 copia_1r1w
+      68 OBUF
+
+2.48.12.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.48.12.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.48.12.3. Executing XAIGER2 backend.
+<suppressed ~11 debug messages>
+Extracted 186 AND gates and 0 wires from module `copia_1r1w' to a netlist network with 185 inputs and 62 outputs.
+
+2.48.12.4. Executing ABC9_EXE pass (technology mapping using ABC9).
+
+2.48.12.5. Executing ABC9.
+Running ABC command: "/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+
+2.48.12.6. Executing AIGER frontend.
+<suppressed ~10 debug messages>
+Removed 0 unused cells and 185 unused wires.
+
+2.48.12.7. Executing ABC_OPS_REINTEGRATE pass (reintegrate ABC mapped design into module).
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        1
+<suppressed ~247 debug messages>
+Removing temp directory.
+
+2.48.12.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.48.12.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.48.12.3. Executing XAIGER2 backend.
+<suppressed ~2241 debug messages>
+Extracted 39791 AND gates and 0 wires from module `rf_2w4r_lvt_array' to a netlist network with 2462 inputs and 4671 outputs.
+
+2.48.12.4. Executing ABC9_EXE pass (technology mapping using ABC9).
+
+2.48.12.5. Executing ABC9.
+Running ABC command: "/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+
+2.48.12.6. Executing AIGER frontend.
+<suppressed ~10 debug messages>
+Removed 52525 unused cells and 57107 unused wires.
+
+2.48.12.7. Executing ABC_OPS_REINTEGRATE pass (reintegrate ABC mapped design into module).
+ABC RESULTS:              $lut cells:     6959
+ABC RESULTS:           input signals:     2242
+ABC RESULTS:          output signals:        4
+<suppressed ~7133 debug messages>
+Removing temp directory.
+
+2.48.13. Executing TECHMAP pass (map to technology primitives).
+
+2.48.13.1. Executing Verilog-2005 frontend: /share/abc9_unmap.v
+Parsing Verilog input from `/share/abc9_unmap.v' to AST representation.
+Generating RTLIL representation for module `$__DFF_x__$abc9_flop'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Successfully finished Verilog frontend.
+
+2.48.13.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~6 debug messages>
+Removed 2117 unused cells and 7473 unused wires.
+
+2.49. Executing XILINX_SRL pass (Xilinx shift register extraction).
+
+2.50. Executing TECHMAP pass (map to technology primitives).
+
+2.50.1. Executing Verilog-2005 frontend: /share/xilinx/lut_map.v
+Parsing Verilog input from `/share/xilinx/lut_map.v' to AST representation.
+Generating RTLIL representation for module `$lut'.
+Successfully finished Verilog frontend.
+
+2.50.2. Executing Verilog-2005 frontend: /share/xilinx/cells_map.v
+Parsing Verilog input from `/share/xilinx/cells_map.v' to AST representation.
+Generating RTLIL representation for module `$__SHREG_'.
+Generating RTLIL representation for module `$__XILINX_SHREG_'.
+Generating RTLIL representation for module `$__XILINX_MUXF78'.
+Successfully finished Verilog frontend.
+
+2.50.3. Continuing TECHMAP pass.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0100 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1000 for cells of type $lut.
+Using template $paramod$e21ab7140f5d70efd4439745db2467fa93905bb6$lut for cells of type $lut.
+Using template $paramod$fcff9a7b1687e357a40264efcefe8443c8b2971a$lut for cells of type $lut.
+Using template $paramod$96b3fba966a5e5f87276372f1b4baba918f20c71$lut for cells of type $lut.
+Using template $paramod$b0cead1f76b95bf15933fb262b7a0b5c2f45d8d0$lut for cells of type $lut.
+Using template $paramod$ab6c00f9ca0d831c4ce3fc38759ea9d4390276d6$lut for cells of type $lut.
+Using template $paramod$6565e92242a21f5338d449de809baa175c228bcf$lut for cells of type $lut.
+Using template $paramod$676e197f1a72e03437d79d473ffa88e8c6c6af53$lut for cells of type $lut.
+Using template $paramod$4c019fad677a6751d10c7683062ad8483ed51b71$lut for cells of type $lut.
+Using template $paramod$89d5b1cf66e5b78eaf67db84214af30b20b68366$lut for cells of type $lut.
+Using template $paramod$3ae9f1cda205b669870c653a21d45eee50078e98$lut for cells of type $lut.
+Using template $paramod$fa90e6b4ff54c9a3f6bea754646eebea90c24aad$lut for cells of type $lut.
+Using template $paramod$4b9b235bc4444ff899bef0c648e4109b26737f1a$lut for cells of type $lut.
+Using template $paramod$e6a488add0b5a2d742e2ae29f62ce7616e04271d$lut for cells of type $lut.
+Using template $paramod$e2d96f36ef28053ecd27167cd95b944485ac3146$lut for cells of type $lut.
+Using template $paramod$ffc05a226acfd31e6af5121b0fe98d90f7462941$lut for cells of type $lut.
+Using template $paramod$cc173bb48f638125313eee2d9b59be0a55452992$lut for cells of type $lut.
+Using template $paramod$e019cb14313283ce60b57907d30cf3eefa00a93d$lut for cells of type $lut.
+Using template $paramod$d881916250e92d65eb4715e224dfa592d2c6009d$lut for cells of type $lut.
+Using template $paramod$ce5c75e8689d86a2284735e9b1aaaf5cc40b83d5$lut for cells of type $lut.
+Using template $paramod$3d9ffe2589a22cd5cafb173a0346a2913cc6dc8a$lut for cells of type $lut.
+Using template $paramod$e5758a88c2c156ccb3037f71a73d1b15af5b310d$lut for cells of type $lut.
+Using template $paramod$3fd756c0096ffe19725bbdd16b1cd7ebd664772c$lut for cells of type $lut.
+Using template $paramod$7a5e869f5353ee6cdc3e99537c432ad3ec055a08$lut for cells of type $lut.
+Using template $paramod$05dd5d01546eff9da45f32c923ffbe0f9afdb118$lut for cells of type $lut.
+Using template $paramod$f1685690ac9ab426f6a8fde21141d64d4d5f14ad$lut for cells of type $lut.
+Using template $paramod$31f4b908f7873d0085c0891c471a7d8e2709772f$lut for cells of type $lut.
+Using template $paramod$5a08224d27f6506e23571e2fa65d9e96d4340aa2$lut for cells of type $lut.
+Using template $paramod$f28592d1c60d1b9f900a35a67dd50773d36dd48d$lut for cells of type $lut.
+Using template $paramod$5f62258baf8e9e81bbe6ab71cd1b06a1c2737273$lut for cells of type $lut.
+Using template $paramod$dd091041be455612934bb13bfe851569d81ed6b5$lut for cells of type $lut.
+Using template $paramod$cce04387ff6e4ae91cb3f7ce5ec720fb6382b209$lut for cells of type $lut.
+Using template $paramod$8384e66d408d22ab39dfb451efb7879731befeb8$lut for cells of type $lut.
+Using template $paramod$127c7f4614ccd183d0994c9bcc3058f18a8f9fb1$lut for cells of type $lut.
+Using template $paramod$bac9d46c0d1e778167fa8869abb1a0d9da802241$lut for cells of type $lut.
+Using template $paramod$c8f16510db975553c8b0be1064e8f5234175f8a8$lut for cells of type $lut.
+Using template $paramod$fdfec53af312e4a6d3005646c61bfef71e09d52a$lut for cells of type $lut.
+Using template $paramod$16894c241be5ea1f024e9339dea788b4dbe184ae$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00100111 for cells of type $lut.
+Using template $paramod$842eb53f224fc6fa1bf9d3d4c2a4acb93b12c0bd$lut for cells of type $lut.
+Using template $paramod$8984115c225117738e025ee023c91661c894ce0b$lut for cells of type $lut.
+Using template $paramod$8bacd9aedf9467bad4d5ef85a8108619a57ee0e5$lut for cells of type $lut.
+Using template $paramod$124ddc5e04c9aa68d907e798453867b9fbc0cf43$lut for cells of type $lut.
+Using template $paramod$43673301fad6ecd3abe71570b240398ef2ff434f$lut for cells of type $lut.
+Using template $paramod$19fe1ba23ba7fdb117bb75432cd43fbe2b988d53$lut for cells of type $lut.
+Using template $paramod$5ad2d5a73fe5d2d538d9122706ebb20a4c23f2be$lut for cells of type $lut.
+Using template $paramod$4853050665c020c8d21fb1a749196950a09d9df8$lut for cells of type $lut.
+Using template $paramod$8f2892f6bbf8810a472ba909957d0331172fcb8c$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001011 for cells of type $lut.
+Using template $paramod$e50929688d8319f8cd7bdd627065cd59d2e91fe4$lut for cells of type $lut.
+Using template $paramod$944bcc29887a08f8319a3e9f5de6567eead68f15$lut for cells of type $lut.
+Using template $paramod$531ff6107f08e792821bd36711ca14068c1f89c5$lut for cells of type $lut.
+Using template $paramod$3e169cec6f369077a59a80fe281a083ba6809078$lut for cells of type $lut.
+Using template $paramod$f57e44a8f794cb82e1fe049a5c3a3a11e1bff764$lut for cells of type $lut.
+Using template $paramod$c71eb57b0a1822b703642e74d2c9f25166168f39$lut for cells of type $lut.
+Using template $paramod$b925aff96ffe586c30fbdf631f09ad2b71ff1c80$lut for cells of type $lut.
+Using template $paramod$c4a57735f68dea791563158e71e652a9ee523b9b$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10101000 for cells of type $lut.
+Using template $paramod$d68c955eab3e0ff857c6b60afe14ca397531beeb$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000010 for cells of type $lut.
+Using template $paramod$ab8bb87959c5d7cfa27886cee1355b38e054a61a$lut for cells of type $lut.
+Using template $paramod$6902893557ea1f2d8c63b4b00c0a0a0dff5059d2$lut for cells of type $lut.
+Using template $paramod$da3ec1a2b2a993390385388211127dc344b083d0$lut for cells of type $lut.
+Using template $paramod$2a8c39a441ed6c9f471da05f40cf3232305f0360$lut for cells of type $lut.
+Using template $paramod$b1680225cc6a5792caa95f54b8b3218fae21705d$lut for cells of type $lut.
+Using template $paramod$153c6cdaaddbc43e6ef3facd06aa851de33910ae$lut for cells of type $lut.
+Using template $paramod$bf2b86015a3f3344148f0badf38715701d4ac82a$lut for cells of type $lut.
+Using template $paramod$23da582b86241546eace0c8bedadb42614eea4c1$lut for cells of type $lut.
+Using template $paramod$58df2c605746858c7e53492c8f57d6f1fafa12d2$lut for cells of type $lut.
+Using template $paramod$f47881d3a6c9f41c5444282ad4f0636373a5a3e9$lut for cells of type $lut.
+Using template $paramod$111aa884856e887bc3861073720e874fc84effdb$lut for cells of type $lut.
+Using template $paramod$ca3ba3cf1dce77c1bf462c1e2f65c705a2e53b94$lut for cells of type $lut.
+Using template $paramod$4385b611926e5c0509dba4de58311d325da0ff0d$lut for cells of type $lut.
+Using template $paramod$0e6ba26d7aace553ae793cdddbd9f4df78afc174$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11100100 for cells of type $lut.
+Using template $paramod$6955e868d5a6d878ca92371d071055c83c94e264$lut for cells of type $lut.
+Using template $paramod$a1e251003aa8e4cd96d4b3f6eb65461c67055ddc$lut for cells of type $lut.
+Using template $paramod$78f12c54625f6ffa852e6cdb4ba95a731d7523d9$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11011000 for cells of type $lut.
+Using template $paramod$a4feb7db8ce913743fc9979ff52d0c0d3ddae42f$lut for cells of type $lut.
+Using template $paramod$d992d7f8096f82791ef5d8ca5b7dc2975a3e3a30$lut for cells of type $lut.
+Using template $paramod$9841ff00c05ef2b91f1dc1e16a5a17a672c76a9c$lut for cells of type $lut.
+Using template $paramod$ad84e3bf55beb81929dddc0ffa380a3da019a547$lut for cells of type $lut.
+Using template $paramod$036039c4659e4d703381df713f816c33474a7d74$lut for cells of type $lut.
+Using template $paramod$a1d323730045824cfc84bb9f4ee8031f1c4dcc9e$lut for cells of type $lut.
+Using template $paramod$99198f069916089f682c8c9ab51f54ad804bbcc4$lut for cells of type $lut.
+Using template $paramod$d8c15619e14e23259772acc1552b8b29afbd81c5$lut for cells of type $lut.
+Using template $paramod$80a3ad83b0cc21585fc9f61ce42c3a6c3efdaed2$lut for cells of type $lut.
+Using template $paramod$f560411265e719997f617fcfec52f4babfa6e228$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000001 for cells of type $lut.
+Using template $paramod$7e3e9079b98336c01d449a1ba97d56ca3a206a6d$lut for cells of type $lut.
+Using template $paramod$093e5d8c701be6dee132ca27ebee584fe0e0006e$lut for cells of type $lut.
+Using template $paramod$43b2d9e3499cca0dd5d03a4246fb7cd948e11ff3$lut for cells of type $lut.
+Using template $paramod$ee211c3a0b6e08cd0edbf19d0e92a42ad70d569b$lut for cells of type $lut.
+Using template $paramod$2f216af0fda5d2c9dcbd73e07a35d81dd3199a62$lut for cells of type $lut.
+Using template $paramod$728e616c918eb05878d70b2bb240e381ea2847b9$lut for cells of type $lut.
+Using template $paramod$91eacfb58a631f628ac946df81540edf711a4cb1$lut for cells of type $lut.
+Using template $paramod$547e91760abe0c6646212c3db21e41840e3df07d$lut for cells of type $lut.
+Using template $paramod$ed8804b375ad9d66ac4d8bae8a9d23f9b2600e9d$lut for cells of type $lut.
+Using template $paramod$c04c01b6f3c9bfca169fe820d1e62aa5d06fbc89$lut for cells of type $lut.
+Using template $paramod$be07eb6697f379808a502eba5ad186c59c1b20b6$lut for cells of type $lut.
+Using template $paramod$0d98dc10c74f08927e02f9dbb8997446e190eab8$lut for cells of type $lut.
+Using template $paramod$47767f5c382f8b63a0774a8330636654f073ecd1$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0001 for cells of type $lut.
+Using template $paramod$39ac05015ad86abdb0fa22408eb9b60bbd0b7e8e$lut for cells of type $lut.
+Using template $paramod$33f60e9506c8cefb5338f6641825024bb104dae7$lut for cells of type $lut.
+Using template $paramod$e3bc121185226a2e6e83e0cc96f60d319504acee$lut for cells of type $lut.
+Using template $paramod$dd9cd21f74b0d82109ef7d32fdb5aac73ae58518$lut for cells of type $lut.
+Using template $paramod$cd79c958f57c8b5c29808778883a472d50114733$lut for cells of type $lut.
+Using template $paramod$f92e79ccd6f3d23a5916839d2ca07e4c590942af$lut for cells of type $lut.
+Using template $paramod$2ca5a8bf2a853a223fe0e0148e443d1b7e1e37b1$lut for cells of type $lut.
+Using template $paramod$f2882f06eb98592bf08b79342c263707b6eb5e89$lut for cells of type $lut.
+Using template $paramod$8504d86f1088c038cefc453338e6ce07c755faf4$lut for cells of type $lut.
+Using template $paramod$a7c07944e10969b2e1fd563a5b72f89493cb3705$lut for cells of type $lut.
+Using template $paramod$6940fbfc261c4d908b79fcfcbd7efa5e82bfbfc0$lut for cells of type $lut.
+Using template $paramod$a6b2d4693fada6bebbe4480262641915d709d280$lut for cells of type $lut.
+Using template $paramod$fe6d77333fda84d3c0d37336375e58cffd245fce$lut for cells of type $lut.
+Using template $paramod$bcf806f026bcc357a407c8daa61fd98188ac6d5b$lut for cells of type $lut.
+Using template $paramod$c5bcf1b80aac7f0a11ab25f26a39700dfa066783$lut for cells of type $lut.
+Using template $paramod$9616fecedc1a6ce839b990a3156875e06908d6fa$lut for cells of type $lut.
+Using template $paramod$a2f05c1ac1d955e90dde60fef733b8996ebba23d$lut for cells of type $lut.
+Using template $paramod$a17e76f89802899f166752851fdbdacb2b689653$lut for cells of type $lut.
+Using template $paramod$7f7120086b74d2ad6501bbaa30925c183268a1c2$lut for cells of type $lut.
+Using template $paramod$290c5f57bbc5baadb30c69040b0a05e72e420294$lut for cells of type $lut.
+Using template $paramod$7c218a060c8209b74c6b79be7a3b6be466f45340$lut for cells of type $lut.
+Using template $paramod$96bc3629562547b51e8d7fcaa85fa515df807c5b$lut for cells of type $lut.
+Using template $paramod$d91192909107901eafd623c1027f857b5d28e00c$lut for cells of type $lut.
+Using template $paramod$89225d03172ae71e179bd0587f674944fac0b18b$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0010 for cells of type $lut.
+Using template $paramod$07628cfdc2b4a42ed17f1c0f0b19b5720166aa00$lut for cells of type $lut.
+Using template $paramod$e5759512db67494ff77fbdfc66dff4006376568f$lut for cells of type $lut.
+Using template $paramod$5502a85110dbca29ac631107f0b0635e7fade476$lut for cells of type $lut.
+Using template $paramod$9c19d833dd9ffdc4bd1ab8f9744d8ea5e36e63e9$lut for cells of type $lut.
+Using template $paramod$e723a0fbdd469f42ee8d5d7d454549887def9b05$lut for cells of type $lut.
+Using template $paramod$766f851776a2d25e13728c9147ddfe7ff70917a3$lut for cells of type $lut.
+Using template $paramod$8e6f89afce33a52c5df370ccb5a049e16e6e7556$lut for cells of type $lut.
+Using template $paramod$57a3936fa7ea32b3b072b5f022394443959bf4da$lut for cells of type $lut.
+Using template $paramod$0e7336d7ecada818b852f93c95ee7e6224134301$lut for cells of type $lut.
+Using template $paramod$bef7bc876e562647f1e39e6bbb956ed09cf7b2a5$lut for cells of type $lut.
+Using template $paramod$33dcaf6aac50e51f74047f3ffc54263e7a8ae299$lut for cells of type $lut.
+Using template $paramod$c3e4d39248c6d4f894ecfdfb514b91366b0816ff$lut for cells of type $lut.
+Using template $paramod$1cf8d1526b5717a48b46f8902e0294006f9b93b7$lut for cells of type $lut.
+Using template $paramod$452fe96f007051a5f692189a4f58799ebb0a4b0b$lut for cells of type $lut.
+Using template $paramod$61e281d560727232efeff44f14d859a8af1bbaf4$lut for cells of type $lut.
+Using template $paramod$07028248886b065433fafd62144c3c258ce9a969$lut for cells of type $lut.
+Using template $paramod$63578635af0a9be8764c576d85b8bad4c6cd9b74$lut for cells of type $lut.
+Using template $paramod$7d98967a905c9c68a9a59e663c77fbb26ab52587$lut for cells of type $lut.
+Using template $paramod$1e990d01afb7d8e4189cc87b207da19aea34448f$lut for cells of type $lut.
+Using template $paramod$754105cb45ebc31318314081e9c06ede0aae4ccd$lut for cells of type $lut.
+Using template $paramod$8ccf61cbd280c99ab22986f0067fd91897da1e7f$lut for cells of type $lut.
+Using template $paramod$7073ddb9f4a11488894a9fa94ec5f62abdc9b25a$lut for cells of type $lut.
+Using template $paramod$19f568890ed784cb1efc3ce1b67eed20a6c54d9a$lut for cells of type $lut.
+Using template $paramod$a63014c5e66a56dc5e61848489c809a59ebe7c34$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10001010 for cells of type $lut.
+Using template $paramod$1231f30cfc31e72f9355de55568a4d1b045f87cc$lut for cells of type $lut.
+Using template $paramod$085cb83d0db09780ae5aa544a0f286ba9445143f$lut for cells of type $lut.
+Using template $paramod$c729838111e7c4864816886985e6313b44619d88$lut for cells of type $lut.
+Using template $paramod$c7eaad6a588218ef0ba5a17502d003bdff2bbd3e$lut for cells of type $lut.
+Using template $paramod$98969dc215155a08e7cc4bdb99c866013e728660$lut for cells of type $lut.
+Using template $paramod$b4286900da1bbbce775d940132d12ee69163aa6e$lut for cells of type $lut.
+Using template $paramod$32f591d25bbccfbf6e8ff90ad0d6ecaf2ac6c218$lut for cells of type $lut.
+Using template $paramod$769709ae16eccc599072458b4d4781590b99f69c$lut for cells of type $lut.
+Using template $paramod$3413ad0b0a40a3d122dae3ef58fff32f2fc125c2$lut for cells of type $lut.
+Using template $paramod$9c10e17a0a1ecd0e2664d222f0eb0cb2cf52c224$lut for cells of type $lut.
+Using template $paramod$a7f1e7ec1cf4dd9780df0a6ed9717861cbae1c3a$lut for cells of type $lut.
+Using template $paramod$19457468c03b53ec09024ada785c6816b7d0407d$lut for cells of type $lut.
+Using template $paramod$c064d9f267b09049d631f66733af1b91c12aa819$lut for cells of type $lut.
+Using template $paramod$35b98258af0048017a41bad63976d07c261147da$lut for cells of type $lut.
+Using template $paramod$270e6cc5ee6358b19645fb10014f2543edf33876$lut for cells of type $lut.
+Using template $paramod$f52ac008435695f9b4157529669c6afa0327a863$lut for cells of type $lut.
+Using template $paramod$09d90f30f09c0f4983f2321df088900ba29f49af$lut for cells of type $lut.
+Using template $paramod$64f43dc318f4c77b4186c3ebcba0aa7863e84359$lut for cells of type $lut.
+Using template $paramod$a05170b3f2d3fcb0bf88d37e810984e864962880$lut for cells of type $lut.
+Using template $paramod$ad6f9404e5a0b6c5cb31de225545ba343a866e20$lut for cells of type $lut.
+Using template $paramod$b60c24bd086311bb037e991c42ad35d7b1476ab4$lut for cells of type $lut.
+Using template $paramod$db8d333bf66c0cdffe51960a4478272318cfbbaa$lut for cells of type $lut.
+Using template $paramod$cf7f13bd592b29b99940c1d029795acc469e9806$lut for cells of type $lut.
+Using template $paramod$4380d164d25d6a9a3a11f9976a02840f91855a4a$lut for cells of type $lut.
+Using template $paramod$612f37ae351e532c3cd026be02c70d637ad64423$lut for cells of type $lut.
+Using template $paramod$6efcde54cd4e13402d329d87b98407490178586a$lut for cells of type $lut.
+Using template $paramod$dc828a6f122724e6c4ab2d0c2a4bb5abe04e2ece$lut for cells of type $lut.
+Using template $paramod$74126468aaace72876184a46cb47e46a6d4ae807$lut for cells of type $lut.
+Using template $paramod$18368a3da11a7221c7fb674ec80ee0d0bd64b883$lut for cells of type $lut.
+Using template $paramod$4a0b7d2a2849f16773696ba19d68aee3da2f49f1$lut for cells of type $lut.
+Using template $paramod$254ed8a27f8d98bd0a25ae6e54c38ef479b84b9b$lut for cells of type $lut.
+Using template $paramod$87e1fd564fe24480060923d5af8cb2b7cedbf2ae$lut for cells of type $lut.
+Using template $paramod$e791d39572a0e851da923bf670f8408657553d33$lut for cells of type $lut.
+Using template $paramod$de127a72c15f504acb8a3e0153f2d1f8553c496c$lut for cells of type $lut.
+Using template $paramod$21c32202c2fa96c023da2cdb97b957d0a8d68c4a$lut for cells of type $lut.
+Using template $paramod$fb0de4ce305f5626f53c946b949e3067844405a5$lut for cells of type $lut.
+Using template $paramod$23c77cbf9f37322cb0fd161a8ebaaf97fb311128$lut for cells of type $lut.
+Using template $paramod$12bfded176e477958bfef02f11cc54e8c5c417e0$lut for cells of type $lut.
+Using template $paramod$97c6515b18cfe329002d9c98a9213f200a4743aa$lut for cells of type $lut.
+Using template $paramod$20192c0e31501df0f227b0d864ff19f5bbf62f25$lut for cells of type $lut.
+Using template $paramod$9ac46901338bdf5cca6689e6e33e58237f2b6aae$lut for cells of type $lut.
+Using template $paramod$1313a6b1a6c981c250f4c9824fa8244853b185a0$lut for cells of type $lut.
+Using template $paramod$81a95dc4becda1145224d7418e43bb13f6272d71$lut for cells of type $lut.
+Using template $paramod$ce3500c25da5392be033f9b6c2c6d3127327d026$lut for cells of type $lut.
+Using template $paramod$20373f52a08aa52267c21bc0c9316bd4d3188afb$lut for cells of type $lut.
+Using template $paramod$44a6586fa21c1d277ba2728177750c6c473bb6e3$lut for cells of type $lut.
+Using template $paramod$54ce0fbb28d72399c309172d6c8d4a270e38a8ad$lut for cells of type $lut.
+Using template $paramod$6c3a3a951448f3e2df9cc174e1ac330d885bc00d$lut for cells of type $lut.
+Using template $paramod$04f0fa3d8a84cc1aa2024e255cdcbe72eda5f1aa$lut for cells of type $lut.
+Using template $paramod$d0c2638ed3eb877edde4ed0dd6bac6c8fb28c5d3$lut for cells of type $lut.
+Using template $paramod$4273ed824176bb789e75828ba1462f492ff07d84$lut for cells of type $lut.
+Using template $paramod$77e73b9bf576516b9f251985fe5794457ae8384e$lut for cells of type $lut.
+Using template $paramod$ba7f31f246a278c41fa0648a6e0512f63185dec0$lut for cells of type $lut.
+Using template $paramod$8fe22c3827f3c210df41772e2945f34f69c383cb$lut for cells of type $lut.
+Using template $paramod$c8f7c12792bf20d335fbdef29369271206093a3c$lut for cells of type $lut.
+Using template $paramod$43987c9cc87683fa7a6ecfc84dddb93414b52f9f$lut for cells of type $lut.
+Using template $paramod$87eab9c2146fb0f926764656ff783b06d6048c3b$lut for cells of type $lut.
+Using template $paramod$9b0888ee2371937cc94407877834ab036ac6ad8b$lut for cells of type $lut.
+Using template $paramod$31b1afed6979f2cdee1b537cd42bf86a5659fe56$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01010100 for cells of type $lut.
+Using template $paramod$3d1fa0d0482416cda5738079edd18db672aaa8c6$lut for cells of type $lut.
+Using template $paramod$87e271075ad9d46d957918b7ebeec97f0a20fd11$lut for cells of type $lut.
+Using template $paramod$7a86184b88dc28a8b01f8e4a8947565f54c64f2b$lut for cells of type $lut.
+Using template $paramod$221832ea6a41a3208cd6f3411a952b5811695f4c$lut for cells of type $lut.
+Using template $paramod$bebaad3389e496397c33973f30dfac798318dac5$lut for cells of type $lut.
+Using template $paramod$5d312ed882d41d02d3e12f287ebb4dcd85f2eb16$lut for cells of type $lut.
+Using template $paramod$022d34662aa4c66efd4b887ff1897f814a1d942f$lut for cells of type $lut.
+Using template $paramod$df23d368a6ae8908771963811f5ab56f622887ca$lut for cells of type $lut.
+Using template $paramod$eec22efc31481e6a2706a92743e67f4f90bad45a$lut for cells of type $lut.
+Using template $paramod$e89af2b13f2a3894e76d77f57e00c9c09e3a1911$lut for cells of type $lut.
+Using template $paramod$2955ab75367a3dc9d6f50d3655eebcd4f615031f$lut for cells of type $lut.
+Using template $paramod$5a99ef460bbdac5233f11c7dd30f99fa400f7eb3$lut for cells of type $lut.
+Using template $paramod$a0c59648fa163a5f784484f750fc214b3a770353$lut for cells of type $lut.
+Using template $paramod$84cb95f8ff0d6a7447159d4e808aa714df704104$lut for cells of type $lut.
+Using template $paramod$5cf0ff6756dd46042bd3f30951df0aa4b7cc9c26$lut for cells of type $lut.
+Using template $paramod$41bd04ac4153769ec90549dc7c02eb47565f9d9f$lut for cells of type $lut.
+Using template $paramod$9a582b26ac72558b4b8d34b9fac10efff27334ce$lut for cells of type $lut.
+Using template $paramod$baea6f3d91b804faeae4d56c21c80da6a43b531f$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10110000 for cells of type $lut.
+Using template $paramod$81e82028b270d19901d6f59d202d3e062fb9cf74$lut for cells of type $lut.
+Using template $paramod$626bbecc458c9c3b020a719a71c002c7d492326a$lut for cells of type $lut.
+Using template $paramod$12de838e9217bfcabf613e8fe72537bfa1c20a4e$lut for cells of type $lut.
+Using template $paramod$8fd723eeb6bcebfc277a50737be47dab50964a31$lut for cells of type $lut.
+Using template $paramod$17fd36fab32bce162e5828682c2ba9fa7f9e273b$lut for cells of type $lut.
+Using template $paramod$683e1b7ebaba4a77cacad4964f7dd5fcd611079f$lut for cells of type $lut.
+Using template $paramod$428455bf683af997b0aced216a36aa68a8816e79$lut for cells of type $lut.
+Using template $paramod$ce8a41504b7a1833a0367c7d2df4c5914b9fc4b6$lut for cells of type $lut.
+Using template $paramod$3341c61af85bd9713067da35b6d71f412b4b013b$lut for cells of type $lut.
+Using template $paramod$3702268f692b8bf258e428f65d3bca4e1f76d98b$lut for cells of type $lut.
+Using template $paramod$8f986caed758d4e6ddf0982fe58e5dab967f469f$lut for cells of type $lut.
+Using template $paramod$7c2eb8651a8325f8e792cb09738c1a296d0b672f$lut for cells of type $lut.
+Using template $paramod$df4176ef486d3578da203a702cfae686c359438f$lut for cells of type $lut.
+Using template $paramod$8a4e1634f893a2eeabec44780385e5e19fc9fa3d$lut for cells of type $lut.
+Using template $paramod$413793fac42ea6abd3bf075eedf86bcf744faa52$lut for cells of type $lut.
+Using template $paramod$f329471abfc3d33a0c54fa800ada6b7f22f95f8e$lut for cells of type $lut.
+Using template $paramod$6d4cc4f82cbeec9f11ee20382d2e8cbca780ab4d$lut for cells of type $lut.
+Using template $paramod$ff312ad492a5e5b009a7afa90cca324d527ee543$lut for cells of type $lut.
+Using template $paramod$538baca4a17ff46c4377fe17bb05ce5771a20994$lut for cells of type $lut.
+Using template $paramod$0949872fce1a30fa86e3e46307d21ab25ec9db07$lut for cells of type $lut.
+Using template $paramod$155b94fa4412b06c25b58d8bc76383071d050b3a$lut for cells of type $lut.
+Using template $paramod$0b63e97eced3280c448b19f071cf5590523c6c1a$lut for cells of type $lut.
+Using template $paramod$9891217114ca63a6e9d48073351d843bb1d46faf$lut for cells of type $lut.
+Using template $paramod$f2d22947d144afc97fbfe77dd7b67614b454e6ce$lut for cells of type $lut.
+Using template $paramod$f31d9e0f506230211ce90dec8cda8f4e917ce473$lut for cells of type $lut.
+Using template $paramod$4ada6623d37ec283eedde0892d02a9dd8dc291d9$lut for cells of type $lut.
+Using template $paramod$0664fca9f4edadecb0c90dd4685038c4140af1bb$lut for cells of type $lut.
+Using template $paramod$a9f1133a3906e1a228933cdcaf464c776493a7e0$lut for cells of type $lut.
+Using template $paramod$ea5b5ca9183379462b08661f8d23ccb832936a82$lut for cells of type $lut.
+Using template $paramod$ad1544166eadaa5829ef40ea0f24cff85e5b3d61$lut for cells of type $lut.
+Using template $paramod$1e2c99ad72ba87854a3b95b8e702e844bdd76478$lut for cells of type $lut.
+Using template $paramod$6c3de5668eed4168d1bd89c1515f08cda24e2bd9$lut for cells of type $lut.
+Using template $paramod$56e6d8a28a52006bb4e50e077743f0a2163235af$lut for cells of type $lut.
+Using template $paramod$8813e3f8e08a9e70489b2b3e4d8df65458921ef3$lut for cells of type $lut.
+Using template $paramod$0a71f83795970ba7c467cccb679136a6ec3598ea$lut for cells of type $lut.
+Using template $paramod$2b0ce5b4bf178304118bffafd0cdbbec119b2f06$lut for cells of type $lut.
+Using template $paramod$dc90a663a7099aa5ccd9631d3f8cd0126bfe1805$lut for cells of type $lut.
+Using template $paramod$bed0b66ae25555d22dc03af42d025a31408a045e$lut for cells of type $lut.
+Using template $paramod$ad97507c599c01b85112e867c1b457c3cd0c343a$lut for cells of type $lut.
+Using template $paramod$a8c26f4d65f0ac81389771c9e1b9b14e69595909$lut for cells of type $lut.
+Using template $paramod$276aa4163586f6dcec309c5f26591b29e855021a$lut for cells of type $lut.
+Using template $paramod$4d3292e5d55d852eb5c42408a5df6eb1caa95985$lut for cells of type $lut.
+Using template $paramod$dd31e96254ee0a193aa330c956d92766e4ceb3be$lut for cells of type $lut.
+Using template $paramod$33b31cd4edd141b1e29467a4dc2382f345a9c963$lut for cells of type $lut.
+Using template $paramod$4bca34639f01ca73f8168b2af6bf5c0ae7364f53$lut for cells of type $lut.
+Using template $paramod$a1032007e80552e9200eb65e9bcdec27eaef2f59$lut for cells of type $lut.
+Using template $paramod$c5e227af307b9c53329a9bcea914f98030ca9bc6$lut for cells of type $lut.
+Using template $paramod$cbfc80e9852d4131dcf39f12543ddb4e9ff28758$lut for cells of type $lut.
+Using template $paramod$0d67471894e988ea3ad734b95b769e61879ab4a0$lut for cells of type $lut.
+Using template $paramod$ab5e392a942e03016cef04cbc542a5609592273e$lut for cells of type $lut.
+Using template $paramod$47d363ae7b1a0e81207e02fe31af85b6bf36a2ac$lut for cells of type $lut.
+Using template $paramod$5c29c1505ab29321fb359213b73bdb4265bddb56$lut for cells of type $lut.
+Using template $paramod$0212c60f5af0129b2c75d432a605dc86b31138bf$lut for cells of type $lut.
+Using template $paramod$68139c8ad8d06b5e515d877c9be38e592f2bc461$lut for cells of type $lut.
+Using template $paramod$575e39e0fa15f4c46b0490e36b5cc0f99baedbfd$lut for cells of type $lut.
+Using template $paramod$5de3b716b9cba6fa3a7531754a7b193a8ce05662$lut for cells of type $lut.
+Using template $paramod$43a46150fdac1099a35d6115aeb160c5337a16d4$lut for cells of type $lut.
+Using template $paramod$86b957a6fc85e4e892d5a6addd26118321759cb4$lut for cells of type $lut.
+Using template $paramod$5582287b2bb7805a18a792d1655aa7d4a2b33cf8$lut for cells of type $lut.
+Using template $paramod$ccdf735b942a5e5bfa8a9866c1391be4d0570acb$lut for cells of type $lut.
+Using template $paramod$01b636f2759ab594c2741266b3c22685988e291c$lut for cells of type $lut.
+Using template $paramod$1bb40bc1c8bb91f925ee77b10777ca53ce58d3fc$lut for cells of type $lut.
+Using template $paramod$1089751d467a9f114e086fa038a23ed699ee918b$lut for cells of type $lut.
+Using template $paramod$383937d21a28172b345409fac698db2f2097b514$lut for cells of type $lut.
+Using template $paramod$8eb666f00bfd83bb116da4520aad1d90fd1fac61$lut for cells of type $lut.
+Using template $paramod$cf4bc43c1f0af1c10203f373efd4d0a093558a75$lut for cells of type $lut.
+Using template $paramod$fe8d59712eb53859780a91a6bffc4d028a74a96c$lut for cells of type $lut.
+Using template $paramod$93ad38b3182088363c1d57e8aced3320193160f8$lut for cells of type $lut.
+Using template $paramod$ac539edf15a62fc7480bbc45a108f1cb5ca05f42$lut for cells of type $lut.
+Using template $paramod$97ca706fec9a5eeeb79c4b81f2ed524eda35d187$lut for cells of type $lut.
+Using template $paramod$94ac66a11090dca84889e55fcf03297912a5b7ec$lut for cells of type $lut.
+Using template $paramod$ea5280fce2698f0f291737e66fca69a1d9d058e1$lut for cells of type $lut.
+Using template $paramod$be026c7a88406154dc61069bba488d0f6c27854e$lut for cells of type $lut.
+Using template $paramod$f9e4e8cd3ca233399dae8f2df9a53feed8dde340$lut for cells of type $lut.
+Using template $paramod$a47f32fe9655a2c82eb346a51470ee920ec42727$lut for cells of type $lut.
+Using template $paramod$e7e874248c0851f174cd15e84895845c65d664bf$lut for cells of type $lut.
+Using template $paramod$41ac5d72be5d76bff04bff99cb398be92abcfaf2$lut for cells of type $lut.
+Using template $paramod$ac256e804018a8a8a0aed6af0e185acba8d889de$lut for cells of type $lut.
+Using template $paramod$18455d4fd1270af2266bf4bb1c44971b2eb6b37a$lut for cells of type $lut.
+Using template $paramod$11e34a52cd5334f30dc30e0722b8be9cc79c68ca$lut for cells of type $lut.
+Using template $paramod$dd2c3253b087f542be652821caa1fef8855be449$lut for cells of type $lut.
+Using template $paramod$45a51224cb98d5912f5cb0bbef62f3aaafa714f0$lut for cells of type $lut.
+Using template $paramod$c7209936958d8b453988728242f9e0458861abec$lut for cells of type $lut.
+Using template $paramod$8e7b1ec7df4c8852d827365421a6d41e55bd7752$lut for cells of type $lut.
+Using template $paramod$1ca734935bbdcfccf9cdaf6b98dc4fddd38499c1$lut for cells of type $lut.
+Using template $paramod$38446ff493f776d29ea4f3122b249720a55b03df$lut for cells of type $lut.
+Using template $paramod$8a8043902485a6be666106099ceba030b60dd4b7$lut for cells of type $lut.
+Using template $paramod$6a506945530bc6ebdb9debf23f5e329bef85d63e$lut for cells of type $lut.
+Using template $paramod$859bbf20189511d5622298a363e8f136876f0d6c$lut for cells of type $lut.
+Using template $paramod$ced22a1495e05b290af98003ca559d04c9620b07$lut for cells of type $lut.
+Using template $paramod$2732b330cdbe6add37afc183f3dedc6837ca689a$lut for cells of type $lut.
+Using template $paramod$fc47e572a3316b0c995a78d23de9766fa6d24775$lut for cells of type $lut.
+Using template $paramod$9506ecf18c91672f3dae4008b6ad1f2863e8019f$lut for cells of type $lut.
+Using template $paramod$3a2cba823480c2f16a71711f5957a9c7c49d6fd6$lut for cells of type $lut.
+Using template $paramod$ebfed215a63a341d1eb922301bbe94502cc87866$lut for cells of type $lut.
+Using template $paramod$4f950c530ab9181383456419d23923915ecc86c2$lut for cells of type $lut.
+Using template $paramod$29fb0dcbea7e19908c494ce4a8a756b15e2a78b6$lut for cells of type $lut.
+Using template $paramod$3668686289317e0ada1825da13e7281d20a6fe4c$lut for cells of type $lut.
+Using template $paramod$c952fc44a2c0dfeb6f1a209a6cac76ed70aeb33b$lut for cells of type $lut.
+Using template $paramod$5ad32fcb56cbbcd39b52bf6ef961d33733d48119$lut for cells of type $lut.
+Using template $paramod$d49e1ef785b4da45fce5645e1ffa457badacf25f$lut for cells of type $lut.
+Using template $paramod$cd70997f9ef8a7d50ae7fc119a49d6504d2e0206$lut for cells of type $lut.
+Using template $paramod$b1697496b0bb53d226fcacb7a0506df571aecc7f$lut for cells of type $lut.
+Using template $paramod$2a0831051b6f3e83eaae4b8f2dc7ba83d2953bdd$lut for cells of type $lut.
+Using template $paramod$7e12fe1dec8a6f83413a875778230bef65c72b08$lut for cells of type $lut.
+Using template $paramod$c71166ff043334c4c4d9de9258b5c39295932055$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000101 for cells of type $lut.
+Using template $paramod$523ea74ca57c85a36d67fde51a8bd5e6cf7bdbbf$lut for cells of type $lut.
+Using template $paramod$fbeec46708e46462237ec7cbfe759874ae320773$lut for cells of type $lut.
+Using template $paramod$951f45907298843789885d0368b070abe8de4f5e$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10000000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000000 for cells of type $lut.
+Using template $paramod$735c46f46b555cb2d9b296336caba198be9abc80$lut for cells of type $lut.
+Using template $paramod$021eb64dd93c9b53b0dccd054ee65db401f57e23$lut for cells of type $lut.
+Using template $paramod$6e7e40a2e51eafbbabf2a252ee7f0ecbb5b5a2f2$lut for cells of type $lut.
+Using template $paramod$4b589b2d6f51d7f2189e0908be3d9565e870ec84$lut for cells of type $lut.
+Using template $paramod$ad8777ca58550f9f02c0555d964cd7656aacc06d$lut for cells of type $lut.
+Using template $paramod$783d297dbdce2a5e28189abe935a47efbd92265f$lut for cells of type $lut.
+Using template $paramod$a11b691c00aac1da82c675ede8802ad2824604b7$lut for cells of type $lut.
+Using template $paramod$6cf4c8f5b2755fa6046cb3ba2000045e48bb9d18$lut for cells of type $lut.
+Using template $paramod$77cb9c4df87c3fdfa1dbfd9fd46aad9b6b410410$lut for cells of type $lut.
+No more expansions possible.
+<suppressed ~10870 debug messages>
+
+2.51. Executing XILINX_DFFOPT pass (optimize FF control signal usage).
+Optimizing FFs in copia_1r1w.
+Optimizing FFs in rf_2w4r_lvt_array.
+
+2.52. Executing OPT_LUT_INS pass (discard unused LUT inputs).
+Optimizing LUTs in copia_1r1w.
+Optimizing LUTs in rf_2w4r_lvt_array.
+
+2.53. Executing CLKBUFMAP pass (inserting clock buffers).
+Inserting BUFG on rf_2w4r_lvt_array.$abc$328430$aiger$o0[0].
+Removed 0 unused cells and 16299 unused wires.
+
+2.54. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `rf_2w4r_lvt_array'. Setting top module to rf_2w4r_lvt_array.
+
+2.54.1. Analyzing design hierarchy..
+Top module:  \rf_2w4r_lvt_array
+Used module:     \copia_1r1w
+
+2.54.2. Analyzing design hierarchy..
+Top module:  \rf_2w4r_lvt_array
+Used module:     \copia_1r1w
+Removed 0 unused modules.
+Warning: Resizing cell port copia_1r1w.m.0.0.ADDRBWRADDR from 16 bits to 15 bits.
+Warning: Resizing cell port copia_1r1w.m.0.0.ADDRARDADDR from 16 bits to 15 bits.
+Warning: Resizing cell port copia_1r1w.m.0.0.DOUTPBDOUTP from 8 bits to 4 bits.
+Warning: Resizing cell port copia_1r1w.m.0.0.DOUTBDOUT from 64 bits to 32 bits.
+Warning: Resizing cell port copia_1r1w.m.0.0.DINPADINP from 8 bits to 4 bits.
+Warning: Resizing cell port copia_1r1w.m.0.0.DINADIN from 64 bits to 32 bits.
+Warning: Resizing cell port copia_1r1w.m.0.0.DOUTPADOUTP from 8 bits to 4 bits.
+Warning: Resizing cell port copia_1r1w.m.0.0.DOUTADOUT from 64 bits to 32 bits.
+
+2.55. Printing statistics.
+
+=== copia_1r1w ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       10 wires
+      202 wire bits
+        6 public wires
+       58 public wire bits
+        6 ports
+       58 port bits
+        1 cells
+        1   RAMB36E2
+
+   Estimated number of LCs:          0
+
+=== rf_2w4r_lvt_array ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     6757 wires
+    16806 wire bits
+     2075 public wires
+     2359 public wire bits
+       15 ports
+      171 port bits
+     7131 cells
+        1   BUFG
+      103   IBUF
+      265   LUT2
+      179   LUT3
+      589   LUT4
+     4927   LUT5
+      999   LUT6
+       68   OBUF
+     2060 submodules
+     2052   FDRE
+        8   copia_1r1w
+
+   Estimated number of LCs:       6694
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     7139 rf_2w4r_lvt_array
+        1 copia_1r1w
+
+        +----------Count including submodules.
+        | 
+     6837 wires
+    18422 wire bits
+     2123 public wires
+     2823 public wire bits
+       63 ports
+      635 port bits
+        - memories
+        - memory bits
+        - processes
+     7139 cells
+        1   BUFG
+      103   IBUF
+      265   LUT2
+      179   LUT3
+      589   LUT4
+     4927   LUT5
+      999   LUT6
+       68   OBUF
+        8   RAMB36E2
+     2060 submodules
+     2052   FDRE
+        8   copia_1r1w
+
+   Estimated number of LCs:       6694
+
+2.56. Executing CHECK pass (checking for obvious problems).
+Checking module copia_1r1w...
+Checking module rf_2w4r_lvt_array...
+Found and reported 0 problems.
+Warnings: 8 unique messages, 8 total
+End of script. Logfile hash: a2d605617d, time: 17.56s, user: 17.57s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 50% 2x abc9_exe (8 sec), 14% 27x read_verilog (2 sec), ...

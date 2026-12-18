@@ -4,7 +4,8 @@ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-
        74   IBUF
        68   OBUF
         4   RAMB36E2
-  (memorie rimaste in LUTRAM o flip-flop: le righe RAM64M/RAM32M/RAM128X1D/RAM256X1D sopra; nessuna = 0)
+  (memorie in LUTRAM: righe RAM64M/RAM64M8/RAM32M/RAM128X1D/RAM256X1D sopra; il banco dei registri deve stare in
+   RAMB; in rf_2w4r_lvt_xor la LUTRAM è voluta: sono le due tabelle t0 e t1)
 # rf_2w4r_lvt
         1   BUFG
         6   CARRY4
@@ -18,7 +19,35 @@ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-
      1042   LUT6
        68   OBUF
         8   RAMB36E2
-  (memorie rimaste in LUTRAM o flip-flop: le righe RAM64M/RAM32M/RAM128X1D/RAM256X1D sopra; nessuna = 0)
+  (memorie in LUTRAM: righe RAM64M/RAM64M8/RAM32M/RAM128X1D/RAM256X1D sopra; il banco dei registri deve stare in
+   RAMB; in rf_2w4r_lvt_xor la LUTRAM è voluta: sono le due tabelle t0 e t1)
+# rf_2w4r_lvt_array
+        1   BUFG
+     2052   FDRE
+      103   IBUF
+      265   LUT2
+      179   LUT3
+      589   LUT4
+     4927   LUT5
+      999   LUT6
+       68   OBUF
+        8   RAMB36E2
+  (memorie in LUTRAM: righe RAM64M/RAM64M8/RAM32M/RAM128X1D/RAM256X1D sopra; il banco dei registri deve stare in
+   RAMB; in rf_2w4r_lvt_xor la LUTRAM è voluta: sono le due tabelle t0 e t1)
+# rf_2w4r_lvt_xor
+        1   BUFG
+        4   FDRE
+      103   IBUF
+       90   LUT2
+       84   LUT3
+       21   LUT4
+       51   LUT5
+       66   LUT6
+       68   OBUF
+      320   RAM64M8
+        8   RAMB36E2
+  (memorie in LUTRAM: righe RAM64M/RAM64M8/RAM32M/RAM128X1D/RAM256X1D sopra; il banco dei registri deve stare in
+   RAMB; in rf_2w4r_lvt_xor la LUTRAM è voluta: sono le due tabelle t0 e t1)
 # rf_2w4r_diviso
         1   BUFG
         4   FDRE
@@ -26,4 +55,5 @@ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-
        68   LUT3
        68   OBUF
         8   RAMB18E2
-  (memorie rimaste in LUTRAM o flip-flop: le righe RAM64M/RAM32M/RAM128X1D/RAM256X1D sopra; nessuna = 0)
+  (memorie in LUTRAM: righe RAM64M/RAM64M8/RAM32M/RAM128X1D/RAM256X1D sopra; il banco dei registri deve stare in
+   RAMB; in rf_2w4r_lvt_xor la LUTRAM è voluta: sono le due tabelle t0 e t1)
