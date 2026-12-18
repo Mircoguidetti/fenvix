@@ -76,5 +76,5 @@ asincrono" di N5 (0,5 g), da passare da plan-eng-review prima del codice.
 
 ## Durata
 
-Prova: 6 minuti dall'avvio degli strumenti (09:31-09:37 UTC, MISURATO dagli orari dei comandi), dentro i "circa 10
-minuti" della stima. L'installazione degli strumenti (Verilator da sorgente) è a parte: circa 4 minuti (MISURATO).
+Prova: circa 2 minuti di esecuzione (09:31-09:33 UTC, MISURATO dagli orari dei comandi), più la scrittura dei
+programmi mentre Verilator si compilava; dentro i "circa 10 minuti" della stima. L'installazione degli strumenti (Verilator da sorgente) è a parte: circa 4 minuti (MISURATO).
