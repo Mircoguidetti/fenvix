@@ -1,0 +1,2 @@
+cicli 10000, cambi di arst 492, cicli con r2 alto 5267, differenze FNX-IR contro Verilator 1
+  ciclo 0: Verilator (r2 x y) (1, 5, 0), FNX-IR (1, 5, 5), ingressi [(0, 77)]
