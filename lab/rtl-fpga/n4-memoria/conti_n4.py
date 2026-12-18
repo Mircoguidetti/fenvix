@@ -100,7 +100,8 @@ def main():
     corti = sum(1 for _f, _c, pp, _pm, _n in core if pp <= 2048)
     print(f'due programmi in una URAM (una porta per core, al più 2.048 parole ciascuno): core che stanno {corti} su {n}'
           f" ({'tutti: URAM di programma ' + str(n) + ' -> ' + str(-(-n // 2)) if corti == n else 'non tutti'}); "
-          f'core per FPGA con programma 0,5 URAM: oggi {core_per_fpga(0.5, W // URAM)}, 1 su 4 {core_per_fpga(0.5, 0.5)}')
+          f'core per FPGA con programma 0,5 URAM: oggi {core_per_fpga(0.5, W // URAM)}, 1 su 4 {core_per_fpga(0.5, 0.5)}, '
+          f'1 su 8 {core_per_fpga(0.5, 0.25)}')
     print(f'O8, core per FPGA (800 / 960 URAM libere, {o.bram:g} BRAM per core: tetto {BRAM_TETTO[0]} / {BRAM_TETTO[1]}), '
           'densità della FPGA più carica:')
     casi = [('oggi', W // URAM), ('al_posto', tot['max_posto']), ('insieme', tot['max_insieme']),
@@ -112,16 +113,18 @@ def main():
     for N in (2, 4, 8):  # proposta: 1 core su N con 2 URAM di dati, gli altri senza (memorie messe insieme dal compilatore)
         disp = [per_f[f]['core'] // N * 2 for f in sorted(per_f)]
         serve_ins = [insieme(per_f[f]['mem']) for f in sorted(per_f)]
-        serve_posto = [per_f[f]['posto'] for f in sorted(per_f)]
+        con_mem = [per_f[f]['con_mem'] for f in sorted(per_f)]
+        n_mem = [per_f[f]['core'] // N for f in sorted(per_f)]
+        posto_ok = all(a <= b for a, b in zip(con_mem, n_mem))  # al posto: ogni core che oggi ha memorie deve averne una
         c = core_per_fpga(1, 2 / N)
         print(f'1 core su {N} con 2 URAM: URAM di dati per FPGA {min(disp)}; servono insieme al più {max(serve_ins)} '
-              f"({'basta' if max(serve_ins) <= min(disp) else 'NON basta'}), al_posto al più {max(serve_posto)} "
-              f"({'basta' if max(serve_posto) <= min(disp) else 'NON basta'}); core per FPGA {c[0]} / {c[1]}")
+              f"({'basta' if max(serve_ins) <= min(disp) else 'NON basta'}); al posto servono {max(con_mem)} core con "
+              f"memoria contro {min(n_mem)} ({'basta' if posto_ok else 'NON basta'}); core per FPGA {c[0]} / {c[1]}")
     for s, G in zip(o.s, o.G):
         prog = (1 - s) + s / G
         print(f'O5, s {s:.4f}, G {G}: programma per core {prog:.4f} URAM; URAM di programma {n} -> {n * prog:.0f} '
               f'(risparmio {n * (1 - prog):.0f}, {100 * (1 - prog):.1f}%)')
-        for nome, d in casi + [('1 su 4', 0.5)]:
+        for nome, d in casi + [('1 su 4', 0.5), ('1 su 8', 0.25)]:
             c = core_per_fpga(prog, d)
             print(f'  con O8 {nome:11s}: {c[0]} / {c[1]} core per FPGA')
     return 0

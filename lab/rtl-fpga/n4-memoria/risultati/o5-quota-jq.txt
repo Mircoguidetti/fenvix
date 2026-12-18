@@ -1,4 +1,10 @@
-# secondo modo: jq per le operazioni (quota_ripetuta.sh), jq + awk per le istruzioni (quota_w.sh, sull'elenco di quota_ripetuta.py --scrivi-w)
+# secondo modo: jq per le operazioni (quota_ripetuta.sh), jq + awk per le istruzioni (quota_w.sh, sull'elenco w.tsv di quota_ripetuta.py --scrivi-w). Comandi esatti in esegui.sh passo 5:
+#  quota_ripetuta.sh rocket.ist.json '^ldut/tile_prci_domain(_[0-9]+)?/'; serie.ist.json '/mesh/mesh/mesh_[0-9]+_[0-9]+(/|$)';
+#  serie.ist.json '/acc_scale_unit/activated_data_e_scaled_(muladder|in_to_rec_fn|rec_fn_to_in)(_[0-9]+)?(/|$)' con DA_TOGLIERE '(muladder|in_to_rec_fn|rec_fn_to_in)|/$';
+#  serie.ist.json '(/mesh/mesh/mesh_[0-9]+_[0-9]+|/acc_scale_unit/activated_data_e_scaled_[a-z_0-9]+)(/|$)' (pezzi, non copie: la somma per PE e corsie è nella riga FNX-W sotto)
+#  quota_w.sh w.tsv rocket.ist.json '/ldut/tile_prci_domain(_[0-9]+)?/'; w.tsv serie.ist.json '/mesh/mesh/mesh_[0-9]+_[0-9]+/';
+#  w.tsv serie.ist.json '/acc_scale_unit/activated_data_e_scaled_(muladder|in_to_rec_fn|rec_fn_to_in)(_[0-9]+)?/' con DA_TOGLIERE '(muladder|in_to_rec_fn|rec_fn_to_in)';
+#  w.tsv serie.ist.json '(/mesh/mesh/mesh_[0-9]+_[0-9]+/|/acc_scale_unit/activated_data_e_scaled_)'
 # /tmp/n4/c64/rocket.ist.json, blocco ^ldut/tile_prci_domain(_[0-9]+)?/
 operazioni: 1470854, nelle copie: 1390272
 operazioni per copia (valori diversi): [21723], copie: 64
