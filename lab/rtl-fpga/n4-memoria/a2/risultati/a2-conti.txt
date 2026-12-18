@@ -1,0 +1,8 @@
+# comando: bash conti_a2.sh (18/12/2026)
+python rf_1w4r: BRAM36 4 LUT in più 0 FF 0 | tetti URAM 533/640 BRAM 420/504 LUT 1993/2392 | core per FPGA 420/504
+python rf_2w4r_lvt: BRAM36 8 LUT in più 10814 FF 2052 | tetti URAM 533/640 BRAM 210/252 LUT 95/114 | core per FPGA 95/114
+python rf_2w4r_diviso: BRAM36 4 LUT in più 68 FF 4 | tetti URAM 533/640 BRAM 420/504 LUT 1772/2126 | core per FPGA 420/504
+awk rf_1w4r: BRAM36 4 LUT in più 0 | tetti URAM 533/640 BRAM 420/504 LUT 1993/2392 | core per FPGA 420/504
+awk rf_2w4r_lvt: BRAM36 8 LUT in più 10814 | tetti URAM 533/640 BRAM 210/252 LUT 95/114 | core per FPGA 95/114
+awk rf_2w4r_diviso: BRAM36 4 LUT in più 68 | tetti URAM 533/640 BRAM 420/504 LUT 1772/2126 | core per FPGA 420/504
+awk rf_doppia_frequenza: BRAM36 2 LUT in più 0 | tetti URAM 533/640 BRAM 840/1008 LUT 1993/2392 | core per FPGA 533/640

@@ -1,0 +1,63 @@
+
+3. Printing statistics.
+
+=== copia_1r1w ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       10 wires
+      200 wire bits
+        6 public wires
+       56 public wire bits
+        6 ports
+       56 port bits
+        1 cells
+        1   RAMB18E2
+
+=== rf_2w4r_diviso ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      197 wires
+      479 wire bits
+       27 public wires
+      309 public wire bits
+       15 ports
+      169 port bits
+      242 cells
+        1   BUFG
+        4   FDRE
+      101   IBUF
+       68   LUT3
+       68   OBUF
+        8 submodules
+        8   copia_1r1w
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      250 rf_2w4r_diviso
+        1 copia_1r1w
+
+        +----------Count including submodules.
+        | 
+      277 wires
+     2079 wire bits
+       75 public wires
+      757 public wire bits
+       63 ports
+      617 port bits
+        - memories
+        - memory bits
+        - processes
+      250 cells
+        1   BUFG
+        4   FDRE
+      101   IBUF
+       68   LUT3
+       68   OBUF
+        8   RAMB18E2
+        8 submodules
+        8   copia_1r1w
+

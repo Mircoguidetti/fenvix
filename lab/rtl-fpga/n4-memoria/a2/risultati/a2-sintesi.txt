@@ -1,0 +1,29 @@
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+# rf_1w4r
+        1   BUFG
+       74   IBUF
+       68   OBUF
+        4   RAMB36E2
+  (memorie rimaste in LUTRAM o flip-flop: le righe RAM64M/RAM32M/RAM128X1D/RAM256X1D sopra; nessuna = 0)
+# rf_2w4r_lvt
+        1   BUFG
+        6   CARRY4
+     2052   FDRE
+      103   IBUF
+       22   INV
+     4017   LUT2
+      190   LUT3
+      682   LUT4
+     4883   LUT5
+     1042   LUT6
+       68   OBUF
+        8   RAMB36E2
+  (memorie rimaste in LUTRAM o flip-flop: le righe RAM64M/RAM32M/RAM128X1D/RAM256X1D sopra; nessuna = 0)
+# rf_2w4r_diviso
+        1   BUFG
+        4   FDRE
+      101   IBUF
+       68   LUT3
+       68   OBUF
+        8   RAMB18E2
+  (memorie rimaste in LUTRAM o flip-flop: le righe RAM64M/RAM32M/RAM128X1D/RAM256X1D sopra; nessuna = 0)

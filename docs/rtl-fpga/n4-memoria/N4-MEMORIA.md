@@ -75,8 +75,8 @@ programma invece "parole" vuol dire istruzioni da 64 bit: una URAM ne tiene 4.09
    542-606 in Gemmini, da +13% a +40%; con 4 BRAM solo +5%, 420 / 504). Una variante più semplice, due programmi in una URAM (una porta per core, senza cambio dell'ISA),
    dimezza le URAM di programma del 64 core, ma solo finché ogni programma sta in 2.048 parole (§4).
 
-O5 e O8 sono decisioni di Mirco (`CAPACITA.md` r. 279 e r. 281): qui ci sono i numeri e una raccomandazione, non la
-decisione.
+O5 e O8 sono decisioni di Mirco (`CAPACITA.md` r. 279 e r. 281). **Decise da Mirco il 18/12 alle 12:59 UTC:
+"O8 sì, O5 no per ora"**, e sì alle prove A4 e A2 (piano in `PIANO-A4-A2.md`, risultati in `RISULTATI-A4-A2.md`).
 
 ## 1. O7: la memoria più grande di lr10
 
