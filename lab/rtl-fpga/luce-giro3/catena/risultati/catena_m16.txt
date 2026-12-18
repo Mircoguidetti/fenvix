@@ -1,0 +1,21 @@
+k 32 K 1 L' 14: VCPL 1077, op core max 1064
+k 32 K 2 L' 7: VCPL 1070, op core max 1064
+k 32 K 4 L' 4: VCPL 1067, op core max 1064
+k 32 K 7 L' 2: VCPL 1065, op core max 1064
+k 32 K 14 L' 1: VCPL 1064, op core max 1064
+k 64 K 1 L' 14: VCPL 699, op core max 593
+k 64 K 2 L' 7: VCPL 652, op core max 590
+k 64 K 4 L' 4: VCPL 643, op core max 590
+k 64 K 7 L' 2: VCPL 633, op core max 590
+k 64 K 14 L' 1: VCPL 627, op core max 590
+k 128 K 1 L' 14: VCPL 659, op core max 331
+k 128 K 2 L' 7: VCPL 407, op core max 331
+k 128 K 4 L' 4: VCPL 368, op core max 331
+k 128 K 7 L' 2: VCPL 361, op core max 322
+k 128 K 14 L' 1: VCPL 359, op core max 322
+k 256 K 1 L' 14: VCPL 732, op core max 211
+k 256 K 2 L' 7: VCPL 424, op core max 211
+k 256 K 4 L' 4: VCPL 310, op core max 211
+k 256 K 7 L' 2: VCPL 305, op core max 211
+k 256 K 14 L' 1: VCPL 282, op core max 211
+scritto /tmp/catena_m16.json

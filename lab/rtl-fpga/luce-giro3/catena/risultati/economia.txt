@@ -1,0 +1,10 @@
+caso | kHz in tutto | $/h | kHz per $/h (modo 1) | $ per 10^9 cicli (modo 2) | rispetto a Verilator (1) | (2)
+Verilator, c7a.48xlarge, 192 test insieme | 249.6 | 9.85 | 25.33 | 10.965 | 1.00 | 1.00
+F2 oggi, 1 test, t_x 2 µs | 73.0 | 15.84 | 4.61 | 60.274 | 0.18 | 0.18
+F2 oggi, 1 test, t_x 10 µs | 46.1 | 15.84 | 2.91 | 95.445 | 0.11 | 0.11
+F2 oggi + Verilator sull'host, t_x 2 µs | 169.0 | 15.84 | 10.67 | 26.036 | 0.42 | 0.42
+F2 catena K=1 (VCPL/lavoro 3.47) + host | 186.6 | 15.84 | 11.78 | 23.575 | 0.47 | 0.47
+F2 catena K=2 (VCPL/lavoro 2.01) + host | 252.5 | 15.84 | 15.94 | 17.427 | 0.63 | 0.63
+F2 catena K=4 (VCPL/lavoro 1.47) + host | 310.0 | 15.84 | 19.57 | 14.193 | 0.77 | 0.77
+F2 catena K=7 (VCPL/lavoro 1.45) + host | 313.5 | 15.84 | 19.79 | 14.034 | 0.78 | 0.78
+F2 catena K=14 (VCPL/lavoro 1.34) + host | 331.3 | 15.84 | 20.91 | 13.282 | 0.83 | 0.83
