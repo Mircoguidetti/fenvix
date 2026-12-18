@@ -217,3 +217,13 @@ stesso limite; il confronto fra due campi del JSON controlla la lettura, non la 
 `set -euo pipefail`, senza data e senza riga nel README). Correzioni: limite 1.186 e 0,76 con il calcolo, frase sul
 controllo del JSON corretta (anche in `economia.py`), `misura_rumore.sh` si ferma se manca una misura, scrive la data
 ed è nel README. L'intervallo 0,52-0,79 non cambia. Giro 5 sulle correzioni del giro 4: sotto.
+
+**Giro 5** (sulle correzioni del giro 4; stessa skill gstack `review` completa, revisore esterno nuovo). Revisore
+esterno: **PULITO**, 0 rilievi. gstack: 0 CRITICI, 3 INFO non corretti, con il motivo: se un eseguibile fallisce,
+`misura_rumore.sh` si ferma con il suo codice di uscita ma senza un messaggio suo (l'uscita resta comunque segnalata);
+i numeri passano come testo a `python3 -c` (vengono dai nostri eseguibili, nessun rischio); "250e6/1.186 + 96" mescola
+Hz e kHz nella scrittura, ma il numero 306,8 kHz è giusto. Correggerli avrebbe aperto un sesto giro, oltre il limite di
+5, per cose che non cambiano nessun numero.
+
+**Riepilogo finale:** 5 giri, tutti PULITO. Rilievi del revisore esterno: giro 1: 1 MEDIO, 2 BASSO; giro 2: 3 BASSO;
+giro 3: 2 BASSO; giro 4: 1 BASSO; giro 5: 0. Nessun CRITICO o ALTO in nessun giro.
