@@ -1,0 +1,11 @@
+Cg2: clock {'clock': (2, 0), 'clock2': (6, 1)}, porte di clock: ['clock', 'clock2']
+OK  seme 1 modo v2: 0 differenze in 1000 tick attivi, 4 registri, 1 memorie
+OK  seme 1 modo v0: 0 differenze in 1000 tick attivi, 4 registri, 1 memorie
+OK  seme 2 modo v2: 0 differenze in 1000 tick attivi, 4 registri, 1 memorie
+OK  seme 2 modo v0: 0 differenze in 1000 tick attivi, 4 registri, 1 memorie
+OK  seme 3 modo v2: 0 differenze in 1000 tick attivi, 4 registri, 1 memorie
+OK  seme 3 modo v0: 0 differenze in 1000 tick attivi, 4 registri, 1 memorie
+OK  senza --cella-clock-gate: fermato: registro alla riga 22: porta di clock con abilitazione (seq.clock_gate): serve --cella-clock-gate EICG_wrapper.v (rocket-chip 052ab7b), lo s
+OK  cella con porta AND: fermato: registro alla riga 22: --cella-clock-gate /tmp/n5t/cella/EICG_and.v: sha256 1d0972509e4ffbcc... non è EICG_wrapper.v di rocket-chip 052ab7b 
+OK  Verilator con porta AND: DIFFERENZA come atteso: tick attivo 0 (tick base 0): registro s diverso: interprete 0x0, verilator 0xcd
+risultati: 9 su 9 come atteso

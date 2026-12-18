@@ -255,7 +255,7 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
     sbagliate += [f"estensione di Verilator senza posizione nel testo: {x}" for x in trovati_estensioni_senza_posizione]
     sbagliate += porte_con_segno_di_larghezza_diversa(pin, per_indirizzo)
     sbagliate += scritture_fuori_misura(scritture_parziali, per_indirizzo)
-    sbagliate += bloccanti_letti_da_altri_blocchi(sempre, per_indirizzo)
+    sbagliate += bloccanti_letti_da_altri_blocchi(sempre, per_indirizzo, albero)
     return trovati, zeri_su_segno + sbagliate
 
 
@@ -307,33 +307,86 @@ def _nodi(x):
             pila.extend(v for v in y.values() if isinstance(v, (dict, list)))
 
 
-def bloccanti_letti_da_altri_blocchi(sempre, per_indirizzo):
-    """Ordine (revisore esterno giro 24, MISURATO): una variabile scritta con `=` in un blocco con fronte e nominata in
-    un altro blocco con fronte dipende dall'ordine dei blocchi, che lo standard non fissa (IEEE 1800 §4.7);
-    circt-verilog e Verilator danno valori diversi. Come per l'ordine delle porte di memoria (S8i-bis): si ferma."""
+def _conta_riferimenti(radice, salta=("INITIALSTATIC",)):
+    """Riferimenti a variabili (VARREF, VARXREF) e chiamate (FUNCREF, TASKREF) sotto `radice`, saltando i
+    sottoalberi dei tipi in `salta` (valori iniziali delle dichiarazioni). Ritorna (variabili, chiamate)."""
+    var, chiam, pila = {}, {}, [radice]
+    while pila:
+        x = pila.pop()
+        if isinstance(x, list):
+            pila.extend(x)
+        elif isinstance(x, dict):
+            t = x.get("type")
+            if t in salta:
+                continue
+            if t in ("VARREF", "VARXREF"):
+                var[x.get("varp")] = var.get(x.get("varp"), 0) + 1
+            elif t == "PIN" and x.get("modVarp"):
+                # collegamento di una porta di un sotto-modulo: nomina la variabile del sotto-modulo solo con
+                # `modVarp`, senza VARREF (revisori del codice N5, giro 1: porta di uscita scritta con `=` e
+                # letta dal modulo padre, 5.061 differenze su 10.000 cicli)
+                var[x.get("modVarp")] = var.get(x.get("modVarp"), 0) + 1
+            elif t in ("FUNCREF", "TASKREF"):
+                chiam[x.get("taskp")] = chiam.get(x.get("taskp"), 0) + 1
+            pila.extend(v for v in x.values() if isinstance(v, (dict, list)))
+    return var, chiam
+
+
+def bloccanti_letti_da_altri_blocchi(sempre, per_indirizzo, albero=None):
+    """Q5 (controllo rovesciato, D7 del progetto N5, docs/rtl-fpga/n5-clock/PROGETTO-n5.md): una variabile scritta
+    con `=` in un blocco con fronte, direttamente o in una funzione o task chiamati da lì, si accetta solo se nessun'altra
+    parte del design la nomina (altri blocchi, fili, `always @*`, funzioni chiamate da altre parti, porte di
+    sotto-moduli, uscite); i valori iniziali delle dichiarazioni non contano. Prima (revisore esterno giro 24) si
+    fermava solo il caso "nominata in un altro blocco con fronte": il passo 1 di N5 ha trovato 5 forme accettate e
+    sbagliate in silenzio (filo, always @*, funzione, porta di un sotto-modulo, function void; MISURATO,
+    n5-clock/prova-divisore/controesempi/). L'ordine fra blocchi non è fissato dallo standard (IEEE 1800 §4.7)."""
     con_fronte = [b for b in sempre
                   if any(x.get("type") == "SENITEM" and x.get("edgeType") in ("POS", "NEG", "BOTH")
                          for x in _nodi(b.get("sentreep", [])))]
-    scritte, nominate = [], []
-    for b in con_fronte:
-        w, r = set(), set()
-        for x in _nodi(b.get("stmtsp", [])):
-            if x.get("type") == "ASSIGN":
-                w |= {y.get("varp") for y in _nodi(x.get("lhsp", [])) if y.get("type") == "VARREF"
-                      and y.get("access") in ("WR", "RW")}
-            if x.get("type") in ("VARREF", "VARXREF"):
-                r.add(x.get("varp"))
-        scritte.append(w)
-        nominate.append(r)
+    if albero is None:
+        raise ErroreConversione("Q5: controllo senza l'albero di Verilator (errore interno)")
+    tot_var, tot_chiam = _conta_riferimenti(albero)
     trovate = set()
-    for i, w in enumerate(scritte):
-        for j, r in enumerate(nominate):
-            if i != j:
-                for v in w & r:
-                    var = per_indirizzo.get(v, {})
-                    trovate.add(f"variabile {var.get('origName', var.get('name', '?'))} scritta con '=' in un blocco con "
-                                f"fronte ({con_fronte[i].get('loc', '?')}) e nominata in un altro "
-                                f"({con_fronte[j].get('loc', '?')}): ordine dei blocchi non definito (Q5)")
+    for b in con_fronte:
+        # regione del blocco: le sue istruzioni più le funzioni e i task chiamati da lì (anche a catena)
+        regione, funzioni, coda = [b.get("stmtsp", [])], [], [b.get("stmtsp", [])]
+        while coda:
+            _v, ch = _conta_riferimenti(coda.pop())
+            for t in ch:
+                f = per_indirizzo.get(t)
+                if f is not None and all(f is not g for g in funzioni):
+                    funzioni.append(f)
+                    regione.append(f)
+                    coda.append(f)
+        in_var, in_chiam = _conta_riferimenti(regione)
+        scritte = {}
+        for parte in regione:
+            locali = {x.get("addr") for x in _nodi(parte) if x.get("type") == "VAR"} \
+                if isinstance(parte, dict) and parte.get("type") in ("FUNC", "TASK") else set()
+            # scritta con `=` = ogni riferimento in scrittura (WR, RW) che non sta a sinistra di un `<=`
+            # (ASSIGNDLY): anche gli argomenti `output`/`inout` di una funzione o task (VARREF WR sotto
+            # TASKREF/ARG, revisore esterno del codice giro 2: 5.061 differenze su 10.000 cicli), `++`, `+=`
+            nonbloccanti = {id(y) for x in _nodi(parte) if x.get("type") == "ASSIGNDLY"
+                            for y in _nodi(x.get("lhsp", []))}
+            for y in _nodi(parte):
+                if y.get("type") in ("VARREF", "VARXREF") and y.get("access") in ("WR", "RW") \
+                        and id(y) not in nonbloccanti and y.get("varp") not in locali:
+                    scritte[y.get("varp")] = parte
+        for v in scritte:
+            var = per_indirizzo.get(v, {})
+            nome = var.get("origName", var.get("name", "?"))
+            if tot_var.get(v, 0) > in_var.get(v, 0):
+                trovate.add(f"variabile {nome} scritta con '=' in un blocco con fronte ({b.get('loc', '?')}) e "
+                            f"nominata anche fuori da quel blocco (filo, altro blocco, always @*, funzione, porta, "
+                            f"uscita): l'ordine fra i blocchi non è definito (Q5)")
+            # una funzione o un task della regione che nomina v (la scrive o la legge) ed è chiamato anche da
+            # fuori: v si vede fuori dal blocco attraverso la chiamata
+            for f in funzioni:
+                if _conta_riferimenti(f)[0].get(v, 0) and \
+                        tot_chiam.get(f.get("addr"), 0) > in_chiam.get(f.get("addr"), 0):
+                    trovate.add(f"variabile {nome} scritta con '=' in un blocco con fronte ({b.get('loc', '?')}) "
+                                f"e nominata nella funzione o task {f.get('name', '?')} ({f.get('loc', '?')}), "
+                                f"chiamata anche fuori da quel blocco (Q5)")
     return sorted(trovate)
 
 

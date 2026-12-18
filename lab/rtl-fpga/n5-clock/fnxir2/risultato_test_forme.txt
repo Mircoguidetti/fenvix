@@ -8,4 +8,5 @@ posedge clock + negedge reset: clock {'clk': (2, 0)}, 0 fermate su 32 corse
     guasto E = R visto con --public-flat-rw: tick attivo 0 (tick base 0): uscita y diversa: interprete 0x5, verilator 0x0
     guasto E = R visto senza --public-flat-rw: tick attivo 0 (tick base 0): uscita y diversa: interprete 0x5, verilator senza --public-flat-rw 0x0
 due clock: clock {'clk': (2, 0), 'clk2': (4, 1)}, 0 fermate su 32 corse
-totale: 192 corse da 400 tick attivi, 0 fermate
+65535 tick attivi, al limite: clock {'clk': (2, 0), 'clk2': (131070, 0)}, 0 fermate su 32 corse
+totale: 224 corse da 400 tick attivi, 0 fermate

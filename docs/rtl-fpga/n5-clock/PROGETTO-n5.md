@@ -320,3 +320,27 @@ corse per giro, RIPORTATO dai revisori).
   di dominio nuovo `*` (ogni tick attivo), non tenuto a parte dentro Interprete2 (D8): così abbassa.py e
   Interprete2 non hanno una regola del tick 0 nascosta; il giudice indipendente della regola resta Verilator
   (copia 0). Contratto: `docs/rtl-fpga/contratti/FNX-IR-v2.md`.
+- T4/T7: 2×PicoRV32 si ferma nel confronto stretto su un bit che dipende da X (`A/alu_out_0_q`): usato il piano B
+  P1 di D9 (opzione `--maschera-p1` di `prova2.py`, solo per quel chip; gli altri chip senza maschera).
+- T5b: il file `EICG_wrapper.v` di rocket-chip non entra nel repo: i test lo scaricano al commit fissato e
+  controllano lo sha256 (è un file di terzi; il convertitore lo vuole byte per byte).
+- T7: la forma "maschera" delle abilitazioni costa uguale o più istruzioni della forma `eq` di D3: resta `eq`.
+- T10: il guscio di prova campiona un tick dopo il tempo 0 (`t_zero` = un tick base) perché al tempo 0 il suo
+  `always` non aspetta ancora (corsa del tempo 0 in Verilator `--timing`); la regola "valore, non ordine delle
+  righe" per la forma (h). Risultati in `RISULTATI-n5.md`.
+- T4 (scostamento da D8, scritto dopo il giro 1 dei revisori del codice): Interprete2 non ha un suo stato `Rp` né
+  una regola del tick 0 scritta a parte: usa la E e il registro `Rp` che il convertitore scrive nel testo v2, come
+  `abbassa.py`. Quindi Interprete2 e `abbassa.py` non sono due modi indipendenti per la regola del tick 0: il
+  giudice indipendente di quella regola è solo Verilator (copia 0, con e senza `--public-flat-rw` in T5), e i guasti
+  di `Rp` ed E messi apposta (T4) mostrano che il banco li vede.
+- Giro 1 dei revisori del codice: memoria scritta da due clock e blocchi lasciati come `llhd.process` ora si fermano
+  con un messaggio che dice il motivo (prima "nome ripetuto" e "porta non usata").
+- T5 (scostamento da D6, scritto dopo il giro 2 dei revisori del codice): D6 dice "con 0 blocchi o più di uno la
+  conversione si ferma"; `converti2` accetta più blocchi alla stessa posizione (per esempio lo stesso modulo
+  istanziato più volte) se hanno tutti la stessa forma (`negedge porta` o `posedge`, sulle porte di ingresso, con lo
+  stesso numero di discese), e si ferma se sono diversi o se non ce n'è nessuno. Prova del revisore del giro 1
+  (`gstack/25-review-codice.md`): modulo con discesa e reset attivo basso istanziato due volte, 6 corse, 0
+  differenze.
+- Giro 2 dei revisori del codice: Q5 conta come "scritta con `=`" ogni riferimento in scrittura che non sta a
+  sinistra di un `<=` (anche argomenti `output` di funzioni); il guscio di prova scrive un contatore aggiornato con
+  `<=` in ogni riga F per vedere i fronti arrivati dopo le `<=`.

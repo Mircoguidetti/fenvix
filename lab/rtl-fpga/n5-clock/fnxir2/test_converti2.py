@@ -13,6 +13,8 @@ sys.path.insert(0, QUI)
 import converti2 as C2  # noqa: E402
 import converti as C  # noqa: E402
 import fnx2  # noqa: E402
+import abbassa as AB  # noqa: E402
+import calendario as cal  # noqa: E402
 
 RIS = []
 
@@ -54,7 +56,41 @@ CASI = {
                                      ["clk=2", "clk2=4"], "non è usata"),
     "periodo dispari": ("reg [7:0] r; always @(posedge clk) r <= x; assign y = r;", ["clk=3"], "non pari"),
     "fase troppo grande": ("reg [7:0] r; always @(posedge clk) r <= x; assign y = r;", ["clk=4@2"], "fuori"),
+    # revisori del codice, giro 1
+    "registri con e senza reset nello stesso always (llhd.process)": (
+        "reg [7:0] q, p, s; always @(posedge clk or posedge rst) if (rst) q <= 8'd0; else begin q <= x; p <= q; end "
+        "always @(posedge clk2) s <= s + p; assign y = q ^ p ^ s;", ["clk=2", "clk2=6@1"], "llhd.process"),
+    "memoria scritta da due clock": ("reg [7:0] m [0:3]; always @(posedge clk) m[x[1:0]] <= x; "
+                                     "always @(posedge clk2) m[x[3:2]] <= x; assign y = m[x[5:4]];",
+                                     ["clk=2", "clk2=6@1"], "più di un blocco"),
+    "memoria scritta da due blocchi con lo stesso clock": ("reg [7:0] m [0:3]; always @(posedge clk) m[x[1:0]] <= x; "
+                                                           "always @(posedge clk) m[x[3:2]] <= x; assign y = m[x[5:4]];",
+                                                           ["clk=2"], "più di un blocco"),
+    "variabile temporanea con `=` e reset attivo basso": (
+        "reg [7:0] q, p, t; always @(posedge clk or negedge rst_n) if (!rst_n) q <= 8'd4; "
+        "else begin t = x + q; q <= t ^ p; end always @(posedge clk2) p <= p + q; assign y = q ^ p;",
+        ["clk=2", "clk2=6@1"], "variabile temporanea"),
+    "65535 tick attivi, al limite": ("reg [7:0] r, s; always @(posedge clk) r <= x; always @(posedge clk2) s <= r; "
+                                    "assign y = s;", ["clk=2", "clk2=131070"], None),
+    "65537 tick attivi, oltre il limite": ("reg [7:0] r, s; always @(posedge clk) r <= x; "
+                                             "always @(posedge clk2) s <= r; assign y = s;",
+                                             ["clk=2", "clk2=131074"], "più di 65536"),
 }
+
+# strada FIRRTL: clock scelto con un mux (seq.clock_mux)
+FIR_CLOCK_MUX = """FIRRTL version 4.0.0
+circuit Cm :
+  public module Cm :
+    input clock : Clock
+    input clock2 : Clock
+    input sel : UInt<1>
+    input x : UInt<8>
+    output y : UInt<8>
+    node c = mux(sel, clock, clock2)
+    reg r : UInt<8>, c
+    connect r, tail(add(r, x), 1)
+    connect y, r
+"""
 
 
 def prova_caso(nome, corpo, clock, atteso, cartella):
@@ -69,9 +105,10 @@ def prova_caso(nome, corpo, clock, atteso, cartella):
         f2, _r = C2.converti2_testo(testo, "verilog", cl, forme)
         f2.testo()
         fnx2.leggi_testo(f2.testo())
+        _g, info = AB.abbassa(f2)
         esito, msg = None, f"accettato: domini {sorted(set(d for d, _p in f2.dom_reg.values()))}, " \
-                           f"areset {len(f2.areset)}"
-    except (C.ErroreConversione, fnx2.ErroreFnx2) as e:
+                           f"areset {len(f2.areset)}, {info['tick_attivi']} tick attivi"
+    except (C.ErroreConversione, fnx2.ErroreFnx2, cal.ErroreCalendario) as e:
         esito, msg = "fermato", str(e)
     ok = (atteso is None and esito is None) or (atteso is not None and esito == "fermato" and atteso in msg)
     RIS.append(ok)
@@ -82,6 +119,18 @@ def main():
     cartella = tempfile.mkdtemp(prefix="n5conv_")
     for nome, (corpo, clock, atteso) in CASI.items():
         prova_caso(nome, corpo, clock, atteso, cartella)
+    fir = os.path.join(cartella, "cm.fir")
+    with open(fir, "w") as f:
+        f.write(FIR_CLOCK_MUX)
+    try:
+        testo, _i = C.mlir_da_firrtl(fir)
+        C2.converti2_testo(testo, "firrtl", C2.leggi_clock(["clock=2", "clock2=4@1"]), None)
+        esito, msg = None, "accettato"
+    except (C.ErroreConversione, fnx2.ErroreFnx2) as e:
+        esito, msg = "fermato", str(e)
+    ok = esito == "fermato" and "seq.clock_mux" in msg and "non supportato" in msg
+    RIS.append(ok)
+    print(f"{'OK ' if ok else 'NO '} clock scelto con un mux (FIRRTL): {msg[:200]}")
     print(f"risultati: {sum(RIS)} su {len(RIS)} come atteso")
     return 0 if all(RIS) else 1
 
