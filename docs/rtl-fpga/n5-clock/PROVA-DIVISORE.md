@@ -184,3 +184,8 @@ programmi mentre Verilator si compilava; dentro i "circa 10 minuti" della stima.
   misure lanciate insieme; piano B senza "funzione o task") — `gstack/09-review-prova-giro5.md`. Revisore esterno
   nuovo: **pulito**, 1 basso (la stessa frase) — `gstack/10-revisore-esterno-prova-giro5.md`. Corretti: frase,
   cartella nuova a ogni avvio ed errore esplicito con uscita diversa da 0, piano B.
+- Rilettura delle correzioni del giro 5 (skill gstack `review` a mano, `gstack/11-rilettura-giro5.md`): **pulito**,
+  1 medio (`misura_q5.sh` scriveva "FERMATO" e usciva con 0 anche se il convertitore si rompeva). Corretto: lo script
+  legge il codice di uscita del convertitore (2 = rifiuto vero, altro = ERRORE con uscita 1) e a misura riuscita
+  cancella la sua cartella. La parte "revisore esterno" di quel rapporto l'ha fatta la stessa istanza: non conta,
+  il revisore esterno nuovo è nel rapporto 12.
