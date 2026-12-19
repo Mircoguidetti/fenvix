@@ -6,7 +6,7 @@
 # l'immagine FPGA Developer 1.19.5 che si cancella da sola allo spegnimento, e aspetta che la prova parta (max 15 min):
 # se non parte, la termina. Non crea chiavi, utenti, porte aperte o altro.
 set -euo pipefail
-export AWS_DEFAULT_REGION=us-east-1 AWS_PAGER=""
+export AWS_DEFAULT_REGION=us-east-1 AWS_REGION=us-east-1 AWS_PAGER=""   # CloudShell imposta AWS_REGION, che vince su AWS_DEFAULT_REGION
 AMI=ami-00a9175da40155cbe      # FPGA Developer AMI 1.19.5, Rocky 8.10, Vivado 2025.2 (aws/aws-fpga ramo f2, guida r. 221)
 TIPO=m7i.4xlarge; ETI=fnx-prova; VAL=vivado-licenza
 : "${FNX_SHA:?manca FNX_SHA}"

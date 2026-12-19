@@ -9,17 +9,18 @@ printf '#!/bin/sh\nexit 0\n' > $T/bin/sleep; chmod +x $T/bin/sleep
 cat > $T/bin/aws <<EOS
 #!/bin/bash
 echo "\$*" >> $T/chiamate.log
+[ "\${AWS_REGION:-}" = us-east-1 ] || { echo "aws finto: regione \${AWS_REGION:-vuota}" >&2; exit 1; }
 case "\$*" in
   *get-caller-identity*) echo 123456789012;;
   *describe-images*VolumeSize*) cat $T/gb 2>/dev/null || echo 120;;
-  *describe-images*) printf 'FPGA Developer AMI 1.19.5 (Rocky Linux 8.10)\t/dev/sda1\n';;
-  *describe-vpcs*) echo vpc-1;;
+  *describe-images*) printf '%s\t/dev/sda1\n' "\$(cat $T/nome 2>/dev/null || echo 'FPGA Developer AMI 1.19.5 (Rocky Linux 8.10)')";;
+  *describe-vpcs*) [ -f $T/senza_vpc ] && echo None || echo vpc-1;;
   *budgets*) exit 0;;
   *run-instances*--dry-run*) [ -f $T/senza_abbonamento ] && { echo "An error occurred (OptInRequired)" >&2; exit 254; }
      echo "An error occurred (DryRunOperation) when calling the RunInstances operation" >&2; exit 254;;
   *run-instances*) echo running > $T/stato; echo i-0finto;;
   *get-console-output*) cat $T/console;;
-  *describe-instances*--instance-ids*State*) cat $T/stato;;
+  *describe-instances*--instance-ids*State*) [ -f $T/stato_errore ] && exit 255; cat $T/stato;;
   *"Instances[0].LaunchTime"*) cat $T/lancio 2>/dev/null || date -u +%Y-%m-%dT%H:%M:%SZ;;
   *describe-instances*--instance-ids*) printf 'm7i.4xlarge\t2026-12-19T09:00:00Z\n';;
   *describe-instances*length*) [ "\$(cat $T/stato 2>/dev/null)" = running ] && echo 1 || echo 0;;
@@ -32,7 +33,7 @@ case "\$*" in
 esac
 EOS
 chmod +x $T/bin/aws
-corri() { HOME=$T/home PATH=$T/bin:$PATH FNX_SHA=locale FNX_LOCALE=$RADICE "$@"; }
+corri() { AWS_REGION=eu-south-1 HOME=$T/home PATH=$T/bin:$PATH FNX_SHA=locale FNX_LOCALE=$RADICE "$@"; }
 controlla() { grep -qF -- "$2" <<<"$1" || { echo "MANCA ($3): $2"; ok=0; }; }
 # caso 1: abbonamento mancante -> si ferma prima di accendere
 touch $T/senza_abbonamento; O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "manca l'abbonamento Marketplace" abbonamento
@@ -54,7 +55,12 @@ controlla "$O" "terminata" fine; controlla "$O" "macchine della prova non termin
 : > $T/chiamate.log; O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "già terminata" terminata; controlla "$O" "FNX|FINE|30min" terminata
 grep -q terminate-instances $T/chiamate.log && { echo "ERRATO: ritermina"; ok=0; }
 # caso 6: disco oltre 300 GB -> si ferma prima di accendere
-pulisci() { rm -rf $T/home/* $T/stato $T/lancio $T/gb $T/termina_fallisce; : > $T/chiamate.log; }
+pulisci() { rm -rf $T/home/* $T/stato $T/lancio $T/gb $T/termina_fallisce $T/nome $T/senza_vpc $T/stato_errore; : > $T/chiamate.log; }
+# caso 6b: immagine con un nome inatteso -> si ferma; caso 6c: nessuna VPC predefinita -> si ferma
+pulisci; echo "Altra immagine" > $T/nome; O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "immagine inattesa" nome
+grep -q 'run-instances' $T/chiamate.log && { echo "ERRATO (nome): run-instances chiamato"; ok=0; }
+pulisci; touch $T/senza_vpc; O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "nessuna VPC predefinita" vpc
+grep -q 'run-instances' $T/chiamate.log && { echo "ERRATO (vpc): run-instances chiamato"; ok=0; }
 pulisci; echo 400 > $T/gb; O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "oltre i 300 del conto" disco
 grep -q 'run-instances' $T/chiamate.log && { echo "ERRATO (disco): run-instances chiamato"; ok=0; }
 # caso 7: macchina della prova già accesa -> si ferma
@@ -71,6 +77,23 @@ pulisci; touch $T/termina_fallisce; O=$(corri bash $QUI/lancia.sh 2>&1); control
 rm -f $T/termina_fallisce; echo running > $T/stato; date -u -d '-30 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio; : > $T/chiamate.log
 O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "TERMINO COMUNQUE: prova mai partita" forza-inizio
 grep -q terminate-instances $T/chiamate.log || { echo "MANCA (forza-inizio): terminate"; ok=0; }
+# caso 10b: accesa da 5 min e non ancora partita -> NON la termina
+echo running > $T/stato; date -u -d '-5 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio; printf 'boot\n' > $T/console; : > $T/chiamate.log
+O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "NON ANCORA FINITA" giovane
+grep -q terminate-instances $T/chiamate.log && { echo "ERRATO (giovane): terminata"; ok=0; }
+# caso 10c: bordi delle soglie: 19 min senza INIZIO non forza, 21 sì; 114 min con INIZIO non forza, 116 sì
+for c in "19 boot no" "21 boot si" "114 FNX|INIZIO|x no" "116 FNX|INIZIO|x si"; do set -- $c
+  echo running > $T/stato; date -u -d "-$1 min" +%Y-%m-%dT%H:%M:%SZ > $T/lancio; printf '%s\n' "$2" > $T/console; : > $T/chiamate.log
+  O=$(corri bash $QUI/raccogli.sh 2>&1); if grep -q terminate-instances $T/chiamate.log; then r=si; else r=no; fi
+  [ $r = $3 ] || { echo "ERRATO (bordo $1 min): terminata=$r, atteso $3"; ok=0; }; done
+# caso 10d: LaunchTime non letto -> non forza
+echo running > $T/stato; echo "" > $T/lancio; printf 'FNX|INIZIO|x\n' > $T/console; : > $T/chiamate.log
+O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "NON ANCORA FINITA" senza-lancio
+grep -q terminate-instances $T/chiamate.log && { echo "ERRATO (senza-lancio): terminata"; ok=0; }
+# caso 10e: stato non letto (errore di AWS) con prova in corso -> non termina
+echo running > $T/stato; touch $T/stato_errore; date -u +%Y-%m-%dT%H:%M:%SZ > $T/lancio; printf 'FNX|INIZIO|x\n' > $T/console; : > $T/chiamate.log
+O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "STATO NON LETTO" stato-errore; controlla "$O" "FNX|INIZIO|x" stato-errore
+grep -q terminate-instances $T/chiamate.log && { echo "ERRATO (stato-errore): terminata"; ok=0; }; rm -f $T/stato_errore
 # caso 11: raccogli con prova partita, non finita, accesa da 120 min -> termina comunque
 echo running > $T/stato; date -u -d '-120 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio; printf 'FNX|INIZIO|x\n' > $T/console; : > $T/chiamate.log
 O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "TERMINO COMUNQUE: accesa da 120 min" forza-tetto

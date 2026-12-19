@@ -1,7 +1,9 @@
-# Contratto ISA del motore, versione 1 (16/12/2026, dopo la plan-eng-review: rapporto `fase2/gstack/02-plan-eng-review-isa.md`)
+# Contratto ISA del motore, versione 2 (19/12/2026; versione 1 del 16/12/2026, dopo la plan-eng-review: rapporto `fase2/gstack/02-plan-eng-review-isa.md`)
 
-- Padrone: thread della fase 2 (PROGETTO-fase2, T1). La versione 1 resta aperta finché nessun altro la usa: fino a
-  quel momento si corregge sul posto (nessun file `.fnxp` esiste fuori dalle prove: controllato con `git ls-files`).
+Cambi dalla versione 1: §9 in fondo (v2 del 19/12: banco dei registri diviso).
+
+- Padrone: thread della fase 2 (PROGETTO-fase2, T1). La versione 1 è rimasta aperta finché nessun altro la usava
+  (chiusa il 19/12 con la versione 2, §9): fino a quel momento si correggeva sul posto (nessun file `.fnxp` esiste fuori dalle prove: controllato con `git ls-files`).
   Dal primo utilizzatore (fase 3: core vero su FPGA) ogni cambio alza la versione (`isa` nel JSON del programma) e
   il padrone avvisa i thread che la usano. *Deciso da Claude, da revisionare* (review del modello, giro 3).
 - Tabella unica delle istruzioni: `contratti/isa.csv`. Questo testo, l'assemblatore del compilatore e il decodificatore
@@ -25,6 +27,12 @@
   operazioni più larghe di 64 bit 68 e 336 nei due Rocket. Rocket piccolo ha 14.252 operazioni: con P = 4.096
   istruzioni per core non sta in 1 core; il numero di core minimo lo dà il compilatore (le prove piccole della fase 1
   usano k = 1, 2, 4, 8, i Rocket il k che serve).
+- MISURATO per la versione 2 (19/12, `n4-memoria/BANCO-DIVISO.md`): nei programmi della fase 2 (64 core a k 256 e
+  Gemmini 16×16 a k 80) al più 1.187 valori della pipeline e 133 della rete vivi insieme in un core; con Rn = 1.024
+  (metà) 3 core di Gemmini su 80 hanno più valori vivi della pipeline che registri. Che con Rn = 256 tutti i core
+  stiano è STIMATO dai valori vivi; lo hanno confermato i revisori del 19/12 con un'allocazione vera
+  (RIPORTATO dai loro rapporti in `n4-memoria/gstack/`: riallocazione e modello di riferimento, stesse uscite). Banco con Rn = 256: 4 RAMB36 e la parte della rete in LUTRAM (Yosys 0.72,
+  UltraScale+).
 - NON verificato: che questo core stia nella VU47P alle frequenze del piano (lo misura la fase 3).
 
 ## 1. Macchina
@@ -32,12 +40,15 @@
 - **Macchina** = F FPGA (parametro, 1-8). **FPGA** = NX × NY core su un toro 2D (parametri). **Core** = registri,
   memoria locale, tabella delle funzioni, programma.
 - **Registri:** R = 2.048 (parametro) per core, ognuno con un valore di 16 bit `V[r]` e un riporto di 1 bit `C[r]`.
+  Divisi in due parti (v2): **parte della pipeline** = registri 0 ... R − Rn − 1, **parte della rete** = registri
+  R − Rn ... R − 1, con Rn = 256 (parametro, potenza di 2, 1 ≤ Rn ≤ R / 2). Durante il Vcycle la pipeline scrive solo
+  la sua parte e la rete solo la sua (§2 punto 5, §4); tutte e due si leggono sempre.
 - **Memoria locale:** W parole di 16 bit (parametro; 16.384 parole = 1 URAM da 32 KiB; v1: 1 o 2 URAM).
 - **Tabella delle funzioni:** 32 voci di 16 bit (tabelle di verità a 4 ingressi), scritte al caricamento.
 - **Programma:** al più P = 4.096 istruzioni da 64 bit (parametro).
-- R, W, P, L, NX, NY, F sono parametri del modello e del compilatore, ma la codifica (§7) mette dei tetti: R ≤ 2.048
+- R, Rn, W, P, L, NX, NY, F sono parametri del modello e del compilatore, ma la codifica (§7) mette dei tetti: R ≤ 2.048
   (registri da 11 bit), W ≤ 32.768 parole (`#base` da 15 bit), core per FPGA ≤ 2.048 (`#core` da 11 bit). Passare
-  questi tetti vuol dire una nuova versione dell'ISA, non solo un parametro. P e L non hanno campi nell'istruzione.
+  questi tetti vuol dire una nuova versione dell'ISA, non solo un parametro. P, L e Rn non hanno campi nell'istruzione.
 - **Latenza** L (parametro, la stessa per tutte le istruzioni, come Manticore; default 14): un'istruzione emessa al
   ciclo del core t ha effetto (registro, memoria, invio) al ciclo t + L.
 
@@ -72,7 +83,10 @@
      fuori misura danno 0: il compilatore riporta l'indirizzo nella memoria prima di `LLD` e sceglie 0 con `MUX`);
    - una costante fuori dal suo intervallo (`#k` > 15, `#lo + #w` > 16, `#w` = 0, `#n` = 0) è un errore
      dell'assemblatore e del decodificatore;
-   - un programma più lungo di VCPL o di P: errore.
+   - un programma più lungo di VCPL o di P: errore;
+   - (v2) un'istruzione che scrive `rd` (tutte tranne `SEND`, `XSEND`, `LST`, `NOP`) con rd ≥ R − Rn, o un `SEND` con
+     `#rd` < R − Rn: errore. L'host invece scrive fra due Vcycle (valori iniziali, ingressi, scambi) in una parte
+     qualsiasi.
 
 ## 3. Istruzioni (tabella completa in `isa.csv`)
 
@@ -123,8 +137,13 @@ Differenze da Manticore, e perché:
 - Un core riceve al più un messaggio per ciclo (una porta di scrittura dalla rete, oltre a quella della pipeline):
   due arrivi nello stesso core nello stesso ciclo sono un errore. Un invio e una scrittura della pipeline sullo
   stesso registro non possono essere in volo insieme (§2).
-- Differenza da Manticore: nessuna. Il numero di cicli per salto (1) e il modo di entrare nella rete sono parametri
-  da rivedere in fase 3 con il circuito vero.
+- (v2) Un `SEND` scrive solo nella parte della rete del core di arrivo: `#rd` ≥ R − Rn (§1, §2 punto 5). Le due porte
+  di scrittura vanno così in due memorie diverse, ognuna con una sola scrittura per ciclo: il banco usa 4 BRAM per core
+  (con 2 scritture nello stesso banco e un clock solo, nelle forme provate, ne servirebbero 8, `n4-memoria/RISULTATI-A4-A2.md`).
+- Differenza da Manticore: lì ogni messaggio arrivato diventa un'istruzione `SET` scritta nella memoria di programma
+  (RIPORTATO, arXiv 2301.09413, app. A.2), quindi il banco ha una sola porta di scrittura; qui il messaggio scrive
+  direttamente nella parte della rete, senza istruzioni in più. Il numero di cicli per salto (1) e il modo di entrare
+  nella rete sono parametri da rivedere in fase 3 con il circuito vero.
 
 ## 5. Scambio fra FPGA (`XSEND`)
 
@@ -172,7 +191,8 @@ scrive `alto1:basso1+alto2:basso2`, il primo pezzo è la parte alta). Regole com
 ## 8. File del programma
 
 Due file con lo stesso nome:
-- `NOME.fnxp.json`: `isa` (= 1), parametri della macchina (F, NX, NY, R, W, P, L), `vcpl`, la lista `core` con ogni
+- `NOME.fnxp.json`: `isa` (= 2; un programma con `isa` = 1 segue la versione 1, senza parti e senza `Rn`), parametri
+  della macchina (F, NX, NY, R, Rn, W, P, L), `vcpl`, la lista `core` con ogni
   core che compare nel programma (con istruzioni, come destinazione o nella mappa dei nomi; un core non elencato è
   un errore), e per ognuno `init` (lista di registro, valore; un registro al più una volta), `tabella` (32 voci,
   obbligatoria), `inizio` e `lunghezza` del suo programma nel file binario; `bin_sha256`, lo sha256 del file
@@ -183,3 +203,21 @@ Due file con lo stesso nome:
   né parole in più (ogni `inizio` è la fine del core prima), 8 byte ciascuna in ordine little-endian.
   Binario perché sul Rocket a 64 core le istruzioni sono milioni (STIMATO: 1,5 milioni di operazioni FNX-IR,
   MISURATO in fase 1) e in JSON come testo occuperebbero decine di MB; è anche quello che la fase 3 carica nella FPGA.
+
+## 9. Cambi di versione
+
+**Versione 2 (19/12/2026).** Decisione di Mirco (19/12, banco dei registri diviso): i registri di un core
+sono divisi in due parti. I registri 0 ... R − Rn − 1 li scrive solo la pipeline, i registri R − Rn ... R − 1 solo la
+rete (`SEND`) (§1, §2 punto 5, §4, §8). Rn = 256 è *deciso da Claude, da rivedere*: Mirco aveva
+scelto le due metà, ma a metà 3 core di Gemmini non stanno, e la rete usa al più 133 registri (`BANCO-DIVISO.md`). Così il banco dei registri ha una sola porta di scrittura per parte e
+usa 4 BRAM per core invece di 8 (con un clock solo, nelle forme provate) (prova A2, `n4-memoria/RISULTATI-A4-A2.md`; misura di Rn in
+`n4-memoria/BANCO-DIVISO.md`). Il cambio l'ha fatto il thread N4 (non il padrone) con il sì di Mirco del 19/12.
+**Non ancora alla versione 2:** il compilatore, il modello di riferimento e il modello C++ della fase 2 (scrivono
+`isa` = 1 e non controllano la regola nuova; il compilatore di oggi la viola in quasi tutti i core): aggiornarli è un
+lavoro a parte.
+Numero di versione: `PIANO-v4.md` r. 396 dava `isa` = 2 alla regola degli ingressi nel giro di N Vcycle (non ancora
+scritta qui) e "il numero dopo" allo scambio sovrapposto, che `PIANO-v4.md` e `controllo-piano/CONTROLLO.md` (D4)
+chiamano "ISA v2". Ora `isa` = 2 è il banco diviso: la regola degli ingressi prende `isa` = 3 e lo scambio sovrapposto
+il numero dopo.
+Avviso ai thread che usano l'ISA (regola dei contratti, `PIANO-v4.md`): passato al coordinatore, perché nel progetto
+nessun thread scrive a un altro senza il sì di Mirco.

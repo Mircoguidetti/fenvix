@@ -28,7 +28,7 @@ corsa() { # $1 top, $2..: file
   dice "corsa_inizio|$top|$(( ($(date +%s)-T0)/60 ))min"
   ( cd $D && timeout 35m bash -lc "source '$S' >/dev/null 2>&1; vivado -mode batch -nojournal -log $o.vivado.log -source prova.tcl -tclargs $top $o $*" > $o.out 2>&1 )
   dice "corsa_uscita|$top|codice=$?|$(( ($(date +%s)-T0)/60 ))min"
-  grep -h -E "Got license|valid license|license was not|Common 17-34[0-9]|Common 17-69|FNX\|" $o.vivado.log $o.out 2>/dev/null | sort -u | head -60 | sed 's/^FNX|/FNX|v|/; t; s/^/FNX|log|/' | tee -a $LOG >> $CON
+  grep -h -E "Got license|valid license|license was not|Common 17-34[0-9]|Common 17-69|^FNX\|" $o.vivado.log $o.out 2>/dev/null | sort -u | head -60 | sed 's/^FNX|/FNX|v|/; t; s/^/FNX|log|/' | tee -a $LOG >> $CON
   grep -h -E "^(ERROR|CRITICAL WARNING)" $o.vivado.log 2>/dev/null | head -15 | sed 's/^/FNX|errore|/' | tee -a $LOG >> $CON
   # se Vivado non è uscito con 0, le ultime righe della sua uscita (per capire il perché senza il disco)
   [ "$(grep -c "corsa_uscita|$top|codice=0|" $LOG)" -gt 0 ] || tail -n 15 $o.out 2>/dev/null | cut -c1-200 | sed 's/^/FNX|uscita|/' | tee -a $LOG >> $CON
