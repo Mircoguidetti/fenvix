@@ -60,3 +60,23 @@ Rilievi (prove controllate da me: frasi DVCon "two separate hierarchies", "5X", 
 - MEDIO (rev.) / M1 (gstack): "almeno" senza riserva sulla condivisione: superato dalla stessa correzione.
 - BASSO: compilazione dell'emulatore "ore" ora come in `ANALISI.md` (aperta sui blocchi); data di Rizzatti 2023 anche
   in §3.1, `conti.py`, `conti.awk` e uscite.
+
+## Giro 4 (19/12/2026, revisore nuovo)
+
+Esito: **PULITO** (0 CRITICO, 0 ALTO, 2 MEDIO, 3 BASSO). Skill gstack dello stesso giro (`07-…`, `08-…`): **PULITO**,
+0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO (specialisti da una sola istanza, senza Agent). Conti rifatti in tre modi (python,
+awk, bc), fonti rilette, nessuna fonte con tempi di attesa per l'emulatore.
+
+Correzioni (prove controllate da me, frasi rilette con WebFetch):
+- M1: il conto per test usava un test che occupa tutto l'emulatore da 1 miliardo di porte, che noi non possiamo far
+  girare. Aggiunto in `costo_test.py`/`.awk` il caso B (test della taglia di lr10, 2% della macchina piena): 0,0023-0,041
+  al prezzo medio. §1 punto 2 ora dice che sui test della nostra taglia l'emulatore costa meno di noi, salvo banco UVM
+  non portato (non misurato); il caso A resta come limite.
+- M2: "quindi il lavoro di un team spesso non ci trova posto" ora è STIMATO e "a volte", con il rimando al §3.2.
+- B1: l'autore di deepchip 580 stava valutando Metrics ("not running production projects with the simulator today").
+- B2: titolo esatto del webinar "Cloud-Scale Emulation for Fast-Moving Startups".
+- B3: S_c fino a 0,58-0,59 nelle altre combinazioni di `calcoli/uscita_costo.txt`.
+- gstack B1: la riga sui lavori in parallelo è sostituita dal caso B, con etichetta. gstack B2: ipotesi dei due casi
+  scritte in testa ai programmi.
+- Aggiunta (segnalata dal revisore come utile, riletta da me): SemiEngineering 27/05/2021, la spesa per emulazione e
+  prototipi ha superato quella per la simulazione RTL nel 4° trimestre 2018 (Siemens EDA), crescita 14-15% l'anno.
