@@ -14,3 +14,8 @@ del giro 4 (`luce-giro4/lotti_grandi/`).
 - Correttezza: `cartella/lotti/lotti_b8 CICLI 16 cartella/lotti/modello.mappa 1 FILE` e poi
   `python3 -I ../luce-giro4/lotti_grandi/prova_interprete.py cartella/chip.fnx CICLI 1 FILE`.
 - Velocità: `../luce-giro4/lotti_grandi/misura.sh` e `misura_parallelo.sh`; secondo modo `misura_esterna.sh`; `tabelle.py` → `risultati/tabelle.txt`.
+- **16 tile** (`docs/rtl-fpga/luce-giro5-ia/RISULTATO-16tile.md`): `genera.sh Fnx16Gemmini16ProvaConfig gen-16g16 16 16 16`;
+  Verilator con `vl_grande.sh CARTELLA [PROCESSI]` (la ricetta di `prepara_chip.sh` non entra in 15 GB: dopo
+  `prepara_chip.sh`, che si ferma a g++ di Verilator); lotti B = 4 con `bash ../luce-giro4/lotti_grandi/fai.sh 4 2`
+  nella cartella dei lotti. Misure: `misura_corsie.sh` (8 e 16 corsie), `misura_b.sh` (B = 8 e B = 4);
+  `banda/banda.c` (banda di un core); `analisi/parole_toccate.py` e `analisi/larghezze.py` (stato toccato a ogni ciclo).

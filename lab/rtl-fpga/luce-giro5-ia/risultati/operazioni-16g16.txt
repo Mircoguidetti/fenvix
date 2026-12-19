@@ -1,0 +1,3 @@
+# tipi di operazione nei nodi del FNX-IR a 16 tile (fnx.leggi_testo, Counter su n[0]). MISURATO 19/12/2026.
+24
+['add', 'and', 'concat', 'const', 'eq', 'extract', 'memr', 'mul', 'mux', 'ne', 'or', 'repl', 'sge', 'sgt', 'shl', 'shrs', 'shru', 'slt', 'sub', 'uge', 'ugt', 'ule', 'ult', 'xor']

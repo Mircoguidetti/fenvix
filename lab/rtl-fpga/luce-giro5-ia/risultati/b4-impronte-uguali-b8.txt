@@ -1,0 +1,17 @@
+# 16 tile: impronte dei registri di tutte le 16 corsie dopo 200 cicli (+11), lotti B=8 contro B=4: cmp dice UGUALI. MISURATO 19/12/2026.
+corsia 0 reset 8 impronta-registri 76daf8fdeffe6ec8
+corsia 1 reset 9 impronta-registri 9d2c1e1a28cda6a9
+corsia 2 reset 10 impronta-registri 7a31f07c72d0e77a
+corsia 3 reset 11 impronta-registri 9cfc8c1bb0645e71
+corsia 4 reset 8 impronta-registri 76daf8fdeffe6ec8
+corsia 5 reset 9 impronta-registri 9d2c1e1a28cda6a9
+corsia 6 reset 10 impronta-registri 7a31f07c72d0e77a
+corsia 7 reset 11 impronta-registri 9cfc8c1bb0645e71
+corsia 8 reset 8 impronta-registri 76daf8fdeffe6ec8
+corsia 9 reset 9 impronta-registri 9d2c1e1a28cda6a9
+corsia 10 reset 10 impronta-registri 7a31f07c72d0e77a
+corsia 11 reset 11 impronta-registri 9cfc8c1bb0645e71
+corsia 12 reset 8 impronta-registri 76daf8fdeffe6ec8
+corsia 13 reset 9 impronta-registri 9d2c1e1a28cda6a9
+corsia 14 reset 10 impronta-registri 7a31f07c72d0e77a
+corsia 15 reset 11 impronta-registri 9cfc8c1bb0645e71

@@ -1,0 +1,13 @@
+# analisi/parole_toccate.py: parole distinte di T toccate dal codice dei lotti a ogni ciclo. MISURATO 19/12/2026 (conteggio sul codice generato).
+== 4g16
+eval: 99055 parole distinte su NT 517334 (19.1%), per blocco da 8 corsie 6.3 MB (NT intero 33.1 MB)
+fronte: 91329 parole distinte su NT 517334 (17.7%), per blocco da 8 corsie 5.8 MB (NT intero 33.1 MB)
+tutte: 106999 parole distinte su NT 517334 (20.7%), per blocco da 8 corsie 6.8 MB (NT intero 33.1 MB)
+== 8g16
+eval: 194697 parole distinte su NT 1021569 (19.1%), per blocco da 8 corsie 12.5 MB (NT intero 65.4 MB)
+fronte: 180713 parole distinte su NT 1021569 (17.7%), per blocco da 8 corsie 11.6 MB (NT intero 65.4 MB)
+tutte: 210581 parole distinte su NT 1021569 (20.6%), per blocco da 8 corsie 13.5 MB (NT intero 65.4 MB)
+== 16g16
+eval: 391635 parole distinte su NT 2032069 (19.3%), per blocco da 8 corsie 25.1 MB (NT intero 130.1 MB)
+fronte: 359481 parole distinte su NT 2032069 (17.7%), per blocco da 8 corsie 23.0 MB (NT intero 130.1 MB)
+tutte: 423399 parole distinte su NT 2032069 (20.8%), per blocco da 8 corsie 27.1 MB (NT intero 130.1 MB)

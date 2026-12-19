@@ -1,0 +1,25 @@
+# analisi/larghezze.py: larghezza delle parole di T toccate a ogni ciclo e byte con parole strette. MISURATO 19/12/2026 (conteggio sul FNX-IR e sul codice generato).
+== 4g16
+NT ricostruito 517334; parole toccate 106999
+  fino a  1 bit: 55014 parole (51.4%)
+  fino a  8 bit: 23783 parole (22.2%)
+  fino a 16 bit: 7028 parole (6.6%)
+  fino a 32 bit: 15571 parole (14.6%)
+  fino a 64 bit: 5603 parole (5.2%)
+byte per corsia toccati a ogni ciclo: ora 0.86 MB, con parole strette 0.20 MB (23%); con 16 corsie: ora 13.7 MB, strette 3.2 MB
+== 8g16
+NT ricostruito 1021569; parole toccate 210581
+  fino a  1 bit: 109778 parole (52.1%)
+  fino a  8 bit: 46761 parole (22.2%)
+  fino a 16 bit: 12063 parole (5.7%)
+  fino a 32 bit: 30891 parole (14.7%)
+  fino a 64 bit: 11088 parole (5.3%)
+byte per corsia toccati a ogni ciclo: ora 1.68 MB, con parole strette 0.39 MB (23%); con 16 corsie: ora 27.0 MB, strette 6.3 MB
+== 16g16
+NT ricostruito 2032069; parole toccate 423399
+  fino a  1 bit: 219014 parole (51.7%)
+  fino a  8 bit: 92808 parole (21.9%)
+  fino a 16 bit: 27701 parole (6.5%)
+  fino a 32 bit: 61543 parole (14.5%)
+  fino a 64 bit: 22333 parole (5.3%)
+byte per corsia toccati a ogni ciclo: ora 3.39 MB, con parole strette 0.79 MB (23%); con 16 corsie: ora 54.2 MB, strette 12.7 MB
