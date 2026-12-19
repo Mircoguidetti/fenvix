@@ -1,6 +1,6 @@
 """Prove dei guasti di prova_corsia.py: errori messi apposta in copie di corsia.v (in /tmp/guasti_corsia); la prova
-deve trovarli tutti (uscita diversa da 0). Con Lf 2 e, per le parti che cambiano con Lf 4, con Lf 4. Ci sono anche due
-guasti di soli tempi (SEND e scritture un ciclo dopo, con i valori giusti). Uso: python guasti_corsia.py"""
+deve trovarli tutti (uscita diversa da 0). Con Lf 2 e, per le parti che cambiano con Lf 4, con Lf 4. Ci sono anche guasti
+di soli tempi (SEND un ciclo dopo, con i valori giusti). Uso: python guasti_corsia.py"""
 import os
 import subprocess
 import sys

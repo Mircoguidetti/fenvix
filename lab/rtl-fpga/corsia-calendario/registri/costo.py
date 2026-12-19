@@ -13,9 +13,10 @@ I due numeri (800 / 960) sono quelli di N4. LUT della corsia = LUT1-6 + INV + 8 
 RAM64M8 e un RAM32M16 occupano gli 8 LUT di una SLICEM) + SRL16E (un LUT), dalle statistiche di Yosys (`risultati/sintesi-*.stat`).
 Fuori dal Verilog, STIMATO:
   - 8 memorie di programma: 1 URAM288 (4K × 72) per posto = 8 URAM (PIANO passo 3);
-  - incrocio arrivi: 8 porte, ognuna sceglie fra n core che mandano un campo da 26 bit (valido, indirizzo 8, dato 17):
-    8 × 26 × ceil((n - 1) / 3) LUT6 (albero di mux 4:1, un LUT6 per mux 4:1);
-  - incrocio partenze: ogni core che riceve sceglie fra 8 posti e la sua porta del toro: 26 × ceil(8 / 3) LUT6 a core.
+  - incrocio arrivi: 8 porte, ognuna sceglie fra n core che mandano un campo da 25 bit (valido, indirizzo 8 nel banco,
+    dato 16: all'arrivo C = 0): 8 × 25 × ceil((n - 1) / 3) LUT6 (albero di mux 4:1, un LUT6 per mux 4:1);
+  - incrocio partenze: ogni core che riceve sceglie fra 8 posti e la sua porta del toro un campo da 28 bit (valido,
+    rd 11, dato 16): 28 × ceil(8 / 3) LUT6 a core (revisione del giro 2: prima 26 bit per tutti e due).
   piano B (g4_*): due gruppi da 4, cioè due volte le celle della sintesi di un gruppo, stessi incroci (8 porte
     d'arrivo in tutto, 8 posti fra cui scegliere); il SEND fra i due gruppi non è contato (pochi LUT, STIMATO);
   n = core misurati al passo 1 (`porte-*.json`: core_che_mandano, partenze.core_destinazione), e 256 (il massimo di k).
@@ -58,7 +59,7 @@ def core(l, u, r):
 
 
 def incroci(n):
-    return 8 * 26 * math.ceil((n - 1) / 3), n * 26 * math.ceil(8 / 3)
+    return 8 * 25 * math.ceil((n - 1) / 3), n * 28 * math.ceil(8 / 3)
 
 
 def main():

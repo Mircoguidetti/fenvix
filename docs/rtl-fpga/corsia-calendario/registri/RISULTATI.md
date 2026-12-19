@@ -18,7 +18,7 @@ DICHIARATO (venditore).
   piccolo k 64, Rocket grande k 128, Rocket a 6 core k 256 (corsa corta e lunga); VCPL del calendario con i vincoli
   dei banchi (passo 4) su PicoRV32, Rocket piccolo, Rocket grande e Rocket a 6 core (corsa corta e lunga), anche con 2 copie e
   con due gruppi da 4; il Verilog della corsia (`corsia.v`) contro un modello della ISA in Verilator (5 forme, 20
-  programmi a caso ciascuna, ogni uscita con il suo ciclo) e con 9 guasti messi apposta (tutti trovati, anche quelli
+  programmi a caso ciascuna, ogni scrittura e ogni `SEND` con il suo ciclo) e con 9 guasti messi apposta (tutti trovati, anche quelli
   di soli tempi); il calendario vero rigiocato in Verilator su PicoRV32 (Lf 2) e Rocket piccolo (Lf 2 e Lf 4), 0
   differenze, e con il riuso dei registri anticipato oltre il margine la prova lo trova; le celle di Yosys 0.72 per 5
   forme.
@@ -36,10 +36,10 @@ DICHIARATO (venditore).
   Rocket a 6 core (+2%; corsa corta 1.902 contro 1.885, +1%). Contro il compilatore di oggi: 4,11×, 2,49×, 2,18×, 2,12× (senza vincolo 4,25×, 2,48×,
   2,21×, 2,18×).
 - **Il Verilog fa quello che il calendario chiede** (MISURATO): rigiocati in Verilator i calendari veri, 0 differenze
-  su ogni lettura e ogni uscita con il suo ciclo (PicoRV32: 2.774 letture e 1.232 uscite; Rocket piccolo Lf 2: 9.627
+  su ogni lettura, ogni scrittura e ogni `SEND` con il suo ciclo (PicoRV32: 2.774 letture e 1.232 uscite; Rocket piccolo Lf 2: 9.627
   e 4.859; Rocket piccolo Lf 4: 10.427 e 5.212).
 - **Celle** (MISURATO, Yosys): la forma scelta (8 posti, 4 copie, Lf 2) è 28.729 LUT (di cui 6.272 per 784 RAM di
-  LUT), 1.504 FF, 8 DSP, 0 BRAM. Con gli incroci (STIMATO) 54.807 LUT, il 4% dei LUT della VU47P.
+  LUT), 1.504 FF, 8 DSP, 0 BRAM. Con gli incroci (STIMATO) 55.397 LUT, il 4% dei LUT della VU47P.
 - **Costo in core normali** (STIMATO, formula di N4): **0 core**. I core normali oggi sono legati dai BRAM (420/504
   per FPGA) e la corsia non ne usa; LUT, LUTRAM e URAM restano sopra quel tetto anche con gli incroci per 256 core.
 - **Frequenza:** NON verificata. Corsa su AWS approvata da Mirco (§5).
@@ -75,7 +75,7 @@ nella corsa vera; `verifica_banchi` ricontrolla tutto da capo dal calendario fin
 | Rocket piccolo k 64 | 1.656 | 668 | **666** | – | 693 | 70 | 1.015 |
 | Rocket grande k 128 | 1.626 | 737 | **747** | – | 779 | 98 | 1.249 |
 | Rocket a 6 core k 256, corsa lunga | 3.889 | 1.787 | **1.831** | – | 1.840 | 156 | 1.968 |
-| Rocket a 6 core k 256, corsa corta | 3.889 | 1.885 | **1.902** | – | – | 143 | 1.961 |
+| Rocket a 6 core k 256, corsa corta | 3.889 | 1.885 | **1.902** | – | 1.924 | 143 | 1.961 |
 | Rocket a 64 core | | | in corsa | – | in corsa | | |
 
 Con 2 copie il VCPL sale (173) ed è anche ottimista: 50 letture chiederebbero un'istruzione di copia in più, non messa
@@ -104,7 +104,9 @@ a distanza esatta Lf, Lf + 1 e oltre, arrivi alle 8 porte letti al primo ciclo u
 nello stesso ciclo di letture dello stesso banco, scritture dell'host. Nove guasti messi apposta in copie di
 `corsia.v` sono tutti trovati: senza inoltro (Lf 2 e Lf 4), Lf 4 che legge il banco nel ciclo sbagliato, senza
 maschera dei campi, una copia sola, arrivo un ciclo dopo, `SEND` un ciclo dopo (Lf 2 e Lf 4, valori giusti e solo il
-ciclo sbagliato), `SEND` con il riporto.
+ciclo sbagliato), `SEND` con il riporto. Del `SEND` si controllano valore, core di destinazione e ciclo; il registro
+di destinazione (`rd`) non esce da `corsia.v`, perché va con l'incrocio delle partenze, che qui non c'è (§5): non è
+provato qui (revisione del giro 2).
 
 **Prova da capo a fondo (MISURATO, `risultati/da-capo-*.txt`):** `prova_da_capo.py` prende il calendario vincolato del
 piano B 2 di una corsa, assegna i registri per banco con la regola del compilatore e rigioca il programma in
@@ -148,18 +150,19 @@ risorsa che lega i core normali: 64 RAMB18 = 32 BRAM36 = 8 core in meno; la LUTR
 FPGA = minimo fra URAM, BRAM, LUT e LUTRAM come in N4, con il core normale del contratto v2 (banco "Rete 256 in
 LUTRAM", `n4-memoria/BANCO-DIVISO.md` r. 73: 1.085 LUT, 24.576 bit di LUTRAM, 4 BRAM36). Oggi 420/504 core, legati dai
 BRAM. La corsia toglie 8 URAM (memorie di programma: tetto URAM 528/634), i suoi LUT e la sua LUTRAM. Incroci STIMATI
-con alberi di mux da 4 a 1 (un LUT6 ciascuno) su 26 bit: arrivi 8 × 26 × ceil((n − 1)/3), partenze n × 26 × 3; n = 177
-core (il più grande misurato) dà 12.272 + 13.806 LUT, n = 256 dà 17.680 + 19.968.
+con alberi di mux da 4 a 1 (un LUT6 ciascuno): arrivi su 25 bit (valido, indirizzo nel banco 8, dato 16: all'arrivo
+C = 0) 8 × 25 × ceil((n − 1)/3), partenze su 28 bit (valido, `rd` 11, dato 16) n × 28 × 3; n = 177 core (il più
+grande misurato) dà 11.800 + 14.868 LUT, n = 256 dà 17.000 + 21.504.
 
 | Forma | Incroci per | LUT in tutto | Tetto LUT | Tetto LUTRAM | Core per FPGA | Costo |
 |---|---|---|---|---|---|---|
-| 4 copie, Lf 2 | 177 core | 54.807 | 950/1.150 | 1.288/1.549 | 420/504 | **0** |
-| 4 copie, Lf 2 | 256 core | 66.377 | 940/1.140 | 1.288/1.549 | 420/504 | 0 |
-| 4 copie, Lf 4 | 177 core | 52.794 | 952/1.152 | 1.288/1.549 | 420/504 | 0 |
-| 32 copie | 177 core | 117.365 | 893/1.093 | 1.176/1.437 | 420/504 | 0 |
-| due gruppi da 4 | 177 core | 45.652 | 959/1.159 | 1.288/1.549 | 420/504 | 0 |
+| 4 copie, Lf 2 | 177 core | 55.397 | 950/1.150 | 1.288/1.549 | 420/504 | **0** |
+| 4 copie, Lf 2 | 256 core | 67.233 | 939/1.139 | 1.288/1.549 | 420/504 | 0 |
+| 4 copie, Lf 4 | 177 core | 53.384 | 952/1.152 | 1.288/1.549 | 420/504 | 0 |
+| 32 copie | 177 core | 117.955 | 892/1.092 | 1.176/1.437 | 420/504 | 0 |
+| due gruppi da 4 | 177 core | 46.242 | 958/1.158 | 1.288/1.549 | 420/504 | 0 |
 
-Se un giorno i core normali fossero legati dai LUT, la forma scelta varrebbe circa 51 core normali (54.807 / 1.085).
+Se un giorno i core normali fossero legati dai LUT, la forma scelta varrebbe circa 51 core normali (55.397 / 1.085).
 DSP: la corsia ne usa 8 dei 9.024 della VU47P (RIPORTATO, pagina AMD Virtex UltraScale+ HBM), che non legano finché un
 core normale ne usa al più 17.
 
@@ -176,7 +179,7 @@ tetto), tetto di 100 min, macchina che si cancella da sola, Vivado lanciato con 
 l'ingresso da `/dev/null` (`test_locale.sh` mostra che senza, le corse dopo la prima salterebbero); `test_locale.sh`
 passa con un Vivado finto. Costo (STIMATO, `costo_aws.py`): 1,42 € nel caso tipico, al più 1,82 €. Cosa decide la
 frequenza, da vedere con Vivado: con Lf 2 il ciclo t (OR degli 8 indirizzi, LUTRAM, scelta fra 16 banchi, inoltro);
-con Lf 4 la LUTRAM da sola in t e la scelta con l'inoltro in t + 1.
+con Lf 4 l'OR degli indirizzi e la LUTRAM in t, la scelta con l'inoltro in t + 1.
 
 ## 6. Cosa resta
 
@@ -200,3 +203,10 @@ sono guasti di soli tempi); costo con il core da 545 LUT e senza il tetto della 
 contratto e tetto della LUTRAM); numero vecchio nel §5 (MEDIO: tabella rifatta da `costo.txt`); `SEND` con il riporto
 (BASSO); corsa corta del Rocket a 6 core (BASSO: fatta); codifica e riserva dei banchi (BASSI: scritte qui con il
 motivo); Vivado con l'ingresso del ciclo e `timeout` che non lo fermava (senza voto: corretti).
+
+**Giro 2** (commit 7b43e49f, `gstack/giro2.md`). gstack: **PULITO**, 0 critici, 0 alti, 0 medi, 3 BASSI. Revisore
+esterno: **PULITO**, 0 critici, 0 alti, 0 medi, 3 BASSI. Corretti tutti e sei: `rd` dei `SEND` non provato (scritto
+con il motivo, §4); incroci a 25 e 28 bit invece di 26 (§5); piano B sulla corsa corta del Rocket a 6 core (fatto:
+1.924); testo del §5 su Lf 4; commento di `corsia.v`; docstring di `guasti_corsia.py`. La corsa di Vivado usa il
+commit 7b43e49f, pulito per tutti e due: le correzioni non toccano `vivado/` e in `corsia.v` cambiano solo un
+commento.

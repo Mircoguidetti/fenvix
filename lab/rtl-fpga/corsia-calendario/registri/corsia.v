@@ -17,7 +17,7 @@
 //   arrivo a t + Lf + h), con C = 0. Un arrivo scritto alla fine del ciclo X si legge dal banco dal ciclo X+1, senza
 //   inoltro. Host: con host_we scrive in tutte le copie del banco al posto della porta normale (fra due Vcycle).
 //   Lf 2 (e 3): OR degli indirizzi, lettura dei banchi senza clock (LUTRAM), scelta del banco e inoltro nel ciclo t,
-//     operandi in registro alla fine di t; ALU al ciclo t+1; Lf-2 registri dopo l'ALU. Chi legge al ciclo t+Lf
+//     operandi in registro alla fine di t; ALU al ciclo t+1; Lf-1 registri dopo l'ALU. Chi legge al ciclo t+Lf
 //     prende il valore dall'inoltro (ultimo stadio del posto che scrive quel banco); da t+Lf+1 dal banco.
 //   Lf 4 (piano, passo 2: uno stadio in più prima e uno dopo l'ALU): OR degli indirizzi e lettura della LUTRAM nel
 //     ciclo t, uscite dei banchi in registro; scelta del banco e inoltro al ciclo t+1; ALU al ciclo t+2; 2 registri
