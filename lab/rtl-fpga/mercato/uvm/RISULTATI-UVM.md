@@ -8,7 +8,7 @@ Data: 18/12/2026. Macchina: questo contenitore. Costo: 0 €.
   **non compila** con Verilator 5.054, né con UVM 1.2 né con UVM 2020.3.1, senza toccare i suoi file.
   L'impianto della prova funziona: l'esempio UVM pubblico di Antmicro compila e gira con 0 errori UVM e lo scoreboard
   fa 10 confronti uguali (con il risolutore z3 nel PATH, come chiede il suo README; corretto il 19/12: fino ad allora la
-  corsa era senza z3, `randomize()` falliva in silenzio, lo scoreboard non confrontava nulla e la corsa finiva
+  corsa era senza z3, `randomize()` falliva senza errori UVM (solo un avviso di Verilator), lo scoreboard non confrontava nulla e la corsa finiva
   con 141 in 11 lanci su 40 fatti 8 alla volta, 0 su 20 uno dopo l'altro; i conteggi di OpenTitan non cambiano).
 - **Verificato (MISURATO), solo come diagnosi:** correggendo a mano 8 file di OpenTitan in modo equivalente, ci si ferma
   su un limite di Verilator (parametro di tipo ereditato dalla classe base usato in un metodo scritto fuori dalla classe)
@@ -67,7 +67,7 @@ bash esegui.sh  /home/claude/uvmprova     # compila tutto; riassunti in log/
 
 | Prova | UVM | Opzioni | Esito | Riassunto |
 |---|---|---|---|---|
-| controllo: esempio Antmicro | 2020.3.1 | comando del suo README | compila e gira: UVM_ERROR 0, UVM_FATAL 0, 10 confronti uguali dello scoreboard (con z3, 19/12) | `log/obj_ex_run.txt` |
+| controllo: esempio Antmicro | 2020.3.1 | comando del suo README | compila e gira: UVM_ERROR 0, UVM_FATAL 0, 10 confronti dello scoreboard, 0 diversi (con z3, 19/12) | `log/obj_ex_run.txt` |
 | OpenTitan UART così com'è | 2020.3.1 | nessuna | 29 errori | `log/obj_core.txt` |
 | OpenTitan UART così com'è | 1.2 | nessuna | 26 errori | `log/obj_12a.txt` |
 | OpenTitan UART così com'è | 1.2 | `-UVERILATOR` | **3 errori di sintassi** | `log/obj_12b.txt` |

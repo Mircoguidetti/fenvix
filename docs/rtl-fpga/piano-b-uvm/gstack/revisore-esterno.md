@@ -130,3 +130,24 @@ Prove del 19/12 (MISURATO): corsa vera `bash esegui.sh /home/claude/uvmprova` us
 UVM_ERROR 0 e 10 confronti uguali, `obj_core`/`obj_12a`/`obj_12b`/`obj_v1` uguali a quelli salvati tolti percorso e
 secondi; con un `verilator` finto: a-capo, `LOG=-` e `dp:x` escono con 2, uso normale 6 chiamate e uscita 0; una
 cartella con il solo `git init` non risulta pronta.
+
+## Giro 9, rilettura (19/12/2026, commit 67c75ca)
+
+Revisore esterno: **PULITO** (0/0/1/1). Rifatta la corsa vera (uscita 0, 29/26/3, 10 confronti, 5 riassunti uguali),
+40+40 lanci dell'esempio con e senza z3, uscita 2 se z3 manca, controlli `-ef` e `:`, ripresa di `prepara.sh`.
+- M1 "confronti uguali" contava le righe "are the same", che lo scoreboard di Antmicro stampa anche dopo un confronto
+  fallito (prova: confronto rotto a mano, `UVM_ERROR : 10` e "10 uguali"). Corretto: il riassunto scrive "confronti
+  dello scoreboard: N, diversi: D" (oggi 10 e 0).
+- B1 "randomize() falliva in silenzio": Verilator stampa un avviso ("SAT solver"). Corretto in `esegui.sh` e
+  RISULTATI-UVM: "senza errori UVM (solo un avviso di Verilator)".
+
+gstack (`18-review-giro9.md`): **PULITO** 0/0/0/1 (skill INCOMPLETE per lo stesso motivo del giro 8).
+- R1 `prepara.sh` cancellava con `rm -rf` anche una cartella con uno dei 5 nomi che non era uno scaricamento, o un
+  checkout di un altro utente che git rifiuta. Corretto: cancella solo una cartella che git legge e che non ha HEAD;
+  negli altri casi esce con 2 senza toccare nulla.
+- Note: messaggio "non trovata" anche quando la cartella c'è ma non si può usare (corretto: "non trovata o non
+  utilizzabile"); 141 senza z3 anche in sequenza, di rado (1 su 60 per il revisore esterno).
+
+Prove del 19/12 (MISURATO): corsa vera uscita 0, riassunto "confronti dello scoreboard: 10, diversi: 0"; `prepara.sh`
+con `ex` senza `.git` e un file dentro esce con 2 e il file resta; con `ot` dopo il solo `git init` riscarica e arriva a
+`77efd231` con `uart_abs.f` di 268 righe (uscita 0).

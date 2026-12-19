@@ -5,7 +5,7 @@
 # Ogni riga: cartella di uscita, libreria UVM, opzioni. I riassunti degli errori vanno in $LOG/<nome>.txt (di solito log/).
 set -u; unset CDPATH   # CDPATH cambierebbe i cd relativi qui sotto
 [ -n "${1:-}" ] || { echo "manca la cartella di lavoro (uso: bash esegui.sh /cartella)"; exit 2; }
-W=$(cd -- "$1" 2>/dev/null && pwd) && [ "$W" -ef "$1" ] || { echo "cartella di lavoro $1 non trovata"; exit 2; }
+W=$(cd -- "$1" 2>/dev/null && pwd) && [ "$W" -ef "$1" ] || { echo "cartella di lavoro $1 non trovata o non utilizzabile"; exit 2; }
 case "$W" in *[!A-Za-z0-9/._+-]*) echo "la cartella di lavoro può contenere solo lettere, cifre e / . _ + -: $W"; exit 2;; esac
 QUI=$(cd "$(dirname "$0")" && pwd); LOG=${LOG:-$QUI/log}
 L0=$LOG; mkdir -p -- "$LOG" 2>/dev/null && LOG=$(cd -- "$LOG" && pwd) && [ "$LOG" -ef "$L0" ] || { echo "cartella LOG non utilizzabile: $L0"; exit 2; }
@@ -32,10 +32,12 @@ rm -rf obj_ex   # così il passo dopo non fa girare un eseguibile vecchio se la 
   $W/uvmcore/src/uvm_pkg.sv $(pwd)/sig_pkg.sv $(pwd)/tb.sv --Mdir ../obj_ex > ../obj_ex.log 2>&1; \
   echo "uscita $? secondi $(( $(date +%s) - T0 ))" >> ../obj_ex.log )
 # randomize() dell'esempio chiede il risolutore z3 nel PATH (README di Antmicro: apt install ... z3); installa.sh lo mette
-# in venv/bin. Senza z3 randomize() fallisce in silenzio e lo scoreboard non confronta nulla (trovato al giro 8, 19/12).
+# in venv/bin. Senza z3 randomize() fallisce senza errori UVM (solo un avviso di Verilator, "SAT solver") e lo
+# scoreboard non confronta nulla (trovato al giro 8, 19/12).
 PATH=/home/claude/strumenti/venv/bin:$PATH ./obj_ex/Vtbench_top +UVM_TESTNAME=sig_model_test > obj_ex_run.log 2>&1; echo "uscita $?" >> obj_ex_run.log
 { grep -E 'UVM_(ERROR|FATAL) *:|SAT solver|execvp|uscita' obj_ex_run.log
-  echo "confronti uguali dello scoreboard: $(grep -c 'are the same' obj_ex_run.log)"; } > "$LOG/obj_ex_run.txt"
+  # lo scoreboard stampa "are the same" anche dopo un confronto fallito ("are different"): si contano tutti e due
+  D=$(grep -c 'are different' obj_ex_run.log); echo "confronti dello scoreboard: $(grep -c 'are the same' obj_ex_run.log), diversi: $D"; } > "$LOG/obj_ex_run.txt"
 # 1) banco UART di OpenTitan così com'è
 bash prova1.sh $W/uvmcore obj_core;            riassunto obj_core
 bash prova1.sh $W/uvm12   obj_12a;             riassunto obj_12a

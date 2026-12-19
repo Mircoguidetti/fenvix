@@ -13,8 +13,12 @@ cd "$W"
 prendi() { # cartella url commit [percorsi sparsi...]
   local d=$1 u=$2 c=$3; shift 3
   # già pronta solo se il checkout è finito (HEAD esiste); uno scaricamento interrotto si rifà da capo
-  [ -d "$d/.git" ] && git -C "$d" rev-parse -q --verify HEAD >/dev/null && return 0
-  rm -rf -- "$d"
+  # si cancella solo uno scaricamento interrotto (git lo legge ma senza HEAD); qualsiasi altra cosa non si tocca
+  if [ -d "$d/.git" ]; then
+    git -C "$d" rev-parse -q --verify HEAD >/dev/null && return 0
+    git -C "$d" rev-parse --git-dir >/dev/null || { echo "git non legge $d: non lo tocco"; exit 2; }
+    rm -rf -- "$d"
+  elif [ -e "$d" ]; then echo "$d esiste e non è uno scaricamento: non lo tocco"; exit 2; fi
   git init -q "$d"; git -C "$d" remote add origin "$u"
   if [ $# -gt 0 ]; then git -C "$d" sparse-checkout set "$@"; fi
   git -C "$d" fetch -q --depth 1 --filter=blob:none origin "$c"
