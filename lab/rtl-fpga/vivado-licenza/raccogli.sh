@@ -6,7 +6,7 @@
 # è finita: non la tocca e dice di rilanciarlo, tranne in due casi in cui la termina comunque: nessun FNX|INIZIO dopo
 # 20 min dall'accensione (lo user-data non è partito, quindi non c'è il tetto sulla macchina) o accesa da 115 min.
 set -uo pipefail
-export AWS_DEFAULT_REGION=us-east-1 AWS_PAGER=""
+export AWS_DEFAULT_REGION=us-east-1 AWS_REGION=us-east-1 AWS_PAGER=""   # CloudShell imposta AWS_REGION, che vince su AWS_DEFAULT_REGION
 ETI=fnx-prova; VAL=vivado-licenza
 # cartella e macchina dell'ultimo lancia.sh che ha acceso una macchina (istanza.txt)
 F=$(ls -t $HOME/fnx-vivado-*/istanza.txt 2>/dev/null | head -1)
@@ -40,7 +40,8 @@ for ID in $IDS; do
     echo "== NON ANCORA FINITA: rilancia raccogli.sh fra 10 min. Righe arrivate finora:"
     grep -a 'FNX|' $W/console-$ID.txt 2>/dev/null | sed 's/^.*FNX|/FNX|/' | cut -c1-300 | tail -20; continue
   fi
-  if [ "$S" = sconosciuto ]; then echo "== STATO NON LETTO (errore di AWS): non tocco niente, rilancia raccogli.sh fra qualche minuto"; continue; fi
+  if [ "$S" = sconosciuto ]; then echo "== STATO NON LETTO (errore di AWS, o macchina cancellata da tempo): non tocco niente, rilancia raccogli.sh fra qualche minuto"
+    echo "== righe FNX salvate finora:"; grep -a 'FNX|' $W/console-$ID.txt 2>/dev/null | sed 's/^.*FNX|/FNX|/' | cut -c1-300 | head -150; continue; fi
   aws ec2 describe-instances --instance-ids $ID --query 'Reservations[0].Instances[0].[InstanceType,LaunchTime]' --output text
   if [ "$S" != terminated ]; then
     echo "== termino $ID"; aws ec2 terminate-instances --instance-ids $ID --query 'TerminatingInstances[0].CurrentState.Name' --output text

@@ -9,6 +9,7 @@ printf '#!/bin/sh\nexit 0\n' > $T/bin/sleep; chmod +x $T/bin/sleep
 cat > $T/bin/aws <<EOS
 #!/bin/bash
 echo "\$*" >> $T/chiamate.log
+[ "\${AWS_REGION:-}" = us-east-1 ] || { echo "aws finto: regione \${AWS_REGION:-vuota}" >&2; exit 1; }
 case "\$*" in
   *get-caller-identity*) echo 123456789012;;
   *describe-images*VolumeSize*) cat $T/gb 2>/dev/null || echo 120;;
@@ -32,7 +33,7 @@ case "\$*" in
 esac
 EOS
 chmod +x $T/bin/aws
-corri() { HOME=$T/home PATH=$T/bin:$PATH FNX_SHA=locale FNX_LOCALE=$RADICE "$@"; }
+corri() { AWS_REGION=eu-south-1 HOME=$T/home PATH=$T/bin:$PATH FNX_SHA=locale FNX_LOCALE=$RADICE "$@"; }
 controlla() { grep -qF -- "$2" <<<"$1" || { echo "MANCA ($3): $2"; ok=0; }; }
 # caso 1: abbonamento mancante -> si ferma prima di accendere
 touch $T/senza_abbonamento; O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "manca l'abbonamento Marketplace" abbonamento
@@ -91,7 +92,7 @@ O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "NON ANCORA FINITA" senza-
 grep -q terminate-instances $T/chiamate.log && { echo "ERRATO (senza-lancio): terminata"; ok=0; }
 # caso 10e: stato non letto (errore di AWS) con prova in corso -> non termina
 echo running > $T/stato; touch $T/stato_errore; date -u +%Y-%m-%dT%H:%M:%SZ > $T/lancio; printf 'FNX|INIZIO|x\n' > $T/console; : > $T/chiamate.log
-O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "STATO NON LETTO" stato-errore
+O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "STATO NON LETTO" stato-errore; controlla "$O" "FNX|INIZIO|x" stato-errore
 grep -q terminate-instances $T/chiamate.log && { echo "ERRATO (stato-errore): terminata"; ok=0; }; rm -f $T/stato_errore
 # caso 11: raccogli con prova partita, non finita, accesa da 120 min -> termina comunque
 echo running > $T/stato; date -u -d '-120 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio; printf 'FNX|INIZIO|x\n' > $T/console; : > $T/chiamate.log
