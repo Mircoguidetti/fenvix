@@ -288,12 +288,15 @@ def genera(f, d, cartella, pezzo):
             for en, ind, dato in md['scritture']:
                 alti = ' | '.join(f'{g.p(ind, k)}[l]' for k in range(1, npar(f.larghezze[ind])))
                 cond = f'{g.p(en)}[l] && a < {md["profondita"]}ULL' + (f' && ({alti}) == 0' if alti else '')
-                out.append(f'        for (int l = 0; l < B; ++l) {{ uint64_t a = {g.p(ind)}[l]; if ({cond}) {{')
+                blocco = [f'        for (int l = 0; l < B; ++l) {{ uint64_t a = {g.p(ind)}[l]; if ({cond}) {{']
                 for k in range(nwm):
-                    out.append(f'            M{mid}[(a * {nwm} + {k}) * NC + base + l] = {g.p(dato, k)}[l];')
-                out.append('        } }')
-        out = [G3._bc(x) for x in out]
-        return [mem_tile(x) for x in out] if modo == 'tile' else out
+                    blocco.append(f'            M{mid}[(a * {nwm} + {k}) * NC + base + l] = {g.p(dato, k)}[l];')
+                blocco.append('        } }')
+                blocco = [G3._bc(x) for x in blocco]
+                if modo == 'tile':
+                    blocco = [mem_tile(x) for x in blocco]
+                out.append('\n'.join(blocco))   # una scrittura intera per elemento: il fronte si spezza solo fra scritture
+        return out
 
     def copia_r(regs, modo):
         g.modo = modo

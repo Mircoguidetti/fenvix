@@ -50,6 +50,8 @@ class Divisione:
                 self.mem_dove[mid] = (t, len(per[t]['mems']))
                 per[t]['mems'].append(mid)
         self.nt = len(per)
+        if self.nt < 1:
+            raise SystemExit(f'nessun tile trovato con l\'espressione {espressione!r}')
         if sorted(per) != list(range(self.nt)):
             raise SystemExit(f'tile non numerati da 0: {sorted(per)}')
         self.tile = [per[t] for t in range(self.nt)]
@@ -101,9 +103,7 @@ class Divisione:
             for t in range(1, self.nt):
                 fb = firma(f.nodi[self.tile[t]['nodi'][k]], t)
                 if fa != fb:
-                    diff.append((t, 'nodo', k, fa, fb))
-                    if len(diff) > 20:
-                        return diff
+                    diff.append((t, 'nodo', k, fa, fb))   # nessun tetto: si controllano sempre tutti i nodi, registri e memorie
         for k in range(len(t0['regs'])):
             a = f.regs[t0['regs'][k]]
             for t in range(1, self.nt):

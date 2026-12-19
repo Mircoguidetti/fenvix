@@ -29,7 +29,7 @@ Obiettivo: codice per ciclo intorno a 5 MB e lotti di nuovo sopra Verilator a 16
    regioni di tile tutte uguali: [porte d'ingresso del tile][registri del tile][nodi del tile], nello stesso ordine per
    ogni tile. Il valore k del tile t sta in `base_t + rel_k`. Una "porta d'ingresso" è un valore di fuori (nodo,
    registro, ingresso o costante diversa fra tile) letto dal tile: per ogni tile si copia nella sua porta prima di
-   calcolare il tile. Le costanti uguali in tutti i tile si scrivono nel codice come oggi.
+   calcolare il tile. Le costanti uguali in tutti i tile si scrivono nel codice come oggi (nota dopo il codice: nel generatore passano anche loro da una porta, vedi `RISULTATO-tile-condiviso.md` §2).
 2. **Ordine di calcolo.** Turni: fuori 0, tile 1, fuori 2, tile 3, ... Ogni nodo va nel primo turno dopo i suoi
    argomenti; per i tile si prende il turno più alto fra le 16 copie dello stesso nodo (così il codice è uno solo).
    Si ripete finché nessun turno cambia. Dentro un turno: ordine del file (che è topologico).
