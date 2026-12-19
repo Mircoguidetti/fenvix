@@ -1,0 +1,6 @@
+# 4 tile Rocket + 4 Gemmini 16x16 (accanto gira l'interprete su un altro core): 5 corse alternate, taskset -c 2; Verilator 5000 cicli (+8 di reset), lotti 1000 cicli (+11) con 16 corsie. MISURATO 19/12/2026.
+corsa 1 verilator 2603 lotti_b8 4764 rapporto_b8 1.830
+corsa 2 verilator 2726 lotti_b8 4788 rapporto_b8 1.756
+corsa 3 verilator 2527 lotti_b8 4837 rapporto_b8 1.914
+corsa 4 verilator 2617 lotti_b8 4868 rapporto_b8 1.860
+corsa 5 verilator 2634 lotti_b8 4846 rapporto_b8 1.840

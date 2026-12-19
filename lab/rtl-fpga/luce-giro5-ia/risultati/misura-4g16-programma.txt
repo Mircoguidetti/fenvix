@@ -1,0 +1,6 @@
+# 4 tile: programma intero, stessi cicli: 5 corse alternate, taskset -c 2; Verilator 14000 cicli (+8 di reset), lotti 14000 cicli (+11) con 16 corsie. MISURATO 19/12/2026.
+corsa 1 verilator 2776 lotti_b8 4874 rapporto_b8 1.756
+corsa 2 verilator 2867 lotti_b8 4913 rapporto_b8 1.714
+corsa 3 verilator 2641 lotti_b8 4851 rapporto_b8 1.837
+corsa 4 verilator 2792 lotti_b8 4871 rapporto_b8 1.745
+corsa 5 verilator 2630 lotti_b8 4856 rapporto_b8 1.846

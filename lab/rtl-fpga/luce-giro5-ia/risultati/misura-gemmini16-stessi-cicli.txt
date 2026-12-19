@@ -1,0 +1,6 @@
+# Gemmini 16x16 (controllo), stessi cicli: 5 corse alternate, taskset -c 2; Verilator 20000 cicli (+8 di reset), lotti 20000 cicli (+11) con 16 corsie. MISURATO 19/12/2026.
+corsa 1 verilator 44199 lotti_b8 19874 rapporto_b8 0.450
+corsa 2 verilator 47824 lotti_b8 19959 rapporto_b8 0.417
+corsa 3 verilator 49325 lotti_b8 19881 rapporto_b8 0.403
+corsa 4 verilator 48307 lotti_b8 19897 rapporto_b8 0.412
+corsa 5 verilator 50935 lotti_b8 19982 rapporto_b8 0.392

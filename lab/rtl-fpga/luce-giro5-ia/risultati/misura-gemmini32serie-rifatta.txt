@@ -1,0 +1,6 @@
+# Gemmini 32x32 di serie, giro 2 di revisione: rifatta a macchina ferma (carico 0,4): 5 corse alternate, taskset -c 2; Verilator 20000 cicli (+8 di reset), lotti 20000 cicli (+11) con 16 corsie. MISURATO 19/12/2026.
+corsa 1 verilator 8609 lotti_b8 9336 rapporto_b8 1.084
+corsa 2 verilator 10153 lotti_b8 9427 rapporto_b8 0.928
+corsa 3 verilator 11376 lotti_b8 9628 rapporto_b8 0.846
+corsa 4 verilator 10465 lotti_b8 9661 rapporto_b8 0.923
+corsa 5 verilator 10885 lotti_b8 9616 rapporto_b8 0.883

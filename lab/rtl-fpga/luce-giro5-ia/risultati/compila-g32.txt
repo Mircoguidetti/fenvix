@@ -1,0 +1,11 @@
+# g32: tempi dei passi (tempo.py) e dimensioni (size). MISURATO 19/12/2026, con altre corse sulla macchina (indicativo).
+converti: 36 s reali, 48 s di CPU, 593592 KB massimi, uscita 0
+genera_lotti: 4 s reali, 4 s di CPU, 248692 KB massimi, uscita 0
+g++ lotti B=8: 141 s reali, 211 s di CPU, 749852 KB massimi, uscita 0
+firtool: 20 s reali, 39 s di CPU, 580960 KB massimi, uscita 0
+verilator: 19 s reali, 19 s di CPU, 576460 KB massimi, uscita 0
+g++ verilator: 207 s reali, 400 s di CPU, 568344 KB massimi, uscita 0
+# size (testo, dati, bss) dei due eseguibili
+   text	   data	    bss	    dec	    hex	filename
+2873384	   3944	   2728	2880056	 2bf238	/tmp/g5/g32/vl/vl
+5040502	   1344	     16	5041862	 4ceec6	/tmp/g5/g32/lotti/lotti_b8

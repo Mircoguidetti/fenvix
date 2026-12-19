@@ -1,0 +1,4 @@
+# Gemmini 32x32 largeChipConfig: tempo da fuori del processo intero, taskset -c 2, 15000 cicli. MISURATO 19/12/2026.
+corsa 1 verilator 27705 lotti_b8 11052 rapporto_b8 0.399
+corsa 2 verilator 30957 lotti_b8 11099 rapporto_b8 0.359
+corsa 3 verilator 30365 lotti_b8 11218 rapporto_b8 0.369

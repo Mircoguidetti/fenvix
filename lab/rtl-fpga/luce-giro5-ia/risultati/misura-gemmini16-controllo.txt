@@ -1,0 +1,6 @@
+# Gemmini 16x16 + Rocket (controllo, rifatto): 5 corse alternate, taskset -c 2; Verilator 20000 cicli (+8 di reset), lotti 3000 cicli (+11) con 16 corsie. MISURATO 19/12/2026.
+corsa 1 verilator 46557 lotti_b8 19207 rapporto_b8 0.413
+corsa 2 verilator 46006 lotti_b8 19478 rapporto_b8 0.423
+corsa 3 verilator 47010 lotti_b8 19674 rapporto_b8 0.419
+corsa 4 verilator 50477 lotti_b8 18956 rapporto_b8 0.376
+corsa 5 verilator 46264 lotti_b8 19506 rapporto_b8 0.422

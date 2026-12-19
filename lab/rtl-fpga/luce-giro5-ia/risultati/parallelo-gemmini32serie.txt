@@ -1,0 +1,4 @@
+# 4 copie insieme (taskset un core ciascuna). MISURATO 19/12/2026. 4 core, Intel(R) Xeon(R) Processor @ 2.10GHz
+corsa 1 verilator_totale 42883 lotti_b8_totale 38341 rapporto 0.894
+corsa 2 verilator_totale 40112 lotti_b8_totale 38076 rapporto 0.949
+corsa 3 verilator_totale 39453 lotti_b8_totale 37955 rapporto 0.962

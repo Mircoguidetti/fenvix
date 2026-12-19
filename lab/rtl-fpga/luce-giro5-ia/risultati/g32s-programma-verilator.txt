@@ -1,0 +1,1 @@
+finito entro il ciclo 48500 (controllo ogni 500); valore 0xf38a0994, atteso 0xf38a0994; hart con lo stesso valore - su 1; mcycle 47982; GIUSTO
