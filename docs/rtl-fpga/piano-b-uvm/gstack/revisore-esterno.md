@@ -295,7 +295,8 @@ del .py; nuova prova `ricontrollo/prova_confronta_github.py`, 400 coppie di file
 ## Seconda passata, giro 8 (19/12/2026, `git diff 8c52fb6 404ab2a`)
 
 Revisore esterno: **PULITO** (0/0/0/3). gstack `review` full (`31-review-seconda-passata-giro8.md`): **PULITO** 0/0/0/5
-(INCOMPLETE come prima). Uscite vere e prova rifatte uguali; altri casi a caso con mawk e nawk (il 31 ne conta 10.300): 0 diversi.
+(INCOMPLETE come prima). Uscite vere e prova rifatte uguali; altri casi a caso: 0 diversi (il 31 ne conta 10.300, ma "nawk" qui è un
+collegamento a mawk: sono 5.800 casi diversi, con un awk solo).
 Bassi, tutti fuori dai dati veri o nel testo. Corretti: lo stesso file passato due volte (l'awk lo leggeva come un file
 solo); l'awk ora stampa anche le chiavi (vecchie, nuove, in comune) e la prova le confronta; la prova usa org e parola a
 caso, totali "00", "03", "+3" e lo stesso file due volte (il mutante "chiave = solo azienda" ora dà 320 diversi su 400);
@@ -307,7 +308,19 @@ file con spazi, totali oltre 2^53 (nei 4 CSV veri non ci sono: sempre 5 campi, 0
 ## Seconda passata, giro 9 (19/12/2026, `git diff 404ab2a e62fd4b`)
 
 Revisore esterno: **PULITO** (0/0/0/1). gstack `review` full (`32-review-seconda-passata-giro9.md`): **PULITO** 0/0/0/1
-(INCOMPLETE come prima). Uscite e prova rifatte uguali; 1.500 + 1.500 e 9.000 casi a caso in più (mawk e nawk): 0
-diversi. Unico basso, uguale nei due: l'elenco dei limiti in testa all'awk non bastava (righe vuote, nomi che non sono
+(INCOMPLETE come prima). Uscite e prova rifatte uguali; altri casi a caso, 0 diversi (il 32 ne conta 9.000, ma sono 4.500
+casi rifatti due volte con lo stesso awk: "nawk" qui è mawk, e gawk e busybox non ci sono). Unico basso, uguale nei due: l'elenco dei limiti in testa all'awk non bastava (righe vuote, nomi che non sono
 org/repo:percorso, virgolette che `github_codice.py` scriverebbe con un ";" in un percorso, " (fork)"). Corretto
 l'elenco, e il .py e RICONTROLLO lo richiamano senza dire "file come li scrive github_codice.py". Nessun numero cambia.
+
+## Seconda passata, giro 10 (19/12/2026, `git diff e62fd4b 8a8095c`)
+
+Revisore esterno: 0/0/1/1, che per la regola è **PULITO** (0 critici e 0 alti; il revisore ha scritto "NON PULITO"
+per il medio). gstack `review` full (`33-review-seconda-passata-giro10.md`): **PULITO** 0/0/0/2 (INCOMPLETE come prima).
+Corretti:
+- medio: i registri dei giri 8 e 9 contavano due volte gli stessi casi e un secondo awk che non c'è (`readlink -f
+  /usr/bin/nawk` → `/usr/bin/mawk`); scritto qui sopra;
+- bassi: l'elenco dei limiti continuava a non bastare (righe con meno di 5 campi, BOM, "1_000", cifre non ASCII, la
+  spiegazione delle virgolette). Invece di allungarlo, ora tutti e due i programmi controllano il formato e si fermano
+  con codice 2 se un file non lo rispetta; la prova mette anche righe fuori formato e BOM (51 casi su 400: si fermano
+  tutti e due) e 15 casi fuori formato provati uno per uno; sui 4 CSV veri nessuno si ferma e le uscite sono uguali.

@@ -7,10 +7,28 @@ Stampa: righe lette e chiavi doppie; per le ricerche con risultati in tutti e du
 file diversi; ricerche passate da 0 a >0 e da >0 a 0 (con i primi file); ricerche fallite
 (-1 o vuote) nella vecchia e nella nuova; ricerche fallite in una sola delle due;
 per ogni ricerca con risultati in tutti e due, se l'insieme dei repo dei primi 10 file è cambiato.
-Limiti: quelli scritti in testa a confronta_github.awk (nei 4 CSV veri tutti rispettati); il totale si confronta
-come numero."""
-import csv, sys
+Formato richiesto: quello scritto in testa a confronta_github.awk, controllato qui da formato(); fuori formato il
+programma si ferma con codice 2. Il totale si confronta come numero."""
+import csv, re, sys
+ELEMENTO = re.compile(r'[^ /:|;"]+/[^ /:|;"]+:[^ |;"]+')
+def formato(p):
+    with open(p, newline='', encoding='utf-8') as h:
+        righe = h.read().split('\n')
+    if righe and righe[-1] == '': righe.pop()
+    for i, x in enumerate(righe, 1):
+        def ferma(msg): print(f'{p} riga {i}: {msg}', file=sys.stderr); sys.exit(2)
+        if i == 1:
+            if x != 'azienda;org;parola;risultati;file': ferma('intestazione diversa')
+            continue
+        c = x.split(';')
+        if len(c) != 5: ferma('non ha 5 campi')
+        if '"' in x or '\r' in x: ferma('virgolette o \\r')
+        if not re.fullmatch(r'(-1|[0-9]*)', c[3], re.ASCII) or len(c[3]) > 15: ferma('risultati non valido: ' + c[3])
+        if c[4] != '':
+            for t in c[4].split(' | '):
+                if not ELEMENTO.fullmatch(t): ferma('file non valido: ' + t)
 def leggi(p):
+    formato(p)
     d, righe, doppie = {}, 0, []
     for r in csv.DictReader(open(p), delimiter=';'):
         righe += 1

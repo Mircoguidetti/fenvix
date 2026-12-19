@@ -135,8 +135,9 @@ non sono stati sovrascritti, perché i totali nuovi non servono a nessun conto. 
 ricerche fallite in ciascun file e in uno solo (0), passaggi da 0 a più di 0 e al contrario (0) e, per le ricerche con
 risultati in tutti e due, totali cambiati, repo dei primi 10 cambiati e file cambiati nello stesso repo, con le stesse
 definizioni: su 400 coppie di file finti a caso (`ricontrollo/prova_confronta_github.py`, uscita
-`uscita_prova_confronta_github.txt`) danno gli stessi numeri. I limiti (per esempio niente
-virgolette e niente repo fork) sono scritti in testa all'awk; nei 4 CSV veri sono tutti rispettati.
+`uscita_prova_confronta_github.txt`) danno gli stessi numeri. Il formato dei file è scritto
+in testa all'awk e controllato da tutti e due i programmi, che si fermano se un file non lo rispetta (la prova mette
+anche righe fuori formato: in quei casi si fermano tutti e due); i 4 CSV veri lo rispettano.
 **Nessuna ricerca è passata da 0 a più di 0 o al contrario, e per ogni ricerca con risultati i repo dei primi 10 file
 sono gli stessi.** Cambiano i totali di 7 ricerche su organizzazioni grandi (5 + 2; per esempio Tenstorrent, "verilator"
 da 2.068 a 2.156 file) e, in 2 ricerche, un file fra i primi 10, sempre in un repo che c'era già (Tenstorrent "verilator",

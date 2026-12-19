@@ -3,11 +3,12 @@
 # vecchio e il nuovo: righe lette e chiavi doppie; chiavi solo da una parte; ricerche fallite (-1 o vuoto) in ciascun
 # file e in uno solo dei due; passaggi da 0 a >0 e da >0 a 0; e, per le ricerche con risultati in tutti e due, totale
 # cambiato (confronto numerico), insieme dei repo dei primi 10 file (parte del campo 5 prima di ":") e insieme dei file.
-# Limiti (fuori da questi i due modi possono dare numeri diversi): colonne azienda;org;parola;risultati;file in
-# quest'ordine; nessuna riga vuota; nessuna virgoletta e nessun \r (calcoli/github_codice.py metterebbe virgolette solo
-# con un ";" in un percorso); ogni file nella forma org/repo:percorso, senza spazi (github_codice.py aggiunge " (fork)"
-# ai repo fork); totali interi sotto 2^53. Nei 4 CSV veri tutti rispettati: sempre 5 campi, 0 righe vuote,
-# 0 virgolette, 0 \r, 0 spazi e 0 "(fork)" nei nomi dei file.
+# Formato richiesto (controllato da tutti e due i programmi, che si fermano con codice 2 e un messaggio se un file non lo
+# rispetta; un file di 0 byte è accettato): prima riga esattamente "azienda;org;parola;risultati;file" (niente BOM);
+# ogni altra riga con 5 campi separati da ";", senza virgolette e senza \r; risultati vuoto, -1 o solo cifre 0-9 (al
+# più 15); campo file vuoto o elementi separati da " | ", ognuno nella forma org/repo:percorso, senza spazi, "|", ";"
+# o virgolette (quindi niente " (fork)"). Dentro questo formato i due modi danno gli stessi numeri (prova:
+# prova_confronta_github.py). I 4 CSV veri lo rispettano (i programmi non si fermano).
 # Uso (da lab/rtl-fpga/mercato): awk -F';' -f ricontrollo/confronta_github.awk VECCHIO.csv NUOVO.csv
 function fallita(x) { return x == "" || x == "-1" }
 # insieme ordinato e senza doppi degli elementi di campo (separati da " | "); se solo_repo, tiene la parte prima di ":"
@@ -18,12 +19,19 @@ function insieme(campo, solo_repo,    n, p, i, j, t, u, q, m2, out) {
   out = ""; for (i = 1; i <= m2; i++) out = out (i > 1 ? " " : "") q[i]
   return out
 }
+function ferma(msg) { printf "%s riga %d: %s\n", FILENAME, FNR, msg > "/dev/stderr"; errore = 1; exit 2 }
+function elemento_ok(t) { return t ~ /^[^ \/:|;"]+\/[^ \/:|;"]+:[^ |;"]+$/ }
 FNR == 1 { f = (f == 0 && FILENAME == ARGV[1]) ? 1 : 2 }   # anche con il vecchio vuoto o lo stesso file due volte
-FNR == 1 { next }                                          # intestazione
+FNR == 1 { if ($0 != "azienda;org;parola;risultati;file") ferma("intestazione diversa"); next }
+{ if (NF != 5) ferma("non ha 5 campi")
+  if ($0 ~ /["\r]/) ferma("virgolette o \\r")
+  if ($4 !~ /^(-1|[0-9]*)$/ || length($4) > 15) ferma("risultati non valido: " $4)
+  if ($5 != "") { ne = split($5, el, / \| /); for (ie = 1; ie <= ne; ie++) if (!elemento_ok(el[ie])) ferma("file non valido: " el[ie]) } }
 { k = $1 ";" $2 ";" $3; r[f]++
   if ((f, k) in tot) d[f]++; else { n[f]++; ord[f, n[f]] = k }
   tot[f, k] = $4; rep[f, k] = insieme($5, 1); fil[f, k] = insieme($5, 0) }
 END {
+  if (errore) exit 2
   printf "righe lette: vecchie %d, nuove %d; chiavi doppie: vecchie %d, nuove %d\n", r[1], r[2], d[1] + 0, d[2] + 0
   for (g = 1; g <= 2; g++) for (i = 1; i <= n[g]; i++) {
     k = ord[g, i]; if (!((3 - g, k) in tot)) solo[g]++; if (fallita(tot[g, k])) fall[g]++ }
