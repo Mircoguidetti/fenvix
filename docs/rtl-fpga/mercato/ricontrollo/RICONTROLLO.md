@@ -85,6 +85,43 @@ stessi numeri.
 - **PlanV (DVCon Europe 2025)**: tab. II, 3 banchi UVM (fatti girare prima in QuestaSim) su Verilator: 1 passa, 1 si
   ferma nella compilazione, 1 nella corsa: come scritto in `MERCATO.md`.
 
+## 3-bis. Seconda passata (19/12 pomeriggio, chiesta da Mirco: "ripassa da capo le parti fatte troppo in fretta")
+
+Le parti rifatte sono quelle che la prima passata aveva lasciato a metà (elenco e motivo in `piano-b-uvm/TEMPO.md`).
+Pagine lette il 19/12 con WebFetch; tutte in `fonti-verificate.csv` (righe "seconda passata").
+- **Prove di emulatore e FPGA del gruppo B (11 aziende), mai rilette prima:** 11 su 11 confermate. Tenstorrent, Enfabrica,
+  Google, Microsoft, AMD, Intel, Axelera e SiFive nominano l'emulazione nella pagina citata; Tachyum e NVIDIA i prototipi
+  FPGA (Tom's Hardware, comunicato Cadence Protium X1). Due riserve: Marvell solo nel titolo ("Principal Emulation
+  Engineer", annuncio chiuso, testo tagliato); l'annuncio di Intel è del gruppo dei PC, non di Habana (l'azienda resta in
+  B: il gruppo conta l'azienda).
+- **R4, Western Digital da A a B.** Nessuno aveva cercato un emulatore per le aziende del gruppo A.
+  Cercato per le 4 fuori dalla Cina (una ricerca o più ciascuna): un annuncio di Western Digital, "Emulation Engineer" (Longmont,
+  scaduto, senza data, https://jobs.smartrecruiters.com/WesternDigital/744000020283287), chiede "Expertise with Cadence,
+  Siemens and/or Synopsys emulators". Con la regola degli annunci (`MERCATO.md` §2) passa in B. Rifatti tutti i conti
+  (§9 di `MERCATO.md` e i programmi di questa cartella; Python, awk e terzo modo uguali): **A 6 (3 fuori dalla Cina),
+  B 12, C1 83**, emulatore nominato da 69 aziende fuori dalla Cina. A+B resta 18: incasso, rapporto C1/(A+B) 5,47 e
+  soglie 27 e 68 non cambiano. Fractile (2 ricerche e un secondo annuncio), Morse Micro (1 ricerca, 2 pagine) e Morphing
+  Machines (1 ricerca, un articolo di Inc42): nessun emulatore né FPGA trovato, restano in A.
+- **R5, una prova del 17/12 sbagliata, senza effetto.** L'annuncio di Tenstorrent usato il 17/12 per "Verilator sì"
+  (utoronto, "Sr Staff Engineer Emulation Validation Lead") non nomina Verilator. Tenstorrent resta con Verilator per le
+  altre due prove confermate (GitHub `tt-oca-harness`, sponsor). L'annuncio di Fractile del 17/12, non riletto prima, nomina
+  "Cocotb ..., Verilator, Icarus Verilog" e UVM: confermato.
+- **C1 senza emulatore né FPGA: 8 su 36 rilette** (campione con seme 19122026: Qualcomm, Niobium, Rambus, ST,
+  proteanTecs, Infineon, Realtek, Arm). 8 su 8 non nominano emulatori nella pagina citata: lo "0" è letto giusto.
+  Arm nomina "hardware prototyping systems" senza dire FPGA; Realtek nomina le FPGA come chip da verificare, non come
+  prototipo. Resta vero che "non nominato" non è "non usato" (Arm ha un emulatore pubblico, §5).
+- **Gruppo D, campione di 15:** cercate anche le 3 lasciate "per tempo" (Mastiska, HyperX Logic, GrAI Matter Labs) e
+  ricercate le 10 senza dati (13 ricerche in più, alcune "extended"). Trovato solo un annuncio di Flex Logix del 2022 (UVM,
+  Questa, Veloce: sarebbe C1, ma è di 4 anni fa). Bilancio: 14 aziende cercate, dati per 2 (Neuchips, Flex Logix), tutte e
+  2 senza Verilator. Il limite resta quello scritto sotto: il campione non dà un tetto.
+- **Comandi di §9 non rifatti la prima volta:** prova slang rifatta con un venv nuovo (pyslang 9.1.0): uscita uguale
+  byte per byte a `guscio-slang/uscita.txt`. Le due ricerche GitHub: vedi sotto (§3-ter).
+
+## 3-ter. Ricerche GitHub rifatte (seconda passata)
+
+In corso il 19/12 dalle 14:58 UTC: `calcoli/github_codice.py` su `dati/github-org.csv` e `dati/github-org-2.csv`, uscita in
+una cartella a parte, confronto con `dati/github-codice*.csv`. Esito scritto qui alla fine.
+
 ## 4. Il gruppo D (la parte che il lavoro veloce non ha fatto)
 
 Il lavoro è stato veloce soprattutto perché il punto 2 si è fermato a 56 annunci e 594 ricerche su GitHub: 156 aziende
