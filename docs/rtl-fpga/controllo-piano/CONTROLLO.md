@@ -162,7 +162,7 @@ risultato dopo; **FUORI** = non nel piano, con il motivo; **MANCA** = dovrebbe e
 | 59 | A 3× le regressioni notturne non si vendono: servono S ≥ 13,6 contro Verilator multithread, S ≥ 41,3 contro Verilator a 1 thread su tutti i core | `studi/prezzi/PREZZI.md` r. 60-66, r. 229-239 | MANCA | il piano usa la regressione come ripiego in tre catene (r. 271, r. 346, r. 419) senza dirlo → nota nelle tre voci (N0) |
 | 60 | Più cicli per ogni scambio (BatchSim) | `verifica-fable/verdetto-fable.md` r. 48 | FUORI | solo se lo scambio misurato supera 15-20 µs: leva di riserva R8 |
 
-In più una decisione del piano stesso non è chiusa: **quando scrivere l'ISA v2 dello scambio sovrapposto** rispetto al
+In più una decisione del piano stesso non è chiusa: **quando scrivere l'ISA v4 dello scambio sovrapposto** (fino al 19/12 "ISA v2": il 2 l'ha preso il banco dei registri diviso, il 3 la regola degli ingressi, `contratti/ISA.md` §9) rispetto al
 core della fase 3 (`PIANO-v4.md` r. 310-318, "decisione di Mirco alla fine della fase 2"). La fase 2 è chiusa il 18/12
 (`RISULTATI-fase2.md` r. 1): la decisione è dovuta adesso (D4).
 
@@ -203,10 +203,10 @@ dopo le 30 sintesi, servono 1-2 sintesi in più (14,50-29 €, stesso prezzo di 
 Piano B: se una porta in più non entra (le URAM sono a due porte e il core le usa già: NON VERIFICATO), un programma di
 "scarico" che l'host carica fra due Vcycle e che manda fuori lo stato con `XSEND`: nessun RTL, 1-2 g nel runtime della
 fase 4, più lento (da misurare in fase 3). Serve una regola nuova nell'ISA, perché oggi il programma si carica una volta
-sola (`contratti/ISA.md` r. 46).
+sola (`contratti/ISA.md` r. 57 della versione 2; era la r. 46 della versione 1).
 
-Con l'ISA v2 (due cicli in volo, stato in doppia copia, r. 282-287) la regola "a motore fermo fra due Vcycle" va
-riscritta: la lettura deve prendere la copia del ciclo giusto. Si stima con l'ISA v2, come gli altri costi che l'ISA
+Con l'ISA v4 (due cicli in volo, stato in doppia copia, r. 282-287) la regola "a motore fermo fra due Vcycle" va
+riscritta: la lettura deve prendere la copia del ciclo giusto. Si stima con l'ISA v4, come gli altri costi che l'ISA
 v2 porta (r. 286-287).
 
 ### N2. Fase 5b: debug a fotografia sul motore vero (5,5-7,5 g, dopo la prova finale della fase 5)
@@ -358,7 +358,7 @@ L'esecuzione selettiva non è nella riserva finché Mirco non decide D1: su D va
 | D1 | Esecuzione selettiva nel piano? | 1,08-1,44× sul disegno a giri (MISURATO); 1,0001 su D, che è il compilatore che abbiamo (`esecuzione-selettiva/RISULTATO.md` r. 114, r. 132, r. 255) | No. Al suo posto lo spento (R2), che lavora con istruzioni fisse |
 | D2 | Misura 0 € di selettiva + spento insieme? | spento 1,095 MISURATO su carichi dalla RAM; selettiva su D 1,0001 | Prima R2 (3 h, 0 €); la misura insieme non serve finché la selettiva su D resta a 1,00 |
 | D3 | Sì alla spesa della fase 3a | 78,46 € stimati, tetto 129,46 € (`PIANO-v4.md` r. 344); N3 non cambia la spesa | Sì: è l'unico dato che manca al numero (margine a 10 µs 1,07-1,26) |
-| D4 | ISA v2 prima o dopo il core della fase 3? | strada 1: ISA v2 prima delle sintesi (+3 g più il cambio del core); strada 2: core v1, poi sintesi in più (r. 310-318). Il core parte solo quando il generatore ha compilato un chip vero con la sua ISA (r. 63): con l'ISA v2 vuol dire almeno 8 g dopo (0,5 + 2,5 + 5, r. 291-293) | Il core parte sull'ISA v1 adesso (regola r. 63 rispettata, nessun ritardo); l'ISA v2 si scrive in parallelo; prima delle 30 sintesi si confrontano il costo del cambio del core e quello delle sintesi in più, e si sceglie con quei due numeri |
+| D4 | ISA v4 prima o dopo il core della fase 3? | strada 1: ISA v4 prima delle sintesi (+3 g più il cambio del core); strada 2: core v1, poi sintesi in più (r. 310-318). Il core parte solo quando il generatore ha compilato un chip vero con la sua ISA (r. 63): con l'ISA v4 vuol dire almeno 8 g dopo (0,5 + 2,5 + 5, r. 291-293) | Il core parte sull'ISA v1 adesso (regola r. 63 rispettata, nessun ritardo); l'ISA v4 si scrive in parallelo; prima delle 30 sintesi si confrontano il costo del cambio del core e quello delle sintesi in più, e si sceglie con quei due numeri |
 | D5 | Programma condiviso fra core (O5) e memoria dati solo in alcuni core (O8)? | da misurare in N4 (0 €) | decidere con i numeri di N4, prima del core della fase 3 |
 | D6 | Sì a N2 (debug sul motore vero, 5b) e a N7 (Lotus sullo stesso design, fase 4), e quale strada per Lotus: (a) i loro design nel nostro motore, (b) lr10 nel loro compilatore? | i file li lasciano a Mirco (memo-debug-v4 r. 6; `CONCORRENTI-16-12.md` r. 18-21); stime e piani B in §2; la (b) non è stimata in memoria e probabilmente chiede ore di r7i | sì a N2 (fino a 8,90 € chiesti con la 5b) e a N7 strada (a), 0 €; la (b) solo se la (a) non si può fare. Se no a N2: si spedisce senza debug sul motore vero e resta la prova sul modello della fase 2 |
 | - | Riga del cliente nuova (S1) | `aziende-ai-revisione/REVISIONE.md` r. 187 | non urgente: serve in fase 6 |

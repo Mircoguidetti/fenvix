@@ -36,7 +36,7 @@ import legalizza  # noqa: E402
 import mgen  # noqa: E402
 import bilancia  # noqa: E402
 
-LAT = 14                     # latenza di ogni istruzione, cicli del core (contratti/isa.csv, ISA.md r. 41)
+LAT = 14                     # latenza di ogni istruzione, cicli del core (contratti/isa.csv, ISA.md r. 52 della v2)
 MHZ = 475                    # clock del core (Manticore)
 L_US = (0, 2, 5, 10, 20, 38)
 MULT = (1, 2, 4)
