@@ -33,8 +33,8 @@ Gli 8 tile, rimisurati subito dopo, restano a 1,70-1,98×.** I lotti restano giu
 La causa più probabile (STIMATO, §4): a 16 tile i lotti fanno girare a ogni ciclo tutti i 45,3 MB del loro codice (8
 tile: 22,8 MB) e toccano 80 MB di stato con 16 corsie (8 tile: 40 MB). Le misure su più corsie dicono che pesano tutti
 e due, ma a 16 tile pesa soprattutto il codice: con lo stesso stato (40 MB) gli 8 tile fanno 2,0× e i 16 tile, con il
-doppio del codice, 1,0×; con lo stesso codice dei 16 tile, dimezzare lo stato porta solo da 0,90 a 1,00 (MISURATO,
-tabella in §4). Verilator a 16 tile ha 29,9 MB di codice. Perché i lotti cambiano tanto da corsa a corsa e Verilator
+doppio del codice, 1,0×; con lo stesso codice dei 16 tile, dimezzare lo stato porta solo da 0,90 a 1,00 (velocità
+MISURATE, lettura STIMATO, tabella in §4). Verilator a 16 tile ha 29,9 MB di codice. Perché i lotti cambiano tanto da corsa a corsa e Verilator
 no: probabilmente le altre macchine virtuali che usano la stessa L3 spostano la soglia da un momento all'altro
 (STIMATO, non misurato: da qui non si vedono le altre macchine).
 
@@ -44,8 +44,8 @@ server con meno L3 per core il calo arriva prima, anche a 8 tile (STIMATO, non m
 **Soluzione (§5): scrivere il codice dei tile uguali una volta sola.** Il 95,71% delle operazioni del chip sta in 16
 copie uguali del tile (108.279 operazioni ciascuna; MISURATO, `risultati/quota-tile-16g16.txt`, con lo script già nel
 repo per la stessa idea, `n4-memoria/quota_ripetuta.py`). Con un solo codice per tutti i tile, il codice per ciclo
-scende da 45,3 a circa 4,7 MB (STIMATO, se il codice è proporzionale alle operazioni). Insieme, in un secondo
-momento, le parole strette (lo stato da 80 a 18 MB). Stima 5 giorni per il codice condiviso, 2,5 per le parole strette (§5).
+scende da 45,3 a circa 4,7-5,3 MB (STIMATO, §5). Insieme, in un secondo
+momento, le parole strette (lo stato da 80 a 18 MB). Stima 5 giorni per il codice condiviso, 3 per le parole strette (§5).
 
 ## 2. Chip e correttezza (MISURATO)
 
@@ -112,7 +112,7 @@ di più: una parola è mezza riga e le parole toccate sono sparse, quindi T tocc
 codice, ultima riga di `risultati/larghezze.txt`): per questo B = 4 non aiuta. Il codice gira tutto a ogni ciclo,
 senza salti, una volta per blocco.
 
-**Quale pesa di più, stato o codice (MISURATO).** Stesso chip con più corsie (cresce solo lo stato, il codice resta
+**Quale pesa di più, stato o codice (velocità MISURATE, lettura STIMATO).** Stesso chip con più corsie (cresce solo lo stato, il codice resta
 uguale), con `misura_corsie.sh`, `misura_corsie_n.sh` e i comandi scritti nei file:
 
 | Chip e corsie | Stato toccato | Codice lotti | Lotti / Verilator | File |
@@ -146,7 +146,14 @@ compilatore FPGA (`docs/rtl-fpga/aziende-ai/ANALISI.md` I1; `docs/rtl-fpga/n4-me
 **Dato (MISURATO, `risultati/quota-tile-16g16.txt`):** delle 1.810.088 operazioni del chip a 16 tile, 1.732.464
 (95,71%) stanno nei 16 tile uguali, 108.279 per tile; fuori (bus, memoria, avvio) 77.624. Con un solo codice per tutti
 i tile il codice per ciclo sarebbe circa 4,29% + 95,71% / 16 = 10,3% di oggi, cioè circa 4,7 MB invece di 45,3
-(STIMATO: suppone il codice proporzionale alle operazioni). Meno codice degli 4 tile di oggi (11,6 MB, 1,8-2,0×).
+(STIMATO: suppone il codice proporzionale alle operazioni). Con i byte per operazione ricavati dalle tre misure di
+`size` 4,75 MB (`analisi/codice_condiviso.py`, `risultati/codice-condiviso.txt`); il revisore esterno del giro 4, con
+un altro conto, 5,3 MB (RIPORTATO). In ogni caso meno codice dei 4 tile di oggi (11,6 MB, 1,8-2,0×).
+
+Controlli già fatti dal revisore esterno del giro 4 (RIPORTATO: suo programma, non nel repo; da rifare nel passo (a)
+del piano A): i 16 tile sono uguali anche nella struttura (operazioni, larghezze, costanti, registri, memorie: 0
+differenze fra il tile 0 e gli altri 15, nessun numero di hart cucito dentro); con l'ordine di calcolo bastano 2 pezzi
+di tile per ciclo (il secondo con 38 nodi per tile), sotto la soglia del controllo a metà strada.
 
 1. **Piano A: codice dei tile scritto una volta.** Una copia del generatore nella mia cartella (quello del giro 4 non
    si tocca): (a) le copie dei tile messe in corrispondenza con la mappa delle istanze e lo stato di ogni tile messo in
@@ -170,8 +177,9 @@ i tile il codice per ciclo sarebbe circa 4,29% + 95,71% / 16 = 10,3% di oggi, ci
    | Parole strette e compatte (solo le parole toccate, una dopo l'altra) | 12,7 MB | 5,6 MB | 18,3 MB |
 
    Rischio: il 35,3% dei nodi non costanti ha un operando in un'altra fascia di byte e chiede una conversione
-   (MISURATO, `analisi/operandi_misti.py`, `risultati/operandi-misti.txt`), quindi il codice può crescere. Stima 2,5
-   giorni (STIMATO: 24 tipi di operazione, `risultati/operazioni-16g16.txt`, per 4 larghezze, più la nuova numerazione).
+   (MISURATO, `analisi/operandi_misti.py`, `risultati/operandi-misti.txt`), quindi il codice può crescere. Stima 3
+   giorni (STIMATO: 1,5 di generatore per 24 tipi di operazione, `risultati/operazioni-16g16.txt`, e 4 larghezze;
+   0,5 di nuova numerazione; 0,5 di confronto con l'interprete; 0,5 di misure).
    Da solo, senza A, non basta: con il codice dei 16 tile dimezzare lo stato ha dato solo da 0,90 a 1,00 (§4).
 3. **Piano C: meno codice in generale** (giro 4 §7 punto 1, già scritto): le ottimizzazioni di Verilator sul FNX-IR
    prima dei lotti. Vale anche per i chip senza tile ripetuti.
@@ -237,4 +245,14 @@ Claude, solo i file e la domanda; Codex non c'è). Solo rilievi provati, con vot
 - BASSI: "44 MB" di codice (ora 45,3 MB di `size`, 44.248 KiB di zona mappata) e il campo giusto per il codice
   (`FilePmdMapped`, rifatto da me); la prova a 32 corsie senza script (ora `misura_corsie_n.sh`, scritto nel file);
   README.
+- Aperti: nessuno.
+
+**Giro 4** (diff `13da8289..e2fdfa71` nel contesto di tutto il lavoro, due revisori nuovi).
+- gstack `review`: **pulito**, 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO.
+- Revisore esterno: **pulito**, 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSI.
+- Confermati: quota dei tile rifatta (95,71%); i due FNX-IR uguali dopo aver tolto i numeri dei nomi generati; tutte le
+  tabelle; `misura_corsie_n.sh` provato; riga B = 4. Il revisore esterno ha in più controllato che i tile sono uguali
+  nella struttura e che bastano 2 pezzi di tile per ciclo (scritto in §5 come RIPORTATO).
+- Corretti: stima del piano B tornata a 3 giorni (gstack); codice condiviso 4,7-5,3 MB con un programma salvato
+  (esterno); "pesa di più" etichettato come lettura STIMATO (esterno).
 - Aperti: nessuno.

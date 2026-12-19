@@ -1,0 +1,3 @@
+# analisi/codice_condiviso.py: stima (minimi quadrati su size dei lotti a 4, 8, 16 tile, operazioni fuori dai tile supposte 77.624 su tutti). STIMATO dal MISURATO, 19/12/2026.
+byte per operazione: dentro i tile 25.0, fuori 26.3; rifatte: 4 tile 11.63 MB (size 11.64), 8 tile 22.85 MB (size 22.83), 16 tile 45.33 MB (size 45.34)
+codice condiviso a 16 tile: 4.75 MB; proporzionale alle operazioni: 4.66 MB
