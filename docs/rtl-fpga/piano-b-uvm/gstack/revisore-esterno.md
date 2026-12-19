@@ -52,3 +52,16 @@ sul 5.054 installato), quindi l'opzione falliva con il Verilator vero. Corretto:
 del `cd`, uscita 2 se la cartella non c'è; `rm -rf obj_ex` prima della compilazione di Antmicro. Provato il 19/12 con un
 `verilator` finto (usato da tutte e 5 le compilazioni) e con il Verilator vero passato per una cartella relativa: stessi
 esiti 29/26/3 e UVM_ERROR 0. Bassi corretti: sonda di G5, convertitore sui chip di U5, totale della 5b.
+
+## Giro 4 (19/12/2026, commit f40c67a)
+
+Revisore esterno: **PULITO** (0/0/0/4). Rifatti gli script con un `verilator` finto e con il vero per cartella relativa
+(29/26/3/33, UVM_ERROR 0, uscita 2 se la cartella manca), margine, costi, slang, P1, conteggi di C1; letta UG973 e la
+guida AWS. Bassi corretti: chiavi AWS anche alla 5b; dipendenze di G5 (sonda) e di P2/P3 (un banco di U5) in §3; N2
+non contato nel totale della 5b (ora detto); U3 e C6 rimandano a N1.
+
+gstack (`08-plan-eng-review-giro4.md`, `09-plan-ceo-review-giro4.md`, `10-review-giro4.md`): **PULITO** 0/0/2/3,
+0/0/2/3, 0/0/1/2. Corretti: la sonda di G5 cambia il contratto (`controlla_porte` la ferma: ora scritto, con versione
+nuova e padrone); `esegui.sh` ripiegava in silenzio se la cartella non conteneva `verilator` (ora esce con 2; provato
+con il prefisso `inst` senza `bin`), `--version 2>&1`, `cd "$W" || exit 2` (provato), commenti con `$LOG`; riga di G5
+in §3.
