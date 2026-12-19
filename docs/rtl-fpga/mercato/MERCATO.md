@@ -55,7 +55,7 @@ Western Digital, T-Head (Alibaba), BOSC (un istituto) e Loongson (`dati/aziende-
 3. **Il gruppo grande (C1, 83 aziende) oggi non può usarci. Dopo la fase 5, per banchi UVM come quello di OpenTitan,
    ci arriva solo con il Piano B della fase 5.** Quel banco non compila su Verilator così com'è (MISURATO, §5). La
    strada principale del piano fa girare il banco del cliente su Verilator così com'è; il Piano B già scritto
-   (`PIANO-v4.md` riga 498) lo fa girare nel simulatore a pagamento del cliente, con le licenze in un servizio cloud NON
+   (`PIANO-v4.md`, fase 5, paragrafo "Piano B (UVM)"; era la riga 498 il 18/12) lo fa girare nel simulatore a pagamento del cliente, con le licenze in un servizio cloud NON
    VERIFICATE. Sulla velocità, con i numeri di GEM (fra GEM, ESSENT e Snyder, la fonte più recente e la meno favorevole a
    noi; BSG PR 797 è più recente e meno favorevole, 39,6, ma è un solo test con un banco scritto per VCS, §4), il conto è a nostro
    favore solo se valgono due condizioni: il chip del cliente scala con i thread di Verilator come lr10, e il
@@ -77,7 +77,8 @@ Western Digital, T-Head (Alibaba), BOSC (un istituto) e Loongson (`dati/aziende-
    il nostro guscio dentro il simulatore a pagamento del cliente** (il guscio è SystemVerilog con DPI-C, che VCS,
    Xcelium e Questa leggono). Oggi il Piano B scatta solo se le prove G0, U0 o U5 falliscono; questa prova dice già che
    per banchi come OpenTitan serve. Così il gruppo C tiene il suo banco UVM e la sua licenza, e noi acceleriamo il chip.
-   Anticiparlo è una decisione di Mirco; le prove a 0 € e quella che costa sono in §7.
+   Anticiparlo è una decisione di Mirco; le prove a 0 € e quella che costa sono in §7. Aggiornamento del 19/12: Mirco
+   l'ha deciso ("Sì, anticiparlo") ed è scritto in `PIANO-v4.md`, fase 5 (voci P0-P3 e U5c).
 
 ## 1. Il censimento allargato (punto 1)
 
@@ -220,7 +221,7 @@ con Verilator così com'è" e U5 prova "2-3 banchi UVM pubblici che girano in Ve
 fra i lavori futuri (RIPORTATO); PlanV (DVCon Europe 2025) ha provato 3 banchi UVM in Verilator: 1 passa, 1 si ferma
 nella compilazione, 1 nella corsa (RIPORTATO,
 [articolo](https://dvcon-proceedings.org/wp-content/uploads/DVConEU_2025_paper_107.pdf)). **Il piano ha già la
-risposta, il Piano B (UVM)** (`PIANO-v4.md` riga 498): "se Verilator non regge i banchi UVM (G0, U0 o U5), la stessa
+risposta, il Piano B (UVM)** (`PIANO-v4.md`, fase 5, paragrafo "Piano B (UVM)"; era la riga 498 il 18/12): "se Verilator non regge i banchi UVM (G0, U0 o U5), la stessa
 strada con il simulatore commerciale del cliente (VCS, Xcelium, Questa)", licenze in un servizio cloud NON VERIFICATE.
 Questa prova dice che per banchi come OpenTitan il Piano B serve: non è un caso raro da tenere di riserva.
 
@@ -353,10 +354,10 @@ RISC-V o IA, senza emulatori comprati) da 1 a 4, con Tachyum. Non è un motivo p
 
 **Soluzione concreta (catena dalla meno cara alla più cara):**
 1. **Anticipare il Piano B della fase 5: guscio dentro il simulatore a pagamento del cliente.** È già scritto
-   (`PIANO-v4.md` riga 498, anche U8 in `../testbench-clienti/STIMA.md`), ma oggi scatta solo se G0, U0 o U5
+   (`PIANO-v4.md`, fase 5, paragrafo "Piano B (UVM)"; era la riga 498 il 18/12, anche U8 in `../testbench-clienti/STIMA.md`), ma oggi scatta solo se G0, U0 o U5
    falliscono. Cosa aggiunge questo lavoro: per un banco come quello di OpenTitan la strada Verilator fallisce già
    (§5). È un banco solo (PlanV ne ha fatto passare 1 su 3), ma i banchi scritti per VCS come quello di OpenTitan non
-   entrano senza il Piano B. Anticiparlo è da decidere con Mirco. Il guscio è un modulo SystemVerilog che parlerà con
+   entrano senza il Piano B. Anticiparlo è da decidere con Mirco (deciso il 19/12, vedi "In breve" punto 4). Il guscio è un modulo SystemVerilog che parlerà con
    il motore via DPI-C (`PIANO-v4.md`, G0-G2: non esiste ancora); DPI-C è nello standard SystemVerilog (IEEE 1800) e lo
    leggono VCS, Xcelium e Questa. Il cliente C tiene il suo banco UVM, il suo simulatore e la sua licenza; noi togliamo
    al simulatore il chip, che è la parte lenta. NON provato: per provarlo serve un simulatore a pagamento (licenza o

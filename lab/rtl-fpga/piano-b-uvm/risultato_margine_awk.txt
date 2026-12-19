@@ -1,0 +1,5 @@
+ore gia' nel piano (margine fase 5): 71-115 h; voci nuove P0+P1+U5c: 3-6 h
+con il Piano B anticipato (margine fase 5) | 74-121 h | 8 h/g: 9.25-15.12 g, resta -1.62..4.25 g | ritmo fase 2: 37.56-61.42 g, resta -47.92..-24.06 g
+rimedio, caso alto, U5 su 2 banchi: tolte 15.00 h; restano 106.00 h = 13.25 g, margine 0.25 g
+rimedio, caso alto, U5 su 3 banchi: tolte 18.33 h; restano 102.67 h = 12.83 g, margine 0.67 g
+fase 5b: cocotb 11-18 h; con P2 (xsim) 15-26 h | 8 h/g: 1.88-3.25 g | ritmo fase 2: 7.61-13.20 g
