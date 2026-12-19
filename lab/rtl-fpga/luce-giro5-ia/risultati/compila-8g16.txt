@@ -1,0 +1,11 @@
+# 8g16: tempi dei passi (tempo.py) e dimensioni (size). MISURATO 19/12/2026, con altre corse sulla macchina (indicativo).
+converti: 93 s reali, 138 s di CPU, 1855776 KB massimi, uscita 0
+genera_lotti: 20 s reali, 20 s di CPU, 1234604 KB massimi, uscita 0
+g++ lotti B=8: 368 s reali, 724 s di CPU, 486616 KB massimi, uscita 0
+firtool: 33 s reali, 81 s di CPU, 1470332 KB massimi, uscita 0
+verilator: 87 s reali, 87 s di CPU, 1884632 KB massimi, uscita 0
+g++ verilator: 1492 s reali, 2948 s di CPU, 4116144 KB massimi, uscita 0
+# size (testo, dati, bss) dei due eseguibili
+   text	   data	    bss	    dec	    hex	filename
+14239398	   3944	   2728	14246070	 d960b6	/tmp/g5/8g16/vl/vl
+22825178	   1344	     16	22826538	15c4e2a	/tmp/g5/8g16/lotti/lotti_b8

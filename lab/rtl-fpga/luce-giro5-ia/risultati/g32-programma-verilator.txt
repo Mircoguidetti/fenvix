@@ -1,0 +1,1 @@
+finito entro il ciclo 48500 (controllo ogni 500); valore 0xf38a0994, atteso 0x6dbde01e, SBAGLIATO; mcycle 47979; registri d'errore di Gemmini non a zero: {}
