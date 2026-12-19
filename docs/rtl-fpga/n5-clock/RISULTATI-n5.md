@@ -26,6 +26,13 @@ Verificato (MISURATO, programmi e risultati in `lab/rtl-fpga/n5-clock/`):
 - Guscio (T10): 25 forme di banco SystemVerilog e 5 forme di banco C++ misurate contro Verilator.
 
 NON verificato:
+- **Rilievo aperto dopo il giro 7 dei revisori del codice (sezione 8): 1 alto, già presente prima di N5.** Il
+  convertitore accetta e il modello sbaglia in silenzio con una variabile scritta con `<=` e poi con `=` nello stesso
+  blocco con fronte (`r <= {r[0], a}; r = r + 1;`: circt-verilog perde il `<=`; 7.510 differenze su 10.000 cicli,
+  rifatto qui). Fino alla correzione è un limite della v1.
+- La forma `always @*` del generatore dei casi Q5 (giro 6) non può mostrare il buco per cui è stata aggiunta
+  (`uw <= wc[0] ^ wc[1]` vale lo stesso nei due modi; revisione gstack giro 7, BASSO): quel buco lo provano solo
+  `e2.v`, `ee1.v`, `ee2.v` e `test_converti2`.
 - Un registro senza valore iniziale, con reset asincrono, che dopo il reset tiene sempre lo stesso valore:
   circt-verilog lo sostituisce con la costante e il modello sbaglia prima del primo reset (dove Verilator dà X). C'era
   già nella v0; scritto come limite nel contratto §4 (revisore esterno del codice, giro 5, BASSO).
@@ -291,3 +298,11 @@ giorni-persona della stima non si confrontano con il tempo di Claude.
   il lavoro si è fermato; Mirco (19/12, scheda: "Sì, correggo e settimo giro") ha chiesto le correzioni e un
   settimo giro. Correzioni: assegnamenti usati come espressione fermati in tutto il design; funzioni e task che
   scrivono una variabile non loro fermati; 4 controesempi, 2 forme del generatore e 2 casi di `test_converti2` nuovi.
+- Giro 7 (dopo il sì di Mirco del 19/12): gstack `review` completo (`gstack/37-review-codice-giro7.md`): **pulito**
+  (0 critici, 0 alti, 0 medi), 1 basso (la forma `always @*` del generatore non vede il buco: con il convertitore del
+  giro 6 `uw <= wc[0] ^ wc[1]` 0 differenze, `uw <= wc[0]` 10.000). Rilievi del giro 6: tutti e 3 corretti, più 9
+  forme sue fermate. Revisore esterno nuovo (`gstack/38-revisore-esterno-codice-giro7.md`): **non pulito**, 1 alto
+  già presente prima di N5 (stesso esito con db4cba6b): `<=` e poi `=` sulla stessa variabile nello stesso blocco con
+  fronte, accettato e sbagliato (`mx.v` 7.510/7.512/7.496, `me.v` 7.477/7.575/7.603; a due clock `d2.v` sbaglia al
+  tick attivo 1 nei modi v2 e v0). Tutte le misure rifatte dai due revisori sono uguali ai file. Correzioni non fatte:
+  il lavoro si ferma e passa a Mirco.
