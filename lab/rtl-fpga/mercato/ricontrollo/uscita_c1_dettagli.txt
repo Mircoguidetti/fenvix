@@ -1,0 +1,3 @@
+C1 fuori senza emulatore ne FPGA: 36; con VCS/Xcelium/Questa/ModelSim 7; solo UVM 29
+con una sola fonte 34; con piu fonti 2 (EdgeCortix, Quadric)
+C1 fuori senza emulatore nominato (FPGA ammessa): 37

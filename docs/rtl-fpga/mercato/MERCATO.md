@@ -40,10 +40,10 @@ Western Digital, T-Head (Alibaba), BOSC (un istituto) e Loongson (`dati/aziende-
 
 ## In breve (risposta a Mirco)
 
-1. **Su 280 aziende di chip censite, almeno 19 usano Verilator: 7 senza un emulatore nominato (gruppo A: 4 fuori dalla
-   Cina, 3 in Cina) e 12 con un emulatore o prototipi FPGA (gruppo B, tutte fuori dalla Cina).** Sono le aziende che
-   oggi, fra le 124 con una fonte, possono avere il problema che risolviamo (test Verilator lunghi); per 7 delle 16
-   fuori dalla Cina la prova è debole (sponsor passato o progetto di un altro gruppo, §2). 82 nominano UVM o un
+1. **Su 280 aziende di chip censite, almeno 18 usano Verilator: 7 senza un emulatore nominato (gruppo A: 4 fuori dalla
+   Cina, 3 in Cina) e 11 con un emulatore o prototipi FPGA (gruppo B, tutte fuori dalla Cina; erano 12 prima del ricontrollo del 19/12, §2).** Sono le aziende che
+   oggi, fra le 124 con una fonte, possono avere il problema che risolviamo (test Verilator lunghi); per 7 delle 15
+   fuori dalla Cina la prova è debole (sponsor passato o progetto di un altro gruppo, §2). 83 nominano UVM o un
    simulatore a pagamento senza Verilator (C1), 17 solo un emulatore, FPGA o cocotb (C2), **162 sono nel gruppo D**:
    156 senza nessuna fonte (D1) e 6 con una fonte che non nomina nessuno di questi strumenti (D2). D pesa il 48,4%
    fuori dalla Cina e il 90,5% in Cina (MISURATO, `lab/rtl-fpga/mercato/calcoli/uscita_gruppi.txt`).
@@ -52,11 +52,12 @@ Western Digital, T-Head (Alibaba), BOSC (un istituto) e Loongson (`dati/aziende-
    prezzo medio di 23 $/h guadagna 23,84 $/h; con la stima della fase 2 (S 1,94-2,32) il prezzo medio regge solo da
    S 2,2 (2,203, `calcoli/uscita_piccoli.txt`). Nelle regressioni notturne (nessuno aspetta) perde sempre sotto S = 5,55 (STIMATO, `calcoli/uscita_costo.txt`,
    formula di `studi/prezzi/PREZZI.md`).
-3. **Il gruppo grande (C1, 82 aziende) oggi non può usarci. Dopo la fase 5, per banchi UVM come quello di OpenTitan,
+3. **Il gruppo grande (C1, 83 aziende) oggi non può usarci. Dopo la fase 5, per banchi UVM come quello di OpenTitan,
    ci arriva solo con il Piano B della fase 5.** Quel banco non compila su Verilator così com'è (MISURATO, §5). La
    strada principale del piano fa girare il banco del cliente su Verilator così com'è; il Piano B già scritto
    (`PIANO-v4.md` riga 498) lo fa girare nel simulatore a pagamento del cliente, con le licenze in un servizio cloud NON
-   VERIFICATE. Sulla velocità, con i numeri di GEM (la fonte più recente e la meno favorevole a noi), il conto è a nostro
+   VERIFICATE. Sulla velocità, con i numeri di GEM (fra GEM, ESSENT e Snyder, la fonte più recente e la meno favorevole a
+   noi; BSG PR 797 è più recente e meno favorevole, 39,6, ma è un solo test con un banco scritto per VCS, §4), il conto è a nostro
    favore solo se valgono due condizioni: il chip del cliente scala con i thread di Verilator come lr10, e il
    simulatore a pagamento non va molto più veloce di Verilator a 1 thread (media di GEM). Allora andremmo 5,2-11,5 volte
    il simulatore a pagamento a 1 core (4,6-9,8 con la stima di fase 2; STIMATO, §6). Sui design grandi di GEM
@@ -64,9 +65,14 @@ Western Digital, T-Head (Alibaba), BOSC (un istituto) e Loongson (`dati/aziende-
    andremmo 1,9-3,4 volte lui (a cavallo del prezzo medio), con il G che GEM misura su OpenPiton8 (3,37) 0,9 volte, e il
    cliente perderebbe. Su chip che scalano poco (come i design di GEM a 8 thread) andremmo 1,1-1,7 volte, e il cliente
    perderebbe. Con i numeri di ESSENT e Snyder saremmo sempre molto avanti, ma sono gonfiati (§6).
-4. **Giudizio da CEO: con i soli test Verilator il mercato è troppo piccolo per un'azienda** (19 aziende con il
-   problema, di cui 4 senza emulatore fuori dalla Cina, e da 1 a 4 sulla riga del piano; anche prendendole tutte, 0,85-2,5 M$ l'anno con 1-3 macchine
-   ciascuna, STIMATO, `calcoli/uscita_piccoli.txt`). **La soluzione concreta è anticipare il Piano B della fase 5:
+4. **Giudizio da CEO: con i soli test Verilator il mercato che si vede oggi è piccolo** (18 aziende nominano
+   Verilator, di cui 4 senza emulatore fuori dalla Cina, e da 1 a 4 sulla riga del piano; per 7 delle 15 fuori dalla
+   Cina la prova è debole, §2, e Loongson non può comprare su AWS, vedi §7). Se tutte e 18 comprassero 1-3 macchine a
+   23 $/h per 2.000 ore l'anno, l'incasso sarebbe 0,80-2,4 M$ l'anno (STIMATO, `calcoli/uscita_piccoli.txt`): è un
+   ordine di grandezza, non un minimo né un massimo. Un massimo del numero di aziende non lo abbiamo: il gruppo D e le
+   aziende fuori dall'elenco possono contenerne altre con Verilator (§1, §3 e `ricontrollo/RICONTROLLO.md` §4). Nel
+   campione il gruppo C1 (83) è più di 4 volte A+B (18); fuori dalla Cina il rapporto scende sotto 2 solo se almeno 27
+   delle 99 aziende D1 usano Verilator (possibile, ma lontano dal 12,7% di chi ha una fonte; `RICONTROLLO.md` §4). **La soluzione concreta è anticipare il Piano B della fase 5:
    il nostro guscio dentro il simulatore a pagamento del cliente** (il guscio è SystemVerilog con DPI-C, che VCS,
    Xcelium e Questa leggono). Oggi il Piano B scatta solo se le prove G0, U0 o U5 falliscono; questa prova dice già che
    per banchi come OpenTitan serve. Così il gruppo C tiene il suo banco UVM e la sua licenza, e noi acceleriamo il chip.
@@ -109,17 +115,25 @@ data). Si ferma se un nome non è nell'elenco unico o se manca un file di prove.
 
 | Strumento | Fuori Cina: nominato / con fonte | Cina: nominato / con fonte |
 |---|---|---|
-| Verilator | 16 / 118 | 3 / 6 |
+| Verilator | 15 / 118 | 3 / 6 |
 | cocotb | 8 / 116 | 1 / 4 |
 | UVM | 89 / 116 | 2 / 4 |
-| VCS, Xcelium, Questa o ModelSim per nome | 25 / 116 | 0 / 3 |
+| VCS, Xcelium, Questa o ModelSim per nome | 24 / 116 | 0 / 3 |
 | Emulatore (Palladium, ZeBu, Veloce o "emulation") | 68 / 117 | 2 / 3 |
 | Prototipi su FPGA | 34 / 116 | 1 / 3 |
 
 Per i prototipi FPGA, dai giri 3 e 4 conta anche chi nel lavoro del 17/12 (classe P o A) nomina HAPS, Protium o FPGA
 (regola in `calcoli/prove.py`; i gruppi non cambiano, perché quelle aziende avevano già un emulatore).
+Ricontrollo del 19/12/2026 (`ricontrollo/RICONTROLLO.md` §3, R3): per FuriosaAI il "sì" a Verilator (e a VCS e Questa)
+veniva solo dagli esempi di una sua libreria cocotb (`cocotbext-fcov`), che per la regola qui sopra non contano, e i
+suoi annunci non nominano Verilator. Applicata la regola (`dati/github-esito.csv`, resta cocotb): FuriosaAI passa da B a
+C1. Tutti i numeri di questo documento sono quelli dopo la correzione (prima: Verilator 16 fuori dalla Cina, B 12, C1
+82, aziende con Verilator 19).
+Ricontrollo del 19/12/2026 (`ricontrollo/RICONTROLLO.md`, R1): la pagina citata per Efficient Computer nomina anche
+"FPGA prototyping flows", ma la riga del 17/12 no; i prototipi FPGA fuori dalla Cina sono quindi almeno 35, non 34
+(gruppo invariato: ha già un emulatore).
 
-Attenzione: per 7 delle 16 aziende fuori dalla Cina il "sì" a Verilator viene da un progetto aperto di un gruppo
+Attenzione: per 7 delle 15 aziende fuori dalla Cina il "sì" a Verilator viene da un progetto aperto di un gruppo
 diverso da quello del chip (Intel ROHD, Google CFU-Playground, Microsoft CHERIoT-Ibex, AMD mini-isp, NVIDIA NVDLA del
 2017-2018) o dalla sola pagina degli sponsor (Marvell, Western Digital): dicono che **qualcuno nell'azienda** usa
 Verilator, non che il gruppo che fa il chip lo usa per i suoi test (dettaglio in `dati/github-esito.csv`).
@@ -134,8 +148,8 @@ cocotb: il simulatore non è detto; **D1** nessuna fonte; **D2** fonte letta, ne
 | Gruppo | Fuori Cina | Cina | Totale |
 |---|---|---|---|
 | A (Verilator senza emulatore) | 4 | 3 | 7 |
-| B (Verilator con emulatore o FPGA) | 12 | 0 | 12 |
-| C1 (UVM o simulatore a pagamento) | 81 | 1 | 82 |
+| B (Verilator con emulatore o FPGA) | 11 | 0 | 11 |
+| C1 (UVM o simulatore a pagamento) | 82 | 1 | 83 |
 | C2 (solo emulatore, FPGA o cocotb) | 15 | 2 | 17 |
 | D1 (nessuna fonte) | 99 | 57 | 156 |
 | D2 (fonte letta, niente di questo) | 6 | 0 | 6 |
@@ -145,7 +159,7 @@ cocotb: il simulatore non è detto; **D1** nessuna fonte; **D2** fonte letta, ne
 
 - **Gruppo A:** Fractile, Morphing Machines, Morse Micro, Western Digital; in Cina BOSC (XiangShan), Loongson e
   T-Head (Alibaba).
-- **Gruppo B:** Tenstorrent, FuriosaAI, Enfabrica, Axelera AI, SiFive, AMD, Intel, Marvell, Google, Microsoft (con un
+- **Gruppo B:** Tenstorrent, Enfabrica, Axelera AI, SiFive, AMD, Intel, Marvell, Google, Microsoft (con un
   emulatore nominato); Tachyum e NVIDIA (solo prototipi FPGA nominati).
 - **Quanto pesa D (D1 + D2):** 105 su 217 fuori dalla Cina (48,4%; senza nessuna fonte 99, il 45,6%, `calcoli/uscita_piccoli.txt`), 57 su 63 in Cina
   (90,5%), 162 su 280 in tutto (57,9%). Per la Cina il dato non c'è quasi mai: gli annunci sono su siti cinesi che
@@ -155,7 +169,7 @@ cocotb: il simulatore non è detto; **D1** nessuna fonte; **D2** fonte letta, ne
   `calcoli/uscita_gruppi_senza_sponsor.txt`) A e B scendono di 1 ciascuno: Western Digital passa in C1, Marvell in C2.
   Un "sì" in A non vuol dire che l'azienda non abbia un emulatore: vuol dire che le fonti lette non lo nominano.
 - **Confronto con il lavoro del 17/12:** lì, su 92 aziende di IA, Verilator in 2 e cocotb in 3 (solo annunci). Con
-  GitHub e i nuovi annunci: Verilator in 19 su 280 (124 con almeno una fonte).
+  GitHub e i nuovi annunci: Verilator in 18 su 280 (124 con almeno una fonte).
 
 ## 4. Velocità: simulatore a pagamento contro Verilator, sugli stessi chip (punto 4)
 
@@ -178,7 +192,7 @@ più veloce). MISURATO = calcolato da me (`calcoli/uscita_velocita.txt`, rifatto
   thread (9,27 contro 0,45 kHz, RIPORTATO, Parendi tab. 3, `lab/rtl-fpga/dati/parendi_tab3.csv`). La nostra S (traguardo o
   stima, non ancora misurata su FPGA) è definita proprio contro quel Verilator di lr10: per confrontarci con il commerciale bisogna passare da 1 thread (§6).
 - **Le fonti non sono d'accordo di un fattore 10 e più** (GEM 3,20; ESSENT 0,28; Snyder 0,23-0,42). GEM è il più
-  recente e usa design grandi (fino a 5,5 milioni di porte); ESSENT ha 2 stati e opzioni "per la massima velocità".
+  recente fra queste tre (BSG PR 797, del 26/11/2026, è più recente ma è un solo test) e usa design grandi (fino a 5,5 milioni di porte); ESSENT ha 2 stati e opzioni "per la massima velocità".
   Un banco scritto per VCS su Verilator può andare 40 volte più piano (BSG): il banco conta quanto il simulatore.
 - La compilazione è dove il commerciale vince nelle fonti: 5,9-25 volte più veloce di Verilator (Snyder, DICHIARATO) e
   18 volte (BSG, RIPORTATO). Il nostro flusso compila in 2.202-2.711 s contro circa 377 s di Verilator (MISURATO nel
@@ -296,9 +310,9 @@ ha aggiunto la licenza accesa nel Piano B, OpenPiton8 e il motore di fase 2.)
 ## 7. Giudizio da CEO (punto 7)
 
 **Quante aziende, per quale problema.** Il problema che risolviamo oggi è "il test RTL lungo su Verilator è lento e
-l'ingegnere aspetta". Nominano Verilator 19 aziende su 280 (7 senza emulatore nominato, 3 delle quali in Cina). Il
-problema più grande del settore è un altro: fuori dalla Cina 89 aziende su 116 con fonte nominano UVM (10 di queste sono
-anche nei gruppi A e B), che in pratica gira su un simulatore a pagamento (STIMATO; per nome lo nominano 25); e 68
+l'ingegnere aspetta". Nominano Verilator 18 aziende su 280 (7 senza emulatore nominato, 3 delle quali in Cina). Il
+problema più grande del settore è un altro: fuori dalla Cina 89 aziende su 116 con fonte nominano UVM (9 di queste sono
+anche nei gruppi A e B), che in pratica gira su un simulatore a pagamento (STIMATO; per nome lo nominano 24); e 68
 nominano un emulatore.
 
 **Cosa usano oggi al posto nostro:** Verilator multithread (gratis) per A e B; VCS, Xcelium, Questa con UVM per C;
@@ -317,12 +331,18 @@ emulatori Palladium, ZeBu, Veloce e prototipi FPGA (HAPS, Protium) per B, C2 e m
 | N7 | Usare noi non fa risparmiare licenze finché il cliente non ne compra meno (STIMATO: il modo di vendita non è pubblico; si porta la propria, BYOL) | C1 | AWS Builder Center 19/05/2026, PREZZI.md §2.2 |
 | N8 | In Cina vendere è difficile e i dati non ci sono (90,5% in D) | Cina | regola del compito; §3 |
 
-**Il mercato è troppo piccolo? Con i soli test Verilator, sì.** 7 aziende in A e 12 in B, contate da fonti pubbliche,
-sono un minimo (il 48,4% fuori dalla Cina è nel gruppo D). Il conto dell'incasso (STIMATO, prezzo medio, PREZZI.md §4.2:
-44.620 $ l'anno per cliente con 1 macchina, 133.860 $ con 3; `calcoli/uscita_piccoli.txt`): tutte e 19 fanno 0,85 M$
-l'anno a 1 macchina e 2,5 M$ a 3 macchine; raddoppiando il numero per il gruppo D, circa 5,1 M$ a 3 macchine. E 6 delle
-12 in B sono grandi aziende (NVIDIA, AMD, Intel, Marvell, Google, Microsoft) dove il "sì" a Verilator viene da un altro
-gruppo o dalla pagina degli sponsor; delle 7 in A, 3 sono in Cina. Fuori dalla Cina, senza emulatore nominato,
+**Il mercato è troppo piccolo? Con i soli test Verilator, quello che si vede oggi è piccolo; un massimo non lo
+abbiamo.** 7 aziende in A e 11 in B, contate da fonti pubbliche, sono un minimo rispetto al gruppo D (ma 7 delle 15 fuori
+dalla Cina hanno una prova debole, §2: senza la pagina degli sponsor A 6 e B 10, `calcoli/uscita_gruppi_senza_sponsor.txt`) (il 48,4% fuori dalla Cina è nel gruppo
+D, e le 217 aziende fuori dalla Cina sono un campione dei nomi noti, non tutto il mercato). Il conto dell'incasso (STIMATO, prezzo medio, PREZZI.md §4.2:
+44.620 $ l'anno per cliente con 1 macchina, 133.860 $ con 3; `calcoli/uscita_piccoli.txt`): se tutte e 18 comprassero
+2.000 ore l'anno al prezzo medio, 0,80 M$ l'anno a 1 macchina e 2,4 M$ a 3 macchine (non è un minimo: con le regressioni
+notturne e con la S stimata in fase 2 il prezzo che il cliente può pagare è sotto quello medio, §6); raddoppiando il numero per il gruppo D, circa 4,8 M$ a 3
+macchine, sempre dentro le 280 aziende dell'elenco. E 6 delle
+11 in B sono grandi aziende (NVIDIA, AMD, Intel, Marvell, Google, Microsoft) dove il "sì" a Verilator viene da un altro
+gruppo o dalla pagina degli sponsor; delle 7 in A, 3 sono in Cina, e una di queste, Loongson, è nella Entity List degli Stati Uniti dal 6/3/2023
+(RIPORTATO, Federal Register 2023-04558), mentre il contratto di AWS (Customer Agreement §11.6, RIPORTATO) chiede al
+cliente di non essere in quella lista: su AWS non può essere nostra cliente (17 aziende, 0,76-2,28 M$ con lo stesso conto). Fuori dalla Cina, senza emulatore nominato,
 restano 4 aziende (Fractile, Morphing Machines, Morse Micro, Western Digital); sulla riga del piano (startup
 RISC-V o IA, senza emulatori comprati) da 1 a 4, con Tachyum. Non è un motivo per fermare il prodotto:
 è un motivo per arrivare al gruppo C: per banchi UVM come quello di OpenTitan la strada principale della fase 5
@@ -404,6 +424,16 @@ Gli ALTI dei giri 1-2 (base di S diversa da quella dei confronti di velocità; b
 mentre il piano lo dà per buono; Piano B della fase 5 non citato) sono corretti. Tutti i medi e i bassi provati sono
 corretti; ogni correzione è stata riletta al giro dopo da istanze nuove, e quelle del giro 5 (bassi) da un revisore
 esterno nuovo: PULITO, 0/0/0/2 (`gstack/revisore-esterno.md`, "Rilettura").
+
+## 10-bis. Ricontrollo da capo (19/12/2026)
+
+Per la regola del progetto (lavoro finito molto prima della stima) lo studio è stato ricontrollato da capo il
+19/12/2026: conti rifatti (i gruppi in tre modi), prove di Verilator di A e B e un campione di C1 rilette, un campione di D1
+cercato di nuovo, prova UVM rifatta da zero. Il ricontrollo ha spostato FuriosaAI da B a C1 (la sua sola prova di
+Verilator erano esempi di una libreria, che per la regola di §2 non contano): i numeri di questo documento sono già
+quelli dopo lo spostamento. La conclusione regge (il mercato dei soli test Verilator che si vede oggi è piccolo, ma è un minimo: un massimo non lo abbiamo); dettagli, numeri nuovi (fuori dalla Cina, 36 aziende
+C1 non nominano né un emulatore né prototipi FPGA: è un massimo di quelle che non ne usano uno, per esempio Arm usa
+Palladium) e revisioni in `ricontrollo/RICONTROLLO.md`.
 
 ## 11. Tempo contro la stima
 

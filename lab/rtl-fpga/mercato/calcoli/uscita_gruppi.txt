@@ -1,7 +1,7 @@
 gruppo;fuori_cina;cina;totale
 A;4;3;7
-B;12;0;12
-C1;81;1;82
+B;11;0;11
+C1;82;1;83
 C2;15;2;17
 D1;99;57;156
 D2;6;0;6
@@ -10,11 +10,11 @@ peso_D_fuori;105/217;48.4%
 peso_D_Cina;57/63;90.5%
 peso_D_totale;162/280;57.9%
 strumento;nominato_fuori;nominato_cina;con_fonte_fuori;con_fonte_cina
-verilator;16;3;118;6
+verilator;15;3;118;6
 cocotb;8;1;116;4
 uvm;89;2;116;4
-sim_comm;25;0;116;3
+sim_comm;24;0;116;3
 emulatore;68;2;117;3
 fpga;34;1;116;3
 gruppo A: Fractile, Alibaba (T-Head), Morphing Machines, Morse Micro, Western Digital, Beijing Institute of Open Source Chip, Loongson Technology
-gruppo B: Tenstorrent, FuriosaAI, Enfabrica, Tachyum, Nvidia, AMD, Intel (Gaudi/Habana), Marvell (custom), Google (TPU), Microsoft (Maia), Axelera AI, SiFive
+gruppo B: Tenstorrent, Enfabrica, Tachyum, Nvidia, AMD, Intel (Gaudi/Habana), Marvell (custom), Google (TPU), Microsoft (Maia), Axelera AI, SiFive

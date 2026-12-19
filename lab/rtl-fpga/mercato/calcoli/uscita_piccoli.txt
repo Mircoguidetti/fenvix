@@ -1,6 +1,6 @@
-aziende A+B: 19; A fuori dalla Cina: 4
-incasso 1 macchina: 19 x 44620 = 847780 $; raddoppiato: 1695560 $
-incasso 3 macchine: 19 x 133860 = 2543340 $; raddoppiato: 5086680 $
+aziende A+B: 18; A fuori dalla Cina: 4
+incasso 1 macchina: 18 x 44620 = 803160 $; raddoppiato: 1606320 $
+incasso 3 macchine: 18 x 133860 = 2409480 $; raddoppiato: 4818960 $
 compilazione 2202 s / 377 s = 5.84
 compilazione 2711 s / 377 s = 7.19
 D1 fuori dalla Cina: 99 su 217 = 45.6%
