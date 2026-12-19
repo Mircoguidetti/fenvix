@@ -278,3 +278,6 @@ secondo numero è il vantaggio.
 Totale: 5 giri più la rilettura. Rilievi per giro (gstack / esterno): giro 1 0-1-1-3 / 0-0-2-2 (CRITICO-ALTO-MEDIO-
 BASSO); giro 2 0-0-2-3 / 0-0-2-1; giro 3 0-0-1-2 / 0-1-1-3; giro 4 0-0-0-1 / 0-0-0-2; giro 5 0-0-1-1 / 0-0-1-1;
 rilettura 0-0-0-1 / 0-0-0-2. Ultimo esito: pulito.
+
+Rilettura dei ritocchi bassi (commit `3bb4d0e7`, due revisori nuovi): gstack `review` **pulito**, 0 rilievi; revisore
+esterno **pulito**, 0 rilievi (tutti e due hanno rifatto `quota_ripetuta.py` a 4 e 8 tile: uscite identiche ai file).
