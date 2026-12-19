@@ -7,12 +7,14 @@
 set -eu
 unset CDPATH; QUI=$(cd "$(dirname "$0")" && pwd)
 [ -n "${1:-}" ] || { echo "manca la cartella di lavoro"; exit 2; }
-mkdir -p -- "$1"; W=$(cd -- "$1" && pwd)   # assoluta: finisce dentro uart_abs.f
+mkdir -p -- "$1"; W=$(cd -- "$1" && pwd); [ "$W" -ef "$1" ] || { echo "cartella di lavoro $1 non utilizzabile"; exit 2; }   # assoluta: finisce dentro uart_abs.f
 case "$W" in *[!A-Za-z0-9/._+-]*) echo "la cartella di lavoro può contenere solo lettere, cifre e / . _ + -: $W"; exit 2;; esac
 cd "$W"
 prendi() { # cartella url commit [percorsi sparsi...]
   local d=$1 u=$2 c=$3; shift 3
-  [ -d "$d/.git" ] && return 0
+  # già pronta solo se il checkout è finito (HEAD esiste); uno scaricamento interrotto si rifà da capo
+  [ -d "$d/.git" ] && git -C "$d" rev-parse -q --verify HEAD >/dev/null && return 0
+  rm -rf -- "$d"
   git init -q "$d"; git -C "$d" remote add origin "$u"
   if [ $# -gt 0 ]; then git -C "$d" sparse-checkout set "$@"; fi
   git -C "$d" fetch -q --depth 1 --filter=blob:none origin "$c"

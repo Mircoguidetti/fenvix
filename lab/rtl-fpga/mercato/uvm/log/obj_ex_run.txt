@@ -1,3 +1,4 @@
 UVM_ERROR :    0
 UVM_FATAL :    0
 uscita 0
+confronti uguali dello scoreboard: 10

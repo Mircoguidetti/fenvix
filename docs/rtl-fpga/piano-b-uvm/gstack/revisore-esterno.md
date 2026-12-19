@@ -105,3 +105,28 @@ gstack (`16-review-giro7.md`): **PULITO** 0/0/0/2 (caratteri jolly come `[` nel 
 stesso B1). Corretto: `esegui.sh` e `prepara.sh` accettano solo lettere, cifre e `/ . _ + -` nel percorso (uscita 2).
 Provati il 19/12 (MISURATO): `LOG` = file, cartella `verilator`, percorso con `[1]`, `prepara.sh` senza argomento
 escono tutti con 2; l'uso normale con cartelle relative dà ancora Verilator 5.054, 29/26/3 errori e UVM_ERROR 0.
+
+## Giro 8, rilettura (19/12/2026, commit f48feaa)
+
+Revisore esterno: **PULITO** (0/0/1/1).
+- M1 l'esempio di Antmicro girava senza il risolutore z3 nel PATH (`ambiente.sh` non mette `venv/bin`): `randomize()`
+  falliva in silenzio, lo scoreboard non confrontava nulla (fine a 95, 4 UVM_INFO), e in 11 lanci su 40 fatti 8 alla
+  volta la corsa finiva con 141. Con z3: 10 confronti "are the same", fine a 835. Preesistente dal 18/12; i conteggi di
+  OpenTitan non dipendono da z3. Corretto: `esegui.sh` mette `/home/claude/strumenti/venv/bin` nel PATH per quella
+  corsa, esce con 2 prima di compilare se z3 manca, e il riassunto riporta le righe "SAT solver"/"execvp" e il numero
+  di confronti uguali. RISULTATI-UVM, MERCATO §10 e PIANO-v4 (U5c parte 1) lo dicono.
+- B1 `prepara.sh` dopo uno scaricamento interrotto saltava la cartella con il solo `.git` ed usciva con 0. Corretto:
+  la cartella è pronta solo se `HEAD` esiste, se no si cancella e si scarica di nuovo.
+
+gstack (`17-review-giro8.md`): **PULITO** 0/0/0/2 (la skill si dichiara INCOMPLETE: l'istanza non aveva lo strumento
+Agent e ha applicato i 10 specialisti da sola).
+- R1 `$(cd -- "$X" && pwd)` toglie gli a-capo in fondo al nome e `-` è la cartella di prima: con `"W"$'\n'` lo script
+  lavorava nella sorella `W`, con `LOG=-` usciva con 1. Corretto: `[ "$W" -ef "$1" ]`, lo stesso per `LOG`,
+  `FNX_VERILATOR_DIR` e `prepara.sh`.
+- R2 `FNX_VERILATOR_DIR` con `:` spezzava il PATH e usava il Verilator vecchio con uscita 0. Corretto: stesso controllo
+  dei caratteri della cartella di lavoro.
+
+Prove del 19/12 (MISURATO): corsa vera `bash esegui.sh /home/claude/uvmprova` uscita 0 in 94 s, esempio di Antmicro
+UVM_ERROR 0 e 10 confronti uguali, `obj_core`/`obj_12a`/`obj_12b`/`obj_v1` uguali a quelli salvati tolti percorso e
+secondi; con un `verilator` finto: a-capo, `LOG=-` e `dp:x` escono con 2, uso normale 6 chiamate e uscita 0; una
+cartella con il solo `git init` non risulta pronta.
