@@ -231,3 +231,10 @@ Revisore esterno: **PULITO** (0/0/1/4). gstack `review` full (`25-review-seconda
 - Fractile: 1 ricerca e 2 annunci; orari di TEMPO con l'etichetta giusta (chat, STIMA, `stat`); richiesta alle 14:39:48.
 Scritto con il motivo: Neuchips e Flex Logix restano in D1 (base del conto del §4; spostarle rafforza la conclusione,
 soglie 27 e 69, conto in RICONTROLLO §3-bis).
+
+## Seconda passata, giro 3 (19/12/2026, commit 1858dbd)
+
+Revisore esterno: **PULITO** (0/0/0/3). gstack `review` full (`26-review-seconda-passata-giro3.md`): **PULITO** 0/0/0/1.
+Rilievi del giro 2 chiusi. Corretti: STIMA "6-12" per i giri 1-5 (sono 6-11; 6-12 su tutti i 10); riga di Nordic nel
+CSV con un ";" nella citazione (preesistente, nessun effetto sui conti); conto con anche Flex Logix in C1 (C1 84, D1 97,
+soglie 28 e 70); "le revisioni gstack del giro 1" → la sola `02-review`. Riletti nell'ultimo giro, insieme a §3-ter.

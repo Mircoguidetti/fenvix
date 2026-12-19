@@ -119,7 +119,8 @@ Pagine lette il 19/12 con WebFetch; tutte in `fonti-verificate.csv` (righe "seco
   Neuchips (annuncio del 6/11/2026 con UVM) e Flex Logix (annuncio del 2022) **non** sono stati spostati da D1 a C1:
   il campione serve a stimare quante D1 usano Verilator, e spostare le aziende trovate cambierebbe la base del conto del
   §4 (deciso da Claude, da rivedere). Spostarle va nel verso della conclusione: con Neuchips C1 fuori dalla Cina sale a
-  83 e D1 scende a 98; la soglia "sotto 2" resta 27, quella "sotto A+B" passa da 68 a 69 (83 + y < 15 + x vuol dire x − y > 68; 2(15 + x) > 83 + y vuol dire 2x − y > 53). Il limite resta quello scritto sotto: il campione non dà un tetto.
+  83 e D1 scende a 98; la soglia "sotto 2" resta 27, quella "sotto A+B" passa da 68 a 69 (83 + y < 15 + x vuol dire x − y > 68; 2(15 + x) > 83 + y vuol dire 2x − y > 53); spostando anche Flex Logix, C1 84, D1 97 e
+  soglie 28 e 70. Il limite resta quello scritto sotto: il campione non dà un tetto.
 - **Comandi di §9 non rifatti la prima volta:** prova slang rifatta con un venv nuovo (pyslang 9.1.0): uscita uguale
   byte per byte a `guscio-slang/uscita.txt`. Le due ricerche GitHub: vedi sotto (§3-ter).
 
@@ -287,7 +288,7 @@ non nel lavoro: le ore erano contate come lavoro fatto in fila da una persona (f
 giro di revisione), mentre le ricerche e i revisori sono girati in parallelo e ogni giro ha preso 6-11 minuti fra un commit di correzione e il
 successivo (MISURATO dalla revisione del giro 6 sugli orari dei commit). La
 revisione da capo che la regola chiede è stata fatta: 10 giri, ogni volta con istanze nuove che hanno rifatto da sé tutti
-i conti e una parte delle fonti (la prova UVM l'hanno rifatta i revisori esterni dei giri 1-3 e 8 e le revisioni gstack del
+i conti e una parte delle fonti (la prova UVM l'hanno rifatta i revisori esterni dei giri 1-3 e 8 e la revisione gstack `02-review` del
 giro 1; le altre hanno confrontato i riassunti); il giro 5 ha trovato ancora una prova che per la regola non contava
 (FuriosaAI, R3), segno che i giri servono. Quello che mancava davvero, e che un altro giro di revisione non dà, era scritto nei limiti: le prove di emulatore
 e FPGA di A e B non rilette, il gruppo D1 quasi non cercato, il Piano B misurato su 1 banco nostro e 3 di PlanV. Le prime
