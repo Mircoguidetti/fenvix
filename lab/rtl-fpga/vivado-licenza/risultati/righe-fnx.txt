@@ -1,5 +1,6 @@
-# Righe FNX lette dalle 3 schermate di CloudShell mandate da Mirco il 19/12 (09:31, 10:21, 10:26 UTC), ricopiate a mano.
+# Righe FNX lette dalle 3 schermate di CloudShell mandate da Mirco il 19/12 (la prima senza orologio visibile; 10:21 e 10:25 UTC), ricopiate a mano.
 # Macchina i-067b8d0bd418eff6b. Le righe "servizio" (unità systemd) sono omesse: nessuna nomina una licenza.
+# Omesse anche le copie delle tabelle "util" con le percentuali (stessi numeri).
 FNX|INIZIO|2026-12-19T09:29:37Z|m7i.4xlarge
 FNX|sha256|involucro_diviso.v|b46f1fd206a5f6d8
 FNX|sha256|involucro_m8.v|1204fc1645589300

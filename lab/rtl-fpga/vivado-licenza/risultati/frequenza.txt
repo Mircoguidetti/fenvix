@@ -1,4 +1,4 @@
-involucro_diviso: setup 1.427 ns (700.8 MHz), impulso 1.569 ns (637.3 MHz), frequenza 637.3 MHz (limite: BRAM); LUT di logica 36
+involucro_diviso: setup 1.427 ns (700.8 MHz), impulso 1.569 ns (637.3 MHz), frequenza 637.3 MHz (limite: impulso); LUT di logica 36
 involucro_m8: setup 1.783 ns (560.9 MHz), impulso 1.569 ns (637.3 MHz), frequenza 560.9 MHz (limite: setup); LUT di logica 188
 costo della corsa (STIMATO, 54 min): 0.7598 $ = 0.85 EUR con IVA
 -- secondo modo
