@@ -3,7 +3,7 @@
 Uso (da lab/rtl-fpga/mercato): python3 -I ricontrollo/confronta_github.py VECCHIO.csv NUOVO.csv
   per esempio dati/github-codice.csv ricontrollo/github-codice-19-12.csv
 Secondo modo: ricontrollo/confronta_github.awk (zero / non zero per ogni ricerca).
-Stampa: righe lette e chiavi doppie; ricerche passate da 0 a >0 e da >0 a 0 (con i primi file); ricerche fallite
+Stampa: righe lette e chiavi doppie; ricerche con il totale cambiato; ricerche con gli stessi repo ma file diversi; ricerche passate da 0 a >0 e da >0 a 0 (con i primi file); ricerche fallite
 (-1 o vuote) nella vecchia e nella nuova; ricerche fallite in una sola delle due;
 per ogni ricerca con risultati in tutti e due, se l'insieme dei repo dei primi 10 file è cambiato."""
 import csv, sys
@@ -26,19 +26,26 @@ for nome, d in (('vecchia', v), ('nuova', n)):
     print(f'fallite nella {nome}:', len(fall), *[';'.join(k) for k in fall], sep='\n  ')
 una = [k for k in chiavi if fallita(v[k]) != fallita(n[k])]
 print('fallite in una sola delle due:', len(una), *[';'.join(k) for k in una], sep='\n  ')
-a, b, c = [], [], []
+a, b, c, t, f2 = [], [], [], [], []
+def repo(r): return {f.split(':')[0] for f in r['file'].split(' | ') if f}
+def file(r): return {f for f in r['file'].split(' | ') if f}
 for k in chiavi:
     if fallita(v[k]) or fallita(n[k]): continue
     x, y = int(v[k]['risultati']), int(n[k]['risultati'])
+    if x != y: t.append((k, x, y))
     if x == 0 and y > 0: a.append((k, y, n[k]['file']))
     elif x > 0 and y == 0: b.append((k, x, v[k]['file']))
     elif x > 0 and y > 0:
-        rv = {f.split(':')[0] for f in v[k]['file'].split(' | ') if f}
-        rn = {f.split(':')[0] for f in n[k]['file'].split(' | ') if f}
-        if rv != rn: c.append((k, x, y, sorted(rn - rv)))
+        rv, rn = repo(v[k]), repo(n[k])
+        if rv != rn: c.append((k, x, y, sorted(rn - rv), sorted(rv - rn)))
+        elif file(v[k]) != file(n[k]): f2.append((k, sorted(file(n[k]) - file(v[k])), sorted(file(v[k]) - file(n[k]))))
 print('da 0 a >0:', len(a))
 for k, y, f in a: print('  ', ';'.join(k), y, f[:300])
 print('da >0 a 0:', len(b))
 for k, x, f in b: print('  ', ';'.join(k), x, f[:300])
-print('con risultati in tutte e due, repo nuovi fra i primi 10:', len(c))
-for k, x, y, f in c: print('  ', ';'.join(k), x, '->', y, 'nuovi:', ' '.join(f)[:300])
+print('con risultati in tutte e due, repo dei primi 10 cambiati:', len(c))
+for k, x, y, nu, via in c: print('  ', ';'.join(k), x, '->', y, 'entrati:', ' '.join(nu)[:300], 'usciti:', ' '.join(via)[:300])
+print('stessi repo ma file dei primi 10 cambiati:', len(f2))
+for k, nu, via in f2: print('  ', ';'.join(k), 'entrati:', ' '.join(nu)[:300], 'usciti:', ' '.join(via)[:300])
+print('totale cambiato:', len(t))
+for k, x, y in t: print('  ', ';'.join(k), x, '->', y)

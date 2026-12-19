@@ -8,4 +8,8 @@ fallite in una sola delle due:
   0
 da 0 a >0: 0
 da >0 a 0: 0
-con risultati in tutte e due, repo nuovi fra i primi 10: 0
+con risultati in tutte e due, repo dei primi 10 cambiati: 0
+stessi repo ma file dei primi 10 cambiati: 0
+totale cambiato: 2
+   Western Digital;chipsalliance;cocotb 315 -> 307
+   Beijing Institute of Open Source Chip;OpenXiangShan;verilator 411 -> 416

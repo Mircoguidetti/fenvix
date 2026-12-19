@@ -257,5 +257,17 @@ e gli orari (14:42:22-15:50:00 con `stat`). Corretti:
 - `confronta_github.py` nascondeva chiavi doppie e ricerche fallite nel file vecchio: ora le conta (provato con file
   finti: doppia e "-1 → 5" segnalate; sui dati veri 0);
 - "circa 45 min di rete" (TEMPO 1a, RICONTROLLO §1): ora "stimate 45, misurate 68";
-- dubbio del revisore esterno, verificato: la prova UVM nel giro 1 l'ha rifatta `01-plan-ceo-review` (r. 153), la
-  `02-review` ha confrontato i riassunti (r. 62-63): RICONTROLLO §2 e §8 corretti.
+- dubbio del revisore esterno su chi ha rifatto la prova UVM nel giro 1: corretto nel giro 5 (vedi sotto).
+
+## Seconda passata, giro 5 (19/12/2026, `git diff 2005cf6 68b036a`)
+
+Revisore esterno: **PULITO** (0/0/2/1). gstack `review` full (`28-review-seconda-passata-giro5.md`): **PULITO** 0/0/1/1
+(INCOMPLETE come prima). Corretti:
+- la prova UVM del giro 1 non l'ha rifatta nessuna revisione gstack: `01-plan-ceo-review` r. 20 e 33 dice "ho
+  confrontato i log", `02-review` r. 62-63 i riassunti; l'hanno rifatta i revisori esterni dei giri 1-3 e 8
+  (RICONTROLLO §2 e §8, TEMPO 1e corretti; la riga del giro 4 qui sopra lo diceva sbagliato);
+- "stimate 45, misurate 68" confrontava 1 comando con 2: i 45 minuti di MERCATO r. 409 sono per le 420 ricerche del
+  primo comando, misurate 48 (47 min 50 s); 68 per tutte e 594 (RICONTROLLO §1, TEMPO 1a);
+- il secondo modo non guardava i repo e i numeri "7 totali" e "2 file" non uscivano da un programma: ora
+  `confronta_github.py` e `confronta_github.awk` contano tutti e due totali cambiati (5 + 2), repo cambiati (0) e file
+  cambiati nello stesso repo (2), con gli stessi numeri; provati su file finti (repo cambiato, solo ordine diverso).
