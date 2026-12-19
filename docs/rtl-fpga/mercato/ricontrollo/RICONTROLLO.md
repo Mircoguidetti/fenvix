@@ -149,6 +149,7 @@ programmi e dati, revisore esterno nuovo (solo file e domanda). Rapporti in `gst
 | 6 | PULITO 0/0/3/3 | PULITO 0/0/3/4 | PULITO 0/0/1/4 |
 | 7 | PULITO 0/0/1/2 | PULITO 0/0/1/3 | NON PULITO 0/1/0/3 |
 | 8 | PULITO 0/0/1/4 | PULITO 0/0/1/3 | PULITO 0/0/1/1 |
+| 9 | PULITO 0/0/1/2 | PULITO 0/0/1/2 | PULITO 0/0/0/4 |
 
 Rilievi del giro 1, tutti corretti in questa versione: "36, primo bersaglio del Piano B" oltre i dati (ora è un
 massimo); "i banchi UVM scritti per VCS non girano" troppo generale (PlanV ne fa passare 1 su 3); 13 → 10 citazioni
@@ -191,8 +192,9 @@ prova UVM (non è così, ora scritto); "4-8 minuti" senza fonte e "08:40" dopo l
 campione estratto dalle 81 C1 di allora.
 
 Rilievi del giro 7, corretti in questa versione: **ALTO** (revisore esterno) "il mercato è troppo piccolo" diceva più
-dei dati: A e B sono un minimo e un massimo non c'è (ora `MERCATO.md` "In breve" punto 4, §7 e qui "In breve" dicono
-"il mercato che si vede è piccolo, almeno 18 aziende e almeno 0,80-2,4 M$, un massimo non lo abbiamo"; la parte
+dei dati: A e B sono un minimo e un massimo non c'è (allora `MERCATO.md` "In breve" punto 4, §7 e qui "In breve" sono diventati
+"il mercato che si vede è piccolo, almeno 18 aziende e almeno 0,80-2,4 M$, un massimo non lo abbiamo"; cambiato di
+nuovo al giro 8, vedi sotto; la parte
 operativa, C1 molto più grande di A+B e quindi Piano B, resta). `MERCATO.md` §7 diceva ancora "lo nominano 25" (24:
 quindi la frase del giro 6 "aggiornato in ogni numero" non era vera per quel numero; ora lo è); "11 comandi di §9" (§9
 ne ha 15, detto quali sono esclusi); GEM "la più recente e la meno favorevole" (BSG PR 797 è più recente e meno
@@ -206,12 +208,20 @@ nella citazione, come altre 8 righe del file; i programmi lo gestiscono già (`t
 Rilievi del giro 8, corretti in questa versione: **MEDIO** (tutti e tre i revisori) "almeno 18 aziende" e "almeno
 0,80-2,4 M$" non sono un minimo: 7 delle 15 prove fuori dalla Cina sono deboli (senza sponsor A 6 e B 10) e l'incasso
 suppone che tutte comprino 2.000 ore al prezzo medio, mentre §6 di `MERCATO.md` dà prezzi più bassi per le regressioni
-e per la S di fase 2 (ora: "ordine di grandezza, non un minimo né un massimo"). Bassi: Loongson è nella Entity List dal
-6/3/2023 e il contratto di AWS (§11.6) esclude chi ci sta (ora scritto in `MERCATO.md` §7: 17 aziende, 0,76-2,28 M$;
+e per la parte bassa della S di fase 2 (ora: "ordine di grandezza, non un minimo né un massimo"). Bassi: Loongson è nella Entity List dal
+2/3/2023 (regola pubblicata il 6/3/2023) e il contratto di AWS (§11.6) esclude chi ci sta (ora scritto in `MERCATO.md` §7: 17 aziende, 0,76-2,28 M$;
 verificati il Federal Register 2023-04558 e il contratto AWS); "Quello che i dati dicono con sicurezza è il rapporto"
 senza il limite del gruppo D (ora con la soglia 27); rimando a "§2 e §4" sbagliato (ora §1, §3 e questo §4); "GEM è il
 più recente" alla riga di §4 (ora con BSG); "6 giri" in §8 (ora 8). Osservazione non corretta, con il motivo:
 `piano-b-uvm/STIMA.md` dice ancora "mercato troppo piccolo" perché è la stima scritta prima del ricontrollo.
+
+Rilievi del giro 9, corretti in questa versione: **MEDIO** (gstack) la frase tolta al giro 8 era rimasta in tre punti:
+`MERCATO.md` §10-bis ("ma è un minimo"), "In breve" punto 1 ("almeno 18 usano Verilator", ora "18 nominano") e
+l'elenco del giro 7 qui sopra (ora detto "allora ... cambiato al giro 8"); cercati con `grep` tutti i "minimo" e
+"almeno 18" dei due documenti: in `MERCATO.md` §3 "minimo" resta, ora detto "rispetto al gruppo D". Bassi: "con la S
+stimata in fase 2 il prezzo è sotto quello medio" (vale solo sotto S 2,2: a S 2,32 è 26,50 $/h); Loongson nella Entity
+List dal 2/3/2023 (in vigore), non dal 6/3/2023 (pubblicazione); "solo se almeno 27" vale con le classi di oggi (ora
+detto); il conto dell'incasso è al netto del 3% ad AWS (ora detto).
 
 ## 8. Tempo, e la regola "molto prima della stima"
 
@@ -221,7 +231,7 @@ coincide con l'ora di un server esterno secondo la revisione del giro 6), contro
 non nel lavoro: le ore erano contate come lavoro fatto in fila da una persona (fonti lette una per una, 30-60 minuti per
 giro di revisione), mentre le ricerche e i revisori sono girati in parallelo e ogni giro ha preso 6-11 minuti fra un commit di correzione e il
 successivo (MISURATO dalla revisione del giro 6 sugli orari dei commit). La
-revisione da capo che la regola chiede è stata fatta: 8 giri, ogni volta con istanze nuove che hanno rifatto da sé tutti
+revisione da capo che la regola chiede è stata fatta: 9 giri, ogni volta con istanze nuove che hanno rifatto da sé tutti
 i conti e una parte delle fonti (la prova UVM l'hanno rifatta i revisori esterni dei giri 1-3 e le revisioni gstack del
 giro 1; le altre hanno confrontato i riassunti); il giro 5 ha trovato ancora una prova che per la regola non contava
 (FuriosaAI, R3), segno che i giri servono. Quello che manca davvero, e che un altro giro di revisione non dà, è scritto nei limiti: le prove di emulatore
