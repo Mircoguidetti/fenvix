@@ -1,5 +1,6 @@
-"""Banco diviso (ISA v2, decisione di Mirco del 19/12): la pipeline scrive solo i registri 0..R/2-1, la rete (SEND) solo
-R/2..R-1. Compila un chip con il compilatore della fase 2 usato da fuori (nessun suo file cambia) e conta, core per
+"""Banco diviso (ISA v2, decisione di Mirco del 19/12): la pipeline scrive solo i registri 0..R-Rn-1, la rete (SEND)
+solo R-Rn..R-1 (Rn = 256 nel contratto; qui i conti "sta" sono con la metà, Rn = R/2, e rete_parametro.sh li rifà per
+ogni Rn dai valori vivi). Compila un chip con il compilatore della fase 2 usato da fuori (nessun suo file cambia) e conta, core per
 core, i registri che il programma di oggi (ISA v1) fa scrivere:
   P = registri scritti dalla pipeline (campo rd di ogni istruzione che scrive un registro, tranne SEND)
   N = registri scritti dalla rete (campo rd dei SEND, nel core di arrivo)

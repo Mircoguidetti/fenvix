@@ -14,8 +14,14 @@ Programmi in `lab/rtl-fpga/n4-memoria/banco-diviso/`. Costo 0 €, su questa mac
   "diversi 0"). Inoltre la sintesi Yosys 0.72 (UltraScale+) delle varianti con la parte della rete più piccola, e la
   simulazione con Verilator 5.054 della variante scelta contro un modello.
 - **STIMATO:** i core per FPGA (formula di `a2/conti_a2.sh`). Che 256 registri per la rete bastino ad altri chip: sono
-  misurati solo questi due. Che un allocatore per parti arrivi al massimo dei valori vivi: sugli archi che girano
-  intorno al Vcycle può servire qualche registro in più.
+  misurati solo questi due. Che un allocatore per parti stia nei registri: i valori vivi sono un minimo. I revisori
+  del giro 1 l'hanno provato con un'allocazione vera (RIPORTATO dai loro rapporti in `gstack/`): uno con un allocatore
+  avido (pipeline al più 1.504 registri, rete 133), l'altro riallocando i programmi con la pipeline in 0-1.791 e i
+  `SEND` in 1.792-2.047 e facendo girare il modello di riferimento (Gemmini 1.527 e 84 registri, stesse uscite in 12
+  Vcycle; 64 core 1.246 e 133, 2 Vcycle). Un allocatore semplice può quindi usare molti più registri dei valori vivi
+  (1.504 contro 952 in un core), ma sta nei 1.792.
+- **Non contato:** il registro della costante 0 (letto, mai scritto, vale 0 dal caricamento), uno per core: il margine
+  resta di centinaia di registri (Pv + Nv + Hv al più 1.252 su 2.048).
 - **NON verificato:** i tempi (Yosys non piazza); come cambiano il VCPL e il numero di core quando il compilatore
   rispetta la regola (il compilatore non è cambiato).
 
@@ -85,6 +91,14 @@ la rete, si alza Rn (con 512 restano 420 / 504, con più LUTRAM).
 
 **Cosa resta da fare (lavori a parte, non fatti qui):**
 - il compilatore della fase 2 deve scegliere i registri dei `SEND` solo fra 1.792 e 2.047 e quelli della pipeline
-  solo sotto, poi rimisurare il VCPL;
+  solo sotto, riusando i registri quando un valore muore (oggi il core 28 di Gemmini usa 1.995 registri distinti della
+  pipeline per 1.187 valori vivi: senza riuso non sta nei 1.792), poi rimisurare il VCPL;
 - il modello di riferimento e il modello C++ devono controllare la regola nuova (oggi sono alla v1);
 - la fase 3 deve fare il banco come `rf_diviso_rete256_lutram.v`.
+
+## Revisione
+
+| Giro | gstack `review` (full, `--all-specialists`) | Revisore esterno (altra istanza di Claude, solo file e domanda) | Correzioni |
+| --- | --- | --- | --- |
+| 1 | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 6 BASSO (etichetta MISURATO su "stanno tutti"; costante 0 non contata; numeri di riga di `ISA.md` spostati in `RISULTATI-A4-A2.md` e `PIANO-v4.md`; cambio scritto in cima invece che in fondo e frase "la versione 1 resta aperta"; "In breve" di `N4-MEMORIA.md` senza la decisione; testi vecchi negli script) — `gstack/18-review-isa-v2.md` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO (Rn = 256 senza "deciso da Claude, da rivedere" in `ISA.md`), 2 BASSO ("con un clock solo"; costante 0) — `gstack/revisore-esterno-isa-v2.md` | tutte, tranne i numeri di riga in `PIANO-v4.md` (file di un altro thread: passati al coordinatore) |
+

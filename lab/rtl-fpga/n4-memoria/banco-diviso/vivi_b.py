@@ -3,7 +3,7 @@ all'indietro, ciclo per ciclo e girando due volte intorno al Vcycle, se il regis
 prima di una nuova scrittura visibile); poi ogni ciclo in cui serve si attribuisce alla scrittura che ha dato il valore
 (l'ultima visibile, anche del Vcycle prima). In più il registro è occupato da ogni scrittura dal ciclo dopo l'emissione
 all'arrivo. Conta per ciclo i registri occupati da valori della pipeline (Pv) e della rete (Nv).
-Uso: python -I vivi_b.py PROG.pkl PRIMO.tsv [--core fpga:core ...] [--campione n]  (confronta con la tabella del primo)
+Uso: python -I vivi_b.py PROG.pkl PRIMO.tsv [--campione n]  (confronta con la tabella del primo)
 """
 import argparse
 import collections

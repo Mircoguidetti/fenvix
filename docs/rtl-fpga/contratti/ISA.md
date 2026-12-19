@@ -1,16 +1,9 @@
 # Contratto ISA del motore, versione 2 (19/12/2026; versione 1 del 16/12/2026, dopo la plan-eng-review: rapporto `fase2/gstack/02-plan-eng-review-isa.md`)
 
-**Cambio dalla versione 1 alla 2 (19/12/2026, decisione di Mirco: banco dei registri diviso):** i registri di un core
-sono divisi in due parti. I registri 0 ... R − Rn − 1 li scrive solo la pipeline, i registri R − Rn ... R − 1 solo la
-rete (`SEND`); Rn = 256 (§1, §2 punto 5, §4, §8). Così il banco dei registri ha una sola porta di scrittura per parte e
-usa 4 BRAM per core invece di 8 (prova A2, `n4-memoria/RISULTATI-A4-A2.md`; misura di Rn in
-`n4-memoria/BANCO-DIVISO.md`). Il cambio l'ha fatto il thread N4 (non il padrone) con il sì di Mirco del 19/12.
-**Non ancora alla versione 2:** il compilatore, il modello di riferimento e il modello C++ della fase 2 (scrivono
-`isa` = 1 e non controllano la regola nuova; il compilatore di oggi la viola in quasi tutti i core): aggiornarli è un
-lavoro a parte.
+Cambi dalla versione 1: §9 in fondo (v2 del 19/12: banco dei registri diviso).
 
-- Padrone: thread della fase 2 (PROGETTO-fase2, T1). La versione 1 resta aperta finché nessun altro la usa: fino a
-  quel momento si corregge sul posto (nessun file `.fnxp` esiste fuori dalle prove: controllato con `git ls-files`).
+- Padrone: thread della fase 2 (PROGETTO-fase2, T1). La versione 1 è rimasta aperta finché nessun altro la usava
+  (chiusa il 19/12 con la versione 2, §9): fino a quel momento si correggeva sul posto (nessun file `.fnxp` esiste fuori dalle prove: controllato con `git ls-files`).
   Dal primo utilizzatore (fase 3: core vero su FPGA) ogni cambio alza la versione (`isa` nel JSON del programma) e
   il padrone avvisa i thread che la usano. *Deciso da Claude, da revisionare* (review del modello, giro 3).
 - Tabella unica delle istruzioni: `contratti/isa.csv`. Questo testo, l'assemblatore del compilatore e il decodificatore
@@ -35,9 +28,11 @@ lavoro a parte.
   istruzioni per core non sta in 1 core; il numero di core minimo lo dà il compilatore (le prove piccole della fase 1
   usano k = 1, 2, 4, 8, i Rocket il k che serve).
 - MISURATO per la versione 2 (19/12, `n4-memoria/BANCO-DIVISO.md`): nei programmi della fase 2 (64 core a k 256 e
-  Gemmini 16×16 a k 80) al più 1.187 valori della pipeline e 133 della rete vivi insieme in un core: con Rn = 256
-  stanno tutti i core, con Rn = 1.024 (metà) no (3 core di Gemmini su 80). Banco con Rn = 256: 4 RAMB36 e la parte
-  della rete in LUTRAM (Yosys 0.72, UltraScale+).
+  Gemmini 16×16 a k 80) al più 1.187 valori della pipeline e 133 della rete vivi insieme in un core; con Rn = 1.024
+  (metà) 3 core di Gemmini su 80 hanno più valori vivi della pipeline che registri. Che con Rn = 256 tutti i core
+  stiano è STIMATO dai valori vivi, e lo hanno confermato i revisori del 19/12 con un'allocazione vera (riallocazione
+  e modello di riferimento: stesse uscite). Banco con Rn = 256: 4 RAMB36 e la parte della rete in LUTRAM (Yosys 0.72,
+  UltraScale+).
 - NON verificato: che questo core stia nella VU47P alle frequenze del piano (lo misura la fase 3).
 
 ## 1. Macchina
@@ -144,7 +139,7 @@ Differenze da Manticore, e perché:
   stesso registro non possono essere in volo insieme (§2).
 - (v2) Un `SEND` scrive solo nella parte della rete del core di arrivo: `#rd` ≥ R − Rn (§1, §2 punto 5). Le due porte
   di scrittura vanno così in due memorie diverse, ognuna con una sola scrittura per ciclo: il banco usa 4 BRAM per core
-  (con 2 scritture nello stesso banco ne servirebbero 8, `n4-memoria/RISULTATI-A4-A2.md`).
+  (con 2 scritture nello stesso banco e un clock solo ne servirebbero 8, `n4-memoria/RISULTATI-A4-A2.md`).
 - Differenza da Manticore: lì ogni messaggio arrivato diventa un'istruzione `SET` scritta nella memoria di programma
   (RIPORTATO, arXiv 2301.09413, app. A.2), quindi il banco ha una sola porta di scrittura; qui il messaggio scrive
   direttamente nella parte della rete, senza istruzioni in più. Il numero di cicli per salto (1) e il modo di entrare
@@ -208,3 +203,17 @@ Due file con lo stesso nome:
   né parole in più (ogni `inizio` è la fine del core prima), 8 byte ciascuna in ordine little-endian.
   Binario perché sul Rocket a 64 core le istruzioni sono milioni (STIMATO: 1,5 milioni di operazioni FNX-IR,
   MISURATO in fase 1) e in JSON come testo occuperebbero decine di MB; è anche quello che la fase 3 carica nella FPGA.
+
+## 9. Cambi di versione
+
+**Versione 2 (19/12/2026).** Decisione di Mirco (19/12, banco dei registri diviso): i registri di un core
+sono divisi in due parti. I registri 0 ... R − Rn − 1 li scrive solo la pipeline, i registri R − Rn ... R − 1 solo la
+rete (`SEND`) (§1, §2 punto 5, §4, §8). Rn = 256 è *deciso da Claude, da rivedere*: Mirco aveva
+scelto le due metà, ma a metà 3 core di Gemmini non stanno, e la rete usa al più 133 registri (`BANCO-DIVISO.md`). Così il banco dei registri ha una sola porta di scrittura per parte e
+usa 4 BRAM per core invece di 8 (con un clock solo) (prova A2, `n4-memoria/RISULTATI-A4-A2.md`; misura di Rn in
+`n4-memoria/BANCO-DIVISO.md`). Il cambio l'ha fatto il thread N4 (non il padrone) con il sì di Mirco del 19/12.
+**Non ancora alla versione 2:** il compilatore, il modello di riferimento e il modello C++ della fase 2 (scrivono
+`isa` = 1 e non controllano la regola nuova; il compilatore di oggi la viola in quasi tutti i core): aggiornarli è un
+lavoro a parte.
+Avviso ai thread che usano l'ISA (regola dei contratti, `PIANO-v4.md`): passato al coordinatore, perché nel progetto
+nessun thread scrive a un altro senza il sì di Mirco.
