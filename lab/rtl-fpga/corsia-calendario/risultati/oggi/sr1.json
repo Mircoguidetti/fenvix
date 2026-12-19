@@ -1,0 +1,60 @@
+{
+ "chip": "/tmp/sr1/dt.fnx",
+ "sha": "c85b82ce78ab799f",
+ "righe": [
+  {
+   "k": 32,
+   "sposta": false,
+   "vcpl": 1680,
+   "vcpl_migliorato": 1679,
+   "vcpl_fuso": 1644,
+   "vcpl_fuso_migliorato": 1635,
+   "secondi": 18.7
+  },
+  {
+   "k": 32,
+   "sposta": true,
+   "vcpl": 1667,
+   "vcpl_migliorato": 1581,
+   "vcpl_fuso": 1605,
+   "vcpl_fuso_migliorato": 1478,
+   "secondi": 21.6
+  },
+  {
+   "k": 64,
+   "sposta": false,
+   "vcpl": 1656,
+   "vcpl_migliorato": 1656,
+   "vcpl_fuso": 1545,
+   "vcpl_fuso_migliorato": 1545,
+   "secondi": 22.7
+  },
+  {
+   "k": 64,
+   "sposta": true,
+   "vcpl": 1617,
+   "vcpl_migliorato": 1586,
+   "vcpl_fuso": 1478,
+   "vcpl_fuso_migliorato": 1457,
+   "secondi": 24.2
+  },
+  {
+   "k": 128,
+   "sposta": false,
+   "vcpl": 1659,
+   "vcpl_migliorato": 1659,
+   "vcpl_fuso": 1417,
+   "vcpl_fuso_migliorato": 1416,
+   "secondi": 39.6
+  },
+  {
+   "k": 128,
+   "sposta": true,
+   "vcpl": 1659,
+   "vcpl_migliorato": 1659,
+   "vcpl_fuso": 1417,
+   "vcpl_fuso_migliorato": 1416,
+   "secondi": 40.3
+  }
+ ]
+}

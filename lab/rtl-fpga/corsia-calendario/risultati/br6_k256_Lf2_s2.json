@@ -1,0 +1,212 @@
+{
+ "chip": "/tmp/br6/dt.fnx",
+ "sha": "8a42bc609cba2f08",
+ "F": 1,
+ "k": 256,
+ "L": 14,
+ "Lf": 2,
+ "nf": 8,
+ "salto": 2,
+ "salto_ff": 1,
+ "varianti": [
+  "gruppo:isa",
+  "separati:isa"
+ ],
+ "vcpl_compilatore": 3889,
+ "fpga": [
+  {
+   "vcpl_oggi": 3889,
+   "nodi_oggi": 333092,
+   "controllo_senza_corsia": "ok",
+   "oggi_migliorato": {
+    "vcpl": 3889,
+    "giri": [
+     3889,
+     3889,
+     3889,
+     3889,
+     3889,
+     3889,
+     3889,
+     3889,
+     3889,
+     3889,
+     3889
+    ],
+    "verifica": {}
+   },
+   "modello_limite_oggi": 3873,
+   "modello_riga": {
+    "veloci": 7833,
+    "inoltro": 932,
+    "cammino": 1280,
+    "carico": 1448,
+    "core": 1379,
+    "corsia": 1385,
+    "limite": 1448
+   },
+   "modello_fermata": "corsia",
+   "modello_passi": 172,
+   "modello_trovato": 2.686,
+   "nodi_veloci_modello": 7833,
+   "varianti": {
+    "gruppo:isa": {
+     "istruzioni_corsia": 7693,
+     "tolti": {
+      "scrivi": 98,
+      "memoria": 42
+     },
+     "verifica": {},
+     "nodi": {
+      "copia corsia": 202,
+      "copia normale": 3056,
+      "invio corsia": 2859,
+      "invio normale": 13326,
+      "op corsia": 7693,
+      "op normale": 292069,
+      "scrivi corsia": 180,
+      "scrivi normale": 21837
+     },
+     "vcpl_corsia": 2308,
+     "migliorato": {
+      "vcpl": 1885,
+      "guadagno": 2.063,
+      "giri": [
+       2308,
+       2038,
+       2014,
+       2028,
+       2038,
+       2091,
+       1978,
+       1976,
+       1885,
+       1885,
+       1901
+      ],
+      "guadagno_contro_oggi_migliorato": 2.063,
+      "verifica": {}
+     },
+     "limite": 1593,
+     "limite_core_peggiore": {
+      "core": 61,
+      "corsia": false,
+      "valore": 1593
+     },
+     "distacco": 1.449,
+     "guadagno": 1.685,
+     "carico_max_normale": 1449,
+     "carico_corsia_max": 10934,
+     "cammino": 1280,
+     "registri_corsia": {
+      "0": 1771
+     },
+     "registri_max_normale": 649,
+     "affinato": {
+      "vcpl": 1885,
+      "istruzioni_corsia": 7693,
+      "passi": [
+       1885,
+       2014,
+       1999,
+       2002,
+       1996,
+       2049,
+       2037,
+       2002,
+       2031,
+       2025,
+       2024,
+       2019,
+       2009
+      ],
+      "verifica": {},
+      "limite": 1593,
+      "guadagno_contro_oggi_migliorato": 2.063
+     }
+    },
+    "separati:isa": {
+     "istruzioni_corsia": 7693,
+     "tolti": {
+      "scrivi": 98,
+      "memoria": 42
+     },
+     "verifica": {},
+     "nodi": {
+      "copia corsia": 211,
+      "copia normale": 3087,
+      "invio corsia": 2955,
+      "invio normale": 13337,
+      "op corsia": 7693,
+      "op normale": 292069,
+      "scrivi corsia": 180,
+      "scrivi normale": 21837
+     },
+     "vcpl_corsia": 2355,
+     "migliorato": {
+      "vcpl": 2009,
+      "guadagno": 1.936,
+      "giri": [
+       2355,
+       2214,
+       2140,
+       2134,
+       2125,
+       2119,
+       2052,
+       2034,
+       2032,
+       2014,
+       2009
+      ],
+      "guadagno_contro_oggi_migliorato": 1.936,
+      "verifica": {}
+     },
+     "limite": 1595,
+     "limite_core_peggiore": {
+      "core": 61,
+      "corsia": false,
+      "valore": 1595
+     },
+     "distacco": 1.476,
+     "guadagno": 1.651,
+     "carico_max_normale": 1452,
+     "carico_corsia_max": 1473,
+     "cammino": 1280,
+     "registri_corsia": {
+      "0": 237,
+      "1": 325,
+      "2": 258,
+      "3": 355,
+      "4": 303,
+      "5": 236,
+      "6": 267,
+      "7": 220
+     },
+     "registri_max_normale": 668,
+     "affinato": {
+      "vcpl": 2009,
+      "istruzioni_corsia": 7693,
+      "passi": [
+       2009,
+       2140,
+       2250,
+       2286,
+       2237,
+       2174,
+       2201,
+       2202,
+       2195,
+       2194
+      ],
+      "verifica": {},
+      "limite": 1595,
+      "guadagno_contro_oggi_migliorato": 1.936
+     }
+    }
+   },
+   "secondi": 1118.0,
+   "memoria_max_mb": 3148
+  }
+ ]
+}

@@ -144,6 +144,42 @@ def assegna_separati(nodi, veloce, ks, nf):
     return dove
 
 
+def assegna_da_gruppo(Pg, Rg, nf):
+    """Piano B 3 per `separati`: il calendario `gruppo` (nf posti, registri in comune) emette al massimo nf istruzioni
+    della corsia per ciclo; qui le si dà, ciclo per ciclo, a nf core veloci separati, preferendo il core dove sta già
+    un produttore veloce dei suoi operandi (meno SEND fra core veloci). Rende {istruzione: core veloce j}."""
+    op = {z.n for z in Pg.nodi if z.tipo == 'op' and Rg.veloce(z.core)}
+    pred = collections.defaultdict(list)
+    for z in Pg.nodi:
+        if z.n in op:
+            for s, _c in Rg.succ[z.n]:
+                if s.n in op:
+                    pred[s.n].append(z)
+    per_t = collections.defaultdict(list)
+    for n in op:
+        per_t[Pg.nodi[n].t].append(Pg.nodi[n])
+    dove, carico = {}, [0] * nf
+    for t in sorted(per_t):
+        liberi = set(range(nf))
+        for z in sorted(per_t[t], key=lambda z: (-z.prio, z.n)):
+            pref = collections.Counter(dove[p.k] for p in pred[z.n] if p.k in dove)
+            j = next((j for j, _c in pref.most_common() if j in liberi), None)
+            if j is None:
+                j = min(liberi, key=lambda x: (carico[x], x))
+            liberi.discard(j)
+            dove[z.k] = j
+            carico[j] += 1
+    return dove
+
+
+def divisione_da_gruppo(div, dove):
+    base = div.NX * div.NY
+    core = dict(div.core)
+    for k, j in dove.items():
+        core[k] = base + j
+    return Divisione(core, div.mem_core, div.NX, div.NY, div.k, div.km1, div.secondi)
+
+
 # ---------------------------------------------------------------- 4. calendario a lista con latenza per core
 
 class Regole:
@@ -354,14 +390,17 @@ def affina(W, div, L, esporta, P0, veloce, modo, invio, a, partenza):
     """Piano B 2: l'insieme dei nodi veloci scelto dal modello non sa i costi veri (SEND, rete, posti). A ogni passo si
     mettono nella corsia le istruzioni dei core normali sulla catena critica del calendario vero (non LLD/LST), si rifà
     il grafo con `pianifica` e il calendario (con `migliora`, `a.migliora_affina` giri); si tiene il migliore. Si ferma
-    dopo `a.affina` passi o quando il migliore non scende da `a.pazienza` passi o non resta niente da spostare.
-    Rende (VCPL migliore, istruzioni nella corsia, storia, piano e regole del migliore)."""
+    dopo `a.affina` passi o quando il migliore (con gli stessi giri) non scende da `a.pazienza` passi o non resta niente
+    da spostare. Rende (VCPL migliore, istruzioni nella corsia, storia, piano e regole del migliore); storia[0] è la
+    partenza con `a.migliora` giri, storia[1] la stessa con `a.migliora_affina` giri."""
     I = W.istr
     nodo_di = {z.k: z.n for z in P0.nodi if z.tipo == 'op'}
     ks = {P0.nodi[n].k for n in veloce if P0.nodi[n].tipo == 'op' and I[P0.nodi[n].k]['nome'] not in MEMORIA}
     P, R, v, giri0 = partenza
     migliore = (v, set(ks), P, R, giri0)
-    storia, fermi = [v], 0
+    # la fermata confronta calendari fatti con gli stessi giri di `migliora` (la partenza ne ha di più)
+    pari, _st = migliora(P, R, modo, a.migliora_affina)
+    storia, fermi = [v, pari], 0
     for _ in range(a.affina):
         nuovi = {z.k for z, _att in catena_critica(P, R)
                  if z.tipo == 'op' and not R.veloce(z.core) and I[z.k]['nome'] not in MEMORIA} - ks
@@ -374,7 +413,9 @@ def affina(W, div, L, esporta, P0, veloce, modo, invio, a, partenza):
         v, _st = migliora(P, R, modo, a.migliora_affina)
         storia.append(v)
         if v < migliore[0]:
-            migliore, fermi = (v, set(ks), P, R, a.migliora_affina), 0
+            migliore = (v, set(ks), P, R, a.migliora_affina)
+        if v < pari:
+            pari, fermi = v, 0
         else:
             fermi += 1
             if fermi >= a.pazienza:
@@ -459,6 +500,7 @@ def misura_fpga(W, div, L, esporta, P0, a):
     out.update(modello_limite_oggi=riga0['limite'], modello_riga=riga, modello_fermata=fermata, modello_passi=passi,
                modello_trovato=round(P0.vcpl / riga['limite'], 3), nodi_veloci_modello=len(veloce))
     out['varianti'] = {}
+    finale_gruppo = {}
     for var in a.varianti:
         modo, invio = var.split(':')
         d2, n_istr, tolti = divisione_con_corsia(W, div, P0.nodi, veloce, modo, a.nf)
@@ -503,9 +545,26 @@ def misura_fpga(W, div, L, esporta, P0, a):
             if invio == 'fuso' and a.migliora:
                 m['affinato']['guadagno_contro_fuso_senza_corsia_migliorato'] = round(
                     out['fuso_senza_corsia_migliorato']['vcpl'] / va, 3)
+            if modo == 'gruppo' and a.da_gruppo:
+                finale_gruppo[invio] = (Pa, Ra)
             del Pa, Ra
         out['varianti'][var] = m
         del P, R
+    for invio, (Pg, Rg) in sorted(finale_gruppo.items()):     # piano B 3: separati dal calendario gruppo migliore
+        dove = assegna_da_gruppo(Pg, Rg, a.nf)
+        del Pg, Rg
+        P = piano_senza_calendario(W, divisione_da_gruppo(div, dove), L, esporta)
+        R = Regole(P, div.NX, div.NY, L, a.Lf, a.nf, a.salto, invio, a.salto_ff)
+        v = calendario_lista(P, R, 'separati')
+        lim = limite(P, R, 'separati')[0]
+        vm, storia = migliora(P, R, 'separati', a.migliora)
+        base = (out['fuso_senza_corsia_migliorato']['vcpl'] if invio == 'fuso' else out['oggi_migliorato']['vcpl'])
+        out['varianti'][f'separati_da_gruppo:{invio}'] = {
+            'istruzioni_corsia': len(dove), 'vcpl_corsia': v, 'limite': lim, 'vcpl_migliorato': vm, 'giri': storia,
+            'verifica': verifica(P, R, 'separati', vm), 'carico_corsia': collections.Counter(dove.values()),
+            'guadagno_migliorato': round(base / vm, 3)}
+        del P, R
+    finale_gruppo.clear()
     out['secondi'] = round(time.time() - t0, 1)
     out['memoria_max_mb'] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
     return out
@@ -528,9 +587,13 @@ def main(argv=None):
     p.add_argument('--affina', type=int, default=0, help='passi del piano B 2 (`affina`)')
     p.add_argument('--migliora-affina', dest='migliora_affina', type=int, default=5)
     p.add_argument('--pazienza', type=int, default=8)
+    p.add_argument('--da-gruppo', dest='da_gruppo', action='store_true',
+                   help='piano B 3: separati assegnati dal calendario gruppo migliore (serve --affina e --migliora)')
     p.add_argument('--registri', action='store_true', help='conta i registri usati (corsia e core normali)')
     a = p.parse_args(argv)
     a.varianti = a.varianti.split(',')
+    if a.da_gruppo and not (a.affina and a.migliora and any(v.startswith('gruppo:') for v in a.varianti)):
+        p.error('--da-gruppo serve con --affina, --migliora e una variante gruppo:')
     assert all(v in ('gruppo:isa', 'gruppo:fuso', 'separati:isa', 'separati:fuso') for v in a.varianti), a.varianti
     testo = open(a.fnx).read()
     sha = hashlib.sha256(testo.encode()).hexdigest()[:16]
