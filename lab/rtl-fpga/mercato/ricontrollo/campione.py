@@ -6,7 +6,9 @@ import csv, random
 g = list(csv.DictReader(open('dati/gruppi-per-azienda.csv'), delimiter=';'))
 p = list(csv.DictReader(open('dati/prove.csv'), delimiter=';'))
 r = random.Random(20261219)
-c1 = sorted(x['azienda'] for x in g if x['gruppo'] == 'C1' and x['zona'] == 'fuori')
+# campione estratto il 19/12 dalle 81 C1 di allora; FuriosaAI è passata in C1 dopo (giro 6, regola sugli esempi):
+# la tolgo per rifare lo stesso campione
+c1 = sorted(x['azienda'] for x in g if x['gruppo'] == 'C1' and x['zona'] == 'fuori' and x['azienda'] != 'FuriosaAI')
 d1 = sorted(x['azienda'] for x in g if x['gruppo'] == 'D1' and x['zona'] == 'fuori')
 print(f'C1 fuori: {len(c1)}; D1 fuori: {len(d1)}')
 for a in r.sample(c1, 12):

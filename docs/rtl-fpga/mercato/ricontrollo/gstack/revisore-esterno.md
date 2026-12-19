@@ -53,3 +53,12 @@ scritto) e riletto sponsor, 15 file GitHub, PlanV, Efficient.
   Verilator. Corretto: FuriosaAI fra le prove deboli (8 su 16); senza di lei B 11 e C1 82 fuori dalla Cina.
 - B1 testo su Velaura in §3 diverso da §7: allineato.
 - Nota: il ricontrollo è durato circa un'ora contro 11-17 h stimate: scritto in RICONTROLLO.md §8.
+
+## Giro 6 (19/12/2026, revisore nuovo)
+
+Esito: **PULITO** (0 CRITICO, 0 ALTO, 1 MEDIO, 4 BASSO). Ha rifatto tutto (anche la mutazione: C1 58), i 15 file
+GitHub, sponsor, PlanV, annuncio di FuriosaAI, comunicato EdgeCortix.
+- M1 MEDIO: FuriosaAI tolta dalla regola ma tenuta nei conti. Applicata la regola: R3, FuriosaAI in C1, conti rifatti,
+  MERCATO.md aggiornato (18 con Verilator, B 11, C1 83, soglie 27 e 68).
+- B1 righe nuove di fonti-verificate.csv nel file sbagliato (spostate); B2 §8 diceva che ogni giro aveva rifatto la prova
+  UVM (corretto); B3 totale di STIMA.md (17,5-27,5 h); B4 "7 delle 16" in MERCATO.md (7 delle 15).
