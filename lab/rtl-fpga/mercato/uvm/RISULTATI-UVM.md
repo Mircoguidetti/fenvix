@@ -6,7 +6,10 @@ Data: 18/12/2026. Macchina: questo contenitore. Costo: 0 €.
 
 - **Verificato (MISURATO):** il banco UVM della UART di OpenTitan (commit `77efd231dc925f61f449cf517f8a46563731aba5`)
   **non compila** con Verilator 5.054, né con UVM 1.2 né con UVM 2020.3.1, senza toccare i suoi file.
-  L'impianto della prova funziona: l'esempio UVM pubblico di Antmicro compila e gira con 0 errori UVM.
+  L'impianto della prova funziona: l'esempio UVM pubblico di Antmicro compila e gira con 0 errori UVM e lo scoreboard
+  fa 10 confronti uguali (con il risolutore z3 nel PATH, come chiede il suo README; corretto il 19/12: fino ad allora la
+  corsa era senza z3, `randomize()` falliva senza errori UVM (solo avvisi di Verilator), lo scoreboard non confrontava nulla e la corsa finiva
+  con 141 in 11 lanci su 40 fatti 8 alla volta, 0 su 20 uno dopo l'altro; i conteggi di OpenTitan non cambiano).
 - **Verificato (MISURATO), solo come diagnosi:** correggendo a mano 8 file di OpenTitan in modo equivalente, ci si ferma
   su un limite di Verilator (parametro di tipo ereditato dalla classe base usato in un metodo scritto fuori dalla classe)
   che poi produce errori interni dentro la libreria UVM. Il modello compare in 127 file di OpenTitan.
@@ -64,7 +67,7 @@ bash esegui.sh  /home/claude/uvmprova     # compila tutto; riassunti in log/
 
 | Prova | UVM | Opzioni | Esito | Riassunto |
 |---|---|---|---|---|
-| controllo: esempio Antmicro | 2020.3.1 | comando del suo README | compila e gira: UVM_ERROR 0, UVM_FATAL 0 | `log/obj_ex_run.txt` |
+| controllo: esempio Antmicro | 2020.3.1 | comando del suo README | compila e gira: UVM_ERROR 0, UVM_FATAL 0, 10 confronti dello scoreboard, 0 diversi (con z3, 19/12) | `log/obj_ex_run.txt` |
 | OpenTitan UART così com'è | 2020.3.1 | nessuna | 29 errori | `log/obj_core.txt` |
 | OpenTitan UART così com'è | 1.2 | nessuna | 26 errori | `log/obj_12a.txt` |
 | OpenTitan UART così com'è | 1.2 | `-UVERILATOR` | **3 errori di sintassi** | `log/obj_12b.txt` |
@@ -87,7 +90,8 @@ Diagnosi (NON "così com'è"; serve solo a capire quanto è lontano): le copie c
 finale). Passi fatti a mano, in ordine; i registri intermedi `log/obj_12c.txt` ... `log/obj_12g.txt` sono riassunti
 scritti a mano durante la diagnosi e **non li rifà nessuno script**: i diff sono cambiati da un passo all'altro, quindi
 solo lo stato finale (`log/obj_v1.txt`) si rifà con `esegui.sh`. I riassunti di `esegui.sh` (`obj_ex_run`, `obj_core`,
-`obj_12a`, `obj_12b`, `obj_v1`) sono stati rigenerati con lo script il 18/12/2026 (percorsi assoluti, con il conteggio):
+`obj_12a`, `obj_12b`, `obj_v1`) sono stati rigenerati con lo script il 18/12/2026 (percorsi assoluti, con il conteggio;
+`obj_ex_run` rifatto il 19/12 con z3, gli altri quattro rifatti il 19/12 sono uguali tolti percorso e secondi):
 - tolto `automatic` dai prototipi → appaiono errori su macro di OpenTitan che dvsim definisce (`+define+UVM` in
   `hw/dv/tools/dvsim/common_sim_cfg.hjson`); aggiunta quella definizione;
 - poi un **errore interno di Verilator** ("REFDTYPE 'REQ' not linked to type", `tl_host_seq.sv:87`): `REQ` è il tipo

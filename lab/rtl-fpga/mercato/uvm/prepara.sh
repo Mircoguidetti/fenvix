@@ -5,11 +5,21 @@
 # Genera con regtool di OpenTitan (non modificato) i due file che FuseSoC produrrebbe: pacchetto RAL e asserzioni CSR della UART.
 # Costruisce la lista dei file (uart_abs.f) con elenco_file.py (risolutore dei .core senza FuseSoC).
 set -eu
-W=$1; QUI=$(cd "$(dirname "$0")" && pwd)
-mkdir -p "$W"; cd "$W"
+unset CDPATH; QUI=$(cd "$(dirname "$0")" && pwd)
+[ -n "${1:-}" ] || { echo "manca la cartella di lavoro"; exit 2; }
+mkdir -p -- "$1"; W=$(cd -- "$1" && pwd); [ "$W" -ef "$1" ] || { echo "cartella di lavoro $1 non utilizzabile"; exit 2; }   # assoluta: finisce dentro uart_abs.f
+case "$W" in *[!A-Za-z0-9/._+-]*) echo "la cartella di lavoro può contenere solo lettere, cifre e / . _ + -: $W"; exit 2;; esac
+cd "$W"
 prendi() { # cartella url commit [percorsi sparsi...]
   local d=$1 u=$2 c=$3; shift 3
-  [ -d "$d/.git" ] && return 0
+  # già pronta solo se il checkout è finito (git scrive HEAD per ultimo). Lo script non cancella mai nulla: se la
+  # cartella c'è ma non è pronta (scaricamento interrotto o cartella d'altri) si ferma e chiede di toglierla a mano.
+  # Pronta = il repo è proprio $d (non un repo che la contiene) e HEAD è il commit fissato $c.
+  if [ -d "$d/.git" ] && [ "$(git -C "$d" rev-parse --show-toplevel 2>/dev/null)" -ef "$d" ] \
+     && [ "$(git -C "$d" rev-parse -q --verify HEAD 2>/dev/null)" = "$c" ]; then return 0; fi
+  if [ -e "$d" ] || [ -L "$d" ]; then
+    echo "$W/$d c'è ma non è lo scaricamento finito del commit $c: non lo tocco. Toglilo a mano e rilancia"; exit 2
+  fi
   git init -q "$d"; git -C "$d" remote add origin "$u"
   if [ $# -gt 0 ]; then git -C "$d" sparse-checkout set "$@"; fi
   git -C "$d" fetch -q --depth 1 --filter=blob:none origin "$c"
