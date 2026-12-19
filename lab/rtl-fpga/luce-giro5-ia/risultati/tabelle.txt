@@ -1,3 +1,8 @@
+esterna-4g16.txt                           corse 3  rapporto min 1.80 mediana 1.81 max 1.85  | mediane: verilator 2720, lotti 4976, rapporto 1.83
+esterna-8g16.txt                           corse 3  rapporto min 1.99 mediana 2.00 max 2.01  | mediane: verilator 1189, lotti 2389, rapporto 2.01
+esterna-gemmini16.txt                      corse 3  rapporto min 0.37 mediana 0.38 max 0.42  | mediane: verilator 52781, lotti 20210, rapporto 0.38
+esterna-gemmini32.txt                      corse 3  rapporto min 0.36 mediana 0.37 max 0.40  | mediane: verilator 30365, lotti 11099, rapporto 0.37
+esterna-gemmini32serie.txt                 corse 3  rapporto min 0.91 mediana 0.95 max 1.00  | mediane: verilator 9889, lotti 9389, rapporto 0.95
 misura-4g16-a.txt                          corse 5  rapporto min 1.76 mediana 1.84 max 1.91  | mediane: verilator 2617, lotti 4837, rapporto 1.85
 misura-4g16-programma.txt                  corse 5  rapporto min 1.71 mediana 1.76 max 1.85  | mediane: verilator 2776, lotti 4871, rapporto 1.75
 misura-8g16-a.txt                          corse 5  rapporto min 1.94 mediana 1.97 max 1.99  | mediane: verilator 1198, lotti 2344, rapporto 1.96
@@ -6,11 +11,14 @@ misura-gemmini16-controllo.txt             corse 5  rapporto min 0.38 mediana 0.
 misura-gemmini16-stessi-cicli.txt          corse 5  rapporto min 0.39 mediana 0.41 max 0.45  | mediane: verilator 48307, lotti 19897, rapporto 0.41
 misura-gemmini32-programma.txt             corse 5  rapporto min 0.32 mediana 0.34 max 0.36  | mediane: verilator 32210, lotti 10890, rapporto 0.34
 misura-gemmini32.txt                       corse 5  rapporto min 0.34 mediana 0.35 max 0.43  | mediane: verilator 30400, lotti 10595, rapporto 0.35
+misura-gemmini32serie-programma.txt        corse 5  rapporto min 0.90 mediana 1.03 max 1.08  | mediane: verilator 8958, lotti 8938, rapporto 1.00
 parallelo-4g16.txt                         corse 3  rapporto min 1.85 mediana 1.88 max 1.94  | mediane: verilator 10377, lotti 19511, rapporto 1.88
 parallelo-8g16.txt                         corse 3  rapporto min 1.71 mediana 1.75 max 1.77  | mediane: verilator 4813, lotti 8219, rapporto 1.71
+parallelo-gemmini32serie.txt               corse 3  rapporto min 0.89 mediana 0.95 max 0.96  | mediane: verilator 40112, lotti 38076, rapporto 0.95
 
 codice (byte di testo, size): chip  verilator  lotti_b8  lotti/verilator
   g16     2.37 MB   3.19 MB  1.34
   g32     2.87 MB   5.04 MB  1.75
+  g32s    4.03 MB   6.27 MB  1.56
   4g16    7.54 MB  11.64 MB  1.54
   8g16   14.24 MB  22.83 MB  1.60

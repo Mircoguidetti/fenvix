@@ -13,6 +13,12 @@ import freechips.rocketchip.system.BaseConfig
 class FnxGemmini32ProvaConfig extends Config(
   new DefaultGemminiConfig(GemminiConfigs.largeChipConfig) ++ new WithSbus128 ++ new FnxDefaultProvaConfig)
 
+/** Gemmini 32 × 32 uguale al 16 × 16 di serie in tutto tranne la mesh (defaultConfig con meshRows = meshColumns = 32):
+  * controllo chiesto dalla revisione del giro 5, perché largeChipConfig ha anche funzioni ridotte (da chipConfig). */
+class FnxGemmini32SerieProvaConfig extends Config(
+  new DefaultGemminiConfig(GemminiConfigs.defaultConfig.copy(meshRows = 32, meshColumns = 32)) ++
+  new WithSbus128 ++ new FnxDefaultProvaConfig)
+
 /** N tile Rocket grandi, ognuno con il suo Gemmini 16 × 16 di serie (BuildRoCC di DefaultGemminiConfig vale per ogni
   * tile), come FnxMultiProvaConfig di ../../fase1/rocket/FnxRocket.scala più Gemmini e il bus a 128 bit. */
 class FnxNGemmini16ProvaConfig(n: Int) extends Config(

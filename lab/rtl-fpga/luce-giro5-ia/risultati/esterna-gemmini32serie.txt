@@ -1,0 +1,4 @@
+# Gemmini 32x32 di serie: tempo da fuori del processo intero, taskset -c 2, 15000 cicli. MISURATO 19/12/2026.
+corsa 1 verilator 10318 lotti_b8 9389 rapporto_b8 0.910
+corsa 2 verilator 9889 lotti_b8 9414 rapporto_b8 0.952
+corsa 3 verilator 9377 lotti_b8 9388 rapporto_b8 1.001
