@@ -12,8 +12,9 @@ vende solo a prodotto finito (fase 6). Ogni numero fuori da questa riga non entr
 
 ## In breve
 
-**La conclusione regge: il ricontrollo non la ribalta.** Con i soli test Verilator il mercato resta piccolo, e per
-banchi UVM come quello di OpenTitan serve il Piano B. I gruppi escono uguali in tre modi,
+**La conclusione regge: il ricontrollo non la ribalta.** Con i soli test Verilator il mercato che si vede resta
+piccolo (almeno 18 aziende e almeno 0,80-2,4 M$ l'anno; è un minimo, un massimo non lo abbiamo: il punto 4 misura il
+rapporto C1/(A+B), non la grandezza assoluta), e per banchi UVM come quello di OpenTitan serve il Piano B. I gruppi escono uguali in tre modi,
 le prove "Verilator sì" di A e B e un campione di C1 dicono quello che dice il repo (le prove di emulatore e FPGA che
 separano A da B non le ho rilette), e la prova UVM rifatta da zero dà gli stessi errori. Ho trovato
 tre imprecisioni (punto 6): due non cambiano nessun gruppo; la terza sposta FuriosaAI da B a C1 (la sua sola prova di
@@ -23,13 +24,16 @@ UVM del gruppo C1 abbiano bisogno del Piano B: è misurato su un banco nostro e 
 
 ## 1. Conti rifatti (MISURATO)
 
-- Gli 11 comandi di `MERCATO.md` §9 (tranne la ricerca GitHub, circa 45 minuti di rete) rifatti il 19/12 con uscita in
+- `MERCATO.md` §9 ha 15 comandi. Rifatti gli 11 di conto (tolte le 2 ricerche GitHub, circa 45 minuti di rete; la
+  prova UVM, rifatta a parte al punto 2; la prova slang, non rifatta perché pyslang non è installato su questa
+  macchina) il 19/12 con uscita in
   una cartella a parte: **tutte le uscite uguali byte per byte** ai file del repo (`diff -q`). Gruppi, velocità, costo e
   conti piccoli hanno così i loro due modi già scritti (Python e awk).
 - **Terzo modo per i gruppi** (`ricontrollo/terzo_modo.py`): parte dai file grezzi delle fonti (lavoro del 17/12,
   annunci nuovi, altre fonti, GitHub) e non da `dati/prove.csv`, che è l'ingresso comune di `gruppi.py` e `gruppi.awk`.
   Un errore in `prove.py` sarebbe passato in tutti e due i modi vecchi; qui no (prova della revisione gstack: rotta la
-  regola UVM in una copia di `prove.py`, `gruppi.py` scende a C1 58, `terzo_modo.py` resta a 81). Non è indipendente
+  regola UVM in una copia di `prove.py`, prima di R3 `gruppi.py` scendeva a C1 58 fuori dalla Cina e `terzo_modo.py`
+  restava a 81; rifatta dopo R3 il 19/12, MISURATO: 59 e 82). Non è indipendente
   nell'abbinamento dei nomi: la tabella dei nomi scritti in un altro modo è la stessa scelta di `prove.py`. Risultato:
   prima della correzione R3 (punto 6) **A 7, B 12, C1 82, C2 17, D1 156, D2 6** (fuori dalla Cina 4, 12, 81, 15, 99, 6),
   stesso gruppo per tutte le 280 aziende; senza la pagina degli sponsor A 6, B 11, C1 83, C2 18. Dopo R3, con i dati
@@ -59,12 +63,15 @@ stessi numeri.
   FuriosaAI il file è il README di una libreria cocotb (`cocotbext-fcov`) con esempi che girano su Verilator (e VCS e
   Questa), in parte copiati da cocotb. La regola di `MERCATO.md` §2 dice che gli esempi non contano, ed è stata
   applicata così ad altre aziende (`dati/github-controllo.md`). Cercata il 19/12 un'altra prova: gli annunci di
-  FuriosaAI (furiosa.ai, "Design Verification Engineer" e "Senior Design Verification Engineer",
-  https://furiosa.ai/career/hardware-senior-design-verification-engineer-4005781201) nominano UVM, cocotb ed
+  FuriosaAI (furiosa.ai, "Senior Design Verification Engineer",
+  https://furiosa.ai/career/hardware-senior-design-verification-engineer-4005781201, e "Design Verification Engineer",
+  https://furiosa.ai/career/hardware-design-verification-engineer-4005782201; tutti e due in `fonti-verificate.csv`) nominano UVM, cocotb ed
   emulazione, non Verilator. Correzione R3 (punto 6). Restano valide le riserve di `MERCATO.md` §2 (7 su 15 fuori dalla
   Cina sono di un altro gruppo dell'azienda o solo sponsor). Per Enfabrica il file citato ha il test Verilator commentato, ma il secondo file della stessa riga installa
   "verilator-4.202": il sì regge.
-- **12 aziende C1 a caso** (seme fisso, `ricontrollo/campione.py`): 12 su 12 nominano UVM (SiPearl e Rebellions anche
+- **12 aziende C1 a caso** (seme fisso, `ricontrollo/campione.py`; il campione è estratto dalle 81 C1 fuori dalla Cina
+  di prima di R3, per questo `uscita_campione.txt` stampa "C1 fuori: 81": il programma toglie FuriosaAI per rifare lo
+  stesso campione, e FuriosaAI non c'era): 12 su 12 nominano UVM (SiPearl e Rebellions anche
   VCS) nella pagina citata. Con 12 su 12, la quota vera di C1 con la prova giusta è almeno 73,5% (limite basso di un
   intervallo al 95% a due code, `ricontrollo/intervalli.py`).
 - **I 10 "1" senza la parola nella citazione** (trovati da `terzo_modo.py`; la prima versione ne contava 13, perché 3
@@ -139,6 +146,7 @@ programmi e dati, revisore esterno nuovo (solo file e domanda). Rapporti in `gst
 | 4 | PULITO 0/0/1/3 | PULITO 0/0/0/1 | PULITO 0/0/1/1 |
 | 5 | PULITO 0/0/0/2 | PULITO 0/0/0/0 | PULITO 0/0/1/1 |
 | 6 | PULITO 0/0/3/3 | PULITO 0/0/3/4 | PULITO 0/0/1/4 |
+| 7 | PULITO 0/0/1/2 | PULITO 0/0/1/3 | NON PULITO 0/1/0/3 |
 
 Rilievi del giro 1, tutti corretti in questa versione: "36, primo bersaglio del Piano B" oltre i dati (ora è un
 massimo); "i banchi UVM scritti per VCS non girano" troppo generale (PlanV ne fa passare 1 su 3); 13 → 10 citazioni
@@ -179,6 +187,19 @@ dove ora FuriosaAI è "non conta" ed Enfabrica è confermata dal secondo file); 
 prova UVM (non è così, ora scritto); "4-8 minuti" senza fonte e "08:40" dopo l'ultimo commit (corretti); totale di
 `STIMA.md` 16-27 h (è 17-27 h, 17,5-27,5 con la lettura); `campione.py` ora toglie FuriosaAI per rifare lo stesso
 campione estratto dalle 81 C1 di allora.
+
+Rilievi del giro 7, corretti in questa versione: **ALTO** (revisore esterno) "il mercato è troppo piccolo" diceva più
+dei dati: A e B sono un minimo e un massimo non c'è (ora `MERCATO.md` "In breve" punto 4, §7 e qui "In breve" dicono
+"il mercato che si vede è piccolo, almeno 18 aziende e almeno 0,80-2,4 M$, un massimo non lo abbiamo"; la parte
+operativa, C1 molto più grande di A+B e quindi Piano B, resta). `MERCATO.md` §7 diceva ancora "lo nominano 25" (24:
+quindi la frase del giro 6 "aggiornato in ogni numero" non era vera per quel numero; ora lo è); "11 comandi di §9" (§9
+ne ha 15, detto quali sono esclusi); GEM "la più recente e la meno favorevole" (BSG PR 797 è più recente e meno
+favorevole; ora detto); numeri della prova per mutazione di prima di R3 non segnati (ora segnati, e rifatta: 59 e 82);
+indirizzo del secondo annuncio di FuriosaAI mancante (aggiunto qui e in `fonti-verificate.csv`); "C1 fuori: 81" in
+`uscita_campione.txt` spiegato solo nel programma (ora al punto 3); `MERCATO.md` §10-bis non diceva che FuriosaAI è
+passata da B a C1 (ora lo dice). Non corretto, con il motivo: `dati/github-esito.csv` riga 3 ha un `;` senza virgolette
+nella citazione, come altre 8 righe del file; i programmi lo gestiscono già (`terzo_modo.py` riattacca i pezzi) e
+`prove.py` legge solo i campi prima della citazione, quindi i conti non cambiano.
 
 ## 8. Tempo, e la regola "molto prima della stima"
 
