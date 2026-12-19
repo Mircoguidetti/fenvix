@@ -1,0 +1,4 @@
+interprete pronto in 8 s
+311 cicli in 16 s
+parole di registro uguali 50244, diverse 0; primo diverso None
+ESITO UGUALI

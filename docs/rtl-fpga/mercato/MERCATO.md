@@ -212,7 +212,8 @@ più veloce). MISURATO = calcolato da me (`calcoli/uscita_velocita.txt`, rifatto
 - correggendo a mano quei file (solo diagnosi, non "così com'è"): un **errore interno di Verilator** e poi un limite
   (parametro di tipo ereditato dalla classe base, usato in un metodo scritto fuori dalla classe) che scende dentro la
   libreria UVM. Lo stile delle classi base parametriche è in 127 file del banco.
-- Il controllo dell'impianto è pulito: l'esempio UVM di Antmicro compila e gira (UVM_ERROR 0).
+- Il controllo dell'impianto è pulito: l'esempio UVM di Antmicro compila e gira (UVM_ERROR 0; con z3 nel PATH, dal 19/12,
+  lo scoreboard fa 10 confronti uguali; MISURATO, `uvm/RISULTATI-UVM.md`).
 
 **Cosa vuol dire:** il gruppo C non può portare un banco come questo su Verilator senza riscriverlo. **La strada
 principale della fase 5 ha questo limite:** il guscio "si compila con Verilator così com'è, e il banco UVM o cocotb del cliente gira

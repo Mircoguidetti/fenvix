@@ -9,7 +9,7 @@ END {
   for (n = 2; n <= 3; n++) { via = u4 + u5 * (n - 1) / n; resto = tb - via
     printf "rimedio, caso alto, U5 su %d banchi: tolte %.2f h; restano %.2f h = %.2f g, margine %.2f g\n", n, via, resto, resto/8, M-resto/8 }
   ca = a["cocotb"] + a["b5"]; cb = b["cocotb"] + b["b5"]
-  printf "fase 5b: cocotb %d-%d h; Piano B (U5c parte 2 + P2) %d-%d h; insieme %d-%d h | 8 h/g: %.2f-%.2f g | ritmo fase 2: %.2f-%.2f g\n", a["cocotb"], b["cocotb"], a["b5"], b["b5"], ca, cb, ca/8, cb/8, ca*R, cb*R
+  printf "fase 5b: cocotb %d-%d h; Piano B (G5 + U5c parte 2 + P2) %d-%d h; insieme %d-%d h | 8 h/g: %.2f-%.2f g | ritmo fase 2: %.2f-%.2f g\n", a["cocotb"], b["cocotb"], a["b5"], b["b5"], ca, cb, ca/8, cb/8, ca*R, cb*R
   for (i = 0; i < 2; i++) { h = (i == 0) ? p2a : p2b; c = h * 0.8064 / 1.0855 * 1.22
     printf "P2 voce B, %d h di m7i.4xlarge: %.2f EUR con IVA, tetto %.2f EUR\n", h, c, c * 1.5 * 1.1 }
 }

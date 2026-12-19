@@ -1,0 +1,6 @@
+# Gemmini 32x32, programma intero, stessi cicli: 5 corse alternate, taskset -c 2; Verilator 49000 cicli (+8 di reset), lotti 49000 cicli (+11) con 16 corsie. MISURATO 19/12/2026.
+corsa 1 verilator 30511 lotti_b8 10913 rapporto_b8 0.358
+corsa 2 verilator 32443 lotti_b8 10890 rapporto_b8 0.336
+corsa 3 verilator 34261 lotti_b8 11025 rapporto_b8 0.322
+corsa 4 verilator 32210 lotti_b8 10833 rapporto_b8 0.336
+corsa 5 verilator 30042 lotti_b8 10816 rapporto_b8 0.360

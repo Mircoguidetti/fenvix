@@ -1,0 +1,4 @@
+# Gemmini 32x32 di serie, rifatta a macchina ferma: tempo da fuori del processo intero, taskset -c 2, 20000 cicli. MISURATO 19/12/2026.
+corsa 1 verilator 10554 lotti_b8 9586 rapporto_b8 0.908
+corsa 2 verilator 10904 lotti_b8 9581 rapporto_b8 0.879
+corsa 3 verilator 10598 lotti_b8 9522 rapporto_b8 0.898

@@ -20,3 +20,183 @@ Domanda 2 (mercato, correzioni del giro 10): **PULITO** (0/0/0/1).
 gstack (stesso giro, `01-plan-eng-review.md`, `02-plan-ceo-review.md`): **NON PULITO**, 1 ALTO in tutte e due: il chip
 della UART di OpenTitan ha il reset asincrono attivo basso (14 `negedge rst_ni`, ricontato), che FNX-IR v0 ferma: U5c
 con il guscio, P2 e P3 sulla UART dipendono da N5. Corretto: U5c parte 2 dopo N5, P3 prima su un banco di U5.
+
+## Giro 2 (19/12/2026, commit 1b6e92e)
+
+Revisore esterno: **NON PULITO** (0 CRITICO, 1 ALTO, 1 MEDIO, 1 BASSO). Rifatti `margine.py` e `.awk` (uguali), la prova
+slang, la prova di P1 su due librerie, i conteggi di C1; lette UG973, UG900, licenze AMD, guida AWS F2, Altair.
+- A1 ALTO: il banco della UART legge 4 segnali interni (`dut.uart_core.*`, `tb.sv` r. 84-87; ricontrollato): con un
+  guscio fatto solo di porte l'elaborazione si ferma in ogni simulatore. Difesa cercata: U3 copre solo `uvm_hdl_*`, U4
+  solo `bind`; nessuna voce lo copre. Corretto: G5 (4-8 h, nella 5b) e dipendenza di U5c parte 2 da G5.
+- M1 U5c parte 1 rimetteva Verilator 5.054 per `ambiente.sh`. Corretto: opzione `VERILATOR_BIN` in `prova1.sh` ed
+  `esegui.sh`, versione in `log/versione.txt` (provato con un `verilator` finto).
+- B1 ore di f2 per P3 sull'host assenti da §7 e §9. Corretto.
+
+gstack (`03-plan-eng-review-giro2.md`, `04-plan-ceo-review-giro2.md`): **PULITO** 0/0/3/3 e 0/0/3/2. Corretti: convertitore
+fermato per memoria sulla UART (misurato dalla revisione; ora dipendenza scritta, da chiedere a Mirco); stesso M1;
+fermate del reset di FNX-IR v2 §5 nel guscio della UART (U5c parte 2 ora 4-8 h); §1 senza le aggiunte del 19/12;
+ore di f2 per P3; prova di P1 su due librerie.
+
+## Giro 3 (19/12/2026, commit 8aa7aca)
+
+Revisore esterno: **PULITO** (0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO). Rifatti margine (uguale), la prova `obj_12b` con
+Verilator vero (3 errori), slang, i conteggi di C1; lette UG973, UG900, licenze AMD, guida AWS F2, Altair.
+- M1 G5: `rx_enable` e `rx_sync` sono fili, che la ricerca dei nomi non conosce. Corretto: sonda `out` nel convertitore,
+  da stimare con la sua correzione.
+- B1 `esegui.sh` senza `LOG` sovrascrive i riassunti di 5.054. Corretto: istruzioni con `LOG`.
+- B2 il totale della 5b non diceva le ore del rimedio. Corretto.
+
+gstack (`05-plan-eng-review-giro3.md`, `06-plan-ceo-review-giro3.md`, `07-review-giro3.md`): **NON PULITO**, 1 ALTO in
+tutte e tre: `VERILATOR_BIN` è già letta da Verilator come nome del suo programma (`bin/verilator` r. 219, ricontrollato
+sul 5.054 installato), quindi l'opzione falliva con il Verilator vero. Corretto: `FNX_VERILATOR_DIR`, resa assoluta prima
+del `cd`, uscita 2 se la cartella non c'è; `rm -rf obj_ex` prima della compilazione di Antmicro. Provato il 19/12 con un
+`verilator` finto (usato da tutte e 5 le compilazioni) e con il Verilator vero passato per una cartella relativa: stessi
+esiti 29/26/3 e UVM_ERROR 0. Bassi corretti: sonda di G5, convertitore sui chip di U5, totale della 5b.
+
+## Giro 4 (19/12/2026, commit f40c67a)
+
+Revisore esterno: **PULITO** (0/0/0/4). Rifatti gli script con un `verilator` finto e con il vero per cartella relativa
+(29/26/3/33, UVM_ERROR 0, uscita 2 se la cartella manca), margine, costi, slang, P1, conteggi di C1; letta UG973 e la
+guida AWS. Bassi corretti: chiavi AWS anche alla 5b; dipendenze di G5 (sonda) e di P2/P3 (un banco di U5) in §3; N2
+non contato nel totale della 5b (ora detto); U3 e C6 rimandano a N1.
+
+gstack (`08-plan-eng-review-giro4.md`, `09-plan-ceo-review-giro4.md`, `10-review-giro4.md`): **PULITO** 0/0/2/3,
+0/0/2/3, 0/0/1/2. Corretti: la sonda di G5 cambia il contratto (`controlla_porte` la ferma: ora scritto, con versione
+nuova e padrone); `esegui.sh` ripiegava in silenzio se la cartella non conteneva `verilator` (ora esce con 2; provato
+con il prefisso `inst` senza `bin`), `--version 2>&1`, `cd "$W" || exit 2` (provato), commenti con `$LOG`; riga di G5
+in §3.
+
+## Giro 5 (19/12/2026, commit 000847e)
+
+Revisore esterno: **PULITO** (0/0/0/2). Rifatti gli script con Verilator vero e finto, cartelle relative, uscite 2
+(29/26/3/33, UVM_ERROR 0), margine, costi, calendario, slang, P1 su tre librerie, conteggi di C1; lette UG973, licenze
+AMD, guida AWS, Altair.
+- B1 `esegui.sh` con la cartella di lavoro relativa dava riassunti sbagliati con uscita 0. Corretto: `W` resa assoluta
+  subito, uscita 2 se non c'è (provato: relativa dà 29/26/3; inesistente esce con 2).
+- B2 P1: `nm` vede le funzioni usate, non `verilated.h` incluso. Corretto il testo (regola sui simboli, libreria di
+  prova che chiama `Verilated::time()`).
+
+gstack (`11-plan-eng-review-giro5.md`, `12-plan-ceo-review-giro5.md`, `13-review-giro5.md`): **PULITO** 0/0/0/3,
+0/0/0/3, 0/0/0/2. Corretti: frase "esce con 2 dopo `ambiente.sh`" (i controlli sono prima); `W` relativa (stesso B1);
+§9 voce 10 ora nomina anche il contratto FNX-IR, `controlla_porte` e il generatore del guscio per la sonda.
+
+## Giro 6, rilettura (19/12/2026, commit 76496e8)
+
+Revisore esterno: **PULITO** (0/0/0/2). Rifatti `esegui.sh` con tutte le cartelle relative (Verilator vero: 29/26/3,
+UVM_ERROR 0; finto: 6 chiamate), le uscite 2, P1 su quattro librerie, la "riga 498" del 18/12 (commit 95f13e0).
+- B1 senza argomento usciva con 1, con argomento vuoto lavorava nella cartella corrente. Corretto.
+- B2 RISULTATI-UVM.md citava al presente il testo del 18/12. Corretto.
+
+gstack (`14-plan-eng-review-giro6.md`, `15-review-giro6.md`): **PULITO** 0/0/0/1 e 0/0/0/3, tutti sugli stessi casi
+limite di `esegui.sh` (CDPATH, argomento vuoto, spazi nel percorso, `cd` senza controllo). Corretto: `unset CDPATH`,
+argomento obbligatorio, `cd --`, uscita 2 con spazi, `cd "$W" || exit 2`, `rm -f obj_*.log` prima delle corse.
+Provati il 19/12: senza argomento, argomento vuoto, CDPATH esportata e spazi escono con 2 senza cancellare nulla; l'uso
+normale con cartella relativa dà ancora 29/26/3 e UVM_ERROR 0.
+
+## Giro 7, rilettura (19/12/2026, commit 8dbd55c)
+
+Revisore esterno: **PULITO** (0/0/0/3). Rifatti gli script con cartelle relative e casi limite.
+- B1 `LOG` che non si può usare (un file al posto della cartella): lo script andava avanti. Corretto: uscita 2.
+- B2 `FNX_VERILATOR_DIR` con dentro una cartella chiamata `verilator`: passava il controllo. Corretto: `-f` e `-x`.
+- B3 `prepara.sh` con percorso relativo e senza argomento. Corretto: argomento obbligatorio, cartella resa assoluta,
+  controllo dei caratteri.
+
+gstack (`16-review-giro7.md`): **PULITO** 0/0/0/2 (caratteri jolly come `[` nel percorso; `LOG` non controllato,
+stesso B1). Corretto: `esegui.sh` e `prepara.sh` accettano solo lettere, cifre e `/ . _ + -` nel percorso (uscita 2).
+Provati il 19/12 (MISURATO): `LOG` = file, cartella `verilator`, percorso con `[1]`, `prepara.sh` senza argomento
+escono tutti con 2; l'uso normale con cartelle relative dà ancora Verilator 5.054, 29/26/3 errori e UVM_ERROR 0.
+
+## Giro 8, rilettura (19/12/2026, commit f48feaa)
+
+Revisore esterno: **PULITO** (0/0/1/1).
+- M1 l'esempio di Antmicro girava senza il risolutore z3 nel PATH (`ambiente.sh` non mette `venv/bin`): `randomize()`
+  falliva in silenzio, lo scoreboard non confrontava nulla (fine a 95, 4 UVM_INFO), e in 11 lanci su 40 fatti 8 alla
+  volta la corsa finiva con 141. Con z3: 10 confronti "are the same", fine a 835. Preesistente dal 18/12; i conteggi di
+  OpenTitan non dipendono da z3. Corretto: `esegui.sh` mette `/home/claude/strumenti/venv/bin` nel PATH per quella
+  corsa, esce con 2 prima di compilare se z3 manca, e il riassunto riporta le righe "SAT solver"/"execvp" e il numero
+  di confronti uguali. RISULTATI-UVM, MERCATO §10 e PIANO-v4 (U5c parte 1) lo dicono.
+- B1 `prepara.sh` dopo uno scaricamento interrotto saltava la cartella con il solo `.git` ed usciva con 0. Corretto:
+  la cartella è pronta solo se `HEAD` esiste, se no si cancella e si scarica di nuovo.
+
+gstack (`17-review-giro8.md`): **PULITO** 0/0/0/2 (la skill si dichiara INCOMPLETE: l'istanza non aveva lo strumento
+Agent e ha applicato i 10 specialisti da sola).
+- R1 `$(cd -- "$X" && pwd)` toglie gli a-capo in fondo al nome e `-` è la cartella di prima: con `"W"$'\n'` lo script
+  lavorava nella sorella `W`, con `LOG=-` usciva con 1. Corretto: `[ "$W" -ef "$1" ]`, lo stesso per `LOG`,
+  `FNX_VERILATOR_DIR` e `prepara.sh`.
+- R2 `FNX_VERILATOR_DIR` con `:` spezzava il PATH e usava il Verilator vecchio con uscita 0. Corretto: stesso controllo
+  dei caratteri della cartella di lavoro.
+
+Prove del 19/12 (MISURATO): corsa vera `bash esegui.sh /home/claude/uvmprova` uscita 0 in 94 s, esempio di Antmicro
+UVM_ERROR 0 e 10 confronti uguali, `obj_core`/`obj_12a`/`obj_12b`/`obj_v1` uguali a quelli salvati tolti percorso e
+secondi; con un `verilator` finto: a-capo, `LOG=-` e `dp:x` escono con 2, uso normale 6 chiamate e uscita 0; una
+cartella con il solo `git init` non risulta pronta.
+
+## Giro 9, rilettura (19/12/2026, commit 67c75ca)
+
+Revisore esterno: **PULITO** (0/0/1/1). Rifatta la corsa vera (uscita 0, 29/26/3, 10 confronti, 5 riassunti uguali),
+40+40 lanci dell'esempio con e senza z3, uscita 2 se z3 manca, controlli `-ef` e `:`, ripresa di `prepara.sh`.
+- M1 "confronti uguali" contava le righe "are the same", che lo scoreboard di Antmicro stampa anche dopo un confronto
+  fallito (prova: confronto rotto a mano, `UVM_ERROR : 10` e "10 uguali"). Corretto: il riassunto scrive "confronti
+  dello scoreboard: N, diversi: D" (oggi 10 e 0).
+- B1 "randomize() falliva in silenzio": Verilator stampa un avviso ("SAT solver"). Corretto in `esegui.sh` e
+  RISULTATI-UVM: "senza errori UVM (solo un avviso di Verilator)".
+
+gstack (`18-review-giro9.md`): **PULITO** 0/0/0/1 (skill INCOMPLETE per lo stesso motivo del giro 8).
+- R1 `prepara.sh` cancellava con `rm -rf` anche una cartella con uno dei 5 nomi che non era uno scaricamento, o un
+  checkout di un altro utente che git rifiuta. Corretto: cancella solo una cartella che git legge e che non ha HEAD;
+  negli altri casi esce con 2 senza toccare nulla.
+- Note: messaggio "non trovata" anche quando la cartella c'è ma non si può usare (corretto: "non trovata o non
+  utilizzabile"); 141 senza z3 anche in sequenza, di rado (1 su 60 per il revisore esterno).
+
+Prove del 19/12 (MISURATO): corsa vera uscita 0, riassunto "confronti dello scoreboard: 10, diversi: 0"; `prepara.sh`
+con `ex` senza `.git` e un file dentro esce con 2 e il file resta; con `ot` dopo il solo `git init` riscarica e arriva a
+`77efd231` con `uart_abs.f` di 268 righe (uscita 0).
+
+## Giro 10, rilettura (19/12/2026, commit ec6999c)
+
+Revisore esterno: **PULITO** (0/0/1/1). Rifatta la corsa vera (uguale al repo: "confronti dello scoreboard: 10,
+diversi: 0"), scoreboard rotto a mano ("10, diversi: 10"), casi nuovi di `prepara.sh`.
+- M1 `prepara.sh` cancellava anche un repo git dell'utente senza commit con uno dei 5 nomi (provato: `git init ex`,
+  file dentro, uscita 0 e file perso). Corretto: si cancella solo se l'origine (`config --get remote.origin.url`) è
+  quella che mette lo script; se no uscita 2 senza toccare nulla (superato al giro 11: lo script non cancella più).
+- B1 senza z3 gli avvisi di Verilator sono più di uno. Corretto: "solo avvisi di Verilator".
+
+gstack (`19-review-giro10.md`): **PULITO** 0/0/0/1 (skill INCOMPLETE come ai giri 8-9: niente strumento Agent
+nell'istanza), stesso rilievo M1 del revisore esterno con lo stesso rimedio, provato.
+
+Prove del 19/12 (MISURATO) sulla copia del banco: repo dell'utente senza commit in `ex` → uscita 2, file intatto;
+scaricamento interrotto dopo `remote add` → riscaricato a `e2c9b49`, uguale all'originale, uscita 0; tutto pronto →
+uscita 0.
+
+## Giro 11, rilettura (19/12/2026, commit cba68ad)
+
+Revisore esterno: **PULITO** (0/0/0/2). gstack (`20-review-giro11.md`): **PULITO** 0/0/0/1 (skill INCOMPLETE come ai
+giri 8-10). Il rilievo comune: `prepara.sh` cancellava ancora una cartella dell'utente con la stessa origine e HEAD
+senza commit (ramo orfano, o `git init` + `remote add` a mano). Il secondo basso del revisore: due frasi del giro 10 qui
+sopra imprecise (corrette).
+Correzione: dopo quattro giri di casi sempre più stretti, `prepara.sh` **non cancella più nulla**. Se una delle 5
+cartelle c'è ma non è uno scaricamento finito (HEAD assente), esce con 2 e chiede di toglierla a mano; uno scaricamento
+interrotto si riprende così. Prove del 19/12 (MISURATO) su una copia: tutto pronto → 0 (268 righe); `ex` con
+`git init`, origine giusta e un file dell'utente → 2, file intatto; `ex` tolta a mano → riscaricata a `e2c9b49`, uguale
+all'originale, uscita 0.
+
+## Giro 12, rilettura (19/12/2026, commit 408bd23)
+
+Revisore esterno: **PULITO** (0/0/0/2). gstack (`21-review-giro12.md`): **PULITO** 0/0/0/1 (skill INCOMPLETE come ai
+giri 8-11). Confermato che `prepara.sh` non cancella nulla in 11 stati diversi di `ex`. Bassi, preesistenti:
+- dentro un altro repo git con commit, un `.git` vuoto era preso per pronto (git sale al repo padre);
+- una cartella d'altri con un checkout finito (altro repo o altro commit) era presa per pronta.
+Corretto: pronta solo se `rev-parse --show-toplevel` è proprio la cartella e HEAD è il commit fissato; se no uscita 2
+con il percorso intero. Prove del 19/12 (MISURATO): pronta → 0; `uvmv` copiata al posto di `ex` → 2; `.git` vuoto dentro
+un repo padre → 2; assente dentro un repo padre → scaricata a `e2c9b49`, uguale all'originale, 0; rilancio → 0.
+
+## Giro 13, rilettura finale (19/12/2026, commit 9261a5e)
+
+Revisore esterno: **PULITO** (0/0/0/1). 13 stati di `ex` provati (fra cui checkout ucciso con KILL in 20 istanti: solo
+"nessun HEAD, 0 file" o "HEAD al commit, 16 file"; `.git` vuoto dentro un repo esterno allo stesso commit → 2), nessun
+contenuto toccato. Basso preesistente, **non corretto, con motivo**: se le cartelle sono di un altro utente git le
+rifiuta ("dubious ownership") e lo script esce con 2 dicendo di toglierle a mano anche se sono buone. Non si perde
+nulla (lo script non cancella, si riscarica in 16 s), e l'uso scritto è una cartella nuova dello stesso utente.
+
+gstack (`22-review-giro13.md`): **PULITO** 0/0/0/0 (skill INCOMPLETE come ai giri 8-12: niente strumento Agent
+nell'istanza, i 10 specialisti applicati uno per uno). R1 del giro 12 chiuso (`.git` vuoto dentro un repo padre → 2).

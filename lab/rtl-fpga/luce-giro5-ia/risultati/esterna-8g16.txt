@@ -1,0 +1,4 @@
+# 8 tile: tempo da fuori del processo intero, taskset -c 2, 2000 cicli. MISURATO 19/12/2026.
+corsa 1 verilator 1189 lotti_b8 2368 rapporto_b8 1.992
+corsa 2 verilator 1189 lotti_b8 2389 rapporto_b8 2.009
+corsa 3 verilator 1193 lotti_b8 2391 rapporto_b8 2.004

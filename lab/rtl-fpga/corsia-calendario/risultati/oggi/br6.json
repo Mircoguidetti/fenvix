@@ -1,0 +1,42 @@
+{
+ "chip": "/tmp/br6/dt.fnx",
+ "sha": "8a42bc609cba2f08",
+ "righe": [
+  {
+   "k": 128,
+   "sposta": false,
+   "vcpl": 3820,
+   "vcpl_migliorato": 3598,
+   "vcpl_fuso": 3741,
+   "vcpl_fuso_migliorato": 3166,
+   "secondi": 350.9
+  },
+  {
+   "k": 128,
+   "sposta": true,
+   "vcpl": 3820,
+   "vcpl_migliorato": 3598,
+   "vcpl_fuso": 3741,
+   "vcpl_fuso_migliorato": 3166,
+   "secondi": 385.8
+  },
+  {
+   "k": 256,
+   "sposta": false,
+   "vcpl": 3889,
+   "vcpl_migliorato": 3889,
+   "vcpl_fuso": 3359,
+   "vcpl_fuso_migliorato": 3359,
+   "secondi": 507.9
+  },
+  {
+   "k": 256,
+   "sposta": true,
+   "vcpl": 3889,
+   "vcpl_migliorato": 3889,
+   "vcpl_fuso": 3359,
+   "vcpl_fuso_migliorato": 3359,
+   "secondi": 540.6
+  }
+ ]
+}

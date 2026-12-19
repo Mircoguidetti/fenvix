@@ -8,6 +8,9 @@ cd "$(dirname "$0")"
 PY=/home/claude/strumenti/venv/bin/python
 TUTTE=gruppo:isa,gruppo:fuso,separati:isa,separati:fuso
 PIENO="--varianti $TUTTE --migliora 30 --affina 150 --pazienza 15"
+R64="--varianti gruppo:isa,separati:isa --migliora 10"      # 7 GB per FPGA: va lanciato da solo (memoria)
+LUNGO="--varianti gruppo:isa,separati:isa --migliora 30 --affina 30 --pazienza 8 --migliora-affina 10"
+DAGRUPPO="--varianti gruppo:isa --migliora 10 --affina 40 --pazienza 15 --da-gruppo"
 GRANDE="--varianti gruppo:isa,separati:isa --migliora 10 --affina 30 --pazienza 8 --migliora-affina 2"
 corri() {  # nome chip F k Lf salto nf opzioni...
   local nome=$1 chip=$2 F=$3 k=$4 Lf=$5 s=$6 nf=$7; shift 7
@@ -33,6 +36,9 @@ m1_k16_Lf2_s2 /tmp/multi1/multi.fnx 1 16 2 2 8 $PIENO
 m1_k4_Lf2_s2 /tmp/multi1/multi.fnx 1 4 2 2 8 $PIENO
 br6_k256_Lf2_s2 /tmp/br6/dt.fnx 1 256 2 2 8 $GRANDE
 br6_k256_Lf4_s4 /tmp/br6/dt.fnx 1 256 4 4 8 $GRANDE
-r64_f8_k256_Lf2_s2 /tmp/gen/rocket64.fnx 8 256 2 2 8 $GRANDE
+br6_k256_Lf2_s2_lungo /tmp/br6/dt.fnx 1 256 2 2 8 $LUNGO
+r64_f8_k256_Lf2_s2 /tmp/gen/rocket64.fnx 8 256 2 2 8 $R64
+sr1_k64_Lf2_s2_dagruppo /tmp/sr1/dt.fnx 1 64 2 2 8 $DAGRUPPO
+br1_k128_Lf2_s2_dagruppo /tmp/br1/dt.fnx 1 128 2 2 8 $DAGRUPPO
 L
 echo fatto   # (se una corsa fallisce xargs finisce le altre ed esce con errore, e set -e ferma lo script: vedi '# ... ERRORE' nei .log)

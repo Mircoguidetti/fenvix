@@ -1,0 +1,78 @@
+{
+ "chip": "/tmp/multi16/multi.fnx",
+ "sha": "8e43b67f9c56b023",
+ "righe": [
+  {
+   "k": 32,
+   "sposta": false,
+   "vcpl": 1077,
+   "vcpl_migliorato": 1077,
+   "vcpl_fuso": 1077,
+   "vcpl_fuso_migliorato": 1077,
+   "secondi": 21.4
+  },
+  {
+   "k": 32,
+   "sposta": true,
+   "vcpl": 1077,
+   "vcpl_migliorato": 1077,
+   "vcpl_fuso": 1077,
+   "vcpl_fuso_migliorato": 1077,
+   "secondi": 22.5
+  },
+  {
+   "k": 64,
+   "sposta": false,
+   "vcpl": 699,
+   "vcpl_migliorato": 684,
+   "vcpl_fuso": 680,
+   "vcpl_fuso_migliorato": 670,
+   "secondi": 26.8
+  },
+  {
+   "k": 64,
+   "sposta": true,
+   "vcpl": 699,
+   "vcpl_migliorato": 684,
+   "vcpl_fuso": 680,
+   "vcpl_fuso_migliorato": 670,
+   "secondi": 28.6
+  },
+  {
+   "k": 128,
+   "sposta": false,
+   "vcpl": 659,
+   "vcpl_migliorato": 659,
+   "vcpl_fuso": 583,
+   "vcpl_fuso_migliorato": 583,
+   "secondi": 38.3
+  },
+  {
+   "k": 128,
+   "sposta": true,
+   "vcpl": 659,
+   "vcpl_migliorato": 659,
+   "vcpl_fuso": 583,
+   "vcpl_fuso_migliorato": 583,
+   "secondi": 38.7
+  },
+  {
+   "k": 256,
+   "sposta": false,
+   "vcpl": 732,
+   "vcpl_migliorato": 732,
+   "vcpl_fuso": 590,
+   "vcpl_fuso_migliorato": 590,
+   "secondi": 102.4
+  },
+  {
+   "k": 256,
+   "sposta": true,
+   "vcpl": 732,
+   "vcpl_migliorato": 732,
+   "vcpl_fuso": 590,
+   "vcpl_fuso_migliorato": 590,
+   "secondi": 103.4
+  }
+ ]
+}

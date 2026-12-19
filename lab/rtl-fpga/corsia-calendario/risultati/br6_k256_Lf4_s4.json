@@ -1,0 +1,253 @@
+{
+ "chip": "/tmp/br6/dt.fnx",
+ "sha": "8a42bc609cba2f08",
+ "F": 1,
+ "k": 256,
+ "L": 14,
+ "Lf": 4,
+ "nf": 8,
+ "salto": 4,
+ "salto_ff": 1,
+ "varianti": [
+  "gruppo:isa",
+  "separati:isa"
+ ],
+ "vcpl_compilatore": 3889,
+ "fpga": [
+  {
+   "vcpl_oggi": 3889,
+   "nodi_oggi": 333092,
+   "controllo_senza_corsia": "ok",
+   "oggi_migliorato": {
+    "vcpl": 3889,
+    "giri": [
+     3889,
+     3889,
+     3889,
+     3889,
+     3889,
+     3889,
+     3889,
+     3889,
+     3889,
+     3889,
+     3889
+    ],
+    "verifica": {}
+   },
+   "modello_limite_oggi": 3873,
+   "modello_riga": {
+    "veloci": 5115,
+    "inoltro": 696,
+    "cammino": 1447,
+    "carico": 1479,
+    "core": 1470,
+    "corsia": 908,
+    "limite": 1479
+   },
+   "modello_fermata": "piatto",
+   "modello_passi": 158,
+   "modello_trovato": 2.629,
+   "nodi_veloci_modello": 5115,
+   "varianti": {
+    "gruppo:isa": {
+     "istruzioni_corsia": 5042,
+     "tolti": {
+      "scrivi": 59,
+      "memoria": 14
+     },
+     "verifica": {},
+     "nodi": {
+      "copia corsia": 157,
+      "copia normale": 2875,
+      "invio corsia": 1821,
+      "invio normale": 11534,
+      "op corsia": 5042,
+      "op normale": 294720,
+      "scrivi corsia": 129,
+      "scrivi normale": 21888
+     },
+     "vcpl_corsia": 2274,
+     "migliorato": {
+      "vcpl": 1904,
+      "guadagno": 2.043,
+      "giri": [
+       2274,
+       1981,
+       1959,
+       1957,
+       1969,
+       1949,
+       1926,
+       1922,
+       1928,
+       1936,
+       1904
+      ],
+      "guadagno_contro_oggi_migliorato": 2.043,
+      "verifica": {}
+     },
+     "limite": 1680,
+     "limite_core_peggiore": {
+      "core": 61,
+      "corsia": false,
+      "valore": 1680
+     },
+     "distacco": 1.354,
+     "guadagno": 1.71,
+     "carico_max_normale": 1476,
+     "carico_corsia_max": 7149,
+     "cammino": 1467,
+     "registri_corsia": {
+      "0": 1177
+     },
+     "registri_max_normale": 649,
+     "affinato": {
+      "vcpl": 1838,
+      "istruzioni_corsia": 5406,
+      "passi": [
+       1904,
+       1959,
+       1957,
+       1948,
+       1937,
+       1988,
+       1961,
+       1950,
+       1944,
+       1924,
+       1919,
+       1921,
+       1914,
+       1905,
+       1903,
+       1902,
+       1899,
+       1896,
+       1897,
+       1892,
+       1889,
+       1869,
+       1863,
+       1863,
+       1861,
+       1854,
+       1844,
+       1844,
+       1842,
+       1840,
+       1839,
+       1838
+      ],
+      "verifica": {},
+      "limite": 1660,
+      "guadagno_contro_oggi_migliorato": 2.116
+     }
+    },
+    "separati:isa": {
+     "istruzioni_corsia": 5042,
+     "tolti": {
+      "scrivi": 59,
+      "memoria": 14
+     },
+     "verifica": {},
+     "nodi": {
+      "copia corsia": 162,
+      "copia normale": 2907,
+      "invio corsia": 1929,
+      "invio normale": 11544,
+      "op corsia": 5042,
+      "op normale": 294720,
+      "scrivi corsia": 129,
+      "scrivi normale": 21888
+     },
+     "vcpl_corsia": 2326,
+     "migliorato": {
+      "vcpl": 2036,
+      "guadagno": 1.91,
+      "giri": [
+       2326,
+       2208,
+       2233,
+       2188,
+       2191,
+       2121,
+       2129,
+       2122,
+       2122,
+       2118,
+       2036
+      ],
+      "guadagno_contro_oggi_migliorato": 1.91,
+      "verifica": {}
+     },
+     "limite": 1687,
+     "limite_core_peggiore": {
+      "core": 89,
+      "corsia": false,
+      "valore": 1687
+     },
+     "distacco": 1.379,
+     "guadagno": 1.672,
+     "carico_max_normale": 1476,
+     "carico_corsia_max": 991,
+     "cammino": 1473,
+     "registri_corsia": {
+      "0": 183,
+      "1": 212,
+      "2": 156,
+      "3": 172,
+      "4": 200,
+      "5": 182,
+      "6": 190,
+      "7": 178
+     },
+     "registri_max_normale": 649,
+     "affinato": {
+      "vcpl": 2012,
+      "istruzioni_corsia": 5320,
+      "passi": [
+       2036,
+       2208,
+       2165,
+       2158,
+       2151,
+       2146,
+       2141,
+       2136,
+       2128,
+       2119,
+       2118,
+       2111,
+       2105,
+       2100,
+       2096,
+       2091,
+       2085,
+       2076,
+       2068,
+       2065,
+       2064,
+       2074,
+       2095,
+       2060,
+       2068,
+       2037,
+       2043,
+       2028,
+       2027,
+       2016,
+       2016,
+       2012
+      ],
+      "verifica": {},
+      "limite": 1710,
+      "guadagno_contro_oggi_migliorato": 1.933
+     }
+    }
+   },
+   "secondi": 2109.4,
+   "memoria_max_mb": 3386
+  }
+ ]
+}

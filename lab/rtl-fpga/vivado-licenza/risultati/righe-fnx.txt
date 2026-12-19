@@ -1,0 +1,35 @@
+# Righe FNX lette dalle 3 schermate di CloudShell mandate da Mirco il 19/12 (la prima senza orologio visibile; 10:21 e 10:25 UTC), ricopiate a mano.
+# Macchina i-067b8d0bd418eff6b. Le righe "servizio" (unità systemd) sono omesse: nessuna nomina una licenza.
+# Omesse anche le copie delle tabelle "util" con le percentuali (stessi numeri).
+FNX|INIZIO|2026-12-19T09:29:37Z|m7i.4xlarge
+FNX|sha256|involucro_diviso.v|b46f1fd206a5f6d8
+FNX|sha256|involucro_m8.v|1204fc1645589300
+FNX|sha256|rf_2w4r_diviso.v|1fef486c143a512c
+FNX|sha256|rf_2w4r_lvt_xor_m8.v|da49da397f7d7843
+FNX|sha256|prova.tcl|20c9940b95263581
+FNX|vivado_settings|/opt/Xilinx/2025.2/Vivado/settings64.sh
+FNX|env|XILINX_VITIS=/opt/Xilinx/2025.2/Vitis
+FNX|env|XILINX_VIVADO=/opt/Xilinx/2025.2/Vivado
+FNX|env|XILINX_HLS=/opt/Xilinx/2025.2/Vitis_HLS
+FNX|corsa_inizio|involucro_diviso|0min
+FNX|corsa_uscita|involucro_diviso|codice=0|5min
+FNX|totali_tempi|involucro_diviso|WNS=0.173|WHS=0.051|WPWS=0.031
+FNX|util|involucro_diviso|| CLB LUTs | 36 | 0 | 0 | 1303680 | <0.01 |
+FNX|util|involucro_diviso|| LUT as Memory | 0 | 0 | 0 | 600960 | 0.00 |
+FNX|util|involucro_diviso|| CLB Registers | 172 | 0 | 0 | 2607360 | <0.01 |
+FNX|util|involucro_diviso|| Block RAM Tile | 4 | 0 | 0 | 2016 | 0.20 |
+FNX|util|involucro_diviso|| URAM | 0 | 0 | 0 | 960 | 0.00 |
+# (corsa involucro_m8: la riga di licenza per Implementation è tagliata in alto nella schermata: si legge solo
+#  "...'Implementation' and/or device 'xcvu47p'")
+FNX|log|INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcvu47p'
+FNX|totali_tempi|involucro_m8|WNS=-0.183|WHS=0.033|WPWS=0.031
+FNX|util|involucro_m8|| CLB LUTs | 700 | 0 | 0 | 1303680 | 0.05 |
+FNX|util|involucro_m8|| LUT as Memory | 512 | 0 | 0 | 600960 | 0.09 |
+FNX|util|involucro_m8|| CLB Registers | 299 | 0 | 0 | 2607360 | 0.01 |
+FNX|util|involucro_m8|| Block RAM Tile | 8 | 0 | 0 | 2016 | 0.40 |
+FNX|util|involucro_m8|| URAM | 0 | 0 | 0 | 960 | 0.00 |
+FNX|impulso|involucro_m8|Min Period n/a RAMB36E2/CLKARDCLK n/a 1.569 1.600 0.031 RAMB36_X9Y20 u/cn0/m_reg_bram_0/CLKARDCLK
+FNX|impulso|involucro_m8|Low Pulse Width Slow RAMB36E2/CLKARDCLK n/a 0.542 0.800 0.258 RAMB36_X9Y20 u/cn0/m_reg_bram_0/CLKARDCLK
+FNX|impulso|involucro_m8|High Pulse Width Slow RAMB36E2/CLKARDCLK n/a 0.542 0.800 0.258 RAMB36_X9Y20 u/cn0/m_reg_bram_0/CLKARDCLK
+FNX|FINE|10min
+# controllo finale di raccogli.sh: macchine della prova non terminate: 0; dischi della prova rimasti: 0

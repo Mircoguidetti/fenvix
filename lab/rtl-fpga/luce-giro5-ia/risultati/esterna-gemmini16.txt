@@ -1,0 +1,4 @@
+# Gemmini 16x16: tempo da fuori del processo intero, taskset -c 2, 15000 cicli. MISURATO 19/12/2026.
+corsa 1 verilator 49501 lotti_b8 20627 rapporto_b8 0.417
+corsa 2 verilator 53898 lotti_b8 20137 rapporto_b8 0.374
+corsa 3 verilator 52781 lotti_b8 20210 rapporto_b8 0.383

@@ -1,0 +1,13 @@
+/tmp/sr1/dt.fnx k 64: VCPL 997, nodi sulla catena critica 46
+  attesa normale op                   487
+  latenza da normale op               182
+  attesa normale invio                 85
+  latenza da normale invio             68
+  attesa normale scrivi                65
+  latenza da corsia op                 46
+  latenza da corsia invio              25
+  durata dell'ultimo nodo              14
+  inizio                               13
+  attesa corsia invio                  11
+  attesa corsia op                      1
+  totale                              997
