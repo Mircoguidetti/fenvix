@@ -218,3 +218,16 @@ Scritti con il motivo, non corretti qui: la prova di Tenstorrent del 17/12 resta
 lavoro (R5, nessun effetto); citazioni vecchie fuori dall'elenco di Mirco (`capacita/calcoli/dati.txt` r. 10-13 su ISA
 r. 34-37 della v1; ISA.md §9 su PIANO-v4 r. 396; righe di PIANO-v4 citate da CONTROLLO, che dichiara il commit `924dc4a`
 come base delle sue righe): segnalate a Mirco.
+
+## Seconda passata, giro 2 (19/12/2026, commit 21d2e8d)
+
+Revisore esterno: **PULITO** (0/0/1/4). gstack `review` full (`25-review-seconda-passata-giro2.md`): **PULITO** 0/0/1/4
+(INCOMPLETE come prima: niente strumento Agent nell'istanza). Rilievi del giro 1 chiusi. Corretti:
+- STIMA.md "Tempo reale" diceva ancora 6-15 minuti e `9261a5e` (ora 6-12 / 6-43, `e4016c2`);
+- il ";" messo nella nota di Western Digital spezzava la riga del CSV e tagliava la data in `prove.csv` (ora ",";
+  `prove.csv` rifatto: le 6 righe hanno la data intera, gruppi uguali);
+- ricerche del gruppo D: 15 su 13 aziende, 9 "extended" (TEMPO diceva 13, RICONTROLLO 11 extended);
+- "92 s" senza fonte tolto da TEMPO; prova UVM rifatta da 4 revisori esterni e una gstack (TEMPO e RICONTROLLO §2);
+- Fractile: 1 ricerca e 2 annunci; orari di TEMPO con l'etichetta giusta (chat, STIMA, `stat`); richiesta alle 14:39:48.
+Scritto con il motivo: Neuchips e Flex Logix restano in D1 (base del conto del §4; spostarle rafforza la conclusione,
+soglie 27 e 69, conto in RICONTROLLO §3-bis).

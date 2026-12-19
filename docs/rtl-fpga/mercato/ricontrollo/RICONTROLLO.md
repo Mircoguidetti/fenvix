@@ -52,7 +52,7 @@ Verilator 5.054 compilato di nuovo da `lab/rtl-fpga/installa.sh` (è l'ultima ve
 `uvm/prepara.sh` in una cartella nuova, `uvm/esegui.sh` con i riassunti in `ricontrollo/uvm-log/`: banco UART di
 OpenTitan con UVM 2020.3.1 **29 errori**, con UVM 1.2 **26**, senza la definizione `VERILATOR` **3**; diagnosi con i file
 corretti a mano: lo stesso errore interno di Verilator; esempio Antmicro `UVM_ERROR : 0`. Tolti i percorsi e i secondi,
-i riassunti sono uguali a `uvm/log/` (stesse righe, stesso numero). Il revisore esterno l'ha rifatta una terza volta:
+i riassunti sono uguali a `uvm/log/` (stesse righe, stesso numero). L'hanno rifatta anche i revisori esterni dei giri 1-3 e 8 e la revisione gstack del giro 1 (§8):
 stessi numeri.
 
 ## 3. Fonti lette di nuovo il 19/12 (`ricontrollo/fonti-verificate.csv`)
@@ -101,7 +101,7 @@ Pagine lette il 19/12 con WebFetch; tutte in `fonti-verificate.csv` (righe "seco
   Siemens and/or Synopsys emulators". Con la regola degli annunci (`MERCATO.md` §2) passa in B. Rifatti tutti i conti
   (§9 di `MERCATO.md` e i programmi di questa cartella; Python, awk e terzo modo uguali): **A 6 (3 fuori dalla Cina),
   B 12, C1 83**, emulatore nominato da 69 aziende fuori dalla Cina. A+B resta 18: incasso, rapporto C1/(A+B) 5,47 e
-  soglie 27 e 68 non cambiano. Fractile (2 ricerche e un secondo annuncio), Morse Micro (1 ricerca, 2 pagine) e Morphing
+  soglie 27 e 68 non cambiano. Fractile (1 ricerca, 2 annunci), Morse Micro (1 ricerca, 2 pagine) e Morphing
   Machines (1 ricerca, un articolo di Inc42): nessun emulatore né FPGA trovato, restano in A.
 - **R5, una prova del 17/12 sbagliata, senza effetto.** L'annuncio di Tenstorrent usato il 17/12 per "Verilator sì"
   (utoronto, "Sr Staff Engineer Emulation Validation Lead") non nomina Verilator. Tenstorrent resta con Verilator per le
@@ -112,10 +112,14 @@ Pagine lette il 19/12 con WebFetch; tutte in `fonti-verificate.csv` (righe "seco
   Arm nomina "hardware prototyping systems" senza dire FPGA; Realtek nomina le FPGA come chip da verificare, non come
   prototipo. Resta vero che "non nominato" non è "non usato" (Arm ha un emulatore pubblico, §5).
 - **Gruppo D, campione di 15:** cercate anche le 3 lasciate "per tempo" (Mastiska, HyperX Logic, GrAI Matter Labs) e
-  ricercate le 10 senza dati (15 ricerche in più su 13 aziende, 11 "extended"; testo delle ricerche e pagine in
+  ricercate le 10 senza dati (15 ricerche in più su 13 aziende, 9 "extended"; testo delle ricerche e pagine in
   `campione-d1.csv`, colonne `seconda_passata_*`). Trovato solo un annuncio di Flex Logix del 2022 (UVM, Questa, Veloce:
   sarebbe C1, ma è di 4 anni fa). Bilancio: 14 aziende cercate, dati per 2 (Neuchips, Flex Logix), tutte e 2 senza
-  Verilator. Le ricerche per il gruppo A sono in `ricerche-seconda-passata.md`. Il limite resta quello scritto sotto: il campione non dà un tetto.
+  Verilator. Le ricerche per il gruppo A sono in `ricerche-seconda-passata.md`.
+  Neuchips (annuncio del 6/11/2026 con UVM) e Flex Logix (annuncio del 2022) **non** sono stati spostati da D1 a C1:
+  il campione serve a stimare quante D1 usano Verilator, e spostare le aziende trovate cambierebbe la base del conto del
+  §4 (deciso da Claude, da rivedere). Spostarle va nel verso della conclusione: con Neuchips C1 fuori dalla Cina sale a
+  83 e D1 scende a 98; la soglia "sotto 2" resta 27, quella "sotto A+B" passa da 68 a 69 (83 + y < 15 + x vuol dire x − y > 68; 2(15 + x) > 83 + y vuol dire 2x − y > 53). Il limite resta quello scritto sotto: il campione non dà un tetto.
 - **Comandi di §9 non rifatti la prima volta:** prova slang rifatta con un venv nuovo (pyslang 9.1.0): uscita uguale
   byte per byte a `guscio-slang/uscita.txt`. Le due ricerche GitHub: vedi sotto (§3-ter).
 
