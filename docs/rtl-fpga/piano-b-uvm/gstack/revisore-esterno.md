@@ -79,3 +79,16 @@ AMD, guida AWS, Altair.
 gstack (`11-plan-eng-review-giro5.md`, `12-plan-ceo-review-giro5.md`, `13-review-giro5.md`): **PULITO** 0/0/0/3,
 0/0/0/3, 0/0/0/2. Corretti: frase "esce con 2 dopo `ambiente.sh`" (i controlli sono prima); `W` relativa (stesso B1);
 §9 voce 10 ora nomina anche il contratto FNX-IR, `controlla_porte` e il generatore del guscio per la sonda.
+
+## Giro 6, rilettura (19/12/2026, commit 76496e8)
+
+Revisore esterno: **PULITO** (0/0/0/2). Rifatti `esegui.sh` con tutte le cartelle relative (Verilator vero: 29/26/3,
+UVM_ERROR 0; finto: 6 chiamate), le uscite 2, P1 su quattro librerie, la "riga 498" del 18/12 (commit 95f13e0).
+- B1 senza argomento usciva con 1, con argomento vuoto lavorava nella cartella corrente. Corretto.
+- B2 RISULTATI-UVM.md citava al presente il testo del 18/12. Corretto.
+
+gstack (`14-plan-eng-review-giro6.md`, `15-review-giro6.md`): **PULITO** 0/0/0/1 e 0/0/0/3, tutti sugli stessi casi
+limite di `esegui.sh` (CDPATH, argomento vuoto, spazi nel percorso, `cd` senza controllo). Corretto: `unset CDPATH`,
+argomento obbligatorio, `cd --`, uscita 2 con spazi, `cd "$W" || exit 2`, `rm -f obj_*.log` prima delle corse.
+Provati il 19/12: senza argomento, argomento vuoto, CDPATH esportata e spazi escono con 2 senza cancellare nulla; l'uso
+normale con cartella relativa dà ancora 29/26/3 e UVM_ERROR 0.

@@ -112,7 +112,7 @@ solo lo stato finale (`log/obj_v1.txt`) si rifà con `esegui.sh`. I riassunti di
 - **Il piano della fase 5 ha già la strada per questo caso.** `docs/rtl-fpga/PIANO-v4.md` (aggiunta del 17/12, "il
   banco del cliente con il guscio") dice che il guscio "si compila con Verilator così com'è, e il banco UVM o cocotb del
   cliente gira con Verilator così com'è", e U5 prova "2-3 banchi UVM pubblici che girano in Verilator". Lo stesso piano
-  ha il **Piano B (UVM)**: "se Verilator non regge i banchi UVM (G0, U0 o U5), la stessa strada con il simulatore
+  aveva il 18/12 il **Piano B (UVM)** (testo del 18/12, riscritto il 19/12): "se Verilator non regge i banchi UVM (G0, U0 o U5), la stessa strada con il simulatore
   commerciale del cliente (VCS, Xcelium, Questa)", con le licenze in un servizio cloud NON VERIFICATE (`PIANO-v4.md`,
   riga 498 il 18/12; dal 19/12 il Piano B è anticipato, fase 5, paragrafo "Piano B (UVM), anticipato"; nominato anche in `docs/rtl-fpga/testbench-clienti/STIMA.md`, U8). Questa prova dice che per un banco come quello di
   OpenTitan la strada principale (Verilator) non basta: il Piano B serve, e conviene saperlo prima della fase 5.
