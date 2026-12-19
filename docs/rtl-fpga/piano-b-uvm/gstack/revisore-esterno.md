@@ -347,7 +347,7 @@ Revisore esterno: **PULITO** (0/0/0/2). gstack `review` full (`35-review-seconda
 nuovo (5.120 prove), più 3.500 e 4.500 casi a caso e 56 casi a mano: i due programmi accettano e rifiutano gli stessi
 file e danno gli stessi numeri, 0 diversi. Bassi: la riga "Latin-1" della prova era scritta in UTF-8, quindi un .py che
 torna a leggere in UTF-8 passava la prova (ora la prova scrive il byte 0xE9 vero; il "3 diversi" scritto qui prima era misurato
-su un altro mutante, vedi giro 13); il registro del giro 11 diceva "file UTF-16" in modo non preciso (corretto sopra). Nome di variabile `fuori` nel
+sulla correzione proposta dal 35 (riga aggiunta alla lista, 48 fermati), non sulla prova applicata; vedi giro 13); il registro del giro 11 diceva "file UTF-16" in modo non preciso (corretto sopra). Nome di variabile `fuori` nel
 .py cambiato in `buone`.
 
 ## Seconda passata, giro 13 (19/12/2026, `git diff f58bf28 e32a911` e `35cd43c`)
@@ -355,7 +355,15 @@ su un altro mutante, vedi giro 13); il registro del giro 11 diceva "file UTF-16"
 Revisore esterno: **PULITO** (0/0/0/1). gstack `review` full (`36-review-seconda-passata-giro13.md`): **PULITO** 0/0/0/1
 (INCOMPLETE come prima). Uscite e prova rifatte uguali; byte 0xE9 vero nel file (`od`); registro dei giri 10 e 11
 vero. Unico basso, uguale nei due: "quel mutante dà 3 diversi" era falso. Il mutante del 35 (legge in UTF-8 con
-`newline=''`) dava 1 diverso, perché la riga con 0xE9 contava in un solo caso su 400; il 3 era di un mutante senza
-`newline=''`, preso anche dal `\r`. Corretto: la prova ha un caso fisso (caso 1) con la riga 0xE9 nel file nuovo, che
+`newline=''`) dava 1 diverso, perché la riga con 0xE9 contava in un solo caso su 400; il 3 era dello stesso mutante
+sulla correzione proposta dal 35 (riga aggiunta alla lista: 48 fermati, casi 10, 220, 374), non sulla prova applicata. Corretto: la prova ha un caso fisso (caso 1) con la riga 0xE9 nel file nuovo, che
 non cambia la sequenza a caso. Misurato: programmi veri 55 fermati, 0 diversi; mutante del 35 2 diversi (casi 1 e 157);
 mutante senza `newline=''` 4 diversi (1, 157, 199, 255).
+
+## Seconda passata, giro 14 (19/12/2026, `git diff 35cd43c 354efff`)
+
+Revisore esterno: **PULITO** (0/0/0/1). gstack `review` full (`37-review-seconda-passata-giro14.md`): **PULITO** 0/0/0/1
+(INCOMPLETE come prima). Tutti e due: la sequenza a caso è la stessa di prima in 399 casi su 400 (confronto dei 790 file
+generati), il caso 1 ha il byte 0xE9 vero, la prova dà 55 fermati e 0 diversi, i mutanti danno 2 e 4 diversi come
+scritto. Unico basso, uguale nei due: la frase sull'origine del vecchio "3" era sbagliata (era lo stesso mutante, misurato
+sulla correzione proposta dal 35, non un altro mutante). Corretta con le parole provate dai due revisori.
