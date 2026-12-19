@@ -1,0 +1,84 @@
+
+3. Printing statistics.
+
+=== $paramod\copia_bram_256\A=s32'00000000000000000000000000001011 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       10 wires
+      202 wire bits
+        6 public wires
+       58 public wire bits
+        6 ports
+       58 port bits
+        1 cells
+        1   RAMB36E2
+
+=== $paramod\copia_lr_256\A=s32'00000000000000000000000000001000 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       60 wires
+      191 wire bits
+        6 public wires
+       52 public wire bits
+        6 ports
+       52 port bits
+       50 cells
+       17   FDRE
+        4   LUT3
+       17   LUT6
+       12   RAM64M8
+
+=== rf_diviso_rete256_lutram ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      192 wires
+      481 wire bits
+       27 public wires
+      308 public wire bits
+       15 ports
+      168 port bits
+      245 cells
+        1   BUFG
+        4   FDRE
+      100   IBUF
+       72   LUT3
+       68   OBUF
+        8 submodules
+        4   $paramod\copia_bram_256\A=s32'00000000000000000000000000001011
+        4   $paramod\copia_lr_256\A=s32'00000000000000000000000000001000
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      449 rf_diviso_rete256_lutram
+        1 $paramod\copia_bram_256\A=s32'00000000000000000000000000001011
+       50 $paramod\copia_lr_256\A=s32'00000000000000000000000000001000
+
+        +----------Count including submodules.
+        | 
+      472 wires
+     2053 wire bits
+       75 public wires
+      748 public wire bits
+       63 ports
+      608 port bits
+        - memories
+        - memory bits
+        - processes
+      449 cells
+        1   BUFG
+       72   FDRE
+      100   IBUF
+       88   LUT3
+       68   LUT6
+       68   OBUF
+       48   RAM64M8
+        4   RAMB36E2
+        8 submodules
+        4   $paramod\copia_bram_256\A=s32'00000000000000000000000000001011
+        4   $paramod\copia_lr_256\A=s32'00000000000000000000000000001000
+

@@ -1,0 +1,82 @@
+
+3. Printing statistics.
+
+=== $paramod\copia_1r1w_512\A=s32'00000000000000000000000000001001 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       10 wires
+      198 wire bits
+        6 public wires
+       54 public wire bits
+        6 ports
+       54 port bits
+        1 cells
+        1   RAMB18E2
+
+=== $paramod\copia_1r1w_512\A=s32'00000000000000000000000000001011 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       10 wires
+      202 wire bits
+        6 public wires
+       58 public wire bits
+        6 ports
+       58 port bits
+        1 cells
+        1   RAMB36E2
+
+=== rf_diviso_rete512 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      197 wires
+      483 wire bits
+       27 public wires
+      309 public wire bits
+       15 ports
+      169 port bits
+      246 cells
+        1   BUFG
+        4   FDRE
+      101   IBUF
+        4   LUT2
+       68   LUT3
+       68   OBUF
+        8 submodules
+        4   $paramod\copia_1r1w_512\A=s32'00000000000000000000000000001001
+        4   $paramod\copia_1r1w_512\A=s32'00000000000000000000000000001011
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      254 rf_diviso_rete512
+        1 $paramod\copia_1r1w_512\A=s32'00000000000000000000000000001001
+        1 $paramod\copia_1r1w_512\A=s32'00000000000000000000000000001011
+
+        +----------Count including submodules.
+        | 
+      277 wires
+     2083 wire bits
+       75 public wires
+      757 public wire bits
+       63 ports
+      617 port bits
+        - memories
+        - memory bits
+        - processes
+      254 cells
+        1   BUFG
+        4   FDRE
+      101   IBUF
+        4   LUT2
+       68   LUT3
+       68   OBUF
+        4   RAMB18E2
+        4   RAMB36E2
+        8 submodules
+        4   $paramod\copia_1r1w_512\A=s32'00000000000000000000000000001001
+        4   $paramod\copia_1r1w_512\A=s32'00000000000000000000000000001011
+

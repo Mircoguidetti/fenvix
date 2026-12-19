@@ -1,0 +1,8 @@
+gemmini16-k80 Rn 128: core che stanno 80 su 80 (Pv massimo 1187 contro 1920, Nv massimo 84 contro 128)
+gemmini16-k80 Rn 256: core che stanno 80 su 80 (Pv massimo 1187 contro 1792, Nv massimo 84 contro 256)
+gemmini16-k80 Rn 512: core che stanno 80 su 80 (Pv massimo 1187 contro 1536, Nv massimo 84 contro 512)
+gemmini16-k80 Rn 1024: core che stanno 77 su 80 (Pv massimo 1187 contro 1024, Nv massimo 84 contro 1024)
+c64-f8-k256 Rn 128: core che stanno 2047 su 2048 (Pv massimo 350 contro 1920, Nv massimo 133 contro 128)
+c64-f8-k256 Rn 256: core che stanno 2048 su 2048 (Pv massimo 350 contro 1792, Nv massimo 133 contro 256)
+c64-f8-k256 Rn 512: core che stanno 2048 su 2048 (Pv massimo 350 contro 1536, Nv massimo 133 contro 512)
+c64-f8-k256 Rn 1024: core che stanno 2048 su 2048 (Pv massimo 350 contro 1024, Nv massimo 133 contro 1024)

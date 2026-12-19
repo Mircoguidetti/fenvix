@@ -1,0 +1,6 @@
+# registri_divisi.py /tmp/n4/gem/serie.fnx --F 1 --k 80
+sha256 FNX-IR 028ab908a756c89e; R 2048; core 80; compilazione 57 s
+massimo per core: P 1995, N 113, H 428, E 81, T 2002
+core che non stanno nel banco diviso: 80 su 80; motivi {'E>0': 80, 'P>R/2': 6}
+VALORI VIVI insieme, massimo per core: Pv 1187, Nv 84, Hv 428; core che non stanno con un allocatore per metà: 3 su 80 (Pv > 1024: 3, Nv > 1024: 0, Hv troppi: 0)
+P: mediana 488, 99° percentile 1995; core con P > 1024: 6

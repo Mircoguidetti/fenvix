@@ -130,6 +130,10 @@ scontro sullo stesso registro.
   (sopra): va bene
   solo se la frequenza scelta per il core nella fase 3 sta sotto quel tetto. Con il contratto com'è e un clock solo:
   210 / 252 (variante 2d).
+- **Decisione di Mirco (19/12, 07:40 UTC): banco diviso (b).** La misura dopo la decisione (`BANCO-DIVISO.md`) mostra
+  che la metà per la pipeline non basta a 3 core di Gemmini su 80, e che la rete usa al più 133 registri: il contratto
+  (`ISA.md` v2) dà alla rete i registri 1.792-2.047 (Rn = 256, parte della rete in LUTRAM), sempre 4 BRAM e 420 / 504
+  core per FPGA. Rn = 256 è deciso da Claude, da rivedere.
 
 ## Revisione
 

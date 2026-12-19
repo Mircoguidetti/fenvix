@@ -1,0 +1,3 @@
+Verilator 5.054 2026-11-01 rev v5.054
+# ok: cicli 202048 letture controllate 799992 cicli con errori 0
+# rotto: cicli 202048 letture controllate 799992 cicli con errori 31292

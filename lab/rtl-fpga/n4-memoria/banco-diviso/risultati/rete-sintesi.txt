@@ -1,0 +1,38 @@
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+# rf_diviso_rete256
+        1   BUFG
+        4   FDRE
+      100   IBUF
+       72   LUT3
+       68   OBUF
+        4   RAMB18E2
+        4   RAMB36E2
+# rf_diviso_rete512
+        1   BUFG
+        4   FDRE
+      101   IBUF
+        4   LUT2
+       68   LUT3
+       68   OBUF
+        4   RAMB18E2
+        4   RAMB36E2
+# rf_diviso_rete256_lutram
+        1   BUFG
+       72   FDRE
+      100   IBUF
+       88   LUT3
+       68   LUT6
+       68   OBUF
+       48   RAM64M8
+        4   RAMB36E2
+# rf_diviso_rete512_lutram
+        1   BUFG
+       72   FDRE
+      101   IBUF
+        4   LUT2
+      136   LUT3
+       32   LUT4
+      136   LUT6
+       68   OBUF
+       96   RAM64M8
+        4   RAMB36E2
