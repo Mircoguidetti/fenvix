@@ -325,7 +325,7 @@ Corretti:
   spiegazione delle virgolette). Invece di allungarlo, ora tutti e due i programmi controllano il formato e si fermano
   con codice 2 se un file non lo rispetta; la prova mette anche righe fuori formato e BOM (51 casi su 400: si fermano
   tutti e due) e 15 casi fuori formato provati uno per uno (comandi non salvati; 13 sono nella lista `fuori` della
-  prova di quel commit, gli altri 2 erano il BOM e una riga con 6 campi); sui 4 CSV veri nessuno si ferma e le uscite sono uguali.
+  prova di quel commit, gli altri 2 erano il BOM e un campo file che comincia con " | "); sui 4 CSV veri nessuno si ferma e le uscite sono uguali.
 
 ## Seconda passata, giro 11 (19/12/2026, `git diff 8a8095c aa7f80e`)
 
