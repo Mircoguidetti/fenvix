@@ -1,4 +1,4 @@
-A+B 18, A fuori 4
+A+B 18, A fuori 3
 1 macchina: 803160 $, raddoppiato 1606320 $
 3 macchine: 2409480 $, raddoppiato 4818960 $
 compilazione: 5.84-7.19 volte

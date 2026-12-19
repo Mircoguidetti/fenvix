@@ -33,5 +33,13 @@ banco UVM che non gira su Verilator), mi fermo prima del passo 2 e porto a Mirco
 
 - Passo 1 (ricontrollo, fino al giro 5 di revisione): dalle 07:49 alle 08:37 UTC del 19/12 (MISURATO con `date -u`),
   contro 11,3-17,3 h stimate. La stima contava il lavoro in fila; le ricerche e i revisori sono girati in parallelo
-  (6-11 minuti per giro fra un commit e l'altro). La regola "molto prima della stima" scatta: cosa si è fatto in
+  (6-11 minuti per giro fra un commit e l'altro nei giri 1-5; 6-12 su tutti i 10). La regola "molto prima della stima" scatta: cosa si è fatto in
   `mercato/ricontrollo/RICONTROLLO.md` §8.
+- Passo 1, giri 6-10 del ricontrollo: fino alle 09:26 UTC (commit `3667e6f`).
+- Passo 2 (piano e script del collaudo): dalle 09:26 alle 12:49 UTC (commit `2dbad82` ... `e4016c2`; risposta a Mirco alle circa 12:55; MISURATO
+  dagli orari dei commit in UTC), circa 3,5 h contro 5,7-9,7 h stimate. Giri: 7 sul piano e sugli script, poi 6
+  riletture (8-13) solo sugli script `prepara.sh` ed `esegui.sh`, che a ogni giro hanno trovato casi limite sempre più
+  stretti (un MEDIO vero al giro 8: l'esempio di Antmicro girava senza z3 e non confrontava nulla). La stima contava i
+  giri a 30-60 min; sono stati 6-43 min l'uno (mediana 14), con i due revisori in parallelo. Parte per parte: `TEMPO.md`.
+- Tutto il lavoro: 07:49-12:55 UTC, circa 5,1 h contro 17,5-27,5 h stimate (MISURATO). Stessa ragione: lavoro in
+  parallelo e giri brevi; la stima da senior contava il lavoro in fila.

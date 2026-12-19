@@ -17,15 +17,16 @@ piccolo (18 aziende nominano Verilator, alcune con prova debole; se tutte compra
 l'anno (0,76-2,28 senza Loongson, che è nella Entity List: `MERCATO.md` §7), che non è né un minimo né un massimo; un massimo del numero di aziende non lo abbiamo: il punto 4 misura il
 rapporto C1/(A+B), non la grandezza assoluta), e per banchi UVM come quello di OpenTitan serve il Piano B. I gruppi escono uguali in tre modi,
 le prove "Verilator sì" di A e B e un campione di C1 dicono quello che dice il repo (le prove di emulatore e FPGA che
-separano A da B non le ho rilette), e la prova UVM rifatta da zero dà gli stessi errori. Ho trovato
-tre imprecisioni (punto 6): due non cambiano nessun gruppo; la terza sposta FuriosaAI da B a C1 (la sua sola prova di
+separano A da B le ho rilette nella seconda passata, §3-bis), e la prova UVM rifatta da zero dà gli stessi errori. Ho
+trovato cinque imprecisioni (punto 6): tre non cambiano nessun gruppo; R4 sposta Western Digital da A a B (A 6, B 12,
+A+B sempre 18); R3 sposta FuriosaAI da B a C1 (la sua sola prova di
 Verilator erano esempi, che per la regola dello studio non contano), quindi **le aziende con Verilator sono 18, non 19,
 e C1 sale a 83**. Va nella stessa direzione della conclusione. Il ricontrollo **non** dimostra che tutti i banchi
 UVM del gruppo C1 abbiano bisogno del Piano B: è misurato su un banco nostro e su 3 di PlanV (punto 5).
 
 ## 1. Conti rifatti (MISURATO)
 
-- `MERCATO.md` §9 ha 15 comandi. Rifatti gli 11 di conto (tolte le 2 ricerche GitHub, circa 45 minuti di rete; la
+- `MERCATO.md` §9 ha 15 comandi. Rifatti gli 11 di conto (tolte le 2 ricerche GitHub: stimati circa 45 minuti di rete per le 420 del primo comando, misurati poi 48, e 68 per tutte e 594, §3-ter; la
   prova UVM, rifatta a parte al punto 2; la prova slang, non rifatta perché pyslang non è installato su questa
   macchina) il 19/12 con uscita in
   una cartella a parte: **tutte le uscite uguali byte per byte** ai file del repo (`diff -q`). Gruppi, velocità, costo e
@@ -39,8 +40,8 @@ UVM del gruppo C1 abbiano bisogno del Piano B: è misurato su un banco nostro e 
   prima della correzione R3 (punto 6) **A 7, B 12, C1 82, C2 17, D1 156, D2 6** (fuori dalla Cina 4, 12, 81, 15, 99, 6),
   stesso gruppo per tutte le 280 aziende; senza la pagina degli sponsor A 6, B 11, C1 83, C2 18. Dopo R3, con i dati
   corretti: **A 7, B 11, C1 83** (fuori dalla Cina 4, 11, 82), di nuovo uguali in tutti e tre i modi e come
-  `MERCATO.md` §3
-  (`uscita_terzo_modo.txt`, `uscita_terzo_modo_senza_sponsor.txt`).
+  `MERCATO.md` §3. Dopo R4 (seconda passata, §3-bis): **A 6, B 12, C1 83** (fuori dalla Cina 3, 12, 82), uguali in tutti
+  e tre i modi (`uscita_terzo_modo.txt`, `uscita_terzo_modo_senza_sponsor.txt`).
 - **Terzo modo per 7 numeri del costo** (`ricontrollo/costo_terzo.py`, scritto da zero dagli ingressi di §6): 46,84 $/h
   (S 3, w 0,25), pareggio S 5,55 in regressione, S 2,203 al prezzo medio (in `calcoli/uscita_piccoli.txt`), pareggio
   S_c 1,58 e 2,43, S_c 5,22 e 11,46 (G 20,6, GEM media): tutti uguali ai file del repo (`uscita_costo_terzo.txt`).
@@ -51,7 +52,7 @@ Verilator 5.054 compilato di nuovo da `lab/rtl-fpga/installa.sh` (è l'ultima ve
 `uvm/prepara.sh` in una cartella nuova, `uvm/esegui.sh` con i riassunti in `ricontrollo/uvm-log/`: banco UART di
 OpenTitan con UVM 2020.3.1 **29 errori**, con UVM 1.2 **26**, senza la definizione `VERILATOR` **3**; diagnosi con i file
 corretti a mano: lo stesso errore interno di Verilator; esempio Antmicro `UVM_ERROR : 0`. Tolti i percorsi e i secondi,
-i riassunti sono uguali a `uvm/log/` (stesse righe, stesso numero). Il revisore esterno l'ha rifatta una terza volta:
+i riassunti sono uguali a `uvm/log/` (stesse righe, stesso numero). L'hanno rifatta anche i revisori esterni dei giri 1-3 e 8 (§8; nel giro 1 le revisioni gstack hanno solo confrontato i log, la `01` e i riassunti, la `02`):
 stessi numeri.
 
 ## 3. Fonti lette di nuovo il 19/12 (`ricontrollo/fonti-verificate.csv`)
@@ -85,16 +86,74 @@ stessi numeri.
 - **PlanV (DVCon Europe 2025)**: tab. II, 3 banchi UVM (fatti girare prima in QuestaSim) su Verilator: 1 passa, 1 si
   ferma nella compilazione, 1 nella corsa: come scritto in `MERCATO.md`.
 
+## 3-bis. Seconda passata (19/12 pomeriggio, chiesta da Mirco: "ripassa da capo le parti fatte troppo in fretta")
+
+Le parti rifatte sono quelle che la prima passata aveva lasciato a metà (elenco e motivo in `piano-b-uvm/TEMPO.md`).
+Pagine lette il 19/12 con WebFetch; tutte in `fonti-verificate.csv` (righe "seconda passata").
+- **Prove di emulatore e FPGA del gruppo B (11 aziende), mai rilette prima:** 11 su 11 confermate. Tenstorrent, Enfabrica,
+  Google, Microsoft, AMD, Intel, Axelera e SiFive nominano l'emulazione nella pagina citata; Tachyum e NVIDIA i prototipi
+  FPGA (Tom's Hardware, comunicato Cadence Protium X1). Due riserve: Marvell solo nel titolo ("Principal Emulation
+  Engineer", annuncio chiuso, testo tagliato); l'annuncio di Intel è del gruppo dei PC, non di Habana (l'azienda resta in
+  B: il gruppo conta l'azienda).
+- **R4, Western Digital da A a B.** Nessuno aveva cercato un emulatore per le aziende del gruppo A.
+  Cercato per le 4 fuori dalla Cina (una ricerca o più ciascuna): un annuncio di Western Digital, "Emulation Engineer" (Longmont,
+  scaduto, senza data, https://jobs.smartrecruiters.com/WesternDigital/744000020283287), chiede "Expertise with Cadence,
+  Siemens and/or Synopsys emulators". Con la regola degli annunci (`MERCATO.md` §2) passa in B. Rifatti tutti i conti
+  (§9 di `MERCATO.md` e i programmi di questa cartella; Python, awk e terzo modo uguali): **A 6 (3 fuori dalla Cina),
+  B 12, C1 83**, emulatore nominato da 69 aziende fuori dalla Cina. A+B resta 18: incasso, rapporto C1/(A+B) 5,47 e
+  soglie 27 e 68 non cambiano. Fractile (1 ricerca, 2 annunci), Morse Micro (1 ricerca, 2 pagine) e Morphing
+  Machines (1 ricerca, un articolo di Inc42): nessun emulatore né FPGA trovato, restano in A.
+- **R5, una prova del 17/12 sbagliata, senza effetto.** L'annuncio di Tenstorrent usato il 17/12 per "Verilator sì"
+  (utoronto, "Sr Staff Engineer Emulation Validation Lead") non nomina Verilator. Tenstorrent resta con Verilator per le
+  altre due prove confermate (GitHub `tt-oca-harness`, sponsor). L'annuncio di Fractile del 17/12, non riletto prima, nomina
+  "Cocotb ..., Verilator, Icarus Verilog" e UVM: confermato.
+- **C1 senza emulatore né FPGA: 8 su 36 rilette** (campione con seme 19122026: Qualcomm, Niobium, Rambus, ST,
+  proteanTecs, Infineon, Realtek, Arm). 8 su 8 non nominano emulatori nella pagina citata: lo "0" è letto giusto.
+  Arm nomina "hardware prototyping systems" senza dire FPGA; Realtek nomina le FPGA come chip da verificare, non come
+  prototipo. Resta vero che "non nominato" non è "non usato" (Arm ha un emulatore pubblico, §5).
+- **Gruppo D, campione di 15:** cercate anche le 3 lasciate "per tempo" (Mastiska, HyperX Logic, GrAI Matter Labs) e
+  ricercate le 10 senza dati (15 ricerche in più su 13 aziende, 9 "extended"; testo delle ricerche e pagine in
+  `campione-d1.csv`, colonne `seconda_passata_*`). Trovato solo un annuncio di Flex Logix del 2022 (UVM, Questa, Veloce:
+  sarebbe C1, ma è di 4 anni fa). Bilancio: 14 aziende cercate, dati per 2 (Neuchips, Flex Logix), tutte e 2 senza
+  Verilator. Le ricerche per il gruppo A sono in `ricerche-seconda-passata.md`.
+  Neuchips (annuncio del 6/11/2026 con UVM) e Flex Logix (annuncio del 2022) **non** sono stati spostati da D1 a C1:
+  il campione serve a stimare quante D1 usano Verilator, e spostare le aziende trovate cambierebbe la base del conto del
+  §4 (deciso da Claude, da rivedere). Spostarle va nel verso della conclusione: con Neuchips C1 fuori dalla Cina sale a
+  83 e D1 scende a 98; la soglia "sotto 2" resta 27, quella "sotto A+B" passa da 68 a 69 (83 + y < 15 + x vuol dire x − y > 68; 2(15 + x) > 83 + y vuol dire 2x − y > 53); spostando anche Flex Logix, C1 84, D1 97 e
+  soglie 28 e 70. Il limite resta quello scritto sotto: il campione non dà un tetto.
+- **Comandi di §9 non rifatti la prima volta:** prova slang rifatta con un venv nuovo (pyslang 9.1.0): uscita uguale
+  byte per byte a `guscio-slang/uscita.txt`. Le due ricerche GitHub: vedi sotto (§3-ter).
+
+## 3-ter. Ricerche GitHub rifatte (seconda passata)
+
+Rifatte il 19/12 dalle 14:42 alle 15:50 UTC (MISURATO): `calcoli/github_codice.py` su `dati/github-org.csv` e
+`dati/github-org-2.csv`, 594 ricerche (420 + 174), nessuna fallita. Le uscite nuove sono salvate a parte, in
+`ricontrollo/github-codice-19-12.csv` e `ricontrollo/github-codice-2-19-12.csv`; i file del 18/12 (`dati/github-codice*.csv`)
+non sono stati sovrascritti, perché i totali nuovi non servono a nessun conto. Confronto in due modi scritti a parte: `ricontrollo/confronta_github.py` (uscite `uscita_confronta_github.txt` e
+`uscita_confronta_github_2.txt`) e `ricontrollo/confronta_github.awk` (uscite `uscita_confronta_github_awk.txt` e
+`uscita_confronta_github_2_awk.txt`). Tutti e due contano righe lette, chiavi doppie (0), chiavi da una parte sola (0),
+ricerche fallite in ciascun file e in uno solo (0), passaggi da 0 a più di 0 e al contrario (0) e, per le ricerche con
+risultati in tutti e due, totali cambiati, repo dei primi 10 cambiati e file cambiati nello stesso repo, con le stesse
+definizioni: su 400 coppie di file finti a caso (`ricontrollo/prova_confronta_github.py`, uscita
+`uscita_prova_confronta_github.txt`) danno gli stessi numeri. Il formato dei file è scritto
+in testa all'awk e controllato da tutti e due i programmi, che si fermano se un file non lo rispetta (la prova mette
+anche righe fuori formato: in quei casi si fermano tutti e due); i 4 CSV veri lo rispettano.
+**Nessuna ricerca è passata da 0 a più di 0 o al contrario, e per ogni ricerca con risultati i repo dei primi 10 file
+sono gli stessi.** Cambiano i totali di 7 ricerche su organizzazioni grandi (5 + 2; per esempio Tenstorrent, "verilator"
+da 2.068 a 2.156 file) e, in 2 ricerche, un file fra i primi 10, sempre in un repo che c'era già (Tenstorrent "verilator",
+google "cocotb" con in più `google/hw-verifier-lint:README.md`, il linter già scartato a mano). Nessun giudizio a mano
+cambia: il controllo dei file (`dati/github-controllo.md`), i 16 "sì" e i 70 D1 cercati senza un "sì" valgono ancora.
+
 ## 4. Il gruppo D (la parte che il lavoro veloce non ha fatto)
 
 Il lavoro è stato veloce soprattutto perché il punto 2 si è fermato a 56 annunci e 594 ricerche su GitHub: 156 aziende
 sono rimaste senza fonte (D1). Di queste, 70 erano state cercate su GitHub senza un "sì" valido: 63 senza risultati e 7
 con risultati scartati a mano in `dati/github-controllo.md` (MISURATO, `ricontrollo/conta_d1_github.py`, rifatto in
 `conta_d1_github.awk`). **Campione di 15 aziende D1 fuori dalla Cina** (seme fisso, `campione.py`; ricerche e pagine
-in `ricontrollo/campione-d1.csv`): 11 cercate con 16 ricerche web, 3 non cercate per tempo, Cadence esclusa (vende i
+in `ricontrollo/campione-d1.csv`): nella prima passata 11 cercate con 16 ricerche web, 3 non cercate per tempo (cercate nella seconda passata, §3-bis), Cadence esclusa (vende i
 simulatori). Trovata 1 (Neuchips: "Familiarity with SystemVerilog and UVM", 6/11/2026: sarebbe C1), 0 con Verilator;
 per le altre 10 nessun annuncio leggibile. "Nessun dato" non è "Verilator no": **il campione non dà nessun limite** a
-quante D1 usano Verilator (1 sola azienda con dati), e dice solo che le D1 sono difficili da trovare.
+quante D1 usano Verilator (1 sola azienda con dati; 2 dopo la seconda passata, §3-bis, nessuna con Verilator), e dice solo che le D1 sono difficili da trovare.
 
 **Quanto può cambiare la conclusione (`ricontrollo/estrapola.py`, rifatto in `estrapola.awk`: stessi numeri).**
 - STIMATO: se le 99 D1 fuori dalla Cina avessero gli stessi tassi delle 118 con una fonte, A+B passerebbe da 15 a 27,6
@@ -118,7 +177,7 @@ quante D1 usano Verilator (1 sola azienda con dati), e dice solo che le D1 sono 
   ammessa, sono 37: Olix nomina solo FPGA). Quante non **nominano** queste cose è un numero esatto; quante non **usano**
   né un emulatore né prototipi FPGA è al massimo 36 (al massimo 37 senza emulatore): per 34 delle 36 la fonte è un solo
   annuncio di lavoro (Quadric ne ha 2, EdgeCortix un annuncio e un comunicato Cadence; `ricontrollo/c1_dettagli.py`,
-  rifatto in `c1_dettagli.awk`), e nessuno "0" sull'emulatore è stato riletto; fra le 36 ci sono grandi aziende
+  rifatto in `c1_dettagli.awk`), e nella prima passata nessuno "0" sull'emulatore è stato riletto (nella seconda, §3-bis, 8 su 36: tutti giusti); fra le 36 ci sono grandi aziende
   con un emulatore pubblico (Arm usa Palladium Z2, comunicato Cadence del 5/4/2021, RIPORTATO dalla revisione gstack).
   Delle 36, 7 nominano anche VCS, Xcelium o Questa; per le altre 29 il simulatore a pagamento è STIMATO da "UVM"
   (`c1_dettagli.py`).
@@ -133,6 +192,8 @@ quante D1 usano Verilator (1 sola azienda con dati), e dice solo che le D1 sono 
 | R1 | Efficient Computer: la pagina citata dice anche "familiarity with FPGA prototyping flows", ma nel file del 17/12 la riga non nomina FPGA, quindi `prove.py` scrive fpga 0 | prototipi FPGA fuori dalla Cina almeno 35, non 34; gruppo C1 uguale (ha già un emulatore) | il file del 17/12 (`aziende-ai-revisione/`) non è di questo lavoro: scritto qui e in `MERCATO.md` §2 |
 | R2 | 10 citazioni sono pezzi della pagina che non contengono la parola dello strumento segnato 1 | nessuno: le 5 rilette sono confermate | scritto in `fonti-verificate.csv` |
 | R3 | FuriosaAI: il "sì" a Verilator, VCS e Questa veniva solo dagli esempi della libreria `cocotbext-fcov`, che per la regola di §2 non contano; gli annunci non nominano Verilator | FuriosaAI da B a C1: aziende con Verilator 18 (fuori dalla Cina 15), B 11, C1 83 (fuori 82), VCS & co. nominati 24 fuori dalla Cina; incasso dei test Verilator 0,80-2,4 M$ invece di 0,85-2,5; soglie del punto 4 27 e 68 | `dati/github-esito.csv` (resta cocotb), `dati/github-controllo.md`, tutti i conti rifatti, `MERCATO.md` |
+| R4 | Western Digital: l'annuncio letto (verifica del SoC) non nomina emulatori, ma un suo annuncio "Emulation Engineer" (scaduto, scritto prima del 21/02/2025) chiede "Expertise with Cadence, Siemens and/or Synopsys emulators" | da A a B: A 6 (fuori dalla Cina 3), B 12, emulatore nominato da 69 fuori dalla Cina; A+B 18, incasso e soglie invariati | `dati/strumenti-annunci-nuovi.csv`, conti rifatti, `MERCATO.md` (seconda passata, §3-bis) |
+| R5 | Tenstorrent: l'annuncio del 17/12 usato per "Verilator sì" (utoronto) non nomina Verilator | nessuno: Tenstorrent ha altre 2 prove confermate | il file del 17/12 (`aziende-ai-revisione/`) non è di questo lavoro: scritto qui e in `fonti-verificate.csv` |
 
 ## 7. Revisione
 
@@ -239,10 +300,13 @@ Il ricontrollo fino al giro 5 è durato circa 50 minuti di orologio (07:49-08:37
 coincide con l'ora di un server esterno secondo la revisione del giro 6), contro
 11,3-17,3 ore stimate in `piano-b-uvm/STIMA.md`. **La regola del progetto scatta anche qui.** Il motivo è nella stima,
 non nel lavoro: le ore erano contate come lavoro fatto in fila da una persona (fonti lette una per una, 30-60 minuti per
-giro di revisione), mentre le ricerche e i revisori sono girati in parallelo e ogni giro ha preso 6-11 minuti fra un commit di correzione e il
+giro di revisione), mentre le ricerche e i revisori sono girati in parallelo e ognuno dei giri 1-5 ha preso 6-11 minuti fra un commit di correzione e il
 successivo (MISURATO dalla revisione del giro 6 sugli orari dei commit). La
 revisione da capo che la regola chiede è stata fatta: 10 giri, ogni volta con istanze nuove che hanno rifatto da sé tutti
-i conti e una parte delle fonti (la prova UVM l'hanno rifatta i revisori esterni dei giri 1-3 e 8 e le revisioni gstack del
-giro 1; le altre hanno confrontato i riassunti); il giro 5 ha trovato ancora una prova che per la regola non contava
-(FuriosaAI, R3), segno che i giri servono. Quello che manca davvero, e che un altro giro di revisione non dà, è scritto nei limiti: le prove di emulatore
-e FPGA di A e B non rilette, il gruppo D1 quasi non cercato, il Piano B misurato su 1 banco nostro e 3 di PlanV.
+i conti e una parte delle fonti (la prova UVM l'hanno rifatta i revisori esterni dei giri 1-3 e 8; l'hanno confrontata le revisioni gstack dei giri
+1-2 e i revisori esterni dei giri 4 e 7; gli altri giri non l'hanno né rifatta né confrontata: alcuni ne parlano solo per correggere il testo di §8 o per dire
+che era esclusa); il giro 5 ha trovato ancora una prova che per la regola non contava
+(FuriosaAI, R3), segno che i giri servono. Quello che mancava davvero, e che un altro giro di revisione non dà, era scritto nei limiti: le prove di emulatore
+e FPGA di A e B non rilette, il gruppo D1 quasi non cercato, il Piano B misurato su 1 banco nostro e 3 di PlanV. Le prime
+due le ha rifatte la seconda passata del 19/12 pomeriggio (§3-bis; tempo parte per parte in `piano-b-uvm/TEMPO.md`); D1
+resta poco conosciuto anche dopo (dati per 2 aziende su 14 cercate), e il Piano B resta misurato su 4 banchi.

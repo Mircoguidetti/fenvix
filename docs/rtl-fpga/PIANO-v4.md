@@ -288,22 +288,24 @@ pronto invece che in un blocco solo a fine ciclo. Si fa subito dopo la fine dell
 lavori della fase 2.
 
 **Cambia il contratto ISA (certo, non eventuale).** L'ISA v1 vieta due cicli in volo: "al Vcycle dopo non resta
-niente in volo" e l'host consegna gli scambi "fra due Vcycle" (`contratti/ISA.md` r. 54-56 e 135-136). Serve un'ISA
-v2, con la regola dei contratti della sezione 5: il thread della fase 2 ha finito, quindi il contratto passa a questo
+niente in volo" e l'host consegna gli scambi "fra due Vcycle" (`contratti/ISA.md` r. 65-67 e 153-154, versione 2 del
+19/12; le stesse regole erano alle r. 54-56 e 135-136 della versione 1). Serve un'ISA nuova, che nel piano si chiama
+**ISA v4** (fino al 19/12 "ISA v2"): il numero 2 l'ha preso il banco dei registri diviso e il 3 la regola degli ingressi
+nel giro di N Vcycle (`contratti/ISA.md` §9), con la regola dei contratti della sezione 5: il thread della fase 2 ha finito, quindi il contratto passa a questo
 lavoro, che alza la versione e avvisa i thread che lo usano. Il cambio tocca anche il core della fase 3 (costruito
 sull'ISA v1) e il runtime host della fase 4 (consegna degli scambi): quei due costi non sono in questa tabella, si
-stimano quando l'ISA v2 è scritta.
+stimano quando l'ISA v4 è scritta.
 
 | Lavoro | Stima | Motivo |
 | --- | --- | --- |
 | Installazione nel thread nuovo | 0,5 g | come ogni fase (sezione 5) |
-| ISA v2: due Vcycle in volo, stato in doppia copia, consegna dell'host valore per valore; gstack e revisore | 2,5 g | come l'ISA v1 in fase 2 (2 g + 0,5 g di revisione) |
+| ISA v4: due Vcycle in volo, stato in doppia copia, consegna dell'host valore per valore; gstack e revisore | 2,5 g | come l'ISA v1 in fase 2 (2 g + 0,5 g di revisione) |
 | Schedule modulare a due cicli nel generatore di istruzioni | 5 g | algoritmo noto (modulo scheduling iterativo), meno dei 7 g del generatore intero; il limite RecMII di `lab/rtl-fpga/sovrapposizione/ricorrenze.py` fa da controllo |
 | Stato in doppia copia (registri che attraversano le FPGA) | 2 g | indirizzi alternati per ciclo pari e dispari |
 | Programma degli scambi: un messaggio per valore pronto invece di un blocco a fine ciclo | 4 g | si cambia il momento dell'invio, non il trasporto (il programma degli scambi intero in fase 2: 7 g) |
 | Modello C++ con due cicli in volo, confronto con Verilator sui 3 chip | 3 g | riusa modello e confronto della fase 2 |
 | Numeri con lo scambio misurato in 3a; gstack e revisore | 3 g | come la stessa riga della fase 2 |
-| **Totale** | **20 g, 0 €** | più core (fase 3) e runtime (fase 4) da stimare con l'ISA v2 |
+| **Totale** | **20 g, 0 €** | più core (fase 3) e runtime (fase 4) da stimare con l'ISA v4 |
 
 **Chi e dove.** Lo fa un thread nuovo, dopo che il thread della fase 2 ha chiuso. Scrive in
 `lab/rtl-fpga/sovrapposizione/` e `docs/rtl-fpga/sovrapposizione/`; il generatore e il modello della fase 2
@@ -317,8 +319,8 @@ solo con l'altro avvisato (regola dei contratti, sezione 5).
 
 **Calendario (decisione di Mirco alla fine della fase 2).** Il lavoro parte al giorno 33, lo stesso giorno delle 30
 sintesi a pagamento della fase 3 (`lab/rtl-fpga/piano-v4/risultato_calendario.txt`: F2.7 finisce al giorno 33, F3.4
-va dal 33 al 47), che stanno sul cammino critico. Due strade: (1) aspettare l'ISA v2 (2,5 g) e il cambio del core prima
-delle sintesi: la fine si sposta di almeno 3 g (0,5 g di installazione e 2,5 g di ISA v2: pronta al giorno
+va dal 33 al 47), che stanno sul cammino critico. Due strade: (1) aspettare l'ISA v4 (2,5 g) e il cambio del core prima
+delle sintesi: la fine si sposta di almeno 3 g (0,5 g di installazione e 2,5 g di ISA v4: pronta al giorno
 36) più il cambio del core; (2) sintetizzare il core v1 come da piano e
 rifare dopo le sintesi del core v2: niente ritardo ora, ma sintesi in più a pagamento. Thread insieme, contati come la
 sezione 4: con la strada (2), fra il giorno 47 e il 49,5 girerebbero 4 thread (F3.5, F4.2, F5.1 e questo), uno più
@@ -327,7 +329,7 @@ solo se il cambio del core dura meno di 3 g. Anche questo si decide con Mirco. I
 
 **Catena (se lo schedule a due cicli non arriva vicino al limite):**
 - B: niente due cicli in volo, solo l'invio valore per valore dentro lo stesso ciclo: nasconde una parte dello scambio;
-  +0 g, perché usa l'ISA v2 e il programma degli scambi già fatti sopra;
+  +0 g, perché usa l'ISA v4 e il programma degli scambi già fatti sopra;
 - C: doppia copia solo per i registri dei cicli che decidono (le ricorrenze più lunghe), +2 g;
 - D: rimettere i registri dei cicli che decidono sulla stessa FPGA (ripartizione guidata dalle ricorrenze), +3 g;
 - E: si continua con la catena della fase 2 (regola dei 4 mesi).
@@ -401,10 +403,10 @@ con l'ISA v1 l'host consegna gli `XSEND` e scrive gli ingressi fra ogni Vcycle (
 
 | Lavoro | Stima | Motivo |
 | --- | --- | --- |
-| Regola nell'ISA: con il giro di N Vcycle gli ingressi restano quelli dell'ultimo ciclo scritto (oggi "un ingresso non scritto per un ciclo è un errore", ISA §6); la fermata su un segnale | 2-3 h di lavoro | il cambio lo fa il padrone dell'ISA (la fase 2 finché è aperta, regola dei contratti della sezione 5), su richiesta: chi fa la fase 3 non tocca l'ISA né il modello della fase 2. Il cambio alza la versione (campo `isa` = 2: ISA.md r. 5 e r. 175, e `lab/rtl-fpga/fase2/motore/modello_rif.py` r. 59 accetta solo interi); nel piano "ISA v2" resta il nome dell'ISA dello scambio sovrapposto, che quando arriva prende il numero dopo |
+| Regola nell'ISA: con il giro di N Vcycle gli ingressi restano quelli dell'ultimo ciclo scritto (oggi "un ingresso non scritto per un ciclo è un errore", ISA §6); la fermata su un segnale | 2-3 h di lavoro | il cambio lo fa il padrone dell'ISA (la fase 2 finché è aperta, regola dei contratti della sezione 5), su richiesta: chi fa la fase 3 non tocca l'ISA né il modello della fase 2. Il cambio alza la versione (campo `isa` = 3: ISA.md r. 7 e r. 194, e `lab/rtl-fpga/fase2/motore/modello_rif.py` r. 59 accetta solo interi; `isa` = 2 dal 19/12 è il banco dei registri diviso, ISA.md §9); lo scambio sovrapposto prende il numero dopo, "ISA v4" nel piano |
 | Parte 1: giro nel runtime host in C, con prove (N cicli uguali a N Vcycle chiamati uno alla volta; fermata al ciclo giusto; segnale che non cambia mai; N = 0 e N = 1; segnale che cambia al primo ciclo; segnale letto dal padrone e non da una copia; segnale di più parole; fuori dal giro un ingresso non scritto resta un errore; non regressione: stessi hash dei 3 chip con il giro spento) | 6-10 h di lavoro, il resto da stimare con la CL | dentro il runtime host della fase 4; quanto costa la parte che parla con la CL si sa quando la CL è fissata |
 | Parte 2: contatore e confronto nel core RTL, stesse prove su 1 FPGA; la stessa logica nel modello C++ la scrive il padrone del modello su richiesta, con un'opzione spenta per difetto: la fase 2 finché è aperta; se la parte 2 arriva dopo (piano B qui sotto), il lavoro dello scambio sovrapposto, che dopo la fase 2 cambia il modello con la stessa regola; se anche quel lavoro ha chiuso (giorno 53), la fase 3 stessa, con la stessa opzione spenta e avvisando i thread aperti, come eccezione dichiarata alla regola delle cartelle | 6-10 h di lavoro | logica piccola, dentro il "Core in RTL provato con Verilator", 0 €; passa nelle 30 sintesi già in piano |
-| Con lo scambio sovrapposto (ISA v2, due cicli in volo): la fermata arriva al ciclo k+1; il runtime deve tornare al ciclo k (o dirlo al banco) | da stimare con l'ISA v2 | senza questa regola il banco vedrebbe un ciclo in più senza errore |
+| Con lo scambio sovrapposto (ISA v4, due cicli in volo): la fermata arriva al ciclo k+1; il runtime deve tornare al ciclo k (o dirlo al banco) | da stimare con l'ISA v4 | senza questa regola il banco vedrebbe un ciclo in più senza errore |
 
 **Piano B:** se la parte 2 non entra nel core (tempi della sintesi o spazio), su 8 FPGA non cambia niente (il giro è
 già nella parte 1); su 1 FPGA il giro passa dall'host a ogni ciclo, senza Python (velocità per 1 FPGA non stimata).
@@ -580,8 +582,8 @@ Altri piani B della fase 5: se U3 non va, il banco usa l'accesso "dal davanti" (
 e si dichiarano i registri non visibili (+2-4 h). Se G3 non va, v1 aggiorna le uscite solo al fronte e ferma con un
 messaggio i test che le leggono prima. Se 1,4-2,1× è troppo poco, si vende il test lungo (3×) e la strada "a
 transazioni" degli emulatori (driver sintetizzabili nel motore, 80-160 h più il lavoro del cliente, STIMATO molto
-incerto) si valuta dopo la fase 6. Con lo scambio sovrapposto (ISA v2) lo stato è in doppia copia: la fotografia di G3
-va rifatta su quella forma (da stimare con l'ISA v2).
+incerto) si valuta dopo la fase 6. Con lo scambio sovrapposto (ISA v4) lo stato è in doppia copia: la fotografia di G3
+va rifatta su quella forma (da stimare con l'ISA v4).
 
 ### Fase 5b. cocotb (dopo UVM; aggiunta con il sì di Mirco, 17/12/2026; ordine deciso da Mirco il 17/12/2026)
 
@@ -739,7 +741,7 @@ sezione 4 non è aggiornata (Mirco: conta l'ordine, non la data).
 | N9 | 4 e 6 | nessuna chiamata a noi; pacchetto chiuso | 1-2 g |
 
 Riserva delle leve di velocità (nessun lavoro finché la 3a non misura t_x): `controllo-piano/CONTROLLO.md` §2.
-Decisioni aperte di Mirco (esecuzione selettiva, misura insieme allo spento, spesa della 3a, quando scrivere l'ISA v2,
+Decisioni aperte di Mirco (esecuzione selettiva, misura insieme allo spento, spesa della 3a, quando scrivere l'ISA v4,
 programma condiviso e memoria dati per core, sì a N2 e N7):
 stesso file, §3.
 

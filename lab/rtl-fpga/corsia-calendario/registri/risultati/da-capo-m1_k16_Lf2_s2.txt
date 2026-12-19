@@ -1,0 +1,23 @@
+corsa m1_k16_Lf2_s2, seme 1: VCPL 160, 1232 istruzioni della corsia, 176 cicli dell'host prima del Vcycle
+letture confrontate 2774: diverse 0
+uscite (scritture e SEND) confrontate 1232: posti con uscite diverse 0
+  arrivi: 362
+  istruzioni ADD: 106
+  istruzioni ADDC: 104
+  istruzioni LUT: 210
+  istruzioni MUX: 95
+  istruzioni OR: 67
+  istruzioni SEND: 300
+  istruzioni SHL: 35
+  istruzioni SHR: 46
+  istruzioni SUB: 92
+  istruzioni SUBB: 72
+  istruzioni XOR: 105
+  letture di registri usati da più valori: 2128
+  letture: arrivo al primo ciclo utile: 112
+  letture: arrivo più lontano: 313
+  letture: fisso (host): 471
+  letture: posto a distanza Lf: 456
+  letture: posto più lontano: 1422
+  registri riusati (indirizzi con più valori): 239
+  valori fissi scritti dall'host: 144

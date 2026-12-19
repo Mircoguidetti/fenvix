@@ -7,7 +7,8 @@ sotto-modulo `ch` con una porta di uscita registrata (scritta con `=` o `<=`) le
 corpo (`always begin @(posedge clk); ... end`) e in 2 su 10 un `mm[kq++] <= ...` o, se c'è la funzione, a volte
 `setv(mm[kq++], ...)`; in 15 su 100 un `kc++` o `kc--` su un registro di 1 bit e in 15 su 100 un
 `mr[kr] <= ... ^ (kr += 1'b1)`; in 15 su 100 un `wc = tc + (tc += 2'd1)` in un `always @*` e in 15 su 100 una
-funzione che scrive `kg` del modulo chiamata in `mg[kg] <= gk(...)` (Verilator con --timing). Per ogni caso: convertitore v0
+funzione che scrive `kg` del modulo chiamata in `mg[kg] <= gk(...)`; in 15 su 100 `kd <= ...; kd = kd + 1`
+(Verilator con --timing). Per ogni caso: convertitore v0
 (converti.py); se accetta, interprete FNX-IR contro Verilator (banco e confronto di controesempi/, 10.000 cicli).
 Conta: accettati uguali, accettati DIVERSI (deve essere 0), fermati da Q5, fermati da altro.
 Uso (dopo source $FNX_STRUMENTI/ambiente.sh): python3 -I casi_q5.py [N] [SEME] [PARALLELI] [CONVERTITORE]
@@ -102,7 +103,7 @@ def genera(r):
         # assegnamento usato come espressione in un `always @*` (giro 6)
         righe.append("  reg [1:0] tc, wc;")
         righe.append(f"  always @* begin tc = {{{r.choice(fonti)}, {r.choice(fonti)}}}; wc = tc + (tc += 2'd1); end")
-        righe.append("  reg uw = 1'b0; always @(posedge clk) uw <= wc[0] ^ wc[1];")
+        righe.append("  reg uw = 1'b0; always @(posedge clk) uw <= wc[0];")
         regs = regs + ["uw"]
     if r.random() < 0.15:
         # funzione che scrive una variabile del modulo, chiamata nell'istruzione che la legge (giro 6)
@@ -110,6 +111,11 @@ def genera(r):
         righe.append("  function automatic bit gk(input bit b); kg = kg + 2'd1; gk = b; endfunction")
         righe.append(f"  always @(posedge clk) begin mg[kg] <= gk({r.choice(fonti)}); ug <= mg[0] ^ mg[1] ^ mg[2]; end")
         regs = regs + ["ug"]
+    if r.random() < 0.15:
+        # `<=` e poi `=` sulla stessa variabile nello stesso blocco (revisore esterno del codice, giro 7)
+        righe.append("  reg [1:0] kd = 2'd0; reg ud = 1'b0;")
+        righe.append(f"  always @(posedge clk) begin kd <= {{kd[0], {r.choice(fonti)}}}; kd = kd + 2'd1; ud <= kd[1]; end")
+        regs = regs + ["ud"]
     righe.append(f"  assign y_o = {r.choice(regs + [x for x in lettori if not x.endswith('()')])};")
     righe.append(f"  assign r_o = {r.choice(regs)};")
     return sotto + "module q(input clk, input a, output y_o, output r_o);\n" + "\n".join(righe) + "\nendmodule\n"

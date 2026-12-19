@@ -27,7 +27,7 @@ DICHIARATO (venditore).
 ## 1. Cosa limita oggi la velocità di un test
 
 Sui chip che stanno in una FPGA il ciclo simulato è fermato dalla **catena di istruzioni dipendenti**, non dal lavoro:
-ogni istruzione aspetta L = 14 cicli il risultato della precedente (contratto `contratti/ISA.md` r. 41, come Manticore).
+ogni istruzione aspetta L = 14 cicli il risultato della precedente (contratto `contratti/ISA.md` r. 52 della versione 2, era r. 41; come Manticore).
 Dati già nel repo (`fase2/risultati/limite-calendario.txt`, MISURATO): Rocket grande a k 256, cammino 1.335 contro
 carico 273; Rocket piccolo a k 64, cammino 1.164 contro carico 342. Con più core il lavoro per core scende, la
 catena no: il VCPL resta fermo. Manticore non dice perché ha scelto 14 stadi senza inoltro: dice solo che toglie

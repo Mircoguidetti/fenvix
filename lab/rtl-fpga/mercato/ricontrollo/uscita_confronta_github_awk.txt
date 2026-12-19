@@ -1,0 +1,12 @@
+righe lette: vecchie 420, nuove 420; chiavi doppie: vecchie 0, nuove 0
+  totale cambiato: Tenstorrent;tenstorrent;verilator: 2068 -> 2156
+  stessi repo, file cambiati: Tenstorrent;tenstorrent;verilator
+  totale cambiato: Tenstorrent;tenstorrent;cocotb: 2396 -> 2420
+  totale cambiato: Google (TPU);google;verilator: 37 -> 38
+  totale cambiato: Google (TPU);google;cocotb: 2 -> 3
+  stessi repo, file cambiati: Google (TPU);google;cocotb
+  totale cambiato: Google (TPU);chipsalliance;cocotb: 315 -> 307
+chiavi vecchie 420, nuove 420, in comune 420
+solo vecchie 0, solo nuove 0; fallite: nella vecchia 0, nella nuova 0, in una sola 0
+da 0 a >0 0, da >0 a 0 0
+con risultati in tutte e due: totale cambiato 5, repo dei primi 10 cambiati 0, stessi repo ma file cambiati 2

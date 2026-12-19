@@ -1,0 +1,32 @@
+# 1. Costo della sola capacita' di un emulatore da 1 miliardo di porte (STIMATO)
+ZeBu (ACL): 2.5-10.0 M$
+Veloce (ACL): 5.0-20.0 M$
+Palladium (ACL): 20.0-50.0 M$
+emulatore (Hogan 2013): 10.0-50.0 M$
+emulatore (Rizzatti, GSA 2023): sotto 10.0 M$
+# 2. Costo per ora del solo software/manutenzione (SemiAnalysis: 2-5 M$/anno per sistema, RIPORTATO)
+2 M$/anno / 8760 h = 228 $/h (acceso 24 h su 24)
+3 M$/anno / 8760 h = 342 $/h (acceso 24 h su 24)
+5 M$/anno / 8760 h = 571 $/h (acceso 24 h su 24)
+rapporto con f2.48xlarge 15.84 $/h: 14.4-36.0 volte
+# 3. Accelerazione UVM misurata da Mentor (DVCon, tab. I, DICHIARATO): ricalcolo ore*3600/secondi
+Application Processor: 177.6x (dichiarato 177x)
+Network Switch: 247.5x (dichiarato 245x)
+Graphics Sub-System: 490.4x (dichiarato 491x)
+Mobile Display Processor: 391.3x (dichiarato 399x)
+Memory Controller: 58.4x (dichiarato 60x)
+Face Recognition Engine: 273.6x (dichiarato 128x)
+Wireless Multi-Media Sub-System: 290.0x (dichiarato 288x)
+Raid Engine Controller I: 269.0x (dichiarato 268x)
+Raid Engine Controller II: 170.6x (dichiarato 171x)
+minimo 58.4x, mediana 269.0x, massimo 490.4x
+# 4. Amdahl: banco sulla CPU = frazione f del tempo di simulazione, chip infinitamente veloce
+f = 0.20: accelerazione massima 5x
+f = 0.10: accelerazione massima 10x
+per 60x serve f <= 1.67% del tempo di simulazione originale
+per 177x serve f <= 0.56% del tempo di simulazione originale
+per 491x serve f <= 0.20% del tempo di simulazione originale
+# 5. Etched (DICHIARATO da Synopsys): 16 ZeBu, 40 sviluppatori, 48 server (16 esecuzione, 32 costruzione)
+sviluppatori per emulatore: 2.5; server di costruzione per emulatore: 2
+# 6. Metrics 2018: 0,04 $/min per lavoro (RIPORTATO da un utente anonimo che lo valutava, deepchip ESNUG 580)
+2.40 $/h per lavoro

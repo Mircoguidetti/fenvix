@@ -1,0 +1,117 @@
+{
+ "corsa": "sr1_k64_Lf2_s2",
+ "argv": [
+  "/tmp/sr1/dt.fnx",
+  "1",
+  "64",
+  "/tmp/porte-sr1_k64_Lf2_s2.json",
+  "--Lf",
+  "2",
+  "--salto",
+  "2",
+  "--nf",
+  "8",
+  "--registri",
+  "--varianti",
+  "gruppo:isa",
+  "--migliora",
+  "30",
+  "--affina",
+  "150",
+  "--pazienza",
+  "15"
+ ],
+ "banchi": {
+  "arrivi": 8,
+  "posti": 8,
+  "profondita": 256
+ },
+ "fpga": [
+  {
+   "vcpl": 668,
+   "nodi_corsia": {
+    "op": 3507,
+    "invio": 1142,
+    "scrivi": 95,
+    "copia": 103
+   },
+   "istruzioni_op": 3507,
+   "letture": {
+    "totali": 9713,
+    "max_per_ciclo": 28,
+    "max_indirizzi_diversi_per_ciclo": 25
+   },
+   "scritture": {
+    "posti_max_per_ciclo": 8,
+    "arrivi_max_per_ciclo": 8,
+    "arrivi_totali": 2109
+   },
+   "partenze": {
+    "max_per_ciclo": 8,
+    "totali": 1245,
+    "core_destinazione": 63
+   },
+   "core_che_mandano": 64,
+   "distanze_corsia": {
+    "oltre": 2958,
+    "2": 2705,
+    "3": 353,
+    "4": 338
+   },
+   "distanze_arrivo": {
+    "oltre": 1085,
+    "1": 749,
+    "2": 243,
+    "3": 127
+   },
+   "registri": {
+    "compilatore_un_banco": 998,
+    "rifatti_un_banco": 998,
+    "somma_banchi": 1047,
+    "per_banco": {
+     "0": 72,
+     "1": 71,
+     "2": 69,
+     "3": 70,
+     "4": 67,
+     "5": 69,
+     "6": 68,
+     "7": 67,
+     "8": 60,
+     "9": 63,
+     "10": 63,
+     "11": 62,
+     "12": 62,
+     "13": 62,
+     "14": 62,
+     "15": 60
+    },
+    "max_banco": 72,
+    "tetto_banco": 256,
+    "valori_fissi": {
+     "stato_padrone": 95,
+     "stato_copia": 193,
+     "host": 108
+    }
+   },
+   "vincolo_letture": {
+    "cicli_con_conflitto": 554,
+    "cicli_con_letture": 655,
+    "eccesso_per_campo": {
+     "a": 867,
+     "c": 110,
+     "b": 290,
+     "d": 16
+    },
+    "max_indirizzi_per_banco_e_campo": 4,
+    "istruzioni_con_due_valori_nello_stesso_banco": 455
+   },
+   "conflitti_assegnazione": {
+    "porta della copia gi\u00e0 presa": 11,
+    "posto dello scrivi gi\u00e0 preso": 4
+   },
+   "fpga": 0,
+   "secondi_analisi": 0.1
+  }
+ ]
+}

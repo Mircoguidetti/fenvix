@@ -94,6 +94,10 @@ CASI = {
         "reg [1:0] k = 2'd0; reg [3:0] m = 4'd0; reg [7:0] s; function bit g(input b); k = k + 2'd1; g = b; "
         "endfunction always @(posedge clk) m[k] <= g(a); always @(posedge clk2) s <= {4'd0, m}; assign y = s;",
         ["clk=2", "clk2=6@1"], "una variabile non sua"),
+    # giro 7: `<=` e poi `=` sulla stessa variabile nello stesso blocco con fronte (circt-verilog perde il `<=`)
+    "<= e = sulla stessa variabile, due clock": (
+        "reg [7:0] r, z; always @(posedge clk2) begin r <= x; r = r + 8'd1; end always @(posedge clk) z <= z + r; "
+        "assign y = z;", ["clk=2", "clk2=6@1"], "anche con `=`"),
     "k++ su un registro di 2 bit, accettato": ("reg [1:0] k = 2'b0; reg [7:0] r; always @(posedge clk) begin k++; "
                                                 "r <= x ^ {6'b0, k}; end assign y = r;", ["clk=2"], None),
     "65535 tick attivi, al limite": ("reg [7:0] r, s; always @(posedge clk) r <= x; always @(posedge clk2) s <= r; "
@@ -105,6 +109,25 @@ CASI = {
     "periodo comune oltre il limite": ("reg [7:0] r, s; always @(posedge clk) r <= x; "
                                        "always @(posedge clk2) s <= r; assign y = s;",
                                        ["clk=4096", "clk2=4098"], "troppo grande"),
+    # revisione gstack del codice, giro 8: registro con reset asincrono, senza valore iniziale, che tiene se stesso
+    # (circt-verilog lo sostituisce con la costante di reset, Verilator dà X prima del primo reset)
+    "registro senza valore iniziale che tiene se stesso, reset asincrono, due clock": (
+        "reg [3:0] r; reg [7:0] z = 8'd0; always @(negedge clk2 or negedge rst_n) if (!rst_n) r <= 4'd13; "
+        "else r <= r; always @(posedge clk) z <= x ^ {4'b0, r}; assign y = z;", ["clk=2", "clk2=6@1"],
+        "senza valore iniziale tolto"),
+    "lo stesso registro con valore iniziale, accettato": (
+        "reg [3:0] r = 4'd7; reg [7:0] z = 8'd0; always @(negedge clk2 or negedge rst_n) if (!rst_n) r <= 4'd13; "
+        "else r <= r; always @(posedge clk) z <= x ^ {4'b0, r}; assign y = z;", ["clk=2", "clk2=6@1"], None),
+    # prova a caso dopo il giro 8: lo stesso anche senza reset (`if (c) r <= costante`): circt-verilog lo toglie se
+    # può valere solo una costante o tenere se stesso; sbagliato solo se la costante non è 0
+    "registro senza valore iniziale che vale 4 o tiene se stesso, senza reset, due clock": (
+        "reg [3:0] r; reg [7:0] z = 8'd0; always @(posedge clk2) if (x[0]) r <= 4'd4; "
+        "always @(posedge clk) z <= x ^ {4'b0, r}; assign y = z;", ["clk=2", "clk2=6@1"],
+        "senza valore iniziale tolto"),
+    "registro senza valore iniziale che vale 0 o tiene se stesso, accettato": (
+        "reg [3:0] r, m; reg [7:0] z = 8'd0; always @(posedge clk2 or posedge rst) if (rst) begin r <= 4'd0; "
+        "m <= 4'd1; end else begin if (x[0]) r <= 4'd0; m <= x[3:0]; end "
+        "always @(posedge clk) z <= x ^ {4'b0, r}; assign y = z;", ["clk=2", "clk2=6@1"], None),
 }
 
 # strada FIRRTL: clock scelto con un mux (seq.clock_mux)
