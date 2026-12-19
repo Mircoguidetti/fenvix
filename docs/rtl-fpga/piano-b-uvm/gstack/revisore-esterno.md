@@ -383,3 +383,5 @@ quadre; ISA.md §9 cita PIANO-v4 r. 406 (era 396) e "ISA v4". Conti di capacità
 prima). Corretto: §9 cita anche f70c6dd, che ha finito il cambio di nome in CONTROLLO. Scritto con il motivo, non
 corretto: `n4-memoria/RISULTATI-A4-A2.md` r. 148 dice "ISA.md r. 123" senza "v1" (la r. 123 di oggi è un'altra regola);
 è un registro dei giri del lavoro N4, nessun numero dipende da lì, e non era fra le citazioni approvate: proposto a Mirco.
+Rilettura della correzione (commit cb151ca): revisore esterno **PULITO** (0/0/0/0), gstack `review` full
+(`40-review-citazioni-isa-giro2.md`) **PULITO** 0/0/0/0. Chiuso.
