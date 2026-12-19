@@ -1,0 +1,28 @@
+C1 fuori: 81; D1 fuori: 99
+C1;Unconventional AI;uvm:https://jobs.a16z.com/jobs/unconventional-ai/4508721009--ai-silicon-design-verification | fondi: https://techcrunch.com/2025/12/09/unconventional-ai-confirms-its-massive-475m-seed-round
+C1;NXP Semiconductors;uvm:https://builtin.com/job/senior-design-verification-engineer/9668813
+C1;Upscale AI;uvm:https://jobs.lever.co/upscale-ai/9149e72d-ee97-498a-a587-3546d293afb2 | fondi: https://qz.com/upscale-ai-raises-190-million-2-billion-valuation-062226
+C1;SiPearl;sim_comm:https://careers.sipearl.com/jobs/6531642-senior-verification-engineer | uvm:https://careers.sipearl.com/jobs/6531642-senior-verification-engineer
+C1;Samsung;uvm:https://job-boards.greenhouse.io/samsungsemiconductor/jobs/7727395003
+C1;Microchip Technology;uvm:https://builtin.com/job/technical-staff-engineer-verification/8266726
+C1;Snowcap Compute;uvm:https://careers.playground.global/companies/snowcap-compute-inc-2/jobs/83467955-digital-verification-engineer | fondi: https://www.businesswire.com/news/home/20250623688438/en
+C1;Efficient Computer;uvm:https://www.builtinsf.com/job/design-verification-and-emulation-manager/8531560 | fondi: https://siliconangle.com/2026/02/18/efficient-computer-raises-60m-keep-ai-devices-running-months-end/
+C1;EnCharge AI;uvm:https://builtin.com/job/senior-emulation-engineer/8996237 | fondi: https://techcrunch.com/2025/02/13/encharge-raises-100m-to-accelerate-ai-using-analog-chips/
+C1;Ethernovia;uvm:https://job-boards.greenhouse.io/ethernovia/jobs/4533921007
+C1;NextSilicon;uvm:https://www.nextsilicon.com/careers/emulation-engineer | https://www.nextsilicon.com/careers/verification-engineer
+C1;Rebellions;sim_comm:https://synopsys.com/success-stories/rebellions-transforms-energy-efficient-ai-computing.html | https://www.synopsys.com/blogs/chip-design/south-korean-startup-rebellions-redefines-energy-efficient-ai-computing.html | https://rebellions.career.greetinghr.com/en/o/174361 | uvm:https://synopsys.com/success-stories/rebellions-transforms-energy-efficient-ai-computing.html | https://www.synopsys.com/blogs/chip-design/south-korean-startup-rebellions-redefines-energy-efficient-ai-computing.html | https://rebellions.career.greetinghr.com/en/o/174361
+D1;Black Semiconductor
+D1;Mastiska
+D1;Neuchips
+D1;Phison
+D1;Salience Labs
+D1;Aspinity
+D1;GreenWaves Technologies
+D1;Newracom
+D1;Cadence
+D1;InfiniNode
+D1;Flex Logix
+D1;EDGX
+D1;Xscape Photonics
+D1;GrAI Matter Labs
+D1;HyperX Logic

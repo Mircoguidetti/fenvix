@@ -1,0 +1,26 @@
+righe del 17/12 con classe diversa da X: 67
+gruppo;fuori;cina;totale
+A;4;3;7
+B;12;0;12
+C1;81;1;82
+C2;15;2;17
+D1;99;57;156
+D2;6;0;6
+totale;217;63;280
+A: Fractile, Alibaba (T-Head), Morphing Machines, Morse Micro, Western Digital, Beijing Institute of Open Source Chip, Loongson Technology
+B: Tenstorrent, FuriosaAI, Enfabrica, Tachyum, Nvidia, AMD, Intel (Gaudi/Habana), Marvell (custom), Google (TPU), Microsoft (Maia), Axelera AI, SiFive
+C1 per emulatore: cina senza_emulatore_ne_fpga 1; fuori con_emulatore_o_fpga 45; fuori senza_emulatore_ne_fpga 36
+"1" senza la parola nella citazione: 13
+  strumenti-annunci-nuovi.csv;GreenWave Radios;uvm
+  strumenti-annunci-nuovi.csv;Velaura AI (ex Auradine);uvm
+  strumenti-annunci-nuovi.csv;Delos Data;uvm
+  strumenti-annunci-nuovi.csv;Morse Micro;uvm
+  strumenti-annunci-nuovi.csv;OXMIQ Labs;uvm
+  strumenti-annunci-nuovi.csv;Niobium Microsystems;uvm
+  strumenti-annunci-nuovi.csv;Neurophos;uvm
+  strumenti-annunci-nuovi.csv;Celero Communications;uvm
+  strumenti-annunci-nuovi.csv;Microchip Technology;fpga
+  github-esito.csv;AMD;verilator
+  github-esito.csv;Intel (Gaudi/Habana);cocotb
+  github-esito.csv;Beijing Institute of Open Source Chip;cocotb
+  github-esito.csv;Beijing Institute of Open Source Chip;uvm
