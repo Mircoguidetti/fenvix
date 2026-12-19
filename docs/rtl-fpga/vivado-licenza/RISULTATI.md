@@ -30,7 +30,8 @@ ora è MISURATO per la sintesi e dedotto con forza per l'implementazione. La fas
   (`~/fnx-vivado-20261219-092839/console-i-067b8d0bd418eff6b.txt`); il download dal telefono non è riuscito
   (RIFERITO da Mirco, non nelle schermate).
   Questo non cambia l'esito (sotto, punto 2). Flip-flop: gli involucri ne hanno 168 (diviso) e 170 (2d), contati
-  dal codice; il banco diviso ne ha quindi 4, come Yosys. Non verificato perché la 2d ne ha 129 oltre l'involucro
+  dal codice; il banco diviso ne ha quindi 4, come Yosys (DEDOTTO: suppone che Vivado non tolga né
+  duplichi registri). Non verificato perché la 2d ne ha 129 oltre l'involucro
   contro i 4 di Yosys (serve il report completo, che era sul disco cancellato). Non verificati i termini d'uso della
   licenza dell'immagine AWS (se vale anche per un servizio a clienti): la prova dice solo che lo strumento gira.
 
