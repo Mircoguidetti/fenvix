@@ -6,9 +6,33 @@ module q(input clk, input a, output y_o, output r_o);
   always begin @(posedge clk); r3 <= a | w0; end
   reg kc = 1'b0; reg uc = 1'b0;
   always @(posedge clk) begin kc++; uc <= a ^ kc; end
-  assign y_o = uc;
+  assign y_o = r1;
+  assign r_o = uc;
+endmodule
+
+caso 168: accettato_DIVERSO: 5000
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0;
+  wire w0 = r1;
+  always @(posedge clk) begin r2 = w0 ^ a; r1 <= r2 | w0; end
+  reg kc = 1'b0; reg uc = 1'b0;
+  always @(posedge clk) begin kc++; uc <= a ^ kc; end
+  reg [1:0] mr = 2'b0; reg kr = 1'b0; reg ur = 1'b0;
+  always @(posedge clk) begin mr[kr] <= r1 ^ (kr += 1'b1); ur <= mr[0] ^ mr[1]; end
+  assign y_o = ur;
+  assign r_o = uc;
+endmodule
+
+caso 262: accettato_DIVERSO: 5000
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0;
+  function automatic logic f0(); f0 = r2; endfunction
+  always @(posedge clk) begin r2 <= r1 | f0(); r1 = r2 ^ f0(); end
+  reg kc = 1'b0; reg uc = 1'b0;
+  always @(posedge clk) begin kc++; uc <= a ^ kc; end
+  assign y_o = r2;
   assign r_o = uc;
 endmodule
 
 convertitore ../../../../../../../tmp/n5v5/g5c/lab/rtl-fpga/fase1/fnxir/converti.py
-300 casi (seme 1): accettato_DIVERSO 1, accettato_uguale 27, fermato_q5 272
+300 casi (seme 1): accettato_DIVERSO 3, accettato_uguale 25, fermato_q5 272

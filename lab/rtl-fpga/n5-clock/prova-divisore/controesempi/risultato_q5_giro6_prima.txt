@@ -1,0 +1,5 @@
+convertitore: fase1/fnxir/converti.py del commit bcda455f (giro 6 dei revisori del codice; assegnamenti usati come espressione fuori dai blocchi con fronte e funzioni che scrivono variabili del modulo non visti), CONV=... misura_q5_giro3.sh
+f1.v: ACCETTATO dal convertitore, differenze semi 7/11/23: 4994/4967/4951
+e2.v: ACCETTATO dal convertitore, differenze semi 7/11/23: 4947/4994/4888
+ee1.v: ACCETTATO dal convertitore, differenze semi 7/11/23: 10000/10000/10000
+ee2.v: ACCETTATO dal convertitore, differenze semi 7/11/23: 10000/10000/10000
