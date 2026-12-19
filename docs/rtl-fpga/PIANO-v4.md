@@ -475,7 +475,7 @@ su lr10 quando il banco tocca il chip a ogni ciclo (STIMATO, `lab/rtl-fpga/testb
 | U3: accesso "da dietro" ai registri (`uvm_hdl_*`): UVM compilato senza `UVM_NO_DPI`, con le funzioni C `uvm_hdl_*` scritte da noi sopra la ricerca dei nomi; `force` e `release` fermati con un messaggio | 5-8 h | i banchi UVM usano spesso il backdoor; NON VERIFICATO che Verilator accetti questa variante; vale sul modello C++: su FPGA l'host scrive solo ingressi e scambi (ISA §2 punto 4 e §6, "Posti dell'host"), quindi lì il deposito si ferma con un messaggio finché l'ISA non lo permette (da stimare) |
 | U4: asserzioni legate al chip con `bind`: restano solo quelle sulle porte, le altre si elencano | 3-5 h | metterle nel motore è un lavoro grande (40-80 h), dopo |
 | U5: prove su 2-3 banchi UVM pubblici che girano in Verilator, su chip con un clock | 12-20 h | stesso esito e stessa copertura con e senza guscio |
-| U5c, parte 1 (Piano B anticipato, 19/12): collaudo sul banco UVM della UART di OpenTitan con l'ultimo rilascio di Verilator, all'inizio accanto a U0: `lab/rtl-fpga/mercato/uvm/prepara.sh` ed `esegui.sh`, con un Verilator compilato a parte all'ultimo tag (`git ls-remote`) e passato con `VERILATOR_BIN=<cartella>` (opzione aggiunta il 19/12: va davanti nel PATH dopo `ambiente.sh`, e la versione usata finisce in `log/versione.txt`; provato con un `verilator` finto), senza cambiare `installa.sh`; se l'ultimo tag è ancora 5.054 (oggi sì) non si rifà, il risultato c'è già | 1-2 h | è un banco scritto per VCS che il 18/12 non compila con Verilator 5.054 (29 errori con UVM 2020.3.1, 26 con UVM 1.2, 3 senza la definizione `VERILATOR`; MISURATO, `mercato/uvm/RISULTATI-UVM.md`); `installa.sh` fissa la 5.054 con il suo hash, quindi solo una versione più nuova può dare un dato nuovo. Se compila e gira, il banco entra fra quelli di U5 (dopo N5, vedi parte 2); se no, si scrive dove si ferma. La parte 2 (guscio della UART per P2 e P3) è nella 5b |
+| U5c, parte 1 (Piano B anticipato, 19/12): collaudo sul banco UVM della UART di OpenTitan con l'ultimo rilascio di Verilator, all'inizio accanto a U0: `lab/rtl-fpga/mercato/uvm/prepara.sh` ed `esegui.sh`, con un Verilator compilato a parte all'ultimo tag (`git ls-remote`) e passato con `LOG=<cartella nuova> FNX_VERILATOR_DIR=<cartella>` (opzione aggiunta il 19/12: la cartella va davanti nel PATH dopo `ambiente.sh` e la versione usata finisce in `versione.txt` dentro `LOG`; il nome non è `VERILATOR_BIN`, che Verilator legge già come nome del suo programma; provato il 19/12 con un `verilator` finto, che viene usato da tutte e 5 le compilazioni, e con il Verilator vero passato per una cartella relativa: stessi esiti 29/26/3 e `UVM_ERROR 0`, MISURATO), senza cambiare `installa.sh`; se l'ultimo tag è ancora 5.054 (oggi sì) non si rifà, il risultato c'è già | 1-2 h | è un banco scritto per VCS che il 18/12 non compila con Verilator 5.054 (29 errori con UVM 2020.3.1, 26 con UVM 1.2, 3 senza la definizione `VERILATOR`; MISURATO, `mercato/uvm/RISULTATI-UVM.md`); `installa.sh` fissa la 5.054 con il suo hash, quindi solo una versione più nuova può dare un dato nuovo. Se compila e gira, il banco entra fra quelli di U5 (dopo N5, vedi parte 2); se no, si scrive dove si ferma. La parte 2 (guscio della UART per P2 e P3) è nella 5b |
 | P0 (Piano B anticipato): controllo slang sul guscio a mano di G0 e su ogni guscio generato in G4 | 1-2 h | il Piano B compila il guscio nel simulatore del cliente, e Verilator accetta anche costrutti suoi (`$c` compila con uscita 0); slang (`pyslang==9.1.0`, `--only-binary :all:`, cartella isolata) segnala le funzioni di sistema proprie di Verilator con l'avviso `unknown-sys-name`, che `lab/rtl-fpga/mercato/guscio-slang/prova.py` conta ed esce con 1 (MISURATO su 3 esempi, `guscio-slang/LEGGIMI.md`). Il guscio passa G4 solo con 0 errori e 0 funzioni sconosciute |
 | P1 (Piano B anticipato): il lato C del guscio usa solo `svdpi.h` (lo standard IEEE 1800), mai `verilated.h`; prova: `nm -D --undefined-only` sulla libreria del guscio non deve nominare simboli di Verilator; il controllo si prova prima su due librerie, una con solo `svdpi.h` (passa) e una con `verilated.h` (deve fermarsi), come P0 su `$c` | 1-2 h | il simulatore del cliente carica la stessa libreria con `-sv_lib` (VCS, Xcelium, Questa; per xsim RIPORTATO in AMD UG900) e lì le funzioni di Verilator non esistono |
 | U5b: prove UVM scritte apposta per ogni caso di G3 (attese di fronte, uscite dello stesso ciclo) | 6-10 h | le prove che prima faceva K2 con cocotb (`STIMA.md` §3, K2: 6-10 h); K2 resta nella 5b per cocotb |
@@ -545,12 +545,18 @@ simulatore del cliente. Cosa resta da provare, e costa o chiede un sì:
   che stampa l'IR prima di ogni passaggio di CIRCT, mentre `circt-verilog` da solo finisce in meno di 1 s (MISURATO,
   `docs/rtl-fpga/piano-b-uvm/gstack/03-plan-eng-review-giro2.md`). Serve una correzione del convertitore (file del
   thread N5, lavoro nuovo: da stimare e da chiedere a Mirco, sezione 9 voce 10). Se non si fa, o se la conversione si
-  ferma su altro, P3 usa solo un banco di U5.
+  ferma su altro, P3 usa solo un banco di U5. Per lo stesso motivo, quando si scelgono i banchi di U5 il loro chip si
+  passa prima dal convertitore, guardando la memoria.
 - **G5, 4-8 h, nella 5b, prima di U5c parte 2:** riferimenti del banco dentro il chip. Il banco della UART legge 4
   segnali interni (`dut.uart_core.rx_sync`, `rx_sync_q1`, `rx_sync_q2`, `rx_enable`, `tb.sv` r. 84-87): con un guscio
   fatto solo di porte l'elaborazione si ferma in ogni simulatore (prova del revisore del 19/12 con Verilator:
   "Can't find definition of 'uart_core'", MISURATO). G5: il guscio genera anche i sotto-moduli e i segnali che il banco
-  nomina, con i valori presi a ogni ciclo dalla ricerca dei nomi (G1-G2); sul modello C++ basta, su FPGA serve leggere
+  nomina, con i valori presi a ogni ciclo dalla ricerca dei nomi (G1-G2). La ricerca dei nomi conosce solo `in`,
+  `reg`, `mem` e `out` (FNX-IR §2): `rx_sync_q1` e `rx_sync_q2` sono registri, ma `rx_enable` e `rx_sync` sono fili
+  (`uart_core.sv` r. 78 e 242, MISURATO dalla revisione del giro 3). Per i fili serve una "sonda" nel convertitore: una
+  `out` in più per ogni nome interno che il banco legge (nessun cambio al contratto, `out` esiste già); è lavoro sul
+  convertitore, da stimare e chiedere insieme alla sua correzione (sezione 9 voce 10), fuori dalle 4-8 h. Sul modello
+  C++ basta, su FPGA serve leggere
   lo stato dall'host (N1, sezione 11). STIMATO, deciso da Claude, da rivedere: nella 5b e non nel margine della fase 5,
   perché U3 e U4 non lo coprono e il margine è già a 0,25-0,67 giorni nel caso alto; fino ad allora i banchi di U5 si
   scelgono e si contano anche per questo (quanti leggono dentro il chip).
@@ -588,7 +594,7 @@ critico: nessun lavoro della fase 6 usa cocotb.
 | P2 (Piano B anticipato, fase 5): guscio e DPI-C in xsim, con un banco UVM 1.2; solo con il sì di Mirco | 4-8 h | prima di K0: è il primo simulatore non Verilator su cui gira il guscio; voce B 3,63-7,25 € (fase 5, Piano B); fuori dal cammino critico come il resto della 5b |
 | G5 (Piano B anticipato, fase 5): sotto-moduli e segnali interni che il banco nomina, nel guscio | 4-8 h | il banco della UART legge `dut.uart_core.*` (fase 5, Piano B) |
 | U5c parte 2 (Piano B anticipato, fase 5): guscio della UART di OpenTitan, dopo N5 e dopo una correzione del convertitore | 4-8 h | serve FNX-IR v2 per il reset attivo basso, con le sue fermate (fase 5, Piano B) |
-| **Totale** | **11-18 h di lavoro, 0 € con Verilator; 23-42 h con G5, U5c parte 2 e P2** | con il Piano B: 2,9-5,3 giorni con 8 h al giorno, 11,7-21,3 con il ritmo della fase 2 (`lab/rtl-fpga/piano-b-uvm/margine.py`); senza: sopra la fase 5 (guscio già fatto): 1,4-2,3 giorni con 8 h al giorno, 5,6-9,1 giorni con il ritmo della fase 2 (`lab/rtl-fpga/ordine-uvm/margine.py`) |
+| **Totale** | **11-18 h di lavoro, 0 € con Verilator; 23-42 h con G5, U5c parte 2 e P2** | con il Piano B: 2,9-5,3 giorni con 8 h al giorno, 11,7-21,3 con il ritmo della fase 2 (`lab/rtl-fpga/piano-b-uvm/margine.py`); non contano la correzione del convertitore e la sonda di G5 (da stimare) né, se si usa, il rimedio della fase 5 (U4 e parte di U5: 9-18,3 h in più); senza il Piano B: sopra la fase 5 (guscio già fatto): 1,4-2,3 giorni con 8 h al giorno, 5,6-9,1 giorni con il ritmo della fase 2 (`lab/rtl-fpga/ordine-uvm/margine.py`) |
 | In più, su FPGA: giro "corri da solo" già fatto in fase 3-5, solo prove | 0-4 h: su 1 FPGA fino a 8,90 € (f2.6xlarge), sul SoC grande fino a 71,21 € (f2.48xlarge) | da chiedere con la 5b |
 
 **Piano B:** se K0 mostra che cocotb non regge il guscio, una libreria VPI nostra che carica la libreria VPI di cocotb
@@ -681,7 +687,8 @@ numero vero esiste già. Con questo calendario il numero vero arriva il 26/02/20
    più clock nel motore.
 10. **Piano B UVM anticipato (deciso da Mirco il 19/12/2026), quando servono:** sì a P2 (voce A: account AMD per Vivado BASIC e
    rete verso AMD da aprire nell'ambiente, 0 €; voce B: 4-8 h di m7i.4xlarge, 3,63-7,25 €); sì alla correzione del convertitore
-   per la UART di OpenTitan (U5c parte 2, file del thread N5, da stimare); a parte, sì a P3 (licenza o account di VCS,
+   per la UART di OpenTitan e alla sonda per i fili letti dal banco (U5c parte 2 e G5, file del convertitore, da
+   stimare); a parte, sì a P3 (licenza o account di VCS,
    Xcelium o Questa, con il costo davanti) e alle ore di f2 per far girare P3 sull'host (da stimare con P3).
 
 ## 10. Revisione gstack e revisore esterno

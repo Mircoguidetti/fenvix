@@ -36,3 +36,19 @@ gstack (`03-plan-eng-review-giro2.md`, `04-plan-ceo-review-giro2.md`): **PULITO*
 fermato per memoria sulla UART (misurato dalla revisione; ora dipendenza scritta, da chiedere a Mirco); stesso M1;
 fermate del reset di FNX-IR v2 §5 nel guscio della UART (U5c parte 2 ora 4-8 h); §1 senza le aggiunte del 19/12;
 ore di f2 per P3; prova di P1 su due librerie.
+
+## Giro 3 (19/12/2026, commit 8aa7aca)
+
+Revisore esterno: **PULITO** (0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO). Rifatti margine (uguale), la prova `obj_12b` con
+Verilator vero (3 errori), slang, i conteggi di C1; lette UG973, UG900, licenze AMD, guida AWS F2, Altair.
+- M1 G5: `rx_enable` e `rx_sync` sono fili, che la ricerca dei nomi non conosce. Corretto: sonda `out` nel convertitore,
+  da stimare con la sua correzione.
+- B1 `esegui.sh` senza `LOG` sovrascrive i riassunti di 5.054. Corretto: istruzioni con `LOG`.
+- B2 il totale della 5b non diceva le ore del rimedio. Corretto.
+
+gstack (`05-plan-eng-review-giro3.md`, `06-plan-ceo-review-giro3.md`, `07-review-giro3.md`): **NON PULITO**, 1 ALTO in
+tutte e tre: `VERILATOR_BIN` è già letta da Verilator come nome del suo programma (`bin/verilator` r. 219, ricontrollato
+sul 5.054 installato), quindi l'opzione falliva con il Verilator vero. Corretto: `FNX_VERILATOR_DIR`, resa assoluta prima
+del `cd`, uscita 2 se la cartella non c'è; `rm -rf obj_ex` prima della compilazione di Antmicro. Provato il 19/12 con un
+`verilator` finto (usato da tutte e 5 le compilazioni) e con il Verilator vero passato per una cartella relativa: stessi
+esiti 29/26/3 e UVM_ERROR 0. Bassi corretti: sonda di G5, convertitore sui chip di U5, totale della 5b.

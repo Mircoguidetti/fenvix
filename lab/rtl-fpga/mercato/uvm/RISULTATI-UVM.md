@@ -48,8 +48,10 @@ per un simulatore a pagamento. È proprio il caso del gruppo C.
 bash prepara.sh /home/claude/uvmprova     # scarica, genera i file RAL/CSR con regtool, costruisce uart_abs.f
 bash esegui.sh  /home/claude/uvmprova     # compila tutto; riassunti in log/
 ```
-- Con un altro Verilator (aggiunto il 19/12 per `PIANO-v4.md`, U5c parte 1): `VERILATOR_BIN=/cartella/bin bash esegui.sh ...`;
-  la cartella va davanti nel PATH dopo `ambiente.sh`, e la versione usata finisce in `log/versione.txt`.
+- Con un altro Verilator (aggiunto il 19/12 per `PIANO-v4.md`, U5c parte 1): `LOG=/cartella/nuova FNX_VERILATOR_DIR=/cartella/bin bash esegui.sh ...`;
+  la cartella va davanti nel PATH dopo `ambiente.sh` e la versione usata finisce in `versione.txt` dentro `LOG`; senza
+  `LOG` i riassunti di Verilator 5.054 in `log/` verrebbero sovrascritti. (Il nome non è `VERILATOR_BIN`, che Verilator
+  legge già come nome del suo programma.)
 - `elenco_file.py` legge i file `.core` di FuseSoC di OpenTitan e dà la lista dei file nell'ordine delle dipendenze
   (FuseSoC non è installato; il risolvitore è mio, i `.core` non sono toccati). I due file che FuseSoC fa con i suoi
   "generator" (`uart_ral_pkg.sv` e `uart_csr_assert_fpv.sv`) li genera `util/regtool.py` di OpenTitan, non modificato.
