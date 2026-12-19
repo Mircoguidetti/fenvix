@@ -95,3 +95,10 @@ Esito: **PULITO** (0 CRITICO, 0 ALTO, 0 MEDIO, 4 BASSO). Rifatti gli 11 comandi 
 - B2 §10-bis diceva ancora "ma è un minimo". Corretto.
 - B3 "solo se almeno 27" vale con le classi di oggi. Corretto.
 - B4 Entity List dal 2/3/2023 (in vigore), non dal 6/3 (pubblicazione). Corretto.
+
+## Giro 10 (19/12/2026, revisore nuovo)
+
+Esito: **PULITO** (0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO). Rifatti gli 11 comandi di §9 e tutti i programmi del
+ricontrollo (uguali); lette GEM, sponsor, PlanV, Snyder, BSG, Altair, Federal Register, AWS §11.6, FuriosaAI, file GitHub.
+- M1 "senza emulatore nominato" usato per il gruppo A (né emulatore né FPGA): Tachyum e NVIDIA hanno solo FPGA. Corretto.
+- B1 §8 non contava la prova UVM rifatta al giro 8. Corretto.

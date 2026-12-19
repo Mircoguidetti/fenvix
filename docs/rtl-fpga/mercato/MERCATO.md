@@ -40,7 +40,7 @@ Western Digital, T-Head (Alibaba), BOSC (un istituto) e Loongson (`dati/aziende-
 
 ## In breve (risposta a Mirco)
 
-1. **Su 280 aziende di chip censite, 18 nominano Verilator: 7 senza un emulatore nominato (gruppo A: 4 fuori dalla
+1. **Su 280 aziende di chip censite, 18 nominano Verilator: 7 senza emulatore né FPGA nominati (gruppo A: 4 fuori dalla
    Cina, 3 in Cina) e 11 con un emulatore o prototipi FPGA (gruppo B, tutte fuori dalla Cina; erano 12 prima del ricontrollo del 19/12, §2).** Sono le aziende che
    oggi, fra le 124 con una fonte, possono avere il problema che risolviamo (test Verilator lunghi); per 7 delle 15
    fuori dalla Cina la prova è debole (sponsor passato o progetto di un altro gruppo, §2). 83 nominano UVM o un
@@ -55,7 +55,7 @@ Western Digital, T-Head (Alibaba), BOSC (un istituto) e Loongson (`dati/aziende-
 3. **Il gruppo grande (C1, 83 aziende) oggi non può usarci. Dopo la fase 5, per banchi UVM come quello di OpenTitan,
    ci arriva solo con il Piano B della fase 5.** Quel banco non compila su Verilator così com'è (MISURATO, §5). La
    strada principale del piano fa girare il banco del cliente su Verilator così com'è; il Piano B già scritto
-   (`PIANO-v4.md` riga 498) lo fa girare nel simulatore a pagamento del cliente, con le licenze in un servizio cloud NON
+   (`PIANO-v4.md`, fase 5, paragrafo "Piano B (UVM)"; era la riga 498 il 18/12) lo fa girare nel simulatore a pagamento del cliente, con le licenze in un servizio cloud NON
    VERIFICATE. Sulla velocità, con i numeri di GEM (fra GEM, ESSENT e Snyder, la fonte più recente e la meno favorevole a
    noi; BSG PR 797 è più recente e meno favorevole, 39,6, ma è un solo test con un banco scritto per VCS, §4), il conto è a nostro
    favore solo se valgono due condizioni: il chip del cliente scala con i thread di Verilator come lr10, e il
@@ -66,17 +66,19 @@ Western Digital, T-Head (Alibaba), BOSC (un istituto) e Loongson (`dati/aziende-
    cliente perderebbe. Su chip che scalano poco (come i design di GEM a 8 thread) andremmo 1,1-1,7 volte, e il cliente
    perderebbe. Con i numeri di ESSENT e Snyder saremmo sempre molto avanti, ma sono gonfiati (§6).
 4. **Giudizio da CEO: con i soli test Verilator il mercato che si vede oggi è piccolo** (18 aziende nominano
-   Verilator, di cui 4 senza emulatore fuori dalla Cina, e da 1 a 4 sulla riga del piano; per 7 delle 15 fuori dalla
+   Verilator, di cui 4 senza emulatore né FPGA nominati fuori dalla Cina, e da 1 a 4 sulla riga del piano; per 7 delle 15 fuori dalla
    Cina la prova è debole, §2, e Loongson non può comprare su AWS, vedi §7). Se tutte e 18 comprassero 1-3 macchine a
-   23 $/h per 2.000 ore l'anno, l'incasso sarebbe 0,80-2,4 M$ l'anno (STIMATO, `calcoli/uscita_piccoli.txt`): è un
+   23 $/h per 2.000 ore l'anno, l'incasso, dopo il 3% ad AWS, sarebbe 0,80-2,4 M$ l'anno (0,76-2,28 senza Loongson,
+   §7; STIMATO, `calcoli/uscita_piccoli.txt`): è un
    ordine di grandezza, non un minimo né un massimo. Un massimo del numero di aziende non lo abbiamo: il gruppo D e le
    aziende fuori dall'elenco possono contenerne altre con Verilator (§1, §3 e `ricontrollo/RICONTROLLO.md` §4). Nel
    campione il gruppo C1 (83) è più di 4 volte A+B (18); fuori dalla Cina, con le classi di oggi, il rapporto scende sotto 2 solo se almeno 27
    delle 99 aziende D1 usano Verilator (possibile, ma lontano dal 12,7% di chi ha una fonte; `RICONTROLLO.md` §4). **La soluzione concreta è anticipare il Piano B della fase 5:
    il nostro guscio dentro il simulatore a pagamento del cliente** (il guscio è SystemVerilog con DPI-C, che VCS,
-   Xcelium e Questa leggono). Oggi il Piano B scatta solo se le prove G0, U0 o U5 falliscono; questa prova dice già che
+   Xcelium e Questa leggono). Il 18/12 il Piano B scattava solo se le prove G0, U0 o U5 fallivano; questa prova dice già che
    per banchi come OpenTitan serve. Così il gruppo C tiene il suo banco UVM e la sua licenza, e noi acceleriamo il chip.
-   Anticiparlo è una decisione di Mirco; le prove a 0 € e quella che costa sono in §7.
+   Anticiparlo è una decisione di Mirco; le prove a 0 € e quella che costa sono in §7. Aggiornamento del 19/12: Mirco
+   l'ha deciso ("Sì, anticiparlo") ed è scritto in `PIANO-v4.md`, fase 5 (voci P0-P3 e U5c).
 
 ## 1. Il censimento allargato (punto 1)
 
@@ -219,7 +221,7 @@ con Verilator così com'è" e U5 prova "2-3 banchi UVM pubblici che girano in Ve
 fra i lavori futuri (RIPORTATO); PlanV (DVCon Europe 2025) ha provato 3 banchi UVM in Verilator: 1 passa, 1 si ferma
 nella compilazione, 1 nella corsa (RIPORTATO,
 [articolo](https://dvcon-proceedings.org/wp-content/uploads/DVConEU_2025_paper_107.pdf)). **Il piano ha già la
-risposta, il Piano B (UVM)** (`PIANO-v4.md` riga 498): "se Verilator non regge i banchi UVM (G0, U0 o U5), la stessa
+risposta, il Piano B (UVM)** (`PIANO-v4.md`, fase 5, paragrafo "Piano B (UVM)"; era la riga 498 il 18/12; testo del 18/12, riscritto il 19/12 come Piano B anticipato): "se Verilator non regge i banchi UVM (G0, U0 o U5), la stessa
 strada con il simulatore commerciale del cliente (VCS, Xcelium, Questa)", licenze in un servizio cloud NON VERIFICATE.
 Questa prova dice che per banchi come OpenTitan il Piano B serve: non è un caso raro da tenere di riserva.
 
@@ -311,7 +313,7 @@ ha aggiunto la licenza accesa nel Piano B, OpenPiton8 e il motore di fase 2.)
 ## 7. Giudizio da CEO (punto 7)
 
 **Quante aziende, per quale problema.** Il problema che risolviamo oggi è "il test RTL lungo su Verilator è lento e
-l'ingegnere aspetta". Nominano Verilator 18 aziende su 280 (7 senza emulatore nominato, 3 delle quali in Cina). Il
+l'ingegnere aspetta". Nominano Verilator 18 aziende su 280 (7 senza emulatore né FPGA nominati, 3 delle quali in Cina; 9 senza emulatore nominato, con Tachyum e NVIDIA che nominano solo prototipi FPGA). Il
 problema più grande del settore è un altro: fuori dalla Cina 89 aziende su 116 con fonte nominano UVM (9 di queste sono
 anche nei gruppi A e B), che in pratica gira su un simulatore a pagamento (STIMATO; per nome lo nominano 24); e 68
 nominano un emulatore.
@@ -324,7 +326,7 @@ emulatori Palladium, ZeBu, Veloce e prototipi FPGA (HAPS, Protium) per B, C2 e m
 | # | Motivo | Chi | Fonte |
 |---|---|---|---|
 | N1 | Le regressioni notturne costano meno su CPU: sotto S = 5,55 il cliente perde anche a prezzo 0 | A, B | `studi/prezzi/PREZZI.md` §3.3; qui §6 |
-| N2 | Il loro banco UVM non gira su Verilator; la strada principale della fase 5 lo fa girare su Verilator così com'è, e il Piano B (simulatore del cliente) ha le licenze in cloud NON VERIFICATE | C1 | MISURATO, §5 e `uvm/RISULTATI-UVM.md`; `PIANO-v4.md` (guscio, U5, Piano B riga 498) |
+| N2 | Il loro banco UVM non gira su Verilator; la strada principale della fase 5 lo fa girare su Verilator così com'è, e il Piano B (simulatore del cliente) ha le licenze in cloud NON VERIFICATE | C1 | MISURATO, §5 e `uvm/RISULTATI-UVM.md`; `PIANO-v4.md` (guscio, U5, Piano B: riga 498 il 18/12, paragrafo "Piano B (UVM), anticipato" dal 19/12) |
 | N3 | Su chip che scalano poco con i thread, o sui design grandi dove il simulatore a pagamento va 12 volte Verilator a 1 thread, il simulatore a 1 core va circa come noi con un banco UVM (G 2,30: S_c 1,20-1,66 al traguardo, 1,07-1,42 con la stima di fase 2; OpenPiton8: 1,90-3,36; pareggio 1,58 a prezzo 0 e 2,43 al prezzo medio) | C1 | GEM DAC 2025; §6 |
 | N4 | Hanno già un emulatore 21-50 volte più veloce del nostro traguardo, o prototipi FPGA | B, C2 | `../aziende-ai/ANALISI.md` §1 punto 3 (STIMATO lì) |
 | N5 | La nostra compilazione (2.202-2.711 s) è 5,84-7,19 volte quella di Verilator (circa 377 s) e più lunga ancora di quella dei simulatori a pagamento | tutti, nei test corti | `../aziende-ai/ANALISI.md`; BSG PR 797; Snyder OSDA 2020 |
@@ -340,11 +342,11 @@ D, e le 217 aziende fuori dalla Cina sono un campione dei nomi noti, non tutto i
 2.000 ore l'anno al prezzo medio, 0,80 M$ l'anno a 1 macchina e 2,4 M$ a 3 macchine (non è un minimo: con le regressioni
 notturne, e con la parte bassa della S stimata in fase 2, sotto S 2,2, il prezzo che il cliente può pagare è sotto quello
 medio, §6; il conto è già al netto del 3% ad AWS); raddoppiando il numero per il gruppo D, circa 4,8 M$ a 3
-macchine, sempre dentro le 280 aziende dell'elenco. E 6 delle
+macchine (4,55 senza Loongson), sempre dentro le 280 aziende dell'elenco. E 6 delle
 11 in B sono grandi aziende (NVIDIA, AMD, Intel, Marvell, Google, Microsoft) dove il "sì" a Verilator viene da un altro
 gruppo o dalla pagina degli sponsor; delle 7 in A, 3 sono in Cina, e una di queste, Loongson, è nella Entity List degli Stati Uniti dal 2/3/2023
 (RIPORTATO, Federal Register 2023-04558, pubblicato il 6/3/2023), mentre il contratto di AWS (Customer Agreement §11.6, RIPORTATO) chiede al
-cliente di non essere in quella lista: su AWS non può essere nostra cliente (17 aziende, 0,76-2,28 M$ con lo stesso conto). Fuori dalla Cina, senza emulatore nominato,
+cliente di non essere in quella lista: su AWS non può essere nostra cliente (17 aziende, 0,76-2,28 M$ con lo stesso conto). Fuori dalla Cina, senza emulatore né FPGA nominati,
 restano 4 aziende (Fractile, Morphing Machines, Morse Micro, Western Digital); sulla riga del piano (startup
 RISC-V o IA, senza emulatori comprati) da 1 a 4, con Tachyum. Non è un motivo per fermare il prodotto:
 è un motivo per arrivare al gruppo C: per banchi UVM come quello di OpenTitan la strada principale della fase 5
@@ -352,10 +354,10 @@ RISC-V o IA, senza emulatori comprati) da 1 a 4, con Tachyum. Non è un motivo p
 
 **Soluzione concreta (catena dalla meno cara alla più cara):**
 1. **Anticipare il Piano B della fase 5: guscio dentro il simulatore a pagamento del cliente.** È già scritto
-   (`PIANO-v4.md` riga 498, anche U8 in `../testbench-clienti/STIMA.md`), ma oggi scatta solo se G0, U0 o U5
-   falliscono. Cosa aggiunge questo lavoro: per un banco come quello di OpenTitan la strada Verilator fallisce già
+   (`PIANO-v4.md`, fase 5, paragrafo "Piano B (UVM)"; era la riga 498 il 18/12, anche U8 in `../testbench-clienti/STIMA.md`), ma il 18/12 scattava solo se G0, U0 o U5
+   fallivano. Cosa aggiunge questo lavoro: per un banco come quello di OpenTitan la strada Verilator fallisce già
    (§5). È un banco solo (PlanV ne ha fatto passare 1 su 3), ma i banchi scritti per VCS come quello di OpenTitan non
-   entrano senza il Piano B. Anticiparlo è da decidere con Mirco. Il guscio è un modulo SystemVerilog che parlerà con
+   entrano senza il Piano B. Anticiparlo è da decidere con Mirco (deciso il 19/12, vedi "In breve" punto 4). Il guscio è un modulo SystemVerilog che parlerà con
    il motore via DPI-C (`PIANO-v4.md`, G0-G2: non esiste ancora); DPI-C è nello standard SystemVerilog (IEEE 1800) e lo
    leggono VCS, Xcelium e Questa. Il cliente C tiene il suo banco UVM, il suo simulatore e la sua licenza; noi togliamo
    al simulatore il chip, che è la parte lenta. NON provato: per provarlo serve un simulatore a pagamento (licenza o

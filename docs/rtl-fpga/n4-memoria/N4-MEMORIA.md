@@ -71,7 +71,7 @@ programma invece "parole" vuol dire istruzioni da 64 bit: una URAM ne tiene 4.09
    640 / 768 con "1 su 8"), con il core al più a 368 MHz sulla FPGA di F2 (318 MHz se il BRAM legge e scrive nello
    stesso ciclo suo).
    **Deciso da Mirco il 19/12: banco diviso.** `ISA.md` v2: i registri 1.792-2.047 li scrive solo la rete, gli altri
-   solo la pipeline (Rn = 256, deciso da Claude, da rivedere: `BANCO-DIVISO.md`); 4 BRAM e 420 / 504 core per FPGA.
+   solo la pipeline (Rn = 256, proposto da Claude e confermato da Mirco il 19/12: `BANCO-DIVISO.md`); 4 BRAM e 420 / 504 core per FPGA.
 3. **O5: con il programma condiviso le URAM di programma scendono molto (64 core: -47% a -84% con 2-8 copie per
    URAM), ma dopo O8 non danno core in più**, perché il limite diventa il BRAM, non le URAM. Senza O8, O5 da solo dà
    (con 4 BRAM per core) 316-370 core per FPGA invece di 266 (da +19% a +39%) sul 64 core e 288-309 su Gemmini (da +8% a +16%), meno di O8 da

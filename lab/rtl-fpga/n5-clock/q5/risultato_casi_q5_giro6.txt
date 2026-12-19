@@ -1,0 +1,2 @@
+convertitore: fase1/fnxir/converti.py del commit bcda455f (giro 6 dei revisori del codice; assegnamenti usati come espressione fuori dai blocchi con fronte e funzioni che scrivono variabili del modulo non visti)
+300 casi (seme 1): accettato_uguale 22, fermato_q5 278

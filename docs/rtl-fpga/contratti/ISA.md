@@ -208,8 +208,8 @@ Due file con lo stesso nome:
 
 **Versione 2 (19/12/2026).** Decisione di Mirco (19/12, banco dei registri diviso): i registri di un core
 sono divisi in due parti. I registri 0 ... R − Rn − 1 li scrive solo la pipeline, i registri R − Rn ... R − 1 solo la
-rete (`SEND`) (§1, §2 punto 5, §4, §8). Rn = 256 è *deciso da Claude, da rivedere*: Mirco aveva
-scelto le due metà, ma a metà 3 core di Gemmini non stanno, e la rete usa al più 133 registri (`BANCO-DIVISO.md`). Così il banco dei registri ha una sola porta di scrittura per parte e
+rete (`SEND`) (§1, §2 punto 5, §4, §8). Rn = 256 l'ha proposto Claude e l'ha confermato Mirco il 19/12 (prima aveva
+scelto le due metà, ma a metà 3 core di Gemmini non stanno, e la rete usa al più 133 registri: `BANCO-DIVISO.md`). Così il banco dei registri ha una sola porta di scrittura per parte e
 usa 4 BRAM per core invece di 8 (con un clock solo, nelle forme provate) (prova A2, `n4-memoria/RISULTATI-A4-A2.md`; misura di Rn in
 `n4-memoria/BANCO-DIVISO.md`). Il cambio l'ha fatto il thread N4 (non il padrone) con il sì di Mirco del 19/12.
 **Non ancora alla versione 2:** il compilatore, il modello di riferimento e il modello C++ della fase 2 (scrivono

@@ -48,6 +48,8 @@ per un simulatore a pagamento. È proprio il caso del gruppo C.
 bash prepara.sh /home/claude/uvmprova     # scarica, genera i file RAL/CSR con regtool, costruisce uart_abs.f
 bash esegui.sh  /home/claude/uvmprova     # compila tutto; riassunti in log/
 ```
+- Con un altro Verilator (aggiunto il 19/12 per `PIANO-v4.md`, U5c parte 1): `VERILATOR_BIN=/cartella/bin bash esegui.sh ...`;
+  la cartella va davanti nel PATH dopo `ambiente.sh`, e la versione usata finisce in `log/versione.txt`.
 - `elenco_file.py` legge i file `.core` di FuseSoC di OpenTitan e dà la lista dei file nell'ordine delle dipendenze
   (FuseSoC non è installato; il risolvitore è mio, i `.core` non sono toccati). I due file che FuseSoC fa con i suoi
   "generator" (`uart_ral_pkg.sv` e `uart_csr_assert_fpv.sv`) li genera `util/regtool.py` di OpenTitan, non modificato.
@@ -110,7 +112,7 @@ solo lo stato finale (`log/obj_v1.txt`) si rifà con `esegui.sh`. I riassunti di
   cliente gira con Verilator così com'è", e U5 prova "2-3 banchi UVM pubblici che girano in Verilator". Lo stesso piano
   ha il **Piano B (UVM)**: "se Verilator non regge i banchi UVM (G0, U0 o U5), la stessa strada con il simulatore
   commerciale del cliente (VCS, Xcelium, Questa)", con le licenze in un servizio cloud NON VERIFICATE (`PIANO-v4.md`,
-  riga 498; nominato anche in `docs/rtl-fpga/testbench-clienti/STIMA.md`, U8). Questa prova dice che per un banco come quello di
+  riga 498 il 18/12; dal 19/12 il Piano B è anticipato, fase 5, paragrafo "Piano B (UVM), anticipato"; nominato anche in `docs/rtl-fpga/testbench-clienti/STIMA.md`, U8). Questa prova dice che per un banco come quello di
   OpenTitan la strada principale (Verilator) non basta: il Piano B serve, e conviene saperlo prima della fase 5.
 - Altre strade, dopo il Piano B (STIMATO, in ordine di costo): (2) correzioni proposte a Verilator nel progetto
   ufficiale, usate solo quando sono in un rilascio; (3) riscrittura guidata delle parti del banco che Verilator non regge

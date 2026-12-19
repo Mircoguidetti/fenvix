@@ -84,7 +84,7 @@ scritture) dà 31.292 cicli con errori.
 
 ## Scelta per il contratto
 
-**Rn = 256 (deciso da Claude, da rivedere):** i registri 1.792-2.047 li scrive solo la rete, i registri 0-1.791 solo
+**Rn = 256 (proposto da Claude, confermato da Mirco il 19/12 alle 09:33 UTC):** i registri 1.792-2.047 li scrive solo la rete, i registri 0-1.791 solo
 la pipeline. Restano i 420 / 504 core per FPGA della variante 3 di A2, e tutti i core dei due chip misurati stanno.
 Nel contratto Rn è un parametro: `ISA.md` v2 dà la regola e il valore 256. Se un chip ha bisogno di più registri per
 la rete, si alza Rn (con 512 restano 420 / 504, con più LUTRAM).
@@ -105,4 +105,5 @@ la rete, si alza Rn (con 512 restano 420 / 504, con più LUTRAM).
 | 3 | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO (la nota sul numero di versione riportava male `PIANO-v4.md` r. 396; `PIANO-A4-A2.md` citava `ISA.md` r. 122-123 senza "v1") — `gstack/20-review-isa-v2-giro3.md` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO (stessa nota: `isa` = 2 era della regola degli ingressi nel giro di N Vcycle, non dello scambio sovrapposto), 1 BASSO (`N4-MEMORIA.md` §5 A2 senza "v1") — `gstack/revisore-esterno-isa-v2-giro3.md` | nota riscritta (regola degli ingressi `isa` = 3, scambio sovrapposto il numero dopo; `PIANO-v4.md` r. 396, che dice ancora `isa` = 2, passata al coordinatore); "v1" nei due punti |
 | 4 | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 3 BASSO (riga 2 di questa tabella con la lettura sbagliata di `PIANO-v4.md`; `PIANO-v4.md` r. 396 non detto se passata al coordinatore; commento di `a2/rf_2w4r_lvt.v` senza "v1") — `gstack/21-review-isa-v2-giro4.md` | PULITO: 0 rilievi — `gstack/revisore-esterno-isa-v2-giro4.md` | riga 3 della tabella completata; commento con "v1". La riga 2 resta com'era scritta allora, ma il suo riassunto di `PIANO-v4.md` è sbagliato: la lettura giusta è nella riga 3 |
 | 5 | PULITO: 0 rilievi — `gstack/22-review-isa-v2-giro5.md` | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (il motivo scritto nella riga 4 non era vero: la riga 2 riassumeva male) — `gstack/revisore-esterno-isa-v2-giro5.md` | motivo della riga 4 riscritto; citazione v1 "r. 123-124" invece di "r. 122-123" in `PIANO-A4-A2.md` e in `a2/rf_2w4r_lvt.v`. Queste ultime correzioni (solo testo del registro e una citazione) non sono state rilette: 5 giri fatti, tutti PULITO |
+| 6 (19/12, dopo la conferma di Mirco su Rn = 256) | PULITO: 0 rilievi — `gstack/23-review-rn256-confermato.md` | PULITO: 0 rilievi — `gstack/revisore-esterno-rn256-confermato.md` | "deciso da Claude, da rivedere" diventa "confermato da Mirco" in `ISA.md` §9, qui, `N4-MEMORIA.md`, `RISULTATI-A4-A2.md` |
 

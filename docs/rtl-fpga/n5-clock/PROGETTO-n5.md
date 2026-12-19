@@ -360,3 +360,6 @@ corse per giro, RIPORTATO dai revisori).
   Verilator dopo V3LinkJump) e ogni assegnamento usato come espressione in un blocco con fronte; i limiti di tick
   attivi e periodo comune sono scritti come fermate di `abbassa.py`; il registro tolto da circt-verilog (senza valore
   iniziale, costante dopo il reset) è scritto come limite nel contratto.
+- Giro 6 dei revisori del codice (correzioni dopo il sì di Mirco del 19/12, "Sì, correggo e settimo giro"): in Q5
+  gli assegnamenti usati come espressione si fermano in tutto il design (non solo nei blocchi con fronte) e si ferma
+  ogni funzione o task che scrive una variabile non sua.
