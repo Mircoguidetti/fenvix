@@ -390,7 +390,7 @@ V_ACCENTI        k=8: 500 cicli uguali, km1 8, squilibrio 0.778, giri 3, valori 
 uscita 0
 72a19ad213ebf11c2f5f1dc89de0a24598c0d59440350ece59e41b719d49cbeb  pico_giro8.fnx (uguale a pico_prima.fnx)
 
-##### DOPO la correzione del giro 8 dei revisori del codice (registro con reset asincrono senza valore iniziale tolto da circt-verilog)
+##### DOPO la correzione del giro 8 dei revisori del codice (registro senza valore iniziale che circt-verilog sostituisce con una costante diversa da 0)
 === test_lettore
 ok       id_con_cifra_non_ascii: riga 9: 'next %1 %٠': atteso %ID, trovato %٠
 ok       riga_sconosciuta: riga 12: 'boh': riga non riconosciuta
@@ -435,4 +435,4 @@ uscita 0
 V_ACCENTI        k=8: 500 cicli uguali, km1 8, squilibrio 0.778, giri 3, valori scambiati per ciclo 8
 28 casi x 3 valori di k: tutti uguali all'interprete
 uscita 0
-72a19ad213ebf11c2f5f1dc89de0a24598c0d59440350ece59e41b719d49cbeb  pico_giro8b.fnx (uguale a pico_prima.fnx)
+72a19ad213ebf11c2f5f1dc89de0a24598c0d59440350ece59e41b719d49cbeb  pico_giro8c.fnx (uguale a pico_prima.fnx)

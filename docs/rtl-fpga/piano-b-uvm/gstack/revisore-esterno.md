@@ -374,3 +374,14 @@ Revisore esterno: **PULITO** (0/0/0/0). gstack `review` full (`38-review-seconda
 (INCOMPLETE come prima). Tutti e due hanno rifatto la correzione proposta dal 35: programmi veri 48 fermati e 0 diversi,
 mutante con `newline=''` 3 diversi (casi 10, 220, 374); e la prova applicata: 55 fermati, mutanti 2 e 4 diversi. Nessun
 rilievo: la seconda passata è chiusa.
+
+## Citazioni ISA vecchie (19/12/2026, commit 8334817, con il sì di Mirco delle 18:39 UTC)
+
+`capacita/calcoli/dati.txt` r. 10-13 citano ora le righe della v2 di ISA.md (42, 46, 48) con quelle della v1 fra
+quadre; ISA.md §9 cita PIANO-v4 r. 406 (era 396) e "ISA v4". Conti di capacità uguali (`cmp`). Revisore esterno:
+**PULITO** (0/0/0/1). gstack `review` full (`39-review-citazioni-isa-vecchie.md`): **PULITO** 0/0/0/1 (INCOMPLETE come
+prima). Corretto: §9 cita anche f70c6dd, che ha finito il cambio di nome in CONTROLLO. Scritto con il motivo, non
+corretto: `n4-memoria/RISULTATI-A4-A2.md` r. 148 dice "ISA.md r. 123" senza "v1" (la r. 123 di oggi è un'altra regola);
+è un registro dei giri del lavoro N4, nessun numero dipende da lì, e non era fra le citazioni approvate: proposto a Mirco.
+Rilettura della correzione (commit cb151ca): revisore esterno **PULITO** (0/0/0/0), gstack `review` full
+(`40-review-citazioni-isa-giro2.md`) **PULITO** 0/0/0/0. Chiuso.

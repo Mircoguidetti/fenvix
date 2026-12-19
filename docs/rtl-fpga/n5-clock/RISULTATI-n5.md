@@ -19,15 +19,19 @@ Verificato (MISURATO, programmi e risultati in `lab/rtl-fpga/n5-clock/`):
   (`risultato_test_guasti.txt`).
 - Costo delle abilitazioni in istruzioni FNX-W (compilatore della fase 2 usato da fuori, non cambiato).
 - Chip a un clock: stesso `.fnx` di prima (PicoRV32 sha256 identico) e test della fase 1 uguali prima e dopo.
-- Correzione Q5 del convertitore v0 (D7): 31 controesempi su 31 fermati, 300 casi casuali (anche con sotto-moduli,
+- Correzione Q5 del convertitore v0 (D7): 32 controesempi su 32 fermati, 300 casi casuali (anche con sotto-moduli,
   argomenti `output` di funzioni, fronte nel corpo del blocco, `++` dentro un indice o dentro un argomento di una
   funzione, `++` su 1 bit, assegnamenti usati come espressione anche in `always @*`, funzioni che scrivono variabili del
   modulo, `<=` e `=` sulla stessa variabile) senza risultati sbagliati; dal giro 8 si ferma anche il registro senza
-  valore iniziale con reset asincrono che circt-verilog toglie.
+  valore iniziale che circt-verilog sostituisce con una costante diversa da 0.
 - Guscio (T10): 25 forme di banco SystemVerilog e 5 forme di banco C++ misurate contro Verilator.
-- Prova a caso (sezione 9): 4000 moduli con i costrutti dei giri 5-7, due clock e reset, 0 differenze silenziose.
+- Prova a caso (sezione 9): 4000 moduli con i costrutti dei giri 5-7 e registri senza valore iniziale, due clock e
+  reset, 0 differenze silenziose.
 
 NON verificato:
+- Array (memorie) senza valore iniziale: il controllo del registro sostituito con una costante guarda solo le
+  variabili semplici. Una memoria scritta solo con una costante resta in circt-verilog (`seq.firmem`, provato a mano
+  su un caso), ma non c'è una prova a caso con memorie.
 - Velocità e risorse sulla FPGA: N5 non tocca compilatore né motore; nessuna prova su FPGA o su AWS (0 €).
 - Chip dei clienti: i chip provati sono 4 più 2×PicoRV32; altri stili (più di 3 clock, clock gate diversi dalla
   cella di rocket-chip, reset sincronizzati a mano) non sono provati.
@@ -47,15 +51,15 @@ NON verificato:
   Verilator sui file originali); discesa del clock solo nella forma `negedge porta`.
 - Porte di clock con abilitazione: solo la cella `EICG_wrapper.v` di rocket-chip (commit 052ab7b, controllo sha256),
   strada FIRRTL (decisione di Mirco D12). Il file si scarica nei test, non è nel repo.
-- Si fermano con un messaggio (MISURATO in `risultato_test_converti2.txt`: 37 casi su 37 come atteso, 28 fermate e
-  9 forme accettate): clock generati dentro il chip (divisore), clock usati come dati, `clock_mux` (strada FIRRTL),
+- Si fermano con un messaggio (MISURATO in `risultato_test_converti2.txt`: 39 casi su 39 come atteso, 29 fermate e
+  10 forme accettate): clock generati dentro il chip (divisore), clock usati come dati, `clock_mux` (strada FIRRTL),
   discesa o reset attivo basso in altre forme, reset da logica, porte di clock fatte con logica, clock non dichiarati
   o dichiarati e non usati, periodo dispari, fase ≥ P/2, registro o memoria scritti da più di un blocco `always`
   (con clock diversi o uguali), blocchi che circt-verilog lascia come processo (`llhd.process`) o traduce usando il clock come
   segnale (variabile temporanea scritta con `=` in un blocco con reset asincrono), `++` o `--` su un valore di 1 bit,
   assegnamento usato come espressione (ovunque), funzione o task che scrive una variabile non sua,
-  variabile scritta con `<=` e anche con `=` nello stesso blocco con fronte, registro senza valore iniziale con reset
-  asincrono che circt-verilog toglie (dal giro 8); più di 65.536 tick attivi (65.535 passa) e periodo
+  variabile scritta con `<=` e anche con `=` nello stesso blocco con fronte, registro senza valore iniziale che
+  circt-verilog sostituisce con una costante diversa da 0 (dal giro 8); più di 65.536 tick attivi (65.535 passa) e periodo
   comune oltre 4.194.304 tick base li ferma `abbassa.py`, prima del compilatore.
 
 ## 2. Prove contro Verilator (MISURATO)
@@ -63,9 +67,9 @@ NON verificato:
 | Prova | File | Corse | Esito |
 |---|---|---|---|
 | Testo v2, lettore stretto, calendario | `fnxir2/risultato_test_fnx2.txt` | 24 testi + 3 modelli sbagliati + 3 calendari | 0 falliti |
-| Convertitore v2, fermate | `fnxir2/risultato_test_converti2.txt` | 37 casi | 37 come atteso |
+| Convertitore v2, fermate | `fnxir2/risultato_test_converti2.txt` | 39 casi | 39 come atteso |
 | Guasti messi apposta (fronte perso, E=R, `Rp` sbagliato in 3 modi, fase sbagliata, abilitazione spostata, registro con valore iniziale e reset attivo basso) | `fnxir2/risultato_test_guasti.txt` | 17 guasti + 19 corse giuste | 36 come atteso (guasti visti, corse giuste 0 differenze) |
-| Forme accettate da `test_converti2` (anche `negedge` clock e reset, `k++` su 2 bit, il caso a 65.535 tick attivi e il registro con reset asincrono che tiene se stesso, con valore iniziale), con e senza `--public-flat-rw` | `fnxir2/risultato_test_forme.txt` | 288 × 400 tick attivi | 0 fermate; guasto E=R visto nei due |
+| Forme accettate da `test_converti2` (anche `negedge` clock e reset, `k++` su 2 bit, il caso a 65.535 tick attivi e il registro con reset asincrono che tiene se stesso, con valore iniziale, e il registro senza valore iniziale che vale 0 o tiene se stesso), con e senza `--public-flat-rw` | `fnxir2/risultato_test_forme.txt` | 320 × 400 tick attivi | 0 fermate; guasto E=R visto nei due |
 | Cella di rocket-chip (`cg2.fir`) | `fnxir2/risultato_test_cella.txt` | 9 | 9 come atteso; con una porta AND Verilator dà differenze e il convertitore si ferma |
 | `tre.v` (3 clock: 1:1:1, 1:2:3, 2:3:5 con fasi) e `async_fifo` (1:1, 1:1 sfasati, 1:2, 2:1, 2:3, 1:5) | `fnxir2/risultato_test_t6.txt` | 108 × 1000 tick attivi | 0 fermate; 322-952 stati diversi per corsa |
 | 2×PicoRV32, clka=2, clkb=6@1, maschera P1 | `fnxir2/risultato_due_pico.txt` | 3 semi × 2 modi × 1000 tick attivi | 0 differenze, 284 registri e 2 memorie confrontati |
@@ -104,7 +108,8 @@ righe finali, `test_divisore` 28×3 uguali. PicoRV32: `.fnx` con sha256 identico
 ## 5. Correzione Q5 del convertitore v0 (T9, D7, MISURATO)
 
 File cambiato: `lab/rtl-fpga/fase1/fnxir/converti.py` (`_conta_riferimenti`, `bloccanti_letti_da_altri_blocchi`,
-`incrementi_di_un_bit`, `scritture_dentro_espressioni`, `registri_reset_senza_iniziale`, `registri_spariti`, lettura dell'albero di Verilator dopo V3LinkJump).
+`incrementi_di_un_bit`, `scritture_dentro_espressioni`, `registri_senza_iniziale`, `registri_spariti`, `registri_diversi_da_zero`, `_valori_costanti_dei_registri`,
+lettura dell'albero di Verilator dopo V3LinkJump).
 Regola nuova (rovesciata): una variabile scritta con `=` in un blocco con fronte (o in una funzione o task chiamata
 da lì) si accetta solo se nessun altro la nomina (filo, altro blocco, `always @*`, funzione, collegamento di una
 porta di un sotto-modulo, uscita); si ferma anche se una funzione che la nomina è chiamata da fuori. "Scritta con `=`"
@@ -127,11 +132,16 @@ giro 6 ogni funzione o task che scrive una variabile non sua (del modulo o gerar
 `mm[k++] <= ...` con k di 2 bit): scelta prudente di D7. (4) dal giro 7 si ferma una variabile scritta con `<=` e
 anche con `=` (o `++`, `+=`, argomento output) nello stesso blocco con fronte: circt-verilog perde il `<=` (`r <=
 {r[0], a}; r = r + 1;` dava 7.510 differenze su 10.000 cicli). (5) dal giro 8 si ferma un registro senza valore
-iniziale, scritto con `<=` in un blocco con reset asincrono, il cui nome non c'è più nel testo MLIR finale
-(attributi `name`/`namehint`): circt-verilog toglie il registro che dopo il reset tiene se stesso e mette la
-costante di reset anche prima del primo reset, dove Verilator dà X (`rc.v`, due clock, reset attivo basso: con il
-convertitore del giro 7 differenza al tick attivo 0 nei modi v2 e v0, semi 1 e 2; lo stesso con un valore iniziale,
-`rci.v`, è accettato con 0 differenze; `risultato_giro8.txt`, programma `misura_giro8.sh`).
+iniziale (variabile semplice), scritto con `<=` in un blocco con fronte, che circt-verilog sostituisce con una
+costante diversa da 0: succede quando può valere solo una costante o tenere se stesso, e il modello darebbe la
+costante anche prima della prima scrittura, dove Verilator dà X (0 nella copia 0). Il controllo cerca il nome nel
+testo MLIR finale (`name`/`namehint`); per ogni registro sparito rifà `circt-verilog --ir-hw` con `initial NOME =
+'0;` dopo la dichiarazione e legge le foglie costanti dei `comb.mux` del suo `next` e del reset: si accetta solo se
+sono tutte 0, o se il registro sparisce anche così (PicoRV32 ha 9 registri spariti, tutti così, e il suo `.fnx` non
+cambia). Casi: `rc.v` (reset asincrono, due clock) e `cz.v` (senza reset, `if (x[0]) r2 <= fp(x[0])` cioè 4) con i
+convertitori di prima differenza al tick attivo 0 nei modi v2 e v0, semi 1 e 2 (`cz.v` la sbaglia anche la versione
+intermedia 3abcbe62, che fermava solo con reset asincrono); `rci.v` (con un valore iniziale) accettato con 0
+differenze (`risultato_giro8.txt`, programma `misura_giro8.sh`).
 - Controesempi (`prova-divisore/controesempi/`): prima della correzione 10 su 10 accettati con ~5.000 differenze
   (`risultato_q5.txt`); `po2.v` accettato dalla versione del giro 1 e `fo.v` da quella del giro 2, tutti e due con
   5.061/5.092/5.006 differenze (`risultato_po2_d7_giro1.txt`, `risultato_fo_giro2.txt`); i 4 del giro 3 (`kk.v`,
@@ -144,8 +154,8 @@ convertitore del giro 7 differenza al tick attivo 0 nei modi v2 e v0, semi 1 e 2
   (`risultato_q5_giro6_prima.txt`); i 2 del giro 7 (`mx.v`, `me.v`) accettati dalla versione del giro 6 con
   7.510/7.512/7.496 e 7.477/7.575/7.603 differenze (`risultato_q5_giro7_prima.txt`); `k3.v` (giro 8) accettato
   dalla versione del giro 7 con 0 differenze in `prova_q.py`, che non mostra il valore prima del primo reset
-  (`risultato_q5_giro8_prima.txt`; la differenza si vede con `rc.v`, sopra); ora 31 su 31 fermati con "(Q5)"
-  (`risultato_q5_dopo_D7.txt`, `risultato_q5_giro3.txt`, `risultato_giro8.txt`).
+  (`risultato_q5_giro8_prima.txt`; la differenza si vede con `rc.v`, sopra); ora 32 su 32 fermati con "(Q5)"
+  (`risultato_q5_dopo_D7.txt`, `risultato_q5_giro3.txt`, `risultato_giro8.txt` con `rc.v` e `cz.v`).
 - 300 casi casuali (`q5/casi_q5.py`, seme 1; in 4 casi su 10 c'è un sotto-modulo con una porta di uscita
   registrata, in 3 su 10 una `function void` con un argomento `output`, in 2 su 10 un blocco con il fronte nel corpo,
   in 2 su 10 un `mm[kq++] <= ...` o un `setv(mm[kq++], ...)`, in 15 su 100 un `kc++`/`kc--` su 1 bit, in 15 su 100
@@ -330,29 +340,44 @@ giorni-persona della stima non si confrontano con il tempo di Claude.
   solo con 0 differenze silenziose") il registro senza valore iniziale tolto da circt-verilog ora si ferma (regola (5)
   della sezione 5, deciso da Claude, da rivedere: la scelta più prudente fra le due proposte), con 3 controesempi
   (`k3.v`, `rc.v`, `rci.v`), 2 casi di `test_converti2` e un ingrediente nuovo della prova a caso (registri senza
-  valore iniziale che tengono se stessi); le corse della sezione 9 sono rifatte con questa grammatica.
+  valore iniziale che tengono se stessi); le corse della sezione 9 sono rifatte con questa grammatica. Con questa
+  versione (commit 3abcbe62) il seme 1 ha dato 0 differenze, il seme 2 una: lo stesso registro senza reset (`cz.v`).
+  Allora lo stop vale per ogni registro senza valore iniziale che circt-verilog sostituisce con una costante diversa
+  da 0 (con la sonda descritta in sezione 5), con 1 controesempio e 2 casi di `test_converti2` in più, e le corse
+  della sezione 9 sono rifatte da capo con questa versione.
 
 ## 9. Prova a caso (MISURATO, `lab/rtl-fpga/n5-clock/fuzz/`, chiesta da Mirco il 19/12 prima del giro 8)
 
 Programma `fuzz/fuzz_n5.py`: ogni caso è un modulo piccolo con 2-6 registri e variabili locali dei blocchi, i
 costrutti dei giri 5-7 mescolati (`++`/`--` su 1, 2 e 4 bit, `+=`/`-=`/`^=`, `x = x + 1`, variabili temporanee,
 assegnamenti usati come espressione, `<=` e poi `=` sulla stessa variabile, funzioni che scrivono una variabile del
-modulo, `always @*`), due clock (anche in discesa, 6 calendari) e reset asincrono attivo alto e attivo basso. Per
-ogni caso: convertitore v2; se accetta, confronto ciclo per ciclo contro Verilator (così com'è, copia 0, confronto
-stretto di tutti i registri) nei modi v2 e v0, 200 tick attivi per modo. Analisi dei costrutti per esito:
-`fuzz/analisi.py`. Risultati: `fuzz/risultato_fuzz.txt`.
+modulo, `always @*`) e, dopo il giro 8, registri senza valore iniziale e registri che tengono se stessi (`r <= r`);
+due clock (anche in discesa, 6 calendari) e reset asincrono attivo alto e attivo basso. Per ogni caso: convertitore
+v2; se accetta, confronto ciclo per ciclo contro Verilator (così com'è, copia 0, confronto stretto di tutti i
+registri) nei modi v2 e v0, 200 tick attivi per modo. Analisi dei costrutti per esito: `fuzz/analisi.py`; confronto
+di due corse sugli stessi casi: `fuzz/confronta.py`; esiti di ogni corsa in `fuzz/esiti/` (xz); il file dei risultati
+`fuzz/risultato_fuzz.txt` lo scrive `fuzz/risultato.sh`.
 
 | Convertitore | Casi | Accettati DIVERSI da Verilator | Accettati uguali | Fermati | Errori |
 |---|---|---|---|---|---|
-| oggi, seme 1 | 2000 | 0 | 267 | 1733 | 0 |
-| oggi, seme 2 | 2000 | 0 | 266 | 1734 | 0 |
-| giro 7 (9c59ec4f, prima della correzione), seme 1 | 2000 | 43 | 268 | 1689 | 0 |
+| oggi, seme 1 | 2000 | 0 | 249 | 1751 | 0 |
+| oggi, seme 2 | 2000 | 0 | 288 | 1712 | 0 |
+| prima del giro 8 (28663af3), seme 1 | 2000 | 1 | 249 | 1750 | 0 |
+| intermedio (3abcbe62, stop solo con reset asincrono), seme 2 | 2000 | 1 | 288 | 1711 | 0 |
 
-- 0 differenze silenziose su 4000 casi con il convertitore di oggi. La prova vede i buchi: con il convertitore di
-  prima della correzione del giro 7 trova 43 casi accettati e sbagliati, tutti con `<=` e `=` sulla stessa variabile,
-  e tutti e 43 ora si fermano.
-- Fra i 533 casi accettati (semi 1 e 2) ci sono `++`/`--` su 2 e 4 bit (48), `+=`/`-=`/`^=` (86), `always @*`
-  (245), discesa (177), reset attivo alto (78) e basso (67), due clock usati (165): tutti uguali a Verilator.
+- 0 differenze silenziose su 4000 casi con il convertitore di oggi. La prova vede i buchi: il convertitore di prima
+  del giro 8 sbaglia il caso 1196 del seme 1 (registro senza valore iniziale con reset asincrono, che tiene se
+  stesso), la versione intermedia il caso 1732 del seme 2 (`cz.v`, lo stesso senza reset); tutti e due ora si
+  fermano (`confronta.py`, in `risultato_fuzz.txt`). Con la versione intermedia il seme 1 dava gli stessi esiti di
+  oggi caso per caso: lo stop più largo non ha fermato nessun caso che prima era accettato e giusto.
+- Con la grammatica di prima del giro 8 (senza registri senza valore iniziale) la stessa prova dava 0 differenze su
+  4000 casi con il convertitore del giro 7 corretto, e 43 casi sbagliati (`<=` e `=` sulla stessa variabile) con
+  quello di prima della correzione del giro 7 (`fuzz/risultato_fuzz.txt` del commit 28663af3; il conteggio "43 su
+  43 fermati dopo" non veniva da un programma salvato, basso del giro 8, e quella grammatica non si rifà più).
+- Fra i 537 casi accettati (semi 1 e 2) ci sono `++`/`--` su 2 e 4 bit (63), `+=`/`-=`/`^=` (80), `always @*`
+  (256), discesa (177), reset attivo alto (61) e basso (64), due clock usati (178), registri senza valore iniziale
+  (127) e registri che tengono se stessi (84): tutti uguali a Verilator.
 - Limite: le forme che il convertitore ferma (`++` su 1 bit, assegnamenti usati come espressione, `<=` e `=`, funzioni
   che scrivono variabili non loro) non hanno casi accettati: la prova dice che quando le contiene si ferma, non che
-  sarebbero giuste. I casi sono piccoli e generati da una grammatica fissa: non dicono niente di altri costrutti.
+  sarebbero giuste. I casi sono piccoli e generati da una grammatica fissa (niente memorie): non dicono niente di
+  altri costrutti.

@@ -97,12 +97,17 @@ asincrono). Dal convertitore v0 (Q5, valgono anche per la v1 a più clock): `++`
 (`a ^ (k += 1)`, `k++` dentro un'espressione, anche in `always @*` e nelle funzioni); una funzione o task che scrive
 una variabile non sua (del modulo o con un nome gerarchico); una variabile scritta con `<=` e anche con `=` (o
 `++`, `+=`) nello stesso blocco con fronte (circt-verilog 1.165 perde il `<=`); dal giro 8 un registro senza
-valore iniziale, scritto con `<=` in un blocco con reset asincrono, che circt-verilog toglie (`if (r) q <= 110; else
-q <= q;`: lo sostituisce con la costante di reset, e il modello la darebbe anche prima del primo reset, dove
-Verilator dà X, 0 nella copia 0). Il controllo cerca il nome del registro nel testo MLIR finale (attributi `name` e
-`namehint`); con un valore iniziale nella dichiarazione il registro resta e si accetta (prima era un limite scritto
-qui e non fermato: revisore esterno del codice, giro 5; trovato di nuovo dalla prova a caso della revisione gstack
-del giro 8).
+valore iniziale (variabile semplice, non array), scritto con `<=` in un blocco con fronte, che circt-verilog
+sostituisce con una costante diversa da 0 (succede quando può valere solo una costante o tenere se stesso: `if (r)
+q <= 110; else q <= q;` con reset asincrono, o `if (c) q <= 4;` senza reset; il modello darebbe la costante anche
+prima della prima scrittura, dove Verilator dà X, 0 nella copia 0). Il controllo cerca il nome del registro nel testo
+MLIR finale (attributi `name` e `namehint`); per ogni registro sparito rifà `circt-verilog --ir-hw` con `initial
+NOME = '0;` dopo la dichiarazione e legge i valori che il registro può prendere (foglie costanti dei `comb.mux` del
+suo `next` e del reset): si accetta solo se sono tutti 0 o se il registro sparisce anche così. Con un valore
+iniziale nella dichiarazione il registro resta e si accetta. Prima era un limite scritto qui e non fermato
+(revisore esterno del codice, giro 5); trovato di nuovo dalla prova a caso della revisione gstack del giro 8 (con
+reset asincrono) e dalla prova a caso dopo il giro 8 (senza reset). Gli array (memorie) senza valore iniziale non
+sono controllati.
 
 ## 5. Banco e guscio a più clock (D9, D10; MISURATO in T10, `lab/rtl-fpga/n5-clock/guscio/`)
 

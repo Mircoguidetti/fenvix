@@ -118,6 +118,16 @@ CASI = {
     "lo stesso registro con valore iniziale, accettato": (
         "reg [3:0] r = 4'd7; reg [7:0] z = 8'd0; always @(negedge clk2 or negedge rst_n) if (!rst_n) r <= 4'd13; "
         "else r <= r; always @(posedge clk) z <= x ^ {4'b0, r}; assign y = z;", ["clk=2", "clk2=6@1"], None),
+    # prova a caso dopo il giro 8: lo stesso anche senza reset (`if (c) r <= costante`): circt-verilog lo toglie se
+    # può valere solo una costante o tenere se stesso; sbagliato solo se la costante non è 0
+    "registro senza valore iniziale che vale 4 o tiene se stesso, senza reset, due clock": (
+        "reg [3:0] r; reg [7:0] z = 8'd0; always @(posedge clk2) if (x[0]) r <= 4'd4; "
+        "always @(posedge clk) z <= x ^ {4'b0, r}; assign y = z;", ["clk=2", "clk2=6@1"],
+        "senza valore iniziale tolto"),
+    "registro senza valore iniziale che vale 0 o tiene se stesso, accettato": (
+        "reg [3:0] r, m; reg [7:0] z = 8'd0; always @(posedge clk2 or posedge rst) if (rst) begin r <= 4'd0; "
+        "m <= 4'd1; end else begin if (x[0]) r <= 4'd0; m <= x[3:0]; end "
+        "always @(posedge clk) z <= x ^ {4'b0, r}; assign y = z;", ["clk=2", "clk2=6@1"], None),
 }
 
 # strada FIRRTL: clock scelto con un mux (seq.clock_mux)
