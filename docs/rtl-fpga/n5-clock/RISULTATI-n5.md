@@ -19,20 +19,14 @@ Verificato (MISURATO, programmi e risultati in `lab/rtl-fpga/n5-clock/`):
   (`risultato_test_guasti.txt`).
 - Costo delle abilitazioni in istruzioni FNX-W (compilatore della fase 2 usato da fuori, non cambiato).
 - Chip a un clock: stesso `.fnx` di prima (PicoRV32 sha256 identico) e test della fase 1 uguali prima e dopo.
-- Correzione Q5 del convertitore v0 (D7): 27 controesempi su 27 fermati, 300 casi casuali (anche con sotto-moduli,
+- Correzione Q5 del convertitore v0 (D7): 29 controesempi su 29 fermati, 300 casi casuali (anche con sotto-moduli,
   argomenti `output` di funzioni, fronte nel corpo del blocco, `++` dentro un indice o dentro un argomento di una
   funzione, `++` su 1 bit, assegnamenti usati come espressione anche in `always @*`, funzioni che scrivono variabili del
-  modulo) senza risultati sbagliati.
+  modulo, `<=` e `=` sulla stessa variabile) senza risultati sbagliati.
 - Guscio (T10): 25 forme di banco SystemVerilog e 5 forme di banco C++ misurate contro Verilator.
+- Prova a caso (sezione 9): 4000 moduli con i costrutti dei giri 5-7, due clock e reset, 0 differenze silenziose.
 
 NON verificato:
-- **Rilievo aperto dopo il giro 7 dei revisori del codice (sezione 8): 1 alto, già presente prima di N5.** Il
-  convertitore accetta e il modello sbaglia in silenzio con una variabile scritta con `<=` e poi con `=` nello stesso
-  blocco con fronte (`r <= {r[0], a}; r = r + 1;`: circt-verilog perde il `<=`; 7.510 differenze su 10.000 cicli,
-  rifatto qui). Fino alla correzione è un limite della v1.
-- La forma `always @*` del generatore dei casi Q5 (giro 6) non può mostrare il buco per cui è stata aggiunta
-  (`uw <= wc[0] ^ wc[1]` vale lo stesso nei due modi; revisione gstack giro 7, BASSO): quel buco lo provano solo
-  `e2.v`, `ee1.v`, `ee2.v` e `test_converti2`.
 - Un registro senza valore iniziale, con reset asincrono, che dopo il reset tiene sempre lo stesso valore:
   circt-verilog lo sostituisce con la costante e il modello sbaglia prima del primo reset (dove Verilator dà X). C'era
   già nella v0; scritto come limite nel contratto §4 (revisore esterno del codice, giro 5, BASSO).
@@ -55,13 +49,14 @@ NON verificato:
   Verilator sui file originali); discesa del clock solo nella forma `negedge porta`.
 - Porte di clock con abilitazione: solo la cella `EICG_wrapper.v` di rocket-chip (commit 052ab7b, controllo sha256),
   strada FIRRTL (decisione di Mirco D12). Il file si scarica nei test, non è nel repo.
-- Si fermano con un messaggio (MISURATO in `risultato_test_converti2.txt`: 34 casi su 34 come atteso, 26 fermate e
+- Si fermano con un messaggio (MISURATO in `risultato_test_converti2.txt`: 35 casi su 35 come atteso, 27 fermate e
   8 forme accettate): clock generati dentro il chip (divisore), clock usati come dati, `clock_mux` (strada FIRRTL),
   discesa o reset attivo basso in altre forme, reset da logica, porte di clock fatte con logica, clock non dichiarati
   o dichiarati e non usati, periodo dispari, fase ≥ P/2, registro o memoria scritti da più di un blocco `always`
   (con clock diversi o uguali), blocchi che circt-verilog lascia come processo (`llhd.process`) o traduce usando il clock come
   segnale (variabile temporanea scritta con `=` in un blocco con reset asincrono), `++` o `--` su un valore di 1 bit,
-  assegnamento usato come espressione (ovunque), funzione o task che scrive una variabile non sua; più di 65.536 tick attivi (65.535 passa) e periodo
+  assegnamento usato come espressione (ovunque), funzione o task che scrive una variabile non sua,
+  variabile scritta con `<=` e anche con `=` nello stesso blocco con fronte; più di 65.536 tick attivi (65.535 passa) e periodo
   comune oltre 4.194.304 tick base li ferma `abbassa.py`, prima del compilatore.
 
 ## 2. Prove contro Verilator (MISURATO)
@@ -69,7 +64,7 @@ NON verificato:
 | Prova | File | Corse | Esito |
 |---|---|---|---|
 | Testo v2, lettore stretto, calendario | `fnxir2/risultato_test_fnx2.txt` | 24 testi + 3 modelli sbagliati + 3 calendari | 0 falliti |
-| Convertitore v2, fermate | `fnxir2/risultato_test_converti2.txt` | 34 casi | 34 come atteso |
+| Convertitore v2, fermate | `fnxir2/risultato_test_converti2.txt` | 35 casi | 35 come atteso |
 | Guasti messi apposta (fronte perso, E=R, `Rp` sbagliato in 3 modi, fase sbagliata, abilitazione spostata, registro con valore iniziale e reset attivo basso) | `fnxir2/risultato_test_guasti.txt` | 17 guasti + 19 corse giuste | 36 come atteso (guasti visti, corse giuste 0 differenze) |
 | Forme accettate da `test_converti2` (anche `negedge` clock e reset, `k++` su 2 bit, e il caso a 65.535 tick attivi), con e senza `--public-flat-rw` | `fnxir2/risultato_test_forme.txt` | 256 × 400 tick attivi | 0 fermate; guasto E=R visto nei due |
 | Cella di rocket-chip (`cg2.fir`) | `fnxir2/risultato_test_cella.txt` | 9 | 9 come atteso; con una porta AND Verilator dà differenze e il convertitore si ferma |
@@ -130,7 +125,9 @@ dopo V3LinkJump, perché nell'albero finale è già `k = k + 1`) e (2) ogni asse
 (EXPRSTMT: `a ^ (k += 1)`, `k++` dentro un'espressione), dal giro 6 in qualsiasi parte del design, e (3) dal
 giro 6 ogni funzione o task che scrive una variabile non sua (del modulo o gerarchica): `mm[k] <= g(a)` con
 `k = k + 1` dentro `g` dava 4.994 differenze su 10.000 cicli. (2) e (3) fermano anche forme giuste (per esempio
-`mm[k++] <= ...` con k di 2 bit): scelta prudente di D7.
+`mm[k++] <= ...` con k di 2 bit): scelta prudente di D7. (4) dal giro 7 si ferma una variabile scritta con `<=` e
+anche con `=` (o `++`, `+=`, argomento output) nello stesso blocco con fronte: circt-verilog perde il `<=` (`r <=
+{r[0], a}; r = r + 1;` dava 7.510 differenze su 10.000 cicli).
 - Controesempi (`prova-divisore/controesempi/`): prima della correzione 10 su 10 accettati con ~5.000 differenze
   (`risultato_q5.txt`); `po2.v` accettato dalla versione del giro 1 e `fo.v` da quella del giro 2, tutti e due con
   5.061/5.092/5.006 differenze (`risultato_po2_d7_giro1.txt`, `risultato_fo_giro2.txt`); i 4 del giro 3 (`kk.v`,
@@ -140,29 +137,33 @@ giro 6 ogni funzione o task che scrive una variabile non sua (del modulo o gerar
   (`g3.v`, `f10.v`, `g8.v`) accettati dalla versione del giro 4 con 5.000/5.000/5.000, 4.938/4.907/4.993 e
   4.961/5.046/4.956 differenze (`risultato_q5_giro5_prima.txt`); i 4 del giro 6 (`f1.v`, `e2.v`, `ee1.v`,
   `ee2.v`) accettati dalla versione del giro 5 con 4.994, 4.947, 10.000 e 10.000 differenze al seme 7
-  (`risultato_q5_giro6_prima.txt`); ora 27 su 27 fermati con "(Q5)" (`risultato_q5_dopo_D7.txt`, `risultato_q5_giro3.txt`).
+  (`risultato_q5_giro6_prima.txt`); i 2 del giro 7 (`mx.v`, `me.v`) accettati dalla versione del giro 6 con
+  7.510/7.512/7.496 e 7.477/7.575/7.603 differenze (`risultato_q5_giro7_prima.txt`); ora 29 su 29 fermati con
+  "(Q5)" (`risultato_q5_dopo_D7.txt`, `risultato_q5_giro3.txt`).
 - 300 casi casuali (`q5/casi_q5.py`, seme 1; in 4 casi su 10 c'è un sotto-modulo con una porta di uscita
   registrata, in 3 su 10 una `function void` con un argomento `output`, in 2 su 10 un blocco con il fronte nel corpo,
   in 2 su 10 un `mm[kq++] <= ...` o un `setv(mm[kq++], ...)`, in 15 su 100 un `kc++`/`kc--` su 1 bit, in 15 su 100
   un `mr[kr] <= ... ^ (kr += 1'b1)`, in 15 su 100 un `wc = tc + (tc += 2'd1)` in un `always @*`, in 15 su 100 una
-  funzione che scrive `kg` del modulo chiamata in `mg[kg] <= gk(...)`; Verilator con `--timing`), stessi casi per tutti i convertitori (tutte le righe rifatte con il generatore del giro 6):
+  funzione che scrive `kg` del modulo chiamata in `mg[kg] <= gk(...)`, in 15 su 100 `kd <= ...; kd = kd + 1`;
+  Verilator con `--timing`), stessi casi per tutti i convertitori (tutte le righe rifatte con il generatore del giro 7):
 
 | Convertitore | Accettati DIVERSI da Verilator | Accettati uguali | Fermati (Q5) | File |
 |---|---|---|---|---|
-| prima di D7 (88e5282e) | 45 | 124 | 131 | `risultato_casi_q5_vecchio.txt` |
-| D7, giro 1 (2f2a04f4) | 25 | 59 | 216 | `risultato_casi_q5_d7_giro1.txt` |
-| D7, giro 2 (b2494300) | 14 | 49 | 237 | `risultato_casi_q5_giro2.txt` |
-| D7, giro 3 (02f40286) | 13 | 36 | 251 | `risultato_casi_q5_giro3.txt` |
-| D7, giro 4 (8f1a7ef1) | 3 | 25 | 272 | `risultato_casi_q5_giro4.txt` |
-| D7, giro 5 (22aaa04f) | 3 | 25 | 272 | `risultato_casi_q5_giro5.txt` |
-| D7, giro 6 (bcda455f) | 0 | 22 | 278 | `risultato_casi_q5_giro6.txt` |
+| prima di D7 (88e5282e) | 58 | 105 | 137 | `risultato_casi_q5_vecchio.txt` |
+| D7, giro 1 (2f2a04f4) | 35 | 55 | 210 | `risultato_casi_q5_d7_giro1.txt` |
+| D7, giro 2 (b2494300) | 22 | 47 | 231 | `risultato_casi_q5_giro2.txt` |
+| D7, giro 3 (02f40286) | 18 | 35 | 247 | `risultato_casi_q5_giro3.txt` |
+| D7, giro 4 (8f1a7ef1) | 8 | 24 | 268 | `risultato_casi_q5_giro4.txt` |
+| D7, giro 5 (22aaa04f) | 8 | 24 | 268 | `risultato_casi_q5_giro5.txt` |
+| D7, giro 6 (bcda455f) | 5 | 21 | 274 | `risultato_casi_q5_giro6.txt` |
+| D7, giro 7 (9c59ec4f) | 3 | 20 | 277 | `risultato_casi_q5_giro7.txt` |
 | oggi | 0 | 19 | 281 | `risultato_casi_q5.txt` |
 
-- Le versioni dei giri 4 e 5 sbagliano 3 casi. I casi casuali non separano la versione del giro 6 da quella di oggi
-  (le 3 forme che oggi si fermano in più, con la versione del giro 6, davano risultati uguali): i buchi del giro 6 si
-  vedono con `f1.v`, `e2.v`, `ee1.v`, `ee2.v`. Non separano nemmeno la versione del giro 4 da quella del giro 5 (in quei casi `mm` o `kq` sono nominati anche fuori dal
+- Ogni versione di prima sbaglia almeno 3 casi (giro 7: 3, giro 6: 5). La forma `always @*` ora scrive
+  `uw <= wc[0]` (al giro 6 scriveva `wc[0] ^ wc[1]`, che non poteva mostrare il buco: revisione gstack giro 7).
+  I casi casuali non separano la versione del giro 4 da quella del giro 5 (in quei casi `mm` o `kq` sono nominati anche fuori dal
   blocco, e la regola di prima li ferma già): il buco del giro 4 si vede solo con `fa.v` e `fi.v`.
-- Costo: il convertitore di prima traduceva giusti 124 casi su 300, quello nuovo ne accetta 19 (tutti giusti): più
+- Costo: il convertitore di prima traduceva giusti 105 casi su 300, quello nuovo ne accetta 19 (tutti giusti): più
   stretto, scelta di D7 (meglio fermarsi che sbagliare in silenzio). I casi sono fatti apposta per stare vicino a
   Q5, quindi questa quota non dice quanti chip veri si fermano (PicoRV32 e i chip di N5 passano). Il messaggio di
   errore porta in coda i consigli generici già presenti nella v0 (Q2g, H6-bis), che qui non servono: non cambiato
@@ -304,5 +305,33 @@ giorni-persona della stima non si confrontano con il tempo di Claude.
   forme sue fermate. Revisore esterno nuovo (`gstack/38-revisore-esterno-codice-giro7.md`): **non pulito**, 1 alto
   già presente prima di N5 (stesso esito con db4cba6b): `<=` e poi `=` sulla stessa variabile nello stesso blocco con
   fronte, accettato e sbagliato (`mx.v` 7.510/7.512/7.496, `me.v` 7.477/7.575/7.603; a due clock `d2.v` sbaglia al
-  tick attivo 1 nei modi v2 e v0). Tutte le misure rifatte dai due revisori sono uguali ai file. Correzioni non fatte:
-  il lavoro si ferma e passa a Mirco.
+  tick attivo 1 nei modi v2 e v0). Tutte le misure rifatte dai due revisori sono uguali ai file. Dopo il giro 7 il
+  lavoro si è fermato; Mirco (19/12: "Sì, ma prima del giro 8 aggiungi una prova a caso ... Il giro 8 si chiude solo
+  con 0 differenze silenziose") ha chiesto la correzione, la prova a caso (sezione 9) e un ottavo giro. Correzioni:
+  `<=` e `=` sulla stessa variabile fermati; 2 controesempi, 1 caso di `test_converti2` e 1 forma del generatore
+  nuovi; la forma `always @*` del generatore ora scrive `uw <= wc[0]` (il basso).
+
+## 9. Prova a caso (MISURATO, `lab/rtl-fpga/n5-clock/fuzz/`, chiesta da Mirco il 19/12 prima del giro 8)
+
+Programma `fuzz/fuzz_n5.py`: ogni caso è un modulo piccolo con 2-6 registri e variabili locali dei blocchi, i
+costrutti dei giri 5-7 mescolati (`++`/`--` su 1, 2 e 4 bit, `+=`/`-=`/`^=`, `x = x + 1`, variabili temporanee,
+assegnamenti usati come espressione, `<=` e poi `=` sulla stessa variabile, funzioni che scrivono una variabile del
+modulo, `always @*`), due clock (anche in discesa, 6 calendari) e reset asincrono attivo alto e attivo basso. Per
+ogni caso: convertitore v2; se accetta, confronto ciclo per ciclo contro Verilator (così com'è, copia 0, confronto
+stretto di tutti i registri) nei modi v2 e v0, 200 tick attivi per modo. Analisi dei costrutti per esito:
+`fuzz/analisi.py`. Risultati: `fuzz/risultato_fuzz.txt`.
+
+| Convertitore | Casi | Accettati DIVERSI da Verilator | Accettati uguali | Fermati | Errori |
+|---|---|---|---|---|---|
+| oggi, seme 1 | 2000 | 0 | 267 | 1733 | 0 |
+| oggi, seme 2 | 2000 | 0 | 266 | 1734 | 0 |
+| giro 7 (9c59ec4f, prima della correzione), seme 1 | 2000 | 43 | 268 | 1689 | 0 |
+
+- 0 differenze silenziose su 4000 casi con il convertitore di oggi. La prova vede i buchi: con il convertitore di
+  prima della correzione del giro 7 trova 43 casi accettati e sbagliati, tutti con `<=` e `=` sulla stessa variabile,
+  e tutti e 43 ora si fermano.
+- Fra i 533 casi accettati (semi 1 e 2) ci sono `++`/`--` su 2 e 4 bit (48), `+=`/`-=`/`^=` (86), `always @*`
+  (245), discesa (177), reset attivo alto (78) e basso (67), due clock usati (165): tutti uguali a Verilator.
+- Limite: le forme che il convertitore ferma (`++` su 1 bit, assegnamenti usati come espressione, `<=` e `=`, funzioni
+  che scrivono variabili non loro) non hanno casi accettati: la prova dice che quando le contiene si ferma, non che
+  sarebbero giuste. I casi sono piccoli e generati da una grammatica fissa: non dicono niente di altri costrutti.

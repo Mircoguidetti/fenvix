@@ -1,0 +1,67 @@
+"""Quali costrutti ci sono nei casi della prova a caso, per esito (accettati e confrontati con Verilator, fermati).
+
+Rigenera il testo di ogni caso con lo stesso seme di fuzz_n5.py e cerca i costrutti nel testo.
+Uso: python3 -I analisi.py SEME esiti.jsonl
+"""
+import json
+import random
+import re
+import sys
+import os
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fuzz_n5 as F  # noqa: E402
+
+COSTRUTTI = {
+    "++/-- su una variabile di 2 o 4 bit": None,
+    "++/-- su una variabile di 1 bit": None,
+    "+=, -=, ^=": r"[-+^]= ",
+    "x = x + 1 (con =)": r"(\w+) = \1 \+",
+    "variabile temporanea t = ... letta dopo": r"t\d+ = ",
+    "assegnamento usato come espressione": r"\(\w+ \+= ",
+    "<= e poi = sulla stessa variabile": r"(\w+) <= [^;]*; \1 = ",
+    "funzione che scrive kg (chiamata)": r"(<= |, )fk\(",
+    "always @*": r"always @\*",
+    "discesa (negedge clk)": r"negedge clk",
+    "reset attivo alto (posedge rst)": r"posedge rst\b",
+    "reset attivo basso (negedge rst_n)": r"negedge rst_n",
+    "due clock usati": None,
+    "if dentro il blocco": r"if \(\w+.* != 0\)",
+}
+
+
+def larghezze(testo):
+    return {m.group(2): int(m.group(1)) + 1 for m in re.finditer(r"reg \[(\d+):0\] (\w+)", testo)}
+
+
+def trova(testo, nome, clock):
+    if nome == "due clock usati":
+        return len(clock) == 2
+    if nome.startswith("++/--"):
+        w = larghezze(testo)
+        nomi = re.findall(r"(?:(\w+)(?:\+\+|--);)|(?:(?:\+\+|--)(\w+);)", testo)
+        ws = [w.get(a or b, 0) for a, b in nomi]
+        return any(x == 1 for x in ws) if "1 bit" in nome else any(x > 1 for x in ws)
+    return re.search(COSTRUTTI[nome], testo) is not None
+
+
+def main(argv):
+    seme, file = int(argv[0]), argv[1]
+    per = {}
+    for riga in open(file):
+        d = json.loads(riga)
+        r = random.Random(seme * 1000003 + d["caso"])
+        testo, _usati = F.genera(r)
+        for nome in COSTRUTTI:
+            if trova(testo, nome, d["clock"]):
+                c = per.setdefault(nome, {})
+                c[d["esito"]] = c.get(d["esito"], 0) + 1
+    esiti = sorted({e for c in per.values() for e in c})
+    print("costrutto | " + " | ".join(esiti))
+    for nome in COSTRUTTI:
+        c = per.get(nome, {})
+        print(f"{nome} | " + " | ".join(str(c.get(e, 0)) for e in esiti))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

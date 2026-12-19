@@ -27,9 +27,10 @@ OK  `++` su un registro di 1 bit, due clock: costrutto che circt-verilog 1.165 t
 OK  assegnamento usato come espressione, due clock: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (assegnamento usato come espressione (per esempio `a ^ (k += 1)` o `k++` dentro un'espressione) (e,2:84,2:85): l
 OK  assegnamento usato come espressione in always @*, due clock: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (assegnamento usato come espressione (per esempio `a ^ (k += 1)` o `k++` dentro un'espressione) (e,2:53,2:54): l
 OK  funzione che scrive una variabile del modulo, due clock: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (funzione o task g (e,2:69,2:70) che scrive k, una variabile non sua: l'ordine fra la scrittura e le letture del
+OK  <= e = sulla stessa variabile, due clock: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (variabile r scritta con '=' in un blocco con fronte (e,2:19,2:25) e nominata anche fuori da quel blocco (filo, 
 OK  k++ su un registro di 2 bit, accettato: accettato: domini ['clk'], areset 0, 1 tick attivi
 OK  65535 tick attivi, al limite: accettato: domini ['clk', 'clk2'], areset 0, 65535 tick attivi
 OK  65537 tick attivi, oltre il limite: 65537 tick attivi nel periodo comune: più di 65536
 OK  periodo comune oltre il limite: periodo comune 8392704 troppo grande
 OK  clock scelto con un mux (FIRRTL): registro alla riga 11: clock scelto con un mux (seq.clock_mux): non supportato (D5)
-risultati: 34 su 34 come atteso
+risultati: 35 su 35 come atteso

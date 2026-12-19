@@ -1,0 +1,3 @@
+convertitore: fase1/fnxir/converti.py del commit 9c59ec4f (giro 7 dei revisori del codice; <= e = sulla stessa variabile nello stesso blocco non visti), CONV=... misura_q5_giro3.sh
+mx.v: ACCETTATO dal convertitore, differenze semi 7/11/23: 7510/7512/7496
+me.v: ACCETTATO dal convertitore, differenze semi 7/11/23: 7477/7575/7603
