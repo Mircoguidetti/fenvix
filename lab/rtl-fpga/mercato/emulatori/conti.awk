@@ -7,6 +7,7 @@ BEGIN {
   n[3]="Palladium (ACL)"; l[3]=0.02; h[3]=0.05
   n[4]="emulatore (Hogan 2013)"; l[4]=0.01; h[4]=0.05
   for (i=1;i<=4;i++) printf "%s: %.1f-%.1f M$\n", n[i], p*l[i]/1e6, p*h[i]/1e6
+  printf "emulatore (Rizzatti circa 2019): sotto %.1f M$\n", p*0.01/1e6
   print "# 2. Costo per ora del solo software/manutenzione (SemiAnalysis: 2-5 M$/anno per sistema, RIPORTATO)"
   oa = 8760
   split("2 3 5", m, " ")

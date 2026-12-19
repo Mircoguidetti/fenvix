@@ -3,6 +3,7 @@ ZeBu (ACL): 2.5-10.0 M$
 Veloce (ACL): 5.0-20.0 M$
 Palladium (ACL): 20.0-50.0 M$
 emulatore (Hogan 2013): 10.0-50.0 M$
+emulatore (Rizzatti circa 2019): sotto 10.0 M$
 # 2. Costo per ora del solo software/manutenzione (SemiAnalysis: 2-5 M$/anno per sistema, RIPORTATO)
 2 M$/anno / 8760 h = 228 $/h (acceso 24 h su 24)
 3 M$/anno / 8760 h = 342 $/h (acceso 24 h su 24)

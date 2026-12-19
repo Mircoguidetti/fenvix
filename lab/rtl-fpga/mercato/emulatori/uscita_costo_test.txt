@@ -1,0 +1,4 @@
+solo f2: emulatore/noi per test, solo software = 0.29-1.67
+solo f2: emulatore/noi per test, software+hardware = 0.34-5.00
+f2 + prezzo medio 23: emulatore/noi per test, solo software = 0.12-0.68
+f2 + prezzo medio 23: emulatore/noi per test, software+hardware = 0.14-2.04
