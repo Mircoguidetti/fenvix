@@ -28,7 +28,6 @@ grep -q __CARICO__ $UD && { echo "FALLITO: segnaposto rimasto"; exit 1; }
 # 2. lo user-data gira con il Vivado finto
 touch $T/console.txt
 FNX_CON=$T/console.txt FNX_DIR=$T/fnx FNX_SETTINGS=$T/settings64.sh PATH=$T/bin:$PATH bash $UD
-ferma_freno
 cat $T/console.txt | cut -c1-160
 cat $T/stub.log
 # 3. controlli
@@ -36,6 +35,9 @@ ok=1; for r in 'FNX|INIZIO' 'FNX|sha256|rf_2w4r_diviso.v|' 'FNX|vivado_settings|
   'corsa_uscita|involucro_m8|codice=0' "Got license for feature 'Synthesis'" 'totali_tempi|involucro_diviso|WNS=-0.100|WHS=0.030|WPWS=-0.031' \
   'util|involucro_diviso|| CLB LUTs' 'impulso|involucro_m8|Min Period' 'FNX|FINE'; do
   grep -qF "$r" $T/console.txt || { echo "MANCA: $r"; ok=0; }; done
+# il secondo freno del caso 1 è vivo e dorme esattamente 6000 s (100 min)
+pgrep -f "^bash -c sleep 6000; poweroff -f$" >/dev/null || { echo "MANCA: secondo freno a 6000 s"; ok=0; }
+ferma_freno
 grep -q 'FNX|uscita|' $T/console.txt && { echo "ERRATO: righe FNX|uscita con codice=0"; ok=0; }
 grep -q 'STUB shutdown -h +100' $T/stub.log || { echo "MANCA: tetto 100"; ok=0; }
 grep -q 'STUB shutdown -c' $T/stub.log && { echo "ERRATO: il tetto viene annullato"; ok=0; }

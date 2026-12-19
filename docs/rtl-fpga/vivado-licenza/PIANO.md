@@ -87,7 +87,7 @@ m7i.4xlarge 0,8064 $/h (RIPORTATO, listino del 14/12, `docs/rtl-fpga/PIANO.md` r
 
 - **Licenza rifiutata su m7i:** la stessa prova su una f2.6xlarge (serve quota F, oggi 0: richiesta in corso) o
   la catena di `FASE0-crediti-quota.md` §3.2; prima si cerca nel log quale licenza Vivado ha cercato e dove.
-- **User-data non partito:** `lancia.sh` termina entro 15 min (costo al più 15 min = 0,23 € STIMATO); si legge la
+- **User-data non partito:** `lancia.sh` termina entro 15 min (costo al più 15 min = 0,24 € STIMATO, `costo.py` con 15 min); si legge la
   console salvata e si corregge lo script.
 - **Vivado non trovato o in errore:** la macchina scrive `vivado_settings|NON_TROVATO` o le ultime righe dell'uscita di
   Vivado (`FNX|uscita|`), poi `FINE`; `raccogli.sh` la termina. Costo: fino a quando si lancia `raccogli.sh`, al più

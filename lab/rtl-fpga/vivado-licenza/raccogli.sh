@@ -40,6 +40,7 @@ for ID in $IDS; do
     echo "== NON ANCORA FINITA: rilancia raccogli.sh fra 10 min. Righe arrivate finora:"
     grep -a 'FNX|' $W/console-$ID.txt 2>/dev/null | sed 's/^.*FNX|/FNX|/' | cut -c1-300 | tail -20; continue
   fi
+  if [ "$S" = sconosciuto ]; then echo "== STATO NON LETTO (errore di AWS): non tocco niente, rilancia raccogli.sh fra qualche minuto"; continue; fi
   aws ec2 describe-instances --instance-ids $ID --query 'Reservations[0].Instances[0].[InstanceType,LaunchTime]' --output text
   if [ "$S" != terminated ]; then
     echo "== termino $ID"; aws ec2 terminate-instances --instance-ids $ID --query 'TerminatingInstances[0].CurrentState.Name' --output text
