@@ -85,6 +85,15 @@ CASI = {
                                                       "always @(posedge clk) m[k] <= a ^ (k += 1'b1); "
                                                       "always @(posedge clk2) s <= {6'b0, m}; assign y = s;",
                                                       ["clk=2", "clk2=6@1"], "usato come espressione"),
+    # giro 6: assegnamento usato come espressione fuori dai blocchi con fronte; funzione che scrive una variabile del
+    # modulo
+    "assegnamento usato come espressione in always @*, due clock": (
+        "reg [7:0] t, w, s; always @* begin t = x; w = t + (t += 8'd1); end always @(posedge clk) s <= w; "
+        "reg [7:0] u; always @(posedge clk2) u <= s; assign y = u;", ["clk=2", "clk2=6@1"], "usato come espressione"),
+    "funzione che scrive una variabile del modulo, due clock": (
+        "reg [1:0] k = 2'd0; reg [3:0] m = 4'd0; reg [7:0] s; function bit g(input b); k = k + 2'd1; g = b; "
+        "endfunction always @(posedge clk) m[k] <= g(a); always @(posedge clk2) s <= {4'd0, m}; assign y = s;",
+        ["clk=2", "clk2=6@1"], "una variabile non sua"),
     "k++ su un registro di 2 bit, accettato": ("reg [1:0] k = 2'b0; reg [7:0] r; always @(posedge clk) begin k++; "
                                                 "r <= x ^ {6'b0, k}; end assign y = r;", ["clk=2"], None),
     "65535 tick attivi, al limite": ("reg [7:0] r, s; always @(posedge clk) r <= x; always @(posedge clk2) s <= r; "

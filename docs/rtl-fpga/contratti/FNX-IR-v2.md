@@ -93,8 +93,9 @@ blocco `always`, con clock diversi o uguali (circt-verilog la divide in più reg
 blocchi che circt-verilog lascia come processo (`llhd.process`, per esempio registri con e senza reset nello stesso
 `always`) o traduce usando il clock come segnale (variabile temporanea scritta con `=` in un blocco con reset
 asincrono). Dal convertitore v0 (Q5, valgono anche per la v1 a più clock): `++` o `--` su un valore di 1 bit
-(circt-verilog 1.165 toglie la scrittura); un assegnamento usato come espressione in un blocco con fronte
-(`a ^ (k += 1)`, `k++` dentro un'espressione).
+(circt-verilog 1.165 toglie la scrittura); un assegnamento usato come espressione in qualsiasi parte del design
+(`a ^ (k += 1)`, `k++` dentro un'espressione, anche in `always @*` e nelle funzioni); una funzione o task che scrive
+una variabile non sua (del modulo o con un nome gerarchico).
 
 Limite non fermato (revisore esterno del codice, giro 5; c'era già nella v0): un registro senza valore iniziale, con
 reset asincrono, che dopo il reset tiene sempre lo stesso valore (`if (r) q <= 110; else q <= q;`) circt-verilog lo

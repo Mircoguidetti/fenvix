@@ -265,6 +265,7 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
     sbagliate += scritture_fuori_misura(scritture_parziali, per_indirizzo)
     sbagliate += bloccanti_letti_da_altri_blocchi(sempre, per_indirizzo, albero)
     sbagliate += incrementi_di_un_bit(albero, posizioni_incrementi, per_indirizzo)
+    sbagliate += scritture_dentro_espressioni(albero)
     return trovati, zeri_su_segno + sbagliate
 
 
@@ -416,14 +417,6 @@ def bloccanti_letti_da_altri_blocchi(sempre, per_indirizzo, albero=None):
                                         f"con fronte ({x.get('loc', '?')}): l'ordine delle scritture non è "
                                         f"tradotto come in Verilator (Q5)")
                             break
-            # un assegnamento usato come espressione (EXPRSTMT: `a ^ (k += 1)`, `mm[k] <= (k++ == 1)`, `if (k++)`)
-            # si ferma sempre: circt-verilog 1.165 usa l'indice di prima, Verilator quello dopo (revisione gstack
-            # del codice N5, giro 5: `mm[k] <= a ^ (k += 1'b1)` 4.938 differenze su 10.000 cicli)
-            for x in _nodi(parte):
-                if x.get("type") == "EXPRSTMT":
-                    trovate.add(f"assegnamento usato come espressione (per esempio `a ^ (k += 1)` o `k++` dentro "
-                                f"un'espressione) in un blocco con fronte ({x.get('loc', '?')}): l'ordine delle "
-                                f"scritture non è tradotto come in Verilator (Q5)")
             for y in _nodi(parte):
                 if y.get("type") in ("VARREF", "VARXREF") and y.get("access") in ("WR", "RW") \
                         and id(y) not in nonbloccanti and y.get("varp") not in locali:
@@ -443,6 +436,33 @@ def bloccanti_letti_da_altri_blocchi(sempre, per_indirizzo, albero=None):
                     trovate.add(f"variabile {nome} scritta con '=' in un blocco con fronte ({b.get('loc', '?')}) "
                                 f"e nominata nella funzione o task {f.get('name', '?')} ({f.get('loc', '?')}), "
                                 f"chiamata anche fuori da quel blocco (Q5)")
+    return sorted(trovate)
+
+
+def scritture_dentro_espressioni(albero):
+    """Q5-quater (revisori del codice N5, giri 5 e 6, MISURATO): una scrittura fatta mentre si calcola
+    un'espressione circt-verilog 1.165 la mette in un ordine diverso da Verilator. Si fermano, in qualsiasi parte del
+    design (blocchi con fronte, `always @*`, `always_comb`, funzioni usate da un `assign`):
+    - ogni assegnamento usato come espressione (EXPRSTMT: `a ^ (k += 1)`, `k++` dentro un'espressione): giro 5
+      `mm[k] <= a ^ (k += 1'b1)` 4.938 differenze su 10.000 cicli; giro 6 `always @* w = t + (t += 1)` 10.000;
+    - ogni funzione o task che scrive una variabile che non ha dichiarato dentro di sé (variabile del modulo o
+      riferimento gerarchico): giro 6, `mm[k] <= g(a)` con `k = k + 1` dentro `g`, 4.994 differenze su 10.000."""
+    trovate = set()
+    for x in _nodi(albero):
+        t = x.get("type")
+        if t == "EXPRSTMT":
+            trovate.add(f"assegnamento usato come espressione (per esempio `a ^ (k += 1)` o `k++` dentro "
+                        f"un'espressione) ({x.get('loc', '?')}): l'ordine delle scritture non è tradotto come in "
+                        f"Verilator (Q5)")
+        elif t in ("FUNC", "TASK"):
+            mie = {y.get("addr") for y in _nodi(x) if y.get("type") == "VAR"}
+            for y in _nodi(x):
+                if y.get("type") in ("VARREF", "VARXREF") and y.get("access") in ("WR", "RW") and \
+                        (y.get("type") == "VARXREF" or y.get("varp") not in mie):
+                    trovate.add(f"funzione o task {x.get('name', '?')} ({x.get('loc', '?')}) che scrive "
+                                f"{y.get('name', '?')}, una variabile non sua: l'ordine fra la scrittura e le "
+                                f"letture dell'istruzione che la chiama non è tradotto come in Verilator (Q5)")
+                    break
     return sorted(trovate)
 
 
