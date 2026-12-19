@@ -12,12 +12,17 @@
 //   NCOP = 32 -> una copia per porta (replica piena, nessun vincolo; solo con S = 8).
 //   Indirizzo di una copia = OR degli indirizzi delle porte del suo gruppo che leggono un registro in quel banco,
 //   solo dei campi che per quel codice sono registri (maschera da isa.csv).
-// Tempi (Lf >= 2): istruzione al ciclo t (ingressi registrati dalla memoria di programma, fuori di qui); lettura dei
-//   banchi senza clock (LUTRAM) e inoltro nel ciclo t, operandi in registro alla fine di t; ALU al ciclo t+1;
-//   Lf-2 registri dopo l'ALU; scrittura nel banco alla fine del ciclo t+Lf. Chi legge al ciclo t+Lf prende il valore
-//   dall'inoltro (registro del risultato del posto che scrive quel banco); da t+Lf+1 dal banco. Un arrivo scritto
-//   alla fine del ciclo X si legge dal banco dal ciclo X+1 (ISA §4). Host: con host_we scrive in tutte le copie del
-//   banco al posto della porta normale (fra due Vcycle).
+// Tempi: istruzione al ciclo t (ingressi registrati dalla memoria di programma, fuori di qui); scrittura nel banco
+//   alla fine del ciclo t+Lf; un SEND/XSEND esce alla fine del ciclo t+Lf come una scrittura (ISA §4, calendario:
+//   arrivo a t + Lf + h), con C = 0. Un arrivo scritto alla fine del ciclo X si legge dal banco dal ciclo X+1, senza
+//   inoltro. Host: con host_we scrive in tutte le copie del banco al posto della porta normale (fra due Vcycle).
+//   Lf 2 (e 3): OR degli indirizzi, lettura dei banchi senza clock (LUTRAM), scelta del banco e inoltro nel ciclo t,
+//     operandi in registro alla fine di t; ALU al ciclo t+1; Lf-2 registri dopo l'ALU. Chi legge al ciclo t+Lf
+//     prende il valore dall'inoltro (ultimo stadio del posto che scrive quel banco); da t+Lf+1 dal banco.
+//   Lf 4 (piano, passo 2: uno stadio in più prima e uno dopo l'ALU): OR degli indirizzi e lettura della LUTRAM nel
+//     ciclo t, uscite dei banchi in registro; scelta del banco e inoltro al ciclo t+1; ALU al ciclo t+2; 2 registri
+//     dopo l'ALU. Chi legge al ciclo e un valore scritto da un'istruzione del ciclo e-Lf (scritto alla fine di e, dopo
+//     la lettura della LUTRAM) lo prende al ciclo e+1 dal registro delle scritture (wv/wa/wd).
 module corsia #(parameter S = 8, A = 8, NCOP = 4, LF = 2) (
   input clk,
   input [S-1:0] v,                      // posto s emette
@@ -32,6 +37,8 @@ module corsia #(parameter S = 8, A = 8, NCOP = 4, LF = 2) (
 );
   localparam NB = 16, PB = 8;           // banchi; primo banco dei posti
   localparam NP = S * 4;                // porte di lettura
+  localparam PRE = (LF >= 4) ? 1 : 0;   // stadio in più prima dell'ALU
+  localparam K = LF - 1 - PRE;          // stadi dopo l'ALU; l'ultimo (K) scrive nel banco
   // ---------------- maschera dei campi registro e "scrive rd" per codice (isa.csv)
   function [3:0] maschera(input [4:0] o);
     case (o)
@@ -64,30 +71,34 @@ module corsia #(parameter S = 8, A = 8, NCOP = 4, LF = 2) (
   wire        bw  [0:NB-1];
   wire [7:0]  bwa [0:NB-1];
   wire [16:0] bwd [0:NB-1];
-  reg  [S-1:0]   pv  [0:LF-1];          // pipeline: valido e scrive, indirizzo, risultato (stadio 1 .. LF-1)
-  reg  [S*12-1:0] prd [0:LF-1];
-  reg  [S*17-1:0] pr  [0:LF-1];
+  reg  [S-1:0]   pv  [1:K];            // pipeline dopo l'ALU: valido e scrive, indirizzo, risultato (stadi 1 .. K)
+  reg  [S*12-1:0] prd [1:K];
+  reg  [S*17-1:0] pr  [1:K];
+  reg  [S-1:0]   ps  [1:K];             // SEND / XSEND e destinazione, stessi stadi
+  reg  [S*12-1:0] pds [1:K];
   generate for (b = 0; b < NB; b = b + 1) begin : gw
     if (b < A) begin : arr
       assign bw[b]  = host_we ? (host_a[11:8] == b) : av[b];
       assign bwa[b] = host_we ? host_a[7:0] : aa[b*8 +: 8];
       assign bwd[b] = host_we ? host_d : ad[b*17 +: 17];
     end else if (b >= PB && b < PB + S) begin : pos
-      assign bw[b]  = host_we ? (host_a[11:8] == b) : pv[LF-1][b-PB];
-      assign bwa[b] = host_we ? host_a[7:0] : prd[LF-1][(b-PB)*12 +: 8];
-      assign bwd[b] = host_we ? host_d : pr[LF-1][(b-PB)*17 +: 17];
+      assign bw[b]  = host_we ? (host_a[11:8] == b) : pv[K][b-PB];
+      assign bwa[b] = host_we ? host_a[7:0] : prd[K][(b-PB)*12 +: 8];
+      assign bwd[b] = host_we ? host_d : pr[K][(b-PB)*17 +: 17];
     end else begin : vuoto
       assign bw[b] = 1'b0; assign bwa[b] = 8'd0; assign bwd[b] = 17'd0;
     end
   end endgenerate
   // ---------------- banchi: NCOP copie, lettura senza clock
-  wire [16:0] q [0:NB-1][0:NCOP-1];
+  wire [16:0] q [0:NB-1][0:NCOP-1];     // uscita della copia nel ciclo della lettura
+  wire [16:0] qr [0:NB-1][0:NCOP-1];    // la stessa al ciclo dopo (solo con PRE)
   generate for (b = 0; b < NB; b = b + 1) begin : gb
     if (b >= A && !(b >= PB && b < PB + S)) begin : nessuno      // banco senza scrittore: non c'è
       for (c = 0; c < NCOP; c = c + 1) begin : gz
-        assign q[b][c] = 17'd0;
+        assign q[b][c] = 17'd0; assign qr[b][c] = 17'd0;
       end
-    end else for (c = 0; c < NCOP; c = c + 1) begin : gc
+    end else begin : scritto
+     for (c = 0; c < NCOP; c = c + 1) begin : gc
       reg [7:0] ind;
       integer p;
       always @* begin
@@ -98,30 +109,55 @@ module corsia #(parameter S = 8, A = 8, NCOP = 4, LF = 2) (
       (* ram_style = "distributed" *) reg [16:0] mem [0:255];
       always @(posedge clk) if (bw[b]) mem[bwa[b]] <= bwd[b];
       assign q[b][c] = mem[ind];
+      if (PRE) begin : rq
+        reg [16:0] r;
+        always @(posedge clk) r <= mem[ind];
+        assign qr[b][c] = r;
+      end else begin : nq
+        assign qr[b][c] = 17'd0;
+      end
+     end
     end
   end endgenerate
   // ---------------- operandi: banco dell'indirizzo, inoltro dal posto che scrive quel banco
   reg [16:0] opnd [0:NP-1];
+  reg [11:0] par [0:NP-1];              // indirizzo della porta al ciclo dopo (solo con PRE)
   integer p2;
   always @(posedge clk)
     for (p2 = 0; p2 < NP; p2 = p2 + 1) begin : op_reg
       reg [3:0] bb; reg [16:0] x; integer w;
-      bb = pa[p2][11:8];
-      x = q[bb][gruppo(p2)];
-      for (w = 0; w < S; w = w + 1)            // indici costanti: niente moltiplicatori per gli indici
-        if (bb == PB + w && pv[LF-1][w] && prd[LF-1][w*12 +: 12] == pa[p2]) x = pr[LF-1][w*17 +: 17];
+      if (PRE) begin                           // ciclo t+1: banco e inoltro dal registro delle scritture
+        bb = par[p2][11:8];
+        x = qr[bb][gruppo(p2)];
+        for (w = 0; w < S; w = w + 1)          // indici costanti: niente moltiplicatori per gli indici
+          if (bb == PB + w && wv[w] && wa[w*12 +: 12] == par[p2]) x = wd[w*17 +: 17];
+      end else begin                           // ciclo t: banco e inoltro dall'ultimo stadio
+        bb = pa[p2][11:8];
+        x = q[bb][gruppo(p2)];
+        for (w = 0; w < S; w = w + 1)
+          if (bb == PB + w && pv[K][w] && prd[K][w*12 +: 12] == pa[p2]) x = pr[K][w*17 +: 17];
+      end
       opnd[p2] <= x;
+      par[p2] <= pa[p2];
     end
-  // ---------------- ALU (ciclo t+1)
+  // ---------------- ALU (ciclo t+1, con PRE t+2)
   reg [4:0]  op1 [0:S-1]; reg [11:0] rd1 [0:S-1]; reg [11:0] b1 [0:S-1]; reg [11:0] c1 [0:S-1];
   reg [4:0]  f1 [0:S-1]; reg v1 [0:S-1]; reg [11:0] a1 [0:S-1];
+  reg [4:0]  op0 [0:S-1]; reg [11:0] rd0 [0:S-1]; reg [11:0] b0 [0:S-1]; reg [11:0] c0 [0:S-1];   // solo con PRE
+  reg [4:0]  f0 [0:S-1]; reg v0 [0:S-1]; reg [11:0] a0 [0:S-1];
   reg [15:0] tab [0:31];
   always @(posedge clk) if (lut_we) tab[lut_a] <= lut_d;
   integer i;
   always @(posedge clk)
     for (i = 0; i < S; i = i + 1) begin
-      op1[i] <= op[i*5 +: 5]; rd1[i] <= rd[i*12 +: 12]; a1[i] <= fa[i*12 +: 12]; b1[i] <= fb[i*12 +: 12];
-      c1[i] <= fc[i*12 +: 12]; f1[i] <= ff[i*5 +: 5]; v1[i] <= v[i];
+      op0[i] <= op[i*5 +: 5]; rd0[i] <= rd[i*12 +: 12]; a0[i] <= fa[i*12 +: 12]; b0[i] <= fb[i*12 +: 12];
+      c0[i] <= fc[i*12 +: 12]; f0[i] <= ff[i*5 +: 5]; v0[i] <= v[i];
+      if (PRE) begin
+        op1[i] <= op0[i]; rd1[i] <= rd0[i]; a1[i] <= a0[i]; b1[i] <= b0[i]; c1[i] <= c0[i]; f1[i] <= f0[i]; v1[i] <= v0[i];
+      end else begin
+        op1[i] <= op[i*5 +: 5]; rd1[i] <= rd[i*12 +: 12]; a1[i] <= fa[i*12 +: 12]; b1[i] <= fb[i*12 +: 12];
+        c1[i] <= fc[i*12 +: 12]; f1[i] <= ff[i*5 +: 5]; v1[i] <= v[i];
+      end
     end
   reg [16:0] res [0:S-1];
   always @* begin : alu
@@ -157,20 +193,21 @@ module corsia #(parameter S = 8, A = 8, NCOP = 4, LF = 2) (
       res[j] = z;
     end
   end
-  // ---------------- dopo l'ALU: LF-1 stadi; l'ultimo scrive nel banco e fa l'inoltro
+  // ---------------- dopo l'ALU: K stadi; l'ultimo scrive nel banco, fa l'inoltro e manda i SEND
   integer g, e;
   always @(posedge clk) begin
     for (g = 0; g < S; g = g + 1) begin
       pv[1][g] <= v1[g] && scrive(op1[g]);
       prd[1][g*12 +: 12] <= rd1[g];
       pr[1][g*17 +: 17] <= res[g];
-      sv[g] <= v1[g] && (op1[g] == 5'd23 || op1[g] == 5'd24);
-      sd[g*17 +: 17] <= res[g];
-      sdst[g*12 +: 12] <= b1[g];
+      ps[1][g] <= v1[g] && (op1[g] == 5'd23 || op1[g] == 5'd24);
+      pds[1][g*12 +: 12] <= b1[g];
     end
-    for (e = 2; e < LF; e = e + 1) begin
-      pv[e] <= pv[e-1]; prd[e] <= prd[e-1]; pr[e] <= pr[e-1];
+    for (e = 2; e <= K; e = e + 1) begin
+      pv[e] <= pv[e-1]; prd[e] <= prd[e-1]; pr[e] <= pr[e-1]; ps[e] <= ps[e-1]; pds[e] <= pds[e-1];
     end
-    wv <= pv[LF-1]; wa <= prd[LF-1]; wd <= pr[LF-1];
+    wv <= pv[K]; wa <= prd[K]; wd <= pr[K];
+    sv <= ps[K]; sdst <= pds[K];
+    for (g = 0; g < S; g = g + 1) sd[g*17 +: 17] <= {1'b0, pr[K][g*17 +: 16]};   // all'arrivo C = 0 (ISA §4)
   end
 endmodule

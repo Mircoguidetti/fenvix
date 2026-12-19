@@ -1,5 +1,5 @@
 corsa m1_k16_Lf2_s2, seme 1, guasto: registri riusati 6 cicli prima: VCPL 160, 1232 istruzioni della corsia, 176 cicli dell'host prima del Vcycle
-letture confrontate 2774: diverse 1627
+letture confrontate 2774: diverse 1581
 uscite (scritture e SEND) confrontate 1232: posti con uscite diverse 8
   ciclo 3 porta 9 (posto più lontano, valore 197): atteso 104433, letto 53655
   ciclo 5 porta 5 (posto più lontano, valore 1276): atteso 24471, letto 64511
