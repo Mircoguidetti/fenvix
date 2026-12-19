@@ -43,3 +43,20 @@ Rilievi (prove controllate da me) e correzioni:
   24/02/2023; ZeBu Cloud "consumption-based", senza unità; intervallo S_c senza ESSENT e Snyder, scritto; hardware ZeBu
   con software Palladium, scritto; Metrics RIPORTATO anche in `conti.py`/`.awk`; "l'emulatore pieno è solo uno dei
   motivi" corretto; la nostra compilazione "ordine di grandezza", non misura diretta.
+
+## Giro 3 (19/12/2026, revisore nuovo)
+
+Esito: **NON PULITO** (0 CRITICO, 1 ALTO, 1 MEDIO, 1 BASSO). Conti, file del repo e fonti web rifatti e riletti
+(uguali); nessuna fonte con tempi di attesa per l'emulatore. Skill gstack dello stesso giro (`05-…`, `06-…`): NON
+PULITO, 0 CRITICO, 1 ALTO, 1 MEDIO, 1 BASSO, stesso problema visto da due lati (specialisti da una sola istanza).
+
+Rilievi (prove controllate da me: frasi DVCon "two separate hierarchies", "5X", "around 10%" e scheda Palladium Z1
+"2304 simultaneous users", "4MG job-size granularity", rilette con WebFetch) e correzioni:
+- ALTO (tutti e due): `banco_uvm.py` usava "meno di 10 volte" come tetto fisso e l'ora del sistema intero per un test;
+  il tetto è 1 diviso il peso del banco sulla CPU, e con N lavori insieme il costo per test si divide per N. Tolti
+  `banco_uvm.py/.awk` e le uscite (git li tiene nella storia); §1 punto 2 ora dice che il costo per test contro
+  l'emulatore non è deciso e non è un argomento di vendita; §1 punto 4: S_c decide due cose, non tre; §2 riga nuova
+  sui lavori in parallelo; §4 riga Amdahl riscritta con il tetto giusto.
+- MEDIO (rev.) / M1 (gstack): "almeno" senza riserva sulla condivisione: superato dalla stessa correzione.
+- BASSO: compilazione dell'emulatore "ore" ora come in `ANALISI.md` (aperta sui blocchi); data di Rizzatti 2023 anche
+  in §3.1, `conti.py`, `conti.awk` e uscite.

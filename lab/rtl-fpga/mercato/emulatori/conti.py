@@ -9,8 +9,8 @@ porte = 1_000_000_000
 for nome, lo, hi in [("ZeBu (ACL)", 0.0025, 0.01), ("Veloce (ACL)", 0.005, 0.02),
                      ("Palladium (ACL)", 0.02, 0.05), ("emulatore (Hogan 2013)", 0.01, 0.05)]:
     print(f"{nome}: {porte*lo/1e6:.1f}-{porte*hi/1e6:.1f} M$")
-# Rizzatti, GSA circa 2019: "below one penny per gate" (RIPORTATO)
-print(f"emulatore (Rizzatti circa 2019): sotto {porte*0.01/1e6:.1f} M$")
+# Rizzatti, GSA, pubblicato il 24/02/2023: "below one penny per gate" (RIPORTATO)
+print(f"emulatore (Rizzatti, GSA 2023): sotto {porte*0.01/1e6:.1f} M$")
 
 print("# 2. Costo per ora del solo software/manutenzione (SemiAnalysis: 2-5 M$/anno per sistema, RIPORTATO)")
 ore_anno = 365 * 24

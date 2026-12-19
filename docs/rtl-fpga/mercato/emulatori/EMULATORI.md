@@ -26,7 +26,7 @@ testo esatto, e il revisore esterno del giro 1 le ha rilette tutte con lo stesso
 (cadence.com, dvcon-proceedings.org) non si scaricano con curl da questa macchina: i due PDF non sono stati confrontati
 byte per byte.
 
-Conti: `lab/rtl-fpga/mercato/emulatori/conti.py`, `costo_test.py` e `banco_uvm.py`, rifatti nei rispettivi `.awk`;
+Conti: `lab/rtl-fpga/mercato/emulatori/conti.py` e `costo_test.py`, rifatti nei rispettivi `.awk`;
 uscite uguali (MISURATO, `diff` vuoto).
 
 ## 1. Risposta breve
@@ -58,16 +58,14 @@ conclusione "quindi il prodotto è molto vendibile" non segue da sola.
    - S_c (nostra velocità contro il simulatore a pagamento) nelle ipotesi di `../MERCATO.md` §6 va **da 0,76 a 11,5**
      (1,3-11,5 solo con G = 20,6; senza i valori di ESSENT e Snyder, che lo stesso §6 tratta a parte) e **non è
      misurato**; sotto 1 il cliente perde anche a prezzo 0;
-   - **contro l'emulatore il costo dipende dal banco** (STIMATO; ore del sistema intero per un test, quindi per chi fa
-     girare più lavori insieme l'emulatore costa meno di così):
-     - **banco riscritto per l'emulatore:** l'emulatore va 21,6-50,4 volte il nostro traguardo e per lo stesso test
-       costa 0,12-0,68 volte noi al prezzo medio con il solo software (`costo_test.py`); con l'hardware da comprare
-       0,14-2,04, segno non deciso. Con questi clienti non c'è gara: il banco riscritto dà 60-491 volte la simulazione
-       (§4);
-     - **stesso banco UVM, non riscritto:** l'emulatore va meno di 10 volte la simulazione (§4), quindi costa almeno
-       1,43-3,57 volte noi per test a S_c = 2,43 ed è più caro di noi per ogni S_c sopra 0,68-1,70 (`banco_uvm.py`).
-       Quindi "costiamo meno dell'emulatore" si vende **solo a chi non ha riscritto il banco**, e solo se S_c è
-       misurato sopra quella soglia.
+   - **"costiamo meno dell'emulatore per test" non è un argomento che possiamo usare.** Con un test che occupa tutto
+     l'emulatore e il banco già portato sull'emulatore, lo stesso test costa sull'emulatore 0,12-0,68 volte noi al
+     prezzo medio con il solo software (`costo_test.py`, STIMATO; 0,14-2,04 se l'hardware va ancora pagato). Ma il
+     conto cambia in tutti e due i sensi per due cose che dal pubblico non si sanno: quanti lavori girano insieme
+     sull'emulatore (Palladium Z1 "up to 2304 simultaneous users", "4MG job-size granularity", DICHIARATO,
+     [scheda Cadence](https://newstaging.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/system-design-verification/palladium-z1-ds.pdf):
+     con N lavori il costo per test si divide per N) e quanto pesa il banco UVM, che resta sulla CPU e frena
+     l'emulatore (§4). Quindi il costo per test contro l'emulatore **non è deciso**, e non lo decide nemmeno S_c da solo.
 3. **Dove la tesi di Mirco apre davvero una porta: il tempo e il banco non riscritto.** Un test lungo di sottosistema che oggi
    aspetta il suo turno sull'emulatore, o la sua compilazione, o un banco UVM da riscrivere per l'acceleratore, e
    intanto gira per ore nel simulatore. Lì vendiamo "lo hai adesso, con lo stesso banco". È il "posto in mezzo" già
@@ -75,10 +73,10 @@ conclusione "quindi il prodotto è molto vendibile" non segue da sola.
 4. **Soluzione concreta (niente lavoro nuovo, è tutto nel piano):** "è vendibile?" si chiude con le misure che il piano
    ha già, non con una sola:
    - **per chi usa un simulatore a pagamento (gruppo C): S_c** sullo stesso banco (`../MERCATO.md` §7 punto 3, P3 in
-     `../../PIANO-v4.md` §9 voce 10, licenza con il sì di Mirco). Decide tre cose insieme: i test in cui qualcuno
+     `../../PIANO-v4.md` §9 voce 10, licenza con il sì di Mirco). Decide due cose insieme: i test in cui qualcuno
      aspetta (soglia 2,43 al prezzo medio di 23 $/h, 1,58 a prezzo 0, con w = 0,25,
-     `lab/rtl-fpga/mercato/calcoli/uscita_costo.txt`), il costo contro l'emulatore con lo stesso banco (sopra 0,68-1,70)
-     e una delle tre misure del posto in mezzo. Per questo la metterei prima. Per le **regressioni** del gruppo C serve
+     `lab/rtl-fpga/mercato/calcoli/uscita_costo.txt`) e una delle tre misure del posto in mezzo (la nostra velocità con
+     il banco del cliente). Per questo la metterei prima. Per le **regressioni** del gruppo C serve
      in più il prezzo della licenza per ora, che non è pubblico (`../../../../studi/prezzi/PREZZI.md` §2.2). Prima della
      licenza non c'è un modo gratuito di avere S_c: DSim gratis è finito il 1/9/2026 (RIPORTATO in `../MERCATO.md` §7);
    - **per il posto in mezzo (gruppo B): le tre misure di `../../aziende-ai/ANALISI.md` §1 punto 3** (nostra
@@ -99,8 +97,8 @@ conclusione "quindi il prodotto è molto vendibile" non segue da sola.
 | Costo per porta, pubblicato il 24/02/2023 (il testo parla dei budget "for 2020", forse scritto prima) | "below one 'penny per gate'" | RIPORTATO, [Lauro Rizzatti, GSA](https://www.gsaglobal.org/forums/budgeting-for-hardware-emulation-platforms/) |
 | Capacità per 1 miliardo di porte (sopra 1 miliardo l'emulazione cresce di più, Wilson 2024) | ZeBu 2,5-10 M$; Veloce 5-20 M$; Palladium 20-50 M$; Hogan 10-50 M$; Rizzatti sotto 10 M$: le fonti non sono d'accordo | STIMATO, `conti.py` punto 1 |
 | Un'ora di un sistema Palladium, solo software, acceso 24 ore su 24 | 228-571 $/h, cioè 14,4-36 volte una f2.48xlarge (15,84 $/h) | STIMATO, `conti.py` punto 2. Non è il costo di un test: più lavori girano insieme sulla stessa macchina (Arteris: "many configurations simultaneously emulating on the same hardware"), e per chi l'ha già comprato un test in più costa quasi zero |
-| Lo stesso test, emulatore diviso noi, **banco riscritto per l'emulatore** | 0,12-0,68 al nostro prezzo medio (f2 + 23 $/h); 0,29-1,67 con la sola f2; con l'hardware ammortizzato in 5-7 anni ("The 5-7 year depreciation schedule", SemiAnalysis, RIPORTATO) 0,14-2,04 e 0,34-5,0 | STIMATO, `costo_test.py`: costo orario diviso la velocità (emulatore 21,6-50,4 volte il nostro traguardo, `ANALISI.md`). Il caso basso unisce l'hardware ZeBu (2,5 M$) al software Palladium (2 M$/anno): mescola due prodotti |
-| Lo stesso test, emulatore diviso noi, **stesso banco UVM non riscritto** | almeno 0,45-1,12 a S_c 0,76; 1,43-3,57 a S_c 2,43; 6,74-16,84 a S_c 11,46 (prezzo medio); l'emulatore è più caro di noi per ogni S_c sopra 0,68-1,70 | STIMATO, `banco_uvm.py`: emulatore sotto 10 volte la simulazione con il banco non ridotto (Mentor, §4), noi S_c volte |
+| Lo stesso test, emulatore diviso noi, **un test che occupa tutto l'emulatore, banco già portato sull'emulatore** | 0,12-0,68 al nostro prezzo medio (f2 + 23 $/h); 0,29-1,67 con la sola f2; con l'hardware ammortizzato in 5-7 anni ("The 5-7 year depreciation schedule", SemiAnalysis, RIPORTATO) 0,14-2,04 e 0,34-5,0 | STIMATO, `costo_test.py`: costo orario diviso la velocità (emulatore 21,6-50,4 volte il nostro traguardo, `ANALISI.md`). Il caso basso unisce l'hardware ZeBu (2,5 M$) al software Palladium (2 M$/anno): mescola due prodotti |
+| Lo stesso test quando l'emulatore fa girare N lavori insieme | il costo per test si divide per N; N non è pubblico per nessuna azienda (Palladium Z1 arriva a 2.304 utenti, DICHIARATO, scheda Cadence) | quindi il costo per test contro l'emulatore non è deciso |
 
 "Un emulatore costa milioni" (C8 di `REVISIONE.md`, prima non verificato) ora ha una fonte: **vero**.
 
@@ -112,7 +110,7 @@ conclusione "quindi il prodotto è molto vendibile" non segue da sola.
 |---|---|---|
 | Cadence, [white paper sul cloud per la verifica](https://newstaging.cadence.com/content/dam/cadence-www/global/en_US/documents/solutions/cadence-cloud/cadence-cloud-verification-wp.pdf) (stampato "08/19", 2019) | Palladium Cloud: "Existing customers with on-premise emulation hardware use it when peak project needs exceed available emulation capacity, thereby avoiding project schedule delays." | DICHIARATO (venditore che vende il cloud) |
 | Rahman e altri, Università della Florida, [arXiv 2604.15073, 16/04/2026](https://arxiv.org/html/2604.15073v1), §6.1 | "emulator slots are often shared across multiple projects and teams", "so emulation must be scheduled and prioritized carefully", "emulator capacity is often reserved for tape-out–critical functional regressions" | RIPORTATO (articolo accademico, non dà numeri) |
-| Lauro Rizzatti, [GSA, circa 2019](https://www.gsaglobal.org/forums/budgeting-for-hardware-emulation-platforms/) | "multiple emulation jobs submitted simultaneously through a queuing process that prioritizes jobs for maximum utilization" | RIPORTATO (consulente che ha lavorato per i venditori) |
+| Lauro Rizzatti, [GSA, pubblicato il 24/02/2023](https://www.gsaglobal.org/forums/budgeting-for-hardware-emulation-platforms/) | "multiple emulation jobs submitted simultaneously through a queuing process that prioritizes jobs for maximum utilization" | RIPORTATO (consulente che ha lavorato per i venditori) |
 | Mentor, [Semiconductor Engineering, 10/11/2016](https://semiengineering.com/need-emulation-now-youve-got-it/) | prima l'emulatore era legato a un progetto e **stava spesso fermo**; la cura venduta è code, priorità e sospendi-riprendi (+20% di capacità "typically") | DICHIARATO (parafrasi dello strumento) |
 | [Semiconductor Engineering, 29/10/2020](https://semiengineering.com/is-hardware-assisted-verification-avoidable) | Alan Pippin (HPE): "You have to keep the emulator busy." "Unless you are constantly feeding jobs into the emulator, you're certainly not going to get good ROI." Khaled Labib (Arteris IP): "the box can be kept busy 24 x 7 running regressions"; "I can have many configurations simultaneously emulating on the same hardware" | RIPORTATO (clienti, non venditori) |
 | Synopsys, [26/08/2024](https://synopsys.com/blogs/chip-design/ai-chip-design-hot-chips-2024) | ZeBu Cloud "To meet increasing demand", 3 volte più capacità nel data center USA | DICHIARATO |
@@ -131,7 +129,8 @@ con altre (SemiEngineering 2016, 2020, 2024, blog Siemens del 12/01/2026, blog C
 Le fonti danno tre motivi, e nessuno di questi è "l'emulatore è pieno":
 
 1. **Il banco UVM e la compilazione.** Per andare veloce sull'emulatore il banco UVM va riscritto (§4, Mentor), e
-   l'emulatore va compilato a ogni modifica (ore, `ANALISI.md`). Un lavoro di simulazione nel cloud costava 2,40 $/h nel
+   l'emulatore va compilato a ogni modifica (ore sui chip interi secondo Samsung; sui blocchi le fonti si contraddicono e
+   resta aperto, `ANALISI.md` §1 punto 3). Un lavoro di simulazione nel cloud costava 2,40 $/h nel
    2018 (Metrics, RIPORTATO da un cliente, [deepchip ESNUG 580](https://www.deepchip.com/items/0580-02.html)). Per un
    test di blocco che cambia spesso, la simulazione parte subito (STIMATO). Chi ha già l'emulatore, però, ci mette
    anche regressioni di blocco per tenerlo pieno (§3.1).
@@ -156,7 +155,7 @@ non succeda: vuol dire che non è scritto da nessuna parte che ho letto.
 |---|---|---|
 | Ci sono code sugli emulatori | **Confermato in parte**: code e priorità sì, tempo di attesa non noto | §3.1 |
 | Synopsys vende ZeBu Cloud alle startup | **Confermato** | [webinar "Cloud-Scale Emulation for Startups"](https://www.synopsys.com/webinars/cloud-scale-emulation-for-startups.html) ("enables startups to access emulation on demand", DICHIARATO); NeuReality e SiMa.ai in `REVISIONE.md` §3.2; capacità ×3 nel 2024 |
-| L'UVM gira in simulazione perché l'accelerazione si ferma a circa 10-50× (Amdahl) | **Corretto: non è un tetto fisso.** | Mentor ha misurato 60-491× su 9 design con banco UVM riscritto per l'acceleratore (DICHIARATO, [articolo DVCon](https://dvcon-proceedings.org/wp-content/uploads/uvm-and-emulation-how-to-get-your-ultimate-testbench-acceleration-speed-up.pdf), anno non stampato, riferimenti fino al 2015). Il tetto sotto 10× vale solo se il banco **non** è riscritto: "Unless reduced, this overhead prevents overall testbench acceleration speed-up from reaching even a factor of 10." Per avere 60-491× il banco deve pesare al più lo 0,2-1,7% del tempo di simulazione di partenza (`conti.py` punto 4). Quindi il freno vero è **il lavoro per riscrivere il banco e l'accesso all'emulatore (coda, compilazione)**, non Amdahl in sé. Nota: una riga della tabella non torna (Face Recognition: ½ h / 6,58 s = 274×, la tabella dice 128×, `conti.py` punto 3); le altre 8 tornano entro il 2,7% |
+| L'UVM gira in simulazione perché l'accelerazione si ferma a circa 10-50× (Amdahl) | **Corretto: non è un tetto fisso.** | Mentor ha misurato 60-491× su 9 design con banco UVM riscritto per l'acceleratore (DICHIARATO, [articolo DVCon](https://dvcon-proceedings.org/wp-content/uploads/uvm-and-emulation-how-to-get-your-ultimate-testbench-acceleration-speed-up.pdf), anno non stampato, riferimenti fino al 2015). Il metodo divide sempre il banco in due parti ("demands two separate hierarchies"), e il tetto è 1 diviso il peso della parte che resta sulla CPU: nell'esempio dell'articolo DPI, asserzioni e vincoli pesano circa il 10% e "Unless reduced, this overhead prevents overall testbench acceleration speed-up from reaching even a factor of 10"; con il banco al 20% "a 5X speed-up". Per avere 60-491× la parte sulla CPU deve pesare al più lo 0,2-1,7% del tempo di simulazione di partenza (`conti.py` punto 4). Quindi il freno vero è **il lavoro per riscrivere il banco e l'accesso all'emulatore (coda, compilazione)**, non Amdahl in sé. Nota: una riga della tabella non torna (Face Recognition: ½ h / 6,58 s = 274×, la tabella dice 128×, `conti.py` punto 3); le altre 8 tornano entro il 2,7% |
 | Il concorrente vero sono flotte VCS/Xcelium/Verilator in cloud | **Confermato come direzione** | Cadence (decine di migliaia di nodi), Metrics (migliaia di lavori); quanto pesa ciascuno non è pubblico |
 | Metrics acquisita da Altair nel 2023 | **Corretto: accordo firmato il 1/7/2024** | [comunicato Altair](https://news.siemens.com/en-us/altair-signs-agreement-to-acquire-metrics-design-automation-inc/) (oggi sul sito Siemens: Siemens ha comprato Altair per circa 10 miliardi $, [NAFEMS](https://www.nafems.org/about-us/media/news/industrynews1003/siemens-completes-10-billion-acquisition-of-altair-engineering/), data di chiusura non letta). Metrics vendeva simulazione SystemVerilog come servizio nel cloud, a consumo |
 | Precedenti FireSim e Parendi | **Confermati** (già nel repo) | `../../HANDOFF.md` §2-3, `../../CONCORRENTI-16-12.md`, `docs/memos/rtl-fpga-verifica-14-12.md` |
@@ -176,9 +175,8 @@ non succeda: vuol dire che non è scritto da nessuna parte che ho letto.
 ## 6. File
 
 - Questo documento; conti in `lab/rtl-fpga/mercato/emulatori/` (`conti.py` e `conti.awk` → `uscita.txt`,
-  `uscita_awk.txt`; `costo_test.py` e `costo_test.awk` → `uscita_costo_test.txt`, `uscita_costo_test_awk.txt`; `banco_uvm.py` e
-  `banco_uvm.awk` → `uscita_banco_uvm.txt`, `uscita_banco_uvm_awk.txt`). Per
+  `uscita_awk.txt`; `costo_test.py` e `costo_test.awk` → `uscita_costo_test.txt`, `uscita_costo_test_awk.txt`). Per
   rifarli: `cd lab/rtl-fpga/mercato/emulatori && python3 conti.py > /tmp/a && awk -f conti.awk > /tmp/b && diff /tmp/a /tmp/b`
-  (uguale con `costo_test` e `banco_uvm`).
+  (uguale con `costo_test`).
 - Revisioni: `gstack/` (skill gstack e revisore esterno).
 - Nessun file del motore, del compilatore, dell'interprete o della fase in corso è stato toccato.
