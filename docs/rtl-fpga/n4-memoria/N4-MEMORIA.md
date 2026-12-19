@@ -48,7 +48,7 @@ programma invece "parole" vuol dire istruzioni da 64 bit: una URAM ne tiene 4.09
    parametro `WithExtMemSize` del chip, `FnxRocket.scala` r. 47, già a 64 KiB nel 64 core) e lr10 sta nelle 2 URAM
    di oggi. Confermata per il programma dalla corsa A4 del 18/12 (a 64 e 128 KiB stesso ciclo di "Test passed", 451.524, e
    stesse impronte, `RISULTATI-A4-A2.md`); resta A3 (il chip a 64 KiB del nostro flusso). **Soluzione B, se A non regge:** un core con 4 URAM per quella memoria; vuol dire una nuova versione dell'ISA
-   (W oltre 32.768, `ISA.md` r. 38-40; il posto per un `#base` a 16 bit c'è in `LLD` e `LST`), 0,5-1 g in più con O8
+   (W oltre 32.768, `ISA.md` v1 r. 38-40, v2 r. 49-51; il posto per un `#base` a 16 bit c'è in `LLD` e `LST`), 0,5-1 g in più con O8
    (STIMATO). Piano C: memoria divisa fra due core nel compilatore (3-5 g, `CONTROLLO.md` N4).
 2. **O8: le URAM di dati sono quasi tutte vuote; se le memorie stanno solo in alcuni core, i core per FPGA passano da
    266 a 420 (+58%) e da 320 a 504 (+57%)**, e lì si fermano sul tetto dei BRAM (STIMATO, 4 BRAM per core). Lo
@@ -65,7 +65,7 @@ programma invece "parole" vuol dire istruzioni da 64 bit: una URAM ne tiene 4.09
    aperto da misurare prima di chiudere il core: quanto cresce il VCPL quando le letture delle memorie si concentrano
    in meno core (A1).
    **Attenzione (prova A2 del 18/12, `RISULTATI-A4-A2.md`):** le 4 BRAM per core ci sono con 1 scrittura nel banco dei
-   registri (messaggi come `SET`, come Manticore) o con il banco diviso. Con le 2 scritture di `ISA.md` §4 com'è e un
+   registri (messaggi come `SET`, come Manticore) o con il banco diviso. Con le 2 scritture di `ISA.md` v1 §4 e un
    clock solo, nelle forme provate il banco usa 8 BRAM e i core scendono a 210 / 252, con O8 o senza (sotto i 266 /
    320 di oggi). Senza cambiare l'ISA resta la variante a frequenza doppia (2 BRAM, STIMATO: 533 / 640 con "1 su 4",
    640 / 768 con "1 su 8"), con il core al più a 368 MHz sulla FPGA di F2 (318 MHz se il BRAM legge e scrive nello
@@ -144,7 +144,7 @@ nostro flusso). Nota per altri confronti con Parendi: nella sua corsa di lr10 96
   bisogna contare anche le sue operazioni e memorie (A3), oltre ai cicli della corsa A4. La memoria più grande diventa
   32.768 parole e sta nelle 2 URAM di oggi.
 - **B, se A4 mostra che serve la memoria intera (STIMATO 0,5-1 g in più con O8):** un core con 4 URAM per quella sola
-  memoria. Passare W ≤ 32.768 è una nuova versione dell'ISA (`ISA.md` r. 38-40): `#base` a 16 bit (in `LLD` i bit
+  memoria. Passare W ≤ 32.768 è una nuova versione dell'ISA (`ISA.md` v1 r. 38-40, v2 r. 49-51): `#base` a 16 bit (in `LLD` i bit
   36-15 sono liberi, in `LST` i bit 58-48, `isa.csv`; un campo in due pezzi è già previsto, `ISA.md` §7), W per core nel
   file del programma, e nel compilatore una memoria fino a 4 URAM in quel core. Con O8 il W per core c'è già.
 - **C:** memoria divisa fra due core nel compilatore (3-5 g, `CONTROLLO.md` N4).

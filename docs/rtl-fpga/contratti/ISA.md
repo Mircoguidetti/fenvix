@@ -30,8 +30,8 @@ Cambi dalla versione 1: §9 in fondo (v2 del 19/12: banco dei registri diviso).
 - MISURATO per la versione 2 (19/12, `n4-memoria/BANCO-DIVISO.md`): nei programmi della fase 2 (64 core a k 256 e
   Gemmini 16×16 a k 80) al più 1.187 valori della pipeline e 133 della rete vivi insieme in un core; con Rn = 1.024
   (metà) 3 core di Gemmini su 80 hanno più valori vivi della pipeline che registri. Che con Rn = 256 tutti i core
-  stiano è STIMATO dai valori vivi, e lo hanno confermato i revisori del 19/12 con un'allocazione vera (riallocazione
-  e modello di riferimento: stesse uscite). Banco con Rn = 256: 4 RAMB36 e la parte della rete in LUTRAM (Yosys 0.72,
+  stiano è STIMATO dai valori vivi; lo hanno confermato i revisori del 19/12 con un'allocazione vera
+  (RIPORTATO dai loro rapporti in `n4-memoria/gstack/`: riallocazione e modello di riferimento, stesse uscite). Banco con Rn = 256: 4 RAMB36 e la parte della rete in LUTRAM (Yosys 0.72,
   UltraScale+).
 - NON verificato: che questo core stia nella VU47P alle frequenze del piano (lo misura la fase 3).
 
@@ -139,7 +139,7 @@ Differenze da Manticore, e perché:
   stesso registro non possono essere in volo insieme (§2).
 - (v2) Un `SEND` scrive solo nella parte della rete del core di arrivo: `#rd` ≥ R − Rn (§1, §2 punto 5). Le due porte
   di scrittura vanno così in due memorie diverse, ognuna con una sola scrittura per ciclo: il banco usa 4 BRAM per core
-  (con 2 scritture nello stesso banco e un clock solo ne servirebbero 8, `n4-memoria/RISULTATI-A4-A2.md`).
+  (con 2 scritture nello stesso banco e un clock solo, nelle forme provate, ne servirebbero 8, `n4-memoria/RISULTATI-A4-A2.md`).
 - Differenza da Manticore: lì ogni messaggio arrivato diventa un'istruzione `SET` scritta nella memoria di programma
   (RIPORTATO, arXiv 2301.09413, app. A.2), quindi il banco ha una sola porta di scrittura; qui il messaggio scrive
   direttamente nella parte della rete, senza istruzioni in più. Il numero di cicli per salto (1) e il modo di entrare
@@ -210,10 +210,13 @@ Due file con lo stesso nome:
 sono divisi in due parti. I registri 0 ... R − Rn − 1 li scrive solo la pipeline, i registri R − Rn ... R − 1 solo la
 rete (`SEND`) (§1, §2 punto 5, §4, §8). Rn = 256 è *deciso da Claude, da rivedere*: Mirco aveva
 scelto le due metà, ma a metà 3 core di Gemmini non stanno, e la rete usa al più 133 registri (`BANCO-DIVISO.md`). Così il banco dei registri ha una sola porta di scrittura per parte e
-usa 4 BRAM per core invece di 8 (con un clock solo) (prova A2, `n4-memoria/RISULTATI-A4-A2.md`; misura di Rn in
+usa 4 BRAM per core invece di 8 (con un clock solo, nelle forme provate) (prova A2, `n4-memoria/RISULTATI-A4-A2.md`; misura di Rn in
 `n4-memoria/BANCO-DIVISO.md`). Il cambio l'ha fatto il thread N4 (non il padrone) con il sì di Mirco del 19/12.
 **Non ancora alla versione 2:** il compilatore, il modello di riferimento e il modello C++ della fase 2 (scrivono
 `isa` = 1 e non controllano la regola nuova; il compilatore di oggi la viola in quasi tutti i core): aggiornarli è un
 lavoro a parte.
+Numero di versione: `PIANO-v4.md` e `controllo-piano/CONTROLLO.md` (decisione D4) chiamavano "ISA v2" / `isa` = 2 lo
+scambio sovrapposto, previsto ma non ancora scritto qui; ora `isa` = 2 è il banco diviso, e il prossimo cambio prende
+`isa` = 3.
 Avviso ai thread che usano l'ISA (regola dei contratti, `PIANO-v4.md`): passato al coordinatore, perché nel progetto
 nessun thread scrive a un altro senza il sì di Mirco.
