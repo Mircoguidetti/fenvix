@@ -7,12 +7,37 @@ Stampa: righe lette e chiavi doppie; per le ricerche con risultati in tutti e du
 file diversi; ricerche passate da 0 a >0 e da >0 a 0 (con i primi file); ricerche fallite
 (-1 o vuote) nella vecchia e nella nuova; ricerche fallite in una sola delle due;
 per ogni ricerca con risultati in tutti e due, se l'insieme dei repo dei primi 10 file è cambiato.
-Limiti: gli stessi scritti in testa a confronta_github.awk (file come li scrive calcoli/github_codice.py); il totale si
-confronta come numero."""
-import csv, sys
+Formato richiesto: quello scritto in testa a confronta_github.awk, controllato qui da formato(); fuori formato il
+programma si ferma con codice 2. Il totale si confronta come numero."""
+import re, sys
+ELEMENTO = re.compile(r'[^ /:|;"]+/[^ /:|;"]+:[^ |;"]+')
+CAMPI = ['azienda', 'org', 'parola', 'risultati', 'file']
+def formato(p):
+    """Controlla il formato (vedi confronta_github.awk) e rende le righe di dati divise in campi; fuori formato: codice 2."""
+    with open(p, 'rb') as h:
+        dati = h.read()
+    righe = dati.split(b'\n')
+    if righe and righe[-1] == b'': righe.pop()
+    buone = []
+    for i, b in enumerate(righe, 1):
+        def ferma(msg): print(f'{p} riga {i}: {msg}', file=sys.stderr); sys.exit(2)
+        if re.search(rb'[^ -~]', b): ferma('carattere non ASCII stampabile')
+        x = b.decode('ascii')
+        if i == 1:
+            if x != ';'.join(CAMPI): ferma('intestazione diversa')
+            continue
+        c = x.split(';')
+        if len(c) != 5: ferma('non ha 5 campi')
+        if '"' in x: ferma('virgolette')
+        if not re.fullmatch(r'(-1|[0-9]*)', c[3]) or len(c[3]) > 15: ferma('risultati non valido: ' + c[3])
+        if c[4] != '':
+            for t in c[4].split(' | '):
+                if not ELEMENTO.fullmatch(t): ferma('file non valido: ' + t)
+        buone.append(dict(zip(CAMPI, c)))
+    return buone
 def leggi(p):
     d, righe, doppie = {}, 0, []
-    for r in csv.DictReader(open(p), delimiter=';'):
+    for r in formato(p):
         righe += 1
         k = (r['azienda'], r['org'], r['parola'])
         if k in d: doppie.append(k)

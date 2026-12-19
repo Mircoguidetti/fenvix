@@ -1,0 +1,117 @@
+{
+ "corsa": "m1_k16_Lf2_s2",
+ "argv": [
+  "/tmp/multi1/multi.fnx",
+  "1",
+  "16",
+  "/tmp/porte-m1_k16_Lf2_s2.json",
+  "--Lf",
+  "2",
+  "--salto",
+  "2",
+  "--nf",
+  "8",
+  "--registri",
+  "--varianti",
+  "gruppo:isa",
+  "--migliora",
+  "30",
+  "--affina",
+  "150",
+  "--pazienza",
+  "15"
+ ],
+ "banchi": {
+  "arrivi": 8,
+  "posti": 8,
+  "profondita": 256
+ },
+ "fpga": [
+  {
+   "vcpl": 155,
+   "nodi_corsia": {
+    "op": 827,
+    "invio": 234,
+    "scrivi": 67,
+    "copia": 75
+   },
+   "istruzioni_op": 827,
+   "letture": {
+    "totali": 2687,
+    "max_per_ciclo": 28,
+    "max_indirizzi_diversi_per_ciclo": 26
+   },
+   "scritture": {
+    "posti_max_per_ciclo": 8,
+    "arrivi_max_per_ciclo": 8,
+    "arrivi_totali": 378
+   },
+   "partenze": {
+    "max_per_ciclo": 8,
+    "totali": 309,
+    "core_destinazione": 16
+   },
+   "core_che_mandano": 16,
+   "distanze_corsia": {
+    "oltre": 954,
+    "2": 660,
+    "3": 110,
+    "4": 67
+   },
+   "distanze_arrivo": {
+    "oltre": 226,
+    "1": 165,
+    "2": 32,
+    "3": 27
+   },
+   "registri": {
+    "compilatore_un_banco": 411,
+    "rifatti_un_banco": 411,
+    "somma_banchi": 427,
+    "per_banco": {
+     "0": 20,
+     "1": 20,
+     "2": 21,
+     "3": 20,
+     "4": 20,
+     "5": 20,
+     "6": 20,
+     "7": 19,
+     "8": 33,
+     "9": 32,
+     "10": 34,
+     "11": 34,
+     "12": 33,
+     "13": 33,
+     "14": 34,
+     "15": 34
+    },
+    "max_banco": 34,
+    "tetto_banco": 256,
+    "valori_fissi": {
+     "stato_padrone": 67,
+     "stato_copia": 44,
+     "host": 30
+    }
+   },
+   "vincolo_letture": {
+    "cicli_con_conflitto": 138,
+    "cicli_con_letture": 151,
+    "eccesso_per_campo": {
+     "a": 224,
+     "b": 121,
+     "c": 51,
+     "d": 9
+    },
+    "max_indirizzi_per_banco_e_campo": 4,
+    "istruzioni_con_due_valori_nello_stesso_banco": 155
+   },
+   "conflitti_assegnazione": {
+    "porta della copia gi\u00e0 presa": 5,
+    "posto dello scrivi gi\u00e0 preso": 4
+   },
+   "fpga": 0,
+   "secondi_analisi": 0.0
+  }
+ ]
+}

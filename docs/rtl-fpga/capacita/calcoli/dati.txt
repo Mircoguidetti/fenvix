@@ -6,11 +6,11 @@ uram_prudenti 800 STIMATO PROGETTO-fase2.md righe 63-66 (Manticore su U200: 800 
 bram36_tutte 2016 STIMATO 70,9 Mb di Block RAM (guida AMD, PROGETTO-fase2.md riga 22) / 36 Kb
 lut_tutte 1304000 RIPORTATO guida AMD, PROGETTO-fase2.md riga 22
 dsp_tutte 9024 RIPORTATO guida AMD, PROGETTO-fase2.md riga 22
-# --- core del motore (contratti/ISA.md v1) e core di Manticore (arXiv 2301.09413 tab. 7)
-p_max 4096 RIPORTATO contratti/ISA.md riga 37 (istruzioni da 64 bit per core)
-bit_istruzione 64 RIPORTATO contratti/ISA.md riga 37
-registri 2048 RIPORTATO contratti/ISA.md riga 34 (16 bit + 1 di riporto)
-kib_uram 32 RIPORTATO contratti/ISA.md riga 35 (16.384 parole da 16 bit)
+# --- core del motore (contratti/ISA.md v2 del 19/12; tra parentesi quadre la riga della v1, commit 4fb26d5) e core di Manticore (arXiv 2301.09413 tab. 7)
+p_max 4096 RIPORTATO contratti/ISA.md riga 48 [v1: 37] (istruzioni da 64 bit per core)
+bit_istruzione 64 RIPORTATO contratti/ISA.md riga 48 [v1: 37]
+registri 2048 RIPORTATO contratti/ISA.md riga 42 [v1: 34] (16 bit + 1 di riporto; v2: 1.792 della pipeline + 256 della rete)
+kib_uram 32 RIPORTATO contratti/ISA.md riga 46 [v1: 35] (16.384 parole da 16 bit)
 manticore_lut 545 RIPORTATO arXiv 2301.09413 tab. 7, un core su U200
 manticore_bram 4 RIPORTATO arXiv 2301.09413 tab. 7
 manticore_dsp 1 RIPORTATO arXiv 2301.09413 tab. 7

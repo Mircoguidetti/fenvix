@@ -295,7 +295,9 @@ del .py; nuova prova `ricontrollo/prova_confronta_github.py`, 400 coppie di file
 ## Seconda passata, giro 8 (19/12/2026, `git diff 8c52fb6 404ab2a`)
 
 Revisore esterno: **PULITO** (0/0/0/3). gstack `review` full (`31-review-seconda-passata-giro8.md`): **PULITO** 0/0/0/5
-(INCOMPLETE come prima). Uscite vere e prova rifatte uguali; altri 2.000-4.500 casi a caso con mawk e nawk: 0 diversi.
+(INCOMPLETE come prima). Uscite vere e prova rifatte uguali; altri casi a caso: 0 diversi (il 31 ne conta 10.300, ma "nawk" qui è un
+collegamento a mawk: sono fra 5.300 e 5.800 casi diversi, secondo il seme dei 500, che il 31 non scrive, con un awk
+solo).
 Bassi, tutti fuori dai dati veri o nel testo. Corretti: lo stesso file passato due volte (l'awk lo leggeva come un file
 solo); l'awk ora stampa anche le chiavi (vecchie, nuove, in comune) e la prova le confronta; la prova usa org e parola a
 caso, totali "00", "03", "+3" e lo stesso file due volte (il mutante "chiave = solo azienda" ora dà 320 diversi su 400);
@@ -303,3 +305,83 @@ RICONTROLLO §8: gli altri giri non l'hanno né rifatta né confrontata; "6-11 m
 giro 7 qui sopra. Scritti come limiti in testa all'awk, non gestiti: CRLF, virgolette, colonne in altro ordine, nomi di
 file con spazi, totali oltre 2^53 (nei 4 CSV veri non ci sono: sempre 5 campi, 0 virgolette, 0 \r). Il mutante
 "`x != y`" non è un errore: con campi letti dal file awk confronta già come numeri, quindi è uguale al programma.
+
+## Seconda passata, giro 9 (19/12/2026, `git diff 404ab2a e62fd4b`)
+
+Revisore esterno: **PULITO** (0/0/0/1). gstack `review` full (`32-review-seconda-passata-giro9.md`): **PULITO** 0/0/0/1
+(INCOMPLETE come prima). Uscite e prova rifatte uguali; altri casi a caso, 0 diversi (il 32 ne conta 9.000, ma sono 4.500
+casi rifatti due volte con lo stesso awk: "nawk" qui è mawk, e gawk e busybox non ci sono). Unico basso, uguale nei due: l'elenco dei limiti in testa all'awk non bastava (righe vuote, nomi che non sono
+org/repo:percorso, virgolette che `github_codice.py` scriverebbe con un ";" in un percorso, " (fork)"). Corretto
+l'elenco, e il .py e RICONTROLLO lo richiamano senza dire "file come li scrive github_codice.py". Nessun numero cambia.
+
+## Seconda passata, giro 10 (19/12/2026, `git diff e62fd4b 8a8095c`)
+
+Revisore esterno: 0/0/1/1, che per la regola è **PULITO** (0 critici e 0 alti; il revisore ha scritto "NON PULITO"
+per il medio). gstack `review` full (`33-review-seconda-passata-giro10.md`): **PULITO** 0/0/0/2 (INCOMPLETE come prima).
+Corretti:
+- medio: i registri dei giri 8 e 9 contavano due volte gli stessi casi e un secondo awk che non c'è (`readlink -f
+  /usr/bin/nawk` → `/usr/bin/mawk`); scritto qui sopra;
+- bassi: l'elenco dei limiti continuava a non bastare (righe con meno di 5 campi, BOM, "1_000", cifre non ASCII, la
+  spiegazione delle virgolette). Invece di allungarlo, ora tutti e due i programmi controllano il formato e si fermano
+  con codice 2 se un file non lo rispetta; la prova mette anche righe fuori formato e BOM (51 casi su 400: si fermano
+  tutti e due) e 15 casi fuori formato provati uno per uno (comandi non salvati; 13 sono nella lista `fuori` della
+  prova di quel commit, gli altri 2 erano il BOM e un campo file che comincia con " | "); sui 4 CSV veri nessuno si ferma e le uscite sono uguali.
+
+## Seconda passata, giro 11 (19/12/2026, `git diff 8a8095c aa7f80e`)
+
+Revisore esterno: **PULITO** (0/0/0/1). gstack `review` full (`34-review-seconda-passata-giro11.md`): **PULITO** 0/0/0/2
+(INCOMPLETE come prima). Uscite e prova rifatte uguali; 3.000 casi a caso in più a testa, 48 casi fuori formato a mano:
+stessi file accettati e rifiutati, stessi numeri. Bassi, solo su file finti: il .py usciva con codice 1 (non 2) su byte
+non UTF-8 o campi oltre 131.072 caratteri, mentre l'awk dava numeri (e su file UTF-16 con BOM, dove l'awk si fermava
+con 2); la prova non teneva il divieto di
+virgolette (i mutanti senza quel controllo passavano). Corretto: il formato chiede solo caratteri ASCII stampabili e
+tutti e due lo controllano; il .py legge le righe da sé (niente limite di 131.072); la prova ha 5 righe fuori formato
+in più (virgolette nella chiave, Latin-1, é, tab; la riga "Latin-1" in
+realtà era scritta in UTF-8: corretto nel giro 12): ora 54 casi su 400 fermati da tutti e due, 0 diversi, e i due mutanti
+senza il controllo delle virgolette danno 3 diversi. Nota "5.800 casi" corretta in "fra 5.300 e 5.800".
+
+## Seconda passata, giro 12 (19/12/2026, `git diff aa7f80e f58bf28`)
+
+Revisore esterno: **PULITO** (0/0/0/2). gstack `review` full (`35-review-seconda-passata-giro12.md`): **PULITO** 0/0/0/1
+(INCOMPLETE come prima). Uscite e prova rifatte uguali; ogni byte da 0 a 255 in 10 punti del file, come vecchio e come
+nuovo (5.120 prove), più 3.500 e 4.500 casi a caso e 56 casi a mano: i due programmi accettano e rifiutano gli stessi
+file e danno gli stessi numeri, 0 diversi. Bassi: la riga "Latin-1" della prova era scritta in UTF-8, quindi un .py che
+torna a leggere in UTF-8 passava la prova (ora la prova scrive il byte 0xE9 vero; il "3 diversi" scritto qui prima era misurato
+sulla correzione proposta dal 35 (riga aggiunta alla lista, 48 fermati), non sulla prova applicata; vedi giro 13); il registro del giro 11 diceva "file UTF-16" in modo non preciso (corretto sopra). Nome di variabile `fuori` nel
+.py cambiato in `buone`.
+
+## Seconda passata, giro 13 (19/12/2026, `git diff f58bf28 e32a911` e `35cd43c`)
+
+Revisore esterno: **PULITO** (0/0/0/1). gstack `review` full (`36-review-seconda-passata-giro13.md`): **PULITO** 0/0/0/1
+(INCOMPLETE come prima). Uscite e prova rifatte uguali; byte 0xE9 vero nel file (`od`); registro dei giri 10 e 11
+vero. Unico basso, uguale nei due: "quel mutante dà 3 diversi" era falso. Il mutante del 35 (legge in UTF-8 con
+`newline=''`) dava 1 diverso, perché la riga con 0xE9 contava in un solo caso su 400; il 3 era dello stesso mutante
+sulla correzione proposta dal 35 (riga aggiunta alla lista: 48 fermati, casi 10, 220, 374), non sulla prova applicata. Corretto: la prova ha un caso fisso (caso 1) con la riga 0xE9 nel file nuovo, che
+non cambia la sequenza a caso. Misurato: programmi veri 55 fermati, 0 diversi; mutante del 35 2 diversi (casi 1 e 157);
+mutante senza `newline=''` 4 diversi (1, 157, 199, 255).
+
+## Seconda passata, giro 14 (19/12/2026, `git diff 35cd43c 354efff`)
+
+Revisore esterno: **PULITO** (0/0/0/1). gstack `review` full (`37-review-seconda-passata-giro14.md`): **PULITO** 0/0/0/1
+(INCOMPLETE come prima). Tutti e due: la sequenza a caso è la stessa di prima in 399 casi su 400 (confronto dei 790 file
+generati), il caso 1 ha il byte 0xE9 vero, la prova dà 55 fermati e 0 diversi, i mutanti danno 2 e 4 diversi come
+scritto. Unico basso, uguale nei due: la frase sull'origine del vecchio "3" era sbagliata (era lo stesso mutante, misurato
+sulla correzione proposta dal 35, non un altro mutante). Corretta con le parole provate dai due revisori.
+
+## Seconda passata, giro 15 (19/12/2026, `git diff 354efff a28fbcb`)
+
+Revisore esterno: **PULITO** (0/0/0/0). gstack `review` full (`38-review-seconda-passata-giro15.md`): **PULITO** 0/0/0/0
+(INCOMPLETE come prima). Tutti e due hanno rifatto la correzione proposta dal 35: programmi veri 48 fermati e 0 diversi,
+mutante con `newline=''` 3 diversi (casi 10, 220, 374); e la prova applicata: 55 fermati, mutanti 2 e 4 diversi. Nessun
+rilievo: la seconda passata è chiusa.
+
+## Citazioni ISA vecchie (19/12/2026, commit 8334817, con il sì di Mirco delle 18:39 UTC)
+
+`capacita/calcoli/dati.txt` r. 10-13 citano ora le righe della v2 di ISA.md (42, 46, 48) con quelle della v1 fra
+quadre; ISA.md §9 cita PIANO-v4 r. 406 (era 396) e "ISA v4". Conti di capacità uguali (`cmp`). Revisore esterno:
+**PULITO** (0/0/0/1). gstack `review` full (`39-review-citazioni-isa-vecchie.md`): **PULITO** 0/0/0/1 (INCOMPLETE come
+prima). Corretto: §9 cita anche f70c6dd, che ha finito il cambio di nome in CONTROLLO. Scritto con il motivo, non
+corretto: `n4-memoria/RISULTATI-A4-A2.md` r. 148 dice "ISA.md r. 123" senza "v1" (la r. 123 di oggi è un'altra regola);
+è un registro dei giri del lavoro N4, nessun numero dipende da lì, e non era fra le citazioni approvate: proposto a Mirco.
+Rilettura della correzione (commit cb151ca): revisore esterno **PULITO** (0/0/0/0), gstack `review` full
+(`40-review-citazioni-isa-giro2.md`) **PULITO** 0/0/0/0. Chiuso.

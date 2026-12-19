@@ -1,0 +1,117 @@
+{
+ "corsa": "br1_k128_Lf2_s2",
+ "argv": [
+  "/tmp/br1/dt.fnx",
+  "1",
+  "128",
+  "/tmp/porte-br1_k128_Lf2_s2.json",
+  "--Lf",
+  "2",
+  "--salto",
+  "2",
+  "--nf",
+  "8",
+  "--registri",
+  "--varianti",
+  "gruppo:isa",
+  "--migliora",
+  "30",
+  "--affina",
+  "150",
+  "--pazienza",
+  "15"
+ ],
+ "banchi": {
+  "arrivi": 8,
+  "posti": 8,
+  "profondita": 256
+ },
+ "fpga": [
+  {
+   "vcpl": 737,
+   "nodi_corsia": {
+    "op": 3956,
+    "invio": 1408,
+    "scrivi": 145,
+    "copia": 175
+   },
+   "istruzioni_op": 3956,
+   "letture": {
+    "totali": 11376,
+    "max_per_ciclo": 29,
+    "max_indirizzi_diversi_per_ciclo": 27
+   },
+   "scritture": {
+    "posti_max_per_ciclo": 8,
+    "arrivi_max_per_ciclo": 8,
+    "arrivi_totali": 2774
+   },
+   "partenze": {
+    "max_per_ciclo": 7,
+    "totali": 1583,
+    "core_destinazione": 120
+   },
+   "core_che_mandano": 119,
+   "distanze_corsia": {
+    "oltre": 2953,
+    "2": 3293,
+    "3": 432,
+    "4": 311
+   },
+   "distanze_arrivo": {
+    "oltre": 1764,
+    "1": 822,
+    "2": 273,
+    "3": 139
+   },
+   "registri": {
+    "compilatore_un_banco": 1159,
+    "rifatti_un_banco": 1159,
+    "somma_banchi": 1198,
+    "per_banco": {
+     "0": 94,
+     "1": 94,
+     "2": 92,
+     "3": 92,
+     "4": 93,
+     "5": 95,
+     "6": 92,
+     "7": 94,
+     "8": 57,
+     "9": 56,
+     "10": 57,
+     "11": 56,
+     "12": 57,
+     "13": 56,
+     "14": 57,
+     "15": 56
+    },
+    "max_banco": 95,
+    "tetto_banco": 256,
+    "valori_fissi": {
+     "stato_padrone": 145,
+     "stato_copia": 223,
+     "host": 79
+    }
+   },
+   "vincolo_letture": {
+    "cicli_con_conflitto": 643,
+    "cicli_con_letture": 728,
+    "eccesso_per_campo": {
+     "a": 1017,
+     "b": 375,
+     "c": 102,
+     "d": 21
+    },
+    "max_indirizzi_per_banco_e_campo": 5,
+    "istruzioni_con_due_valori_nello_stesso_banco": 496
+   },
+   "conflitti_assegnazione": {
+    "posto dello scrivi gi\u00e0 preso": 8,
+    "porta della copia gi\u00e0 presa": 1
+   },
+   "fpga": 0,
+   "secondi_analisi": 0.2
+  }
+ ]
+}
