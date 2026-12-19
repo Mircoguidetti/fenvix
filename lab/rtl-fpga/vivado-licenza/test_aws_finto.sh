@@ -1,0 +1,55 @@
+#!/bin/bash
+# Prova su questa macchina (gratis) delle parti AWS di lancia.sh e raccogli.sh con un `aws` finto (nessuna chiamata
+# vera). Casi: lancio e raccolta normali; abbonamento mancante; prova non ancora finita (raccogli non termina).
+# Uso: bash test_aws_finto.sh
+set -uo pipefail
+QUI=$(cd "$(dirname "$0")" && pwd); RADICE=$(cd "$QUI/../../.." && pwd)
+T=$(mktemp -d); mkdir -p $T/bin $T/home; ok=1
+printf '#!/bin/sh\nexit 0\n' > $T/bin/sleep; chmod +x $T/bin/sleep
+cat > $T/bin/aws <<EOS
+#!/bin/bash
+echo "\$*" >> $T/chiamate.log
+case "\$*" in
+  *get-caller-identity*) echo 123456789012;;
+  *describe-images*VolumeSize*) echo 120;;
+  *describe-images*) printf 'FPGA Developer AMI 1.19.5 (Rocky Linux 8.10)\t/dev/sda1\n';;
+  *describe-vpcs*) echo vpc-1;;
+  *budgets*) exit 0;;
+  *run-instances*--dry-run*) [ -f $T/senza_abbonamento ] && { echo "An error occurred (OptInRequired)" >&2; exit 254; }
+     echo "An error occurred (DryRunOperation) when calling the RunInstances operation" >&2; exit 254;;
+  *run-instances*) echo running > $T/stato; echo i-0finto;;
+  *get-console-output*) cat $T/console;;
+  *describe-instances*--instance-ids*State*) cat $T/stato;;
+  *describe-instances*--instance-ids*) printf 'm7i.4xlarge\t2026-12-19T09:00:00Z\n';;
+  *describe-instances*length*) [ "\$(cat $T/stato 2>/dev/null)" = running ] && echo 1 || echo 0;;
+  *describe-instances*) cat $T/stato >/dev/null 2>&1 && echo i-0finto;;
+  *terminate-instances*) echo terminated > $T/stato; echo shutting-down;;
+  *"wait instance-terminated"*) exit 0;;
+  *describe-volumes*) echo 0;;
+  *) echo "aws finto: comando inatteso \$*" >&2; exit 1;;
+esac
+EOS
+chmod +x $T/bin/aws
+corri() { HOME=$T/home PATH=$T/bin:$PATH FNX_SHA=locale FNX_LOCALE=$RADICE "$@"; }
+controlla() { grep -qF -- "$2" <<<"$1" || { echo "MANCA ($3): $2"; ok=0; }; }
+# caso 1: abbonamento mancante -> si ferma prima di accendere
+touch $T/senza_abbonamento; O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "manca l'abbonamento Marketplace" abbonamento
+grep -q "run-instances.*--image-id" $T/chiamate.log && ! grep -q -- "--dry-run" <(grep run-instances $T/chiamate.log | tail -1) && { echo "ERRATO: acceso senza abbonamento"; ok=0; }
+rm -f $T/senza_abbonamento $T/chiamate.log; rm -rf $T/home/*
+# caso 2: lancio normale
+printf 'boot\nFNX|INIZIO|2026-12-19T09:01:00Z|m7i.4xlarge\n' > $T/console
+O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "PROVA PARTITA" lancio; controlla "$O" "immagine: FPGA Developer AMI 1.19.5 (Rocky Linux 8.10)  disco: /dev/sda1 120 GB" lancio
+grep -q 'instance-initiated-shutdown-behavior terminate' $T/chiamate.log || { echo "MANCA: terminate allo spegnimento"; ok=0; }
+grep -q '"DeleteOnTermination":true' $T/chiamate.log || { echo "MANCA: DeleteOnTermination"; ok=0; }
+# caso 3: raccogli mentre la prova gira -> non termina
+O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "NON ANCORA FINITA" in-corso
+grep -q terminate-instances $T/chiamate.log && { echo "ERRATO: terminata prima della fine"; ok=0; }
+# caso 4: prova finita -> riassunto, terminazione, controllo finale
+printf 'FNX|INIZIO|x\nFNX|log|INFO: [Common 17-349] Got license\nFNX|FINE|30min\n' > $T/console
+O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "FNX|log|INFO: [Common 17-349] Got license" fine
+controlla "$O" "terminata" fine; controlla "$O" "macchine della prova non terminate: 0" fine; controlla "$O" "dischi della prova rimasti: 0" fine
+# caso 5: macchina già terminata da sola -> legge comunque la console, non la ritermina
+: > $T/chiamate.log; O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "già terminata" terminata; controlla "$O" "FNX|FINE|30min" terminata
+grep -q terminate-instances $T/chiamate.log && { echo "ERRATO: ritermina"; ok=0; }
+[ $ok = 1 ] && echo "TEST AWS FINTO: OK" || { echo "TEST AWS FINTO: FALLITO"; echo "$O" | tail -20; exit 1; }
+rm -rf $T

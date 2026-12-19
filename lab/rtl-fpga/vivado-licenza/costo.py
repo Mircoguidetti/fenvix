@@ -2,8 +2,8 @@
 # al tetto, il suo disco gp3 e l'IPv4 pubblico, in euro con IVA 22%. Prezzi RIPORTATI: m7i.4xlarge 0,8064 $/h
 # (listino 14/12, docs/rtl-fpga/PIANO.md r. 111); gp3 0,08 $/GB-mese (esempio della pagina EBS, regione non nominata); IPv4 pubblico 0,005 $/h; cambio 1,0855
 # (BCE 10/12, come piano-v4/costi_v4.py). Mese = 730 h (convenzione del listino AWS).
-TETTO_MIN = 100                             # il tetto conta dal primo comando della macchina
-AVVIO_MIN = 5                               # STIMATO: dall'accensione al primo comando della macchina
+TETTO_MIN = 100                             # il tetto conta dal primo comando della macchina (la macchina resta accesa fino al tetto se raccogli.sh non la termina)
+AVVIO_MIN = 15                              # massimo: lancia.sh termina la macchina se FNX|INIZIO non arriva in 15 min
 GB = 300                                    # massimo accettato da lancia.sh
 CAMBIO, IVA = 1.0855, 1.22
 ore = (TETTO_MIN + AVVIO_MIN) / 60

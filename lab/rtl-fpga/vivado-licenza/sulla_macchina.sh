@@ -3,6 +3,7 @@
 # cancella, InstanceInitiatedShutdownBehavior=terminate) al più 100 min dopo l'avvio. Scrive righe "FNX|..." sulla
 # console seriale, che raccogli.sh legge con get-console-output.
 TETTO_MIN=100
+export HOME=${HOME:-/root}   # cloud-init non imposta HOME: Vivado e la licenza possono cercarlo
 shutdown -h +$TETTO_MIN "prova vivado-licenza: tetto"
 # secondo freno, indipendente da shutdown: spegnimento forzato allo scadere del tetto
 nohup bash -c "sleep $((TETTO_MIN*60)); poweroff -f" >/dev/null 2>&1 &
@@ -19,7 +20,7 @@ S=${FNX_SETTINGS:-}; [ -n "$S" ] || S=$(ls -d /tools/Xilinx/*/Vivado/settings64.
 [ -n "$S" ] || S=$(find / -xdev -maxdepth 6 -name settings64.sh -path '*Vivado*' 2>/dev/null | sort | tail -1)
 dice "vivado_settings|${S:-NON_TROVATO}"
 # ambiente della licenza (solo nomi e percorsi, niente contenuto dei file)
-bash -lc 'env' 2>/dev/null | grep -i -E '^[^=]*(LIC|XILINX|LM_)[^=]*=' | sed 's/^/FNX|env|/' | tee -a $LOG >> $CON
+bash -lc 'env' 2>/dev/null | grep -E '^(XILINX[A-Z0-9_]*|LM_LICENSE_FILE|[A-Z0-9_]*LICENSE[A-Z0-9_]*)=' | sed 's/^/FNX|env|/' | tee -a $LOG >> $CON
 for f in $(bash -lc 'echo $XILINXD_LICENSE_FILE' 2>/dev/null | tr ':' ' '); do dice "licenza_file|$f|$(ls -ld $f 2>&1 | tr -s ' ')"; done
 systemctl list-units --all --no-pager 2>/dev/null | grep -i -E 'lic|xilinx|lmgr|flex' | sed 's/^/FNX|servizio|/' | tee -a $LOG >> $CON
 corsa() { # $1 top, $2..: file
@@ -31,7 +32,7 @@ corsa() { # $1 top, $2..: file
   grep -h -E "^(ERROR|CRITICAL WARNING)" $o.vivado.log 2>/dev/null | head -15 | sed 's/^/FNX|errore|/' | tee -a $LOG >> $CON
   # riga dei totali della tabella "Design Timing Summary": WNS TNS ... WHS THS ... WPWS TPWS ...
   awk '/Design Timing Summary/{f=1} f&&/^ *-?[0-9]+\.[0-9]+ +-?[0-9]/{print "FNX|totali_tempi|'$top'|WNS=" $1 "|WHS=" $5 "|WPWS=" $9; exit}' $o/tempi.rpt 2>/dev/null | tee -a $LOG >> $CON
-  grep -E "^\| (CLB LUTs|CLB Registers|LUT as Memory|Block RAM Tile|URAM)" $o/util_finale.rpt 2>/dev/null | tr -s ' ' | sed 's/^/FNX|util|'$top'|/' | tee -a $LOG >> $CON
+  grep -E "^\| +(CLB LUTs|CLB Registers|LUT as Memory|Block RAM Tile|URAM)" $o/util_finale.rpt 2>/dev/null | tr -s ' ' | sed 's/^/FNX|util|'$top'|/' | tee -a $LOG >> $CON
   grep -E "^Min Period|RAMB" $o/impulso.rpt 2>/dev/null | head -4 | tr -s ' ' | sed 's/^/FNX|impulso|'$top'|/' | tee -a $LOG >> $CON
 }
 if [ -n "$S" ]; then
@@ -41,6 +42,4 @@ if [ -n "$S" ]; then
   else dice "salto|involucro_m8|tempo"; fi
 fi
 dice "FINE|$(( ($(date +%s)-T0)/60 ))min"
-# resta accesa al più 25 min (per raccogli.sh), mai oltre il tetto
-E=$(( ($(date +%s)-T0)/60 )); R=$(( TETTO_MIN-E )); [ $R -gt 25 ] && R=25; [ $R -lt 1 ] && R=1
-shutdown -c; shutdown -h +$R "prova vivado-licenza: fine" || shutdown -h +$TETTO_MIN
+# resta accesa fino al tetto (shutdown -h +100 e poweroff -f già programmati): raccogli.sh la termina prima

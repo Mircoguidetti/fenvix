@@ -1,28 +1,41 @@
 #!/bin/bash
 # Prova licenza Vivado (19/12/2026). In AWS CloudShell, dopo lancia.sh:
 #   curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/vivado-licenza/raccogli.sh | bash
-# Aspetta FNX|FINE (max 20 min), salva la console, TERMINA la macchina e controlla che non resti né la macchina né
-# un disco della prova. Stampa il riassunto da incollare in chat.
+# Aspetta FNX|FINE al più 10 min (CloudShell chiude la sessione dopo 20-30 min senza tasti premuti). Se la prova è
+# finita: salva la console, TERMINA la macchina e controlla che non resti né la macchina né un disco della prova. Se non
+# è finita: non tocca niente e dice di rilanciarlo (la macchina si cancella comunque da sola al tetto di 100 min).
 set -uo pipefail
 export AWS_DEFAULT_REGION=us-east-1 AWS_PAGER=""
 ETI=fnx-prova; VAL=vivado-licenza
-IDS=$(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL Name=instance-state-name,Values=pending,running,stopping,stopped,shutting-down \
-  --query 'Reservations[].Instances[].InstanceId' --output text)
-W=$(ls -dt $HOME/fnx-vivado-* 2>/dev/null | head -1); W=${W:-$HOME/fnx-vivado-raccolta}; mkdir -p $W
+# cartella e macchina dell'ultimo lancia.sh che ha acceso una macchina (istanza.txt)
+F=$(ls -t $HOME/fnx-vivado-*/istanza.txt 2>/dev/null | head -1)
+if [ -n "$F" ]; then W=$(dirname $F); IDS=$(cat $F)
+else W=$HOME/fnx-vivado-raccolta; mkdir -p $W
+  IDS=$(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL --query 'Reservations[].Instances[].InstanceId' --output text); fi
+echo "cartella: $W  macchine: ${IDS:-nessuna}"
+stato() { aws ec2 describe-instances --instance-ids $1 --query 'Reservations[0].Instances[0].State.Name' --output text 2>/dev/null || echo sconosciuto; }
 for ID in $IDS; do
-  echo "== macchina $ID: attendo FNX|FINE (max 20 min)"
-  for i in $(seq 1 40); do
-    aws ec2 get-console-output --instance-id $ID --latest --output text --query Output > $W/console-$ID.txt 2>/dev/null
-    grep -q 'FNX|FINE' $W/console-$ID.txt && break
-    STATO=$(aws ec2 describe-instances --instance-ids $ID --query 'Reservations[0].Instances[0].State.Name' --output text)
-    case $STATO in running|pending) echo "  ... $((i*30/60)) min ($(grep -c 'FNX|' $W/console-$ID.txt) righe FNX)"; sleep 30;; *) echo "  stato $STATO"; break;; esac
+  echo "== macchina $ID: attendo FNX|FINE (al più 10 min)"
+  for i in $(seq 1 20); do
+    C=$(aws ec2 get-console-output --instance-id $ID --latest --output text --query Output 2>/dev/null || true)
+    [ -n "$C" ] && printf '%s\n' "$C" > $W/console-$ID.txt
+    grep -q 'FNX|FINE' <<<"$C" && break
+    S=$(stato $ID); case $S in running|pending) ;; *) echo "  stato $S"; break;; esac
+    echo "  ... $(( (i-1)/2 )) min, stato $S, $(grep -c 'FNX|' <<<"$C") righe FNX"; sleep 30
   done
+  S=$(stato $ID)
+  if ! grep -q 'FNX|FINE' $W/console-$ID.txt 2>/dev/null && [ "$S" = running ]; then
+    echo "== NON ANCORA FINITA: rilancia raccogli.sh fra 10 min. Righe arrivate finora:"
+    grep -a 'FNX|' $W/console-$ID.txt 2>/dev/null | sed 's/^.*FNX|/FNX|/' | cut -c1-300 | tail -20; continue
+  fi
   aws ec2 describe-instances --instance-ids $ID --query 'Reservations[0].Instances[0].[InstanceType,LaunchTime]' --output text
-  echo "== termino $ID"; aws ec2 terminate-instances --instance-ids $ID --query 'TerminatingInstances[0].CurrentState.Name' --output text
-  aws ec2 wait instance-terminated --instance-ids $ID && echo "terminata"
-  echo "== RIASSUNTO $ID (da incollare in chat)"; grep -a 'FNX|' $W/console-$ID.txt | sed 's/^.*FNX|/FNX|/' | cut -c1-300 | head -150
+  if [ "$S" != terminated ]; then
+    echo "== termino $ID"; aws ec2 terminate-instances --instance-ids $ID --query 'TerminatingInstances[0].CurrentState.Name' --output text
+    aws ec2 wait instance-terminated --instance-ids $ID && echo "terminata"
+  else echo "già terminata"; fi
+  echo "== RIASSUNTO $ID (da incollare in chat)"
+  grep -a 'FNX|' $W/console-$ID.txt 2>/dev/null | sed 's/^.*FNX|/FNX|/' | cut -c1-300 | head -150 || echo "console non disponibile"
 done
-[ -n "$IDS" ] || echo "nessuna macchina della prova accesa"
 echo "== controllo finale"
 echo "macchine della prova non terminate: $(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL Name=instance-state-name,Values=pending,running,stopping,stopped,shutting-down --query 'length(Reservations[].Instances[])' --output text)"
 echo "dischi della prova rimasti: $(aws ec2 describe-volumes --filters Name=tag:$ETI,Values=$VAL --query 'length(Volumes)' --output text)"

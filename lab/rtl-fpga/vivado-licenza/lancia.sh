@@ -28,7 +28,7 @@ B=$(wc -c < user-data.sh); echo "user-data: $B byte"; [ "$B" -lt 16000 ] || { ec
 [ "${FNX_SOLO_USERDATA:-0}" = 1 ] && { echo "solo user-data: $W/user-data.sh"; exit 0; }
 echo "== 2. account e immagine"
 aws sts get-caller-identity --query Account --output text
-read -r NOME RADICE <<<"$(aws ec2 describe-images --image-ids $AMI --query 'Images[0].[Name,RootDeviceName]' --output text)"
+IFS=$'\t' read -r NOME RADICE <<<"$(aws ec2 describe-images --image-ids $AMI --query 'Images[0].[Name,RootDeviceName]' --output text)"
 GB=$(aws ec2 describe-images --image-ids $AMI --query "Images[0].BlockDeviceMappings[?DeviceName=='$RADICE'].Ebs.VolumeSize | [0]" --output text)
 case "$GB" in ''|*[!0-9]*) echo "ERRORE: dimensione del disco non letta ($GB)"; exit 1;; esac
 echo "immagine: $NOME  disco: $RADICE $GB GB"
@@ -47,7 +47,7 @@ if [ -n "${FNX_EMAIL:-}" ]; then
     aws budgets create-budget --account-id $ACC \
       --budget '{"BudgetName":"fnx-10usd-mese","BudgetLimit":{"Amount":"10","Unit":"USD"},"TimeUnit":"MONTHLY","BudgetType":"COST"}' \
       --notifications-with-subscribers "[{\"Notification\":{\"NotificationType\":\"ACTUAL\",\"ComparisonOperator\":\"GREATER_THAN\",\"Threshold\":80,\"ThresholdType\":\"PERCENTAGE\"},\"Subscribers\":[{\"SubscriptionType\":\"EMAIL\",\"Address\":\"$FNX_EMAIL\"}]},{\"Notification\":{\"NotificationType\":\"ACTUAL\",\"ComparisonOperator\":\"GREATER_THAN\",\"Threshold\":100,\"ThresholdType\":\"PERCENTAGE\"},\"Subscribers\":[{\"SubscriptionType\":\"EMAIL\",\"Address\":\"$FNX_EMAIL\"}]}]" \
-      && echo "budget creato: 10 \$/mese, avviso all'80% e al 100%"
+      && echo "budget creato: 10 \$/mese, avviso all'80% e al 100%" || echo "ATTENZIONE: budget NON creato (la prova va avanti: il freno vero è il tetto di 100 min)"
   fi
 else echo "FNX_EMAIL vuota: budget non creato"; fi
 ARGS=(--image-id $AMI --instance-type $TIPO --count 1 --user-data file://user-data.sh
@@ -65,8 +65,10 @@ echo "$ID" > $W/istanza.txt; echo "macchina: $ID  (cartella $W)"
 echo "== 7. attendo FNX|INIZIO sulla console (max 15 min)"
 for i in $(seq 1 30); do
   sleep 30
-  if aws ec2 get-console-output --instance-id $ID --latest --output text --query Output 2>/dev/null | grep -q 'FNX|INIZIO'; then
-    echo "PROVA PARTITA dopo $((i/2)) min. Torna fra circa 40 min e lancia raccogli.sh (stesso FNX_SHA)."; exit 0; fi
+  C=$(aws ec2 get-console-output --instance-id $ID --latest --output text --query Output 2>/dev/null || true)
+  if grep -q 'FNX|INIZIO' <<<"$C"; then
+    echo "PROVA PARTITA dopo $((i/2)) min. Lancia raccogli.sh fra circa 40 min (stesso FNX_SHA): la macchina aspetta"
+    echo "accesa fino al tetto ($(date -u -d '+100 min' +%H:%M) UTC circa), poi si cancella da sola."; exit 0; fi
   echo "  ... $((i*30/60)) min"
 done
 echo "ERRORE: la prova non è partita in 15 min: termino la macchina"

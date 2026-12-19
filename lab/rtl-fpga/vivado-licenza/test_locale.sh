@@ -18,6 +18,8 @@ vivado() { # finto: argomenti come in sulla_macchina.sh
   echo "Min Period  n/a  RAMB18E2/CLKARDCLK  1.569  1.600  0.031" > $out/impulso.rpt
 }
 EOS
+ferma_freno() { # ferma il secondo freno di sulla_macchina.sh lanciato dal test (bash -c e il suo sleep)
+  for p in $(pgrep -f "sleep 6000; poweroff -f"); do pkill -P $p; kill $p; done 2>/dev/null || true; }
 # 1. lancia.sh prepara lo user-data dai file del repository
 OUT=$(FNX_SHA=locale FNX_LOCALE=$RADICE FNX_SOLO_USERDATA=1 FNX_CARTELLA=$T bash $QUI/lancia.sh)
 echo "$OUT" | tail -2; UD=$(echo "$OUT" | sed -n 's/^solo user-data: //p')
@@ -25,7 +27,7 @@ grep -q __CARICO__ $UD && { echo "FALLITO: segnaposto rimasto"; exit 1; }
 # 2. lo user-data gira con il Vivado finto
 touch $T/console.txt
 FNX_CON=$T/console.txt FNX_DIR=$T/fnx FNX_SETTINGS=$T/settings64.sh PATH=$T/bin:$PATH bash $UD
-pkill -f "sleep 6000; poweroff -f" 2>/dev/null || true
+ferma_freno
 cat $T/console.txt | cut -c1-160
 cat $T/stub.log
 # 3. controlli
@@ -34,12 +36,12 @@ ok=1; for r in 'FNX|INIZIO' 'FNX|sha256|' 'FNX|vivado_settings|'$T 'corsa_uscita
   'util|involucro_diviso|| CLB LUTs' 'impulso|involucro_m8|Min Period' 'FNX|FINE'; do
   grep -qF "$r" $T/console.txt || { echo "MANCA: $r"; ok=0; }; done
 grep -q 'STUB shutdown -h +100' $T/stub.log || { echo "MANCA: tetto 100"; ok=0; }
-grep -q 'STUB shutdown -h +25' $T/stub.log || { echo "MANCA: spegnimento a +25"; ok=0; }
+grep -q 'STUB shutdown -c' $T/stub.log && { echo "ERRATO: il tetto viene annullato"; ok=0; }
 [ $(ls $T/fnx/*.v | wc -l) = 4 ] || { echo "MANCA: 4 file .v estratti"; ok=0; }
 # 4. secondo caso: licenza rifiutata (Vivado finto esce con 1 e l'errore di Vivado)
 rm -rf $T/fnx; : > $T/console.txt
 FNX_FINTO_ERRORE=1 FNX_CON=$T/console.txt FNX_DIR=$T/fnx FNX_SETTINGS=$T/settings64.sh PATH=$T/bin:$PATH bash $UD
-pkill -f "sleep 6000; poweroff -f" 2>/dev/null || true
+ferma_freno
 for r in 'corsa_uscita|involucro_diviso|codice=1' "FNX|errore|ERROR: [Common 17-345] A valid license was not found" \
   "FNX|log|ERROR: [Common 17-345]" 'FNX|FINE'; do grep -qF "$r" $T/console.txt || { echo "MANCA (caso 2): $r"; ok=0; }; done
 grep -q 'totali_tempi' $T/console.txt && { echo "ERRATO (caso 2): tempi senza corsa"; ok=0; }
