@@ -1,0 +1,7 @@
+# analisi/operandi_misti.py: nodi con operandi di larghezza diversa dal risultato. MISURATO 19/12/2026.
+== 4g16
+nodi non costanti 417775; con un operando di fascia diversa 210171 (50.3%)
+per operazione: mux 73741, extract 61474, concat 31971, eq 10556, ne 10427, repl 9680, ult 4522, sgt 2716, slt 2416, ugt 1181, ule 848, memr 367, uge 260, sge 12
+== 16g16
+nodi non costanti 1641326; con un operando di fascia diversa 826123 (50.3%)
+per operazione: mux 288413, extract 241381, concat 126356, ne 41435, eq 41004, repl 38612, ult 18070, sgt 10864, slt 9664, ugt 4709, ule 3392, memr 1135, uge 1040, sge 48

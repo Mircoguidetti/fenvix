@@ -13,11 +13,12 @@ Etichette: MISURATO (oggi, da noi), STIMATO (calcolo o modello nostro), RIPORTAT
 
 - **MISURATO:** chip a 16 tile generato; programma giusto su 16 hart su 16 in Verilator; lotti uguali all'interprete
   (§2); velocità di lotti e Verilator sullo stesso core, con B = 8 e B = 4, 8 e 16 corsie; banda della memoria di un
-  core secondo la grandezza dei dati; ricetta di compilazione di Verilator provata anche sugli 8 tile.
+  core secondo la grandezza dei dati; ricetta di compilazione di Verilator provata anche sugli 8 tile; 8 tile con 32
+  corsie (stesso chip, più stato); larghezze delle parole toccate e operandi di larghezza diversa.
 - **STIMATO:** la causa (dati per ciclo dei lotti più grandi della parte di cache che la macchina ci lascia, §4): è un
   calcolo da `size`, NT e dalla curva della banda, non una misura delle mancate letture (`perf` non c'è).
 - **NON verificato:** un server diverso (cache più grande o più piccola); 4 core occupati a 16 tile; la causa con un
-  contatore della CPU.
+  contatore della CPU (`perf` non c'è); quanto cresce il codice con le parole strette (piano A, non ancora scritto).
 
 ## 1. Risposta breve
 
@@ -41,8 +42,8 @@ server con meno L3 per core la soglia arriva prima, anche a 8 tile (STIMATO, non
 
 **Soluzione:** parole strette e compatte (§5): il 74% delle parole toccate ha al massimo 8 bit ma oggi occupa 8 byte
 per corsia; con 1, 2, 4 o 8 byte secondo la larghezza, e con le parole toccate messe una dopo l'altra, lo stato per
-ciclo a 16 tile scende da 80 a 18 MB e il totale da 125 a 64 MB, come gli 8 tile di oggi (MISURATO sul codice,
-`risultati/larghezze.txt`).
+ciclo a 16 tile scende da 80 a 18 MB e il totale da 125 a 64 MB, come gli 8 tile di oggi (STIMATO: calcolo sulle
+larghezze MISURATE in `risultati/larghezze.txt`, a codice invariato; che il codice non cresca non è verificato).
 
 ## 2. Chip e correttezza (MISURATO)
 
@@ -91,9 +92,11 @@ B = 4 39,6 MB.
 | `misura-8g16-controllo-sera.txt` | **controllo: 8 tile** subito dopo, stessa ricetta di Verilator, 3.000 cicli | 1.098-1.191 | 2.013-2.175 | 1,70-1,98 |
 
 Prove sulla memoria:
-- **Pagine grandi** (`GLIBC_TUNABLES=glibc.malloc.hugetlb=1`, `risultati/pagine-grandi-16g16.txt`): attive (408-410 MB
-  su 464-466 MB in pagine da 2 MB, letto da `/proc/PID/smaps_rollup`), nessun guadagno: 374-387 cicli × test / s con,
-  379-383 senza. Le mancate traduzioni degli indirizzi non sono la causa.
+- **Pagine grandi** (`GLIBC_TUNABLES=glibc.malloc.hugetlb=1`, `risultati/pagine-grandi-16g16.txt`): attive sui dati (417-419 MB
+  su 475-477 MB in pagine da 2 MB, letto in kB = KiB da `/proc/PID/smaps_rollup`), nessun guadagno: 374-387 cicli ×
+  test / s con, 379-383 senza. Le mancate traduzioni degli indirizzi dei dati non sono la causa; il codice (44 MB)
+  resta in pagine da 4 KB (il revisore esterno del giro 2 l'ha letto in `/proc/PID/smaps`: `AnonHugePages: 0 kB`
+  sulla zona del codice, RIPORTATO), quindi per il codice la prova non dice niente.
 - **Banda di un core** (`banda/banda.c`, `risultati/banda-memoria.txt`; il programma conta in MiB): 44-51 GB/s fino a
   88 MiB (92 MB), instabile a 96-104 MiB (101-109 MB: 22-48 GB/s), 18-22,5 GB/s da 112 MiB (117 MB) in su.
 
@@ -102,7 +105,9 @@ delle NT parole di T per corsia il codice di `eval` e `fronte` ne tocca il 20,6-
 variabili locali). In più `fronte` scrive e rilegge tutto R, i valori futuri dei registri (una parola per parola di
 registro: 50.244, 99.644, 198.444). Con B = 8 ogni parola di un blocco è 64 byte, cioè una riga di cache intera,
 quindi lo stato toccato a ogni ciclo con 16 corsie (T + R) è: 4 tile 13,7 + 6,4 MB, 8 tile 27,0 + 12,8 MB, 16 tile
-54,2 + 25,4 MB. Con B = 4 è lo stesso (metà byte per blocco, il doppio dei blocchi): per questo B = 4 non aiuta. Il
+54,2 + 25,4 MB. Con B = 4 i byte sono gli stessi (metà per blocco, il doppio dei blocchi), ma le righe di cache sono di più: una
+parola è mezza riga e le parole toccate sono sparse, quindi T tocca 69,1 MB invece di 54,2 (conto dei due revisori del
+giro 2, RIPORTATO): per questo B = 4 non aiuta. Il
 codice gira tutto a ogni ciclo, senza salti, una volta per blocco.
 
 | Chip | Stato toccato (16 corsie) | Codice lotti | Totale per ciclo (STIMATO) | Lotti / Verilator |
@@ -119,10 +124,16 @@ leggere dopo), i lotti leggono parole sparse (STIMATO). La causa resta STIMATA: 
 
 La macchina non è cambiata nel frattempo: gli 8 tile, rimisurati subito dopo, fanno ancora 1,70-1,98×.
 
+**Prova di conferma sullo stesso chip** (proposta dal revisore esterno del giro 2, rifatta da me,
+`risultati/corsie32-8g16.txt`): 8 tile con 32 corsie invece di 16. Il codice resta 22,8 MB, lo stato toccato passa da
+39,7 a 79,4 MB (totale circa 102 MB, sopra la soglia). Risultato (MISURATO, 3 corse): con 16 corsie 1,76-2,03×, con
+32 corsie 1,13-1,30×. Lo stesso chip perde gran parte del vantaggio quando cresce solo lo stato toccato a ogni ciclo:
+questo rafforza la causa (resta STIMATA, senza `perf`).
+
 ## 5. Soluzione concreta (a 0 €)
 
 Dati (MISURATO, `analisi/larghezze.py`, `risultati/larghezze.txt`, quasi uguali su 4, 8 e 16 tile): delle parole di T
-toccate a ogni ciclo il 52% ha 1 bit, il 22% da 2 a 8 bit, il 6-7% fino a 16, il 15% fino a 32, il 5% fino a 64; per R
+toccate a ogni ciclo il 52% ha 1 bit, il 22% da 2 a 8 bit, il 5,7-6,6% fino a 16, il 15% fino a 32, il 5% fino a 64; per R
 quasi lo stesso. Oggi ognuna occupa 8 byte per corsia. A 16 tile, 16 corsie, contando le righe di cache da 64 byte:
 
 | Disposizione | T | R | Stato | Con il codice (45,3 MB) |
@@ -131,7 +142,10 @@ quasi lo stesso. Oggi ognuna occupa 8 byte per corsia. A 16 tile, 16 corsie, con
 | Parole strette (1, 2, 4, 8 byte), un vettore per larghezza, ordine di oggi | 20,2 MB | 5,6 MB | 25,8 MB | circa 71 MB |
 | Parole strette e compatte (solo le parole toccate, una dopo l'altra) | 12,7 MB | 5,6 MB | 18,3 MB | circa 64 MB |
 
-Con le parole strette e compatte il chip a 16 tile torna a circa 64 MB per ciclo, come gli 8 tile di oggi (63 MB, 2×).
+Con le parole strette e compatte il chip a 16 tile torna a circa 64 MB per ciclo, come gli 8 tile di oggi (63 MB, 2×)
+(STIMATO, a codice invariato). Rischio da dire: il codice può crescere, perché il 50,3% dei nodi non costanti ha un
+operando di larghezza diversa dal risultato e chiede una conversione (MISURATO, `analisi/operandi_misti.py`,
+`risultati/operandi-misti.txt`: soprattutto `mux` con la scelta da 1 bit, `extract`, `concat`, `eq`, `ne`).
 Senza compattare, 71 MB: le parole toccate sono sparse fra quelle non toccate, e una riga di cache ne porta dietro anche
 di inutili.
 
@@ -140,7 +154,10 @@ di inutili.
    conversioni dove un'operazione mescola larghezze, e le parole di stato toccate numerate di nuovo una dopo l'altra
    (i nodi locali fuori). Stima: 1,5 giorni di generatore (24 tipi di operazione in questo chip,
    `risultati/operazioni-16g16.txt`, ognuno per 4 larghezze), mezzo giorno per la nuova numerazione (cambia la mappa
-   del banco e del confronto), mezzo giorno di confronto con l'interprete sui 6 chip, mezzo giorno di misure: 3 giorni. Risultato atteso (STIMATO): a 16 tile tornare intorno al 2× degli 8 tile; anche sotto, chip più piccoli
+   del banco e del confronto), mezzo giorno di confronto con l'interprete sui 6 chip, mezzo giorno di misure: 3 giorni (STIMATO). Controllo
+   a metà strada: dopo il generatore si misura subito il codice (`size`); se a 16 tile supera circa 57 MB (totale
+   sopra circa 75 MB, fra i 63 MB degli 8 tile, che danno 2×, e gli 85 MB delle 8 corsie a 16 tile, che danno circa
+   1×), si fa prima il piano B. Risultato atteso (STIMATO): a 16 tile tornare intorno al 2× degli 8 tile; anche sotto, chip più piccoli
    più veloci perché lo stato pesa meno.
 2. **Piano B: meno codice** (giro 4 §7 punto 1, già scritto): il codice dei lotti a 16 tile è 45 MB, 1,5 volte quello
    di Verilator; dopo il piano A è il pezzo più grande dei 64 MB (71%).
@@ -172,4 +189,20 @@ Claude, solo i file e la domanda; Codex non c'è). Solo rilievi provati, con vot
   - BASSI: pagine grandi senza file (rifatta, `risultati/pagine-grandi-16g16.txt`); banda in MiB e intervalli
     (44-51 GB/s, 18-22,5 GB/s); la spiegazione delle altre macchine virtuali ora è STIMATO; 39,6 MB e 6,4 MB; i nodi
     citati da `grep -c '^%'`.
+- Aperti: nessuno.
+
+**Giro 2** (diff `408bd234..53a41279`, due revisori nuovi).
+- gstack `review`: **pulito**, 0 CRITICO, 0 ALTO, 2 MEDI, 3 BASSI.
+- Revisore esterno: **pulito**, 0 CRITICO, 0 ALTO, 2 MEDI, 1 BASSO.
+- Confermati: gli script di analisi rieseguiti danno file identici; tutti i numeri delle tabelle; sha; impronte B = 4;
+  le memorie del chip toccate a ogni ciclo pesano meno di 1 MB (6.614 accessi). Il revisore esterno ha proposto la
+  prova a 32 corsie sugli 8 tile; l'ho rifatta (`risultati/corsie32-8g16.txt`).
+- Corretti:
+  - MEDIO (tutti e due): §1 diceva MISURATO per i 18 / 64 MB del piano A: ora STIMATO, a codice invariato.
+  - MEDIO (gstack) e BASSO (esterno): "B = 4 è lo stesso" valeva in byte, non in righe di cache (69,1 contro 54,2 MB).
+  - MEDIO (esterno): le pagine grandi coprivano solo i dati, non il codice: frase limitata ai dati.
+  - In più, dal conto del revisore esterno: il 50,3% dei nodi ha operandi di larghezza diversa (rifatto,
+    `risultati/operandi-misti.txt`): rischio che il codice cresca, scritto nel piano A con un controllo a metà strada.
+  - BASSI (gstack): kB = KiB nelle pagine grandi (417-419 su 475-477 MB); "5,7-6,6%"; commenti superati in
+    `misura_corsie.sh` e `misura_b.sh` segnati come tali.
 - Aperti: nessuno.
