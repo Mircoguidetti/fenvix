@@ -65,3 +65,17 @@ gstack (`08-plan-eng-review-giro4.md`, `09-plan-ceo-review-giro4.md`, `10-review
 nuova e padrone); `esegui.sh` ripiegava in silenzio se la cartella non conteneva `verilator` (ora esce con 2; provato
 con il prefisso `inst` senza `bin`), `--version 2>&1`, `cd "$W" || exit 2` (provato), commenti con `$LOG`; riga di G5
 in §3.
+
+## Giro 5 (19/12/2026, commit 000847e)
+
+Revisore esterno: **PULITO** (0/0/0/2). Rifatti gli script con Verilator vero e finto, cartelle relative, uscite 2
+(29/26/3/33, UVM_ERROR 0), margine, costi, calendario, slang, P1 su tre librerie, conteggi di C1; lette UG973, licenze
+AMD, guida AWS, Altair.
+- B1 `esegui.sh` con la cartella di lavoro relativa dava riassunti sbagliati con uscita 0. Corretto: `W` resa assoluta
+  subito, uscita 2 se non c'è (provato: relativa dà 29/26/3; inesistente esce con 2).
+- B2 P1: `nm` vede le funzioni usate, non `verilated.h` incluso. Corretto il testo (regola sui simboli, libreria di
+  prova che chiama `Verilated::time()`).
+
+gstack (`11-plan-eng-review-giro5.md`, `12-plan-ceo-review-giro5.md`, `13-review-giro5.md`): **PULITO** 0/0/0/3,
+0/0/0/3, 0/0/0/2. Corretti: frase "esce con 2 dopo `ambiente.sh`" (i controlli sono prima); `W` relativa (stesso B1);
+§9 voce 10 ora nomina anche il contratto FNX-IR, `controlla_porte` e il generatore del guscio per la sonda.

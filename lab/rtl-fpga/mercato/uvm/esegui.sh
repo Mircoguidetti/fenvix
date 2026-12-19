@@ -3,7 +3,7 @@
 # Con un altro Verilator: LOG=/cartella/nuova FNX_VERILATOR_DIR=/cartella/bin bash esegui.sh ... (la cartella va davanti
 # nel PATH; senza LOG i riassunti di Verilator 5.054 in log/ verrebbero sovrascritti)
 # Ogni riga: cartella di uscita, libreria UVM, opzioni. I riassunti degli errori vanno in $LOG/<nome>.txt (di solito log/).
-set -u; W=$1; QUI=$(cd "$(dirname "$0")" && pwd); LOG=${LOG:-$QUI/log}; mkdir -p "$LOG"; LOG=$(cd "$LOG" && pwd)
+set -u; W=$(cd "$1" 2>/dev/null && pwd) || { echo "cartella di lavoro $1 non trovata"; exit 2; }; QUI=$(cd "$(dirname "$0")" && pwd); LOG=${LOG:-$QUI/log}; mkdir -p "$LOG"; LOG=$(cd "$LOG" && pwd)
 # la cartella del Verilator nuovo diventa assoluta una volta sola (il blocco di Antmicro fa cd ex); il nome non è
 # VERILATOR_BIN, che Verilator legge già come nome del suo programma (bin/verilator, docs/guide/environment.rst)
 if [ -n "${FNX_VERILATOR_DIR:-}" ]; then
@@ -11,7 +11,7 @@ if [ -n "${FNX_VERILATOR_DIR:-}" ]; then
   [ -x "$FNX_VERILATOR_DIR/verilator" ] || { echo "in $FNX_VERILATOR_DIR non c'è il programma verilator (serve la cartella bin)"; exit 2; }
   export FNX_VERILATOR_DIR
 fi
-cd "$W" || { echo "cartella di lavoro $W non trovata"; exit 2; }
+cd "$W"   # già controllata e resa assoluta alla riga 6
 cp "$QUI/prova1.sh" .
 riassunto() { grep -E '^%Error|Internal Error|^uscita' "$1.log" | cut -c1-300 | sort | uniq -c | sort -rn > "$LOG/$1.txt"; }
 # 0) controllo: esempio UVM di Antmicro con UVM 2020.3.1, comando del suo README (deve compilare e girare)
