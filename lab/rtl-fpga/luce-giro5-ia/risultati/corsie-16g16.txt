@@ -1,0 +1,6 @@
+# 16 tile: 5 corse alternate, taskset -c 2; 3000 cicli per tutti; lotti B=8 con 8 e con 16 corsie. MISURATO 19/12/2026.
+corsa 1 verilator 589 lotti_8corsie 565 rapporto_8 0.959 lotti_16corsie 640 rapporto_16 1.087
+corsa 2 verilator 600 lotti_8corsie 1114 rapporto_8 1.857 lotti_16corsie 527 rapporto_16 0.878
+corsa 3 verilator 594 lotti_8corsie 876 rapporto_8 1.475 lotti_16corsie 501 rapporto_16 0.843
+corsa 4 verilator 583 lotti_8corsie 477 rapporto_8 0.818 lotti_16corsie 444 rapporto_16 0.762
+corsa 5 verilator 575 lotti_8corsie 841 rapporto_8 1.463 lotti_16corsie 438 rapporto_16 0.762
