@@ -7,8 +7,8 @@ Stampa: righe lette e chiavi doppie; per le ricerche con risultati in tutti e du
 file diversi; ricerche passate da 0 a >0 e da >0 a 0 (con i primi file); ricerche fallite
 (-1 o vuote) nella vecchia e nella nuova; ricerche fallite in una sola delle due;
 per ogni ricerca con risultati in tutti e due, se l'insieme dei repo dei primi 10 file è cambiato.
-Limiti: gli stessi scritti in testa a confronta_github.awk (file come li scrive calcoli/github_codice.py); il totale si
-confronta come numero."""
+Limiti: quelli scritti in testa a confronta_github.awk (nei 4 CSV veri tutti rispettati); il totale si confronta
+come numero."""
 import csv, sys
 def leggi(p):
     d, righe, doppie = {}, 0, []

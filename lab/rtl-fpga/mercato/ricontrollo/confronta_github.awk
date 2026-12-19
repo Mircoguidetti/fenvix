@@ -3,9 +3,11 @@
 # vecchio e il nuovo: righe lette e chiavi doppie; chiavi solo da una parte; ricerche fallite (-1 o vuoto) in ciascun
 # file e in uno solo dei due; passaggi da 0 a >0 e da >0 a 0; e, per le ricerche con risultati in tutti e due, totale
 # cambiato (confronto numerico), insieme dei repo dei primi 10 file (parte del campo 5 prima di ":") e insieme dei file.
-# Limiti (fuori dai dati veri i due modi possono dare numeri diversi): file scritti da calcoli/github_codice.py, cioè
-# colonne azienda;org;parola;risultati;file in quest'ordine, senza virgolette e senza \r; totali interi sotto 2^53;
-# nomi dei file senza spazi. Nei 4 CSV veri: sempre 5 campi, 0 virgolette, 0 \r, 0 spazi nei nomi dei file.
+# Limiti (fuori da questi i due modi possono dare numeri diversi): colonne azienda;org;parola;risultati;file in
+# quest'ordine; nessuna riga vuota; nessuna virgoletta e nessun \r (calcoli/github_codice.py metterebbe virgolette solo
+# con un ";" in un percorso); ogni file nella forma org/repo:percorso, senza spazi (github_codice.py aggiunge " (fork)"
+# ai repo fork); totali interi sotto 2^53. Nei 4 CSV veri tutti rispettati: sempre 5 campi, 0 righe vuote,
+# 0 virgolette, 0 \r, 0 spazi e 0 "(fork)" nei nomi dei file.
 # Uso (da lab/rtl-fpga/mercato): awk -F';' -f ricontrollo/confronta_github.awk VECCHIO.csv NUOVO.csv
 function fallita(x) { return x == "" || x == "-1" }
 # insieme ordinato e senza doppi degli elementi di campo (separati da " | "); se solo_repo, tiene la parte prima di ":"
