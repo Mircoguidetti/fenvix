@@ -25,7 +25,7 @@ vals = ['0', '3', '5', '7', '-1', '', '00', '03']
 # righe fuori formato: tutti e due i programmi devono fermarsi con codice 2
 fuori = ['A;o;v;+3;', 'A;o;v;1_000;', 'A;o;v', 'A;o;v;5;o/p:x;y', 'A;o;v;5;"o/p:x"', 'A;o;v;5;o/p:x\r', 'A;o;v;5;o/p (fork):x',
          'A;o;v;5;10 | 1e1', 'A;o;v;5;o/p:x |  | o/q:y', '', ' ', 'A;o;v;9999999999999999;o/p:x', 'A;o;v;\u0665;o/p:x',
-         '"A";o;v;5;o/p:x', 'A;o;"v";5;o/p:x', 'Caf\u00e9;o;v;5;o/p:x', 'A;o;v;5;o/p:x\u00e9', 'A\to;o;v;5;o/p:x']
+         '"A";o;v;5;o/p:x', 'A;o;"v";5;o/p:x', 'Caf\udce9;o;v;5;o/p:x', 'A;o;v;5;o/p:x\u00e9', 'A\to;o;v;5;o/p:x']
 files = ['o/p:x', 'o/p:y', 'o/q:x', 'o/r:z']
 def riga(k):
     v = random.choice(vals); f = ' | '.join(random.sample(files, random.randint(1, 3))) if v not in ('0', '00', '-1', '') else ''
@@ -35,7 +35,7 @@ for caso in range(400):
     stesso = caso % 41 == 0  # lo stesso file passato due volte
     for nome in ('v',) if stesso else ('v', 'n'):
         keys = [random.choice('ABCDEFG') for _ in range(random.randint(0, 8))]
-        with open(f'{T}/{nome}.csv', 'w') as h:
+        with open(f'{T}/{nome}.csv', 'w', encoding='utf-8', errors='surrogateescape') as h:  # \udce9 = byte Latin-1 0xE9
             if not (nome == 'v' and caso % 37 == 0):
                 righe = [riga(k) for k in keys]
                 if caso % 7 == 3 and nome == random.choice('vn'): righe.insert(random.randint(0, len(righe)), random.choice(fuori))

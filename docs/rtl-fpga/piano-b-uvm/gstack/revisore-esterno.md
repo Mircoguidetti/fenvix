@@ -324,16 +324,28 @@ Corretti:
 - bassi: l'elenco dei limiti continuava a non bastare (righe con meno di 5 campi, BOM, "1_000", cifre non ASCII, la
   spiegazione delle virgolette). Invece di allungarlo, ora tutti e due i programmi controllano il formato e si fermano
   con codice 2 se un file non lo rispetta; la prova mette anche righe fuori formato e BOM (51 casi su 400: si fermano
-  tutti e due) e 15 casi fuori formato provati uno per uno (comandi non salvati; le stesse righe sono nella lista
-  `fuori` della prova); sui 4 CSV veri nessuno si ferma e le uscite sono uguali.
+  tutti e due) e 15 casi fuori formato provati uno per uno (comandi non salvati; 13 sono nella lista `fuori` della
+  prova di quel commit, gli altri 2 erano il BOM e una riga con 6 campi); sui 4 CSV veri nessuno si ferma e le uscite sono uguali.
 
 ## Seconda passata, giro 11 (19/12/2026, `git diff 8a8095c aa7f80e`)
 
 Revisore esterno: **PULITO** (0/0/0/1). gstack `review` full (`34-review-seconda-passata-giro11.md`): **PULITO** 0/0/0/2
 (INCOMPLETE come prima). Uscite e prova rifatte uguali; 3.000 casi a caso in più a testa, 48 casi fuori formato a mano:
 stessi file accettati e rifiutati, stessi numeri. Bassi, solo su file finti: il .py usciva con codice 1 (non 2) su byte
-non UTF-8, file UTF-16 o campi oltre 131.072 caratteri, mentre l'awk dava numeri; la prova non teneva il divieto di
+non UTF-8 o campi oltre 131.072 caratteri, mentre l'awk dava numeri (e su file UTF-16 con BOM, dove l'awk si fermava
+con 2); la prova non teneva il divieto di
 virgolette (i mutanti senza quel controllo passavano). Corretto: il formato chiede solo caratteri ASCII stampabili e
 tutti e due lo controllano; il .py legge le righe da sé (niente limite di 131.072); la prova ha 5 righe fuori formato
-in più (virgolette nella chiave, Latin-1, é, tab): ora 54 casi su 400 fermati da tutti e due, 0 diversi, e i due mutanti
+in più (virgolette nella chiave, Latin-1, é, tab; la riga "Latin-1" in
+realtà era scritta in UTF-8: corretto nel giro 12): ora 54 casi su 400 fermati da tutti e due, 0 diversi, e i due mutanti
 senza il controllo delle virgolette danno 3 diversi. Nota "5.800 casi" corretta in "fra 5.300 e 5.800".
+
+## Seconda passata, giro 12 (19/12/2026, `git diff aa7f80e f58bf28`)
+
+Revisore esterno: **PULITO** (0/0/0/2). gstack `review` full (`35-review-seconda-passata-giro12.md`): **PULITO** 0/0/0/1
+(INCOMPLETE come prima). Uscite e prova rifatte uguali; ogni byte da 0 a 255 in 10 punti del file, come vecchio e come
+nuovo (5.120 prove), più 3.500 e 4.500 casi a caso e 56 casi a mano: i due programmi accettano e rifiutano gli stessi
+file e danno gli stessi numeri, 0 diversi. Bassi: la riga "Latin-1" della prova era scritta in UTF-8, quindi un .py che
+torna a leggere in UTF-8 passava la prova (ora la prova scrive il byte 0xE9 vero: quel mutante dà 3 diversi, i programmi
+veri 0); il registro del giro 11 diceva "file UTF-16" in modo non preciso (corretto sopra). Nome di variabile `fuori` nel
+.py cambiato in `buone`.

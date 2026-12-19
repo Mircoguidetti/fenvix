@@ -18,7 +18,7 @@ def formato(p):
         dati = h.read()
     righe = dati.split(b'\n')
     if righe and righe[-1] == b'': righe.pop()
-    fuori = []
+    buone = []
     for i, b in enumerate(righe, 1):
         def ferma(msg): print(f'{p} riga {i}: {msg}', file=sys.stderr); sys.exit(2)
         if re.search(rb'[^ -~]', b): ferma('carattere non ASCII stampabile')
@@ -33,8 +33,8 @@ def formato(p):
         if c[4] != '':
             for t in c[4].split(' | '):
                 if not ELEMENTO.fullmatch(t): ferma('file non valido: ' + t)
-        fuori.append(dict(zip(CAMPI, c)))
-    return fuori
+        buone.append(dict(zip(CAMPI, c)))
+    return buone
 def leggi(p):
     d, righe, doppie = {}, 0, []
     for r in formato(p):
