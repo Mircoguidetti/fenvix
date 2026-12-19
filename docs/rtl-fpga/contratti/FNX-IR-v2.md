@@ -87,11 +87,20 @@ misura, costa uguale o più istruzioni (`RISULTATI-n5.md` §3).
 Clock generati da registri o logica; reset asincrono che non viene da una porta; reset attivo basso non nella forma
 `negedge porta`; discesa non nella forma `negedge porta`; clock usati come dati; `seq.clock_mux`; porte di clock
 con abilitazione diverse dalla cella `EICG_wrapper` di rocket-chip; clock non dichiarati con `--clock` o con
-rapporto non intero; più di 65.536 tick attivi in H; H oltre 4.194.304 tick base; registro scritto da più di un blocco `always`; memoria scritta da più di un
+rapporto non intero; più di 65.536 tick attivi in H o H oltre 4.194.304 tick base (questi due li ferma
+`abbassa.py`, prima del compilatore: `converti2` scrive ancora il testo v2); registro scritto da più di un blocco `always`; memoria scritta da più di un
 blocco `always`, con clock diversi o uguali (circt-verilog la divide in più registri-array con lo stesso nome);
 blocchi che circt-verilog lascia come processo (`llhd.process`, per esempio registri con e senza reset nello stesso
 `always`) o traduce usando il clock come segnale (variabile temporanea scritta con `=` in un blocco con reset
-asincrono).
+asincrono). Dal convertitore v0 (Q5, valgono anche per la v1 a più clock): `++` o `--` su un valore di 1 bit
+(circt-verilog 1.165 toglie la scrittura); un assegnamento usato come espressione in qualsiasi parte del design
+(`a ^ (k += 1)`, `k++` dentro un'espressione, anche in `always @*` e nelle funzioni); una funzione o task che scrive
+una variabile non sua (del modulo o con un nome gerarchico).
+
+Limite non fermato (revisore esterno del codice, giro 5; c'era già nella v0): un registro senza valore iniziale, con
+reset asincrono, che dopo il reset tiene sempre lo stesso valore (`if (r) q <= 110; else q <= q;`) circt-verilog lo
+sostituisce con la costante; il modello dà la costante anche prima del primo reset, dove Verilator dà X (0 nella
+copia 0). Con un valore iniziale nella dichiarazione il registro resta.
 
 ## 5. Banco e guscio a più clock (D9, D10; MISURATO in T10, `lab/rtl-fpga/n5-clock/guscio/`)
 

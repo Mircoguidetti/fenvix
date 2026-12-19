@@ -61,7 +61,7 @@ celle; non piazza e non dice la frequenza.
 
 **Cosa si sintetizza:** solo il banco dei registri del core: 2.048 registri da 17 bit (`V` 16 bit + `C`, `ISA.md`
 §1), 4 letture per ciclo (`LUT` legge 4 registri), lettura sincrona. Il contratto chiede **2 scritture per ciclo**:
-"una porta di scrittura dalla rete, oltre a quella della pipeline" (`ISA.md` §4 r. 123).
+"una porta di scrittura dalla rete, oltre a quella della pipeline" (`ISA.md` v1 §4 r. 123; nella v2 la regola è cambiata, vedi sotto).
 
 **Risultato (MISURATO, `a2/sintesi_a2.sh`, `risultati/a2-sintesi.txt` e `a2-*.stat`; il banco dei registri sta sempre in
 RAMB, mai in LUTRAM o flip-flop):**
@@ -99,9 +99,9 @@ due porte su registri diversi (pipeline in 0x00-0x3f, rete in 0x40-0x7f di ogni 
 scontro sullo stesso registro.
 
 **Cosa vuol dire:**
-- Con il contratto di oggi (2 scritture) e un clock solo, tutte le forme sintetizzate usano 8 BRAM per core: il tetto
+- Con il contratto v1 (2 scritture) e un clock solo, tutte le forme sintetizzate usano 8 BRAM per core: il tetto
   è **210 / 252 core per FPGA**, e la 2d lo raggiunge. È **meno dei 266 / 320 di oggi** (`CAPACITA.md` r. 101, -21%):
-  con `ISA.md` §4 com'è, O8 non aggiunge core (il tetto passa dalle URAM ai BRAM) e il +58% di O8 non c'è. Con 1
+  con `ISA.md` v1 §4, O8 non aggiunge core (il tetto passa dalle URAM ai BRAM) e il +58% di O8 non c'è. Con 1
   scrittura o con il banco diviso si resta a 4 BRAM e **420 / 504**: il doppio di 210 / 252.
 - **Frequenza della variante 4 (RIPORTATO, AMD DS923 tab. 33):** i BRAM della Virtex UltraScale+ arrivano a 718 / 637 /
   575 MHz in modo READ_FIRST (gradi -3 / -2 / -1) e a 825 / 737 / 645 MHz in WRITE_FIRST o NO_CHANGE. A frequenza
@@ -111,25 +111,29 @@ scontro sullo stesso registro.
   (RIPORTATO, HDK di AWS, `aws/aws-fpga` ramo `f2`, `hdk/common/shell_stable/build/scripts/build_all.tcl`:
   `set DEVICE_TYPE "xcvu47p-fsvh2892-2-e"`): lì il core della variante 4 va al più a 318 MHz in READ_FIRST, e a
   **368 MHz** se in ogni ciclo del core il BRAM fa prima le letture e poi le scritture in due cicli suoi diversi (così
-  può stare in NO_CHANGE, 737 MHz; le due scritture vanno sempre su registri diversi, `ISA.md` r. 124-125; idea del
+  può stare in NO_CHANGE, 737 MHz; le due scritture vanno sempre su registri diversi, `ISA.md` v1 r. 124-125; idea del
   revisore esterno del giro 5, STIMATO, non sintetizzata).
   Sono tetti del solo BRAM: il core intero si vede con la sintesi della fase 3 (O1).
 - Manticore non ha questo problema: i messaggi della rete diventano istruzioni `SET` scritte nella memoria di
   programma, quindi il banco ha una sola porta di scrittura (RIPORTATO, arXiv 2301.09413, app. A.2: "Each message is
   translated on the fly to a SET instruction and is written into instruction memory"; §5.1: "four write-mirrored and
-  identical BRAMs"). `ISA.md` r. 126 dice "Differenza da Manticore: nessuna", ma la r. 123 (porta della rete in più) è
-  una differenza.
+  identical BRAMs"). `ISA.md` v1 r. 126 diceva "Differenza da Manticore: nessuna", ma la r. 123 (porta della rete in più) era
+  una differenza (corretto nella v2).
 - **Raccomandazione (decisione di Mirco, perché cambia il contratto `ISA.md` §4):** tenere 4 BRAM per core in uno di
   due modi. (a) Come Manticore: la porta della rete scrive nella memoria di programma come `SET` (1 scrittura nel
   banco, variante 1); costa un'istruzione per messaggio ricevuto e una porta di scrittura sulla memoria di programma
   (da mettere d'accordo con A5, che vuole la seconda porta della URAM di programma per un secondo programma). (b) Banco diviso (variante 3): i `SEND` scrivono solo
   nei registri 1.024-2.047, la pipeline solo in 0-1.023; nessuna istruzione in più, ma metà dei registri per ciascuno.
-  Con tutti e due restano i 420 / 504 core per FPGA usati per O8. La variante 4 (2 BRAM, 2 scritture, `ISA.md` com'è)
+  Con tutti e due restano i 420 / 504 core per FPGA usati per O8. La variante 4 (2 BRAM, 2 scritture, `ISA.md` v1)
   darebbe 533 / 640 con O8 "1 su 4" (640 / 768 con "1 su 8", che con 2 BRAM conviene, `N4-MEMORIA.md` "In breve"
   punto 2; e lì O5 si riapre, punto 3) senza cambiare il contratto, ma con il core al più a 368 MHz sulla FPGA di F2
   (sopra): va bene
-  solo se la frequenza scelta per il core nella fase 3 sta sotto quel tetto. Con il contratto com'è e un clock solo:
+  solo se la frequenza scelta per il core nella fase 3 sta sotto quel tetto. Con il contratto v1 e un clock solo:
   210 / 252 (variante 2d).
+- **Decisione di Mirco (19/12, 07:40 UTC): banco diviso (b).** La misura dopo la decisione (`BANCO-DIVISO.md`) mostra
+  che la metà per la pipeline non basta a 3 core di Gemmini su 80, e che la rete usa al più 133 registri: il contratto
+  (`ISA.md` v2) dà alla rete i registri 1.792-2.047 (Rn = 256, parte della rete in LUTRAM), sempre 4 BRAM e 420 / 504
+  core per FPGA. Rn = 256: proposto da Claude, confermato da Mirco il 19/12.
 
 ## Revisione
 

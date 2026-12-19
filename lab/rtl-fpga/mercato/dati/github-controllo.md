@@ -15,7 +15,7 @@ sono dell'azienda. I "sì" sono in `dati/github-esito.csv` (letto da `calcoli/pr
 | Azienda | Org | Parola (risultati) | Esito | Motivo |
 |---|---|---|---|---|
 | Tenstorrent | tenstorrent | verilator 2068, cocotb 2396, uvm 1148 | sì, sì, sì | tt-oca-harness: lint e banchi DV con Verilator, cocotb e UVM |
-| FuriosaAI | furiosa-ai | verilator 32, cocotb 98 | sì, sì (+ VCS/Questa) | cocotbext-fcov: "Executable pilots (Verilator + VCS + Questa)" |
+| FuriosaAI | furiosa-ai | verilator 32, cocotb 98 | verilator no (solo negli esempi della libreria: ricontrollo del 19/12), cocotb sì | cocotbext-fcov: "Executable pilots (Verilator + VCS + Questa)" |
 | Enfabrica | enfabrica | verilator 8 | sì | monorepo: bazel/eda/examples/verilator, contenitore di sviluppo hw con Verilator |
 | Tachyum | Tachyum-Open-Source | verilator 5 | sì | fma-rtl: "f_mul_add Verilator testbench" |
 | AMD | amd | verilator 10, cocotb 24 | sì, sì | mini-isp: Makefile e test cocotb (progetto piccolo, gruppo non detto) |

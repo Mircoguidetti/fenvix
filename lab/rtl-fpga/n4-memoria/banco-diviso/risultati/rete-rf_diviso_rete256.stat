@@ -1,0 +1,80 @@
+
+3. Printing statistics.
+
+=== $paramod\copia_1r1w_256\A=s32'00000000000000000000000000001000 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       10 wires
+      196 wire bits
+        6 public wires
+       52 public wire bits
+        6 ports
+       52 port bits
+        1 cells
+        1   RAMB18E2
+
+=== $paramod\copia_1r1w_256\A=s32'00000000000000000000000000001011 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       10 wires
+      202 wire bits
+        6 public wires
+       58 public wire bits
+        6 ports
+       58 port bits
+        1 cells
+        1   RAMB36E2
+
+=== rf_diviso_rete256 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      192 wires
+      481 wire bits
+       27 public wires
+      308 public wire bits
+       15 ports
+      168 port bits
+      245 cells
+        1   BUFG
+        4   FDRE
+      100   IBUF
+       72   LUT3
+       68   OBUF
+        8 submodules
+        4   $paramod\copia_1r1w_256\A=s32'00000000000000000000000000001000
+        4   $paramod\copia_1r1w_256\A=s32'00000000000000000000000000001011
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      253 rf_diviso_rete256
+        1 $paramod\copia_1r1w_256\A=s32'00000000000000000000000000001000
+        1 $paramod\copia_1r1w_256\A=s32'00000000000000000000000000001011
+
+        +----------Count including submodules.
+        | 
+      272 wires
+     2073 wire bits
+       75 public wires
+      748 public wire bits
+       63 ports
+      608 port bits
+        - memories
+        - memory bits
+        - processes
+      253 cells
+        1   BUFG
+        4   FDRE
+      100   IBUF
+       72   LUT3
+       68   OBUF
+        4   RAMB18E2
+        4   RAMB36E2
+        8 submodules
+        4   $paramod\copia_1r1w_256\A=s32'00000000000000000000000000001000
+        4   $paramod\copia_1r1w_256\A=s32'00000000000000000000000000001011
+

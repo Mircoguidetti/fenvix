@@ -1,0 +1,81 @@
+# Revisore esterno del passo 2 (PIANO-v4, Piano B UVM anticipato)
+
+Ogni giro: un'istanza nuova di Claude con solo i file e la domanda. Rapporti delle skill gstack nella stessa cartella.
+
+## Giro 1 (19/12/2026, commit 2dbad82)
+
+Domanda 1 (piano): **PULITO** (0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO). Rifatti `margine.py` e `margine.awk` (uguali), la
+prova slang con `pyslang==9.1.0` (uguale), i conteggi 29/26/3 dai log, `gruppi.py`; lette UG900, licenze AMD, forum
+Altair; rete verso AMD: 403.
+- M1 U5c "con il Verilator del momento" non può dare un dato nuovo (`installa.sh` fissa la 5.054 con l'hash) e "con il
+  guscio" contraddice "così come sono". Corretto: parte 1 con l'ultimo tag in una cartella a parte, parte 2 (guscio)
+  nella 5b.
+- B1 rimando alla sezione 9 voce 8 che non parlava della riga di vendita. Corretto (voce 8 ora la nomina).
+- B2 C1 è "UVM o simulatore a pagamento". Corretto (81 con UVM, 21 con simulatore nominato).
+- Nota: UG973 dà il limite di xsim in BASIC (50 K istanze). Usato.
+
+Domanda 2 (mercato, correzioni del giro 10): **PULITO** (0/0/0/1).
+- B1 frasi del 18/12 su "Piano B" al presente e "riga 498". Corrette.
+
+gstack (stesso giro, `01-plan-eng-review.md`, `02-plan-ceo-review.md`): **NON PULITO**, 1 ALTO in tutte e due: il chip
+della UART di OpenTitan ha il reset asincrono attivo basso (14 `negedge rst_ni`, ricontato), che FNX-IR v0 ferma: U5c
+con il guscio, P2 e P3 sulla UART dipendono da N5. Corretto: U5c parte 2 dopo N5, P3 prima su un banco di U5.
+
+## Giro 2 (19/12/2026, commit 1b6e92e)
+
+Revisore esterno: **NON PULITO** (0 CRITICO, 1 ALTO, 1 MEDIO, 1 BASSO). Rifatti `margine.py` e `.awk` (uguali), la prova
+slang, la prova di P1 su due librerie, i conteggi di C1; lette UG973, UG900, licenze AMD, guida AWS F2, Altair.
+- A1 ALTO: il banco della UART legge 4 segnali interni (`dut.uart_core.*`, `tb.sv` r. 84-87; ricontrollato): con un
+  guscio fatto solo di porte l'elaborazione si ferma in ogni simulatore. Difesa cercata: U3 copre solo `uvm_hdl_*`, U4
+  solo `bind`; nessuna voce lo copre. Corretto: G5 (4-8 h, nella 5b) e dipendenza di U5c parte 2 da G5.
+- M1 U5c parte 1 rimetteva Verilator 5.054 per `ambiente.sh`. Corretto: opzione `VERILATOR_BIN` in `prova1.sh` ed
+  `esegui.sh`, versione in `log/versione.txt` (provato con un `verilator` finto).
+- B1 ore di f2 per P3 sull'host assenti da §7 e §9. Corretto.
+
+gstack (`03-plan-eng-review-giro2.md`, `04-plan-ceo-review-giro2.md`): **PULITO** 0/0/3/3 e 0/0/3/2. Corretti: convertitore
+fermato per memoria sulla UART (misurato dalla revisione; ora dipendenza scritta, da chiedere a Mirco); stesso M1;
+fermate del reset di FNX-IR v2 §5 nel guscio della UART (U5c parte 2 ora 4-8 h); §1 senza le aggiunte del 19/12;
+ore di f2 per P3; prova di P1 su due librerie.
+
+## Giro 3 (19/12/2026, commit 8aa7aca)
+
+Revisore esterno: **PULITO** (0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO). Rifatti margine (uguale), la prova `obj_12b` con
+Verilator vero (3 errori), slang, i conteggi di C1; lette UG973, UG900, licenze AMD, guida AWS F2, Altair.
+- M1 G5: `rx_enable` e `rx_sync` sono fili, che la ricerca dei nomi non conosce. Corretto: sonda `out` nel convertitore,
+  da stimare con la sua correzione.
+- B1 `esegui.sh` senza `LOG` sovrascrive i riassunti di 5.054. Corretto: istruzioni con `LOG`.
+- B2 il totale della 5b non diceva le ore del rimedio. Corretto.
+
+gstack (`05-plan-eng-review-giro3.md`, `06-plan-ceo-review-giro3.md`, `07-review-giro3.md`): **NON PULITO**, 1 ALTO in
+tutte e tre: `VERILATOR_BIN` è già letta da Verilator come nome del suo programma (`bin/verilator` r. 219, ricontrollato
+sul 5.054 installato), quindi l'opzione falliva con il Verilator vero. Corretto: `FNX_VERILATOR_DIR`, resa assoluta prima
+del `cd`, uscita 2 se la cartella non c'è; `rm -rf obj_ex` prima della compilazione di Antmicro. Provato il 19/12 con un
+`verilator` finto (usato da tutte e 5 le compilazioni) e con il Verilator vero passato per una cartella relativa: stessi
+esiti 29/26/3 e UVM_ERROR 0. Bassi corretti: sonda di G5, convertitore sui chip di U5, totale della 5b.
+
+## Giro 4 (19/12/2026, commit f40c67a)
+
+Revisore esterno: **PULITO** (0/0/0/4). Rifatti gli script con un `verilator` finto e con il vero per cartella relativa
+(29/26/3/33, UVM_ERROR 0, uscita 2 se la cartella manca), margine, costi, slang, P1, conteggi di C1; letta UG973 e la
+guida AWS. Bassi corretti: chiavi AWS anche alla 5b; dipendenze di G5 (sonda) e di P2/P3 (un banco di U5) in §3; N2
+non contato nel totale della 5b (ora detto); U3 e C6 rimandano a N1.
+
+gstack (`08-plan-eng-review-giro4.md`, `09-plan-ceo-review-giro4.md`, `10-review-giro4.md`): **PULITO** 0/0/2/3,
+0/0/2/3, 0/0/1/2. Corretti: la sonda di G5 cambia il contratto (`controlla_porte` la ferma: ora scritto, con versione
+nuova e padrone); `esegui.sh` ripiegava in silenzio se la cartella non conteneva `verilator` (ora esce con 2; provato
+con il prefisso `inst` senza `bin`), `--version 2>&1`, `cd "$W" || exit 2` (provato), commenti con `$LOG`; riga di G5
+in §3.
+
+## Giro 5 (19/12/2026, commit 000847e)
+
+Revisore esterno: **PULITO** (0/0/0/2). Rifatti gli script con Verilator vero e finto, cartelle relative, uscite 2
+(29/26/3/33, UVM_ERROR 0), margine, costi, calendario, slang, P1 su tre librerie, conteggi di C1; lette UG973, licenze
+AMD, guida AWS, Altair.
+- B1 `esegui.sh` con la cartella di lavoro relativa dava riassunti sbagliati con uscita 0. Corretto: `W` resa assoluta
+  subito, uscita 2 se non c'è (provato: relativa dà 29/26/3; inesistente esce con 2).
+- B2 P1: `nm` vede le funzioni usate, non `verilated.h` incluso. Corretto il testo (regola sui simboli, libreria di
+  prova che chiama `Verilated::time()`).
+
+gstack (`11-plan-eng-review-giro5.md`, `12-plan-ceo-review-giro5.md`, `13-review-giro5.md`): **PULITO** 0/0/0/3,
+0/0/0/3, 0/0/0/2. Corretti: frase "esce con 2 dopo `ambiente.sh`" (i controlli sono prima); `W` relativa (stesso B1);
+§9 voce 10 ora nomina anche il contratto FNX-IR, `controlla_porte` e il generatore del guscio per la sonda.

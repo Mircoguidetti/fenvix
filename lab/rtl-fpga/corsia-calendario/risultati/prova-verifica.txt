@@ -1,0 +1,2 @@
+gruppo: controllo vero 0 errori; 4 rotture trovate tutte
+separati: controllo vero 0 errori; 4 rotture trovate tutte

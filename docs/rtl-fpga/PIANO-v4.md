@@ -18,7 +18,7 @@ mostrare: 12/03/2027, 12,4 settimane (STIMATO). Fatto tutto in fila, una fase do
 fa risparmiare 9,3 settimane senza spendere un euro in più: si spendono gli stessi soldi, solo prima.
 
 **Quanto costa:** 1.752,40 € con IVA stimati nelle fasi 3a-6, tetto bloccato 3.818,16 € (STIMATO,
-`lab/rtl-fpga/piano-v4/costi_v4.py`, rifatto in `costi_v4_awk.sh`: stesso risultato). Le aggiunte del 17/12 hanno voci a pagamento fuori
+`lab/rtl-fpga/piano-v4/costi_v4.py`, rifatto in `costi_v4_awk.sh`: stesso risultato). Le aggiunte del 17/12 e del 19/12 (Piano B UVM anticipato) hanno voci a pagamento fuori
 da questo tetto, ciascuna con un sì a parte (sezione 7, sotto la tabella). Il v3 diceva 1.548,48 €: era
 basso, perché contava le sintesi a 6 ore (fase 3) e a 8 ore (fase 4) quando lo stesso piano dice 6-16 ore, e non contava la simulazione con il
 kit AWS (sezione 7). Fasi 0, 1 e 2: 0 €.
@@ -44,6 +44,9 @@ Architettura, concorrenti, vincolo F2 (le 8 FPGA si parlano solo tramite la memo
 restano quelli del piano v3, sezioni "Cosa costruiamo", "Concorrenti", "Vincolo F2" e "Prezzi": sono fatti
 verificati in 4 giri di revisore e non cambiano. Cambiano i costi (sezione 7).
 Aggiunta del 16/12/2026: Lotus (MIT, stesso metodo nostro su 8 FPGA) e FireAxe in `CONCORRENTI-16-12.md`.
+Nota del 19/12/2026: sulla riga "cosa vendiamo e a chi" di questa sezione lo studio di mercato trova da 1 a 4
+aziende (`mercato/MERCATO.md`, ricontrollato); il Piano B UVM anticipato (fase 5) serve ad arrivare alle aziende con
+UVM e simulatore a pagamento. La riga resta questa: cambiarla è una decisione grande di Mirco (sezione 9 voce 8).
 
 ## 3. Cosa dipende da cosa, e perché
 
@@ -70,6 +73,10 @@ Regola: un lavoro aspetta un altro solo se usa la sua uscita. Altrimenti va in p
 | Fase 5, prova finale | fine fase 4 | la prova è sul SoC grande sulle 8 FPGA |
 | Giro "corri da solo", parte 1 (fase 4) | regola nell'ISA (padrone dell'ISA, aggiunta del 17/12) | il giro tiene fermi gli ingressi, che l'ISA v1 oggi vieta (§6) |
 | UVM (fase 5, U0 e U3-U5b) | U0: guscio a mano di G0; U3-U5b: guscio generato (G1-G4); stesso thread | UVM gira sul guscio; come tutto il motore oggi vale solo per chip con un clock (FNX-IR §1); per i chip con più clock serve prima il lavoro sui più clock (U6, sezione 9 voce 9) |
+| Piano B anticipato (fase 5: P0, P1, U5c parte 1) | P0: guscio a mano di G0 e guscio generato (G1-G4); P1: G1-G2; U5c parte 1: solo un Verilator all'ultimo tag | P0 e P1 controllano il guscio, quindi lo aspettano; U5c parte 1 usa il banco di OpenTitan e Verilator, non il guscio |
+| U5c parte 2 (5b) | G4, G5, N5 (FNX-IR v2) e una correzione del convertitore | il chip della UART ha il reset asincrono attivo basso, che FNX-IR v0 ferma e FNX-IR v2 accetta; il banco legge segnali interni (G5); il convertitore oggi finisce la memoria su quel chip |
+| G5 (5b) | G1-G2 (ricerca dei nomi), G4 e, per i fili, la sonda nel convertitore e nel FNX-IR (sì di Mirco) | i registri interni si leggono con la ricerca dei nomi; i fili solo con la sonda |
+| P2 (xsim, nella 5b) e P3 (simulatore a pagamento) | G4, un banco di U5 e un sì di Mirco; per il banco della UART anche U5c parte 2 | provano il guscio in un simulatore che non è Verilator; P2 chiede un account e la rete verso AMD (voce A) o ore di m7i (voce B), P3 una licenza |
 | Fase 5b (cocotb, K0-K2) | guscio della fase 5 (G1-G4); per ordine, UVM finita e prova finale della fase 5 | il motivo tecnico è il guscio, che cocotb usa così com'è; il resto è un ordine, non un fatto tecnico: Mirco ha deciso il 17/12/2026 prima UVM e poi cocotb, e dopo la prova finale cocotb non sta né nel margine della fase 5 né sul cammino critico (sezione 6, fase 5b) |
 | Fase 6, riga di comando e CI | sintesi della fase 4 (giorno 63,5) | la riga di comando avvia l'immagine FPGA finale |
 | Fase 6, prova di un estraneo | fine fase 5 | l'estraneo usa i testbench veri |
@@ -111,8 +118,9 @@ modi (visita ricorsiva in Python, rilassamento avanti e indietro in awk): stesso
 **Margini (STIMATI, giorni che un'attesa può durare in più senza spostare la fine):** quota F2 10 g (può arrivare
 fino al 09/01/2027); quota Standard 15,5 g; sì di Mirco alla fase 2 e alla fase 3: 0,5 g ciascuno, quindi su quei due
 sì ogni giorno di ritardo oltre la mezza giornata sposta la fine di un giorno; sì alla 3a 19,5 g, alla fase 4 10 g,
-alla fase 5 13,5 g, alla fase 6 8 g. Le aggiunte del 17/12 ("corri da solo", cocotb, UVM) non sono in questo
-calendario: il loro effetto è scritto nella fase 5, sotto la tabella del banco del cliente (UVM, poi cocotb).
+alla fase 5 13,5 g, alla fase 6 8 g. Le aggiunte del 17/12 ("corri da solo", cocotb, UVM) e del 19/12
+(Piano B anticipato: P0, P1, U5c parte 1 nel margine della fase 5, +3-6 h; G5, U5c parte 2 e P2 nella 5b) non sono in questo calendario: il loro
+effetto è scritto nella fase 5, sotto la tabella del banco del cliente (UVM, poi cocotb).
 
 **Quanti thread insieme:** al massimo 3 thread di costruzione nello stesso momento, in tre periodi: 24-25/12/2026
 (fasi 1, 2, 3a), 02-03/01/2027 (fasi 2, 3a, 3) e 01-03/02/2027 (fasi 3, 4, 5).
@@ -141,7 +149,7 @@ calendario: il loro effetto è scritto nella fase 5, sotto la tabella del banco 
   `installa.sh` in ogni thread che li usa (+2 g per thread, fuori dal cammino critico per le fasi 3, 4 e 5; +2 g sulla
   fine se serve alla fase 2); C: compressi nel repo solo se sotto 10 MB.
 - **Credenziali AWS:** Mirco crea un utente con permessi limitati e le sue chiavi; vanno nei segreti dell'ambiente
-  dei thread a pagamento (3a, 3, 4, 5, 6), mai nel repo. Ogni thread a pagamento controlla prima le quattro
+  dei thread a pagamento (3a, 3, 4, 5, 5b, 6), mai nel repo. Ogni thread a pagamento controlla prima le quattro
   protezioni di spesa.
 - **Ogni passo passa da gstack e dal revisore esterno** prima di dirsi finito (righe "gstack e revisore" nelle
   tabelle). Ai punti di approvazione decido io e scrivo "deciso da Claude, da rivedere".
@@ -464,17 +472,20 @@ su lr10 quando il banco tocca il chip a ogni ciclo (STIMATO, `lab/rtl-fpga/testb
 | G1-G2: generatore del guscio dal FNX-IR, DPI-C sopra `libmotore.so`, ricerca dei nomi in C++ | 11-17 h | le porte sono già nel FNX-IR; oggi i nomi si risolvono solo in Python |
 | G3: tempi intorno al fronte e uscite che dipendono da ingressi dello stesso ciclo (fotografia, `vcycle`, ripristino) | 10-15 h | la parte dove si sbaglia in silenzio |
 | G4: prove del guscio contro Verilator sui 3 chip della fase 1 | 6-10 h | hash per ciclo uguale |
-| U3: accesso "da dietro" ai registri (`uvm_hdl_*`): UVM compilato senza `UVM_NO_DPI`, con le funzioni C `uvm_hdl_*` scritte da noi sopra la ricerca dei nomi; `force` e `release` fermati con un messaggio | 5-8 h | i banchi UVM usano spesso il backdoor; NON VERIFICATO che Verilator accetti questa variante; vale sul modello C++: su FPGA l'host scrive solo ingressi e scambi (ISA §2 punto 4 e §6, "Posti dell'host"), quindi lì il deposito si ferma con un messaggio finché l'ISA non lo permette (da stimare) |
+| U3: accesso "da dietro" ai registri (`uvm_hdl_*`): UVM compilato senza `UVM_NO_DPI`, con le funzioni C `uvm_hdl_*` scritte da noi sopra la ricerca dei nomi; `force` e `release` fermati con un messaggio | 5-8 h | i banchi UVM usano spesso il backdoor; NON VERIFICATO che Verilator accetti questa variante; vale sul modello C++: su FPGA l'host scrive solo ingressi e scambi (ISA §2 punto 4 e §6, "Posti dell'host"), quindi lì il deposito si ferma con un messaggio finché l'ISA non lo permette (stimato nel frattempo da N1, sezione 11: scrittura dello stato 0-0,5 g più la regola nell'ISA, `controllo-piano/CONTROLLO.md` §N1) |
 | U4: asserzioni legate al chip con `bind`: restano solo quelle sulle porte, le altre si elencano | 3-5 h | metterle nel motore è un lavoro grande (40-80 h), dopo |
 | U5: prove su 2-3 banchi UVM pubblici che girano in Verilator, su chip con un clock | 12-20 h | stesso esito e stessa copertura con e senza guscio |
+| U5c, parte 1 (Piano B anticipato, 19/12): collaudo sul banco UVM della UART di OpenTitan con l'ultimo rilascio di Verilator, all'inizio accanto a U0: `lab/rtl-fpga/mercato/uvm/prepara.sh` ed `esegui.sh`, con un Verilator compilato a parte all'ultimo tag (`git ls-remote`) e passato con `LOG=<cartella nuova> FNX_VERILATOR_DIR=<cartella>/bin` (opzione aggiunta il 19/12: la cartella va davanti nel PATH dopo `ambiente.sh`; se la cartella non c'è o non contiene `verilator`, o se la cartella di lavoro non c'è, lo script esce con 2 prima di compilare; le cartelle possono essere relative e la versione usata finisce in `versione.txt` dentro `LOG`; il nome non è `VERILATOR_BIN`, che Verilator legge già come nome del suo programma; provato il 19/12 con un `verilator` finto, che viene usato da tutte e 5 le compilazioni, e con il Verilator vero passato per una cartella relativa: stessi esiti 29/26/3 e `UVM_ERROR 0`, MISURATO), senza cambiare `installa.sh`; se l'ultimo tag è ancora 5.054 (oggi sì) non si rifà, il risultato c'è già | 1-2 h | è un banco scritto per VCS che il 18/12 non compila con Verilator 5.054 (29 errori con UVM 2020.3.1, 26 con UVM 1.2, 3 senza la definizione `VERILATOR`; MISURATO, `mercato/uvm/RISULTATI-UVM.md`); `installa.sh` fissa la 5.054 con il suo hash, quindi solo una versione più nuova può dare un dato nuovo. Se compila e gira, il banco entra fra quelli di U5 (dopo N5, vedi parte 2); se no, si scrive dove si ferma. La parte 2 (guscio della UART per P2 e P3) è nella 5b |
+| P0 (Piano B anticipato): controllo slang sul guscio a mano di G0 e su ogni guscio generato in G4 | 1-2 h | il Piano B compila il guscio nel simulatore del cliente, e Verilator accetta anche costrutti suoi (`$c` compila con uscita 0); slang (`pyslang==9.1.0`, `--only-binary :all:`, cartella isolata) segnala le funzioni di sistema proprie di Verilator con l'avviso `unknown-sys-name`, che `lab/rtl-fpga/mercato/guscio-slang/prova.py` conta ed esce con 1 (MISURATO su 3 esempi, `guscio-slang/LEGGIMI.md`). Il guscio passa G4 solo con 0 errori e 0 funzioni sconosciute |
+| P1 (Piano B anticipato): il lato C del guscio usa solo `svdpi.h` (lo standard IEEE 1800) e nessuna funzione di Verilator; prova: `nm -D --undefined-only` sulla libreria del guscio non deve nominare simboli di Verilator (il controllo vede le funzioni usate, non i file inclusi: una libreria che include `verilated.h` senza usarlo passa, ed è giusto, perché per il simulatore del cliente contano i simboli); il controllo si prova prima su due librerie, una con solo `svdpi.h` (passa) e una che chiama una funzione di Verilator, per esempio `Verilated::time()` (deve fermarsi), come P0 su `$c` | 1-2 h | il simulatore del cliente carica la stessa libreria con `-sv_lib` (VCS, Xcelium, Questa; per xsim RIPORTATO in AMD UG900) e lì le funzioni di Verilator non esistono |
 | U5b: prove UVM scritte apposta per ogni caso di G3 (attese di fronte, uscite dello stesso ciclo) | 6-10 h | le prove che prima faceva K2 con cocotb (`STIMA.md` §3, K2: 6-10 h); K2 resta nella 5b per cocotb |
-| C6: su FPGA, il guscio usa il giro "corri da solo" (fase 3 e 4) | 10-20 h | prove su 1 FPGA (PicoRV32, Rocket, SoC medi): 5-10 h di f2.6xlarge dentro le 40 h già previste (sezione 7); prova sul SoC grande sulle 8 FPGA: il test UVM fa da banco della prova finale, dentro le sue 5 h di f2.48xlarge. 0 € in più, deciso da Claude, da rivedere; se servono ore in più, 2,23 €/h su f2.6xlarge e 17,80 €/h su f2.48xlarge, con il sì di Mirco. Nessuna sintesi in più. Su FPGA la fotografia di G3 non si può ripristinare: l'host scrive solo le parole degli ingressi e le destinazioni degli scambi (ISA §2 punto 4 e §6, "Posti dell'host"); quindi su FPGA vale il piano B di G3 (uscite solo al fronte) finché il padrone dell'ISA non aggiunge la scrittura dello stato (da stimare) |
-| **Totale** | **75-125 h di lavoro, 0 € in più** | 65-105 h sul modello C++ (guscio 33-52 h più UVM 26-43 h, come "UVM da solo, con il guscio" in `STIMA.md` §4, più U5b 6-10 h), il resto su FPGA dentro le ore della prova finale |
+| C6: su FPGA, il guscio usa il giro "corri da solo" (fase 3 e 4) | 10-20 h | prove su 1 FPGA (PicoRV32, Rocket, SoC medi): 5-10 h di f2.6xlarge dentro le 40 h già previste (sezione 7); prova sul SoC grande sulle 8 FPGA: il test UVM fa da banco della prova finale, dentro le sue 5 h di f2.48xlarge. 0 € in più, deciso da Claude, da rivedere; se servono ore in più, 2,23 €/h su f2.6xlarge e 17,80 €/h su f2.48xlarge, con il sì di Mirco. Nessuna sintesi in più. Su FPGA la fotografia di G3 non si può ripristinare: l'host scrive solo le parole degli ingressi e le destinazioni degli scambi (ISA §2 punto 4 e §6, "Posti dell'host"); quindi su FPGA vale il piano B di G3 (uscite solo al fronte) finché il padrone dell'ISA non aggiunge la scrittura dello stato (stimata nel frattempo da N1, sezione 11: 0-0,5 g più la regola nell'ISA, `controllo-piano/CONTROLLO.md` §N1) |
+| **Totale** | **78-131 h di lavoro, 0 € in più** | 68-111 h sul modello C++ (guscio 33-52 h più UVM 26-43 h, come "UVM da solo, con il guscio" in `STIMA.md` §4, più U5b 6-10 h, più P0, P1 e U5c 3-6 h del Piano B anticipato), il resto su FPGA dentro le ore della prova finale |
 
 **Ordine nel thread della fase 5** (un lavoro alla volta): G0 e U0 all'inizio, dopo l'installazione (dicono subito se
-la strada regge con UVM); G1-G4 e U3-U5b dopo le primitive e i riscv-tests sul modello, prima della prova finale; C6
+la strada regge con UVM), con U5c parte 1 e il primo P0 sul guscio a mano di G0; G1-G4 (con P0 e P1 dentro G4) e U3-U5b dopo le primitive e i riscv-tests sul modello, prima della prova finale; C6
 dentro la prova finale. Calendario non ricalcolato (STIMATO, `lab/rtl-fpga/ordine-uvm/margine.py`, rifatto in
-`margine.awk` con lo stesso risultato): guscio e UVM (65-105 h) e la parte 1 nel runtime host (6-10 h; F4.1 ha 3 g prima
+`margine.awk` con lo stesso risultato): guscio e UVM (65-105 h, senza le voci del 19/12 scritte nel paragrafo dopo) e la parte 1 nel runtime host (6-10 h; F4.1 ha 3 g prima
 di spostare F4.2 e 10 g prima di spostare la fine, e la fase 5 la aspetta) usano il margine della fase 5: con 8 h al
 giorno sono 8,9-14,4 giorni: nel caso basso stanno nei 13,5 giorni (restano 4,6 giorni), nel caso alto li superano di
 0,9 giorni senza il rimedio qui sotto, e con il rimedio sono 12,1-12,5 giorni e restano 1,0-1,4 giorni (U5 su 3 o 2 banchi) (con cocotb al posto di
@@ -486,6 +497,13 @@ non cambiato dall'ordine nuovo). Rimedio se il margine non basta (caso alto, o r
 primo banco pubblico passano nella fase 5b, prima di cocotb (3-5 h più 6-13,3 h, cioè 9-18,3 h fuori dal margine, STIMATO: U5
 diviso in parti uguali fra 2 o 3 banchi), deciso da Claude, da rivedere.
 
+**Con il Piano B anticipato (19/12/2026)** P0, P1 e U5c parte 1 aggiungono 3-6 h al margine della fase 5: in tutto 74-121 h,
+9,25-15,1 giorni con 8 h al giorno; nel caso basso restano 4,25 giorni, nel caso alto si supera di 1,6 giorni senza il
+rimedio, e con il rimedio sono 12,8-13,3 giorni e restano 0,25-0,67 giorni (U5 su 2 o 3 banchi). Con il ritmo della
+fase 2 sarebbero 37,6-61,4 giorni (STIMATO, `lab/rtl-fpga/piano-b-uvm/margine.py`, rifatto in `margine.awk`: stesso
+risultato). Il cammino critico non cambia: le voci nuove sono tutte sul modello C++, prima della prova finale. U5c
+parte 2, G5 e P2 sono nella 5b, fuori dal margine.
+
 Le ore sono di lavoro (8 h = un giorno di lavoro), non giorni di calendario del piano, che contano con un altro ritmo
 (fase 2: 26 g del piano più 7,5 g di un memo per circa 66 h, `fase2/PROGETTO-fase2.md` r. 231).
 
@@ -495,10 +513,70 @@ con un clock (i 3 chip della fase 1 e banchi UVM pubblici a un clock), e il lavo
 offrire UVM o cocotb su un chip del cliente con più clock. Non ha ancora fase né padrone: si stima e si chiede a Mirco
 (sezione 9, voce 9). Deciso da Claude, da rivedere.
 
-**Piano B (UVM):** se Verilator non regge i banchi UVM (G0, U0 o U5), la stessa strada con il simulatore commerciale
-del cliente (VCS, Xcelium, Questa): il nostro lavoro non cambia, ma le licenze in un servizio cloud sono NON VERIFICATE
-e ogni passo che costa si chiede prima a Mirco; intanto la fase 5b (cocotb) si anticipa e parte subito dopo G4, così
-il primo prodotto ha comunque un banco del cliente. Se U3 non va, il banco usa l'accesso "dal davanti" (bus del chip)
+**Piano B (UVM), anticipato (decisione di Mirco del 19/12/2026, "Sì, anticiparlo"):** la stessa strada con il
+simulatore a pagamento del cliente (VCS, Xcelium, Questa): il guscio è SystemVerilog con DPI-C, che quei simulatori
+leggono, e il cliente tiene il suo banco UVM e la sua licenza. Prima scattava solo se G0, U0 o U5 fallivano; ora si
+prepara da subito, perché la prova del 18/12 dice già che un banco UVM vero scritto per VCS (OpenTitan UART) non compila
+con Verilator così com'è (MISURATO, `mercato/uvm/RISULTATI-UVM.md`), e lo studio di mercato dice che le aziende con
+UVM o un simulatore a pagamento e senza Verilator (gruppo C1, 83 su 280: 81 con UVM, 21 con un simulatore a pagamento
+nominato) sono molte più di quelle con Verilator (18) (`mercato/MERCATO.md`, ricontrollato in
+`mercato/ricontrollo/RICONTROLLO.md`). Questo numero è fuori dalla riga "cosa vendiamo e a chi" della sezione 2 (che
+dice startup con Verilator): lo uso solo come motivo per preparare il Piano B, non come mercato del piano (nota in
+sezione 2). La strada principale resta Verilator per i banchi che ci girano
+(U0, U5). Cosa cambia nel lavoro, a 0 €: P0, P1 e U5c parte 1 nella tabella qui sopra, così il guscio nasce già adatto al
+simulatore del cliente. Cosa resta da provare, e costa o chiede un sì:
+- **P2, xsim (simulatore di Vivado), 4-8 h, nella 5b prima di cocotb:** primo simulatore non Verilator su cui provare
+  guscio e DPI-C (UVM 1.2 di serie e `-sv_lib`, RIPORTATO da AMD UG900), prima su un chip con un clock e un banco di U5.
+  Voce A, 0 €: Vivado con la licenza BASIC, 0 $ con rinnovo annuale gratuito (RIPORTATO, pagina delle licenze di AMD);
+  UG973 dice per BASIC "XSIM Simulation: Limited (50 K instance max)" e che le funzioni non elencate ci sono in tutti i
+  livelli (UVM e DPI non sono elencati; RIPORTATO); per un guscio e un banco piccoli 50 mila istanze bastano
+  (STIMATO). Servono un account AMD e la rete verso AMD, oggi bloccata da questa macchina (403 dal proxy, MISURATO):
+  sì di Mirco, sezione 9 voce 10. Voce B, se Mirco dice no ad A: l'immagine FPGA di AWS, che "comes with pre-installed
+  Vivado tools and license" e simula con XSIM di serie (RIPORTATO, guida RTL di AWS F2), sulla m7i.4xlarge già usata
+  nelle fasi 3a e 3: 4-8 h, 3,63-7,25 € con IVA, tetto 5,98-11,96 € (STIMATO, `lab/rtl-fpga/piano-b-uvm/margine.py`,
+  rifatto in `margine.awk`), con il sì di Mirco e la quota Standard.
+- **U5c parte 2, 4-8 h, nella 5b, dopo G4 e dopo N5:** il chip della UART di OpenTitan ha il reset asincrono attivo
+  basso (`negedge rst_ni`, 14 volte nei file di `hw/ip/uart/rtl/`, MISURATO), che FNX-IR v0 ferma (FNX-IR §5) e che
+  FNX-IR v2 di N5 accetta nella forma `negedge porta` (`contratti/FNX-IR-v2.md`). Quindi il guscio della UART si fa
+  solo dopo N5 (sezione 11; il codice di N5 è in revisione): conversione con FNX-IR v2, guscio con le fermate del reset
+  asincrono di FNX-IR v2 §5 (il banco di OpenTitan mette il reset fra due fronti, `clk_rst_if.sv`), P0 e P1 (STIMATO;
+  prima erano 2-4 h, senza le fermate). Il convertitore oggi non ci arriva: la revisione del 19/12 ha lanciato
+  `converti2.py` sui 49 file della UART ed è stato fermato per memoria dopo 497 s su questa macchina (15 GB), per il passo
+  che stampa l'IR prima di ogni passaggio di CIRCT, mentre `circt-verilog` da solo finisce in meno di 1 s (MISURATO,
+  `docs/rtl-fpga/piano-b-uvm/gstack/03-plan-eng-review-giro2.md`). Serve una correzione del convertitore (file del
+  thread N5, lavoro nuovo: da stimare e da chiedere a Mirco, sezione 9 voce 10). Se non si fa, o se la conversione si
+  ferma su altro, P3 usa solo un banco di U5. Per lo stesso motivo, quando si scelgono i banchi di U5 il loro chip si
+  passa prima dal convertitore, guardando la memoria.
+- **G5, 4-8 h, nella 5b, prima di U5c parte 2:** riferimenti del banco dentro il chip. Il banco della UART legge 4
+  segnali interni (`dut.uart_core.rx_sync`, `rx_sync_q1`, `rx_sync_q2`, `rx_enable`, `tb.sv` r. 84-87): con un guscio
+  fatto solo di porte l'elaborazione si ferma in ogni simulatore (prova del revisore del 19/12 con Verilator:
+  "Can't find definition of 'uart_core'", MISURATO). G5: il guscio genera anche i sotto-moduli e i segnali che il banco
+  nomina, con i valori presi a ogni ciclo dalla ricerca dei nomi (G1-G2). La ricerca dei nomi conosce solo `in`,
+  `reg`, `mem` e `out` (FNX-IR §2): `rx_sync_q1` e `rx_sync_q2` sono registri, ma `rx_enable` e `rx_sync` sono fili
+  (`uart_core.sv` r. 78 e 242, MISURATO dalla revisione del giro 3). Per i fili serve una "sonda" nel convertitore: una
+  `out` in più per ogni nome interno che il banco legge. Non è gratis per il contratto: il banco della fase 1 vuole che le
+  porte di Verilator siano esattamente `in` e `out` del FNX-IR (`fase1/banco/verilator.py`, `controlla_porte`; una sonda
+  `out` senza porta vera lo ferma, MISURATO dalla revisione del giro 4), quindi serve un segno "sonda" nel FNX-IR (cambio
+  di contratto con versione nuova e padrone, sezione 5), più `controlla_porte` e il generatore del guscio che lo
+  rispettano. È lavoro sul convertitore e sul contratto, da stimare e chiedere insieme alla correzione del
+  convertitore (sezione 9 voce 10), fuori dalle 4-8 h. Sul modello
+  C++ basta, su FPGA serve leggere
+  lo stato dall'host (N1, sezione 11). STIMATO, deciso da Claude, da rivedere: nella 5b e non nel margine della fase 5,
+  perché U3 e U4 non lo coprono e il margine è già a 0,25-0,67 giorni nel caso alto; fino ad allora i banchi di U5 si
+  scelgono e si contano anche per questo (quanti leggono dentro il chip).
+- **P3, VCS, Xcelium o Questa, una volta:** prima su un banco di U5 (chip con un clock e reset che FNX-IR v0 accetta),
+  poi sul banco della UART se U5c parte 2 è riuscita. È la prova vera del Piano B e dà S_c sui nostri design
+  (`mercato/MERCATO.md` §6). Serve una licenza o un account: costo e sì di Mirco a parte. DSim gratuito non c'è più
+  (supportato fino al 1/9/2026, RIPORTATO, forum Altair).
+- Le licenze del cliente in un servizio cloud restano NON VERIFICATE: sulle FPGA il simulatore del cliente dovrebbe
+  girare sull'host della f2, con il suo server delle licenze. P3 come è scritta gira sul modello C++ e non lo
+  verifica; verificarlo vuol dire fare girare P3 anche sull'host di una f2 (ore di f2 a pagamento, da stimare con P3,
+  sì di Mirco, sezione 9 voce 10 e sezione 7).
+- Se G0, U0 o U5 falliscono anche sui banchi che oggi girano in Verilator, la fase 5b (cocotb) si anticipa e parte
+  subito dopo G4, come prima, così il primo prodotto ha comunque un banco del cliente. Deciso da Claude, da rivedere: la
+  5b non si anticipa solo per U5c, perché la strada Verilator va ancora misurata sui banchi che ci girano.
+
+Altri piani B della fase 5: se U3 non va, il banco usa l'accesso "dal davanti" (bus del chip)
 e si dichiarano i registri non visibili (+2-4 h). Se G3 non va, v1 aggiorna le uscite solo al fronte e ferma con un
 messaggio i test che le leggono prima. Se 1,4-2,1× è troppo poco, si vende il test lungo (3×) e la strada "a
 transazioni" degli emulatori (driver sintetizzabili nel motore, 80-160 h più il lavoro del cliente, STIMATO molto
@@ -517,7 +595,10 @@ critico: nessun lavoro della fase 6 usa cocotb.
 | --- | --- | --- |
 | K0: cocotb 2.0 a versione fissa, un test su PicoRV32 sul guscio già fatto, misura del costo di cocotb per ciclo (la parte cocotb della vecchia G0) | 2-3 h | Verilator e guscio esistono già dalla fase 5; resta solo l'installazione di cocotb e un test (STIMATO, stima nuova del 17/12) |
 | K1-K2: cocotb sul guscio e prove per ogni caso di G3 | 9-15 h | flusso normale di cocotb con Verilator |
-| **Totale** | **11-18 h di lavoro, 0 € con Verilator** | sopra la fase 5 (guscio già fatto): 1,4-2,3 giorni con 8 h al giorno, 5,6-9,1 giorni con il ritmo della fase 2 (`lab/rtl-fpga/ordine-uvm/margine.py`) |
+| P2 (Piano B anticipato, fase 5): guscio e DPI-C in xsim, con un banco UVM 1.2; solo con il sì di Mirco | 4-8 h | prima di K0: è il primo simulatore non Verilator su cui gira il guscio; voce B 3,63-7,25 € (fase 5, Piano B); fuori dal cammino critico come il resto della 5b |
+| G5 (Piano B anticipato, fase 5): sotto-moduli e segnali interni che il banco nomina, nel guscio | 4-8 h | il banco della UART legge `dut.uart_core.*` (fase 5, Piano B) |
+| U5c parte 2 (Piano B anticipato, fase 5): guscio della UART di OpenTitan, dopo N5 e dopo una correzione del convertitore | 4-8 h | serve FNX-IR v2 per il reset attivo basso, con le sue fermate (fase 5, Piano B) |
+| **Totale** | **11-18 h di lavoro, 0 € con Verilator; 23-42 h con G5, U5c parte 2 e P2** | con il Piano B: 2,9-5,3 giorni con 8 h al giorno, 11,7-21,3 con il ritmo della fase 2 (`lab/rtl-fpga/piano-b-uvm/margine.py`); non contano la correzione del convertitore e la sonda di G5 (da stimare), N2 (sezione 11, 5,5-7,5 giorni del piano, con il suo sì) né, se si usa, il rimedio della fase 5 (U4 e parte di U5: 9-18,3 h in più); senza il Piano B: sopra la fase 5 (guscio già fatto): 1,4-2,3 giorni con 8 h al giorno, 5,6-9,1 giorni con il ritmo della fase 2 (`lab/rtl-fpga/ordine-uvm/margine.py`) |
 | In più, su FPGA: giro "corri da solo" già fatto in fase 3-5, solo prove | 0-4 h: su 1 FPGA fino a 8,90 € (f2.6xlarge), sul SoC grande fino a 71,21 € (f2.48xlarge) | da chiedere con la 5b |
 
 **Piano B:** se K0 mostra che cocotb non regge il guscio, una libreria VPI nostra che carica la libreria VPI di cocotb
@@ -560,7 +641,9 @@ indirizzi IPv4 e S3.
 
 Fuori da questa tabella, ciascuna con un sì a parte: il piano B della parte 2 del "corri da solo" (fino a 29,00 €,
 fase 3), le prove su FPGA della fase 5b (cocotb), le ore in più di C6 (fase 5) e, nel piano B di UVM (fase 5), le licenze del simulatore
-commerciale (non stimate), aggiunte del 17/12.
+commerciale (non stimate), aggiunte del 17/12; P2 voce B del Piano B UVM anticipato (3,63-7,25 €, tetto 5,98-11,96 €,
+`lab/rtl-fpga/piano-b-uvm/margine.py`), la licenza di P3 e le ore di f2 per P3 sull'host (tutte e due da stimare con
+P3), aggiunte del 19/12.
 
 **Con i crediti (STIMATO, ipotesi prudente: l'IVA si paga su tutto il consumo):** da pagare 1.660,27 € con 100 $;
 1.568,15 € con 200 $; 646,92 € con 1.200 $.
@@ -595,7 +678,8 @@ numero vero esiste già. Con questo calendario il numero vero arriva il 26/02/20
    Testbed, EPCC, l'estraneo della fase 6); ogni nuova domanda ad AWS (quota in un'altra regione, richieste
    ripetute); l'uso dei minuti di GitHub Actions per l'azione CI (fase 6); la pagina
    pubblica con i numeri (fase 6).
-8. **Decisioni grandi, quando arrivano:** cambiare l'obiettivo di vendita (fase 2, voce E); fermarsi dopo 4 mesi
+8. **Decisioni grandi, quando arrivano:** cambiare l'obiettivo di vendita (fase 2, voce E) o la riga "cosa vendiamo e a
+   chi" (sezione 2, nota del 19/12); fermarsi dopo 4 mesi
    bloccati in fase 3 o 4 (sezione 8); approvare la proposta "il sì a una fase a pagamento copre la sua spesa fino al
    tetto" (sezione 7), da decidere insieme al sì alla 3a.
    Aggiunte del controllo del 18/12, dopo i numeri della fase 4: forma della prima vendita (Marketplace con offerta
@@ -605,6 +689,11 @@ numero vero esiste già. Con questo calendario il numero vero arriva il 26/02/20
    più clock; sì alle prove su FPGA della fase 5b (cocotb). Ordine già deciso da Mirco il 17/12/2026: UVM in fase 5,
    cocotb dopo, nella 5b. Voce precedente: sì alla 5b (UVM) dopo i numeri della fase 4, e prima il sì al lavoro sui
    più clock nel motore.
+10. **Piano B UVM anticipato (deciso da Mirco il 19/12/2026), quando servono:** sì a P2 (voce A: account AMD per Vivado BASIC e
+   rete verso AMD da aprire nell'ambiente, 0 €; voce B: 4-8 h di m7i.4xlarge, 3,63-7,25 €); sì alla correzione del convertitore
+   per la UART di OpenTitan e alla sonda per i fili letti dal banco (U5c parte 2 e G5: file del convertitore e, per la
+   sonda, anche il contratto FNX-IR con versione nuova, `controlla_porte` e il generatore del guscio; da stimare); a parte, sì a P3 (licenza o account di VCS,
+   Xcelium o Questa, con il costo davanti) e alle ore di f2 per far girare P3 sull'host (da stimare con P3).
 
 ## 10. Revisione gstack e revisore esterno
 

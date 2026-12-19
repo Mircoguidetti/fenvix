@@ -3,22 +3,6 @@ module ch(input clk, input d, output reg y);
   always @(posedge clk) y = d;
 endmodule
 module q(input clk, input a, output y_o, output r_o);
-  reg r1 = 1'b0, r2 = 1'b0;
-  function automatic logic f0(); f0 = r1; endfunction
-  wire yw;
-  ch u(.clk(clk), .d(a), .y(yw));
-  function automatic void setv(output logic o, input logic i); o = i; endfunction
-  always @(posedge clk) begin r2 = yw ^ r1; end
-  always @(posedge clk) begin setv(r1, f0() ^ a); end
-  assign y_o = yw;
-  assign r_o = r2;
-endmodule
-
-caso 2: accettato_DIVERSO: 5849
-module ch(input clk, input d, output reg y);
-  always @(posedge clk) y = d;
-endmodule
-module q(input clk, input a, output y_o, output r_o);
   reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0, r4 = 1'b0;
   wire w0 = r4;
   function automatic logic f0(); f0 = r3; endfunction
@@ -38,11 +22,45 @@ module q(input clk, input a, output y_o, output r_o);
   reg t0;
   always @* t0 = r2;
   always @(posedge clk) begin r2 <= w0 & a; r1 = a ^ r1; end
+  reg [1:0] mr = 2'b0; reg kr = 1'b0; reg ur = 1'b0;
+  always @(posedge clk) begin mr[kr] <= r2 ^ (kr += 1'b1); ur <= mr[0] ^ mr[1]; end
+  reg [1:0] tc, wc;
+  always @* begin tc = {r1, r1}; wc = tc + (tc += 2'd1); end
+  reg uw = 1'b0; always @(posedge clk) uw <= wc[0] ^ wc[1];
   assign y_o = t0;
-  assign r_o = r2;
+  assign r_o = r1;
 endmodule
 
-caso 19: accettato_DIVERSO: 2
+caso 12: accettato_DIVERSO: 2491
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0;
+  function automatic logic f0(); f0 = r1; endfunction
+  always begin @(posedge clk); r1 <= r1 | r2; end
+  always @(posedge clk) begin r3 <= r2 ^ r2; end
+  always begin @(posedge clk); r2 = a & r2; end
+  reg [1:0] mm = 2'b0; reg kq = 1'b0;
+  always @(posedge clk) mm[kq++] <= a;
+  assign y_o = r3;
+  assign r_o = mm[0];
+endmodule
+
+caso 15: accettato_DIVERSO: 4965
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0, r4 = 1'b0;
+  always @(posedge clk) begin r2 <= a | a; end
+  always @(posedge clk) begin r4 <= r1 & r4; end
+  always @(posedge clk) begin r3 = r1 & r1; r1 <= r2 ^ r2; end
+  reg [1:0] tc, wc;
+  always @* begin tc = {r3, a}; wc = tc + (tc += 2'd1); end
+  reg uw = 1'b0; always @(posedge clk) uw <= wc[0] ^ wc[1];
+  reg [1:0] kg = 2'd0; reg [3:0] mg = 4'd0; reg ug = 1'b0;
+  function automatic bit gk(input bit b); kg = kg + 2'd1; gk = b; endfunction
+  always @(posedge clk) begin mg[kg] <= gk(a); ug <= mg[0] ^ mg[1] ^ mg[2]; end
+  assign y_o = ug;
+  assign r_o = uw;
+endmodule
+
+caso 19: accettato_DIVERSO: 4983
 module q(input clk, input a, output y_o, output r_o);
   reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0, r4 = 1'b0;
   reg t0;
@@ -52,11 +70,24 @@ module q(input clk, input a, output y_o, output r_o);
   always @(posedge clk) begin r2 <= r3 ^ t0; r1 <= t0 ^ t0; end
   reg [1:0] mm = 2'b0; reg kq = 1'b0;
   always @(posedge clk) mm[kq++] <= r1;
-  assign y_o = r3;
-  assign r_o = r4;
+  assign y_o = r2;
+  assign r_o = r2;
 endmodule
 
-caso 30: accettato_DIVERSO: 5064
+caso 25: accettato_DIVERSO: 6262
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0;
+  always @(posedge clk) begin r2 = r3 & a; r1 <= a | r3; end
+  always @(posedge clk) begin r3 <= a ^ r3; end
+  reg [1:0] mm = 2'b0; reg kq = 1'b0;
+  always @(posedge clk) mm[kq++] <= r1;
+  reg kc = 1'b0; reg uc = 1'b0;
+  always @(posedge clk) begin kc--; uc <= r1 ^ kc; end
+  assign y_o = uc;
+  assign r_o = mm[0];
+endmodule
+
+caso 30: accettato_DIVERSO: 4967
 module q(input clk, input a, output y_o, output r_o);
   reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0, r4 = 1'b0;
   wire w0 = r1;
@@ -65,25 +96,25 @@ module q(input clk, input a, output y_o, output r_o);
   always @(posedge clk) begin setv(r4, r4 ^ w0); end
   always @(posedge clk) begin r1 <= a ^ r4; end
   always @(posedge clk) begin r3 = r3 | r1; end
-  assign y_o = r3;
-  assign r_o = r1;
+  reg [1:0] mr = 2'b0; reg kr = 1'b0; reg ur = 1'b0;
+  always @(posedge clk) begin mr[kr] <= r4 ^ (kr += 1'b1); ur <= mr[0] ^ mr[1]; end
+  assign y_o = r2;
+  assign r_o = r2;
 endmodule
 
-caso 40: accettato_DIVERSO: 2
+caso 36: accettato_DIVERSO: 5000
 module q(input clk, input a, output y_o, output r_o);
-  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0, r4 = 1'b0;
-  wire w0 = r4;
-  reg t0;
-  always @* t0 = r3;
-  function automatic void setv(output logic o, input logic i); o = i; endfunction
-  always begin @(posedge clk); setv(r1, r4 & r4); r2 = t0 ^ r1; end
-  always @(posedge clk) begin r4 = a | a; end
-  always @(posedge clk) begin r3 = r2 | r1; end
-  assign y_o = t0;
-  assign r_o = r3;
+  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0;
+  wire w0 = r1;
+  always begin @(posedge clk); r2 <= r2 ^ w0; r1 <= r2 & r1; end
+  always begin @(posedge clk); r3 <= a | w0; end
+  reg kc = 1'b0; reg uc = 1'b0;
+  always @(posedge clk) begin kc++; uc <= a ^ kc; end
+  assign y_o = r1;
+  assign r_o = uc;
 endmodule
 
-caso 41: accettato_DIVERSO: 6204
+caso 41: accettato_DIVERSO: 6230
 module q(input clk, input a, output y_o, output r_o);
   reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0, r4 = 1'b0;
   wire w0 = r4;
@@ -93,8 +124,24 @@ module q(input clk, input a, output y_o, output r_o);
   always @(posedge clk) begin r1 = r4 | w0; r3 <= r1 | r4; end
   reg [1:0] mm = 2'b0; reg kq = 1'b0;
   always @(posedge clk) mm[kq++] <= a;
-  assign y_o = r4;
-  assign r_o = mm[0];
+  assign y_o = r2;
+  assign r_o = kq;
+endmodule
+
+caso 43: accettato_DIVERSO: 5000
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0;
+  wire w0 = r1;
+  always begin @(posedge clk); r3 = w0 & r2; end
+  always @(posedge clk) begin r2 <= w0 ^ w0; end
+  always begin @(posedge clk); r1 <= w0 ^ r1; end
+  reg kc = 1'b0; reg uc = 1'b0;
+  always @(posedge clk) begin kc--; uc <= r3 ^ kc; end
+  reg [1:0] kg = 2'd0; reg [3:0] mg = 4'd0; reg ug = 1'b0;
+  function automatic bit gk(input bit b); kg = kg + 2'd1; gk = b; endfunction
+  always @(posedge clk) begin mg[kg] <= gk(r2); ug <= mg[0] ^ mg[1] ^ mg[2]; end
+  assign y_o = uc;
+  assign r_o = uc;
 endmodule
 
 caso 53: accettato_DIVERSO: 1
@@ -109,11 +156,11 @@ module q(input clk, input a, output y_o, output r_o);
   function automatic void setv(output logic o, input logic i); o = i; endfunction
   always @(posedge clk) begin r3 <= a | yw; r1 <= a | f0(); end
   always @(posedge clk) begin r2 <= a & yw; end
-  assign y_o = r2;
-  assign r_o = r3;
+  assign y_o = r3;
+  assign r_o = r1;
 endmodule
 
-caso 57: accettato_DIVERSO: 4982
+caso 57: accettato_DIVERSO: 2546
 module ch(input clk, input d, output reg y);
   always @(posedge clk) y = d;
 endmodule
@@ -124,11 +171,11 @@ module q(input clk, input a, output y_o, output r_o);
   ch u(.clk(clk), .d(r1), .y(yw));
   always @(posedge clk) begin r1 = a & a; r3 = a | yw; end
   always @(posedge clk) begin r2 <= r2 | yw; end
-  assign y_o = yw;
-  assign r_o = r1;
+  assign y_o = r3;
+  assign r_o = r3;
 endmodule
 
-caso 64: accettato_DIVERSO: 5000
+caso 64: accettato_DIVERSO: 2490
 module q(input clk, input a, output y_o, output r_o);
   reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0;
   function automatic logic f0(); f0 = r2; endfunction
@@ -137,11 +184,11 @@ module q(input clk, input a, output y_o, output r_o);
   always @(posedge clk) begin r2 <= r2 | r3; end
   reg [1:0] mm = 2'b0; reg kq = 1'b0;
   always @(posedge clk) mm[kq++] <= r1;
-  assign y_o = kq;
-  assign r_o = r1;
+  assign y_o = mm[0];
+  assign r_o = mm[0];
 endmodule
 
-caso 65: accettato_DIVERSO: 2491
+caso 65: accettato_DIVERSO: 3699
 module ch(input clk, input d, output reg y);
   always @(posedge clk) y = d;
 endmodule
@@ -152,20 +199,11 @@ module q(input clk, input a, output y_o, output r_o);
   ch u(.clk(clk), .d(a), .y(yw));
   always @(posedge clk) begin r1 <= r2 & a; end
   always @(posedge clk) begin r2 <= yw & a; end
-  assign y_o = yw;
+  assign y_o = r1;
   assign r_o = r2;
 endmodule
 
-caso 70: accettato_DIVERSO: 4982
-module q(input clk, input a, output y_o, output r_o);
-  reg r1 = 1'b0, r2 = 1'b0;
-  wire w0 = r1;
-  always @(posedge clk) begin r1 = a & a; r2 = w0 ^ r1; end
-  assign y_o = r2;
-  assign r_o = r2;
-endmodule
-
-caso 75: accettato_DIVERSO: 1
+caso 75: accettato_DIVERSO: 4982
 module ch(input clk, input d, output reg y);
   always @(posedge clk) y = d;
 endmodule
@@ -177,41 +215,8 @@ module q(input clk, input a, output y_o, output r_o);
   always @(posedge clk) begin r2 <= a ^ w0; end
   always @(posedge clk) begin r4 <= yw ^ r3; r3 <= r1 ^ w0; end
   always @(posedge clk) begin r1 <= w0 | yw; end
-  assign y_o = r1;
-  assign r_o = r1;
-endmodule
-
-caso 84: accettato_DIVERSO: 4981
-module ch(input clk, input d, output reg y);
-  always @(posedge clk) y = d;
-endmodule
-module q(input clk, input a, output y_o, output r_o);
-  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0, r4 = 1'b0;
-  wire yw;
-  ch u(.clk(clk), .d(r2), .y(yw));
-  function automatic void setv(output logic o, input logic i); o = i; endfunction
-  always @(posedge clk) begin r1 = r1 & r1; end
-  always @(posedge clk) begin r2 <= a & a; setv(r4, yw ^ r2); end
-  always begin @(posedge clk); r3 <= yw ^ r1; end
-  assign y_o = r4;
-  assign r_o = r2;
-endmodule
-
-caso 90: accettato_DIVERSO: 4982
-module ch(input clk, input d, output reg y);
-  always @(posedge clk) y <= d;
-endmodule
-module q(input clk, input a, output y_o, output r_o);
-  reg r1 = 1'b0, r2 = 1'b0;
-  reg t0;
-  always @* t0 = r1;
-  wire yw;
-  ch u(.clk(clk), .d(r1), .y(yw));
-  function automatic void setv(output logic o, input logic i); o = i; endfunction
-  always @(posedge clk) begin r1 = a ^ r2; end
-  always begin @(posedge clk); r2 <= r1 ^ r1; end
-  assign y_o = yw;
-  assign r_o = r2;
+  assign y_o = r2;
+  assign r_o = r4;
 endmodule
 
 caso 106: accettato_DIVERSO: 7455
@@ -224,8 +229,8 @@ module q(input clk, input a, output y_o, output r_o);
   always @(posedge clk) begin r3 = f0() | f0(); end
   reg [1:0] mm = 2'b0; reg kq = 1'b0;
   always @(posedge clk) mm[kq++] <= r2;
-  assign y_o = kq;
-  assign r_o = mm[0];
+  assign y_o = mm[0];
+  assign r_o = kq;
 endmodule
 
 caso 107: accettato_DIVERSO: 2454
@@ -236,8 +241,10 @@ module q(input clk, input a, output y_o, output r_o);
   function automatic void setv(output logic o, input logic i); o = i; endfunction
   always @(posedge clk) begin r3 <= r2 ^ t0; setv(r1, r3 & a); end
   always begin @(posedge clk); r2 = a | a; end
-  assign y_o = r1;
-  assign r_o = r2;
+  reg kc = 1'b0; reg uc = 1'b0;
+  always @(posedge clk) begin kc++; uc <= r2 ^ kc; end
+  assign y_o = r2;
+  assign r_o = r1;
 endmodule
 
 caso 108: accettato_DIVERSO: 2491
@@ -250,11 +257,46 @@ module q(input clk, input a, output y_o, output r_o);
   always begin @(posedge clk); r3 = w0 | r1; end
   reg [1:0] mm = 2'b0; reg kq = 1'b0;
   always @(posedge clk) mm[kq++] <= a;
-  assign y_o = mm[0];
-  assign r_o = r2;
+  assign y_o = t0;
+  assign r_o = mm[0];
 endmodule
 
-caso 139: accettato_DIVERSO: 2560
+caso 126: accettato_DIVERSO: 5000
+module ch(input clk, input d, output reg y);
+  always @(posedge clk) y <= d;
+endmodule
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0, r4 = 1'b0;
+  wire yw;
+  ch u(.clk(clk), .d(r1), .y(yw));
+  always @(posedge clk) begin r4 = yw | r1; end
+  always @(posedge clk) begin r3 <= yw ^ r2; end
+  always @(posedge clk) begin r1 <= yw & yw; end
+  always begin @(posedge clk); r2 <= r1 | r4; end
+  reg kc = 1'b0; reg uc = 1'b0;
+  always @(posedge clk) begin kc--; uc <= r1 ^ kc; end
+  assign y_o = uc;
+  assign r_o = r3;
+endmodule
+
+caso 134: accettato_DIVERSO: 5000
+module ch(input clk, input d, output reg y);
+  always @(posedge clk) y <= d;
+endmodule
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0;
+  wire yw;
+  ch u(.clk(clk), .d(r2), .y(yw));
+  function automatic void setv(output logic o, input logic i); o = i; endfunction
+  always @(posedge clk) begin r2 <= r2 ^ r2; end
+  always @(posedge clk) begin r1 <= yw | r2; r3 <= yw ^ yw; end
+  reg [1:0] mm = 2'b0; reg kq = 1'b0;
+  always @(posedge clk) mm[kq++] <= r2;
+  assign y_o = kq;
+  assign r_o = r3;
+endmodule
+
+caso 139: accettato_DIVERSO: 6048
 module ch(input clk, input d, output reg y);
   always @(posedge clk) y <= d;
 endmodule
@@ -265,27 +307,31 @@ module q(input clk, input a, output y_o, output r_o);
   ch u(.clk(clk), .d(r2), .y(yw));
   function automatic void setv(output logic o, input logic i); o = i; endfunction
   always @(posedge clk) begin setv(r2, a ^ w0); setv(r1, yw | a); end
+  reg [1:0] kg = 2'd0; reg [3:0] mg = 4'd0; reg ug = 1'b0;
+  function automatic bit gk(input bit b); kg = kg + 2'd1; gk = b; endfunction
+  always @(posedge clk) begin mg[kg] <= gk(r2); ug <= mg[0] ^ mg[1] ^ mg[2]; end
   assign y_o = r1;
-  assign r_o = r1;
+  assign r_o = ug;
 endmodule
 
-caso 161: accettato_DIVERSO: 5000
-module ch(input clk, input d, output reg y);
-  always @(posedge clk) y <= d;
-endmodule
+caso 162: accettato_DIVERSO: 5000
 module q(input clk, input a, output y_o, output r_o);
-  reg r1 = 1'b0, r2 = 1'b0;
-  function automatic logic f0(); f0 = r1; endfunction
-  wire yw;
-  ch u(.clk(clk), .d(r1), .y(yw));
-  always begin @(posedge clk); r2 = f0() ^ r2; r1 <= a | r1; end
+  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0;
+  wire w0 = r1;
+  always @(posedge clk) begin r3 <= r3 ^ a; end
+  always @(posedge clk) begin r1 <= r1 | r3; r2 <= a & r3; end
   reg [1:0] mm = 2'b0; reg kq = 1'b0;
-  always @(posedge clk) mm[kq++] <= r1;
-  assign y_o = r2;
+  always @(posedge clk) mm[kq++] <= r3;
+  reg kc = 1'b0; reg uc = 1'b0;
+  always @(posedge clk) begin kc--; uc <= r2 ^ kc; end
+  reg [1:0] tc, wc;
+  always @* begin tc = {r2, r2}; wc = tc + (tc += 2'd1); end
+  reg uw = 1'b0; always @(posedge clk) uw <= wc[0] ^ wc[1];
+  assign y_o = uw;
   assign r_o = kq;
 endmodule
 
-caso 167: accettato_DIVERSO: 2491
+caso 167: accettato_DIVERSO: 5000
 module q(input clk, input a, output y_o, output r_o);
   reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0, r4 = 1'b0;
   always @(posedge clk) begin r4 <= r3 | r3; end
@@ -293,23 +339,38 @@ module q(input clk, input a, output y_o, output r_o);
   always @(posedge clk) begin r3 <= a | r1; end
   reg [1:0] mm = 2'b0; reg kq = 1'b0;
   always @(posedge clk) mm[kq++] <= r1;
-  assign y_o = mm[0];
-  assign r_o = r3;
-endmodule
-
-caso 169: accettato_DIVERSO: 5000
-module q(input clk, input a, output y_o, output r_o);
-  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0;
-  wire w0 = r1;
-  always @(posedge clk) begin r1 <= r3 & w0; r3 = a ^ w0; end
-  always @(posedge clk) begin r2 <= w0 ^ r1; end
-  reg [1:0] mm = 2'b0; reg kq = 1'b0;
-  always @(posedge clk) mm[kq++] <= r2;
   assign y_o = kq;
   assign r_o = kq;
 endmodule
 
-caso 180: accettato_DIVERSO: 2939
+caso 168: accettato_DIVERSO: 5000
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0;
+  wire w0 = r1;
+  always @(posedge clk) begin r2 = w0 ^ a; r1 <= r2 | w0; end
+  reg kc = 1'b0; reg uc = 1'b0;
+  always @(posedge clk) begin kc++; uc <= a ^ kc; end
+  reg [1:0] mr = 2'b0; reg kr = 1'b0; reg ur = 1'b0;
+  always @(posedge clk) begin mr[kr] <= r1 ^ (kr += 1'b1); ur <= mr[0] ^ mr[1]; end
+  assign y_o = ur;
+  assign r_o = uc;
+endmodule
+
+caso 177: accettato_DIVERSO: 4965
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0;
+  wire w0 = r2;
+  reg t0;
+  always @* t0 = r1;
+  always begin @(posedge clk); r2 = w0 | w0; r1 <= a | t0; end
+  reg [1:0] kg = 2'd0; reg [3:0] mg = 4'd0; reg ug = 1'b0;
+  function automatic bit gk(input bit b); kg = kg + 2'd1; gk = b; endfunction
+  always @(posedge clk) begin mg[kg] <= gk(a); ug <= mg[0] ^ mg[1] ^ mg[2]; end
+  assign y_o = r2;
+  assign r_o = ug;
+endmodule
+
+caso 180: accettato_DIVERSO: 8025
 module q(input clk, input a, output y_o, output r_o);
   reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0;
   wire w0 = r1;
@@ -318,30 +379,39 @@ module q(input clk, input a, output y_o, output r_o);
   always @(posedge clk) begin setv(r2, w0 | a); end
   reg [1:0] mm = 2'b0; reg kq = 1'b0;
   always @(posedge clk) mm[kq++] <= r1;
+  reg [1:0] tc, wc;
+  always @* begin tc = {r2, r1}; wc = tc + (tc += 2'd1); end
+  reg uw = 1'b0; always @(posedge clk) uw <= wc[0] ^ wc[1];
+  reg [1:0] kg = 2'd0; reg [3:0] mg = 4'd0; reg ug = 1'b0;
+  function automatic bit gk(input bit b); kg = kg + 2'd1; gk = b; endfunction
+  always @(posedge clk) begin mg[kg] <= gk(a); ug <= mg[0] ^ mg[1] ^ mg[2]; end
   assign y_o = r3;
-  assign r_o = r2;
+  assign r_o = kq;
 endmodule
 
-caso 193: accettato_DIVERSO: 5000
+caso 191: accettato_DIVERSO: 5000
 module ch(input clk, input d, output reg y);
   always @(posedge clk) y = d;
 endmodule
 module q(input clk, input a, output y_o, output r_o);
-  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0, r4 = 1'b0;
-  reg t0;
-  always @* t0 = r2;
+  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0;
+  wire w0 = r1;
   wire yw;
-  ch u(.clk(clk), .d(r2), .y(yw));
-  function automatic void setv(output logic o, input logic i); o = i; endfunction
-  always @(posedge clk) begin setv(r3, r2 ^ r2); r1 <= r3 & r3; end
-  always @(posedge clk) begin setv(r4, t0 ^ r4); setv(r2, yw & r3); end
-  reg [1:0] mm = 2'b0; reg kq = 1'b0;
-  always @(posedge clk) setv(mm[kq++], r3);
-  assign y_o = r1;
-  assign r_o = kq;
+  ch u(.clk(clk), .d(r3), .y(yw));
+  always begin @(posedge clk); r3 = a | w0; r2 <= r1 & yw; end
+  always begin @(posedge clk); r1 = yw & w0; end
+  reg kc = 1'b0; reg uc = 1'b0;
+  always @(posedge clk) begin kc--; uc <= r3 ^ kc; end
+  reg [1:0] mr = 2'b0; reg kr = 1'b0; reg ur = 1'b0;
+  always @(posedge clk) begin mr[kr] <= r1 ^ (kr += 1'b1); ur <= mr[0] ^ mr[1]; end
+  reg [1:0] kg = 2'd0; reg [3:0] mg = 4'd0; reg ug = 1'b0;
+  function automatic bit gk(input bit b); kg = kg + 2'd1; gk = b; endfunction
+  always @(posedge clk) begin mg[kg] <= gk(r2); ug <= mg[0] ^ mg[1] ^ mg[2]; end
+  assign y_o = uc;
+  assign r_o = r2;
 endmodule
 
-caso 196: accettato_DIVERSO: 2491
+caso 196: accettato_DIVERSO: 5000
 module q(input clk, input a, output y_o, output r_o);
   reg r1 = 1'b0, r2 = 1'b0;
   wire w0 = r1;
@@ -349,20 +419,42 @@ module q(input clk, input a, output y_o, output r_o);
   always @(posedge clk) begin r2 <= w0 | w0; r1 <= a | a; end
   reg [1:0] mm = 2'b0; reg kq = 1'b0;
   always @(posedge clk) mm[kq++] <= r1;
-  assign y_o = w0;
-  assign r_o = mm[0];
+  assign y_o = kq;
+  assign r_o = r2;
 endmodule
 
-caso 197: accettato_DIVERSO: 7458
+caso 202: accettato_DIVERSO: 5000
 module q(input clk, input a, output y_o, output r_o);
   reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0;
-  wire w0 = r2;
+  reg t0;
+  always @* t0 = r1;
+  function automatic logic f0(); f0 = r2; endfunction
+  always begin @(posedge clk); r3 = r3 | r1; end
+  always @(posedge clk) begin r2 <= r2 ^ a; end
+  always @(posedge clk) begin r1 = t0 & r2; end
+  reg [1:0] mm = 2'b0; reg kq = 1'b0;
+  always @(posedge clk) mm[kq++] <= r3;
+  reg kc = 1'b0; reg uc = 1'b0;
+  always @(posedge clk) begin kc--; uc <= r3 ^ kc; end
+  reg [1:0] kg = 2'd0; reg [3:0] mg = 4'd0; reg ug = 1'b0;
+  function automatic bit gk(input bit b); kg = kg + 2'd1; gk = b; endfunction
+  always @(posedge clk) begin mg[kg] <= gk(a); ug <= mg[0] ^ mg[1] ^ mg[2]; end
+  assign y_o = r2;
+  assign r_o = uc;
+endmodule
+
+caso 206: accettato_DIVERSO: 2491
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0;
+  reg t0;
+  always @* t0 = r2;
+  function automatic logic f0(); f0 = r1; endfunction
   function automatic void setv(output logic o, input logic i); o = i; endfunction
-  always begin @(posedge clk); setv(r1, r3 ^ w0); end
-  always @(posedge clk) begin setv(r2, r2 ^ w0); end
-  always @(posedge clk) begin setv(r3, r1 ^ a); end
+  always @(posedge clk) begin r1 = a ^ r1; setv(r2, a ^ r1); end
+  reg [1:0] mm = 2'b0; reg kq = 1'b0;
+  always @(posedge clk) setv(mm[kq++], a);
   assign y_o = r1;
-  assign r_o = r3;
+  assign r_o = mm[0];
 endmodule
 
 caso 212: accettato_DIVERSO: 4982
@@ -383,25 +475,7 @@ module q(input clk, input a, output y_o, output r_o);
   assign r_o = r2;
 endmodule
 
-caso 220: accettato_DIVERSO: 5000
-module ch(input clk, input d, output reg y);
-  always @(posedge clk) y = d;
-endmodule
-module q(input clk, input a, output y_o, output r_o);
-  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0;
-  reg t0;
-  always @* t0 = r3;
-  wire yw;
-  ch u(.clk(clk), .d(r3), .y(yw));
-  always begin @(posedge clk); r1 = a & r3; end
-  always @(posedge clk) begin r3 <= r1 ^ r3; r2 <= yw | t0; end
-  reg [1:0] mm = 2'b0; reg kq = 1'b0;
-  always @(posedge clk) mm[kq++] <= a;
-  assign y_o = r2;
-  assign r_o = kq;
-endmodule
-
-caso 221: accettato_DIVERSO: 4243
+caso 221: accettato_DIVERSO: 9028
 module ch(input clk, input d, output reg y);
   always @(posedge clk) y <= d;
 endmodule
@@ -416,11 +490,50 @@ module q(input clk, input a, output y_o, output r_o);
   always @(posedge clk) begin setv(r2, r1 ^ r2); end
   reg [1:0] mm = 2'b0; reg kq = 1'b0;
   always @(posedge clk) mm[kq++] <= r1;
-  assign y_o = r1;
+  reg kc = 1'b0; reg uc = 1'b0;
+  always @(posedge clk) begin kc--; uc <= r1 ^ kc; end
+  assign y_o = kq;
+  assign r_o = r2;
+endmodule
+
+caso 220: accettato_DIVERSO: 2491
+module ch(input clk, input d, output reg y);
+  always @(posedge clk) y = d;
+endmodule
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0;
+  reg t0;
+  always @* t0 = r3;
+  wire yw;
+  ch u(.clk(clk), .d(r3), .y(yw));
+  always begin @(posedge clk); r1 = a & r3; end
+  always @(posedge clk) begin r3 <= r1 ^ r3; r2 <= yw | t0; end
+  reg [1:0] mm = 2'b0; reg kq = 1'b0;
+  always @(posedge clk) mm[kq++] <= a;
+  reg [1:0] mr = 2'b0; reg kr = 1'b0; reg ur = 1'b0;
+  always @(posedge clk) begin mr[kr] <= r2 ^ (kr += 1'b1); ur <= mr[0] ^ mr[1]; end
+  assign y_o = r3;
   assign r_o = mm[0];
 endmodule
 
-caso 230: accettato_DIVERSO: 2
+caso 224: accettato_DIVERSO: 4981
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0;
+  wire w0 = r2;
+  function automatic void setv(output logic o, input logic i); o = i; endfunction
+  always @(posedge clk) begin setv(r1, r1 & r2); setv(r2, r2 ^ a); end
+  reg kc = 1'b0; reg uc = 1'b0;
+  always @(posedge clk) begin kc++; uc <= r1 ^ kc; end
+  reg [1:0] mr = 2'b0; reg kr = 1'b0; reg ur = 1'b0;
+  always @(posedge clk) begin mr[kr] <= r2 ^ (kr += 1'b1); ur <= mr[0] ^ mr[1]; end
+  reg [1:0] kg = 2'd0; reg [3:0] mg = 4'd0; reg ug = 1'b0;
+  function automatic bit gk(input bit b); kg = kg + 2'd1; gk = b; endfunction
+  always @(posedge clk) begin mg[kg] <= gk(a); ug <= mg[0] ^ mg[1] ^ mg[2]; end
+  assign y_o = r2;
+  assign r_o = ur;
+endmodule
+
+caso 230: accettato_DIVERSO: 1
 module ch(input clk, input d, output reg y);
   always @(posedge clk) y = d;
 endmodule
@@ -435,7 +548,24 @@ module q(input clk, input a, output y_o, output r_o);
   always begin @(posedge clk); r1 = a ^ yw; setv(r3, r2 | t0); end
   always @(posedge clk) begin setv(r2, t0 | r1); end
   assign y_o = t0;
-  assign r_o = r3;
+  assign r_o = r1;
+endmodule
+
+caso 232: accettato_DIVERSO: 4945
+module ch(input clk, input d, output reg y);
+  always @(posedge clk) y = d;
+endmodule
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0;
+  wire w0 = r1;
+  reg t0;
+  always @* t0 = r2;
+  wire yw;
+  ch u(.clk(clk), .d(r2), .y(yw));
+  always begin @(posedge clk); r1 = r1 ^ a; end
+  always @(posedge clk) begin r2 <= w0 ^ a; end
+  assign y_o = r1;
+  assign r_o = r2;
 endmodule
 
 caso 233: accettato_DIVERSO: 2
@@ -451,28 +581,11 @@ module q(input clk, input a, output y_o, output r_o);
   function automatic void setv(output logic o, input logic i); o = i; endfunction
   always begin @(posedge clk); r3 = r3 | a; r2 = yw & yw; end
   always @(posedge clk) begin r1 = r1 | yw; end
-  assign y_o = r3;
+  assign y_o = w0;
   assign r_o = r1;
 endmodule
 
-caso 243: accettato_DIVERSO: 5000
-module ch(input clk, input d, output reg y);
-  always @(posedge clk) y <= d;
-endmodule
-module q(input clk, input a, output y_o, output r_o);
-  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0;
-  wire yw;
-  ch u(.clk(clk), .d(r2), .y(yw));
-  function automatic void setv(output logic o, input logic i); o = i; endfunction
-  always @(posedge clk) begin r2 <= r1 | yw; setv(r3, yw | r3); end
-  always @(posedge clk) begin setv(r1, a & r3); end
-  reg [1:0] mm = 2'b0; reg kq = 1'b0;
-  always @(posedge clk) mm[kq++] <= a;
-  assign y_o = r1;
-  assign r_o = kq;
-endmodule
-
-caso 240: accettato_DIVERSO: 3
+caso 240: accettato_DIVERSO: 1
 module ch(input clk, input d, output reg y);
   always @(posedge clk) y <= d;
 endmodule
@@ -484,11 +597,11 @@ module q(input clk, input a, output y_o, output r_o);
   always @(posedge clk) begin r2 = yw & r2; end
   always @(posedge clk) begin r3 = a | yw; r1 <= a | r4; end
   always begin @(posedge clk); r4 = r2 ^ r1; end
-  assign y_o = yw;
+  assign y_o = r3;
   assign r_o = r4;
 endmodule
 
-caso 247: accettato_DIVERSO: 1
+caso 247: accettato_DIVERSO: 5000
 module q(input clk, input a, output y_o, output r_o);
   reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0;
   function automatic void setv(output logic o, input logic i); o = i; endfunction
@@ -497,43 +610,34 @@ module q(input clk, input a, output y_o, output r_o);
   always begin @(posedge clk); r2 = r3 | r2; end
   reg [1:0] mm = 2'b0; reg kq = 1'b0;
   always @(posedge clk) mm[kq++] <= a;
-  assign y_o = r1;
-  assign r_o = r1;
+  reg kc = 1'b0; reg uc = 1'b0;
+  always @(posedge clk) begin kc--; uc <= r3 ^ kc; end
+  reg [1:0] tc, wc;
+  always @* begin tc = {r2, r2}; wc = tc + (tc += 2'd1); end
+  reg uw = 1'b0; always @(posedge clk) uw <= wc[0] ^ wc[1];
+  assign y_o = uc;
+  assign r_o = kq;
 endmodule
 
-caso 249: accettato_DIVERSO: 2491
+caso 253: accettato_DIVERSO: 4965
 module ch(input clk, input d, output reg y);
   always @(posedge clk) y = d;
 endmodule
 module q(input clk, input a, output y_o, output r_o);
   reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0;
+  function automatic logic f0(); f0 = r3; endfunction
   wire yw;
-  ch u(.clk(clk), .d(a), .y(yw));
-  function automatic void setv(output logic o, input logic i); o = i; endfunction
-  always @(posedge clk) begin r1 = a ^ yw; r3 = r1 | r2; end
-  always @(posedge clk) begin setv(r2, yw | a); end
-  assign y_o = r2;
-  assign r_o = r2;
+  ch u(.clk(clk), .d(r2), .y(yw));
+  always begin @(posedge clk); r3 = r1 | f0(); r1 <= r1 & r2; end
+  always @(posedge clk) begin r2 <= yw ^ r3; end
+  reg [1:0] kg = 2'd0; reg [3:0] mg = 4'd0; reg ug = 1'b0;
+  function automatic bit gk(input bit b); kg = kg + 2'd1; gk = b; endfunction
+  always @(posedge clk) begin mg[kg] <= gk(a); ug <= mg[0] ^ mg[1] ^ mg[2]; end
+  assign y_o = ug;
+  assign r_o = ug;
 endmodule
 
-caso 256: accettato_DIVERSO: 4307
-module ch(input clk, input d, output reg y);
-  always @(posedge clk) y = d;
-endmodule
-module q(input clk, input a, output y_o, output r_o);
-  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0, r4 = 1'b0;
-  wire yw;
-  ch u(.clk(clk), .d(r4), .y(yw));
-  function automatic void setv(output logic o, input logic i); o = i; endfunction
-  always begin @(posedge clk); r3 = r1 ^ yw; end
-  always @(posedge clk) begin r1 <= r1 ^ a; end
-  always @(posedge clk) begin setv(r4, r3 & a); end
-  always @(posedge clk) begin setv(r2, a | r1); end
-  assign y_o = yw;
-  assign r_o = r4;
-endmodule
-
-caso 257: accettato_DIVERSO: 5685
+caso 257: accettato_DIVERSO: 6286
 module ch(input clk, input d, output reg y);
   always @(posedge clk) y = d;
 endmodule
@@ -546,11 +650,53 @@ module q(input clk, input a, output y_o, output r_o);
   function automatic void setv(output logic o, input logic i); o = i; endfunction
   always @(posedge clk) begin r1 <= r3 | a; setv(r3, yw ^ r1); end
   always begin @(posedge clk); setv(r2, w0 | r3); end
-  assign y_o = r1;
-  assign r_o = r2;
+  assign y_o = r3;
+  assign r_o = r1;
 endmodule
 
-caso 289: accettato_DIVERSO: 7491
+caso 256: accettato_DIVERSO: 2466
+module ch(input clk, input d, output reg y);
+  always @(posedge clk) y = d;
+endmodule
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0, r4 = 1'b0;
+  wire yw;
+  ch u(.clk(clk), .d(r4), .y(yw));
+  function automatic void setv(output logic o, input logic i); o = i; endfunction
+  always begin @(posedge clk); r3 = r1 ^ yw; end
+  always @(posedge clk) begin r1 <= r1 ^ a; end
+  always @(posedge clk) begin setv(r4, r3 & a); end
+  always @(posedge clk) begin setv(r2, a | r1); end
+  assign y_o = r2;
+  assign r_o = r4;
+endmodule
+
+caso 262: accettato_DIVERSO: 5000
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0;
+  function automatic logic f0(); f0 = r2; endfunction
+  always @(posedge clk) begin r2 <= r1 | f0(); r1 = r2 ^ f0(); end
+  reg kc = 1'b0; reg uc = 1'b0;
+  always @(posedge clk) begin kc++; uc <= a ^ kc; end
+  assign y_o = r2;
+  assign r_o = uc;
+endmodule
+
+caso 270: accettato_DIVERSO: 2491
+module q(input clk, input a, output y_o, output r_o);
+  reg r1 = 1'b0, r2 = 1'b0, r3 = 1'b0;
+  function automatic void setv(output logic o, input logic i); o = i; endfunction
+  always @(posedge clk) begin r1 <= a ^ a; end
+  always begin @(posedge clk); setv(r3, r2 | r3); setv(r2, r3 ^ r2); end
+  reg [1:0] mm = 2'b0; reg kq = 1'b0;
+  always @(posedge clk) setv(mm[kq++], a);
+  reg kc = 1'b0; reg uc = 1'b0;
+  always @(posedge clk) begin kc--; uc <= r2 ^ kc; end
+  assign y_o = r2;
+  assign r_o = mm[0];
+endmodule
+
+caso 289: accettato_DIVERSO: 5000
 module ch(input clk, input d, output reg y);
   always @(posedge clk) y = d;
 endmodule
@@ -563,8 +709,8 @@ module q(input clk, input a, output y_o, output r_o);
   reg [1:0] mm = 2'b0; reg kq = 1'b0;
   always @(posedge clk) mm[kq++] <= a;
   assign y_o = kq;
-  assign r_o = mm[0];
+  assign r_o = r2;
 endmodule
 
 convertitore ../../../../../../../tmp/n5fix/vecchio/lab/rtl-fpga/fase1/fnxir/converti.py
-300 casi (seme 1): accettato_DIVERSO 38, accettato_uguale 145, fermato_q5 117
+300 casi (seme 1): accettato_DIVERSO 45, accettato_uguale 124, fermato_q5 131

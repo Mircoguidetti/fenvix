@@ -76,11 +76,35 @@ CASI = {
         "reg [7:0] q, p, t; always @(posedge clk or negedge rst_n) if (!rst_n) q <= 8'd4; "
         "else begin t = x + q; q <= t ^ p; end always @(posedge clk2) p <= p + q; assign y = q ^ p;",
         ["clk=2", "clk2=6@1"], "variabile temporanea"),
+    # revisione gstack del codice, giro 5: `++` su 1 bit (circt-verilog toglie la scrittura) e assegnamento usato
+    # come espressione con la variabile nell'indice a sinistra
+    "`++` su un registro di 1 bit, due clock": ("reg k = 1'b0; reg [7:0] r, s; always @(posedge clk) begin k++; "
+                                               "r <= x ^ {7'b0, k}; end always @(posedge clk2) s <= r; assign y = s;",
+                                               ["clk=2", "clk2=6@1"], "`++` o `--`"),
+    "assegnamento usato come espressione, due clock": ("reg [1:0] m = 2'b0; reg k = 1'b0; reg [7:0] s; "
+                                                      "always @(posedge clk) m[k] <= a ^ (k += 1'b1); "
+                                                      "always @(posedge clk2) s <= {6'b0, m}; assign y = s;",
+                                                      ["clk=2", "clk2=6@1"], "usato come espressione"),
+    # giro 6: assegnamento usato come espressione fuori dai blocchi con fronte; funzione che scrive una variabile del
+    # modulo
+    "assegnamento usato come espressione in always @*, due clock": (
+        "reg [7:0] t, w, s; always @* begin t = x; w = t + (t += 8'd1); end always @(posedge clk) s <= w; "
+        "reg [7:0] u; always @(posedge clk2) u <= s; assign y = u;", ["clk=2", "clk2=6@1"], "usato come espressione"),
+    "funzione che scrive una variabile del modulo, due clock": (
+        "reg [1:0] k = 2'd0; reg [3:0] m = 4'd0; reg [7:0] s; function bit g(input b); k = k + 2'd1; g = b; "
+        "endfunction always @(posedge clk) m[k] <= g(a); always @(posedge clk2) s <= {4'd0, m}; assign y = s;",
+        ["clk=2", "clk2=6@1"], "una variabile non sua"),
+    "k++ su un registro di 2 bit, accettato": ("reg [1:0] k = 2'b0; reg [7:0] r; always @(posedge clk) begin k++; "
+                                                "r <= x ^ {6'b0, k}; end assign y = r;", ["clk=2"], None),
     "65535 tick attivi, al limite": ("reg [7:0] r, s; always @(posedge clk) r <= x; always @(posedge clk2) s <= r; "
                                     "assign y = s;", ["clk=2", "clk2=131070"], None),
     "65537 tick attivi, oltre il limite": ("reg [7:0] r, s; always @(posedge clk) r <= x; "
                                              "always @(posedge clk2) s <= r; assign y = s;",
                                              ["clk=2", "clk2=131074"], "più di 65536"),
+    # revisore esterno del codice, giro 5: il limite del periodo comune non aveva un caso (lo ferma abbassa.py)
+    "periodo comune oltre il limite": ("reg [7:0] r, s; always @(posedge clk) r <= x; "
+                                       "always @(posedge clk2) s <= r; assign y = s;",
+                                       ["clk=4096", "clk2=4098"], "troppo grande"),
 }
 
 # strada FIRRTL: clock scelto con un mux (seq.clock_mux)

@@ -1,0 +1,8 @@
+fuori dalla Cina: 217; con fonte 118; D1 99
+A+B: oggi 15 su 118 (12.7%); con D1 agli stessi tassi 27.6
+A: oggi 4 su 118 (3.4%); con D1 agli stessi tassi 7.4
+C1: oggi 82 su 118 (69.5%); con D1 agli stessi tassi 150.8
+C1 senza emulatore ne FPGA: oggi 36 su 118 (30.5%); con D1 agli stessi tassi 66.2
+rapporto C1 / (A+B): 5.47; C1 senza emulatore / A: 9.00
+C1 / (A+B) sotto 2: serve 2x - y > 52 (x = D1 con Verilator, y = D1 in C1); il minimo è x = 27 (con y = 0); tasso di oggi fra le aziende con fonte 12.7%
+C1 sotto A+B: serve x - y > 67; il minimo è x = 68 (con y = 0)

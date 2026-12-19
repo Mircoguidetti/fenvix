@@ -1,0 +1,7 @@
+prezzo massimo S=3 w=0,25: 46.84
+pareggio in regressione (w=0, prezzo 0): S = 5.55
+S per il prezzo medio 23 (w=0,25): 2.203
+pareggio S_c prezzo 0: 1.58
+pareggio S_c prezzo 23: 2.43
+S_c banco 50% viaggio 10 us: 5.22
+S_c banco 20% viaggio 0 us: 11.46

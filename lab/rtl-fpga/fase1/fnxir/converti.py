@@ -126,13 +126,19 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
         tutti = [x for x in os.listdir(tmp) if x.endswith(".tree.json")]
         nomi = [x for x in tutti if not re.search(r"_\d{3}_[\w-]+\.tree\.json$", x)]
         dopo_width = [x for x in tutti if re.search(r"_\d{3}_width\.tree\.json$", x)]
-        if len(nomi) != 1 or len(dopo_width) != 1:
-            raise ErroreConversione(f"Verilator --json-only: attesi un albero finale e uno dopo V3Width, trovati "
-                                    f"{sorted(tutti)}")
+        # Q5-ter: anche l'albero dopo V3LinkJump, l'ultimo dove `++` e `--` sono ancora nodi propri (POSTINC, ...);
+        # da V3LinkInc in poi sono assegnamenti come `k = k + 1` (revisione gstack del codice N5, giro 5)
+        dopo_linkjump = [x for x in tutti if re.search(r"_\d{3}_linkjump\.tree\.json$", x)]
+        if len(nomi) != 1 or len(dopo_width) != 1 or len(dopo_linkjump) != 1:
+            raise ErroreConversione(f"Verilator --json-only: attesi un albero finale, uno dopo V3LinkJump e uno dopo "
+                                    f"V3Width, trovati {sorted(tutti)}")
         with open(os.path.join(tmp, nomi[0])) as f:
             albero = json.load(f)
         with open(os.path.join(tmp, dopo_width[0])) as f:
             zeri_su_segno = estensioni_con_zeri_di_valori_con_segno(json.load(f))
+        with open(os.path.join(tmp, dopo_linkjump[0])) as f:
+            posizioni_incrementi = {x.get("loc") for x in _nodi(json.load(f))
+                                    if x.get("type") in ("POSTINC", "PREINC", "POSTDEC", "PREDEC")}
         with open(os.path.join(tmp, nomi[0]).replace(".tree.json", ".tree.meta.json")) as f:
             lettere = [k for k, v in json.load(f).get("files", {}).items()
                        if os.path.realpath(str(v.get("realpath", ""))) == os.path.realpath(unico)]
@@ -258,6 +264,8 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
     sbagliate += porte_con_segno_di_larghezza_diversa(pin, per_indirizzo)
     sbagliate += scritture_fuori_misura(scritture_parziali, per_indirizzo)
     sbagliate += bloccanti_letti_da_altri_blocchi(sempre, per_indirizzo, albero)
+    sbagliate += incrementi_di_un_bit(albero, posizioni_incrementi, per_indirizzo)
+    sbagliate += scritture_dentro_espressioni(albero)
     return trovati, zeri_su_segno + sbagliate
 
 
@@ -428,6 +436,53 @@ def bloccanti_letti_da_altri_blocchi(sempre, per_indirizzo, albero=None):
                     trovate.add(f"variabile {nome} scritta con '=' in un blocco con fronte ({b.get('loc', '?')}) "
                                 f"e nominata nella funzione o task {f.get('name', '?')} ({f.get('loc', '?')}), "
                                 f"chiamata anche fuori da quel blocco (Q5)")
+    return sorted(trovate)
+
+
+def scritture_dentro_espressioni(albero):
+    """Q5-quater (revisori del codice N5, giri 5 e 6, MISURATO): una scrittura fatta mentre si calcola
+    un'espressione circt-verilog 1.165 la mette in un ordine diverso da Verilator. Si fermano, in qualsiasi parte del
+    design (blocchi con fronte, `always @*`, `always_comb`, funzioni usate da un `assign`):
+    - ogni assegnamento usato come espressione (EXPRSTMT: `a ^ (k += 1)`, `k++` dentro un'espressione): giro 5
+      `mm[k] <= a ^ (k += 1'b1)` 4.938 differenze su 10.000 cicli; giro 6 `always @* w = t + (t += 1)` 10.000;
+    - ogni funzione o task che scrive una variabile che non ha dichiarato dentro di sé (variabile del modulo o
+      riferimento gerarchico): giro 6, `mm[k] <= g(a)` con `k = k + 1` dentro `g`, 4.994 differenze su 10.000."""
+    trovate = set()
+    for x in _nodi(albero):
+        t = x.get("type")
+        if t == "EXPRSTMT":
+            trovate.add(f"assegnamento usato come espressione (per esempio `a ^ (k += 1)` o `k++` dentro "
+                        f"un'espressione) ({x.get('loc', '?')}): l'ordine delle scritture non è tradotto come in "
+                        f"Verilator (Q5)")
+        elif t in ("FUNC", "TASK"):
+            mie = {y.get("addr") for y in _nodi(x) if y.get("type") == "VAR"}
+            for y in _nodi(x):
+                if y.get("type") in ("VARREF", "VARXREF") and y.get("access") in ("WR", "RW") and \
+                        (y.get("type") == "VARXREF" or y.get("varp") not in mie):
+                    trovate.add(f"funzione o task {x.get('name', '?')} ({x.get('loc', '?')}) che scrive "
+                                f"{y.get('name', '?')}, una variabile non sua: l'ordine fra la scrittura e le "
+                                f"letture dell'istruzione che la chiama non è tradotto come in Verilator (Q5)")
+                    break
+    return sorted(trovate)
+
+
+def incrementi_di_un_bit(albero, posizioni, per_indirizzo):
+    """Q5-ter (revisione gstack del codice N5, giro 5, MISURATO): circt-verilog 1.165 toglie la scrittura di un `++`
+    o `--` su un valore di 1 bit (`reg k; always @(posedge clk) k++;`: k resta fermo, Verilator lo fa cambiare a ogni
+    fronte; 5.000 differenze su 10.000 cicli). Con `k = k + 1` o con 2 bit o più il risultato è giusto. Nell'albero
+    finale di Verilator `k++` è già `k = k + 1`: si riconosce dalla posizione nel testo del nodo POSTINC (o PREINC,
+    POSTDEC, PREDEC) dell'albero dopo V3LinkJump. Si ferma ogni assegnamento in quella posizione che scrive 1 bit,
+    o una larghezza che non si sa, in qualsiasi parte del design."""
+    trovate = set()
+    if not posizioni:
+        return []
+    for x in _nodi(albero):
+        if x.get("type") in ("ASSIGN", "ASSIGNDLY") and x.get("loc") in posizioni:
+            bersaglio = (x.get("lhsp") or [None])[0]
+            larghezza = _larghezza_tipo(_tipo(per_indirizzo, bersaglio)) if isinstance(bersaglio, dict) else None
+            if larghezza is None or larghezza == 1:
+                trovate.add(f"`++` o `--` su un valore di {larghezza or '?'} bit ({x.get('loc', '?')}): circt-verilog "
+                            f"1.165 toglie la scrittura; scrivere `k = k + 1` (Q5)")
     return sorted(trovate)
 
 
