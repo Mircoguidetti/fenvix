@@ -1,59 +1,80 @@
-Prova a caso N5 (fuzz_n5.py), 19/12/2026. Verilator così com'è; confronto ciclo per ciclo nei modi v2 e v0, 200 tick attivi per modo, seme del banco 1.
-Comando: python3 -I fuzz_n5.py 2000 SEME 4 DIR   (FNX_CONVERTI=... per un altro converti.py)
+Prova a caso N5 (fuzz_n5.py), 19/12/2026, grammatica dopo il giro 8 (anche registri senza valore iniziale che
+tengono se stessi). Verilator così com'è; confronto ciclo per ciclo nei modi v2 e v0, 200 tick attivi per modo,
+seme del banco 1. Comando: python3 -I fuzz_n5.py 2000 SEME 4 DIR (FNX_CONVERTI=... per un altro converti.py).
+Esiti salvati in esiti/ (xz). Questo file lo scrive risultato.sh.
 
-== seme 1, convertitore di oggi
-2000 casi su 2000 (seme 1): accettato_uguale 267, fermato 1733
+== seme 1, convertitore di oggi (esiti/seme1_oggi.jsonl.xz)
+2000 casi: accettato_DIVERSO 0, accettato_uguale 249, fermato 1751, errore 0
 costrutto | accettato_uguale | fermato
-++/-- su una variabile di 2 o 4 bit | 22 | 312
-++/-- su una variabile di 1 bit | 0 | 273
-+=, -=, ^= | 40 | 625
-x = x + 1 (con =) | 166 | 1433
-variabile temporanea t = ... letta dopo | 135 | 1208
-assegnamento usato come espressione | 0 | 440
-<= e poi = sulla stessa variabile | 0 | 459
-funzione che scrive kg (chiamata) | 0 | 424
-always @* | 131 | 870
-discesa (negedge clk) | 83 | 686
-reset attivo alto (posedge rst) | 46 | 931
-reset attivo basso (negedge rst_n) | 31 | 905
-due clock usati | 77 | 1031
-if dentro il blocco | 185 | 1396
+++/-- su una variabile di 2 o 4 bit | 28 | 337
+++/-- su una variabile di 1 bit | 0 | 259
++=, -=, ^= | 34 | 636
+x = x + 1 (con =) | 162 | 1435
+variabile temporanea t = ... letta dopo | 127 | 1211
+assegnamento usato come espressione | 0 | 420
+<= e poi = sulla stessa variabile | 0 | 492
+funzione che scrive kg (chiamata) | 0 | 418
+always @* | 115 | 865
+discesa (negedge clk) | 84 | 720
+reset attivo alto (posedge rst) | 30 | 936
+reset attivo basso (negedge rst_n) | 32 | 954
+due clock usati | 88 | 1001
+if dentro il blocco | 184 | 1391
+registro senza valore iniziale | 65 | 487
+registro che tiene se stesso (r <= r) | 38 | 352
 
-== seme 1, converti.py del commit 9c59ec4f (prima della correzione del giro 7), stessi casi
-2000 casi su 2000 (seme 1, da 0, 200 tick attivi per modo): accettato_DIVERSO 43, accettato_uguale 268, fermato 1689
+== seme 1, converti.py del commit 28663af3 (prima dello stop sul registro senza valore iniziale), stessi casi
+   (esiti/seme1_giro8_prima.jsonl.xz; il caso DIVERSO è esiti/seme1_giro8_prima_caso_1196.v)
+2000 casi: accettato_DIVERSO 1, accettato_uguale 249, fermato 1750, errore 0
 costrutto | accettato_DIVERSO | accettato_uguale | fermato
-++/-- su una variabile di 2 o 4 bit | 2 | 22 | 310
-++/-- su una variabile di 1 bit | 0 | 0 | 273
-+=, -=, ^= | 3 | 40 | 622
-x = x + 1 (con =) | 43 | 167 | 1389
-variabile temporanea t = ... letta dopo | 28 | 135 | 1180
-assegnamento usato come espressione | 0 | 0 | 440
-<= e poi = sulla stessa variabile | 43 | 1 | 415
-funzione che scrive kg (chiamata) | 0 | 0 | 424
-always @* | 24 | 132 | 845
-discesa (negedge clk) | 20 | 83 | 666
-reset attivo alto (posedge rst) | 5 | 46 | 926
-reset attivo basso (negedge rst_n) | 5 | 31 | 900
-due clock usati | 16 | 77 | 1015
-if dentro il blocco | 39 | 185 | 1357
-casi DIVERSI con 9c59ec4f fermati dal convertitore di oggi: 43 su 43, tutti con "circt-verilog perde il `<=`" (<= e = sulla stessa variabile)
+++/-- su una variabile di 2 o 4 bit | 0 | 28 | 337
+++/-- su una variabile di 1 bit | 0 | 0 | 259
++=, -=, ^= | 0 | 34 | 636
+x = x + 1 (con =) | 0 | 162 | 1435
+variabile temporanea t = ... letta dopo | 1 | 127 | 1210
+assegnamento usato come espressione | 0 | 0 | 420
+<= e poi = sulla stessa variabile | 0 | 0 | 492
+funzione che scrive kg (chiamata) | 0 | 0 | 418
+always @* | 1 | 115 | 864
+discesa (negedge clk) | 0 | 84 | 720
+reset attivo alto (posedge rst) | 0 | 30 | 936
+reset attivo basso (negedge rst_n) | 1 | 32 | 953
+due clock usati | 1 | 88 | 1000
+if dentro il blocco | 1 | 184 | 1390
+registro senza valore iniziale | 1 | 65 | 486
+registro che tiene se stesso (r <= r) | 1 | 38 | 351
+-- confronta.py: A = 28663af3, B = oggi
+casi accettati e DIVERSI in A: 1: [1196]
+  in B: fermato (tolto da circt-verilog): 1
+casi accettati e DIVERSI in B: 0: []
 
-== seme 2, convertitore di oggi
-2000 casi su 2000 (seme 2, da 0, 200 tick attivi per modo): accettato_uguale 266, fermato 1734
+== seme 2, convertitore di oggi (esiti/seme2_oggi.jsonl.xz)
+2000 casi: accettato_DIVERSO 0, accettato_uguale 288, fermato 1712, errore 0
 costrutto | accettato_uguale | fermato
-++/-- su una variabile di 2 o 4 bit | 26 | 344
+++/-- su una variabile di 2 o 4 bit | 35 | 343
 ++/-- su una variabile di 1 bit | 0 | 293
-+=, -=, ^= | 46 | 651
-x = x + 1 (con =) | 163 | 1390
-variabile temporanea t = ... letta dopo | 143 | 1188
-assegnamento usato come espressione | 0 | 435
-<= e poi = sulla stessa variabile | 0 | 488
-funzione che scrive kg (chiamata) | 0 | 368
-always @* | 114 | 862
-discesa (negedge clk) | 94 | 734
-reset attivo alto (posedge rst) | 32 | 917
-reset attivo basso (negedge rst_n) | 36 | 907
-due clock usati | 88 | 973
-if dentro il blocco | 180 | 1344
++=, -=, ^= | 46 | 626
+x = x + 1 (con =) | 173 | 1421
+variabile temporanea t = ... letta dopo | 161 | 1188
+assegnamento usato come espressione | 0 | 412
+<= e poi = sulla stessa variabile | 0 | 460
+funzione che scrive kg (chiamata) | 0 | 378
+always @* | 141 | 880
+discesa (negedge clk) | 93 | 714
+reset attivo alto (posedge rst) | 31 | 934
+reset attivo basso (negedge rst_n) | 32 | 944
+due clock usati | 90 | 998
+if dentro il blocco | 185 | 1388
+registro senza valore iniziale | 62 | 477
+registro che tiene se stesso (r <= r) | 46 | 360
 
-Totale convertitore di oggi: 4000 casi, 533 accettati e uguali a Verilator nei modi v2 e v0, 3467 fermati, 0 accettati DIVERSI, 0 errori.
+== seme 2, converti.py del commit 3abcbe62 (stop solo con reset asincrono), stessi casi
+   (esiti/seme2_3abcbe62.jsonl.xz; il caso DIVERSO è esiti/seme2_3abcbe62_caso_1732.v)
+2000 casi: accettato_DIVERSO 1, accettato_uguale 288, fermato 1711, errore 0
+-- confronta.py: A = 3abcbe62, B = oggi
+casi accettati e DIVERSI in A: 1: [1732]
+  in B: fermato (tolto da circt-verilog): 1
+casi accettati e DIVERSI in B: 0: []
+
+== totale convertitore di oggi (semi 1 e 2)
+4000 casi: accettato_DIVERSO 0, accettato_uguale 537, fermato 3463, errore 0

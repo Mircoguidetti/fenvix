@@ -25,7 +25,8 @@ Verificato (MISURATO, programmi e risultati in `lab/rtl-fpga/n5-clock/`):
   modulo, `<=` e `=` sulla stessa variabile) senza risultati sbagliati; dal giro 8 si ferma anche il registro senza
   valore iniziale che circt-verilog sostituisce con una costante diversa da 0.
 - Guscio (T10): 25 forme di banco SystemVerilog e 5 forme di banco C++ misurate contro Verilator.
-- Prova a caso (sezione 9): 4000 moduli con i costrutti dei giri 5-7, due clock e reset, 0 differenze silenziose.
+- Prova a caso (sezione 9): 4000 moduli con i costrutti dei giri 5-7 e registri senza valore iniziale, due clock e
+  reset, 0 differenze silenziose.
 
 NON verificato:
 - Array (memorie) senza valore iniziale: il controllo del registro sostituito con una costante guarda solo le
@@ -350,22 +351,33 @@ giorni-persona della stima non si confrontano con il tempo di Claude.
 Programma `fuzz/fuzz_n5.py`: ogni caso è un modulo piccolo con 2-6 registri e variabili locali dei blocchi, i
 costrutti dei giri 5-7 mescolati (`++`/`--` su 1, 2 e 4 bit, `+=`/`-=`/`^=`, `x = x + 1`, variabili temporanee,
 assegnamenti usati come espressione, `<=` e poi `=` sulla stessa variabile, funzioni che scrivono una variabile del
-modulo, `always @*`), due clock (anche in discesa, 6 calendari) e reset asincrono attivo alto e attivo basso. Per
-ogni caso: convertitore v2; se accetta, confronto ciclo per ciclo contro Verilator (così com'è, copia 0, confronto
-stretto di tutti i registri) nei modi v2 e v0, 200 tick attivi per modo. Analisi dei costrutti per esito:
-`fuzz/analisi.py`. Risultati: `fuzz/risultato_fuzz.txt`.
+modulo, `always @*`) e, dopo il giro 8, registri senza valore iniziale e registri che tengono se stessi (`r <= r`);
+due clock (anche in discesa, 6 calendari) e reset asincrono attivo alto e attivo basso. Per ogni caso: convertitore
+v2; se accetta, confronto ciclo per ciclo contro Verilator (così com'è, copia 0, confronto stretto di tutti i
+registri) nei modi v2 e v0, 200 tick attivi per modo. Analisi dei costrutti per esito: `fuzz/analisi.py`; confronto
+di due corse sugli stessi casi: `fuzz/confronta.py`; esiti di ogni corsa in `fuzz/esiti/` (xz); il file dei risultati
+`fuzz/risultato_fuzz.txt` lo scrive `fuzz/risultato.sh`.
 
 | Convertitore | Casi | Accettati DIVERSI da Verilator | Accettati uguali | Fermati | Errori |
 |---|---|---|---|---|---|
-| oggi, seme 1 | 2000 | 0 | 267 | 1733 | 0 |
-| oggi, seme 2 | 2000 | 0 | 266 | 1734 | 0 |
-| giro 7 (9c59ec4f, prima della correzione), seme 1 | 2000 | 43 | 268 | 1689 | 0 |
+| oggi, seme 1 | 2000 | 0 | 249 | 1751 | 0 |
+| oggi, seme 2 | 2000 | 0 | 288 | 1712 | 0 |
+| prima del giro 8 (28663af3), seme 1 | 2000 | 1 | 249 | 1750 | 0 |
+| intermedio (3abcbe62, stop solo con reset asincrono), seme 2 | 2000 | 1 | 288 | 1711 | 0 |
 
-- 0 differenze silenziose su 4000 casi con il convertitore di oggi. La prova vede i buchi: con il convertitore di
-  prima della correzione del giro 7 trova 43 casi accettati e sbagliati, tutti con `<=` e `=` sulla stessa variabile,
-  e tutti e 43 ora si fermano.
-- Fra i 533 casi accettati (semi 1 e 2) ci sono `++`/`--` su 2 e 4 bit (48), `+=`/`-=`/`^=` (86), `always @*`
-  (245), discesa (177), reset attivo alto (78) e basso (67), due clock usati (165): tutti uguali a Verilator.
+- 0 differenze silenziose su 4000 casi con il convertitore di oggi. La prova vede i buchi: il convertitore di prima
+  del giro 8 sbaglia il caso 1196 del seme 1 (registro senza valore iniziale con reset asincrono, che tiene se
+  stesso), la versione intermedia il caso 1732 del seme 2 (`cz.v`, lo stesso senza reset); tutti e due ora si
+  fermano (`confronta.py`, in `risultato_fuzz.txt`). Con la versione intermedia il seme 1 dava gli stessi esiti di
+  oggi caso per caso: lo stop più largo non ha fermato nessun caso che prima era accettato e giusto.
+- Con la grammatica di prima del giro 8 (senza registri senza valore iniziale) la stessa prova dava 0 differenze su
+  4000 casi con il convertitore del giro 7 corretto, e 43 casi sbagliati (`<=` e `=` sulla stessa variabile) con
+  quello di prima della correzione del giro 7 (`fuzz/risultato_fuzz.txt` del commit 28663af3; il conteggio "43 su
+  43 fermati dopo" non veniva da un programma salvato, basso del giro 8, e quella grammatica non si rifà più).
+- Fra i 537 casi accettati (semi 1 e 2) ci sono `++`/`--` su 2 e 4 bit (63), `+=`/`-=`/`^=` (80), `always @*`
+  (256), discesa (177), reset attivo alto (61) e basso (64), due clock usati (178), registri senza valore iniziale
+  (127) e registri che tengono se stessi (84): tutti uguali a Verilator.
 - Limite: le forme che il convertitore ferma (`++` su 1 bit, assegnamenti usati come espressione, `<=` e `=`, funzioni
   che scrivono variabili non loro) non hanno casi accettati: la prova dice che quando le contiene si ferma, non che
-  sarebbero giuste. I casi sono piccoli e generati da una grammatica fissa: non dicono niente di altri costrutti.
+  sarebbero giuste. I casi sono piccoli e generati da una grammatica fissa (niente memorie): non dicono niente di
+  altri costrutti.
