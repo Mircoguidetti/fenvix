@@ -200,3 +200,106 @@ nulla (lo script non cancella, si riscarica in 16 s), e l'uso scritto è una car
 
 gstack (`22-review-giro13.md`): **PULITO** 0/0/0/0 (skill INCOMPLETE come ai giri 8-12: niente strumento Agent
 nell'istanza, i 10 specialisti applicati uno per uno). R1 del giro 12 chiuso (`.git` vuoto dentro un repo padre → 2).
+
+## Seconda passata e citazioni ISA, giro 1 (19/12/2026, commit a096980 e 8db6bf8)
+
+Revisore esterno: **PULITO** (0/0/2/6). gstack `plan-ceo-review` (`23-plan-ceo-review-seconda-passata.md`): **PULITO**
+0/0/4/1. gstack `review` full (`24-review-seconda-passata.md`): **PULITO** 0/0/1/3. Conti rifatti da tutti e tre: uguali
+byte per byte; R4 e R5 confermate sulle pagine. Rilievi comuni, corretti nel commit f70c6dd:
+- durata dei giri "6-15 minuti" falsa per il piano (veri 6-43, mediana 14) e "6-11" per il ricontrollo (veri 6-12);
+- compilazione di Verilator "circa 30 minuti": era circa 5 (date dei file con `stat`), ora con l'ordine dei primi minuti;
+- fine del passo 2: ultimo commit `e4016c2` alle 12:49, non `9261a5e`;
+- R4 non applicata in MERCATO r. 344 ("7 in A e 11 in B") e §10-bis; RICONTROLLO "In breve", §1, §4, §5, §6, §8 non
+  aggiornati;
+- ricerche della seconda passata non salvate (ora in `campione-d1.csv` e `ricerche-seconda-passata.md`);
+- "ISA v2" rimasto a CONTROLLO r. 210 (andava a capo);
+- annuncio di Western Digital "senza data": scritto prima del 21/02/2025 (elenca SanDisk; 10-K FY2025, RIPORTATO).
+Scritti con il motivo, non corretti qui: la prova di Tenstorrent del 17/12 resta nel file del 17/12, che non è di questo
+lavoro (R5, nessun effetto); citazioni vecchie fuori dall'elenco di Mirco (`capacita/calcoli/dati.txt` r. 10-13 su ISA
+r. 34-37 della v1; ISA.md §9 su PIANO-v4 r. 396; righe di PIANO-v4 citate da CONTROLLO, che dichiara il commit `924dc4a`
+come base delle sue righe): segnalate a Mirco.
+
+## Seconda passata, giro 2 (19/12/2026, commit 21d2e8d)
+
+Revisore esterno: **PULITO** (0/0/1/4). gstack `review` full (`25-review-seconda-passata-giro2.md`): **PULITO** 0/0/1/4
+(INCOMPLETE come prima: niente strumento Agent nell'istanza). Rilievi del giro 1 chiusi. Corretti:
+- STIMA.md "Tempo reale" diceva ancora 6-15 minuti e `9261a5e` (ora 6-12 / 6-43, `e4016c2`);
+- il ";" messo nella nota di Western Digital spezzava la riga del CSV e tagliava la data in `prove.csv` (ora ",";
+  `prove.csv` rifatto: le 6 righe hanno la data intera, gruppi uguali);
+- ricerche del gruppo D: 15 su 13 aziende, 9 "extended" (TEMPO diceva 13, RICONTROLLO 11 extended);
+- "92 s" senza fonte tolto da TEMPO; prova UVM rifatta da 4 revisori esterni e una gstack (TEMPO e RICONTROLLO §2);
+- Fractile: 1 ricerca e 2 annunci; orari di TEMPO con l'etichetta giusta (chat, STIMA, `stat`); richiesta alle 14:39:48.
+Scritto con il motivo: Neuchips e Flex Logix restano in D1 (base del conto del §4; spostarle rafforza la conclusione,
+soglie 27 e 69, conto in RICONTROLLO §3-bis).
+
+## Seconda passata, giro 3 (19/12/2026, commit 1858dbd)
+
+Revisore esterno: **PULITO** (0/0/0/3). gstack `review` full (`26-review-seconda-passata-giro3.md`): **PULITO** 0/0/0/1.
+Rilievi del giro 2 chiusi. Corretti: STIMA "6-12" per i giri 1-5 (sono 6-11; 6-12 su tutti i 10); riga di Nordic nel
+CSV con un ";" nella citazione (preesistente, nessun effetto sui conti); conto con anche Flex Logix in C1 (C1 84, D1 97,
+soglie 28 e 70); "le revisioni gstack del giro 1" → la sola `02-review`. Riletti nell'ultimo giro, insieme a §3-ter.
+
+## Seconda passata: ricerche GitHub (19/12/2026)
+
+594 ricerche rifatte (14:42-15:50 UTC), confrontate con quelle del 18/12 da `ricontrollo/confronta_github.py` e da una
+riga awk: nessuna differenza fra "zero" e "non zero", stessi repo fra i primi 10 file. Lo rilegge il giro 4 insieme ai
+bassi del giro 3.
+
+## Seconda passata, giro 4 (19/12/2026, `git diff 1858dbd 2005cf6`)
+
+Revisore esterno: **PULITO** (0/0/0/1). gstack `review` full (`27-review-seconda-passata-giro4.md`): **PULITO** 0/0/0/3
+(INCOMPLETE: niente strumento Agent nell'istanza). Tutti e due hanno rifatto il confronto GitHub in un secondo modo
+proprio (594 ricerche, 0 passaggi fra zero e non zero, stessi repo), le soglie con Neuchips e Flex Logix (27/69, 28/70)
+e gli orari (14:42:22-15:50:00 con `stat`). Corretti:
+- le ricerche del 19/12 e il secondo modo non erano nel repo: ora `ricontrollo/github-codice-19-12.csv`,
+  `github-codice-2-19-12.csv`, `confronta_github.awk` e le sue uscite `_awk`;
+- "cambiano solo i totali": in 2 ricerche cambia anche un file fra i primi 10, nello stesso repo (detto in §3-ter);
+- `confronta_github.py` nascondeva chiavi doppie e ricerche fallite nel file vecchio: ora le conta (provato con file
+  finti: doppia e "-1 → 5" segnalate; sui dati veri 0);
+- "circa 45 min di rete" (TEMPO 1a, RICONTROLLO §1): ora "stimate 45, misurate 68";
+- dubbio del revisore esterno su chi ha rifatto la prova UVM nel giro 1: in questo giro scritto "l'ha rifatta
+  `01-plan-ceo-review` (r. 153)", che era sbagliato; corretto nel giro 5 (vedi sotto).
+
+## Seconda passata, giro 5 (19/12/2026, `git diff 2005cf6 68b036a`)
+
+Revisore esterno: **PULITO** (0/0/2/1). gstack `review` full (`28-review-seconda-passata-giro5.md`): **PULITO** 0/0/1/1
+(INCOMPLETE come prima). Corretti:
+- la prova UVM del giro 1 non l'ha rifatta nessuna revisione gstack: `01-plan-ceo-review` r. 20 e 33 dice "ho
+  confrontato i log", `02-review` r. 62-63 i riassunti; l'hanno rifatta i revisori esterni dei giri 1-3 e 8
+  (RICONTROLLO §2 e §8, TEMPO 1e corretti; lo dicevano sbagliato anche il giro 2, "4 revisori esterni e una gstack",
+  e il giro 4 qui sopra);
+- "stimate 45, misurate 68" confrontava 1 comando con 2: i 45 minuti di MERCATO r. 409 sono per le 420 ricerche del
+  primo comando, misurate 48 (47 min 50 s); 68 per tutte e 594 (RICONTROLLO §1, TEMPO 1a);
+- il secondo modo non guardava i repo e i numeri "7 totali" e "2 file" non uscivano da un programma: ora
+  `confronta_github.py` e `confronta_github.awk` contano tutti e due totali cambiati (5 + 2), repo cambiati (0) e file
+  cambiati nello stesso repo (2), con gli stessi numeri; provati su file finti (repo cambiato, solo ordine diverso).
+
+## Seconda passata, giro 6 (19/12/2026, `git diff 68b036a dc030ff`)
+
+Revisore esterno: **PULITO** (0/0/0/3). gstack `review` full (`29-review-seconda-passata-giro6.md`): **PULITO** 0/0/0/2
+(INCOMPLETE come prima). Tutti e due hanno rifatto le 4 uscite (uguali), un terzo modo proprio (stessi numeri) e 12-13
+casi su file finti. Corretti: "totale cambiato" e "fallite nella nuova" avevano definizioni diverse nel .py e nell'awk
+(uguali solo sui dati veri): ora le stesse, uscite rifatte; docstring del .py; registro qui sopra (giri 2 e 4);
+RICONTROLLO §8: chi ha rifatto, chi ha confrontato e chi non ha guardato la prova UVM.
+
+## Seconda passata, giro 7 (19/12/2026, `git diff dc030ff 8c52fb6`)
+
+Revisore esterno: **PULITO** (0/0/0/2). gstack `review` full (`30-review-seconda-passata-giro7.md`): **PULITO** 0/0/0/3
+(INCOMPLETE come prima). Uscite vere uguali, numeri di §3-ter e §8 veri. I bassi erano tutti su file finti: l'awk
+contava due volte una chiave doppia nel file vecchio, sbagliava con un file vecchio vuoto e univa in "stato cambiato"
+tre voci del .py. (Qui era scritto anche "confrontava il totale come testo": non era vero, lo hanno provato i due revisori
+del giro 8: awk confronta come numeri due campi che sembrano numeri.) Corretto: awk riscritto con le stesse voci e le stesse definizioni
+del .py; nuova prova `ricontrollo/prova_confronta_github.py`, 400 coppie di file finti a caso, 0 diversi; RICONTROLLO
+§8 "non la nominano" (non preciso, corretto nel giro 8); TEMPO 1e con i giri 1-2 e i revisori esterni 4 e 7.
+
+## Seconda passata, giro 8 (19/12/2026, `git diff 8c52fb6 404ab2a`)
+
+Revisore esterno: **PULITO** (0/0/0/3). gstack `review` full (`31-review-seconda-passata-giro8.md`): **PULITO** 0/0/0/5
+(INCOMPLETE come prima). Uscite vere e prova rifatte uguali; altri 2.000-4.500 casi a caso con mawk e nawk: 0 diversi.
+Bassi, tutti fuori dai dati veri o nel testo. Corretti: lo stesso file passato due volte (l'awk lo leggeva come un file
+solo); l'awk ora stampa anche le chiavi (vecchie, nuove, in comune) e la prova le confronta; la prova usa org e parola a
+caso, totali "00", "03", "+3" e lo stesso file due volte (il mutante "chiave = solo azienda" ora dà 320 diversi su 400);
+RICONTROLLO §8: gli altri giri non l'hanno né rifatta né confrontata; "6-11 minuti" detto per i giri 1-5; la riga del
+giro 7 qui sopra. Scritti come limiti in testa all'awk, non gestiti: CRLF, virgolette, colonne in altro ordine, nomi di
+file con spazi, totali oltre 2^53 (nei 4 CSV veri non ci sono: sempre 5 campi, 0 virgolette, 0 \r). Il mutante
+"`x != y`" non è un errore: con campi letti dal file awk confronta già come numeri, quindi è uguale al programma.

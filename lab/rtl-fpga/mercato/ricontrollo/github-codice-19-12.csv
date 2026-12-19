@@ -1,0 +1,421 @@
+azienda;org;parola;risultati;file
+Etched;etched;verilator;0;
+Etched;etched;cocotb;0;
+Etched;etched;uvm_component;0;
+Etched;etched-ai;verilator;0;
+Etched;etched-ai;cocotb;0;
+Etched;etched-ai;uvm_component;0;
+Fractile;fractile;verilator;0;
+Fractile;fractile;cocotb;0;
+Fractile;fractile;uvm_component;0;
+Fractile;fractile-ai;verilator;0;
+Fractile;fractile-ai;cocotb;0;
+Fractile;fractile-ai;uvm_component;0;
+Tenstorrent;tenstorrent;verilator;2156;tenstorrent/tt-oca-harness-aou:hw/ip/aou/dv/uvm_dpi_verilator.cc | tenstorrent/tt-oca-harness-aou:hw/ip/aou/dv/lint/verilator_lint.vlt | tenstorrent/tt-oca-harness:flows/lint/verilator.mk | tenstorrent/tt-oca-harness:hw/common/regs/lint/peakrdl.verilator.vlt | tenstorrent/tt-oca-harness:tools/dv/runlib/coverage_parsers/verilator.py | tenstorrent/tt-oca-harness:hw/sys/smc/dv/tb/verilator_stubs/README.md | tenstorrent/tt-tvm:cmake/modules/contrib/Verilator.cmake | tenstorrent/tt-oca-harness:hw/sys/smc/dv/cov/config/verilator/smc_fcov.vlt | tenstorrent/tt-oca-harness:hw/sys/smu/dv/cov/config/verilator/smu_fcov.vlt | tenstorrent/tt-oca-harness:hw/sys/sep/dv/cov/config/verilator/sep_fcov.vlt
+Tenstorrent;tenstorrent;cocotb;2420;tenstorrent/tt-oca-harness:hw/sys/smc/dv/cocotb/dv_sim_prestage.py | tenstorrent/tt-oca-harness:hw/common/dv/vip/ocah_lib/cocotb/__init__.py | tenstorrent/tt-oca-harness:hw/common/dv/vip/ocah_checker/cocotb/__init__.py | tenstorrent/tt-oca-harness:hw/common/dv/vip/ocah_spi_vip/cocotb/__init__.py | tenstorrent/tt-oca-harness:hw/common/dv/vip/ocah_axi_vip/cocotb/__init__.py | tenstorrent/tt-oca-harness:hw/common/dv/vip/ocah_lib/cocotb/ocah_sequence.py | tenstorrent/tt-oca-harness:hw/common/dv/vip/ocah_jtag_vip/cocotb/__init__.py | tenstorrent/tt-oca-harness:hw/common/dv/vip/ocah_uart_vip/cocotb/__init__.py | tenstorrent/tt-oca-harness:hw/sys/smu/dv/cocotb_wrapper/dv_sim_prestage.py | tenstorrent/tt-oca-harness:hw/common/dv/vip/ocah_lib/cocotb/ocah_path_plusargs.py
+Tenstorrent;tenstorrent;uvm_component;1148;tenstorrent/tt-oca-harness-aou:hw/ip/aou/dv/uvm/env/aou_t1_vseqr.svh | tenstorrent/tt-oca-harness-aou:hw/ip/aou/dv/uvm/env/aou_t1_expect.svh | tenstorrent/tt-oca-harness-aou:hw/ip/aou/dv/uvm/env/aou_t1_reg_env.svh | tenstorrent/tt-oca-harness-aou:hw/ip/aou/dv/uvm/env/apb/aou_reg_env.svh | tenstorrent/tt-oca-harness-aou:hw/ip/aou/dv/uvm/env/fdi/aou_fdi_layer.svh | tenstorrent/tt-oca-harness-aou:hw/ip/aou/dv/uvm/env/apb/aou_apb_agent.svh | tenstorrent/tt-oca-harness-aou:hw/ip/aou/dv/uvm/env/aou_t1_crd_rr_chk.svh | tenstorrent/tt-oca-harness-aou:hw/ip/aou/dv/uvm/env/aou_t1_remote_mgr.svh | tenstorrent/tt-oca-harness-aou:hw/ip/aou/dv/uvm/env/apb/aou_apb_driver.svh | tenstorrent/tt-oca-harness-aou:hw/ip/aou/dv/uvm/env/aou_t1_flit_bridge.svh
+Positron AI;positron-ai;verilator;0;
+Positron AI;positron-ai;cocotb;0;
+Positron AI;positron-ai;uvm_component;0;
+Olix;OLIX-Computing;verilator;0;
+Olix;OLIX-Computing;cocotb;0;
+Olix;OLIX-Computing;uvm_component;0;
+Groq;groq;verilator;2;groq/openbench-cyber:src/openbench_cyber/evals/cybench/challenges/skilift/images/victim/Dockerfile | groq/openbench-cyber:src/openbench_cyber/evals/cybench/challenges/skilift/images/victim/chall/Makefile
+Groq;groq;cocotb;0;
+Groq;groq;uvm_component;0;
+FuriosaAI;furiosaai;verilator;0;
+FuriosaAI;furiosaai;cocotb;0;
+FuriosaAI;furiosaai;uvm_component;0;
+FuriosaAI;furiosa-ai;verilator;32;furiosa-ai/cocotbext-fcov:README.md | furiosa-ai/cocotbext-fcov:AGENTS.md | furiosa-ai/cocotbext-fcov:docs/README.md | furiosa-ai/cocotbext-fcov:docs/glossary.md | furiosa-ai/cocotbext-fcov:examples/README.md | furiosa-ai/cocotbext-fcov:docs/ko/glossary.md | furiosa-ai/cocotbext-fcov:examples/adder/README.md | furiosa-ai/cocotbext-fcov:examples/simple_dff/README.md | furiosa-ai/cocotbext-fcov:examples/simple_counter/README.md | furiosa-ai/cocotbext-fcov:docs/explanations/architecture.md
+FuriosaAI;furiosa-ai;cocotb;98;furiosa-ai/cocotbext-fcov:docs/how-to/sampling-in-cocotb.md | furiosa-ai/cocotbext-fcov:docs/ko/how-to/sampling-in-cocotb.md | furiosa-ai/cocotbext-fcov:NOTICE.md | furiosa-ai/cocotbext-fcov:README.md | furiosa-ai/cocotbext-fcov:AGENTS.md | furiosa-ai/cocotbext-fcov:docs/README.md | furiosa-ai/cocotbext-fcov:docs/glossary.md | furiosa-ai/cocotbext-fcov:docs/ko/index.md | furiosa-ai/cocotbext-fcov:examples/README.md | furiosa-ai/cocotbext-fcov:docs/ko/glossary.md
+FuriosaAI;furiosa-ai;uvm_component;0;
+Lightmatter;Lightmatter;verilator;0;
+Lightmatter;Lightmatter;cocotb;0;
+Lightmatter;Lightmatter;uvm_component;0;
+Enfabrica;enfabrica;verilator;8;enfabrica/monorepo:bazel/eda/examples/verilator/main.cpp | enfabrica/monorepo:bazel/eda/examples/verilator/BUILD.bazel | enfabrica/enkit:bazel/utils/container/muk/packages.libsonnet | enfabrica/monorepo:infra/dev_container/hw_dev_v3/postinstall_ubuntu.tmpl | enfabrica/monorepo:infra/dev_container/hw_dev_v3/ubuntu_pkgs.bzl | enfabrica/monorepo:guidelines/configs/vimrc | enfabrica/monorepo:infra/dev_container/default_dev/default_dev_base_2004.jsonnet | enfabrica/monorepo:infra/dev_container/base/packages.libsonnet
+Enfabrica;enfabrica;cocotb;0;
+Enfabrica;enfabrica;uvm_component;0;
+MatX;MatX-inc;verilator;2;MatX-inc/surfer:CHANGELOG.md | MatX-inc/surfer:libsurfer/src/tests/snapshot.rs
+MatX;MatX-inc;cocotb;0;
+MatX;MatX-inc;uvm_component;0;
+d-Matrix;d-matrix-ai;verilator;0;
+d-Matrix;d-matrix-ai;cocotb;0;
+d-Matrix;d-matrix-ai;uvm_component;0;
+Unconventional AI;unconv-ai;verilator;0;
+Unconventional AI;unconv-ai;cocotb;0;
+Unconventional AI;unconv-ai;uvm_component;0;
+Ayar Labs;AyarLabs;verilator;0;
+Ayar Labs;AyarLabs;cocotb;0;
+Ayar Labs;AyarLabs;uvm_component;0;
+SiMa.ai;SiMa-ai;verilator;0;
+SiMa.ai;SiMa-ai;cocotb;0;
+SiMa.ai;SiMa-ai;uvm_component;0;
+Blaize;blaize-tech;verilator;0;
+Blaize;blaize-tech;cocotb;0;
+Blaize;blaize-tech;uvm_component;0;
+EnCharge AI;EnChargeAI;verilator;0;
+EnCharge AI;EnChargeAI;cocotb;0;
+EnCharge AI;EnChargeAI;uvm_component;0;
+Lightelligence;Lightelligence;verilator;0;
+Lightelligence;Lightelligence;cocotb;0;
+Lightelligence;Lightelligence;uvm_component;7;Lightelligence/draconian_uvm:duvm/uvm_utility.py | Lightelligence/draconian_uvm:duvm/instancename_schema.py | Lightelligence/draconian_uvm:duvm/classname_schema.py | Lightelligence/draconian_uvm:tests/test_class_name.py | Lightelligence/draconian_uvm:tests/test_uvm_utility.py | Lightelligence/draconian_uvm:tests/system/apb/apb_drv.sv | Lightelligence/draconian_uvm:tests/test_super_function.py
+Normal Computing;normal-computing;verilator;0;
+Normal Computing;normal-computing;cocotb;0;
+Normal Computing;normal-computing;uvm_component;0;
+Normal Computing;normal-computing-oss;verilator;0;
+Normal Computing;normal-computing-oss;cocotb;0;
+Normal Computing;normal-computing-oss;uvm_component;0;
+Extropic;extropic-ai;verilator;0;
+Extropic;extropic-ai;cocotb;0;
+Extropic;extropic-ai;uvm_component;0;
+Quadric;quadric-io;verilator;0;
+Quadric;quadric-io;cocotb;0;
+Quadric;quadric-io;uvm_component;0;
+Rivos;rivosinc;verilator;0;
+Rivos;rivosinc;cocotb;0;
+Rivos;rivosinc;uvm_component;0;
+Ampere Computing;AmpereComputing;verilator;0;
+Ampere Computing;AmpereComputing;cocotb;0;
+Ampere Computing;AmpereComputing;uvm_component;0;
+Tensordyne (ex Recogni);tensordyne-ai;verilator;0;
+Tensordyne (ex Recogni);tensordyne-ai;cocotb;0;
+Tensordyne (ex Recogni);tensordyne-ai;uvm_component;0;
+NeuReality;neureality;verilator;0;
+NeuReality;neureality;cocotb;0;
+NeuReality;neureality;uvm_component;0;
+Neurophos;Neurophos;verilator;0;
+Neurophos;Neurophos;cocotb;0;
+Neurophos;Neurophos;uvm_component;0;
+Untether AI;untetherai;verilator;0;
+Untether AI;untetherai;cocotb;0;
+Untether AI;untetherai;uvm_component;0;
+Esperanto Technologies;esperantotech;verilator;0;
+Esperanto Technologies;esperantotech;cocotb;0;
+Esperanto Technologies;esperantotech;uvm_component;0;
+Ainekko;nekkoai;verilator;4;nekkoai/cyclo:README.md | nekkoai/cyclo:docs/guide.md | nekkoai/cyclo:docs/team-repositories.md | nekkoai/cyclo:tests/test_team_definition.py
+Ainekko;nekkoai;cocotb;0;
+Ainekko;nekkoai;uvm_component;0;
+Ainekko;ainekko-elt;verilator;0;
+Ainekko;ainekko-elt;cocotb;0;
+Ainekko;ainekko-elt;uvm_component;0;
+Velaura AI (ex Auradine);Velaura-AI;verilator;0;
+Velaura AI (ex Auradine);Velaura-AI;cocotb;0;
+Velaura AI (ex Auradine);Velaura-AI;uvm_component;0;
+Kneron;kneron;verilator;0;
+Kneron;kneron;cocotb;0;
+Kneron;kneron;uvm_component;0;
+Syntiant;syntiant;verilator;0;
+Syntiant;syntiant;cocotb;0;
+Syntiant;syntiant;uvm_component;0;
+MemryX;memryx;verilator;0;
+MemryX;memryx;cocotb;0;
+MemryX;memryx;uvm_component;0;
+Expedera;expedera;verilator;0;
+Expedera;expedera;cocotb;0;
+Expedera;expedera;uvm_component;0;
+Ceremorphic;Ceremorphic;verilator;0;
+Ceremorphic;Ceremorphic;cocotb;0;
+Ceremorphic;Ceremorphic;uvm_component;0;
+Tachyum;tachyum;verilator;0;
+Tachyum;tachyum;cocotb;0;
+Tachyum;tachyum;uvm_component;0;
+Tachyum;Tachyum-Open-Source;verilator;5;Tachyum-Open-Source/fma-rtl:README.md | Tachyum-Open-Source/fma-rtl:tb/README.md | Tachyum-Open-Source/fma-rtl:tb/Makefile | Tachyum-Open-Source/fma-rtl:tb/sim_main.cpp | Tachyum-Open-Source/fma-rtl:leading_zeros_detector_74_with_muxes.v
+Tachyum;Tachyum-Open-Source;cocotb;0;
+Tachyum;Tachyum-Open-Source;uvm_component;0;
+Tsavorite Scalable Intelligence;tsavoritesi;verilator;0;
+Tsavorite Scalable Intelligence;tsavoritesi;cocotb;0;
+Tsavorite Scalable Intelligence;tsavoritesi;uvm_component;0;
+Astera Labs;AsteraLabs;verilator;0;
+Astera Labs;AsteraLabs;cocotb;0;
+Astera Labs;AsteraLabs;uvm_component;0;
+Nvidia;NVIDIA;verilator;0;
+Nvidia;NVIDIA;cocotb;0;
+Nvidia;NVIDIA;uvm_component;0;
+AMD;amd;verilator;10;amd/mini-isp:Makefile | amd/mini-isp:docker/Dockerfile | amd/mini-isp:python/mini_isp/rtl.py | amd/mini-isp:README.md | amd/mini-isp:docs/isp.md | amd/mini-isp:rtl/bitlog.sv | amd/mini-isp:rtl/bitsqrt.sv | amd/mini-isp:rtl/pwl.sv | amd/mini-isp:rtl/histogram_minmax.sv | amd/mini-isp:rtl/decompanding.sv
+AMD;amd;cocotb;24;amd/mini-isp:docs/isp.md | amd/mini-isp:python/mini_isp/rtl.py | amd/mini-isp:pyproject.toml | amd/mini-isp:.pre-commit-config.yaml | amd/mini-isp:python/tb/test_blc.py | amd/mini-isp:python/tb/test_isp.py | amd/mini-isp:python/tb/test_ccm.py | amd/mini-isp:python/tb/test_pwl.py | amd/mini-isp:python/tb/test_lut.py | amd/mini-isp:python/tb/test_gamma.py
+AMD;amd;uvm_component;0;
+Intel (Gaudi/Habana);intel;verilator;80;intel/rohd:tool/gh_actions/install_verilator.sh | intel/rohd-cosim:tool/gh_actions/install_verilator.sh | intel/rohd:CONTRIBUTING.md | intel/rohd:.pubignore | intel/rohd:tool/run_checks.sh | intel/rohd:tool/gh_codespaces/run_setup.sh | intel/rohd:README.md | intel/rohd:CHANGELOG.md | intel/rohd-hcl:CONTRIBUTING.md | intel/zephyr:boards/riscv/opentitan_earlgrey/doc/index.rst
+Intel (Gaudi/Habana);intel;cocotb;22;intel/rohd-cosim:README.md | intel/rohd:doc/user_guide/_docs/B02-comparisons-with-alternatives.md | intel/rohd-cosim:CONTRIBUTING.md | intel/rohd-cosim:requirements_dev.txt | intel/rohd:doc/tutorials/chapter_1/00_introduction_to_rohd.md | intel/rohd-cosim:tool/run_checks.sh | intel/rohd-cosim:python/rohd_connector.py | intel/rohd-cosim:lib/src/cosim.dart | intel/rohd-cosim:python/rohd_port_connector.py | intel/rohd-cosim:lib/src/configs/cosim_custom_config.dart
+Intel (Gaudi/Habana);intel;uvm_component;0;
+Qualcomm;qualcomm;verilator;0;
+Qualcomm;qualcomm;cocotb;0;
+Qualcomm;qualcomm;uvm_component;0;
+Broadcom (XPU custom);Broadcom;verilator;1;Broadcom/aeolus:newlib/libgloss/epiphany/sbrk.c
+Broadcom (XPU custom);Broadcom;cocotb;0;
+Broadcom (XPU custom);Broadcom;uvm_component;0;
+Marvell (custom);MarvellEmbeddedProcessors;verilator;15;MarvellEmbeddedProcessors/tvm:cmake/modules/contrib/Verilator.cmake | MarvellEmbeddedProcessors/tvm:docker/install/ubuntu_install_verilator.sh | MarvellEmbeddedProcessors/tvm:src/runtime/contrib/verilator/verilator_device.h | MarvellEmbeddedProcessors/tvm:src/runtime/contrib/verilator/verilator_kernel.h | MarvellEmbeddedProcessors/tvm:src/runtime/contrib/verilator/verilator_runtime.h | MarvellEmbeddedProcessors/tvm:src/runtime/contrib/verilator/verilator_runtime.cc | MarvellEmbeddedProcessors/tvm:src/relay/backend/contrib/verilator/codegen.cc | MarvellEmbeddedProcessors/tvm:docker/Dockerfile.ci_cpu | MarvellEmbeddedProcessors/tvm:docker/Dockerfile.ci_i386 | MarvellEmbeddedProcessors/tvm:docker/Dockerfile.demo_mrvl
+Marvell (custom);MarvellEmbeddedProcessors;cocotb;0;
+Marvell (custom);MarvellEmbeddedProcessors;uvm_component;0;
+MediaTek (custom);mediatek;verilator;0;
+MediaTek (custom);mediatek;cocotb;0;
+MediaTek (custom);mediatek;uvm_component;0;
+Arm;arm;verilator;1;arm/newlib-cygwin-mirror:libgloss/epiphany/sbrk.c
+Arm;arm;cocotb;0;
+Arm;arm;uvm_component;0;
+Arm;ARM-software;verilator;0;
+Arm;ARM-software;cocotb;0;
+Arm;ARM-software;uvm_component;0;
+IBM;IBM;verilator;0;
+IBM;IBM;cocotb;0;
+IBM;IBM;uvm_component;0;
+Apple (Neural Engine);apple;verilator;0;
+Apple (Neural Engine);apple;cocotb;0;
+Apple (Neural Engine);apple;uvm_component;0;
+Samsung;Samsung;verilator;414;Samsung/Vyond:chipyard-1.11.0/sims/firesim/sim/make/verilator.mk | Samsung/Vyond:chipyard-1.11.0/tools/dsptools/.install_verilator.sh | Samsung/Vyond:chipyard-1.11.0/generators/gemmini/scripts/run-verilator.sh | Samsung/Vyond:chipyard-1.11.0/generators/gemmini/scripts/build-verilator.sh | Samsung/Vyond:chipyard-1.11.0/generators/boom/.circleci/install-verilator.sh | Samsung/Vyond:chipyard-1.11.0/tools/rocket-dsp-utils/scripts/.install_verilator.sh | Samsung/Vyond:chipyard-1.11.0/generators/rocket-chip/src/main/resources/csrc/verilator.h | Samsung/Vyond:chipyard-1.11.0/sims/firesim/sim/midas/src/main/cc/rtlsim/Makefrag-verilator | Samsung/Vyond:chipyard-1.11.0/sims/verilator/Makefile | Samsung/Vyond:chipyard-1.11.0/sims/firesim/sim/midas/src/main/cc/rtlsim/ml-verilator-conf.vlt
+Samsung;Samsung;cocotb;0;
+Samsung;Samsung;uvm_component;59;Samsung/Vyond:chipyard-1.11.0/generators/ibex/src/main/resources/vsrc/ibex/dv/uvm/core_ibex/env/core_ibex_env.sv | Samsung/Vyond:chipyard-1.11.0/generators/ibex/src/main/resources/vsrc/ibex/dv/uvm/core_ibex/env/core_ibex_vseqr.sv | Samsung/Vyond:chipyard-1.11.0/generators/ibex/src/main/resources/vsrc/ibex/dv/uvm/icache/dv/env/ibex_icache_env_cov.sv | Samsung/Vyond:chipyard-1.11.0/generators/ibex/src/main/resources/vsrc/ibex/dv/uvm/core_ibex/common/irq_agent/irq_monitor.sv | Samsung/Vyond:chipyard-1.11.0/generators/ibex/src/main/resources/vsrc/ibex/dv/uvm/icache/dv/env/ibex_icache_virtual_sequencer.sv | Samsung/Vyond:chipyard-1.11.0/generators/ibex/src/main/resources/vsrc/ibex/dv/uvm/icache/dv/env/ibex_icache_env.sv | Samsung/Vyond:chipyard-1.11.0/generators/ibex/src/main/resources/vsrc/ibex/dv/uvm/core_ibex/common/irq_agent/irq_request_agent.sv | Samsung/Vyond:chipyard-1.11.0/generators/ibex/src/main/resources/vsrc/ibex/dv/uvm/core_ibex/common/irq_agent/irq_request_driver.sv | Samsung/Vyond:chipyard-1.11.0/generators/ibex/src/main/resources/vsrc/ibex/dv/uvm/icache/dv/ibex_icache_ecc_agent/ibex_icache_ecc_agent.sv | Samsung/Vyond:chipyard-1.11.0/generators/ibex/src/main/resources/vsrc/ibex/dv/uvm/icache/dv/ibex_icache_mem_agent/ibex_icache_mem_agent.sv
+Google (TPU);google;verilator;38;google/CFU-Playground:common/renode-verilator-integration/CMakeLists.txt | google/google-ctf:2019/quals/hardware-flagrom/src/Makefile | google/google-ctf:2019/quals/hardware-flagrom/src/seeprom.sv | google/xls:docs_src/ideas_and_projects.md | google/google-ctf:2019/quals/hardware-flagrom/attachments/seeprom.sv | google/CFU-Playground:README.md | google/xls:xls/experimental/busperf/examples/README.md | google/CFU-Playground:environment | google/CFU-Playground:docs/source/renode.rst | google/CFU-Playground:proj/proj.mk
+Google (TPU);google;cocotb;3;google/hw-verifier-lint:README.md | google/hw-verifier-lint:hw_verifier_lint/linter.py | google/hw-verifier-lint:tests/test_linter.py
+Google (TPU);google;uvm_component;1;google/styleguide:verilogguide.md
+Google (TPU);chipsalliance;verilator;6672;chipsalliance/sv-tests:tools/runners/Verilator.py | chipsalliance/chisel:src/main/scala/chisel3/simulator/HasSimulator.scala | chipsalliance/rocket-chip:src/main/resources/csrc/verilator.h | chipsalliance/chisel:svsim/src/main/scala/verilator/Backend.scala | chipsalliance/Surelog:src/diff_utils/verilator | chipsalliance/Surelog:src/diff_utils/verilator.tcl | chipsalliance/caliptra-rtl:tools/scripts/run_verilator_l0_regression.py | chipsalliance/VeeRwolf:data/verilator_waiver.vlt | chipsalliance/t1:nix/t1/conversion/sv-to-verilator-emulator.nix | chipsalliance/uvm-verilator:src/dpi/uvm_hdl_verilator.c
+Google (TPU);chipsalliance;cocotb;307;chipsalliance/i3c-core:tools/cocotb_helpers/src/cocotb_helpers.py | chipsalliance/guineveer:design/testbench/guineveer_cocotb_dut.sv | chipsalliance/i3c-core:verification/cocotb/common.mk | chipsalliance/i3c-core:tools/peakrdl_cocotb/src/peakrdl_cocotb/exporter.py | chipsalliance/i3c-core:verification/cocotb/run_sim_until_fail.sh | chipsalliance/i3c-core:verification/cocotb/common/bus2csr.py | chipsalliance/i3c-core:verification/cocotb/noxfile.py | chipsalliance/i3c-core:verification/cocotb/common/bus_monitor.py | chipsalliance/i3c-core:verification/cocotb/common/hci.py | chipsalliance/Cores-VeeR-EL2:verification/top/README.md
+Google (TPU);chipsalliance;uvm_component;1558;chipsalliance/uvm-verilator:docs/html/files/base/uvm_component-svh.html | chipsalliance/uvm-verilator:src/base/uvm_component.svh | chipsalliance/riscv-dv:src/dv_defines.svh | chipsalliance/uvm-verilator:DEVIATIONS.md | chipsalliance/sv-tests-results:logs/Odin/generated/uvm_classes_3/uvm_component_class_3.sv.log.html | chipsalliance/sv-tests-results:logs/Odin/generated/uvm_classes_1/uvm_component_class_1.sv.log.html | chipsalliance/sv-tests-results:logs/Odin/generated/uvm_classes_2/uvm_component_class_2.sv.log.html | chipsalliance/sv-tests-results:logs/Odin/generated/uvm_classes_0/uvm_component_class_0.sv.log.html | chipsalliance/sv-tests-results:logs/Slang/generated/uvm_classes_0/uvm_component_class_0.sv.log.html | chipsalliance/sv-tests-results:logs/Yosys/generated/uvm_classes_2/uvm_component_class_2.sv.log.html
+Amazon AWS (Trainium/Inferentia);aws;verilator;0;
+Amazon AWS (Trainium/Inferentia);aws;cocotb;0;
+Amazon AWS (Trainium/Inferentia);aws;uvm_component;0;
+Amazon AWS (Trainium/Inferentia);awslabs;verilator;0;
+Amazon AWS (Trainium/Inferentia);awslabs;cocotb;0;
+Amazon AWS (Trainium/Inferentia);awslabs;uvm_component;0;
+Meta (MTIA);facebookresearch;verilator;2;facebookresearch/Mini-Frontier-Lab:tasks/mfl40-syn-rl-env-scalable-pipeline/solution_frontier/steps/157-L01049.cmd | facebookresearch/Mini-Frontier-Lab:tasks/mfl40-syn-rl-env-scalable-pipeline/solution_frontier/steps/040-L00193.cmd
+Meta (MTIA);facebookresearch;cocotb;1;facebookresearch/advgame:eval/data/arena-hard-v0.1/question.jsonl
+Meta (MTIA);facebookresearch;uvm_component;0;
+Meta (MTIA);pytorch;verilator;0;
+Meta (MTIA);pytorch;cocotb;0;
+Meta (MTIA);pytorch;uvm_component;0;
+Microsoft (Maia);microsoft;verilator;203;microsoft/cheriot-ibex:lint/verilator_waiver.vlt | microsoft/cheriot-ibex:dv/cs_registers/lint/verilator_waiver.vlt | microsoft/cheriot-ibex:dv/riscv_compliance/lint/verilator_waiver.vlt | microsoft/cheriot-ibex:examples/simple_system/lint/verilator_waiver.vlt | microsoft/cheriot-kudu:doc/sim/docs/run/verilator.md | microsoft/cheriot-ibex:dv/verilator/pcount/ibex_pcounts.core | microsoft/cheriot-safe:sim/verilator/vgen | microsoft/cheriot-ibex:dv/verilator/simple_system_cosim/README.md | microsoft/cheriot-ibex:dv/verilator/pcount/cpp/ibex_pcounts.h | microsoft/cheriot-ibex:dv/verilator/simple_system_cosim/simple_system_cosim.cc
+Microsoft (Maia);microsoft;cocotb;35;microsoft/discovery:agents/chip-functional-coverage/README.md | microsoft/discovery:agents/chip-testbench-uvm-generation/README.md | microsoft/discovery:agents/chip-functional-coverage/services-instructions.md | microsoft/discovery:agents/chip-code-coverage/README.md | microsoft/discovery:agents/chip-code-coverage/tools/code-coverage/Dockerfile | microsoft/discovery:agents/chip-functional-verification/README.md | microsoft/discovery:agents/chip-functional-coverage/tools/functional-coverage/Dockerfile | microsoft/discovery:agents/chip-testbench-uvm-generation/tools/testbench-generation/Dockerfile | microsoft/discovery:agents/chip-functional-verification/tools/functional-verification/Dockerfile | microsoft/FEA-Bench:datasetcard.md
+Microsoft (Maia);microsoft;uvm_component;61;microsoft/cheriot-ibex:dv/uvm/core_ibex/env/core_ibex_env.sv | microsoft/cheriot-ibex:dv/uvm/core_ibex/env/core_ibex_vseqr.sv | microsoft/cheriot-ibex:dv/uvm/icache/dv/env/ibex_icache_env_cov.sv | microsoft/cheriot-ibex:dv/uvm/core_ibex/env/core_ibex_testrig_env.sv | microsoft/cheriot-ibex:dv/uvm/core_ibex/common/irq_agent/irq_monitor.sv | microsoft/cheriot-ibex:dv/uvm/icache/dv/env/ibex_icache_env.sv | microsoft/cheriot-ibex:dv/uvm/icache/dv/env/ibex_icache_virtual_sequencer.sv | microsoft/cheriot-ibex:dv/uvm/core_ibex/common/irq_agent/irq_request_agent.sv | microsoft/cheriot-ibex:dv/uvm/core_ibex/common/irq_agent/irq_request_driver.sv | microsoft/cheriot-ibex:dv/uvm/core_ibex/common/ibex_cosim_agent/ibex_cosim_agent.sv
+OpenAI (chip con Broadcom);openai;verilator;0;
+OpenAI (chip con Broadcom);openai;cocotb;0;
+OpenAI (chip con Broadcom);openai;uvm_component;0;
+Tesla (AI5/AI6);teslamotors;verilator;0;
+Tesla (AI5/AI6);teslamotors;cocotb;0;
+Tesla (AI5/AI6);teslamotors;uvm_component;0;
+ByteDance;bytedance;verilator;0;
+ByteDance;bytedance;cocotb;1;bytedance/AIPO:alignment/tools/evaluation/arena-hard-v0.1/question.jsonl
+ByteDance;bytedance;uvm_component;1;bytedance/ic_flow_platform:demo/DV/verif/tb/testcase/adder_base_test.sv
+Fujitsu;fujitsu;verilator;0;
+Fujitsu;fujitsu;cocotb;0;
+Fujitsu;fujitsu;uvm_component;0;
+Alibaba (T-Head);alibaba;verilator;107;alibaba/rv-with-xocc:design/src_rtl/xbar/src/axi_join.sv | alibaba/rv-with-xocc:design/src_rtl/xbar/src/axi_lite_join.sv | alibaba/rv-with-xocc:design/src_rtl/xbar/common_cells/src/unread.sv | alibaba/rv-with-xocc:design/src_rtl/xbar/common_cells/src/lzc.sv | alibaba/thrive-chipgen:design/src_rtl/xbar/src/lzc.sv | alibaba/rv-with-xocc:design/src_rtl/xbar/common_cells/src/stream_mux.sv | alibaba/rv-with-xocc:design/src_rtl/xbar/common_cells/src/stream_join.sv | alibaba/rv-with-xocc:design/src_rtl/xbar/common_cells/src/stream_intf.sv | alibaba/rv-with-xocc:design/src_rtl/xbar/src/axi_multicut.sv | alibaba/rv-with-xocc:design/src_rtl/xbar/common_cells/src/onehot_to_bin.sv
+Alibaba (T-Head);alibaba;cocotb;0;
+Alibaba (T-Head);alibaba;uvm_component;0;
+Alibaba (T-Head);T-head-Semi;verilator;0;
+Alibaba (T-Head);T-head-Semi;cocotb;0;
+Alibaba (T-Head);T-head-Semi;uvm_component;0;
+Alibaba (T-Head);XUANTIE-RV;verilator;8;XUANTIE-RV/openc910:smart_run/logical/filelists/tb_verilator.fl | XUANTIE-RV/openc910:smart_run/logical/filelists/sim_verilator.fl | XUANTIE-RV/wujian100_open:README.md | XUANTIE-RV/openc910:README.md | XUANTIE-RV/openc910:smart_run/Makefile | XUANTIE-RV/openc910:smart_run/logical/tb/Makefile_obj | XUANTIE-RV/openc910:smart_run/logical/tb/sim_main1.cpp | XUANTIE-RV/newlib:libgloss/epiphany/sbrk.c
+Alibaba (T-Head);XUANTIE-RV;cocotb;0;
+Alibaba (T-Head);XUANTIE-RV;uvm_component;0;
+Kunlunxin (Baidu);Kunlunxin-XPU;verilator;0;
+Kunlunxin (Baidu);Kunlunxin-XPU;cocotb;0;
+Kunlunxin (Baidu);Kunlunxin-XPU;uvm_component;0;
+Cambricon;Cambricon;verilator;0;
+Cambricon;Cambricon;cocotb;0;
+Cambricon;Cambricon;uvm_component;0;
+Moore Threads;MooreThreads;verilator;0;
+Moore Threads;MooreThreads;cocotb;0;
+Moore Threads;MooreThreads;uvm_component;0;
+MetaX;MetaX-MACA;verilator;0;
+MetaX;MetaX-MACA;cocotb;0;
+MetaX;MetaX-MACA;uvm_component;0;
+Enflame;EnflameTechnology;verilator;0;
+Enflame;EnflameTechnology;cocotb;0;
+Enflame;EnflameTechnology;uvm_component;0;
+Axera;AXERA-TECH;verilator;0;
+Axera;AXERA-TECH;cocotb;0;
+Axera;AXERA-TECH;uvm_component;0;
+Horizon Robotics;HorizonRobotics;verilator;0;
+Horizon Robotics;HorizonRobotics;cocotb;0;
+Horizon Robotics;HorizonRobotics;uvm_component;0;
+Rockchip;rockchip-linux;verilator;0;
+Rockchip;rockchip-linux;cocotb;0;
+Rockchip;rockchip-linux;uvm_component;0;
+VeriSilicon;VeriSilicon;verilator;0;
+VeriSilicon;VeriSilicon;cocotb;0;
+VeriSilicon;VeriSilicon;uvm_component;0;
+Canaan;kendryte;verilator;1;kendryte/kendryte-newlib:libgloss/epiphany/sbrk.c
+Canaan;kendryte;cocotb;0;
+Canaan;kendryte;uvm_component;0;
+SUNMMIO;SUNMMIO;verilator;0;
+SUNMMIO;SUNMMIO;cocotb;0;
+SUNMMIO;SUNMMIO;uvm_component;0;
+Moffett AI;Moffett-System;verilator;0;
+Moffett AI;Moffett-System;cocotb;0;
+Moffett AI;Moffett-System;uvm_component;0;
+Vastai;VASTAITECH;verilator;0;
+Vastai;VASTAITECH;cocotb;0;
+Vastai;VASTAITECH;uvm_component;0;
+D-Robotics;D-Robotics;verilator;0;
+D-Robotics;D-Robotics;cocotb;0;
+D-Robotics;D-Robotics;uvm_component;0;
+TsingMicro;tsingmicro-toolchain;verilator;0;
+TsingMicro;tsingmicro-toolchain;cocotb;0;
+TsingMicro;tsingmicro-toolchain;uvm_component;0;
+Hailo;hailo-ai;verilator;0;
+Hailo;hailo-ai;cocotb;0;
+Hailo;hailo-ai;uvm_component;0;
+NextSilicon;nextsilicon;verilator;0;
+NextSilicon;nextsilicon;cocotb;0;
+NextSilicon;nextsilicon;uvm_component;0;
+Speedata;speedata;verilator;0;
+Speedata;speedata;cocotb;0;
+Speedata;speedata;uvm_component;0;
+NeuroBlade;Neuroblade;verilator;0;
+NeuroBlade;Neuroblade;cocotb;0;
+NeuroBlade;Neuroblade;uvm_component;0;
+Axelera AI;axelera-ai;verilator;5;axelera-ai/tools.hw.eda:README.md | axelera-ai/tools.hw.eda:.github/workflows/verilator.yml | axelera-ai/tools.hw.eda:.gitmodules | axelera-ai/tools.hw.eda:.github/workflows/build.yml | axelera-ai/tools.hw.eda:.github/workflows/update-submodules.yml
+Axelera AI;axelera-ai;cocotb;0;
+Axelera AI;axelera-ai;uvm_component;0;
+Innatera;Innatera;verilator;0;
+Innatera;Innatera;cocotb;0;
+Innatera;Innatera;uvm_component;0;
+Graphcore;graphcore;verilator;0;
+Graphcore;graphcore;cocotb;0;
+Graphcore;graphcore;uvm_component;0;
+Vaire Computing;vaire-computing;verilator;0;
+Vaire Computing;vaire-computing;cocotb;0;
+Vaire Computing;vaire-computing;uvm_component;0;
+Optalysys;Optalysys-Ltd;verilator;0;
+Optalysys;Optalysys-Ltd;cocotb;0;
+Optalysys;Optalysys-Ltd;uvm_component;0;
+XMOS;xmos;verilator;0;
+XMOS;xmos;cocotb;0;
+XMOS;xmos;uvm_component;0;
+VSORA;vsora;verilator;0;
+VSORA;vsora;cocotb;0;
+VSORA;vsora;uvm_component;0;
+Kalray;kalray;verilator;1;kalray/newlib:libgloss/epiphany/sbrk.c
+Kalray;kalray;cocotb;0;
+Kalray;kalray;uvm_component;0;
+GreenWaves Technologies;GreenWaves-Technologies;verilator;0;
+GreenWaves Technologies;GreenWaves-Technologies;cocotb;0;
+GreenWaves Technologies;GreenWaves-Technologies;uvm_component;0;
+Q.ANT;Q-ANT-GmbH;verilator;0;
+Q.ANT;Q-ANT-GmbH;cocotb;0;
+Q.ANT;Q-ANT-GmbH;uvm_component;0;
+SEMRON;SEMRON;verilator;0;
+SEMRON;SEMRON;cocotb;0;
+SEMRON;SEMRON;uvm_component;0;
+Openchip;openchip;verilator;0;
+Openchip;openchip;cocotb;0;
+Openchip;openchip;uvm_component;0;
+Semidynamics;semidynamics;verilator;0;
+Semidynamics;semidynamics;cocotb;0;
+Semidynamics;semidynamics;uvm_component;0;
+Rebellions;rebellions-sw;verilator;0;
+Rebellions;rebellions-sw;cocotb;0;
+Rebellions;rebellions-sw;uvm_component;0;
+DeepX;DEEPX-AI;verilator;0;
+DeepX;DEEPX-AI;cocotb;0;
+DeepX;DEEPX-AI;uvm_component;0;
+Mobilint;mobilint;verilator;0;
+Mobilint;mobilint;cocotb;0;
+Mobilint;mobilint;uvm_component;0;
+HyperAccel;Hyper-Accel;verilator;0;
+HyperAccel;Hyper-Accel;cocotb;0;
+HyperAccel;Hyper-Accel;uvm_component;0;
+XCENA;xcena-dev;verilator;0;
+XCENA;xcena-dev;cocotb;0;
+XCENA;xcena-dev;uvm_component;0;
+Preferred Networks;pfnet;verilator;2;pfnet/intern-coding-tasks:2020/README-chip-en.md | pfnet/intern-coding-tasks:2020/README-chip-ja.md
+Preferred Networks;pfnet;cocotb;0;
+Preferred Networks;pfnet;uvm_component;0;
+EdgeCortix;Edgecortix-Inc;verilator;21;Edgecortix-Inc/mera-tvm-public:cmake/modules/contrib/Verilator.cmake | Edgecortix-Inc/mera-tvm-public:docker/install/ubuntu_install_verilator.sh | Edgecortix-Inc/mera-tvm-public:src/runtime/contrib/verilator/verilator_device.h | Edgecortix-Inc/mera-tvm-public:src/runtime/contrib/verilator/verilator_kernel.h | Edgecortix-Inc/mera-tvm-public:src/runtime/contrib/verilator/verilator_runtime.h | Edgecortix-Inc/mera-tvm-public:src/runtime/contrib/verilator/verilator_runtime.cc | Edgecortix-Inc/mera-tvm-public:src/relay/backend/contrib/verilator/codegen.cc | Edgecortix-Inc/mera-tvm-public:cmake/modules/VTA.cmake | Edgecortix-Inc/mera-tvm-public:docker/Dockerfile.ci_cpu | Edgecortix-Inc/mera-tvm-public:docker/Dockerfile.ci_i386
+EdgeCortix;Edgecortix-Inc;cocotb;0;
+EdgeCortix;Edgecortix-Inc;uvm_component;0;
+Hrdwyr;HrdWyr;verilator;0;
+Hrdwyr;HrdWyr;cocotb;0;
+Hrdwyr;HrdWyr;uvm_component;0;
+BrainChip;Brainchip-Inc;verilator;0;
+BrainChip;Brainchip-Inc;cocotb;0;
+BrainChip;Brainchip-Inc;uvm_component;0;
+CEVA;ceva-dsp;verilator;0;
+CEVA;ceva-dsp;cocotb;0;
+CEVA;ceva-dsp;uvm_component;0;
+Imagination Technologies;imaginationtech;verilator;0;
+Imagination Technologies;imaginationtech;cocotb;0;
+Imagination Technologies;imaginationtech;uvm_component;0;
+Aspinity;Aspinity;verilator;0;
+Aspinity;Aspinity;cocotb;0;
+Aspinity;Aspinity;uvm_component;0;
+Aspinity;Aspinity-Hardware;verilator;0;
+Aspinity;Aspinity-Hardware;cocotb;0;
+Aspinity;Aspinity-Hardware;uvm_component;0;
+Cornami;Cornami;verilator;0;
+Cornami;Cornami;cocotb;0;
+Cornami;Cornami;uvm_component;0;
+AlphaICs;AlphaICs;verilator;0;
+AlphaICs;AlphaICs;cocotb;0;
+AlphaICs;AlphaICs;uvm_component;0;
+LeapMind;LeapMind;verilator;0;
+LeapMind;LeapMind;cocotb;0;
+LeapMind;LeapMind;uvm_component;0;
+Anaflash;anaflash;verilator;0;
+Anaflash;anaflash;cocotb;0;
+Anaflash;anaflash;uvm_component;0;
+Akeana;akeana-git;verilator;0;
+Akeana;akeana-git;cocotb;0;
+Akeana;akeana-git;uvm_component;0;
+Akeana;akeana-sw;verilator;0;
+Akeana;akeana-sw;cocotb;0;
+Akeana;akeana-sw;uvm_component;0;
+Ventana Micro Systems;ventanamicro;verilator;0;
+Ventana Micro Systems;ventanamicro;cocotb;0;
+Ventana Micro Systems;ventanamicro;uvm_component;0;
+Baya Systems;Baya-Systems;verilator;0;
+Baya Systems;Baya-Systems;cocotb;0;
+Baya Systems;Baya-Systems;uvm_component;0;
+Upscale AI;upscale-ai-network;verilator;0;
+Upscale AI;upscale-ai-network;cocotb;0;
+Upscale AI;upscale-ai-network;uvm_component;0;
+Upscale AI;upscale-ai;verilator;0;
+Upscale AI;upscale-ai;cocotb;0;
+Upscale AI;upscale-ai;uvm_component;0;
+Snowcap Compute;SnowcapCompute;verilator;0;
+Snowcap Compute;SnowcapCompute;cocotb;0;
+Snowcap Compute;SnowcapCompute;uvm_component;0;
+TetraMem;tetramem;verilator;0;
+TetraMem;tetramem;cocotb;0;
+TetraMem;tetramem;uvm_component;0;
+femtoAI (ex Femtosense);femtosense;verilator;0;
+femtoAI (ex Femtosense);femtosense;cocotb;0;
+femtoAI (ex Femtosense);femtosense;uvm_component;0;
+Kinara;KinaraAi;verilator;0;
+Kinara;KinaraAi;cocotb;0;
+Kinara;KinaraAi;uvm_component;0;
+Hygon;HYGON-AI;verilator;0;
+Hygon;HYGON-AI;cocotb;0;
+Hygon;HYGON-AI;uvm_component;0;
+Codasip;Codasip;verilator;1;Codasip/zephyr:boards/riscv/opentitan_earlgrey/doc/index.rst
+Codasip;Codasip;cocotb;0;
+Codasip;Codasip;uvm_component;0;
+Black Semiconductor;blacksemicon;verilator;0;
+Black Semiconductor;blacksemicon;cocotb;0;
+Black Semiconductor;blacksemicon;uvm_component;0;
+Salience Labs;Salience-Labs;verilator;0;
+Salience Labs;Salience-Labs;cocotb;0;
+Salience Labs;Salience-Labs;uvm_component;0;
+Xsight Labs;xsightlabs;verilator;0;
+Xsight Labs;xsightlabs;cocotb;0;
+Xsight Labs;xsightlabs;uvm_component;0;
+Cornelis Networks;cornelisnetworks;verilator;0;
+Cornelis Networks;cornelisnetworks;cocotb;0;
+Cornelis Networks;cornelisnetworks;uvm_component;0;
+Delos Data;Delos-Data;verilator;0;
+Delos Data;Delos-Data;cocotb;0;
+Delos Data;Delos-Data;uvm_component;0;
+Delos Data;delosdata;verilator;0;
+Delos Data;delosdata;cocotb;0;
+Delos Data;delosdata;uvm_component;0;
+Point2 Technology;Point2Tech;verilator;0;
+Point2 Technology;Point2Tech;cocotb;0;
+Point2 Technology;Point2Tech;uvm_component;0;
+OXMIQ Labs;oxmiq;verilator;0;
+OXMIQ Labs;oxmiq;cocotb;0;
+OXMIQ Labs;oxmiq;uvm_component;0;
+SCI Semiconductor;SCISemi;verilator;0;
+SCI Semiconductor;SCISemi;cocotb;0;
+SCI Semiconductor;SCISemi;uvm_component;0;
+TYLsemi;Tylsemi-git;verilator;0;
+TYLsemi;Tylsemi-git;cocotb;0;
+TYLsemi;Tylsemi-git;uvm_component;0;
