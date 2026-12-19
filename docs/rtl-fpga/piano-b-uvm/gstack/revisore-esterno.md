@@ -346,6 +346,16 @@ Revisore esterno: **PULITO** (0/0/0/2). gstack `review` full (`35-review-seconda
 (INCOMPLETE come prima). Uscite e prova rifatte uguali; ogni byte da 0 a 255 in 10 punti del file, come vecchio e come
 nuovo (5.120 prove), più 3.500 e 4.500 casi a caso e 56 casi a mano: i due programmi accettano e rifiutano gli stessi
 file e danno gli stessi numeri, 0 diversi. Bassi: la riga "Latin-1" della prova era scritta in UTF-8, quindi un .py che
-torna a leggere in UTF-8 passava la prova (ora la prova scrive il byte 0xE9 vero: quel mutante dà 3 diversi, i programmi
-veri 0); il registro del giro 11 diceva "file UTF-16" in modo non preciso (corretto sopra). Nome di variabile `fuori` nel
+torna a leggere in UTF-8 passava la prova (ora la prova scrive il byte 0xE9 vero; il "3 diversi" scritto qui prima era misurato
+su un altro mutante, vedi giro 13); il registro del giro 11 diceva "file UTF-16" in modo non preciso (corretto sopra). Nome di variabile `fuori` nel
 .py cambiato in `buone`.
+
+## Seconda passata, giro 13 (19/12/2026, `git diff f58bf28 e32a911` e `35cd43c`)
+
+Revisore esterno: **PULITO** (0/0/0/1). gstack `review` full (`36-review-seconda-passata-giro13.md`): **PULITO** 0/0/0/1
+(INCOMPLETE come prima). Uscite e prova rifatte uguali; byte 0xE9 vero nel file (`od`); registro dei giri 10 e 11
+vero. Unico basso, uguale nei due: "quel mutante dà 3 diversi" era falso. Il mutante del 35 (legge in UTF-8 con
+`newline=''`) dava 1 diverso, perché la riga con 0xE9 contava in un solo caso su 400; il 3 era di un mutante senza
+`newline=''`, preso anche dal `\r`. Corretto: la prova ha un caso fisso (caso 1) con la riga 0xE9 nel file nuovo, che
+non cambia la sequenza a caso. Misurato: programmi veri 55 fermati, 0 diversi; mutante del 35 2 diversi (casi 1 e 157);
+mutante senza `newline=''` 4 diversi (1, 157, 199, 255).

@@ -39,6 +39,7 @@ for caso in range(400):
             if not (nome == 'v' and caso % 37 == 0):
                 righe = [riga(k) for k in keys]
                 if caso % 7 == 3 and nome == random.choice('vn'): righe.insert(random.randint(0, len(righe)), random.choice(fuori))
+                if caso == 1 and nome == 'n': righe.append('Caf\udce9;o;v;5;o/p:x')  # caso fisso: byte 0xE9 vero, senza toccare la sequenza a caso
                 testa = '\ufeff' if caso % 53 == 5 and nome == 'n' else ''
                 h.write(testa + 'azienda;org;parola;risultati;file\n' + ''.join(x + '\n' for x in righe))
     nuovo = f'{T}/v.csv' if stesso else f'{T}/n.csv'
