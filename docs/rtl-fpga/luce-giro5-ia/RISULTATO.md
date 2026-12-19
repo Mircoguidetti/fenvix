@@ -172,7 +172,7 @@ sottoagenti; Codex non c'è + revisore esterno nuovo, un'altra istanza di Claude
 
 **Giro 2** (stessa skill gstack completa, eseguita da un'istanza di Claude come nel giro 1, + revisore esterno nuovo).
 - gstack: **0 CRITICAL, 0 ALTI**, 1 MEDIO, 3 BASSI, 3 informativi. MEDIO: "sul 32×32 di serie i lotti non costano di
-  più" smentito dalle corse con 4 core (0,89-0,96) e da 7 corse su 11 sotto 1. BASSI: `prepara_chip.sh` si rompe con una
+  più" smentito dalle corse con 4 core (0,89-0,96) e da 8 corse su 11 sotto 1 (sono 7, giro 3). BASSI: `prepara_chip.sh` si rompe con una
   cartella relativa (provato); nel §1 la tendenza senza l'eccezione del 32×32 ridotto e senza dire che il punto del
   Rocket a 64 core ha un altro metodo; il controllo `wfi` e i numeri con `-Os` senza file nel repo. Informativi: il
   commento "|c| ≤ 64" dei programmi non vale per N = 32 (valori veri da -16 a 39: nessuna saturazione); il confronto
@@ -198,6 +198,16 @@ sottoagenti; Codex non c'è + revisore esterno nuovo, un'altra istanza di Claude
   fatta senza confrontare lo sha (non è successo: sha uguali); i passi prima del g++ di Verilator non contati
   (81 + 87 s a 8 tile); 5.331.200 KiB sono 5,5 GB, non 5,3.
 - Revisore esterno: **PULITO** (0 critici, 0 alti, 0 medi), 1 BASSO (gli stessi cicli). Ha rifatto il 32×32 di serie
-  a macchina ferma: 0,99-1,03, dentro 0,76-1,08; e 8 tile: 1,97-2,06.
+  a macchina ferma: 0,99-1,03, dentro 0,76-1,08; e 8 tile: 1,97-2,06 (RIPORTATO dal revisore, senza file nel repo).
 - Correzioni: tutte fatte (testo, nome controllato in `genera.sh`, 5,5 GB, passi di Verilator scritti). Non corretto:
   il controllo dello sha in `prepara_chip.sh` (informativo, nessun effetto su questi risultati).
+
+**Rilettura delle correzioni del giro 3** (skill gstack completa + revisore esterno nuovo). Revisore esterno:
+**PULITO**, nessun rilievo (ha ricontato cicli, corse e memoria; il controllo del nome respinge `""`, `..`, `/`, a capo,
+spazi e lascia passare tutti i nomi del README). gstack: **0 CRITICAL, 0 ALTI, 0 MEDI**, 1 BASSO (i numeri rifatti dal
+revisore del giro 3 senza etichetta) e 2 informativi (il registro del giro 2 diceva 8 e non 7; GB decimali). Corretti
+con due etichette nel testo; questa ultima correzione di sole etichette non è stata riletta da un revisore nuovo.
+
+**Esito finale: 3 giri più una rilettura. Rilievi per giro (gstack / revisore esterno): giro 1 1 alto, 3 medi,
+1 basso / 2 medi, 1 basso; giro 2 1 medio, 3 bassi / 1 alto, 1 basso; giro 3 3 bassi / 1 basso; rilettura 1 basso /
+nessuno. Ultimo giro pulito (zero critici e zero alti provati).**
