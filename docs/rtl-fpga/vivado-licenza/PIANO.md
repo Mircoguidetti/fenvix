@@ -36,16 +36,20 @@ Mirco usa **AWS CloudShell** (terminale gratuito nella console, con i suoi perme
 Mirco (CloudShell) ── lancia.sh ──► run-instances m7i.4xlarge, AMI 1.19.5, user-data = sulla_macchina.sh + file
                                      │ attende "FNX|INIZIO" sulla console seriale (max 15 min, altrimenti termina)
 macchina ── sulla_macchina.sh: shutdown -h +100 (tetto), trova Vivado, 2 corse vivado -mode batch (prova.tcl)
-         └── scrive righe "FNX|..." sulla console seriale, poi si spegne da sola entro 25 min (e mai oltre i 100)
-Mirco (CloudShell) ── raccogli.sh ──► legge la console, salva il file, termina la macchina, controlla che non resti
-                                       né la macchina né un disco con l'etichetta della prova; stampa il riassunto
+         └── scrive righe "FNX|..." sulla console seriale, poi resta accesa fino al tetto dei 100 min
+Mirco (CloudShell) ── raccogli.sh ──► aspetta FNX|FINE al più 10 min; se c'è: salva la console, termina la macchina,
+                                       controlla che non resti né la macchina né un disco della prova; stampa il
+                                       riassunto. Se non c'è: non tocca niente, si rilancia fra 10 min
 Mirco ── incolla il riassunto (o carica il file) in chat ──► io scrivo RISULTATI.md
 ```
 
 - **Spegnimento:** `InstanceInitiatedShutdownBehavior=terminate` e disco con `DeleteOnTermination=true`: lo
   spegnimento dal sistema cancella macchina e disco. Tre freni: (a) `shutdown -h +100` alla prima riga sulla
   macchina; (b) `lancia.sh` termina la macchina se in 15 min non vede `FNX|INIZIO` (user-data non partito);
-  (c) `raccogli.sh` termina e controlla. Freno manuale: console EC2, Terminate.
+  (c) `raccogli.sh` termina e controlla. Freno manuale: console EC2, Terminate. Un secondo freno indipendente
+  (`sleep` + `poweroff -f`) resta anche se `shutdown` fallisse. CloudShell chiude la sessione dopo 20-30 min senza
+  tasti premuti (RIPORTATO, [limiti CloudShell](https://docs.aws.amazon.com/cloudshell/latest/userguide/limits.html)):
+  per questo `lancia.sh` attende al più 15 min e `raccogli.sh` al più 10.
 - **Budget:** `lancia.sh` crea un budget mensile da 10 $ con avviso via email all'80% e al 100% del reale, se Mirco
   passa la sua email in `FNX_EMAIL` (non la vedo io). Il budget avvisa con ore di ritardo: il freno vero sono i 100 min.
 - **Niente IMDSv2 obbligatorio e indirizzo pubblico lasciato:** se la licenza controlla la macchina via metadati o
@@ -64,9 +68,9 @@ con la fase 3). DS923 dice 637 MHz per i BRAM -2 in READ_FIRST (RIPORTATO, `RISU
 
 ## Costo (STIMATO, `costo.py`, rifatto in `costo.awk`)
 
-m7i.4xlarge 0,8064 $/h (RIPORTATO, listino del 14/12, `PIANO.md` r. 111), tetto 100 min, disco gp3 fino a 300 GB a
-0,08 $/GB-mese, IPv4 pubblico 0,005 $/h, cambio 1,0855 e IVA 22% (come `piano-v4/costi_v4.py`). Il conto è nel file
-dei risultati del programma. Se il conto supera 2 € ci si ferma prima di lanciare.
+m7i.4xlarge 0,8064 $/h (RIPORTATO, listino del 14/12, `docs/rtl-fpga/PIANO.md` r. 111), al più 15 min di avvio più
+100 min di tetto (115 min), disco gp3 fino a 300 GB a 0,08 $/GB-mese (esempio della pagina EBS), IPv4 pubblico 0,005 $/h, cambio 1,0855 e IVA 22% (come `piano-v4/costi_v4.py`). Risultato (`risultati/costo.txt`): **al più
+1,82 €** con IVA, circa 0,71 € se la prova dura 45 min. Se il conto supera 2 € ci si ferma prima di lanciare.
 
 ## Durata (STIMATO, lavoro per lavoro)
 
