@@ -16,10 +16,10 @@ print(f'fuori dalla Cina: {len(g)}; con fonte {n}; D1 {d1}')
 for nome, k in [('A+B', ab), ('A', a), ('C1', c1), ('C1 senza emulatore ne FPGA', c1s)]:
     print(f'{nome}: oggi {k} su {n} ({100 * k / n:.1f}%); con D1 agli stessi tassi {k + d1 * k / n:.1f}')
 print(f'rapporto C1 / (A+B): {c1 / ab:.2f}; C1 senza emulatore / A: {c1s / a:.2f}')
-# Soglia (revisione gstack giro 1): quante delle D1 dovrebbero usare Verilator (e non essere C1) perché C1 / (A+B)
-# scenda sotto 2? Caso peggiore per il Piano B: ogni D1 con Verilator va in A+B, ogni altra D1 non va in C1.
-for x in range(d1 + 1):
-    if c1 / (ab + x) < 2:
-        print(f'C1 / (A+B) sotto 2 solo se almeno {x} delle {d1} D1 usano Verilator e nessuna D1 è C1 '
-              f'(tasso di oggi {100 * ab / n:.1f}%)')
-        break
+# Soglie (revisioni dei giri 1 e 2). x = D1 che usano Verilator (vanno in A+B), y = D1 che vanno in C1.
+# C1 / (A+B) < 2  <=>  c1 + y < 2 ab + 2 x  <=>  2x - y > c1 - 2 ab.   C1 < A+B  <=>  x - y > c1 - ab.
+x2 = next(x for x in range(d1 + 1) if c1 / (ab + x) < 2)
+x1 = next(x for x in range(d1 + 1) if c1 < ab + x)
+print(f'C1 / (A+B) sotto 2: serve 2x - y > {c1 - 2 * ab} (x = D1 con Verilator, y = D1 in C1); il minimo è x = {x2} (con y = 0); '
+      f'tasso di oggi fra le aziende con fonte {100 * ab / n:.1f}%')
+print(f'C1 sotto A+B: serve x - y > {c1 - ab}; il minimo è x = {x1} (con y = 0)')

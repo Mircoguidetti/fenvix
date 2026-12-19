@@ -48,32 +48,35 @@ stessi numeri.
   hanno comunque un'altra prova confermata. Restano valide le riserve di `MERCATO.md` §2 (7 su 16 fuori dalla Cina sono
   di un altro gruppo dell'azienda o solo sponsor).
 - **12 aziende C1 a caso** (seme fisso, `ricontrollo/campione.py`): 12 su 12 nominano UVM (SiPearl e Rebellions anche
-  VCS) nella pagina citata. Con 12 su 12, la quota vera di C1 con la prova giusta è almeno 73,5% (95%, una coda,
-  `ricontrollo/intervalli.py`).
+  VCS) nella pagina citata. Con 12 su 12, la quota vera di C1 con la prova giusta è almeno 73,5% (limite basso di un
+  intervallo al 95% a due code, `ricontrollo/intervalli.py`).
 - **I 10 "1" senza la parola nella citazione** (trovati da `terzo_modo.py`; la prima versione ne contava 13, perché 3
   citazioni con un `;` senza virgolette venivano tagliate: corretto). Ho letto le 4 pagine che potevano cambiare un
-  gruppo o la riga di A (Velaura, Celero, Morse Micro, GreenWave): tutte nominano UVM; la citazione nel repo era solo un
-  pezzo della pagina. La revisione ha letto Microchip: "Experience with FPGA-based acceleration platforms". Gli altri
-  5 non cambiano gruppo (hanno anche VCS, Xcelium o Questa, o, per AMD, il file con Verilator controllato sopra).
+  gruppo o la riga di A (Velaura e Celero, senza altri strumenti di C1; Morse Micro, in A) e GreenWave (che ha anche
+  VCS, quindi non cambiava gruppo): tutte nominano UVM; la citazione nel repo era solo un pezzo della pagina. La
+  revisione ha letto Microchip: "Experience with FPGA-based acceleration platforms". Gli altri 5 non cambiano gruppo
+  (hanno anche VCS, Xcelium o Questa, o, per AMD, il file con Verilator controllato sopra).
 - **PlanV (DVCon Europe 2025)**: tab. II, 3 banchi UVM (fatti girare prima in QuestaSim) su Verilator: 1 passa, 1 si
   ferma nella compilazione, 1 nella corsa: come scritto in `MERCATO.md`.
 
 ## 4. Il gruppo D (la parte che il lavoro veloce non ha fatto)
 
 Il lavoro è stato veloce soprattutto perché il punto 2 si è fermato a 56 annunci e 594 ricerche su GitHub: 156 aziende
-sono rimaste senza fonte (D1). Di queste, 70 erano state cercate su GitHub senza risultati (MISURATO,
-`dati/github-org*.csv`). **Campione di 15 aziende D1 fuori dalla Cina** (seme fisso, `campione.py`; ricerche e pagine
+sono rimaste senza fonte (D1). Di queste, 70 erano state cercate su GitHub senza un "sì" valido: 63 senza risultati e 7
+con risultati scartati a mano in `dati/github-controllo.md` (MISURATO, `ricontrollo/conta_d1_github.py`). **Campione di 15 aziende D1 fuori dalla Cina** (seme fisso, `campione.py`; ricerche e pagine
 in `ricontrollo/campione-d1.csv`): 11 cercate con 16 ricerche web, 3 non cercate per tempo, Cadence esclusa (vende i
 simulatori). Trovata 1 (Neuchips: "Familiarity with SystemVerilog and UVM", 6/11/2026: sarebbe C1), 0 con Verilator;
-per le altre 10 nessun annuncio leggibile. Con 0 su 11, la quota di D1 con Verilator è al massimo 28,5% (95%, una coda):
-il campione non basta a dire quante D1 usano Verilator.
+per le altre 10 nessun annuncio leggibile. "Nessun dato" non è "Verilator no": **il campione non dà nessun limite** a
+quante D1 usano Verilator (1 sola azienda con dati), e dice solo che le D1 sono difficili da trovare.
 
 **Quanto può cambiare la conclusione (`ricontrollo/estrapola.py`, rifatto in `estrapola.awk`: stessi numeri).**
 - STIMATO: se le 99 D1 fuori dalla Cina avessero gli stessi tassi delle 118 con una fonte, A+B passerebbe da 16 a 29,4
   e C1 da 81 a 149. I rapporti restano uguali per costruzione.
-- Il conto che serve è la soglia (MISURATO sui dati di oggi): **C1 / (A+B) scende sotto 2 solo se almeno 25 delle 99 D1
-  usano Verilator e nessuna D1 è C1.** Oggi il tasso fra le aziende con una fonte è 13,6%, e il campione dice al
-  massimo 28,5%. Il caso è possibile ma lontano dai dati: C1 resta più grande di A+B.
+- Il conto che serve è la soglia (MISURATO sui dati di oggi; x = D1 con Verilator, y = D1 in C1): C1 / (A+B) scende
+  sotto 2 se 2x − y > 49, quindi **servono almeno 25 delle 99 D1 con Verilator**; C1 scende sotto A+B se x − y > 65,
+  quindi **servono almeno 66**. Fra le 118 aziende con una fonte il tasso di Verilator è 13,6% (sarebbero 13,5 delle 99).
+  I tassi in D1 possono essere diversi (chi ha una fonte pubblica è di solito più grande), e il campione non li misura:
+  25 è possibile, 66 è lontano dai dati di oggi.
 
 ## 5. Cosa vuol dire per il Piano B
 
@@ -83,8 +86,9 @@ il campione non basta a dire quante D1 usano Verilator.
 - **Quello che i dati non reggono:** quante delle 81 C1 fuori dalla Cina hanno banchi che non girano su Verilator. Non
   è misurato. Il gruppo raggiungibile "solo con il Piano B" è quindi al massimo C1, non tutto C1.
 - **Numero nuovo, con il suo limite:** delle 81 C1 fuori dalla Cina, 36 non nominano né un emulatore né prototipi FPGA
-  e 45 sì (MISURATO, `ricontrollo/c1_emulatore.awk` e `terzo_modo.py`: stessi numeri). È un **massimo**: per tutte e 36
-  la fonte è un solo annuncio di lavoro, e nessuno "0" sull'emulatore è stato riletto; fra le 36 ci sono grandi aziende
+  e 45 sì (MISURATO, `ricontrollo/c1_emulatore.awk` e `terzo_modo.py`: stessi numeri). È un **massimo**: per 34 delle
+  36 la fonte è un solo annuncio di lavoro (Quadric ne ha 2, EdgeCortix un annuncio e un comunicato Cadence), e nessuno
+  "0" sull'emulatore è stato riletto; fra le 36 ci sono grandi aziende
   con un emulatore pubblico (Arm usa Palladium Z2, comunicato Cadence del 5/4/2021, RIPORTATO dalla revisione gstack).
   Delle 36, 7 nominano anche VCS, Xcelium o Questa; per le altre 29 il simulatore a pagamento è STIMATO da "UVM".
 - Il rischio che resta è quello già scritto in `MERCATO.md` §6: il conto è a favore del cliente C solo se il suo chip
@@ -106,6 +110,7 @@ programmi e dati, revisore esterno nuovo (solo file e domanda). Rapporti in `gst
 | Giro | plan-ceo-review (C/A/M/B) | review (C/A/M/B) | Revisore esterno (C/A/M/B) |
 |---|---|---|---|
 | 1 | PULITO 0/0/1/6 | PULITO 0/0/2/6 | PULITO 0/0/1/4 |
+| 2 | PULITO 0/0/2/3 | PULITO 0/0/2/6 | PULITO 0/0/1/4 |
 
 Rilievi del giro 1, tutti corretti in questa versione: "36, primo bersaglio del Piano B" oltre i dati (ora è un
 massimo); "i banchi UVM scritti per VCS non girano" troppo generale (PlanV ne fa passare 1 su 3); 13 → 10 citazioni
@@ -114,3 +119,10 @@ programma (ora `costo_terzo.py`); campione D1 non salvato e senza intervalli (or
 0 su 11, non 0 su 14); estrapolazione che non cambia i rapporti (ora la soglia); riassunti UVM solo in `/tmp` (ora in
 `ricontrollo/uvm-log/`); ordine dell'uscita di `c1_emulatore.awk` (ora `| sort`); "tre modi" troppo largo; rimando a
 "Tempo reale" mancante (ora in `piano-b-uvm/STIMA.md`).
+
+Rilievi del giro 2, corretti in questa versione: il "massimo 28,5%" sulle D1 contava "nessun dato" come "no" (tolto: il
+campione non dà limiti); la soglia "solo se ... e nessuna D1 è C1" aggiungeva una condizione che non serve (ora 2x − y >
+49 e x − y > 65); etichetta "95%, una coda" (è il limite di un intervallo al 95% a due code); "per tutte e 36 un solo
+annuncio" (34 su 36); "70 senza risultati" (63 senza risultati e 7 scartati a mano, ora con un programma); GreenWave
+aveva anche VCS; `costo_terzo.py` diceva 9 numeri invece di 7; righe CSV con `;` senza virgolette in
+`campione-d1.csv` e `fonti-verificate.csv`; `MERCATO.md` §10-bis ripeteva "tre modi" e "36 senza emulatore".

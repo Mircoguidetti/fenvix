@@ -1,2 +1,1 @@
 C1 confermate 12 su 12: quota vera almeno 73.5%
-D1 cercate di nuovo 11 (campione-d1.csv), con Verilator 0: quota vera al massimo 28.5%

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ricontrollo 19/12/2026: terzo modo, scritto da zero, per 9 numeri del conto del costo di MERCATO.md §6
+"""Ricontrollo 19/12/2026: terzo modo, scritto da zero, per 7 numeri del conto del costo di MERCATO.md §6
 (i due modi esistenti sono calcoli/costo.py e calcoli/costo.awk; 2,203 è in calcoli/uscita_piccoli.txt).
 Ingressi come in MERCATO.md §6: f2 15,84 $/h; c7i.16xlarge 2,856 $/h (32 core); ingegnere 108,22 $/h; w 0,25;
 miglior Verilator lr10 9,27 kHz e 1 thread 0,45 kHz (G 20,6); traguardo 27,8 kHz; GEM media q1 3,20.

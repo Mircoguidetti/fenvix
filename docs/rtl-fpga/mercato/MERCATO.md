@@ -411,9 +411,9 @@ esterno nuovo: PULITO, 0/0/0/2 (`gstack/revisore-esterno.md`, "Rilettura").
 ## 10-bis. Ricontrollo da capo (19/12/2026)
 
 Per la regola del progetto (lavoro finito molto prima della stima) lo studio è stato ricontrollato da capo il
-19/12/2026: conti rifatti in tre modi, fonti di A, B e di un campione di C1 e D1 rilette, prova UVM rifatta da zero.
-La conclusione regge; dettagli, numeri nuovi (36 aziende C1 senza emulatore fuori dalla Cina) e revisioni in
-`ricontrollo/RICONTROLLO.md`.
+19/12/2026: conti rifatti (i gruppi in tre modi), fonti di A, B e di un campione di C1 rilette, un campione di D1
+cercato di nuovo, prova UVM rifatta da zero. La conclusione regge; dettagli, numeri nuovi (fuori dalla Cina, al massimo
+36 aziende C1 non nominano un emulatore) e revisioni in `ricontrollo/RICONTROLLO.md`.
 
 ## 11. Tempo contro la stima
 
