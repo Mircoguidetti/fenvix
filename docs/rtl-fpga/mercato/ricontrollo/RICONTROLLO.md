@@ -13,8 +13,8 @@ vende solo a prodotto finito (fase 6). Ogni numero fuori da questa riga non entr
 ## In breve
 
 **La conclusione regge: il ricontrollo non la ribalta.** Con i soli test Verilator il mercato che si vede resta
-piccolo (18 aziende nominano Verilator, alcune con prova debole; se tutte comprassero al prezzo medio, 0,80-2,4 M$
-l'anno, che non è né un minimo né un massimo; un massimo del numero di aziende non lo abbiamo: il punto 4 misura il
+piccolo (18 aziende nominano Verilator, alcune con prova debole; se tutte comprassero al prezzo medio, dopo il 3% ad AWS, 0,80-2,4 M$
+l'anno (0,76-2,28 senza Loongson, che è nella Entity List: `MERCATO.md` §7), che non è né un minimo né un massimo; un massimo del numero di aziende non lo abbiamo: il punto 4 misura il
 rapporto C1/(A+B), non la grandezza assoluta), e per banchi UVM come quello di OpenTitan serve il Piano B. I gruppi escono uguali in tre modi,
 le prove "Verilator sì" di A e B e un campione di C1 dicono quello che dice il repo (le prove di emulatore e FPGA che
 separano A da B non le ho rilette), e la prova UVM rifatta da zero dà gli stessi errori. Ho trovato
@@ -104,7 +104,7 @@ quante D1 usano Verilator (1 sola azienda con dati), e dice solo che le D1 sono 
   quindi **servono almeno 68**. Fra le 118 aziende con una fonte il tasso di Verilator è 12,7% (sarebbero 12,6 delle 99).
   I tassi in D1 possono essere diversi (STIMATO: chi ha una fonte pubblica è di solito più grande; nessun dato sulla
   grandezza nel repo), e il campione non li misura:
-  27 è possibile, 68 è lontano dai dati di oggi.
+  27 è possibile ma lontano (27,3%, più del doppio del 12,7%); 68 lo è molto di più.
 
 ## 5. Cosa vuol dire per il Piano B
 
@@ -150,6 +150,7 @@ programmi e dati, revisore esterno nuovo (solo file e domanda). Rapporti in `gst
 | 7 | PULITO 0/0/1/2 | PULITO 0/0/1/3 | NON PULITO 0/1/0/3 |
 | 8 | PULITO 0/0/1/4 | PULITO 0/0/1/3 | PULITO 0/0/1/1 |
 | 9 | PULITO 0/0/1/2 | PULITO 0/0/1/2 | PULITO 0/0/0/4 |
+| 10 | PULITO 0/0/0/4 | PULITO 0/0/0/4 | PULITO 0/0/1/1 |
 
 Rilievi del giro 1, tutti corretti in questa versione: "36, primo bersaglio del Piano B" oltre i dati (ora è un
 massimo); "i banchi UVM scritti per VCS non girano" troppo generale (PlanV ne fa passare 1 su 3); 13 → 10 citazioni
@@ -160,15 +161,15 @@ programma (ora `costo_terzo.py`); campione D1 non salvato e senza intervalli (or
 "Tempo reale" mancante (ora in `piano-b-uvm/STIMA.md`).
 
 Rilievi del giro 2, corretti in questa versione: il "massimo 28,5%" sulle D1 contava "nessun dato" come "no" (tolto: il
-campione non dà limiti); la soglia "solo se ... e nessuna D1 è C1" aggiungeva una condizione che non serve (ora 2x − y >
-49 e x − y > 65); etichetta "95%, una coda" (è il limite di un intervallo al 95% a due code); "per tutte e 36 un solo
+campione non dà limiti); la soglia "solo se ... e nessuna D1 è C1" aggiungeva una condizione che non serve (allora 2x − y >
+49 e x − y > 65; dopo R3, giro 6, 52 e 67); etichetta "95%, una coda" (è il limite di un intervallo al 95% a due code); "per tutte e 36 un solo
 annuncio" (34 su 36); "70 senza risultati" (63 senza risultati e 7 scartati a mano, ora con un programma); GreenWave
 aveva anche VCS; `costo_terzo.py` diceva 9 numeri invece di 7; righe CSV con `;` senza virgolette in
 `campione-d1.csv` e `fonti-verificate.csv`; `MERCATO.md` §10-bis ripeteva "tre modi" e "36 senza emulatore".
 
 Rilievi del giro 3, corretti in questa versione: `MERCATO.md` §10-bis diceva "al massimo 36 non nominano un emulatore"
 (sono 37 senza emulatore, 36 senza emulatore né FPGA; "al massimo" vale per chi non ne usa uno); "In breve" diceva che le
-fonti di A e B erano rilette (sono rilette le prove di Verilator, non quelle di emulatore e FPGA); 13,5 → 13,4; "più
+fonti di A e B erano rilette (sono rilette le prove di Verilator, non quelle di emulatore e FPGA); 13,5 → 13,4 (dopo R3: 12,6); "più
 grande" senza etichetta (ora STIMATO); "4 pagine che potevano cambiare un gruppo" (erano 3, più GreenWave); 7/29, 34/36
 e 70 senza secondo modo (ora `c1_dettagli.py`/`.awk` e `conta_d1_github.awk`); riga "cosa vendiamo e a chi" mancante.
 
@@ -221,7 +222,16 @@ l'elenco del giro 7 qui sopra (ora detto "allora ... cambiato al giro 8"); cerca
 "almeno 18" dei due documenti: in `MERCATO.md` §3 "minimo" resta, ora detto "rispetto al gruppo D". Bassi: "con la S
 stimata in fase 2 il prezzo è sotto quello medio" (vale solo sotto S 2,2: a S 2,32 è 26,50 $/h); Loongson nella Entity
 List dal 2/3/2023 (in vigore), non dal 6/3/2023 (pubblicazione); "solo se almeno 27" vale con le classi di oggi (ora
-detto); il conto dell'incasso è al netto del 3% ad AWS (ora detto).
+detto). Aggiunto anche, senza rilievo: il conto dell'incasso è al netto del 3% ad AWS.
+
+Rilievi del giro 10, corretti in questa versione: **MEDIO** (revisore esterno) "senza emulatore nominato" usato per il
+gruppo A, che è "né emulatore né FPGA": Tachyum e NVIDIA (B) nominano solo prototipi FPGA, quindi senza emulatore sono 9
+(6 fuori dalla Cina), senza emulatore né FPGA 7 (4); ora `MERCATO.md` "In breve" punti 1 e 4 e §7 dicono "né FPGA".
+Bassi: §8 non contava la prova UVM rifatta dal revisore esterno del giro 8 (aggiunto); storia dei giri 2 e 3 con le
+soglie e il 13,4 di prima di R3 (ora segnati, con 52, 67 e 12,6); "27 è possibile, 68 è lontano" diverso da
+`MERCATO.md` (ora "possibile ma lontano"); i due "In breve" davano l'incasso senza il 3% ad AWS e contando Loongson
+(ora con 0,76-2,28 senza Loongson; 4,55 M$ nel conto raddoppiato); la nota del giro 9 metteva il 3% fra i rilievi
+(ora "senza rilievo"). Queste correzioni le rilegge il giro di revisione del piano (passo 2).
 
 ## 8. Tempo, e la regola "molto prima della stima"
 
@@ -231,8 +241,8 @@ coincide con l'ora di un server esterno secondo la revisione del giro 6), contro
 non nel lavoro: le ore erano contate come lavoro fatto in fila da una persona (fonti lette una per una, 30-60 minuti per
 giro di revisione), mentre le ricerche e i revisori sono girati in parallelo e ogni giro ha preso 6-11 minuti fra un commit di correzione e il
 successivo (MISURATO dalla revisione del giro 6 sugli orari dei commit). La
-revisione da capo che la regola chiede è stata fatta: 9 giri, ogni volta con istanze nuove che hanno rifatto da sé tutti
-i conti e una parte delle fonti (la prova UVM l'hanno rifatta i revisori esterni dei giri 1-3 e le revisioni gstack del
+revisione da capo che la regola chiede è stata fatta: 10 giri, ogni volta con istanze nuove che hanno rifatto da sé tutti
+i conti e una parte delle fonti (la prova UVM l'hanno rifatta i revisori esterni dei giri 1-3 e 8 e le revisioni gstack del
 giro 1; le altre hanno confrontato i riassunti); il giro 5 ha trovato ancora una prova che per la regola non contava
 (FuriosaAI, R3), segno che i giri servono. Quello che manca davvero, e che un altro giro di revisione non dà, è scritto nei limiti: le prove di emulatore
 e FPGA di A e B non rilette, il gruppo D1 quasi non cercato, il Piano B misurato su 1 banco nostro e 3 di PlanV.
