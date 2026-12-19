@@ -19,6 +19,8 @@ DICHIARATO (venditore).
   anche dopo la fine del programma (con Gemmini che ha calcolato); velocità di lotti e Verilator sullo stesso core, con
   4 core occupati e con un secondo modo (tempo del processo preso da fuori); dimensione del codice; il controllo sul
   Gemmini 16×16 del giro 4 rifatto su questa macchina.
+- **RIPORTATO** (dal revisore esterno del giro 1, sua misura non salvata nel repo): Verilator a 4 tile compilato con
+  `-Os` va come con `-O3`.
 - **STIMATO:** il legame fra grandezza del codice di Verilator e vantaggio dei lotti (§4): è una tendenza sui 6 chip,
   non una misura delle mancate letture della cache (`perf` non c'è su questa macchina).
 - **NON verificato:** chip IA veri dei clienti (questi sono chip di Berkeley con il nostro programma di prova); un
@@ -28,11 +30,12 @@ DICHIARATO (venditore).
 
 **Sì, sui chip IA grandi fatti di tanti tile i lotti battono Verilator: 1,7-2,0× sullo stesso core e 1,7-1,9× con
 tutti e 4 i core occupati (MISURATO).** Sul Gemmini 32×32 di serie (un solo acceleratore 4 volte più grande) i lotti
-pareggiano: 0,90-1,08×, contro 0,39-0,45× del 16×16.
+arrivano quasi alla pari ma perdono ancora un po': 0,76-1,08×, mediana 0,91 su 24 corse (contro 0,39-0,45× del 16×16).
 
-Il vantaggio sale con la grandezza del codice di Verilator (STIMATO dalla tendenza sui 6 chip misurati, §4): con 2,4 MB
-i lotti perdono (0,41×), con 4,0 MB pareggiano, con 7,5 e 14,2 MB vincono (1,76× e 1,98×), con 22,3 MB (Rocket a 64
-core, giro 4) 2,24×.
+Il vantaggio sale con la grandezza del codice di Verilator (STIMATO dalla tendenza, §4): con 2,4 MB i lotti perdono
+(0,41×), con 4,0 MB sono quasi alla pari (0,91×), con 7,5 e 14,2 MB vincono (1,76× e 1,98×), con 22,3 MB (Rocket a 64
+core, giro 4, misurato con più cicli a Verilator che ai lotti) 2,24×. Un'eccezione: il Gemmini 32×32 ridotto ha 2,87 MB
+e perde più del 16×16 (0,34×), perché il codice dei suoi lotti cresce di più (§4).
 
 ## 2. I chip (MISURATO, file in `lab/rtl-fpga/luce-giro5-ia/`)
 
@@ -49,7 +52,7 @@ nel cache di coursier, gli stessi file con lo stesso indirizzo; nessuno script d
 | **4 tile**, ognuno Rocket + Gemmini 16×16 | `Fnx4Gemmini16ProvaConfig` (BuildRoCC di Gemmini vale per ogni tile) | 154 MB | 461.177 | 4 hart su 4 con il valore giusto (0x6dbde01e), entro il ciclo 13.500 |
 | **8 tile**, ognuno Rocket + Gemmini 16×16 | `Fnx8Gemmini16ProvaConfig` | 306 MB | 910.172 | 8 hart su 8 con il valore giusto, entro il ciclo 16.000 |
 
-Generazione: 12-49 s e al massimo 5,3 GB di memoria (8 tile): il piano B delle copie del 16×16 non è servito.
+Generazione: 12-49 s e al massimo 5,3 GB di memoria (8 tile; `risultati/generazione.txt`): il piano B delle copie del 16×16 non è servito.
 Programma: `programma/main.c` (quello di `gemmini/programma/` con N = 32 possibile) e, per più tile,
 `programma/main_multi.c` + `start_multi.S`: ogni hart ha la sua pila e i suoi dati, usa il suo Gemmini, e l'hart 0
 controlla che tutti abbiano lo stesso valore. Tutte le uscite in `risultati/*-programma-verilator.txt` vengono da
@@ -72,7 +75,7 @@ tutte le parole di registro.
 Questo controllo è più forte di quello del giro 4 (lì solo i primi 111-311 cicli, con il chip che inizializzava la
 memoria): qui il confronto è dopo che Gemmini ha caricato le matrici, calcolato e scritto il risultato. I due revisori
 del giro 1 hanno controllato che alla fine dei confronti ogni hart della corsia 1 è fermo sull'istruzione `wfi` dopo
-`main` (programma finito anche nei lotti).
+`main` (programma finito anche nei lotti): `reg_wfi` = 1 su tutti gli hart, `risultati/fine-programma-wfi.txt`.
 
 ## 4. Velocità (MISURATO)
 
@@ -86,7 +89,7 @@ lotti fanno gli stessi cicli: il programma intero, con Gemmini che lavora. Tabel
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Gemmini 16×16 (controllo; 20.000 cicli) | 2,37 MB | 3,19 MB | 44.199-50.935 | 19.874-19.982 | 0,39-0,45 (giro 4: 0,40-0,47) | 0,37-0,42 | - |
 | Gemmini 32×32 ridotto (49.000 cicli) | 2,87 MB | 5,04 MB | 30.042-34.261 | 10.816-11.025 | 0,32-0,36 | 0,36-0,40 | - |
-| **Gemmini 32×32 di serie** (49.000 cicli) | 4,03 MB | 6,27 MB | 8.197-10.608 | 8.811-9.548 | **0,90-1,08 (mediana 1,03)** | 0,91-1,00 | 0,89-0,96 |
+| **Gemmini 32×32 di serie** (49.000 cicli; tutte le 24 corse sotto) | 4,03 MB | 6,27 MB | 8.197-10.608 (tutte: 8.197-12.463) | 8.811-9.548 (tutte: 8.811-9.699) | **0,90-1,08; tutte le corse 0,76-1,08, mediana 0,91** | 0,88-1,00 | 0,89-0,96 |
 | **4 tile** (14.000 cicli) | 7,54 MB | 11,64 MB | 2.630-2.867 | 4.851-4.913 | **1,71-1,85 (mediana 1,76)** | 1,80-1,85 | 1,85-1,94 |
 | **8 tile** (16.000 cicli) | 14,24 MB | 22,83 MB | 1.175-1.234 | 2.339-2.449 | **1,98-2,01 (mediana 1,98)** | 1,99-2,01 | 1,71-1,77 |
 | Rocket a 64 core (giro 4, RIPORTATO) | 22,3 MB | 33 MB | 612-690 | 1.207-1.586 | 1,80-2,39 | - | 1,69-1,87 |
@@ -94,6 +97,12 @@ lotti fanno gli stessi cicli: il programma intero, con Gemmini che lavora. Tabel
 - **Secondo modo** (`misura_esterna.sh`, file `esterna-*.txt`): il tempo di tutto il processo, avvio compreso, preso
   da fuori con `date`, non dal cronometro dentro i banchi; 3 corse, cicli 2.000-15.000. Dà gli stessi numeri. Il
   rapporto fra le mediane che `tabelle.py` scrive accanto controlla solo il conto, non la misura.
+- **Gemmini 32×32 di serie, 24 corse su un core**: le mie del primo giro (`misura-gemmini32serie-programma.txt`,
+  `esterna-gemmini32serie.txt`), quelle del revisore esterno del giro 2 (RIPORTATO, `*-gemmini32serie-revisore.txt`:
+  0,76-0,82 e 0,88-0,97) e quelle rifatte a macchina ferma (`*-gemmini32serie-rifatta.txt`, 20.000 cicli: 0,85-1,08 e
+  0,88-0,91). Su questo chip Verilator varia molto da corsa a corsa (8.197-12.463 cicli/s), i lotti poco (8.811-9.699):
+  il rapporto va da 0,76 a 1,08, mediana 0,91 (`tabelle.txt`). Il primo giro, con "pareggiano, mediana 1,03", era
+  troppo ottimista.
 - **4 core occupati** (`parallelo-*.txt`, 3 corse): Verilator e lotti con cicli diversi come nel giro 4 (4 tile:
   Verilator 8.000, lotti 3.000; 8 tile: 4.000 e 2.000; 32×32 di serie: 15.000 e 3.000). A 8 tile il vantaggio scende
   da 1,98 a 1,71-1,77, come sul Rocket a 64 core nel giro 4 (banda della memoria e L3 divise); a 4 tile no.
@@ -104,8 +113,9 @@ lotti fanno gli stessi cicli: il programma intero, con Gemmini che lavora. Tabel
 
 **Perché la grandezza conta (giudizio con i dati, STIMATO).** Verilator legge il suo codice per ogni ciclo di UN test;
 i lotti leggono il loro (1,3-1,8 volte più grande) una volta per 8 test. Finché il codice di Verilator sta quasi nella L2
-(2,4-2,9 MB), Verilator va veloce e i lotti perdono; da 4 MB in su Verilator rallenta molto (da 48.000 a 9.000 cicli/s
-passando dal 16×16 al 32×32 di serie, 5 volte, con il codice 1,7 volte più grande) e i lotti pareggiano, poi vincono.
+(2,4-2,9 MB), Verilator va veloce e i lotti perdono; da 4 MB in su Verilator rallenta molto (da circa 48.000 a
+8.200-12.500 cicli/s passando dal 16×16 al 32×32 di serie, 4-6 volte, con il codice 1,7 volte più grande) e i lotti
+arrivano quasi alla pari, poi vincono.
 Eccezione da tenere: il 32×32 ridotto ha più codice del 16×16 (2,87 contro 2,37 MB) ma perde di più (0,34 contro 0,41),
 perché il codice dei lotti cresce di più (1,75 volte quello di Verilator invece di 1,34). La tendenza è sulla grandezza
 del codice (`size`), non su quanto codice gira davvero per ciclo: `perf` non c'è su questa macchina.
@@ -119,8 +129,8 @@ conversione dal FIRRTL (2,3 min) e la generazione (20 s). 4 tile: 7 contro 26 mi
 I chip IA grandi di oggi sono spesso fatti di tanti tile uguali (core + acceleratore, ripetuti), o di un acceleratore
 grande. Sui chip a tile i lotti vincono: **circa 2× Verilator sullo stesso core a 8 tile; con tutti i core occupati,
 come in una regressione, 1,71-1,77×, cioè il 56-58% del costo di Verilator sulla stessa macchina** (STIMATO dal
-MISURATO, su 4 core; su 192 core la banda della memoria non è misurata). Sul Gemmini 32×32 di serie pareggiano: lì i
-lotti non costano di più, ma non fanno ancora risparmiare.
+MISURATO, su 4 core; su 192 core la banda della memoria non è misurata). Sul Gemmini 32×32 di serie sono quasi alla
+pari ma non ancora sopra: con 4 core occupati 0,89-0,96×, cioè i lotti costano il 4-12% in più di Verilator.
 
 **Limiti:** le corsie differiscono solo per il momento del reset (la ROM è dentro il chip); un solo programma di prova
 piccolo; B = 8 solo; 4 core, non 192; il vantaggio è fragile se la macchina è condivisa con lavoro pesante sulla memoria
@@ -133,7 +143,7 @@ test diversi nelle corsie SIMD non l'ho trovato).
    ferma intorno a 2×. Stima: generazione 2 min e circa 11 GB di memoria (8 tile: 5,3 GB), Verilator circa 1 ora di
    compilazione. Piano B se non entra nei 15 GB: 12 tile.
 2. **Gemmini 64×64 di serie**: dice se un acceleratore grande da solo fa vincere i lotti come i tile (con il 32×32 siamo
-   al pareggio). Piano B: 2 tile con Gemmini 32×32.
+   quasi al pareggio, 0,91). Piano B: 2 tile con Gemmini 32×32.
 3. **Lotti più piccoli** (giro 4 §7 punto 1: le ottimizzazioni di Verilator sul FNX-IR prima dei lotti): il codice dei
    lotti è 1,3-1,8 volte quello di Verilator; ridurlo sposta il pareggio verso i chip più piccoli.
 4. **Banda di memoria per ciclo** (giro 4 §7 punto 2): stimare dove satura un server grande, prima di qualsiasi spesa.
@@ -158,3 +168,24 @@ sottoagenti; Codex non c'è + revisore esterno nuovo, un'altra istanza di Claude
   "ridotto"; file del programma rifatto con `verifica_programma.py`; regola sulla grandezza del codice etichettata
   STIMATO, con l'eccezione del 32×32 ridotto e il rapporto fra i due codici; costo in regressione con 4 core (56-58%);
   cicli delle misure con 4 core scritti; secondo modo di misura vero (`misura_esterna.sh`, tempo da fuori).
+
+**Giro 2** (stessa skill gstack completa, eseguita da un'istanza di Claude come nel giro 1, + revisore esterno nuovo).
+- gstack: **0 CRITICAL, 0 ALTI**, 1 MEDIO, 3 BASSI, 3 informativi. MEDIO: "sul 32×32 di serie i lotti non costano di
+  più" smentito dalle corse con 4 core (0,89-0,96) e da 8 corse su 11 sotto 1. BASSI: `prepara_chip.sh` si rompe con una
+  cartella relativa (provato); nel §1 la tendenza senza l'eccezione del 32×32 ridotto e senza dire che il punto del
+  Rocket a 64 core ha un altro metodo; il controllo `wfi` e i numeri con `-Os` senza file nel repo. Informativi: il
+  commento "|c| ≤ 64" dei programmi non vale per N = 32 (valori veri da -16 a 39: nessuna saturazione); il confronto
+  con l'interprete guarda i registri, non le memorie (il testo dice "registri"); una corsa teorica nell'azzeramento di
+  FATTO (al massimo blocca il programma, non dà un falso GIUSTO).
+- Revisore esterno: **NON PULITO**, 1 ALTO, 1 BASSO. ALTO: sul 32×32 di serie, con lo stesso script e gli stessi
+  eseguibili, ha misurato 0,76-0,82 (Verilator 11.664-12.463 cicli/s, più veloce delle mie corse), quindi "pareggiano,
+  mediana 1,03" non si riproduce. BASSO: i numeri della generazione non erano in un file del repo. Ha riprodotto i
+  numeri a 4 e 8 tile (1,88-1,93 e 1,95-2,09) e il 16×16 (0,39).
+- Correzioni: ho prima rifatto la misura a macchina ferma (carico 0,4) per decidere con i dati: 0,85-1,08 e, con il
+  tempo da fuori, 0,88-0,91. Verilator su questo chip varia molto (8.197-12.463 cicli/s su 24 corse), quindi il punto
+  vero è l'intervallo di tutte le corse: 0,76-1,08, mediana 0,91. Il revisore aveva ragione su "pareggiano" e "non
+  costano di più": testo corretto in §1, §4, §5, §6. Le sue corse sono salvate in `risultati/` come RIPORTATO.
+  `prepara_chip.sh` usa una cartella assoluta; §1 con l'eccezione e il metodo del Rocket; file nuovi
+  `fine-programma-wfi.txt` e `generazione.txt`; `-Os` etichettato RIPORTATO; commento dei programmi corretto.
+  Non corretti, con il motivo: confronto delle memorie (servirebbe cambiare il banco del giro 4, che si usa da fuori; il
+  testo dice già "registri") e la corsa teorica su FATTO (non può dare un falso GIUSTO).

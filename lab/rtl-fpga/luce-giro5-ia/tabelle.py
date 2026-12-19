@@ -9,6 +9,7 @@ import statistics as st
 
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'risultati')
 righe = []
+tutte = {}   # chip -> rapporti su un core (misura- ed esterna-, programma intero e rifatte)
 for nome in sorted(os.listdir(R)):
     p = os.path.join(R, nome)
     if nome.startswith('misura-') or nome.startswith('esterna-'):
@@ -28,9 +29,14 @@ for nome in sorted(os.listdir(R)):
     else:
         continue
     rap = [b / a for a, b in zip(vl, lo)]
+    if 'gemmini32serie' in nome and not nome.startswith('parallelo-'):
+        tutte.setdefault('gemmini32serie', []).extend(rap)
     righe.append(f'{nome:42s} corse {len(rap)}  rapporto min {min(rap):.2f} mediana {st.median(rap):.2f} '
                  f'max {max(rap):.2f}  | mediane: verilator {st.median(vl):.0f}, lotti {st.median(lo):.0f}, '
                  f'rapporto {st.median(lo) / st.median(vl):.2f}')
+for c, rap in tutte.items():
+    righe.append(f'{c}: tutte le corse su un core ({len(rap)}, mie e del revisore): rapporto min {min(rap):.2f} '
+                 f'mediana {st.median(rap):.2f} max {max(rap):.2f}')
 righe.append('')
 righe.append('codice (byte di testo, size): chip  verilator  lotti_b8  lotti/verilator')
 for c in ['g16', 'g32', 'g32s', '4g16', '8g16']:

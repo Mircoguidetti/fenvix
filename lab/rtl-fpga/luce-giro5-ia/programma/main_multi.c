@@ -3,7 +3,7 @@
  * l'hart 0 aspetta tutti (NH da -DNH), conta quanti controlli sono uguali al suo (MMIO[3]) e poi scrive come main.c.
  * Programma di prova di Gemmini (lab/rtl-fpga/gemmini, piano PIANO-GEMMINI.md L2). Gira dalla ROM di avvio come il
  * programma di Rocket. C = A × B con A e B 16 × 16 int8 (valori da -2 a 1, così ogni elemento di C sta in int8 senza
- * saturare: |c| ≤ 16 × 4 = 64), divise in blocchi DIM × DIM (DIM = 8 in Gemmini piccolo: 2 × 2 × 2 blocchi; DIM = 16
+ * saturare: |c| ≤ 16 × 4 = 64 con N = 16; con N = 32 il massimo teorico è 128, ma i valori veri vanno da -16 a 39), divise in blocchi DIM × DIM (DIM = 8 in Gemmini piccolo: 2 × 2 × 2 blocchi; DIM = 16
  * in Gemmini di serie: un blocco). Gemmini in WS: tutti i mvin, poi tutti i preload/compute, poi tutti i mvout, e un
  * solo fence alla fine (così più voci della reservation station sono occupate insieme). La CPU poi fa la somma di
  * controllo di C e la scrive in MMIO; la stessa somma la rifà Python (atteso.py, controllo_atteso).

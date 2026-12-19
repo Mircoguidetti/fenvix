@@ -7,7 +7,7 @@
 #      --x-assign 0 --x-initial 0, C++ -O3 -march=native, banco banco_vl_rocket.cpp (come luce-giro3/lotti/prova_multi.sh)
 # Tempi e memoria di ogni passo in CARTELLA/tempi.txt (tempo.py). Uso: bash prepara_chip.sh FIR ANNO CARTELLA [B] [PROCESSI]
 set -euo pipefail
-FIR=$1; ANNO=$2; C=$3; B=${4:-8}; P=${5:-2}
+FIR=$1; ANNO=$2; C=$(realpath -m "$3"); B=${4:-8}; P=${5:-2}
 DEST=${DEST:-/home/claude/strumenti}
 QUI=$(cd "$(dirname "$0")" && pwd)
 R=$QUI/..

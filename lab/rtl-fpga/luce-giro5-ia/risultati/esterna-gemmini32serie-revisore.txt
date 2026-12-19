@@ -1,0 +1,4 @@
+# RIPORTATO dal revisore esterno del giro 2 (sua corsa, stesso script e stessi eseguibili): g32s-rev: tempo da fuori del processo intero, taskset -c 2, 15000 cicli. MISURATO 19/12/2026.
+corsa 1 verilator 10875 lotti_b8 9537 rapporto_b8 0.877
+corsa 2 verilator 9950 lotti_b8 9699 rapporto_b8 0.975
+corsa 3 verilator 10240 lotti_b8 9604 rapporto_b8 0.938

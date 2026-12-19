@@ -1,0 +1,6 @@
+# RIPORTATO dal revisore esterno del giro 2 (sua corsa, stesso script e stessi eseguibili): g32s-rev: 5 corse alternate, taskset -c 2; Verilator 49000 cicli (+8 di reset), lotti 49000 cicli (+11) con 16 corsie. MISURATO 19/12/2026.
+corsa 1 verilator 12463 lotti_b8 9631 rapporto_b8 0.773
+corsa 2 verilator 11664 lotti_b8 9614 rapporto_b8 0.824
+corsa 3 verilator 11923 lotti_b8 9475 rapporto_b8 0.795
+corsa 4 verilator 12438 lotti_b8 9499 rapporto_b8 0.764
+corsa 5 verilator 12419 lotti_b8 9468 rapporto_b8 0.762
