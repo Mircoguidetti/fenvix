@@ -23,3 +23,15 @@ sponsor e PlanV tab. II.
   scartati a mano (ora `conta_d1_github.py`). Tutti corretti.
 - Non rifatto: la prova per mutazione (con la sua mutazione C1 scende a 55: l'errore si vede comunque); la prova slang
   (`/home/claude/venv-slang` non c'è su questa macchina: il ricontrollo non la cita).
+
+## Giro 3 (19/12/2026, revisore nuovo)
+
+Esito: **PULITO** (0 CRITICO, 0 ALTO, 1 MEDIO, 3 BASSO). Ha rifatto gli 11 comandi di §9, tutti i programmi del
+ricontrollo, 280 su 280, i conti del costo a mano, la prova UVM (29/26/3) e i 15 file GitHub; letto sponsor, Efficient,
+PlanV, Neuchips, Morse Micro, Velaura, Rebellions, Arm (Palladium Z2).
+- M1 MEDIO: "In breve" diceva rilette le fonti dei gruppi A e B, ma sono rilette solo le prove di Verilator, non quelle di
+  emulatore e FPGA che separano A da B. Corretto.
+- B1 13,5 → 13,4; B2 7/29, 34/36 e 70 senza secondo modo (ora `c1_dettagli.py`/`.awk`, `conta_d1_github.awk`);
+  B3 riga "cosa vendiamo e a chi" mancante (aggiunta). Tutti corretti.
+- Nota senza rilievo: ESWIN scartata come "no (dubbio)" in `dati/github-controllo.md` pur con un pragma Verilator nel suo
+  RTL: è una scelta di MERCATO.md (con ESWIN in Cina, A Cina passerebbe da 3 a 4; nessun effetto fuori dalla Cina).
