@@ -367,3 +367,10 @@ Revisore esterno: **PULITO** (0/0/0/1). gstack `review` full (`37-review-seconda
 generati), il caso 1 ha il byte 0xE9 vero, la prova dà 55 fermati e 0 diversi, i mutanti danno 2 e 4 diversi come
 scritto. Unico basso, uguale nei due: la frase sull'origine del vecchio "3" era sbagliata (era lo stesso mutante, misurato
 sulla correzione proposta dal 35, non un altro mutante). Corretta con le parole provate dai due revisori.
+
+## Seconda passata, giro 15 (19/12/2026, `git diff 354efff a28fbcb`)
+
+Revisore esterno: **PULITO** (0/0/0/0). gstack `review` full (`38-review-seconda-passata-giro15.md`): **PULITO** 0/0/0/0
+(INCOMPLETE come prima). Tutti e due hanno rifatto la correzione proposta dal 35: programmi veri 48 fermati e 0 diversi,
+mutante con `newline=''` 3 diversi (casi 10, 220, 374); e la prova applicata: 55 fermati, mutanti 2 e 4 diversi. Nessun
+rilievo: la seconda passata è chiusa.
