@@ -17,8 +17,9 @@ comprano emulatori". Questa riga è più larga perché la domanda di Mirco chied
 a noi (anche chi ha un emulatore o usa UVM, dopo la fase 5). Con la riga del piano restano da 1 a 4 aziende, tutte
 fuori dalla Cina: Fractile (startup di IA); Morphing Machines e Morse Micro se si conta ogni startup del gruppo A
 (fanno un SoC riconfigurabile e chip Wi-Fi, non RISC-V o IA); Tachyum, startup del gruppo B che non nomina emulatori
-comprati ma un suo sistema FPGA, che chiama "emulation" (caso di confine). Le altre 4 del gruppo A non sono startup:
-Western Digital, T-Head (Alibaba), BOSC (un istituto) e Loongson (`dati/aziende-tutte.csv`, colonna del segmento).
+comprati ma un suo sistema FPGA, che chiama "emulation" (caso di confine). Le altre 3 del gruppo A non sono startup:
+T-Head (Alibaba), BOSC (un istituto) e Loongson (`dati/aziende-tutte.csv`, colonna del segmento). Western Digital, che
+non è una startup, era in A fino al ricontrollo del 19/12: un suo annuncio nomina gli emulatori ed è passata in B (§2, R4).
 
 ## Cosa ha verificato / cosa NON ha verificato
 
@@ -40,8 +41,8 @@ Western Digital, T-Head (Alibaba), BOSC (un istituto) e Loongson (`dati/aziende-
 
 ## In breve (risposta a Mirco)
 
-1. **Su 280 aziende di chip censite, 18 nominano Verilator: 7 senza emulatore né FPGA nominati (gruppo A: 4 fuori dalla
-   Cina, 3 in Cina) e 11 con un emulatore o prototipi FPGA (gruppo B, tutte fuori dalla Cina; erano 12 prima del ricontrollo del 19/12, §2).** Sono le aziende che
+1. **Su 280 aziende di chip censite, 18 nominano Verilator: 6 senza emulatore né FPGA nominati (gruppo A: 3 fuori dalla
+   Cina, 3 in Cina) e 12 con un emulatore o prototipi FPGA (gruppo B, tutte fuori dalla Cina; il ricontrollo del 19/12 ha tolto FuriosaAI, passata in C1, e aggiunto Western Digital, venuta da A, §2).** Sono le aziende che
    oggi, fra le 124 con una fonte, possono avere il problema che risolviamo (test Verilator lunghi); per 7 delle 15
    fuori dalla Cina la prova è debole (sponsor passato o progetto di un altro gruppo, §2). 83 nominano UVM o un
    simulatore a pagamento senza Verilator (C1), 17 solo un emulatore, FPGA o cocotb (C2), **162 sono nel gruppo D**:
@@ -66,7 +67,7 @@ Western Digital, T-Head (Alibaba), BOSC (un istituto) e Loongson (`dati/aziende-
    cliente perderebbe. Su chip che scalano poco (come i design di GEM a 8 thread) andremmo 1,1-1,7 volte, e il cliente
    perderebbe. Con i numeri di ESSENT e Snyder saremmo sempre molto avanti, ma sono gonfiati (§6).
 4. **Giudizio da CEO: con i soli test Verilator il mercato che si vede oggi è piccolo** (18 aziende nominano
-   Verilator, di cui 4 senza emulatore né FPGA nominati fuori dalla Cina, e da 1 a 4 sulla riga del piano; per 7 delle 15 fuori dalla
+   Verilator, di cui 3 senza emulatore né FPGA nominati fuori dalla Cina, e da 1 a 4 sulla riga del piano; per 7 delle 15 fuori dalla
    Cina la prova è debole, §2, e Loongson non può comprare su AWS, vedi §7). Se tutte e 18 comprassero 1-3 macchine a
    23 $/h per 2.000 ore l'anno, l'incasso, dopo il 3% ad AWS, sarebbe 0,80-2,4 M$ l'anno (0,76-2,28 senza Loongson,
    §7; STIMATO, `calcoli/uscita_piccoli.txt`): è un
@@ -121,7 +122,7 @@ data). Si ferma se un nome non è nell'elenco unico o se manca un file di prove.
 | cocotb | 8 / 116 | 1 / 4 |
 | UVM | 89 / 116 | 2 / 4 |
 | VCS, Xcelium, Questa o ModelSim per nome | 24 / 116 | 0 / 3 |
-| Emulatore (Palladium, ZeBu, Veloce o "emulation") | 68 / 117 | 2 / 3 |
+| Emulatore (Palladium, ZeBu, Veloce o "emulation") | 69 / 117 | 2 / 3 |
 | Prototipi su FPGA | 34 / 116 | 1 / 3 |
 
 Per i prototipi FPGA, dai giri 3 e 4 conta anche chi nel lavoro del 17/12 (classe P o A) nomina HAPS, Protium o FPGA
@@ -134,6 +135,11 @@ C1. Tutti i numeri di questo documento sono quelli dopo la correzione (prima: Ve
 Ricontrollo del 19/12/2026 (`ricontrollo/RICONTROLLO.md`, R1): la pagina citata per Efficient Computer nomina anche
 "FPGA prototyping flows", ma la riga del 17/12 no; i prototipi FPGA fuori dalla Cina sono quindi almeno 35, non 34
 (gruppo invariato: ha già un emulatore).
+Ricontrollo del 19/12/2026, seconda passata (`ricontrollo/RICONTROLLO.md` §3-bis, R4): Western Digital era in A perché
+l'unico annuncio letto (verifica del SoC) non nomina emulatori; un altro suo annuncio, "Emulation Engineer" (Longmont,
+scaduto, senza data), chiede "Expertise with Cadence, Siemens and/or Synopsys emulators". Con la stessa regola degli altri
+annunci passa in B: A 6 (3 fuori dalla Cina), B 12, emulatore nominato da 69 aziende fuori dalla Cina. A+B resta 18, quindi
+l'incasso e le soglie non cambiano.
 
 Attenzione: per 7 delle 15 aziende fuori dalla Cina il "sì" a Verilator viene da un progetto aperto di un gruppo
 diverso da quello del chip (Intel ROHD, Google CFU-Playground, Microsoft CHERIoT-Ibex, AMD mini-isp, NVIDIA NVDLA del
@@ -149,8 +155,8 @@ cocotb: il simulatore non è detto; **D1** nessuna fonte; **D2** fonte letta, ne
 
 | Gruppo | Fuori Cina | Cina | Totale |
 |---|---|---|---|
-| A (Verilator senza emulatore) | 4 | 3 | 7 |
-| B (Verilator con emulatore o FPGA) | 11 | 0 | 11 |
+| A (Verilator senza emulatore) | 3 | 3 | 6 |
+| B (Verilator con emulatore o FPGA) | 12 | 0 | 12 |
 | C1 (UVM o simulatore a pagamento) | 82 | 1 | 83 |
 | C2 (solo emulatore, FPGA o cocotb) | 15 | 2 | 17 |
 | D1 (nessuna fonte) | 99 | 57 | 156 |
@@ -159,17 +165,16 @@ cocotb: il simulatore non è detto; **D1** nessuna fonte; **D2** fonte letta, ne
 
 (MISURATO: `calcoli/gruppi.py` e `calcoli/gruppi.awk` danno gli stessi numeri.)
 
-- **Gruppo A:** Fractile, Morphing Machines, Morse Micro, Western Digital; in Cina BOSC (XiangShan), Loongson e
-  T-Head (Alibaba).
-- **Gruppo B:** Tenstorrent, Enfabrica, Axelera AI, SiFive, AMD, Intel, Marvell, Google, Microsoft (con un
-  emulatore nominato); Tachyum e NVIDIA (solo prototipi FPGA nominati).
+- **Gruppo A:** Fractile, Morphing Machines, Morse Micro; in Cina BOSC (XiangShan), Loongson e T-Head (Alibaba).
+- **Gruppo B:** Tenstorrent, Enfabrica, Axelera AI, SiFive, AMD, Intel, Marvell, Google, Microsoft, Western Digital
+  (con un emulatore nominato); Tachyum e NVIDIA (solo prototipi FPGA nominati).
 - **Quanto pesa D (D1 + D2):** 105 su 217 fuori dalla Cina (48,4%; senza nessuna fonte 99, il 45,6%, `calcoli/uscita_piccoli.txt`), 57 su 63 in Cina
   (90,5%), 162 su 280 in tutto (57,9%). Per la Cina il dato non c'è quasi mai: gli annunci sono su siti cinesi che
   questa macchina non legge bene, e vendere lì è difficile (regola del compito). Fuori dalla Cina, D è quasi metà: i
   gruppi A e B sono un **minimo** rispetto al gruppo D, non una stima (le prove deboli, che vanno nell'altro
   verso, sono al punto qui sotto).
 - **Quanto cambia con le fonti deboli:** togliendo la sola pagina degli sponsor (`gruppi.py --senza-sponsor`,
-  `calcoli/uscita_gruppi_senza_sponsor.txt`) A e B scendono di 1 ciascuno: Western Digital passa in C1, Marvell in C2.
+  `calcoli/uscita_gruppi_senza_sponsor.txt`) A non cambia e B scende di 2: Western Digital passa in C1, Marvell in C2.
   Un "sì" in A non vuol dire che l'azienda non abbia un emulatore: vuol dire che le fonti lette non lo nominano.
 - **Confronto con il lavoro del 17/12:** lì, su 92 aziende di IA, Verilator in 2 e cocotb in 3 (solo annunci). Con
   GitHub e i nuovi annunci: Verilator in 18 su 280 (124 con almeno una fonte).
@@ -314,9 +319,9 @@ ha aggiunto la licenza accesa nel Piano B, OpenPiton8 e il motore di fase 2.)
 ## 7. Giudizio da CEO (punto 7)
 
 **Quante aziende, per quale problema.** Il problema che risolviamo oggi è "il test RTL lungo su Verilator è lento e
-l'ingegnere aspetta". Nominano Verilator 18 aziende su 280 (7 senza emulatore né FPGA nominati, 3 delle quali in Cina; 9 senza emulatore nominato, con Tachyum e NVIDIA che nominano solo prototipi FPGA). Il
+l'ingegnere aspetta". Nominano Verilator 18 aziende su 280 (6 senza emulatore né FPGA nominati, 3 delle quali in Cina; 8 senza emulatore nominato, con Tachyum e NVIDIA che nominano solo prototipi FPGA). Il
 problema più grande del settore è un altro: fuori dalla Cina 89 aziende su 116 con fonte nominano UVM (9 di queste sono
-anche nei gruppi A e B), che in pratica gira su un simulatore a pagamento (STIMATO; per nome lo nominano 24); e 68
+anche nei gruppi A e B), che in pratica gira su un simulatore a pagamento (STIMATO; per nome lo nominano 24); e 69
 nominano un emulatore.
 
 **Cosa usano oggi al posto nostro:** Verilator multithread (gratis) per A e B; VCS, Xcelium, Questa con UVM per C;
@@ -336,19 +341,19 @@ emulatori Palladium, ZeBu, Veloce e prototipi FPGA (HAPS, Protium) per B, C2 e m
 | N8 | In Cina vendere è difficile e i dati non ci sono (90,5% in D) | Cina | regola del compito; §3 |
 
 **Il mercato è troppo piccolo? Con i soli test Verilator, quello che si vede oggi è piccolo; un massimo non lo
-abbiamo.** 7 aziende in A e 11 in B, contate da fonti pubbliche, sono un minimo rispetto al gruppo D (ma 7 delle 15 fuori
+abbiamo.** 6 aziende in A e 12 in B, contate da fonti pubbliche, sono un minimo rispetto al gruppo D (ma 7 delle 15 fuori
 dalla Cina hanno una prova debole, §2: senza la pagina degli sponsor A 6 e B 10, `calcoli/uscita_gruppi_senza_sponsor.txt`) (il 48,4% fuori dalla Cina è nel gruppo
 D, e le 217 aziende fuori dalla Cina sono un campione dei nomi noti, non tutto il mercato). Il conto dell'incasso (STIMATO, prezzo medio, PREZZI.md §4.2:
 44.620 $ l'anno per cliente con 1 macchina, 133.860 $ con 3; `calcoli/uscita_piccoli.txt`): se tutte e 18 comprassero
 2.000 ore l'anno al prezzo medio, 0,80 M$ l'anno a 1 macchina e 2,4 M$ a 3 macchine (non è un minimo: con le regressioni
 notturne, e con la parte bassa della S stimata in fase 2, sotto S 2,2, il prezzo che il cliente può pagare è sotto quello
 medio, §6; il conto è già al netto del 3% ad AWS); raddoppiando il numero per il gruppo D, circa 4,8 M$ a 3
-macchine (4,55 senza Loongson), sempre dentro le 280 aziende dell'elenco. E 6 delle
-11 in B sono grandi aziende (NVIDIA, AMD, Intel, Marvell, Google, Microsoft) dove il "sì" a Verilator viene da un altro
-gruppo o dalla pagina degli sponsor; delle 7 in A, 3 sono in Cina, e una di queste, Loongson, è nella Entity List degli Stati Uniti dal 2/3/2023
+macchine (4,55 senza Loongson), sempre dentro le 280 aziende dell'elenco. E 7 delle
+12 in B sono grandi aziende (NVIDIA, AMD, Intel, Marvell, Google, Microsoft, Western Digital) dove il "sì" a Verilator viene da un altro
+gruppo o dalla pagina degli sponsor; delle 6 in A, 3 sono in Cina, e una di queste, Loongson, è nella Entity List degli Stati Uniti dal 2/3/2023
 (RIPORTATO, Federal Register 2023-04558, pubblicato il 6/3/2023), mentre il contratto di AWS (Customer Agreement §11.6, RIPORTATO) chiede al
 cliente di non essere in quella lista: su AWS non può essere nostra cliente (17 aziende, 0,76-2,28 M$ con lo stesso conto). Fuori dalla Cina, senza emulatore né FPGA nominati,
-restano 4 aziende (Fractile, Morphing Machines, Morse Micro, Western Digital); sulla riga del piano (startup
+restano 3 aziende (Fractile, Morphing Machines, Morse Micro); sulla riga del piano (startup
 RISC-V o IA, senza emulatori comprati) da 1 a 4, con Tachyum. Non è un motivo per fermare il prodotto:
 è un motivo per arrivare al gruppo C: per banchi UVM come quello di OpenTitan la strada principale della fase 5
 (Verilator) non basta, e serve il Piano B già scritto.
@@ -439,6 +444,9 @@ Verilator erano esempi di una libreria, che per la regola di §2 non contano): i
 quelli dopo lo spostamento. La conclusione regge (il mercato dei soli test Verilator che si vede oggi è piccolo; l'incasso è un ordine di grandezza e un massimo del numero di aziende non lo abbiamo); dettagli, numeri nuovi (fuori dalla Cina, 36 aziende
 C1 non nominano né un emulatore né prototipi FPGA: è un massimo di quelle che non ne usano uno, per esempio Arm usa
 Palladium) e revisioni in `ricontrollo/RICONTROLLO.md`.
+Una seconda passata lo stesso giorno (chiesta da Mirco, `ricontrollo/RICONTROLLO.md` §3-bis) ha riletto le prove di
+emulatore e FPGA di B, cercato un emulatore per le aziende di A, ricercato il campione di D1 e riletto 8 delle 36 C1:
+Western Digital passa da A a B (R4); A+B resta 18, quindi incasso e soglie non cambiano.
 
 ## 11. Tempo contro la stima
 

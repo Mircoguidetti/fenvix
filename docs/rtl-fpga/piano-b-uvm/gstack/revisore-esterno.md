@@ -200,3 +200,41 @@ nulla (lo script non cancella, si riscarica in 16 s), e l'uso scritto è una car
 
 gstack (`22-review-giro13.md`): **PULITO** 0/0/0/0 (skill INCOMPLETE come ai giri 8-12: niente strumento Agent
 nell'istanza, i 10 specialisti applicati uno per uno). R1 del giro 12 chiuso (`.git` vuoto dentro un repo padre → 2).
+
+## Seconda passata e citazioni ISA, giro 1 (19/12/2026, commit a096980 e 8db6bf8)
+
+Revisore esterno: **PULITO** (0/0/2/6). gstack `plan-ceo-review` (`23-plan-ceo-review-seconda-passata.md`): **PULITO**
+0/0/4/1. gstack `review` full (`24-review-seconda-passata.md`): **PULITO** 0/0/1/3. Conti rifatti da tutti e tre: uguali
+byte per byte; R4 e R5 confermate sulle pagine. Rilievi comuni, corretti nel commit f70c6dd:
+- durata dei giri "6-15 minuti" falsa per il piano (veri 6-43, mediana 14) e "6-11" per il ricontrollo (veri 6-12);
+- compilazione di Verilator "circa 30 minuti": era circa 5 (date dei file con `stat`), ora con l'ordine dei primi minuti;
+- fine del passo 2: ultimo commit `e4016c2` alle 12:49, non `9261a5e`;
+- R4 non applicata in MERCATO r. 344 ("7 in A e 11 in B") e §10-bis; RICONTROLLO "In breve", §1, §4, §5, §6, §8 non
+  aggiornati;
+- ricerche della seconda passata non salvate (ora in `campione-d1.csv` e `ricerche-seconda-passata.md`);
+- "ISA v2" rimasto a CONTROLLO r. 210 (andava a capo);
+- annuncio di Western Digital "senza data": scritto prima del 21/02/2025 (elenca SanDisk; 10-K FY2025, RIPORTATO).
+Scritti con il motivo, non corretti qui: la prova di Tenstorrent del 17/12 resta nel file del 17/12, che non è di questo
+lavoro (R5, nessun effetto); citazioni vecchie fuori dall'elenco di Mirco (`capacita/calcoli/dati.txt` r. 10-13 su ISA
+r. 34-37 della v1; ISA.md §9 su PIANO-v4 r. 396; righe di PIANO-v4 citate da CONTROLLO, che dichiara il commit `924dc4a`
+come base delle sue righe): segnalate a Mirco.
+
+## Seconda passata, giro 2 (19/12/2026, commit 21d2e8d)
+
+Revisore esterno: **PULITO** (0/0/1/4). gstack `review` full (`25-review-seconda-passata-giro2.md`): **PULITO** 0/0/1/4
+(INCOMPLETE come prima: niente strumento Agent nell'istanza). Rilievi del giro 1 chiusi. Corretti:
+- STIMA.md "Tempo reale" diceva ancora 6-15 minuti e `9261a5e` (ora 6-12 / 6-43, `e4016c2`);
+- il ";" messo nella nota di Western Digital spezzava la riga del CSV e tagliava la data in `prove.csv` (ora ",";
+  `prove.csv` rifatto: le 6 righe hanno la data intera, gruppi uguali);
+- ricerche del gruppo D: 15 su 13 aziende, 9 "extended" (TEMPO diceva 13, RICONTROLLO 11 extended);
+- "92 s" senza fonte tolto da TEMPO; prova UVM rifatta da 4 revisori esterni e una gstack (TEMPO e RICONTROLLO §2);
+- Fractile: 1 ricerca e 2 annunci; orari di TEMPO con l'etichetta giusta (chat, STIMA, `stat`); richiesta alle 14:39:48.
+Scritto con il motivo: Neuchips e Flex Logix restano in D1 (base del conto del §4; spostarle rafforza la conclusione,
+soglie 27 e 69, conto in RICONTROLLO §3-bis).
+
+## Seconda passata, giro 3 (19/12/2026, commit 1858dbd)
+
+Revisore esterno: **PULITO** (0/0/0/3). gstack `review` full (`26-review-seconda-passata-giro3.md`): **PULITO** 0/0/0/1.
+Rilievi del giro 2 chiusi. Corretti: STIMA "6-12" per i giri 1-5 (sono 6-11; 6-12 su tutti i 10); riga di Nordic nel
+CSV con un ";" nella citazione (preesistente, nessun effetto sui conti); conto con anche Flex Logix in C1 (C1 84, D1 97,
+soglie 28 e 70); "le revisioni gstack del giro 1" → la sola `02-review`. Riletti nell'ultimo giro, insieme a §3-ter.

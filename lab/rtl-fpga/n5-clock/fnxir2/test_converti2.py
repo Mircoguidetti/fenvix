@@ -94,6 +94,10 @@ CASI = {
         "reg [1:0] k = 2'd0; reg [3:0] m = 4'd0; reg [7:0] s; function bit g(input b); k = k + 2'd1; g = b; "
         "endfunction always @(posedge clk) m[k] <= g(a); always @(posedge clk2) s <= {4'd0, m}; assign y = s;",
         ["clk=2", "clk2=6@1"], "una variabile non sua"),
+    # giro 7: `<=` e poi `=` sulla stessa variabile nello stesso blocco con fronte (circt-verilog perde il `<=`)
+    "<= e = sulla stessa variabile, due clock": (
+        "reg [7:0] r, z; always @(posedge clk2) begin r <= x; r = r + 8'd1; end always @(posedge clk) z <= z + r; "
+        "assign y = z;", ["clk=2", "clk2=6@1"], "anche con `=`"),
     "k++ su un registro di 2 bit, accettato": ("reg [1:0] k = 2'b0; reg [7:0] r; always @(posedge clk) begin k++; "
                                                 "r <= x ^ {6'b0, k}; end assign y = r;", ["clk=2"], None),
     "65535 tick attivi, al limite": ("reg [7:0] r, s; always @(posedge clk) r <= x; always @(posedge clk2) s <= r; "

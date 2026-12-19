@@ -421,6 +421,15 @@ def bloccanti_letti_da_altri_blocchi(sempre, per_indirizzo, albero=None):
                 if y.get("type") in ("VARREF", "VARXREF") and y.get("access") in ("WR", "RW") \
                         and id(y) not in nonbloccanti and y.get("varp") not in locali:
                     scritte[y.get("varp")] = parte
+        # una variabile scritta con `<=` e anche con `=` (o `++`, `+=`, argomento output) nello stesso blocco con
+        # fronte: circt-verilog 1.165 perde il `<=`, Verilator e lo standard (IEEE 1800 §4.9.4) lo tengono
+        # (revisore esterno del codice N5, giro 7: `r <= {r[0], a}; r = r + 1;` 7.510 differenze su 10.000 cicli)
+        con_dly = {y.get("varp") for parte in regione for x in _nodi(parte) if x.get("type") == "ASSIGNDLY"
+                   for y in _bersagli(x.get("lhsp", []))}
+        for v in sorted(con_dly & set(scritte), key=str):
+            var = per_indirizzo.get(v, {})
+            trovate.add(f"variabile {var.get('origName', var.get('name', '?'))} scritta con `<=` e anche con `=` "
+                        f"nello stesso blocco con fronte ({b.get('loc', '?')}): circt-verilog perde il `<=` (Q5)")
         for v in scritte:
             var = per_indirizzo.get(v, {})
             nome = var.get("origName", var.get("name", "?"))

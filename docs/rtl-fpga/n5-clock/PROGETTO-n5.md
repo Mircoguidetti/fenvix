@@ -363,3 +363,7 @@ corse per giro, RIPORTATO dai revisori).
 - Giro 6 dei revisori del codice (correzioni dopo il sì di Mirco del 19/12, "Sì, correggo e settimo giro"): in Q5
   gli assegnamenti usati come espressione si fermano in tutto il design (non solo nei blocchi con fronte) e si ferma
   ogni funzione o task che scrive una variabile non sua.
+- Giro 7 dei revisori del codice (dopo il sì di Mirco del 19/12, con la prova a caso prima del giro 8): in Q5 si
+  ferma una variabile scritta con `<=` e anche con `=` nello stesso blocco con fronte; prova a caso
+  `lab/rtl-fpga/n5-clock/fuzz/fuzz_n5.py` (migliaia di moduli con i costrutti dei giri 5-7, due clock, reset alto e
+  basso, contro Verilator nei modi v2 e v0): ogni differenza silenziosa diventa una fermata.

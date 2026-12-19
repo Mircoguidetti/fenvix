@@ -1,0 +1,59 @@
+Prova a caso N5 (fuzz_n5.py), 19/12/2026. Verilator così com'è; confronto ciclo per ciclo nei modi v2 e v0, 200 tick attivi per modo, seme del banco 1.
+Comando: python3 -I fuzz_n5.py 2000 SEME 4 DIR   (FNX_CONVERTI=... per un altro converti.py)
+
+== seme 1, convertitore di oggi
+2000 casi su 2000 (seme 1): accettato_uguale 267, fermato 1733
+costrutto | accettato_uguale | fermato
+++/-- su una variabile di 2 o 4 bit | 22 | 312
+++/-- su una variabile di 1 bit | 0 | 273
++=, -=, ^= | 40 | 625
+x = x + 1 (con =) | 166 | 1433
+variabile temporanea t = ... letta dopo | 135 | 1208
+assegnamento usato come espressione | 0 | 440
+<= e poi = sulla stessa variabile | 0 | 459
+funzione che scrive kg (chiamata) | 0 | 424
+always @* | 131 | 870
+discesa (negedge clk) | 83 | 686
+reset attivo alto (posedge rst) | 46 | 931
+reset attivo basso (negedge rst_n) | 31 | 905
+due clock usati | 77 | 1031
+if dentro il blocco | 185 | 1396
+
+== seme 1, converti.py del commit 9c59ec4f (prima della correzione del giro 7), stessi casi
+2000 casi su 2000 (seme 1, da 0, 200 tick attivi per modo): accettato_DIVERSO 43, accettato_uguale 268, fermato 1689
+costrutto | accettato_DIVERSO | accettato_uguale | fermato
+++/-- su una variabile di 2 o 4 bit | 2 | 22 | 310
+++/-- su una variabile di 1 bit | 0 | 0 | 273
++=, -=, ^= | 3 | 40 | 622
+x = x + 1 (con =) | 43 | 167 | 1389
+variabile temporanea t = ... letta dopo | 28 | 135 | 1180
+assegnamento usato come espressione | 0 | 0 | 440
+<= e poi = sulla stessa variabile | 43 | 1 | 415
+funzione che scrive kg (chiamata) | 0 | 0 | 424
+always @* | 24 | 132 | 845
+discesa (negedge clk) | 20 | 83 | 666
+reset attivo alto (posedge rst) | 5 | 46 | 926
+reset attivo basso (negedge rst_n) | 5 | 31 | 900
+due clock usati | 16 | 77 | 1015
+if dentro il blocco | 39 | 185 | 1357
+casi DIVERSI con 9c59ec4f fermati dal convertitore di oggi: 43 su 43, tutti con "circt-verilog perde il `<=`" (<= e = sulla stessa variabile)
+
+== seme 2, convertitore di oggi
+2000 casi su 2000 (seme 2, da 0, 200 tick attivi per modo): accettato_uguale 266, fermato 1734
+costrutto | accettato_uguale | fermato
+++/-- su una variabile di 2 o 4 bit | 26 | 344
+++/-- su una variabile di 1 bit | 0 | 293
++=, -=, ^= | 46 | 651
+x = x + 1 (con =) | 163 | 1390
+variabile temporanea t = ... letta dopo | 143 | 1188
+assegnamento usato come espressione | 0 | 435
+<= e poi = sulla stessa variabile | 0 | 488
+funzione che scrive kg (chiamata) | 0 | 368
+always @* | 114 | 862
+discesa (negedge clk) | 94 | 734
+reset attivo alto (posedge rst) | 32 | 917
+reset attivo basso (negedge rst_n) | 36 | 907
+due clock usati | 88 | 973
+if dentro il blocco | 180 | 1344
+
+Totale convertitore di oggi: 4000 casi, 533 accettati e uguali a Verilator nei modi v2 e v0, 3467 fermati, 0 accettati DIVERSI, 0 errori.

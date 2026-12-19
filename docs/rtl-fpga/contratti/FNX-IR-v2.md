@@ -95,7 +95,8 @@ blocchi che circt-verilog lascia come processo (`llhd.process`, per esempio regi
 asincrono). Dal convertitore v0 (Q5, valgono anche per la v1 a più clock): `++` o `--` su un valore di 1 bit
 (circt-verilog 1.165 toglie la scrittura); un assegnamento usato come espressione in qualsiasi parte del design
 (`a ^ (k += 1)`, `k++` dentro un'espressione, anche in `always @*` e nelle funzioni); una funzione o task che scrive
-una variabile non sua (del modulo o con un nome gerarchico).
+una variabile non sua (del modulo o con un nome gerarchico); una variabile scritta con `<=` e anche con `=` (o
+`++`, `+=`) nello stesso blocco con fronte (circt-verilog 1.165 perde il `<=`).
 
 Limite non fermato (revisore esterno del codice, giro 5; c'era già nella v0): un registro senza valore iniziale, con
 reset asincrono, che dopo il reset tiene sempre lo stesso valore (`if (r) q <= 110; else q <= q;`) circt-verilog lo

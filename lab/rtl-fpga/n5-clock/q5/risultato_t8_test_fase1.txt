@@ -342,3 +342,50 @@ V_ACCENTI        k=8: 500 cicli uguali, km1 8, squilibrio 0.778, giri 3, valori 
 28 casi x 3 valori di k: tutti uguali all'interprete
 uscita 0
 72a19ad213ebf11c2f5f1dc89de0a24598c0d59440350ece59e41b719d49cbeb  pico_giro7.fnx (uguale a pico_prima.fnx)
+
+##### DOPO la correzione del giro 7 dei revisori del codice (<= e = sulla stessa variabile)
+=== test_lettore
+ok       id_con_cifra_non_ascii: riga 9: 'next %1 %٠': atteso %ID, trovato %٠
+ok       riga_sconosciuta: riga 12: 'boh': riga non riconosciuta
+24 su 24 casi con l'esito atteso
+uscita 0
+=== test_errori
+ok       mlir_scrittori_fuori_da_firrtl: memoria mm: più porte che scrivono fuori dalla strada firrtl: il controllo dei clock nel modulo non si può fare (S8i-bis)
+ok       simbolo_interno_usato_fuori_da_hierpath: simboli interni o percorsi ancora usati dopo la pulizia: ['sym'] (S8l)
+77 su 77 casi con l'esito atteso
+uscita 0
+=== test_memorie
+V_LOCALI  tabella : 3000 cicli uguali, 3 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 71996, X 4, avvisi [], operazioni: add const xor
+V_ACCENTI generato: 3000 cicli uguali, 0 registri, 2 memorie confrontate al 100%, bit-ciclo stretti 191648, X 352, avvisi [], operazioni: const memr sub xor
+V_ACCENTI tabella : 3000 cicli uguali, 0 registri, 2 memorie confrontate al 100%, bit-ciclo stretti 191648, X 352, avvisi [], operazioni: const memr sub xor
+uscita 0
+=== test_operazioni
+larghezza  65, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza 128, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza 128, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+uscita 0
+=== test_banco
+ok       F_RW2 uscita rdata_0 più stretta di 1 bit: porte diverse fra Verilator e FNX-IR (H5): solo in Verilator [('OUT', 'rdata_0', 8)], solo in FNX-IR [('OUT', 
+ok       F_RW2 uscita rdata_0 mancante: porte diverse fra Verilator e FNX-IR (H5): solo in Verilator [('OUT', 'rdata_0', 8)], solo in FNX-IR []
+16 guasti visti su 16
+uscita 0
+=== test_istanze
+caso a mano: mappa come attesa, .fnx uguale con e senza mappa
+caso con memoria: memorie e porte senza valore come attese, .fnx uguale
+test_istanze: tutto passato
+uscita 0
+=== test_albero_c0
+guasto preso: figli del mux scambiati: confronto.Differenza: ciclo 0: uscita o2 diversa su bit stretti: interprete 0x52, verilator 0x53 (x-assign 1: 0x53)
+guasto preso: cache dei bit unica per tutti gli indici: confronto.Differenza: ciclo 0: uscita o5 diversa su bit stretti: interprete 0x50, verilator 0x4f (x-assign 1: 0x4f)
+guasti presi: 3 su 3
+uscita 0
+=== test_misura
+ok       uso_senza_valore: uscita 1 
+ok       sigterm_chiude_il_gruppo: uscita 0 
+5 su 5 casi con l'esito atteso
+uscita 0
+=== test_divisore (venv)
+V_ACCENTI        k=8: 500 cicli uguali, km1 8, squilibrio 0.778, giri 3, valori scambiati per ciclo 8
+28 casi x 3 valori di k: tutti uguali all'interprete
+uscita 0
+72a19ad213ebf11c2f5f1dc89de0a24598c0d59440350ece59e41b719d49cbeb  pico_giro8.fnx (uguale a pico_prima.fnx)
