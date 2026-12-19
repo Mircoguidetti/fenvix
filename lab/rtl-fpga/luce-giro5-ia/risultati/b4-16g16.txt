@@ -1,4 +1,4 @@
-# 16 tile: 5 corse alternate, taskset -c 2; 2000 cicli per tutti; lotti con 16 corsie, B=8 e B=4. MISURATO 19/12/2026.
+# 16 tile: 5 corse alternate, taskset -c 2; 2000 cicli per tutti; lotti con 16 corsie, B=8 e B=4. MISURATO 19/12/2026. Solo 4 corse: la quinta fermata dal tempo massimo del comando (590 s); durante queste corse girava l'interprete su un altro core.
 corsa 1 verilator 549 lotti_b8 466 rapporto_b8 0.849 lotti_b4 464 rapporto_b4 0.845
 corsa 2 verilator 574 lotti_b8 421 rapporto_b8 0.733 lotti_b4 459 rapporto_b4 0.800
 corsa 3 verilator 599 lotti_b8 516 rapporto_b8 0.861 lotti_b4 448 rapporto_b4 0.748
