@@ -355,3 +355,8 @@ corse per giro, RIPORTATO dai revisori).
   attivo alto a 1 dalla dichiarazione si ferma solo se vale ancora 1 al primo campionamento senza un cambio visto
   (prima si fermava anche quando tornava a 0 in tempo, con il modello giusto); il controllo del registro scritto da
   più blocchi usa insiemi (prima il tempo cresceva col quadrato dei registri).
+- Giro 5 dei revisori del codice (correzioni dopo il sì di Mirco del 19/12, "Sì, correggo e sesto giro"): in Q5 si
+  ferma ogni `++`/`--` che scrive 1 bit (circt-verilog 1.165 toglie la scrittura; riconosciuto dall'albero di
+  Verilator dopo V3LinkJump) e ogni assegnamento usato come espressione in un blocco con fronte; i limiti di tick
+  attivi e periodo comune sono scritti come fermate di `abbassa.py`; il registro tolto da circt-verilog (senza valore
+  iniziale, costante dopo il reset) è scritto come limite nel contratto.
