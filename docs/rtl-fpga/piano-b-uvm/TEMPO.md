@@ -36,11 +36,11 @@ Intervallo reale del passo 1: prima stesura 08:00, giri di revisione 1-10 fino a
 
 | # | Lavoro | Stima | Fatto la prima volta | Era troppo in fretta? | Seconda passata (19/12 pomeriggio) |
 |---|---|---|---|---|---|
-| 1a | Rifare i conti di MERCATO §9 | 0,3 h | 11 comandi su 15, uscite uguali byte per byte | **Sì**: saltate le 2 ricerche GitHub (circa 45 min di rete) e la prova slang (pyslang non installato) | slang rifatto con un venv nuovo: uguale; ricerche GitHub: §3-ter di RICONTROLLO |
+| 1a | Rifare i conti di MERCATO §9 | 0,3 h | 11 comandi su 15, uscite uguali byte per byte | **Sì**: saltate le 2 ricerche GitHub (stimati circa 45 min di rete per le 420 del primo comando; misurati poi 48, e 68 per tutte e 594) e la prova slang (pyslang non installato) | slang rifatto con un venv nuovo: uguale; 594 ricerche GitHub rifatte (14:42-15:50, 68 minuti, MISURATO con `stat`): stessi esiti, ricerca per ricerca (§3-ter di RICONTROLLO) |
 | 1b | Terzo modo per i gruppi | 1,5-2 h | `terzo_modo.py` (123 righe) dai file grezzi; la revisione ha provato che coglie un errore che i due modi vecchi non vedono | No (limite scritto: l'abbinamento dei nomi è lo stesso) | rifatto dopo R4: uguale a Python e awk |
 | 1c | Fonti a campione (A, B, C1) | 2-3 h | 15 file GitHub e la pagina degli sponsor riletti; 12 C1 a caso | **Sì**: le prove di emulatore e FPGA che separano A da B non rilette; 2 annunci del 17/12 non riletti | 11 su 11 prove di B confermate; cercato un emulatore per le 4 di A fuori dalla Cina: Western Digital ne ha uno (R4); annuncio Tenstorrent del 17/12 senza Verilator (R5, nessun effetto); annuncio Fractile confermato; 8 C1 "senza emulatore" rilette: 8 su 8 giuste |
 | 1d | Gruppo D, campione | 2-3 h | 11 aziende cercate con 16 ricerche, 3 "non cercate per tempo" | **Sì** | cercate le 3 mancanti e ricercate le 10 senza dati (15 ricerche in più su 13 aziende): dati solo per Flex Logix (annuncio del 2022, UVM e Questa); nessuna con Verilator |
-| 1e | Prova UVM da zero | 1,5-2,5 h | Verilator ricompilato (circa 5 minuti, non 30), prova rifatta, stessi errori; l'hanno rifatta anche 4 revisori esterni e una revisione gstack | No: era la stima a essere alta | non serve (l'hanno rifatta 6 volte i revisori del piano) |
+| 1e | Prova UVM da zero | 1,5-2,5 h | Verilator ricompilato (circa 5 minuti, non 30), prova rifatta, stessi errori; l'hanno rifatta anche 4 revisori esterni (le revisioni gstack dei giri 1-2 e i revisori esterni dei giri 4 e 7 hanno confrontato log e riassunti) | No: era la stima a essere alta | non serve (l'hanno rifatta 6 volte i revisori del piano) |
 | 1f | Costo in un terzo modo | 1-1,5 h | 7 numeri scritti da zero, uguali | No | — |
 | 1g | Rapporto | 1 h | RICONTROLLO.md | No | sezioni 3-bis e 3-ter aggiunte |
 | 1h | gstack + revisore esterno, 2-4 giri | 2-4 h | 10 giri, 6-12 minuti l'uno | No: i giri sono veloci perché i revisori girano in parallelo | nuovo giro su questa passata |
@@ -61,7 +61,8 @@ più la risposta a Mirco alle circa 12:55: circa 3,5 h (MISURATO, commit `2dbad8
 ## Quanto è durata la seconda passata
 
 Dalle 14:39:48 UTC (richiesta di Mirco) alla fine (orario nel risultato finale, MISURATO con `date -u`). Le ricerche su
-GitHub sono la parte più lunga: 594 ricerche a 10 al minuto, più le attese quando GitHub rallenta.
+GitHub sono la parte più lunga: 594 ricerche in 68 minuti (14:42-15:50, date dei file di uscita), a 10 al minuto più
+le attese quando GitHub rallenta.
 
 ## Cosa cambia per la prossima stima
 

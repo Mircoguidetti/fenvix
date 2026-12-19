@@ -27,6 +27,8 @@ COSTRUTTI = {
     "reset attivo basso (negedge rst_n)": r"negedge rst_n",
     "due clock usati": None,
     "if dentro il blocco": r"if \(\w+.* != 0\)",
+    "registro senza valore iniziale": r"reg \[\d+:0\] r\d+;",
+    "registro che tiene se stesso (r <= r)": r"\b(r\d+) <= \1;",
 }
 
 

@@ -1,0 +1,15 @@
+righe lette: vecchie 174, nuove 174; chiavi doppie: vecchie 0, nuove 0
+chiavi vecchie 174, nuove 174, in comune 174; solo vecchie 0, solo nuove 0
+fallite nella vecchia:
+  0
+fallite nella nuova:
+  0
+fallite in una sola delle due:
+  0
+da 0 a >0: 0
+da >0 a 0: 0
+con risultati in tutte e due, repo dei primi 10 cambiati: 0
+stessi repo ma file dei primi 10 cambiati: 0
+con risultati in tutte e due, totale cambiato: 2
+   Western Digital;chipsalliance;cocotb 315 -> 307
+   Beijing Institute of Open Source Chip;OpenXiangShan;verilator 411 -> 416

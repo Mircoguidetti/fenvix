@@ -109,6 +109,15 @@ CASI = {
     "periodo comune oltre il limite": ("reg [7:0] r, s; always @(posedge clk) r <= x; "
                                        "always @(posedge clk2) s <= r; assign y = s;",
                                        ["clk=4096", "clk2=4098"], "troppo grande"),
+    # revisione gstack del codice, giro 8: registro con reset asincrono, senza valore iniziale, che tiene se stesso
+    # (circt-verilog lo sostituisce con la costante di reset, Verilator dà X prima del primo reset)
+    "registro senza valore iniziale che tiene se stesso, reset asincrono, due clock": (
+        "reg [3:0] r; reg [7:0] z = 8'd0; always @(negedge clk2 or negedge rst_n) if (!rst_n) r <= 4'd13; "
+        "else r <= r; always @(posedge clk) z <= x ^ {4'b0, r}; assign y = z;", ["clk=2", "clk2=6@1"],
+        "senza valore iniziale tolto"),
+    "lo stesso registro con valore iniziale, accettato": (
+        "reg [3:0] r = 4'd7; reg [7:0] z = 8'd0; always @(negedge clk2 or negedge rst_n) if (!rst_n) r <= 4'd13; "
+        "else r <= r; always @(posedge clk) z <= x ^ {4'b0, r}; assign y = z;", ["clk=2", "clk2=6@1"], None),
 }
 
 # strada FIRRTL: clock scelto con un mux (seq.clock_mux)

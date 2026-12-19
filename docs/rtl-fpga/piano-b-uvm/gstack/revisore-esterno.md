@@ -238,3 +238,124 @@ Revisore esterno: **PULITO** (0/0/0/3). gstack `review` full (`26-review-seconda
 Rilievi del giro 2 chiusi. Corretti: STIMA "6-12" per i giri 1-5 (sono 6-11; 6-12 su tutti i 10); riga di Nordic nel
 CSV con un ";" nella citazione (preesistente, nessun effetto sui conti); conto con anche Flex Logix in C1 (C1 84, D1 97,
 soglie 28 e 70); "le revisioni gstack del giro 1" → la sola `02-review`. Riletti nell'ultimo giro, insieme a §3-ter.
+
+## Seconda passata: ricerche GitHub (19/12/2026)
+
+594 ricerche rifatte (14:42-15:50 UTC), confrontate con quelle del 18/12 da `ricontrollo/confronta_github.py` e da una
+riga awk: nessuna differenza fra "zero" e "non zero", stessi repo fra i primi 10 file. Lo rilegge il giro 4 insieme ai
+bassi del giro 3.
+
+## Seconda passata, giro 4 (19/12/2026, `git diff 1858dbd 2005cf6`)
+
+Revisore esterno: **PULITO** (0/0/0/1). gstack `review` full (`27-review-seconda-passata-giro4.md`): **PULITO** 0/0/0/3
+(INCOMPLETE: niente strumento Agent nell'istanza). Tutti e due hanno rifatto il confronto GitHub in un secondo modo
+proprio (594 ricerche, 0 passaggi fra zero e non zero, stessi repo), le soglie con Neuchips e Flex Logix (27/69, 28/70)
+e gli orari (14:42:22-15:50:00 con `stat`). Corretti:
+- le ricerche del 19/12 e il secondo modo non erano nel repo: ora `ricontrollo/github-codice-19-12.csv`,
+  `github-codice-2-19-12.csv`, `confronta_github.awk` e le sue uscite `_awk`;
+- "cambiano solo i totali": in 2 ricerche cambia anche un file fra i primi 10, nello stesso repo (detto in §3-ter);
+- `confronta_github.py` nascondeva chiavi doppie e ricerche fallite nel file vecchio: ora le conta (provato con file
+  finti: doppia e "-1 → 5" segnalate; sui dati veri 0);
+- "circa 45 min di rete" (TEMPO 1a, RICONTROLLO §1): ora "stimate 45, misurate 68";
+- dubbio del revisore esterno su chi ha rifatto la prova UVM nel giro 1: in questo giro scritto "l'ha rifatta
+  `01-plan-ceo-review` (r. 153)", che era sbagliato; corretto nel giro 5 (vedi sotto).
+
+## Seconda passata, giro 5 (19/12/2026, `git diff 2005cf6 68b036a`)
+
+Revisore esterno: **PULITO** (0/0/2/1). gstack `review` full (`28-review-seconda-passata-giro5.md`): **PULITO** 0/0/1/1
+(INCOMPLETE come prima). Corretti:
+- la prova UVM del giro 1 non l'ha rifatta nessuna revisione gstack: `01-plan-ceo-review` r. 20 e 33 dice "ho
+  confrontato i log", `02-review` r. 62-63 i riassunti; l'hanno rifatta i revisori esterni dei giri 1-3 e 8
+  (RICONTROLLO §2 e §8, TEMPO 1e corretti; lo dicevano sbagliato anche il giro 2, "4 revisori esterni e una gstack",
+  e il giro 4 qui sopra);
+- "stimate 45, misurate 68" confrontava 1 comando con 2: i 45 minuti di MERCATO r. 409 sono per le 420 ricerche del
+  primo comando, misurate 48 (47 min 50 s); 68 per tutte e 594 (RICONTROLLO §1, TEMPO 1a);
+- il secondo modo non guardava i repo e i numeri "7 totali" e "2 file" non uscivano da un programma: ora
+  `confronta_github.py` e `confronta_github.awk` contano tutti e due totali cambiati (5 + 2), repo cambiati (0) e file
+  cambiati nello stesso repo (2), con gli stessi numeri; provati su file finti (repo cambiato, solo ordine diverso).
+
+## Seconda passata, giro 6 (19/12/2026, `git diff 68b036a dc030ff`)
+
+Revisore esterno: **PULITO** (0/0/0/3). gstack `review` full (`29-review-seconda-passata-giro6.md`): **PULITO** 0/0/0/2
+(INCOMPLETE come prima). Tutti e due hanno rifatto le 4 uscite (uguali), un terzo modo proprio (stessi numeri) e 12-13
+casi su file finti. Corretti: "totale cambiato" e "fallite nella nuova" avevano definizioni diverse nel .py e nell'awk
+(uguali solo sui dati veri): ora le stesse, uscite rifatte; docstring del .py; registro qui sopra (giri 2 e 4);
+RICONTROLLO §8: chi ha rifatto, chi ha confrontato e chi non ha guardato la prova UVM.
+
+## Seconda passata, giro 7 (19/12/2026, `git diff dc030ff 8c52fb6`)
+
+Revisore esterno: **PULITO** (0/0/0/2). gstack `review` full (`30-review-seconda-passata-giro7.md`): **PULITO** 0/0/0/3
+(INCOMPLETE come prima). Uscite vere uguali, numeri di §3-ter e §8 veri. I bassi erano tutti su file finti: l'awk
+contava due volte una chiave doppia nel file vecchio, sbagliava con un file vecchio vuoto e univa in "stato cambiato"
+tre voci del .py. (Qui era scritto anche "confrontava il totale come testo": non era vero, lo hanno provato i due revisori
+del giro 8: awk confronta come numeri due campi che sembrano numeri.) Corretto: awk riscritto con le stesse voci e le stesse definizioni
+del .py; nuova prova `ricontrollo/prova_confronta_github.py`, 400 coppie di file finti a caso, 0 diversi; RICONTROLLO
+§8 "non la nominano" (non preciso, corretto nel giro 8); TEMPO 1e con i giri 1-2 e i revisori esterni 4 e 7.
+
+## Seconda passata, giro 8 (19/12/2026, `git diff 8c52fb6 404ab2a`)
+
+Revisore esterno: **PULITO** (0/0/0/3). gstack `review` full (`31-review-seconda-passata-giro8.md`): **PULITO** 0/0/0/5
+(INCOMPLETE come prima). Uscite vere e prova rifatte uguali; altri casi a caso: 0 diversi (il 31 ne conta 10.300, ma "nawk" qui è un
+collegamento a mawk: sono fra 5.300 e 5.800 casi diversi, secondo il seme dei 500, che il 31 non scrive, con un awk
+solo).
+Bassi, tutti fuori dai dati veri o nel testo. Corretti: lo stesso file passato due volte (l'awk lo leggeva come un file
+solo); l'awk ora stampa anche le chiavi (vecchie, nuove, in comune) e la prova le confronta; la prova usa org e parola a
+caso, totali "00", "03", "+3" e lo stesso file due volte (il mutante "chiave = solo azienda" ora dà 320 diversi su 400);
+RICONTROLLO §8: gli altri giri non l'hanno né rifatta né confrontata; "6-11 minuti" detto per i giri 1-5; la riga del
+giro 7 qui sopra. Scritti come limiti in testa all'awk, non gestiti: CRLF, virgolette, colonne in altro ordine, nomi di
+file con spazi, totali oltre 2^53 (nei 4 CSV veri non ci sono: sempre 5 campi, 0 virgolette, 0 \r). Il mutante
+"`x != y`" non è un errore: con campi letti dal file awk confronta già come numeri, quindi è uguale al programma.
+
+## Seconda passata, giro 9 (19/12/2026, `git diff 404ab2a e62fd4b`)
+
+Revisore esterno: **PULITO** (0/0/0/1). gstack `review` full (`32-review-seconda-passata-giro9.md`): **PULITO** 0/0/0/1
+(INCOMPLETE come prima). Uscite e prova rifatte uguali; altri casi a caso, 0 diversi (il 32 ne conta 9.000, ma sono 4.500
+casi rifatti due volte con lo stesso awk: "nawk" qui è mawk, e gawk e busybox non ci sono). Unico basso, uguale nei due: l'elenco dei limiti in testa all'awk non bastava (righe vuote, nomi che non sono
+org/repo:percorso, virgolette che `github_codice.py` scriverebbe con un ";" in un percorso, " (fork)"). Corretto
+l'elenco, e il .py e RICONTROLLO lo richiamano senza dire "file come li scrive github_codice.py". Nessun numero cambia.
+
+## Seconda passata, giro 10 (19/12/2026, `git diff e62fd4b 8a8095c`)
+
+Revisore esterno: 0/0/1/1, che per la regola è **PULITO** (0 critici e 0 alti; il revisore ha scritto "NON PULITO"
+per il medio). gstack `review` full (`33-review-seconda-passata-giro10.md`): **PULITO** 0/0/0/2 (INCOMPLETE come prima).
+Corretti:
+- medio: i registri dei giri 8 e 9 contavano due volte gli stessi casi e un secondo awk che non c'è (`readlink -f
+  /usr/bin/nawk` → `/usr/bin/mawk`); scritto qui sopra;
+- bassi: l'elenco dei limiti continuava a non bastare (righe con meno di 5 campi, BOM, "1_000", cifre non ASCII, la
+  spiegazione delle virgolette). Invece di allungarlo, ora tutti e due i programmi controllano il formato e si fermano
+  con codice 2 se un file non lo rispetta; la prova mette anche righe fuori formato e BOM (51 casi su 400: si fermano
+  tutti e due) e 15 casi fuori formato provati uno per uno (comandi non salvati; 13 sono nella lista `fuori` della
+  prova di quel commit, gli altri 2 erano il BOM e un campo file che comincia con " | "); sui 4 CSV veri nessuno si ferma e le uscite sono uguali.
+
+## Seconda passata, giro 11 (19/12/2026, `git diff 8a8095c aa7f80e`)
+
+Revisore esterno: **PULITO** (0/0/0/1). gstack `review` full (`34-review-seconda-passata-giro11.md`): **PULITO** 0/0/0/2
+(INCOMPLETE come prima). Uscite e prova rifatte uguali; 3.000 casi a caso in più a testa, 48 casi fuori formato a mano:
+stessi file accettati e rifiutati, stessi numeri. Bassi, solo su file finti: il .py usciva con codice 1 (non 2) su byte
+non UTF-8 o campi oltre 131.072 caratteri, mentre l'awk dava numeri (e su file UTF-16 con BOM, dove l'awk si fermava
+con 2); la prova non teneva il divieto di
+virgolette (i mutanti senza quel controllo passavano). Corretto: il formato chiede solo caratteri ASCII stampabili e
+tutti e due lo controllano; il .py legge le righe da sé (niente limite di 131.072); la prova ha 5 righe fuori formato
+in più (virgolette nella chiave, Latin-1, é, tab; la riga "Latin-1" in
+realtà era scritta in UTF-8: corretto nel giro 12): ora 54 casi su 400 fermati da tutti e due, 0 diversi, e i due mutanti
+senza il controllo delle virgolette danno 3 diversi. Nota "5.800 casi" corretta in "fra 5.300 e 5.800".
+
+## Seconda passata, giro 12 (19/12/2026, `git diff aa7f80e f58bf28`)
+
+Revisore esterno: **PULITO** (0/0/0/2). gstack `review` full (`35-review-seconda-passata-giro12.md`): **PULITO** 0/0/0/1
+(INCOMPLETE come prima). Uscite e prova rifatte uguali; ogni byte da 0 a 255 in 10 punti del file, come vecchio e come
+nuovo (5.120 prove), più 3.500 e 4.500 casi a caso e 56 casi a mano: i due programmi accettano e rifiutano gli stessi
+file e danno gli stessi numeri, 0 diversi. Bassi: la riga "Latin-1" della prova era scritta in UTF-8, quindi un .py che
+torna a leggere in UTF-8 passava la prova (ora la prova scrive il byte 0xE9 vero; il "3 diversi" scritto qui prima era misurato
+su un altro mutante, vedi giro 13); il registro del giro 11 diceva "file UTF-16" in modo non preciso (corretto sopra). Nome di variabile `fuori` nel
+.py cambiato in `buone`.
+
+## Seconda passata, giro 13 (19/12/2026, `git diff f58bf28 e32a911` e `35cd43c`)
+
+Revisore esterno: **PULITO** (0/0/0/1). gstack `review` full (`36-review-seconda-passata-giro13.md`): **PULITO** 0/0/0/1
+(INCOMPLETE come prima). Uscite e prova rifatte uguali; byte 0xE9 vero nel file (`od`); registro dei giri 10 e 11
+vero. Unico basso, uguale nei due: "quel mutante dà 3 diversi" era falso. Il mutante del 35 (legge in UTF-8 con
+`newline=''`) dava 1 diverso, perché la riga con 0xE9 contava in un solo caso su 400; il 3 era di un mutante senza
+`newline=''`, preso anche dal `\r`. Corretto: la prova ha un caso fisso (caso 1) con la riga 0xE9 nel file nuovo, che
+non cambia la sequenza a caso. Misurato: programmi veri 55 fermati, 0 diversi; mutante del 35 2 diversi (casi 1 e 157);
+mutante senza `newline=''` 4 diversi (1, 157, 199, 255).

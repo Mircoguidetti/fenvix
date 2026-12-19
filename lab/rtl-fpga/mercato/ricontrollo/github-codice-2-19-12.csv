@@ -1,0 +1,175 @@
+azienda;org;parola;risultati;file
+Kandou AI;kandou-ai;verilator;0;
+Kandou AI;kandou-ai;cocotb;0;
+Kandou AI;kandou-ai;uvm_component;0;
+Ethernovia;Ethernovia;verilator;0;
+Ethernovia;Ethernovia;cocotb;0;
+Ethernovia;Ethernovia;uvm_component;0;
+AheadComputing;AheadComputing;verilator;0;
+AheadComputing;AheadComputing;cocotb;0;
+AheadComputing;AheadComputing;uvm_component;0;
+Qualinx;Qualinx;verilator;0;
+Qualinx;Qualinx;cocotb;0;
+Qualinx;Qualinx;uvm_component;0;
+Axiado;axiado;verilator;0;
+Axiado;axiado;cocotb;0;
+Axiado;axiado;uvm_component;0;
+Mueon;mueon-corp;verilator;0;
+Mueon;mueon-corp;cocotb;0;
+Mueon;mueon-corp;uvm_component;0;
+EDGX;edgx;verilator;0;
+EDGX;edgx;cocotb;0;
+EDGX;edgx;uvm_component;0;
+SiPearl;SiPearl;verilator;0;
+SiPearl;SiPearl;cocotb;0;
+SiPearl;SiPearl;uvm_component;0;
+Morse Micro;MorseMicro;verilator;0;
+Morse Micro;MorseMicro;cocotb;8;MorseMicro/sdio-host-model:README.md | MorseMicro/sdio-host-model:example/Makefile | MorseMicro/sdio-host-model:example/sdio_example.py | MorseMicro/sdio-host-model:example/tb.v | MorseMicro/sdio-host-model:sdio_host.py | MorseMicro/sdio-host-model:sdio_phy_drivers.py | MorseMicro/sdio-host-model:sdio_utils.py | MorseMicro/sdio-host-model:.gitmodules
+Morse Micro;MorseMicro;uvm_component;0;
+Morse Micro;MorseMicroLabs;verilator;0;
+Morse Micro;MorseMicroLabs;cocotb;0;
+Morse Micro;MorseMicroLabs;uvm_component;0;
+proteanTecs;proteantecs;verilator;0;
+proteanTecs;proteantecs;cocotb;0;
+proteanTecs;proteantecs;uvm_component;0;
+Realtek;Realtek-OpenSource;verilator;0;
+Realtek;Realtek-OpenSource;cocotb;0;
+Realtek;Realtek-OpenSource;uvm_component;0;
+OmniVision;OMNIVISION;verilator;0;
+OmniVision;OMNIVISION;cocotb;0;
+OmniVision;OMNIVISION;uvm_component;0;
+Novatek;Novatek-OSS;verilator;0;
+Novatek;Novatek-OSS;cocotb;0;
+Novatek;Novatek-OSS;uvm_component;0;
+STMicroelectronics;STMicroelectronics;verilator;1;STMicroelectronics/gnu-tools-for-stm32:src/newlib-cygwin/libgloss/epiphany/sbrk.c
+STMicroelectronics;STMicroelectronics;cocotb;0;
+STMicroelectronics;STMicroelectronics;uvm_component;0;
+Texas Instruments;TexasInstruments;verilator;1;TexasInstruments/simplelink-zephyr:boards/lowrisc/opentitan_earlgrey/doc/index.rst
+Texas Instruments;TexasInstruments;cocotb;0;
+Texas Instruments;TexasInstruments;uvm_component;0;
+Renesas Electronics;renesas;verilator;32;renesas/SysC_Island_MIT:utils/libsystemctlm-soc/README.md | renesas/SysC_Island_MIT:utils/libsystemctlm-soc/docs/pysimgen.txt | renesas/SysC_Island_MIT:utils/libsystemctlm-soc/tools/pysimgen/pysimgen | renesas/SysC_Island_MIT:utils/libsystemctlm-soc/tools/pysimgen/mk_generator.py | renesas/ruhmi-framework-mcu:docs/mera_api.md | renesas/ruhmi-framework-rzg:application_examples/face_detection/src/mera_runtime.h | renesas/ruhmi-framework-rzg:application_examples/image_classification/src/mera_runtime.h | renesas/SysC_Island_MIT:utils/libsystemctlm-soc/tools/pysimgen/sc_generator.py | renesas/ruhmi-framework-mcu:docs/mera_api.html | renesas/SysC_Island_MIT:utils/libsystemctlm-soc/tests/Rules.mk
+Renesas Electronics;renesas;cocotb;0;
+Renesas Electronics;renesas;uvm_component;0;
+Renesas Electronics;Renesas-Electronics-Corp;verilator;0;
+Renesas Electronics;Renesas-Electronics-Corp;cocotb;0;
+Renesas Electronics;Renesas-Electronics-Corp;uvm_component;0;
+Mobileye;mobileye;verilator;0;
+Mobileye;mobileye;cocotb;0;
+Mobileye;mobileye;uvm_component;0;
+Nordic Semiconductor;NordicSemiconductor;verilator;0;
+Nordic Semiconductor;NordicSemiconductor;cocotb;0;
+Nordic Semiconductor;NordicSemiconductor;uvm_component;0;
+Nordic Semiconductor;NordicPlayground;verilator;0;
+Nordic Semiconductor;NordicPlayground;cocotb;0;
+Nordic Semiconductor;NordicPlayground;uvm_component;0;
+Silicon Labs;SiliconLabs;verilator;0;
+Silicon Labs;SiliconLabs;cocotb;0;
+Silicon Labs;SiliconLabs;uvm_component;0;
+Synaptics;synaptics;verilator;0;
+Synaptics;synaptics;cocotb;0;
+Synaptics;synaptics;uvm_component;0;
+MaxLinear;maxlinear;verilator;0;
+MaxLinear;maxlinear;cocotb;0;
+MaxLinear;maxlinear;uvm_component;0;
+Microchip Technology;MicrochipTech;verilator;0;
+Microchip Technology;MicrochipTech;cocotb;0;
+Microchip Technology;MicrochipTech;uvm_component;0;
+Ambiq;AmbiqMicro;verilator;0;
+Ambiq;AmbiqMicro;cocotb;0;
+Ambiq;AmbiqMicro;uvm_component;0;
+Atmosic Technologies;Atmosic;verilator;0;
+Atmosic Technologies;Atmosic;cocotb;0;
+Atmosic Technologies;Atmosic;uvm_component;0;
+u-blox;u-blox;verilator;1;u-blox/u-blox-zephyr:boards/lowrisc/opentitan_earlgrey/doc/index.rst
+u-blox;u-blox;cocotb;0;
+u-blox;u-blox;uvm_component;0;
+Newracom;NEWRACOM-INC;verilator;0;
+Newracom;NEWRACOM-INC;cocotb;0;
+Newracom;NEWRACOM-INC;uvm_component;0;
+UNISOC;unisoc;verilator;0;
+UNISOC;unisoc;cocotb;0;
+UNISOC;unisoc;uvm_component;0;
+Espressif Systems;espressif;verilator;1;espressif/newlib-esp32:libgloss/epiphany/sbrk.c
+Espressif Systems;espressif;cocotb;0;
+Espressif Systems;espressif;uvm_component;0;
+Eigencomm;eigencomm;verilator;0;
+Eigencomm;eigencomm;cocotb;0;
+Eigencomm;eigencomm;uvm_component;0;
+Lattice Semiconductor;LSCC-LPG;verilator;0;
+Lattice Semiconductor;LSCC-LPG;cocotb;0;
+Lattice Semiconductor;LSCC-LPG;uvm_component;0;
+Lattice Semiconductor;Lattice-Semiconductor-Applications;verilator;0;
+Lattice Semiconductor;Lattice-Semiconductor-Applications;cocotb;0;
+Lattice Semiconductor;Lattice-Semiconductor-Applications;uvm_component;0;
+Rambus;RambusSENG;verilator;0;
+Rambus;RambusSENG;cocotb;0;
+Rambus;RambusSENG;uvm_component;0;
+Western Digital;westerndigitalcorporation;verilator;0;
+Western Digital;westerndigitalcorporation;cocotb;0;
+Western Digital;westerndigitalcorporation;uvm_component;0;
+Western Digital;chipsalliance;verilator;6672;chipsalliance/sv-tests:tools/runners/Verilator.py | chipsalliance/chisel:src/main/scala/chisel3/simulator/HasSimulator.scala | chipsalliance/rocket-chip:src/main/resources/csrc/verilator.h | chipsalliance/chisel:svsim/src/main/scala/verilator/Backend.scala | chipsalliance/Surelog:src/diff_utils/verilator | chipsalliance/Surelog:src/diff_utils/verilator.tcl | chipsalliance/caliptra-rtl:tools/scripts/run_verilator_l0_regression.py | chipsalliance/VeeRwolf:data/verilator_waiver.vlt | chipsalliance/t1:nix/t1/conversion/sv-to-verilator-emulator.nix | chipsalliance/uvm-verilator:src/dpi/uvm_hdl_verilator.c
+Western Digital;chipsalliance;cocotb;307;chipsalliance/i3c-core:tools/cocotb_helpers/src/cocotb_helpers.py | chipsalliance/guineveer:design/testbench/guineveer_cocotb_dut.sv | chipsalliance/i3c-core:verification/cocotb/common.mk | chipsalliance/i3c-core:tools/peakrdl_cocotb/src/peakrdl_cocotb/exporter.py | chipsalliance/i3c-core:verification/cocotb/run_sim_until_fail.sh | chipsalliance/i3c-core:verification/cocotb/common/bus2csr.py | chipsalliance/i3c-core:verification/cocotb/noxfile.py | chipsalliance/i3c-core:verification/cocotb/common/bus_monitor.py | chipsalliance/i3c-core:verification/cocotb/common/hci.py | chipsalliance/Cores-VeeR-EL2:verification/top/README.md
+Western Digital;chipsalliance;uvm_component;1558;chipsalliance/uvm-verilator:docs/html/files/base/uvm_component-svh.html | chipsalliance/uvm-verilator:src/base/uvm_component.svh | chipsalliance/riscv-dv:src/dv_defines.svh | chipsalliance/uvm-verilator:DEVIATIONS.md | chipsalliance/sv-tests-results:logs/Odin/generated/uvm_classes_3/uvm_component_class_3.sv.log.html | chipsalliance/sv-tests-results:logs/Odin/generated/uvm_classes_1/uvm_component_class_1.sv.log.html | chipsalliance/sv-tests-results:logs/Odin/generated/uvm_classes_2/uvm_component_class_2.sv.log.html | chipsalliance/sv-tests-results:logs/Odin/generated/uvm_classes_0/uvm_component_class_0.sv.log.html | chipsalliance/sv-tests-results:logs/Slang/generated/uvm_classes_0/uvm_component_class_0.sv.log.html | chipsalliance/sv-tests-results:logs/Yosys/generated/uvm_classes_2/uvm_component_class_2.sv.log.html
+Nuvoton;OpenNuvoton;verilator;0;
+Nuvoton;OpenNuvoton;cocotb;0;
+Nuvoton;OpenNuvoton;uvm_component;0;
+MIPS;MIPS;verilator;1;MIPS/newlib:libgloss/epiphany/sbrk.c
+MIPS;MIPS;cocotb;0;
+MIPS;MIPS;uvm_component;0;
+SiFive;sifive;verilator;3424;sifive/riscv-vector-intrinsic-fuzzing:prebuilt/metal-run/simulator/verilator.py | sifive/verilator:bin/verilator | sifive/verilator:bin/verilator_includer | sifive/verilator:bin/verilator_coverage | sifive/verilator:bin/verilator_difftree | sifive/verilator:docs/guide/exe_verilator_gantt.rst | sifive/verilator:bin/verilator_profcfunc | sifive/berkeley-hardfloat-chisel3:csrc/verilator.h | sifive/verilator:verilator-config.cmake.in | sifive/verilator:bin/verilator_gantt
+SiFive;sifive;cocotb;1;sifive/duh-ipxact:bin/find-ipxact.js
+SiFive;sifive;uvm_component;0;
+Allwinner Technology;Allwinner-Technology;verilator;0;
+Allwinner Technology;Allwinner-Technology;cocotb;0;
+Allwinner Technology;Allwinner-Technology;uvm_component;0;
+Socionext;uniphier;verilator;0;
+Socionext;uniphier;cocotb;0;
+Socionext;uniphier;uvm_component;0;
+Andes Technology;andestech;verilator;1;andestech/newlib:libgloss/epiphany/sbrk.c
+Andes Technology;andestech;cocotb;0;
+Andes Technology;andestech;uvm_component;0;
+ESWIN Computing;eswincomputing;verilator;1;eswincomputing/plic:source/rtl/clkgate.sv
+ESWIN Computing;eswincomputing;cocotb;0;
+ESWIN Computing;eswincomputing;uvm_component;0;
+Beijing Institute of Open Source Chip;OpenXiangShan;verilator;416;OpenXiangShan/difftest:verilator.mk | OpenXiangShan/xs-env:install-scripts/verilator.sh | OpenXiangShan/XiangShan:README.md | OpenXiangShan/XiangShan:AGENTS.md | OpenXiangShan/XiangShan:README.zh-cn.md | OpenXiangShan/XiangShan:Dockerfile | OpenXiangShan/XiangShan:Makefile | OpenXiangShan/XiangShan:tools/readmemh/Makefile | OpenXiangShan/XiangShan:docs/tracertl/README.md | OpenXiangShan/XiangShan:CONTRIBUTING.md
+Beijing Institute of Open Source Chip;OpenXiangShan;cocotb;9;OpenXiangShan/XiangShan-doc:docs/tutorials/publications.md | OpenXiangShan/xfuzz:instrumentation/src/difuzz/README.md | OpenXiangShan/ChiselAIA:shell.nix | OpenXiangShan/ChiselAIA:test/axi/main.py | OpenXiangShan/ChiselAIA:test/imsic/main.py | OpenXiangShan/ChiselAIA:test/aplic/main.py | OpenXiangShan/ChiselAIA:test/Makefile.common | OpenXiangShan/ChiselAIA:test/integration/main.py | OpenXiangShan/ChiselAIA:test/common.py
+Beijing Institute of Open Source Chip;OpenXiangShan;uvm_component;28;OpenXiangShan/Penglai-SagittaVerificationPlatform:tgen_env/common_src/tcnt_base/src/tcnt_rm_base.sv | OpenXiangShan/Penglai-SagittaVerificationPlatform:tgen_env/common_src/tcnt_base/src/tcnt_env_base.sv | OpenXiangShan/Penglai-SagittaVerificationPlatform:tgen_env/common_src/tcnt_base/src/tcnt_agent_base.sv | OpenXiangShan/Penglai-SagittaVerificationPlatform:tgen_env/common_src/tcnt_base/src/tcnt_driver_base.sv | OpenXiangShan/Penglai-SagittaVerificationPlatform:tgen_env/common_src/tcnt_base/src/tcnt_monitor_base.sv | OpenXiangShan/Penglai-SagittaVerificationPlatform:tcnt_vip/tcnt_apb_agent/tcnt_apb_common/tcnt_apb_cov.sv | OpenXiangShan/Penglai-SagittaVerificationPlatform:tgen_env/common_src/tcnt_base/src/tcnt_sequencer_base.sv | OpenXiangShan/Penglai-SagittaVerificationPlatform:tgen_env/gen_env.py | OpenXiangShan/Penglai-SagittaVerificationPlatform:tcnt_vip/tcnt_apb_agent/tcnt_apb_slave_agent/tcnt_apb_slave_agent.sv | OpenXiangShan/Penglai-SagittaVerificationPlatform:tcnt_vip/tcnt_apb_agent/tcnt_apb_master_agent/tcnt_apb_master_agent.sv
+GigaDevice;GIGADEVICE;verilator;0;
+GigaDevice;GIGADEVICE;cocotb;0;
+GigaDevice;GIGADEVICE;uvm_component;0;
+SpacemiT;spacemit-com;verilator;0;
+SpacemiT;spacemit-com;cocotb;0;
+SpacemiT;spacemit-com;uvm_component;0;
+Sophgo;sophgo;verilator;0;
+Sophgo;sophgo;cocotb;0;
+Sophgo;sophgo;uvm_component;0;
+Signaloid;signaloid;verilator;0;
+Signaloid;signaloid;cocotb;0;
+Signaloid;signaloid;uvm_component;0;
+StarFive;starfive-tech;verilator;0;
+StarFive;starfive-tech;cocotb;0;
+StarFive;starfive-tech;uvm_component;0;
+Nuvacore;nuvacore-ai;verilator;0;
+Nuvacore;nuvacore-ai;cocotb;0;
+Nuvacore;nuvacore-ai;uvm_component;0;
+Morphing Machines;morphingmachines;verilator;39;morphingmachines/emitrtl:src/main/scala/VerilatorSimulator.scala | morphingmachines/SwitchboardAdapter:README.md | morphingmachines/SwitchboardAdapter:sb_sim/README.md | morphingmachines/chisel-template:Makefile | morphingmachines/accelShell:Makefile | morphingmachines/accelShell:doc/dependencies.md | morphingmachines/SwitchboardAdapter:doc/dependencies.md | morphingmachines/SwitchboardAdapter:sim_build/README.md | morphingmachines/SwitchboardAdapter:sb_sim/tlmem/README.md | morphingmachines/SwitchboardAdapter:sb_sim/minimal/README.md
+Morphing Machines;morphingmachines;cocotb;0;
+Morphing Machines;morphingmachines;uvm_component;0;
+Dnotitia;dnotitia;verilator;0;
+Dnotitia;dnotitia;cocotb;0;
+Dnotitia;dnotitia;uvm_component;0;
+Vertical Compute;verticalcomputer;verilator;0;
+Vertical Compute;verticalcomputer;cocotb;0;
+Vertical Compute;verticalcomputer;uvm_component;0;
+optoML;optoml;verilator;0;
+optoML;optoml;cocotb;0;
+optoML;optoml;uvm_component;0;
+Loongson Technology;loongson;verilator;21;loongson/OpenLACores:verify/verilator/src/verilator_main.cpp | loongson/OpenLACores:verify/verilator/README.md | loongson/OpenLACores:verify/verilator/README_en.md | loongson/OpenLACores:verify/verilator/vsrc/verilator_top.sv | loongson/OpenLACores:verify/verilator/Makefile | loongson/OpenLACores:verify/verilator/src/diff_micro.cpp | loongson/OpenLACores:verify/verilator/vsrc/soc_config.vh | loongson/OpenLACores:README.md | loongson/OpenLACores:README_en.md | loongson/OpenLACores:docs/contributing.md
+Loongson Technology;loongson;cocotb;0;
+Loongson Technology;loongson;uvm_component;0;
+Loongson Technology;loongson-community;verilator;23;loongson-community/chiplab:docs/Simulation/verilator.md | loongson-community/chiplab:sims/verilator/README.md | loongson-community/chiplab:sims/verilator/README_DIFF.md | loongson-community/chiplab:sims/verilator/testbench/emu.cpp | loongson-community/chiplab:sims/verilator/run_prog/Makefile | loongson-community/chiplab:sims/verilator/run_random/Makefile | loongson-community/chiplab:sims/verilator/testbench/cpu_tool.cpp | loongson-community/chiplab:sims/verilator/testbench/sim_main.cpp | loongson-community/chiplab:sims/verilator/testbench/testbench.cpp | loongson-community/chiplab:sims/verilator/testbench/ram.cpp
+Loongson Technology;loongson-community;cocotb;0;
+Loongson Technology;loongson-community;uvm_component;0;
+Nvidia;nvdla;verilator;36;nvdla/hw:verif/verilator/Makefile | nvdla/hw:verif/verilator/nvdla.cpp | nvdla/hw:Makefile | nvdla/hw:tools/etc/build.config | nvdla/doc:doc/updates.rst | nvdla/hw:vmod/nvdla/pdp/NV_NVDLA_PDP_REG_single.v | nvdla/hw:vmod/nvdla/csc/NV_NVDLA_CSC_single_reg.v | nvdla/hw:vmod/nvdla/cmac/NV_NVDLA_CMAC_REG_dual.v | nvdla/hw:vmod/nvdla/cacc/NV_NVDLA_CACC_single_reg.v | nvdla/hw:vmod/nvdla/cmac/NV_NVDLA_CMAC_REG_single.v
+Nvidia;nvdla;cocotb;0;
+Nvidia;nvdla;uvm_component;0;

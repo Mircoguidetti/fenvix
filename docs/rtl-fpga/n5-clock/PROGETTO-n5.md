@@ -367,3 +367,7 @@ corse per giro, RIPORTATO dai revisori).
   ferma una variabile scritta con `<=` e anche con `=` nello stesso blocco con fronte; prova a caso
   `lab/rtl-fpga/n5-clock/fuzz/fuzz_n5.py` (migliaia di moduli con i costrutti dei giri 5-7, due clock, reset alto e
   basso, contro Verilator nei modi v2 e v0): ogni differenza silenziosa diventa una fermata.
+- Giro 8 dei revisori del codice (19/12; i due revisori puliti): la prova a caso della revisione gstack ha trovato
+  una differenza silenziosa, il registro senza valore iniziale con reset asincrono che circt-verilog toglie (era un
+  limite scritto nel contratto). Per la condizione di Mirco ("0 differenze silenziose") ora si ferma; la prova a caso
+  ha questi registri nella grammatica.

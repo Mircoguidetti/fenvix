@@ -96,12 +96,13 @@ asincrono). Dal convertitore v0 (Q5, valgono anche per la v1 a più clock): `++`
 (circt-verilog 1.165 toglie la scrittura); un assegnamento usato come espressione in qualsiasi parte del design
 (`a ^ (k += 1)`, `k++` dentro un'espressione, anche in `always @*` e nelle funzioni); una funzione o task che scrive
 una variabile non sua (del modulo o con un nome gerarchico); una variabile scritta con `<=` e anche con `=` (o
-`++`, `+=`) nello stesso blocco con fronte (circt-verilog 1.165 perde il `<=`).
-
-Limite non fermato (revisore esterno del codice, giro 5; c'era già nella v0): un registro senza valore iniziale, con
-reset asincrono, che dopo il reset tiene sempre lo stesso valore (`if (r) q <= 110; else q <= q;`) circt-verilog lo
-sostituisce con la costante; il modello dà la costante anche prima del primo reset, dove Verilator dà X (0 nella
-copia 0). Con un valore iniziale nella dichiarazione il registro resta.
+`++`, `+=`) nello stesso blocco con fronte (circt-verilog 1.165 perde il `<=`); dal giro 8 un registro senza
+valore iniziale, scritto con `<=` in un blocco con reset asincrono, che circt-verilog toglie (`if (r) q <= 110; else
+q <= q;`: lo sostituisce con la costante di reset, e il modello la darebbe anche prima del primo reset, dove
+Verilator dà X, 0 nella copia 0). Il controllo cerca il nome del registro nel testo MLIR finale (attributi `name` e
+`namehint`); con un valore iniziale nella dichiarazione il registro resta e si accetta (prima era un limite scritto
+qui e non fermato: revisore esterno del codice, giro 5; trovato di nuovo dalla prova a caso della revisione gstack
+del giro 8).
 
 ## 5. Banco e guscio a più clock (D9, D10; MISURATO in T10, `lab/rtl-fpga/n5-clock/guscio/`)
 
