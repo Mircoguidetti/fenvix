@@ -24,7 +24,17 @@ for ID in $IDS; do
     echo "  ... $(( (i-1)/2 )) min, stato $S, $(grep -c 'FNX|' <<<"$C") righe FNX"; sleep 30
   done
   S=$(stato $ID)
-  if ! grep -q 'FNX|FINE' $W/console-$ID.txt 2>/dev/null && [ "$S" = running ]; then
+  # minuti dall'accensione: se lo user-data non è partito (nessun FNX|INIZIO dopo 20 min) o si è oltre i 115 min
+  # (15 di avvio + 100 di tetto), il freno sulla macchina non c'è o non ha funzionato: si termina comunque
+  LT=$(aws ec2 describe-instances --instance-ids $ID --query 'Reservations[0].Instances[0].LaunchTime' --output text 2>/dev/null)
+  MIN=$(( ($(date -u +%s) - $(date -u -d "$LT" +%s 2>/dev/null || date -u +%s)) / 60 ))
+  FORZA=""
+  if [ "$S" = running ]; then
+    if ! grep -q 'FNX|INIZIO' $W/console-$ID.txt 2>/dev/null && [ $MIN -ge 20 ]; then FORZA="prova mai partita dopo $MIN min"
+    elif [ $MIN -ge 115 ]; then FORZA="accesa da $MIN min, oltre il tetto"; fi
+  fi
+  [ -n "$FORZA" ] && echo "== TERMINO COMUNQUE: $FORZA"
+  if [ -z "$FORZA" ] && ! grep -q 'FNX|FINE' $W/console-$ID.txt 2>/dev/null && [ "$S" = running ]; then
     echo "== NON ANCORA FINITA: rilancia raccogli.sh fra 10 min. Righe arrivate finora:"
     grep -a 'FNX|' $W/console-$ID.txt 2>/dev/null | sed 's/^.*FNX|/FNX|/' | cut -c1-300 | tail -20; continue
   fi

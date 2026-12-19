@@ -10,7 +10,8 @@ vivado() { # finto: argomenti come in sulla_macchina.sh
   local log; while [ $# -gt 0 ]; do case $1 in -log) log=$2; shift;; -tclargs) shift; break;; esac; shift; done
   local top=$1 out=$2; mkdir -p $out
   if [ -n "${FNX_FINTO_ERRORE:-}" ]; then
-    echo "ERROR: [Common 17-345] A valid license was not found for feature 'Synthesis' and/or device 'xcvu47p'." > $log; return 1; fi
+    echo "ERROR: [Common 17-345] A valid license was not found for feature 'Synthesis' and/or device 'xcvu47p'." > $log
+    echo "uscita finta di vivado in errore"; return 1; fi
   echo "INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcvu47p'" > $log
   echo "FNX|setup|$top|periodo_ns=1.600|wns_ns=-0.100" >> $log
   printf '| Design Timing Summary\n| ---------------------\n\n    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints\n    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------\n     -0.100       -1.234                     10                  300        0.030        0.000                      0                  300       -0.031       -0.248                       8                   181\n' > $out/tempi.rpt
@@ -31,7 +32,7 @@ ferma_freno
 cat $T/console.txt | cut -c1-160
 cat $T/stub.log
 # 3. controlli
-ok=1; for r in 'FNX|INIZIO' 'FNX|sha256|' 'FNX|vivado_settings|'$T 'corsa_uscita|involucro_diviso|codice=0' \
+ok=1; for r in 'FNX|INIZIO' 'FNX|sha256|rf_2w4r_diviso.v|' 'FNX|vivado_settings|'$T 'corsa_uscita|involucro_diviso|codice=0' \
   'corsa_uscita|involucro_m8|codice=0' "Got license for feature 'Synthesis'" 'totali_tempi|involucro_diviso|WNS=-0.100|WHS=0.030|WPWS=-0.031' \
   'util|involucro_diviso|| CLB LUTs' 'impulso|involucro_m8|Min Period' 'FNX|FINE'; do
   grep -qF "$r" $T/console.txt || { echo "MANCA: $r"; ok=0; }; done
@@ -43,7 +44,12 @@ rm -rf $T/fnx; : > $T/console.txt
 FNX_FINTO_ERRORE=1 FNX_CON=$T/console.txt FNX_DIR=$T/fnx FNX_SETTINGS=$T/settings64.sh PATH=$T/bin:$PATH bash $UD
 ferma_freno
 for r in 'corsa_uscita|involucro_diviso|codice=1' "FNX|errore|ERROR: [Common 17-345] A valid license was not found" \
-  "FNX|log|ERROR: [Common 17-345]" 'FNX|FINE'; do grep -qF "$r" $T/console.txt || { echo "MANCA (caso 2): $r"; ok=0; }; done
+  "FNX|log|ERROR: [Common 17-345]" 'FNX|uscita|uscita finta di vivado in errore' 'FNX|FINE'; do grep -qF "$r" $T/console.txt || { echo "MANCA (caso 2): $r"; ok=0; }; done
 grep -q 'totali_tempi' $T/console.txt && { echo "ERRATO (caso 2): tempi senza corsa"; ok=0; }
+# 5. il secondo freno chiama davvero poweroff -f allo scadere (qui dopo 1 s)
+rm -rf $T/fnx; : > $T/stub.log; : > $T/console.txt
+FNX_FRENO_S=1 FNX_CON=$T/console.txt FNX_DIR=$T/fnx FNX_SETTINGS=$T/settings64.sh PATH=$T/bin:$PATH bash $UD
+for i in 1 2 3 4 5; do grep -q 'STUB poweroff -f' $T/stub.log && break; sleep 1; done
+grep -q 'STUB poweroff -f' $T/stub.log || { echo "MANCA: secondo freno (poweroff -f)"; ok=0; }
 [ $ok = 1 ] && echo "TEST LOCALE: OK" || { echo "TEST LOCALE: FALLITO"; exit 1; }
 rm -rf $T

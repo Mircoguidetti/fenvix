@@ -55,14 +55,14 @@ ARGS=(--image-id $AMI --instance-type $TIPO --count 1 --user-data file://user-da
   --block-device-mappings "[{\"DeviceName\":\"$RADICE\",\"Ebs\":{\"DeleteOnTermination\":true,\"VolumeType\":\"gp3\"}}]"
   --tag-specifications "ResourceType=instance,Tags=[{Key=$ETI,Value=$VAL},{Key=Name,Value=fnx-vivado-licenza}]"
                        "ResourceType=volume,Tags=[{Key=$ETI,Value=$VAL}]")
-echo "== 5. prova a secco (non spende)"
+echo "== 4. prova a secco (non spende)"
 if OUT=$(aws ec2 run-instances "${ARGS[@]}" --dry-run 2>&1); then :; fi
 case "$OUT" in *DryRunOperation*) echo "ok";; *OptInRequired*) echo "ERRORE: manca l'abbonamento Marketplace all'immagine"; exit 1;;
   *) echo "ERRORE: $OUT"; exit 1;; esac
-echo "== 6. accensione"
+echo "== 5. accensione"
 ID=$(aws ec2 run-instances "${ARGS[@]}" --query 'Instances[0].InstanceId' --output text)
 echo "$ID" > $W/istanza.txt; echo "macchina: $ID  (cartella $W)"
-echo "== 7. attendo FNX|INIZIO sulla console (max 15 min)"
+echo "== 6. attendo FNX|INIZIO sulla console (max 15 min)"
 for i in $(seq 1 30); do
   sleep 30
   C=$(aws ec2 get-console-output --instance-id $ID --latest --output text --query Output 2>/dev/null || true)
@@ -72,6 +72,7 @@ for i in $(seq 1 30); do
   echo "  ... $((i*30/60)) min"
 done
 echo "ERRORE: la prova non è partita in 15 min: termino la macchina"
-aws ec2 terminate-instances --instance-ids $ID --query 'TerminatingInstances[0].CurrentState.Name' --output text
+aws ec2 terminate-instances --instance-ids $ID --query 'TerminatingInstances[0].CurrentState.Name' --output text \
+  || echo "ERRORE: terminazione NON riuscita: lancia raccogli.sh (la termina) o console EC2 > $ID > Terminate"
 aws ec2 get-console-output --instance-id $ID --latest --output text --query Output > $W/console.txt 2>&1 || true
 echo "console salvata in $W/console.txt"; exit 1

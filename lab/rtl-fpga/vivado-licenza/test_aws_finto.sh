@@ -11,7 +11,7 @@ cat > $T/bin/aws <<EOS
 echo "\$*" >> $T/chiamate.log
 case "\$*" in
   *get-caller-identity*) echo 123456789012;;
-  *describe-images*VolumeSize*) echo 120;;
+  *describe-images*VolumeSize*) cat $T/gb 2>/dev/null || echo 120;;
   *describe-images*) printf 'FPGA Developer AMI 1.19.5 (Rocky Linux 8.10)\t/dev/sda1\n';;
   *describe-vpcs*) echo vpc-1;;
   *budgets*) exit 0;;
@@ -20,10 +20,12 @@ case "\$*" in
   *run-instances*) echo running > $T/stato; echo i-0finto;;
   *get-console-output*) cat $T/console;;
   *describe-instances*--instance-ids*State*) cat $T/stato;;
+  *"Instances[0].LaunchTime"*) cat $T/lancio 2>/dev/null || date -u +%Y-%m-%dT%H:%M:%SZ;;
   *describe-instances*--instance-ids*) printf 'm7i.4xlarge\t2026-12-19T09:00:00Z\n';;
   *describe-instances*length*) [ "\$(cat $T/stato 2>/dev/null)" = running ] && echo 1 || echo 0;;
   *describe-instances*) cat $T/stato >/dev/null 2>&1 && echo i-0finto;;
-  *terminate-instances*) echo terminated > $T/stato; echo shutting-down;;
+  *terminate-instances*) [ -f $T/termina_fallisce ] && { echo "An error occurred (RequestLimitExceeded)" >&2; exit 254; }
+     echo terminated > $T/stato; echo shutting-down;;
   *"wait instance-terminated"*) exit 0;;
   *describe-volumes*) echo 0;;
   *) echo "aws finto: comando inatteso \$*" >&2; exit 1;;
@@ -51,5 +53,27 @@ controlla "$O" "terminata" fine; controlla "$O" "macchine della prova non termin
 # caso 5: macchina già terminata da sola -> legge comunque la console, non la ritermina
 : > $T/chiamate.log; O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "già terminata" terminata; controlla "$O" "FNX|FINE|30min" terminata
 grep -q terminate-instances $T/chiamate.log && { echo "ERRATO: ritermina"; ok=0; }
+# caso 6: disco oltre 300 GB -> si ferma prima di accendere
+pulisci() { rm -rf $T/home/* $T/stato $T/lancio $T/gb $T/termina_fallisce; : > $T/chiamate.log; }
+pulisci; echo 400 > $T/gb; O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "oltre i 300 del conto" disco
+grep -q 'run-instances' $T/chiamate.log && { echo "ERRATO (disco): run-instances chiamato"; ok=0; }
+# caso 7: macchina della prova già accesa -> si ferma
+pulisci; echo running > $T/stato; O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "c'è già una macchina della prova" doppio
+grep -q 'run-instances' $T/chiamate.log && { echo "ERRATO (doppio): run-instances chiamato"; ok=0; }
+# caso 8: lo user-data non parte -> lancia.sh termina dopo l'attesa ed esce con 1
+pulisci; printf 'boot senza righe della prova\n' > $T/console
+O=$(corri bash $QUI/lancia.sh 2>&1); rc=$?; controlla "$O" "la prova non è partita in 15 min" mai-partita
+[ $rc = 1 ] || { echo "ERRATO (mai-partita): codice $rc"; ok=0; }; grep -q terminate-instances $T/chiamate.log || { echo "MANCA (mai-partita): terminate"; ok=0; }
+ls $T/home/fnx-vivado-*/console.txt >/dev/null 2>&1 || { echo "MANCA (mai-partita): console.txt"; ok=0; }
+# caso 9: come l'8 ma la terminazione fallisce -> lo dice
+pulisci; touch $T/termina_fallisce; O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "terminazione NON riuscita" termina-fallita
+# caso 10: raccogli con macchina accesa da 30 min e mai partita -> termina comunque
+rm -f $T/termina_fallisce; echo running > $T/stato; date -u -d '-30 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio; : > $T/chiamate.log
+O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "TERMINO COMUNQUE: prova mai partita" forza-inizio
+grep -q terminate-instances $T/chiamate.log || { echo "MANCA (forza-inizio): terminate"; ok=0; }
+# caso 11: raccogli con prova partita, non finita, accesa da 120 min -> termina comunque
+echo running > $T/stato; date -u -d '-120 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio; printf 'FNX|INIZIO|x\n' > $T/console; : > $T/chiamate.log
+O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "TERMINO COMUNQUE: accesa da 120 min" forza-tetto
+grep -q terminate-instances $T/chiamate.log || { echo "MANCA (forza-tetto): terminate"; ok=0; }
 [ $ok = 1 ] && echo "TEST AWS FINTO: OK" || { echo "TEST AWS FINTO: FALLITO"; echo "$O" | tail -20; exit 1; }
 rm -rf $T
