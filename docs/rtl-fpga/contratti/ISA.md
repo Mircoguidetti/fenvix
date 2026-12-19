@@ -218,6 +218,6 @@ lavoro a parte.
 Numero di versione: `PIANO-v4.md` (r. 396 prima del 19/12, ora r. 406) dava `isa` = 2 alla regola degli ingressi nel
 giro di N Vcycle (non ancora scritta qui) e "il numero dopo" allo scambio sovrapposto, che `PIANO-v4.md` e
 `controllo-piano/CONTROLLO.md` (D4) chiamavano "ISA v2". Ora `isa` = 2 è il banco diviso: la regola degli ingressi prende
-`isa` = 3 e lo scambio sovrapposto il numero dopo, che dal 19/12 i due file chiamano "ISA v4" (commit a096980).
+`isa` = 3 e lo scambio sovrapposto il numero dopo, che dal 19/12 i due file chiamano "ISA v4" (commit a096980 e f70c6dd).
 Avviso ai thread che usano l'ISA (regola dei contratti, `PIANO-v4.md`): passato al coordinatore, perché nel progetto
 nessun thread scrive a un altro senza il sì di Mirco.
