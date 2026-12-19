@@ -215,3 +215,9 @@ commento.
 medi, 1 BASSO (file vuoto `risultati/.log`: tolto). Revisore esterno: **PULITO**, 0 critici, 0 alti, 1 MEDIO: il
 guasto "`SEND` un ciclo dopo" cambiava anche il valore, quindi non era di soli tempi; corretto (ora valore giusto e
 solo il ciclo + 1, e viene trovato).
+
+**Giro 4** (rilettura delle correzioni del giro 3, commit b40e7a11, `gstack/giro4.md`). gstack (`review` completa con
+tutti gli specialisti): **PULITO**, 0 critici, 0 alti, 0 medi, 0 bassi. Revisore esterno nuovo (solo file e domanda):
+**PULITO**, 0 rilievi. Tutti e due hanno rifatto le prove (MISURATO): il guasto "`SEND` un ciclo dopo" dà gli stessi
+`SEND` della versione giusta con ciclo + 1 (Lf 2: 32 su 32 posti; Lf 4: 32 su 32) e le scritture restano uguali;
+`prove_verilator.sh` rifatto per intero dà un file identico a `risultati/prove-verilator.txt`.
