@@ -189,3 +189,14 @@ giri 8-11). Confermato che `prepara.sh` non cancella nulla in 11 stati diversi d
 Corretto: pronta solo se `rev-parse --show-toplevel` è proprio la cartella e HEAD è il commit fissato; se no uscita 2
 con il percorso intero. Prove del 19/12 (MISURATO): pronta → 0; `uvmv` copiata al posto di `ex` → 2; `.git` vuoto dentro
 un repo padre → 2; assente dentro un repo padre → scaricata a `e2c9b49`, uguale all'originale, 0; rilancio → 0.
+
+## Giro 13, rilettura finale (19/12/2026, commit 9261a5e)
+
+Revisore esterno: **PULITO** (0/0/0/1). 13 stati di `ex` provati (fra cui checkout ucciso con KILL in 20 istanti: solo
+"nessun HEAD, 0 file" o "HEAD al commit, 16 file"; `.git` vuoto dentro un repo esterno allo stesso commit → 2), nessun
+contenuto toccato. Basso preesistente, **non corretto, con motivo**: se le cartelle sono di un altro utente git le
+rifiuta ("dubious ownership") e lo script esce con 2 dicendo di toglierle a mano anche se sono buone. Non si perde
+nulla (lo script non cancella, si riscarica in 16 s), e l'uso scritto è una cartella nuova dello stesso utente.
+
+gstack (`22-review-giro13.md`): **PULITO** 0/0/0/0 (skill INCOMPLETE come ai giri 8-12: niente strumento Agent
+nell'istanza, i 10 specialisti applicati uno per uno). R1 del giro 12 chiuso (`.git` vuoto dentro un repo padre → 2).
