@@ -21,7 +21,7 @@ senior, lavoro per lavoro, con il motivo. Tutte le ore sono STIMATE.
 | 2c | Ore e margine della fase 5 con le voci nuove: programma salvato e secondo modo (`lab/rtl-fpga/piano-b-uvm/`) | 1-1,5 | |
 | 2d | gstack (`plan-eng-review`, `plan-ceo-review`) e revisore esterno nuovo a ogni giro, 2-4 giri | 2-4 | |
 | 2e | Commit e push (dopo `git pull`) | 0,2 | |
-| | **Totale** | **16-27 h** | passo 1: 11,3-17,3 h; passo 2: 5,7-9,7 h |
+| | **Totale** | **17,5-27,5 h** | lettura 0,5 h; passo 1: 11,3-17,3 h; passo 2: 5,7-9,7 h (revisione del giro 6: prima era scritto 16-27) |
 
 Piano B se la prova UVM non si rifà (Verilator non compila o la rete blocca un sorgente): rileggere i log del repo
 (`uvm/log/`) e dirlo nel rapporto come "non rifatto". Piano B se le ricerche web del punto 1d finiscono: campione più
@@ -31,7 +31,7 @@ banco UVM che non gira su Verilator), mi fermo prima del passo 2 e porto a Mirco
 
 ## Tempo reale
 
-- Passo 1 (ricontrollo, 5 giri di revisione compresi): dalle 07:49 alle circa 08:40 UTC del 19/12 (MISURATO con
-  `date -u`), contro 11,3-17,3 h stimate. La stima contava il lavoro in fila; le ricerche e i revisori sono girati in
-  parallelo (4-8 minuti per giro). La regola "molto prima della stima" scatta: cosa si è fatto in
+- Passo 1 (ricontrollo, fino al giro 5 di revisione): dalle 07:49 alle 08:37 UTC del 19/12 (MISURATO con `date -u`),
+  contro 11,3-17,3 h stimate. La stima contava il lavoro in fila; le ricerche e i revisori sono girati in parallelo
+  (6-11 minuti per giro fra un commit e l'altro). La regola "molto prima della stima" scatta: cosa si è fatto in
   `mercato/ricontrollo/RICONTROLLO.md` §8.

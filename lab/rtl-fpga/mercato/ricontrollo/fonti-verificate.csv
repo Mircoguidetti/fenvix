@@ -5,7 +5,7 @@ citazione;Morse Micro;https://jobs.blackbird.vc/companies/morse-micro/jobs/80993
 citazione;GreenWave Radios;https://job-boards.greenhouse.io/greenwaveradios/jobs/5473529004;uvm 1 (citazione senza UVM);"Strong knowledge of SystemVerilog, UVM, and writing SystemVerilog Assertions (SVAs).";confermato
 verilator;Fractile, Intel, Marvell, Tenstorrent, Western Digital;https://verilator.org/guide/latest/contributors.html;sponsor passati;"Previous major corporate sponsors of Verilator ... include" (tutti e cinque nell'elenco);confermato
 verilator;Tenstorrent;https://raw.githubusercontent.com/tenstorrent/tt-oca-harness/HEAD/flows/lint/verilator.mk;file con Verilator;HTTP 200, 63 righe con verilator;confermato
-verilator;Enfabrica;https://raw.githubusercontent.com/enfabrica/monorepo/HEAD/bazel/eda/examples/verilator/BUILD.bazel;file con Verilator;HTTP 200, 2 righe;confermato
+verilator;Enfabrica;https://raw.githubusercontent.com/enfabrica/monorepo/HEAD/bazel/eda/examples/verilator/BUILD.bazel;file con Verilator;HTTP 200, 2 righe, test Verilator commentato, il secondo file della riga (infra/dev_container/hw_dev_v3/ubuntu_pkgs.bzl) installa verilator-4.202;confermato dal secondo file
 verilator;AMD;https://raw.githubusercontent.com/amd/mini-isp/HEAD/docker/Dockerfile;file con Verilator;HTTP 200, 9 righe (Makefile 2);confermato
 verilator;Intel (Gaudi/Habana);https://raw.githubusercontent.com/intel/rohd/HEAD/tool/gh_actions/install_verilator.sh;file con Verilator;HTTP 200, 6 righe;confermato
 verilator;Google (TPU);https://raw.githubusercontent.com/google/CFU-Playground/HEAD/common/renode-verilator-integration/CMakeLists.txt;file con Verilator;HTTP 200, 2 righe;confermato
@@ -18,7 +18,7 @@ verilator;Nvidia;https://raw.githubusercontent.com/nvdla/hw/HEAD/verif/verilator
 verilator;Axelera AI;https://raw.githubusercontent.com/axelera-ai/tools.hw.eda/HEAD/.github/workflows/verilator.yml;file con Verilator;HTTP 200, 7 righe;confermato
 verilator;Alibaba (T-Head);https://raw.githubusercontent.com/XUANTIE-RV/openc910/HEAD/smart_run/logical/filelists/tb_verilator.fl;file con Verilator;HTTP 200, 1 riga;confermato
 verilator;Tachyum;https://raw.githubusercontent.com/Tachyum-Open-Source/fma-rtl/HEAD/README.md;README con Verilator;HTTP 200, 3 righe;confermato
-verilator;FuriosaAI;https://raw.githubusercontent.com/furiosa-ai/cocotbext-fcov/HEAD/README.md;README con Verilator;HTTP 200, 1 riga;confermato
+verilator;FuriosaAI;https://raw.githubusercontent.com/furiosa-ai/cocotbext-fcov/HEAD/README.md;README con Verilator;HTTP 200, 1 riga: "Executable pilots (Verilator + VCS + Questa)", esempi (revisore esterno giro 5);non conta: esempi, non RTL del chip (regola di MERCATO.md §2)
 verilator;Morse Micro;https://jobs.blackbird.vc/companies/morse-micro/jobs/80993533-senior-verification-engineer;annuncio con Verilator;"SV simulation, Verilator CASIM";confermato
 C1;Unconventional AI;https://jobs.a16z.com/jobs/unconventional-ai/4508721009--ai-silicon-design-verification;uvm 1;"Deploy industry-standard methodologies (UVM/SystemVerilog)";confermato
 C1;NXP Semiconductors;https://builtin.com/job/senior-design-verification-engineer/9668813;uvm 1;"Develop and execute IP verification plans using SystemVerilog/UVM and SVA.";confermato
@@ -35,3 +35,4 @@ C1;Rebellions;https://synopsys.com/success-stories/rebellions-transforms-energy-
 D1;Neuchips;https://freehire.me/jobs/design-verification-dv-engineer-chuang-xin-zhi-hui-gu-fen-you-xian-gong-si-2ixjjuib;nessuna fonte (D1);"Familiarity with SystemVerilog and UVM" (6/11/2026);trovata: sarebbe C1
 fonte_velocita;PlanV, DVCon Europe 2025;https://dvcon-proceedings.org/wp-content/uploads/DVConEU_2025_paper_107.pdf;3 banchi UVM su Verilator: 1 passa, 1 si ferma nella compilazione, 1 nella corsa;tab. II: uvm_test_1 passa, uvm_test_2 si ferma in Verilate, uvm_test_cvv si ferma in Simulate;confermato
 C1;Microchip Technology;https://builtin.com/job/technical-staff-engineer-verification/8266726;fpga 1 (citazione "hardware prototyping");"Experience with FPGA-based acceleration platforms" (letto dalla revisione gstack review, giro 1);confermato
+verilator;FuriosaAI;https://furiosa.ai/career/hardware-senior-design-verification-engineer-4005781201;altra prova cercata il 19/12;"SystemVerilog/UVM-based methodologies" / "Python-based verification environment such as cocotb", Verilator non nominato;nessuna altra prova di Verilator
