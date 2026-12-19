@@ -52,7 +52,7 @@ nel cache di coursier, gli stessi file con lo stesso indirizzo; nessuno script d
 | **4 tile**, ognuno Rocket + Gemmini 16×16 | `Fnx4Gemmini16ProvaConfig` (BuildRoCC di Gemmini vale per ogni tile) | 154 MB | 461.177 | 4 hart su 4 con il valore giusto (0x6dbde01e), entro il ciclo 13.500 |
 | **8 tile**, ognuno Rocket + Gemmini 16×16 | `Fnx8Gemmini16ProvaConfig` | 306 MB | 910.172 | 8 hart su 8 con il valore giusto, entro il ciclo 16.000 |
 
-Generazione: 12-49 s e al massimo 5,3 GB di memoria (8 tile; `risultati/generazione.txt`): il piano B delle copie del 16×16 non è servito.
+Generazione: 12-49 s e al massimo 5,5 GB di memoria (8 tile: 5.331.200 KiB; `risultati/generazione.txt`): il piano B delle copie del 16×16 non è servito.
 Programma: `programma/main.c` (quello di `gemmini/programma/` con N = 32 possibile) e, per più tile,
 `programma/main_multi.c` + `start_multi.S`: ogni hart ha la sua pila e i suoi dati, usa il suo Gemmini, e l'hart 0
 controlla che tutti abbiano lo stesso valore. Tutte le uscite in `risultati/*-programma-verilator.txt` vengono da
@@ -89,13 +89,13 @@ lotti fanno gli stessi cicli: il programma intero, con Gemmini che lavora. Tabel
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Gemmini 16×16 (controllo; 20.000 cicli) | 2,37 MB | 3,19 MB | 44.199-50.935 | 19.874-19.982 | 0,39-0,45 (giro 4: 0,40-0,47) | 0,37-0,42 | - |
 | Gemmini 32×32 ridotto (49.000 cicli) | 2,87 MB | 5,04 MB | 30.042-34.261 | 10.816-11.025 | 0,32-0,36 | 0,36-0,40 | - |
-| **Gemmini 32×32 di serie** (49.000 cicli; tutte le 24 corse sotto) | 4,03 MB | 6,27 MB | 8.197-10.608 (tutte: 8.197-12.463) | 8.811-9.548 (tutte: 8.811-9.699) | **0,90-1,08; tutte le corse 0,76-1,08, mediana 0,91** | 0,88-1,00 | 0,89-0,96 |
+| **Gemmini 32×32 di serie** (49.000 cicli; tutte le 24 corse sotto, da 15.000 a 49.000 cicli) | 4,03 MB | 6,27 MB | 8.197-10.608 (tutte: 8.197-12.463) | 8.811-9.548 (tutte: 8.811-9.699) | **0,90-1,08; tutte le corse 0,76-1,08, mediana 0,91** | 0,88-1,00 | 0,89-0,96 |
 | **4 tile** (14.000 cicli) | 7,54 MB | 11,64 MB | 2.630-2.867 | 4.851-4.913 | **1,71-1,85 (mediana 1,76)** | 1,80-1,85 | 1,85-1,94 |
 | **8 tile** (16.000 cicli) | 14,24 MB | 22,83 MB | 1.175-1.234 | 2.339-2.449 | **1,98-2,01 (mediana 1,98)** | 1,99-2,01 | 1,71-1,77 |
 | Rocket a 64 core (giro 4, RIPORTATO) | 22,3 MB | 33 MB | 612-690 | 1.207-1.586 | 1,80-2,39 | - | 1,69-1,87 |
 
 - **Secondo modo** (`misura_esterna.sh`, file `esterna-*.txt`): il tempo di tutto il processo, avvio compreso, preso
-  da fuori con `date`, non dal cronometro dentro i banchi; 3 corse, cicli 2.000-15.000. Dà gli stessi numeri. Il
+  da fuori con `date`, non dal cronometro dentro i banchi; 3 corse, cicli 2.000-20.000. Dà gli stessi numeri. Il
   rapporto fra le mediane che `tabelle.py` scrive accanto controlla solo il conto, non la misura.
 - **Gemmini 32×32 di serie, 24 corse su un core**: le mie del primo giro (`misura-gemmini32serie-programma.txt`,
   `esterna-gemmini32serie.txt`), quelle del revisore esterno del giro 2 (RIPORTATO, `*-gemmini32serie-revisore.txt`:
@@ -122,7 +122,8 @@ del codice (`size`), non su quanto codice gira davvero per ciclo: `perf` non c'�
 
 **Compilazione (MISURATO, con altre corse sulla macchina: indicativa, `risultati/compila-*.txt`).** 8 tile: g++ dei
 lotti 12 min di CPU (6 min reali con 2 processi) contro 49 min di CPU di Verilator (25 min reali); in più per i lotti la
-conversione dal FIRRTL (2,3 min) e la generazione (20 s). 4 tile: 7 contro 26 min di CPU.
+conversione dal FIRRTL (2,3 min di CPU) e la generazione (20 s); per Verilator firtool e verilator (81 + 87 s di CPU).
+4 tile: 7 contro 26 min di CPU.
 
 ## 5. Cosa vuol dire per i clienti
 
@@ -140,7 +141,7 @@ test diversi nelle corsie SIMD non l'ho trovato).
 ## 6. Prossimo passo (a 0 €, con il piano B)
 
 1. **Chip più grande ancora: 16 tile** (`FnxNGemmini16ProvaConfig(16)`): dice se il vantaggio continua a salire o si
-   ferma intorno a 2×. Stima: generazione 2 min e circa 11 GB di memoria (8 tile: 5,3 GB), Verilator circa 1 ora di
+   ferma intorno a 2×. Stima: generazione 2 min e circa 11 GB di memoria (8 tile: 5,5 GB), Verilator circa 1 ora di
    compilazione. Piano B se non entra nei 15 GB: 12 tile.
 2. **Gemmini 64×64 di serie**: dice se un acceleratore grande da solo fa vincere i lotti come i tile (con il 32×32 siamo
    quasi al pareggio, 0,91). Piano B: 2 tile con Gemmini 32×32.
@@ -171,7 +172,7 @@ sottoagenti; Codex non c'è + revisore esterno nuovo, un'altra istanza di Claude
 
 **Giro 2** (stessa skill gstack completa, eseguita da un'istanza di Claude come nel giro 1, + revisore esterno nuovo).
 - gstack: **0 CRITICAL, 0 ALTI**, 1 MEDIO, 3 BASSI, 3 informativi. MEDIO: "sul 32×32 di serie i lotti non costano di
-  più" smentito dalle corse con 4 core (0,89-0,96) e da 8 corse su 11 sotto 1. BASSI: `prepara_chip.sh` si rompe con una
+  più" smentito dalle corse con 4 core (0,89-0,96) e da 7 corse su 11 sotto 1. BASSI: `prepara_chip.sh` si rompe con una
   cartella relativa (provato); nel §1 la tendenza senza l'eccezione del 32×32 ridotto e senza dire che il punto del
   Rocket a 64 core ha un altro metodo; il controllo `wfi` e i numeri con `-Os` senza file nel repo. Informativi: il
   commento "|c| ≤ 64" dei programmi non vale per N = 32 (valori veri da -16 a 39: nessuna saturazione); il confronto
@@ -189,3 +190,14 @@ sottoagenti; Codex non c'è + revisore esterno nuovo, un'altra istanza di Claude
   `fine-programma-wfi.txt` e `generazione.txt`; `-Os` etichettato RIPORTATO; commento dei programmi corretto.
   Non corretti, con il motivo: confronto delle memorie (servirebbe cambiare il banco del giro 4, che si usa da fuori; il
   testo dice già "registri") e la corsa teorica su FATTO (non può dare un falso GIUSTO).
+
+**Giro 3** (stessa skill gstack completa + revisore esterno nuovo, sulle correzioni del giro 2).
+- gstack: **0 CRITICAL, 0 ALTI**, 3 BASSI, 3 informativi. BASSI: "8 corse su 11" sono 7; i cicli del secondo modo
+  (fino a 20.000, non 15.000) e delle 24 corse (15.000-49.000, non tutte 49.000); `genera.sh` con un nome vuoto o `..`
+  cancellerebbe la cartella degli strumenti (provato con echo). Informativi: `prepara_chip.sh` riusa una cartella già
+  fatta senza confrontare lo sha (non è successo: sha uguali); i passi prima del g++ di Verilator non contati
+  (81 + 87 s a 8 tile); 5.331.200 KiB sono 5,5 GB, non 5,3.
+- Revisore esterno: **PULITO** (0 critici, 0 alti, 0 medi), 1 BASSO (gli stessi cicli). Ha rifatto il 32×32 di serie
+  a macchina ferma: 0,99-1,03, dentro 0,76-1,08; e 8 tile: 1,97-2,06.
+- Correzioni: tutte fatte (testo, nome controllato in `genera.sh`, 5,5 GB, passi di Verilator scritti). Non corretto:
+  il controllo dello sha in `prepara_chip.sh` (informativo, nessun effetto su questi risultati).

@@ -7,6 +7,7 @@
 #   bash genera.sh Fnx4Gemmini16ProvaConfig gen-4g16 16 16 4
 set -euo pipefail
 CONF=$1; NOME=$2; shift 2
+[[ "$NOME" =~ ^[A-Za-z0-9_-][A-Za-z0-9._-]*$ ]] || { echo "nome di cartella non valido: $NOME"; exit 1; }
 DEST=${DEST:-/home/claude/strumenti}
 QUI=$(cd "$(dirname "$0")" && pwd)
 source "$DEST/ambiente.sh"
