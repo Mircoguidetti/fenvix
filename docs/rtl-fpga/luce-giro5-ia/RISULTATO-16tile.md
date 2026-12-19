@@ -15,7 +15,10 @@ Etichette: MISURATO (oggi, da noi), STIMATO (calcolo o modello nostro), RIPORTAT
   (§2); velocità di lotti e Verilator sullo stesso core, con B = 8 e B = 4, 8 e 16 corsie; banda della memoria di un
   core secondo la grandezza dei dati; ricetta di compilazione di Verilator provata anche sugli 8 tile; 8 tile con 32
   corsie e 4 tile con 64 (stesso chip, più stato); larghezze delle parole toccate e operandi di larghezza diversa;
-  quota del chip nei 16 tile uguali.
+  quota del chip nei 16 tile uguali (108.279 operazioni per tile, uguale a 4 e 8 tile secondo il revisore gstack del
+  giro 5, RIPORTATO).
+- **RIPORTATO (revisore esterno del giro 4, programma non nel repo):** i 16 tile sono uguali anche nella struttura;
+  bastano 2 pezzi di tile per ciclo. Da rifare nel passo (a) del piano A.
 - **STIMATO:** la causa (dati per ciclo dei lotti più grandi della parte di cache che la macchina ci lascia, §4): è un
   calcolo da `size`, NT e dalla curva della banda, non una misura delle mancate letture (`perf` non c'è).
 - **NON verificato:** un server diverso (cache più grande o più piccola); 4 core occupati a 16 tile; la causa con un
@@ -45,7 +48,7 @@ server con meno L3 per core il calo arriva prima, anche a 8 tile (STIMATO, non m
 copie uguali del tile (108.279 operazioni ciascuna; MISURATO, `risultati/quota-tile-16g16.txt`, con lo script già nel
 repo per la stessa idea, `n4-memoria/quota_ripetuta.py`). Con un solo codice per tutti i tile, il codice per ciclo
 scende da 45,3 a circa 4,7-5,3 MB (STIMATO, §5). Insieme, in un secondo
-momento, le parole strette (lo stato da 80 a 18 MB). Stima 5 giorni per il codice condiviso, 3 per le parole strette (§5).
+momento, le parole strette (lo stato da 80 a 18 MB). Stima 5 giorni per il codice condiviso, 3 per le parole strette (STIMATO, §5).
 
 ## 2. Chip e correttezza (MISURATO)
 
@@ -147,8 +150,9 @@ compilatore FPGA (`docs/rtl-fpga/aziende-ai/ANALISI.md` I1; `docs/rtl-fpga/n4-me
 (95,71%) stanno nei 16 tile uguali, 108.279 per tile; fuori (bus, memoria, avvio) 77.624. Con un solo codice per tutti
 i tile il codice per ciclo sarebbe circa 4,29% + 95,71% / 16 = 10,3% di oggi, cioè circa 4,7 MB invece di 45,3
 (STIMATO: suppone il codice proporzionale alle operazioni). Con i byte per operazione ricavati dalle tre misure di
-`size` 4,75 MB (`analisi/codice_condiviso.py`, `risultati/codice-condiviso.txt`); il revisore esterno del giro 4, con
-un altro conto, 5,3 MB (RIPORTATO). In ogni caso meno codice dei 4 tile di oggi (11,6 MB, 1,8-2,0×).
+`size` (24,6 dentro i tile, 34,2 fuori; le operazioni fuori dai tile crescono con il bus: 28.061, 43.940, 77.624)
+5,33 MB (STIMATO, `analisi/codice_condiviso.py`, `risultati/codice-condiviso.txt`; lo stesso numero dei revisori
+esterni dei giri 4 e 5). In ogni caso meno codice dei 4 tile di oggi (11,6 MB, 1,8-2,0×).
 
 Controlli già fatti dal revisore esterno del giro 4 (RIPORTATO: suo programma, non nel repo; da rifare nel passo (a)
 del piano A): i 16 tile sono uguali anche nella struttura (operazioni, larghezze, costanti, registri, memorie: 0
@@ -256,3 +260,11 @@ Claude, solo i file e la domanda; Codex non c'è). Solo rilievi provati, con vot
 - Corretti: stima del piano B tornata a 3 giorni (gstack); codice condiviso 4,7-5,3 MB con un programma salvato
   (esterno); "pesa di più" etichettato come lettura STIMATO (esterno).
 - Aperti: nessuno.
+
+**Giro 5** (diff `e2fdfa71..f296d4ae` nel contesto di tutto il lavoro, due revisori nuovi).
+- gstack `review`: **pulito**, 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO. Nessun segreto nel diff (42 file, anche dentro i
+  `.xz` decompressi).
+- Revisore esterno: **pulito**, 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO.
+- Corretti: MEDIO (tutti e due), `codice_condiviso.py` teneva fisse le operazioni fuori dai tile: ora nodi − n ×
+  108.279, risultato 5,33 MB invece di 4,75; BASSI: etichetta STIMATO sui giorni in §1; i controlli RIPORTATO ora
+  anche in "Cosa ha verificato". Rilettura di queste correzioni: sotto.
