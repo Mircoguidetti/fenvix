@@ -15,8 +15,7 @@ Etichette: MISURATO (oggi, da noi), STIMATO (calcolo o modello nostro), RIPORTAT
   (§2); velocità di lotti e Verilator sullo stesso core, con B = 8 e B = 4, 8 e 16 corsie; banda della memoria di un
   core secondo la grandezza dei dati; ricetta di compilazione di Verilator provata anche sugli 8 tile; 8 tile con 32
   corsie e 4 tile con 64 (stesso chip, più stato); larghezze delle parole toccate e operandi di larghezza diversa;
-  quota del chip nei 16 tile uguali (108.279 operazioni per tile, uguale a 4 e 8 tile secondo il revisore gstack del
-  giro 5, RIPORTATO).
+  quota del chip nei tile uguali (108.279 operazioni per tile a 4, 8 e 16 tile, `risultati/quota-tile-*.txt`).
 - **RIPORTATO (revisore esterno del giro 4, programma non nel repo):** i 16 tile sono uguali anche nella struttura;
   bastano 2 pezzi di tile per ciclo. Da rifare nel passo (a) del piano A.
 - **STIMATO:** la causa (dati per ciclo dei lotti più grandi della parte di cache che la macchina ci lascia, §4): è un
@@ -152,7 +151,7 @@ i tile il codice per ciclo sarebbe circa 4,29% + 95,71% / 16 = 10,3% di oggi, ci
 (STIMATO: suppone il codice proporzionale alle operazioni). Con i byte per operazione ricavati dalle tre misure di
 `size` (24,6 dentro i tile, 34,2 fuori; le operazioni fuori dai tile crescono con il bus: 28.061, 43.940, 77.624)
 5,33 MB (STIMATO, `analisi/codice_condiviso.py`, `risultati/codice-condiviso.txt`; lo stesso numero dei revisori
-esterni dei giri 4 e 5). In ogni caso meno codice dei 4 tile di oggi (11,6 MB, 1,8-2,0×).
+esterni dei giri 4 e 5). In ogni caso meno codice dei 4 tile di oggi (11,6 MB di codice; vantaggio dei 4 tile 1,8-2,0×).
 
 Controlli già fatti dal revisore esterno del giro 4 (RIPORTATO: suo programma, non nel repo; da rifare nel passo (a)
 del piano A): i 16 tile sono uguali anche nella struttura (operazioni, larghezze, costanti, registri, memorie: 0
@@ -267,4 +266,15 @@ Claude, solo i file e la domanda; Codex non c'è). Solo rilievi provati, con vot
 - Revisore esterno: **pulito**, 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO.
 - Corretti: MEDIO (tutti e due), `codice_condiviso.py` teneva fisse le operazioni fuori dai tile: ora nodi − n ×
   108.279, risultato 5,33 MB invece di 4,75; BASSI: etichetta STIMATO sui giorni in §1; i controlli RIPORTATO ora
-  anche in "Cosa ha verificato". Rilettura di queste correzioni: sotto.
+  anche in "Cosa ha verificato".
+
+**Rilettura finale** (diff `f296d4ae..49b91d7e`, due revisori nuovi): gstack `review` **pulito** (0 CRITICO, 0 ALTO,
+0 MEDIO, 1 BASSO); revisore esterno **pulito** (0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSI). Tutti e due hanno rifatto da soli
+i conteggi a 4 e 8 tile (108.279 per tile, fuori 28.061 e 43.940) e il conto dei 5,33 MB in un secondo modo (coppie di
+punti: 5,05-5,54 MB). BASSI corretti senza cambiare numeri: salvati `risultati/quota-tile-4g16.txt` e
+`quota-tile-8g16.txt` (rifatti da me, stessi numeri dei revisori), la frase "11,6 MB, 1,8-2,0×" ora dice che il
+secondo numero è il vantaggio.
+
+Totale: 5 giri più la rilettura. Rilievi per giro (gstack / esterno): giro 1 0-1-1-3 / 0-0-2-2 (CRITICO-ALTO-MEDIO-
+BASSO); giro 2 0-0-2-3 / 0-0-2-1; giro 3 0-0-1-2 / 0-1-1-3; giro 4 0-0-0-1 / 0-0-0-2; giro 5 0-0-1-1 / 0-0-1-1;
+rilettura 0-0-0-1 / 0-0-0-2. Ultimo esito: pulito.

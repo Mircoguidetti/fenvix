@@ -1,7 +1,7 @@
 """Luce giro 5, 16 tile: stima del codice per ciclo con il codice dei tile scritto una volta (piano A).
 Byte di codice per operazione dentro e fuori dai tile, con i minimi quadrati sulle tre misure di `size` dei lotti B = 8
-(4, 8, 16 tile). Ogni tile ha 108.279 operazioni in tutti e tre i chip (quota_ripetuta.py, risultati/quota-tile-16g16.txt
-e revisori del giro 5); le operazioni fuori dai tile sono nodi - n x 108.279 (28.061, 43.940, 77.624: il bus cresce)."""
+(4, 8, 16 tile). Ogni tile ha 108.279 operazioni in tutti e tre i chip (quota_ripetuta.py, risultati/quota-tile-4g16.txt,
+8g16.txt e 16g16.txt); le operazioni fuori dai tile sono nodi - n x 108.279 (28.061, 43.940, 77.624: il bus cresce)."""
 import numpy as np
 
 tile_op = 108279                                # risultati/quota-tile-16g16.txt
