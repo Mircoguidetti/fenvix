@@ -5,21 +5,24 @@ Ripassa da capo le parti fatte troppo in fretta; se manca qualcosa, rifalla." St
 
 ## Cosa ha verificato / cosa NON ha verificato
 
-- **MISURATO:** gli orari dei commit (`TZ=UTC git log`), l'ora del file di Verilator usato nel ricontrollo
-  (`/home/claude/strumenti/inst/bin/verilator_bin`, 07:56 UTC), il contenuto dei file di ogni parte.
+- **MISURATO:** gli orari dei commit (`TZ=UTC git log`), le date dei file fuori dal repo (`stat`: nascita e ultima
+  scrittura), il contenuto dei file di ogni parte.
 - **NON misurato:** il tempo di ogni singola parte. Non ho registrato quando iniziava e finiva ciascuna; si vede solo
   quando è arrivato un commit. Le durate per parte qui sotto sono quindi "dentro quale intervallo è finita", non quanto è durata.
-- Il Verilator del ricontrollo ha la data 07:56, la stima è delle 07:55 e la prima stesura del ricontrollo è stata
-  committata alle 08:00: la compilazione (circa 30 minuti) è partita prima che scrivessi la stima. La stima quindi contava
-  come da fare un lavoro già in corso. Non so ricostruire meglio di così l'ordine dei primi minuti.
+- I primi minuti, dalle date dei file (MISURATO, `stat`): 07:49 sì di Mirco; 07:51:12 parte `installa.sh`
+  (`/home/claude/installa.log`); 07:54:39-07:54:56 `uvm/prepara.sh` (`/home/claude/prepara.log`); 07:55 stima;
+  07:56:34 `verilator_bin` pronto; 08:00 prima stesura del ricontrollo. La compilazione di Verilator è durata circa
+  **5 minuti**, non i circa 30 che la stima (riga 1e) e la mia memoria davano: è una ragione vera della distanza per la 1e.
+  La stima contava anche come da fare un lavoro già partito.
 
 ## In breve
 
 Le ore sono state molte meno per due ragioni, e solo la prima è buona.
 1. **Lavoro in parallelo (ragione buona).** La stima contava il lavoro come se lo facesse una persona in fila: fonti lette
-   una per una, 30-60 minuti per giro di revisione. Le ricerche, le prove e i revisori sono invece girati insieme: ogni
-   giro di revisione è durato 6-15 minuti fra un commit e l'altro (MISURATO), contro i 30-60 stimati, e i giri sono stati
-   23 (10 sul ricontrollo, 13 sul piano e sugli script).
+   una per una, 30-60 minuti per giro di revisione. Le ricerche, le prove e i revisori sono invece girati insieme: fra un
+   commit e l'altro i giri sono durati 6-12 minuti sul ricontrollo e 6-43 minuti sul piano (mediana 14; uno solo sopra i
+   20, il giro 2 con 43), contro i 30-60 stimati (MISURATO, `TZ=UTC git log`). I giri sono stati 23 (10 sul ricontrollo,
+   13 sul piano e sugli script).
 2. **Parti fatte a metà (ragione cattiva).** Tre parti del ricontrollo erano più corte del lavoro stimato e lo dicevano
    solo nei limiti: le ricerche su GitHub e la prova slang non rifatte (1a), le prove di emulatore e FPGA dei gruppi A e B
    non rilette (1c), il gruppo D cercato poco (1d). Le ho rifatte il 19/12 pomeriggio (`mercato/ricontrollo/RICONTROLLO.md`
@@ -36,21 +39,22 @@ Intervallo reale del passo 1: prima stesura 08:00, giri di revisione 1-10 fino a
 | 1b | Terzo modo per i gruppi | 1,5-2 h | `terzo_modo.py` (123 righe) dai file grezzi; la revisione ha provato che coglie un errore che i due modi vecchi non vedono | No (limite scritto: l'abbinamento dei nomi è lo stesso) | rifatto dopo R4: uguale a Python e awk |
 | 1c | Fonti a campione (A, B, C1) | 2-3 h | 15 file GitHub e la pagina degli sponsor riletti; 12 C1 a caso | **Sì**: le prove di emulatore e FPGA che separano A da B non rilette; 2 annunci del 17/12 non riletti | 11 su 11 prove di B confermate; cercato un emulatore per le 4 di A fuori dalla Cina: Western Digital ne ha uno (R4); annuncio Tenstorrent del 17/12 senza Verilator (R5, nessun effetto); annuncio Fractile confermato; 8 C1 "senza emulatore" rilette: 8 su 8 giuste |
 | 1d | Gruppo D, campione | 2-3 h | 11 aziende cercate con 16 ricerche, 3 "non cercate per tempo" | **Sì** | cercate le 3 mancanti e ricercate le 10 senza dati (13 ricerche in più): dati solo per Flex Logix (annuncio del 2022, UVM e Questa); nessuna con Verilator |
-| 1e | Prova UVM da zero | 1,5-2,5 h | Verilator ricompilato, prova rifatta, stessi errori; i revisori l'hanno rifatta altre 3 volte | No | non serve (l'hanno rifatta 6 volte i revisori del piano) |
+| 1e | Prova UVM da zero | 1,5-2,5 h | Verilator ricompilato (circa 5 minuti, non 30), prova rifatta (92 s), stessi errori; i revisori l'hanno rifatta altre 3 volte | No: era la stima a essere alta | non serve (l'hanno rifatta 6 volte i revisori del piano) |
 | 1f | Costo in un terzo modo | 1-1,5 h | 7 numeri scritti da zero, uguali | No | — |
 | 1g | Rapporto | 1 h | RICONTROLLO.md | No | sezioni 3-bis e 3-ter aggiunte |
-| 1h | gstack + revisore esterno, 2-4 giri | 2-4 h | 10 giri, 6-11 minuti l'uno | No: i giri sono veloci perché i revisori girano in parallelo | nuovo giro su questa passata |
+| 1h | gstack + revisore esterno, 2-4 giri | 2-4 h | 10 giri, 6-12 minuti l'uno | No: i giri sono veloci perché i revisori girano in parallelo | nuovo giro su questa passata |
 
 ## Parte per parte (passo 2: piano, stima 5,7-9,7 h)
 
-Intervallo reale: 09:26-12:55 (MISURATO, commit `2dbad82` ... `9261a5e`), circa 3,5 h.
+Intervallo reale: dalle 09:26 (ultimo commit del passo 1) alle 12:49 (commit `e4016c2`, ultimo giro e tempo reale),
+più la risposta a Mirco alle circa 12:55: circa 3,5 h (MISURATO, commit `2dbad82` ... `e4016c2`).
 
 | # | Lavoro | Stima | Fatto | Era troppo in fretta? |
 |---|---|---|---|---|
 | 2a | Letture per il piano | 0,5-1 h | lette STIMA di U8, margine, calendario | No |
 | 2b | Testo nuovo di PIANO-v4 | 2-3 h | fase 5, 5b, §3, §4, §7, §9 | No: 7 giri lo hanno corretto (3 ALTI: reset della UART, segnali interni, nome VERILATOR_BIN) |
 | 2c | Ore e margine con programma e secondo modo | 1-1,5 h | `margine.py` e `margine.awk`, uscite uguali | No |
-| 2d | gstack + revisore esterno | 2-4 h | 13 giri, 6-15 minuti l'uno | In parte: la prova P0 (slang) è scritta nel piano ma il 19/12 mattina non l'ho rifatta (venv sparito). Rifatta ora: uguale |
+| 2d | gstack + revisore esterno | 2-4 h | 13 giri, 6-43 minuti l'uno (mediana 14) | In parte: la prova P0 (slang) è scritta nel piano ma il 19/12 mattina non l'ho rifatta (venv sparito). Rifatta ora: uguale |
 | 2e | Commit e push | 0,2 h | fatti | No |
 
 ## Quanto è durata la seconda passata

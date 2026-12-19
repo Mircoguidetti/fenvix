@@ -341,7 +341,7 @@ emulatori Palladium, ZeBu, Veloce e prototipi FPGA (HAPS, Protium) per B, C2 e m
 | N8 | In Cina vendere è difficile e i dati non ci sono (90,5% in D) | Cina | regola del compito; §3 |
 
 **Il mercato è troppo piccolo? Con i soli test Verilator, quello che si vede oggi è piccolo; un massimo non lo
-abbiamo.** 7 aziende in A e 11 in B, contate da fonti pubbliche, sono un minimo rispetto al gruppo D (ma 7 delle 15 fuori
+abbiamo.** 6 aziende in A e 12 in B, contate da fonti pubbliche, sono un minimo rispetto al gruppo D (ma 7 delle 15 fuori
 dalla Cina hanno una prova debole, §2: senza la pagina degli sponsor A 6 e B 10, `calcoli/uscita_gruppi_senza_sponsor.txt`) (il 48,4% fuori dalla Cina è nel gruppo
 D, e le 217 aziende fuori dalla Cina sono un campione dei nomi noti, non tutto il mercato). Il conto dell'incasso (STIMATO, prezzo medio, PREZZI.md §4.2:
 44.620 $ l'anno per cliente con 1 macchina, 133.860 $ con 3; `calcoli/uscita_piccoli.txt`): se tutte e 18 comprassero
@@ -444,6 +444,9 @@ Verilator erano esempi di una libreria, che per la regola di §2 non contano): i
 quelli dopo lo spostamento. La conclusione regge (il mercato dei soli test Verilator che si vede oggi è piccolo; l'incasso è un ordine di grandezza e un massimo del numero di aziende non lo abbiamo); dettagli, numeri nuovi (fuori dalla Cina, 36 aziende
 C1 non nominano né un emulatore né prototipi FPGA: è un massimo di quelle che non ne usano uno, per esempio Arm usa
 Palladium) e revisioni in `ricontrollo/RICONTROLLO.md`.
+Una seconda passata lo stesso giorno (chiesta da Mirco, `ricontrollo/RICONTROLLO.md` §3-bis) ha riletto le prove di
+emulatore e FPGA di B, cercato un emulatore per le aziende di A, ricercato il campione di D1 e riletto 8 delle 36 C1:
+Western Digital passa da A a B (R4); A+B resta 18, quindi incasso e soglie non cambiano.
 
 ## 11. Tempo contro la stima
 

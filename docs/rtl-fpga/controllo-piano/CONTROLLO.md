@@ -207,7 +207,7 @@ sola (`contratti/ISA.md` r. 57 della versione 2; era la r. 46 della versione 1).
 
 Con l'ISA v4 (due cicli in volo, stato in doppia copia, r. 282-287) la regola "a motore fermo fra due Vcycle" va
 riscritta: la lettura deve prendere la copia del ciclo giusto. Si stima con l'ISA v4, come gli altri costi che l'ISA
-v2 porta (r. 286-287).
+v4 porta (r. 286-287).
 
 ### N2. Fase 5b: debug a fotografia sul motore vero (5,5-7,5 g, dopo la prova finale della fase 5)
 
