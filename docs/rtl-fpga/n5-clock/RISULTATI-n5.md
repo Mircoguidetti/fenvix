@@ -25,7 +25,7 @@ Verificato (MISURATO, programmi e risultati in `lab/rtl-fpga/n5-clock/`):
 - Guscio (T10): 25 forme di banco SystemVerilog e 5 forme di banco C++ misurate contro Verilator.
 
 NON verificato:
-- **Rilievi aperti dopo il giro 6 dei revisori del codice (sezione 8): 3 alti, tutti già presenti prima di N5.**
+- **Rilievi aperti dopo il giro 6 dei revisori del codice (sezione 8): 2 buchi (3 rilievi alti, uno visto da tutti e due i revisori), già presenti prima di N5.**
   Il convertitore accetta e il modello sbaglia in silenzio (1) con una funzione che scrive una variabile del modulo,
   chiamata nella stessa istruzione che legge quella variabile (`mm[k] <= g(a)` con `k = k + 1` dentro `g`: 4.994
   differenze su 10.000 cicli, rifatto qui) e (2) con un assegnamento usato come espressione fuori dai blocchi con
