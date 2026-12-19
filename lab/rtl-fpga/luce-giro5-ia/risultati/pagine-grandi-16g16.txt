@@ -3,3 +3,7 @@ corsa 1 con pagine grandi: AnonHugePages 407552 kB, Rss 464164 kB, cicli*corsie 
 corsa 1 senza pagine grandi: AnonHugePages 0 kB, Rss 463576 kB, cicli*corsie al secondo 383
 corsa 2 con pagine grandi: AnonHugePages 409600 kB, Rss 465968 kB, cicli*corsie al secondo 374
 corsa 2 senza pagine grandi: AnonHugePages 0 kB, Rss 463584 kB, cicli*corsie al secondo 379
+# zona del codice (r-xp, lotti_b8 a 16 tile, con GLIBC_TUNABLES=glibc.malloc.hugetlb=1) in /proc/PID/smaps. MISURATO 19/12/2026.
+Size:              44248 kB
+AnonHugePages:         0 kB
+FilePmdMapped:         0 kB

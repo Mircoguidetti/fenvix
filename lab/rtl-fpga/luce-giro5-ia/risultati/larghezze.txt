@@ -1,4 +1,4 @@
-# analisi/larghezze.py: larghezza delle parole di stato toccate a ogni ciclo (T e R) e stato con parole strette, in byte e in righe di cache da 64 B; 16 corsie in 2 blocchi da 8. MISURATO 19/12/2026 (conteggio sul FNX-IR e sul codice generato).
+# analisi/larghezze.py: larghezza delle parole di stato toccate a ogni ciclo (T e R) e stato con parole strette, in byte e in righe di cache da 64 B; 16 corsie in 2 blocchi da 8 (ultima riga: B = 4, 4 blocchi). MISURATO 19/12/2026 (conteggio sul FNX-IR e sul codice generato).
 == 4g16
 NT ricostruito 517334; parole toccate di T 106999; parole di R 50244
   fino a  1 bit: T 55014 (51.4%), R 25559 (50.9%)
@@ -10,6 +10,7 @@ byte con 16 corsie: oggi T 13.7 MB + R 6.4 MB = 20.1 MB; parole strette T 3.2 MB
 righe di cache con 16 corsie, oggi (T e R da 64 B): T 213998 (13.7 MB) + R 100488 (6.4 MB) = 20.1 MB
 righe di cache con 16 corsie, strette, ordine di oggi: T 80274 (5.1 MB) + R 22132 (1.4 MB) = 6.6 MB
 righe di cache con 16 corsie, strette, compatte: T 49992 (3.2 MB) + R 22132 (1.4 MB) = 4.6 MB
+righe di cache con 16 corsie e B = 4 (parole da 8 byte): T 273800 (17.5 MB) + R 100488 (6.4 MB)
 == 8g16
 NT ricostruito 1021569; parole toccate di T 210581; parole di R 99644
   fino a  1 bit: T 109778 (52.1%), R 50715 (50.9%)
@@ -21,6 +22,7 @@ byte con 16 corsie: oggi T 27.0 MB + R 12.8 MB = 39.7 MB; parole strette T 6.3 M
 righe di cache con 16 corsie, oggi (T e R da 64 B): T 421162 (27.0 MB) + R 199288 (12.8 MB) = 39.7 MB
 righe di cache con 16 corsie, strette, ordine di oggi: T 157584 (10.1 MB) + R 43976 (2.8 MB) = 12.9 MB
 righe di cache con 16 corsie, strette, compatte: T 98238 (6.3 MB) + R 43976 (2.8 MB) = 9.1 MB
+righe di cache con 16 corsie e B = 4 (parole da 8 byte): T 538324 (34.5 MB) + R 199288 (12.8 MB)
 == 16g16
 NT ricostruito 2032069; parole toccate di T 423399; parole di R 198444
   fino a  1 bit: T 219014 (51.7%), R 101027 (50.9%)
@@ -32,3 +34,4 @@ byte con 16 corsie: oggi T 54.2 MB + R 25.4 MB = 79.6 MB; parole strette T 12.7 
 righe di cache con 16 corsie, oggi (T e R da 64 B): T 846798 (54.2 MB) + R 396888 (25.4 MB) = 79.6 MB
 righe di cache con 16 corsie, strette, ordine di oggi: T 316172 (20.2 MB) + R 87654 (5.6 MB) = 25.8 MB
 righe di cache con 16 corsie, strette, compatte: T 198018 (12.7 MB) + R 87654 (5.6 MB) = 18.3 MB
+righe di cache con 16 corsie e B = 4 (parole da 8 byte): T 1080240 (69.1 MB) + R 396888 (25.4 MB)

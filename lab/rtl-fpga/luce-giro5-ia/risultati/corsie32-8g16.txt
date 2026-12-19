@@ -1,4 +1,4 @@
-# 8 tile: stesso chip, solo più corsie. 3 corse alternate, taskset -c 2, 2000 cicli per tutti; Verilator vl3; lotti B=8 con 16 corsie (stato T+R toccato 39,7 MB + codice 22,8 MB) e con 32 corsie (79,4 MB + 22,8 MB, sopra la soglia della banda). MISURATO 19/12/2026, macchina libera.
+# 8 tile: stesso chip, solo più corsie. 3 corse alternate, taskset -c 2, 2000 cicli per tutti; Verilator vl3; lotti B=8 con 16 corsie (stato T+R toccato 39,7 MB + codice 22,8 MB) e con 32 corsie (79,4 MB + 22,8 MB, sopra la soglia della banda). MISURATO 19/12/2026, macchina libera. Comando scritto a mano; lo stesso con lo script: bash misura_corsie_n.sh NOME /tmp/g5/8g16/vl3/vl /tmp/g5/8g16/lotti 2000 16 32 3 2 USCITA.
 corsa 1 verilator 1111 lotti_16corsie 2256 rapporto_16 2.031 lotti_32corsie 1446 rapporto_32 1.302
 corsa 2 verilator 1149 lotti_16corsie 2156 rapporto_16 1.876 lotti_32corsie 1357 rapporto_32 1.181
 corsa 3 verilator 1046 lotti_16corsie 1838 rapporto_16 1.757 lotti_32corsie 1185 rapporto_32 1.133

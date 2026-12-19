@@ -87,3 +87,7 @@ for nome, rt in (('oggi (T e R da 64 B)', righe_ora - len(erre) * nb), ('strette
     rrig = len(erre) * nb if nome.startswith('oggi') else righe_r
     print(f'righe di cache con {CORSIE} corsie, {nome}: T {rt} ({rt * 64 / 1e6:.1f} MB) + R {rrig} '
           f'({rrig * 64 / 1e6:.1f} MB) = {(rt + rrig) * 64 / 1e6:.1f} MB')
+# B = 4 (come oggi, parole da 8 byte): una parola è 32 byte per blocco, mezza riga; le parole toccate sono sparse
+righe_b4 = len({t // 2 for t in toccate}) * (CORSIE // 4)
+print(f'righe di cache con {CORSIE} corsie e B = 4 (parole da 8 byte): T {righe_b4} ({righe_b4 * 64 / 1e6:.1f} MB) + R '
+      f'{len(erre) * 32 * (CORSIE // 4) // 64} ({len(erre) * 32 * (CORSIE // 4) / 1e6:.1f} MB)')

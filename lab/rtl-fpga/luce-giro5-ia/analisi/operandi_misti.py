@@ -1,5 +1,6 @@
 """Luce giro 5, 16 tile: quanti nodi del FNX-IR hanno un operando in una fascia di larghezza diversa da quella del
-risultato (fasce 1, 8, 16, 32, 64 bit e oltre). Con parole strette (piano A) ognuno di questi chiede una conversione.
+risultato, con le fasce delle parole strette di larghezze.py (fino a 8 bit in 1 byte, 16 in 2, 32 in 4, 64 in 8,
+oltre in più parole). Con parole strette ognuno di questi chiede una conversione.
 Le costanti non contano (si scrivono già nella larghezza giusta). Uso: python3 -I operandi_misti.py CHIP.fnx"""
 import collections
 import os
@@ -9,7 +10,7 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(QUI, '..', '..', 'fase1', 'fnxir'))
 import fnx as FNX  # noqa: E402
 
-FASCE = (1, 8, 16, 32, 64, float('inf'))
+FASCE = (8, 16, 32, 64, float('inf'))
 fascia = lambda w: next(x for x in FASCE if w <= x)  # noqa: E731
 f = FNX.leggi_testo(open(sys.argv[1]).read())
 tot, misti, per_op = 0, 0, collections.Counter()

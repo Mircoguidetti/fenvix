@@ -1,0 +1,4 @@
+# 4 tile, Verilator di prepara_chip.sh, macchina libera: 3 corse alternate, taskset -c 2; 2000 cicli per tutti; lotti B=8 con 16 e con 64 corsie. MISURATO 19/12/2026.
+corsa 1 verilator 2438 lotti_16corsie 4834 rapporto_16 1.983 lotti_64corsie 3465 rapporto_64 1.421
+corsa 2 verilator 2673 lotti_16corsie 4891 rapporto_16 1.830 lotti_64corsie 3246 rapporto_64 1.214
+corsa 3 verilator 2445 lotti_16corsie 4822 rapporto_16 1.972 lotti_64corsie 3335 rapporto_64 1.364

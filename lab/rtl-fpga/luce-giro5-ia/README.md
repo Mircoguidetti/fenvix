@@ -17,5 +17,7 @@ del giro 4 (`luce-giro4/lotti_grandi/`).
 - **16 tile** (`docs/rtl-fpga/luce-giro5-ia/RISULTATO-16tile.md`): `genera.sh Fnx16Gemmini16ProvaConfig gen-16g16 16 16 16`;
   Verilator con `vl_grande.sh CARTELLA [PROCESSI]` (la ricetta di `prepara_chip.sh` non entra in 15 GB: dopo
   `prepara_chip.sh`, che si ferma a g++ di Verilator); lotti B = 4 con `bash ../luce-giro4/lotti_grandi/fai.sh 4 2`
-  nella cartella dei lotti. Misure: `misura_corsie.sh` (8 e 16 corsie), `misura_b.sh` (B = 8 e B = 4);
-  `banda/banda.c` (banda di un core); `analisi/parole_toccate.py` e `analisi/larghezze.py` (stato toccato a ogni ciclo).
+  nella cartella dei lotti. Misure: `misura_corsie.sh` (8 e 16 corsie), `misura_corsie_n.sh` (due numeri di corsie qualsiasi), `misura_b.sh`
+  (B = 8 e B = 4);
+  `banda/banda.c` (banda di un core); `analisi/parole_toccate.py` e `analisi/larghezze.py` (stato toccato a ogni ciclo), `analisi/operandi_misti.py`
+  (operandi di larghezza diversa); quota nei tile uguali con `../n4-memoria/quota_ripetuta.py` (`risultati/quota-tile-16g16.txt`).
