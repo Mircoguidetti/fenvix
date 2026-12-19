@@ -1,9 +1,9 @@
-# Banco dei registri della corsia a gruppo: piano della prova (19/12/2026, versione 5)
+# Banco dei registri della corsia a gruppo: piano della prova (19/12/2026, versione 7)
 
 Richiesta: Mirco, 19/12 13:47 UTC ("Si" alla proposta del §6 punto 1 di `../RISULTATO.md`: sintesi gratuita del
 banco a gruppo; se non regge, piano B con due gruppi da 4). Programmi in `lab/rtl-fpga/corsia-calendario/registri/`,
 risultati in `RISULTATI.md` (questa cartella). Regole: 0 €, solo questa cartella, motore e compilatore usati da fuori.
-Versione 5 dopo i giri 1-4 di revisione (plan-eng-review e revisore esterno, NON PULITO; rilievi in fondo).
+Il sì di Mirco ai 4.096 registri della corsia è del 19/12 alle 16:14 UTC. La storia delle revisioni è in fondo.
 
 ## Cosa ha verificato / cosa NON ha verificato (questo piano)
 
@@ -12,7 +12,10 @@ Versione 5 dopo i giri 1-4 di revisione (plan-eng-review e revisore esterno, NON
   `contratti/ISA.md`; BRAM -2 della VU47P a 637 MHz in READ_FIRST (Vivado, `vivado-licenza/RISULTATI.md` §3); motore
   a 250 MHz nel piano (`luce-giro4/RISULTATO.md` r. 68); istruzioni con fino a 4 registri letti (`a b c d`,
   `contratti/isa.csv`, `LUT`; `ADDC`, `SUBB`, `MUX`, `LST` con 3).
-- **MISURATO dai revisori del giro 1** (sonde in `/tmp`, da rifare qui con un programma salvato): letture per ciclo
+- **MISURATO dai revisori dei giri 1-6** (sonde in `/tmp`, da rifare qui con un programma salvato, passo 1): con i
+  banchi per chi scrive, 1.134 arrivi vivi insieme sul Rocket a 6 core e 2.085 registri sulla FPGA 6 del Rocket a 64
+  core (oltre 2.048: da qui i 4.096); sui calendari veri del piano B 1 e B 2 somma al più 2.085 su 4.096 e banco più
+  pieno al più 159 su 256 (Rocket a 6 core, corsa lunga, B 2: 2.080 in tutto); inoltre: letture per ciclo
   fino a 25-29 (non "circa 16"); scritture fino a 8 dalle istruzioni + 8 dagli arrivi; sul Rocket piccolo il 54% degli
   archi corsia → corsia è letto esattamente Lf cicli dopo (serve l'inoltro); valori fissi (stato, costanti) 42% dei
   registri e fino a 19 letture su 26 in un ciclo; banchi per scrittore +6-11% di registri.
@@ -37,8 +40,8 @@ Versione 5 dopo i giri 1-4 di revisione (plan-eng-review e revisore esterno, NON
 
 Ogni valore scritto **durante** il Vcycle ha un solo nodo che lo scrive: un'istruzione della corsia, uno `scrivi`, o
 un arrivo di `invio` / `copia`. Il compilatore mette ogni valore nel banco di chi lo scrive, e i banchi sono
-**intervalli fissi di indirizzi** (come Rn nella ISA v2), così il banco si ricava dall'indirizzo e la codifica
-dell'istruzione non cambia:
+**intervalli fissi di indirizzi** (come Rn nella ISA v2), così il banco si ricava dall'indirizzo (4 bit alti) e non serve
+un campo in più per il banco:
 - **8 banchi dei posti** (banco i = posto i della corsia, 1 scrittura per ciclo);
 - **8 banchi degli arrivi** (banco j = porta d'arrivo j, 1 arrivo per porta per ciclo): il calendario sceglie la
   porta di ogni invio verso la corsia (oggi accetta nf = 8 arrivi per ciclo senza porta, `Regole.arrivi`). Le porte
@@ -52,10 +55,27 @@ dell'istruzione non cambia:
   dopo le letture, la `copia` dopo l'ultima lettura). Il loro banco si fissa **prima** del calendario (posto dello
   `scrivi`, porta d'arrivo della `copia`), e il calendario poi rispetta quella scelta.
 
-**Banchi:** 16 banchi da 128 indirizzi (2.048 / 16: 8 dei posti, 8 degli arrivi; i valori dell'host riempiono i posti
-liberi). Ogni banco ha un tetto di 128 registri, misurato al passo 1; se non basta, piano B (sotto). Con 128 × 17 bit
-una copia sta in LUTRAM (lettura senza clock) o in un RAMB18: si sintetizzano tutte e due (per il RAMB18 con
-`(* ram_style = "block" *)`: senza, Yosys la mette in LUTRAM, 6 RAM64M8, prova del giro 4).
+**Banchi (deciso da Mirco il 19/12):** la corsia ha **4.096 registri**, 16 banchi da 256 indirizzi: **gli 8 banchi
+degli arrivi negli indirizzi 0-2.047** (porta d'arrivo = bit 10-8 dell'indirizzo), perché il `SEND` dei core normali
+ha `rd` da 11 bit (`isa.csv`; `ISA.codifica(..., rd=2048)` dà errore, prova del giro 6); gli 8 banchi dei posti negli
+indirizzi 2.048-4.095; i valori dell'host riempiono i posti liberi. I campi dei registri delle istruzioni dei core veloci sono
+da 12 bit (le loro memorie di programma sono a parte, quindi la codifica dei core normali non cambia; la codifica dei
+core veloci si scrive nel passo 2, con i campi che con 12 bit non stanno più in 64 bit, per esempio `LUT` con 5
+registri e `f`). Perché: con 2.048 registri e i banchi per chi scrive il revisore del giro 5 ha misurato 1.134 arrivi
+vivi insieme sul Rocket a 6 core (più di 8 × 128) e 2.085 registri sulla FPGA 6 del Rocket a 64 core (più di 2.048).
+Ogni banco ha un tetto di 256 registri, misurato al passo 1. Con 256 × 17 bit una copia sta in LUTRAM (12 RAM64M8 + 17
+LUT6 + 4 LUT3 = 117 LUT con Yosys 0.72, prove dei giri 5 e 6: 64 copie 7.488 LUT) o in un RAMB18: si sintetizzano
+tutte e due (per il RAMB18 con `(* ram_style = "block" *)`: senza, Yosys la mette in LUTRAM, prova del giro 4). La
+LUTRAM si legge senza clock e va bene con il contratto di tempo del passo 2. Il RAMB18 ha la lettura registrata:
+l'indirizzo del ciclo X + 1 si registra sullo stesso fronte in cui si scrive il valore del ciclo X, e la lettura dà il
+valore vecchio (prova del revisore esterno, giro 6, Verilator: scritto al ciclo 2, letto 0 al ciclo 3 e il valore
+giusto al 4). Con il RAMB18 servono quindi anche l'inoltro a distanza Lf + 1 e quello degli arrivi al primo ciclo
+utile (8 porte d'arrivo × 32 porte di lettura), contati nelle celle e nella frequenza.
+
+**Tetto dei banchi nel calendario:** il calendario sceglie il posto (e la porta d'arrivo) fra quelli il cui banco ha un
+registro libero per tutta la vita del valore, tenendo una riserva di registri per banco per i valori già pronti; se un
+nodo non trova posto, il calendario si ferma con un errore (niente VCPL) e si riprova con una riserva più grande. Si
+scrive quante volte succede e con che riserva.
 
 **Letture:** una porta di lettura è (posto s, campo k), con k = a, b, c, d (32 porte). Ogni banco ha **4 copie, una
 per campo**: il campo k di tutti gli 8 posti legge la copia k. Vincolo: fra gli 8 posti, per ogni campo k, al più
@@ -72,14 +92,16 @@ che per quel codice operativo sono registri** (maschera ricavata da `isa.csv`: l
 del revisore esterno, giro 3, `SHL rd, 200, #5` e `ADD rd, 2, 300` → 5 OR 2 = 7). La maschera è un decodificatore nel
 ciclo di emissione e si sintetizza con il resto. Ogni porta prende l'uscita della copia k del banco del suo indirizzo.
 
-**Regole della ISA che la corsia cambia** (la codifica no): L diversa per i core veloci (§1: L uguale per tutti);
+**Regole della ISA che la corsia cambia:** 4.096 registri e campi da 12 bit nei core veloci (§1 e §7: 2.048 e 11
+bit); L diversa per i core veloci (§1: L uguale per tutti);
 fino a 8 arrivi per ciclo, uno per porta (§4: uno per core); banchi per chi scrive al posto delle due parti pipeline /
-rete (§2.5); vincolo delle letture per gruppo. Il modello di riferimento della prova Verilator segue queste regole.
+rete (§2.5); vincolo delle letture per campo. Il modello di riferimento della prova Verilator segue queste regole.
 
 ## Passi (stima da senior, lavoro per lavoro)
 
 1. **Porte misurate dai calendari veri** (`porte.py`, usa `calendario_corsia.py` da fuori; 2,5 h). Corse:
-   PicoRV32 k 16, Rocket piccolo k 64, Rocket grande k 128, Rocket a 6 core k 256, gruppo:isa, nf 8, **calendario
+   PicoRV32 k 16, Rocket piccolo k 64, Rocket grande k 128, Rocket a 6 core k 256 (`br6_k256_Lf2_s2` e la corsa lunga
+   `br6_k256_Lf2_s2_lungo` con le opzioni LUNGO di `rifai.sh`, quella del 2,01×), gruppo:isa, nf 8, **calendario
    finale del piano B 2**; Rocket a 64 core, FPGA 6 e 3 (le più piene: 1.931 e 1.920 registri), con il piano B 1 come
    nei `.json` (il B 2 lì non c'è) (quello delle forchette 2,01-2,84×; i calendari non sono nei `.json`, quindi si rifanno con
    le stesse opzioni di `rifai.sh` e il programma si ferma se il VCPL rifatto ≠ VCPL del `.json`; `affina` e
@@ -92,15 +114,16 @@ rete (§2.5); vincolo delle letture per gruppo. Il modello di riferimento della 
    normali a cui vanno. Misure: per ciclo, letture (totali e indirizzi diversi per banco e campo), scritture per tipo; istruzioni che
    leggono due o più valori dallo stesso banco; archi corsia →
    corsia per distanza (quanti chiedono l'inoltro); registri per banco con il riuso del compilatore dentro il banco,
-   somma contro 2.048 e massimo per banco contro 128; indirizzi diversi per banco e per campo per ciclo, con un'assegnazione dei posti e
+   somma contro 4.096 e massimo per banco contro 256; indirizzi diversi per banco e per campo per ciclo, con un'assegnazione dei posti e
    delle porte d'arrivo scelta per abbassarli. Secondo conto indipendente dai nodi del grafo (stesse somme).
-2. **Percorso dei dati della corsia in Verilog** (`corsia_*.v`, 6 h con la prova da capo a fondo), parametri: posti S (8 o 4), Lf (2 o 4), banchi
+2. **Percorso dei dati della corsia in Verilog** (`corsia_*.v`, 4 h), parametri: posti S (8 o 4), Lf (2 o 4), banchi
    e copie r, porte di lettura 4 × S, porte d'arrivo A (8). Varianti: (a) replica piena (una copia per porta di lettura, nessun vincolo:
    riferimento); (b) LVT completo (riferimento); (c) banchi per scrittore con 4 copie per campo, maschera dei campi e OR degli indirizzi
-   (sopra; copie in LUTRAM e in RAMB18), e la variante a 2 copie; (c2) come (c) con banchi di dimensione scelta dal
-   compilatore (16 registri di confine caricati all'inizio e un confronto per porta: serve se un banco supera 128,
-   probabile sul Rocket a 64 core, 1.931 / 16 = 121 in media); (d) piano B: due gruppi da 4, ognuno con i suoi 2.048
-   registri in 8 banchi da 256 (4 dei posti, 4 degli arrivi), 4 copie per campo, 4 porte d'arrivo, SEND fra i gruppi. Ogni variante con **inoltro** (le scritture a distanza Lf, misurate al passo 1, prese
+   (sopra; copie in LUTRAM e in RAMB18), e la variante a 2 copie; (c2), solo se al passo 1 un banco supera 256:
+   banchi di dimensione scelta dal compilatore, con copie profonde 512 (24 RAM64M8 per copia, o un RAMB18), 16 registri
+   di confine caricati all'inizio, e per ogni porta il confronto con i confini e l'indirizzo dentro il banco
+   (indirizzo − base, una sottrazione da 12 bit nel ciclo di emissione, sintetizzata e cronometrata); (d) piano B: due
+   gruppi da 4, ognuno con i suoi 2.048 registri in 8 banchi da 256 (4 dei posti, 4 degli arrivi), 4 copie per campo, 4 porte d'arrivo, SEND fra i gruppi. Ogni variante con **inoltro** (le scritture a distanza Lf, misurate al passo 1, prese
    dai risultati prima che siano nel banco) e con un'ALU per posto che fa le operazioni della corsia di `isa.csv`
    (tranne `LLD`/`LST`, che restano nei core normali; `MUL`/`MULH` nei DSP). Contratto di tempo: per Lf 2,
    lettura del banco nel ciclo di emissione, ALU nel ciclo dopo, scrittura nel banco al ciclo t + 2 e inoltro per chi
@@ -109,41 +132,45 @@ rete (§2.5); vincolo delle letture per gruppo. Il modello di riferimento della 
    semplice della ISA: programmi a caso che rispettano i vincoli, con istruzioni a costante (`SHL`, `SLICE`, `SEND`,
    `SET`...) nello stesso ciclo di letture dello stesso banco, letture a distanza esatta Lf, Lf + 1 e più lontane,
    scrittura all'ultimo ciclo del Vcycle (t + Lf = VCPL), scritture dell'host su tutte e 4 le copie, arrivi alle 8
-   porte nello stesso ciclo e letti al primo ciclo utile, `scrivi` che legge in a e b. **Prova da capo a fondo**
-   (2 h): il calendario vero della corsia di PicoRV32 k 16 (718 istruzioni), con registri per banco, maschera e OR,
-   rigiocato in Verilator con un valore a caso per ogni scrittura: ogni lettura deve dare il valore del registro
-   logico giusto (confronto con un riferimento scritto dal calendario, non dall'hardware).
+   porte nello stesso ciclo e letti al primo ciclo utile, un `SEND` da un core normale verso un indirizzo
+   d'arrivo, `scrivi` che legge in a e b. Verilator si chiama dopo
+   `. /home/claude/strumenti/ambiente.sh` (5.054).
 3. **Celle con Yosys** (`sintesi.sh`, 0,5 h): BRAM, LUT, LUTRAM, FF, DSP per variante; quanti core normali costa ogni
    variante per FPGA con il conto di N4 (`conti_a2.sh`: minimo fra BRAM, URAM, LUT e LUTRAM, non solo BRAM). Si
-   contano anche le parti che non sono percorso dei dati: 8 memorie di programma (P = 4.096 istruzioni da 64 bit per
-   posto, ISA §1: circa 8 URAM, STIMATO), 8 decodificatori, 8 copie della tabella delle funzioni di `LUT`. I
+   contano anche le parti che non sono percorso dei dati: 8 memorie di programma (P = 4.096 istruzioni per posto, ISA §1;
+   con i campi da 12 bit `LUT` chiede 4 + 5 + 5 × 12 = 69 bit, quindi ≤ 72 bit e 1 URAM288 da 4K × 72 per posto: circa
+   8 URAM, STIMATO; se il passo 2 sceglie più di 72 bit, il doppio), 8 decodificatori, 8 copie della tabella delle funzioni di `LUT`. I
    collegamenti diretti corsia ↔ core normali (fino a k core → 8 porte d'arrivo e 8 partenze → fino a k core, con k
    fino a 256, a `salto` cicli; più gli `xinvio` della corsia verso lo scambio fra FPGA) restano NON verificati in
    questa prova: si scrive quanti core sono davvero (passo 1) e si stima il costo dei due incroci da 17 bit in LUT
    (STIMATO) sul numero misurato.
-4. **Vincolo nel calendario** (5 h + corse): file nuovo che estende il calendario a lista con posto e porta d'arrivo scelti
+4. **Vincolo nel calendario e prova da capo a fondo** (7 h + corse): file nuovo che estende il calendario a lista con posto e porta d'arrivo scelti
    all'emissione, banco di stato, copie, costanti e ingressi fissato prima, "al più un indirizzo diverso per banco
-   per campo per ciclo" (campi fisici, sopra), al più un arrivo per porta per ciclo e massimo di registri per banco; VCPL rimisurato
-   con 4 copie (e con 2 come variante, e con i banchi a dimensione scelta se un banco supera 128), con `migliora` e `affina` come nel §3 di
+   per campo per ciclo" (campi fisici, sopra), al più un arrivo per porta per ciclo e tetto di 256 registri per banco (regola sopra); VCPL rimisurato
+   con 4 copie (e con 2 come variante, e con i banchi a dimensione scelta se un banco supera 256), con `migliora` e `affina` come nel §3 di
    `../RISULTATO.md` (i banchi dei valori fissi si rifanno a ogni passo di `affina`). `verifica` estesa in un file
    nuovo, indipendente dal calendario: ogni valore nel banco di chi lo scrive, un indirizzo per banco per campo per
-   ciclo, un arrivo per porta per ciclo, al più 128 registri per banco. Piano B: due gruppi da 4 (forma nuova del calendario accanto a `gruppo` e `separati`: 4 posti e 4 porte d'arrivo
+   ciclo, un arrivo per porta per ciclo, al più 256 registri per banco. Piano B: due gruppi da 4 (forma nuova del calendario accanto a `gruppo` e `separati`: 4 posti e 4 porte d'arrivo
    per gruppo, banchi come in (d), SEND fra i gruppi con il salto fra core veloci), VCPL sulle stesse corse.
+   **Prova da capo a fondo** (2 h, dopo il calendario vincolato): il calendario vincolato del piano B 2 della corsia
+   di PicoRV32 k 16 (827 istruzioni nella corsia senza vincolo, `m1_k16_Lf2_s2.json`), con registri per banco, maschera
+   e OR, rigiocato in Verilator sul Verilog del passo 2 con un valore a caso per ogni scrittura: ogni lettura deve dare
+   il valore del registro logico giusto (riferimento scritto dal calendario, non dall'hardware).
 5. **Frequenza** (1 h di file + la corsa di Mirco): involucri e `prova.tcl` copiati, periodo 4 ns (250 MHz) e un
    secondo periodo più stretto per il margine. Chiede il sì di Mirco (circa 1 €, STIMATO sul costo della prova del
    19/12). Senza il sì: la frequenza resta NON verificata e si scrive cosa la decide (celle e livelli di logica di Yosys).
 6. **Documento e revisione** (4 h): `RISULTATI.md`, gstack `review` completa + revisore esterno fino a PULITO.
 
-Totale STIMATO 19 ore di lavoro (somma dei passi: 2,5 + 6 + 0,5 + 5 + 1 + 4), più le corse e le attese (la versione 1 diceva 9-11: non contava
+Totale STIMATO 19 ore di lavoro (somma dei passi: 2,5 + 4 + 0,5 + 7 + 1 + 4), più le corse e le attese (la versione 1 diceva 9-11: non contava
 inoltro, ALU, vincolo certo e porte d'arrivo).
 
 ## Piani B
 
 - Banco per scrittore troppo caro o vincolo che alza troppo il VCPL: due gruppi da 4 (passo 4), poi core separati (già
   misurati: 1,65-1,87× contro il migliore di oggi).
-- Somma dei banchi oltre 2.048 o un banco pieno: banchi di dimensione scelta dal compilatore con un registro di
-  confine per banco caricato all'inizio (logica in più da misurare); in ultimo un bit in più nell'istruzione dei core
-  veloci (decisione di Mirco, si propone solo con i numeri).
+- Un banco oltre 256: variante (c2) (passo 2), con gli arrivi sempre sotto 2.048. Somma oltre 4.096: banchi da 512
+  (8.192 registri, campi da 13 bit, e anche il `SEND` dei core normali con `rd` più largo; si propone a Mirco con i
+  numeri), oppure core separati.
 - Lf 2 che non chiude a 250 MHz: Lf 4 (già misurato nel calendario: tabella del §3 di `../RISULTATO.md`).
 - Vivado non usabile: Yosys dà le celle; la frequenza si dice NON verificata con il motivo.
 
@@ -198,10 +225,27 @@ di c2: a 2.048 righe 34.816 LUT, circa 64 core; prova da capo a fondo prima del 
 piano B 2 di PicoRV32 k 16 ha 827 istruzioni nella corsia, non 718; Verilator si trova solo dopo
 `. /home/claude/strumenti/ambiente.sh`).
 
-**Fermo dopo 5 giri (regola di CLAUDE.md).** Proposta di correzione, da approvare: la corsia ha **4.096 registri**
+**Fermo dopo 5 giri (regola di CLAUDE.md).** Proposta di correzione, approvata da Mirco il 19/12 alle 16:14 UTC: la corsia ha **4.096 registri**
 (16 banchi da 256), con campi dei registri da 12 bit solo nelle istruzioni dei core veloci (hanno le loro memorie di
 programma, quindi la codifica dei core normali non cambia); il tetto di 256 per banco lascia margine sui numeri
 misurati (1.134 / 8 = 142 in media nei banchi degli arrivi); il calendario tiene una riserva di registri per banco e,
 se si ferma, lo dice con un errore. Costo STIMATO: le copie in LUTRAM raddoppiano (64 copie da 256 × 17: 768 RAM64M8,
 circa 6.100 LUT contro 3.000). Poi la prova da capo a fondo va dopo il passo 4, con il calendario del piano B 2
 (827 istruzioni), e Verilator si chiama dopo `ambiente.sh`.
+
+**Versione 6** (dopo il sì di Mirco del 19/12 16:14 UTC alla proposta del giro 5): 4.096 registri e campi da 12 bit nei
+core veloci; tetto di 256 per banco con la regola del calendario e l'errore se si ferma; (c2) con profondità 512 e
+sottrazione per porta; prova da capo a fondo spostata nel passo 4, sul calendario vincolato (827 istruzioni); Verilator
+con `ambiente.sh`.
+
+**Giro 6.** plan-eng-review: **PULITO**, 0 critici, 0 alti, 1 MEDIO (banchi degli arrivi da mettere negli indirizzi
+0-2.047: il `SEND` dei core normali ha `rd` da 11 bit), 3 BASSI (`LUT` con campi da 12 bit chiede 69 bit, sta in un
+URAM da 72; le copie in LUTRAM sono 117 LUT l'una, 7.488 in tutto, non 6.100; il Rocket a 6 core ha due corse, va
+nominata la lunga). Misura del revisore sui calendari veri (piano B 1 e B 2, VCPL e registri uguali ai `.json`):
+somma al più 2.085 su 4.096 (51%), banco più pieno al più 159 su 256 (62%), Rocket a 6 core lungo B 2 2.080 (più di
+2.048). Revisore esterno: **PULITO**, 0 critici, 0 alti, 1 MEDIO (con le copie in RAMB18 la lettura registrata dà il
+valore vecchio a distanza Lf + 1 e agli arrivi: provato con Verilator), 1 BASSO (lo stesso `rd` da 11 bit del
+`SEND`). Correzioni: tutte, in questa versione 7.
+
+**Rilettura della versione 7** (revisore esterno nuovo): **PULITO**, 0 critici, 0 alti, 0 medi, 2 BASSI (intestazione
+ancora alla versione 6; sezione in cima senza le misure dei giri 5 e 6). Correzioni: tutte e due.
