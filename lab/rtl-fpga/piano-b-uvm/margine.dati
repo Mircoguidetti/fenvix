@@ -10,7 +10,8 @@ piano;U5b;6;10
 piano;parte 1;6;10
 nuova;P0;1;2
 nuova;P1;1;2
-nuova;U5c;1;2
+nuova;U5c parte 1;1;2
 cocotb;K0;2;3
 cocotb;K1-K2;9;15
-p2;P2;4;8
+b5;U5c parte 2;2;4
+b5;P2;4;8
