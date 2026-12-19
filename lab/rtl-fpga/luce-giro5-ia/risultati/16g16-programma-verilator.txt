@@ -1,0 +1,1 @@
+finito entro il ciclo 28000 (controllo ogni 500); valore 0x6dbde01e, atteso 0x6dbde01e; hart con lo stesso valore 16 su 16; mcycle 27819; GIUSTO

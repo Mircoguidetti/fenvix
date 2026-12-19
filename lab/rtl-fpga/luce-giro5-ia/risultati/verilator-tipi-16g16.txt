@@ -1,0 +1,6 @@
+# Verilator a 16 tile (vl3): tipi delle variabili in VFnxRocketTop___024root.h (grep -ohE, uniq -c). CData 1 byte, SData 2, IData 4, QData 8, VlWide più parole da 4 byte. MISURATO 19/12/2026.
+ 246939 CData
+  64448 IData
+  11538 QData
+  22953 SData
+   4853 VlWide

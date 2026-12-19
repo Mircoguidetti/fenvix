@@ -1,0 +1,6 @@
+# 8g16 con la ricetta di vl_grande.sh (taratura). MISURATO 19/12/2026.
+file delle asserzioni: VFnxRocketTop___024root__1.cpp
+g++ -O1 del solo VFnxRocketTop___024root__1.cpp: 23 s reali, 22 s di CPU, 991540 KB massimi, uscita 0
+g++ verilator vl3 (resto: fast -O3, slow -O1): 280 s reali, 553 s di CPU, 509092 KB massimi, uscita 0
+   text	   data	    bss	    dec	    hex	filename
+15155490	   3944	   2728	15162162	 e75b32	/tmp/g5/8g16/vl3/vl

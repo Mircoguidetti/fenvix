@@ -142,7 +142,8 @@ test diversi nelle corsie SIMD non l'ho trovato).
 
 1. **Chip più grande ancora: 16 tile** (`FnxNGemmini16ProvaConfig(16)`): dice se il vantaggio continua a salire o si
    ferma intorno a 2×. Stima: generazione 2 min e circa 11 GB di memoria (8 tile: 5,5 GB), Verilator circa 1 ora di
-   compilazione. Piano B se non entra nei 15 GB: 12 tile.
+   compilazione. Piano B se non entra nei 15 GB: 12 tile. **Fatto il 19/12: `RISULTATO-16tile.md`** (a 16 tile il vantaggio
+   scende: mediana 0,90 a macchina libera; causa e soluzione lì).
 2. **Gemmini 64×64 di serie**: dice se un acceleratore grande da solo fa vincere i lotti come i tile (con il 32×32 siamo
    quasi al pareggio, 0,91). Piano B: 2 tile con Gemmini 32×32.
 3. **Lotti più piccoli** (giro 4 §7 punto 1: le ottimizzazioni di Verilator sul FNX-IR prima dei lotti): il codice dei

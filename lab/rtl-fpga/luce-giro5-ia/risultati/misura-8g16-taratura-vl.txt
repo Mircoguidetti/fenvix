@@ -1,0 +1,6 @@
+# 8 tile, Verilator di serie del giro 5 (prepara_chip.sh): 5 corse alternate, taskset -c 2; Verilator 3000 cicli (+8 di reset), lotti 3000 cicli (+11) con 16 corsie. MISURATO 19/12/2026.
+corsa 1 verilator 1107 lotti_b8 1862 rapporto_b8 1.682
+corsa 2 verilator 1040 lotti_b8 2111 rapporto_b8 2.030
+corsa 3 verilator 1150 lotti_b8 2301 rapporto_b8 2.001
+corsa 4 verilator 1069 lotti_b8 2345 rapporto_b8 2.194
+corsa 5 verilator 1165 lotti_b8 2315 rapporto_b8 1.987

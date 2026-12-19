@@ -1,0 +1,25 @@
+# 16g16: tempi dei passi (tempo.py) e dimensioni (size). MISURATO 19/12/2026, con altre corse sulla macchina (indicativo). Le righe con uscita diversa da 0 sono le prove fallite (memoria) descritte nel RISULTATO.
+converti: 185 s reali, 273 s di CPU, 4015104 KB massimi, uscita 0
+genera_lotti: 46 s reali, 46 s di CPU, 2464732 KB massimi, uscita 0
+g++ lotti B=8: 902 s reali, 1793 s di CPU, 628276 KB massimi, uscita 0
+firtool: 72 s reali, 175 s di CPU, 2808712 KB massimi, uscita 0
+verilator: 254 s reali, 252 s di CPU, 3607252 KB massimi, uscita 0
+g++ verilator: 143 s reali, 275 s di CPU, 13629948 KB massimi, uscita 2
+verilator --no-assert: 55 s reali, 55 s di CPU, 3538024 KB massimi, uscita 0
+g++ verilator --no-assert: 9 s reali, 13 s di CPU, 335080 KB massimi, uscita 0
+g++ -O1 del solo file delle asserzioni (root__2): 0 s reali, 0 s di CPU, 18552 KB massimi, uscita 1
+g++ -O1 del solo file delle asserzioni (root__2), senza PCH: 73 s reali, 73 s di CPU, 1977696 KB massimi, uscita 0
+g++ -O2 del solo file delle asserzioni (root__2), senza PCH: 133 s reali, 133 s di CPU, 13053216 KB massimi, uscita 0
+file delle asserzioni: VFnxRocketTop___024root__3.cpp
+g++ -O2 del solo VFnxRocketTop___024root__3.cpp: 75 s reali, 74 s di CPU, 13967120 KB massimi, uscita 1
+file delle asserzioni: VFnxRocketTop___024root__3.cpp
+g++ -O1 del solo VFnxRocketTop___024root__3.cpp: 58 s reali, 57 s di CPU, 1835936 KB massimi, uscita 0
+g++ verilator vl3 (resto: fast -O3, slow -O1): 571 s reali, 1130 s di CPU, 930280 KB massimi, uscita 0
+verifica_programma (Verilator con VPI, -O1, del banco della fase 1): 1015 s reali, 1655 s di CPU, 6310488 KB massimi, uscita 0
+g++ verilator (vl2, --output-split-cfuncs 5000): 115 s reali, 224 s di CPU, 13758812 KB massimi, uscita 2
+g++ -O3 solo root__3 (-j1): 82 s reali, 81 s di CPU, 13967316 KB massimi, uscita 2
+g++ -O3 solo root__11 di vl3 (split 5000, cfuncs 1000): 87 s reali, 86 s di CPU, 13965912 KB massimi, uscita 2
+   text	   data	    bss	    dec	    hex	filename
+45338386	   1344	     16	45339746	2b3d462	/tmp/g5/16g16/lotti/lotti_b8
+29869762	   3944	   2728	29876434	1c7e0d2	/tmp/g5/16g16/vl3/vl
+ 290095	   3944	   2728	 296767	  4873f	/tmp/g5/16g16/vlna/vl

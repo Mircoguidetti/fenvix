@@ -370,4 +370,6 @@ corse per giro, RIPORTATO dai revisori).
 - Giro 8 dei revisori del codice (19/12; i due revisori puliti): la prova a caso della revisione gstack ha trovato
   una differenza silenziosa, il registro senza valore iniziale con reset asincrono che circt-verilog toglie (era un
   limite scritto nel contratto). Per la condizione di Mirco ("0 differenze silenziose") ora si ferma; la prova a caso
-  ha questi registri nella grammatica.
+  ha questi registri nella grammatica, e con loro ha trovato lo stesso buco anche senza reset (`if (c) r <= 4;`):
+  si ferma ogni registro senza valore iniziale che circt-verilog sostituisce con una costante diversa da 0 (deciso da
+  Claude, da rivedere; i registri sostituiti con 0, come in PicoRV32, sono giusti e passano).
