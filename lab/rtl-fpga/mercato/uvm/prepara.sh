@@ -12,16 +12,12 @@ case "$W" in *[!A-Za-z0-9/._+-]*) echo "la cartella di lavoro può contenere sol
 cd "$W"
 prendi() { # cartella url commit [percorsi sparsi...]
   local d=$1 u=$2 c=$3; shift 3
-  # già pronta solo se il checkout è finito (HEAD esiste); uno scaricamento interrotto si rifà da capo
-  # si cancella solo uno scaricamento interrotto di questo script (git lo legge, nessun HEAD, origine = $u);
-  # qualsiasi altra cosa non si tocca
-  if [ -d "$d/.git" ]; then
-    git -C "$d" rev-parse -q --verify HEAD >/dev/null && return 0
-    git -C "$d" rev-parse --git-dir >/dev/null || { echo "git non legge $d: non lo tocco"; exit 2; }
-    # e solo se l'origine è quella che mette questo script (config --get: remote get-url applicherebbe insteadOf)
-    [ "$(git -C "$d" config --get remote.origin.url)" = "$u" ] || { echo "$d non viene da $u: non lo tocco"; exit 2; }
-    rm -rf -- "$d"
-  elif [ -e "$d" ]; then echo "$d esiste e non è uno scaricamento: non lo tocco"; exit 2; fi
+  # già pronta solo se il checkout è finito (git scrive HEAD per ultimo). Lo script non cancella mai nulla: se la
+  # cartella c'è ma non è pronta (scaricamento interrotto o cartella d'altri) si ferma e chiede di toglierla a mano.
+  if [ -d "$d/.git" ] && git -C "$d" rev-parse -q --verify HEAD >/dev/null; then return 0; fi
+  if [ -e "$d" ] || [ -L "$d" ]; then
+    echo "$d c'è ma non è uno scaricamento finito: non lo tocco. Se è uno scaricamento interrotto, toglilo a mano e rilancia"; exit 2
+  fi
   git init -q "$d"; git -C "$d" remote add origin "$u"
   if [ $# -gt 0 ]; then git -C "$d" sparse-checkout set "$@"; fi
   git -C "$d" fetch -q --depth 1 --filter=blob:none origin "$c"

@@ -158,8 +158,7 @@ Revisore esterno: **PULITO** (0/0/1/1). Rifatta la corsa vera (uguale al repo: "
 diversi: 0"), scoreboard rotto a mano ("10, diversi: 10"), casi nuovi di `prepara.sh`.
 - M1 `prepara.sh` cancellava anche un repo git dell'utente senza commit con uno dei 5 nomi (provato: `git init ex`,
   file dentro, uscita 0 e file perso). Corretto: si cancella solo se l'origine (`config --get remote.origin.url`) è
-  quella che mette lo script; se no uscita 2. Resta escluso solo un'interruzione fra `git init` e `remote add`: esce con
-  2 e chiede di togliere la cartella a mano (nessuna perdita).
+  quella che mette lo script; se no uscita 2 senza toccare nulla (superato al giro 11: lo script non cancella più).
 - B1 senza z3 gli avvisi di Verilator sono più di uno. Corretto: "solo avvisi di Verilator".
 
 gstack (`19-review-giro10.md`): **PULITO** 0/0/0/1 (skill INCOMPLETE come ai giri 8-9: niente strumento Agent
@@ -168,3 +167,15 @@ nell'istanza), stesso rilievo M1 del revisore esterno con lo stesso rimedio, pro
 Prove del 19/12 (MISURATO) sulla copia del banco: repo dell'utente senza commit in `ex` → uscita 2, file intatto;
 scaricamento interrotto dopo `remote add` → riscaricato a `e2c9b49`, uguale all'originale, uscita 0; tutto pronto →
 uscita 0.
+
+## Giro 11, rilettura (19/12/2026, commit cba68ad)
+
+Revisore esterno: **PULITO** (0/0/0/2). gstack (`20-review-giro11.md`): **PULITO** 0/0/0/1 (skill INCOMPLETE come ai
+giri 8-10). Il rilievo comune: `prepara.sh` cancellava ancora una cartella dell'utente con la stessa origine e HEAD
+senza commit (ramo orfano, o `git init` + `remote add` a mano). Il secondo basso del revisore: due frasi del giro 10 qui
+sopra imprecise (corrette).
+Correzione: dopo quattro giri di casi sempre più stretti, `prepara.sh` **non cancella più nulla**. Se una delle 5
+cartelle c'è ma non è uno scaricamento finito (HEAD assente), esce con 2 e chiede di toglierla a mano; uno scaricamento
+interrotto si riprende così. Prove del 19/12 (MISURATO) su una copia: tutto pronto → 0 (268 righe); `ex` con
+`git init`, origine giusta e un file dell'utente → 2, file intatto; `ex` tolta a mano → riscaricata a `e2c9b49`, uguale
+all'originale, uscita 0.
