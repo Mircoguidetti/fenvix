@@ -92,3 +92,16 @@ limite di `esegui.sh` (CDPATH, argomento vuoto, spazi nel percorso, `cd` senza c
 argomento obbligatorio, `cd --`, uscita 2 con spazi, `cd "$W" || exit 2`, `rm -f obj_*.log` prima delle corse.
 Provati il 19/12: senza argomento, argomento vuoto, CDPATH esportata e spazi escono con 2 senza cancellare nulla; l'uso
 normale con cartella relativa dà ancora 29/26/3 e UVM_ERROR 0.
+
+## Giro 7, rilettura (19/12/2026, commit 8dbd55c)
+
+Revisore esterno: **PULITO** (0/0/0/3). Rifatti gli script con cartelle relative e casi limite.
+- B1 `LOG` che non si può usare (un file al posto della cartella): lo script andava avanti. Corretto: uscita 2.
+- B2 `FNX_VERILATOR_DIR` con dentro una cartella chiamata `verilator`: passava il controllo. Corretto: `-f` e `-x`.
+- B3 `prepara.sh` con percorso relativo e senza argomento. Corretto: argomento obbligatorio, cartella resa assoluta,
+  controllo dei caratteri.
+
+gstack (`16-review-giro7.md`): **PULITO** 0/0/0/2 (caratteri jolly come `[` nel percorso; `LOG` non controllato,
+stesso B1). Corretto: `esegui.sh` e `prepara.sh` accettano solo lettere, cifre e `/ . _ + -` nel percorso (uscita 2).
+Provati il 19/12 (MISURATO): `LOG` = file, cartella `verilator`, percorso con `[1]`, `prepara.sh` senza argomento
+escono tutti con 2; l'uso normale con cartelle relative dà ancora Verilator 5.054, 29/26/3 errori e UVM_ERROR 0.

@@ -5,8 +5,11 @@
 # Genera con regtool di OpenTitan (non modificato) i due file che FuseSoC produrrebbe: pacchetto RAL e asserzioni CSR della UART.
 # Costruisce la lista dei file (uart_abs.f) con elenco_file.py (risolutore dei .core senza FuseSoC).
 set -eu
-W=$1; QUI=$(cd "$(dirname "$0")" && pwd)
-mkdir -p "$W"; cd "$W"
+unset CDPATH; QUI=$(cd "$(dirname "$0")" && pwd)
+[ -n "${1:-}" ] || { echo "manca la cartella di lavoro"; exit 2; }
+mkdir -p -- "$1"; W=$(cd -- "$1" && pwd)   # assoluta: finisce dentro uart_abs.f
+case "$W" in *[!A-Za-z0-9/._+-]*) echo "la cartella di lavoro può contenere solo lettere, cifre e / . _ + -: $W"; exit 2;; esac
+cd "$W"
 prendi() { # cartella url commit [percorsi sparsi...]
   local d=$1 u=$2 c=$3; shift 3
   [ -d "$d/.git" ] && return 0

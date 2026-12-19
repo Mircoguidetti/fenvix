@@ -6,13 +6,14 @@
 set -u; unset CDPATH   # CDPATH cambierebbe i cd relativi qui sotto
 [ -n "${1:-}" ] || { echo "manca la cartella di lavoro (uso: bash esegui.sh /cartella)"; exit 2; }
 W=$(cd -- "$1" 2>/dev/null && pwd) || { echo "cartella di lavoro $1 non trovata"; exit 2; }
-case "$W" in *[[:space:]]*) echo "la cartella di lavoro non può contenere spazi: $W"; exit 2;; esac
-QUI=$(cd "$(dirname "$0")" && pwd); LOG=${LOG:-$QUI/log}; mkdir -p "$LOG"; LOG=$(cd "$LOG" && pwd)
+case "$W" in *[!A-Za-z0-9/._+-]*) echo "la cartella di lavoro può contenere solo lettere, cifre e / . _ + -: $W"; exit 2;; esac
+QUI=$(cd "$(dirname "$0")" && pwd); LOG=${LOG:-$QUI/log}
+mkdir -p -- "$LOG" 2>/dev/null && LOG=$(cd -- "$LOG" && pwd) || { echo "cartella LOG non utilizzabile: $LOG"; exit 2; }
 # la cartella del Verilator nuovo diventa assoluta una volta sola (il blocco di Antmicro fa cd ex); il nome non è
 # VERILATOR_BIN, che Verilator legge già come nome del suo programma (bin/verilator, docs/guide/environment.rst)
 if [ -n "${FNX_VERILATOR_DIR:-}" ]; then
   FNX_VERILATOR_DIR=$(cd "$FNX_VERILATOR_DIR" && pwd) || { echo "cartella FNX_VERILATOR_DIR non trovata"; exit 2; }
-  [ -x "$FNX_VERILATOR_DIR/verilator" ] || { echo "in $FNX_VERILATOR_DIR non c'è il programma verilator (serve la cartella bin)"; exit 2; }
+  [ -f "$FNX_VERILATOR_DIR/verilator" ] && [ -x "$FNX_VERILATOR_DIR/verilator" ] || { echo "in $FNX_VERILATOR_DIR non c'è il programma verilator (serve la cartella bin)"; exit 2; }
   export FNX_VERILATOR_DIR
 fi
 cd "$W" || exit 2
