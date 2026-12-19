@@ -22,3 +22,24 @@ Rilievi e cosa ho fatto (prima ho controllato ogni prova; tutte reggono):
 - B1 / gstack 6: 50 M$ di SemiAnalysis era un esempio. Tolto dalla tabella come cliente, scritto come esempio.
 - B2 / gstack 7: Wilson 2024 ora punta al PDF, dove le due frasi ci sono (lette con lo strumento).
 - B3: la cartella `gstack/` ora c'è. B4: deepchip 580 ora RIPORTATO. B5: link al PDF Cadence aggiunto.
+
+## Giro 2 (19/12/2026, revisore nuovo)
+
+Esito: **NON PULITO** (0 CRITICO, 1 ALTO, 2 MEDIO, 6 BASSO). Conti rifatti (uguali), file del repo e fonti web
+rilette (uguali); trovata in più una conferma Synopsys 21/10/2024 ("capacity is maxed out" nei picchi, DICHIARATO).
+Skill gstack dello stesso giro (`03-…`, `04-…`): NON PULITO, 0 CRITICO, 1 ALTO, 1 MEDIO, 4 BASSO (specialisti
+applicati da una sola istanza, senza Agent).
+
+Rilievi (prove controllate da me) e correzioni:
+- Revisore A1 ALTO: in regressione (w = 0) decide il costo della licenza per ora contro L*, non S_c; le soglie 1,58 e
+  2,43 sono per w = 0,25. Prova: `../MERCATO.md` righe 300-308 e `calcoli/uscita_costo.txt`. Corretto in §1 punti 2 e 4
+  e §5 (riga nuova: prezzo della licenza per ora, non pubblico).
+- gstack A1 ALTO: il conto contro l'emulatore valeva solo con il banco riscritto; con lo stesso banco UVM l'emulatore va
+  meno di 10 volte la simulazione (Mentor). Aggiunti `banco_uvm.py` e `.awk` (uscite uguali): emulatore più caro di noi
+  per ogni S_c sopra 0,68-1,70. §1 punto 2 ora divide i due casi.
+- Revisore M1: con l'hardware da comprare 0,14-2,04, segno non deciso: scritto. Revisore M2: Cadence e Metrics ora
+  DICHIARATO/obiettivo, tolto "spesso". gstack M1: riga nuova in §5 sul prezzo dell'affitto dell'emulatore (non pubblico).
+- Bassi: ammortamento 5-7 anni ora RIPORTATO (SemiAnalysis, frase riletta); 2% → 2,7%; Rizzatti pubblicato il
+  24/02/2023; ZeBu Cloud "consumption-based", senza unità; intervallo S_c senza ESSENT e Snyder, scritto; hardware ZeBu
+  con software Palladium, scritto; Metrics RIPORTATO anche in `conti.py`/`.awk`; "l'emulatore pieno è solo uno dei
+  motivi" corretto; la nostra compilazione "ordine di grandezza", non misura diretta.

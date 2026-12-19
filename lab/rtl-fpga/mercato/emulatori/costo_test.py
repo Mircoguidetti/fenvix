@@ -2,7 +2,7 @@
 # emulatore $/h di solo software: 228-571 (EMULATORI.md §2, conti.py punto 2)
 # velocita' emulatore / nostro traguardo: 21,6-50,4 (ANALISI.md §1 punto 3)
 # f2.48xlarge 15,84 $/h; prezzo medio nostro 23 $/h (PREZZI.md §1)
-# hardware: capacita' 2,5-50 M$ (EMULATORI.md §2), ammortamento 5-7 anni: ipotesi (STIMATO), non letta in una fonte
+# hardware: capacita' 2,5-50 M$ (EMULATORI.md §2), ammortamento 5-7 anni: RIPORTATO, SemiAnalysis "The 5-7 year depreciation schedule" (su Palladium); qui usato anche per ZeBu nel caso basso (STIMATO)
 emu_lo, emu_hi = 2e6/8760, 5e6/8760
 v_lo, v_hi = 21.6, 50.4
 for nome, noi in (("solo f2", 15.84), ("f2 + prezzo medio 23", 15.84 + 23)):
