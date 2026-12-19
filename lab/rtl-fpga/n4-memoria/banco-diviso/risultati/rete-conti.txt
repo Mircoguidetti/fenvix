@@ -1,0 +1,8 @@
+python rf_diviso_rete256: BRAM36 6 LUT in più 72 bit LUTRAM 0 | core per FPGA 280/336
+python rf_diviso_rete512: BRAM36 6 LUT in più 72 bit LUTRAM 0 | core per FPGA 280/336
+python rf_diviso_rete256_lutram: BRAM36 4 LUT in più 540 bit LUTRAM 24576 | core per FPGA 420/504
+python rf_diviso_rete512_lutram: BRAM36 4 LUT in più 1076 bit LUTRAM 49152 | core per FPGA 420/504
+awk rf_diviso_rete256: BRAM36 6 LUT in più 72 bit LUTRAM 0 | core per FPGA 280/336
+awk rf_diviso_rete512: BRAM36 6 LUT in più 72 bit LUTRAM 0 | core per FPGA 280/336
+awk rf_diviso_rete256_lutram: BRAM36 4 LUT in più 540 bit LUTRAM 24576 | core per FPGA 420/504
+awk rf_diviso_rete512_lutram: BRAM36 4 LUT in più 1076 bit LUTRAM 49152 | core per FPGA 420/504

@@ -1,0 +1,6 @@
+# registri_divisi.py /tmp/n4/c64/rocket.fnx --F 8 --k 256
+sha256 FNX-IR 8c776d27000c6f7c; R 2048; core 2048; compilazione 2032 s
+massimo per core: P 361, N 134, H 1041, E 82, T 1246
+core che non stanno nel banco diviso: 2047 su 2048; motivi {'E>0': 2047}
+VALORI VIVI insieme, massimo per core: Pv 350, Nv 133, Hv 1041; core che non stanno con un allocatore per metà: 0 su 2048 (Pv > 1024: 0, Nv > 1024: 0, Hv troppi: 0)
+P: mediana 204, 99° percentile 349; core con P > 1024: 0
