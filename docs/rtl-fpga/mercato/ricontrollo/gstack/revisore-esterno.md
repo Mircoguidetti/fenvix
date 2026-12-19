@@ -62,3 +62,27 @@ GitHub, sponsor, PlanV, annuncio di FuriosaAI, comunicato EdgeCortix.
   MERCATO.md aggiornato (18 con Verilator, B 11, C1 83, soglie 27 e 68).
 - B1 righe nuove di fonti-verificate.csv nel file sbagliato (spostate); B2 §8 diceva che ogni giro aveva rifatto la prova
   UVM (corretto); B3 totale di STIMA.md (17,5-27,5 h); B4 "7 delle 16" in MERCATO.md (7 delle 15).
+
+## Giro 7 (19/12/2026, revisore nuovo)
+
+Esito: **NON PULITO** (0 CRITICO, 1 ALTO, 0 MEDIO, 3 BASSO). Ha rifatto gli 11 comandi di §9 e i programmi del
+ricontrollo (uguali byte per byte), i numeri dei documenti, i riassunti UVM; letto in rete GEM tab. II, pagina degli
+sponsor, BSG PR 797, PlanV, Antmicro, PIANO-v4 riga 498: tutto confermato.
+- A1 ALTO: "il mercato è troppo piccolo" (MERCATO.md "In breve" punto 4 e §7, RICONTROLLO "In breve") dice più dei
+  dati: A e B sono un minimo, il campione D1 non dà limiti e le 217 aziende sono un campione; l'incasso 0,80-2,4 M$
+  tratta il minimo come tutto il mercato. Difesa cercata: lo stesso documento scrive "minimo" e "nessun limite", quindi
+  il rilievo è provato. Corretto: "il mercato che si vede è piccolo, almeno 18 aziende e almeno 0,80-2,4 M$; un
+  massimo non lo abbiamo". La parte operativa (C1 molto più grande di A+B, quindi Piano B) resta.
+- B1 "lo nominano 25" in MERCATO §7 (24). Corretto.
+- B2 "11 comandi di §9" (§9 ne ha 15; detto quali sono esclusi). Corretto.
+- B3 GEM "la più recente e la meno favorevole" (BSG PR 797 è più recente e meno favorevole). Corretto.
+
+## Giro 8 (19/12/2026, revisore nuovo)
+
+Esito: **PULITO** (0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO). Ha rifatto gli 11 comandi di §9, i programmi del ricontrollo,
+la prova UVM (29/26/3) e la prova slang (uguale); letto GEM, BSG, Altair, PlanV, Antmicro, Snyder, sponsor, AWS Builder
+Center, FuriosaAI, Tachyum, Enfabrica, Microsoft, Axelera: confermati.
+- M1 MEDIO: "almeno 0,80-2,4 M$" non è un minimo (suppone 2.000 ore al prezzo medio; §6 dà prezzi più bassi; 7 prove
+  deboli). Corretto: "ordine di grandezza, non un minimo né un massimo".
+- B1 Loongson nella Entity List (Federal Register 2023-04558) e AWS Customer Agreement §11.6: non può essere cliente su
+  AWS. Verificati tutti e due; scritto in MERCATO §7 (17 aziende, 0,76-2,28 M$).
