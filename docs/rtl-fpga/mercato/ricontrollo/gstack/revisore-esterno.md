@@ -86,3 +86,12 @@ Center, FuriosaAI, Tachyum, Enfabrica, Microsoft, Axelera: confermati.
   deboli). Corretto: "ordine di grandezza, non un minimo né un massimo".
 - B1 Loongson nella Entity List (Federal Register 2023-04558) e AWS Customer Agreement §11.6: non può essere cliente su
   AWS. Verificati tutti e due; scritto in MERCATO §7 (17 aziende, 0,76-2,28 M$).
+
+## Giro 9 (19/12/2026, revisore nuovo)
+
+Esito: **PULITO** (0 CRITICO, 0 ALTO, 0 MEDIO, 4 BASSO). Rifatti gli 11 comandi di §9 e i 12 programmi del ricontrollo
+(uguali); letti Federal Register 2023-04558, AWS Customer Agreement §11.6, GEM, BSG, Altair: confermati.
+- B1 "con la S di fase 2 il prezzo è sotto quello medio" vale solo sotto S 2,2. Corretto.
+- B2 §10-bis diceva ancora "ma è un minimo". Corretto.
+- B3 "solo se almeno 27" vale con le classi di oggi. Corretto.
+- B4 Entity List dal 2/3/2023 (in vigore), non dal 6/3 (pubblicazione). Corretto.

@@ -40,7 +40,7 @@ Western Digital, T-Head (Alibaba), BOSC (un istituto) e Loongson (`dati/aziende-
 
 ## In breve (risposta a Mirco)
 
-1. **Su 280 aziende di chip censite, almeno 18 usano Verilator: 7 senza un emulatore nominato (gruppo A: 4 fuori dalla
+1. **Su 280 aziende di chip censite, 18 nominano Verilator: 7 senza un emulatore nominato (gruppo A: 4 fuori dalla
    Cina, 3 in Cina) e 11 con un emulatore o prototipi FPGA (gruppo B, tutte fuori dalla Cina; erano 12 prima del ricontrollo del 19/12, §2).** Sono le aziende che
    oggi, fra le 124 con una fonte, possono avere il problema che risolviamo (test Verilator lunghi); per 7 delle 15
    fuori dalla Cina la prova è debole (sponsor passato o progetto di un altro gruppo, §2). 83 nominano UVM o un
@@ -71,7 +71,7 @@ Western Digital, T-Head (Alibaba), BOSC (un istituto) e Loongson (`dati/aziende-
    23 $/h per 2.000 ore l'anno, l'incasso sarebbe 0,80-2,4 M$ l'anno (STIMATO, `calcoli/uscita_piccoli.txt`): è un
    ordine di grandezza, non un minimo né un massimo. Un massimo del numero di aziende non lo abbiamo: il gruppo D e le
    aziende fuori dall'elenco possono contenerne altre con Verilator (§1, §3 e `ricontrollo/RICONTROLLO.md` §4). Nel
-   campione il gruppo C1 (83) è più di 4 volte A+B (18); fuori dalla Cina il rapporto scende sotto 2 solo se almeno 27
+   campione il gruppo C1 (83) è più di 4 volte A+B (18); fuori dalla Cina, con le classi di oggi, il rapporto scende sotto 2 solo se almeno 27
    delle 99 aziende D1 usano Verilator (possibile, ma lontano dal 12,7% di chi ha una fonte; `RICONTROLLO.md` §4). **La soluzione concreta è anticipare il Piano B della fase 5:
    il nostro guscio dentro il simulatore a pagamento del cliente** (il guscio è SystemVerilog con DPI-C, che VCS,
    Xcelium e Questa leggono). Oggi il Piano B scatta solo se le prove G0, U0 o U5 falliscono; questa prova dice già che
@@ -164,7 +164,8 @@ cocotb: il simulatore non è detto; **D1** nessuna fonte; **D2** fonte letta, ne
 - **Quanto pesa D (D1 + D2):** 105 su 217 fuori dalla Cina (48,4%; senza nessuna fonte 99, il 45,6%, `calcoli/uscita_piccoli.txt`), 57 su 63 in Cina
   (90,5%), 162 su 280 in tutto (57,9%). Per la Cina il dato non c'è quasi mai: gli annunci sono su siti cinesi che
   questa macchina non legge bene, e vendere lì è difficile (regola del compito). Fuori dalla Cina, D è quasi metà: i
-  gruppi A e B sono un **minimo**, non una stima.
+  gruppi A e B sono un **minimo** rispetto al gruppo D, non una stima (le prove deboli, che vanno nell'altro
+  verso, sono al punto qui sotto).
 - **Quanto cambia con le fonti deboli:** togliendo la sola pagina degli sponsor (`gruppi.py --senza-sponsor`,
   `calcoli/uscita_gruppi_senza_sponsor.txt`) A e B scendono di 1 ciascuno: Western Digital passa in C1, Marvell in C2.
   Un "sì" in A non vuol dire che l'azienda non abbia un emulatore: vuol dire che le fonti lette non lo nominano.
@@ -337,11 +338,12 @@ dalla Cina hanno una prova debole, §2: senza la pagina degli sponsor A 6 e B 10
 D, e le 217 aziende fuori dalla Cina sono un campione dei nomi noti, non tutto il mercato). Il conto dell'incasso (STIMATO, prezzo medio, PREZZI.md §4.2:
 44.620 $ l'anno per cliente con 1 macchina, 133.860 $ con 3; `calcoli/uscita_piccoli.txt`): se tutte e 18 comprassero
 2.000 ore l'anno al prezzo medio, 0,80 M$ l'anno a 1 macchina e 2,4 M$ a 3 macchine (non è un minimo: con le regressioni
-notturne e con la S stimata in fase 2 il prezzo che il cliente può pagare è sotto quello medio, §6); raddoppiando il numero per il gruppo D, circa 4,8 M$ a 3
+notturne, e con la parte bassa della S stimata in fase 2, sotto S 2,2, il prezzo che il cliente può pagare è sotto quello
+medio, §6; il conto è già al netto del 3% ad AWS); raddoppiando il numero per il gruppo D, circa 4,8 M$ a 3
 macchine, sempre dentro le 280 aziende dell'elenco. E 6 delle
 11 in B sono grandi aziende (NVIDIA, AMD, Intel, Marvell, Google, Microsoft) dove il "sì" a Verilator viene da un altro
-gruppo o dalla pagina degli sponsor; delle 7 in A, 3 sono in Cina, e una di queste, Loongson, è nella Entity List degli Stati Uniti dal 6/3/2023
-(RIPORTATO, Federal Register 2023-04558), mentre il contratto di AWS (Customer Agreement §11.6, RIPORTATO) chiede al
+gruppo o dalla pagina degli sponsor; delle 7 in A, 3 sono in Cina, e una di queste, Loongson, è nella Entity List degli Stati Uniti dal 2/3/2023
+(RIPORTATO, Federal Register 2023-04558, pubblicato il 6/3/2023), mentre il contratto di AWS (Customer Agreement §11.6, RIPORTATO) chiede al
 cliente di non essere in quella lista: su AWS non può essere nostra cliente (17 aziende, 0,76-2,28 M$ con lo stesso conto). Fuori dalla Cina, senza emulatore nominato,
 restano 4 aziende (Fractile, Morphing Machines, Morse Micro, Western Digital); sulla riga del piano (startup
 RISC-V o IA, senza emulatori comprati) da 1 a 4, con Tachyum. Non è un motivo per fermare il prodotto:
@@ -431,7 +433,7 @@ Per la regola del progetto (lavoro finito molto prima della stima) lo studio è 
 19/12/2026: conti rifatti (i gruppi in tre modi), prove di Verilator di A e B e un campione di C1 rilette, un campione di D1
 cercato di nuovo, prova UVM rifatta da zero. Il ricontrollo ha spostato FuriosaAI da B a C1 (la sua sola prova di
 Verilator erano esempi di una libreria, che per la regola di §2 non contano): i numeri di questo documento sono già
-quelli dopo lo spostamento. La conclusione regge (il mercato dei soli test Verilator che si vede oggi è piccolo, ma è un minimo: un massimo non lo abbiamo); dettagli, numeri nuovi (fuori dalla Cina, 36 aziende
+quelli dopo lo spostamento. La conclusione regge (il mercato dei soli test Verilator che si vede oggi è piccolo; l'incasso è un ordine di grandezza e un massimo del numero di aziende non lo abbiamo); dettagli, numeri nuovi (fuori dalla Cina, 36 aziende
 C1 non nominano né un emulatore né prototipi FPGA: è un massimo di quelle che non ne usano uno, per esempio Arm usa
 Palladium) e revisioni in `ricontrollo/RICONTROLLO.md`.
 
