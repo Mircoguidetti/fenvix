@@ -1,0 +1,187 @@
+Calendario vero della corsia (MISURATO: calendario a lista costruito e ricontrollato; frequenze NON incluse).
+Colonne per variante: VCPL a lista / VCPL piano B 1 / limite del grafo; guadagno a lista, piano B 1, limite; poi piano B 2 (nodi veloci scelti con il calendario vero)
+(guadagno = VCPL di oggi / VCPL; piano B contro oggi rifatto con il piano B; fuso: [contro oggi fuso, stesso
+trattamento]).
+
+br6_k256_Lf2_s2 (Rocket grande 6 core, k 256, Lf 2, salto 2, nf 8), FPGA 0: VCPL oggi 3889 (piano B 3889); oggi fuso None (piano B None); modello giro 4: limite 1448, trovato 2.69×, 7833 nodi veloci su 333092
+  gruppo:isa     VCPL  2308 /  1885 /  1593;  guadagno 1.69× / 2.06× / 2.44×
+                 piano B 2: VCPL  1885 (limite 1593), guadagno 2.06×, 7693 istruzioni nella corsia, 11 passi
+  separati:isa   VCPL  2355 /  2009 /  1595;  guadagno 1.65× / 1.94× / 2.44×
+                 piano B 2: VCPL  2009 (limite 1595), guadagno 1.94×, 7693 istruzioni nella corsia, 8 passi
+
+br6_k256_Lf2_s2_lungo (Rocket grande 6 core, k 256, Lf 2, salto 2, nf 8), FPGA 0: VCPL oggi 3889 (piano B 3889); oggi fuso None (piano B None); modello giro 4: limite 1448, trovato 2.69×, 7833 nodi veloci su 333092
+  gruppo:isa     VCPL  2308 /  1805 /  1593;  guadagno 1.69× / 2.15× / 2.44×
+                 piano B 2: VCPL  1787 (limite 1536), guadagno 2.18×, 8086 istruzioni nella corsia, 30 passi
+  separati:isa   VCPL  2355 /  1919 /  1595;  guadagno 1.65× / 2.03× / 2.44×
+                 piano B 2: VCPL  1919 (limite 1595), guadagno 2.03×, 7693 istruzioni nella corsia, 23 passi
+
+br6_k256_Lf4_s4 (Rocket grande 6 core, k 256, Lf 4, salto 4, nf 8), FPGA 0: VCPL oggi 3889 (piano B 3889); oggi fuso None (piano B None); modello giro 4: limite 1479, trovato 2.63×, 5115 nodi veloci su 333092
+  gruppo:isa     VCPL  2274 /  1904 /  1680;  guadagno 1.71× / 2.04× / 2.31×
+                 piano B 2: VCPL  1838 (limite 1660), guadagno 2.12×, 5406 istruzioni nella corsia, 30 passi
+  separati:isa   VCPL  2326 /  2036 /  1687;  guadagno 1.67× / 1.91× / 2.31×
+                 piano B 2: VCPL  2012 (limite 1710), guadagno 1.93×, 5320 istruzioni nella corsia, 30 passi
+
+sr1_k64_Lf2_s2 (Rocket piccolo 1 core, k 64, Lf 2, salto 2, nf 8), FPGA 0: VCPL oggi 1656 (piano B 1656); oggi fuso 1545 (piano B 1545); modello giro 4: limite 557, trovato 2.97×, 2980 nodi veloci su 29930
+  gruppo:isa     VCPL   997 /   869 /   705;  guadagno 1.66× / 1.91× / 2.35×
+                 piano B 2: VCPL   668 (limite 630), guadagno 2.48×, 3507 istruzioni nella corsia, 119 passi
+  gruppo:fuso    VCPL   921 /   834 /   632;  guadagno 1.80× / 1.99× / 2.62×  [1.68× / 1.85×]
+                 piano B 2: VCPL   646 (limite 583), guadagno 2.56×, 3283 istruzioni nella corsia, 74 passi  [2.39×]
+  separati:isa   VCPL  1075 /   955 /   765;  guadagno 1.54× / 1.73× / 2.16×
+                 piano B 2: VCPL   908 (limite 770), guadagno 1.82×, 3036 istruzioni nella corsia, 40 passi
+  separati:fuso  VCPL  1055 /   909 /   739;  guadagno 1.57× / 1.82× / 2.24×  [1.46× / 1.70×]
+                 piano B 2: VCPL   881 (limite 738), guadagno 1.88×, 3095 istruzioni nella corsia, 53 passi  [1.75×]
+
+sr1_k64_Lf2_s2_dagruppo (Rocket piccolo 1 core, k 64, Lf 2, salto 2, nf 8), FPGA 0: VCPL oggi 1656 (piano B 1656); oggi fuso None (piano B None); modello giro 4: limite 557, trovato 2.97×, 2980 nodi veloci su 29930
+  gruppo:isa     VCPL   997 /   900 /   705;  guadagno 1.66× / 1.84× / 2.35×
+                 piano B 2: VCPL   702 (limite 630), guadagno 2.36×, 3189 istruzioni nella corsia, 40 passi
+  separati_da_gruppo:isa: VCPL 913 / 889 / 763; guadagno piano B 3 1.86× (separati assegnati dal calendario gruppo migliore)
+
+sr1_k64_Lf2_s2_nf16 (Rocket piccolo 1 core, k 64, Lf 2, salto 2, nf 16), FPGA 0: VCPL oggi 1656 (piano B 1656); oggi fuso 1545 (piano B 1545); modello giro 4: limite 481, trovato 3.44×, 5434 nodi veloci su 29930
+  gruppo:isa     VCPL   781 /   730 /   604;  guadagno 2.12× / 2.27× / 2.74×
+                 piano B 2: VCPL   557 (limite 544), guadagno 2.97×, 5665 istruzioni nella corsia, 89 passi
+  gruppo:fuso    VCPL   836 /   705 /   554;  guadagno 1.98× / 2.35× / 2.99×  [1.85× / 2.19×]
+                 piano B 2: VCPL   527 (limite 513), guadagno 3.14×, 5920 istruzioni nella corsia, 150 passi  [2.93×]
+  separati:isa   VCPL  1057 /   942 /   779;  guadagno 1.57× / 1.76× / 2.13×
+                 piano B 2: VCPL   942 (limite 779), guadagno 1.76×, 5234 istruzioni nella corsia, 2 passi
+  separati:fuso  VCPL  1061 /   912 /   779;  guadagno 1.56× / 1.82× / 2.13×  [1.46× / 1.69×]
+                 piano B 2: VCPL   912 (limite 779), guadagno 1.82×, 5234 istruzioni nella corsia, 9 passi  [1.69×]
+
+sr1_k64_Lf4_s4 (Rocket piccolo 1 core, k 64, Lf 4, salto 4, nf 8), FPGA 0: VCPL oggi 1656 (piano B 1656); oggi fuso 1545 (piano B 1545); modello giro 4: limite 575, trovato 2.88×, 3161 nodi veloci su 29930
+  gruppo:isa     VCPL   929 /   880 /   746;  guadagno 1.78× / 1.88× / 2.22×
+                 piano B 2: VCPL   676 (limite 655), guadagno 2.45×, 3666 istruzioni nella corsia, 99 passi
+  gruppo:fuso    VCPL   928 /   828 /   676;  guadagno 1.78× / 2.00× / 2.45×  [1.66× / 1.87×]
+                 piano B 2: VCPL   675 (limite 623), guadagno 2.45×, 3533 istruzioni nella corsia, 97 passi  [2.29×]
+  separati:isa   VCPL  1089 /  1054 /   924;  guadagno 1.52× / 1.57× / 1.79×
+                 piano B 2: VCPL  1046 (limite 901), guadagno 1.58×, 3065 istruzioni nella corsia, 7 passi
+  separati:fuso  VCPL  1042 /   969 /   869;  guadagno 1.59× / 1.71× / 1.91×  [1.48× / 1.59×]
+                 piano B 2: VCPL   969 (limite 869), guadagno 1.71×, 3056 istruzioni nella corsia, 27 passi  [1.59×]
+
+br1_k128_Lf2_s2 (Rocket grande 1 core, k 128, Lf 2, salto 2, nf 8), FPGA 0: VCPL oggi 1626 (piano B 1626); oggi fuso 1548 (piano B 1548); modello giro 4: limite 635, trovato 2.56×, 3468 nodi veloci su 55937
+  gruppo:isa     VCPL  1083 /   934 /   770;  guadagno 1.50× / 1.74× / 2.11×
+                 piano B 2: VCPL   737 (limite 724), guadagno 2.21×, 3956 istruzioni nella corsia, 74 passi
+  gruppo:fuso    VCPL  1075 /   907 /   694;  guadagno 1.51× / 1.79× / 2.34×  [1.44× / 1.71×]
+                 piano B 2: VCPL   723 (limite 710), guadagno 2.25×, 3939 istruzioni nella corsia, 83 passi  [2.14×]
+  separati:isa   VCPL  1166 /   988 /   880;  guadagno 1.39× / 1.65× / 1.85×
+                 piano B 2: VCPL   988 (limite 880), guadagno 1.65×, 3394 istruzioni nella corsia, 17 passi
+  separati:fuso  VCPL  1134 /   975 /   861;  guadagno 1.43× / 1.67× / 1.89×  [1.37× / 1.59×]
+                 piano B 2: VCPL   975 (limite 861), guadagno 1.67×, 3394 istruzioni nella corsia, 18 passi  [1.59×]
+
+br1_k128_Lf2_s2_dagruppo (Rocket grande 1 core, k 128, Lf 2, salto 2, nf 8), FPGA 0: VCPL oggi 1626 (piano B 1626); oggi fuso None (piano B None); modello giro 4: limite 635, trovato 2.56×, 3468 nodi veloci su 55937
+  gruppo:isa     VCPL  1083 /   978 /   770;  guadagno 1.50× / 1.66× / 2.11×
+                 piano B 2: VCPL   782 (limite 757), guadagno 2.08×, 3754 istruzioni nella corsia, 40 passi
+  separati_da_gruppo:isa: VCPL 1058 / 999 / 919; guadagno piano B 3 1.63× (separati assegnati dal calendario gruppo migliore)
+
+br1_k128_Lf4_s4 (Rocket grande 1 core, k 128, Lf 4, salto 4, nf 8), FPGA 0: VCPL oggi 1626 (piano B 1626); oggi fuso 1548 (piano B 1548); modello giro 4: limite 663, trovato 2.45×, 3667 nodi veloci su 55937
+  gruppo:isa     VCPL  1088 /  1011 /   829;  guadagno 1.49× / 1.61× / 1.96×
+                 piano B 2: VCPL   760 (limite 756), guadagno 2.14×, 4253 istruzioni nella corsia, 88 passi
+  gruppo:fuso    VCPL  1067 /   978 /   765;  guadagno 1.52× / 1.66× / 2.13×  [1.45× / 1.58×]
+                 piano B 2: VCPL   750 (limite 741), guadagno 2.17×, 4136 istruzioni nella corsia, 87 passi  [2.06×]
+  separati:isa   VCPL  1192 /  1085 /  1010;  guadagno 1.36× / 1.50× / 1.61×
+                 piano B 2: VCPL  1085 (limite 1010), guadagno 1.50×, 3580 istruzioni nella corsia, 17 passi
+  separati:fuso  VCPL  1173 /  1053 /   962;  guadagno 1.39× / 1.54× / 1.69×  [1.32× / 1.47×]
+                 piano B 2: VCPL  1053 (limite 962), guadagno 1.54×, 3580 istruzioni nella corsia, 15 passi  [1.47×]
+
+br1_k64_Lf2_s2 (Rocket grande 1 core, k 64, Lf 2, salto 2, nf 8), FPGA 0: VCPL oggi 1970 (piano B 1970); oggi fuso 1887 (piano B 1864); modello giro 4: limite 905, trovato 2.18×, 4872 nodi veloci su 54513
+  gruppo:isa     VCPL  1552 /  1178 /  1031;  guadagno 1.27× / 1.67× / 1.91×
+                 piano B 2: VCPL  1051 (limite 970), guadagno 1.87×, 5513 istruzioni nella corsia, 112 passi
+  gruppo:fuso    VCPL  1539 /  1156 /   986;  guadagno 1.28× / 1.70× / 2.00×  [1.23× / 1.61×]
+                 piano B 2: VCPL  1071 (limite 958), guadagno 1.84×, 5434 istruzioni nella corsia, 107 passi  [1.74×]
+  separati:isa   VCPL  1627 /  1320 /  1126;  guadagno 1.21× / 1.49× / 1.75×
+                 piano B 2: VCPL  1307 (limite 1149), guadagno 1.51×, 4866 istruzioni nella corsia, 39 passi
+  separati:fuso  VCPL  1621 /  1298 /  1112;  guadagno 1.22× / 1.52× / 1.77×  [1.16× / 1.44×]
+                 piano B 2: VCPL  1298 (limite 1112), guadagno 1.52×, 4728 istruzioni nella corsia, 18 passi  [1.44×]
+
+br1_k64_Lf4_s4 (Rocket grande 1 core, k 64, Lf 4, salto 4, nf 8), FPGA 0: VCPL oggi 1970 (piano B 1970); oggi fuso 1887 (piano B 1864); modello giro 4: limite 912, trovato 2.16×, 3919 nodi veloci su 54513
+  gruppo:isa     VCPL  1594 /  1206 /  1066;  guadagno 1.24× / 1.63× / 1.85×
+                 piano B 2: VCPL  1083 (limite 1001), guadagno 1.82×, 4623 istruzioni nella corsia, 98 passi
+  gruppo:fuso    VCPL  1573 /  1168 /  1025;  guadagno 1.25× / 1.69× / 1.92×  [1.20× / 1.60×]
+                 piano B 2: VCPL  1168 (limite 1025), guadagno 1.69×, 3802 istruzioni nella corsia, 23 passi  [1.60×]
+  separati:isa   VCPL  1712 /  1485 /  1127;  guadagno 1.15× / 1.33× / 1.75×
+                 piano B 2: VCPL  1382 (limite 1117), guadagno 1.43×, 3852 istruzioni nella corsia, 25 passi
+  separati:fuso  VCPL  1681 /  1451 /  1070;  guadagno 1.17× / 1.36× / 1.84×  [1.12× / 1.28×]
+                 piano B 2: VCPL  1324 (limite 1063), guadagno 1.49×, 3915 istruzioni nella corsia, 35 passi  [1.41×]
+
+m16_k128_Lf2_s2 (16 PicoRV32, k 128, Lf 2, salto 2, nf 8), FPGA 0: VCPL oggi 659 (piano B 659); oggi fuso 583 (piano B 583); modello giro 4: limite 390, trovato 1.69×, 1815 nodi veloci su 36231
+  gruppo:isa     VCPL   444 /   444 /   421;  guadagno 1.48× / 1.48× / 1.57×
+                 piano B 2: VCPL   409 (limite 404), guadagno 1.61×, 1895 istruzioni nella corsia, 21 passi
+  gruppo:fuso    VCPL   397 /   388 /   377;  guadagno 1.66× / 1.70× / 1.75×  [1.47× / 1.50×]
+                 piano B 2: VCPL   382 (limite 377), guadagno 1.73×, 1845 istruzioni nella corsia, 20 passi  [1.53×]
+  separati:isa   VCPL   555 /   555 /   454;  guadagno 1.19× / 1.19× / 1.45×
+                 piano B 2: VCPL   494 (limite 473), guadagno 1.33×, 1922 istruzioni nella corsia, 24 passi
+  separati:fuso  VCPL   512 /   499 /   446;  guadagno 1.29× / 1.32× / 1.48×  [1.14× / 1.17×]
+                 piano B 2: VCPL   466 (limite 452), guadagno 1.41×, 1851 istruzioni nella corsia, 24 passi  [1.25×]
+
+m16_k128_Lf4_s4 (16 PicoRV32, k 128, Lf 4, salto 4, nf 8), FPGA 0: VCPL oggi 659 (piano B 659); oggi fuso 583 (piano B 583); modello giro 4: limite 393, trovato 1.68×, 1867 nodi veloci su 36231
+  gruppo:isa     VCPL   442 /   438 /   424;  guadagno 1.49× / 1.50× / 1.55×
+                 piano B 2: VCPL   420 (limite 408), guadagno 1.57×, 1979 istruzioni nella corsia, 23 passi
+  gruppo:fuso    VCPL   399 /   389 /   378;  guadagno 1.65× / 1.69× / 1.74×  [1.46× / 1.50×]
+                 piano B 2: VCPL   387 (limite 380), guadagno 1.70×, 1882 istruzioni nella corsia, 18 passi  [1.51×]
+  separati:isa   VCPL   545 /   523 /   485;  guadagno 1.21× / 1.26× / 1.36×
+                 piano B 2: VCPL   506 (limite 477), guadagno 1.30×, 1889 istruzioni nella corsia, 19 passi
+  separati:fuso  VCPL   492 /   487 /   485;  guadagno 1.34× / 1.35× / 1.36×  [1.18× / 1.20×]
+                 piano B 2: VCPL   487 (limite 485), guadagno 1.35×, 1841 istruzioni nella corsia, 15 passi  [1.20×]
+
+m1_k16_Lf2_s2 (PicoRV32, k 16, Lf 2, salto 2, nf 8), FPGA 0: VCPL oggi 658 (piano B 658); oggi fuso 544 (piano B 544); modello giro 4: limite 149, trovato 4.42×, 753 nodi veloci su 2374
+  gruppo:isa     VCPL   200 /   200 /   199;  guadagno 3.29× / 3.29× / 3.31×
+                 piano B 2: VCPL   155 (limite 154), guadagno 4.25×, 827 istruzioni nella corsia, 37 passi
+  gruppo:fuso    VCPL   171 /   163 /   160;  guadagno 3.85× / 4.04× / 4.11×  [3.18× / 3.34×]
+                 piano B 2: VCPL   152 (limite 152), guadagno 4.33×, 791 istruzioni nella corsia, 32 passi  [3.58×]
+  separati:isa   VCPL   282 /   266 /   259;  guadagno 2.33× / 2.47× / 2.54×
+                 piano B 2: VCPL   266 (limite 259), guadagno 2.47×, 718 istruzioni nella corsia, 0 passi
+  separati:fuso  VCPL   267 /   259 /   259;  guadagno 2.46× / 2.54× / 2.54×  [2.04× / 2.10×]
+                 piano B 2: VCPL   253 (limite 243), guadagno 2.60×, 719 istruzioni nella corsia, 1 passi  [2.15×]
+
+m1_k4_Lf2_s2 (PicoRV32, k 4, Lf 2, salto 2, nf 8), FPGA 0: VCPL oggi 620 (piano B 617); oggi fuso 604 (piano B 597); modello giro 4: limite 226, trovato 2.74×, 1501 nodi veloci su 2153
+  gruppo:isa     VCPL   227 /   226 /   226;  guadagno 2.73× / 2.73× / 2.74×
+                 piano B 2: VCPL   226 (limite 226), guadagno 2.73×, 1382 istruzioni nella corsia, 4 passi
+  gruppo:fuso    VCPL   226 /   226 /   226;  guadagno 2.74× / 2.73× / 2.74×  [2.67× / 2.64×]
+                 piano B 2: VCPL   226 (limite 226), guadagno 2.73×, 1382 istruzioni nella corsia, 2 passi  [2.64×]
+  separati:isa   VCPL   391 /   391 /   391;  guadagno 1.59× / 1.58× / 1.59×
+                 piano B 2: VCPL   391 (limite 391), guadagno 1.58×, 1382 istruzioni nella corsia, 0 passi
+  separati:fuso  VCPL   391 /   391 /   391;  guadagno 1.59× / 1.58× / 1.59×  [1.54× / 1.53×]
+                 piano B 2: VCPL   391 (limite 391), guadagno 1.58×, 1382 istruzioni nella corsia, 0 passi  [1.53×]
+
+r64_f8_k256_Lf2_s2 (Rocket 64 core, k 256, Lf 2, salto 2, nf 8), FPGA 0: VCPL oggi 2580 (piano B 2580); oggi fuso None (piano B None); modello giro 4: limite 1257, trovato 2.05×, 6992 nodi veloci su 282916
+  gruppo:isa     VCPL  2140 /  1986 /  1435;  guadagno 1.21× / 1.30× / 1.80×
+  separati:isa   VCPL  2244 /  2047 /  1468;  guadagno 1.15× / 1.26× / 1.76×
+
+r64_f8_k256_Lf2_s2 (Rocket 64 core, k 256, Lf 2, salto 2, nf 8), FPGA 1: VCPL oggi 2583 (piano B 2581); oggi fuso None (piano B None); modello giro 4: limite 1249, trovato 2.07×, 6953 nodi veloci su 282723
+  gruppo:isa     VCPL  2130 /  1971 /  1433;  guadagno 1.21× / 1.31× / 1.80×
+  separati:isa   VCPL  2303 /  2134 /  1441;  guadagno 1.12× / 1.21× / 1.79×
+
+r64_f8_k256_Lf2_s2 (Rocket 64 core, k 256, Lf 2, salto 2, nf 8), FPGA 2: VCPL oggi 2550 (piano B 2549); oggi fuso None (piano B None); modello giro 4: limite 1213, trovato 2.10×, 6764 nodi veloci su 267794
+  gruppo:isa     VCPL  2077 /  1926 /  1371;  guadagno 1.23× / 1.32× / 1.86×
+  separati:isa   VCPL  2182 /  2032 /  1398;  guadagno 1.17× / 1.25× / 1.82×
+
+r64_f8_k256_Lf2_s2 (Rocket 64 core, k 256, Lf 2, salto 2, nf 8), FPGA 3: VCPL oggi 3394 (piano B 3334); oggi fuso None (piano B None); modello giro 4: limite 1281, trovato 2.65×, 7258 nodi veloci su 267184
+  gruppo:isa     VCPL  2474 /  2242 /  1414;  guadagno 1.37× / 1.49× / 2.40×
+  separati:isa   VCPL  3018 /  2538 /  1777;  guadagno 1.12× / 1.31× / 1.91×
+
+r64_f8_k256_Lf2_s2 (Rocket 64 core, k 256, Lf 2, salto 2, nf 8), FPGA 4: VCPL oggi 2657 (piano B 2656); oggi fuso None (piano B None); modello giro 4: limite 1260, trovato 2.11×, 7057 nodi veloci su 281055
+  gruppo:isa     VCPL  2246 /  1971 /  1437;  guadagno 1.18× / 1.35× / 1.85×
+  separati:isa   VCPL  2426 /  2130 /  1482;  guadagno 1.10× / 1.25× / 1.79×
+
+r64_f8_k256_Lf2_s2 (Rocket 64 core, k 256, Lf 2, salto 2, nf 8), FPGA 5: VCPL oggi 2612 (piano B 2609); oggi fuso None (piano B None); modello giro 4: limite 1245, trovato 2.10×, 6953 nodi veloci su 283621
+  gruppo:isa     VCPL  2124 /  1958 /  1415;  guadagno 1.23× / 1.33× / 1.85×
+  separati:isa   VCPL  2207 /  2050 /  1512;  guadagno 1.18× / 1.27× / 1.73×
+
+r64_f8_k256_Lf2_s2 (Rocket 64 core, k 256, Lf 2, salto 2, nf 8), FPGA 6: VCPL oggi 2734 (piano B 2664); oggi fuso None (piano B None); modello giro 4: limite 1254, trovato 2.18×, 7130 nodi veloci su 277780
+  gruppo:isa     VCPL  2118 /  1976 /  1432;  guadagno 1.29× / 1.35× / 1.91×
+  separati:isa   VCPL  2199 /  2069 /  1571;  guadagno 1.24× / 1.29× / 1.74×
+
+r64_f8_k256_Lf2_s2 (Rocket 64 core, k 256, Lf 2, salto 2, nf 8), FPGA 7: VCPL oggi 2521 (piano B 2520); oggi fuso None (piano B None); modello giro 4: limite 1223, trovato 2.06×, 6768 nodi veloci su 269675
+  gruppo:isa     VCPL  2080 /  1928 /  1389;  guadagno 1.21× / 1.31× / 1.81×
+  separati:isa   VCPL  2168 /  2037 /  1439;  guadagno 1.16× / 1.24× / 1.75×
+
+
+Migliore di oggi (tutti i k provati, con e senza spostamento di alberi, con e senza piano B 1; per fuso: oggi con invio fuso) contro migliore con la corsia
+Rocket grande 6 core   isa  oggi 3598 (k 128, spostamento no);  gruppo:isa 1787 (2.01×, br6_k256_Lf2_s2_lungo);  separati:isa 1919 (1.87×, br6_k256_Lf2_s2_lungo)
+Rocket grande 6 core   fuso oggi 3166 (k 128, spostamento no)
+Rocket piccolo 1 core  isa  oggi 1581 (k 32, spostamento sì);  gruppo:isa 557 (2.84×, sr1_k64_Lf2_s2_nf16);  separati:isa 908 (1.74×, sr1_k64_Lf2_s2);  separati_da_gruppo:isa 889 (1.78×, sr1_k64_Lf2_s2_dagruppo)
+Rocket piccolo 1 core  fuso oggi 1416 (k 128, spostamento no);  gruppo:fuso 527 (2.69×, sr1_k64_Lf2_s2_nf16);  separati:fuso 881 (1.61×, sr1_k64_Lf2_s2)
+Rocket grande 1 core   isa  oggi 1626 (k 128, spostamento no);  gruppo:isa 737 (2.21×, br1_k128_Lf2_s2);  separati:isa 988 (1.65×, br1_k128_Lf2_s2);  separati_da_gruppo:isa 999 (1.63×, br1_k128_Lf2_s2_dagruppo)
+Rocket grande 1 core   fuso oggi 1495 (k 256, spostamento no);  gruppo:fuso 723 (2.07×, br1_k128_Lf2_s2);  separati:fuso 975 (1.53×, br1_k128_Lf2_s2)
+16 PicoRV32            isa  oggi 659 (k 128, spostamento no);  gruppo:isa 409 (1.61×, m16_k128_Lf2_s2);  separati:isa 494 (1.33×, m16_k128_Lf2_s2)
+16 PicoRV32            fuso oggi 583 (k 128, spostamento no);  gruppo:fuso 382 (1.53×, m16_k128_Lf2_s2);  separati:fuso 466 (1.25×, m16_k128_Lf2_s2)
+PicoRV32               isa  oggi 608 (k 8, spostamento no);  gruppo:isa 155 (3.92×, m1_k16_Lf2_s2);  separati:isa 266 (2.29×, m1_k16_Lf2_s2)
+PicoRV32               fuso oggi 541 (k 8, spostamento no);  gruppo:fuso 152 (3.56×, m1_k16_Lf2_s2);  separati:fuso 253 (2.14×, m1_k16_Lf2_s2)

@@ -512,18 +512,19 @@ def misura_fpga(W, div, L, esporta, P0, a):
         tipi = collections.Counter((z.tipo, 'corsia' if R.veloce(z.core) else 'normale') for z in P.nodi)
         m['nodi'] = {f'{t} {c}': n for (t, c), n in sorted(tipi.items())}
         m['vcpl_corsia'] = v
+        lim, _c, peg = limite(P, R, modo)           # limite del grafo con queste regole (non dipende dal calendario)
+        m['limite'], m['limite_core_peggiore'] = lim, peg
+        m['distacco'] = round(v / lim, 3)
+        assert v >= lim, (v, lim)
         if a.migliora:
             vm, storia = migliora(P, R, modo, a.migliora)
+            assert vm >= lim, (vm, lim)
             m['migliorato'] = {'vcpl': vm, 'guadagno': round(P0.vcpl / vm, 3), 'giri': storia,
                                'guadagno_contro_oggi_migliorato': round(out['oggi_migliorato']['vcpl'] / vm, 3),
                                'verifica': verifica(P, R, modo, vm)}
             if invio == 'fuso':
                 m['migliorato']['guadagno_contro_fuso_senza_corsia_migliorato'] = round(
                     out['fuso_senza_corsia_migliorato']['vcpl'] / vm, 3)
-        lim, _c, peg = limite(P, R, modo)          
-        m['limite'], m['limite_core_peggiore'] = lim, peg
-        m['distacco'] = round(v / lim, 3)
-        assert v >= lim, (v, lim)
         m['guadagno'] = round(P0.vcpl / v, 3)
         if invio == 'fuso':
             m['guadagno_contro_fuso_senza_corsia'] = round(out['vcpl_fuso_senza_corsia'] / v, 3)
@@ -540,6 +541,7 @@ def misura_fpga(W, div, L, esporta, P0, a):
                                             (P, R, m['migliorato']['vcpl'] if a.migliora else v, a.migliora))
             m['affinato'] = {'vcpl': va, 'istruzioni_corsia': nk, 'passi': storia, 'verifica': verifica(Pa, Ra, modo, va),
                              'limite': limite(Pa, Ra, modo)[0]}
+            assert va >= m['affinato']['limite'], (va, m['affinato']['limite'])
             base_o = out['oggi_migliorato']['vcpl'] if a.migliora else P0.vcpl
             m['affinato']['guadagno_contro_oggi_migliorato'] = round(base_o / va, 3)
             if invio == 'fuso' and a.migliora:
@@ -558,6 +560,7 @@ def misura_fpga(W, div, L, esporta, P0, a):
         v = calendario_lista(P, R, 'separati')
         lim = limite(P, R, 'separati')[0]
         vm, storia = migliora(P, R, 'separati', a.migliora)
+        assert vm >= lim, (vm, lim)
         base = (out['fuso_senza_corsia_migliorato']['vcpl'] if invio == 'fuso' else out['oggi_migliorato']['vcpl'])
         out['varianti'][f'separati_da_gruppo:{invio}'] = {
             'istruzioni_corsia': len(dove), 'vcpl_corsia': v, 'limite': lim, 'vcpl_migliorato': vm, 'giri': storia,

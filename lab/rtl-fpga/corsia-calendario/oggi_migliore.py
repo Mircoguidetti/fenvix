@@ -65,7 +65,7 @@ for k in [int(x) for x in a.k.split(',')]:
             assert v == info['vcpl'], (v, info['vcpl'])     # stesso grafo e stesso calendario del compilatore
             r['vcpl_fuso'], r['vcpl_fuso_migliorato'] = senza_corsia(W, info['div'], 'fuso')
             r['secondi'] = round(time.time() - t0, 1)
-        except Exception as e:                        # un k che non sta (registri, memoria): si scrive
+        except (compila.ErroreCompila, compila.ErroreCalendario, compila.ErroreDividi) as e:   # k che non sta: si scrive
             r = {'k': k, 'sposta': sposta, 'errore': f'{type(e).__name__}: {str(e)[:120]}'}
         out['righe'].append(r)
         print(json.dumps(r), flush=True)

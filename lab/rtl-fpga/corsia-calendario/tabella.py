@@ -34,6 +34,9 @@ def main():
     for _o, nome, d in righe():
         for i, f in enumerate(d['fpga']):
             assert f['controllo_senza_corsia'] == 'ok'
+            for x in ('oggi_migliorato', 'fuso_senza_corsia_migliorato'):
+                assert not f.get(x, {}).get('verifica'), (nome, x)
+            assert not f.get('verifica_fuso_senza_corsia'), nome
             om = f.get('oggi_migliorato', {}).get('vcpl', f['vcpl_oggi'])
             fu = f.get('fuso_senza_corsia_migliorato', {}).get('vcpl', f.get('vcpl_fuso_senza_corsia'))
             print(f'\n{nome} ({NOMI[nome.split("_")[0]]}, k {d["k"]}, Lf {d["Lf"]}, salto {d["salto"]}, nf {d["nf"]}), '
@@ -121,7 +124,9 @@ def markdown():
     for _o, nome, d in righe():
         for i, f in enumerate(d['fpga']):
             om = f.get('oggi_migliorato', {}).get('vcpl', f['vcpl_oggi'])
-            ch = f'{NOMI[nome.split("_")[0]]}' + (f' FPGA {i}' if d['F'] > 1 else '')
+            ch = f'{NOMI[nome.split("_")[0]]}' + (f' FPGA {i}' if d['F'] > 1 else '') + (
+                ' (corsa con meno giri, per il piano B 3)' if nome.endswith('_dagruppo') else
+                ' (corsa lunga: piano B 1 con 30 giri)' if nome.endswith('_lungo') else '')
             for v, m in f['varianti'].items():
                 if v.startswith('separati_da_gruppo'):
                     b0 = f['vcpl_fuso_senza_corsia'] if v.endswith('fuso') else f['vcpl_oggi']
