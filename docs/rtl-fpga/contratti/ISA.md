@@ -215,8 +215,9 @@ usa 4 BRAM per core invece di 8 (con un clock solo, nelle forme provate) (prova 
 **Non ancora alla versione 2:** il compilatore, il modello di riferimento e il modello C++ della fase 2 (scrivono
 `isa` = 1 e non controllano la regola nuova; il compilatore di oggi la viola in quasi tutti i core): aggiornarli è un
 lavoro a parte.
-Numero di versione: `PIANO-v4.md` e `controllo-piano/CONTROLLO.md` (decisione D4) chiamavano "ISA v2" / `isa` = 2 lo
-scambio sovrapposto, previsto ma non ancora scritto qui; ora `isa` = 2 è il banco diviso, e il prossimo cambio prende
-`isa` = 3.
+Numero di versione: `PIANO-v4.md` r. 396 dava `isa` = 2 alla regola degli ingressi nel giro di N Vcycle (non ancora
+scritta qui) e "il numero dopo" allo scambio sovrapposto, che `PIANO-v4.md` e `controllo-piano/CONTROLLO.md` (D4)
+chiamano "ISA v2". Ora `isa` = 2 è il banco diviso: la regola degli ingressi prende `isa` = 3 e lo scambio sovrapposto
+il numero dopo.
 Avviso ai thread che usano l'ISA (regola dei contratti, `PIANO-v4.md`): passato al coordinatore, perché nel progetto
 nessun thread scrive a un altro senza il sì di Mirco.

@@ -43,7 +43,7 @@ Le due prove sono descritte in `N4-MEMORIA.md` §5. Costo 0 €, questa macchina
 
 - **Cosa si sintetizza:** solo il banco dei registri del core FNX-W: 2.048 registri da 17 bit (16 di `V` più il
   riporto `C`, `ISA.md`), 4 letture per ciclo (`LUT` legge 4 registri), 2 scritture per ciclo: il contratto dice "una porta
-  di scrittura dalla rete, oltre a quella della pipeline" (`ISA.md` §4, r. 122-123). Si misura anche il caso con 1
+  di scrittura dalla rete, oltre a quella della pipeline" (`ISA.md` v1 §4, r. 122-123; nella v2 la regola è cambiata). Si misura anche il caso con 1
   sola scrittura, per sapere quanto costa la seconda porta.
 - **Strumento:** Yosys 0.72 `synth_xilinx -family xcup` (UltraScale+, gli stessi blocchi RAMB36E2/RAMB18E2 della
   VU47P). Vivado non si può avere qui (vedi sopra): lo si scrive nel risultato. Yosys conta i blocchi di memoria, non
