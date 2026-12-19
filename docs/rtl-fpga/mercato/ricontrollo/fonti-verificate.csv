@@ -1,0 +1,2 @@
+verilator;FuriosaAI;https://raw.githubusercontent.com/furiosa-ai/cocotbext-fcov/HEAD/README.md;file con Verilator;README di una libreria cocotb: "Executable pilots (Verilator + VCS + Questa)", esempi in parte copiati da cocotb (revisore esterno giro 5);prova debole: esempi, non RTL del chip
+verilator;FuriosaAI;https://furiosa.ai/career/hardware-senior-design-verification-engineer-4005781201;altra prova cercata il 19/12;"SystemVerilog/UVM-based methodologies" / "Python-based verification environment such as cocotb", Verilator non nominato;nessuna altra prova di Verilator

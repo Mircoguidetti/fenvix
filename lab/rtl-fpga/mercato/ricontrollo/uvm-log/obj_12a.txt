@@ -1,0 +1,28 @@
+      1 uscita 1 secondi 1
+      1 %Error: Exiting due to 26 error(s)
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/tl_agent/tl_seq_item.sv:190:19: syntax error, unexpected automatic, expecting IDENTIFIER-for-instance or IDENTIFIER-for-type
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/sec_cm/sec_cm_base_if_proxy.sv:22:21: syntax error, unexpected automatic
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/sec_cm/sec_cm_base_if_proxy.sv:21:21: syntax error, unexpected automatic
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:352:30: syntax error, unexpected '=', expecting '('
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:351:9: syntax error, unexpected '#'
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:330:17: syntax error, unexpected '=', expecting '('
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:321:7: syntax error, unexpected fork
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:306:20: syntax error, unexpected '('
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:306:11: Define or directive not defined: '`dv_fatal'
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:301:18: syntax error, unexpected '=', expecting '('
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:298:11: syntax error, unexpected '#'
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:295:19: syntax error, unexpected <=, expecting '('
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:292:11: syntax error, unexpected '#'
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:289:19: syntax error, unexpected <=, expecting '('
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:287:19: syntax error, unexpected <=, expecting '('
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:284:14: syntax error, unexpected '=', expecting '('
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:266:19: syntax error, unexpected '=', expecting '('
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:260:19: syntax error, unexpected '=', expecting '('
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:246:15: syntax error, unexpected '=', expecting '('
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:233:3: syntax error, unexpected endtask
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:218:5: Define or directive not defined: '`DV_CHECK_FATAL'
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:202:5: Define or directive not defined: '`DV_CHECK_FATAL'
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:188:15: syntax error, unexpected '=', expecting '('
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:176:5: Define or directive not defined: '`DV_CHECK_FATAL'
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:175:5: Define or directive not defined: '`DV_CHECK_FATAL'
+      1 %Error: /home/claude/uvmprova/ot/hw/dv/sv/common_ifs/clk_rst_if.sv:175:41: syntax error, unexpected ','

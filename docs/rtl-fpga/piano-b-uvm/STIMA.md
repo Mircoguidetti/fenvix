@@ -28,3 +28,10 @@ Piano B se la prova UVM non si rifà (Verilator non compila o la rete blocca un 
 piccolo, dichiarato, con l'intervallo di confidenza del campione.
 Se il ricontrollo ribalta la conclusione che giustifica il Piano B (mercato con i soli test Verilator troppo piccolo;
 banco UVM che non gira su Verilator), mi fermo prima del passo 2 e porto a Mirco i numeri.
+
+## Tempo reale
+
+- Passo 1 (ricontrollo, 5 giri di revisione compresi): dalle 07:49 alle circa 08:40 UTC del 19/12 (MISURATO con
+  `date -u`), contro 11,3-17,3 h stimate. La stima contava il lavoro in fila; le ricerche e i revisori sono girati in
+  parallelo (4-8 minuti per giro). La regola "molto prima della stima" scatta: cosa si è fatto in
+  `mercato/ricontrollo/RICONTROLLO.md` §8.
