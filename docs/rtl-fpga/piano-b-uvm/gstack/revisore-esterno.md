@@ -151,3 +151,20 @@ gstack (`18-review-giro9.md`): **PULITO** 0/0/0/1 (skill INCOMPLETE per lo stess
 Prove del 19/12 (MISURATO): corsa vera uscita 0, riassunto "confronti dello scoreboard: 10, diversi: 0"; `prepara.sh`
 con `ex` senza `.git` e un file dentro esce con 2 e il file resta; con `ot` dopo il solo `git init` riscarica e arriva a
 `77efd231` con `uart_abs.f` di 268 righe (uscita 0).
+
+## Giro 10, rilettura (19/12/2026, commit ec6999c)
+
+Revisore esterno: **PULITO** (0/0/1/1). Rifatta la corsa vera (uguale al repo: "confronti dello scoreboard: 10,
+diversi: 0"), scoreboard rotto a mano ("10, diversi: 10"), casi nuovi di `prepara.sh`.
+- M1 `prepara.sh` cancellava anche un repo git dell'utente senza commit con uno dei 5 nomi (provato: `git init ex`,
+  file dentro, uscita 0 e file perso). Corretto: si cancella solo se l'origine (`config --get remote.origin.url`) è
+  quella che mette lo script; se no uscita 2. Resta escluso solo un'interruzione fra `git init` e `remote add`: esce con
+  2 e chiede di togliere la cartella a mano (nessuna perdita).
+- B1 senza z3 gli avvisi di Verilator sono più di uno. Corretto: "solo avvisi di Verilator".
+
+gstack (`19-review-giro10.md`): **PULITO** 0/0/0/1 (skill INCOMPLETE come ai giri 8-9: niente strumento Agent
+nell'istanza), stesso rilievo M1 del revisore esterno con lo stesso rimedio, provato.
+
+Prove del 19/12 (MISURATO) sulla copia del banco: repo dell'utente senza commit in `ex` → uscita 2, file intatto;
+scaricamento interrotto dopo `remote add` → riscaricato a `e2c9b49`, uguale all'originale, uscita 0; tutto pronto →
+uscita 0.

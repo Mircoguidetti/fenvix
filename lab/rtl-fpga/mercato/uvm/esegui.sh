@@ -32,7 +32,7 @@ rm -rf obj_ex   # così il passo dopo non fa girare un eseguibile vecchio se la 
   $W/uvmcore/src/uvm_pkg.sv $(pwd)/sig_pkg.sv $(pwd)/tb.sv --Mdir ../obj_ex > ../obj_ex.log 2>&1; \
   echo "uscita $? secondi $(( $(date +%s) - T0 ))" >> ../obj_ex.log )
 # randomize() dell'esempio chiede il risolutore z3 nel PATH (README di Antmicro: apt install ... z3); installa.sh lo mette
-# in venv/bin. Senza z3 randomize() fallisce senza errori UVM (solo un avviso di Verilator, "SAT solver") e lo
+# in venv/bin. Senza z3 randomize() fallisce senza errori UVM (solo avvisi di Verilator: "execvp(z3)", "SAT solver") e lo
 # scoreboard non confronta nulla (trovato al giro 8, 19/12).
 PATH=/home/claude/strumenti/venv/bin:$PATH ./obj_ex/Vtbench_top +UVM_TESTNAME=sig_model_test > obj_ex_run.log 2>&1; echo "uscita $?" >> obj_ex_run.log
 { grep -E 'UVM_(ERROR|FATAL) *:|SAT solver|execvp|uscita' obj_ex_run.log
