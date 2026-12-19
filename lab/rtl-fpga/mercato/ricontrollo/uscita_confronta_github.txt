@@ -12,7 +12,7 @@ con risultati in tutte e due, repo dei primi 10 cambiati: 0
 stessi repo ma file dei primi 10 cambiati: 2
    Tenstorrent;tenstorrent;verilator entrati: tenstorrent/tt-oca-harness-aou:hw/ip/aou/dv/lint/verilator_lint.vlt usciti: tenstorrent/tt-oca-harness:hw/sys/smc/dv/tb/verilator_stubs/prim_sync3.sv
    Google (TPU);google;cocotb entrati: google/hw-verifier-lint:README.md usciti: 
-totale cambiato: 5
+con risultati in tutte e due, totale cambiato: 5
    Tenstorrent;tenstorrent;verilator 2068 -> 2156
    Tenstorrent;tenstorrent;cocotb 2396 -> 2420
    Google (TPU);google;verilator 37 -> 38

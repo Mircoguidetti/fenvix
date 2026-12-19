@@ -1,6 +1,8 @@
 # Secondo modo di confronta_github.py, scritto da capo. Per ogni ricerca (azienda;org;parola) confronta fra il file
 # vecchio e il nuovo: lo stato del numero di risultati ("zero", "non zero" o "fallita" = -1 o vuoto), il totale,
-# l'insieme dei repo dei primi 10 file (parte del campo 5 prima di ":") e l'insieme dei file.
+# l'insieme dei repo dei primi 10 file (parte del campo 5 prima di ":") e l'insieme dei file. Le ricerche fallite
+# si contano su tutte le chiavi del file nuovo; il totale si confronta solo se è "non zero" in tutti e due (come il .py).
+# I nomi dei file non devono contenere spazi (nei dati veri: 0).
 # Uso (da lab/rtl-fpga/mercato): awk -F';' -f ricontrollo/confronta_github.awk VECCHIO.csv NUOVO.csv
 function stato(x) { return (x == "" || x == "-1") ? "fallita" : (x + 0 == 0 ? "zero" : "non zero") }
 # insieme ordinato e senza doppi degli elementi di campo (separati da " | "); se solo_repo, tiene la parte prima di ":"
@@ -19,13 +21,12 @@ END {
   for (i = 1; i <= m; i++) {
     k = ord[i]; if (!((2, k) in s)) { mancanti++; continue }
     if (s[1, k] != s[2, k]) { cambiate++; print "  stato cambiato: " k ": " s[1, k] " -> " s[2, k] }
-    if (s[2, k] == "fallita") fallite++
     if (s[1, k] != "non zero" || s[2, k] != "non zero") continue
     if (tot[1, k] != tot[2, k]) { totali++; print "  totale cambiato: " k ": " tot[1, k] " -> " tot[2, k] }
     if (rep[1, k] != rep[2, k]) { repo++; print "  repo cambiati: " k }
     else if (fil[1, k] != fil[2, k]) { file++; print "  stessi repo, file cambiati: " k }
   }
-  for (key in s) { split(key, p, SUBSEP); if (p[1] == 2 && !((1, p[2]) in s)) nuove++ }
+  for (key in s) { split(key, p, SUBSEP); if (p[1] != 2) continue; if (!((1, p[2]) in s)) nuove++; if (s[key] == "fallita") fallite++ }
   printf "solo vecchie %d, solo nuove %d, fallite nella nuova %d, stato cambiato %d\n", mancanti + 0, nuove + 0, fallite + 0, cambiate + 0
   printf "con risultati in tutte e due: totale cambiato %d, repo dei primi 10 cambiati %d, stessi repo ma file cambiati %d\n", totali + 0, repo + 0, file + 0
 }

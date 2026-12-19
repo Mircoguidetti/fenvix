@@ -2,7 +2,7 @@
 """Confronta le ricerche GitHub rifatte (seconda passata, 19/12) con quelle salvate il 18/12.
 Uso (da lab/rtl-fpga/mercato): python3 -I ricontrollo/confronta_github.py VECCHIO.csv NUOVO.csv
   per esempio dati/github-codice.csv ricontrollo/github-codice-19-12.csv
-Secondo modo: ricontrollo/confronta_github.awk (zero / non zero per ogni ricerca).
+Secondo modo: ricontrollo/confronta_github.awk (stesse voci, stesse definizioni).
 Stampa: righe lette e chiavi doppie; ricerche con il totale cambiato; ricerche con gli stessi repo ma file diversi; ricerche passate da 0 a >0 e da >0 a 0 (con i primi file); ricerche fallite
 (-1 o vuote) nella vecchia e nella nuova; ricerche fallite in una sola delle due;
 per ogni ricerca con risultati in tutti e due, se l'insieme dei repo dei primi 10 file è cambiato."""
@@ -32,7 +32,7 @@ def file(r): return {f for f in r['file'].split(' | ') if f}
 for k in chiavi:
     if fallita(v[k]) or fallita(n[k]): continue
     x, y = int(v[k]['risultati']), int(n[k]['risultati'])
-    if x != y: t.append((k, x, y))
+    if x > 0 and y > 0 and x != y: t.append((k, x, y))  # passaggi fra 0 e >0 contati a parte
     if x == 0 and y > 0: a.append((k, y, n[k]['file']))
     elif x > 0 and y == 0: b.append((k, x, v[k]['file']))
     elif x > 0 and y > 0:
@@ -47,5 +47,5 @@ print('con risultati in tutte e due, repo dei primi 10 cambiati:', len(c))
 for k, x, y, nu, via in c: print('  ', ';'.join(k), x, '->', y, 'entrati:', ' '.join(nu)[:300], 'usciti:', ' '.join(via)[:300])
 print('stessi repo ma file dei primi 10 cambiati:', len(f2))
 for k, nu, via in f2: print('  ', ';'.join(k), 'entrati:', ' '.join(nu)[:300], 'usciti:', ' '.join(via)[:300])
-print('totale cambiato:', len(t))
+print('con risultati in tutte e due, totale cambiato:', len(t))
 for k, x, y in t: print('  ', ';'.join(k), x, '->', y)
