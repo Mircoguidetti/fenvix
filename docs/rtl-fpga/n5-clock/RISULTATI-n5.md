@@ -25,6 +25,12 @@ Verificato (MISURATO, programmi e risultati in `lab/rtl-fpga/n5-clock/`):
 - Guscio (T10): 25 forme di banco SystemVerilog e 5 forme di banco C++ misurate contro Verilator.
 
 NON verificato:
+- **Rilievi aperti dopo il giro 6 dei revisori del codice (sezione 8): 2 buchi (3 rilievi alti, uno visto da tutti e due i revisori), già presenti prima di N5.**
+  Il convertitore accetta e il modello sbaglia in silenzio (1) con una funzione che scrive una variabile del modulo,
+  chiamata nella stessa istruzione che legge quella variabile (`mm[k] <= g(a)` con `k = k + 1` dentro `g`: 4.994
+  differenze su 10.000 cicli, rifatto qui) e (2) con un assegnamento usato come espressione fuori dai blocchi con
+  fronte (`always @* w = t + (t += 1)`: 10.000 su 10.000, rifatto qui; anche in funzioni chiamate da un `assign`).
+  Fino alla correzione sono limiti della v1.
 - Un registro senza valore iniziale, con reset asincrono, che dopo il reset tiene sempre lo stesso valore:
   circt-verilog lo sostituisce con la costante e il modello sbaglia prima del primo reset (dove Verilator dà X). C'era
   già nella v0; scritto come limite nel contratto §4 (revisore esterno del codice, giro 5, BASSO).
@@ -271,3 +277,13 @@ giorni-persona della stima non si confrontano con il tempo di Claude.
   usato come espressione in un blocco con fronte si ferma; 3 controesempi (`g3.v`, `f10.v`, `g8.v`) e 2 forme del
   generatore nuovi; 4 casi nuovi in `test_converti2` (anche il limite del periodo comune); frasi sui limiti di
   `abbassa.py` e limite del registro tolto da circt-verilog scritti nel contratto.
+- Giro 6 (dopo il sì di Mirco del 19/12): gstack `review` completo (`gstack/35-review-codice-giro6.md`): **non
+  pulito**, 2 alti, tutti e due già presenti prima di N5 (stesso esito con `converti.py` di db4cba6b): (1) funzione
+  che scrive una variabile del modulo chiamata nella stessa istruzione che la legge (`f1.v` 4.994/4.967/4.951, anche
+  in `always @*` 10.000 su 10.000); (2) il controllo degli assegnamenti usati come espressione gira solo nei blocchi
+  con fronte (`always @*`, `always_comb`, funzioni usate da un `wire`: da 4.888 a 10.000 differenze). Rilievi del
+  giro 5: tutti corretti (6 forme in più di `++` su 1 bit tutte fermate). Revisore esterno nuovo
+  (`gstack/36-revisore-esterno-codice-giro6.md`): **non pulito**, 1 alto (lo stesso del punto 2: `always @* w = t +
+  (t += 1)` 10.000/10.000/10.000; a due clock differenza al tick attivo 1). 13 misure rifatte, tutte uguali ai file;
+  22 chip a più clock e 2 FIRRTL suoi, 8 forme del guscio nuove: nessuna differenza senza fermata. Correzioni non
+  fatte: il lavoro si ferma e passa a Mirco.
