@@ -1,0 +1,6 @@
+# 8 tile, Verilator con la ricetta dei 16 tile (vl_grande.sh): 5 corse alternate, taskset -c 2; Verilator 3000 cicli (+8 di reset), lotti 3000 cicli (+11) con 16 corsie. MISURATO 19/12/2026.
+corsa 1 verilator 1186 lotti_b8 2253 rapporto_b8 1.900
+corsa 2 verilator 1241 lotti_b8 2387 rapporto_b8 1.923
+corsa 3 verilator 1229 lotti_b8 2294 rapporto_b8 1.867
+corsa 4 verilator 1122 lotti_b8 2290 rapporto_b8 2.041
+corsa 5 verilator 1224 lotti_b8 2325 rapporto_b8 1.900

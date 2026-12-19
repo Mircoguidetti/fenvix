@@ -1,0 +1,6 @@
+# 8 tile, Verilator vl3, controllo dopo i 16 tile: 5 corse alternate, taskset -c 2; Verilator 3000 cicli (+8 di reset), lotti 3000 cicli (+11) con 16 corsie. MISURATO 19/12/2026.
+corsa 1 verilator 1098 lotti_b8 2175 rapporto_b8 1.981
+corsa 2 verilator 1191 lotti_b8 2023 rapporto_b8 1.699
+corsa 3 verilator 1113 lotti_b8 2104 rapporto_b8 1.890
+corsa 4 verilator 1187 lotti_b8 2158 rapporto_b8 1.818
+corsa 5 verilator 1165 lotti_b8 2013 rapporto_b8 1.728

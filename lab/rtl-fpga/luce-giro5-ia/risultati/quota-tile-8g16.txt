@@ -1,0 +1,3 @@
+# 8g16: quota del chip nei tile uguali. FNX-IR rifatto con converti_gemmini.py --mappa-istanze (910172 nodi, come il chip.fnx delle misure), poi ../n4-memoria/quota_ripetuta.py --senza-w con 'ldut/tile_prci_domain(_\d+)?/'. MISURATO 19/12/2026.
+# /tmp/g5/8g16-ist/chip.fnx; blocco: ldut/tile_prci_domain(_\d+)?/
+operazioni FNX-IR: 910172; copie 8; operazioni per copia {108279: 8}; nelle copie 866232 (95.17%); fuori 43940

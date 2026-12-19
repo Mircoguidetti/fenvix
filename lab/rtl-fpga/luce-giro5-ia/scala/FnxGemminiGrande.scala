@@ -28,3 +28,4 @@ class FnxNGemmini16ProvaConfig(n: Int) extends Config(
   new WithNBigCores(n) ++ new WithCoherentBusTopology ++ new BaseConfig)
 class Fnx4Gemmini16ProvaConfig extends FnxNGemmini16ProvaConfig(4)
 class Fnx8Gemmini16ProvaConfig extends FnxNGemmini16ProvaConfig(8)
+class Fnx16Gemmini16ProvaConfig extends FnxNGemmini16ProvaConfig(16)

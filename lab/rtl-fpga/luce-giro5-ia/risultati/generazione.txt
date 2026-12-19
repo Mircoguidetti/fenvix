@@ -2,3 +2,4 @@ g32 elaborazione: 12 s reali, 34 s di CPU, 1508080 KB massimi, uscita 0
 4g16 elaborazione: 19 s reali, 52 s di CPU, 2844532 KB massimi, uscita 0
 8g16 elaborazione: 49 s reali, 69 s di CPU, 5331200 KB massimi, uscita 0
 g32s elaborazione: 13 s reali, 36 s di CPU, 1463996 KB massimi, uscita 0
+16g16 elaborazione: 45 s reali, 96 s di CPU, 8645000 KB massimi, uscita 0
