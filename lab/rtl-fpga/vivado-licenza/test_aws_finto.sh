@@ -71,6 +71,19 @@ pulisci; touch $T/termina_fallisce; O=$(corri bash $QUI/lancia.sh 2>&1); control
 rm -f $T/termina_fallisce; echo running > $T/stato; date -u -d '-30 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio; : > $T/chiamate.log
 O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "TERMINO COMUNQUE: prova mai partita" forza-inizio
 grep -q terminate-instances $T/chiamate.log || { echo "MANCA (forza-inizio): terminate"; ok=0; }
+# caso 10b: accesa da 5 min e non ancora partita -> NON la termina
+echo running > $T/stato; date -u -d '-5 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio; printf 'boot\n' > $T/console; : > $T/chiamate.log
+O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "NON ANCORA FINITA" giovane
+grep -q terminate-instances $T/chiamate.log && { echo "ERRATO (giovane): terminata"; ok=0; }
+# caso 10c: bordi delle soglie: 19 min senza INIZIO non forza, 21 sì; 114 min con INIZIO non forza, 116 sì
+for c in "19 boot no" "21 boot si" "114 FNX|INIZIO|x no" "116 FNX|INIZIO|x si"; do set -- $c
+  echo running > $T/stato; date -u -d "-$1 min" +%Y-%m-%dT%H:%M:%SZ > $T/lancio; printf '%s\n' "$2" > $T/console; : > $T/chiamate.log
+  O=$(corri bash $QUI/raccogli.sh 2>&1); if grep -q terminate-instances $T/chiamate.log; then r=si; else r=no; fi
+  [ $r = $3 ] || { echo "ERRATO (bordo $1 min): terminata=$r, atteso $3"; ok=0; }; done
+# caso 10d: LaunchTime non letto -> non forza
+echo running > $T/stato; echo "" > $T/lancio; printf 'FNX|INIZIO|x\n' > $T/console; : > $T/chiamate.log
+O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "NON ANCORA FINITA" senza-lancio
+grep -q terminate-instances $T/chiamate.log && { echo "ERRATO (senza-lancio): terminata"; ok=0; }
 # caso 11: raccogli con prova partita, non finita, accesa da 120 min -> termina comunque
 echo running > $T/stato; date -u -d '-120 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio; printf 'FNX|INIZIO|x\n' > $T/console; : > $T/chiamate.log
 O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "TERMINO COMUNQUE: accesa da 120 min" forza-tetto

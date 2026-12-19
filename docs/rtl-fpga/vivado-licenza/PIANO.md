@@ -39,7 +39,8 @@ macchina ── sulla_macchina.sh: shutdown -h +100 (tetto), trova Vivado, 2 cor
          └── scrive righe "FNX|..." sulla console seriale, poi resta accesa fino al tetto dei 100 min
 Mirco (CloudShell) ── raccogli.sh ──► aspetta FNX|FINE al più 10 min; se c'è: salva la console, termina la macchina,
                                        controlla che non resti né la macchina né un disco della prova; stampa il
-                                       riassunto. Se non c'è: non tocca niente, si rilancia fra 10 min
+                                       riassunto. Se non c'è: si rilancia fra 10 min; la termina comunque se
+                                       dopo 20 min non c'è FNX|INIZIO o se è accesa da 115 min
 Mirco ── incolla il riassunto (o carica il file) in chat ──► io scrivo RISULTATI.md
 ```
 
@@ -86,8 +87,11 @@ m7i.4xlarge 0,8064 $/h (RIPORTATO, listino del 14/12, `docs/rtl-fpga/PIANO.md` r
 
 - **Licenza rifiutata su m7i:** la stessa prova su una f2.6xlarge (serve quota F, oggi 0: richiesta in corso) o
   la catena di `FASE0-crediti-quota.md` §3.2; prima si cerca nel log quale licenza Vivado ha cercato e dove.
-- **Vivado non trovato o user-data non partito:** `lancia.sh` termina entro 15 min; si legge la console e si
-  corregge lo script (costo della prova fallita: al più 15 min = 0,23 € STIMATO).
+- **User-data non partito:** `lancia.sh` termina entro 15 min (costo al più 15 min = 0,23 € STIMATO); si legge la
+  console salvata e si corregge lo script.
+- **Vivado non trovato o in errore:** la macchina scrive `vivado_settings|NON_TROVATO` o le ultime righe dell'uscita di
+  Vivado (`FNX|uscita|`), poi `FINE`; `raccogli.sh` la termina. Costo: fino a quando si lancia `raccogli.sh`, al più
+  100 min (1,82 € con l'avvio).
 - **Abbonamento Marketplace mancante:** `lancia.sh` prova prima con `--dry-run` e lo dice senza spendere.
 - **Account senza VPC predefinita:** `lancia.sh` lo dice e si ferma; piano: si crea con
   `aws ec2 create-default-vpc` (gratis), con il sì di Mirco.

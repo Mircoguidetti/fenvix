@@ -3,7 +3,8 @@
 #   curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/vivado-licenza/raccogli.sh | bash
 # Aspetta FNX|FINE al più 10 min (CloudShell chiude la sessione dopo 20-30 min senza tasti premuti). Se la prova è
 # finita: salva la console, TERMINA la macchina e controlla che non resti né la macchina né un disco della prova. Se non
-# è finita: non tocca niente e dice di rilanciarlo (la macchina si cancella comunque da sola al tetto di 100 min).
+# è finita: non la tocca e dice di rilanciarlo, tranne in due casi in cui la termina comunque: nessun FNX|INIZIO dopo
+# 20 min dall'accensione (lo user-data non è partito, quindi non c'è il tetto sulla macchina) o accesa da 115 min.
 set -uo pipefail
 export AWS_DEFAULT_REGION=us-east-1 AWS_PAGER=""
 ETI=fnx-prova; VAL=vivado-licenza
@@ -27,7 +28,8 @@ for ID in $IDS; do
   # minuti dall'accensione: se lo user-data non è partito (nessun FNX|INIZIO dopo 20 min) o si è oltre i 115 min
   # (15 di avvio + 100 di tetto), il freno sulla macchina non c'è o non ha funzionato: si termina comunque
   LT=$(aws ec2 describe-instances --instance-ids $ID --query 'Reservations[0].Instances[0].LaunchTime' --output text 2>/dev/null)
-  MIN=$(( ($(date -u +%s) - $(date -u -d "$LT" +%s 2>/dev/null || date -u +%s)) / 60 ))
+  # LaunchTime non letto (errore o vuoto): MIN=0, cioè non si forza niente (date -d "" darebbe la mezzanotte)
+  if [ -n "$LT" ] && [ "$LT" != None ] && T_L=$(date -u -d "$LT" +%s 2>/dev/null); then MIN=$(( ($(date -u +%s) - T_L) / 60 )); else MIN=0; fi
   FORZA=""
   if [ "$S" = running ]; then
     if ! grep -q 'FNX|INIZIO' $W/console-$ID.txt 2>/dev/null && [ $MIN -ge 20 ]; then FORZA="prova mai partita dopo $MIN min"

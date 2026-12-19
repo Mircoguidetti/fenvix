@@ -36,6 +36,7 @@ ok=1; for r in 'FNX|INIZIO' 'FNX|sha256|rf_2w4r_diviso.v|' 'FNX|vivado_settings|
   'corsa_uscita|involucro_m8|codice=0' "Got license for feature 'Synthesis'" 'totali_tempi|involucro_diviso|WNS=-0.100|WHS=0.030|WPWS=-0.031' \
   'util|involucro_diviso|| CLB LUTs' 'impulso|involucro_m8|Min Period' 'FNX|FINE'; do
   grep -qF "$r" $T/console.txt || { echo "MANCA: $r"; ok=0; }; done
+grep -q 'FNX|uscita|' $T/console.txt && { echo "ERRATO: righe FNX|uscita con codice=0"; ok=0; }
 grep -q 'STUB shutdown -h +100' $T/stub.log || { echo "MANCA: tetto 100"; ok=0; }
 grep -q 'STUB shutdown -c' $T/stub.log && { echo "ERRATO: il tetto viene annullato"; ok=0; }
 [ $(ls $T/fnx/*.v | wc -l) = 4 ] || { echo "MANCA: 4 file .v estratti"; ok=0; }
