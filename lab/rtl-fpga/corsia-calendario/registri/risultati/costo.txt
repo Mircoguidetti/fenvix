@@ -1,0 +1,16 @@
+oggi, senza corsia: 420/504 core per FPGA
+  br1_k128_Lf2_s2 FPGA 0: core che mandano 119, core che ricevono 120
+  br6_k256_Lf2_s2_lungo FPGA 0: core che mandano 171, core che ricevono 177
+  m1_k16_Lf2_s2 FPGA 0: core che mandano 16, core che ricevono 16
+  sr1_k64_Lf2_s2 FPGA 0: core che mandano 64, core che ricevono 63
+g4_n4_l2 ×2 (due gruppi) | incroci con n = misurato più grande (177): LUT corsia 21042 + arrivi 12272 + partenze 13806 = 47120; FF 1496; DSP 8; RAM64M8 768; RAM32M16 16; URAM 8 | tetti URAM 528/634 BRAM 420/504 LUT 1906/2305 | core per FPGA 420/504, costo 0/0 core; se i LUT legassero: 86.5 core
+g4_n4_l2 ×2 (due gruppi) | incroci con n = k = 256: LUT corsia 21042 + arrivi 17680 + partenze 19968 = 58690; FF 1496; DSP 8; RAM64M8 768; RAM32M16 16; URAM 8 | tetti URAM 528/634 BRAM 420/504 LUT 1885/2284 | core per FPGA 420/504, costo 0/0 core; se i LUT legassero: 107.7 core
+g8_n2_l2 | incroci con n = misurato più grande (177): LUT corsia 25687 + arrivi 12272 + partenze 13806 = 51765; FF 1496; DSP 8; RAM64M8 384; RAM32M16 16; URAM 8 | tetti URAM 528/634 BRAM 420/504 LUT 1898/2297 | core per FPGA 420/504, costo 0/0 core; se i LUT legassero: 95.0 core
+g8_n2_l2 | incroci con n = k = 256: LUT corsia 25687 + arrivi 17680 + partenze 19968 = 63335; FF 1496; DSP 8; RAM64M8 384; RAM32M16 16; URAM 8 | tetti URAM 528/634 BRAM 420/504 LUT 1877/2275 | core per FPGA 420/504, costo 0/0 core; se i LUT legassero: 116.2 core
+g8_n32_l2 | incroci con n = misurato più grande (177): LUT corsia 91486 + arrivi 12272 + partenze 13806 = 117564; FF 1496; DSP 8; RAM64M8 6144; RAM32M16 16; URAM 8 | tetti URAM 528/634 BRAM 420/504 LUT 1777/2176 | core per FPGA 420/504, costo 0/0 core; se i LUT legassero: 215.7 core
+g8_n32_l2 | incroci con n = k = 256: LUT corsia 91486 + arrivi 17680 + partenze 19968 = 129134; FF 1496; DSP 8; RAM64M8 6144; RAM32M16 16; URAM 8 | tetti URAM 528/634 BRAM 420/504 LUT 1756/2155 | core per FPGA 420/504, costo 0/0 core; se i LUT legassero: 236.9 core
+g8_n4_l2 | incroci con n = misurato più grande (177): LUT corsia 29104 + arrivi 12272 + partenze 13806 = 55182; FF 1496; DSP 8; RAM64M8 768; RAM32M16 16; URAM 8 | tetti URAM 528/634 BRAM 420/504 LUT 1892/2290 | core per FPGA 420/504, costo 0/0 core; se i LUT legassero: 101.3 core
+g8_n4_l2 | incroci con n = k = 256: LUT corsia 29104 + arrivi 17680 + partenze 19968 = 66752; FF 1496; DSP 8; RAM64M8 768; RAM32M16 16; URAM 8 | tetti URAM 528/634 BRAM 420/504 LUT 1870/2269 | core per FPGA 420/504, costo 0/0 core; se i LUT legassero: 122.5 core
+g8_n4_l4 | incroci con n = misurato più grande (177): LUT corsia 28666 + arrivi 12272 + partenze 13806 = 54744; FF 1568; DSP 8; RAM64M8 768; RAM32M16 16; URAM 8 | tetti URAM 528/634 BRAM 420/504 LUT 1892/2291 | core per FPGA 420/504, costo 0/0 core; se i LUT legassero: 100.4 core
+g8_n4_l4 | incroci con n = k = 256: LUT corsia 28666 + arrivi 17680 + partenze 19968 = 66314; FF 1568; DSP 8; RAM64M8 768; RAM32M16 16; URAM 8 | tetti URAM 528/634 BRAM 420/504 LUT 1871/2270 | core per FPGA 420/504, costo 0/0 core; se i LUT legassero: 121.7 core
+DSP: la corsia ne usa al più 8 dei 9.024 della VU47P (RIPORTATO); i core normali di N4 non ne contano: non legano finché un core normale ne usa al più 17

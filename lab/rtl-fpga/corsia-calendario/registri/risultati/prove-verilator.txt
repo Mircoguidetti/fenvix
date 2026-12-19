@@ -1,0 +1,61 @@
+## prova_corsia.py --ncop 4 --lf 2 --semi 20 --cicli 200
+NCOP 4 LF 2: 20 programmi da 200 cicli; posti con uscite diverse: 0
+  arrivo al primo ciclo utile: 6465
+  arrivo più lontano: 12639
+  host: 2986
+  istruzioni con due indirizzi diversi dello stesso banco: 1484
+  posto a distanza LF: 9597
+  posto a distanza LF+1: 9557
+  posto più lontano: 9526
+  uscite confrontate: 28829
+uscita 0
+## prova_corsia.py --ncop 2 --lf 2 --semi 20 --cicli 200
+NCOP 2 LF 2: 20 programmi da 200 cicli; posti con uscite diverse: 0
+  arrivo al primo ciclo utile: 6146
+  arrivo più lontano: 12297
+  host: 2877
+  istruzioni con due indirizzi diversi dello stesso banco: 1128
+  posto a distanza LF: 9382
+  posto a distanza LF+1: 9078
+  posto più lontano: 9112
+  uscite confrontate: 28717
+uscita 0
+## prova_corsia.py --ncop 32 --lf 2 --semi 20 --cicli 200
+NCOP 32 LF 2: 20 programmi da 200 cicli; posti con uscite diverse: 0
+  arrivo al primo ciclo utile: 6187
+  arrivo più lontano: 12493
+  host: 3209
+  istruzioni con due indirizzi diversi dello stesso banco: 1675
+  posto a distanza LF: 10026
+  posto a distanza LF+1: 9979
+  posto più lontano: 10782
+  uscite confrontate: 28821
+uscita 0
+## prova_corsia.py --ncop 4 --lf 4 --semi 20 --cicli 200
+NCOP 4 LF 4: 20 programmi da 200 cicli; posti con uscite diverse: 0
+  arrivo al primo ciclo utile: 6557
+  arrivo più lontano: 12614
+  host: 3079
+  istruzioni con due indirizzi diversi dello stesso banco: 1534
+  posto a distanza LF: 9735
+  posto a distanza LF+1: 9330
+  posto più lontano: 9482
+  uscite confrontate: 28834
+uscita 0
+## prova_corsia.py --ncop 4 --lf 2 --posti 4 --semi 20 --cicli 200
+NCOP 4 LF 2: 20 programmi da 200 cicli; posti con uscite diverse: 0
+  arrivo al primo ciclo utile: 3132
+  arrivo più lontano: 6374
+  host: 1545
+  istruzioni con due indirizzi diversi dello stesso banco: 1467
+  posto a distanza LF: 4829
+  posto a distanza LF+1: 4728
+  posto più lontano: 4786
+  uscite confrontate: 14360
+uscita 0
+## guasti_corsia.py
+senza_inoltro: trovato (NCOP 4 LF 2: 2 programmi da 100 cicli; posti con uscite diverse: 16)
+senza_maschera: trovato (NCOP 4 LF 2: 2 programmi da 100 cicli; posti con uscite diverse: 16)
+una_copia: trovato (NCOP 4 LF 2: 2 programmi da 100 cicli; posti con uscite diverse: 16)
+arrivo_un_ciclo_dopo: trovato (NCOP 4 LF 2: 2 programmi da 100 cicli; posti con uscite diverse: 16)
+uscita 0

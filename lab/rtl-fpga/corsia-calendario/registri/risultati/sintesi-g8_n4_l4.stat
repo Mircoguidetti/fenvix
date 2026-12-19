@@ -1,0 +1,33 @@
+
+4. Printing statistics.
+
+=== corsia ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    17448 wires
+    63702 wire bits
+      135 public wires
+     3029 public wire bits
+       24 ports
+     1309 port bits
+    26603 cells
+        1   BUFG
+      248   CARRY4
+        8   DSP48E2
+     1568   FDRE
+      829   IBUF
+      120   INV
+       21   LUT1
+     3067   LUT2
+     3784   LUT3
+     4268   LUT4
+     5988   LUT5
+     5042   LUT6
+      208   MUXF7
+       83   MUXF8
+      480   OBUF
+       16   RAM32M16
+      768   RAM64M8
+      104   SRL16E
+

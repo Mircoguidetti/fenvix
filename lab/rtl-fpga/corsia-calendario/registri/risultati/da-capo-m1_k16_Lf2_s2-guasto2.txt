@@ -1,0 +1,33 @@
+corsa m1_k16_Lf2_s2, seme 1, guasto: registri riusati 2 cicli prima: VCPL 160, 1232 istruzioni della corsia, 176 cicli dell'host prima del Vcycle
+letture confrontate 2774: diverse 1450
+uscite (scritture e SEND) confrontate 1232: posti con uscite diverse 8
+  ciclo 3 porta 9 (posto più lontano, valore 197): atteso 104433, letto 53655
+  ciclo 5 porta 5 (posto più lontano, valore 1276): atteso 24471, letto 86986
+  ciclo 5 porta 9 (posto più lontano, valore 1263): atteso 53655, letto 90151
+  ciclo 5 porta 15 (posto a distanza Lf, valore 200): atteso 75393, letto 90151
+  ciclo 7 porta 1 (posto a distanza Lf, valore 1264): atteso 113913, letto 11881
+  ciclo 7 porta 9 (posto a distanza Lf, valore 204): atteso 9543, letto 24929
+  ciclo 8 porta 4 (posto più lontano, valore 1277): atteso 53511, letto 56666
+  ciclo 9 porta 0 (posto a distanza Lf, valore 1278): atteso 119191, letto 24615
+  ciclo 9 porta 8 (posto a distanza Lf, valore 206): atteso 63300, letto 45922
+  ciclo 9 porta 9 (posto più lontano, valore 203): atteso 21306, letto 20768
+  arrivi: 362
+  istruzioni ADD: 106
+  istruzioni ADDC: 104
+  istruzioni LUT: 210
+  istruzioni MUX: 95
+  istruzioni OR: 67
+  istruzioni SEND: 300
+  istruzioni SHL: 35
+  istruzioni SHR: 46
+  istruzioni SUB: 92
+  istruzioni SUBB: 72
+  istruzioni XOR: 105
+  letture di registri usati da più valori: 2137
+  letture: arrivo al primo ciclo utile: 112
+  letture: arrivo più lontano: 313
+  letture: fisso (host): 471
+  letture: posto a distanza Lf: 456
+  letture: posto più lontano: 1422
+  registri riusati (indirizzi con più valori): 227
+  valori fissi scritti dall'host: 144

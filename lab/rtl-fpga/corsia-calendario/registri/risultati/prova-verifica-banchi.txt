@@ -1,0 +1,5 @@
+calendario vero: ok {}
+posto cambiato: ok {'scrittore fuori dal suo banco': 1, 'posto doppio': 1}
+due arrivi nella stessa porta: ok {'porta doppia': 1}
+due letture nello stesso banco e campo: ok {'scrittore fuori dal suo banco': 1, 'letture oltre il vincolo': 1}
+tetto a 5 registri: ok {'banco oltre il tetto': 16}
