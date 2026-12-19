@@ -1,4 +1,4 @@
-# Prova: 400 coppie di file finti a caso (chiavi doppie, org e parola a caso, -1, vuoti, 0, 00, 03, +3, file vecchio
+# Prova: 400 coppie di file finti a caso (chiavi doppie, org e parola a caso, -1, vuoti, 0, 00, 03, file vecchio
 # vuoto ogni 37 casi, stesso file due volte ogni 41; righe fuori formato o BOM in alcuni casi: lì tutti e due devono
 # fermarsi con codice 2); i due modi
 # del confronto GitHub devono dare gli stessi numeri per ogni voce. Uso (da lab/rtl-fpga/mercato):
@@ -24,7 +24,8 @@ random.seed(1)
 vals = ['0', '3', '5', '7', '-1', '', '00', '03']
 # righe fuori formato: tutti e due i programmi devono fermarsi con codice 2
 fuori = ['A;o;v;+3;', 'A;o;v;1_000;', 'A;o;v', 'A;o;v;5;o/p:x;y', 'A;o;v;5;"o/p:x"', 'A;o;v;5;o/p:x\r', 'A;o;v;5;o/p (fork):x',
-         'A;o;v;5;10 | 1e1', 'A;o;v;5;o/p:x |  | o/q:y', '', ' ', 'A;o;v;9999999999999999;o/p:x', 'A;o;v;\u0665;o/p:x']
+         'A;o;v;5;10 | 1e1', 'A;o;v;5;o/p:x |  | o/q:y', '', ' ', 'A;o;v;9999999999999999;o/p:x', 'A;o;v;\u0665;o/p:x',
+         '"A";o;v;5;o/p:x', 'A;o;"v";5;o/p:x', 'Caf\u00e9;o;v;5;o/p:x', 'A;o;v;5;o/p:x\u00e9', 'A\to;o;v;5;o/p:x']
 files = ['o/p:x', 'o/p:y', 'o/q:x', 'o/r:z']
 def riga(k):
     v = random.choice(vals); f = ' | '.join(random.sample(files, random.randint(1, 3))) if v not in ('0', '00', '-1', '') else ''

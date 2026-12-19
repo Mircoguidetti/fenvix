@@ -5,7 +5,8 @@
 # cambiato (confronto numerico), insieme dei repo dei primi 10 file (parte del campo 5 prima di ":") e insieme dei file.
 # Formato richiesto (controllato da tutti e due i programmi, che si fermano con codice 2 e un messaggio se un file non lo
 # rispetta; un file di 0 byte è accettato): prima riga esattamente "azienda;org;parola;risultati;file" (niente BOM);
-# ogni altra riga con 5 campi separati da ";", senza virgolette e senza \r; risultati vuoto, -1 o solo cifre 0-9 (al
+# solo caratteri ASCII stampabili (da spazio a "~": niente \r, tab, byte non ASCII); ogni altra riga con 5 campi
+# separati da ";", senza virgolette; risultati vuoto, -1 o solo cifre 0-9 (al
 # più 15); campo file vuoto o elementi separati da " | ", ognuno nella forma org/repo:percorso, senza spazi, "|", ";"
 # o virgolette (quindi niente " (fork)"). Dentro questo formato i due modi danno gli stessi numeri (prova:
 # prova_confronta_github.py). I 4 CSV veri lo rispettano (i programmi non si fermano).
@@ -22,9 +23,10 @@ function insieme(campo, solo_repo,    n, p, i, j, t, u, q, m2, out) {
 function ferma(msg) { printf "%s riga %d: %s\n", FILENAME, FNR, msg > "/dev/stderr"; errore = 1; exit 2 }
 function elemento_ok(t) { return t ~ /^[^ \/:|;"]+\/[^ \/:|;"]+:[^ |;"]+$/ }
 FNR == 1 { f = (f == 0 && FILENAME == ARGV[1]) ? 1 : 2 }   # anche con il vecchio vuoto o lo stesso file due volte
+$0 ~ /[^ -~]/ { ferma("carattere non ASCII stampabile") }
 FNR == 1 { if ($0 != "azienda;org;parola;risultati;file") ferma("intestazione diversa"); next }
 { if (NF != 5) ferma("non ha 5 campi")
-  if ($0 ~ /["\r]/) ferma("virgolette o \\r")
+  if ($0 ~ /["]/) ferma("virgolette")
   if ($4 !~ /^(-1|[0-9]*)$/ || length($4) > 15) ferma("risultati non valido: " $4)
   if ($5 != "") { ne = split($5, el, / \| /); for (ie = 1; ie <= ne; ie++) if (!elemento_ok(el[ie])) ferma("file non valido: " el[ie]) } }
 { k = $1 ";" $2 ";" $3; r[f]++

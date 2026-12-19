@@ -296,7 +296,8 @@ del .py; nuova prova `ricontrollo/prova_confronta_github.py`, 400 coppie di file
 
 Revisore esterno: **PULITO** (0/0/0/3). gstack `review` full (`31-review-seconda-passata-giro8.md`): **PULITO** 0/0/0/5
 (INCOMPLETE come prima). Uscite vere e prova rifatte uguali; altri casi a caso: 0 diversi (il 31 ne conta 10.300, ma "nawk" qui è un
-collegamento a mawk: sono 5.800 casi diversi, con un awk solo).
+collegamento a mawk: sono fra 5.300 e 5.800 casi diversi, secondo il seme dei 500, che il 31 non scrive, con un awk
+solo).
 Bassi, tutti fuori dai dati veri o nel testo. Corretti: lo stesso file passato due volte (l'awk lo leggeva come un file
 solo); l'awk ora stampa anche le chiavi (vecchie, nuove, in comune) e la prova le confronta; la prova usa org e parola a
 caso, totali "00", "03", "+3" e lo stesso file due volte (il mutante "chiave = solo azienda" ora dà 320 diversi su 400);
@@ -323,4 +324,16 @@ Corretti:
 - bassi: l'elenco dei limiti continuava a non bastare (righe con meno di 5 campi, BOM, "1_000", cifre non ASCII, la
   spiegazione delle virgolette). Invece di allungarlo, ora tutti e due i programmi controllano il formato e si fermano
   con codice 2 se un file non lo rispetta; la prova mette anche righe fuori formato e BOM (51 casi su 400: si fermano
-  tutti e due) e 15 casi fuori formato provati uno per uno; sui 4 CSV veri nessuno si ferma e le uscite sono uguali.
+  tutti e due) e 15 casi fuori formato provati uno per uno (comandi non salvati; le stesse righe sono nella lista
+  `fuori` della prova); sui 4 CSV veri nessuno si ferma e le uscite sono uguali.
+
+## Seconda passata, giro 11 (19/12/2026, `git diff 8a8095c aa7f80e`)
+
+Revisore esterno: **PULITO** (0/0/0/1). gstack `review` full (`34-review-seconda-passata-giro11.md`): **PULITO** 0/0/0/2
+(INCOMPLETE come prima). Uscite e prova rifatte uguali; 3.000 casi a caso in più a testa, 48 casi fuori formato a mano:
+stessi file accettati e rifiutati, stessi numeri. Bassi, solo su file finti: il .py usciva con codice 1 (non 2) su byte
+non UTF-8, file UTF-16 o campi oltre 131.072 caratteri, mentre l'awk dava numeri; la prova non teneva il divieto di
+virgolette (i mutanti senza quel controllo passavano). Corretto: il formato chiede solo caratteri ASCII stampabili e
+tutti e due lo controllano; il .py legge le righe da sé (niente limite di 131.072); la prova ha 5 righe fuori formato
+in più (virgolette nella chiave, Latin-1, é, tab): ora 54 casi su 400 fermati da tutti e due, 0 diversi, e i due mutanti
+senza il controllo delle virgolette danno 3 diversi. Nota "5.800 casi" corretta in "fra 5.300 e 5.800".
