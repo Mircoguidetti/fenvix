@@ -1,4 +1,4 @@
-// N4, prova A2: banco dei registri del core FNX-W come nel contratto v1 (ISA.md v1 §1 e §4 r. 122-123): 2.048 registri da
+// N4, prova A2: banco dei registri del core FNX-W come nel contratto v1 (ISA.md v1 §1 e §4 r. 123-124): 2.048 registri da
 // 17 bit, 4 letture per ciclo, 2 scritture per ciclo (pipeline e arrivo di un SEND dalla rete, mai sullo stesso
 // registro nello stesso ciclo). Metodo LVT ("chi ha scritto per ultimo"): un banco da 4 copie per ogni porta di
 // scrittura, più una tabella da 2.048 bit (in flip-flop, 2 scritture e 4 letture) che dice quale banco ha il valore.
