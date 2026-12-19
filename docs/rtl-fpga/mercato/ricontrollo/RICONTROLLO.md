@@ -52,14 +52,22 @@ stessi numeri.
   degli sponsor elenca Fractile, Intel, Marvell, Tenstorrent e Western Digital fra gli sponsor passati; l'annuncio di
   Morse Micro dice "Verilator CASIM". Non rilette 2 prove del 17/12 (Fractile e Tenstorrent, annunci): le due aziende
   hanno comunque un'altra prova confermata. Restano valide le riserve di `MERCATO.md` §2 (7 su 16 fuori dalla Cina sono
-  di un altro gruppo dell'azienda o solo sponsor).
+  di un altro gruppo dell'azienda o solo sponsor). **Che il file esista non basta sempre** (revisore esterno, giro 5):
+  per FuriosaAI il file è il README di una libreria cocotb (`cocotbext-fcov`) con esempi che girano su Verilator, in
+  parte copiati da cocotb: per la regola di `MERCATO.md` §2 sono esempi, non il RTL del chip. Cercato il 19/12 un'altra
+  prova: gli annunci di FuriosaAI (furiosa.ai, "Design Verification Engineer" e "Senior Design Verification Engineer")
+  nominano UVM, cocotb ed emulazione, non Verilator. FuriosaAI va quindi fra le prove deboli (8 su 16 fuori dalla Cina);
+  senza di lei B fuori dalla Cina scende da 12 a 11 e C1 sale da 81 a 82. Va nella stessa direzione della conclusione.
+  Per Enfabrica il file citato ha il test Verilator commentato, ma il secondo file della stessa riga installa
+  "verilator-4.202": il sì regge.
 - **12 aziende C1 a caso** (seme fisso, `ricontrollo/campione.py`): 12 su 12 nominano UVM (SiPearl e Rebellions anche
   VCS) nella pagina citata. Con 12 su 12, la quota vera di C1 con la prova giusta è almeno 73,5% (limite basso di un
   intervallo al 95% a due code, `ricontrollo/intervalli.py`).
 - **I 10 "1" senza la parola nella citazione** (trovati da `terzo_modo.py`; la prima versione ne contava 13, perché 3
-  citazioni con un `;` senza virgolette venivano tagliate: corretto). Ho letto le 3 pagine che potevano cambiare un
-  gruppo o la riga di A (Velaura e Celero, senza altri strumenti di C1; Morse Micro, in A), più GreenWave (che ha anche
-  VCS, quindi non cambiava gruppo): tutte e 4 nominano UVM; la citazione nel repo era solo un pezzo della pagina. La
+  citazioni con un `;` senza virgolette venivano tagliate: corretto). Ho letto 4 pagine (Velaura,
+  Celero, Morse Micro e GreenWave): tutte e 4 nominano UVM. Solo per Celero la pagina poteva cambiare il gruppo (non ha
+  altri strumenti di C1); Morse Micro è in A; GreenWave ha anche VCS; Velaura ha anche un "si" UVM nel file del 17/12,
+  la cui citazione però non nomina UVM e la cui pagina questa macchina non apre (lever.co, HTTP 403); la citazione nel repo era solo un pezzo della pagina. La
   revisione ha letto Microchip: "Experience with FPGA-based acceleration platforms". Gli altri 5 non cambiano gruppo
   (hanno anche VCS, Xcelium o Questa, o, per AMD, il file con Verilator controllato sopra).
 - **PlanV (DVCon Europe 2025)**: tab. II, 3 banchi UVM (fatti girare prima in QuestaSim) su Verilator: 1 passa, 1 si
@@ -124,6 +132,7 @@ programmi e dati, revisore esterno nuovo (solo file e domanda). Rapporti in `gst
 | 2 | PULITO 0/0/2/3 | PULITO 0/0/2/6 | PULITO 0/0/1/4 |
 | 3 | PULITO 0/0/0/2 | PULITO 0/0/1/4 | PULITO 0/0/1/3 |
 | 4 | PULITO 0/0/1/3 | PULITO 0/0/0/1 | PULITO 0/0/1/1 |
+| 5 | PULITO 0/0/0/2 | PULITO 0/0/0/0 | PULITO 0/0/1/1 |
 
 Rilievi del giro 1, tutti corretti in questa versione: "36, primo bersaglio del Piano B" oltre i dati (ora è un
 massimo); "i banchi UVM scritti per VCS non girano" troppo generale (PlanV ne fa passare 1 su 3); 13 → 10 citazioni
@@ -150,4 +159,19 @@ Rilievi del giro 4, corretti in questa versione: `MERCATO.md` §10-bis diceva an
 prove di Verilator di A e B); "4 pagine che potevano cambiare un gruppo" (3; inoltre Velaura ha un'altra prova UVM del
 17/12, quindi la sua pagina da sola non poteva cambiare il gruppo); "al massimo 36 non usano un emulatore" (36 senza
 emulatore né FPGA; con Olix 37); riga "cosa vendiamo e a chi" non uguale a quella di `MERCATO.md` (ora con cocotb e
-"solo a prodotto finito"); ordine della lista in `c1_dettagli.awk` (ora ordinata con `sort`).
+"solo a prodotto finito"); ordine della lista in `c1_dettagli.awk` (ora ordinata dentro l'awk).
+
+Rilievi del giro 5, corretti in questa versione: "tutte le prove Verilator di A e B confermate" controllava solo che il
+file esistesse; per FuriosaAI il file sono esempi (ora fra le prove deboli, cercata un'altra prova senza trovarla);
+testo su Velaura in §3 diverso da §7 (allineato); "ordinata con `sort`" (è ordinata dentro l'awk).
+
+## 8. Tempo, e la regola "molto prima della stima"
+
+Il ricontrollo (5 giri compresi) è durato circa un'ora di orologio (07:49-08:40 UTC, MISURATO con `date -u`), contro
+11,3-17,3 ore stimate in `piano-b-uvm/STIMA.md`. **La regola del progetto scatta anche qui.** Il motivo è nella stima,
+non nel lavoro: le ore erano contate come lavoro fatto in fila da una persona (fonti lette una per una, 30-60 minuti per
+giro di revisione), mentre le ricerche e i revisori sono girati in parallelo e ogni giro ha preso 4-8 minuti. La
+revisione da capo che la regola chiede è stata fatta: 5 giri, ogni volta con istanze nuove che hanno rifatto da sé tutti
+i conti, la prova UVM e una parte delle fonti; l'ultimo ha trovato ancora una prova debole (FuriosaAI), segno che i giri
+servono. Quello che manca davvero, e che un altro giro di revisione non dà, è scritto nei limiti: le prove di emulatore
+e FPGA di A e B non rilette, il gruppo D1 quasi non cercato, il Piano B misurato su 1 banco nostro e 3 di PlanV.

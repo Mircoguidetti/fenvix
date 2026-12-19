@@ -118,6 +118,9 @@ data). Si ferma se un nome non è nell'elenco unico o se manca un file di prove.
 
 Per i prototipi FPGA, dai giri 3 e 4 conta anche chi nel lavoro del 17/12 (classe P o A) nomina HAPS, Protium o FPGA
 (regola in `calcoli/prove.py`; i gruppi non cambiano, perché quelle aziende avevano già un emulatore).
+Ricontrollo del 19/12/2026 (`ricontrollo/RICONTROLLO.md` §3): anche per FuriosaAI il "sì" viene da esempi in una sua
+libreria cocotb, non dal RTL del chip, e gli annunci non nominano Verilator: le prove deboli fuori dalla Cina sono 8 su
+16 (senza FuriosaAI, B fuori dalla Cina 11 e C1 82).
 Ricontrollo del 19/12/2026 (`ricontrollo/RICONTROLLO.md`, R1): la pagina citata per Efficient Computer nomina anche
 "FPGA prototyping flows", ma la riga del 17/12 no; i prototipi FPGA fuori dalla Cina sono quindi almeno 35, non 34
 (gruppo invariato: ha già un emulatore).

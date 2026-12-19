@@ -31,7 +31,7 @@ banco UVM che non gira su Verilator), mi fermo prima del passo 2 e porto a Mirco
 
 ## Tempo reale
 
-- Passo 1 (ricontrollo, compreso il giro 1 dei revisori e le correzioni): dal sì di Mirco alle 07:49 UTC a 08:10 UTC
-  (MISURATO con `date -u` della macchina). Nota: l'orologio di questa macchina è sembrato lento rispetto al lavoro fatto
-  (compilare Verilator da sorgente ha richiesto pochi minuti di orologio); il tempo vero va riletto sugli orari dei
-  messaggi del thread. Confronto con la stima (11,3-17,3 h) alla fine del lavoro.
+- Passo 1 (ricontrollo, 5 giri di revisione compresi): dalle 07:49 alle circa 08:40 UTC del 19/12 (MISURATO con
+  `date -u`), contro 11,3-17,3 h stimate. La stima contava il lavoro in fila; le ricerche e i revisori sono girati in
+  parallelo (4-8 minuti per giro). La regola "molto prima della stima" scatta: cosa si è fatto in
+  `mercato/ricontrollo/RICONTROLLO.md` §8.

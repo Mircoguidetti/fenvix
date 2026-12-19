@@ -43,3 +43,13 @@ ricontrollo (uguali), 280 su 280, i conti del documento, i riassunti UVM; letto 
 Micro, Neuchips.
 - M1 MEDIO: `MERCATO.md` §10-bis diceva ancora "fonti di A, B ... rilette". Corretto.
 - B1 "4 pagine che potevano cambiare un gruppo" (3; Velaura ha anche un'altra prova UVM del 17/12). Corretto.
+
+## Giro 5 (19/12/2026, revisore nuovo)
+
+Esito: **PULITO** (0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO). Ha rifatto tutto (anche la prova per mutazione: C1 58 come
+scritto) e riletto sponsor, 15 file GitHub, PlanV, Efficient.
+- M1 MEDIO: per FuriosaAI il file GitHub è il README di una libreria cocotb con esempi su Verilator: per la regola di
+  §2 è un esempio, non il RTL del chip. Cercata un'altra prova (annunci di furiosa.ai): nominano UVM e cocotb, non
+  Verilator. Corretto: FuriosaAI fra le prove deboli (8 su 16); senza di lei B 11 e C1 82 fuori dalla Cina.
+- B1 testo su Velaura in §3 diverso da §7: allineato.
+- Nota: il ricontrollo è durato circa un'ora contro 11-17 h stimate: scritto in RICONTROLLO.md §8.
