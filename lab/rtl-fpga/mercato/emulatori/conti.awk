@@ -31,6 +31,6 @@ BEGIN {
   for (i=1;i<=3;i++) printf "per %dx serve f <= %.2f%% del tempo di simulazione originale\n", a[i], 100/a[i]
   print "# 5. Etched (DICHIARATO da Synopsys): 16 ZeBu, 40 sviluppatori, 48 server (16 esecuzione, 32 costruzione)"
   printf "sviluppatori per emulatore: %.1f; server di costruzione per emulatore: %.0f\n", 40/16, 32/16
-  print "# 6. Metrics 2018: 0,04 $/min per lavoro (RIPORTATO da un cliente, deepchip ESNUG 580)"
+  print "# 6. Metrics 2018: 0,04 $/min per lavoro (RIPORTATO da un utente anonimo che lo valutava, deepchip ESNUG 580)"
   printf "%.2f $/h per lavoro\n", 0.04*60
 }

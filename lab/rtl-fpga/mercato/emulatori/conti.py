@@ -42,5 +42,5 @@ for a in (60, 177, 491):
 print("# 5. Etched (DICHIARATO da Synopsys): 16 ZeBu, 40 sviluppatori, 48 server (16 esecuzione, 32 costruzione)")
 print(f"sviluppatori per emulatore: {40/16:.1f}; server di costruzione per emulatore: {32/16:.0f}")
 
-print("# 6. Metrics 2018: 0,04 $/min per lavoro (RIPORTATO da un cliente, deepchip ESNUG 580)")
+print("# 6. Metrics 2018: 0,04 $/min per lavoro (RIPORTATO da un utente anonimo che lo valutava, deepchip ESNUG 580)")
 print(f"{0.04*60:.2f} $/h per lavoro")

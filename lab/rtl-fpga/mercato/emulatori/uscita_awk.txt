@@ -28,5 +28,5 @@ per 177x serve f <= 0.56% del tempo di simulazione originale
 per 491x serve f <= 0.20% del tempo di simulazione originale
 # 5. Etched (DICHIARATO da Synopsys): 16 ZeBu, 40 sviluppatori, 48 server (16 esecuzione, 32 costruzione)
 sviluppatori per emulatore: 2.5; server di costruzione per emulatore: 2
-# 6. Metrics 2018: 0,04 $/min per lavoro (RIPORTATO da un cliente, deepchip ESNUG 580)
+# 6. Metrics 2018: 0,04 $/min per lavoro (RIPORTATO da un utente anonimo che lo valutava, deepchip ESNUG 580)
 2.40 $/h per lavoro

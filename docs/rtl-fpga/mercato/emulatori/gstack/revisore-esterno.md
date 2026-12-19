@@ -80,3 +80,21 @@ Correzioni (prove controllate da me, frasi rilette con WebFetch):
   scritte in testa ai programmi.
 - Aggiunta (segnalata dal revisore come utile, riletta da me): SemiEngineering 27/05/2021, la spesa per emulazione e
   prototipi ha superato quella per la simulazione RTL nel 4° trimestre 2018 (Siemens EDA), crescita 14-15% l'anno.
+
+## Giro 5 (19/12/2026, revisore nuovo)
+
+Esito: **NON PULITO** (0 CRITICO, 1 ALTO, 1 MEDIO, 2 BASSO). Skill gstack dello stesso giro (`09-…`, `10-…`): **PULITO**,
+0 CRITICO, 0 ALTO, 2 MEDIO, 1 BASSO (lo stesso rilievo sulla fonte AMD/SiFive come MEDIO; specialisti da una sola istanza).
+
+Correzioni (fonte riletta da me con WebFetch, frasi uguali):
+- ALTO: fonte di clienti mancante, [Tech Design Forums 28/10/2021](https://www.techdesignforums.com/?p=10441), panel DVCon
+  Europe: AMD "When a 5 billion-gate design comes on, it scatters the smaller ones", "You need to displace the smaller
+  jobs to make way", "A cloud or burst model is something the industry clearly needs"; SiFive "You will never have
+  enough emulators". Aggiunta in §1 (tabella e punto 1, al posto di "STIMATO: nessuna fonte lo dice") e in §3.1.
+- MEDIO: Olix (round da 312 M$, nessun emulatore negli annunci, solo FPGA) e Fractile (720 M$, cocotb e Verilator) da
+  `ANALISI.md` aggiunte al pezzo 4, con la cautela che un annuncio non prova cosa c'è in casa. Esito resta "Non deciso".
+- BASSO: "$1.5B+" e quote attribuiti a SemiAnalysis (non a SemiEngineering); L* 3,61-9,10 con la sua condizione (Piano B,
+  G = 20,6; con G = 2,30 58,78-189,60); "cliente" → "utente anonimo che lo valutava" anche in `conti.py`/`.awk` e uscite;
+  §4 "Metrics (migliaia di lavori)" corretto.
+- **Queste correzioni non sono ancora rilette da un revisore nuovo:** il giro 5 era l'ultimo permesso da CLAUDE.md
+  ("se dopo 5 giri non è ancora pulito, mi fermo e lo dico a Mirco"). Il giro 6 parte solo con il sì di Mirco.
