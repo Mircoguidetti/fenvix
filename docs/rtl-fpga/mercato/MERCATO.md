@@ -411,7 +411,7 @@ esterno nuovo: PULITO, 0/0/0/2 (`gstack/revisore-esterno.md`, "Rilettura").
 ## 10-bis. Ricontrollo da capo (19/12/2026)
 
 Per la regola del progetto (lavoro finito molto prima della stima) lo studio è stato ricontrollato da capo il
-19/12/2026: conti rifatti (i gruppi in tre modi), fonti di A, B e di un campione di C1 rilette, un campione di D1
+19/12/2026: conti rifatti (i gruppi in tre modi), prove di Verilator di A e B e un campione di C1 rilette, un campione di D1
 cercato di nuovo, prova UVM rifatta da zero. La conclusione regge; dettagli, numeri nuovi (fuori dalla Cina, 36 aziende
 C1 non nominano né un emulatore né prototipi FPGA: è un massimo di quelle che non ne usano uno, per esempio Arm usa
 Palladium) e revisioni in `ricontrollo/RICONTROLLO.md`.

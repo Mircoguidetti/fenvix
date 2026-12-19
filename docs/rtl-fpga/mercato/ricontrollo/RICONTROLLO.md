@@ -5,10 +5,10 @@ finito in circa 2,5 ore contro 23-31 ore stimate (`STIMA-LAVORO.md`), e la regol
 lavoro va rivisto da capo. Programmi e uscite in `lab/rtl-fpga/mercato/ricontrollo/`; stima di questo lavoro in
 `docs/rtl-fpga/piano-b-uvm/STIMA.md`. Etichette come in `MERCATO.md`.
 
-**Cosa vendiamo e a chi (riga di riferimento, la stessa di `MERCATO.md`):** ore di simulazione RTL su FPGA di AWS
-(f2.48xlarge), nell'account del cliente e dentro la sua CI, più veloci del simulatore che usa oggi, ad aziende che
-progettano chip; oggi per i test scritti per Verilator, dopo la fase 5 anche per UVM. Ogni numero fuori da questa riga
-non entra.
+**Cosa vendiamo e a chi (riga di riferimento, in breve; quella intera, con il calendario, è in `MERCATO.md`):** ore di
+simulazione RTL su FPGA di AWS (f2.48xlarge), nell'account del cliente e dentro la sua CI, più veloci del simulatore che
+usa oggi, ad aziende che progettano chip. Oggi gira i test scritti per Verilator; dopo la fase 5 anche UVM e cocotb; si
+vende solo a prodotto finito (fase 6). Ogni numero fuori da questa riga non entra.
 
 ## In breve
 
@@ -57,7 +57,7 @@ stessi numeri.
   VCS) nella pagina citata. Con 12 su 12, la quota vera di C1 con la prova giusta è almeno 73,5% (limite basso di un
   intervallo al 95% a due code, `ricontrollo/intervalli.py`).
 - **I 10 "1" senza la parola nella citazione** (trovati da `terzo_modo.py`; la prima versione ne contava 13, perché 3
-  citazioni con un `;` senza virgolette venivano tagliate: corretto). Ho letto le 4 pagine che potevano cambiare un
+  citazioni con un `;` senza virgolette venivano tagliate: corretto). Ho letto le 3 pagine che potevano cambiare un
   gruppo o la riga di A (Velaura e Celero, senza altri strumenti di C1; Morse Micro, in A), più GreenWave (che ha anche
   VCS, quindi non cambiava gruppo): tutte e 4 nominano UVM; la citazione nel repo era solo un pezzo della pagina. La
   revisione ha letto Microchip: "Experience with FPGA-based acceleration platforms". Gli altri 5 non cambiano gruppo
@@ -95,10 +95,10 @@ quante D1 usano Verilator (1 sola azienda con dati), e dice solo che le D1 sono 
   è misurato. Il gruppo raggiungibile "solo con il Piano B" è quindi al massimo C1, non tutto C1.
 - **Numero nuovo, con il suo limite:** delle 81 C1 fuori dalla Cina, 36 non nominano né un emulatore né prototipi FPGA
   e 45 sì (MISURATO, `ricontrollo/c1_emulatore.awk` e `terzo_modo.py`: stessi numeri; senza un emulatore nominato, FPGA
-  ammessa, sono 37: Olix nomina solo FPGA). Quante non **nominano** un emulatore è un numero esatto; quante non ne
-  **usano** uno è al massimo 36: per 34 delle 36 la fonte è un solo annuncio di lavoro (Quadric ne ha 2, EdgeCortix un
-  annuncio e un comunicato Cadence; `ricontrollo/c1_dettagli.py`, rifatto in `c1_dettagli.awk`), e nessuno "0"
-  sull'emulatore è stato riletto; fra le 36 ci sono grandi aziende
+  ammessa, sono 37: Olix nomina solo FPGA). Quante non **nominano** queste cose è un numero esatto; quante non **usano**
+  né un emulatore né prototipi FPGA è al massimo 36 (al massimo 37 senza emulatore): per 34 delle 36 la fonte è un solo
+  annuncio di lavoro (Quadric ne ha 2, EdgeCortix un annuncio e un comunicato Cadence; `ricontrollo/c1_dettagli.py`,
+  rifatto in `c1_dettagli.awk`), e nessuno "0" sull'emulatore è stato riletto; fra le 36 ci sono grandi aziende
   con un emulatore pubblico (Arm usa Palladium Z2, comunicato Cadence del 5/4/2021, RIPORTATO dalla revisione gstack).
   Delle 36, 7 nominano anche VCS, Xcelium o Questa; per le altre 29 il simulatore a pagamento è STIMATO da "UVM"
   (`c1_dettagli.py`).
@@ -123,6 +123,7 @@ programmi e dati, revisore esterno nuovo (solo file e domanda). Rapporti in `gst
 | 1 | PULITO 0/0/1/6 | PULITO 0/0/2/6 | PULITO 0/0/1/4 |
 | 2 | PULITO 0/0/2/3 | PULITO 0/0/2/6 | PULITO 0/0/1/4 |
 | 3 | PULITO 0/0/0/2 | PULITO 0/0/1/4 | PULITO 0/0/1/3 |
+| 4 | PULITO 0/0/1/3 | PULITO 0/0/0/1 | PULITO 0/0/1/1 |
 
 Rilievi del giro 1, tutti corretti in questa versione: "36, primo bersaglio del Piano B" oltre i dati (ora è un
 massimo); "i banchi UVM scritti per VCS non girano" troppo generale (PlanV ne fa passare 1 su 3); 13 → 10 citazioni
@@ -144,3 +145,9 @@ Rilievi del giro 3, corretti in questa versione: `MERCATO.md` §10-bis diceva "a
 fonti di A e B erano rilette (sono rilette le prove di Verilator, non quelle di emulatore e FPGA); 13,5 → 13,4; "più
 grande" senza etichetta (ora STIMATO); "4 pagine che potevano cambiare un gruppo" (erano 3, più GreenWave); 7/29, 34/36
 e 70 senza secondo modo (ora `c1_dettagli.py`/`.awk` e `conta_d1_github.awk`); riga "cosa vendiamo e a chi" mancante.
+
+Rilievi del giro 4, corretti in questa versione: `MERCATO.md` §10-bis diceva ancora "fonti di A, B ... rilette" (ora:
+prove di Verilator di A e B); "4 pagine che potevano cambiare un gruppo" (3; inoltre Velaura ha un'altra prova UVM del
+17/12, quindi la sua pagina da sola non poteva cambiare il gruppo); "al massimo 36 non usano un emulatore" (36 senza
+emulatore né FPGA; con Olix 37); riga "cosa vendiamo e a chi" non uguale a quella di `MERCATO.md` (ora con cocotb e
+"solo a prodotto finito"); ordine della lista in `c1_dettagli.awk` (ora ordinata con `sort`).

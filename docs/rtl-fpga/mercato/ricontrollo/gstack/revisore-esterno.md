@@ -35,3 +35,11 @@ PlanV, Neuchips, Morse Micro, Velaura, Rebellions, Arm (Palladium Z2).
   B3 riga "cosa vendiamo e a chi" mancante (aggiunta). Tutti corretti.
 - Nota senza rilievo: ESWIN scartata come "no (dubbio)" in `dati/github-controllo.md` pur con un pragma Verilator nel suo
   RTL: è una scelta di MERCATO.md (con ESWIN in Cina, A Cina passerebbe da 3 a 4; nessun effetto fuori dalla Cina).
+
+## Giro 4 (19/12/2026, revisore nuovo)
+
+Esito: **PULITO** (0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO). Ha rifatto gli 11 comandi di §9 e tutti i programmi del
+ricontrollo (uguali), 280 su 280, i conti del documento, i riassunti UVM; letto 5 file GitHub, PlanV, Efficient, Morse
+Micro, Neuchips.
+- M1 MEDIO: `MERCATO.md` §10-bis diceva ancora "fonti di A, B ... rilette". Corretto.
+- B1 "4 pagine che potevano cambiare un gruppo" (3; Velaura ha anche un'altra prova UVM del 17/12). Corretto.
