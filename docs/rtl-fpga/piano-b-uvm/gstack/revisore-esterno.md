@@ -244,3 +244,18 @@ soglie 28 e 70); "le revisioni gstack del giro 1" → la sola `02-review`. Rilet
 594 ricerche rifatte (14:42-15:50 UTC), confrontate con quelle del 18/12 da `ricontrollo/confronta_github.py` e da una
 riga awk: nessuna differenza fra "zero" e "non zero", stessi repo fra i primi 10 file. Lo rilegge il giro 4 insieme ai
 bassi del giro 3.
+
+## Seconda passata, giro 4 (19/12/2026, `git diff 1858dbd 2005cf6`)
+
+Revisore esterno: **PULITO** (0/0/0/1). gstack `review` full (`27-review-seconda-passata-giro4.md`): **PULITO** 0/0/0/3
+(INCOMPLETE: niente strumento Agent nell'istanza). Tutti e due hanno rifatto il confronto GitHub in un secondo modo
+proprio (594 ricerche, 0 passaggi fra zero e non zero, stessi repo), le soglie con Neuchips e Flex Logix (27/69, 28/70)
+e gli orari (14:42:22-15:50:00 con `stat`). Corretti:
+- le ricerche del 19/12 e il secondo modo non erano nel repo: ora `ricontrollo/github-codice-19-12.csv`,
+  `github-codice-2-19-12.csv`, `confronta_github.awk` e le sue uscite `_awk`;
+- "cambiano solo i totali": in 2 ricerche cambia anche un file fra i primi 10, nello stesso repo (detto in §3-ter);
+- `confronta_github.py` nascondeva chiavi doppie e ricerche fallite nel file vecchio: ora le conta (provato con file
+  finti: doppia e "-1 → 5" segnalate; sui dati veri 0);
+- "circa 45 min di rete" (TEMPO 1a, RICONTROLLO §1): ora "stimate 45, misurate 68";
+- dubbio del revisore esterno, verificato: la prova UVM nel giro 1 l'ha rifatta `01-plan-ceo-review` (r. 153), la
+  `02-review` ha confrontato i riassunti (r. 62-63): RICONTROLLO §2 e §8 corretti.

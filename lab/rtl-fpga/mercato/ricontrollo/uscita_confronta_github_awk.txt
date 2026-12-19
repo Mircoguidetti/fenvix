@@ -1,0 +1,2 @@
+righe: vecchie 420, nuove 420; chiavi doppie: vecchie 0, nuove 0
+solo vecchie 0, solo nuove 0, fallite nella nuova 0, cambiate 0

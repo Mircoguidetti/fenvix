@@ -26,7 +26,7 @@ UVM del gruppo C1 abbiano bisogno del Piano B: è misurato su un banco nostro e 
 
 ## 1. Conti rifatti (MISURATO)
 
-- `MERCATO.md` §9 ha 15 comandi. Rifatti gli 11 di conto (tolte le 2 ricerche GitHub, circa 45 minuti di rete; la
+- `MERCATO.md` §9 ha 15 comandi. Rifatti gli 11 di conto (tolte le 2 ricerche GitHub, stimate circa 45 minuti di rete, misurate poi 68 nella seconda passata, §3-ter; la
   prova UVM, rifatta a parte al punto 2; la prova slang, non rifatta perché pyslang non è installato su questa
   macchina) il 19/12 con uscita in
   una cartella a parte: **tutte le uscite uguali byte per byte** ai file del repo (`diff -q`). Gruppi, velocità, costo e
@@ -52,7 +52,7 @@ Verilator 5.054 compilato di nuovo da `lab/rtl-fpga/installa.sh` (è l'ultima ve
 `uvm/prepara.sh` in una cartella nuova, `uvm/esegui.sh` con i riassunti in `ricontrollo/uvm-log/`: banco UART di
 OpenTitan con UVM 2020.3.1 **29 errori**, con UVM 1.2 **26**, senza la definizione `VERILATOR` **3**; diagnosi con i file
 corretti a mano: lo stesso errore interno di Verilator; esempio Antmicro `UVM_ERROR : 0`. Tolti i percorsi e i secondi,
-i riassunti sono uguali a `uvm/log/` (stesse righe, stesso numero). L'hanno rifatta anche i revisori esterni dei giri 1-3 e 8 e la revisione gstack del giro 1 (§8):
+i riassunti sono uguali a `uvm/log/` (stesse righe, stesso numero). L'hanno rifatta anche i revisori esterni dei giri 1-3 e 8 e la revisione gstack `01-plan-ceo-review` del giro 1 (la `02-review` ha confrontato i riassunti; §8):
 stessi numeri.
 
 ## 3. Fonti lette di nuovo il 19/12 (`ricontrollo/fonti-verificate.csv`)
@@ -126,14 +126,18 @@ Pagine lette il 19/12 con WebFetch; tutte in `fonti-verificate.csv` (righe "seco
 
 ## 3-ter. Ricerche GitHub rifatte (seconda passata)
 
-Rifatte il 19/12 (MISURATO): `calcoli/github_codice.py` su `dati/github-org.csv` e `dati/github-org-2.csv`, uscita in
-una cartella fuori dal repo, 594 ricerche (420 + 174), nessuna fallita. Confronto con `dati/github-codice*.csv` del 18/12
-(`ricontrollo/confronta_github.py`, uscite `uscita_confronta_github.txt` e `uscita_confronta_github_2.txt`; secondo modo:
-una riga awk che confronta "zero / non zero" per ogni ricerca, stessi esiti): **nessuna ricerca è passata da 0 a più di
-0 o al contrario, e per ogni ricerca con risultati i repo dei primi 10 file sono gli stessi.** Cambiano solo i totali di
-alcune organizzazioni grandi (per esempio Tenstorrent, "verilator" da 2.068 a 2.156 file). Quindi il controllo a mano
-dei file (`dati/github-controllo.md`), i 16 "sì" e i 70 D1 cercati senza un "sì" valgono ancora. I file del 18/12 non
-sono stati sovrascritti: i totali nuovi non servono a nessun conto.
+Rifatte il 19/12 dalle 14:42 alle 15:50 UTC (MISURATO): `calcoli/github_codice.py` su `dati/github-org.csv` e
+`dati/github-org-2.csv`, 594 ricerche (420 + 174), nessuna fallita. Le uscite nuove sono salvate a parte, in
+`ricontrollo/github-codice-19-12.csv` e `ricontrollo/github-codice-2-19-12.csv`; i file del 18/12 (`dati/github-codice*.csv`)
+non sono stati sovrascritti, perché i totali nuovi non servono a nessun conto. Confronto: `ricontrollo/confronta_github.py`
+(uscite `uscita_confronta_github.txt` e `uscita_confronta_github_2.txt`; conta anche le righe lette, le chiavi doppie e le
+ricerche fallite in tutti e due i file: 0); secondo modo `ricontrollo/confronta_github.awk` ("zero / non zero / fallita"
+per ogni ricerca, uscite `uscita_confronta_github_awk.txt` e `uscita_confronta_github_2_awk.txt`: 0 cambiate).
+**Nessuna ricerca è passata da 0 a più di 0 o al contrario, e per ogni ricerca con risultati i repo dei primi 10 file
+sono gli stessi.** Cambiano i totali di 7 ricerche su organizzazioni grandi (per esempio Tenstorrent, "verilator" da
+2.068 a 2.156 file) e, in 2 ricerche, un file fra i primi 10, sempre in un repo che c'era già (Tenstorrent "verilator",
+google "cocotb" con in più `google/hw-verifier-lint:README.md`, il linter già scartato a mano). Nessun giudizio a mano
+cambia: il controllo dei file (`dati/github-controllo.md`), i 16 "sì" e i 70 D1 cercati senza un "sì" valgono ancora.
 
 ## 4. Il gruppo D (la parte che il lavoro veloce non ha fatto)
 
@@ -294,7 +298,7 @@ non nel lavoro: le ore erano contate come lavoro fatto in fila da una persona (f
 giro di revisione), mentre le ricerche e i revisori sono girati in parallelo e ogni giro ha preso 6-11 minuti fra un commit di correzione e il
 successivo (MISURATO dalla revisione del giro 6 sugli orari dei commit). La
 revisione da capo che la regola chiede è stata fatta: 10 giri, ogni volta con istanze nuove che hanno rifatto da sé tutti
-i conti e una parte delle fonti (la prova UVM l'hanno rifatta i revisori esterni dei giri 1-3 e 8 e la revisione gstack `02-review` del
+i conti e una parte delle fonti (la prova UVM l'hanno rifatta i revisori esterni dei giri 1-3 e 8 e la revisione gstack `01-plan-ceo-review` del
 giro 1; le altre hanno confrontato i riassunti); il giro 5 ha trovato ancora una prova che per la regola non contava
 (FuriosaAI, R3), segno che i giri servono. Quello che mancava davvero, e che un altro giro di revisione non dà, era scritto nei limiti: le prove di emulatore
 e FPGA di A e B non rilette, il gruppo D1 quasi non cercato, il Piano B misurato su 1 banco nostro e 3 di PlanV. Le prime

@@ -1,5 +1,10 @@
-righe vecchie 420, nuove 420, in comune 420; solo vecchie 0, solo nuove 0
+righe lette: vecchie 420, nuove 420; chiavi doppie: vecchie 0, nuove 0
+chiavi vecchie 420, nuove 420, in comune 420; solo vecchie 0, solo nuove 0
+fallite nella vecchia:
+  0
 fallite nella nuova:
+  0
+fallite in una sola delle due:
   0
 da 0 a >0: 0
 da >0 a 0: 0
