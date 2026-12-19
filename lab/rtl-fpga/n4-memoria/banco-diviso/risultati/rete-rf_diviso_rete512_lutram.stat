@@ -1,0 +1,88 @@
+
+3. Printing statistics.
+
+=== $paramod\copia_bram_512\A=s32'00000000000000000000000000001011 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       10 wires
+      202 wire bits
+        6 public wires
+       58 public wire bits
+        6 ports
+       58 port bits
+        1 cells
+        1   RAMB36E2
+
+=== $paramod\copia_lr_512\A=s32'00000000000000000000000000001001 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      114 wires
+      366 wire bits
+        6 public wires
+       54 public wire bits
+        6 ports
+       54 port bits
+      100 cells
+       17   FDRE
+       17   LUT3
+        8   LUT4
+       34   LUT6
+       24   RAM64M8
+
+=== rf_diviso_rete512_lutram ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      197 wires
+      483 wire bits
+       27 public wires
+      309 public wire bits
+       15 ports
+      169 port bits
+      246 cells
+        1   BUFG
+        4   FDRE
+      101   IBUF
+        4   LUT2
+       68   LUT3
+       68   OBUF
+        8 submodules
+        4   $paramod\copia_bram_512\A=s32'00000000000000000000000000001011
+        4   $paramod\copia_lr_512\A=s32'00000000000000000000000000001001
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      650 rf_diviso_rete512_lutram
+        1 $paramod\copia_bram_512\A=s32'00000000000000000000000000001011
+      100 $paramod\copia_lr_512\A=s32'00000000000000000000000000001001
+
+        +----------Count including submodules.
+        | 
+      693 wires
+     2755 wire bits
+       75 public wires
+      757 public wire bits
+       63 ports
+      617 port bits
+        - memories
+        - memory bits
+        - processes
+      650 cells
+        1   BUFG
+       72   FDRE
+      101   IBUF
+        4   LUT2
+      136   LUT3
+       32   LUT4
+      136   LUT6
+       68   OBUF
+       96   RAM64M8
+        4   RAMB36E2
+        8 submodules
+        4   $paramod\copia_bram_512\A=s32'00000000000000000000000000001011
+        4   $paramod\copia_lr_512\A=s32'00000000000000000000000000001001
+

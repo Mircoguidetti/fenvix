@@ -1,0 +1,17 @@
+piano;G0;6;10
+piano;G1-G2;11;17
+piano;G3;10;15
+piano;G4;6;10
+piano;U0;6;10
+piano;U3;5;8
+piano;U4;3;5
+piano;U5;12;20
+piano;U5b;6;10
+piano;parte 1;6;10
+nuova;P0;1;2
+nuova;P1;1;2
+nuova;U5c parte 1;1;2
+cocotb;K0;2;3
+cocotb;K1-K2;9;15
+b5;U5c parte 2;2;4
+b5;P2;4;8

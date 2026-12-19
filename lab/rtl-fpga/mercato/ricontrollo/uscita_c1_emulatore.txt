@@ -1,3 +1,3 @@
 Cina senza_emulatore_ne_fpga;1
-fuori con_emulatore_o_fpga;45
+fuori con_emulatore_o_fpga;46
 fuori senza_emulatore_ne_fpga;36
