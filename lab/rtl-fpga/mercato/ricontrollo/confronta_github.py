@@ -3,9 +3,11 @@
 Uso (da lab/rtl-fpga/mercato): python3 -I ricontrollo/confronta_github.py VECCHIO.csv NUOVO.csv
   per esempio dati/github-codice.csv ricontrollo/github-codice-19-12.csv
 Secondo modo: ricontrollo/confronta_github.awk (stesse voci, stesse definizioni).
-Stampa: righe lette e chiavi doppie; ricerche con il totale cambiato; ricerche con gli stessi repo ma file diversi; ricerche passate da 0 a >0 e da >0 a 0 (con i primi file); ricerche fallite
+Stampa: righe lette e chiavi doppie; per le ricerche con risultati in tutti e due, totale cambiato e stessi repo ma
+file diversi; ricerche passate da 0 a >0 e da >0 a 0 (con i primi file); ricerche fallite
 (-1 o vuote) nella vecchia e nella nuova; ricerche fallite in una sola delle due;
-per ogni ricerca con risultati in tutti e due, se l'insieme dei repo dei primi 10 file è cambiato."""
+per ogni ricerca con risultati in tutti e due, se l'insieme dei repo dei primi 10 file è cambiato.
+Limiti: ogni riga deve avere 5 campi (nei dati veri: sempre); il totale si confronta come numero."""
 import csv, sys
 def leggi(p):
     d, righe, doppie = {}, 0, []

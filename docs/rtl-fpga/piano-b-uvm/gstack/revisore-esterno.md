@@ -281,3 +281,12 @@ Revisore esterno: **PULITO** (0/0/0/3). gstack `review` full (`29-review-seconda
 casi su file finti. Corretti: "totale cambiato" e "fallite nella nuova" avevano definizioni diverse nel .py e nell'awk
 (uguali solo sui dati veri): ora le stesse, uscite rifatte; docstring del .py; registro qui sopra (giri 2 e 4);
 RICONTROLLO §8: chi ha rifatto, chi ha confrontato e chi non ha guardato la prova UVM.
+
+## Seconda passata, giro 7 (19/12/2026, `git diff dc030ff 8c52fb6`)
+
+Revisore esterno: **PULITO** (0/0/0/2). gstack `review` full (`30-review-seconda-passata-giro7.md`): **PULITO** 0/0/0/3
+(INCOMPLETE come prima). Uscite vere uguali, numeri di §3-ter e §8 veri. I bassi erano tutti su file finti: l'awk
+contava due volte una chiave doppia nel file vecchio, sbagliava con un file vecchio vuoto, confrontava il totale come
+testo e univa in "stato cambiato" tre voci del .py. Corretto: awk riscritto con le stesse voci e le stesse definizioni
+del .py; nuova prova `ricontrollo/prova_confronta_github.py`, 400 coppie di file finti a caso, 0 diversi; RICONTROLLO
+§8 "non la nominano"; TEMPO 1e con i giri 1-2 e i revisori esterni 4 e 7.

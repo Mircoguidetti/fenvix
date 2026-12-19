@@ -131,9 +131,10 @@ Rifatte il 19/12 dalle 14:42 alle 15:50 UTC (MISURATO): `calcoli/github_codice.p
 `ricontrollo/github-codice-19-12.csv` e `ricontrollo/github-codice-2-19-12.csv`; i file del 18/12 (`dati/github-codice*.csv`)
 non sono stati sovrascritti, perché i totali nuovi non servono a nessun conto. Confronto in due modi scritti a parte: `ricontrollo/confronta_github.py` (uscite `uscita_confronta_github.txt` e
 `uscita_confronta_github_2.txt`) e `ricontrollo/confronta_github.awk` (uscite `uscita_confronta_github_awk.txt` e
-`uscita_confronta_github_2_awk.txt`). Tutti e due contano righe lette, chiavi doppie (0), ricerche fallite (0), passaggi
-fra zero e non zero e, per le ricerche con risultati in tutti e due, totali cambiati, repo dei primi 10 cambiati e file
-cambiati nello stesso repo, con le stesse definizioni e gli stessi numeri.
+`uscita_confronta_github_2_awk.txt`). Tutti e due contano righe lette, chiavi doppie (0), chiavi da una parte sola (0),
+ricerche fallite in ciascun file e in uno solo (0), passaggi da 0 a più di 0 e al contrario (0) e, per le ricerche con
+risultati in tutti e due, totali cambiati, repo dei primi 10 cambiati e file cambiati nello stesso repo, con le stesse
+definizioni: su 400 coppie di file finti a caso (`ricontrollo/prova_confronta_github.py`) danno gli stessi numeri.
 **Nessuna ricerca è passata da 0 a più di 0 o al contrario, e per ogni ricerca con risultati i repo dei primi 10 file
 sono gli stessi.** Cambiano i totali di 7 ricerche su organizzazioni grandi (5 + 2; per esempio Tenstorrent, "verilator"
 da 2.068 a 2.156 file) e, in 2 ricerche, un file fra i primi 10, sempre in un repo che c'era già (Tenstorrent "verilator",
@@ -300,7 +301,7 @@ giro di revisione), mentre le ricerche e i revisori sono girati in parallelo e o
 successivo (MISURATO dalla revisione del giro 6 sugli orari dei commit). La
 revisione da capo che la regola chiede è stata fatta: 10 giri, ogni volta con istanze nuove che hanno rifatto da sé tutti
 i conti e una parte delle fonti (la prova UVM l'hanno rifatta i revisori esterni dei giri 1-3 e 8; l'hanno confrontata le revisioni gstack dei giri
-1-2 e i revisori esterni dei giri 4 e 7; gli altri giri non l'hanno guardata); il giro 5 ha trovato ancora una prova che per la regola non contava
+1-2 e i revisori esterni dei giri 4 e 7; gli altri giri non la nominano); il giro 5 ha trovato ancora una prova che per la regola non contava
 (FuriosaAI, R3), segno che i giri servono. Quello che mancava davvero, e che un altro giro di revisione non dà, era scritto nei limiti: le prove di emulatore
 e FPGA di A e B non rilette, il gruppo D1 quasi non cercato, il Piano B misurato su 1 banco nostro e 3 di PlanV. Le prime
 due le ha rifatte la seconda passata del 19/12 pomeriggio (§3-bis; tempo parte per parte in `piano-b-uvm/TEMPO.md`); D1
