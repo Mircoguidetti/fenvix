@@ -256,7 +256,7 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
                        f"{v.get('origName', v.get('name', '?'))}: argomenti di uscita delle funzioni non supportati; "
                        f"usare il valore di ritorno (Q2e-quater)")
     if trovati:
-        return trovati, []
+        return trovati, [], []
     if errore_moore:
         raise errore_moore
     sbagliate = estensioni_diverse_da_verilator(moore, estensioni, 1 if lingua else 0)
@@ -266,7 +266,7 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
     sbagliate += bloccanti_letti_da_altri_blocchi(sempre, per_indirizzo, albero)
     sbagliate += incrementi_di_un_bit(albero, posizioni_incrementi, per_indirizzo)
     sbagliate += scritture_dentro_espressioni(albero)
-    return trovati, zeri_su_segno + sbagliate
+    return trovati, zeri_su_segno + sbagliate, registri_reset_senza_iniziale(sempre, per_indirizzo)
 
 
 def _costante(n):
@@ -823,7 +823,7 @@ def estensioni_diverse_da_verilator(moore, estensioni, righe_in_piu):
 
 
 def mlir_da_verilog(file_v, top, definizioni=()):
-    trovati, estensioni = valori_iniziali_non_supportati(file_v, top, definizioni)
+    trovati, estensioni, reset_senza_iniziale = valori_iniziali_non_supportati(file_v, top, definizioni)
     if estensioni:
         raise ErroreConversione(
             f"costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard "
@@ -844,7 +844,48 @@ def mlir_da_verilog(file_v, top, definizioni=()):
                                         "--mlir-print-debuginfo", "--mlir-print-ir-before=llhd-deseq"], pulito,
                                        con_stderr=True)
     _ferma_se_cicli(prima_di_deseq)
+    spariti = registri_spariti(reset_senza_iniziale, generico)
+    if spariti:
+        raise ErroreConversione(
+            f"costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro con "
+            f"reset asincrono e senza valore iniziale tolto da circt-verilog: {'; '.join(spariti[:10])}): "
+            f"circt-verilog lo sostituisce con il valore di reset anche prima del primo reset, dove Verilator dà X; "
+            f"dare un valore iniziale nella dichiarazione (Q5)")
     return generico, {"chiamate_vuote_tolte": tolte}
+
+
+def registri_reset_senza_iniziale(sempre, per_indirizzo):
+    """Q5-quinquies (revisori del codice N5, giri 5 e 8, MISURATO): variabili scritte con `<=` in un blocco con
+    reset asincrono (due fronti nella lista di sensibilità) e senza valore iniziale nella dichiarazione. Se dopo il
+    reset tengono sempre lo stesso valore (`if (r) q <= 3; else q <= q;`), circt-verilog 1.165 toglie il registro e
+    mette la costante di reset anche prima del primo reset, dove Verilator dà X (0 nella copia 0): risultato diverso
+    in silenzio. Restituisce (nome, posizione) per il controllo sul testo MLIR (registri_spariti)."""
+    out = []
+    for b in sempre:
+        fronti = [x for x in _nodi(b.get("sentreep", [])) if x.get("type") == "SENITEM"
+                  and x.get("edgeType") in ("POS", "NEG", "BOTH")]
+        if len(fronti) < 2:
+            continue
+        for x in _nodi(b.get("stmtsp", [])):
+            if x.get("type") != "ASSIGNDLY":
+                continue
+            for y in _bersagli(x.get("lhsp", [])):
+                var = per_indirizzo.get(y.get("varp"), {})
+                if var and not var.get("hasUserInit"):
+                    out.append((var.get("origName", var.get("name", "?")), var.get("loc", "?")))
+    return sorted(set(out))
+
+
+def registri_spariti(candidati, testo_mlir):
+    """Q5-quinquies: i candidati di registri_reset_senza_iniziale che nel testo MLIR finale non hanno nessun nome
+    (attributo `name` o `namehint`, anche con un prefisso di istanza o un suffisso `_N`)."""
+    nomi = set(re.findall(r'(?:name|namehint) = "([^"]*)"', testo_mlir))
+    spariti = []
+    for nome, loc in candidati:
+        m = re.compile(r"(?:^|.*[./])" + re.escape(nome) + r"(?:_\d+)*$")
+        if not any(m.match(x) for x in nomi):
+            spariti.append(f"{nome} ({loc})")
+    return spariti
 
 
 def _ferma_se_cicli(prima_di_deseq):

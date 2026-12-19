@@ -43,16 +43,20 @@ def genera(r):
         w = r.choice([1, 1, 2, 4])
         regs.append((f"r{i}", w, r.getrandbits(w)))
     larg = {n: w for n, w, _v in regs}
-    fonti = ["a", "x", "x[0]", "x[3:2]"] + [n for n, _w, _v in regs]
-    righe = []
-    for n, w, v in regs:
-        righe.append(f"  reg [{w - 1}:0] {n} = {w}'d{v};")
-    # funzioni: una pura, una che scrive una variabile del modulo (kg)
-    righe.append("  function automatic [3:0] fp(input [3:0] v); fp = v ^ 4'd5; endfunction")
     # ingredienti del caso: ogni costrutto "pericoloso" c'è solo in una parte dei casi, così una parte dei moduli
     # passa il convertitore e il confronto con Verilator prova le forme accettate
-    ing = {x for x in ("incr", "composto", "espr", "dly_bloc", "bloc_reg", "func", "comb_espr", "reset_locali")
+    ing = {x for x in ("incr", "composto", "espr", "dly_bloc", "bloc_reg", "func", "comb_espr", "reset_locali",
+                       "senza_iniziale")
            if r.random() < 0.3}
+    fonti = ["a", "x", "x[0]", "x[3:2]"] + [n for n, _w, _v in regs]
+    righe = []
+    # registri senza valore iniziale (giro 8: circt-verilog toglie un registro con reset asincrono che tiene se
+    # stesso, e mette la costante di reset anche prima del primo reset)
+    senza_iniziale = {n for n, _w, _v in regs if "senza_iniziale" in ing and r.random() < 0.5}
+    for n, w, v in regs:
+        righe.append(f"  reg [{w - 1}:0] {n};" if n in senza_iniziale else f"  reg [{w - 1}:0] {n} = {w}'d{v};")
+    # funzioni: una pura, una che scrive una variabile del modulo (kg)
+    righe.append("  function automatic [3:0] fp(input [3:0] v); fp = v ^ 4'd5; endfunction")
     funzioni_impure = "func" in ing
     if funzioni_impure:
         righe.append("  reg [1:0] kg = 2'd0;")
@@ -147,6 +151,8 @@ def genera(r):
                 s = r.choice([f"{n} = {e};", f"{n}{r.choice(['++', '--'])};", f"{n} <= {e}; {n} = {n} + {w}'d1;"])
             elif k < 0.8:
                 s = f"{n} <= {e};"
+            elif "senza_iniziale" in ing and k < 0.9:
+                s = f"{n} <= {n};"
             else:
                 s = f"{n} <= {n} + {w}'d1;"
             if r.random() < 0.2:
