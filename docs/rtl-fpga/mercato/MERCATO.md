@@ -118,6 +118,9 @@ data). Si ferma se un nome non è nell'elenco unico o se manca un file di prove.
 
 Per i prototipi FPGA, dai giri 3 e 4 conta anche chi nel lavoro del 17/12 (classe P o A) nomina HAPS, Protium o FPGA
 (regola in `calcoli/prove.py`; i gruppi non cambiano, perché quelle aziende avevano già un emulatore).
+Ricontrollo del 19/12/2026 (`ricontrollo/RICONTROLLO.md`, R1): la pagina citata per Efficient Computer nomina anche
+"FPGA prototyping flows", ma la riga del 17/12 no; i prototipi FPGA fuori dalla Cina sono quindi almeno 35, non 34
+(gruppo invariato: ha già un emulatore).
 
 Attenzione: per 7 delle 16 aziende fuori dalla Cina il "sì" a Verilator viene da un progetto aperto di un gruppo
 diverso da quello del chip (Intel ROHD, Google CFU-Playground, Microsoft CHERIoT-Ibex, AMD mini-isp, NVIDIA NVDLA del
@@ -404,6 +407,13 @@ Gli ALTI dei giri 1-2 (base di S diversa da quella dei confronti di velocità; b
 mentre il piano lo dà per buono; Piano B della fase 5 non citato) sono corretti. Tutti i medi e i bassi provati sono
 corretti; ogni correzione è stata riletta al giro dopo da istanze nuove, e quelle del giro 5 (bassi) da un revisore
 esterno nuovo: PULITO, 0/0/0/2 (`gstack/revisore-esterno.md`, "Rilettura").
+
+## 10-bis. Ricontrollo da capo (19/12/2026)
+
+Per la regola del progetto (lavoro finito molto prima della stima) lo studio è stato ricontrollato da capo il
+19/12/2026: conti rifatti in tre modi, fonti di A, B e di un campione di C1 e D1 rilette, prova UVM rifatta da zero.
+La conclusione regge; dettagli, numeri nuovi (36 aziende C1 senza emulatore fuori dalla Cina) e revisioni in
+`ricontrollo/RICONTROLLO.md`.
 
 ## 11. Tempo contro la stima
 

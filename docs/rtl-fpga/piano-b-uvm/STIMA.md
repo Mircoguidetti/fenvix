@@ -28,3 +28,10 @@ Piano B se la prova UVM non si rifà (Verilator non compila o la rete blocca un 
 piccolo, dichiarato, con l'intervallo di confidenza del campione.
 Se il ricontrollo ribalta la conclusione che giustifica il Piano B (mercato con i soli test Verilator troppo piccolo;
 banco UVM che non gira su Verilator), mi fermo prima del passo 2 e porto a Mirco i numeri.
+
+## Tempo reale
+
+- Passo 1 (ricontrollo, compreso il giro 1 dei revisori e le correzioni): dal sì di Mirco alle 07:49 UTC a 08:10 UTC
+  (MISURATO con `date -u` della macchina). Nota: l'orologio di questa macchina è sembrato lento rispetto al lavoro fatto
+  (compilare Verilator da sorgente ha richiesto pochi minuti di orologio); il tempo vero va riletto sugli orari dei
+  messaggi del thread. Confronto con la stima (11,3-17,3 h) alla fine del lavoro.

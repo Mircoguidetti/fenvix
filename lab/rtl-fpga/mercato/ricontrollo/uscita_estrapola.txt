@@ -4,3 +4,4 @@ A: oggi 4 su 118 (3.4%); con D1 agli stessi tassi 7.4
 C1: oggi 81 su 118 (68.6%); con D1 agli stessi tassi 149.0
 C1 senza emulatore ne FPGA: oggi 36 su 118 (30.5%); con D1 agli stessi tassi 66.2
 rapporto C1 / (A+B): 5.06; C1 senza emulatore / A: 9.00
+C1 / (A+B) sotto 2 solo se almeno 25 delle 99 D1 usano Verilator e nessuna D1 è C1 (tasso di oggi 13.6%)
