@@ -28,6 +28,7 @@ rm -rf "$CL5" && mkdir -p "$CL5"
 fi
 bash "$QUI/programma/compila.sh" "$G/rom-$NOME" "$@"
 D=$G/$NOME
+cd "$G"   # Gemmini scrive gemmini_params.h nella cartella di lavoro
 rm -rf "$D" && mkdir -p "$D"
 python3 -I "$QUI/tempo.py" "$D/tempo.txt" elaborazione env FNX_BOOTROM="$G/rom-$NOME/rom.img" "$J" -Xmx12g -Xss16m \
   -cp "$A:$CL5:$CL:$FNX" freechips.rocketchip.diplomacy.Main \
