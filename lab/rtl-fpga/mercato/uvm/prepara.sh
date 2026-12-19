@@ -14,9 +14,11 @@ prendi() { # cartella url commit [percorsi sparsi...]
   local d=$1 u=$2 c=$3; shift 3
   # già pronta solo se il checkout è finito (git scrive HEAD per ultimo). Lo script non cancella mai nulla: se la
   # cartella c'è ma non è pronta (scaricamento interrotto o cartella d'altri) si ferma e chiede di toglierla a mano.
-  if [ -d "$d/.git" ] && git -C "$d" rev-parse -q --verify HEAD >/dev/null; then return 0; fi
+  # Pronta = il repo è proprio $d (non un repo che la contiene) e HEAD è il commit fissato $c.
+  if [ -d "$d/.git" ] && [ "$(git -C "$d" rev-parse --show-toplevel 2>/dev/null)" -ef "$d" ] \
+     && [ "$(git -C "$d" rev-parse -q --verify HEAD 2>/dev/null)" = "$c" ]; then return 0; fi
   if [ -e "$d" ] || [ -L "$d" ]; then
-    echo "$d c'è ma non è uno scaricamento finito: non lo tocco. Se è uno scaricamento interrotto, toglilo a mano e rilancia"; exit 2
+    echo "$W/$d c'è ma non è lo scaricamento finito del commit $c: non lo tocco. Toglilo a mano e rilancia"; exit 2
   fi
   git init -q "$d"; git -C "$d" remote add origin "$u"
   if [ $# -gt 0 ]; then git -C "$d" sparse-checkout set "$@"; fi

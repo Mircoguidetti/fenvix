@@ -179,3 +179,13 @@ cartelle c'è ma non è uno scaricamento finito (HEAD assente), esce con 2 e chi
 interrotto si riprende così. Prove del 19/12 (MISURATO) su una copia: tutto pronto → 0 (268 righe); `ex` con
 `git init`, origine giusta e un file dell'utente → 2, file intatto; `ex` tolta a mano → riscaricata a `e2c9b49`, uguale
 all'originale, uscita 0.
+
+## Giro 12, rilettura (19/12/2026, commit 408bd23)
+
+Revisore esterno: **PULITO** (0/0/0/2). gstack (`21-review-giro12.md`): **PULITO** 0/0/0/1 (skill INCOMPLETE come ai
+giri 8-11). Confermato che `prepara.sh` non cancella nulla in 11 stati diversi di `ex`. Bassi, preesistenti:
+- dentro un altro repo git con commit, un `.git` vuoto era preso per pronto (git sale al repo padre);
+- una cartella d'altri con un checkout finito (altro repo o altro commit) era presa per pronta.
+Corretto: pronta solo se `rev-parse --show-toplevel` è proprio la cartella e HEAD è il commit fissato; se no uscita 2
+con il percorso intero. Prove del 19/12 (MISURATO): pronta → 0; `uvmv` copiata al posto di `ex` → 2; `.git` vuoto dentro
+un repo padre → 2; assente dentro un repo padre → scaricata a `e2c9b49`, uguale all'originale, 0; rilancio → 0.
