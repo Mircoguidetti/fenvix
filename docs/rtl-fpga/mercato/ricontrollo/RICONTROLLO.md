@@ -126,8 +126,14 @@ Pagine lette il 19/12 con WebFetch; tutte in `fonti-verificate.csv` (righe "seco
 
 ## 3-ter. Ricerche GitHub rifatte (seconda passata)
 
-In corso il 19/12 dalle 14:58 UTC: `calcoli/github_codice.py` su `dati/github-org.csv` e `dati/github-org-2.csv`, uscita in
-una cartella a parte, confronto con `dati/github-codice*.csv`. Esito scritto qui alla fine.
+Rifatte il 19/12 (MISURATO): `calcoli/github_codice.py` su `dati/github-org.csv` e `dati/github-org-2.csv`, uscita in
+una cartella fuori dal repo, 594 ricerche (420 + 174), nessuna fallita. Confronto con `dati/github-codice*.csv` del 18/12
+(`ricontrollo/confronta_github.py`, uscite `uscita_confronta_github.txt` e `uscita_confronta_github_2.txt`; secondo modo:
+una riga awk che confronta "zero / non zero" per ogni ricerca, stessi esiti): **nessuna ricerca è passata da 0 a più di
+0 o al contrario, e per ogni ricerca con risultati i repo dei primi 10 file sono gli stessi.** Cambiano solo i totali di
+alcune organizzazioni grandi (per esempio Tenstorrent, "verilator" da 2.068 a 2.156 file). Quindi il controllo a mano
+dei file (`dati/github-controllo.md`), i 16 "sì" e i 70 D1 cercati senza un "sì" valgono ancora. I file del 18/12 non
+sono stati sovrascritti: i totali nuovi non servono a nessun conto.
 
 ## 4. Il gruppo D (la parte che il lavoro veloce non ha fatto)
 

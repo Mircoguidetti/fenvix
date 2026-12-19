@@ -1,0 +1,6 @@
+righe vecchie 174, nuove 174, in comune 174; solo vecchie 0, solo nuove 0
+fallite nella nuova:
+  0
+da 0 a >0: 0
+da >0 a 0: 0
+con risultati in tutte e due, repo nuovi fra i primi 10: 0
