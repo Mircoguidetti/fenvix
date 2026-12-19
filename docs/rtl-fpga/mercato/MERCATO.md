@@ -65,11 +65,14 @@ Western Digital, T-Head (Alibaba), BOSC (un istituto) e Loongson (`dati/aziende-
    andremmo 1,9-3,4 volte lui (a cavallo del prezzo medio), con il G che GEM misura su OpenPiton8 (3,37) 0,9 volte, e il
    cliente perderebbe. Su chip che scalano poco (come i design di GEM a 8 thread) andremmo 1,1-1,7 volte, e il cliente
    perderebbe. Con i numeri di ESSENT e Snyder saremmo sempre molto avanti, ma sono gonfiati (§6).
-4. **Giudizio da CEO: con i soli test Verilator il mercato che si vede oggi è piccolo** (almeno 18 aziende con il
-   problema, di cui 4 senza emulatore fuori dalla Cina, e da 1 a 4 sulla riga del piano; prendendole tutte, almeno 0,80-2,4 M$ l'anno con 1-3 macchine
-   ciascuna, STIMATO, `calcoli/uscita_piccoli.txt`). È un minimo: un massimo non lo abbiamo (il gruppo D e le aziende
-   fuori dall'elenco possono contenere altre aziende con Verilator, §2 e §4). Quello che i dati dicono con sicurezza è il
-   rapporto: nel campione il gruppo C1 (83) è più di 4 volte A+B (18). **La soluzione concreta è anticipare il Piano B della fase 5:
+4. **Giudizio da CEO: con i soli test Verilator il mercato che si vede oggi è piccolo** (18 aziende nominano
+   Verilator, di cui 4 senza emulatore fuori dalla Cina, e da 1 a 4 sulla riga del piano; per 7 delle 15 fuori dalla
+   Cina la prova è debole, §2, e Loongson non può comprare su AWS, vedi §7). Se tutte e 18 comprassero 1-3 macchine a
+   23 $/h per 2.000 ore l'anno, l'incasso sarebbe 0,80-2,4 M$ l'anno (STIMATO, `calcoli/uscita_piccoli.txt`): è un
+   ordine di grandezza, non un minimo né un massimo. Un massimo del numero di aziende non lo abbiamo: il gruppo D e le
+   aziende fuori dall'elenco possono contenerne altre con Verilator (§1, §3 e `ricontrollo/RICONTROLLO.md` §4). Nel
+   campione il gruppo C1 (83) è più di 4 volte A+B (18); fuori dalla Cina il rapporto scende sotto 2 solo se almeno 27
+   delle 99 aziende D1 usano Verilator (possibile, ma lontano dal 12,7% di chi ha una fonte; `RICONTROLLO.md` §4). **La soluzione concreta è anticipare il Piano B della fase 5:
    il nostro guscio dentro il simulatore a pagamento del cliente** (il guscio è SystemVerilog con DPI-C, che VCS,
    Xcelium e Questa leggono). Oggi il Piano B scatta solo se le prove G0, U0 o U5 falliscono; questa prova dice già che
    per banchi come OpenTitan serve. Così il gruppo C tiene il suo banco UVM e la sua licenza, e noi acceleriamo il chip.
@@ -189,7 +192,7 @@ più veloce). MISURATO = calcolato da me (`calcoli/uscita_velocita.txt`, rifatto
   thread (9,27 contro 0,45 kHz, RIPORTATO, Parendi tab. 3, `lab/rtl-fpga/dati/parendi_tab3.csv`). La nostra S (traguardo o
   stima, non ancora misurata su FPGA) è definita proprio contro quel Verilator di lr10: per confrontarci con il commerciale bisogna passare da 1 thread (§6).
 - **Le fonti non sono d'accordo di un fattore 10 e più** (GEM 3,20; ESSENT 0,28; Snyder 0,23-0,42). GEM è il più
-  recente e usa design grandi (fino a 5,5 milioni di porte); ESSENT ha 2 stati e opzioni "per la massima velocità".
+  recente fra queste tre (BSG PR 797, del 26/11/2026, è più recente ma è un solo test) e usa design grandi (fino a 5,5 milioni di porte); ESSENT ha 2 stati e opzioni "per la massima velocità".
   Un banco scritto per VCS su Verilator può andare 40 volte più piano (BSG): il banco conta quanto il simulatore.
 - La compilazione è dove il commerciale vince nelle fonti: 5,9-25 volte più veloce di Verilator (Snyder, DICHIARATO) e
   18 volte (BSG, RIPORTATO). Il nostro flusso compila in 2.202-2.711 s contro circa 377 s di Verilator (MISURATO nel
@@ -329,13 +332,17 @@ emulatori Palladium, ZeBu, Veloce e prototipi FPGA (HAPS, Protium) per B, C2 e m
 | N8 | In Cina vendere è difficile e i dati non ci sono (90,5% in D) | Cina | regola del compito; §3 |
 
 **Il mercato è troppo piccolo? Con i soli test Verilator, quello che si vede oggi è piccolo; un massimo non lo
-abbiamo.** 7 aziende in A e 11 in B, contate da fonti pubbliche, sono un minimo (il 48,4% fuori dalla Cina è nel gruppo
+abbiamo.** 7 aziende in A e 11 in B, contate da fonti pubbliche, sono un minimo rispetto al gruppo D (ma 7 delle 15 fuori
+dalla Cina hanno una prova debole, §2: senza la pagina degli sponsor A 6 e B 10, `calcoli/uscita_gruppi_senza_sponsor.txt`) (il 48,4% fuori dalla Cina è nel gruppo
 D, e le 217 aziende fuori dalla Cina sono un campione dei nomi noti, non tutto il mercato). Il conto dell'incasso (STIMATO, prezzo medio, PREZZI.md §4.2:
-44.620 $ l'anno per cliente con 1 macchina, 133.860 $ con 3; `calcoli/uscita_piccoli.txt`): tutte e 18 fanno 0,80 M$
-l'anno a 1 macchina e 2,4 M$ a 3 macchine (almeno questo); raddoppiando il numero per il gruppo D, circa 4,8 M$ a 3
+44.620 $ l'anno per cliente con 1 macchina, 133.860 $ con 3; `calcoli/uscita_piccoli.txt`): se tutte e 18 comprassero
+2.000 ore l'anno al prezzo medio, 0,80 M$ l'anno a 1 macchina e 2,4 M$ a 3 macchine (non è un minimo: con le regressioni
+notturne e con la S stimata in fase 2 il prezzo che il cliente può pagare è sotto quello medio, §6); raddoppiando il numero per il gruppo D, circa 4,8 M$ a 3
 macchine, sempre dentro le 280 aziende dell'elenco. E 6 delle
 11 in B sono grandi aziende (NVIDIA, AMD, Intel, Marvell, Google, Microsoft) dove il "sì" a Verilator viene da un altro
-gruppo o dalla pagina degli sponsor; delle 7 in A, 3 sono in Cina. Fuori dalla Cina, senza emulatore nominato,
+gruppo o dalla pagina degli sponsor; delle 7 in A, 3 sono in Cina, e una di queste, Loongson, è nella Entity List degli Stati Uniti dal 6/3/2023
+(RIPORTATO, Federal Register 2023-04558), mentre il contratto di AWS (Customer Agreement §11.6, RIPORTATO) chiede al
+cliente di non essere in quella lista: su AWS non può essere nostra cliente (17 aziende, 0,76-2,28 M$ con lo stesso conto). Fuori dalla Cina, senza emulatore nominato,
 restano 4 aziende (Fractile, Morphing Machines, Morse Micro, Western Digital); sulla riga del piano (startup
 RISC-V o IA, senza emulatori comprati) da 1 a 4, con Tachyum. Non è un motivo per fermare il prodotto:
 è un motivo per arrivare al gruppo C: per banchi UVM come quello di OpenTitan la strada principale della fase 5
