@@ -286,7 +286,20 @@ RICONTROLLO §8: chi ha rifatto, chi ha confrontato e chi non ha guardato la pro
 
 Revisore esterno: **PULITO** (0/0/0/2). gstack `review` full (`30-review-seconda-passata-giro7.md`): **PULITO** 0/0/0/3
 (INCOMPLETE come prima). Uscite vere uguali, numeri di §3-ter e §8 veri. I bassi erano tutti su file finti: l'awk
-contava due volte una chiave doppia nel file vecchio, sbagliava con un file vecchio vuoto, confrontava il totale come
-testo e univa in "stato cambiato" tre voci del .py. Corretto: awk riscritto con le stesse voci e le stesse definizioni
+contava due volte una chiave doppia nel file vecchio, sbagliava con un file vecchio vuoto e univa in "stato cambiato"
+tre voci del .py. (Qui era scritto anche "confrontava il totale come testo": non era vero, lo hanno provato i due revisori
+del giro 8: awk confronta come numeri due campi che sembrano numeri.) Corretto: awk riscritto con le stesse voci e le stesse definizioni
 del .py; nuova prova `ricontrollo/prova_confronta_github.py`, 400 coppie di file finti a caso, 0 diversi; RICONTROLLO
-§8 "non la nominano"; TEMPO 1e con i giri 1-2 e i revisori esterni 4 e 7.
+§8 "non la nominano" (non preciso, corretto nel giro 8); TEMPO 1e con i giri 1-2 e i revisori esterni 4 e 7.
+
+## Seconda passata, giro 8 (19/12/2026, `git diff 8c52fb6 404ab2a`)
+
+Revisore esterno: **PULITO** (0/0/0/3). gstack `review` full (`31-review-seconda-passata-giro8.md`): **PULITO** 0/0/0/5
+(INCOMPLETE come prima). Uscite vere e prova rifatte uguali; altri 2.000-4.500 casi a caso con mawk e nawk: 0 diversi.
+Bassi, tutti fuori dai dati veri o nel testo. Corretti: lo stesso file passato due volte (l'awk lo leggeva come un file
+solo); l'awk ora stampa anche le chiavi (vecchie, nuove, in comune) e la prova le confronta; la prova usa org e parola a
+caso, totali "00", "03", "+3" e lo stesso file due volte (il mutante "chiave = solo azienda" ora dà 320 diversi su 400);
+RICONTROLLO §8: gli altri giri non l'hanno né rifatta né confrontata; "6-11 minuti" detto per i giri 1-5; la riga del
+giro 7 qui sopra. Scritti come limiti in testa all'awk, non gestiti: CRLF, virgolette, colonne in altro ordine, nomi di
+file con spazi, totali oltre 2^53 (nei 4 CSV veri non ci sono: sempre 5 campi, 0 virgolette, 0 \r). Il mutante
+"`x != y`" non è un errore: con campi letti dal file awk confronta già come numeri, quindi è uguale al programma.

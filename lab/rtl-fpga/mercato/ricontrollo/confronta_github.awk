@@ -3,7 +3,9 @@
 # vecchio e il nuovo: righe lette e chiavi doppie; chiavi solo da una parte; ricerche fallite (-1 o vuoto) in ciascun
 # file e in uno solo dei due; passaggi da 0 a >0 e da >0 a 0; e, per le ricerche con risultati in tutti e due, totale
 # cambiato (confronto numerico), insieme dei repo dei primi 10 file (parte del campo 5 prima di ":") e insieme dei file.
-# Limiti: i nomi dei file non devono contenere spazi; ogni riga deve avere almeno 4 campi (nei dati veri: sempre 5).
+# Limiti (fuori dai dati veri i due modi possono dare numeri diversi): file scritti da calcoli/github_codice.py, cioè
+# colonne azienda;org;parola;risultati;file in quest'ordine, senza virgolette e senza \r; totali interi sotto 2^53;
+# nomi dei file senza spazi. Nei 4 CSV veri: sempre 5 campi, 0 virgolette, 0 \r, 0 spazi nei nomi dei file.
 # Uso (da lab/rtl-fpga/mercato): awk -F';' -f ricontrollo/confronta_github.awk VECCHIO.csv NUOVO.csv
 function fallita(x) { return x == "" || x == "-1" }
 # insieme ordinato e senza doppi degli elementi di campo (separati da " | "); se solo_repo, tiene la parte prima di ":"
@@ -14,8 +16,8 @@ function insieme(campo, solo_repo,    n, p, i, j, t, u, q, m2, out) {
   out = ""; for (i = 1; i <= m2; i++) out = out (i > 1 ? " " : "") q[i]
   return out
 }
-{ f = (FILENAME == ARGV[1]) ? 1 : 2 }      # funziona anche se il file vecchio è vuoto
-FNR == 1 { next }                          # intestazione
+FNR == 1 { f = (f == 0 && FILENAME == ARGV[1]) ? 1 : 2 }   # anche con il vecchio vuoto o lo stesso file due volte
+FNR == 1 { next }                                          # intestazione
 { k = $1 ";" $2 ";" $3; r[f]++
   if ((f, k) in tot) d[f]++; else { n[f]++; ord[f, n[f]] = k }
   tot[f, k] = $4; rep[f, k] = insieme($5, 1); fil[f, k] = insieme($5, 0) }
@@ -36,6 +38,7 @@ END {
       else if (fil[1, k] != fil[2, k]) { file++; print "  stessi repo, file cambiati: " k }
     }
   }
+  printf "chiavi vecchie %d, nuove %d, in comune %d\n", n[1], n[2], n[1] - solo[1]
   printf "solo vecchie %d, solo nuove %d; fallite: nella vecchia %d, nella nuova %d, in una sola %d\n", solo[1] + 0, solo[2] + 0, fall[1] + 0, fall[2] + 0, una + 0
   printf "da 0 a >0 %d, da >0 a 0 %d\n", su + 0, giu + 0
   printf "con risultati in tutte e due: totale cambiato %d, repo dei primi 10 cambiati %d, stessi repo ma file cambiati %d\n", totali + 0, repo + 0, file + 0

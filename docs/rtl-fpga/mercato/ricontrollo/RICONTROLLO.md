@@ -134,7 +134,9 @@ non sono stati sovrascritti, perché i totali nuovi non servono a nessun conto. 
 `uscita_confronta_github_2_awk.txt`). Tutti e due contano righe lette, chiavi doppie (0), chiavi da una parte sola (0),
 ricerche fallite in ciascun file e in uno solo (0), passaggi da 0 a più di 0 e al contrario (0) e, per le ricerche con
 risultati in tutti e due, totali cambiati, repo dei primi 10 cambiati e file cambiati nello stesso repo, con le stesse
-definizioni: su 400 coppie di file finti a caso (`ricontrollo/prova_confronta_github.py`) danno gli stessi numeri.
+definizioni: su 400 coppie di file finti a caso (`ricontrollo/prova_confronta_github.py`, uscita
+`uscita_prova_confronta_github.txt`) danno gli stessi numeri. I limiti (file come li scrive `calcoli/github_codice.py`)
+sono scritti in testa all'awk.
 **Nessuna ricerca è passata da 0 a più di 0 o al contrario, e per ogni ricerca con risultati i repo dei primi 10 file
 sono gli stessi.** Cambiano i totali di 7 ricerche su organizzazioni grandi (5 + 2; per esempio Tenstorrent, "verilator"
 da 2.068 a 2.156 file) e, in 2 ricerche, un file fra i primi 10, sempre in un repo che c'era già (Tenstorrent "verilator",
@@ -297,11 +299,12 @@ Il ricontrollo fino al giro 5 è durato circa 50 minuti di orologio (07:49-08:37
 coincide con l'ora di un server esterno secondo la revisione del giro 6), contro
 11,3-17,3 ore stimate in `piano-b-uvm/STIMA.md`. **La regola del progetto scatta anche qui.** Il motivo è nella stima,
 non nel lavoro: le ore erano contate come lavoro fatto in fila da una persona (fonti lette una per una, 30-60 minuti per
-giro di revisione), mentre le ricerche e i revisori sono girati in parallelo e ogni giro ha preso 6-11 minuti fra un commit di correzione e il
+giro di revisione), mentre le ricerche e i revisori sono girati in parallelo e ognuno dei giri 1-5 ha preso 6-11 minuti fra un commit di correzione e il
 successivo (MISURATO dalla revisione del giro 6 sugli orari dei commit). La
 revisione da capo che la regola chiede è stata fatta: 10 giri, ogni volta con istanze nuove che hanno rifatto da sé tutti
 i conti e una parte delle fonti (la prova UVM l'hanno rifatta i revisori esterni dei giri 1-3 e 8; l'hanno confrontata le revisioni gstack dei giri
-1-2 e i revisori esterni dei giri 4 e 7; gli altri giri non la nominano); il giro 5 ha trovato ancora una prova che per la regola non contava
+1-2 e i revisori esterni dei giri 4 e 7; gli altri giri non l'hanno né rifatta né confrontata: alcuni ne parlano solo per correggere il testo di §8 o per dire
+che era esclusa); il giro 5 ha trovato ancora una prova che per la regola non contava
 (FuriosaAI, R3), segno che i giri servono. Quello che mancava davvero, e che un altro giro di revisione non dà, era scritto nei limiti: le prove di emulatore
 e FPGA di A e B non rilette, il gruppo D1 quasi non cercato, il Piano B misurato su 1 banco nostro e 3 di PlanV. Le prime
 due le ha rifatte la seconda passata del 19/12 pomeriggio (§3-bis; tempo parte per parte in `piano-b-uvm/TEMPO.md`); D1
