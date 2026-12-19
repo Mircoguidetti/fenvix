@@ -210,3 +210,8 @@ con il motivo, §4); incroci a 25 e 28 bit invece di 26 (§5); piano B sulla cor
 1.924); testo del §5 su Lf 4; commento di `corsia.v`; docstring di `guasti_corsia.py`. La corsa di Vivado usa il
 commit 7b43e49f, pulito per tutti e due: le correzioni non toccano `vivado/` e in `corsia.v` cambiano solo un
 commento.
+
+**Giro 3** (rilettura delle correzioni, commit ab600a94, `gstack/giro3.md`). gstack: **PULITO**, 0 critici, 0 alti, 0
+medi, 1 BASSO (file vuoto `risultati/.log`: tolto). Revisore esterno: **PULITO**, 0 critici, 0 alti, 1 MEDIO: il
+guasto "`SEND` un ciclo dopo" cambiava anche il valore, quindi non era di soli tempi; corretto (ora valore giusto e
+solo il ciclo + 1, e viene trovato).

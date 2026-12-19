@@ -1,6 +1,7 @@
 """Prove dei guasti di prova_corsia.py: errori messi apposta in copie di corsia.v (in /tmp/guasti_corsia); la prova
 deve trovarli tutti (uscita diversa da 0). Con Lf 2 e, per le parti che cambiano con Lf 4, con Lf 4. Ci sono anche guasti
-di soli tempi (SEND un ciclo dopo, con i valori giusti). Uso: python guasti_corsia.py"""
+di soli tempi (SEND un ciclo dopo: valore, destinazione e ciclo tutti
+ritardati insieme, quindi valori giusti e solo il ciclo sbagliato). Uso: python guasti_corsia.py"""
 import os
 import subprocess
 import sys
@@ -18,12 +19,16 @@ G = [('senza_inoltro', [("if (bb == PB + w && pv[K][w] && prd[K][w*12 +: 12] == 
      ('arrivo_un_ciclo_dopo', [("assign bw[b]  = host_we ? (host_a[11:8] == b) : av[b];",
                                 "reg avr; always @(posedge clk) avr <= av[b];\n"
                                 "      assign bw[b]  = host_we ? (host_a[11:8] == b) : avr;")], []),
-     ('send_un_ciclo_dopo', [("  integer g, e;", "  integer g, e; reg [S-1:0] svr; reg [S*12-1:0] sdr;"),
+     ('send_un_ciclo_dopo', [("  integer g, e;", "  integer g, e; reg [S-1:0] svr; reg [S*12-1:0] sdr; reg [S*17-1:0] sdd;"),
                              ("    sv <= ps[K]; sdst <= pds[K];",
-                              "    svr <= ps[K]; sdr <= pds[K]; sv <= svr; sdst <= sdr;")], []),
-     ('send_un_ciclo_dopo_lf4', [("  integer g, e;", "  integer g, e; reg [S-1:0] svr; reg [S*12-1:0] sdr;"),
+                              "    svr <= ps[K]; sdr <= pds[K]; sv <= svr; sdst <= sdr; sd <= sdd;"),
+                             ("    for (g = 0; g < S; g = g + 1) sd[g*17 +: 17] <= {1'b0, pr[K][g*17 +: 16]};",
+                              "    for (g = 0; g < S; g = g + 1) sdd[g*17 +: 17] <= {1'b0, pr[K][g*17 +: 16]};")], []),
+     ('send_un_ciclo_dopo_lf4', [("  integer g, e;", "  integer g, e; reg [S-1:0] svr; reg [S*12-1:0] sdr; reg [S*17-1:0] sdd;"),
                                  ("    sv <= ps[K]; sdst <= pds[K];",
-                                  "    svr <= ps[K]; sdr <= pds[K]; sv <= svr; sdst <= sdr;")], ['--lf', '4']),
+                                  "    svr <= ps[K]; sdr <= pds[K]; sv <= svr; sdst <= sdr; sd <= sdd;"),
+                             ("    for (g = 0; g < S; g = g + 1) sd[g*17 +: 17] <= {1'b0, pr[K][g*17 +: 16]};",
+                              "    for (g = 0; g < S; g = g + 1) sdd[g*17 +: 17] <= {1'b0, pr[K][g*17 +: 16]};")], ['--lf', '4']),
      ('send_con_riporto', [("{1'b0, pr[K][g*17 +: 16]}", "pr[K][g*17 +: 17]")], [])]
 os.makedirs('/tmp/guasti_corsia', exist_ok=True)
 testo = open(os.path.join(QUI, 'corsia.v')).read()
