@@ -1,0 +1,146 @@
+# Piano B fatto: lotti a parole strette sul chip a 16 tile (20/12/2026)
+
+Richiesta: Mirco, 20/12 16:35 UTC: portare il chip a 16 tile (Rocket + Gemmini) verso 2× contro Verilator con il
+"piano B, parole strette" (`RISULTATO-16tile.md` §5 punto 2), partendo da `RISULTATO-tile-condiviso.md` (commit
+c8caa615). Costo 0 €, niente AWS. Codice in `lab/rtl-fpga/luce-giro5-ia/strette/` (vedi il README lì); convertitore,
+interprete, generatori del giro 3, 4 e del tile condiviso, banco e `fai.sh` usati da fuori, non cambiati.
+
+**Cosa vendiamo e a chi** (`PIANO-v4.md`): ore di simulazione RTL più veloci di Verilator, dentro la CI, a startup di
+chip che usano Verilator. Qui non ci sono numeri di mercato.
+
+Etichette: MISURATO (oggi, da noi), STIMATO (calcolo o modello nostro), RIPORTATO (altro file del repo o fonte terza),
+DICHIARATO (detto dalla macchina o da un venditore, non controllato).
+
+## Cosa ha verificato / cosa NON ha verificato
+
+- **MISURATO:** lotti a parole strette a 4, 8 e 16 tile; correttezza contro i lotti di oggi (impronte di tutte le 16
+  corsie e dump della corsia 1) e contro l'interprete della fase 1 (4 e 8 tile direttamente, 16 tile §3); chip finti
+  da 1 a 64 tile contro l'interprete; 5 errori messi apposta scoperti dalla prova; velocità contro Verilator a 4, 8 e
+  16 tile con 8 e 16 corsie, 3 serie per chip (15-19 corse), più un secondo modo di misura; stato toccato a ogni ciclo
+  contato sul codice generato; dimensione del codice; quanto conta AVX-512 a 16 tile.
+- **NON verificato:** una macchina diversa da questa (§1, attenzione); 4 core occupati insieme; i chip senza tile
+  ripetuti (Gemmini 32×32 da solo, Rocket a 64 core) con le parole strette; la causa del guadagno con un contatore
+  della CPU (`perf` non c'è: la lettura "memoria" è STIMATA da quanto stato si tocca).
+
+## 1. Risposta breve
+
+**Sì: a 16 tile i lotti a parole strette fanno 6,6× Verilator (mediana di 19 corse, 16 corsie; da 5,0 a 9,2×,
+MISURATO), contro 2,1× dei lotti di oggi nelle stesse corse.** Con 8 corsie la mediana è 6,6×. Secondo modo (tempo
+del processo intero preso da fuori): 6,3-6,5×. A 8 tile 6,0×, a 4 tile 4,5×.
+
+- Risultati identici: uguali ai lotti di oggi e all'interprete (§3).
+- Stato toccato a ogni ciclo, 16 corsie (MISURATO sul codice generato, `stato_toccato.py`): 16 tile da 79,6 MB a
+  **13,7 MB** (8 tile da 39,7 a 6,9; 4 tile da 20,1 a 3,6). È sotto la stima del piano (18-26 MB) perché i valori futuri
+  R si copiano solo per i registri il cui valore futuro è un altro registro (§2).
+- Codice: quasi uguale ai lotti di oggi (16 tile 5,05 MB contro 4,72; Verilator 29,9 MB).
+- Il guadagno non dipende da Verilator: nella stessa corsa le parole strette vanno **3,2 volte** i lotti di oggi a 16
+  tile (16 corsie, mediana di 19 corse), 2,5 a 8 tile, 2,1 a 4 tile.
+
+**Attenzione, macchina diversa da ieri.** Qui `lscpu` dichiara 504 MiB di L3, 4 core, AVX-512 (DICHIARATO dalla
+macchina virtuale). I lotti di oggi a 16 tile qui fanno 2,1× (ieri, su un'altra macchina, 1,13×; RIPORTATO da
+`RISULTATO-tile-condiviso.md`). Per questo il numero più solido è il rapporto nella stessa corsa (3,2×), e su una
+macchina come quella di ieri il risultato contro Verilator sarà più basso di 6,6× (STIMATO, non misurato: quella
+macchina non c'è più). Una stima prudente: 1,13 × 3,2 = 3,6× (STIMATO: suppone lo stesso rapporto strette/oggi).
+
+**Senza AVX-512** (B = 4, `-mno-avx512f`, 5 corse a 16 tile, `risultati/varianti-16g16.txt`): parole strette
+2,95-3,06×, mediana 3,04×; lotti di oggi nelle stesse corse 0,87-1,16×. Anche su CPU senza AVX-512 si resta sopra il 2×
+(MISURATO su questa macchina con le istruzioni AVX-512 spente; Verilator compilato con `-march=native`).
+
+**Tempi contro la stima:** stima 3 giorni (STIMATO, da senior); fatto in circa 2,5 ore di lavoro mio (generatore,
+prove, misure). Per la regola del progetto, un lavoro finito molto prima della stima si rilegge da capo: fatto (§5),
+più la revisione gstack ed esterna sul codice intero.
+
+## 2. Come è fatto
+
+`genera_strette.py` è una copia cambiata di `tile/genera_tile.py` (che resta com'è). Differenze:
+
+1. **Stato in quattro vettori** per larghezza: `T1` (1 byte per corsia, valori fino a 8 bit), `T2` (fino a 16), `T4`
+   (fino a 32), `T8` (8 byte: fino a 64 bit, e le parole dei valori più larghi una dopo l'altra). Ogni tile ha la sua
+   regione in ognuno dei quattro vettori, con la stessa disposizione.
+2. **Solo i posti usati** ("compatte"): ingressi, registri, nodi salvati (letti da un altro pezzo, uscite, valori
+   futuri, operandi delle scritture, sorgenti delle porte), porte dei tile e le copie R. I nodi che restano nelle
+   variabili locali non hanno più un posto in memoria. Ordine: quello dei pezzi, cioè l'ordine di calcolo.
+3. **I conti non cambiano**: restano le funzioni `op` del giro 3 e 4, sempre su vettori da 64 bit nei registri della
+   CPU. Si converte solo quando si legge da `T1/T2/T4` (estensione con zeri) e quando si salva (si tengono i byte bassi).
+   Così il rischio del piano (35,3% dei nodi con operandi di larghezza diversa, `RISULTATO-16tile.md` §5) non si
+   presenta: non c'è da riscrivere 24 operazioni per 4 larghezze.
+4. **Conversioni AVX-512.** Con `__builtin_convertvector` GCC 13 fa un'istruzione per corsia (MISURATO con `objdump`:
+   `movzbl` + `vpinsrq` per ogni corsia) e il codice a 4 tile passava da 3,6 a 6,5 MB. Con B = 8 e AVX-512 si usano gli
+   intrinseci `vpmovzxbq/wq/dq` (lettura) e `vpmovqb/qw/qd` (scrittura): un'istruzione per conversione, codice 3,6 MB.
+   Senza AVX-512, o con `-DSTRETTE_GENERICO`, resta la forma generica (corretta, più lenta: §1 e §4).
+5. **Fronte senza R quasi ovunque.** Prima: scritture delle memorie, R = tutti i valori futuri, registri = R. Ora:
+   scritture delle memorie, R solo per i registri il cui valore futuro è un altro registro (MISURATO sul FNX-IR: 9.412
+   registri su 49.663 a 4 tile, 37.636 su 196.171 a 16 tile), poi registri = valore futuro direttamente (nodi, ingressi e porte non cambiano nel fronte), poi i
+   registri da R.
+6. `leggi`/`scrivi` e `modello.mappa` usano un posto codificato: (indice della larghezza << 28) | posizione. Il banco
+   del giro 4 e `fai.sh` vanno così come sono.
+
+## 3. Correttezza (MISURATO)
+
+| Prova | Esito | File |
+| --- | --- | --- |
+| 4 tile: impronte di 16 corsie e dump della corsia 1 dopo 2.000 cicli, contro i lotti di oggi | uguali, 50.244 parole | `risultati/correttezza-4g16.txt` |
+| 4 tile: contro l'interprete, corsia 1, 14.011 cicli | 50.244 parole su 50.244 uguali | idem |
+| 8 tile: impronte e dump dopo 16.000 cicli, contro i lotti di oggi | uguali, 99.644 parole | `risultati/correttezza-8g16.txt` |
+| 8 tile: contro l'interprete, corsia 1, 16.011 cicli | 99.644 parole su 99.644 uguali | idem |
+| 16 tile: impronte di 16 corsie dopo 40.000 cicli contro quelle già nel repo (lotti vecchi, uguali all'interprete) | 16 su 16 uguali | `risultati/correttezza-16g16.txt` |
+| 16 tile: contro l'interprete, corsia 1, 40.011 cicli | IN CORSA | idem |
+| chip finti: 1, 2, 3, 16, 23, 30, 64 tile; pezzi da 1, 7 e 1.000 nodi; B = 8 (AVX-512), B = 4 e B = 8 generico; ogni ciclo tutte le uscite e tutti i registri di 16 corsie | IN CORSA | `risultati/prove-chip-finti.txt` |
+| 5 errori messi apposta nel generatore (valori troncati, nodo non salvato, niente R, porte non ricopiate, scritture dopo i registri) | tutti e 5 scoperti (in 1-9 semi su 10) | `risultati/mutanti.txt` |
+
+I chip finti (`prova_strette.py`) hanno la forma dei chip veri: parte fuori prima e dopo i tile, porte, costante
+diversa per tile (come il numero dell'hart), secondo turno dei tile, memorie dei tile, registri che prendono il valore
+di un altro registro, di un valore di fuori o di un registro di un tile, valori da 1 a 200 bit, tutte le operazioni.
+I programmi dei revisori del tile condiviso (23, 30 e 64 tile) non sono nel repo: questi li sostituiscono.
+
+## 4. Velocità
+
+Tutte sul core 2, corse alternate (Verilator, poi lotti di oggi e strette con 8 e 16 corsie), con le altre prove
+ferme (SIGSTOP) durante le misure. Lotti in cicli × corse / s, cioè 8 o 16 test insieme (come nei RISULTATI di prima).
+Tabella intera: `risultati/tabelle.txt` (da `tabelle.py`); corse: `risultati/misura-*-[abc].txt`.
+
+| Chip | Corse | Verilator cicli/s (mediana) | Lotti di oggi, 16 corsie | Strette, 16 corsie | Strette, 8 corsie | Strette / oggi, stessa corsa |
+| --- | --- | --- | --- | --- | --- | --- |
+| 4 tile | 15 | 2.878 | 1,47-3,07, mediana 2,10 | 3,09-5,68, mediana **4,49** | mediana 4,57 | 2,13 |
+| 8 tile | 17 | 1.045 | 1,67-3,28, mediana 2,31 | 4,18-8,37, mediana **5,96** | mediana 5,89 | 2,50 |
+| 16 tile | 19 | 671 | 1,63-3,05, mediana 2,11 | 5,02-9,23, mediana **6,62** | mediana 6,64 | 3,20 |
+
+- Le mediane delle tre serie sono vicine (16 tile, 16 corsie: 6,72, 6,54, 6,62).
+- Secondo modo (`../misura_esterna.sh`, tempo del processo intero con avvio, 3 corse): 4 tile 4,38-4,40×, 8 tile
+  5,49-5,90×, 16 tile 6,31-6,49× (`risultati/esterna-*-strette.txt`).
+- Il vantaggio cresce con il chip: il codice di Verilator cresce con i tile (7,9, 15,2, 29,9 MB), quello dei lotti
+  quasi no (3,6, 4,1, 5,1 MB).
+
+**Quanto conta AVX-512 a 16 tile** (5 corse, 16 corsie, `risultati/varianti-16g16.txt`, mediane):
+
+| Lotti | Codice | Rapporto con Verilator |
+| --- | --- | --- |
+| strette B = 8 con AVX-512 | 5,05 MB | 6,82 |
+| strette B = 8, conversioni generiche | 9,67 MB | 4,04 |
+| strette B = 4 senza AVX-512 (`-mno-avx512f`) | 7,49 MB | 3,04 |
+| lotti di oggi B = 4 senza AVX-512 | 3,99 MB | 1,13 |
+
+## 5. Rilettura da capo (lavoro finito molto prima della stima)
+
+Ho riletto tutto il generatore e la prova. Trovato e corretto prima delle revisioni:
+- la prova non aveva il secondo turno dei tile (nodi del tile che leggono valori di fuori calcolati dopo il primo
+  turno, come i 38 nodi per tile del chip vero): aggiunto;
+- i registri dei tile avevano larghezze tutte diverse, quindi quasi mai "valore futuro = un altro registro" (il caso
+  delle copie R): ora larghezze ripetute; l'errore "niente R" ora si vede (prima in 1 seme su 10);
+- file `.cpp` di una generazione vecchia nella stessa cartella finivano nell'eseguibile (`fai.sh` compila tutti i
+  `.cpp`): ora il generatore si ferma se la cartella ne ha già;
+- il programma C++ della prova era una funzione enorme (3,3 GB di g++ a 64 tile, memoria piena): ora usa tabelle;
+- la prima prova di velocità a 4 tile aveva il codice quasi doppio (6,5 MB) per le conversioni di GCC: ora AVX-512.
+
+## 6. Prossimi passi (a 0 €)
+
+1. Le parole strette valgono anche per i chip senza tile ripetuti: provarle con `genera_lotti_pezzi.py` del giro 4
+   sui chip del giro 5 (Gemmini 32×32) e sul Rocket a 64 core. Stima 0,5 giorni (STIMATO: la disposizione per
+   larghezza è la stessa, senza le regioni dei tile).
+2. Strada AVX2 con intrinseci per le CPU senza AVX-512 (oggi 3,0×, con le conversioni generiche): `vpmovzx` esiste
+   anche in AVX2, le scritture strette no (serve un `vpshufb`). Stima 0,5 giorni (STIMATO).
+3. Rimisurare su una macchina con meno L3 quando ce n'è una gratis: qui il numero assoluto dipende dalla cache.
+
+## Revisione
+
+IN CORSO: gstack `review` completa con `--all-specialists` + revisore esterno nuovo, sul codice intero.

@@ -1,0 +1,10 @@
+# 8g16: lotti a parole strette contro i lotti di oggi (tile) e contro l'interprete della fase 1, corsia 1. MISURATO 20/12/2026.
+## impronte di tutte le 16 corsie dopo 16.000 cicli: diff tile/strette
+uguali 16 su 16
+## dump della corsia 1 dopo 16.000 cicli: cmp
+uguali, 99644 parole
+## interprete, 16.000 cicli
+interprete pronto in 15 s
+16011 cicli in 665 s
+parole di registro uguali 99644, diverse 0; primo diverso None
+ESITO UGUALI

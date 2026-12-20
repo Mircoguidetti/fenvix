@@ -1,0 +1,26 @@
+| Chip e lotti | Corse | Da-a | Mediana |
+| --- | --- | --- | --- |
+| 4g16 verilator cicli/s | 15 | 2086-3047 | 2878 |
+| 4g16 tile 8 corsie | 15 | 1.82-3.00 | 2.21 (serie a 2.08, b 2.25, c 2.20) |
+| 4g16 strette 8 corsie | 15 | 3.24-6.54 | 4.57 (serie a 4.56, b 4.66, c 4.56) |
+| 4g16 tile 16 corsie | 15 | 1.47-3.07 | 2.10 (serie a 2.10, b 2.17, c 2.10) |
+| 4g16 strette 16 corsie | 15 | 3.09-5.68 | 4.49 (serie a 4.47, b 4.52, c 4.49) |
+| 4g16 strette / tile, 8 corsie | 15 | 1.78-2.25 | 2.08 (serie a 2.18, b 2.05, c 2.08) |
+| 4g16 strette / tile, 16 corsie | 15 | 1.61-2.85 | 2.13 (serie a 2.14, b 2.03, c 2.15) |
+| 4g16 strette 16 corsie, secondo modo (tempo da fuori) | 3 | 4.38-4.40 | 4.39 |
+| 8g16 verilator cicli/s | 17 | 964-1479 | 1045 |
+| 8g16 tile 8 corsie | 17 | 1.79-2.85 | 2.40 (serie a 2.34, b 2.32, c 2.43) |
+| 8g16 strette 8 corsie | 17 | 4.25-7.98 | 5.89 (serie a 5.88, b 5.89, c 5.97) |
+| 8g16 tile 16 corsie | 17 | 1.67-3.28 | 2.31 (serie a 2.30, b 2.36, c 2.25) |
+| 8g16 strette 16 corsie | 17 | 4.18-8.37 | 5.96 (serie a 5.96, b 6.00, c 5.90) |
+| 8g16 strette / tile, 8 corsie | 17 | 2.37-2.80 | 2.47 (serie a 2.47, b 2.55, c 2.45) |
+| 8g16 strette / tile, 16 corsie | 17 | 1.93-2.87 | 2.50 (serie a 2.50, b 2.49, c 2.59) |
+| 8g16 strette 16 corsie, secondo modo (tempo da fuori) | 3 | 5.49-5.90 | 5.62 |
+| 16g16 verilator cicli/s | 19 | 486-710 | 671 |
+| 16g16 tile 8 corsie | 19 | 1.91-2.81 | 2.39 (serie a 2.38, b 2.39, c 2.39) |
+| 16g16 strette 8 corsie | 19 | 5.45-9.08 | 6.64 (serie a 6.73, b 6.64, c 6.57) |
+| 16g16 tile 16 corsie | 19 | 1.63-3.05 | 2.11 (serie a 1.85, b 2.11, c 2.15) |
+| 16g16 strette 16 corsie | 19 | 5.02-9.23 | 6.62 (serie a 6.72, b 6.54, c 6.62) |
+| 16g16 strette / tile, 8 corsie | 19 | 2.65-3.61 | 2.78 (serie a 2.87, b 2.77, c 2.77) |
+| 16g16 strette / tile, 16 corsie | 19 | 2.92-3.82 | 3.20 (serie a 3.66, b 3.22, c 3.11) |
+| 16g16 strette 16 corsie, secondo modo (tempo da fuori) | 3 | 6.31-6.49 | 6.33 |
