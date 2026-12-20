@@ -119,3 +119,13 @@ di Tech Design Forums, SemiAnalysis, Siemens/Altair e Fractile rilette (uguali).
 Correzioni dei bassi: storia delle riletture precisa (giri 4 e 5 hanno trovato due citazioni sbagliate, corrette);
 SemiAnalysis 2-3 e 3-5 M$: la fonte non dice come stanno insieme; "aspettano" → "possono aspettare" (la fonte dice
 "may be"); Fractile in `ANALISI.md` §4.3.
+
+## Giro 8 (20/12/2026, revisore nuovo, solo sulle correzioni del giro 7)
+
+Esito: **PULITO** (0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO). Skill gstack (`15-…`, `16-…`): **PULITO**, 1 BASSO (lo stesso).
+Le correzioni del giro 7 sono giuste (SemiAnalysis "does not explain how the two figures relate"; "may be"; §4.3). gstack
+ha riletto anche deepchip 522, Synopsys 2024 ed Etched, PDF Wilson 2024, white paper Cadence: uguali.
+Bassi: la frase sulla storia delle riletture saltava il giro 1 (link di Wilson 2024) e diceva "al giro 7 uguali" per tutte
+le fonti mentre ne erano state rilette 4-9. Correzione: la frase ora dice solo che le frasi sbagliate trovate (giri 1, 4
+e 5) sono corrette e rimanda a questo registro. **Questa sola frase non è stata riletta da un revisore nuovo:** non
+porta fatti nuovi, rimanda al registro.

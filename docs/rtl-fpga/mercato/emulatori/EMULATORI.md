@@ -22,8 +22,8 @@ coordinatore.
 Etichette: MISURATO = conto fatto da me con un programma salvato; RIPORTATO = scritto in una fonte terza; DICHIARATO =
 detto da un venditore (o da chi lavora per lui) su sé stesso; STIMATO = mio ragionamento sui numeri delle fonti. Le
 pagine sono state lette con uno strumento che riassume: le frasi fra virgolette sono quelle che lo strumento dà come
-testo esatto, e i revisori esterni dei giri 1-7 le hanno rilette con lo stesso strumento; i giri 4 e 5 hanno trovato un
-titolo non esatto e una citazione attribuita alla fonte sbagliata (corretti); al giro 7 le frasi erano uguali alle fonti. Due siti
+testo esatto; i revisori le hanno rilette a ogni giro, e le frasi sbagliate che hanno trovato (giri 1, 4 e 5) sono
+corrette: storia completa in `gstack/revisore-esterno.md`. Due siti
 (cadence.com, dvcon-proceedings.org) non si scaricano con curl da questa macchina: i due PDF non sono stati confrontati
 byte per byte.
 
