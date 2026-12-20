@@ -94,14 +94,19 @@ più la revisione gstack ed esterna sul codice intero.
 | 16 tile: impronte di 16 corsie dopo 40.000 cicli contro quelle già nel repo (lotti vecchi, uguali all'interprete) | 16 su 16 uguali | `risultati/correttezza-16g16.txt` |
 | 16 tile: contro l'interprete, corsia 1, 40.011 cicli | 198.444 parole su 198.444 uguali (4.584 s, 11,2 GB) | idem |
 | chip finti, 10 cicli, ogni ciclo tutte le uscite e tutti i registri di 16 corsie: B = 8 con AVX-512, 1, 2, 3, 16, 23, 30, 64 tile, pezzi da 7 e 1.000 nodi, semi 0-9 (140 casi); pezzi da 1 nodo, 3 e 23 tile (10); B = 4, 2, 23, 64 tile (30); B = 8 generico, 2, 30, 64 tile (15) | **195 casi su 195 uguali** | `risultati/prove-chip-finti.txt` |
+| --larghe: chip finti con le forme larghe (`mul/div/mod` e confronti con segno fino a 127 bit, `shrs` fino a 200 bit; 202 nodi larghi di tutte e 10 le operazioni nei 18 chip dei semi 700-705, contati da `conta_larghe_finti.py`), 10 cicli, 16 corsie: B = 8 con AVX-512, 1, 3, 16 tile, pezzi da 7 e 1.000 nodi, semi 700-705 (36 casi); B = 4 e B = 8 generico, 3 e 16 tile, semi 700-702 (12) | **48 casi su 48 uguali** | `risultati/prove-larghe.txt` |
 | 5 errori messi apposta nel generatore (valori troncati, nodo non salvato, niente R, porte non ricopiate prima del fronte, scritture dopo i registri) | tutti e 5 scoperti, in 8, 6, 6, 10 e 1 semi su 10 | `risultati/mutanti.txt` |
 
 I chip finti (`prova_strette.py`) hanno la forma dei chip veri: parte fuori prima e dopo i tile, porte, costante
 diversa per tile (come il numero dell'hart), secondo turno dei tile, memorie dei tile, registri che prendono il valore
 di un altro registro, di un valore di fuori o di un registro di un tile, valori da 1 a 200 bit, tutte le operazioni
-(ma `mul/div/mod`, `shrs` e i confronti con segno solo con operandi fino a 64 bit: le loro forme larghe del giro 4 sono
-provate dal confronto con l'interprete sui chip veri, che a 16 tile ne hanno 1.264 nodi, `mul` a 73 e 106 bit, `shrs` a
-65, 78 e 165 bit, `slt`/`sgt` a 65 bit; MISURATO, `risultati/operazioni-larghe-16g16.txt`);
+(di base `mul/div/mod`, `shrs` e i confronti con segno solo con operandi fino a 64 bit; le loro forme larghe del giro 4
+sono provate in due modi: `mul`, `shrs`, `slt` e `sgt` larghe sono nei chip veri, che a 16 tile ne hanno 1.264 nodi,
+`mul` a 73 e 106 bit, `shrs` a 65, 78 e 165 bit, `slt`/`sgt` a 65 bit, e quindi passano dal confronto con l'interprete
+qui sopra; `div/mod` e `sle` nei chip veri non ci sono a nessuna larghezza e `sge` solo stretta (MISURATO,
+`conta_larghe.py` → `risultati/operazioni-larghe.txt`): queste forme larghe sono provate con `prova_strette.py --larghe`,
+che nei chip finti mette `mul/div/mod` e confronti con segno fino a 127 bit e `shrs` fino a 200 bit, vedi la riga
+"--larghe" della tabella e `risultati/prove-larghe.txt`);
 dopo il giro 1 di revisione anche nodi di fuori dopo l'ultimo turno dei tile (turno 4) letti dai tile come valore
 futuro (con la prova di prima l'errore "porte non ricopiate prima del fronte" non si vedeva: 0 semi su 10).
 I programmi dei revisori del tile condiviso (23, 30 e 64 tile) non sono nel repo: questi li sostituiscono.
@@ -203,7 +208,19 @@ non c'è) + revisore esterno nuovo (un'altra istanza di Claude, solo i file e la
   corsie 2 e 3 dopo 600 cicli: uguali; le varianti senza AVX-512 danno le stesse impronte; stato "prima" ricontato da lui
   (circa 80,5 MB).
 - Corretto: BASSO (esterno), "tutte le operazioni" nella prova: le forme larghe di `mul/div/mod`, `shrs` e dei confronti
-  con segno non sono nei chip finti. Ora scritto, con i nodi larghi del chip vero contati (`operazioni-larghe-16g16.txt`).
+  con segno non sono nei chip finti. Ora scritto, con i nodi larghi del chip vero contati (`operazioni-larghe-16g16.txt`, ora `operazioni-larghe.txt`).
 - Osservazioni non contate (gstack): la catena forzata del turno 4 copia in pratica `reset`; il mutante "scritture dopo
   i registri" si vede in 1 seme su 10 (già scritto); la mediana senza AVX-512 è 3,035 (scritta 3,04).
+- Aperti: nessuno.
+
+**Giro 3** (diff `9cba5689..913e6b1b`, due revisori nuovi).
+- gstack `review`: **pulito**, 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO.
+- Revisore esterno: **pulito**, 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSI.
+- Corretti (con la prova):
+  - BASSO (tutti e due): il testo diceva che le forme larghe di `div/mod` e `sle`/`sge` erano provate sui chip veri, ma
+    i chip veri non ne hanno (0 `div/mod` e 0 `sle` a qualsiasi larghezza, `sge` solo stretta). Ora §3 separa le forme
+    larghe presenti nei chip veri (`mul`, `shrs`, `slt`, `sgt`) da quelle provate con `prova_strette.py --larghe`:
+    48 casi su 48 uguali (`risultati/prove-larghe.txt`), con 202 nodi larghi di tutte e 10 le operazioni nei chip finti (senza `--larghe`: 0).
+  - BASSO (esterno): il file dei conteggi non aveva il programma nel repo. Ora `conta_larghe.py` (chip veri,
+    `risultati/operazioni-larghe.txt`, a 4 e 16 tile) e `conta_larghe_finti.py` (chip finti).
 - Aperti: nessuno.

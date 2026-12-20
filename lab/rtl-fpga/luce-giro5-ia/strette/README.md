@@ -9,8 +9,9 @@ interprete della fase 1, generatori del giro 3 e 4, `tile/genera_tile.py` e `til
   nella cartella. La cartella deve essere nuova: il generatore si ferma se trova `.cpp`, cartelle `obj_*` o eseguibili `lotti_*`.
 - `prepara.sh NOME CARTELLA [PROCESSI]`: per `4g16`, `8g16`, `16g16` fa FNX-IR con la mappa delle istanze (dai FIRRTL
   di `../generati/`), lotti di oggi (`tile`), lotti a parole strette (`strette`) e Verilator (`../vl_grande.sh`).
-- Correttezza: `prova_strette.py SEME_DA SEME_A [--tile ...] [--pezzo ...] [--b 4] [--generico]` (chip finti a N tile
-  contro l'interprete, ogni ciclo, tutte le uscite e tutti i registri); `mutanti.py` (5 errori messi apposta devono
+- Correttezza: `prova_strette.py SEME_DA SEME_A [--tile ...] [--pezzo ...] [--b 4] [--generico] [--larghe]` (chip finti a N tile
+  contro l'interprete, ogni ciclo, tutte le uscite e tutti i registri); con `--larghe` anche le forme larghe di `mul/div/mod`, `shrs` e confronti con segno; `conta_larghe.py CHIP.fnx` e
+  `conta_larghe_finti.py` contano quelle forme nei chip veri e nei chip finti; `mutanti.py` (5 errori messi apposta devono
   essere scoperti); sui chip veri `CARTELLA/strette/lotti_b8 CICLI 16 CARTELLA/strette/modello.mappa 1 FILE` e
   `python3 -I ../../luce-giro4/lotti_grandi/prova_interprete.py CARTELLA/chip.fnx CICLI 1 FILE`.
 - Misure: `misura.sh CARTELLA CICLI CORSE CORE USCITA` (Verilator, lotti di oggi e strette, 8 e 16 corsie, mediane con

@@ -9,12 +9,12 @@ fatti di N tile uguali più una parte fuori, con la stessa forma dei chip Rocket
 - nodi fuori dopo i tile che leggono valori dei tile (archi tile -> fuori), registri fuori con valore futuro preso da un
   registro di un tile;
 - larghezze da 1 a 200 bit (tutte e quattro le larghezze strette e i valori larghi), tutte le operazioni del giro 3 e 4;
-  mul/div/mod, shrs e i confronti con segno solo con operandi fino a 64 bit (le loro forme larghe del giro 4 sono
-  provate sui chip veri, che le usano: risultati/operazioni-larghe-16g16.txt).
+  mul/div/mod, shrs e i confronti con segno con operandi fino a 64 bit; con --larghe anche le loro forme larghe del
+  giro 4 (mul/div/mod e confronti con segno fino a 127 bit, shrs fino a 200 bit e quantità larghe).
 Stimoli DIVERSI in ogni corsia, metà valori limite. Si confrontano a ogni ciclo tutte le uscite (dopo eval) e TUTTI i
 registri (dopo il fronte), corsia per corsia, con l'interprete (`fase1/fnxir/interprete.py`, usato da fuori).
 Uso: python3 -I prova_strette.py SEME_DA SEME_A [--tile N ...] [--pezzo P ...] [--cicli C] [--corsie NC] [--b B]
-     [--generico]   (con B = 8 e AVX-512 le conversioni usano le istruzioni AVX-512; --generico prova l'altra strada)
+     [--generico] [--larghe]   (con B = 8 e AVX-512 le conversioni usano le istruzioni AVX-512; --generico prova l'altra strada)
 Scrive in /tmp/prova_strette/sSEME. Esce con 1 se un seme è DIVERSO.
 """
 import argparse
@@ -34,6 +34,9 @@ import genera_strette as GS  # noqa: E402
 import tile_comuni as TC  # noqa: E402
 
 LARGHEZZE = [1, 2, 3, 7, 8, 9, 15, 16, 17, 31, 32, 33, 63, 64, 65, 70, 100, 128, 130, 200]
+# larghezza massima degli operandi di mul/div/mod e dei confronti con segno (giro 4: forme larghe fino a 127 bit) e di
+# shrs (giro 4: anche oltre 127 bit); con --larghe si provano le forme larghe
+LIMITE = {'aritmetica': 64, 'shrs': 64}
 OPS = ['const', 'and', 'or', 'xor', 'add', 'sub', 'mul', 'divu', 'divs', 'modu', 'mods', 'shl', 'shru', 'shrs',
        'eq', 'ne', 'ult', 'ule', 'ugt', 'uge', 'slt', 'sle', 'sgt', 'sge', 'mux', 'extract', 'concat', 'repl', 'memr']
 
@@ -60,7 +63,7 @@ def nodi_casuali(f, R, vals, n, mems):
                 b = pick(lambda w: w == W[a])
                 x = f.op(o, W[a], [a, b])
             elif o in ('mul', 'divu', 'divs', 'modu', 'mods'):
-                a = pick(lambda w: w <= 64)
+                a = pick(lambda w: w <= LIMITE['aritmetica'])
                 b = pick(lambda w: w == W[a])
                 x = f.op(o, W[a], [a, b])
             elif o in ('shl', 'shru'):
@@ -68,15 +71,15 @@ def nodi_casuali(f, R, vals, n, mems):
                 b = pick(lambda w: w <= 64) if W[a] <= 64 else pick()
                 x = f.op(o, W[a], [a, b])
             elif o == 'shrs':
-                a = pick(lambda w: w <= 64)
-                b = pick(lambda w: w <= 64)
+                a = pick(lambda w: w <= LIMITE['shrs'])
+                b = pick(lambda w: w <= LIMITE['shrs'])
                 x = f.op(o, W[a], [a, b])
             elif o in ('eq', 'ne', 'ult', 'ule', 'ugt', 'uge'):
                 a = pick()
                 b = pick(lambda w: w == W[a])
                 x = f.op(o, 1, [a, b])
             elif o in ('slt', 'sle', 'sgt', 'sge'):
-                a = pick(lambda w: w <= 64)
+                a = pick(lambda w: w <= LIMITE['aritmetica'])
                 b = pick(lambda w: w == W[a])
                 x = f.op(o, 1, [a, b])
             elif o == 'mux':
@@ -369,7 +372,10 @@ def main():
     a.add_argument('--corsie', type=int, default=16)
     a.add_argument('--b', type=int, default=8)
     a.add_argument('--generico', action='store_true', help='conversioni con __builtin_convertvector anche con B = 8')
+    a.add_argument('--larghe', action='store_true', help='anche le forme larghe di mul/div/mod, shrs e confronti con segno')
     x = a.parse_args()
+    if x.larghe:
+        LIMITE.update(aritmetica=127, shrs=260)
     male = 0
     for s in range(x.da, x.a):
         for t in x.tile:
