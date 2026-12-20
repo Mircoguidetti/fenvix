@@ -23,7 +23,8 @@ DICHIARATO (venditore).
   differenze, e con il riuso dei registri anticipato oltre il margine la prova lo trova; le celle di Yosys 0.72 per 5
   forme.
 - **STIMATO:** il costo in core normali per FPGA (formula di N4); i due incroci fra la corsia e i core normali (non
-  nel Verilog); le 8 memorie di programma (8 URAM).
+  nel Verilog); le 8 memorie di programma (8 URAM); il VCPL del Rocket a 64 core con i vincoli, 2.243 (FPGA più
+  lenta; FPGA 6 e 7 non misurate, §3).
 - **NON verificato:** la frequenza (Yosys conta celle e non misura i tempi; Vivado qui non c'è, i siti AMD sono
   bloccati dalla rete): i file per AWS sono pronti e provati con un Vivado finto, la corsa è stata approvata da Mirco e i risultati arrivano da lui;
   la codifica vera delle istruzioni dei core veloci (§5); porte del Rocket a 64 core sulle FPGA 6 e 7 (6 su 8
@@ -95,7 +96,7 @@ riserva di registri per banco chiesta dal piano non è nel codice (deciso da Cla
 non serve; se un chip arriva vicino al tetto, si mette.
 
 Rocket a 64 core (`risultati/vincolo.py_r64_f8_k256_Lf2_s2.log`): anche questa corsa si è fermata a un riavvio della
-macchina (20/12, 00:19) dopo 6 FPGA su 8. Su ogni FPGA misurata il vincolo dei banchi costa da 0 a 3 cicli (FPGA 0-5:
+macchina (ultima scrittura del registro il 20/12 alle 00:15, riavvio alle 00:19) dopo 6 FPGA su 8. Su ogni FPGA misurata il vincolo dei banchi costa da 0 a 3 cicli (FPGA 0-5:
 1.988/1.986, 1.973/1.971, 1.926/1.926, 2.243/2.242, 1.973/1.971, 1.961/1.958), `verifica_banchi` è vuota, nessuna
 copia manca e il banco più pieno è 162 su 256. Contro il compilatore di oggi migliorato sulla stessa FPGA (`oggi_migliorato`, come per gli altri chip): da 1,30× a
 1,49× (FPGA 3: 3.334/2.243 = 1,486, uguale a `guadagno_contro_oggi_migliorato` del registro). Il VCPL del chip
@@ -244,3 +245,8 @@ alti, 1 MEDIO, 2 BASSI. Revisore esterno: **PULITO**, 0 critici, 0 alti, 2 MEDI,
 Rocket a 64 core la colonna "Oggi (migliorato)" e il guadagno usavano il compilatore di oggi senza piano B (1,51×
 invece di 1,49×); corretto. Gli altri (frasi di riepilogo smentite dalla riga nuova, ora dello stop, VCPL del chip
 stimabile) corretti.
+
+**Giro 6** (correzioni del giro 5, commit 5bdf3893, `gstack/giro6.md`). gstack: **PULITO**, 0 critici, 0 alti, 0
+medi, 1 BASSO. Revisore esterno: **PULITO**, 0 critici, 0 alti, 0 medi, 1 BASSO. Il basso comune: l'intestazione non
+elencava fra gli STIMATI il VCPL del Rocket a 64 core con i vincoli; aggiunto. Aggiunta anche l'ora dell'ultima
+scrittura della corsa vincolata (00:15). Queste due righe le rilegge il prossimo giro, insieme ai risultati di Vivado.
