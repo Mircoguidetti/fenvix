@@ -22,8 +22,8 @@ coordinatore.
 Etichette: MISURATO = conto fatto da me con un programma salvato; RIPORTATO = scritto in una fonte terza; DICHIARATO =
 detto da un venditore (o da chi lavora per lui) su sé stesso; STIMATO = mio ragionamento sui numeri delle fonti. Le
 pagine sono state lette con uno strumento che riassume: le frasi fra virgolette sono quelle che lo strumento dà come
-testo esatto, e i revisori esterni dei giri 1-6 le hanno rilette con lo stesso strumento (uguali; le fonti aggiunte
-ai giri 4 e 5 dai giri successivi). Due siti
+testo esatto, e i revisori esterni dei giri 1-7 le hanno rilette con lo stesso strumento; i giri 4 e 5 hanno trovato un
+titolo non esatto e una citazione attribuita alla fonte sbagliata (corretti); al giro 7 le frasi erano uguali alle fonti. Due siti
 (cadence.com, dvcon-proceedings.org) non si scaricano con curl da questa macchina: i due PDF non sono stati confrontati
 byte per byte.
 
@@ -37,10 +37,10 @@ conclusione "quindi il prodotto è molto vendibile" non segue da sola.
 
 | Pezzo della tesi | Esito | Prova principale |
 |---|---|---|
-| Gli emulatori costano milioni | **Vero** | 2-3 M$ all'anno di licenze software per ogni sistema Palladium (3-5 M$ con la manutenzione) (RIPORTATO, SemiAnalysis 2026); circa 1 M$ per una configurazione di partenza (RIPORTATO, Arteris 2020); sotto 10 M$ fino a 50 M$ per 1 miliardo di porte secondo la fonte (STIMATO, §2) |
+| Gli emulatori costano milioni | **Vero** | 2-3 M$ all'anno di licenze software per ogni sistema Palladium (3-5 M$ in un altro punto, chiamati "software/maintenance"; la fonte non dice come le due cifre stanno insieme) (RIPORTATO, SemiAnalysis 2026); circa 1 M$ per una configurazione di partenza (RIPORTATO, Arteris 2020); sotto 10 M$ fino a 50 M$ per 1 miliardo di porte secondo la fonte (STIMATO, §2) |
 | Sono sempre occupati | **Vero a metà: condivisi, in coda e tenuti pieni apposta, e i lavori piccoli vengono spostati quando arriva un chip grande; "sempre" non è misurato** | chi li possiede li riempie di regressioni per ripagarli ("You have to keep the emulator busy", HPE 2020, RIPORTATO); AMD e SiFive (clienti, 2021, RIPORTATO): "When a 5 billion-gate design comes on, it scatters the smaller ones", "You will never have enough emulators"; Cadence vende il suo cloud per quando la capacità in casa non basta (DICHIARATO, 2019); nessuna fonte pubblica dà un tempo di attesa |
 | Per questo molti test vanno in simulazione nel cloud | **Vero a metà** | molti test vanno in simulazione, ma soprattutto **per scelta** (test di blocco, decine di migliaia di lavori in parallelo, banchi UVM non riscritti per l'emulatore); il picco che spinge verso il cloud è sulle licenze dei simulatori. Quando l'emulatore è pieno, i venditori vendono **emulatore in affitto** (§3) |
-| Le startup da 300-700 M$ hanno un emulatore solo | **Non deciso dalle fonti** | nel repo: Olix (round da 312 M$, DICHIARATO) negli annunci letti non nomina emulatori, solo un prototipo su FPGA; Fractile (720 M$ di serie C, appena sopra l'intervallo) nomina cocotb e Verilator, nessun emulatore (`../../aziende-ai/ANALISI.md` §1 e §4.6; un annuncio non prova cosa c'è in casa). L'unico esempio con il numero di emulatori è Etched (800 M$, fuori dall'intervallo): 16 unità ZeBu Server 5 "for complete Sohu chip emulation" e 40 sviluppatori software (DICHIARATO da Synopsys); la fonte non dice se le 16 unità lavorano insieme sul chip intero (come le legge `ANALISI.md`) o separate. Altre startup affittano emulazione nel cloud (NeuReality, SiMa.ai, Akeana) |
+| Le startup da 300-700 M$ hanno un emulatore solo | **Non deciso dalle fonti** | nel repo: Olix (round da 312 M$, DICHIARATO) negli annunci letti non nomina emulatori, solo un prototipo su FPGA; Fractile (720 M$ di serie C, appena sopra l'intervallo) nomina cocotb e Verilator, nessun emulatore (`../../aziende-ai/ANALISI.md` §1, §4.3 e §4.6; un annuncio non prova cosa c'è in casa). L'unico esempio con il numero di emulatori è Etched (800 M$, fuori dall'intervallo): 16 unità ZeBu Server 5 "for complete Sohu chip emulation" e 40 sviluppatori software (DICHIARATO da Synopsys); la fonte non dice se le 16 unità lavorano insieme sul chip intero (come le legge `ANALISI.md`) o separate. Altre startup affittano emulazione nel cloud (NeuReality, SiMa.ai, Akeana) |
 
 **Da CEO, quello che penso:**
 
@@ -50,7 +50,7 @@ conclusione "quindi il prodotto è molto vendibile" non segue da sola.
    spesso si vada nel cloud nessuna fonte lo misura). E chi ha l'emulatore lo tiene pieno apposta per ripagarlo (HPE, Arteris), e quando arriva un chip grande i
    lavori piccoli (fra cui, STIMATO, quelli della nostra taglia) vengono spostati ("You need to displace the smaller jobs to make way",
    Alex Starr di AMD; "You will never have enough emulators", Nasr Ullah di SiFive; RIPORTATO, panel DVCon Europe 2021,
-   §3.1). La stessa fonte dice che i lavori piccoli aspettano il loro turno sull'emulatore ("Smaller jobs may be on a batch
+   §3.1). La stessa fonte dice che i lavori piccoli possono aspettare il loro turno sull'emulatore ("Smaller jobs may be on a batch
    schedule to get on the system when they can"): quanto aspettano non è misurato, e che vadano in simulazione nessuna
    fonte lo dice (§3.2). Quell'attesa è la porta del punto 3. Questo allarga il nostro cliente oltre "chi non
    compra emulatori" (gruppi B e C1 di `../MERCATO.md`), come già diceva il Piano B UVM.
@@ -75,7 +75,7 @@ conclusione "quindi il prodotto è molto vendibile" non segue da sola.
      non portato sull'emulatore, che resta sulla CPU e lo frena (§4): quanto, non è misurato.
 3. **Dove la tesi di Mirco apre davvero una porta: il tempo e il banco non riscritto.** Un test lungo di sottosistema che oggi
    aspetta il suo turno sull'emulatore, o la sua compilazione, o un banco UVM da riscrivere per l'acceleratore, e
-   intanto gira per ore nel simulatore (che i lavori piccoli aspettino in coda è RIPORTATO da AMD, §3.1; che intanto
+   intanto gira per ore nel simulatore (che i lavori piccoli possano aspettare in coda è RIPORTATO da AMD, §3.1; che intanto
    girino nel simulatore è STIMATO). Lì vendiamo "lo hai adesso, con lo stesso banco". È il "posto in mezzo" già
    scritto come ipotesi in `../MERCATO.md` §7 punto 4 e `../../aziende-ai/ANALISI.md` §1 punto 3.
 4. **Soluzione concreta (niente lavoro nuovo, è tutto nel piano):** "è vendibile?" si chiude con le misure che il piano
@@ -97,7 +97,7 @@ conclusione "quindi il prodotto è molto vendibile" non segue da sola.
 
 | Cosa | Numero | Etichetta e fonte |
 |---|---|---|
-| Software e manutenzione per sistema all'anno | "Every Palladium system pulls $2-3M in annual software licensing"; in un altro punto "$3-5M annual software/maintenance fees per system" (la seconda cifra comprende la manutenzione; in questo documento "solo software" vuol dire software e manutenzione, senza hardware) | RIPORTATO, [SemiAnalysis, EDA Market Primer, 21/05/2026](https://newsletter.semianalysis.com/p/eda-market-primer); la stessa fonte usa "$50M of Palladium systems" solo come esempio ("Once a customer installs…"), non come un cliente vero |
+| Software e manutenzione per sistema all'anno | "Every Palladium system pulls $2-3M in annual software licensing"; in un altro punto "$3-5M annual software/maintenance fees per system" (la fonte non dice come le due cifre stanno insieme; la seconda si chiama "software/maintenance"; in questo documento "solo software" vuol dire software e manutenzione, senza hardware) | RIPORTATO, [SemiAnalysis, EDA Market Primer, 21/05/2026](https://newsletter.semianalysis.com/p/eda-market-primer); la stessa fonte usa "$50M of Palladium systems" solo come esempio ("Once a customer installs…"), non come un cliente vero |
 | Spesa del mercato | "Hardware-assisted verification spending in Q4 2018 was larger than RTL simulation, according to Siemens EDA"; simulazione RTL "a bit less than $140 million per quarter"; emulazione e prototipi "growing at a 14% to 15% CAGR" | RIPORTATO, [Semiconductor Engineering, 27/05/2021](https://semiengineering.com/pushing-the-limits-of-hardware-assisted-verification) |
 | Configurazione di partenza | "about a million dollars for an average starting configuration" | RIPORTATO, Khaled Labib (Arteris IP), [Semiconductor Engineering, 29/10/2020](https://semiengineering.com/is-hardware-assisted-verification-avoidable) |
 | Mercato degli emulatori | "Hardware emulation alone is a $1.5B+ market"; Palladium 55-60%, ZeBu 35-40% | RIPORTATO, SemiAnalysis, EDA Market Primer (Lotus dice circa 2 miliardi, `PREZZI.md` §2.3) |

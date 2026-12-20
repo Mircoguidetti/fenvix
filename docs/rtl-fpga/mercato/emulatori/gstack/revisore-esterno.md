@@ -111,3 +111,11 @@ Correzioni:
   rimando al punto 3 (l'attesa è RIPORTATA, il passaggio in simulazione è STIMATO).
 - BASSI: "cioè della nostra taglia" ora STIMATO; Fractile "appena sopra l'intervallo"; "rilette dal giro 1" → "dai giri
   1-6"; SemiAnalysis 3-5 M$ comprende la manutenzione (non "si contraddice"); Metrics "SystemVerilog e VHDL".
+
+## Giro 7 (20/12/2026, revisore nuovo, solo sulle correzioni del giro 6)
+
+Esito: **PULITO** (0 CRITICO, 0 ALTO, 0 MEDIO, 3 BASSO). Skill gstack (`13-…`, `14-…`): **PULITO**, 1 BASSO. Frasi
+di Tech Design Forums, SemiAnalysis, Siemens/Altair e Fractile rilette (uguali).
+Correzioni dei bassi: storia delle riletture precisa (giri 4 e 5 hanno trovato due citazioni sbagliate, corrette);
+SemiAnalysis 2-3 e 3-5 M$: la fonte non dice come stanno insieme; "aspettano" → "possono aspettare" (la fonte dice
+"may be"); Fractile in `ANALISI.md` §4.3.
