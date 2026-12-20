@@ -92,4 +92,19 @@ Piano: gstack `plan-eng-review` (0 CRITICO, 0 ALTO, 1 MEDIO, 4 BASSI) + revisore
   - Aggiunte le impronte a 40.000 cicli (trovate uguali da tutti e due i revisori).
 - Sui chip veri i file generati dopo le correzioni sono identici byte per byte a quelli misurati (4 e 16 tile).
 
-**Giro 2:** DA_FARE
+**Giro 2** (revisori nuovi, codice a 597c8749):
+- gstack `review` completa con `--all-specialists`: **pulito**, 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO. 94 chip casuali su
+  94 uguali all'interprete (da 1 a 23 tile, pezzi da 1 a 1.000 nodi, valori fino a 200 bit); un mutante senza le porte
+  prima del fronte viene scoperto; a 23 tile un tile diverso viene rifiutato; fronte spezzato a ogni scrittura: uguale.
+- revisore esterno nuovo: **pulito**, 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSI. Uguali all'interprete a 30 e 64 tile; tile
+  diversi rifiutati a 30 e 64 tile (con il codice di prima del giro 1 erano accettati); chip veri rigenerati identici.
+- I 2 BASSI, scritti come limiti con il motivo (nessuno dà risultati sbagliati, tutti e due falliscono in modo visibile,
+  nessuno dei due c'è nei chip veri):
+  - un nodo di fuori che legge la memoria di un tile diverso dal tile 0: il generatore accetta, ma g++ si ferma
+    ("M<n> was not declared"). Nei chip Rocket/Gemmini `archi()` non trova letture di memoria fra parti diverse.
+  - un'`--espressione` senza il gruppo del numero del tile dà `IndexError: no such group`: l'espressione deve avere
+    il gruppo `(_\d+)?` come quella di serie.
+- Segreti nel diff 2ffb5874..HEAD: nessuno (tutti e due i giri).
+
+Giri: 2. Giro 1: 1 ALTO, 1 MEDIO (lo stesso difetto), 6 BASSI. Giro 2: 0 CRITICO, 0 ALTO, 0 MEDIO, 3 BASSI. Esito
+dell'ultimo giro: pulito.
