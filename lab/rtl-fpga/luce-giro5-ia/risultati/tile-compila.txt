@@ -1,0 +1,10 @@
+# tile/genera_tile.py: info.json, tempi (tempo.py) e size. MISURATO 19/12/2026.
+== 4g16
+{"tile":4,"nodi_per_tile":108279,"nodi_fuori":28061,"turni_tile":{"1":108241,"3":38},"turni_fuori":{"0":13447,"2":14614},"giri_punto_fisso":2,"porte":32,"parole_porte":34,"NT":517470,"NT_tile":121738,"R":50244,"pezzi":{"fuori":8,"tile":29}}
+g++ lotti tile B=8: 25 s reali, 97 s di CPU, 244080 KB massimi, uscita 0
+3566166	   1344	     16	3567526	 366fa6	/tmp/g5/4g16-tile/lotti_b8
+== 16g16
+{"tile":16,"nodi_per_tile":108279,"nodi_fuori":77624,"turni_tile":{"1":108241,"3":38},"turni_fuori":{"0":28748,"2":48876},"giri_punto_fisso":2,"porte":32,"parole_porte":34,"NT":2032613,"NT_tile":121738,"R":198444,"pezzi":{"fuori":21,"tile":29}}
+g++ lotti tile B=8: 32 s reali, 120 s di CPU, 328116 KB massimi, uscita 0
+4716012	   1344	     16	4717372	 47fb3c	/tmp/g5/16g16-tile/lotti_b8
+genera_tile 16 tile: 25 s reali, 25 s di CPU, 1849676 KB massimi, uscita 0

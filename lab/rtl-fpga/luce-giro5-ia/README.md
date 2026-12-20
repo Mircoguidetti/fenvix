@@ -21,3 +21,7 @@ del giro 4 (`luce-giro4/lotti_grandi/`).
   (B = 8 e B = 4);
   `banda/banda.c` (banda di un core); `analisi/parole_toccate.py` e `analisi/larghezze.py` (stato toccato a ogni ciclo), `analisi/operandi_misti.py`
   (operandi di larghezza diversa); quota nei tile uguali con `../n4-memoria/quota_ripetuta.py` (`risultati/quota-tile-16g16.txt`).
+- **Codice dei tile scritto una volta** (`docs/rtl-fpga/luce-giro5-ia/PIANO-tile-condiviso.md`, `RISULTATO-tile-condiviso.md`):
+  FNX-IR con `../gemmini/converti_gemmini.py ... --mappa-istanze X.ist.json`, poi
+  `python3 -I tile/genera_tile.py X.fnx X.ist.json CARTELLA` e `bash ../luce-giro4/lotti_grandi/fai.sh 8 4` nella
+  cartella; `tile/tile_comuni.py` controlla che i tile siano uguali; misure con `misura_tile.sh`.

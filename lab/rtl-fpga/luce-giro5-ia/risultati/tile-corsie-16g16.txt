@@ -1,0 +1,5 @@
+# 16 tile, lotti con il codice dei tile condiviso (16g16-tile), Verilator vl3: 4 corse alternate, taskset -c 2; 2000 cicli per tutti; lotti B=8 con 8 e con 16 corsie. MISURATO 19/12/2026.
+corsa 1 verilator 508 lotti_8corsie 1176 rapporto_8 2.315 lotti_16corsie 517 rapporto_16 1.018
+corsa 2 verilator 456 lotti_8corsie 630 rapporto_8 1.382 lotti_16corsie 580 rapporto_16 1.272
+corsa 3 verilator 473 lotti_8corsie 599 rapporto_8 1.266 lotti_16corsie 535 rapporto_16 1.131
+corsa 4 verilator 365 lotti_8corsie 652 rapporto_8 1.786 lotti_16corsie 615 rapporto_16 1.685

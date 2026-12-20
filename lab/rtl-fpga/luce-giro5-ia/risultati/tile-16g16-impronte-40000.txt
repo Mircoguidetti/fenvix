@@ -1,0 +1,35 @@
+# 16g16: impronte dei registri di tutte le 16 corsie dopo 40.000 cicli, lotti vecchi (/tmp/g5/16g16/lotti40k.log) contro lotti con il codice dei tile condiviso (/tmp/g5/n16_40000.txt). MISURATO 19/12/2026. Esito del diff: 16 corsie su 16 UGUALI
+## lotti vecchi
+corsia 0 reset 8 impronta-registri 33fe4f9ad4ee173f
+corsia 1 reset 9 impronta-registri 45e3bf8b025e38ca
+corsia 2 reset 10 impronta-registri c0bc90131b092311
+corsia 3 reset 11 impronta-registri 0403d52004bc5d7c
+corsia 4 reset 8 impronta-registri 33fe4f9ad4ee173f
+corsia 5 reset 9 impronta-registri 45e3bf8b025e38ca
+corsia 6 reset 10 impronta-registri c0bc90131b092311
+corsia 7 reset 11 impronta-registri 0403d52004bc5d7c
+corsia 8 reset 8 impronta-registri 33fe4f9ad4ee173f
+corsia 9 reset 9 impronta-registri 45e3bf8b025e38ca
+corsia 10 reset 10 impronta-registri c0bc90131b092311
+corsia 11 reset 11 impronta-registri 0403d52004bc5d7c
+corsia 12 reset 8 impronta-registri 33fe4f9ad4ee173f
+corsia 13 reset 9 impronta-registri 45e3bf8b025e38ca
+corsia 14 reset 10 impronta-registri c0bc90131b092311
+corsia 15 reset 11 impronta-registri 0403d52004bc5d7c
+## lotti nuovi
+corsia 0 reset 8 impronta-registri 33fe4f9ad4ee173f
+corsia 1 reset 9 impronta-registri 45e3bf8b025e38ca
+corsia 2 reset 10 impronta-registri c0bc90131b092311
+corsia 3 reset 11 impronta-registri 0403d52004bc5d7c
+corsia 4 reset 8 impronta-registri 33fe4f9ad4ee173f
+corsia 5 reset 9 impronta-registri 45e3bf8b025e38ca
+corsia 6 reset 10 impronta-registri c0bc90131b092311
+corsia 7 reset 11 impronta-registri 0403d52004bc5d7c
+corsia 8 reset 8 impronta-registri 33fe4f9ad4ee173f
+corsia 9 reset 9 impronta-registri 45e3bf8b025e38ca
+corsia 10 reset 10 impronta-registri c0bc90131b092311
+corsia 11 reset 11 impronta-registri 0403d52004bc5d7c
+corsia 12 reset 8 impronta-registri 33fe4f9ad4ee173f
+corsia 13 reset 9 impronta-registri 45e3bf8b025e38ca
+corsia 14 reset 10 impronta-registri c0bc90131b092311
+corsia 15 reset 11 impronta-registri 0403d52004bc5d7c
