@@ -111,19 +111,19 @@ CASI = {
                                        ["clk=4096", "clk2=4098"], "troppo grande"),
     # revisione gstack del codice, giro 8: registro con reset asincrono, senza valore iniziale, che tiene se stesso
     # (circt-verilog lo sostituisce con la costante di reset, Verilator dà X prima del primo reset)
-    "registro senza valore iniziale che tiene se stesso, reset asincrono, due clock": (
+    # giro 10 (decisione di Mirco del 20/12): il convertitore dà 0 ai registri semplici senza valore iniziale, e queste
+    # forme, fermate dai giri 8 e 9, sono accettate (uguali a Verilator: prova-divisore/controesempi/misura_giro10.sh)
+    "registro senza valore iniziale che tiene se stesso, reset asincrono, due clock, accettato con 0": (
         "reg [3:0] r; reg [7:0] z = 8'd0; always @(negedge clk2 or negedge rst_n) if (!rst_n) r <= 4'd13; "
-        "else r <= r; always @(posedge clk) z <= x ^ {4'b0, r}; assign y = z;", ["clk=2", "clk2=6@1"],
-        "senza valore iniziale tolto"),
+        "else r <= r; always @(posedge clk) z <= x ^ {4'b0, r}; assign y = z;", ["clk=2", "clk2=6@1"], None),
     "lo stesso registro con valore iniziale, accettato": (
         "reg [3:0] r = 4'd7; reg [7:0] z = 8'd0; always @(negedge clk2 or negedge rst_n) if (!rst_n) r <= 4'd13; "
         "else r <= r; always @(posedge clk) z <= x ^ {4'b0, r}; assign y = z;", ["clk=2", "clk2=6@1"], None),
     # prova a caso dopo il giro 8: lo stesso anche senza reset (`if (c) r <= costante`): circt-verilog lo toglie se
     # può valere solo una costante o tenere se stesso; sbagliato solo se la costante non è 0
-    "registro senza valore iniziale che vale 4 o tiene se stesso, senza reset, due clock": (
+    "registro senza valore iniziale che vale 4 o tiene se stesso, senza reset, due clock, accettato con 0": (
         "reg [3:0] r; reg [7:0] z = 8'd0; always @(posedge clk2) if (x[0]) r <= 4'd4; "
-        "always @(posedge clk) z <= x ^ {4'b0, r}; assign y = z;", ["clk=2", "clk2=6@1"],
-        "senza valore iniziale tolto"),
+        "always @(posedge clk) z <= x ^ {4'b0, r}; assign y = z;", ["clk=2", "clk2=6@1"], None),
     "registro senza valore iniziale che vale 0 o tiene se stesso, accettato": (
         "reg [3:0] r, m; reg [7:0] z = 8'd0; always @(posedge clk2 or posedge rst) if (rst) begin r <= 4'd0; "
         "m <= 4'd1; end else begin if (x[0]) r <= 4'd0; m <= x[3:0]; end "
@@ -133,16 +133,46 @@ CASI = {
         "typedef struct packed { logic [3:0] p; logic [3:0] q; } s_t; s_t r; reg [7:0] z = 8'd0; "
         "always @(posedge clk2) if (x[0]) r <= 8'h5a; always @(posedge clk) z <= x ^ r; assign y = z;",
         ["clk=2", "clk2=6@1"], "senza valore iniziale tolto"),
-    "variabile di stato scritta solo con = che vale 4 o tiene se stessa": (
+    "variabile di stato scritta solo con = che vale 4 o tiene se stessa, accettata con 0": (
         "reg [3:0] t; reg [7:0] z = 8'd0; always @(posedge clk) begin if (x[0]) t = 4'd4; z <= x ^ {4'b0, t}; end "
-        "assign y = z;", ["clk=2"], "senza valore iniziale tolto"),
+        "assign y = z;", ["clk=2"], None),
     "memoria senza valore iniziale scritta solo con costanti": (
         "reg [3:0] m [0:1]; always @(posedge clk) if (a) begin m[0] <= 4'd5; m[1] <= 4'd6; end "
-        "assign y = {m[1], m[0]};", ["clk=2"], "array senza valore iniziale scritto solo con costanti"),
+        "assign y = {m[1], m[0]};", ["clk=2"], "non tiene come memoria"),
     "enum senza valore iniziale con reset al valore 0, accettato": (
         "typedef enum logic [1:0] {A = 2'd0, B = 2'd2} e_t; e_t s; reg [7:0] z = 8'd0, w = 8'd0; "
         "always @(posedge clk2 or posedge rst) if (rst) s <= A; else s <= s; always @(posedge clk2) w <= x; "
         "always @(posedge clk) z <= w ^ {6'b0, s}; assign y = z;", ["clk=2", "clk2=6@1"], None),
+    # giro 9 (gstack/43, gstack/44): forme nuove; giro 10: le prime due accettate con 0, le memorie e l'interface
+    # fermate dal controllo di classe
+    "variabile di stato scritta da una funzione void con argomento output, accettata con 0": (
+        "reg [3:0] r = 4'd0; reg [3:0] t; function automatic void setv(output logic [3:0] o, input logic [3:0] v); "
+        "o = v; endfunction always @(posedge clk) begin r <= t; if (a) setv(t, 4'd4); end assign y = {4'b0, r};",
+        ["clk=2"], None),
+    "registro scritto da always_ff senza valore iniziale, accettato con 0": (
+        "logic [3:0] r1, r2; reg [7:0] z = 8'd0; always_ff @(posedge clk) begin if (x[0]) r1 <= 4'd4; "
+        "r2 <= x[3:0]; end always @(posedge clk) z <= x ^ {r2, r1}; assign y = z;", ["clk=2"], None),
+    "memoria con un elemento costante e uno con dati": (
+        "reg [3:0] m [0:1]; always @(posedge clk) if (a) begin m[0] <= 4'd5; m[1] <= x[3:0]; end "
+        "assign y = {m[1], m[0]};", ["clk=2"], "non tiene come memoria"),
+    "memoria che tiene se stessa scritta a mano": (
+        "reg [3:0] m [0:1]; always @(posedge clk) if (a) begin m[0] <= 4'd5; m[1] <= 4'd6; end else begin "
+        "m[0] <= m[0]; m[1] <= m[1]; end assign y = {m[1], m[0]};", ["clk=2"], "non tiene come memoria"),
+    "memoria scritta tutta insieme con costanti": (
+        "reg [3:0] m [0:1]; always @(posedge clk) if (a) m <= '{4'd5, 4'd6}; "
+        "assign y = {m[1], m[0]};", ["clk=2"], "non tiene come memoria"),
+    "memoria di un elemento scritta con dati, accettata": (
+        "reg [7:0] m [0:0]; always @(posedge clk) if (a) m[0] <= x; assign y = m[0];", ["clk=2"], None),
+    "memoria vera scritta con dati, accettata": (
+        "reg [7:0] m [0:15]; always @(posedge clk) if (a) m[x[3:0]] <= x; assign y = m[x[7:4]];", ["clk=2"], None),
+    # giro 10, prova a caso (seme 1, caso 875): memoria piccola con dati in un sotto-modulo con due parametri; prima
+    # si fermava per sbaglio (i registri per elemento si contavano solo nel primo hw.module)
+    "memoria piccola con dati in un sotto-modulo usato con due parametri, accettata": (
+        "wire [3:0] y0, y1; s #(.K(4'd6)) u0(.clk(clk), .x(x[3:0]), .a(a), .y(y0)); "
+        "s #(.K(4'd9)) u1(.clk(clk), .x(x[3:0]), .a(a), .y(y1)); assign y = {y1, y0};\nendmodule\n"
+        "module s #(parameter [3:0] K = 4'd0)(input clk, input [3:0] x, input a, output [3:0] y); "
+        "reg [3:0] sm [0:1]; always @(posedge clk) if (a) begin sm[0] <= K ? x : 4'd5; sm[1] <= K ? x : 4'd6; end "
+        "assign y = sm[x[1]];", ["clk=2"], None),
 }
 
 # strada FIRRTL: clock scelto con un mux (seq.clock_mux)

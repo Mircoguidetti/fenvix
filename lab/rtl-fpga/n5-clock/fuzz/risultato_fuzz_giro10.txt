@@ -1,0 +1,129 @@
+Prova a caso N5 (fuzz_n5.py), 20/12/2026, grammatica del giro 10 (giro 9 + funzione void con output, interface, always_ff, 6 forme di memoria).
+Verilator così com'è; confronto ciclo per ciclo nei modi v2 e v0, 200 tick attivi per modo, seme del banco 1.
+Comando: python3 -I fuzz_n5.py 2000 SEME 4 DIR (FNX_CONVERTI=... per un altro converti.py).
+Esiti salvati in esiti/ (xz). Questo file lo scrive risultato_giro10.sh.
+
+== seme 1, convertitore di oggi (esiti/seme1_giro10.jsonl.xz)
+2000 casi: accettato_DIVERSO 0, accettato_uguale 158, fermato 1842, errore 0
+costrutto | accettato_uguale | fermato
+++/-- su una variabile di 2 o 4 bit | 11 | 213
+++/-- su una variabile di 1 bit | 0 | 162
++=, -=, ^= | 8 | 362
+x = x + 1 (con =) | 98 | 1475
+variabile temporanea t = ... letta dopo | 81 | 1258
+assegnamento usato come espressione | 0 | 249
+<= e poi = sulla stessa variabile | 0 | 284
+funzione che scrive kg (chiamata) | 0 | 225
+always @* | 77 | 898
+discesa (negedge clk) | 55 | 762
+reset attivo alto (posedge rst) | 53 | 1186
+reset attivo basso (negedge rst_n) | 30 | 1062
+due clock usati | 113 | 1559
+if dentro il blocco | 111 | 1478
+registro senza valore iniziale | 54 | 583
+registro che tiene se stesso (r <= r) | 41 | 436
+sotto-modulo con parametro | 49 | 344
+sotto-modulo usato due volte | 24 | 263
+registro del sotto-modulo senza valore iniziale | 39 | 416
+tipo packed (struct o array) | 0 | 646
+variabile di stato scritta solo con = | 46 | 548
+memoria scritta solo con costanti | 0 | 81
+memoria scritta con dati | 11 | 94
+memoria con un elemento costante e uno con dati | 0 | 88
+memoria che tiene se stessa a mano | 13 | 101
+memoria scritta tutta insieme | 0 | 96
+memoria di un elemento | 8 | 112
+memoria nel sotto-modulo (costante per K = 0) | 4 | 213
+variabile scritta da una funzione con argomento output | 63 | 567
+registro dentro una interface | 0 | 600
+always_ff | 25 | 431
+
+== seme 1, converti.py del commit 01063dc8 (giro 9, prima del cambio di metodo), stessi casi
+   (esiti/seme1_giro10_01063dc8.jsonl.xz)
+2000 casi: accettato_DIVERSO 90, accettato_uguale 98, fermato 1812, errore 0
+costrutto | accettato_DIVERSO | accettato_uguale | fermato
+++/-- su una variabile di 2 o 4 bit | 7 | 5 | 212
+++/-- su una variabile di 1 bit | 0 | 0 | 162
++=, -=, ^= | 4 | 3 | 363
+x = x + 1 (con =) | 55 | 62 | 1456
+variabile temporanea t = ... letta dopo | 54 | 48 | 1237
+assegnamento usato come espressione | 0 | 0 | 249
+<= e poi = sulla stessa variabile | 0 | 0 | 284
+funzione che scrive kg (chiamata) | 0 | 0 | 225
+always @* | 49 | 45 | 881
+discesa (negedge clk) | 24 | 35 | 758
+reset attivo alto (posedge rst) | 26 | 29 | 1184
+reset attivo basso (negedge rst_n) | 16 | 16 | 1060
+due clock usati | 71 | 62 | 1539
+if dentro il blocco | 71 | 67 | 1451
+registro senza valore iniziale | 23 | 28 | 586
+registro che tiene se stesso (r <= r) | 13 | 20 | 444
+sotto-modulo con parametro | 10 | 28 | 355
+sotto-modulo usato due volte | 16 | 13 | 258
+registro del sotto-modulo senza valore iniziale | 18 | 18 | 419
+tipo packed (struct o array) | 0 | 0 | 646
+variabile di stato scritta solo con = | 20 | 17 | 557
+memoria scritta solo con costanti | 0 | 0 | 81
+memoria scritta con dati | 6 | 8 | 91
+memoria con un elemento costante e uno con dati | 0 | 0 | 88
+memoria che tiene se stessa a mano | 2 | 9 | 103
+memoria scritta tutta insieme | 12 | 0 | 84
+memoria di un elemento | 8 | 2 | 110
+memoria nel sotto-modulo (costante per K = 0) | 9 | 3 | 205
+variabile scritta da una funzione con argomento output | 47 | 23 | 560
+registro dentro una interface | 58 | 2 | 540
+always_ff | 19 | 10 | 427
+-- confronta.py: A = 01063dc8, B = oggi
+casi accettati e DIVERSI in A: 90: [20, 28, 45, 61, 76, 82, 95, 99, 159, 178, 179, 188, 193, 212, 245, 259, 268, 277, 328, 363, 393, 411, 441, 454, 476, 488, 492, 508, 521, 538, 544, 616, 631, 633, 644, 703, 753, 859, 873, 883, 890, 898, 970, 972, 986, 1019, 1031, 1033, 1042, 1056, 1058, 1060, 1109, 1163, 1182, 1226, 1238, 1263, 1266, 1321, 1359, 1412, 1420, 1432, 1442, 1451, 1523, 1585, 1589, 1603, 1618, 1638, 1660, 1664, 1719, 1722, 1727, 1733, 1747, 1766, 1790, 1822, 1894, 1914, 1923, 1938, 1951, 1962, 1982, 1984]
+  in B: fermato (costrutto che circt-verilog 1.165 traduce in modo diverso da): 69
+  in B: accettato_uguale (): 21
+casi accettati e DIVERSI in B: 0: []
+
+== seme 2, convertitore di oggi (esiti/seme2_giro10.jsonl.xz)
+2000 casi: accettato_DIVERSO 0, accettato_uguale 157, fermato 1843, errore 0
+costrutto | accettato_uguale | fermato
+++/-- su una variabile di 2 o 4 bit | 10 | 196
+++/-- su una variabile di 1 bit | 0 | 163
++=, -=, ^= | 9 | 395
+x = x + 1 (con =) | 92 | 1479
+variabile temporanea t = ... letta dopo | 103 | 1228
+assegnamento usato come espressione | 0 | 253
+<= e poi = sulla stessa variabile | 0 | 300
+funzione che scrive kg (chiamata) | 0 | 237
+always @* | 71 | 931
+discesa (negedge clk) | 59 | 732
+reset attivo alto (posedge rst) | 45 | 1182
+reset attivo basso (negedge rst_n) | 29 | 1026
+due clock usati | 94 | 1572
+if dentro il blocco | 106 | 1450
+registro senza valore iniziale | 45 | 603
+registro che tiene se stesso (r <= r) | 32 | 432
+sotto-modulo con parametro | 42 | 394
+sotto-modulo usato due volte | 25 | 288
+registro del sotto-modulo senza valore iniziale | 35 | 451
+tipo packed (struct o array) | 0 | 597
+variabile di stato scritta solo con = | 44 | 551
+memoria scritta solo con costanti | 0 | 88
+memoria scritta con dati | 11 | 86
+memoria con un elemento costante e uno con dati | 0 | 112
+memoria che tiene se stessa a mano | 14 | 104
+memoria scritta tutta insieme | 0 | 99
+memoria di un elemento | 11 | 83
+memoria nel sotto-modulo (costante per K = 0) | 9 | 247
+variabile scritta da una funzione con argomento output | 45 | 582
+registro dentro una interface | 0 | 599
+always_ff | 23 | 398
+
+== totale convertitore di oggi (semi 1 e 2)
+4000 casi: accettato_DIVERSO 0, accettato_uguale 315, fermato 3685, errore 0
+
+== seme 1, convertitore del giro 10 prima della correzione dei sotto-moduli (esiti/seme1_giro10_prima_della_correzione.jsonl.xz)
+2000 casi: accettato_DIVERSO 0, accettato_uguale 154, fermato 1846, errore 0
+-- confronta.py: A = prima della correzione, B = oggi
+casi accettati e DIVERSI in A: 0: []
+casi accettati e DIVERSI in B: 0: []
+casi con esito cambiato: 4
+  caso 479: fermato -> accettato_uguale; prima: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria:
+  caso 781: fermato -> accettato_uguale; prima: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria:
+  caso 875: fermato -> accettato_uguale; prima: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria:
+  caso 1633: fermato -> accettato_uguale; prima: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria:

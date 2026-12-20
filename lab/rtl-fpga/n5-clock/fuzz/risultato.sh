@@ -3,6 +3,8 @@
 # seme 1 con il converti.py del commit 28663af3 (H1V, FNX_CONVERTI), seme 2 con il convertitore di oggi (H2) e seme 2
 # con il converti.py del commit 3abcbe62 (H2I, stop solo con reset asincrono).
 # Uso: bash risultato.sh H1 H1V H2 H2I   (cartelle con esiti.jsonl; vanno bene i file xz di esiti/ decompressi)
+# analisi.py rigenera il testo dei casi con fuzz_n5.py: per rifare questo file servono fuzz_n5.py e analisi.py del
+# commit 32209875 (git archive 32209875 lab/rtl-fpga/n5-clock/fuzz), non quelli di oggi (grammatica diversa).
 set -eu
 cd "$(dirname "$0")"
 H1=$1; H1V=$2; H2=$3; H2I=$4

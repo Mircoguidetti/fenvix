@@ -71,7 +71,10 @@ def main():
     ]
     # nomi mai confrontati in modo stretto (sempre X in Verilator): devono essere quelli dichiarati qui, con il motivo
     # (rapporto 16). pcpi_insn <= WITH_PCPI ? ... : 'bx (WITH_PCPI=0); trace_data <= 'bx (ENABLE_TRACE=0).
-    permessi = {"uscita pcpi_insn", "uscita trace_data"}
+    # N5 giro 10: il convertitore dà 0 ai registri semplici senza valore iniziale, e circt-verilog non toglie più i
+    # registri pcpi_insn, trace_data e current_pc (current_pc = 'bx alla riga 1974 di picorv32.v): sono sempre X in
+    # Verilator (MISURATO con questo programma).
+    permessi = {"uscita pcpi_insn", "uscita trace_data", "pcpi_insn", "trace_data", "current_pc"}
     righe.append(f"mai confrontati in modo stretto (sempre X in Verilator): {sorted(r['mai_stretti'])}; dichiarati: "
                  f"{sorted(permessi)}")
     if set(r["mai_stretti"]) - permessi:

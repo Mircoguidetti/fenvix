@@ -96,30 +96,38 @@ asincrono). Dal convertitore v0 (Q5, valgono anche per la v1 a più clock): `++`
 (circt-verilog 1.165 toglie la scrittura); un assegnamento usato come espressione in qualsiasi parte del design
 (`a ^ (k += 1)`, `k++` dentro un'espressione, anche in `always @*` e nelle funzioni); una funzione o task che scrive
 una variabile non sua (del modulo o con un nome gerarchico); una variabile scritta con `<=` e anche con `=` (o
-`++`, `+=`) nello stesso blocco con fronte (circt-verilog 1.165 perde il `<=`); dal giro 8 un registro senza
-valore iniziale (variabile del modulo, anche in un blocco generate, di tipo intero, enum o packed: struct e array
-packed), scritto in un blocco con fronte con `<=` o con `=` (variabile di stato), che circt-verilog sostituisce con
-una costante diversa da 0 (succede quando può valere solo una costante o tenere se stesso: `if (r) q <= 110; else
-q <= q;` con reset asincrono, `if (c) q <= 4;` senza reset, `if (c) t = 4;` con t letta al fronte dopo; il modello
-darebbe la costante anche prima della prima scrittura, dove Verilator dà X, 0 nella copia 0). Il controllo cerca il
-registro nel suo modulo, in ogni hw.module che ne viene (uno per insieme di parametri), con il nome che gli dà
-circt-verilog (prefisso del blocco generate, `f[0]` diventa `f_0.`), sul testo di circt-opt prima
-dell'appiattimento; per ogni registro sparito rifà la conversione con `initial NOME = type(NOME)'(1);` dopo la
-dichiarazione (con un valore iniziale circt-verilog tiene il registro) e legge i valori che il registro può prendere
-(foglie costanti dei `comb.mux` del suo `next` e del reset): si accetta solo se sono tutti 0; se il registro
-sparisce anche così (tiene solo se stesso, o è una temporanea scritta con `=`), rifà con `'(0)` e accetta se sparisce
-anche lì o resta con valori 0. Nei blocchi generate un registro che sparisce anche con la sonda si ferma. Per un
-tipo packed (struct, array packed) la sonda non risponde (con `initial` su un tipo packed circt-verilog fa un
-`llhd.sig`, MISURATO), quindi un registro packed senza valore iniziale che circt-verilog toglie si ferma sempre, anche
-quando la costante è 0 (fermata di troppo: si scrive come vettore di bit, come dice il messaggio). Si ferma
-anche un array unpacked (memoria) senza valore iniziale scritto in un blocco con fronte solo con costanti
-(circt-verilog lo toglie; la sonda con un valore iniziale per un array non si può fare, MISURATO). Con un valore
-iniziale nella dichiarazione il registro resta e si accetta. Storia: limite non fermato fino al giro 8 (revisore
-esterno del codice, giro 5); fermato dal giro 8 (prova a caso della revisione gstack, con reset asincrono; prova a
-caso dopo il giro 8, senza reset); la rilettura del giro 8 ha trovato il controllo ingannato da nomi uguali in altri
-moduli e cieco su tipi packed, variabili di stato con `=` e memorie, corretto prima del giro 9. Limite: una memoria
-che circt-verilog toglie anche se scritta con dati che diventano costanti solo sotto una condizione non è
-controllata.
+`++`, `+=`) nello stesso blocco con fronte (circt-verilog 1.165 perde il `<=`). Stato senza valore iniziale (dal
+giro 8; metodo cambiato al giro 10, decisione di Mirco del 20/12): circt-verilog toglie un registro senza valore
+iniziale che può valere solo una costante o tenere se stesso (`if (c) q <= 4;`, `if (r) q <= 110; else q <= q;` con
+reset asincrono, `if (c) t = 4;` con t letta al fronte dopo, `if (c) setv(t, 4)`) e mette la costante anche prima della
+prima scrittura, dove Verilator dà X (0 nella copia 0). Per questo il convertitore scrive il valore 0, come la copia 0
+di Verilator, in ogni variabile del modulo (anche in un blocco generate, anche porte) di tipo intero o enum senza
+valore iniziale scritta solo in blocchi con fronte (ogni scrittura, anche come argomento `output` di una funzione o
+task): `initial NOME = 0;` dopo la dichiarazione, o ` = 0` nella dichiarazione se la scrive un `always_ff`, in copie
+dei file del design con le stesse righe e lo stesso nome; la dichiarazione si cerca nell'albero di Verilator letto
+dai file veri, e deve essere una sola e in uno dei file dati. Con un valore iniziale circt-verilog tiene il
+registro o lo sostituisce con il valore iniziale, 0 (MISURATO). Per i registri a cui il valore 0 non si dà (tipi
+packed, porte ed enum scritti da `always_ff`, variabili scritte anche fuori da un blocco con fronte, dichiarazione
+non trovata) resta il controllo del giro 9: il registro si cerca nel suo modulo, in ogni hw.module che ne viene (uno
+per insieme di parametri), con il nome che gli dà circt-verilog (prefisso del blocco generate, `f[0]` diventa
+`f_0.`); se manca, si rifà la conversione con `initial NOME = type(NOME)'(1);` (poi `'(0)`) e si accetta solo se i
+valori che il registro può prendere (foglie costanti dei `comb.mux` del suo `next` e del reset) sono tutti 0;
+altrimenti si ferma. Su un tipo packed la sonda non risponde (circt-verilog fa un `llhd.sig`, MISURATO): un registro
+packed senza valore iniziale che circt-verilog toglie si ferma sempre, anche quando la costante è 0 (fermata di
+troppo: si scrive come vettore di bit con un valore iniziale, come dice il messaggio). Memorie (array unpacked) senza
+valore iniziale scritte in un blocco con fronte: il valore iniziale non si può dare (circt-verilog lo perde,
+MISURATO), quindi si controlla che circt-verilog le tenga in ogni hw.module che viene dal loro modulo, come
+`seq.firmem` (contate: il nome si perde), come registro-array con il loro nome, o con un registro per elemento messo
+sul nome della memoria nel sorgente; altrimenti si fermano, qualunque sia la forma (elementi costanti, tenuta
+scritta a mano, scrittura di tutta la memoria, parametri). Si ferma anche ogni variabile di una interface senza
+valore iniziale scritta in un blocco con fronte (circt-verilog la toglie come un registro e non tiene il valore
+iniziale di una variabile di interface, Q2d). Storia: limite non fermato fino al giro 8 (revisore esterno del codice,
+giro 5); fermato dal giro 8 (prova a caso); la rilettura del giro 8 e il giro 9 hanno trovato ogni volta forme nuove
+(nomi uguali in altri moduli, tipi packed, variabili di stato, memorie, interface, funzioni con argomento `output`):
+dal giro 10 si dà 0 invece di cercare le forme. Limiti: dentro una memoria che circt-verilog tiene non si controlla
+che un elemento non sia sostituito con una costante (nelle prove non succede, non è dimostrato); un nome dichiarato
+sulla stessa riga dopo un registro a cui si dà 0 si sposta di colonna nella copia, e per un registro in discesa o con
+reset attivo basso la conversione si ferma (D2/D6) anche se sarebbe giusta.
 
 ## 5. Banco e guscio a più clock (D9, D10; MISURATO in T10, `lab/rtl-fpga/n5-clock/guscio/`)
 

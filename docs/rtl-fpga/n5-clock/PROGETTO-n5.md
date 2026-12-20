@@ -379,3 +379,11 @@ corse per giro, RIPORTATO dai revisori).
   `=`; la sonda usa il valore iniziale 1 (e 0 se serve) con una conversione di tipo; si ferma anche la memoria senza
   valore iniziale scritta solo con costanti; la prova a caso ha sotto-moduli con nomi uguali, tipi packed, variabili
   di stato con `=` e memorie.
+- Giro 9 non pulito (2 alti per revisore, già presenti prima: interface, funzione con argomento `output`, memorie in
+  altre forme). Decisione di Mirco del 20/12 (card): "Cambio metodo e giro 10". Il convertitore scrive 0 in ogni
+  registro semplice senza valore iniziale (come la copia 0 di Verilator), in copie dei file con le stesse righe;
+  memorie senza valore iniziale che circt-verilog non tiene come memoria e registri di interface senza valore
+  iniziale si fermano. Effetto su PicoRV32: 8 registri in più che valgono sempre 0 (prima circt-verilog li toglieva),
+  uguale a Verilator per tutto il firmware. Lo stop di classe per le memorie è più stretto di "ferma tutte le memorie
+  senza valore iniziale" (che fermerebbe ogni memoria, anche quella di PicoRV32, perché il valore iniziale di un array
+  è già vietato da Q2d): si ferma la memoria che circt-verilog non tiene (deciso da Claude, da rivedere).

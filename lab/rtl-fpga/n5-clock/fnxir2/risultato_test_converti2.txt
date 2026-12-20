@@ -32,13 +32,21 @@ OK  k++ su un registro di 2 bit, accettato: accettato: domini ['clk'], areset 0,
 OK  65535 tick attivi, al limite: accettato: domini ['clk', 'clk2'], areset 0, 65535 tick attivi
 OK  65537 tick attivi, oltre il limite: 65537 tick attivi nel periodo comune: più di 65536
 OK  periodo comune oltre il limite: periodo comune 8392704 troppo grande
-OK  registro senza valore iniziale che tiene se stesso, reset asincrono, due clock: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: t.r (e,2:13,2:14)): circt-verilog lo sostituisce con una
+OK  registro senza valore iniziale che tiene se stesso, reset asincrono, due clock, accettato con 0: accettato: domini ['*', 'clk', 'clk2~'], areset 1, 3 tick attivi
 OK  lo stesso registro con valore iniziale, accettato: accettato: domini ['*', 'clk', 'clk2~'], areset 1, 3 tick attivi
-OK  registro senza valore iniziale che vale 4 o tiene se stesso, senza reset, due clock: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: t.r (e,2:13,2:14)): circt-verilog lo sostituisce con una
-OK  registro senza valore iniziale che vale 0 o tiene se stesso, accettato: accettato: domini ['clk', 'clk2'], areset 1, 4 tick attivi
+OK  registro senza valore iniziale che vale 4 o tiene se stesso, senza reset, due clock, accettato con 0: accettato: domini ['clk', 'clk2'], areset 0, 4 tick attivi
+OK  registro senza valore iniziale che vale 0 o tiene se stesso, accettato: accettato: domini ['clk', 'clk2'], areset 2, 4 tick attivi
 OK  struct packed senza valore iniziale che vale 5a o tiene se stessa: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: t.r (e,2:68,2:69)): circt-verilog lo sostituisce con una
-OK  variabile di stato scritta solo con = che vale 4 o tiene se stessa: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: t.t (e,2:13,2:14)): circt-verilog lo sostituisce con una
-OK  memoria senza valore iniziale scritta solo con costanti: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (array senza valore iniziale scritto solo con costanti: t.m (e,2:13,2:14)): circt-verilog lo sostituisce con le 
+OK  variabile di stato scritta solo con = che vale 4 o tiene se stessa, accettata con 0: accettato: domini ['clk'], areset 0, 1 tick attivi
+OK  memoria senza valore iniziale scritta solo con costanti: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: t.m (e,2:13,2:14)): circt-verilog la so
 OK  enum senza valore iniziale con reset al valore 0, accettato: accettato: domini ['clk', 'clk2'], areset 0, 4 tick attivi
+OK  variabile di stato scritta da una funzione void con argomento output, accettata con 0: accettato: domini ['clk'], areset 0, 1 tick attivi
+OK  registro scritto da always_ff senza valore iniziale, accettato con 0: accettato: domini ['clk'], areset 0, 1 tick attivi
+OK  memoria con un elemento costante e uno con dati: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: t.m (e,2:13,2:14)): circt-verilog la so
+OK  memoria che tiene se stessa scritta a mano: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: t.m (e,2:13,2:14)): circt-verilog la so
+OK  memoria scritta tutta insieme con costanti: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: t.m (e,2:13,2:14)): circt-verilog la so
+OK  memoria di un elemento scritta con dati, accettata: accettato: domini ['clk'], areset 0, 1 tick attivi
+OK  memoria vera scritta con dati, accettata: accettato: domini [], areset 0, 1 tick attivi
+OK  memoria piccola con dati in un sotto-modulo usato con due parametri, accettata: accettato: domini ['clk'], areset 0, 1 tick attivi
 OK  clock scelto con un mux (FIRRTL): registro alla riga 11: clock scelto con un mux (seq.clock_mux): non supportato (D5)
-risultati: 43 su 43 come atteso
+risultati: 51 su 51 come atteso

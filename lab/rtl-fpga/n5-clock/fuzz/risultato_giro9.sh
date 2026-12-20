@@ -5,6 +5,8 @@
 # della rilettura del giro 8) e seme 2 con il convertitore di oggi (H2). I risultati del giro 8 restano in
 # risultato_fuzz.txt (grammatica e generatore del commit 32209875).
 # Uso: bash risultato_giro9.sh H1 H1V H2   (cartelle con esiti.jsonl; vanno bene i file xz di esiti/ decompressi)
+# analisi.py rigenera il testo dei casi con fuzz_n5.py: per rifare questo file servono fuzz_n5.py e analisi.py del
+# commit 01063dc8 (git archive 01063dc8 lab/rtl-fpga/n5-clock/fuzz), non quelli di oggi (grammatica diversa).
 set -eu
 cd "$(dirname "$0")"
 H1=$1; H1V=$2; H2=$3
