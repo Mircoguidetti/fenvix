@@ -525,6 +525,19 @@ giorni-persona della stima non si confrontano con il tempo di Claude.
   (sezione 5); 5 casi nuovi in `test_converti2.py` (3 accettati, provati contro Verilator in `test_forme`); la prova
   a caso ha commenti e più dichiarazioni sulla stessa riga (sezione 9). Effetto su PicoRV32: `eoi` e `pcpi_insn`
   tornano alla sonda (sezione 4).
+- Giro 11 (20/12, commit 45a03b22): gstack `review` completo (`gstack/47-review-codice-giro11.md`): **non pulito**,
+  1 critico, 0 alti, 1 medio; revisore esterno nuovo (`gstack/48-revisore-esterno-codice-giro11.md`): **non
+  pulito**, 0 critici, 1 alto, 3 medi. Misure rifatte dai due: uguali (`misura_giro11.sh`, test 56/56, PicoRV32 sha,
+  621.533 cicli e 148 registri, 2×PicoRV32 seme 1, conteggi della prova a caso); prove a caso con semi nuovi (47,
+  4811; 1000 casi) e con la sonda forzata (4812, 400 casi): 0 differenze. Rilievo grave, lo stesso per i due e
+  rifatto da chi scrive (`c1_comm.v`: 0x4 contro 0x0 al tick attivo 0): Verilator conta un commento `/* */` come una
+  colonna sola, quindi con `/*reg [3:0] t;*/ reg [3:0] t;` la colonna data cade sul nome dentro il commento, il
+  controllo del nome passa e lo 0 finisce nel commento (c'era già con 67a7938c; 01063dc8 lo fermava). Medi: un
+  identificatore con escape che contiene `//` preso per un commento (nuovo in 45a03b22); copie che rendono il design
+  non valido per circt-verilog (`timeunit` dopo una porta ANSI, `$bits(struct packed{...;...})` in una porta,
+  stessa variabile scritta con `always_ff` in una variante e con `always` nell'altra: fermate sbagliate, da
+  67a7938c); D6 che legge la forma di un'altra variabile per la stessa colonna spostata da un commento (c'era già
+  con 01063dc8, forma molto artificiale). Lavoro fermato dopo il giro 11: decide Mirco.
 
 ## 9. Prova a caso (MISURATO, `lab/rtl-fpga/n5-clock/fuzz/`, chiesta da Mirco il 19/12 prima del giro 8)
 
