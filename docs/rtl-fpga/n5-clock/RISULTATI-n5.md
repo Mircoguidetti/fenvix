@@ -479,6 +479,20 @@ giorni-persona della stima non si confrontano con il tempo di Claude.
   forme nuove della prova a caso: sezioni 5 e 9.
   La prova a caso del giro 10 ha trovato una fermata di troppo del controllo delle memorie (sotto-modulo usato con due
   parametri), corretta prima del giro 10 (sezione 9).
+- Giro 10 (20/12, commit 67a7938c): gstack `review` completo (`gstack/45-review-codice-giro10.md`): **non pulito**,
+  1 critico, 1 alto, 0 medi, 1 basso; revisore esterno nuovo (`gstack/46-revisore-esterno-codice-giro10.md`): **non
+  pulito**, 0 critici, 1 alto, 0 medi, 1 basso. Misure di questo file rifatte dai due: uguali (controesempi, test
+  51/51, PicoRV32 621.533 cicli e sha, 2×PicoRV32, `risultato_fuzz_giro10.txt`); prove a caso con semi nuovi (46,
+  4517, 4519; 1000 casi in tutto): 0 differenze. Rilievi, tutti NUOVI (il convertitore di 01063dc8 fermava queste
+  forme) e tutti dovuti alle copie con gli zeri; rifatti da chi scrive (`t5.v`, `c6.v`, `t14.v`: differenza al tick
+  attivo 0): (1, critico per gstack, alto per l'esterno) `initial NOME = 0;` va dopo il primo `;` che segue il nome,
+  anche dentro un commento (`output reg [3:0] o0, // uscita; ...`: 0x4 contro 0x0) o in un ramo `ifdef` spento, e
+  la voce conta comunque come azzerata; (2, alto, gstack) il testo aggiunto sposta le colonne dei nomi dichiarati
+  dopo sulla stessa riga, e il controllo D2/D6 legge la forma di un'altra variabile: `reg [3:0] a; reg [3:0] b;
+  reg [3:0] c = 4'd0;` con `b` in `posedge` di un filo negato è accettato, 0x0 contro 0x5 (la frase "si ferma" del
+  limite qui sopra era sbagliata); bassi: la stessa causa ferma per sbaglio un registro in discesa dichiarato dopo un
+  registro azzerato sulla stessa riga (esterno), e i messaggi citano il file temporaneo invece di quello dell'utente
+  (gstack). Lavoro fermato dopo il giro 10: decide Mirco.
 
 ## 9. Prova a caso (MISURATO, `lab/rtl-fpga/n5-clock/fuzz/`, chiesta da Mirco il 19/12 prima del giro 8)
 
