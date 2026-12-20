@@ -94,7 +94,8 @@ più la revisione gstack ed esterna sul codice intero.
 | 16 tile: impronte di 16 corsie dopo 40.000 cicli contro quelle già nel repo (lotti vecchi, uguali all'interprete) | 16 su 16 uguali | `risultati/correttezza-16g16.txt` |
 | 16 tile: contro l'interprete, corsia 1, 40.011 cicli | 198.444 parole su 198.444 uguali (4.584 s, 11,2 GB) | idem |
 | chip finti, 10 cicli, ogni ciclo tutte le uscite e tutti i registri di 16 corsie: B = 8 con AVX-512, 1, 2, 3, 16, 23, 30, 64 tile, pezzi da 7 e 1.000 nodi, semi 0-9 (140 casi); pezzi da 1 nodo, 3 e 23 tile (10); B = 4, 2, 23, 64 tile (30); B = 8 generico, 2, 30, 64 tile (15) | **195 casi su 195 uguali** | `risultati/prove-chip-finti.txt` |
-| --larghe: chip finti con le forme larghe (`mul/div/mod` e confronti con segno fino a 127 bit, `shrs` fino a 200 bit; 202 nodi larghi di tutte e 10 le operazioni nei 18 chip dei semi 700-705, contati da `conta_larghe_finti.py`), 10 cicli, 16 corsie: B = 8 con AVX-512, 1, 3, 16 tile, pezzi da 7 e 1.000 nodi, semi 700-705 (36 casi); B = 4 e B = 8 generico, 3 e 16 tile, semi 700-702 (12) | **48 casi su 48 uguali** | `risultati/prove-larghe.txt` |
+| --larghe: chip finti con un nodo per ogni forma larga in ogni tile e fuori (`mul/div/mod` e confronti con segno a 65, 100, 127 bit; `shrs` a 65, 127, 128, 165, 200 bit) più quelle casuali, ogni nodo largo visibile; 10 cicli, 16 corsie: B = 8 con AVX-512, 1, 3, 16 tile, pezzi da 7 e 1.000 nodi, semi 700-705 (36 casi); B = 4 e B = 8 generico, 3 e 16 tile, semi 700-702 (12). Nei 18 chip a B = 8: 4.701 nodi larghi, 4.701 visti dalla prova (`conta_larghe_finti.py`) | **48 casi su 48 uguali** | `risultati/prove-larghe.txt` |
+| --larghe: 11 errori messi apposta nelle forme larghe (ognuna delle 9 operazioni fino a 127 bit scritta come un'altra; `shrs` fino a 127 e da 128 bit senza spostamento), semi 700-705, 3 tile | **tutti e 11 scoperti, in 6 semi su 6** | `risultati/mutanti-larghe.txt` |
 | 5 errori messi apposta nel generatore (valori troncati, nodo non salvato, niente R, porte non ricopiate prima del fronte, scritture dopo i registri) | tutti e 5 scoperti, in 8, 6, 6, 10 e 1 semi su 10 | `risultati/mutanti.txt` |
 
 I chip finti (`prova_strette.py`) hanno la forma dei chip veri: parte fuori prima e dopo i tile, porte, costante
@@ -104,9 +105,13 @@ di un altro registro, di un valore di fuori o di un registro di un tile, valori 
 sono provate in due modi: `mul`, `shrs`, `slt` e `sgt` larghe sono nei chip veri, che a 16 tile ne hanno 1.264 nodi,
 `mul` a 73 e 106 bit, `shrs` a 65, 78 e 165 bit, `slt`/`sgt` a 65 bit, e quindi passano dal confronto con l'interprete
 qui sopra; `div/mod` e `sle` nei chip veri non ci sono a nessuna larghezza e `sge` solo stretta (MISURATO,
-`conta_larghe.py` → `risultati/operazioni-larghe.txt`): queste forme larghe sono provate con `prova_strette.py --larghe`,
-che nei chip finti mette `mul/div/mod` e confronti con segno fino a 127 bit e `shrs` fino a 200 bit, vedi la riga
-"--larghe" della tabella e `risultati/prove-larghe.txt`);
+`conta_larghe.py` → `risultati/operazioni-larghe.txt`): tutte e 10 le forme larghe sono provate con
+`prova_strette.py --larghe`, che in ogni tile e nella parte fuori mette un nodo per ogni operazione a 65, 100 e 127 bit
+(`shrs` a 65, 127, 128, 165 e 200 bit, con quantità larga o stretta) e rende visibile ogni nodo largo (uscita se di
+fuori, registro del tile se di un tile): nei 18 chip dei semi 700-705 sono 4.701 nodi larghi e la prova li vede tutti
+(`conta_larghe_finti.py`); un errore messo apposta in ognuna delle 10 operazioni larghe viene scoperto
+(`mutanti_larghe.py`); vedi le righe "--larghe" della tabella, `risultati/prove-larghe.txt` e
+`risultati/mutanti-larghe.txt`);
 dopo il giro 1 di revisione anche nodi di fuori dopo l'ultimo turno dei tile (turno 4) letti dai tile come valore
 futuro (con la prova di prima l'errore "porte non ricopiate prima del fronte" non si vedeva: 0 semi su 10).
 I programmi dei revisori del tile condiviso (23, 30 e 64 tile) non sono nel repo: questi li sostituiscono.
@@ -220,7 +225,31 @@ non c'è) + revisore esterno nuovo (un'altra istanza di Claude, solo i file e la
   - BASSO (tutti e due): il testo diceva che le forme larghe di `div/mod` e `sle`/`sge` erano provate sui chip veri, ma
     i chip veri non ne hanno (0 `div/mod` e 0 `sle` a qualsiasi larghezza, `sge` solo stretta). Ora §3 separa le forme
     larghe presenti nei chip veri (`mul`, `shrs`, `slt`, `sgt`) da quelle provate con `prova_strette.py --larghe`:
-    48 casi su 48 uguali (`risultati/prove-larghe.txt`), con 202 nodi larghi di tutte e 10 le operazioni nei chip finti (senza `--larghe`: 0).
+    48 casi su 48 uguali, con 202 nodi larghi di tutte e 10 le operazioni nei chip finti (senza `--larghe`: 0).
+    Questa correzione non bastava: vedi il giro 4.
   - BASSO (esterno): il file dei conteggi non aveva il programma nel repo. Ora `conta_larghe.py` (chip veri,
     `risultati/operazioni-larghe.txt`, a 4 e 16 tile) e `conta_larghe_finti.py` (chip finti).
+- Aperti: nessuno.
+
+**Giro 4** (commit `2de3877b`, due revisori nuovi).
+- gstack `review`: **non pulito**, 0 CRITICO, 1 ALTO, 0 MEDIO, 0 BASSO.
+- Revisore esterno: **non pulito**, 0 CRITICO, 1 ALTO, 0 MEDIO, 1 BASSO.
+- Confermati da tutti e due: senza `--larghe` i chip finti sono identici a prima (80 e 200 chip confrontati); i conteggi
+  sui chip veri (`operazioni-larghe.txt`, sha256 dei chip uguali a `prepara-*.txt`); i 202 nodi larghi; le righe di
+  `prove-larghe.txt` rifatte uguali.
+- Corretti (con la prova):
+  - ALTO (tutti e due, stesso rilievo): con `--larghe` solo 12 dei 202 nodi larghi arrivavano a un valore confrontato
+    (uscite e registri); un errore messo apposta in `divu`, `divs`, `mods` o `sle` larghe passava la prova (18 casi su
+    18 uguali). Quindi "provate con `--larghe`" non era vero per quelle forme. Corretto: con `--larghe` ogni tile e la
+    parte fuori hanno un nodo per ogni forma larga, fatto con operandi che cambiano a ogni ciclo, e ogni nodo largo è
+    visibile (uscita se di fuori, registro del tile se di un tile). Ora 4.701 nodi larghi su 4.701 sono visti dalla
+    prova (`conta_larghe_finti.py`, che ora conta anche il cono di ciò che si confronta); 48 casi su 48 uguali;
+    `mutanti_larghe.py`: 11 errori nelle forme larghe, tutti scoperti in 6 semi su 6. Senza `--larghe` i chip finti
+    restano identici a prima (80 chip, semi 0-9 e 700-705, 1/2/3/16/23 tile: 0 diversi).
+  - BASSO (esterno): "fino a 127 bit" e "`shrs` fino a 200 bit" erano solo i limiti del generatore; le larghezze vere
+    erano 65-100 bit e nessuno `shrs` da 128 bit in su. Ora le forme sono messe apposta a 65, 100, 127 bit e `shrs` anche
+    a 128, 165, 200 bit (larghezze contate in `risultati/prove-larghe.txt`).
+- Osservazione non contata (gstack): nei chip finti di base solo circa il 25% dei nodi arriva a un valore confrontato;
+  le forme strette hanno comunque centinaia di nodi visti per operazione. `conta_larghe_finti.py` ripeteva a mano i
+  limiti: ora usa `attiva_larghe()` di `prova_strette.py`.
 - Aperti: nessuno.

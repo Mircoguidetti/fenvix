@@ -10,7 +10,9 @@ fatti di N tile uguali più una parte fuori, con la stessa forma dei chip Rocket
   registro di un tile;
 - larghezze da 1 a 200 bit (tutte e quattro le larghezze strette e i valori larghi), tutte le operazioni del giro 3 e 4;
   mul/div/mod, shrs e i confronti con segno con operandi fino a 64 bit; con --larghe anche le loro forme larghe del
-  giro 4 (mul/div/mod e confronti con segno fino a 127 bit, shrs fino a 200 bit e quantità larghe).
+  giro 4: in ogni tile e nella parte fuori un nodo per ogni operazione larga a 65, 100 e 127 bit (shrs a 65, 127, 128,
+  165 e 200 bit, con quantità larga o stretta), più quelle casuali, e ogni nodo largo reso visibile (uscita se di fuori,
+  registro del tile se di un tile), così un errore in una forma larga arriva ai valori confrontati (mutanti_larghe.py).
 Stimoli DIVERSI in ogni corsia, metà valori limite. Si confrontano a ogni ciclo tutte le uscite (dopo eval) e TUTTI i
 registri (dopo il fronte), corsia per corsia, con l'interprete (`fase1/fnxir/interprete.py`, usato da fuori).
 Uso: python3 -I prova_strette.py SEME_DA SEME_A [--tile N ...] [--pezzo P ...] [--cicli C] [--corsie NC] [--b B]
@@ -37,6 +39,44 @@ LARGHEZZE = [1, 2, 3, 7, 8, 9, 15, 16, 17, 31, 32, 33, 63, 64, 65, 70, 100, 128,
 # larghezza massima degli operandi di mul/div/mod e dei confronti con segno (giro 4: forme larghe fino a 127 bit) e di
 # shrs (giro 4: anche oltre 127 bit); con --larghe si provano le forme larghe
 LIMITE = {'aritmetica': 64, 'shrs': 64}
+# con --larghe: in ogni tile e nella parte fuori un nodo per ogni operazione larga e larghezza qui sotto, e ogni nodo
+# largo reso visibile (registro del tile o uscita), perché un suo errore arrivi ai valori confrontati
+LARGHE = {'attive': False}
+OPS_LARGHE = ('mul', 'divu', 'divs', 'modu', 'mods', 'shrs', 'slt', 'sle', 'sgt', 'sge')
+FORME_LARGHE = [(o, w) for o in OPS_LARGHE if o != 'shrs' for w in (65, 100, 127)] + \
+    [('shrs', w) for w in (65, 127, 128, 165, 200)]
+
+
+def attiva_larghe():
+    LIMITE.update(aritmetica=127, shrs=260)
+    LARGHE['attive'] = True
+
+
+def largo(f, i):
+    """il nodo i è una forma larga (risultato o operando oltre 64 bit) di mul/div/mod, shrs o confronto con segno"""
+    n, w, a, _ = f.nodi[i]
+    return n in OPS_LARGHE and max([w] + [f.larghezze[x] for x in a]) > 64
+
+
+def forme_larghe(f, R, vals):
+    """un nodo per ogni forma di FORME_LARGHE; operandi di larghezza w fatti con concat ed extract di valori che
+    cambiano (porte, ingressi, registri), scelti per posizione"""
+    W = f.larghezze
+    base = [v for v in vals if W[v] <= 64]
+
+    def operando(w):
+        parti = []
+        while sum(W[z] for z in parti) < w:
+            parti.append(base[R.randrange(len(base))])
+        x = f.op('concat', sum(W[z] for z in parti), parti) if len(parti) > 1 else parti[0]
+        return f.op('extract', w, [x], [0]) if W[x] > w else x
+    nuovi = []
+    for o, w in FORME_LARGHE:
+        a = operando(w)
+        b = operando(w) if o != 'shrs' or R.random() < 0.5 else operando(R.choice([3, 8, 64]))
+        nuovi += [n for n in (a, b) if n not in vals and n not in nuovi]
+        nuovi.append(f.op(o, 1 if o in ('slt', 'sle', 'sgt', 'sge') else w, [a, b]))
+    return nuovi
 OPS = ['const', 'and', 'or', 'xor', 'add', 'sub', 'mul', 'divu', 'divs', 'modu', 'mods', 'shl', 'shru', 'shrs',
        'eq', 'ne', 'ult', 'ule', 'ugt', 'uge', 'slt', 'sle', 'sgt', 'sge', 'mux', 'extract', 'concat', 'repl', 'memr']
 
@@ -129,6 +169,8 @@ def costruisci(seme, ntile, nfuori=40, ntilen=60):
         fuori.append(r)
     fmem = f.memoria('fm', R.choice([5, 16, 70]), 6, 'fm')
     nodi_f1 = nodi_casuali(f, R, fuori, nfuori, [fmem])        # turno 0 di fuori
+    if LARGHE['attive']:
+        nodi_f1 += forme_larghe(f, R, fuori)
     # tile, prima parte: struttura con un seme suo, uguale per tutti i tile (turno 1)
     seme_tile, seme_tile2 = R.getrandbits(32), R.getrandbits(32)
     T = []           # per tile: dict con percorso, porte, registri, memorie, nodi, vals
@@ -150,6 +192,8 @@ def costruisci(seme, ntile, nfuori=40, ntilen=60):
             mems.append(m)
         vals = list(porte) + list(regs)
         nodi = nodi_casuali(f, RT, vals, ntilen, mems)
+        if LARGHE['attive']:
+            nodi += forme_larghe(f, RT, list(porte) + list(regs))
         for x in nodi:
             ist['nodi'][str(x)] = percorso
         T.append(dict(percorso=percorso, porte=porte, regs=regs, mems=mems, nodi=nodi, vals=vals, rz=rz))
@@ -264,6 +308,16 @@ def costruisci(seme, ntile, nfuori=40, ntilen=60):
         f.scrivi(fmem, en, ind, dato)
     for v in R.sample(nodi_fuori, min(10, len(nodi_fuori))):
         f.uscita(f'o{v}', v)
+    if LARGHE['attive']:          # ogni nodo largo visibile: uscita se di fuori, registro dello stesso tile se di un tile
+        usciti = {v for _n, v in f.uscite}
+        for v in nodi_fuori:
+            if largo(f, v) and v not in usciti:
+                f.uscita(f'ol{v}', v)
+        for t, x in enumerate(T):
+            for j, v in enumerate([v for v in x['nodi'] if largo(f, v)]):
+                r = f.registro(f't{t}_l{j}', W[v], 0)
+                f.prossimo(r, v)
+                ist['registri'][f.regs[r]['nome']] = x['percorso']
     return f, ist
 
 
@@ -375,7 +429,7 @@ def main():
     a.add_argument('--larghe', action='store_true', help='anche le forme larghe di mul/div/mod, shrs e confronti con segno')
     x = a.parse_args()
     if x.larghe:
-        LIMITE.update(aritmetica=127, shrs=260)
+        attiva_larghe()
     male = 0
     for s in range(x.da, x.a):
         for t in x.tile:

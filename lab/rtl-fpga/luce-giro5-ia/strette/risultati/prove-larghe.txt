@@ -1,77 +1,81 @@
-# prova_strette.py --larghe (forme larghe di mul/div/mod, shrs, confronti con segno), MISURATO 20/12/2026
+# prova_strette.py --larghe dopo il giro 4 (ogni forma larga a 65/100/127 bit, shrs anche 128/165/200, ogni nodo largo visibile), MISURATO 20/12/2026
 == B = 8 AVX-512: python3 -I prova_strette.py 700 706 --tile 1 3 16 --pezzo 7 1000 --larghe
-seme 700 tile 1 pezzo 7: 4000 valori controllati, 0 diversi -> UGUALI (byte per corsia 407, registri con R 6)
-seme 700 tile 1 pezzo 1000: 4000 valori controllati, 0 diversi -> UGUALI (byte per corsia 212, registri con R 6)
-seme 700 tile 3 pezzo 7: 6880 valori controllati, 0 diversi -> UGUALI (byte per corsia 668, registri con R 8)
-seme 700 tile 3 pezzo 1000: 6880 valori controllati, 0 diversi -> UGUALI (byte per corsia 341, registri con R 8)
-seme 700 tile 16 pezzo 7: 25600 valori controllati, 0 diversi -> UGUALI (byte per corsia 2406, registri con R 20)
-seme 700 tile 16 pezzo 1000: 25600 valori controllati, 0 diversi -> UGUALI (byte per corsia 1468, registri con R 20)
-seme 701 tile 1 pezzo 7: 4000 valori controllati, 0 diversi -> UGUALI (byte per corsia 533, registri con R 3)
-seme 701 tile 1 pezzo 1000: 4000 valori controllati, 0 diversi -> UGUALI (byte per corsia 339, registri con R 3)
-seme 701 tile 3 pezzo 7: 6880 valori controllati, 0 diversi -> UGUALI (byte per corsia 973, registri con R 3)
-seme 701 tile 3 pezzo 1000: 6880 valori controllati, 0 diversi -> UGUALI (byte per corsia 726, registri con R 3)
-seme 701 tile 16 pezzo 7: 25600 valori controllati, 0 diversi -> UGUALI (byte per corsia 3706, registri con R 19)
-seme 701 tile 16 pezzo 1000: 25600 valori controllati, 0 diversi -> UGUALI (byte per corsia 2956, registri con R 19)
-seme 702 tile 1 pezzo 7: 4000 valori controllati, 0 diversi -> UGUALI (byte per corsia 630, registri con R 5)
-seme 702 tile 1 pezzo 1000: 4000 valori controllati, 0 diversi -> UGUALI (byte per corsia 310, registri con R 5)
-seme 702 tile 3 pezzo 7: 6880 valori controllati, 0 diversi -> UGUALI (byte per corsia 1123, registri con R 11)
-seme 702 tile 3 pezzo 1000: 6880 valori controllati, 0 diversi -> UGUALI (byte per corsia 562, registri con R 11)
-seme 702 tile 16 pezzo 7: 25600 valori controllati, 0 diversi -> UGUALI (byte per corsia 4429, registri con R 49)
-seme 702 tile 16 pezzo 1000: 25600 valori controllati, 0 diversi -> UGUALI (byte per corsia 2256, registri con R 49)
-seme 703 tile 1 pezzo 7: 4000 valori controllati, 0 diversi -> UGUALI (byte per corsia 416, registri con R 5)
-seme 703 tile 1 pezzo 1000: 4000 valori controllati, 0 diversi -> UGUALI (byte per corsia 271, registri con R 5)
-seme 703 tile 3 pezzo 7: 6880 valori controllati, 0 diversi -> UGUALI (byte per corsia 777, registri con R 11)
-seme 703 tile 3 pezzo 1000: 6880 valori controllati, 0 diversi -> UGUALI (byte per corsia 514, registri con R 11)
-seme 703 tile 16 pezzo 7: 25600 valori controllati, 0 diversi -> UGUALI (byte per corsia 3589, registri con R 50)
-seme 703 tile 16 pezzo 1000: 25600 valori controllati, 0 diversi -> UGUALI (byte per corsia 2637, registri con R 50)
-seme 704 tile 1 pezzo 7: 4000 valori controllati, 0 diversi -> UGUALI (byte per corsia 398, registri con R 3)
-seme 704 tile 1 pezzo 1000: 4000 valori controllati, 0 diversi -> UGUALI (byte per corsia 232, registri con R 3)
-seme 704 tile 3 pezzo 7: 6880 valori controllati, 0 diversi -> UGUALI (byte per corsia 653, registri con R 3)
-seme 704 tile 3 pezzo 1000: 6880 valori controllati, 0 diversi -> UGUALI (byte per corsia 417, registri con R 3)
-seme 704 tile 16 pezzo 7: 25600 valori controllati, 0 diversi -> UGUALI (byte per corsia 2892, registri con R 18)
-seme 704 tile 16 pezzo 1000: 25600 valori controllati, 0 diversi -> UGUALI (byte per corsia 1933, registri con R 18)
-seme 705 tile 1 pezzo 7: 4000 valori controllati, 0 diversi -> UGUALI (byte per corsia 712, registri con R 9)
-seme 705 tile 1 pezzo 1000: 4000 valori controllati, 0 diversi -> UGUALI (byte per corsia 409, registri con R 9)
-seme 705 tile 3 pezzo 7: 6880 valori controllati, 0 diversi -> UGUALI (byte per corsia 1109, registri con R 16)
-seme 705 tile 3 pezzo 1000: 6880 valori controllati, 0 diversi -> UGUALI (byte per corsia 666, registri con R 16)
-seme 705 tile 16 pezzo 7: 25600 valori controllati, 0 diversi -> UGUALI (byte per corsia 3850, registri con R 66)
-seme 705 tile 16 pezzo 1000: 25600 valori controllati, 0 diversi -> UGUALI (byte per corsia 2591, registri con R 66)
+seme 700 tile 1 pezzo 7: 15360 valori controllati, 0 diversi -> UGUALI (byte per corsia 4786, registri con R 6)
+seme 700 tile 1 pezzo 1000: 15360 valori controllati, 0 diversi -> UGUALI (byte per corsia 3659, registri con R 6)
+seme 700 tile 3 pezzo 7: 28480 valori controllati, 0 diversi -> UGUALI (byte per corsia 11593, registri con R 6)
+seme 700 tile 3 pezzo 1000: 28480 valori controllati, 0 diversi -> UGUALI (byte per corsia 9676, registri con R 6)
+seme 700 tile 16 pezzo 7: 118560 valori controllati, 0 diversi -> UGUALI (byte per corsia 55953, registri con R 19)
+seme 700 tile 16 pezzo 1000: 118560 valori controllati, 0 diversi -> UGUALI (byte per corsia 49929, registri con R 19)
+seme 701 tile 1 pezzo 7: 14880 valori controllati, 0 diversi -> UGUALI (byte per corsia 5147, registri con R 3)
+seme 701 tile 1 pezzo 1000: 14880 valori controllati, 0 diversi -> UGUALI (byte per corsia 4046, registri con R 3)
+seme 701 tile 3 pezzo 7: 28480 valori controllati, 0 diversi -> UGUALI (byte per corsia 12738, registri con R 6)
+seme 701 tile 3 pezzo 1000: 28480 valori controllati, 0 diversi -> UGUALI (byte per corsia 10844, registri con R 6)
+seme 701 tile 16 pezzo 7: 113600 valori controllati, 0 diversi -> UGUALI (byte per corsia 61979, registri con R 34)
+seme 701 tile 16 pezzo 1000: 113600 valori controllati, 0 diversi -> UGUALI (byte per corsia 55568, registri con R 34)
+seme 702 tile 1 pezzo 7: 15360 valori controllati, 0 diversi -> UGUALI (byte per corsia 5102, registri con R 5)
+seme 702 tile 1 pezzo 1000: 15360 valori controllati, 0 diversi -> UGUALI (byte per corsia 3909, registri con R 5)
+seme 702 tile 3 pezzo 7: 28480 valori controllati, 0 diversi -> UGUALI (byte per corsia 12338, registri con R 15)
+seme 702 tile 3 pezzo 1000: 28480 valori controllati, 0 diversi -> UGUALI (byte per corsia 10390, registri con R 15)
+seme 702 tile 16 pezzo 7: 113120 valori controllati, 0 diversi -> UGUALI (byte per corsia 59053, registri con R 82)
+seme 702 tile 16 pezzo 1000: 113120 valori controllati, 0 diversi -> UGUALI (byte per corsia 53183, registri con R 82)
+seme 703 tile 1 pezzo 7: 14400 valori controllati, 0 diversi -> UGUALI (byte per corsia 4948, registri con R 5)
+seme 703 tile 1 pezzo 1000: 14400 valori controllati, 0 diversi -> UGUALI (byte per corsia 3884, registri con R 5)
+seme 703 tile 3 pezzo 7: 28320 valori controllati, 0 diversi -> UGUALI (byte per corsia 11931, registri con R 10)
+seme 703 tile 3 pezzo 1000: 28320 valori controllati, 0 diversi -> UGUALI (byte per corsia 10353, registri con R 10)
+seme 703 tile 16 pezzo 7: 116480 valori controllati, 0 diversi -> UGUALI (byte per corsia 58084, registri con R 34)
+seme 703 tile 16 pezzo 1000: 116480 valori controllati, 0 diversi -> UGUALI (byte per corsia 53130, registri con R 34)
+seme 704 tile 1 pezzo 7: 15680 valori controllati, 0 diversi -> UGUALI (byte per corsia 4446, registri con R 5)
+seme 704 tile 1 pezzo 1000: 15680 valori controllati, 0 diversi -> UGUALI (byte per corsia 3387, registri con R 5)
+seme 704 tile 3 pezzo 7: 28800 valori controllati, 0 diversi -> UGUALI (byte per corsia 10372, registri con R 10)
+seme 704 tile 3 pezzo 1000: 28800 valori controllati, 0 diversi -> UGUALI (byte per corsia 8815, registri con R 10)
+seme 704 tile 16 pezzo 7: 114560 valori controllati, 0 diversi -> UGUALI (byte per corsia 49773, registri con R 34)
+seme 704 tile 16 pezzo 1000: 114560 valori controllati, 0 diversi -> UGUALI (byte per corsia 45205, registri con R 34)
+seme 705 tile 1 pezzo 7: 16800 valori controllati, 0 diversi -> UGUALI (byte per corsia 5411, registri con R 5)
+seme 705 tile 1 pezzo 1000: 16800 valori controllati, 0 diversi -> UGUALI (byte per corsia 3999, registri con R 5)
+seme 705 tile 3 pezzo 7: 30240 valori controllati, 0 diversi -> UGUALI (byte per corsia 12389, registri con R 1)
+seme 705 tile 3 pezzo 1000: 30240 valori controllati, 0 diversi -> UGUALI (byte per corsia 10364, registri con R 1)
+seme 705 tile 16 pezzo 7: 122240 valori controllati, 0 diversi -> UGUALI (byte per corsia 58700, registri con R 0)
+seme 705 tile 16 pezzo 1000: 122240 valori controllati, 0 diversi -> UGUALI (byte per corsia 53408, registri con R 0)
 ESITO TUTTI UGUALI
 == B = 4: python3 -I prova_strette.py 700 703 --tile 3 16 --pezzo 7 --b 4 --larghe
-seme 700 tile 3 pezzo 7: 6880 valori controllati, 0 diversi -> UGUALI (byte per corsia 668, registri con R 8)
-seme 700 tile 16 pezzo 7: 25600 valori controllati, 0 diversi -> UGUALI (byte per corsia 2406, registri con R 20)
-seme 701 tile 3 pezzo 7: 6880 valori controllati, 0 diversi -> UGUALI (byte per corsia 973, registri con R 3)
-seme 701 tile 16 pezzo 7: 25600 valori controllati, 0 diversi -> UGUALI (byte per corsia 3706, registri con R 19)
-seme 702 tile 3 pezzo 7: 6880 valori controllati, 0 diversi -> UGUALI (byte per corsia 1123, registri con R 11)
-seme 702 tile 16 pezzo 7: 25600 valori controllati, 0 diversi -> UGUALI (byte per corsia 4429, registri con R 49)
+seme 700 tile 3 pezzo 7: 28480 valori controllati, 0 diversi -> UGUALI (byte per corsia 11593, registri con R 6)
+seme 700 tile 16 pezzo 7: 118560 valori controllati, 0 diversi -> UGUALI (byte per corsia 55953, registri con R 19)
+seme 701 tile 3 pezzo 7: 28480 valori controllati, 0 diversi -> UGUALI (byte per corsia 12738, registri con R 6)
+seme 701 tile 16 pezzo 7: 113600 valori controllati, 0 diversi -> UGUALI (byte per corsia 61979, registri con R 34)
+seme 702 tile 3 pezzo 7: 28480 valori controllati, 0 diversi -> UGUALI (byte per corsia 12338, registri con R 15)
+seme 702 tile 16 pezzo 7: 113120 valori controllati, 0 diversi -> UGUALI (byte per corsia 59053, registri con R 82)
 ESITO TUTTI UGUALI
 == B = 8 generico: python3 -I prova_strette.py 700 703 --tile 3 16 --pezzo 7 --generico --larghe
-seme 700 tile 3 pezzo 7: 6880 valori controllati, 0 diversi -> UGUALI (byte per corsia 668, registri con R 8)
-seme 700 tile 16 pezzo 7: 25600 valori controllati, 0 diversi -> UGUALI (byte per corsia 2406, registri con R 20)
-seme 701 tile 3 pezzo 7: 6880 valori controllati, 0 diversi -> UGUALI (byte per corsia 973, registri con R 3)
-seme 701 tile 16 pezzo 7: 25600 valori controllati, 0 diversi -> UGUALI (byte per corsia 3706, registri con R 19)
-seme 702 tile 3 pezzo 7: 6880 valori controllati, 0 diversi -> UGUALI (byte per corsia 1123, registri con R 11)
-seme 702 tile 16 pezzo 7: 25600 valori controllati, 0 diversi -> UGUALI (byte per corsia 4429, registri con R 49)
+seme 700 tile 3 pezzo 7: 28480 valori controllati, 0 diversi -> UGUALI (byte per corsia 11593, registri con R 6)
+seme 700 tile 16 pezzo 7: 118560 valori controllati, 0 diversi -> UGUALI (byte per corsia 55953, registri con R 19)
+seme 701 tile 3 pezzo 7: 28480 valori controllati, 0 diversi -> UGUALI (byte per corsia 12738, registri con R 6)
+seme 701 tile 16 pezzo 7: 113600 valori controllati, 0 diversi -> UGUALI (byte per corsia 61979, registri con R 34)
+seme 702 tile 3 pezzo 7: 28480 valori controllati, 0 diversi -> UGUALI (byte per corsia 12338, registri con R 15)
+seme 702 tile 16 pezzo 7: 113120 valori controllati, 0 diversi -> UGUALI (byte per corsia 59053, registri con R 82)
 ESITO TUTTI UGUALI
-== nodi larghi nei chip finti: python3 -I conta_larghe_finti.py 700 706 1 3 16 --larghe
-seme 700 tile 1: nodi larghi {'mods': 1}
-seme 700 tile 3: nodi larghi {'mods': 3}
-seme 700 tile 16: nodi larghi {'mods': 16}
-seme 701 tile 1: nodi larghi {'divu': 1, 'mods': 1, 'mul': 1, 'shrs': 2}
-seme 701 tile 3: nodi larghi {'divs': 3, 'divu': 1, 'mods': 1, 'mul': 1, 'shrs': 2}
-seme 701 tile 16: nodi larghi {'shrs': 2, 'sle': 16, 'slt': 1}
-seme 702 tile 1: nodi larghi {'divs': 1, 'divu': 2, 'sgt': 1, 'sle': 1}
-seme 702 tile 3: nodi larghi {'divs': 1, 'divu': 1, 'sgt': 1}
-seme 702 tile 16: nodi larghi {'sgt': 2, 'shrs': 1}
-seme 703 tile 1: nodi larghi {'divu': 1, 'modu': 1}
-seme 703 tile 3: nodi larghi {'modu': 3}
-seme 703 tile 16: nodi larghi {'modu': 16}
-seme 704 tile 1: nodi larghi {'modu': 1, 'sle': 1}
-seme 704 tile 3: nodi larghi {'modu': 1, 'sle': 1}
-seme 704 tile 16: nodi larghi {'modu': 1, 'shrs': 1, 'sle': 1}
-seme 705 tile 1: nodi larghi {'divs': 2, 'divu': 2, 'mods': 1, 'modu': 1, 'mul': 1, 'sge': 2, 'sgt': 1, 'shrs': 1, 'slt': 1}
-seme 705 tile 3: nodi larghi {'divs': 3, 'mods': 3, 'modu': 1, 'mul': 3, 'sge': 1, 'sgt': 3, 'slt': 3}
-seme 705 tile 16: nodi larghi {'divs': 16, 'mods': 16, 'modu': 1, 'mul': 16, 'sge': 1, 'sgt': 16, 'slt': 16}
-totale per operazione: {'mul': 22, 'divu': 8, 'divs': 26, 'modu': 26, 'mods': 42, 'shrs': 9, 'slt': 21, 'sle': 20, 'sgt': 24, 'sge': 4}
+== nodi larghi e nodi visti dalla prova: python3 -I conta_larghe_finti.py 700 706 1 3 16 --larghe
+seme 700 tile 1: nodi larghi 74, visti dalla prova 74
+seme 700 tile 3: nodi larghi 141, visti dalla prova 141
+seme 700 tile 16: nodi larghi 581, visti dalla prova 581
+seme 701 tile 1: nodi larghi 71, visti dalla prova 71
+seme 701 tile 3: nodi larghi 138, visti dalla prova 138
+seme 701 tile 16: nodi larghi 553, visti dalla prova 553
+seme 702 tile 1: nodi larghi 73, visti dalla prova 73
+seme 702 tile 3: nodi larghi 137, visti dalla prova 137
+seme 702 tile 16: nodi larghi 548, visti dalla prova 548
+seme 703 tile 1: nodi larghi 67, visti dalla prova 67
+seme 703 tile 3: nodi larghi 135, visti dalla prova 135
+seme 703 tile 16: nodi larghi 569, visti dalla prova 569
+seme 704 tile 1: nodi larghi 77, visti dalla prova 77
+seme 704 tile 3: nodi larghi 141, visti dalla prova 141
+seme 704 tile 16: nodi larghi 557, visti dalla prova 557
+seme 705 tile 1: nodi larghi 82, visti dalla prova 82
+seme 705 tile 3: nodi larghi 149, visti dalla prova 149
+seme 705 tile 16: nodi larghi 608, visti dalla prova 608
+totale per operazione: {'mul': 425, 'divu': 440, 'divs': 443, 'modu': 452, 'mods': 468, 'shrs': 740, 'slt': 448, 'sle': 428, 'sgt': 429, 'sge': 428} in tutto 4701
+visti dalla prova:     {'mul': 425, 'divu': 440, 'divs': 443, 'modu': 452, 'mods': 468, 'shrs': 740, 'slt': 448, 'sle': 428, 'sgt': 429, 'sge': 428} in tutto 4701
+larghezze (operazione, larghezza massima) -> nodi: [(('divs', 65), 140), (('divs', 66), 20), (('divs', 70), 2), (('divs', 100), 141), (('divs', 127), 140), (('divu', 65), 143), (('divu', 70), 2), (('divu', 100), 148), (('divu', 127), 147), (('mods', 65), 140), (('mods', 66), 20), (('mods', 70), 1), (('mods', 100), 164), (('mods', 127), 143), (('modu', 65), 142), (('modu', 100), 168), (('modu', 127), 142), (('mul', 65), 140), (('mul', 70), 1), (('mul', 100), 140), (('mul', 127), 144), (('sge', 65), 144), (('sge', 100), 142), (('sge', 127), 142), (('sgt', 65), 140), (('sgt', 70), 3), (('sgt', 100), 141), (('sgt', 127), 145), (('shrs', 65), 151), (('shrs', 100), 29), (('shrs', 127), 146), (('shrs', 128), 138), (('shrs', 165), 138), (('shrs', 200), 138), (('sle', 65), 143), (('sle', 100), 139), (('sle', 127), 146), (('slt', 65), 142), (('slt', 100), 159), (('slt', 127), 147)]
 == senza --larghe: python3 -I conta_larghe_finti.py 700 706 1 3 16
-totale per operazione: {'mul': 0, 'divu': 0, 'divs': 0, 'modu': 0, 'mods': 0, 'shrs': 0, 'slt': 0, 'sle': 0, 'sgt': 0, 'sge': 0}
+totale per operazione: {'mul': 0, 'divu': 0, 'divs': 0, 'modu': 0, 'mods': 0, 'shrs': 0, 'slt': 0, 'sle': 0, 'sgt': 0, 'sge': 0} in tutto 0
+visti dalla prova:     {'mul': 0, 'divu': 0, 'divs': 0, 'modu': 0, 'mods': 0, 'shrs': 0, 'slt': 0, 'sle': 0, 'sgt': 0, 'sge': 0} in tutto 0
+larghezze (operazione, larghezza massima) -> nodi: []
