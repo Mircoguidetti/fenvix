@@ -98,7 +98,10 @@ più la revisione gstack ed esterna sul codice intero.
 
 I chip finti (`prova_strette.py`) hanno la forma dei chip veri: parte fuori prima e dopo i tile, porte, costante
 diversa per tile (come il numero dell'hart), secondo turno dei tile, memorie dei tile, registri che prendono il valore
-di un altro registro, di un valore di fuori o di un registro di un tile, valori da 1 a 200 bit, tutte le operazioni;
+di un altro registro, di un valore di fuori o di un registro di un tile, valori da 1 a 200 bit, tutte le operazioni
+(ma `mul/div/mod`, `shrs` e i confronti con segno solo con operandi fino a 64 bit: le loro forme larghe del giro 4 sono
+provate dal confronto con l'interprete sui chip veri, che a 16 tile ne hanno 1.264 nodi, `mul` a 73 e 106 bit, `shrs` a
+65, 78 e 165 bit, `slt`/`sgt` a 65 bit; MISURATO, `risultati/operazioni-larghe-16g16.txt`);
 dopo il giro 1 di revisione anche nodi di fuori dopo l'ultimo turno dei tile (turno 4) letti dai tile come valore
 futuro (con la prova di prima l'errore "porte non ricopiate prima del fronte" non si vedeva: 0 semi su 10).
 I programmi dei revisori del tile condiviso (23, 30 e 64 tile) non sono nel repo: questi li sostituiscono.
@@ -187,4 +190,20 @@ non c'è) + revisore esterno nuovo (un'altra istanza di Claude, solo i file e la
   - BASSI: 79,6 / 39,7 / 20,1 MB ora RIPORTATI (non MISURATI); dimensioni del codice delle varianti e `objdump` in
     `risultati/codice-varianti.txt`; il dump confrontato con l'interprete ora è scritto nei file di correttezza;
     scritto che le 16 corsie sono 4 test diversi ripetuti.
+- Aperti: nessuno.
+
+**Giro 2** (diff `2f35454f..9cba5689` nel contesto di tutto il lavoro, due revisori nuovi).
+- gstack `review`: **pulito**, 0 CRITICO, 0 ALTO, 0 MEDIO, 0 BASSO. 12 specialisti e audit dei casi limite fatti dal
+  revisore stesso. Ha rifatto i mutanti (stessi numeri, quello delle porte 10 su 10), controllato i turni dei chip finti
+  (fuori 0, 2, 4; tile 1, 3), provato il blocco sui file vecchi, 57 chip suoi (pezzi da 1 a 1.000 nodi, 2-16 tile,
+  B = 8, B = 4, generico, -O3): 0 diversi; lotti a 4 tile rigenerati identici; 22 righe di `prove-chip-finti.txt` rifatte
+  identiche; tutte le tabelle rifatte identiche.
+- Revisore esterno: **pulito**, 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO. 20 chip suoi con forme in più (operazioni larghe a
+  73 e 146 bit, catene di registri, memoria di fuori scritta dai tile): 0 diversi; 4 tile contro l'interprete sulle
+  corsie 2 e 3 dopo 600 cicli: uguali; le varianti senza AVX-512 danno le stesse impronte; stato "prima" ricontato da lui
+  (circa 80,5 MB).
+- Corretto: BASSO (esterno), "tutte le operazioni" nella prova: le forme larghe di `mul/div/mod`, `shrs` e dei confronti
+  con segno non sono nei chip finti. Ora scritto, con i nodi larghi del chip vero contati (`operazioni-larghe-16g16.txt`).
+- Osservazioni non contate (gstack): la catena forzata del turno 4 copia in pratica `reset`; il mutante "scritture dopo
+  i registri" si vede in 1 seme su 10 (già scritto); la mediana senza AVX-512 è 3,035 (scritta 3,04).
 - Aperti: nessuno.

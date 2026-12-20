@@ -8,7 +8,9 @@ fatti di N tile uguali più una parte fuori, con la stessa forma dei chip Rocket
   dopo il secondo turno dei tile (turno 4) letti dai tile come valore futuro o operando di scrittura;
 - nodi fuori dopo i tile che leggono valori dei tile (archi tile -> fuori), registri fuori con valore futuro preso da un
   registro di un tile;
-- larghezze da 1 a 200 bit (tutte e quattro le larghezze strette e i valori larghi), tutte le operazioni del giro 3 e 4.
+- larghezze da 1 a 200 bit (tutte e quattro le larghezze strette e i valori larghi), tutte le operazioni del giro 3 e 4;
+  mul/div/mod, shrs e i confronti con segno solo con operandi fino a 64 bit (le loro forme larghe del giro 4 sono
+  provate sui chip veri, che le usano: risultati/operazioni-larghe-16g16.txt).
 Stimoli DIVERSI in ogni corsia, metà valori limite. Si confrontano a ogni ciclo tutte le uscite (dopo eval) e TUTTI i
 registri (dopo il fronte), corsia per corsia, con l'interprete (`fase1/fnxir/interprete.py`, usato da fuori).
 Uso: python3 -I prova_strette.py SEME_DA SEME_A [--tile N ...] [--pezzo P ...] [--cicli C] [--corsie NC] [--b B]

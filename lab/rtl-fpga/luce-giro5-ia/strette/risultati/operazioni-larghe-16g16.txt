@@ -1,0 +1,2 @@
+# Operazioni larghe (risultato o operando oltre 64 bit) fra mul/div/mod/shrs e i confronti con segno nel FNX-IR a 16 tile (/tmp/g6/16g16/chip.fnx): (operazione, larghezza massima) -> numero di nodi. MISURATO 20/12/2026.
+[(('mul', 73), 16), (('mul', 106), 16), (('sgt', 65), 16), (('shrs', 65), 848), (('shrs', 78), 336), (('shrs', 165), 16), (('slt', 65), 16)]
