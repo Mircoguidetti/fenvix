@@ -15,7 +15,7 @@ CLASSE, SALVA = GS.classe, GS.Gen.salva
 
 
 def cambia(vecchio, nuovo):
-    assert vecchio in ORIG, vecchio
+    assert ORIG.count(vecchio) == 1, (ORIG.count(vecchio), vecchio)   # un solo punto cambiato per mutante
     exec(ORIG.replace(vecchio, nuovo), GS.__dict__)
 
 
@@ -26,7 +26,9 @@ MUTANTI = [
     ('nessuna copia R (registro che copia un registro)',
      lambda: cambia("con_r = {i for i, r in f.regs.items() if r['next'] in f.regs}", 'con_r = set()')),
     ('porte non ricopiate prima del fronte',
-     lambda: cambia("    corpo.append(f'        porte({PASSA_F});')\n", '')),
+     lambda: cambia("        corpo.append(f'        for (int tt = 0; tt < {nt_tile}; ++tt) tile_{j}({PASSA_T}, tt, base);')\n"
+                    "    corpo.append(f'        porte({PASSA_F});')\n",
+                    "        corpo.append(f'        for (int tt = 0; tt < {nt_tile}; ++tt) tile_{j}({PASSA_T}, tt, base);')\n")),
     ('scritture delle memorie dopo i registri',
      lambda: cambia("                + scrivi_fronte('fr_rbf', False, fc) + scrivi_fronte('fr_rbt', True, tc))\n    fr = []",
                     "                + scrivi_fronte('fr_rbf', False, fc) + scrivi_fronte('fr_rbt', True, tc))\n"

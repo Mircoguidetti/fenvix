@@ -1,0 +1,12 @@
+# 16g16: lotti a parole strette contro i lotti di oggi e contro l'interprete della fase 1. MISURATO 20/12/2026. Le 16 corsie sono 4 test diversi (reset di 8 + c % 4 cicli) ripetuti 4 volte.
+## impronte di tutte le 16 corsie dopo 40.000 cicli (strette/lotti_b8 40000 16 ... 1 dump-strette-40000.txt) contro la prima parte di ../../risultati/tile-16g16-impronte-40000.txt (lotti vecchi, uguali all'interprete)
+uguali 16 su 16
+tempo 169.142 s, cicli 40000 (piu' reset), corsie 16, B 8, cicli*corsie al secondo 3785
+## interprete, 40.000 cicli, sul dump della corsia 1 (dump-strette-40000.txt), prova_interprete.py del giro 4
+interprete pronto in 27 s
+40011 cicli in 4584 s
+parole di registro uguali 198444, diverse 0; primo diverso None
+ESITO UGUALI
+## memoria dell'interprete (tempo.py; la prima corsa fu fermata per memoria piena insieme ad altre prove, uscita -9)
+interprete: 27 s reali, 26 s di CPU, 9913972 KB massimi, uscita -9
+interprete: 4599 s reali, 3375 s di CPU, 11220476 KB massimi, uscita 0

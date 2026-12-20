@@ -1,5 +1,5 @@
 valori da 9 bit troncati a 1 byte: scoperto in 8 semi su 10
-un nodo del tile su 5 non salvato: scoperto in 7 semi su 10
-nessuna copia R (registro che copia un registro): scoperto in 3 semi su 10
-porte non ricopiate prima del fronte: scoperto in 9 semi su 10
+un nodo del tile su 5 non salvato: scoperto in 6 semi su 10
+nessuna copia R (registro che copia un registro): scoperto in 6 semi su 10
+porte non ricopiate prima del fronte: scoperto in 10 semi su 10
 scritture delle memorie dopo i registri: scoperto in 1 semi su 10

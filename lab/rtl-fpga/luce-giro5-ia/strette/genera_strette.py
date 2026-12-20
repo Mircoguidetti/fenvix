@@ -99,9 +99,13 @@ class Posti:
 
 def genera(f, d, cartella, pezzo):
     os.makedirs(cartella, exist_ok=True)
-    vecchi = [x for x in os.listdir(cartella) if x.endswith('.cpp') and x != 'banco.cpp']
-    if vecchi:   # fai.sh compila tutti i .cpp della cartella: file di una generazione vecchia darebbero un eseguibile sbagliato
-        raise SystemExit(f'la cartella {cartella} ha già {len(vecchi)} file .cpp generati: usarne una vuota')
+    # fai.sh compila tutti i .cpp della cartella, salta i .o già fatti in obj_B e collega tutti gli obj_B/*.o: file di
+    # una generazione vecchia (sorgenti, oggetti o eseguibili) darebbero un eseguibile misto senza errori
+    vecchi = [x for x in os.listdir(cartella) if (x.endswith('.cpp') and x != 'banco.cpp') or x.startswith('obj_')
+              or x.startswith('lotti_')]
+    if vecchi:
+        raise SystemExit(f'la cartella {cartella} ha già file di una generazione vecchia ({", ".join(sorted(vecchi)[:5])}...): '
+                         'usarne una vuota')
     nt_tile = d.nt
     t0 = d.tile[0]
     tk, tf, copie, giri = GT.turni(f, d)

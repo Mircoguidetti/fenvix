@@ -4,7 +4,8 @@ fatti di N tile uguali più una parte fuori, con la stessa forma dei chip Rocket
 - N copie uguali di un tile (stesse operazioni, larghezze, valori iniziali): registri (anche con valore futuro uguale a
   un altro registro, un valore di fuori o un ingresso), memorie del tile con letture e scritture, nodi che leggono
   porte e una costante di fuori diversa per ogni tile (come il numero dell'hart); una seconda parte del tile legge
-  nodi di fuori calcolati dopo la prima (secondo turno dei tile, come i 38 nodi per tile del chip vero);
+  nodi di fuori calcolati dopo la prima (secondo turno dei tile, come i 38 nodi per tile del chip vero); nodi di fuori
+  dopo il secondo turno dei tile (turno 4) letti dai tile come valore futuro o operando di scrittura;
 - nodi fuori dopo i tile che leggono valori dei tile (archi tile -> fuori), registri fuori con valore futuro preso da un
   registro di un tile;
 - larghezze da 1 a 200 bit (tutte e quattro le larghezze strette e i valori larghi), tutte le operazioni del giro 3 e 4.
@@ -136,6 +137,8 @@ def costruisci(seme, ntile, nfuori=40, ntilen=60):
             r = f.registro(f't{t}_r{j}', w, RT.getrandbits(w))
             ist['registri'][f.regs[r]['nome']] = percorso
             regs.append(r)
+        rz = f.registro(f't{t}_rz', 1, 0)                 # valore futuro: un nodo di fuori del turno 4 (sotto)
+        ist['registri'][f.regs[rz]['nome']] = percorso
         for j, (w, p) in enumerate([(RT.choice([3, 8, 33, 64, 100]), RT.choice([4, 8])) for _ in range(2)]):
             m = f.memoria(f't{t}_m{j}', w, p, f't{t}_m{j}')
             ist['memorie'][f.mems[m]['nome']] = percorso
@@ -144,7 +147,7 @@ def costruisci(seme, ntile, nfuori=40, ntilen=60):
         nodi = nodi_casuali(f, RT, vals, ntilen, mems)
         for x in nodi:
             ist['nodi'][str(x)] = percorso
-        T.append(dict(percorso=percorso, porte=porte, regs=regs, mems=mems, nodi=nodi, vals=vals))
+        T.append(dict(percorso=percorso, porte=porte, regs=regs, mems=mems, nodi=nodi, vals=vals, rz=rz))
     # fuori dopo i tile (turno 2): legge valori dei tile (registri e nodi del tile t, scelti per posizione)
     vista = list(fuori) + nodi_f1
     for t in range(ntile):
@@ -152,6 +155,11 @@ def costruisci(seme, ntile, nfuori=40, ntilen=60):
         if T[t]['nodi']:
             vista += [T[t]['nodi'][R.randrange(len(T[t]['nodi']))]]
     nodi_f2 = nodi_casuali(f, R, vista, nfuori, [fmem])
+    # catena forzata: nodo di fuori (turno 2) che legge un nodo del tile 0 -> nodo del tile (turno 3) che lo legge ->
+    # nodo di fuori (turno 4) che legge quello del tile 0 -> valore futuro del registro rz di ogni tile
+    ancora2 = f.op('extract', 1, [T[0]['nodi'][0]], [0]) if T[0]['nodi'] else None
+    if ancora2 is not None:
+        nodi_f2.append(ancora2)
     nodi_fuori = nodi_f1 + nodi_f2
     # tile, seconda parte (turno 3, come i 38 nodi per tile del chip vero): legge valori di fuori del turno 2
     for t in range(ntile):
@@ -160,15 +168,40 @@ def costruisci(seme, ntile, nfuori=40, ntilen=60):
         porte2 = [nodi_f2[RT.randrange(len(nodi_f2))] for _ in range(3)] if nodi_f2 else []
         x['porte'] += porte2
         x['vals'] += porte2
-        nodi2 = nodi_casuali(f, RT, x['vals'], max(3, ntilen // 6), x['mems'])
+        nodi2 = []
+        if ancora2 is not None:
+            nodi2.append(f.op('xor', 1, [ancora2, ancora2]))
+            x['porte'].append(ancora2)
+        nodi2 += nodi_casuali(f, RT, x['vals'], max(3, ntilen // 6), x['mems'])
         for y in nodi2:
             ist['nodi'][str(y)] = x['percorso']
         x['nodi'] += nodi2
+    # fuori dopo la seconda parte dei tile (turno 4): legge anche i nodi del secondo turno dei tile; i tile lo usano
+    # solo come valore futuro dei registri e come operando delle scritture (porte lette solo nel fronte: serve la
+    # copia delle porte alla fine di eval)
+    vista2 = vista + nodi_f2
+    for t in range(ntile):
+        n2 = T[t]['nodi'][-max(3, ntilen // 6):]
+        vista2 += [n2[R.randrange(len(n2))]] if n2 else []
+    nodi_f3 = nodi_casuali(f, R, vista2, max(5, nfuori // 2), [fmem])
+    ancora4 = None
+    if ancora2 is not None:
+        primo2 = T[0]['nodi'][len(T[0]['nodi']) - len(nodi2)]        # primo nodo della seconda parte del tile 0
+        ancora4 = f.op('xor', 1, [primo2, fuori[0]])
+        nodi_f3.append(ancora4)
+    nodi_fuori += nodi_f3
+    for t in range(ntile):
+        RT = random.Random(seme_tile2 + 2)
+        porte3 = [nodi_f3[RT.randrange(len(nodi_f3))] for _ in range(4)] if nodi_f3 else []
+        T[t]['porte'] = T[t]['porte'] + porte3
     # valori futuri e scritture dei tile: un nodo del tile, un altro registro del tile, o un valore di fuori (porta)
     for t in range(ntile):
         RT = random.Random(seme_tile2 + 1)
         x = T[t]
         regs, nodi, porte, mems, percorso = x['regs'], x['nodi'], x['porte'], x['mems'], x['percorso']
+        f.prossimo(x['rz'], ancora4 if ancora4 is not None else f.op('const', 1, [], [0]))
+        if ancora4 is None:
+            ist['nodi'][str(f.regs[x['rz']]['next'])] = percorso
         for r in regs:
             k = RT.random()
             cand = [v for v in nodi if W[v] == W[r]]

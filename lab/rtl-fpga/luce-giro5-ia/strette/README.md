@@ -6,7 +6,7 @@ interprete della fase 1, generatori del giro 3 e 4, `tile/genera_tile.py` e `til
 
 - `genera_strette.py CHIP.fnx CHIP.ist.json CARTELLA`: lotti con il codice dei tile scritto una volta e lo stato in
   parole strette (1, 2, 4, 8 byte per corsia, solo i posti usati). Poi `bash ../../luce-giro4/lotti_grandi/fai.sh 8 3`
-  nella cartella. La cartella deve essere senza file `.cpp` generati prima.
+  nella cartella. La cartella deve essere nuova: il generatore si ferma se trova `.cpp`, cartelle `obj_*` o eseguibili `lotti_*`.
 - `prepara.sh NOME CARTELLA [PROCESSI]`: per `4g16`, `8g16`, `16g16` fa FNX-IR con la mappa delle istanze (dai FIRRTL
   di `../generati/`), lotti di oggi (`tile`), lotti a parole strette (`strette`) e Verilator (`../vl_grande.sh`).
 - Correttezza: `prova_strette.py SEME_DA SEME_A [--tile ...] [--pezzo ...] [--b 4] [--generico]` (chip finti a N tile
@@ -16,4 +16,4 @@ interprete della fase 1, generatori del giro 3 e 4, `tile/genera_tile.py` e `til
 - Misure: `misura.sh CARTELLA CICLI CORSE CORE USCITA` (Verilator, lotti di oggi e strette, 8 e 16 corsie, mediane con
   `mediane.py`); secondo modo `../misura_esterna.sh`; `compila_variante.sh` e `misura_varianti.sh` (senza AVX-512);
   `stato_toccato.py` (MB di stato per ciclo dal codice generato); `tabelle.py` → `risultati/tabelle.txt`.
-- Memoria: l'interprete a 16 tile usa 9,4 GB (MISURATO): va fatto girare da solo sulla macchina da 15,7 GB.
+- Memoria: l'interprete a 16 tile usa fino a 11,2 GB (MISURATO, `risultati/correttezza-16g16.txt`): va fatto girare da solo sulla macchina da 15,7 GB.

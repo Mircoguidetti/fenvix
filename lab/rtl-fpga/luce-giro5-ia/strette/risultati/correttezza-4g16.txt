@@ -1,9 +1,9 @@
-# 4g16: lotti a parole strette contro i lotti di oggi (tile) e contro l'interprete della fase 1, corsia 1. MISURATO 20/12/2026.
+# 4g16: lotti a parole strette contro i lotti di oggi (tile) e contro l'interprete della fase 1, corsia 1. MISURATO 20/12/2026. Nota: il banco dà alla corsia c un reset di 8 + c % 4 cicli, quindi le 16 corsie sono 4 test diversi ripetuti 4 volte.
 ## impronte di tutte le 16 corsie dopo 2.000 cicli: diff tile/strette
 uguali 16 su 16
 ## dump della corsia 1 dopo 2.000 cicli: cmp
 uguali, 50244 parole
-## interprete, 14.000 cicli (prova_interprete.py del giro 4)
+## interprete, 14.000 cicli (prova_interprete.py del giro 4) sul dump della corsia 1 dei lotti a parole strette dopo 14.000 cicli (strette/lotti_b8 14000 16 strette/modello.mappa 1 dump-strette-14000.txt)
 interprete pronto in 7 s
 14011 cicli in 288 s
 parole di registro uguali 50244, diverse 0; primo diverso None
