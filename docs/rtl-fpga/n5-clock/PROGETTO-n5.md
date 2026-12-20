@@ -387,3 +387,8 @@ corse per giro, RIPORTATO dai revisori).
   uguale a Verilator per tutto il firmware. Lo stop di classe per le memorie è più stretto di "ferma tutte le memorie
   senza valore iniziale" (che fermerebbe ogni memoria, anche quella di PicoRV32, perché il valore iniziale di un array
   è già vietato da Q2d): si ferma la memoria che circt-verilog non tiene (deciso da Claude, da rivedere).
+- Giro 10 non pulito (1 critico e 2 alti, nuovi, dalle copie: `;` dentro un commento, colonne spostate sulla stessa
+  riga). Decisione di Mirco del 20/12 (card): "Sì, correggo e giro 11". La fine della dichiarazione si cerca saltando
+  commenti e stringhe, con una direttiva in mezzo lo 0 non si scrive (resta la sonda), le posizioni del MLIR tornano
+  ai file veri. Effetto su PicoRV32: `eoi` e `pcpi_insn` (porte prima di un `ifdef` nell'intestazione) tornano alla
+  sonda e circt-verilog li sostituisce con 0, come prima del giro 10: 6 registri in più invece di 8.

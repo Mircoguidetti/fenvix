@@ -24,4 +24,8 @@ variabile di stato scritta da una funzione void con argomento output, accettata 
 registro scritto da always_ff senza valore iniziale, accettato con 0: clock {'clk': (2, 0)}, 0 fermate su 32 corse
 memoria di un elemento scritta con dati, accettata: clock {'clk': (2, 0)}, 0 fermate su 32 corse
 memoria vera scritta con dati, accettata: clock {'clk': (2, 0)}, 0 fermate su 32 corse
-totale: 576 corse da 400 tick attivi, 0 fermate
+memoria piccola con dati in un sotto-modulo usato con due parametri, accettata: clock {'clk': (2, 0)}, 0 fermate su 32 corse
+registro con commento che contiene un punto e virgola nella dichiarazione accettato con 0: clock {'clk': (2, 0)}, 0 fermate su 32 corse
+registro con commento a blocco che contiene un punto e virgola accettato con 0: clock {'clk': (2, 0)}, 0 fermate su 32 corse
+discesa dopo un registro azzerato sulla stessa riga, accettata: clock {'clk': (2, 0)}, 0 fermate su 32 corse
+totale: 704 corse da 400 tick attivi, 0 fermate

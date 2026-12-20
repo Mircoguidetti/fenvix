@@ -844,16 +844,21 @@ def mlir_da_verilog(file_v, top, definizioni=()):
             f"stato iniziale o stato locale che circt-verilog perderebbe: {'; '.join(trovati)}. Spostarlo su un "
             f"registro semplice nel corpo del modulo, o in un blocco initial (Q2, Q2e)")
     sorgente = _argomenti_circt_verilog(file_v, definizioni)
+    mappa = {}
     if senza_iniziale and senza_iniziale["azzerare"]:
         # giro 10: copie dei file del design con 0 nei registri semplici senza valore iniziale (stesse righe, stesso
-        # nome di file); le copie restano fino alla fine del processo, perché la conversione legge i nomi dalle
-        # posizioni nel file (_nome_da_loc)
-        copie, azzerati, mancati = copie_con_zeri(senza_iniziale["azzerare"], file_v, top, definizioni)
+        # nome di file); le posizioni del MLIR si riportano subito ai file veri (posizioni_vere), così D2/D6 e i nomi
+        # (_nome_da_loc) leggono i file veri
+        copie, azzerati, mancati, mappa = copie_con_zeri(senza_iniziale["azzerare"], file_v, top, definizioni)
         senza_iniziale["azzerati"] = azzerati
         senza_iniziale["candidati"] = senza_iniziale["candidati"] + mancati
         sorgente = _argomenti_circt_verilog(file_v, definizioni)[:-len(file_v)] + copie
-    hw, prima_di_deseq = _esegui([_strumento("circt-verilog"), "--ir-hw", "--mlir-print-debuginfo",
-                                  "--mlir-print-ir-before=llhd-deseq", f"--top={top}", *sorgente], con_stderr=True)
+    try:
+        hw, prima_di_deseq = _esegui([_strumento("circt-verilog"), "--ir-hw", "--mlir-print-debuginfo",
+                                      "--mlir-print-ir-before=llhd-deseq", f"--top={top}", *sorgente], con_stderr=True)
+    except ErroreConversione as e:
+        raise ErroreConversione(posizioni_vere(str(e), mappa)) from None
+    hw, prima_di_deseq = posizioni_vere(hw, mappa), posizioni_vere(prima_di_deseq, mappa)
     _ferma_se_cicli(prima_di_deseq)
     pulito, tolte = togli_coroutine_vuote(hw)
     # circt-opt ripassa llhd-deseq sui processi rimasti: stesso controllo dei cicli (Q2f)
@@ -1053,9 +1058,11 @@ def _inserisci_iniziali(testo, coppie):
       `always_ff`, che vieta ogni altro processo che scrive la variabile); il nome deve essere seguito da `,`, `;` o
       `)`;
     - "initial" (porte, enum, sonde): `initial NOME = v;` dopo il primo `;` che segue il nome (fine della dichiarazione,
-      o dell'intestazione del modulo per una porta ANSI).
+      o dell'intestazione del modulo per una porta ANSI), saltando commenti e stringhe (giro 10: un `;` dentro un
+      commento metteva l'initial nel commento); se prima del `;` c'è una direttiva o una macro (`` ` ``: per esempio
+      un ramo `ifdef` spento) la voce non si inserisce.
     Restituisce (testo nuovo, voci inserite, voci non inserite: dichiarazione non trovata alla posizione data da
-    Verilator, o forma non prevista)."""
+    Verilator, o forma non prevista, inserimenti: [(riga da 0, colonna da 0 in caratteri, testo)])."""
     righe = testo.split("\n")
     fatte, mancate, punti = [], [], []
     for c, valore in coppie:
@@ -1074,20 +1081,54 @@ def _inserisci_iniziali(testo, coppie):
             punti.append((r, cc, f" = {espr}"))
             fatte.append(c)
             continue
-        rr, cc = r, col + len(c["testo"])
-        while rr < len(righe) and ";" not in righe[rr][cc:]:
-            rr, cc = rr + 1, 0
-        if rr >= len(righe):
+        fine = _fine_istruzione(righe, r, col + len(c["testo"]))
+        if fine is None:
             mancate.append(c)
             continue
-        punti.append((rr, righe[rr].index(";", cc) + 1, f" initial {c['testo']} = {espr};"))
+        punti.append((fine[0], fine[1], f" initial {c['testo']} = {espr};"))
         fatte.append(c)
     messe = set()
     for rr, cc, frase in sorted(punti, key=lambda x: (x[0], x[1]), reverse=True):
         if (rr, cc, frase) not in messe:
             righe[rr] = righe[rr][:cc] + frase + righe[rr][cc:]
             messe.add((rr, cc, frase))
-    return "\n".join(righe), fatte, mancate
+    return "\n".join(righe), fatte, mancate, sorted(messe)
+
+
+def _fine_istruzione(righe, r, c):
+    """(riga, colonna subito dopo) del primo `;` dal punto (r, c) in poi fuori da commenti (`//`, `/* */`) e
+    stringhe; None se prima c'è un `` ` `` (direttiva del preprocessore o macro) o se il testo finisce."""
+    commento = False
+    while r < len(righe):
+        riga, i = righe[r], c
+        while i < len(riga):
+            if commento:
+                j = riga.find("*/", i)
+                if j < 0:
+                    break
+                commento, i = False, j + 2
+                continue
+            ch = riga[i]
+            if riga.startswith("//", i):
+                break
+            if riga.startswith("/*", i):
+                commento, i = True, i + 2
+                continue
+            if ch == '"':
+                j = i + 1
+                while j < len(riga) and riga[j] != '"':
+                    j += 2 if riga[j] == "\\" else 1
+                if j >= len(riga):
+                    return None
+                i = j + 1
+                continue
+            if ch == "`":
+                return None
+            if ch == ";":
+                return r, i + 1
+            i += 1
+        r, c = r + 1, 0
+    return None
 
 
 def _moduli_hw(testo_hw):
@@ -1184,7 +1225,7 @@ def registri_diversi_da_zero(sonda, moduli, top):
 
     def sonda_con(valore):
         import tempfile
-        nuovo, _fatte, _mancate = _inserisci_iniziali(
+        nuovo, _fatte, _mancate, _ins = _inserisci_iniziali(
             sonda["originale"], [(c, valore) for c, _d in da_sondare] + [(v, 0) for v in sonda["azzerati"]])
         testo = ("`begin_keywords \"" + sonda["lingua"] + "\"\n" if sonda["lingua"] else "") + nuovo
         try:
@@ -1197,7 +1238,7 @@ def registri_diversi_da_zero(sonda, moduli, top):
         except ErroreConversione:
             return None
 
-    _t, _fatte, mancate = _inserisci_iniziali(sonda["originale"], [(c, 1) for c, _d in da_sondare])
+    _t, _fatte, mancate, _ins = _inserisci_iniziali(sonda["originale"], [(c, 1) for c, _d in da_sondare])
     restano += mancate
     da_sondare = [(c, d) for c, d in da_sondare if c not in mancate]
     if da_sondare:
@@ -1256,11 +1297,12 @@ def _albero_dei_file(file_v, top, definizioni):
 def copie_con_zeri(voci, file_v, top, definizioni):
     """Giro 10: copie dei file del design con il valore iniziale 0 per ogni voce (registro semplice senza valore
     iniziale, stato_senza_iniziale), scritto con _inserisci_iniziali sulla riga della dichiarazione: le righe non
-    cambiano e il nome del file resta lo stesso (le posizioni del MLIR restano quelle del sorgente, per D2/D6 e per i
-    nomi). La dichiarazione si cerca nell'albero di Verilator letto dai file veri (_albero_dei_file), con lo stesso
+    cambiano e il nome del file resta lo stesso; le colonne dopo un inserimento sulla stessa riga cambiano, e
+    mlir_da_verilog le riporta al file vero con la mappa restituita (posizioni_vere). La dichiarazione si cerca nell'albero di Verilator letto dai file veri (_albero_dei_file), con lo stesso
     modulo e lo stesso nome (prefisso del blocco generate compreso), e deve essere una sola e stare in uno dei file
     dati (non in un file incluso: la copia non verrebbe letta). Le voci che non si trovano così restano al controllo
-    sul testo MLIR (registri_diversi_da_zero). Restituisce (file da dare a circt-verilog, voci messe, voci no)."""
+    sul testo MLIR (registri_diversi_da_zero). Restituisce (file da dare a circt-verilog, voci messe, voci no,
+    {copia: (file vero, {riga da 1: [(colonna da 0 in byte, lunghezza)]})} per posizioni_vere)."""
     import atexit
     import shutil
     import tempfile
@@ -1284,7 +1326,7 @@ def copie_con_zeri(voci, file_v, top, definizioni):
     if not _CARTELLE_ZERI:
         _CARTELLE_ZERI.append(tempfile.mkdtemp(prefix="fnx_zeri_"))
         atexit.register(shutil.rmtree, _CARTELLE_ZERI[0], True)
-    copie, messe = [], []
+    copie, messe, mappa = [], [], {}
     for k, x in enumerate(file_v):
         vero = os.path.realpath(os.path.abspath(x))
         if vero not in per_file:
@@ -1292,7 +1334,7 @@ def copie_con_zeri(voci, file_v, top, definizioni):
             continue
         with open(x, encoding="utf-8", errors="surrogateescape") as f:
             testo = f.read()
-        nuovo, fatte, no = _inserisci_iniziali(testo, [(v, 0) for v in per_file[vero]])
+        nuovo, fatte, no, inseriti = _inserisci_iniziali(testo, [(v, 0) for v in per_file[vero]])
         mancate += [v for v in voci if any(v["modulo"] == c["modulo"] and v["nome"] == c["nome"] for c in no)]
         messe += [v for v in voci if any(v["modulo"] == c["modulo"] and v["nome"] == c["nome"] for c in fatte)]
         cartella = tempfile.mkdtemp(prefix=f"{k}_", dir=_CARTELLE_ZERI[0])
@@ -1300,7 +1342,50 @@ def copie_con_zeri(voci, file_v, top, definizioni):
         with open(copia, "w", encoding="utf-8", errors="surrogateescape") as f:
             f.write(nuovo)
         copie.append(copia)
-    return copie, messe, mancate
+        # colonne in byte, come le conta CIRCT (_nome_da_loc)
+        righe = testo.split("\n")
+        spost = {}
+        for rr, cc, frase in inseriti:
+            spost.setdefault(rr + 1, []).append(
+                (len(righe[rr][:cc].encode("utf-8", errors="surrogateescape")), len(frase.encode("utf-8"))))
+        mappa[copia] = (os.path.abspath(x), {r: sorted(v) for r, v in spost.items()})
+    return copie, messe, mancate, mappa
+
+
+def _colonna_vera(colonna, inseriti):
+    """Colonna (da 1, in byte) nel file vero di un punto a `colonna` nella copia, con inseriti = [(colonna da 0 nel
+    file vero, lunghezza)] ordinati; un punto dentro un testo inserito va al punto dell'inserimento."""
+    i, spostamento = colonna - 1, 0
+    for cc, lung in inseriti:
+        if i >= cc + spostamento + lung:
+            spostamento += lung
+        elif i >= cc + spostamento:
+            return cc + 1
+        else:
+            break
+    return i - spostamento + 1
+
+
+def posizioni_vere(testo, mappa):
+    """Il testo (MLIR o messaggio) con le posizioni "copia":riga:colonna riportate al file vero (nome e colonna:
+    giro 10, il testo inserito spostava le colonne dei nomi dichiarati dopo sulla stessa riga, e D2/D6 leggeva la
+    forma di un'altra variabile) e ogni altra citazione del percorso della copia sostituita con quello vero."""
+    if not mappa:
+        return testo
+    # circt-verilog scrive il percorso relativo alla cartella di lavoro (MISURATO: "../../../tmp/..."): si
+    # riconoscono le due forme e si rimette il file vero nella stessa forma
+    forme = {}
+    for copia, (vero, spost) in mappa.items():
+        forme[copia] = (vero, spost)
+        forme[os.path.relpath(copia)] = (os.path.relpath(vero), spost)
+    nomi = "|".join(re.escape(c) for c in sorted(forme, key=len, reverse=True))
+
+    def una(m):
+        vero, spost = forme[m.group(1)]
+        r, c = int(m.group(2)), int(m.group(3))
+        return f'"{vero}":{r}:{_colonna_vera(c, spost.get(r, []))}'
+    testo = re.sub(rf'"({nomi})":(\d+):(\d+)', una, testo)
+    return re.sub(nomi, lambda m: forme[m.group(0)][0], testo)
 
 
 def _elementi_per_nome(pulito):

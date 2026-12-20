@@ -48,5 +48,10 @@ OK  memoria scritta tutta insieme con costanti: costrutto che circt-verilog 1.16
 OK  memoria di un elemento scritta con dati, accettata: accettato: domini ['clk'], areset 0, 1 tick attivi
 OK  memoria vera scritta con dati, accettata: accettato: domini [], areset 0, 1 tick attivi
 OK  memoria piccola con dati in un sotto-modulo usato con due parametri, accettata: accettato: domini ['clk'], areset 0, 1 tick attivi
+OK  registro con commento che contiene un punto e virgola nella dichiarazione accettato con 0: accettato: domini ['clk'], areset 0, 1 tick attivi
+OK  registro con commento a blocco che contiene un punto e virgola accettato con 0: accettato: domini ['clk'], areset 0, 1 tick attivi
+OK  ifdef dentro la dichiarazione: niente 0, resta la sonda: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: t.t (e,2:13,2:14)): circt-verilog lo sostituisce con una
+OK  reset da filo negato dopo un registro azzerato sulla stessa riga: registro b: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --public-flat-rw)
+OK  discesa dopo un registro azzerato sulla stessa riga, accettata: accettato: domini ['clk', 'clk~'], areset 0, 2 tick attivi
 OK  clock scelto con un mux (FIRRTL): registro alla riga 11: clock scelto con un mux (seq.clock_mux): non supportato (D5)
-risultati: 51 su 51 come atteso
+risultati: 56 su 56 come atteso

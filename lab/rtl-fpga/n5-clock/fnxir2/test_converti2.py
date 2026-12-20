@@ -173,6 +173,25 @@ CASI = {
         "module s #(parameter [3:0] K = 4'd0)(input clk, input [3:0] x, input a, output [3:0] y); "
         "reg [3:0] sm [0:1]; always @(posedge clk) if (a) begin sm[0] <= K ? x : 4'd5; sm[1] <= K ? x : 4'd6; end "
         "assign y = sm[x[1]];", ["clk=2"], None),
+    # giro 10 (gstack/45, gstack/46): copie con gli zeri; valori contro Verilator in
+    # prova-divisore/controesempi/risultato_giro11.txt
+    "registro con commento che contiene un punto e virgola nella dichiarazione accettato con 0": (
+        "reg [3:0] t, // stato; vedi sotto\n            p = 4'd0;\n  always @(posedge clk) begin if (a) t <= 4'd4; "
+        "p <= p + 4'd1; end assign y = {p, t};", ["clk=2"], None),
+    "registro con commento a blocco che contiene un punto e virgola accettato con 0": (
+        "reg [3:0] t /* stato; 4 bit */; always @(posedge clk) if (a) t <= 4'd4; assign y = {4'b0, t};",
+        ["clk=2"], None),
+    "ifdef dentro la dichiarazione: niente 0, resta la sonda": (
+        "reg [3:0] t,\n`ifdef LARGO\n            p;\n`else\n            p2;\n`endif\n"
+        "  always @(posedge clk or posedge rst) if (rst) t <= 4'd3; else t <= t; always @(posedge clk) p2 <= x[3:0]; "
+        "assign y = {p2, t};", ["clk=2"], "registro senza valore iniziale tolto"),
+    "reset da filo negato dopo un registro azzerato sulla stessa riga": (
+        "reg [3:0] q1; reg [3:0] b;   reg [3:0] c = 4'd0; wire rn = ~rst_n; always @(posedge clk) q1 <= x[3:0]; "
+        "always @(posedge clk or posedge rn) if (rn) b <= 4'd5; else b <= q1; assign y = {b, q1} ^ {4'b0, c};",
+        ["clk=2"], "D6"),
+    "discesa dopo un registro azzerato sulla stessa riga, accettata": (
+        "reg [3:0] q1; reg [3:0] b = 4'd0; always @(posedge clk) q1 <= x[3:0]; "
+        "always @(negedge clk) if (a) b <= b + 4'd1; assign y = {b, q1};", ["clk=2"], None),
 }
 
 # strada FIRRTL: clock scelto con un mux (seq.clock_mux)

@@ -44,6 +44,9 @@ COSTRUTTI = {
     "variabile scritta da una funzione con argomento output": r"setv\(fv, ",
     "registro dentro una interface": r"bus_if bi\(\);",
     "always_ff": r"always_ff @",
+    "commento con ; in una dichiarazione": r"/\* r\d+; registro \*/|// nota; fine|// r\d+; poi",
+    "più dichiarazioni sulla stessa riga": r";  reg \[",
+    "registro senza valore iniziale dichiarato dopo un altro sulla stessa riga": r";  reg \[\d+:0\] r\d+( /\*[^*]*\*/)?;",
 }
 
 

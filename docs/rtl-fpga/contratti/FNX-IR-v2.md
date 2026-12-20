@@ -105,10 +105,13 @@ di Verilator, in ogni variabile del modulo (anche in un blocco generate, anche p
 valore iniziale scritta solo in blocchi con fronte (ogni scrittura, anche come argomento `output` di una funzione o
 task): `initial NOME = 0;` dopo la dichiarazione, o ` = 0` nella dichiarazione se la scrive un `always_ff`, in copie
 dei file del design con le stesse righe e lo stesso nome; la dichiarazione si cerca nell'albero di Verilator letto
-dai file veri, e deve essere una sola e in uno dei file dati. Con un valore iniziale circt-verilog tiene il
+dai file veri, e deve essere una sola e in uno dei file dati. La fine della dichiarazione si cerca saltando commenti e
+stringhe; con una direttiva o una macro (`` ` ``) in mezzo lo 0 non si scrive (giro 11). Le posizioni del MLIR fatto
+dalle copie si riportano ai file veri (nome del file, e colonne spostate dallo 0 scritto sulla stessa riga), così
+D2/D6 e i nomi leggono il sorgente dell'utente (giro 11). Con un valore iniziale circt-verilog tiene il
 registro o lo sostituisce con il valore iniziale, 0 (MISURATO). Per i registri a cui il valore 0 non si dà (tipi
 packed, porte ed enum scritti da `always_ff`, variabili scritte anche fuori da un blocco con fronte, dichiarazione
-non trovata) resta il controllo del giro 9: il registro si cerca nel suo modulo, in ogni hw.module che ne viene (uno
+non trovata o con una direttiva fra il nome e la sua fine) resta il controllo del giro 9: il registro si cerca nel suo modulo, in ogni hw.module che ne viene (uno
 per insieme di parametri), con il nome che gli dà circt-verilog (prefisso del blocco generate, `f[0]` diventa
 `f_0.`); se manca, si rifà la conversione con `initial NOME = type(NOME)'(1);` (poi `'(0)`) e si accetta solo se i
 valori che il registro può prendere (foglie costanti dei `comb.mux` del suo `next` e del reset) sono tutti 0;
@@ -125,9 +128,10 @@ iniziale di una variabile di interface, Q2d). Storia: limite non fermato fino al
 giro 5); fermato dal giro 8 (prova a caso); la rilettura del giro 8 e il giro 9 hanno trovato ogni volta forme nuove
 (nomi uguali in altri moduli, tipi packed, variabili di stato, memorie, interface, funzioni con argomento `output`):
 dal giro 10 si dà 0 invece di cercare le forme. Limiti: dentro una memoria che circt-verilog tiene non si controlla
-che un elemento non sia sostituito con una costante (nelle prove non succede, non è dimostrato); un nome dichiarato
-sulla stessa riga dopo un registro a cui si dà 0 si sposta di colonna nella copia, e per un registro in discesa o con
-reset attivo basso la conversione si ferma (D2/D6) anche se sarebbe giusta.
+che un elemento non sia sostituito con una costante (nelle prove non succede, non è dimostrato); commenti e
+stringhe si riconoscono a mano, non con il preprocessore (provati `//` e `/* */`). Fino al giro 10 un `;` dentro un
+commento metteva l'`initial` nel commento (risultato sbagliato) e le colonne spostate facevano leggere a D2/D6 la
+forma di un'altra variabile: corretti al giro 11.
 
 ## 5. Banco e guscio a più clock (D9, D10; MISURATO in T10, `lab/rtl-fpga/n5-clock/guscio/`)
 

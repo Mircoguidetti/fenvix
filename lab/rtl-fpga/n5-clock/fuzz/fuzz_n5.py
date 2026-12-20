@@ -8,7 +8,8 @@ giro 8 un sotto-modulo con parametro usato una o due volte (registro con lo stes
 (struct e array), variabili di stato scritte solo con `=` e memorie (scritte con costanti o con dati); dal giro 10
 le forme del giro 9: variabile scritta da una funzione void con argomento output, registro dentro una interface,
 memorie con elementi costanti e con dati, che tengono se stesse, scritte tutte insieme, di un elemento, in un
-sotto-modulo con parametro (costante per un valore del parametro), e blocchi `always_ff`.
+sotto-modulo con parametro (costante per un valore del parametro), e blocchi `always_ff`; dal giro 11 commenti
+con `;` dentro le dichiarazioni dei registri e più dichiarazioni sulla stessa riga (forme del giro 10).
 Per ogni modulo: convertitore v2 (converti2 + abbassa, che usa i controlli della v0); se accetta, confronto ciclo per
 ciclo contro Verilator (copia 0, confronto stretto di tutti i registri e memorie, prova2.corsa) nei modi "v2"
 (Interprete2) e "v0" (interprete della fase 1 sul .fnx abbassato). Verilator è usato così com'è.
@@ -25,6 +26,7 @@ import json
 import multiprocessing
 import os
 import random
+import re
 import shutil
 import sys
 import tempfile
@@ -53,20 +55,49 @@ def genera(r):
     # passa il convertitore e il confronto con Verilator prova le forme accettate
     ing = {x for x in ("incr", "composto", "espr", "dly_bloc", "bloc_reg", "func", "comb_espr", "reset_locali",
                        "senza_iniziale", "sotto", "packed", "stato_bloc", "memoria", "funz_uscita", "interfaccia",
-                       "always_ff")
+                       "always_ff", "righe_strette")
            if r.random() < 0.3}
     if r.random() < 0.4:
         # casi "nuovi": solo i registri senza valore iniziale nelle forme della rilettura del giro 8, senza i costrutti
         # che il convertitore ferma già, così una parte di questi casi arriva al confronto con Verilator
         ing &= {"senza_iniziale", "sotto", "packed", "stato_bloc", "memoria", "funz_uscita", "interfaccia",
-                "always_ff"}
+                "always_ff", "righe_strette"}
     fonti = ["a", "x", "x[0]", "x[3:2]"] + [n for n, _w, _v in regs]
     righe = []
     # registri senza valore iniziale (giro 8: circt-verilog toglie un registro con reset asincrono che tiene se
     # stesso, e mette la costante di reset anche prima del primo reset)
+    if "righe_strette" in ing:
+        # i commenti e le righe strette contano solo dove il convertitore scrive lo 0
+        ing.add("senza_iniziale")
     senza_iniziale = {n for n, _w, _v in regs if "senza_iniziale" in ing and r.random() < 0.5}
-    for n, w, v in regs:
-        righe.append(f"  reg [{w - 1}:0] {n};" if n in senza_iniziale else f"  reg [{w - 1}:0] {n} = {w}'d{v};")
+    dich = [f"reg [{w - 1}:0] {n}" if n in senza_iniziale else f"reg [{w - 1}:0] {n} = {w}'d{v}" for n, w, v in regs]
+    if "righe_strette" in ing:
+        # giro 11 (revisori del giro 10): commenti con `;` dentro le dichiarazioni, due registri nella stessa
+        # dichiarazione su due righe con un commento in mezzo, più dichiarazioni sulla stessa riga (il convertitore
+        # scrive 0 nei registri senza valore iniziale sulla riga della dichiarazione)
+        senza = [(n, w) for n, w, _v in regs if n in senza_iniziale]
+        coppia = next(((a, b) for a in senza for b in senza if a[0] < b[0] and a[1] == b[1]), None)
+        if coppia and r.random() < 0.5:
+            (na, w), (nb, _w) = coppia
+            dich = [d for d in dich if not re.fullmatch(rf"reg \[\d+:0\] ({na}|{nb})", d)]
+            dich.append(f"reg [{w - 1}:0] {na}, // {na}; poi {nb}\n            {nb}")
+        dich = [d + (f" /* {d.split()[2]}; registro */" if "\n" not in d
+                     and r.random() < (0.7 if d.split()[2] in senza_iniziale else 0.3) else "") + ";"
+                for d in dich]
+        r.shuffle(dich)
+        if r.random() < 0.6:
+            riga = []
+            for d in dich:
+                if "\n" in d:
+                    righe.append("  " + d)
+                else:
+                    riga.append(d)
+            if riga:
+                righe.append("  " + "  ".join(riga))
+        else:
+            righe += ["  " + d + (" // nota; fine" if r.random() < 0.4 else "") for d in dich]
+    else:
+        righe += ["  " + d + ";" for d in dich]
     # funzioni: una pura, una che scrive una variabile del modulo (kg)
     righe.append("  function automatic [3:0] fp(input [3:0] v); fp = v ^ 4'd5; endfunction")
     funzioni_impure = "func" in ing
@@ -159,7 +190,10 @@ def genera(r):
             w = larg[n]
             k = r.random()
             e = espr(extra)
-            if "bloc_reg" in ing and k < 0.3:
+            if "righe_strette" in ing and n in senza_iniziale and r.random() < 0.5:
+                # forma che circt-verilog sostituisce con la costante se il registro non ha lo 0 (giro 10)
+                s = f"if (x[0]) {n} <= {w}'d{r.randint(1, 2 ** w - 1)};"
+            elif "bloc_reg" in ing and k < 0.3:
                 s = r.choice([f"{n} = {e};", f"{n}{r.choice(['++', '--'])};", f"{n} <= {e}; {n} = {n} + {w}'d1;"])
             elif k < 0.8:
                 s = f"{n} <= {e};"

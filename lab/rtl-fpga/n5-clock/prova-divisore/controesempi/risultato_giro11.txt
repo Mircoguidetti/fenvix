@@ -1,0 +1,96 @@
+# misura_giro11.sh, convertitore di oggi (MISURATO 20/12/2026)
+== z_t1.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 0fe7e7362e8ce5e4, stati diversi 17; copia 1 diversa: ['p', 'uscita o0', 'uscita o1']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 0fe7e7362e8ce5e4, stati diversi 17; copia 1 diversa: ['p', 'uscita o0', 'uscita o1']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 0fe7e7362e8ce5e4, stati diversi 16; copia 1 diversa: ['p', 'uscita o1']
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 0fe7e7362e8ce5e4, stati diversi 16; copia 1 diversa: ['p', 'uscita o1']
+== z_t5.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 0893cce7de7ca4db, stati diversi 17; copia 1 diversa: ['o1', 'uscita o0', 'uscita o1']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 0893cce7de7ca4db, stati diversi 17; copia 1 diversa: ['o1', 'uscita o0', 'uscita o1']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 0893cce7de7ca4db, stati diversi 16; copia 1 diversa: ['o1', 'uscita o1']
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 0893cce7de7ca4db, stati diversi 16; copia 1 diversa: ['o1', 'uscita o1']
+== z_t6.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash beb8d2faf8e8a216, stati diversi 17; copia 1 diversa: ['o1', 'uscita o0', 'uscita o1']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash beb8d2faf8e8a216, stati diversi 17; copia 1 diversa: ['o1', 'uscita o0', 'uscita o1']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash beb8d2faf8e8a216, stati diversi 16; copia 1 diversa: ['o1', 'uscita o1']
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash beb8d2faf8e8a216, stati diversi 16; copia 1 diversa: ['o1', 'uscita o1']
+== z_c1.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 429f568c1fceae3b, stati diversi 17; copia 1 diversa: ['uscita o0']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 429f568c1fceae3b, stati diversi 17; copia 1 diversa: ['uscita o0']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 429f568c1fceae3b, stati diversi 16; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 429f568c1fceae3b, stati diversi 16; copia 1 diversa: []
+== z_c6.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 3 registri, 0 memorie, hash 27352c1a27ba02dc, stati diversi 138; copia 1 diversa: ['uscita o0']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 3 registri, 0 memorie, hash 27352c1a27ba02dc, stati diversi 138; copia 1 diversa: ['uscita o0']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 3 registri, 0 memorie, hash 3dbc36d14ca813e9, stati diversi 148; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 3 registri, 0 memorie, hash 3dbc36d14ca813e9, stati diversi 148; copia 1 diversa: []
+== z_t7.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.t (e,2:13,2:14)): circt-ve
+== z_t14.v
+converti.ErroreConversione: registro b: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --publi
+== z_t14b.v
+converti.ErroreConversione: registro b: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --publi
+== z_t8.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 399), 2 registri, 0 memorie, hash caae00866173c704, stati diversi 133; copia 1 diversa: []
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 399), 2 registri, 0 memorie, hash caae00866173c704, stati diversi 133; copia 1 diversa: []
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 399), 2 registri, 0 memorie, hash 89f75769b68f7ad8, stati diversi 133; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 399), 2 registri, 0 memorie, hash 89f75769b68f7ad8, stati diversi 133; copia 1 diversa: []
+== z_t9.sv
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 399), 2 registri, 0 memorie, hash a0500e9e3b729344, stati diversi 133; copia 1 diversa: []
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 399), 2 registri, 0 memorie, hash a0500e9e3b729344, stati diversi 133; copia 1 diversa: []
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 399), 2 registri, 0 memorie, hash cc0edce654e827e3, stati diversi 133; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 399), 2 registri, 0 memorie, hash cc0edce654e827e3, stati diversi 133; copia 1 diversa: []
+== z_n1.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 199), 2 registri, 0 memorie, hash 4f11e1ce55268b5d, stati diversi 104; copia 1 diversa: []
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 199), 2 registri, 0 memorie, hash 4f11e1ce55268b5d, stati diversi 104; copia 1 diversa: []
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 199), 2 registri, 0 memorie, hash bc6782168d1109b7, stati diversi 117; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 199), 2 registri, 0 memorie, hash bc6782168d1109b7, stati diversi 117; copia 1 diversa: []
+== z_t17.sv
+converti.ErroreConversione: operazione sconosciuta llhd.prb alla riga MLIR 34 ("lab/rtl-fpga/n5-clock/prova-divisore/controesempi/z_t17.sv":7:15 to :19) (J2)
+
+# misura_giro11.sh, convertitore del commit 67a7938c (giro 10; FNX_CONVERTI)
+== z_t1.v
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+== z_t5.v
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+== z_t6.v
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+== z_c1.v
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+== z_c6.v
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+== z_t7.v
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x3, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x3, verilator 0x0
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash ff0bd5c2cb76ea4a, stati diversi 16; copia 1 diversa: ['p2', 'uscita o1']
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash ff0bd5c2cb76ea4a, stati diversi 16; copia 1 diversa: ['p2', 'uscita o1']
+== z_t14.v
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o1 diversa: interprete 0x0, verilator 0x5
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o1 diversa: interprete 0x0, verilator 0x5
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o1 diversa: interprete 0x0, verilator 0x5
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o1 diversa: interprete 0x0, verilator 0x5
+== z_t14b.v
+ERRORE del convertitore: registro b: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --public-f
+== z_t8.v
+ERRORE del convertitore: registro alla riga 11: clock in discesa non scritto come `negedge porta` nel sorgente, o registro scritto da più di un blocco always (con fronti diversi): non supportato (D2)
+== z_t9.sv
+ERRORE del convertitore: registro alla riga 11: clock in discesa non scritto come `negedge porta` nel sorgente, o registro scritto da più di un blocco always (con fronti diversi): non supportato (D2)
+== z_n1.v
+ERRORE del convertitore: registro alla riga 14: clock in discesa non scritto come `negedge porta` nel sorgente, o registro scritto da più di un blocco always (con fronti diversi): non supportato (D2)
+== z_t17.sv
+ERRORE del convertitore: operazione sconosciuta llhd.prb alla riga MLIR 34 ("../../../tmp/fnx_zeri_xfkajyx1/0__009ivhz/z_t17.sv":7:15 to :19) (J2)

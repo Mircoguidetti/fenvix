@@ -7,6 +7,8 @@
 # H1PRE (facoltativo): seme 1 con il convertitore del giro 10 prima della correzione del conteggio dei registri per
 # elemento nei sotto-moduli, che questa prova ha trovato (caso 875).
 # Uso: bash risultato_giro10.sh H1 H1V H2 [H1PRE]   (cartelle con esiti.jsonl; vanno bene i file xz di esiti/ decompressi)
+# analisi.py rigenera il testo dei casi con fuzz_n5.py: per rifare questo file servono fuzz_n5.py e analisi.py del
+# commit 67a7938c (git archive 67a7938c lab/rtl-fpga/n5-clock/fuzz), non quelli di oggi (grammatica diversa).
 set -eu
 cd "$(dirname "$0")"
 H1=$1; H1V=$2; H2=$3; H1PRE=${4:-}
