@@ -5,20 +5,24 @@ set -euo pipefail
 QUI=$(cd "$(dirname "$0")" && pwd); RADICE=$(cd "$QUI/../../../../.." && pwd)
 T=$(mktemp -d); mkdir -p $T/bin $T/fnx
 for c in shutdown poweroff; do printf '#!/bin/sh\necho "STUB %s $*" >> %s/stub.log\n' $c $T > $T/bin/$c; chmod +x $T/bin/$c; done
-cat > $T/settings64.sh <<'EOS'
-vivado() { # finto: argomenti come in sulla_macchina.sh
-  local log; while [ $# -gt 0 ]; do case $1 in -log) log=$2; shift;; -tclargs) shift; break;; esac; shift; done
-  local top=$1 out=$2 per=$3 gen=$4; mkdir -p $out
+mkdir -p $T/vbin
+cat > $T/vbin/vivado <<'EOS'
+#!/bin/bash
+# Vivado finto (un programma, così sulla_macchina.sh può usare exec): argomenti come in sulla_macchina.sh
+  cat > /dev/null   # legge l'ingresso come potrebbe fare Vivado: se fosse l'elenco delle corse, le altre salterebbero
+  log=; while [ $# -gt 0 ]; do case $1 in -log) log=$2; shift;; -tclargs) shift; break;; esac; shift; done
+  top=$1 out=$2 per=$3 gen=$4; mkdir -p $out
   if [ -n "${FNX_FINTO_ERRORE:-}" ]; then
     echo "ERROR: [Common 17-345] A valid license was not found for feature 'Synthesis' and/or device 'xcvu47p'." > $log
-    echo "uscita finta di vivado in errore"; return 1; fi
+    echo "uscita finta di vivado in errore"; exit 1; fi
   echo "INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcvu47p'" > $log
   echo "FNX|args|$top|$per|$gen|${*:5}" >> $log; echo "FNX|setup|$top|periodo_ns=$per|wns_ns=-0.100" >> $log
   printf '| Design Timing Summary\n| ---------------------\n\n    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints\n    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------\n     -0.100       -1.234                     10                  300        0.030        0.000                      0                  300       -0.031       -0.248                       8                   181\n' > $out/tempi.rpt
   printf '| CLB LUTs*               |  172 |     0 |          0 |   1303680 |  0.01 |\n| Block RAM Tile          |    4 |     0 |          0 |      2016 |  0.20 |\n' > $out/util_finale.rpt
   echo "Min Period  n/a  RAMB18E2/CLKARDCLK  1.569  1.600  0.031" > $out/impulso.rpt
-}
 EOS
+chmod +x $T/vbin/vivado
+echo "export PATH=$T/vbin:\$PATH" > $T/settings64.sh
 ferma_freno() { # ferma il secondo freno di sulla_macchina.sh lanciato dal test (bash -c e il suo sleep)
   for p in $(pgrep -f "sleep 6000; poweroff -f"); do pkill -P $p; kill $p; done 2>/dev/null || true; }
 # 1. lancia.sh prepara lo user-data dai file del repository

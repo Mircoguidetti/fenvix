@@ -99,6 +99,8 @@ def registri(P, R, c, banco, t):
 def costruisci(cap, seme):
     P, R, posto, porta, banco, t = cap['P'], cap['R'], cap['posto'], cap['porta'], cap['banco'], cap['t']
     rnd = random.Random(seme)
+    lf = R.Lf
+    ritardo = 1 if lf >= 4 else 0                     # con Lf 4 gli operandi sono in registro un ciclo dopo
     nodi = P.nodi
     corsie = sorted({z.core for z in nodi if R.veloce(z.core)})
     assert len(corsie) == 1, corsie
@@ -110,9 +112,9 @@ def costruisci(cap, seme):
         return (b << 8) | reg[(b, x)]
     val = {}                                          # nome logico -> valore atteso (17 bit)
 
-    def valore(x):
+    def valore(x, bit=17):
         if x not in val:
-            val[x] = rnd.getrandbits(17)
+            val[x] = rnd.getrandbits(bit)
         return val[x]
     tab = [rnd.getrandbits(16) for _ in range(32)]
     pre = [{'lut': (i, f)} for i, f in enumerate(tab)]
@@ -144,7 +146,8 @@ def costruisci(cap, seme):
             j = porta[z.n]
             b = banco[(c, z.x)]
             assert b == j
-            v = valore(z.x) if z.tipo == 'invio' else rnd.getrandbits(17)   # la copia porta lo stato nuovo
+            # un arrivo ha C = 0 (ISA §4): 16 bit; la copia porta lo stato nuovo
+            v = valore(z.x, 16) if z.tipo == 'invio' else rnd.getrandbits(16)
             righe[ta]['arrivi'][j] = (reg[(b, z.x)], v)
             conta['arrivi'] += 1
             continue
@@ -191,14 +194,14 @@ def costruisci(cap, seme):
             conta['letture: ' + tipo] += 1
             if len(usi[a]) > 1:
                 conta['letture di registri usati da più valori'] += 1
-            letture_attese[(T0 + tt, p)] = (ops[f], x, tipo)
+            letture_attese[(T0 + tt + ritardo, p)] = (ops[f], x, tipo)
         k = {'a': campi['a'], 'b': campi['b'], 'c': campi['c'], 'f': ff}
         x_, y_, c_, d_ = (ops.get(f, 0) for f in 'abcd')
         r = esegui(o, x_, y_, c_, d_, k, tab) & 0x1FFFF
         if o in ('SEND', 'XSEND'):
-            attese[s].append(('S', campi['b'], r))
+            attese[s].append(('S', T0 + tt + lf, campi['b'], r))   # esce alla fine del ciclo t + Lf
         else:
-            attese[s].append(('W', rd, r))
+            attese[s].append(('W', T0 + tt + lf, rd, r))           # scritta alla fine del ciclo t + Lf
             nome = z.scrive if z.tipo == 'op' else ('stato nuovo', z.x)
             val[nome] = r
         conta['istruzioni ' + o] += 1
@@ -259,7 +262,7 @@ def main():
         if tipo == 'R':
             lv[(int(tc), int(s))] = int(v)
         else:
-            visti[int(s)].append((tipo, int(x), int(v)))
+            visti[int(s)].append((tipo, int(tc), int(x), int(v)))
     err_l = [(k, v, lv.get(k)) for k, v in sorted(letture_attese.items()) if lv.get(k) != v[0]]
     # scritture e SEND escono a ritardi diversi: si confrontano separate, ognuna nell'ordine di emissione
     err_u = [s for s in range(S) if any([u for u in attese[s] if u[0] == k] != [w for w in visti[s] if w[0] == k]

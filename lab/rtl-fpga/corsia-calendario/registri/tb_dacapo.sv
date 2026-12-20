@@ -1,6 +1,6 @@
 // Banco di prova di corsia.v per la prova da capo a fondo (Verilator --binary): come tb_corsia.sv, e in più scrive
-// gli operandi letti da ogni porta dei posti che emettono (registri opnd di corsia.v, presi dopo il fronte del ciclo
-// in cui si leggono). Gli stimoli li scrive prova_da_capo.py, che fa anche il confronto.
+// gli operandi di ogni porta a ogni ciclo (registri opnd di corsia.v, presi dopo il fronte: con Lf 2 sono le letture
+// del ciclo, con Lf 4 quelle del ciclo prima; prova_da_capo.py sceglie quelle delle istruzioni emesse). Gli stimoli li scrive prova_da_capo.py, che fa anche il confronto.
 module tb_dacapo;
   parameter S = 8, A = 8, NCOP = 4, LF = 2, N = 400;
   localparam WS = 1 + 5 + 12 * 5 + 5, WA = 1 + 8 + 17, W = S * WS + A * WA + 30 + 22;
@@ -36,7 +36,7 @@ module tb_dacapo;
       #1 clk = 1;
       #1 clk = 0;
       for (s = 0; s < S; s = s + 1)
-        if (v[s]) for (j = 0; j < 4; j = j + 1) $fwrite(f, "R %0d %0d 0 %0d\n", t, s * 4 + j, dut.opnd[s * 4 + j]);
+        for (j = 0; j < 4; j = j + 1) $fwrite(f, "R %0d %0d 0 %0d\n", t, s * 4 + j, dut.opnd[s * 4 + j]);
       for (s = 0; s < S; s = s + 1) begin
         if (wv[s]) $fwrite(f, "W %0d %0d %0d %0d\n", t, s, wa[s*12 +: 12], wd[s*17 +: 17]);
         if (sv[s]) $fwrite(f, "S %0d %0d %0d %0d\n", t, s, sdst[s*12 +: 12], sd[s*17 +: 17]);

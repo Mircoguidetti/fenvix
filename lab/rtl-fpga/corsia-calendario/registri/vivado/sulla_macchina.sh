@@ -27,7 +27,8 @@ systemctl list-units --all --no-pager 2>/dev/null | grep -i -E 'lic|xilinx|lmgr|
 corsa() { # $1 nome della corsa, $2 periodo in ns, $3 parametri "S=8 A=8 NCOP=4 LF=2"
   local top=$1 per=$2 gen=$3; local o=$D/$top
   dice "corsa_inizio|$top|$per|$gen|$(( ($(date +%s)-T0)/60 ))min"
-  ( cd $D && timeout 30m bash -lc "source '$S' >/dev/null 2>&1; vivado -mode batch -nojournal -log $o.vivado.log -source prova.tcl -tclargs involucro_corsia $o $per '$gen' involucro_corsia.v corsia.v" > $o.out 2>&1 )
+  # exec: timeout ferma Vivado stesso e non solo bash; < /dev/null: Vivado non legge l'elenco delle corse del ciclo
+  ( cd $D && timeout -k 2m 30m bash -lc "source '$S' >/dev/null 2>&1; exec vivado -mode batch -nojournal -log $o.vivado.log -source prova.tcl -tclargs involucro_corsia $o $per '$gen' involucro_corsia.v corsia.v" > $o.out 2>&1 < /dev/null )
   dice "corsa_uscita|$top|codice=$?|$(( ($(date +%s)-T0)/60 ))min"
   grep -h -E "Got license|valid license|license was not|Common 17-34[0-9]|Common 17-69|^FNX\|" $o.vivado.log $o.out 2>/dev/null | sort -u | head -60 | sed 's/^FNX|/FNX|v|/; t; s/^/FNX|log|/' | tee -a $LOG >> $CON
   grep -h -E "^(ERROR|CRITICAL WARNING)" $o.vivado.log 2>/dev/null | head -15 | sed 's/^/FNX|errore|/' | tee -a $LOG >> $CON

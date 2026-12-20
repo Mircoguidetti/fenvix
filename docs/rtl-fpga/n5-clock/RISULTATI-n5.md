@@ -345,6 +345,20 @@ giorni-persona della stima non si confrontano con il tempo di Claude.
   Allora lo stop vale per ogni registro senza valore iniziale che circt-verilog sostituisce con una costante diversa
   da 0 (con la sonda descritta in sezione 5), con 1 controesempio e 2 casi di `test_converti2` in più, e le corse
   della sezione 9 sono rifatte da capo con questa versione.
+- Rilettura delle correzioni dopo il giro 8 (19/12 sera): gstack `review` completo
+  (`gstack/41-review-codice-giro8-rilettura.md`): **non pulito**, 0 critici, 2 alti, 1 medio; revisore esterno nuovo
+  (`gstack/42-revisore-esterno-codice-giro8-rilettura.md`): **non pulito**, 0 critici, 2 alti, 2 bassi. Gli alti sono
+  gli stessi per i due (rifatti anche da chi scrive, `p2.v` e `p7b.v`: differenza al tick attivo 0): (1) il nome del
+  registro sparito si cerca in tutto il testo MLIR, quindi un registro con lo stesso nome in un altro modulo o in
+  un'altra istanza, o un nome `NOME_1`, o il nome del modulo, nasconde il registro tolto (`p2.v` 0xd contro 0x0);
+  (2) restano fuori i tipi packed (`struct packed`, `logic [1:0][3:0]`: 0x5a contro 0x0) e le variabili di stato
+  senza valore iniziale scritte solo con `=` (`bl.v`); per i tipi packed il consiglio del messaggio (dare un valore
+  iniziale) è vietato da Q2d. Medio: una memoria scritta solo con costanti sparisce anche lei (`ua.v`, 0x5 contro
+  0x0), contro la frase del limite. Bassi: un enum che vale 0 si ferma senza motivo (la sonda `initial s = '0;` non
+  vale per un enum); la frase sul seme 1 della versione intermedia non ha un file (rifatta dal revisore: vera). Tutti
+  già presenti prima (il convertitore di e015fe7a accetta le stesse forme); la prova a caso non li può vedere perché
+  genera un modulo solo, con tipi semplici. Misure rifatte dai due: tutte uguali ai file; prova a caso con semi nuovi
+  (4141 e 4242, 300 casi ciascuno): 0 differenze. Lavoro fermato: decide Mirco se correggere e fare un altro giro.
 
 ## 9. Prova a caso (MISURATO, `lab/rtl-fpga/n5-clock/fuzz/`, chiesta da Mirco il 19/12 prima del giro 8)
 
