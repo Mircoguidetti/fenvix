@@ -34,8 +34,16 @@ COSTRUTTI = {
     "registro del sotto-modulo senza valore iniziale": r"reg \[3:0\] (r0|r0_1|q);",
     "tipo packed (struct o array)": r"\bpk;",
     "variabile di stato scritta solo con =": r"reg \[3:0\] sv;",
-    "memoria scritta con costanti": r"mm\[0\] <= ",
+    "memoria scritta solo con costanti": r"mm\[1\] <= 4'd\d+; end(?! else)",
     "memoria scritta con dati": r"mm\[x\[1:0\]\] <= ",
+    "memoria con un elemento costante e uno con dati": r"mm\[1\] <= x;",
+    "memoria che tiene se stessa a mano": r"mm\[0\] <= mm\[0\];",
+    "memoria scritta tutta insieme": r"mm <= '\{",
+    "memoria di un elemento": r"reg \[3:0\] mm \[0:0\];",
+    "memoria nel sotto-modulo (costante per K = 0)": r"reg \[3:0\] sm \[0:1\];",
+    "variabile scritta da una funzione con argomento output": r"setv\(fv, ",
+    "registro dentro una interface": r"bus_if bi\(\);",
+    "always_ff": r"always_ff @",
 }
 
 

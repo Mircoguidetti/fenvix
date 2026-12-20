@@ -1,0 +1,7 @@
+# fermati_nuovi.py, 20/12/2026 (MISURATO): A = converti.py del commit 01063dc8 (giro 9), B = convertitore del giro 10, seme 1 della
+# prova a caso del giro 10 (esiti/seme1_giro10_01063dc8.jsonl.xz e esiti/seme1_giro10.jsonl.xz), semi del banco 2..17.
+# Comando: FNX_CONVERTI=<copia di converti.py di 01063dc8> python3 -I fermati_nuovi.py 1 A/esiti.jsonl B/esiti.jsonl 16 2
+casi accettati e uguali in A e fermati in B: 2: [243, 1080]
+caso 243: uguale con A in tutte le 32 corse | B: ariabile di interface senza valore iniziale scritta in un blocco con fronte: r (e,2:15,2:16): circt-verilog la
+caso 1080: uguale con A in tutte le 32 corse | B: ariabile di interface senza valore iniziale scritta in un blocco con fronte: r (e,2:15,2:16): circt-verilog la
+con A diversi da Verilator con almeno un seme del banco 2..17: 0 su 2; mai diversi: 2: [243, 1080]

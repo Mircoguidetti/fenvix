@@ -5,7 +5,10 @@ assegnamenti usati come espressione, `<=` e `=` sulla stessa variabile, funzioni
 variabili temporanee, `always @*`, due clock (anche in discesa) e reset asincrono attivo alto e attivo basso; dopo
 il giro 8 anche registri senza valore iniziale (che tengono se stessi o valgono una costante), e dalla rilettura del
 giro 8 un sotto-modulo con parametro usato una o due volte (registro con lo stesso nome di uno del top), tipi packed
-(struct e array), variabili di stato scritte solo con `=` e memorie (scritte con costanti o con dati).
+(struct e array), variabili di stato scritte solo con `=` e memorie (scritte con costanti o con dati); dal giro 10
+le forme del giro 9: variabile scritta da una funzione void con argomento output, registro dentro una interface,
+memorie con elementi costanti e con dati, che tengono se stesse, scritte tutte insieme, di un elemento, in un
+sotto-modulo con parametro (costante per un valore del parametro), e blocchi `always_ff`.
 Per ogni modulo: convertitore v2 (converti2 + abbassa, che usa i controlli della v0); se accetta, confronto ciclo per
 ciclo contro Verilator (copia 0, confronto stretto di tutti i registri e memorie, prova2.corsa) nei modi "v2"
 (Interprete2) e "v0" (interprete della fase 1 sul .fnx abbassato). Verilator è usato così com'è.
@@ -49,12 +52,14 @@ def genera(r):
     # ingredienti del caso: ogni costrutto "pericoloso" c'è solo in una parte dei casi, così una parte dei moduli
     # passa il convertitore e il confronto con Verilator prova le forme accettate
     ing = {x for x in ("incr", "composto", "espr", "dly_bloc", "bloc_reg", "func", "comb_espr", "reset_locali",
-                       "senza_iniziale", "sotto", "packed", "stato_bloc", "memoria")
+                       "senza_iniziale", "sotto", "packed", "stato_bloc", "memoria", "funz_uscita", "interfaccia",
+                       "always_ff")
            if r.random() < 0.3}
     if r.random() < 0.4:
         # casi "nuovi": solo i registri senza valore iniziale nelle forme della rilettura del giro 8, senza i costrutti
         # che il convertitore ferma già, così una parte di questi casi arriva al confronto con Verilator
-        ing &= {"senza_iniziale", "sotto", "packed", "stato_bloc", "memoria"}
+        ing &= {"senza_iniziale", "sotto", "packed", "stato_bloc", "memoria", "funz_uscita", "interfaccia",
+                "always_ff"}
     fonti = ["a", "x", "x[0]", "x[3:2]"] + [n for n, _w, _v in regs]
     righe = []
     # registri senza valore iniziale (giro 8: circt-verilog toglie un registro con reset asincrono che tiene se
@@ -166,8 +171,9 @@ def genera(r):
                 s = f"if ({r.choice(fonti_seq)} != 0) begin {s} end"
             corpo.append(s)
         r.shuffle(corpo)
+        parola = "always_ff" if "always_ff" in ing and "func" not in ing and r.random() < 0.5 else "always"
         if reset is None:
-            righe.append(f"  always @({fronte} {clk}) begin {' '.join(corpo)} end")
+            righe.append(f"  {parola} @({fronte} {clk}) begin {' '.join(corpo)} end")
         else:
             inizio = " ".join(f"{n} <= {larg[n]}'d{r.getrandbits(larg[n])};" for n in mie)
             if "reset_locali" in ing:
@@ -175,20 +181,22 @@ def genera(r):
                                          for nl, wl in locali)
             cond = "rst" if reset == "rst" else "!rst_n"
             ev = "posedge rst" if reset == "rst" else "negedge rst_n"
-            righe.append(f"  always @({fronte} {clk} or {ev}) if ({cond}) begin {inizio} end "
+            righe.append(f"  {parola} @({fronte} {clk} or {ev}) if ({cond}) begin {inizio} end "
                          f"else begin {' '.join(corpo)} end")
         nb += 1
     # rilettura del giro 8: registri senza valore iniziale in forme che il primo controllo non vedeva
-    uscite_extra, sotto_testo = [], ""
+    uscite_extra, sotto_testo, prima_del_modulo = [], "", []
 
-    def blocco(corpo, reset_val=None):
+    def blocco(corpo, reset_val=None, ff=True):
         clk = r.choice(["clka", "clkb"])
         usati.add(clk)
+        parola = "always_ff" if ff and "always_ff" in ing and r.random() < 0.5 else "always"
         if reset_val is None or r.random() < 0.4:
-            return f"  always @(posedge {clk}) begin {corpo} end"
+            return f"  {parola} @(posedge {clk}) begin {corpo} end"
         if r.random() < 0.5:
-            return f"  always @(posedge {clk} or posedge rst) if (rst) begin {reset_val} end else begin {corpo} end"
-        return f"  always @(posedge {clk} or negedge rst_n) if (!rst_n) begin {reset_val} end else begin {corpo} end"
+            return (f"  {parola} @(posedge {clk} or posedge rst) if (rst) begin {reset_val} end else begin {corpo} "
+                    f"end")
+        return f"  {parola} @(posedge {clk} or negedge rst_n) if (!rst_n) begin {reset_val} end else begin {corpo} end"
 
     def forma(v, w):
         """Scrittura di v (larghezza w): tiene se stesso, una costante sotto condizione, o un dato."""
@@ -207,6 +215,12 @@ def genera(r):
                        + (f"  always @(posedge clk or posedge rst) if (rst) {nome} <= K; else begin {sc} end\n"
                           if r.random() < 0.6 else f"  always @(posedge clk) begin {sc} end\n")
                        + f"  assign y = {nome};\nendmodule\n")
+        if r.random() < 0.4:
+            # memoria nel sotto-modulo: costante per K = 0, dati per K != 0 (giro 9)
+            sotto_testo = sotto_testo.replace(
+                f"  assign y = {nome};\n",
+                f"  reg [3:0] sm [0:1];\n  always @(posedge clk) if (x[0]) begin sm[0] <= K ? x : 4'd5; "
+                f"sm[1] <= K ? x : 4'd6; end\n  assign y = {nome} ^ sm[x[1]];\n")
         for i in range(r.randint(1, 2)):
             clk = r.choice(["clka", "clkb"])
             usati.add(clk)
@@ -232,14 +246,34 @@ def genera(r):
         righe.append(blocco(f"{sv} rs <= sv ^ x;"))
         uscite_extra.append(("rs", 4))
     if "memoria" in ing:
-        righe.append("  reg [3:0] mm [0:3];")
-        if r.random() < 0.5:
-            corpo = f"if (a) begin mm[0] <= 4'd{r.getrandbits(4)}; mm[1] <= 4'd{r.getrandbits(4)}; end"
-        else:
-            corpo = "if (a) mm[x[1:0]] <= x;"
-        righe.append(blocco(corpo))
-        righe.append("  wire [3:0] mo = mm[x[3:2]];")
+        k = r.randrange(6)
+        c0, c1 = r.getrandbits(4), r.getrandbits(4)
+        righe.append("  reg [3:0] mm [0:0];" if k == 5 else "  reg [3:0] mm [0:3];")
+        corpo = [f"if (a) begin mm[0] <= 4'd{c0}; mm[1] <= 4'd{c1}; end",            # solo costanti
+                 "if (a) mm[x[1:0]] <= x;",                                          # dati (memoria vera)
+                 f"if (a) begin mm[0] <= 4'd{c0}; mm[1] <= x; end",                  # costante e dati
+                 f"if (a) begin mm[0] <= 4'd{c0}; mm[1] <= 4'd{c1}; end else begin mm[0] <= mm[0]; "
+                 f"mm[1] <= mm[1]; end",                                             # tiene se stessa a mano
+                 f"if (a) mm <= '{{4'd{c0}, 4'd{c1}, 4'd{c0}, 4'd{c1}}};",           # tutta insieme
+                 "if (a) mm[0] <= x;"][k]                                            # un elemento, dati
+        righe.append(blocco(corpo, ff=k != 4))
+        righe.append("  wire [3:0] mo = mm[0];" if k == 5 else "  wire [3:0] mo = mm[x[3:2]];")
         uscite_extra.append(("mo", 4))
+    if "funz_uscita" in ing:
+        # variabile del modulo scritta da una funzione void con argomento output (giro 9)
+        c = r.getrandbits(4) if r.random() < 0.7 else 0
+        righe.append("  function automatic void setv(output logic [3:0] o, input logic [3:0] v); o = v; endfunction")
+        righe.append("  reg [3:0] fv;")
+        righe.append("  reg [3:0] rf = 4'd0;")
+        righe.append(blocco(r.choice([f"rf <= fv ^ x; if (x[0]) setv(fv, 4'd{c});",
+                                      "rf <= fv; setv(fv, x);"]), ff=False))
+        uscite_extra.append(("rf", 4))
+    if "interfaccia" in ing:
+        # registro dentro una interface (giro 9), scritto dal modulo
+        prima_del_modulo.append("interface bus_if;\n  logic [3:0] r;\nendinterface\n")
+        righe.append("  bus_if bi();")
+        righe.append(blocco(r.choice([f"if (x[0]) bi.r <= 4'd{r.getrandbits(4)};", "bi.r <= x;"]), ff=False))
+        uscite_extra.append(("bi.r", 4))
     tutti = [(n, larg[n]) for n, _w, _v in regs]
     r.shuffle(tutti)
     meta = len(tutti) // 2 or 1
@@ -247,7 +281,7 @@ def genera(r):
     o1 = " ^ ".join([ext(n, w) for n, w in tutti[meta:]] + [ext(n, w) for n, w in uscite_extra]) or "8'd0"
     righe.append(f"  assign o0 = {o0};")
     righe.append(f"  assign o1 = {o1};")
-    testo = (sotto_testo + "module q(input clka, input clkb, input rst, input rst_n, input a, input [3:0] x, "
+    testo = ("".join(prima_del_modulo) + sotto_testo + "module q(input clka, input clkb, input rst, input rst_n, input a, input [3:0] x, "
              "output [7:0] o0, output [7:0] o1);\n" + "\n".join(righe) + "\nendmodule\n")
     return testo, sorted(usati)
 

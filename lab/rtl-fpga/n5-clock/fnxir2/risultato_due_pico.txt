@@ -1,7 +1,7 @@
 due_pico: clock {'clka': (2, 0), 'clkb': (6, 1)}, periodo comune 6, 4 tick attivi, contatore 2 bit
-  seme 1 modo v2: 0 differenze in 1000 tick attivi (fino al tick base 1498), 284 registri, 2 memorie, hash 8f5342a829f61d97, stati diversi 520, maschera P1 su 286 nomi, bit-tick liberi 2479579
-  seme 1 modo v0: 0 differenze in 1000 tick attivi (fino al tick base 1498), 284 registri, 2 memorie, hash 8f5342a829f61d97, stati diversi 520, maschera P1 su 286 nomi, bit-tick liberi 2479579
-  seme 2 modo v2: 0 differenze in 1000 tick attivi (fino al tick base 1498), 284 registri, 2 memorie, hash 46dec5c60f301962, stati diversi 566, maschera P1 su 286 nomi, bit-tick liberi 2530960
-  seme 2 modo v0: 0 differenze in 1000 tick attivi (fino al tick base 1498), 284 registri, 2 memorie, hash 46dec5c60f301962, stati diversi 566, maschera P1 su 286 nomi, bit-tick liberi 2530960
-  seme 3 modo v2: 0 differenze in 1000 tick attivi (fino al tick base 1498), 284 registri, 2 memorie, hash fe2fe1c2f5f1a986, stati diversi 517, maschera P1 su 286 nomi, bit-tick liberi 2515635
-  seme 3 modo v0: 0 differenze in 1000 tick attivi (fino al tick base 1498), 284 registri, 2 memorie, hash fe2fe1c2f5f1a986, stati diversi 517, maschera P1 su 286 nomi, bit-tick liberi 2515635
+  seme 1 modo v2: 0 differenze in 1000 tick attivi (fino al tick base 1498), 300 registri, 2 memorie, hash 80d458427295823c, stati diversi 520, maschera P1 su 302 nomi, bit-tick liberi 2738909
+  seme 1 modo v0: 0 differenze in 1000 tick attivi (fino al tick base 1498), 300 registri, 2 memorie, hash 80d458427295823c, stati diversi 520, maschera P1 su 302 nomi, bit-tick liberi 2738909
+  seme 2 modo v2: 0 differenze in 1000 tick attivi (fino al tick base 1498), 300 registri, 2 memorie, hash 8f1e5e92388b94fd, stati diversi 566, maschera P1 su 302 nomi, bit-tick liberi 2798418
+  seme 2 modo v0: 0 differenze in 1000 tick attivi (fino al tick base 1498), 300 registri, 2 memorie, hash 8f1e5e92388b94fd, stati diversi 566, maschera P1 su 302 nomi, bit-tick liberi 2798418
+  seme 3 modo v2: 0 differenze in 1000 tick attivi (fino al tick base 1498), 300 registri, 2 memorie, hash fe103c54be8c4a39, stati diversi 517, maschera P1 su 302 nomi, bit-tick liberi 2778421
+  seme 3 modo v0: 0 differenze in 1000 tick attivi (fino al tick base 1498), 300 registri, 2 memorie, hash fe103c54be8c4a39, stati diversi 517, maschera P1 su 302 nomi, bit-tick liberi 2778421

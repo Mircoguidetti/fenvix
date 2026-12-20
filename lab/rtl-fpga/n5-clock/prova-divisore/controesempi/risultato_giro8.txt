@@ -39,3 +39,20 @@ ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diver
   seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 3): uscita o0 diversa: interprete 0x4, verilator 0x0
   seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 3): uscita o0 diversa: interprete 0x4, verilator 0x0
   seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 3): uscita o0 diversa: interprete 0x4, verilator 0x0
+
+# misura_giro8.sh, convertitore del giro 10 (0 scritto dal convertitore; MISURATO 20/12/2026)
+== rc.v
+  seme 1 modo v2: 0 differenze in 300 tick attivi (fino al tick base 299), 5 registri, 0 memorie, hash ed5d0db4b258f7b2, stati diversi 114; copia 1 diversa: ['uscita o0', 'uscita o1']
+  seme 1 modo v0: 0 differenze in 300 tick attivi (fino al tick base 299), 5 registri, 0 memorie, hash ed5d0db4b258f7b2, stati diversi 114; copia 1 diversa: ['uscita o0', 'uscita o1']
+  seme 2 modo v2: 0 differenze in 300 tick attivi (fino al tick base 299), 5 registri, 0 memorie, hash ed5d0db4b258f7b2, stati diversi 111; copia 1 diversa: ['uscita o0', 'uscita o1']
+  seme 2 modo v0: 0 differenze in 300 tick attivi (fino al tick base 299), 5 registri, 0 memorie, hash ed5d0db4b258f7b2, stati diversi 111; copia 1 diversa: ['uscita o0', 'uscita o1']
+== rci.v
+  seme 1 modo v2: 0 differenze in 300 tick attivi (fino al tick base 299), 5 registri, 0 memorie, hash ed5d0db4b258f7b2, stati diversi 114; copia 1 diversa: ['uscita o0', 'uscita o1']
+  seme 1 modo v0: 0 differenze in 300 tick attivi (fino al tick base 299), 5 registri, 0 memorie, hash ed5d0db4b258f7b2, stati diversi 114; copia 1 diversa: ['uscita o0', 'uscita o1']
+  seme 2 modo v2: 0 differenze in 300 tick attivi (fino al tick base 299), 5 registri, 0 memorie, hash ed5d0db4b258f7b2, stati diversi 111; copia 1 diversa: ['uscita o0', 'uscita o1']
+  seme 2 modo v0: 0 differenze in 300 tick attivi (fino al tick base 299), 5 registri, 0 memorie, hash ed5d0db4b258f7b2, stati diversi 111; copia 1 diversa: ['uscita o0', 'uscita o1']
+== cz.v
+  seme 1 modo v2: 0 differenze in 300 tick attivi (fino al tick base 2395), 8 registri, 0 memorie, hash 6404fd7a6e48c421, stati diversi 168; copia 1 diversa: ['l0_1', 'r0', 'r2', 'r3', 'uscita o0', 'uscita o1']
+  seme 1 modo v0: 0 differenze in 300 tick attivi (fino al tick base 2395), 8 registri, 0 memorie, hash 6404fd7a6e48c421, stati diversi 168; copia 1 diversa: ['l0_1', 'r0', 'r2', 'r3', 'uscita o0', 'uscita o1']
+  seme 2 modo v2: 0 differenze in 300 tick attivi (fino al tick base 2395), 8 registri, 0 memorie, hash 03dc178fc6371c11, stati diversi 173; copia 1 diversa: ['l0_1', 'r0', 'r3', 'uscita o0', 'uscita o1']
+  seme 2 modo v0: 0 differenze in 300 tick attivi (fino al tick base 2395), 8 registri, 0 memorie, hash 03dc178fc6371c11, stati diversi 173; copia 1 diversa: ['l0_1', 'r0', 'r3', 'uscita o0', 'uscita o1']

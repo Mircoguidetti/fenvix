@@ -10,9 +10,18 @@ posedge clock + negedge reset: clock {'clk': (2, 0)}, 0 fermate su 32 corse
 due clock: clock {'clk': (2, 0), 'clk2': (4, 1)}, 0 fermate su 32 corse
 k++ su un registro di 2 bit, accettato: clock {'clk': (2, 0)}, 0 fermate su 32 corse
 65535 tick attivi, al limite: clock {'clk': (2, 0), 'clk2': (131070, 0)}, 0 fermate su 32 corse
+registro senza valore iniziale che tiene se stesso, reset asincrono, due clock, accettato con 0: clock {'clk': (2, 0), 'clk2': (6, 1)}, 0 fermate su 32 corse
+    guasto E = R visto con --public-flat-rw: tick attivo 0 (tick base 0): registro r diverso: interprete 0xd, verilator 0x0
+    guasto E = R visto senza --public-flat-rw: tick attivo 1 (tick base 2): uscita y diversa: interprete 0x9c, verilator senza --public-flat-rw 0x91
 lo stesso registro con valore iniziale, accettato: clock {'clk': (2, 0), 'clk2': (6, 1)}, 0 fermate su 32 corse
     guasto E = R visto con --public-flat-rw: tick attivo 0 (tick base 0): registro r diverso: interprete 0xd, verilator 0x7
     guasto E = R visto senza --public-flat-rw: tick attivo 1 (tick base 2): uscita y diversa: interprete 0x9c, verilator senza --public-flat-rw 0x96
+registro senza valore iniziale che vale 4 o tiene se stesso, senza reset, due clock, accettato con 0: clock {'clk': (2, 0), 'clk2': (6, 1)}, 0 fermate su 32 corse
 registro senza valore iniziale che vale 0 o tiene se stesso, accettato: clock {'clk': (2, 0), 'clk2': (6, 1)}, 0 fermate su 32 corse
+variabile di stato scritta solo con = che vale 4 o tiene se stessa, accettata con 0: clock {'clk': (2, 0)}, 0 fermate su 32 corse
 enum senza valore iniziale con reset al valore 0, accettato: clock {'clk': (2, 0), 'clk2': (6, 1)}, 0 fermate su 32 corse
-totale: 352 corse da 400 tick attivi, 0 fermate
+variabile di stato scritta da una funzione void con argomento output, accettata con 0: clock {'clk': (2, 0)}, 0 fermate su 32 corse
+registro scritto da always_ff senza valore iniziale, accettato con 0: clock {'clk': (2, 0)}, 0 fermate su 32 corse
+memoria di un elemento scritta con dati, accettata: clock {'clk': (2, 0)}, 0 fermate su 32 corse
+memoria vera scritta con dati, accettata: clock {'clk': (2, 0)}, 0 fermate su 32 corse
+totale: 576 corse da 400 tick attivi, 0 fermate

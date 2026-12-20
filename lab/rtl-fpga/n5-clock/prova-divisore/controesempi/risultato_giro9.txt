@@ -88,3 +88,56 @@ converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo di
   seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 8413c07e40b5686e, stati diversi 16; copia 1 diversa: ['uscita o0']
 == x_p6b.v
 ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: s1 (e,4:8,4:10)): circt-verilog
+
+# misura_giro9.sh, convertitore del giro 10 (0 scritto dal convertitore; MISURATO 20/12/2026)
+== x_p2.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 13e35411d606b50b, stati diversi 26; copia 1 diversa: ['r2', 'uscita o0']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 13e35411d606b50b, stati diversi 26; copia 1 diversa: ['r2', 'uscita o0']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 959a45c4c7e6f355, stati diversi 23; copia 1 diversa: ['r2', 'uscita o0']
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 959a45c4c7e6f355, stati diversi 23; copia 1 diversa: ['r2', 'uscita o0']
+== x_n3.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash fefce77cab5aea0e, stati diversi 16; copia 1 diversa: []
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash fefce77cab5aea0e, stati diversi 16; copia 1 diversa: []
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 4dcca1f13f092def, stati diversi 16; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 4dcca1f13f092def, stati diversi 16; copia 1 diversa: []
+== x_p9.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 82e8f8d4d9f23d31, stati diversi 26; copia 1 diversa: ['u0/r', 'uscita o0']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 82e8f8d4d9f23d31, stati diversi 26; copia 1 diversa: ['u0/r', 'uscita o0']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 73dff5654a44e4db, stati diversi 23; copia 1 diversa: ['u0/r', 'uscita o0']
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 73dff5654a44e4db, stati diversi 23; copia 1 diversa: ['u0/r', 'uscita o0']
+== x_g1.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash aac7400baca8ce67, stati diversi 17; copia 1 diversa: ['uscita o0', 'uscita o1']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash aac7400baca8ce67, stati diversi 17; copia 1 diversa: ['uscita o0', 'uscita o1']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 1bec85d7aa29e782, stati diversi 16; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 1bec85d7aa29e782, stati diversi 16; copia 1 diversa: []
+== x_p1.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash b9077ddea6269469, stati diversi 26; copia 1 diversa: ['r2', 'uscita o0']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash b9077ddea6269469, stati diversi 26; copia 1 diversa: ['r2', 'uscita o0']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 8c15446c7d04d54f, stati diversi 23; copia 1 diversa: ['r2', 'uscita o0']
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 8c15446c7d04d54f, stati diversi 23; copia 1 diversa: ['r2', 'uscita o0']
+== x_p5.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 549998beef28a0bc, stati diversi 26; copia 1 diversa: ['q', 'uscita o0']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 549998beef28a0bc, stati diversi 26; copia 1 diversa: ['q', 'uscita o0']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash cd0b7a868621e576, stati diversi 23; copia 1 diversa: ['q', 'uscita o0']
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash cd0b7a868621e576, stati diversi 23; copia 1 diversa: ['q', 'uscita o0']
+== x_p7.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.pa (e,3:20,3:22)): circt-v
+== x_p7b.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.ps (e,4:7,4:9)): circt-ver
+== x_bl.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 71663a78661832b2, stati diversi 2; copia 1 diversa: ['uscita o0']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 71663a78661832b2, stati diversi 2; copia 1 diversa: ['uscita o0']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 71663a78661832b2, stati diversi 1; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 71663a78661832b2, stati diversi 1; copia 1 diversa: []
+== x_ua.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: q.m (e,3:13
+== x_p4z.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 60d699caa36c30b3, stati diversi 16; copia 1 diversa: ['uscita o0']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 60d699caa36c30b3, stati diversi 16; copia 1 diversa: ['uscita o0']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 8413c07e40b5686e, stati diversi 16; copia 1 diversa: ['uscita o0']
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 8413c07e40b5686e, stati diversi 16; copia 1 diversa: ['uscita o0']
+== x_p6b.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 60d699caa36c30b3, stati diversi 16; copia 1 diversa: ['uscita o0']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 60d699caa36c30b3, stati diversi 16; copia 1 diversa: ['uscita o0']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 8413c07e40b5686e, stati diversi 16; copia 1 diversa: ['uscita o0']
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 8413c07e40b5686e, stati diversi 16; copia 1 diversa: ['uscita o0']
