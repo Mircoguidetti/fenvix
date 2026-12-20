@@ -93,7 +93,7 @@ più la revisione gstack ed esterna sul codice intero.
 | 8 tile: contro l'interprete, corsia 1, 16.011 cicli | 99.644 parole su 99.644 uguali | idem |
 | 16 tile: impronte di 16 corsie dopo 40.000 cicli contro quelle già nel repo (lotti vecchi, uguali all'interprete) | 16 su 16 uguali | `risultati/correttezza-16g16.txt` |
 | 16 tile: contro l'interprete, corsia 1, 40.011 cicli | 198.444 parole su 198.444 uguali (4.584 s, 11,2 GB) | idem |
-| chip finti: 1, 2, 3, 16, 23, 30, 64 tile; pezzi da 1, 7 e 1.000 nodi; B = 8 (AVX-512), B = 4 e B = 8 generico; ogni ciclo tutte le uscite e tutti i registri di 16 corsie | IN CORSA | `risultati/prove-chip-finti.txt` |
+| chip finti, 10 cicli, ogni ciclo tutte le uscite e tutti i registri di 16 corsie: B = 8 con AVX-512, 1, 2, 3, 16, 23, 30, 64 tile, pezzi da 7 e 1.000 nodi, semi 0-9 (140 casi); pezzi da 1 nodo, 3 e 23 tile (10); B = 4, 2, 23, 64 tile (30); B = 8 generico, 2, 30, 64 tile (15) | **195 casi su 195 uguali** | `risultati/prove-chip-finti.txt` |
 | 5 errori messi apposta nel generatore (valori troncati, nodo non salvato, niente R, porte non ricopiate prima del fronte, scritture dopo i registri) | tutti e 5 scoperti, in 8, 6, 6, 10 e 1 semi su 10 | `risultati/mutanti.txt` |
 
 I chip finti (`prova_strette.py`) hanno la forma dei chip veri: parte fuori prima e dopo i tile, porte, costante
