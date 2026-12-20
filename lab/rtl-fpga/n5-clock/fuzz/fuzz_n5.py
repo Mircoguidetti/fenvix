@@ -2,7 +2,10 @@
 
 Genera N piccoli moduli Verilog con i costrutti dei giri 5-7 mescolati: `++` e `--` (anche su 1 bit), `+=`,
 assegnamenti usati come espressione, `<=` e `=` sulla stessa variabile, funzioni che scrivono variabili non loro,
-variabili temporanee, `always @*`, due clock (anche in discesa) e reset asincrono attivo alto e attivo basso.
+variabili temporanee, `always @*`, due clock (anche in discesa) e reset asincrono attivo alto e attivo basso; dopo
+il giro 8 anche registri senza valore iniziale (che tengono se stessi o valgono una costante), e dalla rilettura del
+giro 8 un sotto-modulo con parametro usato una o due volte (registro con lo stesso nome di uno del top), tipi packed
+(struct e array), variabili di stato scritte solo con `=` e memorie (scritte con costanti o con dati).
 Per ogni modulo: convertitore v2 (converti2 + abbassa, che usa i controlli della v0); se accetta, confronto ciclo per
 ciclo contro Verilator (copia 0, confronto stretto di tutti i registri e memorie, prova2.corsa) nei modi "v2"
 (Interprete2) e "v0" (interprete della fase 1 sul .fnx abbassato). Verilator è usato così com'è.
@@ -46,8 +49,12 @@ def genera(r):
     # ingredienti del caso: ogni costrutto "pericoloso" c'è solo in una parte dei casi, così una parte dei moduli
     # passa il convertitore e il confronto con Verilator prova le forme accettate
     ing = {x for x in ("incr", "composto", "espr", "dly_bloc", "bloc_reg", "func", "comb_espr", "reset_locali",
-                       "senza_iniziale")
+                       "senza_iniziale", "sotto", "packed", "stato_bloc", "memoria")
            if r.random() < 0.3}
+    if r.random() < 0.4:
+        # casi "nuovi": solo i registri senza valore iniziale nelle forme della rilettura del giro 8, senza i costrutti
+        # che il convertitore ferma già, così una parte di questi casi arriva al confronto con Verilator
+        ing &= {"senza_iniziale", "sotto", "packed", "stato_bloc", "memoria"}
     fonti = ["a", "x", "x[0]", "x[3:2]"] + [n for n, _w, _v in regs]
     righe = []
     # registri senza valore iniziale (giro 8: circt-verilog toglie un registro con reset asincrono che tiene se
@@ -171,15 +178,77 @@ def genera(r):
             righe.append(f"  always @({fronte} {clk} or {ev}) if ({cond}) begin {inizio} end "
                          f"else begin {' '.join(corpo)} end")
         nb += 1
+    # rilettura del giro 8: registri senza valore iniziale in forme che il primo controllo non vedeva
+    uscite_extra, sotto_testo = [], ""
+
+    def blocco(corpo, reset_val=None):
+        clk = r.choice(["clka", "clkb"])
+        usati.add(clk)
+        if reset_val is None or r.random() < 0.4:
+            return f"  always @(posedge {clk}) begin {corpo} end"
+        if r.random() < 0.5:
+            return f"  always @(posedge {clk} or posedge rst) if (rst) begin {reset_val} end else begin {corpo} end"
+        return f"  always @(posedge {clk} or negedge rst_n) if (!rst_n) begin {reset_val} end else begin {corpo} end"
+
+    def forma(v, w):
+        """Scrittura di v (larghezza w): tiene se stesso, una costante sotto condizione, o un dato."""
+        c = r.getrandbits(w) if r.random() < 0.7 else 0
+        return r.choice([f"{v} <= {v};", f"if (x[0]) {v} <= {w}'d{c};", f"{v} <= x[{w - 1}:0];"]), c
+
+    if "sotto" in ing:
+        # sotto-modulo con un parametro, usato una o due volte: il suo registro ha lo stesso nome di un registro del
+        # top (r0), o r0_1, o il nome del modulo top (q)
+        nome = r.choice(["r0", "r0_1", "q"])
+        iniziale = "" if r.random() < 0.7 else " = 4'd3"
+        sc, _c = forma(nome, 4)
+        sc = sc.replace("4'd", "K ^ 4'd") if "if (x[0])" in sc and r.random() < 0.5 else sc
+        sotto_testo = (f"module s #(parameter [3:0] K = 4'd0)(input clk, input rst, input [3:0] x, output [3:0] y);\n"
+                       f"  reg [3:0] {nome}{iniziale};\n"
+                       + (f"  always @(posedge clk or posedge rst) if (rst) {nome} <= K; else begin {sc} end\n"
+                          if r.random() < 0.6 else f"  always @(posedge clk) begin {sc} end\n")
+                       + f"  assign y = {nome};\nendmodule\n")
+        for i in range(r.randint(1, 2)):
+            clk = r.choice(["clka", "clkb"])
+            usati.add(clk)
+            righe.append(f"  wire [3:0] sy{i};")
+            righe.append(f"  s #(.K(4'd{r.choice([0, r.getrandbits(4)])})) u{i}(.clk({clk}), .rst(rst), .x(x), "
+                         f".y(sy{i}));")
+            uscite_extra.append((f"sy{i}", 4))
+    if "packed" in ing:
+        if r.random() < 0.5:
+            righe.append("  typedef struct packed { logic [1:0] a; logic [1:0] b; } s_t;")
+            righe.append("  s_t pk;")
+        else:
+            righe.append("  logic [1:0][1:0] pk;")
+        sc, _c = forma("pk", 4)
+        righe.append(blocco(sc, f"pk <= 4'd{r.getrandbits(4)};"))
+        uscite_extra.append(("pk", 4))
+    if "stato_bloc" in ing:
+        # variabile del modulo scritta solo con `=` in un blocco con fronte e letta al fronte dopo (tiene lo stato)
+        righe.append("  reg [3:0] sv;")
+        righe.append("  reg [3:0] rs = 4'd0;")
+        c = r.getrandbits(4) if r.random() < 0.7 else 0
+        sv = r.choice([f"if (x[0]) sv = 4'd{c};", "sv = sv + x;", f"if (a) sv = 4'd{c}; else sv = sv;"])
+        righe.append(blocco(f"{sv} rs <= sv ^ x;"))
+        uscite_extra.append(("rs", 4))
+    if "memoria" in ing:
+        righe.append("  reg [3:0] mm [0:3];")
+        if r.random() < 0.5:
+            corpo = f"if (a) begin mm[0] <= 4'd{r.getrandbits(4)}; mm[1] <= 4'd{r.getrandbits(4)}; end"
+        else:
+            corpo = "if (a) mm[x[1:0]] <= x;"
+        righe.append(blocco(corpo))
+        righe.append("  wire [3:0] mo = mm[x[3:2]];")
+        uscite_extra.append(("mo", 4))
     tutti = [(n, larg[n]) for n, _w, _v in regs]
     r.shuffle(tutti)
     meta = len(tutti) // 2 or 1
     o0 = " ^ ".join(ext(n, w) for n, w in tutti[:meta])
-    o1 = " ^ ".join(ext(n, w) for n, w in tutti[meta:]) or "8'd0"
+    o1 = " ^ ".join([ext(n, w) for n, w in tutti[meta:]] + [ext(n, w) for n, w in uscite_extra]) or "8'd0"
     righe.append(f"  assign o0 = {o0};")
     righe.append(f"  assign o1 = {o1};")
-    testo = ("module q(input clka, input clkb, input rst, input rst_n, input a, input [3:0] x, output [7:0] o0, "
-             "output [7:0] o1);\n" + "\n".join(righe) + "\nendmodule\n")
+    testo = (sotto_testo + "module q(input clka, input clkb, input rst, input rst_n, input a, input [3:0] x, "
+             "output [7:0] o0, output [7:0] o1);\n" + "\n".join(righe) + "\nendmodule\n")
     return testo, sorted(usati)
 
 

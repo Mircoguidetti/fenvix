@@ -1,0 +1,90 @@
+# misura_giro9.sh, convertitore di oggi (MISURATO 20/12/2026)
+== x_p2.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.r2 (e,8:13,8:15)): circt-v
+== x_n3.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.cnt (e,8:13,8:16)): circt-
+== x_p9.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: s.r (e,3:13,3:14)): circt-ve
+== x_g1.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: sub.r (e,3:13,3:14)): circt-
+== x_p1.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.r2 (e,3:13,3:15)): circt-v
+== x_p5.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.q (e,3:13,3:14)): circt-ve
+== x_p7.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.pa (e,3:20,3:22)): circt-v
+== x_p7b.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.ps (e,4:7,4:9)): circt-ver
+== x_bl.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.t (e,3:13,3:14)): circt-ve
+== x_ua.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (array senza valore iniziale scritto solo con costanti: q.m (e,3:13,3:14)): circt-ve
+== x_p4z.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 60d699caa36c30b3, stati diversi 16; copia 1 diversa: ['uscita o0']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 60d699caa36c30b3, stati diversi 16; copia 1 diversa: ['uscita o0']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 8413c07e40b5686e, stati diversi 16; copia 1 diversa: ['uscita o0']
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 8413c07e40b5686e, stati diversi 16; copia 1 diversa: ['uscita o0']
+== x_p6b.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 60d699caa36c30b3, stati diversi 16; copia 1 diversa: ['uscita o0']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 60d699caa36c30b3, stati diversi 16; copia 1 diversa: ['uscita o0']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 8413c07e40b5686e, stati diversi 16; copia 1 diversa: ['uscita o0']
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 8413c07e40b5686e, stati diversi 16; copia 1 diversa: ['uscita o0']
+
+# misura_giro9.sh, convertitore del commit 32209875 (prima della rilettura del giro 8; FNX_CONVERTI)
+== x_p2.v
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0xd, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0xd, verilator 0x0
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0xd, verilator 0x0
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0xd, verilator 0x0
+== x_n3.v
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+== x_p9.v
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x5, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x5, verilator 0x0
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x5, verilator 0x0
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x5, verilator 0x0
+== x_g1.v
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o1 diversa: interprete 0x4, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o1 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o1 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o1 diversa: interprete 0x4, verilator 0x0
+== x_p1.v
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0xd, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0xd, verilator 0x0
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0xd, verilator 0x0
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0xd, verilator 0x0
+== x_p5.v
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0xd, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0xd, verilator 0x0
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0xd, verilator 0x0
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0xd, verilator 0x0
+== x_p7.v
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x5a, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x5a, verilator 0x0
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x5a, verilator 0x0
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x5a, verilator 0x0
+== x_p7b.v
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x5a, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x5a, verilator 0x0
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x5a, verilator 0x0
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x5a, verilator 0x0
+== x_bl.v
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): registro r diverso: interprete 0x4, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): registro r diverso: interprete 0x4, verilator 0x0
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash d6410dd25f27da33, stati diversi 1; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash d6410dd25f27da33, stati diversi 1; copia 1 diversa: []
+== x_ua.v
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x5, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x5, verilator 0x0
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x5, verilator 0x0
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x5, verilator 0x0
+== x_p4z.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 60d699caa36c30b3, stati diversi 16; copia 1 diversa: ['uscita o0']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 60d699caa36c30b3, stati diversi 16; copia 1 diversa: ['uscita o0']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 8413c07e40b5686e, stati diversi 16; copia 1 diversa: ['uscita o0']
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 8413c07e40b5686e, stati diversi 16; copia 1 diversa: ['uscita o0']
+== x_p6b.v
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: s1 (e,4:8,4:10)): circt-verilog

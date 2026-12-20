@@ -373,3 +373,9 @@ corse per giro, RIPORTATO dai revisori).
   ha questi registri nella grammatica, e con loro ha trovato lo stesso buco anche senza reset (`if (c) r <= 4;`):
   si ferma ogni registro senza valore iniziale che circt-verilog sostituisce con una costante diversa da 0 (deciso da
   Claude, da rivedere; i registri sostituiti con 0, come in PicoRV32, sono giusti e passano).
+- Rilettura del giro 8 (non pulita, 2 alti) e correzioni prima del giro 9 (Mirco 20/12: "Sì, correggo e giro 9"): il
+  registro sparito si cerca nel suo modulo (e in ogni hw.module che ne viene per i parametri) con il nome di
+  circt-verilog, non nel testo intero; il controllo vale anche per tipi packed, enum e variabili di stato scritte con
+  `=`; la sonda usa il valore iniziale 1 (e 0 se serve) con una conversione di tipo; si ferma anche la memoria senza
+  valore iniziale scritta solo con costanti; la prova a caso ha sotto-moduli con nomi uguali, tipi packed, variabili
+  di stato con `=` e memorie.

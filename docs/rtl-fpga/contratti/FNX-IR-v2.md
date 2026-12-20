@@ -97,17 +97,29 @@ asincrono). Dal convertitore v0 (Q5, valgono anche per la v1 a più clock): `++`
 (`a ^ (k += 1)`, `k++` dentro un'espressione, anche in `always @*` e nelle funzioni); una funzione o task che scrive
 una variabile non sua (del modulo o con un nome gerarchico); una variabile scritta con `<=` e anche con `=` (o
 `++`, `+=`) nello stesso blocco con fronte (circt-verilog 1.165 perde il `<=`); dal giro 8 un registro senza
-valore iniziale (variabile semplice, non array), scritto con `<=` in un blocco con fronte, che circt-verilog
-sostituisce con una costante diversa da 0 (succede quando può valere solo una costante o tenere se stesso: `if (r)
-q <= 110; else q <= q;` con reset asincrono, o `if (c) q <= 4;` senza reset; il modello darebbe la costante anche
-prima della prima scrittura, dove Verilator dà X, 0 nella copia 0). Il controllo cerca il nome del registro nel testo
-MLIR finale (attributi `name` e `namehint`); per ogni registro sparito rifà `circt-verilog --ir-hw` con `initial
-NOME = '0;` dopo la dichiarazione e legge i valori che il registro può prendere (foglie costanti dei `comb.mux` del
-suo `next` e del reset): si accetta solo se sono tutti 0 o se il registro sparisce anche così. Con un valore
-iniziale nella dichiarazione il registro resta e si accetta. Prima era un limite scritto qui e non fermato
-(revisore esterno del codice, giro 5); trovato di nuovo dalla prova a caso della revisione gstack del giro 8 (con
-reset asincrono) e dalla prova a caso dopo il giro 8 (senza reset). Gli array (memorie) senza valore iniziale non
-sono controllati.
+valore iniziale (variabile del modulo, anche in un blocco generate, di tipo intero, enum o packed: struct e array
+packed), scritto in un blocco con fronte con `<=` o con `=` (variabile di stato), che circt-verilog sostituisce con
+una costante diversa da 0 (succede quando può valere solo una costante o tenere se stesso: `if (r) q <= 110; else
+q <= q;` con reset asincrono, `if (c) q <= 4;` senza reset, `if (c) t = 4;` con t letta al fronte dopo; il modello
+darebbe la costante anche prima della prima scrittura, dove Verilator dà X, 0 nella copia 0). Il controllo cerca il
+registro nel suo modulo, in ogni hw.module che ne viene (uno per insieme di parametri), con il nome che gli dà
+circt-verilog (prefisso del blocco generate, `f[0]` diventa `f_0.`), sul testo di circt-opt prima
+dell'appiattimento; per ogni registro sparito rifà la conversione con `initial NOME = type(NOME)'(1);` dopo la
+dichiarazione (con un valore iniziale circt-verilog tiene il registro) e legge i valori che il registro può prendere
+(foglie costanti dei `comb.mux` del suo `next` e del reset): si accetta solo se sono tutti 0; se il registro
+sparisce anche così (tiene solo se stesso, o è una temporanea scritta con `=`), rifà con `'(0)` e accetta se sparisce
+anche lì o resta con valori 0. Nei blocchi generate un registro che sparisce anche con la sonda si ferma. Per un
+tipo packed (struct, array packed) la sonda non risponde (con `initial` su un tipo packed circt-verilog fa un
+`llhd.sig`, MISURATO), quindi un registro packed senza valore iniziale che circt-verilog toglie si ferma sempre, anche
+quando la costante è 0 (fermata di troppo: si scrive come vettore di bit, come dice il messaggio). Si ferma
+anche un array unpacked (memoria) senza valore iniziale scritto in un blocco con fronte solo con costanti
+(circt-verilog lo toglie; la sonda con un valore iniziale per un array non si può fare, MISURATO). Con un valore
+iniziale nella dichiarazione il registro resta e si accetta. Storia: limite non fermato fino al giro 8 (revisore
+esterno del codice, giro 5); fermato dal giro 8 (prova a caso della revisione gstack, con reset asincrono; prova a
+caso dopo il giro 8, senza reset); la rilettura del giro 8 ha trovato il controllo ingannato da nomi uguali in altri
+moduli e cieco su tipi packed, variabili di stato con `=` e memorie, corretto prima del giro 9. Limite: una memoria
+che circt-verilog toglie anche se scritta con dati che diventano costanti solo sotto una condizione non è
+controllata.
 
 ## 5. Banco e guscio a più clock (D9, D10; MISURATO in T10, `lab/rtl-fpga/n5-clock/guscio/`)
 

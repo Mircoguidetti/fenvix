@@ -29,6 +29,13 @@ COSTRUTTI = {
     "if dentro il blocco": r"if \(\w+.* != 0\)",
     "registro senza valore iniziale": r"reg \[\d+:0\] r\d+;",
     "registro che tiene se stesso (r <= r)": r"\b(r\d+) <= \1;",
+    "sotto-modulo con parametro": r"^module s ",
+    "sotto-modulo usato due volte": r"\bu1\(",
+    "registro del sotto-modulo senza valore iniziale": r"reg \[3:0\] (r0|r0_1|q);",
+    "tipo packed (struct o array)": r"\bpk;",
+    "variabile di stato scritta solo con =": r"reg \[3:0\] sv;",
+    "memoria scritta con costanti": r"mm\[0\] <= ",
+    "memoria scritta con dati": r"mm\[x\[1:0\]\] <= ",
 }
 
 

@@ -128,6 +128,21 @@ CASI = {
         "reg [3:0] r, m; reg [7:0] z = 8'd0; always @(posedge clk2 or posedge rst) if (rst) begin r <= 4'd0; "
         "m <= 4'd1; end else begin if (x[0]) r <= 4'd0; m <= x[3:0]; end "
         "always @(posedge clk) z <= x ^ {4'b0, r}; assign y = z;", ["clk=2", "clk2=6@1"], None),
+    # rilettura del giro 8 (gstack/41, gstack/42): tipi packed, variabili di stato scritte con `=`, memorie, enum
+    "struct packed senza valore iniziale che vale 5a o tiene se stessa": (
+        "typedef struct packed { logic [3:0] p; logic [3:0] q; } s_t; s_t r; reg [7:0] z = 8'd0; "
+        "always @(posedge clk2) if (x[0]) r <= 8'h5a; always @(posedge clk) z <= x ^ r; assign y = z;",
+        ["clk=2", "clk2=6@1"], "senza valore iniziale tolto"),
+    "variabile di stato scritta solo con = che vale 4 o tiene se stessa": (
+        "reg [3:0] t; reg [7:0] z = 8'd0; always @(posedge clk) begin if (x[0]) t = 4'd4; z <= x ^ {4'b0, t}; end "
+        "assign y = z;", ["clk=2"], "senza valore iniziale tolto"),
+    "memoria senza valore iniziale scritta solo con costanti": (
+        "reg [3:0] m [0:1]; always @(posedge clk) if (a) begin m[0] <= 4'd5; m[1] <= 4'd6; end "
+        "assign y = {m[1], m[0]};", ["clk=2"], "array senza valore iniziale scritto solo con costanti"),
+    "enum senza valore iniziale con reset al valore 0, accettato": (
+        "typedef enum logic [1:0] {A = 2'd0, B = 2'd2} e_t; e_t s; reg [7:0] z = 8'd0, w = 8'd0; "
+        "always @(posedge clk2 or posedge rst) if (rst) s <= A; else s <= s; always @(posedge clk2) w <= x; "
+        "always @(posedge clk) z <= w ^ {6'b0, s}; assign y = z;", ["clk=2", "clk2=6@1"], None),
 }
 
 # strada FIRRTL: clock scelto con un mux (seq.clock_mux)

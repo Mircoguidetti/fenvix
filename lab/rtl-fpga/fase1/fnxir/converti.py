@@ -266,8 +266,9 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
     sbagliate += bloccanti_letti_da_altri_blocchi(sempre, per_indirizzo, albero)
     sbagliate += incrementi_di_un_bit(albero, posizioni_incrementi, per_indirizzo)
     sbagliate += scritture_dentro_espressioni(albero)
-    sonda = {"candidati": registri_senza_iniziale(sempre, per_indirizzo), "testo": testo,
-             "lingua": lingua[1] if lingua else None}
+    candidati, array_costanti = registri_senza_iniziale(albero, per_indirizzo)
+    sonda = {"candidati": candidati, "array_costanti": array_costanti, "moduli": _nomi_moduli(albero),
+             "testo": testo, "lingua": lingua[1] if lingua else None}
     return trovati, zeri_su_segno + sbagliate, sonda
 
 
@@ -846,145 +847,251 @@ def mlir_da_verilog(file_v, top, definizioni=()):
                                         "--mlir-print-debuginfo", "--mlir-print-ir-before=llhd-deseq"], pulito,
                                        con_stderr=True)
     _ferma_se_cicli(prima_di_deseq)
-    spariti = registri_diversi_da_zero(senza_iniziale, generico, top)
+    if senza_iniziale and senza_iniziale["array_costanti"]:
+        raise ErroreConversione(
+            f"costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (array senza "
+            f"valore iniziale scritto solo con costanti: {'; '.join(senza_iniziale['array_costanti'][:10])}): "
+            f"circt-verilog lo sostituisce con le costanti anche prima della prima scrittura, dove Verilator dà X; "
+            f"scrivere i valori iniziali in un registro semplice o con un reset (Q5)")
+    spariti = registri_diversi_da_zero(senza_iniziale, pulito, top) if senza_iniziale else []
     if spariti:
         raise ErroreConversione(
             f"costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro "
             f"senza valore iniziale tolto da circt-verilog: {'; '.join(spariti[:10])}): circt-verilog lo sostituisce "
             f"con una costante (il valore di reset o l'unico valore scritto) anche prima della prima scrittura, dove "
-            f"Verilator dà X; dare un valore iniziale nella dichiarazione (Q5)")
+            f"Verilator dà X; dare un valore iniziale nella dichiarazione (per un array packed o una struct: "
+            f"scriverlo come vettore di bit con un valore iniziale) (Q5)")
     return generico, {"chiamate_vuote_tolte": tolte}
 
 
-def registri_senza_iniziale(sempre, per_indirizzo):
-    """Q5-quinquies (revisori del codice N5, giri 5 e 8, e prova a caso dopo il giro 8, MISURATO): variabili scritte
-    con `<=` in un blocco con fronte (nella lista di sensibilità o nel corpo) e senza valore iniziale nella
-    dichiarazione (solo variabili semplici, non array). Se il registro può valere solo una costante o tenere se
-    stesso (`if (r) q <= 3; else q <= q;` con reset asincrono, o `if (c) q <= 4;` senza reset), circt-verilog 1.165
-    lo toglie e mette la costante anche prima
-    della prima scrittura, dove Verilator dà X (0 nella copia 0): risultato diverso in silenzio. Restituisce
-    (nome, posizione) per il controllo sul testo MLIR (registri_spariti)."""
-    out = []
-    for b in sempre:
+_TIPI_REGISTRO = ("BASICDTYPE", "ENUMDTYPE", "PACKARRAYDTYPE", "STRUCTDTYPE", "UNIONDTYPE")
+
+
+def _nomi_moduli(albero):
+    return {x.get("origName", x.get("name")) for x in _nodi(albero) if x.get("type") == "MODULE"}
+
+
+def _contesto(albero):
+    """Blocchi always/initial con il loro modulo, e per ogni variabile del modulo (anche dentro un blocco generate)
+    (modulo, prefisso del blocco generate come lo scrive circt-verilog: `f[0]` di Verilator diventa `f_0.`)."""
+    blocchi, variabili = [], {}
+    pila = [(albero, None, "", None)]
+    while pila:
+        n, modulo, prefisso, genitore = pila.pop()
+        if isinstance(n, list):
+            pila.extend((x, modulo, prefisso, genitore) for x in n)
+            continue
+        if not isinstance(n, dict):
+            continue
+        t = n.get("type")
+        if t == "MODULE":
+            modulo, prefisso = n.get("origName", n.get("name")), ""
+        elif t == "GENBLOCK":
+            prefisso += re.sub(r"\[(\d+)\]", r"_\1", str(n.get("name", ""))) + "."
+        elif t in ("ALWAYS", "INITIAL") and modulo is not None:
+            blocchi.append((n, modulo))
+        elif t == "VAR" and genitore in ("MODULE", "GENBLOCK") and modulo is not None:
+            variabili[n.get("addr")] = (modulo, prefisso)
+        for v in n.values():
+            if isinstance(v, (dict, list)):
+                pila.append((v, modulo, prefisso, t))
+    return blocchi, variabili
+
+
+def registri_senza_iniziale(albero, per_indirizzo):
+    """Q5-quinquies (revisori del codice N5, giri 5 e 8, prova a caso e rilettura dopo il giro 8, MISURATO):
+    variabili del modulo (anche in un blocco generate) senza valore iniziale nella dichiarazione, scritte in un blocco
+    con fronte (nella lista di sensibilità o nel corpo) con `<=` o con `=`. Se il registro può valere solo una
+    costante o tenere se stesso (`if (r) q <= 3; else q <= q;` con reset asincrono, `if (c) q <= 4;` senza reset, o
+    `if (c) t = 4;` con t letta al fronte dopo), circt-verilog 1.165 lo toglie e mette la costante anche prima della
+    prima scrittura, dove Verilator dà X (0 nella copia 0): risultato diverso in silenzio.
+    Restituisce (candidati, array_costanti): candidati = dizionari con modulo, nome come in circt-verilog (con il
+    prefisso del blocco generate), nome nel testo, posizione e modo di scrittura ("<=" o "="), per i tipi interi,
+    enum e packed (controllo sul testo MLIR, registri_diversi_da_zero); array_costanti = array unpacked senza valore
+    iniziale scritti in un blocco con fronte solo con costanti (circt-verilog li toglie; per un array la sonda con un
+    valore iniziale non si può fare, MISURATO)."""
+    blocchi, variabili = _contesto(albero)
+    candidati, array = {}, {}
+    for b, _modulo in blocchi:
         if not any(x.get("type") == "SENITEM" and x.get("edgeType") in ("POS", "NEG", "BOTH") for x in _nodi(b)):
             continue
         for x in _nodi(b.get("stmtsp", [])):
-            if x.get("type") != "ASSIGNDLY":
+            if x.get("type") not in ("ASSIGNDLY", "ASSIGN"):
                 continue
             for y in _bersagli(x.get("lhsp", [])):
                 var = per_indirizzo.get(y.get("varp"), {})
-                # solo variabili semplici (intero o enum), le sole a cui la v0 permette un valore iniziale (Q2d): gli
-                # array (memorie) non sono controllati qui
-                if var and not var.get("hasUserInit") and _tipo(per_indirizzo, var).get("type") in ("BASICDTYPE",
-                                                                                                    "ENUMDTYPE"):
-                    out.append((var.get("origName", var.get("name", "?")), var.get("loc", "?")))
-    return sorted(set(out))
-
-
-def registri_spariti(candidati, testo_mlir):
-    """Q5-quinquies: i candidati di registri_senza_iniziale che nel testo MLIR finale non hanno nessun nome
-    (attributo `name` o `namehint`, anche con un prefisso di istanza o un suffisso `_N`)."""
-    nomi = set(re.findall(r'(?:name|namehint) = "([^"]*)"', testo_mlir))
-    spariti = []
-    for nome, loc in candidati:
-        m = re.compile(r"(?:^|.*[./])" + re.escape(nome) + r"(?:_\d+)*$")
-        if not any(m.match(x) for x in nomi):
-            spariti.append((nome, loc))
-    return spariti
-
-
-def _valori_costanti_dei_registri(testo_hw, nomi):
-    """Per ogni registro `%NOME = seq.firreg ...` del testo di `circt-verilog --ir-hw` (forma non generica): l'insieme
-    dei valori che può prendere seguendo `next` e il valore di reset attraverso `comb.mux`, con il registro stesso
-    tolto. Restituisce {nome: insieme di interi} solo se ogni foglia è una `hw.constant` o il registro stesso;
-    altrimenti {nome: None}. Un nome che non c'è (o c'è in più moduli) dà None."""
-    out = {}
-    for corpo in re.findall(r"hw\.module[^{]*\{(.*?)\n  \}", testo_hw, flags=re.S):
-        defin = {}
-        for riga in corpo.split("\n"):
-            m = re.match(r"\s*(%[\w$.-]+) = (.*?)(?: loc\(.*\))?\s*$", riga)
-            if m:
-                defin[m.group(1)] = m.group(2)
-        for nome in nomi:
-            reg = defin.get(f"%{nome}")
-            if reg is None or not reg.startswith("seq.firreg "):
-                continue
-            if nome in out:
-                out[nome] = None
-                continue
-            m = re.match(r"seq\.firreg (%[\w$.-]+) clock %[\w$.-]+(?: reset (?:async|sync) %[\w$.-]+, "
-                         r"(%[\w$.-]+))?(?: preset -?\d+)? : i\d+$", reg)
-            if not m:
-                out[nome] = None
-                continue
-            valori, pila, visti = set(), [x for x in m.groups() if x], set()
-            while pila and valori is not None:
-                v = pila.pop()
-                if v == f"%{nome}" or v in visti:
+                if not var or var.get("hasUserInit") or var.get("addr") not in variabili \
+                        or str(var.get("name", "")).startswith("__V"):
+                    # __V...: variabili fatte da Verilator, non nel testo
                     continue
-                visti.add(v)
-                d = defin.get(v, "")
-                c = re.fullmatch(r"hw\.constant (true|false|-?\d+)(?: : i\d+)?", d)
-                mx = re.fullmatch(r"comb\.mux (?:bin )?%[\w$.-]+, (%[\w$.-]+), (%[\w$.-]+) : i\d+", d)
-                if c:
-                    k = c.group(1)
-                    valori.add(1 if k == "true" else 0 if k == "false" else int(k))
-                elif mx:
-                    pila += [mx.group(1), mx.group(2)]
-                else:
-                    valori = None
-            out[nome] = valori
-    return out
+                modulo, prefisso = variabili[var["addr"]]
+                nome = var.get("origName", var.get("name", "?"))
+                tipo = _tipo(per_indirizzo, var).get("type")
+                if tipo in _TIPI_REGISTRO:
+                    chiave = (modulo, prefisso + nome, var.get("loc", "?"))
+                    d = candidati.setdefault(chiave, {"modulo": modulo, "nome": prefisso + nome, "testo": nome,
+                                                      "loc": var.get("loc", "?"), "scrittura": "="})
+                    if x.get("type") == "ASSIGNDLY":
+                        d["scrittura"] = "<="
+                elif tipo == "UNPACKARRAYDTYPE":
+                    destra = x.get("rhsp", [])
+                    destra = destra[0] if isinstance(destra, list) and destra else destra
+                    a = array.setdefault((modulo, prefisso + nome, var.get("loc", "?")), [])
+                    a.append(isinstance(destra, dict) and destra.get("type") == "CONST")
+    return ([candidati[k] for k in sorted(candidati)],
+            [f"{m}.{n} ({loc})" for (m, n, loc), c in sorted(array.items()) if all(c)])
 
 
-def registri_diversi_da_zero(sonda, testo_mlir, top):
-    """Q5-quinquies (prova a caso dopo il giro 8 dei revisori del codice N5, MISURATO): circt-verilog 1.165 toglie
-    un registro senza valore iniziale che può valere solo una costante C o tenere se stesso, e mette C anche prima
-    della prima scrittura. Verilator parte da 0 (copia 0; X nello standard): il modello è uguale solo se C = 0. Sonda:
-    lo stesso testo preprocessato con `initial NOME = '0;` dopo la dichiarazione di ogni registro tolto (con un valore
-    iniziale circt-verilog non lo toglie, MISURATO), `circt-verilog --ir-hw`, e i valori che il registro può prendere
-    (`_valori_costanti_dei_registri`): si accetta solo se sono tutti 0, o se il registro sparisce anche con il valore
-    iniziale 0 (mai letto, o costante uguale a 0); così PicoRV32, che ha registri tolti con costante 0 e registri mai
-    letti, passa. Se la sonda non si può fare (dichiarazione non trovata, circt-verilog fallisce, valori non
-    costanti) il registro si ferma. Restituisce i registri da fermare, come testo."""
-    spariti = registri_spariti(sonda["candidati"], testo_mlir) if sonda else []
+def _moduli_hw(testo_hw):
+    """{nome del hw.module: corpo} del testo non generico."""
+    return {m.group(1): m.group(2) for m in
+            re.finditer(r"^  hw\.module (?:private |public )?@([\w$.]+)\(.*?\{\n(.*?)\n  \}$", testo_hw,
+                        flags=re.S | re.M)}
+
+
+def _registri_hw(corpo):
+    """Nomi dei registri e segnali di un corpo di hw.module (nome SSA e attributo `name`)."""
+    nomi = set()
+    for riga in corpo.split("\n"):
+        m = re.match(r"\s*%([\w$.-]+) = (?:seq\.firreg|seq\.compreg|llhd\.sig)\b(.*)$", riga)
+        if m:
+            nomi.add(m.group(1))
+            nomi.update(re.findall(r'\bname "([^"]*)"', m.group(2)))
+    return nomi
+
+
+def _varianti(modulo, moduli_hw, moduli_verilog):
+    """I hw.module che vengono dal modulo Verilog (uno per ogni insieme di parametri: s, s_0, s_1, ...)."""
+    return [h for h in moduli_hw if re.fullmatch(re.escape(modulo) + r"(?:_\d+)*", h)
+            and (h == modulo or h not in moduli_verilog)]
+
+
+def _valori_costanti(corpo, nome):
+    """Valori che il registro `%nome = seq.firreg` del corpo può prendere seguendo `next` e il valore di reset
+    attraverso `comb.mux`, con il registro stesso tolto: insieme di interi se ogni foglia è una `hw.constant` o il
+    registro stesso, altrimenti None (anche se il registro non c'è)."""
+    defin = {}
+    for riga in corpo.split("\n"):
+        m = re.match(r"\s*(%[\w$.-]+) = (.*?)(?: loc\(.*\))?\s*$", riga)
+        if m:
+            defin[m.group(1)] = m.group(2)
+    reg = defin.get(f"%{nome}", "")
+    m = re.match(r"seq\.firreg (%[\w$.-]+) clock %[\w$.-]+(?: reset (?:async|sync) %[\w$.-]+, (%[\w$.-]+))?"
+                 r"(?: preset -?\d+)? : i\d+$", reg)
+    if not m:
+        return None
+    valori, pila, visti = set(), [x for x in m.groups() if x], set()
+    while pila:
+        v = pila.pop()
+        if v == f"%{nome}" or v in visti:
+            continue
+        visti.add(v)
+        d = defin.get(v, "")
+        c = re.fullmatch(r"hw\.constant (true|false|-?\d+)(?: : i\d+)?", d)
+        mx = re.fullmatch(r"comb\.mux (?:bin )?%[\w$.-]+, (%[\w$.-]+), (%[\w$.-]+) : i\d+", d)
+        if c:
+            k = c.group(1)
+            valori.add(1 if k == "true" else 0 if k == "false" else int(k))
+        elif mx:
+            pila += [mx.group(1), mx.group(2)]
+        else:
+            return None
+    return valori
+
+
+def _hw_per_moduli(pulito):
+    """Gli stessi passi di circt-opt di mlir_da_verilog, senza l'appiattimento dei moduli, in forma non generica."""
+    return _esegui([_strumento("circt-opt"), *[x for x in PASSI_CIRCT_OPT if x != "--hw-flatten-modules"]], pulito)
+
+
+def registri_diversi_da_zero(sonda, pulito, top):
+    """Q5-quinquies: dei candidati di registri_senza_iniziale, quelli che circt-verilog sostituisce con una costante
+    diversa da 0 (il modello è uguale a Verilator, che parte da 0 nella copia 0, solo se la costante è 0).
+    1) Per ogni candidato si cerca il registro nel suo modulo, in ogni hw.module che viene da quel modulo (uno per
+    insieme di parametri), con il nome come lo scrive circt-verilog (prefisso del blocco generate): non nel testo
+    intero, dove un nome uguale in un altro modulo lo nasconderebbe (rilettura del giro 8, MISURATO).
+    2) Per i candidati spariti in almeno un hw.module, sonda: lo stesso testo preprocessato con
+    `initial NOME = type(NOME)'(1);` dopo la dichiarazione (con un valore iniziale diverso dal valore di reset e da
+    quello scritto circt-verilog non toglie il registro, MISURATO; il valore 1 tiene il registro anche quando vale
+    solo 0, per esempio reset a 0 che tiene se stesso; la conversione di tipo vale anche per enum e packed), gli
+    stessi passi, e in ogni hw.module dove era sparito i valori che il registro può prendere seguendo `next` e il
+    reset (`_valori_costanti`, il valore iniziale non conta): si accetta solo se sono tutti 0.
+    3) Se il registro sparisce anche con il valore iniziale 1 (registro che tiene solo se stesso, mai scritto davvero,
+    o variabile temporanea scritta con `=` che non tiene stato), sonda con il valore iniziale 0: si accetta se
+    sparisce anche lì (circt-verilog lo sostituisce con 0, come Verilator) o se resta con valori tutti 0; un
+    registro con reset a 1 che tiene se stesso resta con 0 e dà {1}, e si ferma. Nei blocchi generate niente
+    punto 3: si ferma. Tutto il resto (modulo non trovato, dichiarazione non trovata,
+    circt-verilog che fallisce, valori non costanti) si ferma. Restituisce i registri da fermare, come testo."""
+    moduli = _moduli_hw(_hw_per_moduli(pulito))
+    spariti = []
+    for c in sonda["candidati"]:
+        varianti = _varianti(c["modulo"], moduli, sonda["moduli"])
+        dove = [h for h in varianti if c["nome"] not in _registri_hw(moduli[h])]
+        if dove or not varianti:
+            spariti.append((c, dove))
     if not spariti:
         return []
     righe = sonda["testo"].split("\n")
     inserimenti, restano = [], []
-    for nome, loc in spariti:
-        m = re.fullmatch(r"[a-z]+,(\d+):(\d+),\d+:\d+", str(loc))
-        r, c = (int(m.group(1)) - 1, int(m.group(2)) - 1) if m else (len(righe), 0)
-        if r >= len(righe) or righe[r][c:c + len(nome)] != nome:
-            restano.append((nome, loc))
+    for c, dove in spariti:
+        m = re.fullmatch(r"[a-z]+,(\d+):(\d+),\d+:\d+", str(c["loc"]))
+        r, col = (int(m.group(1)) - 1, int(m.group(2)) - 1) if m else (len(righe), 0)
+        if not dove or r >= len(righe) or righe[r][col:col + len(c["testo"])] != c["testo"]:
+            restano.append(c)
             continue
         # primo `;` dopo il nome (fine della dichiarazione, o dell'intestazione per una porta)
-        rr, cc = r, c + len(nome)
+        rr, cc = r, col + len(c["testo"])
         while rr < len(righe) and ";" not in righe[rr][cc:]:
             rr, cc = rr + 1, 0
         if rr >= len(righe):
-            restano.append((nome, loc))
+            restano.append(c)
             continue
-        inserimenti.append((rr, righe[rr].index(";", cc) + 1, f" initial {nome} = '0;", (nome, loc)))
-    if inserimenti:
+        inserimenti.append((rr, righe[rr].index(";", cc) + 1, c, dove))
+
+    def sonda_con(valore):
         import tempfile
-        for rr, cc, frase, _c in sorted(inserimenti, key=lambda x: (x[0], x[1]), reverse=True):
-            righe[rr] = righe[rr][:cc] + frase + righe[rr][cc:]
-        testo = ("`begin_keywords \"" + sonda["lingua"] + "\"\n" if sonda["lingua"] else "") + "\n".join(righe)
+        nuove, fatte = list(righe), set()
+        for rr, cc, c, _d in sorted(inserimenti, key=lambda x: (x[0], x[1]), reverse=True):
+            frase = f" initial {c['testo']} = type({c['testo']})'({valore});"
+            if (rr, cc, frase) not in fatte:
+                nuove[rr] = nuove[rr][:cc] + frase + nuove[rr][cc:]
+                fatte.add((rr, cc, frase))
+        testo = ("`begin_keywords \"" + sonda["lingua"] + "\"\n" if sonda["lingua"] else "") + "\n".join(nuove)
         try:
             with tempfile.TemporaryDirectory(prefix="fnx_sonda_") as tmp:
                 f = os.path.join(tmp, "sonda.sv")
                 with open(f, "w") as h:
                     h.write(testo)
                 hw = _esegui([_strumento("circt-verilog"), "--ir-hw", f"--top={top}", f])
-            valori = _valori_costanti_dei_registri(hw, [x[3][0] for x in inserimenti])
-            # tolto anche con il valore iniziale 0: registro mai letto, o costante uguale al valore iniziale (0)
-            tolti = {x[3][0] for x in inserimenti if x[3][0] not in valori
-                     and not re.search(r"%" + re.escape(x[3][0]) + r"\b|\"" + re.escape(x[3][0]) + r"\"", hw)}
+            return _moduli_hw(_hw_per_moduli(togli_coroutine_vuote(hw)[0]))
         except ErroreConversione:
-            valori, tolti = {}, set()
-        restano += [x[3] for x in inserimenti if valori.get(x[3][0]) != {0} and x[3][0] not in tolti]
-    return [f"{nome} ({loc})" for nome, loc in sorted(set(restano))]
+            return None
+
+    if inserimenti:
+        # sonda 1: valore iniziale 1; dove il registro sparisce anche così, sonda 0 (vedi sopra)
+        uno, zero = sonda_con(1), None
+        for _rr, _cc, c, dove in inserimenti:
+            for h in dove:
+                corpo = (uno or {}).get(h)
+                if corpo is None:
+                    restano.append(c)
+                    break
+                if c["nome"] in _registri_hw(corpo):
+                    if _valori_costanti(corpo, c["nome"]) != {0}:
+                        restano.append(c)
+                        break
+                    continue
+                if "." in c["nome"]:
+                    restano.append(c)
+                    break
+                if zero is None:
+                    zero = sonda_con(0) or {}
+                corpo0 = zero.get(h)
+                if corpo0 is None or (c["nome"] in _registri_hw(corpo0)
+                                      and _valori_costanti(corpo0, c["nome"]) != {0}):
+                    restano.append(c)
+                    break
+    return sorted({f"{c['modulo']}.{c['nome']} ({c['loc']})" for c in restano})
 
 
 def _ferma_se_cicli(prima_di_deseq):
