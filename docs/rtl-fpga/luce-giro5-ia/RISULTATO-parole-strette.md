@@ -15,7 +15,8 @@ DICHIARATO (detto dalla macchina o da un venditore, non controllato).
 
 - **MISURATO:** lotti a parole strette a 4, 8 e 16 tile; correttezza contro i lotti di oggi (impronte di tutte le 16
   corsie e dump della corsia 1) e contro l'interprete della fase 1 (4, 8 e 16 tile, corsia 1, fino a 40.011 cicli); chip finti
-  da 1 a 64 tile contro l'interprete; 5 errori messi apposta scoperti dalla prova; velocità contro Verilator a 4, 8 e
+  da 1 a 64 tile contro l'interprete, anche con tutte le forme larghe di `mul/div/mod`, `shrs` e confronti con segno
+  visibili (`--larghe`); 5 errori messi apposta nel generatore e 11 nelle forme larghe, tutti scoperti dalla prova; velocità contro Verilator a 4, 8 e
   16 tile con 8 e 16 corsie, 3 serie per chip (15-19 corse), più un secondo modo di misura; stato toccato a ogni ciclo
   contato sul codice generato; dimensione del codice; quanto conta AVX-512 a 16 tile.
 - Le 16 corsie del banco del giro 4 sono 4 test diversi (reset di 8, 9, 10, 11 cicli) ripetuti 4 volte: "impronte di 16
@@ -253,3 +254,18 @@ non c'è) + revisore esterno nuovo (un'altra istanza di Claude, solo i file e la
   le forme strette hanno comunque centinaia di nodi visti per operazione. `conta_larghe_finti.py` ripeteva a mano i
   limiti: ora usa `attiva_larghe()` di `prova_strette.py`.
 - Aperti: nessuno.
+
+**Giro 5** (commit `269154a2`, due revisori nuovi).
+- gstack `review`: **pulito**, 0 CRITICO, 0 ALTO, 0 MEDIO, 0 BASSO. Ha contato 4.701 nodi larghi su 4.701 che sono
+  direttamente un'uscita o il valore futuro di un registro, nessuno costante; 32 errori suoi, uno per ogni coppia
+  (operazione, larghezza) delle forme messe apposta, su un seme nuovo (730): 32 su 32 scoperti; `mutanti_larghe.py`
+  rifatto (11 su 11) e i "nodi cambiati" ricontati identici; 156 chip senza `--larghe` identici a quelli di `2de3877b`.
+- Revisore esterno: **pulito**, 0 CRITICO, 0 ALTO, 0 MEDIO, 0 BASSO. Ha rifatto i 36 casi a B = 8 (identici al file) e 2
+  dei 12 a B = 4 e generico; gli 11 errori su 3 semi (tutti scoperti) più 6 suoi sul segno (`divs→divu`, `slt→ult`, …),
+  tutti scoperti in 6 semi su 6; 336 confronti dei chip senza `--larghe` con tre commit di prima: 0 diversi.
+- Note non contate: la quota dei nodi di base che arriva a un valore confrontato è 28,7% (scritto "circa 25%");
+  `mutanti_larghe.py` scrive in una cartella fissa, `/tmp/mutanti_larghe/`.
+- Aperti: nessuno.
+
+**In tutto: 5 giri.** Rilievi per giro (gstack + esterno): giro 1, 0 CRITICO, 0 ALTO, 5 MEDI, 4 BASSI; giro 2, 1 BASSO;
+giro 3, 3 BASSI; giro 4, 2 ALTI (lo stesso rilievo dai due), 1 BASSO; giro 5, nessuno. Esito dell'ultimo giro: pulito.
