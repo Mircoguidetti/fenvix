@@ -158,7 +158,8 @@ packed senza valore iniziale che circt-verilog toglie si ferma sempre, anche qua
 troppo, sezione 9). Si ferma
 anche una memoria (array unpacked) senza valore iniziale scritta in un blocco con fronte solo con costanti
 (per gli array la sonda non si può fare: circt-verilog sbaglia il valore iniziale di un array, MISURATO). PicoRV32 ha
-9 registri spariti, tutti accettati così, e il suo `.fnx` non cambia. Casi: `rc.v` (reset asincrono, due clock) e
+11 registri spariti (9 scritti con `<=` e 2 variabili scritte con `=`, `current_pc` e `next_irq_pending`; numero
+corretto dopo il giro 9, rifatto dai due revisori), tutti accettati così, e il suo `.fnx` non cambia. Casi: `rc.v` (reset asincrono, due clock) e
 `cz.v` (senza reset, `if (x[0]) r2 <= fp(x[0])` cioè 4) con i convertitori di prima differenza al tick attivo 0 nei
 modi v2 e v0, semi 1 e 2 (`cz.v` la sbaglia anche la versione intermedia 3abcbe62, che fermava solo con reset
 asincrono); `rci.v` (con un valore iniziale) accettato con 0 differenze (`risultato_giro8.txt`, programma
@@ -398,6 +399,21 @@ giorni-persona della stima non si confrontano con il tempo di Claude.
   `x_p6b.v`) accettate con 0 differenze; con il convertitore di 32209875 9 su 12 differiscono da Verilator al tick
   0 e uno (`x_bl.v`) con il seme 1 (`prova-divisore/controesempi/risultato_giro9.txt`). La prova a caso (sezione 9)
   ha ora sotto-moduli con nomi di registro uguali, tipi packed, variabili di stato con `=` e memorie.
+- Giro 9 (20/12, dopo il sì di Mirco): gstack `review` completo (`gstack/43-review-codice-giro9.md`): **non pulito**,
+  0 critici, 2 alti, 0 medi, 1 basso; revisore esterno nuovo (`gstack/44-revisore-esterno-codice-giro9.md`): **non
+  pulito**, 0 critici, 2 alti, 0 medi, 1 basso. Rilievi del giro 8 (rilettura): corretti, e le misure di questo
+  file rifatte dai due sono uguali (controesempi, test, tabella della sezione 9, i 39/22/17 casi, la frase sul
+  `llhd.sig`); prove a caso con semi nuovi (4343, 4444, 4545; 1000 casi in tutto): 0 differenze. Alti, tutti già
+  presenti con il convertitore di 32209875 e rifatti da chi scrive (differenza al tick attivo 0, semi 1, modi v2 e
+  v0): (1) registro senza valore iniziale dentro una `interface` (`b.r <= 4'd4` sotto condizione): non è mai
+  candidato, 0x4 contro 0x0; (2) variabile di stato scritta da una funzione con un argomento `output`
+  (`if (c) setv(t, 4'd4)`): il controllo guarda solo `<=` e `=`, 0x4 contro 0x0; (3) memorie che circt-verilog toglie
+  in forme diverse da "tutte le scritture costanti": un elemento costante e un altro con dati (`m[0] <= 5; m[1] <= d`,
+  0x5 contro 0x0, contro la frase "una memoria scritta con dati resta `seq.firmem`"), tenuta scritta a mano
+  (`else m[0] <= m[0]`), sotto-modulo con due parametri di cui uno a sole costanti, scrittura di tutta la memoria
+  (`m <= '{5, 6}`); (4) è lo stesso tipo di (3) visto dai due revisori. Basso (tutti e due): "PicoRV32 ha 9 registri
+  spariti", sono 11 (corretto qui sopra; la conclusione resta: `.fnx` identico). La prova a caso non genera queste
+  forme. Lavoro fermato dopo il giro 9: decide Mirco.
 
 ## 9. Prova a caso (MISURATO, `lab/rtl-fpga/n5-clock/fuzz/`, chiesta da Mirco il 19/12 prima del giro 8)
 
