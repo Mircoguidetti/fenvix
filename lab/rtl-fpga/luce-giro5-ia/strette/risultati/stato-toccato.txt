@@ -1,0 +1,19 @@
+# stato_toccato.py sui lotti a parole strette, 16 corsie. MISURATO 20/12/2026 sul codice generato.
+cartella /tmp/g6/4g16/strette, 4 tile, 16 corsie
+  1 byte: posti nel codice 90475 (fuori 7419, per tile 20764), allocati NT1 = 90475
+  2 byte: posti nel codice 6954 (fuori 1142, per tile 1453), allocati NT2 = 6954
+  4 byte: posti nel codice 15776 (fuori 152, per tile 3906), allocati NT4 = 15776
+  8 byte: posti nel codice 6971 (fuori 1111, per tile 1465), allocati NT8 = 6971
+modo 1 (codice): 3.57 MB; modo 2 (allocato): 3.57 MB; righe di cache (codice) 55816 = 3.57 MB
+cartella /tmp/g6/8g16/strette, 8 tile, 16 corsie
+  1 byte: posti nel codice 177510 (fuori 11398, per tile 20764), allocati NT1 = 177510
+  2 byte: posti nel codice 14330 (fuori 2706, per tile 1453), allocati NT2 = 14330
+  4 byte: posti nel codice 31443 (fuori 195, per tile 3906), allocati NT4 = 31443
+  8 byte: posti nel codice 12509 (fuori 789, per tile 1465), allocati NT8 = 12509
+modo 1 (codice): 6.91 MB; modo 2 (allocato): 6.91 MB; righe di cache (codice) 108006 = 6.91 MB
+cartella /tmp/g6/16g16/strette, 16 tile, 16 corsie
+  1 byte: posti nel codice 351929 (fuori 19705, per tile 20764), allocati NT1 = 351929
+  2 byte: posti nel codice 28573 (fuori 5325, per tile 1453), allocati NT2 = 28573
+  4 byte: posti nel codice 62679 (fuori 183, per tile 3906), allocati NT4 = 62679
+  8 byte: posti nel codice 24570 (fuori 1130, per tile 1465), allocati NT8 = 24570
+modo 1 (codice): 13.70 MB; modo 2 (allocato): 13.70 MB; righe di cache (codice) 214092 = 13.70 MB

@@ -1,0 +1,7 @@
+# conta_larghe.py sul FNX-IR a 4 e 16 tile (sha256 in prepara-*.txt). MISURATO 20/12/2026.
+== 4g16
+nodi di queste operazioni, qualsiasi larghezza: {'mul': 1800, 'divu': 0, 'divs': 0, 'modu': 0, 'mods': 0, 'shrs': 4668, 'slt': 2416, 'sle': 0, 'sgt': 2716, 'sge': 12}
+nodi larghi (operazione, larghezza massima): [(('mul', 73), 4), (('mul', 106), 4), (('sgt', 65), 4), (('shrs', 65), 212), (('shrs', 78), 84), (('shrs', 165), 4), (('slt', 65), 4)] totale 316
+== 16g16
+nodi di queste operazioni, qualsiasi larghezza: {'mul': 7200, 'divu': 0, 'divs': 0, 'modu': 0, 'mods': 0, 'shrs': 18672, 'slt': 9664, 'sle': 0, 'sgt': 10864, 'sge': 48}
+nodi larghi (operazione, larghezza massima): [(('mul', 73), 16), (('mul', 106), 16), (('sgt', 65), 16), (('shrs', 65), 848), (('shrs', 78), 336), (('shrs', 165), 16), (('slt', 65), 16)] totale 1264

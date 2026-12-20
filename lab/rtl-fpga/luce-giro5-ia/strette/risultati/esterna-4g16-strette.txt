@@ -1,0 +1,4 @@
+# 4g16 strette: tempo da fuori del processo intero, taskset -c 2, 3000 cicli. MISURATO 20/12/2026.
+corsa 1 verilator 2971 lotti_b8 13069 rapporto_b8 4.399
+corsa 2 verilator 2940 lotti_b8 12903 rapporto_b8 4.388
+corsa 3 verilator 2896 lotti_b8 12693 rapporto_b8 4.382

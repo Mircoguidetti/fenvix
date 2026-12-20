@@ -1,0 +1,6 @@
+# 16g16: varianti di compilazione, 5 corse alternate, taskset -c 2, 2000 cicli, 16 corsie. MISURATO 20/12/2026 18:33 UTC.
+corsa 1 verilator 659 | strette B8 AVX-512 4298 (6.522) | strette B8 generico 2548 (3.866) | strette B4 senza AVX-512 1945 (2.951) | tile B4 senza AVX-512 576 (0.874)
+corsa 2 verilator 488 | strette B8 AVX-512 3330 (6.824) | strette B8 generico 1980 (4.057) | strette B4 senza AVX-512 1492 (3.057) | tile B4 senza AVX-512 550 (1.127)
+corsa 3 verilator 498 | strette B8 AVX-512 3588 (7.205) | strette B8 generico 2014 (4.044) | strette B4 senza AVX-512 1485 (2.982) | tile B4 senza AVX-512 551 (1.106)
+corsa 4 verilator 478 | strette B8 AVX-512 3299 (6.902) | strette B8 generico 1966 (4.113) | strette B4 senza AVX-512 1452 (3.038) | tile B4 senza AVX-512 555 (1.161)
+corsa 5 verilator 491 | strette B8 AVX-512 3336 (6.794) | strette B8 generico 1940 (3.951) | strette B4 senza AVX-512 1490 (3.035) | tile B4 senza AVX-512 565 (1.151)
