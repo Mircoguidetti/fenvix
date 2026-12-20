@@ -58,16 +58,16 @@ Calendario finale del piano B 2 senza vincoli, rifatto con le opzioni di `rifai.
 | Rocket a 6 core k 256, corsa lunga | 1.787 | 28 (25) | 8 | 171 / 177 | 6.939 | 1.886 | 2.096 | 157 |
 | Rocket a 64 core k 256, FPGA 0-5 di 8 (per FPGA, dal più basso al più alto) | 1.926-2.242 | 32 (25-32) | 8 | 143-170 / 164-176 | 4.819-5.899 | 1.754-1.920 | 1.943-2.067 | 146-152 |
 
-Le letture sono più delle "circa 16" della richiesta: fino a 29 per ciclo. Il banco più pieno resta sotto il tetto di
+Le letture sono più delle "circa 16" della richiesta: fino a 32 per ciclo (Rocket a 64 core; 29 sugli altri chip). Il banco più pieno resta sotto il tetto di
 256 (157 al massimo) e la somma sotto 4.096 (2.096 al massimo). I registri contati con un banco solo sono uguali a
 quelli del compilatore in ogni corsa (secondo conto indipendente).
 
-Rocket a 64 core: la corsa si è fermata per il riavvio della macchina del 19/12 alle 23:10 dopo 6 FPGA su 8 (righe nel
+Rocket a 64 core: la corsa si è fermata dopo 6 FPGA su 8 (ultima scrittura del registro alle 22:09 del 19/12, senza la riga `# fine`: si è fermata anche la shell, quindi uno stop della macchina; me ne sono accorto alle 23:10) (righe nel
 registro `risultati/porte.py_r64_f8_k256_Lf2_s2.log`; il `.json` finale non c'è perché la corsa non è finita). Su
 quelle 6 FPGA le letture arrivano a 32 per ciclo, cioè il tetto della corsia (8 posti × 4 campi); i registri restano
 sotto i tetti (banco più pieno 152 su 256, somma 2.067 su 4.096) e i core che ricevono (176 al massimo) restano sotto i
 177 usati nel conto del costo (§5), quindi il costo non cambia. Le FPGA 6 e 7 non sono misurate: la corsa intera dura
-circa 2 ore e si ferma quando la macchina riparte; la rifaccio se serve.
+circa 1 ora e mezza (11 minuti circa per FPGA, dai tempi del registro) e si ferma quando la macchina riparte; la rifaccio se serve.
 
 ## 3. Calendario con i vincoli (passo 4, MISURATO)
 
@@ -83,23 +83,25 @@ nella corsa vera; `verifica_banchi` ricontrolla tutto da capo dal calendario fin
 | Rocket grande k 128 | 1.626 | 737 | **747** | – | 779 | 98 | 1.249 |
 | Rocket a 6 core k 256, corsa lunga | 3.889 | 1.787 | **1.831** | – | 1.840 | 156 | 1.968 |
 | Rocket a 6 core k 256, corsa corta | 3.889 | 1.885 | **1.902** | – | 1.924 | 143 | 1.961 |
-| Rocket a 64 core k 256, FPGA 0-5 di 8 (per FPGA) | 2.550-3.394 | 1.926-2.242 | **1.926-2.243** (da 0 a +3 cicli per FPGA) | – | non misurato | 146-162 | 1.953-2.081 |
+| Rocket a 64 core k 256, FPGA 0-5 di 8 (per FPGA) | 2.549-3.334 | 1.926-2.242 | **1.926-2.243** (da 0 a +3 cicli per FPGA) | – | non misurato | 146-162 | 1.953-2.081 |
 
 Con 2 copie il VCPL sale (173) ed è anche ottimista: 50 letture chiederebbero un'istruzione di copia in più, non messa
 in calendario. Due gruppi da 4 costano dallo 0,5% al 12% di VCPL in più della forma a 4 copie: il piano B funziona, ma
 è peggio della forma scelta. Il Rocket piccolo con il vincolo dà 666 contro 668: il calendario è un'euristica e il
 vincolo cambia le scelte.
 
-Tetto dei banchi: il calendario non si è mai fermato (nessun `ErroreTetto`); il banco più pieno è 156 su 256. La
+Tetto dei banchi: il calendario non si è mai fermato (nessun `ErroreTetto`); il banco più pieno è 162 su 256 (Rocket a 64 core, FPGA 3). La
 riserva di registri per banco chiesta dal piano non è nel codice (deciso da Claude, da rivedere): con questo margine
 non serve; se un chip arriva vicino al tetto, si mette.
 
 Rocket a 64 core (`risultati/vincolo.py_r64_f8_k256_Lf2_s2.log`): anche questa corsa si è fermata a un riavvio della
 macchina (20/12, 00:19) dopo 6 FPGA su 8. Su ogni FPGA misurata il vincolo dei banchi costa da 0 a 3 cicli (FPGA 0-5:
 1.988/1.986, 1.973/1.971, 1.926/1.926, 2.243/2.242, 1.973/1.971, 1.961/1.958), `verifica_banchi` è vuota, nessuna
-copia manca e il banco più pieno è 162 su 256. Contro il compilatore di oggi sulla stessa FPGA: da 1,30× a 1,51×. Il
-VCPL del chip intero e i due gruppi da 4 non sono misurati (mancano le FPGA 6 e 7: la macchina riparte circa ogni
-ora e la corsa intera dura circa 2 ore). Soluzione se servono: rendere la corsa riprendibile FPGA per FPGA.
+copia manca e il banco più pieno è 162 su 256. Contro il compilatore di oggi migliorato sulla stessa FPGA (`oggi_migliorato`, come per gli altri chip): da 1,30× a
+1,49× (FPGA 3: 3.334/2.243 = 1,486, uguale a `guadagno_contro_oggi_migliorato` del registro). Il VCPL del chip
+intero è quello della FPGA più lenta: STIMATO 2.243 (FPGA 3), perché senza vincoli le FPGA 6 e 7 stanno fra 1.926 e
+1.986 (`../RISULTATO.md`) e il vincolo costa al massimo 3 cicli sulle FPGA misurate; non MISURATO. I due gruppi da 4
+non sono misurati (mancano le FPGA 6 e 7: la macchina si è fermata due volte durante le corse). Soluzione se servono: rendere la corsa riprendibile FPGA per FPGA.
 
 ## 4. Verilog e celle (passi 2 e 3)
 
@@ -236,3 +238,9 @@ tutti gli specialisti): **PULITO**, 0 critici, 0 alti, 0 medi, 0 bassi. Revisore
 **PULITO**, 0 rilievi. Tutti e due hanno rifatto le prove (MISURATO): il guasto "`SEND` un ciclo dopo" dà gli stessi
 `SEND` della versione giusta con ciclo + 1 (Lf 2: 32 su 32 posti; Lf 4: 32 su 32) e le scritture restano uguali;
 `prove_verilator.sh` rifatto per intero dà un file identico a `risultati/prove-verilator.txt`.
+
+**Giro 5** (righe nuove del Rocket a 64 core, commit 97295a45, `gstack/giro5.md`). gstack: **PULITO**, 0 critici, 0
+alti, 1 MEDIO, 2 BASSI. Revisore esterno: **PULITO**, 0 critici, 0 alti, 2 MEDI, 3 BASSI. Il medio comune: per il
+Rocket a 64 core la colonna "Oggi (migliorato)" e il guadagno usavano il compilatore di oggi senza piano B (1,51×
+invece di 1,49×); corretto. Gli altri (frasi di riepilogo smentite dalla riga nuova, ora dello stop, VCPL del chip
+stimabile) corretti.
