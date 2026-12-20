@@ -98,3 +98,16 @@ Correzioni (fonte riletta da me con WebFetch, frasi uguali):
   §4 "Metrics (migliaia di lavori)" corretto.
 - **Queste correzioni non sono ancora rilette da un revisore nuovo:** il giro 5 era l'ultimo permesso da CLAUDE.md
   ("se dopo 5 giri non è ancora pulito, mi fermo e lo dico a Mirco"). Il giro 6 parte solo con il sì di Mirco.
+
+## Giro 6 (20/12/2026, revisore nuovo, con il sì di Mirco)
+
+Esito: **PULITO** (0 CRITICO, 0 ALTO, 0 MEDIO, 3 BASSO). Skill gstack dello stesso giro (`11-…`, `12-…`): **PULITO**,
+0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO. Le correzioni del giro 5 sono giuste; fonti, file del repo e conti riletti e rifatti
+(anche con bc). Nessuna fonte con tempi di attesa né con lavori spostati in simulazione.
+
+Correzioni:
+- MEDIO (gstack): "dove vadano quei lavori nessuna fonte lo dice" contraddetto da AMD ("Smaller jobs may be on a batch
+  schedule to get on the system when they can"): i lavori piccoli aspettano il turno. Corretto in §1 punto 1, con
+  rimando al punto 3 (l'attesa è RIPORTATA, il passaggio in simulazione è STIMATO).
+- BASSI: "cioè della nostra taglia" ora STIMATO; Fractile "appena sopra l'intervallo"; "rilette dal giro 1" → "dai giri
+  1-6"; SemiAnalysis 3-5 M$ comprende la manutenzione (non "si contraddice"); Metrics "SystemVerilog e VHDL".
