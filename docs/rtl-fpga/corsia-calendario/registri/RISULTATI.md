@@ -15,8 +15,8 @@ DICHIARATO (venditore).
 ## Cosa ha verificato / cosa NON ha verificato
 
 - **MISURATO:** porte di lettura e scrittura e registri per banco della corsia (passo 1) su PicoRV32 k 16, Rocket
-  piccolo k 64, Rocket grande k 128, Rocket a 6 core k 256 (corsa corta e lunga); VCPL del calendario con i vincoli
-  dei banchi (passo 4) su PicoRV32, Rocket piccolo, Rocket grande e Rocket a 6 core (corsa corta e lunga), anche con 2 copie e
+  piccolo k 64, Rocket grande k 128, Rocket a 6 core k 256 (corsa corta e lunga), Rocket a 64 core (FPGA 0-5 di 8); VCPL del calendario con i vincoli
+  dei banchi (passo 4) su PicoRV32, Rocket piccolo, Rocket grande, Rocket a 6 core (corsa corta e lunga) e Rocket a 64 core (FPGA 0-5 di 8), anche con 2 copie e
   con due gruppi da 4; il Verilog della corsia (`corsia.v`) contro un modello della ISA in Verilator (5 forme, 20
   programmi a caso ciascuna, ogni scrittura e ogni `SEND` con il suo ciclo) e con 9 guasti messi apposta (tutti trovati, anche quelli
   di soli tempi); il calendario vero rigiocato in Verilator su PicoRV32 (Lf 2) e Rocket piccolo (Lf 2 e Lf 4), 0
@@ -25,9 +25,9 @@ DICHIARATO (venditore).
 - **STIMATO:** il costo in core normali per FPGA (formula di N4); i due incroci fra la corsia e i core normali (non
   nel Verilog); le 8 memorie di programma (8 URAM).
 - **NON verificato:** la frequenza (Yosys conta celle e non misura i tempi; Vivado qui non c'è, i siti AMD sono
-  bloccati dalla rete): i file per AWS sono pronti e provati con un Vivado finto, la corsa si fa con il sì di Mirco;
-  la codifica vera delle istruzioni dei core veloci (§5); porte e calendario vincolato del Rocket a 64 core, ancora
-  in corsa (§6).
+  bloccati dalla rete): i file per AWS sono pronti e provati con un Vivado finto, la corsa è stata approvata da Mirco e i risultati arrivano da lui;
+  la codifica vera delle istruzioni dei core veloci (§5); porte del Rocket a 64 core sulle FPGA 6 e 7 (6 su 8
+  misurate, §2) e del suo calendario vincolato (6 su 8, §3), e i due gruppi da 4 sul Rocket a 64 core.
 
 ## 1. Risposta breve
 
@@ -56,11 +56,18 @@ Calendario finale del piano B 2 senza vincoli, rifatto con le opzioni di `rifai.
 | Rocket grande k 128 | 737 | 29 (27) | 8 | 119 / 120 | 3.293 | 1.159 | 1.198 | 95 |
 | Rocket a 6 core k 256, corsa corta | 1.885 | 29 (26) | 8 | 169 / 173 | 6.702 | 1.771 | 1.924 | 143 |
 | Rocket a 6 core k 256, corsa lunga | 1.787 | 28 (25) | 8 | 171 / 177 | 6.939 | 1.886 | 2.096 | 157 |
-| Rocket a 64 core | in corsa | | | | | | | |
+| Rocket a 64 core k 256, FPGA 0-5 di 8 (per FPGA, dal più basso al più alto) | 1.926-2.242 | 32 (25-32) | 8 | 143-170 / 164-176 | 4.819-5.899 | 1.754-1.920 | 1.943-2.067 | 146-152 |
 
 Le letture sono più delle "circa 16" della richiesta: fino a 29 per ciclo. Il banco più pieno resta sotto il tetto di
 256 (157 al massimo) e la somma sotto 4.096 (2.096 al massimo). I registri contati con un banco solo sono uguali a
 quelli del compilatore in ogni corsa (secondo conto indipendente).
+
+Rocket a 64 core: la corsa si è fermata per il riavvio della macchina del 19/12 alle 23:10 dopo 6 FPGA su 8 (righe nel
+registro `risultati/porte.py_r64_f8_k256_Lf2_s2.log`; il `.json` finale non c'è perché la corsa non è finita). Su
+quelle 6 FPGA le letture arrivano a 32 per ciclo, cioè il tetto della corsia (8 posti × 4 campi); i registri restano
+sotto i tetti (banco più pieno 152 su 256, somma 2.067 su 4.096) e i core che ricevono (176 al massimo) restano sotto i
+177 usati nel conto del costo (§5), quindi il costo non cambia. Le FPGA 6 e 7 non sono misurate: la corsa intera dura
+circa 2 ore e si ferma quando la macchina riparte; la rifaccio se serve.
 
 ## 3. Calendario con i vincoli (passo 4, MISURATO)
 
@@ -76,7 +83,7 @@ nella corsa vera; `verifica_banchi` ricontrolla tutto da capo dal calendario fin
 | Rocket grande k 128 | 1.626 | 737 | **747** | – | 779 | 98 | 1.249 |
 | Rocket a 6 core k 256, corsa lunga | 3.889 | 1.787 | **1.831** | – | 1.840 | 156 | 1.968 |
 | Rocket a 6 core k 256, corsa corta | 3.889 | 1.885 | **1.902** | – | 1.924 | 143 | 1.961 |
-| Rocket a 64 core | | | in corsa | – | in corsa | | |
+| Rocket a 64 core k 256, FPGA 0-5 di 8 (per FPGA) | 2.550-3.394 | 1.926-2.242 | **1.926-2.243** (da 0 a +3 cicli per FPGA) | – | non misurato | 146-162 | 1.953-2.081 |
 
 Con 2 copie il VCPL sale (173) ed è anche ottimista: 50 letture chiederebbero un'istruzione di copia in più, non messa
 in calendario. Due gruppi da 4 costano dallo 0,5% al 12% di VCPL in più della forma a 4 copie: il piano B funziona, ma
@@ -86,6 +93,13 @@ vincolo cambia le scelte.
 Tetto dei banchi: il calendario non si è mai fermato (nessun `ErroreTetto`); il banco più pieno è 156 su 256. La
 riserva di registri per banco chiesta dal piano non è nel codice (deciso da Claude, da rivedere): con questo margine
 non serve; se un chip arriva vicino al tetto, si mette.
+
+Rocket a 64 core (`risultati/vincolo.py_r64_f8_k256_Lf2_s2.log`): anche questa corsa si è fermata a un riavvio della
+macchina (20/12, 00:19) dopo 6 FPGA su 8. Su ogni FPGA misurata il vincolo dei banchi costa da 0 a 3 cicli (FPGA 0-5:
+1.988/1.986, 1.973/1.971, 1.926/1.926, 2.243/2.242, 1.973/1.971, 1.961/1.958), `verifica_banchi` è vuota, nessuna
+copia manca e il banco più pieno è 162 su 256. Contro il compilatore di oggi sulla stessa FPGA: da 1,30× a 1,51×. Il
+VCPL del chip intero e i due gruppi da 4 non sono misurati (mancano le FPGA 6 e 7: la macchina riparte circa ogni
+ora e la corsa intera dura circa 2 ore). Soluzione se servono: rendere la corsa riprendibile FPGA per FPGA.
 
 ## 4. Verilog e celle (passi 2 e 3)
 
@@ -183,8 +197,9 @@ con Lf 4 l'OR degli indirizzi e la LUTRAM in t, la scelta con l'inoltro in t + 1
 
 ## 6. Cosa resta
 
-- Corse lunghe in corso (`coda.sh`): porte e calendario vincolato del Rocket a 64 core. Questo file si aggiorna
-  quando finiscono.
+- Rocket a 64 core: porte e calendario vincolato misurati su 6 FPGA su 8 (`coda3.sh` e `coda4.sh`; le corse si sono
+  fermate ai riavvii della macchina). Le FPGA 6 e 7 e i due gruppi da 4 si fanno solo se servono, con una corsa
+  riprendibile FPGA per FPGA.
 - Corsa di Vivado su AWS (sì di Mirco), dopo una revisione pulita dei file.
 - Tempi: il piano stimava 14 ore per i passi 1-4; il lavoro è stato molto più breve. Per la regola del progetto il
   codice si rivede da capo: lo hanno fatto la revisione gstack completa e il revisore esterno del giro 1, a cui si è
