@@ -1,0 +1,6 @@
+# 16 tile, Verilator vl3: 5 corse alternate, taskset -c 2; 2000 cicli per tutti; lotti B=8 con 16 corsie. MISURATO 19/12/2026.
+corsa 1 verilator 369 lotti_vecchi 371 rapporto_vecchi 1.005 lotti_tile 573 rapporto_tile 1.553
+corsa 2 verilator 525 lotti_vecchi 353 rapporto_vecchi 0.672 lotti_tile 592 rapporto_tile 1.128
+corsa 3 verilator 606 lotti_vecchi 348 rapporto_vecchi 0.574 lotti_tile 614 rapporto_tile 1.013
+corsa 4 verilator 446 lotti_vecchi 384 rapporto_vecchi 0.861 lotti_tile 678 rapporto_tile 1.520
+corsa 5 verilator 674 lotti_vecchi 358 rapporto_vecchi 0.531 lotti_tile 630 rapporto_tile 0.935

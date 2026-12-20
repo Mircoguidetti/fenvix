@@ -1,0 +1,2 @@
+# 16 tile: dump della corsia 1 dopo 40.011 cicli, lotti con il codice dei tile condiviso (tile/genera_tile.py) contro i lotti vecchi (uguali all'interprete, risultati/16g16-interprete-corsia1-40000.txt), per posizione e valore (i nomi di 644 registri hanno numeri diversi). MISURATO 19/12/2026.
+parole: vecchi 198444, nuovi 198444; diverse per posizione e valore 0; ESITO UGUALI

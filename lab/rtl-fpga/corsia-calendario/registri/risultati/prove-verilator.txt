@@ -55,7 +55,12 @@ NCOP 4 LF 2: 20 programmi da 200 cicli; posti con uscite diverse: 0
 uscita 0
 ## guasti_corsia.py
 senza_inoltro: trovato (NCOP 4 LF 2: 2 programmi da 100 cicli; posti con uscite diverse: 16)
+senza_inoltro_lf4: trovato (NCOP 4 LF 4: 2 programmi da 100 cicli; posti con uscite diverse: 16)
+lf4_lettura_del_ciclo_sbagliato: trovato (NCOP 4 LF 4: 2 programmi da 100 cicli; posti con uscite diverse: 16)
 senza_maschera: trovato (NCOP 4 LF 2: 2 programmi da 100 cicli; posti con uscite diverse: 16)
 una_copia: trovato (NCOP 4 LF 2: 2 programmi da 100 cicli; posti con uscite diverse: 16)
 arrivo_un_ciclo_dopo: trovato (NCOP 4 LF 2: 2 programmi da 100 cicli; posti con uscite diverse: 16)
+send_un_ciclo_dopo: trovato (NCOP 4 LF 2: 2 programmi da 100 cicli; posti con uscite diverse: 16)
+send_un_ciclo_dopo_lf4: trovato (NCOP 4 LF 4: 2 programmi da 100 cicli; posti con uscite diverse: 16)
+send_con_riporto: trovato (NCOP 4 LF 2: 2 programmi da 100 cicli; posti con uscite diverse: 11)
 uscita 0

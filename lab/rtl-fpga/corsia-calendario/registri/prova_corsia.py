@@ -88,7 +88,7 @@ def esegui(o, x, y, c, d, k, tab):
             r |= ((f >> j) & 1) << i
         return r
     if o in ('SEND', 'XSEND'):
-        return x
+        return x & M16                # all'arrivo C = 0 (ISA §4)
     raise ValueError(o)
 
 
@@ -178,15 +178,15 @@ def genera(seme, cicli, ncop, lf):
             x, y, c, d = (valore.get(campi[f], 0) if f in REG[o] else 0 for f in 'abcd')
             r = esegui(o, x, y, c, d, k, tab) & 0x1FFFF
             if o in SCRIVE:
-                attese[s].append(('W', rd, r))
+                attese[s].append(('W', tt + lf, rd, r))   # scrittura alla fine del ciclo t + LF
                 valore[rd], visibile[rd], origine[rd] = r, tt + lf, ('posto', tt)
             else:
-                attese[s].append(('S', campi['b'], r))
+                attese[s].append(('S', tt + lf, campi['b'], r))   # il SEND esce alla fine di t + LF
         for j in range(A):
             if rnd.random() < 0.5 and prossimo[j] < 256:
                 a = (j << 8) | prossimo[j]
                 prossimo[j] += 1
-                val = rnd.getrandbits(17)
+                val = rnd.getrandbits(16)     # un arrivo ha C = 0 (ISA §4)
                 riga['arrivi'][j] = (a & 0xFF, val)
                 valore[a], visibile[a], origine[a] = val, tt + 1, ('arrivo', tt)
         righe.append(riga)
@@ -248,12 +248,12 @@ def main():
         subprocess.run('./obj_dir/tb > run.log 2>&1', shell=True, cwd=cart, check=True)
         visti = collections.defaultdict(list)
         for riga in open(os.path.join(cart, 'uscite.txt')):
-            tipo, _t, s, x, val = riga.split()
-            visti[int(s)].append((tipo, int(x), int(val)))
+            tipo, tc, s, x, val = riga.split()
+            visti[int(s)].append((tipo, int(tc), int(x), int(val)))
         for s in range(S):
             att = attese[s]
             vis = visti[s]
-            # scritture e SEND escono a ritardi diversi (t + LF + 1 e t + 2): si confrontano separate, ognuna in ordine
+            # ogni uscita con il suo ciclo: scritture e SEND alla fine del ciclo t + LF
             if any([u for u in att if u[0] == k] != [w for w in vis if w[0] == k] for k in 'WS'):
                 errori += 1
                 for k in 'WS':

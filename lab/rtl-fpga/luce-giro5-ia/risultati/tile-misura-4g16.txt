@@ -1,0 +1,6 @@
+# 4 tile, Verilator vl (prepara_chip.sh): 5 corse alternate, taskset -c 2; 4000 cicli per tutti; lotti B=8 con 16 corsie. MISURATO 19/12/2026.
+corsa 1 verilator 2719 lotti_vecchi 2849 rapporto_vecchi 1.048 lotti_tile 5609 rapporto_tile 2.063
+corsa 2 verilator 2941 lotti_vecchi 3359 rapporto_vecchi 1.142 lotti_tile 5545 rapporto_tile 1.885
+corsa 3 verilator 2865 lotti_vecchi 4012 rapporto_vecchi 1.400 lotti_tile 4478 rapporto_tile 1.563
+corsa 4 verilator 2028 lotti_vecchi 1937 rapporto_vecchi 0.955 lotti_tile 3200 rapporto_tile 1.578
+corsa 5 verilator 3059 lotti_vecchi 4083 rapporto_vecchi 1.335 lotti_tile 5839 rapporto_tile 1.909

@@ -1,0 +1,3 @@
+# 16g16: impronte dei registri di tutte le 16 corsie, lotti vecchi (16g16/lotti) contro lotti con il codice dei tile condiviso (16g16-tile), dopo 200 e 2.000 cicli (cmp). MISURATO 19/12/2026.
+dopo 200 cicli: 16 corsie su 16 UGUALI
+dopo 2000 cicli: 16 corsie su 16 UGUALI

@@ -1,0 +1,119 @@
+{
+ "corsa": "br6_k256_Lf2_s2",
+ "argv": [
+  "/tmp/br6/dt.fnx",
+  "1",
+  "256",
+  "/tmp/porte-br6_k256_Lf2_s2.json",
+  "--Lf",
+  "2",
+  "--salto",
+  "2",
+  "--nf",
+  "8",
+  "--registri",
+  "--varianti",
+  "gruppo:isa",
+  "--migliora",
+  "10",
+  "--affina",
+  "30",
+  "--pazienza",
+  "8",
+  "--migliora-affina",
+  "2"
+ ],
+ "banchi": {
+  "arrivi": 8,
+  "posti": 8,
+  "profondita": 256
+ },
+ "fpga": [
+  {
+   "vcpl": 1885,
+   "nodi_corsia": {
+    "op": 7693,
+    "invio": 2859,
+    "scrivi": 180,
+    "copia": 202
+   },
+   "istruzioni_op": 7693,
+   "letture": {
+    "totali": 22233,
+    "max_per_ciclo": 29,
+    "max_indirizzi_diversi_per_ciclo": 26
+   },
+   "scritture": {
+    "posti_max_per_ciclo": 8,
+    "arrivi_max_per_ciclo": 8,
+    "arrivi_totali": 6081
+   },
+   "partenze": {
+    "max_per_ciclo": 7,
+    "totali": 3061,
+    "core_destinazione": 173
+   },
+   "core_che_mandano": 169,
+   "distanze_corsia": {
+    "oltre": 4816,
+    "2": 6702,
+    "3": 871,
+    "4": 586
+   },
+   "distanze_arrivo": {
+    "oltre": 3177,
+    "1": 2021,
+    "2": 786,
+    "3": 374
+   },
+   "registri": {
+    "compilatore_un_banco": 1771,
+    "rifatti_un_banco": 1771,
+    "somma_banchi": 1924,
+    "per_banco": {
+     "0": 140,
+     "1": 143,
+     "2": 143,
+     "3": 142,
+     "4": 142,
+     "5": 142,
+     "6": 142,
+     "7": 142,
+     "8": 99,
+     "9": 98,
+     "10": 99,
+     "11": 99,
+     "12": 99,
+     "13": 98,
+     "14": 98,
+     "15": 98
+    },
+    "max_banco": 143,
+    "tetto_banco": 256,
+    "valori_fissi": {
+     "stato_padrone": 180,
+     "stato_copia": 504,
+     "host": 53
+    }
+   },
+   "vincolo_letture": {
+    "cicli_con_conflitto": 1132,
+    "cicli_con_letture": 1780,
+    "eccesso_per_campo": {
+     "a": 1669,
+     "b": 558,
+     "d": 55,
+     "c": 185
+    },
+    "max_indirizzi_per_banco_e_campo": 5,
+    "istruzioni_con_due_valori_nello_stesso_banco": 851
+   },
+   "conflitti_assegnazione": {
+    "posto dello scrivi gi\u00e0 preso": 6,
+    "porta della copia gi\u00e0 presa": 34
+   },
+   "fpga": 0,
+   "secondi_analisi": 1.5
+  }
+ ]
+}

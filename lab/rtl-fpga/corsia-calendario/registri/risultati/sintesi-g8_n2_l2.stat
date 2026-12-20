@@ -5,28 +5,29 @@
 
         +----------Local Count, excluding submodules.
         | 
-    16489 wires
-    61715 wire bits
-      141 public wires
-     2853 public wire bits
+    16842 wires
+    61269 wire bits
+      143 public wires
+     2957 public wire bits
        24 ports
      1309 port bits
-    26316 cells
+    27127 cells
         1   BUFG
-      250   CARRY4
+      248   CARRY4
         8   DSP48E2
-     1496   FDRE
+     1504   FDRE
       829   IBUF
       120   INV
-        4   LUT1
-     3052   LUT2
-     3786   LUT3
-     4514   LUT4
-     6404   LUT5
-     4607   LUT6
-      256   MUXF7
-      109   MUXF8
+       41   LUT1
+     3117   LUT2
+     4194   LUT3
+     4448   LUT4
+     6105   LUT5
+     4878   LUT6
+      513   MUXF7
+      209   MUXF8
       480   OBUF
        16   RAM32M16
       384   RAM64M8
+       32   SRL16E
 
