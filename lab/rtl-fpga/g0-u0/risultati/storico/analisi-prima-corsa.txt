@@ -1,0 +1,14 @@
+gus-base   n=5 media   37.905 us/ciclo  min   37.858  max   37.963  (dev. std 0.044)
+gus-uvm17  n=5 media   47.860 us/ciclo  min   47.738  max   48.009  (dev. std 0.112)
+gus-uvm20  n=5 media   50.301 us/ciclo  min   50.089  max   50.599  (dev. std 0.257)
+rtl-base   n=5 media    0.645 us/ciclo  min    0.634  max    0.664  (dev. std 0.012)
+rtl-uvm17  n=5 media    9.633 us/ciclo  min    9.580  max    9.694  (dev. std 0.049)
+rtl-uvm20  n=5 media   12.124 us/ciclo  min   12.070  max   12.212  (dev. std 0.059)
+solo       n=5 media   36.876 us/ciclo  min   36.766  max   37.029  (dev. std 0.122)
+G guscio (tetto alto) = gus-base - solo = 1.029 us/ciclo
+B uvm17: modo 1 (chip in Verilator) 8.988 us/ciclo, modo 2 (chip dietro il guscio) 9.955 us/ciclo
+  lr10 uvm17 modo 1: quota del banco nel tempo di Verilator 7.7%; velocità RT 0/2/10 us: 2.60 / 2.49 / 2.13; con G sul lato nostro: 2.54 / 2.44 / 2.09
+  lr10 uvm17 modo 2: quota del banco nel tempo di Verilator 8.4%; velocità RT 0/2/10 us: 2.57 / 2.46 / 2.11; con G sul lato nostro: 2.51 / 2.41 / 2.07
+B uvm20: modo 1 (chip in Verilator) 11.479 us/ciclo, modo 2 (chip dietro il guscio) 12.397 us/ciclo
+  lr10 uvm20 modo 1: quota del banco nel tempo di Verilator 9.6%; velocità RT 0/2/10 us: 2.52 / 2.41 / 2.08; con G sul lato nostro: 2.46 / 2.36 / 2.04
+  lr10 uvm20 modo 2: quota del banco nel tempo di Verilator 10.3%; velocità RT 0/2/10 us: 2.49 / 2.39 / 2.06; con G sul lato nostro: 2.43 / 2.34 / 2.02
