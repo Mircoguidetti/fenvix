@@ -4,7 +4,7 @@
 # guscio `sottile` deve fallire, e il guscio `istr` (errore su un bit che il banco non legge) deve passare il controllo
 # del banco ma dare un'altra impronta `tutto`. Varianti costruite da costruisci.sh: rtl-traccia gus-traccia
 # sottile-traccia istr-traccia.
-# Esce con 1 se una delle due cose non è vera. Scrive LAVORO/traccia.txt.
+# Esce con 1 se una di queste cose non è vera. Scrive LAVORO/traccia.txt.
 # Uso: bash traccia.sh LAVORO
 set -uo pipefail
 LAV=$(cd "$1" && pwd)

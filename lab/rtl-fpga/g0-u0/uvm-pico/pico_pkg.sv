@@ -2,8 +2,9 @@
 // memoria da 64 KiB col firmware a 0, risposta al ciclo dopo, 0x10000000 stampa un carattere, 0x10000004 chiude la
 // prova; resetn = 0 per i primi 8 cicli. Il banco interviene a ogni ciclo (caso peggiore del piano per la velocità).
 // Forma UVM classica: agente con driver reattivo e monitor, transazione per ogni accesso, porta di analisi,
-// scoreboard. Il monitor calcola anche un'impronta (FNV-1a a 64 bit) dei bit delle uscite che il banco legge, ciclo
-// per ciclo, per confrontare chip in Verilator e chip dietro il guscio.
+// scoreboard. Il monitor calcola anche un'impronta (FNV-1a a 64 bit) dei bit delle uscite che il banco usa per
+// rispondere (come banco_pico.usate), ciclo per ciclo, per confrontare chip in Verilator e chip dietro il guscio;
+// mem_instr va nella transazione ma non nell'impronta (lo controlla traccia.sh).
 package pico_pkg;
   import uvm_pkg::*;
 `ifndef uvm_component_utils
