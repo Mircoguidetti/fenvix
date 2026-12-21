@@ -1,4 +1,4 @@
-# A2: meno parole scambiate fra le FPGA per i contatori del 64 core (piano v6, 21/12/2026)
+# A2: meno parole scambiate fra le FPGA per i contatori del 64 core (piano v7, 21/12/2026)
 
 ## Cosa ha verificato / cosa NON ha verificato
 
@@ -21,6 +21,10 @@
   questo il passo 4 misura il rumore anche nella divisione fissata (sez. 3).
 - **Matrice vera di oggi (MISURATA dal revisore del giro 2):** il lettore più carico riceve 9.792 B per ciclo, non i
   35.840 B del caso massimo usato nella fase 3a.
+- **Provato da `a2/prova_verdetto.sh` (21/12, dopo il giro 6):** la regola del verdetto come programma, con 26 casi
+  a mano e i mutanti dei revisori (`gstack/07*.md`). Il numero "per caso" del programma è STIMATO (modello del
+  giro 6): sui casi di prova viene 5,2 % senza rumore del seme e 9,6 % con il seme 4 volte l'ordine, come il
+  `nullo.py` del revisore (5,3 e 9,5 %).
 - **NON verificato:** k 80; quanto vale il rumore; t_x e margini con la matrice vera (passi 4-5); che lr10 abbia
   la stessa parte di contatori stretti del 64 core (sez. 3).
 
@@ -90,7 +94,10 @@ prototipo):
 ## 3. Come si decide (cambiato dopo il giro 1)
 
 Il piano v1 decideva con "il VCPL non sale più dell'1 %". Era sbagliato, per due motivi:
-- A2 abbassa t_x e può alzare il VCPL. Conta il tempo per ciclo, cioè il VCPL al clock più t_x;
+- A2 abbassa t_x e può alzare il VCPL, quindi bisogna guardarli insieme. Si guarda il margine verso l'obiettivo
+  (sotto), non il tempo per ciclo (VCPL al clock più t_x): l'obiettivo è arrivare sopra 1, e sopra 1 il margine è
+  più severo del tempo per ciclo (chiede che t_x scenda di più, giro 6, 06b BASSO 2). Il tempo per ciclo si stampa
+  soltanto;
 - il VCPL cambia di più per la divisione che per A2: con la stessa divisione alcune FPGA si spostano del 14-21 %.
 
 **Regola nuova.** Si decide con i **margini verso l'obiettivo**: clock × (35,96 µs − t_x) / VCPL, come in
@@ -99,8 +106,9 @@ Il piano v1 decideva con "il VCPL non sale più dell'1 %". Era sbagliato, per du
   quelli del 64 core come nella fase 3a, R5).
 - **Rumore:** per ogni caso, il campo fra il più basso e il più alto di 3 compilazioni dello stesso circuito:
   - divisione fissata (a): 3 FNX-IR uguali con i registri in ordine diverso (oggi: ordine di oggi e due ordini
-    mescolati con un seme; A2: lo stesso, più il nome dei registri nuovi cambiato), perché il revisore del giro 2 ha
-    visto che lì il VCPL dipende da nomi e posizioni;
+    mescolati con un seme, e nei due mescolati anche i nomi dei contatori cambiati, cosa che non cambia il circuito;
+    A2: lo stesso, con i nomi dei registri nuovi cambiati), perché il revisore del giro 2 ha visto che lì il VCPL
+    dipende da nomi e posizioni. Così i due circuiti hanno lo stesso tipo di rumore (giro 6, aperto 1);
   - divisione rifatta (b): 3 semi di KaHyPar, sia oggi sia con A2.
 - **La regola del verdetto è un programma: `lab/rtl-fpga/fase3a/a2/verdetto.py`** (provato da `a2/prova_verdetto.sh`,
   con i controesempi dei revisori dei giri 4-5). Se questo testo e il programma non sono d'accordo, vale il
@@ -120,9 +128,16 @@ Il piano v1 decideva con "il VCPL non sale più dell'1 %". Era sbagliato, per du
     dividere prima di impacchettare);
   - "A2 tiene" se passa a k 80 e a k 96; altrimenti piano B. Tutti gli altri numeri (l'altra divisione, senza
     spostamento, 375 MHz) si stampano ma non entrano nel verdetto;
-  - il programma stampa anche quanto spesso A2 "passerebbe" per caso se non cambiasse niente (simulazione con seme
-    fisso; con numeri come quelli dei prototipi viene circa il 5 % per k): un "passa" di poco va scritto con questo
-    limite;
+  - il programma stampa anche quanto spesso A2 "passerebbe" per caso se non cambiasse niente (STIMATO, con una
+    simulazione a seme fisso). Usa due rumori presi dai dati di oggi: quello dell'ordine dei registri, da oggi (a), e
+    quello del seme di KaHyPar, da oggi (b); A2 (a) sta sulla stessa divisione di oggi (a), A2 (b) su divisioni nuove
+    (modello del giro 6). Viene dal 5 % circa (il seme non aggiunge rumore) al 10 % circa (il seme ne aggiunge 4
+    volte tanto); se l'ordine non fa rumore (3 VCPL uguali in (a)) sale verso il 18 %, e il programma lo avvisa. Un
+    "passa" va scritto con questo numero accanto. Il numero è per un k; il verdetto vuole k 80 e k 96, che usano le
+    stesse divisioni, quindi per il verdetto sta fra il quadrato del numero e il numero stesso (giro 6, aperto 2);
+  - TX_LEGGERO e TX_PESANTE dell'ingresso sono `lo` e `hi` del modo PCIM diretto di `conto/otto.py`, con la matrice
+    vera di quella compilazione: `lo` = lettore medio, K = 1,0, ΔS = 0, una L_r; `hi` = lettore più carico, K = 1,5,
+    ΔS = 404 ns, due L_r; scrittore più carico in tutti e due;
   - lr10 si stampa, come intervallo (sotto), ma non entra nel verdetto, perché i suoi byte non sono misurati.
 - **lr10 con A2 non è una misura:** il t_x di lr10 viene dai byte del 64 core per 3,32 (R5). Con A2 si dà quindi un
   intervallo: da "A2 non toglie niente in lr10" (byte di lr10 di oggi) a "A2 toglie la stessa parte del 64 core".
@@ -136,7 +151,7 @@ Il piano v1 decideva con "il VCPL non sale più dell'1 %". Era sbagliato, per du
 | 2 | `a2/impacchetta.py` (sez. 2), con i suoi controlli | 3 h | circa 150 righe; un prototipo dei revisori esiste, ma si riscrive nel repo, con nomi e ordine dei bit fissati |
 | 3 | `a2/uguali.py`: la prova che i due FNX-IR fanno la stessa cosa | 4 h | vedi sotto |
 | 4 | Misura | 4 h di lavoro, circa 5-7 h di macchina | vedi sotto |
-| 5 | Conto: `fase3a/conto/otto.py` e `otto.awk` leggono la matrice vera e il VCPL misurato (due opzioni nuove; senza, il conto di oggi resta com'è e il VCPL viene da `fase2/numeri/dati.txt`, che non si cambia) e rifanno t_x, margini, campi del rumore e lr10. Con la matrice vera, ogni coppia si conta a blocchi da 64 B (come i 5.120 B per coppia della fase 3a): scrittore più carico = la somma più alta di una riga, lettore più carico = la somma più alta di una colonna, lettore medio = la media delle colonne, tutto in blocchi | 4 h | i due modi devono dare gli stessi numeri; `prova_otto.sh` ha un caso a mano con un VCPL diverso da quelli di `dati.txt` e una matrice piccola in cui scrittore più carico, lettore più carico e lettore medio sono tutti diversi, così un errore che ignora le opzioni nuove fa fallire la prova |
+| 5 | Conto: `fase3a/conto/otto.py` e `otto.awk` leggono la matrice vera (un'opzione nuova; senza, il conto di oggi resta com'è) e danno t_x `lo` e `hi` per ogni compilazione, e lr10. Margini, campi del rumore e verdetto li fa solo `a2/verdetto.py`: `a2/misura.py` scrive per ogni compilazione la riga d'ingresso di `verdetto.py` (circuito, k, divisione, id, VCPL, t_x `lo`, t_x `hi`), così la regola ha un codice solo. Con la matrice vera, ogni coppia si conta a blocchi da 64 B (come i 5.120 B per coppia della fase 3a): scrittore più carico = la somma più alta di una riga, lettore più carico = la somma più alta di una colonna, lettore medio = la media delle colonne, tutto in blocchi | 4 h | senza l'opzione i numeri di oggi restano gli stessi; `prova_otto.sh` ha un caso a mano con una matrice piccola in cui scrittore più carico, lettore più carico e lettore medio sono tutti diversi, così un errore che ignora le opzioni nuove fa fallire la prova |
 | 6 | `RISULTATI-A2.md` e revisioni (gstack `review` completo + revisore esterno, fino a "pulito") | 8 h | 2-3 giri, come per la fase 3a |
 
 **Passo 3, la prova di uguaglianza:**
@@ -156,14 +171,22 @@ Il piano v1 decideva con "il VCPL non sale più dell'1 %". Era sbagliato, per du
   Tutti gli `extract` e tutti i posti del `concat` sono controllati, non solo alcuni. Si controllano allo stesso modo
   i next di tutti gli altri registri, le scritture di memoria nel loro ordine, le uscite, gli interi delle operazioni e
   il valore iniziale di ogni registro nuovo (deve avere al bit di c il valore iniziale di c), che la simulazione con
-  lo stato a caso non legge mai. La corrispondenza contatore → (registro, bit) per il controllo si ricava dalla regola
+  lo stato a caso non legge mai. Per nome si confrontano anche tutte le dichiarazioni `reg` e `mem` che non sono
+  contatori: larghezza, valore iniziale, `interno`, profondità (giro 6, 06b BASSO 3).
+- **Come si costruisce la corrispondenza:** si parte da quello che si vede (i next, le `memw`, le uscite) e si va
+  all'indietro, con una mappa unica nodo vecchio → nodo nuovo: un nodo vecchio ha un solo nodo nuovo, raggiunto dalla
+  stessa radice per la stessa strada. Non basta "esiste un nodo uguale da qualche parte", perché una copia giusta ma
+  morta coprirebbe un nodo sbagliato ma usato (giro 6, 06b aperto 1). La corrispondenza contatore → (registro, bit) per il controllo si ricava dalla regola
   dei nomi della sez. 2, non dall'uscita di `impacchetta.py`.
 - **Se una compilazione fallisce:** ci si ferma, si scrive l'errore nel file dei risultati e non si cambiano le
   impostazioni senza scriverlo.
 - **Stati scelti apposta:** al seme s, in ogni registro nuovo, il contatore al posto s mod 16 vale 1 e gli altri 0:
   con 20 semi ogni posto è provato almeno una volta, così uno spostamento di un bit si vede sempre.
 - **Mutanti che devono far fallire la prova:** due bit scambiati nel `concat`; un `extract` sul bit sbagliato in una
-  foglia dell'albero (lo prende il controllo nodo per nodo).
+  foglia dell'albero (lo prende il controllo nodo per nodo); il valore iniziale di un registro nuovo con un bit
+  sbagliato; due `memw` scambiate di ordine; un intero cambiato in un'operazione; il next di un registro che non è un
+  contatore cambiato; una copia giusta ma morta di un nodo dell'albero, con l'originale usato sbagliato; la
+  profondità di una memoria cambiata (giro 6, 06b MEDIO 1 e BASSO 3).
 - **Caso fatto a mano:** un FNX-IR piccolo con 17 contatori finti da 1 bit e uno da 4 bit **in mezzo** (indici 0-3 da
   1 bit con il primo che si chiama `count`, indice 4 da 4 bit, indici 5-17 da 1 bit). Si aspettano 2 registri nuovi
   (uno da 16 bit e uno da 1 bit) e il contatore da 4 bit lasciato com'è. Sul 64 core vero si controlla che i registri
@@ -195,10 +218,10 @@ Totale: circa 23 h di lavoro, cioè circa 3 giorni con le revisioni, 0 €. Si u
 
 ## 5. Piano B, dal meno caro
 
-- **B1, se con la divisione rifatta il VCPL della FPGA padrona dei contatori sale e i margini scendono:** si usa la
-  divisione (a), cioè quella di prima con A2. Costa 0, perché si misura già nel passo 4. Va scritto come passo del
-  compilatore: "si divide prima di impacchettare, poi si impacchetta dentro ogni FPGA" (da passare al thread del
-  compilatore), che vale anche per un chip nuovo.
+- **B1 è già dentro il verdetto:** se con la divisione rifatta i margini scendono, il verdetto passa con la divisione
+  (a), cioè quella di prima con A2 (basta una divisione, sez. 3). Quando il verdetto nomina (a), va scritto come passo
+  del compilatore: "si divide prima di impacchettare, poi si impacchetta dentro ogni FPGA" (da passare al thread del
+  compilatore), che vale anche per un chip nuovo. Non è quindi un piano B a parte.
 - **B2, se il VCPL sale per le istruzioni in più** (lo si vede in (a)): si cambiano i primi 4 livelli dell'albero.
   Invece di 15 `mux` per scegliere 1 bit fra 16, si usano uno spostamento e un `extract` (`shru` + `extract`), con i
   4 selettori più bassi come indice. Funziona solo se i 16 bit di un registro sono le 16 foglie di un sotto-albero:
