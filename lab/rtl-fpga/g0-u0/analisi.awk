@@ -1,7 +1,8 @@
 # G0, secondo modo di analisi.py: stessi conti con le MEDIANE (non le medie) e frequenze in kHz come velocita.awk.
 # Uso: awk -F, -f analisi.awk misure.csv
 NR > 1 {
-  if ($5 != "OK" || $4 != 621533) { print "corsa non valida: " $0; errore = 1; exit 1 }
+  if ($5 != "OK" || $4 != 621533 || $6 != "68aff4b0567ced7e") { print "corsa non valida: " $0; errore = 1; exit 1 }
+  imp[$6] = 1
   n[$1]++; x[$1, n[$1]] = $3 / $4 * 1e6
 }
 function mediana(v,   i, j, k, a, tmp) {
@@ -11,6 +12,9 @@ function mediana(v,   i, j, k, a, tmp) {
 }
 END {
   if (errore) exit 1
+  k = 0; for (i in imp) k++
+  if (k != 1) { print "impronte diverse fra le corse"; exit 1 }
+  print NR - 1 " corse valide, impronta unica 68aff4b0567ced7e"
   for (v in n) m[v] = mediana(v)
   fver = 9.27; fnoi = 27.8                       # kHz
   g = m["gus-base"] - m["solo"]

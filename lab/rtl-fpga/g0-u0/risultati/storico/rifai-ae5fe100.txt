@@ -1,0 +1,57 @@
+k = 8, VCPL 587, core 8, firmware 1784 byte; scritti in /home/claude/g0u0-rifatto
+k = 1, VCPL 28, core 1; scritti in /home/claude/g0u0-rifatto
+rtl-base: costruito in 3 s
+gus-base: costruito in 4 s
+rotto-base: costruito in 4 s
+rtl-uvm17: costruito in 54 s
+gus-uvm17: costruito in 54 s
+rotto-uvm17: costruito in 55 s
+rtl-uvm20: costruito in 69 s
+gus-uvm20: costruito in 83 s
+== prove rotte (devono dire ERRORE o UVM_ERROR > 0)
+G0 base: ERRORE: nessun trap in 1000000 cicli
+UVM_ERROR :    4
+== misure
+gus-base   n=5 media   37.701 us/ciclo  min   37.499  max   37.877  (dev. std 0.160)
+gus-uvm17  n=5 media   47.920 us/ciclo  min   47.745  max   48.002  (dev. std 0.103)
+gus-uvm20  n=5 media   50.330 us/ciclo  min   50.108  max   50.564  (dev. std 0.200)
+rtl-base   n=5 media    0.635 us/ciclo  min    0.624  max    0.642  (dev. std 0.007)
+rtl-uvm17  n=5 media    9.707 us/ciclo  min    9.642  max    9.784  (dev. std 0.055)
+rtl-uvm20  n=5 media   12.049 us/ciclo  min   11.972  max   12.196  (dev. std 0.091)
+solo       n=5 media   36.867 us/ciclo  min   36.613  max   36.971  (dev. std 0.145)
+G guscio (tetto alto) = gus-base - solo = 0.834 us/ciclo
+B uvm17: modo 1 (chip in Verilator) 9.072 us/ciclo, modo 2 (chip dietro il guscio) 10.219 us/ciclo
+  lr10 uvm17 modo 1: quota del banco nel tempo di Verilator 7.8%; velocità RT 0/2/10 us: 2.60 / 2.49 / 2.12; con G sul lato nostro: 2.55 / 2.44 / 2.09
+  lr10 uvm17 modo 2: quota del banco nel tempo di Verilator 8.7%; velocità RT 0/2/10 us: 2.56 / 2.45 / 2.10; con G sul lato nostro: 2.51 / 2.41 / 2.07
+B uvm20: modo 1 (chip in Verilator) 11.414 us/ciclo, modo 2 (chip dietro il guscio) 12.629 us/ciclo
+  lr10 uvm20 modo 1: quota del banco nel tempo di Verilator 9.6%; velocità RT 0/2/10 us: 2.52 / 2.42 / 2.08; con G sul lato nostro: 2.47 / 2.38 / 2.05
+  lr10 uvm20 modo 2: quota del banco nel tempo di Verilator 10.5%; velocità RT 0/2/10 us: 2.48 / 2.38 / 2.06; con G sul lato nostro: 2.44 / 2.34 / 2.03
+mediane us/ciclo: rtl-uvm20=12.012 gus-base=37.650 solo=36.915 rtl-base=0.637 gus-uvm17=47.964 rtl-uvm17=9.689 gus-uvm20=50.356
+G = 0.735 us/ciclo
+uvm17 modo 1: B 9.052 us, quota 7.7%, RT 0/2/10: 2.60 / 2.49 / 2.13, con G: 2.56 / 2.45 / 2.10
+uvm17 modo 2: B 10.313 us, quota 8.7%, RT 0/2/10: 2.55 / 2.45 / 2.10, con G: 2.51 / 2.41 / 2.07
+uvm20 modo 1: B 11.375 us, quota 9.5%, RT 0/2/10: 2.52 / 2.42 / 2.08, con G: 2.48 / 2.38 / 2.05
+uvm20 modo 2: B 12.706 us, quota 10.5%, RT 0/2/10: 2.48 / 2.38 / 2.05, con G: 2.44 / 2.35 / 2.03
+== U0
+orig-17: costruito
+orig-20: costruito
+rtl-17: costruito
+gus-17: costruito
+rotto-17: costruito
+rtl-20: costruito
+gus-20: costruito
+rotto-20: costruito
+orig-17: uscita 0, UVM_ERROR 0, UVM_FATAL 0, confronti uguali 9, diversi 0
+orig-20: uscita 0, UVM_ERROR 0, UVM_FATAL 0, confronti uguali 10, diversi 0
+rtl-17: uscita 0, UVM_ERROR 0, UVM_FATAL 0, confronti uguali 9, diversi 0
+gus-17: uscita 0, UVM_ERROR 0, UVM_FATAL 0, confronti uguali 9, diversi 0
+rotto-17: uscita 1, UVM_ERROR ?, UVM_FATAL ?, confronti uguali 0, diversi 0
+rtl-20: uscita 0, UVM_ERROR 0, UVM_FATAL 0, confronti uguali 10, diversi 0
+gus-20: uscita 0, UVM_ERROR 0, UVM_FATAL 0, confronti uguali 10, diversi 0
+rotto-20: uscita 1, UVM_ERROR ?, UVM_FATAL ?, confronti uguali 0, diversi 0
+== P0 (slang, se c'è /home/claude/venv-slang con pyslang 9.1.0)
+/home/claude/fenvix/lab/rtl-fpga/g0-u0/guscio/guscio_pico.sv: errori 0, funzioni di sistema sconosciute 0 -> ok
+/home/claude/fenvix/lab/rtl-fpga/g0-u0/u0/guscio_reg.sv: errori 0, funzioni di sistema sconosciute 0 -> ok
+== P1 (simboli di Verilator nella libreria del guscio: deve essere 0)
+0
+FINE 0

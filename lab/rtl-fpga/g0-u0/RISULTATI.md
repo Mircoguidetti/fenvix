@@ -2,40 +2,47 @@
 
 Compito: `PIANO-v4.md` fase 5, righe G0 e U0, anticipate su richiesta di Mirco del 21/12/2026. Scopo: mettere una
 misura al posto della stima "con un banco UVM la velocità su lr10 scende a 1,4-2,1×" (`PIANO-v4.md` r. 391,
-`testbench-clienti/velocita.py`). Macchina: questo contenitore (4 core, 15 GB). Costo: 0 €.
+`testbench-clienti/velocita.py`). Macchina: questo contenitore (4 core Intel Xeon a 2,30 GHz, 15 GB). Costo: 0 €.
+Revisioni: `docs/rtl-fpga/g0-u0/gstack/` (giri e rilievi in fondo a questo file).
 
 ## Cosa ha verificato / cosa NON ha verificato
 
 - **Verificato (MISURATO):** un banco UVM scritto da noi per PicoRV32 (agente con driver reattivo e monitor,
   transazione per ogni accesso, porta di analisi, scoreboard), che legge e scrive le porte del chip a ogni ciclo,
   gira con Verilator 5.054 e UVM 2017-1.0 e con UVM 2020.3.1, con il chip in Verilator e con il chip dietro un guscio
-  fatto a mano davanti al modello C++ del motore. In tutte e quattro le combinazioni: 621.533 cicli, testo `"ok\n"`,
-  valore di fine 3331305460 (uguali alla fase 1), `UVM_ERROR 0`, e la stessa impronta di tutti i bit delle uscite letti
-  dal banco a ogni ciclo (`68aff4b0567ced7e`).
-- **Verificato (MISURATO):** il costo del banco UVM per ciclo su questa macchina: **9,0-10,0 µs** con UVM 2017 e
-  **11,5-12,4 µs** con UVM 2020 (due modi indipendenti, 5 ripetizioni, scarto fra le ripetizioni sotto il 2,5%).
-- **Verificato (MISURATO):** il guscio rotto apposta (uscite in ritardo di un ciclo) viene preso: il firmware non
-  finisce, 4 `UVM_ERROR`. Senza questa prova l'uguaglianza non direbbe nulla.
+  fatto a mano davanti al modello C++ del motore. In tutte le combinazioni: 621.533 cicli, testo `"ok\n"`, valore di
+  fine 3331305460 (uguali alla fase 1), `UVM_ERROR 0`, e la stessa **impronta** di tutti i bit delle uscite che il banco
+  legge, a ogni ciclo (`68aff4b0567ced7e`, la stessa del chip in Verilator). Dal giro 2 l'impronta la controllano i
+  banchi stessi (errore se diversa) e `analisi.py`/`analisi.awk` su ogni corsa: 35 corse su 35 uguali
+  (`risultati/misure.csv`).
+- **Verificato (MISURATO):** il costo del banco UVM per ciclo su questa macchina: **9,0-10,4 µs** con UVM 2017 e
+  **11,3-12,6 µs** con UVM 2020 (due modi, 5 ripetizioni; tre corse complete in tre cartelle diverse danno 8,99-12,63 µs di media).
+- **Verificato (MISURATO):** sei gusci rotti apposta vengono presi tutti, anche quello con un solo bit sbagliato in
+  alcuni cicli e il firmware che finisce uguale (`risultati/prove_rotte.txt`); se uno passasse, `rifai.sh` si ferma.
 - **Verificato (MISURATO), U0:** l'esempio Antmicro gira con UVM 2017 e 2020; con un registro (`reg_dut.v`) fra driver
   e monitor, il registro in Verilator e il registro dietro il guscio danno gli stessi confronti, uguali uno per uno.
-- **STIMATO, non misurato:** la velocità su lr10. Il costo del banco è misurato, ma su un banco piccolo (un agente,
-  una porta di memoria). T_VER (Verilator multithread su lr10) è RIPORTATO da Parendi, T_NOI (motore su FPGA) è il
-  traguardo STIMATO del piano, il viaggio host-FPGA RT è STIMATO. Il banco UVM di un SoC grande ha più agenti: quanto
-  costa per ciclo **non l'ho misurato**.
+- **STIMATO, non misurato:** la velocità su lr10. Il costo del banco è misurato su questa macchina e su un banco
+  piccolo (un agente, una porta di memoria); T_VER (Verilator multithread su lr10) è RIPORTATO da Parendi, su un'altra
+  macchina; T_NOI (motore su FPGA) è il traguardo STIMATO del piano; il viaggio host-FPGA RT è STIMATO. Il banco UVM di
+  un SoC grande ha più agenti: quanto costa per ciclo **non l'ho misurato**.
 - **NON verificato:** banchi UVM pubblici di altri (U5); uscite combinatorie dietro il guscio (G3); valori X (il guscio
   passa al motore solo 0 e 1); chip con più clock; Verilator multithread per il banco; FPGA vera.
 
 ## Risposta in breve
 
-**Sì, la strada regge con UVM, e il numero è migliore della stima.** Con il banco UVM che tocca il chip a ogni ciclo
-(il caso peggiore del piano) il banco misurato costa 9-12,4 µs per ciclo, cioè il **7,7-10,3%** del tempo di Verilator
-su lr10, non il 20-50% supposto. Con quel banco la velocità su lr10 contro il miglior Verilator multithread è
-**2,0-2,6×** (STIMATO col costo del banco MISURATO), invece di 1,4-2,1×.
+**Sì, la strada regge con UVM.** Un banco UVM vero nella forma (agente, transazioni, scoreboard) gira in Verilator con
+il chip dietro il guscio e dà esattamente lo stesso comportamento del chip in Verilator, bit per bit e ciclo per ciclo.
 
-Il punto debole è uno solo e va detto: il banco è piccolo. Il conto si ribalta solo se il banco di un cliente costa
-2,2-3 volte questo (quota 20%: si torna a 1,85-2,14×) o 9-12 volte (quota 50%: 1,40-1,50×). La misura che chiude il
-dubbio è la stessa misura su banchi UVM pubblici più grandi (U5 del piano) o, prima, con N copie dell'agente (sotto,
-"Prossimo passo").
+**Il costo misurato del banco è basso, ma è il costo di un banco piccolo.** Questo banco tocca il chip a ogni ciclo
+(il caso peggiore del piano) e costa 9-12,6 µs per ciclo. Messo nella formula di `velocita.py` per lr10 vale il
+**7,7-10,4%** del tempo di Verilator e dà **2,0-2,6×** contro il miglior Verilator multithread (STIMATO col costo del
+banco MISURATO). La stima di prima (1,4-2,1×) supponeva il 20-50%, cioè un banco di un SoC: **non è lo stesso banco**,
+quindi questa misura non dice che la stima di prima era sbagliata. Dice che il 20% corrisponde a un banco 2,1-3 volte
+più costoso di questo e il 50% a uno 8,6-12 volte più costoso.
+
+**Come si chiude il dubbio:** misura a 0 €, 1-2 h (STIMATO): lo stesso banco con 1, 2, 4 e 8 agenti uguali, per vedere
+come cresce il costo per ciclo e a quanti agenti si arriva al 20%. Poi U5 (banchi UVM pubblici di altri) dà il numero
+su banchi veri.
 
 ## Versioni usate (tutte prese così come sono)
 
@@ -50,7 +57,7 @@ dubbio è la stessa misura su banchi UVM pubblici più grandi (U5 del piano) o, 
 | slang (P0) | `pyslang==9.1.0`, `--only-binary :all:`, in `/home/claude/venv-slang` | 9.1.0 |
 
 Nessun file del motore, del compilatore o dell'interprete è stato cambiato: il guscio chiama l'interfaccia C del
-modello (`fnxm_carica`, `fnxm_scrivi_v`, `fnxm_vcycle`, `fnxm_leggi_v`), la stessa di `veloce.py`.
+modello (`fnxm_carica`, `fnxm_scrivi_v`, `fnxm_scrivi_c`, `fnxm_vcycle`, `fnxm_leggi_v`), la stessa di `veloce.py`.
 
 ## Come è fatto
 
@@ -59,72 +66,98 @@ modello (`fnxm_carica`, `fnxm_scrivi_v`, `fnxm_vcycle`, `fnxm_leggi_v`), la stes
 - `guscio/guscio_pico.sv` e `guscio_pico.cpp`: modulo con **lo stesso nome e le stesse porte di `picorv32`**. A ogni
   fronte di salita passa gli ingressi al motore, fa un Vcycle e mette sulle porte il valore dei registri dopo il fronte.
   Il banco non sa se c'è il chip o il guscio: cambia solo la lista dei file (`costruisci.sh`).
-  Scorciatoia di G0, scritta nel file: vale solo per uscite che sono registri (in PicoRV32 lo sono tutte quelle che il
-  banco usa); le uscite combinatorie (`mem_la_*`, `pcpi_*`, `eoi`, `trace_*`) restano a 0. Il caso generale è G3.
+  Scorciatoia di G0, scritta nel file: il guscio riproduce solo le 6 uscite che il banco legge (`mem_valid`,
+  `mem_instr`, `mem_addr`, `mem_wdata`, `mem_wstrb`, `trap`), che in PicoRV32 sono registri; tutte le altre uscite
+  restano a 0, anche quelle che nel chip sono registri (`pcpi_*`, `eoi`, `trace_*`). Le uscite combinatorie in generale
+  sono G3.
 - `uvm-pico/`: il banco UVM (`pico_pkg.sv`, `pico_if.sv`, `tb.sv`), con lo stesso comportamento di
   `fase1/banco/banco_pico.py`, e un banco semplice senza UVM (`tb_base.sv`) con la stessa memoria e la stessa impronta.
+  L'impronta (FNV-1a a 64 bit) mescola a ogni ciclo dopo il reset `trap` e `mem_valid`, e a ogni accesso nuovo
+  indirizzo, `mem_wstrb` e i byte scritti di `mem_wdata`: gli stessi bit di `banco_pico.usate()`. Valore atteso: quello
+  del chip in Verilator.
+- **Differenza dal piano, voluta:** il piano dice che il banco di G0 è quello di U0 (Antmicro). L'esempio Antmicro però
+  non ha un chip e tocca un filo solo (vedi U0): non può dire quanto costa un banco che serve un chip. Per G0 ho scritto
+  un banco nella stessa forma UVM (agente, driver, monitor, transazioni, scoreboard) per PicoRV32.
 - `guscio/solo_motore.cpp`: il motore con il guscio C ma senza Verilator, per sapere quanto costa il motore da solo.
-- `misura.sh`: tempo di orologio di ogni variante, una alla volta, niente altro in esecuzione; `analisi.py` e, in un
-  secondo modo, `analisi.awk` (mediane invece delle medie, frequenze in kHz).
-- `rifai.sh CARTELLA_NUOVA`: tutto da zero (scarica, prepara, costruisce, prove rotte, misure, analisi, U0, P0, P1).
+- `misura.sh`: tempo di orologio di ogni variante, una alla volta, con l'impronta; `analisi.py` e, in un secondo modo,
+  `analisi.awk` (mediane invece delle medie, frequenze in kHz). Tutte e due si fermano se una corsa non è OK o ha
+  un'altra impronta.
+- `prove_rotte.sh`: i gusci rotti, che devono fallire.
+- `rifai.sh CARTELLA_NUOVA`: tutto da zero (scarica, prepara, costruisce, prove rotte, misure, analisi, U0, P0, P1); si
+  ferma con un errore se una prova rotta passa o se P1 non distingue i due casi. Ultima corsa: `risultati/rifai.txt`.
 
 ## G0: risultati (MISURATO, `risultati/misure.csv`, `risultati/analisi.txt`, `risultati/analisi_awk.txt`)
 
-Tempo per ciclo di PicoRV32, media di 5 corse (tutte OK, 621.533 cicli ciascuna), un thread:
+Tempo per ciclo di PicoRV32, media di 5 corse (35 corse, tutte OK, 621.533 cicli e impronta `68aff4b0567ced7e`
+ciascuna), un thread:
 
 | Variante | Chip | Banco | µs/ciclo | min-max |
 |---|---|---|---|---|
-| `rtl-base` | Verilator | semplice, senza UVM | 0,645 | 0,634-0,664 |
-| `rtl-uvm17` | Verilator | UVM 2017 | 9,633 | 9,580-9,694 |
-| `rtl-uvm20` | Verilator | UVM 2020 | 12,124 | 12,070-12,212 |
-| `solo` | modello C++ del motore | in C, senza Verilator | 36,876 | 36,766-37,029 |
-| `gus-base` | guscio + modello C++ | semplice | 37,905 | 37,858-37,963 |
-| `gus-uvm17` | guscio + modello C++ | UVM 2017 | 47,860 | 47,738-48,009 |
-| `gus-uvm20` | guscio + modello C++ | UVM 2020 | 50,301 | 50,089-50,599 |
+| `rtl-base` | Verilator | semplice, senza UVM | 0,620 | 0,595-0,631 |
+| `rtl-uvm17` | Verilator | UVM 2017 | 9,635 | 9,568-9,716 |
+| `rtl-uvm20` | Verilator | UVM 2020 | 11,932 | 11,739-12,051 |
+| `solo` | modello C++ del motore | in C, senza Verilator | 36,726 | 36,252-36,978 |
+| `gus-base` | guscio + modello C++ | semplice | 37,561 | 36,963-38,537 |
+| `gus-uvm17` | guscio + modello C++ | UVM 2017 | 48,002 | 47,151-48,979 |
+| `gus-uvm20` | guscio + modello C++ | UVM 2020 | 50,138 | 49,861-50,461 |
 
-Conti (stessi numeri in Python con le medie e in awk con le mediane, differenze sotto 0,05 µs):
+Lo scarto fra la corsa più lenta e la più veloce della stessa variante va dall'1,2% al 5,7% (il più alto è
+`rtl-base`, che dura 0,4 s).
+
+Conti (Python con le medie; awk con le mediane: la differenza più grande fra i due è 0,17 µs, UVM 2020 modo 2):
 
 | Cosa | Come | UVM 2017 | UVM 2020 |
 |---|---|---|---|
-| costo del banco UVM per ciclo, modo 1 | `rtl-uvm` − `rtl-base` | 8,99 µs | 11,48 µs |
-| costo del banco UVM per ciclo, modo 2 | `gus-uvm` − `gus-base` | 9,96 µs | 12,40 µs |
-| costo del guscio in Verilator (tetto alto) | `gus-base` − `solo` | 1,03 µs | 1,03 µs |
+| costo del banco UVM per ciclo, modo 1 | `rtl-uvm` − `rtl-base` | 9,02 µs | 11,31 µs |
+| costo del banco UVM per ciclo, modo 2 | `gus-uvm` − `gus-base` | 10,44 µs | 12,58 µs |
+| costo del guscio in Verilator (tetto alto) | `gus-base` − `solo` | 0,84 µs | 0,84 µs |
 
-Il modo 2 dà circa 1 µs in più del modo 1: il banco UVM costa un po' di più quando il chip è dietro il guscio (non ho
-cercato il motivo; i due modi restano entro l'11%).
+I due modi sono due misure diverse (chip diverso, corse diverse) della stessa cosa: quanto costa UVM in più rispetto
+al banco semplice. Il modo 2 dà 1,3-1,4 µs in più: il banco UVM costa un po' di più quando il chip è dietro il guscio
+(non ho cercato il motivo). Il costo del banco semplice (meno di 0,62 µs, perché `rtl-base` comprende anche il chip) non
+è dentro B: contandolo, la velocità a RT 0 scende da 2,60 a 2,58 (UVM 2017) e da 2,52 a 2,50 (UVM 2020).
 
-Cosa vuol dire la riga `solo` (36,9 µs per ciclo): è il **modello software** del motore, che simula il motore ciclo
-per ciclo sulla CPU; è 57 volte più lento di Verilator su PicoRV32 ed è atteso, perché il prodotto è il motore su FPGA,
-non il modello. Qui serve solo a provare il guscio e a togliere il costo del motore per differenza.
+Tre corse complete, in tre cartelle, con lo stesso codice di misura (`risultati/storico/`): B = 8,99-12,40 µs (prima
+corsa), 9,07-12,63 µs (`rifai.sh` del commit `ae5fe100`), 9,02-12,58 µs (oggi).
+
+Cosa vuol dire la riga `solo` (36,7 µs per ciclo): è il **modello software** del motore, che simula il motore ciclo
+per ciclo sulla CPU; è circa 59 volte più lento di Verilator su PicoRV32 ed è atteso, perché il prodotto è il motore su
+FPGA, non il modello. Qui serve solo a provare il guscio e a togliere il costo del motore per differenza.
 
 ### La velocità su lr10, rifatta col costo del banco misurato (STIMATO)
 
 Stessa formula di `testbench-clienti/velocita.py`: velocità = (T_VER + B) / (T_NOI + B + RT), con il banco a ogni
 ciclo; T_VER = 107,87 µs (RIPORTATO, Parendi), T_NOI = 35,97 µs (STIMATO, traguardo 3×), RT = viaggio host-FPGA
-(STIMATO). "Con G": aggiunto anche il costo del guscio in Verilator sul lato nostro.
+(STIMATO). "Con G": aggiunto anche il costo del guscio in Verilator sul lato nostro. La quota è B / (T_VER + B):
+B è MISURATO qui, T_VER su un'altra macchina, quindi la quota è STIMATA.
 
-| Banco | Quota del banco nel tempo di Verilator | RT 0 | RT 2 µs | RT 10 µs | Con G, RT 0 / 2 / 10 |
+| Banco | Quota (STIMATO) | RT 0 | RT 2 µs | RT 10 µs | Con G, RT 0 / 2 / 10 |
 |---|---|---|---|---|---|
-| UVM 2017, modo 1 (8,99 µs) | 7,7% | 2,60 | 2,49 | 2,13 | 2,54 / 2,44 / 2,09 |
-| UVM 2017, modo 2 (9,96 µs) | 8,4% | 2,57 | 2,46 | 2,11 | 2,51 / 2,41 / 2,07 |
-| UVM 2020, modo 1 (11,48 µs) | 9,6% | 2,52 | 2,41 | 2,08 | 2,46 / 2,36 / 2,04 |
-| UVM 2020, modo 2 (12,40 µs) | 10,3% | 2,49 | 2,39 | 2,06 | 2,43 / 2,34 / 2,02 |
+| UVM 2017, modo 1 (9,02 µs) | 7,7% | 2,60 | 2,49 | 2,13 | 2,55 / 2,44 / 2,09 |
+| UVM 2017, modo 2 (10,44 µs) | 8,8% | 2,55 | 2,44 | 2,10 | 2,50 / 2,40 / 2,07 |
+| UVM 2020, modo 1 (11,31 µs) | 9,5% | 2,52 | 2,42 | 2,08 | 2,48 / 2,38 / 2,05 |
+| UVM 2020, modo 2 (12,58 µs) | 10,4% | 2,48 | 2,38 | 2,06 | 2,44 / 2,34 / 2,03 |
 | stima di prima, quota 20% (26,97 µs) | 20% | 2,14 | 2,08 | 1,85 | - |
 | stima di prima, quota 50% (107,87 µs) | 50% | 1,50 | 1,48 | 1,40 | - |
 
-**Con il banco misurato: 2,02-2,60× (STIMATO), contro 1,40-2,14× della stima di prima.** Con RT fino a 2 µs si sta a
-2,34-2,60×. Il 3× senza banco resta il traguardo; con questo banco a ogni ciclo si perde il 13-33%.
+**Con questo banco: 2,03-2,60× (STIMATO).** Con RT fino a 2 µs: 2,34-2,60×. Se su un'altra CPU il banco costasse il
+30% in più (16,4 µs), a RT 0 si avrebbe 2,37×. Il 3× senza banco resta il traguardo; con questo banco a ogni ciclo si
+perde il 13-32%.
 
 **Come si arriva più vicino al 3× con UVM** (già nel piano, non nuovo): il giro "corri da solo per N cicli o finché un
-segnale cambia" (fase 3 e 4, C6). Questo banco tocca il chip a ogni ciclo, ma fa un accesso alla memoria ogni 4 cicli
+segnale cambia" (fase 3 e 4, C6). Questo banco guarda il chip a ogni ciclo, ma fa un accesso alla memoria ogni 4 cicli
 (153.693 accessi in 621.533 cicli, MISURATO): un banco che aspetta fra due accessi lascia correre il motore.
 
-### Prove che il confronto prende un errore (MISURATO)
+### Prove che il confronto prende un errore (MISURATO, `risultati/prove_rotte.txt`)
 
-| Prova | Esito atteso | Esito |
+| Guscio rotto | Banco | Esito |
 |---|---|---|
-| `rotto-base`: guscio con le uscite in ritardo di un ciclo, banco semplice | errore | `G0 base: ERRORE: nessun trap in 1000000 cicli` |
-| `rotto-uvm17`: stesso guscio, banco UVM | errore | 4 `UVM_ERROR` (nessun trap, testo `""`, fine 0, cicli 0), impronta `7b7be821e2cf026e` |
+| `rotto`: uscite in ritardo di un ciclo | semplice | uscita 1: nessun trap in 1.000.000 cicli |
+| `rotto` | UVM 2017 e UVM 2020 | 5 `UVM_ERROR` ciascuno: nessun trap, testo, fine, cicli, impronta `7b7be821e2cf026e` |
+| `sottile`: `mem_valid` = 0 nei cicli in cui il banco risponde (idea della revisione gstack, giro 1) | semplice | uscita 1: firmware finito uguale (621.533 cicli, `"ok\n"`, 3331305460), ma impronta `cc24953d101cd4ef` |
+| `sottile` | UVM 2017 e UVM 2020 | 1 `UVM_ERROR` ciascuno: solo l'impronta è diversa |
+
+Il guscio `sottile` mostra perché serve l'impronta: con il solo controllo di testo, fine e cicli passerebbe.
 
 ## U0: esempio Antmicro (MISURATO, `risultati/u0.txt`)
 
@@ -148,35 +181,52 @@ Due cose trovate nell'esempio, non nostre:
 - **Lo scoreboard dell'esempio non conta le transazioni:** confronta `size()`, che in UVM è la capienza della coda (0
   per una coda senza limite, `uvm-core/src/tlm1/uvm_tlm_fifos.svh` r. 93-95), non `used()` (r. 102-104). Per questo
   il guscio rotto non dà un `UVM_ERROR` ma un puntatore nullo: la prova fallisce lo stesso (uscita 1), ma in modo brutto.
-  La prova seria del guscio è quella di G0 (impronta di ogni bit letto, a ogni ciclo).
+  Lo scoreboard confronta solo le lunghezze degli impulsi: un errore di tempi non lo vedrebbe. La prova seria del
+  guscio è quella di G0 (impronta di ogni bit letto, a ogni ciclo).
 
 ## P0, P1 e U5c parte 1 (accanto a G0, come dice l'ordine del piano)
 
 - **P0 (MISURATO, `risultati/p0_slang.txt`):** slang su `guscio_pico.sv` e `guscio_reg.sv`: 0 errori, 0 funzioni di
   sistema sconosciute; solo avvisi di conversione di segno (`logic[31:0]` → `int` nelle chiamate DPI).
-- **P1 (MISURATO, `risultati/p1_nm.txt`):** `nm -D --undefined-only` sulla libreria del guscio di PicoRV32: 0 simboli di
-  Verilator (restano la libreria C++ e le 7 funzioni `fnxm_*` del motore). Controllo negativo: una libreria che chiama
-  `Verilated::threadContextp()->time()` ne ha 5. Il controllo distingue i due casi.
+- **P1 (MISURATO, `risultati/p1_nm.txt`, `risultati/p1_nm_negativo.txt`):** `nm -D --undefined-only` sulla libreria del
+  guscio di PicoRV32: 0 simboli di Verilator (restano la libreria C++ e le 7 funzioni `fnxm_*` del motore). Controllo
+  negativo (`guscio/p1_negativo.cpp`, una libreria che chiama `Verilated::threadContextp()->time()`): 5 simboli di
+  Verilator. Il controllo distingue i due casi; `rifai.sh` li controlla tutti e due.
 - **U5c parte 1:** l'ultimo tag di Verilator oggi è ancora v5.054 (`git ls-remote --tags`, 21/12): per la regola del
   piano non si rifà.
 
 ## Stima contro tempo vero (regola "molto prima = codice da rivedere")
 
 Stima: 11-15 h di lavoro (STIMATO, primo messaggio del thread). Tempo vero dal sì di Mirco (11:55 UTC) al codice e
-alle misure finite (12:48 UTC): circa 53 minuti (MISURATO dagli orari). È **molto prima** della stima, come per la fase
-1 (`REGISTRO-GSTACK.md` r. 21). Quindi, per regola, il codice si rivede da capo: revisione gstack (`review`) e revisore
-esterno sul codice e su questa relazione, con la domanda "cosa manca?", prima di dirlo finito (rapporti in
-`docs/rtl-fpga/g0-u0/gstack/`).
+alle prime misure finite (12:48 UTC): circa 53 minuti (MISURATO dagli orari dei comandi). È **molto prima** della
+stima, come per la fase 1 (`REGISTRO-GSTACK.md` r. 21). Per regola il codice si è rivisto da capo con la domanda "cosa
+manca?": la revisione gstack del giro 1 ha trovato proprio un pezzo mancante (nessun programma controllava l'impronta,
+ALTO), aggiunto nel giro 2 insieme alla prova `sottile`.
 
 ## Cosa cambia nel piano (proposta, non applicata: `PIANO-v4.md` non è un file di questo lavoro)
 
-- r. 391 e la tabella di `testbench-clienti/STIMA.md` §2: accanto a "1,4-2,1× (UVM)" va il numero misurato
-  "2,0-2,6× con un banco UVM a un agente, costo del banco MISURATO 9-12,4 µs per ciclo (G0)".
-- G0 e U0 della fase 5: fatte, con questi file. G1-G4 restano: G0 è a mano e vale per uscite che sono registri.
+- r. 391 e la tabella di `testbench-clienti/STIMA.md` §2: accanto a "1,4-2,1× (UVM)" va la misura "con un banco UVM
+  a un agente che tocca il chip a ogni ciclo, costo del banco MISURATO 9-12,6 µs per ciclo, 2,0-2,6× STIMATO (G0); il
+  banco di un SoC non è ancora misurato".
+- G0 e U0 della fase 5: fatte, con questi file; il banco di G0 è un banco UVM nostro per PicoRV32, non quello di
+  Antmicro (motivo sopra). G1-G4 restano: G0 è a mano e vale per uscite che sono registri.
 
-## Prossimo passo (proposta)
+## Revisioni
 
-Il dubbio che resta è la dimensione del banco. Misura a 0 €, 1-2 h (STIMATO): lo stesso banco con 1, 2, 4 e 8 agenti
-uguali (ognuno con il suo monitor, la sua coda e il suo scoreboard), per vedere come cresce il costo per ciclo e a
-quanti agenti si arriva alla quota del 20%. Poi U5 (banchi UVM pubblici che girano in Verilator) dà il numero su banchi
-scritti da altri.
+| Giro | Bersaglio | gstack `review` completa (`--all-specialists`) | Revisore esterno |
+|---|---|---|---|
+| 1 | commit `ae5fe100` | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 3 BASSO (`gstack/01-review-giro1.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 4 BASSO (`gstack/02-revisore-esterno-giro1.md`) |
+
+Correzioni del giro 1 (tutte fatte in questo commit):
+- ALTO (gstack 1) e MEDIO (esterno M1): l'impronta non era controllata da nessun programma e le prove rotte non
+  fermavano niente. Ora i banchi confrontano l'impronta con quella del chip in Verilator (`pico_pkg.sv`,
+  `tb_base.sv`, `solo_motore.cpp`), `tb_base.sv` esce con 1 su un errore, `misura.sh` salva l'impronta, `analisi.py` e
+  `analisi.awk` controllano ogni corsa, `prove_rotte.sh` deve vedere fallire 6 gusci rotti (anche `sottile`, il
+  controesempio della revisione) e `rifai.sh` si ferma se uno passa.
+- MEDIO (gstack 2): la risposta in breve confrontava un banco piccolo con una stima per il banco di un SoC. Riscritta.
+  Quota etichettata STIMATO, con le due macchine (anche BASSO B4 dell'esterno).
+- BASSO: "scarto sotto il 2,5%" era falso (ora 1,2-5,7%, scritto); "differenze sotto 0,05 µs" fra Python e awk era
+  falso (ora 0,17 µs, scritto); "uscite combinatorie" anche per uscite che sono registri (corretto qui e in
+  `guscio_pico.sv`); controllo negativo di P1 non nel repo (ora `guscio/p1_negativo.cpp`, in `rifai.sh`); banco
+  semplice non dentro B (effetto scritto: −0,02); prova rotta con UVM 2020 mancante (aggiunta); differenza dal piano sul
+  banco di G0 non scritta (scritta).

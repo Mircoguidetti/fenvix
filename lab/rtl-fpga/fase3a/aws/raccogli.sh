@@ -14,7 +14,7 @@ TT=$(mktemp)
 if [ -n "${FNX_LOCALE:-}" ]; then cp "$FNX_LOCALE/lab/rtl-fpga/fase3a/aws/tetto.sh" $TT   # solo per le prove su questa macchina
 else curl -fsSL "https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:?manca FNX_SHA}/lab/rtl-fpga/fase3a/aws/tetto.sh" -o $TT; fi
 grep -qE '^TETTO_MIN=[0-9]+$' $TT && grep -qE '^AVVIO_MIN=[0-9]+$' $TT || { echo "ERRORE: tetto.sh illeggibile"; exit 1; }
-. $TT; MAI=$((AVVIO_MIN+5)); OLTRE=$((AVVIO_MIN+TETTO_MIN))
+. $TT; rm -f $TT; MAI=$((AVVIO_MIN+5)); OLTRE=$((AVVIO_MIN+TETTO_MIN))
 # cartella e macchina dell'ultimo lancia.sh che ha acceso una macchina (istanza.txt)
 F=$(ls -t $HOME/fnx-3a-*/istanza.txt 2>/dev/null | head -1)
 if [ -n "$F" ]; then W=$(dirname $F); IDS=$(cat $F)
@@ -54,6 +54,8 @@ for ID in $IDS; do
     echo "== termino $ID"; aws ec2 terminate-instances --instance-ids $ID --query 'TerminatingInstances[0].CurrentState.Name' --output text
     aws ec2 wait instance-terminated --instance-ids $ID && echo "terminata"
   else echo "già terminata"; fi
+  aws cloudwatch delete-alarms --alarm-names fnx-fase3a-$ID && echo "allarme fnx-fase3a-$ID cancellato" \
+    || echo "ATTENZIONE: allarme fnx-fase3a-$ID non cancellato (non costa nelle prime 10; si cancella da CloudWatch > Allarmi)"
   echo "== RIASSUNTO $ID (da incollare in chat)"
   grep -a 'FNX|' $W/console-$ID.txt 2>/dev/null | sed 's/^.*FNX|/FNX|/' | cut -c1-300 | head -150 || echo "console non disponibile"
   # riga di controllo: la macchina scrive in FNX|FINE quante righe FNX ha emesso; se ne mancano, la console è troncata
@@ -65,5 +67,6 @@ for ID in $IDS; do
 done
 echo "== controllo finale"
 echo "macchine della prova non terminate: $(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL Name=instance-state-name,Values=pending,running,stopping,stopped,shutting-down --query 'length(Reservations[].Instances[])' --output text)"
+echo "allarmi della prova rimasti: $(aws cloudwatch describe-alarms --alarm-name-prefix fnx-fase3a- --query 'length(MetricAlarms)' --output text)"
 echo "dischi della prova rimasti: $(aws ec2 describe-volumes --filters Name=tag:$ETI,Values=$VAL --query 'length(Volumes)' --output text)"
 echo "file completi in $W (scaricabili da Actions > Download file)"

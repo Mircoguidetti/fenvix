@@ -59,7 +59,7 @@ int main(int argc, char **argv) {
         c_resetn = k + 1 >= RESET; c_ready = pronto; c_rdata = dato;          // ingressi del ciclo k+1
     }
     double s = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
-    bool ok = testo == "ok\n" && fine == 3331305460u && cicli == 621533;
+    bool ok = testo == "ok\n" && fine == 3331305460u && cicli == 621533 && impronta == 0x68aff4b0567ced7eull;
     printf("G0 solo motore: cicli %u, accessi %u, scritture %u, fine %u, impronta %016llx, %.3f s, %.3f us/ciclo: %s\n",
            cicli, accessi, scritture, fine, (unsigned long long)impronta, s, cicli ? s / cicli * 1e6 : 0.0,
            ok ? "OK" : "ERRORE");

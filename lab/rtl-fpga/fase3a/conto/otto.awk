@@ -2,11 +2,19 @@
 # Uso: awk -f conto/otto.awk risultati/taratura.txt righe.txt
 # Conto in ns. Byte per ciclo dalla fase 2 (RIPORTATO): scrittore 7 x 5120 B; lettore fra 34865 x 2 / 8 B e 7 x 5120 B.
 # k 1,0-1,5 e altro socket 0-404 ns (2 x 202 ns, Milan): STIMATO. Stampa solo le righe dei due t_x per il confronto.
+# Si usano solo le chiamate di misura finite con errori=0: le righe di una chiamata si tengono da parte e si passano
+# al conto solo alla sua FNX|FINE_MISURA|errori=0 (se due chiamate buone danno la stessa misura, vale l'ultima).
 FNR == NR && NF == 3 && $1 == "1" { b1 = $3; next }
 FNR == NR { next }
 {
   i = index($0, "FNX|"); if (i == 0) next
-  n = split(substr($0, i), c, "|")
+  riga = substr($0, i); sub(/\r?$/, "", riga)
+  if (riga ~ /^FNX\|INIZIO_MISURA\|/) { nb = 0; dentro = 1; next }
+  if (riga ~ /^FNX\|FINE_MISURA\|/) { if (dentro && riga ~ /\|errori=0$/) for (q = 1; q <= nb; q++) conta(buf[q]); dentro = 0; next }
+  if (dentro) buf[++nb] = riga
+}
+function conta(riga,    n, c, j, kv, v) {
+  n = split(riga, c, "|")
   for (j = 3; j <= n; j++) { split(c[j], kv, "="); v[kv[1]] = kv[2] }
   if (c[2] == "M1" && c[3] == "beat=1") m1 = v["p50"]
   if (c[2] == "M2" && c[3] == "beat=1") m2 = v["p50"]
@@ -16,7 +24,6 @@ FNR == NR { next }
   if (c[2] == "M6" && c[3] == "bar4_scrivi4K_rileggi") t4k = v["p50"]
   if (c[2] == "M8") m8 = v["ns_per_barriera"]
   if (c[2] == "M7" && c[3] == "h2c") { x64 = v["64B_p50_ns"]; x64k = v["65536B_p50_ns"] }
-  delete v
 }
 END {
   if (m1 == "" || m2 == "" || br == "" || bw == "" || b1 == "") { print "MANCA: M1, M2, M3, M4 o la taratura"; exit 2 }

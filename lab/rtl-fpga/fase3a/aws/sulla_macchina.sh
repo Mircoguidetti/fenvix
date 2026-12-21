@@ -48,9 +48,17 @@ if [ -z "${FNX_STRUMENTI:-}" ]; then
     || { dice "ERRORE|strumenti SDK non compilati: $(tail -1 $D/sdk.log | cut -c1-150)"; fine sdk; }
 fi
 STR=${FNX_STRUMENTI:-$A/sdk/userspace/fpga_mgmt_tools/src}
-dice "sdk|aws-fpga ${AWS_COMMIT:0:8}|$(minuti)min"
-# 3. programma di misura (misura.c + piattaforma_vera.c, contro la libreria dell'SDK)
-gcc -O2 -Wall -Wextra -Werror -std=c11 -I$A/sdk/userspace/include -I$A/sdk/userspace/include/hal \
+# gli strumenti non si installano: fpga-load-local-image e gli altri sono script che chiamano fpga-local-cmd per nome,
+# e fpga-local-cmd vuole libfpga_mgmt.so.1 da lib/so (provato dal revisore esterno del giro 3, prova rifatta in
+# aws/test_macchina.sh con gli strumenti veri). FNX_CLI: lo strumento dei contatori per piattaforma_vera.c
+export PATH=$STR:$PATH LD_LIBRARY_PATH=$A/sdk/userspace/lib/so${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH} FNX_CLI=$STR/fpga-describe-local-image
+P0=$($STR/fpga-describe-local-image -S 0 -H 2>&1); rc0=$?
+dice "sdk|aws-fpga ${AWS_COMMIT:0:8}|$(minuti)min|strumenti codice=$rc0|$(grep -m1 -E '^AFI |rror|not found|cannot' <<<"$P0" | tr -s ' ' | cut -c1-120)"
+grep -qE 'command not found|cannot open shared object|No such file' <<<"$P0" && { dice "ERRORE|strumenti SDK non utilizzabili"; fine strumenti; }
+[ -n "${FNX_SOLO_STRUMENTI:-}" ] && fine solo_strumenti   # solo per le prove: si ferma prima di toccare la FPGA
+# 3. programma di misura (misura.c + piattaforma_vera.c, contro la libreria dell'SDK). Senza -Werror: il gcc 8.5 di
+# Rocky 8 può dare avvisi che quello di qui non dà, e un avviso non deve far perdere la corsa (qui resta -Werror)
+gcc -O2 -Wall -Wextra -std=c11 -I$A/sdk/userspace/include -I$A/sdk/userspace/include/hal \
   misura.c piattaforma_vera.c -L$A/sdk/userspace/lib -lfpga_mgmt -lrt -lpthread -o misura > $D/gcc.log 2>&1 \
   || { dice "ERRORE|misura non compilata: $(grep -m1 error $D/gcc.log | cut -c1-150)"; fine gcc; }
 MISURA=${FNX_MISURA:-$D/misura}

@@ -195,6 +195,9 @@ package pico_pkg;
     string atteso_testo = "ok\n";
     bit [31:0] atteso_fine = 32'd3331305460;
     int unsigned atteso_cicli = 621533;
+    // impronta del chip in Verilator (rtl-base, rtl-uvm17, rtl-uvm20, 21/12/2026): un guscio che sbaglia anche un
+    // solo bit letto dal banco in un solo ciclo la cambia (revisione gstack giro 1, rilievo 1)
+    longint unsigned atteso_impronta = 64'h68aff4b0567ced7e;
     function new(string name, uvm_component parent);
       super.new(name, parent);
     endfunction
@@ -213,6 +216,8 @@ package pico_pkg;
       if (env.sb.testo != atteso_testo) `uvm_error("G0", $sformatf("testo %p, atteso %p", env.sb.testo, atteso_testo))
       if (!env.sb.c_e_fine || env.sb.fine != atteso_fine) `uvm_error("G0", $sformatf("fine %0d, atteso %0d", env.sb.fine, atteso_fine))
       if (env.agt.mon.cicli != atteso_cicli) `uvm_error("G0", $sformatf("cicli %0d, attesi %0d", env.agt.mon.cicli, atteso_cicli))
+      if (env.agt.mon.impronta != atteso_impronta)
+        `uvm_error("G0", $sformatf("impronta %016h, attesa %016h", env.agt.mon.impronta, atteso_impronta))
     endfunction
   endclass
 endpackage

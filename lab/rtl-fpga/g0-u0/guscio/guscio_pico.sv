@@ -1,8 +1,9 @@
 // Guscio a mano di PicoRV32 (G0, PIANO-v4 fase 5): stesso nome e stesse porte di picorv32, ma il chip gira nel
 // modello C++ del motore (fase2/modello/motore.cpp, usato da fuori come libreria). A ogni fronte di salita il guscio
 // passa al motore gli ingressi di quel ciclo, fa un Vcycle e mette sulle porte il valore dei registri dopo il fronte.
-// Limiti di G0, scritti apposta: solo le uscite che sono registri (mem_valid, mem_instr, mem_addr, mem_wdata,
-// mem_wstrb, trap); le uscite combinatorie (mem_la_*, pcpi_*, eoi, trace_*) restano a 0. Il caso generale è G3.
+// Limiti di G0, scritti apposta: il guscio riproduce solo le 6 uscite che il banco legge, che sono registri (mem_valid,
+// mem_instr, mem_addr, mem_wdata, mem_wstrb, trap); tutte le altre uscite (mem_la_*, pcpi_*, eoi, trace_*) restano a 0,
+// anche quelle che nel chip sono registri. Le uscite combinatorie in generale sono G3.
 // Solo DPI-C dello standard (svdpi.h), niente di proprio di Verilator.
 module picorv32 (
   input clk, resetn,
