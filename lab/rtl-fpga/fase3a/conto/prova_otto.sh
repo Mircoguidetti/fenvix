@@ -91,4 +91,26 @@ grep -q "L_w messo a 0" <<<"$PN" || { echo "MANCA: avviso L_w sotto zero"; ok=0;
 grep -v '^FNX|M3' $T/mano.txt > $T/senza.txt
 python3 $QUI/otto.py $T/senza.txt $TAR > $T/o.txt; [ $? = 2 ] && grep -q 'MANCA: M3' $T/o.txt || { echo "ERRATO: senza M3 non si ferma (python)"; ok=0; }
 awk -f $QUI/otto.awk $TAR $T/senza.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: senza M3 non si ferma (awk)"; ok=0; }
+# (4) A2 passo 5, --matrice: una matrice piccola fatta a mano in cui scrittore più carico, lettore più carico e lettore
+#     medio sono diversi, con VCPL diversi da dati.txt. Parole: 0->1 64, 0->2 64, 1->0 33, 3->1 1. A blocchi da 64 B:
+#     128, 128, 128 (66 B salgono a 128), 64. Scrittore più carico la riga 0 = 256 B; lettore più carico la colonna 1 =
+#     192 B; lettore medio (128 + 192 + 128) / 8 = 56 B. Con i numeri tondi di mano.txt (L_r = L_w = 1000 ns,
+#     B_w = 8,96 B/ns, B_r = 10 B/ns): lo = 1000 + 256 / 8,96 + 1000 + 1000 + 56 / 10 = 3034,17 ns;
+#     hi = 1,5 x (1000 + 28,57 + 2000 + 1000 + 19,2) + 404 = 6475,66 ns. Margini a 250 MHz con VCPL 4000:
+#     250 x (35,958 - 6,4757) / 4000 = 1,84 e 250 x (35,958 - 3,0342) / 4000 = 2,06; senza spostamento (VCPL 4100) 1,80
+{ echo "vcpl 4000"; echo "vcpl_senza_sposta 4100"
+  echo "coppie_da_0 0 64 64 0 0 0 0 0"; echo "coppie_da_1 33 0 0 0 0 0 0 0"
+  for o in 2 3 4 5 6 7; do [ $o = 3 ] && echo "coppie_da_3 0 1 0 0 0 0 0 0" || echo "coppie_da_$o 0 0 0 0 0 0 0 0"; done; } > $T/mat.txt
+PM=$(python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/mat.txt); AMM=$(awk -v dati=$DATI -v matrice=$T/mat.txt -f $QUI/otto.awk $TAR $T/mano.txt)
+for r in "PCIM diretto: t_x(8) fra 3.03 e 6.48 µs" "questa compilazione, con lo spostamento (VCPL 4000), PCIM diretto: 250 MHz 1.84-2.06" \
+         "questa compilazione, senza spostamento (VCPL 4100), PCIM diretto: 250 MHz 1.80"; do
+  grep -qF "$r" <<<"$PM" || { echo "MANCA (python, matrice a mano): $r"; ok=0; }
+  grep -qF "$r" <<<"$AMM" || { echo "MANCA (awk, matrice a mano): $r"; ok=0; }
+done
+grep -qF "TX_NS 3034.17142857142" <<<"$PM" && grep -qF " 6475.65714285714" <<<"$PM" || { echo "MANCA: riga TX_NS a precisione piena"; ok=0; }
+diff <(grep -E '^(PCIM|con l|  questa|lr10)' <<<"$PM" | sed 's/ (STIMATO.*//; s/ \[.*//') <(echo "$AMM") > $T/diff.txt \
+  || { echo "DIVERSI python e awk con --matrice:"; cat $T/diff.txt; ok=0; }
+grep -v '^coppie_da_5' $T/mat.txt > $T/mat5.txt
+python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/mat5.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: matrice senza una riga non si ferma (python)"; ok=0; }
+awk -v dati=$DATI -v matrice=$T/mat5.txt -f $QUI/otto.awk $TAR $T/mano.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: matrice senza una riga non si ferma (awk)"; ok=0; }
 [ $ok = 1 ] && echo "PROVA OTTO: OK" || { echo "PROVA OTTO: FALLITA"; exit 1; }

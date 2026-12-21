@@ -79,13 +79,13 @@ attesor() { # come attesod, con un'espressione regolare (le cifre in fondo dei f
 }
 U="1.25 1.5"
 # 8) valore stampato (VCPL 500: 250 x (40 - 37,5) / 500 = 1,25 e 250 x (40 - 37) / 500 = 1,5); tutto uguale: oggi
-#    sceglie (a) a parità piena; A2 (a) tocca oggi -> "uguale", A2 (b) peggio -> piano B; "per caso" 0,0 % e avviso
+#    sceglie (a) a parità piena; A2 (a) tocca oggi -> "uguale", A2 (b) peggio -> piano B; "per caso" 0,00 % e i due avvisi
 scrivim $T/val.txt 500 "$U" "$U" "$U" "$U" "$U" "$U" "$U" "$U" "1 1.5" "1 1.5" "1 1.5"
 attesod $T/val.txt "k 96: divisione di oggi (a), campo pesante (1.25, 1.25), leggero (1.5, 1.5)"
 attesod $T/val.txt "A2 (a): pesante (1.25, 1.25) -> uguale; leggero (1.5, 1.5) -> uguale"
 attesod $T/val.txt "A2 (b): pesante (1.0, 1.0) -> peggio"
-attesod $T/val.txt "VERDETTO: piano B"; attesod $T/val.txt "per caso se A2 non cambiasse niente: 0.0 %"
-attesod $T/val.txt "AVVISO: oggi (a) a k 96 ha 3 VCPL uguali"
+attesod $T/val.txt "VERDETTO: piano B"; attesod $T/val.txt "per caso se A2 non cambiasse niente: 0.00 %"
+attesod $T/val.txt "AVVISO: oggi (a) a k 96 ha 3 margini uguali"; attesod $T/val.txt "AVVISO: A2 (a) a k 96 ha 3 margini uguali"
 # 9) leggero che tocca: A2 (a) pesante 1,3 (meglio), leggero 1,5 = oggi (uguale, non peggio) -> passa con (a)
 scrivim $T/tocca.txt 250 "$U" "$U" "$U" "$U" "$U" "1.3 1.5" "1.3 1.5" "1.3 1.5" "1 1.5" "1 1.5" "1 1.5"
 attesor $T/tocca.txt "A2 \(a\): pesante \(1\.(3|29+[0-9]*), 1\.(3|29+[0-9]*)\) -> meglio; leggero \(1\.5, 1\.5\) -> uguale"
@@ -118,9 +118,9 @@ percaso() { # file, minimo, massimo
   awk -v x="$x" -v a=$2 -v b=$3 'BEGIN { exit !(x != "" && x >= a && x <= b) }' || {
     echo "ERRATO ($1): per caso = '$x', atteso fra $2 e $3"; ok=0; }
 }
-scrivim $T/sb0.txt 250 "1 1.5" "1.02 1.5" "1.04 1.5" "1.02 1.5" "1.04 1.5" "$U" "$U" "$U" "$U" "$U" "$U"
-percaso $T/sb0.txt 4.8 5.8; attesod $T/sb0.txt "sa = 0.02, rumore del seme sb = 0)"
-scrivim $T/sb4.txt 250 "1 1.5" "1.02 1.5" "1.04 1.5" "1.0825 1.5" "1.165 1.5" "$U" "$U" "$U" "$U" "$U" "$U"
+scrivim $T/sb0.txt 250 "1 1.5" "1.02 1.5" "1.04 1.5" "1.02 1.5" "1.04 1.5" "1 1.5" "1.02 1.5" "1.04 1.5" "$U" "$U" "$U"
+percaso $T/sb0.txt 4.8 5.8; attesod $T/sb0.txt "sa oggi = 0.02, sa A2 = 0.02, rumore del seme sb = 0)"
+scrivim $T/sb4.txt 250 "1 1.5" "1.02 1.5" "1.04 1.5" "1.0825 1.5" "1.165 1.5" "1 1.5" "1.02 1.5" "1.04 1.5" "$U" "$U" "$U"
 percaso $T/sb4.txt 9.0 10.0
 # 17) altri ingressi sbagliati: VCPL zero o negativo, nan, inf, t_x negativo, dati.txt mancante o con obiettivo 0,
 #     file d'ingresso mancante -> uscita 2
@@ -136,4 +136,41 @@ esce2 "dati.txt mancante" $V $T/meglio.txt $T/non-c-e.txt
 echo "obiettivo_hz 0" > $T/d0.txt; esce2 "obiettivo 0" $V $T/meglio.txt $T/d0.txt
 echo "obiettivo_hz nan" > $T/dn.txt; esce2 "obiettivo nan" $V $T/meglio.txt $T/dn.txt
 esce2 "ingresso mancante" $V $T/non-c-e.txt
+# --- casi del giro 7 (docs/rtl-fpga/fase3a/a2/gstack/07*.md)
+assente() { # file, [dati], testo che NON deve esserci
+  local o; o=$($V $1 $2); ! grep -qF -- "$3" <<<"$o" || { echo "ERRATO ($1): c'è '$3'"; ok=0; }
+}
+# 18) "per caso" ripetibile e con il valore del seme 1 (due decimali, 5,19 % e 9,65 %; i conti indipendenti del giro 7
+#     danno 5,22-5,24 % e 9,54-9,60 %), uguale in due corse
+for f in sb0 sb4; do
+  a=$($V $T/$f.txt $T/d.txt | grep 'per caso'); b=$($V $T/$f.txt $T/d.txt | grep 'per caso')
+  [ "$a" = "$b" ] || { echo "ERRATO ($f): il per caso cambia fra due corse"; ok=0; }
+done
+attesod $T/sb0.txt "non cambiasse niente: 5.19 %"; attesod $T/sb4.txt "non cambiasse niente: 9.65 %"
+attesod $T/sb4.txt "rumore del seme sb = 0.08004)"
+# 19) oggi (b) varia meno di oggi (a): il seme non aggiunge rumore, sb = 0 (non la radice di un numero negativo)
+scrivim $T/sbneg.txt 250 "1 1.5" "1.02 1.5" "1.04 1.5" "1.01 1.5" "1.01 1.5" "$U" "$U" "$U" "$U" "$U" "$U"
+attesod $T/sbneg.txt "rumore del seme sb = 0)"
+# 20) rumore d'ordine solo in A2: oggi (a) fermo, oggi (b) e A2 (a) con deviazione 0,02 (sb = sa di A2): il per caso
+#     sale (16,7 % nel conto indipendente del giro 7, 07a, p_asim con 400.000 prove); avviso solo per oggi (a)
+scrivim $T/asim.txt 250 "1 1.5" "1 1.5" "1 1.5" "1.02 1.5" "1.04 1.5" "1 1.5" "1.02 1.5" "1.04 1.5" "$U" "$U" "$U"
+percaso $T/asim.txt 16.0 17.5; attesod $T/asim.txt "AVVISO: oggi (a) a k 96"; assente $T/asim.txt $T/d.txt "AVVISO: A2"
+attesod $T/asim.txt "sa oggi = 0, sa A2 = 0.02, rumore del seme sb = 0.02)"
+# 21) avviso: mai con VCPL diversi, mai con 2 uguali su 3, mai per A2 (b) (lì cambiano i semi)
+assente $T/meglio.txt "" "AVVISO"
+sed 's/^\(oggi 96 a a1\) [0-9.]*/\1 5135/' $T/meglio.txt > $T/due.txt; assente $T/due.txt "" "AVVISO"
+sed 's/^\(A2 96 b s[123]\) [0-9.]*/\1 5300/' $T/meglio.txt > $T/bug.txt; assente $T/bug.txt "" "AVVISO"
+# 22) commenti: una riga di commento e un commento in fondo a una riga non cambiano niente
+{ echo "# commento"; sed '1s/$/  # in fondo/' $T/meglio.txt; } > $T/comm.txt
+[ "$($V $T/comm.txt)" = "$($V $T/meglio.txt)" ] || { echo "ERRATO: i commenti cambiano l'uscita"; ok=0; }
+# 23) altri ingressi sbagliati -> uscita 2
+for x in "X 80 a a0" "oggi 112 a a0" "oggi 80 c a0"; do     # una riga in più, con il resto completo
+  { cat $T/meglio.txt; echo "$x 5135 8000 14000"; } > $T/x.txt; esce2 "la riga in più '$x'" $V $T/x.txt
+done
+sed '1s/$/ 7/' $T/meglio.txt > $T/x.txt; esce2 "una riga con 8 campi" $V $T/x.txt
+for x in "5135 14001 14000" "5135 8 14" "1e-310 8000 14000"; do
+  sed "1s/^\(oggi 80 a a0\) .*/\1 $x/" $T/meglio.txt > $T/x.txt; esce2 "la riga '$x'" $V $T/x.txt
+done
+{ cat $T/meglio.txt; printf '# \xff\xfe\n'; } > $T/x.txt; esce2 "un byte non UTF-8" $V $T/x.txt
+echo "obiettivo_hz 1e-320" > $T/dp.txt; esce2 "obiettivo 1e-320" $V $T/meglio.txt $T/dp.txt
 [ $ok = 1 ] && echo "PROVA VERDETTO: OK" || { echo "PROVA VERDETTO: FALLITA"; exit 1; }
