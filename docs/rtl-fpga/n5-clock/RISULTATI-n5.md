@@ -34,16 +34,19 @@ Verificato (MISURATO, programmi e risultati in `lab/rtl-fpga/n5-clock/`):
   differenze contro Verilator e 10 si fermano (sezione 5). Dei 12 controesempi del giro 10 (commenti con `;` e
   `ifdef` dentro una dichiarazione, colonne spostate dallo 0 scritto sulla stessa riga), che il convertitore del
   giro 10 sbagliava (7) o fermava per sbaglio (4), ora 8 sono accettati con 0 differenze e 4 si fermano come devono
-  (sezione 5) Dei 13 controesempi del giro 11 (commento `/* */` prima del nome,
+  (sezione 5). Dei 13 controesempi del giro 11 (commento `/* */` prima del nome,
   identificatore con escape, copie non valide per circt-verilog, D6 dopo un commento), che il convertitore del giro
-  11 sbagliava (8) o fermava per sbaglio (4), ora 11 sono accettati con 0 differenze e 2 si fermano per D6 come
-  devono (sezione 5).
+  11 sbagliava (8) o fermava per sbaglio (4), dal giro 13 5 sono accettati con 0 differenze e 8 si fermano (i 6
+  con un commento prima del nome li ferma la sonda, 2 per D6); il convertitore del giro 12 ne accettava 11, ma col
+  metodo che il giro 12 ha trovato sbagliato. Dei 13 controesempi del giro 12 (nome con escape o dato da una macro),
+  che il convertitore del giro 12 sbagliava (9), ora tutti e 13 si fermano (sezione 5).
 - Guscio (T10): 25 forme di banco SystemVerilog e 5 forme di banco C++ misurate contro Verilator.
 - Prova a caso (sezione 9): 4000 moduli con i costrutti dei giri 5-7, registri senza valore iniziale, sotto-moduli
   con nomi di registro uguali, tipi packed, variabili di stato con `=`, sei forme di memoria, funzioni void con
   argomento `output`, registri in una `interface`, `always_ff`, commenti con `;`, commenti `/* */` prima della
-  dichiarazione e più dichiarazioni sulla stessa riga, due clock e reset: 0 differenze silenziose (il convertitore
-  del giro 11 ne dà 2 su 2000, quello del giro 10 9 su 2000 con la grammatica del giro 11, quello del giro 9 90 su
+  dichiarazione, identificatori con escape, macro e più dichiarazioni sulla stessa riga, due clock e reset: 0
+  differenze silenziose; più 2000 moduli della prova mirata sui nomi (sezione 9): 0 (il convertitore del giro 12 ne
+  dà 49 su 1000 nella prova mirata, quello del giro 11 2 su 2000 con la grammatica del giro 12, quello del giro 10 9 su 2000 con la grammatica del giro 11, quello del giro 9 90 su
   2000 con la grammatica del giro 10).
 
 NON verificato:
@@ -55,8 +58,8 @@ NON verificato:
   `initial` sulla stessa variabile), variabili scritte anche fuori da un blocco con fronte, dichiarazione non
   trovata nei file dati (per esempio in un file incluso), una direttiva o una macro (`` ` ``, per esempio un
   `ifdef`) fra il nome e la fine della dichiarazione (fino al giro 11 anche un commento fra il nome e il `;` nel modo
-  "dichiarazione", `always_ff`), dal giro 12 un commento `/* */` o una macro prima del nome sulla stessa riga quando il nome compare
-  più di una volta sulla riga, e tutti i registri di un design che circt-verilog rifiuta con gli 0 scritti (la
+  "dichiarazione", `always_ff`), dal giro 13 ogni commento `/* */`, stringa, identificatore con escape o macro prima del nome sulla
+  stessa riga e ogni nome dichiarato con escape o da una macro (la colonna di Verilator non si può usare), e tutti i registri di un design che circt-verilog rifiuta con gli 0 scritti (la
   conversione si rifà senza copie). Restano al controllo del giro 9 (sonda), con i suoi limiti. In PicoRV32 succede a `eoi` e
   `pcpi_insn` (porte prima di un `ifdef` nell'intestazione): circt-verilog li sostituisce con 0, che è anche il
   valore della copia 0 di Verilator.
@@ -94,8 +97,8 @@ NON verificato:
   Verilator sui file originali); discesa del clock solo nella forma `negedge porta`.
 - Porte di clock con abilitazione: solo la cella `EICG_wrapper.v` di rocket-chip (commit 052ab7b, controllo sha256),
   strada FIRRTL (decisione di Mirco D12). Il file si scarica nei test, non è nel repo.
-- Si fermano con un messaggio (MISURATO in `risultato_test_converti2.txt`: 61 casi su 61 come atteso, 36 fermate e
-  25 forme accettate): clock generati dentro il chip (divisore), clock usati come dati, `clock_mux` (strada FIRRTL),
+- Si fermano con un messaggio (MISURATO in `risultato_test_converti2.txt`: 63 casi su 63 come atteso, 39 fermate e
+  24 forme accettate): clock generati dentro il chip (divisore), clock usati come dati, `clock_mux` (strada FIRRTL),
   discesa o reset attivo basso in altre forme, reset da logica, porte di clock fatte con logica, clock non dichiarati
   o dichiarati e non usati, periodo dispari, fase ≥ P/2, registro o memoria scritti da più di un blocco `always`
   (con clock diversi o uguali), blocchi che circt-verilog lascia come processo (`llhd.process`) o traduce usando il clock come
@@ -113,9 +116,9 @@ NON verificato:
 | Prova | File | Corse | Esito |
 |---|---|---|---|
 | Testo v2, lettore stretto, calendario | `fnxir2/risultato_test_fnx2.txt` | 24 testi + 3 modelli sbagliati + 3 calendari | 0 falliti |
-| Convertitore v2, fermate | `fnxir2/risultato_test_converti2.txt` | 61 casi | 61 come atteso |
+| Convertitore v2, fermate | `fnxir2/risultato_test_converti2.txt` | 63 casi | 63 come atteso |
 | Guasti messi apposta (fronte perso, E=R, `Rp` sbagliato in 3 modi, fase sbagliata, abilitazione spostata, registro con valore iniziale e reset attivo basso) | `fnxir2/risultato_test_guasti.txt` | 17 guasti + 19 corse giuste | 36 come atteso (guasti visti, corse giuste 0 differenze) |
-| Forme accettate da `test_converti2` (anche `negedge` clock e reset, `k++` su 2 bit, il caso a 65.535 tick attivi e il registro con reset asincrono che tiene se stesso, con valore iniziale, il registro senza valore iniziale che vale 0 o tiene se stesso, l'enum con reset al valore 0 e, dal giro 10, i registri senza valore iniziale a cui il convertitore dà 0, la memoria di un elemento e una memoria vera, una memoria piccola in un sotto-modulo con due parametri e, dal giro 11, i registri con un commento con `;` nella dichiarazione e quello in discesa dopo un registro azzerato sulla stessa riga e, dal giro 12, i registri con un commento `/* */` prima del nome e la variabile scritta con `always_ff` in una variante e con `always` nell'altra), con e senza `--public-flat-rw` | `fnxir2/risultato_test_forme.txt` | 800 × 400 tick attivi | 0 fermate; guasto E=R visto nei due |
+| Forme accettate da `test_converti2` (anche `negedge` clock e reset, `k++` su 2 bit, il caso a 65.535 tick attivi e il registro con reset asincrono che tiene se stesso, con valore iniziale, il registro senza valore iniziale che vale 0 o tiene se stesso, l'enum con reset al valore 0 e, dal giro 10, i registri senza valore iniziale a cui il convertitore dà 0, la memoria di un elemento e una memoria vera, una memoria piccola in un sotto-modulo con due parametri e, dal giro 11, i registri con un commento con `;` nella dichiarazione e quello in discesa dopo un registro azzerato sulla stessa riga e, dal giro 12, la variabile scritta con `always_ff` in una variante e con `always` nell'altra e, dal giro 13, il registro con un commento `/* */` prima del nome scritto solo con 0, accettato dalla sonda; i due registri con un commento `/* */` prima del nome accettati al giro 12 dal giro 13 si fermano), con e senza `--public-flat-rw` | `fnxir2/risultato_test_forme.txt` | 768 × 400 tick attivi | 0 fermate; guasto E=R visto nei due |
 | Cella di rocket-chip (`cg2.fir`) | `fnxir2/risultato_test_cella.txt` | 9 | 9 come atteso; con una porta AND Verilator dà differenze e il convertitore si ferma |
 | `tre.v` (3 clock: 1:1:1, 1:2:3, 2:3:5 con fasi) e `async_fifo` (1:1, 1:1 sfasati, 1:2, 2:1, 2:3, 1:5) | `fnxir2/risultato_test_t6.txt` | 108 × 1000 tick attivi | 0 fermate; 322-952 stati diversi per corsa |
 | 2×PicoRV32, clka=2, clkb=6@1, maschera P1 | `fnxir2/risultato_due_pico.txt` | 3 semi × 2 modi × 1000 tick attivi | 0 differenze, 296 registri e 2 memorie confrontati (284 fino al giro 9, 300 al giro 10) |
@@ -259,7 +262,14 @@ commento `/* */` prima del nome (`w_e1`, `w_e2`, `w_e3`, `w_e5`, `w_c1`, `w_c2`)
 escape, solo uscite) diversi da Verilator al tick attivo 0 (0x4 contro 0x0), `w_d4_d6` (D6 aggirato da un commento)
 diverso (0x0 contro 0x5), i 4 con copie non valide (`w_b3`, `w_a6b` `timeunit`, `w_a7` `$bits(struct)`,
 `w_c2_varianti_ff`) fermati per sbaglio da un errore di circt-verilog; oggi gli 11 accettati con 0 differenze in tutte
-e 4 le corse (semi 1 e 2, modi v2 e v0) e `w_d4_d6`, `w_d4b_d6` fermati per D6 come devono.
+e 4 le corse (semi 1 e 2, modi v2 e v0) e `w_d4_d6`, `w_d4b_d6` fermati per D6 come devono. Dopo il giro 12
+(ripiego del giro 11, decisione di Mirco del 21/12): se la colonna di Verilator non si può usare lo 0 non si scrive e
+decide la sonda; i 6 `w_*` con un commento prima del nome ora si fermano (circt-verilog li sostituisce con 4), gli
+altri 7 come sopra (ultima sezione di `risultato_giro12.txt`). I 13 controesempi dei revisori del giro 12 (`v_*`,
+programma `misura_giro13.sh`, `risultato_giro13.txt`; nome con escape `\u ` uguale a `u`, o dato da una macro, con
+un'altra `u` sulla riga in un attributo, in un altro modulo o in un blocco generate): col convertitore del giro 12
+(1d63612f) 9 diversi da Verilator al tick attivo 0 (0x4 contro 0x0; `v_a4` e `v_r4` sulle sole uscite), `v_a1`
+fermato dal banco (H5) e 3 fermati dal convertitore; oggi tutti e 13 fermati dal convertitore.
 - Controesempi (`prova-divisore/controesempi/`): prima della correzione 10 su 10 accettati con ~5.000 differenze
   (`risultato_q5.txt`); `po2.v` accettato dalla versione del giro 1 e `fo.v` da quella del giro 2, tutti e due con
   5.061/5.092/5.006 differenze (`risultato_po2_d7_giro1.txt`, `risultato_fo_giro2.txt`); i 4 del giro 3 (`kk.v`,
@@ -573,6 +583,42 @@ giorni-persona della stima non si confrontano con il tempo di Claude.
   `/* */` prima della dichiarazione (sezione 9). Test della fase 1 con le stesse righe, `.fnx` di PicoRV32 identico al
   giro 11 e 621.533 cicli uguali (sezione 4), prove N5 e 300 casi Q5 come prima, controesempi dei giri 8-11
   (`misura_giro8.sh`…`misura_giro11.sh`) con gli stessi esiti delle ultime sezioni salvate.
+- Giro 12 (21/12, commit 1d63612f): gstack `review` completo (`gstack/49-review-codice-giro12.md`): **non pulito**,
+  0 critici, 1 alto; revisore esterno nuovo (`gstack/50-revisore-esterno-codice-giro12.md`): **non pulito**, 1
+  critico. Misure rifatte dai due: uguali (`misura_giro12.sh`, `misura_giro11.sh`, test 61/61, PicoRV32 sha,
+  conteggi della prova a caso); prove a caso con il seme nuovo 9137 (150 e 400 casi): 0 differenze. Rilievo, lo
+  stesso per i due, nuovo in 1d63612f, rifatto da chi scrive (`r6_esc_attributo.sv`, `a2_esc_mod.v`: 0x4 contro 0x0
+  al tick attivo 0; 45a03b22 li ferma): quando la colonna di Verilator non si può usare, `colonna_del_nome` prende
+  l'unica occorrenza del nome sulla riga pulita, ma la dichiarazione vera può non esserci scritta alla lettera
+  (identificatore con escape `\u ` uguale a `u`, che `testo_pulito` cancella, o nome dato da una macro); allora lo 0
+  finisce su un'altra `u` della riga (attributo `(* u *)`, variabile di un altro modulo o di un blocco generate) e il
+  registro vero, segnato come azzerato, non passa dalla sonda. Le frasi "provati identificatori con escape" e "se no
+  lo 0 non si scrive (resta la sonda)" di FNX-IR-v2 §4 non valgono per questi casi. Lavoro fermato dopo il giro 12:
+  decide Mirco.
+- Correzione del giro 12 (Mirco 21/12, card: "Torno al ripiego del giro 11"): tolta da `colonna_del_nome` la ricerca
+  dell'unica occorrenza del nome sulla riga pulita; se la colonna di Verilator non si può usare (prima di lei
+  commento, stringa, identificatore con escape o macro, o lì non c'è il nome intero) lo 0 non si scrive e decide la
+  sonda; vale anche per D2/D6 (`forme_negedge.py` usa la stessa funzione: senza colonna la variabile non ha forma e la
+  conversione si ferma). Più fermate: i registri con un commento prima del nome che circt-verilog sostituisce con una
+  costante diversa da 0 si fermano. 13 controesempi dei revisori in `prova-divisore/controesempi/v_*` (sezione 5);
+  `test_converti2.py` 63/63 (i due casi con commento prima del nome accettati al giro 12 ora si fermano; nuovi: lo
+  stesso registro scritto solo con 0, accettato dalla sonda, e l'identificatore con escape uguale al nome di un
+  attributo, fermato); la prova a caso ha identificatori con escape e dichiarazioni date da macro (sezione 9). Test
+  della fase 1 con le stesse righe, `.fnx` di PicoRV32 identico (42c73f10…0c44) e 621.533 cicli uguali, prove N5 e
+  300 casi Q5 come prima, controesempi dei giri 8-11 con gli stessi esiti.
+- Giro 13 (21/12, commit 87351feb): gstack `review` completo (`gstack/51-review-codice-giro13.md`): **non pulito**,
+  1 critico; revisore esterno nuovo (`gstack/52-revisore-esterno-codice-giro13.md`): **non pulito**, 2 critici. Misure
+  rifatte dai due: uguali (`misura_giro13.sh`, tabella del giro 13 della sezione 9, 253, 19, 50); prove a caso con
+  semi nuovi (6203, 5519, 5003): 0 differenze. Rilievi, tutti già presenti dal giro 10 (67a7938c; 01063dc8 li
+  fermava), rifatti da chi scrive (0x4 contro 0x0 al tick attivo 0): la posizione della dichiarazione viene
+  dall'albero di Verilator, ma le copie le legge circt-verilog con il suo preprocessore, e le due cose possono non
+  coincidere: (1) `` `ifdef VERILATOR `` con la dichiarazione nei due rami: lo 0 va nel ramo che circt-verilog salta
+  (`a3_ifdef_public.v`, gstack); (2) `` `line `` che fa cadere la posizione di `q.t` sulla dichiarazione di `s.t` in un
+  altro modulo (`R1_line.v`, esterno; anche gstack); (3) macro su due righe: Verilator dà la colonna della riga del
+  corpo sulla riga dove si usa la macro, prima del backtick, e lì c'è `g.t` di un blocco generate (`R2_macro_due_righe.v`,
+  esterno, sole uscite). In tutti e tre il registro vero è segnato come azzerato e non passa dalla sonda. Le frasi
+  "scrive 0 in ogni registro semplice" e "nome dichiarato da una macro: resta la sonda" non valgono per queste forme.
+  Lavoro fermato dopo il giro 13: decide Mirco.
 
 ## 9. Prova a caso (MISURATO, `lab/rtl-fpga/n5-clock/fuzz/`, chiesta da Mirco il 19/12 prima del giro 8)
 
@@ -587,11 +633,41 @@ due clock (anche in discesa, 6 calendari) e reset asincrono attivo alto e attivo
 v2; se accetta, confronto ciclo per ciclo contro Verilator (così com'è, copia 0, confronto stretto di tutti i
 registri) nei modi v2 e v0, 200 tick attivi per modo. Analisi dei costrutti per esito: `fuzz/analisi.py`; confronto
 di due corse sugli stessi casi: `fuzz/confronta.py`; esiti di ogni corsa in `fuzz/esiti/` (xz); il file dei risultati
-`fuzz/risultato_fuzz_giro12.txt` lo scrive `fuzz/risultato_giro12.sh` (giro 12), `fuzz/risultato_fuzz_giro11.txt`
+`fuzz/risultato_fuzz_giro13.txt` lo scrive `fuzz/risultato_giro13.sh` (giro 13, anche `fuzz_nomi.py`),
+`fuzz/risultato_fuzz_giro12.txt` `fuzz/risultato_giro12.sh` (giro 12, generatore del commit 1d63612f), `fuzz/risultato_fuzz_giro11.txt`
 `fuzz/risultato_giro11.sh` (giro 11, generatore del commit 45a03b22), `fuzz/risultato_fuzz_giro10.txt`
 `fuzz/risultato_giro10.sh` (giro 10), `fuzz/risultato_fuzz_giro9.txt`
 `fuzz/risultato_giro9.sh` (giro 9); quello del giro 8, `fuzz/risultato_fuzz.txt`, lo scrive `fuzz/risultato.sh` con il
 generatore del commit 32209875.
+
+Giro 13 (21/12, `fuzz/risultato_fuzz_giro13.txt`, scritto da `fuzz/risultato_giro13.sh`): grammatica di
+`fuzz_n5.py` del giro 12 più identificatori con escape uguali al nome in un attributo (`(* r2 *) reg [1:0] \r2 ;`,
+con `always_ff`) e dichiarazioni date da una macro, le forme della revisione del giro 12; e una prova nuova, mirata,
+`fuzz/fuzz_nomi.py`: moduli piccoli quasi sempre accettabili, 1-3 registri senza valore iniziale scritti con una
+costante diversa da 0 (o con dati), dichiarati in 7 forme (nome semplice, escape con lo stesso nome in un attributo
+o in un generate spento sulla riga, escape, macro, commento prima del nome con dentro la dichiarazione o il nome),
+`always` o `always_ff`.
+
+| Prova e convertitore | Casi | Accettati DIVERSI da Verilator | Accettati uguali | Fermati | Errori |
+|---|---|---|---|---|---|
+| `fuzz_n5`, oggi, seme 1 | 2000 | 0 | 156 | 1844 | 0 |
+| `fuzz_n5`, oggi, seme 2 | 2000 | 0 | 143 | 1857 | 0 |
+| `fuzz_n5`, giro 12 (1d63612f), seme 1 | 2000 | 0 | 175 | 1825 | 0 |
+| `fuzz_nomi`, oggi, seme 1 | 1000 | 0 | 170 | 830 | 0 |
+| `fuzz_nomi`, oggi, seme 2 | 1000 | 0 | 194 | 806 | 0 |
+| `fuzz_nomi`, giro 12 (1d63612f), seme 1 | 1000 | 49 | 423 | 528 | 0 |
+
+- 0 differenze silenziose su 6000 casi con il convertitore di oggi. La prova grande non vede il buco del giro 12 (0
+  anche con 1d63612f: i casi con escape o macro accettati sono pochi, 3-8 per corsa, perché quasi sempre si fermano
+  per altri costrutti); per questo c'è la prova mirata, dove il convertitore del giro 12 sbaglia 49 casi su 1000
+  (tutti con un escape e un generate spento sulla riga con lo stesso nome), che oggi si fermano (`confronta.py`).
+- Il prezzo del ripiego, scelto da Mirco: nella prova mirata 253 casi che il convertitore del giro 12 accettava
+  giusti oggi si fermano (soprattutto commenti prima del nome); nella prova grande 19 (11 dalla sonda, 8 per D2/D6
+  senza colonna). Nessun caso accettato oggi era fermato dal convertitore del giro 12. I 50 casi del seme 1 con solo
+  nomi semplici sono tutti accettati e uguali.
+- I registri con escape o macro accettati oggi (sonda: circt-verilog tiene il registro, per esempio scritto con dati)
+  sono uguali a Verilator (casi che contengono la forma): 30 + 31 con escape, 27 + 34 con macro, 23 + 21 escape con attributo, 20 + 32 escape
+  con generate spento (semi 1 + 2).
 
 Giro 12 (grammatica del giro 12, 21/12, `fuzz/risultato_fuzz_giro12.txt`, scritto da `fuzz/risultato_giro12.sh`):
 quella del giro 11 più le forme della revisione del giro 11: un commento `/* */` prima della dichiarazione di un

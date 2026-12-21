@@ -1,0 +1,13 @@
+B1_provato_F1    C266 1.8921 (M1 k=8)  C libero 1.8921
+B1_provato_F2    C266 1.9387 (M2 k=14)  C libero 1.9559
+B1_tutto_F1      C266 1.9675 (M1 k=7)  C libero 1.9815
+B1_tutto_F2      C266 2.0466 (M1 k=8)  C libero 2.0540
+F_provato_F1     C266 1.1027 (M1 k=11)  C libero 1.1191
+F_provato_F2     C266 1.1189 (M1 k=11)  C libero 1.1230
+F_tutto_F1       C266 1.1494 (M1 k=12)  C libero 1.1494
+F_tutto_F2       C266 1.1462 (M1 k=10)  C libero 1.1680
+Sp               C266 1.0954 (M1 k=11)  C libero 1.0989
+Sp_F2            C266 1.1048 (M1 k=14)  C libero 1.1064
+Sp_vecchia       C266 1.0954 (M1 k=11)  C libero 1.0989
+intero           C266 1.0000 (M2 k=24)  C libero 1.0000
+intero_F2        C266 1.0000 (M1 k=14)  C libero 1.0000

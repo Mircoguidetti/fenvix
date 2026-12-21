@@ -1,0 +1,105 @@
+# Fase 3, P3-P7: core RTL ISA v2 provato con Verilator, N1, guasti (21/12/2026)
+
+## Cosa ha verificato / cosa NON ha verificato
+
+- Verificato (MISURATO, Verilator 5.054 su questa macchina, 4 core): le prove della tabella sotto, con i comandi. Il
+  core RTL dà gli stessi effetti della copia v2 del modello C++ a ogni ciclo e lo stesso stato intero a ogni Vcycle,
+  su programmi a caso validi e densi (L 6, 8, 14), sulle prove dirette del modello, su PicoRV32 intero e su Rocket
+  piccolo (24.000 Vcycle).
+- NON verificato: sintesi, aree e frequenza (fuori da questo lavoro, PROGETTO-fase3.md §5: serve la fase 3 a
+  pagamento); il tempo vero della porta dell'host dal PCIe; le forme O8 vere (W per core nell'ISA e nel compilatore:
+  qui c'è il parametro e la prova del rifiuto).
+- Campi: le prove arrivano fino a questi valori, non oltre (MISURATO dalle prove, sezione Risultati): programmi fino a
+  3.582 parole per core (P = 4.096), memoria fino a 32.768 parole (base su tutti i 15 bit), caselle degli XSEND
+  su tutti i 16 bit, registri d'arrivo dei SEND fino a 2.039 (il resto, 2.040-2.047, lo scrive l'host), NOP fino a
+  497 cicli (16 bit nel campo), fino a 64 core per FPGA (8 × 8; il campo `core` ha 11 bit) e 2 FPGA. Il buffer degli
+  XSEND ha 4.096 voci per core: un programma con più di 4.096 XSEND in un Vcycle non entra (nelle prove al più uno
+  per ciclo, VCPL ≤ 4.000). Toro più grande di 8 × 8 e più di 2 FPGA: provati solo con Rocket (8 × 8, F = 1).
+- Bit 4 degli errori (coda del programma vuota): non si accende con nessun programma delle prove, solo con un
+  guasto (`CL-bozza.md`).
+- Stima e tempo vero: il piano dava P3-P7 = 11,5 g da senior (STIMATO, PROGETTO-fase3.md §3). Il primo giro del
+  codice è stato scritto in meno di un'ora (MISURATO dagli orari di git: fra il commit f61eb465 di P1-P2 alle 14:04
+  UTC e il commit dd33b9a7 alle 15:02, insieme ad altro lavoro di P1-P2; un orario d'inizio più preciso non c'è).
+  È molto meno della stima: per la regola del progetto il codice si è rivisto da capo con la `review` completa e il
+  revisore esterno (P8, sezione Revisione), e quello che mancava (copertura dei campi larghi, del predicato delle
+  LST e dei bit di errore della rete) si è aggiunto e riprovato.
+
+## Cosa c'è
+
+| File | Cosa |
+| --- | --- |
+| `lab/rtl-fpga/fase3/rtl/fnx_core.sv` | core: coda del programma (4 parole, per `NOP #n`), decodifica, 26 istruzioni, memoria locale, buffer degli XSEND, porta dell'host; banco dei registri N4 (`rf_diviso_rete256_lutram.v`) usato così com'è dal suo posto |
+| `lab/rtl-fpga/fase3/rtl/fnx_nodo.sv` | nodo del toro senza code né arbitri (prima x poi y), errori di scontro |
+| `lab/rtl-fpga/fase3/rtl/fnx_macchina.sv` | NX × NY core e nodi, contatore del Vcycle (preparazione di 4 cicli, poi VCPL cicli), porta dell'host N1, registro degli errori |
+| `lab/rtl-fpga/fase3/rtl/fnx.vlt` | configurazione di Verilator: gli array del banco N4 visibili al banco di prova senza cambiare il file |
+| `lab/rtl-fpga/fase3/banco/banco.cpp` | banco di prova: include la copia v2 di `motore.cpp`; fa da host; traccia dai segnali veri di scrittura; i due confronti di PROGETTO-fase3.md §2 |
+| `lab/rtl-fpga/fase3/banco/rtl.py` | `rtl.Macchina`: stessa interfaccia di `veloce.Macchina`, costruisce la libreria per configurazione |
+| `lab/rtl-fpga/fase3/banco/genera.py` | programmi v2 a caso costruiti già validi e densi, con la copertura |
+| `lab/rtl-fpga/fase3/banco/test_caso.py`, `test_dirette.py`, `test_n1.py`, `test_guasti_rtl.py` | prove |
+| `lab/rtl-fpga/fase3/programmi/prova_v2.py --rtl` | chip veri sul core RTL, contro modello e interprete |
+| `docs/rtl-fpga/fase3/CL-bozza.md` | bozza del contratto core ↔ host e testo della regola N1 per l'ISA |
+
+Tempi del core (deciso da Claude, da rivedere; PROGETTO-fase3.md §4): lettura dei registri al ciclo t (dato a t+1),
+ALU a t+1, memoria letta alla fine di t+1 per `LLD`, scrittura alla fine di t+L−1 (visibile da t+L), `SEND` nella rete
+al ciclo t+L, un salto per ciclo, arrivo scritto alla fine del ciclo t+L+h (visibile da t+L+h+1). Il core vuole
+**L ≥ 3** (lettura del banco 1 ciclo, memoria 1 ciclo dopo l'ALU), non L ≥ 6 come scriveva il piano: il piano contava
+già gli stadi veri del prodotto e della URAM, che qui in simulazione non ci sono. Le prove a caso girano a L 6, 8 e
+14 come da piano.
+
+## Risultati (MISURATO, 21/12/2026)
+
+Python: `/home/claude/strumenti/venv/bin/python`, dopo `source /home/claude/strumenti/ambiente.sh`.
+
+| Prova | Comando (da `lab/rtl-fpga/fase3/banco`) | Esito |
+| --- | --- | --- |
+| A caso, L 6 | `python test_caso.py --L 6` | 209 programmi, 627 Vcycle, 12 configurazioni (1-64 core, anche 2 FPGA, memorie da 64 e 32.768 parole, un core con VCPL 4.000), tutti uguali; ogni voce di copertura ≥ 1.000 (la più bassa: "LLD a t+L dopo LST stesso indirizzo" 1.004, contata ora solo dopo una LST con predicato 1 sicuro); campi larghi sopra soglia (per esempio "NOP n ≥ 256" 24, "programma > 2.048 parole" 17); 260 s |
+| A caso, L 8 | `python test_caso.py --L 8` | 180 programmi, 540 Vcycle, tutti uguali, copertura ≥ 1.000 (LLD dopo LST 1.002), campi larghi sopra soglia, 279 s |
+| A caso, L 14 | `python test_caso.py --L 14` | 167 programmi, 501 Vcycle, tutti uguali, copertura ≥ 1.000 (LLD dopo LST 1.005), campi larghi sopra soglia, 283 s |
+| Prove dirette | `python test_dirette.py` | 25 prove di test_modello (v2), test_v2 e test_doppio uguali sul core RTL; 19 saltate perché il loro programma non è per questo core (15 con L 1-2, 4 con isa 1 o R ≠ 2.048), elencate dalla prova |
+| N1 | `python test_n1.py` | 6 prove: lettura completa a ogni Vcycle uguale al modello; scrittura e rilettura di ogni spazio; fotografia ripristinata in una macchina nuova e corsa uguale; comando a motore in corsa senza effetto e con l'errore acceso (in preparazione e in corsa); scontri sul collegamento x, sul collegamento y e due arrivi accendono i bit 1, 2, 3 degli errori (solo RTL) e lo stesso programma senza scontro no; core senza memoria (O8) rifiutato con LLD/LST e accettato senza |
+| Guasti | `python test_guasti_rtl.py` (diviso in 3 processi con `--parte 0/3`, `1/3`, `2/3`) | 65 guasti (le 26 istruzioni, tempi, rete e suoi errori, banco dei registri, porta dell'host, larghezza dei campi, banco di prova): 65 presi, in 750 + 948 + 832 s. Conta come preso solo una differenza col modello o una prova fallita (non un errore del modello o del generatore). I 7 guasti dei campi tagliati (indirizzo del programma 11 bit, base 6, casella 6 e 8, core d'arrivo 4, NOP 8, registro d'arrivo 6) li prendono i programmi larghi aggiunti alle prove. Il bit 4 degli errori lo accende il guasto "coda del programma corta" (`bit_coda_vuota`, errori 0b10000) |
+
+Chip veri, da `lab/rtl-fpga/fase3` (`python programmi/prova_v2.py FNX --rtl ...`): a ogni ciclo gli effetti del
+core RTL uguali al modello, a ogni Vcycle lo stato intero uguale al modello e lo stato per nome uguale all'interprete
+della fase 1.
+
+| Chip | FNX-IR (sha256) | k, toro, VCPL | Vcycle | Esito |
+| --- | --- | --- | --- | --- |
+| PicoRV32, firmware intero (`--pico`) | 42c73f1085104117 | 8, 3 × 3, 587 | 621.533 | tutto uguale; firmware "ok", fine 3331305460, come la fase 1; 406.420.983 cicli RTL (1.037 Vcycle/s con il modello, circa 10 min di corsa); 126 letture complete con N1 (ogni 5.000 Vcycle e dopo l'ultimo), l'ultima in 0,1 s: se tutte uguali, circa il 2% della corsa (STIMATO) |
+| Rocket piccolo (`--cicli-rif 24000 --ogni-n1 12000`, reset nei primi 20 cicli; FNX-IR da `fase1/prova_rocket.py` con il FIRRTL di `installa-rocket.sh`) | 4041872d83d8be5f | 64, 8 × 8, 1.232 | 24.000 | tutto uguale; 36.972.627 cicli RTL (72 Vcycle/s con modello e interprete, circa 5 min 30 s di corsa); 3 letture complete con N1 (Vcycle 0, 12.000 e dopo l'ultimo), l'ultima in 7,2 s: se tutte uguali, circa il 6,5% della corsa (STIMATO) |
+
+Tutte le prove di questa pagina, chip compresi, sono rifatte con il codice finale dopo il giro 1 della revisione
+(21/12, log in `/tmp/giro2/`, non nel repo). Rispetto alla prima corsa i cicli RTL sono di più di un ciclo per core
+a ogni Vcycle (PicoRV32 + 9 × 621.533, Rocket + 64 × 24.000): è la lettura del numero di XSEND di ogni core con la
+porta dell'host, aggiunta per il guasto "buffer XSEND non azzerato".
+
+## Scelte e scarti dal piano (deciso da Claude, da rivedere)
+
+- La copertura la conta il generatore sul programma, non il banco sui segnali: il programma è lo stesso a ogni
+  Vcycle e il banco confronta ogni Vcycle, quindi ogni cosa contata è successa e il core l'ha fatta uguale al modello.
+  Le letture "proprio a t+L" si contano per difetto (un registro letto e riscritto nello stesso ciclo non si conta).
+- Le prove dirette non sono nuove: sono quelle del modello (test_modello v2, test_v2, test_doppio), che hanno già i
+  valori limite di ogni istruzione, fatte girare sul core.
+- N1 si legge a ogni Vcycle nelle prove a caso e dirette; sui chip ogni N Vcycle (PicoRV32 5.000, Rocket 12.000) e
+  dopo l'ultimo, come da piano (costo ≤ 10%).
+- XSEND fra FPGA: il banco simula F macchine (F = 2 nelle prove a caso) e fa da host fra loro.
+
+## Revisione (P8)
+
+Skill gstack `review` completa (modalità full, tutti gli specialisti; gli specialisti girano dentro la stessa istanza,
+perché un sotto-agente non ne lancia altri: lo dice il file) e revisore esterno (un'altra istanza di Claude, solo
+file e domanda). Codex non c'è. Solo rilievi provati (comando, test o controesempio).
+
+| Giro | gstack (critici/alti/medi/bassi) | Revisore esterno | Esito |
+| --- | --- | --- | --- |
+| 1 | 0/0/2/2 (`gstack/07-review-P3-P7.md`) | 0/0/2/2 (`gstack/revisore-esterno-P3-P7-giro1.md`) | PULITO tutti e due; medi e bassi corretti sotto |
+
+Rilievi del giro 1 (confermati: tutti; nessuno ribaltato) e correzioni:
+
+| Rilievo | Correzione | Prova |
+| --- | --- | --- |
+| M1 (tutti e due): "LLD a t+L dopo LST" contava anche LST con predicato 0 | registri costanti 1 e 0 (1.740, 1.741) per il predicato; si conta solo dopo una LST che scrive di sicuro | `test_caso.py`: 1.004 / 1.002 / 1.005 a L 6 / 8 / 14 |
+| M2 (tutti e due) e B2: campi larghi mai provati (casella ≤ 63, registro d'arrivo ≤ 1.831, base ≤ 63, NOP ≤ 9, programmi ≤ 414 parole, ≤ 16 core); 5-7 guasti di larghezza non presi | generatore su tutti i bit dei campi; configurazioni nuove (memoria 32.768, 8 × 8, VCPL 4.000); 7 guasti di larghezza nuovi | 7/7 presi; valori raggiunti nella sezione in cima |
+| B1 / B3: bit 1-4 degli errori mai accesi, `CL-bozza.md` li diceva provati | `prova_errori_della_rete` (bit 1-3), 3 guasti che spengono i bit (presi), `bit_coda_vuota` (bit 4); testo di `CL-bozza.md` corretto | `test_n1.py` 6/6; guasti presi |
+| B4: la regola 2 di `CL-bozza.md` non diceva la lettura per nome prima dello scambio | aggiunta (ISA §6) | testo |
+| Note: guasti contati presi anche su errore del modello; campi delle viste non usati; ora d'inizio non verificabile | tolti dal conteggio; tolti i campi e i `public` che non servono; orario rifatto dai commit | `test_guasti_rtl.py` 65/65 |

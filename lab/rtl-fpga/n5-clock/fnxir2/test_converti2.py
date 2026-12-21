@@ -194,14 +194,23 @@ CASI = {
         "always @(negedge clk) if (a) b <= b + 4'd1; assign y = {b, q1};", ["clk=2"], None),
     # giro 11 (gstack/47, gstack/48): Verilator conta un commento `/* */` come una colonna; valori contro Verilator in
     # prova-divisore/controesempi/risultato_giro12.txt e in test_forme
-    "commento a blocco prima del nome con il nome dentro accettato con 0": (
+    # giro 12 (gstack/49, gstack/50): con la colonna di Verilator non usabile lo 0 non si scrive più (decisione di
+    # Mirco del 21/12, "Torno al ripiego del giro 11"): decide la sonda
+    "commento a blocco prima del nome con il nome dentro: niente 0, la sonda ferma": (
         "/*reg [3:0] t;*/ reg [3:0] t;\n  always @(posedge clk) if (a) t <= 4'd4; assign y = {4'b0, t};",
-        ["clk=2"], None),
-    "commento a blocco su due righe prima del nome accettato con 0": (
+        ["clk=2"], "registro senza valore iniziale tolto"),
+    "commento a blocco su due righe prima del nome: niente 0, la sonda ferma": (
         "/* versione vecchia:\n            t; */ reg [3:0] t;\n  always @(posedge clk) if (a) t <= 4'd4; "
-        "assign y = {4'b0, t};", ["clk=2"], None),
+        "assign y = {4'b0, t};", ["clk=2"], "registro senza valore iniziale tolto"),
     "commento a blocco prima del nome e il nome ripetuto sulla riga: niente 0, resta la sonda": (
         "/*reg [3:0] t;*/ reg [3:0] t; always @(posedge clk) if (a) t <= 4'd4; assign y = {4'b0, t};",
+        ["clk=2"], "registro senza valore iniziale tolto"),
+    "commento a blocco prima del nome e registro scritto solo con 0 accettato dalla sonda": (
+        "/*reg [3:0] t;*/ reg [3:0] t;\n  always @(posedge clk) if (a) t <= 4'd0; reg [3:0] p = 4'd0; "
+        "always @(posedge clk) p <= p + x[3:0]; assign y = {p, t};",
+        ["clk=2"], None),
+    "identificatore con escape uguale a un nome in un attributo sulla stessa riga: niente 0, la sonda ferma": (
+        "(* u, keep *) reg [3:0] \\u ;\n  always @(posedge clk) if (a) u <= 4'd4; assign y = {4'b0, u};",
         ["clk=2"], "registro senza valore iniziale tolto"),
     "variabile scritta con always_ff in una variante e always nell altra accettata": (
         "wire [3:0] y0, y1; s #(.P(0)) u0(.clk(clk), .x(x[3:0]), .y(y0)); s #(.P(1)) u1(.clk(clk), .x(x[3:0]), "

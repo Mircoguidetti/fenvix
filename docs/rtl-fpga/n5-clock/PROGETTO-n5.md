@@ -397,3 +397,7 @@ corse per giro, RIPORTATO dai revisori).
   "Sì, correggo e giro 12". Il nome e la fine della dichiarazione si cercano in una copia senza commenti (stesse
   colonne), i nomi con escape si riconoscono, se circt-verilog rifiuta le copie si riprova senza 0 (resta la sonda),
   e D2/D6 legge la forma alla colonna giusta.
+- Giro 12 non pulito (1 alto per gstack, 1 critico per l'esterno, lo stesso e nuovo: con un nome con escape o dato da
+  una macro la ricerca del nome sulla riga pulita metteva lo 0 su un'altra variabile). Decisione di Mirco del 21/12
+  (card): "Torno al ripiego del giro 11". La ricerca sulla riga è tolta: se la colonna di Verilator non si può usare,
+  lo 0 non si scrive e decide la sonda (più fermate, meno forme accettate).

@@ -1,0 +1,125 @@
+# macchina multithread 2: run 50786558745, job 156726009177 (righe dei log di GitHub Actions; https://github.com/Mircoguidetti/fenvix/actions/runs/50786558745)
+# macchina (MISURATO, 2026-12-21T11:08:23Z)
+immagine: ubuntu24 20261129.29.1; runner: GitHub Actions 1000016627
+model name	: Intel(R) Xeon(R) 6973P-C
+Architecture:                            x86_64
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6973P-C
+Thread(s) per core:                      2
+Core(s) per socket:                      2
+Socket(s):                               1
+CPU(s) scaling MHz:                      158%
+CPU max MHz:                             2600.0000
+Virtualization:                          VT-x
+Hypervisor vendor:                       Microsoft
+Virtualization type:                     full
+L1d cache:                               96 KiB (2 instances)
+L2 cache:                                4 MiB (2 instances)
+L3 cache:                                480 MiB (1 instance)
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           2          14
+7.0.0-1020-azure
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+strumenti: 645 s (MISURATO)
+Verilator 5.054 2026-11-01 rev v5.054
+elaborazione 64 core: 49 s (MISURATO)
+corsa pico: 12 s (MISURATO)
+corsa piccolo: 27 s (MISURATO)
+rocket.sv piccolo: sha256 9a321be6806790376bd69e36277ac216b6c37c154c2e5b40976be66f74d9add1; senza localizzatori 9a321be680679037
+corsa grande: 55 s (MISURATO)
+rocket.sv grande: sha256 a08b3f72686285691d21f6cd99975a22db0ae0b82ef0df4b35ac5115b2ffe7dd; senza localizzatori a08b3f7268628569
+corsa 64: 1878 s (MISURATO)
+rocket.sv 64: sha256 276dcff7d3c4491673bf11bc8c38d4012c9a5ed08034a261491eaeada577dbf7; senza localizzatori 276dcff7d3c44916
+  sha del 64 core DIVERSO (vedi le istruzioni per ciclo nel rapporto) rispetto alla fase 2
+# multithread grande: /home/runner/lavoro/grande/rocket.sv, 4 CPU viste dal sistema
+thread 1: binario di istruzioni_verilator.py; tempo 200000 cicli: 0.876, 0.793, 0.794 s, mediana 0.794 s, 252000 cicli/s (MISURATO); impronta 67f9aa1a6b6c7d1a uguale a 1 thread in 3 corse su 3
+thread 2: verilator 3 s, g++ 15 s, 20 file; tempo 200000 cicli: 0.960, 0.996, 0.987 s, mediana 0.987 s, 203000 cicli/s (MISURATO); impronta 67f9aa1a6b6c7d1a uguale a 1 thread in 3 corse su 3
+thread 2 fisso: verilator 2 s, g++ 15 s, 20 file; tempo 200000 cicli: 1.030, 1.031, 1.026 s, mediana 1.030 s, 194000 cicli/s (MISURATO); impronta 67f9aa1a6b6c7d1a uguale a 1 thread in 3 corse su 3
+thread 4: verilator 3 s, g++ 15 s, 21 file; tempo 200000 cicli: 1.090, 1.194, 1.002 s, mediana 1.090 s, 183000 cicli/s (MISURATO); impronta 67f9aa1a6b6c7d1a uguale a 1 thread in 3 corse su 3
+thread 4 fisso: verilator 3 s, g++ 14 s, 21 file; tempo 200000 cicli: 1.094, 1.113, 1.144 s, mediana 1.113 s, 180000 cicli/s (MISURATO); impronta 67f9aa1a6b6c7d1a uguale a 1 thread in 3 corse su 3
+ESITO multithread impronte uguali
+
+# multithread 64: /home/runner/lavoro/64/rocket.sv, 4 CPU viste dal sistema
+thread 1: binario di istruzioni_verilator.py; tempo 6000 cicli: 6.651, 6.899, 6.824 s, mediana 6.824 s, 879 cicli/s (MISURATO); impronta 6e15e683a2bde040 uguale a 1 thread in 3 corse su 3
+thread 2: verilator 121 s, g++ 998 s, 306 file; tempo 6000 cicli: 4.052, 4.018, 4.024 s, mediana 4.024 s, 1490 cicli/s (MISURATO); impronta 6e15e683a2bde040 uguale a 1 thread in 3 corse su 3
+thread 2 fisso: verilator 115 s, g++ 981 s, 306 file; tempo 6000 cicli: 3.882, 4.135, 3.977 s, mediana 3.977 s, 1510 cicli/s (MISURATO); impronta 6e15e683a2bde040 uguale a 1 thread in 3 corse su 3
+thread 4: verilator 119 s, g++ 865 s, 316 file; tempo 6000 cicli: 2.701, 2.754, 2.818 s, mediana 2.754 s, 2180 cicli/s (MISURATO); impronta 6e15e683a2bde040 uguale a 1 thread in 3 corse su 3
+thread 4 fisso: verilator 117 s, g++ 861 s, 316 file; tempo 6000 cicli: 2.682, 3.380, 2.738 s, mediana 2.738 s, 2190 cicli/s (MISURATO); impronta 6e15e683a2bde040 uguale a 1 thread in 3 corse su 3
+ESITO multithread impronte uguali
+
+# T9 pico: /home/runner/strumenti/src-picorv32/picorv32.v (top picorv32), Verilator 5.054, ripiego nessuno
+Verilator -O3, C++ -O3 su 4 file; verilator 0 s, g++ 5 s (MISURATO); voci nell'impronta 2, core trovati 1
+callgrind 2000 cicli: Ir processo 5714077, Ir eval 3307545, 0 s (MISURATO)
+callgrind 7000 cicli: Ir processo 14272524, Ir eval 11556080, 0 s (MISURATO)
+callgrind 12000 cicli: Ir processo 22832316, Ir eval 19804978, 0 s (MISURATO)
+controllo (a) ciclo 1200: impronta con callgrind ced8464ac5110363, senza ced8464ac5110363: uguali
+controllo (a) ciclo 12000: impronta con callgrind 080546ce9106cc8d, senza 080546ce9106cc8d: uguali
+controllo (b) ciclo 1200: 33 valori letti via VPI (modello della fase 1, 6 s), tutti uguali; valori non nulli 12
+guasto senza clock: impronta 299eff347ce0dde3, preso (valori diversi da VPI)
+linearità (informazione): Ir a 7000 cicli 14272524, retta fra N1 e N2 14273196, scarto -0.004% del tratto N1-N2
+tempo 622000 cicli senza callgrind: 0.059, 0.060, 0.059 s, mediana 0.059 s, 10500000 cicli/s (MISURATO, avvio del processo compreso; fra corse circa ±5%); con 1712 istruzioni per ciclo: 18.05 x 10^9 istruzioni/s (STIMATO: misura su finestre diverse)
+corsa a tempo: fine testo ok\n trap 621533 valore 3331305460
+RISULTATO pico n1 2000 n2 12000 ir1 5714077 ir2 22832316 ev1 3307545 ev2 19804978 core 1 istruzioni/ciclo 1712 eval 1650 per-core 1712 (MISURATO)
+ESITO tutti i controlli passati
+
+# T9 piccolo: /home/runner/lavoro/piccolo/rocket.sv (top FnxRocketTop), Verilator 5.054, ripiego nessuno
+Verilator -O3, C++ -O3 su 14 file; verilator 1 s, g++ 8 s (MISURATO); voci nell'impronta 3, core trovati 1
+callgrind 2000 cicli: Ir processo 33852799, Ir eval 30822282, 0 s (MISURATO)
+callgrind 6000 cicli: Ir processo 96168024, Ir eval 93045496, 1 s (MISURATO)
+callgrind 10000 cicli: Ir processo 157719727, Ir eval 154505096, 1 s (MISURATO)
+controllo (a) ciclo 1200: impronta con callgrind c5a9cb886fce3760, senza c5a9cb886fce3760: uguali
+controllo (a) ciclo 10000: impronta con callgrind 3fc26a8fa3770b5d, senza 3fc26a8fa3770b5d: uguali
+controllo (b) ciclo 1200: 544 valori letti via VPI (modello della fase 1, 14 s), tutti uguali; valori non nulli 14
+guasto senza clock: impronta 13f5e200dd66cf83, preso (valori diversi da VPI)
+linearità (informazione): Ir a 6000 cicli 96168024, retta fra N1 e N2 95786263, scarto +0.308% del tratto N1-N2
+tempo 200000 cicli senza callgrind: 0.275, 0.275, 0.279 s, mediana 0.275 s, 727000 cicli/s (MISURATO, avvio del processo compreso; fra corse circa ±5%); con 15483 istruzioni per ciclo: 11.26 x 10^9 istruzioni/s (STIMATO: misura su finestre diverse)
+corsa a tempo: fine segno 0xc0ffee01 valore 0x2d13de8 mcycle 10692
+RISULTATO piccolo n1 2000 n2 10000 ir1 33852799 ir2 157719727 ev1 30822282 ev2 154505096 core 1 istruzioni/ciclo 15483 eval 15460 per-core 15483 (MISURATO)
+ESITO tutti i controlli passati
+
+# T9 grande: /home/runner/lavoro/grande/rocket.sv (top FnxRocketTop), Verilator 5.054, ripiego nessuno
+Verilator -O3, C++ -O3 su 18 file; verilator 2 s, g++ 22 s (MISURATO); voci nell'impronta 3, core trovati 1
+callgrind 2000 cicli: Ir processo 83379527, Ir eval 80259454, 1 s (MISURATO)
+callgrind 6000 cicli: Ir processo 245725341, Ir eval 242513262, 1 s (MISURATO)
+callgrind 10000 cicli: Ir processo 407464317, Ir eval 404159439, 2 s (MISURATO)
+controllo (a) ciclo 1200: impronta con callgrind afc9c0049c80410b, senza afc9c0049c80410b: uguali
+controllo (a) ciclo 10000: impronta con callgrind 9011d64edef686b2, senza 9011d64edef686b2: uguali
+controllo (b) ciclo 1200: 544 valori letti via VPI (modello della fase 1, 23 s), tutti uguali; valori non nulli 17
+guasto senza clock: impronta 13f5e200dd66cf83, preso (valori diversi da VPI)
+linearità (informazione): Ir a 6000 cicli 245725341, retta fra N1 e N2 245421922, scarto +0.094% del tratto N1-N2
+tempo 50000 cicli senza callgrind: 0.227, 0.227, 0.228 s, mediana 0.227 s, 220000 cicli/s (MISURATO, avvio del processo compreso; fra corse circa ±5%); con 40511 istruzioni per ciclo: 8.91 x 10^9 istruzioni/s (STIMATO: misura su finestre diverse)
+corsa a tempo: fine segno 0xc0ffee01 valore 0x2d13de8 mcycle 11815
+RISULTATO grande n1 2000 n2 10000 ir1 83379527 ir2 407464317 ev1 80259454 ev2 404159439 core 1 istruzioni/ciclo 40511 eval 40487 per-core 40511 (MISURATO)
+ESITO tutti i controlli passati
+
+# T9 64: /home/runner/lavoro/64/rocket.sv (top FnxRocketTop), Verilator 5.054, ripiego nessuno
+Verilator -O3, C++ -O3 su 311 file; verilator 101 s, g++ 1152 s (MISURATO); voci nell'impronta 129, core trovati 64
+callgrind 200 cicli: Ir processo 312527515, Ir eval 306013450, 13 s (MISURATO)
+callgrind 700 cicli: Ir processo 1084463975, Ir eval 1077911173, 21 s (MISURATO)
+callgrind 1200 cicli: Ir processo 1854132981, Ir eval 1847569865, 25 s (MISURATO)
+controllo (a) ciclo 1200: impronta con callgrind c261eae64733ea47, senza c261eae64733ea47: uguali
+controllo (b) ciclo 1200: 2560 valori letti via VPI (modello della fase 1, 367 s), tutti uguali; valori non nulli 640
+guasto senza clock: impronta 7945fe51bdf0c383, preso (valori diversi da VPI)
+linearità (informazione): Ir a 700 cicli 1084463975, retta fra N1 e N2 1083330248, scarto +0.074% del tratto N1-N2
+tempo 3000 cicli senza callgrind: 3.346, 3.321, 3.482 s, mediana 3.346 s, 897 cicli/s (MISURATO, avvio del processo compreso; fra corse circa ±5%); con 1541605 istruzioni per ciclo: 1.38 x 10^9 istruzioni/s (STIMATO: misura su finestre diverse)
+corsa a tempo: fine segno 0 valore 0 mcycle 0
+RISULTATO 64 n1 200 n2 1200 ir1 312527515 ir2 1854132981 ev1 306013450 ev2 1847569865 core 64 istruzioni/ciclo 1541605 eval 1541556 per-core 24088 (MISURATO)
+ESITO tutti i controlli passati
+
+# Verilator multithread (MISURATO) e noi/Verilator migliore (noi STIMATO, NUMERI.md §2)
+grande: 1 thread 252000 cicli/s (1 volte 1 thread), 2 thread 203000 cicli/s (0.806 volte 1 thread), 2 fisso thread 194000 cicli/s (0.77 volte 1 thread), 4 thread 183000 cicli/s (0.726 volte 1 thread), 4 fisso thread 180000 cicli/s (0.714 volte 1 thread); migliore 1 thread 252000; noi/Verilator migliore 0.679
+64: 1 thread 879 cicli/s (1 volte 1 thread), 2 thread 1490 cicli/s (1.7 volte 1 thread), 2 fisso thread 1510 cicli/s (1.72 volte 1 thread), 4 thread 2180 cicli/s (2.48 volte 1 thread), 4 fisso thread 2190 cicli/s (2.49 volte 1 thread); migliore 4 fisso thread 2190; noi/Verilator migliore 33.3 21.1 39
+grande migliore 252000 cicli/s (1: ) noi/Verilator (t_x 2 us) 0.679
+64 migliore 2190 cicli/s (4 fisso) noi/Verilator (t_x 2 us) 33.3
+# rapporto noi/Verilator (rapporto.py): noi STIMATO (NUMERI.md §2), Verilator MISURATO
+chip | Verilator vecchia (cicli/s) | Verilator GitHub (cicli/s) | GitHub / vecchia | noi/Verilator vecchia | noi/Verilator GitHub | istruzioni/ciclo GitHub (vecchia) | esito controlli
+pico | 6490000 | 10500000 | 1.62 | 0.0607 | 0.0375 | 1712 (1712, +0.00%) | ESITO tutti i controlli passati
+piccolo | 470000 | 727000 | 1.55 | 0.432 | 0.279 | 15483 (15483, +0.00%) | ESITO tutti i controlli passati
+grande | 170000 | 220000 | 1.29 | 1.01 | 0.777 | 40511 (40511, +0.00%) | ESITO tutti i controlli passati
+64 | 703 | 897 | 1.28 | 104 65.6 121 | 81.4 51.4 95.2 | 1541605 (1541605, +0.00%) | ESITO tutti i controlli passati
+# per il 64 core i tre rapporti sono con t_x 2 µs, 10 µs e 0 µs
+# rapporto rifatto in awk (rapporto.awk): chip, cicli/s GitHub, GitHub/vecchia, noi/Verilator GitHub, istruzioni/ciclo e scarto dalla vecchia
+pico 10500000 1.62 0.0375 istruzioni/ciclo 1712 scarto +0.00%
+piccolo 727000 1.55 0.279 istruzioni/ciclo 15483 scarto +0.00%
+grande 220000 1.29 0.777 istruzioni/ciclo 40511 scarto +0.00%
+64 897 1.28 81.4 51.4 95.2 istruzioni/ciclo 1541605 scarto +0.00%

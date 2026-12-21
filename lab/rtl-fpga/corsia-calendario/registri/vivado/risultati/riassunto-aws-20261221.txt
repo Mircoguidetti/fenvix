@@ -1,0 +1,183 @@
+FNX|INIZIO|2026-12-21T09:03:03Z|m7i.4xlarge
+FNX|sha256|corsia.v|af78c049116acfdc
+FNX|sha256|involucro_corsia.v|7c0539c0b8992b35
+FNX|sha256|prova.tcl|3894a10c883f3de4
+FNX|vivado_settings|/opt/Xilinx/2025.2/Vivado/settings64.sh
+FNX|env|XILINX_VITIS=/opt/Xilinx/2025.2/Vitis
+FNX|env|XILINX_VIVADO=/opt/Xilinx/2025.2/Vivado
+FNX|env|XILINX_HLS=/opt/Xilinx/2025.2/Vitis_HLS
+FNX|servizio|  -.slice                                                                                                        loaded    active     active          Root Slice                                                                                  
+FNX|servizio|  system-getty.slice                                                                                             loaded    active     active          system-getty.slice                                                                          
+FNX|servizio|  system-lvm2\x2dpvscan.slice                                                                                    loaded    active     active          system-lvm2\x2dpvscan.slice                                                                 
+FNX|servizio|  system-serial\x2dgetty.slice                                                                                   loaded    active     active          system-serial\x2dgetty.slice                                                                
+FNX|servizio|  system-sshd\x2dkeygen.slice                                                                                    loaded    active     active          system-sshd\x2dkeygen.slice                                                                 
+FNX|servizio|  system-systemd\x2dcoredump.slice                                                                               loaded    inactive   dead            system-systemd\x2dcoredump.slice                                                            
+FNX|servizio|  system-systemd\x2dfsck.slice                                                                                   loaded    active     active          system-systemd\x2dfsck.slice                                                                
+FNX|servizio|  system.slice                                                                                                   loaded    active     active          System Slice                                                                                
+FNX|servizio|  user.slice                                                                                                     loaded    active     active          User and Session Slice                                                                      
+FNX|servizio|  slices.target                                                                                                  loaded    active     active          Slices                                                                                      
+FNX|corsa_inizio|g8_n4_l2_p4.0|4.000|S=8 A=8 NCOP=4 LF=2|0min
+ip-172-31-37-145 login: FNX|corsa_uscita|g8_n4_l2_p4.0|codice=0|12min
+FNX|v|celle|involucro_corsia|CARRY8=112
+FNX|v|celle|involucro_corsia|DSP48E2=8
+FNX|v|celle|involucro_corsia|FDRE=2623
+FNX|v|celle|involucro_corsia|LUT1=16
+FNX|v|celle|involucro_corsia|LUT2=904
+FNX|v|celle|involucro_corsia|LUT3=538
+FNX|v|celle|involucro_corsia|LUT4=2028
+FNX|v|celle|involucro_corsia|LUT5=1946
+FNX|v|celle|involucro_corsia|LUT6=8888
+FNX|v|celle|involucro_corsia|MUXF7=1584
+FNX|v|celle|involucro_corsia|MUXF8=622
+FNX|v|celle|involucro_corsia|RAM32M16=8
+FNX|v|celle|involucro_corsia|RAM64M8=512
+FNX|v|celle|involucro_corsia|RAMB18E2=0
+FNX|v|celle|involucro_corsia|RAMB36E2=0
+FNX|v|fine_corsa|involucro_corsia
+FNX|v|parte|xcvu47p-fsvh2892-2-e|2025.2|involucro_corsia|periodo_ns=4.000|S=8 A=8 NCOP=4 LF=2
+FNX|v|percorso|involucro_corsia|slack=-0.222|livelli=11|ritardo=4.203|da=op_r_reg[2]/C|a=u/opnd[12][15]_i_1_psdsp/D
+FNX|v|percorso|involucro_corsia|slack=-0.222|livelli=12|ritardo=4.204|da=op_r_reg[2]/C|a=u/opnd[8][14]_i_1_psdsp/D
+FNX|v|percorso|involucro_corsia|slack=-0.222|livelli=12|ritardo=4.204|da=op_r_reg[2]/C|a=u/opnd_reg[8][14]/D
+FNX|v|percorso|involucro_corsia|slack=-0.223|livelli=11|ritardo=4.204|da=op_r_reg[19]/C|a=u/opnd[25][15]_i_1_psdsp/D
+FNX|v|percorso|involucro_corsia|slack=-0.229|livelli=11|ritardo=4.211|da=op_r_reg[19]/C|a=u/opnd_reg[9][10]/D
+FNX|v|setup|involucro_corsia|periodo_ns=4.000|wns_ns=-0.229|livelli=11|da=op_r_reg[19]/C|a=u/opnd_reg[9][10]/D
+FNX|log|INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcvu47p'
+FNX|log|INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcvu47p'
+FNX|totali_tempi|g8_n4_l2_p4.0|WNS=-0.229|WHS=0.019|WPWS=1.468
+FNX|util|g8_n4_l2_p4.0|| CLB LUTs | 18721 | 0 | 0 | 1303680 | 1.44 |
+FNX|util|g8_n4_l2_p4.0|| LUT as Memory | 5232 | 0 | 0 | 600960 | 0.87 |
+FNX|util|g8_n4_l2_p4.0|| CLB Registers | 2623 | 0 | 0 | 2607360 | 0.10 |
+FNX|util|g8_n4_l2_p4.0|| LUT as Memory | 5232 | 0 | 0 | 600960 | 0.87 |
+FNX|util|g8_n4_l2_p4.0|| CLB Registers | 2623 | 0 | 0 | 2607360 | 0.10 |
+FNX|util|g8_n4_l2_p4.0|| Block RAM Tile | 0 | 0 | 0 | 2016 | 0.00 |
+FNX|util|g8_n4_l2_p4.0|| URAM | 0 | 0 | 0 | 960 | 0.00 |
+FNX|util|g8_n4_l2_p4.0|| CLB LUTs | 0 | 0 | 18721 | 0.00 | 0.00 | 4.33 |
+FNX|util|g8_n4_l2_p4.0|| LUT as Memory | 0 | 0 | 5232 | 0.00 | 0.00 | 2.65 |
+FNX|util|g8_n4_l2_p4.0|| CLB Registers | 0 | 0 | 2623 | 0.00 | 0.00 | 0.30 |
+FNX|util|g8_n4_l2_p4.0|| Block RAM Tile | 0 | 0 | 0 | 0.00 | 0.00 | 0.00 |
+FNX|util|g8_n4_l2_p4.0|| URAM | 0 | 0 | 0 | 0.00 | 0.00 | 0.00 |
+FNX|impulso|g8_n4_l2_p4.0|Min Period n/a SRL16E/CLK n/a 1.064 4.000 2.936 SLICE_X154Y693 u/pds_reg[1][10]_srl2/CLK
+FNX|corsa_inizio|g8_n4_l4_p4.0|4.000|S=8 A=8 NCOP=4 LF=4|12min
+FNX|corsa_uscita|g8_n4_l4_p4.0|codice=0|16min
+FNX|v|celle|involucro_corsia|CARRY8=112
+FNX|v|celle|involucro_corsia|DSP48E2=8
+FNX|v|celle|involucro_corsia|FDRE=3839
+FNX|v|celle|involucro_corsia|LUT1=16
+FNX|v|celle|involucro_corsia|LUT2=555
+FNX|v|celle|involucro_corsia|LUT3=658
+FNX|v|celle|involucro_corsia|LUT4=2443
+FNX|v|celle|involucro_corsia|LUT5=2741
+FNX|v|celle|involucro_corsia|LUT6=7852
+FNX|v|celle|involucro_corsia|MUXF7=1582
+FNX|v|celle|involucro_corsia|MUXF8=256
+FNX|v|celle|involucro_corsia|RAM32M16=8
+FNX|v|celle|involucro_corsia|RAM64M8=512
+FNX|v|celle|involucro_corsia|RAMB18E2=0
+FNX|v|celle|involucro_corsia|RAMB36E2=0
+FNX|v|fine_corsa|involucro_corsia
+FNX|v|parte|xcvu47p-fsvh2892-2-e|2025.2|involucro_corsia|periodo_ns=4.000|S=8 A=8 NCOP=4 LF=4
+FNX|v|percorso|involucro_corsia|slack=0.399|livelli=1|ritardo=3.523|da=host_d_r_reg[6]/C|a=u/gb[6].scritto.gc[3].mem_reg_64_127_0_6/RAMG/I
+FNX|v|percorso|involucro_corsia|slack=0.409|livelli=7|ritardo=3.572|da=op_r_reg[1]/C|a=u/gb[6].scritto.gc[3].rq.r_reg[8]/D
+FNX|v|percorso|involucro_corsia|slack=0.420|livelli=7|ritardo=3.561|da=op_r_reg[1]/C|a=u/gb[6].scritto.gc[3].rq.r_reg[9]/D
+FNX|v|percorso|involucro_corsia|slack=0.445|livelli=1|ritardo=3.478|da=host_d_r_reg[7]/C|a=u/gb[6].scritto.gc[3].mem_reg_192_255_7_13/RAMA/I
+FNX|v|percorso|involucro_corsia|slack=0.467|livelli=1|ritardo=3.455|da=host_d_r_reg[6]/C|a=u/gb[6].scritto.gc[2].mem_reg_64_127_0_6/RAMG/I
+FNX|v|setup|involucro_corsia|periodo_ns=4.000|wns_ns=0.399|livelli=1|da=host_d_r_reg[6]/C|a=u/gb[6].scritto.gc[3].mem_reg_64_127_0_6/RAMG/I
+FNX|log|INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcvu47p'
+FNX|log|INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcvu47p'
+FNX|totali_tempi|g8_n4_l4_p4.0|WNS=0.399|WHS=0.019|WPWS=1.468
+FNX|util|g8_n4_l4_p4.0|| CLB LUTs | 18593 | 0 | 0 | 1303680 | 1.43 |
+FNX|util|g8_n4_l4_p4.0|| LUT as Memory | 5400 | 0 | 0 | 600960 | 0.90 |
+FNX|util|g8_n4_l4_p4.0|| CLB Registers | 3839 | 0 | 0 | 2607360 | 0.15 |
+FNX|util|g8_n4_l4_p4.0|| LUT as Memory | 5400 | 0 | 0 | 600960 | 0.90 |
+FNX|util|g8_n4_l4_p4.0|| CLB Registers | 3839 | 0 | 0 | 2607360 | 0.15 |
+FNX|util|g8_n4_l4_p4.0|| Block RAM Tile | 0 | 0 | 0 | 2016 | 0.00 |
+FNX|util|g8_n4_l4_p4.0|| URAM | 0 | 0 | 0 | 960 | 0.00 |
+FNX|util|g8_n4_l4_p4.0|| CLB LUTs | 0 | 0 | 18593 | 0.00 | 0.00 | 4.30 |
+FNX|util|g8_n4_l4_p4.0|| LUT as Memory | 0 | 0 | 5400 | 0.00 | 0.00 | 2.73 |
+FNX|util|g8_n4_l4_p4.0|| CLB Registers | 0 | 0 | 3839 | 0.00 | 0.00 | 0.44 |
+FNX|util|g8_n4_l4_p4.0|| Block RAM Tile | 0 | 0 | 0 | 0.00 | 0.00 | 0.00 |
+FNX|util|g8_n4_l4_p4.0|| URAM | 0 | 0 | 0 | 0.00 | 0.00 | 0.00 |
+FNX|impulso|g8_n4_l4_p4.0|Min Period n/a SRL16E/CLK n/a 1.064 4.000 2.936 SLICE_X171Y617 u/pds_reg[2][0]_srl2/CLK
+FNX|corsa_inizio|g4_n4_l2_p4.0|4.000|S=4 A=4 NCOP=4 LF=2|16min
+FNX|corsa_uscita|g4_n4_l2_p4.0|codice=0|21min
+FNX|v|celle|involucro_corsia|CARRY8=56
+FNX|v|celle|involucro_corsia|DSP48E2=4
+FNX|v|celle|involucro_corsia|FDRE=1337
+FNX|v|celle|involucro_corsia|LUT1=8
+FNX|v|celle|involucro_corsia|LUT2=288
+FNX|v|celle|involucro_corsia|LUT3=788
+FNX|v|celle|involucro_corsia|LUT4=248
+FNX|v|celle|involucro_corsia|LUT5=980
+FNX|v|celle|involucro_corsia|LUT6=2792
+FNX|v|celle|involucro_corsia|MUXF7=256
+FNX|v|celle|involucro_corsia|MUXF8=80
+FNX|v|celle|involucro_corsia|RAM32M16=4
+FNX|v|celle|involucro_corsia|RAM64M8=256
+FNX|v|celle|involucro_corsia|RAMB18E2=0
+FNX|v|celle|involucro_corsia|RAMB36E2=0
+FNX|v|fine_corsa|involucro_corsia
+FNX|v|parte|xcvu47p-fsvh2892-2-e|2025.2|involucro_corsia|periodo_ns=4.000|S=4 A=4 NCOP=4 LF=2
+FNX|v|percorso|involucro_corsia|slack=0.087|livelli=10|ritardo=3.896|da=op_r_reg[9]/C|a=u/opnd[0][7]_i_1_psdsp/D
+FNX|v|percorso|involucro_corsia|slack=0.095|livelli=10|ritardo=3.888|da=op_r_reg[9]/C|a=u/opnd_reg[8][5]/D
+FNX|v|percorso|involucro_corsia|slack=0.098|livelli=10|ritardo=3.882|da=op_r_reg[14]/C|a=u/opnd_reg[1][12]/D
+FNX|v|percorso|involucro_corsia|slack=0.098|livelli=10|ritardo=3.882|da=op_r_reg[14]/C|a=u/p_0_out_i_4_psdsp/D
+FNX|v|percorso|involucro_corsia|slack=0.098|livelli=10|ritardo=3.883|da=op_r_reg[9]/C|a=u/opnd_reg[4][16]/D
+FNX|v|setup|involucro_corsia|periodo_ns=4.000|wns_ns=0.087|livelli=10|da=op_r_reg[9]/C|a=u/opnd[0][7]_i_1_psdsp/D
+FNX|log|INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcvu47p'
+FNX|log|INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcvu47p'
+FNX|totali_tempi|g4_n4_l2_p4.0|WNS=0.087|WHS=0.020|WPWS=1.468
+FNX|util|g4_n4_l2_p4.0|| CLB LUTs | 7316 | 0 | 0 | 1303680 | 0.56 |
+FNX|util|g4_n4_l2_p4.0|| LUT as Memory | 2616 | 0 | 0 | 600960 | 0.44 |
+FNX|util|g4_n4_l2_p4.0|| CLB Registers | 1337 | 0 | 0 | 2607360 | 0.05 |
+FNX|util|g4_n4_l2_p4.0|| LUT as Memory | 2616 | 0 | 0 | 600960 | 0.44 |
+FNX|util|g4_n4_l2_p4.0|| CLB Registers | 1337 | 0 | 0 | 2607360 | 0.05 |
+FNX|util|g4_n4_l2_p4.0|| Block RAM Tile | 0 | 0 | 0 | 2016 | 0.00 |
+FNX|util|g4_n4_l2_p4.0|| URAM | 0 | 0 | 0 | 960 | 0.00 |
+FNX|util|g4_n4_l2_p4.0|| CLB LUTs | 7316 | 0 | 0 | 1.66 | 0.00 | 0.00 |
+FNX|util|g4_n4_l2_p4.0|| LUT as Memory | 2616 | 0 | 0 | 1.27 | 0.00 | 0.00 |
+FNX|util|g4_n4_l2_p4.0|| CLB Registers | 1337 | 0 | 0 | 0.15 | 0.00 | 0.00 |
+FNX|util|g4_n4_l2_p4.0|| Block RAM Tile | 0 | 0 | 0 | 0.00 | 0.00 | 0.00 |
+FNX|util|g4_n4_l2_p4.0|| URAM | 0 | 0 | 0 | 0.00 | 0.00 | 0.00 |
+FNX|impulso|g4_n4_l2_p4.0|Min Period n/a SRL16E/CLK n/a 1.064 4.000 2.936 SLICE_X208Y119 u/pds_reg[1][10]_srl2/CLK
+FNX|corsa_inizio|g8_n4_l2_p3.2|3.200|S=8 A=8 NCOP=4 LF=2|21min
+FNX|corsa_uscita|g8_n4_l2_p3.2|codice=0|31min
+FNX|v|celle|involucro_corsia|CARRY8=112
+FNX|v|celle|involucro_corsia|DSP48E2=8
+FNX|v|celle|involucro_corsia|FDRE=2623
+FNX|v|celle|involucro_corsia|LUT1=16
+FNX|v|celle|involucro_corsia|LUT2=904
+FNX|v|celle|involucro_corsia|LUT3=538
+FNX|v|celle|involucro_corsia|LUT4=2028
+FNX|v|celle|involucro_corsia|LUT5=1946
+FNX|v|celle|involucro_corsia|LUT6=8888
+FNX|v|celle|involucro_corsia|MUXF7=1584
+FNX|v|celle|involucro_corsia|MUXF8=622
+FNX|v|celle|involucro_corsia|RAM32M16=8
+FNX|v|celle|involucro_corsia|RAM64M8=512
+FNX|v|celle|involucro_corsia|RAMB18E2=0
+FNX|v|celle|involucro_corsia|RAMB36E2=0
+FNX|v|fine_corsa|involucro_corsia
+FNX|v|parte|xcvu47p-fsvh2892-2-e|2025.2|involucro_corsia|periodo_ns=3.200|S=8 A=8 NCOP=4 LF=2
+FNX|v|percorso|involucro_corsia|slack=-0.942|livelli=10|ritardo=4.122|da=fb_r_reg[69]/C|a=u/opnd[1][15]_i_1_psdsp/D
+FNX|v|percorso|involucro_corsia|slack=-0.942|livelli=11|ritardo=4.125|da=op_r_reg[27]/C|a=u/opnd[25][7]_i_1_psdsp/D
+FNX|v|percorso|involucro_corsia|slack=-0.944|livelli=11|ritardo=4.125|da=op_r_reg[34]/C|a=u/opnd_reg[3][5]/D
+FNX|v|percorso|involucro_corsia|slack=-0.949|livelli=10|ritardo=4.129|da=fb_r_reg[69]/C|a=u/opnd_reg[5][15]/D
+FNX|v|percorso|involucro_corsia|slack=-0.952|livelli=11|ritardo=4.132|da=op_r_reg[17]/C|a=u/opnd_reg[25][2]/D
+FNX|v|setup|involucro_corsia|periodo_ns=3.200|wns_ns=-0.952|livelli=11|da=op_r_reg[17]/C|a=u/opnd_reg[25][2]/D
+FNX|log|INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcvu47p'
+FNX|log|INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcvu47p'
+FNX|totali_tempi|g8_n4_l2_p3.2|WNS=-0.952|WHS=0.015|WPWS=1.068
+FNX|util|g8_n4_l2_p3.2|| CLB LUTs | 19065 | 0 | 0 | 1303680 | 1.46 |
+FNX|util|g8_n4_l2_p3.2|| LUT as Memory | 5232 | 0 | 0 | 600960 | 0.87 |
+FNX|util|g8_n4_l2_p3.2|| CLB Registers | 2623 | 0 | 0 | 2607360 | 0.10 |
+FNX|util|g8_n4_l2_p3.2|| LUT as Memory | 5232 | 0 | 0 | 600960 | 0.87 |
+FNX|util|g8_n4_l2_p3.2|| CLB Registers | 2623 | 0 | 0 | 2607360 | 0.10 |
+FNX|util|g8_n4_l2_p3.2|| Block RAM Tile | 0 | 0 | 0 | 2016 | 0.00 |
+FNX|util|g8_n4_l2_p3.2|| URAM | 0 | 0 | 0 | 960 | 0.00 |
+FNX|util|g8_n4_l2_p3.2|| CLB LUTs | 19065 | 0 | 0 | 4.34 | 0.00 | 0.00 |
+FNX|util|g8_n4_l2_p3.2|| LUT as Memory | 5232 | 0 | 0 | 2.55 | 0.00 | 0.00 |
+FNX|util|g8_n4_l2_p3.2|| CLB Registers | 2623 | 0 | 0 | 0.30 | 0.00 | 0.00 |
+FNX|util|g8_n4_l2_p3.2|| Block RAM Tile | 0 | 0 | 0 | 0.00 | 0.00 | 0.00 |
+FNX|util|g8_n4_l2_p3.2|| URAM | 0 | 0 | 0 | 0.00 | 0.00 | 0.00 |
+FNX|impulso|g8_n4_l2_p3.2|Min Period n/a SRL16E/CLK n/a 1.064 3.200 2.136 SLICE_X111Y147 u/pds_reg[1][10]_srl2/CLK
+FNX|FINE|31min

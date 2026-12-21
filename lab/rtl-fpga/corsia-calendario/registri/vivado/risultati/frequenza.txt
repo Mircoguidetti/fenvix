@@ -1,0 +1,18 @@
+corsa periodo_ns WNS_ns WHS_ns regge_al_periodo fmax_MHz(STIMATO)
+g8_n4_l2_p4.0 4.0 -0.229 0.019 no 236.5
+g8_n4_l4_p4.0 4.0 0.399 0.019 sì 277.7
+g4_n4_l2_p4.0 4.0 0.087 0.02 sì 255.6
+g8_n4_l2_p3.2 3.2 -0.952 0.015 no 240.8
+secondo modo, 8 posti Lf 2: 236.5 MHz (da 4,0 ns) contro 240.8 MHz (da 3,2 ns), differenza 1.9%
+frequenza usata: Lf 2 236.5 MHz, Lf 4 250.0 MHz; Lf 4 conviene se il suo VCPL è meno di 1.057 volte quello di Lf 2
+chip VCPL_Lf2 VCPL_Lf4 rapporto us_Lf2 us_Lf4 piu_veloce (calendario senza vincoli, .json di ../../risultati)
+sr1_k64 668 676 1.012 2.825 2.704 Lf 4
+br1_k128 737 760 1.031 3.117 3.04 Lf 4
+br6_k256 1885 1838 0.975 7.972 7.352 Lf 4
+chip VCPL_Lf2 VCPL_Lf4 rapporto us_Lf2 us_Lf4 guadagno_Lf4 (calendario CON i vincoli dei banchi, ../risultati)
+sr1_k64 666 674 1.012 2.817 2.696 +4.5%
+   Lf 4 contro Lf 2 a 240.8 MHz: +2.6%; due gruppi da 4 (Lf 2, 250 MHz): VCPL 693, 2.772 us, Lf 4 +2.8%
+br1_k128 747 789 1.056 3.159 3.156 +0.1%
+   Lf 4 contro Lf 2 a 240.8 MHz: -1.7%; due gruppi da 4 (Lf 2, 250 MHz): VCPL 779, 3.116 us, Lf 4 -1.3%
+br6_k256 1902 1851 0.973 8.044 7.404 +8.6%
+   Lf 4 contro Lf 2 a 240.8 MHz: +6.7%; due gruppi da 4 (Lf 2, 250 MHz): VCPL 1924, 7.696 us, Lf 4 +3.9%

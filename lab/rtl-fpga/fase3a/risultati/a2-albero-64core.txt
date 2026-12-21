@@ -1,0 +1,13 @@
+# A2 passo 1, 21/12/2026: python3 -I lab/rtl-fpga/fase3a/a2/albero.py /tmp/a2/c64/rocket.fnx (FNX-IR del 64 core rifatto oggi, sha256 cc58e7341675cf68..., uguale a quello della fase 2). MISURATO.
+contatori: 2242 registri, larghezze {1: 2240, 4: 2}
+albero: 2307 operazioni oltre ai contatori ({'mux': 2307})
+valori dell'albero usati direttamente come next, scrittura o uscita: {}
+lettori (operazione, come, altro argomento, da dove), quanti:
+  ('add', 'dato', 'senza costante', 'dal contatore'): 2242; esempio (126214, ('add', 1, [3487, 126213], []), [('and', 1, [126212, 109766], [])])
+  ('and', 'dato', 'senza costante', "dall'albero"): 2; esempio (88508, ('and', 1, [88505, 88507], []), [('eq', 1, [1430, 88506], [])])
+  ('ne', 'dato', 'con costante', 'dal contatore'): 2; esempio (90814, ('ne', 1, [994, 90043], []), [('const', 4, [], [0])])
+  ('eq', 'dato', 'con costante', 'dal contatore'): 2; esempio (90817, ('eq', 1, [994, 90810], []), [('const', 4, [], [8])])
+selettori dei mux dell'albero: 20; il loro cono all'indietro: 3775 valori, 577 registri (0 contatori), 0 ingressi
+  registri dei selettori per prefisso del nome (i 15 più frequenti): [('ldut/sbus/system_bus_xbar', 133), ('ldut/coh_wrapper/broadcast_1', 38), ('ldut/sbus/fixer', 19), ('ldut/tile_prci_domain_44/buffer', 6), ('ldut/tile_prci_domain_28/buffer', 6), ('ldut/tile_prci_domain_12/buffer', 6), ('ldut/tile_prci_domain_53/buffer', 6), ('ldut/tile_prci_domain_37/buffer', 6), ('ldut/tile_prci_domain_21/buffer', 6), ('ldut/tile_prci_domain_5/buffer', 6), ('ldut/tile_prci_domain_62/buffer', 6), ('ldut/tile_prci_domain_46/buffer', 6), ('ldut/tile_prci_domain_30/buffer', 6), ('ldut/tile_prci_domain_14/buffer', 6), ('ldut/tile_prci_domain_55/buffer', 6)]
+registri il cui next dipende dai lettori dell'albero: 2708 (2242 contatori); per prefisso (i 15 più frequenti): [('ldut/mbus/coupler_to_memory_controller_port_named_axi4', 2118), ('ldut/sbus/coupler_to_port_named_mmio_port_axi4', 272), ('ldut/sbus/fixer', 19), ('ldut/coh_wrapper/broadcast_1', 17), ('ldut/tile_prci_domain_53/buffer', 4), ('ldut/sbus/system_bus_xbar', 4), ('ldut/tile_prci_domain_20/buffer', 4), ('ldut/tile_prci_domain_46/buffer', 4), ('ldut/tile_prci_domain_33/buffer', 4), ('ldut/tile_prci_domain_39/buffer', 4), ('ldut/tile_prci_domain_32/buffer', 4), ('ldut/tile_prci_domain_13/buffer', 4), ('ldut/tile_prci_domain_25/buffer', 4), ('ldut/tile_prci_domain_18/buffer', 4), ('ldut/tile_prci_domain_4/buffer', 4)]
+operazioni nel cono in avanti dei lettori: 10814

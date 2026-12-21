@@ -7,6 +7,7 @@ on:
     paths:
       - lab/rtl-fpga/verilator-veloce/misura.sh
       - lab/rtl-fpga/verilator-veloce/rapporto.*
+      - lab/rtl-fpga/verilator-veloce/multithread.py
       - .github/workflows/verilator-veloce.yml
   workflow_dispatch:
 permissions:

@@ -1,0 +1,19 @@
+guscio/guscio_pico.sv: errori 0, funzioni di sistema sconosciute 0 -> ok
+guscio/guscio_pico.sv:51:37: warning: implicit conversion changes signedness from 'logic[31:0]' to 'int' [-Wsign-conversion]
+    if (gu_ciclo(resetn, mem_ready, mem_rdata, pcpi_wr, pcpi_rd, pcpi_wait, pcpi_ready, irq,
+                                    ^~~~~~~~~
+guscio/guscio_pico.sv:51:57: warning: implicit conversion changes signedness from 'logic[31:0]' to 'int' [-Wsign-conversion]
+    if (gu_ciclo(resetn, mem_ready, mem_rdata, pcpi_wr, pcpi_rd, pcpi_wait, pcpi_ready, irq,
+                                                        ^~~~~~~
+guscio/guscio_pico.sv:51:89: warning: implicit conversion changes signedness from 'logic[31:0]' to 'int' [-Wsign-conversion]
+    if (gu_ciclo(resetn, mem_ready, mem_rdata, pcpi_wr, pcpi_rd, pcpi_wait, pcpi_ready, irq,
+                                                                                        ^~~
+guscio/guscio_pico.sv:54:17: warning: implicit conversion changes signedness from 'logic signed[31:0]' to 'reg[31:0]' [-Wsign-conversion]
+    mem_addr <= t_addr; mem_wdata <= t_wdata; mem_wstrb <= t_wstrb;
+             ~~ ^~~~~~
+guscio/guscio_pico.sv:54:38: warning: implicit conversion changes signedness from 'logic signed[31:0]' to 'reg[31:0]' [-Wsign-conversion]
+    mem_addr <= t_addr; mem_wdata <= t_wdata; mem_wstrb <= t_wstrb;
+                                  ~~ ^~~~~~~
+u0/guscio_reg.sv: errori 0, funzioni di sistema sconosciute 0 -> ok
+
+uscita 0
