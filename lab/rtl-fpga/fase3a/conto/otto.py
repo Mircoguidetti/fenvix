@@ -191,13 +191,19 @@ def main():
     # carico per core di lr10), ma i byte scambiati sono del 64 core. lr10 non ha FNX-IR: i suoi byte si stimano dal
     # 64 core in proporzione alla grandezza, cioè alle istruzioni x86 per ciclo (lr10_x86 RIPORTATO da Parendi, x86 del
     # 64 core MISURATO, dati.txt della fase 2). t_x è lineare nel fattore f dei byte: t = a + f x b.
-    c64 = next(c for c in chip if c['nome'] == '64core-F8-k96')
+    c64 = next((c for c in chip if c['nome'] == '64core-F8-k96'), None)
+    if c64 is None or 'lr10_x86' not in voci:
+        print('MANCA: lr10_x86 o la riga del 64 core in dati.txt')
+        sys.exit(2)
     f = voci['lr10_x86'] / c64['x86']
     a_lo, b_lo = l_w + 2 * l_r, W_MAX / b_w + R_MIN / b_r
     a_hi, b_hi = K[1] * (l_w + 3 * l_r) + DELTA_S_NS[1], K[1] * (W_MAX / b_w + R_MAX / b_r)
     lo_l, hi_l = a_lo + f * b_lo, a_hi + f * b_hi
     print(f'lr10, byte del 64 core x {f:.2f} (R5, STIMATO): PCIM diretto t_x(8) fra {lo_l / 1000:.2f} e '
           f'{hi_l / 1000:.2f} µs')
+    # caso pesante con il lettore più carico alla media (quello che la matrice 8 x 8 vera può togliere, R4)
+    print(f'lr10 caso pesante con il lettore medio invece del massimo: '
+          f'{(a_hi + f * K[1] * (W_MAX / b_w + R_MIN / b_r)) / 1000:.2f} µs (STIMATO)')
     # Seconda stima, meno prudente: nella fase 2 (docs/rtl-fpga/fase2/FRA-FPGA.md, F = 8, MISURATO) le parole
     # scambiate crescono meno delle operazioni: Rocket grande 32.565 operazioni e 3.291 parole, 64 core 1.470.854 e
     # 34.865 (REGISTRI.md). Esponente p = ln(parole) / ln(operazioni) fra i due; fattore di lr10 f ** p (STIMATO).

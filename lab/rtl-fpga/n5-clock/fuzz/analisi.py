@@ -47,6 +47,8 @@ COSTRUTTI = {
     "commento con ; in una dichiarazione": r"/\* r\d+; registro \*/|// nota; fine|// r\d+; poi",
     "più dichiarazioni sulla stessa riga": r";  reg \[",
     "commento /* */ prima della dichiarazione con dentro il nome": r"/\*reg |/\* versione vecchia:",
+    "identificatore con escape uguale al nome di un attributo": r"\(\* r\d+ \*\) reg \[\d+:0\] \\r\d+ ",
+    "dichiarazione data da una macro": r"`DICH_r\d+",
     "registro senza valore iniziale dichiarato dopo un altro sulla stessa riga": r";  reg \[\d+:0\] r\d+( /\*[^*]*\*/)?;",
 }
 
