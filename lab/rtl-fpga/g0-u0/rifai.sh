@@ -37,6 +37,13 @@ bash "$QUI/u0/esegui_u0.sh" "$LAV" orig-17 orig-20 rtl-17 gus-17 rotto-17 rtl-20
 # le varianti buone senza errori UVM, quelle rotte devono fermarsi (uscita diversa da 0)
 for v in orig-17 orig-20 rtl-17 gus-17 rtl-20 gus-20; do grep -q "^$v: uscita 0, UVM_ERROR 0, UVM_FATAL 0" "$LAV/u0.txt"; done
 for v in rotto-17 rotto-20; do grep -qE "^$v: uscita [1-9]" "$LAV/u0.txt"; done
+# chip in Verilator e chip dietro il guscio: stessa lista di confronti dello scoreboard, uno per uno, e uguale
+# all'esempio originale (revisioni del giro 2)
+for u in 17 20; do
+  for v in orig rtl gus; do grep -oE "Sent length: [0-9a-f]+ Received length: [0-9a-f]+ are" "$LAV/corsa-u0-$v-$u.log" > "$LAV/liste-$v-$u.txt"; done
+  cmp "$LAV/liste-orig-$u.txt" "$LAV/liste-rtl-$u.txt" && cmp "$LAV/liste-rtl-$u.txt" "$LAV/liste-gus-$u.txt"
+  echo "UVM $u: liste uguali fra orig, rtl e gus ($(wc -l < "$LAV/liste-gus-$u.txt") confronti)"
+done
 echo "== P0 (slang, se c'è /home/claude/venv-slang con pyslang 9.1.0)"
 if [ -x /home/claude/venv-slang/bin/python ]; then
   /home/claude/venv-slang/bin/python -I "$QUI/../mercato/guscio-slang/prova.py" "$QUI/guscio/guscio_pico.sv" "$QUI/u0/guscio_reg.sv" 2>&1 | grep -- "->"

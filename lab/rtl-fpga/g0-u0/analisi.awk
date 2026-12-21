@@ -15,6 +15,8 @@ END {
   k = 0; for (i in imp) k++
   if (k != 1) { print "impronte diverse fra le corse"; exit 1 }
   print NR - 1 " corse valide, impronta unica 68aff4b0567ced7e"
+  split("rtl-base gus-base solo rtl-uvm17 gus-uvm17 rtl-uvm20 gus-uvm20", serve, " ")
+  for (i = 1; i <= 7; i++) if (!(serve[i] in n)) { print "manca la variante " serve[i]; exit 1 }
   for (v in n) m[v] = mediana(v)
   fver = 9.27; fnoi = 27.8                       # kHz
   g = m["gus-base"] - m["solo"]
