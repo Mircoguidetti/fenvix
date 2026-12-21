@@ -377,3 +377,19 @@ piano (avviso di L_w solo in `otto.py`; `--cone` chiede git 2.35) corrette qui; 
 da `prova_otto.sh`. Due prove mancano nel repository, scritte con il motivo: la ricarica dell'immagine prima della
 chiamata sull'altro nodo NUMA e la console "None" in `raccogli.sh` sono state provate dai due revisori con varianti
 dei test (rapporti del giro 6), e la f2.6xlarge ha un nodo solo (STIMATO), quindi il primo ramo non è atteso nella corsa.
+
+### Giro 7 (21/12/2026): PULITO
+
+Solo sulle due frasi e sulla riga del giro 6. Skill gstack `review` completa (`gstack/07-review-giro7.md`): 0 CRITICI,
+0 ALTI, 0 MEDI, 1 BASSO. Revisore esterno nuovo (`gstack/07b-revisore-esterno-giro7.md`): **PULITO**, 1 BASSO. I due
+bassi restano scritti qui, con il motivo, senza un altro giro: (1) con git 2.26-2.34 `--cone` non dà errore ma il
+checkout perde i file in cima, e la macchina si ferma con `FNX|ERRORE|strumenti SDK non compilati` invece di "aws-fpga
+non scaricato": la fine è la stessa (si spegne, niente numeri sbagliati) e l'immagine ha git 2.43; (2) il caso 2d di
+`prova_otto.sh` controlla l'avviso e che i due modi diano lo stesso numero, non il numero: il conto a mano con L_w = 0
+(6,87-16,28 µs) l'ha rifatto il revisore esterno.
+
+Totale della revisione del codice: 5 giri (3-7) dopo i 2 del piano. Rilievi provati per giro: giro 3 5 ALTI, 1 MEDIO,
+5 BASSI; giro 4 2 ALTI (uno trovato da tutti e due), 1 MEDIO, 3 BASSI; giro 5 0 ALTI, 6 BASSI; giro 6 0 ALTI, 6 BASSI;
+giro 7 0 ALTI, 2 BASSI. Esito dell'ultimo giro: pulito per tutti e due. Nota sulla skill: in questa sessione gli
+specialisti di gstack sono stati applicati uno dopo l'altro da una sola istanza (niente sotto-agenti) e la seconda
+opinione della skill (Codex) non è installata: la seconda opinione è il revisore esterno, un'istanza nuova a ogni giro.
