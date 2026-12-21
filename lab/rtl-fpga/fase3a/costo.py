@@ -7,9 +7,12 @@
 F2, GB_MESE, IPV4 = 1.98, 0.08, 0.005
 CAMBIO, IVA = 1.0855, 1.22
 GB = 300                 # massimo accettato da lancia.sh
-TETTO_MIN = 120          # sulla_macchina.sh spegne (e cancella) la macchina dopo 120 min dal suo avvio
-AVVIO_MIN = 15           # lancia.sh termina la macchina se FNX|INIZIO non arriva in 15 min
-TIPICO_MIN = 60          # STIMATO: avvio 5, strumenti e driver 15, immagine 2, misure 20, margine 18
+# tempi da aws/tetto.sh (l'unico posto): TETTO_MIN = la macchina si spegne (e si cancella) dopo tanti min dal suo
+# avvio; AVVIO_MIN = lancia.sh la termina se FNX|INIZIO non arriva entro tanti min; TIPICO_MIN STIMATO: avvio 5,
+# strumenti e driver 15, immagine 2, misure 10, attesa di raccogli.sh e margine 28
+import os, re
+_t = dict(re.findall(r"^([A-Z_]+)=([0-9]+)$", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "aws", "tetto.sh")).read(), re.M))
+TETTO_MIN, AVVIO_MIN, TIPICO_MIN = int(_t["TETTO_MIN"]), int(_t["AVVIO_MIN"]), int(_t["TIPICO_MIN"])
 
 def eur(minuti):
     h = minuti / 60

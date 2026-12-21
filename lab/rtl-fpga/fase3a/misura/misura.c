@@ -300,6 +300,22 @@ static void misura_m6(void) {
       v[ok++] = t;
     }
     if (ok > 0) stampa("M6", "bar4_scrivi64_rileggi", v, ok, "ns");
+    /* banda di BAR4 per il modo con l'host: 4 KB scritti (write combining) e l'ultima parola riletta, che li spinge
+     * tutti fino alla scheda prima di fermare l'orologio (le scritture PCIe non sorpassano la lettura) */
+    static uint32_t blocco[1024];
+    long m = n < 200 ? n : 200; ok = 0;
+    for (long k = 0; k < m; k++) {
+      for (int j = 0; j < 1024; j++) blocco[j] = (uint32_t)(seme + j);
+      seme++;
+      uint64_t off = HBM + 0x100000 + (uint64_t)(k % 64) * 4096;
+      uint64_t t0 = pf_ns();
+      uint32_t x = 0;
+      if (pf_bar4_scrivi(off, blocco, sizeof blocco) || pf_bar4_leggi32(off + 4092, &x)) { ERRORE("M6: BAR4 4 KB non risponde"); break; }
+      uint64_t t = pf_ns() - t0;
+      if (x != blocco[1023]) { ERRORE("M6: BAR4 4 KB riletto 0x%x invece di 0x%x", x, blocco[1023]); break; }
+      v[ok++] = t;
+    }
+    if (ok > 0) stampa("M6", "bar4_scrivi4K_rileggi", v, ok, "ns");
   }
   ok = 0;
   for (long k = 0; k < n; k++) { uint64_t t0 = pf_ns(); (void)r(ATG_IN_VOLO); v[ok++] = pf_ns() - t0; }
@@ -357,15 +373,26 @@ static void misura_m8(void) {
 }
 
 int main(int argc, char **argv) {
+  uint32_t ocl_off[4], ocl_val[4]; int n_ocl = 0;   /* --ocl OFF=VAL: scritture OCL prima di tutto (cl_sde: 0x2000=0x8) */
   for (int i = 1; i < argc; i++) {
     if (!strcmp(argv[i], "--base") && i + 1 < argc) BASE = (uint32_t)strtoul(argv[++i], NULL, 0);
     else if (!strcmp(argv[i], "--campioni") && i + 1 < argc) CAMPIONI = atol(argv[++i]);
     else if (!strcmp(argv[i], "--solo") && i + 1 < argc) SOLO = argv[++i];
-    else { fprintf(stderr, "uso: misura [--base 0x0] [--campioni N] [--solo M1,M2,...]\n"); return 2; }
+    else if (!strcmp(argv[i], "--ocl") && i + 1 < argc && n_ocl < 4) {
+      char *u; ocl_off[n_ocl] = (uint32_t)strtoul(argv[++i], &u, 0);
+      if (*u != '=') { fprintf(stderr, "--ocl vuole OFF=VAL\n"); return 2; }
+      ocl_val[n_ocl++] = (uint32_t)strtoul(u + 1, NULL, 0);
+    }
+    else { fprintf(stderr, "uso: misura [--base 0x0] [--campioni N] [--solo M1,M2,...] [--ocl OFF=VAL]\n"); return 2; }
   }
   if (CAMPIONI < 1) { fprintf(stderr, "campioni < 1\n"); return 2; }
   if (pf_apri()) { ERRORE("piattaforma non aperta"); return 1; }
   printf("FNX|INIZIO_MISURA|piattaforma=%s|base=0x%x|campioni=%ld\n", pf_nome(), BASE, CAMPIONI);
+  for (int k = 0; k < n_ocl; k++) {
+    uint32_t v = 0;
+    if (pf_ocl_scrivi(ocl_off[k], ocl_val[k]) || pf_ocl_leggi(ocl_off[k], &v)) ERRORE("OCL 0x%x non scritto", ocl_off[k]);
+    else printf("FNX|OCL|0x%x=0x%x|riletto=0x%x\n", ocl_off[k], ocl_val[k], v);
+  }
   if (pf_buffer(&VA, &PA)) { ERRORE("buffer host non avuto (pagine grandi riservate? root?)"); pf_chiudi(); return 1; }
   if (PA == 0 || (PA % BUFFER_BYTE)) { ERRORE("indirizzo fisico del buffer non valido: 0x%" PRIx64, PA); pf_chiudi(); return 1; }
   uint32_t volo = r(ATG_IN_VOLO);

@@ -1,0 +1,156 @@
+"""Fase 3a, G6 (docs/rtl-fpga/fase3a/PIANO-3a.md sez. 5): dal viaggio misurato su 1 FPGA al tempo di scambio t_x con
+8 FPGA, con il suo intervallo. Cosa si conta: il tempo per ciclo RTL in cui ognuna delle 8 FPGA manda alle altre le sue
+uscite e riceve le loro, nel modo PCIM diretto (le FPGA scrivono e leggono la memoria dell'host da sole) e nel modo
+con l'host (l'host porta le uscite da una scheda all'altra).
+Ingressi: le righe FNX della corsa (raccogli.sh) e la taratura del generatore (risultati/taratura.txt). Il secondo
+modo è otto.awk (stessi ingressi, conto scritto da capo). Uso: python3 conto/otto.py righe.txt [taratura.txt]
+Esce con 2 se manca una misura che serve. La soglia di velocità usa numeri/soglia.py della fase 2 da fuori (import),
+senza toccarlo."""
+import os
+import re
+import sys
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+CICLO_NS = 4.0                                    # clk_main_a0 a 250 MHz (misura/atg_registri.h)
+# Byte per ciclo RTL (RIPORTATO, fase2/risultati/a2-contatori-k96.txt: 64 core su 8 FPGA, parole da 16 bit):
+# la FPGA 3 manda 2.539-2.545 parole a ognuna delle altre 7 (in tutto 17.788 = più della metà delle 34.865, quindi è
+# lo scrittore più carico); in blocchi da 64 B per destinazione ogni coppia sono 5.120 B.
+W_MAX = 7 * 5120                                  # B, scrittore più carico (FPGA 3)
+R_MIN = 34865 * 2 / 8                             # B, lettore più carico almeno la media (8,7 KB)
+R_MAX = 7 * 5120                                  # B, al più 7 coppie da 2.545 parole (la coppia più carica)
+K = (1.0, 1.5)                                    # STIMATO: rallentamento con 8 FPGA insieme sulla memoria dell'host
+# STIMATO: costo dell'altro socket. F2 usa AMD EPYC Milan (RIPORTATO, blog AWS sul lancio di F2); il passaggio di una
+# riga di cache fra i due socket di Milan costa 202 ns (RIPORTATO, AnandTech, recensione di Milan, pagina 4). Si
+# conta da 0 (tutto sul socket di chi legge) a 2 passaggi (dato e bandierina dall'altro socket).
+DELTA_S_NS = (0.0, 2 * 202.0)
+
+
+def leggi_righe(nome):
+    m = {}
+    for riga in open(nome, errors='replace'):
+        i = riga.find('FNX|')
+        if i < 0:
+            continue
+        p = riga[i:].strip().split('|')
+        if len(p) < 3:
+            continue
+        kv = dict(x.split('=', 1) for x in p[2:] if '=' in x)
+        m.setdefault(p[1], []).append((p[2], kv))
+    return m
+
+
+def p50(m, misura, punto):
+    for pt, kv in m.get(misura, []):
+        if pt == punto and 'p50' in kv:
+            return float(kv['p50'])
+    return None
+
+
+def serve(x, cosa):
+    if x is None:
+        print(f'MANCA: {cosa}')
+        sys.exit(2)
+    return x
+
+
+def banda(m, misura, in_volo, indirizzo):
+    for pt, kv in m.get(misura, []):
+        if kv.get('in_volo') == str(in_volo) and kv.get('indirizzo') == indirizzo and 'GB/s' in kv:
+            return float(kv['GB/s'])        # GB/s = byte per ns
+    return None
+
+
+def taratura(nome):
+    t = {}
+    for riga in open(nome):
+        p = riga.split()
+        if len(p) == 3 and p[0].isdigit():
+            t[int(p[0])] = (int(p[1]), int(p[2]))
+    return t
+
+
+def m7_banda(m, verso):
+    for pt, kv in m.get('M7', []):
+        if pt == verso and '65536B_p50_ns' in kv:
+            return 65536 / float(kv['65536B_p50_ns']), float(kv['64B_p50_ns'])
+    return None
+
+
+def main():
+    if len(sys.argv) < 2:
+        print(__doc__)
+        sys.exit(2)
+    m = leggi_righe(sys.argv[1])
+    tar = taratura(sys.argv[2] if len(sys.argv) > 2 else os.path.join(QUI, '..', 'risultati', 'taratura.txt'))
+    m1 = serve(p50(m, 'M1', 'beat=1'), 'M1 beat=1')
+    m2 = serve(p50(m, 'M2', 'beat=1'), 'M2 beat=1')
+    a1, b1 = tar[1]
+    l_r = m1 * CICLO_NS                              # prudente: con i 5 cicli del generatore
+    l_w = (m2 - m1 - b1) * CICLO_NS
+    b_r = serve(banda(m, 'M3', 32, 'cresce'), 'M3 in_volo=32 indirizzo=cresce')
+    b_w = serve(min(x for x in (banda(m, 'M4', 1, 'cresce'), banda(m, 'M4', 1, 'fisso'), 1e9) if x is not None), 'M4')
+    if b_w >= 1e9:
+        serve(None, 'M4 in_volo=1')
+    print('Ingressi (MISURATO sulla corsa, p50): '
+          f'M1 {m1:.0f} cicli, M2 {m2:.0f} cicli, b(1) {b1} cicli (taratura, MISURATO sul modello); '
+          f'L_r {l_r:.0f} ns, L_w {l_w:.0f} ns, B_r {b_r:.2f} GB/s (M3, 32 in volo, indirizzi diversi), '
+          f'B_w {b_w:.2f} GB/s (M4, il più lento dei due indirizzi)')
+    print(f'Byte per ciclo (RIPORTATO, fase 2): scrittore più carico {W_MAX} B; lettore più carico fra {R_MIN:.0f} e '
+          f'{R_MAX} B. k {K[0]}-{K[1]} e altro socket {DELTA_S_NS[0]:.0f}-{DELTA_S_NS[1]:.0f} ns: STIMATO')
+    m2a = p50(m, 'M2_ALTRO', 'beat=1')
+    if m2a is not None:
+        print(f'Altro nodo NUMA (MISURATO): M2 col buffer sull\'altro nodo {m2a:.0f} cicli, {(m2a - m2) * CICLO_NS:.0f} ns '
+              f'in più: da confrontare con i {DELTA_S_NS[1]:.0f} ns usati come caso alto')
+    # modo PCIM diretto
+    scrivi = l_w + W_MAX / b_w
+    lo = (scrivi + 1 * l_r + l_r + R_MIN / b_r) * K[0] + DELTA_S_NS[0]
+    hi = (scrivi + 2 * l_r + l_r + R_MAX / b_r) * K[1] + DELTA_S_NS[1]
+    print(f'PCIM diretto: t_x(8) fra {lo / 1000:.2f} e {hi / 1000:.2f} µs (STIMATO dai numeri MISURATI) '
+          f'[scrittura {scrivi:.0f} ns, attesa {l_r:.0f}-{2 * l_r:.0f} ns, lettura {l_r + R_MIN / b_r:.0f}-'
+          f'{l_r + R_MAX / b_r:.0f} ns]')
+    risultati = [('PCIM diretto', lo, hi)]
+    # modo con l'host: le uscite in memoria host (M5 + W/B_w), poi l'host le porta alle schede (BAR4 o XDMA), poi M8
+    m5 = p50(m, 'M5', 'scheda_scrive_host_vede')
+    m8 = None
+    for pt, kv in m.get('M8', []):
+        if 'ns_per_barriera' in kv:
+            m8 = float(kv['ns_per_barriera'])
+    t4k = p50(m, 'M6', 'bar4_scrivi4K_rileggi')
+    if m5 is None or m8 is None:
+        print('con l\'host: manca M5 o M8, non calcolato')
+    else:
+        su = m5 + W_MAX / b_w
+        vie = []
+        if t4k:
+            vie.append(('BAR4', 4096 / t4k, 0.0))
+        d = m7_banda(m, 'h2c')
+        if d:
+            vie.append(('XDMA', d[0], d[1]))
+        if not vie:
+            print('con l\'host: manca M6 4K e M7, non calcolato')
+        for nome, b, lat in vie:
+            lo_h = su + lat + R_MIN / b + m8 + DELTA_S_NS[0]
+            hi_h = su + lat + R_MAX / b + m8 + DELTA_S_NS[1]
+            print(f'con l\'host ({nome}, {b:.2f} GB/s): t_x(8) fra {lo_h / 1000:.2f} e {hi_h / 1000:.2f} µs (STIMATO) '
+                  f'[M5 {m5:.0f} ns, M8 {m8:.0f} ns]')
+            risultati.append((f'con l\'host {nome}', lo_h, hi_h))
+    # soglia della fase 2, da fuori: margini con il t_x stimato al posto dei punti 2 e 10 µs
+    sys.path.insert(0, os.path.join(QUI, '..', '..', 'fase2', 'numeri'))
+    import soglia
+    voci, chip, ops = soglia.leggi(os.path.join(QUI, '..', '..', 'fase2', 'numeri', 'dati.txt'))
+    periodo = 1e6 / voci['obiettivo_hz']
+    print(f'Soglia (fase 2, numeri/soglia.py da fuori): ciclo RTL {periodo:.2f} µs; budget di scambio del piano v3 '
+          f'14,68 µs (RIPORTATO). Margine = clock x (ciclo - t_x) / VCPL; sopra 1 si arriva all\'obiettivo:')
+    for c in chip:
+        if c['nome'] not in ('64core-F8-k80', '64core-F8-k96'):
+            continue
+        for nome, lo_, hi_ in risultati:
+            casi = []
+            for f in (250, 375):
+                a, b = (f * (periodo - t / 1000) / c['vcpl'] for t in (lo_, hi_))
+                casi.append(f'{f} MHz {b:.2f}-{a:.2f}')
+            print(f'  {c["nome"]} (VCPL {c["vcpl"]}), {nome}: ' + ', '.join(casi))
+
+
+if __name__ == '__main__':
+    main()

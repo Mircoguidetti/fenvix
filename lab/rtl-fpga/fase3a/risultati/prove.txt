@@ -1,5 +1,5 @@
-# banco/prove.sh, 2026-12-21T13:11Z, Verilator 5.054, cl_tst.sv di AWS c0671419 non modificato
-PASSA: M1-M8 girano sulla finta senza errori (32 righe)
+# banco/prove.sh, 2026-12-21T13:33Z, Verilator 5.054, cl_tst.sv di AWS c0671419 non modificato
+PASSA: M1-M8 girano sulla finta senza errori (33 righe)
 PASSA: uscita di misura in al più 40 righe
 PASSA: taratura: a(n) e b(n) uguali per LR e LW = 1, 200, 1000 (1:5/3 2:6/4 4:8/6 8:12/10 16:20/18 32:36/34 64:68/66 )
 PASSA: guasto bit cambiato in lettura: "confronto dei dati fallito"
