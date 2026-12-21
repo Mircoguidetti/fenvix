@@ -36,6 +36,7 @@ for v in "$@"; do
   esac
   case $v in
     *-base) BANCO="$QUI/uvm-pico/tb_base.sv"; U="";;
+    *-traccia) BANCO="$QUI/uvm-pico/tb_traccia.sv"; U="";;
     *-uvm17) BANCO="$QUI/uvm-pico/pico_if.sv $QUI/uvm-pico/pico_pkg.sv $QUI/uvm-pico/tb.sv"; U="$UVM17";;
     *-uvm20) BANCO="$QUI/uvm-pico/pico_if.sv $QUI/uvm-pico/pico_pkg.sv $QUI/uvm-pico/tb.sv"
              U="+incdir+$UVM20 +define+UVM_NO_DPI $UVM20/uvm_pkg.sv";;

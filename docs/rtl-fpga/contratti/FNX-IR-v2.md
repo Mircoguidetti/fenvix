@@ -109,8 +109,10 @@ dai file veri, e deve essere una sola e in uno dei file dati. La fine della dich
 stringhe; con una direttiva o una macro (`` ` ``) in mezzo lo 0 non si scrive (giro 11). Dal giro 12 il nome e la
 fine della dichiarazione si cercano in una copia del testo in cui commenti, stringhe e identificatori con escape
 (`\nome`) sono sostituiti da spazi, con le stesse righe e colonne: la colonna di Verilator (che conta un commento
-`/* */` come una colonna sola) si usa solo se prima di lei la riga non ha commenti né backtick; altrimenti il nome
-deve comparire una volta sola sulla riga pulita, se no lo 0 non si scrive (resta la sonda). Se circt-verilog rifiuta
+`/* */` come una colonna sola) si usa solo se prima di lei la riga non ha commenti, stringhe, identificatori con
+escape né backtick, e se lì c'è il nome intero; altrimenti lo 0 non si scrive (resta la sonda; giro 13, decisione di
+Mirco del 21/12: al giro 12 il nome si cercava sulla riga pulita e con un nome con escape o dato da una macro lo 0
+finiva su un'altra variabile). Se circt-verilog rifiuta
 le copie, la conversione si rifà con i file veri senza 0 e quei registri tornano alla sonda (giro 12). Le posizioni del MLIR fatto
 dalle copie si riportano ai file veri (nome del file, e colonne spostate dallo 0 scritto sulla stessa riga), così
 D2/D6 e i nomi leggono il sorgente dell'utente (giro 11); D2/D6 corregge allo stesso modo la colonna di Verilator
@@ -135,11 +137,15 @@ giro 5); fermato dal giro 8 (prova a caso); la rilettura del giro 8 e il giro 9 
 (nomi uguali in altri moduli, tipi packed, variabili di stato, memorie, interface, funzioni con argomento `output`):
 dal giro 10 si dà 0 invece di cercare le forme. Limiti: dentro una memoria che circt-verilog tiene non si controlla
 che un elemento non sia sostituito con una costante (nelle prove non succede, non è dimostrato); commenti e
-stringhe si riconoscono a mano, non con il preprocessore (provati `//`, `/* */` e identificatori con escape). Fino
+stringhe si riconoscono a mano, non con il preprocessore (provati `//`, `/* */` e identificatori con escape, che servono a non prendere per commento un `//` dentro un
+nome con escape; con un nome con escape sulla riga prima della dichiarazione, o come nome dichiarato, lo 0 non si
+scrive). Fino
 al giro 10 un `;` dentro un commento metteva l'`initial` nel commento (risultato sbagliato) e le colonne spostate
 facevano leggere a D2/D6 la forma di un'altra variabile: corretti al giro 11. Fino al giro 11 un commento `/* */`
 prima del nome sulla stessa riga spostava la colonna di Verilator, e con il nome dentro il commento lo 0 finiva nel
 commento (risultato sbagliato); copie non valide per circt-verilog davano fermate sbagliate: corretti al giro 12.
+Al giro 12 la ricerca del nome sulla riga pulita metteva lo 0 su un'altra variabile quando la dichiarazione usa un
+identificatore con escape o una macro (risultato sbagliato): tolta al giro 13.
 
 ## 5. Banco e guscio a più clock (D9, D10; MISURATO in T10, `lab/rtl-fpga/n5-clock/guscio/`)
 

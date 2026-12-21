@@ -53,10 +53,12 @@ OK  registro con commento a blocco che contiene un punto e virgola accettato con
 OK  ifdef dentro la dichiarazione: niente 0, resta la sonda: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: t.t (e,2:13,2:14)): circt-verilog lo sostituisce con una
 OK  reset da filo negato dopo un registro azzerato sulla stessa riga: registro b: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --public-flat-rw)
 OK  discesa dopo un registro azzerato sulla stessa riga, accettata: accettato: domini ['clk', 'clk~'], areset 0, 2 tick attivi
-OK  commento a blocco prima del nome con il nome dentro accettato con 0: accettato: domini ['clk'], areset 0, 1 tick attivi
-OK  commento a blocco su due righe prima del nome accettato con 0: accettato: domini ['clk'], areset 0, 1 tick attivi
+OK  commento a blocco prima del nome con il nome dentro: niente 0, la sonda ferma: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: t.t (e,2:14,2:15)): circt-verilog lo sostituisce con una
+OK  commento a blocco su due righe prima del nome: niente 0, la sonda ferma: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: t.t (e,2:14,2:15)): circt-verilog lo sostituisce con una
 OK  commento a blocco prima del nome e il nome ripetuto sulla riga: niente 0, resta la sonda: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: t.t (e,2:14,2:15)): circt-verilog lo sostituisce con una
+OK  commento a blocco prima del nome e registro scritto solo con 0 accettato dalla sonda: accettato: domini ['clk'], areset 0, 1 tick attivi
+OK  identificatore con escape uguale a un nome in un attributo sulla stessa riga: niente 0, la sonda ferma: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: t.u (e,2:27,2:29)): circt-verilog lo sostituisce con una
 OK  variabile scritta con always_ff in una variante e always nell altra accettata: accettato: domini ['clk'], areset 0, 1 tick attivi
 OK  reset da filo negato dopo un commento a blocco sulla stessa riga: registro b: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --public-flat-rw)
 OK  clock scelto con un mux (FIRRTL): registro alla riga 11: clock scelto con un mux (seq.clock_mux): non supportato (D5)
-risultati: 61 su 61 come atteso
+risultati: 63 su 63 come atteso

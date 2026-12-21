@@ -7,3 +7,4 @@
 - `rifai-ae5fe100.txt`: `rifai.sh` del commit ae5fe100 lanciato da zero in `/home/claude/g0u0-rifatto`.
 - `rifai-6724e0e4.txt`: `rifai.sh` del commit 6724e0e4 (correzioni del giro 1) in `/home/claude/g0u0-giro2`; le sue
   misure sono `../misure.csv`, quelle delle tabelle di `RISULTATI.md`.
+- `rifai-7358a16a.txt`: `rifai.sh` del commit 7358a16a (correzioni del giro 2) in `/home/claude/g0u0-giro3`.
