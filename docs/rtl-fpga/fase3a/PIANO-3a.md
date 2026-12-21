@@ -393,3 +393,8 @@ Totale della revisione del codice: 5 giri (3-7) dopo i 2 del piano. Rilievi prov
 giro 7 0 ALTI, 2 BASSI. Esito dell'ultimo giro: pulito per tutti e due. Nota sulla skill: in questa sessione gli
 specialisti di gstack sono stati applicati uno dopo l'altro da una sola istanza (niente sotto-agenti) e la seconda
 opinione della skill (Codex) non è installata: la seconda opinione è il revisore esterno, un'istanza nuova a ogni giro.
+
+## 11. La corsa (21/12/2026)
+
+Fatta da Mirco alle 15:10 UTC, dopo il suo sì. Numeri e conto a 8 FPGA: `lab/rtl-fpga/fase3a/RISULTATI.md`; righe
+grezze: `lab/rtl-fpga/fase3a/risultati/corsa-21-12.txt`.

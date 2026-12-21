@@ -1,0 +1,52 @@
+# Corsa su f2.6xlarge del 21/12/2026 (macchina i-06dbd68e89482355c, us-east-1b, accesa 15:10:32 UTC, commit fb19a1f2).
+# Righe FNX di raccogli.sh, incollate da Mirco nel progetto alle 15:36 UTC (49 di 49, controllo "complete").
+# Controllo finale di raccogli.sh: macchine della prova non terminate 0, allarmi rimasti 0, dischi rimasti 0.
+FNX|INIZIO|2026-12-21T15:11:27Z|f2.6xlarge|commit=fb19a1f2a7d9
+FNX|M9|Thread(s) per core=2;Core(s) per socket=12;Socket(s)=1;NUMA node(s)=1;Model name=AMD EPYC 7R13 Processor;
+FNX|M9|node0|cpu=0-23
+FNX|file|4 file al commit, impronte giuste
+FNX|sdk|aws-fpga c0671419|0min|strumenti codice=0|Type FpgaImageSlot FpgaImageId StatusName StatusCode ErrorName ErrorCode ShVersion
+FNX|pagine_grandi|8
+FNX|immagine|agfi-09d63a981b83fa3ea|0000:34:00.0|numa=0|BusMaster-|0x10052623
+FNX|bus_master|setpci 4.w=6|ora BusMaster+
+FNX|INIZIO_MISURA|piattaforma=vera (SDK AWS, f2)|base=0x0|campioni=10000
+FNX|M8|thread=8|cpu=24|barriere=100000|ns_per_barriera=22801
+FNX|M6|bar4_scrivi64_rileggi|n=2000|min=1900|p50=1920|p99=3330|max=601663707|ns
+FNX|M6|bar4_scrivi4K_rileggi|n=200|min=3229|p50=3260|p99=7060|max=9869|ns
+FNX|M6|ocl_leggi|n=2000|min=960|p50=970|p99=1090|max=9180|ns
+FNX|FINE_MISURA|errori=0
+FNX|INIZIO_MISURA|piattaforma=vera (SDK AWS, f2)|base=0x0|campioni=10000
+FNX|M5|scheda_scrive_host_vede|n=2000|min=1410|p50=1610|p99=1900|max=6869|ns
+FNX|M1|beat=1|n=10000|min=284|p50=288|p99=291|max=312|cicli
+FNX|M1|beat=2|n=10000|min=290|p50=294|p99=297|max=332|cicli
+FNX|M1|beat=4|n=10000|min=300|p50=304|p99=307|max=337|cicli
+FNX|M1|beat=8|n=10000|min=311|p50=315|p99=318|max=349|cicli
+FNX|M1|beat=16|n=10000|min=330|p50=334|p99=338|max=374|cicli
+FNX|M1|beat=32|n=10000|min=341|p50=344|p99=368|max=384|cicli
+FNX|M1|beat=64|n=10000|min=413|p50=416|p99=420|max=447|cicli
+FNX|M2|beat=1|n=10000|min=339|p50=343|p99=404|max=430|cicli
+FNX|M2|beat=2|n=10000|min=344|p50=349|p99=415|max=436|cicli
+FNX|M2|beat=4|n=10000|min=355|p50=359|p99=416|max=444|cicli
+FNX|M2|beat=8|n=10000|min=363|p50=372|p99=442|max=459|cicli
+FNX|M2|beat=16|n=10000|min=399|p50=407|p99=459|max=496|cicli
+FNX|M2|beat=32|n=10000|min=470|p50=477|p99=550|max=566|cicli
+FNX|M2|beat=64|n=10000|min=610|p50=614|p99=690|max=704|cicli
+FNX|M3|in_volo=1|indirizzo=fisso|raffiche=512|byte=4096|cicli=213257|GB/s=2.46|ns_host=857582|contatore_shell=32768
+FNX|M3|in_volo=4|indirizzo=fisso|raffiche=512|byte=4096|cicli=54409|GB/s=9.64|ns_host=222761|contatore_shell=32768
+FNX|M3|in_volo=16|indirizzo=fisso|raffiche=512|byte=4096|cicli=41641|GB/s=12.59|ns_host=171830|contatore_shell=32768
+FNX|M3|in_volo=32|indirizzo=fisso|raffiche=512|byte=4096|cicli=41675|GB/s=12.58|ns_host=173501|contatore_shell=32768
+FNX|M3|in_volo=1|indirizzo=cresce|raffiche=512|byte=4096|cicli=212943|GB/s=2.46|ns_host=858162|contatore_shell=32768
+FNX|M3|in_volo=4|indirizzo=cresce|raffiche=512|byte=4096|cicli=53838|GB/s=9.74|ns_host=220971|contatore_shell=32768
+FNX|M3|in_volo=16|indirizzo=cresce|raffiche=512|byte=4096|cicli=41624|GB/s=12.60|ns_host=172340|contatore_shell=32768
+FNX|M3|in_volo=32|indirizzo=cresce|raffiche=512|byte=4096|cicli=41625|GB/s=12.60|ns_host=199061|contatore_shell=32768
+FNX|M4|in_volo=1|indirizzo=fisso|raffiche=512|byte=4096|cicli=36644|GB/s=14.31|ns_host=154250|contatore_shell=32768
+FNX|M4|in_volo=1|indirizzo=cresce|raffiche=512|byte=4096|cicli=36643|GB/s=14.31|ns_host=154810|contatore_shell=32768
+FNX|FINE_MISURA|errori=0
+FNX|M9|nodi=1|altro socket STIMATO
+FNX|immagine|agfi-09d63a981b83fa3ea|0000:34:00.0|numa=0|BusMaster+|0x10052623
+FNX|xdma|codice=0|1_moduli|2_file|1min
+FNX|INIZIO_MISURA|piattaforma=vera (SDK AWS, f2)|base=0x0|campioni=10000
+FNX|M7|h2c|64B_p50_ns=26360|4096B_p50_ns=26900|65536B_p50_ns=32880|1048576B_p50_ns=140700
+FNX|M7|c2h|64B_p50_ns=26090|4096B_p50_ns=26170|65536B_p50_ns=36060|1048576B_p50_ns=150640
+FNX|FINE_MISURA|errori=0
+FNX|FINE|1min|pcim=si|righe=49|errori=0
