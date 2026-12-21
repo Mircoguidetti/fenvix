@@ -10,7 +10,9 @@ le forme del giro 9: variabile scritta da una funzione void con argomento output
 memorie con elementi costanti e con dati, che tengono se stesse, scritte tutte insieme, di un elemento, in un
 sotto-modulo con parametro (costante per un valore del parametro), e blocchi `always_ff`; dal giro 11 commenti
 con `;` dentro le dichiarazioni dei registri e più dichiarazioni sulla stessa riga (forme del giro 10); dal giro 12
-un commento `/* */` prima della dichiarazione con dentro la dichiarazione o il nome (forme del giro 11).
+un commento `/* */` prima della dichiarazione con dentro la dichiarazione o il nome (forme del giro 11); dal giro
+13 identificatori con escape uguali al nome in un attributo (con `always_ff`) e dichiarazioni date da una macro
+(forme del giro 12).
 Per ogni modulo: convertitore v2 (converti2 + abbassa, che usa i controlli della v0); se accetta, confronto ciclo per
 ciclo contro Verilator (copia 0, confronto stretto di tutti i registri e memorie, prova2.corsa) nei modi "v2"
 (Interprete2) e "v0" (interprete della fase 1 sul .fnx abbassato). Verilator è usato così com'è.
@@ -72,6 +74,7 @@ def genera(r):
         ing.add("senza_iniziale")
     senza_iniziale = {n for n, _w, _v in regs if "senza_iniziale" in ing and r.random() < 0.5}
     dich = [f"reg [{w - 1}:0] {n}" if n in senza_iniziale else f"reg [{w - 1}:0] {n} = {w}'d{v}" for n, w, v in regs]
+    macro = []                     # `define messi prima dei moduli (giro 13)
     if "righe_strette" in ing:
         # giro 11 (revisori del giro 10): commenti con `;` dentro le dichiarazioni, due registri nella stessa
         # dichiarazione su due righe con un commento in mezzo, più dichiarazioni sulla stessa riga (il convertitore
@@ -98,6 +101,22 @@ def genera(r):
             else:
                 prima.append(f"/* versione vecchia:\n            {d.split()[2]}; */ {d}")
         dich = prima
+        # giro 13 (revisori del giro 12): il nome dichiarato non scritto alla lettera sulla riga: identificatore con
+        # escape (`\r1 ` è lo stesso nome di `r1`) con il nome semplice in un attributo, o dichiarazione data da una
+        # macro; il convertitore non deve scrivere lo 0 su un'altra occorrenza del nome
+        nuove = []
+        for d in dich:
+            m = re.fullmatch(r"reg \[(\d+):0\] (r\d+)((?: /[*][^*]*[*]/)?;)", d)
+            k = r.random()
+            if m and m.group(2) in senza_iniziale and k < 0.25:
+                nuove.append(f"(* {m.group(2)} *) reg [{m.group(1)}:0] \\{m.group(2)} {m.group(3)}")
+                ing.add("always_ff")       # con `always_ff` lo 0 va nella dichiarazione (modo del rilievo del giro 12)
+            elif m and m.group(2) in senza_iniziale and k < 0.45:
+                macro.append(f"`define DICH_{m.group(2)} reg [{m.group(1)}:0] {m.group(2)};\n")
+                nuove.append(f"`DICH_{m.group(2)}")
+            else:
+                nuove.append(d)
+        dich = nuove
         r.shuffle(dich)
         if r.random() < 0.6:
             riga = []
@@ -234,6 +253,7 @@ def genera(r):
         nb += 1
     # rilettura del giro 8: registri senza valore iniziale in forme che il primo controllo non vedeva
     uscite_extra, sotto_testo, prima_del_modulo = [], "", []
+    prima_del_modulo += macro
 
     def blocco(corpo, reset_val=None, ff=True):
         clk = r.choice(["clka", "clkb"])

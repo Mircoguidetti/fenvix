@@ -4,7 +4,8 @@
 # Varianti: {rtl,gus,rotto,sottile}-{base,uvm17,uvm20}
 #   rtl = picorv32.v in Verilator; gus = guscio a mano + modello C++ del motore; rotto = guscio con le uscite in
 #   ritardo di un ciclo; sottile = guscio con mem_valid sbagliato nei cicli in cui il banco risponde (il firmware
-#   finisce uguale, cambia solo l'impronta). rotto e sottile devono fallire (prove_rotte.sh). base = banco senza UVM; uvm17 = UVM 2017-1.0 (copia nel sorgente di
+#   finisce uguale, cambia solo l'impronta); istr = guscio con mem_instr sbagliato nei cicli senza richiesta (lo vede
+#   solo traccia.sh). rotto e sottile devono fallire (prove_rotte.sh). base = banco senza UVM; uvm17 = UVM 2017-1.0 (copia nel sorgente di
 #   Verilator 5.054, test_regress/t/uvm, senza DPI); uvm20 = UVM 2020.3.1 di Accellera (UVM_NO_DPI, come Antmicro).
 set -euo pipefail
 QUI=$(cd "$(dirname "$0")" && pwd)
@@ -25,7 +26,7 @@ GUS_C="$QUI/guscio/guscio_pico.cpp -CFLAGS -I$LAV -LDFLAGS -L$LAV -LDFLAGS -lmot
 for v in "$@"; do
   d=$LAV/obj-$v
   case $v in
-    rtl-*|gus-*|rotto-*|sottile-*) ;;
+    rtl-*|gus-*|rotto-*|sottile-*|istr-*) ;;
     *) echo "variante sconosciuta $v"; exit 2;;
   esac
   case $v in
@@ -33,9 +34,11 @@ for v in "$@"; do
     gus-*) CHIP="$QUI/guscio/guscio_pico.sv"; C="$GUS_C";;
     rotto-*) CHIP="$QUI/guscio/guscio_pico.sv"; C="$GUS_C -CFLAGS -DGUSCIO_ROTTO";;
     sottile-*) CHIP="$QUI/guscio/guscio_pico.sv"; C="$GUS_C -CFLAGS -DGUSCIO_SOTTILE";;
+    istr-*) CHIP="$QUI/guscio/guscio_pico.sv"; C="$GUS_C -CFLAGS -DGUSCIO_ISTR";;
   esac
   case $v in
     *-base) BANCO="$QUI/uvm-pico/tb_base.sv"; U="";;
+    *-traccia) BANCO="$QUI/uvm-pico/tb_traccia.sv"; U="";;
     *-uvm17) BANCO="$QUI/uvm-pico/pico_if.sv $QUI/uvm-pico/pico_pkg.sv $QUI/uvm-pico/tb.sv"; U="$UVM17";;
     *-uvm20) BANCO="$QUI/uvm-pico/pico_if.sv $QUI/uvm-pico/pico_pkg.sv $QUI/uvm-pico/tb.sv"
              U="+incdir+$UVM20 +define+UVM_NO_DPI $UVM20/uvm_pkg.sv";;

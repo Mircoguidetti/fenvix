@@ -16,7 +16,7 @@ Revisioni: `docs/rtl-fpga/g0-u0/gstack/` (giri e rilievi in fondo a questo file)
   banchi stessi (errore se diversa) e `analisi.py`/`analisi.awk` su ogni corsa: 35 corse su 35 uguali
   (`risultati/misure.csv`).
 - **Verificato (MISURATO):** il costo del banco UVM per ciclo su questa macchina: **9,0-10,4 µs** con UVM 2017 e
-  **11,3-12,6 µs** con UVM 2020 (due modi, 5 ripetizioni; tre corse complete in tre cartelle diverse danno 8,99-12,63 µs di media).
+  **11,3-12,6 µs** con UVM 2020 (due modi, 5 ripetizioni; cinque corse complete in cinque cartelle danno 8,78-12,91 µs di media).
 - **Verificato (MISURATO):** sei gusci rotti apposta vengono presi tutti, anche quello con un solo bit sbagliato in
   alcuni cicli e il firmware che finisce uguale (`risultati/prove_rotte.txt`); se uno passasse, `rifai.sh` si ferma.
 - **Verificato (MISURATO), U0:** l'esempio Antmicro gira con UVM 2017 e 2020; con un registro (`reg_dut.v`) fra driver
@@ -31,13 +31,16 @@ Revisioni: `docs/rtl-fpga/g0-u0/gstack/` (giri e rilievi in fondo a questo file)
 ## Risposta in breve
 
 **Sì, la strada regge con UVM.** Un banco UVM vero nella forma (agente, transazioni, scoreboard) gira in Verilator con
-il chip dietro il guscio e dà esattamente lo stesso comportamento del chip in Verilator, bit per bit e ciclo per ciclo.
+il chip dietro il guscio e dà esattamente lo stesso comportamento del chip in Verilator, bit per bit e ciclo per ciclo,
+sulle 6 uscite che il banco legge (le altre uscite il guscio a mano non le riproduce: vedi "Come è fatto").
 
 **Il costo misurato del banco è basso, ma è il costo di un banco piccolo.** Questo banco tocca il chip a ogni ciclo
-(il caso peggiore del piano) e costa 9-12,6 µs per ciclo. Messo nella formula di `velocita.py` per lr10 vale il
+(il caso peggiore del piano) e costa 9-12,6 µs per ciclo nella corsa delle tabelle (8,8-12,9 µs in cinque corse). Messo nella formula di `velocita.py` per lr10 vale il
 **7,7-10,4%** del tempo di Verilator e dà **2,0-2,6×** contro il miglior Verilator multithread (STIMATO col costo del
-banco MISURATO). La stima di prima (1,4-2,1×) supponeva il 20-50%, cioè un banco di un SoC: **non è lo stesso banco**,
-quindi questa misura non dice che la stima di prima era sbagliata. Dice che il 20% corrisponde a un banco 2,1-3 volte
+banco MISURATO; i conti di questo file escono da `analisi.py` e, rifatti con le mediane, da `analisi.awk`). La
+stima di prima (1,4-2,1×) supponeva un banco che costa il 20% o il 50% del tempo di Verilator (il 20% da un esempio
+DVCon, il 50% senza fonte: `testbench-clienti/STIMA.md` §2): **non è lo stesso banco** di questa misura, quindi
+questa misura non dice che la stima di prima era sbagliata. Dice che il 20% corrisponde a un banco 2,1-3 volte
 più costoso di questo e il 50% a uno 8,6-12 volte più costoso.
 
 **Come si chiude il dubbio:** misura a 0 €, 1-2 h (STIMATO): lo stesso banco con 1, 2, 4 e 8 agenti uguali, per vedere
@@ -69,7 +72,8 @@ modello (`fnxm_carica`, `fnxm_scrivi_v`, `fnxm_scrivi_c`, `fnxm_vcycle`, `fnxm_l
   Scorciatoia di G0, scritta nel file: il guscio riproduce solo le 6 uscite che il banco legge (`mem_valid`,
   `mem_instr`, `mem_addr`, `mem_wdata`, `mem_wstrb`, `trap`), che in PicoRV32 sono registri; tutte le altre uscite
   restano a 0, anche quelle che nel chip sono registri (`pcpi_*`, `eoi`, `trace_*`). Le uscite combinatorie in generale
-  sono G3.
+  sono G3. Gli ingressi `pcpi_*` e `irq` il guscio li passa al motore, ma i banchi li tengono a 0 (come la fase 1):
+  la loro strada nel guscio è provata solo con il valore 0.
 - `uvm-pico/`: il banco UVM (`pico_pkg.sv`, `pico_if.sv`, `tb.sv`), con lo stesso comportamento di
   `fase1/banco/banco_pico.py`, e un banco semplice senza UVM (`tb_base.sv`) con la stessa memoria e la stessa impronta.
   L'impronta (FNV-1a a 64 bit) mescola a ogni ciclo dopo il reset `trap` e `mem_valid`, e a ogni accesso nuovo
@@ -104,7 +108,8 @@ ciascuna), un thread:
 Lo scarto fra la corsa più lenta e la più veloce della stessa variante va dall'1,2% al 5,7% (il più alto è
 `rtl-base`, che dura 0,4 s).
 
-Conti (Python con le medie; awk con le mediane: la differenza più grande fra i due è 0,17 µs, UVM 2020 modo 2):
+Conti (Python con le medie, `risultati/analisi.txt`; awk con le mediane, `risultati/analisi_awk.txt`: i due danno
+gli stessi numeri a meno di qualche decimo di µs):
 
 | Cosa | Come | UVM 2017 | UVM 2020 |
 |---|---|---|---|
@@ -113,12 +118,16 @@ Conti (Python con le medie; awk con le mediane: la differenza più grande fra i 
 | costo del guscio in Verilator (tetto alto) | `gus-base` − `solo` | 0,84 µs | 0,84 µs |
 
 I due modi sono due misure diverse (chip diverso, corse diverse) della stessa cosa: quanto costa UVM in più rispetto
-al banco semplice. Il modo 2 dà 1,3-1,4 µs in più: il banco UVM costa un po' di più quando il chip è dietro il guscio
-(non ho cercato il motivo). Il costo del banco semplice (meno di 0,62 µs, perché `rtl-base` comprende anche il chip) non
+al banco semplice. Il modo 2 dà 1,3-1,4 µs in più (`analisi.py`, "modo 2 meno modo 1"): il banco UVM costa un po' di più quando il chip è dietro il guscio
+(non ho cercato il motivo). Se si conta il modo 1 sul lato di Verilator e il modo 2 sul lato nostro (il caso meno
+favorevole), la forchetta di velocità qui sotto diventa 2,01-2,52 invece di 2,03-2,60. Il costo del banco semplice (meno di 0,62 µs, perché `rtl-base` comprende anche il chip) non
 è dentro B: contandolo, la velocità a RT 0 scende da 2,60 a 2,58 (UVM 2017) e da 2,52 a 2,50 (UVM 2020).
 
-Tre corse complete, in tre cartelle, con lo stesso codice di misura (`risultati/storico/`): B = 8,99-12,40 µs (prima
-corsa), 9,07-12,63 µs (`rifai.sh` del commit `ae5fe100`), 9,02-12,58 µs (oggi).
+Cinque corse complete, in cinque cartelle, con lo stesso codice di misura: B = 8,99-12,40 µs (prima corsa),
+9,07-12,63 µs (`rifai.sh` del commit `ae5fe100`), 9,02-12,58 µs (le tabelle di questo file, codice `6724e0e4`), 8,78-12,91
+µs (`rifai.sh` con le correzioni del giro 2: velocità 2,03-2,61×, 2,00-2,53× con i modi mischiati), 9,18-12,61 µs
+(`rifai.sh` con le correzioni del giro 3, `risultati/rifai.txt`: velocità 2,02-2,59×, 2,01-2,52× con i modi mischiati).
+Le prime quattro sono in `risultati/storico/`.
 
 Cosa vuol dire la riga `solo` (36,7 µs per ciclo): è il **modello software** del motore, che simula il motore ciclo
 per ciclo sulla CPU; è circa 59 volte più lento di Verilator su PicoRV32 ed è atteso, perché il prodotto è il motore su
@@ -146,7 +155,7 @@ perde il 13-32%.
 
 **Come si arriva più vicino al 3× con UVM** (già nel piano, non nuovo): il giro "corri da solo per N cicli o finché un
 segnale cambia" (fase 3 e 4, C6). Questo banco guarda il chip a ogni ciclo, ma fa un accesso alla memoria ogni 4 cicli
-(153.693 accessi in 621.533 cicli, MISURATO): un banco che aspetta fra due accessi lascia correre il motore.
+(153.693 accessi in 621.533 cicli, MISURATO, `risultati/riassunti.txt`): un banco che aspetta fra due accessi lascia correre il motore.
 
 ### Prove che il confronto prende un errore (MISURATO, `risultati/prove_rotte.txt`)
 
@@ -158,6 +167,13 @@ segnale cambia" (fase 3 e 4, C6). Questo banco guarda il chip a ogni ciclo, ma f
 | `sottile` | UVM 2017 e UVM 2020 | 1 `UVM_ERROR` ciascuno: solo l'impronta è diversa |
 
 Il guscio `sottile` mostra perché serve l'impronta: con il solo controllo di testo, fine e cicli passerebbe.
+
+**Traccia completa (MISURATO, `risultati/traccia.txt`, `traccia.sh`, `uvm-pico/tb_traccia.sv`):** l'impronta di sopra
+copre i bit che il banco legge. Un banco a parte mescola TUTTI i bit delle 6 uscite riprodotte a ogni ciclo, reset
+compreso: chip in Verilator e chip dietro il guscio danno `05a0b1b32028b015` tutti e due, e il guscio `sottile` si
+ferma. Il guscio `istr` (`mem_instr` sbagliato nei cicli senza richiesta, un bit che il banco non legge: idea della
+revisione gstack del giro 4) passa il controllo del banco ma cambia `tutto`, e `traccia.sh` si ferma: la traccia prende
+anche quello che l'impronta del banco non vede. `rifai.sh` lo controlla.
 
 ## U0: esempio Antmicro (MISURATO, `risultati/u0.txt`)
 
@@ -181,8 +197,11 @@ Due cose trovate nell'esempio, non nostre:
 - **Lo scoreboard dell'esempio non conta le transazioni:** confronta `size()`, che in UVM è la capienza della coda (0
   per una coda senza limite, `uvm-core/src/tlm1/uvm_tlm_fifos.svh` r. 93-95), non `used()` (r. 102-104). Per questo
   il guscio rotto non dà un `UVM_ERROR` ma un puntatore nullo: la prova fallisce lo stesso (uscita 1), ma in modo brutto.
-  Lo scoreboard confronta solo le lunghezze degli impulsi: un errore di tempi non lo vedrebbe. La prova seria del
-  guscio è quella di G0 (impronta di ogni bit letto, a ogni ciclo).
+  Lo scoreboard confronta solo le lunghezze degli impulsi: un errore di tempi non lo vedrebbe, e una transazione persa
+  da tutti e due i monitor nemmeno (è quello che succede con UVM 2017). Per questo `rifai.sh` confronta anche le liste
+  dei confronti, una per una, fra esempio originale, registro in Verilator e registro dietro il guscio
+  (`risultati/u0_liste.txt`: 9 con UVM 2017, 10 con UVM 2020, uguali nelle tre varianti). La prova seria del guscio
+  resta quella di G0 (impronta di ogni bit letto, a ogni ciclo).
 
 ## P0, P1 e U5c parte 1 (accanto a G0, come dice l'ordine del piano)
 
@@ -198,15 +217,16 @@ Due cose trovate nell'esempio, non nostre:
 ## Stima contro tempo vero (regola "molto prima = codice da rivedere")
 
 Stima: 11-15 h di lavoro (STIMATO, primo messaggio del thread). Tempo vero dal sì di Mirco (11:55 UTC) al codice e
-alle prime misure finite (12:48 UTC): circa 53 minuti (MISURATO dagli orari dei comandi). È **molto prima** della
-stima, come per la fase 1 (`REGISTRO-GSTACK.md` r. 21). Per regola il codice si è rivisto da capo con la domanda "cosa
+alle prime misure finite (12:48:13 UTC, `date -u` di quel comando): circa 53 minuti (MISURATO dagli orari del
+thread e dei comandi; l'orario d'inizio non è in un file del repo). È **molto prima** della
+stima, come per la fase 1 (`REGISTRO-GSTACK.md`, voce 21, r. 34). Per regola il codice si è rivisto da capo con la domanda "cosa
 manca?": la revisione gstack del giro 1 ha trovato proprio un pezzo mancante (nessun programma controllava l'impronta,
 ALTO), aggiunto nel giro 2 insieme alla prova `sottile`.
 
 ## Cosa cambia nel piano (proposta, non applicata: `PIANO-v4.md` non è un file di questo lavoro)
 
 - r. 391 e la tabella di `testbench-clienti/STIMA.md` §2: accanto a "1,4-2,1× (UVM)" va la misura "con un banco UVM
-  a un agente che tocca il chip a ogni ciclo, costo del banco MISURATO 9-12,6 µs per ciclo, 2,0-2,6× STIMATO (G0); il
+  a un agente che tocca il chip a ogni ciclo, costo del banco MISURATO 8,8-12,9 µs per ciclo (cinque corse), 2,0-2,6× STIMATO (G0); il
   banco di un SoC non è ancora misurato".
 - G0 e U0 della fase 5: fatte, con questi file; il banco di G0 è un banco UVM nostro per PicoRV32, non quello di
   Antmicro (motivo sopra). G1-G4 restano: G0 è a mano e vale per uscite che sono registri.
@@ -216,6 +236,8 @@ ALTO), aggiunto nel giro 2 insieme alla prova `sottile`.
 | Giro | Bersaglio | gstack `review` completa (`--all-specialists`) | Revisore esterno |
 |---|---|---|---|
 | 1 | commit `ae5fe100` | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 3 BASSO (`gstack/01-review-giro1.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 4 BASSO (`gstack/02-revisore-esterno-giro1.md`) |
+| 2 | commit `6724e0e4` (correzioni del giro 1) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 4 BASSO (`gstack/03-review-giro2.md`) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 5 BASSO (`gstack/04-revisore-esterno-giro2.md`) |
+| 3 | commit `7358a16a` (correzioni del giro 2) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO (`gstack/05-review-giro3.md`) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 3 BASSO (`gstack/06-revisore-esterno-giro3.md`) |
 
 Correzioni del giro 1 (tutte fatte in questo commit):
 - ALTO (gstack 1) e MEDIO (esterno M1): l'impronta non era controllata da nessun programma e le prove rotte non
@@ -230,3 +252,44 @@ Correzioni del giro 1 (tutte fatte in questo commit):
   `guscio_pico.sv`); controllo negativo di P1 non nel repo (ora `guscio/p1_negativo.cpp`, in `rifai.sh`); banco
   semplice non dentro B (effetto scritto: −0,02); prova rotta con UVM 2020 mancante (aggiunta); differenza dal piano sul
   banco di G0 non scritta (scritta).
+
+Correzioni del giro 2 (solo bassi; tutti e due i revisori hanno anche rifatto le prove con gusci sbagliati in un solo
+bit e in un solo ciclo, presi, e una traccia completa delle 6 uscite a ogni ciclo, uguale fra chip e guscio):
+- `prove_rotte.sh` contava come "presa" anche una corsa mai partita (binario mancante, uscita 127). Ora una prova rotta
+  vale solo se il banco ha dato il suo errore; altrimenti è "NON VALIDA" e lo script esce con 1 (provato con una
+  variante che non esiste: uscita 1).
+- `analisi.awk` non si fermava se mancava una variante. Ora sì (provato togliendo `gus-base`: uscita 1).
+- U0: "uguali uno per uno" non lo controllava nessun programma. Ora `rifai.sh` confronta le liste
+  (`risultati/u0_liste.txt`).
+- Conti della relazione che non uscivano da un programma (scarti, 59 volte, forchette, 2,1-3 e 8,6-12 volte, 30% in
+  più, banco semplice dentro B, modi mischiati): ora li stampa `analisi.py` ("altri conti della relazione").
+- Frasi: "bit per bit" limitato alle 6 uscite lette dal banco; `pcpi_*` e `irq` provati solo a 0; modi mischiati
+  (2,01-2,52); citazione di `REGISTRO-GSTACK.md` corretta (voce 21 alla r. 34).
+- Non corretto, con il motivo: il conteggio "uguali" di `esegui_u0.sh` conta anche confronti dopo un errore; l'esito
+  resta giusto perché si controlla `UVM_ERROR 0` e ora anche le liste.
+
+Correzioni del giro 3:
+- MEDIO (tutti e due): in `rifai.sh` `cmp orig rtl && cmp rtl gus` non fermava lo script se falliva il primo `cmp`
+  (con `set -e` bash non si ferma su un comando prima di `&&`). Ora due righe separate.
+- MEDIO (esterno): la forchetta "9-12,6 µs" veniva da una sola corsa e "8,78-13,10" mescolava una media e una mediana.
+  Ora: 9-12,6 µs per la corsa delle tabelle, 8,8-12,9 µs (medie) per le cinque corse.
+- BASSO: i conti nuovi erano solo in Python. Ora `analisi.awk` li rifà con le mediane (forchette, modi mischiati,
+  volte, 30% in più, banco semplice dentro B, modo 2 meno modo 1, 59 volte); i numeri a mano (0,17 µs, 1,3-1,4 µs)
+  ora escono dai programmi o sono tolti; `risultati/riassunti.txt` ha i riassunti delle corse buone (accessi), e
+  `rifai.sh` li stampa.
+- Prima corsa di `rifai.sh` con queste correzioni fermata dal disco pieno (ogni cartella occupa 8-11 GB): tolte le
+  mie cartelle vecchie e rifatta da zero, uscita 0 (`risultati/rifai.txt`). Lo spazio ora è scritto in `rifai.sh`.
+- BASSO: "bit per bit sulle 6 uscite" non lo controllava nessun programma. Ora `traccia.sh` (sopra).
+- BASSO: "20-50%, cioè un banco di un SoC": i file del repo non dicono SoC. Corretto con le fonti vere.
+
+Correzioni del giro 4 (giro 4: gstack PULITO, 1 MEDIO e 1 BASSO, `gstack/07-review-giro4.md`; esterno PULITO, 1 MEDIO,
+`gstack/08-revisore-esterno-giro4.md`):
+- MEDIO (tutti e due): la forchetta della quinta corsa (9,00-12,45 µs, 2,03-2,60×) veniva dalla corsa fermata dal disco
+  pieno, non da `risultati/rifai.txt`. Corretta con i numeri del file: 9,18-12,61 µs, 2,02-2,59×, 2,01-2,52×. Corretto
+  anche "quattro corse" in "cinque".
+- BASSO (gstack): la prova negativa della traccia si fermava sull'impronta del banco, quindi nessun file mostrava che
+  la traccia vede di più. Aggiunto il guscio `istr` a `traccia.sh` (`risultati/traccia.txt`).
+- `risultati/traccia.txt` viene da `traccia.sh` lanciato nella cartella della quinta corsa dopo aver costruito
+  `istr-traccia` (le altre varianti sono quelle della quinta corsa); `rifai.sh` intero con `istr-traccia` non è stato
+  rilanciato (30 minuti e 8-11 GB per una variante di 4 secondi), quindi `risultati/rifai.txt` non ha ancora la riga
+  `istr-traccia`.

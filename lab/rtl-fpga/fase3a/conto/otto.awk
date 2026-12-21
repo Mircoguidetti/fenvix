@@ -1,7 +1,7 @@
 # Secondo modo di otto.py (scritto da capo, stessi ingressi): t_x con 8 FPGA dal viaggio misurato su 1 FPGA.
 # Uso: awk -f conto/otto.awk risultati/taratura.txt righe.txt
 # Conto in ns. Byte per ciclo dalla fase 2 (RIPORTATO): scrittore 7 x 5120 B; lettore fra 34865 x 2 / 8 B e 7 x 5120 B.
-# k 1,0-1,5 e altro socket 0-404 ns (2 x 202 ns, Milan): STIMATO. Stampa solo le righe dei due t_x per il confronto.
+# k 1,0-1,5 e altro socket 0-404 ns (2 x 202 ns, Milan): STIMATO. Stampa le righe dei t_x e, con -v dati=, i margini, per il confronto.
 # Si usano solo le chiamate di misura finite con errori=0: le righe di una chiamata si tengono da parte e si passano
 # al conto solo alla sua FNX|FINE_MISURA|errori=0 (se due chiamate buone danno la stessa misura, vale l'ultima).
 FNR == NR && NF == 3 && $1 == "1" { b1 = $3; next }
@@ -16,8 +16,8 @@ FNR == NR { next }
 function conta(riga,    n, c, j, kv, v) {
   n = split(riga, c, "|")
   for (j = 3; j <= n; j++) { split(c[j], kv, "="); v[kv[1]] = kv[2] }
-  if (c[2] == "M1" && c[3] == "beat=1") m1 = v["p50"]
-  if (c[2] == "M2" && c[3] == "beat=1") m2 = v["p50"]
+  if (c[2] == "M1" && c[3] == "beat=1") { m1 = v["p50"]; q1 = v["p99"] }
+  if (c[2] == "M2" && c[3] == "beat=1") { m2 = v["p50"]; q2 = v["p99"] }
   if (c[2] == "M3" && v["in_volo"] == "32" && v["indirizzo"] == "cresce") br = v["GB/s"]
   # M4: il più lento dei due indirizzi dentro l'ultima chiamata buona che ha M4 (come otto.py)
   if (c[2] == "M4" && v["in_volo"] == "1") { if (nuovo4 || v["GB/s"] + 0 < bw + 0) bw = v["GB/s"]; nuovo4 = 0 }
@@ -33,10 +33,53 @@ END {
   basso = (lw + W / bw) + lr + (lr + RLO / br)
   alto = 1.5 * ((lw + W / bw) + 2 * lr + (lr + RHI / br)) + 404
   printf "PCIM diretto: t_x(8) fra %.2f e %.2f µs\n", basso / 1000, alto / 1000
+  if (q1 != "" && q2 != "") { qr = 4 * q1; qw = 4 * (q2 - q1 - b1); if (qw < 0) qw = 0
+    printf "PCIM diretto con i p99 di M1 e M2: caso pesante %.2f µs\n", (1.5 * ((qw + W / bw) + 2 * qr + (qr + RHI / br)) + 404) / 1000 }
+  nm = 1; nome[1] = "PCIM diretto"; tlo[1] = basso; thi[1] = alto
   if (m5 != "" && m8 != "") {
-    if (t4k != "") { b = 4096 / t4k
-      printf "con l'host (BAR4, %.2f GB/s): t_x(8) fra %.2f e %.2f µs\n", b, (m5 + W / bw + RLO / b + m8) / 1000, (m5 + W / bw + RHI / b + m8 + 404) / 1000 }
-    if (x64k != "") { b = 65536 / x64k
-      printf "con l'host (XDMA, %.2f GB/s): t_x(8) fra %.2f e %.2f µs\n", b, (m5 + W / bw + x64 + RLO / b + m8) / 1000, (m5 + W / bw + x64 + RHI / b + m8 + 404) / 1000 }
+    su = m5 + W / bw
+    for (giro = 1; giro <= 3; giro++) {   # barriera attiva 1 e 2 µs: STIMATO, non misurata sulla F2 (come otto.py)
+      barr = (giro == 1) ? m8 : 1000 * (giro - 1); nota = (giro == 1) ? "" : sprintf(", barriera attiva %d µs", giro - 1)
+      if (t4k != "") { b = 4096 / t4k; lo = su + RLO / b + barr; hi = su + RHI / b + barr + 404
+        printf "con l'host (BAR4, %.2f GB/s%s): t_x(8) fra %.2f e %.2f µs\n", b, nota, lo / 1000, hi / 1000
+        nm++; nome[nm] = "con l'host BAR4" nota; tlo[nm] = lo; thi[nm] = hi }
+      if (x64k != "") { b = 65536 / x64k; lo = su + x64 + RLO / b + barr; hi = su + x64 + RHI / b + barr + 404
+        printf "con l'host (XDMA, %.2f GB/s%s): t_x(8) fra %.2f e %.2f µs\n", b, nota, lo / 1000, hi / 1000
+        nm++; nome[nm] = "con l'host XDMA" nota; tlo[nm] = lo; thi[nm] = hi }
+    }
+  }
+  # Margini (solo con -v dati=.../fase2/numeri/dati.txt): clock x (ciclo - t_x) / VCPL, letti da capo dal file della
+  # fase 2 (obiettivo_hz RIPORTATO, VCPL MISURATO); clock 250 e 375 MHz: le due ipotesi della fase 2.
+  if (dati != "") {
+    while ((getline r < dati) > 0) {
+      nc = split(r, d, /[ \t]+/)
+      if (d[1] == "obiettivo_hz") per = 1e6 / d[2]
+      if (d[1] == "lr10_x86") lx = d[2]
+      if (d[1] == "chip" && (d[2] == "64core-F8-k80" || d[2] == "64core-F8-k96")) { nch++; cn[nch] = d[2]; cv[nch] = d[4]; cx = d[5] }
+    }
+    close(dati)
+    if (per == "" || nch != 2 || lx == "") { print "MANCA: obiettivo, lr10_x86 o VCPL in " dati; exit 2 }
+    for (q = 1; q <= nch; q++) for (j = 1; j <= nm; j++) {
+      riga = sprintf("  %s (VCPL %s), %s:", cn[q], cv[q], nome[j])
+      for (f = 250; f <= 375; f += 125)
+        riga = riga sprintf("%s %d MHz %.2f-%.2f", (f == 250 ? "" : ","), f, f * (per - thi[j] / 1000) / cv[q], f * (per - tlo[j] / 1000) / cv[q])
+      print riga
+    }
+    # lr10 (R5): byte del 64 core in proporzione alle istruzioni x86 per ciclo; t_x = a + f x b, come otto.py
+    f = lx / cx; al = lw + 2 * lr; bl = W / bw + RLO / br; ah = 1.5 * (lw + 3 * lr) + 404; bh = 1.5 * (W / bw + RHI / br)
+    tl = al + f * bl; th = ah + f * bh
+    printf "lr10, byte del 64 core x %.2f (R5, STIMATO): PCIM diretto t_x(8) fra %.2f e %.2f µs\n", f, tl / 1000, th / 1000
+    printf "lr10 caso pesante con il lettore medio invece del massimo: %.2f µs\n", (ah + f * 1.5 * (W / bw + RLO / br)) / 1000
+    pr = log(34865 / 3291) / log(1470854 / 32565); f2 = exp(pr * log(f))   # crescita della fase 2 (FRA-FPGA.md), come otto.py
+    printf "lr10, byte del 64 core x %.2f (crescita della fase 2, esponente %.2f, STIMATO): PCIM diretto t_x(8) fra %.2f e %.2f µs\n", f2, pr, (al + f2 * bl) / 1000, (ah + f2 * bh) / 1000
+    for (q = 1; q <= nch; q++) {
+      riga = sprintf("lr10 %s (VCPL %s), PCIM diretto:", cn[q], cv[q]); rf = sprintf("lr10 %s, fattore massimo dei byte per margine 1 (caso leggero e pesante):", cn[q])
+      for (fq = 250; fq <= 375; fq += 125) {
+        riga = riga sprintf("%s %d MHz %.2f-%.2f", (fq == 250 ? "" : ","), fq, fq * (per - th / 1000) / cv[q], fq * (per - tl / 1000) / cv[q])
+        tm = (per - cv[q] / fq) * 1000
+        rf = rf sprintf("%s %d MHz %.2f e %.2f", (fq == 250 ? "" : ","), fq, (tm - al) / bl, (tm - ah) / bh)
+      }
+      print riga; print rf
+    }
   }
 }

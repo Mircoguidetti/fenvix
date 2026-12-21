@@ -1103,8 +1103,11 @@ def colonna_del_nome(riga, pulita, colonna, nome):
     """Colonna (da 0, in caratteri) del nome dichiarato sulla riga, partendo dalla colonna data da Verilator
     (da 0), o None. La colonna di Verilator è giusta solo se prima di lei sulla riga non c'è niente che il
     preprocessore cambia (commento, stringa, identificatore con escape, macro: Verilator conta un commento `/* */`
-    come una colonna sola, MISURATO dai revisori del giro 11); altrimenti si cerca il nome nella riga pulita, e deve
-    esserci una volta sola. Il nome deve essere un identificatore semplice, intero (non parte di un altro)."""
+    come una colonna sola, MISURATO dai revisori del giro 11); altrimenti None (lo 0 non si scrive e resta la sonda).
+    Giro 12: cercare il nome nella riga pulita quando la colonna non si può usare era sbagliato (con un identificatore
+    con escape `\\u ` o un nome dato da una macro la dichiarazione non c'è alla lettera, e lo 0 andava su un'altra `u`
+    della riga); tolto per decisione di Mirco del 21/12 ("Torno al ripiego del giro 11"). Il nome deve essere un
+    identificatore semplice, intero (non parte di un altro)."""
     if not re.fullmatch(r"[A-Za-z_][\w$]*", nome or ""):
         return None
 
@@ -1114,8 +1117,7 @@ def colonna_del_nome(riga, pulita, colonna, nome):
     if colonna is not None and colonna <= len(riga) and riga[:colonna] == pulita[:colonna] \
             and "`" not in riga[:colonna] and intero(colonna):
         return colonna
-    trovati = [m.start() for m in re.finditer(rf"(?<![\w$\\]){re.escape(nome)}(?![\w$])", pulita)]
-    return trovati[0] if len(trovati) == 1 else None
+    return None
 
 
 def _inserisci_iniziali(testo, coppie):
