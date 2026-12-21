@@ -13,7 +13,7 @@ che il cliente userebbe davvero sui chip grandi, con più thread. I nostri numer
   con la versione corretta dei due programmi: nei log di GitHub la riga awk scrive "(4: )" perché la corsa ha usato
   la versione di prima della correzione del giro 2 del piano, i numeri sono gli stessi).
 - **Il chip:** lo sha del `rocket.sv` del 64 core è diverso da quello della fase 2 come nella misura del 17/12
-  (`RISULTATI.md`), ma le istruzioni per ciclo sono 1.541.605 sulla macchina 1 e 1.541.604 sulla 2 contro 1.541.605
+  (`RISULTATI.md`), ma le istruzioni per ciclo sono 1.541.604 sulla macchina 1 e 1.541.605 sulla 2 contro 1.541.605
   della fase 2 (MISURATO, scarto 0,00%): stesso lavoro.
 - **MISURATO, lavoro giusto:** su ogni modello multithread l'impronta (registri dei 64 core e MMIO) è uguale a quella
   a un thread in 3 corse su 3; tutti i controlli della misura a un thread passati su tutte e due le macchine.
