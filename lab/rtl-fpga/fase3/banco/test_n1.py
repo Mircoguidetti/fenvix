@@ -1,0 +1,149 @@
+"""Prove di N1, la porta dell'host sullo stato dei core (fase 3, P6; PROGETTO-fase3.md §3; CONTROLLO.md §N1).
+
+1. lettura: tutto lo stato letto con la porta, a ogni Vcycle, uguale al modello (lo fa il banco con ogni_n1 = 1);
+2. scrittura e rilettura di ogni spazio: registri delle due parti con il riporto, memoria, programma, tabella,
+   lunghezza del programma, registri della macchina;
+3. fotografia: letta con la porta, ripristinata in una macchina nuova, la corsa dopo è uguale (stato e traccia
+   confrontati col modello a ogni Vcycle, e fotografie finali uguali);
+4. un comando a motore in corsa non fa niente e accende il bit 0 degli errori; l'host lo spegne.
+Uso: python test_n1.py
+"""
+import os
+import random
+import sys
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, QUI)
+import genera  # noqa: E402
+import rtl  # noqa: E402
+
+A_VCPL, A_AVVIO, A_STATO, A_ERR, A_CICLO, A_NVC = (0x80000000 | i for i in range(6))
+
+
+def ind(c, sp, off):
+    return (c << 20) | (sp << 18) | off
+
+
+def nuova(seme=5, NX=3, NY=2, L=6):
+    g = genera.Generatore(seme, NX, NY, L, W=64)
+    p = g.programma()
+    return g, p, rtl.Macchina(p, ogni_n1=1)
+
+
+def prova_lettura_ogni_vcycle():
+    g, p, m = nuova()
+    for _ in range(4):
+        m.scrivi_ingressi(g.valori_ingressi())
+        m.vcycle()
+    assert m.letture_n1 == 4, m.letture_n1
+
+
+def prova_scrivi_e_rileggi():
+    g, p, m = nuova(6)
+    rnd = random.Random(1)
+    for c in range(p.NX * p.NY):
+        for r in [0, 1, 1790, 1791, 1792, 1793, 2046, 2047] + rnd.sample(range(2048), 8):
+            x = rnd.randrange(1 << 17)
+            assert m.scrivi_host(0, ind(c, 0, r), x) == 0
+            assert m.leggi_host(0, ind(c, 0, r)) == x, (c, r)
+        for a in [0, 1, 63] + rnd.sample(range(64), 4):
+            x = rnd.randrange(1 << 16)
+            m.scrivi_host(0, ind(c, 1, a), x)
+            assert m.leggi_host(0, ind(c, 1, a)) == x
+        for a in [0, 4095, rnd.randrange(4096)]:
+            x = rnd.randrange(1 << 63)
+            m.scrivi_host(0, ind(c, 2, a), x)
+            assert m.leggi_host(0, ind(c, 2, a)) == x
+        for j in [0, 31, rnd.randrange(32)]:
+            x = rnd.randrange(1 << 16)
+            m.scrivi_host(0, ind(c, 3, j), x)
+            assert m.leggi_host(0, ind(c, 3, j)) == x
+        m.scrivi_host(0, ind(c, 3, 32), 4096)
+        assert m.leggi_host(0, ind(c, 3, 32)) == 4096
+    # i registri della macchina
+    m.scrivi_host(0, A_VCPL, 1234)
+    assert m.leggi_host(0, A_VCPL) == 1234
+    assert m.leggi_host(0, A_STATO) == 0
+    assert m.leggi_host(0, A_NVC) == 0
+    # un indirizzo di core che non c'è legge 0 e non scrive niente
+    assert m.leggi_host(0, ind(p.NX * p.NY, 0, 5)) == 0
+
+
+def prova_fotografia():
+    rnd = random.Random(2)
+    g, p, a = nuova(7)
+    ingressi = []
+    for _ in range(3):
+        x = g.valori_ingressi()
+        ingressi.append(x)
+        a.scrivi_ingressi(x)
+        a.vcycle()
+    foto1 = a.foto()
+    dopo = [{n: rnd.randrange(1 << w) for n, w in g.ingressi.items()} for _ in range(4)]
+    for x in dopo:
+        a.scrivi_ingressi(x)
+        a.vcycle()
+    foto2 = a.foto()
+    b = rtl.Macchina(p, ogni_n1=1)
+    assert b.foto() != foto1
+    b.ripristina(foto1)
+    assert b.foto() == foto1
+    for x in dopo:
+        b.scrivi_ingressi(x)
+        b.vcycle()
+    assert b.foto() == foto2
+    assert foto1 != foto2
+
+
+def prova_comando_in_corsa():
+    for quando in (1, 3, 10):                 # in preparazione (NPREP = 4) e in corsa
+        g, p, m = nuova(8)
+        r = ind(0, 0, 1730)                   # registro dell'host, mai scritto dal programma
+        m.scrivi_host(0, r, 0x111)
+        x, y, e = m.comando_in_corsa(0, r, 0x222, quando)
+        assert y == 0x111, f'quando {quando}: la scrittura a motore in corsa ha cambiato il registro ({y:#x})'
+        assert e & 1, f'quando {quando}: errore non acceso ({e})'
+        assert e == 1, f'quando {quando}: altri errori accesi ({e})'
+        m.scrivi_host(0, A_ERR, 1)
+        assert m.leggi_host(0, A_ERR) == 0
+        # una lettura dei registri della macchina in corsa è permessa e non accende l'errore
+    g, p, m = nuova(9)
+    m.scrivi_host(0, A_AVVIO, 1)
+    while m.leggi_host(0, A_STATO) != 0:
+        pass
+    assert m.leggi_host(0, A_ERR) == 0
+    assert m.leggi_host(0, A_NVC) == 1
+
+
+def prova_core_senza_memoria():
+    """O8: un core costruito senza memoria non può avere LLD/LST (il banco rifiuta il programma); senza LLD/LST gira."""
+    os.environ['FNX_ISA'] = '2'
+    sys.path.insert(0, os.path.join(os.path.dirname(QUI), 'modello', 'test'))
+    import test_modello as T
+    core = {(0, 0): {'prog': [('LST', dict(a=0, base=3, b=1, c=1)), ('NOP', dict(n=6)), ('LLD', dict(rd=2, a=0, base=3))],
+                     'init': [(1, 0x55)]},
+            (0, 1): {'prog': [('ADD', dict(rd=1, a=2, b=3))], 'init': [(2, 1), (3, 2)]}}
+    p = T.programma(core, L=6, NX=2, W=64)
+    m = rtl.Macchina(p, senza_mem=(1,))
+    for _ in range(2):
+        m.vcycle()
+    assert m.V[(0, 0)][2] == 0x55 and m.V[(0, 1)][1] == 3
+    try:
+        rtl.Macchina(p, senza_mem=(0,))
+    except rtl.DifferenzaRTL as e:
+        assert 'senza memoria' in str(e), e
+    else:
+        raise AssertionError('LLD/LST su un core senza memoria non rifiutato')
+
+
+def main():
+    n = 0
+    for nome, f in list(globals().items()):
+        if nome.startswith('prova_'):
+            f()
+            n += 1
+    print(f'test_n1: {n} prove passate')
+
+
+if __name__ == '__main__':
+    main()
