@@ -1,0 +1,39 @@
+# 8g16: tempi dei passi (tempo.py) di ../strette/prepara.sh e prepara_avx2.sh, controllo objdump, size, sha256 del FNX-IR. MISURATO 21/12/2026.
+converti: 137 s reali, 180 s di CPU, 2607120 KB massimi, uscita 0
+genera tile: 16 s reali, 16 s di CPU, 995020 KB massimi, uscita 0
+g++ lotti tile B=8: 73 s reali, 147 s di CPU, 244316 KB massimi, uscita 0
+genera strette: 17 s reali, 17 s di CPU, 966696 KB massimi, uscita 0
+g++ lotti strette B=8: 184 s reali, 375 s di CPU, 3977528 KB massimi, uscita 0
+firtool: 44 s reali, 91 s di CPU, 1438036 KB massimi, uscita 0
+verilator (vl3, --output-split-cfuncs 1000): 123 s reali, 121 s di CPU, 1884480 KB massimi, uscita 0
+file delle asserzioni: VFnxRocketTop___024root__1.cpp
+g++ -O1 del solo VFnxRocketTop___024root__1.cpp: 28 s reali, 27 s di CPU, 1009744 KB massimi, uscita 0
+g++ verilator vl3 (resto: fast -O3, slow -O1): 627 s reali, 652 s di CPU, 498656 KB massimi, uscita 0
+genera strette_avx2: 25 s reali, 19 s di CPU, 965020 KB massimi, uscita 0
+g++ strette_avx2 B=4: 314 s reali, 246 s di CPU, 658476 KB massimi, uscita 0
+g++ strette generico B=4 senza AVX-512: 363 s reali, 361 s di CPU, 631248 KB massimi, uscita 0
+vl3_noavx512, file delle asserzioni: VFnxRocketTop___024root__1.cpp
+g++ -O1 -mno-avx512f del solo VFnxRocketTop___024root__1.cpp: 30 s reali, 29 s di CPU, 1093192 KB massimi, uscita 0
+g++ verilator vl3_noavx512 (resto: fast -O3, slow -O1, -mno-avx512f): 589 s reali, 584 s di CPU, 507148 KB massimi, uscita 0
+righe di compilazione con -mno-avx512f: 268
+# righe con registri AVX-512 (zmm, k0-7, xmm/ymm16-31) in objdump; MISURATO 21/12/2026 13:16 UTC
+strette_avx2/lotti_avx2_b4: 0
+strette/lotti_noavx_gen4: 0
+vl3_noavx512/vl: 0
+strette/lotti_b8: 427338
+tile/lotti_b8: 440776
+vl3/vl: 4049
+# size
+   text	   data	    bss	    dec	    hex	filename
+3735578	   1352	     16	3736946	 390572	/tmp/av/8g16/strette_avx2/lotti_avx2_b4
+5979234	   1352	     16	5980602	 5b41ba	/tmp/av/8g16/strette/lotti_noavx_gen4
+15328462	   3944	   2728	15335134	 e9fede	/tmp/av/8g16/vl3_noavx512/vl
+# size (testo, dati, bss)
+   text	   data	    bss	    dec	    hex	filename
+15155490	   3944	   2728	15162162	 e75b32	/tmp/av/8g16/vl3/vl
+3940435	   1344	     16	3941795	 3c25a3	/tmp/av/8g16/tile/lotti_b8
+4071138	   1352	     16	4072506	 3e243a	/tmp/av/8g16/strette/lotti_b8
+# size di vl3_noavx512
+   text	   data	    bss	    dec	    hex	filename
+15328462	   3944	   2728	15335134	 e9fede	vl
+7169b147d975ed25fcaed8d798284703e607ae2d95a5c42f422d3d1ce9e7b995  /tmp/av/8g16/chip.fnx

@@ -1,0 +1,41 @@
+# 4g16: tempi dei passi (tempo.py) di ../strette/prepara.sh e prepara_avx2.sh, controllo objdump, size, sha256 del FNX-IR. MISURATO 21/12/2026.
+converti: 63 s reali, 91 s di CPU, 1350856 KB massimi, uscita 0
+genera tile: 8 s reali, 8 s di CPU, 567392 KB massimi, uscita 0
+g++ lotti tile B=8: 38 s reali, 114 s di CPU, 244416 KB massimi, uscita 0
+genera strette: 8 s reali, 8 s di CPU, 546800 KB massimi, uscita 0
+g++ lotti strette B=8: 107 s reali, 320 s di CPU, 3978000 KB massimi, uscita 0
+firtool: 21 s reali, 51 s di CPU, 819764 KB massimi, uscita 0
+verilator (vl3, --output-split-cfuncs 1000): 46 s reali, 45 s di CPU, 1020316 KB massimi, uscita 0
+file delle asserzioni: VFnxRocketTop___024root__1.cpp
+g++ -O1 del solo VFnxRocketTop___024root__1.cpp: 9 s reali, 9 s di CPU, 566612 KB massimi, uscita 0
+g++ verilator vl3 (resto: fast -O3, slow -O1): 86 s reali, 253 s di CPU, 436456 KB massimi, uscita 0
+genera strette_avx2: 9 s reali, 9 s di CPU, 544620 KB massimi, uscita 0
+g++ strette_avx2 B=4: 188 s reali, 200 s di CPU, 531740 KB massimi, uscita 0
+g++ strette_avx2 B=8: 4388 s reali, 3979 s di CPU, 4852896 KB massimi, uscita 143
+# 4g16 strette_avx2 B = 8 (-O3 -march=native -mno-avx512f): fermato a mano dopo 4.388 s reali (73 min, riga sopra, uscita 143 = fermato) con 21 oggetti su 47 pronti; tile_13.cpp e tile_14.cpp da soli 28-29 min di CPU ciascuno ancora in corso (MISURATO con ps, 21/12/2026, prima delle 13:50 UTC). B = 4 sullo stesso chip: 188 s in tutto.
+g++ strette generico B=4 senza AVX-512: 326 s reali, 323 s di CPU, 631452 KB massimi, uscita 0
+vl3_noavx512, file delle asserzioni: VFnxRocketTop___024root__1.cpp
+g++ -O1 -mno-avx512f del solo VFnxRocketTop___024root__1.cpp: 14 s reali, 14 s di CPU, 595872 KB massimi, uscita 0
+g++ verilator vl3_noavx512 (resto: fast -O3, slow -O1, -mno-avx512f): 316 s reali, 313 s di CPU, 433996 KB massimi, uscita 0
+righe di compilazione con -mno-avx512f: 143
+# righe con registri AVX-512 (zmm, k0-7, xmm/ymm16-31) in objdump; MISURATO 21/12/2026 13:51 UTC
+strette_avx2/lotti_avx2_b4: 0
+strette/lotti_noavx_gen4: 0
+vl3_noavx512/vl: 0
+strette/lotti_b8: 381066
+tile/lotti_b8: 396556
+vl3/vl: 2160
+# size
+   text	   data	    bss	    dec	    hex	filename
+3311245	   1352	     16	3312613	 328be5	/tmp/av/4g16/strette_avx2/lotti_avx2_b4
+5192618	   1352	     16	5193986	 4f4102	/tmp/av/4g16/strette/lotti_noavx_gen4
+7987202	   3944	   2728	7993874	 79fa12	/tmp/av/4g16/vl3_noavx512/vl
+# size (testo, dati, bss)
+   text	   data	    bss	    dec	    hex	filename
+7896877	   3944	   2728	7903549	 78993d	/tmp/av/4g16/vl3/vl
+3566518	   1344	     16	3567878	 367106	/tmp/av/4g16/tile/lotti_b8
+3625390	   1352	     16	3626758	 375706	/tmp/av/4g16/strette/lotti_b8
+# size di vl3_noavx512
+   text	   data	    bss	    dec	    hex	filename
+7987202	   3944	   2728	7993874	 79fa12	vl
+c982c84f26db1c08a8a93e6c79278851f10a80da284ca15d858a614cef00f94f  /tmp/av/4g16/chip.fnx
