@@ -1,7 +1,9 @@
 # Banco dei registri della corsia a gruppo: celle, prove e frequenza (19/12/2026)
 
 Richiesta: Mirco, 19/12 13:47 UTC ("Si"): sintesi gratuita del banco a gruppo (8 porte di scrittura, circa 16 di
-lettura, 365-1.931 registri), controllo della piena frequenza, piano B con due gruppi da 4. Piano approvato: `PIANO.md`
+lettura, 365-1.931 registri), controllo della piena frequenza, piano B con due gruppi da 4 (così nella richiesta e in `PIANO.md`; dopo Vivado,
+in questo documento, piano B = Lf 4 e piano C = due gruppi da 4, §5; "piano B 1/B 2" resta il nome dei passi del
+compilatore). Piano approvato: `PIANO.md`
 versione 7 (4.096 registri, scelta di Mirco del 19/12 16:14 UTC). Corsa di Vivado su AWS: sì di Mirco del 19/12 18:40
 UTC (circa 1,4 €, al più 1,8 €), fatta il 21/12: costo STIMATO 1,08 € (macchina accesa circa 68 minuti: accesa alle 09:02:34 dalla console, terminata da
 `raccogli.sh` prima delle 10:10:53, ora del messaggio di Mirco, perché `sulla_macchina.sh` r. 54 la lascia accesa fino
@@ -47,7 +49,7 @@ DICHIARATO (venditore).
   su ogni lettura, ogni scrittura e ogni `SEND` con il suo ciclo (PicoRV32: 2.774 letture e 1.232 uscite; Rocket piccolo Lf 2: 9.627
   e 4.859; Rocket piccolo Lf 4: 10.427 e 5.212).
 - **Celle** (MISURATO, Yosys): la forma a 8 posti, 4 copie, Lf 2 (scelta prima della frequenza; dopo Vivado la forma
-  scelta è la stessa con Lf 4, 26.716 LUT e 53.384 con gli incroci, §4-§5) è 28.729 LUT (di cui 6.272 per 784 RAM di
+  scelta è la stessa con Lf 4, 26.716 LUT, e 53.384 con gli incroci, STIMATO, §4-§5) è 28.729 LUT (di cui 6.272 per 784 RAM di
   LUT), 1.504 FF, 8 DSP, 0 BRAM. Con gli incroci (STIMATO) 55.397 LUT, il 4% dei LUT della VU47P.
 - **Costo in core normali** (STIMATO, formula di N4): **0 core**. I core normali oggi sono legati dai BRAM (420/504
   per FPGA) e la corsia non ne usa; LUT, LUTRAM e URAM restano sopra quel tetto anche con gli incroci per 256 core.
@@ -240,7 +242,7 @@ tempo per Vcycle con Lf 2 a 236,5 MHz e Lf 4 a 250 MHz (STIMATO):
 Il Rocket a 6 core Lf 2 è la corsa corta (stesse opzioni della corsa Lf 4); con la corsa lunga (1.831) Lf 4 resta più
 veloce del 4,6%. Sensibilità: con la seconda stima di Lf 2 (240,8 MHz) Lf 4 è +2,6%, −1,7%, +6,7%; il Rocket grande è
 quindi alla pari, dentro l'incertezza della frequenza (circa 2%) e del calendario (un seme per forma; sul Rocket a 6
-core corta e lunga differiscono del 3,7%).
+core corta e lunga differiscono del 3,9%, 1.902/1.831).
 
 Confronto con il piano C, due gruppi da 4 con Lf 2 a 250 MHz (VCPL MISURATO dalla tabella del §3; che due gruppi
 insieme reggano i 250 MHz è STIMATO dalla corsa di un gruppo solo): 693, 779 e 1.924 cicli, cioè 2,772, 3,116 e
@@ -338,3 +340,8 @@ medi, 3 BASSI. Revisore esterno: **PULITO**, 0 critici, 0 alti, 1 MEDIO, 2 BASSI
 usati ancora per Lf 2 e per i due gruppi dopo la scelta di Lf 4; corretto (§1, §3, §4, §5: due gruppi = piano C).
 Bassi corretti: incertezza scritta in un modo solo (circa 4%: 3,9% e 4,6%); "reggono" dei due gruppi con l'etichetta;
 intestazione con le nuove stime.
+
+**Giro 10** (correzioni del giro 9, commit 870be510, `gstack/giro10.md`). gstack: **PULITO**, 0 critici, 0 alti, 0
+medi, 2 BASSI. Revisore esterno: **PULITO**, 0 critici, 0 alti, 1 MEDIO, 1 BASSO. Medio: "piano B" voleva dire i due
+gruppi in cima al documento e in `PIANO.md`, Lf 4 nel §5; corretto con una riga in cima che dice i nomi. Bassi: un
+3,7% rimasto (ora 3,9%); etichetta STIMATO sul 53.384 del §1.
