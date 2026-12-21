@@ -115,6 +115,21 @@ GUASTI = {
                                                    "q_ctl <= {32'b0, xb[XB'(xn - 1'b1) - h_off[XB-1:0]]};"),
     'host: memoria scritta anche oltre W': (C, "if (m_we && m_wa < 16'(W)) mem", "if (m_we) mem"),
     'host: core senza memoria che non legge 0': (C, "assign mem_q = 16'd0;", "assign mem_q = 16'd1;"),
+    'host: avvio scritto in preparazione senza errore': (
+        M, "wire cmd_vietato = h_req && occupato && (!macch || h_we);",
+        "wire cmd_vietato = h_req && occupato && (!macch || (h_we && !(stato == PREP && h_addr[3:0] == 4'd1)));"),
+    'host: registri 4-15 della macchina scritti in corsa senza errore': (
+        M, "wire cmd_vietato = h_req && occupato && (!macch || h_we);",
+        "wire cmd_vietato = h_req && occupato && (!macch || (h_we && h_addr[3:0] < 4'd4));"),
+    'host: errori letti 0 in preparazione': (M, "4'd3: q_reg <= {59'b0, err};",
+                                            "4'd3: q_reg <= (stato == PREP) ? 64'b0 : {59'b0, err};"),
+    'host: Vcycle fatti letti 0 in preparazione': (M, "4'd5: q_reg <= {32'b0, nvc};",
+                                                  "4'd5: q_reg <= (stato == PREP) ? 64'b0 : {32'b0, nvc};"),
+    'host: ciclo azzerato all\'avvio': (M, "FERMO: if (avvio) begin stato <= PREP; pcnt <= '0; end",
+                                      "FERMO: if (avvio) begin stato <= PREP; pcnt <= '0; ciclo <= '0; end"),
+    'host: Vcycle fatti scritti a motore fermo': (M, "vcpl <= h_wd[31:0];",
+        "vcpl <= h_wd[31:0];\n      if (h_req && macch && h_we && !occupato && h_addr[3:0] == 4'd5) nvc <= h_wd[31:0];"),
+    'host: programma letto senza il bit 63': (C, "2'd2: h_rd = im_q;", "2'd2: h_rd = {1'b0, im_q[62:0]};"),
     'host: VCPL non scritto': (M, "vcpl <= h_wd[31:0];", "vcpl <= vcpl;"),
     # larghezza dei campi (ISA §7): un campo tagliato si vede solo con valori grandi (programmi lunghi, memorie grandi,
     # 64 core, caselle e registri alti, NOP lunghi: le prove in `prove` qui sotto)
