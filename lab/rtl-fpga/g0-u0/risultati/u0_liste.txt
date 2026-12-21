@@ -1,0 +1,21 @@
+== UVM 17 (uguale in orig, rtl e gus)
+Sent length: f Received length: f are
+Sent length: 5 Received length: 5 are
+Sent length: 5 Received length: 5 are
+Sent length: c Received length: c are
+Sent length: 2 Received length: 2 are
+Sent length: 3 Received length: 3 are
+Sent length: a Received length: a are
+Sent length: b Received length: b are
+Sent length: c Received length: c are
+== UVM 20 (uguale in orig, rtl e gus)
+Sent length: 2 Received length: 2 are
+Sent length: 1 Received length: 1 are
+Sent length: 1 Received length: 1 are
+Sent length: 3 Received length: 3 are
+Sent length: 7 Received length: 7 are
+Sent length: d Received length: d are
+Sent length: 9 Received length: 9 are
+Sent length: e Received length: e are
+Sent length: d Received length: d are
+Sent length: 9 Received length: 9 are

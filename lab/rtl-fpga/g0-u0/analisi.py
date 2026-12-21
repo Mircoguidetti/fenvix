@@ -49,6 +49,29 @@ def main():
             rg = [(T_VER + B) / (T_NOI + B + G + rt) for rt in (0, 2, 10)]
             print(f'  lr10 {u} {nome}: quota del banco nel tempo di Verilator {s:.1%}; velocità RT 0/2/10 us: '
                   + ' / '.join(f'{x:.2f}' for x in r) + '; con G sul lato nostro: ' + ' / '.join(f'{x:.2f}' for x in rg))
+    # altri conti citati in RISULTATI.md (revisione gstack giro 2, rilievo 3: ogni conto da un programma)
+    print('altri conti della relazione:')
+    for v in sorted(t):
+        xs = [float(r['secondi']) for r in righe if r['variante'] == v]
+        print(f'  scarto max-min {v}: {100 * (max(xs) - min(xs)) / statistics.mean(xs):.1f}% della media')
+    print(f'  modello C++ da solo contro Verilator semplice: {t["solo"] / t["rtl-base"]:.1f} volte più lento')
+    bs = [t[f'{m}-{u}'] - t[f'{m}-base'] for u in ('uvm17', 'uvm20') for m in ('rtl', 'gus')]
+    tutte = [(T_VER + B) / (T_NOI + B + g + rt) for B in bs for g in (0, G) for rt in (0, 2, 10)]
+    fino2 = [(T_VER + B) / (T_NOI + B + g + rt) for B in bs for g in (0, G) for rt in (0, 2)]
+    print(f'  B da {min(bs):.2f} a {max(bs):.2f} us; velocità da {min(tutte):.2f} a {max(tutte):.2f} '
+          f'(RT fino a 2 us: {min(fino2):.2f}-{max(fino2):.2f}); perdita rispetto a 3x: '
+          f'{1 - max(tutte) / 3:.0%}-{1 - min(tutte) / 3:.0%}')
+    b20, b50 = 0.2 / 0.8 * T_VER, T_VER
+    print(f'  banco per la quota 20% ({b20:.2f} us): {b20 / max(bs):.2f}-{b20 / min(bs):.2f} volte questo; per il 50% '
+          f'({b50:.2f} us): {b50 / max(bs):.2f}-{b50 / min(bs):.2f} volte')
+    B30 = 1.3 * max(bs)
+    print(f'  banco più caro del 30% ({B30:.2f} us), RT 0: {(T_VER + B30) / (T_NOI + B30):.2f}')
+    for u in ('uvm17', 'uvm20'):
+        B = t[f'rtl-{u}']
+        print(f'  {u} con il banco semplice dentro B (B = t(rtl-{u}) = {B:.3f} us), RT 0: {(T_VER + B) / (T_NOI + B):.2f}')
+    mix = [(T_VER + t[f'rtl-{u}'] - t['rtl-base']) / (T_NOI + t[f'gus-{u}'] - t['gus-base'] + g + rt)
+           for u in ('uvm17', 'uvm20') for g in (0, G) for rt in (0, 2, 10)]
+    print(f'  modo 1 sul lato Verilator e modo 2 sul lato nostro: {min(mix):.2f}-{max(mix):.2f}')
 
 
 if __name__ == '__main__':

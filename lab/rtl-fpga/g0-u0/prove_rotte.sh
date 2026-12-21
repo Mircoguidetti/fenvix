@@ -16,7 +16,10 @@ for v in "$@"; do
   e=$(grep -oE "UVM_ERROR : +[0-9]+" "$L" | grep -oE "[0-9]+$")
   riga=$(grep -E "G0 base: cicli|\[G0\] cicli" "$L" | head -1 | grep -oE "cicli .*")
   perche=$(grep -E "G0 base: ERRORE|UVM_ERROR .*\[G0\]" "$L" | sed -E 's/.*\[G0\] //; s/.*(G0 base: ERRORE[^"]*).*/\1/' | tr '\n' ';')
-  if [ $rc -ne 0 ] || [ "${e:-0}" -gt 0 ]; then esito="fallisce come deve"; else esito="PASSA: la prova non prende l'errore"; male=1; fi
+  # conta come presa solo se la corsa è arrivata al banco e il banco ha detto l'errore (revisioni del giro 2: un
+  # binario mancante o un programma del motore mancante non sono un errore preso)
+  if ! grep -qE "G0 base: ERRORE|UVM_ERROR .*\[G0\]" "$L"; then esito="NON VALIDA: il banco non ha dato il suo errore"; male=1
+  elif [ $rc -ne 0 ] || [ "${e:-0}" -gt 0 ]; then esito="fallisce come deve"; else esito="PASSA: la prova non prende l'errore"; male=1; fi
   echo "$v: $esito (uscita $rc, UVM_ERROR ${e:--}); ${riga:-nessun riassunto}; ${perche}" | tee -a "$OUT"
 done
 exit $male
