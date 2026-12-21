@@ -83,12 +83,12 @@ risultato dopo; **FUORI** = non nel piano, con il motivo; **MANCA** = dovrebbe e
 | --- | --- | --- | --- | --- |
 | 1 | Scambio sovrapposto al calcolo (sì di Mirco 16/12) | `sovrapposizione/RISULTATO.md` r. 21 | PIANO | `PIANO-v4.md` r. 275-325 |
 | 2 | Alternativa D: copiare logica, un solo scambio per ciclo | `esecuzione-selettiva/RISULTATO.md` r. 26; `PIANO-copia-D.md`, `PIANO-ribilancia-D.md` | FATTO | costruita in fase 2 (`fase2/FRA-FPGA.md` r. 85). Il piano la elenca ancora come voce D futura (`PIANO-v4.md` r. 269): testo da aggiornare (sezione 2, N0) |
-| 3 | Esecuzione selettiva (saltare i pezzi fermi), 1,08-1,44× | `esecuzione-selettiva/RISULTATO.md` r. 5 | APERTO (D1) | con D vale 1,0001 (stesso file r. 114, r. 132, r. 255, MISURATO dal revisore) |
+| 3 | Esecuzione selettiva (saltare i pezzi fermi), 1,08-1,44× | `esecuzione-selettiva/RISULTATO.md` r. 5 | DECISO NO (D1, Mirco 21/12) | con D vale 1,0001 (stesso file r. 114, r. 132, r. 255, MISURATO dal revisore) |
 | 4 | Divisione bilanciata per giro | stesso file r. 134 | SUPERATO | con 10 µs resta molto sotto D (stesso file r. 134-137) |
 | 5 | Obiettivo ambizioso 5,6-9,6× | `debug-e-luce/ceo-review-39x-contro-3x.md` r. 51 | SUPERATO | "non regge così com'è" (`esecuzione-selettiva/RISULTATO.md` r. 120-122) |
 | 6 | Voce C della fase 2 (compilatore ottimizzato, +14 g) | `fase2/NUMERI.md` §3 | FUORI | non serve: R misurato 2,65-2,68 sotto la soglia (`NUMERI.md` r. 179) |
 | 7 | Clock extra 375-500 MHz | piano v3 | PIANO | r. 267 (fase 2 voce B), r. 372 (fase 3 voce C) |
-| 8 | Knock-out / "spento" (Fable 3), 1,095 su carichi dalla RAM | `idee-fable/RISULTATI-RISVEGLIO.md` r. 25, r. 103 | APERTO (D2) | in riserva per decisione di Mirco (`gemmini/PIANO-GEMMINI.md` r. 5); nella tabella delle leve (R2) |
+| 8 | Knock-out / "spento" (Fable 3), 1,095 su carichi dalla RAM | `idee-fable/RISULTATI-RISVEGLIO.md` r. 25, r. 103 | DECISO SÌ A R2 (D2, Mirco 21/12) | in riserva per decisione di Mirco (`gemmini/PIANO-GEMMINI.md` r. 5); nella tabella delle leve (R2) |
 | 9 | Banda verso l'host per lo spento | `idee-fable/RISULTATI-BANDA-HOST.md` r. 24 | FATTO | "la banda basta"; resta da misurare su F2 solo se lo spento entra |
 | 10 | Fable idee 2, 7, 1, 4, 6, 8 (test non fatti) | `idee-fable/REVISIONE.md` r. 29, r. 246-256 | FUORI | in riserva: Mirco ha messo Gemmini prima delle altre idee (`PIANO-GEMMINI.md` r. 3-5); leve R4 |
 | 11 | Fable 5 (tabella delle trasposizioni), 9 (rilassamento), 10 (versioni del chip) | stesso file r. 162, r. 214, r. 224 | FUORI | 5 già fatta (brevetto Cadence 2005); 9 perde per costruzione (r. 23); 10 è un altro prodotto, solo se Mirco lo vuole |
@@ -348,22 +348,31 @@ Oggi lr10 sta dentro il traguardo con margine 1,40-1,65 a 2 µs e 1,07-1,26 a 10
 | R7 | Contatori non copiati (A2) | solo se t_x cresce con le parole | da stimare | `RISULTATI-fase2.md` r. 42 |
 | R8 | Più cicli per ogni scambio (BatchSim) | solo se lo scambio misurato supera 15-20 µs | da stimare | `verifica-fable/verdetto-fable.md` r. 48 |
 
-L'esecuzione selettiva non è nella riserva finché Mirco non decide D1: su D vale 1,0001 (MISURATO dal revisore,
-`esecuzione-selettiva/RISULTATO.md` r. 255).
+L'esecuzione selettiva non è nella riserva: Mirco ha deciso D1 il 21/12 (no). Su D vale 1,0001 (MISURATO dal revisore,
+`esecuzione-selettiva/RISULTATO.md` r. 255). R2 si fa subito, prima della 3a (D2, 21/12): 0 €, risultato in
+`idee-fable/RISULTATI-KO-FINE.md`.
 
-## 3. Decisioni aperte (di Mirco, non decise qui)
+## 3. Decisioni di Mirco (aperte il 18/12, prese: D5 il 18/12, D1-D4 e D6 il 21/12/2026)
 
-| # | Domanda | Cosa dicono i dati | Mia raccomandazione |
-| --- | --- | --- | --- |
-| D1 | Esecuzione selettiva nel piano? | 1,08-1,44× sul disegno a giri (MISURATO); 1,0001 su D, che è il compilatore che abbiamo (`esecuzione-selettiva/RISULTATO.md` r. 114, r. 132, r. 255) | No. Al suo posto lo spento (R2), che lavora con istruzioni fisse |
-| D2 | Misura 0 € di selettiva + spento insieme? | spento 1,095 MISURATO su carichi dalla RAM; selettiva su D 1,0001 | Prima R2 (3 h, 0 €); la misura insieme non serve finché la selettiva su D resta a 1,00 |
-| D3 | Sì alla spesa della fase 3a | 78,46 € stimati, tetto 129,46 € (`PIANO-v4.md` r. 344); N3 non cambia la spesa | Sì: è l'unico dato che manca al numero (margine a 10 µs 1,07-1,26) |
-| D4 | ISA v4 prima o dopo il core della fase 3? | strada 1: ISA v4 prima delle sintesi (+3 g più il cambio del core); strada 2: core v1, poi sintesi in più (r. 310-318). Il core parte solo quando il generatore ha compilato un chip vero con la sua ISA (r. 63): con l'ISA v4 vuol dire almeno 8 g dopo (0,5 + 2,5 + 5, r. 291-293) | Il core parte sull'ISA v1 adesso (regola r. 63 rispettata, nessun ritardo); l'ISA v4 si scrive in parallelo; prima delle 30 sintesi si confrontano il costo del cambio del core e quello delle sintesi in più, e si sceglie con quei due numeri |
-| D5 | Programma condiviso fra core (O5) e memoria dati solo in alcuni core (O8)? | da misurare in N4 (0 €) | decidere con i numeri di N4, prima del core della fase 3 |
-| D6 | Sì a N2 (debug sul motore vero, 5b) e a N7 (Lotus sullo stesso design, fase 4), e quale strada per Lotus: (a) i loro design nel nostro motore, (b) lr10 nel loro compilatore? | i file li lasciano a Mirco (memo-debug-v4 r. 6; `CONCORRENTI-16-12.md` r. 18-21); stime e piani B in §2; la (b) non è stimata in memoria e probabilmente chiede ore di r7i | sì a N2 (fino a 8,90 € chiesti con la 5b) e a N7 strada (a), 0 €; la (b) solo se la (a) non si può fare. Se no a N2: si spedisce senza debug sul motore vero e resta la prova sul modello della fase 2 |
-| - | Riga del cliente nuova (S1) | `aziende-ai-revisione/REVISIONE.md` r. 187 | non urgente: serve in fase 6 |
-| - | Sette pagine del sito | `vendita/landing/PIANO-PAGINE.md` r. 109 | non urgente: non tocca il motore |
-| - | Sì a N5 (più clock) | già voce 9 della sezione 9 | sì, in parallelo, prima della fase 6 |
+**Prese.** D5: Mirco, 18/12 12:59 UTC, "O8 sì, O5 no per ora" (`n4-memoria/N4-MEMORIA.md` r. 90-91). D1, D2, D3, D4
+e D6: Mirco, 21/12 11:51 UTC, "Sì a tutto" alle raccomandazioni della colonna di destra qui sotto (messaggio del
+coordinatore delle 11:45 UTC). Quindi: D1 no alla selettiva; D2 sì al knock-out più fine (R2) e no alla misura
+insieme; D3 sì alla spesa della 3a (il giorno della prima macchina pagata si chiede comunque il sì a quella spesa, e
+non prima della quota F2); D4 core su ISA v1 subito, ISA v4 in parallelo, scelta con i due costi prima delle 30
+sintesi; D6 sì a N2 (fino a 8,90 €, chiesti con la 5b) e a N7 strada (a). Cosa cambia nel piano: `PIANO-v4.md`
+sezione 11, "Decisioni D1-D6 di Mirco". La tabella qui sotto resta com'era il 18/12, con la colonna "Decisione" in più.
+
+| # | Domanda | Cosa dicono i dati | Mia raccomandazione | Decisione |
+| --- | --- | --- | --- | --- |
+| D1 | Esecuzione selettiva nel piano? | 1,08-1,44× sul disegno a giri (MISURATO); 1,0001 su D, che è il compilatore che abbiamo (`esecuzione-selettiva/RISULTATO.md` r. 114, r. 132, r. 255) | No. Al suo posto lo spento (R2), che lavora con istruzioni fisse | No (21/12) |
+| D2 | Misura 0 € di selettiva + spento insieme? | spento 1,095 MISURATO su carichi dalla RAM; selettiva su D 1,0001 | Prima R2 (3 h, 0 €); la misura insieme non serve finché la selettiva su D resta a 1,00 | Sì a R2, no alla misura insieme (21/12) |
+| D3 | Sì alla spesa della fase 3a | 78,46 € stimati, tetto 129,46 € (`PIANO-v4.md` r. 344); N3 non cambia la spesa | Sì: è l'unico dato che manca al numero (margine a 10 µs 1,07-1,26) | Sì (21/12); sì alla spesa il giorno della prima macchina |
+| D4 | ISA v4 prima o dopo il core della fase 3? | strada 1: ISA v4 prima delle sintesi (+3 g più il cambio del core); strada 2: core v1, poi sintesi in più (r. 310-318). Il core parte solo quando il generatore ha compilato un chip vero con la sua ISA (r. 63): con l'ISA v4 vuol dire almeno 8 g dopo (0,5 + 2,5 + 5, r. 291-293) | Il core parte sull'ISA v1 adesso (regola r. 63 rispettata, nessun ritardo); l'ISA v4 si scrive in parallelo; prima delle 30 sintesi si confrontano il costo del cambio del core e quello delle sintesi in più, e si sceglie con quei due numeri | ISA v1 subito, v4 in parallelo (21/12) |
+| D5 | Programma condiviso fra core (O5) e memoria dati solo in alcuni core (O8)? | da misurare in N4 (0 €) | decidere con i numeri di N4, prima del core della fase 3 | O8 sì, O5 no per ora (18/12) |
+| D6 | Sì a N2 (debug sul motore vero, 5b) e a N7 (Lotus sullo stesso design, fase 4), e quale strada per Lotus: (a) i loro design nel nostro motore, (b) lr10 nel loro compilatore? | i file li lasciano a Mirco (memo-debug-v4 r. 6; `CONCORRENTI-16-12.md` r. 18-21); stime e piani B in §2; la (b) non è stimata in memoria e probabilmente chiede ore di r7i | sì a N2 (fino a 8,90 € chiesti con la 5b) e a N7 strada (a), 0 €; la (b) solo se la (a) non si può fare. Se no a N2: si spedisce senza debug sul motore vero e resta la prova sul modello della fase 2 | Sì a N2 e a N7 strada (a) (21/12) |
+| - | Riga del cliente nuova (S1) | `aziende-ai-revisione/REVISIONE.md` r. 187 | non urgente: serve in fase 6 | aperta |
+| - | Sette pagine del sito | `vendita/landing/PIANO-PAGINE.md` r. 109 | non urgente: non tocca il motore | aperta |
+| - | Sì a N5 (più clock) | già voce 9 della sezione 9 | sì, in parallelo, prima della fase 6 | già voce 9 |
 
 ## 4. gstack e revisore esterno
 
