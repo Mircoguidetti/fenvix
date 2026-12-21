@@ -19,6 +19,7 @@ Uso (con il python che ha KaHyPar, /home/claude/strumenti/venv/bin/python):
 """
 import argparse
 import collections
+import hashlib
 import os
 import pickle
 import random
@@ -96,13 +97,37 @@ def fissa_per(g, oggi, rinomina, pacchi):
     return m
 
 
-def divisione_oggi(f0, nome_file):
+def vcpl_senza(info):
+    """VCPL della macchina senza spostamento: per le FPGA in cui lo spostamento è stato tenuto il VCPL di prima
+    (sposta.py, vcpl_prima), per le altre il loro VCPL."""
+    tenute = {q: s for q, s, ok in info['sposta'] if ok}
+    return max(tenute[q]['vcpl_prima'] if q in tenute else v for q, v in enumerate(info['vcpl_fpga']))
+
+
+def impronta_file(nome):
+    return hashlib.sha256(open(nome, 'rb').read()).hexdigest()
+
+
+def carica(nome_file, sha):
+    """una divisione salvata, solo se è fatta sullo stesso file FNX-IR (impronta)."""
+    x = pickle.load(open(nome_file, 'rb'))
+    if x.get('fnx_sha') != sha:
+        raise ErroreMisura(f'{nome_file}: fatta su un altro FNX-IR')
+    return x
+
+
+def salva(nome_file, x):
+    pickle.dump(x, open(nome_file + '.nuovo', 'wb'))
+    os.replace(nome_file + '.nuovo', nome_file)
+
+
+def divisione_oggi(f0, nome_file, sha):
     """KaHyPar seme 1 sul FNX-IR di oggi (come compila_fpga senza divisione data), salvata in nome_file."""
     import catene_mux
     import anticipa as ANT
     import dividi_fpga as DF
     if os.path.exists(nome_file):
-        return pickle.load(open(nome_file, 'rb'))
+        return carica(nome_file, sha)
     t = time.time()
     g0, _l = ANT.anticipa(catene_mux.catene_mux(f0)[0])
     d0 = DF.dividi_fpga(g0, F)
@@ -110,8 +135,8 @@ def divisione_oggi(f0, nome_file):
                                  if n[0] == 'r' and n[1].startswith('anticipa/'))]
     oggi = {'blocco_pozzo': dict(d0.blocco_pozzo), 'anticipa': ant,
             'fpga_nome': {g0.regs[i]['nome']: d0.fpga_reg[i] for i in g0.regs},
-            'metodo': d0.metodo, 'km1': d0.km1, 'secondi': time.time() - t}
-    pickle.dump(oggi, open(nome_file, 'wb'))
+            'metodo': d0.metodo, 'km1': d0.km1, 'secondi': time.time() - t, 'fnx_sha': sha}
+    salva(nome_file, oggi)
     return oggi
 
 
@@ -133,7 +158,12 @@ def main():
     import dividi_fpga as DF
     t0 = time.time()
     f0 = fnx.leggi_testo(open(x.fnx).read())
-    oggi = divisione_oggi(f0, x.divisione_oggi) if x.divisione == 'a' else None
+    sha = impronta_file(x.fnx)
+    try:
+        oggi = divisione_oggi(f0, x.divisione_oggi, sha) if x.divisione == 'a' else None
+    except ErroreMisura as e:
+        print(f'MISURA SI FERMA: {e}')
+        sys.exit(2)
     mappa = {}
     if x.circuito == 'A2':
         f, mappa = IP.impacchetta(f0)
@@ -171,9 +201,9 @@ def main():
         def divisione(g):
             if os.path.exists(salvata):
                 presa['riusata'] = salvata
-                return tieni(g, F, fissa=pickle.load(open(salvata, 'rb')))
+                return tieni(g, F, fissa=carica(salvata, sha)['blocco_pozzo'])
             d = tieni(g, F, seme=seme)
-            pickle.dump(dict(d.blocco_pozzo), open(salvata, 'wb'))
+            salva(salvata, {'blocco_pozzo': dict(d.blocco_pozzo), 'fnx_sha': sha})
             return d
     doc, prog, info = compila_fpga.compila_fpga(f, F, k=x.k, sposta=True, divisione=divisione)
     d, g = presa['d'], presa['g']
@@ -189,11 +219,9 @@ def main():
             par['contatori'] += n
         if r['larghezza'] < 16:
             par['stretti'] += n
-    tenute = {q: s for q, s, ok in info['sposta'] if ok}
-    vcpl_senza = max(tenute[q]['vcpl_prima'] if q in tenute else v for q, v in enumerate(info['vcpl_fpga']))
     righe = [('circuito', x.circuito), ('k', x.k), ('divisione', x.divisione), ('id', x.id),
              ('metodo', presa['prima'].metodo + (f" (divisione riusata da {os.path.basename(presa['riusata'])})"
-                                                  if 'riusata' in presa else '')), ('km1', d.km1), ('vcpl', info['vcpl']), ('vcpl_senza_sposta', vcpl_senza),
+                                                  if 'riusata' in presa else '')), ('km1', d.km1), ('vcpl', info['vcpl']), ('vcpl_senza_sposta', vcpl_senza(info)),
              ('vcpl_fpga', ' '.join(map(str, info['vcpl_fpga']))),
              ('spostate', ' '.join(f"{q}:{s['vcpl_prima']}->{'tenuto' if ok else 'no'}" for q, s, ok in info['sposta'])),
              ('parole_scambiate', info['parole_scambiate']), ('parole_conto_mio', par['tutte']),

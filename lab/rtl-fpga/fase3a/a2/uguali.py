@@ -64,6 +64,8 @@ def attesi(g):
 def struttura(g, h):
     bit, gruppo = attesi(g)
     # dichiarazioni
+    if (g.nome, g.clock) != (h.nome, h.clock):
+        raise Diverso(f'modulo o clock diversi: {(g.nome, g.clock)} -> {(h.nome, h.clock)}')
     if [(n, w) for _, n, w in g.ingressi] != [(n, w) for _, n, w in h.ingressi]:
         raise Diverso('ingressi diversi')
     rn = {d['nome']: i for i, d in h.regs.items()}

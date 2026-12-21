@@ -45,6 +45,12 @@ def caso(variante=None):
                              interno=(variante == 'interno' and k == 2))
     if variante == 'doppio':
         cont[99] = f.registro('x/tl2axi4/count_0', 1, 0)
+    if variante == 'nome':                  # contiene tl2axi4/count ma non segue la regola dei nomi
+        cont[97] = f.registro('x/tl2axi4/count_a', 1, 0)
+    if variante == 'zeri':                  # indice con zeri davanti
+        cont[98] = f.registro('x/tl2axi4/count_018', 1, 0)
+    if variante == 'esiste':                # il nome di un registro nuovo esiste già (come memoria)
+        f.memoria('x/tl2axi4/count_pacco_1', 1, 1, 'v')
     m = f.memoria('m', 4, 8, 'm_v')
     zero1, uno5 = f.op('const', 1, [], [0]), f.op('const', 5, [], [1])
     zero4, uno4 = f.op('const', 4, [], [0]), f.op('const', 4, [], [1])
@@ -140,6 +146,8 @@ def mutanti(h, g):
     m('larghezza di un registro normale cambiata', lambda x: x.regs[sel].__setitem__('larghezza', 6))
     m('valore iniziale di un registro normale cambiato', lambda x: x.regs[sel].__setitem__('init', 4))
     m('registro normale diventato interno', lambda x: x.regs[sel].__setitem__('interno', True))
+    m('nome del clock cambiato', lambda x: setattr(x, 'clock', 'altro'))
+    m('nome del modulo cambiato', lambda x: setattr(x, 'nome', 'altro_modulo'))
     return out
 
 
@@ -165,7 +173,7 @@ def main():
         print('caso a mano: 2 registri nuovi (16 e 1 bit), uguali per struttura e per 20 semi x 20 cicli')
     except ug.Diverso as e:
         errore(f'caso a mano diverso: {e}')
-    for v in ('interno', 'uscita', 'next', 'memw', 'manca', 'doppio'):
+    for v in ('interno', 'uscita', 'next', 'memw', 'manca', 'doppio', 'nome', 'zeri', 'esiste'):
         try:
             ip.impacchetta(fnx.leggi_testo(caso(v)))
             errore(f'impacchetta non si ferma con il caso "{v}"')

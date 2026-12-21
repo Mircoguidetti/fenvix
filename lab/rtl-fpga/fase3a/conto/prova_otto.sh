@@ -113,4 +113,18 @@ diff <(grep -E '^(PCIM|con l|  questa|lr10)' <<<"$PM" | sed 's/ (STIMATO.*//; s/
 grep -v '^coppie_da_5' $T/mat.txt > $T/mat5.txt
 python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/mat5.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: matrice senza una riga non si ferma (python)"; ok=0; }
 awk -v dati=$DATI -v matrice=$T/mat5.txt -f $QUI/otto.awk $TAR $T/mano.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: matrice senza una riga non si ferma (awk)"; ok=0; }
+# (4b) --matrice senza VCPL o con un numero non valido: esce con 2 nei due modi; --vcpl-da prende i VCPL dall'altro file
+for x in vcpl coppie_da_2; do
+  if [ $x = vcpl ]; then grep -v '^vcpl ' $T/mat.txt > $T/matx.txt; else sed 's/^coppie_da_2 0/coppie_da_2 x/' $T/mat.txt > $T/matx.txt; fi
+  python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/matx.txt > $T/o.txt; [ $? = 2 ] && grep -q MANCA $T/o.txt || { echo "ERRATO: matrice senza $x non si ferma con 2 (python)"; ok=0; }
+  awk -v dati=$DATI -v matrice=$T/matx.txt -f $QUI/otto.awk $TAR $T/mano.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: matrice senza $x non si ferma con 2 (awk)"; ok=0; }
+done
+sed 's/^vcpl 4000/vcpl 5000/; s/^vcpl_senza_sposta 4100/vcpl_senza_sposta 5100/' $T/mat.txt > $T/altro.txt
+PV=$(python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/mat.txt --vcpl-da $T/altro.txt)
+AV=$(awk -v dati=$DATI -v matrice=$T/mat.txt -v vcpl_da=$T/altro.txt -f $QUI/otto.awk $TAR $T/mano.txt)
+# 250 x (35,958 - 6,4757) / 5000 = 1,474 e 250 x (35,958 - 3,0342) / 5000 = 1,646
+for r in "PCIM diretto: t_x(8) fra 3.03 e 6.48 µs" "questa compilazione, con lo spostamento (VCPL 5000), PCIM diretto: 250 MHz 1.47-1.65"; do
+  grep -qF "$r" <<<"$PV" || { echo "MANCA (python, --vcpl-da): $r"; ok=0; }
+  grep -qF "$r" <<<"$AV" || { echo "MANCA (awk, vcpl_da): $r"; ok=0; }
+done
 [ $ok = 1 ] && echo "PROVA OTTO: OK" || { echo "PROVA OTTO: FALLITA"; exit 1; }

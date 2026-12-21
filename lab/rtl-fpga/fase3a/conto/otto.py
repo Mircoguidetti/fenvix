@@ -8,7 +8,8 @@ Con --matrice FILE (un'uscita di a2/misura.py, A2 passo 5): byte dalla matrice 8
 al posto dei numeri della fase 2, a blocchi da 64 B per coppia (scrittore più carico = la riga più pesante, lettore
 più carico = la colonna più pesante, lettore medio = la media delle 8 colonne; `lo` usa il lettore medio, `hi` il più
 carico), e margini con il VCPL di quella compilazione, con e senza spostamento; stampa anche la riga
-`TX_NS lo hi` del modo PCIM diretto, che legge a2/righe.py. Uso: python3 conto/otto.py righe.txt [taratura.txt]
+`TX_NS lo hi` del modo PCIM diretto, che legge a2/righe.py. Con --vcpl-da ALTRO in più, i VCPL vengono da un'altra
+uscita di misura.py (per lr10 con A2: byte di oggi con il VCPL di A2, il capo "A2 non toglie niente in lr10"). Uso: python3 conto/otto.py righe.txt [taratura.txt]
 [--matrice FILE]. Esce con 2 se manca una misura che serve. La soglia di velocità usa numeri/soglia.py della fase 2 da fuori (import),
 senza toccarlo."""
 import math
@@ -119,10 +120,19 @@ def matrice(nome):
             print(f'MANCA: coppie_da_{o} (8 numeri) in {nome}')
             sys.exit(2)
         for q, w in enumerate(v[f'coppie_da_{o}']):
+            if not w.isdigit():
+                print(f'MANCA: coppie_da_{o} con un numero non valido ({w}) in {nome}')
+                sys.exit(2)
             par[(o, q)] = 64 * math.ceil(int(w) * 2 / 64)
     righe = [sum(par[(o, q)] for q in range(8)) for o in range(8)]
     colonne = [sum(par[(o, q)] for o in range(8)) for q in range(8)]
-    vcpl = {'con lo spostamento': int(v['vcpl'][0]), 'senza spostamento': int(v['vcpl_senza_sposta'][0])}
+    try:
+        vcpl = {'con lo spostamento': int(v['vcpl'][0]), 'senza spostamento': int(v['vcpl_senza_sposta'][0])}
+        if min(vcpl.values()) <= 0:
+            raise ValueError
+    except (KeyError, IndexError, ValueError):
+        print(f'MANCA: vcpl e vcpl_senza_sposta (interi positivi) in {nome}')
+        sys.exit(2)
     return max(righe), max(colonne), sum(colonne) / 8, vcpl
 
 
@@ -135,6 +145,13 @@ def main():
             print('MANCA: il file dopo --matrice')
             sys.exit(2)
         W_MAX, R_MAX, R_MIN, vcpl_m = matrice(sys.argv[j + 1])
+        del sys.argv[j:j + 2]
+    if '--vcpl-da' in sys.argv:                  # VCPL di un'altra compilazione (lr10: "A2 non toglie niente")
+        j = sys.argv.index('--vcpl-da')
+        if vcpl_m is None or j + 1 >= len(sys.argv):
+            print('MANCA: --vcpl-da vuole --matrice e un file')
+            sys.exit(2)
+        vcpl_m = matrice(sys.argv[j + 1])[3]
         del sys.argv[j:j + 2]
     if len(sys.argv) < 2:
         print(__doc__)
