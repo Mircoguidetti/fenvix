@@ -7,7 +7,8 @@ fase 3; la regola nell'ISA la decide il padrone dell'ISA, thread della fase 2). 
 ## Cosa ha verificato / cosa NON ha verificato
 
 - Verificato (MISURATO, Verilator 5.054, 21/12): tutto quello che è scritto qui sotto come comportamento della porta,
-  con le prove di `test_n1.py` (8 prove) e le letture complete a ogni Vcycle delle prove a caso e dei chip veri
+  con le prove di `test_n1.py` (9 prove; i registri della macchina a motore in corsa con
+  `prova_registri_della_macchina_in_corsa`) e le letture complete a ogni Vcycle delle prove a caso e dei chip veri
   (`P3-P7-core-rtl.md`). I bit 1-3 degli errori si accendono con tre programmi di scontro (`prova_errori_della_rete`,
   solo RTL: sono programmi non validi, il modello li rifiuta); i guasti che li spengono sono presi
   (`test_guasti_rtl.py`).

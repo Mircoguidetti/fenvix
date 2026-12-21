@@ -53,12 +53,12 @@ Python: `/home/claude/strumenti/venv/bin/python`, dopo `source /home/claude/stru
 
 | Prova | Comando (da `lab/rtl-fpga/fase3/banco`) | Esito |
 | --- | --- | --- |
-| A caso, L 6 | `python test_caso.py --L 6` | 209 programmi, 627 Vcycle, 12 configurazioni (1-64 core, anche 2 FPGA, memorie da 64 e 32.768 parole, un core con VCPL 4.000), tutti uguali; ogni voce di copertura ≥ 1.000 (la più bassa: "LLD a t+L dopo LST stesso indirizzo" 1.004, contata ora solo dopo una LST con predicato 1 sicuro); campi larghi sopra soglia (per esempio "NOP n ≥ 256" 24, "programma > 2.048 parole" 17); 220 s |
-| A caso, L 8 | `python test_caso.py --L 8` | 180 programmi, 540 Vcycle, tutti uguali, copertura ≥ 1.000 (LLD dopo LST 1.002), campi larghi sopra soglia, 254 s |
-| A caso, L 14 | `python test_caso.py --L 14` | 167 programmi, 501 Vcycle, tutti uguali, copertura ≥ 1.000 (LLD dopo LST 1.005), campi larghi sopra soglia, 254 s |
+| A caso, L 6 | `python test_caso.py --L 6` | 209 programmi, 627 Vcycle, 12 configurazioni (1-64 core, anche 2 FPGA, memorie da 64 e 32.768 parole, un core con VCPL 4.000), tutti uguali; ogni voce di copertura ≥ 1.000 (la più bassa: "LLD a t+L dopo LST stesso indirizzo" 1.004, contata ora solo dopo una LST con predicato 1 sicuro); campi larghi sopra soglia (per esempio "NOP n ≥ 256" 24, "programma > 2.048 parole" 17); 237 s |
+| A caso, L 8 | `python test_caso.py --L 8` | 180 programmi, 540 Vcycle, tutti uguali, copertura ≥ 1.000 (LLD dopo LST 1.002), campi larghi sopra soglia, 250 s |
+| A caso, L 14 | `python test_caso.py --L 14` | 167 programmi, 501 Vcycle, tutti uguali, copertura ≥ 1.000 (LLD dopo LST 1.005), campi larghi sopra soglia, 251 s |
 | Prove dirette | `python test_dirette.py` | 25 prove di test_modello (v2), test_v2 e test_doppio uguali sul core RTL; 19 saltate perché il loro programma non è per questo core (15 con L 1-2, 4 con isa 1 o R ≠ 2.048), elencate dalla prova |
-| N1 | `python test_n1.py` | 8 prove: lettura completa a ogni Vcycle uguale al modello; scrittura e rilettura di ogni spazio; fotografia ripristinata in una macchina nuova e corsa uguale; comando a motore in corsa senza effetto e con l'errore acceso (in preparazione e in corsa); scontri sul collegamento x, sul collegamento y e due arrivi accendono i bit 1, 2, 3 degli errori (solo RTL) e lo stesso programma senza scontro no; core senza memoria (O8) rifiutato con LLD/LST e accettato senza; `NOP #n` fino a 65.535; buffer degli XSEND pieno (4.096 voci) |
-| Guasti | `python test_guasti_rtl.py` (diviso in 3 processi con `--parte 0/3`, `1/3`, `2/3`) | 69 guasti (le 26 istruzioni, tempi e durata del Vcycle, rete e suoi errori, banco dei registri, porta dell'host, larghezza dei campi, buffer degli XSEND, banco di prova): 69 presi, in 813 + 916 + 1.018 s. Conta come preso solo una differenza col modello o una prova fallita (non un errore del modello o del generatore). I 9 guasti dei campi tagliati (indirizzo del programma 11 bit, base 6, casella 6 e 8, core d'arrivo 4, NOP 8, 9 e 15, registro d'arrivo 6) li prendono i programmi larghi e le prove dirette aggiunte; il buffer degli XSEND di 256 voci lo prende la prova del buffer pieno; un Vcycle un ciclo più lungo lo prende il controllo della durata (VCPL cicli di corsa, VCPL + 4 in tutto), nuovo nel banco. Il bit 4 degli errori lo accende il guasto "coda del programma corta" (`bit_coda_vuota`, errori 0b10000) |
+| N1 | `python test_n1.py` | 9 prove: lettura completa a ogni Vcycle uguale al modello; scrittura e rilettura di ogni spazio; fotografia ripristinata in una macchina nuova e corsa uguale; comando a motore in corsa senza effetto e con l'errore acceso (in preparazione e in corsa); registri della macchina in corsa: stato, ciclo e VCPL letti giusti, VCPL ed errori scritti senza effetto e con il bit 0, una sola lettura di un core con il bit 0; scontri sul collegamento x, sul collegamento y e due arrivi accendono i bit 1, 2, 3 degli errori (solo RTL) e lo stesso programma senza scontro no; core senza memoria (O8) rifiutato con LLD/LST e accettato senza; `NOP #n` fino a 65.535; buffer degli XSEND pieno (4.096 voci) |
+| Guasti | `python test_guasti_rtl.py` (diviso in 3 processi con `--parte 0/3`, `1/3`, `2/3`) | 75 guasti (le 26 istruzioni, tempi e durata del Vcycle, rete e suoi errori, banco dei registri, porta dell'host compresi i registri della macchina in corsa, larghezza dei campi, buffer degli XSEND, banco di prova): 75 presi, in 1.100 + 1.205 + 1.299 s. Conta come preso solo una differenza col modello o una prova fallita (non un errore del modello o del generatore). I 9 guasti dei campi tagliati (indirizzo del programma 11 bit, base 6, casella 6 e 8, core d'arrivo 4, NOP 8, 9 e 15, registro d'arrivo 6) li prendono i programmi larghi e le prove dirette aggiunte; il buffer degli XSEND di 256 voci lo prende la prova del buffer pieno; un Vcycle un ciclo più lungo lo prende il controllo della durata (VCPL cicli di corsa, VCPL + 4 in tutto), nuovo nel banco. Il bit 4 degli errori lo accende il guasto "coda del programma corta" (`bit_coda_vuota`, errori 0b10000) |
 
 Chip veri, da `lab/rtl-fpga/fase3` (`python programmi/prova_v2.py FNX --rtl ...`): a ogni ciclo gli effetti del
 core RTL uguali al modello, a ogni Vcycle lo stato intero uguale al modello e lo stato per nome uguale all'interprete
@@ -67,10 +67,10 @@ della fase 1.
 | Chip | FNX-IR (sha256) | k, toro, VCPL | Vcycle | Esito |
 | --- | --- | --- | --- | --- |
 | PicoRV32, firmware intero (`--pico`) | 42c73f1085104117 | 8, 3 × 3, 587 | 621.533 | tutto uguale; firmware "ok", fine 3331305460, come la fase 1; 406.420.983 cicli RTL (814 Vcycle/s con il modello, con le prove dei guasti in parallelo sulla macchina: circa 13 min di corsa; 1.037 Vcycle/s nella corsa del giro 1, da sola); 126 letture complete con N1 (ogni 5.000 Vcycle e dopo l'ultimo), l'ultima in 0,1 s: se tutte uguali, circa il 2% della corsa (STIMATO) |
-| Rocket piccolo (`--cicli-rif 24000 --ogni-n1 12000`, reset nei primi 20 cicli; FNX-IR da `fase1/prova_rocket.py` con il FIRRTL di `installa-rocket.sh`) | 4041872d83d8be5f | 64, 8 × 8, 1.232 | 24.000 | tutto uguale; 36.972.627 cicli RTL (73 Vcycle/s con modello e interprete, circa 5 min 30 s di corsa); 3 letture complete con N1 (Vcycle 0, 12.000 e dopo l'ultimo), l'ultima in 7,0 s: se tutte uguali, circa il 6,3% della corsa (STIMATO) |
+| Rocket piccolo (`--cicli-rif 24000 --ogni-n1 12000`, reset nei primi 20 cicli; FNX-IR da `fase1/prova_rocket.py` con il FIRRTL di `installa-rocket.sh`) | 4041872d83d8be5f | 64, 8 × 8, 1.232 | 24.000 | tutto uguale; 36.972.627 cicli RTL (73 Vcycle/s con modello e interprete, circa 5 min 30 s di corsa); 3 letture complete con N1 (Vcycle 0, 12.000 e dopo l'ultimo), l'ultima in 7,0 s: se tutte uguali, circa il 6-7% della corsa (STIMATO) |
 
 Tutte le prove di questa pagina, chip compresi, sono rifatte con il codice finale dopo il giro 1 della revisione
-e di nuovo dopo il giro 2 (21/12, log in `/tmp/giro2/` e `/tmp/giro3/`, non nel repo). Rispetto alla prima corsa i cicli RTL sono di più di un ciclo per core
+e di nuovo dopo il giro 2 e dopo il giro 3 (21/12, log in `/tmp/giro2/`, `/tmp/giro3/` e `/tmp/giro4/`, non nel repo; i Vcycle/s e i tempi delle letture scritti per i chip sono della corsa in `/tmp/giro3/`, quella in `/tmp/giro4/` hanno dato gli stessi cicli RTL con la macchina più carica). Rispetto alla prima corsa i cicli RTL sono di più di un ciclo per core
 a ogni Vcycle (PicoRV32 + 9 × 621.533, Rocket + 64 × 24.000): è la lettura del numero di XSEND di ogni core con la
 porta dell'host, aggiunta per il guasto "buffer XSEND non azzerato".
 
@@ -95,6 +95,7 @@ file e domanda). Codex non c'è. Solo rilievi provati (comando, test o controese
 | --- | --- | --- | --- |
 | 1 | 0/0/2/2 (`gstack/07-review-P3-P7.md`) | 0/0/2/2 (`gstack/revisore-esterno-P3-P7-giro1.md`) | PULITO tutti e due; medi e bassi corretti sotto |
 | 2 | 0/0/0/1 (`gstack/08-review-P3-P7-giro2.md`) | 0/0/0/3 (`gstack/revisore-esterno-P3-P7-giro2.md`) | PULITO tutti e due; bassi corretti sotto |
+| 3 | 0/0/0/0 (`gstack/09-review-P3-P7-giro3.md`) | 0/0/0/1 (`gstack/revisore-esterno-P3-P7-giro3.md`) | PULITO tutti e due; il basso corretto sotto |
 
 Rilievi del giro 1 (confermati: tutti; nessuno ribaltato) e correzioni:
 
@@ -115,5 +116,13 @@ Rilievi del giro 2 (confermati: tutti) e correzioni:
 | B (tutti e due) "tori più grandi di 8 × 8 e più di 2 FPGA provati con Rocket": falso | frase corretta: non provati | testo |
 | Note: durata del Vcycle non controllata; commento del predicato (V, non C); "senza scontro" provato solo in x | controllo della durata nel banco e guasto "Vcycle un ciclo più lungo"; commento corretto; "senza scontro" per tutti e 3 i casi | preso; `test_n1.py` 8/8 |
 
-Dopo le prove del giro 2 è cambiato solo il testo di un messaggio d'errore del banco (cicli "in tutto" contati con
-il ciclo finale); rifatti con quel banco `test_n1.py` (8/8) e il guasto "Vcycle un ciclo più lungo" (preso).
+Dopo le prove del giro 2 è cambiato il testo di un messaggio d'errore del banco (cicli "in tutto" contati con il
+ciclo finale); dopo il giro 3 il banco ha il comando in corsa di sola lettura e la costante `NPREP`: tutte le prove
+sono rifatte con il banco finale (`/tmp/giro4/`).
+
+Rilievo del giro 3 (confermato) e correzione:
+
+| Rilievo | Correzione | Prova |
+| --- | --- | --- |
+| B (esterno) `CL-bozza.md` diceva provato "tutto", ma 6 comportamenti dei registri della macchina a motore in corsa non li provava nessuna prova (6 guasti non presi) | `prova_registri_della_macchina_in_corsa` in `test_n1.py` e 6 guasti nuovi (scrittura dei registri della macchina senza errore, lettura di un core senza errore, VCPL scritto in corsa, errori spenti in corsa, ciclo letto male, stato 1 in corsa); il comando in corsa del banco può ora anche solo leggere | vedi Guasti |
+| Note: 6,3% di Rocket (viene 6,4-6,7%); il 4 di NPREP scritto a mano nel banco; import ripetuti in `test_n1.py` | "circa il 6-7%"; costante `NPREP` nel banco; import in una funzione sola | testo, `test_n1.py` |
