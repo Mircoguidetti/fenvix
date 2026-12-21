@@ -34,6 +34,21 @@ def errore(m):
 
 
 def main():
+    try:
+        corpo()
+    except Exception as e:                       # una rottura a metà è un ERRATO, non una traccia
+        errore(f'la prova si è rotta: {type(e).__name__}: {e}')
+    finally:
+        for t in TEMP:
+            shutil.rmtree(t, ignore_errors=True)
+    print('PROVA MISURA: ' + ('OK' if ok else 'FALLITA'))
+    sys.exit(0 if ok else 1)
+
+
+TEMP = []
+
+
+def corpo():
     # 1. rimescola
     g = fnx.leggi_testo(PI.caso())
     h, rin = MS.rimescola(copy.deepcopy(g), 1, lambda n: MS.CONTATORE in n)
@@ -90,6 +105,7 @@ def main():
         errore('vcpl_senza conta uno spostamento non tenuto')
     # 4. carica
     t = tempfile.mkdtemp()
+    TEMP.append(t)
     MS.salva(f'{t}/d.pkl', {'fnx_sha': 'aaa', 'blocco_pozzo': {}})
     try:
         MS.carica(f'{t}/d.pkl', 'bbb')
@@ -112,14 +128,17 @@ def main():
         # (b): la divisione salvata di un altro FNX-IR diviso ferma con 2 (stesso file d'ingresso, impronta diversa)
         import pickle
         sb = f'{t}/div-A2-s2.pkl'
-        x = pickle.load(open(sb, 'rb'))
-        MS.salva(sb, dict(x, impronta='altra'))
-        r = subprocess.run([py, '-I', os.path.join(QUI, 'misura.py'), f'{t}/mano.fnx', 'A2', '80', 'b', 's2',
-                            '--divisione-oggi', f'{t}/div-oggi.pkl', '--uscita', f'{t}/y.txt'],
-                           capture_output=True, text=True)
-        if r.returncode != 2 or 'MISURA SI FERMA' not in r.stdout:
-            errore(f'(b): divisione salvata con un\'altra impronta non ferma: {r.returncode} {r.stdout[-200:]}')
-        MS.salva(sb, x)
+        x = pickle.load(open(sb, 'rb')) if os.path.exists(sb) else None
+        if x is None:
+            errore('(b): la divisione salvata di A2 s2 non c\'è')
+        else:
+            MS.salva(sb, dict(x, impronta='altra'))
+            r = subprocess.run([py, '-I', os.path.join(QUI, 'misura.py'), f'{t}/mano.fnx', 'A2', '80', 'b', 's2',
+                                '--divisione-oggi', f'{t}/div-oggi.pkl', '--uscita', f'{t}/y.txt'],
+                               capture_output=True, text=True)
+            if r.returncode != 2 or 'MISURA SI FERMA' not in r.stdout:
+                errore(f'(b): divisione salvata con un\'altra impronta non ferma: {r.returncode} {r.stdout[-200:]}')
+            MS.salva(sb, x)
         if len(out) == 4:
             coppie = lambda c: [out[c][f'coppie_da_{q}'] for q in range(8)]
             if coppie('oggi 96 a a0') != coppie('oggi 96 a a1'):
@@ -138,9 +157,6 @@ def main():
             errore(f'misura non si ferma con la divisione di un altro FNX-IR: {r.returncode} {r.stdout[-200:]}')
     else:
         print('KaHyPar non c\'è: parte 5 saltata')
-    shutil.rmtree(t)
-    print('PROVA MISURA: ' + ('OK' if ok else 'FALLITA'))
-    sys.exit(0 if ok else 1)
 
 
 if __name__ == '__main__':

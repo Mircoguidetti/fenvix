@@ -43,9 +43,11 @@ END {
       if (d[1] == "vcpl_senza_sposta") mv2 = d[2]
     }
     close(matrice)
-    if (vcpl_da != "") { mv1 = ""; mv2 = ""
-      while ((getline r < vcpl_da) > 0) { nc = split(r, d, /[ \t]+/); if (d[1] == "vcpl") mv1 = d[2]; if (d[1] == "vcpl_senza_sposta") mv2 = d[2] }
-      close(vcpl_da) }
+    if (vcpl_da != "") { mv1 = ""; mv2 = ""; na = 0
+      while ((getline r < vcpl_da) > 0) { nc = split(r, d, /[ \t]+/); if (d[1] ~ /^coppie_da_[0-7]$/ && nc == 9) na++
+        if (d[1] == "vcpl") mv1 = d[2]; if (d[1] == "vcpl_senza_sposta") mv2 = d[2] }
+      close(vcpl_da)
+      if (na != 8 || mv1 !~ /^[1-9][0-9]*$/ || mv2 !~ /^[1-9][0-9]*$/) { print "MANCA: 8 righe coppie_da_ e i due VCPL in " vcpl_da; exit 2 } }
     if (nr != 8 || mv1 !~ /^[1-9][0-9]*$/ || mv2 !~ /^[1-9][0-9]*$/) { print "MANCA: 8 righe coppie_da_ e i due VCPL in " matrice; exit 2 }
     W = 0; RHI = 0
     for (q = 0; q < 8; q++) { if (rs[q] > W) W = rs[q]; if (cs[q] > RHI) RHI = cs[q] }
@@ -81,7 +83,8 @@ END {
     }
     close(dati)
     if (per == "" || nch != 2 || lx == "") { print "MANCA: obiettivo, lr10_x86 o VCPL in " dati; exit 2 }
-    if (matrice != "") { chi = (vcpl_da != "") ? "byte di questa compilazione, VCPL dell'altra" : "questa compilazione"
+    if (matrice != "") { bda = vcpl_da; sub(/.*\//, "", bda)
+                         chi = (vcpl_da != "") ? "byte di questa compilazione, VCPL di " bda : "questa compilazione"
                          nch = 2; cn[1] = chi ", con lo spostamento"; cv[1] = mv1
                          cn[2] = chi ", senza spostamento"; cv[2] = mv2 }
     for (q = 1; q <= nch; q++) for (j = 1; j <= nm; j++) {

@@ -124,8 +124,8 @@ PV=$(python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/mat.txt --vcpl-da $T/alt
 AV=$(awk -v dati=$DATI -v matrice=$T/mat.txt -v vcpl_da=$T/altro.txt -f $QUI/otto.awk $TAR $T/mano.txt)
 # 250 x (35,958 - 6,4757) / 5000 = 1,474 e 250 x (35,958 - 3,0342) / 5000 = 1,646
 # senza spostamento (VCPL 5100): 250 x (35,958 - 6,4757) / 5100 = 1,445 e 250 x (35,958 - 3,0342) / 5100 = 1,614
-for r in "PCIM diretto: t_x(8) fra 3.03 e 6.48 µs" "byte di questa compilazione, VCPL dell'altra, con lo spostamento (VCPL 5000), PCIM diretto: 250 MHz 1.47-1.65" \
-         "byte di questa compilazione, VCPL dell'altra, senza spostamento (VCPL 5100), PCIM diretto: 250 MHz 1.45-1.61"; do
+for r in "PCIM diretto: t_x(8) fra 3.03 e 6.48 µs" "byte di questa compilazione, VCPL di altro.txt, con lo spostamento (VCPL 5000), PCIM diretto: 250 MHz 1.47-1.65" \
+         "byte di questa compilazione, VCPL di altro.txt, senza spostamento (VCPL 5100), PCIM diretto: 250 MHz 1.45-1.61"; do
   grep -qF "$r" <<<"$PV" || { echo "MANCA (python, --vcpl-da): $r"; ok=0; }
   grep -qF "$r" <<<"$AV" || { echo "MANCA (awk, vcpl_da): $r"; ok=0; }
 done
@@ -134,4 +134,14 @@ python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/mat.txt --vcpl-da $T/zero.txt
 awk -v dati=$DATI -v matrice=$T/mat.txt -v vcpl_da=$T/zero.txt -f $QUI/otto.awk $TAR $T/mano.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: vcpl_da con VCPL 0 non si ferma (awk)"; ok=0; }
 awk -v dati=$DATI -v vcpl_da=$T/altro.txt -f $QUI/otto.awk $TAR $T/mano.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: vcpl_da senza matrice non si ferma (awk)"; ok=0; }
 python3 $QUI/otto.py $T/mano.txt $TAR --vcpl-da $T/altro.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: --vcpl-da senza --matrice non si ferma (python)"; ok=0; }
+# file vcpl-da senza una delle due righe VCPL, senza righe coppie_da_, e file che non ci sono: tutti e due con 2
+grep -v '^vcpl ' $T/altro.txt > $T/senza1.txt; grep -v '^vcpl_senza_sposta ' $T/altro.txt > $T/senza2.txt
+grep -v '^coppie_da_' $T/altro.txt > $T/senzac.txt
+for f in senza1 senza2 senzac nonce; do
+  python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/mat.txt --vcpl-da $T/$f.txt > $T/o.txt 2>&1; [ $? = 2 ] || { echo "ERRATO: --vcpl-da $f non si ferma con 2 (python)"; ok=0; }
+  awk -v dati=$DATI -v matrice=$T/mat.txt -v vcpl_da=$T/$f.txt -f $QUI/otto.awk $TAR $T/mano.txt > $T/o.txt 2>&1; [ $? = 2 ] || { echo "ERRATO: vcpl_da $f non si ferma con 2 (awk)"; ok=0; }
+  grep -q "$f.txt" $T/o.txt || { echo "ERRATO: il messaggio di awk non nomina $f.txt"; ok=0; }
+done
+python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/nonce.txt > $T/o.txt 2>&1; [ $? = 2 ] || { echo "ERRATO: --matrice di un file che non c'è non si ferma con 2 (python)"; ok=0; }
+awk -v dati=$DATI -v matrice=$T/nonce.txt -f $QUI/otto.awk $TAR $T/mano.txt > $T/o.txt 2>&1; [ $? = 2 ] || { echo "ERRATO: matrice di un file che non c'è non si ferma con 2 (awk)"; ok=0; }
 [ $ok = 1 ] && echo "PROVA OTTO: OK" || { echo "PROVA OTTO: FALLITA"; exit 1; }

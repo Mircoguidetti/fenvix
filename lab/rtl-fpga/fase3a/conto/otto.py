@@ -111,7 +111,12 @@ def matrice(nome):
     """(scrittore più carico, lettore più carico, lettore medio) in B a blocchi da 64 B per coppia, e i VCPL, da
     un'uscita di a2/misura.py (righe `coppie_da_<o> p0 ... p7`, parole da 16 bit)."""
     v, par = {}, {}
-    for r in open(nome):
+    try:
+        righe_file = open(nome).read().splitlines()
+    except (OSError, UnicodeDecodeError):
+        print(f'MANCA: non si legge il file {nome}')
+        sys.exit(2)
+    for r in righe_file:
         x = r.split()
         if len(x) >= 2:
             v[x[0]] = x[1:]
@@ -152,7 +157,7 @@ def main():
             print('MANCA: --vcpl-da vuole --matrice e un file')
             sys.exit(2)
         vcpl_m = matrice(sys.argv[j + 1])[3]
-        da_altro = True
+        da_altro = os.path.basename(sys.argv[j + 1])
         del sys.argv[j:j + 2]
     if len(sys.argv) < 2:
         print(__doc__)
@@ -232,7 +237,7 @@ def main():
     print(f'Soglia (fase 2, numeri/soglia.py da fuori): ciclo RTL {periodo:.2f} µs; budget di scambio del piano v3 '
           f'14,68 µs (STIMATO nel piano v3). Margine = clock x (ciclo - t_x) / VCPL; sopra 1 si arriva all\'obiettivo:')
     if vcpl_m:                                   # con --matrice: il VCPL di quella compilazione
-        chi = 'byte di questa compilazione, VCPL dell\'altra' if da_altro else 'questa compilazione'
+        chi = f'byte di questa compilazione, VCPL di {da_altro}' if da_altro else 'questa compilazione'
         scelti = [{'nome': f'{chi}, {n}', 'vcpl': v} for n, v in vcpl_m.items()]
     else:
         scelti = [c for c in chip if c['nome'] in ('64core-F8-k80', '64core-F8-k96')]
