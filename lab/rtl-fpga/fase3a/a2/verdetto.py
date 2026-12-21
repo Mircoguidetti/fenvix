@@ -24,10 +24,14 @@ La regola:
      la stessa regola del punto 4.
   6. Verdetto: "A2 tiene" se A2 passa a k 80 e a k 96; altrimenti "piano B".
   7. Si stampa anche quanto spesso il punto 5 darebbe "passa" per caso, se A2 non cambiasse niente (STIMATO, con una
-     simulazione a seme fisso, vedi per_caso): due rumori presi da oggi, quello dell'ordine dei registri (sa, da oggi
-     (a), stessa divisione) e quello del seme di KaHyPar (sb, da oggi (b), divisioni diverse). Non cambia il verdetto.
-     Si avvisa se un insieme ha 3 VCPL uguali (vuol dire che il rimescolamento non ha cambiato niente: senza rumore
-     d'ordine il "per caso" sale, circa al 18 % secondo il giro 6).
+     simulazione a seme fisso, vedi per_caso). Rumori presi dai dati: quello dell'ordine dei registri per ogni
+     circuito (sa di oggi da oggi (a), sa di A2 da A2 (a): stessa divisione, cambia solo l'ordine) e quello del seme
+     di KaHyPar (sb, da oggi (b), divisioni diverse). Non cambia il verdetto. Se oggi (a) o A2 (a) ha 3 margini
+     uguali (stessi VCPL e t_x) si avvisa: il rimescolamento non ha cambiato niente in quel circuito. Se succede solo a oggi, il "per caso" sale
+     (circa 17-23 %, giro 7) e il programma lo conta già, perché usa il rumore d'ordine di ogni circuito.
+  Controlli dell'ingresso (uscita 2): 7 campi, circuito, k e divisione noti, righe uniche e complete, numeri finiti,
+  VCPL > 0, t_x leggero <= t_x pesante, t_x di almeno 1.000 ns (un viaggio PCIe è 1,37 µs, MISURATO nella fase 3a:
+  un t_x più piccolo vuol dire quasi sempre µs scritti al posto di ns), margini finiti.
 Uso: python3 -I verdetto.py FILE [dati.txt]   (esce con 2 se l'ingresso non è completo)
 """
 import math
@@ -38,6 +42,7 @@ import sys
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 DATI = os.path.join(QUI, '..', '..', 'fase2', 'numeri', 'dati.txt')
+TX_MIN_NS = 1000
 ATTESI = {('oggi', 'a'): ['a0', 'a1', 'a2'], ('oggi', 'b'): ['s2', 's3'],
           ('A2', 'a'): ['a0', 'a1', 'a2'], ('A2', 'b'): ['s1', 's2', 's3']}
 
@@ -49,8 +54,8 @@ def ferma(msg):
 
 def ciclo_ns(dati):
     try:
-        righe = open(dati).read().splitlines()
-    except OSError as e:
+        righe = open(dati, encoding='utf-8').read().splitlines()
+    except (OSError, UnicodeDecodeError) as e:
         ferma(f'non si legge {dati}: {e}')
     for r in righe:
         p = r.split()
@@ -61,6 +66,8 @@ def ciclo_ns(dati):
                 ferma(f'obiettivo_hz non valido in {dati}')
             if not math.isfinite(hz) or hz <= 0:
                 ferma(f'obiettivo_hz deve essere un numero positivo, in {dati} vale {p[1]}')
+            if not math.isfinite(1e9 / hz):
+                ferma(f'obiettivo_hz troppo piccolo in {dati}')
             return 1e9 / hz
     ferma(f'manca obiettivo_hz in {dati}')
 
@@ -68,8 +75,8 @@ def ciclo_ns(dati):
 def leggi(nome):
     righe = {}
     try:
-        testo = open(nome).read().splitlines()
-    except OSError as e:
+        testo = open(nome, encoding='utf-8').read().splitlines()
+    except (OSError, UnicodeDecodeError) as e:
         ferma(f'non si legge {nome}: {e}')
     for n, r in enumerate(testo, 1):
         r = r.split('#')[0].split()
@@ -88,8 +95,10 @@ def leggi(nome):
             ferma(f'riga {n}: numeri non validi')
         if not all(math.isfinite(x) for x in v):
             ferma(f'riga {n}: numero non finito (nan o inf)')
-        if v[0] <= 0 or v[1] < 0 or v[1] > v[2]:
-            ferma(f'riga {n}: VCPL non positivo, t_x negativo o t_x leggero più alto del pesante')
+        if v[0] <= 0 or v[1] > v[2]:
+            ferma(f'riga {n}: VCPL non positivo o t_x leggero più alto del pesante')
+        if v[1] < TX_MIN_NS:
+            ferma(f'riga {n}: t_x sotto {TX_MIN_NS} ns (un viaggio PCIe è 1,37 µs): unità sbagliata?')
         righe[(c, k, d, i)] = v
     for k in ('80', '96'):
         for (c, d), ids in ATTESI.items():
@@ -106,6 +115,8 @@ def margini(righe, ciclo, c, k, d):
     for i in ids:
         v, tl, tp = righe[(c, k, dd(i), i)]
         out.append((250 * (ciclo - tp) / v, 250 * (ciclo - tl) / v))   # (pesante, leggero), clock 250 MHz
+        if not all(math.isfinite(x) for x in out[-1]):
+            ferma(f'{c} k {k} ({d}) {i}: margine non finito (VCPL troppo piccolo?)')
     return out
 
 
@@ -141,26 +152,27 @@ def passa(oggi, a2a, a2b):
     return True, ok[0], g
 
 
-def rumori(oa, ob):
-    """punto 7: sa = deviazione dei 3 margini pesanti di oggi (a) (una divisione, cambia solo l'ordine dei registri);
-    sb = quanto in più varia oggi (b) (a0, s2, s3: tre divisioni), sb^2 = dev(b)^2 - sa^2, mai sotto 0. Tre valori
-    per insieme: è una stima grossolana, ed è per questo che il numero è STIMATO."""
+def rumori(oa, ob, na):
+    """punto 7: sa_oggi e sa_A2 = deviazione dei 3 margini pesanti di oggi (a) e di A2 (a) (una divisione, cambia
+    solo l'ordine dei registri); sb = quanto in più varia oggi (b) (a0, s2, s3: tre divisioni), sb^2 = dev(b)^2 -
+    sa_oggi^2, mai sotto 0 (se (b) varia meno di (a), il seme non aggiunge niente). Tre valori per insieme: è una
+    stima grossolana, ed è per questo che il numero è STIMATO."""
     da = statistics.stdev(m[0] for m in oa)
     db = statistics.stdev(m[0] for m in ob)
-    return da, math.sqrt(max(0.0, db * db - da * da))
+    return da, statistics.stdev(m[0] for m in na), math.sqrt(max(0.0, db * db - da * da))
 
 
-def per_caso(oa, ob, prove=100000, seme=1):
+def per_caso(oa, ob, na, prove=100000, seme=1):
     """punto 7: quante volte il punto 5 darebbe 'passa' se A2 fosse uguale a oggi. Modello (lo stesso del giro 6,
     docs/rtl-fpga/fase3a/a2/gstack/06-plan-eng-review.md, nullo.py): margine pesante = M + q + e, con q il rumore
-    della divisione (normale, deviazione sb) ed e quello dell'ordine (normale, deviazione sa); la legge normale è una
-    scelta, non una misura.
+    della divisione (normale, deviazione sb) ed e quello dell'ordine (normale, deviazione sa_oggi per oggi e sa_A2
+    per A2); la legge normale è una scelta, non una misura.
       oggi (a) = q1 + e, tre volte (divisione di oggi fissata); oggi (b) = la prima di (a) e due divisioni nuove;
       A2 (a) = q1 + e, tre volte (A2 (a) usa la stessa divisione di oggi); A2 (b) = tre divisioni nuove.
     Il margine leggero si muove con il pesante (stessa divisione, stesso rumore): uno scarto fisso fra i due non
     cambia nessun giudizio, quindi si usa lo stesso numero per tutti e due. Per lo stesso motivo M non conta e si
-    prende 0. Se sa = sb = 0 tutti i margini sono uguali e il risultato è 0."""
-    sa, sb = rumori(oa, ob)
+    prende 0. Se tutti i rumori sono 0 tutti i margini sono uguali e il risultato è 0."""
+    sa, sn, sb = rumori(oa, ob, na)
     r = random.Random(seme)
     mg = lambda x: (x, x)
     n = 0
@@ -169,11 +181,11 @@ def per_caso(oa, ob, prove=100000, seme=1):
         xa = [mg(q1 + r.gauss(0, sa)) for _ in range(3)]
         xb = [xa[0], mg(q2 + r.gauss(0, sa)), mg(q3 + r.gauss(0, sa))]
         oggi = xa if scegli(xa, xb) == 'a' else xb
-        a2a = [mg(q1 + r.gauss(0, sa)) for _ in range(3)]
-        a2b = [mg(r.gauss(0, sb) + r.gauss(0, sa)) for _ in range(3)]
+        a2a = [mg(q1 + r.gauss(0, sn)) for _ in range(3)]
+        a2b = [mg(r.gauss(0, sb) + r.gauss(0, sn)) for _ in range(3)]
         if passa(oggi, a2a, a2b)[0]:
             n += 1
-    return n / prove, sa, sb
+    return n / prove, sa, sn, sb
 
 
 def main():
@@ -195,13 +207,13 @@ def main():
             print(f'  A2 ({d}): pesante {campo(m[("A2", d)], 0)} -> {g[d][0]}; leggero {campo(m[("A2", d)], 1)} -> '
                   f'{g[d][1]}')
         print(f'  A2 a k {k}: ' + (f'passa, con la divisione ({d2})' if ok else 'non passa'))
-        for (c, d), ids in ATTESI.items():
-            vs = {righe[(c, k, d, i)][0] for i in ids}
-            if len(ids) == 3 and len(vs) == 1:
-                print(f'  AVVISO: {c} ({d}) a k {k} ha 3 VCPL uguali: il rimescolamento non ha cambiato niente?')
-        p, sa, sb = per_caso(m[('oggi', 'a')], m[('oggi', 'b')])
-        print(f'  "passa" per caso se A2 non cambiasse niente: {100 * p:.1f} % (STIMATO, simulazione con seme 1; '
-              f'rumore d\'ordine sa = {sa:.4g}, rumore del seme sb = {sb:.4g})')
+        for c in ('oggi', 'A2'):
+            if len({x[0] for x in m[(c, 'a')]}) == 1:
+                print(f'  AVVISO: {c} (a) a k {k} ha 3 margini uguali (stessi VCPL e t_x): il rimescolamento dei '
+                      f'registri non ha cambiato niente in questo circuito (rumore d\'ordine 0)')
+        p, sa, sn, sb = per_caso(m[('oggi', 'a')], m[('oggi', 'b')], m[('A2', 'a')])
+        print(f'  "passa" per caso se A2 non cambiasse niente: {100 * p:.2f} % (STIMATO, simulazione con seme 1; '
+              f'rumore d\'ordine sa oggi = {sa:.4g}, sa A2 = {sn:.4g}, rumore del seme sb = {sb:.4g})')
     print('VERDETTO: ' + ('A2 tiene' if tutti else 'piano B'))
 
 

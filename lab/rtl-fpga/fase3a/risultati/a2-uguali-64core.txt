@@ -1,0 +1,28 @@
+# python3 -I a2/uguali.py rocket.fnx (64 core, sha256 cc58e734...) a2.fnx (impacchetta.py), 20 semi x 20 cicli, modo tabella, 21/12/2026 (MISURATO)
+STRUTTURA UGUALE: 1548772 nodi vecchi abbinati, 2240 contatori in 140 registri nuovi
+seme 0: 20 cicli uguali; contatori impacchettati cambiati: 0 su 2240
+seme 1: 20 cicli uguali; contatori impacchettati cambiati: 0 su 2240
+seme 2: 20 cicli uguali; contatori impacchettati cambiati: 0 su 2240
+seme 3: 20 cicli uguali; contatori impacchettati cambiati: 0 su 2240
+seme 4: 20 cicli uguali; contatori impacchettati cambiati: 1 su 2240
+seme 5: 20 cicli uguali; contatori impacchettati cambiati: 0 su 2240
+seme 6: 20 cicli uguali; contatori impacchettati cambiati: 1 su 2240
+seme 7: 20 cicli uguali; contatori impacchettati cambiati: 1 su 2240
+seme 8: 20 cicli uguali; contatori impacchettati cambiati: 0 su 2240
+seme 9: 20 cicli uguali; contatori impacchettati cambiati: 1 su 2240
+seme 10: 20 cicli uguali; contatori impacchettati cambiati: 1 su 2240
+seme 11: 20 cicli uguali; contatori impacchettati cambiati: 0 su 2240
+seme 12: 20 cicli uguali; contatori impacchettati cambiati: 0 su 2240
+seme 13: 20 cicli uguali; contatori impacchettati cambiati: 0 su 2240
+seme 14: 20 cicli uguali; contatori impacchettati cambiati: 1 su 2240
+seme 15: 20 cicli uguali; contatori impacchettati cambiati: 1 su 2240
+seme 16: 20 cicli uguali; contatori impacchettati cambiati: 1 su 2240
+seme 17: 20 cicli uguali; contatori impacchettati cambiati: 1 su 2240
+seme 18: 20 cicli uguali; contatori impacchettati cambiati: 1 su 2240
+seme 19: 20 cicli uguali; contatori impacchettati cambiati: 0 su 2240
+SIMULAZIONE UGUALE: 20 semi x 20 cicli
+UGUALI: OK
+
+real	9m5.649s
+user	8m27.171s
+sys	0m36.919s
