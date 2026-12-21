@@ -1,0 +1,9 @@
+# Verilator multithread (MISURATO) e noi (STIMATO, NUMERI.md §2) / Verilator migliore, per macchina
+risultati/mt-macchina-1.txt grande: 1 thread 280000 cicli/s (1 volte 1 thread), 2 thread 349000 cicli/s (1.25 volte 1 thread), 2 fisso thread 322000 cicli/s (1.15 volte 1 thread), 4 thread 378000 cicli/s (1.35 volte 1 thread), 4 fisso thread 369000 cicli/s (1.32 volte 1 thread); migliore 4 thread 378000; noi/Verilator migliore 0.452
+risultati/mt-macchina-1.txt 64: 1 thread 1310 cicli/s (1 volte 1 thread), 2 thread 2680 cicli/s (2.05 volte 1 thread), 2 fisso thread 2560 cicli/s (1.95 volte 1 thread), 4 thread 4160 cicli/s (3.18 volte 1 thread), 4 fisso thread 4520 cicli/s (3.45 volte 1 thread); migliore 4 fisso thread 4520; noi/Verilator migliore 16.2 10.2 18.9
+risultati/mt-macchina-2.txt grande: 1 thread 252000 cicli/s (1 volte 1 thread), 2 thread 203000 cicli/s (0.806 volte 1 thread), 2 fisso thread 194000 cicli/s (0.77 volte 1 thread), 4 thread 183000 cicli/s (0.726 volte 1 thread), 4 fisso thread 180000 cicli/s (0.714 volte 1 thread); migliore 1 thread 252000; noi/Verilator migliore 0.679
+risultati/mt-macchina-2.txt 64: 1 thread 879 cicli/s (1 volte 1 thread), 2 thread 1490 cicli/s (1.7 volte 1 thread), 2 fisso thread 1510 cicli/s (1.72 volte 1 thread), 4 thread 2180 cicli/s (2.48 volte 1 thread), 4 fisso thread 2190 cicli/s (2.49 volte 1 thread); migliore 4 fisso thread 2190; noi/Verilator migliore 33.3 21.1 39
+risultati/mt-macchina-1.txt 64 migliore 4520 cicli/s (4 fisso) noi/Verilator (t_x 2 us) 16.2
+risultati/mt-macchina-1.txt grande migliore 378000 cicli/s (4) noi/Verilator (t_x 2 us) 0.452
+risultati/mt-macchina-2.txt grande migliore 252000 cicli/s (1) noi/Verilator (t_x 2 us) 0.679
+risultati/mt-macchina-2.txt 64 migliore 2190 cicli/s (4 fisso) noi/Verilator (t_x 2 us) 33.3
