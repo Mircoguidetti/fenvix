@@ -89,10 +89,13 @@ misura() { # $@ = argomenti di misura; righe FNX sulla console, tutta l'uscita i
   [ $rc = 0 ] || dice "misura_uscita|codice=$rc|$*"
   return $rc; }
 # 5. misure PCIM sull'immagine con l'XDMA Shell; se c'è un errore si ricarica l'immagine e si riprova una volta
-PCIM=no
+# M8 e M6 non usano il generatore PCIM: vanno in una chiamata a parte, così un errore PCIM non le butta dal conto
+# (otto.py e otto.awk usano solo le chiamate con errori=0) e restano anche per il piano C1
+PCIM=no; ALTRE=no
 for tentativo in 1 2; do
   carica $AGFI 0xf001 || continue
-  misura --solo M8,M5,M6,M1,M2,M3,M4 && { PCIM=si; break; }
+  [ $ALTRE = no ] && { misura --solo M8,M6; ALTRE=si; }
+  misura --solo M5,M1,M2,M3,M4 && { PCIM=si; break; }
   dice "riprova|tentativo $tentativo fallito|$(minuti)min"
 done
 # 5b. M9 con due nodi NUMA: M1 e M2 col buffer sull'altro nodo (righe M1_ALTRO, M2_ALTRO); con un nodo resta STIMATO

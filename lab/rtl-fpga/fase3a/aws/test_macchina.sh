@@ -45,8 +45,9 @@ cat > $T/misura.sh <<EOS
 echo "\$*" >> $T/argomenti.log
 env | grep -E '^(FNX_CLI|PATH|LD_LIBRARY_PATH)=' > $T/env-misura.txt
 [ -f $T/guasto_sempre ] && export FNX_GUASTO=slverr
-[ -f $T/guasto_una ] && { rm $T/guasto_una; export FNX_GUASTO=slverr; }
+case "\$*" in *M1*) [ -f $T/guasto_una ] && { rm $T/guasto_una; export FNX_GUASTO=slverr; };; esac   # il guasto tocca la chiamata PCIM
 [ -f $T/xdma_ok ] || export FNX_SENZA_DMA=1
+case "\$*" in *"--base 0x1100"*) export FNX_FINTA_SDE=1; unset FNX_GUASTO;; esac   # piano C1: la finta fa cl_sde, che risponde
 [ -f $T/molti_errori ] && { echo "FNX|INIZIO_MISURA|finta"; for i in 1 2 3 4 5 6 7 8 9 10; do echo "FNX|ERRORE|prova \$i"; done; echo "FNX|FINE_MISURA|errori=10"; exit 1; }
 FNX_GIRI_BARRIERA=2000 exec $P --campioni 20 "\$@"
 EOS
@@ -79,7 +80,7 @@ no normale 'FNX|ERRORE'; no normale 'agfi-0925b211f5a81b071'; no normale 'FNX|ri
 s normale 'STUB shutdown -h +120'; s normale 'STUB shutdown -h +15'; s normale 'STUB setpci -s 0000:34:00.0 4.w=6'
 s normale 'STUB sysctl -q vm.nr_hugepages=8'; s normale 'STUB load -S 0 -I agfi-09d63a981b83fa3ea -H'
 grep -q 'STUB shutdown -c' $T/stub.log && { echo "ERRATO: il tetto viene annullato"; ok=0; }
-[ "$(sed -n 1p $T/argomenti.log)" = "--solo M8,M5,M6,M1,M2,M3,M4" ] && [ "$(sed -n 2p $T/argomenti.log)" = "--solo M7" ] \
+[ "$(sed -n 1p $T/argomenti.log)" = "--solo M8,M6" ] && [ "$(sed -n 2p $T/argomenti.log)" = "--solo M5,M1,M2,M3,M4" ] && [ "$(sed -n 3p $T/argomenti.log)" = "--solo M7" ] \
   || { echo "ERRATO (normale): argomenti $(tr '\n' ';' < $T/argomenti.log)"; ok=0; }
 [ -x $T/fnx/misura ] || { echo "MANCA: misura compilata contro l'SDK"; ok=0; }
 [ $(grep -c '^FNX|' $T/con-normale.txt) -le 60 ] || { echo "ERRATO: più di 60 righe sulla console"; ok=0; }
@@ -94,7 +95,11 @@ righe riprova
 touch $T/guasto_sempre; gira c1; ferma_freno 7200; rm -f $T/guasto_sempre
 c c1 'FNX|riprova|tentativo 2 fallito'; c c1 'FNX|immagine|agfi-0925b211f5a81b071|'; c c1 '|pcim=no|'; c c1 'FNX|M7|h2c'
 grep -qx -- '--base 0x1100 --ocl 0x2000=0x8 --solo M5,M1,M2,M3,M4' $T/argomenti.log || { echo "MANCA (c1): argomenti di cl_sde"; ok=0; }
-righe c1; [ $(grep -c '^FNX|' $T/con-c1.txt) -le 80 ] || { echo "ERRATO (c1): $(grep -c '^FNX|' $T/con-c1.txt) righe sulla console"; ok=0; }
+righe c1; c c1 'FNX|OCL|0x2000=0x8|riletto=0x8'; c c1 'FNX|M1|beat=64|'
+# il conto a 8 FPGA dalla console del piano C1: M5 dalla chiamata C1, M8 e M6 dalla loro chiamata (non buttate)
+O8=$(python3 $F3/conto/otto.py $T/con-c1.txt $F3/risultati/taratura.txt)
+grep -q "^PCIM diretto: t_x(8) fra" <<<"$O8" && grep -q "^con l'host (BAR4" <<<"$O8" || { echo "ERRATO (c1): conto a 8 FPGA incompleto: $O8" | head -5; ok=0; }
+ [ $(grep -c '^FNX|' $T/con-c1.txt) -le 80 ] || { echo "ERRATO (c1): $(grep -c '^FNX|' $T/con-c1.txt) righe sulla console"; ok=0; }
 # caso 3b: una chiamata con molti errori -> sulla console al più 6 righe di errore per chiamata e una riga che dice quante altre
 touch $T/molti_errori; gira errori; ferma_freno 7200; rm -f $T/molti_errori
 c errori 'FNX|ERRORE|altre 4 righe di errore in misura.log'; righe errori
