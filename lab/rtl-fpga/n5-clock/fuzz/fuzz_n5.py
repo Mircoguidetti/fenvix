@@ -9,7 +9,8 @@ giro 8 un sotto-modulo con parametro usato una o due volte (registro con lo stes
 le forme del giro 9: variabile scritta da una funzione void con argomento output, registro dentro una interface,
 memorie con elementi costanti e con dati, che tengono se stesse, scritte tutte insieme, di un elemento, in un
 sotto-modulo con parametro (costante per un valore del parametro), e blocchi `always_ff`; dal giro 11 commenti
-con `;` dentro le dichiarazioni dei registri e più dichiarazioni sulla stessa riga (forme del giro 10).
+con `;` dentro le dichiarazioni dei registri e più dichiarazioni sulla stessa riga (forme del giro 10); dal giro 12
+un commento `/* */` prima della dichiarazione con dentro la dichiarazione o il nome (forme del giro 11).
 Per ogni modulo: convertitore v2 (converti2 + abbassa, che usa i controlli della v0); se accetta, confronto ciclo per
 ciclo contro Verilator (copia 0, confronto stretto di tutti i registri e memorie, prova2.corsa) nei modi "v2"
 (Interprete2) e "v0" (interprete della fase 1 sul .fnx abbassato). Verilator è usato così com'è.
@@ -84,6 +85,19 @@ def genera(r):
         dich = [d + (f" /* {d.split()[2]}; registro */" if "\n" not in d
                      and r.random() < (0.7 if d.split()[2] in senza_iniziale else 0.3) else "") + ";"
                 for d in dich]
+        # giro 12 (revisori del giro 11): un commento `/* */` prima della dichiarazione, sulla stessa riga o su due
+        # righe, con dentro la stessa dichiarazione o il nome (Verilator conta il commento come una colonna)
+        prima = []
+        for d in dich:
+            k = r.random()
+            if "\n" in d or k >= 0.45:
+                prima.append(d)
+            elif k < 0.3:
+                # i commenti a blocco non si annidano: dentro va la dichiarazione senza il suo commento
+                prima.append(f"/*{re.sub(r' /[*][^*]*[*]/', '', d)}*/ {d}")
+            else:
+                prima.append(f"/* versione vecchia:\n            {d.split()[2]}; */ {d}")
+        dich = prima
         r.shuffle(dich)
         if r.random() < 0.6:
             riga = []

@@ -392,3 +392,8 @@ corse per giro, RIPORTATO dai revisori).
   commenti e stringhe, con una direttiva in mezzo lo 0 non si scrive (resta la sonda), le posizioni del MLIR tornano
   ai file veri. Effetto su PicoRV32: `eoi` e `pcpi_insn` (porte prima di un `ifdef` nell'intestazione) tornano alla
   sonda e circt-verilog li sostituisce con 0, come prima del giro 10: 6 registri in più invece di 8.
+- Giro 11 non pulito (1 critico per gstack, 1 alto per l'esterno, lo stesso: Verilator conta un commento `/* */`
+  come una colonna, e con il nome dentro il commento lo 0 finiva nel commento). Decisione di Mirco del 21/12 (card):
+  "Sì, correggo e giro 12". Il nome e la fine della dichiarazione si cercano in una copia senza commenti (stesse
+  colonne), i nomi con escape si riconoscono, se circt-verilog rifiuta le copie si riprova senza 0 (resta la sonda),
+  e D2/D6 legge la forma alla colonna giusta.

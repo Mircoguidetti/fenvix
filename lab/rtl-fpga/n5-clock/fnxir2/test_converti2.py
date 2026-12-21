@@ -192,6 +192,26 @@ CASI = {
     "discesa dopo un registro azzerato sulla stessa riga, accettata": (
         "reg [3:0] q1; reg [3:0] b = 4'd0; always @(posedge clk) q1 <= x[3:0]; "
         "always @(negedge clk) if (a) b <= b + 4'd1; assign y = {b, q1};", ["clk=2"], None),
+    # giro 11 (gstack/47, gstack/48): Verilator conta un commento `/* */` come una colonna; valori contro Verilator in
+    # prova-divisore/controesempi/risultato_giro12.txt e in test_forme
+    "commento a blocco prima del nome con il nome dentro accettato con 0": (
+        "/*reg [3:0] t;*/ reg [3:0] t;\n  always @(posedge clk) if (a) t <= 4'd4; assign y = {4'b0, t};",
+        ["clk=2"], None),
+    "commento a blocco su due righe prima del nome accettato con 0": (
+        "/* versione vecchia:\n            t; */ reg [3:0] t;\n  always @(posedge clk) if (a) t <= 4'd4; "
+        "assign y = {4'b0, t};", ["clk=2"], None),
+    "commento a blocco prima del nome e il nome ripetuto sulla riga: niente 0, resta la sonda": (
+        "/*reg [3:0] t;*/ reg [3:0] t; always @(posedge clk) if (a) t <= 4'd4; assign y = {4'b0, t};",
+        ["clk=2"], "registro senza valore iniziale tolto"),
+    "variabile scritta con always_ff in una variante e always nell altra accettata": (
+        "wire [3:0] y0, y1; s #(.P(0)) u0(.clk(clk), .x(x[3:0]), .y(y0)); s #(.P(1)) u1(.clk(clk), .x(x[3:0]), "
+        ".y(y1)); assign y = {y1, y0};\nendmodule\nmodule s #(parameter P = 0) (input clk, input [3:0] x, "
+        "output [3:0] y); logic [3:0] t; if (P) begin : gf always_ff @(posedge clk) if (x[0]) t <= 4'd4; end "
+        "else begin : ga always @(posedge clk) if (x[1]) t <= 4'd6; end assign y = t;", ["clk=2"], None),
+    "reset da filo negato dopo un commento a blocco sulla stessa riga": (
+        "wire rn = ~rst_n; /*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*/ reg [3:0] b = 4'd0; "
+        "always @(posedge clk or posedge rn) if (rn) b <= 4'd5; else b <= b + x[3:0]; assign y = {4'b0, b};",
+        ["clk=2"], "D6"),
 }
 
 # strada FIRRTL: clock scelto con un mux (seq.clock_mux)

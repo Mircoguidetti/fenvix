@@ -5,6 +5,8 @@
 # (H1V, FNX_CONVERTI; convertitore del giro 10) e seme 2 con il convertitore di oggi (H2). I risultati dei giri 8, 9 e
 # 10 restano in risultato_fuzz.txt, risultato_fuzz_giro9.txt e risultato_fuzz_giro10.txt.
 # Uso: bash risultato_giro11.sh H1 H1V H2   (cartelle con esiti.jsonl; vanno bene i file xz di esiti/ decompressi)
+# analisi.py rigenera il testo dei casi con fuzz_n5.py: per rifare questo file servono fuzz_n5.py e analisi.py del
+# commit 45a03b22 (git archive 45a03b22 lab/rtl-fpga/n5-clock/fuzz), non quelli di oggi (grammatica diversa).
 set -eu
 cd "$(dirname "$0")"
 H1=$1; H1V=$2; H2=$3

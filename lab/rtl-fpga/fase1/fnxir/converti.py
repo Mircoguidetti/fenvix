@@ -853,11 +853,22 @@ def mlir_da_verilog(file_v, top, definizioni=()):
         senza_iniziale["azzerati"] = azzerati
         senza_iniziale["candidati"] = senza_iniziale["candidati"] + mancati
         sorgente = _argomenti_circt_verilog(file_v, definizioni)[:-len(file_v)] + copie
+    comando = [_strumento("circt-verilog"), "--ir-hw", "--mlir-print-debuginfo", "--mlir-print-ir-before=llhd-deseq",
+               f"--top={top}"]
     try:
-        hw, prima_di_deseq = _esegui([_strumento("circt-verilog"), "--ir-hw", "--mlir-print-debuginfo",
-                                      "--mlir-print-ir-before=llhd-deseq", f"--top={top}", *sorgente], con_stderr=True)
-    except ErroreConversione as e:
-        raise ErroreConversione(posizioni_vere(str(e), mappa)) from None
+        hw, prima_di_deseq = _esegui([*comando, *sorgente], con_stderr=True)
+    except ErroreConversione:
+        if not mappa:
+            raise
+        # giro 11: le copie con gli zeri possono non piacere a circt-verilog anche se il design è giusto (forme che
+        # la ricerca sul testo non conosce): si rifà senza copie, e le voci tornano alla sonda
+        # (registri_diversi_da_zero), come prima del giro 10
+        # (se circt-verilog rifiuta anche i file veri, il messaggio è quello dei file veri)
+        mappa = {}
+        senza_iniziale["candidati"] = senza_iniziale["candidati"] + senza_iniziale["azzerati"]
+        senza_iniziale["azzerati"] = []
+        sorgente = _argomenti_circt_verilog(file_v, definizioni)
+        hw, prima_di_deseq = _esegui([*comando, *sorgente], con_stderr=True)
     hw, prima_di_deseq = posizioni_vere(hw, mappa), posizioni_vere(prima_di_deseq, mappa)
     _ferma_se_cicli(prima_di_deseq)
     pulito, tolte = togli_coroutine_vuote(hw)
@@ -1050,38 +1061,102 @@ def _nel_tipo(albero, indirizzo):
     return None
 
 
+def testo_pulito(testo):
+    """Il testo con commenti (`//`, `/* */`), contenuto delle stringhe e identificatori con escape (`\\nome`, fino
+    allo spazio) sostituiti da spazi, con le stesse righe e le stesse colonne (giro 11: un `;` o un nome dentro un
+    commento, o un `//` dentro un identificatore con escape, ingannavano la ricerca sul testo)."""
+    out, i, n = list(testo), 0, len(testo)
+
+    def spazi(a, b):
+        for k in range(a, b):
+            if out[k] != "\n":
+                out[k] = " "
+    while i < n:
+        if testo.startswith("//", i):
+            j = testo.find("\n", i)
+            j = n if j < 0 else j
+            spazi(i, j)
+            i = j
+        elif testo.startswith("/*", i):
+            j = testo.find("*/", i + 2)
+            j = n if j < 0 else j + 2
+            spazi(i, j)
+            i = j
+        elif testo[i] == '"':
+            j = i + 1
+            while j < n and testo[j] not in '"\n':
+                j += 2 if testo[j] == "\\" else 1
+            spazi(i + 1, min(j, n))
+            i = j + 1
+        elif testo[i] == "\\":
+            j = i + 1
+            while j < n and not testo[j].isspace():
+                j += 1
+            spazi(i + 1, j)
+            i = j
+        else:
+            i += 1
+    return "".join(out)
+
+
+def colonna_del_nome(riga, pulita, colonna, nome):
+    """Colonna (da 0, in caratteri) del nome dichiarato sulla riga, partendo dalla colonna data da Verilator
+    (da 0), o None. La colonna di Verilator è giusta solo se prima di lei sulla riga non c'è niente che il
+    preprocessore cambia (commento, stringa, identificatore con escape, macro: Verilator conta un commento `/* */`
+    come una colonna sola, MISURATO dai revisori del giro 11); altrimenti si cerca il nome nella riga pulita, e deve
+    esserci una volta sola. Il nome deve essere un identificatore semplice, intero (non parte di un altro)."""
+    if not re.fullmatch(r"[A-Za-z_][\w$]*", nome or ""):
+        return None
+
+    def intero(c):
+        return (c >= 0 and pulita[c:c + len(nome)] == nome and not re.match(r"[\w$\\]", pulita[c - 1:c] if c else "")
+                and not re.match(r"[\w$]", pulita[c + len(nome):c + len(nome) + 1]))
+    if colonna is not None and colonna <= len(riga) and riga[:colonna] == pulita[:colonna] \
+            and "`" not in riga[:colonna] and intero(colonna):
+        return colonna
+    trovati = [m.start() for m in re.finditer(rf"(?<![\w$\\]){re.escape(nome)}(?![\w$])", pulita)]
+    return trovati[0] if len(trovati) == 1 else None
+
+
 def _inserisci_iniziali(testo, coppie):
-    """Il testo preprocessato con un valore iniziale per ogni (voce, valore), sulla stessa riga della dichiarazione
-    (i numeri di riga non cambiano). Il valore si scrive come numero per un tipo intero (vale anche in Verilog 2005) e
-    con una conversione `type(NOME)'(v)` per gli altri tipi (enum, packed). Due modi (voce["modo"]):
+    """Il testo con un valore iniziale per ogni (voce, valore), sulla stessa riga della dichiarazione (i numeri di
+    riga non cambiano). Il valore si scrive come numero per un tipo intero (vale anche in Verilog 2005) e con una
+    conversione `type(NOME)'(v)` per gli altri tipi (enum, packed). Il nome si trova con colonna_del_nome e la
+    fine della dichiarazione con _fine_istruzione, tutti e due sul testo pulito (testo_pulito: commenti, stringhe e
+    identificatori con escape tolti, stesse colonne). Due modi (voce["modo"]); se la stessa dichiarazione ha voci
+    nei due modi (modulo usato con parametri diversi), vale "dichiarazione" per tutte:
     - "dichiarazione": ` = v` subito dopo il nome nella dichiarazione (variabile del modulo; vale anche con
       `always_ff`, che vieta ogni altro processo che scrive la variabile); il nome deve essere seguito da `,`, `;` o
       `)`;
-    - "initial" (porte, enum, sonde): `initial NOME = v;` dopo il primo `;` che segue il nome (fine della dichiarazione,
-      o dell'intestazione del modulo per una porta ANSI), saltando commenti e stringhe (giro 10: un `;` dentro un
-      commento metteva l'initial nel commento); se prima del `;` c'è una direttiva o una macro (`` ` ``: per esempio
-      un ramo `ifdef` spento) la voce non si inserisce.
-    Restituisce (testo nuovo, voci inserite, voci non inserite: dichiarazione non trovata alla posizione data da
-    Verilator, o forma non prevista, inserimenti: [(riga da 0, colonna da 0 in caratteri, testo)])."""
+    - "initial" (porte, enum, sonde): `initial NOME = v;` dopo la fine della dichiarazione, o dell'intestazione del
+      modulo per una porta ANSI (dopo `timeunit`/`timeprecision` se ci sono); con una direttiva o una macro
+      (`` ` ``) in mezzo la voce non si inserisce.
+    Restituisce (testo nuovo, voci inserite, voci non inserite: nome non trovato o forma non prevista, inserimenti:
+    [(riga da 0, colonna da 0 in caratteri, testo)])."""
     righe = testo.split("\n")
+    pulite = testo_pulito(testo).split("\n")
+    trovate = []
     fatte, mancate, punti = [], [], []
     for c, valore in coppie:
         m = re.fullmatch(r"[a-z]+,(\d+):(\d+),\d+:\d+", str(c["loc"]))
         r, col = (int(m.group(1)) - 1, int(m.group(2)) - 1) if m else (len(righe), 0)
-        if r >= len(righe) or righe[r][col:col + len(c["testo"])] != c["testo"] \
-                or re.match(r"[\w$]", righe[r][col + len(c["testo"]):col + len(c["testo"]) + 1]):
+        col = colonna_del_nome(righe[r], pulite[r], col, c["testo"]) if r < len(righe) else None
+        if col is None:
             mancate.append(c)
             continue
+        trovate.append((c, valore, r, col))
+    dichiarazione = {(r, col) for c, _v, r, col in trovate if c.get("modo") == "dichiarazione"}
+    for c, valore, r, col in trovate:
         espr = str(valore) if c.get("tipo") == "BASICDTYPE" else f"type({c['testo']})'({valore})"
-        if c.get("modo") == "dichiarazione":
-            cc = col + len(c["testo"])
-            if not re.match(r"\s*[,;)]", righe[r][cc:]):
+        cc = col + len(c["testo"])
+        if (r, col) in dichiarazione:
+            if not re.match(r"\s*[,;)]", pulite[r][cc:]):
                 mancate.append(c)
                 continue
             punti.append((r, cc, f" = {espr}"))
             fatte.append(c)
             continue
-        fine = _fine_istruzione(righe, r, col + len(c["testo"]))
+        fine = _fine_istruzione(pulite, r, cc)
         if fine is None:
             mancate.append(c)
             continue
@@ -1095,36 +1170,29 @@ def _inserisci_iniziali(testo, coppie):
     return "\n".join(righe), fatte, mancate, sorted(messe)
 
 
-def _fine_istruzione(righe, r, c):
-    """(riga, colonna subito dopo) del primo `;` dal punto (r, c) in poi fuori da commenti (`//`, `/* */`) e
-    stringhe; None se prima c'è un `` ` `` (direttiva del preprocessore o macro) o se il testo finisce."""
-    commento = False
-    while r < len(righe):
-        riga, i = righe[r], c
+def _fine_istruzione(pulite, r, c):
+    """(riga, colonna subito dopo) della fine della dichiarazione che contiene il punto (r, c) del testo pulito: il
+    primo `;` fuori da parentesi aperte dopo il punto (una parentesi chiusa in più, come la `)` dell'intestazione
+    di un modulo per una porta ANSI, va bene: `$bits(struct packed {a; b;})` in una porta dopo non conta), e dopo
+    eventuali `timeunit`/`timeprecision` che lo seguono (devono stare prima di ogni altra cosa del modulo). None se
+    prima c'è un `` ` `` (direttiva del preprocessore o macro) o se il testo finisce."""
+    livello = 0
+    while r < len(pulite):
+        riga, i = pulite[r], c
         while i < len(riga):
-            if commento:
-                j = riga.find("*/", i)
-                if j < 0:
-                    break
-                commento, i = False, j + 2
-                continue
             ch = riga[i]
-            if riga.startswith("//", i):
-                break
-            if riga.startswith("/*", i):
-                commento, i = True, i + 2
-                continue
-            if ch == '"':
-                j = i + 1
-                while j < len(riga) and riga[j] != '"':
-                    j += 2 if riga[j] == "\\" else 1
-                if j >= len(riga):
-                    return None
-                i = j + 1
-                continue
             if ch == "`":
                 return None
-            if ch == ";":
+            if ch in "([{":
+                livello += 1
+            elif ch in ")]}":
+                livello -= 1
+            elif ch == ";" and livello <= 0:
+                resto = "\n".join([riga[i + 1:]] + pulite[r + 1:r + 3])
+                if re.match(r"\s*(timeunit|timeprecision)\b", resto):
+                    livello = 0
+                    i += 1
+                    continue
                 return r, i + 1
             i += 1
         r, c = r + 1, 0
