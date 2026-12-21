@@ -3,7 +3,9 @@
 Richiesta: Mirco, 19/12 13:47 UTC ("Si"): sintesi gratuita del banco a gruppo (8 porte di scrittura, circa 16 di
 lettura, 365-1.931 registri), controllo della piena frequenza, piano B con due gruppi da 4. Piano approvato: `PIANO.md`
 versione 7 (4.096 registri, scelta di Mirco del 19/12 16:14 UTC). Corsa di Vivado su AWS: sì di Mirco del 19/12 18:40
-UTC (circa 1,4 €, al più 1,8 €). Costo fin qui: 0 €. Codice in `lab/rtl-fpga/corsia-calendario/registri/`, documenti
+UTC (circa 1,4 €, al più 1,8 €), fatta il 21/12: costo STIMATO 1,08 € (macchina accesa circa 68 minuti, fino a
+`raccogli.sh`, perché `sulla_macchina.sh` r. 54 la lascia accesa fino al tetto; `vivado/costo_aws.py`; la cifra vera
+è nella bolletta di Mirco). Il resto del lavoro: 0 €. Codice in `lab/rtl-fpga/corsia-calendario/registri/`, documenti
 qui; il motore, il compilatore, l'interprete e i file delle fasi non sono cambiati: si usano da fuori.
 
 **Cosa vendiamo e a chi** (`PIANO-v4.md`): ore di simulazione RTL più veloci di Verilator, dentro la CI, a startup di
@@ -25,9 +27,12 @@ DICHIARATO (venditore).
 - **STIMATO:** il costo in core normali per FPGA (formula di N4); i due incroci fra la corsia e i core normali (non
   nel Verilog); le 8 memorie di programma (8 URAM); il VCPL del Rocket a 64 core con i vincoli, 2.243 (FPGA più
   lenta; FPGA 6 e 7 non misurate, §3).
-- **NON verificato:** la frequenza (Yosys conta celle e non misura i tempi; Vivado qui non c'è, i siti AMD sono
-  bloccati dalla rete): i file per AWS sono pronti e provati con un Vivado finto, la corsa è stata approvata da Mirco e i risultati arrivano da lui;
-  la codifica vera delle istruzioni dei core veloci (§5); porte del Rocket a 64 core sulle FPGA 6 e 7 (6 su 8
+- **MISURATO con Vivado** (AWS, 21/12, 4 corse, `registri/vivado/risultati/riassunto-aws-20261221.txt`): WNS e WHS
+  della corsia da sola (con l'involucro che registra ingressi e uscite) a 4,0 e 3,2 ns; la frequenza massima da quei
+  WNS è STIMATA (1000/(periodo − WNS)).
+- **NON verificato:** la frequenza della corsia insieme agli incroci e ai core normali nella stessa FPGA (Vivado ha
+  avuto la corsia da sola); il Verilog usato su AWS è quello del commit 7b43e49f (sha256 `af78c049116acfdc` nel
+  riassunto), che differisce da quello di oggi solo nei commenti (`git diff 7b43e49f HEAD -- corsia.v`); la codifica vera delle istruzioni dei core veloci (§5); porte del Rocket a 64 core sulle FPGA 6 e 7 (6 su 8
   misurate, §2) e del suo calendario vincolato (6 su 8, §3), e i due gruppi da 4 sul Rocket a 64 core.
 
 ## 1. Risposta breve
@@ -43,7 +48,13 @@ DICHIARATO (venditore).
   LUT), 1.504 FF, 8 DSP, 0 BRAM. Con gli incroci (STIMATO) 55.397 LUT, il 4% dei LUT della VU47P.
 - **Costo in core normali** (STIMATO, formula di N4): **0 core**. I core normali oggi sono legati dai BRAM (420/504
   per FPGA) e la corsia non ne usa; LUT, LUTRAM e URAM restano sopra quel tetto anche con gli incroci per 256 core.
-- **Frequenza:** NON verificata. Corsa su AWS approvata da Mirco (§5).
+- **Frequenza (MISURATO, Vivado 2025.2 su AWS, 21/12): la forma a 8 posti con Lf 2 NON regge i 250 MHz**: WNS
+  −0,229 ns a 4,0 ns, cioè circa 236 MHz (STIMATO). **Con Lf 4 regge**: WNS +0,399 ns a 4,0 ns (circa 278 MHz,
+  STIMATO). Un gruppo da 4 posti con Lf 2 regge di poco (WNS +0,087 ns). **Soluzione: Lf 4.** Con i vincoli dei banchi
+  Lf 4 costa da −2,7% a +5,6% di VCPL (MISURATO: 674 contro 666 sul Rocket piccolo, 789 contro 747 sul Rocket grande,
+  1.851 contro 1.902 sul Rocket a 6 core), ma a 250 MHz invece di 236 il tempo per Vcycle è uguale o migliore: +4,5%,
+  +0,1%, +8,6% (STIMATO dalla frequenza, `registri/vivado/frequenza.py`). Contro il compilatore di oggi con Lf 4:
+  2,46×, 2,06×, 2,10×.
 
 ## 2. Porte e registri (passo 1, MISURATO)
 
@@ -188,22 +199,56 @@ bit con `LUT` = 30 e la voce `f` in un campo suo, `rd` e a, b, c, d da 12 bit): 
 × 72 per posto, da cui le 8 URAM. Non è la codifica finale: `XSEND #slot` ha 16 bit nella ISA e 12 qui, e la codifica
 dei core veloci si scrive con il core vero (fase 3).
 
-**Frequenza (NON verificata, corsa approvata da Mirco):** Yosys non misura i tempi e Vivado qui non si può
+**Frequenza (MISURATO con Vivado, 21/12).** Corsa su AWS (m7i.4xlarge, Vivado 2025.2, xcvu47p-fsvh2892-2-e) fatta da
+Mirco con i file sotto; 4 corse su 4 finite (31 minuti, 0 macchine e 0 dischi rimasti). Riassunto completo in
+`registri/vivado/risultati/riassunto-aws-20261221.txt`, conti in `registri/vivado/risultati/frequenza.txt`
+(`frequenza.py`).
+
+| Corsa | Periodo | WNS | WHS | Regge | Frequenza massima (STIMATO) | LUT (Vivado) | FF | Percorso peggiore |
+|---|---|---|---|---|---|---|---|---|
+| 8 posti, 4 copie, Lf 2 | 4,0 ns | −0,229 | 0,019 | **no** | 236,5 MHz | 18.721 | 2.623 | indirizzo → operando, 11 livelli |
+| 8 posti, 4 copie, Lf 4 | 4,0 ns | **+0,399** | 0,019 | **sì** | 277,7 MHz | 18.593 | 3.839 | dato dell'host → LUTRAM, 1 livello |
+| 4 posti, 4 copie, Lf 2 | 4,0 ns | +0,087 | 0,020 | sì | 255,6 MHz | 7.316 | 1.337 | indirizzo → operando, 10 livelli |
+| 8 posti, 4 copie, Lf 2 | 3,2 ns | −0,952 | 0,015 | no | 240,8 MHz | 19.065 | 2.623 | indirizzo → operando, 11 livelli |
+
+Secondo modo per la forma Lf 2: la corsa a 3,2 ns dà 240,8 MHz contro 236,5 della corsa a 4,0 ns (1,9% di
+differenza): la corsia a 8 posti con Lf 2 sta sotto i 250 MHz in tutte e due. Vivado conta meno LUT di Yosys (18.721
+contro 28.729 per la forma Lf 2), quindi il costo in core del §5 (0 core) resta valido con margine.
+
+Cosa costa il piano B (Lf 4) nel calendario, con i vincoli dei banchi (MISURATO; Lf 2 dalla tabella del §3, Lf 4 da
+`vincolo.py` su `br1_k128_Lf4_s4` e `br6_k256_Lf4_s4` del 21/12, e dalla prova da capo per il Rocket piccolo), e
+tempo per Vcycle con Lf 2 a 236,5 MHz e Lf 4 a 250 MHz (STIMATO):
+
+| Chip | VCPL Lf 2 | VCPL Lf 4 | Lf 4 / Lf 2 | µs per Vcycle Lf 2 | µs per Vcycle Lf 4 | Lf 4 più veloce di |
+|---|---|---|---|---|---|---|
+| Rocket piccolo k 64 | 666 | 674 | 1,012 | 2,817 | 2,696 | +4,5% |
+| Rocket grande k 128 | 747 | 789 | 1,056 | 3,159 | 3,156 | +0,1% |
+| Rocket a 6 core k 256 | 1.902 | 1.851 | 0,973 | 8,044 | 7,404 | +8,6% |
+
+Il Rocket a 6 core Lf 2 è la corsa corta (stesse opzioni della corsa Lf 4); con la corsa lunga (1.831) Lf 4 resta più
+veloce del 4,6%. Nelle due corse Lf 4 nuove `verifica_banchi` è vuota, nessuna copia manca, banco più pieno 96 e 109
+su 256. Lf 4 conviene finché il suo VCPL resta sotto 1,057 volte quello di Lf 2 (250/236,5): il Rocket grande è al
+limite (1,056). Se il chip vero sta sopra, il piano C è il gruppo da 4 posti (regge a 4,0 ns, due gruppi costano dallo
+0,5% al 12% di VCPL, §3).
+
+Prima della corsa: Yosys non misura i tempi e Vivado qui non si può
 installare. In `registri/vivado/` (copie adattate dei file di `vivado-licenza/`, la prova del 19/12): involucro che
 registra gli ingressi, `prova.tcl` con periodo e parametri (`-generic`), 4 corse in ordine di importanza (8 posti Lf 2
 a 4 ns, Lf 4 a 4 ns, un gruppo da 4 a 4 ns, 8 posti Lf 2 a 3,2 ns; una corsa parte solo se mancano almeno 35 min al
 tetto), tetto di 100 min, macchina che si cancella da sola, Vivado lanciato con `exec` (così `timeout` lo ferma) e con
 l'ingresso da `/dev/null` (`test_locale.sh` mostra che senza, le corse dopo la prima salterebbero); `test_locale.sh`
 passa con un Vivado finto. Costo (STIMATO, `costo_aws.py`): 1,42 € nel caso tipico, al più 1,82 €. Cosa decide la
-frequenza, da vedere con Vivado: con Lf 2 il ciclo t (OR degli 8 indirizzi, LUTRAM, scelta fra 16 banchi, inoltro);
-con Lf 4 l'OR degli indirizzi e la LUTRAM in t, la scelta con l'inoltro in t + 1.
+frequenza, come previsto: con Lf 2 il ciclo t (OR degli 8 indirizzi, LUTRAM, scelta fra 16 banchi, inoltro; Vivado
+mette lì tutti i percorsi peggiori); con Lf 4 la parte di scelta passa a t + 1 e il percorso peggiore diventa la
+scrittura dell'host nella LUTRAM.
 
 ## 6. Cosa resta
 
 - Rocket a 64 core: porte e calendario vincolato misurati su 6 FPGA su 8 (`coda3.sh` e `coda4.sh`; le corse si sono
   fermate ai riavvii della macchina). Le FPGA 6 e 7 e i due gruppi da 4 si fanno solo se servono, con una corsa
   riprendibile FPGA per FPGA.
-- Corsa di Vivado su AWS (sì di Mirco), dopo una revisione pulita dei file.
+- Frequenza con gli incroci e i core normali nella stessa FPGA: si misura quando la corsia entra nel chip vero (fase
+  3), con la forma Lf 4.
 - Tempi: il piano stimava 14 ore per i passi 1-4; il lavoro è stato molto più breve. Per la regola del progetto il
   codice si rivede da capo: lo hanno fatto la revisione gstack completa e il revisore esterno del giro 1, a cui si è
   chiesto di rileggere tutto da zero (rilievi e correzioni sotto).

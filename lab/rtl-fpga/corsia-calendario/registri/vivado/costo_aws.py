@@ -13,3 +13,9 @@ print(f"totale massimo {usd:.4f} $ = {usd/CAMBIO*IVA:.2f} EUR con IVA")
 ore_t = (10 + 4 * 20) / 60                  # tipico: 10 min di avvio + 4 corse da circa 20 min (STIMATO)
 usd_t = ore_t * (0.8064 + GB * 0.08 / 730 + 0.005)
 print(f"caso tipico 90 min: {usd_t:.4f} $ = {usd_t/CAMBIO*IVA:.2f} EUR con IVA")
+# Dopo la corsa del 21/12 (riassunto-aws-20261221.txt): avvio 09:02, FNX|INIZIO 09:03, FNX|FINE dopo 31 min; la
+# macchina risulta "terminata" da raccogli.sh alle 10:10 circa. Non si sa se si è spenta da sola alla fine o è restata
+# accesa fino a raccogli.sh: si contano tutti e due i casi (STIMATO; la cifra vera è nella bolletta di Mirco).
+for nome, minuti in (("spenta alla fine", 2 + 31), ("accesa fino a raccogli.sh", 68)):
+    u = minuti / 60 * (0.8064 + GB * 0.08 / 730 + 0.005)
+    print(f"corsa del 21/12, {nome} ({minuti} min): {u:.4f} $ = {u/CAMBIO*IVA:.2f} EUR con IVA")
