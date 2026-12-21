@@ -64,8 +64,20 @@ for c in $CHIP; do
   fi
 done
 
+# 4b. più thread (PIANO-MULTITHREAD.md): stessi chip e main, --threads N di Verilator, impronta uguale a 1 thread
+MT=$USCITA/multithread.txt
+: > "$MT"
+for c in ${MT_CHIP:-grande 64}; do
+  python3 "$QUI/multithread.py" "$c" --lavoro "$HOME/lavoro/$c" --thread ${THREADS:-2 4} --uscita "$MT" \
+    > "$USCITA/multithread-$c.log" 2>&1 || { echo "multithread $c fallita"; tail -30 "$USCITA/multithread-$c.log"; }
+done
+cat "$MT"
+# righe intere della misura a un thread (gli artefatti non si scaricano da tutte le macchine)
+cat "$R"
+
 # 5. rapporto noi/Verilator (due modi)
 python3 -I "$QUI/rapporto.py" "$R" | tee "$USCITA/rapporto.txt"
 awk -f "$QUI/rapporto.awk" "$R" | tee -a "$USCITA/rapporto.txt"
 # il job fallisce se un chip non ha passato tutti i controlli (rilievo 4 del revisore)
 [ "$(grep -c '^ESITO tutti i controlli passati' "$R")" -eq "$(echo $CHIP | wc -w)" ]
+[ "$(grep -c '^ESITO multithread impronte uguali' "$MT")" -eq "$(echo ${MT_CHIP:-grande 64} | wc -w)" ]
