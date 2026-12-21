@@ -31,7 +31,10 @@ AVX2 vale **1,63 volte** la strada generica (da 1,57 a 1,83). A 8 tile 3,97×, a
 - **Stima prudente** su una macchina come quella di `RISULTATO-tile-condiviso.md` (dove i lotti di oggi a 16 tile
   facevano 1,13×): 4,31 × 1,13 / 1,23 = **3,96×** (secondo modo 3,97×; STIMATO, `calcola.py`; 1,23 = lotti di oggi
   contro Verilator misurati oggi nelle stesse corse). Il punto debole di ieri (circa 1,6×, STIMATO) è sopra 2× con
-  margine.
+  margine. Attenzione: la stima suppone che il rapporto parole strette / lotti di oggi resti uguale da una macchina
+  all'altra, e non è così: per la strada generica era 3,04 / 2,1 = 1,45 sulla macchina di ieri e 2,67 / 1,23 = 2,17
+  oggi (+50%). Non è quindi un limite garantito. Qui però la correzione è piccola (1,13 / 1,23 = 0,92): per scendere
+  sotto 2× il rapporto dovrebbe calare di più della metà.
 - **Correzione di un numero di ieri.** Con la stessa formula e i numeri di oggi, anche la strada generica viene 2,45×,
   non 1,6×. Ieri il 2,1 dei lotti di oggi era misurato su una macchina con 504 MiB di L3, dove i lotti di oggi
   andavano meglio; su questa (260 MiB) fanno 1,23×, vicino all'1,13 della macchina del tile condiviso. Il 1,6× di
@@ -55,10 +58,10 @@ codice resta quello di ieri.
 | --- | --- | --- |
 | lettura 1 byte → 64 bit (`L1`) | `vpmovzxbq` (1 istruzione) | 4 `movzbl` + 2 `vmovq` + 2 `vpinsrq` + `vinserti128` |
 | lettura 2 e 4 byte (`L2`, `L4`) | `vpmovzxwq`, `vpmovzxdq` | 9 e 5 istruzioni |
-| scrittura 4 byte (`S4`) | `vpermd` | 7 istruzioni |
+| scrittura 4 byte (`S4`) | `vpermd` | 6 istruzioni |
 | scrittura 1 e 2 byte (`S1`, `S2`) | `vpermd` + `vpshufb` | 10 istruzioni scalari ciascuna |
 
-Conteggi MISURATI con `objdump`, `codice_conversioni.py` → `strette-avx2/risultati/codice.txt`. Le letture prendono
+Conteggi MISURATI con `objdump`, senza la lettura dell'argomento e la scrittura del risultato, `codice_conversioni.py` → `strette-avx2/risultati/codice.txt`. Le letture prendono
 solo i byte del dato (`memcpy` di 4, 8 o 16 byte: nessuna lettura oltre la fine, provato con AddressSanitizer).
 
 **B = 8 senza AVX-512** (un vettore da 512 bit fatto di due da 256): le conversioni sono corrette (prove qui sotto), ma
@@ -70,14 +73,14 @@ In CI non si può usare: **lasciato, deciso da Claude, da rivedere.** Si usa B =
 
 | Prova | Esito | File (in `strette-avx2/risultati/`) |
 | --- | --- | --- |
-| Le 6 conversioni contro `__builtin_convertvector`: 2 milioni di vettori (i primi 4.096 con valori limite), B = 4 e 8, -O1 e -O3, più 200.000 con AddressSanitizer | 8 casi su 8 uguali | `prova_conversioni.py` |
+| Le 6 conversioni contro `__builtin_convertvector`: 2 milioni di vettori (i primi 4.096 con valori limite), B = 4 e 8, -O1 e -O3, più 200.000 con AddressSanitizer | 8 casi su 8 uguali | `conversioni.txt` |
 | Chip finti di `prova_strette.py` contro l'interprete, AVX-512 spento, ramo AVX2 obbligato (`-DSTRETTE_RICHIEDI_AVX2`): B = 4 e B = 8, semi 0-9 a 1, 3, 16 tile, semi 0-2 a 23 e 64 tile, pezzi da 7 e 1.000 nodi, più pezzi da 1 nodo (semi 0-4, 3 e 23 tile) | **164 casi su 164 uguali** | `prove-chip-finti.txt` |
 | Chip finti con tutte le forme larghe visibili (`--larghe`), semi 700-705, 1, 3, 16 tile, B = 4 e B = 8 | **72 casi su 72 uguali** | `prove-larghe.txt` |
 | 12 errori messi apposta nelle conversioni (segno invece di zeri, corsie o byte scambiati, metà spostate) | prova delle conversioni: **12 su 12 scoperti**; chip finti: 11 su 12 | `mutanti.txt` |
 | 4 tile: impronte di 16 corsie e dump della corsia 1 dopo 2.000 cicli contro i lotti AVX-512; interprete, 14.011 cicli | uguali; **50.244 parole su 50.244** | `correttezza-4g16.txt` |
 | 8 tile: impronte e dump dopo 16.000 cicli; interprete, 16.011 cicli | uguali; **99.644 su 99.644** | `correttezza-8g16.txt` |
 | 16 tile: impronte di 16 corsie e dump della corsia 1 dopo 40.000 cicli contro i lotti AVX-512 (già uguali all'interprete, RIPORTATO da `RISULTATO-parole-strette.md` §3) | uguali, 198.444 parole | `correttezza-16g16.txt` |
-| 16 tile: interprete, 40.011 cicli | in corsa | `correttezza-16g16-interprete.txt` |
+| 16 tile: interprete, 40.011 cicli, sul dump della corsia 1 di AVX2 B = 4 | **198.444 parole su 198.444 uguali** (4.720 s) | `correttezza-16g16-interprete.txt` |
 
 L'errore che i chip finti non vedono è "lettura a 4 byte con segno": nei chip finti piccoli le parole da 4 byte sono
 poche (18 su 326 in un caso guardato) e quasi mai hanno il bit 31 acceso e vanno in un'operazione che non toglie i
@@ -103,6 +106,15 @@ Rapporti con Verilator, mediane di 15 corse (senza AVX-512 contro Verilator senz
 Verilator `-march=native`). Secondo modo (tempo del processo intero preso da fuori, media geometrica): AVX2 3,05,
 3,93, 4,29; generiche 1,89, 2,44, 2,63. Verilator senza AVX-512 e `-march=native` vanno uguali (rapporto 0,99-1,04).
 
+**Dove il lavoro si è scostato dal piano.**
+- Chip finti: 164 casi + 72 con forme larghe invece degli stessi insiemi dei 195 + 48 di ieri; mancano i chip a 2 e
+  30 tile e a 23 e 64 tile ci sono solo i semi 0-2 (tempo di macchina: un chip a 64 tile richiede minuti).
+- Il `cmp` degli oggetti B = 8 con AVX-512 prima e dopo non è stato fatto. Al suo posto il revisore gstack del giro 1
+  ha preprocessato lo stesso file dalle due cartelle: identico con `-march=native` B = 8 e con `-DSTRETTE_GENERICO`,
+  diverso (ramo AVX2) solo con B = 4 senza AVX-512; tolto il blocco AVX2, `lotti.h` è uguale a quello di ieri.
+- Il controllo di glibc con gdb è fatto solo sugli eseguibili del chip a 4 tile (`glibc.txt`): la scelta di glibc
+  dipende dalla variabile d'ambiente e dalla CPU, non dall'eseguibile, e la variabile è la stessa in tutte le misure.
+
 ## 5. Rilettura da capo
 
 Trovato e corretto prima delle revisioni:
@@ -119,4 +131,26 @@ Trovato e corretto prima delle revisioni:
 
 ## Revisione
 
-(da fare)
+Regole: skill gstack `review` completa (`--all-specialists`, sola lettura; gstack c2a5f2a in `/tmp/gstack`, programmi
+`gstack-*` non installati: modo ridotto, specialisti fatti dal revisore uno per uno; Codex non c'è) + revisore esterno
+nuovo (un'altra istanza di Claude, solo i file e la domanda). Solo rilievi provati, con voto.
+
+**Giro 1** (commit `024e4416`).
+- gstack `review`: **pulito**, 0 CRITICO, 0 ALTO, 2 MEDI, 2 BASSI. Specialisti: testing, sicurezza/shell, prestazioni,
+  manutenibilità, affidabilità, casi limite.
+- Revisore esterno: **pulito**, 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSI.
+- Confermati da tutti e due: conversioni (rifatte, 8 casi su 8 uguali; un errore messo apposta nella lettura scoperto
+  da AddressSanitizer); blocco AVX2 identico nei tre `lotti.h`, resto uguale a ieri; impronte e dump a 4 tile su un
+  numero di cicli diverso (3.001) uguali; tutte le mediane rifatte in un secondo modo (awk), uguali; stima prudente
+  3,96; conteggi dei chip finti e degli errori messi apposta; dimensioni del codice; misure fatte con la macchina
+  ferma (nessun file scritto fra 14:09 e 15:15 oltre a quelli delle misure, l'interprete è partito alle 15:17).
+  Osservazione del revisore gstack: nell'eseguibile AVX2 ci sono solo istruzioni BMI2 in più (`shlx`, `sarx`,
+  `andn`), niente VNNI, GFNI o VAES: gira anche su una CPU AVX2 vera come Zen 2.
+- Corretti (con la prova):
+  - MEDIO (tutti e due): "chip veri a 16 tile contro l'interprete" era scritto MISURATO mentre l'interprete era in
+    corsa. Ora è finito: 198.444 parole su 198.444 uguali dopo 40.011 cicli (§3).
+  - MEDIO (gstack) e BASSO (esterno): l'uscita della prova delle conversioni non era salvata; ora
+    `risultati/conversioni.txt` (rifatta, 8 su 8 uguali).
+  - BASSO (gstack): la S4 generica contava anche la lettura (7); ora 6, e scritto cosa si conta (§2).
+  - BASSO (gstack): gli scostamenti dal piano non erano scritti; ora in §4.
+  - BASSO (esterno): la stima prudente suppone un rapporto fisso fra macchine, che è variato del 50%; ora scritto (§1).
