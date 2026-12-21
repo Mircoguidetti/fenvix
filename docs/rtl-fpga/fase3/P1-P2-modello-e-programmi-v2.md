@@ -32,9 +32,9 @@ dopo `source /home/claude/strumenti/ambiente.sh`, dalla cartella `lab/rtl-fpga/f
 | test_doppio (Python = C++) | `python test/test_doppio.py` e `FNX_ISA=2 python test/test_doppio.py` | 38 e 31 passate |
 | test_corri | `python test/test_corri.py` | passata |
 | fuzz v2 | `python test/test_fuzz.py 3000 1` | 2710 programmi (515 senza errore), 0 differenze Python/C++, traccia compresa |
-| fuzz v1 | `python test/test_fuzz.py 1000 2` | 0 differenze |
+| fuzz v1 | `FNX_ISA=1 python test/test_fuzz.py 1000 2` (senza `FNX_ISA=1` gira la v2) | 0 differenze |
 | guasti Python | `python test/test_guasti.py` | 80 guasti su 80 presi |
-| guasti C++ | `python test/test_guasti_cpp.py` | 98 guasti su 98 presi (1 facendo cadere la libreria: casella fuori tabella non controllata) |
+| guasti C++ | `python test/test_guasti_cpp.py` | 101 guasti su 101 presi (il guasto "casella fuori tabella non controllata" a volte è preso facendo cadere la libreria: 1 volta nei giri 1-2, 0 nel giro 3) |
 
 P2, PicoRV32 (FNX-IR rigenerato oggi da `fase1/prova_pico.py`, sha256 42c73f1085104117…):
 
@@ -58,3 +58,12 @@ P2, PicoRV32 (FNX-IR rigenerato oggi da `fase1/prova_pico.py`, sha256 42c73f1085
 | gstack R4: il C++ non dice core e ciclo | BASSO | messaggio "core X ciclo Y: registro di un'emissione (ISA v2, parti)", provato in test_v2 |
 | esterno B1: commento di compila_v2 su "ripara" | BASSO | commento corretto |
 | esterno B3: riga citata in PROGETTO-fase3.md §2 | BASSO | citate le righe dell'originale e della copia |
+
+## Rilievi della revisione, giro 2
+
+| Rilievo | Voto | Correzione |
+|---|---|---|
+| gstack G1 = esterno M1: il comando "fuzz v1" fa girare la v2 | MEDIO | `FNX_ISA=1` nel comando |
+| gstack G2 = esterno B3: il C++ scrive la posizione del core, non il suo nome | BASSO | `fc_testo(p, e.core)`: "core (0, 3)" come il Python |
+| esterno B1: guasto `Rn < R` non preso | BASSO | prova con R = 24 e Rn = 16 in `prova_fnxm_fatto_a_mano`; guasto nella lista |
+| esterno B2: nella prova del messaggio ciclo e core coincidono con altri numeri | BASSO | prova con il core (0, 3) al secondo posto, ciclo 4, campo a = 5; il Python dà lo stesso core e ciclo; due guasti nuovi nella lista |

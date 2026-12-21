@@ -197,7 +197,7 @@ Programma leggi(const std::string &testo) {
         if (p.Rn && e.op != NOP && e.op != NUM_OP) {    // ISA v2 §2 punto 5 (banco diviso)
             bool senza_rd = e.op == SEND || e.op == XSEND || e.op == LST;
             if (!(e.op == SEND ? e.rd >= p.R - p.Rn : (senza_rd || e.rd < p.R - p.Rn)))
-                throw Errore{"file .fnxm: core " + std::to_string(e.core) + " ciclo " + std::to_string(e.ciclo) +
+                throw Errore{"file .fnxm: core " + fc_testo(p, e.core) + " ciclo " + std::to_string(e.ciclo) +
                              ": registro di un'emissione (ISA v2, parti) fuori dai limiti"};
         }
         p.em.push_back(e);

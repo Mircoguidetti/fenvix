@@ -235,12 +235,35 @@ def prova_fnxm_fatto_a_mano():
     rotto = testo.replace(f'{p.vcpl} 256\n', f'{p.vcpl} {p.R}\n', 1)        # Rn = R: oltre il tetto R/2 (revisione P1, R3)
     assert rotto != testo and not so.fnxm_carica(rotto.encode())
     assert 'parametro Rn' in so.fnxm_errore_caricamento().decode()
-    campi = righe[e + 2].split(' ')                                           # SET (ciclo 1, core 0) nella rete
-    campi[3] = str(N)
-    rotto = '\n'.join(righe[:e + 2] + [' '.join(campi)] + righe[e + 3:])
+    # Rn sopra R/2 con R non potenza di 2 (R = 24, Rn = 16 < R): solo il tetto R/2 lo ferma (revisione P1 giro 2, B1)
+    q = un_core([('SET', dict(rd=1, v=3))], L=3, R=32)
+    t = esporta.testo(q)
+    pr = t.split('\n')[1].split(' ')
+    assert pr[0] == 'P' and pr[4] == '32' and pr[-1] == '4', pr
+    pr[4], pr[-1] = '24', '16'
+    rotto = '\n'.join(t.split('\n')[:1] + [' '.join(pr)] + t.split('\n')[2:])
+    assert not so.fnxm_carica(rotto.encode())
+    assert 'parametro Rn' in so.fnxm_errore_caricamento().decode()
+    # messaggio con il nome vero del core e il ciclo (revisione P1 R4; giro 2 G2/B2/B3): il core rotto è (0, 3), al
+    # secondo posto nella lista del file, al ciclo 3, con campo a = 5 (diverso da core, ciclo e posizione)
+    core = {(0, 0): {'prog': [('SET', dict(rd=1, v=1))]},
+            (0, 3): {'prog': [('NOP', dict(n=3)), ('SET', dict(rd=2, v=7)), ('ADD', dict(rd=4, a=5, b=6))]}}
+    q = programma(core, L=3, NX=4)
+    t = esporta.testo(q)
+    assert so.fnxm_carica(t.encode())
+    rr = t.split('\n')
+    assert rr[rr.index('CORE 2') + 1].split(' ')[:2] == ['0', '0'], 'il core (0, 3) deve essere il secondo del file'
+    core[(0, 3)]['prog'][2] = ('ADD', dict(rd=N, a=5, b=6))      # il Python dice lo stesso core e ciclo
+    errore(lambda: programma(core, L=3, NX=4), 'core (0, 3) ciclo 4 ADD r1792, r5, r6: la pipeline scrive solo')
+    sel = [k for k, r in enumerate(rr) if r.split(' ')[:2] == ['4', '1']]   # ADD: ciclo 4, posizione 1
+    assert len(sel) == 1, sel
+    campi = rr[sel[0]].split(' ')
+    assert campi[4] == '5', campi                                # campo a
+    campi[3] = str(N)                                            # ADD scrive nella rete: vietato
+    rotto = '\n'.join(rr[:sel[0]] + [' '.join(campi)] + rr[sel[0] + 1:])
     assert not so.fnxm_carica(rotto.encode())
     msg = so.fnxm_errore_caricamento().decode()
-    assert f'core {campi[1]} ciclo {campi[0]}:' in msg and (campi[0], campi[1]) == ('1', '0'), msg   # revisione P1, R4
+    assert 'core (0, 3) ciclo 4: ' in msg and 'ISA v2, parti' in msg, msg
 
 
 # ---------------------------------------------------------------------------------------------------------------
