@@ -48,3 +48,5 @@ La prima corsa (run 50785964682) è stata annullata per far partire questa versi
 3. BASSO: nome della variante migliore in `riassunto_mt.awk` con i due punti: corretto.
 Correzioni di testo, commit con `[skip ci]`: la corsa 50786558745 (codice del commit 509cde6d) resta valida perché con
 i valori predefiniti fa le stesse cose.
+
+## Giro 3: revisore esterno nuovo sulle correzioni del giro 2: **PULITO** (0 rilievi).
