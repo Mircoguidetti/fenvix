@@ -25,8 +25,14 @@ K = (1.0, 1.5)                                    # STIMATO: rallentamento con 8
 DELTA_S_NS = (0.0, 2 * 202.0)
 
 
+SCARTATE = []
+
+
 def leggi_righe(nome):
-    m = {}
+    """Solo le righe delle chiamate di misura finite senza errori (fra FNX|INIZIO_MISURA e FNX|FINE_MISURA|errori=0):
+    una chiamata con un errore si butta intera, anche i numeri stampati prima dell'errore. Se due chiamate buone danno
+    la stessa misura, vale l'ultima (la stessa regola di otto.awk)."""
+    m, blocco = {}, None
     for riga in open(nome, errors='replace'):
         i = riga.find('FNX|')
         if i < 0:
@@ -34,8 +40,21 @@ def leggi_righe(nome):
         p = riga[i:].strip().split('|')
         if len(p) < 3:
             continue
+        if p[1] == 'INIZIO_MISURA':
+            blocco = {}
+            continue
+        if p[1] == 'FINE_MISURA':
+            if blocco is not None:
+                if p[2] == 'errori=0':
+                    m.update(blocco)
+                else:
+                    SCARTATE.append(p[2])
+            blocco = None
+            continue
+        if blocco is None:
+            continue
         kv = dict(x.split('=', 1) for x in p[2:] if '=' in x)
-        m.setdefault(p[1], []).append((p[2], kv))
+        blocco.setdefault(p[1], []).append((p[2], kv))
     return m
 
 
@@ -81,12 +100,17 @@ def main():
         print(__doc__)
         sys.exit(2)
     m = leggi_righe(sys.argv[1])
+    if SCARTATE:
+        print(f'Chiamate di misura buttate perché con errori: {len(SCARTATE)} ({", ".join(SCARTATE)})')
     tar = taratura(sys.argv[2] if len(sys.argv) > 2 else os.path.join(QUI, '..', 'risultati', 'taratura.txt'))
     m1 = serve(p50(m, 'M1', 'beat=1'), 'M1 beat=1')
     m2 = serve(p50(m, 'M2', 'beat=1'), 'M2 beat=1')
     a1, b1 = tar[1]
     l_r = m1 * CICLO_NS                              # prudente: con i 5 cicli del generatore
     l_w = (m2 - m1 - b1) * CICLO_NS
+    if l_w < 0:
+        print(f'AVVISO: M2 - M1 - b(1) = {l_w:.0f} ns, sotto zero (M2 non supera M1 + b(1)): L_w messo a 0')
+        l_w = 0.0
     b_r = serve(banda(m, 'M3', 32, 'cresce'), 'M3 in_volo=32 indirizzo=cresce')
     b_w = serve(min(x for x in (banda(m, 'M4', 1, 'cresce'), banda(m, 'M4', 1, 'fisso'), 1e9) if x is not None), 'M4')
     if b_w >= 1e9:

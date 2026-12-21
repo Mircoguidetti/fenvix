@@ -1,0 +1,12 @@
+C3 traccia 25706 nodi 1534 registri 38 s 16277 fermi
+A traccia 25706 nodi 1534 registri 26 s 19669 fermi
+B traccia 25706 nodi 1534 registri 37 s 15661 fermi
+C0 traccia 25706 nodi 1534 registri 28 s 18432 fermi
+C8 traccia 25706 nodi 1534 registri 150 s 18016 fermi
+C1 traccia 25706 nodi 1534 registri 28 s 15839 fermi
+C2 traccia 25706 nodi 1534 registri 30 s 17468 fermi
+C4 traccia 25706 nodi 1534 registri 29 s 18070 fermi
+C5 traccia 25706 nodi 1534 registri 29 s 17707 fermi
+C6 traccia 25706 nodi 1534 registri 291 s 18100 fermi
+C7 traccia 25706 nodi 1534 registri 406 s 18128 fermi
+FINE

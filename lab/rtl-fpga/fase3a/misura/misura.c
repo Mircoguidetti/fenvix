@@ -327,6 +327,8 @@ static void misura_m6(void) {
 static void misura_m7(void) {
   static const size_t GR[] = {64, 4096, 65536, 1u << 20};
   void *buf = NULL;
+  uint32_t st = 0;                                 /* il DMA scrive nell'HBM: come M6, prima si guarda che sia pronta */
+  if (pf_ocl_leggi(0x300, &st) || ((st >> 1) & 3) != 3) { printf("FNX|AVVISO|M7: HBM non pronta (OCL 0x300 = 0x%x): DMA saltato\n", st); return; }
   if (posix_memalign(&buf, 4096, 1u << 20)) { ERRORE("M7: memoria"); return; }
   for (int verso = 0; verso < 2; verso++) {
     char riga[512]; int pos = snprintf(riga, sizeof riga, "FNX|M7|%s", verso ? "c2h" : "h2c");
@@ -397,18 +399,32 @@ int main(int argc, char **argv) {
   if (PA == 0 || (PA % BUFFER_BYTE)) { ERRORE("indirizzo fisico del buffer non valido: 0x%" PRIx64, PA); pf_chiudi(); return 1; }
   uint32_t volo = r(ATG_IN_VOLO);
   if (volo != 31) printf("FNX|AVVISO|0x14 alla partenza = %u invece di 31: il generatore potrebbe non essere quello del commit c0671419\n", volo);
-  /* riscaldamento da buttare: in Verilator la prima corsa di letture dopo l'accensione dura una lettura in più
-   * (banco/prove.sh, M3 a 500 giri: 134.499 contro 134.294 cicli); poi una scrittura + lettura per la sync mode */
-  { uint32_t d = seme++ << 8;
+  /* senza --solo: tutte, M7 per ultima. Sulla F2 sulla_macchina.sh fa tre chiamate (PIANO-3a.md sez. 2): M8,M6;
+   * M5,M1,M2,M3,M4 (bande per ultime); M7 dopo l'installazione del driver. Con --solo, l'ordine dato */
+  char lista[128];
+  snprintf(lista, sizeof lista, "%s", SOLO ? SOLO : "M8,M5,M6,M1,M2,M3,M4,M7");
+  int pcim = 0;                                    /* la lista ha misure del generatore PCIM (M1-M5)? */
+  for (const char *c = "12345"; *c; c++) { char nome[3] = {'M', *c, 0}; if (strstr(lista, nome)) pcim = 1; }
+  int pcim_ok = 1;
+  if (pcim) {
+    /* riscaldamento da buttare: in Verilator la prima corsa di letture dopo l'accensione dura una lettura in più
+     * (banco/prove.sh, M3 a 500 giri: 134.499 contro 134.294 cicli); poi una scrittura + lettura in sync mode, che è
+     * anche la prova dell'indirizzo fisico: il buffer azzerato deve avere il disegno scritto dalla scheda.
+     * Se qualcosa non va, niente misure PCIM (un numero sbagliato è peggio di nessun numero). */
+    int e0 = errori; uint32_t d = seme++ << 8;
     scrivi_disegno(posto(0), d, 1);
     prepara(ATG_MODO_CONFRONTO, 1, 0, 0); istruzione(1, posto(0), d, 1);
-    if (!corsa(2, 0)) { d = seme++ << 8; prepara(ATG_MODO_CONFRONTO | ATG_MODO_SYNC, 1, 0, 0);
-                        istruzione(0, posto(0), d, 1); istruzione(1, posto(0), d, 1); corsa(3, 1); } }
+    if (!corsa(2, 0)) {
+      d = seme++ << 8; azzera(posto(0), 1); prepara(ATG_MODO_CONFRONTO | ATG_MODO_SYNC, 1, 0, 0);
+      istruzione(0, posto(0), d, 1); istruzione(1, posto(0), d, 1);
+      if (!corsa(3, 1) && !disegno_giusto(posto(0), d, 1))
+        ERRORE("prova dell'indirizzo fisico: il buffer non ha i dati scritti dalla scheda");
+    }
+    if (errori > e0) { pcim_ok = 0; ERRORE("riscaldamento o prova dell'indirizzo fisico falliti: misure PCIM (M1-M5) non fatte"); }
+  }
   pf_metriche(&met0);
-  /* ordine del piano: M8, M5, M6, M1, M2, M7, M3, M4 (bande per ultime); con --solo, l'ordine dato */
-  char lista[128];
-  snprintf(lista, sizeof lista, "%s", SOLO ? SOLO : "M8,M5,M6,M1,M2,M7,M3,M4");
   for (char *t = strtok(lista, ","); t; t = strtok(NULL, ",")) {
+    if (!pcim_ok && t[0] == 'M' && t[1] >= '1' && t[1] <= '5' && !t[2]) continue;
     if (!strcmp(t, "M1")) misura_m1(); else if (!strcmp(t, "M2")) misura_m2();
     else if (!strcmp(t, "M3")) misura_banda(1); else if (!strcmp(t, "M4")) misura_banda(0);
     else if (!strcmp(t, "M5")) misura_m5(); else if (!strcmp(t, "M6")) misura_m6();

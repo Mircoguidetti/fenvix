@@ -28,6 +28,8 @@ uint64_t ciclo = 0;
 uint64_t LR = 200, LW = 200, PA = 0x400000000ull, OCL_CICLI = 0;
 std::string guasto = "nessuno";
 bool traccia = false;
+bool sde = false; uint32_t ctl_sde = 0;      // FNX_FINTA_SDE=1: come cl_sde.sv (generatore a 0x1100, r. 1089-1113)
+bool atg_acceso() { return !sde || (ctl_sde & 0x8); }
 std::vector<uint8_t> mem(BUFFER_BYTE), scheda(1u << 20);
 struct metriche met;
 
@@ -44,8 +46,10 @@ bool dentro(uint64_t ind, size_t n) { return ind >= PA && ind + n <= PA + BUFFER
 
 // Uscite del banco verso il generatore, calcolate prima del fronte di salita
 void guida() {
-  m->awready = 1; m->wready = 1;                                // awready sempre alto: il generatore non regge un awready basso
-  m->arready = 1;
+  // awready sempre alto: il generatore non regge un awready basso; in modo cl_sde i ready passano solo con
+  // cfg_atg_en (cl_sde.sv r. 1094, 1101): senza, il generatore resta fermo
+  m->awready = atg_acceso(); m->wready = atg_acceso();
+  m->arready = atg_acceso();
   bool muta = guasto == "muta";
   if (!muta && !b.empty() && b.front().pronta <= ciclo) {
     m->bvalid = 1; m->bid = b.front().id; m->bresp = guasto == "slverr" ? 2 : 0;
@@ -110,7 +114,11 @@ void passo() {
 
 int ocl(bool scrivi, uint32_t off, uint32_t v, uint32_t *letto) {
   for (uint64_t i = 0; i < OCL_CICLI; i++) passo();
-  if (off >= 0x100) {                      // fuori dal generatore PCIM: come cl_ocl_slv.sv
+  if (sde) {                               // cl_sde: 0x2000 = cfg_ctl_reg[0]; generatore fra 0x1100 e 0x11ff
+    if (off == 0x2000) { if (scrivi) ctl_sde = v; else if (letto) *letto = ctl_sde; return 0; }
+    if (off < 0x1100 || off >= 0x1200) { if (letto) *letto = 0xdeadbeefu; return 0; }
+    off -= 0x1100;
+  } else if (off >= 0x100) {                      // fuori dal generatore PCIM: come cl_ocl_slv.sv
     if (letto) *letto = (off == 0x300) ? (guasto == "hbm" ? 0u : 0x6u) : 0xdeadbeefu;  // 0x300: HBM pronta (bit 2:1)
     return 0;
   }
@@ -130,7 +138,7 @@ extern "C" {
 int pf_apri(void) {
   LR = uenv("FNX_LR", 200); LW = uenv("FNX_LW", 200);
   if (LR < 1 || LW < 1) { fprintf(stderr, "BANCO: FNX_LR e FNX_LW almeno 1 (una risposta arriva al più presto al ciclo dopo)\n"); return 1; } PA = uenv("FNX_PA", 0x400000000ull);
-  OCL_CICLI = uenv("FNX_OCL_CICLI", 0); traccia = uenv("FNX_TRACCIA", 0) != 0;
+  OCL_CICLI = uenv("FNX_OCL_CICLI", 0); sde = uenv("FNX_FINTA_SDE", 0) != 0; traccia = uenv("FNX_TRACCIA", 0) != 0;
   if (getenv("FNX_GUASTO")) guasto = getenv("FNX_GUASTO");
   if (PA % BUFFER_BYTE) { fprintf(stderr, "BANCO: FNX_PA non allineato a 2 MiB\n"); return 1; }
   m = new Vcl_tst;
@@ -158,7 +166,8 @@ int pf_bar4_leggi32(uint64_t off, uint32_t *v) {
   for (int i = 0; i < 250; i++) passo();                 // tempo finto (1 µs)
   return 0;
 }
-int pf_buffer(volatile uint8_t **va, uint64_t *pa) { *va = mem.data(); *pa = PA; return 0; }
+// FNX_PA_SPOSTA: guasto "indirizzo fisico sbagliato ma non 0": il programma crede che il buffer sia altrove
+int pf_buffer(volatile uint8_t **va, uint64_t *pa) { *va = mem.data(); *pa = PA + uenv("FNX_PA_SPOSTA", 0); return 0; }
 int pf_dma(int verso, void *dati, size_t n, uint64_t off_scheda) {
   if (getenv("FNX_SENZA_DMA")) return 2;
   uint64_t o = off_scheda & (scheda.size() - 1);

@@ -61,7 +61,18 @@ prova_guasto "memoria muta"              "tempo massimo" 1 FNX_GUASTO=muta -- --
 prova_guasto "giri fuori dal buffer"     "indirizzo fuori dal buffer" 1 FNX_GIRI_BANDA=1000 -- --solo M3
 prova_guasto "HBM non pronta"            "M6: HBM non pronta" 0 FNX_GUASTO=hbm -- --campioni 5 --solo M6
 prova_guasto "driver XDMA assente"       "driver XDMA assente" 0 FNX_SENZA_DMA=1 -- --solo M7
+prova_guasto "HBM non pronta per M7"     "M7: HBM non pronta" 0 FNX_GUASTO=hbm -- --solo M7
 prova_guasto "istruzione non riscritta"  "FNX|ERRORE|" 1 FNX_TOGLI=istruzione -- --campioni 10 --solo M2
+# indirizzo fisico sbagliato ma non 0 (2 MiB più in là): la prova nel riscaldamento ferma tutte le misure PCIM
+rc=$(corri "$T/pa" FNX_PA_SPOSTA=0x200000 "$P" --campioni 5 --solo M5,M1,M2,M3,M4,M6)
+[ "$rc" = 1 ] && grep -q "misure PCIM (M1-M5) non fatte" "$T/pa" && ! grep -q "^FNX|M[1-5]|" "$T/pa" && grep -q "^FNX|M6|" "$T/pa" \
+  && ok "guasto indirizzo fisico sbagliato (non 0): nessun numero di M1-M5, M6 sì" || male "indirizzo fisico sbagliato" "$T/pa"
+# piano C1 (cl_sde): generatore a 0x1100, acceso con OCL 0x2000 bit 3 (cl_sde.sv r. 955, 1089-1113)
+rc=$(corri "$T/sde" FNX_FINTA_SDE=1 "$P" --base 0x1100 --ocl 0x2000=0x8 --campioni 5 --solo M5,M1,M2,M3,M4)
+[ "$rc" = 0 ] && grep -q "FNX|OCL|0x2000=0x8|riletto=0x8" "$T/sde" && grep -q "^FNX|M1|beat=64|" "$T/sde" && grep -q "^FNX|M4|" "$T/sde" \
+  && ok "piano C1: con base 0x1100 e 0x2000 = 0x8 le misure girano" || male "piano C1" "$T/sde"
+rc=$(corri "$T/sde0" FNX_FINTA_SDE=1 "$P" --base 0x1100 --campioni 2 --solo M1)
+[ "$rc" = 1 ] && grep -q "misure PCIM (M1-M5) non fatte" "$T/sde0" && ok "piano C1 senza 0x2000 = 0x8: errore, nessun numero" || male "piano C1 senza accensione" "$T/sde0"
 # senza guasti, i controlli non devono dare falsi errori anche con conferme lente
 rc=$(corri "$T/lento" FNX_LR=200 FNX_LW=600 "$P" --campioni 20 --solo M4,M3,M2,M1)
 [ "$rc" = 0 ] && ok "conferme più lente delle letture (LW 600, LR 200), dopo M4 e M3: nessun errore" || male "conferme lente" "$T/lento"

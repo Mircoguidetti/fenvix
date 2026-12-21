@@ -63,15 +63,16 @@ Fuori dal repository (AWS, `aws/aws-fpga` ramo `f2`, commit `c0671419`, letto il
 
 ## 2. Cosa si misura (tutto sulla stessa f2.6xlarge, in una corsa)
 
-Ogni numero di questa tabella sarà MISURATO; oggi non c'è. Ordine della corsa: M9, M8, M5, M6, M1, M2, M3, M4 (le
-bande per ultime: se rompono PCIM, le latenze sono già prese), poi il driver XDMA e M7 in una seconda chiamata.
+Ogni numero di questa tabella sarà MISURATO; oggi non c'è. Ordine della corsa: M9; M8 e M6 in una chiamata a parte
+(non usano il generatore PCIM, così un errore PCIM non le butta); M5, M1, M2, M3, M4 (le bande per ultime: se rompono
+PCIM, le latenze sono già prese); poi il driver XDMA e M7 in un'altra chiamata.
 
 | # | Misura | Come | Cosa dice |
 | --- | --- | --- | --- |
 | M1 | Lettura dalla memoria host, n × 64 B, n = 1, 2, 4, 8, 16, 32, 64, una alla volta (0x14 = 0) | generatore, solo letture, **1 giro per campione**, 10.000 campioni ripetuti dal programma host | L_r(n): latenza FPGA → memoria host → FPGA di una lettura |
-| M2 | Scrittura + rilettura degli stessi byte, stessi n | generatore, sync mode + confronto, **1 giro per campione** (0xc0 = 0xc8 = 1), 10.000 campioni; a ogni campione l'istruzione intera riscritta (0x1c-0x2c e 0x3c-0x4c) con dati e indirizzo nuovi | **il viaggio intero**: scrive, la shell conferma (la conferma è locale: le scritture PCIe non hanno risposta), rilegge e trova i dati nuovi. L_w = M2 − M1 − n (taratura G3) |
+| M2 | Scrittura + rilettura degli stessi byte, stessi n | generatore, sync mode + confronto, **1 giro per campione** (0xc0 = 0xc8 = 0 e bit 5 di 0x00 spento: un solo passaggio, `cl_tst.sv` r. 689-691), 10.000 campioni; a ogni campione l'istruzione intera riscritta (0x1c-0x2c e 0x3c-0x4c) con dati e indirizzo nuovi | **il viaggio intero**: scrive, la shell conferma (la conferma è locale: le scritture PCIe non hanno risposta), rilegge e trova i dati nuovi. L_w = M2 − M1 − b(n) (taratura G3) |
 | M3 | Banda in lettura con 1, 4, 16, 32 letture in volo (0x14 = 0, 3, 15, 31, sempre dopo 0x0c = 2), 4 KB per lettura, indirizzo fisso e indirizzo che cresce | generatore, 512 giri (con l'indirizzo che cresce: 512 × 4 KB = 2 MiB, tutto il buffer e non oltre) | banda della lettura (con e senza cache dell'host) |
-| M4 | Banda in scrittura, 4 KB per scrittura, indirizzo fisso e che cresce | `wr_timer` (tempo di emissione) su 512 giri, e il tempo fino all'ultima conferma (0x80) | banda della scrittura |
+| M4 | Banda in scrittura, 4 KB per scrittura, indirizzo fisso e che cresce | `wr_timer` (tempo di emissione) su 512 giri, in cicli; il tempo fino all'ultima conferma (0x80 uguale alle scritture mandate) si vede in `ns_host`, misurato dall'host (orologio della CPU, quindi con il tempo delle letture OCL dentro) | banda della scrittura |
 | M5 | Il modo con l'host: la FPGA scrive, l'host se ne accorge | l'host scrive "via" (OCL) e legge la memoria finché vede i dati nuovi; orologio della CPU | tempo del modo "l'host consegna" (ISA §5) |
 | M6 | Host → FPGA: scrittura nella memoria della scheda da BAR4 (write combining) di 64 B e di 4 KB, ognuna con la rilettura dell'ultima parola, e lettura OCL | `fpga_pci_write_burst` + `peek`; orologio della CPU | l'altra metà del modo con l'host: B_mmio = 4 KB / tempo dei 4 KB (rilettura compresa, quindi prudente) |
 | M7 | Driver XDMA, 64 B - 1 MiB, nei due versi | `/dev/xdma0_h2c_0`, `/dev/xdma0_c2h_0` | il modo "una chiamata al driver" |
@@ -89,7 +90,7 @@ bande per ultime: se rompono PCIM, le latenze sono già prese), poi il driver XD
   il confronto non se ne accorge. Regole: (a) dopo ogni corsa con scritture si aspetta che 0x80 (conferme) sia uguale
   alle scritture mandate; (b) prima di ogni "via" di M2 deve essere 0x88 ≥ 0x80 (letture della corsa prima almeno
   quante le conferme), altrimenti si fa una corsa di scrittura + lettura da buttare e si ricontrolla; (c) se M2 non
-  supera M1 di almeno 3 cicli, riga di avviso (dalla taratura: M2 − M1 = LW + 4 con n = 1);
+  supera M1 di almeno 3 cicli, riga di avviso (dalla taratura: M2 − M1 = LW + 3 con n = 1);
 - indirizzi: il buffer è una pagina da 2 MiB allineata a 2 MiB; prima di ogni "via" il programma calcola l'indirizzo
   più alto che il generatore toccherà (istruzioni, giri e OR) e si ferma con ERRORE se esce dal buffer; la
   piattaforma finta controlla ogni indirizzo e dà ERRORE se ne esce uno;
@@ -104,7 +105,7 @@ Altri due controlli venuti fuori dalle prove in Verilator (sezione 10): una lett
 il numero di letture in volo (il generatore tiene vecchi i segnali dei tag anche dopo 0x0c = 2) e una corsa di
 riscaldamento da buttare prima delle misure.
 
-M1, M2, M5, M6 danno minimo, mediana (p50), p99 e massimo su 10.000 campioni (M6: 2.000 e 200 per i 4 KB); M3, M4 una
+M1, M2, M5, M6 danno minimo, mediana (p50), p99 e massimo su 10.000 campioni (M5 e M6: al più 2.000; M6 a 4 KB: 200); M3, M4 una
 corsa da 512 giri per punto; M8 la media su 100.000 barriere. Si usa la mediana. Se M9 trova due nodi NUMA, M1-M2 si
 rifanno con il buffer sull'altro nodo (`numactl`, righe `M1_ALTRO`, `M2_ALTRO`); se ne trova uno (atteso), resta
 STIMATO.
@@ -139,8 +140,23 @@ termina la macchina e controlla che non resti niente acceso. Il conto a 8 FPGA s
 `conto/otto.py` sulle righe incollate.
 
 Costo (STIMATO, `costo.py` e `costo.awk`, stesso risultato): **2,27 € tipico** (60 min), **tetto 5,10 €** (135 min:
-120 di tetto + 15 di avvio, disco da 300 GB). Quota: 24 vCPU su 32. Le quattro protezioni del piano (spegnimento
-automatico, allarme, script nel repo, budget) sono quelle già usate per Vivado.
+120 di tetto + 15 di avvio, disco da 300 GB). Quota: 24 vCPU su 32.
+
+Protezioni contro una macchina che resta accesa (il piano v3, r. 92, ne chiede quattro; il revisore esterno del giro 3
+ha provato che la versione 3 di questo piano aveva solo freni dentro la macchina):
+1. dentro la macchina: `shutdown -h +120` e, indipendente, `poweroff -f` allo stesso tempo; lo spegnimento la cancella;
+2. fuori dalla macchina: allarme CloudWatch `fnx-fase3a-<macchina>` su CPUUtilization (misurata da AWS, non dalla
+   macchina) che la **termina** dopo 24 punti da 5 min, cioè circa 120 min dall'accensione, anche se il sistema è
+   bloccato. Per le azioni EC2 degli allarmi AWS chiede il ruolo di servizio `AWSServiceRoleForCloudWatchEvents`:
+   `lancia.sh` lo crea se manca (gratis). Se l'allarme non si crea, `lancia.sh` termina subito la macchina. L'allarme
+   rientra nei 10 gratuiti del mese (RIPORTATO, listino CloudWatch); `raccogli.sh` lo cancella e lo conta nel
+   controllo finale;
+3. script nel repository: `lancia.sh` non accende se c'è già una macchina della prova, se il disco supera i 300 GB del
+   conto, se l'immagine non è quella attesa; termina la macchina se la prova non parte in 15 min; `raccogli.sh` la
+   termina se non è partita dopo 20 min o se è accesa da 135;
+4. budget di 10 $/mese con avviso per email all'80% e al 100% (facoltativo, `FNX_EMAIL`). Un budget con azione che
+   ferma le macchine non c'è: chiederebbe un ruolo IAM in più e non serve con il punto 2. Differenza dal piano v3
+   detta qui apertamente.
 
 ## 5. Da 1 FPGA a 8 FPGA: come si stima (G6)
 
@@ -152,7 +168,8 @@ bandierine con attesa attiva e poi legge):
 
 t_x(8) = [ L_w + max_j W_j / B_w ] + T_att + [ L_r + max_i R_i / B_r ], poi × k, + Δ_s
 
-- L_w = M2 − M1 − b(1) con n = 1 (MISURATO dopo la corsa; b(1) = 3 cicli dalla taratura G3, MISURATO sul modello);
+- L_w = M2 − M1 − b(1) con n = 1 (MISURATO dopo la corsa; b(1) = 3 cicli dalla taratura G3, MISURATO sul modello),
+  e 0 se viene sotto zero;
   L_r = M1 con n = 1 (prudente: dentro restano i 5 cicli del generatore);
 - W_j, R_i = byte che la FPGA j scrive e la FPGA i legge per ciclo, in blocchi da 64 B per destinazione. Chi legge
   aspetta lo scrittore più lento, per questo i due massimi sono separati. Dati dalla fase 2: Rocket a 64 core, 34.865
@@ -241,7 +258,12 @@ Se una parte finisce fuori dal ±30% della sua stima, si rilegge da capo (regola
 ## 8. Cosa serve da Mirco
 
 1. Niente fino alla fine della parte gratis.
-2. Poi un sì alla corsa su f2.6xlarge (2,27 € tipici, tetto 5,10 €), con i comandi da incollare in CloudShell.
+2. Poi un sì alla corsa su f2.6xlarge (2,27 € tipici, tetto 5,10 €), con i comandi da incollare in CloudShell. Il sì
+   copre anche quello che la corsa crea nel suo account: la macchina e il suo disco (si cancellano da soli), l'allarme
+   CloudWatch `fnx-fase3a-<macchina>` (lo cancella `raccogli.sh`) e, se non c'è già, il ruolo di servizio
+   `AWSServiceRoleForCloudWatchEvents` (gratis, resta nell'account: AWS lo chiede per gli allarmi che terminano una
+   macchina). Sulla macchina, che poi si cancella, lo script di AWS del driver XDMA può installare i sorgenti del
+   kernel con `yum`.
 
 ## 9. Revisione del piano
 
@@ -268,14 +290,14 @@ macchina, senza chiedere. Questo lavoro usa solo il Verilator v5.054 di `install
 
 File (tutti in `lab/rtl-fpga/fase3a/`):
 - `banco/`: `prendi_aws.sh` (i 4 file di AWS al commit c0671419, controllati con sha256), `costruisci.sh` (Verilator
-  5.054), `piattaforma_finta.cpp` (memoria host, OCL, BAR4, DMA e contatori finti, guasti), `prove.sh` (19 prove);
+  5.054), `piattaforma_finta.cpp` (memoria host, OCL, BAR4, DMA e contatori finti, guasti), `prove.sh` (23 prove);
 - `misura/`: `misura.c` (M1-M8), `piattaforma.h`, `atg_registri.h`, `piattaforma_vera.c` (SDK di AWS; compilata e
   collegata qui contro l'SDK al commit fissato; senza FPGA si ferma con "piattaforma non aperta", come deve);
 - `aws/`: `tetto.sh` (l'unico posto dei tempi), `lancia.sh`, `sulla_macchina.sh`, `raccogli.sh`, `test_aws_finto.sh`,
   `test_macchina.sh`;
 - `conto/`: `otto.py`, `otto.awk`, `prova_otto.sh`; `costo.py` e `costo.awk` leggono `aws/tetto.sh`.
 
-Prove (MISURATO su questa macchina): `banco/prove.sh` 19 su 19; `aws/test_aws_finto.sh` OK (zone senza posto, quota F,
+Prove (MISURATO su questa macchina): `banco/prove.sh` 23 su 23; `aws/test_aws_finto.sh` OK (zone senza posto, quota F,
 abbonamento, disco, VPC, doppio lancio, prova mai partita, soglie di raccogli.sh ai bordi, riga di controllo);
 `aws/test_macchina.sh` OK (caso normale, riprova dopo SLVERR, C1, file diverso dal commit, immagine che non si carica,
 bus master che non si accende, due nodi NUMA, secondo freno); `conto/prova_otto.sh` OK (caso fatto a mano, python e awk
@@ -292,3 +314,82 @@ Tempo impiegato contro la stima: la stima della sezione 6 (34,5-40,5 h) era in o
 fino a qui ha preso circa 1 h 30 min di orologio (12:07-13:35 UTC, dai commit), quindi molto fuori dal ±30%. Per la
 regola del progetto il codice si rivede da capo: lo fanno la skill gstack `review` completa con tutti gli specialisti e
 il revisore esterno nuovo, sui file e non sulle mie conclusioni (sezione 9 e `gstack/`).
+
+### Giro 3 (21/12/2026): revisione del codice e correzioni
+
+Skill gstack `review` completa con tutti gli specialisti (`gstack/03-review-giro3.md`): 0 CRITICI, 2 ALTI, 1 MEDIO,
+4 BASSI, tutti con la prova. Revisore esterno nuovo (`gstack/03b-revisore-esterno-giro3.md`): NON PULITO, 0 CRITICI,
+3 ALTI, 1 BASSO. Correzioni, ognuna con la sua prova:
+- strumenti dell'SDK non utilizzabili senza installazione (ALTO, tutti e due): `sulla_macchina.sh` mette nel PATH la
+  cartella degli strumenti, `LD_LIBRARY_PATH` su `lib/so` e `FNX_CLI`, e controlla gli strumenti prima di usarli. Prova
+  con gli strumenti veri in `test_macchina.sh` (qui rispondono "pci-device-missing", codice 20, come devono senza FPGA)
+  e con strumenti rotti (ERRORE, nessuna immagine toccata);
+- la prova dell'indirizzo fisico non fermava le misure (ALTO, gstack): ora è nel riscaldamento e, se fallisce, nessun
+  numero di M1-M5 (nuova prova in `prove.sh` con l'indirizzo sbagliato di 2 MiB);
+- il conto usava righe di tentativi falliti e python e awk prendevano righe diverse (ALTO esterno, MEDIO gstack): i
+  due modi usano solo le chiamate finite con `errori=0`, e l'ultima buona; prova in `prova_otto.sh` nei due ordini;
+- nessun freno fuori dalla macchina (ALTO esterno): allarme CloudWatch che la termina (sezione 4);
+- bassi: `raccogli.sh` non lascia più file in /tmp; C1 provato con un generatore che risponde (piattaforma finta in
+  modo `cl_sde`, nuove prove in `prove.sh`, 22 su 22); "LW + 3"; descrizione di M4; ordine nel commento di `misura.c`.
+- aperti chiusi senza revisione: `sfence` prima della rilettura di BAR4 (in `piattaforma_vera.c`); sulla macchina
+  `misura` si compila senza `-Werror` (gcc 8.5 di Rocky 8 può avere avvisi diversi; qui resta `-Werror`); i comandi
+  per Mirco usano lo SHA intero del commit. Restano aperti, e si chiudono solo con la corsa o con la fase 4: L_w è la
+  conferma locale della shell, non l'arrivo in memoria (dentro T_att); `numactl` con le pagine grandi su due nodi
+  (atteso un nodo solo sulla f2.6xlarge).
+
+### Giro 4 (21/12/2026)
+
+Skill gstack `review` completa (`gstack/04-review-giro4.md`): 0 CRITICI, 1 ALTO, 1 MEDIO, 3 BASSI. Revisore esterno
+nuovo (`gstack/04b-revisore-esterno-giro4.md`): NON PULITO, 0 CRITICI, 2 ALTI. Corretti, ognuno con una prova nuova in
+`aws/test_aws_finto.sh` o `aws/test_macchina.sh` (le prove nuove falliscono con gli script del giro 3 e passano ora):
+- `raccogli.sh` prendeva `FNX|FINE_MISURA` per la fine della prova e terminava la macchina mentre misurava (ALTO
+  esterno): ora cerca `FNX|FINE|`;
+- l'allarme veniva cancellato anche se la terminazione falliva (ALTO, tutti e due): `lancia.sh` e `raccogli.sh` lo
+  tolgono solo con lo stato `terminated` letto da AWS;
+- nel piano C1 il conto con l'host non si faceva (MEDIO gstack): M8 e M6 in una chiamata a parte; provato con la
+  console del caso C1 di `test_macchina.sh` (la finta fa `cl_sde`) data a `conto/otto.py`;
+- bassi del piano: "− b(n)", "22 prove", sezione 8 con quello che la corsa crea nell'account;
+- aperto chiuso: senza il permesso di leggere i ruoli IAM, `lancia.sh` prova a creare il ruolo e accetta "has been
+  taken" (il ruolo c'è già).
+Restano aperti, e si chiudono solo con la corsa: l'ora vera a cui scatta l'allarme (atteso 120-136 min); per quanto
+la console resta leggibile dopo la cancellazione (per questo la macchina aspetta 15 min dopo `FNX|FINE|`); il
+`awready` basso della shell vera sul generatore; R6.
+
+### Giro 5 (21/12/2026): PULITO
+
+Skill gstack `review` completa (`gstack/05-review-giro5.md`): 0 CRITICI, 0 ALTI, 0 MEDI, 4 BASSI. Revisore esterno
+nuovo (`gstack/05b-revisore-esterno-giro5.md`): **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI, 2 BASSI. Bassi corretti:
+`otto.awk` prendeva per M4 il minimo di tutte le chiamate buone invece dell'ultima (prova nuova in `prova_otto.sh`);
+L_w sotto zero ora va a 0 nei due modi (`otto.py` lo scrive con un avviso, `otto.awk` stampa solo i t_x); con due nodi NUMA l'immagine si ricarica prima della chiamata
+sull'altro nodo; descrizione di M2 e numero di campioni di M5 nel piano; commento sull'ordine in `misura.c`. Aperti
+chiusi senza spesa: `git sparse-checkout set --cone` (serve git 2.35 o più nuovo; Rocky 8.10 ha git 2.43, RIPORTATO dal revisore del giro 6 sul mirror di Rocky 8 AppStream; quello dell'immagine si vede solo accendendola, e se il clone fallisce la macchina lo dice con `FNX|ERRORE|aws-fpga non scaricato` e si spegne); M7 guarda che
+l'HBM sia pronta, come M6 (prova nuova in `prove.sh`, 23 su 23); `raccogli.sh` non sovrascrive la console salvata con
+"None". Lasciato com'è, con il motivo: se lo stato della macchina non si legge più (cancellata da tempo), `raccogli.sh`
+non cancella l'allarme; il controllo finale lo conta e l'allarme su una macchina che non c'è non fa niente e non costa
+nei primi 10. Queste ultime correzioni vanno a un revisore nuovo prima della corsa (giro 6, solo sulle correzioni).
+
+### Giro 6 (21/12/2026): PULITO
+
+Solo sulle correzioni del giro 5. Skill gstack `review` completa (`gstack/06-review-giro6.md`): 0 CRITICI, 0 ALTI,
+0 MEDI, 4 BASSI. Revisore esterno nuovo (`gstack/06b-revisore-esterno-giro6.md`): **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI,
+2 BASSI. Tutte e due hanno rimesso il codice vecchio in una copia e visto fallire le prove nuove. Bassi: due frasi del
+piano (avviso di L_w solo in `otto.py`; `--cone` chiede git 2.35) corrette qui; un `sed` che non cambiava niente tolto
+da `prova_otto.sh`. Due prove mancano nel repository, scritte con il motivo: la ricarica dell'immagine prima della
+chiamata sull'altro nodo NUMA e la console "None" in `raccogli.sh` sono state provate dai due revisori con varianti
+dei test (rapporti del giro 6), e la f2.6xlarge ha un nodo solo (STIMATO), quindi il primo ramo non è atteso nella corsa.
+
+### Giro 7 (21/12/2026): PULITO
+
+Solo sulle due frasi e sulla riga del giro 6. Skill gstack `review` completa (`gstack/07-review-giro7.md`): 0 CRITICI,
+0 ALTI, 0 MEDI, 1 BASSO. Revisore esterno nuovo (`gstack/07b-revisore-esterno-giro7.md`): **PULITO**, 1 BASSO. I due
+bassi restano scritti qui, con il motivo, senza un altro giro: (1) con git 2.26-2.34 `--cone` non dà errore ma il
+checkout perde i file in cima, e la macchina si ferma con `FNX|ERRORE|strumenti SDK non compilati` invece di "aws-fpga
+non scaricato": la fine è la stessa (si spegne, niente numeri sbagliati) e l'immagine ha git 2.43; (2) il caso 2d di
+`prova_otto.sh` controlla l'avviso e che i due modi diano lo stesso numero, non il numero: il conto a mano con L_w = 0
+(6,87-16,28 µs) l'ha rifatto il revisore esterno.
+
+Totale della revisione del codice: 5 giri (3-7) dopo i 2 del piano. Rilievi provati per giro: giro 3 5 ALTI, 1 MEDIO,
+5 BASSI; giro 4 2 ALTI (uno trovato da tutti e due), 1 MEDIO, 3 BASSI; giro 5 0 ALTI, 6 BASSI; giro 6 0 ALTI, 6 BASSI;
+giro 7 0 ALTI, 2 BASSI. Esito dell'ultimo giro: pulito per tutti e due. Nota sulla skill: in questa sessione gli
+specialisti di gstack sono stati applicati uno dopo l'altro da una sola istanza (niente sotto-agenti) e la seconda
+opinione della skill (Codex) non è installata: la seconda opinione è il revisore esterno, un'istanza nuova a ogni giro.

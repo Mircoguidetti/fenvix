@@ -20,6 +20,13 @@ case "\$*" in
   *describe-subnets*us-east-1a*) echo subnet-a;;
   *describe-subnets*us-east-1b*) echo subnet-b;;
   *budgets*) exit 0;;
+  *"iam get-role"*) [ -f $T/senza_ruolo ] && exit 254; echo ruolo;;
+  *"iam create-service-linked-role"*) [ -f $T/ruolo_rifiutato ] && exit 254
+     [ -f $T/ruolo_preso ] && { echo "An error occurred (InvalidInput): Service role name AWSServiceRoleForCloudWatchEvents has been taken in this account" >&2; exit 254; }; echo creato;;
+  *"cloudwatch put-metric-alarm"*) [ -f $T/allarme_rifiutato ] && { echo "An error occurred (AccessDenied)" >&2; exit 254; }; touch $T/allarme;;
+  *"cloudwatch describe-alarms --alarm-names"*) [ -f $T/allarme ] && echo 1 || echo 0;;
+  *"cloudwatch describe-alarms --alarm-name-prefix"*) [ -f $T/allarme ] && echo 1 || echo 0;;
+  *"cloudwatch delete-alarms"*) rm -f $T/allarme;;
   *run-instances*--dry-run*) [ -f $T/senza_abbonamento ] && { echo "An error occurred (OptInRequired)" >&2; exit 254; }
      echo "An error occurred (DryRunOperation) when calling the RunInstances operation" >&2; exit 254;;
   *run-instances*subnet-a*) [ -f $T/a_piena ] && { echo "An error occurred (InsufficientInstanceCapacity)" >&2; exit 254; }
@@ -52,6 +59,9 @@ printf 'boot\nFNX|INIZIO|2026-12-21T09:01:00Z|f2.6xlarge\n' > $T/console
 O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "PROVA PARTITA" lancio; controlla "$O" "immagine: FPGA Developer AMI 1.19.5 (Rocky Linux 8.10)  disco: /dev/sda1 120 GB" lancio
 grep -q 'instance-type f2.6xlarge' $T/chiamate.log || { echo "MANCA: f2.6xlarge"; ok=0; }
 grep -q 'Key=fnx-prova,Value=fase3a' $T/chiamate.log || { echo "MANCA: etichetta fase3a"; ok=0; }
+grep -q 'put-metric-alarm --alarm-name fnx-fase3a-i-0finto .*--evaluation-periods 24 --datapoints-to-alarm 24 .*--treat-missing-data notBreaching --alarm-actions arn:aws:automate:us-east-1:ec2:terminate' $T/chiamate.log \
+  || { echo "MANCA: allarme che termina dopo 24 x 5 min"; ok=0; }
+controlla "$O" "allarme fnx-fase3a-i-0finto: termina la macchina dopo circa 120 min" allarme
 grep -q 'instance-initiated-shutdown-behavior terminate' $T/chiamate.log || { echo "MANCA: terminate allo spegnimento"; ok=0; }
 grep -q '"DeleteOnTermination":true' $T/chiamate.log || { echo "MANCA: DeleteOnTermination"; ok=0; }
 # caso 3: raccogli mentre la prova gira -> non termina
@@ -62,6 +72,9 @@ printf 'FNX|INIZIO|x\nFNX|M1|beat=1|p50=300\nFNX|FINE|30min|pcim=si|righe=3|erro
 O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "FNX|M1|beat=1|p50=300" fine
 controlla "$O" "CONTROLLO: righe FNX arrivate 3 di 3: complete" fine
 controlla "$O" "terminata" fine; controlla "$O" "macchine della prova non terminate: 0" fine; controlla "$O" "dischi della prova rimasti: 0" fine
+controlla "$O" "allarme fnx-fase3a-i-0finto cancellato" fine; controlla "$O" "allarmi della prova rimasti: 0" fine
+mkdir -p $T/tmpd; TMPDIR=$T/tmpd corri bash $QUI/raccogli.sh >/dev/null 2>&1
+[ -z "$(ls -A $T/tmpd)" ] || { echo "ERRATO: raccogli.sh lascia file temporanei: $(ls $T/tmpd)"; ok=0; }
 # caso 5: macchina già terminata da sola -> legge comunque la console, non la ritermina
 : > $T/chiamate.log; O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "già terminata" terminata; controlla "$O" "FNX|FINE|30min" terminata
 # caso 5b: console troncata (righe=5 ma ne arrivano 3) -> lo dice
@@ -69,7 +82,16 @@ printf 'FNX|INIZIO|x\nFNX|M1|beat=1\nFNX|FINE|30min|pcim=si|righe=5|errori=0\n' 
 O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "righe FNX arrivate 3 di 5: MANCANO RIGHE" troncata
 grep -q terminate-instances $T/chiamate.log && { echo "ERRATO: ritermina"; ok=0; }
 # caso 6: disco oltre 300 GB -> si ferma prima di accendere
-pulisci() { rm -rf $T/home/* $T/stato $T/lancio $T/gb $T/termina_fallisce $T/nome $T/senza_vpc $T/stato_errore $T/a_piena $T/b_piena $T/quota $T/senza_zone; : > $T/chiamate.log; }
+pulisci() { rm -rf $T/home/* $T/stato $T/lancio $T/gb $T/termina_fallisce $T/nome $T/senza_vpc $T/stato_errore $T/a_piena $T/b_piena $T/quota $T/senza_zone $T/senza_ruolo $T/ruolo_rifiutato $T/allarme_rifiutato $T/allarme $T/ruolo_preso; : > $T/chiamate.log; }
+# caso 6d: ruolo dell'allarme mancante -> lo crea; rifiutato -> si ferma prima di accendere
+pulisci; printf 'FNX|INIZIO|x\n' > $T/console; touch $T/senza_ruolo; O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "ruolo per l'allarme: creato" ruolo
+pulisci; printf 'FNX|INIZIO|x\n' > $T/console; touch $T/senza_ruolo $T/ruolo_preso; O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "ruolo per l'allarme: c'è (già creato)" ruolo-preso
+controlla "$O" "PROVA PARTITA" ruolo-preso
+pulisci; touch $T/senza_ruolo $T/ruolo_rifiutato; O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "senza il freno esterno non accendo" ruolo-no
+grep -q 'run-instances.*subnet' <(grep -v dry-run $T/chiamate.log) && { echo "ERRATO (ruolo-no): accesa"; ok=0; }
+# caso 6e: allarme rifiutato dopo l'accensione -> termina la macchina ed esce con 1
+pulisci; touch $T/allarme_rifiutato; O=$(corri bash $QUI/lancia.sh 2>&1); rc=$?; controlla "$O" "allarme non creato: termino la macchina" allarme-no
+[ $rc = 1 ] && grep -q terminate-instances $T/chiamate.log || { echo "ERRATO (allarme-no): codice $rc o macchina non terminata"; ok=0; }
 # caso 6a: la prima zona non ha posto -> accende nella seconda; tutte piene -> si ferma senza spendere; quota -> si ferma
 pulisci; printf 'FNX|INIZIO|x\n' > $T/console; touch $T/a_piena; O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "us-east-1a: nessun posto" zona
 controlla "$O" "us-east-1b: accesa" zona; controlla "$O" "PROVA PARTITA" zona
@@ -95,6 +117,21 @@ O=$(corri bash $QUI/lancia.sh 2>&1); rc=$?; controlla "$O" "la prova non è part
 ls $T/home/fnx-3a-*/console.txt >/dev/null 2>&1 || { echo "MANCA (mai-partita): console.txt"; ok=0; }
 # caso 9: come l'8 ma la terminazione fallisce -> lo dice
 pulisci; touch $T/termina_fallisce; O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "terminazione NON riuscita" termina-fallita
+# ... e l'allarme (unico freno: lo user-data non è partito) resta
+[ -f $T/allarme ] && ! grep -q 'delete-alarms' $T/chiamate.log || { echo "ERRATO (termina-fallita): allarme tolto"; ok=0; }
+controlla "$O" "l'allarme fnx-fase3a-i-0finto resta" termina-fallita
+# caso 9b: raccogli a prova finita ma la terminazione fallisce -> allarme lasciato, lo dice
+: > $T/chiamate.log; echo running > $T/stato; date -u +%Y-%m-%dT%H:%M:%SZ > $T/lancio
+printf 'FNX|INIZIO|x\nFNX|FINE|30min|pcim=si|righe=2|errori=0\n' > $T/console
+O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "terminazione NON confermata: allarme fnx-fase3a-i-0finto lasciato" raccogli-termina-fallita
+[ -f $T/allarme ] && ! grep -q 'delete-alarms' $T/chiamate.log || { echo "ERRATO (raccogli-termina-fallita): allarme tolto"; ok=0; }
+controlla "$O" "allarmi della prova rimasti: 1" raccogli-termina-fallita
+# caso 9c: la console ha solo FNX|FINE_MISURA (una chiamata di misura finita, la prova no) -> NON termina
+rm -f $T/termina_fallisce; : > $T/chiamate.log; echo running > $T/stato; date -u -d '-25 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio
+printf 'FNX|INIZIO|x\nFNX|INIZIO_MISURA|vera\nFNX|M1|beat=1|p50=300\nFNX|FINE_MISURA|errori=0\n' > $T/console
+O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "NON ANCORA FINITA" solo-fine-misura
+grep -q terminate-instances $T/chiamate.log && { echo "ERRATO (solo-fine-misura): terminata mentre misura"; ok=0; }
+printf 'boot senza righe della prova\n' > $T/console
 # caso 10: raccogli con macchina accesa da 30 min e mai partita -> termina comunque
 rm -f $T/termina_fallisce; echo running > $T/stato; date -u -d '-30 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio; : > $T/chiamate.log
 O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "TERMINO COMUNQUE: prova mai partita" forza-inizio

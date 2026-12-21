@@ -1,0 +1,2237 @@
+{
+ "C8": {
+  "B1_provato": {
+   "costanti": 11007,
+   "esempi": [],
+   "rotte_da_C8": 0
+  },
+  "B1_tutto": {
+   "costanti": 11706,
+   "esempi": [],
+   "rotte_da_C8": 0
+  },
+  "F_provato": {
+   "costanti": 360,
+   "esempi": [],
+   "rotte_da_C8": 0
+  },
+  "F_tutto": {
+   "costanti": 1059,
+   "esempi": [],
+   "rotte_da_C8": 0
+  }
+ },
+ "W_provato": [
+  "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_16",
+  "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_18",
+  "ldut/mbus/coupler_to_memory_controller_port_named_axi4/axi4yank/Queue8_BundleMap_2",
+  "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeIn_r_deq_q",
+  "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4buf/nodeOut_ar_deq_q",
+  "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4deint/qs_queue_3",
+  "ldut/sbus/coupler_to_port_named_mmio_port_axi4/axi4yank/Queue1_BundleMap_1",
+  "ldut/tile_prci_domain/buffer/nodeIn_b_q",
+  "ldut/tile_prci_domain/buffer/nodeOut_c_q",
+  "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp",
+  "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma"
+ ],
+ "W_uno": [
+  "ldut/cbus/wrapped_error_device",
+  "ldut/clint_domain/intsource",
+  "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1",
+  "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu",
+  "ldut/tile_prci_domain/element_reset_domain_rockettile/ptw"
+ ],
+ "candidati": {
+  "nodi": 25706,
+  "registri": 1534
+ },
+ "lascia_uno_fuori": {
+  "B1_provato": {
+   "A": {
+    "imparate": 11019,
+    "per_istanza": {
+     "ldut/cbus/buffer/nodeIn_d_q": {
+      "esempi": [
+       "%5233 and in ldut/cbus/buffer/nodeIn_d_q",
+       "%5234 xor in ldut/cbus/buffer/nodeIn_d_q"
+      ],
+      "quante": 2
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core": {
+      "esempi": [
+       "%16825 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf/exp": {
+      "esempi": [
+       "%16713 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf/exp"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache": {
+      "esempi": [
+       "%13971 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb/cfiType_18",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb/brIdx_18",
+       "%16085 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb"
+      ],
+      "quante": 7
+     }
+    },
+    "rotte": 12
+   },
+   "B": {
+    "imparate": 12617,
+    "per_istanza": {
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core": {
+      "esempi": [
+       "%11482 and in ldut/tile_prci_domain/element_reset_domain_rockettile/core",
+       "%16851 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core",
+       "%16952 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core"
+      ],
+      "quante": 16
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr": {
+      "esempi": [
+       "%25739 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr",
+       "%27509 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr"
+      ],
+      "quante": 2
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache": {
+      "esempi": [
+       "%13545 and in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache",
+       "%13642 or in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache"
+      ],
+      "quante": 2
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ex_reg_ctrl_div",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ex_reg_ctrl_sqrt",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/mem_ctrl_div"
+      ],
+      "quante": 100
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/in_fmaCmd",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/io_out_pipe_b_exc",
+       "%22976 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma"
+      ],
+      "quante": 5
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_isZeroA",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_doSubMags",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_CIsDominant"
+      ],
+      "quante": 10
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_postMul": {
+      "esempi": [
+       "%23207 or in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_postMul",
+       "%23209 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_postMul",
+       "%23211 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_postMul"
+      ],
+      "quante": 175
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_preMul": {
+      "esempi": [
+       "%22992 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_preMul",
+       "%23009 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_preMul",
+       "%23010 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_preMul"
+      ],
+      "quante": 28
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/roundRawFNToRecFN/roundAnyRawFNToRecFN": {
+      "esempi": [
+       "%23745 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/roundRawFNToRecFN/roundAnyRawFNToRecFN",
+       "%23746 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/roundRawFNToRecFN/roundAnyRawFNToRecFN",
+       "%23782 and in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/roundRawFNToRecFN/roundAnyRawFNToRecFN"
+      ],
+      "quante": 24
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt/divSqrtRecFNToRaw": {
+      "esempi": [
+       "%24428 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt/divSqrtRecFNToRaw"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt/divSqrtRecFNToRaw/divSqrtRawFN": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt/divSqrtRecFNToRaw/divSqrtRawFN/cycleNum",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt/divSqrtRecFNToRaw/divSqrtRawFN/inReady",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt/divSqrtRecFNToRaw/divSqrtRawFN/rawOutValid"
+      ],
+      "quante": 107
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt/roundRawFNToRecFN/roundAnyRawFNToRecFN": {
+      "esempi": [
+       "%28557 concat in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt/roundRawFNToRecFN/roundAnyRawFNToRecFN",
+       "%28565 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt/roundRawFNToRecFN/roundAnyRawFNToRecFN",
+       "%28566 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt/roundRawFNToRecFN/roundAnyRawFNToRecFN"
+      ],
+      "quante": 139
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1/divSqrtRecFNToRaw": {
+      "esempi": [
+       "%24711 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1/divSqrtRecFNToRaw"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1/divSqrtRecFNToRaw/divSqrtRawFN": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1/divSqrtRecFNToRaw/divSqrtRawFN/cycleNum",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1/divSqrtRecFNToRaw/divSqrtRawFN/inReady",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1/divSqrtRecFNToRaw/divSqrtRawFN/rawOutValid"
+      ],
+      "quante": 107
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1/roundRawFNToRecFN/roundAnyRawFNToRecFN": {
+      "esempi": [
+       "%28315 concat in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1/roundRawFNToRecFN/roundAnyRawFNToRecFN",
+       "%28323 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1/roundRawFNToRecFN/roundAnyRawFNToRecFN",
+       "%28324 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1/roundRawFNToRecFN/roundAnyRawFNToRecFN"
+      ],
+      "quante": 184
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder": {
+      "esempi": [
+       "%17071 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder",
+       "%17078 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder",
+       "%17108 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder"
+      ],
+      "quante": 9
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu": {
+      "esempi": [
+       "%14686 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu",
+       "%14688 and in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu",
+       "%14690 and in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu"
+      ],
+      "quante": 25
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/conv": {
+      "esempi": [
+       "%24087 and in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/conv",
+       "%24090 and in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/conv",
+       "%27020 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/conv"
+      ],
+      "quante": 4
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/dcmp": {
+      "esempi": [
+       "%22610 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/dcmp",
+       "%22611 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/dcmp",
+       "%22631 and in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/dcmp"
+      ],
+      "quante": 4
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/narrow": {
+      "esempi": [
+       "%24196 and in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/narrow",
+       "%24199 and in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/narrow"
+      ],
+      "quante": 2
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/in_pipe_b_typeTagIn",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/in_pipe_b_wflags",
+       "%21673 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu"
+      ],
+      "quante": 131
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f": {
+      "esempi": [
+       "%22094 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f",
+       "%22096 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f",
+       "%22098 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f"
+      ],
+      "quante": 26
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f_1": {
+      "esempi": [
+       "%21815 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f_1",
+       "%21817 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f_1",
+       "%21819 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f_1"
+      ],
+      "quante": 26
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/valid",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/in_fmaCmd",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/in_in1"
+      ],
+      "quante": 13
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_signProd",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_isZeroC",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_sExpSum"
+      ],
+      "quante": 32
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul": {
+      "esempi": [
+       "%21364 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul",
+       "%21366 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul",
+       "%21368 add in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul"
+      ],
+      "quante": 185
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_preMul": {
+      "esempi": [
+       "%21176 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_preMul",
+       "%21179 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_preMul",
+       "%21181 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_preMul"
+      ],
+      "quante": 101
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/roundRawFNToRecFN/roundAnyRawFNToRecFN": {
+      "esempi": [
+       "%28749 concat in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/roundRawFNToRecFN/roundAnyRawFNToRecFN",
+       "%28756 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/roundRawFNToRecFN/roundAnyRawFNToRecFN",
+       "%28757 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/roundRawFNToRecFN/roundAnyRawFNToRecFN"
+      ],
+      "quante": 148
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb/brIdx_10",
+       "%19713 and in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb",
+       "%20524 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb"
+      ],
+      "quante": 3
+     }
+    },
+    "rotte": 1610
+   },
+   "C0": {
+    "imparate": 11008,
+    "per_istanza": {
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache": {
+      "esempi": [
+       "%14524 and in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache"
+      ],
+      "quante": 1
+     }
+    },
+    "rotte": 1
+   },
+   "C1": {
+    "imparate": 11107,
+    "per_istanza": {
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core": {
+      "esempi": [
+       "%17008 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core",
+       "%17010 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core",
+       "%26071 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core"
+      ],
+      "quante": 4
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache": {
+      "esempi": [
+       "%14801 and in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ex_reg_ctrl_fastpipe",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/mem_ctrl_fastpipe",
+       "%21028 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt"
+      ],
+      "quante": 8
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_preMul": {
+      "esempi": [
+       "%23000 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_preMul",
+       "%23002 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_preMul",
+       "%23003 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_preMul"
+      ],
+      "quante": 4
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder": {
+      "esempi": [
+       "%17063 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder",
+       "%17067 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder",
+       "%17104 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder"
+      ],
+      "quante": 6
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu": {
+      "esempi": [
+       "%22300 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu",
+       "%22302 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu",
+       "%22304 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu"
+      ],
+      "quante": 17
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f": {
+      "esempi": [
+       "%22044 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f",
+       "%22046 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f",
+       "%22048 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f"
+      ],
+      "quante": 8
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f_1": {
+      "esempi": [
+       "%21765 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f_1",
+       "%21767 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f_1",
+       "%21769 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f_1"
+      ],
+      "quante": 8
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb/idxs_1",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb/idxs_2",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb/idxPages_1"
+      ],
+      "quante": 44
+     }
+    },
+    "rotte": 100
+   },
+   "C2": {
+    "imparate": 11262,
+    "per_istanza": {
+     "ldut/bootrom_domain/bootrom": {
+      "esempi": [
+       "%32400 extract in ldut/bootrom_domain/bootrom",
+       "%32401 extract in ldut/bootrom_domain/bootrom"
+      ],
+      "quante": 2
+     },
+     "ldut/cbus/atomics": {
+      "esempi": [
+       "%2133 extract in ldut/cbus/atomics",
+       "%2669 eq in ldut/cbus/atomics",
+       "%2701 eq in ldut/cbus/atomics"
+      ],
+      "quante": 10
+     },
+     "ldut/cbus/buffer/nodeIn_d_q": {
+      "esempi": [
+       "%2667 extract in ldut/cbus/buffer/nodeIn_d_q"
+      ],
+      "quante": 1
+     },
+     "ldut/cbus/buffer/nodeOut_a_q": {
+      "esempi": [
+       "%29822 extract in ldut/cbus/buffer/nodeOut_a_q"
+      ],
+      "quante": 1
+     },
+     "ldut/cbus/coupler_to_clint/fragmenter": {
+      "esempi": [
+       "registro ldut/cbus/coupler_to_clint/fragmenter/dOrig",
+       "registro ldut/cbus/coupler_to_clint/fragmenter/dToggle",
+       "registro ldut/cbus/coupler_to_clint/fragmenter/aToggle_r"
+      ],
+      "quante": 14
+     },
+     "ldut/cbus/coupler_to_clint/fragmenter/repeater": {
+      "esempi": [
+       "%5334 or in ldut/cbus/coupler_to_clint/fragmenter/repeater",
+       "%6071 and in ldut/cbus/coupler_to_clint/fragmenter/repeater",
+       "%6072 and in ldut/cbus/coupler_to_clint/fragmenter/repeater"
+      ],
+      "quante": 5
+     },
+     "ldut/cbus/fixer": {
+      "esempi": [
+       "%5255 extract in ldut/cbus/fixer",
+       "%5262 extract in ldut/cbus/fixer",
+       "%5273 extract in ldut/cbus/fixer"
+      ],
+      "quante": 6
+     },
+     "ldut/cbus/out_xbar": {
+      "esempi": [
+       "registro ldut/cbus/out_xbar/state_1",
+       "%5216 extract in ldut/cbus/out_xbar",
+       "%5227 extract in ldut/cbus/out_xbar"
+      ],
+      "quante": 19
+     },
+     "ldut/clint_domain/clint": {
+      "esempi": [
+       "registro ldut/clint_domain/clint/timecmp_0",
+       "%29775 and in ldut/clint_domain/clint",
+       "%29776 and in ldut/clint_domain/clint"
+      ],
+      "quante": 61
+     },
+     "ldut/sbus/system_bus_xbar": {
+      "esempi": [
+       "%2166 and in ldut/sbus/system_bus_xbar",
+       "%2705 extract in ldut/sbus/system_bus_xbar",
+       "%5883 mux in ldut/sbus/system_bus_xbar"
+      ],
+      "quante": 4
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/wfiNodeOut_0_REG",
+       "%29693 mux in ldut/tile_prci_domain/element_reset_domain_rockettile"
+      ],
+      "quante": 2
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/ex_reg_xcpt_interrupt",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/ex_reg_cause",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/mem_reg_xcpt_interrupt"
+      ],
+      "quante": 28
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr/reg_mstatus_mie",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr/reg_mie",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr/reg_wfi"
+      ],
+      "quante": 91
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf/exp": {
+      "esempi": [
+       "%16605 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf/exp",
+       "%16692 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf/exp"
+      ],
+      "quante": 2
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pma": {
+      "esempi": [
+       "%10278 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pma",
+       "%10914 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pma",
+       "%10918 or in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pma"
+      ],
+      "quante": 6
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb": {
+      "esempi": [
+       "%16115 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/fq": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/fq/elts_4_btb_bridx",
+       "%17533 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/fq"
+      ],
+      "quante": 2
+     }
+    },
+    "rotte": 255
+   },
+   "C3": {
+    "imparate": 11867,
+    "per_istanza": {
+     "ldut/bootrom_domain/bootrom": {
+      "esempi": [
+       "%32521 mux in ldut/bootrom_domain/bootrom",
+       "%32522 mux in ldut/bootrom_domain/bootrom",
+       "%32523 mux in ldut/bootrom_domain/bootrom"
+      ],
+      "quante": 16
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/mem_reg_sfence",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/wb_reg_sfence",
+       "%16846 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core"
+      ],
+      "quante": 37
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core/alu": {
+      "esempi": [
+       "%26678 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/core/alu"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr/reg_mstatus_prv",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr/reg_pmp_0_cfg_w",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr/reg_satp_mode"
+      ],
+      "quante": 46
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf": {
+      "esempi": [
+       "%25446 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf",
+       "%25451 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf",
+       "%25452 concat in ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf"
+      ],
+      "quante": 3
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf/exp": {
+      "esempi": [
+       "%16702 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf/exp",
+       "%16720 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf/exp",
+       "%16878 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf/exp"
+      ],
+      "quante": 3
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_special_entry_tag_vpn",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_special_entry_data_0",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_special_entry_valid_0"
+      ],
+      "quante": 329
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp": {
+      "esempi": [
+       "%10398 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp",
+       "%10408 and in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp",
+       "%10427 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp"
+      ],
+      "quante": 40
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcacheArb": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/dcacheArb/s1_id",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/dcacheArb/s2_id",
+       "%13855 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/dcacheArb"
+      ],
+      "quante": 9
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder": {
+      "esempi": [
+       "%21004 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/s2_tlb_resp_miss",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/s2_tlb_resp_ae_inst",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/recent_progress_counter"
+      ],
+      "quante": 17
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb/idxs_27",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb/idxPages_27",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb/tgts_27"
+      ],
+      "quante": 33
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/fq": {
+      "esempi": [
+       "%17435 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/fq",
+       "%17477 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/fq",
+       "%17501 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/fq"
+      ],
+      "quante": 5
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/icache": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/icache/s2_tag_hit_3",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/icache/s2_dout_3",
+       "%15033 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/icache"
+      ],
+      "quante": 23
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/icache/repl_way_v0_prng": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/icache/repl_way_v0_prng/state_14",
+       "%16391 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/icache/repl_way_v0_prng",
+       "%16392 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/icache/repl_way_v0_prng"
+      ],
+      "quante": 3
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/special_entry_tag_vpn",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/special_entry_data_0",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/special_entry_valid_0"
+      ],
+      "quante": 287
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma": {
+      "esempi": [
+       "%17645 or in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma",
+       "%17827 and in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma",
+       "%17873 ne in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma"
+      ],
+      "quante": 7
+     }
+    },
+    "rotte": 860
+   },
+   "C4": {
+    "imparate": 11014,
+    "per_istanza": {
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr/reg_pmp_0_cfg_l",
+       "%27810 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr",
+       "%27816 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr"
+      ],
+      "quante": 6
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp": {
+      "esempi": [
+       "%10388 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp"
+      ],
+      "quante": 1
+     }
+    },
+    "rotte": 7
+   },
+   "C5": {
+    "imparate": 11071,
+    "per_istanza": {
+     "ldut/cbus/atomics": {
+      "esempi": [
+       "%31118 or in ldut/cbus/atomics",
+       "%31169 or in ldut/cbus/atomics",
+       "%31170 mux in ldut/cbus/atomics"
+      ],
+      "quante": 3
+     },
+     "ldut/cbus/buffer/nodeIn_d_q": {
+      "esempi": [
+       "%5907 extract in ldut/cbus/buffer/nodeIn_d_q",
+       "%5909 extract in ldut/cbus/buffer/nodeIn_d_q"
+      ],
+      "quante": 2
+     },
+     "ldut/cbus/out_xbar": {
+      "esempi": [
+       "registro ldut/cbus/out_xbar/state_0",
+       "%5444 and in ldut/cbus/out_xbar",
+       "%5445 mux in ldut/cbus/out_xbar"
+      ],
+      "quante": 14
+     },
+     "ldut/sbus/system_bus_xbar": {
+      "esempi": [
+       "%34346 and in ldut/sbus/system_bus_xbar",
+       "%34349 or in ldut/sbus/system_bus_xbar",
+       "%34350 or in ldut/sbus/system_bus_xbar"
+      ],
+      "quante": 6
+     },
+     "ldut/tile_prci_domain/buffer/nodeIn_d_q": {
+      "esempi": [
+       "%13359 extract in ldut/tile_prci_domain/buffer/nodeIn_d_q",
+       "%16395 extract in ldut/tile_prci_domain/buffer/nodeIn_d_q"
+      ],
+      "quante": 2
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache": {
+      "esempi": [
+       "%11604 and in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache",
+       "%11605 or in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache",
+       "%11606 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache"
+      ],
+      "quante": 34
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pma": {
+      "esempi": [
+       "%10265 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pma"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb": {
+      "esempi": [
+       "%19722 and in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/icache": {
+      "esempi": [
+       "%16400 or in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/icache"
+      ],
+      "quante": 1
+     }
+    },
+    "rotte": 64
+   },
+   "C6": {
+    "imparate": 11023,
+    "per_istanza": {
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr": {
+      "esempi": [
+       "%25611 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend": {
+      "esempi": [
+       "%15111 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend",
+       "%17442 and in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend",
+       "%17452 or in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend"
+      ],
+      "quante": 4
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb/brIdx_13",
+       "%16123 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb",
+       "%19716 and in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb"
+      ],
+      "quante": 11
+     }
+    },
+    "rotte": 16
+   },
+   "C7": {
+    "imparate": 11052,
+    "per_istanza": {
+     "ldut/coh_wrapper/broadcast_1": {
+      "esempi": [
+       "registro ldut/coh_wrapper/broadcast_1/state_1_2",
+       "%2237 eq in ldut/coh_wrapper/broadcast_1",
+       "%6188 eq in ldut/coh_wrapper/broadcast_1"
+      ],
+      "quante": 41
+     },
+     "ldut/mbus/coupler_to_memory_controller_port_named_axi4/tl2axi4": {
+      "esempi": [
+       "%8192 extract in ldut/mbus/coupler_to_memory_controller_port_named_axi4/tl2axi4"
+      ],
+      "quante": 1
+     },
+     "ldut/sbus/system_bus_xbar": {
+      "esempi": [
+       "%34344 mux in ldut/sbus/system_bus_xbar",
+       "%34345 or in ldut/sbus/system_bus_xbar"
+      ],
+      "quante": 2
+     },
+     "ldut/tile_prci_domain/buffer/nodeIn_d_q": {
+      "esempi": [
+       "%34400 extract in ldut/tile_prci_domain/buffer/nodeIn_d_q"
+      ],
+      "quante": 1
+     }
+    },
+    "rotte": 45
+   },
+   "C8": {
+    "imparate": 11007,
+    "per_istanza": {},
+    "rotte": 0
+   }
+  },
+  "B1_tutto": {
+   "A": {
+    "imparate": 11718,
+    "per_istanza": {
+     "ldut/cbus/buffer/nodeIn_d_q": {
+      "esempi": [
+       "%5233 and in ldut/cbus/buffer/nodeIn_d_q",
+       "%5234 xor in ldut/cbus/buffer/nodeIn_d_q"
+      ],
+      "quante": 2
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core": {
+      "esempi": [
+       "%16825 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf/exp": {
+      "esempi": [
+       "%16713 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf/exp"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache": {
+      "esempi": [
+       "%13971 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb/cfiType_18",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb/brIdx_18",
+       "%16085 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb"
+      ],
+      "quante": 7
+     }
+    },
+    "rotte": 12
+   },
+   "B": {
+    "imparate": 13316,
+    "per_istanza": {
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core": {
+      "esempi": [
+       "%11482 and in ldut/tile_prci_domain/element_reset_domain_rockettile/core",
+       "%16851 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core",
+       "%16952 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core"
+      ],
+      "quante": 16
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr": {
+      "esempi": [
+       "%25739 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr",
+       "%27509 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr"
+      ],
+      "quante": 2
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache": {
+      "esempi": [
+       "%13545 and in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache",
+       "%13642 or in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache"
+      ],
+      "quante": 2
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ex_reg_ctrl_div",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ex_reg_ctrl_sqrt",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/mem_ctrl_div"
+      ],
+      "quante": 100
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/in_fmaCmd",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/io_out_pipe_b_exc",
+       "%22976 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma"
+      ],
+      "quante": 5
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_isZeroA",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_doSubMags",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_CIsDominant"
+      ],
+      "quante": 10
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_postMul": {
+      "esempi": [
+       "%23207 or in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_postMul",
+       "%23209 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_postMul",
+       "%23211 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_postMul"
+      ],
+      "quante": 175
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_preMul": {
+      "esempi": [
+       "%22992 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_preMul",
+       "%23009 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_preMul",
+       "%23010 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_preMul"
+      ],
+      "quante": 28
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/roundRawFNToRecFN/roundAnyRawFNToRecFN": {
+      "esempi": [
+       "%23745 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/roundRawFNToRecFN/roundAnyRawFNToRecFN",
+       "%23746 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/roundRawFNToRecFN/roundAnyRawFNToRecFN",
+       "%23782 and in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/roundRawFNToRecFN/roundAnyRawFNToRecFN"
+      ],
+      "quante": 24
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt/divSqrtRecFNToRaw": {
+      "esempi": [
+       "%24428 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt/divSqrtRecFNToRaw"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt/divSqrtRecFNToRaw/divSqrtRawFN": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt/divSqrtRecFNToRaw/divSqrtRawFN/cycleNum",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt/divSqrtRecFNToRaw/divSqrtRawFN/inReady",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt/divSqrtRecFNToRaw/divSqrtRawFN/rawOutValid"
+      ],
+      "quante": 107
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt/roundRawFNToRecFN/roundAnyRawFNToRecFN": {
+      "esempi": [
+       "%28557 concat in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt/roundRawFNToRecFN/roundAnyRawFNToRecFN",
+       "%28565 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt/roundRawFNToRecFN/roundAnyRawFNToRecFN",
+       "%28566 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt/roundRawFNToRecFN/roundAnyRawFNToRecFN"
+      ],
+      "quante": 139
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1/divSqrtRecFNToRaw": {
+      "esempi": [
+       "%24711 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1/divSqrtRecFNToRaw"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1/divSqrtRecFNToRaw/divSqrtRawFN": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1/divSqrtRecFNToRaw/divSqrtRawFN/cycleNum",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1/divSqrtRecFNToRaw/divSqrtRawFN/inReady",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1/divSqrtRecFNToRaw/divSqrtRawFN/rawOutValid"
+      ],
+      "quante": 107
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1/roundRawFNToRecFN/roundAnyRawFNToRecFN": {
+      "esempi": [
+       "%28315 concat in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1/roundRawFNToRecFN/roundAnyRawFNToRecFN",
+       "%28323 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1/roundRawFNToRecFN/roundAnyRawFNToRecFN",
+       "%28324 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/divSqrt_1/roundRawFNToRecFN/roundAnyRawFNToRecFN"
+      ],
+      "quante": 184
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder": {
+      "esempi": [
+       "%17071 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder",
+       "%17078 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder",
+       "%17108 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder"
+      ],
+      "quante": 9
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu": {
+      "esempi": [
+       "%14686 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu",
+       "%14688 and in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu",
+       "%14690 and in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu"
+      ],
+      "quante": 25
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/conv": {
+      "esempi": [
+       "%24087 and in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/conv",
+       "%24090 and in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/conv",
+       "%27020 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/conv"
+      ],
+      "quante": 4
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/dcmp": {
+      "esempi": [
+       "%22610 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/dcmp",
+       "%22611 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/dcmp",
+       "%22631 and in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/dcmp"
+      ],
+      "quante": 4
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/narrow": {
+      "esempi": [
+       "%24196 and in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/narrow",
+       "%24199 and in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpiu/narrow"
+      ],
+      "quante": 2
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/in_pipe_b_typeTagIn",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/in_pipe_b_wflags",
+       "%21673 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu"
+      ],
+      "quante": 131
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f": {
+      "esempi": [
+       "%22094 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f",
+       "%22096 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f",
+       "%22098 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f"
+      ],
+      "quante": 26
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f_1": {
+      "esempi": [
+       "%21815 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f_1",
+       "%21817 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f_1",
+       "%21819 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f_1"
+      ],
+      "quante": 26
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/valid",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/in_fmaCmd",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/in_in1"
+      ],
+      "quante": 13
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_signProd",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_isZeroC",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul_io_fromPreMul_pipe_b_sExpSum"
+      ],
+      "quante": 32
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul": {
+      "esempi": [
+       "%21364 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul",
+       "%21366 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul",
+       "%21368 add in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_postMul"
+      ],
+      "quante": 185
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_preMul": {
+      "esempi": [
+       "%21176 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_preMul",
+       "%21179 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_preMul",
+       "%21181 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/mulAddRecFNToRaw_preMul"
+      ],
+      "quante": 101
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/roundRawFNToRecFN/roundAnyRawFNToRecFN": {
+      "esempi": [
+       "%28749 concat in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/roundRawFNToRecFN/roundAnyRawFNToRecFN",
+       "%28756 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/roundRawFNToRecFN/roundAnyRawFNToRecFN",
+       "%28757 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/sfma/fma/roundRawFNToRecFN/roundAnyRawFNToRecFN"
+      ],
+      "quante": 148
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb/brIdx_10",
+       "%19713 and in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb",
+       "%20524 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb"
+      ],
+      "quante": 3
+     }
+    },
+    "rotte": 1610
+   },
+   "C0": {
+    "imparate": 11707,
+    "per_istanza": {
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache": {
+      "esempi": [
+       "%14524 and in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache"
+      ],
+      "quante": 1
+     }
+    },
+    "rotte": 1
+   },
+   "C1": {
+    "imparate": 11984,
+    "per_istanza": {
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core": {
+      "esempi": [
+       "%17008 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core",
+       "%17010 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core",
+       "%26071 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core"
+      ],
+      "quante": 4
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache": {
+      "esempi": [
+       "%14801 and in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ex_reg_ctrl_fastpipe",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/mem_ctrl_fastpipe",
+       "%21028 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt"
+      ],
+      "quante": 8
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_preMul": {
+      "esempi": [
+       "%23000 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_preMul",
+       "%23002 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_preMul",
+       "%23003 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/dfma/fma/mulAddRecFNToRaw_preMul"
+      ],
+      "quante": 4
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder": {
+      "esempi": [
+       "%17063 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder",
+       "%17067 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder",
+       "%17104 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder"
+      ],
+      "quante": 6
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/in_pipe_v",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/in_pipe_b_typeTagOut",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/in_pipe_b_wflags"
+      ],
+      "quante": 51
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/narrower": {
+      "esempi": [
+       "%22671 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/narrower",
+       "%22674 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/narrower",
+       "%22676 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/narrower"
+      ],
+      "quante": 12
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/narrower/roundAnyRawFNToRecFN": {
+      "esempi": [
+       "%22689 concat in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/narrower/roundAnyRawFNToRecFN",
+       "%22691 add in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/narrower/roundAnyRawFNToRecFN",
+       "%22692 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/narrower/roundAnyRawFNToRecFN"
+      ],
+      "quante": 115
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu": {
+      "esempi": [
+       "%22300 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu",
+       "%22302 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu",
+       "%22304 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu"
+      ],
+      "quante": 17
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f": {
+      "esempi": [
+       "%22044 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f",
+       "%22046 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f",
+       "%22048 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f"
+      ],
+      "quante": 8
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f_1": {
+      "esempi": [
+       "%21765 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f_1",
+       "%21767 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f_1",
+       "%21769 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/ifpu/i2fResults_i2f_1"
+      ],
+      "quante": 8
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb/idxs_1",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb/idxs_2",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb/idxPages_1"
+      ],
+      "quante": 44
+     }
+    },
+    "rotte": 278
+   },
+   "C2": {
+    "imparate": 11966,
+    "per_istanza": {
+     "ldut/bootrom_domain/bootrom": {
+      "esempi": [
+       "%32400 extract in ldut/bootrom_domain/bootrom",
+       "%32401 extract in ldut/bootrom_domain/bootrom"
+      ],
+      "quante": 2
+     },
+     "ldut/cbus/atomics": {
+      "esempi": [
+       "%2133 extract in ldut/cbus/atomics",
+       "%2669 eq in ldut/cbus/atomics",
+       "%2701 eq in ldut/cbus/atomics"
+      ],
+      "quante": 10
+     },
+     "ldut/cbus/buffer/nodeIn_d_q": {
+      "esempi": [
+       "%2667 extract in ldut/cbus/buffer/nodeIn_d_q"
+      ],
+      "quante": 1
+     },
+     "ldut/cbus/buffer/nodeOut_a_q": {
+      "esempi": [
+       "%29822 extract in ldut/cbus/buffer/nodeOut_a_q"
+      ],
+      "quante": 1
+     },
+     "ldut/cbus/coupler_to_clint/fragmenter": {
+      "esempi": [
+       "registro ldut/cbus/coupler_to_clint/fragmenter/dOrig",
+       "registro ldut/cbus/coupler_to_clint/fragmenter/dToggle",
+       "registro ldut/cbus/coupler_to_clint/fragmenter/aToggle_r"
+      ],
+      "quante": 14
+     },
+     "ldut/cbus/coupler_to_clint/fragmenter/repeater": {
+      "esempi": [
+       "%5334 or in ldut/cbus/coupler_to_clint/fragmenter/repeater",
+       "%6071 and in ldut/cbus/coupler_to_clint/fragmenter/repeater",
+       "%6072 and in ldut/cbus/coupler_to_clint/fragmenter/repeater"
+      ],
+      "quante": 5
+     },
+     "ldut/cbus/fixer": {
+      "esempi": [
+       "%5255 extract in ldut/cbus/fixer",
+       "%5262 extract in ldut/cbus/fixer",
+       "%5273 extract in ldut/cbus/fixer"
+      ],
+      "quante": 6
+     },
+     "ldut/cbus/out_xbar": {
+      "esempi": [
+       "registro ldut/cbus/out_xbar/state_1",
+       "%5216 extract in ldut/cbus/out_xbar",
+       "%5227 extract in ldut/cbus/out_xbar"
+      ],
+      "quante": 19
+     },
+     "ldut/clint_domain/clint": {
+      "esempi": [
+       "registro ldut/clint_domain/clint/timecmp_0",
+       "%29775 and in ldut/clint_domain/clint",
+       "%29776 and in ldut/clint_domain/clint"
+      ],
+      "quante": 61
+     },
+     "ldut/clint_domain/intsource": {
+      "esempi": [
+       "%20869 extract in ldut/clint_domain/intsource",
+       "%29902 concat in ldut/clint_domain/intsource"
+      ],
+      "quante": 2
+     },
+     "ldut/clint_domain/intsource/reg": {
+      "esempi": [
+       "registro ldut/clint_domain/intsource/reg/reg",
+       "%1834 mux in ldut/clint_domain/intsource/reg",
+       "%29903 mux in ldut/clint_domain/intsource/reg"
+      ],
+      "quante": 3
+     },
+     "ldut/sbus/system_bus_xbar": {
+      "esempi": [
+       "%2166 and in ldut/sbus/system_bus_xbar",
+       "%2705 extract in ldut/sbus/system_bus_xbar",
+       "%5883 mux in ldut/sbus/system_bus_xbar"
+      ],
+      "quante": 4
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/wfiNodeOut_0_REG",
+       "%29693 mux in ldut/tile_prci_domain/element_reset_domain_rockettile"
+      ],
+      "quante": 2
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/ex_reg_xcpt_interrupt",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/ex_reg_cause",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/mem_reg_xcpt_interrupt"
+      ],
+      "quante": 28
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr/reg_mstatus_mie",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr/reg_mie",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr/reg_wfi"
+      ],
+      "quante": 91
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf/exp": {
+      "esempi": [
+       "%16605 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf/exp",
+       "%16692 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf/exp"
+      ],
+      "quante": 2
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pma": {
+      "esempi": [
+       "%10278 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pma",
+       "%10914 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pma",
+       "%10918 or in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pma"
+      ],
+      "quante": 6
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb": {
+      "esempi": [
+       "%16115 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/fq": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/fq/elts_4_btb_bridx",
+       "%17533 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/fq"
+      ],
+      "quante": 2
+     }
+    },
+    "rotte": 260
+   },
+   "C3": {
+    "imparate": 12849,
+    "per_istanza": {
+     "ldut/bootrom_domain/bootrom": {
+      "esempi": [
+       "%32521 mux in ldut/bootrom_domain/bootrom",
+       "%32522 mux in ldut/bootrom_domain/bootrom",
+       "%32523 mux in ldut/bootrom_domain/bootrom"
+      ],
+      "quante": 16
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/mem_reg_sfence",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/wb_reg_sfence",
+       "%16846 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core"
+      ],
+      "quante": 37
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core/alu": {
+      "esempi": [
+       "%26678 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/core/alu"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr/reg_mstatus_prv",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr/reg_pmp_0_cfg_w",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr/reg_satp_mode"
+      ],
+      "quante": 46
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf": {
+      "esempi": [
+       "%25446 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf",
+       "%25451 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf",
+       "%25452 concat in ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf"
+      ],
+      "quante": 3
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf/exp": {
+      "esempi": [
+       "%16702 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf/exp",
+       "%16720 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf/exp",
+       "%16878 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/core/ibuf/exp"
+      ],
+      "quante": 3
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_special_entry_tag_vpn",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_special_entry_data_0",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_special_entry_valid_0"
+      ],
+      "quante": 329
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp": {
+      "esempi": [
+       "%10398 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp",
+       "%10408 and in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp",
+       "%10427 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp"
+      ],
+      "quante": 40
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcacheArb": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/dcacheArb/s1_id",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/dcacheArb/s2_id",
+       "%13855 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/dcacheArb"
+      ],
+      "quante": 9
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder": {
+      "esempi": [
+       "%21004 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fp_decoder"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/s2_tlb_resp_miss",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/s2_tlb_resp_ae_inst",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/recent_progress_counter"
+      ],
+      "quante": 17
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb/idxs_27",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb/idxPages_27",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb/tgts_27"
+      ],
+      "quante": 33
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/fq": {
+      "esempi": [
+       "%17435 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/fq",
+       "%17477 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/fq",
+       "%17501 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/fq"
+      ],
+      "quante": 5
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/icache": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/icache/s2_tag_hit_3",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/icache/s2_dout_3",
+       "%15033 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/icache"
+      ],
+      "quante": 23
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/icache/repl_way_v0_prng": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/icache/repl_way_v0_prng/state_14",
+       "%16391 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/icache/repl_way_v0_prng",
+       "%16392 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/icache/repl_way_v0_prng"
+      ],
+      "quante": 3
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/special_entry_tag_vpn",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/special_entry_data_0",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/special_entry_valid_0"
+      ],
+      "quante": 287
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma": {
+      "esempi": [
+       "%17645 or in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma",
+       "%17827 and in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma",
+       "%17873 ne in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma"
+      ],
+      "quante": 7
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/ptw": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/ptw/state",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/ptw/resp_valid_0",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/ptw/resp_valid_1"
+      ],
+      "quante": 278
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/ptw/arb": {
+      "esempi": [
+       "%19437 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/ptw/arb",
+       "%19438 and in ldut/tile_prci_domain/element_reset_domain_rockettile/ptw/arb",
+       "%24935 or in ldut/tile_prci_domain/element_reset_domain_rockettile/ptw/arb"
+      ],
+      "quante": 5
+     }
+    },
+    "rotte": 1143
+   },
+   "C4": {
+    "imparate": 11713,
+    "per_istanza": {
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr/reg_pmp_0_cfg_l",
+       "%27810 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr",
+       "%27816 mux in ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr"
+      ],
+      "quante": 6
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp": {
+      "esempi": [
+       "%10388 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp"
+      ],
+      "quante": 1
+     }
+    },
+    "rotte": 7
+   },
+   "C5": {
+    "imparate": 11841,
+    "per_istanza": {
+     "ldut/cbus/atomics": {
+      "esempi": [
+       "%31118 or in ldut/cbus/atomics",
+       "%31169 or in ldut/cbus/atomics",
+       "%31170 mux in ldut/cbus/atomics"
+      ],
+      "quante": 3
+     },
+     "ldut/cbus/buffer/nodeIn_d_q": {
+      "esempi": [
+       "%5907 extract in ldut/cbus/buffer/nodeIn_d_q",
+       "%5909 extract in ldut/cbus/buffer/nodeIn_d_q"
+      ],
+      "quante": 2
+     },
+     "ldut/cbus/out_xbar": {
+      "esempi": [
+       "registro ldut/cbus/out_xbar/state_0",
+       "%5444 and in ldut/cbus/out_xbar",
+       "%5445 mux in ldut/cbus/out_xbar"
+      ],
+      "quante": 14
+     },
+     "ldut/cbus/wrapped_error_device/buffer/nodeIn_d_q": {
+      "esempi": [
+       "registro ldut/cbus/wrapped_error_device/buffer/nodeIn_d_q/enq_ptr_value",
+       "registro ldut/cbus/wrapped_error_device/buffer/nodeIn_d_q/deq_ptr_value",
+       "registro ldut/cbus/wrapped_error_device/buffer/nodeIn_d_q/maybe_full"
+      ],
+      "quante": 24
+     },
+     "ldut/cbus/wrapped_error_device/buffer/nodeOut_a_q": {
+      "esempi": [
+       "registro ldut/cbus/wrapped_error_device/buffer/nodeOut_a_q/enq_ptr_value",
+       "registro ldut/cbus/wrapped_error_device/buffer/nodeOut_a_q/deq_ptr_value",
+       "registro ldut/cbus/wrapped_error_device/buffer/nodeOut_a_q/maybe_full"
+      ],
+      "quante": 23
+     },
+     "ldut/cbus/wrapped_error_device/error": {
+      "esempi": [
+       "%5962 extract in ldut/cbus/wrapped_error_device/error",
+       "%5971 mux in ldut/cbus/wrapped_error_device/error",
+       "%5972 extract in ldut/cbus/wrapped_error_device/error"
+      ],
+      "quante": 11
+     },
+     "ldut/cbus/wrapped_error_device/error/a_q": {
+      "esempi": [
+       "registro ldut/cbus/wrapped_error_device/error/a_q/maybe_full",
+       "registro ldut/cbus/wrapped_error_device/error/a_q/ram",
+       "%5944 xor in ldut/cbus/wrapped_error_device/error/a_q"
+      ],
+      "quante": 13
+     },
+     "ldut/sbus/system_bus_xbar": {
+      "esempi": [
+       "%34346 and in ldut/sbus/system_bus_xbar",
+       "%34349 or in ldut/sbus/system_bus_xbar",
+       "%34350 or in ldut/sbus/system_bus_xbar"
+      ],
+      "quante": 6
+     },
+     "ldut/tile_prci_domain/buffer/nodeIn_d_q": {
+      "esempi": [
+       "%13359 extract in ldut/tile_prci_domain/buffer/nodeIn_d_q",
+       "%16395 extract in ldut/tile_prci_domain/buffer/nodeIn_d_q"
+      ],
+      "quante": 2
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache": {
+      "esempi": [
+       "%11604 and in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache",
+       "%11605 or in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache",
+       "%11606 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache"
+      ],
+      "quante": 34
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pma": {
+      "esempi": [
+       "%10265 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pma"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb": {
+      "esempi": [
+       "%19722 and in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/icache": {
+      "esempi": [
+       "%16400 or in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/icache"
+      ],
+      "quante": 1
+     }
+    },
+    "rotte": 135
+   },
+   "C6": {
+    "imparate": 11723,
+    "per_istanza": {
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr": {
+      "esempi": [
+       "%25611 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/core/csr"
+      ],
+      "quante": 1
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend": {
+      "esempi": [
+       "%15111 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend",
+       "%17442 and in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend",
+       "%17452 or in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend"
+      ],
+      "quante": 4
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb/brIdx_13",
+       "%16123 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb",
+       "%19716 and in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/btb"
+      ],
+      "quante": 11
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/ptw": {
+      "esempi": [
+       "%25081 and in ldut/tile_prci_domain/element_reset_domain_rockettile/ptw"
+      ],
+      "quante": 1
+     }
+    },
+    "rotte": 17
+   },
+   "C7": {
+    "imparate": 11805,
+    "per_istanza": {
+     "ldut/coh_wrapper/broadcast_1": {
+      "esempi": [
+       "registro ldut/coh_wrapper/broadcast_1/state_1_2",
+       "%2237 eq in ldut/coh_wrapper/broadcast_1",
+       "%6188 eq in ldut/coh_wrapper/broadcast_1"
+      ],
+      "quante": 41
+     },
+     "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1": {
+      "esempi": [
+       "registro ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1/got_e",
+       "registro ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1/sent_d",
+       "registro ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1/opcode"
+      ],
+      "quante": 35
+     },
+     "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1/o_data_q": {
+      "esempi": [
+       "registro ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1/o_data_q/enq_ptr_value",
+       "registro ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1/o_data_q/deq_ptr_value",
+       "registro ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1/o_data_q/maybe_full"
+      ],
+      "quante": 19
+     },
+     "ldut/mbus/coupler_to_memory_controller_port_named_axi4/tl2axi4": {
+      "esempi": [
+       "%8192 extract in ldut/mbus/coupler_to_memory_controller_port_named_axi4/tl2axi4"
+      ],
+      "quante": 1
+     },
+     "ldut/sbus/system_bus_xbar": {
+      "esempi": [
+       "%34344 mux in ldut/sbus/system_bus_xbar",
+       "%34345 or in ldut/sbus/system_bus_xbar"
+      ],
+      "quante": 2
+     },
+     "ldut/tile_prci_domain/buffer/nodeIn_d_q": {
+      "esempi": [
+       "%34400 extract in ldut/tile_prci_domain/buffer/nodeIn_d_q"
+      ],
+      "quante": 1
+     }
+    },
+    "rotte": 99
+   },
+   "C8": {
+    "imparate": 11706,
+    "per_istanza": {},
+    "rotte": 0
+   }
+  },
+  "F_provato": {
+   "A": {
+    "imparate": 360,
+    "per_istanza": {},
+    "rotte": 0
+   },
+   "B": {
+    "imparate": 360,
+    "per_istanza": {},
+    "rotte": 0
+   },
+   "C0": {
+    "imparate": 360,
+    "per_istanza": {},
+    "rotte": 0
+   },
+   "C1": {
+    "imparate": 360,
+    "per_istanza": {},
+    "rotte": 0
+   },
+   "C2": {
+    "imparate": 360,
+    "per_istanza": {},
+    "rotte": 0
+   },
+   "C3": {
+    "imparate": 407,
+    "per_istanza": {
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp": {
+      "esempi": [
+       "%10398 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp",
+       "%10408 and in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp",
+       "%10427 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp"
+      ],
+      "quante": 40
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma": {
+      "esempi": [
+       "%17645 or in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma",
+       "%17827 and in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma",
+       "%17873 ne in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma"
+      ],
+      "quante": 7
+     }
+    },
+    "rotte": 47
+   },
+   "C4": {
+    "imparate": 361,
+    "per_istanza": {
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp": {
+      "esempi": [
+       "%10388 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp"
+      ],
+      "quante": 1
+     }
+    },
+    "rotte": 1
+   },
+   "C5": {
+    "imparate": 360,
+    "per_istanza": {},
+    "rotte": 0
+   },
+   "C6": {
+    "imparate": 360,
+    "per_istanza": {},
+    "rotte": 0
+   },
+   "C7": {
+    "imparate": 360,
+    "per_istanza": {},
+    "rotte": 0
+   },
+   "C8": {
+    "imparate": 360,
+    "per_istanza": {},
+    "rotte": 0
+   }
+  },
+  "F_tutto": {
+   "A": {
+    "imparate": 1059,
+    "per_istanza": {},
+    "rotte": 0
+   },
+   "B": {
+    "imparate": 1059,
+    "per_istanza": {},
+    "rotte": 0
+   },
+   "C0": {
+    "imparate": 1059,
+    "per_istanza": {},
+    "rotte": 0
+   },
+   "C1": {
+    "imparate": 1237,
+    "per_istanza": {
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/in_pipe_v",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/in_pipe_b_typeTagOut",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/in_pipe_b_wflags"
+      ],
+      "quante": 51
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/narrower": {
+      "esempi": [
+       "%22671 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/narrower",
+       "%22674 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/narrower",
+       "%22676 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/narrower"
+      ],
+      "quante": 12
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/narrower/roundAnyRawFNToRecFN": {
+      "esempi": [
+       "%22689 concat in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/narrower/roundAnyRawFNToRecFN",
+       "%22691 add in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/narrower/roundAnyRawFNToRecFN",
+       "%22692 extract in ldut/tile_prci_domain/element_reset_domain_rockettile/fpuOpt/fpmu/narrower/roundAnyRawFNToRecFN"
+      ],
+      "quante": 115
+     }
+    },
+    "rotte": 178
+   },
+   "C2": {
+    "imparate": 1064,
+    "per_istanza": {
+     "ldut/clint_domain/intsource": {
+      "esempi": [
+       "%20869 extract in ldut/clint_domain/intsource",
+       "%29902 concat in ldut/clint_domain/intsource"
+      ],
+      "quante": 2
+     },
+     "ldut/clint_domain/intsource/reg": {
+      "esempi": [
+       "registro ldut/clint_domain/intsource/reg/reg",
+       "%1834 mux in ldut/clint_domain/intsource/reg",
+       "%29903 mux in ldut/clint_domain/intsource/reg"
+      ],
+      "quante": 3
+     }
+    },
+    "rotte": 5
+   },
+   "C3": {
+    "imparate": 1389,
+    "per_istanza": {
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp": {
+      "esempi": [
+       "%10398 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp",
+       "%10408 and in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp",
+       "%10427 eq in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp"
+      ],
+      "quante": 40
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma": {
+      "esempi": [
+       "%17645 or in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma",
+       "%17827 and in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma",
+       "%17873 ne in ldut/tile_prci_domain/element_reset_domain_rockettile/frontend/tlb/pma"
+      ],
+      "quante": 7
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/ptw": {
+      "esempi": [
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/ptw/state",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/ptw/resp_valid_0",
+       "registro ldut/tile_prci_domain/element_reset_domain_rockettile/ptw/resp_valid_1"
+      ],
+      "quante": 278
+     },
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/ptw/arb": {
+      "esempi": [
+       "%19437 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/ptw/arb",
+       "%19438 and in ldut/tile_prci_domain/element_reset_domain_rockettile/ptw/arb",
+       "%24935 or in ldut/tile_prci_domain/element_reset_domain_rockettile/ptw/arb"
+      ],
+      "quante": 5
+     }
+    },
+    "rotte": 330
+   },
+   "C4": {
+    "imparate": 1060,
+    "per_istanza": {
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp": {
+      "esempi": [
+       "%10388 xor in ldut/tile_prci_domain/element_reset_domain_rockettile/dcache/tlb_pmp"
+      ],
+      "quante": 1
+     }
+    },
+    "rotte": 1
+   },
+   "C5": {
+    "imparate": 1130,
+    "per_istanza": {
+     "ldut/cbus/wrapped_error_device/buffer/nodeIn_d_q": {
+      "esempi": [
+       "registro ldut/cbus/wrapped_error_device/buffer/nodeIn_d_q/enq_ptr_value",
+       "registro ldut/cbus/wrapped_error_device/buffer/nodeIn_d_q/deq_ptr_value",
+       "registro ldut/cbus/wrapped_error_device/buffer/nodeIn_d_q/maybe_full"
+      ],
+      "quante": 24
+     },
+     "ldut/cbus/wrapped_error_device/buffer/nodeOut_a_q": {
+      "esempi": [
+       "registro ldut/cbus/wrapped_error_device/buffer/nodeOut_a_q/enq_ptr_value",
+       "registro ldut/cbus/wrapped_error_device/buffer/nodeOut_a_q/deq_ptr_value",
+       "registro ldut/cbus/wrapped_error_device/buffer/nodeOut_a_q/maybe_full"
+      ],
+      "quante": 23
+     },
+     "ldut/cbus/wrapped_error_device/error": {
+      "esempi": [
+       "%5962 extract in ldut/cbus/wrapped_error_device/error",
+       "%5971 mux in ldut/cbus/wrapped_error_device/error",
+       "%5972 extract in ldut/cbus/wrapped_error_device/error"
+      ],
+      "quante": 11
+     },
+     "ldut/cbus/wrapped_error_device/error/a_q": {
+      "esempi": [
+       "registro ldut/cbus/wrapped_error_device/error/a_q/maybe_full",
+       "registro ldut/cbus/wrapped_error_device/error/a_q/ram",
+       "%5944 xor in ldut/cbus/wrapped_error_device/error/a_q"
+      ],
+      "quante": 13
+     }
+    },
+    "rotte": 71
+   },
+   "C6": {
+    "imparate": 1060,
+    "per_istanza": {
+     "ldut/tile_prci_domain/element_reset_domain_rockettile/ptw": {
+      "esempi": [
+       "%25081 and in ldut/tile_prci_domain/element_reset_domain_rockettile/ptw"
+      ],
+      "quante": 1
+     }
+    },
+    "rotte": 1
+   },
+   "C7": {
+    "imparate": 1113,
+    "per_istanza": {
+     "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1": {
+      "esempi": [
+       "registro ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1/got_e",
+       "registro ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1/sent_d",
+       "registro ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1/opcode"
+      ],
+      "quante": 35
+     },
+     "ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1/o_data_q": {
+      "esempi": [
+       "registro ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1/o_data_q/enq_ptr_value",
+       "registro ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1/o_data_q/deq_ptr_value",
+       "registro ldut/coh_wrapper/broadcast_1/TLBroadcastTracker_1/o_data_q/maybe_full"
+      ],
+      "quante": 19
+     }
+    },
+    "rotte": 54
+   },
+   "C8": {
+    "imparate": 1059,
+    "per_istanza": {},
+    "rotte": 0
+   }
+  }
+ },
+ "secondi": 34,
+ "varianti": {
+  "B1_provato_F1": {
+   "conti": {
+    "costanti": 11316,
+    "costanti_nuove": 11007,
+    "giri_punto_fisso": 2,
+    "ingressi_host": 1221,
+    "ingressi_host_bit_per_ciclo": 10534,
+    "memorie": 41,
+    "operazioni_senza_const": 13990,
+    "operazioni_senza_const_intero": 29399,
+    "registri": 951,
+    "tolti": 16421
+   },
+   "spec": {
+    "S_istanze": 85,
+    "costanti": 11316,
+    "radici": 1397
+   }
+  },
+  "B1_provato_F2": {
+   "conti": {
+    "costanti": 11316,
+    "costanti_nuove": 11007,
+    "giri_punto_fisso": 2,
+    "ingressi_host": 1176,
+    "ingressi_host_bit_per_ciclo": 10236,
+    "memorie": 41,
+    "operazioni_senza_const": 13579,
+    "operazioni_senza_const_intero": 29329,
+    "registri": 875,
+    "tolti": 16805
+   },
+   "spec": {
+    "S_istanze": 4,
+    "costanti": 11316,
+    "radici": 1364
+   }
+  },
+  "B1_tutto_F1": {
+   "conti": {
+    "costanti": 12015,
+    "costanti_nuove": 11706,
+    "giri_punto_fisso": 2,
+    "ingressi_host": 1271,
+    "ingressi_host_bit_per_ciclo": 11218,
+    "memorie": 41,
+    "operazioni_senza_const": 12978,
+    "operazioni_senza_const_intero": 29399,
+    "registri": 910,
+    "tolti": 17474
+   },
+   "spec": {
+    "S_istanze": 85,
+    "costanti": 12015,
+    "radici": 1447
+   }
+  },
+  "B1_tutto_F2": {
+   "conti": {
+    "costanti": 12015,
+    "costanti_nuove": 11706,
+    "giri_punto_fisso": 2,
+    "ingressi_host": 1229,
+    "ingressi_host_bit_per_ciclo": 10860,
+    "memorie": 41,
+    "operazioni_senza_const": 12573,
+    "operazioni_senza_const_intero": 29329,
+    "registri": 839,
+    "tolti": 17847
+   },
+   "spec": {
+    "S_istanze": 4,
+    "costanti": 12015,
+    "radici": 1417
+   }
+  },
+  "F_provato_F1": {
+   "conti": {
+    "costanti": 669,
+    "costanti_nuove": 360,
+    "giri_punto_fisso": 2,
+    "ingressi_host": 242,
+    "ingressi_host_bit_per_ciclo": 1717,
+    "memorie": 41,
+    "operazioni_senza_const": 26137,
+    "operazioni_senza_const_intero": 29399,
+    "registri": 1662,
+    "tolti": 3563
+   },
+   "spec": {
+    "S_istanze": 85,
+    "costanti": 669,
+    "radici": 243
+   }
+  },
+  "F_provato_F2": {
+   "conti": {
+    "costanti": 669,
+    "costanti_nuove": 360,
+    "giri_punto_fisso": 2,
+    "ingressi_host": 242,
+    "ingressi_host_bit_per_ciclo": 1717,
+    "memorie": 41,
+    "operazioni_senza_const": 26088,
+    "operazioni_senza_const_intero": 29329,
+    "registri": 1633,
+    "tolti": 3538
+   },
+   "spec": {
+    "S_istanze": 4,
+    "costanti": 669,
+    "radici": 255
+   }
+  },
+  "F_tutto_F1": {
+   "conti": {
+    "costanti": 1368,
+    "costanti_nuove": 1059,
+    "giri_punto_fisso": 2,
+    "ingressi_host": 321,
+    "ingressi_host_bit_per_ciclo": 2584,
+    "memorie": 41,
+    "operazioni_senza_const": 25124,
+    "operazioni_senza_const_intero": 29399,
+    "registri": 1621,
+    "tolti": 4617
+   },
+   "spec": {
+    "S_istanze": 85,
+    "costanti": 1368,
+    "radici": 322
+   }
+  },
+  "F_tutto_F2": {
+   "conti": {
+    "costanti": 1368,
+    "costanti_nuove": 1059,
+    "giri_punto_fisso": 2,
+    "ingressi_host": 320,
+    "ingressi_host_bit_per_ciclo": 2583,
+    "memorie": 41,
+    "operazioni_senza_const": 25074,
+    "operazioni_senza_const_intero": 29329,
+    "registri": 1591,
+    "tolti": 4594
+   },
+   "spec": {
+    "S_istanze": 4,
+    "costanti": 1368,
+    "radici": 333
+   }
+  },
+  "Sp": {
+   "conti": {
+    "costanti": 309,
+    "giri_punto_fisso": 2,
+    "ingressi_host": 215,
+    "ingressi_host_bit_per_ciclo": 1235,
+    "memorie": 41,
+    "operazioni_senza_const": 26741,
+    "operazioni_senza_const_intero": 29399,
+    "registri": 1662,
+    "tolti": 2959
+   },
+   "spec": {
+    "S_istanze": 85,
+    "costanti": 309,
+    "radici": 215
+   }
+  },
+  "Sp_F2": {
+   "conti": {
+    "costanti": 309,
+    "giri_punto_fisso": 2,
+    "ingressi_host": 215,
+    "ingressi_host_bit_per_ciclo": 1235,
+    "memorie": 41,
+    "operazioni_senza_const": 26692,
+    "operazioni_senza_const_intero": 29329,
+    "registri": 1633,
+    "tolti": 2934
+   },
+   "spec": {
+    "S_istanze": 4,
+    "costanti": 309,
+    "radici": 227
+   }
+  },
+  "Sp_vecchia": {
+   "conti": {
+    "ingressi_host_bit_per_ciclo": 1234,
+    "operazioni_senza_const": 26741
+   },
+   "spec": {
+    "S_istanze": 85,
+    "costanti": 309,
+    "radici": 214
+   }
+  },
+  "intero": {
+   "conti": {
+    "operazioni_senza_const": 29399
+   },
+   "spec": {
+    "S_istanze": 0,
+    "costanti": 0,
+    "radici": 0
+   }
+  },
+  "intero_F2": {
+   "conti": {
+    "costanti": 0,
+    "giri_punto_fisso": 1,
+    "ingressi_host": 0,
+    "ingressi_host_bit_per_ciclo": 0,
+    "memorie": 85,
+    "operazioni_senza_const": 29329,
+    "operazioni_senza_const_intero": 29329,
+    "registri": 1886,
+    "tolti": 0
+   },
+   "spec": {
+    "S_istanze": 4,
+    "costanti": 0,
+    "radici": 12
+   }
+  }
+ }
+}

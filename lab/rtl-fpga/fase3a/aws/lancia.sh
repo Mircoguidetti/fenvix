@@ -5,7 +5,10 @@
 #       curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/fase3a/aws/lancia.sh | bash
 # Cosa fa: legge i tempi da tetto.sh, prepara lo user-data (sulla_macchina.sh con il commit e le impronte sha256 dei
 # file di misura), crea (se manca) un budget di 10 $/mese, accende una f2.6xlarge con l'immagine FPGA Developer 1.19.5
-# che si cancella da sola allo spegnimento, e aspetta che la prova parta (max AVVIO_MIN): se non parte, la termina.
+# che si cancella da sola allo spegnimento, mette un allarme CloudWatch che la termina da fuori dopo TETTO_MIN (freno
+# che non dipende dalla macchina), e aspetta che la prova parta (max AVVIO_MIN): se non parte, la termina.
+# Crea solo: la macchina, il suo disco, l'allarme fnx-fase3a-<macchina> (raccogli.sh lo cancella) e, se manca, il
+# ruolo di servizio AWSServiceRoleForCloudWatchEvents che AWS chiede per le azioni EC2 degli allarmi (gratis).
 # Non crea chiavi, utenti, porte aperte, bucket o immagini FPGA: l'immagine FPGA è quella pubblica di AWS.
 set -euo pipefail
 export AWS_DEFAULT_REGION=us-east-1 AWS_REGION=us-east-1 AWS_PAGER=""   # CloudShell imposta AWS_REGION, che vince su AWS_DEFAULT_REGION
@@ -54,6 +57,13 @@ ZONE=$(aws ec2 describe-instance-type-offerings --location-type availability-zon
   --query 'InstanceTypeOfferings[].Location' --output text)
 [ -n "$ZONE" ] && [ "$ZONE" != None ] || { echo "ERRORE: nessuna zona di us-east-1 offre la $TIPO"; exit 1; }
 echo "zone con la $TIPO: $ZONE"
+# l'allarme che termina la macchina da fuori chiede il ruolo di servizio di CloudWatch Events (guida CloudWatch,
+# "Stop, terminate, reboot, or recover an EC2 instance"): se manca si crea ora, prima di spendere
+if aws iam get-role --role-name AWSServiceRoleForCloudWatchEvents >/dev/null 2>&1; then echo "ruolo per l'allarme: c'è"
+elif OUT=$(aws iam create-service-linked-role --aws-service-name events.amazonaws.com 2>&1); then
+  echo "ruolo per l'allarme: creato (AWSServiceRoleForCloudWatchEvents, gratis)"
+elif grep -q 'has been taken' <<<"$OUT"; then echo "ruolo per l'allarme: c'è (già creato)"
+else echo "ERRORE: ruolo per l'allarme non creato ($OUT): senza il freno esterno non accendo"; exit 1; fi
 echo "== 3. budget (facoltativo)"
 if [ -n "${FNX_EMAIL:-}" ]; then
   ACC=$(aws sts get-caller-identity --query Account --output text)
@@ -88,17 +98,37 @@ for Z in $ZONE; do
 done
 [ -n "$ID" ] || { echo "ERRORE: nessuna zona ha posto per la $TIPO adesso: riprova più tardi (non si è speso niente)"; exit 1; }
 echo "$ID" > $W/istanza.txt; echo "macchina: $ID  (cartella $W)"
+# freno esterno: CPUUtilization (misurata da AWS fuori dalla macchina, ogni 5 min) >= 0 per TETTO_MIN/5 punti di
+# fila: l'allarme scatta circa TETTO_MIN dopo l'accensione anche se la macchina è bloccata, e la termina. Punti
+# mancanti = non scatta (con "breaching" scatterebbe subito, perché prima dell'accensione non ci sono punti).
+if aws cloudwatch put-metric-alarm --alarm-name fnx-fase3a-$ID --namespace AWS/EC2 --metric-name CPUUtilization \
+     --dimensions Name=InstanceId,Value=$ID --statistic Maximum --period 300 --evaluation-periods $((TETTO_MIN/5)) \
+     --datapoints-to-alarm $((TETTO_MIN/5)) --threshold 0 --comparison-operator GreaterThanOrEqualToThreshold \
+     --treat-missing-data notBreaching --alarm-actions arn:aws:automate:us-east-1:ec2:terminate \
+   && [ "$(aws cloudwatch describe-alarms --alarm-names fnx-fase3a-$ID --query 'length(MetricAlarms)' --output text)" = 1 ]; then
+  echo "allarme fnx-fase3a-$ID: termina la macchina dopo circa $TETTO_MIN min"
+else
+  echo "ERRORE: allarme non creato: termino la macchina (senza il freno esterno non si misura)"
+  aws ec2 terminate-instances --instance-ids $ID --query 'TerminatingInstances[0].CurrentState.Name' --output text \
+    || echo "ERRORE: terminazione NON riuscita: lancia raccogli.sh o console EC2 > $ID > Terminate"
+  exit 1
+fi
 echo "== 5. attendo FNX|INIZIO sulla console (max $AVVIO_MIN min)"
 for i in $(seq 1 $((AVVIO_MIN*2))); do
   sleep 30
   C=$(aws ec2 get-console-output --instance-id $ID --latest --output text --query Output 2>/dev/null || true)
-  if grep -q 'FNX|INIZIO' <<<"$C"; then
+  if grep -qF 'FNX|INIZIO|' <<<"$C"; then
     echo "PROVA PARTITA dopo $((i/2)) min. Lancia raccogli.sh fra circa 25 min (stesso FNX_SHA). Senza raccogli.sh la"
     echo "macchina si spegne (e si cancella) da sola $DOPO_FINE_MIN min dopo la fine, e comunque al tetto ($(date -u -d "+$TETTO_MIN min" +%H:%M) UTC circa)."; exit 0; fi
   echo "  ... $((i*30/60)) min"
 done
 echo "ERRORE: la prova non è partita in $AVVIO_MIN min: termino la macchina"
-aws ec2 terminate-instances --instance-ids $ID --query 'TerminatingInstances[0].CurrentState.Name' --output text \
-  || echo "ERRORE: terminazione NON riuscita: lancia raccogli.sh (la termina) o console EC2 > $ID > Terminate"
 aws ec2 get-console-output --instance-id $ID --latest --output text --query Output > $W/console.txt 2>&1 || true
+# qui lo user-data non è partito: sulla macchina non ci sono freni, l'allarme si toglie solo a terminazione confermata
+if aws ec2 terminate-instances --instance-ids $ID --query 'TerminatingInstances[0].CurrentState.Name' --output text \
+   && aws ec2 wait instance-terminated --instance-ids $ID \
+   && [ "$(aws ec2 describe-instances --instance-ids $ID --query 'Reservations[0].Instances[0].State.Name' --output text)" = terminated ]; then
+  echo "terminata"
+  aws cloudwatch delete-alarms --alarm-names fnx-fase3a-$ID || echo "ATTENZIONE: allarme fnx-fase3a-$ID non cancellato: lo cancella raccogli.sh"
+else echo "ERRORE: terminazione NON riuscita: l'allarme fnx-fase3a-$ID resta e la termina dopo circa $TETTO_MIN min; lancia raccogli.sh (la termina) o console EC2 > $ID > Terminate"; fi
 echo "console salvata in $W/console.txt"; exit 1

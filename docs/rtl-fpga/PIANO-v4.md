@@ -672,7 +672,9 @@ numero vero esiste già. Con questo calendario il numero vero arriva il 26/02/20
 3. **Una risposta:** c'è una società con un sito web funzionante? Vale 1.000 $ di crediti Activate.
 4. **Creare l'account AWS (paid plan) e le chiavi**, con la mia guida; sì alle due domande di quota (nessuna spesa
    finché non si accende una macchina).
-5. **Sì alla fase 3a**, che copre la sua spesa (78,46 € stimati, tetto 129,46 €), verso il giorno 1.
+5. **Sì alla fase 3a**, che copre la sua spesa (78,46 € stimati, tetto 129,46 €), verso il giorno 1. **Dato da Mirco il
+   21/12/2026 (D3, sezione 11).** Il giorno in cui si accende la prima macchina pagata della 3a si chiede comunque un sì a
+   quella spesa.
 6. **Sì alla fase 2** quando la fase 1 arriva a M1 (verso il 22/12) e a ogni fase dopo, quando il suo thread lo
    chiede. I sì alla fase 2 e alla fase 3 hanno solo mezza giornata di margine.
 7. **Sì a parte, quando servono:** ogni voce a pagamento della riserva (catene); le voci a pagamento delle aggiunte
@@ -740,10 +742,23 @@ sezione 4 non è aggiornata (Mirco: conta l'ordine, non la data).
 | N8 | 4 | numero "da modifica dell'RTL a test finito" | 1 g |
 | N9 | 4 e 6 | nessuna chiamata a noi; pacchetto chiuso | 1-2 g |
 
-Riserva delle leve di velocità (nessun lavoro finché la 3a non misura t_x): `controllo-piano/CONTROLLO.md` §2.
-Decisioni aperte di Mirco (esecuzione selettiva, misura insieme allo spento, spesa della 3a, quando scrivere l'ISA v4,
-programma condiviso e memoria dati per core, sì a N2 e N7):
-stesso file, §3.
+Riserva delle leve di velocità (nessun lavoro finché la 3a non misura t_x, tranne R2 per la D2 qui sotto):
+`controllo-piano/CONTROLLO.md` §2.
+
+### Decisioni D1-D6 di Mirco (D5 il 18/12/2026, le altre il 21/12/2026)
+
+Testo delle domande e dati: `controllo-piano/CONTROLLO.md` §3. D5: Mirco, 18/12 12:59 UTC, "O8 sì, O5 no per ora"
+(`n4-memoria/N4-MEMORIA.md` r. 90-91). D1-D4 e D6: Mirco, 21/12 11:51 UTC, "Sì a tutto" alle raccomandazioni del
+coordinatore (messaggio delle 11:45 UTC), che sono quelle di `CONTROLLO.md` §3.
+
+| # | Decisione | Cosa cambia nel piano |
+| --- | --- | --- |
+| D1 | **No** all'esecuzione selettiva | non entra nel piano né nella riserva: sul compilatore che abbiamo (D) vale 1,0001 (MISURATO, `esecuzione-selettiva/RISULTATO.md` r. 255). Al suo posto lo spento (D2) |
+| D2 | **Sì** al knock-out più fine (R2), circa 3 h, 0 € (STIMATO); **no** alla misura di selettiva e spento insieme | R2 si fa ora, prima della 3a (unica eccezione alla regola "riserva ferma fino a t_x", perché è gratis e già stimata); risultato in `idee-fable/RISULTATI-KO-FINE.md`. Soglia: 1,15 con 266 core. **Fatto il 21/12: 1,119 (MISURATO, +1,3% su S' con la stessa pulizia), sotto la soglia; R2 resta nella riserva con questo numero** |
+| D3 | **Sì** alla spesa della fase 3a: 78,46 € stimati, tetto 129,46 € (STIMATO, `costi_v4.py`) | sezione 9 voce 5 fatta. La 3a non parte prima della quota F2 di AWS; il giorno in cui si accende la prima macchina pagata si chiede comunque a Mirco un sì a quella spesa |
+| D4 | Core della fase 3 **sull'ISA v1 subito**, ISA v4 scritta **in parallelo** | nessun ritardo sul core (regola r. 63 rispettata). Prima delle 30 sintesi si confrontano due numeri, costo del cambio del core e costo delle sintesi in più, e si sceglie con quelli |
+| D5 | **Sì a O8** (memoria dati solo in alcuni core, forma "1 core su N con 2 URAM di dati"), **no a O5** per ora (programma condiviso) | il core della fase 3 si disegna con O8; O5 resta fuori finché Mirco non lo riapre (in N4-MEMORIA r. 84-86 c'è il caso, 2 BRAM per core o meno, in cui O5 darebbe core in più) |
+| D6 | **Sì a N2** (debug sul motore vero, nella 5b) e **sì a N7** strada (a) (i design di Lotus nel nostro motore) | N2: fino a 8,90 € di FPGA, chiesti a Mirco quando si arriva alla 5b. N7 (a): 0 €. Strada (b) (lr10 nel compilatore di Lotus) solo se la (a) non si può fare, con un nuovo sì. Il calendario resta quello con N2 e N7 (+3-5,5 g sulla fine della fase 6, sopra) |
 
 ## Rapporto con `PARALLELO-fasi.md`
 

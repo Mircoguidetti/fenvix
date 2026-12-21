@@ -43,9 +43,12 @@ chmod +x $T/bin/* $T/str/*
 cat > $T/misura.sh <<EOS
 #!/bin/bash
 echo "\$*" >> $T/argomenti.log
+env | grep -E '^(FNX_CLI|PATH|LD_LIBRARY_PATH)=' > $T/env-misura.txt
 [ -f $T/guasto_sempre ] && export FNX_GUASTO=slverr
-[ -f $T/guasto_una ] && { rm $T/guasto_una; export FNX_GUASTO=slverr; }
+case "\$*" in *M1*) [ -f $T/guasto_una ] && { rm $T/guasto_una; export FNX_GUASTO=slverr; };; esac   # il guasto tocca la chiamata PCIM
 [ -f $T/xdma_ok ] || export FNX_SENZA_DMA=1
+case "\$*" in *"--base 0x1100"*) export FNX_FINTA_SDE=1; unset FNX_GUASTO;; esac   # piano C1: la finta fa cl_sde, che risponde
+[ -f $T/molti_errori ] && { echo "FNX|INIZIO_MISURA|finta"; for i in 1 2 3 4 5 6 7 8 9 10; do echo "FNX|ERRORE|prova \$i"; done; echo "FNX|FINE_MISURA|errori=10"; exit 1; }
 FNX_GIRI_BARRIERA=2000 exec $P --campioni 20 "\$@"
 EOS
 printf '#!/bin/sh\necho "installato"\ntouch %s/xdma_ok\n' $T > $T/xdma.sh; chmod +x $T/misura.sh $T/xdma.sh
@@ -77,7 +80,7 @@ no normale 'FNX|ERRORE'; no normale 'agfi-0925b211f5a81b071'; no normale 'FNX|ri
 s normale 'STUB shutdown -h +120'; s normale 'STUB shutdown -h +15'; s normale 'STUB setpci -s 0000:34:00.0 4.w=6'
 s normale 'STUB sysctl -q vm.nr_hugepages=8'; s normale 'STUB load -S 0 -I agfi-09d63a981b83fa3ea -H'
 grep -q 'STUB shutdown -c' $T/stub.log && { echo "ERRATO: il tetto viene annullato"; ok=0; }
-[ "$(sed -n 1p $T/argomenti.log)" = "--solo M8,M5,M6,M1,M2,M3,M4" ] && [ "$(sed -n 2p $T/argomenti.log)" = "--solo M7" ] \
+[ "$(sed -n 1p $T/argomenti.log)" = "--solo M8,M6" ] && [ "$(sed -n 2p $T/argomenti.log)" = "--solo M5,M1,M2,M3,M4" ] && [ "$(sed -n 3p $T/argomenti.log)" = "--solo M7" ] \
   || { echo "ERRATO (normale): argomenti $(tr '\n' ';' < $T/argomenti.log)"; ok=0; }
 [ -x $T/fnx/misura ] || { echo "MANCA: misura compilata contro l'SDK"; ok=0; }
 [ $(grep -c '^FNX|' $T/con-normale.txt) -le 60 ] || { echo "ERRATO: più di 60 righe sulla console"; ok=0; }
@@ -92,8 +95,15 @@ righe riprova
 touch $T/guasto_sempre; gira c1; ferma_freno 7200; rm -f $T/guasto_sempre
 c c1 'FNX|riprova|tentativo 2 fallito'; c c1 'FNX|immagine|agfi-0925b211f5a81b071|'; c c1 '|pcim=no|'; c c1 'FNX|M7|h2c'
 grep -qx -- '--base 0x1100 --ocl 0x2000=0x8 --solo M5,M1,M2,M3,M4' $T/argomenti.log || { echo "MANCA (c1): argomenti di cl_sde"; ok=0; }
-righe c1; [ $(grep -c '^FNX|' $T/con-c1.txt) -le 80 ] || { echo "ERRATO (c1): $(grep -c '^FNX|' $T/con-c1.txt) righe sulla console"; ok=0; }
-c c1 'FNX|ERRORE|altre '
+righe c1; c c1 'FNX|OCL|0x2000=0x8|riletto=0x8'; c c1 'FNX|M1|beat=64|'
+# il conto a 8 FPGA dalla console del piano C1: M5 dalla chiamata C1, M8 e M6 dalla loro chiamata (non buttate)
+O8=$(python3 $F3/conto/otto.py $T/con-c1.txt $F3/risultati/taratura.txt)
+grep -q "^PCIM diretto: t_x(8) fra" <<<"$O8" && grep -q "^con l'host (BAR4" <<<"$O8" || { echo "ERRATO (c1): conto a 8 FPGA incompleto: $O8" | head -5; ok=0; }
+ [ $(grep -c '^FNX|' $T/con-c1.txt) -le 80 ] || { echo "ERRATO (c1): $(grep -c '^FNX|' $T/con-c1.txt) righe sulla console"; ok=0; }
+# caso 3b: una chiamata con molti errori -> sulla console al più 6 righe di errore per chiamata e una riga che dice quante altre
+touch $T/molti_errori; gira errori; ferma_freno 7200; rm -f $T/molti_errori
+c errori 'FNX|ERRORE|altre 4 righe di errore in misura.log'; righe errori
+[ $(grep -c '^FNX|ERRORE|prova ' $T/con-errori.txt) = $((6 * $(grep -c . $T/argomenti.log))) ] || { echo "ERRATO (errori): non 6 righe per chiamata"; ok=0; }
 # caso 4: un file arriva diverso dal commit -> si ferma prima di toccare la FPGA
 mkdir -p $T/sorg; cp $F3/misura/* $T/sorg/; echo "// diverso" >> $T/sorg/misura.c
 rm -rf $T/fnx; : > $T/stub.log; : > $T/con.txt
@@ -116,6 +126,21 @@ c numa 'FNX|M9|altro_nodo|fpga sul nodo 0, buffer sul nodo 1'; c numa 'FNX|M1_AL
 s numa 'STUB numactl --cpunodebind=0 --membind=1'; righe numa
 grep -qx -- '--solo M1,M2 --campioni 2000' $T/argomenti.log || { echo "MANCA (numa): argomenti"; ok=0; }
 c normale 'FNX|M9|nodi=1|altro socket STIMATO'; rm -f $T/bin/numactl
+# caso 7c: gli strumenti VERI dell'SDK (non installati) con il PATH e la libreria che mette sulla_macchina.sh: qui non
+# c'è la FPGA, quindi devono rispondere "pci-device-missing" (codice 20), non "command not found" né "cannot open
+# shared object"; si ferma prima di toccare la FPGA (FNX_SOLO_STRUMENTI)
+uno() { local n=$1; shift; rm -rf $T/fnx; : > $T/stub.log; : > $T/con.txt
+  env FNX_CON=$T/con.txt FNX_DIR=$T/fnx FNX_SORGENTE=$F3/misura FNX_AWS_FPGA=$AWSF FNX_MISURA=$T/misura.sh \
+    FNX_XDMA=$T/xdma.sh FNX_HUGE=$T/huge PATH=$T/bin:$PATH "$@" bash $UD; cp $T/con.txt $T/con-$n.txt; ferma_freno 7200; }
+uno veri FNX_STRUMENTI=$AWSF/sdk/userspace/fpga_mgmt_tools/src FNX_SOLO_STRUMENTI=1
+c veri '|strumenti codice=20|Error: (20) pci-device-missing'; c veri '|solo_strumenti|'; no veri 'FNX|ERRORE'
+# caso 7d: strumenti che non trovano fpga-local-cmd (com'era prima della correzione) -> ERRORE e fine, niente immagine
+mkdir -p $T/rotti; printf '#!/bin/sh\necho "fpga-describe-local-image: line 18: fpga-local-cmd: command not found"\nexit 127\n' > $T/rotti/fpga-describe-local-image
+chmod +x $T/rotti/*; uno rotti FNX_STRUMENTI=$T/rotti
+c rotti 'FNX|ERRORE|strumenti SDK non utilizzabili'; c rotti '|strumenti|'; no rotti 'FNX|immagine'
+# caso 7e: misura riceve FNX_CLI (contatori della shell) e il PATH con gli strumenti
+grep -q "^FNX_CLI=$T/str/fpga-describe-local-image$" $T/env-misura.txt && grep -q "^PATH=$T/str:" $T/env-misura.txt \
+  || { echo "MANCA: FNX_CLI o PATH per misura"; ok=0; }
 # caso 7: il secondo freno chiama davvero poweroff -f allo scadere (qui dopo 1 s)
 gira freno FNX_FRENO_S=1
 for i in 1 2 3 4 5; do grep -q 'STUB poweroff -f' $T/stub.log && break; sleep 1; done

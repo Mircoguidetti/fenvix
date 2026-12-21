@@ -38,7 +38,7 @@ dice "file|${#COPPIE[@]} file al commit, impronte giuste"
 A=${FNX_AWS_FPGA:-$D/aws-fpga}
 if [ -z "${FNX_AWS_FPGA:-}" ]; then
   ( git init -q $A && cd $A && git remote add origin https://github.com/aws/aws-fpga.git &&
-    git sparse-checkout set sdk shared developer_resources/runtime_ami_builder &&
+    git sparse-checkout set --cone sdk shared developer_resources/runtime_ami_builder &&
     timeout 10m git fetch -q --depth 1 origin $AWS_COMMIT && git checkout -q FETCH_HEAD ) > $D/git.log 2>&1 \
     || { dice "ERRORE|aws-fpga non scaricato: $(tail -1 $D/git.log | cut -c1-150)"; fine rete; }
 fi
@@ -48,9 +48,17 @@ if [ -z "${FNX_STRUMENTI:-}" ]; then
     || { dice "ERRORE|strumenti SDK non compilati: $(tail -1 $D/sdk.log | cut -c1-150)"; fine sdk; }
 fi
 STR=${FNX_STRUMENTI:-$A/sdk/userspace/fpga_mgmt_tools/src}
-dice "sdk|aws-fpga ${AWS_COMMIT:0:8}|$(minuti)min"
-# 3. programma di misura (misura.c + piattaforma_vera.c, contro la libreria dell'SDK)
-gcc -O2 -Wall -Wextra -Werror -std=c11 -I$A/sdk/userspace/include -I$A/sdk/userspace/include/hal \
+# gli strumenti non si installano: fpga-load-local-image e gli altri sono script che chiamano fpga-local-cmd per nome,
+# e fpga-local-cmd vuole libfpga_mgmt.so.1 da lib/so (provato dal revisore esterno del giro 3, prova rifatta in
+# aws/test_macchina.sh con gli strumenti veri). FNX_CLI: lo strumento dei contatori per piattaforma_vera.c
+export PATH=$STR:$PATH LD_LIBRARY_PATH=$A/sdk/userspace/lib/so${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH} FNX_CLI=$STR/fpga-describe-local-image
+P0=$($STR/fpga-describe-local-image -S 0 -H 2>&1); rc0=$?
+dice "sdk|aws-fpga ${AWS_COMMIT:0:8}|$(minuti)min|strumenti codice=$rc0|$(grep -m1 -E '^AFI |rror|not found|cannot' <<<"$P0" | tr -s ' ' | cut -c1-120)"
+grep -qE 'command not found|cannot open shared object|No such file' <<<"$P0" && { dice "ERRORE|strumenti SDK non utilizzabili"; fine strumenti; }
+[ -n "${FNX_SOLO_STRUMENTI:-}" ] && fine solo_strumenti   # solo per le prove: si ferma prima di toccare la FPGA
+# 3. programma di misura (misura.c + piattaforma_vera.c, contro la libreria dell'SDK). Senza -Werror: il gcc 8.5 di
+# Rocky 8 può dare avvisi che quello di qui non dà, e un avviso non deve far perdere la corsa (qui resta -Werror)
+gcc -O2 -Wall -Wextra -std=c11 -I$A/sdk/userspace/include -I$A/sdk/userspace/include/hal \
   misura.c piattaforma_vera.c -L$A/sdk/userspace/lib -lfpga_mgmt -lrt -lpthread -o misura > $D/gcc.log 2>&1 \
   || { dice "ERRORE|misura non compilata: $(grep -m1 error $D/gcc.log | cut -c1-150)"; fine gcc; }
 MISURA=${FNX_MISURA:-$D/misura}
@@ -81,10 +89,13 @@ misura() { # $@ = argomenti di misura; righe FNX sulla console, tutta l'uscita i
   [ $rc = 0 ] || dice "misura_uscita|codice=$rc|$*"
   return $rc; }
 # 5. misure PCIM sull'immagine con l'XDMA Shell; se c'è un errore si ricarica l'immagine e si riprova una volta
-PCIM=no
+# M8 e M6 non usano il generatore PCIM: vanno in una chiamata a parte, così un errore PCIM non le butta dal conto
+# (otto.py e otto.awk usano solo le chiamate con errori=0) e restano anche per il piano C1
+PCIM=no; ALTRE=no
 for tentativo in 1 2; do
   carica $AGFI 0xf001 || continue
-  misura --solo M8,M5,M6,M1,M2,M3,M4 && { PCIM=si; break; }
+  [ $ALTRE = no ] && { misura --solo M8,M6; ALTRE=si; }
+  misura --solo M5,M1,M2,M3,M4 && { PCIM=si; break; }
   dice "riprova|tentativo $tentativo fallito|$(minuti)min"
 done
 # 5b. M9 con due nodi NUMA: M1 e M2 col buffer sull'altro nodo (righe M1_ALTRO, M2_ALTRO); con un nodo resta STIMATO
@@ -92,9 +103,10 @@ NODI=$(ls -d ${FNX_NODI:-/sys/devices/system/node}/node[0-9]* 2>/dev/null | wc -
 if [ $PCIM = si ] && [ "$NODI" -ge 2 ]; then
   NF=$(lspci -vvs $DBDF 2>/dev/null | sed -n 's/.*NUMA node: *//p' | head -1); case "$NF" in ''|*[!0-9]*) NF=0;; esac
   ALTRO=$(( NF == 0 ? 1 : 0 ))
-  if command -v numactl >/dev/null; then dice "M9|altro_nodo|fpga sul nodo $NF, buffer sul nodo $ALTRO"
+  # immagine ricaricata prima: il generatore riparte dallo stato iniziale (0x14 = 31), come per le altre chiamate
+  if command -v numactl >/dev/null && carica $AGFI 0xf001; then dice "M9|altro_nodo|fpga sul nodo $NF, buffer sul nodo $ALTRO"
     FNX_NOME=_ALTRO MISURA="numactl --cpunodebind=$NF --membind=$ALTRO $MISURA" misura --solo M1,M2 --campioni 2000
-  else dice "salto|altro nodo|numactl assente"; fi
+  else dice "salto|altro nodo|numactl assente o immagine non ricaricata"; fi
 else dice "M9|nodi=$NODI|altro socket STIMATO"; fi
 # 6. XDMA (driver di Xilinx con lo script di AWS, così com'è) e M7, sulla stessa immagine
 if [ $(minuti) -le $((TETTO_MIN-40)) ] && carica $AGFI 0xf001; then

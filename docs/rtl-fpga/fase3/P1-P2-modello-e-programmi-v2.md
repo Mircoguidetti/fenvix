@@ -3,9 +3,12 @@
 ## Cosa ha verificato / cosa NON ha verificato
 
 - Verificato (MISURATO, 21/12/2026, questa macchina): le prove elencate sotto, con i comandi.
-- Revisione giro 1: gstack `review` completa (`gstack/04-review-P1-P2.md`) PULITO, 1 MEDIO e 3 BASSO; revisore esterno (`gstack/revisore-esterno-P1-P2-giro1.md`) PULITO, 3 BASSO. Correzioni nella tabella in fondo, rilette dal giro 2.
-- NON verificato ancora:
-  Rocket piccolo (installazione bloccata da Maven 429, si riprova).
+- Revisione giro 1: gstack `review` completa (`gstack/04-review-P1-P2.md`) PULITO, 1 MEDIO e 3 BASSO; revisore esterno (`gstack/revisore-esterno-P1-P2-giro1.md`) PULITO, 3 BASSO. Giro 2 (`05-…giro2.md`, `revisore-esterno-…giro2.md`): PULITO, 1 MEDIO e 4 BASSO. Giro 3 (`06-…giro3.md`, `revisore-esterno-…giro3.md`): PULITO, 0 MEDIO, 3 e 2 BASSO. Correzioni nelle tabelle in fondo; quelle del giro 3 le rilegge il primo giro di revisione di P3.
+- Rocket piccolo: verificato (sotto). Per installarlo Maven Central rispondeva 429: `installa-rocket.sh` è girato così
+  com'è con `COURSIER_REPOSITORIES` verso la copia di Maven Central di Google (stessi file), e con i file della cache
+  di coursier messi anche sotto il nome `repo1.maven.org` che `fase1/rocket/compila.sh` si aspetta (collegamenti, fuori dal repo).
+- NON verificato: il segno di fine e il valore di controllo del programma di prova di Rocket (la prova confronta lo
+  stato per nome con l'interprete a ogni ciclo, che è più forte, ma non legge la memoria MMIO).
 
 ## Cosa c'è
 
@@ -32,9 +35,9 @@ dopo `source /home/claude/strumenti/ambiente.sh`, dalla cartella `lab/rtl-fpga/f
 | test_doppio (Python = C++) | `python test/test_doppio.py` e `FNX_ISA=2 python test/test_doppio.py` | 38 e 31 passate |
 | test_corri | `python test/test_corri.py` | passata |
 | fuzz v2 | `python test/test_fuzz.py 3000 1` | 2710 programmi (515 senza errore), 0 differenze Python/C++, traccia compresa |
-| fuzz v1 | `python test/test_fuzz.py 1000 2` | 0 differenze |
+| fuzz v1 | `FNX_ISA=1 python test/test_fuzz.py 1000 2` (senza `FNX_ISA=1` gira la v2) | 0 differenze |
 | guasti Python | `python test/test_guasti.py` | 80 guasti su 80 presi |
-| guasti C++ | `python test/test_guasti_cpp.py` | 98 guasti su 98 presi (1 facendo cadere la libreria: casella fuori tabella non controllata) |
+| guasti C++ | `python test/test_guasti_cpp.py` | 103 guasti su 103 presi (il guasto "casella fuori tabella non controllata" è preso a volte facendo cadere la libreria: secondo i rapporti, 0 volte nel giro 1, a ogni corsa nel giro 2, 0 nel giro 3; conta comunque come preso) |
 
 P2, PicoRV32 (FNX-IR rigenerato oggi da `fase1/prova_pico.py`, sha256 42c73f1085104117…):
 
@@ -42,6 +45,12 @@ P2, PicoRV32 (FNX-IR rigenerato oggi da `fase1/prova_pico.py`, sha256 42c73f1085
 - v2 (Rn = 256): stesso k, stesso VCPL, stesse istruzioni core per core; registro più alto della pipeline r118, dei SEND r1835.
 - 3000 cicli: modello C++ v2 uguale all'interprete.
 - Corsa completa del firmware (`python programmi/prova_v2.py /tmp/prova_pico/pico.fnx --pico /tmp/prova_pico/fw/firmware.bin`, da `lab/rtl-fpga/fase3`): 621.533 cicli, stato per nome del modello C++ v2 uguale all'interprete a ogni ciclo; firmware "ok", valore di fine 3331305460, come la fase 1. Circa 8.100 Vcycle/s del modello.
+
+Rocket piccolo (FNX-IR da `fase1/prova_rocket.py --cicli 100` sul FIRRTL `gen-tiny-prova2`, sha256 4041872d83d8be5f):
+
+- v1: k = 64 (toro 8×8), VCPL 1.232, al massimo 371 registri per core; v2: stesso k, VCPL, istruzioni; pipeline fino a
+  r367, SEND fino a r1815.
+- 24.000 cicli (reset nei primi 20): modello C++ v2 uguale all'interprete a ogni ciclo, 518 Vcycle/s (MISURATO).
 
 ## Limiti dichiarati
 
@@ -58,3 +67,20 @@ P2, PicoRV32 (FNX-IR rigenerato oggi da `fase1/prova_pico.py`, sha256 42c73f1085
 | gstack R4: il C++ non dice core e ciclo | BASSO | messaggio "core X ciclo Y: registro di un'emissione (ISA v2, parti)", provato in test_v2 |
 | esterno B1: commento di compila_v2 su "ripara" | BASSO | commento corretto |
 | esterno B3: riga citata in PROGETTO-fase3.md §2 | BASSO | citate le righe dell'originale e della copia |
+
+## Rilievi della revisione, giro 2
+
+| Rilievo | Voto | Correzione |
+|---|---|---|
+| gstack G1 = esterno M1: il comando "fuzz v1" fa girare la v2 | MEDIO | `FNX_ISA=1` nel comando |
+| gstack G2 = esterno B3: il C++ scrive la posizione del core, non il suo nome | BASSO | `fc_testo(p, e.core)`: "core (0, 3)" come il Python |
+| esterno B1: guasto `Rn < R` non preso | BASSO | prova con R = 24 e Rn = 16 in `prova_fnxm_fatto_a_mano`; guasto nella lista |
+| esterno B2: nella prova del messaggio ciclo e core coincidono con altri numeri | BASSO | prova con il core (0, 3) al secondo posto, ciclo 4, campo a = 5; il Python dà lo stesso core e ciclo; due guasti nuovi nella lista |
+
+## Rilievi della revisione, giro 3
+
+| Rilievo | Voto | Correzione |
+|---|---|---|
+| gstack H1 = esterno N1: Rn = R/2 (legale) e R dispari senza prova nel lettore C++ | BASSO | file con Rn = R/2 che si carica e file con R = 31, Rn = 16 rifiutato; due guasti nella lista |
+| gstack H2: commento "ciclo 3" in test_v2 | BASSO | "ciclo 4" |
+| gstack H3 = esterno N2: conteggio delle cadute della libreria sbagliato | BASSO | riscritto secondo i rapporti |
