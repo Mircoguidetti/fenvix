@@ -55,6 +55,10 @@ def prova_scrivi_e_rileggi():
             x = rnd.randrange(1 << 16)
             m.scrivi_host(0, ind(c, 1, a), x)
             assert m.leggi_host(0, ind(c, 1, a)) == x
+        # indirizzo di memoria >= W (= 64): legge 0 e non scrive (nemmeno all'indirizzo 64 mod W = 0)
+        m.scrivi_host(0, ind(c, 1, 0), 0x1234)
+        m.scrivi_host(0, ind(c, 1, 64), 0x4321)
+        assert m.leggi_host(0, ind(c, 1, 64)) == 0 and m.leggi_host(0, ind(c, 1, 0)) == 0x1234, c
         for a in [0, 4095, rnd.randrange(4096)]:
             x = rnd.randrange(1 << 63)
             m.scrivi_host(0, ind(c, 2, a), x)
@@ -230,6 +234,68 @@ def prova_registri_della_macchina_in_corsa():
     assert m.leggi_host(0, A_ERR) == 0
 
 
+def prova_porta_della_macchina():
+    """le altre righe di CL-bozza sulla porta della macchina: in preparazione (stato 1) vale come in corsa (scritture
+    senza effetto e con il bit 0, lettura di un core con il bit 0); `avvio` scritto in corsa; errori e Vcycle fatti
+    letti in corsa; la scrittura degli errori spegne solo i bit scritti a 1; un Vcycle con VCPL 0 conta; il buffer
+    degli XSEND si legge in ordine di emissione."""
+    T = _test_modello()
+    # macchina con uno scontro sul collegamento x: dopo un Vcycle del solo RTL il bit 1 degli errori è acceso
+    core = {(0, 0): {'prog': [('SEND', dict(rd=1792, a=1, core=2))], 'init': [(1, 0x11)]},
+            (0, 1): {'prog': [('NOP', dict(n=1)), ('SEND', dict(rd=1793, a=1, core=2))], 'init': [(1, 0x22)]},
+            (0, 2): {'prog': []}}
+    m = rtl.Macchina(T.programma(core, L=6, NX=3, NY=1, W=64, vcpl=40))
+    m.scrivi_host(0, A_AVVIO, 1)
+    while m.leggi_host(0, A_STATO) != 0:
+        pass
+    assert m.leggi_host(0, A_ERR) == 0b00010
+    for c in range(3):                                  # da qui programmi vuoti: nessuno scontro nuovo
+        m.scrivi_host(0, ind(c, 3, 32), 0)
+    # in preparazione (1 ciclo dopo l'avvio): spegnere gli errori non fa niente e accende il bit 0
+    x, y, e = m.comando_in_corsa(0, A_ERR, 0b11111, 1)
+    assert e == 0b00011, f'errori spenti in preparazione: {e:#07b}, attesi 0b00011'
+    # errori letti in corsa: il valore vero, senza accendere niente
+    x, y, e = m.comando_in_corsa(0, A_ERR, 0, 8, solo_lettura=True)
+    assert (x, e) == (0b00011, 0b00011), ('errori letti in corsa', x, e)
+    # spegnimento a motore fermo: solo i bit scritti a 1
+    m.scrivi_host(0, A_ERR, 0b00001)
+    assert m.leggi_host(0, A_ERR) == 0b00010
+    m.scrivi_host(0, A_ERR, 0b00010)
+    assert m.leggi_host(0, A_ERR) == 0
+    # VCPL scritto in preparazione: niente, bit 0
+    V = m.leggi_host(0, A_VCPL)
+    x, y, e = m.comando_in_corsa(0, A_VCPL, V + 9, 1)
+    assert (x, y, e) == (V, V, 1), ('VCPL in preparazione', x, y, e, V)
+    m.scrivi_host(0, A_ERR, 1)
+    # lettura di un core in preparazione: bit 0
+    x, y, e = m.comando_in_corsa(0, ind(0, 0, 1730), 0, 1, solo_lettura=True)
+    assert e == 1, ('lettura di un core in preparazione', e)
+    m.scrivi_host(0, A_ERR, 1)
+    # Vcycle fatti letti in corsa: quelli di prima; `avvio` scritto in corsa: niente (un Vcycle solo), bit 0
+    n0 = m.leggi_host(0, A_NVC)
+    x, y, e = m.comando_in_corsa(0, A_NVC, 0, 8, solo_lettura=True)
+    assert (x, y, e) == (n0, n0 + 1, 0), ('Vcycle fatti in corsa', x, y, e, n0)
+    x, y, e = m.comando_in_corsa(0, A_AVVIO, 1, 8)
+    assert e == 1, ('avvio scritto in corsa', e)
+    assert m.leggi_host(0, A_STATO) == 0 and m.leggi_host(0, A_NVC) == n0 + 2
+    m.scrivi_host(0, A_ERR, 1)
+    # un Vcycle con VCPL 0: solo la preparazione, e conta
+    m.scrivi_host(0, A_VCPL, 0)
+    m.scrivi_host(0, A_AVVIO, 1)
+    while m.leggi_host(0, A_STATO) != 0:
+        pass
+    assert m.leggi_host(0, A_NVC) == n0 + 3 and m.leggi_host(0, A_ERR) == 0
+    # buffer degli XSEND in ordine di emissione (caselle non in ordine)
+    prog = [('XSEND', dict(a=1, slot=5)), ('XSEND', dict(a=2, slot=2)), ('XSEND', dict(a=3, slot=9))]
+    scambi = [{'fpga': 0, 'casella': s, 'destinazioni': []} for s in (2, 5, 9)]
+    m = rtl.Macchina(T.programma({(0, 0): {'prog': prog, 'init': [(1, 0x111), (2, 0x222), (3, 0x333)]}}, L=6, W=64,
+                                 scambi=scambi))
+    m.vcycle()
+    assert m.leggi_host(0, ind(0, 3, 33)) == 3
+    letti = [m.leggi_host(0, ind(0, 3, 4096 + i)) for i in range(3)]
+    assert letti == [(5 << 16) | 0x111, (2 << 16) | 0x222, (9 << 16) | 0x333], [hex(v) for v in letti]
+
+
 def prova_core_senza_memoria():
     """O8: un core costruito senza memoria non può avere LLD/LST (il banco rifiuta il programma); senza LLD/LST gira."""
     T = _test_modello()
@@ -247,6 +313,10 @@ def prova_core_senza_memoria():
         assert 'senza memoria' in str(e), e
     else:
         raise AssertionError('LLD/LST su un core senza memoria non rifiutato')
+    # con la porta dell'host: la memoria di un core senza memoria legge 0 e una scrittura non resta
+    m.scrivi_host(0, ind(1, 1, 3), 0x55)
+    assert m.leggi_host(0, ind(1, 1, 3)) == 0
+    assert m.leggi_host(0, ind(0, 1, 3)) == 0x55     # il core con la memoria: la LST ha scritto 0x55 all'indirizzo 3
 
 
 def main():
