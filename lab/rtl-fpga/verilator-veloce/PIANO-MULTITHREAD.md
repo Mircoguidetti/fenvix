@@ -27,3 +27,14 @@ Il rapporto noi/Verilator si rifà con il migliore dei thread.
 
 ## Stima (da senior, STIMATO)
 Script 1 h; corsa circa 1 h 45 min (45 min come prima più 2 compilazioni del 64 core); revisioni 1 h.
+
+## Revisione del piano (revisore esterno, giro 1, 21/12): PULITO (0 alti, 3 medi, 1 basso), tutti corretti
+1. MEDIO: il main non chiama `ctx->threads(N)`, quindi Verilator non assegna i thread ai core (`verilated.cpp`:
+   `m_useNumaAssign` solo in `VerilatedContext::threads`). Corretto: per 2 e 4 thread si misurano due varianti, il main
+   così com'è e una copia del main con la sola riga del contesto cambiata (`ctx->threads(N)`), fatta da
+   `multithread.py` al momento; il file della fase 2 non si tocca. Si prende la migliore.
+2. MEDIO: il rapporto con il migliore dei thread non era nel codice. Corretto: `riassunto_mt.py`, rifatto in
+   `riassunto_mt.awk`, provati su un file finto (stessa scelta del migliore, stesso rapporto).
+3. MEDIO: corse del Rocket grande troppo corte (0,18 s). Corretto: 200.000 cicli sul grande e 6.000 sul 64 core.
+4. BASSO: impronta controllata solo nell'ultima corsa. Corretto: in tutte e 3.
+La prima corsa (run 50785964682) è stata annullata per far partire questa versione.
