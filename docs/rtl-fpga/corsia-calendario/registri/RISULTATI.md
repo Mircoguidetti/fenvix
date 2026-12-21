@@ -345,3 +345,8 @@ intestazione con le nuove stime.
 medi, 2 BASSI. Revisore esterno: **PULITO**, 0 critici, 0 alti, 1 MEDIO, 1 BASSO. Medio: "piano B" voleva dire i due
 gruppi in cima al documento e in `PIANO.md`, Lf 4 nel §5; corretto con una riga in cima che dice i nomi. Bassi: un
 3,7% rimasto (ora 3,9%); etichetta STIMATO sul 53.384 del §1.
+
+**Giro 11** (correzioni del giro 10, commit 79afdf46, `gstack/giro11.md`). gstack: **PULITO**, 0 critici, 0 alti, 0
+medi, 1 BASSO. Revisore esterno: **PULITO**, 0 critici, 0 alti, 0 medi, 1 BASSO. I due bassi riguardano il registro
+dei giri (nomi dei piani usati il 19/12, prima di Vivado; un rilievo attribuito a un altro revisore) e restano com'erano
+con il motivo in `gstack/giro11.md`. Giri fatti in tutto: 11; ultimo giro pulito.
