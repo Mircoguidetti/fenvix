@@ -1,4 +1,4 @@
-# A2: meno parole scambiate fra le FPGA per i contatori del 64 core (piano v4, 21/12/2026)
+# A2: meno parole scambiate fra le FPGA per i contatori del 64 core (piano v5, 21/12/2026)
 
 ## Cosa ha verificato / cosa NON ha verificato
 
@@ -7,8 +7,8 @@
     misure della fase 2 su quel FNX-IR valgono ancora e non si rifanno (`fase2/risultati/a2-contatori-k96.txt`);
   - com'è fatto l'albero dei contatori (`lab/rtl-fpga/fase3a/risultati/a2-albero-64core.txt`, da `a2/albero.py`).
 - **Verificato nel codice:** ogni registro scambiato occupa `ceil(larghezza / 16)` caselle da 16 bit: una casella
-  per ogni (registro, parola), contate in `fase2/compilatore/compila_fpga.py` (`unisci` e `info['coppie']`, r.
-  278-288). Il `_parole` di `dividi_fpga.py` usa la stessa regola, ma solo per i pesi di KaHyPar. Un registro da 1 bit
+  per ogni (registro, parola), fatte in `fase2/compilatore/compila_fpga.py` r. 236-241 e contate in
+  `info['coppie']`, r. 279-288. Il `_parole` di `dividi_fpga.py` usa la stessa regola, ma solo per i pesi di KaHyPar. Un registro da 1 bit
   costa quindi una casella intera.
 - **Provato dai due revisori del giro 1 (prototipi in `/tmp`, non salvati nel repo; si rifanno nei passi 2-4):** la
   trasformazione dà lo stesso circuito su 20 cicli e 3 semi, e il compilatore della fase 2 la accetta. Con la
@@ -108,14 +108,18 @@ Il piano v1 decideva con "il VCPL non sale più dell'1 %". Era sbagliato, per du
 - **Verdetto, una regola sola:**
   - si legge con lo spostamento della fase 2 (come la fase 2 a k 96) e con il t_x del modo PCIM diretto, che è quello
     scelto nella fase 3a;
-  - per ogni circuito (oggi, A2) e ogni k si sceglie, fra (a) e (b), la divisione che ha il punto più basso più alto
-    nel caso pesante del 64 core. Per oggi (a) con l'ordine di oggi e (b) con il seme 1 sono la stessa divisione, e
-    il suo rumore è quello di (a);
-  - A2 tiene se, a k 80 e a k 96, il campo del caso pesante del 64 core con A2 sta tutto sopra quello di oggi e nessun
-    caso leggero del 64 core è "peggio". Altrimenti si va al piano B;
+  - per ogni circuito (oggi, A2) e ogni k si sceglie **una** divisione fra (a) e (b): quella con il punto più basso
+    più alto nel caso pesante del 64 core; se sono pari, quella con il punto più alto più alto; se sono ancora pari,
+    (a). Per oggi (a) con l'ordine di oggi e (b) con il seme 1 sono la stessa divisione, e il suo rumore è quello di
+    (a);
+  - il verdetto guarda **solo** le divisioni scelte, con lo spostamento: per ogni k, 2 casi (pesante e leggero del
+    64 core) di A2 contro gli stessi 2 di oggi. A2 tiene se, a k 80 e a k 96, il caso pesante è "meglio" e il caso
+    leggero non è "peggio". Altrimenti si va al piano B. Tutti gli altri casi (l'altra divisione, senza spostamento,
+    375 MHz) si stampano ma non entrano nel verdetto;
   - lr10 si stampa, come intervallo (sotto), ma non entra nel verdetto, perché i suoi byte non sono misurati.
-  - Con 3 compilazioni contro 3, se A2 non cambiasse niente, "meglio" uscirebbe per caso 1 volta su 20 (revisore del
-    giro 3): un "meglio" di poco va scritto con questo limite.
+  - Con 3 compilazioni contro 3 e la scelta fra (a) e (b), se A2 non cambiasse niente, "meglio" uscirebbe per caso
+    circa 1 volta su 15 per k (6,7 %, revisore del giro 4; senza la scelta sarebbe 1 su 20): un "meglio" di poco va
+    scritto con questo limite.
 - **lr10 con A2 non è una misura:** il t_x di lr10 viene dai byte del 64 core per 3,32 (R5). Con A2 si dà quindi un
   intervallo: da "A2 non toglie niente in lr10" (byte di lr10 di oggi) a "A2 toglie la stessa parte del 64 core".
   Quanto vale davvero si sa solo con il FNX-IR di lr10, che oggi non c'è.
@@ -128,7 +132,7 @@ Il piano v1 decideva con "il VCPL non sale più dell'1 %". Era sbagliato, per du
 | 2 | `a2/impacchetta.py` (sez. 2), con i suoi controlli | 3 h | circa 150 righe; un prototipo dei revisori esiste, ma si riscrive nel repo, con nomi e ordine dei bit fissati |
 | 3 | `a2/uguali.py`: la prova che i due FNX-IR fanno la stessa cosa | 4 h | vedi sotto |
 | 4 | Misura | 4 h di lavoro, circa 5-7 h di macchina | vedi sotto |
-| 5 | Conto: `fase3a/conto/otto.py` e `otto.awk` leggono la matrice vera e il VCPL misurato (due opzioni nuove; senza, il conto di oggi resta com'è e il VCPL viene da `fase2/numeri/dati.txt`, che non si cambia) e rifanno t_x, margini, campi del rumore e lr10 | 4 h | i due modi devono dare gli stessi numeri; `prova_otto.sh` ha un caso a mano con un VCPL diverso da quelli di `dati.txt` e una matrice piccola in cui scrittore più carico, lettore più carico e lettore medio sono tutti diversi, così un errore che ignora le opzioni nuove fa fallire la prova |
+| 5 | Conto: `fase3a/conto/otto.py` e `otto.awk` leggono la matrice vera e il VCPL misurato (due opzioni nuove; senza, il conto di oggi resta com'è e il VCPL viene da `fase2/numeri/dati.txt`, che non si cambia) e rifanno t_x, margini, campi del rumore e lr10. Con la matrice vera, ogni coppia si conta a blocchi da 64 B (come i 5.120 B per coppia della fase 3a): scrittore più carico = la somma più alta di una riga, lettore più carico = la somma più alta di una colonna, lettore medio = la media delle colonne, tutto in blocchi | 4 h | i due modi devono dare gli stessi numeri; `prova_otto.sh` ha un caso a mano con un VCPL diverso da quelli di `dati.txt` e una matrice piccola in cui scrittore più carico, lettore più carico e lettore medio sono tutti diversi, così un errore che ignora le opzioni nuove fa fallire la prova |
 | 6 | `RISULTATI-A2.md` e revisioni (gstack `review` completo + revisore esterno, fino a "pulito") | 8 h | 2-3 giri, come per la fase 3a |
 
 **Passo 3, la prova di uguaglianza:**
@@ -139,13 +143,20 @@ Il piano v1 decideva con "il VCPL non sale più dell'1 %". Era sbagliato, per du
   cioè circa 9 min per gli 800 cicli dei due FNX-IR; il modo `generato` va a 5-14 cicli al secondo ma usa circa 8,8 GB,
   quindi due insieme superano i 15 GB della macchina. Si usa `tabella`, oppure `generato` con un processo alla volta
   che salva lo stato di ogni ciclo e poi si confronta.
-- **Controllo diretto:** per ogni contatore vecchio, l'`extract` che lo sostituisce legge lo stesso bit in cui il
-  `concat` del next lo mette.
+- **Controllo diretto, nodo per nodo:** la simulazione da sola non basta, perché in 20 cicli cambiano 0-1 contatori
+  su 2.240 e un `extract` sbagliato in una foglia dell'albero non si vede (revisore del giro 4, con un mutante). Per
+  questo `uguali.py` confronta anche i due FNX-IR nodo per nodo: ogni nodo vecchio ha nel nuovo un nodo con la stessa
+  operazione, la stessa larghezza e gli stessi argomenti, dove ogni lettura del contatore c è diventata `extract` del
+  registro e del bit di c; e per ogni c il `concat` del next del suo registro ha al bit di c il next vecchio di c.
+  Tutti gli `extract` e tutti i posti del `concat` sono controllati, non solo alcuni.
 - **Stati scelti apposta:** al seme s, in ogni registro nuovo, il contatore al posto s mod 16 vale 1 e gli altri 0:
   con 20 semi ogni posto è provato almeno una volta, così uno spostamento di un bit si vede sempre.
-- **Mutanti che devono far fallire la prova:** due bit scambiati nel `concat`; un `extract` sul bit sbagliato.
-- **Caso fatto a mano:** un FNX-IR piccolo con 17 contatori finti da 1 bit (il primo si chiama `count`) e uno da
-  4 bit, cioè un gruppo pieno, uno da 1 bit e uno lasciato com'è.
+- **Mutanti che devono far fallire la prova:** due bit scambiati nel `concat`; un `extract` sul bit sbagliato in una
+  foglia dell'albero (lo prende il controllo nodo per nodo).
+- **Caso fatto a mano:** un FNX-IR piccolo con 17 contatori finti da 1 bit e uno da 4 bit **in mezzo** (indici 0-3 da
+  1 bit con il primo che si chiama `count`, indice 4 da 4 bit, indici 5-18 da 1 bit). Si aspettano 2 registri nuovi
+  (uno da 16 bit e uno da 1 bit) e il contatore da 4 bit lasciato com'è. Sul 64 core vero si controlla che i registri
+  nuovi siano 128 + 12 = 140 (i prototipi dei revisori ne avevano 142, perché usavano il numero nel nome).
 - **Casi che devono fermare `impacchetta.py`:** un contatore `interno`, uno usato come uscita, uno come next diretto,
   uno come scrittura di memoria, un indice mancante, un indice doppio (`count` e `count_0` nello stesso bus). Caso
   che deve fermare `misura.py`: 16 contatori di un gruppo con due padroni diversi.
