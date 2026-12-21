@@ -1,0 +1,25 @@
+==19412== Cachegrind, a high-precision tracing profiler
+==19412== Copyright (C) 2002-2017, and GNU GPL'd, by Nicholas Nethercote et al.
+==19412== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==19412== Command: ./n8/obj-gus-uvm17/Vtb +FIRMWARE=firmware.hex +FNXM=n8/multi.fnxm +FERMA=10000
+==19412== 
+==19412== (see section Limitations in user manual)
+==19412== NOTE: further instances of this message will not be shown
+==19412== 
+==19412== I refs:        33,681,081,903
+==19412== I1  misses:        12,022,939
+==19412== LLi misses:         3,501,711
+==19412== I1  miss rate:           0.04%
+==19412== LLi miss rate:           0.01%
+==19412== 
+==19412== D refs:        11,997,380,035  (8,385,740,873 rd   + 3,611,639,162 wr)
+==19412== D1  misses:       884,341,760  (  590,676,170 rd   +   293,665,590 wr)
+==19412== LLd misses:        76,442,501  (   74,325,523 rd   +     2,116,978 wr)
+==19412== D1  miss rate:            7.4% (          7.0%     +           8.1%  )
+==19412== LLd miss rate:            0.6% (          0.9%     +           0.1%  )
+==19412== 
+==19412== LL refs:          896,364,699  (  602,699,109 rd   +   293,665,590 wr)
+==19412== LL misses:         79,944,212  (   77,827,234 rd   +     2,116,978 wr)
+==19412== LL miss rate:             0.2% (          0.2%     +           0.1%  )
+==19412== Command: ./n8/obj-gus-uvm17/Vtb +FIRMWARE=firmware.hex +FNXM=n8/multi.fnxm +FERMA=10000
+FERMA: chiuso a 10000 cicli

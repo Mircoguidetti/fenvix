@@ -2,11 +2,12 @@
 # Misura con N agenti da zero, in una cartella nuova: firmware della fase 1, chip con N copie nel motore, tutte le
 # varianti, prove rotte (devono essere prese), misure (RIPETIZIONI volte) e analisi in due modi.
 # Strumenti: lab/rtl-fpga/installa.sh già lanciato; UVM 2020.3.1 in UVM20 (come ../rifai.sh, commit 78c06547).
-# Spazio: circa 6-8 GB (file precompilati di Verilator); tempo: circa 40 min di costruzione più 20 min per ripetizione.
-# Uso: bash rifai_agenti.sh CARTELLA_NUOVA [RIPETIZIONI=3] ["N..."="1 2 4 8"]
+# Spazio: circa 6-8 GB (file precompilati di Verilator); tempo: circa 40 min di costruzione, 31-34 min per ogni
+# ripetizione completa e 3-4 min per ogni ripetizione in più delle varianti senza guscio (schema di RISULTATI.md: 3 e 10).
+# Uso: bash rifai_agenti.sh CARTELLA_NUOVA [RIPETIZIONI=3] ["N..."="1 2 4 8"] [RIPETIZIONI_SENZA_GUSCIO=10]
 set -euo pipefail
 QUI=$(cd "$(dirname "$0")" && pwd)
-LAV=$1; R=${2:-3}; NN=${3:-1 2 4 8}
+LAV=$1; R=${2:-3}; NN=${3:-1 2 4 8}; RR=${4:-10}
 [ -e "$LAV" ] && { echo "$LAV esiste già: serve una cartella nuova"; exit 2; }
 mkdir -p "$LAV/est"; LAV=$(cd "$LAV" && pwd)
 source "${FNX_STRUMENTI:-/home/claude/strumenti}/ambiente.sh"
@@ -36,5 +37,8 @@ echo "== prove rotte (devono essere prese tutte, solo sull'ultima copia; se no r
 bash "$QUI/prove_rotte_agenti.sh" "$LAV" "$NN"
 echo "== misure"
 bash "$QUI/misura_agenti.sh" "$LAV" "$R" "$NN" rtl-base rtl-uvm17 rtl-uvm20 gus-base gus-uvm17 gus-uvm20 > /dev/null
+if [ "$RR" -gt "$R" ]; then
+  PRIMA=$((R + 1)) bash "$QUI/misura_agenti.sh" "$LAV" "$RR" "$NN" rtl-base rtl-uvm17 rtl-uvm20 > /dev/null
+fi
 python3 -I "$QUI/analisi_agenti.py" "$LAV/misure_agenti.csv"
 awk -F, -f "$QUI/analisi_agenti.awk" "$LAV/misure_agenti.csv"

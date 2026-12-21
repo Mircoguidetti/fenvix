@@ -44,6 +44,14 @@ altri conti della relazione:
   uvm20 gus: agenti per la quota 20% (26.97 us) 2.0, per il 50% (107.87 us) 6.8 (dalla retta)
   uvm17: modo 2 meno modo 1 = N=1 3.84, N=2 6.33, N=4 8.17, N=8 29.96 us
   uvm20: modo 2 meno modo 1 = N=1 -0.09, N=2 11.50, N=4 17.06, N=8 87.32 us
+  uvm17 N=1: caso meno favorevole (modo 1 dal lato di Verilator, modo 2 dal nostro), RT 0/2/10 us: 2.32 / 2.23 / 1.94
+  uvm17 N=2: caso meno favorevole (modo 1 dal lato di Verilator, modo 2 dal nostro), RT 0/2/10 us: 2.15 / 2.07 / 1.83
+  uvm17 N=4: caso meno favorevole (modo 1 dal lato di Verilator, modo 2 dal nostro), RT 0/2/10 us: 1.91 / 1.86 / 1.67
+  uvm17 N=8: caso meno favorevole (modo 1 dal lato di Verilator, modo 2 dal nostro), RT 0/2/10 us: 1.38 / 1.36 / 1.27
+  uvm20 N=1: caso meno favorevole (modo 1 dal lato di Verilator, modo 2 dal nostro), RT 0/2/10 us: 2.40 / 2.31 / 2.01
+  uvm20 N=2: caso meno favorevole (modo 1 dal lato di Verilator, modo 2 dal nostro), RT 0/2/10 us: 1.90 / 1.85 / 1.66
+  uvm20 N=4: caso meno favorevole (modo 1 dal lato di Verilator, modo 2 dal nostro), RT 0/2/10 us: 1.67 / 1.63 / 1.49
+  uvm20 N=8: caso meno favorevole (modo 1 dal lato di Verilator, modo 2 dal nostro), RT 0/2/10 us: 0.91 / 0.90 / 0.86
   quota 50% (B = T_VER): velocità RT 0 1.50, RT 10 1.40
   N=1: chip in Verilator con il banco semplice 0.896 us, dietro il guscio 53.244 us (59.5 volte)
   N=2: chip in Verilator con il banco semplice 1.303 us, dietro il guscio 103.504 us (79.4 volte)
