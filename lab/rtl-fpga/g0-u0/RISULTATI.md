@@ -245,6 +245,7 @@ ALTO), aggiunto nel giro 2 insieme alla prova `sottile`.
 | 5 | commit `3da2abec` (correzioni del giro 4) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 3 BASSO (`gstack/09-review-giro5.md`) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`gstack/10-revisore-esterno-giro5.md`) |
 | 6 | commit `a1216b89` (correzioni del giro 5) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`gstack/11-review-giro6.md`) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`gstack/12-revisore-esterno-giro6.md`) |
 | 7 | commit `c94316a7` (correzioni del giro 6) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`gstack/13-review-giro7.md`) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`gstack/14-revisore-esterno-giro7.md`) |
+| 8 | commit `3e46d049` (correzioni del giro 7) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 0 BASSO (`gstack/15-review-giro8.md`) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 0 BASSO (`gstack/16-revisore-esterno-giro8.md`) |
 
 Correzioni del giro 1 (tutte fatte in questo commit):
 - ALTO (gstack 1) e MEDIO (esterno M1): l'impronta non era controllata da nessun programma e le prove rotte non
