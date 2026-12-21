@@ -197,7 +197,7 @@ package pico_pkg;
     bit [31:0] atteso_fine = 32'd3331305460;
     int unsigned atteso_cicli = 621533;
     // impronta del chip in Verilator (rtl-base, rtl-uvm17, rtl-uvm20, 21/12/2026): un guscio che sbaglia anche un
-    // solo bit letto dal banco in un solo ciclo la cambia (revisione gstack giro 1, rilievo 1)
+    // solo bit usato dal banco per rispondere (non mem_instr), in un solo ciclo, la cambia (revisione gstack giro 1, rilievo 1)
     longint unsigned atteso_impronta = 64'h68aff4b0567ced7e;
     function new(string name, uvm_component parent);
       super.new(name, parent);
