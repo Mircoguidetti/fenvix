@@ -20,8 +20,8 @@ FNX|ERRORE|M1: contatori di errore della shell saliti
 FNX|FINE_MISURA|errori=1
 FNX|riprova|tentativo 1 fallito|3min
 FNX|INIZIO_MISURA|piattaforma=prova|base=0x0|campioni=10
-FNX|M1|beat=1|n=10|min=250|p50=250|p99=250|max=250|cicli
-FNX|M2|beat=1|n=10|min=503|p50=503|p99=503|max=503|cicli
+FNX|M1|beat=1|n=10|min=250|p50=250|p99=260|max=260|cicli
+FNX|M2|beat=1|n=10|min=503|p50=503|p99=553|max=553|cicli
 FNX|M3|in_volo=32|indirizzo=cresce|raffiche=512|byte=4096|cicli=1|GB/s=10.00|ns_host=1|contatore_shell=512
 FNX|M3|in_volo=32|indirizzo=fisso|raffiche=512|byte=4096|cicli=1|GB/s=20.00|ns_host=1|contatore_shell=512
 FNX|M4|in_volo=1|indirizzo=fisso|raffiche=512|byte=4096|cicli=1|GB/s=10.00|ns_host=1|contatore_shell=512
@@ -41,18 +41,25 @@ F=$(bash $QUI/../banco/costruisci.sh /tmp/fnx-3a-otto) || { echo "costruzione fa
 FNX_GIRI_BARRIERA=2000 $F --campioni 20 > $T/finta.txt
 # t_x e margini (awk legge VCPL e obiettivo da capo dal file della fase 2), sulla finta e sulla corsa vera del 21/12
 for R in $T/finta.txt $QUI/../risultati/corsa-21-12.txt; do
-  diff <(python3 $QUI/otto.py $R $TAR | grep -E '^(PCIM|con l|  64core)' | sed 's/ (STIMATO.*//; s/ \[.*//') \
+  diff <(python3 $QUI/otto.py $R $TAR | grep -E '^(PCIM|con l|  64core|lr10)' | sed 's/ (STIMATO.*//; s/ \[.*//') \
        <(awk -v dati=$DATI -f $QUI/otto.awk $TAR $R) > $T/diff.txt || { echo "DIVERSI python e awk ($R):"; cat $T/diff.txt; ok=0; }
-  [ $(grep -c '^  64core' <(awk -v dati=$DATI -f $QUI/otto.awk $TAR $R)) = 10 ] || { echo "MANCA: 10 righe di margini ($R)"; ok=0; }
+  [ $(grep -c '^  64core' <(awk -v dati=$DATI -f $QUI/otto.awk $TAR $R)) = 14 ] || { echo "MANCA: 14 righe di margini ($R)"; ok=0; }
 done
-[ $(wc -l < <(awk -f $QUI/otto.awk $TAR $T/finta.txt)) = 6 ] || { echo "MANCA: sei righe (PCIM, PCIM con i p99, BAR4, XDMA e i due con la barriera attiva) sulla finta"; ok=0; }
-# p99 a mano (caso tondo, p99 = p50): stesso caso pesante, 17,78 µs
-grep -qF "PCIM diretto con i p99 di M1 e M2: caso pesante 17.78 µs" <<<"$P" || { echo "ERRATO: p99 a mano (python)"; ok=0; }
-grep -qF "PCIM diretto con i p99 di M1 e M2: caso pesante 17.78 µs" <<<"$A" || { echo "ERRATO: p99 a mano (awk)"; ok=0; }
+[ $(wc -l < <(awk -f $QUI/otto.awk $TAR $T/finta.txt)) = 8 ] || { echo "MANCA: otto righe (PCIM, PCIM con i p99, BAR4 e XDMA con M8 e con la barriera attiva da 1 e 2 µs) sulla finta"; ok=0; }
+# barriera attiva a mano (caso tondo, BAR4 a 4 B/ns): 500 + 4000 + 8716,25 / 4 + 2000 = 8679,06 ns; alto 500 + 4000 + 8960 + 2000 + 404 = 15864
+grep -qF "con l'host (BAR4, 4.00 GB/s, barriera attiva 2 µs): t_x(8) fra 8.68 e 15.86 µs" <<<"$P" || { echo "ERRATO: barriera attiva a mano (python)"; ok=0; }
+grep -qF "con l'host (BAR4, 4.00 GB/s, barriera attiva 2 µs): t_x(8) fra 8.68 e 15.86 µs" <<<"$A" || { echo "ERRATO: barriera attiva a mano (awk)"; ok=0; }
+# p99 a mano (p99 di M1 260, di M2 553): L_r 1040, L_w 4 x (553 - 260 - 3) = 1160; 1,5 x (1160 + 4000 + 2080 + 1040 + 3584) + 404 = 18200 ns
+grep -qF "PCIM diretto con i p99 di M1 e M2: caso pesante 18.20 µs" <<<"$P" || { echo "ERRATO: p99 a mano (python)"; ok=0; }
+grep -qF "PCIM diretto con i p99 di M1 e M2: caso pesante 18.20 µs" <<<"$A" || { echo "ERRATO: p99 a mano (awk)"; ok=0; }
 # margine a mano (caso tondo): k 96 a 250 MHz, ciclo 1e6 / 27810 = 35,958 µs: 250 x (35,958 - 17,78) / 5135 = 0,885
 # e 250 x (35,958 - 7,8716) / 5135 = 1,367
 grep -qF "  64core-F8-k96 (VCPL 5135), PCIM diretto: 250 MHz 0.89-1.37" <<<"$(awk -v dati=$DATI -f $QUI/otto.awk $TAR $T/mano.txt)" || { echo "ERRATO: margine a mano (awk)"; ok=0; }
 grep -qF "  64core-F8-k96 (VCPL 5135), PCIM diretto: 250 MHz 0.89-1.37" <<<"$P" || { echo "ERRATO: margine a mano (python)"; ok=0; }
+# lr10 a mano (R5): f = 5.120.000 / 1.541.605 = 3,3212; leggero 3000 + f x (4000 + 871,6) = 19180 ns; pesante
+# 1,5 x 4000 + 404 + f x 1,5 x (4000 + 3584) = 44186 ns
+grep -qF "lr10, byte del 64 core x 3.32 (R5, STIMATO): PCIM diretto t_x(8) fra 19.18 e 44.19 µs" <<<"$P" || { echo "ERRATO: lr10 a mano (python)"; ok=0; }
+grep -qF "lr10, byte del 64 core x 3.32 (R5, STIMATO): PCIM diretto t_x(8) fra 19.18 e 44.19 µs" <<<"$(awk -v dati=$DATI -f $QUI/otto.awk $TAR $T/mano.txt)" || { echo "ERRATO: lr10 a mano (awk)"; ok=0; }
 grep -qF "Chiamate di misura buttate perché con errori: 1 (errori=1)" <<<"$P" || { echo "MANCA: chiamata con errori buttata"; ok=0; }
 # (2b) una chiamata buona e poi una con errori: vale la buona, nei due modi
 awk '/INIZIO_MISURA/{n++} n==2' $T/mano.txt > $T/buona.txt; awk '/INIZIO_MISURA/{n++} n==1' $T/mano.txt > $T/cattiva.txt

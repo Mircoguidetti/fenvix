@@ -6,6 +6,7 @@ Ingressi: le righe FNX della corsa (raccogli.sh) e la taratura del generatore (r
 modo è otto.awk (stessi ingressi, conto scritto da capo). Uso: python3 conto/otto.py righe.txt [taratura.txt]
 Esce con 2 se manca una misura che serve. La soglia di velocità usa numeri/soglia.py della fase 2 da fuori (import),
 senza toccarlo."""
+import math
 import os
 import re
 import sys
@@ -24,9 +25,10 @@ K = (1.0, 1.5)                                    # STIMATO: rallentamento con 8
 # conta da 0 (tutto sul socket di chi legge) a 2 passaggi (dato e bandierina dall'altro socket).
 DELTA_S_NS = (0.0, 2 * 202.0)
 # STIMATO, non misurato sulla F2: una barriera ad attesa attiva fra 8 thread al posto di pthread_barrier (M8, i thread
-# dormono). Revisione dei risultati 08/08b: sulla macchina di sviluppo 0,66-1,13 µs con 4 thread contro 25-32 µs di
-# pthread_barrier. Serve solo a mostrare quanto il modo con l'host dipende da come è scritta la barriera.
-M8_ATTIVA_NS = 1000.0
+# dormono). Sulla macchina di sviluppo (Intel, 4 core) banco/barriera.c con 4 thread dà da 0,57 a 1,28 µs nelle corse
+# note (risultati/barriera-sviluppo-21-12.txt e revisioni 08/09), pthread_barrier 25-32 µs. Si contano 1 µs (caso
+# centrale) e 2 µs (caso alto, 8 thread invece di 4). Serve a mostrare quanto il modo con l'host dipende dalla barriera.
+M8_ATTIVA_NS = (1000.0, 2000.0)
 
 
 SCARTATE = []
@@ -162,7 +164,7 @@ def main():
             vie.append(('XDMA', d[0], d[1]))
         if not vie:
             print('con l\'host: manca M6 4K e M7, non calcolato')
-        for barr, nota in ((m8, ''), (M8_ATTIVA_NS, ', barriera attiva 1 µs')):
+        for barr, nota in [(m8, '')] + [(x, f', barriera attiva {x / 1000:.0f} µs') for x in M8_ATTIVA_NS]:
             for nome, b, lat in vie:
                 lo_h = su + lat + R_MIN / b + barr + DELTA_S_NS[0]
                 hi_h = su + lat + R_MAX / b + barr + DELTA_S_NS[1]
@@ -185,6 +187,35 @@ def main():
                 a, b = (f * (periodo - t / 1000) / c['vcpl'] for t in (lo_, hi_))
                 casi.append(f'{f} MHz {b:.2f}-{a:.2f}')
             print(f'  {c["nome"]} (VCPL {c["vcpl"]}), {nome}: ' + ', '.join(casi))
+    # lr10 (rischio R5 del piano, sez. 7): il budget, l'obiettivo e i VCPL qui sopra sono di lr10 (VCPL del 64 core al
+    # carico per core di lr10), ma i byte scambiati sono del 64 core. lr10 non ha FNX-IR: i suoi byte si stimano dal
+    # 64 core in proporzione alla grandezza, cioè alle istruzioni x86 per ciclo (lr10_x86 RIPORTATO da Parendi, x86 del
+    # 64 core MISURATO, dati.txt della fase 2). t_x è lineare nel fattore f dei byte: t = a + f x b.
+    c64 = next(c for c in chip if c['nome'] == '64core-F8-k96')
+    f = voci['lr10_x86'] / c64['x86']
+    a_lo, b_lo = l_w + 2 * l_r, W_MAX / b_w + R_MIN / b_r
+    a_hi, b_hi = K[1] * (l_w + 3 * l_r) + DELTA_S_NS[1], K[1] * (W_MAX / b_w + R_MAX / b_r)
+    lo_l, hi_l = a_lo + f * b_lo, a_hi + f * b_hi
+    print(f'lr10, byte del 64 core x {f:.2f} (R5, STIMATO): PCIM diretto t_x(8) fra {lo_l / 1000:.2f} e '
+          f'{hi_l / 1000:.2f} µs')
+    # Seconda stima, meno prudente: nella fase 2 (docs/rtl-fpga/fase2/FRA-FPGA.md, F = 8, MISURATO) le parole
+    # scambiate crescono meno delle operazioni: Rocket grande 32.565 operazioni e 3.291 parole, 64 core 1.470.854 e
+    # 34.865 (REGISTRI.md). Esponente p = ln(parole) / ln(operazioni) fra i due; fattore di lr10 f ** p (STIMATO).
+    p_rent = math.log(34865 / 3291) / math.log(1470854 / 32565)
+    f2 = f ** p_rent
+    print(f'lr10, byte del 64 core x {f2:.2f} (crescita della fase 2, esponente {p_rent:.2f}, STIMATO): PCIM diretto '
+          f't_x(8) fra {(a_lo + f2 * b_lo) / 1000:.2f} e {(a_hi + f2 * b_hi) / 1000:.2f} µs')
+    for c in chip:
+        if c['nome'] not in ('64core-F8-k80', '64core-F8-k96'):
+            continue
+        casi, fmax = [], []
+        for fr in (250, 375):
+            a, b = (fr * (periodo - t / 1000) / c['vcpl'] for t in (lo_l, hi_l))
+            casi.append(f'{fr} MHz {b:.2f}-{a:.2f}')
+            tmax = (periodo - c['vcpl'] / fr) * 1000            # ns: t_x più alto che dà margine 1
+            fmax.append(f'{fr} MHz {(tmax - a_lo) / b_lo:.2f} e {(tmax - a_hi) / b_hi:.2f}')
+        print(f'lr10 {c["nome"]} (VCPL {c["vcpl"]}), PCIM diretto: ' + ', '.join(casi))
+        print(f'lr10 {c["nome"]}, fattore massimo dei byte per margine 1 (caso leggero e pesante): ' + ', '.join(fmax))
 
 
 if __name__ == '__main__':

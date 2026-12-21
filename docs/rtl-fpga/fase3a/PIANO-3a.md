@@ -399,5 +399,5 @@ opinione della skill (Codex) non è installata: la seconda opinione è il reviso
 
 Fatta da Mirco alle 15:10 UTC, dopo il suo sì. Numeri e conto a 8 FPGA: `lab/rtl-fpga/fase3a/RISULTATI.md`; righe
 grezze: `lab/rtl-fpga/fase3a/risultati/corsa-21-12.txt`. Dopo la revisione dei risultati (`gstack/08*`) il conto stampa anche il modo con l'host con una
-barriera ad attesa attiva (1 µs, STIMATO; `banco/barriera.c` misura la barriera sulla macchina di sviluppo) e il caso
-pesante con i p99.
+barriera ad attesa attiva (1 e 2 µs, STIMATO; `banco/barriera.c` misura la barriera sulla macchina di sviluppo), il
+caso pesante con i p99 e, dopo il giro 2, il t_x di lr10 con i byte stimati (R5, righe `lr10`).

@@ -38,8 +38,8 @@ END {
   nm = 1; nome[1] = "PCIM diretto"; tlo[1] = basso; thi[1] = alto
   if (m5 != "" && m8 != "") {
     su = m5 + W / bw
-    for (giro = 1; giro <= 2; giro++) {
-      barr = (giro == 1) ? m8 : 1000; nota = (giro == 1) ? "" : ", barriera attiva 1 µs"   # 1 µs: STIMATO, non misurata
+    for (giro = 1; giro <= 3; giro++) {   # barriera attiva 1 e 2 µs: STIMATO, non misurata sulla F2 (come otto.py)
+      barr = (giro == 1) ? m8 : 1000 * (giro - 1); nota = (giro == 1) ? "" : sprintf(", barriera attiva %d µs", giro - 1)
       if (t4k != "") { b = 4096 / t4k; lo = su + RLO / b + barr; hi = su + RHI / b + barr + 404
         printf "con l'host (BAR4, %.2f GB/s%s): t_x(8) fra %.2f e %.2f µs\n", b, nota, lo / 1000, hi / 1000
         nm++; nome[nm] = "con l'host BAR4" nota; tlo[nm] = lo; thi[nm] = hi }
@@ -54,15 +54,31 @@ END {
     while ((getline r < dati) > 0) {
       nc = split(r, d, /[ \t]+/)
       if (d[1] == "obiettivo_hz") per = 1e6 / d[2]
-      if (d[1] == "chip" && (d[2] == "64core-F8-k80" || d[2] == "64core-F8-k96")) { nch++; cn[nch] = d[2]; cv[nch] = d[4] }
+      if (d[1] == "lr10_x86") lx = d[2]
+      if (d[1] == "chip" && (d[2] == "64core-F8-k80" || d[2] == "64core-F8-k96")) { nch++; cn[nch] = d[2]; cv[nch] = d[4]; cx = d[5] }
     }
     close(dati)
-    if (per == "" || nch != 2) { print "MANCA: obiettivo o VCPL in " dati; exit 2 }
+    if (per == "" || nch != 2 || lx == "") { print "MANCA: obiettivo, lr10_x86 o VCPL in " dati; exit 2 }
     for (q = 1; q <= nch; q++) for (j = 1; j <= nm; j++) {
       riga = sprintf("  %s (VCPL %s), %s:", cn[q], cv[q], nome[j])
       for (f = 250; f <= 375; f += 125)
         riga = riga sprintf("%s %d MHz %.2f-%.2f", (f == 250 ? "" : ","), f, f * (per - thi[j] / 1000) / cv[q], f * (per - tlo[j] / 1000) / cv[q])
       print riga
+    }
+    # lr10 (R5): byte del 64 core in proporzione alle istruzioni x86 per ciclo; t_x = a + f x b, come otto.py
+    f = lx / cx; al = lw + 2 * lr; bl = W / bw + RLO / br; ah = 1.5 * (lw + 3 * lr) + 404; bh = 1.5 * (W / bw + RHI / br)
+    tl = al + f * bl; th = ah + f * bh
+    printf "lr10, byte del 64 core x %.2f (R5, STIMATO): PCIM diretto t_x(8) fra %.2f e %.2f µs\n", f, tl / 1000, th / 1000
+    pr = log(34865 / 3291) / log(1470854 / 32565); f2 = exp(pr * log(f))   # crescita della fase 2 (FRA-FPGA.md), come otto.py
+    printf "lr10, byte del 64 core x %.2f (crescita della fase 2, esponente %.2f, STIMATO): PCIM diretto t_x(8) fra %.2f e %.2f µs\n", f2, pr, (al + f2 * bl) / 1000, (ah + f2 * bh) / 1000
+    for (q = 1; q <= nch; q++) {
+      riga = sprintf("lr10 %s (VCPL %s), PCIM diretto:", cn[q], cv[q]); rf = sprintf("lr10 %s, fattore massimo dei byte per margine 1 (caso leggero e pesante):", cn[q])
+      for (fq = 250; fq <= 375; fq += 125) {
+        riga = riga sprintf("%s %d MHz %.2f-%.2f", (fq == 250 ? "" : ","), fq, fq * (per - th / 1000) / cv[q], fq * (per - tl / 1000) / cv[q])
+        tm = (per - cv[q] / fq) * 1000
+        rf = rf sprintf("%s %d MHz %.2f e %.2f", (fq == 250 ? "" : ","), fq, (tm - al) / bl, (tm - ah) / bh)
+      }
+      print riga; print rf
     }
   }
 }
