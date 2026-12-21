@@ -1,0 +1,554 @@
+{
+ "M1": {
+  "10": {
+   "cammino_critico": 1175,
+   "istruzioni": 24058,
+   "nodi_core_max": 2725,
+   "nop": 35,
+   "parole_max": 2464,
+   "secondi": 2.7,
+   "sta": true,
+   "vcpl": 2551
+  },
+  "11": {
+   "cammino_critico": 1185,
+   "istruzioni": 25951,
+   "nodi_core_max": 2694,
+   "nop": 47,
+   "parole_max": 2478,
+   "secondi": 4.1,
+   "sta": true,
+   "vcpl": 2491
+  },
+  "12": {
+   "cammino_critico": 1241,
+   "istruzioni": 25280,
+   "nodi_core_max": 2364,
+   "nop": 25,
+   "parole_max": 2283,
+   "secondi": 3.3,
+   "sta": true,
+   "vcpl": 2296
+  },
+  "13": {
+   "cammino_critico": 1229,
+   "istruzioni": 25341,
+   "nodi_core_max": 2143,
+   "nop": 74,
+   "parole_max": 2059,
+   "secondi": 3.8,
+   "sta": true,
+   "vcpl": 2072
+  },
+  "14": {
+   "cammino_critico": 1153,
+   "istruzioni": 25889,
+   "nodi_core_max": 2038,
+   "nop": 112,
+   "parole_max": 1996,
+   "secondi": 3.9,
+   "sta": true,
+   "vcpl": 2009
+  },
+  "15": {
+   "cammino_critico": 1326,
+   "istruzioni": 25906,
+   "nodi_core_max": 2027,
+   "nop": 124,
+   "parole_max": 1832,
+   "secondi": 4.0,
+   "sta": true,
+   "vcpl": 1845
+  },
+  "16": {
+   "cammino_critico": 1188,
+   "istruzioni": 25335,
+   "nodi_core_max": 1784,
+   "nop": 160,
+   "parole_max": 1776,
+   "secondi": 3.4,
+   "sta": true,
+   "vcpl": 1796
+  },
+  "17": {
+   "cammino_critico": 1157,
+   "istruzioni": 25345,
+   "nodi_core_max": 1632,
+   "nop": 270,
+   "parole_max": 1677,
+   "secondi": 3.5,
+   "sta": true,
+   "vcpl": 1806
+  },
+  "18": {
+   "cammino_critico": 1226,
+   "istruzioni": 25443,
+   "nodi_core_max": 1544,
+   "nop": 276,
+   "parole_max": 1598,
+   "secondi": 4.0,
+   "sta": true,
+   "vcpl": 1738
+  },
+  "19": {
+   "cammino_critico": 1222,
+   "istruzioni": 25686,
+   "nodi_core_max": 1479,
+   "nop": 553,
+   "parole_max": 1531,
+   "secondi": 3.8,
+   "sta": true,
+   "vcpl": 2033
+  },
+  "20": {
+   "cammino_critico": 1175,
+   "istruzioni": 25691,
+   "nodi_core_max": 1445,
+   "nop": 383,
+   "parole_max": 1445,
+   "secondi": 4.8,
+   "sta": true,
+   "vcpl": 1665
+  },
+  "21": {
+   "cammino_critico": 1199,
+   "istruzioni": 25625,
+   "nodi_core_max": 1379,
+   "nop": 416,
+   "parole_max": 1379,
+   "secondi": 4.3,
+   "sta": true,
+   "vcpl": 1619
+  },
+  "22": {
+   "cammino_critico": 1234,
+   "istruzioni": 25622,
+   "nodi_core_max": 1328,
+   "nop": 385,
+   "parole_max": 1337,
+   "secondi": 4.9,
+   "sta": true,
+   "vcpl": 1569
+  },
+  "23": {
+   "cammino_critico": 1575,
+   "istruzioni": 25805,
+   "nodi_core_max": 1273,
+   "nop": 529,
+   "parole_max": 1279,
+   "secondi": 5.6,
+   "sta": true,
+   "vcpl": 1631
+  },
+  "24": {
+   "cammino_critico": 1253,
+   "istruzioni": 25784,
+   "nodi_core_max": 1330,
+   "nop": 575,
+   "parole_max": 1330,
+   "secondi": 4.9,
+   "sta": true,
+   "vcpl": 1581
+  },
+  "25": {
+   "cammino_critico": 1209,
+   "istruzioni": 24767,
+   "nodi_core_max": 1170,
+   "nop": 408,
+   "parole_max": 1136,
+   "secondi": 3.6,
+   "sta": true,
+   "vcpl": 1651
+  },
+  "26": {
+   "cammino_critico": 1191,
+   "istruzioni": 25995,
+   "nodi_core_max": 1225,
+   "nop": 646,
+   "parole_max": 1226,
+   "secondi": 5.7,
+   "sta": true,
+   "vcpl": 1491
+  },
+  "27": {
+   "cammino_critico": 1225,
+   "istruzioni": 24826,
+   "nodi_core_max": 1182,
+   "nop": 459,
+   "parole_max": 1005,
+   "secondi": 3.8,
+   "sta": true,
+   "vcpl": 1648
+  },
+  "28": {
+   "cammino_critico": 1253,
+   "istruzioni": 24836,
+   "nodi_core_max": 1056,
+   "nop": 425,
+   "parole_max": 983,
+   "secondi": 3.9,
+   "sta": true,
+   "vcpl": 1640
+  },
+  "29": {
+   "cammino_critico": 1229,
+   "istruzioni": 25741,
+   "nodi_core_max": 1163,
+   "nop": 806,
+   "parole_max": 1138,
+   "secondi": 4.2,
+   "sta": true,
+   "vcpl": 1549
+  },
+  "30": {
+   "cammino_critico": 1175,
+   "istruzioni": 25799,
+   "nodi_core_max": 1071,
+   "nop": 844,
+   "parole_max": 1126,
+   "secondi": 4.4,
+   "sta": true,
+   "vcpl": 1567
+  },
+  "31": {
+   "cammino_critico": 1281,
+   "istruzioni": 26254,
+   "nodi_core_max": 1144,
+   "nop": 959,
+   "parole_max": 1186,
+   "secondi": 5.8,
+   "sta": true,
+   "vcpl": 1504
+  },
+  "32": {
+   "cammino_critico": 1312,
+   "istruzioni": 26231,
+   "nodi_core_max": 1187,
+   "nop": 1021,
+   "parole_max": 1210,
+   "secondi": 5.2,
+   "sta": true,
+   "vcpl": 1525
+  },
+  "6": {
+   "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 0): 4155, (0, 4): 4099}",
+   "sta": false
+  },
+  "7": {
+   "cammino_critico": 1240,
+   "istruzioni": 24126,
+   "nodi_core_max": 3837,
+   "nop": 73,
+   "parole_max": 3573,
+   "secondi": 2.5,
+   "sta": true,
+   "vcpl": 3698
+  },
+  "8": {
+   "cammino_critico": 1226,
+   "istruzioni": 23977,
+   "nodi_core_max": 3302,
+   "nop": 5,
+   "parole_max": 3097,
+   "secondi": 2.6,
+   "sta": true,
+   "vcpl": 3110
+  },
+  "9": {
+   "cammino_critico": 1207,
+   "istruzioni": 24087,
+   "nodi_core_max": 3071,
+   "nop": 21,
+   "parole_max": 2771,
+   "secondi": 2.7,
+   "sta": true,
+   "vcpl": 2784
+  }
+ },
+ "M2": {
+  "12": {
+   "errore": "ErroreCompila: programmi oltre 4096 parole: {(0, 3): 4111, (0, 0): 4109, (0, 10): 4098}",
+   "sta": false
+  },
+  "13": {
+   "cammino_critico": 1152,
+   "istruzioni": 48175,
+   "nodi_core_max": 4022,
+   "nop": 44,
+   "parole_max": 3923,
+   "secondi": 5.8,
+   "sta": true,
+   "vcpl": 3936
+  },
+  "14": {
+   "cammino_critico": 1657,
+   "istruzioni": 48126,
+   "nodi_core_max": 3917,
+   "nop": 24,
+   "parole_max": 3642,
+   "secondi": 6.0,
+   "sta": true,
+   "vcpl": 3655
+  },
+  "15": {
+   "cammino_critico": 1568,
+   "istruzioni": 48208,
+   "nodi_core_max": 3469,
+   "nop": 29,
+   "parole_max": 3397,
+   "secondi": 5.9,
+   "sta": true,
+   "vcpl": 3410
+  },
+  "16": {
+   "cammino_critico": 1174,
+   "istruzioni": 48039,
+   "nodi_core_max": 3156,
+   "nop": 19,
+   "parole_max": 3129,
+   "secondi": 6.1,
+   "sta": true,
+   "vcpl": 3142
+  },
+  "17": {
+   "cammino_critico": 1451,
+   "istruzioni": 48162,
+   "nodi_core_max": 3103,
+   "nop": 25,
+   "parole_max": 2949,
+   "secondi": 6.7,
+   "sta": true,
+   "vcpl": 3123
+  },
+  "18": {
+   "cammino_critico": 1247,
+   "istruzioni": 48171,
+   "nodi_core_max": 2937,
+   "nop": 19,
+   "parole_max": 2848,
+   "secondi": 7.3,
+   "sta": true,
+   "vcpl": 2861
+  },
+  "19": {
+   "cammino_critico": 1229,
+   "istruzioni": 48057,
+   "nodi_core_max": 2797,
+   "nop": 8,
+   "parole_max": 2642,
+   "secondi": 6.9,
+   "sta": true,
+   "vcpl": 2655
+  },
+  "20": {
+   "cammino_critico": 1186,
+   "istruzioni": 49809,
+   "nodi_core_max": 2833,
+   "nop": 102,
+   "parole_max": 2651,
+   "secondi": 9.6,
+   "sta": true,
+   "vcpl": 2664
+  },
+  "21": {
+   "cammino_critico": 1322,
+   "istruzioni": 48436,
+   "nodi_core_max": 2589,
+   "nop": 123,
+   "parole_max": 2443,
+   "secondi": 7.8,
+   "sta": true,
+   "vcpl": 2522
+  },
+  "22": {
+   "cammino_critico": 1253,
+   "istruzioni": 49597,
+   "nodi_core_max": 2397,
+   "nop": 197,
+   "parole_max": 2450,
+   "secondi": 7.8,
+   "sta": true,
+   "vcpl": 2593
+  },
+  "23": {
+   "cammino_critico": 1324,
+   "istruzioni": 48219,
+   "nodi_core_max": 2332,
+   "nop": 104,
+   "parole_max": 2179,
+   "secondi": 9.2,
+   "sta": true,
+   "vcpl": 2384
+  },
+  "24": {
+   "cammino_critico": 1704,
+   "istruzioni": 49443,
+   "nodi_core_max": 2291,
+   "nop": 101,
+   "parole_max": 2180,
+   "secondi": 8.8,
+   "sta": true,
+   "vcpl": 2241
+  },
+  "25": {
+   "cammino_critico": 1217,
+   "istruzioni": 48282,
+   "nodi_core_max": 2222,
+   "nop": 132,
+   "parole_max": 2015,
+   "secondi": 7.1,
+   "sta": true,
+   "vcpl": 2389
+  },
+  "26": {
+   "cammino_critico": 1208,
+   "istruzioni": 50725,
+   "nodi_core_max": 2201,
+   "nop": 174,
+   "parole_max": 2124,
+   "secondi": 10.8,
+   "sta": true,
+   "vcpl": 2137
+  },
+  "27": {
+   "cammino_critico": 1320,
+   "istruzioni": 50716,
+   "nodi_core_max": 2146,
+   "nop": 214,
+   "parole_max": 2082,
+   "secondi": 10.1,
+   "sta": true,
+   "vcpl": 2095
+  },
+  "28": {
+   "cammino_critico": 1203,
+   "istruzioni": 50569,
+   "nodi_core_max": 2068,
+   "nop": 351,
+   "parole_max": 2008,
+   "secondi": 8.9,
+   "sta": true,
+   "vcpl": 2097
+  },
+  "29": {
+   "cammino_critico": 1336,
+   "istruzioni": 50414,
+   "nodi_core_max": 1993,
+   "nop": 80,
+   "parole_max": 1992,
+   "secondi": 9.0,
+   "sta": true,
+   "vcpl": 2060
+  },
+  "30": {
+   "cammino_critico": 1244,
+   "istruzioni": 51209,
+   "nodi_core_max": 1900,
+   "nop": 375,
+   "parole_max": 1872,
+   "secondi": 10.3,
+   "sta": true,
+   "vcpl": 2006
+  },
+  "31": {
+   "cammino_critico": 1207,
+   "istruzioni": 50447,
+   "nodi_core_max": 1808,
+   "nop": 164,
+   "parole_max": 1828,
+   "secondi": 9.3,
+   "sta": true,
+   "vcpl": 1841
+  },
+  "32": {
+   "cammino_critico": 1206,
+   "istruzioni": 50567,
+   "nodi_core_max": 1797,
+   "nop": 277,
+   "parole_max": 1799,
+   "secondi": 10.0,
+   "sta": true,
+   "vcpl": 1885
+  },
+  "33": {
+   "cammino_critico": 1190,
+   "istruzioni": 48627,
+   "nodi_core_max": 1712,
+   "nop": 305,
+   "parole_max": 1591,
+   "secondi": 7.5,
+   "sta": true,
+   "vcpl": 2328
+  },
+  "34": {
+   "cammino_critico": 1203,
+   "istruzioni": 51162,
+   "nodi_core_max": 1668,
+   "nop": 507,
+   "parole_max": 1647,
+   "secondi": 12.6,
+   "sta": true,
+   "vcpl": 1796
+  },
+  "35": {
+   "cammino_critico": 1211,
+   "istruzioni": 50875,
+   "nodi_core_max": 1643,
+   "nop": 628,
+   "parole_max": 1679,
+   "secondi": 12.1,
+   "sta": true,
+   "vcpl": 1842
+  },
+  "36": {
+   "cammino_critico": 1458,
+   "istruzioni": 50940,
+   "nodi_core_max": 1591,
+   "nop": 636,
+   "parole_max": 1619,
+   "secondi": 13.7,
+   "sta": true,
+   "vcpl": 1779
+  },
+  "37": {
+   "cammino_critico": 1192,
+   "istruzioni": 51830,
+   "nodi_core_max": 1539,
+   "nop": 659,
+   "parole_max": 1541,
+   "secondi": 17.5,
+   "sta": true,
+   "vcpl": 1759
+  },
+  "38": {
+   "cammino_critico": 1211,
+   "istruzioni": 51326,
+   "nodi_core_max": 1530,
+   "nop": 694,
+   "parole_max": 1584,
+   "secondi": 14.5,
+   "sta": true,
+   "vcpl": 1817
+  },
+  "39": {
+   "cammino_critico": 1226,
+   "istruzioni": 51530,
+   "nodi_core_max": 1503,
+   "nop": 696,
+   "parole_max": 1515,
+   "secondi": 15.5,
+   "sta": true,
+   "vcpl": 1716
+  },
+  "40": {
+   "cammino_critico": 1290,
+   "istruzioni": 51109,
+   "nodi_core_max": 1433,
+   "nop": 917,
+   "parole_max": 1480,
+   "secondi": 10.4,
+   "sta": true,
+   "vcpl": 1815
+  }
+ }
+}

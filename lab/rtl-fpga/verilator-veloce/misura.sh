@@ -67,13 +67,17 @@ done
 # 4b. più thread (PIANO-MULTITHREAD.md): stessi chip e main, --threads N di Verilator, impronta uguale a 1 thread
 MT=$USCITA/multithread.txt
 : > "$MT"
+declare -A CICLI_MT=([grande]=200000 [64]=6000)   # corse di circa 0,7 s e 4,6 s a un thread (rilievo 3)
 for c in ${MT_CHIP:-grande 64}; do
-  python3 "$QUI/multithread.py" "$c" --lavoro "$HOME/lavoro/$c" --thread ${THREADS:-2 4} --uscita "$MT" \
+  python3 "$QUI/multithread.py" "$c" --lavoro "$HOME/lavoro/$c" --thread ${THREADS:-2 4} ${CICLI_MT[$c]:+--cicli "${CICLI_MT[$c]}"} \
+    --uscita "$MT" \
     > "$USCITA/multithread-$c.log" 2>&1 || { echo "multithread $c fallita"; tail -30 "$USCITA/multithread-$c.log"; }
 done
 cat "$MT"
 # righe intere della misura a un thread (gli artefatti non si scaricano da tutte le macchine)
 cat "$R"
+python3 -I "$QUI/riassunto_mt.py" "$MT" "$USCITA/macchina.txt" | tee "$USCITA/rapporto-mt.txt"
+awk -f "$QUI/riassunto_mt.awk" "$MT" | tee -a "$USCITA/rapporto-mt.txt"
 
 # 5. rapporto noi/Verilator (due modi)
 python3 -I "$QUI/rapporto.py" "$R" | tee "$USCITA/rapporto.txt"

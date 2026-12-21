@@ -1,0 +1,68 @@
+{
+ "B1_provato_F1": {
+  "K": 89,
+  "cosa": "",
+  "primo_diverso": null,
+  "secondi": 39
+ },
+ "B1_provato_F2": {
+  "K": 89,
+  "cosa": "",
+  "primo_diverso": null,
+  "secondi": 41
+ },
+ "B1_tutto_F1": {
+  "K": 89,
+  "cosa": "",
+  "primo_diverso": null,
+  "secondi": 38
+ },
+ "B1_tutto_F2": {
+  "K": 89,
+  "cosa": "",
+  "primo_diverso": null,
+  "secondi": 38
+ },
+ "F_provato_F1": {
+  "K": 89,
+  "cosa": "",
+  "primo_diverso": null,
+  "secondi": 44
+ },
+ "F_provato_F2": {
+  "K": 89,
+  "cosa": "",
+  "primo_diverso": null,
+  "secondi": 44
+ },
+ "F_tutto_F1": {
+  "K": 89,
+  "cosa": "",
+  "primo_diverso": null,
+  "secondi": 42
+ },
+ "F_tutto_F2": {
+  "K": 89,
+  "cosa": "",
+  "primo_diverso": null,
+  "secondi": 42
+ },
+ "Sp": {
+  "K": 89,
+  "cosa": "",
+  "primo_diverso": null,
+  "secondi": 43
+ },
+ "Sp_F2": {
+  "K": 89,
+  "cosa": "",
+  "primo_diverso": null,
+  "secondi": 42
+ },
+ "intero_F2": {
+  "K": 0,
+  "cosa": "",
+  "primo_diverso": null,
+  "secondi": 44
+ }
+}

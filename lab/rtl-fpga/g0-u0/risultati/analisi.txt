@@ -1,0 +1,32 @@
+35 corse valide, tutte con impronta 68aff4b0567ced7e
+gus-base   n=5 media   37.561 us/ciclo  min   36.963  max   38.537  (dev. std 0.621)
+gus-uvm17  n=5 media   48.002 us/ciclo  min   47.151  max   48.979  (dev. std 0.669)
+gus-uvm20  n=5 media   50.138 us/ciclo  min   49.861  max   50.461  (dev. std 0.247)
+rtl-base   n=5 media    0.620 us/ciclo  min    0.595  max    0.631  (dev. std 0.014)
+rtl-uvm17  n=5 media    9.635 us/ciclo  min    9.568  max    9.716  (dev. std 0.068)
+rtl-uvm20  n=5 media   11.932 us/ciclo  min   11.739  max   12.051  (dev. std 0.134)
+solo       n=5 media   36.726 us/ciclo  min   36.252  max   36.978  (dev. std 0.292)
+G guscio (tetto alto) = gus-base - solo = 0.835 us/ciclo
+B uvm17: modo 1 (chip in Verilator) 9.015 us/ciclo, modo 2 (chip dietro il guscio) 10.441 us/ciclo
+  lr10 uvm17 modo 1: quota del banco nel tempo di Verilator 7.7%; velocità RT 0/2/10 us: 2.60 / 2.49 / 2.13; con G sul lato nostro: 2.55 / 2.44 / 2.09
+  lr10 uvm17 modo 2: quota del banco nel tempo di Verilator 8.8%; velocità RT 0/2/10 us: 2.55 / 2.44 / 2.10; con G sul lato nostro: 2.50 / 2.40 / 2.07
+B uvm20: modo 1 (chip in Verilator) 11.312 us/ciclo, modo 2 (chip dietro il guscio) 12.577 us/ciclo
+  lr10 uvm20 modo 1: quota del banco nel tempo di Verilator 9.5%; velocità RT 0/2/10 us: 2.52 / 2.42 / 2.08; con G sul lato nostro: 2.48 / 2.38 / 2.05
+  lr10 uvm20 modo 2: quota del banco nel tempo di Verilator 10.4%; velocità RT 0/2/10 us: 2.48 / 2.38 / 2.06; con G sul lato nostro: 2.44 / 2.34 / 2.03
+altri conti della relazione:
+  scarto max-min gus-base: 4.2% della media
+  scarto max-min gus-uvm17: 3.8% della media
+  scarto max-min gus-uvm20: 1.2% della media
+  scarto max-min rtl-base: 5.7% della media
+  scarto max-min rtl-uvm17: 1.5% della media
+  scarto max-min rtl-uvm20: 2.6% della media
+  scarto max-min solo: 2.0% della media
+  uvm17: modo 2 meno modo 1 = 1.43 us
+  uvm20: modo 2 meno modo 1 = 1.26 us
+  modello C++ da solo contro Verilator semplice: 59.3 volte più lento
+  B da 9.02 a 12.58 us; velocità da 2.03 a 2.60 (RT fino a 2 us: 2.34-2.60); perdita rispetto a 3x: 13%-32%
+  banco per la quota 20% (26.97 us): 2.14-2.99 volte questo; per il 50% (107.87 us): 8.58-11.97 volte
+  banco più caro del 30% (16.35 us), RT 0: 2.37
+  uvm17 con il banco semplice dentro B (B = t(rtl-uvm17) = 9.635 us), RT 0: 2.58
+  uvm20 con il banco semplice dentro B (B = t(rtl-uvm20) = 11.932 us), RT 0: 2.50
+  modo 1 sul lato Verilator e modo 2 sul lato nostro: 2.01-2.52

@@ -27,3 +27,26 @@ Il rapporto noi/Verilator si rifà con il migliore dei thread.
 
 ## Stima (da senior, STIMATO)
 Script 1 h; corsa circa 1 h 45 min (45 min come prima più 2 compilazioni del 64 core); revisioni 1 h.
+
+## Revisione del piano (revisore esterno, giro 1, 21/12): PULITO (0 alti, 3 medi, 1 basso), tutti corretti
+1. MEDIO: il main non chiama `ctx->threads(N)`, quindi Verilator non assegna i thread ai core (`verilated.cpp`:
+   `m_useNumaAssign` solo in `VerilatedContext::threads`). Corretto: per 2 e 4 thread si misurano due varianti, il main
+   così com'è e una copia del main con la sola riga del contesto cambiata (`ctx->threads(N)`), fatta da
+   `multithread.py` al momento; il file della fase 2 non si tocca. Si prende la migliore.
+2. MEDIO: il rapporto con il migliore dei thread non era nel codice. Corretto: `riassunto_mt.py`, rifatto in
+   `riassunto_mt.awk`, provati su un file finto (stessa scelta del migliore, stesso rapporto).
+3. MEDIO: corse del Rocket grande troppo corte (0,18 s). Corretto: 200.000 cicli sul grande e 6.000 sul 64 core.
+4. BASSO: impronta controllata solo nell'ultima corsa. Corretto: in tutte e 3.
+La prima corsa (run 50785964682) è stata annullata per far partire questa versione.
+
+## Giro 2 (revisore esterno nuovo, sulle correzioni del giro 1): PULITO (0 alti, 1 medio, 2 bassi), corretti
+1. MEDIO: a 2 thread la variante "fissa" non assegna i thread ai core (`verilated_threads.cpp`: con meno di 2 worker
+   "too few threads"; i worker sono N − 1). A 2 thread la differenza fra le due varianti è solo il numero di worker
+   del pool (3 contro 1, perché il contesto di serie parte con 4 thread su 4 vCPU). Scritto nel codice e qui; la misura
+   non cambia, cambia come si legge.
+2. BASSO: un chip fuori da `CICLI_MT` fermava `misura.sh` con `set -u`: ora usa i cicli della fase 2.
+3. BASSO: nome della variante migliore in `riassunto_mt.awk` con i due punti: corretto.
+Correzioni di testo, commit con `[skip ci]`: la corsa 50786558745 (codice del commit 509cde6d) resta valida perché con
+i valori predefiniti fa le stesse cose.
+
+## Giro 3: revisore esterno nuovo sulle correzioni del giro 2: **PULITO** (0 rilievi).

@@ -18,16 +18,36 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import istruzioni_verilator as IV  # noqa: E402
 
 
-def costruisci_mt(file_v, top, definizioni, lavoro, chip, n, lavori):
+# variante "fissa": lo stesso main, copiato e cambiato in una sola riga per chiamare ctx->threads(N), che in Verilator
+# 5.054 è l'unico modo di chiedere l'assegnazione dei thread ai core (verilated.cpp: m_useNumaAssign = true solo in
+# VerilatedContext::threads; verilated_threads.cpp: "NUMA assignment not requested"). Il file della fase 2 non si tocca.
+# A 2 thread il pool ha 1 worker e Verilator non assegna niente ("too few threads"): lì "fisso" cambia solo il numero
+# di worker del pool (1 invece dei 3 del contesto di serie, che parte con 4 su 4 vCPU). Il fissaggio vale a 4 thread.
+RIGA_CTX = 'VerilatedContext* ctx = new VerilatedContext;'
+
+
+def main_fisso(obj, n):
+    with open(os.path.join(IV.QUI, 'vl_misura.cpp')) as f:
+        testo = f.read()
+    if testo.count(RIGA_CTX) != 1:
+        raise IV.ErroreMisura(f'vl_misura.cpp: riga del contesto trovata {testo.count(RIGA_CTX)} volte, attesa 1')
+    p = os.path.join(obj, 'vl_misura_fisso.cpp')
+    with open(p, 'w') as f:
+        f.write(testo.replace(RIGA_CTX, RIGA_CTX + f' ctx->threads({n});'))
+    return p
+
+
+def costruisci_mt(file_v, top, definizioni, lavoro, chip, n, lavori, fisso):
     """Come IV.costruisci (opzioni -O3 di Verilator e del C++), più --threads n, in una cartella sua."""
-    obj = os.path.join(lavoro, f'misura-t{n}')
+    obj = os.path.join(lavoro, f'misura-t{n}' + ('-fisso' if fisso else ''))
     shutil.rmtree(obj, ignore_errors=True)
     os.makedirs(obj)
     open(os.path.join(obj, 'sonda.inc'), 'w').close()
+    sorgente = main_fisso(obj, n) if fisso else os.path.join(IV.QUI, 'vl_misura.cpp')
     t0 = time.time()
     IV.esegui([IV.VERILATOR, '--cc', '--exe', '-O3', '--threads', str(n), '--x-assign', '0', '--x-initial', '0',
                '--no-timing', '-Wno-fatal', '-Wno-lint', '-Wno-style', '--top-module', top, '-CFLAGS', '-O3',
-               *[f'-D{x}' for x in definizioni], '--Mdir', obj, os.path.join(IV.QUI, 'vl_misura.cpp'), file_v,
+               *[f'-D{x}' for x in definizioni], '--Mdir', obj, sorgente, file_v,
                '-o', 'vl_misura'])
     t_v = time.time() - t0
     voci, mmio, core = IV.scegli(chip, IV.dichiarazioni(obj, top))
@@ -49,10 +69,11 @@ def main():
     a.add_argument('--thread', type=int, nargs='+', required=True)
     a.add_argument('--uscita')
     a.add_argument('--lavori', type=int, default=3)
+    a.add_argument('--cicli', type=int, help='cicli delle corse a tempo (predefinito: quelli della fase 2)')
     x = a.parse_args()
     lavoro = os.path.abspath(x.lavoro)
     file_v, top, definizioni, fw = IV.verilog(x.chip, lavoro)
-    nt = IV.TEMPO[x.chip]
+    nt = x.cicli or IV.TEMPO[x.chip]
     righe, errori = [], []
 
     def scrivi(r):
@@ -65,25 +86,28 @@ def main():
     scrivi(f'# multithread {x.chip}: {file_v}, {os.cpu_count()} CPU viste dal sistema')
     # riferimento e tempo a 1 thread nella stessa corsa, stesso modo (3 corse, mediana)
     rif = {}
-    for n in [1] + x.thread:
+    prove = [(1, False)] + [(n, f) for n in x.thread for f in (False, True)]
+    for n, fisso in prove:
+        nome = f'{n}{" fisso" if fisso else ""}'
         if n == 1:
             b, info = uno, 'binario di istruzioni_verilator.py'
         else:
-            b, info = costruisci_mt(file_v, top, definizioni, lavoro, x.chip, n, x.lavori)
-        tempi, imp = [], None
+            b, info = costruisci_mt(file_v, top, definizioni, lavoro, x.chip, n, x.lavori, fisso)
+        tempi, uguale, imp = [], True, {}
         for _ in range(3):
             u, sec = IV.corri(b, nt, fw)
             tempi.append(sec)
             imp = IV.leggi(u)['impronta']
-        if n == 1:
-            rif = imp
-        uguale = all(imp.get(c) == rif.get(c) is not None for c in sorted({IV.CONTROLLO, nt}))
+            if n == 1 and not rif:
+                rif = imp
+            # ogni corsa, non solo l'ultima (rilievo 4 del revisore del piano)
+            uguale = uguale and all(imp.get(c) == rif.get(c) is not None for c in sorted({IV.CONTROLLO, nt}))
         if not uguale:
-            errori.append(f'impronta a {n} thread diversa da 1 thread')
+            errori.append(f'impronta a {nome} thread diversa da 1 thread')
         med = statistics.median(tempi)
-        scrivi(f'thread {n}: {info}; tempo {nt} cicli: {", ".join(f"{t:.3f}" for t in tempi)} s, mediana {med:.3f} s, '
+        scrivi(f'thread {nome}: {info}; tempo {nt} cicli: {", ".join(f"{t:.3f}" for t in tempi)} s, mediana {med:.3f} s, '
                f'{int(float(f"{nt / med:.3g}"))} cicli/s (MISURATO); impronta {imp.get(nt)} '
-               f'{"uguale a 1 thread" if uguale else "DIVERSA da 1 thread"}')
+               f'{"uguale a 1 thread in 3 corse su 3" if uguale else "DIVERSA da 1 thread"}')
     scrivi('ESITO multithread ' + ('impronte uguali' if not errori else 'ERRORI: ' + '; '.join(errori)))
     if x.uscita:
         with open(x.uscita, 'a') as f:

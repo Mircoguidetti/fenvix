@@ -1,0 +1,10 @@
+# Barriera fra thread dell'host, macchina di sviluppo (Intel Xeon 2,3 GHz, 4 core, NON la F2), 21/12/2026.
+# gcc -O2 -pthread banco/barriera.c; 3 corse con 4 thread e una con 2, 100.000 barriere ognuna. MISURATO qui.
+FNX|BARRIERA|tipo=pthread|thread=4|barriere=100000|ns_per_barriera=27017
+FNX|BARRIERA|tipo=attiva|thread=4|barriere=100000|ns_per_barriera=830
+FNX|BARRIERA|tipo=pthread|thread=4|barriere=100000|ns_per_barriera=30666
+FNX|BARRIERA|tipo=attiva|thread=4|barriere=100000|ns_per_barriera=569
+FNX|BARRIERA|tipo=pthread|thread=4|barriere=100000|ns_per_barriera=29031
+FNX|BARRIERA|tipo=attiva|thread=4|barriere=100000|ns_per_barriera=633
+FNX|BARRIERA|tipo=pthread|thread=2|barriere=100000|ns_per_barriera=12142
+FNX|BARRIERA|tipo=attiva|thread=2|barriere=100000|ns_per_barriera=401

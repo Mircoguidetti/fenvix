@@ -1,0 +1,8 @@
+orig-17: uscita 0, UVM_ERROR 0, UVM_FATAL 0, confronti uguali 9, diversi 0
+orig-20: uscita 0, UVM_ERROR 0, UVM_FATAL 0, confronti uguali 10, diversi 0
+rtl-17: uscita 0, UVM_ERROR 0, UVM_FATAL 0, confronti uguali 9, diversi 0
+gus-17: uscita 0, UVM_ERROR 0, UVM_FATAL 0, confronti uguali 9, diversi 0
+rotto-17: uscita 1, UVM_ERROR ?, UVM_FATAL ?, confronti uguali 0, diversi 0
+rtl-20: uscita 0, UVM_ERROR 0, UVM_FATAL 0, confronti uguali 10, diversi 0
+gus-20: uscita 0, UVM_ERROR 0, UVM_FATAL 0, confronti uguali 10, diversi 0
+rotto-20: uscita 1, UVM_ERROR ?, UVM_FATAL ?, confronti uguali 0, diversi 0

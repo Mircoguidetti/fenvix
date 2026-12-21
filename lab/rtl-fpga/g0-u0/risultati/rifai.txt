@@ -1,0 +1,83 @@
+k = 8, VCPL 587, core 8, firmware 1784 byte; scritti in /home/claude/g0u0-giro4
+k = 1, VCPL 28, core 1; scritti in /home/claude/g0u0-giro4
+== prove rotte (devono fallire tutte; se una passa, rifai.sh si ferma qui con 1)
+rotto-base: fallisce come deve (uscita 1, UVM_ERROR -); nessun riassunto; G0 base: ERRORE: nessun trap in 1000000 cicli;
+sottile-base: fallisce come deve (uscita 1, UVM_ERROR -); cicli 621533, accessi 153693, scritture 11075, testo "ok\n", fine 3331305460, impronta cc24953d101cd4ef; G0 base: ERRORE;
+rotto-uvm17: fallisce come deve (uscita 0, UVM_ERROR 5); cicli 0, accessi 326412, scritture 683, testo "", fine 0, impronta 7b7be821e2cf026e; nessun trap in 1000000 cicli;testo "", atteso "ok\n";fine 0, atteso 3331305460;cicli 0, attesi 621533;impronta 7b7be821e2cf026e, attesa 68aff4b0567ced7e;
+sottile-uvm17: fallisce come deve (uscita 0, UVM_ERROR 1); cicli 621533, accessi 153693, scritture 11075, testo "ok\n", fine 3331305460, impronta cc24953d101cd4ef; impronta cc24953d101cd4ef, attesa 68aff4b0567ced7e;
+rotto-uvm20: fallisce come deve (uscita 0, UVM_ERROR 5); cicli 0, accessi 326412, scritture 683, testo "", fine 0, impronta 7b7be821e2cf026e; nessun trap in 1000000 cicli;testo "", atteso "ok\n";fine 0, atteso 3331305460;cicli 0, attesi 621533;impronta 7b7be821e2cf026e, attesa 68aff4b0567ced7e;
+sottile-uvm20: fallisce come deve (uscita 0, UVM_ERROR 1); cicli 621533, accessi 153693, scritture 11075, testo "ok\n", fine 3331305460, impronta cc24953d101cd4ef; impronta cc24953d101cd4ef, attesa 68aff4b0567ced7e;
+== traccia completa delle 6 uscite (chip e guscio uguali, sottile fermato)
+rtl-traccia: uscita 0, tutto 05a0b1b32028b015
+gus-traccia: uscita 0, tutto 05a0b1b32028b015
+sottile-traccia: uscita 1 (deve essere diversa da 0); G0 base: ERRORE
+== misure
+riassunti della prima ripetizione di ogni variante:
+  rtl-base: cicli 621533, accessi 153693, scritture 11075, testo "ok\n", fine 3331305460, impronta 68aff4b0567ced7e
+  gus-base: cicli 621533, accessi 153693, scritture 11075, testo "ok\n", fine 3331305460, impronta 68aff4b0567ced7e
+  solo: cicli 621533, accessi 153693, scritture 11075, fine 3331305460, impronta 68aff4b0567ced7e
+  rtl-uvm17: cicli 621533, accessi 153693, scritture 11075, testo "ok\n", fine 3331305460, impronta 68aff4b0567ced7e
+  gus-uvm17: cicli 621533, accessi 153693, scritture 11075, testo "ok\n", fine 3331305460, impronta 68aff4b0567ced7e
+  rtl-uvm20: cicli 621533, accessi 153693, scritture 11075, testo "ok\n", fine 3331305460, impronta 68aff4b0567ced7e
+  gus-uvm20: cicli 621533, accessi 153693, scritture 11075, testo "ok\n", fine 3331305460, impronta 68aff4b0567ced7e
+35 corse valide, tutte con impronta 68aff4b0567ced7e
+gus-base   n=5 media   38.233 us/ciclo  min   38.016  max   38.593  (dev. std 0.231)
+gus-uvm17  n=5 media   48.700 us/ciclo  min   48.293  max   49.117  (dev. std 0.326)
+gus-uvm20  n=5 media   50.848 us/ciclo  min   50.585  max   51.161  (dev. std 0.207)
+rtl-base   n=5 media    0.632 us/ciclo  min    0.626  max    0.640  (dev. std 0.006)
+rtl-uvm17  n=5 media    9.815 us/ciclo  min    9.731  max    9.943  (dev. std 0.086)
+rtl-uvm20  n=5 media   12.228 us/ciclo  min   12.083  max   12.342  (dev. std 0.108)
+solo       n=5 media   37.284 us/ciclo  min   37.039  max   37.512  (dev. std 0.212)
+G guscio (tetto alto) = gus-base - solo = 0.949 us/ciclo
+B uvm17: modo 1 (chip in Verilator) 9.183 us/ciclo, modo 2 (chip dietro il guscio) 10.467 us/ciclo
+  lr10 uvm17 modo 1: quota del banco nel tempo di Verilator 7.8%; velocità RT 0/2/10 us: 2.59 / 2.48 / 2.12; con G sul lato nostro: 2.54 / 2.43 / 2.09
+  lr10 uvm17 modo 2: quota del banco nel tempo di Verilator 8.8%; velocità RT 0/2/10 us: 2.55 / 2.44 / 2.10; con G sul lato nostro: 2.50 / 2.40 / 2.06
+B uvm20: modo 1 (chip in Verilator) 11.596 us/ciclo, modo 2 (chip dietro il guscio) 12.615 us/ciclo
+  lr10 uvm20 modo 1: quota del banco nel tempo di Verilator 9.7%; velocità RT 0/2/10 us: 2.51 / 2.41 / 2.08; con G sul lato nostro: 2.46 / 2.37 / 2.04
+  lr10 uvm20 modo 2: quota del banco nel tempo di Verilator 10.5%; velocità RT 0/2/10 us: 2.48 / 2.38 / 2.06; con G sul lato nostro: 2.43 / 2.34 / 2.02
+altri conti della relazione:
+  scarto max-min gus-base: 1.5% della media
+  scarto max-min gus-uvm17: 1.7% della media
+  scarto max-min gus-uvm20: 1.1% della media
+  scarto max-min rtl-base: 2.3% della media
+  scarto max-min rtl-uvm17: 2.2% della media
+  scarto max-min rtl-uvm20: 2.1% della media
+  scarto max-min solo: 1.3% della media
+  uvm17: modo 2 meno modo 1 = 1.28 us
+  uvm20: modo 2 meno modo 1 = 1.02 us
+  modello C++ da solo contro Verilator semplice: 59.0 volte più lento
+  B da 9.18 a 12.61 us; velocità da 2.02 a 2.59 (RT fino a 2 us: 2.34-2.59); perdita rispetto a 3x: 14%-33%
+  banco per la quota 20% (26.97 us): 2.14-2.94 volte questo; per il 50% (107.87 us): 8.55-11.75 volte
+  banco più caro del 30% (16.40 us), RT 0: 2.37
+  uvm17 con il banco semplice dentro B (B = t(rtl-uvm17) = 9.815 us), RT 0: 2.57
+  uvm20 con il banco semplice dentro B (B = t(rtl-uvm20) = 12.228 us), RT 0: 2.49
+  modo 1 sul lato Verilator e modo 2 sul lato nostro: 2.01-2.52
+35 corse valide, impronta unica 68aff4b0567ced7e
+mediane us/ciclo: rtl-uvm20=12.276 gus-base=38.178 solo=37.202 rtl-base=0.629 gus-uvm17=48.807 rtl-uvm17=9.792 gus-uvm20=50.826
+G = 0.977 us/ciclo
+uvm17 modo 1: B 9.163 us, quota 7.8%, RT 0/2/10: 2.59 / 2.48 / 2.12, con G: 2.54 / 2.43 / 2.09
+uvm17 modo 2: B 10.629 us, quota 9.0%, RT 0/2/10: 2.54 / 2.44 / 2.09, con G: 2.49 / 2.39 / 2.06
+uvm20 modo 1: B 11.647 us, quota 9.7%, RT 0/2/10: 2.51 / 2.41 / 2.07, con G: 2.46 / 2.36 / 2.04
+uvm20 modo 2: B 12.648 us, quota 10.5%, RT 0/2/10: 2.48 / 2.38 / 2.06, con G: 2.43 / 2.34 / 2.02
+uvm17: modo 2 meno modo 1 = 1.47 us; banco semplice dentro B, RT 0: 2.57
+uvm20: modo 2 meno modo 1 = 1.00 us; banco semplice dentro B, RT 0: 2.49
+B da 9.16 a 12.65 us; velocità da 2.02 a 2.59; perdita rispetto a 3x 14%-33%; modi mischiati 2.01-2.51
+quota 20%: 2.13-2.94 volte questo banco; 50%: 8.53-11.77 volte; banco +30% (16.44 us), RT 0: 2.37
+modello C++ da solo contro Verilator semplice: 59.1 volte
+== U0
+orig-17: uscita 0, UVM_ERROR 0, UVM_FATAL 0, confronti uguali 9, diversi 0
+orig-20: uscita 0, UVM_ERROR 0, UVM_FATAL 0, confronti uguali 10, diversi 0
+rtl-17: uscita 0, UVM_ERROR 0, UVM_FATAL 0, confronti uguali 9, diversi 0
+gus-17: uscita 0, UVM_ERROR 0, UVM_FATAL 0, confronti uguali 9, diversi 0
+rotto-17: uscita 1, UVM_ERROR ?, UVM_FATAL ?, confronti uguali 0, diversi 0
+rtl-20: uscita 0, UVM_ERROR 0, UVM_FATAL 0, confronti uguali 10, diversi 0
+gus-20: uscita 0, UVM_ERROR 0, UVM_FATAL 0, confronti uguali 10, diversi 0
+rotto-20: uscita 1, UVM_ERROR ?, UVM_FATAL ?, confronti uguali 0, diversi 0
+UVM 17: liste uguali fra orig, rtl e gus (9 confronti)
+UVM 20: liste uguali fra orig, rtl e gus (10 confronti)
+== P0 (slang, se c'è /home/claude/venv-slang con pyslang 9.1.0)
+/home/claude/fenvix/lab/rtl-fpga/g0-u0/guscio/guscio_pico.sv: errori 0, funzioni di sistema sconosciute 0 -> ok
+/home/claude/fenvix/lab/rtl-fpga/g0-u0/u0/guscio_reg.sv: errori 0, funzioni di sistema sconosciute 0 -> ok
+== P1 (simboli di Verilator nella libreria del guscio: deve essere 0)
+guscio: 0 simboli di Verilator (deve essere 0); controllo negativo p1_negativo.cpp: 5 (deve essere > 0)
+FINE 0
