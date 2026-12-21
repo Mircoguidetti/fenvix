@@ -52,10 +52,13 @@ int pf_bar4_scrivi(uint64_t off, const void *dati, size_t n) {
   uint32_t tmp[1024];
   if (n > sizeof tmp) return 1;
   memcpy(tmp, dati, n);                       /* l'SDK vuole un uint32_t* non const */
-  return fpga_pci_write_burst(bar4, off, tmp, n / 4);
+  int rc = fpga_pci_write_burst(bar4, off, tmp, n / 4);
+  __builtin_ia32_sfence();                    /* BAR4 è write combining: le scritture escono dai buffer della CPU */
+  return rc;
 }
 int pf_bar4_leggi32(uint64_t off, uint32_t *v) {
   if (bar4 == PCI_BAR_HANDLE_INIT) return 1;
+  __builtin_ia32_sfence();                    /* nessuna scrittura write combining resta indietro rispetto alla lettura */
   return fpga_pci_peek(bar4, off, v);
 }
 

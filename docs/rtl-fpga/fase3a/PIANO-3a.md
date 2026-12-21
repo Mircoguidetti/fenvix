@@ -71,7 +71,7 @@ bande per ultime: se rompono PCIM, le latenze sono già prese), poi il driver XD
 | M1 | Lettura dalla memoria host, n × 64 B, n = 1, 2, 4, 8, 16, 32, 64, una alla volta (0x14 = 0) | generatore, solo letture, **1 giro per campione**, 10.000 campioni ripetuti dal programma host | L_r(n): latenza FPGA → memoria host → FPGA di una lettura |
 | M2 | Scrittura + rilettura degli stessi byte, stessi n | generatore, sync mode + confronto, **1 giro per campione** (0xc0 = 0xc8 = 1), 10.000 campioni; a ogni campione l'istruzione intera riscritta (0x1c-0x2c e 0x3c-0x4c) con dati e indirizzo nuovi | **il viaggio intero**: scrive, la shell conferma (la conferma è locale: le scritture PCIe non hanno risposta), rilegge e trova i dati nuovi. L_w = M2 − M1 − n (taratura G3) |
 | M3 | Banda in lettura con 1, 4, 16, 32 letture in volo (0x14 = 0, 3, 15, 31, sempre dopo 0x0c = 2), 4 KB per lettura, indirizzo fisso e indirizzo che cresce | generatore, 512 giri (con l'indirizzo che cresce: 512 × 4 KB = 2 MiB, tutto il buffer e non oltre) | banda della lettura (con e senza cache dell'host) |
-| M4 | Banda in scrittura, 4 KB per scrittura, indirizzo fisso e che cresce | `wr_timer` (tempo di emissione) su 512 giri, e il tempo fino all'ultima conferma (0x80) | banda della scrittura |
+| M4 | Banda in scrittura, 4 KB per scrittura, indirizzo fisso e che cresce | `wr_timer` (tempo di emissione) su 512 giri, in cicli; il tempo fino all'ultima conferma (0x80 uguale alle scritture mandate) si vede in `ns_host`, misurato dall'host (orologio della CPU, quindi con il tempo delle letture OCL dentro) | banda della scrittura |
 | M5 | Il modo con l'host: la FPGA scrive, l'host se ne accorge | l'host scrive "via" (OCL) e legge la memoria finché vede i dati nuovi; orologio della CPU | tempo del modo "l'host consegna" (ISA §5) |
 | M6 | Host → FPGA: scrittura nella memoria della scheda da BAR4 (write combining) di 64 B e di 4 KB, ognuna con la rilettura dell'ultima parola, e lettura OCL | `fpga_pci_write_burst` + `peek`; orologio della CPU | l'altra metà del modo con l'host: B_mmio = 4 KB / tempo dei 4 KB (rilettura compresa, quindi prudente) |
 | M7 | Driver XDMA, 64 B - 1 MiB, nei due versi | `/dev/xdma0_h2c_0`, `/dev/xdma0_c2h_0` | il modo "una chiamata al driver" |
@@ -89,7 +89,7 @@ bande per ultime: se rompono PCIM, le latenze sono già prese), poi il driver XD
   il confronto non se ne accorge. Regole: (a) dopo ogni corsa con scritture si aspetta che 0x80 (conferme) sia uguale
   alle scritture mandate; (b) prima di ogni "via" di M2 deve essere 0x88 ≥ 0x80 (letture della corsa prima almeno
   quante le conferme), altrimenti si fa una corsa di scrittura + lettura da buttare e si ricontrolla; (c) se M2 non
-  supera M1 di almeno 3 cicli, riga di avviso (dalla taratura: M2 − M1 = LW + 4 con n = 1);
+  supera M1 di almeno 3 cicli, riga di avviso (dalla taratura: M2 − M1 = LW + 3 con n = 1);
 - indirizzi: il buffer è una pagina da 2 MiB allineata a 2 MiB; prima di ogni "via" il programma calcola l'indirizzo
   più alto che il generatore toccherà (istruzioni, giri e OR) e si ferma con ERRORE se esce dal buffer; la
   piattaforma finta controlla ogni indirizzo e dà ERRORE se ne esce uno;
@@ -139,8 +139,23 @@ termina la macchina e controlla che non resti niente acceso. Il conto a 8 FPGA s
 `conto/otto.py` sulle righe incollate.
 
 Costo (STIMATO, `costo.py` e `costo.awk`, stesso risultato): **2,27 € tipico** (60 min), **tetto 5,10 €** (135 min:
-120 di tetto + 15 di avvio, disco da 300 GB). Quota: 24 vCPU su 32. Le quattro protezioni del piano (spegnimento
-automatico, allarme, script nel repo, budget) sono quelle già usate per Vivado.
+120 di tetto + 15 di avvio, disco da 300 GB). Quota: 24 vCPU su 32.
+
+Protezioni contro una macchina che resta accesa (il piano v3, r. 92, ne chiede quattro; il revisore esterno del giro 3
+ha provato che la versione 3 di questo piano aveva solo freni dentro la macchina):
+1. dentro la macchina: `shutdown -h +120` e, indipendente, `poweroff -f` allo stesso tempo; lo spegnimento la cancella;
+2. fuori dalla macchina: allarme CloudWatch `fnx-fase3a-<macchina>` su CPUUtilization (misurata da AWS, non dalla
+   macchina) che la **termina** dopo 24 punti da 5 min, cioè circa 120 min dall'accensione, anche se il sistema è
+   bloccato. Per le azioni EC2 degli allarmi AWS chiede il ruolo di servizio `AWSServiceRoleForCloudWatchEvents`:
+   `lancia.sh` lo crea se manca (gratis). Se l'allarme non si crea, `lancia.sh` termina subito la macchina. L'allarme
+   rientra nei 10 gratuiti del mese (RIPORTATO, listino CloudWatch); `raccogli.sh` lo cancella e lo conta nel
+   controllo finale;
+3. script nel repository: `lancia.sh` non accende se c'è già una macchina della prova, se il disco supera i 300 GB del
+   conto, se l'immagine non è quella attesa; termina la macchina se la prova non parte in 15 min; `raccogli.sh` la
+   termina se non è partita dopo 20 min o se è accesa da 135;
+4. budget di 10 $/mese con avviso per email all'80% e al 100% (facoltativo, `FNX_EMAIL`). Un budget con azione che
+   ferma le macchine non c'è: chiederebbe un ruolo IAM in più e non serve con il punto 2. Differenza dal piano v3
+   detta qui apertamente.
 
 ## 5. Da 1 FPGA a 8 FPGA: come si stima (G6)
 
@@ -292,3 +307,25 @@ Tempo impiegato contro la stima: la stima della sezione 6 (34,5-40,5 h) era in o
 fino a qui ha preso circa 1 h 30 min di orologio (12:07-13:35 UTC, dai commit), quindi molto fuori dal ±30%. Per la
 regola del progetto il codice si rivede da capo: lo fanno la skill gstack `review` completa con tutti gli specialisti e
 il revisore esterno nuovo, sui file e non sulle mie conclusioni (sezione 9 e `gstack/`).
+
+### Giro 3 (21/12/2026): revisione del codice e correzioni
+
+Skill gstack `review` completa con tutti gli specialisti (`gstack/03-review-giro3.md`): 0 CRITICI, 2 ALTI, 1 MEDIO,
+4 BASSI, tutti con la prova. Revisore esterno nuovo (`gstack/03b-revisore-esterno-giro3.md`): NON PULITO, 0 CRITICI,
+3 ALTI, 1 BASSO. Correzioni, ognuna con la sua prova:
+- strumenti dell'SDK non utilizzabili senza installazione (ALTO, tutti e due): `sulla_macchina.sh` mette nel PATH la
+  cartella degli strumenti, `LD_LIBRARY_PATH` su `lib/so` e `FNX_CLI`, e controlla gli strumenti prima di usarli. Prova
+  con gli strumenti veri in `test_macchina.sh` (qui rispondono "pci-device-missing", codice 20, come devono senza FPGA)
+  e con strumenti rotti (ERRORE, nessuna immagine toccata);
+- la prova dell'indirizzo fisico non fermava le misure (ALTO, gstack): ora è nel riscaldamento e, se fallisce, nessun
+  numero di M1-M5 (nuova prova in `prove.sh` con l'indirizzo sbagliato di 2 MiB);
+- il conto usava righe di tentativi falliti e python e awk prendevano righe diverse (ALTO esterno, MEDIO gstack): i
+  due modi usano solo le chiamate finite con `errori=0`, e l'ultima buona; prova in `prova_otto.sh` nei due ordini;
+- nessun freno fuori dalla macchina (ALTO esterno): allarme CloudWatch che la termina (sezione 4);
+- bassi: `raccogli.sh` non lascia più file in /tmp; C1 provato con un generatore che risponde (piattaforma finta in
+  modo `cl_sde`, nuove prove in `prove.sh`, 22 su 22); "LW + 3"; descrizione di M4; ordine nel commento di `misura.c`.
+- aperti chiusi senza revisione: `sfence` prima della rilettura di BAR4 (in `piattaforma_vera.c`); sulla macchina
+  `misura` si compila senza `-Werror` (gcc 8.5 di Rocky 8 può avere avvisi diversi; qui resta `-Werror`); i comandi
+  per Mirco usano lo SHA intero del commit. Restano aperti, e si chiudono solo con la corsa o con la fase 4: L_w è la
+  conferma locale della shell, non l'arrivo in memoria (dentro T_att); `numactl` con le pagine grandi su due nodi
+  (atteso un nodo solo sulla f2.6xlarge).
