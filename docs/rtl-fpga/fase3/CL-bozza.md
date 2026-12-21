@@ -7,8 +7,14 @@ fase 3; la regola nell'ISA la decide il padrone dell'ISA, thread della fase 2). 
 ## Cosa ha verificato / cosa NON ha verificato
 
 - Verificato (MISURATO, Verilator 5.054, 21/12): tutto quello che è scritto qui sotto come comportamento della porta,
-  con le prove di `test_n1.py` (5 prove) e le letture complete a ogni Vcycle delle prove a caso e dei chip veri
-  (`P3-P7-core-rtl.md`).
+  con le prove di `test_n1.py` (6 prove) e le letture complete a ogni Vcycle delle prove a caso e dei chip veri
+  (`P3-P7-core-rtl.md`). I bit 1-3 degli errori si accendono con tre programmi di scontro (`prova_errori_della_rete`,
+  solo RTL: sono programmi non validi, il modello li rifiuta); i guasti che li spengono sono presi
+  (`test_guasti_rtl.py`).
+- Il bit 4 (coda del programma vuota) non si è acceso con nessun programma delle prove (il banco controlla che gli
+  errori siano 0 a ogni Vcycle): la coda si riempie nei 4 cicli di preparazione e poi la memoria del programma dà una
+  parola per ciclo, quanto ne prende il core al più. Che il bit funzioni si vede con il guasto "coda del programma
+  corta": lo accende (errori 0b10000, `bit_coda_vuota` in `test_guasti_rtl.py`).
 - NON verificato: che la porta stia nella VU47P e a quale frequenza (serve la sintesi, fase 3 a pagamento); il tempo
   della porta vista dal PCIe (qui un ciclo del core per parola: è il tempo del core, non quello dell'host vero, che
   passa da AXI e dal driver della F2).
@@ -38,8 +44,9 @@ al ciclo dopo: `h_ack`, `h_rd[63:0]`.
    niente e una lettura dà un valore senza senso; tutte e due accendono il bit 0 degli errori. Lo stesso per una
    scrittura nei registri della macchina. Una
    lettura dei registri della macchina vale sempre (serve ad aspettare la fine del Vcycle).
-2. Fra due Vcycle l'host fa, nell'ordine: legge i buffer degli XSEND e consegna le caselle (ISA §5, C = 0); scrive
-   gli ingressi (ISA §6, C = 0); scrive 1 in `avvio`.
+2. Fra due Vcycle l'host fa, nell'ordine: legge per nome i registri RTL, le memorie RTL e le uscite (ISA §6: a fine
+   Vcycle, dai posti padroni, prima dello scambio); legge i buffer degli XSEND e consegna le caselle (ISA §5, C = 0);
+   scrive gli ingressi (ISA §6, C = 0); scrive 1 in `avvio`.
 3. Caricamento: programma, lunghezza, tabella, valori iniziali di tutti i registri (C = 0), memoria a 0, VCPL. Il
    core non azzera niente da solo.
 4. Fotografia: l'host legge tutti i registri {C, V} e la memoria di ogni core a motore fermo; il ripristino li scrive

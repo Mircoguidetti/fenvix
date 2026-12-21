@@ -125,8 +125,8 @@ favorevole), la forchetta di velocità qui sotto diventa 2,01-2,52 invece di 2,0
 
 Cinque corse complete, in cinque cartelle, con lo stesso codice di misura: B = 8,99-12,40 µs (prima corsa),
 9,07-12,63 µs (`rifai.sh` del commit `ae5fe100`), 9,02-12,58 µs (le tabelle di questo file, codice `6724e0e4`), 8,78-12,91
-µs (`rifai.sh` con le correzioni del giro 2: velocità 2,03-2,61×, 2,00-2,53× con i modi mischiati), 9,00-12,45 µs
-(`rifai.sh` con le correzioni del giro 3, `risultati/rifai.txt`: velocità 2,03-2,60×, 2,01-2,51× con i modi mischiati).
+µs (`rifai.sh` con le correzioni del giro 2: velocità 2,03-2,61×, 2,00-2,53× con i modi mischiati), 9,18-12,61 µs
+(`rifai.sh` con le correzioni del giro 3, `risultati/rifai.txt`: velocità 2,02-2,59×, 2,01-2,52× con i modi mischiati).
 Le prime quattro sono in `risultati/storico/`.
 
 Cosa vuol dire la riga `solo` (36,7 µs per ciclo): è il **modello software** del motore, che simula il motore ciclo
@@ -171,7 +171,9 @@ Il guscio `sottile` mostra perché serve l'impronta: con il solo controllo di te
 **Traccia completa (MISURATO, `risultati/traccia.txt`, `traccia.sh`, `uvm-pico/tb_traccia.sv`):** l'impronta di sopra
 copre i bit che il banco legge. Un banco a parte mescola TUTTI i bit delle 6 uscite riprodotte a ogni ciclo, reset
 compreso: chip in Verilator e chip dietro il guscio danno `05a0b1b32028b015` tutti e due, e il guscio `sottile` si
-ferma. `rifai.sh` lo controlla.
+ferma. Il guscio `istr` (`mem_instr` sbagliato nei cicli senza richiesta, un bit che il banco non legge: idea della
+revisione gstack del giro 4) passa il controllo del banco ma cambia `tutto`, e `traccia.sh` si ferma: la traccia prende
+anche quello che l'impronta del banco non vede. `rifai.sh` lo controlla.
 
 ## U0: esempio Antmicro (MISURATO, `risultati/u0.txt`)
 
@@ -270,7 +272,7 @@ Correzioni del giro 3:
 - MEDIO (tutti e due): in `rifai.sh` `cmp orig rtl && cmp rtl gus` non fermava lo script se falliva il primo `cmp`
   (con `set -e` bash non si ferma su un comando prima di `&&`). Ora due righe separate.
 - MEDIO (esterno): la forchetta "9-12,6 µs" veniva da una sola corsa e "8,78-13,10" mescolava una media e una mediana.
-  Ora: 9-12,6 µs per la corsa delle tabelle, 8,8-12,9 µs (medie) per le quattro corse.
+  Ora: 9-12,6 µs per la corsa delle tabelle, 8,8-12,9 µs (medie) per le cinque corse.
 - BASSO: i conti nuovi erano solo in Python. Ora `analisi.awk` li rifà con le mediane (forchette, modi mischiati,
   volte, 30% in più, banco semplice dentro B, modo 2 meno modo 1, 59 volte); i numeri a mano (0,17 µs, 1,3-1,4 µs)
   ora escono dai programmi o sono tolti; `risultati/riassunti.txt` ha i riassunti delle corse buone (accessi), e
@@ -279,3 +281,15 @@ Correzioni del giro 3:
   mie cartelle vecchie e rifatta da zero, uscita 0 (`risultati/rifai.txt`). Lo spazio ora è scritto in `rifai.sh`.
 - BASSO: "bit per bit sulle 6 uscite" non lo controllava nessun programma. Ora `traccia.sh` (sopra).
 - BASSO: "20-50%, cioè un banco di un SoC": i file del repo non dicono SoC. Corretto con le fonti vere.
+
+Correzioni del giro 4 (giro 4: gstack PULITO, 1 MEDIO e 1 BASSO, `gstack/07-review-giro4.md`; esterno PULITO, 1 MEDIO,
+`gstack/08-revisore-esterno-giro4.md`):
+- MEDIO (tutti e due): la forchetta della quinta corsa (9,00-12,45 µs, 2,03-2,60×) veniva dalla corsa fermata dal disco
+  pieno, non da `risultati/rifai.txt`. Corretta con i numeri del file: 9,18-12,61 µs, 2,02-2,59×, 2,01-2,52×. Corretto
+  anche "quattro corse" in "cinque".
+- BASSO (gstack): la prova negativa della traccia si fermava sull'impronta del banco, quindi nessun file mostrava che
+  la traccia vede di più. Aggiunto il guscio `istr` a `traccia.sh` (`risultati/traccia.txt`).
+- `risultati/traccia.txt` viene da `traccia.sh` lanciato nella cartella della quinta corsa dopo aver costruito
+  `istr-traccia` (le altre varianti sono quelle della quinta corsa); `rifai.sh` intero con `istr-traccia` non è stato
+  rilanciato (30 minuti e 8-11 GB per una variante di 4 secondi), quindi `risultati/rifai.txt` non ha ancora la riga
+  `istr-traccia`.

@@ -90,6 +90,12 @@ extern "C" int gu_ciclo(svBit resetn, svBit mem_ready, int mem_rdata, svBit pcpi
     Uscite v = u;
     if (prima.valid && !mem_ready && !prima.trap && resetn) v.valid = 0;
     metti(v, trap, valid, instr, addr, wdata, wstrb);
+#elif defined(GUSCIO_ISTR)
+    // errore che il banco non legge (proposto dalla revisione gstack del giro 4): mem_instr sbagliato nei cicli senza
+    // richiesta. L'impronta del banco non lo vede; la traccia completa (traccia.sh) sì
+    Uscite v = u;
+    if (!u.valid) v.instr ^= 1;
+    metti(v, trap, valid, instr, addr, wdata, wstrb);
 #else
     metti(u, trap, valid, instr, addr, wdata, wstrb);
 #endif

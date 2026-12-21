@@ -46,9 +46,7 @@ constexpr uint32_t A_VCPL = 0x80000000u, A_AVVIO = 0x80000001u, A_ERR = 0x800000
 
 struct Viste {                       // memorie simulate di un core (accesso diretto, senza cicli)
     const uint32_t *cp[4], *cn[4];   // banco: 4 copie della parte della pipeline (2.048) e della rete (256), 17 bit
-    const uint16_t *mem, *tab, *plen, *xn;
-    const uint64_t *im;
-    const uint32_t *xb;
+    const uint16_t *mem;             // (programma, tabella, buffer degli XSEND: letti con la porta dell'host)
 };
 
 using Eff = std::tuple<int, int, int, int, int, int>;   // vis, indice del core nel modello, tipo, chi, valore, riporto
@@ -120,11 +118,6 @@ struct Banco {
                     v.cn[j] = dati<uint32_t>(f, co + ".u_rf.cn" + std::to_string(j), "m");
                 }
                 v.mem = dati<uint16_t>(f, co, "mem");
-                v.tab = dati<uint16_t>(f, co, "tab");
-                v.plen = dati<uint16_t>(f, co, "plen");
-                v.xn = dati<uint16_t>(f, co, "xn");
-                v.im = dati<uint64_t>(f, co, "im");
-                v.xb = dati<uint32_t>(f, co, "xb");
             }
             auto &t = *fpga[f];
             t.rst = 1; tick(t); tick(t); t.rst = 0;
