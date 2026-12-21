@@ -183,3 +183,12 @@ nuovo (un'altra istanza di Claude, solo i file e la domanda). Solo rilievi prova
 - Corretti: BASSO (tutti e due) "dalle 15:23 alle 16:42 solo l'interprete" era falso (alle 15:26 è girata anche la
   prova delle conversioni, e le prove dei revisori); BASSO (esterno) il tempo totale non contava i giri dopo il primo.
   Ora la frase del §1 dice tutti e due.
+
+**Giro 4** (diff `1252b8b6..696e1c8e`, la frase sui tempi, due revisori nuovi).
+- gstack `review`: **pulito**, 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO. Revisore esterno: **pulito**, 0 rilievi.
+- Confermati: 10:59, 16:42, 5,7 ore, interprete dalle 15:23 (15:23 + 4.766 s ≈ 16:42), conversioni delle 15:26, prove
+  dei revisori fra 15:20 e 15:25, commit dei giri 2 e 3 dopo le 17:15.
+- Corretto: BASSO (gstack) la frase citava il giro 4 prima che fosse scritto: questa nota lo scrive.
+
+**In tutto: 4 giri.** Rilievi per giro (gstack + esterno): giro 1, 3 MEDI (uno dai due), 4 BASSI; giro 2, 4 BASSI;
+giro 3, 3 BASSI (uno dai due); giro 4, 1 BASSO. Nessun CRITICO né ALTO in nessun giro. Esito dell'ultimo giro: pulito.
