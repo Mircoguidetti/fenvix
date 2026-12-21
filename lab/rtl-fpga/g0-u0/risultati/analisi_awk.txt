@@ -1,0 +1,6 @@
+mediane us/ciclo: rtl-uvm20=12.114 gus-base=37.903 solo=36.828 rtl-base=0.642 gus-uvm17=47.877 rtl-uvm17=9.628 gus-uvm20=50.150
+G = 1.075 us/ciclo
+uvm17 modo 1: B 8.986 us, quota 7.7%, RT 0/2/10: 2.60 / 2.49 / 2.13, con G: 2.54 / 2.43 / 2.09
+uvm17 modo 2: B 9.974 us, quota 8.5%, RT 0/2/10: 2.56 / 2.46 / 2.11, con G: 2.51 / 2.40 / 2.07
+uvm20 modo 1: B 11.472 us, quota 9.6%, RT 0/2/10: 2.52 / 2.41 / 2.08, con G: 2.46 / 2.36 / 2.04
+uvm20 modo 2: B 12.247 us, quota 10.2%, RT 0/2/10: 2.49 / 2.39 / 2.06, con G: 2.44 / 2.34 / 2.03
