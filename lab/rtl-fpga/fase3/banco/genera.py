@@ -327,8 +327,8 @@ class Generatore:
                 base = ind - costante[fc][a]
             else:
                 base = self._base(base_max)
-                # predicato C[c] bit 0 (ISA §3): di solito la costante 1 (la LST scrive davvero), a volte la costante
-                # 0 o un registro qualsiasi; la LLD a t+L conta solo dopo una LST che scrive di sicuro
+                # predicato: bit 0 di V[c] (ISA §3, isa.csv): di solito la costante 1 (la LST scrive davvero), a
+                # volte la costante 0 o un registro qualsiasi; la LLD a t+L conta solo dopo una LST che scrive di sicuro
                 x = rnd.random()
                 val['c'] = PRED_1 if x < 0.6 else (PRED_0 if x < 0.75 else sorg(fc, t))
                 if val['c'] is None:

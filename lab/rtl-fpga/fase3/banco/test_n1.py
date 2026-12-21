@@ -7,7 +7,9 @@
    confrontati col modello a ogni Vcycle, e fotografie finali uguali);
 4. un comando a motore in corsa non fa niente e accende il bit 0 degli errori; l'host lo spegne;
 5. gli scontri nella rete accendono i bit 1-3 degli errori (solo RTL: programmi non validi);
-6. un core senza memoria (O8).
+6. un core senza memoria (O8);
+7. `NOP #n` fino a 65.535 e buffer degli XSEND pieno (4.096 voci): campi e misure che i programmi a caso non
+   raggiungono (le usano anche le prove dei guasti).
 Uso: python test_n1.py
 """
 import os
@@ -151,13 +153,46 @@ def prova_errori_della_rete():
         assert e == atteso, f'{nome}: errori {e:#06b}, attesi {atteso:#06b}'
         m.scrivi_host(0, A_ERR, atteso)
         assert m.leggi_host(0, A_ERR) == 0, nome
-    # e lo stesso programma senza scontro (il secondo SEND un ciclo dopo) non accende niente
-    core = {(0, 0): {'prog': [('SEND', dict(rd=1792, a=1, core=2))], 'init': [(1, 0x11)]},
-            (0, 1): {'prog': [('NOP', dict(n=2)), ('SEND', dict(rd=1793, a=1, core=2))], 'init': [(1, 0x22)]},
-            (0, 2): {'prog': []}}
-    m = rtl.Macchina(T.programma(core, L=L, NX=3, NY=1, W=64))
+        # lo stesso programma senza scontro (il secondo SEND un ciclo dopo) è valido: modello e RTL uguali, errori 0
+        core[(0, 1)]['prog'][0] = ('NOP', dict(n=2))
+        m = rtl.Macchina(T.programma(core, L=L, NX=NX, NY=NY, W=64))
+        m.vcycle()
+        assert m.leggi_host(0, A_ERR) == 0, f'{nome}: errori senza scontro'
+
+
+def prova_nop_lunghi():
+    """`NOP #n` su tutti i 16 bit del campo (ISA §7): n = 300, 511, 512, 4.095, 4.096, 32.768, 65.535, con un SET
+    dopo ognuno; il ciclo di ogni SET (nella traccia) dice se il core ha aspettato n cicli giusti."""
+    T = _test_modello()
+    prog = []
+    for i, n in enumerate((300, 511, 512, 4095, 4096, 32768, 65535)):
+        prog += [('NOP', dict(n=n)), ('SET', dict(rd=i + 1, v=n))]
+    p = T.programma({(0, 0): {'prog': prog}}, L=6, W=64)
+    m = rtl.Macchina(p)
     m.vcycle()
-    assert m.leggi_host(0, A_ERR) == 0
+    assert m.V[(0, 0)][7] == 65535
+
+
+def prova_buffer_xsend_pieno():
+    """buffer degli XSEND pieno: 4.096 XSEND in un Vcycle (un programma ha al più P = 4.096 parole, quindi il
+    buffer di 4.096 voci non si può riempire di più), caselle 0-4.095, tre consegnate a registri dell'host."""
+    T = _test_modello()
+    prog = [('XSEND', dict(a=1, slot=s)) for s in range(4096)]
+    dest = {0: [[0, 0, 1716]], 2047: [[0, 0, 1717]], 4095: [[0, 0, 2040]]}
+    scambi = [{'fpga': 0, 'casella': s, 'destinazioni': dest.get(s, [])} for s in range(4096)]
+    p = T.programma({(0, 0): {'prog': prog, 'init': [(1, 0x1234)]}}, L=6, W=64, scambi=scambi)
+    m = rtl.Macchina(p)
+    for _ in range(2):
+        m.vcycle()
+    assert m.V[(0, 0)][1716] == m.V[(0, 0)][1717] == m.V[(0, 0)][2040] == 0x1234
+    assert m.leggi_host(0, ind(0, 3, 33)) == 4096
+
+
+def _test_modello():
+    os.environ['FNX_ISA'] = '2'
+    sys.path.insert(0, os.path.join(os.path.dirname(QUI), 'modello', 'test'))
+    import test_modello as T
+    return T
 
 
 def prova_core_senza_memoria():

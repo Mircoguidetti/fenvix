@@ -175,10 +175,11 @@ struct Banco {
     void corri_rtl(int f) {
         auto &t = *fpga[f];
         scrivi(f, A_AVVIO, 1);
-        long guardia = 0;
+        long guardia = 0, corsa = 0;
         for (;;) {
             t.clk = 0; t.eval();
             if (t.o_corre) {
+                corsa++;
                 int vis = (int)t.o_ciclo + 1;
                 for (int c = 0; c < NC; c++) {
                     auto campo = [&](auto &x, int w) -> uint32_t {
@@ -209,6 +210,10 @@ struct Banco {
             if (t.o_stato == 0) break;
             if (++guardia > (long)m->p.vcpl + 64) throw Errore{"RTL: il Vcycle non finisce"};
         }
+        // durata (ISA §2: un Vcycle è VCPL cicli): VCPL cicli di corsa, dopo NPREP = 4 di preparazione
+        if (corsa != (long)m->p.vcpl || guardia + 1 != (long)m->p.vcpl + 4)
+            throw Errore{"RTL: Vcycle di " + std::to_string(corsa) + " cicli di corsa e " + std::to_string(guardia + 1) +
+                         " in tutto (attesi VCPL = " + std::to_string(m->p.vcpl) + " e VCPL + 4)"};
     }
 
     // bit k di un segnale Verilator (CData/SData/IData/QData o VlWide)
