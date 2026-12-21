@@ -23,7 +23,8 @@ PY=$FNX_STRUMENTI/venv/bin/python
 $PY -I "$QUI/guscio/prepara_pico.py" "$LAV"
 $PY -I "$QUI/u0/prepara_reg.py" "$LAV"
 bash "$QUI/costruisci.sh" "$LAV" rtl-base gus-base rtl-uvm17 gus-uvm17 rtl-uvm20 gus-uvm20 \
-  rotto-base sottile-base rotto-uvm17 sottile-uvm17 rotto-uvm20 sottile-uvm20 rtl-traccia gus-traccia sottile-traccia
+  rotto-base sottile-base rotto-uvm17 sottile-uvm17 rotto-uvm20 sottile-uvm20 rtl-traccia gus-traccia sottile-traccia \
+  istr-traccia
 VI=$FNX_STRUMENTI/inst/share/verilator/include
 g++ -std=c++17 -O2 -I"$LAV" -I"$VI/vltstd" "$QUI/guscio/solo_motore.cpp" "$QUI/guscio/guscio_pico.cpp" \
   -L"$LAV" -lmotore -Wl,-rpath,"$LAV" -o "$LAV/solo_motore"
