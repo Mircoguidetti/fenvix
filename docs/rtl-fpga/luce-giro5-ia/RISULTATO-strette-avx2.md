@@ -44,9 +44,10 @@ AVX2 vale **1,63 volte** la strada generica (da 1,57 a 1,83). A 8 tile 3,97×, a
 - Con AVX-512 acceso le parole strette fanno qui 6,77× a 16 tile (ieri 6,62× su un'altra macchina): senza AVX-512 si
   perde circa un terzo (36% a 16 tile: 4,31 / 6,77 = 0,64; 33% a 4 e 8 tile).
 
-**Tempi contro la stima:** stima 1 giorno (4 h mie, 5 h di macchina). Fatto in circa 5,7 ore di orologio
-(10:59-16:42 UTC), di cui la maggior parte di macchina (compilazioni, misure, e dalle 15:23 alle 16:42 solo
-l'interprete a 16 tile). Il lavoro mio è stato più
+**Tempi contro la stima:** stima 1 giorno (4 h mie, 5 h di macchina). Fino al giro 1 di revisione compreso: circa 5,7 ore di
+orologio (10:59-16:42 UTC), di cui la maggior parte di macchina (compilazioni, misure, interprete a 16 tile dalle
+15:23 alle 16:42, con accanto la prova delle conversioni delle 15:26 e le prove dei revisori). I giri 2-4 di revisione
+sono venuti dopo (ultimo commit dopo le 17:15). Il lavoro mio è stato più
 corto della stima perché il metodo e le prove di ieri si sono usati da fuori così come sono. Rilettura da capo: §5.
 
 ## 2. Come è fatto
@@ -173,3 +174,12 @@ nuovo (un'altra istanza di Claude, solo i file e la domanda). Solo rilievi prova
   - BASSO (gstack): tempi del §1 superati dall'interprete a 16 tile (finito 16:42); ora 10:59-16:42 (§1). L'ora di
     partenza dell'interprete è 15:23 (prima scritto 15:17).
   - BASSO (esterno): "si perde circa un terzo" era 36% a 16 tile; ora scritto (§1).
+
+**Giro 3** (diff `9cd32aa0..1252b8b6`, solo testo, due revisori nuovi).
+- gstack `review`: **pulito**, 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO. Revisore esterno: **pulito**, 0 CRITICO, 0 ALTO,
+  0 MEDIO, 2 BASSI.
+- Confermati: conteggi delle istruzioni con la regola nuova (`codice_conversioni.py` rifatto, uscita identica), 49,5%,
+  36% e 33%, 15:23 e 16:42, 5,7 ore.
+- Corretti: BASSO (tutti e due) "dalle 15:23 alle 16:42 solo l'interprete" era falso (alle 15:26 è girata anche la
+  prova delle conversioni, e le prove dei revisori); BASSO (esterno) il tempo totale non contava i giri dopo il primo.
+  Ora la frase del §1 dice tutti e due.
