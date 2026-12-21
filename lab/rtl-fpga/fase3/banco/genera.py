@@ -30,15 +30,17 @@ ISTR = ['SET', 'ADD', 'ADDC', 'SUB', 'SUBB', 'GETC', 'MUL', 'MULH', 'AND', 'OR',
 SORGENTI = {'ADD': 'ab', 'ADDC': 'abc', 'SUB': 'ab', 'SUBB': 'abc', 'GETC': 'a', 'MUL': 'ab', 'MULH': 'ab',
             'AND': 'ab', 'OR': 'ab', 'XOR': 'ab', 'SHL': 'a', 'SHR': 'a', 'SRA': 'a', 'FSHR': 'ab', 'SLICE': 'a',
             'SEQ': 'ab', 'SLTU': 'ab', 'SLTS': 'ab', 'MUX': 'cab', 'LUT': 'abcd', 'SEND': 'a', 'XSEND': 'a',
-            'LLD': '', 'LST': 'bc', 'SET': ''}
+            'LLD': '', 'LST': 'b', 'SET': ''}        # il c della LST lo sceglie _istruzione
 BORDI = [0, 1, 2, 0x7FFF, 0x8000, 0x8001, 0xFFFE, 0xFFFF]
 
 # registri riservati di ogni core
 COSTANTI = list(range(1700, 1716))          # valori iniziali, mai scritti: indirizzi di LLD/LST
 HOST_P = list(range(1716, 1740))            # scritti solo dall'host (ingressi, scambi), parte della pipeline
 HOST_N = list(range(2040, 2048))            # scritti solo dall'host, parte della rete
+PRED_1, PRED_0 = 1740, 1741                 # costanti 1 e 0, mai scritte: predicato delle LST noto al generatore
 LAVORO_P = list(range(0, 48)) + [1791, 1790, 1500, 1024]   # destinazioni della pipeline
-LAVORO_N = [RETE, RETE + 1] + list(range(RETE + 2, RETE + 40))   # destinazioni dei SEND (1.792 sempre fra i primi)
+# destinazioni dei SEND (1.792 sempre fra i primi; anche registri alti, fino a 2.039, per tutti gli 8 bit di rd)
+LAVORO_N = [RETE, RETE + 1] + list(range(RETE + 2, RETE + 40)) + [1855, 1919, 1983, 2000, 2015, 2031, 2039]
 
 
 class Copertura(collections.Counter):
@@ -46,9 +48,16 @@ class Copertura(collections.Counter):
     VOCI = ['NOP'] + ISTR + ['lettura a t+L', 'lettura a t+L+h+1', 'L-1 in volo nello stesso core',
                              'LLD a t+L dopo LST stesso indirizzo', 'collegamento x', 'collegamento y',
                              'giro del toro', 'r1791 scritto', 'r1791 letto', 'r1792 scritto', 'r1792 letto']
+    # campi larghi (ISA §7): ogni bit dei campi deve contare almeno qualche volta. Soglie più basse, perché alcune
+    # voci vengono solo dai tori grandi (64 core), dalle memorie grandi o dai programmi lunghi (P = 4.096 parole).
+    LARGHE = {'casella XSEND >= 256': 50, 'casella XSEND >= 4.096': 50, 'SEND a un registro >= 1.856': 50,
+              'base >= 64': 50, 'base >= 4.096': 50, 'NOP n >= 256': 20, 'core di arrivo >= 16': 50,
+              'programma > 2.048 parole': 1}
 
     def mancano(self):
-        return {v: self[v] for v in self.VOCI if self[v] < self.SOGLIA}
+        m = {v: self[v] for v in self.VOCI if self[v] < self.SOGLIA}
+        m.update({v: self[v] for v, s in self.LARGHE.items() if self[v] < s})
+        return m
 
 
 class Generatore:
@@ -80,7 +89,7 @@ class Generatore:
         init = {}
         for fc in cores:
             vals = [rnd.choice([0, 1, 2, 3, 5, 8, 13, 21, 30, self.W - 1, self.W // 2]) for _ in COSTANTI]
-            init[fc] = list(zip(COSTANTI, [v % self.W for v in vals]))
+            init[fc] = list(zip(COSTANTI, [v % self.W for v in vals])) + [(PRED_1, 1), (PRED_0, 0)]
             init[fc] += [(r, rnd.choice(BORDI + [rnd.randrange(1 << 16)])) for r in rnd.sample(LAVORO_P, 12)]
         costante = {fc: dict(init[fc][:len(COSTANTI)]) for fc in cores}
         cop = collections.Counter()
@@ -103,7 +112,7 @@ class Generatore:
             elif esatti and rnd.random() < 0.5:
                 r = rnd.choice(esatti)[0]
             else:
-                pool = LAVORO_P + LAVORO_N[:12] + HOST_P[:6] + HOST_N[:3] + COSTANTI[:4]
+                pool = LAVORO_P + LAVORO_N[:12] + LAVORO_N[-3:] + HOST_P[:6] + HOST_N[:3] + COSTANTI[:4]
                 for _ in range(20):
                     r = rnd.choice(pool)
                     if leggibile(fc, r, t):
@@ -155,8 +164,11 @@ class Generatore:
                 if libero[fc] > t:
                     continue
                 if t + L > V or rnd.random() > self.densita:      # attesa (anche lunga)
-                    n = 1 if rnd.random() < 0.7 else rnd.randint(2, 9)
+                    x = rnd.random()
+                    n = 1 if x < 0.7 else (rnd.randint(2, 9) if x < 0.995 else rnd.randint(256, max(256, V // 8)))
                     n = min(n, V - t) if t < V else 1
+                    if n >= 256:
+                        cop['NOP n >= 256'] += 1
                     prog[fc].append(('NOP', {'n': n}))
                     libero[fc] = t + n
                     cop['NOP'] += 1
@@ -164,7 +176,7 @@ class Generatore:
                 fatto = False
                 for _tentativo in range(6):
                     letture = []
-                    pronta = any(g == fc and t0 + L == t for (g, _i), t0 in mem_lst.items())
+                    pronta = any(g == fc and t0 + L == t and sicura for (g, _i), (t0, sicura) in mem_lst.items())
                     if pronta and _tentativo == 0 and rnd.random() < 0.7:
                         nome = 'LLD'                  # LLD proprio a t+L dopo una LST
                     else:
@@ -183,6 +195,11 @@ class Generatore:
                 libero[fc] = t + 1
                 if in_volo[(fc, t)] >= L - 1:
                     cop['L-1 in volo nello stesso core'] += 1
+        for fc in cores:
+            if len(prog[fc]) > 4096:
+                raise ValueError(f'programma di {len(prog[fc])} parole: P = 4.096 (VCPL troppo lungo)')
+            if len(prog[fc]) > 2048:
+                cop['programma > 2.048 parole'] += 1
         # documento
         doc = {'isa': 2, 'F': F, 'NX': NX, 'NY': NY, 'R': R, 'Rn': RN, 'W': self.W, 'P': 4096, 'L': L, 'vcpl': V,
                'core': [], 'scambi': [], 'ingressi': {}}
@@ -228,6 +245,13 @@ class Generatore:
     def valori_ingressi(self):
         return {n: self.rnd.choice([0, (1 << w) - 1, self.rnd.randrange(1 << w)]) for n, w in self.ingressi.items()}
 
+    def _base(self, base_max):
+        """base (15 bit, ISA §7): di solito piccola (indirizzi vicini: LLD dopo LST), a volte su tutta la memoria."""
+        x = self.rnd.random()
+        if x < 0.7 or base_max < 8:
+            return self.rnd.randint(0, min(base_max, 7))
+        return base_max if x < 0.8 else self.rnd.randint(0, base_max)
+
     # ------------------------------------------------------------------------------------------------ istruzione
     def _istruzione(self, fc, t, nome, sorg, scrivibile, costante, mem_lst, segna, percorso, link, arrivi, caselle,
                     cop, V):
@@ -258,13 +282,28 @@ class Generatore:
                 if giro:
                     cop['giro del toro'] += 1
                 val.update(core=d, rd=rd)
+                if rd >= 1856:
+                    cop['SEND a un registro >= 1.856'] += 1
+                if d >= 16:
+                    cop['core di arrivo >= 16'] += 1
                 return val
             return None
         if nome == 'XSEND':
-            libere = [s for s in range(64) if (f, s) not in caselle]
-            if not libere or t + L > V:
+            if t + L > V:
                 return None
-            s = rnd.choice(libere)
+            # caselle su tutti i 16 bit (ISA §7): piccole, oltre 255, oltre 4.095, i bordi
+            for _ in range(8):
+                x = rnd.random()
+                s = (rnd.randrange(64) if x < 0.5 else rnd.randrange(256, 4096) if x < 0.7
+                     else rnd.choice([255, 256, 4095, 4096, 0x7FFF, 0x8000, 0xFFFF, rnd.randrange(4096, 1 << 16)]))
+                if (f, s) not in caselle:
+                    break
+            else:
+                return None
+            if s >= 256:
+                cop['casella XSEND >= 256'] += 1
+            if s >= 4096:
+                cop['casella XSEND >= 4.096'] += 1
             caselle[(f, s)] = fc
             val['slot'] = s
             return val
@@ -275,22 +314,34 @@ class Generatore:
                 return None
             # LLD proprio a t+L dopo una LST dello stesso indirizzo, quando c'è
             if nome == 'LLD':
-                pronte = [ind for (g, ind), t0 in mem_lst.items() if g == fc and t0 + L == t]
+                pronte = [ind for (g, ind), (t0, sicura) in mem_lst.items() if g == fc and t0 + L == t and sicura]
                 pronte = [ind for ind in pronte if ind >= costante[fc][a]]
                 if pronte and rnd.random() < 0.7:
                     ind = rnd.choice(pronte)
                     cop['LLD a t+L dopo LST stesso indirizzo'] += 1
                 else:
-                    ind = costante[fc][a] + rnd.randint(0, min(base_max, 7))
-                t0 = mem_lst.get((fc, ind))
+                    ind = costante[fc][a] + self._base(base_max)
+                t0 = mem_lst.get((fc, ind), (None,))[0]
                 if t0 is not None and t0 + 1 <= t < t0 + L:
                     return None
                 base = ind - costante[fc][a]
             else:
-                base = rnd.randint(0, min(base_max, 7))
-                mem_lst[(fc, costante[fc][a] + base)] = t
+                base = self._base(base_max)
+                # predicato C[c] bit 0 (ISA §3): di solito la costante 1 (la LST scrive davvero), a volte la costante
+                # 0 o un registro qualsiasi; la LLD a t+L conta solo dopo una LST che scrive di sicuro
+                x = rnd.random()
+                val['c'] = PRED_1 if x < 0.6 else (PRED_0 if x < 0.75 else sorg(fc, t))
+                if val['c'] is None:
+                    return None
+                mem_lst[(fc, costante[fc][a] + base)] = (t, val['c'] == PRED_1)
+                cop['LST che scrive' if val['c'] == PRED_1 else 'LST che non scrive' if val['c'] == PRED_0
+                    else 'LST con predicato qualsiasi'] += 1
             val['a'] = a
             val['base'] = base
+            if base >= 64:
+                cop['base >= 64'] += 1
+            if base >= 4096:
+                cop['base >= 4.096'] += 1
             if nome == 'LST':
                 return val
         if nome == 'SET':

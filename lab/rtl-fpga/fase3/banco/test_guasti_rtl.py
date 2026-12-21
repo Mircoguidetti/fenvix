@@ -5,7 +5,8 @@ riga cambiata, una libreria del banco costruita da quella copia, poi le prove: p
 (L = 6, due Vcycle ciascuno) e le prove di N1 (`test_n1.py`). Il guasto è preso se una prova si ferma (differenza
 col modello, errore della macchina, prova fallita). Un guasto che non compila è un errore della lista, non un guasto
 preso. Le stesse prove, senza guasti, devono passare (prima riga).
-Uso: python test_guasti_rtl.py [--programmi 40] [--solo TESTO]
+Uso: python test_guasti_rtl.py [--programmi 40] [--solo TESTO] [--parte K/N]
+(--parte: solo i guasti K, K + N, K + 2N, ... dell'elenco, da 0; per dividere la prova fra più processi)
 """
 import argparse
 import os
@@ -66,6 +67,10 @@ GUASTI = {
     'messaggio da muovere in x e in y perso': (N, "wire lx = l_v && serve_x(l_dst);", "wire lx = l_v && serve_x(l_dst) && !serve_y(l_dst);"),
     'giro del toro sbagliato': (M, "localparam int NXM = ((X + NX - 1) % NX) + Y * NX;", "localparam int NXM = ((X + NX + 1) % NX) + Y * NX;"),
     'arrivo con il valore di x-1': (N, "assign a_val = la ? l_val : (xa ? ix_val : iy_val);", "assign a_val = la ? l_val : ix_val;"),
+    'scontro sul collegamento x non segnalato': (N, "assign e_x = attivo && lx && xx;", "assign e_x = 1'b0;"),
+    'scontro sul collegamento y non segnalato': (N, "assign e_y = attivo && (32'(ly) + 32'(xy) + 32'(yy) > 1);",
+                                                 "assign e_y = 1'b0;"),
+    'due arrivi non segnalati': (N, "assign e_arr = attivo && (32'(la) + 32'(xa) + 32'(ya) > 1);", "assign e_arr = 1'b0;"),
     # banco dei registri (copia temporanea del file di N4: il file vero non si tocca)
     'banco: copia 1 non scritta': (RF, "copia_bram_256 #(11) cp1 (clk, wep, wap, wdp, ra1, p1);", "copia_bram_256 #(11) cp1 (clk, 1'b0, wap, wdp, ra1, p1);"),
     'banco: parte della rete letta dalla pipeline': (RF, "assign rd2 = s2 ? n2 : p2;", "assign rd2 = p2;"),
@@ -81,6 +86,16 @@ GUASTI = {
     'host: buffer XSEND letto al posto dopo': (C, "q_ctl <= {32'b0, xb[h_off[XB-1:0]]};", "q_ctl <= {32'b0, xb[h_off[XB-1:0] + 1'b1]};"),
     'host: buffer XSEND non azzerato': (C, "if (prep_inizio) xn <= '0;", "if (1'b0) xn <= '0;"),
     'host: VCPL non scritto': (M, "vcpl <= h_wd[31:0];", "vcpl <= vcpl;"),
+    # larghezza dei campi (ISA §7): un campo tagliato si vede solo con valori grandi (programmi lunghi, memorie grandi,
+    # 64 core, caselle e registri alti, NOP lunghi: le prove in `prove` qui sotto)
+    'campo: indirizzo del programma su 11 bit': (C, "assign im_ra = pc[PB-1:0];", "assign im_ra = {1'b0, pc[PB-2:0]};"),
+    'campo: base su 6 bit': (C, "s1_base <= testa[14:0];", "s1_base <= {9'b0, testa[5:0]};"),
+    'campo: casella su 6 bit': (C, "s1_slot <= testa[36:21];", "s1_slot <= {10'b0, testa[26:21]};"),
+    'campo: casella su 8 bit': (C, "s1_slot <= testa[36:21];", "s1_slot <= {8'b0, testa[28:21]};"),
+    'campo: core d\'arrivo su 4 bit': (C, "SEND:  begin t1 = 3'd4; chi1 = {5'b0, s1_core}; end",
+                                     "SEND:  begin t1 = 3'd4; chi1 = {12'b0, s1_core[3:0]}; end"),
+    'campo: NOP n su 8 bit': (C, "? coda[c_testa][47:32] : 16'd1;", "? {8'b0, coda[c_testa][39:32]} : 16'd1;"),
+    'campo: registro d\'arrivo su 6 bit': (C, "st_rd[2] <= s1_rd[7:0];", "st_rd[2] <= {2'b0, s1_rd[5:0]};"),
     # banco di prova
     'banco: core senza memoria non controllato': (B, "if ((op == 21 || op == 22) && !mem_c(c))", "if (false)"),
 }
@@ -104,17 +119,42 @@ def prepara(cartella, guasto):
     rtl._LIBRERIE.clear()
 
 
+# programmi a caso per i campi larghi: (seme, NX, NY, W, VCPL)
+# (778004: più di 2.048 parole; 778001: 5 NOP lunghi; insieme coprono ogni voce di genera.Copertura.LARGHE)
+LARGHI = [(778004, 1, 1, 32768, 4000), (778001, 1, 1, 32768, 4000), (778002, 2, 2, 32768, None),
+          (778003, 8, 8, 64, None)]
+
+
 def prove(programmi):
-    for n in range(programmi):
-        g = genera.Generatore(777000 + n, 3, 3, 6, W=64)
+    casi = [(777000 + n, 3, 3, 64, None) for n in range(programmi)] + LARGHI
+    cop = genera.Copertura()
+    for seme, NX, NY, W, V in casi:
+        g = genera.Generatore(seme, NX, NY, 6, W=W, vcpl=V)
         p = g.programma()
+        cop.update(g.ultima)
         m = rtl.Macchina(p)
         for _ in range(2):
             m.scrivi_ingressi(g.valori_ingressi())
             m.vcycle()
+    manca = [v for v in cop.LARGHE if not cop[v]]
+    assert not manca, f'prove dei guasti: campi larghi non coperti {manca}'
     for nome, f in vars(test_n1).items():
         if nome.startswith('prova_'):
             f()
+
+
+def bit_coda_vuota(cartella):
+    """il bit 4 degli errori (coda del programma vuota) non si accende con nessun programma: qui si controlla che lo
+    accenda il guasto "coda del programma corta" (un Vcycle del solo RTL con la porta dell'host)."""
+    prepara(cartella, GUASTI['coda del programma corta'])
+    g = genera.Generatore(777000, 3, 3, 6, W=64)
+    m = rtl.Macchina(g.programma())
+    m.scrivi_host(0, test_n1.A_AVVIO, 1)
+    while m.leggi_host(0, test_n1.A_STATO) != 0:
+        pass
+    e = m.leggi_host(0, test_n1.A_ERR)
+    assert e & 0b10000, f'bit 4 non acceso dal guasto "coda del programma corta" (errori {e:#07b})'
+    print(f'bit 4 (coda vuota): acceso dal guasto "coda del programma corta" (errori {e:#07b})', flush=True)
 
 
 ORIG_RTL = list(rtl.SORGENTI_RTL)
@@ -125,8 +165,11 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument('--programmi', type=int, default=40)
     a.add_argument('--solo')
+    a.add_argument('--parte', default='0/1')
     a = a.parse_args()
-    elenco = [(None, None)] + [(k, v) for k, v in GUASTI.items() if not a.solo or a.solo in k]
+    k_parte, n_parti = (int(x) for x in a.parte.split('/'))
+    scelti = [(k, v) for k, v in GUASTI.items() if not a.solo or a.solo in k]
+    elenco = [(None, None)] + scelti[k_parte::n_parti]
     presi, non_presi = 0, []
     t0 = time.time()
     with tempfile.TemporaryDirectory() as d:
@@ -141,7 +184,7 @@ def main():
                 if 'Verilator fallito' in str(e) or 'compilazione' in str(e):
                     raise SystemExit(f'il guasto "{nome}" non compila:\n{str(e)[-2000:]}')
                 esito = f'RuntimeError {e}'
-            except (rtl.DifferenzaRTL, AssertionError, rtl.ErroreModello, ValueError) as e:
+            except (rtl.DifferenzaRTL, AssertionError) as e:      # un errore del modello o del generatore non conta
                 esito = f'{type(e).__name__}: {str(e)[:160]}'
             if nome is None:
                 if esito:
@@ -154,6 +197,8 @@ def main():
             else:
                 non_presi.append(nome)
                 print(f'NON PRESO {nome}', flush=True)
+        if k_parte == 0 and not a.solo:
+            bit_coda_vuota(d)
     print(f'test_guasti_rtl: {len(elenco) - 1} guasti, {presi} presi, {len(non_presi)} non presi {non_presi} '
           f'({time.time() - t0:.0f} s)')
     return 1 if non_presi else 0

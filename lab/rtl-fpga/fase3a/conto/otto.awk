@@ -69,6 +69,7 @@ END {
     f = lx / cx; al = lw + 2 * lr; bl = W / bw + RLO / br; ah = 1.5 * (lw + 3 * lr) + 404; bh = 1.5 * (W / bw + RHI / br)
     tl = al + f * bl; th = ah + f * bh
     printf "lr10, byte del 64 core x %.2f (R5, STIMATO): PCIM diretto t_x(8) fra %.2f e %.2f µs\n", f, tl / 1000, th / 1000
+    printf "lr10 caso pesante con il lettore medio invece del massimo: %.2f µs\n", (ah + f * 1.5 * (W / bw + RLO / br)) / 1000
     pr = log(34865 / 3291) / log(1470854 / 32565); f2 = exp(pr * log(f))   # crescita della fase 2 (FRA-FPGA.md), come otto.py
     printf "lr10, byte del 64 core x %.2f (crescita della fase 2, esponente %.2f, STIMATO): PCIM diretto t_x(8) fra %.2f e %.2f µs\n", f2, pr, (al + f2 * bl) / 1000, (ah + f2 * bh) / 1000
     for (q = 1; q <= nch; q++) {

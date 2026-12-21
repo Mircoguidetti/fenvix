@@ -60,6 +60,17 @@ grep -qF "  64core-F8-k96 (VCPL 5135), PCIM diretto: 250 MHz 0.89-1.37" <<<"$P" 
 # 1,5 x 4000 + 404 + f x 1,5 x (4000 + 3584) = 44186 ns
 grep -qF "lr10, byte del 64 core x 3.32 (R5, STIMATO): PCIM diretto t_x(8) fra 19.18 e 44.19 µs" <<<"$P" || { echo "ERRATO: lr10 a mano (python)"; ok=0; }
 grep -qF "lr10, byte del 64 core x 3.32 (R5, STIMATO): PCIM diretto t_x(8) fra 19.18 e 44.19 µs" <<<"$(awk -v dati=$DATI -f $QUI/otto.awk $TAR $T/mano.txt)" || { echo "ERRATO: lr10 a mano (awk)"; ok=0; }
+# lr10 a mano, le altre righe: esponente ln(34865/3291) / ln(1470854/32565) = 0,6194, f2 = 3,3212 ^ 0,6194 = 2,1034:
+# 3000 + 2,1034 x 4871,6 = 13247, 6404 + 2,1034 x 11376 = 30332 ns; lettore medio 6404 + 3,3212 x 1,5 x (4000 + 871,6)
+# = 30674 ns; fattore massimo k 96 a 250 MHz, t_max = 35958 - 5135 / 0,25 = 15418 ns: (15418 - 3000) / 4871,6 = 2,55 e
+# (15418 - 6404) / 11376 = 0,79
+AM=$(awk -v dati=$DATI -f $QUI/otto.awk $TAR $T/mano.txt)
+for r in "lr10, byte del 64 core x 2.10 (crescita della fase 2, esponente 0.62, STIMATO): PCIM diretto t_x(8) fra 13.25 e 30.33 µs" \
+         "lr10 caso pesante con il lettore medio invece del massimo: 30.67 µs" \
+         "lr10 64core-F8-k96, fattore massimo dei byte per margine 1 (caso leggero e pesante): 250 MHz 2.55 e 0.79"; do
+  grep -qF "$r" <<<"$P" || { echo "MANCA (python, lr10 a mano): $r"; ok=0; }
+  grep -qF "$r" <<<"$AM" || { echo "MANCA (awk, lr10 a mano): $r"; ok=0; }
+done
 grep -qF "Chiamate di misura buttate perché con errori: 1 (errori=1)" <<<"$P" || { echo "MANCA: chiamata con errori buttata"; ok=0; }
 # (2b) una chiamata buona e poi una con errori: vale la buona, nei due modi
 awk '/INIZIO_MISURA/{n++} n==2' $T/mano.txt > $T/buona.txt; awk '/INIZIO_MISURA/{n++} n==1' $T/mano.txt > $T/cattiva.txt

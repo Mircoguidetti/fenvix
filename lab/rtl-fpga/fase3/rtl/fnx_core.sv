@@ -70,8 +70,8 @@ module fnx_core #(
     SLTS = 19, MUX = 20, LLD = 21, LST = 22, SEND = 23, XSEND = 24, LUT = 30;   // LUT: codici 30 e 31 (63:60 = 1111)
 
   // ---------------------------------------------------------------- programma, coda, testa
-  logic [63:0] im [0:P-1] /*verilator public_flat_rw*/;
-  logic [PB:0] plen /*verilator public_flat_rw*/;      // parole di programma (0 .. P)
+  logic [63:0] im [0:P-1];
+  logic [PB:0] plen;     // parole di programma (0 .. P)
   logic [PB:0] pc;
   logic [PB-1:0] im_ra;
   logic [63:0] im_q;
@@ -162,7 +162,7 @@ module fnx_core #(
   end
 
   // tabella delle funzioni
-  logic [15:0] tab [0:31] /*verilator public_flat_rw*/;
+  logic [15:0] tab [0:31];
 
   wire [15:0] A = rd0[15:0], B = rd1[15:0], Cv = rd2[15:0], D = rd3[15:0];
   wire        Cc = rd2[16];
@@ -286,8 +286,8 @@ module fnx_core #(
   endgenerate
 
   // buffer degli XSEND
-  logic [31:0] xb [0:XD-1] /*verilator public_flat_rw*/;
-  logic [XB:0] xn /*verilator public_flat_rw*/;
+  logic [31:0] xb [0:XD-1];
+  logic [XB:0] xn;
   wire x_we = tu_v && tu == 3'd5;
   always_ff @(posedge clk) begin
     if (prep_inizio) xn <= '0;

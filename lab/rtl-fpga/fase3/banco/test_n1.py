@@ -5,7 +5,9 @@
    lunghezza del programma, registri della macchina;
 3. fotografia: letta con la porta, ripristinata in una macchina nuova, la corsa dopo è uguale (stato e traccia
    confrontati col modello a ogni Vcycle, e fotografie finali uguali);
-4. un comando a motore in corsa non fa niente e accende il bit 0 degli errori; l'host lo spegne.
+4. un comando a motore in corsa non fa niente e accende il bit 0 degli errori; l'host lo spegne;
+5. gli scontri nella rete accendono i bit 1-3 degli errori (solo RTL: programmi non validi);
+6. un core senza memoria (O8).
 Uso: python test_n1.py
 """
 import os
@@ -113,6 +115,49 @@ def prova_comando_in_corsa():
         pass
     assert m.leggi_host(0, A_ERR) == 0
     assert m.leggi_host(0, A_NVC) == 1
+
+
+def prova_errori_della_rete():
+    """bit 1-3 del registro degli errori (CL-bozza §errori): due messaggi sullo stesso collegamento x, sullo stesso
+    collegamento y, due arrivi nello stesso core nello stesso ciclo. Programmi che il compilatore non deve dare (ISA
+    §4): il modello li rifiuterebbe, quindi qui corre solo l'RTL, con la porta dell'host. Il bit 4 (coda del
+    programma vuota) non si accende con nessun programma: lo accende solo un guasto (test_guasti_rtl.py,
+    "coda del programma corta")."""
+    os.environ['FNX_ISA'] = '2'
+    sys.path.insert(0, os.path.join(os.path.dirname(QUI), 'modello', 'test'))
+    import test_modello as T
+    L = 6
+    casi = {
+        # 3 x 1: il SEND di 0 verso 2 passa dal nodo 1 al ciclo L + 1, quando 1 manda il suo verso 2 (collegamento x)
+        'collegamento x': (3, 1, 0b0010),
+        # 1 x 3: lo stesso sui collegamenti y
+        'collegamento y': (1, 3, 0b0100),
+        # 2 x 1: il SEND di 0 verso 1 arriva al ciclo L + 1, quando 1 manda un SEND a sé stesso (due arrivi)
+        'due arrivi': (2, 1, 0b1000),
+    }
+    for nome, (NX, NY, atteso) in casi.items():
+        dst = 2 if NX * NY == 3 else 1
+        core = {(0, 0): {'prog': [('SEND', dict(rd=1792, a=1, core=dst))], 'init': [(1, 0x11)]},
+                (0, 1): {'prog': [('NOP', dict(n=1)), ('SEND', dict(rd=1793, a=1, core=dst))], 'init': [(1, 0x22)]}}
+        if dst == 2:
+            core[(0, 2)] = {'prog': []}
+        p = T.programma(core, L=L, NX=NX, NY=NY, W=64)
+        m = rtl.Macchina(p)
+        assert m.leggi_host(0, A_ERR) == 0
+        m.scrivi_host(0, A_AVVIO, 1)
+        while m.leggi_host(0, A_STATO) != 0:
+            pass
+        e = m.leggi_host(0, A_ERR)
+        assert e == atteso, f'{nome}: errori {e:#06b}, attesi {atteso:#06b}'
+        m.scrivi_host(0, A_ERR, atteso)
+        assert m.leggi_host(0, A_ERR) == 0, nome
+    # e lo stesso programma senza scontro (il secondo SEND un ciclo dopo) non accende niente
+    core = {(0, 0): {'prog': [('SEND', dict(rd=1792, a=1, core=2))], 'init': [(1, 0x11)]},
+            (0, 1): {'prog': [('NOP', dict(n=2)), ('SEND', dict(rd=1793, a=1, core=2))], 'init': [(1, 0x22)]},
+            (0, 2): {'prog': []}}
+    m = rtl.Macchina(T.programma(core, L=L, NX=3, NY=1, W=64))
+    m.vcycle()
+    assert m.leggi_host(0, A_ERR) == 0
 
 
 def prova_core_senza_memoria():
