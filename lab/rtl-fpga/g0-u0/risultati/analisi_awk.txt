@@ -1,0 +1,7 @@
+35 corse valide, impronta unica 68aff4b0567ced7e
+mediane us/ciclo: rtl-uvm20=11.969 gus-base=37.435 solo=36.732 rtl-base=0.623 gus-uvm17=47.848 rtl-uvm17=9.631 gus-uvm20=50.184
+G = 0.703 us/ciclo
+uvm17 modo 1: B 9.008 us, quota 7.7%, RT 0/2/10: 2.60 / 2.49 / 2.13, con G: 2.56 / 2.45 / 2.10
+uvm17 modo 2: B 10.413 us, quota 8.8%, RT 0/2/10: 2.55 / 2.44 / 2.10, con G: 2.51 / 2.41 / 2.07
+uvm20 modo 1: B 11.346 us, quota 9.5%, RT 0/2/10: 2.52 / 2.42 / 2.08, con G: 2.48 / 2.38 / 2.05
+uvm20 modo 2: B 12.749 us, quota 10.6%, RT 0/2/10: 2.48 / 2.38 / 2.05, con G: 2.44 / 2.35 / 2.03

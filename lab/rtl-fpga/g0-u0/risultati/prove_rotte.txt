@@ -1,0 +1,6 @@
+rotto-base: fallisce come deve (uscita 1, UVM_ERROR -); nessun riassunto; G0 base: ERRORE: nessun trap in 1000000 cicli;
+sottile-base: fallisce come deve (uscita 1, UVM_ERROR -); cicli 621533, accessi 153693, scritture 11075, testo "ok\n", fine 3331305460, impronta cc24953d101cd4ef; G0 base: ERRORE;
+rotto-uvm17: fallisce come deve (uscita 0, UVM_ERROR 5); cicli 0, accessi 326412, scritture 683, testo "", fine 0, impronta 7b7be821e2cf026e; nessun trap in 1000000 cicli;testo "", atteso "ok\n";fine 0, atteso 3331305460;cicli 0, attesi 621533;impronta 7b7be821e2cf026e, attesa 68aff4b0567ced7e;
+sottile-uvm17: fallisce come deve (uscita 0, UVM_ERROR 1); cicli 621533, accessi 153693, scritture 11075, testo "ok\n", fine 3331305460, impronta cc24953d101cd4ef; impronta cc24953d101cd4ef, attesa 68aff4b0567ced7e;
+rotto-uvm20: fallisce come deve (uscita 0, UVM_ERROR 5); cicli 0, accessi 326412, scritture 683, testo "", fine 0, impronta 7b7be821e2cf026e; nessun trap in 1000000 cicli;testo "", atteso "ok\n";fine 0, atteso 3331305460;cicli 0, attesi 621533;impronta 7b7be821e2cf026e, attesa 68aff4b0567ced7e;
+sottile-uvm20: fallisce come deve (uscita 0, UVM_ERROR 1); cicli 621533, accessi 153693, scritture 11075, testo "ok\n", fine 3331305460, impronta cc24953d101cd4ef; impronta cc24953d101cd4ef, attesa 68aff4b0567ced7e;

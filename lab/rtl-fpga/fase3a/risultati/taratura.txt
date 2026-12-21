@@ -1,0 +1,11 @@
+# Taratura del generatore PCIM di AWS (cl_tst.sv c0671419) in Verilator 5.054, memoria host finta (banco/prove.sh)
+# M1 = a(n) + LR; M2 - M1 = LW + b(n); n = beat da 64 B; cicli di 4 ns. MISURATO sul modello, non sulla F2.
+# Non contiene il registro AXI fra generatore e shell (axi_register_slice di cl_pcim_mstr.sv, IP Xilinx non disponibile).
+beat a(n) b(n)
+1 5 3
+2 6 4
+4 8 6
+8 12 10
+16 20 18
+32 36 34
+64 68 66
