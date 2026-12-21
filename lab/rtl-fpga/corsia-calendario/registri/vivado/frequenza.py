@@ -24,7 +24,7 @@ def leggi(nome):
         if len(p) >= 4 and p[1] == 'totali_tempi':
             d = dict(x.split('=') for x in p[3:])
             corse[p[2]].update({k: float(v) for k, v in d.items()})
-        if len(p) >= 3 and p[1] == 'corsa_uscita':
+        if len(p) >= 4 and p[1] == 'corsa_uscita':
             corse[p[2]]['uscita'] = p[3]
     return corse
 
@@ -65,6 +65,11 @@ def main():
             v4 = int(r.split('VCPL ')[1].split(',')[0])
         t2, t4 = v2 / f2, v4 / f4
         print(c, v2, v4, round(v4 / v2, 3), round(t2, 3), round(t4, 3), '%+.1f%%' % (100 * (t2 / t4 - 1)))
+        b = fmax['g8_n4_l2_p3.2']   # seconda stima della frequenza di Lf 2 (corsa a 3,2 ns)
+        g = json.load(open(os.path.join(REG, 'vincolo-%s_Lf2_s2-gruppi2-n4.json' % c)))['fpga'][0]['vcpl_vincolato']
+        tg = g / 250.0              # due gruppi da 4 con Lf 2: un gruppo da 4 regge a 4,0 ns
+        print('   Lf 4 contro Lf 2 a %.1f MHz: %+.1f%%; due gruppi da 4 (Lf 2, 250 MHz): VCPL %d, %.3f us, Lf 4 %+.1f%%'
+              % (b, 100 * ((v2 / b) / t4 - 1), g, tg, 100 * (tg / t4 - 1)))
 
 
 if __name__ == '__main__':

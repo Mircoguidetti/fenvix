@@ -3,9 +3,10 @@
 Richiesta: Mirco, 19/12 13:47 UTC ("Si"): sintesi gratuita del banco a gruppo (8 porte di scrittura, circa 16 di
 lettura, 365-1.931 registri), controllo della piena frequenza, piano B con due gruppi da 4. Piano approvato: `PIANO.md`
 versione 7 (4.096 registri, scelta di Mirco del 19/12 16:14 UTC). Corsa di Vivado su AWS: sì di Mirco del 19/12 18:40
-UTC (circa 1,4 €, al più 1,8 €), fatta il 21/12: costo STIMATO 1,08 € (macchina accesa circa 68 minuti, fino a
-`raccogli.sh`, perché `sulla_macchina.sh` r. 54 la lascia accesa fino al tetto; `vivado/costo_aws.py`; la cifra vera
-è nella bolletta di Mirco). Il resto del lavoro: 0 €. Codice in `lab/rtl-fpga/corsia-calendario/registri/`, documenti
+UTC (circa 1,4 €, al più 1,8 €), fatta il 21/12: costo STIMATO 1,08 € (macchina accesa al più 68 minuti: accesa alle 09:02 dalla console, terminata da
+`raccogli.sh` prima delle 10:10:53, ora del messaggio di Mirco, perché `sulla_macchina.sh` r. 54 la lascia accesa fino
+al tetto; limite basso 0,52 € se si fosse spenta alla fine della corsa; `vivado/costo_aws.py`; la cifra vera è nella
+bolletta di Mirco). Il resto del lavoro: 0 €. Codice in `lab/rtl-fpga/corsia-calendario/registri/`, documenti
 qui; il motore, il compilatore, l'interprete e i file delle fasi non sono cambiati: si usano da fuori.
 
 **Cosa vendiamo e a chi** (`PIANO-v4.md`): ore di simulazione RTL più veloci di Verilator, dentro la CI, a startup di
@@ -27,7 +28,7 @@ DICHIARATO (venditore).
 - **STIMATO:** il costo in core normali per FPGA (formula di N4); i due incroci fra la corsia e i core normali (non
   nel Verilog); le 8 memorie di programma (8 URAM); il VCPL del Rocket a 64 core con i vincoli, 2.243 (FPGA più
   lenta; FPGA 6 e 7 non misurate, §3).
-- **MISURATO con Vivado** (AWS, 21/12, 4 corse, `registri/vivado/risultati/riassunto-aws-20261221.txt`): WNS e WHS
+- **MISURATO con Vivado** (AWS, 21/12, 4 corse, `registri/vivado/risultati/riassunto-aws-20261221.txt`, flusso predefinito di Vivado): WNS e WHS
   della corsia da sola (con l'involucro che registra ingressi e uscite) a 4,0 e 3,2 ns; la frequenza massima da quei
   WNS è STIMATA (1000/(periodo − WNS)).
 - **NON verificato:** la frequenza della corsia insieme agli incroci e ai core normali nella stessa FPGA (Vivado ha
@@ -52,9 +53,13 @@ DICHIARATO (venditore).
   −0,229 ns a 4,0 ns, cioè circa 236 MHz (STIMATO). **Con Lf 4 regge**: WNS +0,399 ns a 4,0 ns (circa 278 MHz,
   STIMATO). Un gruppo da 4 posti con Lf 2 regge di poco (WNS +0,087 ns). **Soluzione: Lf 4.** Con i vincoli dei banchi
   Lf 4 costa da −2,7% a +5,6% di VCPL (MISURATO: 674 contro 666 sul Rocket piccolo, 789 contro 747 sul Rocket grande,
-  1.851 contro 1.902 sul Rocket a 6 core), ma a 250 MHz invece di 236 il tempo per Vcycle è uguale o migliore: +4,5%,
-  +0,1%, +8,6% (STIMATO dalla frequenza, `registri/vivado/frequenza.py`). Contro il compilatore di oggi con Lf 4:
-  2,46×, 2,06×, 2,10×.
+  1.851 contro 1.902 sul Rocket a 6 core), ma a 250 MHz invece di 236 il tempo per Vcycle è migliore sul Rocket
+  piccolo e su quello a 6 core (+4,5% e +8,6%) e alla pari sul Rocket grande (+0,1%, dentro l'incertezza: con la
+  seconda stima della frequenza di Lf 2, 240,8 MHz, diventa −1,7%) (STIMATO, `registri/vivado/frequenza.py`).
+  Contro i due gruppi da 4 (che reggono i 250 MHz) Lf 4 vince sul Rocket piccolo e su quello a 6 core (+2,8% e +3,9%)
+  e perde dell'1,3% sul Rocket grande; scelgo Lf 4 per il margine di tempo (0,399 ns contro 0,087), che serve quando
+  nella FPGA entrano anche incroci e core normali (deciso da Claude, da rivedere). Contro il compilatore di oggi con
+  Lf 4: 2,46×, 2,06×, 2,10×.
 
 ## 2. Porte e registri (passo 1, MISURATO)
 
@@ -200,19 +205,22 @@ bit con `LUT` = 30 e la voce `f` in un campo suo, `rd` e a, b, c, d da 12 bit): 
 dei core veloci si scrive con il core vero (fase 3).
 
 **Frequenza (MISURATO con Vivado, 21/12).** Corsa su AWS (m7i.4xlarge, Vivado 2025.2, xcvu47p-fsvh2892-2-e) fatta da
-Mirco con i file sotto; 4 corse su 4 finite (31 minuti, 0 macchine e 0 dischi rimasti). Riassunto completo in
+Mirco con i file sotto; 4 corse su 4 finite in 31 minuti (`FNX|FINE`); 0 macchine e 0 dischi rimasti (uscita di
+`raccogli.sh` incollata da Mirco, RIPORTATO, `registri/vivado/risultati/raccogli-aws-20261221.txt`). Riassunto completo in
 `registri/vivado/risultati/riassunto-aws-20261221.txt`, conti in `registri/vivado/risultati/frequenza.txt`
 (`frequenza.py`).
 
 | Corsa | Periodo | WNS | WHS | Regge | Frequenza massima (STIMATO) | LUT (Vivado) | FF | Percorso peggiore |
 |---|---|---|---|---|---|---|---|---|
-| 8 posti, 4 copie, Lf 2 | 4,0 ns | −0,229 | 0,019 | **no** | 236,5 MHz | 18.721 | 2.623 | indirizzo → operando, 11 livelli |
+| 8 posti, 4 copie, Lf 2 | 4,0 ns | −0,229 | 0,019 | **no** | 236,5 MHz | 18.721 | 2.623 | codice → maschera, OR degli indirizzi, LUTRAM → operando, 11 livelli |
 | 8 posti, 4 copie, Lf 4 | 4,0 ns | **+0,399** | 0,019 | **sì** | 277,7 MHz | 18.593 | 3.839 | dato dell'host → LUTRAM, 1 livello |
-| 4 posti, 4 copie, Lf 2 | 4,0 ns | +0,087 | 0,020 | sì | 255,6 MHz | 7.316 | 1.337 | indirizzo → operando, 10 livelli |
-| 8 posti, 4 copie, Lf 2 | 3,2 ns | −0,952 | 0,015 | no | 240,8 MHz | 19.065 | 2.623 | indirizzo → operando, 11 livelli |
+| 4 posti, 4 copie, Lf 2 | 4,0 ns | +0,087 | 0,020 | sì | 255,6 MHz | 7.316 | 1.337 | codice → operando, 10 livelli |
+| 8 posti, 4 copie, Lf 2 | 3,2 ns | −0,952 | 0,015 | no | 240,8 MHz | 19.065 | 2.623 | codice o campo b → operando, 10-11 livelli |
 
 Secondo modo per la forma Lf 2: la corsa a 3,2 ns dà 240,8 MHz contro 236,5 della corsa a 4,0 ns (1,9% di
-differenza): la corsia a 8 posti con Lf 2 sta sotto i 250 MHz in tutte e due. Vivado conta meno LUT di Yosys (18.721
+differenza): la corsia a 8 posti con Lf 2 sta sotto i 250 MHz in tutte e due. Tutte e due usano il flusso
+predefinito di `prova.tcl` (`opt_design`, `place_design`, `route_design` senza direttive e senza `phys_opt_design`): un
+flusso più spinto potrebbe recuperare parte degli 0,229 ns, non è provato. Vivado conta meno LUT di Yosys (18.721
 contro 28.729 per la forma Lf 2), quindi il costo in core del §5 (0 core) resta valido con margine.
 
 Cosa costa il piano B (Lf 4) nel calendario, con i vincoli dei banchi (MISURATO; Lf 2 dalla tabella del §3, Lf 4 da
@@ -226,10 +234,17 @@ tempo per Vcycle con Lf 2 a 236,5 MHz e Lf 4 a 250 MHz (STIMATO):
 | Rocket a 6 core k 256 | 1.902 | 1.851 | 0,973 | 8,044 | 7,404 | +8,6% |
 
 Il Rocket a 6 core Lf 2 è la corsa corta (stesse opzioni della corsa Lf 4); con la corsa lunga (1.831) Lf 4 resta più
-veloce del 4,6%. Nelle due corse Lf 4 nuove `verifica_banchi` è vuota, nessuna copia manca, banco più pieno 96 e 109
+veloce del 4,6%. Sensibilità: con la seconda stima di Lf 2 (240,8 MHz) Lf 4 è +2,6%, −1,7%, +6,7%; il Rocket grande è
+quindi alla pari, dentro l'incertezza della frequenza (circa 2%) e del calendario (un seme per forma; sul Rocket a 6
+core corta e lunga differiscono del 3,7%).
+
+Confronto con il piano C misurato, due gruppi da 4 con Lf 2 a 250 MHz (VCPL dalla tabella del §3): 693, 779 e 1.924
+cicli, cioè 2,772, 3,116 e 7,696 µs; Lf 4 è più veloce del 2,8% e del 3,9% sul Rocket piccolo e su quello a 6 core,
+più lento dell'1,3% sul Rocket grande. Scelta: Lf 4, perché vince su 2 chip su 3 e ha 0,399 ns di margine contro
+0,087 (gli incroci e i core normali nella stessa FPGA allungano i fili; deciso da Claude, da rivedere). Nelle due corse Lf 4 nuove `verifica_banchi` è vuota, nessuna copia manca, banco più pieno 96 e 109
 su 256. Lf 4 conviene finché il suo VCPL resta sotto 1,057 volte quello di Lf 2 (250/236,5): il Rocket grande è al
-limite (1,056). Se il chip vero sta sopra, il piano C è il gruppo da 4 posti (regge a 4,0 ns, due gruppi costano dallo
-0,5% al 12% di VCPL, §3).
+limite (1,056). Se sul chip vero Lf 4 perde, il piano C sono i due gruppi da 4 posti (reggono a 4,0 ns e sul Rocket
+grande sono già più veloci dell'1,3%).
 
 Prima della corsa: Yosys non misura i tempi e Vivado qui non si può
 installare. In `registri/vivado/` (copie adattate dei file di `vivado-licenza/`, la prova del 19/12): involucro che
@@ -295,3 +310,10 @@ stimabile) corretti.
 medi, 1 BASSO. Revisore esterno: **PULITO**, 0 critici, 0 alti, 0 medi, 1 BASSO. Il basso comune: l'intestazione non
 elencava fra gli STIMATI il VCPL del Rocket a 64 core con i vincoli; aggiunto. Aggiunta anche l'ora dell'ultima
 scrittura della corsa vincolata (00:15). Queste due righe le rilegge il prossimo giro, insieme ai risultati di Vivado.
+
+**Giro 7** (frequenza di Vivado e Lf 4 nel calendario vincolato, commit 20dd48b4, `gstack/giro7.md`; riletti anche i
+due bassi del giro 6, giusti). gstack: **PULITO**, 0 critici, 0 alti, 1 MEDIO (manca il confronto di Lf 4 con i due
+gruppi da 4, già misurati), 4 BASSI. Revisore esterno: **PULITO**, 0 critici, 0 alti, 1 MEDIO ("uguale o migliore"
+non regge sul Rocket grande con la seconda stima della frequenza), 2 BASSI. Tutti corretti (confronto con i due gruppi
+e sensibilità nel §5, `frequenza.py`; uscita di `raccogli.sh` salvata; commento del costo allineato; percorsi descritti
+dal codice operativo; flusso predefinito di Vivado dichiarato).

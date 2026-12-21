@@ -1,0 +1,9 @@
+# Uscita di raccogli.sh del 21/12, RIPORTATA: copiata dal messaggio di Mirco nel progetto (21/12 10:10:53 UTC), righe
+# fuori dal riassunto FNX. Il riassunto FNX completo è in riassunto-aws-20261221.txt.
+shutting-down
+terminata
+== controllo finale
+macchine della prova non terminate: 0
+dischi della prova rimasti: 0
+# Ora di accensione dalla console della macchina (MISURATO): cloud-init "finished at Mon, 21 Dec 2026 09:34:07" con
+# il contatore del kernel a 1892,86 s, quindi accensione alle 09:02:34 circa.
