@@ -1,4 +1,4 @@
-# A2: meno parole scambiate fra le FPGA per i contatori del 64 core (piano v2, 21/12/2026)
+# A2: meno parole scambiate fra le FPGA per i contatori del 64 core (piano v3, 21/12/2026)
 
 ## Cosa ha verificato / cosa NON ha verificato
 
@@ -12,10 +12,17 @@
   costa quindi una casella intera.
 - **Provato dai due revisori del giro 1 (prototipi in `/tmp`, non salvati nel repo; si rifanno nei passi 2-4):** la
   trasformazione dà lo stesso circuito su 20 cicli e 3 semi, e il compilatore della fase 2 la accetta. Con la
-  divisione di prima le parole scendono da 34.865 a 20.165, cioè esattamente la stima, e il VCPL a k 96 scende da 5.376
-  a 5.058. Con la divisione rifatta da capo le parole sono 20.220-20.252, ma il VCPL sale a 5.838-5.965
-  (`gstack/01-plan-eng-review.md`, `gstack/01b-revisore-esterno.md`).
-- **NON verificato:** k 80; il rumore di KaHyPar con semi diversi; t_x e margini con la matrice vera (passi 4-5).
+  divisione di prima le parole scendono da 34.865 a 20.165, cioè esattamente la stima. Il VCPL a k 96 con la stessa
+  divisione è venuto 5.058 in un prototipo e 5.314 in un altro, contro 5.376 di oggi (senza spostamento). Con la
+  divisione rifatta da capo le parole sono 20.220-20.252 e il VCPL 5.838-5.965 (`gstack/01*.md`, `gstack/02b*.md`).
+- **Rumore del compilatore (MISURATO dal revisore del giro 2):** due FNX-IR che fanno la stessa cosa, con la stessa
+  divisione e le stesse parole, danno VCPL 5.058 e 5.314 (+4,8 %; una FPGA si sposta del 35 %). Spostare tutti gli id
+  di 1 non cambia niente, quindi il compilatore non va a caso: dipende da nomi o posizioni dei registri nuovi. Per
+  questo il passo 4 misura il rumore anche nella divisione fissata (sez. 3).
+- **Matrice vera di oggi (MISURATA dal revisore del giro 2):** il lettore più carico riceve 9.792 B per ciclo, non i
+  35.840 B del caso massimo usato nella fase 3a.
+- **NON verificato:** k 80; quanto vale il rumore; t_x e margini con la matrice vera (passi 4-5); che lr10 abbia
+  la stessa parte di contatori stretti del 64 core (sez. 3).
 
 ## 1. Cosa si è trovato (MISURATO)
 
@@ -43,17 +50,22 @@ torna alle altre FPGA. È il piano B4, il più caro.
 
 Si trasforma il FNX-IR **prima** della divisione, con un programma nostro, da fuori (`a2/impacchetta.py`, che usa
 `fase1/fnxir/fnx.py` com'è). Nessun file del compilatore, del motore o dell'interprete cambia.
-- **Gruppi:** i contatori da 1 bit dello stesso bus, in ordine di indice nel nome (`count_0`, `count_1`, ...), a 16
-  per volta. Nel 64 core i gruppi sono tutti pieni: 2.048 = 128 × 16 e 192 = 12 × 16. Il programma accetta anche un
+- **Gruppi:** i contatori da 1 bit dello stesso bus, in ordine di indice nel nome, a 16 per volta. Il primo
+  contatore si chiama `count` (senza numero) e vale come indice 0, poi `count_1`, `count_2`, ...; il programma si
+  ferma se un indice manca o è doppio. Un gruppo si fa solo con contatori dello stesso padrone nella divisione di
+  oggi (nel 64 core succede sempre: controllato dal revisore del giro 2), e il registro nuovo va in quella FPGA nella
+  divisione fissata. Nel 64 core i gruppi sono tutti pieni: 2.048 = 128 × 16 e 192 = 12 × 16. Il programma accetta anche un
   gruppo finale più corto, che diventa un registro più stretto.
 - **Registro nuovo:** si chiama `<prefisso>/tl2axi4/count_pacco_<n>` e il bit j è il contatore numero 16 n + j. Il nome
   contiene `tl2axi4/count`, quindi `albero_contatori.py` lo conta ancora tra i contatori.
 - **Valore iniziale e next:** valore iniziale = i 16 valori iniziali al loro bit; next = `concat` dei 16 next, con il
   bit 15 per primo.
 - **Letture:** ogni lettura del vecchio contatore diventa `extract` del suo bit.
-- **Controlli che fermano il programma:** nessun contatore `interno`, nessuno usato come next diretto, uscita o
-  scrittura di memoria, larghezza 1, ordine topologico rispettato (i `concat` dei next vanno dopo tutti i next).
-- I due contatori da 4 bit restano come sono.
+- **Controlli che fermano il programma:** nessun contatore da impacchettare è `interno` o è usato come next diretto,
+  uscita o scrittura di memoria; ordine topologico rispettato (i `concat` dei next vanno dopo tutti i next). Ognuno di
+  questi controlli ha un caso di prova che lo fa scattare (passo 3).
+- Si impacchettano solo i contatori da 1 bit: i due da 4 bit (`count_64`, `count_65` del bus `sbus`) restano come
+  sono, senza errore.
 - **Uguaglianza:** il circuito fa la stessa cosa ciclo per ciclo, perché in FNX-IR un registro ha solo valore iniziale
   e next, e il reset sta già dentro il next. Lo prova il passo 3.
 
@@ -80,10 +92,19 @@ Il piano v1 decideva con "il VCPL non sale più dell'1 %". Era sbagliato, per du
 `fase3a/conto/otto.py`. Il t_x viene dalla matrice vera, il VCPL dalla compilazione.
 - Si confronta il caso di oggi con A2, a k 80 e a k 96, a 250 e 375 MHz, per il 64 core e per lr10 (byte di lr10 da
   quelli del 64 core come nella fase 3a, R5).
-- **A2 tiene** se il margine con A2 è più alto di quello di oggi nel caso pesante e non più basso di più del rumore
-  nel caso leggero.
-- Il rumore è la differenza fra i semi di KaHyPar (passo 4). Se una differenza sta dentro il rumore, si scrive
-  "uguale", non "meglio" o "peggio".
+- **Rumore:** per ogni caso, il campo fra il più basso e il più alto di 3 compilazioni dello stesso circuito:
+  - divisione fissata (a): 3 FNX-IR uguali con i registri in ordine diverso (oggi: ordine di oggi e due ordini
+    mescolati con un seme; A2: lo stesso, più il nome dei registri nuovi cambiato), perché il revisore del giro 2 ha
+    visto che lì il VCPL dipende da nomi e posizioni;
+  - divisione rifatta (b): 3 semi di KaHyPar, sia oggi sia con A2.
+- **Un caso** (k, chip, divisione, con o senza spostamento) dice "A2 meglio" se il campo di A2 sta tutto sopra quello
+  di oggi, "peggio" se sta tutto sotto, "uguale" se i campi si toccano. Il clock non cambia il verdetto (revisore del
+  giro 2), quindi si guarda 250 MHz e si stampa anche 375.
+- **Verdetto:** A2 tiene se, nella divisione che il compilatore userà (la migliore fra (a) e (b) per quel k), il caso
+  pesante del 64 core è "meglio" a k 80 e a k 96, e nessun caso leggero è "peggio". Altrimenti si va al piano B.
+- **lr10 con A2 non è una misura:** il t_x di lr10 viene dai byte del 64 core per 3,32 (R5). Con A2 si dà quindi un
+  intervallo: da "A2 non toglie niente in lr10" (byte di lr10 di oggi) a "A2 toglie la stessa parte del 64 core".
+  Quanto vale davvero si sa solo con il FNX-IR di lr10, che oggi non c'è.
 
 ## 4. Lavori, in ordine, con la stima (senior, lavoro per lavoro)
 
@@ -93,7 +114,7 @@ Il piano v1 decideva con "il VCPL non sale più dell'1 %". Era sbagliato, per du
 | 2 | `a2/impacchetta.py` (sez. 2), con i suoi controlli | 3 h | circa 150 righe; un prototipo dei revisori esiste, ma si riscrive nel repo, con nomi e ordine dei bit fissati |
 | 3 | `a2/uguali.py`: la prova che i due FNX-IR fanno la stessa cosa | 4 h | vedi sotto |
 | 4 | Misura | 4 h di lavoro, circa 2-3 h di macchina | vedi sotto |
-| 5 | Conto: `fase3a/conto/otto.py` e `otto.awk` leggono la matrice vera (opzione nuova, il conto di oggi resta) e rifanno t_x, margini e lr10 | 3 h | i due modi devono dare gli stessi numeri; `prova_otto.sh` ha un caso a mano con una matrice piccola |
+| 5 | Conto: `fase3a/conto/otto.py` e `otto.awk` leggono la matrice vera e il VCPL misurato (due opzioni nuove; senza, il conto di oggi resta com'è e il VCPL viene da `fase2/numeri/dati.txt`, che non si cambia) e rifanno t_x, margini, campi del rumore e lr10 | 4 h | i due modi devono dare gli stessi numeri; `prova_otto.sh` ha un caso a mano con una matrice piccola |
 | 6 | `RISULTATI-A2.md` e revisioni (gstack `review` completo + revisore esterno, fino a "pulito") | 8 h | 2-3 giri, come per la fase 3a |
 
 **Passo 3, la prova di uguaglianza:**
@@ -105,42 +126,48 @@ Il piano v1 decideva con "il VCPL non sale più dell'1 %". Era sbagliato, per du
   superano i 15 GB della macchina (revisore, misurato).
 - **Controllo diretto:** per ogni contatore vecchio, l'`extract` che lo sostituisce legge lo stesso bit in cui il
   `concat` del next lo mette.
-- **Stati scelti apposta:** a ogni seme, per ogni registro nuovo, un contatore a 1 e gli altri a 0, così uno
-  spostamento di un bit si vede sempre.
+- **Stati scelti apposta:** al seme s, in ogni registro nuovo, il contatore al posto s mod 16 vale 1 e gli altri 0:
+  con 20 semi ogni posto è provato almeno una volta, così uno spostamento di un bit si vede sempre.
 - **Mutanti che devono far fallire la prova:** due bit scambiati nel `concat`; un `extract` sul bit sbagliato.
-- **Caso fatto a mano:** un FNX-IR piccolo con 17 contatori finti, cioè un gruppo pieno e uno da 1 bit.
+- **Caso fatto a mano:** un FNX-IR piccolo con 17 contatori finti da 1 bit (il primo si chiama `count`) e uno da
+  4 bit, cioè un gruppo pieno, uno da 1 bit e uno lasciato com'è.
+- **Casi che devono fermare `impacchetta.py`:** un contatore `interno`, uno usato come uscita, uno come next diretto,
+  uno come scrittura di memoria, un indice mancante.
 
 **Passo 4, la misura:**
 - **Programma:** `a2/misura.py`, che avvolge da fuori `compila_fpga` come fa `fase2/analisi/albero_contatori.py` e
   stampa `info['coppie']` (la matrice 8 × 8, che il compilatore calcola già), il VCPL di ogni FPGA, le parole dei
-  contatori e il tempo.
+  contatori, le parole dei registri da meno di 16 bit (per B3) e il tempo.
 - **Due divisioni, sempre:**
   - (a) la divisione di prima, fissata: `dividi_fpga(fissa=...)` vuole la FPGA di **tutti** i pozzi. Si prende la
     divisione di oggi intera e i registri che cambiano nome (`anticipa/<id>`, dopo `catene_mux`) si abbinano per
     l'ordine delle loro `memr`, come ha fatto il revisore. Così si vede l'effetto di A2 da solo;
   - (b) la divisione rifatta da capo da KaHyPar. Così si vede l'effetto di A2 più la divisione.
-- **Corse:** k 80 e k 96; oggi e con A2; (a) e (b). Per il rumore, (b) con 3 semi di KaHyPar. Sono circa 10 corse da
-  12-15 min ciascuna (misura dei revisori; la fase 2 dava 18-22 min con il riparto dei registri), una alla volta per
-  la memoria (picco 5-6 GB).
-- **Spostamento:** ogni corsa con e senza lo spostamento della fase 2 (`--senza-sposta`), perché la fase 2 usa lo
-  spostamento a k 96.
+- **Corse:** 2 k (80, 96) × 2 circuiti (oggi, A2) × 2 divisioni × 3 per il rumore = 24 compilazioni. La divisione
+  di KaHyPar non dipende da k, quindi in (b) si fa una volta per seme e circuito e si riusa per i due k (6 divisioni
+  da circa 6-8 min). Una compilazione dura circa 9-15 min (misure dei revisori: 545-923 s), una alla volta per la
+  memoria (picco 5-6 GB): circa 5-6 h di macchina, che girano mentre si scrive il conto.
+- **Spostamento:** non serve una corsa a parte. Lo spostamento della fase 2 tiene il VCPL di prima (`vcpl_prima` in
+  `sposta.py`), quindi ogni corsa con lo spostamento dà tutti e due i numeri.
 
-Totale: circa 22 h di lavoro, cioè circa 3 giorni con le revisioni, 0 €. Si usa questa macchina (4 core, 15 GB).
+Totale: circa 23 h di lavoro, cioè circa 3 giorni con le revisioni, 0 €. Si usa questa macchina (4 core, 15 GB).
 
 ## 5. Piano B, dal meno caro
 
 - **B1, se con la divisione rifatta il VCPL della FPGA padrona dei contatori sale e i margini scendono:** si usa la
   divisione (a), cioè quella di prima con A2. Costa 0, perché si misura già nel passo 4. Va scritto come passo del
-  compilatore: "la divisione fra FPGA tiene i padroni del giro prima" (da passare al thread del compilatore).
+  compilatore: "si divide prima di impacchettare, poi si impacchetta dentro ogni FPGA" (da passare al thread del
+  compilatore), che vale anche per un chip nuovo.
 - **B2, se il VCPL sale per le istruzioni in più** (lo si vede in (a)): si cambiano i primi 4 livelli dell'albero.
   Invece di 15 `mux` per scegliere 1 bit fra 16, si usano uno spostamento e un `extract` (`shru` + `extract`), con i
   4 selettori più bassi come indice. Funziona solo se i 16 bit di un registro sono le 16 foglie di un sotto-albero:
   - nel bus `mbus` il primo livello sceglie fra `count_{2k+1}` e `count_{2k}`, quindi con l'ordine per indice del
     nome ci sono;
-  - nel bus `sbus` le coppie dello stesso `mux` distano 64, quindi lì l'ordine va cambiato.
-  Si prova sul FNX-IR come sopra: +1 giorno.
+  - nel bus `sbus` no: le coppie dello stesso `mux` distano 64, e nei gruppi di 16 foglie ci sono anche costanti e
+    un `or` (revisore del giro 2), quindi lì B2 non si fa; i contatori di `sbus` sono 192 su 2.240.
+  Si prova sul FNX-IR come sopra, solo per `mbus`: +1 giorno.
 - **B3, impacchettare tutti i registri stretti scambiati**, non solo i contatori: dopo la divisione, i registri da
-  meno di 16 bit con lo stesso padrone e gli stessi lettori vanno nella stessa casella. Il passo 4 misura già quante
+  meno di 16 bit con lo stesso padrone e gli stessi lettori vanno nella stessa casella. Il passo 4 stampa quante
   parole sono di registri stretti, quindi si sa prima quanto vale: +1 giorno.
 - **B4, l'idea della fase 2: l'albero solo nella FPGA dei contatori.** Serve un secondo scambio nello stesso ciclo
   (i selettori arrivano alla FPGA 3 con lo scambio di oggi, il risultato torna con uno scambio in più). Costa circa un
