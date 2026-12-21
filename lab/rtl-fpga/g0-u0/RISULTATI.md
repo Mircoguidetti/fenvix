@@ -244,6 +244,7 @@ ALTO), aggiunto nel giro 2 insieme alla prova `sottile`.
 | 4 | commit `6fbc8165` (correzioni del giro 3) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO (`gstack/07-review-giro4.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 0 BASSO (`gstack/08-revisore-esterno-giro4.md`) |
 | 5 | commit `3da2abec` (correzioni del giro 4) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 3 BASSO (`gstack/09-review-giro5.md`) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`gstack/10-revisore-esterno-giro5.md`) |
 | 6 | commit `a1216b89` (correzioni del giro 5) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`gstack/11-review-giro6.md`) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`gstack/12-revisore-esterno-giro6.md`) |
+| 7 | commit `c94316a7` (correzioni del giro 6) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`gstack/13-review-giro7.md`) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`gstack/14-revisore-esterno-giro7.md`) |
 
 Correzioni del giro 1 (tutte fatte in questo commit):
 - ALTO (gstack 1) e MEDIO (esterno M1): l'impronta non era controllata da nessun programma e le prove rotte non
@@ -310,13 +311,19 @@ Correzioni del giro 5 (solo testi, commenti e due file di prova in `risultati/`;
 - BASSO (gstack 3): `Null pointer dereferenced` e l'ultimo tag di Verilator ora hanno un file
   (`risultati/u0_rotti.txt`, dalla quinta corsa; `risultati/verilator_tag.txt`, rifatto il 21/12 alle 17:19 UTC). Gli
   orari dei 53 minuti restano senza file: scritto.
+- Note: commenti di `costruisci.sh` e `traccia.sh` aggiornati con le varianti `-traccia` e `istr`.
 
 Correzioni del giro 6 (solo testi e un commento; nessun codice che misura cambiato):
 - BASSO (gstack e esterno, lo stesso): la frase "l'impronta copre i bit che il banco legge" restava in tre punti
-  (sezione della traccia completa, sezione U0, commento di `atteso_impronta` in `pico_pkg.sv`). Ora dice "i bit che il
-  banco usa per rispondere (`banco_pico.usate`, non `mem_instr`)". Prova dei due revisori: un guscio che sbaglia
+  (sezione della traccia completa, sezione U0, commento di `atteso_impronta` in `pico_pkg.sv`). Ora i tre punti
+  parlano dei bit che il banco usa per rispondere (`banco_pico.usate`, non `mem_instr`). Prova: un guscio che sbaglia
   `mem_instr` in ogni ciclo con richiesta passa il banco UVM con l'impronta del chip e la traccia completa lo prende
-  (`520f5ae30a1ee389` contro `05a0b1b32028b015`, MISURATO dal revisore gstack del giro 6, cartella cancellata).
+  (`520f5ae30a1ee389` contro `05a0b1b32028b015`, MISURATO dal revisore gstack del giro 6 e rifatto dall'esterno del
+  giro 7, cartelle cancellate; l'esterno del giro 6 cita la corsa del giro 5).
 - Note dei revisori, non rilievi, lasciate così: `risultati/u0_rotti.txt` è copiato a mano dai log della quinta corsa
   (`rifai.sh` non lo rifà); `risultati/verilator_tag.txt` ha solo gli ultimi tre tag.
-- Note: commenti di `costruisci.sh` e `traccia.sh` aggiornati con le varianti `-traccia` e `istr`.
+
+Correzioni del giro 7 (solo testo):
+- BASSO (gstack e esterno, lo stesso): la riga "Note: commenti di `costruisci.sh` e `traccia.sh`..." era finita sotto
+  il giro 6; è del giro 5 ed è tornata lì. Nota dell'esterno: la prova del giro 6 l'aveva misurata solo il revisore
+  gstack; scritto.
