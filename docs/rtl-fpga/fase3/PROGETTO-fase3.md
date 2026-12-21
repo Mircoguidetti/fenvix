@@ -41,11 +41,12 @@ Due confronti, tutti e due a ogni corsa:
    cicli.
 2. **Ogni Vcycle:** a fine Vcycle il banco confronta **tutto** lo stato di ogni core (V e C dei 2.048 registri, le W
    parole di memoria) con il modello, leggendolo direttamente dalle memorie simulate (accesso del simulatore, senza
-   cicli). In più, ai Vcycle 0, 1, 2, all'ultimo e ogni N, lo stesso stato si legge con la porta dell'host N1 e deve
-   essere uguale. La porta è una per FPGA e legge un core alla volta (una parola per ciclo): leggere tutto, registri
-   e W parole di memoria, costa 116-385 volte un Vcycle (RIPORTATO, `gstack/02-plan-eng-review-giro2.md` B1). N si
-   sceglie per ogni chip perché le letture con N1 costino al più il 10% della corsa (STIMATO: per Rocket N di
-   qualche migliaio), e si scrive con la corsa.
+   cicli). In più lo stesso stato si legge con la porta dell'host N1 e deve essere uguale. La porta è una per FPGA e
+   legge un core alla volta (una parola per ciclo): una lettura completa costa k · (R + W) / VCPL Vcycle, cioè circa
+   251 Vcycle su PicoRV32 (k 8, VCPL 587) e 957 su Rocket (k 64, VCPL 1.232) con W = 16.384 (STIMATO, numeri dei
+   rapporti del giro 3). Quindi: sulle prove a caso e dirette (pochi core, W piccolo) a ogni Vcycle; sui chip veri
+   al Vcycle 0, all'ultimo e ogni N, con N scelto perché le letture ogni N costino al più il 10% della corsa. Le due
+   fisse su Rocket costano da sole circa l'8% di 24.000 Vcycle: la quota vera di N1 si scrive con la corsa.
 
 La traccia non va su file: il banco la confronta nello stesso processo, ciclo per ciclo, mentre la produce (su
 PicoRV32 sarebbero circa 34 GB per corsa, RIPORTATO da `gstack/revisore-esterno-piano-giro1.md` R4). La traccia del
@@ -97,7 +98,9 @@ la revisione finale da capo di tutto il codice. Dopo ogni parte: commit e push s
   `LLD` legge la memoria qualche ciclo dopo t: con un programma valido è lo stesso valore (una `LST` che cambiasse
   quell'indirizzo in quei cicli sarebbe in volo al ciclo t, che è un errore per ISA §2).
 - **Rete senza code né arbitri:** in ogni nodo il collegamento x prende il messaggio nuovo o quello che arriva da x − 1
-  e deve ancora andare in x; il collegamento y quello che ha finito x; l'arrivo al più uno. Il compilatore garantisce
+  che devono ancora andare in x; il collegamento y prende quello, fra il messaggio nuovo con dx = 0, quello arrivato da
+  x − 1 che ha finito x e quello arrivato da y − 1, che deve ancora andare in y; l'arrivo è quello, fra i tre, che non
+  deve più muoversi (al più uno). Il compilatore garantisce
   che non ci siano scontri (ISA §4); il banco lo controlla in simulazione con un'asserzione.
 - **`XSEND`:** ogni core mette i suoi valori in un buffer in ordine di emissione; l'host li legge fra due Vcycle e sa
   dal programma a quale casella va ognuno. Con 1 FPGA (fase 3) non ce ne sono; si provano con due macchine nel banco.
@@ -127,3 +130,4 @@ un'istanza di Claude nuova con solo i file e la domanda (Codex non è installato
 | --- | --- | --- | --- |
 | 1 | PULITO: 0 CRITICO, 0 ALTO, 5 MEDIO (lettura di tutto lo stato con N1 a ogni Vcycle troppo cara; N1 serve già a P4-P5 ma nasceva in P6; Rocket piccolo con k vecchio; copia del modello rivista solo alla fine; `corsia.v` non citato), 5 BASSO (totale 17,0 non 17,5; strumenti; O7 scritto male; piano B di P1 senza traccia; `test_fuzz.py` non usato) — `gstack/01-plan-eng-review.md` | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO (L minimo del core e parametri del programma non controllati; piano B di P1 senza traccia), 4 BASSO (`installa-rocket.sh` mancante; volumi di traccia e lettura; ciclo della traccia nel modo veloce; prove v1 da riscrivere per i `SEND`) — `gstack/revisore-esterno-piano-giro1.md` | tutte: §2 (lettura diretta a ogni Vcycle e con N1 ogni N, traccia confrontata nello stesso processo, ciclo vero nel modo veloce, L ≥ 6 e parametri controllati), §1 (O7, Rocket k 32, `corsia.v`, `test_fuzz.py`), §3 (P0, P1 con prove riscritte e revisione subito, piano B con la traccia del Python, porta di base in P3, totale 17 g, revisione dopo ogni parte) |
 | 2 | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO (numeri di PicoRV32 e Rocket vecchi: il convertitore cambia con N5; "stesso VCPL" da fissare su FNX-IR e k), 4 BASSO (lettura con N1 contata senza la memoria e senza dire com'è la porta; 1 g di porta contato in P6 invece che in P3; ordine della traccia dentro un ciclo; O8 non provabile) — `gstack/02-plan-eng-review-giro2.md` | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO (generatore filtrato quasi senza istruzioni in volo; Rocket k 32 VCPL 1.531 non è di oggi), 2 BASSO (ordine della traccia; O8 nel banco) — `gstack/revisore-esterno-piano-giro2.md` | tutte: numeri della fase 2 dichiarati vecchi, sha256 del FNX-IR, k e VCPL scritti a ogni corsa, prova di P2 sullo stesso FNX-IR e k; porta N1 una per FPGA, un core alla volta, N scelto per il 10%; P3 5 g e P6 1,5 g (totale 17 g); traccia confrontata per insiemi ordinati per ciclo; generatore costruito valido con soglie di copertura; O8: tutti i core con memoria e rifiuto nel banco |
+| 3 | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (costo di N1 fatto con Rocket a k 32: con k 64 le letture fisse passano il 10%) — `gstack/03-plan-eng-review-giro3.md` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO (stesso costo di N1, con il conto), 1 BASSO (collegamento y senza il messaggio che arriva da y − 1 e senza il nuovo con dx = 0) — `gstack/revisore-esterno-piano-giro3.md` | tutte: formula del costo con i numeri, due letture fisse, 10% solo per quelle ogni N, prove piccole a ogni Vcycle; collegamento y completo. Rilette dai revisori della parte P1 |
