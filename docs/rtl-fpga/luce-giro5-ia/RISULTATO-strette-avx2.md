@@ -34,7 +34,7 @@ AVX2 vale **1,63 volte** la strada generica (da 1,57 a 1,83). A 8 tile 3,97×, a
   margine. Attenzione: la stima suppone che il rapporto parole strette / lotti di oggi resti uguale da una macchina
   all'altra, e non è così: per la strada generica era 3,04 / 2,1 = 1,45 sulla macchina di ieri e 2,67 / 1,23 = 2,17
   oggi (+50%). Non è quindi un limite garantito. Qui però la correzione è piccola (1,13 / 1,23 = 0,92): per scendere
-  sotto 2× il rapporto dovrebbe calare di più della metà.
+  sotto 2× il rapporto dovrebbe calare di circa la metà (49,5%: 2 / 3,96 = 0,505).
 - **Correzione di un numero di ieri.** Con la stessa formula e i numeri di oggi, anche la strada generica viene 2,45×,
   non 1,6×. Ieri il 2,1 dei lotti di oggi era misurato su una macchina con 504 MiB di L3, dove i lotti di oggi
   andavano meglio; su questa (260 MiB) fanno 1,23×, vicino all'1,13 della macchina del tile condiviso. Il 1,6× di
@@ -42,10 +42,11 @@ AVX2 vale **1,63 volte** la strada generica (da 1,57 a 1,83). A 8 tile 3,97×, a
 - Risultati identici all'interprete (§3). Codice più piccolo della strada generica: a 16 tile 4,61 MB contro 7,49 MB
   (con AVX-512: 5,05 MB; Verilator 30,2 MB).
 - Con AVX-512 acceso le parole strette fanno qui 6,77× a 16 tile (ieri 6,62× su un'altra macchina): senza AVX-512 si
-  perde circa un terzo, non di più.
+  perde circa un terzo (36% a 16 tile: 4,31 / 6,77 = 0,64; 33% a 4 e 8 tile).
 
-**Tempi contro la stima:** stima 1 giorno (4 h mie, 5 h di macchina). Fatto in circa 4,5 ore di orologio
-(10:59-15:30 UTC), di cui la maggior parte di macchina (compilazioni, interprete, misure). Il lavoro mio è stato più
+**Tempi contro la stima:** stima 1 giorno (4 h mie, 5 h di macchina). Fatto in circa 5,7 ore di orologio
+(10:59-16:42 UTC), di cui la maggior parte di macchina (compilazioni, misure, e dalle 15:23 alle 16:42 solo
+l'interprete a 16 tile). Il lavoro mio è stato più
 corto della stima perché il metodo e le prove di ieri si sono usati da fuori così come sono. Rilettura da capo: §5.
 
 ## 2. Come è fatto
@@ -57,11 +58,12 @@ codice resta quello di ieri.
 | Conversione | AVX2 a mano, B = 4 | generica, B = 4 (ieri) |
 | --- | --- | --- |
 | lettura 1 byte → 64 bit (`L1`) | `vpmovzxbq` (1 istruzione) | 4 `movzbl` + 2 `vmovq` + 2 `vpinsrq` + `vinserti128` |
-| lettura 2 e 4 byte (`L2`, `L4`) | `vpmovzxwq`, `vpmovzxdq` | 9 e 5 istruzioni |
+| lettura 2 e 4 byte (`L2`, `L4`) | `vpmovzxwq`, `vpmovzxdq` | 9 e 4 istruzioni |
 | scrittura 4 byte (`S4`) | `vpermd` | 6 istruzioni |
 | scrittura 1 e 2 byte (`S1`, `S2`) | `vpermd` + `vpshufb` | 10 istruzioni scalari ciascuna |
 
-Conteggi MISURATI con `objdump`, senza la lettura dell'argomento e la scrittura del risultato, `codice_conversioni.py` → `strette-avx2/risultati/codice.txt`. Le letture prendono
+Conteggi MISURATI con `objdump`, senza la scrittura del risultato, senza le letture dell'argomento non fuse in
+un'altra istruzione e, nella colonna AVX2, senza il caricamento della costante di `vpermd`/`vpshufb`, `codice_conversioni.py` → `strette-avx2/risultati/codice.txt`. Le letture prendono
 solo i byte del dato (`memcpy` di 4, 8 o 16 byte: nessuna lettura oltre la fine, provato con AddressSanitizer).
 
 **B = 8 senza AVX-512** (un vettore da 512 bit fatto di due da 256): le conversioni sono corrette (prove qui sotto), ma
@@ -143,7 +145,7 @@ nuovo (un'altra istanza di Claude, solo i file e la domanda). Solo rilievi prova
   da AddressSanitizer); blocco AVX2 identico nei tre `lotti.h`, resto uguale a ieri; impronte e dump a 4 tile su un
   numero di cicli diverso (3.001) uguali; tutte le mediane rifatte in un secondo modo (awk), uguali; stima prudente
   3,96; conteggi dei chip finti e degli errori messi apposta; dimensioni del codice; misure fatte con la macchina
-  ferma (nessun file scritto fra 14:09 e 15:15 oltre a quelli delle misure, l'interprete è partito alle 15:17).
+  ferma (nessun file scritto fra 14:09 e 15:15 oltre a quelli delle misure, l'interprete è partito alle 15:23).
   Osservazione del revisore gstack: nell'eseguibile AVX2 ci sono solo istruzioni BMI2 in più (`shlx`, `sarx`,
   `andn`), niente VNNI, GFNI o VAES: gira anche su una CPU AVX2 vera come Zen 2.
 - Corretti (con la prova):
@@ -154,3 +156,20 @@ nuovo (un'altra istanza di Claude, solo i file e la domanda). Solo rilievi prova
   - BASSO (gstack): la S4 generica contava anche la lettura (7); ora 6, e scritto cosa si conta (§2).
   - BASSO (gstack): gli scostamenti dal piano non erano scritti; ora in §4.
   - BASSO (esterno): la stima prudente suppone un rapporto fisso fra macchine, che è variato del 50%; ora scritto (§1).
+
+**Giro 2** (diff `024e4416..9cd32aa0` nel contesto di tutto il lavoro, due revisori nuovi).
+- gstack `review`: **pulito**, 0 CRITICO, 0 ALTO, 0 MEDIO, 3 BASSI.
+- Revisore esterno: **pulito**, 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO.
+- Confermati: conversioni rifatte (8 righe identiche a `conversioni.txt`); 16 tile contro l'interprete (198.444 su
+  198.444); preprocessato identico a ieri con AVX-512 e con `-DSTRETTE_GENERICO`; gdb a 16 tile uguale a `glibc.txt`;
+  tutti i numeri rifatti con un programma scritto da zero; impronte e dump a 3.333 cicli (un numero nuovo) uguali a 4,
+  8 e 16 tile; 24 chip finti nuovi (semi 20-23, 2, 5, 16 tile) uguali; misure rifatte dal revisore esterno (3 corse
+  per chip): 16 tile AVX2 4,81×, generica 2,98×, rapporto 1,67, dentro o sopra gli intervalli del documento; un file
+  B = 8 compilato da solo: più di 540 s a -O3 contro 4 s a B = 4.
+- Corretti (con la prova):
+  - BASSO (gstack): la regola di conteggio delle istruzioni non era applicata uguale: L4 generica ora 4, regola
+    riscritta (§2).
+  - BASSO (gstack): "calare di più della metà" era 49,5%; ora scritto così (§1).
+  - BASSO (gstack): tempi del §1 superati dall'interprete a 16 tile (finito 16:42); ora 10:59-16:42 (§1). L'ora di
+    partenza dell'interprete è 15:23 (prima scritto 15:17).
+  - BASSO (esterno): "si perde circa un terzo" era 36% a 16 tile; ora scritto (§1).
