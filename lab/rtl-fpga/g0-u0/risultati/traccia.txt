@@ -1,0 +1,3 @@
+rtl-traccia: uscita 0, tutto 05a0b1b32028b015
+gus-traccia: uscita 0, tutto 05a0b1b32028b015
+sottile-traccia: uscita 1 (deve essere diversa da 0); G0 base: ERRORE

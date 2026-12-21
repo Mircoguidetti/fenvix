@@ -11,7 +11,7 @@ Velocità su lr10 (stessa formula di testbench-clienti/velocita.py, rel(1, banco
   rel = (T_VER + B) / (T_NOI + B + RT), e con il guscio sul lato nostro (T_VER + B) / (T_NOI + B + G + RT).
   T_VER = 1/9,27 kHz (RIPORTATO, Parendi), T_NOI = 1/27,8 kHz (STIMATO, traguardo del piano), RT 0/2/10 us
   (STIMATO). B e G sono MISURATI su PicoRV32: per lr10 sono una STIMA (un banco UVM di un SoC ha più agenti).
-Rifatto in analisi.awk (secondo modo: altro programma, mediane invece delle medie).
+Rifatto in analisi.awk (secondo modo: altro programma, mediane invece delle medie), anche gli "altri conti".
 Uso: python3 -I analisi.py misure.csv
 """
 import csv
@@ -54,6 +54,9 @@ def main():
     for v in sorted(t):
         xs = [float(r['secondi']) for r in righe if r['variante'] == v]
         print(f'  scarto max-min {v}: {100 * (max(xs) - min(xs)) / statistics.mean(xs):.1f}% della media')
+    for u in ('uvm17', 'uvm20'):
+        d = (t[f'gus-{u}'] - t['gus-base']) - (t[f'rtl-{u}'] - t['rtl-base'])
+        print(f'  {u}: modo 2 meno modo 1 = {d:.2f} us')
     print(f'  modello C++ da solo contro Verilator semplice: {t["solo"] / t["rtl-base"]:.1f} volte più lento')
     bs = [t[f'{m}-{u}'] - t[f'{m}-base'] for u in ('uvm17', 'uvm20') for m in ('rtl', 'gus')]
     tutte = [(T_VER + B) / (T_NOI + B + g + rt) for B in bs for g in (0, G) for rt in (0, 2, 10)]
