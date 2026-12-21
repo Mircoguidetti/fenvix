@@ -60,9 +60,9 @@ def prova_scrivi_e_rileggi():
         m.scrivi_host(0, ind(c, 1, 64), 0x4321)
         assert m.leggi_host(0, ind(c, 1, 64)) == 0 and m.leggi_host(0, ind(c, 1, 0)) == 0x1234, c
         for a in [0, 4095, rnd.randrange(4096)]:
-            x = rnd.randrange(1 << 63)
+            x = rnd.randrange(1 << 64) | (1 << 63)       # anche il bit 63 (la porta dà un intero con segno)
             m.scrivi_host(0, ind(c, 2, a), x)
-            assert m.leggi_host(0, ind(c, 2, a)) == x
+            assert m.leggi_host(0, ind(c, 2, a)) & ((1 << 64) - 1) == x, (c, a, hex(x))
         for j in [0, 31, rnd.randrange(32)]:
             x = rnd.randrange(1 << 16)
             m.scrivi_host(0, ind(c, 3, j), x)
@@ -254,6 +254,7 @@ def prova_porta_della_macchina():
     # in preparazione (1 ciclo dopo l'avvio): spegnere gli errori non fa niente e accende il bit 0
     x, y, e = m.comando_in_corsa(0, A_ERR, 0b11111, 1)
     assert e == 0b00011, f'errori spenti in preparazione: {e:#07b}, attesi 0b00011'
+    assert x == 0b00011, f'errori letti in preparazione: {x:#07b}, attesi 0b00011'
     # errori letti in corsa: il valore vero, senza accendere niente
     x, y, e = m.comando_in_corsa(0, A_ERR, 0, 8, solo_lettura=True)
     assert (x, e) == (0b00011, 0b00011), ('errori letti in corsa', x, e)
@@ -271,6 +272,26 @@ def prova_porta_della_macchina():
     x, y, e = m.comando_in_corsa(0, ind(0, 0, 1730), 0, 1, solo_lettura=True)
     assert e == 1, ('lettura di un core in preparazione', e)
     m.scrivi_host(0, A_ERR, 1)
+    # in preparazione: Vcycle fatti e ciclo letti giusti (il ciclo è ancora l'ultimo del Vcycle prima, VCPL - 1);
+    # `avvio` scritto in preparazione: niente, bit 0
+    n0 = m.leggi_host(0, A_NVC)
+    x, y, e = m.comando_in_corsa(0, A_NVC, 0, 1, solo_lettura=True)
+    assert (x, y, e) == (n0, n0 + 1, 0), ('Vcycle fatti in preparazione', x, y, e, n0)
+    x, y, e = m.comando_in_corsa(0, A_CICLO, 0, 1, solo_lettura=True)
+    assert (x, y, e) == (V - 1, V - 1, 0), ('ciclo in preparazione', x, y, e, V)
+    x, y, e = m.comando_in_corsa(0, A_AVVIO, 1, 1)
+    assert e == 1 and m.leggi_host(0, A_NVC) == n0 + 3, ('avvio scritto in preparazione', e)  # 3 Vcycle, non 4
+    m.scrivi_host(0, A_ERR, 1)
+    # scritture nei registri 2, 4-15 della macchina (posti senza scrittura): in corsa e in preparazione bit 0
+    for a, q in ((0x80000004, 8), (0x8000000F, 1), (0x80000002, 8)):
+        x, y, e = m.comando_in_corsa(0, a, 7, q)
+        assert e == 1, ('scrittura in corsa nel registro della macchina', hex(a), q, e)
+        m.scrivi_host(0, A_ERR, 1)
+    # a motore fermo: niente, senza errore
+    prima = [m.leggi_host(0, a) for a in (A_STATO, A_CICLO, A_NVC)]
+    for a in (A_STATO, A_CICLO, A_NVC, 0x8000000F):
+        m.scrivi_host(0, a, 123)
+    assert [m.leggi_host(0, a) for a in (A_STATO, A_CICLO, A_NVC)] == prima and m.leggi_host(0, A_ERR) == 0
     # Vcycle fatti letti in corsa: quelli di prima; `avvio` scritto in corsa: niente (un Vcycle solo), bit 0
     n0 = m.leggi_host(0, A_NVC)
     x, y, e = m.comando_in_corsa(0, A_NVC, 0, 8, solo_lettura=True)
@@ -294,6 +315,11 @@ def prova_porta_della_macchina():
     assert m.leggi_host(0, ind(0, 3, 33)) == 3
     letti = [m.leggi_host(0, ind(0, 3, 4096 + i)) for i in range(3)]
     assert letti == [(5 << 16) | 0x111, (2 << 16) | 0x222, (9 << 16) | 0x333], [hex(v) for v in letti]
+    # numero e voci del buffer non si scrivono con la porta: una scrittura non fa niente, senza errore
+    m.scrivi_host(0, ind(0, 3, 33), 0)
+    m.scrivi_host(0, ind(0, 3, 4096), 0)
+    assert m.leggi_host(0, ind(0, 3, 33)) == 3 and m.leggi_host(0, ind(0, 3, 4096)) == letti[0]
+    assert m.leggi_host(0, A_ERR) == 0
 
 
 def prova_core_senza_memoria():

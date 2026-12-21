@@ -1,0 +1,33 @@
+corse valide; N da 1 a 8
+uvm17 rtl (mediane): B(N=1) 11.29 us, B(N=8) 42.89 us, per agente in più 4.51 us
+  N=8: B 42.89 us, quota 28.4%, velocità lr10 RT 0/2/10: 1.91 / 1.86 / 1.70
+  N=2: B 14.60 us, quota 11.9%, velocità lr10 RT 0/2/10: 2.42 / 2.33 / 2.02
+  N=1: B 11.29 us, quota 9.5%, velocità lr10 RT 0/2/10: 2.52 / 2.42 / 2.08
+  N=4: B 26.42 us, quota 19.7%, velocità lr10 RT 0/2/10: 2.15 / 2.09 / 1.86
+  agenti per la quota 20%: 4.5, per il 50%: 22.4
+uvm17 gus (mediane): B(N=1) 16.21 us, B(N=8) 49.57 us, per agente in più 4.77 us
+  N=8: B 49.57 us, quota 31.5%, velocità lr10 RT 0/2/10: 1.84 / 1.80 / 1.65
+  N=2: B 22.88 us, quota 17.5%, velocità lr10 RT 0/2/10: 2.22 / 2.15 / 1.90
+  N=1: B 16.21 us, quota 13.1%, velocità lr10 RT 0/2/10: 2.38 / 2.29 / 2.00
+  N=4: B 34.87 us, quota 24.4%, velocità lr10 RT 0/2/10: 2.02 / 1.96 / 1.77
+  agenti per la quota 20%: 3.3, per il 50%: 20.2
+uvm20 rtl (mediane): B(N=1) 14.41 us, B(N=8) 46.26 us, per agente in più 4.55 us
+  N=8: B 46.26 us, quota 30.0%, velocità lr10 RT 0/2/10: 1.87 / 1.83 / 1.67
+  N=2: B 18.37 us, quota 14.6%, velocità lr10 RT 0/2/10: 2.32 / 2.24 / 1.96
+  N=1: B 14.41 us, quota 11.8%, velocità lr10 RT 0/2/10: 2.43 / 2.33 / 2.03
+  N=4: B 28.98 us, quota 21.2%, velocità lr10 RT 0/2/10: 2.11 / 2.04 / 1.83
+  agenti per la quota 20%: 3.8, per il 50%: 21.5
+uvm20 gus (mediane): B(N=1) 12.73 us, B(N=8) 117.26 us, per agente in più 14.93 us
+  N=8: B 117.26 us, quota 52.1%, velocità lr10 RT 0/2/10: 1.47 / 1.45 / 1.38
+  N=2: B 28.82 us, quota 21.1%, velocità lr10 RT 0/2/10: 2.11 / 2.05 / 1.83
+  N=1: B 12.73 us, quota 10.6%, velocità lr10 RT 0/2/10: 2.48 / 2.38 / 2.05
+  N=4: B 51.87 us, quota 32.5%, velocità lr10 RT 0/2/10: 1.82 / 1.78 / 1.63
+  agenti per la quota 20%: 2.0, per il 50%: 7.4
+uvm17 N=8: modo 2 meno modo 1 (mediane) 6.68 us
+uvm17 N=2: modo 2 meno modo 1 (mediane) 8.28 us
+uvm17 N=1: modo 2 meno modo 1 (mediane) 4.92 us
+uvm17 N=4: modo 2 meno modo 1 (mediane) 8.45 us
+uvm20 N=8: modo 2 meno modo 1 (mediane) 71.00 us
+uvm20 N=2: modo 2 meno modo 1 (mediane) 10.45 us
+uvm20 N=1: modo 2 meno modo 1 (mediane) -1.68 us
+uvm20 N=4: modo 2 meno modo 1 (mediane) 22.89 us

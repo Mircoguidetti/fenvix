@@ -1,0 +1,9 @@
+N=1 rotto-base: preso (uscita 1, Assertion failed in tb.b0.banco)
+N=1 rotto-uvm17: preso (5 UVM_ERROR, tutti dell'agente 0)
+N=2 rotto-base: preso (uscita 1, Assertion failed in tb.b1.banco)
+N=2 rotto-uvm17: preso (5 UVM_ERROR, tutti dell'agente 1)
+N=4 rotto-base: preso (uscita 1, Assertion failed in tb.b3.banco)
+N=4 rotto-uvm17: preso (5 UVM_ERROR, tutti dell'agente 3)
+N=8 rotto-base: preso (uscita 1, Assertion failed in tb.b7.banco)
+N=8 rotto-uvm17: preso (5 UVM_ERROR, tutti dell'agente 7)
+rc=0

@@ -1,0 +1,51 @@
+156 corse valide (esito OK, 621533 cicli, impronta attesa per ogni N); N = [1, 2, 4, 8]
+N=1 rtl-base   n=10 media     0.896 us/ciclo  min     0.763  max     1.115
+N=1 rtl-uvm17  n=10 media    12.761 us/ciclo  min    11.119  max    15.552
+N=1 rtl-uvm20  n=10 media    16.493 us/ciclo  min    14.292  max    21.783
+N=1 gus-base   n=3 media    53.244 us/ciclo  min    44.308  max    57.722
+N=1 gus-uvm17  n=3 media    68.952 us/ciclo  min    56.884  max    76.055
+N=1 gus-uvm20  n=3 media    68.753 us/ciclo  min    60.687  max    75.137
+N=2 rtl-base   n=10 media     1.303 us/ciclo  min     1.191  max     1.561
+N=2 rtl-uvm17  n=10 media    16.260 us/ciclo  min    15.354  max    18.765
+N=2 rtl-uvm20  n=10 media    20.615 us/ciclo  min    18.620  max    24.609
+N=2 gus-base   n=3 media   103.504 us/ciclo  min    94.677  max   116.386
+N=2 gus-uvm17  n=3 media   124.796 us/ciclo  min   111.706  max   140.355
+N=2 gus-uvm20  n=3 media   134.318 us/ciclo  min   115.035  max   159.649
+N=4 rtl-base   n=10 media     2.244 us/ciclo  min     2.026  max     2.603
+N=4 rtl-uvm17  n=10 media    28.297 us/ciclo  min    26.053  max    31.147
+N=4 rtl-uvm20  n=10 media    31.612 us/ciclo  min    27.028  max    37.502
+N=4 gus-base   n=3 media   188.465 us/ciclo  min   181.453  max   195.417
+N=4 gus-uvm17  n=3 media   222.690 us/ciclo  min   216.040  max   228.641
+N=4 gus-uvm20  n=3 media   234.894 us/ciclo  min   215.012  max   249.282
+N=8 rtl-base   n=10 media     4.613 us/ciclo  min     3.990  max     5.557
+N=8 rtl-uvm17  n=10 media    48.973 us/ciclo  min    41.547  max    58.036
+N=8 rtl-uvm20  n=10 media    50.824 us/ciclo  min    45.848  max    59.377
+N=8 gus-base   n=3 media   501.120 us/ciclo  min   498.532  max   502.765
+N=8 gus-uvm17  n=3 media   575.435 us/ciclo  min   548.650  max   626.021
+N=8 gus-uvm20  n=3 media   634.651 us/ciclo  min   606.187  max   678.442
+== uvm17
+  modo 1: B(N) = N=1 11.87, N=2 14.96, N=4 26.05, N=8 44.36 us; retta B = 6.54 + 4.74*N us; per agente B(N)/N = 11.87, 7.48, 6.51, 5.54
+  modo 2: B(N) = N=1 15.71, N=2 21.29, N=4 34.23, N=8 74.31 us; retta B = 4.57 + 8.48*N us; per agente B(N)/N = 15.71, 10.65, 8.56, 9.29
+  lr10 N=1: quota del banco 9.9%-12.7%; velocità (modi 1 e 2, RT 0/2/10 us) da 2.00 a 2.50
+  lr10 N=2: quota del banco 12.2%-16.5%; velocità (modi 1 e 2, RT 0/2/10 us) da 1.92 a 2.41
+  lr10 N=4: quota del banco 19.5%-24.1%; velocità (modi 1 e 2, RT 0/2/10 us) da 1.77 a 2.16
+  lr10 N=8: quota del banco 29.1%-40.8%; velocità (modi 1 e 2, RT 0/2/10 us) da 1.51 a 1.90
+== uvm20
+  modo 1: B(N) = N=1 15.60, N=2 19.31, N=4 29.37, N=8 46.21 us; retta B = 11.05 + 4.42*N us; per agente B(N)/N = 15.60, 9.66, 7.34, 5.78
+  modo 2: B(N) = N=1 15.51, N=2 30.81, N=4 46.43, N=8 133.53 us; retta B = -6.37 + 16.78*N us; per agente B(N)/N = 15.51, 15.41, 11.61, 16.69
+  lr10 N=1: quota del banco 12.6%-12.6%; velocità (modi 1 e 2, RT 0/2/10 us) da 2.01 a 2.40
+  lr10 N=2: quota del banco 15.2%-22.2%; velocità (modi 1 e 2, RT 0/2/10 us) da 1.81 a 2.30
+  lr10 N=4: quota del banco 21.4%-30.1%; velocità (modi 1 e 2, RT 0/2/10 us) da 1.67 a 2.10
+  lr10 N=8: quota del banco 30.0%-55.3%; velocità (modi 1 e 2, RT 0/2/10 us) da 1.34 a 1.87
+altri conti della relazione:
+  uvm17 rtl: agenti per la quota 20% (26.97 us) 4.3, per il 50% (107.87 us) 21.4 (dalla retta)
+  uvm17 gus: agenti per la quota 20% (26.97 us) 2.6, per il 50% (107.87 us) 12.2 (dalla retta)
+  uvm20 rtl: agenti per la quota 20% (26.97 us) 3.6, per il 50% (107.87 us) 21.9 (dalla retta)
+  uvm20 gus: agenti per la quota 20% (26.97 us) 2.0, per il 50% (107.87 us) 6.8 (dalla retta)
+  uvm17: modo 2 meno modo 1 = N=1 3.84, N=2 6.33, N=4 8.17, N=8 29.96 us
+  uvm20: modo 2 meno modo 1 = N=1 -0.09, N=2 11.50, N=4 17.06, N=8 87.32 us
+  quota 50% (B = T_VER): velocità RT 0 1.50, RT 10 1.40
+  N=1: chip in Verilator con il banco semplice 0.896 us, dietro il guscio 53.244 us (59.5 volte)
+  N=2: chip in Verilator con il banco semplice 1.303 us, dietro il guscio 103.504 us (79.4 volte)
+  N=4: chip in Verilator con il banco semplice 2.244 us, dietro il guscio 188.465 us (84.0 volte)
+  N=8: chip in Verilator con il banco semplice 4.613 us, dietro il guscio 501.120 us (108.6 volte)

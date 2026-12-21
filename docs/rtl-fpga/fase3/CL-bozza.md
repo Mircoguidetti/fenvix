@@ -13,13 +13,14 @@ fase 3; la regola nell'ISA la decide il padrone dell'ISA, thread della fase 2). 
   | Riga | Prova |
   | --- | --- |
   | registri {C, V}, le due parti, il riporto | `prova_scrivi_e_rileggi`; lettura completa a ogni Vcycle |
-  | memoria (anche un indirizzo ≥ W: legge 0, non scrive), programma, tabella, lunghezza | `prova_scrivi_e_rileggi`; caricamento e lettura completa a ogni Vcycle |
+  | memoria (anche un indirizzo ≥ W: legge 0, non scrive), programma (tutti i 64 bit), tabella, lunghezza | `prova_scrivi_e_rileggi`; caricamento e lettura completa a ogni Vcycle |
   | numero e voci del buffer degli XSEND, in ordine di emissione | scambi del banco a ogni Vcycle; `prova_buffer_xsend_pieno` (4.096 voci); `prova_porta_della_macchina` (ordine) |
   | VCPL, avvio, stato, ciclo, Vcycle fatti | `prova_scrivi_e_rileggi`, `prova_registri_della_macchina_in_corsa`, `prova_porta_della_macchina` (anche VCPL 0) |
+  | posti senza scrittura (—): una scrittura non fa niente, a motore fermo senza errore | `prova_porta_della_macchina` (stato, ciclo, Vcycle fatti, registro 15, numero e voci del buffer degli XSEND) |
   | errori: bit 0 | `prova_comando_in_corsa`, `prova_registri_della_macchina_in_corsa`, `prova_porta_della_macchina` |
   | errori: bit 1-3 | `prova_errori_della_rete` (programmi di scontro, solo RTL: il modello li rifiuta) |
   | errori: si spengono solo i bit scritti a 1 | `prova_porta_della_macchina` |
-  | regola 1, in preparazione e in corsa: scritture di core e macchina (VCPL, errori, avvio) senza effetto e con il bit 0, lettura di un core con il bit 0, letture della macchina giuste | `prova_comando_in_corsa`, `prova_registri_della_macchina_in_corsa`, `prova_porta_della_macchina` |
+  | regola 1, in preparazione e in corsa: scritture di core e macchina (VCPL, errori, avvio, registri 2 e 4-15) senza effetto e con il bit 0, lettura di un core con il bit 0, letture della macchina giuste (in preparazione: errori, Vcycle fatti, ciclo; in corsa: stato, ciclo, VCPL, errori, Vcycle fatti) | `prova_comando_in_corsa`, `prova_registri_della_macchina_in_corsa`, `prova_porta_della_macchina` |
   | regola 2 (ordine fra due Vcycle) | la fa il banco a ogni Vcycle (`banco.cpp`, `vcycle`); la lettura per nome è quella dei chip (`prova_v2.py`) |
   | regola 3 (caricamento) | `carica` del banco a ogni prova |
   | regola 4 (fotografia) | `prova_fotografia` |
@@ -39,7 +40,8 @@ fase 3; la regola nell'ISA la decide il padrone dell'ISA, thread della fase 2). 
 ## Voce proposta per `CL.md`
 
 **Porta dell'host (una per FPGA).** Una richiesta per ciclo: `h_req`, `h_we`, `h_addr[31:0]`, `h_wd[63:0]`; risposta
-al ciclo dopo: `h_ack`, `h_rd[63:0]`.
+al ciclo dopo: `h_ack`, `h_rd[63:0]`. Nei posti segnati "—" una scrittura non fa niente (a motore fermo senza
+errore; a motore non fermo vale la regola 1).
 
 | `h_addr` | Spazio | Lettura | Scrittura |
 | --- | --- | --- | --- |
@@ -54,7 +56,7 @@ al ciclo dopo: `h_ack`, `h_rd[63:0]`.
 | 1 | avvio di un Vcycle | — | sì |
 | 2 | stato: 0 fermo, 1 preparazione, 2 corsa | sì | — |
 | 3 | errori (bit 0 comando a motore in corsa, 1 scontro su un collegamento x, 2 su un collegamento y, 3 due arrivi nello stesso core, 4 coda del programma vuota) | sì | i bit scritti a 1 si spengono |
-| 4, 5 | ciclo nel Vcycle, Vcycle fatti | sì | — |
+| 4, 5 | ciclo nel Vcycle (in preparazione e a motore fermo: l'ultimo del Vcycle prima, cioè il suo VCPL − 1, o 0 se quel VCPL era 0; 0 dopo il reset), Vcycle fatti | sì | — |
 
 **Regole.**
 1. Un comando su un core (bit 31 = 0) vale solo a motore fermo (stato 0). A motore non fermo (preparazione o corsa)

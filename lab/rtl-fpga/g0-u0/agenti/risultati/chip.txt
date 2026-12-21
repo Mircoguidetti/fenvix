@@ -1,0 +1,4 @@
+// generato da prepara_multi.py: 1 copie, k = 8, VCPL 575, core 8
+// generato da prepara_multi.py: 2 copie, k = 16, VCPL 596, core 16
+// generato da prepara_multi.py: 4 copie, k = 16, VCPL 638, core 16
+// generato da prepara_multi.py: 8 copie, k = 64, VCPL 627, core 64
