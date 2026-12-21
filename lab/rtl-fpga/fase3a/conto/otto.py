@@ -23,6 +23,10 @@ K = (1.0, 1.5)                                    # STIMATO: rallentamento con 8
 # riga di cache fra i due socket di Milan costa 202 ns (RIPORTATO, AnandTech, recensione di Milan, pagina 4). Si
 # conta da 0 (tutto sul socket di chi legge) a 2 passaggi (dato e bandierina dall'altro socket).
 DELTA_S_NS = (0.0, 2 * 202.0)
+# STIMATO, non misurato sulla F2: una barriera ad attesa attiva fra 8 thread al posto di pthread_barrier (M8, i thread
+# dormono). Revisione dei risultati 08/08b: sulla macchina di sviluppo 0,66-1,13 µs con 4 thread contro 25-32 µs di
+# pthread_barrier. Serve solo a mostrare quanto il modo con l'host dipende da come è scritta la barriera.
+M8_ATTIVA_NS = 1000.0
 
 
 SCARTATE = []
@@ -58,10 +62,10 @@ def leggi_righe(nome):
     return m
 
 
-def p50(m, misura, punto):
+def p50(m, misura, punto, quale='p50'):
     for pt, kv in m.get(misura, []):
-        if pt == punto and 'p50' in kv:
-            return float(kv['p50'])
+        if pt == punto and quale in kv:
+            return float(kv[quale])
     return None
 
 
@@ -132,6 +136,12 @@ def main():
     print(f'PCIM diretto: t_x(8) fra {lo / 1000:.2f} e {hi / 1000:.2f} µs (STIMATO dai numeri MISURATI) '
           f'[scrittura {scrivi:.0f} ns, attesa {l_r:.0f}-{2 * l_r:.0f} ns, lettura {l_r + R_MIN / b_r:.0f}-'
           f'{l_r + R_MAX / b_r:.0f} ns]')
+    # caso pesante con le code (p99 di M1 e M2 al posto delle mediane): con 8 FPGA per ciclo conta la più lenta
+    q1, q2 = p50(m, 'M1', 'beat=1', 'p99'), p50(m, 'M2', 'beat=1', 'p99')
+    if q1 is not None and q2 is not None:
+        qr, qw = q1 * CICLO_NS, max(0.0, (q2 - q1 - b1) * CICLO_NS)
+        hq = (qw + W_MAX / b_w + 2 * qr + qr + R_MAX / b_r) * K[1] + DELTA_S_NS[1]
+        print(f'PCIM diretto con i p99 di M1 e M2: caso pesante {hq / 1000:.2f} µs (STIMATO) [L_r {qr:.0f} ns, L_w {qw:.0f} ns]')
     risultati = [('PCIM diretto', lo, hi)]
     # modo con l'host: le uscite in memoria host (M5 + W/B_w), poi l'host le porta alle schede (BAR4 o XDMA), poi M8
     m5 = p50(m, 'M5', 'scheda_scrive_host_vede')
@@ -152,19 +162,20 @@ def main():
             vie.append(('XDMA', d[0], d[1]))
         if not vie:
             print('con l\'host: manca M6 4K e M7, non calcolato')
-        for nome, b, lat in vie:
-            lo_h = su + lat + R_MIN / b + m8 + DELTA_S_NS[0]
-            hi_h = su + lat + R_MAX / b + m8 + DELTA_S_NS[1]
-            print(f'con l\'host ({nome}, {b:.2f} GB/s): t_x(8) fra {lo_h / 1000:.2f} e {hi_h / 1000:.2f} µs (STIMATO) '
-                  f'[M5 {m5:.0f} ns, M8 {m8:.0f} ns]')
-            risultati.append((f'con l\'host {nome}', lo_h, hi_h))
+        for barr, nota in ((m8, ''), (M8_ATTIVA_NS, ', barriera attiva 1 µs')):
+            for nome, b, lat in vie:
+                lo_h = su + lat + R_MIN / b + barr + DELTA_S_NS[0]
+                hi_h = su + lat + R_MAX / b + barr + DELTA_S_NS[1]
+                print(f'con l\'host ({nome}, {b:.2f} GB/s{nota}): t_x(8) fra {lo_h / 1000:.2f} e {hi_h / 1000:.2f} µs '
+                      f'(STIMATO) [M5 {m5:.0f} ns, M8 {barr:.0f} ns' + (', non misurata' if nota else '') + ']')
+                risultati.append((f'con l\'host {nome}' + nota, lo_h, hi_h))
     # soglia della fase 2, da fuori: margini con il t_x stimato al posto dei punti 2 e 10 µs
     sys.path.insert(0, os.path.join(QUI, '..', '..', 'fase2', 'numeri'))
     import soglia
     voci, chip, ops = soglia.leggi(os.path.join(QUI, '..', '..', 'fase2', 'numeri', 'dati.txt'))
     periodo = 1e6 / voci['obiettivo_hz']
     print(f'Soglia (fase 2, numeri/soglia.py da fuori): ciclo RTL {periodo:.2f} µs; budget di scambio del piano v3 '
-          f'14,68 µs (RIPORTATO). Margine = clock x (ciclo - t_x) / VCPL; sopra 1 si arriva all\'obiettivo:')
+          f'14,68 µs (STIMATO nel piano v3). Margine = clock x (ciclo - t_x) / VCPL; sopra 1 si arriva all\'obiettivo:')
     for c in chip:
         if c['nome'] not in ('64core-F8-k80', '64core-F8-k96'):
             continue
