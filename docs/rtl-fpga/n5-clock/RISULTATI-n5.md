@@ -606,6 +606,19 @@ giorni-persona della stima non si confrontano con il tempo di Claude.
   attributo, fermato); la prova a caso ha identificatori con escape e dichiarazioni date da macro (sezione 9). Test
   della fase 1 con le stesse righe, `.fnx` di PicoRV32 identico (42c73f10…0c44) e 621.533 cicli uguali, prove N5 e
   300 casi Q5 come prima, controesempi dei giri 8-11 con gli stessi esiti.
+- Giro 13 (21/12, commit 87351feb): gstack `review` completo (`gstack/51-review-codice-giro13.md`): **non pulito**,
+  1 critico; revisore esterno nuovo (`gstack/52-revisore-esterno-codice-giro13.md`): **non pulito**, 2 critici. Misure
+  rifatte dai due: uguali (`misura_giro13.sh`, tabella del giro 13 della sezione 9, 253, 19, 50); prove a caso con
+  semi nuovi (6203, 5519, 5003): 0 differenze. Rilievi, tutti già presenti dal giro 10 (67a7938c; 01063dc8 li
+  fermava), rifatti da chi scrive (0x4 contro 0x0 al tick attivo 0): la posizione della dichiarazione viene
+  dall'albero di Verilator, ma le copie le legge circt-verilog con il suo preprocessore, e le due cose possono non
+  coincidere: (1) `` `ifdef VERILATOR `` con la dichiarazione nei due rami: lo 0 va nel ramo che circt-verilog salta
+  (`a3_ifdef_public.v`, gstack); (2) `` `line `` che fa cadere la posizione di `q.t` sulla dichiarazione di `s.t` in un
+  altro modulo (`R1_line.v`, esterno; anche gstack); (3) macro su due righe: Verilator dà la colonna della riga del
+  corpo sulla riga dove si usa la macro, prima del backtick, e lì c'è `g.t` di un blocco generate (`R2_macro_due_righe.v`,
+  esterno, sole uscite). In tutti e tre il registro vero è segnato come azzerato e non passa dalla sonda. Le frasi
+  "scrive 0 in ogni registro semplice" e "nome dichiarato da una macro: resta la sonda" non valgono per queste forme.
+  Lavoro fermato dopo il giro 13: decide Mirco.
 
 ## 9. Prova a caso (MISURATO, `lab/rtl-fpga/n5-clock/fuzz/`, chiesta da Mirco il 19/12 prima del giro 8)
 

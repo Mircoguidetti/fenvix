@@ -1,0 +1,26 @@
+## 4 tile: 15 corse (risultati/misura-4g16-a.txt risultati/misura-4g16-b.txt risultati/misura-4g16-c.txt)
+Verilator cicli/s, mediana: senza AVX-512 1574, native 1751
+gen_b4: interno da 1.72 a 2.21, mediana 1.87; esterno media geometrica 1.89
+avx2_b4: interno da 2.76 a 3.48, mediana 3.09; esterno media geometrica 3.05
+tile_b8: interno da 1.94 a 2.83, mediana 2.20; esterno media geometrica 2.22
+strette_b8: interno da 3.94 a 6.13, mediana 4.64; esterno media geometrica 4.66
+avx2_b4/gen_b4: interno da 1.44 a 1.77, mediana 1.63; esterno media geometrica 1.61
+vl_native/vl_noavx: interno da 0.84 a 1.16, mediana 1.04; esterno media geometrica 1.03
+## 8 tile: 15 corse (risultati/misura-8g16-a.txt risultati/misura-8g16-b.txt risultati/misura-8g16-c.txt)
+Verilator cicli/s, mediana: senza AVX-512 893, native 885
+gen_b4: interno da 2.22 a 2.81, mediana 2.44; esterno media geometrica 2.44
+avx2_b4: interno da 3.52 a 4.64, mediana 3.97; esterno media geometrica 3.93
+tile_b8: interno da 1.22 a 1.93, mediana 1.66; esterno media geometrica 1.64
+strette_b8: interno da 5.11 a 6.65, mediana 5.95; esterno media geometrica 5.87
+avx2_b4/gen_b4: interno da 1.53 a 1.72, mediana 1.62; esterno media geometrica 1.61
+vl_native/vl_noavx: interno da 0.89 a 1.09, mediana 1.01; esterno media geometrica 1.00
+## 16 tile: 15 corse (risultati/misura-16g16-a.txt risultati/misura-16g16-b.txt risultati/misura-16g16-c.txt)
+Verilator cicli/s, mediana: senza AVX-512 443, native 437
+gen_b4: interno da 1.97 a 3.32, mediana 2.67; esterno media geometrica 2.63
+avx2_b4: interno da 3.61 a 5.54, mediana 4.31; esterno media geometrica 4.29
+tile_b8: interno da 1.06 a 1.54, mediana 1.23; esterno media geometrica 1.22
+strette_b8: interno da 6.10 a 8.85, mediana 6.77; esterno media geometrica 6.71
+avx2_b4/gen_b4: interno da 1.57 a 1.83, mediana 1.63; esterno media geometrica 1.63
+vl_native/vl_noavx: interno da 0.91 a 1.06, mediana 0.99; esterno media geometrica 0.99
+STIMA PRUDENTE avx2_b4 (macchina come RISULTATO-tile-condiviso.md): 3.96 (mediane, banco); 3.97 (medie geometriche, tempo da fuori)
+STIMA PRUDENTE gen_b4 (macchina come RISULTATO-tile-condiviso.md): 2.45 (mediane, banco); 2.43 (medie geometriche, tempo da fuori)

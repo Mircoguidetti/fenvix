@@ -1,0 +1,33 @@
+# Istruzioni per conversione (senza endbr64/ret/vzeroupper/riempitivi), g++ -O3 -march=native -mno-avx512f. MISURATO con objdump.
+## AVX2 a mano, B = 4
+L1: 2 istruzioni: vpmovzxbq vmovdqa
+L2: 2 istruzioni: vpmovzxwq vmovdqa
+L4: 2 istruzioni: vpmovzxdq vmovdqa
+S1: 4 istruzioni: vmovdqa vpermd vpshufb vmovd
+S2: 4 istruzioni: vmovdqa vpermd vpshufb vmovq
+S4: 3 istruzioni: vmovdqa vpermd vmovdqa
+righe con registri AVX-512 (zmm, k, xmm/ymm16-31): 0
+## AVX2 a mano, B = 8
+L1: 4 istruzioni: vpmovzxbq vpmovzxbq vmovdqa vmovdqa
+L2: 4 istruzioni: vpmovzxwq vpmovzxwq vmovdqa vmovdqa
+L4: 4 istruzioni: vpmovzxdq vpmovzxdq vmovdqa vmovdqa
+S1: 9 istruzioni: vmovdqa vmovdqa vxorps vpermd vpermd vpshufb vpshufb vpunpckldq vmovq
+S2: 9 istruzioni: vmovdqa vmovdqa vxorps vpermd vpermd vpshufb vpshufb vpunpcklqdq vmovdqa
+S4: 6 istruzioni: vmovdqa vxorps vpermd vpermd vinserti128 vmovdqa
+righe con registri AVX-512 (zmm, k, xmm/ymm16-31): 0
+## generica, B = 4
+L1: 10 istruzioni: movzbl movzbl movzbl vmovq movzbl vmovq vpinsrq vpinsrq vinserti128 vmovdqa
+L2: 10 istruzioni: movzwl movzwl movzwl vmovq movzwl vmovq vpinsrq vpinsrq vinserti128 vmovdqa
+L4: 6 istruzioni: vmovdqa vpmovzxdq vpsrldq vpmovzxdq vinserti128 vmovdqa
+S1: 11 istruzioni: movzbl movzbl shl or movzbl shl or movzbl shl or mov
+S2: 11 istruzioni: movzwl movzwl shl or movzwl shl or movzwl shl or mov
+S4: 8 istruzioni: vmovdqa vpxor vperm2i128 vperm2i128 vpshufd vpshufd vpunpcklqdq vmovdqa
+righe con registri AVX-512 (zmm, k, xmm/ymm16-31): 0
+## generica, B = 8
+L1: 16 istruzioni: movzbl movzbl movzbl movzbl movzbl movzbl movzbl movzbl mov mov mov mov mov mov mov mov
+L2: 16 istruzioni: movzwl movzwl movzwl movzwl movzwl movzwl movzwl movzwl mov mov mov mov mov mov mov mov
+L4: 6 istruzioni: vmovdqa vpmovzxdq vextracti128 vpmovzxdq vmovdqa vmovdqa
+S1: 23 istruzioni: movzbl movzbl movzbl shl or movzbl shl or movzbl shl or movzbl shl or movzbl shl or movzbl shl or shl or mov
+S2: 12 istruzioni: vmovd vmovd vmovd vmovd vpinsrw vpinsrw vpinsrw vpinsrw vpunpckldq vpunpckldq vpunpcklqdq vmovdqa
+S4: 8 istruzioni: vmovdqa vmovdqa vperm2i128 vperm2i128 vpshufd vpshufd vpunpcklqdq vmovdqa
+righe con registri AVX-512 (zmm, k, xmm/ymm16-31): 0

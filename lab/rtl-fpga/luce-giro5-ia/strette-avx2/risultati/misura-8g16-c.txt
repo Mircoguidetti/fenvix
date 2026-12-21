@@ -1,0 +1,6 @@
+# 8g16: 5 corse, taskset -c 2, 3000 cicli, lotti 16 corsie. MISURATO 21/12/2026 14:56 UTC.
+corsa 1 | vl_noavx 845.0 842.3 | vl_native 895.0 891.8 | tile_b8 1092.0 1086.9 | strette_b8 4574.0 4521.6 | gen_b4 2025.0 2015.3 | avx2_b4 3478.0 3448.5
+corsa 2 | vl_noavx 896.0 892.8 | vl_native 948.0 944.8 | tile_b8 1562.0 1552.3 | strette_b8 5304.0 5246.7 | gen_b4 2181.0 2170.3 | avx2_b4 3579.0 3548.5
+corsa 3 | vl_noavx 946.0 942.4 | vl_native 954.0 951.3 | tile_b8 1601.0 1591.1 | strette_b8 5133.0 5076.8 | gen_b4 2259.0 2248.1 | avx2_b4 3578.0 3551.0
+corsa 4 | vl_noavx 913.0 909.8 | vl_native 925.0 922.0 | tile_b8 1783.0 1771.4 | strette_b8 5350.0 5291.2 | gen_b4 2232.0 2221.7 | avx2_b4 3607.0 3579.7
+corsa 5 | vl_noavx 891.0 888.2 | vl_native 890.0 887.0 | tile_b8 1567.0 1557.4 | strette_b8 5391.0 5329.5 | gen_b4 2280.0 2268.9 | avx2_b4 3550.0 3523.6
