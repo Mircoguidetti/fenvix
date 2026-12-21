@@ -154,7 +154,7 @@ Il piano v1 decideva con "il VCPL non sale più dell'1 %". Era sbagliato, per du
 - **Mutanti che devono far fallire la prova:** due bit scambiati nel `concat`; un `extract` sul bit sbagliato in una
   foglia dell'albero (lo prende il controllo nodo per nodo).
 - **Caso fatto a mano:** un FNX-IR piccolo con 17 contatori finti da 1 bit e uno da 4 bit **in mezzo** (indici 0-3 da
-  1 bit con il primo che si chiama `count`, indice 4 da 4 bit, indici 5-18 da 1 bit). Si aspettano 2 registri nuovi
+  1 bit con il primo che si chiama `count`, indice 4 da 4 bit, indici 5-17 da 1 bit). Si aspettano 2 registri nuovi
   (uno da 16 bit e uno da 1 bit) e il contatore da 4 bit lasciato com'è. Sul 64 core vero si controlla che i registri
   nuovi siano 128 + 12 = 140 (i prototipi dei revisori ne avevano 142, perché usavano il numero nel nome).
 - **Casi che devono fermare `impacchetta.py`:** un contatore `interno`, uno usato come uscita, uno come next diretto,
