@@ -28,7 +28,6 @@ memoria piccola con dati in un sotto-modulo usato con due parametri, accettata: 
 registro con commento che contiene un punto e virgola nella dichiarazione accettato con 0: clock {'clk': (2, 0)}, 0 fermate su 32 corse
 registro con commento a blocco che contiene un punto e virgola accettato con 0: clock {'clk': (2, 0)}, 0 fermate su 32 corse
 discesa dopo un registro azzerato sulla stessa riga, accettata: clock {'clk': (2, 0)}, 0 fermate su 32 corse
-commento a blocco prima del nome con il nome dentro accettato con 0: clock {'clk': (2, 0)}, 0 fermate su 32 corse
-commento a blocco su due righe prima del nome accettato con 0: clock {'clk': (2, 0)}, 0 fermate su 32 corse
+commento a blocco prima del nome e registro scritto solo con 0 accettato dalla sonda: clock {'clk': (2, 0)}, 0 fermate su 32 corse
 variabile scritta con always_ff in una variante e always nell altra accettata: clock {'clk': (2, 0)}, 0 fermate su 32 corse
-totale: 800 corse da 400 tick attivi, 0 fermate
+totale: 768 corse da 400 tick attivi, 0 fermate

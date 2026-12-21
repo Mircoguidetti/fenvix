@@ -6,6 +6,8 @@
 # con il convertitore di oggi (H2). I risultati dei giri 8-11 restano in risultato_fuzz.txt e
 # risultato_fuzz_giro9/10/11.txt.
 # Uso: bash risultato_giro12.sh H1 H1V H2   (cartelle con esiti.jsonl; vanno bene i file xz di esiti/ decompressi)
+# analisi.py rigenera il testo dei casi con fuzz_n5.py: per rifare questo file servono fuzz_n5.py e analisi.py del
+# commit 1d63612f (git archive 1d63612f lab/rtl-fpga/n5-clock/fuzz), non quelli di oggi (grammatica diversa).
 set -eu
 cd "$(dirname "$0")"
 H1=$1; H1V=$2; H2=$3
