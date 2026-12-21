@@ -185,7 +185,8 @@ t_x(8) = [ L_w + max_j W_j / B_w ] + T_att + [ L_r + max_i R_i / B_r ], poi × k
   indirizzo che cresce (MISURATE);
 - k = rallentamento con 8 FPGA insieme (STIMATO): il traffico totale per ciclo è circa 2 × 70 KB = 140 KB; a un ciclo
   ogni 10 µs sono 14 GB/s, piccoli rispetto alla memoria di un host a due socket. Si scrive con un intervallo
-  dichiarato (k da 1,0 a 1,5) e la catena lo misura nella fase 4;
+  dichiarato (k da 1,0 a 1,5) e si misura sulla f2.48xlarge con la quota F piena (fase 3a del piano v4, prima della
+  fase 4);
 - Δ_s = costo dell'altro socket (STIMATO se M9 vede un solo nodo): da 0 a 404 ns, cioè da nessun passaggio a due
   passaggi di una riga di cache fra i socket (dato e bandierina). F2 usa AMD EPYC Milan (RIPORTATO, blog AWS sul
   lancio di F2); fra i due socket di Milan il passaggio di una riga costa 202 ns (RIPORTATO, AnandTech, recensione di
@@ -393,3 +394,10 @@ Totale della revisione del codice: 5 giri (3-7) dopo i 2 del piano. Rilievi prov
 giro 7 0 ALTI, 2 BASSI. Esito dell'ultimo giro: pulito per tutti e due. Nota sulla skill: in questa sessione gli
 specialisti di gstack sono stati applicati uno dopo l'altro da una sola istanza (niente sotto-agenti) e la seconda
 opinione della skill (Codex) non è installata: la seconda opinione è il revisore esterno, un'istanza nuova a ogni giro.
+
+## 11. La corsa (21/12/2026)
+
+Fatta da Mirco alle 15:10 UTC, dopo il suo sì. Numeri e conto a 8 FPGA: `lab/rtl-fpga/fase3a/RISULTATI.md`; righe
+grezze: `lab/rtl-fpga/fase3a/risultati/corsa-21-12.txt`. Dopo la revisione dei risultati (`gstack/08*`) il conto stampa anche il modo con l'host con una
+barriera ad attesa attiva (1 e 2 µs, STIMATO; `banco/barriera.c` misura la barriera sulla macchina di sviluppo), il
+caso pesante con i p99 e, dopo il giro 2, il t_x di lr10 con i byte stimati (R5, righe `lr10`).

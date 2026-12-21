@@ -6,6 +6,7 @@ Ingressi: le righe FNX della corsa (raccogli.sh) e la taratura del generatore (r
 modo è otto.awk (stessi ingressi, conto scritto da capo). Uso: python3 conto/otto.py righe.txt [taratura.txt]
 Esce con 2 se manca una misura che serve. La soglia di velocità usa numeri/soglia.py della fase 2 da fuori (import),
 senza toccarlo."""
+import math
 import os
 import re
 import sys
@@ -23,6 +24,11 @@ K = (1.0, 1.5)                                    # STIMATO: rallentamento con 8
 # riga di cache fra i due socket di Milan costa 202 ns (RIPORTATO, AnandTech, recensione di Milan, pagina 4). Si
 # conta da 0 (tutto sul socket di chi legge) a 2 passaggi (dato e bandierina dall'altro socket).
 DELTA_S_NS = (0.0, 2 * 202.0)
+# STIMATO, non misurato sulla F2: una barriera ad attesa attiva fra 8 thread al posto di pthread_barrier (M8, i thread
+# dormono). Sulla macchina di sviluppo (Intel, 4 core) banco/barriera.c con 4 thread dà da 0,57 a 1,28 µs nelle corse
+# note (risultati/barriera-sviluppo-21-12.txt e revisioni 08/09), pthread_barrier 25-32 µs. Si contano 1 µs (caso
+# centrale) e 2 µs (caso alto, 8 thread invece di 4). Serve a mostrare quanto il modo con l'host dipende dalla barriera.
+M8_ATTIVA_NS = (1000.0, 2000.0)
 
 
 SCARTATE = []
@@ -58,10 +64,10 @@ def leggi_righe(nome):
     return m
 
 
-def p50(m, misura, punto):
+def p50(m, misura, punto, quale='p50'):
     for pt, kv in m.get(misura, []):
-        if pt == punto and 'p50' in kv:
-            return float(kv['p50'])
+        if pt == punto and quale in kv:
+            return float(kv[quale])
     return None
 
 
@@ -132,6 +138,12 @@ def main():
     print(f'PCIM diretto: t_x(8) fra {lo / 1000:.2f} e {hi / 1000:.2f} µs (STIMATO dai numeri MISURATI) '
           f'[scrittura {scrivi:.0f} ns, attesa {l_r:.0f}-{2 * l_r:.0f} ns, lettura {l_r + R_MIN / b_r:.0f}-'
           f'{l_r + R_MAX / b_r:.0f} ns]')
+    # caso pesante con le code (p99 di M1 e M2 al posto delle mediane): con 8 FPGA per ciclo conta la più lenta
+    q1, q2 = p50(m, 'M1', 'beat=1', 'p99'), p50(m, 'M2', 'beat=1', 'p99')
+    if q1 is not None and q2 is not None:
+        qr, qw = q1 * CICLO_NS, max(0.0, (q2 - q1 - b1) * CICLO_NS)
+        hq = (qw + W_MAX / b_w + 2 * qr + qr + R_MAX / b_r) * K[1] + DELTA_S_NS[1]
+        print(f'PCIM diretto con i p99 di M1 e M2: caso pesante {hq / 1000:.2f} µs (STIMATO) [L_r {qr:.0f} ns, L_w {qw:.0f} ns]')
     risultati = [('PCIM diretto', lo, hi)]
     # modo con l'host: le uscite in memoria host (M5 + W/B_w), poi l'host le porta alle schede (BAR4 o XDMA), poi M8
     m5 = p50(m, 'M5', 'scheda_scrive_host_vede')
@@ -152,19 +164,20 @@ def main():
             vie.append(('XDMA', d[0], d[1]))
         if not vie:
             print('con l\'host: manca M6 4K e M7, non calcolato')
-        for nome, b, lat in vie:
-            lo_h = su + lat + R_MIN / b + m8 + DELTA_S_NS[0]
-            hi_h = su + lat + R_MAX / b + m8 + DELTA_S_NS[1]
-            print(f'con l\'host ({nome}, {b:.2f} GB/s): t_x(8) fra {lo_h / 1000:.2f} e {hi_h / 1000:.2f} µs (STIMATO) '
-                  f'[M5 {m5:.0f} ns, M8 {m8:.0f} ns]')
-            risultati.append((f'con l\'host {nome}', lo_h, hi_h))
+        for barr, nota in [(m8, '')] + [(x, f', barriera attiva {x / 1000:.0f} µs') for x in M8_ATTIVA_NS]:
+            for nome, b, lat in vie:
+                lo_h = su + lat + R_MIN / b + barr + DELTA_S_NS[0]
+                hi_h = su + lat + R_MAX / b + barr + DELTA_S_NS[1]
+                print(f'con l\'host ({nome}, {b:.2f} GB/s{nota}): t_x(8) fra {lo_h / 1000:.2f} e {hi_h / 1000:.2f} µs '
+                      f'(STIMATO) [M5 {m5:.0f} ns, M8 {barr:.0f} ns' + (', non misurata' if nota else '') + ']')
+                risultati.append((f'con l\'host {nome}' + nota, lo_h, hi_h))
     # soglia della fase 2, da fuori: margini con il t_x stimato al posto dei punti 2 e 10 µs
     sys.path.insert(0, os.path.join(QUI, '..', '..', 'fase2', 'numeri'))
     import soglia
     voci, chip, ops = soglia.leggi(os.path.join(QUI, '..', '..', 'fase2', 'numeri', 'dati.txt'))
     periodo = 1e6 / voci['obiettivo_hz']
     print(f'Soglia (fase 2, numeri/soglia.py da fuori): ciclo RTL {periodo:.2f} µs; budget di scambio del piano v3 '
-          f'14,68 µs (RIPORTATO). Margine = clock x (ciclo - t_x) / VCPL; sopra 1 si arriva all\'obiettivo:')
+          f'14,68 µs (STIMATO nel piano v3). Margine = clock x (ciclo - t_x) / VCPL; sopra 1 si arriva all\'obiettivo:')
     for c in chip:
         if c['nome'] not in ('64core-F8-k80', '64core-F8-k96'):
             continue
@@ -174,6 +187,35 @@ def main():
                 a, b = (f * (periodo - t / 1000) / c['vcpl'] for t in (lo_, hi_))
                 casi.append(f'{f} MHz {b:.2f}-{a:.2f}')
             print(f'  {c["nome"]} (VCPL {c["vcpl"]}), {nome}: ' + ', '.join(casi))
+    # lr10 (rischio R5 del piano, sez. 7): il budget, l'obiettivo e i VCPL qui sopra sono di lr10 (VCPL del 64 core al
+    # carico per core di lr10), ma i byte scambiati sono del 64 core. lr10 non ha FNX-IR: i suoi byte si stimano dal
+    # 64 core in proporzione alla grandezza, cioè alle istruzioni x86 per ciclo (lr10_x86 RIPORTATO da Parendi, x86 del
+    # 64 core MISURATO, dati.txt della fase 2). t_x è lineare nel fattore f dei byte: t = a + f x b.
+    c64 = next(c for c in chip if c['nome'] == '64core-F8-k96')
+    f = voci['lr10_x86'] / c64['x86']
+    a_lo, b_lo = l_w + 2 * l_r, W_MAX / b_w + R_MIN / b_r
+    a_hi, b_hi = K[1] * (l_w + 3 * l_r) + DELTA_S_NS[1], K[1] * (W_MAX / b_w + R_MAX / b_r)
+    lo_l, hi_l = a_lo + f * b_lo, a_hi + f * b_hi
+    print(f'lr10, byte del 64 core x {f:.2f} (R5, STIMATO): PCIM diretto t_x(8) fra {lo_l / 1000:.2f} e '
+          f'{hi_l / 1000:.2f} µs')
+    # Seconda stima, meno prudente: nella fase 2 (docs/rtl-fpga/fase2/FRA-FPGA.md, F = 8, MISURATO) le parole
+    # scambiate crescono meno delle operazioni: Rocket grande 32.565 operazioni e 3.291 parole, 64 core 1.470.854 e
+    # 34.865 (REGISTRI.md). Esponente p = ln(parole) / ln(operazioni) fra i due; fattore di lr10 f ** p (STIMATO).
+    p_rent = math.log(34865 / 3291) / math.log(1470854 / 32565)
+    f2 = f ** p_rent
+    print(f'lr10, byte del 64 core x {f2:.2f} (crescita della fase 2, esponente {p_rent:.2f}, STIMATO): PCIM diretto '
+          f't_x(8) fra {(a_lo + f2 * b_lo) / 1000:.2f} e {(a_hi + f2 * b_hi) / 1000:.2f} µs')
+    for c in chip:
+        if c['nome'] not in ('64core-F8-k80', '64core-F8-k96'):
+            continue
+        casi, fmax = [], []
+        for fr in (250, 375):
+            a, b = (fr * (periodo - t / 1000) / c['vcpl'] for t in (lo_l, hi_l))
+            casi.append(f'{fr} MHz {b:.2f}-{a:.2f}')
+            tmax = (periodo - c['vcpl'] / fr) * 1000            # ns: t_x più alto che dà margine 1
+            fmax.append(f'{fr} MHz {(tmax - a_lo) / b_lo:.2f} e {(tmax - a_hi) / b_hi:.2f}')
+        print(f'lr10 {c["nome"]} (VCPL {c["vcpl"]}), PCIM diretto: ' + ', '.join(casi))
+        print(f'lr10 {c["nome"]}, fattore massimo dei byte per margine 1 (caso leggero e pesante): ' + ', '.join(fmax))
 
 
 if __name__ == '__main__':
