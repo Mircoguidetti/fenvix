@@ -70,7 +70,7 @@ PCIM, le latenze sono già prese); poi il driver XDMA e M7 in un'altra chiamata.
 | # | Misura | Come | Cosa dice |
 | --- | --- | --- | --- |
 | M1 | Lettura dalla memoria host, n × 64 B, n = 1, 2, 4, 8, 16, 32, 64, una alla volta (0x14 = 0) | generatore, solo letture, **1 giro per campione**, 10.000 campioni ripetuti dal programma host | L_r(n): latenza FPGA → memoria host → FPGA di una lettura |
-| M2 | Scrittura + rilettura degli stessi byte, stessi n | generatore, sync mode + confronto, **1 giro per campione** (0xc0 = 0xc8 = 1), 10.000 campioni; a ogni campione l'istruzione intera riscritta (0x1c-0x2c e 0x3c-0x4c) con dati e indirizzo nuovi | **il viaggio intero**: scrive, la shell conferma (la conferma è locale: le scritture PCIe non hanno risposta), rilegge e trova i dati nuovi. L_w = M2 − M1 − b(n) (taratura G3) |
+| M2 | Scrittura + rilettura degli stessi byte, stessi n | generatore, sync mode + confronto, **1 giro per campione** (0xc0 = 0xc8 = 0 e bit 5 di 0x00 spento: un solo passaggio, `cl_tst.sv` r. 689-691), 10.000 campioni; a ogni campione l'istruzione intera riscritta (0x1c-0x2c e 0x3c-0x4c) con dati e indirizzo nuovi | **il viaggio intero**: scrive, la shell conferma (la conferma è locale: le scritture PCIe non hanno risposta), rilegge e trova i dati nuovi. L_w = M2 − M1 − b(n) (taratura G3) |
 | M3 | Banda in lettura con 1, 4, 16, 32 letture in volo (0x14 = 0, 3, 15, 31, sempre dopo 0x0c = 2), 4 KB per lettura, indirizzo fisso e indirizzo che cresce | generatore, 512 giri (con l'indirizzo che cresce: 512 × 4 KB = 2 MiB, tutto il buffer e non oltre) | banda della lettura (con e senza cache dell'host) |
 | M4 | Banda in scrittura, 4 KB per scrittura, indirizzo fisso e che cresce | `wr_timer` (tempo di emissione) su 512 giri, in cicli; il tempo fino all'ultima conferma (0x80 uguale alle scritture mandate) si vede in `ns_host`, misurato dall'host (orologio della CPU, quindi con il tempo delle letture OCL dentro) | banda della scrittura |
 | M5 | Il modo con l'host: la FPGA scrive, l'host se ne accorge | l'host scrive "via" (OCL) e legge la memoria finché vede i dati nuovi; orologio della CPU | tempo del modo "l'host consegna" (ISA §5) |
@@ -105,7 +105,7 @@ Altri due controlli venuti fuori dalle prove in Verilator (sezione 10): una lett
 il numero di letture in volo (il generatore tiene vecchi i segnali dei tag anche dopo 0x0c = 2) e una corsa di
 riscaldamento da buttare prima delle misure.
 
-M1, M2, M5, M6 danno minimo, mediana (p50), p99 e massimo su 10.000 campioni (M6: 2.000 e 200 per i 4 KB); M3, M4 una
+M1, M2, M5, M6 danno minimo, mediana (p50), p99 e massimo su 10.000 campioni (M5 e M6: al più 2.000; M6 a 4 KB: 200); M3, M4 una
 corsa da 512 giri per punto; M8 la media su 100.000 barriere. Si usa la mediana. Se M9 trova due nodi NUMA, M1-M2 si
 rifanno con il buffer sull'altro nodo (`numactl`, righe `M1_ALTRO`, `M2_ALTRO`); se ne trova uno (atteso), resta
 STIMATO.
@@ -289,14 +289,14 @@ macchina, senza chiedere. Questo lavoro usa solo il Verilator v5.054 di `install
 
 File (tutti in `lab/rtl-fpga/fase3a/`):
 - `banco/`: `prendi_aws.sh` (i 4 file di AWS al commit c0671419, controllati con sha256), `costruisci.sh` (Verilator
-  5.054), `piattaforma_finta.cpp` (memoria host, OCL, BAR4, DMA e contatori finti, guasti), `prove.sh` (22 prove);
+  5.054), `piattaforma_finta.cpp` (memoria host, OCL, BAR4, DMA e contatori finti, guasti), `prove.sh` (23 prove);
 - `misura/`: `misura.c` (M1-M8), `piattaforma.h`, `atg_registri.h`, `piattaforma_vera.c` (SDK di AWS; compilata e
   collegata qui contro l'SDK al commit fissato; senza FPGA si ferma con "piattaforma non aperta", come deve);
 - `aws/`: `tetto.sh` (l'unico posto dei tempi), `lancia.sh`, `sulla_macchina.sh`, `raccogli.sh`, `test_aws_finto.sh`,
   `test_macchina.sh`;
 - `conto/`: `otto.py`, `otto.awk`, `prova_otto.sh`; `costo.py` e `costo.awk` leggono `aws/tetto.sh`.
 
-Prove (MISURATO su questa macchina): `banco/prove.sh` 22 su 22; `aws/test_aws_finto.sh` OK (zone senza posto, quota F,
+Prove (MISURATO su questa macchina): `banco/prove.sh` 23 su 23; `aws/test_aws_finto.sh` OK (zone senza posto, quota F,
 abbonamento, disco, VPC, doppio lancio, prova mai partita, soglie di raccogli.sh ai bordi, riga di controllo);
 `aws/test_macchina.sh` OK (caso normale, riprova dopo SLVERR, C1, file diverso dal commit, immagine che non si carica,
 bus master che non si accende, due nodi NUMA, secondo freno); `conto/prova_otto.sh` OK (caso fatto a mano, python e awk
@@ -353,3 +353,16 @@ nuovo (`gstack/04b-revisore-esterno-giro4.md`): NON PULITO, 0 CRITICI, 2 ALTI. C
 Restano aperti, e si chiudono solo con la corsa: l'ora vera a cui scatta l'allarme (atteso 120-136 min); per quanto
 la console resta leggibile dopo la cancellazione (per questo la macchina aspetta 15 min dopo `FNX|FINE|`); il
 `awready` basso della shell vera sul generatore; R6.
+
+### Giro 5 (21/12/2026): PULITO
+
+Skill gstack `review` completa (`gstack/05-review-giro5.md`): 0 CRITICI, 0 ALTI, 0 MEDI, 4 BASSI. Revisore esterno
+nuovo (`gstack/05b-revisore-esterno-giro5.md`): **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI, 2 BASSI. Bassi corretti:
+`otto.awk` prendeva per M4 il minimo di tutte le chiamate buone invece dell'ultima (prova nuova in `prova_otto.sh`);
+L_w sotto zero ora va a 0 con un avviso, nei due modi; con due nodi NUMA l'immagine si ricarica prima della chiamata
+sull'altro nodo; descrizione di M2 e numero di campioni di M5 nel piano; commento sull'ordine in `misura.c`. Aperti
+chiusi senza spesa: `git sparse-checkout set --cone` (non dipende dalla versione di git dell'immagine); M7 guarda che
+l'HBM sia pronta, come M6 (prova nuova in `prove.sh`, 23 su 23); `raccogli.sh` non sovrascrive la console salvata con
+"None". Lasciato com'è, con il motivo: se lo stato della macchina non si legge più (cancellata da tempo), `raccogli.sh`
+non cancella l'allarme; il controllo finale lo conta e l'allarme su una macchina che non c'è non fa niente e non costa
+nei primi 10. Queste ultime correzioni vanno a un revisore nuovo prima della corsa (giro 6, solo sulle correzioni).

@@ -26,7 +26,7 @@ for ID in $IDS; do
   echo "== macchina $ID: attendo FNX|FINE (al più 10 min)"
   for i in $(seq 1 20); do
     C=$(aws ec2 get-console-output --instance-id $ID --latest --output text --query Output 2>/dev/null || true)
-    [ -n "$C" ] && printf '%s\n' "$C" > $W/console-$ID.txt
+    [ -n "$C" ] && [ "$C" != None ] && printf '%s\n' "$C" > $W/console-$ID.txt   # "None": console non più disponibile, si tiene quella salvata
     grep -qF 'FNX|FINE|' <<<"$C" && break   # con la barra: FNX|FINE_MISURA esce a ogni chiamata di misura
     S=$(stato $ID); case $S in running|pending) ;; *) echo "  stato $S"; break;; esac
     echo "  ... $(( (i-1)/2 )) min, stato $S, $(grep -c 'FNX|' <<<"$C") righe FNX"; sleep 30

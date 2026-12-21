@@ -10,7 +10,7 @@ FNR == NR { next }
   i = index($0, "FNX|"); if (i == 0) next
   riga = substr($0, i); sub(/\r?$/, "", riga)
   if (riga ~ /^FNX\|INIZIO_MISURA\|/) { nb = 0; dentro = 1; next }
-  if (riga ~ /^FNX\|FINE_MISURA\|/) { if (dentro && riga ~ /\|errori=0$/) for (q = 1; q <= nb; q++) conta(buf[q]); dentro = 0; next }
+  if (riga ~ /^FNX\|FINE_MISURA\|/) { if (dentro && riga ~ /\|errori=0$/) { nuovo4 = 1; for (q = 1; q <= nb; q++) conta(buf[q]) }; dentro = 0; next }
   if (dentro) buf[++nb] = riga
 }
 function conta(riga,    n, c, j, kv, v) {
@@ -19,7 +19,8 @@ function conta(riga,    n, c, j, kv, v) {
   if (c[2] == "M1" && c[3] == "beat=1") m1 = v["p50"]
   if (c[2] == "M2" && c[3] == "beat=1") m2 = v["p50"]
   if (c[2] == "M3" && v["in_volo"] == "32" && v["indirizzo"] == "cresce") br = v["GB/s"]
-  if (c[2] == "M4" && v["in_volo"] == "1") { if (bw == "" || v["GB/s"] + 0 < bw + 0) bw = v["GB/s"] }
+  # M4: il più lento dei due indirizzi dentro l'ultima chiamata buona che ha M4 (come otto.py)
+  if (c[2] == "M4" && v["in_volo"] == "1") { if (nuovo4 || v["GB/s"] + 0 < bw + 0) bw = v["GB/s"]; nuovo4 = 0 }
   if (c[2] == "M5" && c[3] == "scheda_scrive_host_vede") m5 = v["p50"]
   if (c[2] == "M6" && c[3] == "bar4_scrivi4K_rileggi") t4k = v["p50"]
   if (c[2] == "M8") m8 = v["ns_per_barriera"]
@@ -28,7 +29,7 @@ function conta(riga,    n, c, j, kv, v) {
 END {
   if (m1 == "" || m2 == "" || br == "" || bw == "" || b1 == "") { print "MANCA: M1, M2, M3, M4 o la taratura"; exit 2 }
   W = 35840; RLO = 34865 * 2 / 8; RHI = 35840
-  lr = 4 * m1; lw = 4 * (m2 - m1 - b1)
+  lr = 4 * m1; lw = 4 * (m2 - m1 - b1); if (lw < 0) lw = 0   # come otto.py: L_w sotto zero -> 0
   basso = (lw + W / bw) + lr + (lr + RLO / br)
   alto = 1.5 * ((lw + W / bw) + 2 * lr + (lr + RHI / br)) + 404
   printf "PCIM diretto: t_x(8) fra %.2f e %.2f µs\n", basso / 1000, alto / 1000

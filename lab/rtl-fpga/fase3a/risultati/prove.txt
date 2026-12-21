@@ -1,4 +1,4 @@
-# banco/prove.sh, 2026-12-21T13:57Z, Verilator 5.054, cl_tst.sv di AWS c0671419 non modificato
+# banco/prove.sh, 2026-12-21T14:40Z, Verilator 5.054, cl_tst.sv di AWS c0671419 non modificato
 PASSA: M1-M8 girano sulla finta senza errori (33 righe)
 PASSA: uscita di misura in al più 40 righe
 PASSA: taratura: a(n) e b(n) uguali per LR e LW = 1, 200, 1000 (1:5/3 2:6/4 4:8/6 8:12/10 16:20/18 32:36/34 64:68/66 )
@@ -10,6 +10,7 @@ PASSA: guasto memoria muta: "tempo massimo"
 PASSA: guasto giri fuori dal buffer: "indirizzo fuori dal buffer"
 PASSA: guasto HBM non pronta: "M6: HBM non pronta"
 PASSA: guasto driver XDMA assente: "driver XDMA assente"
+PASSA: guasto HBM non pronta per M7: "M7: HBM non pronta"
 PASSA: guasto istruzione non riscritta: "FNX|ERRORE|"
 PASSA: guasto indirizzo fisico sbagliato (non 0): nessun numero di M1-M5, M6 sì
 PASSA: piano C1: con base 0x1100 e 0x2000 = 0x8 le misure girano
@@ -21,4 +22,4 @@ PASSA: senza 0x0c = 2, in volo=1 dopo 32 viene falso (35279 contro 134499 cicli)
 PASSA: con 0x0c = 2, in volo=1 uguale prima e dopo 32 (134499 cicli)
 PASSA: senza la lettura da buttare, in volo=1 dopo 32 viene falso (134294 contro 134499 cicli): la regola serve
 PASSA: indirizzi di M3: fisso = base, cresce = 512 pagine diverse, tutte nel buffer; letture in volo mai oltre quelle chieste
-prove passate: 22
+prove passate: 23

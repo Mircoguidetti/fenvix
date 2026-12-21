@@ -38,7 +38,7 @@ dice "file|${#COPPIE[@]} file al commit, impronte giuste"
 A=${FNX_AWS_FPGA:-$D/aws-fpga}
 if [ -z "${FNX_AWS_FPGA:-}" ]; then
   ( git init -q $A && cd $A && git remote add origin https://github.com/aws/aws-fpga.git &&
-    git sparse-checkout set sdk shared developer_resources/runtime_ami_builder &&
+    git sparse-checkout set --cone sdk shared developer_resources/runtime_ami_builder &&
     timeout 10m git fetch -q --depth 1 origin $AWS_COMMIT && git checkout -q FETCH_HEAD ) > $D/git.log 2>&1 \
     || { dice "ERRORE|aws-fpga non scaricato: $(tail -1 $D/git.log | cut -c1-150)"; fine rete; }
 fi
@@ -103,9 +103,10 @@ NODI=$(ls -d ${FNX_NODI:-/sys/devices/system/node}/node[0-9]* 2>/dev/null | wc -
 if [ $PCIM = si ] && [ "$NODI" -ge 2 ]; then
   NF=$(lspci -vvs $DBDF 2>/dev/null | sed -n 's/.*NUMA node: *//p' | head -1); case "$NF" in ''|*[!0-9]*) NF=0;; esac
   ALTRO=$(( NF == 0 ? 1 : 0 ))
-  if command -v numactl >/dev/null; then dice "M9|altro_nodo|fpga sul nodo $NF, buffer sul nodo $ALTRO"
+  # immagine ricaricata prima: il generatore riparte dallo stato iniziale (0x14 = 31), come per le altre chiamate
+  if command -v numactl >/dev/null && carica $AGFI 0xf001; then dice "M9|altro_nodo|fpga sul nodo $NF, buffer sul nodo $ALTRO"
     FNX_NOME=_ALTRO MISURA="numactl --cpunodebind=$NF --membind=$ALTRO $MISURA" misura --solo M1,M2 --campioni 2000
-  else dice "salto|altro nodo|numactl assente"; fi
+  else dice "salto|altro nodo|numactl assente o immagine non ricaricata"; fi
 else dice "M9|nodi=$NODI|altro socket STIMATO"; fi
 # 6. XDMA (driver di Xilinx con lo script di AWS, così com'è) e M7, sulla stessa immagine
 if [ $(minuti) -le $((TETTO_MIN-40)) ] && carica $AGFI 0xf001; then

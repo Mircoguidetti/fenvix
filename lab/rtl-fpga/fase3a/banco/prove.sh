@@ -61,6 +61,7 @@ prova_guasto "memoria muta"              "tempo massimo" 1 FNX_GUASTO=muta -- --
 prova_guasto "giri fuori dal buffer"     "indirizzo fuori dal buffer" 1 FNX_GIRI_BANDA=1000 -- --solo M3
 prova_guasto "HBM non pronta"            "M6: HBM non pronta" 0 FNX_GUASTO=hbm -- --campioni 5 --solo M6
 prova_guasto "driver XDMA assente"       "driver XDMA assente" 0 FNX_SENZA_DMA=1 -- --solo M7
+prova_guasto "HBM non pronta per M7"     "M7: HBM non pronta" 0 FNX_GUASTO=hbm -- --solo M7
 prova_guasto "istruzione non riscritta"  "FNX|ERRORE|" 1 FNX_TOGLI=istruzione -- --campioni 10 --solo M2
 # indirizzo fisico sbagliato ma non 0 (2 MiB più in là): la prova nel riscaldamento ferma tutte le misure PCIM
 rc=$(corri "$T/pa" FNX_PA_SPOSTA=0x200000 "$P" --campioni 5 --solo M5,M1,M2,M3,M4,M6)
