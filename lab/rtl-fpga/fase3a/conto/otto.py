@@ -138,7 +138,7 @@ def matrice(nome):
 
 def main():
     global W_MAX, R_MIN, R_MAX
-    vcpl_m = None
+    vcpl_m, da_altro = None, False
     if '--matrice' in sys.argv:
         j = sys.argv.index('--matrice')
         if j + 1 >= len(sys.argv):
@@ -152,6 +152,7 @@ def main():
             print('MANCA: --vcpl-da vuole --matrice e un file')
             sys.exit(2)
         vcpl_m = matrice(sys.argv[j + 1])[3]
+        da_altro = True
         del sys.argv[j:j + 2]
     if len(sys.argv) < 2:
         print(__doc__)
@@ -231,7 +232,8 @@ def main():
     print(f'Soglia (fase 2, numeri/soglia.py da fuori): ciclo RTL {periodo:.2f} µs; budget di scambio del piano v3 '
           f'14,68 µs (STIMATO nel piano v3). Margine = clock x (ciclo - t_x) / VCPL; sopra 1 si arriva all\'obiettivo:')
     if vcpl_m:                                   # con --matrice: il VCPL di quella compilazione
-        scelti = [{'nome': f'questa compilazione, {n}', 'vcpl': v} for n, v in vcpl_m.items()]
+        chi = 'byte di questa compilazione, VCPL dell\'altra' if da_altro else 'questa compilazione'
+        scelti = [{'nome': f'{chi}, {n}', 'vcpl': v} for n, v in vcpl_m.items()]
     else:
         scelti = [c for c in chip if c['nome'] in ('64core-F8-k80', '64core-F8-k96')]
     for c in scelti:

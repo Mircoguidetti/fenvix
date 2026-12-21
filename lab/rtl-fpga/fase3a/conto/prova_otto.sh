@@ -123,8 +123,15 @@ sed 's/^vcpl 4000/vcpl 5000/; s/^vcpl_senza_sposta 4100/vcpl_senza_sposta 5100/'
 PV=$(python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/mat.txt --vcpl-da $T/altro.txt)
 AV=$(awk -v dati=$DATI -v matrice=$T/mat.txt -v vcpl_da=$T/altro.txt -f $QUI/otto.awk $TAR $T/mano.txt)
 # 250 x (35,958 - 6,4757) / 5000 = 1,474 e 250 x (35,958 - 3,0342) / 5000 = 1,646
-for r in "PCIM diretto: t_x(8) fra 3.03 e 6.48 µs" "questa compilazione, con lo spostamento (VCPL 5000), PCIM diretto: 250 MHz 1.47-1.65"; do
+# senza spostamento (VCPL 5100): 250 x (35,958 - 6,4757) / 5100 = 1,445 e 250 x (35,958 - 3,0342) / 5100 = 1,614
+for r in "PCIM diretto: t_x(8) fra 3.03 e 6.48 µs" "byte di questa compilazione, VCPL dell'altra, con lo spostamento (VCPL 5000), PCIM diretto: 250 MHz 1.47-1.65" \
+         "byte di questa compilazione, VCPL dell'altra, senza spostamento (VCPL 5100), PCIM diretto: 250 MHz 1.45-1.61"; do
   grep -qF "$r" <<<"$PV" || { echo "MANCA (python, --vcpl-da): $r"; ok=0; }
   grep -qF "$r" <<<"$AV" || { echo "MANCA (awk, vcpl_da): $r"; ok=0; }
 done
+sed 's/^vcpl 4000/vcpl 0/' $T/mat.txt > $T/zero.txt
+python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/mat.txt --vcpl-da $T/zero.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: --vcpl-da con VCPL 0 non si ferma (python)"; ok=0; }
+awk -v dati=$DATI -v matrice=$T/mat.txt -v vcpl_da=$T/zero.txt -f $QUI/otto.awk $TAR $T/mano.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: vcpl_da con VCPL 0 non si ferma (awk)"; ok=0; }
+awk -v dati=$DATI -v vcpl_da=$T/altro.txt -f $QUI/otto.awk $TAR $T/mano.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: vcpl_da senza matrice non si ferma (awk)"; ok=0; }
+python3 $QUI/otto.py $T/mano.txt $TAR --vcpl-da $T/altro.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: --vcpl-da senza --matrice non si ferma (python)"; ok=0; }
 [ $ok = 1 ] && echo "PROVA OTTO: OK" || { echo "PROVA OTTO: FALLITA"; exit 1; }

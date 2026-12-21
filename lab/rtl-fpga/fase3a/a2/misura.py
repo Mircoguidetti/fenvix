@@ -201,11 +201,18 @@ def main():
         def divisione(g):
             if os.path.exists(salvata):
                 presa['riusata'] = salvata
-                return tieni(g, F, fissa=carica(salvata, sha)['blocco_pozzo'])
+                s = carica(salvata, sha)
+                if s.get('impronta') != DF.impronta(g):          # anche il FNX-IR diviso deve essere lo stesso
+                    raise ErroreMisura(f'{salvata}: fatta su un altro FNX-IR diviso (impronta diversa)')
+                return tieni(g, F, fissa=s['blocco_pozzo'])
             d = tieni(g, F, seme=seme)
-            salva(salvata, {'blocco_pozzo': dict(d.blocco_pozzo), 'fnx_sha': sha})
+            salva(salvata, {'blocco_pozzo': dict(d.blocco_pozzo), 'fnx_sha': sha, 'impronta': d.impronta})
             return d
-    doc, prog, info = compila_fpga.compila_fpga(f, F, k=x.k, sposta=True, divisione=divisione)
+    try:
+        doc, prog, info = compila_fpga.compila_fpga(f, F, k=x.k, sposta=True, divisione=divisione)
+    except ErroreMisura as e:
+        print(f'MISURA SI FERMA: {e}')
+        sys.exit(2)
     d, g = presa['d'], presa['g']
     # parole: una casella da 16 bit per (registro, parola) e per FPGA che lo legge fuori dal padrone
     par = collections.Counter()

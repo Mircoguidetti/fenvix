@@ -32,6 +32,7 @@ function conta(riga,    n, c, j, kv, v) {
 END {
   if (m1 == "" || m2 == "" || br == "" || bw == "" || b1 == "") { print "MANCA: M1, M2, M3, M4 o la taratura"; exit 2 }
   W = 35840; RLO = 34865 * 2 / 8; RHI = 35840
+  if (vcpl_da != "" && matrice == "") { print "MANCA: -v vcpl_da= vuole -v matrice="; exit 2 }
   if (matrice != "") {
     while ((getline r < matrice) > 0) {
       nc = split(r, d, /[ \t]+/)
@@ -80,8 +81,9 @@ END {
     }
     close(dati)
     if (per == "" || nch != 2 || lx == "") { print "MANCA: obiettivo, lr10_x86 o VCPL in " dati; exit 2 }
-    if (matrice != "") { nch = 2; cn[1] = "questa compilazione, con lo spostamento"; cv[1] = mv1
-                         cn[2] = "questa compilazione, senza spostamento"; cv[2] = mv2 }
+    if (matrice != "") { chi = (vcpl_da != "") ? "byte di questa compilazione, VCPL dell'altra" : "questa compilazione"
+                         nch = 2; cn[1] = chi ", con lo spostamento"; cv[1] = mv1
+                         cn[2] = chi ", senza spostamento"; cv[2] = mv2 }
     for (q = 1; q <= nch; q++) for (j = 1; j <= nm; j++) {
       riga = sprintf("  %s (VCPL %s), %s:", cn[q], cv[q], nome[j])
       for (f = 250; f <= 375; f += 125)

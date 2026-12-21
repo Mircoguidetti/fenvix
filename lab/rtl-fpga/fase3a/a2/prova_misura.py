@@ -12,6 +12,7 @@ Uso: python3 -I prova_misura.py
 """
 import copy
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -52,7 +53,7 @@ def main():
     a = f.registro('a', 1, 0)
     c = f.registro('c_r1', 1, 0)
     p = f.registro('x/tl2axi4/count_pacco_0', 4, 0)
-    an5, an9 = f.registro('anticipa/9', 1, 0, True), f.registro('anticipa/5', 1, 0, True)
+    an5, an9 = f.registro('anticipa/10', 1, 0, True), f.registro('anticipa/9', 1, 0, True)   # 9 < 10 per numero, non per testo
     m = f.memoria('m', 1, 2, 'v')
     for r in (a, c, p, an5, an9):
         f.prossimo(r, r)
@@ -63,9 +64,16 @@ def main():
             'anticipa': [6, 7]}
     fs = MS.fissa_per(f, oggi, {'c_r1': 'c'}, {'x/tl2axi4/count_pacco_0': 5})
     atteso = {('r', 'a'): 1, ('r', 'c_r1'): 2, ('r', 'x/tl2axi4/count_pacco_0'): 5, ('m', 'm'): 3, ('o', 0): 4,
-              ('r', 'anticipa/5'): 6, ('r', 'anticipa/9'): 7}
+              ('r', 'anticipa/9'): 6, ('r', 'anticipa/10'): 7}
     if fs != atteso:
         errore(f'fissa_per: {fs}')
+    # registro nuovo rinominato (a1/a2 di A2): va nella FPGA del suo nome di prima
+    f.regs[p]['nome'] = 'x/tl2axi4/count_pacco_0_r1'
+    fs = MS.fissa_per(f, oggi, {'c_r1': 'c', 'x/tl2axi4/count_pacco_0_r1': 'x/tl2axi4/count_pacco_0'},
+                      {'x/tl2axi4/count_pacco_0': 5})
+    if fs.get(('r', 'x/tl2axi4/count_pacco_0_r1')) != 5:
+        errore(f'fissa_per: registro nuovo rinominato {fs}')
+    f.regs[p]['nome'] = 'x/tl2axi4/count_pacco_0'
     for nome, args in (('pozzo senza FPGA', (f, oggi, {}, {'x/tl2axi4/count_pacco_0': 5})),
                        ('letture anticipate diverse', (f, dict(oggi, anticipa=[6]), {'c_r1': 'c'},
                                                        {'x/tl2axi4/count_pacco_0': 5}))):
@@ -101,6 +109,17 @@ def main():
                 errore(f'misura {c}: {r.stdout[-300:]} {r.stderr[-300:]}')
                 continue
             out[c] = {x.split()[0]: x.split()[1:] for x in open(o) if x.strip()}
+        # (b): la divisione salvata di un altro FNX-IR diviso ferma con 2 (stesso file d'ingresso, impronta diversa)
+        import pickle
+        sb = f'{t}/div-A2-s2.pkl'
+        x = pickle.load(open(sb, 'rb'))
+        MS.salva(sb, dict(x, impronta='altra'))
+        r = subprocess.run([py, '-I', os.path.join(QUI, 'misura.py'), f'{t}/mano.fnx', 'A2', '80', 'b', 's2',
+                            '--divisione-oggi', f'{t}/div-oggi.pkl', '--uscita', f'{t}/y.txt'],
+                           capture_output=True, text=True)
+        if r.returncode != 2 or 'MISURA SI FERMA' not in r.stdout:
+            errore(f'(b): divisione salvata con un\'altra impronta non ferma: {r.returncode} {r.stdout[-200:]}')
+        MS.salva(sb, x)
         if len(out) == 4:
             coppie = lambda c: [out[c][f'coppie_da_{q}'] for q in range(8)]
             if coppie('oggi 96 a a0') != coppie('oggi 96 a a1'):
@@ -119,6 +138,7 @@ def main():
             errore(f'misura non si ferma con la divisione di un altro FNX-IR: {r.returncode} {r.stdout[-200:]}')
     else:
         print('KaHyPar non c\'è: parte 5 saltata')
+    shutil.rmtree(t)
     print('PROVA MISURA: ' + ('OK' if ok else 'FALLITA'))
     sys.exit(0 if ok else 1)
 

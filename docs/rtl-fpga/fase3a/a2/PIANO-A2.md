@@ -1,4 +1,4 @@
-# A2: meno parole scambiate fra le FPGA per i contatori del 64 core (piano v9, 21/12/2026)
+# A2: meno parole scambiate fra le FPGA per i contatori del 64 core (piano v10, 22/12/2026)
 
 ## Cosa ha verificato / cosa NON ha verificato
 
@@ -182,8 +182,9 @@ Il piano v1 decideva con "il VCPL non sale più dell'1 %". Era sbagliato, per du
   stessa radice per la stessa strada. Non basta "esiste un nodo uguale da qualche parte", perché una copia giusta ma
   morta coprirebbe un nodo sbagliato ma usato (giro 6, 06b aperto 1). La corrispondenza contatore → (registro, bit) per il controllo si ricava dalla regola
   dei nomi della sez. 2, non dall'uscita di `impacchetta.py`.
-- **Se una compilazione fallisce:** ci si ferma, si scrive l'errore nel file dei risultati e non si cambiano le
-  impostazioni senza scriverlo.
+- **Se una compilazione fallisce:** ci si ferma (`a2/corse.sh` esce alla prima che fallisce), l'errore resta nel suo
+  `.log` in `fase3a/risultati/a2-misura/` e si riporta in `RISULTATI-A2.md`; non si cambiano le impostazioni senza
+  scriverlo.
 - **Stati scelti apposta:** al seme s, in ogni registro nuovo, il contatore al posto s mod 16 vale 1 e gli altri 0:
   con 20 semi ogni posto è provato almeno una volta, così uno spostamento di un bit si vede sempre.
 - **Mutanti che devono far fallire la prova:** due bit scambiati nel `concat`; un `extract` sul bit sbagliato in una
