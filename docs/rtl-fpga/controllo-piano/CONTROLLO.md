@@ -88,7 +88,7 @@ risultato dopo; **FUORI** = non nel piano, con il motivo; **MANCA** = dovrebbe e
 | 5 | Obiettivo ambizioso 5,6-9,6× | `debug-e-luce/ceo-review-39x-contro-3x.md` r. 51 | SUPERATO | "non regge così com'è" (`esecuzione-selettiva/RISULTATO.md` r. 120-122) |
 | 6 | Voce C della fase 2 (compilatore ottimizzato, +14 g) | `fase2/NUMERI.md` §3 | FUORI | non serve: R misurato 2,65-2,68 sotto la soglia (`NUMERI.md` r. 179) |
 | 7 | Clock extra 375-500 MHz | piano v3 | PIANO | r. 267 (fase 2 voce B), r. 372 (fase 3 voce C) |
-| 8 | Knock-out / "spento" (Fable 3), 1,095 su carichi dalla RAM | `idee-fable/RISULTATI-RISVEGLIO.md` r. 25, r. 103 | DECISO SÌ A R2 (D2, Mirco 21/12) | in riserva per decisione di Mirco (`gemmini/PIANO-GEMMINI.md` r. 5); nella tabella delle leve (R2) |
+| 8 | Knock-out / "spento" (Fable 3), 1,095 su carichi dalla RAM | `idee-fable/RISULTATI-RISVEGLIO.md` r. 25, r. 103 | DECISO SÌ A R2 (D2, Mirco 21/12), FATTO | knock-out più fine misurato il 21/12: 1,119 con 266 core, sotto 1,15 (`idee-fable/RISULTATI-KO-FINE.md`); nella tabella delle leve (R2) |
 | 9 | Banda verso l'host per lo spento | `idee-fable/RISULTATI-BANDA-HOST.md` r. 24 | FATTO | "la banda basta"; resta da misurare su F2 solo se lo spento entra |
 | 10 | Fable idee 2, 7, 1, 4, 6, 8 (test non fatti) | `idee-fable/REVISIONE.md` r. 29, r. 246-256 | FUORI | in riserva: Mirco ha messo Gemmini prima delle altre idee (`PIANO-GEMMINI.md` r. 3-5); leve R4 |
 | 11 | Fable 5 (tabella delle trasposizioni), 9 (rilassamento), 10 (versioni del chip) | stesso file r. 162, r. 214, r. 224 | FUORI | 5 già fatta (brevetto Cadence 2005); 9 perde per costruzione (r. 23); 10 è un altro prodotto, solo se Mirco lo vuole |
@@ -332,7 +332,7 @@ sì di Mirco.
 - Fase 6: compilatore e runtime installati come pacchetto chiuso con gli strumenti esterni così come sono (1-2 g).
   Piano B: pacchetto da sorgenti in un'immagine nostra, solo per la prova nel nostro conto.
 
-### Riserva delle leve di velocità (nessun lavoro finché la 3a non dà t_x)
+### Riserva delle leve di velocità (nessun lavoro finché la 3a non dà t_x, tranne R2 deciso da Mirco il 21/12)
 
 Oggi lr10 sta dentro il traguardo con margine 1,40-1,65 a 2 µs e 1,07-1,26 a 10 µs (STIMATO, `RISULTATI-fase2.md`
 §Il numero). Le leve servono se la 3a misura uno scambio lento. Ordine: dal costo più basso.
@@ -340,7 +340,7 @@ Oggi lr10 sta dentro il traguardo con margine 1,40-1,65 a 2 µs e 1,07-1,26 a 10
 | # | Leva | Guadagno | Costo | Fonte |
 | --- | --- | --- | --- | --- |
 | R1 | Scambio sovrapposto | fino a 4,30× invece di 3,08× a 10 µs (STIMATO, limite alto) | 20 g, già nel piano | `sovrapposizione/RISULTATO.md` r. 21 |
-| R2 | Knock-out più fine (spento) | da 1,095 (MISURATO) verso 1,15 | circa 3 h, poi 0 € | `RISULTATI-RISVEGLIO.md` r. 103-107 |
+| R2 | Knock-out più fine (spento) | 1,119 con 266 core (MISURATO il 21/12; +1,3% su S' con la stessa pulizia, ±1,5%; soglia 1,15 non raggiunta; con tutte le 16 istanze 1,146 (MISURATO, F2; che non basti per 1,15 è STIMATO); K più alto fino a 2.600: nessuna costante in più per F-provato); strade: K più alto e carichi nuovi (0 €, poche ore, guadagno atteso piccolo), divisione attenta alla memoria nel compilatore (via di Mirco) | fatto (2,5 h, 0 €) | `idee-fable/RISULTATI-KO-FINE.md` |
 | R3 | Togliere le copie (S3 parte 2) | fino a +16% a 2 µs (STIMATO) | 1-2 g | `VERIFICA.md` r. 124 |
 | R4 | Fable 2 e 7 (scheletro, chip compilato col suo programma) | non misurato | 3 h e 1,25 g | `idee-fable/REVISIONE.md` r. 246-256 |
 | R5 | Invarianti con guardia (S2) | non misurato | 2-3 g | `VERIFICA.md` r. 123 |
