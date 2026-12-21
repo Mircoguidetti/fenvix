@@ -17,7 +17,7 @@ che il cliente userebbe davvero sui chip grandi, con più thread. I nostri numer
   della fase 2 (MISURATO, scarto 0,00%): stesso lavoro.
 - **MISURATO, lavoro giusto:** su ogni modello multithread l'impronta (registri dei 64 core e MMIO) è uguale a quella
   a un thread in 3 corse su 3; tutti i controlli della misura a un thread passati su tutte e due le macchine.
-- **Macchina 3** (aggiunta dopo, finita alle 13:50 UTC): stessi controlli, tutti passati; istruzioni per ciclo
+- **Macchina 3** (aggiunta dopo; il job è finito alle 13:49:59 UTC, `completed_at` dell API di GitHub): stessi controlli, tutti passati; istruzioni per ciclo
   1.541.604. Non cambia il Verilator migliore.
 - **Aperto:** Verilator con più di 4 thread: NON misurato (la macchina gratis ha 4 vCPU).
 
@@ -62,3 +62,4 @@ piano (3 volte il miglior Verilator multithread RIPORTATO da Parendi).
   (`riassunto_mt.awk` con 0 cicli/s a un thread stampa "inf" invece di MANCA) resta scritto e non corretto: con 0
   cicli/s `multithread.py` non arriva a scrivere la riga (divisione per un tempo misurato, sempre sopra 0), e il
   primo modo, `riassunto_mt.py`, lo segnala comunque.
+- **Giro 3** (commit 03d457d3, terza macchina): revisore esterno nuovo **PULITO** (0 rilievi; orario di fine scritto con la fonte).
