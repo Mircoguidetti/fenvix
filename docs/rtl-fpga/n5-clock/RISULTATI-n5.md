@@ -34,7 +34,7 @@ Verificato (MISURATO, programmi e risultati in `lab/rtl-fpga/n5-clock/`):
   differenze contro Verilator e 10 si fermano (sezione 5). Dei 12 controesempi del giro 10 (commenti con `;` e
   `ifdef` dentro una dichiarazione, colonne spostate dallo 0 scritto sulla stessa riga), che il convertitore del
   giro 10 sbagliava (7) o fermava per sbaglio (4), ora 8 sono accettati con 0 differenze e 4 si fermano come devono
-  (sezione 5) Dei 13 controesempi del giro 11 (commento `/* */` prima del nome,
+  (sezione 5). Dei 13 controesempi del giro 11 (commento `/* */` prima del nome,
   identificatore con escape, copie non valide per circt-verilog, D6 dopo un commento), che il convertitore del giro
   11 sbagliava (8) o fermava per sbaglio (4), ora 11 sono accettati con 0 differenze e 2 si fermano per D6 come
   devono (sezione 5).
@@ -573,6 +573,18 @@ giorni-persona della stima non si confrontano con il tempo di Claude.
   `/* */` prima della dichiarazione (sezione 9). Test della fase 1 con le stesse righe, `.fnx` di PicoRV32 identico al
   giro 11 e 621.533 cicli uguali (sezione 4), prove N5 e 300 casi Q5 come prima, controesempi dei giri 8-11
   (`misura_giro8.sh`…`misura_giro11.sh`) con gli stessi esiti delle ultime sezioni salvate.
+- Giro 12 (21/12, commit 1d63612f): gstack `review` completo (`gstack/49-review-codice-giro12.md`): **non pulito**,
+  0 critici, 1 alto; revisore esterno nuovo (`gstack/50-revisore-esterno-codice-giro12.md`): **non pulito**, 1
+  critico. Misure rifatte dai due: uguali (`misura_giro12.sh`, `misura_giro11.sh`, test 61/61, PicoRV32 sha,
+  conteggi della prova a caso); prove a caso con il seme nuovo 9137 (150 e 400 casi): 0 differenze. Rilievo, lo
+  stesso per i due, nuovo in 1d63612f, rifatto da chi scrive (`r6_esc_attributo.sv`, `a2_esc_mod.v`: 0x4 contro 0x0
+  al tick attivo 0; 45a03b22 li ferma): quando la colonna di Verilator non si può usare, `colonna_del_nome` prende
+  l'unica occorrenza del nome sulla riga pulita, ma la dichiarazione vera può non esserci scritta alla lettera
+  (identificatore con escape `\u ` uguale a `u`, che `testo_pulito` cancella, o nome dato da una macro); allora lo 0
+  finisce su un'altra `u` della riga (attributo `(* u *)`, variabile di un altro modulo o di un blocco generate) e il
+  registro vero, segnato come azzerato, non passa dalla sonda. Le frasi "provati identificatori con escape" e "se no
+  lo 0 non si scrive (resta la sonda)" di FNX-IR-v2 §4 non valgono per questi casi. Lavoro fermato dopo il giro 12:
+  decide Mirco.
 
 ## 9. Prova a caso (MISURATO, `lab/rtl-fpga/n5-clock/fuzz/`, chiesta da Mirco il 19/12 prima del giro 8)
 
