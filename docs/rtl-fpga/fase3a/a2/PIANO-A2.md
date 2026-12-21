@@ -1,4 +1,4 @@
-# A2: meno parole scambiate fra le FPGA per i contatori del 64 core (piano v5, 21/12/2026)
+# A2: meno parole scambiate fra le FPGA per i contatori del 64 core (piano v6, 21/12/2026)
 
 ## Cosa ha verificato / cosa NON ha verificato
 
@@ -102,24 +102,28 @@ Il piano v1 decideva con "il VCPL non sale più dell'1 %". Era sbagliato, per du
     mescolati con un seme; A2: lo stesso, più il nome dei registri nuovi cambiato), perché il revisore del giro 2 ha
     visto che lì il VCPL dipende da nomi e posizioni;
   - divisione rifatta (b): 3 semi di KaHyPar, sia oggi sia con A2.
-- **Un caso** (k, chip, divisione, con o senza spostamento) dice "A2 meglio" se il campo di A2 sta tutto sopra quello
-  di oggi, "peggio" se sta tutto sotto, "uguale" se i campi si toccano. Il clock non cambia il verdetto (revisore del
-  giro 2), quindi si guarda 250 MHz e si stampa anche 375.
-- **Verdetto, una regola sola:**
-  - si legge con lo spostamento della fase 2 (come la fase 2 a k 96) e con il t_x del modo PCIM diretto, che è quello
-    scelto nella fase 3a;
-  - per ogni circuito (oggi, A2) e ogni k si sceglie **una** divisione fra (a) e (b): quella con il punto più basso
-    più alto nel caso pesante del 64 core; se sono pari, quella con il punto più alto più alto; se sono ancora pari,
-    (a). Per oggi (a) con l'ordine di oggi e (b) con il seme 1 sono la stessa divisione, e il suo rumore è quello di
-    (a);
-  - il verdetto guarda **solo** le divisioni scelte, con lo spostamento: per ogni k, 2 casi (pesante e leggero del
-    64 core) di A2 contro gli stessi 2 di oggi. A2 tiene se, a k 80 e a k 96, il caso pesante è "meglio" e il caso
-    leggero non è "peggio". Altrimenti si va al piano B. Tutti gli altri casi (l'altra divisione, senza spostamento,
-    375 MHz) si stampano ma non entrano nel verdetto;
+- **La regola del verdetto è un programma: `lab/rtl-fpga/fase3a/a2/verdetto.py`** (provato da `a2/prova_verdetto.sh`,
+  con i controesempi dei revisori dei giri 4-5). Se questo testo e il programma non sono d'accordo, vale il
+  programma. In breve:
+  - si usano il VCPL con lo spostamento della fase 2 e il t_x del modo PCIM diretto, scelto nella fase 3a. Caso
+    leggero = lettore medio, caso pesante = lettore più carico, scrittore più carico in tutti e due, tutto a blocchi
+    da 64 B per coppia;
+  - margini a precisione piena, senza arrotondare; il clock non cambia nessun confronto;
+  - ogni insieme ha 3 compilazioni. Oggi (b) è fatto di a0 (la compilazione di (a) con l'ordine di oggi, uguale a (b)
+    con il seme 1) più i semi 2 e 3;
+  - confronto di due campi: "meglio" se il minimo di A2 supera il massimo di oggi, "peggio" se il massimo di A2 sta
+    sotto il minimo di oggi, "uguale" altrimenti;
+  - per oggi si prende la divisione con il minimo più alto nel caso pesante; a parità, il massimo più alto; a
+    parità, (a);
+  - A2 passa a un k se **almeno una** delle sue due divisioni dà "meglio" nel caso pesante e non "peggio" nel caso
+    leggero, contro la divisione di oggi. Basta una perché il compilatore le può usare tutte e due ((a) vuol dire
+    dividere prima di impacchettare);
+  - "A2 tiene" se passa a k 80 e a k 96; altrimenti piano B. Tutti gli altri numeri (l'altra divisione, senza
+    spostamento, 375 MHz) si stampano ma non entrano nel verdetto;
+  - il programma stampa anche quanto spesso A2 "passerebbe" per caso se non cambiasse niente (simulazione con seme
+    fisso; con numeri come quelli dei prototipi viene circa il 5 % per k): un "passa" di poco va scritto con questo
+    limite;
   - lr10 si stampa, come intervallo (sotto), ma non entra nel verdetto, perché i suoi byte non sono misurati.
-  - Con 3 compilazioni contro 3 e la scelta fra (a) e (b), se A2 non cambiasse niente, "meglio" uscirebbe per caso
-    circa 1 volta su 15 per k (6,7 %, revisore del giro 4; senza la scelta sarebbe 1 su 20): un "meglio" di poco va
-    scritto con questo limite.
 - **lr10 con A2 non è una misura:** il t_x di lr10 viene dai byte del 64 core per 3,32 (R5). Con A2 si dà quindi un
   intervallo: da "A2 non toglie niente in lr10" (byte di lr10 di oggi) a "A2 toglie la stessa parte del 64 core".
   Quanto vale davvero si sa solo con il FNX-IR di lr10, che oggi non c'è.
@@ -138,7 +142,8 @@ Il piano v1 decideva con "il VCPL non sale più dell'1 %". Era sbagliato, per du
 **Passo 3, la prova di uguaglianza:**
 - **Stato a caso, reset a 0:** l'unico ingresso del chip è il reset, e un reset a caso cancella lo stato a caso.
 - **Semi e cicli:** 20 semi × 20 cicli; a ogni ciclo si confrontano tutti i registri (i contatori letti dai bit del
-  registro nuovo), le memorie e le uscite.
+  registro nuovo), le memorie e le uscite. I registri si leggono da `Interprete.R`, non da `stato()`, che salta i 964
+  registri `interno`.
 - **Velocità e memoria (misure dei revisori):** il modo `tabella` usa circa 1,2 GB e va a circa 1,5 cicli al secondo,
   cioè circa 9 min per gli 800 cicli dei due FNX-IR; il modo `generato` va a 5-14 cicli al secondo ma usa circa 8,8 GB,
   quindi due insieme superano i 15 GB della macchina. Si usa `tabella`, oppure `generato` con un processo alla volta
@@ -148,7 +153,13 @@ Il piano v1 decideva con "il VCPL non sale più dell'1 %". Era sbagliato, per du
   questo `uguali.py` confronta anche i due FNX-IR nodo per nodo: ogni nodo vecchio ha nel nuovo un nodo con la stessa
   operazione, la stessa larghezza e gli stessi argomenti, dove ogni lettura del contatore c è diventata `extract` del
   registro e del bit di c; e per ogni c il `concat` del next del suo registro ha al bit di c il next vecchio di c.
-  Tutti gli `extract` e tutti i posti del `concat` sono controllati, non solo alcuni.
+  Tutti gli `extract` e tutti i posti del `concat` sono controllati, non solo alcuni. Si controllano allo stesso modo
+  i next di tutti gli altri registri, le scritture di memoria nel loro ordine, le uscite, gli interi delle operazioni e
+  il valore iniziale di ogni registro nuovo (deve avere al bit di c il valore iniziale di c), che la simulazione con
+  lo stato a caso non legge mai. La corrispondenza contatore → (registro, bit) per il controllo si ricava dalla regola
+  dei nomi della sez. 2, non dall'uscita di `impacchetta.py`.
+- **Se una compilazione fallisce:** ci si ferma, si scrive l'errore nel file dei risultati e non si cambiano le
+  impostazioni senza scriverlo.
 - **Stati scelti apposta:** al seme s, in ogni registro nuovo, il contatore al posto s mod 16 vale 1 e gli altri 0:
   con 20 semi ogni posto è provato almeno una volta, così uno spostamento di un bit si vede sempre.
 - **Mutanti che devono far fallire la prova:** due bit scambiati nel `concat`; un `extract` sul bit sbagliato in una
@@ -156,7 +167,7 @@ Il piano v1 decideva con "il VCPL non sale più dell'1 %". Era sbagliato, per du
 - **Caso fatto a mano:** un FNX-IR piccolo con 17 contatori finti da 1 bit e uno da 4 bit **in mezzo** (indici 0-3 da
   1 bit con il primo che si chiama `count`, indice 4 da 4 bit, indici 5-17 da 1 bit). Si aspettano 2 registri nuovi
   (uno da 16 bit e uno da 1 bit) e il contatore da 4 bit lasciato com'è. Sul 64 core vero si controlla che i registri
-  nuovi siano 128 + 12 = 140 (i prototipi dei revisori ne avevano 142, perché usavano il numero nel nome).
+  nuovi siano 128 + 12 = 140 (i prototipi dei revisori ne avevano 142).
 - **Casi che devono fermare `impacchetta.py`:** un contatore `interno`, uno usato come uscita, uno come next diretto,
   uno come scrittura di memoria, un indice mancante, un indice doppio (`count` e `count_0` nello stesso bus). Caso
   che deve fermare `misura.py`: 16 contatori di un gruppo con due padroni diversi.
@@ -172,8 +183,9 @@ Il piano v1 decideva con "il VCPL non sale più dell'1 %". Era sbagliato, per du
   - (b) la divisione rifatta da capo da KaHyPar. Così si vede l'effetto di A2 più la divisione.
 - **Corse:** 2 k (80, 96) × 2 circuiti (oggi, A2) × 2 divisioni × 3 per il rumore = 24 compilazioni. La divisione
   di KaHyPar non dipende da k, quindi in (b) si fa una volta per seme e circuito e si riusa per i due k (6 divisioni
-  da circa 6-7 min, misurate 345-405 s). Una compilazione dura circa 9-15 min senza spostamento (545-923 s) e circa
-  20-22 min con lo spostamento (fase 2: 1.229-1.331 s), una alla volta per la memoria (picco 5-6 GB). Con la
+  da circa 6-7 min, misurate 345-405 s). Una compilazione intera, divisione compresa, dura circa 15-22 min
+  (fase 2: 1.151-1.331 s; la differenza viene dalla divisione, non dallo spostamento) e circa 9-15 min con la
+  divisione già fatta (545-923 s), una alla volta per la memoria (picco 5-6 GB). Con la
   divisione riusata sono circa 5-7 h di macchina, che girano mentre si scrive il conto. Delle 24 compilazioni, 2 sono
   la stessa (oggi (a) con l'ordine di oggi e oggi (b) con il seme 1): restano 22.
 - **Spostamento:** non serve una corsa a parte. Lo spostamento della fase 2 tiene il VCPL di prima (`vcpl_prima` in
