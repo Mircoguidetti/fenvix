@@ -1,0 +1,112 @@
+# misura_giro12.sh, convertitore di oggi (MISURATO 21/12/2026)
+== w_e1_commento_prima.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 616f0422d0de5f06, stati diversi 17; copia 1 diversa: ['uscita o0']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 616f0422d0de5f06, stati diversi 17; copia 1 diversa: ['uscita o0']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 97236faeff817fa3, stati diversi 16; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 97236faeff817fa3, stati diversi 16; copia 1 diversa: []
+== w_e2_dich_commentata.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 616f0422d0de5f06, stati diversi 17; copia 1 diversa: ['uscita o0']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 616f0422d0de5f06, stati diversi 17; copia 1 diversa: ['uscita o0']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 97236faeff817fa3, stati diversi 16; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 97236faeff817fa3, stati diversi 16; copia 1 diversa: []
+== w_e3_dich_commentata_ff.sv
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 616f0422d0de5f06, stati diversi 17; copia 1 diversa: ['uscita o0']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 616f0422d0de5f06, stati diversi 17; copia 1 diversa: ['uscita o0']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 97236faeff817fa3, stati diversi 16; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 97236faeff817fa3, stati diversi 16; copia 1 diversa: []
+== w_e5_commento_su_due_righe.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 616f0422d0de5f06, stati diversi 17; copia 1 diversa: ['uscita o0']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 616f0422d0de5f06, stati diversi 17; copia 1 diversa: ['uscita o0']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 97236faeff817fa3, stati diversi 16; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 97236faeff817fa3, stati diversi 16; copia 1 diversa: []
+== w_c1_comm.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 0fe7e7362e8ce5e4, stati diversi 17; copia 1 diversa: ['uscita o0']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 0fe7e7362e8ce5e4, stati diversi 17; copia 1 diversa: ['uscita o0']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 0fe7e7362e8ce5e4, stati diversi 16; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 0fe7e7362e8ce5e4, stati diversi 16; copia 1 diversa: []
+== w_c2_ff.sv
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 0fe7e7362e8ce5e4, stati diversi 17; copia 1 diversa: ['uscita o0']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 0fe7e7362e8ce5e4, stati diversi 17; copia 1 diversa: ['uscita o0']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 0fe7e7362e8ce5e4, stati diversi 16; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 0fe7e7362e8ce5e4, stati diversi 16; copia 1 diversa: []
+== w_b3_timeunit.sv
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 0ac1478ddf6f615b, stati diversi 140; copia 1 diversa: []
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 0ac1478ddf6f615b, stati diversi 140; copia 1 diversa: []
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash b6375995bcb9d2b5, stati diversi 133; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash b6375995bcb9d2b5, stati diversi 133; copia 1 diversa: []
+== w_a6b_timeunit.sv
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash ea4c54ee0b8988bf, stati diversi 16; copia 1 diversa: ['o', 'uscita o']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash ea4c54ee0b8988bf, stati diversi 16; copia 1 diversa: ['o', 'uscita o']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 8f8c1c5045252382, stati diversi 16; copia 1 diversa: ['o', 'uscita o']
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 8f8c1c5045252382, stati diversi 16; copia 1 diversa: ['o', 'uscita o']
+== w_a7_bits.sv
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 7f88d817178e631c, stati diversi 5; copia 1 diversa: ['uscita o']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 7f88d817178e631c, stati diversi 5; copia 1 diversa: ['uscita o']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 2f43dce1b1b8c732, stati diversi 4; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 2f43dce1b1b8c732, stati diversi 4; copia 1 diversa: []
+== w_c2_varianti_ff.sv
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash c5f65003e4fb32a4, stati diversi 2; copia 1 diversa: ['uscita o1']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash c5f65003e4fb32a4, stati diversi 2; copia 1 diversa: ['uscita o1']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash c5f65003e4fb32a4, stati diversi 1; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash c5f65003e4fb32a4, stati diversi 1; copia 1 diversa: []
+== w_d4_d6.sv
+converti.ErroreConversione: registro b: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --publi
+== w_d4b_d6.sv
+converti.ErroreConversione: registro b: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --publi
+== w_a3d_esc.v (solo le uscite, senza --public-flat-rw)
+  seme 1 modo v2: 0 differenze sulle uscite in 200 tick attivi
+  seme 1 modo v0: 0 differenze sulle uscite in 200 tick attivi
+  seme 2 modo v2: 0 differenze sulle uscite in 200 tick attivi
+  seme 2 modo v0: 0 differenze sulle uscite in 200 tick attivi
+
+# misura_giro12.sh, convertitore del commit 45a03b22 (giro 11; FNX_CONVERTI)
+== w_e1_commento_prima.v
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+== w_e2_dich_commentata.v
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+== w_e3_dich_commentata_ff.sv
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+== w_e5_commento_su_due_righe.v
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+== w_c1_comm.v
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+== w_c2_ff.sv
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+== w_b3_timeunit.sv
+ERRORE del convertitore: circt-verilog è fallito (1):
+== w_a6b_timeunit.sv
+ERRORE del convertitore: circt-verilog è fallito (1):
+== w_a7_bits.sv
+ERRORE del convertitore: circt-verilog è fallito (1):
+== w_c2_varianti_ff.sv
+ERRORE del convertitore: circt-verilog è fallito (1):
+== w_d4_d6.sv
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
+== w_d4b_d6.sv
+ERRORE del convertitore: registro b: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --public-f
+== w_a3d_esc.v (solo le uscite, senza --public-flat-rw)
+  seme 1 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator senza --public-flat-rw 0x0
+  seme 1 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator senza --public-flat-rw 0x0
+  seme 2 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator senza --public-flat-rw 0x0
+  seme 2 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator senza --public-flat-rw 0x0

@@ -1,0 +1,21 @@
+# 4g16: tempi dei passi di prepara.sh (tempo.py), size e info.json dei lotti a parole strette, sha256 del FNX-IR con la mappa delle istanze. MISURATO 20/12/2026.
+converti: 50 s reali, 68 s di CPU, 1350752 KB massimi, uscita 0
+genera tile: 6 s reali, 6 s di CPU, 560696 KB massimi, uscita 0
+g++ lotti tile B=8: 30 s reali, 89 s di CPU, 244180 KB massimi, uscita 0
+genera strette: 6 s reali, 6 s di CPU, 548940 KB massimi, uscita 0
+g++ lotti strette B=8: 55 s reali, 162 s di CPU, 551052 KB massimi, uscita 0
+firtool: 18 s reali, 37 s di CPU, 811784 KB massimi, uscita 0
+verilator (vl3, --output-split-cfuncs 1000): 38 s reali, 38 s di CPU, 1020364 KB massimi, uscita 0
+file delle asserzioni: VFnxRocketTop___024root__1.cpp
+g++ -O1 del solo VFnxRocketTop___024root__1.cpp: 7 s reali, 7 s di CPU, 567540 KB massimi, uscita 0
+g++ verilator vl3 (resto: fast -O3, slow -O1): 67 s reali, 197 s di CPU, 436176 KB massimi, uscita 0
+genera strette: 6 s reali, 6 s di CPU, 548688 KB massimi, uscita 0
+g++ lotti strette B=8: 78 s reali, 231 s di CPU, 3976700 KB massimi, uscita 0
+# size (testo, dati, bss)
+   text	   data	    bss	    dec	    hex	filename
+7897597	   3944	   2728	7904269	 789c0d	/tmp/g6/4g16/vl3/vl
+3566166	   1344	     16	3567526	 366fa6	/tmp/g6/4g16/tile/lotti_b8
+3624422	   1352	     16	3625790	 37533e	/tmp/g6/4g16/strette/lotti_b8
+c982c84f26db1c08a8a93e6c79278851f10a80da284ca15d858a614cef00f94f  /tmp/g6/4g16/chip.fnx
+## info.json strette
+{"tile": 4, "nodi_per_tile": 108279, "nodi_fuori": 28061, "turni_tile": {"1": 108241, "3": 38}, "turni_fuori": {"0": 13447, "2": 14614}, "giri_punto_fisso": 2, "porte": 32, "parole_per_corsia": {"1": 90475, "2": 6954, "4": 15776, "8": 6971}, "parole_tile": {"1": 20764, "2": 1453, "4": 3906, "8": 1465}, "fuori": {"1": 7419, "2": 1142, "4": 152, "8": 1111}, "byte_per_corsia": 223255, "registri_con_R": 9412, "pezzi": {"fuori": 8, "tile": 29}}

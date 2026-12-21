@@ -70,8 +70,37 @@ def _scritture_in(nodo):
     return out
 
 
-def leggi_albero(albero, lettere):
-    per_indirizzo, sempre = {}, []
+def _righe(percorso, cache):
+    """(righe, righe pulite) del file, lette una volta."""
+    if percorso not in cache:
+        with open(percorso, encoding="utf-8", errors="surrogateescape") as f:
+            testo = f.read()
+        cache[percorso] = (testo.split("\n"), C.testo_pulito(testo).split("\n"))
+    return cache[percorso]
+
+
+def _colonna_mlir(percorso, riga, colonna, nome, cache):
+    """Colonna (da 1, in byte come in CIRCT) del nome dichiarato, dalla colonna di Verilator (da 1), o None. Giro 11:
+    Verilator conta un commento `/* */` come una colonna sola, CIRCT no (MISURATO dai revisori del giro 11): con un
+    commento prima del nome sulla riga la chiave non coincideva con la posizione del MLIR, e poteva coincidere con
+    quella di un'altra variabile (D6 aggirato)."""
+    try:
+        righe, pulite = _righe(percorso, cache)
+    except OSError:
+        return None
+    if not 1 <= riga <= len(righe):
+        return None
+    c = C.colonna_del_nome(righe[riga - 1], pulite[riga - 1], colonna - 1, nome)
+    return None if c is None else len(righe[riga - 1][:c].encode("utf-8", errors="surrogateescape")) + 1
+
+
+def leggi_albero(albero, lettere, percorsi=None):
+    """percorsi: {lettera del file: percorso vero}; se c'è, la colonna di ogni variabile si riporta a quella del
+    MLIR (_colonna_mlir), e una variabile il cui nome non si ritrova sulla riga resta fuori (la conversione si
+    ferma, mai accettata in silenzio)."""
+    if not hasattr(C, "colonna_del_nome"):
+        percorsi = None     # converti.py di prima del giro 12 (FNX_CONVERTI): colonne di Verilator come allora
+    per_indirizzo, sempre, cache = {}, [], {}
     pila = [albero]
     while pila:
         n = pila.pop()
@@ -108,7 +137,13 @@ def leggi_albero(albero, lettere):
             m = re.match(r"([a-z]+),(\d+):(\d+),", str(var.get("loc", "")))
             if not m or m.group(1) not in lettere:
                 continue
-            pos = (lettere[m.group(1)], int(m.group(2)), int(m.group(3)))
+            colonna = int(m.group(3))
+            if percorsi is not None:
+                colonna = _colonna_mlir(percorsi.get(m.group(1), ""), int(m.group(2)), colonna,
+                                        str(var.get("origName", var.get("name", ""))), cache)
+                if colonna is None:
+                    continue
+            pos = (lettere[m.group(1)], int(m.group(2)), colonna)
             forme.setdefault(pos, []).append(voci)
     return forme
 
@@ -131,14 +166,15 @@ def forme_negedge(file_v, top, definizioni=()):
         with open(os.path.join(tmp, finali[0]).replace(".tree.json", ".tree.meta.json")) as f:
             meta = json.load(f).get("files", {})
     veri = {os.path.realpath(os.path.abspath(x)) for x in file_v}
-    lettere = {}
+    lettere, percorsi = {}, {}
     for k, v in meta.items():
         rp = os.path.realpath(str(v.get("realpath", "")))
         if rp in veri or any(rp.startswith(c + os.sep) for c in cartelle):
             lettere[k] = os.path.basename(rp)
+            percorsi[k] = rp
     nomi = list(lettere.values())
     doppi = sorted({n for n in nomi if nomi.count(n) > 1})
     if doppi:
         raise C.ErroreConversione(f"file con lo stesso nome in cartelle diverse ({doppi}): le posizioni del MLIR "
                                   f"(solo il nome del file) non si possono attribuire (forme negedge)")
-    return leggi_albero(albero, lettere)
+    return leggi_albero(albero, lettere, percorsi)

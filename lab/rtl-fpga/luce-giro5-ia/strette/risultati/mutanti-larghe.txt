@@ -1,0 +1,13 @@
+# python3 -I mutanti_larghe.py 6 (semi 700-705, 3 tile, pezzi da 7 nodi, B = 8), MISURATO 20/12/2026
+mul largo (fino127) scritto come "add": 39 nodi cambiati, scoperto in 6 semi su 6
+divu largo (fino127) scritto come "modu": 44 nodi cambiati, scoperto in 6 semi su 6
+divs largo (fino127) scritto come "mods": 38 nodi cambiati, scoperto in 6 semi su 6
+modu largo (fino127) scritto come "divu": 44 nodi cambiati, scoperto in 6 semi su 6
+mods largo (fino127) scritto come "divs": 43 nodi cambiati, scoperto in 6 semi su 6
+slt largo (fino127) scritto come "sgt": 43 nodi cambiati, scoperto in 6 semi su 6
+sle largo (fino127) scritto come "sge": 43 nodi cambiati, scoperto in 6 semi su 6
+sgt largo (fino127) scritto come "slt": 41 nodi cambiati, scoperto in 6 semi su 6
+sge largo (fino127) scritto come "sle": 39 nodi cambiati, scoperto in 6 semi su 6
+shrs largo (fino127) scritto come "senza spostamento": 35 nodi cambiati, scoperto in 6 semi su 6
+shrs largo (da128) scritto come "senza spostamento": 36 nodi cambiati, scoperto in 6 semi su 6
+ESITO TUTTI SCOPERTI

@@ -1,0 +1,129 @@
+Prova a caso N5 (fuzz_n5.py), 21/12/2026, grammatica del giro 12 (giro 11 + commento /* */ prima della dichiarazione, con dentro la dichiarazione o il nome).
+Verilator così com'è; confronto ciclo per ciclo nei modi v2 e v0, 200 tick attivi per modo, seme del banco 1.
+Comando: python3 -I fuzz_n5.py 2000 SEME 3 DIR (FNX_CONVERTI=... per un altro converti.py).
+Esiti salvati in esiti/ (xz). Questo file lo scrive risultato_giro12.sh.
+
+== seme 1, convertitore di oggi (esiti/seme1_giro12.jsonl.xz)
+2000 casi: accettato_DIVERSO 0, accettato_uguale 181, fermato 1819, errore 0
+costrutto | accettato_uguale | fermato
+++/-- su una variabile di 2 o 4 bit | 5 | 211
+++/-- su una variabile di 1 bit | 0 | 152
++=, -=, ^= | 5 | 391
+x = x + 1 (con =) | 126 | 1465
+variabile temporanea t = ... letta dopo | 111 | 1243
+assegnamento usato come espressione | 0 | 245
+<= e poi = sulla stessa variabile | 0 | 278
+funzione che scrive kg (chiamata) | 0 | 263
+always @* | 99 | 887
+discesa (negedge clk) | 65 | 747
+reset attivo alto (posedge rst) | 55 | 1211
+reset attivo basso (negedge rst_n) | 26 | 1065
+due clock usati | 134 | 1538
+if dentro il blocco | 136 | 1472
+registro senza valore iniziale | 68 | 770
+registro che tiene se stesso (r <= r) | 46 | 482
+sotto-modulo con parametro | 50 | 343
+sotto-modulo usato due volte | 22 | 259
+registro del sotto-modulo senza valore iniziale | 38 | 453
+tipo packed (struct o array) | 0 | 646
+variabile di stato scritta solo con = | 67 | 527
+memoria scritta solo con costanti | 0 | 87
+memoria scritta con dati | 11 | 87
+memoria con un elemento costante e uno con dati | 0 | 92
+memoria che tiene se stessa a mano | 11 | 90
+memoria scritta tutta insieme | 0 | 115
+memoria di un elemento | 13 | 98
+memoria nel sotto-modulo (costante per K = 0) | 9 | 207
+variabile scritta da una funzione con argomento output | 67 | 563
+registro dentro una interface | 0 | 600
+always_ff | 46 | 414
+commento con ; in una dichiarazione | 45 | 538
+più dichiarazioni sulla stessa riga | 29 | 246
+commento /* */ prima della dichiarazione con dentro il nome | 40 | 491
+registro senza valore iniziale dichiarato dopo un altro sulla stessa riga | 19 | 155
+
+== seme 1, converti.py del commit 45a03b22 (giro 11, prima delle correzioni), stessi casi
+   (esiti/seme1_giro12_45a03b22.jsonl.xz)
+2000 casi: accettato_DIVERSO 2, accettato_uguale 162, fermato 1836, errore 0
+costrutto | accettato_DIVERSO | accettato_uguale | fermato
+++/-- su una variabile di 2 o 4 bit | 0 | 5 | 211
+++/-- su una variabile di 1 bit | 0 | 0 | 152
++=, -=, ^= | 0 | 4 | 392
+x = x + 1 (con =) | 2 | 112 | 1477
+variabile temporanea t = ... letta dopo | 1 | 98 | 1255
+assegnamento usato come espressione | 0 | 0 | 245
+<= e poi = sulla stessa variabile | 0 | 0 | 278
+funzione che scrive kg (chiamata) | 0 | 0 | 263
+always @* | 0 | 91 | 895
+discesa (negedge clk) | 1 | 52 | 759
+reset attivo alto (posedge rst) | 1 | 48 | 1217
+reset attivo basso (negedge rst_n) | 0 | 22 | 1069
+due clock usati | 2 | 118 | 1552
+if dentro il blocco | 2 | 119 | 1487
+registro senza valore iniziale | 2 | 56 | 780
+registro che tiene se stesso (r <= r) | 2 | 39 | 487
+sotto-modulo con parametro | 1 | 45 | 347
+sotto-modulo usato due volte | 0 | 19 | 262
+registro del sotto-modulo senza valore iniziale | 0 | 35 | 456
+tipo packed (struct o array) | 0 | 0 | 646
+variabile di stato scritta solo con = | 1 | 59 | 534
+memoria scritta solo con costanti | 0 | 0 | 87
+memoria scritta con dati | 0 | 9 | 89
+memoria con un elemento costante e uno con dati | 0 | 0 | 92
+memoria che tiene se stessa a mano | 1 | 9 | 91
+memoria scritta tutta insieme | 0 | 0 | 115
+memoria di un elemento | 0 | 13 | 98
+memoria nel sotto-modulo (costante per K = 0) | 0 | 7 | 209
+variabile scritta da una funzione con argomento output | 1 | 59 | 570
+registro dentro una interface | 0 | 0 | 600
+always_ff | 1 | 38 | 421
+commento con ; in una dichiarazione | 2 | 28 | 553
+più dichiarazioni sulla stessa riga | 2 | 14 | 259
+commento /* */ prima della dichiarazione con dentro il nome | 2 | 22 | 507
+registro senza valore iniziale dichiarato dopo un altro sulla stessa riga | 1 | 8 | 165
+-- confronta.py: A = 45a03b22, B = oggi
+casi accettati e DIVERSI in A: 2: [132, 1094]
+  in B: accettato_uguale (): 2
+casi accettati e DIVERSI in B: 0: []
+
+== seme 2, convertitore di oggi (esiti/seme2_giro12.jsonl.xz)
+2000 casi: accettato_DIVERSO 0, accettato_uguale 162, fermato 1838, errore 0
+costrutto | accettato_uguale | fermato
+++/-- su una variabile di 2 o 4 bit | 17 | 210
+++/-- su una variabile di 1 bit | 0 | 174
++=, -=, ^= | 9 | 413
+x = x + 1 (con =) | 103 | 1456
+variabile temporanea t = ... letta dopo | 93 | 1217
+assegnamento usato come espressione | 0 | 269
+<= e poi = sulla stessa variabile | 0 | 274
+funzione che scrive kg (chiamata) | 0 | 220
+always @* | 88 | 950
+discesa (negedge clk) | 54 | 737
+reset attivo alto (posedge rst) | 47 | 1183
+reset attivo basso (negedge rst_n) | 23 | 1027
+due clock usati | 107 | 1577
+if dentro il blocco | 107 | 1458
+registro senza valore iniziale | 60 | 756
+registro che tiene se stesso (r <= r) | 51 | 463
+sotto-modulo con parametro | 44 | 392
+sotto-modulo usato due volte | 19 | 272
+registro del sotto-modulo senza valore iniziale | 34 | 443
+tipo packed (struct o array) | 0 | 597
+variabile di stato scritta solo con = | 48 | 547
+memoria scritta solo con costanti | 0 | 95
+memoria scritta con dati | 15 | 107
+memoria con un elemento costante e uno con dati | 0 | 95
+memoria che tiene se stessa a mano | 7 | 110
+memoria scritta tutta insieme | 0 | 81
+memoria di un elemento | 9 | 89
+memoria nel sotto-modulo (costante per K = 0) | 5 | 260
+variabile scritta da una funzione con argomento output | 54 | 573
+registro dentro una interface | 0 | 599
+always_ff | 35 | 386
+commento con ; in una dichiarazione | 43 | 506
+più dichiarazioni sulla stessa riga | 16 | 254
+commento /* */ prima della dichiarazione con dentro il nome | 38 | 449
+registro senza valore iniziale dichiarato dopo un altro sulla stessa riga | 7 | 155
+
+== totale convertitore di oggi (semi 1 e 2)
+4000 casi: accettato_DIVERSO 0, accettato_uguale 343, fermato 3657, errore 0

@@ -1,0 +1,44 @@
+# fermati_nuovi.py, 20/12/2026 (MISURATO): A = converti.py del commit 32209875, B = convertitore di oggi, seme 1 della
+# prova a caso del giro 9 (esiti/seme1_giro9_32209875.jsonl.xz e esiti/seme1_giro9.jsonl.xz), semi del banco 2..17.
+# Comando: FNX_CONVERTI=<copia di converti.py di 32209875> python3 -I fermati_nuovi.py 1 A/esiti.jsonl B/esiti.jsonl 16 2
+casi accettati e uguali in A e fermati in B: 39: [7, 71, 146, 157, 169, 252, 255, 260, 280, 330, 482, 510, 531, 628, 642, 725, 763, 1020, 1096, 1100, 1118, 1125, 1297, 1376, 1407, 1430, 1447, 1452, 1482, 1540, 1551, 1577, 1609, 1706, 1716, 1825, 1846, 1896, 1922]
+caso 7: DIVERSO con A: seme banco 4 v2: tick attivo 0 (tick base 0): registro rs diverso: interprete 0x9, verilator 0x4 | B: egistro senza valore iniziale tolto da circt-verilog: q.sv (e,21:13,21:15)): circt-verilog lo sostituisce con 
+caso 71: DIVERSO con A: seme banco 6 v2: tick attivo 1 (tick base 1): registro rs diverso: interprete 0x3, verilator 0x0 | B: egistro senza valore iniziale tolto da circt-verilog: q.sv (e,25:13,25:15)): circt-verilog lo sostituisce con 
+caso 146: DIVERSO con A: seme banco 3 v2: tick attivo 0 (tick base 1): registro rs diverso: interprete 0xf, verilator 0x8 | B: egistro senza valore iniziale tolto da circt-verilog: q.sv (e,9:13,9:15)): circt-verilog lo sostituisce con un
+caso 157: DIVERSO con A: seme banco 4 v2: tick attivo 0 (tick base 0): registro rs diverso: interprete 0xa, verilator 0x4 | B: egistro senza valore iniziale tolto da circt-verilog: q.sv (e,23:13,23:15)): circt-verilog lo sostituisce con 
+caso 169: DIVERSO con A: seme banco 3 v2: tick attivo 0 (tick base 3): registro rs diverso: interprete 0x0, verilator 0x8 | B: egistro senza valore iniziale tolto da circt-verilog: q.sv (e,8:13,8:15)): circt-verilog lo sostituisce con un
+caso 252: uguale con A in tutte le 32 corse | B: egistro senza valore iniziale tolto da circt-verilog: q.pk (e,15:20,15:22)): circt-verilog lo sostituisce con 
+caso 255: DIVERSO con A: seme banco 6 v2: tick attivo 1 (tick base 3): registro rs diverso: interprete 0x5, verilator 0x0 | B: egistro senza valore iniziale tolto da circt-verilog: q.sv (e,14:13,14:15)): circt-verilog lo sostituisce con 
+caso 260: uguale con A in tutte le 32 corse | B: egistro senza valore iniziale tolto da circt-verilog: q.pk (e,8:20,8:22)): circt-verilog lo sostituisce con un
+caso 280: DIVERSO con A: seme banco 3 v2: tick attivo 0 (tick base 1): registro rs diverso: interprete 0xc, verilator 0x8 | B: egistro senza valore iniziale tolto da circt-verilog: q.sv (e,11:13,11:15)): circt-verilog lo sostituisce con 
+caso 330: uguale con A in tutte le 32 corse | B: egistro senza valore iniziale tolto da circt-verilog: q.pk (e,13:7,13:9)): circt-verilog lo sostituisce con un
+caso 482: uguale con A in tutte le 32 corse | B: egistro senza valore iniziale tolto da circt-verilog: q.pk (e,21:7,21:9)): circt-verilog lo sostituisce con un
+caso 510: DIVERSO con A: seme banco 4 v2: tick attivo 0 (tick base 0): registro rs diverso: interprete 0x8, verilator 0x4 | B: egistro senza valore iniziale tolto da circt-verilog: q.pk (e,10:7,10:9); q.sv (e,12:13,12:15)): circt-verilog
+caso 531: uguale con A in tutte le 32 corse | B: egistro senza valore iniziale tolto da circt-verilog: q.pk (e,16:20,16:22)): circt-verilog lo sostituisce con 
+caso 628: DIVERSO con A: seme banco 3 v2: tick attivo 0 (tick base 3): registro rs diverso: interprete 0x7, verilator 0x8 | B: egistro senza valore iniziale tolto da circt-verilog: q.sv (e,16:13,16:15)): circt-verilog lo sostituisce con 
+caso 642: DIVERSO con A: seme banco 4 v2: tick attivo 0 (tick base 0): registro rs diverso: interprete 0x9, verilator 0x1 | B: egistro senza valore iniziale tolto da circt-verilog: q.sv (e,20:13,20:15)): circt-verilog lo sostituisce con 
+caso 725: DIVERSO con A: seme banco 4 v2: tick attivo 0 (tick base 3): registro rs diverso: interprete 0xf, verilator 0x1 | B: egistro senza valore iniziale tolto da circt-verilog: q.sv (e,14:13,14:15)): circt-verilog lo sostituisce con 
+caso 763: DIVERSO con A: seme banco 4 v2: tick attivo 0 (tick base 0): registro rs diverso: interprete 0x9, verilator 0x4 | B: egistro senza valore iniziale tolto da circt-verilog: q.sv (e,17:13,17:15)): circt-verilog lo sostituisce con 
+caso 1020: uguale con A in tutte le 32 corse | B: egistro senza valore iniziale tolto da circt-verilog: q.pk (e,12:20,12:22)): circt-verilog lo sostituisce con 
+caso 1096: uguale con A in tutte le 32 corse | B: egistro senza valore iniziale tolto da circt-verilog: q.pk (e,16:7,16:9)): circt-verilog lo sostituisce con un
+caso 1100: uguale con A in tutte le 32 corse | B: egistro senza valore iniziale tolto da circt-verilog: q.pk (e,11:20,11:22)): circt-verilog lo sostituisce con 
+caso 1118: uguale con A in tutte le 32 corse | B: egistro senza valore iniziale tolto da circt-verilog: q.pk (e,23:20,23:22)): circt-verilog lo sostituisce con 
+caso 1125: uguale con A in tutte le 32 corse | B: egistro senza valore iniziale tolto da circt-verilog: q.pk (e,18:7,18:9)): circt-verilog lo sostituisce con un
+caso 1297: uguale con A in tutte le 32 corse | B: egistro senza valore iniziale tolto da circt-verilog: q.pk (e,26:20,26:22)): circt-verilog lo sostituisce con 
+caso 1376: DIVERSO con A: seme banco 6 v2: tick attivo 1 (tick base 1): registro rs diverso: interprete 0xb, verilator 0x0 | B: egistro senza valore iniziale tolto da circt-verilog: q.sv (e,22:13,22:15)): circt-verilog lo sostituisce con 
+caso 1407: DIVERSO con A: seme banco 6 v2: tick attivo 1 (tick base 1): registro rs diverso: interprete 0x7, verilator 0x0 | B: egistro senza valore iniziale tolto da circt-verilog: q.sv (e,33:13,33:15)): circt-verilog lo sostituisce con 
+caso 1430: DIVERSO con A: seme banco 4 v2: tick attivo 0 (tick base 0): registro rs diverso: interprete 0x6, verilator 0x4 | B: egistro senza valore iniziale tolto da circt-verilog: q.sv (e,21:13,21:15)): circt-verilog lo sostituisce con 
+caso 1447: DIVERSO con A: seme banco 4 v2: tick attivo 0 (tick base 1): registro rs diverso: interprete 0xe, verilator 0x1 | B: egistro senza valore iniziale tolto da circt-verilog: q.sv (e,10:13,10:15)): circt-verilog lo sostituisce con 
+caso 1452: DIVERSO con A: seme banco 3 v2: tick attivo 0 (tick base 1): registro rs diverso: interprete 0x7, verilator 0x8 | B: egistro senza valore iniziale tolto da circt-verilog: q.sv (e,13:13,13:15)): circt-verilog lo sostituisce con 
+caso 1482: uguale con A in tutte le 32 corse | B: egistro senza valore iniziale tolto da circt-verilog: q.pk (e,27:7,27:9)): circt-verilog lo sostituisce con un
+caso 1540: uguale con A in tutte le 32 corse | B: egistro senza valore iniziale tolto da circt-verilog: q.pk (e,24:7,24:9)): circt-verilog lo sostituisce con un
+caso 1551: uguale con A in tutte le 32 corse | B: egistro senza valore iniziale tolto da circt-verilog: q.pk (e,15:7,15:9)): circt-verilog lo sostituisce con un
+caso 1577: DIVERSO con A: seme banco 4 v2: tick attivo 0 (tick base 0): registro rs diverso: interprete 0x3, verilator 0x4 | B: egistro senza valore iniziale tolto da circt-verilog: q.sv (e,16:13,16:15)): circt-verilog lo sostituisce con 
+caso 1609: DIVERSO con A: seme banco 3 v2: tick attivo 0 (tick base 0): registro rs diverso: interprete 0x3, verilator 0x8 | B: egistro senza valore iniziale tolto da circt-verilog: q.sv (e,14:13,14:15)): circt-verilog lo sostituisce con 
+caso 1706: DIVERSO con A: seme banco 4 v2: tick attivo 0 (tick base 0): registro rs diverso: interprete 0xe, verilator 0x1 | B: egistro senza valore iniziale tolto da circt-verilog: q.pk (e,11:20,11:22); q.sv (e,13:13,13:15)): circt-veril
+caso 1716: DIVERSO con A: seme banco 6 v2: tick attivo 1 (tick base 1): registro rs diverso: interprete 0x6, verilator 0x0 | B: egistro senza valore iniziale tolto da circt-verilog: q.sv (e,13:13,13:15)): circt-verilog lo sostituisce con 
+caso 1825: DIVERSO con A: seme banco 4 v2: tick attivo 0 (tick base 0): registro rs diverso: interprete 0x1, verilator 0x4 | B: egistro senza valore iniziale tolto da circt-verilog: q.sv (e,31:13,31:15)): circt-verilog lo sostituisce con 
+caso 1846: uguale con A in tutte le 32 corse | B: egistro senza valore iniziale tolto da circt-verilog: q.pk (e,11:7,11:9)): circt-verilog lo sostituisce con un
+caso 1896: uguale con A in tutte le 32 corse | B: egistro senza valore iniziale tolto da circt-verilog: q.pk (e,31:20,31:22)): circt-verilog lo sostituisce con 
+caso 1922: uguale con A in tutte le 32 corse | B: egistro senza valore iniziale tolto da circt-verilog: q.pk (e,17:20,17:22)): circt-verilog lo sostituisce con 
+con A diversi da Verilator con almeno un seme del banco 2..17: 22 su 39; mai diversi: 17: [252, 260, 330, 482, 531, 1020, 1096, 1100, 1118, 1125, 1297, 1482, 1540, 1551, 1846, 1896, 1922]

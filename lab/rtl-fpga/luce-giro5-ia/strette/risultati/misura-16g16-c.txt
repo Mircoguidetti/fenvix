@@ -1,0 +1,13 @@
+# 16g16: 7 corse alternate, taskset -c 2; 2000 cicli per tutti; lotti B=8. MISURATO 20/12/2026 18:42 UTC.
+corsa 1 verilator 492 | 8 corsie: tile 1382 (2.809) strette 4391 (8.925) | 16 corsie: tile 1084 (2.203) strette 3468 (7.049)
+corsa 2 verilator 486 | 8 corsie: tile 1224 (2.519) strette 4414 (9.082) | 16 corsie: tile 1484 (3.053) strette 4486 (9.230)
+corsa 3 verilator 699 | 8 corsie: tile 1673 (2.393) strette 4546 (6.504) | 16 corsie: tile 1503 (2.150) strette 4531 (6.482)
+corsa 4 verilator 688 | 8 corsie: tile 1676 (2.436) strette 4566 (6.637) | 16 corsie: tile 1466 (2.131) strette 4555 (6.621)
+corsa 5 verilator 710 | 8 corsie: tile 1676 (2.361) strette 4662 (6.566) | 16 corsie: tile 1466 (2.065) strette 4562 (6.425)
+corsa 6 verilator 671 | 8 corsie: tile 1591 (2.371) strette 4404 (6.563) | 16 corsie: tile 1470 (2.191) strette 4517 (6.732)
+corsa 7 verilator 688 | 8 corsie: tile 1629 (2.368) strette 4506 (6.549) | 16 corsie: tile 1186 (1.724) strette 4446 (6.462)
+# verilator: 7 corse, da 486.000 a 710.000, mediana 688.000 (cicli/s)
+# tile 8 corsie: 7 corse, da 2.361 a 2.809, mediana 2.393 (rapporto con Verilator)
+# strette 8 corsie: 7 corse, da 6.504 a 9.082, mediana 6.566 (rapporto con Verilator)
+# tile 16 corsie: 7 corse, da 1.724 a 3.053, mediana 2.150 (rapporto con Verilator)
+# strette 16 corsie: 7 corse, da 6.425 a 9.230, mediana 6.621 (rapporto con Verilator)

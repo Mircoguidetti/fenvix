@@ -1,0 +1,29 @@
+# Dimensione del codice (size) dei lotti nelle varianti di compilazione (compila_variante.sh), e istruzioni nel pezzo tile_9 con e senza gli intrinseci AVX-512 (objdump). MISURATO 20/12/2026.
+   text	   data	    bss	    dec	    hex	filename
+3566166	   1344	     16	3567526	 366fa6	/tmp/g6/4g16/tile/lotti_b8
+3624422	   1352	     16	3625790	 37533e	/tmp/g6/4g16/strette/lotti_b8
+6514494	   1352	     16	6515862	 636c96	/tmp/g6/4g16/strette/lotti_gen8
+4716012	   1344	     16	4717372	 47fb3c	/tmp/g6/16g16/tile/lotti_b8
+5051501	   1352	     16	5052869	 4d19c5	/tmp/g6/16g16/strette/lotti_b8
+9670449	   1352	     16	9671817	 939489	/tmp/g6/16g16/strette/lotti_gen8
+7488461	   1352	     16	7489829	 724925	/tmp/g6/16g16/strette/lotti_avx2
+3987393	   1344	     16	3988753	 3cdd11	/tmp/g6/16g16/tile/lotti_avx2
+29871730	   3944	   2728	29878402	1c7e882	/tmp/g6/16g16/vl3/vl
+## 4g16 strette/obj_8/tile_9.o: istruzioni più frequenti
+   1282 vpandq
+   1203 vpternlogq
+    979 vpsllq
+    835 mov
+    677 vmovdqa64
+    663 vpbroadcastq
+    637 vpsrlq
+    480 vpaddq
+## 4g16 strette/obj_gen8/tile_9.o: istruzioni più frequenti
+   1090 vpandq
+   1082 vpternlogq
+    940 vpsllq
+    837 mov
+    816 movzbl
+    663 vpbroadcastq
+    562 vmovdqa64
+    544 vpsrlq

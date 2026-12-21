@@ -98,3 +98,34 @@ Correzioni (fonte riletta da me con WebFetch, frasi uguali):
   §4 "Metrics (migliaia di lavori)" corretto.
 - **Queste correzioni non sono ancora rilette da un revisore nuovo:** il giro 5 era l'ultimo permesso da CLAUDE.md
   ("se dopo 5 giri non è ancora pulito, mi fermo e lo dico a Mirco"). Il giro 6 parte solo con il sì di Mirco.
+
+## Giro 6 (20/12/2026, revisore nuovo, con il sì di Mirco)
+
+Esito: **PULITO** (0 CRITICO, 0 ALTO, 0 MEDIO, 3 BASSO). Skill gstack dello stesso giro (`11-…`, `12-…`): **PULITO**,
+0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO. Le correzioni del giro 5 sono giuste; fonti, file del repo e conti riletti e rifatti
+(anche con bc). Nessuna fonte con tempi di attesa né con lavori spostati in simulazione.
+
+Correzioni:
+- MEDIO (gstack): "dove vadano quei lavori nessuna fonte lo dice" contraddetto da AMD ("Smaller jobs may be on a batch
+  schedule to get on the system when they can"): i lavori piccoli aspettano il turno. Corretto in §1 punto 1, con
+  rimando al punto 3 (l'attesa è RIPORTATA, il passaggio in simulazione è STIMATO).
+- BASSI: "cioè della nostra taglia" ora STIMATO; Fractile "appena sopra l'intervallo"; "rilette dal giro 1" → "dai giri
+  1-6"; SemiAnalysis 3-5 M$ comprende la manutenzione (non "si contraddice"); Metrics "SystemVerilog e VHDL".
+
+## Giro 7 (20/12/2026, revisore nuovo, solo sulle correzioni del giro 6)
+
+Esito: **PULITO** (0 CRITICO, 0 ALTO, 0 MEDIO, 3 BASSO). Skill gstack (`13-…`, `14-…`): **PULITO**, 1 BASSO. Frasi
+di Tech Design Forums, SemiAnalysis, Siemens/Altair e Fractile rilette (uguali).
+Correzioni dei bassi: storia delle riletture precisa (giri 4 e 5 hanno trovato due citazioni sbagliate, corrette);
+SemiAnalysis 2-3 e 3-5 M$: la fonte non dice come stanno insieme; "aspettano" → "possono aspettare" (la fonte dice
+"may be"); Fractile in `ANALISI.md` §4.3.
+
+## Giro 8 (20/12/2026, revisore nuovo, solo sulle correzioni del giro 7)
+
+Esito: **PULITO** (0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO). Skill gstack (`15-…`, `16-…`): **PULITO**, 1 BASSO (lo stesso).
+Le correzioni del giro 7 sono giuste (SemiAnalysis "does not explain how the two figures relate"; "may be"; §4.3). gstack
+ha riletto anche deepchip 522, Synopsys 2024 ed Etched, PDF Wilson 2024, white paper Cadence: uguali.
+Bassi: la frase sulla storia delle riletture saltava il giro 1 (link di Wilson 2024) e diceva "al giro 7 uguali" per tutte
+le fonti mentre ne erano state rilette 4-9. Correzione: la frase ora dice solo che le frasi sbagliate trovate (giri 1, 4
+e 5) sono corrette e rimanda a questo registro. **Questa sola frase non è stata riletta da un revisore nuovo:** non
+porta fatti nuovi, rimanda al registro.

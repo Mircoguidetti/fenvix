@@ -1,0 +1,93 @@
+Prova a caso N5 (fuzz_n5.py), 20/12/2026, grammatica del giro 9 (sotto-moduli, packed, variabili con =, memorie).
+Verilator così com'è; confronto ciclo per ciclo nei modi v2 e v0, 200 tick attivi per modo, seme del banco 1.
+Comando: python3 -I fuzz_n5.py 2000 SEME 4 DIR (FNX_CONVERTI=... per un altro converti.py).
+Esiti salvati in esiti/ (xz). Questo file lo scrive risultato_giro9.sh.
+
+== seme 1, convertitore di oggi (esiti/seme1_giro9.jsonl.xz)
+2000 casi: accettato_DIVERSO 0, accettato_uguale 210, fermato 1790, errore 0
+costrutto | accettato_uguale | fermato
+++/-- su una variabile di 2 o 4 bit | 9 | 210
+++/-- su una variabile di 1 bit | 0 | 157
++=, -=, ^= | 12 | 402
+x = x + 1 (con =) | 147 | 1426
+variabile temporanea t = ... letta dopo | 121 | 1234
+assegnamento usato come espressione | 0 | 261
+<= e poi = sulla stessa variabile | 0 | 291
+funzione che scrive kg (chiamata) | 0 | 227
+always @* | 114 | 892
+discesa (negedge clk) | 81 | 705
+reset attivo alto (posedge rst) | 58 | 1181
+reset attivo basso (negedge rst_n) | 29 | 1059
+due clock usati | 115 | 1444
+if dentro il blocco | 149 | 1399
+registro senza valore iniziale | 65 | 560
+registro che tiene se stesso (r <= r) | 43 | 405
+sotto-modulo con parametro | 57 | 532
+sotto-modulo usato due volte | 24 | 258
+registro del sotto-modulo senza valore iniziale | 46 | 416
+tipo packed (struct o array) | 0 | 646
+variabile di stato scritta solo con = | 43 | 551
+memoria scritta con costanti | 0 | 290
+memoria scritta con dati | 40 | 274
+
+== seme 1, converti.py del commit 32209875 (prima delle correzioni della rilettura), stessi casi
+   (esiti/seme1_giro9_32209875.jsonl.xz)
+2000 casi: accettato_DIVERSO 47, accettato_uguale 247, fermato 1706, errore 0
+costrutto | accettato_DIVERSO | accettato_uguale | fermato
+++/-- su una variabile di 2 o 4 bit | 2 | 9 | 208
+++/-- su una variabile di 1 bit | 0 | 0 | 157
++=, -=, ^= | 1 | 14 | 399
+x = x + 1 (con =) | 35 | 168 | 1370
+variabile temporanea t = ... letta dopo | 25 | 142 | 1188
+assegnamento usato come espressione | 0 | 0 | 261
+<= e poi = sulla stessa variabile | 0 | 0 | 291
+funzione che scrive kg (chiamata) | 0 | 0 | 227
+always @* | 22 | 131 | 853
+discesa (negedge clk) | 15 | 94 | 677
+reset attivo alto (posedge rst) | 24 | 69 | 1146
+reset attivo basso (negedge rst_n) | 16 | 41 | 1031
+due clock usati | 35 | 135 | 1389
+if dentro il blocco | 35 | 174 | 1339
+registro senza valore iniziale | 13 | 73 | 539
+registro che tiene se stesso (r <= r) | 11 | 48 | 389
+sotto-modulo con parametro | 14 | 69 | 506
+sotto-modulo usato due volte | 4 | 30 | 248
+registro del sotto-modulo senza valore iniziale | 10 | 54 | 398
+tipo packed (struct o array) | 30 | 19 | 597
+variabile di stato scritta solo con = | 30 | 68 | 496
+memoria scritta con costanti | 0 | 0 | 290
+memoria scritta con dati | 7 | 46 | 261
+-- confronta.py: A = 32209875, B = oggi
+casi accettati e DIVERSI in A: 47: [32, 80, 141, 163, 178, 199, 226, 231, 268, 290, 322, 345, 391, 551, 556, 560, 584, 782, 844, 857, 896, 910, 1050, 1059, 1078, 1179, 1232, 1241, 1272, 1365, 1372, 1375, 1445, 1470, 1529, 1533, 1611, 1616, 1647, 1675, 1681, 1705, 1770, 1917, 1956, 1971, 1999]
+  in B: fermato (tolto da circt-verilog): 47
+casi accettati e DIVERSI in B: 0: []
+
+== seme 2, convertitore di oggi (esiti/seme2_giro9.jsonl.xz)
+2000 casi: accettato_DIVERSO 0, accettato_uguale 213, fermato 1787, errore 0
+costrutto | accettato_uguale | fermato
+++/-- su una variabile di 2 o 4 bit | 14 | 215
+++/-- su una variabile di 1 bit | 0 | 177
++=, -=, ^= | 15 | 417
+x = x + 1 (con =) | 139 | 1410
+variabile temporanea t = ... letta dopo | 125 | 1162
+assegnamento usato come espressione | 0 | 281
+<= e poi = sulla stessa variabile | 0 | 284
+funzione che scrive kg (chiamata) | 0 | 210
+always @* | 102 | 868
+discesa (negedge clk) | 64 | 705
+reset attivo alto (posedge rst) | 71 | 1151
+reset attivo basso (negedge rst_n) | 34 | 1019
+due clock usati | 113 | 1413
+if dentro il blocco | 156 | 1442
+registro senza valore iniziale | 70 | 573
+registro che tiene se stesso (r <= r) | 51 | 381
+sotto-modulo con parametro | 67 | 537
+sotto-modulo usato due volte | 30 | 266
+registro del sotto-modulo senza valore iniziale | 38 | 435
+tipo packed (struct o array) | 0 | 597
+variabile di stato scritta solo con = | 46 | 549
+memoria scritta con costanti | 0 | 296
+memoria scritta con dati | 33 | 279
+
+== totale convertitore di oggi (semi 1 e 2)
+4000 casi: accettato_DIVERSO 0, accettato_uguale 423, fermato 3577, errore 0

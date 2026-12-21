@@ -373,3 +373,27 @@ corse per giro, RIPORTATO dai revisori).
   ha questi registri nella grammatica, e con loro ha trovato lo stesso buco anche senza reset (`if (c) r <= 4;`):
   si ferma ogni registro senza valore iniziale che circt-verilog sostituisce con una costante diversa da 0 (deciso da
   Claude, da rivedere; i registri sostituiti con 0, come in PicoRV32, sono giusti e passano).
+- Rilettura del giro 8 (non pulita, 2 alti) e correzioni prima del giro 9 (Mirco 20/12: "Sì, correggo e giro 9"): il
+  registro sparito si cerca nel suo modulo (e in ogni hw.module che ne viene per i parametri) con il nome di
+  circt-verilog, non nel testo intero; il controllo vale anche per tipi packed, enum e variabili di stato scritte con
+  `=`; la sonda usa il valore iniziale 1 (e 0 se serve) con una conversione di tipo; si ferma anche la memoria senza
+  valore iniziale scritta solo con costanti; la prova a caso ha sotto-moduli con nomi uguali, tipi packed, variabili
+  di stato con `=` e memorie.
+- Giro 9 non pulito (2 alti per revisore, già presenti prima: interface, funzione con argomento `output`, memorie in
+  altre forme). Decisione di Mirco del 20/12 (card): "Cambio metodo e giro 10". Il convertitore scrive 0 in ogni
+  registro semplice senza valore iniziale (come la copia 0 di Verilator), in copie dei file con le stesse righe;
+  memorie senza valore iniziale che circt-verilog non tiene come memoria e registri di interface senza valore
+  iniziale si fermano. Effetto su PicoRV32: 8 registri in più che valgono sempre 0 (prima circt-verilog li toglieva),
+  uguale a Verilator per tutto il firmware. Lo stop di classe per le memorie è più stretto di "ferma tutte le memorie
+  senza valore iniziale" (che fermerebbe ogni memoria, anche quella di PicoRV32, perché il valore iniziale di un array
+  è già vietato da Q2d): si ferma la memoria che circt-verilog non tiene (deciso da Claude, da rivedere).
+- Giro 10 non pulito (1 critico e 2 alti, nuovi, dalle copie: `;` dentro un commento, colonne spostate sulla stessa
+  riga). Decisione di Mirco del 20/12 (card): "Sì, correggo e giro 11". La fine della dichiarazione si cerca saltando
+  commenti e stringhe, con una direttiva in mezzo lo 0 non si scrive (resta la sonda), le posizioni del MLIR tornano
+  ai file veri. Effetto su PicoRV32: `eoi` e `pcpi_insn` (porte prima di un `ifdef` nell'intestazione) tornano alla
+  sonda e circt-verilog li sostituisce con 0, come prima del giro 10: 6 registri in più invece di 8.
+- Giro 11 non pulito (1 critico per gstack, 1 alto per l'esterno, lo stesso: Verilator conta un commento `/* */`
+  come una colonna, e con il nome dentro il commento lo 0 finiva nel commento). Decisione di Mirco del 21/12 (card):
+  "Sì, correggo e giro 12". Il nome e la fine della dichiarazione si cercano in una copia senza commenti (stesse
+  colonne), i nomi con escape si riconoscono, se circt-verilog rifiuta le copie si riprova senza 0 (resta la sonda),
+  e D2/D6 legge la forma alla colonna giusta.
