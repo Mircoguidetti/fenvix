@@ -123,7 +123,7 @@ def main():
         esito = {'testo': banco.testo, 'fine': banco.fine, 'cicli': cicli}
         uguale = esito == ATTESO
         print(f'firmware: {esito}; fase 1: {ATTESO}: {"uguale" if uguale else "DIVERSO"}', flush=True)
-        if not uguale and cicli < a.cicli:
+        if not uguale:                      # anche al tetto dei cicli: un firmware non finito è un errore (revisione P1-P2, R2)
             raise SystemExit(1)
 
 

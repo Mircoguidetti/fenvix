@@ -32,7 +32,9 @@ ORIGINALE = CAL._registri
 
 
 class ErroreParti(CAL.ErroreRegistri):
-    """un core non sta in una delle due parti (si riconosce come ErroreRegistri: il compilatore prova a ripararlo)."""
+    """un core non sta in una delle due parti. È un ErroreRegistri, quindi il compilatore chiama `registri.ripara`;
+    ma ripara conta i registri con l'allocatore v1 (`_conta_registri`, non sostituito qui) e non sposta niente: il
+    risultato è lo stesso ErroreParti, mai un programma sbagliato (revisione P1-P2, B1)."""
 
 
 def _scansione(vite, fissi, primo, ultimo, c, quale):
