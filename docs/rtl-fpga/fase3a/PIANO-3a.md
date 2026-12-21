@@ -168,7 +168,8 @@ bandierine con attesa attiva e poi legge):
 
 t_x(8) = [ L_w + max_j W_j / B_w ] + T_att + [ L_r + max_i R_i / B_r ], poi × k, + Δ_s
 
-- L_w = M2 − M1 − b(1) con n = 1 (MISURATO dopo la corsa; b(1) = 3 cicli dalla taratura G3, MISURATO sul modello);
+- L_w = M2 − M1 − b(1) con n = 1 (MISURATO dopo la corsa; b(1) = 3 cicli dalla taratura G3, MISURATO sul modello),
+  e 0 se viene sotto zero;
   L_r = M1 con n = 1 (prudente: dentro restano i 5 cicli del generatore);
 - W_j, R_i = byte che la FPGA j scrive e la FPGA i legge per ciclo, in blocchi da 64 B per destinazione. Chi legge
   aspetta lo scrittore più lento, per questo i due massimi sono separati. Dati dalla fase 2: Rocket a 64 core, 34.865
@@ -359,10 +360,20 @@ la console resta leggibile dopo la cancellazione (per questo la macchina aspetta
 Skill gstack `review` completa (`gstack/05-review-giro5.md`): 0 CRITICI, 0 ALTI, 0 MEDI, 4 BASSI. Revisore esterno
 nuovo (`gstack/05b-revisore-esterno-giro5.md`): **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI, 2 BASSI. Bassi corretti:
 `otto.awk` prendeva per M4 il minimo di tutte le chiamate buone invece dell'ultima (prova nuova in `prova_otto.sh`);
-L_w sotto zero ora va a 0 con un avviso, nei due modi; con due nodi NUMA l'immagine si ricarica prima della chiamata
+L_w sotto zero ora va a 0 nei due modi (`otto.py` lo scrive con un avviso, `otto.awk` stampa solo i t_x); con due nodi NUMA l'immagine si ricarica prima della chiamata
 sull'altro nodo; descrizione di M2 e numero di campioni di M5 nel piano; commento sull'ordine in `misura.c`. Aperti
-chiusi senza spesa: `git sparse-checkout set --cone` (non dipende dalla versione di git dell'immagine); M7 guarda che
+chiusi senza spesa: `git sparse-checkout set --cone` (serve git 2.35 o più nuovo; Rocky 8.10 ha git 2.43, RIPORTATO dal revisore del giro 6 sul mirror di Rocky 8 AppStream; quello dell'immagine si vede solo accendendola, e se il clone fallisce la macchina lo dice con `FNX|ERRORE|aws-fpga non scaricato` e si spegne); M7 guarda che
 l'HBM sia pronta, come M6 (prova nuova in `prove.sh`, 23 su 23); `raccogli.sh` non sovrascrive la console salvata con
 "None". Lasciato com'è, con il motivo: se lo stato della macchina non si legge più (cancellata da tempo), `raccogli.sh`
 non cancella l'allarme; il controllo finale lo conta e l'allarme su una macchina che non c'è non fa niente e non costa
 nei primi 10. Queste ultime correzioni vanno a un revisore nuovo prima della corsa (giro 6, solo sulle correzioni).
+
+### Giro 6 (21/12/2026): PULITO
+
+Solo sulle correzioni del giro 5. Skill gstack `review` completa (`gstack/06-review-giro6.md`): 0 CRITICI, 0 ALTI,
+0 MEDI, 4 BASSI. Revisore esterno nuovo (`gstack/06b-revisore-esterno-giro6.md`): **PULITO**, 0 CRITICI, 0 ALTI, 0 MEDI,
+2 BASSI. Tutte e due hanno rimesso il codice vecchio in una copia e visto fallire le prove nuove. Bassi: due frasi del
+piano (avviso di L_w solo in `otto.py`; `--cone` chiede git 2.35) corrette qui; un `sed` che non cambiava niente tolto
+da `prova_otto.sh`. Due prove mancano nel repository, scritte con il motivo: la ricarica dell'immagine prima della
+chiamata sull'altro nodo NUMA e la console "None" in `raccogli.sh` sono state provate dai due revisori con varianti
+dei test (rapporti del giro 6), e la f2.6xlarge ha un nodo solo (STIMATO), quindi il primo ramo non è atteso nella corsa.

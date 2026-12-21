@@ -49,7 +49,7 @@ cat $T/buona.txt $T/cattiva.txt > $T/rov.txt
 grep -qF "PCIM diretto: t_x(8) fra 7.87 e 17.78" <<<"$(python3 $QUI/otto.py $T/rov.txt $TAR)" || { echo "ERRATO (python): usa la chiamata con errori"; ok=0; }
 grep -qF "PCIM diretto: t_x(8) fra 7.87 e 17.78" <<<"$(awk -f $QUI/otto.awk $TAR $T/rov.txt)" || { echo "ERRATO (awk): usa la chiamata con errori"; ok=0; }
 # (2c) due chiamate buone con M4 diversi: vale l'ultima nei due modi (giro 5: awk prendeva il minimo di tutte)
-sed 's/GB\/s=8.96/GB\/s=1.00/; s/GB\/s=10.00|ns_host=1|contatore_shell=512$/&/' $T/buona.txt > $T/prima.txt
+sed 's/GB\/s=8.96/GB\/s=1.00/' $T/buona.txt > $T/prima.txt
 cat $T/prima.txt $T/buona.txt > $T/due.txt
 grep -qF "PCIM diretto: t_x(8) fra 7.87 e 17.78" <<<"$(python3 $QUI/otto.py $T/due.txt $TAR)" || { echo "ERRATO (python): M4 non dell'ultima chiamata"; ok=0; }
 grep -qF "PCIM diretto: t_x(8) fra 7.87 e 17.78" <<<"$(awk -f $QUI/otto.awk $TAR $T/due.txt)" || { echo "ERRATO (awk): M4 non dell'ultima chiamata"; ok=0; }
