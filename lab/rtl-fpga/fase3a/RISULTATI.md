@@ -23,7 +23,8 @@
   di lr10 (il chip dell'obiettivo); i byte scambiati del conto sono del Rocket a 64 core, perché lr10 non ha FNX-IR
   (rischio R5 del piano). I numeri "64 core" qui sotto valgono quindi per lr10 solo se lr10 scambiasse quanto il
   64 core. La stima per lr10 (byte da 2,10 a 3,32 volte, STIMATO) è nella sezione "lr10" più sotto e cambia il
-  quadro: nel caso leggero si arriva all'obiettivo, nel pesante no.
+  quadro: nel caso leggero si arriva all'obiettivo in 3 casi su 4 con i byte × 3,32 (in 4 su 4 con × 2,10), nel
+  pesante no.
 
 ## La corsa
 
@@ -41,7 +42,7 @@ previsti (avvio 5, strumenti e driver 15, immagine 2, misure 10); l'attesa fino 
 Bus master spento dopo il caricamento dell'immagine e acceso con `setpci` (come previsto dal piano). Driver XDMA
 installato dallo script di AWS (codice 0).
 
-## Numeri MISURATI (mediana, p50; un ciclo = 4 ns, clk_main_a0 a 250 MHz)
+## Numeri MISURATI (latenze: mediana, p50; bande M3 e M4: una corsa di 512 raffiche per punto; un ciclo = 4 ns, clk_main_a0 a 250 MHz)
 
 | Misura | Valore | Note |
 | --- | --- | --- |
@@ -114,7 +115,7 @@ STIMATI (k da 1,0 a 1,5 per 8 FPGA insieme, altro socket da 0 a 404 ns) come nel
 ## lr10, il chip dell'obiettivo (STIMATO)
 
 Cosa si conta: lo stesso t_x in modo PCIM diretto, con i byte del 64 core moltiplicati per un fattore f, perché lr10
-non ha FNX-IR (rischio R5 del piano: "i suoi byte si stimano dal 64 core in proporzione"). Conto in `otto.py` e
+non ha FNX-IR (rischio R5 del piano: "i suoi byte scambiati si stimano dal 64 core in proporzione"). Conto in `otto.py` e
 `otto.awk` (righe `lr10`), stessi numeri nei due modi (`prova_otto.sh`, con un caso fatto a mano).
 
 | Stima dei byte di lr10 | f | t_x con 8 FPGA |
@@ -140,7 +141,11 @@ bastano 4,04, 6,18, 5,39 e 2,85 volte. Come arrivarci, dal meno caro:
    sono loro a fissare il caso pesante. Stima 1-2 giorni, 0 €. Quanto scende il caso pesante si sa solo con la matrice
    (punto 2).
 2. **La matrice 8 × 8 vera** (R4: rigenerare il FNX-IR del 64 core con `installa-rocket.sh`, circa 2 giorni, 0 €):
-   toglie le due ipotesi più pesanti del caso pesante (lettore più carico al massimo possibile, 35.840 B) e misura A2.
+   toglie una delle quattro ipotesi prudenti del caso pesante, il lettore più carico al massimo possibile (35.840 B),
+   e misura A2. Con f = 3,32 quell'ipotesi vale circa 10,7 µs: con il lettore alla media il caso pesante scende da
+   32,55 a 21,82 µs (STIMATO, `otto.py` e `otto.awk`), ancora 7,1 µs sopra il budget. L'altra ipotesi grande, k = 1,5
+   per 8 FPGA insieme (anche lei circa 10,7 µs), si toglie solo misurando sulla f2.48xlarge. Per questo A2 (punto 1)
+   è il passo che conta: è l'unico che riduce i byte stessi.
 3. **375 MHz** invece di 250: con f = 3,32 il caso pesante resta fuori, ma il fattore ammesso sale da 1,19 a 2,04
    (k 96), cioè circa quanto la stima con la crescita della fase 2 (2,10).
 4. Il modo con l'host per lr10 non è contato: con byte da 2 a 3 volte più grandi è più lento del PCIM diretto, che
