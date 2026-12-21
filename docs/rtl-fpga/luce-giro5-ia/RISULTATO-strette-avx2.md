@@ -70,7 +70,7 @@ solo i byte del dato (`memcpy` di 4, 8 o 16 byte: nessuna lettura oltre la fine,
 **B = 8 senza AVX-512** (un vettore da 512 bit fatto di due da 256): le conversioni sono corrette (prove qui sotto), ma
 g++ -O3 non le compila in tempi utili: a 4 tile, dopo 4.388 s, 21 file su 47 erano pronti e due file da soli avevano
 già 28-29 minuti di CPU; B = 4 sullo stesso chip compila in 188 s (MISURATO, `strette-avx2/risultati/prepara-4g16.txt`).
-In CI non si può usare: **lasciato, deciso da Claude, da rivedere.** Si usa B = 4.
+In CI non si può usare: **lasciato, deciso da Claude; confermato da Mirco il 21/12 alle 20:02 UTC** ("lavora autonomo"). Si usa B = 4.
 
 ## 3. Correttezza (MISURATO)
 
