@@ -1,0 +1,5 @@
+# 16g16: interprete della fase 1, 40.000 cicli, sul dump della corsia 1 di strette_avx2/lotti_avx2_b4 (AVX-512 spento). MISURATO 21/12/2026 15:23 UTC.
+interprete pronto in 46 s
+40011 cicli in 4720 s
+parole di registro uguali 198444, diverse 0; primo diverso None
+ESITO UGUALI

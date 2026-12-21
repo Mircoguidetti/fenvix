@@ -1,0 +1,2 @@
+rotto-17: %Error: /home/claude/g0u0-giro4/est/ex/sig_scoreboard.svh:24: Null pointer dereferenced
+rotto-20: %Error: /home/claude/g0u0-giro4/est/ex/sig_scoreboard.svh:24: Null pointer dereferenced

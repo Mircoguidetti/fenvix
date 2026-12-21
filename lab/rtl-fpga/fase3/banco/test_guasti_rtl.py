@@ -95,6 +95,10 @@ GUASTI = {
     'campo: core d\'arrivo su 4 bit': (C, "SEND:  begin t1 = 3'd4; chi1 = {5'b0, s1_core}; end",
                                      "SEND:  begin t1 = 3'd4; chi1 = {12'b0, s1_core[3:0]}; end"),
     'campo: NOP n su 8 bit': (C, "? coda[c_testa][47:32] : 16'd1;", "? {8'b0, coda[c_testa][39:32]} : 16'd1;"),
+    'campo: NOP n su 9 bit': (C, "? coda[c_testa][47:32] : 16'd1;", "? {7'b0, coda[c_testa][40:32]} : 16'd1;"),
+    'campo: NOP n su 15 bit': (C, "? coda[c_testa][47:32] : 16'd1;", "? {1'b0, coda[c_testa][46:32]} : 16'd1;"),
+    'buffer degli XSEND di 256 voci': (C, "parameter int XD = 4096", "parameter int XD = 256"),
+    'Vcycle un ciclo più lungo': (M, "if (ciclo == vcpl - 1) begin", "if (ciclo == vcpl) begin"),
     'campo: registro d\'arrivo su 6 bit': (C, "st_rd[2] <= s1_rd[7:0];", "st_rd[2] <= {2'b0, s1_rd[5:0]};"),
     # banco di prova
     'banco: core senza memoria non controllato': (B, "if ((op == 21 || op == 22) && !mem_c(c))", "if (false)"),

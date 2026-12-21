@@ -1,0 +1,4 @@
+v5.050
+v5.052
+v5.054
+(git ls-remote --tags https://github.com/verilator/verilator, 21/12/2026 17:19 UTC)

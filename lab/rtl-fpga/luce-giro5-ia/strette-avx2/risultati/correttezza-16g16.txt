@@ -1,0 +1,2 @@
+# 16g16: strada AVX2 (AVX-512 spento) contro strette/lotti_b8 (AVX-512) e contro l'interprete, corsia 1. MISURATO 21/12/2026 13:59 UTC.
+## strette_avx2/lotti_avx2_b4, 40000 cicli: impronte di 16 corsie uguali 16 su 16; dump della corsia 1 uguale, 198444 parole
