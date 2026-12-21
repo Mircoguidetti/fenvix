@@ -1,7 +1,7 @@
 #!/bin/bash
 # G0: costruisce le varianti del banco di PicoRV32 (Verilator così com'è, strumenti di lab/rtl-fpga/installa.sh).
 # Uso: bash costruisci.sh LAVORO [varianti...]   (LAVORO già preparato da guscio/prepara_pico.py)
-# Varianti: {rtl,gus,rotto,sottile}-{base,uvm17,uvm20}
+# Varianti: {rtl,gus,rotto,sottile}-{base,uvm17,uvm20} e {rtl,gus,sottile,istr}-traccia (banco di traccia.sh)
 #   rtl = picorv32.v in Verilator; gus = guscio a mano + modello C++ del motore; rotto = guscio con le uscite in
 #   ritardo di un ciclo; sottile = guscio con mem_valid sbagliato nei cicli in cui il banco risponde (il firmware
 #   finisce uguale, cambia solo l'impronta); istr = guscio con mem_instr sbagliato nei cicli senza richiesta (lo vede

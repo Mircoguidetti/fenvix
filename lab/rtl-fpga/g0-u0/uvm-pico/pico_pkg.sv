@@ -2,8 +2,9 @@
 // memoria da 64 KiB col firmware a 0, risposta al ciclo dopo, 0x10000000 stampa un carattere, 0x10000004 chiude la
 // prova; resetn = 0 per i primi 8 cicli. Il banco interviene a ogni ciclo (caso peggiore del piano per la velocità).
 // Forma UVM classica: agente con driver reattivo e monitor, transazione per ogni accesso, porta di analisi,
-// scoreboard. Il monitor calcola anche un'impronta (FNV-1a a 64 bit) dei bit delle uscite che il banco legge, ciclo
-// per ciclo, per confrontare chip in Verilator e chip dietro il guscio.
+// scoreboard. Il monitor calcola anche un'impronta (FNV-1a a 64 bit) dei bit delle uscite che il banco usa per
+// rispondere (come banco_pico.usate), ciclo per ciclo, per confrontare chip in Verilator e chip dietro il guscio;
+// mem_instr va nella transazione ma non nell'impronta (lo controlla traccia.sh).
 package pico_pkg;
   import uvm_pkg::*;
 `ifndef uvm_component_utils
@@ -196,7 +197,7 @@ package pico_pkg;
     bit [31:0] atteso_fine = 32'd3331305460;
     int unsigned atteso_cicli = 621533;
     // impronta del chip in Verilator (rtl-base, rtl-uvm17, rtl-uvm20, 21/12/2026): un guscio che sbaglia anche un
-    // solo bit letto dal banco in un solo ciclo la cambia (revisione gstack giro 1, rilievo 1)
+    // solo bit usato dal banco per rispondere (non mem_instr), in un solo ciclo, la cambia (revisione gstack giro 1, rilievo 1)
     longint unsigned atteso_impronta = 64'h68aff4b0567ced7e;
     function new(string name, uvm_component parent);
       super.new(name, parent);

@@ -1,0 +1,7 @@
+# 4g16: funzione di glibc chiamata per prima dopo main (gdb), MISURATO 21/12/2026 15:18 UTC
+strette_avx2/lotti_avx2_b4, con GLIBC_TUNABLES: __memcpy_avx_unaligned_erms_rtm () at ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:255
+strette_avx2/lotti_avx2_b4, senza GLIBC_TUNABLES: __memcpy_avx512_unaligned_erms () at ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:255
+strette/lotti_noavx_gen4, con GLIBC_TUNABLES: __memcpy_avx_unaligned_erms_rtm () at ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:255
+strette/lotti_noavx_gen4, senza GLIBC_TUNABLES: __memcpy_avx512_unaligned_erms () at ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:255
+vl3_noavx512/vl, con GLIBC_TUNABLES: __memset_avx2_unaligned_erms_rtm () at ../sysdeps/x86_64/multiarch/memset-vec-unaligned-erms.S:158
+vl3_noavx512/vl, senza GLIBC_TUNABLES: __memset_avx512_unaligned_erms () at ../sysdeps/x86_64/multiarch/memset-vec-unaligned-erms.S:158
