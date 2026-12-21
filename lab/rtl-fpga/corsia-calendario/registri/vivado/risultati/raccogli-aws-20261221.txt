@@ -5,5 +5,7 @@ terminata
 == controllo finale
 macchine della prova non terminate: 0
 dischi della prova rimasti: 0
-# Ora di accensione dalla console della macchina (MISURATO): cloud-init "finished at Mon, 21 Dec 2026 09:34:07" con
-# il contatore del kernel a 1892,86 s, quindi accensione alle 09:02:34 circa.
+# Ora di accensione (MISURATO): riga originale della console della macchina (file della console allegato da Mirco
+# nel progetto il 21/12, letto da Claude), copiata qui sotto. Contatore del kernel 1892,86 s alle 09:34:07, quindi
+# accensione del kernel alle 09:02:34 circa; fine dello script alle 09:34:07 (31,55 min dopo).
+[ 1892.857559] cloud-init[1462]: Cloud-init v. 23.4-7.el8_10.11.0.2 finished at Mon, 21 Dec 2026 09:34:07 +0000. Datasource DataSourceEc2Local.  Up 1892.85 seconds

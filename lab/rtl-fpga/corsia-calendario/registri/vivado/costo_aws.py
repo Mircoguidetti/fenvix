@@ -15,8 +15,8 @@ usd_t = ore_t * (0.8064 + GB * 0.08 / 730 + 0.005)
 print(f"caso tipico 90 min: {usd_t:.4f} $ = {usd_t/CAMBIO*IVA:.2f} EUR con IVA")
 # Dopo la corsa del 21/12: accensione 09:02:34 (console, risultati/raccogli-aws-20261221.txt), FNX|FINE dopo 31 min;
 # sulla_macchina.sh (ultima riga) lascia la macchina accesa fino al tetto e raccogli.sh la termina: Mirco ha incollato
-# l'uscita di raccogli.sh ("terminata") alle 10:10:53, quindi accesa circa 68 min (STIMATO, al più; la cifra vera è
-# nella bolletta di Mirco). Il caso "spenta alla fine" (33 min) è solo il limite basso, per confronto.
-for nome, minuti in (("accesa fino a raccogli.sh", 68), ("limite basso, spenta alla fine", 2 + 31)):
+# l'uscita di raccogli.sh ("terminata") alle 10:10:53, quindi accesa circa 68 min dall'accensione del kernel (STIMATO; la fatturazione parte poco prima; la cifra vera è
+# nella bolletta di Mirco). Il caso "spenta alla fine dello script" (31,55 min) è solo il limite basso, per confronto.
+for nome, minuti in (("accesa fino a raccogli.sh", 68.32), ("limite basso, spenta alla fine dello script", 31.55)):
     u = minuti / 60 * (0.8064 + GB * 0.08 / 730 + 0.005)
-    print(f"corsa del 21/12, {nome} ({minuti} min): {u:.4f} $ = {u/CAMBIO*IVA:.2f} EUR con IVA")
+    print(f"corsa del 21/12, {nome} ({minuti:.2f} min): {u:.4f} $ = {u/CAMBIO*IVA:.2f} EUR con IVA")

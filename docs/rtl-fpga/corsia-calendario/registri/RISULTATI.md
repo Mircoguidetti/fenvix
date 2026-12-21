@@ -3,9 +3,9 @@
 Richiesta: Mirco, 19/12 13:47 UTC ("Si"): sintesi gratuita del banco a gruppo (8 porte di scrittura, circa 16 di
 lettura, 365-1.931 registri), controllo della piena frequenza, piano B con due gruppi da 4. Piano approvato: `PIANO.md`
 versione 7 (4.096 registri, scelta di Mirco del 19/12 16:14 UTC). Corsa di Vivado su AWS: sì di Mirco del 19/12 18:40
-UTC (circa 1,4 €, al più 1,8 €), fatta il 21/12: costo STIMATO 1,08 € (macchina accesa al più 68 minuti: accesa alle 09:02 dalla console, terminata da
+UTC (circa 1,4 €, al più 1,8 €), fatta il 21/12: costo STIMATO 1,08 € (macchina accesa circa 68 minuti: accesa alle 09:02:34 dalla console, terminata da
 `raccogli.sh` prima delle 10:10:53, ora del messaggio di Mirco, perché `sulla_macchina.sh` r. 54 la lascia accesa fino
-al tetto; limite basso 0,52 € se si fosse spenta alla fine della corsa; `vivado/costo_aws.py`; la cifra vera è nella
+al tetto; limite basso 0,50 € se si fosse spenta alla fine dello script, 31,55 minuti; `vivado/costo_aws.py`; la cifra vera è nella
 bolletta di Mirco). Il resto del lavoro: 0 €. Codice in `lab/rtl-fpga/corsia-calendario/registri/`, documenti
 qui; il motore, il compilatore, l'interprete e i file delle fasi non sono cambiati: si usano da fuori.
 
@@ -56,9 +56,10 @@ DICHIARATO (venditore).
   1.851 contro 1.902 sul Rocket a 6 core), ma a 250 MHz invece di 236 il tempo per Vcycle è migliore sul Rocket
   piccolo e su quello a 6 core (+4,5% e +8,6%) e alla pari sul Rocket grande (+0,1%, dentro l'incertezza: con la
   seconda stima della frequenza di Lf 2, 240,8 MHz, diventa −1,7%) (STIMATO, `registri/vivado/frequenza.py`).
-  Contro i due gruppi da 4 (che reggono i 250 MHz) Lf 4 vince sul Rocket piccolo e su quello a 6 core (+2,8% e +3,9%)
-  e perde dell'1,3% sul Rocket grande; scelgo Lf 4 per il margine di tempo (0,399 ns contro 0,087), che serve quando
-  nella FPGA entrano anche incroci e core normali (deciso da Claude, da rivedere). Contro il compilatore di oggi con
+  Contro i due gruppi da 4 (un gruppo da 4 regge i 250 MHz, MISURATO; due insieme STIMATO) Lf 4 è alla pari, dentro
+  l'incertezza del calendario (circa 4%): +2,8% e +3,9% sul Rocket piccolo e su quello a 6 core, −1,3% sul Rocket
+  grande, −0,6% sul Rocket a 6 core con la corsa lunga. Scelgo Lf 4 per un motivo solo: il margine di tempo (0,399 ns
+  contro 0,087), che serve quando nella FPGA entrano anche incroci e core normali (deciso da Claude, da rivedere). Contro il compilatore di oggi con
   Lf 4: 2,46×, 2,06×, 2,10×.
 
 ## 2. Porte e registri (passo 1, MISURATO)
@@ -238,10 +239,13 @@ veloce del 4,6%. Sensibilità: con la seconda stima di Lf 2 (240,8 MHz) Lf 4 è 
 quindi alla pari, dentro l'incertezza della frequenza (circa 2%) e del calendario (un seme per forma; sul Rocket a 6
 core corta e lunga differiscono del 3,7%).
 
-Confronto con il piano C misurato, due gruppi da 4 con Lf 2 a 250 MHz (VCPL dalla tabella del §3): 693, 779 e 1.924
-cicli, cioè 2,772, 3,116 e 7,696 µs; Lf 4 è più veloce del 2,8% e del 3,9% sul Rocket piccolo e su quello a 6 core,
-più lento dell'1,3% sul Rocket grande. Scelta: Lf 4, perché vince su 2 chip su 3 e ha 0,399 ns di margine contro
-0,087 (gli incroci e i core normali nella stessa FPGA allungano i fili; deciso da Claude, da rivedere). Nelle due corse Lf 4 nuove `verifica_banchi` è vuota, nessuna copia manca, banco più pieno 96 e 109
+Confronto con il piano C, due gruppi da 4 con Lf 2 a 250 MHz (VCPL MISURATO dalla tabella del §3; che due gruppi
+insieme reggano i 250 MHz è STIMATO dalla corsa di un gruppo solo): 693, 779 e 1.924 cicli, cioè 2,772, 3,116 e
+7,696 µs; Lf 4 è più veloce del 2,8% e del 3,9% sul Rocket piccolo e su quello a 6 core, più lento dell'1,3% sul
+Rocket grande; con la corsa lunga del Rocket a 6 core (1.840, 7,360 µs) più lento dello 0,6%. Quindi nel calendario le
+due forme sono alla pari, dentro l'incertezza (3,7% fra corsa corta e lunga). Scelta: Lf 4, per un motivo solo, il
+margine di 0,399 ns contro 0,087 (gli incroci e i core normali nella stessa FPGA allungano i fili; deciso da Claude, da
+rivedere). Nelle due corse Lf 4 nuove `verifica_banchi` è vuota, nessuna copia manca, banco più pieno 96 e 109
 su 256. Lf 4 conviene finché il suo VCPL resta sotto 1,057 volte quello di Lf 2 (250/236,5): il Rocket grande è al
 limite (1,056). Se sul chip vero Lf 4 perde, il piano C sono i due gruppi da 4 posti (reggono a 4,0 ns e sul Rocket
 grande sono già più veloci dell'1,3%).
@@ -317,3 +321,10 @@ gruppi da 4, già misurati), 4 BASSI. Revisore esterno: **PULITO**, 0 critici, 0
 non regge sul Rocket grande con la seconda stima della frequenza), 2 BASSI. Tutti corretti (confronto con i due gruppi
 e sensibilità nel §5, `frequenza.py`; uscita di `raccogli.sh` salvata; commento del costo allineato; percorsi descritti
 dal codice operativo; flusso predefinito di Vivado dichiarato).
+
+**Giro 8** (correzioni del giro 7, commit 08cb4152, `gstack/giro8.md`). gstack: **PULITO**, 0 critici, 0 alti, 1
+MEDIO, 3 BASSI. Revisore esterno: **PULITO**, 0 critici, 0 alti, 1 MEDIO, 2 BASSI. Il medio comune: il confronto con
+i due gruppi da 4 non usava la corsa lunga del Rocket a 6 core (1.840: due gruppi più veloci dello 0,6%), quindi "Lf 4
+vince su 2 chip su 3" era più debole di come appariva; corretto in "alla pari", con la scelta di Lf 4 motivata solo
+dal margine di tempo. Bassi corretti: due gruppi insieme a 250 MHz etichettato STIMATO; "circa 68 minuti"; limite
+basso 0,50 € (31,55 minuti); riga originale della console salvata in `raccogli-aws-20261221.txt`.
