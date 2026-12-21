@@ -57,6 +57,10 @@ def main():
     a.add_argument('--pico', help='firmware.bin: corsa intera col banco di PicoRV32')
     a.add_argument('--cicli', type=int, default=1000000)
     a.add_argument('--cicli-rif', type=int, default=0, help='senza --pico: cicli con il reset e l\'interprete')
+    a.add_argument('--rtl', action='store_true', help='fase 3 P5: al posto del modello C++ il banco RTL (modello e core '
+                   'RTL insieme, confronto ciclo per ciclo), sempre contro l\'interprete')
+    a.add_argument('--ogni-n1', type=int, default=5000, help='con --rtl: lettura completa con la porta dell\'host ogni N '
+                   'Vcycle (e dopo l\'ultimo)')
     a.add_argument('--uscita', help='scrive il programma v2 in NOME.fnxp.json/.bin')
     a = a.parse_args()
     testo = open(a.fnx).read()
@@ -89,7 +93,14 @@ def main():
     if a.uscita:
         modello_rif.scrivi_file(a.uscita, d2, p2, tab)
         print(f'scritto {a.uscita}.fnxp.json / .fnxp.bin', flush=True)
-    m = veloce.Macchina(p)
+    if a.rtl:
+        sys.path.insert(0, os.path.join(QUI, '..', 'banco'))
+        import rtl
+        t0 = time.time()
+        m = rtl.Macchina(p, ogni_n1=a.ogni_n1)
+        print(f'core RTL caricato con la porta dell\'host: {m.cicli_rtl} cicli, {time.time() - t0:.1f} s', flush=True)
+    else:
+        m = veloce.Macchina(p)
     rif = interprete.Interprete(f)
     cicli, t_m = 0, 0.0
     if a.pico:
@@ -118,7 +129,14 @@ def main():
                 break
     if n:
         print(f'{cicli} cicli: stato per nome del modello C++ v2 uguale all\'interprete a ogni ciclo '
-              f'({cicli / max(t_m, 1e-9):.0f} Vcycle/s del modello)', flush=True)
+              f'({cicli / max(t_m, 1e-9):.0f} Vcycle/s del modello' + (' e del core RTL insieme)' if a.rtl else ')'),
+              flush=True)
+    if a.rtl:
+        t0 = time.time()
+        m.confronta_n1()
+        print(f'core RTL: effetti uguali al modello a ogni ciclo e stato intero uguale a ogni Vcycle ({cicli} Vcycle, '
+              f'{m.cicli_rtl} cicli RTL); letture complete con la porta dell\'host: {m.letture_n1} (ogni '
+              f'{a.ogni_n1} Vcycle e dopo l\'ultimo), l\'ultima in {time.time() - t0:.1f} s', flush=True)
     if banco:
         esito = {'testo': banco.testo, 'fine': banco.fine, 'cicli': cicli}
         uguale = esito == ATTESO

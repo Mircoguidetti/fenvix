@@ -1,0 +1,7 @@
+`verilator_config
+// fase 3: il banco di prova legge lo stato direttamente dalle memorie simulate (PROGETTO-fase3.md §2, confronto 2);
+// il banco N4 si usa così com'è, quindi i suoi array diventano visibili da qui e non dal file.
+public_flat_rw -module "copia_bram_256" -var "m"
+public_flat_rw -module "copia_lr_256" -var "m"
+lint_off -rule DECLFILENAME -file "*/n4-memoria/*"
+lint_off -rule UNUSEDSIGNAL -file "*/n4-memoria/*"

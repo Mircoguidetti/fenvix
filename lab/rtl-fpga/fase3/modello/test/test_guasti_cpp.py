@@ -130,6 +130,8 @@ GUASTI = {
     'v2: Rn non controllato nel lettore': ('cpp', '(p.Rn & (p.Rn - 1)) == 0), "parametro Rn"', 'true), "parametro Rn"'),
     'v2: tetto Rn <= R/2 tolto nel lettore': ('cpp', 'p.Rn <= p.R / 2 &&', 'p.Rn <= p.R &&'),       # revisione P1, R3
     'v2: tetto Rn < R invece di R/2 nel lettore': ('cpp', 'p.Rn <= p.R / 2 &&', 'p.Rn < p.R &&'),           # giro 2, B1
+    'v2: Rn = R/2 rifiutato nel lettore': ('cpp', 'p.Rn <= p.R / 2 &&', '2 * p.Rn < p.R &&'),               # giro 3, H1
+    'v2: tetto R/2 arrotondato in su nel lettore': ('cpp', 'p.Rn <= p.R / 2 &&', 'p.Rn <= (p.R + 1) / 2 &&'),  # giro 3, N1
     'v2: messaggio con la posizione invece del core': ('cpp', 'fc_testo(p, e.core) + " ciclo "', 'std::to_string(e.core) + " ciclo "'),
     'v2: messaggio con il ciclo sbagliato': ('cpp', '" ciclo " + std::to_string(e.ciclo) +', '" ciclo " + std::to_string(e.a) +'),
     'traccia: SEND veloce al ciclo dell\'arrivo': ('cpp', '{e.arrivo + 1, e.dest_i,', '{e.arrivo, e.dest_i,'),

@@ -45,6 +45,11 @@ def costruisci(percorso=SORGENTE, cartella=CARTELLA, opzioni=OPZIONI):
             raise RuntimeError(f'compilazione di motore.cpp fallita:\n{r.stderr}')
         os.replace(tmp, lib)
     so = ctypes.CDLL(lib)
+    return tipi(so, sha, lib)
+
+
+def tipi(so, sha, lib):
+    """tipi delle funzioni fnxm_* (anche per la libreria del banco RTL della fase 3, che include motore.cpp)."""
     so.fnxm_sorgente.restype = ctypes.c_char_p
     if so.fnxm_sorgente().decode() != sha:              # una libreria vecchia non gira mai in silenzio
         raise RuntimeError(f'{lib} non è del sorgente di oggi')
@@ -213,15 +218,22 @@ class Macchina:
 
     vcycle = modello_rif.Macchina.vcycle               # stesso involucro: prefisso "Vcycle k", macchina ferma
 
+    def _errore_modello(self):
+        testo = ctypes.string_at(self.so.fnxm_errore(self.h), self.so.fnxm_errore_lunghezza(self.h))
+        raise ErroreModello(testo.decode('utf-8', 'surrogatepass'))
+
+    def _passo(self):
+        """il Vcycle nella libreria (il banco RTL della fase 3 lo cambia: modello e RTL insieme)."""
+        if self.so.fnxm_vcycle(self.h):
+            self._errore_modello()
+
     def _vcycle(self):
         p = self.p
         mancano = sorted(set(p.ingressi) - self.scritti)
         if mancano:
             raise ErroreModello(f'ingressi non scritti per questo ciclo: {mancano[:5]}')
         self.scritti = set()
-        if self.so.fnxm_vcycle(self.h):
-            testo = ctypes.string_at(self.so.fnxm_errore(self.h), self.so.fnxm_errore_lunghezza(self.h))
-            raise ErroreModello(testo.decode('utf-8', 'surrogatepass'))
+        self._passo()
         self.so.fnxm_stato(self.h, self.buf)
         parole = self.buf[:self.n_stato]
         stato = {'registri': {}, 'uscite': {}, 'memorie': {}, 'vcpl': p.vcpl}

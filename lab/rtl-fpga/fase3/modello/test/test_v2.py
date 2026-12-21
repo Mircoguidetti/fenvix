@@ -244,8 +244,15 @@ def prova_fnxm_fatto_a_mano():
     rotto = '\n'.join(t.split('\n')[:1] + [' '.join(pr)] + t.split('\n')[2:])
     assert not so.fnxm_carica(rotto.encode())
     assert 'parametro Rn' in so.fnxm_errore_caricamento().decode()
+    pr[4], pr[-1] = '31', '16'                                   # R dispari: 16 > 31/2 (revisione P1 giro 3, N1)
+    rotto = '\n'.join(t.split('\n')[:1] + [' '.join(pr)] + t.split('\n')[2:])
+    assert not so.fnxm_carica(rotto.encode())
+    assert 'parametro Rn' in so.fnxm_errore_caricamento().decode()
+    q = un_core([('SET', dict(rd=1, v=3))], L=3)                 # Rn = R/2 esatto è legale e si carica (giro 3, H1)
+    t = esporta.testo(q).replace(f'{q.vcpl} {q.Rn}\n', f'{q.vcpl} {q.R // 2}\n', 1)
+    assert f' {q.R // 2}\n' in t and so.fnxm_carica(t.encode()), so.fnxm_errore_caricamento().decode()
     # messaggio con il nome vero del core e il ciclo (revisione P1 R4; giro 2 G2/B2/B3): il core rotto è (0, 3), al
-    # secondo posto nella lista del file, al ciclo 3, con campo a = 5 (diverso da core, ciclo e posizione)
+    # secondo posto nella lista del file, al ciclo 4, con campo a = 5 (diverso da core, ciclo e posizione)
     core = {(0, 0): {'prog': [('SET', dict(rd=1, v=1))]},
             (0, 3): {'prog': [('NOP', dict(n=3)), ('SET', dict(rd=2, v=7)), ('ADD', dict(rd=4, a=5, b=6))]}}
     q = programma(core, L=3, NX=4)
