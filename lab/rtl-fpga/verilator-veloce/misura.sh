@@ -69,7 +69,7 @@ MT=$USCITA/multithread.txt
 : > "$MT"
 declare -A CICLI_MT=([grande]=200000 [64]=6000)   # corse di circa 0,7 s e 4,6 s a un thread (rilievo 3)
 for c in ${MT_CHIP:-grande 64}; do
-  python3 "$QUI/multithread.py" "$c" --lavoro "$HOME/lavoro/$c" --thread ${THREADS:-2 4} --cicli "${CICLI_MT[$c]}" \
+  python3 "$QUI/multithread.py" "$c" --lavoro "$HOME/lavoro/$c" --thread ${THREADS:-2 4} ${CICLI_MT[$c]:+--cicli "${CICLI_MT[$c]}"} \
     --uscita "$MT" \
     > "$USCITA/multithread-$c.log" 2>&1 || { echo "multithread $c fallita"; tail -30 "$USCITA/multithread-$c.log"; }
 done

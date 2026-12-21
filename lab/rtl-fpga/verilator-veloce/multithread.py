@@ -21,6 +21,8 @@ import istruzioni_verilator as IV  # noqa: E402
 # variante "fissa": lo stesso main, copiato e cambiato in una sola riga per chiamare ctx->threads(N), che in Verilator
 # 5.054 è l'unico modo di chiedere l'assegnazione dei thread ai core (verilated.cpp: m_useNumaAssign = true solo in
 # VerilatedContext::threads; verilated_threads.cpp: "NUMA assignment not requested"). Il file della fase 2 non si tocca.
+# A 2 thread il pool ha 1 worker e Verilator non assegna niente ("too few threads"): lì "fisso" cambia solo il numero
+# di worker del pool (1 invece dei 3 del contesto di serie, che parte con 4 su 4 vCPU). Il fissaggio vale a 4 thread.
 RIGA_CTX = 'VerilatedContext* ctx = new VerilatedContext;'
 
 
