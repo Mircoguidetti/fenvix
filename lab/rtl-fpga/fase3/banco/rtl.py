@@ -119,7 +119,7 @@ def costruisci(NX, NY, L, W, senza_mem=()):
     so.br_ripristina.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
     LL = ctypes.POINTER(ctypes.c_longlong)
     so.br_comando_in_corsa.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_uint, ctypes.c_ulonglong, ctypes.c_int,
-                                       LL, LL, LL]
+                                       ctypes.c_int, LL, LL, LL]
     so.br_errore.restype = ctypes.c_char_p
     so.br_errore.argtypes = [ctypes.c_void_p]
     for n in ('br_cicli_rtl', 'br_letture_n1'):
@@ -212,10 +212,10 @@ class Macchina(veloce.Macchina):
         if self.so.br_ripristina(self.b, buf):
             raise DifferenzaRTL(self.so.br_errore(self.b).decode())
 
-    def comando_in_corsa(self, f, indirizzo, dato, quando):
+    def comando_in_corsa(self, f, indirizzo, dato, quando, solo_lettura=False):
         x, y, e = ctypes.c_longlong(), ctypes.c_longlong(), ctypes.c_longlong()
-        if self.so.br_comando_in_corsa(self.b, f, indirizzo, dato, quando, ctypes.byref(x), ctypes.byref(y),
-                                       ctypes.byref(e)):
+        if self.so.br_comando_in_corsa(self.b, f, indirizzo, dato, quando, int(solo_lettura), ctypes.byref(x),
+                                       ctypes.byref(y), ctypes.byref(e)):
             raise DifferenzaRTL(self.so.br_errore(self.b).decode())
         return x.value, y.value, e.value
 

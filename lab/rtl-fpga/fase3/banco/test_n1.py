@@ -5,7 +5,8 @@
    lunghezza del programma, registri della macchina;
 3. fotografia: letta con la porta, ripristinata in una macchina nuova, la corsa dopo è uguale (stato e traccia
    confrontati col modello a ogni Vcycle, e fotografie finali uguali);
-4. un comando a motore in corsa non fa niente e accende il bit 0 degli errori; l'host lo spegne;
+4. un comando a motore in corsa non fa niente e accende il bit 0 degli errori; l'host lo spegne; i registri della
+   macchina in corsa: letture giuste (stato, ciclo, VCPL), scritture (VCPL, errori) senza effetto e con il bit 0;
 5. gli scontri nella rete accendono i bit 1-3 degli errori (solo RTL: programmi non validi);
 6. un core senza memoria (O8);
 7. `NOP #n` fino a 65.535 e buffer degli XSEND pieno (4.096 voci): campi e misure che i programmi a caso non
@@ -125,9 +126,7 @@ def prova_errori_della_rete():
     §4): il modello li rifiuterebbe, quindi qui corre solo l'RTL, con la porta dell'host. Il bit 4 (coda del
     programma vuota) non si accende con nessun programma: lo accende solo un guasto (test_guasti_rtl.py,
     "coda del programma corta")."""
-    os.environ['FNX_ISA'] = '2'
-    sys.path.insert(0, os.path.join(os.path.dirname(QUI), 'modello', 'test'))
-    import test_modello as T
+    T = _test_modello()
     L = 6
     casi = {
         # 3 x 1: il SEND di 0 verso 2 passa dal nodo 1 al ciclo L + 1, quando 1 manda il suo verso 2 (collegamento x)
@@ -195,11 +194,45 @@ def _test_modello():
     return T
 
 
+def prova_registri_della_macchina_in_corsa():
+    """CL-bozza, regola 1, sui registri della macchina: a motore in corsa una lettura vale (stato, ciclo, VCPL), una
+    scrittura (VCPL, errori) non fa niente e accende il bit 0; una sola lettura di un core in corsa accende il bit 0."""
+    T = _test_modello()
+    g, p, m = nuova(10)
+    V = p.vcpl
+    # stato: 1 in preparazione, 2 in corsa, 0 dopo; ciclo: cresce di uno per ciclo, VCPL - 1 a motore fermo dopo
+    x, y, e = m.comando_in_corsa(0, A_STATO, 0, 1, solo_lettura=True)
+    assert (x, y, e) == (1, 0, 0), ('stato in preparazione', x, y, e)
+    x, y, e = m.comando_in_corsa(0, A_STATO, 0, 8, solo_lettura=True)
+    assert (x, y, e) == (2, 0, 0), ('stato in corsa', x, y, e)
+    # la lettura parte `q` cicli dopo il ciclo dell'avvio: la corsa è partita da q - NPREP cicli (NPREP = 4)
+    letti = [m.comando_in_corsa(0, A_CICLO, 0, q, solo_lettura=True) for q in (6, 9, 20)]
+    assert [c for c, _d, _e in letti] == [2, 5, 16], ('ciclo in corsa', letti)
+    assert all(d == V - 1 and e == 0 for _c, d, e in letti), ('ciclo dopo', letti, V)
+    # VCPL scritto in corsa: niente, bit 0 acceso; letto in corsa: il valore vero
+    x, y, e = m.comando_in_corsa(0, A_VCPL, V + 7, 8)
+    assert (x, y, e) == (V, V, 1), ('VCPL in corsa', x, y, e, V)
+    m.scrivi_host(0, A_ERR, 1)
+    # una lettura di un core in corsa: bit 0 acceso
+    x, y, e = m.comando_in_corsa(0, ind(0, 0, 1730), 0, 8, solo_lettura=True)
+    assert e == 1, ('lettura di un core in corsa', e)
+    m.scrivi_host(0, A_ERR, 1)
+    # errori scritti in corsa: non si spengono. Programma con uno scontro sul collegamento x (bit 1, al ciclo L + 1 della
+    # corsa), poi in corsa l'host prova a spegnere il bit 1: alla fine bit 1 e bit 0 accesi
+    core = {(0, 0): {'prog': [('SEND', dict(rd=1792, a=1, core=2))], 'init': [(1, 0x11)]},
+            (0, 1): {'prog': [('NOP', dict(n=1)), ('SEND', dict(rd=1793, a=1, core=2))], 'init': [(1, 0x22)]},
+            (0, 2): {'prog': []}}
+    p = T.programma(core, L=6, NX=3, NY=1, W=64, vcpl=40)
+    m = rtl.Macchina(p)
+    x, y, e = m.comando_in_corsa(0, A_ERR, 0b11111, 30)
+    assert e == 0b00011, (f'errori dopo lo spegnimento in corsa: {e:#07b}, attesi 0b00011')
+    m.scrivi_host(0, A_ERR, 0b11111)
+    assert m.leggi_host(0, A_ERR) == 0
+
+
 def prova_core_senza_memoria():
     """O8: un core costruito senza memoria non può avere LLD/LST (il banco rifiuta il programma); senza LLD/LST gira."""
-    os.environ['FNX_ISA'] = '2'
-    sys.path.insert(0, os.path.join(os.path.dirname(QUI), 'modello', 'test'))
-    import test_modello as T
+    T = _test_modello()
     core = {(0, 0): {'prog': [('LST', dict(a=0, base=3, b=1, c=1)), ('NOP', dict(n=6)), ('LLD', dict(rd=2, a=0, base=3))],
                      'init': [(1, 0x55)]},
             (0, 1): {'prog': [('ADD', dict(rd=1, a=2, b=3))], 'init': [(2, 1), (3, 2)]}}
