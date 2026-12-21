@@ -2,7 +2,8 @@
 // del motore (fase2/modello/motore.cpp, extern "C", la stessa che usa veloce.py), caricata come libreria.
 // La mappa porte -> posti del motore viene da prepara_pico.py (mappa_pico.h).
 // Con -DGUSCIO_ROTTO le uscite sono quelle del ciclo prima (un ciclo in ritardo): serve a provare che il confronto
-// fra chip in Verilator e chip dietro il guscio prende un errore di tempi.
+// fra chip in Verilator e chip dietro il guscio prende un errore di tempi. Con -DGUSCIO_SOTTILE un solo bit sbagliato
+// in alcuni cicli, con il firmware che finisce uguale: lo prende solo l'impronta.
 #include "svdpi.h"
 #include <cstdint>
 #include <cstdio>
@@ -80,8 +81,15 @@ extern "C" int gu_ciclo(svBit resetn, svBit mem_ready, int mem_rdata, svBit pcpi
     if (fnxm_vcycle(M)) { fprintf(stderr, "guscio: Vcycle %llu: %s\n", (unsigned long long)vcycle, fnxm_errore(M)); return 1; }
     vcycle++;
     Uscite u = leggi_uscite();
-#ifdef GUSCIO_ROTTO
+#if defined(GUSCIO_ROTTO)
     metti(prima, trap, valid, instr, addr, wdata, wstrb);
+#elif defined(GUSCIO_SOTTILE)
+    // errore piccolo (proposto dalla revisione gstack del giro 1): nel ciclo in cui il banco risponde la porta mostra
+    // mem_valid = 0 invece di 1; il motore riceve gli ingressi veri e il firmware finisce uguale: solo l'impronta
+    // lo vede
+    Uscite v = u;
+    if (prima.valid && !mem_ready && !prima.trap && resetn) v.valid = 0;
+    metti(v, trap, valid, instr, addr, wdata, wstrb);
 #else
     metti(u, trap, valid, instr, addr, wdata, wstrb);
 #endif

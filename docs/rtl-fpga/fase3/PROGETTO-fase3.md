@@ -51,7 +51,7 @@ Due confronti, tutti e due a ogni corsa:
 La traccia non va su file: il banco la confronta nello stesso processo, ciclo per ciclo, mentre la produce (su
 PicoRV32 sarebbero circa 34 GB per corsa, RIPORTATO da `gstack/revisore-esterno-piano-giro1.md` R4). La traccia del
 core esce dai segnali veri di scrittura del banco dei registri, della memoria e dei buffer, non da segnali fatti
-apposta. Nel modello C++ il modo veloce applica le scritture alla fine del ciclo di emissione (`motore.cpp` r. 7-9):
+apposta. Nel modello C++ il modo veloce applica le scritture alla fine del ciclo di emissione (`lab/rtl-fpga/fase2/modello/motore.cpp` r. 7-9; nella copia della fase 3 r. 12-14):
 lì la traccia porta il ciclo vero, calcolato dal programma (t + L per pipeline, memoria e caselle, t + L + h + 1 per un
 `SEND`, con h dal toro); il modo controllato la porta già dal suo ciclo.
 

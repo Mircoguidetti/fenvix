@@ -20,13 +20,17 @@ import sys
 
 T_VER = 1e6 / 9270
 T_NOI = 1e6 / 27800
+IMPRONTA = '68aff4b0567ced7e'       # chip in Verilator, uguale in pico_pkg.sv e tb_base.sv
 
 
 def main():
     righe = list(csv.DictReader(open(sys.argv[1])))
-    male = [r for r in righe if r['esito'] != 'OK' or r['cicli'] != '621533']
-    if male:
+    # ogni corsa: esito OK, i cicli della fase 1 e l'impronta del chip in Verilator; e tutte la stessa impronta
+    # (il secondo controllo non dipende dal valore scritto qui)
+    male = [r for r in righe if r['esito'] != 'OK' or r['cicli'] != '621533' or r['impronta'] != IMPRONTA]
+    if male or len({r['impronta'] for r in righe}) != 1:
         raise SystemExit(f'corse non valide: {male}')
+    print(f'{len(righe)} corse valide, tutte con impronta {IMPRONTA}')
     t = {}
     for v in sorted({r['variante'] for r in righe}):
         xs = [float(r['secondi']) / 621533 * 1e6 for r in righe if r['variante'] == v]

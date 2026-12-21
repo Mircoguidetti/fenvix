@@ -47,14 +47,16 @@ module tb;
     bit [31:0] ad, wd;
     bit [3:0] ws;
     v = mem_valid; t = trap; ad = mem_addr; wd = mem_wdata; ws = mem_wstrb;
-    if (k >= 1000000) begin $display("G0 base: ERRORE: nessun trap in 1000000 cicli"); $finish; end
+    if (k >= 1000000) $fatal(1, "G0 base: ERRORE: nessun trap in 1000000 cicli");
     if (k >= RESET) begin
       mescola({30'b0, t, v});
       if (t) begin
         $display("G0 base: cicli %0d, accessi %0d, scritture %0d, testo %p, fine %0d, impronta %016h",
                  k + 1, accessi, scritture, testo, fine, impronta);
-        if (testo != "ok\n" || fine != 32'd3331305460 || k + 1 != 621533) $display("G0 base: ERRORE");
-        else $display("G0 base: OK");
+        // valori attesi: fase 1; impronta del chip in Verilator (come pico_pkg.sv). Con un errore esce con 1
+        if (testo != "ok\n" || fine != 32'd3331305460 || k + 1 != 621533 || impronta != 64'h68aff4b0567ced7e)
+          $fatal(1, "G0 base: ERRORE");
+        $display("G0 base: OK");
         $finish;
       end
       if (pronto) pronto = 0;

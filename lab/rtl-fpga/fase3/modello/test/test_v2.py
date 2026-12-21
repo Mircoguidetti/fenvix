@@ -232,6 +232,15 @@ def prova_fnxm_fatto_a_mano():
     rotto = testo.replace(f'{p.vcpl} 256\n', f'{p.vcpl} 3\n', 1)            # Rn non potenza di 2
     assert rotto != testo and not so.fnxm_carica(rotto.encode())
     assert 'parametro Rn' in so.fnxm_errore_caricamento().decode()
+    rotto = testo.replace(f'{p.vcpl} 256\n', f'{p.vcpl} {p.R}\n', 1)        # Rn = R: oltre il tetto R/2 (revisione P1, R3)
+    assert rotto != testo and not so.fnxm_carica(rotto.encode())
+    assert 'parametro Rn' in so.fnxm_errore_caricamento().decode()
+    campi = righe[e + 2].split(' ')                                           # SET (ciclo 1, core 0) nella rete
+    campi[3] = str(N)
+    rotto = '\n'.join(righe[:e + 2] + [' '.join(campi)] + righe[e + 3:])
+    assert not so.fnxm_carica(rotto.encode())
+    msg = so.fnxm_errore_caricamento().decode()
+    assert f'core {campi[1]} ciclo {campi[0]}:' in msg and (campi[0], campi[1]) == ('1', '0'), msg   # revisione P1, R4
 
 
 # ---------------------------------------------------------------------------------------------------------------

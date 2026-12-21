@@ -128,6 +128,7 @@ GUASTI = {
     'v2: regola delle parti non ricontrollata nel lettore': ('cpp', 'if (p.Rn && e.op != NOP && e.op != NUM_OP) {', 'if (false) {'),
     'v2: SEND non controllato nel lettore': ('cpp', 'e.op == SEND ? e.rd >= p.R - p.Rn :', 'e.op == SEND ? true :'),
     'v2: Rn non controllato nel lettore': ('cpp', '(p.Rn & (p.Rn - 1)) == 0), "parametro Rn"', 'true), "parametro Rn"'),
+    'v2: tetto Rn <= R/2 tolto nel lettore': ('cpp', 'p.Rn <= p.R / 2 &&', 'p.Rn <= p.R &&'),       # revisione P1, R3
     'traccia: SEND veloce al ciclo dell\'arrivo': ('cpp', '{e.arrivo + 1, e.dest_i,', '{e.arrivo, e.dest_i,'),
     'traccia: h senza y': ('cpp', '+ ((e.dest / p.NX - y) % p.NY + p.NY) % p.NY;', ';'),
     'traccia: pipeline veloce a t + L - 1': ('cpp', "traccia.push_back({ciclo + L, core, 'p', e.rd, val, carry});", "traccia.push_back({ciclo + L - 1, core, 'p', e.rd, val, carry});"),

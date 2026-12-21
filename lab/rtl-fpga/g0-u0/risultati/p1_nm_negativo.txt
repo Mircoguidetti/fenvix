@@ -1,0 +1,17 @@
+                 w _ITM_deregisterTMCloneTable
+                 w _ITM_registerTMCloneTable
+                 U _Unwind_Resume@GCC_3.0
+                 w sc_time_stamp()
+                 U VerilatedContext::VerilatedContext()
+                 U VerilatedContext::~VerilatedContext()
+                 U Verilated::s_lastContextp
+                 U Verilated::t_s
+                 w TLS init function for Verilated::t_s
+                 U __cxa_atexit@GLIBC_2.2.5
+                 w __cxa_finalize@GLIBC_2.2.5
+                 U __cxa_guard_abort@CXXABI_1.3
+                 U __cxa_guard_acquire@CXXABI_1.3
+                 U __cxa_guard_release@CXXABI_1.3
+                 w __gmon_start__
+                 U __gxx_personality_v0@CXXABI_1.3
+                 U __tls_get_addr@GLIBC_2.3
