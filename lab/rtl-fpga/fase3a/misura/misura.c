@@ -327,6 +327,8 @@ static void misura_m6(void) {
 static void misura_m7(void) {
   static const size_t GR[] = {64, 4096, 65536, 1u << 20};
   void *buf = NULL;
+  uint32_t st = 0;                                 /* il DMA scrive nell'HBM: come M6, prima si guarda che sia pronta */
+  if (pf_ocl_leggi(0x300, &st) || ((st >> 1) & 3) != 3) { printf("FNX|AVVISO|M7: HBM non pronta (OCL 0x300 = 0x%x): DMA saltato\n", st); return; }
   if (posix_memalign(&buf, 4096, 1u << 20)) { ERRORE("M7: memoria"); return; }
   for (int verso = 0; verso < 2; verso++) {
     char riga[512]; int pos = snprintf(riga, sizeof riga, "FNX|M7|%s", verso ? "c2h" : "h2c");
@@ -397,8 +399,8 @@ int main(int argc, char **argv) {
   if (PA == 0 || (PA % BUFFER_BYTE)) { ERRORE("indirizzo fisico del buffer non valido: 0x%" PRIx64, PA); pf_chiudi(); return 1; }
   uint32_t volo = r(ATG_IN_VOLO);
   if (volo != 31) printf("FNX|AVVISO|0x14 alla partenza = %u invece di 31: il generatore potrebbe non essere quello del commit c0671419\n", volo);
-  /* ordine del piano (PIANO-3a.md sez. 2): M8, M5, M6, M1, M2, M3, M4 (bande per ultime), M7 in una seconda chiamata
-   * dopo l'installazione del driver; con --solo, l'ordine dato */
+  /* senza --solo: tutte, M7 per ultima. Sulla F2 sulla_macchina.sh fa tre chiamate (PIANO-3a.md sez. 2): M8,M6;
+   * M5,M1,M2,M3,M4 (bande per ultime); M7 dopo l'installazione del driver. Con --solo, l'ordine dato */
   char lista[128];
   snprintf(lista, sizeof lista, "%s", SOLO ? SOLO : "M8,M5,M6,M1,M2,M3,M4,M7");
   int pcim = 0;                                    /* la lista ha misure del generatore PCIM (M1-M5)? */

@@ -48,6 +48,16 @@ awk '/INIZIO_MISURA/{n++} n==2' $T/mano.txt > $T/buona.txt; awk '/INIZIO_MISURA/
 cat $T/buona.txt $T/cattiva.txt > $T/rov.txt
 grep -qF "PCIM diretto: t_x(8) fra 7.87 e 17.78" <<<"$(python3 $QUI/otto.py $T/rov.txt $TAR)" || { echo "ERRATO (python): usa la chiamata con errori"; ok=0; }
 grep -qF "PCIM diretto: t_x(8) fra 7.87 e 17.78" <<<"$(awk -f $QUI/otto.awk $TAR $T/rov.txt)" || { echo "ERRATO (awk): usa la chiamata con errori"; ok=0; }
+# (2c) due chiamate buone con M4 diversi: vale l'ultima nei due modi (giro 5: awk prendeva il minimo di tutte)
+sed 's/GB\/s=8.96/GB\/s=1.00/' $T/buona.txt > $T/prima.txt
+cat $T/prima.txt $T/buona.txt > $T/due.txt
+grep -qF "PCIM diretto: t_x(8) fra 7.87 e 17.78" <<<"$(python3 $QUI/otto.py $T/due.txt $TAR)" || { echo "ERRATO (python): M4 non dell'ultima chiamata"; ok=0; }
+grep -qF "PCIM diretto: t_x(8) fra 7.87 e 17.78" <<<"$(awk -f $QUI/otto.awk $TAR $T/due.txt)" || { echo "ERRATO (awk): M4 non dell'ultima chiamata"; ok=0; }
+# (2d) M2 sotto M1 + b(1): L_w a 0 nei due modi, con avviso
+sed 's/^FNX|M2|beat=1|.*/FNX|M2|beat=1|n=10|min=250|p50=250|p99=250|max=250|cicli/' $T/buona.txt > $T/neg.txt
+PN=$(python3 $QUI/otto.py $T/neg.txt $TAR); AN=$(awk -f $QUI/otto.awk $TAR $T/neg.txt)
+grep -q "L_w messo a 0" <<<"$PN" || { echo "MANCA: avviso L_w sotto zero"; ok=0; }
+[ "$(grep '^PCIM' <<<"$PN" | sed 's/ (STIMATO.*//')" = "$(grep '^PCIM' <<<"$AN")" ] || { echo "DIVERSI python e awk con L_w sotto zero"; ok=0; }
 # (3) senza M3 si ferma con 2
 grep -v '^FNX|M3' $T/mano.txt > $T/senza.txt
 python3 $QUI/otto.py $T/senza.txt $TAR > $T/o.txt; [ $? = 2 ] && grep -q 'MANCA: M3' $T/o.txt || { echo "ERRATO: senza M3 non si ferma (python)"; ok=0; }

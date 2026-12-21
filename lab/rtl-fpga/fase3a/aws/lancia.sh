@@ -60,9 +60,10 @@ echo "zone con la $TIPO: $ZONE"
 # l'allarme che termina la macchina da fuori chiede il ruolo di servizio di CloudWatch Events (guida CloudWatch,
 # "Stop, terminate, reboot, or recover an EC2 instance"): se manca si crea ora, prima di spendere
 if aws iam get-role --role-name AWSServiceRoleForCloudWatchEvents >/dev/null 2>&1; then echo "ruolo per l'allarme: c'è"
-else aws iam create-service-linked-role --aws-service-name events.amazonaws.com >/dev/null \
-  && echo "ruolo per l'allarme: creato (AWSServiceRoleForCloudWatchEvents, gratis)" \
-  || { echo "ERRORE: ruolo per l'allarme non creato: senza il freno esterno non accendo"; exit 1; }; fi
+elif OUT=$(aws iam create-service-linked-role --aws-service-name events.amazonaws.com 2>&1); then
+  echo "ruolo per l'allarme: creato (AWSServiceRoleForCloudWatchEvents, gratis)"
+elif grep -q 'has been taken' <<<"$OUT"; then echo "ruolo per l'allarme: c'è (già creato)"
+else echo "ERRORE: ruolo per l'allarme non creato ($OUT): senza il freno esterno non accendo"; exit 1; fi
 echo "== 3. budget (facoltativo)"
 if [ -n "${FNX_EMAIL:-}" ]; then
   ACC=$(aws sts get-caller-identity --query Account --output text)
@@ -116,14 +117,18 @@ echo "== 5. attendo FNX|INIZIO sulla console (max $AVVIO_MIN min)"
 for i in $(seq 1 $((AVVIO_MIN*2))); do
   sleep 30
   C=$(aws ec2 get-console-output --instance-id $ID --latest --output text --query Output 2>/dev/null || true)
-  if grep -q 'FNX|INIZIO' <<<"$C"; then
+  if grep -qF 'FNX|INIZIO|' <<<"$C"; then
     echo "PROVA PARTITA dopo $((i/2)) min. Lancia raccogli.sh fra circa 25 min (stesso FNX_SHA). Senza raccogli.sh la"
     echo "macchina si spegne (e si cancella) da sola $DOPO_FINE_MIN min dopo la fine, e comunque al tetto ($(date -u -d "+$TETTO_MIN min" +%H:%M) UTC circa)."; exit 0; fi
   echo "  ... $((i*30/60)) min"
 done
 echo "ERRORE: la prova non è partita in $AVVIO_MIN min: termino la macchina"
-aws ec2 terminate-instances --instance-ids $ID --query 'TerminatingInstances[0].CurrentState.Name' --output text \
-  || echo "ERRORE: terminazione NON riuscita: lancia raccogli.sh (la termina) o console EC2 > $ID > Terminate"
 aws ec2 get-console-output --instance-id $ID --latest --output text --query Output > $W/console.txt 2>&1 || true
-aws cloudwatch delete-alarms --alarm-names fnx-fase3a-$ID || echo "ATTENZIONE: allarme fnx-fase3a-$ID non cancellato: lo cancella raccogli.sh"
+# qui lo user-data non è partito: sulla macchina non ci sono freni, l'allarme si toglie solo a terminazione confermata
+if aws ec2 terminate-instances --instance-ids $ID --query 'TerminatingInstances[0].CurrentState.Name' --output text \
+   && aws ec2 wait instance-terminated --instance-ids $ID \
+   && [ "$(aws ec2 describe-instances --instance-ids $ID --query 'Reservations[0].Instances[0].State.Name' --output text)" = terminated ]; then
+  echo "terminata"
+  aws cloudwatch delete-alarms --alarm-names fnx-fase3a-$ID || echo "ATTENZIONE: allarme fnx-fase3a-$ID non cancellato: lo cancella raccogli.sh"
+else echo "ERRORE: terminazione NON riuscita: l'allarme fnx-fase3a-$ID resta e la termina dopo circa $TETTO_MIN min; lancia raccogli.sh (la termina) o console EC2 > $ID > Terminate"; fi
 echo "console salvata in $W/console.txt"; exit 1

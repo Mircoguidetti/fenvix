@@ -1,0 +1,230 @@
+{
+ "C_266": {
+  "B1_provato_F1": {
+   "base": "intero",
+   "guadagno": 1.892122186495177,
+   "migliore": "M1 k=8"
+  },
+  "B1_provato_F2": {
+   "base": "intero_F2",
+   "guadagno": 1.9386819484240687,
+   "migliore": "M2 k=14"
+  },
+  "B1_tutto_F1": {
+   "base": "intero",
+   "guadagno": 1.9675060711646075,
+   "migliore": "M1 k=7"
+  },
+  "B1_tutto_F2": {
+   "base": "intero_F2",
+   "guadagno": 2.0465819721718086,
+   "migliore": "M1 k=8"
+  },
+  "F_provato_F1": {
+   "base": "intero",
+   "guadagno": 1.1027148579325852,
+   "migliore": "M1 k=11"
+  },
+  "F_provato_F2": {
+   "base": "intero_F2",
+   "guadagno": 1.118948195311531,
+   "migliore": "M1 k=11"
+  },
+  "F_tutto_F1": {
+   "base": "intero",
+   "guadagno": 1.1494286551421036,
+   "migliore": "M1 k=12"
+  },
+  "F_tutto_F2": {
+   "base": "intero_F2",
+   "guadagno": 1.1461669772351155,
+   "migliore": "M1 k=10"
+  },
+  "Sp": {
+   "base": "intero",
+   "guadagno": 1.0953765967843263,
+   "migliore": "M1 k=11"
+  },
+  "Sp_F2": {
+   "base": "intero_F2",
+   "guadagno": 1.104833442194644,
+   "migliore": "M1 k=14"
+  },
+  "Sp_vecchia": {
+   "base": "intero",
+   "guadagno": 1.0953765967843263,
+   "migliore": "M1 k=11"
+  },
+  "intero": {
+   "base": "intero",
+   "guadagno": 1.0,
+   "migliore": "M2 k=24"
+  },
+  "intero_F2": {
+   "base": "intero_F2",
+   "guadagno": 1.0,
+   "migliore": "M1 k=14"
+  }
+ },
+ "C_libero": {
+  "B1_provato_F1": {
+   "base": "intero",
+   "guadagno": 1.892122186495177,
+   "migliore": "M1 k=8"
+  },
+  "B1_provato_F2": {
+   "base": "intero_F2",
+   "guadagno": 1.9559286898839139,
+   "migliore": "M1 k=9"
+  },
+  "B1_tutto_F1": {
+   "base": "intero",
+   "guadagno": 1.9815216247500789,
+   "migliore": "M2 k=17"
+  },
+  "B1_tutto_F2": {
+   "base": "intero_F2",
+   "guadagno": 2.054031696273076,
+   "migliore": "M1 k=8"
+  },
+  "F_provato_F1": {
+   "base": "intero",
+   "guadagno": 1.119071956640597,
+   "migliore": "M2 k=23"
+  },
+  "F_provato_F2": {
+   "base": "intero_F2",
+   "guadagno": 1.1230212573496157,
+   "migliore": "M1 k=11"
+  },
+  "F_tutto_F1": {
+   "base": "intero",
+   "guadagno": 1.1494286551421038,
+   "migliore": "M1 k=12"
+  },
+  "F_tutto_F2": {
+   "base": "intero_F2",
+   "guadagno": 1.16803664273335,
+   "migliore": "M1 k=10"
+  },
+  "Sp": {
+   "base": "intero",
+   "guadagno": 1.0989436825211556,
+   "migliore": "M2 k=23"
+  },
+  "Sp_F2": {
+   "base": "intero_F2",
+   "guadagno": 1.106350546409643,
+   "migliore": "M2 k=23"
+  },
+  "Sp_vecchia": {
+   "base": "intero",
+   "guadagno": 1.0989436825211556,
+   "migliore": "M2 k=23"
+  },
+  "intero": {
+   "base": "intero",
+   "guadagno": 1.0,
+   "migliore": "M2 k=24"
+  },
+  "intero_F2": {
+   "base": "intero_F2",
+   "guadagno": 1.0,
+   "migliore": "M1 k=13"
+  }
+ },
+ "diverge_su_C8": {},
+ "soglia_1_15": {
+  "B1_provato_F1": {
+   "istruzioni": 23977,
+   "istruzioni_obiettivo": 39449.92492660422,
+   "migliore": "M1 k=8",
+   "vcpl": 3110,
+   "vcpl_max": 5116.95652173913
+  },
+  "B1_provato_F2": {
+   "istruzioni": 46907,
+   "istruzioni_obiettivo": 79076.30796063287,
+   "migliore": "M2 k=14",
+   "vcpl": 3490,
+   "vcpl_max": 5883.478260869565
+  },
+  "B1_tutto_F1": {
+   "istruzioni": 23403,
+   "istruzioni_obiettivo": 40039.60398562201,
+   "migliore": "M1 k=7",
+   "vcpl": 3444,
+   "vcpl_max": 5892.252964426877
+  },
+  "B1_tutto_F2": {
+   "istruzioni": 22487,
+   "istruzioni_obiettivo": 40018.68592019779,
+   "migliore": "M1 k=8",
+   "vcpl": 2871,
+   "vcpl_max": 5109.336384439359
+  },
+  "F_provato_F1": {
+   "istruzioni": 40928,
+   "istruzioni_obiettivo": 39245.14235257813,
+   "migliore": "M1 k=11",
+   "vcpl": 3881,
+   "vcpl_max": 3721.4229249011855
+  },
+  "F_provato_F2": {
+   "istruzioni": 40725,
+   "istruzioni_obiettivo": 39625.36109048878,
+   "migliore": "M1 k=11",
+   "vcpl": 3819,
+   "vcpl_max": 3715.8810068649886
+  },
+  "F_tutto_F1": {
+   "istruzioni": 39527,
+   "istruzioni_obiettivo": 39507.36213200168,
+   "migliore": "M1 k=12",
+   "vcpl": 3413,
+   "vcpl_max": 3411.304347826087
+  },
+  "F_tutto_F2": {
+   "istruzioni": 39359,
+   "istruzioni_obiettivo": 39227.81396260601,
+   "migliore": "M1 k=10",
+   "vcpl": 4039,
+   "vcpl_max": 4025.537757437071
+  },
+  "Sp": {
+   "istruzioni": 41323,
+   "istruzioni_obiettivo": 39360.21487732063,
+   "migliore": "M1 k=11",
+   "vcpl": 3907,
+   "vcpl_max": 3721.4229249011855
+  },
+  "Sp_F2": {
+   "istruzioni": 41367,
+   "istruzioni_obiettivo": 39742.30000283986,
+   "migliore": "M1 k=14",
+   "vcpl": 3062,
+   "vcpl_max": 2941.7391304347825
+  },
+  "Sp_vecchia": {
+   "istruzioni": 41323,
+   "istruzioni_obiettivo": 39360.21487732063,
+   "migliore": "M1 k=11",
+   "vcpl": 3907,
+   "vcpl_max": 3721.4229249011855
+  },
+  "intero": {
+   "istruzioni": 90883,
+   "istruzioni_obiettivo": 79028.6956521739,
+   "migliore": "M2 k=24",
+   "vcpl": 3923,
+   "vcpl_max": 3411.304347826087
+  },
+  "intero_F2": {
+   "istruzioni": 45401,
+   "istruzioni_obiettivo": 39479.13043478261,
+   "migliore": "M1 k=14",
+   "vcpl": 3383,
+   "vcpl_max": 2941.7391304347825
+  }
+ }
+}

@@ -108,6 +108,9 @@ def main():
     a1, b1 = tar[1]
     l_r = m1 * CICLO_NS                              # prudente: con i 5 cicli del generatore
     l_w = (m2 - m1 - b1) * CICLO_NS
+    if l_w < 0:
+        print(f'AVVISO: M2 - M1 - b(1) = {l_w:.0f} ns, sotto zero (M2 non supera M1 + b(1)): L_w messo a 0')
+        l_w = 0.0
     b_r = serve(banda(m, 'M3', 32, 'cresce'), 'M3 in_volo=32 indirizzo=cresce')
     b_w = serve(min(x for x in (banda(m, 'M4', 1, 'cresce'), banda(m, 'M4', 1, 'fisso'), 1e9) if x is not None), 'M4')
     if b_w >= 1e9:

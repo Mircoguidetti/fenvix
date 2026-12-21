@@ -38,7 +38,7 @@ dice "file|${#COPPIE[@]} file al commit, impronte giuste"
 A=${FNX_AWS_FPGA:-$D/aws-fpga}
 if [ -z "${FNX_AWS_FPGA:-}" ]; then
   ( git init -q $A && cd $A && git remote add origin https://github.com/aws/aws-fpga.git &&
-    git sparse-checkout set sdk shared developer_resources/runtime_ami_builder &&
+    git sparse-checkout set --cone sdk shared developer_resources/runtime_ami_builder &&
     timeout 10m git fetch -q --depth 1 origin $AWS_COMMIT && git checkout -q FETCH_HEAD ) > $D/git.log 2>&1 \
     || { dice "ERRORE|aws-fpga non scaricato: $(tail -1 $D/git.log | cut -c1-150)"; fine rete; }
 fi
@@ -89,10 +89,13 @@ misura() { # $@ = argomenti di misura; righe FNX sulla console, tutta l'uscita i
   [ $rc = 0 ] || dice "misura_uscita|codice=$rc|$*"
   return $rc; }
 # 5. misure PCIM sull'immagine con l'XDMA Shell; se c'è un errore si ricarica l'immagine e si riprova una volta
-PCIM=no
+# M8 e M6 non usano il generatore PCIM: vanno in una chiamata a parte, così un errore PCIM non le butta dal conto
+# (otto.py e otto.awk usano solo le chiamate con errori=0) e restano anche per il piano C1
+PCIM=no; ALTRE=no
 for tentativo in 1 2; do
   carica $AGFI 0xf001 || continue
-  misura --solo M8,M5,M6,M1,M2,M3,M4 && { PCIM=si; break; }
+  [ $ALTRE = no ] && { misura --solo M8,M6; ALTRE=si; }
+  misura --solo M5,M1,M2,M3,M4 && { PCIM=si; break; }
   dice "riprova|tentativo $tentativo fallito|$(minuti)min"
 done
 # 5b. M9 con due nodi NUMA: M1 e M2 col buffer sull'altro nodo (righe M1_ALTRO, M2_ALTRO); con un nodo resta STIMATO
@@ -100,9 +103,10 @@ NODI=$(ls -d ${FNX_NODI:-/sys/devices/system/node}/node[0-9]* 2>/dev/null | wc -
 if [ $PCIM = si ] && [ "$NODI" -ge 2 ]; then
   NF=$(lspci -vvs $DBDF 2>/dev/null | sed -n 's/.*NUMA node: *//p' | head -1); case "$NF" in ''|*[!0-9]*) NF=0;; esac
   ALTRO=$(( NF == 0 ? 1 : 0 ))
-  if command -v numactl >/dev/null; then dice "M9|altro_nodo|fpga sul nodo $NF, buffer sul nodo $ALTRO"
+  # immagine ricaricata prima: il generatore riparte dallo stato iniziale (0x14 = 31), come per le altre chiamate
+  if command -v numactl >/dev/null && carica $AGFI 0xf001; then dice "M9|altro_nodo|fpga sul nodo $NF, buffer sul nodo $ALTRO"
     FNX_NOME=_ALTRO MISURA="numactl --cpunodebind=$NF --membind=$ALTRO $MISURA" misura --solo M1,M2 --campioni 2000
-  else dice "salto|altro nodo|numactl assente"; fi
+  else dice "salto|altro nodo|numactl assente o immagine non ricaricata"; fi
 else dice "M9|nodi=$NODI|altro socket STIMATO"; fi
 # 6. XDMA (driver di Xilinx con lo script di AWS, così com'è) e M7, sulla stessa immagine
 if [ $(minuti) -le $((TETTO_MIN-40)) ] && carica $AGFI 0xf001; then
