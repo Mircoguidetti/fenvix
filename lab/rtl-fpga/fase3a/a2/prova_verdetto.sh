@@ -61,4 +61,79 @@ $V $T/s1.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: oggi (b) con s1 non si fe
 $V $T/doppia.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: riga doppia non si ferma"; ok=0; }
 sed '1s/ 14000$/ 1000/' $T/meglio.txt > $T/inv.txt
 $V $T/inv.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: t_x leggero sopra il pesante non si ferma"; ok=0; }
+# --- casi del giro 6 (docs/rtl-fpga/fase3a/a2/gstack/06*.md): margini scelti a mano, obiettivo 25.000 Hz
+#     (ciclo 40 µs), così margine = 250 x (40 - t_x in µs) / VCPL. scrivim: file, VCPL, poi 11 coppie "PESANTE LEGGERO"
+#     nell'ordine di scrivi (oggi a0 a1 a2, oggi s2 s3, A2 a0 a1 a2, A2 s1 s2 s3); scrive i t_x che danno quei margini
+echo "obiettivo_hz 25000" > $T/d.txt
+scrivim() {
+  local f=$1 v=$2; shift 2; TERNE=()
+  for c in "$@"; do TERNE+=("$(awk -v v=$v -v c="$c" 'BEGIN { split(c, m, " ");
+      printf "%s %.10g %.10g", v, (40 - m[2] * v / 250) * 1000, (40 - m[1] * v / 250) * 1000 }')"); done
+  scrivi $f
+}
+attesod() { # come atteso, con l'obiettivo di prova
+  local o; o=$($V $1 $T/d.txt); grep -qF -- "$2" <<<"$o" || { echo "ERRATO ($1): manca '$2'"; echo "$o" | sed 's/^/    /'; ok=0; }
+}
+attesor() { # come attesod, con un'espressione regolare (le cifre in fondo dei float)
+  local o; o=$($V $1 $T/d.txt); grep -qE -- "$2" <<<"$o" || { echo "ERRATO ($1): manca /$2/"; echo "$o" | sed 's/^/    /'; ok=0; }
+}
+U="1.25 1.5"
+# 8) valore stampato (VCPL 500: 250 x (40 - 37,5) / 500 = 1,25 e 250 x (40 - 37) / 500 = 1,5); tutto uguale: oggi
+#    sceglie (a) a parità piena; A2 (a) tocca oggi -> "uguale", A2 (b) peggio -> piano B; "per caso" 0,0 % e avviso
+scrivim $T/val.txt 500 "$U" "$U" "$U" "$U" "$U" "$U" "$U" "$U" "1 1.5" "1 1.5" "1 1.5"
+attesod $T/val.txt "k 96: divisione di oggi (a), campo pesante (1.25, 1.25), leggero (1.5, 1.5)"
+attesod $T/val.txt "A2 (a): pesante (1.25, 1.25) -> uguale; leggero (1.5, 1.5) -> uguale"
+attesod $T/val.txt "A2 (b): pesante (1.0, 1.0) -> peggio"
+attesod $T/val.txt "VERDETTO: piano B"; attesod $T/val.txt "per caso se A2 non cambiasse niente: 0.0 %"
+attesod $T/val.txt "AVVISO: oggi (a) a k 96 ha 3 VCPL uguali"
+# 9) leggero che tocca: A2 (a) pesante 1,3 (meglio), leggero 1,5 = oggi (uguale, non peggio) -> passa con (a)
+scrivim $T/tocca.txt 250 "$U" "$U" "$U" "$U" "$U" "1.3 1.5" "1.3 1.5" "1.3 1.5" "1 1.5" "1 1.5" "1 1.5"
+attesor $T/tocca.txt "A2 \(a\): pesante \(1\.(3|29+[0-9]*), 1\.(3|29+[0-9]*)\) -> meglio; leggero \(1\.5, 1\.5\) -> uguale"
+attesod $T/tocca.txt "passa, con la divisione (a)"; attesod $T/tocca.txt "VERDETTO: A2 tiene"
+# 10) passa solo A2 (b); il suo leggero (1,45-1,55) si sovrappone a quello di oggi (1,5-1,6) -> "uguale"
+scrivim $T/solob.txt 250 "1.25 1.5" "1.25 1.6" "1.25 1.6" "1.25 1.6" "1.25 1.6" "1 1.5" "1 1.5" "1 1.5" \
+  "1.3 1.45" "1.3 1.5" "1.3 1.55"
+attesor $T/solob.txt "A2 \(b\): pesante \([0-9.]+, [0-9.]+\) -> meglio; leggero \(1\.45[0-9]*, 1\.5(5|49+[0-9]*)\) -> uguale"
+attesod $T/solob.txt "passa, con la divisione (b)"; attesod $T/solob.txt "VERDETTO: A2 tiene"
+# 11) passano tutte e due: (b) ha il minimo pesante più alto (1,35 contro 1,3) -> si nomina (b)
+scrivim $T/dueb.txt 250 "$U" "$U" "$U" "$U" "$U" "1.3 1.6" "1.3 1.6" "1.3 1.6" "1.35 1.6" "1.35 1.6" "1.4 1.6"
+attesod $T/dueb.txt "passa, con la divisione (b)"; attesod $T/dueb.txt "VERDETTO: A2 tiene"
+# 12) oggi: minimo pesante pari (1,0), (b) ha il massimo più alto (1,08 contro 1,05) -> (b)
+scrivim $T/pari.txt 250 "1 1.5" "1.05 1.5" "1.05 1.5" "1.08 1.5" "1.08 1.5" "$U" "$U" "$U" "$U" "$U" "$U"
+attesod $T/pari.txt "k 96: divisione di oggi (b)"
+# 13) oggi: (a) ha il minimo pesante più alto (1,02 contro 1,0) ma il massimo più basso e il leggero peggiore -> (a)
+scrivim $T/minimo.txt 250 "1.03 1.5" "1.02 1.5" "1.025 1.5" "1 1.6" "1.1 1.6" "$U" "$U" "$U" "$U" "$U" "$U"
+attesod $T/minimo.txt "k 96: divisione di oggi (a)"
+# 14) a0 conta in oggi (b): con a0 il minimo di (b) è 1,0 come (a) e vince (a) per il massimo (1,05 contro 1,02);
+#     senza a0 vincerebbe (b) (minimo 1,02)
+scrivim $T/a0b.txt 250 "1 1.5" "1.05 1.5" "1.05 1.5" "1.02 1.5" "1.02 1.5" "$U" "$U" "$U" "$U" "$U" "$U"
+attesod $T/a0b.txt "k 96: divisione di oggi (a)"
+# 15) k 96 che non passa basta per il piano B (il caso 6 rovesciato)
+sed 's/^A2 96 \([ab]\) \(..\) [0-9.]*/A2 96 \1 \2 9000/' $T/meglio.txt > $T/k96.txt
+atteso $T/k96.txt "A2 a k 80: passa"; atteso $T/k96.txt "A2 a k 96: non passa"; atteso $T/k96.txt "VERDETTO: piano B"
+# 16) "per caso": senza rumore del seme (oggi (b) varia come (a), deviazione 0,02) circa il 5,3 %; con sb circa 4 sa
+#     circa il 9,5 % (le due righe della tabella del giro 6, nullo.py, fatte in modo indipendente). Tolleranza 0,5
+percaso() { # file, minimo, massimo
+  local x; x=$($V $1 $T/d.txt | sed -n 's/.*k 96.*//; s/.*non cambiasse niente: \([0-9.]*\) %.*/\1/p' | tail -1)
+  awk -v x="$x" -v a=$2 -v b=$3 'BEGIN { exit !(x != "" && x >= a && x <= b) }' || {
+    echo "ERRATO ($1): per caso = '$x', atteso fra $2 e $3"; ok=0; }
+}
+scrivim $T/sb0.txt 250 "1 1.5" "1.02 1.5" "1.04 1.5" "1.02 1.5" "1.04 1.5" "$U" "$U" "$U" "$U" "$U" "$U"
+percaso $T/sb0.txt 4.8 5.8; attesod $T/sb0.txt "sa = 0.02, rumore del seme sb = 0)"
+scrivim $T/sb4.txt 250 "1 1.5" "1.02 1.5" "1.04 1.5" "1.0825 1.5" "1.165 1.5" "$U" "$U" "$U" "$U" "$U" "$U"
+percaso $T/sb4.txt 9.0 10.0
+# 17) altri ingressi sbagliati: VCPL zero o negativo, nan, inf, t_x negativo, dati.txt mancante o con obiettivo 0,
+#     file d'ingresso mancante -> uscita 2
+esce2() { # descrizione, poi il comando
+  local d=$1; shift; "$@" > $T/o.txt 2>&1; local rc=$?
+  [ $rc = 2 ] && grep -q 'INGRESSO SBAGLIATO' $T/o.txt || { echo "ERRATO: $d non si ferma con 2 (rc=$rc)"; ok=0; }
+}
+for x in "0 8000 14000" "-5135 8000 14000" "nan 8000 14000" "5135 nan 14000" "5135 8000 nan" "inf 8000 14000" \
+         "5135 8000 inf" "5135 -inf 14000" "5135 -10 14000"; do
+  sed "1s/^\(oggi 80 a a0\) .*/\1 $x/" $T/meglio.txt > $T/x.txt; esce2 "la riga '$x'" $V $T/x.txt
+done
+esce2 "dati.txt mancante" $V $T/meglio.txt $T/non-c-e.txt
+echo "obiettivo_hz 0" > $T/d0.txt; esce2 "obiettivo 0" $V $T/meglio.txt $T/d0.txt
+echo "obiettivo_hz nan" > $T/dn.txt; esce2 "obiettivo nan" $V $T/meglio.txt $T/dn.txt
+esce2 "ingresso mancante" $V $T/non-c-e.txt
 [ $ok = 1 ] && echo "PROVA VERDETTO: OK" || { echo "PROVA VERDETTO: FALLITA"; exit 1; }
