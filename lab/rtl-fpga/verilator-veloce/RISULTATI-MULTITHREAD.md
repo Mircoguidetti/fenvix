@@ -55,3 +55,7 @@ piano (3 volte il miglior Verilator multithread RIPORTATO da Parendi).
   massimo" (MEDIO e BASSO, ora STIMATO e con i core fisici); etichetta STIMATO sul rapporto (MEDIO); riga awk dei log
   e sha del 64 core scritti (BASSO). Difeso, con la prova: "la corsa resta verde se un'impronta è diversa" (BASSO della
   skill) non è vero, `misura.sh` riga 87 fa fallire il job se manca un `ESITO multithread impronte uguali`.
+- **Giro 2** (commit c17126de): revisore esterno nuovo **PULITO** (0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO). Il BASSO
+  (`riassunto_mt.awk` con 0 cicli/s a un thread stampa "inf" invece di MANCA) resta scritto e non corretto: con 0
+  cicli/s `multithread.py` non arriva a scrivere la riga (divisione per un tempo misurato, sempre sopra 0), e il
+  primo modo, `riassunto_mt.py`, lo segnala comunque.
