@@ -1,9 +1,9 @@
-# Fase 3a, parte gratis e N3: misura dello scambio FPGA → memoria host → FPGA (piano, 21/12/2026, versione 3)
+# Fase 3a, parte gratis e N3: misura dello scambio FPGA → memoria host → FPGA (piano, 21/12/2026, versione 4)
 
 Richiesta: Mirco, 21/12/2026 12:07 UTC ("Thread 2 va bene così", nel progetto). Quota F di oggi: 32 vCPU, quindi una
 sola f2.6xlarge (1 FPGA). Cartelle di questo lavoro: `lab/rtl-fpga/fase3a/` e `docs/rtl-fpga/fase3a/`.
-Versione 3: corretta dopo i giri 1 e 2 di revisione (sezione 9). I punti che restano aperti si chiudono con le prove
-in Verilator di G1-G4, non con un'altra revisione.
+Versione 3: corretta dopo i giri 1 e 2 di revisione (sezione 9). Versione 4: allineata a quello che è stato scritto e
+provato (sezione 10: file, prove, differenze dalla versione 3, tempo impiegato contro la stima).
 
 ## 0. In breve
 
@@ -63,8 +63,8 @@ Fuori dal repository (AWS, `aws/aws-fpga` ramo `f2`, commit `c0671419`, letto il
 
 ## 2. Cosa si misura (tutto sulla stessa f2.6xlarge, in una corsa)
 
-Ogni numero di questa tabella sarà MISURATO; oggi non c'è. Ordine della corsa: M9, M8, M5, M6, M1, M2, M7, M3, M4
-(le bande per ultime: se rompono PCIM, le latenze sono già prese).
+Ogni numero di questa tabella sarà MISURATO; oggi non c'è. Ordine della corsa: M9, M8, M5, M6, M1, M2, M3, M4 (le
+bande per ultime: se rompono PCIM, le latenze sono già prese), poi il driver XDMA e M7 in una seconda chiamata.
 
 | # | Misura | Come | Cosa dice |
 | --- | --- | --- | --- |
@@ -73,7 +73,7 @@ Ogni numero di questa tabella sarà MISURATO; oggi non c'è. Ordine della corsa:
 | M3 | Banda in lettura con 1, 4, 16, 32 letture in volo (0x14 = 0, 3, 15, 31, sempre dopo 0x0c = 2), 4 KB per lettura, indirizzo fisso e indirizzo che cresce | generatore, 512 giri (con l'indirizzo che cresce: 512 × 4 KB = 2 MiB, tutto il buffer e non oltre) | banda della lettura (con e senza cache dell'host) |
 | M4 | Banda in scrittura, 4 KB per scrittura, indirizzo fisso e che cresce | `wr_timer` (tempo di emissione) su 512 giri, e il tempo fino all'ultima conferma (0x80) | banda della scrittura |
 | M5 | Il modo con l'host: la FPGA scrive, l'host se ne accorge | l'host scrive "via" (OCL) e legge la memoria finché vede i dati nuovi; orologio della CPU | tempo del modo "l'host consegna" (ISA §5) |
-| M6 | Host → FPGA: scrittura nella memoria della scheda da BAR4 (write combining) e lettura OCL | `fpga_pci_write_burst` + `peek`; orologio della CPU | l'altra metà del modo con l'host |
+| M6 | Host → FPGA: scrittura nella memoria della scheda da BAR4 (write combining) di 64 B e di 4 KB, ognuna con la rilettura dell'ultima parola, e lettura OCL | `fpga_pci_write_burst` + `peek`; orologio della CPU | l'altra metà del modo con l'host: B_mmio = 4 KB / tempo dei 4 KB (rilettura compresa, quindi prudente) |
 | M7 | Driver XDMA, 64 B - 1 MiB, nei due versi | `/dev/xdma0_h2c_0`, `/dev/xdma0_c2h_0` | il modo "una chiamata al driver" |
 | M8 | Barriera fra 8 thread dell'host, fissati a 8 core | 8 thread, 100.000 barriere | il costo di mettere d'accordo 8 FPGA dall'host (su un solo socket: valore basso) |
 | M9 | Topologia | `lscpu`, `/sys/devices/system/node/`, `lspci -vv` (nodo NUMA e bus master della FPGA); `numactl` se c'è | se la f2.6xlarge vede uno o due nodi di memoria |
@@ -100,8 +100,14 @@ Ogni numero di questa tabella sarà MISURATO; oggi non c'è. Ordine della corsa:
 - contatori della shell (`fpga-describe-local-image --metrics`) prima e dopo ogni misura: se un contatore di errore
   sale, ERRORE e immagine ricaricata (dopo un timeout PCIM il bus non funziona più, RIPORTATO).
 
-Ogni misura si ripete 5 volte; si danno minimo, mediana e massimo. Se M9 trova due nodi NUMA, M1-M2 si rifanno con il
-buffer sull'altro nodo (attraversamento del socket misurato gratis); se ne trova uno (atteso), resta STIMATO.
+Altri due controlli venuti fuori dalle prove in Verilator (sezione 10): una lettura da buttare ogni volta che cambia
+il numero di letture in volo (il generatore tiene vecchi i segnali dei tag anche dopo 0x0c = 2) e una corsa di
+riscaldamento da buttare prima delle misure.
+
+M1, M2, M5, M6 danno minimo, mediana (p50), p99 e massimo su 10.000 campioni (M6: 2.000 e 200 per i 4 KB); M3, M4 una
+corsa da 512 giri per punto; M8 la media su 100.000 barriere. Si usa la mediana. Se M9 trova due nodi NUMA, M1-M2 si
+rifanno con il buffer sull'altro nodo (`numactl`, righe `M1_ALTRO`, `M2_ALTRO`); se ne trova uno (atteso), resta
+STIMATO.
 
 ## 3. Cosa si fa gratis su questa macchina
 
@@ -111,17 +117,26 @@ buffer sull'altro nodo (attraversamento del socket misurato gratis); se ne trova
 | G2 | Programma delle misure in C (`misura/misura.c`), sopra un livello "piattaforma" (`piattaforma.h`: registri OCL, BAR4, buffer host con indirizzo fisico, driver DMA, contatori della shell, orologio). Due versioni: `piattaforma_vera.c` (SDK AWS, sulla F2) e `piattaforma_finta.cpp` (qui: il generatore in Verilator, BAR4 e DMA in memoria, contatori finti). Indirizzi dei registri in un solo file, `atg_registri.h` | tutto M1-M9 gira qui con la piattaforma finta |
 | G3 | Taratura: memoria finta con latenza nota (LW, LR = 0, 200, 1.000 cicli), n = 1, 8, 64: `rd_timer = a + LR + c·n` per M1; per M2 `M2 − M1 = LW + b(n)`, con b(n) i beat della scrittura (dai revisori: 4, 11, 67 cicli con LW = 0 e n = 1, 8, 64) | la forma torna su tutti i punti; sulla F2 si sottraggono a e b(n) |
 | G4 | Guasti: memoria che cambia un bit; SLVERR (bus master spento); indirizzo fisico 0; scritture buttate via (buffer non toccato); lettura in anticipo dopo sole scritture e con conferme più lente delle letture; giri infiniti (tempo massimo); indirizzo fuori dal buffer; 0x14 abbassato senza 0x0c = 2; istruzione non riscritta | ognuno dà `FNX|ERRORE` (o è impedito dal programma), non un numero sbagliato |
-| G5 | Script AWS (`aws/lancia.sh`, `aws/sulla_macchina.sh`, `aws/raccogli.sh`) presi da `vivado-licenza/` e cambiati per la f2.6xlarge; **un solo valore del tetto** (120 min) letto da tutti; riassunto calcolato sulla macchina in al più 40 righe `FNX|` più una riga di controllo; prova con AWS finto | tetto unico, spegnimento che cancella la macchina, controllo finale "0 macchine, 0 dischi", riga di controllo che scopre una riga cambiata |
+| G5 | Script AWS (`aws/lancia.sh`, `aws/sulla_macchina.sh`, `aws/raccogli.sh`) presi da `vivado-licenza/` e cambiati per la f2.6xlarge; **un solo valore del tetto** (120 min) letto da tutti; righe `FNX|` sulla console (circa 50 se va tutto bene, al più 6 righe di errore per chiamata) e una riga di controllo in `FNX|FINE` con il numero di righe; prova con AWS finto (`aws/test_aws_finto.sh`) e prova della macchina con strumenti finti e il vero `misura.c` sulla piattaforma finta (`aws/test_macchina.sh`) | tetto unico, spegnimento che cancella la macchina, controllo finale "0 macchine, 0 dischi", riga di controllo che scopre righe mancanti |
 | G6 | Conto a 8 FPGA (`conto/otto.py`, rifatto in `conto/otto.awk`) dai numeri di M1-M8 | stesso risultato nei due modi, anche con lo scrittore più lento diverso dal lettore più carico |
 
 ## 4. La corsa su f2.6xlarge (a pagamento: prima il sì di Mirco)
 
 Mirco lancia `lancia.sh` da CloudShell (us-east-1), come per la prova di Vivado. La macchina: FPGA Developer AMI
 1.19.5 (`ami-00a9175da40155cbe`, già abbonata), si cancella da sola allo spegnimento, `shutdown` a 120 min dal suo
-avvio. Sulla macchina, da root: clona `aws/aws-fpga` al commit fissato, `sdk_setup.sh`, riserva le pagine grandi,
-carica l'immagine pubblica, accende il bus master se serve, prova il driver XDMA (se non si installa, M7 si salta e il
-resto va avanti), compila e lancia le misure, scrive le righe `FNX|...` sulla console e si spegne subito.
-`raccogli.sh` legge la console, stampa le righe, controlla la riga di controllo e che non resti niente acceso.
+avvio, più un secondo freno (`poweroff -f`) allo stesso tempo. `lancia.sh` prova le zone di us-east-1 che offrono la
+f2.6xlarge una dopo l'altra, se una non ha posto (senza spesa: la prova a secco prima di ognuna). Sulla macchina, da
+root (`aws/sulla_macchina.sh`): M9; scarica i 4 file di `misura/` allo stesso commit da GitHub e li controlla con le
+impronte sha256 messe da `lancia.sh` nello user-data; scarica `aws/aws-fpga` al commit fissato (solo `sdk`, `shared`,
+`developer_resources/runtime_ami_builder`) e compila i suoi strumenti con il loro script (`mkall_fpga_mgmt_tools.sh`,
+senza installare niente); compila `misura`; riserva 8 pagine grandi; carica l'immagine pubblica e controlla stato,
+DeviceId 0xf001 e bus master (`setpci` se spento); misure PCIM; se c'è un errore, ricarica l'immagine e riprova una
+volta; poi lo script di AWS per il driver XDMA (scarica il driver di Xilinx e, se mancano, i sorgenti del kernel con
+`yum`: pacchetti installati solo sulla macchina della prova, che si cancella) e M7; il piano C1 (`cl_sde`) solo se le
+misure PCIM non sono riuscite; `FNX|FINE` con la riga di controllo; poi si spegne 15 min dopo (per dare tempo a
+`raccogli.sh` di leggere la console). `raccogli.sh` legge la console, stampa le righe, controlla la riga di controllo,
+termina la macchina e controlla che non resti niente acceso. Il conto a 8 FPGA si fa poi qui, gratis, con
+`conto/otto.py` sulle righe incollate.
 
 Costo (STIMATO, `costo.py` e `costo.awk`, stesso risultato): **2,27 € tipico** (60 min), **tetto 5,10 €** (135 min:
 120 di tetto + 15 di avvio, disco da 300 GB). Quota: 24 vCPU su 32. Le quattro protezioni del piano (spegnimento
@@ -137,27 +152,40 @@ bandierine con attesa attiva e poi legge):
 
 t_x(8) = [ L_w + max_j W_j / B_w ] + T_att + [ L_r + max_i R_i / B_r ], poi × k, + Δ_s
 
-- L_w = M2 − M1 con n = 1 (MISURATO dopo la corsa, meno la taratura G3); L_r = M1 con n = 1;
+- L_w = M2 − M1 − b(1) con n = 1 (MISURATO dopo la corsa; b(1) = 3 cicli dalla taratura G3, MISURATO sul modello);
+  L_r = M1 con n = 1 (prudente: dentro restano i 5 cicli del generatore);
 - W_j, R_i = byte che la FPGA j scrive e la FPGA i legge per ciclo, in blocchi da 64 B per destinazione. Chi legge
   aspetta lo scrittore più lento, per questo i due massimi sono separati. Dati dalla fase 2: Rocket a 64 core, 34.865
-  parole da 16 bit, coppia più carica 2.545; la matrice 8 × 8 completa chiede il FNX-IR del 64 core (rischio R4);
+  parole da 16 bit, coppia più carica 2.545; la matrice 8 × 8 completa chiede il FNX-IR del 64 core (rischio R4).
+  Lo scrittore più carico è noto: la FPGA 3 manda 2.539-2.545 parole a ognuna delle altre 7, 17.788 in tutto
+  (`fase2/risultati/a2-contatori-k96.txt`, RIPORTATO), più della metà del totale, quindi nessun'altra FPGA scrive di
+  più: max W_j = 7 × 5.120 B = 35.840 B in blocchi da 64 B. Il lettore più carico sta fra la media (8.716 B) e
+  7 × 5.120 B = 35.840 B;
 - T_att = attesa attiva sulle bandierine, tutte e 7 in una sola riga da 64 B: fra (1 − α)·L_r e (2 − α)·L_r, dove α
   è il punto del viaggio di lettura in cui la memoria viene guardata (non misurabile da qui); si scrive il caso
   prudente α = 0, cioè fra 1 e 2 letture da 64 B (M1);
-- B_w, B_r = bande di M4 e M3 (MISURATE);
+- B_w = la più lenta delle due bande di M4 (indirizzo fisso e che cresce); B_r = M3 con 32 letture in volo e
+  indirizzo che cresce (MISURATE);
 - k = rallentamento con 8 FPGA insieme (STIMATO): il traffico totale per ciclo è circa 2 × 70 KB = 140 KB; a un ciclo
   ogni 10 µs sono 14 GB/s, piccoli rispetto alla memoria di un host a due socket. Si scrive con un intervallo
   dichiarato (k da 1,0 a 1,5) e la catena lo misura nella fase 4;
-- Δ_s = costo dell'altro socket (STIMATO se M9 vede un solo nodo). Regola di disegno che lo riduce: ogni FPGA scrive
-  nella memoria del socket di chi legge, così le letture e le bandierine restano sul socket proprio.
+- Δ_s = costo dell'altro socket (STIMATO se M9 vede un solo nodo): da 0 a 404 ns, cioè da nessun passaggio a due
+  passaggi di una riga di cache fra i socket (dato e bandierina). F2 usa AMD EPYC Milan (RIPORTATO, blog AWS sul
+  lancio di F2); fra i due socket di Milan il passaggio di una riga costa 202 ns (RIPORTATO, AnandTech, recensione di
+  Milan, pagina "Topology, Memory Subsystem & Latency"). Regola di disegno che lo riduce: ogni FPGA scrive nella
+  memoria del socket di chi legge, così le letture e le bandierine restano sul socket proprio.
 
 **Modo con l'host** (come ISA §5 lo descrive oggi): t_x(8) = max_j [ M5 + W_j / B_w ] + max_i [ R_i / B_mmio ] + M8 +
-Δ_s, con B_mmio da M6: le uscite si scrivono in memoria host (scrittore più lento), poi l'host le porta a chi legge
-(lettore più carico). M8 su f2.6xlarge è un solo socket: con 8 FPGA su due socket la barriera costa di più, ed è dentro Δ_s.
+Δ_s, con B_mmio = 4 KB / tempo di M6 a 4 KB: le uscite si scrivono in memoria host (scrittore più lento), poi
+l'host le porta a chi legge (lettore più carico). Variante con il driver: al posto di R_i / B_mmio, la latenza di M7 a
+64 B più R_i / banda di M7 a 64 KB. M8 su f2.6xlarge è un solo socket: con 8 FPGA su due socket la barriera costa di
+più, ed è dentro Δ_s.
 
 Uscita: t_x(8) con il suo intervallo, messo in `soglia.py` della fase 2 (dall'esterno, senza toccarlo) per dare la
 velocità su lr10 con t_x misurato al posto dei due punti 2 µs e 10 µs. Confronto: il budget di 14,68 µs per ciclo
-(piano v3) e i margini 1,40-1,65 (2 µs) e 1,07-1,26 (10 µs) di `fase2/RISULTATI-fase2.md`.
+(piano v3) e i margini 1,40-1,65 (2 µs) e 1,07-1,26 (10 µs) di `fase2/RISULTATI-fase2.md`. `conto/otto.py` legge i
+dati della fase 2 con `soglia.leggi` (import da fuori) e stampa i margini con il t_x stimato per k 80 e k 96 a 250 e
+375 MHz.
 
 ## 6. Stima da senior, lavoro per lavoro, e piano B
 
@@ -197,7 +225,8 @@ Se una parte finisce fuori dal ±30% della sua stima, si rilegge da capo (regola
   PCIM (`sde_c2h_user_buffers.c` r. 78). NON verificato su F2 prima della corsa.
 - R2: timeout di 8 µs su PCIM: dopo un timeout il bus non funziona più fino al ricaricamento dell'immagine
   (RIPORTATO, specifica della shell). Le misure partono dalle piccole; contatori della shell dopo ogni misura.
-- R3: M5-M8 usano l'orologio della CPU: c'è il rumore della macchina virtuale. Per questo 5 ripetizioni e la mediana.
+- R3: M5-M8 usano l'orologio della CPU: c'è il rumore della macchina virtuale. Per questo migliaia di campioni e la
+  mediana.
 - R4: la matrice 8 × 8 completa (N3, prima riga) chiede il FNX-IR del 64 core, che non è su questa macchina
   (rigenerarlo: `installa-rocket.sh`, circa 2 g). Oggi si usano il totale (34.865 parole) e la coppia più carica
   (2.545): R_i sta fra il medio (34.865 × 2 B / 8 = 8,7 KB) e 7 × 2.545 × 2 B = 35,6 KB. Basta per il conto con
@@ -234,3 +263,32 @@ T_att e bandierine in una riga; fermata del generatore dopo il tempo massimo; C1
 citate; bucket S3 in C2. Rapporto del revisore esterno del giro 1: `gstack/01b-revisore-esterno-giro1.md`.
 Nota del giro 1: il revisore esterno ha installato con `apt` i pacchetti `verilator` 5.020 e `iverilog` su questa
 macchina, senza chiedere. Questo lavoro usa solo il Verilator v5.054 di `installa.sh`.
+
+## 10. Cosa è stato fatto (21/12/2026, tutto a 0 €)
+
+File (tutti in `lab/rtl-fpga/fase3a/`):
+- `banco/`: `prendi_aws.sh` (i 4 file di AWS al commit c0671419, controllati con sha256), `costruisci.sh` (Verilator
+  5.054), `piattaforma_finta.cpp` (memoria host, OCL, BAR4, DMA e contatori finti, guasti), `prove.sh` (19 prove);
+- `misura/`: `misura.c` (M1-M8), `piattaforma.h`, `atg_registri.h`, `piattaforma_vera.c` (SDK di AWS; compilata e
+  collegata qui contro l'SDK al commit fissato; senza FPGA si ferma con "piattaforma non aperta", come deve);
+- `aws/`: `tetto.sh` (l'unico posto dei tempi), `lancia.sh`, `sulla_macchina.sh`, `raccogli.sh`, `test_aws_finto.sh`,
+  `test_macchina.sh`;
+- `conto/`: `otto.py`, `otto.awk`, `prova_otto.sh`; `costo.py` e `costo.awk` leggono `aws/tetto.sh`.
+
+Prove (MISURATO su questa macchina): `banco/prove.sh` 19 su 19; `aws/test_aws_finto.sh` OK (zone senza posto, quota F,
+abbonamento, disco, VPC, doppio lancio, prova mai partita, soglie di raccogli.sh ai bordi, riga di controllo);
+`aws/test_macchina.sh` OK (caso normale, riprova dopo SLVERR, C1, file diverso dal commit, immagine che non si carica,
+bus master che non si accende, due nodi NUMA, secondo freno); `conto/prova_otto.sh` OK (caso fatto a mano, python e awk
+uguali, si ferma se manca M3).
+
+Differenze dalla versione 3, nate dalle prove: lettura da buttare quando cambia il numero di letture in volo (senza,
+M3 a un solo volo viene 134.294 cicli invece di 134.499); corsa di riscaldamento; M7 dopo le misure PCIM, in una
+seconda chiamata, perché il driver si installa dopo; M6 misura anche 4 KB (serve una banda, non una latenza, per
+B_mmio); C1 solo se PCIM fallisce, dopo M7 (l'immagine di `cl_sde` è su un'altra shell: si carica per ultima);
+opzione `--ocl 0x2000=0x8` di `misura` per accendere il generatore di `cl_sde`; lo user-data porta le impronte e il
+commit, i file arrivano da GitHub (il repository è pubblico: `private: false`, controllato il 21/12).
+
+Tempo impiegato contro la stima: la stima della sezione 6 (34,5-40,5 h) era in ore di un ingegnere senior. Il lavoro
+fino a qui ha preso circa 1 h 30 min di orologio (12:07-13:35 UTC, dai commit), quindi molto fuori dal ±30%. Per la
+regola del progetto il codice si rivede da capo: lo fanno la skill gstack `review` completa con tutti gli specialisti e
+il revisore esterno nuovo, sui file e non sulle mie conclusioni (sezione 9 e `gstack/`).
