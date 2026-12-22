@@ -1424,7 +1424,12 @@ def memorie_tolte(sonda, moduli, pulito):
     tolte = set()
     per_modulo = {}
     for a in sonda["array"]:
-        per_modulo.setdefault(a["modulo"], []).append(a)
+        # Verilator fa una copia del modulo per ogni insieme di parametri: la stessa memoria arriva una volta per
+        # copia; si conta una volta sola, e ogni hw.module la deve tenere (giro 14, prova U5 fpga_ram_varianti3.v:
+        # con 3 varianti le 3 voci uguali erano contate in ogni variante e la memoria si fermava per sbaglio)
+        lista = per_modulo.setdefault(a["modulo"], [])
+        if not any(b["nome"] == a["nome"] for b in lista):
+            lista.append(a)
     elementi = None
     for modulo, arr in per_modulo.items():
         varianti = _varianti(modulo, moduli, sonda["moduli"])
@@ -1434,7 +1439,8 @@ def memorie_tolte(sonda, moduli, pulito):
         for h in varianti:
             nomi_array, memorie = set(), 0
             for riga in moduli[h].split("\n"):
-                m = re.match(r"\s*%([\w$.-]+) = (seq\.firreg|seq\.compreg|seq\.firmem)\b(.*)$", riga)
+                # `seq.firmem.read_port` non è una memoria (giro 14: contava come una seconda memoria)
+                m = re.match(r"\s*%([\w$.-]+) = (seq\.firreg|seq\.compreg|seq\.firmem)\b(?!\.)(.*)$", riga)
                 if not m:
                     continue
                 if m.group(2) == "seq.firmem":

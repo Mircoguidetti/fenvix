@@ -18,7 +18,9 @@ enum senza valore iniziale con reset al valore 0, accettato: clock {'clk': (2, 0
 memoria di un elemento scritta con dati, accettata: clock {'clk': (2, 0)}, 0 fermate su 32 corse
 memoria vera scritta con dati, accettata: clock {'clk': (2, 0)}, 0 fermate su 32 corse
 memoria piccola con dati in un sotto-modulo usato con due parametri, accettata: clock {'clk': (2, 0)}, 0 fermate su 32 corse
+memoria vera in un sotto-modulo usato con tre larghezze, accettata: clock {'clk': (2, 0)}, 0 fermate su 32 corse
+memoria vera in un sotto-modulo con tre parametri, in uno scritta solo con costanti, accettata: clock {'clk': (2, 0)}, 0 fermate su 32 corse
 discesa dopo un registro azzerato sulla stessa riga, accettata: clock {'clk': (2, 0)}, 0 fermate su 32 corse
 commento a blocco prima del nome e registro scritto solo con 0 accettato dalla sonda: clock {'clk': (2, 0)}, 0 fermate su 32 corse
 ifdef VERILATOR con lo stesso registro scritto con dati, la sonda accetta: clock {'clk': (2, 0)}, 0 fermate su 32 corse
-totale: 544 corse da 400 tick attivi, 0 fermate
+totale: 608 corse da 400 tick attivi, 0 fermate
