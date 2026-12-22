@@ -43,7 +43,8 @@ case "\$*" in
      [ -f $T/sparita ] && { echo "An error occurred (InvalidInstanceID.NotFound) when calling the DescribeInstances operation: The instance ID 'i-0finto' does not exist" >&2; exit 254; }
      cat $T/stato;;
   *"Instances[0].LaunchTime"*) cat $T/lancio 2>/dev/null || date -u +%Y-%m-%dT%H:%M:%SZ;;
-  *describe-instances*--instance-ids*) printf 'm7i.4xlarge\t2026-12-23T08:00:00Z\n';;
+  *describe-instances*--instance-ids*) [ -f $T/sparita ] && { echo "An error occurred (InvalidInstanceID.NotFound) when calling the DescribeInstances operation" >&2; exit 254; }
+     printf 'm7i.4xlarge\t2026-12-23T08:00:00Z\n';;
   *describe-instances*length*) [ "\$(cat $T/stato 2>/dev/null)" = running ] && echo 1 || echo 0;;
   *describe-instances*) cat $T/stato >/dev/null 2>&1 && echo i-0finto;;
   *terminate-instances*) [ -f $T/termina_fallisce ] && { echo "An error occurred (RequestLimitExceeded)" >&2; exit 254; }
@@ -175,6 +176,7 @@ if [ -f "$UD" ]; then
   [ $(wc -c < $UD) -lt 16000 ] || { echo "ERRATO: user-data oltre 16 KB"; ok=0; }
   grep -n '' $UD | grep -m1 -E 'shutdown -h|curl' | grep -q 'shutdown -h +\$TETTO_MIN' || { echo "ERRATO: lo shutdown non viene prima del download"; ok=0; }
   grep -q 'poweroff -f' $UD || { echo "MANCA: poweroff -f nello user-data"; ok=0; }
+  grep -qF 'sleep ${FNX_FRENO_S:-$((TETTO_MIN*60))}; poweroff -f' $UD || { echo "MANCA: secondo freno dopo TETTO_MIN minuti"; ok=0; }
   grep -q 'TETTO_MIN=1260 FNX_SHA=0123456789abcdef FNX_SOLO_SIM=0' $UD || { echo "MANCA: tetto e commit nello user-data"; ok=0; }
   grep -qF "= $(sha256sum $QUI/sulla_macchina.sh | cut -c1-64) ] && exec bash sulla_macchina.sh" $UD || { echo "ERRATO: sha256 di sulla_macchina.sh"; ok=0; }
   grep -qF "fenvix/0123456789abcdef/lab/rtl-fpga/fase3/aws/sulla_macchina.sh" $UD || { echo "ERRATO: indirizzo di sulla_macchina.sh"; ok=0; }
@@ -227,6 +229,7 @@ pulisci; touch $T/sparita $T/allarme; printf 'FNX|INIZIO|x\nFNX|FINE|700min|sim=
 echo None > $T/console_latest; mkdir -p $T/home/fnx-p10-1; echo i-0finto > $T/home/fnx-p10-1/istanza.txt
 O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "già terminata" sparita; controlla "$O" "allarme fnx-p10-i-0finto cancellato" sparita
 controlla "$O" "allarmi della corsa rimasti: 0" sparita; grep -q "STATO NON LETTO" <<<"$O" && { echo "ERRATO (sparita): stato non letto"; ok=0; }
+grep -q "InvalidInstanceID" <<<"$O" && { echo "ERRATO (sparita): errore di AWS nel riassunto"; ok=0; }
 rm -f $T/sparita
 # caso 21: il CLI scrive un avviso su stderr anche quando riesce -> lo stato resta running, la build a metà non si tocca
 pulisci; touch $T/avviso; echo running > $T/stato; date -u -d '-300 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio
@@ -259,6 +262,17 @@ grep -q 'FNX|INIZIO' $T/home/fnx-p10-1/console-i-0finto.txt || { echo "ERRATO (a
 pulisci; echo running > $T/stato; date -u -d '-300 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio; printf 'kernel: x\nFNX|build_avanzamento|500min|fnx_cl_f2.fnx.post_place.dcp\n' > $T/console
 O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "NON ANCORA FINITA" uscita-inizio
 grep -q terminate-instances $T/chiamate.log && { echo "ERRATO (uscita-inizio): terminata una corsa viva"; ok=0; }
+rm -f $T/console_salvata $T/latest_fallisce
+# caso 26: console oltre i 64 KB: un raccogli.sh di prima ha salvato 4 righe; poi la macchina è terminata, --latest non
+# risponde e senza --latest restano solo le ultime 3, con FNX|FINE -> la tiene, dice quante mancano e dove sono le altre
+pulisci; echo running > $T/stato; date -u -d '-600 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio
+printf 'FNX|INIZIO|x\nFNX|sim|esito=PASS\nFNX|build_inizio|200min|massimo 960min\nFNX|build_avanzamento|500min|x\n' > $T/console
+mkdir -p $T/home/fnx-p10-1; echo i-0finto > $T/home/fnx-p10-1/istanza.txt; O=$(corri bash $QUI/raccogli.sh 2>&1)
+echo terminated > $T/stato; touch $T/latest_fallisce
+printf 'FNX|build_avanzamento|500min|x\nFNX|build|codice_0\nFNX|FINE|700min|sim=PASS|build=codice_0|righe=6|errori=0\n' > $T/console_salvata
+O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "FNX|FINE|700min" troncata
+controlla "$O" "righe FNX arrivate 3 di 6: MANCANO RIGHE" troncata; controlla "$O" "ne ha salvate 4 in" troncata
+grep -q "AWS non dà più la console" <<<"$O" && { echo "ERRATO (troncata): dice che la console non c'è"; ok=0; }
 rm -f $T/console_salvata $T/latest_fallisce
 [ $ok = 1 ] && echo "TEST AWS FINTO: OK" || { echo "TEST AWS FINTO: FALLITO"; echo "$O" | tail -20; exit 1; }
 rm -rf $T
