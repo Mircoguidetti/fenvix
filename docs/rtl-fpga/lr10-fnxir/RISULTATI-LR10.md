@@ -3,7 +3,7 @@
 **In breve.** lr10, il chip dell'obiettivo 1, sta nel nostro motore e arriva al 3× con spazio: il margine è **2,4-2,7 con 266 core per
 FPGA e 2,8-3,2 con 320**, a 250 MHz su 8 FPGA (STIMATO; sopra 1 si arriva). Ma solo dopo aver tolto lo stato che non arriva alle
 uscite del chip: com'è, lr10 **non** ci arriva (0,19-0,25), per colpa di due contatori di debug della rete. Prima si temeva
-0,56-0,74. I contatori stretti di A2 in lr10 non esistono, e impacchettare altri valori non conviene. Le FPGA vere non sono state usate.
+0,56-0,74 (`../fase3a/a2/RISULTATI-A2.md` §3). I contatori stretti di A2 in lr10 non esistono, e impacchettare altri valori non conviene. Le FPGA vere non sono state usate.
 
 **Cosa vendiamo e a chi** (`PIANO-v4.md`): ore di simulazione RTL più veloci di Verilator, dentro la CI, a startup di chip
 che usano Verilator. Qui non ci sono numeri di mercato.
@@ -14,21 +14,23 @@ Verilog pubblicato da Parendi). È il punto aperto A3 di `../n4-memoria/N4-MEMOR
 ## Cosa ha verificato / cosa NON ha verificato
 
 - **Verificato (MISURATO, questa macchina, 22/12):** le operazioni, i registri e le memorie di lr10; la divisione su 8 FPGA e le
-  parole che si scambiano (seme 1); il VCPL di ogni FPGA a 266 e a 320 core (16 compilazioni, una per FPGA e per numero di core).
+  parole che si scambiano (seme 1); il VCPL di ogni FPGA a 266 e a 320 core, senza lo stato morto (16 compilazioni, una per FPGA e per numero di core).
 - **La conversione è giusta sul 3x3** (stesso codice, 6 core invece di 97), contro Verilator 5.054 sullo stesso Verilog
   (`prova_verilator.py`, `risultati/prova-verilator-3x3.txt`): tutto lo stato uguale bit per bit per 100 cicli partendo da zero; e per 300 passi, ognuno da uno
   stato tutto a caso (5 semi): 4.316.202 confronti, 0 diversi, 4.398 saltati perché leggono oltre la fine di una memoria (un chip
   vero non lo fa). Con lo stesso confronto, 3 guasti su 8 (una `and` cambiata in `or` a caso) si vedono in 20
   passi; gli altri 5 non cambiano niente in quei passi.
-- **Il programma compilato fa le stesse cose del chip, sul 3x3:** compilato per 8 FPGA con lo stesso compilatore ed eseguito nel modello
-  C++ del motore, a ogni ciclo uguale all'interprete del FNX-IR: 500 cicli in 3 corse (2 da stati a caso), 6.633.500 confronti, 0 diversi; un guasto messo apposta si vede subito (`esegui_motore.py`,
+- **Il programma compilato fa le stesse cose del chip, sul 3x3 senza lo stato morto:** compilato per 8 FPGA con lo stesso compilatore ed eseguito nel modello
+  C++ del motore, a ogni ciclo uguale all'interprete del FNX-IR: 500 cicli in 3 corse (2 da stati a caso), 6.633.500 confronti, 0 diversi; un guasto messo apposta nell'interprete si vede subito. Limiti: i registri partono da valori a caso ma le memorie da 0, e in ogni
+  corsa cambia il 20-41% dello stato (`esegui_motore.py`,
   `risultati/esegui-motore-3x3.txt`).
 - **Togliere lo stato morto non cambia il chip, sul 3x3:** 796.020 confronti da stati a caso fra intero e senza, 0 diversi
   (`risultati/prova-togli-morti-3x3.txt`).
 - **Controlli:** conteggi, parole e pacchi rifatti in un secondo modo (awk, stessi numeri); memorie uguali al bit con il conto di
   N4; `pezzi_lr10.py` (una FPGA per processo) dà sul 3x3 gli stessi VCPL della compilazione intera a k 12 e a k 32
   (`risultati/prova-pezzi-3x3.txt`); sul nostro 64 core la
-  stessa strada ridà @@C64B@@.
+  stessa strada ridà i numeri di A2: 34.865 parole, 15.694 di contatori, e la stessa matrice 8 × 8 casella per casella
+  (`risultati/divisione-64core-s1.txt`).
 - **STIMATO:** t_x (formula della fase 3a con i viaggi MISURATI su 1 FPGA vera il 21/12) e quindi i margini; le parole dei
   valori impacchettati.
 - **NON verificato:**
@@ -41,7 +43,7 @@ Verilog pubblicato da Parendi). È il punto aperto A3 di `../n4-memoria/N4-MEMOR
 
 **Limiti della conversione (valgono per tutti i numeri qui sotto):**
 - il reset asincrono di 3 file è reso sincrono; c'è un clock solo; `plusarg_reader` è sostituito da un modulo vuoto;
-- **le stampe e i controlli del Verilog sono spenti** (`SYNTHESIS`, `PRINTF_COND=0`, `STOP_COND=0` in `prepara.sh`): in lr10 ci sono
+- **le stampe e i controlli del Verilog sono spenti** (`PRINTF_COND=0`, `STOP_COND=0`, `ASSERT_VERBOSE_COND=0` in `prepara.sh`): in lr10 ci sono
   3.713 righe con `$fatal` e 933 con `$fwrite`, e nel FNX-IR non ci sono. Anche il Makefile di Parendi le spegne, quindi il
   confronto di velocità è alla pari; ma un test che si ferma su un `$fatal` qui non si fermerebbe. Quanto costi tenerle come uscite
   non è misurato: serve una conversione che le tenga;
@@ -108,9 +110,10 @@ File: `risultati/divisione-10x10-s1.txt`, `risultati/divisione-10x10-senza-morti
 (`pacchi.awk`, `conti_lr10.awk`) con gli stessi numeri.
 
 **Cosa frenava: due contatori di debug.** Nella rete di lr10 (`NoC.sv` r. 9.639-9.697) i registri `debug_va_stall_ctr` e
-`debug_sa_stall_ctr` sommano a ogni ciclo un bit da **tutti i router**, in fila, uno dopo l'altro: 833 somme una dietro l'altra. Il
-risultato va in un filo che nessuno usa. Per calcolarli una sola FPGA deve ricevere lo stato di tutta la rete: ai due contatori
-da soli vanno 14.650 delle 22.233 parole (il 66%), tutte alla FPGA 0, che in tutto ne riceve 18.806 (85%) e diventa lentissima (§4). Il convertitore toglie solo quello che nessuno legge, e un contatore che legge
+`debug_sa_stall_ctr` sommano a ogni ciclo un piccolo conto da **tutti i router**, in fila, uno dopo l'altro: 437 somme una dietro l'altra
+per il primo e 833 per il secondo. Il risultato va in un filo che nessuno usa. Per calcolarli una sola FPGA deve ricevere lo stato di tutta la rete: 14.650 delle 22.233
+parole (il 66%) ci sono solo per i due contatori (ne leggono circa 11.200; le altre le aggiunge il nostro compilatore e non le legge
+nessuno, §4). Vanno tutte alla FPGA 0, che in tutto ne riceve 18.806 (85%) e diventa lentissima (§4). Il convertitore toglie solo quello che nessuno legge, e un contatore che legge
 soltanto se stesso per lui è ancora letto.
 
 **La soluzione:** `togli_morti.py` toglie i registri e le memorie che non arrivano, nemmeno passando per altro stato, a
@@ -135,7 +138,7 @@ clock × (35,96 µs − t_x) / VCPL: **sopra 1 lr10 arriva all'obiettivo** (27,8
   che aggiunge il nostro compilatore, non dal chip), `calendario.pianifica` le mette tutte nel
   primo core e quello supera i 2.048 registri (3.284). Togliendole (da fuori) compila;
 - ma compila con un **VCPL di 31.918**, contro 2.198 della FPGA 1: è la fila di 833 somme dei contatori di debug. Il margine sarebbe
-  0,19-0,25 a 250 MHz (STIMATO).
+  0,19-0,25 a 250 MHz (STIMATO). Compilate solo le FPGA 0 e 1: le altre possono solo abbassarlo, non alzarlo.
 
 **lr10 senza lo stato morto: sì.**
 
@@ -147,7 +150,8 @@ clock × (35,96 µs − t_x) / VCPL: **sopra 1 lr10 arriva all'obiettivo** (27,8
 Il primo numero di ogni margine è il caso pesante (t_x 6,38 µs), il secondo il leggero (2,74 µs), con lo scambio diretto fra FPGA. Con
 i valori impacchettati il caso pesante passa da 2,41 a 2,42 e da 2,84 a 2,86. Nel caso pesante a 266 core bastano circa 104 MHz per
 arrivare al 3×. Se invece lo scambio passa dall'host con i tempi misurati (BAR4, senza barriera attiva) il margine a 250 MHz scende a
-0,76-0,86 (266) e 0,89-1,02 (320): lo scambio diretto serve davvero.
+0,76-0,86 (266) e 0,89-1,02 (320), cioè non basta; con una barriera attiva da 1-2 µs, che nessuno ha ancora misurato sulla F2,
+risale a 2,45-2,64 (266) e 2,89-3,11 (320). Quindi serve lo scambio diretto, **oppure** (piano B) l'host con la barriera attiva.
 
 Il VCPL è senza lo spostamento degli alberi (che la fase 2 fa solo sulla FPGA più lenta e che può solo abbassarlo): è il numero
 prudente. File: `risultati/compila-10x10-senza-morti-k*.txt` e `risultati/otto-*.txt` (`otto.py` della fase 3a, rifatto con
@@ -161,7 +165,7 @@ prudente. File: `risultati/compila-10x10-senza-morti-k*.txt` e `risultati/otto-*
 | Divisione su 8 FPGA e conteggio | 1.126 s | 9,45 GB |
 | Divisione senza stato morto | 1.063 s | 10,22 GB, di cui 8,60 della divisione (il resto era un'altra prova accanto) |
 | Preparazione delle 8 parti | 352 s | 6,31 GB |
-| Compilazione di una FPGA | da 3,5 a 8 minuti, 10-11 con lo spostamento | 5,68 GB dei soli processi della compilazione |
+| Compilazione di una FPGA | da 3,5 a 8 minuti, 10-11 con lo spostamento | 5,78 GB dei soli processi della compilazione (la più grande) |
 
 **La memoria basta**, al contrario di quanto si temeva (limite del compito: circa 2,3 M operazioni): divisione e compilazione di lr10
 stanno sotto il tetto di 10,7 GB, 0 € e nessuna macchina più grande. Due compilazioni insieme invece lo superano (con 3 insieme:
@@ -180,10 +184,17 @@ Niente di questo è stato fatto qui: sono cambi in file di altri lavori. In ordi
 3. **Somme in fila** (`add` uno dietro l'altro): ribilanciarle ad albero come si fa già con `and` e `or`, per i chip dove quel
    contatore serve davvero. 0,5-1 giorno STIMATO; non misurato qui.
 4. **Il convertitore di oggi rifiuta lr10** (controllo Q5; provato sul 3x3, `risultati/convertitore-di-oggi-3x3.txt`): decidere come trattare le memorie senza valore iniziale. A chi ha N5.
-5. **Correggere in `luce-giro4` il VCPL del 6 core** (2.187, non 3.889, §2) e rifare gli altri Rocket di Parendi (1 core). Anche il guadagno della
+5. **Aggiungere in `luce-giro4` il VCPL del 6 core senza stato morto** (2.187; il 3.889 è del chip intero e resta, §2) e rifare gli altri Rocket di Parendi (1 core). Anche il guadagno della
    corsia sul 6 core (da 3.889 a 1.831, `../corsia-calendario/registri/RISULTATI.md` r. 107) parte da quel numero: va riletto.
 6. **Aggiornare `PIANO-v4.md` r. 69-71**, dove il margine di lr10 va ancora da 0,56 a 1,63. Al coordinatore.
 
 ## 7. Revisioni
 
-@@REVISIONI@@
+Un giro = skill gstack `review` completa (`--all-specialists`) più un revisore esterno nuovo (un'altra istanza di Claude: Codex non è
+installato), tutti e due senza le mie conclusioni. Contano solo i rilievi provati. Rapporti in `gstack/`.
+
+| Giro | gstack `review` | Revisore esterno | Cosa è cambiato |
+| --- | --- | --- | --- |
+| 1 (`01-review.md`, `01b-…`) | 0 critici, 0 alti, 3 medi, 5 bassi | 0 critici, 0 alti, 2 medi, 2 bassi | limiti dichiarati (stampe e `$fatal` spenti, programmi mai eseguiti), causa del 3.889, quota dei contatori; aggiunte `esegui_motore.py` e `prova_togli_morti.py`, controllo in `riassumi` |
+| 2 (`02-review.md`, `02b-…`) | 0 critici, 0 alti, 1 medio, 7 bassi | 0 critici, 0 alti, 1 medio, 4 bassi | il piano B dall'host con la barriera attiva era tralasciato; precisati limiti delle prove e numeri piccoli |
+@@GIRO3@@

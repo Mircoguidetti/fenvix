@@ -1,4 +1,4 @@
-"""lr10-fnxir: toglie dal FNX-IR lo stato che nessuno può vedere: registri e memorie che non arrivano, nemmeno passando per
+"""lr10-fnxir: toglie dal FNX-IR lo stato che non arriva alle uscite: registri e memorie che non arrivano, nemmeno passando per
 altro stato, a un'uscita del chip. Il convertitore toglie solo quello che nessuno legge; un contatore che legge soltanto se
 stesso resta. Le uscite del chip sono uguali a ogni ciclo per costruzione (ogni riga del file nuovo sta uguale in quello vecchio,
 controllato qui sotto). Chi vuole guardare quei registri nel debug non deve usarlo.

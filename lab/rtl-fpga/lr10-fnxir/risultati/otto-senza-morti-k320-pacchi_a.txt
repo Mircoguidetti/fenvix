@@ -1,4 +1,5 @@
 # pacchi_a di divisione-10x10-senza-morti-s1.txt, VCPL di compila-10x10-senza-morti-k320.txt; otto.awk: 22 righe uguali
+# lo spostamento non è stato fatto: le righe 'con lo spostamento' hanno lo stesso VCPL di quelle senza
 Ingressi (MISURATO sulla corsa, p50): M1 288 cicli, M2 343 cicli, b(1) 3 cicli (taratura, MISURATO sul modello); L_r 1152 ns, L_w 208 ns, B_r 12.60 GB/s (M3, 32 in volo, indirizzi diversi), B_w 14.31 GB/s (M4, il più lento dei due indirizzi)
 Byte per ciclo (MISURATO, matrice vera): scrittore più carico 1088 B; lettore fra 544 (medio o media) e 1088 B (più carico). k 1.0-1.5 e altro socket 0-404 ns: STIMATO
 PCIM diretto: t_x(8) fra 2.63 e 6.14 µs (STIMATO dai numeri MISURATI) [scrittura 284 ns, attesa 1152-2304 ns, lettura 1195-1238 ns]
