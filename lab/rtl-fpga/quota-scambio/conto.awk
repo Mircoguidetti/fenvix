@@ -2,7 +2,7 @@
 # trasporto della tabella: 1878 cicli (lento) quando X = 2666, 890 (veloce) quando X = 1700. Il periodo quando lo scambio non pesa è il più piccolo fra X = 0 e X = 1700.
 FNR == 1 { match(FILENAME, /a[0-2]/); o = substr(FILENAME, RSTART, 2) }
 /^calcolo senza scambio/ { v[o] = $5 + 0; nuovo[o] = $9 + 0 }
-/^X [0-9]+: P/ { x = $2 + 0; P[o, x] = $4 }
+/^X [0-9]+: P/ { x = $2 + 0; P[o, x] = $4 + 0 }
 /^P [0-9]+, trasporto/ { split($0, q, "X usato nel calendario "); x = q[2] + 0 }
 /^RTL:/ { rtl[o, x] = $2 + 0; split($0, q, "scambio più lungo "); lungo[o, x] = q[2] + 0 }
 END {

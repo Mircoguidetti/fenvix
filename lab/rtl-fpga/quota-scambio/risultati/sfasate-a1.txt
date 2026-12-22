@@ -1,0 +1,42 @@
+calcolo senza scambio: A2 5040, con queste divisioni 4686 [3451, 3497, 3416, 4686, 3731, 3560, 3562, 3453]; 17 s
+   X 2666: al più 3 lotti per coppia (84 in tutto): P 4927
+   X 2666: al più 6 lotti per coppia (126 in tutto): P 4902
+   X 2666: un lotto per coppia P 5063; un lotto per parola P 4922
+   FPGA 3: core [46] con troppi registri di rete; margine 400: 251, P 4922
+   FPGA 3: core [46] con troppi registri di rete; margine 200: 245, P 4922
+   FPGA 3: core [46] con troppi registri di rete; margine 100: 231, P 4921
+   FPGA 3: core [46] con troppi registri di rete; margine 50: 231, P 4921
+   FPGA 3: core [46] con troppi registri di rete; margine 100: 231, P 4921
+   FPGA 3: core [46] con troppi registri di rete; margine 50: 231, P 4921
+   FPGA 3: core [46] con troppi registri di rete; margine 25: 231, P 4903
+   FPGA 3: core [46] con troppi registri di rete; margine 100: 231, P 4921
+   FPGA 3: core [46] con troppi registri di rete; margine 50: 231, P 4921
+   FPGA 3: core [46] con troppi registri di rete; margine 25: 231, P 4903
+   FPGA 3: core [46] con troppi registri di rete; margine 100: 231, P 4921
+   FPGA 3: core [46] con troppi registri di rete; margine 50: 231, P 4921
+   FPGA 3: core [46] con troppi registri di rete; margine 25: 231, P 4903
+   FPGA 3: core [46] con troppi registri di rete; margine 100: 231, P 4921
+   FPGA 3: core [46] con troppi registri di rete; margine 50: 231, P 4921
+   FPGA 3: core [46] con troppi registri di rete; margine 25: 231, P 4903
+   FPGA 6: core [63] con troppi registri di rete; margine 400: 220, P 4904
+   FPGA 6: core [63] con troppi registri di rete; margine 200: 202, P 4907
+   FPGA 6: core [63] con troppi registri di rete; margine 100: 182, P 4906
+   FPGA 6: core [63] con troppi registri di rete; margine 50: 166, P 4909
+   FPGA 6: core [63] con troppi registri di rete; margine 100: 183, P 4907
+   FPGA 6: core [63] con troppi registri di rete; margine 50: 168, P 4908
+   FPGA 6: core [63] con troppi registri di rete; margine 25: 166, P 4906
+   FPGA 6: core [63] con troppi registri di rete; margine 100: 183, P 4907
+   FPGA 6: core [63] con troppi registri di rete; margine 50: 168, P 4908
+   FPGA 6: core [63] con troppi registri di rete; margine 25: 166, P 4906
+   FPGA 6: core [63] con troppi registri di rete; margine 100: 183, P 4907
+   FPGA 6: core [63] con troppi registri di rete; margine 50: 168, P 4908
+   FPGA 6: core [63] con troppi registri di rete; margine 25: 166, P 4906
+   FPGA 6: core [63] con troppi registri di rete; margine 100: 183, P 4907
+   FPGA 6: core [63] con troppi registri di rete; margine 50: 168, P 4908
+   FPGA 6: core [63] con troppi registri di rete; margine 25: 166, P 4906
+X 2666: P 4904 con le fasi [878, 932, 941, 0, 880, 873, 942, 945]; 176 lotti (di parole non lette 50), al più 49 in uscita e 43 in arrivo; calcolo per FPGA [3896, 3794, 3633, 4857, 4190, 3760, 3881, 3680]; registri di rete 231; 57 s
+   X 1700: al più 3 lotti per coppia (70 in tutto): P 4640
+   X 1700: al più 6 lotti per coppia (91 in tutto): P 4640
+   X 1700: un lotto per coppia P 4641; un lotto per parola P 4640
+   FPGA 6: core [63] con troppi registri di rete; margine 400: 220, P 4640
+X 1700: P 4640 con le fasi [311, 305, 313, 0, 316, 303, 303, 315]; 120 lotti (di parole non lette 50), al più 28 in uscita e 16 in arrivo; calcolo per FPGA [3876, 3785, 3633, 4640, 4185, 3732, 3909, 3671]; registri di rete 232; 92 s

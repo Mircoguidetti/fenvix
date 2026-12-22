@@ -188,7 +188,12 @@ def verifica_lotti(grafi, tempi, P, X, fase, lotto_di=lambda o, s, g: (o, g)):
                 err.append(('parola letta senza XRCV', g.f.p, y))
                 continue
             ultimo[i] = max(ultimo.get(i, -1), manda[o, s])
-            primo[i] = min(primo.get(i, P), prese[y])
+            primo[i] = min(primo.get(i, P - 1), prese[y])
+        for y in set(g.f.arrivi) - set(g.f.lettori):            # parole che nessuno legge: basta che arrivino entro la fine del periodo dopo
+            o, s = g.f.arrivi[y]
+            i = lotto_di(o, s, g.f.p)
+            ultimo[i] = max(ultimo.get(i, -1), manda[o, s])
+            primo[i] = min(primo.get(i, P - 1), P - 1)
     fuori = {}
     for i in ultimo:
         o, g = i[0], i[1]

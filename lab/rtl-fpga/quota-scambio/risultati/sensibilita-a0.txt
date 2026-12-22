@@ -1,26 +1,23 @@
 calcolo senza scambio: A2 4605, con queste divisioni 3826 [3717, 3601, 3420, 3620, 3532, 3576, 3826, 3622]; 17 s
-   X 1250: al più 4 lotti per coppia (56 in tutto): P 4161
-   X 1250: al più 7 lotti per coppia (56 in tutto): P 4161
-   X 1250: un lotto per coppia P 4161; un lotto per parola P 4161
-X 1250: P 4161 con le fasi [140, 140, 140, 0, 140, 140, 140, 140], 4301 senza; 56 lotti, al più 7 in uscita e 7 in arrivo; calcolo per FPGA [3998, 3873, 3538, 4161, 3585, 3905, 3848, 3740]; registri di rete 196; 52 s
-   X 1250: mandando anche le 2949 parole che nessuno legge: P 4286
-   X 2200: al più 4 lotti per coppia (98 in tutto): P 4361
-   X 2200: al più 7 lotti per coppia (140 in tutto): P 4338
-   X 2200: un lotto per coppia P 4589; un lotto per parola P 4400
-X 2200: P 4338 con le fasi [912, 897, 917, 0, 906, 911, 889, 917], 5255 senza; 140 lotti, al più 49 in uscita e 49 in arrivo; calcolo per FPGA [4081, 3873, 3544, 4312, 3477, 3904, 3848, 3740]; registri di rete 228; 87 s
-   X 2200: mandando anche le 2949 parole che nessuno legge: P 4939
-   X 3150: al più 4 lotti per coppia (224 in tutto): P 5269
-   X 3150: al più 7 lotti per coppia (392 in tutto): P 5172
-   X 3150: un lotto per coppia P 5540; un lotto per parola P 5137
-X 3150: P 5172 con le fasi [1337, 1345, 1355, 0, 1336, 1340, 1345, 1344], 6527 senza; 392 lotti, al più 49 in uscita e 49 in arrivo; calcolo per FPGA [3943, 4163, 3708, 5062, 3612, 3946, 3882, 3829]; registri di rete 193; 121 s
-   X 3150: mandando anche le 2949 parole che nessuno legge: P 5428
-   X 4000: al più 4 lotti per coppia (224 in tutto): P 6235
-   X 4000: al più 7 lotti per coppia (392 in tutto): P 6022
-   X 4000: un lotto per coppia P 6389; un lotto per parola P 5985
-   FPGA 3: core [77] con troppi registri di rete; margine 400: 278, P 6022
-   FPGA 3: core [77] con troppi registri di rete; margine 200: 255, P 6022
-X 4000: P 6022 con le fasi [1389, 1395, 1405, 0, 1386, 1392, 1396, 1395], 7427 senza; 392 lotti, al più 49 in uscita e 49 in arrivo; calcolo per FPGA [3882, 4203, 3655, 5906, 3554, 4118, 3872, 3929]; registri di rete 255; 153 s
-   X 4000: mandando anche le 2949 parole che nessuno legge: P 6022
+   X 1250: al più 3 lotti per coppia (70 in tutto): P 4163
+   X 1250: al più 6 lotti per coppia (91 in tutto): P 4163
+   X 1250: un lotto per coppia P 4163; un lotto per parola P 4217
+X 1250: P 4163; 106 lotti (di parole non lette 50), al più 14 in uscita e 14 in arrivo; calcolo per FPGA [4002, 3873, 3547, 4161, 3605, 3910, 3850, 3740]; registri di rete 196; 53 s
+   X 2200: al più 3 lotti per coppia (140 in tutto): P 4187
+   X 2200: al più 6 lotti per coppia (247 in tutto): P 4212
+   X 2200: un lotto per coppia P 4590; un lotto per parola P 4194
+X 2200: P 4187; 190 lotti (di parole non lette 50), al più 28 in uscita e 26 in arrivo; calcolo per FPGA [3947, 4050, 3705, 4166, 3525, 3948, 3833, 3831]; registri di rete 196; 87 s
+   X 3150: al più 3 lotti per coppia (168 in tutto): P 5588
+   X 3150: al più 6 lotti per coppia (336 in tutto): P 5232
+   X 3150: un lotto per coppia P 5536; un lotto per parola P 5115
+X 3150: P 5232; 386 lotti (di parole non lette 50), al più 49 in uscita e 49 in arrivo; calcolo per FPGA [4077, 4205, 4126, 5213, 4160, 4164, 4442, 4152]; registri di rete 189; 119 s
+   X 4000: al più 3 lotti per coppia (168 in tutto): P 6409
+   X 4000: al più 6 lotti per coppia (336 in tutto): P 6196
+   X 4000: un lotto per coppia P 6385; un lotto per parola P 5974
+   FPGA 3: core [77] con troppi registri di rete; margine 400: 307, P 6196
+   FPGA 3: core [77] con troppi registri di rete; margine 200: 300, P 6196
+   FPGA 3: core [77] con troppi registri di rete; margine 100: 243, P 6196
+X 4000: P 6196; 386 lotti (di parole non lette 50), al più 49 in uscita e 49 in arrivo; calcolo per FPGA [5087, 5120, 5143, 6188, 5168, 5152, 5458, 5158]; registri di rete 243; 150 s
 calcolo: istruzioni nel core più carico 3178, cammino più lungo 1871
 X 1250: nessun calendario sotto 3178 (decide il calcolo)
 X 2200: nessun calendario sotto 3707 (giro di 3 parole fra le FPGA)

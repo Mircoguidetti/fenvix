@@ -9,7 +9,7 @@ Rocket e divisione sono quelli di A2 (`lab/rtl-fpga/fase3a/a2/`): `rocket.fnx` h
 | `prepara.py` | rifà la compilazione di A2 e salva programma e divisione di ogni FPGA; si ferma se VCPL o parole non sono quelli di A2 |
 | `ridividi.py` | **il rimedio**: prima divide fra i core il lavoro che serve alle altre FPGA, poi il resto (KaHyPar, non modificato) |
 | `rete.py`, `lista.cpp` | il calendario di una FPGA con `XSEND` e `XRCV`, stesse regole del compilatore |
-| `scambio.py`, `insieme.py` | le 8 FPGA insieme: lotti, scadenze, sfasamento, periodo |
+| `scambio.py`, `insieme.py` | le 8 FPGA insieme: lotti, scadenze, periodo (sfasate solo con `--fasi`, per confronto) |
 | `limite.py` | il periodo sotto il quale nessun calendario può scendere con quelle divisioni |
 | `verifica.py`, `controlla.py` | controllo scritto a parte dalle regole dell'ISA: errori, lotti in tempo, registri, cassetta, lunghezza del programma |
 | `rtl_quota.py` | gli scambi del calendario sul caricatore e sull'RTL del core v4 (Verilator) |

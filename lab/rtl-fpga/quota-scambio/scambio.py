@@ -82,9 +82,9 @@ def registri_rete(g, t):
 class Scambio:
     """grafi: 8 Grafo con gli XRCV. lotto: {(FPGA che manda, casella, FPGA che riceve): numero del lotto}; None = uno per coppia."""
 
-    def __init__(self, grafi, lotto=None):
-        self.g = grafi
-        # solo le parole lette da qualche istruzione: le altre (circa 1 su 6) il compilatore di oggi le manda lo stesso
+    def __init__(self, grafi, lotto=None, fasi=False):
+        self.g, self.fasi = grafi, fasi
+        # solo le parole lette da qualche istruzione; le altre (circa 1 su 7) vanno in un lotto a parte: vedi non_lette
         voci = sorted({(*g.f.arrivi[x], g.f.p) for g in grafi for x in g.f.lettori})
         self.voci = voci
         if lotto is None:
@@ -178,32 +178,27 @@ class Scambio:
                 r[self.a == p] = 0
         return fine, s, r
 
-    def con_non_lette(self, t, m, X):
-        """il periodo se si mandano anche le parole che nessuna istruzione legge (come fa il compilatore di oggi), nei lotti già fatti:
-        ognuna nel primo lotto della sua coppia che parte dopo di lei, o nell'ultimo, che allora parte più tardi. Torna (P, parole)."""
-        s, quante = m['s'].copy(), 0
-        for g in self.g:
-            for x, (o, casella) in g.f.arrivi.items():
-                if x in g.f.lettori:
-                    continue
-                quante += 1
-                suoi = np.where((self.da == o) & (self.a == g.f.p))[0]
-                quando = int(t[o][self.g[o].xs[self.g[o].casella == casella][0]])
-                ultimo = suoi[m['s'][suoi].argmax()]
-                s[ultimo] = max(s[ultimo], quando)
-        return periodo_fasi(self.matrice(s, m['r'], X), int(m['fine'].max()))[0], quante
-
     def matrice(self, s, r, X):
         w = np.full((F, F), MENO, np.int64)
         np.maximum.at(w, (self.da, self.a), s + L + X - r)
         return w
 
     def periodo(self, t, X):
-        """(P con le fasi, P senza fasi, fasi, fine per FPGA, s, r)."""
+        """P: il periodo. Senza `fasi` è la regola del contratto (ISA-v4 §5.4): tutte le FPGA partono insieme; con le fasi, sfasate."""
         fine, s, r = self.leggi(t)
         w = self.matrice(s, r, X)
-        P, fase = periodo_fasi(w, int(fine.max()))
-        return dict(P=P, P0=max(int(fine.max()), int(w.max())), fase=fase, fine=fine, s=s, r=r, w=w)
+        P, fase = periodo_fasi(w, int(fine.max())) if self.fasi else (max(int(fine.max()), int(w.max())), np.zeros(F, np.int64))
+        return dict(P=P, fase=fase, fine=fine, s=s, r=r)
+
+    def non_lette(self, P):
+        """le parole che nessuna istruzione legge: il compilatore di oggi le manda lo stesso. Un lotto in più per coppia, con scadenza a fine
+        periodo (nessuna XRCV lo aspetta). Torna (lotto, da, a, scadenze da aggiungere) con questi lotti in coda agli altri."""
+        lotto, coppie = dict(self.lotto), {}
+        for g in self.g:
+            for x, (o, casella) in g.f.arrivi.items():
+                if x not in g.f.lettori:
+                    lotto[o, casella, g.f.p] = coppie.setdefault((o, g.f.p), self.n + len(coppie))
+        return lotto, np.append(self.da, [o for o, _g in coppie]).astype(int), np.append(self.a, [g for _o, g in coppie]).astype(int), [P - 1] * len(coppie)
 
     def raggruppa(self, m, scad, quanti):
         """da un risultato con un lotto per parola (m, scad di `tratta`) al più `quanti` lotti per coppia di FPGA: insieme le parole pronte
@@ -241,7 +236,7 @@ class Scambio:
         self.rinumera(lotto)
         return np.array([nuove[i] for i in range(n)], np.int64)
 
-    def tratta(self, X, giri=40, fasi=True, detto=None, scad=None, fase=None):
+    def tratta(self, X, giri=40, detto=None, scad=None, fase=None):
         """scadenze decise trattando fra chi manda e chi riceve. Ogni giro: la scadenza di un lotto si mette a metà fra il minimo che
         serve a chi manda (dal suo calendario di adesso) e quella del giro prima, e si tiene il giro con il P più piccolo.
         Si parte da `scad` e `fase` se ci sono, se no da 0. Torna (P, scadenze, tempi, misure, giro)."""
@@ -252,14 +247,13 @@ class Scambio:
         for giro in range(giri):
             t = self.calendari(scad, X, fase)
             m = {**self.periodo(t, X), 'fase_usata': fase}
-            chiave = m['P'] if fasi else m['P0']
+            chiave = m['P']
             if meglio is None or chiave < meglio[0]:
                 meglio = (chiave, scad.copy(), t, m, giro)
             if detto:
                 detto(giro, m)
-            if fasi:
-                fase = m['fase']
-            if m['P0' if not fasi else 'P'] <= m['fine'].max():
+            fase = m['fase']
+            if m['P'] <= m['fine'].max():
                 obiettivo = int(m['fine'].max() * .99)
             else:
                 obiettivo = int(.5 * m['fine'].max() + .5 * chiave)

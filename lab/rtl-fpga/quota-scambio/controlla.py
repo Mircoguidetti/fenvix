@@ -44,10 +44,9 @@ if __name__ == '__main__':
         print(f'FPGA {p}: errori {err or 0}; {info}; {conti}{" NON STA: " + str(troppo(conti)) if troppo(conti) else ""}')
     di = lambda o, s, g: (o, g, D['lotto'][o, s, g])
     err, lotti = verifica_lotti([x[0] for x in r], [D['t'][p] for p in range(F)], D['m']['P'], D['X'], D['m']['fase'], di)
-    err0, _l = verifica_lotti([x[0] for x in r], [D['t'][p] for p in range(F)], D['m']['P0'], D['X'], [0] * F, di)
-    male += len(err) + len(err0)
+    male += len(err)
     fine = max(x[3]['fine'] for x in r)
-    print(f'P {D["m"]["P"]} (fasi {D["m"]["fase"].tolist()}), senza fasi {D["m"]["P0"]}; calcolo più lungo {fine}; lotti {len(lotti)}, in ritardo {len(err)} e {len(err0)}, '
+    print(f'P {D["m"]["P"]} (fasi {D["m"]["fase"].tolist()}); calcolo più lungo {fine}; lotti {len(lotti)}, in ritardo {len(err)}, '
           f'margine più piccolo {min(v[2] for v in lotti.values())}; ultimo XSEND {max(v[0] for v in lotti.values())}, '
           f'scadenze da {min(v[1] for v in lotti.values())} a {max(v[1] for v in lotti.values())}')
     print('CONTROLLO: OK' if not male and fine <= D['m']['P'] else f'CONTROLLO: {male} ERRORI')

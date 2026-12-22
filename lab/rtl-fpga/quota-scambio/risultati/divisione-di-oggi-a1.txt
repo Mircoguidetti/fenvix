@@ -1,30 +1,43 @@
-calcolo senza scambio: A2 5040, con queste divisioni 5040 [4327, 3675, 3549, 5040, 3666, 3759, 4129, 3718]; 11 s
-   X 2666: al più 4 lotti per coppia (224 in tutto): P 7041
-   X 2666: al più 7 lotti per coppia (391 in tutto): P 6614
-   X 2666: un lotto per coppia P 6874; un lotto per parola P 6711
-   FPGA 0: core [85, 95] con troppi registri di rete; margine 400: 233, P 6614
-   FPGA 1: core [50] con troppi registri di rete; margine 400: 259, P 6614
-   FPGA 1: core [32, 50] con troppi registri di rete; margine 200: 251, P 6614
-   FPGA 3: core [18, 68] con troppi registri di rete; margine 400: 232, P 6613
-   FPGA 4: core [95] con troppi registri di rete; margine 400: 200, P 6615
-   FPGA 4: core [95] con troppi registri di rete; margine 200: 200, P 6615
-   FPGA 4: core [95] con troppi registri di rete; margine 100: 200, P 6615
-   FPGA 4: core [95] con troppi registri di rete; margine 50: 200, P 6615
-   FPGA 4: core [95] con troppi registri di rete; margine 100: 200, P 6615
-   FPGA 4: core [95] con troppi registri di rete; margine 50: 200, P 6615
-   FPGA 4: core [95] con troppi registri di rete; margine 25: 200, P 6615
-   FPGA 4: core [95] con troppi registri di rete; margine 100: 200, P 6615
-   FPGA 4: core [95] con troppi registri di rete; margine 50: 200, P 6615
-   FPGA 4: core [95] con troppi registri di rete; margine 25: 200, P 6615
-   FPGA 4: core [95] con troppi registri di rete; margine 100: 200, P 6615
-   FPGA 4: core [95] con troppi registri di rete; margine 50: 200, P 6615
-   FPGA 4: core [95] con troppi registri di rete; margine 25: 200, P 6615
-   FPGA 4: core [95] con troppi registri di rete; margine 100: 200, P 6615
-   FPGA 4: core [95] con troppi registri di rete; margine 50: 200, P 6615
-   FPGA 4: core [95] con troppi registri di rete; margine 25: 200, P 6615
-   FPGA 5: core [89] con troppi registri di rete; margine 400: 233, P 6615
-   FPGA 6: core [39, 57, 58] con troppi registri di rete; margine 400: 211, P 6615
-   FPGA 7: core [42] con troppi registri di rete; margine 400: 262, P 6615
-   FPGA 7: core [42] con troppi registri di rete; margine 200: 236, P 6615
-X 2666: P 6615 con le fasi [30, 34, 32, 6, 34, 21, 0, 34], 6649 senza; 391 lotti, al più 49 in uscita e 49 in arrivo; calcolo per FPGA [5110, 5149, 4988, 6535, 5189, 5349, 5233, 4890]; registri di rete 251; 40 s
-   X 2666: mandando anche le 2949 parole che nessuno legge: P 6619
+calcolo senza scambio: A2 5040, con queste divisioni 5040 [4327, 3675, 3549, 5040, 3666, 3759, 4129, 3718]; 10 s
+   X 2666: al più 3 lotti per coppia (168 in tutto): P 6688
+   X 2666: al più 6 lotti per coppia (330 in tutto): P 6554
+   X 2666: un lotto per coppia P 6894; un lotto per parola P 6522
+   FPGA 0: core [85, 95] con troppi registri di rete; margine 400: 244, P 6555
+   FPGA 0: core [85, 95] con troppi registri di rete; margine 200: 246, P 6555
+   FPGA 0: core [85, 95] con troppi registri di rete; margine 100: 244, P 6555
+   FPGA 0: core [85, 95] con troppi registri di rete; margine 50: 241, P 6555
+   FPGA 0: core [85, 95] con troppi registri di rete; margine 100: 244, P 6555
+   FPGA 0: core [85, 95] con troppi registri di rete; margine 50: 241, P 6555
+   FPGA 0: core [85, 95] con troppi registri di rete; margine 25: 242, P 6555
+   FPGA 0: core [85, 95] con troppi registri di rete; margine 100: 244, P 6555
+   FPGA 0: core [85, 95] con troppi registri di rete; margine 50: 241, P 6555
+   FPGA 0: core [85, 95] con troppi registri di rete; margine 25: 242, P 6555
+   FPGA 0: core [85, 95] con troppi registri di rete; margine 100: 244, P 6555
+   FPGA 0: core [85, 95] con troppi registri di rete; margine 50: 241, P 6555
+   FPGA 0: core [85, 95] con troppi registri di rete; margine 25: 242, P 6555
+   FPGA 0: core [85, 95] con troppi registri di rete; margine 100: 244, P 6555
+   FPGA 0: core [85, 95] con troppi registri di rete; margine 50: 241, P 6555
+   FPGA 0: core [85, 95] con troppi registri di rete; margine 25: 242, P 6555
+   FPGA 1: core [50] con troppi registri di rete; margine 400: 256, P 6555
+   FPGA 3: core [18, 68] con troppi registri di rete; margine 400: 244, P 6555
+   FPGA 4: core [95] con troppi registri di rete; margine 400: 240, P 6558
+   FPGA 4: core [95] con troppi registri di rete; margine 200: 240, P 6558
+   FPGA 4: core [95] con troppi registri di rete; margine 100: 240, P 6558
+   FPGA 4: core [95] con troppi registri di rete; margine 50: 240, P 6558
+   FPGA 4: core [95] con troppi registri di rete; margine 100: 240, P 6558
+   FPGA 4: core [95] con troppi registri di rete; margine 50: 240, P 6558
+   FPGA 4: core [95] con troppi registri di rete; margine 25: 241, P 6558
+   FPGA 4: core [95] con troppi registri di rete; margine 100: 240, P 6558
+   FPGA 4: core [95] con troppi registri di rete; margine 50: 240, P 6558
+   FPGA 4: core [95] con troppi registri di rete; margine 25: 241, P 6558
+   FPGA 4: core [95] con troppi registri di rete; margine 100: 240, P 6558
+   FPGA 4: core [95] con troppi registri di rete; margine 50: 240, P 6558
+   FPGA 4: core [95] con troppi registri di rete; margine 25: 241, P 6558
+   FPGA 4: core [95] con troppi registri di rete; margine 100: 240, P 6558
+   FPGA 4: core [95] con troppi registri di rete; margine 50: 240, P 6558
+   FPGA 4: core [95] con troppi registri di rete; margine 25: 241, P 6558
+   FPGA 5: core [89] con troppi registri di rete; margine 400: 246, P 6558
+   FPGA 6: core [39, 57, 58] con troppi registri di rete; margine 400: 215, P 6558
+   FPGA 7: core [42] con troppi registri di rete; margine 400: 268, P 6558
+   FPGA 7: core [42] con troppi registri di rete; margine 200: 239, P 6558
+X 2666: P 6558; 380 lotti (di parole non lette 50), al più 49 in uscita e 49 in arrivo; calcolo per FPGA [5017, 4653, 4483, 6511, 4691, 4710, 4645, 4482]; registri di rete 256; 44 s

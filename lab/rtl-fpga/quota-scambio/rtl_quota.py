@@ -20,7 +20,7 @@ F, L = 8, 14
 
 
 def programma(sc, t, P, X, Q=4):
-    """sc: Scambio; t: tempi delle 8 FPGA; P: periodo; X: cicli di scambio scritti nel file (con le fasi 1: le fasi il
+    """sc: Scambio; t: tempi delle 8 FPGA; P: periodo; X: cicli di scambio scritti nel file, con cui il caricatore controlla le scadenze (con le fasi 1: le fasi il
     contratto non le sa, e chi controlla i lotti in tempo è l'RTL). Torna (doc, istruzioni)."""
     istr, regs, init = collections.defaultdict(list), {}, collections.defaultdict(list)
     quando, usati = {}, collections.Counter()
@@ -49,7 +49,7 @@ def programma(sc, t, P, X, Q=4):
     voci = collections.defaultdict(list)
     for (o, s, q), i in sc.lotto.items():
         voci[i].append((quando[o, s], dict(casella=s, stato=[f'r{o}_{s}', 0], posti=posti[o, s, q])))
-    lotti = [dict(tipo='stato', da=int(sc.da[i]), a=int(sc.a[i]), scadenza=primo[i], voci=[v for _q, v in sorted(voci[i], key=lambda x: x[0])])
+    lotti = [dict(tipo='stato', da=int(sc.da[i]), a=int(sc.a[i]), scadenza=primo.get(i, P - 1), voci=[v for _q, v in sorted(voci[i], key=lambda x: x[0])])
              for i in range(sc.n)]
     doc, parole = prove4.a_mano(CONF, istr, lotti, X=X, Q=Q, F=F, vcpl=P, registri=regs, cassetta=cassetta)
     for k in doc['core']:
@@ -89,7 +89,8 @@ def main():
     d = pickle.load(open(sys.argv[1], 'rb'))
     T, P = int(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else int(d['m']['P'])
     t0 = time.time()
-    car = caricatore(Salvato(d), d['t'], P)
+    sfasate = bool(d['m']['fase'].any())
+    car = caricatore(Salvato(d), d['t'], P, 1 if sfasate else d['X'])
     print(f'P {P}, trasporto {T}, X usato nel calendario {d["X"]}; caricatore: scambio al più {car.scambio_massimo(T, CONF["DP"])} '
           f'(senza trasporto {car.scambio_massimo(0, CONF["DP"])}), passi di raccolta {max(map(len, car.raccolta.values()))}, '
           f'di consegna {max(map(len, car.consegna.values()))}, coda degli XSEND {max(car.picco.values())}; {time.time() - t0:.0f} s', flush=True)
