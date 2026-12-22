@@ -84,11 +84,11 @@ BEGIN {
   V[1] = 4450; V[2] = 5040; T[1] = 3.56; T[2] = 7.51; S[1] = 380; S[2] = 787; K[1] = 692; K[2] = 1228
   N[1] = "leggero"; N[2] = "pesante"; F = 250
   if (misure) { split(misure, u, " "); r = 1e9
-    for (i = 1; i <= 2; i++) { tb[i] = strada_b(V[i], u[2], 11.25, 787 * 3.32, u[3] / 100, 336 * 3.32)
-      tc[i] = strada_c(V[i], u[1], 11.25 + (787 * 3.32 + 17) / u[1], u[3] / 100, u[4] / 100, 1 + u[5] / 100); r = min(r, tb[i] / tc[i]) }
+    for (i = 1; i <= 2; i++) { pb[i] = strada_b(V[i], u[2], 11.25, 787 * 3.32, u[3] / 100, 336 * 3.32)
+      pc[i] = strada_c(V[i], u[1], 11.25 + (787 * 3.32 + 17) / u[1], u[3] / 100, u[4] / 100, 1 + u[5] / 100); r = min(r, pb[i] / pc[i]) }
     printf "lr10, 320 core, pesante: R %.3f, quindi %s; margine sull'obiettivo: ", r, r >= .95 ? "v4" : "B"
-    apri(); vedi(m_(tb[1])); vedi(m_(tb[2])); printf "B %s, ", campo(2)
-    apri(); vedi(m_(tc[1])); vedi(m_(tc[2])); print "C " campo(2); exit }
+    apri(); vedi(m_(pb[1])); vedi(m_(pb[2])); printf "B %s, ", campo(2)
+    apri(); vedi(m_(pc[1])); vedi(m_(pc[2])); print "C " campo(2); exit }
   split("B/A|C/A|C/B|C/B d 20|C/B d 40|C/B X caricatore|C/B VCPL +10|C/B d 20 VCPL +10|C/B X caricatore VCPL +10", R, "|")
   print "1. X (cicli) e punto del calcolo entro cui deve partire l'ultimo valore perché la v4 nasconda tutto, con d = 0"
   for (j = 1; j <= 2; j++) for (w = 1; w <= 2; w++) { x = T[j] + (w == 1 ? S[j] + 17 : K[j]) / F
