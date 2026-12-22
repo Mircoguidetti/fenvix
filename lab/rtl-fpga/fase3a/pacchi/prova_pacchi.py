@@ -267,6 +267,8 @@ def casi_apposta():
             fpga_giusta(f, doc, info, 2)
             if info['pacchi']['nell_indirizzo'] != ['x/tl2axi4/count']:
                 raise Sbagliato(f"caso R1: esclusi {info['pacchi']['nell_indirizzo']}")
+            if list(info['pacchi']['mappa']) != ['x/tl2axi4/count_1']:      # l'altro si impacchetta davvero
+                raise Sbagliato(f"caso R1: impacchettati {sorted(info['pacchi']['mappa'])}")
             fatti += 1
     # non accettati e bus ignorati: ognuno compila (non si ferma) ed è giusto
     cattivi = 0
@@ -291,6 +293,19 @@ def casi_apposta():
         except CP.CF.ErroreCompilaFpga:
             continue
         raise Sbagliato('divisione di un altro FNX-IR accettata')
+    # nomi riservati: si ferma con ErrorePacchi (mai un altro errore, mai un programma sbagliato)
+    for nome in ('anticipa/x', 'x/tl2axi4/count_pacco_0'):
+        g = fnx.leggi_testo(f.testo())
+        r = g.registro(nome, 1, 0)
+        g.prossimo(r, r)
+        g.uscita('or', r)
+        g = fnx.leggi_testo(g.testo())
+        try:
+            CP.compila_fpga_pacchi(g, 2, pacchi=True, k=1, L=3, tab=TAB)
+        except CP.ErrorePacchi:
+            CP.CF.compila_fpga(g, 2, k=1, L=3, tab=TAB)              # spenta compila
+            continue
+        raise Sbagliato(f'nome riservato {nome}: non si ferma con ErrorePacchi')
     return fatti, cattivi
 
 
@@ -356,6 +371,8 @@ def main():
         print(f'prova 1 e 4 (spenta; senza contatori pacchi=True): {stessi} circuiti con lo stesso sha256')
         conti = prova_contatori(n)
         print(f'prova 3 (contatori): {conti}')
+        if conti['pacchi'] < conti['compilati'] or conti['bus_divisi'] == 0:     # l'opzione impacchetta davvero
+            raise Sbagliato(f"prova 3: troppo pochi pacchi ({conti['pacchi']}) o nessun bus diviso")
         fatti, cattivi = casi_apposta()
         print(f'prova 3 (casi fatti apposta): caso R1 giusto su {fatti} divisioni; {cattivi} circuiti con contatori '
               'non accettati o bus ignorati compilati e giusti')

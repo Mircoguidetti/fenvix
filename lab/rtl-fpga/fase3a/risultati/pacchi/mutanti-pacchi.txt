@@ -11,5 +11,6 @@ PRESO  divisione non fissata  (Sbagliato: senza contatori, seme 1: pacchi=True d
 PRESO  divisione oggetto ignorata  (Sbagliato: contatori, seme 5 (F 8, oggetto, catene True, solo_tagliate True): d0 non è la divisione a)
 PRESO  spenta con catene spente  (Sbagliato: spenta, seme 2: sha diverso)
 PRESO  controllo dell impronta tolto  (Sbagliato: divisione di un altro FNX-IR accettata)
-mutanti presi: 12 su 12
+PRESO  niente impacchettato (tutti non accettati)  (Sbagliato: caso R1: impacchettati [])
+mutanti presi: 13 su 13
 esito 0
