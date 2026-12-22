@@ -1,6 +1,8 @@
 # Moduli piccoli per le fermate del convertitore di N5 (22/12/2026)
 
-Comando, dalla cartella del repository, con `source /home/claude/strumenti/ambiente.sh`:
+Tutti i casi si rifanno con `bash rifai.sh CARTELLA` (esce con 0 solo se ogni esito è quello della tabella).
+
+Comando per un caso, dalla cartella del repository, con `source /home/claude/strumenti/ambiente.sh`:
 
     PATH=/home/claude/strumenti/venv/bin:$PATH python -I lab/rtl-fpga/n5-clock/fnxir2/converti2.py verilog FILE --top TOP --clock clk=2 -o OUT
 
