@@ -440,7 +440,9 @@ def prova_avvio_pcis():
 
 def prova_avvio_ocl_durante_pcis():
     """avvio dall'OCL (0x44 e indiretto) con una scrittura PCIS non finita: rifiutato con il bit 2; fnxh_aspetta
-    torna EAVVIO (R3); i dati della scrittura PCIS arrivano tutti"""
+    torna EAVVIO (R3); i dati della scrittura PCIS arrivano tutti. Il rifiuto vale solo per `avvio`: le scritture
+    indirette nei core, le scritture dirette e indirette negli altri registri della macchina e le letture (anche di
+    `avvio`) vanno"""
     m = macchina(vcpl=50)
     P = Porta(m)
     a = ind(0, 0, 1700)
@@ -462,12 +464,26 @@ def prova_avvio_ocl_durante_pcis():
     P.durante([(0, G['OCL_IND_ADDR'], ind(0, 0, 1793)), (0, G['OCL_IND_WLO'], 0x1ABCD), (0, G['OCL_IND_WHI'], 0),
                (0, G['OCL_IND_CMD'], 1), (0, G['OCL_IND_ADDR'], A_MACCH(1)), (0, G['OCL_IND_CMD'], 0),
                (1, G['OCL_IND_RLO'], 0)])
-    vals = [0x10000 + 5 * i for i in range(64)]       # 8 battute: un'operazione dopo ognuna
+    vals = [0x10000 + 5 * i for i in range(64)]       # 9 battute (il byte 13.600 non è allineato a 64): 7 operazioni
     P.dma_w(byte(a), parole64(vals))
     ris = P.durante_ris()
     assert len(ris) == 7 and ris[6] == 0, ris           # `avvio` si legge 0 (CL.md §1), non il dato di prima
     assert P.err_cl() == 0 and P.err_m() == 0 and P.nvc() == n0
     assert P.hr(ind(0, 0, 1793)) == 0x1ABCD and [P.hr(a + i) for i in range(64)] == vals
+    # gli altri registri della macchina durante una scrittura PCIS (B1 dei due revisori, giro 4): VCPL scritto
+    # dall'OCL diretto e indiretto, letto dopo ognuna; `avvio` letto diretto (0); errori (k = 3, bit 0 a 1) scritti
+    M = G['OCL_MACCH']
+    P.w(M, 50)
+    P.durante([(0, M, 77), (1, M, 0), (0, G['OCL_IND_ADDR'], A_MACCH(0)), (0, G['OCL_IND_WLO'], 66),
+               (0, G['OCL_IND_WHI'], 0), (0, G['OCL_IND_CMD'], 1), (1, M, 0), (1, M + 4, 0), (0, M + 12, 0)])
+    vals = [0x0F000 + 3 * i for i in range(80)]        # 11 battute: 9 operazioni
+    n0 = P.nvc()
+    P.dma_w(byte(a), parole64(vals))
+    ris = P.durante_ris()
+    assert len(ris) == 9 and ris[1] == 77 and ris[6] == 66 and ris[7] == 0, ris
+    assert P.err_cl() == 0 and P.err_m() == 0 and P.nvc() == n0 and P.r(M) == 66
+    assert [P.hr(a + i) for i in range(80)] == vals
+    P.w(M, 50)
     # a PCIS fermo lo stesso avvio va
     n0 = P.nvc()
     P.w(0x44, 1)
