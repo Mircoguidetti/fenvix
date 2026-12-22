@@ -1,0 +1,283 @@
+# Uscite di xrcv.py (MISURATO, 22/12/2026): Rocket a 64 core (FNX-IR sha256 cc58e7341675cf68..., lo stesso di PIANO-A2.md), A2, divisione (a), 8 FPGA, L = 14.
+# VCPL di oggi: lab/rtl-fpga/fase3a/risultati/a2-misura/A2-k<k>-a-<ordine>.txt. Prova dei programmi: xrcv.py prova, 120 su 120 uguali all'interprete per ogni tetto.
+# modo tetto | core per FPGA | ordine | VCPL di oggi -> con le XRCV | crescita | XRCV nel core più carico | registri della rete vivi insieme, al massimo
+propria 0 | 96 | a0 | 4605 -> 4799 | +4.2 % | 542 | 129
+sparsa 192 | 96 | a0 | 4605 -> 4779 | +3.8 % | 192 | 315
+sparsa 64 | 96 | a0 | 4605 -> 4669 | +1.4 % | 64 | 391
+sparsa 192 | 96 | a1 | 5040 -> 5225 | +3.7 % | 192 | 319
+sparsa 192 | 96 | a2 | 4450 -> 4642 | +4.3 % | 192 | 274
+sparsa 192 | 80 | a0 | 5266 -> 6080 | +15.5 % | 192 | 293
+sparsa 128 | 80 | a0 | 5266 -> 5396 | +2.5 % | 128 | 333
+sparsa 64 | 80 | a0 | 5266 -> 5948 | +13.0 % | 64 | 390
+sparsa 192 | 80 | a1 | 4980 -> 5149 | +3.4 % | 192 | 254
+sparsa 192 | 80 | a2 | 5763 -> 5955 | +3.3 % | 192 | 332
+
+## propria 0, k 96, a0
+circuito A2
+k 96
+divisione a
+id a0
+metodo fissa
+km1 114519.0
+vcpl 4799
+vcpl_senza_sposta 5311
+vcpl_fpga 3924 4799 3548 4366 3594 4012 4429 4266
+spostate 3:5311->tenuto 4:5081->tenuto 2:5007->tenuto 6:5002->tenuto 1:4799->no
+parole_scambiate 20165
+parole_conto_mio 20165
+parole_contatori 994
+parole_stretti 10315
+registri_nuovi 140
+istruzioni_fpga 284947 285572 274112 268413 284666 286015 281955 271538
+modo propria 0
+fpga_0 vcpl 3924 xrcv 2170 al_massimo_in_un_core 542 spostate 0 registri_rete_vivi 61
+fpga_1 vcpl 4799 xrcv 2231 al_massimo_in_un_core 466 spostate 0 registri_rete_vivi 62
+fpga_2 vcpl 3548 xrcv 2493 al_massimo_in_un_core 341 spostate 0 registri_rete_vivi 129
+fpga_3 vcpl 4366 xrcv 2541 al_massimo_in_un_core 421 spostate 0 registri_rete_vivi 81
+fpga_4 vcpl 3594 xrcv 2474 al_massimo_in_un_core 356 spostate 0 registri_rete_vivi 83
+fpga_5 vcpl 4012 xrcv 2215 al_massimo_in_un_core 417 spostate 0 registri_rete_vivi 57
+fpga_6 vcpl 4429 xrcv 2456 al_massimo_in_un_core 405 spostate 0 registri_rete_vivi 103
+fpga_7 vcpl 4266 xrcv 1985 al_massimo_in_un_core 532 spostate 0 registri_rete_vivi 52
+
+## sparsa 192, k 96, a0
+circuito A2
+k 96
+divisione a
+id a0
+metodo fissa
+km1 114519.0
+vcpl 4779
+vcpl_senza_sposta 5234
+vcpl_fpga 3735 4525 4779 4289 4703 3794 4711 3945
+spostate 3:5234->tenuto 2:4779->no
+parole_scambiate 20165
+parole_conto_mio 20165
+parole_contatori 994
+parole_stretti 10315
+registri_nuovi 140
+istruzioni_fpga 285541 286238 270280 269072 283404 286626 280837 272314
+modo sparsa 192
+fpga_0 vcpl 3735 xrcv 2159 al_massimo_in_un_core 192 spostate 696 registri_rete_vivi 248
+fpga_1 vcpl 4525 xrcv 2223 al_massimo_in_un_core 192 spostate 744 registri_rete_vivi 156
+fpga_2 vcpl 4779 xrcv 2175 al_massimo_in_un_core 192 spostate 687 registri_rete_vivi 217
+fpga_3 vcpl 4289 xrcv 2539 al_massimo_in_un_core 192 spostate 693 registri_rete_vivi 255
+fpga_4 vcpl 4703 xrcv 2107 al_massimo_in_un_core 192 spostate 775 registri_rete_vivi 315
+fpga_5 vcpl 3794 xrcv 2212 al_massimo_in_un_core 192 spostate 642 registri_rete_vivi 151
+fpga_6 vcpl 4711 xrcv 2208 al_massimo_in_un_core 192 spostate 744 registri_rete_vivi 201
+fpga_7 vcpl 3945 xrcv 1978 al_massimo_in_un_core 192 spostate 841 registri_rete_vivi 210
+
+## sparsa 64, k 96, a0
+circuito A2
+k 96
+divisione a
+id a0
+metodo fissa
+km1 114519.0
+vcpl 4669
+vcpl_senza_sposta 5163
+vcpl_fpga 3735 4420 4669 4212 4611 3719 4590 3838
+spostate 3:5163->tenuto 2:4669->no
+parole_scambiate 20165
+parole_conto_mio 20165
+parole_contatori 994
+parole_stretti 10315
+registri_nuovi 140
+istruzioni_fpga 286226 287044 271091 270225 284091 287453 281614 272978
+modo sparsa 64
+fpga_0 vcpl 3735 xrcv 2153 al_massimo_in_un_core 64 spostate 1449 registri_rete_vivi 343
+fpga_1 vcpl 4420 xrcv 2211 al_massimo_in_un_core 64 spostate 1528 registri_rete_vivi 280
+fpga_2 vcpl 4669 xrcv 2049 al_massimo_in_un_core 64 spostate 1507 registri_rete_vivi 244
+fpga_3 vcpl 4212 xrcv 2466 al_massimo_in_un_core 64 spostate 1885 registri_rete_vivi 231
+fpga_4 vcpl 4611 xrcv 2104 al_massimo_in_un_core 64 spostate 1449 registri_rete_vivi 391
+fpga_5 vcpl 3719 xrcv 2197 al_massimo_in_un_core 64 spostate 1425 registri_rete_vivi 247
+fpga_6 vcpl 4590 xrcv 2190 al_massimo_in_un_core 64 spostate 1554 registri_rete_vivi 329
+fpga_7 vcpl 3838 xrcv 1973 al_massimo_in_un_core 64 spostate 1481 registri_rete_vivi 296
+
+## sparsa 192, k 96, a1
+circuito A2
+k 96
+divisione a
+id a1
+metodo fissa
+km1 114519.0
+vcpl 5225
+vcpl_senza_sposta 5357
+vcpl_fpga 4478 3888 3754 5225 3878 3958 4259 3900
+spostate 3:5357->tenuto
+parole_scambiate 20165
+parole_conto_mio 20165
+parole_contatori 994
+parole_stretti 10315
+registri_nuovi 140
+istruzioni_fpga 286264 285746 270130 272319 283737 286459 280590 272223
+modo sparsa 192
+fpga_0 vcpl 4478 xrcv 2157 al_massimo_in_un_core 192 spostate 931 registri_rete_vivi 291
+fpga_1 vcpl 3888 xrcv 2219 al_massimo_in_un_core 192 spostate 755 registri_rete_vivi 184
+fpga_2 vcpl 3754 xrcv 2013 al_massimo_in_un_core 192 spostate 718 registri_rete_vivi 184
+fpga_3 vcpl 5225 xrcv 2492 al_massimo_in_un_core 192 spostate 611 registri_rete_vivi 319
+fpga_4 vcpl 3878 xrcv 2106 al_massimo_in_un_core 192 spostate 911 registri_rete_vivi 181
+fpga_5 vcpl 3958 xrcv 2195 al_massimo_in_un_core 192 spostate 727 registri_rete_vivi 206
+fpga_6 vcpl 4259 xrcv 2212 al_massimo_in_un_core 192 spostate 813 registri_rete_vivi 240
+fpga_7 vcpl 3900 xrcv 1977 al_massimo_in_un_core 192 spostate 723 registri_rete_vivi 237
+
+## sparsa 192, k 96, a2
+circuito A2
+k 96
+divisione a
+id a2
+metodo fissa
+km1 114519.0
+vcpl 4642
+vcpl_senza_sposta 4756
+vcpl_fpga 3543 3778 4525 4513 3531 4504 4642 3832
+spostate 3:4756->tenuto 6:4642->no
+parole_scambiate 20165
+parole_conto_mio 20165
+parole_contatori 994
+parole_stretti 10315
+registri_nuovi 140
+istruzioni_fpga 285363 285402 270108 272782 283591 286749 280664 271780
+modo sparsa 192
+fpga_0 vcpl 3543 xrcv 2160 al_massimo_in_un_core 192 spostate 707 registri_rete_vivi 152
+fpga_1 vcpl 3778 xrcv 2209 al_massimo_in_un_core 192 spostate 733 registri_rete_vivi 179
+fpga_2 vcpl 4525 xrcv 2019 al_massimo_in_un_core 192 spostate 705 registri_rete_vivi 173
+fpga_3 vcpl 4513 xrcv 2518 al_massimo_in_un_core 192 spostate 709 registri_rete_vivi 274
+fpga_4 vcpl 3531 xrcv 2111 al_massimo_in_un_core 192 spostate 853 registri_rete_vivi 251
+fpga_5 vcpl 4504 xrcv 2190 al_massimo_in_un_core 192 spostate 726 registri_rete_vivi 187
+fpga_6 vcpl 4642 xrcv 2205 al_massimo_in_un_core 192 spostate 652 registri_rete_vivi 210
+fpga_7 vcpl 3832 xrcv 1974 al_massimo_in_un_core 192 spostate 482 registri_rete_vivi 150
+
+## sparsa 192, k 80, a0
+circuito A2
+k 80
+divisione a
+id a0
+metodo fissa
+km1 114519.0
+vcpl 6080
+vcpl_senza_sposta 6080
+vcpl_fpga 4351 4178 4150 6080 4417 4178 4883 4244
+spostate 3:6080->no
+parole_scambiate 20165
+parole_conto_mio 20165
+parole_contatori 994
+parole_stretti 10315
+registri_nuovi 140
+istruzioni_fpga 284791 284841 269326 268511 282886 285727 279846 271353
+modo sparsa 192
+fpga_0 vcpl 4351 xrcv 2164 al_massimo_in_un_core 192 spostate 921 registri_rete_vivi 204
+fpga_1 vcpl 4178 xrcv 2190 al_massimo_in_un_core 192 spostate 805 registri_rete_vivi 167
+fpga_2 vcpl 4150 xrcv 2016 al_massimo_in_un_core 192 spostate 668 registri_rete_vivi 175
+fpga_3 vcpl 6080 xrcv 2503 al_massimo_in_un_core 192 spostate 880 registri_rete_vivi 207
+fpga_4 vcpl 4417 xrcv 2108 al_massimo_in_un_core 192 spostate 893 registri_rete_vivi 293
+fpga_5 vcpl 4178 xrcv 2190 al_massimo_in_un_core 192 spostate 805 registri_rete_vivi 167
+fpga_6 vcpl 4883 xrcv 2191 al_massimo_in_un_core 192 spostate 913 registri_rete_vivi 176
+fpga_7 vcpl 4244 xrcv 1974 al_massimo_in_un_core 192 spostate 767 registri_rete_vivi 209
+
+## sparsa 128, k 80, a0
+circuito A2
+k 80
+divisione a
+id a0
+metodo fissa
+km1 114519.0
+vcpl 5396
+vcpl_senza_sposta 6016
+vcpl_fpga 4301 4143 4125 5396 4378 4111 4874 4212
+spostate 3:6016->tenuto
+parole_scambiate 20165
+parole_conto_mio 20165
+parole_contatori 994
+parole_stretti 10315
+registri_nuovi 140
+istruzioni_fpga 285086 285212 269673 271324 283161 286008 280152 271728
+modo sparsa 128
+fpga_0 vcpl 4301 xrcv 2160 al_massimo_in_un_core 128 spostate 1225 registri_rete_vivi 274
+fpga_1 vcpl 4143 xrcv 2220 al_massimo_in_un_core 128 spostate 1132 registri_rete_vivi 291
+fpga_2 vcpl 4125 xrcv 2016 al_massimo_in_un_core 128 spostate 1011 registri_rete_vivi 225
+fpga_3 vcpl 5396 xrcv 2481 al_massimo_in_un_core 128 spostate 1372 registri_rete_vivi 230
+fpga_4 vcpl 4378 xrcv 2104 al_massimo_in_un_core 128 spostate 1204 registri_rete_vivi 333
+fpga_5 vcpl 4111 xrcv 2190 al_massimo_in_un_core 128 spostate 1115 registri_rete_vivi 242
+fpga_6 vcpl 4874 xrcv 2187 al_massimo_in_un_core 128 spostate 1217 registri_rete_vivi 237
+fpga_7 vcpl 4212 xrcv 1970 al_massimo_in_un_core 128 spostate 1129 registri_rete_vivi 262
+
+## sparsa 64, k 80, a0
+circuito A2
+k 80
+divisione a
+id a0
+metodo fissa
+km1 114519.0
+vcpl 5948
+vcpl_senza_sposta 5948
+vcpl_fpga 4318 4143 4100 5948 4378 4152 4827 4222
+spostate 3:5948->no
+parole_scambiate 20165
+parole_conto_mio 20165
+parole_contatori 994
+parole_stretti 10315
+registri_nuovi 140
+istruzioni_fpga 285430 285646 270088 269623 283518 286380 280552 272118
+modo sparsa 64
+fpga_0 vcpl 4318 xrcv 2157 al_massimo_in_un_core 64 spostate 1565 registri_rete_vivi 306
+fpga_1 vcpl 4143 xrcv 2215 al_massimo_in_un_core 64 spostate 1585 registri_rete_vivi 338
+fpga_2 vcpl 4100 xrcv 2008 al_massimo_in_un_core 64 spostate 1419 registri_rete_vivi 236
+fpga_3 vcpl 5948 xrcv 2463 al_massimo_in_un_core 64 spostate 1948 registri_rete_vivi 238
+fpga_4 vcpl 4378 xrcv 2099 al_massimo_in_un_core 64 spostate 1574 registri_rete_vivi 390
+fpga_5 vcpl 4152 xrcv 2185 al_massimo_in_un_core 64 spostate 1512 registri_rete_vivi 298
+fpga_6 vcpl 4827 xrcv 2186 al_massimo_in_un_core 64 spostate 1659 registri_rete_vivi 282
+fpga_7 vcpl 4222 xrcv 1970 al_massimo_in_un_core 64 spostate 1513 registri_rete_vivi 309
+
+## sparsa 192, k 80, a1
+circuito A2
+k 80
+divisione a
+id a1
+metodo fissa
+km1 114519.0
+vcpl 5149
+vcpl_senza_sposta 5911
+vcpl_fpga 4337 4108 3965 5149 4234 4147 4918 3926
+spostate 3:5911->tenuto
+parole_scambiate 20165
+parole_conto_mio 20165
+parole_contatori 994
+parole_stretti 10315
+registri_nuovi 140
+istruzioni_fpga 284948 284778 269659 270111 282769 285662 279780 271756
+modo sparsa 192
+fpga_0 vcpl 4337 xrcv 2153 al_massimo_in_un_core 192 spostate 989 registri_rete_vivi 232
+fpga_1 vcpl 4108 xrcv 2211 al_massimo_in_un_core 192 spostate 767 registri_rete_vivi 192
+fpga_2 vcpl 3965 xrcv 2010 al_massimo_in_un_core 192 spostate 692 registri_rete_vivi 224
+fpga_3 vcpl 5149 xrcv 2482 al_massimo_in_un_core 192 spostate 898 registri_rete_vivi 254
+fpga_4 vcpl 4234 xrcv 2114 al_massimo_in_un_core 192 spostate 862 registri_rete_vivi 213
+fpga_5 vcpl 4147 xrcv 2196 al_massimo_in_un_core 192 spostate 757 registri_rete_vivi 169
+fpga_6 vcpl 4918 xrcv 2193 al_massimo_in_un_core 192 spostate 932 registri_rete_vivi 186
+fpga_7 vcpl 3926 xrcv 1966 al_massimo_in_un_core 192 spostate 675 registri_rete_vivi 243
+
+## sparsa 192, k 80, a2
+circuito A2
+k 80
+divisione a
+id a2
+metodo fissa
+km1 114519.0
+vcpl 5955
+vcpl_senza_sposta 5955
+vcpl_fpga 4207 4110 4053 5955 4161 4712 5040 5105
+spostate 3:5955->no
+parole_scambiate 20165
+parole_conto_mio 20165
+parole_contatori 994
+parole_stretti 10315
+registri_nuovi 140
+istruzioni_fpga 284575 284813 269608 268598 282949 285773 279987 271612
+modo sparsa 192
+fpga_0 vcpl 4207 xrcv 2161 al_massimo_in_un_core 192 spostate 759 registri_rete_vivi 169
+fpga_1 vcpl 4110 xrcv 2210 al_massimo_in_un_core 192 spostate 908 registri_rete_vivi 332
+fpga_2 vcpl 4053 xrcv 2014 al_massimo_in_un_core 192 spostate 712 registri_rete_vivi 182
+fpga_3 vcpl 5955 xrcv 2505 al_massimo_in_un_core 192 spostate 845 registri_rete_vivi 287
+fpga_4 vcpl 4161 xrcv 2109 al_massimo_in_un_core 192 spostate 916 registri_rete_vivi 199
+fpga_5 vcpl 4712 xrcv 2199 al_massimo_in_un_core 192 spostate 789 registri_rete_vivi 183
+fpga_6 vcpl 5040 xrcv 2200 al_massimo_in_un_core 192 spostate 936 registri_rete_vivi 192
+fpga_7 vcpl 5105 xrcv 1975 al_massimo_in_un_core 192 spostate 698 registri_rete_vivi 237

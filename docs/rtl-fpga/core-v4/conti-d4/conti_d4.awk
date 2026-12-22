@@ -9,10 +9,11 @@ function strada_b(v, f, tx, s, q, passi,   fermo, consegnato, ultimo) {
   fermo = v / f; consegnato = fermo + (passi + 28) / f; if (q * v < 77 * 14) q = 77 * 14 / v; ultimo = (q * v + 14 + s) / f + tx
   return min(strada_a(v, f, tx, s), (consegnato > ultimo ? consegnato : ultimo) + 4 / f) }
 function strada_c(v, f, x, q, d, cresce, volo,   lo, hi, m, k, s, r) {
+  if (v in VQ) v = VQ[v]                                        # il VCPL di oggi diventa quello della v4 (vuota con -v misure)
   s = q * v * cresce; r = d * v * cresce; if (volo == 2) { s = v; r = v }; if (s - r < CAT * 14) r = s - CAT * 14
   lo = 0; hi = 1000
   for (k = 0; k < 80; k++) { m = (lo + hi) / 2
-    if (m * f >= v * cresce + 28 && s / f + 14 / f + x <= m + r / f) hi = m; else lo = m }
+    if (m * f >= v * cresce && s / f + 14 / f + x <= m + r / f) hi = m; else lo = m }
   return hi }
 function minimo_b(v, t, tx, s, q, passi,   lo, hi, m, k) {
   lo = 1; hi = 5000
@@ -70,7 +71,7 @@ function erre(q, d, g, cat,   i, m) { CAT = cat; m = 1e9
 function lunga(   g, q, d, cala, uguale, zero) { uguale = zero = 9
   for (g = 0; g <= 10; g += 5) for (q = 40; q <= 100; q += 20) for (d = 0; d <= 40; d += 20) {
     cala = max(cala, erre(q, d, g, 58) - erre(q, d, g, 78)); if (!d) zero = min(zero, erre(q, d, g, 58)); if (d && !g) uguale = min(uguale, erre(q, d, g, 78)) }
-  printf "con il tratto lungo della catena (1078 cicli) R scende al massimo di %.2f; a VCPL uguale e d almeno 20 %% il più basso è %.2f; il più basso di tutti a d 0, VCPL +10 %%: %.3f\n", cala, uguale, zero }
+  printf "con il tratto lungo della catena (1078 cicli) R scende al massimo di %.2f; con il VCPL misurato e d almeno 20 %% il più basso è %.2f; il più basso di tutti a d 0, VCPL +10 %%: %.3f\n", cala, uguale, zero }
 function regola_(   g, q, d, i, r, m, x) {
   print "4c. La regola: R = C/B su lr10, 266 e 320 core, pesante, A2 toglie, il più basso fra i quattro VCPL"
   x = 11.25 + (787 * 3.32 + 17) / F
@@ -84,6 +85,7 @@ function regola_(   g, q, d, i, r, m, x) {
     for (i = 1; i <= 4; i++) m = min(m, strada_b(V[i], F, 11.25, 787 * 3.32, q / 100, 336 * 3.32) / strada_c(V[i], F, 11.25 + 1228 * 3.32 / F, q / 100, d / 100, 1))
     r = r (r ? "; " : "") sprintf("q %d d %d %.2f", q, d, m) }
   print "VCPL +0 %, compilato con l'X prudente del caricatore: " r
+  apri(); for (i = 1; i <= 4; i++) vedi(strada_a(V[i], F, 11.25, 787 * 3.32) / strada_c(V[i], F, x, 0, 0, 1)); print "C/A al massimo, stesso caso: " campo(2)
   lunga(); apri(); for (i = 1; i <= 4; i++) vedi(m_(strada_c(V[i], F, x, 0, 0, 1, 2))); r = campo(2)
   apri(); for (i = 1; i <= 4; i++) vedi(m_(strada_b(V[i], F, 11.25, 787 * 3.32, .2, 336 * 3.32)))
   print "C con V = 2, stesso caso, margine: " r "; B se manda tutto entro il 20 % del calcolo: " campo(2) }
@@ -91,6 +93,7 @@ BEGIN {
   CAT = 58; V[1] = 4450; V[2] = 5040; V[3] = 4980; V[4] = 5763; T[1] = 3.56; T[2] = 7.51; S[1] = 380; S[2] = 787; K[1] = 692; K[2] = 1228
   N[1] = "leggero"; N[2] = "pesante"; F = 250
   if (misure) { if (split(misure, u, " ") != 6) { print "servono 6 numeri"; exit 1 }
+    for (i = 1; i <= 6; i++) if (u[i] !~ /^-?[0-9]+([.][0-9]+)?$/) { print "non è un numero: " u[i]; exit 1 }
     if (u[1] < 50 || u[1] > 500 || u[2] < 50 || u[2] > 500 || u[3] < 1000 || u[3] > 20000 || u[4] < 1 || u[4] > 100 || u[5] < 1000 || u[5] > 20000 || u[6] < -100 || u[6] > 100) {
       print "fuori intervallo"; exit 1 }
     xx = 11.25 + (787 * 3.32 + 17) / u[1]
@@ -104,20 +107,21 @@ BEGIN {
     if (r >= .95 && mc < 1 && m2 >= 1 && mb >= 1) print "decide Mirco: B arriva all'obiettivo, la v4 solo con due cicli in volo (14 giorni in più)"
     if (r >= .95 && mc < 1 && m2 >= 1 && mb < 1) print "v4, con due cicli in volo (14 giorni in più)"
     exit }
+  VQ[4450] = 4642; VQ[5040] = 5225; VQ[4980] = 5149; VQ[5763] = 5955     # xrcv.txt
   split("B/A|C/A|C/B|C/B d 20|C/B d 40|C/B X caricatore|C/B VCPL +10|C/B d 20 VCPL +10|C/B X caricatore VCPL +10", R, "|")
   print "1. X (cicli) e punto del calcolo entro cui deve partire l'ultimo valore perché la v4 nasconda tutto, con d = 0"
   for (j = 1; j <= 2; j++) for (w = 1; w <= 2; w++) { x = T[j] + (w == 1 ? S[j] + 17 : K[j]) / F
     printf "%s, X %s: %.0f; VCPL %d: %.0f %%; VCPL %d: %.0f %%\n", N[j], w == 1 ? "misurato" : "del caricatore", x * F,
-      V[1], 100 - 100 * (x * F + 14) / V[1], V[2], 100 - 100 * (x * F + 14) / V[2] }
+      VQ[V[1]], 100 - 100 * (x * F + 14) / VQ[V[1]], VQ[V[2]], 100 - 100 * (x * F + 14) / VQ[V[2]] }
   print "2. Rocket 64 core, 250 MHz: kHz"
   for (j = 1; j <= 2; j++) for (i = 1; i <= 2; i++)
     printf "%s, VCPL %d: A %.1f; B al massimo %.1f; C al massimo %.1f\n", N[j], V[i], 1000 / strada_a(V[i], F, T[j], S[j]),
       1000 / strada_b(V[i], F, T[j], S[j], 0, 336), 1000 / strada_c(V[i], F, T[j] + (S[j] + 17) / F, 0, 0, 1)
   apri(); Y[1] = 1.05; Y[2] = 1.61
-  for (i = 1; i <= 2; i++) for (j = 1; j <= 2; j++) vedi((strada_a(V[i], F, T[j], S[j]) - Y[j]) * F / (V[i] + 28))
+  for (i = 1; i <= 2; i++) for (j = 1; j <= 2; j++) vedi((strada_a(V[i], F, T[j], S[j]) - Y[j]) * F / VQ[V[i]])
   printf "C/A al massimo, senza contare due volte le righe (%.0f-%.0f cicli): %s\n", Y[1] * F, Y[2] * F, campo(2)
   apri(); m = 0
-  for (i = 1; i <= 2; i++) for (j = 1; j <= 2; j++) { vedi(2 * (V[i] + 28) / F / strada_a(V[i], F, T[j], S[j])); m = max(m, 1 + (T[j] * F + S[j] + 17) / V[i]) }
+  for (i = 1; i <= 2; i++) for (j = 1; j <= 2; j++) { vedi(2 * VQ[V[i]] / F / strada_a(V[i], F, T[j], S[j])); m = max(m, 1 + (T[j] * F + S[j] + 17) / VQ[V[i]]) }
   printf "un Vcycle alla volta con V = 2, contro A: tempo %s volte; una fermata calcolata tardi: fino a %.1f volte\n", campo(2), m
   print "3. Rocket 64 core, 250 MHz: rapporti di velocità"
   for (q = 40; q <= 100; q += 20) print "q " q " %: " rapporti(q / 100)

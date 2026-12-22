@@ -36,7 +36,8 @@ versione 2 (`contratti/ISA.md`), che resta valida e non è stata toccata; il com
   - su chip veri: i circuiti di prova sono piccoli (parole da 16 bit, da 7 a 38 operazioni, fino a 94 con le letture
     anticipate). Serve il compilatore vero (righe dopo del piano: schedule modulare 5 g, doppia copia 2 g, scambi 4 g);
   - quanto si guadagna davvero: i numeri di §9 sono STIMATI, e il guadagno pieno è un limite alto;
-  - quanti registri in più servono con due Vcycle in volo, e se 256 registri della rete bastano ancora;
+  - quanti registri in più servono con due Vcycle in volo; 256 registri della rete non bastano già con V = 1 se le `XRCV` si dividono fra i core
+    senza cura (§9);
   - il circuito: per V = 1 c'è l'RTL, provato in Verilator (`docs/rtl-fpga/core-v4/RISULTATI-core-v4.md`); niente RTL per V = 2, niente
     sintesi. I costi di §10 sono STIMATI.
 - Il compilatore di prova non sa fare 4 programmi su 860 (due circuiti, ognuno con V = 1 e V = 2): registri singoli che si
@@ -415,24 +416,24 @@ Un file v2 non gira come v4: ingressi e scambi vanno ricompilati. Le parole dell
 
 ## 9. Conti
 Numeri del Rocket a 64 core a k 96, 250 MHz, 8 FPGA, dopo A2 (`fase3a/a2/RISULTATI-A2.md` sez. 2: VCPL 4.450-5.040
-MISURATO, t_x 3,56-7,51 µs STIMATO). Programma `docs/rtl-fpga/core-v4/conti-d4/conti_d4.py`, rifatto in awk: stesse righe (per le
-`XRCV` resta `lab/rtl-fpga/isa-v4/conti_v4.py`). Tutto quello che segue è STIMATO, tranne dove è scritto.
+MISURATO, t_x 3,56-7,51 µs STIMATO). Programma `docs/rtl-fpga/core-v4/conti-d4/conti_d4.py`, rifatto in awk: stesse righe. Tutto quello che segue è STIMATO, tranne dove è scritto.
 
 - **Quanto vale X:** trasporto 890-1.878 cicli, più lo scambio dentro la macchina 380-787 (MISURATO sull'RTL v4 con la matrice di
   A2, `lab/rtl-fpga/core-v4/risultati/scambio-a2.txt`: `XSEND` sparsi o tutti insieme), più 17 della decisione e dell'agenda: **1.287-2.682
   cicli**. Il conto prudente del caricatore dà **1.582-3.106**: con quello non ci sono pause dopo il primo periodo di una corsa, con il primo ce ne può essere qualcuna. La somma è prudente: le
   righe da 64 B passano sia nel trasporto sia nella macchina, quindi fino a 262-402 cicli sono contati due volte.
-- **Guadagno massimo sulla v2 che scambia in coda al calcolo: da 1,25 a 1,59 volte** (1,19-1,50 senza contare due volte le righe), se lo scambio si
-  nasconde tutto e VCPL cresce solo delle `XRCV` (da 32,4-43,7 a 49,3-55,8 kHz). **Gran parte non viene dalla v4:** anche la v2 può mandare i valori
-  durante il calcolo e consegnarli a motore fermo. Contro quella, a pari compilatore, la v4 vale 1,00-1,08 volte con scadenze a 0 e 1,07-1,39 con
+- **Guadagno massimo sulla v2 che scambia in coda al calcolo: da 1,21 a 1,53 volte** (1,16-1,45 senza contare due volte le righe), se lo scambio si
+  nasconde tutto e VCPL cresce solo delle `XRCV` (da 32,4-43,7 a 47,8-53,9 kHz). **Gran parte non viene dalla v4:** anche la v2 può mandare i valori
+  durante il calcolo e consegnarli a motore fermo. Contro quella, a pari compilatore, la v4 vale 0,96-1,04 volte con scadenze a 0 e 1,04-1,34 con
   scadenze al 20-40 % del calcolo (`docs/rtl-fpga/core-v4/CONFRONTO-D4.md` §3).
-- **Costo delle `XRCV`:** almeno 28 per core per Vcycle, lo 0,6 % del periodo. Un valore che serve a più core può
-  entrare in uno solo e girare con i `SEND`: per questo 256 posti di cassetta sembrano larghi. Da contare sul programma
-  vero.
-- **Un Vcycle alla volta con V = 2:** almeno da 1,26 a 1,61 volte il tempo della v2, senza contare i viaggi con l'host.
+- **Costo delle `XRCV`: VCPL cresce del 3,3-4,3 %** (MISURATO, Rocket a 64 core con A2, `docs/rtl-fpga/core-v4/conti-d4/xrcv.py` e `xrcv.txt`). In media sono 28 per core
+  per Vcycle, ma i valori servono a pochi core: con un posto in ogni core che li legge il più carico ne ha 341-542, più dei 256 posti. Un valore può entrare in un
+  altro core e girare con un `SEND`: la misura è con al più 192 per core, in 5 ordini su 6; nel sesto serve un tetto di 128 (+2,5 %, con 192 +15 %). I registri della rete vivi
+  insieme superano i 256 in qualche core (fino a 332 con 192 per core, 391 con 64): il compilatore deve mandare quei `SEND` più tardi.
+- **Un Vcycle alla volta con V = 2:** almeno da 1,30 a 1,66 volte il tempo della v2, senza contare i viaggi con l'host.
   Un banco di prova che interviene a ogni ciclo va servito con un programma reattivo (§5.5) o con V = 1.
-- **V = 1 con i lotti:** con scadenze a 0 nasconde tutto lo scambio se le operazioni che servono ad altre FPGA finiscono nel primo 39-74 % del
-  calcolo (VCPL; 30-68 % con l'X del caricatore); nel resto si fanno quelle locali. Una scadenza più tardi sposta il limite della stessa quantità (§5.4).
+- **V = 1 con i lotti:** con scadenze a 0 nasconde tutto lo scambio se le operazioni che servono ad altre FPGA finiscono nel primo 42-75 % del
+  calcolo (VCPL; 33-69 % con l'X del caricatore); nel resto si fanno quelle locali. Una scadenza più tardi sposta il limite della stessa quantità (§5.4).
   In che punto finiscono davvero, e quando servono i valori ricevuti, non è ancora misurato. È la voce B della catena del piano, usa le stesse regole e chiede meno al
   compilatore. **Consiglio di cominciare da lì** e passare a V = 2 se non basta. Nemmeno V = 2 scende sotto L + X più il calcolo
   fra un valore ricevuto e quello mandato che ne dipende (§5.4): V = 2 toglie l'obbligo di mandare presto, non lo scambio.
@@ -483,7 +484,7 @@ motivo: 13 g di lavoro gratis contro 299 € e 14 g.
 
 ## 12. Scelte (decise da Claude, da rivedere)
 1. **Cassetta e `XRCV` invece di scrivere nei registri.** Una scrittura che arriva quando vuole si scontrerebbe con i
-   `SEND` sulla porta della rete. Costo: lo 0,6 % di istruzioni.
+   `SEND` sulla porta della rete. Costo: 3,3-4,3 % di VCPL (§9).
 2. **Bit che alterna invece di due programmi** (uno pari, uno dispari): il programma non raddoppia. Anche Lotus tiene
    due versioni, per i cicli pari e dispari (RIPORTATO,
    [ISCA 2026](https://people.csail.mit.edu/sanchez/papers/2026.lotus.isca.pdf)).
@@ -533,4 +534,4 @@ scritto interpreti loro, che danno gli stessi risultati del modello (tranne il b
 | Revisione | Quando | Cosa |
 | --- | --- | --- |
 | 4 | 22/12/2026 | prima versione, nove giri di revisione (§14) |
-| 4.1 | 22/12/2026 | **solo numeri e testo, nessuna regola**: X comprende lo scambio dentro la macchina, misurato sul core v4 (§1, §9); guadagno, quota del periodo e costo di una fermata tardi rifatti con quel numero (§5.5, §9); rimando al confronto D4 (§10). Il campo `isa` resta 4 e i programmi già scritti valgono uguale. Chiuso un punto di §13. Chi lo usa: `lab/rtl-fpga/isa-v4/` e `lab/rtl-fpga/core-v4/`, dove nessun programma cambia comportamento; `conti_v4.py` in `lab/rtl-fpga/isa-v4/` conta ancora solo il trasporto e per §9 vale solo per le `XRCV` (anche dove il suo `LEGGIMI.md` dice "i conti di §9"). Avviso: nessun altro lavoro usa questo contratto oggi (lo dice il coordinatore, 22/12); il cambio gli arriva con la consegna |
+| 4.1 | 22/12/2026 | **solo numeri e testo, nessuna regola**: X comprende lo scambio dentro la macchina, misurato sul core v4 (§1, §9); guadagno, quota del periodo e costo di una fermata tardi rifatti con quel numero (§5.5, §9); costo delle `XRCV` misurato sul core più carico, 3,3-4,3 % invece di 0,6 % (§9, §12); rimando al confronto D4 (§10). Il campo `isa` resta 4 e i programmi già scritti valgono uguale. Chiuso un punto di §13. Chi lo usa: `lab/rtl-fpga/isa-v4/` e `lab/rtl-fpga/core-v4/`, dove nessun programma cambia comportamento; `conti_v4.py` in `lab/rtl-fpga/isa-v4/` conta ancora solo il trasporto e la media delle `XRCV`, quindi per §9 non vale più (anche dove il suo `LEGGIMI.md` dice "i conti di §9"). Avviso: nessun altro lavoro usa questo contratto oggi (lo dice il coordinatore, 22/12); il cambio gli arriva con la consegna |
