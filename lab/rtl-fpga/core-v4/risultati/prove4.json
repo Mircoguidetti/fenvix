@@ -15,7 +15,7 @@
    "lotti": 142032,
    "letture_n1": 491,
    "vcycle": 16250,
-   "scambio_max": 406,
+   "scambio_max": 2052,
    "pausa_max": 783
   },
   "densi": {
@@ -56,7 +56,7 @@
    "lotti": 103871,
    "letture_n1": 400,
    "vcycle": 10123,
-   "scambio_max": 394,
+   "scambio_max": 429,
    "pausa_max": 740
   },
   "senza memoria": {
@@ -164,7 +164,7 @@
    "lotti": 4940,
    "letture_n1": 40,
    "vcycle": 464,
-   "scambio_max": 337,
+   "scambio_max": 362,
    "pausa_max": 555
   },
   "ingressi a flusso": {
@@ -177,7 +177,7 @@
    "lotti": 9094,
    "letture_n1": 80,
    "vcycle": 2106,
-   "scambio_max": 0,
+   "scambio_max": 262,
    "pausa_max": 70
   },
   "uscite lunghe": {
@@ -209,8 +209,8 @@
   "senza pause": {
    "casi": 60,
    "programmi": 60,
-   "cicli": 213848,
-   "effetti": 3143186,
+   "cicli": 225171,
+   "effetti": 3295498,
    "pause": 0,
    "cicli_pausa": 0,
    "lotti": 8064,
@@ -223,14 +223,14 @@
    "casi": 20,
    "programmi": 20,
    "comandi": 540,
-   "cicli": 43847,
-   "effetti": 245808,
+   "cicli": 50873,
+   "effetti": 292697,
    "pause": 27,
    "cicli_pausa": 196,
-   "lotti": 1080,
+   "lotti": 1188,
    "letture_n1": 40,
-   "vcycle": 240,
-   "scambio_max": 0,
+   "vcycle": 276,
+   "scambio_max": 23,
    "pausa_max": 13
   },
   "partenza piena": {
@@ -260,30 +260,43 @@
    "pausa_max": 246
   },
   "limiti": {
-   "casi": 23,
-   "programmi": 129,
-   "cicli": 721231,
-   "effetti": 349069,
-   "pause": 1609,
-   "cicli_pausa": 72773,
-   "lotti": 12928,
-   "letture_n1": 23,
-   "vcycle": 1027,
-   "scambio_max": 709,
-   "pausa_max": 777
+   "casi": 28,
+   "programmi": 134,
+   "cicli": 994466,
+   "effetti": 360411,
+   "pause": 1614,
+   "cicli_pausa": 80922,
+   "lotti": 13104,
+   "letture_n1": 28,
+   "vcycle": 1059,
+   "scambio_max": 4817,
+   "pausa_max": 2794
   },
   "scambio": {
-   "casi": 6,
-   "programmi": 6,
-   "cicli": 54648,
-   "effetti": 42354,
-   "pause": 4,
-   "cicli_pausa": 32,
-   "lotti": 923,
-   "letture_n1": 0,
-   "vcycle": 78,
+   "casi": 16,
+   "programmi": 16,
+   "cicli": 149330,
+   "effetti": 110162,
+   "pause": 8,
+   "cicli_pausa": 64,
+   "lotti": 2548,
+   "letture_n1": 16,
+   "vcycle": 208,
    "pausa_max": 8,
-   "scambio_max": 894
+   "scambio_max": 1049
+  },
+  "XSEND a caso": {
+   "casi": 200,
+   "programmi": 200,
+   "cicli": 1203715,
+   "effetti": 1574209,
+   "pause": 878,
+   "cicli_pausa": 4792,
+   "lotti": 69251,
+   "letture_n1": 200,
+   "vcycle": 2600,
+   "pausa_max": 11,
+   "scambio_max": 492
   },
   "errori": {
    "casi": 8,
@@ -304,5 +317,5 @@
   }
  },
  "errori": 0,
- "secondi": 194
+ "secondi": 123
 }

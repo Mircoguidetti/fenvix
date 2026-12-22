@@ -1,0 +1,17 @@
+/tmp/prova_pico/pico8_v2: toro 3 x 3, 2312 istruzioni, VCPL 610 in v2, 663 dopo la conversione di prova, memoria 64 parole per core
+costruito e caricato in 16 s
+  50000 Vcycle, 85 s
+  100000 Vcycle, 170 s
+  150000 Vcycle, 257 s
+  200000 Vcycle, 346 s
+  250000 Vcycle, 435 s
+  300000 Vcycle, 531 s
+  350000 Vcycle, 624 s
+  400000 Vcycle, 716 s
+  450000 Vcycle, 806 s
+  500000 Vcycle, 894 s
+  550000 Vcycle, 986 s
+  600000 Vcycle, 1079 s
+625000 Vcycle: uscite uguali all'interprete a ogni Vcycle, 31375 confronti dello stato intero, 1126 s (555 Vcycle/s)
+core RTL: ogni effetto uguale al modello; {'cicli': 433127625, 'effetti': 1443880972, 'pause': 624875, 'cicli_pausa': 18746250, 'lotti': 1250000, 'letture_n1': 125, 'vcycle': 625000, 'scambio_max': 0, 'pausa_max': 30}
+firmware: {'testo': 'ok\n', 'fine': 3331305460, 'cicli': 621533}; fase 1: {'testo': 'ok\n', 'fine': 3331305460, 'cicli': 621533}: uguale

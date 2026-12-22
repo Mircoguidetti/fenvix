@@ -1,0 +1,5 @@
+/tmp/rk/rocket_v2: toro 8 x 8, 17621 istruzioni, VCPL 1232 in v2, 1262 dopo la conversione di prova, memoria 8192 parole per core
+costruito e caricato in 53 s
+  20000 Vcycle, 377 s
+24000 Vcycle: uscite uguali all'interprete a ogni Vcycle, 132 confronti dello stato intero, 449 s (53 Vcycle/s)
+core RTL: ogni effetto uguale al modello; {'cicli': 30912396, 'effetti': 419193334, 'pause': 23988, 'cicli_pausa': 623688, 'lotti': 48000, 'letture_n1': 12, 'vcycle': 24000, 'scambio_max': 0, 'pausa_max': 26}
