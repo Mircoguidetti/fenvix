@@ -20,8 +20,8 @@ versione 2 (`contratti/ISA.md`), che resta valida e non è stata toccata; il com
     Vcycle, 457 hanno istruzioni nei due stadi;
   - un banco di prova con memoria, che risponde alle uscite: 321 programmi, 142 fermate prima di N, depositi. Non vede mai
     un Vcycle che poi si butta (§5.5);
-  - 131 guasti messi apposta su regole del contratto, 131 presi; 164 usi sbagliati fatti a mano, tutti rifiutati con
-    l'errore giusto; tolto uno alla volta ognuno dei 99 controlli del modello, 90 fanno fallire una prova e per 2 la
+  - 142 guasti messi apposta su regole del contratto, 142 presi; 168 usi sbagliati fatti a mano, tutti rifiutati con
+    l'errore giusto; tolto uno alla volta ognuno dei 100 controlli del modello, 91 fanno fallire una prova e per 2 la
     prova non finisce più (gli altri 7 sono controlli del modello su sé stesso: nessun programma accettato li ha fatti
     scattare);
   - le regole che evitano i blocchi (§5.1, §5.5) servono davvero: senza, la macchina si blocca; con le regole, mai;
@@ -213,6 +213,8 @@ Più lotti piccoli fra le stesse due FPGA fanno partire prima i valori pronti pr
   differenza, modulo 2^32 e 2^16: un lotto è sempre a pochi Vcycle da chi lo riceve, quindi il giro non confonde. Porta
   anche il numero del lotto (l'indice in `lotti`, §8), tranne dove c'è una coda per ogni lotto.
 - Le parole viaggiano nell'ordine di `voci` (§8), una da 16 bit per voce.
+- L'uscita mandata all'host è quella che resta nel suo registro alla fine del Vcycle (§2.4): se il registro prima fa da
+  temporaneo, l'`XSEND` viene dopo l'ultima scrittura.
 - **Ordine e code:** i lotti dallo stesso mittente allo stesso destinatario arrivano nell'ordine in cui sono partiti; il
   mittente può essere l'host, che manda in ordine di Vcycle. Un lotto che aspetta l'apertura (§5.2) può fermare solo
   lotti dello **stesso mittente**. Quindi va bene una coda per ogni mittente, una per ogni coppia o una per ogni lotto
@@ -279,8 +281,9 @@ periodo j:
   ingressi. Valgono anche per le corse ferme dopo; si riscrivono dopo una corsa a flusso, un caricamento o un ripristino.
   È la regola del "corri da solo" che il piano teneva per la versione 3: se si adotta la v4, la v3 non serve come versione
   a sé.
-- **Uscite:** l'host le svuota sempre, anche mentre aspetta di mandare gli ingressi. Se prima manda tutto e poi legge, la
-  macchina si blocca (MISURATO: 116 programmi su 116).
+- **Uscite e parole della fermata:** l'host le svuota sempre tutte e due, anche mentre aspetta di mandare gli ingressi e
+  anche con la maschera a 0. Se prima manda tutto e poi legge, la macchina si blocca (MISURATO: 116 programmi su 116); se
+  lascia lì solo le parole della fermata, anche (118 su 118).
 - **Host reattivo** (gli ingressi di k + 1 dipendono dalle uscite di k, come in un banco di prova vero): la corsa non si
   blocca se **s + L ≤ VCPL + la prima scadenza degli ingressi**, con s il ciclo dell'ultimo `XSEND` delle uscite, contato
   dall'inizio del suo Vcycle. Il caricatore lo calcola dal programma (MISURATO: 96 programmi che la rispettano, nessuno si
@@ -467,7 +470,7 @@ motivo: 13 g di lavoro gratis contro 299 € e 14 g.
 | Se la pausa arriva a 96 core nello stesso ciclo | la sintesi |
 
 ## 14. Revisione
-**Giro 7 in corso.**
+**Giro 8 in corso.**
 
 Un giro = skill gstack 1.113.1.0 `plan-eng-review` sul contratto, skill `review` completa (`--all-specialists`) su modello e
 prove, e un revisore esterno: un'altra istanza di Claude (Codex non è installato), nuova a ogni giro, che riceve solo i file e
@@ -481,3 +484,4 @@ la domanda. Rapporti in `gstack/`. Voti: critici / alti / medi / bassi, solo ril
 | 4 | 0 / 0 / 1 / 3 PULITO | 0 / 0 / 2 / 3 PULITO | 0 / 1 / 1 / 3 | corretto |
 | 5 | 0 / 0 / 2 / 1 PULITO | 0 / 0 / 2 / 3 PULITO | **0 / 1 / 2 / 1 NON PULITO** | corretto (10 punti distinti) |
 | 6 | 0 / 0 / 1 / 4 PULITO | 0 / 0 / 1 / 2 PULITO | 0 / 0 / 0 / 1 PULITO | corretto; il medio è lo stesso nelle due skill |
+| 7 | 0 / 0 / 0 / 1 PULITO | 0 / 0 / 1 / 1 PULITO | 0 / 0 / 1 / 0 PULITO | corretto |

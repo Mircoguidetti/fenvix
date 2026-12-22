@@ -559,12 +559,47 @@ def prova_una_parola_sola(S, reg):
     ferma_con('due volte nello stesso Vcycle', {Z: [due(1), due(9)], (0, 1): []}, voli=1,
               registri={'q': dict(w=16, padrone=[[0, 1, 2000]], copie=[])})
     # il registro di un'uscita invece può fare prima da temporaneo: conta l'ultima scrittura
+    usc = lambda r, core=0: dict(uscite={'o': dict(w=16, parole=[[0, core, r]])})
     for voli in (1, 2):
         u = voli - 1
-        m = Macchina(Programma(*doc_a_mano({Z: [(1, S(620, 40, u)), (5, I('ADD', rd=620, a=620, b=K, u=u))]}, voli=voli,
-                                           uscite={'o': dict(w=16, parole=[[0, 0, 620]])})))
+        due_volte = [(1, S(620, 40, u)), (5, I('ADD', rd=620, a=620, b=K, u=u))]
+        m = Macchina(Programma(*doc_a_mano({Z: due_volte}, voli=voli, **usc(620))))
         m.corsa(3)
         assert m.leggi_uscita('o') == 41
+        # §5.1: all'host va il valore che resta, non quello provvisorio
+        for t in (4, 8):
+            k = dict(voli=voli, Q=2, **usc(620), lotti=[dict(tipo='uscita', da=0, a='host', voci=[
+                dict(casella=1, uscita=['o', 0])])])
+            core = {Z: sorted(due_volte + [(t, I('XSEND', slot=1, a=620, u=u))])}
+            if t == 4:
+                ferma_con('non vale come il registro', core, **k)
+            else:
+                assert Macchina(Programma(*doc_a_mano(core, **k))).corsa(3)[2] == {('o', 0): 41}
+    m = Macchina(Programma(*doc_a_mano({Z: [(5, I('ADD', rd=11, a=11, b=K, u=1)), (12, S(10, 40))]}, **usc(10))))
+    for n in (3, 2):                                            # in un posto doppio, fra i due stadi
+        m.corsa(n)
+        assert m.leggi_uscita('o') == 41
+    m = Macchina(Programma(*doc_a_mano({Z: [(0, S(700, 40)), (3, I('SEND', core=1, rd=2000, a=700)), due(9)], (0, 1): []},
+                                       voli=1, **usc(2000, 1))))
+    m.corsa(2)                                                  # e con due SEND
+    assert m.leggi_uscita('o') == 1
+    # i valori più grandi (o più piccoli) ammessi: Rnd = 0 e Rn, Cp = 2.048, maschera 0xFFFF, pezzo fino all'ultimo bit
+    for k in (dict(Rnd=0), dict(Rnd=256), dict(Cp=2048)):
+        Programma(*doc_a_mano({Z: []}, **k))
+    m = Macchina(Programma(*doc_a_mano({Z: [(0, I('XSEND', slot=1, a=K))]}, lotti=fermate())))
+    m.corsa(5, maschera=0xFFFF)
+    assert m.j == 1
+    m = Macchina(Programma(*doc_a_mano({Z: []}, registri={'q': dict(w=16, padrone=[[0, 0, 600]], copie=[])},
+                                       pacchi={'alto': dict(registro='q', bit=15, w=1)})))
+    m.deposita({'alto': 1})
+    assert m.leggi_registro('q') == 0x8000
+    # due memorie attaccate, scritte prima la più alta; la costante che una LUT non può scrivere; la seconda copia sbagliata
+    Programma(*doc_a_mano({Z: []}, memorie={n: dict(fpga=0, core=0, base=b, w=16, parole_per_voce=1, profondita=4)
+                                            for n, b in (('a', 4), ('b', 0))}))
+    ferma_con('scrive la costante', {Z: [(0, I('LUT', rd=600, a=K, b=K, c=K, d=K, f=0))]}, core_extra={
+        Z: dict(init=[[K, 1], [600, 4]])})
+    ferma_con('una copia non vale', {Z: []}, core_extra={Z: dict(init=[[604, 5]])}, registri={
+        'q': dict(w=16, padrone=[[0, 0, 600]], copie=[[[0, 0, 602]], [[0, 0, 604]]])})
     # §2.5: la memoria che conta è quella con un nome; la LLD di una parola qualunque va bene
     una = lambda b: dict(memorie={'m': dict(fpga=0, core=0, base=b, w=16, parole_per_voce=1, profondita=4)})
     scrive = {Z: [(1, I('LST', a=K, base=6, b=K, c=K))]}
@@ -664,6 +699,29 @@ def prova_parola_vecchia():
             m.passa(pausa)
             m.corsa(5, reattivo=banco, maschera=1)
             assert (m.j, max(visti)) == (6, 5), f'fermo a {m.j}, il banco ha visto O({max(visti)})'
+    # lo stesso quando la corsa prima è finita per la fermata: q cresce di 1, si ferma quando vale 5, poi si deposita ancora 5
+    p = Programma(*doc_a_mano({(0, 0): [(0, I('XRCV', rd=700, posto=0)), (2, I('OR', rd=600, a=21, b=21, u=1)),
+                                        (10, I('SEQ', rd=30, a=600, b=1501)), (11, I('ADD', rd=20, a=600, b=K)),
+                                        (14, I('XSEND', slot=1, a=30))],
+                               (1, 0): [(0, I('XSEND', slot=2, a=1501))]}, vcpl=40, F=2, X=30, Q=2, ingressi={'i': dict(w=1)},
+                              core_extra={(0, 0): dict(init=[[K, 1], [1501, 5]]), (1, 0): dict(init=[[1501, 0], [620, 0]])},
+                              registri={'q': dict(w=16, padrone=[[0, 0, 600]], copie=[])},
+                              uscite={'o': dict(w=16, parole=[[1, 0, 620]])}, lotti=[
+        dict(tipo='ingresso', da='host', a=0, scadenza=0, voci=[dict(ingresso=['i', 0], posti=[[0, 0]])]),
+        dict(tipo='uscita', da=1, a='host', voci=[dict(casella=2, uscita=['o', 0])]), *fermate(F=2)]))
+    for pausa in (0, 50):
+        for s in range(20):
+            m, visti = Lenta(p, s, (1, 1), code='mittente'), []
+
+            def guarda(k, _o):
+                visti.append(k - 1)
+                return {'i': 0}
+            m.corsa(20, reattivo=guarda, maschera=1)
+            assert (m.j, m.leggi_registro('q'), max(visti)) == (6, 6, 5), (m.j, visti)
+            m.passa(pausa)
+            m.deposita({'q': 5})
+            m.corsa(20, reattivo=guarda, maschera=1)
+            assert (m.j, max(visti)) == (7, 6), f'fermo a {m.j}, il banco ha visto O({max(visti)})'
 
 
 def prova_basta():
@@ -671,7 +729,7 @@ def prova_basta():
     for voli in (1, 2):
         p = Programma(*doc_a_mano({(0, 0): [
             (0, I('XRCV', rd=600, posto=0)), (3, I('XSEND', slot=1, a=600)), (4, I('XSEND', slot=2, a=K))]}, vcpl=40, Q=2, voli=voli,
-            ingressi={'basta': dict(w=1)}, core_extra={(0, 0): dict(init=[[K, 1], [620, 0]])},
+            ingressi={'basta': dict(w=1)}, core_extra={(0, 0): dict(init=[[K, 1], [620, 1]])},
             uscite={'o': dict(w=16, parole=[[0, 0, 620]])}, lotti=[
                 dict(tipo='ingresso', da='host', a=0, scadenza=0, voci=[dict(ingresso=['basta', 0], posti=[[0, 0]])]),
                 dict(tipo='uscita', da=0, a='host', voci=[dict(casella=2, uscita=['o', 0])]), *fermate()]))
@@ -685,7 +743,7 @@ def prova_rallenta():
     """§5.5, 'per non rallentare': con V = 2 e la maschera conta anche quando parte la fermata. VCPL 120, L 3, scambio 30."""
     for s_f, piena in ((176, True), (177, False)):              # 176 + 3 + 2 * 30 = 239 < 2 * 120 + 0
         p = Programma(*doc_a_mano({(0, 0): [(0, I('XSEND', slot=1, a=K)), (s_f - 120, I('XSEND', slot=2, a=1501, u=1))]},
-                                  vcpl=120, X=30, Q=4, core_extra={(0, 0): dict(init=[[K, 1], [1501, 0], [620, 0]])},
+                                  vcpl=120, X=30, Q=4, core_extra={(0, 0): dict(init=[[K, 1], [1501, 0], [620, 1]])},
                                   ingressi={'i': dict(w=16)}, uscite={'o': dict(w=16, parole=[[0, 0, 620]])}, lotti=[
             dict(tipo='ingresso', da='host', a=0, scadenza=0, voci=[dict(ingresso=['i', 0], posti=[[0, 0]])]),
             dict(tipo='uscita', da=0, a='host', voci=[dict(casella=1, uscita=['o', 0])]), *fermate(casella=2)]))
@@ -785,7 +843,7 @@ def prova_fra_corse():
     Z = (0, 0)
     # un lotto di uscita con le caselle nei due stadi: due raccolte aperte insieme, e una a metà quando il motore si ferma
     p = Programma(*doc_a_mano({Z: [(0, I('XSEND', slot=1, a=K, u=0)), (9, I('XSEND', slot=2, a=1501, u=1))]},
-                              core_extra={Z: dict(init=[[K, 1], [1501, 2], [610, 0], [611, 0]])}, Q=2,
+                              core_extra={Z: dict(init=[[K, 1], [1501, 2], [610, 1], [611, 2]])}, Q=2,
                               uscite={'o': dict(w=32, parole=[[0, 0, 610], [0, 0, 611]])},
                               lotti=[dict(tipo='uscita', da=0, a='host', voci=[dict(casella=1, uscita=['o', 0]),
                                                                                dict(casella=2, uscita=['o', 1])])]))
@@ -962,7 +1020,7 @@ def prova_pausa_minima():
     core = {(0, 0): [(0, I('SEND', core=11, rd=2000, a=K))], (0, 11): [(1, I('SEND', core=11, rd=2001, a=K))],
             (0, 5): [(1, I('XSEND', slot=1, a=K))]}
     p = Programma(*doc_a_mano(core, 21, NX=4, NY=3, voli=1, uscite={'o': dict(w=16, parole=[[0, 5, 600]])},
-                              core_extra={(0, 5): dict(init=[[K, 1], [600, 0]])},
+                              core_extra={(0, 5): dict(init=[[K, 1], [600, 1]])},
                               lotti=[dict(tipo='uscita', da=0, a='host', voci=[dict(casella=1, uscita=['o', 0])])]))
     for rit in range(1, 40):
         Macchina(p, 0, (rit, rit)).corsa(4)
@@ -998,7 +1056,7 @@ def prova_host_bloccato(n=60):
     for t in (2, 3):
         p = Programma(*doc_a_mano({(0, 0): [(t, I('XSEND', slot=1, a=K, u=1)), (8, I('XRCV', rd=600, posto=0))]},
                                   ingressi={'i': dict(w=16)}, uscite={'o': dict(w=16, parole=[[0, 0, 620]])}, Q=2,
-                                  core_extra={(0, 0): dict(init=[[K, 1], [620, 0]])}, lotti=[
+                                  core_extra={(0, 0): dict(init=[[K, 1], [620, 1]])}, lotti=[
             dict(tipo='ingresso', da='host', a=0, scadenza=5, voci=[dict(ingresso=['i', 0], posti=[[0, 0]])]),
             dict(tipo='uscita', da=0, a='host', voci=[dict(casella=1, uscita=['o', 0])])]))
         assert p.reattivo == (t == 2)
@@ -1035,8 +1093,13 @@ def prova_host_bloccato(n=60):
 
 
 class HostSordo(Macchina):
-    def host_legge(self):                                       # prima manda tutto, poi legge
+    def host_legge(self, _i):                                   # prima manda tutto, poi legge
         return self.prossimo > self.ultimo or not self.in_corsa
+
+
+class HostSenzaFermata(Macchina):
+    def host_legge(self, i):                                    # le parole della fermata solo a fine corsa: con la maschera a 0
+        return self.p.lotti[i]['tipo'] != 'fermata' or not self.in_corsa           # sembra che non servano
 
 
 class UnaCoda(Macchina):
@@ -1057,8 +1120,8 @@ class UnaCoda(Macchina):
 
 
 def prova_code(n=60):
-    """§5.1 e §5.5: servono code separate per mittente, e un host che svuota sempre le uscite. Con le due regole non si
-    blocca niente; senza, sì."""
+    """§5.1 e §5.5: servono code separate per mittente, e un host che svuota sempre uscite e parole della fermata. Con
+    le due regole non si blocca niente; senza, sì."""
     visti = collections.Counter()
     for s in range(n):
         for voli in (1, 2):
@@ -1074,6 +1137,9 @@ def prova_code(n=60):
             if any(x['tipo'] == 'ingresso' for x in p.lotti):
                 CONTI['host che non legge: programmi'] += 1
                 CONTI['host che non legge: bloccati'] += bloccata(HostSordo(p, s, (1, 60)), 12, ing)
+            if p.ferma:
+                CONTI['host che non legge le parole della fermata: programmi'] += 1
+                CONTI['host che non legge le parole della fermata: bloccati'] += bloccata(HostSenzaFermata(p, s, (1, 60)), 12, ing)
             if p.F > 1:
                 m = UnaCoda(p, s, (1, 60))
                 m.scrivi_ingressi_fermi(fermi)
@@ -1081,7 +1147,9 @@ def prova_code(n=60):
                 visti['bloccati'] += bloccata(m, 12)
     CONTI['una coda sola per FPGA: programmi'] += visti['una coda']
     CONTI['una coda sola per FPGA: bloccati'] += visti['bloccati']
-    assert visti['bloccati'] and CONTI['host che non legge: bloccati'], visti
+    assert visti['bloccati'], visti
+    for chi in ('host che non legge', 'host che non legge le parole della fermata'):
+        assert CONTI[f'{chi}: bloccati'] == CONTI[f'{chi}: programmi'] > n / 2, chi
 
 
 PROVE = [prova_codifica, prova_alu, prova_regole, prova_larghezze, prova_numero_di_corsa, prova_fra_corse, prova_banco,

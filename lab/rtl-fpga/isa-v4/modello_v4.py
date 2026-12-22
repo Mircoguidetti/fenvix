@@ -601,8 +601,8 @@ class Macchina:
         """§5.4: quello che chi manda sa del trasporto; conta anche i lotti delle corse prima."""
         return self.transito[i]
 
-    def host_legge(self):
-        """§5.5: l'host svuota sempre le uscite, qualunque altra cosa stia aspettando."""
+    def host_legge(self, _i):
+        """§5.5: l'host svuota sempre uscite e parole della fermata, qualunque altra cosa stia aspettando."""
         return True
 
     def _trasporta(self):
@@ -614,7 +614,7 @@ class Macchina:
                 _q, i, corsa, k, valori = coda[0]
                 x = self.p.lotti[i]
                 if x['a'] == 'host':
-                    if not self.host_legge():
+                    if not self.host_legge(i):
                         break
                     valido = vicino(corsa, self.corsa_n, BIT_CORSA) == self.corsa_n    # §5.6: gli altri sono del Vcycle buttato
                     if valido:
@@ -693,6 +693,8 @@ class Macchina:
             self.n += 1
             fermo_da += 1
             esige(fermo_da < troppo, 'macchina bloccata: ferma con uscite che non arrivano')
+        for (nome, q), v in self.uscite.get(fine - 1, {}).items():         # §5.1: il lotto porta quello che resta nel registro
+            esige(self.leggi_uscita(nome) >> 16 * q & M16 == v, f'{nome}: l\'uscita mandata all\'host non vale come il registro')
         self.parola = self.parole.get(fine - 1)
         return {k: v for k, v in self.uscite.items() if k < fine}          # §5.5: le altre sono del Vcycle buttato
 
