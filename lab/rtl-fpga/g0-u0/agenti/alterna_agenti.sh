@@ -3,7 +3,7 @@
 # rtl-base rtl-uvm17 rtl-uvm20 rip-base rip-uvm17 rip-uvm20, nelle pari quello inverso. Scrive ALTRA/misure_agenti.csv
 # con misura_agenti.sh. ALTRA deve avere in n<N>/ i collegamenti a obj-rtl-*, obj-rip-* e multi.fnxm della cartella
 # di rifai_agenti.sh, e firmware.hex; le uscite registrate sono in LAV/n<N>/uscite.bin.
-# Uso: bash alterna_agenti.sh LAV ALTRA RIPETIZIONI "N..."    (circa 2,3 min per ripetizione con 8 copie, 0,7 con 1)
+# Uso: bash alterna_agenti.sh LAV ALTRA RIPETIZIONI "N..."    (circa 3,0 min per ripetizione con 8 copie, 0,87 con 1)
 set -uo pipefail
 QUI=$(cd "$(dirname "$0")" && pwd)
 LAV=$(cd "$1" && pwd); ALTRA=$2; R=$3; NN=$4

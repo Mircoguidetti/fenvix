@@ -23,12 +23,15 @@ if len(sys.argv) > 2:
         v = [float(r['secondi']) / CICLI * 1e6 for r in b1 if r['agenti'] == n and r['variante'] == 'rtl-base']
         if v: base1[n] = statistics.median(v)
 vel = lambda tv, b1, b3: ' / '.join(f'{(tv + b1) / (T_NOI + b3 + rt):.2f}' for rt in (0, 2, 10))
-for n in sorted({r['agenti'] for r in buone}, key=int):
+for n in sorted({r['agenti'] for r in righe}, key=int):
     tutte = sorted({r['ripetizione'] for r in righe if r['agenti'] == n}, key=int)
     rip = [k for k in tutte if all((n, v, k) in t for v in VAR)]
     if len(rip) < len(tutte):
         print(f'N={n}: ATTENZIONE, ripetizioni senza tutte le 6 corse valide tolte: '
               f'{sorted(set(tutte) - set(rip), key=int)}')
+    if not rip:
+        print(f'N={n}: ATTENZIONE, nessuna ripetizione con tutte le 6 corse valide: N saltato')
+        continue
     for u in ('uvm17', 'uvm20'):
         b1 = [t[n, f'rtl-{u}', k] - t[n, 'rtl-base', k] for k in rip]
         b3 = [t[n, f'rip-{u}', k] - t[n, 'rip-base', k] for k in rip]

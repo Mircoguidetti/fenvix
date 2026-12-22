@@ -18,6 +18,8 @@ END {
   for (a in n) {
     for (k in r) { split(k, p, ","); if (p[1] != a) continue
       for (i = 1; i <= 6; i++) if (!((a "," VV[i] "," p[2]) in t)) { tolta[k] = 1; printf "N=%d: ripetizione %d tolta (manca %s)\n", a, p[2], VV[i]; break } }
+    resta = 0; for (k in r) { split(k, p, ","); if (p[1] == a && !(k in tolta)) resta++ }
+    if (!resta) { printf "N=%d: nessuna ripetizione con tutte le 6 corse valide, N saltato\n", a; continue }
     for (q = 1; q <= 2; q++) {
       s1 = ""; s3 = ""; sq = ""; sd = ""; sp = ""; sb = ""
       for (k in r) { split(k, p, ","); if (p[1] != a || (k in tolta)) continue

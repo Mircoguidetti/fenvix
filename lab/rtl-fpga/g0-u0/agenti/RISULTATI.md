@@ -63,7 +63,8 @@ Cosa vuol dire:
 - **La stima del piano regge, e ora sappiamo a cosa corrisponde.** Il piano diceva 1,4-2,1× su lr10 per un banco
   pesante il 20-50% (STIMATO, `testbench-clienti/velocita.py`). Con questo banco la quota del 20% arriva con circa 4
   agenti (3,6-4,5 nelle due analisi) e quella del 50% con circa 21-22 agenti (dalla retta), sulla prima CPU; sulla
-  seconda con 8 agenti la quota è già 36,9-38,8%. Quindi con 8 agenti attivi
+  seconda con 8 agenti la quota è 36,9-38,8% con il tempo di Verilator tenuto fisso (28,6-30,3%, come sulla prima, se
+  Verilator rallenta come rtl-base). Quindi con 8 agenti attivi
   a ogni ciclo siamo a 1,87-1,91× con RT 0 e 1,67-1,70× con RT 10 µs sulla prima CPU, 1,69-1,73× e 1,54-1,57× sulla
   seconda con il tempo di Verilator tenuto fisso; verso i 20 agenti si scende al 1,4-1,5× del piano
   (quota 50%).
@@ -77,7 +78,10 @@ Cosa vuol dire:
   mediana dei rapporti per ripetizione 0,92-1,00), mentre il modo 2 costa fino a 2,25 volte il modo 1 (prima CPU, mediane, 104,09
   contro 46,26 µs con UVM 2020 e 8 agenti). Quindi il tempo in più del modo 2 viene dal modello C++ che gira accanto al banco, che nel prodotto
   è sulla FPGA. Con il modo 3 dal nostro lato, 8 agenti sulla seconda CPU danno 1,77-1,79× con RT 0 e 1,61-1,62× con
-  RT 10 µs, contro 1,69-1,73× e 1,54-1,57× con il modo 1: usare il modo 1 è un po' prudente (2-6% sulla velocità).
+  RT 10 µs, contro 1,69-1,73× e 1,54-1,57× con il modo 1: modo 1 e modo 3 sono uguali entro il rumore (con
+  8 agenti il modo 3 costa meno in 5 ripetizioni su 10; la mediana dei rapporti per ripetizione, 0,988 e 0,991, vale
+  0,6-0,8% sulla velocità; intervallo al 95% del guadagno di velocità da circa −4% a +13%, bootstrap sulle ripetizioni
+  dei revisori del giro 5).
   Resta da rifare con il programma dell'host vero (fase 4).
 - **Soluzione già nel piano per il caso con molti agenti** (`docs/rtl-fpga/testbench-clienti/STIMA.md` §4): la "strada
   B a transazioni", dove driver e monitor girano dentro il motore e UVM parla solo a ogni transazione; con PicoRV32 una
@@ -223,16 +227,22 @@ il modo 3 dà 2,29× con RT 0, `risultati/analisi_alterna2.txt`.)
 **Conclusione: il tempo in più del modo 2 viene dal modello C++ che gira accanto al banco, non dal banco né dal
 guscio.** Senza il modello sulla CPU il banco costa come nel modo 1 (rapporto delle mediane 0,92-0,98, mediana dei
 rapporti per ripetizione 0,92-1,00), mentre con il modello costa fino a 2,25 volte (prima CPU, UVM 2020, 8 agenti).
-Nel prodotto quindi il numero giusto è quello del modo 1, che è un po' prudente (la velocità con il modo 3 è più alta
-del 2-6% con 8 agenti); il caso meno favorevole del modo 2 non vale per il prodotto.
+Nel prodotto quindi il numero giusto è quello del modo 1: con 8 agenti modo 3 e modo 1 sono uguali entro il rumore
+(il modo 3 costa meno in 5 ripetizioni su 10; il 2-6% di velocità in più che viene dal rapporto delle mediane non è
+dimostrato, perché la mediana dei rapporti dà 0,6-0,8% e l'intervallo al 95% va da circa −4% a +13%). La posizione
+nella ripetizione pesa ancora circa ±10% sul rapporto (dispari 0,950 e 0,935, pari 1,078 e 1,012 con 8 agenti), con
+il segno opposto alle corse del revisore gstack del giro 4: per questo serve l'ordine bilanciato. Il caso meno
+favorevole del modo 2 non vale per il prodotto.
 
 **Cosa resta NON verificato.** Il meccanismo del modo 2 (cache, TLB o altro) e perché pesi di più su UVM 2020: per il
 prodotto non serve, perché nel modo 3 sparisce. Che il programma dell'host vero (guscio, DPI e scambi con la FPGA,
 fase 4) pesi sul banco quanto il guscio del modo 3, che legge solo un file: oggi quel programma non esiste. Prova per
 quando esiste: la stessa misura con il programma dell'host al posto di `rip`. Il modo 3 è misurato solo con 1 e 8
 copie (gli estremi; 2 e 4 non sono state fatte per tempo di macchina, circa 10 minuti in più). Su quale CPU girerà il
-cliente: le due CPU di questa macchina danno B diversi del 43-58% (mediane del modo 1: 17,86 / 20,57 contro 11,29 / 14,41 µs
-con 1 agente, 63,04 / 68,40 contro 42,89 / 46,26 con 8), e la velocità cambia di conseguenza (sopra). Quanto rallenti
+cliente: le due CPU di questa macchina danno B diversi del 43-58% (mediane del modo 1 del giro 4: 17,86 / 20,57 contro 11,29 /
+14,41 µs con 1 agente, 63,04 / 68,40 contro 42,89 / 46,26 con 8; con le corse del giro 3 sulla stessa seconda CPU
+29-66%, perché B cambia fino al 14% fra due sessioni sulla stessa CPU, e rtl-base con 1 copia è 1,15 o 1,42 volte più
+lento secondo la sessione), e la velocità cambia di conseguenza (sopra). Quanto rallenti
 Verilator su lr10 passando da una CPU all'altra: non misurato (lr10 non è nostro).
 
 ## Prove rotte (MISURATO, `risultati/prove_rotte.txt`, `prove_rotte_agenti.sh`)
@@ -278,6 +288,7 @@ installato) più un revisore esterno nuovo a ogni giro (un'altra istanza di Clau
 | 2 | commit `55169eab` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO (`19-review-agenti-giro2.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 0 MEDIO, 3 BASSO (`20-revisore-esterno-agenti-giro2.md`) |
 | 3 | commit `699edbd7` | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 5 BASSO (`21-review-agenti-giro3.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO (`22-revisore-esterno-agenti-giro3.md`) |
 | 4 | commit `8dfd70e7` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 4 BASSO (`23-review-agenti-giro4.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO (`24-revisore-esterno-agenti-giro4.md`) |
+| 5 | commit `47e76e88` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 3 BASSO (`25-review-agenti-giro5.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO (`26-revisore-esterno-agenti-giro5.md`) |
 
 Correzioni del giro 1:
 - ALTO (gstack): la risposta in breve usava solo il modo 1 senza dirlo, con il motivo non verificato. Ora la condizione
@@ -336,3 +347,13 @@ Correzioni del giro 4:
   scrive, e lo stesso fa `analisi_alterna.py` (provato con un CSV con una corsa segnata ERRORE).
 - BASSO (esterno): anche le corse del revisore del giro 3 sono sulla seconda CPU, e il modo 3 non è mai stato rifatto
   alternato sulla prima: ora è scritto.
+
+Correzioni del giro 5 (solo testo e codice, nessuna corsa nuova):
+- MEDIO (gstack ed esterno, lo stesso): "usare il modo 1 è un po' prudente (2-6%)" non era dimostrato: il 2-6% viene
+  dal rapporto delle mediane, la mediana dei rapporti dà 0,6-0,8%, il modo 3 costa meno in 5 ripetizioni su 10.
+  Ora: modo 1 e modo 3 uguali entro il rumore, con l'intervallo al 95% dei revisori; scritto l'effetto della posizione.
+- BASSO (gstack): la quota del 36,9-38,8% sulla seconda CPU tiene fisso il tempo di Verilator; ora è scritto, con il
+  28,6-30,3% del caso con Verilator rallentato.
+- BASSO (esterno): il 43-58% fra le due CPU viene da una sola sessione; ora c'è anche il 29-66% del giro 3.
+- BASSO (gstack ed esterno): i minuti in `alterna_agenti.sh` sono quelli misurati (3,0 e 0,87 per ripetizione).
+- BASSO (gstack): se tutte le ripetizioni di un N sono tolte, le due analisi lo scrivono e saltano quell'N.
