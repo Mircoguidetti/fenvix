@@ -27,6 +27,10 @@ module fnx_cl_f2_base_test();
    int fd, fa;
    int n_ops, fatte, errori, scritti, prossimo;
    bit fermo;
+   // nel modello della shell ogni poke_pcis_wc toglie 1 al contatore del DMA del canale 0 (sh_bfm.sv r. 702-705) senza
+   // averlo alzato: un DMA verso la CL dopo una scrittura BAR4 non risulterebbe mai finito. La traccia di fai_traccia.py
+   // non lo fa (BAR4 solo alla fine); se una traccia lo fa, il test lo dice invece di aspettare
+   bit dopo_bw = 0;
 
    // transazioni di scrittura PCIS inviate e risposte B arrivate: dopo ogni DMA si aspetta che siano pari e si
    // toglie la coda delle risposte del modello della shell, che il DMA non svuota (sh_bfm.sv r. 721-730)
@@ -207,9 +211,12 @@ module fnx_cl_f2_base_test();
                if (r != 2) begin sbaglio($sformatf("traccia malformata (%s)", k)); break; end
                leggi_parole(int'(v), w);
                if (fermo) break;
-               if (k == "DW") dma_scrivi(a, w);
+               if (k == "DW" && dopo_bw) begin
+                  sbaglio("DMA verso la CL dopo una scrittura BAR4: il modello della shell non lo dà mai per finito");
+                  fermo = 1;
+               end else if (k == "DW") dma_scrivi(a, w);
                else if (k == "DR") dma_leggi(a, w);
-               else bar4_scrivi(a, w);
+               else begin bar4_scrivi(a, w); dopo_bw = 1; end
             end
             default: begin
                sbaglio($sformatf("operazione sconosciuta '%s'", k));
