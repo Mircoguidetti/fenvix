@@ -88,6 +88,7 @@ case "$SRC" in
     printf 'Slack (MET) :        0.051ns  (required time - arrival time)\n' > $R/fnx_cl_f2.$BUILD_TAG.post_route_timing.rpt
     exit 0;;
   */rapporti.tcl)
+    [ -f $T/rapporti_lento ] && { sleep 600 & echo $! >> $T/pid_finti; wait; }
     { echo "set argv [list $*]"; echo "source $T/stub.tcl"; echo "source $SRC"; } > $T/rapporti_avvio.tcl
     exec __TCLSH__ $T/rapporti_avvio.tcl;;
   *) echo "vivado finto: -source $SRC inatteso"; exit 1;;
@@ -146,7 +147,7 @@ mkdir -p $T/sistema; for d in /usr/local/bin /usr/bin /bin; do for f in $d/*; do
 # $1 nome; variabili: REPO (radice da cui copiare i file), MODO_SIM, MODO_BUILD, PY (nuovo|vecchio), LFS (ok|puntatori),
 # DNF (ok|fallisce), SENZA_WGET (0|1), SOLO_SIM (0|1), SHA_SBAGLIATO (0|1)
 corri() {
-  local n=$1; C=$T/caso-$n; okc=1; rm -rf $C $T/af $T/*.log $T/modo_* $T/py_vecchio $T/lfs_puntatori $T/dnf_fallisce $T/dnf_lento $T/curl_lento $T/pid_finti $T/top.xsim.f $T/waves_usato.tcl
+  local n=$1; C=$T/caso-$n; okc=1; rm -rf $C $T/af $T/*.log $T/modo_* $T/py_vecchio $T/lfs_puntatori $T/dnf_fallisce $T/dnf_lento $T/curl_lento $T/rapporti_lento $T/pid_finti $T/top.xsim.f $T/waves_usato.tcl
   rm -f $T/vecchio/python3.11; printf '#!/bin/bash\ncase "$*" in *version_info*) echo 3.6; exit 0;; esac\nexec /usr/bin/python3 "$@"\n' > $T/vecchio/python3.11; chmod +x $T/vecchio/python3.11
   rm -f $T/sistema/wget
   mkdir -p $C/fnx; cp -a $BASE $T/af
@@ -158,6 +159,7 @@ corri() {
   [ "${DNF:-ok}" = fallisce ] && touch $T/dnf_fallisce
   [ "${DNF:-ok}" = lento ] && touch $T/dnf_lento
   [ "${IP_ASSENTI:-0}" = 1 ] && rm -f $T/af/hdk/common/ip/VIVADO_VERSION
+  [ "${RAPPORTI:-}" = lento ] && touch $T/rapporti_lento
   local R=${REPO:-$RADICE}
   local SORG=$R; [ "${CURL:-}" = lento ] && { touch $T/curl_lento; SORG=""; echo $R > $T/repo_curl; }
   HOME=$C/home FNX_SHA=0123456789abcdef FNX_LOCALE=$R FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C FNX_SOLO_SIM=${SOLO_SIM:-0} \
@@ -178,7 +180,7 @@ non_ha() { grep -qF -- "$2" <<<"$CONS" && { echo "ERRATO ($1): c'è $2"; ok=0; o
 righe_giuste() { local a v; a=$(grep -a 'FNX|FINE|' <<<"$CONS" | sed -n 's/.*|righe=\([0-9]*\)|.*/\1/p'); v=$(grep -c '^FNX|' <<<"$CONS")
   [ -n "$a" ] && [ "$a" = "$v" ] || { echo "ERRATO ($1): righe=$a nella riga FINE, $v sulla console"; ok=0; okc=0; }; }
 fatto() { [ $okc = 1 ] && echo "caso $1: ok" || echo "caso $1: FALLITO"; }
-VUOLE=" ${*:-tutto passa fallisce tempi violata fino_phys_opt rotta solo_sim py_collegamento py_dnf py_nessuno lfs ip_assenti kit_tempo wget wget_no sha file_tempo file} "
+VUOLE=" ${*:-tutto passa fallisce tempi rapporti_tempo violata fino_phys_opt rotta solo_sim py_collegamento py_dnf py_nessuno lfs ip_assenti kit_tempo wget wget_no sha file_tempo file} "
 vuole() { [[ "$VUOLE" == *" $1 "* || "$VUOLE" == *" tutto "* ]] && [ "$1" != tutto ]; }
 
 if vuole passa; then corri passa
@@ -226,6 +228,13 @@ if vuole tempi; then   # tempi massimi brevi (copia del repo con un altro tetto.
   [ -n "$vivi" ] && { echo "ERRATO (tempi): processi finti rimasti accesi"; kill $vivi; ok=0; okc=0; }
   righe_giuste tempi; fatto tempi; fi
 
+if vuole rapporti_tempo; then   # Vivado dei rapporti che non finisce: il passo 6 resta nel suo massimo (qui 6 s)
+  R6=${REPO_RT:-$T/repo6}; [ -n "${REPO_RT:-}" ] || { rm -rf $R6; mkdir -p $R6; (cd $RADICE && tar cf - lab/rtl-fpga/fase3/aws lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R6; }
+  sed -i 's/^RAPPORTI_MAX_MIN=.*/RAPPORTI_MAX_MIN=0.1/' $R6/lab/rtl-fpga/fase3/aws/tetto.sh
+  t0=$(date +%s); REPO=$R6 RAPPORTI=lento corri rapporti_tempo; dt=$(( $(date +%s) - t0 ))
+  [ $dt -lt 300 ] || { echo "ERRATO (rapporti_tempo): la corsa è durata $dt s"; ok=0; okc=0; }
+  ha rapporti_tempo "FNX|rapporti|codice=124|"; ha rapporti_tempo "|sim=PASS|build=codice_0|"; righe_giuste rapporti_tempo
+  for p in $(cat $T/pid_finti 2>/dev/null); do kill $p 2>/dev/null; done; fatto rapporti_tempo; fi
 if vuole violata; then MODO_BUILD=violata corri violata
   ha violata "dcp: post_synth post_link post_opt post_place post_phys_opt post_route.VIOLATED"; ha violata "FNX|tempi|post_route.VIOLATED|wns_ns=-0.250"
   righe_giuste violata; fatto violata; fi

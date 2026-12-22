@@ -123,8 +123,8 @@ prima. Le ore che `lancia.sh` stampa sono contate dall'accensione (`tetto.sh`):
 - `LIMITE_MIN=1215`: ora limite;
 - la regola per Mirco: se a 14 h dall'accensione `raccogli.sh` dice che non è finita, lo si rilancia all'ora limite
   e, se ancora non è finita, subito di nuovo ogni volta che finisce (aspetta 10 min per volta) fino al tetto
-  (accensione + 1.260 min): la macchina è nel caso più lento e le righe arrivano negli ultimi minuti. Alzare il tetto al
-massimo dell'allarme (1.435 min) darebbe 214 min di finestra (1.435 − 1.221) ma 2,7 € in più: non lo faccio, perché il caso lento è
+  (accensione + 1.275 min, cioè avvio + tetto, l'ora che `lancia.sh` stampa): la macchina è nel caso più lento e le righe arrivano negli ultimi minuti. Alzare il tetto al
+massimo dell'allarme (1.440 min, 288 periodi da 300 s = 86.400 s) darebbe 219 min di finestra (1.440 − 1.221) ma 2,8 € in più (180 min a 0,94 €/h): non lo faccio, perché il caso lento è
 quello in cui tutti i passi arrivano al loro massimo insieme. Deciso da Claude, da rivedere.
 
 Il tetto vale dall'avvio: niente supera le 21 h. Se `raccogli.sh` non arriva entro il tetto, la macchina si cancella
@@ -350,6 +350,7 @@ Correzioni del giro 4 (tutte nel testo sopra):
 | 1 (commit `04e69c98`) | 0/0/0/3 (`gstack/29-review-P10-codice-giro1.md`; specialisti fatti in linea perché l'istanza non aveva lo strumento Agent; voce esterna della skill non disponibile: Codex assente) | 0/0/1/3 (`gstack/revisore-esterno-P10-codice-giro1.md`) | pulito per tutti e due, con un medio: si corregge e si rifà il giro |
 | 2 (commit `0c9d0253`) | 0/0/1/1 (`gstack/30-review-P10-codice-giro2.md`; specialisti in linea, Codex assente) | 0/0/1/3 (`gstack/revisore-esterno-P10-codice-giro2.md`) | pulito per tutti e due, con un medio a testa: si corregge e si rifà il giro |
 | 3 (commit `352d2d48`) | 0/0/0/3 (`gstack/31-review-P10-codice-giro3.md`; specialisti in linea, Codex assente) | 0/0/1/1 (`gstack/revisore-esterno-P10-codice-giro3.md`) | pulito per tutti e due, con un medio: si corregge e si rifà il giro |
+| 4 (commit `4dc1c3cf`) | 0/0/0/2 (`gstack/32-review-P10-codice-giro4.md`; specialisti in linea, Codex assente) | 0/0/0/4 (`gstack/revisore-esterno-P10-codice-giro4.md`) | **pulito per tutti e due, solo bassi**: corretti, prove automatiche rifatte, chiuso senza un altro giro (regola del 22/12) |
 
 Correzioni del giro 1 del codice:
 - MEDIO (esterno R1): `lancia.sh` diceva "prima la corsa non può essere finita": falso se XSIM o la sintesi si fermano
@@ -388,7 +389,8 @@ Correzioni del giro 2 del codice:
 
 Aperti che solo la corsa vera dice (nessun test gratis li può provare), con la risposta già pronta:
 - righe `FNX|` fuori dagli ultimi 64 KB della console: la stima del revisore è al più circa 54 KB; se succede, il
-  controllo `righe=` di `raccogli.sh` lo dice e il file completo resta in CloudShell;
+  controllo `righe=` di `raccogli.sh` lo dice; le righe più vecchie sono perse, tranne quelle che un `raccogli.sh` di
+  prima ha salvato in `console-<id>-prima.txt` (che `raccogli.sh` nomina);
 - allarme in ritardo se a CloudWatch manca un punto: lo spegnimento sulla macchina (`shutdown` a 1.260 min, provato
   nella 3a) resta il primo freno;
 - `raccogli.sh` lanciato da una CloudShell in un'altra regione: lo script fissa `us-east-1` da sé (r. 12).
@@ -405,4 +407,17 @@ Correzioni del giro 3 del codice:
 - BASSO (gstack B1): le X dei DMA dalla CL non si vedono nel modello della shell: scritto nel §5;
 - BASSO (gstack B3, esterno B1): riga del giro 2 spostata nella tabella dei giri sul codice;
 - prevenzione: `test_macchina.sh` ferma solo il proprio secondo freno finto, non ogni `sleep 100000`.
+
+Correzioni del giro 4 del codice (solo bassi: si chiude senza un altro giro):
+- gstack B1: una console senza `--latest` che ha `FNX|FINE|` si tiene sempre, anche con meno righe di quella salvata;
+  `test_aws_finto.sh` caso 26;
+- gstack B2: il piano dice accensione + 1.275 min come `lancia.sh`;
+- esterno B1: `test_aws_finto.sh` controlla il ritardo del secondo freno (`sleep ${FNX_FRENO_S:-$((TETTO_MIN*60))}`);
+  la mutazione a `$TETTO_MIN` viene trovata;
+- esterno B2: `test_macchina.sh` caso `rapporti_tempo`: il passo 6 resta nel suo massimo; senza il `timeout` viene
+  trovato;
+- esterno B3: quando la console perde righe oltre i 64 KB, `raccogli.sh` lo dice con la causa e tiene a parte la
+  console salvata prima con più righe (`console-<id>-prima.txt`); caso 26;
+- esterno B4: niente errore `InvalidInstanceID.NotFound` nel riassunto di una macchina sparita; caso 20;
+- nota dell'esterno: massimo dell'allarme 1.440 min, non 1.435.
 

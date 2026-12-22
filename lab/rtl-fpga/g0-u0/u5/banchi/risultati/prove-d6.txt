@@ -4,6 +4,6 @@ v95 (top v95): uscita 2, atteso; ERRORE: registro q: reset attivo basso non scri
 v01 (top v01): uscita 0, atteso; v01: 7 operazioni, 2 registri, 0 memorie, 2 ingressi, 1 uscite, clock {'clk': (2, 0)}
 fpga_ram_varianti1 (top cima): uscita 0, atteso; cima: 4 operazioni, 1 registri, 1 memorie, 5 ingressi, 3 uscite, clock {'clk': (2, 0)}
 fpga_ram_varianti2 (top cima): uscita 0, atteso; cima: 8 operazioni, 2 registri, 2 memorie, 5 ingressi, 3 uscite, clock {'clk': (2, 0)}
-fpga_ram_varianti3 (top cima): uscita 2, atteso; ERRORE: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non t
+fpga_ram_varianti3 (top cima): uscita 0, atteso; cima: 12 operazioni, 3 registri, 3 memorie, 5 ingressi, 3 uscite, clock {'clk': (2, 0)}
 regfile_due_blocchi (top rf2): uscita 0, atteso; rf2: 14 operazioni, 2 registri, 1 memorie, 5 ingressi, 1 uscite, clock {'clk': (2, 0)}
 esito: 0
