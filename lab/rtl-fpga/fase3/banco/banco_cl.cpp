@@ -528,6 +528,9 @@ void br_reset(void *bb, int f, int n) {
 }
 void br_forza(int size, int burst) { finta_forza(size, burst); }
 void br_limite(long n) { finta_limite(n); }
+void br_perdi_bar4(int n) { finta_perdi_bar4(n); }
+int br_canali(int caso, long d, unsigned long long a, unsigned long long b, const uint64_t *dati, uint64_t *letti,
+              long *info) { return finta_canali(caso, d, a, b, dati, letti, info); }
 void br_durante(const uint32_t *op, int n) { finta_durante(op, n); }
 int br_durante_ris(uint32_t *out, int max) { return finta_durante_ris(out, max); }
 long br_cicli_f(int f) { return finta_cicli(f); }

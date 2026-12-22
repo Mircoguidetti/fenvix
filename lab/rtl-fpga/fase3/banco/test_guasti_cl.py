@@ -42,8 +42,8 @@ GUASTI = {
                                               "logic lento; always_ff @(posedge clk) lento <= !lento;\n"
                                               "  wire        w_corsia_fatta = ps == P_WCORSIE && lento && (!w_corsia_va || p_grant);"),
     # ponte PCIS, letture
-    'lettura: dato nella corsia sbagliata': (C, "if (p_atteso && r_pcis) p_rbuf[p_atteso_corsia*64 +: 64] <= h_rd;",
-                                            "if (p_atteso && r_pcis) p_rbuf[p_corsia*64 +: 64] <= h_rd;"),
+    'lettura: dato nella corsia sbagliata': (C, "if (p_atteso) p_rbuf[p_atteso_corsia*64 +: 64] <= h_rd;",
+                                            "if (p_atteso) p_rbuf[p_corsia*64 +: 64] <= h_rd;"),
     'lettura: riga della battuta dopo uguale': (C, "p_battuta <= p_battuta + 1; p_riga <= p_riga + 1; p_corsia <= '0;",
                                                "p_battuta <= p_battuta + 1; p_corsia <= '0;"),
     'rid sbagliato': (C, "pcis_rid = p_id;", "pcis_rid = p_id ^ 16'h1;"),
@@ -59,10 +59,23 @@ GUASTI = {
     'contatore non azzerato dal reset': (C, "err <= '0; parole <= '0;", "err <= '0;"),
     # arbitro
     'arbitro: il PCIS servito anche con l\'OCL': (C, "wire p_grant = p_req && !o_req;", "wire p_grant = p_req;"),
-    'arbitro: risposta al PCIS anche se non servito': (C, "r_pcis <= p_grant && !rst;", "r_pcis <= p_req && !rst;"),
+    # canali AXI (prova_canali, M1 dei due revisori del giro 1)
+    'arready senza guardare awvalid': (C, "pcis_arready = ps == P_LIBERO && !pcis_awvalid && !rst;",
+                                       "pcis_arready = ps == P_LIBERO && !rst;"),
+    'wready alto anche senza indirizzo': (C, "pcis_wready = (ps == P_WDATO) ||", "pcis_wready = (ps == P_WDATO || ps == P_LIBERO) ||"),
+    'awready alto mentre aspetta bready': (C, "pcis_awready = ps == P_LIBERO && !rst;",
+                                           "pcis_awready = (ps == P_LIBERO || ps == P_BRESP) && !rst;"),
+    'arready alto mentre aspetta rready': (C, "pcis_arready = ps == P_LIBERO && !pcis_awvalid && !rst;",
+                                           "pcis_arready = (ps == P_LIBERO || ps == P_RVALID) && !pcis_awvalid && !rst;"),
     # avvio
-    'avvio dall\'OCL non bloccato': (C, "wire p_scrittura_in_corso = ps == P_WDATO || ps == P_WCORSIE || ps == P_BRESP;",
-                                    "wire p_scrittura_in_corso = 1'b0;"),
+    'avvio dall\'OCL non bloccato con l\'AW preso nello stesso ciclo': (C, "(ps == P_LIBERO && pcis_awvalid) || ps == P_WDATO",
+                                                                    "ps == P_WDATO"),
+    'avvio dall\'OCL bloccato solo durante le corsie': (
+        C, "wire p_scrittura_in_corso = (ps == P_LIBERO && pcis_awvalid) || ps == P_WDATO || ps == P_WCORSIE || ps == P_BRESP;",
+        "wire p_scrittura_in_corso = ps == P_WCORSIE;"),
+    'avvio dall\'OCL non bloccato': (
+        C, "wire p_scrittura_in_corso = (ps == P_LIBERO && pcis_awvalid) || ps == P_WDATO || ps == P_WCORSIE || ps == P_BRESP;",
+        "wire p_scrittura_in_corso = 1'b0;"),
     'avvio indiretto non bloccato': (C, "if (!(w_d[0] && p_scrittura_in_corso && e_avvio(ind_addr))) os <= O_PORTA;",
                                      "os <= O_PORTA;"),
     # OCL
@@ -72,6 +85,8 @@ GUASTI = {
                                                     "o_q_we <= 1'b0; o_q_addr <= 32'h8000_0000 | 32'(ar_a[4:2]);"),
     'OCL: indirizzo indiretto non azzerato dal reset': (C, "ind_addr <= '0; ind_wlo <= '0;", "ind_wlo <= '0;"),
     'OCL: posto sconosciuto letto come identità': (C, "              default: o_rdata <= '0;", "              default: o_rdata <= ID;"),
+    'OCL: versione letta come identità': (C, "OCL_VERSIONE: o_rdata <= VERSIONE;", "OCL_VERSIONE: o_rdata <= ID;"),
+    'OCL: dato indiretto con le due parti scambiate': (C, "o_q_wd <= {ind_whi, ind_wlo};", "o_q_wd <= {ind_wlo, ind_whi};"),
     # programma dell'host
     'host: scritture XDMA non spezzate a 8 KB': (H, "int fnxh_scrivi_blocco(int f, uint32_t a, const uint64_t *d, size_t n) {\n"
                                                  "  int e = scegli(f); if (e) return e;\n  size_t passo = XDMA_MAX_BYTE / 8;",
@@ -86,6 +101,12 @@ GUASTI = {
     'host: attesa del contatore senza tempo massimo né errori': (
         H, "    PROVA(pf_ocl_leggi(OCL_ERRORI, &err));\n    if (err) return FNXH_ECL;\n    if (pf_ns() - t0 > ns) return FNXH_ETEMPO;",
         "    (void)t0; (void)ns;"),
+    'host: fnxh_aspetta senza tempo massimo': (
+        H, "    if (pf_ns() - t0 > ns) return FNXH_ETEMPO;\n    pf_rilassa();\n  }\n  if ((e = fnxh_errori",
+        "    (void)t0; (void)ns;\n    pf_rilassa();\n  }\n  if ((e = fnxh_errori"),
+    'host: BAR4 senza tempo massimo (con gli errori guardati)': (
+        H, "    if (err) return FNXH_ECL;\n    if (pf_ns() - t0 > ns) return FNXH_ETEMPO;", "    if (err) return FNXH_ECL;\n    (void)t0; (void)ns;"),
+    'host: BAR4 senza gli errori della macchina': (H, "  return err ? FNXH_EMACCHINA : FNXH_OK;\n}", "  return FNXH_OK;\n}"),
     'host: secondo pezzo degli XSEND dall\'inizio': (H, "A_CORE(c, SP_TAB, TAB_XSEND + j)", "A_CORE(c, SP_TAB, TAB_XSEND)"),
     'host: lunghezza del programma a 0': (H, "t[TAB_LUNGHEZZA] = np;", "t[TAB_LUNGHEZZA] = 0;"),
     'host: memoria non azzerata': (H, "for (size_t a = 0; a < w; a += BLOCCO)", "for (size_t a = w; a < w; a += BLOCCO)"),

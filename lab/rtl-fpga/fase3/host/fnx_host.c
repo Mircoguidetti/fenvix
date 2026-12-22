@@ -106,7 +106,11 @@ int fnxh_scrivi_bar4(int f, uint32_t a, const uint64_t *d, size_t n, uint64_t ns
     pf_rilassa();
   }
   PROVA(pf_ocl_leggi(OCL_ERRORI, &err));
-  return err ? FNXH_ECL : FNXH_OK;
+  if (err) return FNXH_ECL;
+  /* una parola arrivata a motore non fermo è contata in 0x0C ma la macchina la butta (regola 1): si vede negli errori
+   * della macchina (accesi anche da prima: l'host li spegne dopo averli guardati) */
+  PROVA(pf_ocl_leggi(OCL_MACCH + 4u * M_ERR, &err));
+  return err ? FNXH_EMACCHINA : FNXH_OK;
 }
 
 int fnxh_carica_core(int f, int c, const uint64_t *prog, size_t np, const uint16_t *tab, const uint32_t *reg,

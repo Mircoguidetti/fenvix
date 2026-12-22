@@ -103,11 +103,8 @@ module fnx_cl #(
     h_addr = o_req ? o_addr : p_addr;
     h_wd = o_req ? o_wd : p_wd;
   end
-  logic r_ocl, r_pcis;                         // a chi va la risposta di questo ciclo
-  always_ff @(posedge clk) begin
-    r_ocl <= o_req && !rst;
-    r_pcis <= p_grant && !rst;
-  end
+  // la risposta della porta arriva il ciclo dopo la richiesta: la prende chi l'ha chiesta (O_RISPOSTA per l'OCL,
+  // p_atteso per il PCIS, che è alto solo dopo un p_grant)
 
   fnx_macchina #(.NX(NX), .NY(NY), .L(L), .W(W), .MEM_MASK(MEM_MASK), .NPREP(NPREP)) u_m (
     .clk(clk), .rst(rst), .h_req(h_req), .h_we(h_we), .h_addr(h_addr), .h_wd(h_wd), .h_ack(h_ack), .h_rd(h_rd),
@@ -184,7 +181,7 @@ module fnx_cl #(
       ps <= P_LIBERO; p_atteso <= 1'b0; p_fatte <= 1'b0; p_corsia <= '0; p_battuta <= '0;
     end else begin
       // risposta di una lettura chiesta il ciclo prima
-      if (p_atteso && r_pcis) p_rbuf[p_atteso_corsia*64 +: 64] <= h_rd;
+      if (p_atteso) p_rbuf[p_atteso_corsia*64 +: 64] <= h_rd;
       p_atteso <= 1'b0;
       unique case (ps)
         P_LIBERO:
@@ -244,8 +241,8 @@ module fnx_cl #(
     end
   end
 
-  // una scrittura PCIS accettata e non finita (per `avvio` dall'OCL)
-  wire p_scrittura_in_corso = ps == P_WDATO || ps == P_WCORSIE || ps == P_BRESP;
+  // una scrittura PCIS accettata e non finita, o il cui indirizzo è preso in questo ciclo (per `avvio` dall'OCL)
+  wire p_scrittura_in_corso = (ps == P_LIBERO && pcis_awvalid) || ps == P_WDATO || ps == P_WCORSIE || ps == P_BRESP;
 
   // ---------------------------------------------------------------- ponte OCL
   typedef enum logic [2:0] {O_LIBERO, O_PORTA, O_RISPOSTA, O_BRESP, O_RRESP} o_stato_t;
@@ -363,8 +360,8 @@ module fnx_cl #(
     end
   end
 
-  // h_ack serve solo a fnx_macchina: la risposta arriva sempre il ciclo dopo (r_ocl / r_pcis)
+  // h_ack serve solo a fnx_macchina: la risposta arriva sempre il ciclo dopo la richiesta
   /* verilator lint_off UNUSEDSIGNAL */
-  wire _non_usato = &{1'b0, h_ack, r_ocl, pcis_awaddr[5:0], pcis_araddr[5:0]};
+  wire _non_usato = &{1'b0, h_ack, pcis_awaddr[5:0], pcis_araddr[5:0]};
   /* verilator lint_on UNUSEDSIGNAL */
 endmodule

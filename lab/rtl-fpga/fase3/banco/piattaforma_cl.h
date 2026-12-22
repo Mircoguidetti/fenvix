@@ -25,5 +25,13 @@ void finta_forza(int size, int burst);
 // prove: dopo altri n cicli della FPGA scelta ogni accesso OCL fallisce (0: nessun limite)
 void finta_limite(long cicli_in_piu);
 void finta_durante(const uint32_t *op, int n);
+// prove: i prossimi n pezzi scritti con pf_bar4_scrivi si perdono nella shell (la CL non li vede: l'host deve uscire
+// per tempo massimo)
+void finta_perdi_bar4(int n);
+// prove dei canali AXI (una battuta per transazione; righe da 64 byte): 1 dato d cicli prima dell'indirizzo; 2 AW e AR
+// insieme sulla stessa riga; 3 due scritture con bready basso d cicli; 4 due letture con rready basso d cicli;
+// 5 `avvio` dall'OCL al ciclo 0 e una scrittura con AW al ciclo d. dati: 16 parole (righe a e b), letti: 16 parole;
+// info[0] ciclo dell'AW (o AR) preso della prima transazione, info[1] ciclo in cui l'OCL ha preso indirizzo e dato
+int finta_canali(int caso, long d, uint64_t riga_a, uint64_t riga_b, const uint64_t *dati, uint64_t *letti, long *info);
 int finta_durante_ris(uint32_t *out, int max);
 #endif

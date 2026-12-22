@@ -1,6 +1,6 @@
 """Fa fnx_cl_f2.sv da CL_TEMPLATE.sv di AWS (fase 3, P9 §3.2), senza cambiare il file di AWS.
 
-Uso: python3 fai_top.py "$(bash prendi_aws_cl.sh)"
+Uso: python3 fai_top.py "$(bash prendi_aws_cl.sh)" [FILE]   (senza FILE: f2/fnx_cl_f2.sv)
 Le righe 36-98 (GLOBALS, PCIM) e 150-308 (SDA e il resto) del template si copiano così come sono; le righe 99-149
 (PCIS e OCL spenti) si sostituiscono con la CL della fase 3.
 """
@@ -81,4 +81,6 @@ mio2 = r'''//===================================================================
 out = '\n'.join(testa) + '\n' + mio + '\n'.join(corpo1) + '\n' + mio2 + '\n'.join(corpo2)
 assert out.count('endmodule // CL_TEMPLATE') == 1
 out = out.replace('endmodule // CL_TEMPLATE', 'endmodule // fnx_cl_f2')
-open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fnx_cl_f2.sv'), 'w').write(out)
+# secondo argomento: dove scriverlo (lint_f2.sh lo fa in una cartella temporanea e lo confronta con quello del repo)
+dove = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fnx_cl_f2.sv')
+open(dove, 'w').write(out)

@@ -46,6 +46,7 @@ struct Finta {
     size_t durante_i = 0;
     bool abbandona = false;
     long limite = 0;                            // prove: oltre questo ciclo le chiamate falliscono (0: nessuno)
+    int bar4_perdi = 0;                         // prove: tanti pezzi BAR4 dopo si perdono nella shell (mai alla CL)
 } F;
 
 Vfnx_cl &M() { return *F.m[F.cur]; }
@@ -352,7 +353,112 @@ int chiamata(std::vector<Tr> v, uint8_t *buf, bool scrive) {
     return F.st.oltre_8us ? 3 : 0;
 }
 
+// ------------------------------------------------------------------ prove dei canali (prova_canali di test_cl.py)
+// La finta normale manda una transazione alla volta. Qui un maestro che usa i canali AXI come la shell può: dato
+// prima dell'indirizzo, AW e AR insieme, una seconda transazione in attesa mentre la prima non è finita (con bready o
+// rready bassi a lungo), un `avvio` dall'OCL nello stesso ciclo di un AW. Una battuta per transazione (awlen 0).
+struct Op {
+    bool scrive; uint64_t ind; uint16_t id; long da;   // da: primo ciclo con AxVALID
+    long dato;                                          // scritture: primo ciclo con WVALID (anche prima di AW)
+    VlWide<16> d;
+    bool a = false, w = false, fatta = false;           // indirizzo preso, dato preso, risposta presa
+    long t_a = -1, t_w = -1;
+};
+int motore(std::vector<Op> &op, long bready_da, long rready_da, long ocl_avvio_da, uint64_t *letti, long *info) {
+    Vfnx_cl &t = M();
+    if (!risposte_ferme()) return 1;
+    bool o_aw = ocl_avvio_da < 0, o_w = ocl_avvio_da < 0, o_b = ocl_avvio_da < 0;
+    size_t nl = 0;
+    for (long c = 0;; c++) {
+        Op *aw = nullptr, *ar = nullptr, *wd = nullptr;
+        for (auto &o : op) if (o.scrive && !o.a) { aw = &o; break; }          // AW in ordine
+        for (auto &o : op) if (!o.scrive && !o.a) { ar = &o; break; }
+        for (auto &o : op) if (o.scrive && !o.w) { wd = &o; break; }          // W in ordine delle scritture
+        if (aw && c < aw->da) aw = nullptr;
+        if (ar && c < ar->da) ar = nullptr;
+        if (wd && c < wd->dato) wd = nullptr;
+        t.pcis_awvalid = aw != nullptr; t.pcis_arvalid = ar != nullptr; t.pcis_wvalid = wd != nullptr;
+        if (aw) { t.pcis_awid = aw->id; t.pcis_awaddr = aw->ind; t.pcis_awlen = 0; t.pcis_awsize = 6; t.pcis_awburst = 1; }
+        if (ar) { t.pcis_arid = ar->id; t.pcis_araddr = ar->ind; t.pcis_arlen = 0; t.pcis_arsize = 6; t.pcis_arburst = 1; }
+        if (wd) { t.pcis_wdata = wd->d; t.pcis_wstrb = ~0ull; t.pcis_wlast = 1; }
+        t.pcis_bready = c >= bready_da; t.pcis_rready = c >= rready_da;
+        bool dai_o = ocl_avvio_da >= 0 && c >= ocl_avvio_da;
+        t.ocl_awvalid = dai_o && !o_aw; t.ocl_awaddr = 0x44; t.ocl_wvalid = dai_o && !o_w; t.ocl_wdata = 1;
+        t.ocl_bready = o_aw && o_w && !o_b; t.ocl_arvalid = 0; t.ocl_rready = 0;
+        t.eval();
+        // risposte: solo dopo l'indirizzo e il dato presi (in un ciclo prima), nell'ordine
+        if (t.pcis_bvalid && t.pcis_bready) {
+            Op *b = nullptr;
+            for (auto &o : op) if (o.scrive && !o.fatta) { b = &o; break; }
+            if (!b || !b->a || !b->w) return sbaglia("PCIS: risposta B prima dell'indirizzo e del dato presi");
+            if (t.pcis_bid != b->id) return sbaglia("PCIS: bid diverso dall'awid (canali)");
+            if (t.pcis_bresp != 0) return sbaglia("PCIS: bresp diverso da OKAY");
+            b->fatta = true;
+        }
+        if (t.pcis_rvalid && t.pcis_rready) {
+            Op *r = nullptr;
+            for (auto &o : op) if (!o.scrive && !o.fatta) { r = &o; break; }
+            if (!r || !r->a) return sbaglia("PCIS: risposta R prima dell'indirizzo preso");
+            if (t.pcis_rid != r->id) return sbaglia("PCIS: rid diverso dall'arid (canali)");
+            if (!t.pcis_rlast) return sbaglia("PCIS: rlast basso su una battuta sola (canali)");
+            for (int k = 0; k < 8; k++)
+                letti[nl * 8 + k] = ((uint64_t)t.pcis_rdata[2 * k + 1] << 32) | t.pcis_rdata[2 * k];
+            nl++;
+            r->fatta = true;
+        }
+        if (aw && t.pcis_awready) { aw->a = true; aw->t_a = c; }
+        if (ar && t.pcis_arready) { ar->a = true; ar->t_a = c; }
+        if (wd && t.pcis_wready) { wd->w = true; wd->t_w = c; }
+        bool f_oaw = t.ocl_awvalid && t.ocl_awready, f_ow = t.ocl_wvalid && t.ocl_wready;
+        bool f_ob = t.ocl_bvalid && t.ocl_bready;
+        if (t.ocl_bvalid && !(o_aw && o_w)) return sbaglia("OCL: bvalid prima dell'indirizzo e del dato presi");
+        passo();
+        o_aw |= f_oaw; o_w |= f_ow; o_b |= f_ob;
+        if (f_oaw && f_ow) info[1] = c;                 // ciclo in cui l'OCL ha preso indirizzo e dato
+        bool tutte = o_b;
+        for (auto &o : op) tutte = tutte && o.fatta;
+        if (tutte) break;
+        if (c > 20000) {
+            for (auto &o : op)
+                if (!o.fatta)
+                    return sbaglia(std::string("PCIS (canali): transazione id ") + std::to_string(o.id) +
+                                   (o.scrive ? " (scrittura" : " (lettura") + (o.a ? ", indirizzo preso" : "") +
+                                   (o.w ? ", dato preso" : "") + ") mai finita");
+            return sbaglia("OCL (canali): avvio mai finito");
+        }
+    }
+    t.pcis_awvalid = t.pcis_arvalid = t.pcis_wvalid = t.pcis_bready = t.pcis_rready = 0;
+    t.ocl_awvalid = t.ocl_wvalid = t.ocl_bready = 0;
+    info[0] = op.empty() ? -1 : op[0].t_a;
+    return 0;
+}
+
 }  // namespace
+
+int finta_canali(int caso, long d, uint64_t riga_a, uint64_t riga_b, const uint64_t *dati, uint64_t *letti, long *info) {
+    auto riempi = [&](VlWide<16> &w, const uint64_t *x) {
+        for (int k = 0; k < 8; k++) { w[2 * k] = (uint32_t)x[k]; w[2 * k + 1] = (uint32_t)(x[k] >> 32); }
+    };
+    auto S = [&](uint64_t riga, uint16_t id, long da, long dato, const uint64_t *x) {
+        Op o{true, riga * 64, id, da, dato, {}};
+        riempi(o.d, x);
+        return o;
+    };
+    auto L = [&](uint64_t riga, uint16_t id, long da) { return Op{false, riga * 64, id, da, 0, {}}; };
+    std::vector<Op> op;
+    long br = 0, rr = 0, oc = -1;
+    switch (caso) {
+    case 1: op = {S(riga_a, 1, d, 0, dati)}; break;                                  // dato d cicli prima di AW
+    case 2: op = {S(riga_a, 1, 0, 0, dati), L(riga_a, 2, 0)}; break;                 // AW e AR insieme
+    case 3: op = {S(riga_a, 1, 0, 0, dati), S(riga_b, 2, 0, 0, dati + 8)}; br = d; break;   // bready basso d cicli
+    case 4: op = {L(riga_a, 1, 0), L(riga_b, 2, 0)}; rr = d; break;                  // rready basso d cicli
+    case 5: op = {S(riga_a, 1, d, d, dati)}; oc = 0; break;                          // avvio OCL al ciclo 0, AW al d
+    case 6: op = {S(riga_a, 1, 0, 1, dati)}; oc = d; br = 100; break;                // AW al ciclo 0, avvio OCL al d
+    default: return sbaglia("finta_canali: caso sconosciuto");
+    }
+    info[0] = info[1] = -1;
+    return motore(op, br, rr, oc, letti, info);
+}
 
 // ------------------------------------------------------------------ collegamento con il banco
 void finta_collega(int n, Vfnx_cl **m, void (*tick)(void *, int), void *ctx) {
@@ -362,6 +468,7 @@ void finta_collega(int n, Vfnx_cl **m, void (*tick)(void *, int), void *ctx) {
     F.errore.clear();
 }
 void finta_opzioni(uint64_t seme, int bar4_spezza) { F.caso.seed(seme); F.bar4_spezza = bar4_spezza; }
+void finta_perdi_bar4(int n) { F.bar4_perdi = n; }
 void finta_limite(long cicli_in_piu) { F.limite = cicli_in_piu ? ora() + cicli_in_piu : 0; }
 void finta_forza(int size, int burst) { F.forza_size = size; F.forza_burst = burst; }
 void finta_durante(const uint32_t *op, int n) {
@@ -393,6 +500,7 @@ int pf_ocl_leggi(uint32_t off, uint32_t *v) { return ocl_leggi(off, v); }
 int pf_bar4_scrivi(uint64_t off, const void *dati, size_t n) {
     if (n % 4) return 1;
     // la CPU scrive a pezzi da 64 byte allineati (o, con bar4_spezza, da 4 byte); ogni pezzo è una transazione
+    if (F.bar4_perdi > 0) { F.bar4_perdi--; return 0; }   // prova: una scrittura postata che non arriva mai
     std::vector<Tr> w;
     size_t fatto = 0;
     while (fatto < n) {                               // pezzi che non passano un confine di 64 byte
