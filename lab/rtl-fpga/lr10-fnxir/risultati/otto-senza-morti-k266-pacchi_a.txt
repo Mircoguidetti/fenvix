@@ -1,0 +1,27 @@
+# pacchi_a di divisione-10x10-senza-morti-s1.txt, VCPL di compila-10x10-senza-morti-k266.txt; otto.awk: 22 righe uguali
+Ingressi (MISURATO sulla corsa, p50): M1 288 cicli, M2 343 cicli, b(1) 3 cicli (taratura, MISURATO sul modello); L_r 1152 ns, L_w 208 ns, B_r 12.60 GB/s (M3, 32 in volo, indirizzi diversi), B_w 14.31 GB/s (M4, il più lento dei due indirizzi)
+Byte per ciclo (MISURATO, matrice vera): scrittore più carico 1088 B; lettore fra 544 (medio o media) e 1088 B (più carico). k 1.0-1.5 e altro socket 0-404 ns: STIMATO
+PCIM diretto: t_x(8) fra 2.63 e 6.14 µs (STIMATO dai numeri MISURATI) [scrittura 284 ns, attesa 1152-2304 ns, lettura 1195-1238 ns]
+PCIM diretto con i p99 di M1 e M2: caso pesante 6.55 µs (STIMATO) [L_r 1164 ns, L_w 440 ns]
+TX_NS 2631.205350903464 6143.569931117101
+con l'host (BAR4, 1.26 GB/s): t_x(8) fra 24.92 e 25.76 µs (STIMATO) [M5 1610 ns, M8 22801 ns]
+con l'host (XDMA, 1.99 GB/s): t_x(8) fra 51.12 e 51.80 µs (STIMATO) [M5 1610 ns, M8 22801 ns]
+con l'host (BAR4, 1.26 GB/s, barriera attiva 1 µs): t_x(8) fra 3.12 e 3.96 µs (STIMATO) [M5 1610 ns, M8 1000 ns, non misurata]
+con l'host (XDMA, 1.99 GB/s, barriera attiva 1 µs): t_x(8) fra 29.32 e 30.00 µs (STIMATO) [M5 1610 ns, M8 1000 ns, non misurata]
+con l'host (BAR4, 1.26 GB/s, barriera attiva 2 µs): t_x(8) fra 4.12 e 4.96 µs (STIMATO) [M5 1610 ns, M8 2000 ns, non misurata]
+con l'host (XDMA, 1.99 GB/s, barriera attiva 2 µs): t_x(8) fra 30.32 e 31.00 µs (STIMATO) [M5 1610 ns, M8 2000 ns, non misurata]
+Soglia (fase 2, numeri/soglia.py da fuori): ciclo RTL 35.96 µs; budget di scambio del piano v3 14,68 µs (STIMATO nel piano v3). Margine = clock x (ciclo - t_x) / VCPL; sopra 1 si arriva all'obiettivo:
+  questa compilazione, con lo spostamento (VCPL 3074), PCIM diretto: 250 MHz 2.42-2.71, 375 MHz 3.64-4.07
+  questa compilazione, con lo spostamento (VCPL 3074), con l'host BAR4: 250 MHz 0.83-0.90, 375 MHz 1.24-1.35
+  questa compilazione, con lo spostamento (VCPL 3074), con l'host XDMA: 250 MHz -1.29--1.23, 375 MHz -1.93--1.85
+  questa compilazione, con lo spostamento (VCPL 3074), con l'host BAR4, barriera attiva 1 µs: 250 MHz 2.60-2.67, 375 MHz 3.90-4.01
+  questa compilazione, con lo spostamento (VCPL 3074), con l'host XDMA, barriera attiva 1 µs: 250 MHz 0.48-0.54, 375 MHz 0.73-0.81
+  questa compilazione, con lo spostamento (VCPL 3074), con l'host BAR4, barriera attiva 2 µs: 250 MHz 2.52-2.59, 375 MHz 3.78-3.88
+  questa compilazione, con lo spostamento (VCPL 3074), con l'host XDMA, barriera attiva 2 µs: 250 MHz 0.40-0.46, 375 MHz 0.61-0.69
+  questa compilazione, senza spostamento (VCPL 3074), PCIM diretto: 250 MHz 2.42-2.71, 375 MHz 3.64-4.07
+  questa compilazione, senza spostamento (VCPL 3074), con l'host BAR4: 250 MHz 0.83-0.90, 375 MHz 1.24-1.35
+  questa compilazione, senza spostamento (VCPL 3074), con l'host XDMA: 250 MHz -1.29--1.23, 375 MHz -1.93--1.85
+  questa compilazione, senza spostamento (VCPL 3074), con l'host BAR4, barriera attiva 1 µs: 250 MHz 2.60-2.67, 375 MHz 3.90-4.01
+  questa compilazione, senza spostamento (VCPL 3074), con l'host XDMA, barriera attiva 1 µs: 250 MHz 0.48-0.54, 375 MHz 0.73-0.81
+  questa compilazione, senza spostamento (VCPL 3074), con l'host BAR4, barriera attiva 2 µs: 250 MHz 2.52-2.59, 375 MHz 3.78-3.88
+  questa compilazione, senza spostamento (VCPL 3074), con l'host XDMA, barriera attiva 2 µs: 250 MHz 0.40-0.46, 375 MHz 0.61-0.69
