@@ -1,0 +1,21 @@
+== 3x3b
+FnxTop: 180621 operazioni, 13607 registri, 775 memorie, 21 ingressi, 20 uscite
+  rapporto di pulizia e annotazioni (S2, S8d, S8l): {'chiamate_vuote_tolte': 0}
+MISURA_ALBERO: uscita 0, 62 s, picco della memoria di tutti i processi insieme 0.66 GB, picco della macchina 3.67 GB (campioni ogni 0,2 s)
+BigRocket3x3CoreMeshConfig: file con reset asincrono resi sincroni: 3
+c0615990ae79c7cb398aaf3ba7d507571d2d79c47b16c5d1bf7cdafb3cac81f1  /tmp/lr/3x3b/dt.fnx
+== 5x5
+FnxTop: 583106 operazioni, 43972 registri, 2375 memorie, 21 ingressi, 20 uscite
+  rapporto di pulizia e annotazioni (S2, S8d, S8l): {'chiamate_vuote_tolte': 0}
+MISURA_ALBERO: uscita 0, 140 s, picco della memoria di tutti i processi insieme 1.23 GB, picco della macchina 5.39 GB (campioni ogni 0,2 s)
+BigRocket5x5CoreMeshConfig: file con reset asincrono resi sincroni: 3
+c68fda5c87a65039ca72556360f89844fffe466b286d3e36859aec4fa228815f  /tmp/lr/5x5/dt.fnx
+== 10x10
+FnxTop: 2454447 operazioni, 184767 registri, 9770 memorie, 21 ingressi, 20 uscite
+  rapporto di pulizia e annotazioni (S2, S8d, S8l): {'chiamate_vuote_tolte': 0}
+MISURA_ALBERO: uscita 0, 532 s, picco della memoria di tutti i processi insieme 5.19 GB, picco della macchina 5.65 GB (campioni ogni 0,2 s)
+BigRocket10x10CoreMeshConfig: file con reset asincrono resi sincroni: 3
+7a69877ac6e6131a86772e513e5458879af9060e07bc2d52da3d47261bf011b6  /tmp/lr/10x10/dt.fnx
+== 10x10, primo tentativo con python 3.13
+RecursionError: maximum recursion depth exceeded while decoding a JSON object from a unicode string
+MISURA_ALBERO: uscita 1, 145 s, picco della memoria di tutti i processi insieme 3.03 GB, picco della macchina 3.51 GB (campioni ogni 0,2 s)
