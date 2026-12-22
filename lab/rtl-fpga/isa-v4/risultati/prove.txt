@@ -46,7 +46,7 @@ ok prova_caso
   programmi con V = 2: 458
   programmi con istruzioni in tutti e due gli stadi: 457
   programmi con letture anticipate: 242
-  regole strette provate: 168
+  regole strette provate: 183
   stimoli già presi oltre la fermata: 99
   temporanei in doppia copia: 1248
   una coda sola per FPGA: bloccati: 17

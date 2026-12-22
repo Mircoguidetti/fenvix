@@ -20,8 +20,8 @@ versione 2 (`contratti/ISA.md`), che resta valida e non è stata toccata; il com
     Vcycle, 457 hanno istruzioni nei due stadi;
   - un banco di prova con memoria, che risponde alle uscite: 321 programmi, 142 fermate prima di N, depositi. Non vede mai
     un Vcycle che poi si butta (§5.5);
-  - 142 guasti messi apposta su regole del contratto, 142 presi; 168 usi sbagliati fatti a mano, tutti rifiutati con
-    l'errore giusto; tolto uno alla volta ognuno dei 100 controlli del modello, 91 fanno fallire una prova e per 2 la
+  - 164 guasti messi apposta su regole del contratto, 164 presi; 183 usi sbagliati fatti a mano, tutti rifiutati con
+    l'errore giusto; tolto uno alla volta ognuno dei 101 controlli del modello, 92 fanno fallire una prova e per 2 la
     prova non finisce più (gli altri 7 sono controlli del modello su sé stesso: nessun programma accettato li ha fatti
     scattare);
   - le regole che evitano i blocchi (§5.1, §5.5) servono davvero: senza, la macchina si blocca; con le regole, mai;
@@ -307,7 +307,7 @@ periodo j:
   giusto per la corsa dopo.
 
   Non può bloccarsi: il gruppo di k non dipende dalla parola di k − 1, e quello di k + 1 serve solo se il motore va avanti.
-  In quel caso la fermata di k − 1 è partita almeno L + X cicli prima della fine del periodo k (§5.4), e gli ingressi di k + 1
+  In quel caso la fermata di k − 1 è partita almeno X cicli prima della fine del periodo k (§5.4), e gli ingressi di k + 1
   servono dopo. Senza questa regola il banco vede un Vcycle che non c'è stato (MISURATO, `gstack/07b`: 28 fermate su 57).
   Con V = 1 non c'è niente da aspettare: O(k) parte solo se k − 1 non ha fermato il motore.
 - **Gruppi già calcolati.** Con V = 1 e con V = 2, quando il motore si ferma l'host può avere già gruppi del Vcycle j e dei
@@ -470,7 +470,7 @@ motivo: 13 g di lavoro gratis contro 299 € e 14 g.
 | Se la pausa arriva a 96 core nello stesso ciclo | la sintesi |
 
 ## 14. Revisione
-**Giro 8 in corso.**
+**Giro 9 in corso.**
 
 Un giro = skill gstack 1.113.1.0 `plan-eng-review` sul contratto, skill `review` completa (`--all-specialists`) su modello e
 prove, e un revisore esterno: un'altra istanza di Claude (Codex non è installato), nuova a ogni giro, che riceve solo i file e
@@ -485,3 +485,4 @@ la domanda. Rapporti in `gstack/`. Voti: critici / alti / medi / bassi, solo ril
 | 5 | 0 / 0 / 2 / 1 PULITO | 0 / 0 / 2 / 3 PULITO | **0 / 1 / 2 / 1 NON PULITO** | corretto (10 punti distinti) |
 | 6 | 0 / 0 / 1 / 4 PULITO | 0 / 0 / 1 / 2 PULITO | 0 / 0 / 0 / 1 PULITO | corretto; il medio è lo stesso nelle due skill |
 | 7 | 0 / 0 / 0 / 1 PULITO | 0 / 0 / 1 / 1 PULITO | 0 / 0 / 1 / 0 PULITO | corretto |
+| 8 | 0 / 0 / 0 / 1 PULITO | 0 / 0 / 1 / 1 PULITO | 0 / 0 / 0 / 1 PULITO | corretto |

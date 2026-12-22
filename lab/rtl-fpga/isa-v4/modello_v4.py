@@ -349,6 +349,10 @@ class Fpga:
             if p.lotti[i]['tipo'] != 'fermata':
                 self.attese[p.lotti[i]['scadenza']].append(i)
         self.fermata = [i for i in self.arrivi_lotti if p.lotti[i]['tipo'] == 'fermata']
+        # parole della mappa dei nomi che stanno qui: (tipo, nome, parola, core, registro)
+        self.posti_nomi = [('uscita', n, q, c, r) for n, x in p.uscite.items() for q, (g, c, r) in enumerate(x['parole']) if g == f]
+        self.posti_nomi += [('stato', n, q, c, r) for n, x in p.registri.items() for posti in [x['padrone'], *x['copie']]
+                            for q, (g, c, r) in enumerate(posti) if g == f]
         self.primo_xsend = {}                                   # lotto -> cicli del periodo dei suoi XSEND
         for i, x in enumerate(p.lotti):
             if x['da'] == f:
@@ -397,6 +401,8 @@ class Fpga:
         else:
             serve = k + 1 if x['tipo'] == 'stato' else k        # Vcycle che legge questi valori
             for z, val in zip(x['voci'], valori):
+                if x['tipo'] == 'stato':
+                    self.m.vale('stato', *z['stato'], k, val)
                 for c, posto in z['posti']:
                     self.K[c][posto][serve & 1] = val
         self.fatto[i] = k
@@ -423,6 +429,7 @@ class Fpga:
             if fatto >= self.j0:
                 if self.fermata and self.fatto[self.fermata[0]] < fatto:
                     return self._pausa()
+                self._chiudi(fatto)
                 ferma = self.fermata and self.fermate[fatto & 1] & self.m.maschera
                 self.fermate[fatto & 1] = None
                 if ferma or fatto - self.j0 + 1 == self.m.N:
@@ -438,6 +445,14 @@ class Fpga:
             return self._pausa()
         self._emetti(n)
         self.t += 1
+
+    def _chiudi(self, k):
+        """§2.4 e §5.1: quando il Vcycle k si chiude, O(k) e S(k + 1) sono nei registri: i lotti e le copie portano lo stesso."""
+        for tipo, nome, q, c, r in self.posti_nomi:
+            v = self.V[c][self.m._posto(self.f, c, r, k + (tipo == 'stato'))]
+            w = (self.m.p.uscite if tipo == 'uscita' else self.m.p.registri)[nome]['w']
+            esige(v >> max(0, w - 16 * q) == 0, f'{nome}: {tipo} del Vcycle {k}, bit accesi sopra la larghezza {w} (ISA v2 §6)')
+            self.m.vale(tipo, nome, q, k, v)
 
     def _pausa(self):
         self.pausa = max(self.m.p.hmax, 1) - 1                  # questo ciclo vero è già il primo della pausa
@@ -605,6 +620,11 @@ class Macchina:
         """§5.5: l'host svuota sempre uscite e parole della fermata, qualunque altra cosa stia aspettando."""
         return True
 
+    def vale(self, tipo, nome, q, k, v):
+        """la parola q nel Vcycle k ha un valore solo: il primo che lo dice fa testo, gli altri devono dire lo stesso."""
+        esige(self.detti.setdefault((tipo, nome, q, k), v) == v,
+              f'{nome}: {tipo} del Vcycle {k}, un lotto o una copia non vale come il registro (§2.4, §5.1)')
+
     def _trasporta(self):
         for x in [x for x in self.ritorni if x[0] <= self.n]:
             self.ritorni.remove(x)
@@ -625,6 +645,7 @@ class Macchina:
                         for z, v in zip(x['voci'], valori):
                             nome, q = z['uscita']
                             esige(v >> max(0, self.p.uscite[nome]['w'] - 16 * q) == 0, f'{nome}: bit accesi sopra la larghezza')
+                            self.vale('uscita', nome, q, k, v)
                             self.uscite.setdefault(k, {})[(nome, q)] = v
                         self.mancano_uscite[k] = self.mancano_uscite.get(k, self.n_uscite) - 1
                 else:
@@ -654,6 +675,7 @@ class Macchina:
         self.corsa_n += 1
         self.in_corsa = True
         self.uscite, self.mancano_uscite, self.k_host, self.j0 = {}, {}, j0, j0
+        self.detti = {}                                         # (tipo, nome, parola, Vcycle) -> valore
         self.parole = {}                                        # Vcycle -> parola della fermata arrivata all'host
         self.n_uscite = sum(x['tipo'] == 'uscita' for x in p.lotti)
         arrivi = [i for i, x in enumerate(p.lotti) if x['tipo'] == 'ingresso']
@@ -693,8 +715,6 @@ class Macchina:
             self.n += 1
             fermo_da += 1
             esige(fermo_da < troppo, 'macchina bloccata: ferma con uscite che non arrivano')
-        for (nome, q), v in self.uscite.get(fine - 1, {}).items():         # §5.1: il lotto porta quello che resta nel registro
-            esige(self.leggi_uscita(nome) >> 16 * q & M16 == v, f'{nome}: l\'uscita mandata all\'host non vale come il registro')
         self.parola = self.parole.get(fine - 1)
         return {k: v for k, v in self.uscite.items() if k < fine}          # §5.5: le altre sono del Vcycle buttato
 
