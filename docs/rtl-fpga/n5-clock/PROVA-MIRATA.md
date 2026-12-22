@@ -321,4 +321,8 @@ Giro 3 (gstack/61, gstack/62), sulle correzioni del giro 2: non pulito.
   rifatti come casi a mano (sezione 3.3).
 - Nella validazione della correzione del giro 3, `test_forme.py` ha trovato una fermata di troppo della correzione
   stessa (memoria in un sotto-modulo usato con due parametri: le due copie di Verilator contavano come un nome
-  doppio): corretta prima di questo documento, e tutte le prove della sezione 4 sono state rifatte dopo.
+  doppio, ora si conta per copia): corretta prima di questo documento. Dopo la correzione sono stati rifatti
+  `test_forme.py`, Q5, controesempi, casi a mano, prova U5, `test_converti2.py` e le 600 corse a caso; i test della
+  fase 1, PicoRV32 e le altre 6 prove N5 erano stati fatti con la versione più severa (che ferma un sovrainsieme
+  dei casi) e già davano gli stessi esiti della correzione del giro 2, che non ha il controllo: la versione
+  corretta sta fra le due e dà gli stessi esiti (ragionamento, non rifatto).
