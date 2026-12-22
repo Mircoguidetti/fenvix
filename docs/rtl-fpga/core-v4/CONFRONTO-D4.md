@@ -18,7 +18,7 @@ Le strade per 8 FPGA sono tre:
 | lr10, il chip dell'obiettivo, caso pesante (STIMATO): sopra 1 arriva all'obiettivo | 0,80-0,91 | da 0,80-0,91 (valori mandati tardi) a 1,16-1,24 (mandati entro il 40 % del calcolo) | da 0,80-0,91 a 1,36-1,42 (se in più quelli ricevuti servono dopo il 20 %) |
 | Lavoro che manca (giorni da senior, STIMATI) | 26 | 30,5 | 35 |
 | Soldi | 30 sintesi, 299 € | uguale | uguale |
-| Passo dopo | nessuno | nessuno | due cicli del chip in volo: lr10 pesante a 1,43 senza dover mandare i valori presto (altri 11 giorni) |
+| Passo dopo | nessuno | nessuno | due cicli del chip in volo: lr10 pesante a 1,43 senza dover mandare i valori presto (altri 14 giorni) |
 
 **La verità sul guadagno.** Contro A la v4 va al massimo 1,25-1,59 volte più veloce, ma gran parte viene dal mandare i valori presto, e quello può farlo anche B.
 **Contro B la v4 vale poco:** su lr10 pesante è pari se i valori ricevuti servono subito, 1,10-1,14 volte se servono dopo il 20 % del calcolo.
@@ -26,7 +26,7 @@ Le strade per 8 FPGA sono tre:
 **Perché la consiglio lo stesso:**
 1. Costa 4,5 giorni più di B e 0 € in più. Il suo core è già scritto e provato; il circuito di B no.
 2. Ha un passo dopo, se il primo non basta. Con due cicli in volo lr10 pesante arriva a 1,43 anche se i valori partono tardi; B ci si avvicina (1,30-1,38) solo se li manda
-   **tutti** entro il 20 % del calcolo. Costa altri 11 giorni (§4), e si fa solo se serve.
+   **tutti** entro il 20 % del calcolo. Costa altri 14 giorni (§4), e si fa solo se serve.
 3. Con lo stesso clock è pari a B o meglio. Se il suo programma si allunga del 10 % può perdere: fino al 5 % su lr10 pesante, fino all'8 % sul Rocket a 64 core (12 % se
    il compilatore conta lo scambio troppo lungo).
 
@@ -78,10 +78,10 @@ uno scambio tarda, la macchina aspetta e il risultato non cambia (`ISA-v4.md` §
 | 320 core, **pesante** | **0,86-0,91** | 1,06-1,11 | 1,06-1,11 | 1,20-1,24 |
 | 266 core, pesante | 0,80-0,86 | 1,01-1,07 | 1,01-1,06 | 1,16-1,21 |
 
-**Se A2 su lr10 non toglie niente** (caso pesante, con il VCPL di A2): A 0,43-0,44, B 0,47-0,50, C al massimo 0,53. **Cosa si farebbe:** nella raccolta leggere una volta sola
+**Se A2 su lr10 non toglie niente** (caso pesante, 320 core, con il VCPL di A2): A 0,43-0,44, B 0,47-0,50, C al massimo 0,53. **Cosa si farebbe:** nella raccolta leggere una volta sola
 il valore che va a tutte le altre FPGA (sul 64 core la FPGA più carica manda circa 2.540 parole a ognuna; qui si suppone che siano le stesse) e portare raccolta e consegna da 8 a 16 parole per
-passo. Con tutte e due B arriva a 0,84-0,95 (valori mandati entro il 60-40 %), la v4 con un ciclo in volo lo stesso, e con due a 1,06: appena
-sopra, STIMATO, non disegnato. Non si fa adesso: prima serve il FNX-IR di lr10, che dice se A2 basta.
+passo. Con tutte e due B arriva a 0,84-0,95 (valori mandati entro il 60-40 %), la v4 con un ciclo in volo lo stesso, e con due a 1,06 (B a
+1,03 se manda tutto entro il 20 %): appena sopra, STIMATO, non disegnato. Non si fa adesso: prima serve il FNX-IR di lr10, che dice se A2 basta.
 
 **Rocket 64 core, 8 FPGA, 250 MHz** (STIMATO), dal caso leggero al pesante:
 
@@ -110,7 +110,7 @@ parte (8-13 ore, `PIANO-v4.md` fase 3, "corri da solo"), non contato qui.
 | Comandi AWS da rifare | 0,5 | 0,5 | 1 | il circuito cambia in tutti e tre i casi |
 | Programma e memoria nelle URAM | 1 | 1 | 1 | solo per la taglia di lr10; stima di P10 §7 |
 | **Totale** | **26** | **30,5** | **35** | |
-| Due cicli in volo, **solo se servono** | — | — | +11 | compilatore 7 (`PIANO-v4.md`: 5 + 2); core 4: spegnimento del primo periodo 0,5, seconda raccolta 0,5, fermata e scolo 1, prove e guasti 1, revisione 1 (`PROGETTO-core-v4.md` §2.6) |
+| Due cicli in volo, **solo se servono** | — | — | +14 | compilatore 7 (`PIANO-v4.md`: 5 + 2); core 4: spegnimento del primo periodo 0,5, seconda raccolta 0,5, fermata e scolo 1, prove e guasti 1, revisione 1 (`PROGETTO-core-v4.md` §2.6); modello C++ 1,5 (oggi fa solo V = 1), caricatore 0,5, regole dell'host 1 (`ISA-v4.md` §5.5) |
 
 **I due numeri di D4:**
 - **cambiare core:** 9 giorni in più di A, 4,5 in più di B, 0 €;
@@ -153,16 +153,16 @@ le regole della v4 allungano il programma):
    `rapporti.tcl` stampa solo il peggiore di tutti); scambio PCIM nella CL (5 giorni, serve in ogni caso).
 2. **Una sintesi della v4**, 64 core come quella in corso, dentro le 5 già approvate. Il comando lo lancia Mirco. Se il clock è sotto quello del core di oggi per un percorso
    solo, un registro in più su quel percorso (1-2 giorni e un'altra delle 5 sintesi, come il piano B di P10).
-3. **Intanto, 0 €** (1,5 giorni): sul Rocket a 64 core, con il compilatore di oggi, si provano due famiglie di ordini:
-   - per B e per la v4, i valori per le altre FPGA prima di tutto il resto: dà q e la crescita di VCPL "per l'ordine";
-   - solo per la v4, in più, i valori ricevuti usati non prima del 10, 20 e 40 % del calcolo: dà d e la crescita "per le regole v4", con dentro anche le istruzioni in più. Il compilatore di
-     oggi da solo usa i ricevuti subito (d = 0), e così il vantaggio della v4 non si vedrebbe.
-
-   Si guarda lotto per lotto: d è q meno la distanza più lunga fra l'ultimo invio di un lotto e la sua scadenza. Per R si usa l'ordine migliore della v4.
-4. **Si calcola R, prima di scrivere il compilatore:**
-   `python3 conti_d4.py <clock v4> <clock B> <q %> <d %> <crescita per l'ordine %> <crescita per le regole v4 %>`. Il comando dice la scelta:
-   - **R da 0,95 in su: v4. Sotto: B.**
-   - Se la v4 arriva all'obiettivo solo con due cicli in volo lo scrive (11 giorni in più); se in quel caso B ci arriva già, **decide Mirco**.
+3. **Intanto, 0 €** (1,5 giorni): si compila il Rocket a 64 core con ordini nuovi, a 80 e a 96 core per FPGA e con tre ordini di partenza ciascuno (circa 30 compilazioni). **Ogni strada ha
+   il suo ordine migliore:**
+   - per **B**, i valori per le altre FPGA prima di tutto: si legge a che punto del calcolo parte l'ultimo invio;
+   - per la **v4**, in più, i valori ricevuti usati non prima di una scadenza (0, 10, 20 e 40 % del calcolo): si legge, lotto per lotto, la distanza fra l'ultimo invio e la scadenza, e si
+     tiene la più lunga. Il compilatore di oggi da solo usa i ricevuti subito, e il vantaggio della v4 non si vedrebbe;
+   - per tutte e due, di quanto cresce VCPL rispetto a oggi, con lo stesso ordine di partenza (le 28 istruzioni in più della v4 le aggiunge il comando).
+4. **Si calcola R, prima di scrivere il compilatore,** una volta per ogni ordine di partenza:
+   `python3 conti_d4.py <clock v4> <clock B> <ultimo invio di B %> <distanza della v4 %> <crescita di VCPL di B %> <crescita di VCPL della v4 %>`. Il comando dice la scelta:
+   - **R da 0,95 in su: v4. Sotto: B.** Se gli ordini di partenza danno scelte diverse, è dentro il rumore del compilatore e **decide Mirco**: io consiglio la v4.
+   - Se la v4 arriva all'obiettivo solo con due cicli in volo lo scrive (14 giorni in più); se in quel caso B ci arriva già, **decide Mirco**.
    - Se la strada scelta non arriva all'obiettivo, **decide Mirco**: gli si porta il conto con le soluzioni (un registro sul percorso peggiore, un ordine migliore degli invii, la v4
      con due cicli in volo anche se R diceva B).
 
@@ -179,7 +179,7 @@ le regole della v4 allungano il programma):
 
 ## 7. Revisione
 Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `review` completa (`--all-specialists`) su conti e contratto 4.1, e un revisore esterno
-(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`46`.
+(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`49`.
 
 | Giro | `plan-ceo-review` | `review` conti e ISA 4.1 | Revisore esterno | Dopo |
 | --- | --- | --- | --- | --- |
@@ -189,3 +189,4 @@ Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `revie
 | 4 | 0 / 0 / 3 / 2 PULITO | 0 / 0 / 0 / 5 PULITO | 0 / 0 / 2 / 2 PULITO | R usato alla pari: clock di B, crescita del programma per tutte e due, controllo dell'obiettivo prima del compilatore |
 | 5 | 0 / 0 / 4 / 2 PULITO | 0 / 0 / 0 / 2 PULITO | 0 / 0 / 1 / 3 PULITO | la regola guarda anche 266 core e dice quando servono due cicli in volo; motivo 2 e passo 5 riscritti |
 | 6 | 0 / 0 / 2 / 2 PULITO | 0 / 0 / 0 / 3 PULITO | 0 / 0 / 1 / 2 PULITO | misura di d con ordini fatti apposta per la v4; sintesi di lr10 a 266 core; due cicli in volo fra le soluzioni |
+| 7 | 0 / 0 / 3 / 2 PULITO | 0 / 0 / 1 / 3 PULITO | 0 / 0 / 1 / 1 PULITO | il comando prende i numeri di ogni strada dal suo ordine; rumore del compilatore; due cicli in volo da 11 a 14 giorni; casi di prova salvati |

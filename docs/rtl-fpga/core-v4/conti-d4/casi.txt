@@ -1,0 +1,8 @@
+250 250 60 40 0 0: lr10, 266 e 320 core, pesante: R 1.121; margine: B 1.00-1.10, v4 1.15-1.24, v4 con due cicli in volo 1.43-1.43. Scelta: v4
+225 250 40 40 0 5: lr10, 266 e 320 core, pesante: R 0.918; margine: B 1.16-1.24, v4 1.06-1.14, v4 con due cicli in volo 1.33-1.35. Scelta: B
+250 250 60 60 0 5: lr10, 266 e 320 core, pesante: R 0.979; margine: B 1.00-1.10, v4 0.98-1.08, v4 con due cicli in volo 1.43-1.43. Scelta: decide Mirco: B arriva all'obiettivo, la v4 solo con due cicli in volo (14 giorni in più)
+250 250 80 80 0 0: lr10, 266 e 320 core, pesante: R 0.998; margine: B 0.89-0.99, v4 0.89-0.99, v4 con due cicli in volo 1.43-1.43. Scelta: v4, con due cicli in volo (14 giorni in più)
+230 250 100 100 0 0: lr10, 266 e 320 core, pesante: R 0.936; margine: B 0.80-0.90, v4 0.75-0.85, v4 con due cicli in volo 1.36-1.36. Scelta: decide Mirco: R dice B, ma B non arriva all'obiettivo; la v4 con due cicli in volo sì (14 giorni in più)
+150 170 100 100 0 10: lr10, 266 e 320 core, pesante: R 0.851; margine: B 0.59-0.68, v4 0.50-0.58, v4 con due cicli in volo 0.84-1.04. Scelta: decide Mirco: R dice B, ma B non arriva all'obiettivo
+150 150 40 20 0 0: lr10, 266 e 320 core, pesante: R 1.167; margine: B 0.78-0.88, v4 0.93-1.03, v4 con due cicli in volo 0.93-1.04. Scelta: decide Mirco: R dice v4, ma non arriva all'obiettivo
+154 200 40 20 0 0: lr10, 266 e 320 core, pesante: R 0.955; margine: B 1.00-1.07, v4 0.95-1.05, v4 con due cicli in volo 0.95-1.06. Scelta: decide Mirco: R dice v4, ma non arriva all'obiettivo; B sì
