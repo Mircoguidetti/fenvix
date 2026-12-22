@@ -108,7 +108,8 @@ int fnxh_scrivi_bar4(int f, uint32_t a, const uint64_t *d, size_t n, uint64_t ns
   PROVA(pf_ocl_leggi(OCL_ERRORI, &err));
   if (err) return FNXH_ECL;
   /* una parola arrivata a motore non fermo è contata in 0x0C ma la macchina la butta (regola 1): si vede negli errori
-   * della macchina (accesi anche da prima: l'host li spegne dopo averli guardati) */
+   * della macchina. Anche quelli accesi da prima danno EMACCHINA: nessuna funzione di fnx_host li spegne, lo fa il
+   * chiamante dopo averli guardati (fnxh_macch_scrivi(f, M_ERR, bit); per la CL pf_ocl_scrivi(OCL_ERRORI, bit)) */
   PROVA(pf_ocl_leggi(OCL_MACCH + 4u * M_ERR, &err));
   return err ? FNXH_EMACCHINA : FNXH_OK;
 }
