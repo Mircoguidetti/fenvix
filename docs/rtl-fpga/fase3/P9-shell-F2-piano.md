@@ -14,6 +14,9 @@ Etichette: MISURATO, STIMATO, RIPORTATO, DICHIARATO (come in `PROGETTO-fase3.md`
 - Questo è un piano: nessun numero misurato. I fatti sulla shell vengono da `hdk/docs/AWS_Shell_Interface_Specification.md`,
   `How_To_Detect_Shell_Timeout.md` e `AWS_Shell_ERRATA.md`
   di aws/aws-fpga al commit `c0671419` (lo stesso della 3a, `fase3a/banco/prendi_aws.sh`): RIPORTATO.
+- NON verificato: che sull'OCL una lettura arrivi alla CL dopo la scrittura che la precede (la lettura indiretta,
+  0x1C poi 0x20, e il numero degli XSEND a ogni Vcycle ci contano); la CL risponde a una richiesta alla volta e
+  serve prima la scrittura se arrivano insieme, ma l'ordine della shell non si vede gratis.
 - NON verificato (cercato nelle fonti AWS e sul web, non si trova): quale tempo massimo vale davvero per XDMA (5 s o
   8 µs); se `pwrite`/`pread` del driver XDMA tornano solo dopo l'ultima risposta B / l'ultima battuta, e quindi che
   fra due chiamate non ci sia coda; come il driver spezza una chiamata in burst.
@@ -102,9 +105,10 @@ memoria, più 64 per tabella e lunghezza e 1 per VCPL = 1.473) dura circa 44,7 m
 (STIMATO; con chiamate grandi sarebbe circa 12,5 ms, ma oltre gli 8 µs). Si fa una volta per prova: va bene.
 
 **Limite per ogni Vcycle (rilievo R5 del giro 1):** con la finestra identica i buffer degli XSEND di due core sono a
-8 MiB l'uno dall'altro: leggerli costa, per core, una lettura OCL del numero (0,97 µs, 3a M6) e una chiamata XDMA ogni 1.024 voci
-(almeno 26,4 µs): con 64 core e al più 1.024 voci per core circa 1,8 ms per Vcycle (STIMATO), con 4.096 voci circa
-6,8 ms (rilievi G2/B2 del giro 2). Per le prove in Verilator non conta; per la velocità vera
+8 MiB l'uno dall'altro: leggerli costa, per core, il numero con la lettura OCL indiretta (due scritture, il cui tempo non è misurato, e
+una lettura, 0,97 µs, 3a M6) e una chiamata XDMA c2h ogni 1.024 voci (26,1 µs fissi, 3a M7, più circa 4,1 µs di CL):
+con 64 core e al più 1.024 voci per core circa 2,0 ms per Vcycle (STIMATO), con 4.096 voci circa 7,8 ms (rilievi
+G2/B2 del giro 2, H4/B1 del giro 3). Per le prove in Verilator non conta; per la velocità vera
 sì. Piano B (non in questo lavoro): una seconda finestra di raccolta nella CL che dà in fila numero e voci di tutti i
 core, senza toccare il core; piano C: lo scambio avviato dalla FPGA (PCIM, voce N3 della 3a).
 
@@ -127,11 +131,16 @@ indiretta, poi solo le n voci con chiamate XDMA da al più 8 KB, cioè 1.024 voc
 
 **3.4 `banco/piattaforma_cl.cpp`: la shell finta.** Le funzioni di `piattaforma.h` sopra `fnx_cl` in Verilator, con
 due maestri scritti da zero (la finta della 3a non guida AXI: segnali `cfg_*` e `memcpy`, R9): OCL AXI-Lite
-(indirizzo e dato in cicli diversi, in tutti e due gli ordini); XDMA come burst INCR da
-512 bit, che non passano i 4 KB, fino a 64 battute; BAR4 come scritture da 64 byte. Tempi a caso (valid tardi,
-`bready`/`rready` bassi per alcuni cicli), con un seme. Controlli di protocollo nel banco: `bid`/`rid` uguali
-all'ID, numero di battute e `rlast` giusti, nessuna risposta in più, ogni transazione finita entro 8 µs
-(2.000 cicli) da quando la finta alza AxVALID, per BAR4 e per XDMA.
+(indirizzo e dato in cicli diversi, in tutti e due gli ordini; tutti e 4 i `wstrb` a 1: la CL non guarda
+`ocl_cl_wstrb` e l'host fa solo accessi da 32 bit allineati); XDMA come burst INCR da 512 bit di 4 KB (l'ultimo più
+corto), che non passano i 4 KB; BAR4 come scritture da 64 byte e letture da 32 bit (una battuta, il dato nella sua
+corsia). Tempi a caso con un seme, **con un tetto**: ritardi solo fra una transazione e l'altra (al più 16 cicli) e
+`bready`/`rready` bassi al più 1 ciclo ogni 8 battute; così una chiamata da 8 KB resta sotto i 2.000 cicli con una CL
+giusta (senza tetto, 8 cicli di ritardo per battuta la portano a 2.054, rilievo H3 del giro 3). Le prove dei tempi
+(16 KB, ponte lento) usano burst da 4 KB: con burst da 64 B non scatterebbero (B2 del giro 3). Controlli di protocollo
+nel banco: `bid`/`rid` uguali all'ID, numero di battute e `rlast` giusti, nessuna risposta in più, ogni transazione
+finita entro 8 µs (2.000 cicli) **dal suo invio** (inizio della chiamata, o quando se ne chiude una se ce n'erano 32
+in volo; come in §3.1), per BAR4 e per XDMA.
 
 **3.5 `banco/banco_cl.cpp`: il banco con la CL.** Copia di `banco.cpp`: `scrivi`/`leggi`, `carica`, gli scambi e la
 lettura completa passano da `fnx_host.c` → piattaforma finta → AXI → `fnx_cl`; `corri_rtl` e il comando in corsa
@@ -148,8 +157,8 @@ così per non cambiare il banco provato).
 | --- | --- |
 | `test_cl.py` prove a caso | programmi di `genera.py` (anche i larghi) su 4-6 configurazioni (anche 2 FPGA), caricati con XDMA, corsi via OCL, scambi con XDMA: traccia e stato uguali al modello a ogni Vcycle |
 | `test_cl.py` chip veri | PicoRV32 e Rocket piccolo con la CL: uguali al modello |
-| `test_cl.py` prove dirette | ogni registro OCL; byte enable parziali, a 0, misti; indirizzo fuori finestra; `AxSIZE` ≠ 6 e burst non INCR (errore, niente scritture); burst con `awlen` 0 e 63; `avvio` via PCIS nell'ultima corsia e a metà transazione; `avvio` dall'OCL (0x44 e indiretto) con una scrittura PCIS a metà; una chiamata XDMA da 8 KB sta negli 8 µs, una da 16 KB no (la finta la segnala); scritture BAR4 e contatore 0x0C; una corsia BAR4 scartata durante l'attesa del contatore: l'host torna errore per tempo massimo (R8); un `avvio` rifiutato: `fnxh_vcycle` torna errore (R3); reset nel mezzo; OCL e PCIS insieme (l'arbitro); comando a motore in corsa (regola 1) via OCL e via PCIS; letture BAR4 |
-| `test_guasti_cl.py` | guasti messi apposta in `fnx_cl.sv` (corsie, contatore, arbitro, ID, `rlast`, errori, finestra, `avvio` bloccato, ponte a una parola ogni 2 cicli) e in `fnx_host.c` (chiamate XDMA non spezzate a 8 KB, `fnxh_vcycle` che guarda solo lo stato, attesa del contatore senza tempo massimo): tutti presi |
+| `test_cl.py` prove dirette | ogni registro OCL; byte enable parziali, a 0, misti; indirizzo fuori finestra; `AxSIZE` ≠ 6 e burst non INCR (errore, niente scritture); burst con `awlen` 0 e 63; `avvio` via PCIS nell'ultima corsia e a metà transazione; `avvio` dall'OCL (0x44 e indiretto) con una scrittura PCIS a metà; una chiamata XDMA da 8 KB sta negli 8 µs, una da 16 KB no (la finta la segnala); scritture BAR4 e contatore 0x0C; una corsia BAR4 scartata durante l'attesa del contatore: l'host torna errore per tempo massimo (R8); un `avvio` rifiutato: `fnxh_vcycle` torna errore (R3); `fnxh_xsend` con 4.096 e 1.025 voci in un core (il secondo pezzo da 1.024; H2 del giro 3); reset nel mezzo; OCL e PCIS insieme (l'arbitro); comando a motore in corsa (regola 1) via OCL e via PCIS; letture BAR4 |
+| `test_guasti_cl.py` | guasti messi apposta in `fnx_cl.sv` (corsie, contatore, arbitro, ID, `rlast`, errori, finestra, `avvio` bloccato, ponte a una parola ogni 2 cicli) e in `fnx_host.c` (chiamate XDMA non spezzate a 8 KB, `fnxh_vcycle` che guarda solo lo stato, attesa del contatore senza tempo massimo, indirizzo sbagliato nel secondo pezzo di `fnxh_xsend`): tutti presi |
 | lint del top F2 | `fnx_cl_f2.sv` con `cl_ports.vh` passa `verilator --lint-only` |
 
 Le prove del core di P3-P7 non si rifanno: il core non cambia.
@@ -173,7 +182,8 @@ resta nella bozza: lo passa il coordinatore al thread che scrive l'ISA v4.
 | `CL.md` | 0,25 g | dalla bozza |
 | giri di revisione | 0,5 g + attese | P8 ha avuto 10 giri; qui il codice nuovo è meno |
 
-Totale 3,5 g (STIMATO), mezza giornata sopra i 3 g del piano (R10 del giro 1).
+Totale 3,75 g (STIMATO): 3,5 g dopo il giro 1 (R10), più un quarto di giornata per le prove e i guasti dell'host
+aggiunti ai giri 2 e 3.
 
 ## 7. Rischi e piano B (dal meno caro)
 
@@ -191,3 +201,4 @@ Totale 3,5 g (STIMATO), mezza giornata sopra i 3 g del piano (R10 del giro 1).
 | --- | --- | --- | --- |
 | 1 | 0/0/5/5 (`gstack/17-plan-eng-review-P9.md`) | 0/1/1/5 (`gstack/revisore-esterno-P9-piano.md`) | non pulito: A1 (8 µs anche per XDMA: `How_To_Detect_Shell_Timeout.md` r. 3; `AWS_Shell_ERRATA.md` r. 15 dice che anche il DMA ha un tempo massimo, senza dire quale); rilievi corretti sopra |
 | 2 | 0/1/2/3 (`gstack/18-plan-eng-review-P9-giro2.md`) | 0/0/1/3 (`gstack/revisore-esterno-P9-piano-giro2.md`) | non pulito: G1 = M1 (la finta contava gli 8 µs dall'AxVALID della CL, non dall'invio), confermato; rilievi corretti sopra |
+| 3 | 0/0/2/2 (`gstack/19-plan-eng-review-P9-giro3.md`) | 0/0/1/3 (`gstack/revisore-esterno-P9-piano-giro3.md`) | **PULITO tutti e due**; medi e bassi corretti sopra (§3.4 dall'invio, tetto ai ritardi, burst da 4 KB, letture BAR4, prova a 4.096 voci, costi per Vcycle, ordine sull'OCL fra i NON verificati); la correzione la rilegge il revisore del codice |
