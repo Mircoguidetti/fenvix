@@ -1,0 +1,12 @@
+# prove di A2 rifatte con impacchetta.py e uguali.py dell'opzione pacchi (22/12/2026, MISURATO)
+## prova_impacchetta.py
+preso anche dalla simulazione (bit scambiati): seme 0, ciclo 0: registro x/tl2axi4/count_12 0 -> 1
+PROVA IMPACCHETTA: OK
+esito 0
+## prova_misura.py
+misura sul caso a mano: a1 = a0 per la divisione, (b) riusata fra i k
+PROVA MISURA: OK
+esito 0
+## prova_controllo.sh
+PROVA CONTROLLO: OK
+esito 0
