@@ -102,6 +102,7 @@ file e domanda). Codex non c'è. Solo rilievi provati (comando, test o controese
 | 7 | 0/0/0/3 (`gstack/13-review-P3-P7-giro7.md`) | 0/0/0/4 (`gstack/revisore-esterno-P3-P7-giro7.md`) | PULITO tutti e due; i bassi corretti sotto |
 | 8 | 0/0/0/3 (`gstack/14-review-P3-P7-giro8.md`) | 0/0/0/2 (`gstack/revisore-esterno-P3-P7-giro8.md`) | PULITO tutti e due; i bassi corretti sotto |
 | 9 | 0/0/0/1 (`gstack/15-review-P3-P7-giro9.md`) | 0/0/0/1 (`gstack/revisore-esterno-P3-P7-giro9.md`) | PULITO tutti e due; lo stesso basso, corretto sotto |
+| 10 | 0/0/0/0 (`gstack/16-review-P3-P7-giro10.md`) | 0/0/0/0 (`gstack/revisore-esterno-P3-P7-giro10.md`) | PULITO tutti e due, nessun rilievo |
 
 Rilievi del giro 1 (confermati: tutti; nessuno ribaltato) e correzioni:
 
