@@ -290,21 +290,27 @@ def prova_porta_della_macchina():
         x, y, e = m.comando_in_corsa(0, a, d, q, solo_lettura=solo)
         return x, y, e, m.cicli_rtl - c0
     base = durata(A_STATO, 0, 8, solo=True)[3]
-    for a, q, giusto in ((A_STATO, 8, 2), (A_STATO, 1, 1), (A_CICLO, 8, 8 + 1 - 4), (A_CICLO, 1, V - 1), (A_NVC, 8, None),
-                         (A_NVC, 1, None), (0x80000006, 8, 0), (0x8000000F, 1, 0), (A_AVVIO, 8, 0), (A_AVVIO, 1, 0)):
+    QUALSIASI = object()          # una lettura di un core a motore non fermo non ha un valore nel contratto
+    casi = [(A_STATO, 8, 2), (A_STATO, 1, 1), (A_CICLO, 8, 8 + 1 - 4), (A_CICLO, 1, V - 1), (A_NVC, 8, None),
+            (A_NVC, 1, None), (A_AVVIO, 8, 0), (A_AVVIO, 1, 0), (A_VCPL, 8, V), (A_VCPL, 1, V), (A_ERR, 8, 1),
+            (ind(0, 0, 1730), 8, QUALSIASI), (ind(1, 2, 5), 1, QUALSIASI)]
+    casi += [(0x80000000 | r, 8, 0) for r in range(6, 16)] + [(0x8000000F, 1, 0)]
+    for a, q, giusto in casi:
         n0 = m.leggi_host(0, A_NVC)
         x, y, e, dl = durata(a, 7, q)
         assert e == 1, ('scrittura a motore non fermo: errore', hex(a), q, e)
         assert dl == base, ('scrittura a motore non fermo: durata', hex(a), q, dl, base)
         assert m.leggi_host(0, A_NVC) == n0 + 1, ('scrittura a motore non fermo: Vcycle fatti', hex(a), q)
-        assert x == (n0 if giusto is None else giusto), ('scrittura a motore non fermo: valore', hex(a), q, x)
+        assert giusto is QUALSIASI or x == (n0 if giusto is None else giusto), ('scrittura a motore non fermo: valore',
+                                                                               hex(a), q, x)
         m.scrivi_host(0, A_ERR, 1)
     # a motore fermo: niente, senza errore
-    prima = [m.leggi_host(0, a) for a in (A_STATO, A_CICLO, A_NVC)]
-    for a in (A_STATO, A_CICLO, A_NVC, 0x8000000F):
+    regm = [A_VCPL, A_STATO, A_CICLO, A_ERR, A_NVC] + [0x80000000 | r for r in range(6, 16)]
+    prima = [m.leggi_host(0, a) for a in regm]
+    assert prima[5:] == [0] * 10, ('registri 6-15 della macchina', prima)
+    for a in [A_STATO, A_CICLO, A_NVC] + [0x80000000 | r for r in range(6, 16)]:
         m.scrivi_host(0, a, 123)
-    assert [m.leggi_host(0, a) for a in (A_STATO, A_CICLO, A_NVC)] == prima and m.leggi_host(0, A_ERR) == 0
-    assert m.leggi_host(0, 0x80000006) == 0 and m.leggi_host(0, 0x8000000F) == 0, 'registri 6-15 della macchina'
+    assert [m.leggi_host(0, a) for a in regm] == prima, 'scrittura a motore fermo in un posto senza scrittura'
     # Vcycle fatti letti in corsa: quelli di prima; `avvio` scritto in corsa: niente (un Vcycle solo), bit 0
     n0 = m.leggi_host(0, A_NVC)
     x, y, e = m.comando_in_corsa(0, A_NVC, 0, 8, solo_lettura=True)
@@ -320,6 +326,8 @@ def prova_porta_della_macchina():
         pass
     assert m.leggi_host(0, A_NVC) == n0 + 3 and m.leggi_host(0, A_ERR) == 0
     assert m.leggi_host(0, A_CICLO) == 0, 'ciclo dopo un Vcycle con VCPL 0'
+    x, y, e = m.comando_in_corsa(0, A_CICLO, 0, 1, solo_lettura=True)
+    assert (x, y, e) == (0, 0, 0), ('ciclo in preparazione dopo un Vcycle con VCPL 0', x, y, e)
     # dopo il reset (macchina nuova, caricata ma senza Vcycle): ciclo 0
     assert rtl.Macchina(nuova(12)[1]).leggi_host(0, A_CICLO) == 0, 'ciclo dopo il reset'
     # buffer degli XSEND in ordine di emissione (caselle non in ordine)
@@ -335,9 +343,11 @@ def prova_porta_della_macchina():
     # tabella restano), senza errore
     for j in range(32):
         m.scrivi_host(0, ind(0, 3, j), 0x1000 + j)
-    for a in (33, 4096, 4097, 4096 + 4095):
+    voci = [4096 + i for i in (0, 1, 2, 4095)]
+    prima = [m.leggi_host(0, ind(0, 3, a)) for a in voci]
+    for a in [33] + voci:
         m.scrivi_host(0, ind(0, 3, a), 0x5A5A)
-    assert m.leggi_host(0, ind(0, 3, 33)) == 3 and m.leggi_host(0, ind(0, 3, 4096)) == letti[0]
+    assert m.leggi_host(0, ind(0, 3, 33)) == 3 and [m.leggi_host(0, ind(0, 3, a)) for a in voci] == prima
     assert m.leggi_host(0, ind(0, 3, 32)) == 3, 'lunghezza cambiata'
     assert [m.leggi_host(0, ind(0, 3, j)) for j in range(32)] == [0x1000 + j for j in range(32)], 'tabella cambiata'
     assert m.leggi_host(0, A_ERR) == 0
