@@ -1,0 +1,8 @@
+XRCV per core per Vcycle, almeno: 29.3
+XRCV sul periodo: 0.58-0.66 %
+VCPL 4450 t_x 3.56: periodo 17.80 us, X 890 cicli; in coda 46.8 kHz, nascosto 56.2 kHz, rapporto 1.20; ultimo XSEND di stato: voli 1 al 80 % del periodo, voli 2 al 180 %; corsa da 1 Vcycle con voli 2: 1.67 volte il tempo della v2
+VCPL 4450 t_x 7.51: periodo 17.80 us, X 1878 cicli; in coda 39.5 kHz, nascosto 56.2 kHz, rapporto 1.42; ultimo XSEND di stato: voli 1 al 57 % del periodo, voli 2 al 157 %; corsa da 1 Vcycle con voli 2: 1.41 volte il tempo della v2
+VCPL 5040 t_x 3.56: periodo 20.16 us, X 890 cicli; in coda 42.2 kHz, nascosto 49.6 kHz, rapporto 1.18; ultimo XSEND di stato: voli 1 al 82 % del periodo, voli 2 al 182 %; corsa da 1 Vcycle con voli 2: 1.70 volte il tempo della v2
+VCPL 5040 t_x 7.51: periodo 20.16 us, X 1878 cicli; in coda 36.1 kHz, nascosto 49.6 kHz, rapporto 1.37; ultimo XSEND di stato: voli 1 al 62 % del periodo, voli 2 al 162 %; corsa da 1 Vcycle con voli 2: 1.46 volte il tempo della v2
+una sintesi da 11 h: 9.97 euro; 30 sintesi: 299.08 euro
+una sintesi da 16 h: 14.50 euro; 30 sintesi: 435.03 euro
