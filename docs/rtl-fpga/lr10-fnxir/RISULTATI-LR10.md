@@ -1,7 +1,8 @@
 # lr10 nel nostro FNX-IR: operazioni, traffico fra le 8 FPGA e velocità (22/12/2026)
 
 **In breve.** lr10, il chip dell'obiettivo 1, sta nel nostro motore e arriva al 3× con spazio: il margine è **2,3-2,7 con 266 core per
-FPGA (due divisioni diverse) e 2,8-3,2 con 320 (una)**, a 250 MHz su 8 FPGA (STIMATO; sopra 1 si arriva). Ma solo dopo aver tolto lo stato che non arriva alle
+FPGA (due divisioni diverse) e 2,8-3,2 con 320 (una)**, a 250 MHz su 8 FPGA con lo scambio diretto fra loro (STIMATO; sopra 1 si arriva; passando dall'host serve una
+barriera attiva, non ancora misurata, §4). Ma solo dopo aver tolto lo stato che non arriva alle
 uscite del chip: com'è, lr10 **non** ci arriva (0,19-0,25), per colpa di due contatori di debug della rete. Prima si temeva
 0,56-0,74 (`../fase3a/a2/RISULTATI-A2.md` §3). I contatori stretti di A2 in lr10 non esistono, e impacchettare altri valori non conviene. Le FPGA vere non sono state usate.
 
@@ -19,10 +20,12 @@ Verilog pubblicato da Parendi). È il punto aperto A3 di `../n4-memoria/N4-MEMOR
   (`prova_verilator.py`, `risultati/prova-verilator-3x3.txt`): tutto lo stato uguale bit per bit per 100 cicli partendo da zero; e per 300 passi, ognuno da uno
   stato tutto a caso (5 semi): 4.316.202 confronti, 0 diversi, 4.398 saltati perché leggono oltre la fine di una memoria (un chip
   vero non lo fa). Con lo stesso confronto, 3 guasti su 8 (una `and` cambiata in `or` a caso) si vedono in 20
-  passi; gli altri 5 non cambiano niente in quei passi.
+  passi; gli altri 5 non cambiano niente in quei passi. Verilator legge il Verilog con `SYNTHESIS` definita e il convertitore senza:
+  nel 3x3 cambia solo stampe, controlli e valori iniziali a caso.
 - **Il programma compilato fa le stesse cose del chip, sul 3x3 senza lo stato morto:** compilato per 8 FPGA con lo stesso compilatore ed eseguito nel modello
   C++ del motore, a ogni ciclo uguale all'interprete del FNX-IR: 700 cicli in 4 corse (3 da stati a caso), 9.286.900
-  confronti, 0 diversi, con 32, 64 e 128 core per FPGA (non 266 o 320); un guasto messo apposta nell'interprete si vede subito. Limiti: i registri partono da valori a caso ma le memorie da 0, e in ogni
+  confronti, 0 diversi, con 32, 64 e 128 core per FPGA (a 266 la prova è stata fermata dal
+  tetto di memoria mentre compilava, a 320 non provata); un guasto messo apposta nell'interprete si vede subito. Limiti: i registri partono da valori a caso ma le memorie da 0, e in ogni
   corsa cambia il 20-41% dello stato (`esegui_motore.py`,
   `risultati/esegui-motore-3x3.txt`).
 - **Togliere lo stato morto non cambia il chip, sul 3x3:** 796.020 confronti da stati a caso fra intero e senza, 0 diversi
@@ -37,7 +40,11 @@ Verilog pubblicato da Parendi). È il punto aperto A3 di `../n4-memoria/N4-MEMOR
 - **NON verificato:**
   - lr10 intero contro Verilator: provato solo il 3x3 (i file dei moduli e la strada sono gli stessi);
   - i programmi compilati di lr10 intero non sono stati eseguiti: se ne tiene solo il VCPL (eseguito solo il 3x3, qui sopra);
-  - 8 FPGA insieme, il clock (250 o 375 MHz) e quanti core stanno davvero in una FPGA: come nella fase 3a, servono le FPGA;
+  - 8 FPGA insieme e il clock (250 o 375 MHz): come nella fase 3a, servono le FPGA;
+  - **quanti core stanno davvero in una FPGA.** 266 / 320 valgono con il banco dei registri diviso (ISA v2); con il contratto v1 e un
+    clock solo sono 210 / 252 (`../n4-memoria/RISULTATI-A4-A2.md`). Il compilatore usato qui non rispetta ancora la regola del banco
+    diviso, e il VCPL con quella regola non è misurato. Se restassero 210 core il margine pesante sarebbe circa 1,9 (STIMATO, VCPL in
+    proporzione ai core), quindi ancora sopra 1;
   - altri semi della divisione di lr10 oltre a due (a 266 core per FPGA i due danno VCPL 3.074 e 3.164, §4; a 320 provato solo il primo);
   - la memoria del banco di prova, che qui non c'è: deve stare nel motore o arrivare dall'host (fase 5).
 
@@ -80,7 +87,7 @@ conto delle memorie torna con quello di N4, fatto sul Verilog: 5.592 memorie log
 sono code del canale B della rete che nessuno scrive mai (nel Verilog il loro `valid` è fisso a 0) e CIRCT le toglie
 (`risultati/confronto-n4.txt`).
 
-**Un errore trovato nella strada di conversione.** Il passo `--hw-aggregate-to-comb` di `luce-giro4/converti_leggero.py`
+**Un errore trovato nella strada di conversione.** Il passo `--hw-aggregate-to-comb` di `luce-giro4/rocket/converti_leggero.py`
 trasforma ogni memoria con due o più porte (banchi dei registri dei core, code della rete) in un registro solo largo migliaia
 di bit. Prova piccola: 11 operazioni e 1 memoria senza quel passo, 202 operazioni e 0 memorie con il passo
 (`risultati/prova-memorie.txt`). Qui il passo è tolto (`converti_lr10.py`); sul 3x3 le due conversioni si comportano
@@ -112,7 +119,7 @@ File: `risultati/divisione-10x10-s1.txt`, `risultati/divisione-10x10-senza-morti
 **Cosa frenava: due contatori di debug.** Nella rete di lr10 (`NoC.sv` r. 9.639-9.697) i registri `debug_va_stall_ctr` e
 `debug_sa_stall_ctr` sommano a ogni ciclo un piccolo conto da **tutti i router**, in fila, uno dopo l'altro: 437 somme una dietro l'altra
 per il primo e 833 per il secondo. Il risultato va in un filo che nessuno usa. Per calcolarli una sola FPGA deve ricevere lo stato di tutta la rete: 14.650 delle 22.233
-parole (il 66%) ci sono solo per i due contatori (ne leggono circa 11.200; le altre le aggiunge il nostro compilatore e non le legge
+parole (il 66%) ci sono solo per i due contatori (ne leggono circa 11.450; le altre 3.198 le aggiunge il nostro compilatore e non le legge
 nessuno, §4). Vanno tutte alla FPGA 0, che in tutto ne riceve 18.806 (85%) e diventa lentissima (§4). Il convertitore toglie solo quello che nessuno legge, e un contatore che legge
 soltanto se stesso per lui è ancora letto.
 
@@ -148,10 +155,10 @@ clock × (35,96 µs − t_x) / VCPL: **sopra 1 lr10 arriva all'obiettivo** (27,8
 | 320 | 2535 2553 2340 2553 2560 **2607** 2592 2559 | **2.607** | **2,84-3,19** | 4,25-4,78 |
 
 Il primo numero di ogni margine è il caso pesante (t_x 6,38 µs), il secondo il leggero (2,74 µs), con lo scambio diretto fra FPGA. Con
-i valori impacchettati il caso pesante passa da 2,41 a 2,42 e da 2,84 a 2,86. Nel caso pesante a 266 core bastano circa 104 MHz per
-arrivare al 3×. Se invece lo scambio passa dall'host con i tempi misurati (BAR4, senza barriera attiva) il margine a 250 MHz scende a
+i valori impacchettati il caso pesante passa da 2,41 a 2,42 e da 2,84 a 2,86. Nel caso pesante a 266 core bastano 104-107 MHz (le due
+divisioni) per arrivare al 3×. Se invece lo scambio passa dall'host con i tempi misurati (BAR4, senza barriera attiva) il margine a 250 MHz scende a
 0,76-0,86 (266) e 0,89-1,02 (320), cioè non basta; con una barriera attiva da 1-2 µs, che nessuno ha ancora misurato sulla F2,
-risale a 2,45-2,64 (266) e 2,89-3,11 (320). Quindi serve lo scambio diretto, **oppure** (piano B) l'host con la barriera attiva.
+risale a 2,40-2,64 (266, le due divisioni) e 2,89-3,11 (320). Quindi serve lo scambio diretto, **oppure** (piano B) l'host con la barriera attiva.
 
 **Con un'altra divisione (seme 2) il risultato regge.** Sempre senza lo stato morto, a 266 core: 2.827 parole invece di 3.239, VCPL
 **3.164** (per FPGA 2768 3164 2727 2781 2863 2808 2959 2820), t_x 2,70-6,29 µs, margine **2,34-2,63** a 250 MHz, contro 2,41-2,70 del seme 1, e 3,52-3,94 a 375 (STIMATO).
@@ -201,4 +208,8 @@ installato), tutti e due senza le mie conclusioni. Contano solo i rilievi provat
 | --- | --- | --- | --- |
 | 1 (`01-review.md`, `01b-…`) | 0 critici, 0 alti, 3 medi, 5 bassi | 0 critici, 0 alti, 2 medi, 2 bassi | limiti dichiarati (stampe e `$fatal` spenti, programmi mai eseguiti), causa del 3.889, quota dei contatori; aggiunte `esegui_motore.py` e `prova_togli_morti.py`, controllo in `riassumi` |
 | 2 (`02-review.md`, `02b-…`) | 0 critici, 0 alti, 1 medio, 7 bassi | 0 critici, 0 alti, 1 medio, 4 bassi | il piano B dall'host con la barriera attiva era tralasciato; precisati limiti delle prove e numeri piccoli |
-@@GIRO3@@
+| 3 (`03-review.md`, `03b-…`) | PULITO: 0 critici, 0 alti, 0 medi, 3 bassi | PULITO: 0 critici, 0 alti, 0 medi, 3 bassi | precisazioni nella sintesi e nei numeri del seme 2, un percorso, la nota di `matrice_otto.sh`; dichiarato il punto aperto sui 210 / 252 core |
+
+Il terzo giro è pulito e aveva solo rilievi bassi: corretti, prove automatiche rifatte, revisione chiusa. **Restano aperti:** il VCPL con il
+banco diviso e i core per FPGA (lo decide una compilazione di lr10 con il compilatore che rispetta la regola); lr10 intero eseguito nel motore;
+la barriera attiva sulla F2.
