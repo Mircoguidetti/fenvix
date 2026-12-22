@@ -1,0 +1,352 @@
+// Shell finta della fase 3 (P9, docs/rtl-fpga/fase3/P9-shell-F2-piano.md §3.4): le funzioni di
+// lab/rtl-fpga/fase3/host/piattaforma.h sopra la CL (fnx_cl.sv) in Verilator, una per FPGA. Due maestri scritti da zero:
+//   - OCL, AXI-Lite a 32 bit: indirizzo e dato nello stesso ciclo o in cicli diversi, nei due ordini; wstrb sempre 0xF;
+//   - PCIS, AXI4 a 512 bit: XDMA come burst INCR di 4 KB (l'ultimo più corto) che non passano i 4 KB; BAR4 come
+//     scritture da 64 byte (o, a scelta, spezzate in pezzi da 4 byte, come può fare la CPU) e letture da 32 bit.
+// Tempi come la shell nel caso peggiore (AWS_Shell_Interface_Specification.md r. 237, How_To_Detect_Shell_Timeout.md
+// r. 3): a ogni chiamata tutte le sue transazioni sono "inviate" subito (fino a 32 in volo, le altre appena se ne
+// chiude una); ognuna deve finire entro 2.000 cicli (8 µs a 250 MHz) dal suo invio. Ritardi a caso con un tetto:
+// al più 16 cicli prima di ogni transazione, bready/rready bassi al più 1 ciclo ogni 8 battute.
+// Controlli di protocollo: bid/rid uguali all'ID, numero di battute e rlast giusti, nessuna risposta non chiesta.
+// Il clock lo fa andare il banco (tick), che a ogni ciclo legge la traccia della macchina.
+#include "piattaforma_cl.h"
+
+#include <cstdio>
+#include <cstring>
+#include <deque>
+#include <random>
+#include <string>
+#include <vector>
+
+#include "Vfnx_cl.h"
+#include "piattaforma.h"
+
+namespace {
+
+constexpr long LIMITE = 2000;        // 8 µs a 250 MHz
+constexpr long BLOCCATO = 200000;    // un'attesa più lunga di questa è un blocco della CL
+constexpr int IN_VOLO = 32;
+
+struct Finta {
+    int n = 0, cur = 0;
+    Vfnx_cl **m = nullptr;
+    void (*tick)(void *, int) = nullptr;
+    void *ctx = nullptr;
+    std::vector<long> cicli;
+    std::mt19937_64 caso{1};
+    int bar4_spezza = 0;
+    finta_stat st{};
+    std::string errore;
+} F;
+
+Vfnx_cl &M() { return *F.m[F.cur]; }
+long ora() { return F.cicli[F.cur]; }
+void passo() { F.tick(F.ctx, F.cur); F.cicli[F.cur]++; }
+int caso(int n) { return n <= 0 ? 0 : (int)(F.caso() % (unsigned)(n + 1)); }
+
+int sbaglia(const std::string &s) {
+    if (F.errore.empty()) F.errore = s;
+    F.st.errori_protocollo++;
+    return 1;
+}
+
+// tempo di una transazione dal suo invio
+void chiudi(long inviata) {
+    long d = ora() - inviata;
+    F.st.transazioni++;
+    if (d > F.st.max_cicli) F.st.max_cicli = d;
+    if (d > LIMITE) {
+        F.st.oltre_8us++;
+        if (F.errore.empty())
+            F.errore = "transazione finita " + std::to_string(d) + " cicli dopo il suo invio (limite " +
+                       std::to_string(LIMITE) + ", 8 µs)";
+    }
+}
+
+bool risposte_ferme() {
+    Vfnx_cl &t = M();
+    t.eval();
+    if (t.ocl_bvalid || t.ocl_rvalid || t.pcis_bvalid || t.pcis_rvalid) {
+        sbaglia("risposta AXI non chiesta");
+        return false;
+    }
+    return true;
+}
+
+// ------------------------------------------------------------------ OCL
+int ocl_scrivi(uint32_t a, uint32_t v) {
+    if (!risposte_ferme()) return 1;
+    Vfnx_cl &t = M();
+    long inviata = ora();
+    int ordine = caso(2), ritardo = caso(3);
+    bool aw = false, w = false;
+    long k = 0;
+    for (int i = 0, k0 = caso(4); i < k0; i++) passo();
+    while (!(aw && w)) {
+        bool dai_aw = !aw && (ordine != 2 || w || k >= ritardo);
+        bool dai_w = !w && (ordine != 1 || aw || k >= ritardo);
+        t.ocl_awvalid = dai_aw; t.ocl_awaddr = a;
+        t.ocl_wvalid = dai_w; t.ocl_wdata = v; t.ocl_bready = 0; t.ocl_arvalid = 0; t.ocl_rready = 0;
+        t.eval();
+        bool faw = dai_aw && t.ocl_awready, fw = dai_w && t.ocl_wready;
+        passo();
+        aw |= faw; w |= fw; k++;
+        if (k > BLOCCATO) return sbaglia("OCL: indirizzo o dato di una scrittura mai presi");
+    }
+    t.ocl_awvalid = 0; t.ocl_wvalid = 0;
+    int pausa = caso(1);
+    for (long j = 0;; j++) {
+        t.ocl_bready = j >= pausa;
+        t.eval();
+        bool fb = t.ocl_bvalid && t.ocl_bready;
+        int br = t.ocl_bresp;
+        passo();
+        if (fb) {
+            t.ocl_bready = 0;
+            if (br != 0) return sbaglia("OCL: bresp diverso da OKAY");
+            break;
+        }
+        if (j > BLOCCATO) return sbaglia("OCL: risposta a una scrittura mai arrivata");
+    }
+    chiudi(inviata);
+    return 0;
+}
+
+int ocl_leggi(uint32_t a, uint32_t *v) {
+    if (!risposte_ferme()) return 1;
+    Vfnx_cl &t = M();
+    long inviata = ora();
+    for (int i = 0, k0 = caso(4); i < k0; i++) passo();
+    for (long j = 0;; j++) {
+        t.ocl_arvalid = 1; t.ocl_araddr = a; t.ocl_rready = 0; t.ocl_awvalid = 0; t.ocl_wvalid = 0;
+        t.eval();
+        bool f = t.ocl_arready;
+        passo();
+        if (f) break;
+        if (j > BLOCCATO) return sbaglia("OCL: indirizzo di una lettura mai preso");
+    }
+    t.ocl_arvalid = 0;
+    int pausa = caso(1);
+    for (long j = 0;; j++) {
+        t.ocl_rready = j >= pausa;
+        t.eval();
+        bool fr = t.ocl_rvalid && t.ocl_rready;
+        uint32_t d = t.ocl_rdata;
+        int rr = t.ocl_rresp;
+        passo();
+        if (fr) {
+            t.ocl_rready = 0;
+            if (rr != 0) return sbaglia("OCL: rresp diverso da OKAY");
+            *v = d;
+            break;
+        }
+        if (j > BLOCCATO) return sbaglia("OCL: dato di una lettura mai arrivato");
+    }
+    chiudi(inviata);
+    return 0;
+}
+
+// ------------------------------------------------------------------ PCIS
+struct Tr {                  // una transazione AXI4 sul PCIS
+    uint64_t ind;            // primo byte
+    size_t n;                // byte
+    size_t da;               // posizione nel buffer della chiamata
+    uint16_t id;
+    long inviata = 0;
+};
+
+// spezza [ind, ind+n) in transazioni che non passano `grande` byte né un confine di 4 KB
+std::vector<Tr> spezza(uint64_t ind, size_t n, size_t grande, uint16_t id) {
+    std::vector<Tr> v;
+    size_t fatto = 0;
+    while (fatto < n) {
+        uint64_t a = ind + fatto;
+        size_t k = std::min<size_t>({n - fatto, (size_t)(4096 - (a % 4096)), grande});
+        v.push_back({a, k, fatto, id});
+        fatto += k;
+    }
+    return v;
+}
+
+void metti_bit(VlWide<16> &w, int byte, uint8_t x) {
+    uint32_t &p = w[byte / 4];
+    int s = (byte % 4) * 8;
+    p = (p & ~(0xFFu << s)) | ((uint32_t)x << s);
+}
+uint8_t prendi_bit(const VlWide<16> &w, int byte) { return (uint8_t)(w[byte / 4] >> ((byte % 4) * 8)); }
+
+int scrivi_tr(const Tr &x, const uint8_t *buf) {
+    Vfnx_cl &t = M();
+    uint64_t riga0 = x.ind / 64, rigan = (x.ind + x.n - 1) / 64;
+    int battute = (int)(rigan - riga0 + 1);
+    for (int i = 0, k0 = caso(16); i < k0; i++) passo();
+    if (!risposte_ferme()) return 1;
+    for (long j = 0;; j++) {
+        t.pcis_awvalid = 1; t.pcis_awid = x.id; t.pcis_awaddr = x.ind; t.pcis_awlen = (uint8_t)(battute - 1);
+        t.pcis_awsize = 6; t.pcis_awburst = 1; t.pcis_wvalid = 0; t.pcis_bready = 0; t.pcis_arvalid = 0;
+        t.pcis_rready = 0;
+        t.eval();
+        bool f = t.pcis_awready;
+        passo();
+        if (f) break;
+        if (j > BLOCCATO) return sbaglia("PCIS: indirizzo di una scrittura mai preso");
+    }
+    t.pcis_awvalid = 0;
+    for (int b = 0; b < battute; b++) {
+        uint64_t riga = riga0 + (uint64_t)b;
+        VlWide<16> d;
+        for (int i = 0; i < 16; i++) d[i] = (uint32_t)F.caso();       // i byte senza strobe sono a caso
+        uint64_t strb = 0;
+        for (int k = 0; k < 64; k++) {
+            uint64_t a = riga * 64 + (uint64_t)k;
+            if (a >= x.ind && a < x.ind + x.n) {
+                metti_bit(d, k, buf[x.da + (a - x.ind)]);
+                strb |= 1ull << k;
+            }
+        }
+        for (long j = 0;; j++) {
+            t.pcis_wvalid = 1; t.pcis_wdata = d; t.pcis_wstrb = strb; t.pcis_wlast = b == battute - 1;
+            t.eval();
+            bool f = t.pcis_wready;
+            passo();
+            if (f) break;
+            if (t.pcis_bvalid) return sbaglia("PCIS: bvalid prima dell'ultima battuta");
+            if (j > BLOCCATO) return sbaglia("PCIS: battuta di una scrittura mai presa");
+        }
+    }
+    t.pcis_wvalid = 0; t.pcis_wlast = 0;
+    int pausa = caso(1);
+    for (long j = 0;; j++) {
+        t.pcis_bready = j >= pausa;
+        t.eval();
+        bool fb = t.pcis_bvalid && t.pcis_bready;
+        int id = t.pcis_bid, br = t.pcis_bresp;
+        passo();
+        if (fb) {
+            t.pcis_bready = 0;
+            if (id != x.id) return sbaglia("PCIS: bid diverso dall'awid");
+            if (br != 0) return sbaglia("PCIS: bresp diverso da OKAY");
+            break;
+        }
+        if (j > BLOCCATO) return sbaglia("PCIS: risposta a una scrittura mai arrivata");
+    }
+    chiudi(x.inviata);
+    return 0;
+}
+
+int leggi_tr(const Tr &x, uint8_t *buf) {
+    Vfnx_cl &t = M();
+    uint64_t riga0 = x.ind / 64, rigan = (x.ind + x.n - 1) / 64;
+    int battute = (int)(rigan - riga0 + 1);
+    for (int i = 0, k0 = caso(16); i < k0; i++) passo();
+    if (!risposte_ferme()) return 1;
+    for (long j = 0;; j++) {
+        t.pcis_arvalid = 1; t.pcis_arid = x.id; t.pcis_araddr = x.ind; t.pcis_arlen = (uint8_t)(battute - 1);
+        t.pcis_arsize = 6; t.pcis_arburst = 1; t.pcis_awvalid = 0; t.pcis_wvalid = 0; t.pcis_rready = 0;
+        t.pcis_bready = 0;
+        t.eval();
+        bool f = t.pcis_arready;
+        passo();
+        if (f) break;
+        if (j > BLOCCATO) return sbaglia("PCIS: indirizzo di una lettura mai preso");
+    }
+    t.pcis_arvalid = 0;
+    for (int b = 0; b < battute; b++) {
+        int pausa = (b % 8 == 0) ? caso(1) : 0;
+        for (long j = 0;; j++) {
+            t.pcis_rready = j >= pausa;
+            t.eval();
+            bool fr = t.pcis_rvalid && t.pcis_rready;
+            int id = t.pcis_rid, rr = t.pcis_rresp, last = t.pcis_rlast;
+            VlWide<16> d = t.pcis_rdata;
+            passo();
+            if (fr) {
+                if (id != x.id) return sbaglia("PCIS: rid diverso dall'arid");
+                if (rr != 0) return sbaglia("PCIS: rresp diverso da OKAY");
+                if (last != (b == battute - 1)) return sbaglia("PCIS: rlast sbagliato");
+                uint64_t riga = riga0 + (uint64_t)b;
+                for (int k = 0; k < 64; k++) {
+                    uint64_t a = riga * 64 + (uint64_t)k;
+                    if (a >= x.ind && a < x.ind + x.n) buf[x.da + (a - x.ind)] = prendi_bit(d, k);
+                }
+                break;
+            }
+            if (j > BLOCCATO) return sbaglia("PCIS: battuta di una lettura mai arrivata");
+        }
+    }
+    t.pcis_rready = 0;
+    t.eval();
+    if (t.pcis_rvalid) return sbaglia("PCIS: battute in più in una lettura");
+    chiudi(x.inviata);
+    return 0;
+}
+
+// una chiamata: tutte le transazioni inviate subito, al più 32 in volo
+int chiamata(std::vector<Tr> v, uint8_t *buf, bool scrive) {
+    long t0 = ora();
+    for (size_t i = 0; i < v.size(); i++) {
+        if (i < (size_t)IN_VOLO) v[i].inviata = t0;
+        int r = scrive ? scrivi_tr(v[i], buf) : leggi_tr(v[i], buf);
+        if (r) return r;
+        if (i + IN_VOLO < v.size()) v[i + IN_VOLO].inviata = ora();   // se ne chiude una: parte la 33-esima dopo
+    }
+    return F.st.oltre_8us ? 3 : 0;
+}
+
+}  // namespace
+
+// ------------------------------------------------------------------ collegamento con il banco
+void finta_collega(int n, Vfnx_cl **m, void (*tick)(void *, int), void *ctx) {
+    F.n = n; F.m = m; F.tick = tick; F.ctx = ctx; F.cur = 0;
+    F.cicli.assign(n, 0);
+    F.st = finta_stat{};
+    F.errore.clear();
+}
+void finta_opzioni(uint64_t seme, int bar4_spezza) { F.caso.seed(seme); F.bar4_spezza = bar4_spezza; }
+finta_stat finta_statistiche() { return F.st; }
+const char *finta_errore() { return F.errore.c_str(); }
+void finta_azzera_errore() { F.errore.clear(); F.st.oltre_8us = 0; F.st.errori_protocollo = 0; }
+long finta_cicli(int f) { return f >= 0 && f < F.n ? F.cicli[f] : -1; }
+
+// ------------------------------------------------------------------ piattaforma.h
+extern "C" {
+int pf_apri(void) { return pf_apri_n(1); }
+int pf_apri_n(int n) { return (n < 1 || n > F.n) ? 1 : 0; }
+int pf_scegli(int f) {
+    if (f < 0 || f >= F.n) return 1;
+    F.cur = f;
+    return 0;
+}
+void pf_chiudi(void) {}
+const char *pf_nome(void) { return "finta (CL della fase 3 in Verilator)"; }
+int pf_ocl_scrivi(uint32_t off, uint32_t v) { return ocl_scrivi(off, v); }
+int pf_ocl_leggi(uint32_t off, uint32_t *v) { return ocl_leggi(off, v); }
+int pf_bar4_scrivi(uint64_t off, const void *dati, size_t n) {
+    if (n % 4) return 1;
+    // la CPU scrive a pezzi da 64 byte allineati (o, con bar4_spezza, da 4 byte); ogni pezzo è una transazione
+    std::vector<Tr> w;
+    size_t fatto = 0;
+    while (fatto < n) {                               // pezzi che non passano un confine di 64 byte
+        uint64_t a = off + fatto;
+        size_t k = std::min<size_t>(n - fatto, 64 - (a % 64));
+        if (F.bar4_spezza) k = std::min<size_t>(k, 4);
+        w.push_back({a, k, fatto, 0x20});
+        fatto += k;
+    }
+    return chiamata(w, (uint8_t *)dati, true);
+}
+int pf_bar4_leggi32(uint64_t off, uint32_t *v) {
+    uint8_t b[4];
+    int r = chiamata({{off, 4, 0, 0x20}}, b, false);
+    std::memcpy(v, b, 4);
+    return r;
+}
+int pf_buffer(volatile uint8_t **, uint64_t *) { return 1; }
+int pf_dma(int verso, void *dati, size_t n, uint64_t off_scheda) {
+    std::vector<Tr> v = spezza(off_scheda, n, 4096, 0x00);
+    return chiamata(v, (uint8_t *)dati, verso == 0);
+}
+int pf_metriche(struct metriche *) { return 1; }
+uint64_t pf_ns(void) { return (uint64_t)ora() * 4; }
+void pf_rilassa(void) { passo(); }
+}

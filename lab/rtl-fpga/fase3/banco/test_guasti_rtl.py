@@ -158,6 +158,7 @@ GUASTI = {
     'host: avvio solo con il valore 1': (M, "wire avvio = h_req && macch && h_we && !occupato && h_addr[3:0] == 4'd1;",
         "wire avvio = h_req && macch && h_we && !occupato && h_addr[3:0] == 4'd1 && h_wd == 64'd1;"),
     'host: avvio letto come VCPL': (M, "default: q_reg <= '0;", "4'd1: q_reg <= {32'b0, vcpl};\n      default: q_reg <= '0;"),
+    'host: avvio letto come VCPL solo a motore fermo': (M, "default: q_reg <= '0;", "4'd1: q_reg <= occupato ? 64'b0 : {32'b0, vcpl};\n      default: q_reg <= '0;"),
     'host: tabella scritta anche nel buffer degli XSEND': (C, "if (prep_inizio) xn <= '0;",
         "if (h_v && h_we && h_sp == 2'd3 && h_off[17:5] == 0) xb[h_off[4:0]] <= {16'b0, h_wd[15:0]};\n    if (prep_inizio) xn <= '0;"),
     'host: ciclo scritto a motore fermo': (M, "vcpl <= h_wd[31:0];",
