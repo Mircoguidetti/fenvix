@@ -1,0 +1,19 @@
+k 320
+spostamento_non_fatto FPGA 5
+vcpl 2607
+vcpl_senza_sposta 2607
+vcpl_fpga 2535 2553 2340 2553 2560 2607 2592 2559
+istruzioni 4043357
+istruzioni_core_piu_pieno 1967
+core_usati 320 320 320 320 320 320 320 320
+riparto_registri nessuna
+secondi_fpga 350 295 359 300 493 377 310 355
+picco_mib_fpga 5384 5372 4123 5395 5414 4039 5504 5369
+coppie_da_0 0 1 209 1 1 33 1 1
+coppie_da_1 0 0 112 0 0 128 0 0
+coppie_da_2 195 105 0 180 45 188 43 90
+coppie_da_3 0 0 192 0 0 48 0 0
+coppie_da_4 1 1 49 1 0 193 1 1
+coppie_da_5 30 120 260 45 180 0 195 135
+coppie_da_6 0 0 20 0 0 194 0 0
+coppie_da_7 0 0 96 0 0 144 0 0

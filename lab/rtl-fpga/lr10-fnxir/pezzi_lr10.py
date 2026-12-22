@@ -123,6 +123,9 @@ def compila_uno(cartella, p, k, letti=False, base=False):
 def riassumi(cartella, k, att, uscita):
     x = [json.load(open(os.path.join(cartella, f'k{k}-p{p}.json'))) for p in range(F)]
     righe = [('k', k)]
+    div = next(r.split()[1:] for r in open(att) if r.startswith('operazioni_fpga '))
+    if [str(y['operazioni']) for y in x] != div:    # pezzi e matrice della stessa divisione?
+        sys.exit(f"pezzi e {att} sono di due divisioni diverse: operazioni {[y['operazioni'] for y in x]} contro {div}")
     for p in range(F):                              # la corsa "letti" solo dove quella normale si ferma
         nome = os.path.join(cartella, f'k{k}-p{p}-letti.json')
         if 'errore' in x[p] and os.path.exists(nome):
