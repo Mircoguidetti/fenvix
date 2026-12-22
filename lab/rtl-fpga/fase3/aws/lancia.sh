@@ -109,7 +109,11 @@ for Z in $ZONE; do
   if OUT=$(aws ec2 run-instances "${ARGS[@]}" --dry-run 2>&1); then :; fi
   case "$OUT" in *DryRunOperation*) ;; *OptInRequired*) echo "ERRORE: manca l'abbonamento Marketplace all'immagine"; exit 1;;
     *) echo "ERRORE (prova a secco, $Z): $OUT"; exit 1;; esac
-  if OUT=$(aws ec2 run-instances "${ARGS[@]}" --query 'Instances[0].InstanceId' --output text 2>&1); then ID=$OUT; echo "  $Z: accesa"; break; fi
+  E=$(mktemp)
+  if OUT=$(aws ec2 run-instances "${ARGS[@]}" --query 'Instances[0].InstanceId' --output text 2>$E); then rm -f $E
+    [[ "$OUT" =~ ^i-[0-9a-zA-Z]+$ ]] || { echo "ERRORE: AWS ha acceso una macchina ma il suo nome non si legge ('$OUT'): cercala in EC2 > Istanze con l'etichetta fnx-prova=fase3-p10 e terminala"; exit 1; }
+    ID=$OUT; echo "  $Z: accesa"; break; fi
+  OUT="$OUT $(cat $E)"; rm -f $E
   case "$OUT" in *InsufficientInstanceCapacity*|*Unsupported*) echo "  $Z: nessun posto ($OUT), provo la zona seguente";;
     *VcpuLimitExceeded*) echo "ERRORE: quota delle macchine Standard insufficiente (servono 16 vCPU: c'è un'altra macchina Standard accesa?)"; exit 1;;
     *) echo "ERRORE: $OUT"; exit 1;; esac

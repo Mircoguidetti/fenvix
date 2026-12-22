@@ -58,7 +58,8 @@ dice "vivado_settings|$S"
 A=${FNX_AWS_FPGA:-$D/aws-fpga}; CL=$A/hdk/cl/examples/fnx_cl_f2
 # un comando nell'ambiente del kit, come nella guida: Vivado, il Python scelto qui sotto, le variabili di
 # hdk_setup.sh (che vale solo con source; -s = senza download), CL_DIR
-amb() { bash -lc "source '$S' >/dev/null 2>&1; export PATH='$D/bin':\$PATH; cd '$A' && source hdk_setup.sh -s >/dev/null 2>&1; export CL_DIR='$CL'; $1"; }
+# amb: solo letture brevi (versioni), dentro il tempo del passo 2: hdk_setup.sh può chiamare dnf (rilievo aperto 3, giro 2)
+amb() { timeout -k 10 $(resto2) bash -lc "source '$S' >/dev/null 2>&1; export PATH='$D/bin':\$PATH; cd '$A' && source hdk_setup.sh -s >/dev/null 2>&1; export CL_DIR='$CL'; $1"; }
 versione_py() { bash -lc "source '$S' >/dev/null 2>&1; export PATH='$D/bin':\$PATH; python3 -c 'import sys; print(\"%d.%d\" % sys.version_info[:2])'" 2>/dev/null; }
 py_buono() { case "$1" in 3.1[0-9]|3.[2-9][0-9]) return 0;; *) return 1;; esac; }
 # gli script del kit vogliono Python >= 3.10 (User_Guide_AWS_EC2_FPGA_Development_Kit.md r. 201-205)
