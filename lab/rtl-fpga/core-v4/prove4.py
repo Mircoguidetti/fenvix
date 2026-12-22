@@ -1031,7 +1031,7 @@ def prove(f=1.0):
     P['stato in anticipo'] = [(caso_anticipo, (s, CONF[s % len(CONF)])) for s in range(n(25))]
     P['limiti'] = LIMITE
     P['scambio'] = [(caso_scambio, x) for x in SCAMBIO] + [(caso_consegna_piena, (c,)) for c in (CONF[3], CONF[0], CONF[1])] + \
-        [(caso_sfasate, x) for x in ((24, 1, CONF[0]), (64, 4, CONF[0]), (64, 3, CONF[3]))]
+        [(caso_sfasate, x) for x in ((24, 1, CONF[0]), (64, 4, CONF[0]), (64, 3, CONF[3]), (4, 1, GRANDE), (5, 1, GRANDE), (6, 1, GRANDE))]
     P['XSEND a caso'] = [(caso_xsend, (s, CONF[(0, 1, 3, 4)[s % 4]])) for s in range(n(200))]
     P['errori'] = [(caso_errori, (1, CONF[3], q)) for q in ('lunga', 'x', 'y', 'arrivi', 'vuota', 'piena', 'secca', 'arrivo')]
     P['rifiuti'] = [(caso_rifiuti, (0, c)) for c in CONF]

@@ -15,7 +15,7 @@ Etichette: MISURATO, STIMATO, DICHIARATO, RIPORTATO.
 ## Prove
 `python3 prove4.py`, uscita intera in `lab/rtl-fpga/core-v4/risultati/prove4.json`.
 
-**2.006 casi, 0 errori** (MISURATO): 9.747.136 cicli veri, 39.122 Vcycle, 32.324.280 scritture uguali a quelle del modello.
+**2.009 casi, 0 errori** (MISURATO): 9.774.719 cicli veri, 39.161 Vcycle, 32.362.417 scritture uguali a quelle del modello.
 
 | Prova | Casi | Programmi | Vcycle | Effetti confrontati | Pause | Cosa guarda |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,25 +28,30 @@ Etichette: MISURATO, STIMATO, DICHIARATO, RIPORTATO.
 | ricarica | 20 | 20 | 464 | 882.869 | 613 | nuovo caricamento, reset a metà corsa |
 | ingressi a flusso | 80 | 80 | 2.106 | 16.848 | 222 | fermata con ingressi già mandati |
 | uscite lunghe | 40 | 40 | 537 | 310.400 | 65 | raccolta in ritardo, porta lenta |
-| periodi corti | 30 | 30 | 1.998 | 24.432 | 0 | periodo lungo quanto L |
-| senza pause | 60 | 60 | 720 | 3.295.498 | 0 | X dal conto del caricatore: 0 pause |
+| periodi corti | 30 | 30 | 1.998 | 24.432 | 0 | periodo da L a L + 8 cicli |
+| senza pause | 60 | 60 | 720 | 3.333.518 | 0 | X dal conto del caricatore: 0 pause |
 | comandi in corsa | 20 | 20 | 276 | 292.697 | 27 | comandi vietati dell'host |
 | partenza piena | 5 | 5 | 55 | 1.320 | 38 | tante scadenze all'inizio |
 | stato in anticipo | 25 | 25 | 1.359 | 89.310 | 144 | una FPGA parte molto dopo |
-| limiti | 28 | 134 | 1.059 | 360.411 | 1.614 | ogni limite dichiarato nel progetto §2.7 |
-| scambio | 16 | 16 | 208 | 110.162 | 8 | casi peggiori dello scambio trovati dai revisori |
+| limiti | 28 | 134 | 1.059 | 360.411 | 1.614 | i limiti del progetto §2.7; tabelle fino a 3.000 passi su 4.096, code fino a 316 valori su 512 |
+| scambio | 19 | 19 | 247 | 110.279 | 8 | casi peggiori dello scambio trovati dai revisori |
 | XSEND a caso | 200 | 200 | 2.600 | 1.574.209 | 878 | con l'X calcolato: 0 pause dopo il primo periodo |
-| errori | 8 | 8 | 0 | 0 | 0 | ogni bit di errore si accende |
+| errori | 8 | 8 | 0 | 0 | 0 | i bit di errore da 1 a 7 (il bit 0 è in "comandi in corsa") |
 | rifiuti | 5 | 5 | 12 | 8.400 | 0 | quello che il caricatore rifiuta |
 
 - **Modello C++ contro Python** (`prove_modello.py`): 144 circuiti e 75 programmi densi, 4.268 Vcycle, tutti uguali (156 semi saltati: Rn = 512,
   o programma che non sta nel periodo).
 - **Periodi attaccati:** nelle prove "periodi corti" e "senza pause" 0 pause; un periodo comincia al ciclo dopo la fine di quello prima.
 - **Scambio dentro la macchina:** il caricatore calcola quanto deve valere X; nelle prove "scambio" e "XSEND a caso" lo scambio misurato non lo
-  supera mai. Per i lotti veri la stima è 166-588 cicli (`gstack/05`), da mettere in X insieme al trasporto.
+  supera mai. Con le quantità vere di Rocket su 8 FPGA da 96 core (matrice di A2) è 381 cicli se gli `XSEND` sono sparsi
+  nel periodo e 787-788 se partono tutti insieme (MISURATO, `scambio_a2.py`, uscita in `risultati/scambio-a2.txt`): più della stima fatta prima a mano
+  (166-588). Il conto del caricatore, che è un limite alto, dà 692 e 1.228. In X va sommato il trasporto. Quando partono gli `XSEND` lo ha scelto
+  la prova, non un compilatore.
 
 ## Guasti
-@GUASTI@
+`python3 guasti4.py`: una riga dell'RTL rotta alla volta, poi le prove. **167 presi su 167** (MISURATO, `risultati/guasti.txt`).
+Nel primo giro erano 133 su 134; i guasti che i revisori hanno trovato fuori dalla lista sono entrati nella lista, con una prova che li vede.
+Dopo questa corsa è cambiato solo il conto di X del caricatore, che nessuna delle prove che hanno preso i guasti usa.
 
 ## Chip veri, una FPGA
 | Chip | Toro | VCPL v2 → con la conversione di prova | Corsa sul core RTL | Esito |
@@ -62,4 +67,16 @@ Stima 18 g da senior (progetto §6). Fatto in mezza giornata di macchina: fuori 
 conta come "da junior" e la revisione del codice lo rilegge da capo, tutto, non solo le parti nuove.
 
 ## Revisione del codice
-@REV@
+Un giro = skill gstack `review` completa (tutti gli specialisti) e un revisore esterno, tutti e due su tutta la cartella. Voti: critici / alti /
+medi / bassi, solo con la prova. Rapporti in `gstack/`.
+
+| Giro | gstack `review` | Revisore esterno | Dopo |
+| --- | --- | --- | --- |
+| 1 | 0 / 0 / 5 / 3 PULITO | 0 / 0 / 2 / 2 PULITO | corretti tutti |
+| 2 | 0 / 1 / 1 / 3 NON PULITO | 0 / 0 / 1 / 4 PULITO | corretti tutti; l'alto era `prove_modello.py` che si fermava, non il core |
+| 3 | 0 / 0 / 1 / 4 PULITO | 0 / 0 / 2 / 0 PULITO | corretti tutti |
+| 4 | 0 / 0 / 1 / 3 PULITO | 0 / 0 / 0 / 2 PULITO | corretti tutti |
+| 5 | 0 / 0 / 0 / 1 PULITO | 0 / 0 / 0 / 1 PULITO | corretto (lo stesso rilievo per tutti e due); solo bassi: chiuso qui, prove rifatte |
+
+In nessun giro un programma valido, accettato dal caricatore, ha dato un valore sbagliato. I giri del progetto (9, l'ultimo pulito con soli bassi) sono
+in `PROGETTO-core-v4.md` §8.

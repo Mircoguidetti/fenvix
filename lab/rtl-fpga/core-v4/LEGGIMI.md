@@ -14,6 +14,7 @@ Progetto: `docs/rtl-fpga/core-v4/PROGETTO-core-v4.md`. Risultati: `docs/rtl-fpga
 | `prove_modello.py` | modello C++ contro modello Python |
 | `prove4.py` | tutte le prove del core |
 | `guasti4.py` | una riga dell'RTL rotta alla volta: le prove devono accorgersene |
+| `scambio_a2.py` | quanto dura lo scambio dentro la macchina con le quantità vere di Rocket su 8 FPGA |
 | `risultati/` | uscite delle ultime corse |
 
 ```
