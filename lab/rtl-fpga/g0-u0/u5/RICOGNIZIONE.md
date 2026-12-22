@@ -30,8 +30,9 @@ prima dal convertitore").
   `banchi/prova_regfile_reset.sh`, revisioni dei giri 2 e 3); adder e MMU vedono il chip rotto.
 - `tenstorrent/tt-whisper-mmu` adesso è pubblico (`git ls-remote`: `main` = ad5ce96d, lo stesso commit del
   sottomodulo): la cartella finta del punto 1 di "Cosa propongo" non serve più, e quel punto è superato.
-- Nel convertitore di N5 passa solo l'adder; regfile e MMU si fermano su regole del convertitore (sotto, in
-  `banchi/RISULTATI.md`, con la soluzione).
+- Nel convertitore di N5 passa solo l'adder; il regfile si ferma su regole del convertitore, la MMU prima su un errore
+  di conteggio del convertitore (la stessa memoria con 3 larghezze) e poi su altre regole (in `banchi/RISULTATI.md`,
+  con la soluzione).
 
 ## Risultato in breve (21/12/2026, prima dell'aggiornamento)
 
