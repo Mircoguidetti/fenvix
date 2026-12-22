@@ -3,6 +3,7 @@
 Serve solo a provare il contratto: circuiti piccoli, parole da 16 bit. Non è il generatore della fase 2 e non dice
 niente sulla velocità dei chip veri.
 """
+import copy
 import random
 from collections import defaultdict
 
@@ -62,6 +63,51 @@ class Circuito:
         self.usc = [arg() for _ in range(r.randint(1, 3))]
         # fermata: vera di rado (un nodo su 16 bit con maschera di pochi bit)
         self.ferma = nodo('SEQ', {}, [nodo('AND', {}, [arg(), ('k', 7)]), ('k', r.randrange(8))])
+
+
+def anticipa(c):
+    """Come `fase2/compilatore/anticipa.py`: ogni lettura di memoria con l'indirizzo che dipende solo da registri diventa
+    un registro nuovo, calcolato un ciclo prima. Torna il circuito nuovo; `derivati` dice come rifarli dopo un deposito."""
+    g = copy.copy(c)
+    g.nodi, g.iniziali, g.next, g.derivati = [], list(c.iniziali), [], []
+    buono, nuovo = {}, {}                                       # nodo -> dipende solo da registri; lettura -> registro
+    for q, (op, _cost, args) in enumerate(c.nodi):
+        buono[q] = all(x[0] in 'rk' or x[0] == 'n' and buono[x[1]] for x in args)
+        if op == 'LLD' and buono[q]:
+            nuovo[q] = len(g.iniziali)
+            g.iniziali.append(0)                                # al ciclo 0 le memorie valgono 0
+    g.nreg = len(g.iniziali)
+    usa = lambda x: ('r', nuovo[x[1]]) if x[0] == 'n' and x[1] in nuovo else x
+    for op, cost, args in c.nodi:
+        g.nodi.append((op, cost, [usa(x) for x in args]))
+    g.next, g.usc, g.ferma = [usa(x) for x in c.next], [usa(x) for x in c.usc], usa(c.ferma)
+    g.scritture = [(m, usa(i), usa(d), usa(e)) for m, i, d, e in c.scritture]
+    copia = {}
+
+    def agg(op, cost, args):
+        g.nodi.append((op, cost, args))
+        return ('n', len(g.nodi) - 1)
+
+    def dopo(x):
+        """x con i valori del ciclo dopo."""
+        if x[0] == 'k':
+            return x
+        if x[0] == 'r':
+            return g.next[x[1]]
+        if x[1] not in copia:
+            op, cost, args = g.nodi[x[1]]
+            q = {'GETC': 0, 'ADDC': 2, 'SUBB': 2}.get(op)       # il riporto di un registro è 0, quello del suo next no
+            copia[x[1]] = agg(op, cost, [('k', 0) if i == q and y[0] == 'r' else dopo(y) for i, y in enumerate(args)])
+        return copia[x[1]]
+    for q in nuovo:                                             # nell'ordine: una catena trova pronto il next di prima
+        m, ind = c.nodi[q][1]['mem'], g.nodi[q][2][0]
+        a = dopo(ind)
+        v = agg('LLD', {'mem': m}, [a])
+        for _m, i, d, e in (x for x in g.scritture if x[0] == m):
+            v = agg('MUX', {}, [d, v, agg('AND', {}, [e, agg('SEQ', {}, [i, a])])])
+        g.next.append(v)
+        g.derivati.append((nuovo[q], m, ind))
+    return g
 
 
 class Interprete:
@@ -165,10 +211,8 @@ def _prova(cir, r, par, II, pozzi, coni, casa, ncore, core_mem, base_mem, doppi,
         nodi.append(x)
         return x
     kcost = defaultdict(dict)                           # (f, c) -> {costante: registro}
-    posti_stato = {}                                    # (reg, f, c) -> chiave del posto
     lett_stato = defaultdict(list)                      # (reg, f, c) -> [N che legge]
     cassetta, voci_ing, voci_stato = defaultdict(int), {}, {}
-    scambi_core = {}
     valore = {}                                         # (f, 'n', nodo) -> N che lo fa; (f, c, chiave) -> N che lo porta
     vita = defaultdict(list)                            # N produttore -> [N che leggono dal suo registro]
 
@@ -217,6 +261,8 @@ def _prova(cir, r, par, II, pozzi, coni, casa, ncore, core_mem, base_mem, doppi,
         riporto = {'GETC': 0, 'ADDC': 2, 'SUBB': 2}.get(op)     # il riporto non viaggia con i SEND: stesso core
         if riporto is not None and args[riporto][0] == 'n':
             c = fai(f, args[riporto][1]).core[1]
+        if riporto is not None and args[riporto][0] == 'r':     # §2.5: il C di un posto di stato non si legge; vale 0
+            args = [('k', 0) if q == riporto else y for q, y in enumerate(args)]
         v = {'base': base_mem[cost['mem']]} if op == 'LLD' else dict(cost)
         x = metti(op, (f, c), v=v, dove='tmp')
         valore[(f, 'n', q)] = x
@@ -280,7 +326,8 @@ def _prova(cir, r, par, II, pozzi, coni, casa, ncore, core_mem, base_mem, doppi,
         w.ultimo = not d
         for q in lett_stato.get(chiave, ()):
             archi.append((w, q, lat, 1))                # si legge dopo che il Vcycle prima l'ha scritto
-            archi.append((q, w, 0, 1 if d else 0))      # e prima di riscrivere la stessa copia
+            if q is not w:                              # chi tiene il suo valore legge e riscrive insieme (v2 §2)
+                archi.append((q, w, 0, 1 if d else 0))  # si legge prima di riscrivere la stessa copia
     for i, w in scr_usc.items():
         w.ultimo = not doppi.setdefault(('u', i), (not tutti_singoli) and r.random() < 0.5)
     for m, ws in lst.items():
@@ -387,6 +434,8 @@ def _prova(cir, r, par, II, pozzi, coni, casa, ncore, core_mem, base_mem, doppi,
         doc['memorie'][f'm{m}'] = dict(fpga=casa[('mem', m)], core=core_mem[m], base=base_mem[m], w=16,
                                        parole_per_voce=1, profondita=cir.prof)
     doc['ingressi'] = {f'i{i}': dict(w=16) for i in range(cir.ninp)}
+    doc['derivati'] = [dict(registro=f'r{i}', memoria=f'm{m}', tabella=cir.tab, **_cono(cir, ind))
+                       for i, m, ind in getattr(cir, 'derivati', ())]
 
     def taglia(voci):                                   # più lotti fra le stesse due FPGA: valori pronti presto
         r.shuffle(voci)
@@ -426,6 +475,21 @@ def _prova(cir, r, par, II, pozzi, coni, casa, ncore, core_mem, base_mem, doppi,
                               doppi=sum(d for _b, d in tmp.values()), lotti=len(doc['lotti']),
                               due_lati=len({x.s // II for x in nodi}))
     return doc, istr
+
+
+def _cono(cir, x):
+    """l'espressione di x da sola, con i registri per nome: quello che serve all'host per rifare un derivato."""
+    nodi, posto = [], {}
+
+    def va(y):
+        if y[0] != 'n':
+            return ('r', f'r{y[1]}') if y[0] == 'r' else y
+        if y[1] not in posto:
+            op, cost, args = cir.nodi[y[1]]
+            nodi.append((op, cost, [va(z) for z in args]))
+            posto[y[1]] = len(nodi) - 1
+        return ('n', posto[y[1]])
+    return dict(indirizzo=va(x), nodi=nodi)
 
 
 def _schedula(nodi, archi, II, NX, NY, L):

@@ -1,0 +1,3 @@
+10 ripetizioni; media mano 66.86 us/ciclo, generato 67.67
+generato - mano per ripetizione: media +0.81 us (+1.2%), mediana -0.14 us, min -6.17, max +9.76
+deriva della macchina: prima ripetizione 59.63 us (mano), ultima 76.07 us
