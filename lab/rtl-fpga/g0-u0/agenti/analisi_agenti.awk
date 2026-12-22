@@ -65,5 +65,7 @@ END {
     printf "  agenti per la quota 20%%: %.1f, per il 50%%: %.1f\n", nmin + (b20 - lo_b) / b, nmin + (T_VER - lo_b) / b
   }
   for (q = 1; q <= 2; q++) for (n in visti)
-    printf "%s N=%d: modo 2 meno modo 1 (mediane) %.2f us\n", U[q], n, Bm[U[q] ",gus," n] - Bm[U[q] ",rtl," n]
+    printf "%s N=%d: modo 2 meno modo 1 (mediane) %.2f us; caso meno favorevole RT 0/2/10: %.2f / %.2f / %.2f\n", U[q], n,
+      Bm[U[q] ",gus," n] - Bm[U[q] ",rtl," n], (T_VER + Bm[U[q] ",rtl," n]) / (T_NOI + Bm[U[q] ",gus," n]),
+      (T_VER + Bm[U[q] ",rtl," n]) / (T_NOI + Bm[U[q] ",gus," n] + 2), (T_VER + Bm[U[q] ",rtl," n]) / (T_NOI + Bm[U[q] ",gus," n] + 10)
 }

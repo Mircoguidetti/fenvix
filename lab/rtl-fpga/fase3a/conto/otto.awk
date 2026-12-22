@@ -2,7 +2,7 @@
 # Uso: awk [-v dati=...] [-v matrice=USCITA_DI_a2/misura.py] -f conto/otto.awk risultati/taratura.txt righe.txt
 # Con -v matrice=: byte dalla matrice 8 x 8 di quella compilazione (blocchi da 64 B per coppia; scrittore = la riga
 # più pesante, lettore alto = la colonna più pesante, lettore basso = la media delle 8 colonne) e margini con i suoi
-# due VCPL (con e senza spostamento), al posto dei numeri della fase 2. Scritto da capo, non copiato da otto.py.
+# due VCPL (con e senza spostamento), al posto dei numeri della fase 2; con -v vcpl_da=ALTRO i VCPL di un'altra uscita. Scritto da capo, non copiato da otto.py.
 # Conto in ns. Byte per ciclo dalla fase 2 (RIPORTATO): scrittore 7 x 5120 B; lettore fra 34865 x 2 / 8 B e 7 x 5120 B.
 # k 1,0-1,5 e altro socket 0-404 ns (2 x 202 ns, Milan): STIMATO. Stampa le righe dei t_x e, con -v dati=, i margini, per il confronto.
 # Si usano solo le chiamate di misura finite con errori=0: le righe di una chiamata si tengono da parte e si passano
@@ -32,16 +32,26 @@ function conta(riga,    n, c, j, kv, v) {
 END {
   if (m1 == "" || m2 == "" || br == "" || bw == "" || b1 == "") { print "MANCA: M1, M2, M3, M4 o la taratura"; exit 2 }
   W = 35840; RLO = 34865 * 2 / 8; RHI = 35840
+  if (vcpl_da != "" && matrice == "") { print "MANCA: -v vcpl_da= vuole -v matrice="; exit 2 }
   if (matrice != "") {
     while ((getline r < matrice) > 0) {
-      nc = split(r, d, /[ \t]+/)
+      sub(/^[ \t]+/, "", r); nc = split(r, d, /[ \t]+/)
+      if (d[1] ~ /^(coppie_da_[0-7]|vcpl|vcpl_senza_sposta)$/ && vm[d[1]]++) { print "MANCA: la riga " d[1] " c'è due volte in " matrice; exit 2 }
       if (d[1] ~ /^coppie_da_[0-7]$/ && nc == 9) { o = substr(d[1], 11) + 0; nr++
+        for (q = 2; q <= 9; q++) if (d[q] !~ /^[0-9]+$/) { print "MANCA: numero non valido in " matrice; exit 2 }
         for (q = 0; q < 8; q++) { by = d[q + 2] * 2; bl = (by % 64 == 0) ? by : (int(by / 64) + 1) * 64; rs[o] += bl; cs[q] += bl; tot += bl } }
       if (d[1] == "vcpl") mv1 = d[2]
       if (d[1] == "vcpl_senza_sposta") mv2 = d[2]
     }
     close(matrice)
-    if (nr != 8 || mv1 == "" || mv2 == "") { print "MANCA: 8 righe coppie_da_ e i due VCPL in " matrice; exit 2 }
+    if (vcpl_da != "") { mv1 = ""; mv2 = ""; na = 0
+      while ((getline r < vcpl_da) > 0) { sub(/^[ \t]+/, "", r); nc = split(r, d, /[ \t]+/)
+        if (d[1] ~ /^(coppie_da_[0-7]|vcpl|vcpl_senza_sposta)$/ && va[d[1]]++) { print "MANCA: la riga " d[1] " c'è due volte in " vcpl_da; exit 2 }
+        if (d[1] ~ /^coppie_da_[0-7]$/ && nc == 9) na++
+        if (d[1] == "vcpl") mv1 = d[2]; if (d[1] == "vcpl_senza_sposta") mv2 = d[2] }
+      close(vcpl_da)
+      if (na != 8 || mv1 !~ /^[1-9][0-9]*$/ || mv2 !~ /^[1-9][0-9]*$/) { print "MANCA: 8 righe coppie_da_ e i due VCPL in " vcpl_da; exit 2 } }
+    if (nr != 8 || mv1 !~ /^[1-9][0-9]*$/ || mv2 !~ /^[1-9][0-9]*$/) { print "MANCA: 8 righe coppie_da_ e i due VCPL in " matrice; exit 2 }
     W = 0; RHI = 0
     for (q = 0; q < 8; q++) { if (rs[q] > W) W = rs[q]; if (cs[q] > RHI) RHI = cs[q] }
     RLO = tot / 8
@@ -76,8 +86,10 @@ END {
     }
     close(dati)
     if (per == "" || nch != 2 || lx == "") { print "MANCA: obiettivo, lr10_x86 o VCPL in " dati; exit 2 }
-    if (matrice != "") { nch = 2; cn[1] = "questa compilazione, con lo spostamento"; cv[1] = mv1
-                         cn[2] = "questa compilazione, senza spostamento"; cv[2] = mv2 }
+    if (matrice != "") { bda = vcpl_da; sub(/.*\//, "", bda)
+                         chi = (vcpl_da != "") ? "byte di questa compilazione, VCPL di " bda : "questa compilazione"
+                         nch = 2; cn[1] = chi ", con lo spostamento"; cv[1] = mv1
+                         cn[2] = chi ", senza spostamento"; cv[2] = mv2 }
     for (q = 1; q <= nch; q++) for (j = 1; j <= nm; j++) {
       riga = sprintf("  %s (VCPL %s), %s:", cn[q], cv[q], nome[j])
       for (f = 250; f <= 375; f += 125)

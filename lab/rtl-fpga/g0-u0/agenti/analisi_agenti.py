@@ -82,6 +82,13 @@ def main():
     for u in ('uvm17', 'uvm20'):
         d = [(t[n, f'gus-{u}'] - t[n, 'gus-base']) - (t[n, f'rtl-{u}'] - t[n, 'rtl-base']) for n in nn]
         print(f'  {u}: modo 2 meno modo 1 = ' + ', '.join(f'N={n} {x:.2f}' for n, x in zip(nn, d)) + ' us')
+    for u in ('uvm17', 'uvm20'):
+        for n in nn:
+            b1 = t[n, f'rtl-{u}'] - t[n, 'rtl-base']
+            b2 = t[n, f'gus-{u}'] - t[n, 'gus-base']
+            r = [(T_VER + b1) / (T_NOI + b2 + rt) for rt in (0, 2, 10)]
+            print(f'  {u} N={n}: caso meno favorevole (modo 1 dal lato di Verilator, modo 2 dal nostro), RT 0/2/10 us: '
+                  + ' / '.join(f'{x:.2f}' for x in r))
     print(f'  quota 50% (B = T_VER): velocità RT 0 {2 * T_VER / (T_NOI + T_VER):.2f}, RT 10 '
           f'{2 * T_VER / (T_NOI + T_VER + 10):.2f}')
     for n in nn:

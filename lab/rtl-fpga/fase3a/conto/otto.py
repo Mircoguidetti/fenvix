@@ -8,7 +8,8 @@ Con --matrice FILE (un'uscita di a2/misura.py, A2 passo 5): byte dalla matrice 8
 al posto dei numeri della fase 2, a blocchi da 64 B per coppia (scrittore più carico = la riga più pesante, lettore
 più carico = la colonna più pesante, lettore medio = la media delle 8 colonne; `lo` usa il lettore medio, `hi` il più
 carico), e margini con il VCPL di quella compilazione, con e senza spostamento; stampa anche la riga
-`TX_NS lo hi` del modo PCIM diretto, che legge a2/righe.py. Uso: python3 conto/otto.py righe.txt [taratura.txt]
+`TX_NS lo hi` del modo PCIM diretto, che legge a2/righe.py. Con --vcpl-da ALTRO in più, i VCPL vengono da un'altra
+uscita di misura.py (per lr10 con A2: byte di oggi con il VCPL di A2, il capo "A2 non toglie niente in lr10"). Uso: python3 conto/otto.py righe.txt [taratura.txt]
 [--matrice FILE]. Esce con 2 se manca una misura che serve. La soglia di velocità usa numeri/soglia.py della fase 2 da fuori (import),
 senza toccarlo."""
 import math
@@ -110,31 +111,56 @@ def matrice(nome):
     """(scrittore più carico, lettore più carico, lettore medio) in B a blocchi da 64 B per coppia, e i VCPL, da
     un'uscita di a2/misura.py (righe `coppie_da_<o> p0 ... p7`, parole da 16 bit)."""
     v, par = {}, {}
-    for r in open(nome):
+    try:
+        righe_file = open(nome).read().splitlines()
+    except (OSError, UnicodeDecodeError):
+        print(f'MANCA: non si legge il file {nome}')
+        sys.exit(2)
+    for r in righe_file:
         x = r.split()
         if len(x) >= 2:
+            if x[0] in v and (x[0].startswith('coppie_da_') or x[0] in ('vcpl', 'vcpl_senza_sposta')):
+                print(f'MANCA: la riga {x[0]} c\'è due volte in {nome}')
+                sys.exit(2)
             v[x[0]] = x[1:]
     for o in range(8):
         if f'coppie_da_{o}' not in v or len(v[f'coppie_da_{o}']) != 8:
             print(f'MANCA: coppie_da_{o} (8 numeri) in {nome}')
             sys.exit(2)
         for q, w in enumerate(v[f'coppie_da_{o}']):
+            if not (w.isascii() and w.isdigit()):
+                print(f'MANCA: coppie_da_{o} con un numero non valido ({w}) in {nome}')
+                sys.exit(2)
             par[(o, q)] = 64 * math.ceil(int(w) * 2 / 64)
     righe = [sum(par[(o, q)] for q in range(8)) for o in range(8)]
     colonne = [sum(par[(o, q)] for o in range(8)) for q in range(8)]
-    vcpl = {'con lo spostamento': int(v['vcpl'][0]), 'senza spostamento': int(v['vcpl_senza_sposta'][0])}
+    try:
+        vcpl = {'con lo spostamento': int(v['vcpl'][0]), 'senza spostamento': int(v['vcpl_senza_sposta'][0])}
+        if min(vcpl.values()) <= 0:
+            raise ValueError
+    except (KeyError, IndexError, ValueError):
+        print(f'MANCA: vcpl e vcpl_senza_sposta (interi positivi) in {nome}')
+        sys.exit(2)
     return max(righe), max(colonne), sum(colonne) / 8, vcpl
 
 
 def main():
     global W_MAX, R_MIN, R_MAX
-    vcpl_m = None
+    vcpl_m, da_altro = None, False
     if '--matrice' in sys.argv:
         j = sys.argv.index('--matrice')
         if j + 1 >= len(sys.argv):
             print('MANCA: il file dopo --matrice')
             sys.exit(2)
         W_MAX, R_MAX, R_MIN, vcpl_m = matrice(sys.argv[j + 1])
+        del sys.argv[j:j + 2]
+    if '--vcpl-da' in sys.argv:                  # VCPL di un'altra compilazione (lr10: "A2 non toglie niente")
+        j = sys.argv.index('--vcpl-da')
+        if vcpl_m is None or j + 1 >= len(sys.argv):
+            print('MANCA: --vcpl-da vuole --matrice e un file')
+            sys.exit(2)
+        vcpl_m = matrice(sys.argv[j + 1])[3]
+        da_altro = os.path.basename(sys.argv[j + 1])
         del sys.argv[j:j + 2]
     if len(sys.argv) < 2:
         print(__doc__)
@@ -214,7 +240,8 @@ def main():
     print(f'Soglia (fase 2, numeri/soglia.py da fuori): ciclo RTL {periodo:.2f} µs; budget di scambio del piano v3 '
           f'14,68 µs (STIMATO nel piano v3). Margine = clock x (ciclo - t_x) / VCPL; sopra 1 si arriva all\'obiettivo:')
     if vcpl_m:                                   # con --matrice: il VCPL di quella compilazione
-        scelti = [{'nome': f'questa compilazione, {n}', 'vcpl': v} for n, v in vcpl_m.items()]
+        chi = f'byte di questa compilazione, VCPL di {da_altro}' if da_altro else 'questa compilazione'
+        scelti = [{'nome': f'{chi}, {n}', 'vcpl': v} for n, v in vcpl_m.items()]
     else:
         scelti = [c for c in chip if c['nome'] in ('64core-F8-k80', '64core-F8-k96')]
     for c in scelti:

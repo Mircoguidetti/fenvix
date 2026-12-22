@@ -154,7 +154,7 @@ attesod $T/sbneg.txt "rumore del seme sb = 0)"
 # 20) rumore d'ordine solo in A2: oggi (a) fermo, oggi (b) e A2 (a) con deviazione 0,02 (sb = sa di A2): il per caso
 #     sale (16,7 % nel conto indipendente del giro 7, 07a, p_asim con 400.000 prove); avviso solo per oggi (a)
 scrivim $T/asim.txt 250 "1 1.5" "1 1.5" "1 1.5" "1.02 1.5" "1.04 1.5" "1 1.5" "1.02 1.5" "1.04 1.5" "$U" "$U" "$U"
-percaso $T/asim.txt 16.0 17.5; attesod $T/asim.txt "AVVISO: oggi (a) a k 96"; assente $T/asim.txt $T/d.txt "AVVISO: A2"
+percaso $T/asim.txt 16.0 17.5; attesod $T/asim.txt "non cambiasse niente: 16.61 %"; attesod $T/asim.txt "AVVISO: oggi (a) a k 96"; assente $T/asim.txt $T/d.txt "AVVISO: A2"
 attesod $T/asim.txt "sa oggi = 0, sa A2 = 0.02, rumore del seme sb = 0.02)"
 # 21) avviso: mai con VCPL diversi, mai con 2 uguali su 3, mai per A2 (b) (lì cambiano i semi)
 assente $T/meglio.txt "" "AVVISO"

@@ -10,6 +10,6 @@ for k in 96 80; do
     [ -s "$f" ] && { echo "già fatta: $f"; continue; }
     echo "== $(date +%H:%M) $1 k$k $2 $3"
     $PY -I "$QUI/misura.py" "$FNX" $1 $k $2 $3 --divisione-oggi "$DIV/div-oggi.pkl" --uscita "$f.tmp" > "$f.log" 2>&1 \
-      && mv "$f.tmp" "$f" || { echo "FALLITA: $1 k$k $2 $3 (vedi $f.log)"; tail -5 "$f.log"; }
+      && mv "$f.tmp" "$f" || { echo "FALLITA: $1 k$k $2 $3 (vedi $f.log): ci si ferma (piano, sez. 4)"; tail -5 "$f.log"; exit 1; }
   done
 done

@@ -113,4 +113,57 @@ diff <(grep -E '^(PCIM|con l|  questa|lr10)' <<<"$PM" | sed 's/ (STIMATO.*//; s/
 grep -v '^coppie_da_5' $T/mat.txt > $T/mat5.txt
 python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/mat5.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: matrice senza una riga non si ferma (python)"; ok=0; }
 awk -v dati=$DATI -v matrice=$T/mat5.txt -f $QUI/otto.awk $TAR $T/mano.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: matrice senza una riga non si ferma (awk)"; ok=0; }
+# (4b) --matrice senza VCPL o con un numero non valido: esce con 2 nei due modi; --vcpl-da prende i VCPL dall'altro file
+for x in vcpl coppie_da_2; do
+  if [ $x = vcpl ]; then grep -v '^vcpl ' $T/mat.txt > $T/matx.txt; else sed 's/^coppie_da_2 0/coppie_da_2 x/' $T/mat.txt > $T/matx.txt; fi
+  python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/matx.txt > $T/o.txt; [ $? = 2 ] && grep -q MANCA $T/o.txt || { echo "ERRATO: matrice senza $x non si ferma con 2 (python)"; ok=0; }
+  awk -v dati=$DATI -v matrice=$T/matx.txt -f $QUI/otto.awk $TAR $T/mano.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: matrice senza $x non si ferma con 2 (awk)"; ok=0; }
+done
+sed 's/^vcpl 4000/vcpl 5000/; s/^vcpl_senza_sposta 4100/vcpl_senza_sposta 5100/' $T/mat.txt > $T/altro.txt
+PV=$(python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/mat.txt --vcpl-da $T/altro.txt)
+AV=$(awk -v dati=$DATI -v matrice=$T/mat.txt -v vcpl_da=$T/altro.txt -f $QUI/otto.awk $TAR $T/mano.txt)
+# 250 x (35,958 - 6,4757) / 5000 = 1,474 e 250 x (35,958 - 3,0342) / 5000 = 1,646
+# senza spostamento (VCPL 5100): 250 x (35,958 - 6,4757) / 5100 = 1,445 e 250 x (35,958 - 3,0342) / 5100 = 1,614
+for r in "PCIM diretto: t_x(8) fra 3.03 e 6.48 µs" "byte di questa compilazione, VCPL di altro.txt, con lo spostamento (VCPL 5000), PCIM diretto: 250 MHz 1.47-1.65" \
+         "byte di questa compilazione, VCPL di altro.txt, senza spostamento (VCPL 5100), PCIM diretto: 250 MHz 1.45-1.61"; do
+  grep -qF "$r" <<<"$PV" || { echo "MANCA (python, --vcpl-da): $r"; ok=0; }
+  grep -qF "$r" <<<"$AV" || { echo "MANCA (awk, vcpl_da): $r"; ok=0; }
+done
+sed 's/^vcpl 4000/vcpl 0/' $T/mat.txt > $T/zero.txt
+python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/mat.txt --vcpl-da $T/zero.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: --vcpl-da con VCPL 0 non si ferma (python)"; ok=0; }
+awk -v dati=$DATI -v matrice=$T/mat.txt -v vcpl_da=$T/zero.txt -f $QUI/otto.awk $TAR $T/mano.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: vcpl_da con VCPL 0 non si ferma (awk)"; ok=0; }
+awk -v dati=$DATI -v vcpl_da=$T/altro.txt -f $QUI/otto.awk $TAR $T/mano.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: vcpl_da senza matrice non si ferma (awk)"; ok=0; }
+python3 $QUI/otto.py $T/mano.txt $TAR --vcpl-da $T/altro.txt > $T/o.txt; [ $? = 2 ] || { echo "ERRATO: --vcpl-da senza --matrice non si ferma (python)"; ok=0; }
+# file vcpl-da senza una delle due righe VCPL, senza righe coppie_da_, e file che non ci sono: tutti e due con 2
+grep -v '^vcpl ' $T/altro.txt > $T/senza1.txt; grep -v '^vcpl_senza_sposta ' $T/altro.txt > $T/senza2.txt
+grep -v '^coppie_da_' $T/altro.txt > $T/senzac.txt
+grep -v '^coppie_da_7 ' $T/altro.txt > $T/sette.txt; mkdir -p $T/cartella.txt
+{ cat $T/altro.txt; grep '^coppie_da_0 ' $T/altro.txt; } > $T/doppia.txt
+grep -v '^coppie_da_7 ' $T/altro.txt > $T/dop7.txt; grep '^coppie_da_0 ' $T/altro.txt >> $T/dop7.txt
+sed 's/^\(coppie_da_7\( [0-9]*\)\{7\}\) [0-9]*$/\1/' $T/altro.txt > $T/corta.txt
+[ "$(grep -c '^coppie_da_7 [0-9]* [0-9]* [0-9]* [0-9]* [0-9]* [0-9]* [0-9]*$' $T/corta.txt)" = 1 ] || { echo "ERRATO: corta.txt non ha coppie_da_7 con 7 numeri"; ok=0; }
+{ cat $T/altro.txt; echo 'vcpl 100'; } > $T/vdop.txt; { cat $T/altro.txt; echo 'vcpl_senza_sposta 100'; } > $T/vsdop.txt
+{ cat $T/altro.txt; grep '^coppie_da_2 ' $T/altro.txt | sed 's/^/ /'; } > $T/spazio.txt
+for f in senza1 senza2 senzac nonce sette cartella doppia dop7 corta zero vdop vsdop spazio; do
+  python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/mat.txt --vcpl-da $T/$f.txt > $T/o.txt 2>&1; [ $? = 2 ] || { echo "ERRATO: --vcpl-da $f non si ferma con 2 (python)"; ok=0; }
+  awk -v dati=$DATI -v matrice=$T/mat.txt -v vcpl_da=$T/$f.txt -f $QUI/otto.awk $TAR $T/mano.txt > $T/o.txt 2>&1; [ $? = 2 ] || { echo "ERRATO: vcpl_da $f non si ferma con 2 (awk)"; ok=0; }
+  # una cartella: mawk stesso si ferma con 2 ("read error (Is a directory)"), senza il nome del file
+  [ $f = cartella ] || grep -q "$f" $T/o.txt || { echo "ERRATO: il messaggio di awk non nomina $f"; ok=0; }
+  python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/mat.txt --vcpl-da $T/$f.txt > $T/o.txt 2>&1
+  grep -q "^MANCA.*$f" $T/o.txt || { echo "ERRATO: il messaggio di python non nomina $f"; ok=0; }
+done
+# matrice con una riga coppie_da_ doppia (e senza coppie_da_7): tutti e due con 2
+grep -v '^coppie_da_7 ' $T/mat.txt > $T/mdop.txt; grep '^coppie_da_0 ' $T/mat.txt >> $T/mdop.txt
+cat $T/mat.txt > $T/mdop2.txt; grep '^coppie_da_3 ' $T/mat.txt >> $T/mdop2.txt
+{ cat $T/mat.txt; echo 'vcpl 100'; } > $T/mvdop.txt; { cat $T/mat.txt; echo 'vcpl_senza_sposta 100'; } > $T/msdop.txt
+{ cat $T/mat.txt; echo ' vcpl 100'; } > $T/mspazio.txt
+sed 's/^\(coppie_da_1 \)[0-9]*/\1²/' $T/mat.txt > $T/municode.txt; grep -q '²' $T/municode.txt || { echo "ERRATO: municode.txt senza ²"; ok=0; }
+for f in mdop mdop2 mvdop msdop mspazio municode; do
+  python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/$f.txt > $T/o.txt 2>&1; [ $? = 2 ] || { echo "ERRATO: matrice $f non si ferma con 2 (python)"; ok=0; }
+  grep -q "^MANCA.*$f" $T/o.txt || { echo "ERRATO: il messaggio di python non nomina $f"; ok=0; }
+  awk -v dati=$DATI -v matrice=$T/$f.txt -f $QUI/otto.awk $TAR $T/mano.txt > $T/o.txt 2>&1; [ $? = 2 ] || { echo "ERRATO: matrice $f non si ferma con 2 (awk)"; ok=0; }
+  grep -q "^MANCA.*$f" $T/o.txt || { echo "ERRATO: il messaggio di awk non nomina $f"; ok=0; }
+done
+python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/nonce.txt > $T/o.txt 2>&1; [ $? = 2 ] || { echo "ERRATO: --matrice di un file che non c'è non si ferma con 2 (python)"; ok=0; }
+awk -v dati=$DATI -v matrice=$T/nonce.txt -f $QUI/otto.awk $TAR $T/mano.txt > $T/o.txt 2>&1; [ $? = 2 ] || { echo "ERRATO: matrice di un file che non c'è non si ferma con 2 (awk)"; ok=0; }
 [ $ok = 1 ] && echo "PROVA OTTO: OK" || { echo "PROVA OTTO: FALLITA"; exit 1; }

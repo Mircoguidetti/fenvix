@@ -19,8 +19,10 @@ prima dal convertitore").
 
 ## Risultato in breve
 
-Nessuno dei banchi pubblici trovati si può usare oggi per U5 così com'è, oltre all'esempio di Antmicro già usato in
-U0. Il motivo più comune (3 dei 5 chip con RTL vera: `regfile`, `adder` e la MMU di C910) è il **reset asincrono attivo basso**, che FNX-IR v0 non accetta
+Nessuno dei banchi pubblici trovati si può usare oggi per U5 così com'è. Anche l'esempio di Antmicro usato in U0 non
+ha un chip suo: il registro `reg_dut` l'abbiamo scritto noi (`../u0/reg_dut.v` r. 1; nel repository di Antmicro ci sono
+solo i file `sig_*`, `tb.sv`, README, LICENSE e il workflow, `git ls-tree` del commit e2c9b49a). Dei 4 banchi con un
+chip di RTL vera, 3 (`regfile`, `adder` e la MMU di C910) sono fermati dal **reset asincrono attivo basso**, che FNX-IR v0 non accetta
 (MISURATO su `adder`: "reset asincrono non preso direttamente da un ingresso ... non supportato in v0 (S8c-bis)"; letto
 nel codice per `regfile` e C910). FNX-IR v2 del thread N5 lo accetta (piano, r. 77). Quindi U5 dipende da N5 oltre che
 da G1-G4.
@@ -29,32 +31,37 @@ da G1-G4.
 
 | Banco | Commit | Chip | Gira in Verilator | Cosa lo ferma per U5 |
 | --- | --- | --- | --- | --- |
-| Esempio Antmicro (`antmicro/verilator-uvm-example`) | e2c9b49a | registro (`reg_dut`) | sì (U0, MISURATO) | niente: già usato in U0 con il guscio |
-| `mem-tb` (Antmicro, `verilator-verification-features-tests`, `tests/uvm-testbenches/mem-tb`, da verificationguide.com) | 589d1af9 | memoria 4×8 | sì per Antmicro (DICHIARATO dal repository) | il convertitore si ferma (MISURATO): `mem` scritta con `=` in `always @(posedge reset)` e letta in un altro blocco (Q5). Il chip ha due fronti (clk e reset): non è un chip con un clock |
+| Esempio Antmicro (`antmicro/verilator-uvm-example`) | e2c9b49a | nessuno suo (in U0 il registro `reg_dut` l'abbiamo aggiunto noi) | sì (U0, MISURATO) | non ha un chip: come prova del guscio vale solo con il nostro registro (U0) |
+| `mem-tb` (Antmicro, `verilator-verification-features-tests`, `tests/uvm-testbenches/mem-tb`, da verificationguide.com) | 589d1af9 | memoria 4×8 | sì per Antmicro (RIPORTATO, blog del 10/2023) | il convertitore si ferma (MISURATO): `mem` scritta con `=` in `always @(posedge reset)` e letta in un altro blocco (Q5). Il chip ha due fronti (clk e reset): non è un chip con un clock |
 | `axi-vip` (`antmicro/axi-vip`, ramo `verilator`) | 933d67da | nessuno | sì per Antmicro (RIPORTATO, blog 09/2024) | non ha un chip: il master AXI parla con la memoria del VIP (`axi_tb_top.sv`), quindi non c'è niente da mettere dietro il guscio |
 | UVM Cookbook di Siemens (33 esempi provati da Antmicro, 21 passano, `output-master/uvm-cookbook.xml`) | - | vari | 21 su 33 per Antmicro (RIPORTATO, 12/09/2025, Verilator di sviluppo) | i sorgenti non sono nel repository: lo script li prende da una cartella locale (`UVM_COOKBOOK`), scaricata da Verification Academy (NON VERIFICATO se serve un account) |
 | `iamavolk/UVM_3.1_Testbench` (MIT) | f6afd725 | regfile 16×8 | sì per l'autore (DICHIARATO, Verilator 5.055 di sviluppo, UVM della CHIPS Alliance) | reset asincrono attivo basso (`always_ff @(posedge vif.clk, negedge vif.rst_n)`, letto); la porta del chip è un'interface (`regfile_if vif`): il convertitore v0 si ferma prima del reset, perché Verilator (che il convertitore usa per controllare il testo) dice "Unsupported: Interfaced port on top level module" (MISURATO); si risolve con un modulo intorno al chip con porte semplici, scritto da noi e non dentro il chip del cliente |
 | `cheajguevara/Verilator_UVM` | 41aed9ff | sommatore con uscite a registro | sì per l'autore (DICHIARATO) | reset asincrono attivo basso (MISURATO col convertitore, sopra) |
-| `tenstorrent/tt-riscv-mmu-tb` (MMU di OpenC910, Verilator di default, v5.050) | b0847b7d | MMU di C910 (`akumartt/openc910`, ramo `tt-mmu-fixes`, f3bbd357) | sì per Tenstorrent (DICHIARATO nel README) | reset asincrono (`always @(posedge lru_clk or negedge cpurst_b)`, `ct_mmu_iplru.v` r. 396, letto); il modello di riferimento `tt-whisper-mmu` è un repository privato (`.gitmodules`: "the repo is still private"). Il clock gating invece non ferma: `gated_clk_cell` è `assign clk_out = clk_in` |
-| `Samip08/Ibex_dv` | fd11c3df | Ibex | sì (DICHIARATO) | non è UVM in SystemVerilog: è pyuvm con cocotb (fase 5b) |
+| `tenstorrent/tt-riscv-mmu-tb` (MMU di OpenC910, Verilator di default, v5.050) | b0847b7d | MMU di C910 (`akumartt/openc910`, ramo `tt-mmu-fixes`, f3bbd357) | sì per Tenstorrent (DICHIARATO nel README) | reset asincrono (`always @(posedge lru_clk or negedge cpurst_b)`, `ct_mmu_iplru.v` r. 396, letto); il modello di riferimento `tt-whisper-mmu` è un repository privato (`.gitmodules`: "the repo is still private") e la costruzione con Verilator lo collega sempre, per ogni test (`Makefile` r. 642-655: `$(WHISPER_OBJ)` e `$(DVMMU_LIB)`; la stessa regola stampa "EXPERIMENTAL: building full UVM TB with Verilator"); lo scoreboard confronta ogni traduzione con quel modello (README r. 16-17). Il clock gating invece non ferma: `gated_clk_cell` è `assign clk_out = clk_in` |
+| `Samip08/Ibex_dv` | fd11c3df | Ibex | Ibex sì, il banco no (DICHIARATO: nel README la voce "UVM environment, coverage model" non è ancora spuntata) | non è UVM in SystemVerilog: è pyuvm con cocotb (fase 5b), e il banco non c'è ancora |
 
 ## Cosa propongo (soluzione concreta, 0 €)
 
 1. **U5 si fa dopo N5 e G1-G4**, come dice già il piano per i chip con reset asincrono. Con FNX-IR v2 i candidati
    diventano tre: `regfile` (piccolo, ma serve anche il caso dell'interface come porta), `adder` (piccolo), e la MMU di
    C910 del banco di Tenstorrent, il più utile da mostrare (banco UVM vero di un'azienda di chip, Verilator come
-   simulatore di default). Per la MMU il modello privato si salta usando i test che non lo chiamano (da verificare
-   nel Makefile: `mmu_base_test` "Brings up UVM + DUT, no stimulus" nel README), oppure si prende solo l'esito dello
-   scoreboard interno.
+   simulatore di default). Per la MMU il modello privato non si può saltare scegliendo un test (il Makefile lo collega
+   sempre). Due strade: aspettare che Tenstorrent lo renda pubblico (il commento in `.gitmodules` dice che l'indirizzo
+   cambierà "when it is made public"), oppure una libreria finta scritta da noi al posto di `libdvmmu.a`, con le stesse
+   funzioni che chiama `sv/checkers/whisper_dv_mmu_dpi.cpp` (file nostro, il banco resta com'è). Con la libreria finta
+   lo scoreboard non ha più il riferimento, quindi la prova di U5 diventa "stesse uscite del chip, ciclo per ciclo, con
+   e senza guscio" (come la traccia completa di G0), non "lo scoreboard passa". NON VERIFICATO quante funzioni servono.
 2. **Prima di N5, a 0 € e senza toccare file di altri:** costruire e far girare in Verilator 5.054 i tre banchi (senza
    guscio), per sapere se compilano con la nostra versione; e passare i loro chip dal convertitore di N5
    (`n5-clock/fnxir2/converti2.py`) da fuori, guardando la memoria (piano r. 550). Stima: 2-4 h (STIMATO: 3 banchi,
    circa 1 h l'uno fra dipendenze, costruzione e lettura degli errori).
-3. **Da scrivere nel piano** (non è un mio file): U5 dipende anche da N5, non solo da G1-G4, perché quasi tutti i
-   banchi pubblici trovati hanno il reset asincrono.
+3. **Da scrivere nel piano** (non è un mio file): U5 dipende anche da N5, non solo da G1-G4, perché 3 dei 4 banchi
+   pubblici con un chip vero hanno il reset asincrono.
 
 ## Fonti
 
+- Antmicro, "Initial open source support for UVM testbenches in Verilator", 10/2023:
+  https://antmicro.com/blog/2023/10/running-simple-uvm-testbenches-in-verilator/
 - Antmicro, "Enabling open source UVM verification of AXI-based systems in Verilator", 09/2024:
   https://antmicro.com/blog/2024/09/open-source-uvm-verification-axi-in-verilator
 - Antmicro, "Support for upstream UVM 2017 in Verilator", 10/2025:

@@ -30,7 +30,11 @@ def tb_uvm(n):
     r.append('  initial begin')
     r += [f'    uvm_config_db#(virtual pico_if)::set(uvm_root::get(), "uvm_test_top.env.agt{i}.*", "vif", vif{i});'
           for i in range(n)]
-    r += ['    run_test("multi_test");', '  end', 'endmodule']
+    r += ['    run_test("multi_test");', '  end']
+    # +FERMA=C: chiude dopo C cicli (solo per i profili con valgrind; senza il parametro non fa niente)
+    r += ['  initial begin', '    int unsigned f;', '    if ($value$plusargs("FERMA=%d", f)) begin',
+          '      #(10 * f); $display("FERMA: chiuso a %0d cicli", f); $finish;', '    end', '  end']
+    r.append('endmodule')
     return '\n'.join(r) + '\n'
 
 
@@ -60,7 +64,11 @@ def tb_base(n):
               f'    for (int b = 0; b < 8; b++) begin tutte ^= x[8*b +: 8]; tutte *= {PRIMO}; end']
     r += [f'    $display("G0 base: agenti {n}, cicli %0d, impronta %016h", cicli_0, tutte);',
           f'    if (!({tutti_ok})) $fatal(1, "G0 base: ERRORE");',
-          '    $display("G0 base: OK");', '    $finish;', '  end', 'endmodule']
+          '    $display("G0 base: OK");', '    $finish;', '  end']
+    # +FERMA=C: chiude dopo C cicli (solo per i profili con valgrind; senza il parametro non fa niente)
+    r += ['  initial begin', '    int unsigned f;', '    if ($value$plusargs("FERMA=%d", f)) begin',
+          '      #(10 * f); $display("FERMA: chiuso a %0d cicli", f); $finish;', '    end', '  end']
+    r.append('endmodule')
     return '\n'.join(r) + '\n'
 
 

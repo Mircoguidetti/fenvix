@@ -1,4 +1,4 @@
-# A2: meno parole scambiate fra le FPGA per i contatori del 64 core (piano v8, 21/12/2026)
+# A2: meno parole scambiate fra le FPGA per i contatori del 64 core (piano v10, 22/12/2026)
 
 ## Cosa ha verificato / cosa NON ha verificato
 
@@ -97,8 +97,7 @@ prototipo):
 Il piano v1 decideva con "il VCPL non sale più dell'1 %". Era sbagliato, per due motivi:
 - A2 abbassa t_x e può alzare il VCPL, quindi bisogna guardarli insieme. Si guarda il margine verso l'obiettivo
   (sotto), non il tempo per ciclo (VCPL al clock più t_x): l'obiettivo è arrivare sopra 1, e sopra 1 il margine è
-  più severo del tempo per ciclo (chiede che t_x scenda di più, giro 6, 06b BASSO 2). Il tempo per ciclo si stampa
-  soltanto;
+  più severo del tempo per ciclo (chiede che t_x scenda di più, giro 6, 06b BASSO 2);
 - il VCPL cambia di più per la divisione che per A2: con la stessa divisione alcune FPGA si spostano del 14-21 %.
 
 **Regola nuova.** Si decide con i **margini verso l'obiettivo**: clock × (35,96 µs − t_x) / VCPL, come in
@@ -145,7 +144,8 @@ Il piano v1 decideva con "il VCPL non sale più dell'1 %". Era sbagliato, per du
   - lr10 si stampa, come intervallo (sotto), ma non entra nel verdetto, perché i suoi byte non sono misurati.
 - **lr10 con A2 non è una misura:** il t_x di lr10 viene dai byte del 64 core per 3,32 (R5). Con A2 si dà quindi un
   intervallo: da "A2 non toglie niente in lr10" (byte di lr10 di oggi) a "A2 toglie la stessa parte del 64 core".
-  Quanto vale davvero si sa solo con il FNX-IR di lr10, che oggi non c'è.
+  I due capi: `otto.py --matrice <A2>` (byte e VCPL di A2) e `otto.py --matrice <oggi> --vcpl-da <A2>` (byte di
+  oggi con il VCPL di A2). Quanto vale davvero si sa solo con il FNX-IR di lr10, che oggi non c'è.
 
 ## 4. Lavori, in ordine, con la stima (senior, lavoro per lavoro)
 
@@ -182,8 +182,9 @@ Il piano v1 decideva con "il VCPL non sale più dell'1 %". Era sbagliato, per du
   stessa radice per la stessa strada. Non basta "esiste un nodo uguale da qualche parte", perché una copia giusta ma
   morta coprirebbe un nodo sbagliato ma usato (giro 6, 06b aperto 1). La corrispondenza contatore → (registro, bit) per il controllo si ricava dalla regola
   dei nomi della sez. 2, non dall'uscita di `impacchetta.py`.
-- **Se una compilazione fallisce:** ci si ferma, si scrive l'errore nel file dei risultati e non si cambiano le
-  impostazioni senza scriverlo.
+- **Se una compilazione fallisce:** ci si ferma (`a2/corse.sh` esce alla prima che fallisce), l'errore resta nel suo
+  `.log` in `fase3a/risultati/a2-misura/` e si riporta in `RISULTATI-A2.md`; non si cambiano le impostazioni senza
+  scriverlo.
 - **Stati scelti apposta:** al seme s, in ogni registro nuovo, il contatore al posto s mod 16 vale 1 e gli altri 0:
   con 20 semi ogni posto è provato almeno una volta, così uno spostamento di un bit si vede sempre.
 - **Mutanti che devono far fallire la prova:** due bit scambiati nel `concat`; un `extract` sul bit sbagliato in una

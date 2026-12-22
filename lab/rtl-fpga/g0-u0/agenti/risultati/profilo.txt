@@ -1,0 +1,12 @@
+rtl-base   per ciclo: istruzioni 36094, miss L1d 0, miss L2 0.0
+rtl-uvm17  per ciclo: istruzioni 366362, miss L1d 618, miss L2 -0.0
+rtl-uvm20  per ciclo: istruzioni 382679, miss L1d 624, miss L2 0.0
+gus-base   per ciclo: istruzioni 3001074, miss L1d 88514, miss L2 4005.1
+gus-uvm17  per ciclo: istruzioni 3324931, miss L1d 86516, miss L2 8784.7
+gus-uvm20  per ciclo: istruzioni 3340939, miss L1d 89395, miss L2 8235.7
+uvm17 istruzioni del banco per ciclo: chip in Verilator 330267.5, dietro il guscio 323857.4 (-1.94%)
+uvm17 miss L1d del banco per ciclo: chip in Verilator 617.8, dietro il guscio -1998.4
+uvm17 miss L2 del banco per ciclo: chip in Verilator -0.0, dietro il guscio 4779.6
+uvm20 istruzioni del banco per ciclo: chip in Verilator 346584.4, dietro il guscio 339865.7 (-1.94%)
+uvm20 miss L1d del banco per ciclo: chip in Verilator 624.5, dietro il guscio 881.2
+uvm20 miss L2 del banco per ciclo: chip in Verilator 0.0, dietro il guscio 4230.6

@@ -43,6 +43,7 @@ M = {
  'M17e per_caso A2 col rumore di oggi': ("    sa, sn, sb = rumori(oa, ob, na)\n", "    sa, sn, sb = rumori(oa, ob, na)\n    sn = sa\n"),
  'M17f per_caso abs': ("math.sqrt(max(0.0, db * db - da * da))", "math.sqrt(abs(db * db - da * da))"),
  'M17g per_caso 1000 prove': ("def per_caso(oa, ob, na, prove=100000, seme=1):", "def per_caso(oa, ob, na, prove=1000, seme=1):"),
+ 'M17i per_caso A2 (b) col rumore di oggi': ("a2b = [mg(r.gauss(0, sb) + r.gauss(0, sn)) for _ in range(3)]", "a2b = [mg(r.gauss(0, sb) + r.gauss(0, sa)) for _ in range(3)]"),
  'M17h per_caso senza seme': ("    r = random.Random(seme)\n", "    r = random.Random()\n"),
  'M17d per_caso b senza a0': ("xb = [xa[0], mg(q2 + r.gauss(0, sa)), mg(q3 + r.gauss(0, sa))]", "xb = [mg(q1 + r.gauss(0, sa)), mg(q2 + r.gauss(0, sa)), mg(q3 + r.gauss(0, sa))]"),
  'M18 oggi min basso': ("return 'a' if pa[0] > pb[0] else 'b'", "return 'a' if pa[0] < pb[0] else 'b'"),
