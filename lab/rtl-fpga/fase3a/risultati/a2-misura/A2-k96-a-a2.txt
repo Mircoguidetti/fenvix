@@ -1,0 +1,26 @@
+circuito A2
+k 96
+divisione a
+id a2
+metodo fissa
+km1 114519.0
+vcpl 4450
+vcpl_senza_sposta 4584
+vcpl_fpga 3525 3763 4341 4357 3380 4326 4450 3645
+spostate 3:4584->tenuto 6:4450->no
+parole_scambiate 20165
+parole_conto_mio 20165
+parole_contatori 994
+parole_stretti 10315
+registri_nuovi 140
+istruzioni_fpga 282413 282413 267351 267914 280634 283726 277762 269249
+secondi 667
+picco_mib 6783
+coppie_da_0 0 432 261 356 261 261 270 261
+coppie_da_1 353 0 252 292 252 252 260 252
+coppie_da_2 292 292 0 332 292 292 300 292
+coppie_da_3 624 619 619 0 623 619 625 619
+coppie_da_4 272 272 272 317 0 416 332 272
+coppie_da_5 265 265 265 305 313 0 273 265
+coppie_da_6 451 451 451 491 465 451 0 451
+coppie_da_7 335 335 335 376 335 335 344 0

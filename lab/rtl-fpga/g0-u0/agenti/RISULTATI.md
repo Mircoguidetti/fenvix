@@ -7,14 +7,16 @@ agente, mentre il piano supponeva un banco pesante il 20-50% del tempo di Verila
 ## Cosa ha verificato / cosa NON ha verificato
 
 - **Verificato (MISURATO, su questa macchina, un thread):** il banco UVM con N agenti gira con UVM 2017-1.0 e UVM
-  2020.3.1 per N = 1, 2, 4, 8, con il chip in Verilator e con il chip dietro il guscio a mano; tutte le 156 corse
-  danno 621.533 cicli, `UVM_ERROR 0` (o "G0 base: OK") e l'impronta attesa per quel N (controllata nel banco, in
+  2020.3.1 per N = 1, 2, 4, 8, con il chip in Verilator (modo 1) e con il chip dietro il guscio a mano (modo 2), e per
+  N = 1 e 8 con il guscio senza motore sulla CPU (modo 3, uscite registrate dal motore e rilette da un file); tutte le
+  231 corse (156 del giro 1, 15 in più del modo 2 con 8 copie, 60 del modo 3) danno 621.533 cicli, `UVM_ERROR 0` (o "G0 base: OK") e l'impronta attesa per quel N (controllata nel banco, in
   `analisi_agenti.py` e in `analisi_agenti.awk`, che la ricava con un altro calcolo); il guscio rotto (uscite
   dell'ultima copia in ritardo di un ciclo) è preso per ogni N e solo sull'agente di quella copia; il costo del banco
   per ciclo con N agenti, in due modi.
-- **NON verificato:** perché, dietro il guscio, con UVM 2020 il tempo in più è maggiore che con UVM 2017 (la prova
-  con cachegrind dice che il banco fa le stesse istruzioni e ha più miss della cache, ma i miss non spiegano la
-  differenza fra le due versioni: sezione "Il modo 2 più caro"); che il costo di un agente sia lo stesso su un bus più attivo di quello di PicoRV32 (qui un accesso
+- **NON verificato:** il meccanismo preciso per cui il banco costa di più quando il modello C++ del motore gira
+  sulla stessa CPU (modo 2), e perché con UVM 2020 in più che con UVM 2017: il modo 3 mostra che senza il modello
+  sulla CPU il tempo in più sparisce (sezione "Il modo 2 più caro"), ma non dice se viene dalla cache, dal TLB o da
+  altro; che il programma dell'host vero (fase 4, oggi non esiste) pesi sul banco quanto il guscio del modo 3; che il costo di un agente sia lo stesso su un bus più attivo di quello di PicoRV32 (qui un accesso
   ogni 4 cicli circa: 153.693 accessi in 621.533 cicli per copia, MISURATO dallo scoreboard); che un banco UVM di lr10
   abbia un numero di agenti fra 1 e 8 (nessun dato pubblico trovato su quanti agenti ha un banco di un SoC come lr10);
   il costo della copertura funzionale: il banco di G0 non ha covergroup. Verilator li esegue dalla 5.050 ("Support
@@ -50,11 +52,15 @@ Cosa vuol dire:
   (quota 50%).
 - **Il prodotto resta più veloce di Verilator con un banco UVM vero, ma il 3× non c'è più quando il banco tocca il
   chip a ogni ciclo.** Era già scritto nel piano; ora è misurato.
-- **Condizione:** la tabella usa il modo 1 (chip in Verilator). Dietro il guscio il banco costa di più, e con UVM 2020
-  e 8 agenti il caso meno favorevole sarebbe 0,94-1,01× (mediane). La prova con cachegrind (sezione "Il modo 2 più
-  caro") dice che dietro il guscio il banco fa le stesse istruzioni e il tempo in più viene dalla cache divisa con il
-  modello C++ del motore, che nel prodotto non gira sulla CPU. Resta da rifare la prova con il programma dell'host
-  vero (fase 4).
+- **Condizione, ora misurata:** la tabella usa il modo 1 (chip in Verilator). Dietro il guscio con il modello C++ del
+  motore sulla stessa CPU (modo 2) il banco costa di più, ma con molto rumore. Il modo 3 è come il prodotto dal lato
+  della CPU: stesso guscio, stesse chiamate DPI, ma il motore non gira sulla CPU (le uscite si rileggono da un file).
+  Lì il banco costa **come nel modo 1 o meno** (MISURATO, mediane di 10 corse: 8 agenti 36,47 µs con UVM 2017 e
+  40,17 con UVM 2020, contro 42,89 e 46,26 del modo 1; 1 agente 10,81 e 13,51 contro 11,29 e 14,41). Quindi il tempo in
+  più del modo 2 viene dal modello C++ che gira accanto al banco, che nel prodotto è sulla FPGA. Con il modo 3 dal
+  nostro lato e il modo 1 da quello di Verilator, 8 agenti danno 2,02-2,08× con RT 0 e 1,79-1,83× con RT 10 µs: la
+  tabella sopra, con il modo 1 da tutte e due le parti, è il numero più prudente. Resta da rifare con il programma
+  dell'host vero (fase 4).
 - **Soluzione già nel piano per il caso con molti agenti** (`docs/rtl-fpga/testbench-clienti/STIMA.md` §4): la "strada
   B a transazioni", dove driver e monitor girano dentro il motore e UVM parla solo a ogni transazione; con PicoRV32 una
   transazione ogni 4 cicli vuol dire circa un quarto dei passaggi del banco (STIMATO, conto semplice, non misurato).
@@ -81,11 +87,13 @@ Cosa vuol dire:
   rel = (T_VER + B) / (T_NOI + B + RT), T_VER = 1/9,27 kHz (RIPORTATO), T_NOI = 1/27,8 kHz (STIMATO), RT 0/2/10 µs
   (STIMATO).
 - **Corse:** 10 ripetizioni delle varianti con il chip in Verilator, 3 di quelle dietro il guscio (una corsa con 8
-  copie dietro il guscio dura 5-7 minuti), una dopo l'altra, niente altro in esecuzione (`misura_agenti.sh`).
+  copie dietro il guscio dura 5-7 minuti), una dopo l'altra, niente altro in esecuzione (`misura_agenti.sh`); nel giro
+  2, 5 ripetizioni in più alternate di gus-base, gus-uvm17 e gus-uvm20 con 8 copie e 10 di ogni variante del modo 3
+  con 1 e 8 copie.
 - **Versioni:** Verilator 5.054, UVM 2017-1.0 (copia nel sorgente di Verilator), UVM 2020.3.1 (uvm-core 78c06547),
   come G0. `rifai_agenti.sh CARTELLA_NUOVA` rifà tutto da zero con lo stesso schema (3 ripetizioni con il guscio, 10
   senza): circa 6-8 GB e 2,5 ore (una ripetizione completa dura 31-34 minuti: somma dei secondi del CSV, 1854, 2042 e
-  1976 s).
+  1976 s), più circa 30 minuti per il modo 3 con 1 e 8 copie (non contato nelle 2,5 ore; si salta con `MODO3=`).
 
 ## Misure (MISURATO, `risultati/misure_agenti.csv`)
 
@@ -96,7 +104,11 @@ Tempo per ciclo, medie (`risultati/analisi_agenti.txt`):
 | 1 | 0,896 | 12,761 | 16,493 | 53,244 | 68,952 | 68,753 |
 | 2 | 1,303 | 16,260 | 20,615 | 103,504 | 124,796 | 134,318 |
 | 4 | 2,244 | 28,297 | 31,612 | 188,465 | 222,690 | 234,894 |
-| 8 | 4,613 | 48,973 | 50,824 | 501,120 | 575,435 | 634,651 |
+| 8 | 4,613 | 48,973 | 50,824 | 517,156 | 582,009 | 604,791 |
+
+(gus con 8 copie: 8 corse, 3 del giro 1 e 5 alternate del giro 2; le altre gus 3 corse, le rtl 10. Modo 3, mediane di
+10 corse, µs per ciclo: 1 copia rip-base 0,692, rip-uvm17 11,505, rip-uvm20 14,207; 8 copie 2,931, 39,399, 43,098; le
+10 corse di ogni variante stanno entro il 17%.)
 
 **Rumore della macchina:** fra una ripetizione e l'altra la stessa corsa breve cambia fino al 52% (per esempio
 rtl-uvm20 con un agente: da 14,29 a 21,78 µs per ciclo; rtl-uvm17 con 8 agenti: da 41,5 a 58,0). Per questo le varianti brevi hanno 10 ripetizioni e la tabella
@@ -109,17 +121,20 @@ solo che la macchina oggi era probabilmente più lenta (NON VERIFICATO: G0 non �
 
 ## Il modo 2 più caro: prova con cachegrind (giro 2, rilievo ALTO 1 della revisione gstack del giro 1)
 
-**Il fatto (MISURATO, mediane, `risultati/analisi_agenti_awk.txt`).** Dietro il guscio il banco costa di più che con il
-chip in Verilator: con UVM 2017 16,21 contro 11,29 µs con 1 agente, 22,88 contro 14,60 con 2, 34,87 contro 26,42 con 4,
-49,57 contro 42,89 con 8; con UVM 2020 12,73 contro 14,41 con 1, 28,82 contro 18,37 con 2, 51,87 contro 28,98 con 4,
-117,26 contro 46,26 con 8. Non è rumore: le 3 corse di gus-uvm20 con 8 copie sono tutte sopra (377-422 s contro
-309-312 s di gus-base, che è stabile).
+**Il fatto (MISURATO, mediane, `risultati/analisi_agenti_awk.txt`).** Dietro il guscio, con il modello C++ sulla
+stessa CPU, il banco costa quasi sempre di più che con il chip in Verilator: con UVM 2017 16,21 contro 11,29 µs con 1
+agente, 22,88 contro 14,60 con 2, 34,87 contro 26,42 con 4, 62,96 contro 42,89 con 8; con UVM 2020 28,82 contro 18,37
+con 2, 51,87 contro 28,98 con 4, 104,09 contro 46,26 con 8. Fa eccezione UVM 2020 con 1 agente: 12,73 contro 14,41,
+cioè meno. Con 8 copie le corse dietro il guscio durano 5-7 minuti e il rumore è grande: nelle 8 ripetizioni (3 del
+giro 1, 5 alternate del giro 2) il costo del banco preso a coppie (corsa UVM meno corsa base della stessa ripetizione)
+va da 20,25 a 123,26 µs con UVM 2017 (mediana 49,84) e da −7,81 a 175,68 µs con UVM 2020 (mediana 94,38): nella
+ripetizione 6 la corsa con UVM 2020 è durata meno di quella senza banco (340,0 s contro 344,9).
 
 **La domanda.** Se dietro il guscio il banco fa più lavoro, quel costo ci sarebbe anche nel prodotto, e il caso meno
-favorevole (modo 1 dal lato di Verilator, modo 2 dal nostro) con UVM 2020 e 8 agenti è 1,01 / 0,99 / 0,94× con RT
-0 / 2 / 10 µs (mediane; 0,91 / 0,90 / 0,86 con le medie; `risultati/analisi_agenti*.txt`): nessun vantaggio. Se invece
-il banco fa lo stesso lavoro e il tempo in più viene dalla memoria che il banco divide con il modello C++ del motore
-(64 core simulati sulla stessa CPU), nel prodotto quel costo non c'è, perché lì il motore è sulla FPGA.
+favorevole (modo 1 dal lato di Verilator, modo 2 dal nostro) con UVM 2020 e 8 agenti è 1,10 / 1,08 / 1,03× con RT
+0 / 2 / 10 µs (mediane; 1,25 / 1,23 / 1,15 con le medie; `risultati/analisi_agenti*.txt`; nel giro 1, con 3 corse,
+era 0,94-1,01×). Se invece il banco fa lo stesso lavoro e il tempo in più viene dal modello C++ del motore (64 core
+simulati sulla stessa CPU), nel prodotto quel costo non c'è, perché lì il motore è sulla FPGA.
 
 **La prova (MISURATO, `profilo.sh`, `profilo.py`, rifatto in `profilo.awk`, `risultati/profilo*.txt` e i log in
 `risultati/profilo-10000/` e `profilo-20000/`).** Le 6 varianti con 8 copie sotto `valgrind --tool=cachegrind`, con
@@ -135,16 +150,40 @@ differenza fra le due lunghezze toglie l'avvio di UVM. Per ciclo, banco = varian
 | UVM 2020, dietro il guscio | 339.866 | 4.231 |
 
 **Cosa dice.** Dietro il guscio il banco **non fa lavoro in più**: esegue l'1,9% di istruzioni in meno, con tutte e due
-le versioni di UVM. Fa però circa 4.200-4.800 miss della L2 per ciclo che con il chip in Verilator non fa: il banco e il
-modello C++ si tolgono la cache a vicenda. Nel prodotto il modello C++ non c'è (il motore è sulla FPGA), quindi **il
-numero che conta per lr10 è il modo 1** e la tabella in cima resta quella.
+le versioni di UVM. Fa circa 4.200-4.800 miss della L2 per ciclo che con il chip in Verilator non fa; divisi per funzione
+(revisione gstack del giro 2), l'86-88% dei miss in più dietro il guscio è del modello C++, che fa esattamente le stesse
+istruzioni (2.968.721 per ciclo) in tutte e tre le varianti. Questi miss da soli non bastano a spiegare il tempo in più (revisione gstack del giro 2: meno del 10%), non spiegano la differenza fra
+UVM 2017 e 2020 (UVM 2020 ha meno miss in più, 4.231 contro 4.780) e nella finestra profilata (cicli 10.000-20.000) le
+corse senza valgrind del revisore esterno del giro 2 danno a UVM 2020 lo stesso costo di UVM 2017. Quindi cachegrind
+spiega solo la parte comune: il banco non lavora di più. Da dove venga il tempo lo dice il modo 3, qui sotto.
 
-**Cosa resta NON verificato.** I miss non spiegano la differenza fra UVM 2017 e 2020: UVM 2020 ha meno miss in più
-(4.231 contro 4.780) ma costa più tempo in più. Cachegrind non simula tutto (prefetch, TLB, la L3 divisa fra i core),
-e le due finestre sono all'inizio del firmware (cicli 10.000-20.000), non su tutta la corsa. Non è verificato nemmeno
-che nel prodotto il programma dell'host (guscio, DPI e scambi con la FPGA) non divida la cache con il banco in modo
-simile: oggi quel programma non esiste (fase 4). Prova per quando esiste: la stessa misura con il programma dell'host
-al posto del modello C++.
+**La prova decisiva: il modo 3 (MISURATO, giro 2; `guscio_multi.cpp` con `-DGUSCIO_REGISTRA` e `-DGUSCIO_RIPETI`,
+varianti `reg-*` e `rip-*` di `costruisci_agenti.sh`, analisi in `analisi_agenti.py` e rifatta in `analisi_agenti.awk`).**
+Il guscio `reg` gira con il motore e scrive in un file le uscite del chip di ogni ciclo (1 copia 14,9 MB, 8 copie
+119,3 MB; la corsa di registrazione finisce con "G0 base: OK" e l'impronta attesa). Il guscio `rip` è lo stesso guscio
+con le stesse chiamate DPI, ma non carica il motore: a ogni ciclo rilegge le uscite dal file. Il banco vede le stesse
+risposte (tutte le 60 corse danno l'impronta attesa e `UVM_ERROR 0`), ma sulla CPU non gira il modello C++: dal lato
+della CPU è come il prodotto, dove il motore è sulla FPGA. Il banco costa, mediane di 10 corse:
+
+| Agenti | UVM | modo 1 (chip in Verilator) | modo 2 (con il modello C++) | modo 3 (senza motore sulla CPU) | velocità su lr10 con il modo 3, RT 0 / 2 / 10 µs |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 2017 | 11,29 | 16,21 | 10,81 | 2,55 / 2,44 / 2,10 |
+| 1 | 2020 | 14,41 | 12,73 | 13,51 | 2,47 / 2,38 / 2,06 |
+| 8 | 2017 | 42,89 | 62,96 | 36,47 | 2,08 / 2,03 / 1,83 |
+| 8 | 2020 | 46,26 | 104,09 | 40,17 | 2,02 / 1,97 / 1,79 |
+
+(velocità = (T_VER + B modo 1) / (T_NOI + B modo 3 + RT), stessa formula di sopra.) Le corse del modo 3 sono stabili
+(fra la corsa più lenta e la più veloce di ogni variante al massimo il 17%), mentre nel modo 2 con 8 copie il costo
+del banco preso a coppie va da −7,81 a 175,68 µs. **Conclusione: il tempo in più del modo 2
+viene dal modello C++ che gira accanto al banco, non dal banco né dal guscio.** Nel prodotto il banco costa come nel
+modo 1 o un po' meno, quindi la tabella in cima (modo 1 da tutte e due le parti) è prudente e regge. Il caso meno
+favorevole del modo 2 non vale per il prodotto.
+
+**Cosa resta NON verificato.** Il meccanismo del modo 2 (cache, TLB o altro) e perché pesi di più su UVM 2020: per il
+prodotto non serve, perché nel modo 3 sparisce. Che il programma dell'host vero (guscio, DPI e scambi con la FPGA,
+fase 4) pesi sul banco quanto il guscio del modo 3, che legge solo un file: oggi quel programma non esiste. Prova per
+quando esiste: la stessa misura con il programma dell'host al posto di `rip`. Il modo 3 è misurato solo con 1 e 8
+copie (gli estremi; 2 e 4 non sono state fatte per tempo di macchina, circa 10 minuti in più).
 
 ## Prove rotte (MISURATO, `risultati/prove_rotte.txt`, `prove_rotte_agenti.sh`)
 
@@ -157,6 +196,8 @@ altre.
 
 - Stima (21/12): 4,5-5,5 h di lavoro più 1-1,5 h di corse. Tempo vero: circa 1,2 h di lavoro (codice, script,
   analisi) e circa 2 h di macchina (costruzioni, prove rotte, 156 corse), dalle 20:02 alle 23:10 UTC.
+- Giro 2 (22/12): circa 0,5 h di lavoro (modo 3, analisi, relazione) e circa 2 h di macchina (15 corse con 8 copie
+  dietro il guscio, costruzioni e 60 corse del modo 3). Il modo 3 non era nella stima: è nato dal rilievo ALTO.
 - Il lavoro è finito molto prima della stima: per la regola del progetto il codice si rivede da capo (revisione
   gstack completa e revisore esterno, sotto). La stima aveva contato il guscio con N copie come lavoro nuovo; è venuto
   quasi uguale a quello di G0.
@@ -165,7 +206,7 @@ altre.
 
 `multi.py`, `genera.py`, `prepara_multi.py`, `multi_pkg.sv`, `banco1.sv`, `guscio_multi.cpp`, `costruisci_agenti.sh`,
 `misura_agenti.sh`, `prove_rotte_agenti.sh`, `analisi_agenti.py`, `analisi_agenti.awk`, `rifai_agenti.sh`, `profilo.sh`,
-`profilo.py`, `profilo.awk`; `risultati/`: `misure_agenti.csv`, `analisi_agenti.txt`, `analisi_agenti_awk.txt`,
+`profilo.py`, `profilo.awk` (il modo 3 è in `guscio_multi.cpp`, `costruisci_agenti.sh` e `rifai_agenti.sh`); `risultati/`: `misure_agenti.csv`, `analisi_agenti.txt`, `analisi_agenti_awk.txt`,
 `prove_rotte.txt`, `chip.txt`, `profilo.txt`, `profilo_awk.txt`, `profilo-10000/`, `profilo-20000/` (righe di
 riepilogo di cachegrind). `+FERMA` è stato aggiunto a `genera.py` dopo le 156 corse: le cime usate per le misure non
 lo avevano (senza il parametro il blocco non fa niente); i profili vengono da una costruzione nuova con 8 copie.
@@ -179,6 +220,7 @@ installato) più un revisore esterno nuovo a ogni giro (un'altra istanza di Clau
 | Giro | Bersaglio | gstack `review` | Revisore esterno |
 | --- | --- | --- | --- |
 | 1 | commit `dd3df4ed` | NON PULITO: 0 CRITICO, 1 ALTO, 2 MEDIO, 2 BASSO (`docs/rtl-fpga/g0-u0/gstack/17-review-agenti-giro1.md`) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 5 BASSO (`18-revisore-esterno-agenti-giro1.md`) |
+| 2 | commit `55169eab` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO (`19-review-agenti-giro2.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 0 MEDIO, 3 BASSO (`20-revisore-esterno-agenti-giro2.md`) |
 
 Correzioni del giro 1:
 - ALTO (gstack): la risposta in breve usava solo il modo 1 senza dirlo, con il motivo non verificato. Ora la condizione
@@ -193,3 +235,20 @@ Correzioni del giro 1:
 - BASSI: rumore fino al 52% (non 40%); durata di una ripetizione 31-34 minuti e schema 3 + 10 ripetizioni in
   `rifai_agenti.sh`; con UVM 2017 anche il modo 2 è più alto a ogni N (ora i valori sono tutti nella sezione); Ibex_dv
   non ha ancora il banco; l'agente non ha sequencer (aggiunto ai limiti); fonte del 2023 per `mem-tb`.
+
+Correzioni del giro 2:
+- ALTO (esterno): la prova con cachegrind non conteneva il costo in più di UVM 2020 dietro il guscio, che nelle corse
+  del revisore non si era ripetuto. Fatto: 15 corse intere in più con 8 copie, alternate (gus-base, gus-uvm17,
+  gus-uvm20, ripetizioni 4-8): il costo in più c'è con tutte e due le versioni ma con un rumore enorme (a coppie da
+  −7,81 a 175,68 µs con UVM 2020), e "non è rumore" è tolto. Poi la prova che decide, il modo 3 (guscio senza motore
+  sulla CPU, 60 corse): il banco costa come nel modo 1 o meno, quindi il tempo in più del modo 2 viene dal modello C++
+  accanto al banco. Il caso meno favorevole del modo 2 resta scritto (ora 1,03-1,10× con le mediane) ma non vale per
+  il prodotto. Sezione "Il modo 2 più caro" e punto "Condizione" della risposta in breve riscritti.
+- MEDIO (gstack): "il tempo in più viene dalla cache" andava troppo in là. Ora: il banco fa le stesse istruzioni,
+  l'86-88% dei miss in più è del modello, i miss spiegano solo la parte comune; il meccanismo NON è verificato e per il
+  prodotto non serve, perché nel modo 3 sparisce.
+- BASSO (gstack e esterno): `rifai_agenti.sh`, 2,2-2,7 minuti per ogni ripetizione in più senza guscio; aggiunto il
+  modo 3 (variabile `MODO3`).
+- BASSO (esterno): UVM 2020 con 1 agente dietro il guscio costa meno (12,73 contro 14,41): ora è scritto come eccezione.
+- BASSO (gstack e esterno): per il banco di Tenstorrent serve una copia finta di tutta la cartella privata, non solo la
+  libreria (`../u5/RICOGNIZIONE.md`).

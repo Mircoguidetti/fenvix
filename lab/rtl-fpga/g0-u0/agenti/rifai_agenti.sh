@@ -3,8 +3,10 @@
 # varianti, prove rotte (devono essere prese), misure (RIPETIZIONI volte) e analisi in due modi.
 # Strumenti: lab/rtl-fpga/installa.sh già lanciato; UVM 2020.3.1 in UVM20 (come ../rifai.sh, commit 78c06547).
 # Spazio: circa 6-8 GB (file precompilati di Verilator); tempo: circa 40 min di costruzione, 31-34 min per ogni
-# ripetizione completa e 3-4 min per ogni ripetizione in più delle varianti senza guscio (schema di RISULTATI.md: 3 e 10).
-# Uso: bash rifai_agenti.sh CARTELLA_NUOVA [RIPETIZIONI=3] ["N..."="1 2 4 8"] [RIPETIZIONI_SENZA_GUSCIO=10]
+# ripetizione completa e 2,2-2,7 min per ogni ripetizione in più delle varianti senza guscio (schema di RISULTATI.md: 3 e 10).
+# Modo 3 (guscio senza motore sulla CPU, uscite registrate e rilette): per gli N in MODO3 (di default "1 8", vuoto per
+# saltarlo), 10 ripetizioni; circa 4 min di costruzione, 6 min di registrazione e 18 min di corse per N = 1 e 8.
+# Uso: [MODO3="1 8"] bash rifai_agenti.sh CARTELLA_NUOVA [RIPETIZIONI=3] ["N..."="1 2 4 8"] [RIPETIZIONI_SENZA_GUSCIO=10]
 set -euo pipefail
 QUI=$(cd "$(dirname "$0")" && pwd)
 LAV=$1; R=${2:-3}; NN=${3:-1 2 4 8}; RR=${4:-10}
@@ -40,5 +42,13 @@ bash "$QUI/misura_agenti.sh" "$LAV" "$R" "$NN" rtl-base rtl-uvm17 rtl-uvm20 gus-
 if [ "$RR" -gt "$R" ]; then
   PRIMA=$((R + 1)) bash "$QUI/misura_agenti.sh" "$LAV" "$RR" "$NN" rtl-base rtl-uvm17 rtl-uvm20 > /dev/null
 fi
+for n in ${MODO3-1 8}; do
+  bash "$QUI/costruisci_agenti.sh" "$LAV" "$n" reg-base rip-base rip-uvm17 rip-uvm20
+  # registra le uscite del motore con il banco semplice (deve finire con "G0 base: OK"), poi le rilegge senza motore
+  FNX_TRACCIA="$LAV/n$n/uscite.bin" "$LAV/n$n/obj-reg-base/Vtb" +FIRMWARE="$LAV/firmware.hex" +FNXM="$LAV/n$n/multi.fnxm" \
+    > "$LAV/n$n/registra.log" 2>&1
+  grep -q "G0 base: OK" "$LAV/n$n/registra.log" || { echo "registrazione del modo 3 con $n copie non riuscita"; exit 1; }
+  FNX_TRACCIA="$LAV/n$n/uscite.bin" bash "$QUI/misura_agenti.sh" "$LAV" 10 "$n" rip-base rip-uvm17 rip-uvm20 > /dev/null
+done
 python3 -I "$QUI/analisi_agenti.py" "$LAV/misure_agenti.csv"
 awk -F, -f "$QUI/analisi_agenti.awk" "$LAV/misure_agenti.csv"
