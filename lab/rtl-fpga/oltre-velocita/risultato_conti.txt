@@ -1,0 +1,63 @@
+A1. pareggio noi / Verilator in un passo (una compilazione, un test)
+  comp 2202 s, 3.00 volte: 25.4 milioni di cicli = 46 min di Verilator
+  comp 2202 s, 1.94 volte: 34.9 milioni di cicli = 63 min di Verilator
+  comp 2711 s, 3.00 volte: 32.5 milioni di cicli = 58 min di Verilator
+  comp 2711 s, 1.94 volte: 44.7 milioni di cicli = 80 min di Verilator
+A2. fino a che test battiamo la sintesi su FPGA (corsa sulla FPGA contata 0)
+  comp 2202 s, sintesi 2 h, 3.00 volte: 139 milioni di cicli
+  comp 2202 s, sintesi 2 h, 1.94 volte: 90 milioni di cicli
+  comp 2202 s, sintesi 4 h, 3.00 volte: 339 milioni di cicli
+  comp 2202 s, sintesi 4 h, 1.94 volte: 219 milioni di cicli
+  comp 2711 s, sintesi 2 h, 3.00 volte: 125 milioni di cicli
+  comp 2711 s, sintesi 2 h, 1.94 volte: 81 milioni di cicli
+  comp 2711 s, sintesi 4 h, 3.00 volte: 325 milioni di cicli
+  comp 2711 s, sintesi 4 h, 1.94 volte: 210 milioni di cicli
+A3. ricerca intera, 16 versioni sospette, una dopo l'altra (ore); comp nostra 2.711 s, 3 volte, sintesi 3 h
+  test    1 M cicli: passi 4, noi   3.05  Verilator    0.54  sintesi FPGA almeno 12.00
+  test   10 M cicli: passi 4, noi   3.41  Verilator    1.62  sintesi FPGA almeno 12.00
+  test   30 M cicli: passi 4, noi   4.21  Verilator    4.01  sintesi FPGA almeno 12.00
+  test  100 M cicli: passi 4, noi   7.01  Verilator   12.40  sintesi FPGA almeno 12.00
+  test  300 M cicli: passi 4, noi  15.00  Verilator   36.38  sintesi FPGA almeno 12.00
+  test 1000 M cicli: passi 4, noi  42.97  Verilator  120.28  sintesi FPGA almeno 12.00
+A4. come A3 ma con le due corse di riprova dei due estremi (versione buona e rotta), gia' compilati dalla CI
+  test   10 M cicli: noi   3.61  Verilator    2.22
+  test   30 M cicli: noi   4.81  Verilator    5.81
+  test  100 M cicli: noi   9.01  Verilator   18.40
+  test  300 M cicli: noi  20.99  Verilator   54.36
+  pareggio, comp 2202 s, 3.00 volte: 16.9 milioni di cicli
+  pareggio, comp 2202 s, 1.94 volte: 23.3 milioni di cicli
+  pareggio, comp 2711 s, 3.00 volte: 21.6 milioni di cicli
+  pareggio, comp 2711 s, 1.94 volte: 29.8 milioni di cicli
+A5. come A2 ma con le due corse di riprova: fino a che test battiamo la sintesi (corsa sulla FPGA 0)
+  comp 2202 s, sintesi 2 h, 3.00 volte: 93 milioni di cicli
+  comp 2202 s, sintesi 2 h, 1.94 volte: 60 milioni di cicli
+  comp 2202 s, sintesi 4 h, 3.00 volte: 226 milioni di cicli
+  comp 2202 s, sintesi 4 h, 1.94 volte: 146 milioni di cicli
+  comp 2711 s, sintesi 2 h, 3.00 volte: 83 milioni di cicli
+  comp 2711 s, sintesi 2 h, 1.94 volte: 54 milioni di cicli
+  comp 2711 s, sintesi 4 h, 3.00 volte: 217 milioni di cicli
+  comp 2711 s, sintesi 4 h, 1.94 volte: 140 milioni di cicli
+A6. soglia di 30 M cicli con la riprova: di quanto la nostra compilazione puo' superare quella di Verilator
+  3.00 volte: al piu' 3236 s (oggi 1825-2334 s)
+  1.94 volte: al piu' 2352 s (oggi 1825-2334 s)
+B1. fattore di lavoro tolto G = N(a+r)/(a+N r), a = quota di avvio, r = 1-a
+  N  10, avvio 20%: G 1.22
+  N  10, avvio 50%: G 1.82
+  N  10, avvio 80%: G 3.57
+  N  10, avvio 90%: G 5.26
+  N 100, avvio 20%: G 1.25
+  N 100, avvio 50%: G 1.98
+  N 100, avvio 80%: G 4.81
+  N 100, avvio 90%: G 9.17
+B2. controllo sul caso pubblicato da Mentor: 1.000 test da 10 h, 2 h di avvio, 20 macchine
+  prima 500 h, dopo 400 h (dichiarato da loro: circa 402), tolto 20%
+B3. stesso chip, 100 test da 10 M cicli, avvio 80%: ore su una macchina, compilazione una volta
+  Verilator    con ripristino da 60 s a test:   8.00
+  Verilator    (ripristino 0 s) senza  30.07  con   6.34
+  noi 3 volte  con ripristino da 60 s a test:   4.50
+  noi 3 volte  (ripristino 0 s) senza  10.74  con   2.83
+B4. Verilator senza avvio salvato contro noi con: 10.6 volte, 6.7 con 60 s a test
+C. ore di lavoro (somma delle righe del documento)
+  saltare l'avvio: 11-16 h
+  chi l'ha rotto, minima: 5-8 h
+  chi l'ha rotto, completa: 13-19 h

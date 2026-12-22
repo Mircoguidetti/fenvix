@@ -1,0 +1,11 @@
+Verilator 5.054 2026-11-01 rev v5.054
+== solo --savable
+accettato
+== con --threads 4
+accettato
+== con --timing
+%Error: Unsupported: --timing and --savable not supported together
+== con --coverage
+%Error: Unsupported: --coverage and --savable not supported together
+== banco con una classe SystemVerilog
+%Error-UNSUPPORTED: Unsupported: --savable with dynamic new
