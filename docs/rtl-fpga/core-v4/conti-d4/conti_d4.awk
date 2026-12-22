@@ -1,15 +1,15 @@
 # Secondo modo dei conti di conti_d4.py, scritto da capo in microsecondi. Le strade A e B si seguono evento per evento; per la
 # v4 si cerca per dimezzamento il periodo più corto che rispetta ISA-v4.md §5.4 (s + L + X <= periodo + scadenza), con la scadenza
-# mai più vicina all'invio di 57 istruzioni da 14 cicli (sovrapposizione/RISULTATO.md). Con V = 2 (volo) vale solo questo limite.
+# mai più vicina all'invio di 58 istruzioni da 14 cicli (57 in sovrapposizione/RISULTATO.md, più la XRCV). Con V = 2 (volo) vale solo questo limite.
 # Uso: awk -f conti_d4.awk
 function max(a, b) { return a > b ? a : b }
 function min(a, b) { return a < b ? a : b }
 function strada_a(v, f, tx, s,   ora) { ora = v / f; ora += 4 / f; ora += tx; return ora + s / f }
 function strada_b(v, f, tx, s, q, passi,   fermo, consegnato, ultimo) {
-  fermo = (v + 4) / f; consegnato = fermo + (passi + 28) / f; ultimo = (q * v + 14 + s) / f + tx
+  fermo = v / f; consegnato = fermo + (passi + 28) / f; if (q * v < 57 * 14) q = 57 * 14 / v; ultimo = (q * v + 14 + s) / f + tx
   return min(strada_a(v, f, tx, s), (consegnato > ultimo ? consegnato : ultimo) + 4 / f) }
 function strada_c(v, f, x, q, d, cresce, volo,   lo, hi, m, k, s, r) {
-  s = q * v * cresce; r = d * v * cresce; if (volo == 2) { s = v; r = v }; if (r > 0 && s - r < 57 * 14) r = s - 57 * 14
+  s = q * v * cresce; r = d * v * cresce; if (volo == 2) { s = v; r = v }; if (s - r < 58 * 14) r = s - 58 * 14
   lo = 0; hi = 1000
   for (k = 0; k < 80; k++) { m = (lo + hi) / 2
     if (m * f >= v * cresce + 28 && s / f + 14 / f + x <= m + r / f) hi = m; else lo = m }
@@ -59,7 +59,7 @@ function oggi(   k, s, r, q, i, nome) {
   split("macchina di oggi|16 parole per passo invece di 8 (metà dei cicli)|ogni valore raccolto una volta sola|tutte e due", nome, "|")
   for (k = 1; k <= 4; k++) { s = 3.32 * (k < 3 ? 3167 : 940 + 319) / (k % 2 ? 1 : 2)
     apri(); for (i = 1; i <= 2; i++) vedi(m_(strada_a(V[i], F, 22.25, s))); r = "A " campo(2)
-    for (q = 40; q <= 60; q += 20) { apri(); for (i = 1; i <= 2; i++) vedi(m_(strada_b(V[i], F, 22.25, s, q / 100, 336))); r = r "; B q " q " " campo(2) }
+    for (q = 40; q <= 60; q += 20) { apri(); for (i = 1; i <= 2; i++) vedi(m_(strada_b(V[i], F, 22.25, s, q / 100, 598 * 3.32 / (k % 2 ? 1 : 2)))); r = r "; B q " q " " campo(2) }
     apri(); for (i = 1; i <= 2; i++) vedi(m_(strada_c(V[i], F, 22.25 + (s + 17) / F, 0, 0, 1, 2)))
     printf "%s: X %.0f; %s; C al massimo %s\n", nome[k], 22.25 * F + s + 17, r, campo(2) } }
 function regola_(   g, q, d, i, r, m, x, lo, hi) {
@@ -83,12 +83,18 @@ function regola_(   g, q, d, i, r, m, x, lo, hi) {
 BEGIN {
   V[1] = 4450; V[2] = 5040; T[1] = 3.56; T[2] = 7.51; S[1] = 380; S[2] = 787; K[1] = 692; K[2] = 1228
   N[1] = "leggero"; N[2] = "pesante"; F = 250
-  if (misure) { split(misure, u, " "); r = 1e9
-    for (i = 1; i <= 2; i++) { pb[i] = strada_b(V[i], u[2], 11.25, 787 * 3.32, u[3] / 100, 336 * 3.32)
-      pc[i] = strada_c(V[i], u[1], 11.25 + (787 * 3.32 + 17) / u[1], u[3] / 100, u[4] / 100, 1 + u[5] / 100); r = min(r, pb[i] / pc[i]) }
-    printf "lr10, 320 core, pesante: R %.3f, quindi %s; margine sull'obiettivo: ", r, (r >= .95 ? "v4" : "B")
-    apri(); vedi(m_(pb[1])); vedi(m_(pb[2])); printf "B %s, ", campo(2)
-    apri(); vedi(m_(pc[1])); vedi(m_(pc[2])); print "C " campo(2); exit }
+  if (misure) { if (split(misure, u, " ") != 6) { print "servono 6 numeri"; exit 1 }
+    if (u[1] < 50 || u[1] > 500 || u[2] < 50 || u[2] > 500 || u[3] < 5 || u[3] > 100 || (u[4] != 0 && u[4] < 1) || u[4] > 100 || u[5] < 0 || u[5] > 100 || u[6] < 0 || u[6] > 100) {
+      print "fuori intervallo"; exit 1 }
+    r = 1e9; g = 1 + u[6] / 100; xx = 11.25 + (787 * 3.32 + 17) / u[1]
+    for (i = 1; i <= 2; i++) { v = V[i] * (1 + u[5] / 100)
+      pb[i] = strada_b(v, u[2], 11.25, 787 * 3.32, u[3] / 100, 336 * 3.32); pc[i] = strada_c(v, u[1], xx, u[3] / 100, u[4] / 100, g)
+      pv[i] = strada_c(v, u[1], xx, 0, 0, g, 2); r = min(r, pb[i] / pc[i]) }
+    printf "lr10, 320 core, pesante: R %.3f; margine: ", r
+    apri(); vedi(m_(pb[1])); vedi(m_(pb[2])); printf "B %s, ", campo(2); mb = LO
+    apri(); vedi(m_(pc[1])); vedi(m_(pc[2])); printf "v4 %s, ", campo(2)
+    apri(); vedi(m_(pv[1])); vedi(m_(pv[2])); printf "v4 con due cicli in volo %s. Scelta: ", campo(2)
+    print (r >= .95 ? "v4" : "B") ((r >= .95 ? LO : mb) < 1 ? ", ma non arriva all'obiettivo: decide Mirco" : ""); exit }
   split("B/A|C/A|C/B|C/B d 20|C/B d 40|C/B X caricatore|C/B VCPL +10|C/B d 20 VCPL +10|C/B X caricatore VCPL +10", R, "|")
   print "1. X (cicli) e punto del calcolo entro cui deve partire l'ultimo valore perché la v4 nasconda tutto, con d = 0"
   for (j = 1; j <= 2; j++) for (w = 1; w <= 2; w++) { x = T[j] + (w == 1 ? S[j] + 17 : K[j]) / F
@@ -134,9 +140,9 @@ BEGIN {
     print C[c] " MHz: " r }
   print "BRAM36 di un core per FPGA grandi, memoria dati nelle URAM (N4-MEMORIA.md: 4 per core), su 2016"
   split("266 320", C, " ")
-  for (k = 1; k <= 2; k++) printf "%d core: oggi con il buffer XSEND nelle BRAM %d; oggi con il buffer da 512 %d; v4 %d\n", C[k], C[k] * (4 + 4), C[k] * 4.5, 88 + C[k] * (4 + .5 + .5)
+  for (k = 1; k <= 2; k++) printf "%d core: oggi con il buffer XSEND nelle BRAM %d; B, buffer da 512 e tabelle dello scambio %d; v4 %d\n", C[k], C[k] * (4 + 4), C[k] * 4.5 + 88, 88 + C[k] * (4 + .5 + .5)
   print "7. Giorni da senior che mancano per 8 FPGA (STIMATI) e soldi delle sintesi"
-  n = split("misura di q, d e VCPL:0:1.5:1.5;scambio fra FPGA nella CL (PCIM):5:5:5;scambio veloce nel core di oggi:5:5:0;attacco del core alla shell:0:0:2;compilatore per 8 FPGA:3:6:10;programma host:11.5:11.5:14.5;comandi AWS:0.5:0.5:1", W, ";")
+  n = split("misura di q, d e VCPL:0:1.5:1.5;scambio fra FPGA nella CL (PCIM):5:5:5;scambio veloce nel core di oggi:5:5:0;attacco del core alla shell:0:0:2;compilatore per 8 FPGA:3:6:10;programma host:11.5:11.5:14.5;comandi AWS:0.5:0.5:1;programma e memoria nelle URAM, per lr10:1:1:1", W, ";")
   for (k = 1; k <= n; k++) { split(W[k], w_, ":"); printf "%s: A %g, B %g, C %g\n", w_[1], w_[2], w_[3], w_[4]; ta += w_[2]; tb += w_[3]; tc += w_[4] }
   printf "totale: A %g, B %g, C %g\n", ta, tb, tc
   for (h = 6; h <= 16; h += 5) { e = 0.8064 * 1.22 / 1.0855 * h

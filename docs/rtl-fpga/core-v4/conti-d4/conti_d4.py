@@ -5,8 +5,8 @@
 q = in che punto del calcolo (VCPL) parte l'ultimo valore per le altre FPGA; d = in che punto serve il primo valore ricevuto (scadenza).
 Con la v4 nessun ordine e nessun V scende sotto CATENA + L + X: un valore ricevuto serve a calcolarne uno mandato (ISA-v4.md §5.4,
 sovrapposizione/RISULTATO.md). q e d non sono misurati. Rifatto in un altro modo, in microsecondi, in conti_d4.awk: `diff <(python3 conti_d4.py) <(awk -f
-conti_d4.awk)` è vuoto. Con i valori misurati: `python3 conti_d4.py <clock v4> <clock oggi> <q %> <d %> <crescita VCPL %>` (nell'awk
-`-v misure="..."` nello stesso ordine). Ogni ingresso ha la sua fonte; nessuna misura nuova."""
+conti_d4.awk)` è vuoto. Con i valori misurati: `python3 conti_d4.py <clock v4> <clock B> <q %> <d %> <crescita di VCPL
+per l'ordine degli invii %> <crescita per le regole della v4 %>` (nell'awk `-v misure="..."` nello stesso ordine). Ogni ingresso ha la sua fonte; nessuna misura nuova."""
 import sys
 
 MHZ = 250                       # clock ipotizzato dal piano (non misurato: lo dice la sintesi)
@@ -15,9 +15,10 @@ TX_64 = (3.56, 7.51)            # µs, STIMATO, stesso file: trasporto FPGA -> m
 TX_LR10 = (5.99, 11.25)         # µs, STIMATO, fase3a/risultati/a2-otto/A2-k96-a-a0.txt, lr10 se A2 toglie la stessa parte
 TX_LR10_NO = 22.25              # µs, STIMATO, a2-otto/lr10-capo-oggi-byte-k96-a0.txt, caso pesante, lr10 se A2 non toglie niente
 SCAMBIO = (380, 787)            # cicli dentro la macchina, MISURATO sull'RTL v4, core-v4/risultati/scambio-a2.txt meno 1 di trasporto
-SCAMBIO_OGGI = 3167             # come SCAMBIO con la matrice di oggi (A2 non toglie), MISURATO, scambio_oggi.txt
+SCAMBIO_OGGI, PASSI_OGGI = 3167, 598    # come SCAMBIO e PASSI con la matrice di oggi (A2 non toglie), MISURATO, scambio_oggi.txt
 RACCOLTA_OGGI, VALORI_OGGI = 2227, 2545 # stesso file: passi di raccolta; valori diversi della FPGA 3 se manda gli stessi a tutte
-CATENA = 57 * 14                # cicli fra un valore ricevuto e quello mandato che ne dipende: Rocket grande, sovrapposizione/RISULTATO.md
+CATENA = 57 * 14                # cicli fra un valore ricevuto e quello mandato che ne dipende: Rocket grande, sovrapposizione/RISULTATO.md,
+                                # media dei due archi; nella v4 si aggiunge la XRCV (14)
 CARICATORE = (692, 1228)        # stesso file: il conto prudente del caricatore, con decisione e agenda dentro
 RIGHE = (1.05, 1.61)            # µs di TX_64 che sono dati: 8.960 B / 14,31 + 5.312 B / 12,60; 1,5 x (8.960 / 14,31 + 5.632 / 12,60)
 PASSI, LOTTI = 336, 7           # consegna: passi (stesso file) e lotti in arrivo; 4 cicli a lotto oltre ai passi
@@ -27,7 +28,7 @@ XRCV = 28                       # istruzioni in più per core nella v4, almeno (
 L, DP, AGENDA = 14, 3, 14       # latenza; registri della decisione; voci dell'agenda (7 lotti in arrivo, 7 in partenza)
 OBIETTIVO = 27810               # Hz, 3 x 9,27 kHz su lr10 (PIANO-v4.md §2)
 SOGLIA = 0.95                   # regola di CONFRONTO-D4.md §6
-EURO_H = 0.8064 / 1.0855 * 1.22 # m7i.4xlarge con IVA (PIANO-v4.md §7)
+EURO_H = 0.8064 / 1.0855 * 1.22 # m7i.4xlarge con IVA (PIANO-v4.md §6, fase 0)
 
 
 def a(v, tx, s):
@@ -35,15 +36,15 @@ def a(v, tx, s):
 
 
 def b(v, tx, s, q, passi=PASSI):        # finisce quando ha consegnato tutto da motore fermo, o quando arriva l'ultimo lotto; poi PREP
-    return min(a(v, tx, s), max(v + 2 * PREP + passi + 4 * LOTTI, q * v + L + tx + s + PREP))
+    return min(a(v, tx, s), PREP + max(v + passi + 4 * LOTTI, max(q * v, CATENA) + L + tx + s))
 
 
 def c(v, x, q, d=0.0, cresce=1.0):      # x = scambio intero, trasporto e decisione compresi
-    return max(v * cresce + XRCV, max((q - d) * v * cresce, CATENA if d else 0) + L + x)
+    return max(v * cresce + XRCV, max((q - d) * v * cresce, CATENA + L) + L + x)
 
 
-def c2(v, x):                           # V = 2: q e d non contano più, resta la catena
-    return max(v + XRCV, CATENA + L + x)
+def c2(v, x, cresce=1.0):               # V = 2: q e d non contano più, resta la catena
+    return max(v * cresce + XRCV, CATENA + L + L + x)
 
 
 def x4(tx, s):
@@ -54,17 +55,26 @@ def campo(valori, n=2):
     return f'{min(valori):.{n}f}-{max(valori):.{n}f}'
 
 
-def misurato(f4, fb, q, d, cresce):
+def misurato(f4, fb, q, d, ordine, regole):
+    """La regola di CONFRONTO-D4.md §6. `ordine` allunga il programma di tutte e due le strade, `regole` solo quello della v4."""
+    if not (50 <= f4 <= 500 and 50 <= fb <= 500 and 5 <= q <= 100 and (d == 0 or 1 <= d <= 100) and 0 <= ordine <= 100 and 0 <= regole <= 100):
+        sys.exit('clock in MHz (50-500); q (5-100), d (0-100) e crescite (0-100) in percentuale')
     tx, s = TX_LR10[1], SCAMBIO[1] * F_LR10
-    q, d, cresce = q / 100, d / 100, 1 + cresce / 100
-    tb = [b(v, tx * fb, s, q, PASSI * F_LR10) / fb for v in K96]
-    tc = [c(v, x4(tx * f4, s), q, d, cresce) / f4 for v in K96]
+    vv, cresce = [v * (1 + ordine / 100) for v in K96], 1 + regole / 100
+    tb = [b(v, tx * fb, s, q / 100, PASSI * F_LR10) / fb for v in vv]
+    tc = [c(v, x4(tx * f4, s), q / 100, d / 100, cresce) / f4 for v in vv]
+    t2 = [c2(v, x4(tx * f4, s), cresce) / f4 for v in vv]
     r = min(x / y for x, y in zip(tb, tc))
-    print(f'lr10, 320 core, pesante: R {r:.3f}, quindi {"v4" if r >= SOGLIA else "B"}; margine sull\'obiettivo: '
-          f'B {campo([1e6 / x / OBIETTIVO for x in tb])}, C {campo([1e6 / x / OBIETTIVO for x in tc])}')
+    mb, mc, m2 = ([1e6 / x / OBIETTIVO for x in t] for t in (tb, tc, t2))
+    scelta = 'v4' if r >= SOGLIA else 'B'
+    if min(mb) < 1 if scelta == 'B' else min(m2) < 1:
+        scelta += ', ma non arriva all\'obiettivo: decide Mirco'
+    print(f'lr10, 320 core, pesante: R {r:.3f}; margine: B {campo(mb)}, v4 {campo(mc)}, v4 con due cicli in volo {campo(m2)}. Scelta: {scelta}')
 
 
 if len(sys.argv) > 1:
+    if len(sys.argv) != 7:
+        sys.exit('servono 6 numeri: clock v4, clock B, q, d, crescita per l\'ordine, crescita per le regole della v4')
     misurato(*map(float, sys.argv[1:]))
     sys.exit()
 
@@ -122,8 +132,9 @@ tx, s = TX_LR10_NO * MHZ, SCAMBIO_OGGI * F_LR10
 ventaglio = (SCAMBIO_OGGI - RACCOLTA_OGGI + -(-VALORI_OGGI // 8)) * F_LR10
 for nome, s in (('macchina di oggi', s), ('16 parole per passo invece di 8 (metà dei cicli)', s / 2),
                 ('ogni valore raccolto una volta sola', ventaglio), ('tutte e due', ventaglio / 2)):
+    passi = PASSI_OGGI * F_LR10 / (1 if s in (SCAMBIO_OGGI * F_LR10, ventaglio) else 2)
     print(f'{nome}: X {x4(tx, s):.0f}; A {campo([1e6 * MHZ / a(v, tx, s) / OBIETTIVO for v in K96])}; '
-          + '; '.join(f'B q {100 * q:.0f} {campo([1e6 * MHZ / b(v, tx, s, q) / OBIETTIVO for v in K96])}' for q in (0.4, 0.6))
+          + '; '.join(f'B q {100 * q:.0f} {campo([1e6 * MHZ / b(v, tx, s, q, passi) / OBIETTIVO for v in K96])}' for q in (0.4, 0.6))
           + f'; C al massimo {campo([1e6 * MHZ / c2(v, x4(tx, s)) / OBIETTIVO for v in K96])}')
 
 print('4c. La regola: R = C/B su lr10, 320 core, pesante, A2 toglie, il più basso fra i due VCPL')
@@ -148,7 +159,7 @@ for cresce in (1.0, 1.05, 1.1):
             clock = []
             for v in K96:
                 t = b(v, tx, s, q, passi) / MHZ / SOGLIA                             # µs che la v4 può metterci
-                k = max((q - d) * v * cresce, CATENA if d else 0) + L + s + DP + AGENDA
+                k = max((q - d) * v * cresce, CATENA + L) + L + s + DP + AGENDA
                 clock.append(max((v * cresce + XRCV) / t, k / (t - TX_LR10[1])))
             f.append(f'q {100 * q:.0f} d {100 * d:.0f} {100 * max(clock) / MHZ:.0f} %')
     print(f'VCPL +{100 * (cresce - 1):.0f} %: ' + '; '.join(f))
@@ -156,10 +167,10 @@ for cresce in (1.0, 1.05, 1.1):
 print('5b. Clock minimo (MHz) per arrivare all\'obiettivo su lr10, 320 core, pesante, A2 toglie')
 t = 1e6 / OBIETTIVO
 for q in (0.4, 0.6, 0.8, 1.0):
-    fb = [min(max((v + 2 * PREP + passi + 4 * LOTTI) / t, (q * v + L + s + PREP) / (t - TX_LR10[1])), (v + PREP + s) / (t - TX_LR10[1])) for v in K96]
+    fb = [min(max((v + PREP + passi + 4 * LOTTI) / t, (q * v + L + s + PREP) / (t - TX_LR10[1])), (v + PREP + s) / (t - TX_LR10[1])) for v in K96]
     print(f'q {100 * q:.0f}: B {campo(fb, 0)}; ' + '; '.join(
-        f'C d {100 * d:.0f} ' + campo([max((v + XRCV) / t, (max((q - d) * v, CATENA if d else 0) + L + s + DP + AGENDA) / (t - TX_LR10[1])) for v in K96], 0) for d in (0.0, 0.2)))
-print('C con V = 2: ' + campo([max((v + XRCV) / t, (CATENA + L + s + DP + AGENDA) / (t - TX_LR10[1])) for v in K96], 0))
+        f'C d {100 * d:.0f} ' + campo([max((v + XRCV) / t, (max((q - d) * v, CATENA + L) + L + s + DP + AGENDA) / (t - TX_LR10[1])) for v in K96], 0) for d in (0.0, 0.2)))
+print('C con V = 2: ' + campo([max((v + XRCV) / t, (CATENA + L + L + s + DP + AGENDA) / (t - TX_LR10[1])) for v in K96], 0))
 
 print('6. Rapporto C/B se tutti e due i core hanno un altro clock (64 core)')
 for f in (125, 200, 250, 300, 375):
@@ -168,11 +179,12 @@ for f in (125, 200, 250, 300, 375):
 
 print('BRAM36 di un core per FPGA grandi, memoria dati nelle URAM (N4-MEMORIA.md: 4 per core), su 2016')
 for n in (266, 320):
-    print(f'{n} core: oggi con il buffer XSEND nelle BRAM {n * 8}; oggi con il buffer da 512 {n * 4 + n // 2}; v4 {n * 5 + 88}')
+    print(f'{n} core: oggi con il buffer XSEND nelle BRAM {n * 8}; B, buffer da 512 e tabelle dello scambio {n * 4 + n // 2 + 88}; v4 {n * 5 + 88}')
 
 print('7. Giorni da senior che mancano per 8 FPGA (STIMATI) e soldi delle sintesi')
 LAVORI = (('misura di q, d e VCPL', 0, 1.5, 1.5), ('scambio fra FPGA nella CL (PCIM)', 5, 5, 5), ('scambio veloce nel core di oggi', 5, 5, 0),
-          ('attacco del core alla shell', 0, 0, 2), ('compilatore per 8 FPGA', 3, 6, 10), ('programma host', 11.5, 11.5, 14.5), ('comandi AWS', 0.5, 0.5, 1))
+          ('attacco del core alla shell', 0, 0, 2), ('compilatore per 8 FPGA', 3, 6, 10), ('programma host', 11.5, 11.5, 14.5), ('comandi AWS', 0.5, 0.5, 1),
+          ('programma e memoria nelle URAM, per lr10', 1, 1, 1))
 for nome, *g in LAVORI:
     print(f'{nome}: A {g[0]:g}, B {g[1]:g}, C {g[2]:g}')
 print('totale: ' + ', '.join(f'{n} {sum(x[j + 1] for x in LAVORI):g}' for j, n in enumerate('ABC')))
