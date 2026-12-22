@@ -7,6 +7,8 @@
 # converti.py del commit 87351feb con FNX_CONVERTI) e N2 (seme 2, piano C). Le corse col convertitore del giro 14
 # sono quelle fatte prima della revisione; la corsa del seme 2 e la grande del giro 14 sono state fermate quando il
 # giro è risultato non pulito.
+# Le corse grandi del piano C (H1, H2) sono state rifatte dopo la correzione di memorie_tolte (22/12; stessi esiti
+# del piano C di prima, `confronta.py` senza differenze); quelle mirate non hanno memorie e non cambiano.
 # I risultati dei giri 8-13 restano in risultato_fuzz.txt e risultato_fuzz_giro9/10/11/12/13.txt.
 # Uso: bash risultato_giro14.sh H1 H1V H2 N1 N1G N1V N2   (cartelle con esiti.jsonl; vanno bene i file xz di esiti/ decompressi)
 set -eu

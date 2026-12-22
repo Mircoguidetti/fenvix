@@ -100,8 +100,8 @@ NON verificato:
   Verilator sui file originali); discesa del clock solo nella forma `negedge porta`.
 - Porte di clock con abilitazione: solo la cella `EICG_wrapper.v` di rocket-chip (commit 052ab7b, controllo sha256),
   strada FIRRTL (decisione di Mirco D12). Il file si scarica nei test, non è nel repo.
-- Si fermano con un messaggio (MISURATO in `risultato_test_converti2.txt`: 65 casi su 65 come atteso, 48 fermate e
-  17 forme accettate): clock generati dentro il chip (divisore), clock usati come dati, `clock_mux` (strada FIRRTL),
+- Si fermano con un messaggio (MISURATO in `risultato_test_converti2.txt`: 68 casi su 68 come atteso, 49 fermate e
+  19 forme accettate): clock generati dentro il chip (divisore), clock usati come dati, `clock_mux` (strada FIRRTL),
   discesa o reset attivo basso in altre forme, reset da logica, porte di clock fatte con logica, clock non dichiarati
   o dichiarati e non usati, periodo dispari, fase ≥ P/2, registro o memoria scritti da più di un blocco `always`
   (con clock diversi o uguali), blocchi che circt-verilog lascia come processo (`llhd.process`) o traduce usando il clock come
@@ -118,9 +118,9 @@ NON verificato:
 | Prova | File | Corse | Esito |
 |---|---|---|---|
 | Testo v2, lettore stretto, calendario | `fnxir2/risultato_test_fnx2.txt` | 24 testi + 3 modelli sbagliati + 3 calendari | 0 falliti |
-| Convertitore v2, fermate | `fnxir2/risultato_test_converti2.txt` | 65 casi | 65 come atteso |
+| Convertitore v2, fermate | `fnxir2/risultato_test_converti2.txt` | 68 casi | 68 come atteso |
 | Guasti messi apposta (fronte perso, E=R, `Rp` sbagliato in 3 modi, fase sbagliata, abilitazione spostata, registro con valore iniziale e reset attivo basso) | `fnxir2/risultato_test_guasti.txt` | 17 guasti + 19 corse giuste | 36 come atteso (guasti visti, corse giuste 0 differenze) |
-| Forme accettate da `test_converti2` (anche `negedge` clock e reset, `k++` su 2 bit, il caso a 65.535 tick attivi e il registro con reset asincrono che tiene se stesso, con valore iniziale, il registro senza valore iniziale che vale 0 o tiene se stesso, l'enum con reset al valore 0 e, dal giro 10, i registri senza valore iniziale a cui il convertitore dà 0, la memoria di un elemento e una memoria vera, una memoria piccola in un sotto-modulo con due parametri e, dal giro 11, i registri con un commento con `;` nella dichiarazione e quello in discesa dopo un registro azzerato sulla stessa riga e, dal giro 12, la variabile scritta con `always_ff` in una variante e con `always` nell'altra e, dal giro 13, il registro con un commento `/* */` prima del nome scritto solo con 0, accettato dalla sonda; i due registri con un commento `/* */` prima del nome accettati al giro 12 dal giro 13 si fermano e, dal giro 14, il registro dichiarato nei due rami di un `ifdef VERILATOR` scritto con dati, accettato dalla sonda); dal piano C (giro 14) gli 8 casi accettati grazie allo 0 si fermano e qui restano 17 forme, con e senza `--public-flat-rw` | `fnxir2/risultato_test_forme.txt` | 544 × 400 tick attivi | 0 fermate; guasto E=R visto nei due |
+| Forme accettate da `test_converti2` (anche `negedge` clock e reset, `k++` su 2 bit, il caso a 65.535 tick attivi e il registro con reset asincrono che tiene se stesso, con valore iniziale, il registro senza valore iniziale che vale 0 o tiene se stesso, l'enum con reset al valore 0 e, dal giro 10, i registri senza valore iniziale a cui il convertitore dà 0, la memoria di un elemento e una memoria vera, una memoria piccola in un sotto-modulo con due parametri e, dal giro 11, i registri con un commento con `;` nella dichiarazione e quello in discesa dopo un registro azzerato sulla stessa riga e, dal giro 12, la variabile scritta con `always_ff` in una variante e con `always` nell'altra e, dal giro 13, il registro con un commento `/* */` prima del nome scritto solo con 0, accettato dalla sonda; i due registri con un commento `/* */` prima del nome accettati al giro 12 dal giro 13 si fermano e, dal giro 14, il registro dichiarato nei due rami di un `ifdef VERILATOR` scritto con dati, accettato dalla sonda); dal piano C (giro 14) gli 8 casi accettati grazie allo 0 si fermano e qui restano 17 forme, più le 2 memorie in sotto-moduli a tre parametri accettate dopo la correzione di `memorie_tolte` (19), con e senza `--public-flat-rw` | `fnxir2/risultato_test_forme.txt` | 608 × 400 tick attivi | 0 fermate; guasto E=R visto nei due |
 | Cella di rocket-chip (`cg2.fir`) | `fnxir2/risultato_test_cella.txt` | 9 | 9 come atteso; con una porta AND Verilator dà differenze e il convertitore si ferma |
 | `tre.v` (3 clock: 1:1:1, 1:2:3, 2:3:5 con fasi) e `async_fifo` (1:1, 1:1 sfasati, 1:2, 2:1, 2:3, 1:5) | `fnxir2/risultato_test_t6.txt` | 108 × 1000 tick attivi | 0 fermate; 322-952 stati diversi per corsa |
 | 2×PicoRV32, clka=2, clkb=6@1, maschera P1 | `fnxir2/risultato_due_pico.txt` | 3 semi × 2 modi × 1000 tick attivi | 0 differenze, 284 registri e 2 memorie confrontati (come fino al giro 9; 300 al giro 10, 296 dal giro 11 al giro 14 con gli 0) |
@@ -669,6 +669,15 @@ giorni-persona della stima non si confrontano con il tempo di Claude.
   fermati (D6), con d5f512aa 6 sbagliati; in `test_converti2.py` gli 8 casi accettati grazie allo 0 (anche la
   funzione con argomento `output` e le variabili di stato del giro 9) ora li ferma la sonda: 65/65 come atteso, 48
   fermate e 17 accettate.
+- Memorie (22/12, richiesta di Mirco dopo il piano C, prova del lavoro U5 `g0-u0/u5/banchi/prove-d6/`
+  `fpga_ram_varianti1-3.v`, commit fc245f5e): `memorie_tolte` fermava per sbaglio una memoria in un modulo usato con 3
+  insiemi di parametri. Due errori di conteggio (riletti nel codice e misurati): la stessa memoria arrivava una volta
+  per ogni copia del modulo fatta da Verilator (3 voci uguali) ed era contata in ogni variante; e la riga
+  `seq.firmem.read_port` contava come una seconda memoria (per questo con 2 varianti passava). Corretti: una voce per
+  nome, e solo `seq.firmem` conta. Le 3 forme passano e sono uguali a Verilator (`misura_memorie_varianti.sh`,
+  `risultato_memorie_varianti.txt`); 3 casi nuovi in `test_converti2.py` (memoria vera con tre larghezze, accettata;
+  memoria piccola con tre parametri di cui uno a sole costanti, fermata; memoria vera con tre parametri di cui uno a
+  sole costanti, che circt-verilog tiene come `seq.firmem`, accettata): 68/68.
 
 ## 9. Prova a caso (MISURATO, `lab/rtl-fpga/n5-clock/fuzz/`, chiesta da Mirco il 19/12 prima del giro 8)
 
@@ -708,7 +717,8 @@ fermati quando il giro è risultato non pulito); le altre sono col piano C.
 | `fuzz_nomi`, giro 14 (d5f512aa), seme 1 | 1000 | 0 | 154 | 846 | 0 |
 | `fuzz_nomi`, giro 13 (87351feb), seme 1 | 1000 | 120 | 154 | 726 | 0 |
 
-- 0 differenze silenziose su 6000 casi col piano C. Il convertitore del giro 13 sbaglia 120 casi su 1000 della prova
+- 0 differenze silenziose su 6000 casi col piano C (le due corse grandi rifatte dopo la correzione di
+  `memorie_tolte`: stessi esiti caso per caso). Il convertitore del giro 13 sbaglia 120 casi su 1000 della prova
   mirata con le forme nuove (40 con `ifdef VERILATOR`, 38 con la macro su due righe, 62 con `` `line ``; un caso può
   avere più forme), che col piano C si fermano tutti (`confronta.py`: "tolto da circt-verilog", la sonda).
 - La prova non ha tipi a 2 stati (`bit`, `int`): non poteva vedere il rilievo del revisore esterno del giro 14 (lo
