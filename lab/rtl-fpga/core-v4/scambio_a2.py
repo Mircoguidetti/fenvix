@@ -60,6 +60,7 @@ def main():
     conf = prove4.GRANDE
     for forma in sys.argv[1:] or ('insieme', 'fondo', 'sparsi'):
         car = carica4.Caricatore(*programma(forma, conf), prove4.limiti(conf))
+        prove4.valida(car, 1)
         m = rtl4.Macchina(car, 1, DP=conf['DP'], ritardo=(1, 1))
         m.corsa(2)
         print(f'{forma}: passi di raccolta al più {max(map(len, car.raccolta.values()))}, di consegna {max(map(len, car.consegna.values()))}; '

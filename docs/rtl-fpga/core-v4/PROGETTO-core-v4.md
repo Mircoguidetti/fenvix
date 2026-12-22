@@ -48,7 +48,7 @@ Stessa pipeline della v2: emissione a t, registri a t + 1, ALU a t + 1, scrittur
    Con 96 core il saldo è 200 BRAM36 in meno; con 9 core 61 in più. La tabella della consegna può scendere a 1.024 voci
    (8 invece di 32) se ogni parola va in un core solo **e le parole di una riga vanno in core diversi**: per la matrice di A2
    bastano 336 passi se ogni passo è pieno, ma con ogni riga intera in un core solo sono 2.666. Quella della raccolta no: servono 547
-   passi solo se ogni passo è pieno, 561-611 con gli `XSEND` in fondo al periodo, 1.824-3.195 se sono
+   passi solo se ogni passo è pieno, 547-611 con gli `XSEND` in fondo al periodo (547 in `scambio_a2.py`), 1.824-3.195 se sono
    sparsi (`gstack/08`), fino a 3.685 se lo sono su quasi tutto il periodo e i valori sono tutti diversi (`gstack/20`), **e solo se le `voci` di ogni lotto sono nell'ordine in cui partono i loro `XSEND`**. Quell'ordine lo sceglie il
    compilatore e il caricatore non può cambiarlo: con un ordine a caso, sulla FPGA 3 di A2, i passi con gli `XSEND` in fondo salgono da circa
    550 a 840-2.350, e con gli `XSEND` sparsi possono passare 4.096, che si rifiuta (`gstack/20`).
@@ -181,7 +181,7 @@ il core con programmi veri, non a misurare la velocità.
 | --- | --- | --- |
 | Registri a due parti con F > 1 | 1 | `compila_v2.py` fa solo F = 1: mancano gli arrivi da altre FPGA |
 | `XRCV` nel calendario al posto degli scambi a fine Vcycle | 2 | nodi nuovi, con una scadenza; un ingresso per core e poi `SEND` |
-| Divisione in lotti, ordine delle voci (quello degli `XSEND`, §2.1) e scelta delle scadenze (voce B del piano, V = 1) | 3 | prima i valori per altre FPGA, poi quelli locali; X = trasporto (890-1.878 cicli) + scambio dentro la macchina + DP + agenda. Con la matrice di A2 (8 FPGA, 96 core) lo scambio dentro la macchina è 381 cicli con gli `XSEND` sparsi e 787-788 se partono tutti insieme (MISURATO sull'RTL, `scambio_a2.py`; il conto del caricatore, che è un limite alto e comprende DP e agenda, dà 692 e 1.228). Si prova da 1.050 a 3.150 cicli e l'X giusto per ogni programma lo dà `scambio_massimo` |
+| Divisione in lotti, ordine delle voci (quello degli `XSEND`, §2.1) e scelta delle scadenze (voce B del piano, V = 1) | 3 | prima i valori per altre FPGA, poi quelli locali; X = trasporto (890-1.878 cicli) + scambio dentro la macchina + DP + agenda. Con la matrice di A2 (8 FPGA, 96 core) lo scambio dentro la macchina è 381 cicli con gli `XSEND` sparsi e 787-788 se partono tutti insieme (MISURATO sull'RTL, `scambio_a2.py`; il conto del caricatore, che è un limite alto e comprende DP e agenda, dà 692 e 1.228). Si prova da 1.250 a 3.150 cicli (890 + 381 e 1.878 + 1.228, arrotondati) e l'X giusto per ogni programma lo dà `scambio_massimo` |
 | Costanti a zero, uscite riscritte, mappa, `lotti` nel file | 1 | regole di ISA §2.5 e §8 |
 | Prove su PicoRV32 e Rocket con 2-8 FPGA, gstack e revisore | 3 | |
 | **Totale** | **10** | 0 €; lo schedule con V = 2 (5 + 2 g, `PIANO-v4.md`) è a parte |
@@ -230,3 +230,4 @@ e la domanda; Codex non è installato). Rapporti in `gstack/`. Voti: critici / a
 | 6 | 0 / 0 / 1 / 2 PULITO | 0 / 0 / 1 / 1 PULITO | corretti tutti: il conto dello scambio vale anche per la fermata, dice quando la consegna non sta nel periodo, limite dichiarato del controllo a due Vcycle |
 | 7 | 0 / 0 / 0 / 2 PULITO | 0 / 0 / 1 / 2 PULITO | corretti tutti: ordine delle parole nei lotti in uscita (regola per il compilatore), ritardo d'avvio fra FPGA dentro X, soglia vera della consegna |
 | 8 | 0 / 0 / 0 / 2 PULITO | 0 / 0 / 1 / 4 PULITO | corretti tutti: scambio dentro la macchina misurato con le quantità di Rocket (787-788 cicli, non 588), durata minima di una pausa dentro X, frasi su prove e limiti |
+| 9 | 0 / 0 / 0 / 1 PULITO | 0 / 0 / 0 / 2 PULITO | corretti tutti: controllo delle regole anche nella misura con A2, X da provare da 1.250, passi della raccolta. Solo bassi: chiuso qui (regola di Mirco del 22/12) |
