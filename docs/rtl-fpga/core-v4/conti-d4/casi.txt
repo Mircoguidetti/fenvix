@@ -1,8 +1,39 @@
-250 250 60 40 0 0: lr10, 266 e 320 core, pesante: R 1.121; margine: B 1.00-1.10, v4 1.15-1.24, v4 con due cicli in volo 1.43-1.43. Scelta: v4
-225 250 40 40 0 5: lr10, 266 e 320 core, pesante: R 0.918; margine: B 1.16-1.24, v4 1.06-1.14, v4 con due cicli in volo 1.33-1.35. Scelta: B
-250 250 60 60 0 5: lr10, 266 e 320 core, pesante: R 0.979; margine: B 1.00-1.10, v4 0.98-1.08, v4 con due cicli in volo 1.43-1.43. Scelta: decide Mirco: B arriva all'obiettivo, la v4 solo con due cicli in volo (14 giorni in più)
-250 250 80 80 0 0: lr10, 266 e 320 core, pesante: R 0.998; margine: B 0.89-0.99, v4 0.89-0.99, v4 con due cicli in volo 1.43-1.43. Scelta: v4, con due cicli in volo (14 giorni in più)
-230 250 100 100 0 0: lr10, 266 e 320 core, pesante: R 0.936; margine: B 0.80-0.90, v4 0.75-0.85, v4 con due cicli in volo 1.36-1.36. Scelta: decide Mirco: R dice B, ma B non arriva all'obiettivo; la v4 con due cicli in volo sì (14 giorni in più)
-150 170 100 100 0 10: lr10, 266 e 320 core, pesante: R 0.851; margine: B 0.59-0.68, v4 0.50-0.58, v4 con due cicli in volo 0.84-1.04. Scelta: decide Mirco: R dice B, ma B non arriva all'obiettivo
-150 150 40 20 0 0: lr10, 266 e 320 core, pesante: R 1.167; margine: B 0.78-0.88, v4 0.93-1.03, v4 con due cicli in volo 0.93-1.04. Scelta: decide Mirco: R dice v4, ma non arriva all'obiettivo
-154 200 40 20 0 0: lr10, 266 e 320 core, pesante: R 0.955; margine: B 1.00-1.07, v4 0.95-1.05, v4 con due cicli in volo 0.95-1.06. Scelta: decide Mirco: R dice v4, ma non arriva all'obiettivo; B sì
+250 250 4450 60 4450 40: lr10, pesante: R 1.121; margine: B 1.10, v4 1.24, v4 con due cicli in volo 1.43. Scelta: v4
+250 250 4980 40 4800 -10: lr10, pesante: R 1.186; margine: B 1.20, v4 1.43, v4 con due cicli in volo 1.43. Scelta: v4
+136 228 5011 60 5392 43: lr10, pesante: R 0.753; margine: B 0.99, v4 0.75, v4 con due cicli in volo 0.90. Scelta: decide Mirco: R dice B, ma B non arriva all'obiettivo
+137 244 5184 65 4821 16: lr10, pesante: R 0.982; margine: B 1.00, v4 0.98, v4 con due cicli in volo 0.98. Scelta: decide Mirco: R dice v4, ma non arriva all'obiettivo; B sì
+140 186 4948 34 4653 3: lr10, pesante: R 0.958; margine: B 1.04, v4 1.00, v4 con due cicli in volo 1.00. Scelta: v4
+140 216 4942 66 4583 100: lr10, pesante: R 0.612; margine: B 0.93, v4 0.57, v4 con due cicli in volo 1.00. Scelta: decide Mirco: R dice B, ma B non arriva all'obiettivo; la v4 con due cicli in volo sì (14 giorni in più)
+140 221 4659 54 4484 19: lr10, pesante: R 0.953; margine: B 1.04, v4 0.99, v4 con due cicli in volo 1.00. Scelta: decide Mirco: B arriva all'obiettivo, la v4 solo con due cicli in volo (14 giorni in più)
+141 207 5806 42 5283 20: lr10, pesante: R 0.948; margine: B 1.00, v4 0.95, v4 con due cicli in volo 0.95. Scelta: B
+142 179 5011 44 5689 -9: lr10, pesante: R 0.950; margine: B 0.93, v4 0.89, v4 con due cicli in volo 0.89. Scelta: decide Mirco: R dice v4, ma non arriva all'obiettivo
+143 191 5125 25 5112 53: lr10, pesante: R 0.674; margine: B 1.09, v4 0.73, v4 con due cicli in volo 1.00. Scelta: B
+143 202 4741 76 5100 10: lr10, pesante: R 1.174; margine: B 0.85, v4 1.00, v4 con due cicli in volo 1.00. Scelta: v4
+144 236 4357 74 5189 18: lr10, pesante: R 0.995; margine: B 0.99, v4 0.99, v4 con due cicli in volo 0.99. Scelta: decide Mirco: R dice v4, ma non arriva all'obiettivo
+145 239 4356 75 5229 74: lr10, pesante: R 0.639; margine: B 1.00, v4 0.64, v4 con due cicli in volo 0.99. Scelta: B
+147 240 4848 81 5245 24: lr10, pesante: R 1.020; margine: B 0.93, v4 0.95, v4 con due cicli in volo 1.00. Scelta: v4, con due cicli in volo (14 giorni in più)
+148 180 5482 26 5733 0: lr10, pesante: R 0.946; margine: B 0.97, v4 0.92, v4 con due cicli in volo 0.92. Scelta: decide Mirco: R dice B, ma B non arriva all'obiettivo
+151 196 5630 25 5419 6: lr10, pesante: R 0.958; margine: B 1.03, v4 0.99, v4 con due cicli in volo 0.99. Scelta: decide Mirco: R dice v4, ma non arriva all'obiettivo; B sì
+153 255 5967 68 5477 -10: lr10, pesante: R 1.041; margine: B 0.95, v4 0.99, v4 con due cicli in volo 0.99. Scelta: decide Mirco: R dice v4, ma non arriva all'obiettivo
+154 246 5601 51 4778 24: lr10, pesante: R 0.935; margine: B 1.07, v4 1.00, v4 con due cicli in volo 1.06. Scelta: B
+156 259 4855 75 5599 82: lr10, pesante: R 0.615; margine: B 1.01, v4 0.62, v4 con due cicli in volo 0.99. Scelta: B
+157 251 5178 61 5643 -9: lr10, pesante: R 0.950; margine: B 1.04, v4 0.99, v4 con due cicli in volo 0.99. Scelta: decide Mirco: R dice v4, ma non arriva all'obiettivo; B sì
+158 188 5850 46 5656 72: lr10, pesante: R 0.735; margine: B 0.90, v4 0.66, v4 con due cicli in volo 0.99. Scelta: decide Mirco: R dice B, ma B non arriva all'obiettivo
+158 247 5002 37 5673 0: lr10, pesante: R 0.814; margine: B 1.22, v4 0.99, v4 con due cicli in volo 0.99. Scelta: B
+159 219 4865 40 5673 9: lr10, pesante: R 0.896; margine: B 1.11, v4 1.00, v4 con due cicli in volo 1.00. Scelta: B
+164 253 5590 79 4390 51: lr10, pesante: R 0.953; margine: B 0.91, v4 0.87, v4 con due cicli in volo 1.11. Scelta: v4, con due cicli in volo (14 giorni in più)
+171 255 4813 66 4442 36: lr10, pesante: R 0.943; margine: B 1.05, v4 0.99, v4 con due cicli in volo 1.14. Scelta: B
+179 247 4907 63 5901 30: lr10, pesante: R 0.958; margine: B 1.04, v4 1.00, v4 con due cicli in volo 1.08. Scelta: v4
+188 196 4540 47 4525 51: lr10, pesante: R 0.946; margine: B 1.01, v4 0.95, v4 con due cicli in volo 1.21. Scelta: B
+190 194 5830 35 5544 63: lr10, pesante: R 0.825; margine: B 0.99, v4 0.82, v4 con due cicli in volo 1.22. Scelta: decide Mirco: R dice B, ma B non arriva all'obiettivo; la v4 con due cicli in volo sì (14 giorni in più)
+192 141 4371 85 4706 45: lr10, pesante: R 1.560; margine: B 0.63, v4 0.99, v4 con due cicli in volo 1.22. Scelta: v4, con due cicli in volo (14 giorni in più)
+194 198 4784 56 5928 50: lr10, pesante: R 0.947; margine: B 0.94, v4 0.89, v4 con due cicli in volo 1.17. Scelta: decide Mirco: R dice B, ma B non arriva all'obiettivo; la v4 con due cicli in volo sì (14 giorni in più)
+206 149 4999 64 4693 52: lr10, pesante: R 1.402; margine: B 0.71, v4 1.00, v4 con due cicli in volo 1.28. Scelta: v4
+228 240 5449 61 5842 53: lr10, pesante: R 0.989; margine: B 0.99, v4 0.98, v4 con due cicli in volo 1.36. Scelta: v4, con due cicli in volo (14 giorni in più)
+230 241 5253 63 5532 -7: lr10, pesante: R 1.366; margine: B 1.00, v4 1.36, v4 con due cicli in volo 1.36. Scelta: v4
+232 187 4305 46 4829 90: lr10, pesante: R 0.867; margine: B 1.00, v4 0.86, v4 con due cicli in volo 1.37. Scelta: B
+233 225 5375 55 4489 49: lr10, pesante: R 1.126; margine: B 0.99, v4 1.12, v4 con due cicli in volo 1.37. Scelta: v4
+236 173 4313 24 4989 56: lr10, pesante: R 0.953; margine: B 1.10, v4 1.04, v4 con due cicli in volo 1.38. Scelta: v4
+237 256 4754 69 5974 54: lr10, pesante: R 0.953; margine: B 1.04, v4 0.99, v4 con due cicli in volo 1.39. Scelta: decide Mirco: B arriva all'obiettivo, la v4 solo con due cicli in volo (14 giorni in più)
+238 221 4309 35 5349 41: lr10, pesante: R 0.949; margine: B 1.19, v4 1.13, v4 con due cicli in volo 1.39. Scelta: B
+258 190 5145 40 5150 78: lr10, pesante: R 0.969; margine: B 1.00, v4 0.97, v4 con due cicli in volo 1.45. Scelta: decide Mirco: B arriva all'obiettivo, la v4 solo con due cicli in volo (14 giorni in più)

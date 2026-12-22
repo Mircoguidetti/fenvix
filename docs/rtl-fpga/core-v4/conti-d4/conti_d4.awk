@@ -20,7 +20,7 @@ function minimo_b(v, t, tx, s, q, passi,   lo, hi, m, k) {
   return hi }
 function apri() { LO = 1e9; HI = -1e9 }
 function vedi(r) { LO = min(LO, r); HI = max(HI, r) }
-function tronca() { return sprintf("%.2f-%.2f", int(LO * 100 + 1e-9) / 100, int(HI * 100 + 1e-9) / 100) }
+function tronca(x) { return sprintf("%.2f", int(x * 100 + 1e-9) / 100) }
 function campo(n) { return sprintf("%." n "f-%." n "f", LO, HI) }
 # clock della v4 che pareggia un tempo t: cercato per dimezzamento
 function pareggio(v, t, tx, s, q, d, volo, cresce,   lo, hi, m, k) {
@@ -83,22 +83,18 @@ BEGIN {
   V[1] = 4450; V[2] = 5040; V[3] = 4980; V[4] = 5763; T[1] = 3.56; T[2] = 7.51; S[1] = 380; S[2] = 787; K[1] = 692; K[2] = 1228
   N[1] = "leggero"; N[2] = "pesante"; F = 250
   if (misure) { if (split(misure, u, " ") != 6) { print "servono 6 numeri"; exit 1 }
-    if (u[1] < 50 || u[1] > 500 || u[2] < 50 || u[2] > 500 || u[3] < 5 || u[3] > 100 || u[4] < 5 || u[4] > 100 || u[5] < 0 || u[5] > 100 || u[6] < 0 || u[6] > 100) {
+    if (u[1] < 50 || u[1] > 500 || u[2] < 50 || u[2] > 500 || u[3] < 1000 || u[3] > 20000 || u[4] < 1 || u[4] > 100 || u[5] < 1000 || u[5] > 20000 || u[6] < -100 || u[6] > 100) {
       print "fuori intervallo"; exit 1 }
-    r = 1e9; g = 1 + u[6] / 100; xx = 11.25 + (787 * 3.32 + 17) / u[1]
-    for (i = 1; i <= 4; i++) { v = V[i]
-      pb[i] = m_(strada_b(v * (1 + u[5] / 100), u[2], 11.25, 787 * 3.32, u[3] / 100, 336 * 3.32)); pc[i] = m_(strada_c(v, u[1], xx, u[4] / 100, 0, g))
-      pv[i] = m_(strada_c(v, u[1], xx, 0, 0, g, 2)); r = min(r, pc[i] / pb[i]) }
-    printf "lr10, 266 e 320 core, pesante: R %.3f; margine: ", int(r * 1000) / 1000
-    apri(); for (i = 1; i <= 4; i++) vedi(pb[i]); printf "B %s, ", tronca(); mb = LO
-    apri(); for (i = 1; i <= 4; i++) vedi(pc[i]); printf "v4 %s, ", tronca(); mc = LO
-    apri(); for (i = 1; i <= 4; i++) vedi(pv[i]); printf "v4 con due cicli in volo %s. Scelta: ", tronca()
+    xx = 11.25 + (787 * 3.32 + 17) / u[1]
+    pb = strada_b(u[3], u[2], 11.25, 787 * 3.32, u[4] / 100, 336 * 3.32); pc = strada_c(u[5], u[1], xx, u[6] / 100, 0, 1); r = pb / pc
+    mb = m_(pb); mc = m_(pc); m2 = m_(strada_c(u[5], u[1], xx, 0, 0, 1, 2))
+    printf "lr10, pesante: R %.3f; margine: B %s, v4 %s, v4 con due cicli in volo %s. Scelta: ", int(r * 1000) / 1000, tronca(mb), tronca(mc), tronca(m2)
     if (r < .95 && mb >= 1) print "B"
-    if (r < .95 && mb < 1) print "decide Mirco: R dice B, ma B non arriva all'obiettivo" (LO >= 1 ? "; la v4 con due cicli in volo sì (14 giorni in più)" : "")
+    if (r < .95 && mb < 1) print "decide Mirco: R dice B, ma B non arriva all'obiettivo" (m2 >= 1 ? "; la v4 con due cicli in volo sì (14 giorni in più)" : "")
     if (r >= .95 && mc >= 1) print "v4"
-    if (r >= .95 && mc < 1 && LO < 1) print "decide Mirco: R dice v4, ma non arriva all'obiettivo" (mb >= 1 ? "; B sì" : "")
-    if (r >= .95 && mc < 1 && LO >= 1 && mb >= 1) print "decide Mirco: B arriva all'obiettivo, la v4 solo con due cicli in volo (14 giorni in più)"
-    if (r >= .95 && mc < 1 && LO >= 1 && mb < 1) print "v4, con due cicli in volo (14 giorni in più)"
+    if (r >= .95 && mc < 1 && m2 < 1) print "decide Mirco: R dice v4, ma non arriva all'obiettivo" (mb >= 1 ? "; B sì" : "")
+    if (r >= .95 && mc < 1 && m2 >= 1 && mb >= 1) print "decide Mirco: B arriva all'obiettivo, la v4 solo con due cicli in volo (14 giorni in più)"
+    if (r >= .95 && mc < 1 && m2 >= 1 && mb < 1) print "v4, con due cicli in volo (14 giorni in più)"
     exit }
   split("B/A|C/A|C/B|C/B d 20|C/B d 40|C/B X caricatore|C/B VCPL +10|C/B d 20 VCPL +10|C/B X caricatore VCPL +10", R, "|")
   print "1. X (cicli) e punto del calcolo entro cui deve partire l'ultimo valore perché la v4 nasconda tutto, con d = 0"

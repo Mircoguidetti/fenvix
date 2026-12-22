@@ -151,17 +151,20 @@ le regole della v4 allungano il programma):
 ## 6. Cosa fare, in ordine
 1. **Subito, 0 €:** attacco della v4 alla shell, comandi AWS e stima dell'area con Yosys (3 giorni), con i rapporti che stampano il percorso peggiore **pezzo per pezzo** (oggi
    `rapporti.tcl` stampa solo il peggiore di tutti); scambio PCIM nella CL (5 giorni, serve in ogni caso).
-2. **Una sintesi della v4**, 64 core come quella in corso, dentro le 5 già approvate. Il comando lo lancia Mirco. Se il clock è sotto quello del core di oggi per un percorso
-   solo, un registro in più su quel percorso (1-2 giorni e un'altra delle 5 sintesi, come il piano B di P10).
-3. **Intanto, 0 €** (1,5 giorni): si compila il Rocket a 64 core con ordini nuovi, a 80 e a 96 core per FPGA e con tre ordini di partenza ciascuno (circa 30 compilazioni). **Ogni strada ha
-   il suo ordine migliore:**
-   - per **B**, i valori per le altre FPGA prima di tutto: si legge a che punto del calcolo parte l'ultimo invio;
-   - per la **v4**, in più, i valori ricevuti usati non prima di una scadenza (0, 10, 20 e 40 % del calcolo): si legge, lotto per lotto, la distanza fra l'ultimo invio e la scadenza, e si
-     tiene la più lunga. Il compilatore di oggi da solo usa i ricevuti subito, e il vantaggio della v4 non si vedrebbe;
-   - per tutte e due, di quanto cresce VCPL rispetto a oggi, con lo stesso ordine di partenza (le 28 istruzioni in più della v4 le aggiunge il comando).
-4. **Si calcola R, prima di scrivere il compilatore,** una volta per ogni ordine di partenza:
-   `python3 conti_d4.py <clock v4> <clock B> <ultimo invio di B %> <distanza della v4 %> <crescita di VCPL di B %> <crescita di VCPL della v4 %>`. Il comando dice la scelta:
-   - **R da 0,95 in su: v4. Sotto: B.** Se gli ordini di partenza danno scelte diverse, è dentro il rumore del compilatore e **decide Mirco**: io consiglio la v4.
+2. **Una sintesi della v4**, 64 core come quella in corso, dentro le 5 già approvate. Il comando lo lancia Mirco. **Raccolta e consegna devono essere collegate** (al PCIM, o fra loro con un
+   giro di registri): con le porte ferme a zero, come sono oggi nella CL, il sintetizzatore ne toglie gran parte e il clock esce troppo bello. Se il clock è sotto quello del core di
+   oggi per un percorso solo, un registro in più su quel percorso (1-2 giorni e un'altra delle 5 sintesi, come il piano B di P10).
+3. **Intanto, 0 €** (1,5 giorni): si compila il Rocket a 64 core con ordini nuovi, a 80 e a 96 core per FPGA e con tre ordini di partenza ciascuno (circa 30 compilazioni):
+   - l'ordine "per B", con i valori per le altre FPGA prima di tutto;
+   - quattro ordini "per la v4", in cui in più i valori ricevuti si usano non prima dello 0, 10, 20 e 40 % del calcolo. Il compilatore di oggi da solo li usa subito, e il vantaggio della
+     v4 non si vedrebbe.
+
+   Da ogni compilazione si leggono VCPL, l'**ultimo invio** (in % del calcolo) e la **distanza** (lotto per lotto, dall'ultimo invio alla scadenza; vale la più lunga). Tutti gli ordini valgono
+   anche per B: ogni strada si tiene il suo migliore.
+4. **Si calcola R, prima di scrivere il compilatore,** una volta per ognuno dei sei casi (tre ordini di partenza, 80 e 96 core):
+   `python3 conti_d4.py <clock v4> <clock B> <VCPL di B> <ultimo invio di B %> <VCPL della v4> <distanza della v4 %>`. Il comando dice la scelta:
+   - **R da 0,95 in su: v4. Sotto: B.** Se i sei casi non danno tutti la stessa scelta, la differenza è dentro il rumore del compilatore e
+     **decide Mirco**: io consiglio la v4.
    - Se la v4 arriva all'obiettivo solo con due cicli in volo lo scrive (14 giorni in più); se in quel caso B ci arriva già, **decide Mirco**.
    - Se la strada scelta non arriva all'obiettivo, **decide Mirco**: gli si porta il conto con le soluzioni (un registro sul percorso peggiore, un ordine migliore degli invii, la v4
      con due cicli in volo anche se R diceva B).
@@ -179,7 +182,7 @@ le regole della v4 allungano il programma):
 
 ## 7. Revisione
 Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `review` completa (`--all-specialists`) su conti e contratto 4.1, e un revisore esterno
-(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`49`.
+(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`52`.
 
 | Giro | `plan-ceo-review` | `review` conti e ISA 4.1 | Revisore esterno | Dopo |
 | --- | --- | --- | --- | --- |
@@ -190,3 +193,4 @@ Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `revie
 | 5 | 0 / 0 / 4 / 2 PULITO | 0 / 0 / 0 / 2 PULITO | 0 / 0 / 1 / 3 PULITO | la regola guarda anche 266 core e dice quando servono due cicli in volo; motivo 2 e passo 5 riscritti |
 | 6 | 0 / 0 / 2 / 2 PULITO | 0 / 0 / 0 / 3 PULITO | 0 / 0 / 1 / 2 PULITO | misura di d con ordini fatti apposta per la v4; sintesi di lr10 a 266 core; due cicli in volo fra le soluzioni |
 | 7 | 0 / 0 / 3 / 2 PULITO | 0 / 0 / 1 / 3 PULITO | 0 / 0 / 1 / 1 PULITO | il comando prende i numeri di ogni strada dal suo ordine; rumore del compilatore; due cicli in volo da 11 a 14 giorni; casi di prova salvati |
+| 8 | 0 / 0 / 3 / 1 PULITO | 0 / 0 / 1 / 2 PULITO | 0 / 0 / 0 / 2 PULITO | il comando prende i VCPL misurati, un caso alla volta; raccolta e consegna collegate nella sintesi della v4 |

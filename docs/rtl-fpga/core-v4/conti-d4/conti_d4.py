@@ -6,9 +6,9 @@ q = in che punto del calcolo (VCPL) parte l'ultimo valore per le altre FPGA; d =
 Con la v4 nessun ordine e nessun V scende sotto CATENA + L + X: un valore ricevuto serve a calcolarne uno mandato (ISA-v4.md §5.4,
 sovrapposizione/RISULTATO.md). q e d non sono misurati. Rifatto in un altro modo, in microsecondi, in conti_d4.awk: `diff <(python3 conti_d4.py) <(awk -f
 conti_d4.awk)` è vuoto. Con i valori misurati: `python3 conti_d4.py <clock v4>
-<clock B> <ultimo invio di B %> <distanza della v4 %> <crescita di VCPL di B %> <crescita di VCPL della v4 %>` (nell'awk
-`-v misure="..."` nello stesso ordine; `prova_casi.sh` controlla che dicano lo stesso). La distanza è la più lunga, fra tutti i lotti, fra l'ultimo
-invio e la scadenza. Ogni ingresso ha la sua fonte; nessuna misura nuova."""
+<clock B> <VCPL di B> <ultimo invio di B %> <VCPL della v4> <distanza della v4 %>` (nell'awk `-v misure="..."` nello stesso ordine;
+`prova_casi.sh` controlla che dicano lo stesso). VCPL della v4 senza le XRCV, che si aggiungono qui. La distanza è la più lunga, fra tutti i
+lotti, fra l'ultimo invio e la scadenza, in % del VCPL della v4. Ogni ingresso ha la sua fonte; nessuna misura nuova."""
 import sys
 
 MHZ = 250                       # clock ipotizzato dal piano (non misurato: lo dice la sintesi)
@@ -55,43 +55,42 @@ def x4(tx, s):
     return tx + s + DP + AGENDA
 
 
-def tronca(valori):
-    return '-'.join(f'{int(x * 100 + 1e-9) / 100:.2f}' for x in (min(valori), max(valori)))
+def tronca(x):
+    return f'{int(x * 100 + 1e-9) / 100:.2f}'
 
 
 def campo(valori, n=2):
     return f'{min(valori):.{n}f}-{max(valori):.{n}f}'
 
 
-def misurato(f4, fb, q, distanza, cresce_b, cresce_4):
-    """La regola di CONFRONTO-D4.md §6: ogni strada con il suo ordine e il suo VCPL."""
-    if not (50 <= f4 <= 500 and 50 <= fb <= 500 and 5 <= q <= 100 and 5 <= distanza <= 100 and 0 <= cresce_b <= 100 and 0 <= cresce_4 <= 100):
-        sys.exit('clock in MHz (50-500); ultimo invio e distanza (5-100) e crescite (0-100) in percentuale')
+def misurato(f4, fb, vb, q, v4, distanza):
+    """La regola di CONFRONTO-D4.md §6, per un ordine di partenza e un numero di core: ogni strada con il suo programma."""
+    if not (50 <= f4 <= 500 and 50 <= fb <= 500 and 1000 <= vb <= 20000 and 1000 <= v4 <= 20000 and 1 <= q <= 100 and -100 <= distanza <= 100):
+        sys.exit('clock in MHz (50-500), VCPL in cicli (1000-20000), ultimo invio (1-100) e distanza (-100-100) in percentuale')
     tx, s = TX_LR10[1], SCAMBIO[1] * F_LR10
-    tb = [b(v * (1 + cresce_b / 100), tx * fb, s, q / 100, PASSI * F_LR10) / fb for v in K_LR10]
-    tc = [c(v, x4(tx * f4, s), distanza / 100, 0, 1 + cresce_4 / 100) / f4 for v in K_LR10]
-    t2 = [c2(v, x4(tx * f4, s), 1 + cresce_4 / 100) / f4 for v in K_LR10]
-    r = min(x / y for x, y in zip(tb, tc))
-    mb, mc, m2 = ([1e6 / x / OBIETTIVO for x in t] for t in (tb, tc, t2))
+    tb = b(vb, tx * fb, s, q / 100, PASSI * F_LR10) / fb
+    tc = c(v4, x4(tx * f4, s), distanza / 100) / f4
+    t2 = c2(v4, x4(tx * f4, s)) / f4
+    r = tb / tc
+    mb, mc, m2 = (1e6 / x / OBIETTIVO for x in (tb, tc, t2))
     if r < SOGLIA:
-        scelta = 'B' if min(mb) >= 1 else 'decide Mirco: R dice B, ma B non arriva all\'obiettivo'
-        if min(mb) < 1 <= min(m2):
+        scelta = 'B' if mb >= 1 else 'decide Mirco: R dice B, ma B non arriva all\'obiettivo'
+        if mb < 1 <= m2:
             scelta += '; la v4 con due cicli in volo sì (14 giorni in più)'
-    elif min(mc) >= 1:
+    elif mc >= 1:
         scelta = 'v4'
-    elif min(m2) < 1:
-        scelta = 'decide Mirco: R dice v4, ma non arriva all\'obiettivo' + ('; B sì' if min(mb) >= 1 else '')
-    elif min(mb) >= 1:
+    elif m2 < 1:
+        scelta = 'decide Mirco: R dice v4, ma non arriva all\'obiettivo' + ('; B sì' if mb >= 1 else '')
+    elif mb >= 1:
         scelta = 'decide Mirco: B arriva all\'obiettivo, la v4 solo con due cicli in volo (14 giorni in più)'
     else:
         scelta = 'v4, con due cicli in volo (14 giorni in più)'
-    print(f'lr10, 266 e 320 core, pesante: R {int(r * 1000) / 1000:.3f}; margine: B {tronca(mb)}, v4 {tronca(mc)}, v4 con due cicli in volo {tronca(m2)}. '
-          f'Scelta: {scelta}')
+    print(f'lr10, pesante: R {int(r * 1000) / 1000:.3f}; margine: B {tronca(mb)}, v4 {tronca(mc)}, v4 con due cicli in volo {tronca(m2)}. Scelta: {scelta}')
 
 
 if len(sys.argv) > 1:
     if len(sys.argv) != 7:
-        sys.exit('servono 6 numeri: clock v4, clock B, ultimo invio di B, distanza della v4, crescita di VCPL di B, crescita di VCPL della v4')
+        sys.exit('servono 6 numeri: clock v4, clock B, VCPL di B, ultimo invio di B, VCPL della v4, distanza della v4')
     misurato(*map(float, sys.argv[1:]))
     sys.exit()
 
