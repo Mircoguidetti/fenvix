@@ -1,4 +1,5 @@
-# bash a2/mutanti_controllo.sh, 22/12/2026 (MISURATO)
+# bash a2/mutanti_controllo.sh, 22/12/2026 (MISURATO), copia con fase2/numeri/dati.txt e prova di base sulla copia non cambiata
+copia non cambiata: PROVA CONTROLLO: OK
 PRESO  senza righe doppie
 PRESO  senza leggero
 PRESO  leggero meglio

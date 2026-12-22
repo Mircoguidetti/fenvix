@@ -32,10 +32,10 @@ k 80 e a k 96, oltre il rumore del compilatore, sia nel caso pesante sia nel leg
     lo stesso che `misura.py` compila in A2 a0: `impacchetta()` rifatto oggi in memoria dà lo stesso sha256
     (`a451a2f9bd10dbab...`). Gli ordini a1 e a2 sono lo stesso FNX-IR con registri rimescolati e rinominati
     (`rimescola`, provato in `a2/prova_misura.py`), non riprovati con `uguali.py`;
-  - `a2/controllo_verdetto.awk` si ferma con 2, senza stampare un verdetto, su 12 ingressi sbagliati, e su 9 casi
-    fatti apposta dà l'esito atteso, lo stesso di `verdetto.py` (`a2/prova_controllo.sh`: OK). I 18 mutanti dell'awk
-    in `a2/mutanti_controllo.sh` sono presi tutti (`risultati/a2-mutanti-controllo.txt`). Gli spareggi a parità
-    esatta li prova `a2/prova_verdetto.sh` su `verdetto.py` (63 mutanti presi su 63).
+  - `a2/controllo_verdetto.awk` si ferma con 2, senza stampare un verdetto, su 12 ingressi sbagliati, e su 12 casi
+    fatti apposta (3 sono spareggi a parità esatta) dà l'esito atteso, lo stesso di `verdetto.py`
+    (`a2/prova_controllo.sh`: OK). Mutanti dell'awk: `a2/mutanti_controllo.sh`, uscita in
+    `risultati/a2-mutanti-controllo.txt`.
 - **STIMATO:** t_x (formula della fase 3a, `lab/rtl-fpga/fase3a/RISULTATI.md`, con i numeri MISURATI della corsa del 21/12) e
   quindi i margini; il numero "per caso" (simulazione del programma, sotto); lr10 (sotto).
 - **NON verificato:**
@@ -99,7 +99,10 @@ leggero = t_x `lo` (sez. 3 del piano).
   Quindi "si divide prima di impacchettare" funziona su tutte e 3 le divisioni di oggi, non solo su a0, e il calo
   del VCPL c'è in tutte e 6 le coppie (da −8 % a −22 %). Queste sono compilazioni con un solo ordine: su s3 il calo
   (−8 % a k 80, −9 % a k 96) è dentro il rumore d'ordine di A2 visto in (a) (13-16 % fra il più basso e il più alto dei 3 ordini: 4.980-5.763 a k 80, 4.450-5.040 a k 96), quindi
-  lì il calo del VCPL da solo non è sicuro; il guadagno di margine sì (+0,20 a +0,28, con la parte del t_x). Non entrano nel
+  lì il calo del VCPL da solo non è sicuro. Anche il guadagno di margine va letto con il rumore d'ordine di tutti e
+  due i circuiti, preso a ogni k (visto in (a), massimo su minimo dei 3 ordini: A2 +15,7 % a k 80 e +13,3 % a k 96,
+  oggi +3,5 % a k 80 e +14,7 % a k 96): mettendo A2 al suo ordine peggiore e oggi al suo migliore, su s2 il guadagno regge in tutti e 4 i casi (k 80 e 96, pesante e leggero), su s3 solo in
+  1 su 4 (k 80 pesante: 1,03 contro 0,99). Su s3 quindi il guadagno è probabile ma non provato. Non entrano nel
   verdetto, che resta quello della regola.
 - **Quanto spesso A2 "passerebbe" per caso se non cambiasse niente** (STIMATO, simulazione del programma con i
   rumori presi da questi dati): 12,57 % a k 80 e 5,48 % a k 96. Il verdetto vuole tutti e due i k, che usano le

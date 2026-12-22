@@ -3,8 +3,8 @@
 
 prepara(fnx, cartella, nome, F=1) -> (p, percorso_fnxm, info): p = modello_rif.Programma.
 fnx_da_verilog(file_v, top) -> Fnx v0 (convertitore della fase 1).
-fnx_da_testo(testo) -> Fnx v0 (lettore stretto della fase 1); per un `.fnx2` (FNX-IR v2 di N5) si passa prima da
-abbassa.py di N5 (fnx_da_v2).
+fnx_da_testo(testo) -> Fnx v0 (lettore stretto della fase 1). FNX-IR v2 (N5) non qui: G1 è per i chip con un clock
+(genera.py).
 """
 import os
 import sys
@@ -30,15 +30,6 @@ def fnx_da_verilog(file_v, top, definizioni=()):
 
 def fnx_da_testo(testo):
     return FNX.leggi_testo(testo)
-
-
-def fnx_da_v2(testo2):
-    """FNX-IR v2 (N5) -> FNX-IR v0 con abbassa.py di N5, usato da fuori."""
-    sys.path.insert(0, os.path.join(RTL, 'n5-clock', 'fnxir2'))
-    import abbassa  # noqa: E402
-    import fnx2  # noqa: E402
-    g, _info = abbassa.abbassa(fnx2.leggi_testo(testo2))
-    return FNX.leggi_testo(g.testo())
 
 
 def prepara(f, cartella, nome, F=1, k=None):

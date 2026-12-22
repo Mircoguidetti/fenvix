@@ -11,7 +11,10 @@ Per ogni chip (il chip di prova `chip/largo.v` con porte oltre 64 bit e una memo
    fnxn_scrivi e nell'interprete della fase 1 (riferimento) in R; lo stato per nome (sha256 di veloce.hash_stato:
    uscite, registri e memorie) è uguale a ogni ciclo dopo;
 5. nomi con il percorso (`chip/gerarchia.v`: u0/q, u0/m, ...): la ricerca con `.` al posto di `/` dà la stessa voce;
-6. errori: nome sconosciuto, bit sopra la larghezza, scrittura di un'uscita e di una memoria si fermano con un messaggio.
+6. errori: nome sconosciuto, bit sopra la larghezza, scrittura di un'uscita e di una memoria si fermano con un messaggio;
+7. nomi scritti a mano nel FNX-IR (revisione del giro 1): due registri `a.b` e `a/b` (la ricerca di `a.b` si ferma:
+   nome ambiguo; `a/b` dà il suo; la ricerca esatta del guscio dà `a.b`); un ingresso, un registro e un'uscita che si
+   chiamano tutti e due `x`, più un registro chiamato `in:x` (quattro voci diverse, ognuna nel suo elenco).
 Con --rotto la libreria è costruita con -DNOMI_ROTTO (scrive solo il padrone, non le copie): la prova 4 deve fallire su
 ogni chip che ha registri con copie (gli altri si saltano) e lo script esce con 0 solo se è così.
 
@@ -50,7 +53,8 @@ def libreria_nomi(cartella, rotto):
     n.fnxn_errore.restype = ctypes.c_char_p
     n.fnxn_errore.argtypes = [ctypes.c_void_p]
     n.fnxn_quanti.argtypes = [ctypes.c_void_p]
-    n.fnxn_trova.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+    for f in ('fnxn_trova', 'fnxn_trova_esatto', 'fnxn_trova_in', 'fnxn_trova_out'):
+        getattr(n, f).argtypes = [ctypes.c_void_p, ctypes.c_char_p]
     n.fnxn_descrivi.argtypes = [ctypes.c_void_p, ctypes.c_int] + [ctypes.POINTER(ctypes.c_int)] * 4 + \
         [ctypes.POINTER(ctypes.c_char_p)]
     n.fnxn_da_foto.argtypes = [ctypes.c_void_p, ctypes.c_int]
@@ -69,8 +73,10 @@ class Nomi:
     def errore(self):
         return self.lib.fnxn_errore(self.h).decode()
 
-    def trova(self, nome):
-        return self.lib.fnxn_trova(self.h, nome.encode())
+    def trova(self, nome, elenco='stato'):
+        f = {'stato': self.lib.fnxn_trova, 'esatto': self.lib.fnxn_trova_esatto, 'in': self.lib.fnxn_trova_in,
+             'out': self.lib.fnxn_trova_out}[elenco]
+        return f(self.h, nome.encode())
 
     def descrivi(self, i):
         t, w, np_, prof = (ctypes.c_int() for _ in range(4))
@@ -105,7 +111,7 @@ def elenco(p, nn):
     for i in range(nn.lib.fnxn_quanti(nn.h)):
         t, n, w, np_, prof = nn.descrivi(i)
         visto[(t, n)] = (w, np_, prof)
-        if nn.trova(('out:' if t == 'out' else '') + n) != i:
+        if nn.trova(n, t if t in ('in', 'out') else 'esatto') != i:
             raise SystemExit(f'fnxn_trova({t} {n}) non dà la sua voce {i}: {nn.errore()}')
     if visto != atteso:
         diversi = sorted(set(visto.items()) ^ set(atteso.items()))[:5]
@@ -114,8 +120,8 @@ def elenco(p, nn):
 
 
 def indici(p, nn):
-    return ({n: nn.trova(n) for n in p.ingressi}, {n: nn.trova(n) for n in p.registri},
-            {n: nn.trova('out:' + n) for n in p.uscite}, {n: nn.trova(n) for n in p.memorie})
+    return ({n: nn.trova(n, 'in') for n in p.ingressi}, {n: nn.trova(n) for n in p.registri},
+            {n: nn.trova(n, 'out') for n in p.uscite}, {n: nn.trova(n) for n in p.memorie})
 
 
 def ingressi_a_caso(p, rnd, k, reset):
@@ -219,6 +225,59 @@ def prova_chip(nome, f, p, testo, lib, cicli, seme, reset, stampa):
            f'punti; errori: {" | ".join(errori)}')
 
 
+AMBIGUO = '''fnxir 0
+modulo amb
+clock clk
+in %0 d 8
+reg %1 a.b 8 0
+reg %2 a/b 8 0
+%3 = const 8 #1
+%4 = add 8 %2 %3
+next %1 %0
+next %2 %4
+out o %1
+out p %2
+'''
+DOPPIO = '''fnxir 0
+modulo dop
+clock clk
+in %0 x 8
+reg %1 x 8 0
+reg %2 in:x 8 0
+next %1 %0
+next %2 %1
+out x %1
+out o %2
+'''
+
+
+def prova_a_mano(lib, cartella, stampa):
+    """prova 7: nomi ambigui e ingresso con lo stesso nome di un registro, da FNX-IR scritto a mano."""
+    p, fnxm, _info = PR.prepara(PR.fnx_da_testo(AMBIGUO), os.path.join(cartella, 'ambiguo'), 'amb')
+    nn = Nomi(lib, open(fnxm).read())
+    if nn.trova('a.b') != -1 or 'nome ambiguo' not in nn.errore():
+        raise SystemExit(f'a.b con a/b presente: atteso "nome ambiguo", avuto {nn.trova("a.b")} {nn.errore()}')
+    amb = nn.errore()
+    i = nn.trova('a/b')
+    if i < 0 or nn.descrivi(i)[:2] != ('reg', 'a/b'):
+        raise SystemExit(f'a/b non trovato come registro: {i} {nn.errore()}')
+    i_es = nn.trova('a.b', 'esatto')
+    if i_es < 0 or nn.descrivi(i_es)[:2] != ('reg', 'a.b'):
+        raise SystemExit(f'a.b con la ricerca esatta: {i_es} {nn.errore()}')
+    p, fnxm, _info = PR.prepara(PR.fnx_da_testo(DOPPIO), os.path.join(cartella, 'doppio'), 'dop')
+    nn = Nomi(lib, open(fnxm).read())
+    voci = {'ingresso x': (nn.trova('x', 'in'), ('in', 'x')), 'registro x': (nn.trova('x'), ('reg', 'x')),
+            'uscita x': (nn.trova('x', 'out'), ('out', 'x')), 'registro in:x': (nn.trova('in:x'), ('reg', 'in:x'))}
+    for k, (j, atteso) in voci.items():
+        if j < 0 or nn.descrivi(j)[:2] != atteso:
+            raise SystemExit(f'{k}: voce {j}, {nn.errore()}')
+    if len({j for j, _a in voci.values()}) != 4:
+        raise SystemExit(f'nomi uguali in elenchi diversi danno la stessa voce: {voci}')
+    stampa(f'a mano: `a.b` con `a/b` presente si ferma ({amb}); `a/b` è il registro {i}, `a.b` esatto il registro '
+           f'{i_es}; ingresso, registro e uscita `x` e registro `in:x`: voci '
+           f'{", ".join(str(j) for j, _a in voci.values())}, separate')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('lavoro')
@@ -239,6 +298,12 @@ def main():
     pico = PR.fnx_da_verilog([PICO], 'picorv32')
     casi += [('picorv32', pico, 1, [('resetn', 0)]), ('picorv32-2fpga', pico, 2, [('resetn', 0)])]
     esito = 0
+    if not a.rotto:
+        try:
+            prova_a_mano(lib, a.lavoro, stampa)
+        except SystemExit as e:
+            stampa(f'a mano: ERRORE: {e}')
+            esito = 1
     for nome, f, F, reset in casi:
         p, fnxm, info = PR.prepara(f, os.path.join(a.lavoro, nome), nome, F=F)
         stampa(f'{nome}: F = {F}, k = {info.get("k")}, core {len(p.core)}, scambi {len(p.scambi)}')

@@ -19,7 +19,11 @@ Etichette: MISURATO, STIMATO, RIPORTATO, DICHIARATO.
 - NON verificato: sintesi, posto nella VU47P e frequenza (a pagamento); `host/piattaforma_vera.c` (copia della 3a
   cambiata per più FPGA in un processo) compila con gli header dell'SDK di AWS ma non è corsa sulla F2.
 - NON verificato: la velocità vera dell'host. In Verilator un Vcycle di PicoRV32 costa circa 1.280 cicli della CL
-  contro 587 di VCPL (MISURATO, prova sotto), ma il tempo dell'OCL e di XDMA sulla F2 vera è un altro (3a M6, M7).
+  contro 587 di VCPL (MISURATO con due corse corte, `programmi/prova_v2.py /tmp/prova_pico/pico.fnx --rtl --cl
+  --cicli-rif N --ogni-n1 1000000 --ogni-dma 0` con N = 1 e 21, cioè senza letture dello stato in mezzo: (8.039.734 −
+  8.014.161) / 20 = 1.279 cicli; rifatto dalla `review` del giro 3 con gli stessi totali); nella corsa intera sono
+  1.409 per Vcycle perché ci sono dentro le 14 letture complete via OCL (circa 4 milioni di cicli l'una) e le 125
+  letture dello stato via XDMA (`--ogni-dma 5000`, circa 210.000 cicli l'una): con tutte e due il conto chiude. Il tempo dell'OCL e di XDMA sulla F2 vera è un altro (3a M6, M7).
 
 ## Cosa c'è
 
@@ -38,12 +42,12 @@ Etichette: MISURATO, STIMATO, RIPORTATO, DICHIARATO.
 
 | Prova | Comando | Esito |
 | --- | --- | --- |
-| Prove dirette | `python test_cl.py --caso 0` | 18 su 18 passate: mappa (sv, header, `CL.md` riga per riga con il nome), copie uguali a `banco.cpp`, registri OCL, corsie e BAR4 (corsia scartata: ECL; scrittura persa nella shell: ETEMPO; a motore in corsa: EMACCHINA), finestra ed errori (spenti solo i bit scritti a 1; un DMA oltre il registro 2.047 riscrive il registro 0), burst forzati, lunghezze (`awlen` 0 e 63), caricamento su un core sporco, tempi (8 KB sì, 16 KB no), `avvio` via PCIS, `avvio` dall'OCL durante una scrittura PCIS, arbitro, reset nel mezzo, comandi in corsa, XSEND con 4.096 e 1.025 voci, tempi massimi dell'host (`fnxh_vcycle`: ETEMPO, ECL), canali AXI (dato prima dell'indirizzo, AW e AR insieme, seconda transazione in attesa con `bready`/`rready` bassi 300 cicli, `avvio` dall'OCL nello stesso ciclo di un AW e in ogni stato di una scrittura) |
-| Prove a caso | `python test_cl.py` (28 programmi) | 28 su 28 uguali al modello per 3 Vcycle ciascuno (traccia a ogni ciclo, stato intero a ogni Vcycle, letto anche via XDMA), su 7 configurazioni (anche 2 FPGA, 4 × 4, memorie da 32.768 e VCPL 4.000); la transazione più lunga 1.314 cicli dal suo invio (limite 2.000), 0 oltre il limite, 0 errori di protocollo; 579 s in tutto con le prove dirette (con altre 5 prove sulla macchina) |
-| Guasti | `python test_guasti_cl.py --programmi 4 --parte K/3` (K 0, 1, 2) | **51 guasti, 51 presi** (49 in `fnx_cl.sv` e `fnx_host.c`, ognuno con tutte le 18 prove dirette e 4 programmi a caso; 2 nel top F2, presi dal lint), in 685 + 721 + 700 s (log in `/tmp/p9/log3/`, non nel repo). Al giro 1 erano 41 con 39 presi: "bvalid prima della fine" (la finta lo vedeva solo in parte, corretta: preso dopo) e i due del rilievo M1 della `review` (sotto) |
+| Prove dirette | `python test_cl.py --caso 0` | 18 su 18 passate: mappa (sv, header, `CL.md` riga per riga con il nome), copie uguali a `banco.cpp`, registri OCL, corsie e BAR4 (corsia scartata: ECL; scrittura persa nella shell: ETEMPO; a motore in corsa: EMACCHINA), finestra ed errori (spenti solo i bit scritti a 1; un DMA oltre il registro 2.047 riscrive il registro 0), burst forzati, lunghezze (`awlen` 0 e 63), caricamento su un core sporco, tempi (8 KB sì, 16 KB no), `avvio` via PCIS, `avvio` dall'OCL durante una scrittura PCIS, arbitro, reset nel mezzo, comandi in corsa, XSEND con 4.096 e 1.025 voci, tempi massimi dell'host (`fnxh_vcycle`: ETEMPO, ECL), canali AXI (dato prima dell'indirizzo, AW e AR insieme, seconda transazione in attesa con `bready`/`rready` bassi 300 cicli, `avvio` dall'OCL, a 0x44 e indiretto, nello stesso ciclo di un AW e in ogni stato di una scrittura); BAR4 a motore fermo con gli errori della macchina o della CL accesi da prima (EMACCHINA, ECL); durante una scrittura PCIS non sono rifiutate le scritture indirette nei core, le scritture dirette e indirette negli altri registri della macchina, le letture di `avvio` (dirette e indirette) |
+| Prove a caso | `python test_cl.py` (28 programmi) | 28 su 28 uguali al modello per 3 Vcycle ciascuno (traccia a ogni ciclo, stato intero a ogni Vcycle, letto anche via XDMA), su 7 configurazioni (anche 2 FPGA, 4 × 4, memorie da 32.768 e VCPL 4.000); la transazione più lunga 1.314 cicli dal suo invio (limite 2.000), 0 oltre il limite, 0 errori di protocollo; 570 s in tutto con le prove dirette, col codice finale (`/tmp/p9/log7/cl.log`) |
+| Guasti | `python test_guasti_cl.py --programmi 4 --parte K/3` (K 0, 1, 2) | **61 guasti, 61 presi** (59 in `fnx_cl.sv` e `fnx_host.c`, ognuno con tutte le 18 prove dirette e 4 programmi a caso; 2 nel top F2, presi dal lint), in 793 + 814 + 757 s, col codice finale dopo il giro 4 (log in `/tmp/p9/log7/`, non nel repo; dopo il giro 1: 51 su 51, `/tmp/p9/log3/`; dopo il giro 2: 53 su 53, `/tmp/p9/log5/`; dopo il giro 3: 56 su 56, `/tmp/p9/log6/`). Al giro 1 erano 41 con 39 presi: "bvalid prima della fine" (la finta lo vedeva solo in parte, corretta: preso dopo) e i due del rilievo M1 della `review` (sotto) |
 | Lint del top | `bash ../f2/lint_f2.sh` | passato, 0 avvisi nei nostri file |
-| PicoRV32, firmware intero (sha256 FNX-IR 42c73f1085104117; k 8, toro 3 × 3, VCPL 587) | `python programmi/prova_v2.py /tmp/prova_pico/pico.fnx --pico /tmp/prova_pico/fw/firmware.bin --rtl --cl --ogni-n1 50000 --ogni-dma 5000` (da `fase3`) | con il codice del giro 1 (log `/tmp/p9/log2/pico_cl.log`): 621.533 Vcycle tutti uguali al modello ciclo per ciclo e all'interprete per nome; firmware "ok", fine 3331305460, come la fase 1; 875.729.628 cicli RTL (circa 1.409 per Vcycle con VCPL 587: il resto è l'host via OCL); 14 letture complete via OCL, stato intero via XDMA ogni 5.000 Vcycle; 127.160.367 transazioni della finta, la più lunga 1.314 cicli, 0 oltre il limite, 0 errori di protocollo; 303 Vcycle/s. Con il codice corretto dopo il giro 1: IN CORSA (`/tmp/p9/log4/`) |
-| Rocket piccolo, 24.000 cicli (4041872d83d8be5f; k 64, 8 × 8, VCPL 1.232) | `python programmi/prova_v2.py /tmp/prova_rocket_p/rocket.fnx --cicli-rif 24000 --rtl --cl --ogni-n1 12000 --ogni-dma 2000` | con il codice del giro 1 (`/tmp/p9/log2/rocket_cl.log`): 24.000 Vcycle uguali al modello e all'interprete; 191.886.448 cicli RTL; 3 letture complete via OCL (l'ultima 238,5 s), stato via XDMA ogni 2.000 Vcycle; 28.160.786 transazioni, la più lunga 1.314 cicli, 0 oltre, 0 errori; 12 Vcycle/s. Con il codice corretto: IN CORSA |
+| PicoRV32, firmware intero (sha256 FNX-IR 42c73f1085104117; k 8, toro 3 × 3, VCPL 587) | `python programmi/prova_v2.py /tmp/prova_pico/pico.fnx --pico /tmp/prova_pico/fw/firmware.bin --rtl --cl --ogni-n1 50000 --ogni-dma 5000` (da `fase3`) | con il codice del giro 1 (log `/tmp/p9/log2/pico_cl.log`): 621.533 Vcycle tutti uguali al modello ciclo per ciclo e all'interprete per nome; firmware "ok", fine 3331305460, come la fase 1; 875.729.628 cicli RTL (circa 1.409 per Vcycle con VCPL 587: il resto è l'host, via OCL e XDMA, conto in cima); 14 letture complete via OCL, stato intero via XDMA ogni 5.000 Vcycle; 127.160.367 transazioni della finta, la più lunga 1.314 cicli, 0 oltre il limite, 0 errori di protocollo; 303 Vcycle/s. Rifatta con il codice corretto dopo il giro 1 (commit fab4a470, `/tmp/p9/log4/pico_cl.log`): stessi numeri (621.533 Vcycle uguali, firmware "ok", 875.729.628 cicli RTL, 127.160.367 transazioni, la più lunga 1.314 cicli, 0 oltre, 0 errori), 290 Vcycle/s. Dopo fab4a470 nel RTL e nell'host sono cambiati solo commenti (`fnx_host.h`, `fnx_host.c`) |
+| Rocket piccolo, 24.000 cicli (4041872d83d8be5f; k 64, 8 × 8, VCPL 1.232) | `python programmi/prova_v2.py /tmp/prova_rocket_p/rocket.fnx --cicli-rif 24000 --rtl --cl --ogni-n1 12000 --ogni-dma 2000` | con il codice del giro 1 (`/tmp/p9/log2/rocket_cl.log`): 24.000 Vcycle uguali al modello e all'interprete; 191.886.448 cicli RTL; 3 letture complete via OCL (l'ultima 238,5 s), stato via XDMA ogni 2.000 Vcycle; 28.160.786 transazioni, la più lunga 1.314 cicli, 0 oltre, 0 errori; 12 Vcycle/s. Rifatta con il codice di fab4a470 (`/tmp/p9/log4/rocket_cl.log`): stessi numeri (24.000 Vcycle uguali, 191.886.448 cicli RTL, 28.160.786 transazioni, la più lunga 1.314, 0 oltre, 0 errori), 11 Vcycle/s, ultima lettura completa 262,9 s |
 
 Errori veri trovati dalle prove e corretti:
 
@@ -94,6 +98,10 @@ revisore esterno: un'altra istanza di Claude con solo i file e la domanda.
 | Giro | gstack `review` (C/A/M/B) | Revisore esterno (C/A/M/B) | Esito |
 | --- | --- | --- | --- |
 | 1 | 0/0/3/7 (`gstack/20-review-P9-codice-giro1.md`) | 0/0/1/3 (`gstack/revisore-esterno-P9-codice-giro1.md`) | **PULITO tutti e due**; medi e bassi corretti (sotto), la correzione va al giro 2 |
+| 2 | 0/0/0/3 (`gstack/21-review-P9-codice-giro2.md`) | 0/0/0/2 (`gstack/revisore-esterno-P9-codice-giro2.md`) | **PULITO tutti e due**: i rilievi del giro 1 chiusi tutti; 5 bassi corretti (sotto), la correzione va al giro 3 |
+| 3 | 0/0/0/1 (`gstack/22-review-P9-codice-giro3.md`) | 0/0/0/2 (`gstack/revisore-esterno-P9-codice-giro3.md`) | **PULITO tutti e due**: i rilievi del giro 2 chiusi; 3 bassi corretti (sotto), la correzione va al giro 4 |
+| 4 | 0/0/0/3 (`gstack/23-review-P9-codice-giro4.md`) | 0/0/0/2 (`gstack/revisore-esterno-P9-codice-giro4.md`) | **PULITO tutti e due**: i rilievi del giro 3 chiusi, uno in parte (sotto); bassi corretti, la correzione va al giro 5 |
+| 5 | 0/0/0/0 (`gstack/24-review-P9-codice-giro5.md`) | 0/0/0/0 (`gstack/revisore-esterno-P9-codice-giro5.md`) | **PULITO tutti e due, zero rilievi**: i rilievi del giro 4 chiusi tutti; fine della revisione |
 
 Rilievi del giro 1 e cosa è cambiato (tutti confermati con le loro prove; nessuno ribaltato):
 
@@ -111,3 +119,39 @@ Rilievi del giro 1 e cosa è cambiato (tutti confermati con le loro prove; nessu
 | gstack B7: `lint_f2.sh` riscriveva il top del repo | rifà il top in una cartella temporanea |
 | esterno B2: 0x0C conta le parole buttate a motore non fermo | `fnxh_scrivi_bar4` torna EMACCHINA; `CL.md` regola 9; guasto "BAR4 senza gli errori della macchina" |
 | gstack, consiglio senza voto: togliere `r_ocl` e `r_pcis` | fatto |
+
+Rilievi del giro 2 (tutti BASSO, confermati) e cosa è cambiato:
+
+| Rilievo | Correzione |
+| --- | --- |
+| gstack B1: la prova di BAR4 a motore in corsa non distingueva gli errori della macchina dallo stato | `prova_corsie`: BAR4 a motore fermo con gli errori ancora accesi vuole EMACCHINA, con gli errori spenti OK; guasto "BAR4 guarda lo stato al posto degli errori della macchina" |
+| gstack B2: "AW nello stesso ciclo" provato solo con l'`avvio` a 0x44 | `prova_canali` casi 7 e 8 (l'`avvio` indiretto, 0x1C); guasto "avvio indiretto non bloccato con l'AW preso nello stesso ciclo" |
+| gstack B3 = esterno B2: "20 guasti" del ponte in `CL.md` | sono 18 (9 + 4 + 1 + 4): corretto |
+| esterno B1: "circa 1.280 cicli per Vcycle" non nel log | scritto da dove viene (due corse corte, conto) e perché la corsa intera dà 1.409 |
+| gstack, consigli senza voto: commenti di `piattaforma_cl.h` e `fnx_host.h` | aggiornati |
+
+Rilievi del giro 3 (tutti BASSO, confermati) e cosa è cambiato:
+
+| Rilievo | Correzione |
+| --- | --- |
+| esterno B1: "guarda 0x08" dopo l'attesa del contatore non provato | `prova_corsie`: errore della CL acceso da prima, 8 parole buone, ECL; guasto "BAR4 senza gli errori della CL dopo l'attesa" |
+| esterno B2: nessuna prova che il rifiuto valga solo per `avvio` | `prova_avvio_ocl_durante_pcis`: durante una scrittura PCIS, scrittura indiretta nel registro 1.793 di un core (bit bassi a 1) e lettura indiretta di `avvio`, tutte e due vanno; guasti "bit 31 non guardato" e "rifiutata anche la lettura" |
+| gstack B1: le corse corte senza le opzioni, spiegazione del 1.409 a metà | comando scritto (`--ogni-dma 0`) e le 125 letture via XDMA nel conto |
+| note senza voto dei due revisori: commento di `fnx_host.c` sugli errori accesi da prima, riga "Prove dirette" | il commento dice che li spegne il chiamante; la riga nomina i casi nuovi |
+
+Rilievi del giro 4 (tutti BASSO, confermati) e cosa è cambiato:
+
+| Rilievo | Correzione |
+| --- | --- |
+| gstack B1 = esterno B1: "solo `avvio` è rifiutato" non provato per gli altri registri della macchina (bit bassi di `e_avvio`, scrittura diretta e indiretta, lettura diretta di 0x44) | `prova_avvio_ocl_durante_pcis`: durante una scrittura PCIS VCPL scritto diretto (77) e indiretto (66) e riletto, `avvio` letto diretto (0), errori scritti; guasti "bit bassi non guardati", "guardato solo il bit 0", "avvio diretto: rifiutati tutti i registri della macchina", "avvio indiretto: rifiutati tutti i registri della macchina", "lettura diretta di avvio rifiutata durante il PCIS", tutti presi |
+| gstack B2: "con altre 5 prove sulla macchina" copiato dal giro 2 | tolto |
+| gstack B3 = esterno B2: "solo un commento (`fnx_host.h`)"; "il resto è l'host via OCL" | "solo commenti (`fnx_host.h`, `fnx_host.c`)"; "via OCL e XDMA, conto in cima" |
+| note senza voto: commento "8 battute", docstring della prova | corretti |
+
+Giro 5: nessun rilievo. Due note senza voto, lasciate così con il motivo:
+
+- gstack N1: un guasto di `e_avvio` che guarda solo i bit [2:0] rifiuterebbe anche il registro 9 della macchina e
+  nessuna prova lo prende. Non cambia niente: in `fnx_macchina.sv` una scrittura fa qualcosa solo nei registri 0, 1 e
+  3 (r. 58, 85-86), e l'host non scrive mai i registri 8-15.
+- esterno N1: un guasto che azzera 0x20/0x24 a ogni comando di scrittura indiretta non è preso. Il codice è giusto e
+  l'host legge 0x20/0x24 solo dopo un comando di lettura; `CL.md` dice solo "dato letto".

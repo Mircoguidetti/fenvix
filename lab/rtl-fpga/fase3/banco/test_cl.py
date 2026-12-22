@@ -282,6 +282,20 @@ def prova_corsie():
     assert r == FNXH['EMACCHINA'], r
     assert P.aspetta(n0.value) == FNXH['EMACCHINA']
     assert P.hr(a) == base[0]
+    # a motore fermo con gli errori della macchina ancora accesi (da prima): EMACCHINA; spenti: OK (sono gli errori, non
+    # lo stato, a decidere: B1 della review, giro 2)
+    assert P.stato() == 0 and P.err_m() == 1
+    assert m.so.fnxh_scrivi_bar4(0, a, (u64 * 1)(0x1EEEE), 1, 200000) == FNXH['EMACCHINA']
+    assert P.hr(a) == 0x1EEEE
+    P.spegni()
+    assert m.so.fnxh_scrivi_bar4(0, a, (u64 * 1)(0x0DDDD), 1, 200000) == FNXH['OK']
+    assert P.hr(a) == 0x0DDDD
+    # un errore della CL acceso da prima (corsia parziale): le parole buone arrivano, ma l'host torna ECL (regola 9,
+    # "guarda 0x08"; B1 del revisore esterno, giro 3)
+    P.bar4_w(byte(a) + 4, b'\x01\x02\x03\x04')
+    assert P.err_cl() == G['CLE_PARZIALE']
+    assert m.so.fnxh_scrivi_bar4(0, a, (u64 * 8)(*[0x0CAFE] * 8), 8, 200000) == FNXH['ECL']
+    assert [P.hr(a + i) for i in range(8)] == [0x0CAFE] * 8
     P.spegni()
 
 
@@ -426,7 +440,9 @@ def prova_avvio_pcis():
 
 def prova_avvio_ocl_durante_pcis():
     """avvio dall'OCL (0x44 e indiretto) con una scrittura PCIS non finita: rifiutato con il bit 2; fnxh_aspetta
-    torna EAVVIO (R3); i dati della scrittura PCIS arrivano tutti"""
+    torna EAVVIO (R3); i dati della scrittura PCIS arrivano tutti. Il rifiuto vale solo per `avvio`: le scritture
+    indirette nei core, le scritture dirette e indirette negli altri registri della macchina e le letture (anche di
+    `avvio`) vanno"""
     m = macchina(vcpl=50)
     P = Porta(m)
     a = ind(0, 0, 1700)
@@ -440,6 +456,34 @@ def prova_avvio_ocl_durante_pcis():
         assert P.aspetta(n0, ns=100000) == FNXH['EAVVIO']
         assert [P.hr(a + i) for i in range(24)] == vals
         P.spegni()
+    # il rifiuto vale solo per `avvio` (regola 10; B2 del revisore esterno, giro 3): durante una scrittura PCIS una
+    # scrittura indiretta in un registro di un core con i bit bassi a 1 e una lettura indiretta di `avvio` vanno
+    P.hw(ind(0, 2, 3333), 0x5555_6666)
+    P.hr(ind(0, 2, 3333))                               # il dato letto (0x20) parte da 0x5555_6666
+    n0 = P.nvc()
+    P.durante([(0, G['OCL_IND_ADDR'], ind(0, 0, 1793)), (0, G['OCL_IND_WLO'], 0x1ABCD), (0, G['OCL_IND_WHI'], 0),
+               (0, G['OCL_IND_CMD'], 1), (0, G['OCL_IND_ADDR'], A_MACCH(1)), (0, G['OCL_IND_CMD'], 0),
+               (1, G['OCL_IND_RLO'], 0)])
+    vals = [0x10000 + 5 * i for i in range(64)]       # 9 battute (il byte 13.600 non è allineato a 64): 7 operazioni
+    P.dma_w(byte(a), parole64(vals))
+    ris = P.durante_ris()
+    assert len(ris) == 7 and ris[6] == 0, ris           # `avvio` si legge 0 (CL.md §1), non il dato di prima
+    assert P.err_cl() == 0 and P.err_m() == 0 and P.nvc() == n0
+    assert P.hr(ind(0, 0, 1793)) == 0x1ABCD and [P.hr(a + i) for i in range(64)] == vals
+    # gli altri registri della macchina durante una scrittura PCIS (B1 dei due revisori, giro 4): VCPL scritto
+    # dall'OCL diretto e indiretto, letto dopo ognuna; `avvio` letto diretto (0); errori (k = 3, bit 0 a 1) scritti
+    M = G['OCL_MACCH']
+    P.w(M, 50)
+    P.durante([(0, M, 77), (1, M, 0), (0, G['OCL_IND_ADDR'], A_MACCH(0)), (0, G['OCL_IND_WLO'], 66),
+               (0, G['OCL_IND_WHI'], 0), (0, G['OCL_IND_CMD'], 1), (1, M, 0), (1, M + 4, 0), (0, M + 12, 0)])
+    vals = [0x0F000 + 3 * i for i in range(80)]        # 11 battute: 9 operazioni
+    n0 = P.nvc()
+    P.dma_w(byte(a), parole64(vals))
+    ris = P.durante_ris()
+    assert len(ris) == 9 and ris[1] == 77 and ris[6] == 66 and ris[7] == 0, ris
+    assert P.err_cl() == 0 and P.err_m() == 0 and P.nvc() == n0 and P.r(M) == 66
+    assert [P.hr(a + i) for i in range(80)] == vals
+    P.w(M, 50)
     # a PCIS fermo lo stesso avvio va
     n0 = P.nvc()
     P.w(0x44, 1)
@@ -554,31 +598,37 @@ def prova_canali():
     assert P.err_cl() == 0 and P.err_m() == 0
     # 5. `avvio` dall'OCL al ciclo 0 (deciso al ciclo dopo: c + 1, c = info[1]) e AW al ciclo d: con l'AW preso
     # entro il ciclo della decisione l'avvio si rifiuta (bit 2) e la scrittura arriva tutta; dopo, l'avvio parte
-    visti = set()
-    for d in range(0, 5):
-        k += 1
-        n0 = P.nvc()
-        _, _, t_aw, c_ocl = canali(5, d, vals(k), vals(0))
-        while P.stato() != 0:
-            m.so.br_tick(m.b, 0, 10)
-        if t_aw <= c_ocl + 1:
-            visti.add('rifiutato')
-            assert P.err_cl() == G['CLE_AVVIO'] and P.nvc() == n0, (d, t_aw, c_ocl, P.err_cl(), P.nvc() - n0)
-            assert [P.hr(A + i) for i in range(8)] == vals(k) and P.err_m() == 0
-        else:
-            visti.add('partito')
-            assert P.err_cl() == 0 and P.nvc() == n0 + 1, (d, t_aw, c_ocl)
-        P.spegni()
-    assert visti == {'rifiutato', 'partito'}, visti
+    for caso in (5, 7):                                 # 7: lo stesso con l'avvio indiretto (0x1C)
+        visti = set()
+        for d in range(0, 5):
+            k += 1
+            n0 = P.nvc()
+            if caso == 7:
+                P.w(G['OCL_IND_ADDR'], A_MACCH(1))
+            _, _, t_aw, c_ocl = canali(caso, d, vals(k), vals(0))
+            while P.stato() != 0:
+                m.so.br_tick(m.b, 0, 10)
+            if t_aw <= c_ocl + 1:
+                visti.add('rifiutato')
+                assert P.err_cl() == G['CLE_AVVIO'] and P.nvc() == n0, (caso, d, t_aw, c_ocl, P.err_cl(), P.nvc() - n0)
+                assert [P.hr(A + i) for i in range(8)] == vals(k) and P.err_m() == 0
+            else:
+                visti.add('partito')
+                assert P.err_cl() == 0 and P.nvc() == n0 + 1, (caso, d, t_aw, c_ocl)
+            P.spegni()
+        assert visti == {'rifiutato', 'partito'}, (caso, visti)
     # 6. `avvio` dall'OCL mentre la scrittura aspetta il dato (P_WDATO), fa le corsie (P_WCORSIE) o aspetta bready
     # (P_BRESP): sempre rifiutato
-    for d in (0, 5, 60):
-        k += 1
-        n0 = P.nvc()
-        canali(6, d, vals(k), vals(0))
-        assert P.err_cl() == G['CLE_AVVIO'] and P.nvc() == n0 and P.stato() == 0, (d, P.err_cl())
-        assert [P.hr(A + i) for i in range(8)] == vals(k)
-        P.spegni()
+    for caso in (6, 8):                                 # 8: lo stesso con l'avvio indiretto
+        for d in (0, 5, 60):
+            k += 1
+            n0 = P.nvc()
+            if caso == 8:
+                P.w(G['OCL_IND_ADDR'], A_MACCH(1))
+            canali(caso, d, vals(k), vals(0))
+            assert P.err_cl() == G['CLE_AVVIO'] and P.nvc() == n0 and P.stato() == 0, (caso, d, P.err_cl())
+            assert [P.hr(A + i) for i in range(8)] == vals(k)
+            P.spegni()
 
 
 def prova_in_corsa():

@@ -1,8 +1,8 @@
 #!/bin/bash
 # G1-G2: tutte le prove da una cartella nuova. Scrive CARTELLA/risultato.txt ed esce con 1 se una prova non dà
 # l'esito atteso (prova_nomi.py passa; prova_nomi.py --rotto passa solo se la versione rotta è presa su ogni chip
-# con copie; prova_largo.sh, prova_largo_piu.sh e prova_pico.sh passano).
-# Tempo: circa 25 minuti su 4 core (compilazioni di PicoRV32 da 2-3 minuti l'una, 15 costruzioni di Verilator).
+# con copie; prova_largo.sh, prova_largo_piu.sh, prova_segno.sh, prova_x.sh, prova_vecchio.sh e prova_pico.sh passano).
+# Tempo: circa 30 minuti su 4 core (MISURATO il 22/12: 1819 s; PicoRV32 776 s, prova_nomi 423 + 398 s).
 # Uso: bash rifai_g12.sh CARTELLA_NUOVA
 set -uo pipefail
 QUI=$(cd "$(dirname "$0")" && pwd)
@@ -26,12 +26,18 @@ passo nomi passa "$PY" -I "$QUI/prova_nomi.py" "$W/nomi" --cicli 200
 passo nomi-rotto passa "$PY" -I "$QUI/prova_nomi.py" "$W/nomi-rotto" --cicli 200 --rotto
 passo largo passa bash "$QUI/prova_largo.sh" "$W/largo" 5000
 passo largo-piu passa bash "$QUI/prova_largo_piu.sh" "$W/largo-piu" 3000
+passo segno passa bash "$QUI/prova_segno.sh" "$W/segno" 5000
+passo x passa bash "$QUI/prova_x.sh" "$W/x" 3000
+passo vecchio passa bash "$QUI/prova_vecchio.sh" "$W/vecchio" 3000
 passo pico passa bash "$QUI/prova_pico.sh" "$W/pico"
 {
   echo "--- prova_nomi"; cat "$W/nomi/prova_nomi.txt"
   echo "--- prova_nomi --rotto"; cat "$W/nomi-rotto/prova_nomi-rotto.txt"
   echo "--- prova_largo"; cat "$W/largo/prova_largo.txt"
   echo "--- prova_largo_piu"; cat "$W/largo-piu/prova_largo_piu.txt"
+  echo "--- prova_segno"; cat "$W/segno/prova_segno.txt"
+  echo "--- prova_x"; cat "$W/x/prova_x.txt"
+  echo "--- prova_vecchio"; cat "$W/vecchio/prova_vecchio.txt"
   echo "--- prova_pico"; cat "$W/pico/prova_pico.txt"
   echo "esito: $e"
 } >> "$R"
