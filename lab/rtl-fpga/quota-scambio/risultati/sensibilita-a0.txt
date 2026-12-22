@@ -1,23 +1,28 @@
-calcolo senza scambio: A2 4605, con queste divisioni 3826 [3717, 3601, 3420, 3620, 3532, 3576, 3826, 3622]; 20 s
-   X 1250: al più 4 lotti per coppia (77 in tutto): P 4103
-   X 1250: al più 7 lotti per coppia (82 in tutto): P 4102
-   X 1250: un lotto per coppia P 4102; un lotto per parola P 4100
-X 1250: P 4102 con le fasi [260, 260, 260, 0, 260, 260, 260, 260], 4362 senza; 56 lotti, al più 7 in uscita e 7 in arrivo; calcolo per FPGA [3865, 3840, 3545, 4102, 3609, 3863, 3899, 3674]; registri di rete 196; 63 s
-   X 2200: al più 4 lotti per coppia (98 in tutto): P 4342
-   X 2200: al più 7 lotti per coppia (139 in tutto): P 4413
-   X 2200: un lotto per coppia P 4599; un lotto per parola P 4401
-X 2200: P 4342 con le fasi [946, 967, 948, 0, 953, 965, 955, 930], 5309 senza; 98 lotti, al più 28 in uscita e 28 in arrivo; calcolo per FPGA [3924, 3852, 3527, 4294, 3505, 3860, 3831, 3747]; registri di rete 178; 101 s
-   X 3150: al più 4 lotti per coppia (224 in tutto): P 5250
-   X 3150: al più 7 lotti per coppia (384 in tutto): P 5182
-   X 3150: un lotto per coppia P 5550; un lotto per parola P 5105
-X 3150: P 5182 con le fasi [1357, 1353, 1375, 0, 1348, 1349, 1351, 1369], 6555 senza; 384 lotti, al più 49 in uscita e 49 in arrivo; calcolo per FPGA [3816, 4158, 3636, 5087, 3672, 3893, 3864, 3806]; registri di rete 195; 135 s
-   X 4000: al più 4 lotti per coppia (224 in tutto): P 6220
-   X 4000: al più 7 lotti per coppia (386 in tutto): P 6030
-   X 4000: un lotto per coppia P 6398; un lotto per parola P 5956
-   FPGA 3: core [77] con troppi registri di rete; margine 400: 217, P 6030
-X 4000: P 6030 con le fasi [1380, 1372, 1390, 0, 1371, 1371, 1375, 1388], 7418 senza; 386 lotti, al più 49 in uscita e 49 in arrivo; calcolo per FPGA [3744, 4161, 3662, 5953, 3528, 4071, 3785, 3896]; registri di rete 217; 168 s
-cammino più lungo da un arrivo a un invio, per FPGA: [1563, 1538, 1539, 1757, 1538, 1539, 1846, 1549]; istruzioni nel core più carico 3178
-X 1250: nessun calendario sotto 3178 (giro fra FPGA 3064, calcolo 3178)
-X 2200: nessun calendario sotto 4014 (giro fra FPGA 4014, calcolo 3178)
-X 3150: nessun calendario sotto 4964 (giro fra FPGA 4964, calcolo 3178)
-X 4000: nessun calendario sotto 5814 (giro fra FPGA 5814, calcolo 3178)
+calcolo senza scambio: A2 4605, con queste divisioni 3826 [3717, 3601, 3420, 3620, 3532, 3576, 3826, 3622]; 17 s
+   X 1250: al più 4 lotti per coppia (56 in tutto): P 4161
+   X 1250: al più 7 lotti per coppia (56 in tutto): P 4161
+   X 1250: un lotto per coppia P 4161; un lotto per parola P 4161
+X 1250: P 4161 con le fasi [140, 140, 140, 0, 140, 140, 140, 140], 4301 senza; 56 lotti, al più 7 in uscita e 7 in arrivo; calcolo per FPGA [3998, 3873, 3538, 4161, 3585, 3905, 3848, 3740]; registri di rete 196; 52 s
+   X 1250: mandando anche le 2949 parole che nessuno legge: P 4286
+   X 2200: al più 4 lotti per coppia (98 in tutto): P 4361
+   X 2200: al più 7 lotti per coppia (140 in tutto): P 4338
+   X 2200: un lotto per coppia P 4589; un lotto per parola P 4400
+X 2200: P 4338 con le fasi [912, 897, 917, 0, 906, 911, 889, 917], 5255 senza; 140 lotti, al più 49 in uscita e 49 in arrivo; calcolo per FPGA [4081, 3873, 3544, 4312, 3477, 3904, 3848, 3740]; registri di rete 228; 87 s
+   X 2200: mandando anche le 2949 parole che nessuno legge: P 4939
+   X 3150: al più 4 lotti per coppia (224 in tutto): P 5269
+   X 3150: al più 7 lotti per coppia (392 in tutto): P 5172
+   X 3150: un lotto per coppia P 5540; un lotto per parola P 5137
+X 3150: P 5172 con le fasi [1337, 1345, 1355, 0, 1336, 1340, 1345, 1344], 6527 senza; 392 lotti, al più 49 in uscita e 49 in arrivo; calcolo per FPGA [3943, 4163, 3708, 5062, 3612, 3946, 3882, 3829]; registri di rete 193; 121 s
+   X 3150: mandando anche le 2949 parole che nessuno legge: P 5428
+   X 4000: al più 4 lotti per coppia (224 in tutto): P 6235
+   X 4000: al più 7 lotti per coppia (392 in tutto): P 6022
+   X 4000: un lotto per coppia P 6389; un lotto per parola P 5985
+   FPGA 3: core [77] con troppi registri di rete; margine 400: 278, P 6022
+   FPGA 3: core [77] con troppi registri di rete; margine 200: 255, P 6022
+X 4000: P 6022 con le fasi [1389, 1395, 1405, 0, 1386, 1392, 1396, 1395], 7427 senza; 392 lotti, al più 49 in uscita e 49 in arrivo; calcolo per FPGA [3882, 4203, 3655, 5906, 3554, 4118, 3872, 3929]; registri di rete 255; 153 s
+   X 4000: mandando anche le 2949 parole che nessuno legge: P 6022
+calcolo: istruzioni nel core più carico 3178, cammino più lungo 1871
+X 1250: nessun calendario sotto 3178 (decide il calcolo)
+X 2200: nessun calendario sotto 3707 (giro di 3 parole fra le FPGA)
+X 3150: nessun calendario sotto 4657 (giro di 3 parole fra le FPGA)
+X 4000: nessun calendario sotto 5507 (giro di 3 parole fra le FPGA)

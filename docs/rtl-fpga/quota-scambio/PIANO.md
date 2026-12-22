@@ -96,5 +96,5 @@ esistono; è nuovo solo il pezzo che li lega.
 - il limite sull'anello fra le FPGA è un programma a parte (`limite.py`).
 
 **Cambiato strada facendo.** Il passo 6 (spostare di nuovo il lavoro tagliando alberi) è stato provato e scartato: 5.612 cicli, ma in tre FPGA non stanno i registri di
-rete o il programma. Al suo posto `ridividi.py`: prima si divide fra i core il lavoro urgente, poi il resto. X usati: 2.666 (1.878 di trasporto + 788) e 1.700 (890 + 810), coperti dallo
-scambio più lungo visto sull'RTL, non dal limite alto del caricatore (che con più lotti sale).
+rete o il programma. Al suo posto `ridividi.py`: prima si divide fra i core il lavoro urgente, poi il resto. X usati: 2.666 (1.878 di trasporto + 788) e 1.700 (890 + 810). Non coprono il
+limite alto del caricatore (che con più lotti sale): decide l'RTL, che con il trasporto più alto (2.032 e 982) deve dare a regime gli stessi cicli del calendario. Il conto finale in awk è `conto.awk`.

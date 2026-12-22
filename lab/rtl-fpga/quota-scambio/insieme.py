@@ -72,6 +72,9 @@ def main():
         lunghi = np.bincount(s.da, minlength=F).max(), np.bincount(s.a, minlength=F).max()
         print(f'X {X}: P {P} con le fasi {m["fase"].tolist()}, {m["P0"]} senza; {s.n} lotti, al più {lunghi[0]} in uscita e {lunghi[1]} in arrivo; '
               f'calcolo per FPGA {m["fine"].tolist()}; registri di rete {max(int(registri_rete(g, t[g.f.p]).max()) for g in grafi)}; {time.time() - t0:.0f} s', flush=True)
+        if not x.oggi:
+            tutte, n = s.con_non_lette(t, m, X)
+            print(f'   X {X}: mandando anche le {n} parole che nessuno legge: P {tutte}', flush=True)
         with open(f'{x.uscita}-X{X}.pkl', 'wb') as h:
             pickle.dump(dict(v=P, parola=P_parola, solo=solo, div=list(divs), scad=scad, t=t, X=X, vcpl=max(vcpl), m=m, lotto=s.lotto, da=s.da, a=s.a, n=s.n,
                              g=[dict(xs=g.xs, casella=g.casella, xr=g.xr, xr_parola=g.xr_parola, core=g.core) for g in grafi]), h)

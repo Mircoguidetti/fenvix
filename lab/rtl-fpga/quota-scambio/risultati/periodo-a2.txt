@@ -1,9 +1,17 @@
-calcolo senza scambio: A2 4450, con queste divisioni 4095 [4095, 3723, 3575, 3663, 3740, 3378, 3624, 3402]; 19 s
-   X 2666: al più 4 lotti per coppia (224 in tutto): P 4676
-   X 2666: al più 7 lotti per coppia (392 in tutto): P 4681
-   X 2666: un lotto per coppia P 5001; un lotto per parola P 4568
-X 2666: P 4676 con le fasi [1160, 1167, 1138, 0, 1149, 1159, 1161, 1161], 5840 senza; 224 lotti, al più 28 in uscita e 28 in arrivo; calcolo per FPGA [4106, 3767, 3830, 4555, 4087, 3696, 3923, 3832]; registri di rete 225; 48 s
-   X 1700: al più 4 lotti per coppia (56 in tutto): P 4268
-   X 1700: al più 7 lotti per coppia (56 in tutto): P 4268
-   X 1700: un lotto per coppia P 4268; un lotto per parola P 4268
-X 1700: P 4268 con le fasi [466, 466, 466, 0, 466, 466, 466, 466], 4734 senza; 56 lotti, al più 7 in uscita e 7 in arrivo; calcolo per FPGA [4108, 3772, 3898, 4268, 3773, 3677, 3871, 3639]; registri di rete 223; 82 s
+calcolo senza scambio: A2 4450, con queste divisioni 4095 [4095, 3723, 3575, 3663, 3740, 3378, 3624, 3402]; 20 s
+   X 2666: al più 4 lotti per coppia (224 in tutto): P 4778
+   X 2666: al più 7 lotti per coppia (391 in tutto): P 4647
+   X 2666: un lotto per coppia P 4990; un lotto per parola P 4570
+   FPGA 3: core [50] con troppi registri di rete; margine 400: 243, P 4647
+X 2666: P 4647 con le fasi [1386, 1378, 1366, 0, 1362, 1386, 1376, 1382], 6033 senza; 391 lotti, al più 49 in uscita e 49 in arrivo; calcolo per FPGA [4102, 3852, 3845, 4623, 3904, 3778, 3887, 3782]; registri di rete 243; 52 s
+   X 2666: mandando anche le 2949 parole che nessuno legge: P 5172
+   X 1700: al più 4 lotti per coppia (56 in tutto): P 4325
+   X 1700: al più 7 lotti per coppia (56 in tutto): P 4325
+   X 1700: un lotto per coppia P 4325; un lotto per parola P 4325
+X 1700: P 4325 con le fasi [389, 389, 389, 0, 389, 389, 389, 389], 4714 senza; 56 lotti, al più 7 in uscita e 7 in arrivo; calcolo per FPGA [4108, 3826, 3877, 4325, 3807, 3640, 3873, 3652]; registri di rete 223; 85 s
+   X 1700: mandando anche le 2949 parole che nessuno legge: P 4737
+   X 0: al più 4 lotti per coppia (56 in tutto): P 4156
+   X 0: al più 7 lotti per coppia (56 in tutto): P 4156
+   X 0: un lotto per coppia P 4156; un lotto per parola P 4156
+X 0: P 4156 con le fasi [0, 0, 0, 0, 0, 0, 0, 0], 4156 senza; 56 lotti, al più 7 in uscita e 7 in arrivo; calcolo per FPGA [4156, 3740, 3587, 3721, 3731, 3480, 3695, 3429]; registri di rete 212; 119 s
+   X 0: mandando anche le 2949 parole che nessuno legge: P 4156

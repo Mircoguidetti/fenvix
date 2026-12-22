@@ -1,3 +1,3 @@
-cammino più lungo da un arrivo a un invio, per FPGA: [1563, 1538, 1539, 1757, 1538, 1539, 1846, 1549]; istruzioni nel core più carico 3178
-X 1700: nessun calendario sotto 3514 (giro fra FPGA 3514, calcolo 3178)
-X 2666: nessun calendario sotto 4480 (giro fra FPGA 4480, calcolo 3178)
+calcolo: istruzioni nel core più carico 3178, cammino più lungo 1871
+X 1700: nessun calendario sotto 3207 (giro di 3 parole fra le FPGA)
+X 2666: nessun calendario sotto 4173 (giro di 3 parole fra le FPGA)

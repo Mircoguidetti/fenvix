@@ -43,7 +43,7 @@ def entrate(f, modo, peso_max=None):
     """per ogni parola che arriva, i core che la prendono con XRCV (gli altri la ricevono con un SEND dal primo).
     'tutti': ogni core che la legge. 'uno': un core solo, quello meno carico fra chi la legge, o il più scarico della FPGA se tutti
     i lettori hanno già più lavoro di `peso_max`; il carico tiene conto delle XRCV e dei SEND già dati."""
-    carico = collections.Counter(f.carico)
+    carico, veri = collections.Counter(f.carico), sorted(f.carico)       # solo i core con lavoro: il toro 10 x 10 ha 4 posti vuoti
     posti = collections.Counter()
     out = {}
     for x in sorted(f.lettori, key=lambda x: (len(f.lettori[x]), x)):
@@ -54,7 +54,7 @@ def entrate(f, modo, peso_max=None):
             costo = lambda c: carico[c] + 1 + len(chi) - (c in chi)
             c = min(chi, key=lambda c: (posti[c] >= 250, costo(c), c))
             if peso_max is not None and (costo(c) > peso_max or posti[c] >= 250):
-                c = min(range(f.NX * f.NY), key=lambda c: (posti[c] >= 250, costo(c), c))
+                c = min(veri, key=lambda c: (posti[c] >= 250, costo(c), c))
             scelti = [c]
         for c in scelti:
             carico[c] += 1
@@ -177,6 +177,21 @@ class Scambio:
             else:                                       # senza XRCV (il core di oggi) i valori servono dal ciclo 0
                 r[self.a == p] = 0
         return fine, s, r
+
+    def con_non_lette(self, t, m, X):
+        """il periodo se si mandano anche le parole che nessuna istruzione legge (come fa il compilatore di oggi), nei lotti già fatti:
+        ognuna nel primo lotto della sua coppia che parte dopo di lei, o nell'ultimo, che allora parte più tardi. Torna (P, parole)."""
+        s, quante = m['s'].copy(), 0
+        for g in self.g:
+            for x, (o, casella) in g.f.arrivi.items():
+                if x in g.f.lettori:
+                    continue
+                quante += 1
+                suoi = np.where((self.da == o) & (self.a == g.f.p))[0]
+                quando = int(t[o][self.g[o].xs[self.g[o].casella == casella][0]])
+                ultimo = suoi[m['s'][suoi].argmax()]
+                s[ultimo] = max(s[ultimo], quando)
+        return periodo_fasi(self.matrice(s, m['r'], X), int(m['fine'].max()))[0], quante
 
     def matrice(self, s, r, X):
         w = np.full((F, F), MENO, np.int64)

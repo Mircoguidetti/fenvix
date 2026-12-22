@@ -2,7 +2,7 @@
 1. con nessuno scambio lista.cpp dà gli stessi tempi di `calendario._calendario`, nodo per nodo, su una FPGA vera di Rocket;
 2. `periodo_fasi` contro la media massima sui giri di FPGA, contati uno per uno, su matrici a caso;
 3. guasti messi apposta in un calendario vero: `verifica` e `verifica_lotti` li devono prendere tutti;
-4. `raggruppa` (parole in lotti) contro tutte le scelte possibili, `media_massima` (limite) contro tutti i giri, su casi piccoli.
+4. `raggruppa` (parole in lotti) contro tutte le scelte possibili, `limite.py` contro tutti i giri di parole, su casi piccoli.
 """
 import itertools
 import random
@@ -13,7 +13,7 @@ import numpy as np
 
 import rete
 import scambio
-from limite import NIENTE, media_massima
+from limite import Parole
 from rete import COPIA, GIRA, INVIO, L, OP, SCRIVI, XINVIO, XRCV
 from verifica import troppo, verifica, verifica_lotti
 
@@ -102,7 +102,7 @@ def guasti(f):
 
 
 def gruppi(n=300):
-    """`raggruppa` contro tutti i modi di tagliare la fila delle parole; `media_massima` contro tutti i giri di 3 FPGA, provati uno a uno."""
+    """`raggruppa` contro tutti i modi di tagliare la fila delle parole; il limite contro tutti i giri di parole."""
     r = random.Random(4)
     for _ in range(n):
         N, k = r.randint(1, 8), r.randint(1, 4)
@@ -117,20 +117,24 @@ def gruppi(n=300):
                      for q in range(min(k, N)) for c in itertools.combinations(range(1, N), q))
         assert attesa == meglio, (s, scad, k, attesa, meglio)
         assert all(nuove[j] == min(scad[i] for (_o, i, _g), q in sc.lotto.items() if q == j) for j in range(sc.n))
-    for _ in range(20):
-        D, X = np.full((scambio.F,) * 3, NIENTE), r.randint(0, 3000)
-        for p, i, j in itertools.permutations(range(3)):
-            D[p, i, j] = r.randint(0, 2000)
-        for p, i in itertools.permutations(range(3), 2):
-            D[p, i, i] = r.randint(0, 2000)
-        # giri sugli archi (i, p) -> (p, j): al più 6 archi fra 3 FPGA
-        archi, meglio = list(itertools.permutations(range(3), 2)), -1.
-        for q in range(2, 7):
-            for giro in itertools.permutations(archi, q):
-                if all(a[1] == b[0] for a, b in zip(giro, giro[1:] + giro[:1])):
-                    meglio = max(meglio, sum(int(D[a[1], a[0], b[1]]) + L + X for a, b in zip(giro, giro[1:] + giro[:1])) / q)
-        assert media_massima(D, X) == int(np.ceil(meglio)), (meglio, media_massima(D, X))
-    print(f'4. lotti: {n} casi a caso, uguale alla scelta migliore provandole tutte; limite sui giri di FPGA: 20 casi uguali')
+    # limite: FPGA finte con 2-3 parole per verso e cammini a caso, contro tutti i giri semplici fra le parole
+    for prova in range(60):
+        k, X = r.randint(1, 3), r.randint(0, 3000)
+        cam = {(p, x, s): r.randint(14, 2000) for p in range(2) for x in range(k) for s in range(k) if r.random() < .7}
+        if prova == 0:                                  # il caso del revisore: contato sulle coppie dava 3.680
+            k, X, cam = 2, 2666, {(0, 0, 0): 1000, (0, 1, 1): 14, (1, 0, 1): 1000, (1, 1, 0): 14}
+        grafi = [rete.Grafo(types.SimpleNamespace(p=p, NX=3, NY=2, arrivi={x: (1 - p, x) for x in range(k)}, xinvii=[(k + s, s) for s in range(k)]),
+                            dict(core=list(range(2 * k)), tipo=[XRCV] * k + [XINVIO] * k, dest=[-1] * 2 * k, h=[0] * 2 * k, val=list(range(2 * k))),
+                            [(x, k + s, c) for (q, x, s), c in cam.items() if q == p], [(x, x) for x in range(k)]) for p in range(2)]
+        nodi, meglio = [(p, x) for p in range(2) for x in range(k)], 100.
+        for q in range(2, 2 * k + 1, 2):
+            for giro in itertools.permutations(nodi, q):        # (p, x) -> (1 - p, s): da XRCV di x in p a XSEND di s, che è la parola s di 1 - p
+                pesi = [cam.get((a[0], a[1], b[1])) if a[0] != b[0] else None for a, b in zip(giro, giro[1:] + giro[:1])]
+                if None not in pesi:
+                    meglio = max(meglio, sum(pesi) / q + L + X)
+        assert Parole(grafi).limite(X, 100)[0] == int(np.ceil(meglio - 1e-9)), (cam, X, meglio)
+        assert prova or meglio == 3187, meglio
+    print(f'4. lotti: {n} casi a caso, uguale alla scelta migliore provandole tutte; limite: 60 casi a caso, uguale al giro peggiore provandoli tutti')
 
 
 if __name__ == '__main__':

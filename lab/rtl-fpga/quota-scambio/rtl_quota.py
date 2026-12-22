@@ -95,6 +95,11 @@ def main():
           f'di consegna {max(map(len, car.consegna.values()))}, coda degli XSEND {max(car.picco.values())}; {time.time() - t0:.0f} s', flush=True)
     per, scambio, conti = rtl(car, T)
     print(f'RTL: {per:.1f} cicli veri per Vcycle a regime, scambio più lungo {scambio}, corse {conti}; {time.time() - t0:.0f} s')
+    if scambio > d['X']:            # non è un errore: conta solo se allunga il periodo, cioè se il lotto lungo non aveva margine
+        print(f'uno scambio è durato più dei {d["X"]} cicli del calendario')
+    if per != P:
+        print(f'NON TORNA: il calendario dice {P} cicli')
+        sys.exit(1)
 
 
 if __name__ == '__main__':
