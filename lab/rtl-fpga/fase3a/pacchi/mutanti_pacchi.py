@@ -71,6 +71,86 @@ def m_uguali_senza_dove(v):
     return lambda g, dove=None, escludi=frozenset(): v(g, None, escludi)
 
 
+def m_niente_con_f48(v):          # niente pacchi quando F è 4 o 8 (06c, mutante A)
+    def comp(f, F, *, pacchi=False, **kw):
+        if pacchi and F in (4, 8):
+            vecchio = CP.non_accettati
+            CP.non_accettati = lambda f_, contatori: set(contatori)
+            try:
+                return v(f, F, pacchi=pacchi, **kw)
+            finally:
+                CP.non_accettati = vecchio
+        return v(f, F, pacchi=pacchi, **kw)
+    return comp
+
+
+def m_solo_r1(v):                 # si impacchetta solo il contatore del caso R1 (06c, mutante B)
+    return lambda f, contatori: set(contatori) - {'x/tl2axi4/count_1'}
+
+
+def m_anticipa_per_nome(v):       # i registri anticipa/<n> abbinati per nome e non per ordine (06b, M2)
+    def fissa(g, oggi, rinomina, pacchi):
+        bp = oggi['blocco_pozzo']
+        chiavi = [('r', d['nome']) for d in g.regs.values()] + [('m', d['nome']) for d in g.mems.values()] + \
+                 [('o', j) for j in range(len(g.uscite))]
+        m = {}
+        for t, n in chiavi:
+            base = rinomina.get(n, n) if t == 'r' else n
+            if t == 'r' and base in pacchi:
+                m[(t, n)] = pacchi[base]
+            else:
+                m[(t, n)] = bp.get((t, base), 0)
+        return m
+    return fissa
+
+
+def m_bus_senza_zeri(v):          # bus_ignorati senza il controllo degli zeri davanti (08b M1)
+    def bi(f):
+        ign, bus = set(), {}
+        for d in f.regs.values():
+            n = d['nome']
+            if IP.CONTATORE not in n:
+                continue
+            m = IP.NOME.fullmatch(n)
+            if not m:
+                ign.add(n)
+                continue
+            bus.setdefault(m.group(1), []).append((m.group(2), n))
+        for _p, xs in bus.items():
+            idx = [0 if k is None else int(k) for k, _n in xs]
+            if len(set(idx)) != len(idx) or sorted(idx) != list(range(len(idx))):
+                ign |= {n for _k, n in xs}
+        return ign
+    return bi
+
+
+def m_fuori_regola_non_ignorati(v):   # i nomi fuori regola non vanno in ign (08b M1)
+    def bi(f):
+        fuori = {d['nome'] for d in f.regs.values() if IP.CONTATORE in d['nome'] and not IP.NOME.fullmatch(d['nome'])}
+        return v(f) - fuori
+    return bi
+
+
+def m_interni_accettati(v):       # non_accettati senza il controllo `interno` (08b M1)
+    def na(f, contatori):
+        ids = {i for i, d in f.regs.items() if d['nome'] in contatori}
+        no = {d['next'] for d in f.regs.values() if d['next'] in ids}
+        no |= {x for _n, x in f.uscite if x in ids}
+        for d in f.mems.values():
+            for w in d['scritture']:
+                no |= ids & set(w)
+        return {f.regs[i]['nome'] for i in no}
+    return na
+
+
+def m_alfa_ignorato(v):           # alfa dato non usato per d0 (08b B1)
+    def comp(f, F, *, pacchi=False, **kw):
+        if pacchi:
+            kw.pop('alfa', None)
+        return v(f, F, pacchi=pacchi, **kw)
+    return comp
+
+
 def m_tutti(v):
     return lambda f, contatori: set(contatori)
 
@@ -136,6 +216,13 @@ MUTANTI = [
     ('spenta con catene spente', CP, 'compila_fpga_pacchi', m_spenta_catene),
     ('controllo dell impronta tolto', CP, 'compila_fpga_pacchi', m_senza_impronta),
     ('niente impacchettato (tutti non accettati)', CP, 'non_accettati', m_tutti),
+    ('niente pacchi con F 4 o 8', CP, 'compila_fpga_pacchi', m_niente_con_f48),
+    ('solo il contatore del caso R1', CP, 'non_accettati', m_solo_r1),
+    ('anticipa/<n> abbinati per nome', CP.MS, 'fissa_per', m_anticipa_per_nome),
+    ('zeri davanti non controllati', CP, 'bus_ignorati', m_bus_senza_zeri),
+    ('nomi fuori regola non ignorati', CP, 'bus_ignorati', m_fuori_regola_non_ignorati),
+    ('contatori interni accettati', CP, 'non_accettati', m_interni_accettati),
+    ('alfa ignorato', CP, 'compila_fpga_pacchi', m_alfa_ignorato),
 ]
 
 

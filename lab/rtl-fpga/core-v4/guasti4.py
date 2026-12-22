@@ -50,13 +50,10 @@ GUASTI = {
     'Rd compreso': (C, "{1'b0, r} < rd_doppi", "{1'b0, r} <= rd_doppi"),
     'Rnd compreso': (C, "{1'b0, r[7:0]} < rnd", "{1'b0, r[7:0]} <= rnd"),
     'zona della rete mai doppia': (C, "r[10:8] == 3'b111 && {1'b0", "1'b0 && {1'b0"),
-    'campo rd: anche XSEND': (C, "op != LST && op != XSEND", "op != LST"),
-    'campo rd: LST gira': (C, "op != NOP && op != LST && op != XSEND", "op != NOP && op != XSEND"),
     'campo a: anche SET': (C, "op != NOP && op != SET && op != XRCV", "op != NOP && op != XRCV"),
     'campo a: anche XRCV': (C, "op != SET && op != XRCV", "op != SET"),
     'campo b: anche SLICE': (C, "op == SRA || op == SLICE ||", "op == SRA ||"),
     'campo b: anche SEND': (C, "\n                                   op == SEND || op == XSEND)", " op == XSEND)"),
-    'campo b: anche XSEND': (C, "op == SEND || op == XSEND)", "op == SEND)"),
     'campo c: non la LST': (C, "op == MUX || op == LST || op == LUT", "op == MUX || op == LUT"),
     'campo c: non la MUX': (C, "op == SUBB || op == MUX", "op == SUBB"),
     'campo d mai': (C, "registri[0] = op == LUT", "registri[0] = 1'b0"),
@@ -64,7 +61,6 @@ GUASTI = {
     'parità mai girata': (C, "(togli && prossima.primo) ? ~par : par", "par"),
     'parità in ritardo di un periodo': (C, "prossima.gira & {5{par_n}}", "prossima.gira & {5{par}}"),
     'XRCV: copia sbagliata': (C, "{s1_imm[5 +: CB-1], s1_par}", "{s1_imm[5 +: CB-1], ~s1_par}"),
-    'XRCV: parità della testa di dopo': (C, "s1_imm[5 +: CB-1], s1_par}", "s1_imm[5 +: CB-1], par}"),
     # ------------------------------------------------ periodi attaccati, pausa
     'il programma non riparte': (C, "pc <= ultima_pc ? '0 : pc + 1'b1", "pc <= pc + 1'b1"),
     'la prima parola non aspetta il periodo': (C, "(c_n != 0) && (inizia || !prossima.primo)", "(c_n != 0)"),
@@ -99,13 +95,11 @@ GUASTI = {
     'fermata senza maschera': (S, "|(ferm_w & maschera)", "|ferm_w"),
     'fermata: posto sbagliato': (S, "f_ferma[j[0]]) || (n_corsa", "f_ferma[~j[0]]) || (n_corsa"),
     'fermata: resta per dopo': (S, "if (chiude) f_v[j[0]] <= 1'b0;", ""),
-    'fermata: resta per la corsa dopo': (S, "if (prep_inizio) f_v <= '0;\n      else begin", "begin"),
     'parola della fermata non tenuta': (S, "parola <= f_w[j[0]]", "parola <= f_w[~j[0]]"),
     'un Vcycle in più': (S, "n_corsa + 1 == n_vcycle", "n_corsa == n_vcycle"),
     'j fermo': (S, "if (chiude) j <= j + 1;", ""),
     'apertura prima del tempo': (S, "assign j_ap_su = r_j[DP-1]", "assign j_ap_su = chiude"),
     'scolo: non aspetta la pipeline': (S, "s_cnt <= 16'(NSCOLO)", "s_cnt <= 16'd0"),
-    'scolo: non aspetta la raccolta': (S, "racc_vuota && cons_ferma", "cons_ferma"),
     'scolo: non aspetta la consegna': (S, "racc_vuota && cons_ferma", "racc_vuota"),
     'scolo: non aspetta gli stati': (S, "cons_ferma && attesi == 0", "cons_ferma"),
     'conti del credito letti sbagliati': (S, "assign v_n = viaggio[v_l]", "assign v_n = occupati[v_l] + 3'd1"),
@@ -169,13 +163,20 @@ GUASTI = {
     'host: cassetta, copie scambiate': (C, "cw_a[CB-1:0] : h_off[CB-1:0]", "cw_a[CB-1:0] : h_off[CB-1:0] ^ 1'b1"),
     'host: j non scritto nell\'apertura': (S, "j <= j_wd; j_ap <= j_wd;", "j <= j_wd;"),
 }
+# Cambi provati che nessuna prova può vedere, perché non cambiano niente: non sono guasti.
+#   zone doppie, `rd` per LST e XSEND e `b` per XSEND: quelle istruzioni non usano il campo, che giri o no;
+#   XRCV con la parità `par` al posto di `s1_par`: diverse solo se una XRCV è emessa nell'ultimo ciclo del periodo, e il
+#   contratto lo vieta (t + L <= VCPL). `s1_par` servirà con V = 2, dove si può;
+#   f_v non azzerato all'avvio: con V = 1 la parola di ogni Vcycle chiuso è già stata tolta, e in scolo le fermate si buttano;
+#   lo scolo che non aspetta la raccolta: prima di un'altra corsa l'host aspetta tutte le uscite e tutte le FPGA ferme (ISA §5.6),
+#   e ogni FPGA ferma ha già ricevuto fermate e stati: la raccolta di chiunque è già vuota. Il controllo resta come difesa.
 # prove di ogni guasto, dalla più rapida: circuiti e densi piccoli, poi le dirette
 PICCOLE = [(P.caso_circuito, (s, P.CONF[0]), {}) for s in range(20)] + [(P.caso_denso, (s, P.CONF[0]), {}) for s in range(8)]
 SECONDE = [(P.caso_partenza, (s, P.CONF[0], j, c), {}) for s, (j, c) in enumerate([(7, 65533), (2 ** 32 - 5, 65535), (2 ** 32 - 1, 7)])] + \
           [(P.caso_ricarica, (0, P.CONF[0]), {}), (P.caso_comandi, (0, P.CONF[0]), {}), (P.caso_comandi, (1, P.CONF[0]), {})] + \
-          [(P.caso_consegna_a_meta, (s, P.CONF[0]), {}) for s in range(12)] + [(P.caso_senza_pause, (s, P.CONF[0]), {}) for s in range(6)] + \
+          [(P.caso_ingressi, (s, P.CONF[0], s % 4 == 0), {}) for s in range(16)] + [(P.caso_uscite, (s, P.CONF[0]), {}) for s in range(16)] + [(P.caso_senza_pause, (s, P.CONF[0]), {}) for s in range(6)] + \
           [(P.caso_corto, (0, P.CONF[0], q), {}) for q in (1, 2, 5)] + [(P.caso_rifiuti, (0, P.CONF[0]), {})]
-TERZE = [(P.caso_denso, (s, P.CONF[1]), {}) for s in range(16)] + [(P.caso_consegna_a_meta, (s, P.CONF[1]), {}) for s in range(8)] + \
+TERZE = [(P.caso_denso, (s, P.CONF[1]), {}) for s in range(16)] + [(P.caso_ingressi, (s, P.CONF[1], s % 2 == 0), {}) for s in range(8)] + \
         [(P.caso_senza_pause, (s, P.CONF[1]), {}) for s in range(6)] + [(P.caso_corto, (1, P.CONF[1], q), {}) for q in (1, 2, 3, 5)]
 QUARTE = [(P.caso_denso, (s, P.CONF[2]), {}) for s in range(12)] + \
          [(P.caso_errori, (1, P.CONF[3], q), {}) for q in ('x', 'y', 'arrivi', 'vuota', 'piena', 'secca', 'arrivo')]

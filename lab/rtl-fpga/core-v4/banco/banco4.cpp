@@ -57,6 +57,7 @@ struct Scheda {                                             // una FPGA vista da
     std::vector<int> arrivi, partenze;                      // numero locale -> globale
     bool chiede_lettura = false; size_t comando = 0;
     bool rx = false;
+    int64_t scritto[3] = {-1, -1, -1};                      // N, maschera e ingressi fermi come sono nella macchina
 };
 
 struct Banco {
@@ -402,9 +403,10 @@ struct Banco {
         prossimo.assign(m->lotti.size(), j0);
         for (int f = 0; f < m->F; f++) {
             Scheda &x = s[f];
-            scrivi(f, MACCHINA | G_N, N);
-            scrivi(f, MACCHINA | G_MASCHERA, maschera);
-            scrivi(f, MACCHINA | G_FERMI, modo == 0);
+            // solo i registri che cambiano: una corsa può ripartire al ciclo dopo che la FPGA si è fermata
+            const uint64_t v[3] = {N, maschera, modo == 0};
+            const uint32_t reg[3] = {G_N, G_MASCHERA, G_FERMI};
+            for (int i = 0; i < 3; i++) if (x.scritto[i] != (int64_t)v[i]) { scrivi(f, MACCHINA | reg[i], v[i]); x.scritto[i] = (int64_t)v[i]; }
             x.avvio = n + caso(0, sfalsa); x.partita = x.emesso = false;
             x.jj = j0; x.tt = 0; x.ip = 0;
         }
@@ -437,8 +439,9 @@ struct Banco {
         for (int f = 0; f < m->F; f++) {
             if (s[f].t->o_j != fine || s[f].jj != fine || s[f].tt)
                 throw Errore{qui(f) + "si è fermata con j = " + std::to_string(s[f].t->o_j) + ", il modello con " + std::to_string(fine)};
+            // (metà delle volte: ogni lettura è un ciclo in più prima della corsa dopo)
             for (auto &g2 : s[f].giro) if (!g2.empty()) throw Errore{qui(f) + "effetti che non sono mai arrivati"};
-            if (m->ferma && (int)leggi(f, MACCHINA | G_PAROLA) != m->storia.back().parola)
+            if (m->ferma && n % 2 && (int)leggi(f, MACCHINA | G_PAROLA) != m->storia.back().parola)
                 throw Errore{qui(f) + "parola della fermata sbagliata nel registro"};
         }
         if (uscite_avute.size() > (size_t)(fine - j0)) throw Errore{"uscite di Vcycle in più"};

@@ -90,9 +90,24 @@ def porte_da_verilog(file_v, top):
     porte = {}
     for n in cima[0].get('stmtsp', []):          # le porte sono dichiarazioni dirette del modulo
         if isinstance(n, dict) and n.get('type') == 'VAR' and n.get('isPrimaryIO'):
-            tipo = tipi.get(n.get('dtypep'), {})
+            # un tipo con nome (typedef, anche in un package o uno dentro l'altro; enum; parametro di tipo) non ha
+            # l'intervallo: si segue fino al tipo che lo ha (revisori del giro 3). REFDTYPE e PARAMTYPEDTYPE hanno in
+            # dtypep il tipo già risolto, ENUMDTYPE ha in refDTypep il tipo di base.
+            tipo, segno, visti = tipi.get(n.get('dtypep'), {}), False, set()
+            while tipo and not tipo.get('range') and tipo.get('addr') not in visti:
+                visti.add(tipo.get('addr'))
+                segno = segno or bool(tipo.get('signed'))
+                t = tipo.get('type')
+                if t in ('REFDTYPE', 'PARAMTYPEDTYPE'):
+                    dopo = tipo.get('dtypep') if tipo.get('dtypep') != tipo.get('addr') else tipo.get('refDTypep')
+                elif t == 'ENUMDTYPE':
+                    dopo = tipo.get('refDTypep')
+                else:
+                    break
+                tipo = tipi.get(dopo, {})
+            segno = segno or bool(tipo.get('signed'))
             m = re.fullmatch(r'(-?\d+):(-?\d+)', str(tipo.get('range') or ''))
-            porte[n['name']] = (bool(tipo.get('signed')), (int(m.group(1)), int(m.group(2))) if m else None)
+            porte[n['name']] = (segno, (int(m.group(1)), int(m.group(2))) if m else None)
     return porte
 
 
@@ -137,7 +152,9 @@ def controlla_programma(p, ingressi, uscite):
 
 
 def _decl(w, segno=False, intervallo=None):
-    if intervallo and abs(intervallo[0] - intervallo[1]) + 1 == w and (w > 1 or intervallo != (0, 0)):
+    # anche [0:0] scritto nel sorgente resta [0:0]: senza intervallo `dut.q[0]` non si costruisce (revisore gstack
+    # del giro 3); per una porta di 1 bit senza intervallo Verilator non dà `range`
+    if intervallo and abs(intervallo[0] - intervallo[1]) + 1 == w:
         rng = f'[{intervallo[0]}:{intervallo[1]}] '
     else:
         rng = f'[{w - 1}:0] ' if w > 1 else ''
@@ -203,6 +220,10 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi):
           '  // al fronte: gli ingressi letti qui sono quelli del ciclo che finisce (il banco li cambia dopo il fronte)',
           f'  always @(posedge {clock}) begin',
           f'    if (fnx_g == null) $fatal(1, "guscio {top}: fronte di {clock} prima che il guscio sia aperto");',
+          # un'uscita a registro scritta da fuori (`dut.q = ...`, force) cambierebbe solo la porta e non il registro
+          # nel motore: il guscio si ferma invece di dare valori sbagliati (revisore esterno del giro 3)
+          *[f'    if ({n} !== fnx_t_{n}) $fatal(1, "guscio {top}: l\'uscita {n} e\' stata scritta da fuori (scrittura '
+            f'gerarchica o force): il suo registro sta nel motore, il guscio non lo sa fare");' for n, _w in reg_out],
           f'    if (fnxg_{top}_ciclo(fnx_g' + ''.join(f', {n}' for n, _w in passati) + t_out + ') != 0)',
           f'      $fatal(1, "guscio {top}: %s", fnxg_{top}_errore(fnx_g));',
           f'    {copia}',

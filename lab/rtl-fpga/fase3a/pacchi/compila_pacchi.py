@@ -20,10 +20,11 @@ compila_fpga_pacchi(f, F, *, pacchi=False, **kw) -> (doc, prog, info), con gli a
     non impacchettati, 'nell_indirizzo', 'non_accettati', 'bus_ignorati', 'fpga_pacco': {registro nuovo: FPGA},
     'blocco_pozzo': d0.blocco_pozzo (FPGA di ogni pozzo del FNX-IR di partenza), 'fpga_nome': {registro: FPGA}}.
     Con F = 1 non c'è divisione: tutto nella FPGA 0.
-Errori: ErrorePacchi (mai un programma sbagliato), o quelli di compila_fpga. ErrorePacchi c'è solo su nomi
-riservati, che nel 64 core non ci sono: un registro del chip che comincia con `anticipa/` (il prefisso dei registri
-che anticipa.py crea) con F > 1, o un registro o una memoria che ha già il nome di un registro nuovo
-(`<bus>/tl2axi4/count_pacco_<n>`). Lì si usa pacchi=False.
+Errori: ErrorePacchi (mai un programma sbagliato), o quelli di compila_fpga. Su circuiti validi ErrorePacchi viene
+dai nomi riservati, che nel 64 core non ci sono: un registro o una memoria del chip che comincia con `anticipa/` (il
+prefisso dei registri che anticipa.py crea) con F > 1, o un registro o una memoria che ha già il nome di un registro
+nuovo (`<bus>/tl2axi4/count_pacco_<n>`); lì si usa pacchi=False. Gli altri ErrorePacchi (pacchi, divisione
+fissata) sono controlli che nelle prove non sono mai scattati.
 """
 import os
 import sys
@@ -102,10 +103,10 @@ def nell_indirizzo(fc):
 def compila_fpga_pacchi(f, F, *, pacchi=False, **kw):
     if not pacchi:
         return CF.compila_fpga(f, F, **kw)
-    riservati = [d['nome'] for d in f.regs.values() if d['nome'].startswith(ANT.PREFISSO)]
+    riservati = [d['nome'] for d in list(f.regs.values()) + list(f.mems.values()) if d['nome'].startswith(ANT.PREFISSO)]
     if riservati and F > 1:
-        raise ErrorePacchi(f'registri del chip con il prefisso {ANT.PREFISSO!r}, riservato alle letture anticipate: '
-                           f'{riservati[:3]}; usare pacchi=False')
+        raise ErrorePacchi(f'registri o memorie del chip con il prefisso {ANT.PREFISSO!r}, riservato alle letture '
+                           f'anticipate: {riservati[:3]}; usare pacchi=False')
     catene, alfa = kw.get('catene', True), kw.get('alfa', 1.0)
     divisione = kw.pop('divisione', None)
     contatori = {d['nome'] for d in f.regs.values() if IP.CONTATORE in d['nome']}

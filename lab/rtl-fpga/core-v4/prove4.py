@@ -25,8 +25,9 @@ import rtl4  # noqa: E402
 from carica4 import MV, a_core, a_macchina  # noqa: E402
 
 ISA, TAB = MV.ISA, denso4.TAB
-# configurazioni dell'RTL: NX, NY, L, DP, misure della macchina. DP >= L nella seconda; CN = 1 e memorie strette nella terza
-CONF = [dict(NX=2, NY=2, L=4, DP=2), dict(NX=3, NY=2, L=3, DP=5), dict(NX=1, NY=1, L=3, DP=1, CN=1, NLOT=32),
+# configurazioni dell'RTL: NX, NY, L, DP, misure della macchina. DP >= L + 8 nella seconda (un'apertura troppo
+# presto si vede solo così); CN = 1 e memorie strette nella terza
+CONF = [dict(NX=2, NY=2, L=4, DP=2), dict(NX=3, NY=2, L=3, DP=12), dict(NX=1, NY=1, L=3, DP=1, CN=1, NLOT=32),
         dict(NX=4, NY=3, L=14, DP=2), dict(NX=2, NY=3, L=7, DP=3, CN=2)]
 GRANDE = dict(NX=12, NY=8, L=14, DP=3)
 
@@ -163,25 +164,56 @@ def a_mano(conf, istr, lotti, X=1, Q=2, vcpl=None, registri=None, uscite=None, i
     return doc, parole
 
 
-def caso_consegna_a_meta(seme, conf):
-    """il motore si ferma mentre un lotto di ingressi lungo si sta ancora scrivendo: la FPGA non è ferma finché non è
-    finito, se no copre gli ingressi fermi scritti subito dopo dall'host (ISA §5.2)."""
-    r = random.Random(f'metà {seme}')
-    n, L = 224, conf['L']                                       # tutti i posti in un core: un passo per parola
+def caso_ingressi(seme, conf, breve):
+    """gli ingressi a flusso con l'host avanti di Q gruppi, e un gruppo diverso a ogni corsa anche per lo stesso Vcycle.
+    `breve`: pochi posti, letti anche negli ultimi cicli del periodo, quando il gruppo dopo il prossimo aspetta di entrare
+    (ISA §5.2, apertura). Altrimenti un lotto lungo: la fermata ferma il motore mentre si scrive ancora quello del Vcycle
+    dopo, e subito riparte una corsa, o l'host scrive ingressi fermi: niente di vecchio deve restare (ISA §5.2, §5.6)."""
+    r = random.Random(f'ingressi {seme}')
+    n, L = 3 if breve else 224, conf['L']                       # tutti i posti in un core: un passo per parola
+    V = 5 * L + 8 + r.randrange(8) + breve * (30 + conf['DP'])     # breve: la fermata fa in tempo ad arrivare senza pause
     x = [(0, 'XRCV', dict(rd=1, posto=r.randrange(n))), (1, 'XRCV', dict(rd=2, posto=n - 1)), (L + 1, 'ADD', dict(rd=3, a=1, b=2)),
-         (2 * L + 1, 'XSEND', dict(slot=0, a=3))]
+         (2 * L + 1, 'XSEND', dict(slot=0, a=3)), (2 * L + 2, 'XSEND', dict(slot=1, a=4)),
+         *((V - L - q, 'XRCV', dict(rd=5 + q, posto=n - 1 - q)) for q in range(3))]
     voci = [dict(ingresso=['i', q], posti=[[0, q]]) for q in range(n)]
+    # con Q = 1 il gruppo dopo arriva a periodo già cominciato: la fermata può passargli davanti
+    Q, rit = (4, 1) if breve else r.choice([(1, 20), (1, 20), (2, 3), (4, 60)])
     doc, istr = a_mano(conf, {(0, 0): x}, [dict(tipo='ingresso', da='host', a=0, scadenza=0, voci=voci),
-                                           dict(tipo='uscita', da=0, a='host', voci=[dict(casella=0, uscita=['o', 0])])],
-                       Q=r.choice([1, 2, 4]), uscite={'o': dict(w=16, parole=[[0, 0, 3]])}, ingr={'i': dict(w=16 * n)},
-                       vcpl=3 * L + 2 + r.randrange(8))
-    m = macchina(doc, istr, conf, seme, ritardo=(1, r.choice([1, 3, 60])))
-    inp = ingressi(m, seme)
+                                           dict(tipo='uscita', da=0, a='host', voci=[dict(casella=0, uscita=['o', 0])]),
+                                           *(dict(tipo='fermata', da=0, a=a, voci=[dict(casella=1)]) for a in (0, 'host'))],
+                       Q=Q, uscite={'o': dict(w=16, parole=[[0, 0, 3]])}, ingr={'i': dict(w=16 * n)},
+                       init=[(4, 1)], vcpl=V)
+    m = macchina(doc, istr, conf, seme, ritardo=(1, rit))
+    if breve:
+        m.corsa(20, ingressi(m, seme))
+        assert m.conti['pause'] <= 1, f'{m.conti["pause"]} pause con gli ingressi sempre in anticipo'
+    for g in range(6 if breve else 12):
+        m.corsa(r.choice([1, 2, 9]), ingressi(m, f'{seme} {g}'), maschera=1)        # con 2 o 9 l'host ha già mandato il gruppo dopo
+        if r.random() < .4:
+            m.passa(r.randrange(3))
+            m.scrivi_ingressi_fermi(ingressi(m, seme)(r.randrange(1000)))
+            m.corsa(2)
+    return dict(programmi=1, **m.conti)
+
+
+def caso_uscite(seme, conf):
+    """tante parole in uscita, sparse in tre lotti, tutte in fondo al periodo: la raccolta resta indietro anche dopo la fine
+    della corsa, e con una porta in uscita lenta ogni lotto ha più copie in attesa."""
+    r, L, nc, n = random.Random(f'uscite {seme}'), conf['L'], conf['NX'] * conf['NY'], 48
+    V = nc * n + 2 * n + 3 * L
+    istr = {(0, c): [(q, 'ADD', dict(rd=100 + q, a=10, b=200 + q)) for q in range(n)] + [(n, 'ADD', dict(rd=10, a=10, b=1))] +
+            [(V - L - n + q, 'XSEND', dict(slot=1000 * c + q, a=100 + q)) for q in range(n)] for c in range(nc)}
+    tutte = [dict(casella=1000 * c + q, uscita=[f'o{c}', q]) for c in range(nc) for q in range(n)]
+    r.shuffle(tutte)
+    doc, istr = a_mano(conf, istr, [dict(tipo='uscita', da=0, a='host', voci=[v for v in tutte if int(v['uscita'][0][1:]) % 3 == k])
+                                    for k in range(min(3, nc))], Q=r.choice([1, 2, 3, 4]), vcpl=V,
+                       uscite={f'o{c}': dict(w=16 * n, parole=[[0, c, 100 + q] for q in range(n)]) for c in range(nc)},
+                       registri={f'r{c}': dict(w=16, padrone=[[0, c, 10]], copie=[]) for c in range(nc)})
+    for k in doc['core']:
+        k['init'] = [[1, 257], [10, k['core']]] + [[200 + q, 64 * q + k['core']] for q in range(n)]
+    m = macchina(doc, istr, conf, seme, pronta=r.choice([1, .1, .02]), ritardo=(1, r.choice([1, 50])))
     for _ in range(4):
-        m.corsa(r.choice([1, 2]), inp)
-        m.passa(r.randrange(3))
-        m.scrivi_ingressi_fermi(inp(r.randrange(1000)))
-        m.corsa(2)
+        m.corsa(r.choice([1, 1, 4, 8]))
     return dict(programmi=1, **m.conti)
 
 
@@ -238,8 +270,11 @@ def caso_comandi(seme, conf):
                (1, reg(carica4.M_FERMATA), 0), (1, reg(carica4.M_NAGENDA), 0), (1, reg(carica4.M_NRACCOLTA), 0),
                (1, reg(carica4.M_NSTATO), 9), (1, reg(carica4.M_RND), 0), (1, reg(carica4.M_Q), 7), (1, reg(carica4.M_ERRORI), 0xFF),
                *((1, a_macchina(z, 0), 0xFFFFFFFFFFFFFFFF) for z in range(1, 6))]
-    m.errori_ammessi(True)
     inp = ingressi(m, seme)
+    m.comando(0, 9, 0, reg(carica4.M_STATO))                    # una lettura della macchina in corsa non è un errore
+    m.corsa(1, inp)
+    assert m.leggi_host(0, reg(carica4.M_ERRORI)) == 0, 'una lettura permessa accende un errore'
+    m.errori_ammessi(True)
     quando = 8
     for s, a, d in vietati:
         m.comando(0, quando, s, a, d)
@@ -248,7 +283,7 @@ def caso_comandi(seme, conf):
     j = m.comando(0, m.p.vcpl * 3 + 60, 0, reg(carica4.M_J))
     m.corsa(8 + quando // m.p.vcpl, inp)
     assert m.letto(stato) == 2, 'lettura dello stato in corsa'
-    assert m.letto(j) in (2, 3, 4), m.letto(j)
+    assert m.letto(j) in (3, 4, 5), m.letto(j)
     assert m.leggi_host(0, reg(carica4.M_ERRORI)) == 1, 'comando vietato non segnalato'
     m.scrivi_host(0, [(reg(carica4.M_ERRORI), 0xFE)])
     assert m.leggi_host(0, reg(carica4.M_ERRORI)) == 1, 'il bit 0 si è spento scrivendo gli altri'
@@ -262,11 +297,16 @@ def caso_comandi(seme, conf):
         atteso = dict((a, d) for a, d in m.car.scritture(0))[reg(n)]
         assert m.leggi_host(0, reg(n)) == atteso, n
     assert m.leggi_host(0, reg(carica4.M_FATTI)) == m.conti['vcycle'] and m.leggi_host(0, reg(carica4.M_STATO)) == 0
-    assert m.leggi_host(0, reg(carica4.M_CORSA)) == 2 and m.leggi_host(0, reg(carica4.M_N)) == 3
+    assert m.leggi_host(0, reg(carica4.M_CORSA)) == 3 and m.leggi_host(0, reg(carica4.M_N)) == 3
     for (f, c), w in istr.items():
         assert [m.leggi_host(0, a_core(c, 2, i)) for i in range(len(w))] == w, 'programma riletto diverso'
         k = m.p.core[(f, c)]
         assert [m.leggi_host(0, a_core(c, 3, i)) for i in (*range(32), 32, 33)] == [*k['tabella'], len(w), k['Rd']]
+        for x in (0, 1791, 1792, 2047, *(r.randrange(2048) for _ in range(20))):       # valore e riporto, tutti e due i banchi
+            m._scrivi_reg(0, c, x, r.getrandbits(17))
+        for x in (0, 63):
+            m._scrivi_mem(0, c, x, r.getrandbits(16))
+    m.confronta_n1()                                            # niente corse dopo: i registri sono a caso
     return dict(programmi=1, comandi=len(vietati), **m.conti)
 
 
@@ -326,7 +366,15 @@ def caso_rifiuti(_seme, conf):
             return
         raise AssertionError(f'accettato: {pezzo}')
     d, i = vuoto()
-    carica4.Caricatore(d, i, limiti(conf))
+    car = carica4.Caricatore(d, i, limiti(conf))
+    misure = rtl4.Macchina(car, DP=conf['DP']).leggi_host(0, a_macchina(carica4.Z_REG, carica4.M_MISURE))
+    assert misure == L | conf['NX'] << 8 | conf['NY'] << 16 | 64 << 24 | car.lim['CP'] << 40, hex(misure)
+    for x in (1, 1 << 8, 1 << 16, -1 << 24, -1 << 40):          # un core diverso dal programma
+        try:
+            car.controlla_misure(misure + x)
+        except carica4.NonAdatto:
+            continue
+        raise AssertionError(f'accettato un core con misure {misure + x:#x}')
     rifiuta(dict(d, voli=2), i, 'voli = 2')
     rifiuta(dict(d, Rn=512), i, 'Rn 512')
     rifiuta(dict(d, R=1024), i, 'R 1024')
@@ -387,7 +435,8 @@ def prove(f=1.0):
     P['partenze'] = [(caso_partenza, (s, CONF[s % len(CONF)], j, c)) for s in range(n(10))
                      for j, c in ((7, 65533), (2 ** 32 - 5, 65535), (2 ** 32 - 1, 7), (2 ** 31 - 3, 32765))]
     P['ricarica'] = [(caso_ricarica, (s, CONF[s % len(CONF)])) for s in range(n(20))]
-    P['consegna a metà'] = [(caso_consegna_a_meta, (s, CONF[s % len(CONF)])) for s in range(n(40))]
+    P['ingressi a flusso'] = [(caso_ingressi, (s, CONF[s % len(CONF)], s // len(CONF) % 2 == 0)) for s in range(n(80))]
+    P['uscite lunghe'] = [(caso_uscite, (s, CONF[s % len(CONF)])) for s in range(n(40))]
     P['periodi corti'] = [(caso_corto, (s, c, q)) for s, c in enumerate(CONF) for q in (1, 2, 3, 4, 5, 9)]
     P['senza pause'] = [(caso_senza_pause, (s, CONF[s % len(CONF)])) for s in range(n(60))]
     P['comandi in corsa'] = [(caso_comandi, (s, CONF[s % len(CONF)])) for s in range(n(20))]

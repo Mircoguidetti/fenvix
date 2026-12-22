@@ -29,7 +29,7 @@ MARGINE_CODA = 4                # cicli fra un passo della raccolta pronto e il 
 SP_REG, SP_MEM, SP_PROG, SP_CTL = range(4)
 CTL_PLEN, CTL_RD, CTL_CAS = 32, 33, 8192
 (M_VCPL, M_AVVIO, M_STATO, M_ERRORI, M_CICLO, M_FATTI, M_J, M_N, M_MASCHERA, M_CORSA, M_FERMI, M_PAROLA, M_FERMATA,
- M_NAGENDA, M_NRACCOLTA, M_NSTATO, M_RND, M_Q) = range(18)
+ M_NAGENDA, M_NRACCOLTA, M_NSTATO, M_RND, M_Q, M_MISURE) = range(19)
 Z_REG, Z_AGENDA, Z_RACCOLTA, Z_CONSEGNA, Z_ARRIVI, Z_PARTENZE = range(6)
 
 
@@ -236,6 +236,14 @@ class Caricatore:
         for i, (c, posto, parola) in enumerate(corsie):
             w |= (1 | c << 1 | posto << 12 | parola << 23) << 10 + 28 * i
         return [w >> 64 * k & (1 << 64) - 1 for k in range((10 + 28 * self.lim['CN'] + 63) // 64)]
+
+    def controlla_misure(self, letto):
+        """`letto`: il registro M_MISURE della macchina, da leggere prima di caricare. Un L o un toro diverso da quello del core
+        costruito darebbe valori sbagliati senza nessun errore (§2.7 del progetto)."""
+        p, campo = self.p, lambda lo, n: letto >> lo & (1 << n) - 1
+        L, NX, NY, W, CP = campo(0, 8), campo(8, 8), campo(16, 8), campo(24, 16), campo(40, 16)
+        chiede((L, NX, NY) == (p.L, p.NX, p.NY), f'il core costruito ha L {L} e toro {NX} x {NY}, il programma L {p.L} e toro {p.NX} x {p.NY}')
+        chiede(p.W <= W and self.lim['CP'] <= CP, f'il core costruito ha W {W} e cassetta {CP}, il programma vuole W {p.W} e cassetta {self.lim["CP"]}')
 
     def scritture(self, f, corsa=0, memoria=True):
         """[(indirizzo, dato)] per la porta dell'host: il caricamento di ISA §5.6 (motore fermo). Scrive tutto: anche i

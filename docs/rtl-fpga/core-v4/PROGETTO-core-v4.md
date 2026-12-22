@@ -43,7 +43,10 @@ Stessa pipeline della v2: emissione a t, registri a t + 1, ALU a t + 1, scrittur
 4. **Cassetta.** Una RAM da 2 · Cp parole da 16 bit per core. `XRCV` la legge allo stadio 1 ed entra nella pipeline allo stadio
    2, come una `LLD`. La scrive solo la consegna (o l'host da fermo).
 5. **`XSEND`.** Il valore va in una coda da XF = 512 parole. La v2 ha un buffer da 4.096 × 32 bit per core: STIMATO 4 BRAM36
-   contro mezza; cassetta compresa, 3 BRAM36 in meno per core.
+   contro mezza; cassetta compresa, 3 BRAM36 in meno per core. In cambio la macchina ha memorie nuove, una volta per FPGA:
+   raccolta 24, consegna 32, righe dei lotti in partenza e in arrivo 32, cioè 88 BRAM36 con le misure di partenza (STIMATO).
+   Con 96 core il saldo è 200 BRAM36 in meno; con 9 core 61 in più. Tabelle da 1.024 voci (A2 ne usa 547 e 336) ne
+   costano 14 invece di 56.
 
 ### 2.2 Il passo (`fnx4_passo.sv`), uno per FPGA
 Tiene j, t, N, la maschera, il numero di corsa e decide a ogni ciclo vero se la FPGA avanza.
@@ -87,7 +90,10 @@ caricatore, non il compilatore: il contratto e il lotto non cambiano.
 
 ### 2.5 Le porte della macchina
 - **Host (N1):** quella della v2, con in più la cassetta, i registri della corsa (N, maschera, numero di corsa, j, ingressi
-  fermi), i conti del credito e le tabelle.
+  fermi), i conti del credito e le tabelle. **Il numero di corsa nuovo e l'avvio sono la stessa scrittura**: fra i due non c'è
+  nessun ciclo in cui la FPGA è ferma con il numero già nuovo, e butterebbe i lotti buoni di chi è partito prima (ISA
+  §5.6). Il registro del solo numero serve a caricamento e ripristino. Un registro di sola lettura dice le misure del
+  core costruito: chi carica lo confronta con il programma.
 - **Righe in uscita e in arrivo:** 512 bit con a fianco lotto, corsa, k, numero di riga e "ultima". **Crediti:** un lotto per
   volta nei due versi. Come queste informazioni entrano nei byte di una riga lo decide il lavoro sulla shell.
 
@@ -98,7 +104,10 @@ lotto, la chiusura di j − 1 invece di j, l'apertura della fermata (k + V − 2
 ### 2.7 Cosa rifiuta il caricatore
 Il contratto permette più cose di questo core. Si rifiutano al caricamento, con il motivo: `voli` = 2; R diverso da 2.048 o Rn
 diverso da 256 (è il banco N4 misurato); L < 3; VCPL sopra 65.535; programma di un core più lungo di 4.096 parole; Cp, W,
-Q, numero di lotti o lunghezza delle tabelle oltre quelli costruiti; code degli `XSEND` che traboccano. Il conto delle code
+Q, numero di lotti o lunghezza delle tabelle oltre quelli costruiti; lotti di più di 255 righe, o più di 1.024 righe per verso
+contando le Q copie; code degli `XSEND` che traboccano. L, NX e NY devono essere **uguali** a quelli del core costruito e W
+non più grande: su una FPGA vera un L diverso darebbe valori sbagliati senza nessun errore, quindi si legge il
+registro delle misure prima di caricare. Il conto delle code
 va avanti finché un periodo comincia come quello prima; se i passi della raccolta sono più dei cicli del periodo, il ritardo
 cresce sempre e il programma si rifiuta.
 
@@ -112,18 +121,21 @@ cresce sempre e il programma si rifiuta.
   per parola, lo stato intero a ogni fermata (diretto e con la porta dell'host), j, gli errori accesi, la durata di ogni pausa, e
   che ogni lotto, anche verso l'host, non abbia mai più di Q copie in viaggio. Misura lo scambio dentro la macchina
   (ultimo `XSEND` arrivato → lotto pronto, più i DP cicli della decisione e la coda dell'agenda). Con ingressi fermi, Q sufficiente
-  e un X che copre tutto questo più il trasporto, non ci devono essere pause. X non copre gli ingressi a flusso.
+  e un X che copre tutto questo più il trasporto, dopo il primo periodo di una corsa non ci devono essere pause. Nel primo ce
+  ne può essere una corta: l'agenda si legge una voce per ciclo e all'avvio ha solo i 4 cicli di preparazione di
+  anticipo. X non copre gli ingressi a flusso.
 - **Generatore denso v4 (`denso4.py`)**: programmi pieni (quasi nessun NOP) che rispettano ISA §2.4 e §2.5, con L da 3 a 16,
   tori fino a 12 × 8, letture appena il valore c'è, zone doppie, molti lotti. Serve perché `genera_v4` usa L fino a 5 e al più 6
   core.
 - **Prove:** programmi a caso di `genera_v4` (1-3 FPGA, quelli con Rn = 256 e L ≥ 3), programmi densi, prove dirette (corsa da 1,
   fermata, lotti vecchi e nuovi, FPGA che parte tardi, consegna a metà quando il motore si ferma, credito prenotato e non usato,
-  partenza da un j e da un numero di corsa scritti dall'host (7, 65.533, 2^32 − 5), programma senza fermata, DP = L con L = 3, Q = 1, periodo pieno senza NOP, core senza programma), porta dell'host, **guasti**
+  partenza da un j e da un numero di corsa scritti dall'host (7, 65.533, 2^32 − 5), programma senza fermata, DP = 12 con L = 3 (serve DP ≥ L + 8 perché un'apertura troppo presto si veda, provato con il guasto), Q = 1, periodo pieno senza NOP, core senza programma), porta dell'host, **guasti**
   (si rompe apposta una riga alla volta dell'RTL e si guarda che una prova se ne accorga).
 
 ## 4. Chip veri, e cosa manca al compilatore per la v4
 **Senza compilatore v4** si può già provare un chip vero con **una FPGA**: PicoRV32 e Rocket compilati da `compila_v2.py`, con
-una conversione di prova (ingressi con `XRCV` in testa, uscite con `XSEND` in coda, tutto il resto spostato). Serve a provare
+una conversione di prova (ingressi con `XRCV` in testa, uscite con `XSEND` in coda, tutto il resto spostato, le costanti a zero
+scritte in `init`, che la v2 lascia fuori, e la mappa dei nomi v4; `chip/chip4.py`). Serve a provare
 il core con programmi veri, non a misurare la velocità.
 
 **Con più FPGA serve il compilatore.** Cosa manca, STIMATO in giorni da senior:
@@ -132,7 +144,7 @@ il core con programmi veri, non a misurare la velocità.
 | --- | --- | --- |
 | Registri a due parti con F > 1 | 1 | `compila_v2.py` fa solo F = 1: mancano gli arrivi da altre FPGA |
 | `XRCV` nel calendario al posto degli scambi a fine Vcycle | 2 | nodi nuovi, con una scadenza; un ingresso per core e poi `SEND` |
-| Divisione in lotti e scelta delle scadenze (voce B del piano, V = 1) | 3 | prima i valori per altre FPGA, poi quelli locali; si prova con X da 900 a 1.900 cicli |
+| Divisione in lotti e scelta delle scadenze (voce B del piano, V = 1) | 3 | prima i valori per altre FPGA, poi quelli locali; X = trasporto (890-1.878 cicli) + scambio dentro la macchina (166-588, STIMATO sulla matrice di A2, `gstack/05`) + DP + agenda: si prova da 1.050 a 2.500 cicli |
 | Costanti a zero, uscite riscritte, mappa, `lotti` nel file | 1 | regole di ISA §2.5 e §8 |
 | Prove su PicoRV32 e Rocket con 2-8 FPGA, gstack e revisore | 3 | |
 | **Totale** | **10** | 0 €; lo schedule con V = 2 (5 + 2 g, `PIANO-v4.md`) è a parte |
@@ -175,3 +187,4 @@ e la domanda; Codex non è installato). Rapporti in `gstack/`. Voti: critici / a
 | --- | --- | --- | --- |
 | 1 | 0 / 1 / 5 / 4 NON PULITO | 0 / 3 / 3 / 1 NON PULITO | corretti tutti: ordine dei controlli nella consegna, scolo che aspetta la consegna, conto delle code, credito, limiti dichiarati, generatore denso, Q controllato |
 | 2 | 0 / 0 / 2 / 4 PULITO | 0 / 0 / 2 / 1 PULITO | corretti tutti: programma senza fermata, limite di 4.096 parole, prova "zero pause" con tutti i ritardi, partenze scritte dall'host, conto delle code a regime |
+| 3 | 0 / 0 / 1 / 4 PULITO | 0 / 0 / 1 / 3 PULITO | corretti tutti: X con lo scambio dentro la macchina, numero di corsa e avvio nella stessa scrittura (il core lo faceva già, non era scritto), pausa nel primo periodo, prova con DP ≥ L + 6, misure del core lette prima di caricare, conto intero delle memorie, limiti delle righe, conversione dei chip veri |
