@@ -6,6 +6,18 @@ Piano: `docs/rtl-fpga/PIANO-v4.md` fase 5, r. 474 ("G1-G2: generatore del guscio
 
 ## Cosa ha verificato / cosa NON ha verificato
 
+**Attenzione (22/12, giro 5): revisione NON chiusa.** Il revisore esterno del giro 5
+(`docs/rtl-fpga/g1-g2/gstack/10-revisore-esterno-giro5.md`) ha trovato 2 rilievi ALTI aperti, quindi per la regola dei
+5 giri il lavoro è fermo in attesa del sì di Mirco a un sesto giro. (1) Una scrittura del banco su un'uscita al
+tempo 0 (`initial dut.q = 8'h40;`) viene cancellata dall'`initial` del guscio, senza messaggio: chip q 41, 42, 43,
+44, guscio 5b, 5c, 5d, 5e, uscita 0 (MISURATO anche da me, `/home/claude/agw/ver5`). Quindi la frase "se il banco l'ha
+scritta da fuori il guscio si ferma" sotto non vale al tempo 0. Correzione: l'`initial` non riscrive le uscite, controlla
+che valgano il valore della dichiarazione e si ferma se no. (2) Un chip che scrive un registro di uscita con `=` in
+`always @(posedge clk)` (il convertitore lo accetta) e un'altra istanza che usa quell'uscita come clock danno ingressi
+diversi dal chip, perché nel guscio l'uscita cambia con `<=` (RIPORTATO dal revisore, `c/bl.v` e `c/cb.v`).
+Correzione: `genera.py` legge dall'albero di Verilator se l'uscita è scritta con `=` e in quel caso si ferma con un
+messaggio. Il revisore gstack del giro 5 è pulito (0/0/0/2, `09-review-giro5.md`).
+
 - **Verificato (MISURATO):** la ricerca dei nomi in C++ contro Python (elenco, letture, scritture di ingressi e
   registri) su 5 programmi, con una versione rotta apposta che la prova prende; il guscio generato contro il chip
   simulato da Verilator, ciclo per ciclo, sul chip di prova con porte fino a 200 bit (anche 2 istanze e il programma
