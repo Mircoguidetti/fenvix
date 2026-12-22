@@ -1,0 +1,33 @@
+operazioni 2454447 -> 2415167; registri 184767 -> 172138 (159460 bit tolti); memorie 9770 -> 9768
+operazioni tolte per tipo: mux 9414, concat 7454, add 4978, and 4680, xor 3546, or 3448, extract 2819, eq 1273
+  3072 dut/tile_prci_domain_#/tile_reset_domain_tile/dcache/data/data_arrays_#/data_arrays_#_ext/mem_#_#/ram_RW_#_r_en_pipe_#
+  768 dut/tile_prci_domain_#/tile_reset_domain_tile/frontend/icache/data_arrays_#/data_arrays_#_#_ext/mem_#_#/ram_RW_#_r_en_pipe_#
+  768 dut/tile_prci_domain_#/tile_reset_domain_tile/ptw/data_#_#
+  727 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/util_ctr_#
+  727 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/fired_#
+  391 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/input_unit_#_from_#/states_#_flow_vnet_id
+  391 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/input_unit_#_from_#/states_#_flow_egress_node
+  391 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/input_unit_#_from_#/states_#_flow_egress_node_id
+  384 dut/tile_prci_domain_#/tile_reset_domain_tile/dcache/tag_array/tag_array_ext/mem_#_#/ram_RW_#_r_en_pipe_#
+  384 dut/tile_prci_domain_#/tile_reset_domain_tile/frontend/icache/tag_array/tag_array_#_ext/mem_#_#/ram_RW_#_r_en_pipe_#
+  199 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/debug_tsc
+  199 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/debug_sample
+  199 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/util_ctr
+  199 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/fired
+  192 dut/tile_prci_domain_#/tile_reset_domain_tile/dcache/s#_req_dprv
+  192 dut/tile_prci_domain_#/tile_reset_domain_tile/dcache/s#_req_dv
+  192 dut/tile_prci_domain_#/tile_reset_domain_tile/core/ex_ctrl_rfs#
+  192 dut/tile_prci_domain_#/tile_reset_domain_tile/core/mem_ctrl_rxs#
+  192 dut/tile_prci_domain_#/tile_reset_domain_tile/core/mem_ctrl_rfs#
+  192 dut/tile_prci_domain_#/tile_reset_domain_tile/core/wb_ctrl_rxs#
+  192 dut/tile_prci_domain_#/tile_reset_domain_tile/core/wb_ctrl_rfs#
+  192 dut/tile_prci_domain_#/tile_reset_domain_tile/core/coreMonitorBundle_rd#val_REG
+  192 dut/tile_prci_domain_#/tile_reset_domain_tile/core/coreMonitorBundle_rd#val_REG_#
+  192 dut/tile_prci_domain_#/intsource_#/reg_#/reg_#
+  99 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/input_unit_#_from_#/salloc_outs_#_flit_flow_vnet_id
+  99 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/input_unit_#_from_#/salloc_outs_#_flit_flow_egress_node
+  99 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/input_unit_#_from_#/salloc_outs_#_flit_flow_egress_node_id
+  99 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_x#_flit_#_b_flow_vnet_id
+  96 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/input_unit_#_from_#/salloc_arb/mask
+  96 dut/tile_prci_domain_#/tile_reset_domain_tile/dcache/s#_uncached_resp_addr
+righe 2843666 -> 2779123: tutte quelle che restano sono uguali

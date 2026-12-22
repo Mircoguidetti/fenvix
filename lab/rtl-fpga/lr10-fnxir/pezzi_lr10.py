@@ -4,8 +4,15 @@ sposta_piu_lente. Non si uniscono i programmi (unisci): il VCPL della macchina �
 
   python -I pezzi_lr10.py prepara FNX DIVISIONE.pkl CARTELLA          un file per FPGA: il suo FNX-IR e le sue caselle
   python -I pezzi_lr10.py compila CARTELLA P K                         VCPL senza e con spostamento -> CARTELLA/kK-pP.json
+  python -I pezzi_lr10.py compila CARTELLA P K letti                   come sopra, ma le parole dello scambio che nessuno in
+                                                                       questa FPGA legge non entrano (togli_non_lette)
   python -I pezzi_lr10.py riassumi CARTELLA K ATT.txt USCITA.txt       le righe che legge fase3a/conto/otto.py --matrice
                                                                        (coppie da ATT.txt, uscita di misura_lr10.py)
+togli_non_lette: calendario.pianifica mette nel primo core usato tutti gli ingressi che nessuna istruzione legge
+("un posto comunque", ISA §6), anche le parole dello scambio; nella FPGA 0 di lr10 sono più di 3.000 e il core supera i
+2.048 registri, che registri.ripara non può spostare (sposta solo i lettori). Una parola dello scambio che nessuno legge
+non serve a niente: si toglie dagli ingressi del pezzo prima di compilare. riassumi usa la corsa "letti" solo per le FPGA
+in cui quella normale si ferma, e lo scrive.
 Prova: prova_pezzi.sh confronta con compila_fpga intero sul 3x3 (stessi VCPL, FPGA per FPGA).
 """
 import json
@@ -65,7 +72,22 @@ def prepara(nome, div, cartella):
           f"{resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024} MiB")
 
 
-def compila_uno(cartella, p, k):
+def togli_non_lette(W):
+    """toglie dagli ingressi `x:...` (scambio fra FPGA) le parole che nessuna istruzione, nessun next e nessuna uscita legge."""
+    letti = {d[c] for d in W.istr for c in legalizza.CAMPI_REG if c in d}
+    letti |= {n for s in W.stato.values() for n in s['next']} | {x for _n, _w, xs in W.uscite for x in xs}
+    tolte = 0
+    for i, d in list(W.ingressi.items()):
+        if d['nome'].startswith(CF.COPIA):
+            resta = [x for x in d['parole'] if x in letti]
+            tolte += len(d['parole']) - len(resta)
+            d['parole'] = resta
+            if not resta:
+                del W.ingressi[i]
+    return tolte
+
+
+def compila_uno(cartella, p, k, letti=False):
     t = time.time()
     h = fnx.leggi_testo(open(os.path.join(cartella, f'p{p}.fnx')).read())
     caselle = pickle.load(open(os.path.join(cartella, f'p{p}.caselle.pkl'), 'rb'))
@@ -74,10 +96,13 @@ def compila_uno(cartella, p, k):
                if (s['nome'], j) in caselle}
     tab = ISA.leggi_tabella()
     ris = {'fpga': p, 'k': k, 'operazioni': len(h.nodi)}
+    if letti:
+        ris['parole_scambio_non_lette_tolte'] = togli_non_lette(W)
     del h
     try:
         r = compila.compila(W, k=k, L=L, tab=tab, lut=True, esporta=esporta, sposta=False)
         ris['vcpl_prima'], ris['ist_prima'] = r[2]['vcpl'], [len(x) for x in r[1].values()]
+        print(f"senza spostamento: vcpl {ris['vcpl_prima']}, {time.time() - t:.0f} s", flush=True)
         # lo spostamento di una FPGA da sola: stessa funzione della fase 2, con una lista di una FPGA
         lista = [r]
         fatto = CF.sposta_piu_lente([(W, esporta)], lista, k, L, tab, True)
@@ -88,14 +113,20 @@ def compila_uno(cartella, p, k):
         ris['errore'] = f'{type(e).__name__}: {str(e)[:300]}'
     ris['secondi'] = round(time.time() - t)
     ris['picco_mib'] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
-    json.dump(ris, open(os.path.join(cartella, f'k{k}-p{p}.json'), 'w'))
+    json.dump(ris, open(os.path.join(cartella, f"k{k}-p{p}{'-letti' if letti else ''}.json"), 'w'))
     print({a: b for a, b in ris.items() if not a.startswith('ist_')})
 
 
 def riassumi(cartella, k, att, uscita):
     x = [json.load(open(os.path.join(cartella, f'k{k}-p{p}.json'))) for p in range(F)]
-    err = [y for y in x if 'errore' in y]
     righe = [('k', k)]
+    for p in range(F):                              # la corsa "letti" solo dove quella normale si ferma
+        nome = os.path.join(cartella, f'k{k}-p{p}-letti.json')
+        if 'errore' in x[p] and os.path.exists(nome):
+            righe.append(('compilatore_di_oggi_fermato', f"FPGA {p}: {x[p]['errore']}"))
+            x[p] = json.load(open(nome))
+            righe.append(('parole_scambio_non_lette_tolte', f"FPGA {p}: {x[p]['parole_scambio_non_lette_tolte']}"))
+    err = [y for y in x if 'errore' in y]
     if err:
         righe += [('compilazione_fermata', f"FPGA {y['fpga']}: {y['errore']}") for y in err]
     else:
@@ -127,8 +158,8 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['prepara'] and len(a) == 4:
         prepara(*a[1:])
-    elif a[:1] == ['compila'] and len(a) == 4:
-        compila_uno(a[1], int(a[2]), int(a[3]))
+    elif a[:1] == ['compila'] and (len(a) == 4 or a[4:] == ['letti']):
+        compila_uno(a[1], int(a[2]), int(a[3]), len(a) == 5)
     elif a[:1] == ['riassumi'] and len(a) == 5:
         riassumi(a[1], int(a[2]), a[3], a[4])
     else:

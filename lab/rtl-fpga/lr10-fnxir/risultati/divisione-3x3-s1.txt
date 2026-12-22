@@ -1,0 +1,72 @@
+fnx_sha c0615990ae79c7cb398aaf3ba7d507571d2d79c47b16c5d1bf7cdafb3cac81f1
+operazioni 180621
+seme 1
+metodo kahypar
+km1 15040.0
+vertici 14369
+vertice_piu_grande 7379
+letture_anticipate 109 su 796
+operazioni_dopo_catene_e_letture 184707
+operazioni_fpga 20076 29123 24581 21145 25668 25699 25447 24153
+operazioni_con_copie 195892
+valori_che_attraversano 2430
+di_cui_stretti 2176
+di_cui_da_1_bit 1376
+parole_scambiate 3397
+parole_stretti 2288
+parole_contatori_A2 0
+parole_se_stretti_impacchettati_a 1433
+gruppi_a 44
+parole_se_stretti_impacchettati_per_coppia_b 1417
+parole_minimo_senza_comprimere 1320
+coppie_da_0 0 795 33 29 1 1 1 33
+coppie_da_1 180 0 0 36 30 11 0 0
+coppie_da_2 32 232 0 0 6 0 92 18
+coppie_da_3 0 398 0 0 0 68 0 0
+coppie_da_4 0 79 18 0 0 302 9 69
+coppie_da_5 0 3 0 50 226 0 96 0
+coppie_da_6 0 0 74 0 6 92 0 6
+coppie_da_7 32 232 10 0 77 1 19 0
+pacchi_a_da_0 0 142 16 14 1 1 1 16
+pacchi_a_da_1 76 0 0 16 15 6 0 0
+pacchi_a_da_2 15 95 0 0 6 0 55 16
+pacchi_a_da_3 0 146 0 0 0 34 0 0
+pacchi_a_da_4 0 38 16 0 0 180 5 47
+pacchi_a_da_5 0 1 0 32 97 0 60 0
+pacchi_a_da_6 0 0 53 0 6 52 0 6
+pacchi_a_da_7 15 95 4 0 37 1 17 0
+pacchi_b_da_0 0 141 15 13 1 1 1 15
+pacchi_b_da_1 76 0 0 16 15 6 0 0
+pacchi_b_da_2 15 94 0 0 6 0 54 16
+pacchi_b_da_3 0 145 0 0 0 33 0 0
+pacchi_b_da_4 0 37 16 0 0 179 5 47
+pacchi_b_da_5 0 1 0 32 95 0 59 0
+pacchi_b_da_6 0 0 53 0 6 52 0 6
+pacchi_b_da_7 15 94 4 0 36 1 16 0
+famiglia_stretta 388 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/input_unit_#_from_#/states_#_vc_sel_#_#
+famiglia_stretta 91 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/output_unit_#_to_#/states_#_occupied
+famiglia_stretta 91 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/output_unit_#_to_#/states_#_c
+famiglia_stretta 88 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/input_unit_#_from_#/input_buffer/qs_#/maybe_full
+famiglia_stretta 88 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/input_unit_#_from_#/states_#_g
+famiglia_stretta 44 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/switch_allocator/arbs_#/lock_#
+famiglia_stretta 44 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/switch_allocator/arbs_#/mask
+famiglia_stretta 41 anticipa/#
+famiglia_stretta 36 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/switch_io_sel_REG_#_#_#_#
+famiglia_stretta 32 dut/tile_prci_domain/tile_reset_domain_tile/frontend/tlb/sectored_entries_#_#_valid_#
+famiglia_stretta 28 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/ingress_unit_#_from_#/route_buffer/enq_ptr_value
+famiglia_stretta 28 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/ingress_unit_#_from_#/route_buffer/deq_ptr_value
+famiglia_stretta 28 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/ingress_unit_#_from_#/route_buffer/maybe_full
+famiglia_stretta 25 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/input_unit_#_from_#/salloc_arb/lock_#
+famiglia_stretta 25 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/input_unit_#_from_#/mask
+famiglia_stretta 25 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/egress_unit_#_to_#/q/enq_ptr_value
+famiglia_stretta 25 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/egress_unit_#_to_#/q/deq_ptr_value
+famiglia_stretta 25 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/egress_unit_#_to_#/q/maybe_full
+famiglia_stretta 24 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_x#_vc_free_r_#
+famiglia_stretta 20 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/input_unit_#_from_#/salloc_arb/mask
+famiglia_stretta 20 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_#_x#_vc_free_r_#
+famiglia_stretta 19 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/ingress_unit_#_from_#/route_q/enq_ptr_value
+famiglia_stretta 19 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/ingress_unit_#_from_#/route_q/deq_ptr_value
+famiglia_stretta 19 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/ingress_unit_#_from_#/route_q/maybe_full
+famiglia_stretta 19 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/ingress_unit_#_from_#/vcalloc_buffer/enq_ptr_value
+secondi 70
+picco_mib 705
