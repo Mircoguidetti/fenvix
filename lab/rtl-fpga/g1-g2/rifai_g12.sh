@@ -1,0 +1,38 @@
+#!/bin/bash
+# G1-G2: tutte le prove da una cartella nuova. Scrive CARTELLA/risultato.txt ed esce con 1 se una prova non dà
+# l'esito atteso (prova_nomi.py passa; prova_nomi.py --rotto passa solo se la versione rotta è presa su ogni chip
+# con copie; prova_largo.sh, prova_largo_piu.sh e prova_pico.sh passano).
+# Tempo: circa 25 minuti su 4 core (compilazioni di PicoRV32 da 2-3 minuti l'una, 15 costruzioni di Verilator).
+# Uso: bash rifai_g12.sh CARTELLA_NUOVA
+set -uo pipefail
+QUI=$(cd "$(dirname "$0")" && pwd)
+W=$1
+[ -e "$W" ] && { echo "$W esiste già: serve una cartella nuova"; exit 2; }
+mkdir -p "$W"; W=$(cd "$W" && pwd)
+source "${FNX_STRUMENTI:-/home/claude/strumenti}/ambiente.sh"
+PY=${FNX_STRUMENTI:-/home/claude/strumenti}/venv/bin/python
+R=$W/risultato.txt
+e=0
+passo() {   # passo NOME ESITO_ATTESO comando...
+  local nome=$1 atteso=$2; shift 2
+  local t0; t0=$(date +%s)
+  "$@" > "$W/$nome.log" 2>&1; local rc=$?
+  local ok=no
+  { [ "$atteso" = passa ] && [ $rc -eq 0 ]; } || { [ "$atteso" = fallisce ] && [ $rc -ne 0 ]; } && ok=si
+  [ $ok = si ] || e=1
+  echo "$nome: uscita $rc, atteso $atteso, come atteso: $ok, $(( $(date +%s) - t0 )) s" | tee -a "$R"
+}
+passo nomi passa "$PY" -I "$QUI/prova_nomi.py" "$W/nomi" --cicli 200
+passo nomi-rotto passa "$PY" -I "$QUI/prova_nomi.py" "$W/nomi-rotto" --cicli 200 --rotto
+passo largo passa bash "$QUI/prova_largo.sh" "$W/largo" 5000
+passo largo-piu passa bash "$QUI/prova_largo_piu.sh" "$W/largo-piu" 3000
+passo pico passa bash "$QUI/prova_pico.sh" "$W/pico"
+{
+  echo "--- prova_nomi"; cat "$W/nomi/prova_nomi.txt"
+  echo "--- prova_nomi --rotto"; cat "$W/nomi-rotto/prova_nomi-rotto.txt"
+  echo "--- prova_largo"; cat "$W/largo/prova_largo.txt"
+  echo "--- prova_largo_piu"; cat "$W/largo-piu/prova_largo_piu.txt"
+  echo "--- prova_pico"; cat "$W/pico/prova_pico.txt"
+  echo "esito: $e"
+} >> "$R"
+exit $e
