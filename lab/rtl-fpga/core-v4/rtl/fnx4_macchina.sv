@@ -12,6 +12,7 @@
 //       10 ingressi fermi (1)        11 parola della fermata dell'ultimo Vcycle      12 il programma ha la fermata
 //       13 voci dell'agenda          14 passi della raccolta       15 lotti di stato in arrivo
 //       16 Rnd                       17 Q
+//       18 misure del core (sola lettura): L [7:0], NX [15:8], NY [23:16], W [39:24], CP [55:40]
 //     1 agenda [n]; 2 raccolta [passo, pezzo da 64 bit]; 3 consegna [passo, pezzo]; 4 arrivi [lotto, parte];
 //     5 partenze [lotto, parte]: solo scrittura, tranne 5 che in lettura dà le copie in viaggio del lotto (il credito).
 // A motore non fermo una scrittura non fa niente e accende il bit 0 degli errori, come una lettura di un core.
@@ -213,6 +214,7 @@ module fnx4_macchina #(
       5'd15: q_reg <= 64'(n_stato);
       5'd16: q_reg <= 64'(rnd);
       5'd17: q_reg <= 64'(q_max);
+      5'd18: q_reg <= {8'b0, 16'(CP), 16'(W), 8'(NY), 8'(NX), 8'(L)};
       default: ;
     endcase
   end

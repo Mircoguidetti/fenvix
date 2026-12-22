@@ -115,6 +115,7 @@ class Macchina(motore4.Macchina):
 
     def carica(self):
         for f in range(self.p.F):
+            self.car.controlla_misure(self.leggi_host(f, C4.a_macchina(C4.Z_REG, C4.M_MISURE)))
             self.scrivi_host(f, self.car.scritture(f, self.corsa_n))
         self._bene(self.so.b4_confronta(self.b, 0))
 
