@@ -21,12 +21,12 @@ PRESO     XSEND con il Vcycle del periodo  [prova_regole: AssertionError nessun 
 PRESO     uscite del Vcycle buttato tenute  [prova_banco: AssertionError seme 3 voli 2 giro 0]
 PRESO     un ingresso in meno  [prova_regole: ErroreV4 macchina bloccata: (('corsa', 2, 0),)]
 PRESO     ingressi fermi in una copia sola  [prova_fra_corse: AssertionError (1, 0)]
-PRESO     stato letto nella copia sbagliata  [prova_larghezze: ErroreV4 q: una cassetta non vale come il padrone]
+PRESO     stato letto nella copia sbagliata  [prova_regole: ErroreV4 q0: una cassetta non vale come il padrone]
 PRESO     uscita letta nella copia di j  [prova_regole: AssertionError ]
 PRESO     deposito senza le copie  [prova_regole: ErroreV4 q: una copia non vale come il padrone]
 PRESO     deposito senza le cassette  [prova_larghezze: AssertionError ]
 PRESO     ripristino senza il numero del Vcycle  [prova_rete: AssertionError seme 1000 voli 2 corsa 0: numero del Vcycle dopo il ripristino]
-PRESO     registro fisico del SEND senza alternanza  [prova_banco: ErroreV4 FPGA 1 core 0 Vcycle 2 periodo 2 ciclo 59 LST {'a': 259, 'base': 11, 'b': 1792, 'c': 1921}]
+PRESO     registro fisico del SEND senza alternanza  [prova_banco: ErroreV4 r0: stato del Vcycle 1, un lotto o una copia non vale come il registro (§2.4, §5.1)]
 PRESO     un effetto in volo non si vede  [prova_regole: AssertionError nessun errore: atteso "scrittura in volo"]
 PRESO     LST: il predicato non conta  [prova_banco: AssertionError banco, seme 0 voli 1 giro 0: memoria 0]
 PRESO     SEND un ciclo prima  [prova_regole: AssertionError nessun errore: atteso "scrittura in volo"]
@@ -38,7 +38,7 @@ PRESO     un posto solo per la fermata  [prova_regole: ErroreV4 lotto 0: fermata
 PRESO     una raccolta sola per lotto  [prova_fra_corse: ErroreV4 casella 1 scritta due volte nel Vcycle 1]
 PRESO     raccolte non azzerate all'avvio  [prova_fra_corse: ErroreV4 casella 1 scritta due volte nel Vcycle 1]
 PRESO     pausa più corta di un ciclo  [prova_pausa_minima: AssertionError toro 3 x 2: hmax 3, e il ciclo vero di adesso è il primo dei 3]
-PRESO     scadenza di stato senza X  [prova_regole: AssertionError nessun errore: atteso "scadenza prima dell'arrivo"]
+PRESO     scadenza di stato senza X  [prova_regole: AssertionError atteso "scadenza prima dell'arrivo", avuto "q0: stato del Vcycle 0, un lotto o una copia n]
 PRESO     SEND dell'ultimo stadio senza il + 1  [prova_regole: AssertionError nessun errore: atteso "ultimo stadio dopo la fine"]
 PRESO     LLD un ciclo prima  [prova_regole: AssertionError nessun errore: atteso "scrittura in volo"]
 PRESO     XRCV un ciclo prima  [prova_regole: AssertionError nessun errore: atteso "scrittura in volo"]
@@ -48,7 +48,7 @@ PRESO     lotti nuovi buttati da chi non è ancora partito  [prova_numero_di_cor
 PRESO     l'host non aspetta le uscite  [prova_fra_corse: AssertionError ]
 PRESO     regola dell'host reattivo troppo larga  [prova_host_bloccato: AssertionError ]
 PRESO     registri larghi letti male  [prova_regole: AssertionError ]
-PRESO     ingressi larghi mandati male  [prova_larghezze: ErroreV4 o: bit accesi sopra la larghezza 20 (ISA v2 §6)]
+PRESO     ingressi larghi mandati male  [prova_larghezze: ErroreV4 o: uscita del Vcycle 0, bit accesi sopra la larghezza 20 (ISA v2 §6)]
 PRESO     deposito di un pezzo che azzera il resto  [prova_larghezze: AssertionError ]
 PRESO     deposito senza rifare le letture anticipate  [prova_regole: AssertionError ]
 PRESO     uscite fuori dalla fotografia  [prova_regole: AssertionError ]
@@ -106,17 +106,17 @@ PRESO     ingressi fermi creduti buoni in una macchina nuova  [prova_regole: Ass
 PRESO     ingressi fermi creduti buoni dopo una corsa a flusso  [prova_regole: AssertionError ingressi fermi da scrivere]
 PRESO     ingressi fermi scritti solo nel primo lotto  [prova_rete: AssertionError seme 1001 voli 2 corsa 1 (fermi): r1 = 0, atteso 5]
 PRESO     LST in una parola di nessuna memoria  [prova_regole: AssertionError nessun errore: atteso "non è di nessuna memoria"]
-PRESO     copie larghe guardate solo nella prima parola  [prova_regole: AssertionError nessun errore: atteso "non scritti insieme"]
-PRESO     copie: guardata solo la prima  [prova_regole: AssertionError nessun errore: atteso "non scritti insieme"]
+PRESO     copie larghe guardate solo nella prima parola  [prova_regole: AssertionError atteso "non scritti insieme", avuto "q: stato del Vcycle 0, un lotto o una copia non vale ]
+PRESO     copie: guardata solo la prima  [prova_regole: AssertionError atteso "non scritti insieme", avuto "q: stato del Vcycle 0, un lotto o una copia non vale ]
 PRESO     fermata: contati i lotti senza vedere i doppioni  [prova_regole: AssertionError atteso "la fermata va a ogni FPGA", avuto "lotto 1: fermata 0 sopra una non ancora usata"]
-PRESO     uscita con una parte sola delle parole nei lotti  [prova_regole: AssertionError atteso "parole mancanti o doppie", avuto "o: l'uscita mandata all'host non vale come il re]
+PRESO     uscita con una parte sola delle parole nei lotti  [prova_regole: AssertionError atteso "parole mancanti o doppie", avuto "o: uscita del Vcycle 0, un lotto o una copia non]
 PRESO     derivato con l'indirizzo in un pezzo rifiutato  [prova_regole: ErroreV4 derivato d: legge p, che non c'è o viene dopo (§8)]
 PRESO     tabella delle funzioni del primo core per tutti  [prova_regole: AssertionError ]
 PRESO     LLD dopo la LST del suo Vcycle con V = 2  [prova_regole: AssertionError nessun errore: atteso "già scritta dal suo Vcycle"]
 PRESO     uscita riletta nel Vcycle dopo  [prova_regole: AssertionError atteso "non scritto in questo Vcycle", avuto "FPGA 0 core 0 Vcycle 0 periodo 0 ciclo 1 ADD]
-PRESO     fine del lotto presa dall'ultima voce  [prova_regole: AssertionError nessun errore: atteso "scadenza prima dell'arrivo"]
+PRESO     fine del lotto presa dall'ultima voce  [prova_regole: AssertionError atteso "scadenza prima dell'arrivo", avuto "q: stato del Vcycle 0, un lotto o una copia no]
 PRESO     deposito largo: nelle copie solo la parola bassa  [prova_regole: ErroreV4 q: una copia non vale come il padrone]
-PRESO     bit accesi guardati solo nella parola 0 di un'uscita  [prova_regole: AssertionError atteso "bit accesi", avuto "o: l'uscita mandata all'host non vale come il registro"]
+PRESO     bit accesi guardati solo nella parola 0 di un'uscita  [prova_regole: AssertionError atteso "bit accesi", avuto "o: uscita del Vcycle 0, un lotto o una copia non vale come il ]
 PRESO     al più 15 condizioni  [prova_regole: ErroreV4 condizioni ripetute o più di 16]
 PRESO     uscita scritta due volte rifiutata  [prova_regole: ErroreV4 core (0, 0) ciclo 5 ADD: scrive (0, 0, 620) due volte nello stesso Vcycle (§2.4)]
 PRESO     stato scritto due volte da due SEND  [prova_regole: AssertionError nessun errore: atteso "due volte nello stesso Vcycle"]
@@ -124,7 +124,29 @@ PRESO     LST nella memoria di un altro core  [prova_regole: AssertionError ness
 PRESO     costante nella zona doppia della rete  [prova_regole: AssertionError nessun errore: atteso "in una zona doppia"]
 PRESO     memorie di core diversi con la stessa base rifiutate  [prova_regole: ErroreV4 memorie a e b sovrapposte]
 PRESO     ingressi fermi creduti buoni dopo una corsa a flusso da N = 1  [prova_fermi: AssertionError ingressi fermi mai riscritti]
-PRESO     uscita mandata prima dell'ultima scrittura: nessun errore  [prova_regole: AssertionError nessun errore: atteso "non vale come il registro"]
+PRESO     uscite e stato mai guardati alla fine del Vcycle  [prova_regole: AssertionError nessun errore: atteso "q0: stato del Vcycle 0, un lotto"]
+PRESO     uscite e stato guardati solo nell'ultimo Vcycle  [prova_regole: AssertionError atteso "q0: stato del Vcycle 0, un lotto", avuto "q0: stato del Vcycle 2, un lotto o una c]
+PRESO     uscita mandata mai confrontata  [prova_regole: AssertionError nessun errore: atteso "non vale come il registro"]
+PRESO     uscita mandata: confrontata solo la parola 0  [prova_regole: AssertionError nessun errore: atteso "o: uscita del Vcycle 0, un lotto"]
+PRESO     uscita mandata: non confrontata se è una costante  [prova_regole: AssertionError nessun errore: atteso "o: uscita del Vcycle 0, un lotto"]
+PRESO     bit sopra la larghezza mai guardati durante la corsa  [prova_regole: AssertionError nessun errore: atteso "q: stato del Vcycle 1, bit accesi"]
+PRESO     uscite: guardata solo la prima  [prova_regole: AssertionError nessun errore: atteso "z: uscita del Vcycle 0, un lotto"]
+PRESO     stato mandato mai confrontato  [prova_regole: AssertionError nessun errore: atteso "q0: stato del Vcycle 0, un lotto"]
+PRESO     copie mai confrontate durante la corsa  [prova_regole: AssertionError nessun errore: atteso "q: stato del Vcycle 0, un lotto o una copia"]
+PRESO     posto di stato singolo scritto da una XRCV nello stadio 0  [prova_regole: AssertionError nessun errore: atteso "fuori dall'ultimo stadio"]
+PRESO     posto di stato singolo scritto da una LLD nello stadio 0  [prova_regole: AssertionError nessun errore: atteso "fuori dall'ultimo stadio"]
+PRESO     riporto vecchio di un'uscita ammesso  [prova_regole: AssertionError nessun errore: atteso "non scritto in questo Vcycle"]
+PRESO     stato che nessuno scrive: letto solo nel primo Vcycle  [prova_regole: ErroreV4 FPGA 0 core 0 Vcycle 1 periodo 1 ciclo 1 OR {'rd': 700, 'a': 600, 'b': 600, 'u': 0}: legge]
+PRESO     scadenza di stato: un ciclo in più con V = 1  [prova_regole: AssertionError nessun errore: atteso "scadenza prima dell'arrivo"]
+PRESO     derivato con l'indirizzo uguale alla profondità  [prova_regole: IndexError list index out of range]
+PRESO     L = VCPL rifiutato  [prova_regole: ErroreV4 L più lungo di VCPL (§2.2)]
+PRESO     condizioni ripetute accettate  [prova_regole: AssertionError nessun errore: atteso "condizioni ripetute"]
+PRESO     Rn = R / 2 rifiutato  [prova_regole: ErroreV4 macchina fuori dai limiti (ISA v2 §1, §1)]
+PRESO     W = 32.768 rifiutato  [prova_regole: ErroreV4 macchina fuori dai limiti (ISA v2 §1, §1)]
+PRESO     F = 8 rifiutato  [prova_regole: ErroreV4 macchina fuori dai limiti (ISA v2 §1, §1)]
+PRESO     2.048 core rifiutati  [prova_regole: ErroreV4 macchina fuori dai limiti (ISA v2 §1, §1)]
+PRESO     Rd fino alla rete rifiutato  [prova_regole: ErroreV4 core (0, 0): Rd dispari o fuori misura]
+PRESO     P istruzioni giuste rifiutate  [prova_regole: ErroreV4 core (0, 0): più di P istruzioni]
 PRESO     uscita doppia scritta due volte rifiutata  [prova_regole: ErroreV4 core (0, 0) ciclo 12 SET: scrive (0, 0, 10) due volte nello stesso Vcycle (§2.4)]
 PRESO     uscita scritta due volte da un SEND rifiutata  [prova_regole: ErroreV4 core (0, 0) ciclo 9 SEND: scrive (0, 1, 2000) due volte nello stesso Vcycle (§2.4)]
 PRESO     parole della fermata vecchie tenute dopo una fermata  [prova_parola_vecchia: AssertionError fermo a 7, il banco ha visto O(7)]
@@ -134,20 +156,20 @@ PRESO     maschera 0xFFFF rifiutata  [prova_regole: ErroreV4 maschera più larga
 PRESO     pezzo che arriva all'ultimo bit rifiutato  [prova_regole: ErroreV4 alto: pezzo fuori dal suo registro]
 PRESO     due memorie attaccate rifiutate  [prova_regole: ErroreV4 memorie a e b sovrapposte]
 PRESO     costante scritta da una LUT  [prova_regole: AssertionError nessun errore: atteso "scrive la costante"]
-PRESO     confrontata solo la prima copia  [prova_regole: AssertionError nessun errore: atteso "una copia non vale"]
+PRESO     confrontata solo la prima copia  [prova_regole: AssertionError seconda copia sbagliata]
 PRESO     LUT nominata come nello stadio 0  [prova_banco: AssertionError banco, seme 6 voli 2 giro 0: r0 = 13319, atteso 57509]
-PRESO     regola §2.5 tolta: stato singolo scritto nello stadio 0  [prova_caso: ErroreV4 r1: una cassetta non vale come il padrone]
+PRESO     regola §2.5 tolta: stato singolo scritto nello stadio 0  [prova_caso: ErroreV4 r3: stato del Vcycle 0, un lotto o una copia non vale come il registro (§2.4, §5.1)]
 PRESO     regola §2.5 tolta: LST nello stadio 0  [prova_banco: ErroreV4 FPGA 1 core 2 Vcycle 0 periodo 1 ciclo 14 LST {'a': 1600, 'base': 3, 'b': 1027, 'c': 1025}]
 PRESO     compilatore: vite oltre II in registri singoli  [prova_banco: ErroreV4 FPGA 0 core 0 Vcycle 0 periodo 1 ciclo 2 OR {'rd': 257, 'a': 259, 'b': 259, 'u': 1}: legge]
 PRESO     compilatore: scadenza un ciclo dopo  [prova_banco: ErroreV4 lotto 2: scadenza dopo l'XRCV del ciclo 0 (§5.2)]
-guasti delle regole: 142 presi su 142
-controlli tolti uno alla volta: 91 visti da una prova su 100
-  non visto, r. 393: esige(k == self.fatto[i] + 1, f'lotto {i}: numero {k} fuori ordine')
-  non visto, r. 395: esige(self.fermate[k & 1] is None, f'lotto {i}: fermata {k} sopra una non ancora usata')
-  non visto, r. 472: esige(di == k and casella not in x, f'casella {casella} scritta due volte nel Vcycle {k}')
-  non visto, r. 544: esige(not self._manca(i), f'{dove}: posto letto prima della consegna')
-  non visto, r. 576: esige(len({x.j for x in self.fpga}) == 1, 'FPGA non ferme insieme')
-  non visto, r. 594: esige(sum(x[1] == i for x in coda) <= self.p.Q, f'lotto {i}: più di Q in viaggio (§5.4)')
-  senza, la prova non finisce, r. 647: esige(1 <= N < 1 << BIT_K, 'corsa di 0 Vcycle, o N più largo di 32 bit')
-  senza, la prova non finisce, r. 687: esige(fermo_da < troppo, f'macchina bloccata: {ora}')
-  non visto, r. 695: esige(fermo_da < troppo, 'macchina bloccata: ferma con uscite che non arrivano')
+guasti delle regole: 164 presi su 164
+controlli tolti uno alla volta: 92 visti da una prova su 101
+  non visto, r. 397: esige(k == self.fatto[i] + 1, f'lotto {i}: numero {k} fuori ordine')
+  non visto, r. 399: esige(self.fermate[k & 1] is None, f'lotto {i}: fermata {k} sopra una non ancora usata')
+  non visto, r. 487: esige(di == k and casella not in x, f'casella {casella} scritta due volte nel Vcycle {k}')
+  non visto, r. 559: esige(not self._manca(i), f'{dove}: posto letto prima della consegna')
+  non visto, r. 591: esige(len({x.j for x in self.fpga}) == 1, 'FPGA non ferme insieme')
+  non visto, r. 609: esige(sum(x[1] == i for x in coda) <= self.p.Q, f'lotto {i}: più di Q in viaggio (§5.4)')
+  senza, la prova non finisce, r. 668: esige(1 <= N < 1 << BIT_K, 'corsa di 0 Vcycle, o N più largo di 32 bit')
+  senza, la prova non finisce, r. 709: esige(fermo_da < troppo, f'macchina bloccata: {ora}')
+  non visto, r. 717: esige(fermo_da < troppo, 'macchina bloccata: ferma con uscite che non arrivano')
