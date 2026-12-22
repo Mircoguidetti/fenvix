@@ -227,10 +227,16 @@ class Convertitore2(C.Convertitore):
     def _sorgente_negedge(self, op):
         """Vero se ogni blocco `always` che scrive il registro `op` (albero di Verilator, forme_negedge.py) ha
         tanti fronti quanti operandi di clock e reset, tutti `posedge`/`negedge` di una porta di ingresso, e tanti
-        `negedge` quanti ne dice il MLIR (D2, D6). Una forma diversa, nessun blocco o la strada FIRRTL: falso."""
+        `negedge` quanti ne dice il MLIR (D2, D6). Una forma diversa, nessun blocco o la strada FIRRTL: falso.
+        Dal giro 14 contano solo i blocchi della variabile con lo stesso nome del registro (ultima parte del nome
+        del MLIR, dopo il percorso dell'istanza `u/` e il prefisso del blocco generate `g.`): con `line,
+        `ifdef VERILATOR o macro due variabili diverse
+        possono avere la stessa posizione (rilievo di gstack del giro 14)."""
         if self.forme_negedge is None or self.strada != "verilog":
             return False
-        blocchi = self.forme_negedge.get(_posizione(op.loc))
+        nome = (L.prop(op.proprieta, "name") or "").strip('"')
+        blocchi = [voci for n, voci in self.forme_negedge.get(_posizione(op.loc)) or []
+                   if nome and n == re.split(r"[./]", nome)[-1]]
         if not blocchi:
             return False
         n_fronti = 2 if L.ha_parola(op.proprieta, "isAsync") else 1

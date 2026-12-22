@@ -7,10 +7,14 @@ l'albero `--json-only` di Verilator (strumento non modificato) sui file original
 per ogni variabile (posizione della dichiarazione = posizione del seq.firreg nel MLIR, file:riga:colonna) la lista
 di sensibilità di ogni blocco `always` che la scrive.
 
-Ritorna {(nome del file, riga, colonna): [[(fronte, porta_di_ingresso), ...] per ogni blocco]} con fronte = "POS",
-"NEG" o altro, porta_di_ingresso = True se il segnale del fronte è una variabile con direction INPUT.
-Limite: un blocco scritto da una macro ha la posizione della macro; se le posizioni non coincidono con quelle del
-MLIR la variabile non si trova e la conversione si ferma (mai accettata in silenzio).
+Ritorna {(nome del file, riga, colonna): [(nome della variabile, [(fronte, porta_di_ingresso), ...]) per ogni
+blocco]} con fronte = "POS", "NEG" o altro, porta_di_ingresso = True se il segnale del fronte è una variabile con
+direction INPUT. Dopo il giro 14 ogni blocco porta il nome della variabile che scrive (origName di Verilator) e
+converti2 usa solo i blocchi con il nome del registro del MLIR: con `line, `ifdef VERILATOR o una macro le posizioni
+di Verilator e di circt-verilog possono non coincidere, e due variabili diverse possono avere la stessa chiave (D6
+aggirato, rilievo di gstack del giro 14). Se per il registro non c'è nessun blocco con il suo nome, la conversione
+si ferma. Limite: un design che dà ai due strumenti due circuiti diversi (`ifdef VERILATOR` con la stessa variabile
+scritta in modo diverso e le stesse posizioni) non si vede.
 """
 import json
 import os
@@ -96,8 +100,9 @@ def _colonna_mlir(percorso, riga, colonna, nome, cache):
 
 def leggi_albero(albero, lettere, percorsi=None):
     """percorsi: {lettera del file: percorso vero}; se c'è, la colonna di ogni variabile si riporta a quella del
-    MLIR (_colonna_mlir), e una variabile il cui nome non si ritrova sulla riga resta fuori (la conversione si
-    ferma, mai accettata in silenzio)."""
+    MLIR (_colonna_mlir), e una variabile il cui nome non si ritrova sulla riga resta fuori. Restare fuori non basta
+    a fermare se la chiave c'è per un'altra variabile (rilievo di gstack del giro 14): per questo ogni blocco porta il
+    nome della sua variabile e converti2 guarda solo i blocchi con il nome del registro."""
     if not hasattr(C, "colonna_del_nome"):
         percorsi = None     # converti.py di prima del giro 12 (FNX_CONVERTI): colonne di Verilator come allora
     per_indirizzo, sempre, cache = {}, [], {}
@@ -144,7 +149,7 @@ def leggi_albero(albero, lettere, percorsi=None):
                 if colonna is None:
                     continue
             pos = (lettere[m.group(1)], int(m.group(2)), colonna)
-            forme.setdefault(pos, []).append(voci)
+            forme.setdefault(pos, []).append((str(var.get("origName", var.get("name", ""))), voci))
     return forme
 
 

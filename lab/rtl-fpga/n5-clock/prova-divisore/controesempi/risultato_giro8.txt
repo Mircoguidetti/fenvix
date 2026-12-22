@@ -56,3 +56,14 @@ ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diver
   seme 1 modo v0: 0 differenze in 300 tick attivi (fino al tick base 2395), 8 registri, 0 memorie, hash 6404fd7a6e48c421, stati diversi 168; copia 1 diversa: ['l0_1', 'r0', 'r2', 'r3', 'uscita o0', 'uscita o1']
   seme 2 modo v2: 0 differenze in 300 tick attivi (fino al tick base 2395), 8 registri, 0 memorie, hash 03dc178fc6371c11, stati diversi 173; copia 1 diversa: ['l0_1', 'r0', 'r3', 'uscita o0', 'uscita o1']
   seme 2 modo v0: 0 differenze in 300 tick attivi (fino al tick base 2395), 8 registri, 0 memorie, hash 03dc178fc6371c11, stati diversi 173; copia 1 diversa: ['l0_1', 'r0', 'r3', 'uscita o0', 'uscita o1']
+
+# misura_giro8.sh, convertitore del piano C (giro 14, dopo d5f512aa; MISURATO 22/12/2026)
+== rc.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.r2 (e,5:13,5:15)): circt-v
+== rci.v
+  seme 1 modo v2: 0 differenze in 300 tick attivi (fino al tick base 299), 5 registri, 0 memorie, hash ed5d0db4b258f7b2, stati diversi 114; copia 1 diversa: ['uscita o0', 'uscita o1']
+  seme 1 modo v0: 0 differenze in 300 tick attivi (fino al tick base 299), 5 registri, 0 memorie, hash ed5d0db4b258f7b2, stati diversi 114; copia 1 diversa: ['uscita o0', 'uscita o1']
+  seme 2 modo v2: 0 differenze in 300 tick attivi (fino al tick base 299), 5 registri, 0 memorie, hash ed5d0db4b258f7b2, stati diversi 111; copia 1 diversa: ['uscita o0', 'uscita o1']
+  seme 2 modo v0: 0 differenze in 300 tick attivi (fino al tick base 299), 5 registri, 0 memorie, hash ed5d0db4b258f7b2, stati diversi 111; copia 1 diversa: ['uscita o0', 'uscita o1']
+== cz.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.r2 (e,5:13,5:15)): circt-v

@@ -36,3 +36,15 @@ ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diver
   seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator senza --public-flat-rw 0x0
   seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator senza --public-flat-rw 0x0
   seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator senza --public-flat-rw 0x0
+
+# misura_giro14.sh, convertitore del piano C (giro 14, dopo d5f512aa; MISURATO 22/12/2026)
+== u_a2_ifdef.v
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.r (e,2:13,2:14)): circt-veril
+== u_a3_ifdef_public.v
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.r (e,2:13,2:14)): circt-veril
+== u_a4_line.v
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.r (e,2:13,2:14)): circt-veril
+== u_r1_line.v
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.t (e,8:13,8:14)): circt-veril
+== u_r2_macro_due_righe.v (solo le uscite, senza --public-flat-rw)
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.t (e,4:30,4:31)): circt-veril

@@ -406,3 +406,8 @@ corse per giro, RIPORTATO dai revisori).
   alla radice e giro 14", con la regola "Il giro 14 è l'ultimo. Se non è pulito, passa a C" (C: niente zeri, si torna
   alla sonda con gli stop di classe di memorie e interface). Correzione: controllo nel testo di circt-verilog che ogni
   0 sia arrivato al suo registro, se no sonda.
+- Giro 14 non pulito (gstack 1 critico: D6 aggirato con due `line, dal giro 12; revisore esterno 1 critico: con tipi
+  a 2 stati e `line o macro lo 0 finiva dentro un blocco e il controllo del giro 14 non lo vedeva). Per la regola di
+  Mirco: piano C, deciso da Claude senza nuova domanda. Niente 0 scritti nei file, tutti i registri senza valore
+  iniziale alla sonda del giro 9 (con il controllo che il valore della sonda arrivi), stop di classe di memorie e
+  interface tenuti; D2/D6 usano solo i blocchi della variabile con il nome del registro.

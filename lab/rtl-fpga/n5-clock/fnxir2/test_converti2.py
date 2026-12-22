@@ -112,18 +112,18 @@ CASI = {
     # revisione gstack del codice, giro 8: registro con reset asincrono, senza valore iniziale, che tiene se stesso
     # (circt-verilog lo sostituisce con la costante di reset, Verilator dà X prima del primo reset)
     # giro 10 (decisione di Mirco del 20/12): il convertitore dà 0 ai registri semplici senza valore iniziale, e queste
-    # forme, fermate dai giri 8 e 9, sono accettate (uguali a Verilator: prova-divisore/controesempi/misura_giro10.sh)
-    "registro senza valore iniziale che tiene se stesso, reset asincrono, due clock, accettato con 0": (
+    # forme, fermate dai giri 8 e 9, accettate con 0 dal giro 10 al giro 14; dal piano C (giro 14) le ferma di nuovo la sonda
+    "registro senza valore iniziale che tiene se stesso, reset asincrono, due clock, fermato dalla sonda dal piano C": (
         "reg [3:0] r; reg [7:0] z = 8'd0; always @(negedge clk2 or negedge rst_n) if (!rst_n) r <= 4'd13; "
-        "else r <= r; always @(posedge clk) z <= x ^ {4'b0, r}; assign y = z;", ["clk=2", "clk2=6@1"], None),
+        "else r <= r; always @(posedge clk) z <= x ^ {4'b0, r}; assign y = z;", ["clk=2", "clk2=6@1"], "registro senza valore iniziale tolto"),
     "lo stesso registro con valore iniziale, accettato": (
         "reg [3:0] r = 4'd7; reg [7:0] z = 8'd0; always @(negedge clk2 or negedge rst_n) if (!rst_n) r <= 4'd13; "
         "else r <= r; always @(posedge clk) z <= x ^ {4'b0, r}; assign y = z;", ["clk=2", "clk2=6@1"], None),
     # prova a caso dopo il giro 8: lo stesso anche senza reset (`if (c) r <= costante`): circt-verilog lo toglie se
     # può valere solo una costante o tenere se stesso; sbagliato solo se la costante non è 0
-    "registro senza valore iniziale che vale 4 o tiene se stesso, senza reset, due clock, accettato con 0": (
+    "registro senza valore iniziale che vale 4 o tiene se stesso, senza reset, due clock, fermato dalla sonda dal piano C": (
         "reg [3:0] r; reg [7:0] z = 8'd0; always @(posedge clk2) if (x[0]) r <= 4'd4; "
-        "always @(posedge clk) z <= x ^ {4'b0, r}; assign y = z;", ["clk=2", "clk2=6@1"], None),
+        "always @(posedge clk) z <= x ^ {4'b0, r}; assign y = z;", ["clk=2", "clk2=6@1"], "registro senza valore iniziale tolto"),
     "registro senza valore iniziale che vale 0 o tiene se stesso, accettato": (
         "reg [3:0] r, m; reg [7:0] z = 8'd0; always @(posedge clk2 or posedge rst) if (rst) begin r <= 4'd0; "
         "m <= 4'd1; end else begin if (x[0]) r <= 4'd0; m <= x[3:0]; end "
@@ -133,9 +133,9 @@ CASI = {
         "typedef struct packed { logic [3:0] p; logic [3:0] q; } s_t; s_t r; reg [7:0] z = 8'd0; "
         "always @(posedge clk2) if (x[0]) r <= 8'h5a; always @(posedge clk) z <= x ^ r; assign y = z;",
         ["clk=2", "clk2=6@1"], "senza valore iniziale tolto"),
-    "variabile di stato scritta solo con = che vale 4 o tiene se stessa, accettata con 0": (
+    "variabile di stato scritta solo con = che vale 4 o tiene se stessa, fermato dalla sonda dal piano C": (
         "reg [3:0] t; reg [7:0] z = 8'd0; always @(posedge clk) begin if (x[0]) t = 4'd4; z <= x ^ {4'b0, t}; end "
-        "assign y = z;", ["clk=2"], None),
+        "assign y = z;", ["clk=2"], "registro senza valore iniziale tolto"),
     "memoria senza valore iniziale scritta solo con costanti": (
         "reg [3:0] m [0:1]; always @(posedge clk) if (a) begin m[0] <= 4'd5; m[1] <= 4'd6; end "
         "assign y = {m[1], m[0]};", ["clk=2"], "non tiene come memoria"),
@@ -143,15 +143,15 @@ CASI = {
         "typedef enum logic [1:0] {A = 2'd0, B = 2'd2} e_t; e_t s; reg [7:0] z = 8'd0, w = 8'd0; "
         "always @(posedge clk2 or posedge rst) if (rst) s <= A; else s <= s; always @(posedge clk2) w <= x; "
         "always @(posedge clk) z <= w ^ {6'b0, s}; assign y = z;", ["clk=2", "clk2=6@1"], None),
-    # giro 9 (gstack/43, gstack/44): forme nuove; giro 10: le prime due accettate con 0, le memorie e l'interface
+    # giro 9 (gstack/43, gstack/44): forme nuove; giro 10: le prime due accettate con 0 (dal piano C fermate dalla sonda), le memorie e l'interface
     # fermate dal controllo di classe
-    "variabile di stato scritta da una funzione void con argomento output, accettata con 0": (
+    "variabile di stato scritta da una funzione void con argomento output, fermato dalla sonda dal piano C": (
         "reg [3:0] r = 4'd0; reg [3:0] t; function automatic void setv(output logic [3:0] o, input logic [3:0] v); "
         "o = v; endfunction always @(posedge clk) begin r <= t; if (a) setv(t, 4'd4); end assign y = {4'b0, r};",
-        ["clk=2"], None),
-    "registro scritto da always_ff senza valore iniziale, accettato con 0": (
+        ["clk=2"], "registro senza valore iniziale tolto"),
+    "registro scritto da always_ff senza valore iniziale, fermato dalla sonda dal piano C": (
         "logic [3:0] r1, r2; reg [7:0] z = 8'd0; always_ff @(posedge clk) begin if (x[0]) r1 <= 4'd4; "
-        "r2 <= x[3:0]; end always @(posedge clk) z <= x ^ {r2, r1}; assign y = z;", ["clk=2"], None),
+        "r2 <= x[3:0]; end always @(posedge clk) z <= x ^ {r2, r1}; assign y = z;", ["clk=2"], "registro senza valore iniziale tolto"),
     "memoria con un elemento costante e uno con dati": (
         "reg [3:0] m [0:1]; always @(posedge clk) if (a) begin m[0] <= 4'd5; m[1] <= x[3:0]; end "
         "assign y = {m[1], m[0]};", ["clk=2"], "non tiene come memoria"),
@@ -175,12 +175,12 @@ CASI = {
         "assign y = sm[x[1]];", ["clk=2"], None),
     # giro 10 (gstack/45, gstack/46): copie con gli zeri; valori contro Verilator in
     # prova-divisore/controesempi/risultato_giro11.txt
-    "registro con commento che contiene un punto e virgola nella dichiarazione accettato con 0": (
+    "registro con commento che contiene un punto e virgola nella dichiarazione, fermato dalla sonda dal piano C": (
         "reg [3:0] t, // stato; vedi sotto\n            p = 4'd0;\n  always @(posedge clk) begin if (a) t <= 4'd4; "
-        "p <= p + 4'd1; end assign y = {p, t};", ["clk=2"], None),
-    "registro con commento a blocco che contiene un punto e virgola accettato con 0": (
+        "p <= p + 4'd1; end assign y = {p, t};", ["clk=2"], "registro senza valore iniziale tolto"),
+    "registro con commento a blocco che contiene un punto e virgola, fermato dalla sonda dal piano C": (
         "reg [3:0] t /* stato; 4 bit */; always @(posedge clk) if (a) t <= 4'd4; assign y = {4'b0, t};",
-        ["clk=2"], None),
+        ["clk=2"], "registro senza valore iniziale tolto"),
     "ifdef dentro la dichiarazione: niente 0, resta la sonda": (
         "reg [3:0] t,\n`ifdef LARGO\n            p;\n`else\n            p2;\n`endif\n"
         "  always @(posedge clk or posedge rst) if (rst) t <= 4'd3; else t <= t; always @(posedge clk) p2 <= x[3:0]; "
@@ -212,11 +212,11 @@ CASI = {
     "identificatore con escape uguale a un nome in un attributo sulla stessa riga: niente 0, la sonda ferma": (
         "(* u, keep *) reg [3:0] \\u ;\n  always @(posedge clk) if (a) u <= 4'd4; assign y = {4'b0, u};",
         ["clk=2"], "registro senza valore iniziale tolto"),
-    "variabile scritta con always_ff in una variante e always nell altra accettata": (
+    "variabile scritta con always_ff in una variante e always nell altra, fermato dalla sonda dal piano C": (
         "wire [3:0] y0, y1; s #(.P(0)) u0(.clk(clk), .x(x[3:0]), .y(y0)); s #(.P(1)) u1(.clk(clk), .x(x[3:0]), "
         ".y(y1)); assign y = {y1, y0};\nendmodule\nmodule s #(parameter P = 0) (input clk, input [3:0] x, "
         "output [3:0] y); logic [3:0] t; if (P) begin : gf always_ff @(posedge clk) if (x[0]) t <= 4'd4; end "
-        "else begin : ga always @(posedge clk) if (x[1]) t <= 4'd6; end assign y = t;", ["clk=2"], None),
+        "else begin : ga always @(posedge clk) if (x[1]) t <= 4'd6; end assign y = t;", ["clk=2"], "registro senza valore iniziale tolto"),
     # giro 13 (gstack/51, gstack/52): posizione di Verilator diversa dal testo che legge circt-verilog; dal giro 14
     # il convertitore controlla nel testo di circt-verilog che lo 0 sia arrivato (zeri_arrivati), se no decide la sonda
     "ifdef VERILATOR con la dichiarazione nei due rami, lo 0 non arriva e la sonda ferma": (
