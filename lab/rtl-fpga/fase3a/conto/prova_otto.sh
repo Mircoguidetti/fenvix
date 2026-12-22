@@ -137,10 +137,32 @@ python3 $QUI/otto.py $T/mano.txt $TAR --vcpl-da $T/altro.txt > $T/o.txt; [ $? = 
 # file vcpl-da senza una delle due righe VCPL, senza righe coppie_da_, e file che non ci sono: tutti e due con 2
 grep -v '^vcpl ' $T/altro.txt > $T/senza1.txt; grep -v '^vcpl_senza_sposta ' $T/altro.txt > $T/senza2.txt
 grep -v '^coppie_da_' $T/altro.txt > $T/senzac.txt
-for f in senza1 senza2 senzac nonce; do
+grep -v '^coppie_da_7 ' $T/altro.txt > $T/sette.txt; mkdir -p $T/cartella.txt
+{ cat $T/altro.txt; grep '^coppie_da_0 ' $T/altro.txt; } > $T/doppia.txt
+grep -v '^coppie_da_7 ' $T/altro.txt > $T/dop7.txt; grep '^coppie_da_0 ' $T/altro.txt >> $T/dop7.txt
+sed 's/^\(coppie_da_7\( [0-9]*\)\{7\}\) [0-9]*$/\1/' $T/altro.txt > $T/corta.txt
+[ "$(grep -c '^coppie_da_7 [0-9]* [0-9]* [0-9]* [0-9]* [0-9]* [0-9]* [0-9]*$' $T/corta.txt)" = 1 ] || { echo "ERRATO: corta.txt non ha coppie_da_7 con 7 numeri"; ok=0; }
+{ cat $T/altro.txt; echo 'vcpl 100'; } > $T/vdop.txt; { cat $T/altro.txt; echo 'vcpl_senza_sposta 100'; } > $T/vsdop.txt
+{ cat $T/altro.txt; grep '^coppie_da_2 ' $T/altro.txt | sed 's/^/ /'; } > $T/spazio.txt
+for f in senza1 senza2 senzac nonce sette cartella doppia dop7 corta zero vdop vsdop spazio; do
   python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/mat.txt --vcpl-da $T/$f.txt > $T/o.txt 2>&1; [ $? = 2 ] || { echo "ERRATO: --vcpl-da $f non si ferma con 2 (python)"; ok=0; }
   awk -v dati=$DATI -v matrice=$T/mat.txt -v vcpl_da=$T/$f.txt -f $QUI/otto.awk $TAR $T/mano.txt > $T/o.txt 2>&1; [ $? = 2 ] || { echo "ERRATO: vcpl_da $f non si ferma con 2 (awk)"; ok=0; }
-  grep -q "$f.txt" $T/o.txt || { echo "ERRATO: il messaggio di awk non nomina $f.txt"; ok=0; }
+  # una cartella: mawk stesso si ferma con 2 ("read error (Is a directory)"), senza il nome del file
+  [ $f = cartella ] || grep -q "$f" $T/o.txt || { echo "ERRATO: il messaggio di awk non nomina $f"; ok=0; }
+  python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/mat.txt --vcpl-da $T/$f.txt > $T/o.txt 2>&1
+  grep -q "^MANCA.*$f" $T/o.txt || { echo "ERRATO: il messaggio di python non nomina $f"; ok=0; }
+done
+# matrice con una riga coppie_da_ doppia (e senza coppie_da_7): tutti e due con 2
+grep -v '^coppie_da_7 ' $T/mat.txt > $T/mdop.txt; grep '^coppie_da_0 ' $T/mat.txt >> $T/mdop.txt
+cat $T/mat.txt > $T/mdop2.txt; grep '^coppie_da_3 ' $T/mat.txt >> $T/mdop2.txt
+{ cat $T/mat.txt; echo 'vcpl 100'; } > $T/mvdop.txt; { cat $T/mat.txt; echo 'vcpl_senza_sposta 100'; } > $T/msdop.txt
+{ cat $T/mat.txt; echo ' vcpl 100'; } > $T/mspazio.txt
+sed 's/^\(coppie_da_1 \)[0-9]*/\1²/' $T/mat.txt > $T/municode.txt; grep -q '²' $T/municode.txt || { echo "ERRATO: municode.txt senza ²"; ok=0; }
+for f in mdop mdop2 mvdop msdop mspazio municode; do
+  python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/$f.txt > $T/o.txt 2>&1; [ $? = 2 ] || { echo "ERRATO: matrice $f non si ferma con 2 (python)"; ok=0; }
+  grep -q "^MANCA.*$f" $T/o.txt || { echo "ERRATO: il messaggio di python non nomina $f"; ok=0; }
+  awk -v dati=$DATI -v matrice=$T/$f.txt -f $QUI/otto.awk $TAR $T/mano.txt > $T/o.txt 2>&1; [ $? = 2 ] || { echo "ERRATO: matrice $f non si ferma con 2 (awk)"; ok=0; }
+  grep -q "^MANCA.*$f" $T/o.txt || { echo "ERRATO: il messaggio di awk non nomina $f"; ok=0; }
 done
 python3 $QUI/otto.py $T/mano.txt $TAR --matrice $T/nonce.txt > $T/o.txt 2>&1; [ $? = 2 ] || { echo "ERRATO: --matrice di un file che non c'è non si ferma con 2 (python)"; ok=0; }
 awk -v dati=$DATI -v matrice=$T/nonce.txt -f $QUI/otto.awk $TAR $T/mano.txt > $T/o.txt 2>&1; [ $? = 2 ] || { echo "ERRATO: matrice di un file che non c'è non si ferma con 2 (awk)"; ok=0; }

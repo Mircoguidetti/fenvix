@@ -1,4 +1,4 @@
-# python3 -I lab/rtl-fpga/fase3a/a2/mutanti_verdetto.py 3, 21/12/2026, dopo le correzioni del giro 7 (MISURATO)
+# python3 -I lab/rtl-fpga/fase3a/a2/mutanti_verdetto.py 2, 22/12/2026, dopo le correzioni del giro 9 (MISURATO)
 programma vero: PROVA VERDETTO: OK
 PRESO  M1 meglio >=: ["ERRATO (val.txt): manca 'A2 (a): pesante (1.25, 1.25) -> uguale; leggero (1.5, 1.5) -> uguale'"]
 PRESO  M2 peggio <=: ["ERRATO (val.txt): manca 'A2 (a): pesante (1.25, 1.25) -> uguale; leggero (1.5, 1.5) -> uguale'"]
@@ -32,6 +32,7 @@ PRESO  M17c per_caso A2a nuova div: ["ERRATO (sb4.txt): per caso = '11.90', atte
 PRESO  M17e per_caso A2 col rumore di oggi: ["ERRATO (asim.txt): per caso = '10.02', atteso fra 16.0 e 17.5"]
 PRESO  M17f per_caso abs: ["ERRATO (sbneg.txt): manca 'rumore del seme sb = 0)'"]
 PRESO  M17g per_caso 1000 prove: ["ERRATO (sb0.txt): manca 'non cambiasse niente: 5.19 %'"]
+PRESO  M17i per_caso A2 (b) col rumore di oggi: ["ERRATO (asim.txt): manca 'non cambiasse niente: 16.61 %'"]
 PRESO  M17h per_caso senza seme: ['ERRATO (sb0): il per caso cambia fra due corse']
 PRESO  M17d per_caso b senza a0: ["ERRATO (sb0.txt): per caso = '6.12', atteso fra 4.8 e 5.8"]
 PRESO  M18 oggi min basso: ["ERRATO (meglio.txt): manca 'passa, con la divisione (a)'"]
@@ -62,4 +63,4 @@ PRESO  M39 campi in piu: ['ERRATO: una riga con 8 campi non si ferma con 2 (rc=0
 PRESO  M40 commenti non tolti: ["ERRATO: i commenti cambiano l'uscita"]
 PRESO  M41 margine non finito: ["ERRATO: la riga '1e-310 8000 14000' non si ferma con 2 (rc=1)"]
 PRESO  M42 utf-8: ['ERRATO: un byte non UTF-8 non si ferma con 2 (rc=1)']
-mutanti presi: 62 su 62
+mutanti presi: 63 su 63

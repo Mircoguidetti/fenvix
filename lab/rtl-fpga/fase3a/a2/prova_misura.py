@@ -6,7 +6,7 @@
      anticipate sono di numero diverso;
   3. vcpl_senza: il VCPL di prima solo per le FPGA in cui lo spostamento è stato tenuto;
   4. carica: una divisione salvata su un altro FNX-IR ferma la misura;
-  5. con KaHyPar (python di /home/claude/strumenti/venv, se c'è), sul caso a mano: oggi a a0, oggi a a1 (stessa
+  5. con KaHyPar (python di /home/claude/strumenti/venv; se manca la prova FALLISCE), sul caso a mano: oggi a a0, oggi a a1 (stessa
      divisione, quindi stesse parole), A2 b s2 a k 96 e poi a k 80 (la divisione si riusa: stessa matrice).
 Uso: python3 -I prova_misura.py
 """
@@ -156,7 +156,7 @@ def corpo():
         if r.returncode != 2 or 'altro FNX-IR' not in r.stdout:
             errore(f'misura non si ferma con la divisione di un altro FNX-IR: {r.returncode} {r.stdout[-200:]}')
     else:
-        print('KaHyPar non c\'è: parte 5 saltata')
+        errore(f'KaHyPar non c\'è ({py}): parte 5 non provata')
 
 
 if __name__ == '__main__':
