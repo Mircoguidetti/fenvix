@@ -5,7 +5,7 @@ Etichette: MISURATO, STIMATO, DICHIARATO, RIPORTATO. Le scelte sono "decise da C
 
 ## Cosa ha verificato / cosa NON ha verificato
 - Verificato (lettura del codice): i tempi e i segnali del core v2 (`fase3/rtl/fnx_core.sv`, `fnx_nodo.sv`, `fnx_macchina.sv`), il
-  modello v4 (`isa-v4/modello_v4.py`) e il contratto intero. Cercato nel repository: non esiste un core v4 né un altro uso
+  modello v4 (`isa-v4/modello_v4.py`) e il contratto intero. Cercato nel repository prima di cominciare: non esisteva un core v4 né un altro uso
   della cassetta fuori da `isa-v4/`.
 - NON verificato: area e frequenza. Nessuna di queste parti è passata da Vivado: lo fa la sintesi, a pagamento e decisa da
   Mirco. Le misure di memoria qui sotto sono conti (STIMATO).
@@ -46,12 +46,14 @@ Stessa pipeline della v2: emissione a t, registri a t + 1, ALU a t + 1, scrittur
    contro mezza; cassetta compresa, 3 BRAM36 in meno per core. In cambio la macchina ha memorie nuove, una volta per FPGA:
    raccolta 24, consegna 32, righe dei lotti in partenza e in arrivo 32, cioè 88 BRAM36 con le misure di partenza (STIMATO).
    Con 96 core il saldo è 200 BRAM36 in meno; con 9 core 61 in più. La tabella della consegna può scendere a 1.024 voci
-   (8 invece di 32) se ogni parola va in un core solo: per la matrice di A2 bastano 336 passi. Quella della raccolta no: servono 547
+   (8 invece di 32) se ogni parola va in un core solo **e le parole di una riga vanno in core diversi**: per la matrice di A2
+   bastano 336 passi se ogni passo è pieno, ma con ogni riga intera in un core solo sono 2.666. Quella della raccolta no: servono 547
    passi solo se ogni passo è pieno, 561-611 con gli `XSEND` in fondo al periodo, 1.824-3.195 se sono sparsi (`gstack/08`).
 6. **Core senza memoria locale** (O8 di `PIANO-v4.md`, sì di Mirco): parametro `SENZA_MEM`, un bit per core.
 
 ### 2.2 Il passo (`fnx4_passo.sv`), uno per FPGA
-Tiene j, t, N, la maschera, il numero di corsa e decide a ogni ciclo vero se la FPGA avanza.
+Tiene j e t, riceve N e la maschera dai registri della macchina (il numero di corsa va a raccolta e consegna) e decide a ogni ciclo
+vero se la FPGA avanza.
 - La decisione passa da DP registri prima di arrivare ai core, uguale per tutti: così la sintesi può spandere il segnale. Non
   serve prevedere niente, perché tutto quello che segue è spostato di DP cicli. L'apertura dei lotti guarda j spostato di
   altrettanto: così una copia non si riscrive mentre un core la sta ancora leggendo, con qualunque DP. La lettura della
@@ -63,7 +65,8 @@ Tiene j, t, N, la maschera, il numero di corsa e decide a ogni ciclo vero se la 
 - **Credito:** la voce "comincia il lotto i" prenota un posto se copie in viaggio più prenotazioni sono meno di Q. Quando il lotto
   parte la prenotazione diventa una copia in viaggio. All'avvio di una corsa le prenotazioni tornano a zero (il lettore può
   averne prese per un periodo che non c'è stato); le copie in viaggio no.
-- Fine del periodo: se il programma ha la fermata, serve la parola di j (se non ce l'ha, si contano solo gli N). Se in AND con la maschera non è 0, o se i Vcycle sono N, si passa allo
+- Fine del periodo: se il programma ha la fermata, serve la parola di j (se non ce l'ha, si contano solo gli N). Se in AND con la maschera
+  non è 0, o se i Vcycle sono N, si passa allo
   scolo; se no il periodo dopo comincia al ciclo dopo, senza buchi.
 - Pausa: almeno max(1, hmax) cicli.
 - Scolo: si aspettano la pipeline, la rete, la raccolta, i lotti di stato dell'ultimo Vcycle **e la consegna che sta scrivendo**
@@ -82,7 +85,8 @@ raccolta. Quindi il caso peggiore per le code è senza pause, e lo calcola il ca
 traboccare si rifiuta al caricamento. Una coda che trabocca accende comunque un errore.
 
 Fra la raccolta e le code dei core ci sono DT registri all'andata e DT al ritorno, uguali per tutti: come DP per `avanza`, servono alla
-sintesi per spandere i segnali sul chip. Tutto il passo si sposta di 2 · DT cicli e nessun conto cambia.
+sintesi per spandere i segnali sul chip. Tutto il passo si sposta di 2 · DT cicli: la tabella non cambia, il caricatore aggiunge
+DT al conto delle code e 2 · DT a quello dello scambio. Per questo DT deve essere uguale a quello del core costruito (§2.7).
 
 ### 2.4 La consegna (`fnx4_consegna.sv`)
 Ogni lotto in arrivo ha Q posti nella memoria di arrivo: il credito garantisce che ce n'è sempre uno libero, quindi la porta di
@@ -104,39 +108,54 @@ caricatore, non il compilatore: il contratto e il lotto non cambiano.
 
 ### 2.6 Cosa si prepara per V = 2
 Raccolta e consegna restano quasi uguali. Mancano: il bit `u` (uno spegnimento nel primo periodo), la seconda raccolta per
-lotto, la chiusura di j − 1 invece di j, l'apertura della fermata (k + V − 2 nella consegna).
+lotto, la chiusura di j − 1 invece di j, l'apertura della fermata (k + V − 2 nella consegna), e lo scolo: con V = 2 non aspetta i
+lotti di stato, e quelli del Vcycle buttato non entrano nel conto (se no la FPGA non si ferma mai).
 
 ### 2.7 Cosa rifiuta il caricatore
 Il contratto permette più cose di questo core. Si rifiutano al caricamento, con il motivo: `voli` = 2; R diverso da 2.048 o Rn
-diverso da 256 (è il banco N4 misurato); L < 3; VCPL sopra 65.535; programma di un core più lungo di 4.096 parole; Cp, W,
-Q, numero di lotti o lunghezza delle tabelle oltre quelli costruiti; lotti di più di 255 righe, o più di 1.024 righe per verso
-contando le Q copie; code degli `XSEND` che traboccano. `LLD`, `LST` o una memoria del chip su un core
-senza memoria. L, NX, NY, CN e DT devono essere **uguali** a quelli del core costruito, le altre misure non più grandi: su una FPGA
-vera un L o un CN diverso darebbe valori sbagliati senza nessun errore, quindi si leggono i registri delle misure prima di caricare. Il conto delle code
+diverso da 256 (è il banco N4 misurato); L < 3; VCPL sopra 65.535; programma di un core più lungo di 4.096 parole; un posto di
+cassetta usato, W, Q, numero di lotti o lunghezza delle tabelle oltre quelli costruiti; lotti di più di 255 righe, o più di 1.024 righe per verso
+contando le Q copie; code degli `XSEND` che traboccano. CN sopra 8, XF non potenza di 2, DT = 0 (li rifiuta anche la
+costruzione dell'RTL). `LLD`, `LST` o una memoria del chip su un core senza memoria. L, NX, NY, CN e DT devono essere **uguali** a quelli
+del core costruito, le altre misure non più grandi: su una FPGA
+vera un L o un CN diverso darebbe valori sbagliati senza nessun errore, quindi si leggono i registri delle misure prima di caricare. DP si legge
+e basta: non cambia i valori, serve a scegliere X. Il conto delle code
 va avanti finché un periodo comincia come quello prima; se i passi della raccolta sono più dei cicli del periodo, il ritardo
 cresce sempre e il programma si rifiuta.
 
+Non si rifiuta, perché rallenta e basta, un'agenda con più voci dei cicli del periodo: fa pause a ogni periodo. Non è un errore, ma si dice
+all'host, una parola di ingresso che nessuno usa (`avvisi`, ISA §8). Le regole che si vedono solo eseguendo (lotti e copie che non valgono come
+il registro, cassetta di partenza, valori sopra la larghezza, letture con una scrittura in volo) il caricatore non le vede: le controlla il
+modello Python eseguendo due Vcycle, prima di ogni prova e di ogni chip vero (§3).
+
 ## 3. Modello e banco
 - **Modello C++ (`motore4.cpp`)**, V = 1: esegue un Vcycle intero di tutte le FPGA e tiene ogni effetto (core, tipo, posto,
-  valore, ciclo logico). I controlli delle regole restano nel modello Python, che ogni programma attraversa prima. Il C++ si
+  valore, ciclo logico). I controlli delle regole restano nel modello Python: ogni programma passa prima dai suoi
+  controlli statici e da due Vcycle eseguiti lì, perché modello C++ e RTL sarebbero d'accordo anche su un programma vietato. Il C++ si
   prova contro il Python: stato a ogni fermata, uscite, parola della fermata.
 - **Banco (`banco4.cpp`)**: F macchine RTL, un trasporto con ritardi e fermate a caso, l'host (ingressi fermi, a flusso o
   reattivi). Vede dalla RTL in quale ciclo vero parte ogni ciclo logico e da lì sa quando deve arrivare ogni effetto del
-  modello: confronta tutte le scritture di tutti i core a **ogni ciclo vero**, pause comprese. Poi confronta i lotti parola
-  per parola, lo stato intero a ogni fermata (letto dalla simulazione; con la porta dell'host alla fine di ogni programma), j, gli errori accesi, la durata di ogni pausa, e
+  modello: confronta tutte le scritture di tutti i core nei registri, nella memoria e nelle code degli `XSEND` a **ogni ciclo
+  vero**, pause comprese (quelle nella cassetta si vedono dalle `XRCV` e, per lo stato, a ogni fermata). Poi confronta i lotti parola
+  per parola, lo stato intero a ogni fermata (letto dalla simulazione; con la porta dell'host alla fine di ogni programma), j, gli errori
+  accesi, la durata di ogni pausa, e
   che ogni lotto, anche verso l'host, non abbia mai più di Q copie in viaggio. Misura lo scambio
   (ultimo `XSEND` arrivato → lotto pronto, trasporto compreso); i DP cicli della decisione e la coda dell'agenda li aggiunge il conto del
-  caricatore. Con ingressi fermi, Q sufficiente, FPGA che partono insieme e un X che copre tutto questo, dopo il primo periodo di
+  caricatore, che conta anche i passi della raccolta rimasti indietro dal periodo prima. Con ingressi fermi, Q sufficiente, voci dell'agenda non
+  più dei cicli del periodo, FPGA che partono insieme e un X che copre tutto questo, dopo il primo periodo di
   una corsa non ci devono essere pause. Nel primo ce ne possono essere alcune corte, al più una per gruppo di scadenze vicine:
   l'agenda si legge una voce per ciclo e all'avvio ha solo i 4 cicli di preparazione di anticipo. X non copre gli ingressi a flusso.
   All'accensione registri e memorie della simulazione partono da valori a caso: un reset che manca si vede.
-- **Generatore denso v4 (`denso4.py`)**: programmi pieni (quasi nessun NOP) che rispettano ISA §2.4 e §2.5, con L da 3 a 16,
+- **Generatore denso v4 (`denso4.py`)**: programmi pieni (quasi nessun NOP) che rispettano ISA §2.4 e §2.5, provati con L = 3, 4, 7 e 14,
   tori fino a 12 × 8, letture appena il valore c'è, zone doppie, molti lotti. Serve perché `genera_v4` usa L fino a 5 e al più 6
   core.
 - **Prove:** programmi a caso di `genera_v4` (1-3 FPGA, quelli con Rn = 256 e L ≥ 3), programmi densi, prove dirette (corsa da 1,
   fermata, lotti vecchi e nuovi, FPGA che parte tardi, consegna a metà quando il motore si ferma, credito prenotato e non usato,
-  partenza da un j e da un numero di corsa scritti dall'host (7, 65.533, 2^32 − 5), programma senza fermata, DP = 12 con L = 3 (serve DP ≥ L + 8 perché un'apertura troppo presto si veda per un lotto che già aspettava, L + 6 per uno appena arrivato; provato con il
-  guasto), i limiti dichiarati uno per uno (4.096 parole, VCPL 65.535, W da 1 a 32.768, 255 righe, 64 lotti nei due versi, 8 FPGA), reset a metà corsa, Q = 1, periodo pieno senza NOP, core senza programma), porta dell'host, **guasti**
+  partenza da un j e da un numero di corsa scritti dall'host (7, 65.533, 2^32 − 5), programma senza fermata, DP = 12 con L = 3 (serve DP ≥ L
+  + 8 perché un'apertura troppo presto si veda per un lotto che già aspettava, L + 6 per uno appena arrivato; provato con il
+  guasto), i limiti dichiarati uno per uno (4.096 parole, VCPL 65.535, W da 1 a 32.768, 255 righe, 64 lotti nei due versi, 8 FPGA, più di
+  2.048 passi di raccolta e di consegna, 70.000 Vcycle in una corsa, N = 2^32 − 1), i casi peggiori dello scambio, reset a metà corsa, Q =
+  1, periodo pieno senza NOP, core senza programma), porta dell'host, **guasti**
   (si rompe apposta una riga alla volta dell'RTL e si guarda che una prova se ne accorga).
 
 ## 4. Chip veri, e cosa manca al compilatore per la v4
@@ -151,7 +170,7 @@ il core con programmi veri, non a misurare la velocità.
 | --- | --- | --- |
 | Registri a due parti con F > 1 | 1 | `compila_v2.py` fa solo F = 1: mancano gli arrivi da altre FPGA |
 | `XRCV` nel calendario al posto degli scambi a fine Vcycle | 2 | nodi nuovi, con una scadenza; un ingresso per core e poi `SEND` |
-| Divisione in lotti e scelta delle scadenze (voce B del piano, V = 1) | 3 | prima i valori per altre FPGA, poi quelli locali; X = trasporto (890-1.878 cicli) + scambio dentro la macchina (166-588, STIMATO sulla matrice di A2, `gstack/05`) + DP + agenda: si prova da 1.050 a 2.500 cicli |
+| Divisione in lotti e scelta delle scadenze (voce B del piano, V = 1) | 3 | prima i valori per altre FPGA, poi quelli locali; X = trasporto (890-1.878 cicli) + scambio dentro la macchina (166-588, STIMATO sulla matrice di A2, `gstack/05`, se la raccolta non è in ritardo dal periodo prima) + DP + agenda: si prova da 1.050 a 2.500 cicli |
 | Costanti a zero, uscite riscritte, mappa, `lotti` nel file | 1 | regole di ISA §2.5 e §8 |
 | Prove su PicoRV32 e Rocket con 2-8 FPGA, gstack e revisore | 3 | |
 | **Totale** | **10** | 0 €; lo schedule con V = 2 (5 + 2 g, `PIANO-v4.md`) è a parte |
@@ -196,3 +215,4 @@ e la domanda; Codex non è installato). Rapporti in `gstack/`. Voti: critici / a
 | 2 | 0 / 0 / 2 / 4 PULITO | 0 / 0 / 2 / 1 PULITO | corretti tutti: programma senza fermata, limite di 4.096 parole, prova "zero pause" con tutti i ritardi, partenze scritte dall'host, conto delle code a regime |
 | 3 | 0 / 0 / 1 / 4 PULITO | 0 / 0 / 1 / 3 PULITO | corretti tutti: X con lo scambio dentro la macchina, numero di corsa e avvio nella stessa scrittura (il core lo faceva già, non era scritto), pausa nel primo periodo, prova con DP grande, misure del core lette prima di caricare, conto intero delle memorie, limiti delle righe, conversione dei chip veri |
 | 4 | 0 / 0 / 0 / 4 PULITO | 0 / 0 / 3 / 1 PULITO | corretti tutti: tutte le misure del core nei registri (prima mancavano CN e le tabelle), passi veri della raccolta per A2, core senza memoria (O8), pause all'avvio, frasi sul banco e sull'apertura. In più, deciso da Claude: DT registri fra raccolta e core |
+| 5 | 0 / 0 / 0 / 7 PULITO | 0 / 0 / 1 / 6 PULITO | corretti tutti: conto dello scambio con il ritardo del periodo prima (era troppo basso), regole che si vedono solo eseguendo, DP nei registri, scolo per V = 2, condizione vera per la tabella della consegna, agenda più lunga del periodo, frasi su banco, cassetta e L |

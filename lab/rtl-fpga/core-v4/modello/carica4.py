@@ -70,10 +70,16 @@ class Caricatore:
         chiede(p.Q <= lim['QMAX'], f'Q {p.Q} sopra {lim["QMAX"]}')
         chiede(p.Cp <= lim['CP'] or all(x < lim['CP'] for _f, _c, x in self._posti()), f'cassetta sopra {lim["CP"]} posti')
         chiede(lim['NLOT'] <= 64, 'NLOT sopra 64: il numero di lotto ha 6 bit nelle tabelle')
+        chiede(1 <= lim['CN'] <= 8, f'CN = {lim["CN"]}: una voce delle tabelle ha posto per 8 corsie')
+        chiede(lim['XF'] & lim['XF'] - 1 == 0, f'XF = {lim["XF"]}: la coda degli XSEND gira a una potenza di 2')
+        chiede(lim['DT'] >= 1, 'DT = 0: serve almeno un registro fra raccolta e core')
         senza = lambda c: lim['SENZA_MEM'] >> c & 1
         chiede(not any(senza(c) and nome in ('LLD', 'LST') for (_f, c), ii in p.prog.items() for nome, _v in ii.values()),
                'LLD o LST su un core senza memoria')
         chiede(not any(senza(x['core']) for x in p.memorie.values()), 'una memoria del chip in un core senza memoria')
+        self.usa_mem = {c for (_f, c), ii in p.prog.items() for nome, _v in ii.values() if nome in ('LLD', 'LST')} | \
+            {x['core'] for x in p.memorie.values()}
+        self.avvisi = [f'ingresso {n}, parola {q}: nessun core la usa' for n, q in p.senza_voci]     # ISA §8: non è un errore, si dice all'host
         for fc, w in istruzioni.items():
             chiede(len(w) <= P, f'core {fc}: {len(w)} parole di programma, il core ne tiene {P}')
         self.arrivi = {f: [] for f in range(p.F)}               # f -> [Lotto], l'indice è il numero locale
@@ -165,22 +171,29 @@ class Caricatore:
         self.picco[f] = self._riempimento(passi, arrivati)
         chiede(self.picco[f] <= self.lim['XF'], f'FPGA {f}: {self.picco[f]} valori in una coda degli XSEND, il massimo è {self.lim["XF"]}')
 
-    def _riempimento(self, passi, arrivati):
-        """massimo numero di valori in una coda, senza pause (§2.3 del progetto: con le pause sono di meno). Periodo
-        dopo periodo finché il ritardo della raccolta è uguale a quello del periodo prima."""
-        if not passi:
-            return 0
-        V, libero, prima, picco = self.p.vcpl, -1, None, 0
-        eventi = []
-        for k in range(10000):
-            for quando, _l, _r, _u, corsie in passi:
+    def _in_fila(self, passi):
+        """[(k, [ciclo in cui parte ogni passo])] senza pause, un periodo dopo l'altro finché il ritardo della raccolta è uguale a
+        quello del periodo prima: i passi che un periodo lascia indietro ritardano quelli del periodo dopo."""
+        V, libero, prima, out = self.p.vcpl, -1, None, []
+        for k in range(10000 if passi else 0):
+            partono = []
+            for quando, *_ in passi:
                 libero = max(libero + 1, quando + k * V)
-                eventi += [(libero + MARGINE_CODA + self.lim['DT'], 0, c) for c, toglie, _p in corsie if toglie]
-            eventi += [(t + k * V, 1, c) for t, c in arrivati]
+                partono.append(libero)
+            out.append((k, partono))
             ritardo = libero - k * V
             if ritardo == prima or k and ritardo < V + passi[0][0]:
                 break
             prima = ritardo
+        return out
+
+    def _riempimento(self, passi, arrivati):
+        """massimo numero di valori in una coda, senza pause (§2.3 del progetto: con le pause sono di meno)."""
+        V, picco, eventi = self.p.vcpl, 0, []
+        for k, partono in self._in_fila(passi):
+            for libero, (_q, _l, _r, _u, corsie) in zip(partono, passi):
+                eventi += [(libero + MARGINE_CODA + self.lim['DT'], 0, c) for c, toglie, _p in corsie if toglie]
+            eventi += [(t + k * V, 1, c) for t, c in arrivati]
         dentro = collections.Counter()
         for _t, metti, c in sorted(eventi):
             dentro[c] += 1 if metti else -1
@@ -214,13 +227,17 @@ class Caricatore:
     def scambio_massimo(self, trasporto, DP):
         """cicli, al più, fra l'arrivo dell'ultimo XSEND di un lotto di stato nella sua coda e il lotto "pronto", più quelli della
         decisione, con un trasporto di `trasporto` cicli e le porte sempre pronte. È un limite alto, non una stima: conta
-        tutti i lotti della FPGA in fila davanti a questo. Serve a scegliere X (ISA §5.4)."""
+        tutti i lotti della FPGA in fila davanti a questo, e i passi della raccolta rimasti indietro dal periodo prima. Serve a
+        scegliere X (ISA §5.4). Vale con le voci dell'agenda non più dei cicli del periodo."""
         out = 0
         for f in range(self.p.F):
-            libero, ritardo = -1, 0
-            for quando, *_ in self.raccolta[f]:                 # quanto aspetta un valore prima del suo passo
-                libero = max(libero + 1, quando)
-                ritardo = max(ritardo, libero - quando + 1)
+            passi, ritardo = self.raccolta[f], 0
+            ultimo = {i: max(self.xsend[f][z['casella']] for z in self.p.lotti[x.globale]['voci'])
+                      for i, x in enumerate(self.partenze[f]) if self.p.lotti[x.globale]['tipo'] == 'stato'}
+            for k, partono in self._in_fila(passi):             # dall'ultimo XSEND di un lotto di stato al passo che lo completa
+                for libero, (_q, lotto, _r, completo, _c) in zip(partono, passi):
+                    if completo and lotto in ultimo:
+                        ritardo = max(ritardo, libero - k * self.p.vcpl - ultimo[lotto] + 1)
             esce = ritardo + max((len(x[4]) for x in self.raccolta[f]), default=0) + 4 + 2 * self.lim['DT'] + sum(x.righe for x in self.partenze[f])
             for g in range(self.p.F):
                 entra = sum(x.righe + x.passi + 8 for x in self.arrivi[g])
@@ -244,22 +261,24 @@ class Caricatore:
 
     def controlla_misure(self, leggi):
         """`leggi(indirizzo)` con la porta dell'host, prima di caricare: il programma e le tabelle valgono solo per un core con queste
-        misure. Con altre i valori sarebbero sbagliati senza nessun errore (§2.7 del progetto)."""
+        misure. Con altre i valori sarebbero sbagliati senza nessun errore (§2.7 del progetto). Torna le misure lette."""
         p, lim = self.p, self.lim
         c = {}
         for reg, campi in ((M_MISURE, (('L', 8), ('NX', 8), ('NY', 8), ('W', 16), ('CP', 16))),
                            (M_MISURE2, (('CN', 8), ('NLOT', 8), ('NAG', 16), ('XF', 16), ('NRIGHE', 16))),
-                           (M_MISURE3, (('NRAC', 16), ('NCON', 16), ('P', 16), ('DT', 8)))):
+                           (M_MISURE3, (('NRAC', 16), ('NCON', 16), ('P', 16), ('DT', 8), ('DP', 8)))):
             v = leggi(a_macchina(Z_REG, reg))
             for nome, bit in campi:
                 c[nome], v = v & (1 << bit) - 1, v >> bit
         vuole = dict(lim, L=p.L, NX=p.NX, NY=p.NY, W=p.W, P=max(map(len, self.istr.values()), default=0))
         for n, x in c.items():
+            if n == 'DP':                                       # non cambia i valori: serve a scegliere X (`scambio_massimo`)
+                continue
             giusto = x == vuole[n] if n in ('L', 'NX', 'NY', 'CN', 'DT') else x >= vuole[n]
             chiede(giusto, f'il core costruito ha {n} = {x}, il programma è fatto per {vuole[n]}')
         for n in range(p.NX * p.NY):
-            ha = leggi(a_core(n, SP_CTL, CTL_MEM)) != 0
-            chiede(ha or lim['SENZA_MEM'] >> n & 1, f'il core {n} costruito non ha la memoria')
+            chiede(n not in self.usa_mem or leggi(a_core(n, SP_CTL, CTL_MEM)) != 0, f'il core {n} costruito non ha la memoria, e il programma la usa')
+        return c
 
     def scritture(self, f, corsa=0):
         """[(indirizzo, dato)] per la porta dell'host: il caricamento di ISA §5.6 (motore fermo). Scrive tutto: anche i

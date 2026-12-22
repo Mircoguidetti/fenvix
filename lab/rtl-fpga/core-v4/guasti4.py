@@ -158,6 +158,13 @@ GUASTI = {
     'memoria: 6 bit di indirizzo': (C, "mem[m_wa[WB-1:0]] <= m_wd", "mem[WB'(m_wa[5:0])] <= m_wd"),
     'programma: 10 bit di pc': (C, "h_off[PB-1:0] : pc[PB-1:0]]", "h_off[PB-1:0] : PB'(pc[9:0])]"),
     'NOP a 12 bit': (C, "prossima.w[47:32] : 16'd1", "16'(prossima.w[43:32]) : 16'd1"),
+    'memoria: V[a] a 6 bit': (C, "wire  [15:0] ind = {1'b0, s1_base} + rd0[15:0]", "wire  [15:0] ind = {1'b0, s1_base} + {10'b0, rd0[5:0]}"),
+    'N a 6 bit': (S, "(n_corsa + 1 == n_vcycle)", "(6'(n_corsa + 1) == n_vcycle[5:0])"),
+    'N a 16 bit': (S, "(n_corsa + 1 == n_vcycle)", "(16'(n_corsa + 1) == n_vcycle[15:0])"),
+    'raccolta: 2.048 passi': (R, "pw[i*64 +: 64] <= tr[ir_n];", "pw[i*64 +: 64] <= tr[RB'(ir_n[10:0])];"),
+    'consegna: 1.024 passi': (K, "pw[i*64 +: 64] <= tc[ip];", "pw[i*64 +: 64] <= tc[RB'(ip[9:0])];"),
+    'raccolta: fine del periodo e ultimo passo insieme': (R, "rel <= rel + (atterra_fine ? 3'sd1 : 3'sd0) - ((parte && finale) ? 3'sd1 : 3'sd0);",
+                                                          "rel <= atterra_fine ? rel + 3'sd1 : rel - ((parte && finale) ? 3'sd1 : 3'sd0);"),
     'periodo a 12 bit': (S, "t == vcpl - 1'b1", "t[11:0] == vcpl[11:0] - 1'b1"),
     'core senza memoria che dice di averla': (C, "MEM ? 64'(W) : '0", "64'(W)"),
     'NOP oltre la fine del periodo non segnalato': (C, "(av && fine && !fine_testa) || ", ""),
@@ -191,17 +198,18 @@ GUASTI = {
 #   f_v non azzerato all'avvio: con V = 1 la parola di ogni Vcycle chiuso è già stata tolta, e in scolo le fermate si buttano.
 # prove di ogni guasto, dalla più rapida: circuiti e densi piccoli, poi le dirette
 C0, C1, C2, C3 = P.CONF[:4]
+P.VALIDA = False                                                 # li controlla `prove4.py`: qui i programmi sono gli stessi
 PROVE = [(P.caso_circuito, (s, C0), {}) for s in range(20)] + [(P.caso_denso, (s, C0), {}) for s in range(8)]
 PROVE += [(P.caso_partenza, (s, C0, j, c), {}) for s, (j, c) in enumerate([(7, 65533), (2 ** 32 - 5, 65535), (2 ** 32 - 1, 7)])]
 PROVE += [(P.caso_ricarica, (s, C0), {}) for s in range(3)] + [(P.caso_comandi, (s, C0), {}) for s in range(2)]
 PROVE += [(P.caso_ingressi, (s, C0, s % 4 == 0), {}) for s in range(16)] + [(P.caso_uscite, (s, C0), {}) for s in range(16)]
 PROVE += [(P.caso_senza_pause, (s, C0), {}) for s in range(6)] + [(P.caso_corto, (0, C0, q), {}) for q in (1, 2, 5)]
 PROVE += [(P.caso_anticipo, (s, C0), {}) for s in range(5)] + [(P.caso_partenza_piena, (0, C0), {}), (P.caso_rifiuti, (0, C0), {})]
-PROVE += [(f, a, {}) for f, a in P.LIMITE if f not in (P.limite_memoria, P.limite_righe)]
+PROVE += [(f, a, {}) for f, a in P.LIMITE if f not in (P.limite_memoria, P.limite_indice, P.limite_righe, P.limite_tabelle)]
 PROVE += [(P.caso_denso, (s, C1), {}) for s in range(16)] + [(P.caso_ingressi, (s, C1, s % 2 == 0), {}) for s in range(8)]
 PROVE += [(P.caso_senza_pause, (s, C1), {}) for s in range(6)] + [(P.caso_corto, (1, C1, q), {}) for q in (1, 2, 3, 5)]
-PROVE += [(P.caso_errori, (1, C3, q), {}) for q in ('x', 'y', 'arrivi', 'vuota', 'lunga', 'piena', 'secca', 'arrivo')] + [(P.limite_righe, (), {})]
-PROVE += [(P.caso_denso, (s, C2), {}) for s in range(12)] + [(P.limite_memoria, (32768,), {}), (P.caso_denso, (0, P.SENZA), {})]
+PROVE += [(P.caso_errori, (1, C3, q), {}) for q in ('x', 'y', 'arrivi', 'vuota', 'lunga', 'piena', 'secca', 'arrivo')] + [(P.limite_righe, (), {}), (P.limite_tabelle, (), {})]
+PROVE += [(P.caso_denso, (s, C2), {}) for s in range(12)] + [(P.limite_memoria, (32768,), {}), (P.limite_indice, (), {}), (P.caso_denso, (0, P.SENZA), {})]
 
 
 def sorgente(nome):

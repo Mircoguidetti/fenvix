@@ -40,6 +40,12 @@ struct Effetto { int core; char tipo; int chi; uint32_t val; };
 struct Viste { const uint32_t *cp[4], *cn[4]; const uint16_t *mem, *cas, *x_w, *x_r; };
 struct Comando { int f; int64_t quando; bool scrive; uint32_t a; uint64_t d; bool fatto = false; uint64_t letto = 0; };
 
+static bool senza_mem(int c) {                              // CFG_SENZA_MEM: maschera in cifre esadecimali, un bit per core
+    static const std::string cifre = CFG_SENZA_MEM;
+    size_t k = (size_t)c / 4;
+    return k < cifre.size() && std::stoi(cifre.substr(cifre.size() - 1 - k, 1), nullptr, 16) >> c % 4 & 1;
+}
+
 struct Scheda {                                             // una FPGA vista dal banco
     std::unique_ptr<Vfnx4_macchina> t;
     std::vector<Viste> viste;
@@ -428,7 +434,14 @@ struct Banco {
             }
         };
         auto ferme = [&] { for (auto &x : s) if (!x.partita || x.t->o_stato != 0) return false; return true; };
-        while (!ferme()) avanti("in corsa");
+        while (!ferme()) {
+            std::vector<bool> girava;
+            for (auto &x : s) girava.push_back(x.t->o_stato != 0);
+            avanti("in corsa");
+            for (int f = 0; f < m->F; f++)                      // ferma vuol dire anche: tutti gli XSEND già presi dalla raccolta
+                if (girava[f] && !s[f].t->o_stato)
+                    for (auto &v : s[f].viste) if (*v.x_w != *v.x_r) throw Errore{qui(f) + "ferma con valori ancora nelle code degli XSEND"};
+        }
         uint32_t fine = m->j;
         fermo_da = 0;
         // ferma vuol dire che ogni lotto dei Vcycle fatti è già partito: il conto del credito lo dice subito (ISA §5.6)
@@ -505,7 +518,7 @@ struct Banco {
                             throw Errore{"stato diverso, " + dove("registro", r) + ": RTL " + std::to_string(q[j][a] & 0x1FFFF) + ", modello " + std::to_string(w)};
                     if (n1 && leggi(f, a_core(c, 0, r)) != w) throw Errore{"porta dell'host: " + dove("registro", r)};
                 }
-                for (int a = 0; a < (CFG_SENZA_MEM >> c & 1 ? 0 : WC); a++) {
+                for (int a = 0; a < (senza_mem(c) ? 0 : WC); a++) {
                     if (v.mem[a] != x.M[c][a]) throw Errore{"stato diverso, " + dove("memoria", a)};
                     if (n1 && leggi(f, a_core(c, 1, a)) != x.M[c][a]) throw Errore{"porta dell'host: " + dove("memoria", a)};
                 }

@@ -218,7 +218,7 @@ module fnx4_macchina #(
       5'd17: q_reg <= 64'(q_max);
       5'd18: q_reg <= {8'b0, 16'(CP), 16'(W), 8'(NY), 8'(NX), 8'(L)};
       5'd19: q_reg <= {16'(NRIGHE), 16'(XF), 16'(NAG), 8'(NLOT), 8'(CN)};
-      5'd20: q_reg <= {8'b0, 8'(DT), 16'(P), 16'(NCON), 16'(NRAC)};
+      5'd20: q_reg <= {8'(DP), 8'(DT), 16'(P), 16'(NCON), 16'(NRAC)};
       default: ;
     endcase
   end
@@ -227,6 +227,9 @@ module fnx4_macchina #(
     for (int n = 0; n < N; n++) if (!q_macch && 32'(q_core) == n) h_rd = c_rd[n];
   end
 
-  // il numero di lotto ha 6 bit nelle tabelle, il core 11 bit nelle corsie, la copia 2 bit
-  initial if (NLOT > 64 || NRIGHE > 65535 || NX * NY > 2048) $fatal(1, "fnx4_macchina: NLOT al più 64, NRIGHE 65.535, 2.048 core");
+  // il numero di lotto ha 6 bit nelle tabelle, il core 11 bit nelle corsie, la copia 2 bit; una voce delle tabelle ha al più 4 parole da
+  // 64 bit (CN <= 8); la coda degli XSEND gira a una potenza di 2
+  if (NLOT > 64 || NRIGHE > 65535 || NX * NY > 2048 || CN < 1 || CN > 8 || XF != 1 << $clog2(XF) || DT < 1 || DP < 1) begin : g_misure
+    $fatal(1, "fnx4_macchina: misure impossibili. NLOT al più 64, NRIGHE 65.535, 2.048 core, CN da 1 a 8, XF potenza di 2, DT e DP almeno 1");
+  end
 endmodule

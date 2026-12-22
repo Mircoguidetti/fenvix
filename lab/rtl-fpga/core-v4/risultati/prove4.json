@@ -157,12 +157,12 @@
   "ricarica": {
    "casi": 20,
    "programmi": 20,
-   "cicli": 118967,
+   "cicli": 119867,
    "effetti": 882869,
    "pause": 613,
    "cicli_pausa": 45431,
    "lotti": 4940,
-   "letture_n1": 20,
+   "letture_n1": 40,
    "vcycle": 464,
    "scambio_max": 337,
    "pausa_max": 555
@@ -170,12 +170,12 @@
   "ingressi a flusso": {
    "casi": 80,
    "programmi": 80,
-   "cicli": 352022,
+   "cicli": 352920,
    "effetti": 16848,
    "pause": 222,
    "cicli_pausa": 3592,
    "lotti": 9094,
-   "letture_n1": 0,
+   "letture_n1": 80,
    "vcycle": 2106,
    "scambio_max": 0,
    "pausa_max": 70
@@ -183,12 +183,12 @@
   "uscite lunghe": {
    "casi": 40,
    "programmi": 40,
-   "cicli": 306657,
+   "cicli": 307704,
    "effetti": 310400,
    "pause": 65,
    "cicli_pausa": 23569,
    "lotti": 1435,
-   "letture_n1": 0,
+   "letture_n1": 40,
    "vcycle": 537,
    "scambio_max": 0,
    "pausa_max": 1048
@@ -201,7 +201,7 @@
    "pause": 0,
    "cicli_pausa": 0,
    "lotti": 0,
-   "letture_n1": 0,
+   "letture_n1": 30,
    "vcycle": 1998,
    "scambio_max": 0,
    "pausa_max": 0
@@ -209,12 +209,12 @@
   "senza pause": {
    "casi": 60,
    "programmi": 60,
-   "cicli": 213917,
-   "effetti": 3152007,
+   "cicli": 213848,
+   "effetti": 3143186,
    "pause": 0,
    "cicli_pausa": 0,
-   "lotti": 8076,
-   "letture_n1": 0,
+   "lotti": 8064,
+   "letture_n1": 60,
    "vcycle": 720,
    "pausa_max": 0,
    "scambio_max": 29
@@ -236,12 +236,12 @@
   "partenza piena": {
    "casi": 5,
    "programmi": 5,
-   "cicli": 11360,
+   "cicli": 11380,
    "effetti": 1320,
    "pause": 38,
    "cicli_pausa": 122,
    "lotti": 0,
-   "letture_n1": 0,
+   "letture_n1": 5,
    "vcycle": 55,
    "scambio_max": 0,
    "pausa_max": 5
@@ -260,17 +260,30 @@
    "pausa_max": 246
   },
   "limiti": {
-   "casi": 16,
-   "programmi": 16,
-   "cicli": 645664,
-   "effetti": 297829,
+   "casi": 23,
+   "programmi": 129,
+   "cicli": 721231,
+   "effetti": 349069,
    "pause": 1609,
    "cicli_pausa": 72773,
-   "lotti": 11088,
-   "letture_n1": 16,
-   "vcycle": 171,
+   "lotti": 12928,
+   "letture_n1": 23,
+   "vcycle": 1027,
    "scambio_max": 709,
    "pausa_max": 777
+  },
+  "scambio": {
+   "casi": 6,
+   "programmi": 6,
+   "cicli": 54648,
+   "effetti": 42354,
+   "pause": 4,
+   "cicli_pausa": 32,
+   "lotti": 923,
+   "letture_n1": 0,
+   "vcycle": 78,
+   "pausa_max": 8,
+   "scambio_max": 894
   },
   "errori": {
    "casi": 8,
@@ -279,17 +292,17 @@
   "rifiuti": {
    "casi": 5,
    "programmi": 5,
-   "cicli": 24121,
+   "cicli": 24137,
    "effetti": 8400,
    "pause": 0,
    "cicli_pausa": 0,
    "lotti": 84,
-   "letture_n1": 0,
+   "letture_n1": 4,
    "vcycle": 12,
    "scambio_max": 0,
    "pausa_max": 0
   }
  },
  "errori": 0,
- "secondi": 155
+ "secondi": 194
 }

@@ -198,6 +198,7 @@ module fnx4_core #(
     s1_base <= testa[14:0];
     s1_core <= testa[36:26];
   end
+  wire h_scrive = h_v && h_we && !attivo;  // scritture dell'host, solo a motore fermo
   logic [15:0] tab_rd;                     // tabella delle funzioni, per l'host
   logic [16:0] alu;
   fnx4_alu u_alu (.clk(clk), .tab_we(h_scrive && h_sp == 2'd3 && h_off[17:5] == 0), .tab_a(h_off[4:0]), .tab_wd(h_wd[15:0]), .tab_rd(tab_rd),
@@ -254,7 +255,6 @@ module fnx4_core #(
   wire [16:0] vu = (U == 2) ? val2 : st_val[U];
 
   // ---------------------------------------------------------------- scritture
-  wire h_scrive = h_v && h_we && !attivo;
   wire h_reg_w = h_scrive && h_sp == 2'd0;
   wire h_alta = h_off[10:8] == 3'b111;     // registri 1.792-2.047: parte della rete
   always_comb begin
