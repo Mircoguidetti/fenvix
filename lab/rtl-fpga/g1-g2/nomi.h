@@ -10,7 +10,10 @@ const char *fnxn_errore_caricamento();
 void fnxn_libera(void *n);
 const char *fnxn_errore(void *n);
 int fnxn_quanti(void *n);
-int fnxn_trova(void *n, const char *nome);          // indice della voce, -1 (testo in fnxn_errore); ingressi "in:NOME", uscite "out:NOME"
+int fnxn_trova(void *n, const char *nome);          // registro o memoria (anche con `.` al posto di `/`); -1 = errore
+int fnxn_trova_esatto(void *n, const char *nome);   // registro o memoria, nome esatto
+int fnxn_trova_in(void *n, const char *nome);       // ingresso
+int fnxn_trova_out(void *n, const char *nome);      // uscita
 int fnxn_descrivi(void *n, int i, int *tipo, int *w, int *np, int *prof, const char **nome);
 int fnxn_da_foto(void *n, int i);
 int fnxn_leggi(void *n, void *m, int i, long voce, uint16_t *parole);

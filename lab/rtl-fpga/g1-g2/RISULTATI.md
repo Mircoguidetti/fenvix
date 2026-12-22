@@ -20,12 +20,18 @@ Piano: `docs/rtl-fpga/PIANO-v4.md` fase 5, r. 474 ("G1-G2: generatore del guscio
   il ramo dei valori X e Z è provato solo chiamando la funzione DPI-C da C++ (`prove/prova_x.cpp`), non da un
   simulatore che passa X davvero; in un simulatore che fa girare un fronte del clock al tempo 0 prima degli `initial`
   il guscio si ferma con un messaggio ("fronte prima che il guscio sia aperto") invece di andare avanti; prima del
-  primo fronte le uscite valgono il valore iniziale dei registri, non X come nel chip; la scrittura delle memorie (non
+  primo fronte le uscite a registro valgono il valore iniziale del registro nel FNX-IR (dato già nella dichiarazione
+  della porta, quindi anche al tempo 0: `prova_vecchio.sh`), dove il chip senza valore iniziale in un simulatore a 4
+  stati darebbe X; la scrittura delle memorie (non
   si può fare da fuori, sotto); un registro con il
   padrone su un posto di arrivo dello scambio (PicoRV32 su 2 FPGA ha 89 scambi, ma nessun padrone di registro è un
-  posto di arrivo: il ramo "registro letto dalla fotografia" di `nomi.cpp` non è mai stato eseguito con un caso vero;
-  le uscite si leggono sempre dalla fotografia, e quel ramo è provato); chip con più clock o reset asincrono (fuori da
-  G1, sotto).
+  posto di arrivo: il ramo "registro letto dalla fotografia" di `nomi.cpp` non è mai stato eseguito con un caso vero,
+  e con questo compilatore non si può, perché gli arrivi dello scambio sono solo posti di ingressi `x:NOME`,
+  `compila_fpga.py`, revisore esterno del giro 2; in `nomi.cpp` le voci di tipo uscita si leggono dalla fotografia, e
+  quel ramo è provato da `prova_nomi.py`, ma il guscio legge le sue uscite come registri, dal padrone); chip con più
+  clock o reset asincrono (fuori da G1, sotto); porte con un tipo senza intervallo semplice (struct impacchettate,
+  typedef di struct): il guscio le scrive `[w-1:0]`, quindi un campo letto con il nome gerarchico (`dut.porta.campo`)
+  non c'è; il valore della porta è lo stesso.
 - **Dove ho cercato prima di scrivere:** il guscio a mano di G0 (`g0-u0/guscio/`), il guscio di prova di N5
   (`n5-clock/guscio/guscio.py`: campiona e rigioca in Python, non chiama il motore, quindi non è un guscio da
   generare ma la regola dei tempi per G3/U6), l'interfaccia C del motore (`fase2/modello/motore.cpp`, `extern "C"`),
@@ -38,7 +44,8 @@ Piano: `docs/rtl-fpga/PIANO-v4.md` fase 5, r. 474 ("G1-G2: generatore del guscio
 
 Sì, G1 e G2 funzionano sui chip con un clock: il guscio generato dà le stesse uscite del chip simulato da Verilator a
 ogni ciclo, anche con porte oltre 64 bit e con porte `signed`, e PicoRV32 dietro il guscio generato finisce il firmware
-con il banco UVM di G0 (UVM_ERROR 0, stessa impronta del chip), anche con il programma diviso su 2 FPGA. Il guscio
+con il banco UVM di G0 (UVM_ERROR 0, stessa impronta del chip); con il programma diviso su 2 FPGA lo stesso, con il
+banco della traccia (il banco UVM è stato fatto girare solo su 1 FPGA). Il guscio
 generato riproduce 13 uscite su 18 di PicoRV32 (quello a mano di G0: 6): 11 registri e 2 costanti (`pcpi_insn`, `eoi`).
 Le altre 5 (`mem_la_*`) non sono registri (logica fra registri e porta), sono G3 e restano a X.
 
@@ -56,7 +63,8 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
 | `chip/largo.v`, `chip/gerarchia.v`, `chip/segno.v` | chip di prova nostri: porte di 1-200 bit e memoria da 130 bit; nomi con il percorso; porte `signed`, un'uscita costante e una porta chiamata `g` |
 | `prova_nomi.py` | prova di G2 (sotto) |
 | `prova_largo.sh`, `prova_largo_piu.sh`, `banco/tb_largo.sv`, `banco/tb_largo2.sv` | prove di G1 sul chip di prova |
-| `prova_segno.sh`, `banco/tb_segno.sv`, `banco/tb_strano.sv` | segno delle porte, uscita costante, porta `g`, nomi con caratteri speciali (G1) |
+| `prova_segno.sh`, `banco/tb_segno.sv`, `banco/tb_strano.sv`, `banco/tb_amb.sv` | segno delle porte, uscita costante, porta `g`, nomi con caratteri speciali, registri `a.b` e `a/b` dietro il guscio (G1) |
+| `prova_vecchio.sh`, `chip/vecchio.v`, `banco/tb_vecchio.sv` | porte alla vecchia maniera, intervalli `[0:7]` e `[8:1]`, valore iniziale al tempo 1 (G1) |
 | `prova_x.sh`, `prove/prova_x.cpp` | X, Z e bit sopra la larghezza sulle porte di ingresso, chiamando da C++ la funzione DPI-C generata (G1) |
 | `prova_pico.sh`, `banco/tb_pico_porte.sv`, `esadecimale.py` | prova di G1 su PicoRV32 con i banchi di G0 |
 | `rifai_g12.sh` | tutte le prove da una cartella nuova |
@@ -72,8 +80,12 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   `chip/segno.v`, dove il guscio senza segno dà una traccia diversa dalla riga 1.
 - Nomi e percorsi scritti nel C++ e nel SV generati passano da `testo_c` (ogni byte fuori da `[A-Za-z0-9_./$:-]` in
   ottale); il nome del chip e delle porte deve essere un identificatore semplice, se no `genera.py` si ferma.
-- Ingressi, registri, uscite e memorie hanno nomi separati in `nomi.cpp` (gli ingressi si cercano con `in:`, le uscite
-  con `out:`), come nel FNX-IR (un ingresso e un registro possono avere lo stesso nome).
+- Ingressi, uscite e stato (registri e memorie) hanno tre elenchi di nomi separati in `nomi.cpp`
+  (`fnxn_trova_in`, `fnxn_trova_out`, `fnxn_trova`), come nel FNX-IR: un ingresso, un'uscita e un registro possono
+  avere lo stesso nome, qualunque sia. Il guscio cerca i nomi esatti (`fnxn_trova_esatto`, senza cambiare `.` in
+  `/`), quindi un chip con i registri `a.b` e `a/b` si apre (provato).
+- Segno e intervallo di ogni porta (`[0:7]`, `[8:1]`) si leggono dal sorgente, anche per le porte alla vecchia maniera
+  (`output [7:0] q; reg [7:0] q;`); le uscite a registro hanno il valore iniziale nella dichiarazione della porta.
 - A ogni fronte di salita del clock: valori delle porte di ingresso (presi prima delle `<=` dello stesso istante, come
   G0) -> parole da 16 bit -> motore (in tutti i posti di ogni parola) -> Vcycle -> uscite `<=`. Prima del primo fronte le
   uscite hanno il valore iniziale dei registri.
@@ -81,7 +93,11 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   il fronte, che è quello della porta del chip) o una costante (`out NOME %c` con `%c = const`: un `assign` nel
   modulo). Ogni altra uscita è G3: `genera.py` si ferma e le elenca, oppure con `--senza` le lascia a X. PicoRV32:
   `mem_la_read`, `mem_la_write`, `mem_la_addr`, `mem_la_wdata`, `mem_la_wstrb`; costanti `pcpi_insn` ed `eoi`
-  (`picorv32.fnx` r. 2313 e 2316, `out ... %174` con `%174` costante 0: PCPI e IRQ spenti di default).
+  (`picorv32.fnx` r. 2313 e 2316, `out ... %174` con `%174` costante 0). Nel sorgente `eoi` è un registro messo a 0
+  e cambiato solo con gli interrupt (`picorv32.v` r. 1476, 1512, 1668: IRQ spenti di default), `pcpi_insn` riceve
+  `'bx` quando PCPI è spento (r. 1038): il convertitore scrive quella X come 0, quindi il guscio dà 0 dove un
+  simulatore a 4 stati darebbe X. In Verilator (2 stati) il chip dà 0 anche lui, e l'impronta `altre` non distingue
+  le due costanti da X (revisione gstack del giro 2).
 - Il `.fnxm` ha lo sha256 scritto nel modulo generato: un file di un'altra compilazione si ferma con un messaggio
   (provato con il file del programma su 2 FPGA dato al guscio di quello su 1).
 - Limiti scritti nel modulo e in `genera.py`: un clock; connessione per nome (l'ordine delle porte non è quello del
@@ -148,10 +164,13 @@ la larghezza").
 
 `tutto` è lo stesso valore del chip in Verilator di G0 (`g0-u0/risultati/rifai.txt` r. 11). `altre` è cambiata
 rispetto al giro 1 (d8761d28b06f77ad) perché ora conta anche `pcpi_insn` ed `eoi`. `prova_pico.sh` ora controlla che
-il ritardo sia preso dal controllo del banco (non da un altro errore) e che la corsa rotta finisca con le impronte. Il bit sbagliato sta in
+il ritardo sia preso dal controllo del banco (non da un altro errore) e che la corsa rotta finisca con le impronte
+(cambia solo `altre`: il bit rotto è in `trace_data`). Il bit sbagliato sta in
 un'uscita che i banchi di G0 non leggono: la vede solo `altre`, ed è per questo che c'è `banco/tb_pico_porte.sv`.
 
-**Velocità (`misura_velocita.sh`, 10 ripetizioni alternate, `tb_base.sv` di G0):** guscio a mano di G0 66,86 µs per
+**Velocità (`misura_velocita.sh`, 10 ripetizioni alternate, `tb_base.sv` di G0; misurata il 22/12 7:32-7:46 UTC sul
+guscio del commit 28fe850f, prima delle correzioni dei giri 1 e 2, che non toccano il percorso di ogni ciclo, salvo
+due costanti in più scritte una volta con `assign`; non rifatta):** guscio a mano di G0 66,86 µs per
 ciclo, guscio generato 67,67 µs; differenza per ripetizione +0,81 µs di media (+1,2%), −0,14 µs di mediana, da −6,17 a
 +9,76 (`analisi_velocita.py`, `risultati/`). Quindi nessuna differenza misurabile: il rumore della macchina (deriva da
 59,6 a 76,1 µs nella stessa serie) è più grande. Tutti e due sono più lenti dei 37,56 µs misurati da G0 il 21/12 con
@@ -185,18 +204,20 @@ lo stesso guscio a mano (`g0-u0/RISULTATI.md` r. 106): la macchina oggi è più 
 | Giro | gstack `review` (full, `--all-specialists`) | Revisore esterno | Cosa è cambiato |
 | --- | --- | --- | --- |
 | 1 | NON PULITO: 0 CRITICO, 1 ALTO, 2 MEDIO, 5 BASSO (`docs/rtl-fpga/g1-g2/gstack/01-review-giro1.md`) | PULITO: 0 CRITICO, 0 ALTO, 3 MEDIO, 4 BASSO (`.../02-revisore-esterno-giro1.md`) | ALTO: il segno delle porte si perdeva (letto ora dal sorgente con Verilator, `chip/segno.v` e `prova_segno.sh`). MEDI: nomi scritti nel C++ e nel SV senza escape (`testo_c`, prova con nomi strani); ramo X/Z e nomi ambigui verificabili qui (`prova_x.sh`, prova 7 di `prova_nomi.py`); porta `g` contro il chandle `g` (ora `fnx_g`, porta `g` in `chip/segno.v`); uscite costanti (ora `assign`, PicoRV32 13 uscite su 18). BASSI: ingresso e registro con lo stesso nome (prefisso `in:`); controlli più stretti in `prova_pico.sh`; `fnx_da_v2` tolto da `programma.py`; 27 minuti; frase sull'adder con la riga del suo FNX-IR; `largo` su 2 FPGA ha 0 scambi (PicoRV32 su 2 FPGA dietro il guscio aggiunto). Punti aperti scritti in "NON verificato": fronte al tempo 0 in altri simulatori, uscite prima del primo fronte |
+| 2 | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 5 BASSO (`.../03-review-giro2.md`) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 3 BASSO (`.../04-revisore-esterno-giro2.md`) | MEDI: porte alla vecchia maniera (`output [7:0] q; reg [7:0] q;`) fermavano `genera.py` (ora lette con `isPrimaryIO`); intervalli `[0:7]` e `[8:1]` scritti `[7:0]` (un bit letto con il nome gerarchico era sbagliato in silenzio: ora l'intervallo del sorgente; `chip/vecchio.v`, `prova_vecchio.sh`). BASSI: tre elenchi di nomi separati e ricerca esatta nel guscio (registro `in:x`, registri `a.b` e `a/b` dietro il guscio: `banco/tb_amb.sv`); valore iniziale delle uscite anche al tempo 0 (nella dichiarazione della porta); `pcpi_insn` è `'bx` nel sorgente e `altre` non distingue costanti da X (scritto); banco UVM solo su 1 FPGA (scritto); velocità misurata sul guscio del giro 1 (scritto); 30% della stima, non un quarto; il guscio legge le uscite dal padrone (scritto); errori del convertitore come messaggio, non traceback |
 
 ## Rifatto da zero
 
 `bash rifai_g12.sh CARTELLA_NUOVA` rifà tutte le prove (nomi, nomi con la versione rotta, chip di prova, altre prove
-sul chip di prova, segno e nomi, X e Z, PicoRV32). Corsa del 22/12 dopo le correzioni del giro 1, in
-`/home/claude/agw/g12r3` (10:20-10:50 UTC): 7 passi su 7 come attesi, in 30 minuti (423 + 398 + 61 + 93 + 31 + 37 +
-776 s); riassunto in `risultati/risultato-rifai.txt`. Le corse di prima (`g12r`, `g12r2`, 27 minuti per 5 passi)
-avevano dato gli stessi numeri sulle prove comuni, tranne `altre` di PicoRV32 (ora con 2 uscite in più). La corsa
-`g12r3` ha usato il convertitore della fase 1 dopo il commit d5f512aa di N5 (09:49): il `.fnxm` di PicoRV32 ha lo
-stesso sha256 di prima (97eeb9e1...). Nel riassunto la riga di `prova_x` con gli ingressi in X o Z era tagliata a 200
-caratteri; il taglio è stato tolto dopo (`prova_x.sh` rifatto da solo, `/home/claude/agw/px2`: stessa riga intera, con
-`wa` e `ra`). La misura di
+sul chip di prova, segno e nomi, X e Z, porte alla vecchia maniera, PicoRV32). Corsa del 22/12 dopo le correzioni del
+giro 2, in `/home/claude/agw/g12r4` (11:42-12:02 UTC): 7 passi su 8 come attesi (319 + 51 + 75 + 39 + 37 + 25 + 627 s);
+il passo `nomi` si è fermato dopo 30 s su un mio errore che la prova stessa ha preso: in `nomi.cpp` r. 302 era rimasto
+un `substr(4)` del prefisso `out:` tolto, e il messaggio della scrittura di un'uscita andava fuori dal nome. Corretto,
+e `prova_nomi.py` rifatto da solo (`g12r4/nomi-2`, uscita 0, 332 s), con gli stessi numeri della corsa di prima
+(`g12r3`). Il riassunto, con la prova dei nomi rifatta, è in `risultati/risultato-rifai.txt`. Le corse di prima: `g12r3`
+(dopo il giro 1, 7 passi su 7 in 30 minuti), `g12r`, `g12r2` (27 minuti per 5 passi); stessi numeri sulle prove comuni,
+tranne `altre` di PicoRV32 (dopo il giro 1, con 2 uscite in più). `g12r3` e `g12r4` hanno usato il convertitore della
+fase 1 dopo il commit d5f512aa di N5: il `.fnxm` di PicoRV32 ha lo stesso sha256 di prima (97eeb9e1...). La misura di
 velocità è a parte (`misura_velocita.sh`, a macchina ferma): `risultati/velocita.csv`, `velocita.txt`,
 `analisi_velocita.txt`.
 
@@ -205,7 +226,8 @@ velocità è a parte (`misura_velocita.sh`, a macchina ferma): `risultati/veloci
 Stima del piano: 11-17 h per G1-G2 (STIMATO, fatta prima di G0). Tempo reale (MISURATO con l'orologio, 22/12): prima
 versione dalle 6:30 alle 8:20 UTC (circa 1 h 45 min di lavoro mio più circa 1 h di macchina), correzioni del giro 1
 dalle 8:40 alle 10:50 UTC insieme ai giri 3-7 dei banchi di U5 (circa 1 h 30 min mio, più 30 min della corsa da zero).
-In tutto circa 3 h 15 min di lavoro mio: un quarto della stima bassa, ancora molto meno: per la regola del progetto il codice va riletto da capo, e la revisione gstack e
+In tutto circa 3 h 15 min di lavoro mio, il 30% della stima bassa (3,25 h su 11 h), ancora molto meno della stima.
+Per la regola del progetto il codice va riletto da capo, e la revisione gstack e
 quella esterna sono chieste come rilettura da capo di ogni file. Perché così corto, per quanto lo vedo: la stima è
 stata fatta prima di G0, che ha dato il guscio a mano, i banchi e le prove rotte da copiare; l'interfaccia C del
 motore è piccola (leggi e scrivi un registro di un core, Vcycle, fotografia); e due pezzi della stima non ci sono

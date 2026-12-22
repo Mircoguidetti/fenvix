@@ -15,7 +15,7 @@ Cosa copre (G1) e cosa no:
   sono una costante (`out NOME %c`, %c = `const`): la costante, sempre. Ogni altra uscita (logica fra registri e
   porta, uscita che dipende da un ingresso dello stesso ciclo, filo) è G3: il generatore si ferma e le elenca; con
   `--senza NOME,...` le lascia a X (scritto nel modulo e nel resoconto).
-- segno delle porte: il FNX-IR non lo porta, quindi si legge dal sorgente con Verilator (`--json-only`, strumento
+- segno e intervallo delle porte (`[0:7]`, `[8:1]`): il FNX-IR non li porta, quindi si leggono dal sorgente con Verilator (`--json-only`, strumento
   usato così com'è, come `n5-clock/fnxir2/forme_negedge.py`): una porta `signed` nel chip è `signed` nel guscio. Con
   `--fnx` serve anche `--verilog` (per il segno), oppure `--nessun-segno` per dire che nessuna porta ha segno.
 - connessione per nome (`.porta(segnale)` o `.*`): l'ordine delle porte del modulo non è quello del sorgente (il
@@ -58,8 +58,11 @@ def testo_c(s):
     return '"' + ''.join(out) + '"'
 
 
-def segni_da_verilog(file_v, top):
-    """{porta: True se `signed`} letto dall'albero di Verilator (`--json-only`) del modulo `top`."""
+def porte_da_verilog(file_v, top):
+    """{porta: (signed, intervallo)} letto dall'albero di Verilator (`--json-only`) del modulo `top`; intervallo =
+    (sinistra, destra) come scritto nel sorgente (`[0:7]`, `[8:1]`...), o None per 1 bit o per un tipo senza intervallo
+    semplice (struct, typedef di struct: il guscio scrive [w-1:0]). Porte ANSI (`varType PORT`) e alla vecchia maniera
+    (`output [7:0] q; reg [7:0] q;`: `varType VAR`), tutte con `isPrimaryIO` (revisori del giro 2)."""
     verilator = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'inst', 'bin', 'verilator')
     with tempfile.TemporaryDirectory() as d:
         r = subprocess.run([verilator, '--json-only', '-Wno-fatal', '-Wno-lint', '-Wno-style', '--top-module', top,
@@ -84,11 +87,13 @@ def segni_da_verilog(file_v, top):
     cima = [m for m in moduli if m.get('name') == top]
     if len(cima) != 1:
         raise ErroreGuscio(f'segno delle porte: {len(cima)} moduli {top} nell\'albero di Verilator')
-    segni = {}
+    porte = {}
     for n in cima[0].get('stmtsp', []):          # le porte sono dichiarazioni dirette del modulo
-        if isinstance(n, dict) and n.get('type') == 'VAR' and n.get('varType') == 'PORT':
-            segni[n['name']] = bool(tipi.get(n.get('dtypep'), {}).get('signed'))
-    return segni
+        if isinstance(n, dict) and n.get('type') == 'VAR' and n.get('isPrimaryIO'):
+            tipo = tipi.get(n.get('dtypep'), {})
+            m = re.fullmatch(r'(-?\d+):(-?\d+)', str(tipo.get('range') or ''))
+            porte[n['name']] = (bool(tipo.get('signed')), (int(m.group(1)), int(m.group(2))) if m else None)
+    return porte
 
 
 def classifica(f, senza):
@@ -131,23 +136,34 @@ def controlla_programma(p, ingressi, uscite):
     return [(n, w, n in p.ingressi) for n, w in ingressi]
 
 
-def _decl(w, segno=False):
-    return ('signed ' if segno else '') + (f'[{w - 1}:0] ' if w > 1 else '')
+def _decl(w, segno=False, intervallo=None):
+    if intervallo and abs(intervallo[0] - intervallo[1]) + 1 == w and (w > 1 or intervallo != (0, 0)):
+        rng = f'[{intervallo[0]}:{intervallo[1]}] '
+    else:
+        rng = f'[{w - 1}:0] ' if w > 1 else ''
+    return ('signed ' if segno else '') + rng
 
 
-def testo_sv(top, clock, ingressi, uscite, fnxm, sha, segni):
+def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi):
     passati = [(n, w) for n, w, x in ingressi if x]
     reg_out = [(n, w) for n, w, t, _v in uscite if t == 'reg']
     tipo_porta = {'reg': 'reg', 'const': 'wire', 'x': 'wire'}
-    porte = [f'  input wire {clock}'] + \
-            [f'  input wire {_decl(w, segni.get(n))}{n}' for n, w, _x in ingressi] + \
-            [f'  output {tipo_porta[t]} {_decl(w, segni.get(n))}{n}' for n, w, t, _v in uscite]
+    def dp(n, w):
+        s, rng = porte.get(n, (False, None))
+        return _decl(w, s, rng)
+    # le uscite a registro hanno il valore iniziale del registro già nella dichiarazione, così valgono giuste anche al
+    # tempo 0 prima dell'`initial` del guscio (revisore esterno del giro 2)
+    decl_porte = [f'  input wire {clock}'] + \
+        [f'  input wire {dp(n, w)}{n}' for n, w, _x in ingressi] + \
+        [f'  output {tipo_porta[t]} {dp(n, w)}{n}' + (f" = {w}'h{inizi[n]:x}" if t == 'reg' else '')
+         for n, w, t, _v in uscite]
     a_in = [f'input logic {_decl(w)}{n}' for n, w in passati]
     a_out = [f'output bit {_decl(w)}{n}' for n, w in reg_out]
     r = [f'// generato da lab/rtl-fpga/g1-g2/genera.py (G1): guscio del chip {top}. Il chip gira nel modello del motore',
          f'// (sha256 del file .fnxm {sha}); a ogni fronte di salita di {clock} il guscio passa gli',
          '// ingressi al motore, fa un Vcycle e mette sulle uscite il valore dei registri dopo il fronte.',
-         '// Porte: stessi nomi, larghezze e segno del chip; connessione solo per nome (ordine diverso dal sorgente).']
+         '// Porte: stessi nomi, larghezze, intervalli e segno del chip; connessione solo per nome (ordine diverso dal',
+         '// sorgente).']
     senza = [n for n, _w, t, _v in uscite if t == 'x']
     if senza:
         r.append(f'// Uscite lasciate a X (non sono registri né costanti, G3; scelte con --senza): {", ".join(senza)}')
@@ -159,7 +175,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, segni):
         r.append(f'// Ingressi che il programma del motore non usa (valore non passato): {", ".join(non_passati)}')
     # gli argomenti delle funzioni DPI si chiamano come le porte: il chandle si chiama fnx_g (i nomi fnx_ sono
     # vietati alle porte), così una porta `g` non si scontra (revisore esterno del giro 1)
-    r += [f'module {top} (', ',\n'.join(porte), ');',
+    r += [f'module {top} (', ',\n'.join(decl_porte), ');',
           f'  import "DPI-C" function chandle fnxg_{top}_apri(input string fnx_file);',
           f'  import "DPI-C" function string fnxg_{top}_errore(input chandle fnx_g);',
           f'  import "DPI-C" function void fnxg_{top}_x_ferma(input chandle fnx_g);',
@@ -242,24 +258,30 @@ def testo_cpp(top, ingressi, uscite, sha):
     return '\n'.join(r) + '\n'
 
 
-def genera(top, f, cartella, senza=(), F=1, segni=None):
-    """segni: {porta: True se signed} (segni_da_verilog) o {} se nessuna porta ha segno."""
+def genera(top, f, cartella, senza=(), F=1, porte_v=None):
+    """porte_v: {porta: (signed, intervallo)} (porte_da_verilog) o {} se nessuna porta ha segno (intervalli [w-1:0])."""
     if not NOME_OK.match(top) or RISERVATI.match(top):
         raise ErroreGuscio(f'nome del chip {top}: il guscio generato non lo sa scrivere')
     ingressi, uscite = classifica(f, set(senza))
     porte = {f.clock} | {n for n, _w in ingressi} | {u[0] for u in uscite}
-    if segni and set(segni) != porte:
-        raise ErroreGuscio(f'porte del sorgente diverse da quelle del FNX-IR: {sorted(set(segni) ^ porte)[:10]}')
-    segni = segni or {}
-    if segni.get(f.clock):
+    if porte_v and set(porte_v) != porte:
+        raise ErroreGuscio(f'porte del sorgente diverse da quelle del FNX-IR: {sorted(set(porte_v) ^ porte)[:10]}')
+    porte_v = porte_v or {}
+    larghezze = {f.clock: 1, **{n: w for n, w in ingressi}, **{u[0]: u[1] for u in uscite}}
+    for n, (_s, rng) in porte_v.items():
+        if rng and abs(rng[0] - rng[1]) + 1 != larghezze[n]:
+            raise ErroreGuscio(f'porta {n}: intervallo [{rng[0]}:{rng[1]}] nel sorgente, larga {larghezze[n]} nel FNX-IR')
+    if porte_v.get(f.clock, (False, None))[0]:
         raise ErroreGuscio(f'il clock {f.clock} è signed')
+    per_nome = {d['nome']: d for d in f.regs.values()}
+    inizi = {n: per_nome[r]['init'] for n, _w, t, r in uscite if t == 'reg'}
     p, fnxm, info = PR.prepara(f, cartella, top, F=F)
     ingressi = controlla_programma(p, ingressi, uscite)
     testo = open(fnxm, 'rb').read()
     sha = hashlib.sha256(testo).hexdigest()
     fnxm = os.path.abspath(fnxm)
     with open(os.path.join(cartella, f'guscio_{top}.sv'), 'w') as fh:
-        fh.write(testo_sv(top, f.clock, ingressi, uscite, fnxm, sha, segni))
+        fh.write(testo_sv(top, f.clock, ingressi, uscite, fnxm, sha, porte_v, inizi))
     with open(os.path.join(cartella, f'guscio_{top}.cpp'), 'w') as fh:
         fh.write(testo_cpp(top, ingressi, uscite, sha))
     res = [f'chip {top}: clock {f.clock}, F = {F}, k = {info.get("k")}, VCPL {info.get("vcpl")}, core {len(p.core)}, '
@@ -267,7 +289,8 @@ def genera(top, f, cartella, senza=(), F=1, segni=None):
            f'ingressi {len(ingressi)} (non usati dal motore: {[n for n, _w, x in ingressi if not x]})',
            f'uscite a registro {sum(1 for u in uscite if u[2] == "reg")}; costanti: '
            f'{[u[0] for u in uscite if u[2] == "const"]}; a X (--senza): {[u[0] for u in uscite if u[2] == "x"]}',
-           f'porte signed: {sorted(n for n, s in segni.items() if s)}',
+           f'porte signed: {sorted(n for n, (s, _r) in porte_v.items() if s)}; intervalli diversi da [w-1:0]: '
+           f'{sorted(n for n, (_s, r) in porte_v.items() if r and r != (larghezze[n] - 1, 0))}',
            f'larghezze: {sorted({w for _n, w, _x in ingressi} | {u[1] for u in uscite})}',
            f'file .fnxm {fnxm}, sha256 {sha}']
     with open(os.path.join(cartella, f'guscio_{top}.txt'), 'w') as fh:
@@ -290,11 +313,16 @@ def main():
     if not a.verilog and not a.nessun_segno:
         ap.error('con il solo --fnx il segno delle porte non si conosce: dare anche --verilog, o --nessun-segno')
     try:
-        f = PR.fnx_da_testo(open(a.fnx).read()) if a.fnx else PR.fnx_da_verilog(a.verilog, a.top)
+        try:
+            f = PR.fnx_da_testo(open(a.fnx).read()) if a.fnx else PR.fnx_da_verilog(a.verilog, a.top)
+        except ErroreGuscio:
+            raise
+        except Exception as e:      # errori del convertitore o del FNX-IR: un messaggio, non un traceback
+            raise ErroreGuscio(f'convertitore o FNX-IR: {type(e).__name__}: {e}')
         if f.nome != a.top:
             raise ErroreGuscio(f'il FNX-IR è del modulo {f.nome}, non di {a.top}')
-        segni = segni_da_verilog(a.verilog, a.top) if a.verilog else {}
-        res = genera(a.top, f, a.o, [x for x in a.senza.split(',') if x], a.F, segni)
+        porte_v = porte_da_verilog(a.verilog, a.top) if a.verilog else {}
+        res = genera(a.top, f, a.o, [x for x in a.senza.split(',') if x], a.F, porte_v)
     except ErroreGuscio as e:
         raise SystemExit(f'genera.py: {e}')
     print('\n'.join(res))

@@ -16,14 +16,14 @@ export PATH=$S/venv/bin:$PATH
 C=$QUI/../../../../n5-clock/fnxir2/converti2.py
 e=0
 # caso: file, top, uscita attesa, parola che deve esserci nell'ultima riga del log (D6, il nome della memoria, o il
-# numero di memorie del riassunto quando passa; `+` sta per uno spazio)
+# numero di memorie del riassunto quando passa, preceduto da un carattere che non è una cifra; `+` sta per uno spazio)
 for caso in "filo filo 2 D6" "sotto cima 0 0+memorie" "v95 v95 2 D6" "v01 v01 0 0+memorie" \
             "fpga_ram_varianti1 cima 0 1+memorie" "fpga_ram_varianti2 cima 0 2+memorie" \
             "fpga_ram_varianti3 cima 2 fpga_ram.mem" "regfile_due_blocchi rf2 0 1+memorie"; do
   set -- $caso
   F=$QUI/$1.v; [ -f "$F" ] || F=$QUI/$1.sv
   python -I "$C" verilog "$F" --top "$2" --clock clk=2 -o "$LAV/$1.fnx2" > "$LAV/$1.log" 2>&1; r=$?
-  if [ "$r" = "$3" ] && tail -1 "$LAV/$1.log" | grep -qF "${4//+/ }"; then ok=atteso; else ok="NON ATTESO (attesa uscita $3 con \"$4\")"; e=1; fi
+  if [ "$r" = "$3" ] && tail -1 "$LAV/$1.log" | grep -qE "(^|[^0-9A-Za-z_])${4//+/ }"; then ok=atteso; else ok="NON ATTESO (attesa uscita $3 con \"$4\")"; e=1; fi
   echo "$1 (top $2): uscita $r, $ok; $(tail -1 "$LAV/$1.log" | cut -c1-150)"
 done | tee "$LAV/riassunto.txt"
 grep -q "NON ATTESO" "$LAV/riassunto.txt" && e=1
