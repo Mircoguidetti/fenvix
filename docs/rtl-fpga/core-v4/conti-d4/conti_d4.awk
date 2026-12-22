@@ -62,39 +62,43 @@ function oggi(   k, s, r, q, i, nome) {
     for (q = 40; q <= 60; q += 20) { apri(); for (i = 1; i <= 2; i++) vedi(m_(strada_b(V[i], F, 22.25, s, q / 100, 598 * 3.32 / (k % 2 ? 1 : 2)))); r = r "; B q " q " " campo(2) }
     apri(); for (i = 1; i <= 2; i++) vedi(m_(strada_c(V[i], F, 22.25 + (s + 17) / F, 0, 0, 1, 2)))
     printf "%s: X %.0f; %s; C al massimo %s\n", nome[k], 22.25 * F + s + 17, r, campo(2) } }
-function regola_(   g, q, d, i, r, m, x, lo, hi) {
-  print "4c. La regola: R = C/B su lr10, 320 core, pesante, A2 toglie, il più basso fra i due VCPL"
+function regola_(   g, q, d, i, r, m, x) {
+  print "4c. La regola: R = C/B su lr10, 266 e 320 core, pesante, A2 toglie, il più basso fra i quattro VCPL"
   x = 11.25 + (787 * 3.32 + 17) / F
   for (g = 0; g <= 10; g += 5) { r = ""
     for (q = 40; q <= 100; q += 20) for (d = 0; d <= 40; d += 20) { m = 1e9
-      for (i = 1; i <= 2; i++) m = min(m, strada_b(V[i], F, 11.25, 787 * 3.32, q / 100, 336 * 3.32) / strada_c(V[i], F, x, q / 100, d / 100, 1 + g / 100))
+      for (i = 1; i <= 4; i++) m = min(m, strada_b(V[i], F, 11.25, 787 * 3.32, q / 100, 336 * 3.32) / strada_c(V[i], F, x, q / 100, d / 100, 1 + g / 100))
       r = r (r ? "; " : "") sprintf("q %d d %d %.2f", q, d, m) }
     print "VCPL +" g " %: " r }
   r = ""
   for (q = 40; q <= 100; q += 20) for (d = 0; d <= 20; d += 20) { m = 1e9
-    for (i = 1; i <= 2; i++) m = min(m, strada_b(V[i], F, 11.25, 787 * 3.32, q / 100, 336 * 3.32) / strada_c(V[i], F, 11.25 + 1228 * 3.32 / F, q / 100, d / 100, 1))
+    for (i = 1; i <= 4; i++) m = min(m, strada_b(V[i], F, 11.25, 787 * 3.32, q / 100, 336 * 3.32) / strada_c(V[i], F, 11.25 + 1228 * 3.32 / F, q / 100, d / 100, 1))
     r = r (r ? "; " : "") sprintf("q %d d %d %.2f", q, d, m) }
   print "VCPL +0 %, compilato con l'X prudente del caricatore: " r
-  apri(); for (i = 1; i <= 2; i++) vedi(m_(strada_c(V[i], F, x, 0, 0, 1, 2))); r = campo(2)
-  apri(); for (i = 1; i <= 2; i++) { lo = 0; hi = 1                  # il q di B che dà lo stesso periodo
-    for (g = 0; g < 60; g++) { m = (lo + hi) / 2; if (strada_b(V[i], F, 11.25, 787 * 3.32, m, 336 * 3.32) <= strada_c(V[i], F, x, 0, 0, 1, 2)) lo = m; else hi = m }
-    vedi(100 * lo) }
-  print "C con V = 2, stesso caso, margine: " r "; B ci arriva solo se manda tutto entro il " campo(0) " % del calcolo" }
+  apri(); for (i = 1; i <= 4; i++) vedi(m_(strada_c(V[i], F, x, 0, 0, 1, 2))); r = campo(2)
+  apri(); for (i = 1; i <= 4; i++) vedi(m_(strada_b(V[i], F, 11.25, 787 * 3.32, .2, 336 * 3.32)))
+  print "C con V = 2, stesso caso, margine: " r "; B se manda tutto entro il 20 % del calcolo: " campo(2) }
 BEGIN {
-  V[1] = 4450; V[2] = 5040; T[1] = 3.56; T[2] = 7.51; S[1] = 380; S[2] = 787; K[1] = 692; K[2] = 1228
+  V[1] = 4450; V[2] = 5040; V[3] = 4980; V[4] = 5763; T[1] = 3.56; T[2] = 7.51; S[1] = 380; S[2] = 787; K[1] = 692; K[2] = 1228
   N[1] = "leggero"; N[2] = "pesante"; F = 250
   if (misure) { if (split(misure, u, " ") != 6) { print "servono 6 numeri"; exit 1 }
     if (u[1] < 50 || u[1] > 500 || u[2] < 50 || u[2] > 500 || u[3] < 5 || u[3] > 100 || (u[4] != 0 && u[4] < 1) || u[4] > 100 || u[5] < 0 || u[5] > 100 || u[6] < 0 || u[6] > 100) {
       print "fuori intervallo"; exit 1 }
     r = 1e9; g = 1 + u[6] / 100; xx = 11.25 + (787 * 3.32 + 17) / u[1]
-    for (i = 1; i <= 2; i++) { v = V[i] * (1 + u[5] / 100)
-      pb[i] = strada_b(v, u[2], 11.25, 787 * 3.32, u[3] / 100, 336 * 3.32); pc[i] = strada_c(v, u[1], xx, u[3] / 100, u[4] / 100, g)
-      pv[i] = strada_c(v, u[1], xx, 0, 0, g, 2); r = min(r, pb[i] / pc[i]) }
-    printf "lr10, 320 core, pesante: R %.3f; margine: ", r
-    apri(); vedi(m_(pb[1])); vedi(m_(pb[2])); printf "B %s, ", campo(2); mb = LO
-    apri(); vedi(m_(pc[1])); vedi(m_(pc[2])); printf "v4 %s, ", campo(2)
-    apri(); vedi(m_(pv[1])); vedi(m_(pv[2])); printf "v4 con due cicli in volo %s. Scelta: ", campo(2)
-    print (r >= .95 ? "v4" : "B") ((r >= .95 ? LO : mb) < 1 ? ", ma non arriva all'obiettivo: decide Mirco" : ""); exit }
+    for (i = 1; i <= 4; i++) { v = V[i] * (1 + u[5] / 100)
+      pb[i] = m_(strada_b(v, u[2], 11.25, 787 * 3.32, u[3] / 100, 336 * 3.32)); pc[i] = m_(strada_c(v, u[1], xx, u[3] / 100, u[4] / 100, g))
+      pv[i] = m_(strada_c(v, u[1], xx, 0, 0, g, 2)); r = min(r, pc[i] / pb[i]) }
+    printf "lr10, 266 e 320 core, pesante: R %.3f; margine: ", int(r * 1000) / 1000
+    apri(); for (i = 1; i <= 4; i++) vedi(pb[i]); printf "B %s, ", campo(2); mb = LO
+    apri(); for (i = 1; i <= 4; i++) vedi(pc[i]); printf "v4 %s, ", campo(2); mc = LO
+    apri(); for (i = 1; i <= 4; i++) vedi(pv[i]); printf "v4 con due cicli in volo %s. Scelta: ", campo(2)
+    if (r < .95 && mb >= 1) print "B"
+    if (r < .95 && mb < 1) print "decide Mirco: R dice B, ma B non arriva all'obiettivo"
+    if (r >= .95 && mc >= 1) print "v4"
+    if (r >= .95 && mc < 1 && LO < 1) print "decide Mirco: R dice v4, ma non arriva all'obiettivo"
+    if (r >= .95 && mc < 1 && LO >= 1 && mb >= 1) print "decide Mirco: B arriva all'obiettivo, la v4 solo con due cicli in volo (11 giorni in più)"
+    if (r >= .95 && mc < 1 && LO >= 1 && mb < 1) print "v4, con due cicli in volo (11 giorni in più)"
+    exit }
   split("B/A|C/A|C/B|C/B d 20|C/B d 40|C/B X caricatore|C/B VCPL +10|C/B d 20 VCPL +10|C/B X caricatore VCPL +10", R, "|")
   print "1. X (cicli) e punto del calcolo entro cui deve partire l'ultimo valore perché la v4 nasconda tutto, con d = 0"
   for (j = 1; j <= 2; j++) for (w = 1; w <= 2; w++) { x = T[j] + (w == 1 ? S[j] + 17 : K[j]) / F
@@ -119,16 +123,16 @@ BEGIN {
   print "5. Clock della v4, in % di quello del core di oggi (250 MHz), che dà R = 0.95"
   for (g = 0; g <= 10; g += 5) { r = ""
     for (q = 40; q <= 100; q += 20) for (d = 0; d <= 20; d += 20) { m = 0
-      for (i = 1; i <= 2; i++) m = max(m, pareggio(V[i], strada_b(V[i], F, 11.25, 787 * 3.32, q / 100, 336 * 3.32) / .95, 11.25, 787 * 3.32, q / 100, d / 100, 1, 1 + g / 100))
+      for (i = 1; i <= 4; i++) m = max(m, pareggio(V[i], strada_b(V[i], F, 11.25, 787 * 3.32, q / 100, 336 * 3.32) / .95, 11.25, 787 * 3.32, q / 100, d / 100, 1, 1 + g / 100))
       r = r (r ? "; " : "") sprintf("q %d d %d %.0f %%", q, d, 100 * m / F) }
     print "VCPL +" g " %: " r }
-  print "5b. Clock minimo (MHz) per arrivare all'obiettivo su lr10, 320 core, pesante, A2 toglie"
+  print "5b. Clock minimo (MHz) per arrivare all'obiettivo su lr10, 266 e 320 core, pesante, A2 toglie"
   for (q = 40; q <= 100; q += 20) { r = ""
     for (w = 0; w <= 2; w++) { apri()
-      for (i = 1; i <= 2; i++) vedi(w ? pareggio(V[i], 1000 / 27.81, 11.25, 787 * 3.32, q / 100, w == 2 ? .2 : 0, 1) : minimo_b(V[i], 1000 / 27.81, 11.25, 787 * 3.32, q / 100, 336 * 3.32))
+      for (i = 1; i <= 4; i++) vedi(w ? pareggio(V[i], 1000 / 27.81, 11.25, 787 * 3.32, q / 100, w == 2 ? .2 : 0, 1) : minimo_b(V[i], 1000 / 27.81, 11.25, 787 * 3.32, q / 100, 336 * 3.32))
       r = r (w ? "; " : "") (w == 2 ? "C d 20" : w ? "C d 0" : "B") " " campo(0) }
     print "q " q ": " r }
-  apri(); for (i = 1; i <= 2; i++) vedi(pareggio(V[i], 1000 / 27.81, 11.25, 787 * 3.32, 0, 0, 2))
+  apri(); for (i = 1; i <= 4; i++) vedi(pareggio(V[i], 1000 / 27.81, 11.25, 787 * 3.32, 0, 0, 2))
   print "C con V = 2: " campo(0)
   print "6. Rapporto C/B se tutti e due i core hanno un altro clock (64 core)"
   n = split("125 200 250 300 375", C, " "); split("40 60 60 80", Q, " "); split("0 0 20 20", D, " ")

@@ -11,6 +11,7 @@ import sys
 
 MHZ = 250                       # clock ipotizzato dal piano (non misurato: lo dice la sintesi)
 K96, K80 = (4450, 5040), (4980, 5763)   # VCPL MISURATI, fase3a/a2/RISULTATI-A2.md sez. 2, A2 (a), core per FPGA 96 e 80
+K_LR10 = K96 + K80              # lr10 con 320 e con 266 core per FPGA: stesso carico per core
 TX_64 = (3.56, 7.51)            # µs, STIMATO, stesso file: trasporto FPGA -> memoria host -> FPGA, Rocket 64 core
 TX_LR10 = (5.99, 11.25)         # µs, STIMATO, fase3a/risultati/a2-otto/A2-k96-a-a0.txt, lr10 se A2 toglie la stessa parte
 TX_LR10_NO = 22.25              # µs, STIMATO, a2-otto/lr10-capo-oggi-byte-k96-a0.txt, caso pesante, lr10 se A2 non toglie niente
@@ -60,16 +61,24 @@ def misurato(f4, fb, q, d, ordine, regole):
     if not (50 <= f4 <= 500 and 50 <= fb <= 500 and 5 <= q <= 100 and (d == 0 or 1 <= d <= 100) and 0 <= ordine <= 100 and 0 <= regole <= 100):
         sys.exit('clock in MHz (50-500); q (5-100), d (0-100) e crescite (0-100) in percentuale')
     tx, s = TX_LR10[1], SCAMBIO[1] * F_LR10
-    vv, cresce = [v * (1 + ordine / 100) for v in K96], 1 + regole / 100
+    vv, cresce = [v * (1 + ordine / 100) for v in K_LR10], 1 + regole / 100
     tb = [b(v, tx * fb, s, q / 100, PASSI * F_LR10) / fb for v in vv]
     tc = [c(v, x4(tx * f4, s), q / 100, d / 100, cresce) / f4 for v in vv]
     t2 = [c2(v, x4(tx * f4, s), cresce) / f4 for v in vv]
     r = min(x / y for x, y in zip(tb, tc))
     mb, mc, m2 = ([1e6 / x / OBIETTIVO for x in t] for t in (tb, tc, t2))
-    scelta = 'v4' if r >= SOGLIA else 'B'
-    if min(mb) < 1 if scelta == 'B' else min(m2) < 1:
-        scelta += ', ma non arriva all\'obiettivo: decide Mirco'
-    print(f'lr10, 320 core, pesante: R {r:.3f}; margine: B {campo(mb)}, v4 {campo(mc)}, v4 con due cicli in volo {campo(m2)}. Scelta: {scelta}')
+    if r < SOGLIA:
+        scelta = 'B' if min(mb) >= 1 else 'decide Mirco: R dice B, ma B non arriva all\'obiettivo'
+    elif min(mc) >= 1:
+        scelta = 'v4'
+    elif min(m2) < 1:
+        scelta = 'decide Mirco: R dice v4, ma non arriva all\'obiettivo'
+    elif min(mb) >= 1:
+        scelta = 'decide Mirco: B arriva all\'obiettivo, la v4 solo con due cicli in volo (11 giorni in più)'
+    else:
+        scelta = 'v4, con due cicli in volo (11 giorni in più)'
+    print(f'lr10, 266 e 320 core, pesante: R {int(r * 1000) / 1000:.3f}; margine: B {campo(mb)}, v4 {campo(mc)}, v4 con due cicli in volo {campo(m2)}. '
+          f'Scelta: {scelta}')
 
 
 if len(sys.argv) > 1:
@@ -137,19 +146,19 @@ for nome, s in (('macchina di oggi', s), ('16 parole per passo invece di 8 (met�
           + '; '.join(f'B q {100 * q:.0f} {campo([1e6 * MHZ / b(v, tx, s, q, passi) / OBIETTIVO for v in K96])}' for q in (0.4, 0.6))
           + f'; C al massimo {campo([1e6 * MHZ / c2(v, x4(tx, s)) / OBIETTIVO for v in K96])}')
 
-print('4c. La regola: R = C/B su lr10, 320 core, pesante, A2 toglie, il più basso fra i due VCPL')
+print('4c. La regola: R = C/B su lr10, 266 e 320 core, pesante, A2 toglie, il più basso fra i quattro VCPL')
 tx, s, passi = TX_LR10[1] * MHZ, SCAMBIO[1] * F_LR10, PASSI * F_LR10
 
 
 def regola(q, d, cresce, x=x4(tx, s)):
-    return min(b(v, tx, s, q, passi) / c(v, x, q, d, cresce) for v in K96)
+    return min(b(v, tx, s, q, passi) / c(v, x, q, d, cresce) for v in K_LR10)
 
 
 for cresce in (1.0, 1.05, 1.1):
     print(f'VCPL +{100 * (cresce - 1):.0f} %: ' + '; '.join(f'q {100 * q:.0f} d {100 * d:.0f} {regola(q, d, cresce):.2f}' for q in (0.4, 0.6, 0.8, 1.0) for d in (0.0, 0.2, 0.4)))
 print('VCPL +0 %, compilato con l\'X prudente del caricatore: ' + '; '.join(f'q {100 * q:.0f} d {100 * d:.0f} {regola(q, d, 1.0, tx + CARICATORE[1] * F_LR10):.2f}' for q in (0.4, 0.6, 0.8, 1.0) for d in (0.0, 0.2)))
-print('C con V = 2, stesso caso, margine: ' + campo([1e6 * MHZ / c2(v, x4(tx, s)) / OBIETTIVO for v in K96])
-      + '; B ci arriva solo se manda tutto entro il ' + campo([100 * (c2(v, x4(tx, s)) - L - tx - s - PREP) / v for v in K96], 0) + ' % del calcolo')
+print('C con V = 2, stesso caso, margine: ' + campo([1e6 * MHZ / c2(v, x4(tx, s)) / OBIETTIVO for v in K_LR10])
+      + '; B se manda tutto entro il 20 % del calcolo: ' + campo([1e6 * MHZ / b(v, tx, s, 0.2, passi) / OBIETTIVO for v in K_LR10]))
 
 print(f'5. Clock della v4, in % di quello del core di oggi (250 MHz), che dà R = {SOGLIA}')
 for cresce in (1.0, 1.05, 1.1):
@@ -157,20 +166,20 @@ for cresce in (1.0, 1.05, 1.1):
     for q in (0.4, 0.6, 0.8, 1.0):
         for d in (0.0, 0.2):
             clock = []
-            for v in K96:
+            for v in K_LR10:
                 t = b(v, tx, s, q, passi) / MHZ / SOGLIA                             # µs che la v4 può metterci
                 k = max((q - d) * v * cresce, CATENA + L) + L + s + DP + AGENDA
                 clock.append(max((v * cresce + XRCV) / t, k / (t - TX_LR10[1])))
             f.append(f'q {100 * q:.0f} d {100 * d:.0f} {100 * max(clock) / MHZ:.0f} %')
     print(f'VCPL +{100 * (cresce - 1):.0f} %: ' + '; '.join(f))
 
-print('5b. Clock minimo (MHz) per arrivare all\'obiettivo su lr10, 320 core, pesante, A2 toglie')
+print('5b. Clock minimo (MHz) per arrivare all\'obiettivo su lr10, 266 e 320 core, pesante, A2 toglie')
 t = 1e6 / OBIETTIVO
 for q in (0.4, 0.6, 0.8, 1.0):
-    fb = [min(max((v + PREP + passi + 4 * LOTTI) / t, (q * v + L + s + PREP) / (t - TX_LR10[1])), (v + PREP + s) / (t - TX_LR10[1])) for v in K96]
+    fb = [min(max((v + PREP + passi + 4 * LOTTI) / t, (q * v + L + s + PREP) / (t - TX_LR10[1])), (v + PREP + s) / (t - TX_LR10[1])) for v in K_LR10]
     print(f'q {100 * q:.0f}: B {campo(fb, 0)}; ' + '; '.join(
-        f'C d {100 * d:.0f} ' + campo([max((v + XRCV) / t, (max((q - d) * v, CATENA + L) + L + s + DP + AGENDA) / (t - TX_LR10[1])) for v in K96], 0) for d in (0.0, 0.2)))
-print('C con V = 2: ' + campo([max((v + XRCV) / t, (CATENA + L + L + s + DP + AGENDA) / (t - TX_LR10[1])) for v in K96], 0))
+        f'C d {100 * d:.0f} ' + campo([max((v + XRCV) / t, (max((q - d) * v, CATENA + L) + L + s + DP + AGENDA) / (t - TX_LR10[1])) for v in K_LR10], 0) for d in (0.0, 0.2)))
+print('C con V = 2: ' + campo([max((v + XRCV) / t, (CATENA + L + L + s + DP + AGENDA) / (t - TX_LR10[1])) for v in K_LR10], 0))
 
 print('6. Rapporto C/B se tutti e due i core hanno un altro clock (64 core)')
 for f in (125, 200, 250, 300, 375):

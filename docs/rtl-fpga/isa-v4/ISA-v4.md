@@ -420,7 +420,7 @@ MISURATO, t_x 3,56-7,51 µs STIMATO). Programma `docs/rtl-fpga/core-v4/conti-d4/
 
 - **Quanto vale X:** trasporto 890-1.878 cicli, più lo scambio dentro la macchina 380-787 (MISURATO sull'RTL v4 con la matrice di
   A2, `lab/rtl-fpga/core-v4/risultati/scambio-a2.txt`: `XSEND` sparsi o tutti insieme), più 17 della decisione e dell'agenda: **1.287-2.682
-  cicli**. Il conto prudente del caricatore dà **1.582-3.106**: con quello non ci sono pause, con il primo ce ne può essere qualcuna. La somma è prudente: le
+  cicli**. Il conto prudente del caricatore dà **1.582-3.106**: con quello non ci sono pause dopo il primo periodo di una corsa, con il primo ce ne può essere qualcuna. La somma è prudente: le
   righe da 64 B passano sia nel trasporto sia nella macchina, quindi fino a 262-402 cicli sono contati due volte.
 - **Guadagno massimo sulla v2 che scambia in coda al calcolo: da 1,25 a 1,59 volte** (1,19-1,50 senza contare due volte le righe), se lo scambio si
   nasconde tutto e VCPL cresce solo delle `XRCV` (da 32,4-43,7 a 49,3-55,8 kHz). **Gran parte non viene dalla v4:** anche la v2 può mandare i valori

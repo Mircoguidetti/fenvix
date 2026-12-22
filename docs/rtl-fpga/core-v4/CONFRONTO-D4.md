@@ -15,17 +15,18 @@ Le strade per 8 FPGA sono tre:
 | | A: core di oggi, prima calcola e poi scambia | B: core di oggi, manda i valori mentre calcola | C: core v4, manda e riceve mentre calcola |
 | --- | --- | --- | --- |
 | Rocket 64 core, velocità al massimo (STIMATO) | 32-44 kHz | 46-52 kHz | 49-56 kHz |
-| lr10, il chip dell'obiettivo, caso pesante (STIMATO): sopra 1 arriva all'obiettivo | 0,86-0,91 | da 0,86-0,91 (valori mandati tardi) a 1,21-1,24 (mandati entro il 40 % del calcolo) | da 0,86-0,91 a 1,39-1,42 (se in più quelli ricevuti servono dopo il 20 %) |
+| lr10, il chip dell'obiettivo, caso pesante (STIMATO): sopra 1 arriva all'obiettivo | 0,80-0,91 | da 0,80-0,91 (valori mandati tardi) a 1,16-1,24 (mandati entro il 40 % del calcolo) | da 0,80-0,91 a 1,36-1,42 (se in più quelli ricevuti servono dopo il 20 %) |
 | Lavoro che manca (giorni da senior, STIMATI) | 26 | 30,5 | 35 |
 | Soldi | 30 sintesi, 299 € | uguale | uguale |
-| Passo dopo | nessuno | nessuno | due cicli del chip in volo: lr10 pesante a 1,43 senza dover mandare i valori presto (altri 7 giorni di compilatore, più il core) |
+| Passo dopo | nessuno | nessuno | due cicli del chip in volo: lr10 pesante a 1,43 senza dover mandare i valori presto (altri 11 giorni) |
 
 **La verità sul guadagno.** Contro A la v4 va al massimo 1,25-1,59 volte più veloce, ma gran parte viene dal mandare i valori presto, e quello può farlo anche B.
 **Contro B la v4 vale poco:** su lr10 pesante è pari se i valori ricevuti servono subito, 1,10-1,14 volte se servono dopo il 20 % del calcolo.
 
 **Perché la consiglio lo stesso:**
 1. Costa 4,5 giorni più di B e 0 € in più. Il suo core è già scritto e provato; il circuito di B no.
-2. Chiede meno al compilatore. Per arrivare a 1,43 su lr10 pesante B deve mandare **tutti** i valori nel primo 16-19 % del calcolo; la v4 con due cicli in volo no.
+2. Ha un passo dopo, se il primo non basta. Con due cicli in volo lr10 pesante arriva a 1,43 anche se i valori partono tardi; B ci si avvicina (1,30-1,42) solo se li manda
+   **tutti** entro il 20 % del calcolo. Costa altri 11 giorni (§4), e si fa solo se serve.
 3. Con lo stesso clock è pari a B o meglio. Se il suo programma si allunga del 10 % può perdere: fino al 5 % su lr10 pesante, fino all'8 % sul Rocket a 64 core (12 % se
    il compilatore conta lo scambio troppo lungo).
 
@@ -56,7 +57,7 @@ nostra dentro la FPGA di AWS. *PCIM* = la via con cui una FPGA scrive da sola ne
 - I giorni sono da senior e STIMATI. I lavori simili sono finiti molto prima (core v4: 18 g stimati, mezza giornata), ma vale per tutte e tre le strade.
 
 ## 3. La velocità
-**La regola guarda un caso solo:** lr10, 320 core per FPGA, caso pesante, A2 che funziona, il più basso fra i due VCPL. È il caso in cui l'obiettivo è più a rischio.
+**La regola guarda un caso solo:** lr10, caso pesante, A2 che funziona, il più basso fra 320 e 266 core per FPGA. È il caso in cui l'obiettivo è più a rischio.
 **R = velocità di C diviso velocità di B** (STIMATO, stesso clock):
 
 | Dove servono i valori ricevuti | VCPL uguale | VCPL della v4 +5 % | +10 % |
@@ -66,7 +67,7 @@ nostra dentro la FPGA di AWS. *PCIM* = la via con cui una FPGA scrive da sola ne
 | dopo il 40 % | 1,15-1,28 | 1,15-1,27 | 1,15-1,26 |
 
 Gli intervalli sono per q dal 40 al 100 %. **Perché 0,95 e non 1:** si accetta fino al 5 % in meno oggi in cambio del passo dopo, che B non ha.
-Il compilatore deve contare lo scambio con il valore misurato, non con il limite prudente del caricatore: con quello R scende a 0,83-0,94. Il contratto lo permette: se
+Il compilatore deve contare lo scambio con il valore misurato, non con il limite prudente del caricatore: con quello R scende a 0,83-0,94 a VCPL uguale. Il contratto lo permette: se
 uno scambio tarda, la macchina aspetta e il risultato non cambia (`ISA-v4.md` §5.4).
 
 **lr10**, margine sull'obiettivo di 27,81 kHz, 250 MHz, q 60 % (STIMATO):
@@ -79,7 +80,8 @@ uno scambio tarda, la macchina aspetta e il risultato non cambia (`ISA-v4.md` §
 
 **Se A2 su lr10 non toglie niente** (caso pesante, con il VCPL di A2): A 0,43-0,44, B 0,47-0,50, C al massimo 0,53. **Cosa si farebbe:** nella raccolta leggere una volta sola
 il valore che va a tutte le altre FPGA (sul 64 core la FPGA più carica manda circa 2.540 parole a ognuna; qui si suppone che siano le stesse) e portare raccolta e consegna da 8 a 16 parole per
-passo. Con tutte e due B arriva a 0,84-0,95 e la v4 a 1,06 al massimo: appena sopra, STIMATO, non disegnato. Non si fa adesso: prima serve il FNX-IR di lr10, che dice se A2 basta.
+passo. Con tutte e due B arriva a 0,84-0,95 (valori mandati entro il 60-40 %), la v4 con un ciclo in volo lo stesso, e con due a 1,06: appena
+sopra, STIMATO, non disegnato. Non si fa adesso: prima serve il FNX-IR di lr10, che dice se A2 basta.
 
 **Rocket 64 core, 8 FPGA, 250 MHz** (STIMATO), dal caso leggero al pesante:
 
@@ -108,11 +110,15 @@ parte (8-13 ore, `PIANO-v4.md` fase 3, "corri da solo"), non contato qui.
 | Comandi AWS da rifare | 0,5 | 0,5 | 1 | il circuito cambia in tutti e tre i casi |
 | Programma e memoria nelle URAM | 1 | 1 | 1 | solo per la taglia di lr10; stima di P10 §7 |
 | **Totale** | **26** | **30,5** | **35** | |
+| Due cicli in volo, **solo se servono** | — | — | +11 | compilatore 7 (`PIANO-v4.md`: 5 + 2); core 4: spegnimento del primo periodo 0,5, seconda raccolta 0,5, fermata e scolo 1, prove e guasti 1, revisione 1 (`PROGETTO-core-v4.md` §2.6) |
 
 **I due numeri di D4:**
 - **cambiare core:** 9 giorni in più di A, 4,5 in più di B, 0 €;
 - **sintesi da rifare** se si fanno le 30 sul core di oggi così com'è: 299 € (9,97 € l'una a 11 ore; 163 € se durano 6 ore, 435 € se ne durano 16) e altri 14
   giorni del piano, qualunque strada si scelga dopo. Con le 20 della fase 4 altri 199 €.
+
+**La data:** in tutte e tre le strade le 30 sintesi aspettano i pezzi per 8 FPGA, e stanno sul cammino critico (`PIANO-v4.md`, calendario della v4). Contro B la v4 sposta la
+fine di circa 4,5 giorni (STIMATO).
 
 Le sintesi già approvate (5, circa 75 €) non sono perse: ALU, banco dei registri e rete sono gli stessi in A, B e C.
 
@@ -124,36 +130,40 @@ Le sintesi già approvate (5, circa 75 €) non sono perse: ALU, banco dei regis
 | **Il percorso peggiore**: conta più di tutti | in ALU, banco o rete | niente fra B e C: la correzione vale per tutti |
 | | nella parte che emette le istruzioni | **contro la v4**: lì la v4 aggiunge il segnale che ferma tutti i core e le zone doppie. Si correggono prima della sua sintesi |
 | | nel buffer degli `XSEND` | niente fra B e C: tutte e due lo rimpiccioliscono. Per il clock di B conta il percorso dopo |
-| **Il clock** | serve per R, come clock di B (§6, passo 4) | dice se B può bastare: per lr10 pesante gli servono 179-188 MHz con q 40 %, 215-229 con q 60 %, 251-270 con q 80 %. La v4 con due cicli in volo ne vuole 140-141 |
+| **Il clock** | serve per R, come clock di B (§6, passo 4) | dice se B può bastare: per lr10 pesante gli servono 179-200 MHz con q 40 %, 215-246 con q 60 %, 251-293 con q 80 %. La v4 con due cicli in volo ne vuole 140-161 |
 | **Dove finiscono i buffer degli `XSEND`** (4.096 posti per core) | nelle BRAM (4 per core) | la v4 usa 104 BRAM in meno a 64 core e 200 in meno a 96 |
 | | nelle LUT, come fa Yosys (`stima-yosys.txt`: 20 BRAM per core, buffer non compresi) | la v4 vuole fino a 152 BRAM in più a 64 core e libera circa 2.560 LUT per core |
 | **Ore di una sintesi** | 6, 11 o 16 | più sono lente, più conviene non farle su un core che cambierà |
 
 **Per lr10** (266-320 core per FPGA, programma e memoria nelle URAM) il core di oggi con il buffer nelle BRAM non ci sta: 2.128-2.560 su 2.016. B con il buffer piccolo e la v4 sì, ma
-strette: 1.285-1.528 e 1.418-1.688. Le LUT a 320 core sarebbero circa 945.000 su 1.303.680, il 72 % (numeri di Yosys e di P10, buffer escluso; shell e pezzi nuovi della v4 non contati).
+strette: 1.285-1.528 e 1.418-1.688. Nel conto prudente, con la shell (`capacita/CAPACITA.md` §2), le BRAM libere sono 1.680: a 320 core la v4 ne ha 8 di troppo, e si
+recuperano con la tabella della consegna più corta (24 in meno, `PROGETTO-core-v4.md` §2.1). Le LUT a 320 core sarebbero circa 945.000 su 1.303.680, il 72 % (numeri di Yosys e di P10, buffer escluso; shell e pezzi nuovi della v4 non contati).
 
 **Il numero che decide fra B e C non è in questa sintesi: è il clock della v4.** Per avere un'idea, clock minimo della v4, in % di quello di B, perché R resti 0,95 (colonne: di quanto
 le regole della v4 allungano il programma):
 
 | | VCPL uguale | +5 % | +10 % |
 | --- | --- | --- | --- |
-| d = 0 | 92-94 % | 94-97 % | 96-100 % |
-| d = 20 % | 74-82 % | 75-84 % | 76-86 % |
+| d = 0 | 93-94 % | 95-97 % | 97-100 % |
+| d = 20 % | 74-82 % | 75-84 % | 78-86 % |
 
 ## 6. Cosa fare, in ordine
-1. **Subito, 0 €:** attacco della v4 alla shell, comandi AWS e stima dell'area con Yosys (3 giorni); scambio PCIM nella CL (5 giorni, serve in ogni caso).
+1. **Subito, 0 €:** attacco della v4 alla shell, comandi AWS e stima dell'area con Yosys (3 giorni), con i rapporti che stampano il percorso peggiore **pezzo per pezzo** (oggi
+   `rapporti.tcl` stampa solo il peggiore di tutti); scambio PCIM nella CL (5 giorni, serve in ogni caso).
 2. **Una sintesi della v4**, 64 core come quella in corso, dentro le 5 già approvate. Il comando lo lancia Mirco. Se il clock è sotto quello del core di oggi per un percorso
    solo, un registro in più su quel percorso (1-2 giorni e un'altra delle 5 sintesi, come il piano B di P10).
 3. **Intanto, 0 €** (1,5 giorni): sul Rocket a 64 core, con il compilatore di oggi, si misurano q, d e due crescite di VCPL: quella dell'ordine che manda prima i valori (vale per B e C), e
    quella delle istruzioni in più della v4 (solo C).
 4. **Si calcola R, prima di scrivere il compilatore:**
-   `python3 conti_d4.py <clock v4> <clock B> <q %> <d %> <crescita per l'ordine %> <crescita per le regole v4 %>`. Il comando dice la scelta.
+   `python3 conti_d4.py <clock v4> <clock B> <q %> <d %> <crescita per l'ordine %> <crescita per le regole v4 %>`. Il comando dice la scelta:
    - **R da 0,95 in su: v4. Sotto: B.**
-   - **Clock di B** (il suo circuito non c'è, quindi STIMATO): il più basso fra il percorso peggiore del core di oggi fuori dal buffer degli `XSEND`, e quello della v4 nei pezzi che B
-     riusa (ALU, banco, rete, raccolta, consegna, CL).
-   - **Se la strada scelta resta sotto 1 su lr10 pesante** (per la v4 si guardano i due cicli in volo) il comando dice "decide Mirco": non si scrive il compilatore e gli si porta il conto con
-     le soluzioni: un registro sul percorso peggiore, un ordine migliore degli invii, la v4 con due cicli in volo se la scelta era B.
-5. **Prima delle 30 sintesi** se ne fa una alla taglia di lr10 (320 core, o 266), fra quelle già approvate; se sono finite serve un sì di Mirco (9-20 €). Il clock vero di lr10 è quello. Si rifà il passo 4 con quel clock.
+   - Se la v4 arriva all'obiettivo solo con due cicli in volo lo scrive (11 giorni in più); se in quel caso B ci arriva già, **decide Mirco**.
+   - Se la strada scelta non arriva all'obiettivo, **decide Mirco**: gli si porta il conto con le soluzioni (un registro sul percorso peggiore, un ordine migliore degli invii).
+
+   **Clock di B** (il suo circuito non c'è, quindi STIMATO): il più basso fra il percorso peggiore del core di oggi fuori dal buffer degli `XSEND`, e quello della v4 nei pezzi che B
+   riusa (ALU, banco, rete, raccolta, consegna, CL). Se del core di oggi si conosce solo il peggiore e sta nel buffer, si usa il secondo.
+5. **Prima delle 30 sintesi** se ne fa una della strada scelta alla taglia di lr10 (320 core, o 266), dentro le 5 approvate; se sono finite, o se sono finiti i 75 €, serve un sì di Mirco
+   (9-20 €). Il clock vero di lr10 è quello. La scelta non cambia più: si rifà solo il controllo dell'obiettivo.
 
 **Piano B, e quanto costa cambiare idea:**
 - **dalla v4 a B** dopo la sintesi: si perdono 3 giorni e una sintesi (9-20 €), due se si prova il registro; raccolta e consegna della v4 si riusano;
@@ -163,7 +173,7 @@ le regole della v4 allungano il programma):
 
 ## 7. Revisione
 Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `review` completa (`--all-specialists`) su conti e contratto 4.1, e un revisore esterno
-(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`40`.
+(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`43`.
 
 | Giro | `plan-ceo-review` | `review` conti e ISA 4.1 | Revisore esterno | Dopo |
 | --- | --- | --- | --- | --- |
@@ -171,3 +181,4 @@ Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `revie
 | 2 | 0 / 1 / 6 / 3 | 0 / 0 / 1 / 4 PULITO | 0 / 2 / 2 / 2 | una regola sola, su lr10 pesante; scambio senza A2 misurato |
 | 3 | 0 / 1 / 3 / 3 | 0 / 1 / 2 / 3 | 0 / 1 / 2 / 2 | lo stesso alto per tutti: due cicli in volo contati oltre il contratto. Conti rifatti con la catena; R si ricalcola sempre |
 | 4 | 0 / 0 / 3 / 2 PULITO | 0 / 0 / 0 / 5 PULITO | 0 / 0 / 2 / 2 PULITO | R usato alla pari: clock di B, crescita del programma per tutte e due, controllo dell'obiettivo prima del compilatore |
+| 5 | 0 / 0 / 4 / 2 PULITO | 0 / 0 / 0 / 2 PULITO | 0 / 0 / 1 / 3 PULITO | la regola guarda anche 266 core e dice quando servono due cicli in volo; motivo 2 e passo 5 riscritti |
