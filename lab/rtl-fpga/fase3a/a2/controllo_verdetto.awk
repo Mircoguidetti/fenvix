@@ -1,8 +1,16 @@
 # A2: secondo conto del verdetto, scritto da capo e non copiato da a2/verdetto.py (regola in
 # docs/rtl-fpga/fase3a/a2/PIANO-A2.md sez. 3). Rifà margini, campi e confronti; non rifà il numero "per caso".
 # Uso: awk -f a2/controllo_verdetto.awk risultati/a2-ingresso-verdetto.txt
-BEGIN { per = 1e6 / 27810 }
+# Obiettivo 27.810 Hz scritto qui a mano (RIPORTATO da fase2/numeri/dati.txt, come in verdetto.py).
+BEGIN { per = 1e6 / 27810
+  split("oggi a a0,oggi a a1,oggi a a2,oggi b s2,oggi b s3,A2 a a0,A2 a a1,A2 a a2,A2 b s1,A2 b s2,A2 b s3", L, ",")
+  for (j in L) for (kk = 80; kk <= 96; kk += 16) { split(L[j], x, " "); attesa[x[1] SUBSEP kk SUBSEP x[2] SUBSEP x[3]] = 1 } }
 /^#/ { next }
+NF != 7 { print "FERMO: riga senza 7 campi: " $0; exit 2 }
+{ id = $1 SUBSEP $2 SUBSEP $3 SUBSEP $4
+  if (!(id in attesa) || (id in vista)) { print "FERMO: riga sconosciuta o doppia: " $0; exit 2 }
+  vista[id] = 1; nv++
+  if ($5 !~ /^[1-9][0-9]*$/ || $6 + 0 < 1000 || $7 + 0 < $6 + 0) { print "FERMO: VCPL o t_x non validi (t_x in ns): " $0; exit 2 } }
 NF == 7 {
   m_p = 250 * (per - $7 / 1000) / $5; m_l = 250 * (per - $6 / 1000) / $5
   g = $1 SUBSEP $2 SUBSEP $3; n[g]++
@@ -12,6 +20,7 @@ NF == 7 {
 }
 function cmp(amin, amax, omin, omax) { return amin > omax ? "meglio" : (amax < omin ? "peggio" : "uguale") }
 END {
+  if (nv != 22) { print "FERMO: righe " nv " invece di 22"; exit 2 }
   tiene = 1
   for (ki = 1; ki <= 2; ki++) {
     k = (ki == 1) ? 80 : 96
