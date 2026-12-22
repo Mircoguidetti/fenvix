@@ -7,8 +7,8 @@ più"). **Decide Mirco.** Etichette: MISURATO, STIMATO, DICHIARATO, RIPORTATO.
 **Domanda per Mirco: passiamo al core v4 e gli diamo una delle 5 sintesi già approvate (di solito 9-15 €, al massimo 20)? Io consiglio sì.**
 
 - **Le 30 sintesi sul core di oggi così com'è non si fanno.** Con 8 FPGA non sa scambiare in fretta, e il pezzo che manca cambia il circuito: andrebbero rifatte.
-- **La scelta si conferma con un numero solo, R** (velocità della v4 diviso velocità della strada B, §3), rifatto con i valori misurati prima di scrivere il
-  compilatore. **R da 0,95 in su: v4. Sotto: B.** Se la strada scelta non arriva all'obiettivo, decide Mirco prima di andare avanti (§6).
+- **La scelta si conferma con R** (velocità della v4 diviso velocità della strada B, §3), rifatto con i valori misurati in sei casi prima di scrivere il
+  compilatore. **R da 0,95 in su: v4. Sotto: B.** Se i sei casi non sono d'accordo, o se la strada scelta non arriva all'obiettivo, decide Mirco prima di andare avanti (§6).
 
 Le strade per 8 FPGA sono tre:
 
@@ -20,7 +20,7 @@ Le strade per 8 FPGA sono tre:
 | Soldi | 30 sintesi, 299 € | uguale | uguale |
 | Passo dopo | nessuno | nessuno | due cicli del chip in volo: lr10 pesante a 1,43 senza dover mandare i valori presto (altri 14 giorni) |
 
-**La verità sul guadagno.** Contro A la v4 va al massimo 1,25-1,59 volte più veloce, ma gran parte viene dal mandare i valori presto, e quello può farlo anche B.
+**La verità sul guadagno.** Contro A la v4 va al massimo 1,25-1,59 volte più veloce sul Rocket a 64 core e 1,56-1,69 su lr10 pesante, ma gran parte viene dal mandare i valori presto, e quello può farlo anche B.
 **Contro B la v4 vale poco:** su lr10 pesante è pari se i valori ricevuti servono subito, 1,10-1,14 volte se servono dopo il 20 % del calcolo.
 
 **Perché la consiglio lo stesso:**
@@ -57,8 +57,8 @@ nostra dentro la FPGA di AWS. *PCIM* = la via con cui una FPGA scrive da sola ne
 - I giorni sono da senior e STIMATI. I lavori simili sono finiti molto prima (core v4: 18 g stimati, mezza giornata), ma vale per tutte e tre le strade.
 
 ## 3. La velocità
-**La regola guarda un caso solo:** lr10, caso pesante, A2 che funziona, il più basso fra 320 e 266 core per FPGA. È il caso in cui l'obiettivo è più a rischio.
-**R = velocità di C diviso velocità di B** (STIMATO, stesso clock):
+**La regola guarda sempre lr10, caso pesante, con A2 che funziona:** è dove l'obiettivo è più a rischio. Con i valori misurati si calcola sei volte (§6, passo 4).
+**R = velocità di C diviso velocità di B** (STIMATO, stesso clock; qui il più basso fra 320 e 266 core per FPGA):
 
 | Dove servono i valori ricevuti | VCPL uguale | VCPL della v4 +5 % | +10 % |
 | --- | --- | --- | --- |
@@ -78,10 +78,12 @@ uno scambio tarda, la macchina aspetta e il risultato non cambia (`ISA-v4.md` §
 | 320 core, **pesante** | **0,86-0,91** | 1,06-1,11 | 1,06-1,11 | 1,20-1,24 |
 | 266 core, pesante | 0,80-0,86 | 1,01-1,07 | 1,01-1,06 | 1,16-1,21 |
 
+`RISULTATI-A2.md` §3 dava a lr10 con A2 1,34-1,63 per la strada A: contava solo il trasporto, senza lo scambio dentro la macchina (circa 2.600 cicli su lr10 pesante), misurato dopo.
+
 **Se A2 su lr10 non toglie niente** (caso pesante, 320 core, con il VCPL di A2): A 0,43-0,44, B 0,47-0,50, C al massimo 0,53. **Cosa si farebbe:** nella raccolta leggere una volta sola
 il valore che va a tutte le altre FPGA (sul 64 core la FPGA più carica manda circa 2.540 parole a ognuna; qui si suppone che siano le stesse) e portare raccolta e consegna da 8 a 16 parole per
-passo. Con tutte e due B arriva a 0,84-0,95 (valori mandati entro il 60-40 %), la v4 con un ciclo in volo lo stesso, e con due a 1,06 (B a
-1,03 se manda tutto entro il 20 %): appena sopra, STIMATO, non disegnato. Non si fa adesso: prima serve il FNX-IR di lr10, che dice se A2 basta.
+passo. Con tutte e due B arriva a 0,84-0,95 (valori mandati entro il 60-40 %) e a 1,03 se manda tutto entro il 20 %; la v4 con un ciclo in volo fa lo stesso con d = 0 e 0,93-1,05 con
+d = 20 %; con due arriva a 1,06. Al meglio appena sopra, STIMATO, non disegnato. Non si fa adesso: prima serve il FNX-IR di lr10, che dice se A2 basta.
 
 **Rocket 64 core, 8 FPGA, 250 MHz** (STIMATO), dal caso leggero al pesante:
 
@@ -159,18 +161,20 @@ le regole della v4 allungano il programma):
    - quattro ordini "per la v4", in cui in più i valori ricevuti si usano non prima dello 0, 10, 20 e 40 % del calcolo. Il compilatore di oggi da solo li usa subito, e il vantaggio della
      v4 non si vedrebbe.
 
-   Da ogni compilazione si leggono VCPL, l'**ultimo invio** (in % del calcolo) e la **distanza** (lotto per lotto, dall'ultimo invio alla scadenza; vale la più lunga). Tutti gli ordini valgono
-   anche per B: ogni strada si tiene il suo migliore.
+   Da ogni compilazione si leggono VCPL, l'**ultimo invio** (in % di VCPL) e la **distanza** = ultimo invio di un lotto meno la sua scadenza, in % di VCPL. Esempio: parte al 60 % e
+   serve al 20 % del ciclo dopo, distanza 40; è negativa se serve più tardi di quanto parte. Vale la più alta fra i lotti (prudente).
 4. **Si calcola R, prima di scrivere il compilatore,** una volta per ognuno dei sei casi (tre ordini di partenza, 80 e 96 core):
    `python3 conti_d4.py <clock v4> <clock B> <VCPL di B> <ultimo invio di B %> <VCPL della v4> <distanza della v4 %>`. Il comando dice la scelta:
-   - **R da 0,95 in su: v4. Sotto: B.** Se i sei casi non danno tutti la stessa scelta, la differenza è dentro il rumore del compilatore e
-     **decide Mirco**: io consiglio la v4.
+   - Tutti e cinque gli ordini valgono per tutte e due le strade. In ogni caso ognuna si tiene **quello che le dà il margine più alto stampato dal comando** (per la v4, quello con un
+     ciclo in volo; a pari margine, il VCPL più basso), e con quei due si legge R.
+   - **R da 0,95 in su: v4. Sotto: B.** Se i sei casi non danno tutti la stessa scelta, **decide Mirco**: io consiglio la v4.
    - Se la v4 arriva all'obiettivo solo con due cicli in volo lo scrive (14 giorni in più); se in quel caso B ci arriva già, **decide Mirco**.
    - Se la strada scelta non arriva all'obiettivo, **decide Mirco**: gli si porta il conto con le soluzioni (un registro sul percorso peggiore, un ordine migliore degli invii, la v4
      con due cicli in volo anche se R diceva B).
 
    **Clock di B** (il suo circuito non c'è, quindi STIMATO): il più basso fra il percorso peggiore del core di oggi fuori dal buffer degli `XSEND`, e quello della v4 nei pezzi che B
    riusa (ALU, banco, rete, raccolta, consegna, CL). Se del core di oggi si conosce solo il peggiore e sta nel buffer, si usa il secondo.
+   Se una sintesi non dà un clock (non sta, o supera 16 ore) si segue `P10` §7; se manca quello del core di oggi, si usano i pezzi della v4.
 5. **Prima delle 30 sintesi** se ne fa una della strada scelta alla taglia di lr10, cioè **266 core** (320 solo con O8), dentro le 5 approvate; se sono finite, o se sono finiti i 75 €, serve un sì di Mirco
    (9-20 €). Il clock vero di lr10 è quello. La scelta non cambia più: si rifà solo il controllo dell'obiettivo.
 
@@ -182,7 +186,7 @@ le regole della v4 allungano il programma):
 
 ## 7. Revisione
 Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `review` completa (`--all-specialists`) su conti e contratto 4.1, e un revisore esterno
-(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`52`.
+(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`55`.
 
 | Giro | `plan-ceo-review` | `review` conti e ISA 4.1 | Revisore esterno | Dopo |
 | --- | --- | --- | --- | --- |
@@ -194,3 +198,4 @@ Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `revie
 | 6 | 0 / 0 / 2 / 2 PULITO | 0 / 0 / 0 / 3 PULITO | 0 / 0 / 1 / 2 PULITO | misura di d con ordini fatti apposta per la v4; sintesi di lr10 a 266 core; due cicli in volo fra le soluzioni |
 | 7 | 0 / 0 / 3 / 2 PULITO | 0 / 0 / 1 / 3 PULITO | 0 / 0 / 1 / 1 PULITO | il comando prende i numeri di ogni strada dal suo ordine; rumore del compilatore; due cicli in volo da 11 a 14 giorni; casi di prova salvati |
 | 8 | 0 / 0 / 3 / 1 PULITO | 0 / 0 / 1 / 2 PULITO | 0 / 0 / 0 / 2 PULITO | il comando prende i VCPL misurati, un caso alla volta; raccolta e consegna collegate nella sintesi della v4 |
+| 9 | 0 / 0 / 2 / 2 PULITO | 0 / 0 / 0 / 4 PULITO | 0 / 0 / 0 / 2 PULITO | distanza e ordine migliore definiti in un modo solo; §1 e §3 dicono la stessa regola di §6 |

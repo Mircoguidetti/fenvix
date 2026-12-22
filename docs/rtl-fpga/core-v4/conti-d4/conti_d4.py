@@ -7,8 +7,9 @@ Con la v4 nessun ordine e nessun V scende sotto CATENA + L + X: un valore ricevu
 sovrapposizione/RISULTATO.md). q e d non sono misurati. Rifatto in un altro modo, in microsecondi, in conti_d4.awk: `diff <(python3 conti_d4.py) <(awk -f
 conti_d4.awk)` è vuoto. Con i valori misurati: `python3 conti_d4.py <clock v4>
 <clock B> <VCPL di B> <ultimo invio di B %> <VCPL della v4> <distanza della v4 %>` (nell'awk `-v misure="..."` nello stesso ordine;
-`prova_casi.sh` controlla che dicano lo stesso). VCPL della v4 senza le XRCV, che si aggiungono qui. La distanza è la più lunga, fra tutti i
-lotti, fra l'ultimo invio e la scadenza, in % del VCPL della v4. Ogni ingresso ha la sua fonte; nessuna misura nuova."""
+`prova_casi.sh` controlla che dicano lo stesso). VCPL della v4 senza le XRCV, che si aggiungono qui. Distanza di un lotto = suo ultimo
+invio meno sua scadenza, in % del VCPL della v4 (40 se parte al 60 % e serve al 20 % del ciclo dopo; negativa se serve più tardi di quanto parte);
+si dà la più alta fra i lotti, che è prudente. Ogni ingresso ha la sua fonte; nessuna misura nuova."""
 import sys
 
 MHZ = 250                       # clock ipotizzato dal piano (non misurato: lo dice la sintesi)
@@ -28,7 +29,7 @@ RIGHE = (1.05, 1.61)            # µs di TX_64 che sono dati: 8.960 B / 14,31 + 
 PASSI, LOTTI = 336, 7           # consegna: passi (stesso file) e lotti in arrivo; 4 cicli a lotto oltre ai passi
 F_LR10 = 3.32                   # byte di lr10 / byte del 64 core, STIMATO (R5, stesso file di TX_LR10)
 PREP = 4                        # cicli fra due Vcycle nella v2 (NPREP di fase3/rtl/fnx_macchina.sv)
-XRCV = 28                       # istruzioni in più per core nella v4, almeno (ISA-v4.md §9); 34 a 266 core, stesse scelte
+XRCV = 28                       # istruzioni in più per core nella v4, almeno (ISA-v4.md §9); 34 a 266 core: 6 cicli, contano solo se R è a 0,001 dalla soglia
 L, DP, AGENDA = 14, 3, 14       # latenza; registri della decisione; voci dell'agenda (7 lotti in arrivo, 7 in partenza)
 OBIETTIVO = 27810               # Hz, 3 x 9,27 kHz su lr10 (PIANO-v4.md §2)
 SOGLIA = 0.95                   # regola di CONFRONTO-D4.md §6
@@ -43,12 +44,12 @@ def b(v, tx, s, q, passi=PASSI):        # finisce quando ha consegnato tutto da 
     return min(a(v, tx, s), PREP + max(v + passi + 4 * LOTTI, max(q * v, ARCO) + L + tx + s))
 
 
-def c(v, x, q, d=0.0, cresce=1.0):      # x = scambio intero, trasporto e decisione compresi
-    return max(v * cresce + XRCV, max((q - d) * v * cresce, CATENA + L) + L + x)
+def c(v, x, q, d=0.0, cresce=1.0, catena=CATENA):      # x = scambio intero, trasporto e decisione compresi
+    return max(v * cresce + XRCV, max((q - d) * v * cresce, catena + L) + L + x)
 
 
-def c2(v, x, cresce=1.0):               # V = 2: q e d non contano più, resta la catena
-    return max(v * cresce + XRCV, CATENA + L + L + x)
+def c2(v, x):                           # V = 2: q e d non contano più, resta la catena
+    return max(v + XRCV, CATENA + L + L + x)
 
 
 def x4(tx, s):
@@ -150,20 +151,24 @@ for nome, s in (('macchina di oggi', s), ('16 parole per passo invece di 8 (met�
                 ('ogni valore raccolto una volta sola', ventaglio), ('tutte e due', ventaglio / 2)):
     passi = PASSI_OGGI * F_LR10 / (1 if s in (SCAMBIO_OGGI * F_LR10, ventaglio) else 2)
     print(f'{nome}: X {x4(tx, s):.0f}; A {campo([1e6 * MHZ / a(v, tx, s) / OBIETTIVO for v in K96])}; '
-          + '; '.join(f'B q {100 * q:.0f} {campo([1e6 * MHZ / b(v, tx, s, q, passi) / OBIETTIVO for v in K96])}' for q in (0.4, 0.6))
+          + '; '.join(f'B q {100 * q:.0f} {campo([1e6 * MHZ / b(v, tx, s, q, passi) / OBIETTIVO for v in K96])}' for q in (0.2, 0.4, 0.6))
+          + ''.join(f'; C d {100 * d:.0f} q {100 * q:.0f} {campo([1e6 * MHZ / c(v, x4(tx, s), q, d) / OBIETTIVO for v in K96])}' for d in (0.0, 0.2) for q in (0.4, 0.6))
           + f'; C al massimo {campo([1e6 * MHZ / c2(v, x4(tx, s)) / OBIETTIVO for v in K96])}')
 
 print('4c. La regola: R = C/B su lr10, 266 e 320 core, pesante, A2 toglie, il più basso fra i quattro VCPL')
 tx, s, passi = TX_LR10[1] * MHZ, SCAMBIO[1] * F_LR10, PASSI * F_LR10
 
 
-def regola(q, d, cresce, x=x4(tx, s)):
-    return min(b(v, tx, s, q, passi) / c(v, x, q, d, cresce) for v in K_LR10)
+def regola(q, d, cresce, x=x4(tx, s), catena=CATENA):
+    return min(b(v, tx, s, q, passi) / c(v, x, q, d, cresce, catena) for v in K_LR10)
 
 
 for cresce in (1.0, 1.05, 1.1):
     print(f'VCPL +{100 * (cresce - 1):.0f} %: ' + '; '.join(f'q {100 * q:.0f} d {100 * d:.0f} {regola(q, d, cresce):.2f}' for q in (0.4, 0.6, 0.8, 1.0) for d in (0.0, 0.2, 0.4)))
 print('VCPL +0 %, compilato con l\'X prudente del caricatore: ' + '; '.join(f'q {100 * q:.0f} d {100 * d:.0f} {regola(q, d, 1.0, tx + CARICATORE[1] * F_LR10):.2f}' for q in (0.4, 0.6, 0.8, 1.0) for d in (0.0, 0.2)))
+QDG = [(q, d, g) for q in (0.4, 0.6, 0.8, 1.0) for d in (0.0, 0.2, 0.4) for g in (1.0, 1.05, 1.1)]
+print(f'con il tratto lungo della catena ({ARCO} cicli) R scende al massimo di {max(regola(*k) - regola(*k, catena=ARCO) for k in QDG):.2f}; a VCPL uguale e d almeno 20 % il più basso è '
+      f'{min(regola(*k, catena=ARCO) for k in QDG if k[1] and k[2] == 1):.2f}; il più basso di tutti a d 0, VCPL +10 %: {min(regola(*k) for k in QDG if not k[1]):.3f}')
 print('C con V = 2, stesso caso, margine: ' + campo([1e6 * MHZ / c2(v, x4(tx, s)) / OBIETTIVO for v in K_LR10])
       + '; B se manda tutto entro il 20 % del calcolo: ' + campo([1e6 * MHZ / b(v, tx, s, 0.2, passi) / OBIETTIVO for v in K_LR10]))
 

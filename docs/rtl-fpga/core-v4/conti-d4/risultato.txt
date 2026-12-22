@@ -21,15 +21,16 @@ A2 toglie, 320 core, pesante: A 0.86-0.91; B q 40 1.21-1.24; C q 40 1.20-1.24; C
 A2 toglie, 266 core, leggero: A 1.05-1.16; B q 40 1.30-1.47; C q 40 1.55-1.80; C d 20 q 40 1.55-1.80; B q 60 1.30-1.47; C q 60 1.44-1.56; C d 20 q 60 1.55-1.80; B q 80 1.22-1.33; C q 80 1.21-1.33; C d 20 q 80 1.44-1.56; B q 100 1.05-1.16; C q 100 1.05-1.16; C d 20 q 100 1.21-1.33
 A2 toglie, 266 core, pesante: A 0.80-0.86; B q 40 1.16-1.21; C q 40 1.16-1.21; C d 20 q 40 1.36-1.39; B q 60 1.01-1.07; C q 60 1.01-1.06; C d 20 q 60 1.16-1.21; B q 80 0.89-0.95; C q 80 0.89-0.95; C d 20 q 80 1.01-1.06; B q 100 0.80-0.86; C q 100 0.80-0.86; C d 20 q 100 0.89-0.95
 4b. lr10, 320 core, pesante, se A2 non toglie niente ma VCPL resta quello di A2 (scambio della matrice di oggi)
-macchina di oggi: X 16094; A 0.43-0.44; B q 40 0.50-0.50; B q 60 0.47-0.48; C al massimo 0.53-0.53
-16 parole per passo invece di 8 (metà dei cicli): X 10837; A 0.57-0.59; B q 40 0.70-0.71; B q 60 0.65-0.67; C al massimo 0.77-0.77
-ogni valore raccolto una volta sola: X 9759; A 0.61-0.63; B q 40 0.76-0.78; B q 60 0.70-0.72; C al massimo 0.85-0.85
-tutte e due: X 7669; A 0.71-0.74; B q 40 0.93-0.95; B q 60 0.84-0.87; C al massimo 1.06-1.06
+macchina di oggi: X 16094; A 0.43-0.44; B q 20 0.52-0.52; B q 40 0.50-0.50; B q 60 0.47-0.48; C d 0 q 40 0.50-0.50; C d 0 q 60 0.47-0.48; C d 20 q 40 0.53-0.53; C d 20 q 60 0.50-0.50; C al massimo 0.53-0.53
+16 parole per passo invece di 8 (metà dei cicli): X 10837; A 0.57-0.59; B q 20 0.75-0.75; B q 40 0.70-0.71; B q 60 0.65-0.67; C d 0 q 40 0.70-0.71; C d 0 q 60 0.65-0.66; C d 20 q 40 0.76-0.77; C d 20 q 60 0.70-0.71; C al massimo 0.77-0.77
+ogni valore raccolto una volta sola: X 9759; A 0.61-0.63; B q 20 0.83-0.83; B q 40 0.76-0.78; B q 60 0.70-0.72; C d 0 q 40 0.76-0.78; C d 0 q 60 0.70-0.72; C d 20 q 40 0.83-0.84; C d 20 q 60 0.76-0.78; C al massimo 0.85-0.85
+tutte e due: X 7669; A 0.71-0.74; B q 20 1.03-1.03; B q 40 0.93-0.95; B q 60 0.84-0.87; C d 0 q 40 0.93-0.95; C d 0 q 60 0.84-0.87; C d 20 q 40 1.03-1.05; C d 20 q 60 0.93-0.95; C al massimo 1.06-1.06
 4c. La regola: R = C/B su lr10, 266 e 320 core, pesante, A2 toglie, il più basso fra i quattro VCPL
 VCPL +0 %: q 40 d 0 1.00; q 40 d 20 1.14; q 40 d 40 1.15; q 60 d 0 1.00; q 60 d 20 1.12; q 60 d 40 1.28; q 80 d 0 1.00; q 80 d 20 1.11; q 80 d 40 1.24; q 100 d 0 1.00; q 100 d 20 1.10; q 100 d 40 1.22
 VCPL +5 %: q 40 d 0 0.98; q 40 d 20 1.13; q 40 d 40 1.15; q 60 d 0 0.98; q 60 d 20 1.11; q 60 d 40 1.27; q 80 d 0 0.98; q 80 d 20 1.09; q 80 d 40 1.23; q 100 d 0 0.97; q 100 d 20 1.07; q 100 d 40 1.20
 VCPL +10 %: q 40 d 0 0.97; q 40 d 20 1.12; q 40 d 40 1.15; q 60 d 0 0.96; q 60 d 20 1.09; q 60 d 40 1.26; q 80 d 0 0.95; q 80 d 20 1.07; q 80 d 40 1.21; q 100 d 0 0.95; q 100 d 20 1.05; q 100 d 40 1.18
 VCPL +0 %, compilato con l'X prudente del caricatore: q 40 d 0 0.83; q 40 d 20 0.93; q 60 d 0 0.85; q 60 d 20 0.93; q 80 d 0 0.86; q 80 d 20 0.94; q 100 d 0 0.87; q 100 d 20 0.94
+con il tratto lungo della catena (1078 cicli) R scende al massimo di 0.05; a VCPL uguale e d almeno 20 % il più basso è 1.10; il più basso di tutti a d 0, VCPL +10 %: 0.949
 C con V = 2, stesso caso, margine: 1.43-1.43; B se manda tutto entro il 20 % del calcolo: 1.30-1.38
 5. Clock della v4, in % di quello del core di oggi (250 MHz), che dà R = 0.95
 VCPL +0 %: q 40 d 0 93 %; q 40 d 20 74 %; q 60 d 0 93 %; q 60 d 20 77 %; q 80 d 0 93 %; q 80 d 20 80 %; q 100 d 0 94 %; q 100 d 20 82 %

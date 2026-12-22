@@ -9,7 +9,7 @@ function strada_b(v, f, tx, s, q, passi,   fermo, consegnato, ultimo) {
   fermo = v / f; consegnato = fermo + (passi + 28) / f; if (q * v < 77 * 14) q = 77 * 14 / v; ultimo = (q * v + 14 + s) / f + tx
   return min(strada_a(v, f, tx, s), (consegnato > ultimo ? consegnato : ultimo) + 4 / f) }
 function strada_c(v, f, x, q, d, cresce, volo,   lo, hi, m, k, s, r) {
-  s = q * v * cresce; r = d * v * cresce; if (volo == 2) { s = v; r = v }; if (s - r < 58 * 14) r = s - 58 * 14
+  s = q * v * cresce; r = d * v * cresce; if (volo == 2) { s = v; r = v }; if (s - r < CAT * 14) r = s - CAT * 14
   lo = 0; hi = 1000
   for (k = 0; k < 80; k++) { m = (lo + hi) / 2
     if (m * f >= v * cresce + 28 && s / f + 14 / f + x <= m + r / f) hi = m; else lo = m }
@@ -55,14 +55,22 @@ function lr(titolo, v1, v2, t1, t2,   j, t, q, r, w, i, vv, s, p) {
       r = r "; " (w == 1 ? "B" : w == 2 ? "C" : "C d 20") " q " q " " campo(2) }
     print titolo ", " N[j] ": " r } }
 function m_(t) { return 1000 / 27.81 / t }          # margine di un periodo in microsecondi
-function oggi(   k, s, r, q, i, nome) {
+function oggi(   k, s, r, q, i, nome, d) {
   print "4b. lr10, 320 core, pesante, se A2 non toglie niente ma VCPL resta quello di A2 (scambio della matrice di oggi)"
   split("macchina di oggi|16 parole per passo invece di 8 (metà dei cicli)|ogni valore raccolto una volta sola|tutte e due", nome, "|")
   for (k = 1; k <= 4; k++) { s = 3.32 * (k < 3 ? 3167 : 940 + 319) / (k % 2 ? 1 : 2)
     apri(); for (i = 1; i <= 2; i++) vedi(m_(strada_a(V[i], F, 22.25, s))); r = "A " campo(2)
-    for (q = 40; q <= 60; q += 20) { apri(); for (i = 1; i <= 2; i++) vedi(m_(strada_b(V[i], F, 22.25, s, q / 100, 598 * 3.32 / (k % 2 ? 1 : 2)))); r = r "; B q " q " " campo(2) }
+    for (q = 20; q <= 60; q += 20) { apri(); for (i = 1; i <= 2; i++) vedi(m_(strada_b(V[i], F, 22.25, s, q / 100, 598 * 3.32 / (k % 2 ? 1 : 2)))); r = r "; B q " q " " campo(2) }
+    for (d = 0; d <= 20; d += 20) for (q = 40; q <= 60; q += 20) { apri(); for (i = 1; i <= 2; i++) vedi(m_(strada_c(V[i], F, 22.25 + (s + 17) / F, q / 100, d / 100, 1))); r = r "; C d " d " q " q " " campo(2) }
     apri(); for (i = 1; i <= 2; i++) vedi(m_(strada_c(V[i], F, 22.25 + (s + 17) / F, 0, 0, 1, 2)))
     printf "%s: X %.0f; %s; C al massimo %s\n", nome[k], 22.25 * F + s + 17, r, campo(2) } }
+function erre(q, d, g, cat,   i, m) { CAT = cat; m = 1e9
+  for (i = 1; i <= 4; i++) m = min(m, strada_b(V[i], F, 11.25, 787 * 3.32, q / 100, 336 * 3.32) / strada_c(V[i], F, 11.25 + (787 * 3.32 + 17) / F, q / 100, d / 100, 1 + g / 100))
+  CAT = 58; return m }
+function lunga(   g, q, d, cala, uguale, zero) { uguale = zero = 9
+  for (g = 0; g <= 10; g += 5) for (q = 40; q <= 100; q += 20) for (d = 0; d <= 40; d += 20) {
+    cala = max(cala, erre(q, d, g, 58) - erre(q, d, g, 78)); if (!d) zero = min(zero, erre(q, d, g, 58)); if (d && !g) uguale = min(uguale, erre(q, d, g, 78)) }
+  printf "con il tratto lungo della catena (1078 cicli) R scende al massimo di %.2f; a VCPL uguale e d almeno 20 %% il più basso è %.2f; il più basso di tutti a d 0, VCPL +10 %%: %.3f\n", cala, uguale, zero }
 function regola_(   g, q, d, i, r, m, x) {
   print "4c. La regola: R = C/B su lr10, 266 e 320 core, pesante, A2 toglie, il più basso fra i quattro VCPL"
   x = 11.25 + (787 * 3.32 + 17) / F
@@ -76,11 +84,11 @@ function regola_(   g, q, d, i, r, m, x) {
     for (i = 1; i <= 4; i++) m = min(m, strada_b(V[i], F, 11.25, 787 * 3.32, q / 100, 336 * 3.32) / strada_c(V[i], F, 11.25 + 1228 * 3.32 / F, q / 100, d / 100, 1))
     r = r (r ? "; " : "") sprintf("q %d d %d %.2f", q, d, m) }
   print "VCPL +0 %, compilato con l'X prudente del caricatore: " r
-  apri(); for (i = 1; i <= 4; i++) vedi(m_(strada_c(V[i], F, x, 0, 0, 1, 2))); r = campo(2)
+  lunga(); apri(); for (i = 1; i <= 4; i++) vedi(m_(strada_c(V[i], F, x, 0, 0, 1, 2))); r = campo(2)
   apri(); for (i = 1; i <= 4; i++) vedi(m_(strada_b(V[i], F, 11.25, 787 * 3.32, .2, 336 * 3.32)))
   print "C con V = 2, stesso caso, margine: " r "; B se manda tutto entro il 20 % del calcolo: " campo(2) }
 BEGIN {
-  V[1] = 4450; V[2] = 5040; V[3] = 4980; V[4] = 5763; T[1] = 3.56; T[2] = 7.51; S[1] = 380; S[2] = 787; K[1] = 692; K[2] = 1228
+  CAT = 58; V[1] = 4450; V[2] = 5040; V[3] = 4980; V[4] = 5763; T[1] = 3.56; T[2] = 7.51; S[1] = 380; S[2] = 787; K[1] = 692; K[2] = 1228
   N[1] = "leggero"; N[2] = "pesante"; F = 250
   if (misure) { if (split(misure, u, " ") != 6) { print "servono 6 numeri"; exit 1 }
     if (u[1] < 50 || u[1] > 500 || u[2] < 50 || u[2] > 500 || u[3] < 1000 || u[3] > 20000 || u[4] < 1 || u[4] > 100 || u[5] < 1000 || u[5] > 20000 || u[6] < -100 || u[6] > 100) {
