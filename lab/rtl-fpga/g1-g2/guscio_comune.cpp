@@ -106,7 +106,7 @@ std::string sha256(const std::string &s) {
 
 bool trova(Guscio *g, Porta &p, const char *nome, int w, int tipo_atteso) {
     p.nome = nome; p.w = w;
-    std::string chiave = (tipo_atteso == FNXN_OUT ? "out:" : "") + std::string(nome);
+    std::string chiave = (tipo_atteso == FNXN_OUT ? "out:" : tipo_atteso == FNXN_IN ? "in:" : "") + std::string(nome);
     int i = fnxn_trova(g->n, chiave.c_str());
     if (i < 0) { g->errore = std::string("porta ") + nome + ": " + fnxn_errore(g->n); return false; }
     int tipo, ww, np, prof;
