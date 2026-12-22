@@ -7,14 +7,16 @@ l'albero `--json-only` di Verilator (strumento non modificato) sui file original
 per ogni variabile (posizione della dichiarazione = posizione del seq.firreg nel MLIR, file:riga:colonna) la lista
 di sensibilità di ogni blocco `always` che la scrive.
 
-Ritorna {(nome del file, riga, colonna): [(nome della variabile, [(fronte, porta_di_ingresso), ...]) per ogni
-blocco]} con fronte = "POS", "NEG" o altro, porta_di_ingresso = True se il segnale del fronte è una variabile con
+Ritorna {(nome del file, riga, colonna): [(nome della variabile con il prefisso del blocco generate,
+[(fronte, porta_di_ingresso), ...], modulo) per ogni blocco]}, e la chiave LINE se un file ha una direttiva `line con fronte = "POS", "NEG" o altro, porta_di_ingresso = True se il segnale del fronte è una variabile con
 direction INPUT. Dopo il giro 14 ogni blocco porta il nome della variabile che scrive (origName di Verilator) e
 converti2 usa solo i blocchi con il nome del registro del MLIR: con `line, `ifdef VERILATOR o una macro le posizioni
 di Verilator e di circt-verilog possono non coincidere, e due variabili diverse possono avere la stessa chiave (D6
 aggirato, rilievo di gstack del giro 14). Se per il registro non c'è nessun blocco con il suo nome, la conversione
-si ferma. Limite: un design che dà ai due strumenti due circuiti diversi (`ifdef VERILATOR` con la stessa variabile
-scritta in modo diverso e le stesse posizioni) non si vede.
+si ferma. Dopo i revisori del piano C: il nome si confronta intero (prefisso del blocco generate compreso), blocchi di
+moduli diversi sulla stessa chiave con lo stesso nome fermano, e un file con una direttiva `line ferma ogni registro
+con discesa o reset attivo basso. Limite: un design che dà ai due strumenti due circuiti diversi (`ifdef VERILATOR`
+con la stessa variabile scritta in modo diverso e le stesse posizioni) non si vede.
 """
 import json
 import os
@@ -106,6 +108,12 @@ def leggi_albero(albero, lettere, percorsi=None):
     if not hasattr(C, "colonna_del_nome"):
         percorsi = None     # converti.py di prima del giro 12 (FNX_CONVERTI): colonne di Verilator come allora
     per_indirizzo, sempre, cache = {}, [], {}
+    # modulo e prefisso del blocco generate di ogni variabile (come li scrive circt-verilog), dopo i revisori del
+    # piano C: si confronta il nome intero, e due moduli diversi con lo stesso nome sulla stessa chiave si fermano
+    try:
+        _b, contesto = C._contesto(albero)
+    except Exception:       # converti.py di prima (FNX_CONVERTI)
+        contesto = {}
     pila = [albero]
     while pila:
         n = pila.pop()
@@ -149,7 +157,9 @@ def leggi_albero(albero, lettere, percorsi=None):
                 if colonna is None:
                     continue
             pos = (lettere[m.group(1)], int(m.group(2)), colonna)
-            forme.setdefault(pos, []).append((str(var.get("origName", var.get("name", ""))), voci))
+            modulo, prefisso = contesto.get(varp, (None, ""))
+            forme.setdefault(pos, []).append((prefisso + str(var.get("origName", var.get("name", ""))), voci,
+                                              modulo))
     return forme
 
 
@@ -182,4 +192,19 @@ def forme_negedge(file_v, top, definizioni=()):
     if doppi:
         raise C.ErroreConversione(f"file con lo stesso nome in cartelle diverse ({doppi}): le posizioni del MLIR "
                                   f"(solo il nome del file) non si possono attribuire (forme negedge)")
-    return leggi_albero(albero, lettere, percorsi)
+    forme = leggi_albero(albero, lettere, percorsi)
+    # Revisori del piano C (gstack/55, gstack/56): con una direttiva `line le posizioni di Verilator e di circt-verilog
+    # possono indicare due variabili diverse anche con nome e modulo controllati (`line in un ramo di `ifdef
+    # VERILATOR`): se un file del design ne ha una, D2/D6 non si possono controllare e la conversione si ferma.
+    for rp in sorted(set(percorsi.values())):
+        try:
+            with open(rp, encoding="utf-8", errors="surrogateescape") as f:
+                if re.search(r"(?m)^[ \t]*`line\b", f.read()):
+                    forme[LINE] = os.path.basename(rp)
+                    break
+        except OSError:
+            pass
+    return forme
+
+
+LINE = ("`line",)

@@ -49,8 +49,11 @@ Verificato (MISURATO, programmi e risultati in `lab/rtl-fpga/n5-clock/`):
 NON verificato:
 - Memorie (array unpacked) senza valore iniziale: si controlla che circt-verilog le tenga (come `seq.firmem`, che
   si contano perché perdono il nome; come registro-array con il loro nome; o con un registro per elemento, contati
-  sulla posizione nel sorgente). Non si controlla che circt-verilog non sostituisca con una costante un elemento
-  dentro una memoria che tiene: nelle prove non è successo (sezione 9), ma non è dimostrato.
+  sulla posizione nel sorgente: dalla revisione del piano C esattamente uno per elemento, largo quanto l'elemento,
+  con tutte le copie del modulo della stessa grandezza; prima un elemento scritto a pezzi nascondeva un elemento
+  sostituito da una costante, risultato sbagliato). Dentro una `seq.firmem` o un registro-array non si controlla che
+  circt-verilog non sostituisca con una costante un singolo elemento: nelle prove e nelle due revisioni non è
+  successo, ma non è dimostrato.
 - Sonda (dal piano C per tutti i registri senza valore iniziale che circt-verilog toglie): scrive i valori 1 e poi 0
   nella dichiarazione, in una copia del testo dopo il preprocessore di circt-verilog (lo stesso testo da cui viene
   l'albero di Verilator usato per le posizioni, Q2f), e vale solo se nel testo di circt-verilog il valore è arrivato
@@ -657,7 +660,7 @@ giorni-persona della stima non si confrontano con il tempo di Claude.
   un blocco come `(r = 0)` e cambiava il circuito: 4 file `c14_x*`, accettati con differenze in 16 corse su 16 (per
   esempio registro r 0x0 contro 0x4); c'era dal giro 10. (2, gstack) D6 aggirato con due `` `line ``: due variabili con
   la stessa posizione, la chiave di `forme_negedge` teneva solo i blocchi di quella con la forma buona (`c14_d6c`, e
-  `c14_d6a` con il `` `line `` visto solo da circt-verilog): uscita o0 0x0 contro 0x5 in 8 corse su 8; c'era dal giro 12.
+  `c14_d6a` con il `` `line `` dentro `` `ifndef VERILATOR ``, che Verilator applica anche nel ramo saltato): uscita o0 0x0 contro 0x5 in 8 corse su 8; c'era dal giro 12.
   Bassi (tutti e due): la prova a caso del giro 14 non era ancora nel repo (corse fermate quando il giro è risultato
   non pulito, sezione 9). Per la regola di Mirco ("Il giro 14 è l'ultimo. Se non è pulito, passa a C"): piano C.
 - Piano C (22/12, deciso da Claude per la regola di Mirco, senza nuova domanda): il convertitore non scrive più 0 nei
@@ -678,6 +681,27 @@ giorni-persona della stima non si confrontano con il tempo di Claude.
   `risultato_memorie_varianti.txt`); 3 casi nuovi in `test_converti2.py` (memoria vera con tre larghezze, accettata;
   memoria piccola con tre parametri di cui uno a sole costanti, fermata; memoria vera con tre parametri di cui uno a
   sole costanti, che circt-verilog tiene come `seq.firmem`, accettata): 68/68.
+- Revisione unica del piano C (22/12, richiesta di Mirco: "Una revisione sola, poi N5 si chiude senza giro 16. Se la
+  revisione trova una forma che dà un valore sbagliato in silenzio, quella forma deve fermarsi con un messaggio"):
+  gstack `review` completo (`gstack/55-review-codice-pianoC.md`): **non pulito**, 2 critici, 1 alto, 1 basso;
+  revisore esterno nuovo (`gstack/56-revisore-esterno-codice-pianoC.md`): **non pulito**, 2 critici, 1 alto, 2
+  bassi. Le stesse 3 forme, tutte rifatte da chi scrive con `misura_pianoC.sh` (`risultato_pianoC.txt`, file `p_*`):
+  (1) memoria divisa in un registro per elemento in un modulo le cui copie hanno un numero di elementi diverso (N=2 e
+  N=3): con una voce sola per nome la copia grande passava con i registri della piccola e l'elemento scritto solo con
+  una costante si vedeva diverso (0x50 contro 0x0); nato con la correzione delle memorie qui sopra. (2) elemento di
+  memoria scritto a pezzi di bit: due registri stretti coprivano un altro elemento sostituito da una costante (0x5 o
+  0x9 contro 0x0); c'era dal giro 10. (3) D6 aggirato con un `` `line `` dentro `` `ifdef VERILATOR ``/`` `ifndef
+  VERILATOR ``: la stessa posizione indicava a Verilator e a circt-verilog due variabili con lo stesso nome in moduli
+  diversi (0x0 contro 0x5); c'era già al giro 14. Bassi: la frase "`line visto solo da circt-verilog" su `c14_d6a` è
+  sbagliata (Verilator applica il `` `line `` anche nel ramo saltato); fermata di troppo di una memoria con due
+  grandezze; frasi "si ferma qualunque sia la forma" smentite da (1) e (2). Correzioni, tutte nel verso della
+  fermata: (1) e (2) un array diviso in registri si accetta solo con esattamente un registro per elemento, largo
+  quanto l'elemento, e solo se tutte le copie del modulo hanno lo stesso numero di elementi e la stessa larghezza;
+  (3) D2/D6 confrontano il nome intero (prefisso del blocco generate compreso), blocchi di moduli diversi sulla stessa
+  posizione fermano, e un design con una direttiva `` `line `` ferma ogni registro con discesa o reset attivo basso
+  con un messaggio suo. I 9 file `p_*` oggi si fermano tutti (anche le 2 fermate di troppo dei revisori restano
+  fermate); con l'albero di c4d21662 6 danno valori diversi da Verilator. Per la decisione di Mirco non c'è un giro
+  16: queste correzioni non sono state rilette da un revisore.
 
 ## 9. Prova a caso (MISURATO, `lab/rtl-fpga/n5-clock/fuzz/`, chiesta da Mirco il 19/12 prima del giro 8)
 

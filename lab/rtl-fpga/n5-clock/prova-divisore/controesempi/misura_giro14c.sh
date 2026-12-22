@@ -5,7 +5,7 @@
 # macro su due righe (x3, sulle sole uscite) lo 0 scritto diventava `(r = 0)` dentro un blocco e cambiava il circuito.
 # Il convertitore di d5f512aa li accetta sbagliati. c14_d6*: gstack (gstack/53): due `line danno a due variabili la
 # stessa posizione e D6 (reset attivo basso solo nella forma `negedge porta`) legge la forma dell'altra (d6c, e d6a con
-# il `line visto solo da circt-verilog); d6b è lo stesso design senza `line (D6 deve fermarlo). Dal piano C il
+# il `line dentro `ifndef VERILATOR`, che Verilator applica anche nel ramo saltato); d6b è lo stesso design senza `line (D6 deve fermarlo). Dal piano C il
 # convertitore non scrive più 0 e D6 usa solo i blocchi della variabile con il nome del registro: ogni file deve
 # fermarsi o passare con 0 differenze. Nei file il percorso del file stesso è scritto @SELF@: il programma copia il
 # file in una cartella temporanea come q.v o q.sv e mette lì il percorso vero.
