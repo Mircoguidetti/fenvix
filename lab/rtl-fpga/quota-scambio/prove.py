@@ -2,7 +2,8 @@
 1. con nessuno scambio lista.cpp dà gli stessi tempi di `calendario._calendario`, nodo per nodo, su una FPGA vera di Rocket;
 2. `periodo_fasi` contro la media massima sui giri di FPGA, contati uno per uno, su matrici a caso;
 3. guasti messi apposta in un calendario vero: `verifica` e `verifica_lotti` li devono prendere tutti;
-4. `raggruppa` (parole in lotti) contro tutte le scelte possibili, `limite.py` contro tutti i giri di parole, su casi piccoli.
+4. `raggruppa` (parole in lotti) contro tutte le scelte possibili, `limite.py` contro tutti i giri di parole, su casi piccoli;
+5. il periodo con tutte le FPGA che partono insieme e il lotto delle parole non lette, contro un conto a mano.
 """
 import itertools
 import random
@@ -137,7 +138,55 @@ def gruppi(n=300):
     print(f'4. lotti: {n} casi a caso, uguale alla scelta migliore provandole tutte; limite: 60 casi a caso, uguale al giro peggiore provandoli tutti')
 
 
+def periodi(n=400):
+    """`periodo`, `non_lette` e `verifica_lotti` su 8 FPGA finte con parole a caso, contro un conto fatto a mano (prova del revisore, giro 3)."""
+    r, rifiutati, stretti, F, fatti = random.Random(3), 0, 0, scambio.F, 0
+    while fatti < n:
+        arrivi, manda = [{} for _ in range(F)], [set() for _ in range(F)]
+        for g in range(F):
+            for x in range(r.randint(0, 6)):
+                o, s = r.choice([q for q in range(F) if q != g]), r.randint(0, 4)
+                if (o, s) not in arrivi[g].values():
+                    arrivi[g][x] = o, s
+                    manda[o].add(s)
+        lettori = [{x for x in arrivi[g] if r.random() < .7} for g in range(F)]
+        if not any(lettori):
+            continue
+        fatti, grafi, t = fatti + 1, [], {}
+        for p in range(F):
+            ms, lx = sorted(manda[p]), sorted(lettori[p])
+            N = len(ms) + len(lx) + 1
+            grafi.append(types.SimpleNamespace(
+                f=types.SimpleNamespace(p=p, lettori=lettori[p], arrivi=arrivi[p]), n=N, tipo=np.array([XINVIO] * len(ms) + [XRCV] * len(lx) + [0]),
+                val=np.array([0] * len(ms) + lx + [0]), dura=np.full(N, L), xs=np.arange(len(ms)), casella=np.array(ms, int),
+                xr=np.arange(len(ms), len(ms) + len(lx)), xr_parola=[arrivi[p][x] for x in lx]))
+            t[p] = np.array([r.randint(0, 900) for _ in range(N)])
+        X, sc = r.randint(1, 1500), scambio.Scambio(grafi)
+        P = sc.periodo(t, X)['P']
+        partenza = {(p, s): int(t[p][i]) for p in range(F) for i, s in enumerate(grafi[p].casella.tolist())}
+        ultimo, primo = {}, {}
+        for g in range(F):
+            for i, x in enumerate(sorted(lettori[g])):
+                o, s = arrivi[g][x]
+                ultimo[o, g] = max(ultimo.get((o, g), -1), partenza[o, s])
+                primo[o, g] = min(primo.get((o, g), 10 ** 9), int(t[g][grafi[g].xr[i]]))
+        calcolo = max(int(t[p].max()) + L for p in range(F))
+        assert P == max([calcolo] + [ultimo[k] + L + X - primo[k] for k in ultimo])
+        lotto, da, a, altre = sc.non_lette(P)
+        assert len(lotto) == sum(map(len, arrivi)) and len(da) == len(a) == sc.n + len(altre)
+        assert all(da[i] == o and a[i] == g for (o, _s, g), i in lotto.items())
+        controllo = lambda P: verifica_lotti(grafi, [t[p] for p in range(F)], P, X, [0] * F, lambda o, s, g: (o, g, lotto[o, s, g]))[0]
+        tardi = any(partenza[q] + L + X > 2 * P - 1 for g in range(F) for x, q in arrivi[g].items() if x not in lettori[g])
+        assert bool(controllo(P)) == tardi
+        if P > calcolo:
+            stretti += 1
+            rifiutati += bool(controllo(P - 1))
+    assert rifiutati == stretti
+    print(f'5. periodo e parole non lette: {n} casi a caso, uguali al conto a mano; un ciclo in meno rifiutato {rifiutati} volte su {stretti}')
+
+
 if __name__ == '__main__':
+    periodi()
     gruppi()
     F0 = rete.Fpga(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 2)
     fasi()

@@ -47,7 +47,8 @@ Cicli per ogni ciclo del chip simulato: meno è meglio. Rifatti da `conto.awk` s
 - "Consegna gratis" è calcolo più trasporto, senza la consegna dentro la macchina. Lì il trasporto pesa il 15-17 % del tempo se è veloce (890 su 5.495, 5.930 e 5.340) e il 27-30 % se è lento: è il "15 %" di cui si parla.
   "Scambio intero" conta anche la consegna: X = 2.666 e 1.700 cicli.
 - Scambio nascosto = 1 − (periodo − periodo senza peso) / X. "Senza peso" è il più piccolo fra X = 0 e X = 1.700: comprende già il costo delle `XRCV` (senza: 3.826 / 4.686 / 4.095).
-- Lo scambio più lungo visto sull'RTL, col trasporto più alto, è 2.847 e 1.890. In 4 casi su 6 supera X, ma il periodo non si allunga: quei lotti avevano margine.
+- Lo scambio più lungo visto sull'RTL, col trasporto più alto, è 2.847 e 1.890. In 4 casi su 6 supera X. A regime il periodo non si allunga; in a0 lento ci sono solo
+  alcune pause all'inizio della corsa, circa 140 cicli persi una volta sola.
 - Limiti del core v4, caso peggiore dei 6: registri di rete 252 su 256, registri della pipeline 1.177 su 1.792, cassetta 250 su 256, programma 3.306 parole su 4.096, 49 lotti per verso su 64.
 
 ## 2. Entro che punto del periodo, la causa e il rimedio
@@ -85,7 +86,7 @@ X = 2.666 è 4.173 / 4.174 / 4.177. Dice che con V = 1 si può ancora cercare al
 
 **Rimedi dopo, in ordine:**
 1. **Dividere il chip fra le FPGA contando anche il lavoro urgente.** La FPGA 3 ne ha il doppio delle altre. È un'altra versione della voce D del piano, che ha 3 g: stima presa in prestito, da rifare (STIMATO), 0 €.
-   Se la FPGA 3 non pesasse, il revisore ha contato per a0 lento 4.277 invece di 4.718 (−9 %); col trasporto veloce il guadagno è al più il 3-10 %.
+   Se la FPGA 3 non pesasse, il revisore ha contato per a0 lento 4.277 invece di 4.718 (−9 %, sui calendari del giro 2); col trasporto veloce 3.924 / 4.108 / 4.108, cioè −6 / −12 / −5 % (`gstack/05`).
 2. **Due cicli in volo (V = 2)**, solo se il trasporto misurato su AWS è vicino a quello lento e il punto 1 non basta: toglie al più quel 15 / 1 / 13 %. 5 + 2 g nel compilatore (`PIANO-v4.md`), **più il core, che
    oggi accetta solo V = 1** (`PROGETTO-core-v4.md` §2.6, da stimare). Col trasporto veloce vale al più il 4 %: non si fa.
 
@@ -94,16 +95,16 @@ scadenze sono già nei 10 g. La compilazione si allunga di circa 1 minuto per FP
 
 ## 4. Vale per il core di oggi che manda mentre calcola?
 **In parte.** La divisione nuova vale uguale: il compilatore è lo stesso. Le scadenze e i lotti no: quel core riceve tutto a motore fermo, quindi un lotto per coppia e valori pronti dal ciclo 0.
-Il suo periodo, **prima** di aggiungere il tempo per scrivere i valori nei registri a motore fermo, è:
+Il suo periodo, **prima** di aggiungere il tempo per scrivere i valori nei registri a motore fermo, è (fra parentesi se le 8 FPGA devono partire insieme; senza parentesi se ognuna parte appena ha i suoi valori):
 
 | | a0 | a1 | a2 |
 | --- | --- | --- | --- |
-| X = 2.666 | 5.080 | 5.131 | 5.057 |
-| X = 1.700 | 4.114 | 4.606 | 4.258 |
+| X = 2.666 | 5.080 (5.643) | 5.131 (5.824) | 5.057 (5.615) |
+| X = 1.700 | 4.114 (4.677) | 4.606 (4.858) | 4.258 (4.649) |
 
-La scrittura si somma tutta. Con la porta di oggi, 8 parole in 8,2 cicli (`contratti/CL.md` §3), sono circa 2.500 cicli per la FPGA che riceve di più (2.463 parole lette, STIMATO). Totale col trasporto lento: da circa
-6.800 (togliendo i 788 cicli di scambio interno del core v4, che lui non ha) a 7.600: più del suo tempo di oggi con consegna gratis (6.483). E oggi quel core non può mandare mentre calcola (`CL.md` §4): va cambiato. Il confronto fra i core
-(D4) lo fa l'altro lavoro; questi sono i dati.
+La scrittura si somma tutta. Con la porta di oggi, 8 parole in 8,2 cicli (`contratti/CL.md` §3), e un registro da scrivere in ogni core che legge (fino a 2.745-2.759 per FPGA), sono circa 2.800 cicli. Totale col trasporto
+lento, contato dal revisore FPGA per FPGA (`gstack/05b`, STIMATO): **7.000-7.800**. Con lo stesso conto il core di oggi, che manda alla fine, sta a circa 9.100 (a0): mandare mentre calcola lo renderebbe circa 1,2 volte più veloce, ma resta
+molto dietro al core v4 (4.690). E oggi quel core non può mandare mentre calcola (`CL.md` §4): va cambiato. Il confronto fra i core (D4) lo fa l'altro lavoro; questi sono i dati.
 
 ## 5. Come rifarlo
 `lab/rtl-fpga/quota-scambio/tutto.sh` (circa 2 ore, 15 GB). Prove degli strumenti: `risultati/prove.txt`. Tempo: circa 6 h contro 5,5 h stimate (fascia 2,7-8 h).
@@ -113,3 +114,4 @@ La scrittura si somma tutta. Con la porta di oggi, 8 parole in 8,2 cicli (`contr
 | --- | --- | --- | --- |
 | 1 | 0 / 1 / 1 / 5 NON PULITO (`gstack/03`) | 0 / 0 / 3 / 4 NON PULITO (`gstack/03b`) | periodi confermati. Corretti: limite rifatto sulle parole (era troppo alto), `XRCV` solo nei 96 core con lavoro, effetto del nascondere a parità di divisione, FPGA 3, parole non lette, trasporto con più lotti, controllo che ferma `tutto.sh`. Tutto rimisurato |
 | 2 | 0 / 0 / 2 / 3 NON PULITO (`gstack/04`) | 0 / 0 / 0 / 4 PULITO (`gstack/04b`) | periodi, calendari, limite e registri rifatti dai revisori: uguali. Corretti: le FPGA partono tutte insieme (lo sfasamento non serviva), le parole non lette vanno in un lotto loro (non costano), costi dei rimedi, conti del §4. Tutto rimisurato |
+| 3 | 0 / 0 / 0 / 4 **PULITO** (`gstack/05`) | 0 / 0 / 0 / 3 **PULITO** (`gstack/05b`) | corretti i bassi (§1 pause iniziali, §3 guadagno del rimedio 1, §4 partenza e scritture del core di oggi), aggiunta la prova 5 in `prove.py`, prove rifatte. Chiuso |

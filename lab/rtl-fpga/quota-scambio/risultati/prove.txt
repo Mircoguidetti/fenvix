@@ -1,3 +1,4 @@
+5. periodo e parole non lette: 400 casi a caso, uguali al conto a mano; un ciclo in meno rifiutato 340 volte su 340
 4. lotti: 300 casi a caso, uguale alla scelta migliore provandole tutte; limite: 60 casi a caso, uguale al giro peggiore provandoli tutti
 2. periodo con le fasi: 300 matrici a caso, uguale alla media massima sui giri
 3. calendario vero con scambio: 0 errori, {'pipeline': 994, 'rete': 274, 'cassetta': 211, 'parole': 3007}; guasti presi 35 su 35
