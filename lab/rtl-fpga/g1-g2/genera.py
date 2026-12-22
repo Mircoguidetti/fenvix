@@ -116,75 +116,67 @@ def porte_da_verilog(file_v, top):
 
 
 def _lato_sinistro(n):
-    """nomi delle variabili scritte da un lato sinistro: VARREF, anche dentro una selezione (SEL, ARRAYSEL, MEMBERSEL:
-    la base è `fromp`, l'indice non è scritto) o un concatenamento (CONCAT: `lhsp` e `rhsp`)"""
+    """variabili (indirizzo `varp` del VAR nell'albero) scritte da un lato sinistro: VARREF, anche dentro una selezione
+    (SEL, ARRAYSEL, MEMBERSEL: la base è `fromp`, l'indice non è scritto) o un concatenamento (CONCAT: `lhsp` e `rhsp`)"""
     if isinstance(n, list):
         return set().union(set(), *[_lato_sinistro(x) for x in n])
     if not isinstance(n, dict):
         return set()
     if n.get('type') == 'VARREF':
-        return {n.get('name')}
+        return {n.get('varp')}
     chiavi = ('lhsp', 'rhsp') if n.get('type') == 'CONCAT' else ('fromp',)
     return set().union(set(), *[_lato_sinistro(n.get(k)) for k in chiavi])
 
 
+def _nodi(n, tipi):
+    """tutti i nodi di quei tipi nel sotto-albero di n"""
+    if isinstance(n, list):
+        for x in n:
+            yield from _nodi(x, tipi)
+    elif isinstance(n, dict):
+        if n.get('type') in tipi:
+            yield n
+        for v in n.values():
+            if isinstance(v, (dict, list)):
+                yield from _nodi(v, tipi)
+
+
+def _unico(x):
+    return x[0] if isinstance(x, list) and len(x) == 1 else x
+
+
 def uscite_bloccanti(cima, moduli):
-    """porte di uscita di `cima` che nel chip cambiano con `=` in un always con un fronte (revisore esterno del giro 5):
-    la porta stessa, o una variabile collegata con `assign porta = var` (anche a catena), o la porta di uscita di
-    un'istanza collegata alla porta (`.y(porta)`), scritta con un'assegnazione bloccante (ASSIGN, non ASSIGNDLY)
-    dentro un ALWAYS con SENITEM POS/NEG/BOTH. Nel guscio queste uscite si scrivono con `=` come nel chip: chi le usa
-    come clock (un'altra istanza, un `@(posedge q)` del banco) vede gli ingressi nello stesso punto del passo."""
-    per_addr = {m.get('addr'): m for m in moduli}
-    bloccanti, alias, celle = {}, {}, {}
-
-    def dentro(n, m, a_fronte):
-        if isinstance(n, list):
-            for x in n:
-                dentro(x, m, a_fronte)
-            return
-        if not isinstance(n, dict):
-            return
-        t = n.get('type')
-        if t == 'ALWAYS':
-            fronte = any(si.get('edgeType') in ('POS', 'NEG', 'BOTH')
-                         for st in ([n['sentreep']] if isinstance(n.get('sentreep'), dict) else n.get('sentreep') or [])
-                         for si in st.get('sensesp', []) if isinstance(si, dict))
-            dentro(n.get('stmtsp'), m, fronte)
-            return
-        if t == 'ASSIGN' and a_fronte:
-            bloccanti.setdefault(m, set()).update(_lato_sinistro(n.get('lhsp')))
-        if t == 'ASSIGNW':
-            sx, dx = n.get('lhsp'), n.get('rhsp')
-            sx = sx[0] if isinstance(sx, list) and len(sx) == 1 else sx
-            dx = dx[0] if isinstance(dx, list) and len(dx) == 1 else dx
-            if isinstance(sx, dict) and sx.get('type') == 'VARREF' and isinstance(dx, dict) and dx.get('type') == 'VARREF':
-                alias.setdefault(m, {})[sx['name']] = dx['name']
-        if t == 'CELL':
-            for pin in n.get('pinsp', []):
-                e = pin.get('exprp')
-                e = e[0] if isinstance(e, list) and len(e) == 1 else e
-                if isinstance(e, dict) and e.get('type') == 'VARREF':
-                    celle.setdefault(m, []).append((e['name'], n.get('modp'), pin.get('name')))
-        for k, v in n.items():
-            if isinstance(v, (dict, list)) and k not in ('sentreep',):
-                dentro(v, m, a_fronte)
-
+    """porte di uscita di `cima` che nel chip cambiano con `=` in un processo svegliato da un fronte (revisori dei giri 5
+    e 6): un'assegnazione bloccante (ASSIGN, non ASSIGNDLY) dentro un ALWAYS o un INITIAL che ha un fronte (SENITEM POS,
+    NEG o BOTH) in qualunque punto, nella lista di sensibilità (`always @(posedge clk)`) o nel corpo (`always begin
+    @(posedge clk) ...`, `initial forever @(posedge clk) ...`), scritta sulla porta stessa, su una variabile collegata
+    con `assign porta = var` (anche a catena) o sulla porta di uscita di un'istanza collegata alla porta (`.y(porta)`).
+    Le variabili si confrontano per indirizzo (`varp`), non per nome: una variabile locale con il nome della porta non
+    conta. Nel guscio queste uscite si scrivono con `=` come nel chip: chi le usa come clock (un'altra istanza, un
+    `@(posedge q)` del banco) o le legge al fronte vede il valore nello stesso punto del passo."""
+    bloccanti, alias, celle = set(), {}, {}
     for mod in moduli:
-        dentro(mod.get('stmtsp'), mod.get('addr'), False)
+        for proc in _nodi(mod.get('stmtsp'), ('ALWAYS', 'INITIAL')):
+            if any(si.get('edgeType') in ('POS', 'NEG', 'BOTH') for si in _nodi(proc, ('SENITEM',))):
+                for a in _nodi(proc, ('ASSIGN',)):
+                    bloccanti |= _lato_sinistro(a.get('lhsp'))
+        for a in _nodi(mod.get('stmtsp'), ('ASSIGNW',)):
+            sx, dx = _unico(a.get('lhsp')), _unico(a.get('rhsp'))
+            if isinstance(sx, dict) and sx.get('type') == 'VARREF' and isinstance(dx, dict) and dx.get('type') == 'VARREF':
+                alias.setdefault(sx.get('varp'), set()).add(dx.get('varp'))
+        for pin in _nodi(mod.get('stmtsp'), ('PIN',)):
+            e = _unico(pin.get('exprp'))
+            if isinstance(e, dict) and e.get('type') == 'VARREF' and pin.get('modVarp'):
+                celle.setdefault(e.get('varp'), set()).add(pin.get('modVarp'))
 
-    def cambia_con_uguale(m, var, visti):
-        if (m, var) in visti:
+    def cambia_con_uguale(v, visti):
+        if v in visti:
             return False
-        visti.add((m, var))
-        if var in bloccanti.get(m, set()):
-            return True
-        if var in alias.get(m, {}) and cambia_con_uguale(m, alias[m][var], visti):
-            return True
-        return any(cambia_con_uguale(sub, porta, visti) for v, sub, porta in celle.get(m, []) if v == var and sub in per_addr)
+        visti.add(v)
+        return v in bloccanti or any(cambia_con_uguale(x, visti) for x in alias.get(v, set()) | celle.get(v, set()))
 
     return {n['name'] for n in cima.get('stmtsp', []) if isinstance(n, dict) and n.get('type') == 'VAR'
-            and n.get('isPrimaryIO') and n.get('direction') == 'OUTPUT'
-            and cambia_con_uguale(cima.get('addr'), n['name'], set())}
+            and n.get('isPrimaryIO') and n.get('direction') == 'OUTPUT' and cambia_con_uguale(n.get('addr'), set())}
 
 
 def classifica(f, senza):
@@ -263,7 +255,8 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
          '// ingressi al motore, fa un Vcycle e mette sulle uscite il valore dei registri dopo il fronte.',
          ('// Porte: stessi nomi, larghezze, intervalli, segno e ordine del chip (connessione per nome o per posizione).'
           if porte else '// Porte: stessi nomi e larghezze del chip, senza segno, intervalli [w-1:0], ordine clock, '
-          'ingressi, uscite:\n// collegare solo per nome.')]
+          'ingressi, uscite:\n// collegare solo per nome. Fatto senza sorgente: tutte le uscite cambiano con <=, anche '
+          'quelle che nel chip\n// cambiano con = (un\'altra istanza che le usa come clock può vedere ingressi diversi).')]
     senza = [n for n, _w, t, _v in uscite if t == 'x']
     if senza:
         r.append(f'// Uscite lasciate a X (non sono registri né costanti, G3; scelte con --senza): {", ".join(senza)}')
@@ -371,9 +364,9 @@ def testo_cpp(top, ingressi, uscite, sha):
     return '\n'.join(r) + '\n'
 
 
-def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=()):
+def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None):
     """porte_v: {porta: (signed, intervallo)} (porte_da_verilog) o {} se nessuna porta ha segno (intervalli [w-1:0]);
-    bloccanti: uscite che nel chip cambiano con `=` (uscite_bloccanti)."""
+    bloccanti: uscite che nel chip cambiano con `=` (uscite_bloccanti), o None se non si sa (senza sorgente)."""
     if not NOME_OK.match(top) or RISERVATI.match(top):
         raise ErroreGuscio(f'nome del chip {top}: il guscio generato non lo sa scrivere')
     ingressi, uscite = classifica(f, set(senza))
@@ -395,7 +388,7 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=()):
     sha = hashlib.sha256(testo).hexdigest()
     fnxm = os.path.abspath(fnxm)
     with open(os.path.join(cartella, f'guscio_{top}.sv'), 'w') as fh:
-        fh.write(testo_sv(top, f.clock, ingressi, uscite, fnxm, sha, porte_v, inizi, set(bloccanti)))
+        fh.write(testo_sv(top, f.clock, ingressi, uscite, fnxm, sha, porte_v, inizi, set(bloccanti or ())))
     with open(os.path.join(cartella, f'guscio_{top}.cpp'), 'w') as fh:
         fh.write(testo_cpp(top, ingressi, uscite, sha))
     res = [f'chip {top}: clock {f.clock}, F = {F}, k = {info.get("k")}, VCPL {info.get("vcpl")}, core {len(p.core)}, '
@@ -405,7 +398,9 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=()):
            f'{[u[0] for u in uscite if u[2] == "const"]}; a X (--senza): {[u[0] for u in uscite if u[2] == "x"]}',
            f'porte signed: {sorted(n for n, (s, _r) in porte_v.items() if s)}; intervalli diversi da [w-1:0]: '
            f'{sorted(n for n, (_s, r) in porte_v.items() if r and r != (larghezze[n] - 1, 0))}',
-           f'uscite che cambiano con = nel chip (e nel guscio): {sorted(set(bloccanti) & {u[0] for u in uscite if u[2] == "reg"})}',
+           (f'uscite che cambiano con = nel chip (e nel guscio): {sorted(set(bloccanti) & {u[0] for u in uscite if u[2] == "reg"})}'
+            if bloccanti is not None else 'uscite che cambiano con = nel chip: non si sa senza --verilog (nel guscio tutte '
+            'con <=; revisore esterno del giro 6)'),
            f'larghezze: {sorted({w for _n, w, _x in ingressi} | {u[1] for u in uscite})}',
            f'file .fnxm {fnxm}, sha256 {sha}']
     with open(os.path.join(cartella, f'guscio_{top}.txt'), 'w') as fh:
@@ -436,7 +431,7 @@ def main():
             raise ErroreGuscio(f'convertitore o FNX-IR: {type(e).__name__}: {e}')
         if f.nome != a.top:
             raise ErroreGuscio(f'il FNX-IR è del modulo {f.nome}, non di {a.top}')
-        porte_v, bloccanti = porte_da_verilog(a.verilog, a.top) if a.verilog else ({}, set())
+        porte_v, bloccanti = porte_da_verilog(a.verilog, a.top) if a.verilog else ({}, None)
         res = genera(a.top, f, a.o, [x for x in a.senza.split(',') if x], a.F, porte_v, bloccanti)
     except ErroreGuscio as e:
         raise SystemExit(f'genera.py: {e}')

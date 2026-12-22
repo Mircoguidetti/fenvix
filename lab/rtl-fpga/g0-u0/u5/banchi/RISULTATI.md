@@ -50,7 +50,7 @@ di N5 passa solo l'adder, e il suo traffico UVM rigiocato nel modello FNX-IR v2 
 rotto ne dà una al tick 6). Il regfile è fermato da due regole volute del convertitore di N5 (variabile di interface
 scritta in un blocco con fronte; memoria che circt-verilog sostituisce con costanti). La MMU invece è fermata prima
 da un **errore di conteggio del convertitore** (la stessa memoria `fpga_ram` usata con 3 larghezze diverse: con 1 o 2
-passava, con 3 si fermava, `prove-d6/`; corretto da N5 il 22/12 sera, commit 47210950: ora passa), poi da due casi della regola D6 (clock che passa da una cella; uscita dichiarata
+passava, con 3 si fermava, `prove-d6/`; corretto da N5 il 22/12 alle 13:28 UTC, commit 47210950: ora passa), poi da due casi della regola D6 (clock che passa da una cella; uscita dichiarata
 su due righe) e poi da un valore di reset non costante (S8c-bis, revisore esterno del giro 5). Servono correzioni del
 convertitore, che è un file di N5, oppure una copia del chip riscritta da noi (sotto, "Cosa serve dopo").
 
@@ -127,11 +127,12 @@ fisso: 3,9-4,3 GiB sul chip vero (MISURATO, 2 corse) e 4,3-4,9 GiB sulla copia c
    la correzione la fa il suo padrone: togliere i doppioni della sonda per modulo, nome e posizione (con questo
    `fpga_ram_varianti3.v` passa: provato dal revisore esterno del giro 6 con un involucro suo, `converti.py` non
    toccato, RIPORTATO) e contare solo le righe `seq.firmem` vere, non `read_port`. Casi minimi e comando per rifarli:
-   `prove-d6/rifai.sh`. **Aggiornamento del 22/12 sera:** N5 ha corretto i due errori nel commit 47210950
+   `prove-d6/rifai.sh`. **Aggiornamento del 22/12 (commit 47210950 delle 13:28 UTC):** N5 ha corretto i due errori nel commit 47210950
    ("una voce per nome ... e seq.firmem.read_port non conta come memoria"; scrive di aver provato fpga_ram_varianti1-3
    uguali a Verilator, RIPORTATO): oggi `fpga_ram_varianti3.v` passa con 3 memorie (MISURATO, `prove-d6/rifai.sh`,
-   `risultati/prove-d6.txt`, ora atteso così). La MMU con il convertitore di oggi non l'ho riconvertita: restano gli
-   altri due ostacoli scritti sotto (clock da `gated_clk_cell` e uscite alla Verilog-1995, D6). Strada concreta che non tocca nessun file: per la prova di U5 una copia della MMU con `initial` a 0
+   `risultati/prove-d6.txt`, ora atteso così). La MMU con il convertitore di oggi non l'ho riconvertita: restano
+   almeno tre ostacoli noti scritti sotto (i due casi D6, clock da `gated_clk_cell` e uscita dichiarata su due righe,
+   e il reset non costante S8c-bis), poi le fermate Q1/S3 delle SRAM (revisori del giro 10, MEDIO). Strada concreta che non tocca nessun file: per la prova di U5 una copia della MMU con `initial` a 0
    sulla memoria, scritta da noi come per il regfile, e dichiarata come chip cambiato. `fpga_ram` è la RAM della
    jTLB, quindi è parte della MMU vera: `ct_mmu_jtlb_tag_array.v` e `ct_mmu_jtlb_data_array.v` usano
    `ct_spsram_256x196` e `ct_spsram_256x84`, che nella lista del banco sono i modelli `ct_f_spsram_*` della cartella
@@ -148,9 +149,9 @@ fisso: 3,9-4,3 GiB sul chip vero (MISURATO, 2 corse) e 4,3-4,9 GiB sulla copia c
    nel sorgente è `always @(posedge lru_clk or negedge cpurst_b)` (`ct_mmu_iplru.v` r. 396): il reset è nella forma
    giusta, ma il clock `lru_clk` è un filo che esce dalla cella `gated_clk_cell` e non una porta di ingresso, e
    `forme_negedge.py` di N5 vuole che ogni fronte sia di una variabile con `direction INPUT` (r. 130). Quasi tutti i
-   blocchi della MMU hanno il clock da una `gated_clk_cell`. Quindi per la MMU servono almeno quattro cose nel
+   blocchi della MMU hanno il clock da una `gated_clk_cell`. Quindi per la MMU servivano almeno quattro cose nel
    convertitore di N5 (lavoro del suo padrone, da stimare), più quelle che si vedranno dopo: il conteggio delle memorie
-   (sopra), il clock che passa da una cella che lo copia (`assign clk_out = clk_in`, la cella
+   (sopra; corretto da N5 nel commit 47210950, quindi ne restano tre), il clock che passa da una cella che lo copia (`assign clk_out = clk_in`, la cella
    `gen_rtl/clk/rtl/gated_clk_cell.v` di C910), l'uscita dichiarata su due righe e il reset non costante S8c-bis
    (sotto). Strada che non tocca file di altri, per
    provare subito: nella copia di prova, i blocchi che hanno il clock da una `gated_clk_cell` riscritti (con uno
@@ -221,3 +222,4 @@ costruiscono così come sono con variabili di `make`, e la stima contava 1 h per
 | 7 (rilettura delle correzioni del giro 6) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO (`.../45-review-u5-banchi-giro7.md`) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`.../46-revisore-esterno-u5-banchi-giro7.md`) | BASSI: i numeri di riga di `converti.py` erano di 87351feb e il commit d5f512aa di N5 li ha spostati: ora sono scritti tutti e due con il commit; `rifai.sh` controlla anche il numero di memorie dei casi che passano. Aperto (revisore esterno): le conversioni intere della MMU sono state fatte con il convertitore di 87351feb; su 5 pezzi della MMU quello di d5f512aa dà le stesse fermate |
 | 8 (rilettura dei bassi del giro 7, solo revisore esterno) | - | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO (`.../47-revisore-esterno-u5-banchi-giro8.md`) | BASSI: righe di `converti()` a d5f512aa 2385-2421 (non 2385-2436); `rifai.sh` controlla il numero di memorie con un carattere che non è una cifra davanti ("0 memorie" non trova più "10 memorie") |
 | 9 (rilettura dei bassi del giro 8, solo revisore esterno) | - | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 0 BASSO (`.../48-revisore-esterno-u5-banchi-giro9.md`) | nessun rilievo: righe di `converti()` uguali fra 87351feb e d5f512aa (`diff` vuoto); `prove-d6/rifai.sh` esce con 0 e con un convertitore finto che scrive 10, 11, 12 o 20 memorie i casi da 0 memorie danno "NON ATTESO". Fine delle revisioni dei banchi |
+| 10 (fpga_ram_varianti3 passa dopo la correzione di N5: esito atteso e testi) | dentro la revisione gstack del giro 6 di G1-G2: 1 BASSO, lo stesso del revisore esterno (`docs/rtl-fpga/g1-g2/gstack/11-review-giro6.md`, B2) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 0 BASSO (`.../49-revisore-esterno-u5-banchi-giro10.md`) | MEDIO: per la MMU gli ostacoli noti che restano sono almeno tre (i due D6 e S8c-bis), non due, e il conteggio delle memorie era ancora fra le cose da fare: corretto; ora del commit 47210950 (13:28 UTC) |
