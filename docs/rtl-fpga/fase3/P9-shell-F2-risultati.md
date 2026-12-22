@@ -101,6 +101,7 @@ revisore esterno: un'altra istanza di Claude con solo i file e la domanda.
 | 2 | 0/0/0/3 (`gstack/21-review-P9-codice-giro2.md`) | 0/0/0/2 (`gstack/revisore-esterno-P9-codice-giro2.md`) | **PULITO tutti e due**: i rilievi del giro 1 chiusi tutti; 5 bassi corretti (sotto), la correzione va al giro 3 |
 | 3 | 0/0/0/1 (`gstack/22-review-P9-codice-giro3.md`) | 0/0/0/2 (`gstack/revisore-esterno-P9-codice-giro3.md`) | **PULITO tutti e due**: i rilievi del giro 2 chiusi; 3 bassi corretti (sotto), la correzione va al giro 4 |
 | 4 | 0/0/0/3 (`gstack/23-review-P9-codice-giro4.md`) | 0/0/0/2 (`gstack/revisore-esterno-P9-codice-giro4.md`) | **PULITO tutti e due**: i rilievi del giro 3 chiusi, uno in parte (sotto); bassi corretti, la correzione va al giro 5 |
+| 5 | 0/0/0/0 (`gstack/24-review-P9-codice-giro5.md`) | 0/0/0/0 (`gstack/revisore-esterno-P9-codice-giro5.md`) | **PULITO tutti e due, zero rilievi**: i rilievi del giro 4 chiusi tutti; fine della revisione |
 
 Rilievi del giro 1 e cosa è cambiato (tutti confermati con le loro prove; nessuno ribaltato):
 
@@ -146,3 +147,11 @@ Rilievi del giro 4 (tutti BASSO, confermati) e cosa è cambiato:
 | gstack B2: "con altre 5 prove sulla macchina" copiato dal giro 2 | tolto |
 | gstack B3 = esterno B2: "solo un commento (`fnx_host.h`)"; "il resto è l'host via OCL" | "solo commenti (`fnx_host.h`, `fnx_host.c`)"; "via OCL e XDMA, conto in cima" |
 | note senza voto: commento "8 battute", docstring della prova | corretti |
+
+Giro 5: nessun rilievo. Due note senza voto, lasciate così con il motivo:
+
+- gstack N1: un guasto di `e_avvio` che guarda solo i bit [2:0] rifiuterebbe anche il registro 9 della macchina e
+  nessuna prova lo prende. Non cambia niente: in `fnx_macchina.sv` una scrittura fa qualcosa solo nei registri 0, 1 e
+  3 (r. 58, 85-86), e l'host non scrive mai i registri 8-15.
+- esterno N1: un guasto che azzera 0x20/0x24 a ogni comando di scrittura indiretta non è preso. Il codice è giusto e
+  l'host legge 0x20/0x24 solo dopo un comando di lettura; `CL.md` dice solo "dato letto".
