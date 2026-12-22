@@ -6,7 +6,7 @@ function max(a, b) { return a > b ? a : b }
 function min(a, b) { return a < b ? a : b }
 function strada_a(v, f, tx, s,   ora) { ora = v / f; ora += 4 / f; ora += tx; return ora + s / f }
 function strada_b(v, f, tx, s, q, passi,   fermo, consegnato, ultimo) {
-  fermo = v / f; consegnato = fermo + (passi + 28) / f; if (q * v < 57 * 14) q = 57 * 14 / v; ultimo = (q * v + 14 + s) / f + tx
+  fermo = v / f; consegnato = fermo + (passi + 28) / f; if (q * v < 77 * 14) q = 77 * 14 / v; ultimo = (q * v + 14 + s) / f + tx
   return min(strada_a(v, f, tx, s), (consegnato > ultimo ? consegnato : ultimo) + 4 / f) }
 function strada_c(v, f, x, q, d, cresce, volo,   lo, hi, m, k, s, r) {
   s = q * v * cresce; r = d * v * cresce; if (volo == 2) { s = v; r = v }; if (s - r < 58 * 14) r = s - 58 * 14
@@ -20,6 +20,7 @@ function minimo_b(v, t, tx, s, q, passi,   lo, hi, m, k) {
   return hi }
 function apri() { LO = 1e9; HI = -1e9 }
 function vedi(r) { LO = min(LO, r); HI = max(HI, r) }
+function tronca() { return sprintf("%.2f-%.2f", int(LO * 100 + 1e-9) / 100, int(HI * 100 + 1e-9) / 100) }
 function campo(n) { return sprintf("%." n "f-%." n "f", LO, HI) }
 # clock della v4 che pareggia un tempo t: cercato per dimezzamento
 function pareggio(v, t, tx, s, q, d, volo, cresce,   lo, hi, m, k) {
@@ -89,11 +90,11 @@ BEGIN {
       pb[i] = m_(strada_b(v, u[2], 11.25, 787 * 3.32, u[3] / 100, 336 * 3.32)); pc[i] = m_(strada_c(v, u[1], xx, u[3] / 100, u[4] / 100, g))
       pv[i] = m_(strada_c(v, u[1], xx, 0, 0, g, 2)); r = min(r, pc[i] / pb[i]) }
     printf "lr10, 266 e 320 core, pesante: R %.3f; margine: ", int(r * 1000) / 1000
-    apri(); for (i = 1; i <= 4; i++) vedi(pb[i]); printf "B %s, ", campo(2); mb = LO
-    apri(); for (i = 1; i <= 4; i++) vedi(pc[i]); printf "v4 %s, ", campo(2); mc = LO
-    apri(); for (i = 1; i <= 4; i++) vedi(pv[i]); printf "v4 con due cicli in volo %s. Scelta: ", campo(2)
+    apri(); for (i = 1; i <= 4; i++) vedi(pb[i]); printf "B %s, ", tronca(); mb = LO
+    apri(); for (i = 1; i <= 4; i++) vedi(pc[i]); printf "v4 %s, ", tronca(); mc = LO
+    apri(); for (i = 1; i <= 4; i++) vedi(pv[i]); printf "v4 con due cicli in volo %s. Scelta: ", tronca()
     if (r < .95 && mb >= 1) print "B"
-    if (r < .95 && mb < 1) print "decide Mirco: R dice B, ma B non arriva all'obiettivo"
+    if (r < .95 && mb < 1) print "decide Mirco: R dice B, ma B non arriva all'obiettivo" (LO >= 1 ? "; la v4 con due cicli in volo sì (11 giorni in più)" : "")
     if (r >= .95 && mc >= 1) print "v4"
     if (r >= .95 && mc < 1 && LO < 1) print "decide Mirco: R dice v4, ma non arriva all'obiettivo"
     if (r >= .95 && mc < 1 && LO >= 1 && mb >= 1) print "decide Mirco: B arriva all'obiettivo, la v4 solo con due cicli in volo (11 giorni in più)"

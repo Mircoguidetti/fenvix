@@ -3,7 +3,7 @@
 Stato: **proposta scritta e provata su un modello e, per V = 1, su un core RTL in simulazione; non ancora adottata** (revisione: §14; cambi: §15). Il core e il modello C++ di oggi seguono la
 versione 2 (`contratti/ISA.md`), che resta valida e non è stata toccata; il compilatore vero scrive ancora la versione 1
 (`compila.py` r. 173). Lavoro del piano:
-`PIANO-v4.md` r. 302 (ISA v4) e decisione D4 (r. 759: core subito, v4 scritta in parallelo).
+`PIANO-v4.md`, tabella dell'ISA v4 (fase 2), e §11, decisione D4 (core subito, v4 scritta in parallelo).
 
 - Parte dalla versione 2: tutto quello che qui non è scritto resta com'è là (semantica delle istruzioni, rete, forma
   dei valori, banco diviso).

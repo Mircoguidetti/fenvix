@@ -30,7 +30,7 @@ VCPL +0 %: q 40 d 0 1.00; q 40 d 20 1.14; q 40 d 40 1.15; q 60 d 0 1.00; q 60 d 
 VCPL +5 %: q 40 d 0 0.98; q 40 d 20 1.13; q 40 d 40 1.15; q 60 d 0 0.98; q 60 d 20 1.11; q 60 d 40 1.27; q 80 d 0 0.98; q 80 d 20 1.09; q 80 d 40 1.23; q 100 d 0 0.97; q 100 d 20 1.07; q 100 d 40 1.20
 VCPL +10 %: q 40 d 0 0.97; q 40 d 20 1.12; q 40 d 40 1.15; q 60 d 0 0.96; q 60 d 20 1.09; q 60 d 40 1.26; q 80 d 0 0.95; q 80 d 20 1.07; q 80 d 40 1.21; q 100 d 0 0.95; q 100 d 20 1.05; q 100 d 40 1.18
 VCPL +0 %, compilato con l'X prudente del caricatore: q 40 d 0 0.83; q 40 d 20 0.93; q 60 d 0 0.85; q 60 d 20 0.93; q 80 d 0 0.86; q 80 d 20 0.94; q 100 d 0 0.87; q 100 d 20 0.94
-C con V = 2, stesso caso, margine: 1.43-1.43; B se manda tutto entro il 20 % del calcolo: 1.30-1.42
+C con V = 2, stesso caso, margine: 1.43-1.43; B se manda tutto entro il 20 % del calcolo: 1.30-1.38
 5. Clock della v4, in % di quello del core di oggi (250 MHz), che dà R = 0.95
 VCPL +0 %: q 40 d 0 93 %; q 40 d 20 74 %; q 60 d 0 93 %; q 60 d 20 77 %; q 80 d 0 93 %; q 80 d 20 80 %; q 100 d 0 94 %; q 100 d 20 82 %
 VCPL +5 %: q 40 d 0 95 %; q 40 d 20 75 %; q 60 d 0 96 %; q 60 d 20 79 %; q 80 d 0 96 %; q 80 d 20 82 %; q 100 d 0 97 %; q 100 d 20 84 %

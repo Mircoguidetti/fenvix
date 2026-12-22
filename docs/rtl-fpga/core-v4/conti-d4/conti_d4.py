@@ -20,6 +20,7 @@ SCAMBIO_OGGI, PASSI_OGGI = 3167, 598    # come SCAMBIO e PASSI con la matrice di
 RACCOLTA_OGGI, VALORI_OGGI = 2227, 2545 # stesso file: passi di raccolta; valori diversi della FPGA 3 se manda gli stessi a tutte
 CATENA = 57 * 14                # cicli fra un valore ricevuto e quello mandato che ne dipende: Rocket grande, sovrapposizione/RISULTATO.md,
                                 # media dei due archi; nella v4 si aggiunge la XRCV (14)
+ARCO = 77 * 14                  # il più lungo dei due: vale per B, che riceve tutto a inizio calcolo
 CARICATORE = (692, 1228)        # stesso file: il conto prudente del caricatore, con decisione e agenda dentro
 RIGHE = (1.05, 1.61)            # µs di TX_64 che sono dati: 8.960 B / 14,31 + 5.312 B / 12,60; 1,5 x (8.960 / 14,31 + 5.632 / 12,60)
 PASSI, LOTTI = 336, 7           # consegna: passi (stesso file) e lotti in arrivo; 4 cicli a lotto oltre ai passi
@@ -37,7 +38,7 @@ def a(v, tx, s):
 
 
 def b(v, tx, s, q, passi=PASSI):        # finisce quando ha consegnato tutto da motore fermo, o quando arriva l'ultimo lotto; poi PREP
-    return min(a(v, tx, s), PREP + max(v + passi + 4 * LOTTI, max(q * v, CATENA) + L + tx + s))
+    return min(a(v, tx, s), PREP + max(v + passi + 4 * LOTTI, max(q * v, ARCO) + L + tx + s))
 
 
 def c(v, x, q, d=0.0, cresce=1.0):      # x = scambio intero, trasporto e decisione compresi
@@ -52,6 +53,10 @@ def x4(tx, s):
     return tx + s + DP + AGENDA
 
 
+def tronca(valori):
+    return '-'.join(f'{int(x * 100 + 1e-9) / 100:.2f}' for x in (min(valori), max(valori)))
+
+
 def campo(valori, n=2):
     return f'{min(valori):.{n}f}-{max(valori):.{n}f}'
 
@@ -59,7 +64,7 @@ def campo(valori, n=2):
 def misurato(f4, fb, q, d, ordine, regole):
     """La regola di CONFRONTO-D4.md §6. `ordine` allunga il programma di tutte e due le strade, `regole` solo quello della v4."""
     if not (50 <= f4 <= 500 and 50 <= fb <= 500 and 5 <= q <= 100 and (d == 0 or 1 <= d <= 100) and 0 <= ordine <= 100 and 0 <= regole <= 100):
-        sys.exit('clock in MHz (50-500); q (5-100), d (0-100) e crescite (0-100) in percentuale')
+        sys.exit('clock in MHz (50-500); q (5-100), d (0, oppure 1-100: sotto 1 si scrive 0) e crescite (0-100) in percentuale')
     tx, s = TX_LR10[1], SCAMBIO[1] * F_LR10
     vv, cresce = [v * (1 + ordine / 100) for v in K_LR10], 1 + regole / 100
     tb = [b(v, tx * fb, s, q / 100, PASSI * F_LR10) / fb for v in vv]
@@ -69,6 +74,8 @@ def misurato(f4, fb, q, d, ordine, regole):
     mb, mc, m2 = ([1e6 / x / OBIETTIVO for x in t] for t in (tb, tc, t2))
     if r < SOGLIA:
         scelta = 'B' if min(mb) >= 1 else 'decide Mirco: R dice B, ma B non arriva all\'obiettivo'
+        if min(mb) < 1 <= min(m2):
+            scelta += '; la v4 con due cicli in volo sì (11 giorni in più)'
     elif min(mc) >= 1:
         scelta = 'v4'
     elif min(m2) < 1:
@@ -77,7 +84,7 @@ def misurato(f4, fb, q, d, ordine, regole):
         scelta = 'decide Mirco: B arriva all\'obiettivo, la v4 solo con due cicli in volo (11 giorni in più)'
     else:
         scelta = 'v4, con due cicli in volo (11 giorni in più)'
-    print(f'lr10, 266 e 320 core, pesante: R {int(r * 1000) / 1000:.3f}; margine: B {campo(mb)}, v4 {campo(mc)}, v4 con due cicli in volo {campo(m2)}. '
+    print(f'lr10, 266 e 320 core, pesante: R {int(r * 1000) / 1000:.3f}; margine: B {tronca(mb)}, v4 {tronca(mc)}, v4 con due cicli in volo {tronca(m2)}. '
           f'Scelta: {scelta}')
 
 
