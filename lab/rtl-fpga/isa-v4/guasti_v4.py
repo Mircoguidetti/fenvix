@@ -12,7 +12,7 @@ import types
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 MODELLO, GENERA = (open(os.path.join(QUI, f), encoding='utf-8').read() for f in ('modello_v4.py', 'genera_v4.py'))
-TEMPO = 60
+TEMPO = 300                                                     # per una corsa sana ne bastano 60, anche a macchina piena
 # (nome, file, testo, testo rotto, ...): una lettera per ogni coppia, m = modello, g = generatore, M = m in ogni posto
 GUASTI = [
     ('la zona doppia non alterna', 'm', "return r ^ (j & 1) if", "return r if"),
@@ -87,8 +87,8 @@ GUASTI = [
     ('memorie larghe scritte male', 'm', "(prima + q) * n", "prima + q"),
     ('derivato con l\'indirizzo fuori che fa il giro', 'm', "[ind] if ind < x['profondita'] else 0)", "[ind % x['profondita']])"),
     ('derivato senza il riporto', 'm', "a[3][0], a[2][1], a[0][1], d.get('tabella')", "a[3][0], 0, 0, d.get('tabella')"),
-    ('numero di corsa non scritto al caricamento', 'm', "self.in_corsa = 0, corsa_n, False\n        self._numero_di_corsa()",
-     "self.in_corsa = 0, corsa_n, False"),
+    ('numero di corsa non scritto al caricamento', 'm', "self.senza_ingressi = self.pronti\n        self._numero_di_corsa()",
+     "self.senza_ingressi = self.pronti"),
     ('numero di corsa non scritto al ripristino', 'm', "g.j = foto['j']\n        self._numero_di_corsa()", "g.j = foto['j']"),
     ('pausa lunga NX', 'm', "self.hmax = self.NX + self.NY - 2", "self.hmax = self.NX"),
     ('pausa di un ciclo quando si aspetta la fermata', 'm', "self.fatto[self.fermata[0]] < fatto:\n                    return self._pausa()",
@@ -105,8 +105,8 @@ GUASTI = [
     ('la fermata all\'host del Vcycle sbagliato', 'm', "self.parola = self.parole.get(fine - 1)", "self.parola = self.parole.get(fine)"),
     ('pausa di un ciclo quando manca il credito', 'm', "        if any(self._manca(i) for i in self.attese.get(self.t, ())) or self._pieno():\n",
      "        if self._pieno():\n            self.pause += 1\n            return\n        if any(self._manca(i) for i in self.attese.get(self.t, ())):\n"),
-    ('ripristino a motore acceso', 'm', "        self.j                                                  # a motore non fermo è un errore\n        for g in self.fpga:",
-     "        for g in self.fpga:"),
+    ('ripristino a motore acceso', 'm', "        self.j                                                  # a motore non fermo è un errore\n        self.pronti = self.senza_ingressi ",
+     "        self.pronti = self.senza_ingressi "),
     ('passa a motore acceso', 'm', "        self.j                                                  # a motore non fermo è un errore\n        for _ in range(cicli):",
      "        for _ in range(cicli):"),
     ('un SEND può scrivere una costante', 'm', "esige(arr not in self.costanti, f", "esige(nome == 'SEND' or arr not in self.costanti, f"),
@@ -131,6 +131,35 @@ GUASTI = [
      "for d in self.p.derivati if not set(dict(registri)) & set(self.p.pacchi) else []:  "),
     ('numero di corsa a 17 bit', 'm', "BIT_K, BIT_CORSA = 32, 16", "BIT_K, BIT_CORSA = 32, 17"),
     ('numero di Vcycle a 33 bit', 'm', "BIT_K, BIT_CORSA = 32, 16", "BIT_K, BIT_CORSA = 33, 16"),
+    ('l\'host smette di mandare appena vede la fermata', 'm', "or not self.uscite_buone(k - 1):",
+     "or not self.uscite_buone(k - 1) or p.voli == 2 and self.parole.get(k - 1, 0) & self.maschera:"),
+    ('l\'host tiene le parole della corsa prima', 'm', "self.parole = {}  ", "self.parole = getattr(self, 'parole', {})  "),
+    ('l\'host accetta la parola di una corsa vecchia', 'm', "                    if valido and x['tipo'] == 'fermata':\n",
+     "                    if x['tipo'] == 'fermata':\n                        k = vicino(k, self.k_host, BIT_K)\n"),
+    ('ingressi fermi creduti buoni dopo un ripristino', 'm', "        self.pronti = self.senza_ingressi                       # la foto",
+     "        pass  # la foto"),
+    ('ingressi fermi creduti buoni in una macchina nuova', 'm', "self.pronti = not any(x['tipo'] == 'ingresso' for x in prog.lotti)", "self.pronti = True"),
+    ('ingressi fermi creduti buoni dopo una corsa a flusso', 'm', "self.pronti = self.fermi or self.senza_ingressi", "self.pronti = True"),
+    ('ingressi fermi scritti solo nel primo lotto', 'm', "        for x in self.p.lotti:\n            if x['tipo'] == 'ingresso':",
+     "        for x in [x for x in self.p.lotti if x['tipo'] == 'ingresso'][:1]:\n            if True:"),
+    ('LST in una parola di nessuna memoria', 'm', "x['base'] <= ind < x['fine'] for x in p.mem", "ind >= 0 for x in p.mem"),
+    ('copie larghe guardate solo nella prima parola', 'm', "for p, q in zip(copia, x['padrone'])), f'{n}: copia e",
+     "for p, q in list(zip(copia, x['padrone']))[:1]), f'{n}: copia e"),
+    ('copie: guardata solo la prima', 'm', "            for copia in x['copie']:\n                esige(all(base",
+     "            for copia in x['copie'][:1]:\n                esige(all(base"),
+    ('fermata: contati i lotti senza vedere i doppioni', 'm', "len(f) == self.F + 1 and set(f) == {*range(self.F), 'host'}", "len(f) == self.F + 1"),
+    ('uscita con una parte sola delle parole nei lotti', 'm', "in ({0}, {1}), f'uscita", "in ({0}, {1}, {0, 1}), f'uscita"),
+    ('derivato con l\'indirizzo in un pezzo rifiutato', 'm', "n = self.pacchi[a[1]]['registro'] if a[1] in self.pacchi else a[1]", "n = a[1]"),
+    ('tabella delle funzioni del primo core per tutti', 'm', "p.core[(f, c)]['tabella']), L)", "next(iter(p.core.values()))['tabella']), L)"),
+    ('LLD dopo la LST del suo Vcycle con V = 2', 'm', "k - 1) < k, f'{dove}: legge la memoria", "k - 1) < k or p.voli == 2, f'{dove}: legge la memoria"),
+    ('uscita riletta nel Vcycle dopo', 'm', "if campo == RIPORTO.get(nome) or base not in p.posti_stato:",
+     "if campo == RIPORTO.get(nome) or base not in p.posti_stato | p.posti_uscita:"),
+    ('fine del lotto presa dall\'ultima voce', 'm', "fine = max(fine, invii[cas] + self.L)", "fine = invii[cas] + self.L"),
+    ('deposito largo: nelle copie solo la parola bassa', 'm', "            self._scrivi_posti(posti, val, j)\n",
+     "            self._scrivi_posti(posti, val if posti is x['padrone'] else val & M16, j)\n"),
+    ('bit accesi guardati solo nella parola 0 di un\'uscita', 'm', "esige(v >> max(0, self.p.uscite[nome]['w'] - 16 * q) == 0,",
+     "esige(q or v >> self.p.uscite[nome]['w'] == 0,"),
+    ('al più 15 condizioni', 'm', "<= 16, 'condizioni", "<= 15, 'condizioni"),
     ('LUT nominata come nello stadio 0', 'gg', "st = q.s // II", "st = 0 if q.nome == 'LUT' else q.s // II",
      "st, v = x.s // II, dict(x.v)", "st, v = 0 if x.nome == 'LUT' else x.s // II, dict(x.v)"),
     ('regola §2.5 tolta: stato singolo scritto nello stadio 0', 'mg', "esige(ultimo, f'{dove}: scrive il posto singolo",
@@ -174,11 +203,13 @@ def prova(lavoro):
     def tempo(*_a):
         raise TimeoutError(f'non finisce in {TEMPO} s')
     signal.signal(signal.SIGALRM, tempo)
-    signal.alarm(TEMPO)                                         # le prove sane finiscono in molto meno
+    signal.alarm(TEMPO if prog > 45 else TEMPO // 2)                                         # le prove sane finiscono in molto meno
     for f in prove_v4.PROVE[-1:] if solo_caso else prove_v4.PROVE:      # solo_caso: la regola serve davvero?
         try:
             f(prog) if f is prove_v4.prova_caso else f()
-        except Exception as e:                                  # noqa: BLE001  (qualunque errore è un guasto preso)
+        except TimeoutError as e:                               # non è un guasto preso: nessuna prova ha detto di no
+            return nome, 'NON FINISCE ' + str(e)
+        except Exception as e:                                  # noqa: BLE001  (ogni altro errore è un guasto preso)
             return nome, f'{f.__name__}: {type(e).__name__} {str(e)[:90]}'
     return nome, None
 
@@ -196,17 +227,18 @@ def main():
         lavori.append((f'controllo tolto, r. {riga}', MODELLO[:q] + '(lambda *_a: None)(' + MODELLO[q + 6:], GENERA, 45, False))
     with multiprocessing.get_context('spawn').Pool(n, maxtasksperchild=1) as pool:
         esiti = list(pool.imap(prova, lavori, chunksize=1))
+    esiti = [(nome, None if e and e.startswith('NON FINISCE') else e, e) for nome, e in esiti]
     presi = [x for x in esiti[:quanti] if x[1]]
-    for nome, e in esiti[:quanti]:
-        print(('PRESO     ' if e else 'NON PRESO ') + nome + (f'  [{e}]' if e else ''))
+    for nome, preso, e in esiti[:quanti]:
+        print(('PRESO     ' if preso else 'NON PRESO ') + nome + (f'  [{e}]' if e else ''))
     print(f'guasti delle regole: {len(presi)} presi su {quanti}')
     resto = esiti[quanti:]
-    liberi = [x[0] for x in resto if not x[1]]
-    print(f'controlli tolti uno alla volta: {len(resto) - len(liberi)} visti da una prova su {len(resto)}')
+    print(f'controlli tolti uno alla volta: {sum(bool(x[1]) for x in resto)} visti da una prova su {len(resto)}')
     righe = MODELLO.split('\n')
-    for x in liberi:
-        k = int(x.split()[-1])
-        print(f'  non visto, r. {k}: {righe[k - 1].strip()[:110]}')
+    for nome, preso, e in resto:
+        if not preso:
+            k = int(nome.split()[-1])
+            print(f'  {"senza, la prova non finisce" if e else "non visto"}, r. {k}: {righe[k - 1].strip()[:110]}')
     sys.exit(len(presi) != quanti)
 
 

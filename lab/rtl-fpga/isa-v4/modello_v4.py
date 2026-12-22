@@ -132,6 +132,9 @@ class Programma:
         for n, x in self.pacchi.items():                        # §8: un registro RTL che è un pezzo di un altro
             esige(n not in self.registri and x['w'] >= 1 and 0 <= x['bit'] <= self.registri[x['registro']]['w'] - x['w'],
                   f'{n}: pezzo fuori dal suo registro')
+            for m, z in self.pacchi.items():
+                esige(m == n or z['registro'] != x['registro'] or z['bit'] + z['w'] <= x['bit'] or x['bit'] + x['w'] <= z['bit'],
+                      f'pezzi {m} e {n} sovrapposti')
         self._derivati()
         self.costanti = {(f, c, r) for (f, c), k in self.core.items() for r, _v in k['init']
                          if (f, c, r) not in self.posti_stato}
@@ -233,6 +236,7 @@ class Programma:
             esige(arr not in self.costanti, f'{dove}: scrive la costante {arr}')
             base = arr[:2] + (arr[2] & ~1,) if self.doppio(*arr) else arr
             if base in self.posti_stato or base in self.posti_uscita:
+                esige(base not in self.scritti, f'{dove}: scrive {base} due volte nello stesso Vcycle (§2.4)')
                 self.scritti.add(base)
                 if self.voli == 2 and self.doppio(*arr):
                     # nome con la copia del Vcycle dell'istruzione: S(k+1) per lo stato, O(k) per le uscite
@@ -527,6 +531,8 @@ class Fpga:
             esige(ind < p.W, f'{dove}: indirizzo {ind} fuori dalla memoria')
             self.mvolo[(c, ind)] = T + L
             if cv & 1:
+                esige(any((x['fpga'], x['core']) == (f, c) and x['base'] <= ind < x['fine'] for x in p.memorie.values()),
+                      f'{dove}: scrive la parola {ind}, che non è di nessuna memoria (§2.5)')
                 esige(self.mletto.get((c, ind), k) <= k, f'{dove}: un Vcycle dopo ha già letto questa parola (§2.4)')
                 self.mscritto[(c, ind)] = k
                 self.effetti[n + L].append(('m', c, ind, b))
@@ -555,6 +561,8 @@ class Macchina:
         self.code, self.sfalsa = code, sfalsa
         self.fpga = [Fpga(self, f) for f in range(prog.F)]
         self.n, self.corsa_n, self.in_corsa = 0, corsa_n, False
+        self.pronti = not any(x['tipo'] == 'ingresso' for x in prog.lotti)      # ingressi fermi già scritti (§5.5)
+        self.senza_ingressi = self.pronti
         self._numero_di_corsa()
         self.viaggio = defaultdict(list)                        # coda -> [(arrivo, lotto, corsa, k, valori)]
         self.transito = defaultdict(int)                        # lotto -> copie partite di cui non è tornato il credito
@@ -636,13 +644,13 @@ class Macchina:
         """ingressi: funzione Vcycle -> {nome: valore} (a flusso) oppure None (restano fermi). reattivo: funzione
         (Vcycle, uscite del Vcycle prima) -> ingressi. In `parola` resta la fermata dell'ultimo Vcycle (§2.6). Torna {Vcycle: {(uscita, parola): valore}} dei Vcycle fatti."""
         p, j0 = self.p, self.j
-        esige(N >= 1, 'corsa di 0 Vcycle')
+        esige(1 <= N < 1 << BIT_K, 'corsa di 0 Vcycle, o N più largo di 32 bit')
         esige(0 <= maschera <= M16, 'maschera più larga di 16 bit')
         esige(not maschera or p.ferma, 'maschera in un programma senza fermata (§2.6)')
         esige(reattivo is None or p.reattivo or N == 1, 'host reattivo con un programma che non lo regge (§5.5)')
         self.N, self.maschera, self.fermi = N, maschera, ingressi is None and reattivo is None
-        esige(not self.fermi or all(len(set(self.fpga[x['a']].K[c][q])) == 1 for x in p.lotti if x['tipo'] == 'ingresso'
-                                    for z in x['voci'] for c, q in z['posti']), 'ingressi fermi non scritti nelle due copie (§5.5)')
+        esige(not self.fermi or self.pronti, 'ingressi fermi da scrivere prima della corsa (§5.5)')
+        self.pronti = self.fermi or self.senza_ingressi         # una corsa a flusso li copre
         self.corsa_n += 1
         self.in_corsa = True
         self.uscite, self.mancano_uscite, self.k_host, self.j0 = {}, {}, j0, j0
@@ -775,6 +783,7 @@ class Macchina:
     def scrivi_ingressi_fermi(self, valori):
         """§5.5: per una corsa a ingressi fermi l'host scrive tutte e due le copie."""
         self.j                                                  # a motore non fermo è un errore
+        self.pronti = True
         for x in self.p.lotti:
             if x['tipo'] == 'ingresso':
                 for z in x['voci']:
@@ -805,6 +814,7 @@ class Macchina:
     def ripristina(self, foto):
         """§6.4: prima j, perché i depositi vanno nella copia di j. I derivati sono registri con un nome: già giusti."""
         self.j                                                  # a motore non fermo è un errore
+        self.pronti = self.senza_ingressi                       # la fotografia non li ha (§6.4)
         for g in self.fpga:
             g.j = foto['j']
         self._numero_di_corsa()
@@ -820,8 +830,12 @@ class Macchina:
         j si può riempire a caso, e ogni copia di cassetta di j + 1 anche, senza cambiare niente."""
         j, p = self.j, self.p
         salvi = {(f, c, self._posto(f, c, r, j)) for f, c, r in p.posti_stato} | p.costanti
+        self.pronti = self.senza_ingressi
         for g in self.fpga:
             for c in g.nuclei:
+                nomi = {q for x in p.memorie.values() if (x['fpga'], x['core']) == (g.f, c) for q in range(x['base'], x['fine'])}
+                for q in set(range(p.W)) - nomi:                # parole di nessuna memoria (§2.5)
+                    g.M[c][q] = self.rnd.getrandbits(16)
                 for r in range(p.R):
                     if (g.f, c, r) not in salvi:
                         g.V[c][r], g.C[c][r] = self.rnd.getrandbits(16), self.rnd.getrandbits(1)

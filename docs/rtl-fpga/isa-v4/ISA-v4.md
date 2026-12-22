@@ -1,7 +1,6 @@
 # Contratto ISA del motore, versione 4: due Vcycle in volo (22/12/2026)
 
-Stato: **proposta scritta e provata su un modello, non ancora adottata. Revisione NON ancora pulita dopo 5 giri: resta 1
-rilievo alto, una frase di §5.5 (vedi §14).** Il core e il modello C++ di oggi seguono la
+Stato: **proposta scritta e provata su un modello, non ancora adottata** (revisione: §14). Il core e il modello C++ di oggi seguono la
 versione 2 (`contratti/ISA.md`), che resta valida e non è stata toccata; il compilatore vero scrive ancora la versione 1
 (`compila.py` r. 173). Lavoro del piano:
 `PIANO-v4.md` r. 302 (ISA v4) e decisione D4 (r. 759: core subito, v4 scritta in parallelo).
@@ -21,9 +20,10 @@ versione 2 (`contratti/ISA.md`), che resta valida e non è stata toccata; il com
     Vcycle, 457 hanno istruzioni nei due stadi;
   - un banco di prova con memoria, che risponde alle uscite: 321 programmi, 142 fermate prima di N, depositi. Non vede mai
     un Vcycle che poi si butta (§5.5);
-  - 105 guasti messi apposta su regole del contratto, 105 presi; 147 usi sbagliati fatti a mano, tutti rifiutati con
-    l'errore giusto; tolto uno alla volta ognuno dei 96 controlli del modello, 89 fanno fallire una prova (gli altri 7
-    sono controlli del modello su sé stesso: nessun programma accettato li ha fatti scattare);
+  - 125 guasti messi apposta su regole del contratto, 125 presi; 161 usi sbagliati fatti a mano, tutti rifiutati con
+    l'errore giusto; tolto uno alla volta ognuno dei 99 controlli del modello, 90 fanno fallire una prova e per 2 la
+    prova non finisce più (gli altri 7 sono controlli del modello su sé stesso: nessun programma accettato li ha fatti
+    scattare);
   - le regole che evitano i blocchi (§5.1, §5.5) servono davvero: senza, la macchina si blocca; con le regole, mai;
   - la durata minima di una pausa (§5.3) è quella giusta: con un ciclo in meno due messaggi si scontrano (tori 3 × 2
     e 4 × 3);
@@ -102,7 +102,8 @@ cui comincia il Vcycle k, O(k) le uscite del Vcycle k.
 - Un posto **singolo** ha un registro solo, fuori dalle zone doppie.
 - Un posto **doppio** ha nella mappa un nome pari b. S(k) e O(k) stanno nel registro fisico b + (k mod 2). Il programma lo
   riscrive a **ogni** Vcycle, anche se il valore non cambia: se no un Vcycle su due legge la copia vecchia.
-- Chi scrive il padrone di una parola scrive anche tutte le sue copie, nello stesso Vcycle.
+- Un posto di architettura si scrive **una volta sola** per Vcycle: con due scritture, il Vcycle dopo potrebbe leggere il
+  valore provvisorio. Chi scrive il padrone di una parola scrive anche tutte le sue copie, nello stesso Vcycle.
 - Quindi chi scrive un posto doppio usa questo nome:
 
   | | stadio 0 | ultimo stadio, V = 2 |
@@ -121,8 +122,10 @@ Con V = 2, quando il motore si ferma, un Vcycle è a metà: ha fatto lo stadio 0
 rifarà da capo. Per poterlo fare:
 - lo stadio 0 non scrive mai un posto singolo, né la copia di un posto doppio che serve ancora, né la memoria (`LST`
   sta nell'ultimo stadio);
-- un valore che passa da un Vcycle al successivo passa solo da un posto di **stato**, dalla memoria o dalla cassetta. Da
+- un valore che passa da un Vcycle al successivo passa solo da un posto di **stato**, da una memoria RTL o dalla cassetta. Da
   un'uscita no: nel programma non si rilegge nel Vcycle dopo;
+- una `LST` con il predicato a 1 scrive solo parole di una memoria con un nome (§8): la fotografia salva solo quelle. Una
+  `LLD` può leggere qualunque parola, ma quelle senza nome non hanno un valore che conta;
 - passa solo il valore V: il **riporto** C di un posto di stato si legge solo nello stesso Vcycle che l'ha
   scritto, perché il deposito e la fotografia (§6) non lo conservano;
 - una **costante** (un registro con un valore iniziale che non è un posto di architettura) sta fuori dalle zone doppie e
@@ -158,6 +161,17 @@ Senza questo, il Vcycle rifatto userebbe in silenzio i valori di quello buttato.
    dell'ultimo Vcycle. Il motore è fermo quando lo sono tutte.
 5. Da fermo il numero j è quello del prossimo Vcycle, uguale in tutte le FPGA. Lo stato è esattamente S(j) e O(j − 1):
    **la fermata arriva al ciclo giusto, non a quello dopo**.
+
+**Finire prima di N.** N sta in 32 bit e, una volta partita la corsa, non si cambia. Se a decidere è il banco di prova (fine
+del test, un deposito scelto guardando O(k)), ci sono due modi:
+- un ingresso da 1 bit in più, `basta`, che il compilatore mette in una condizione della fermata. L'host lo manda a 1 nel
+  gruppo dell'ultimo Vcycle che vuole, e il motore si ferma lì, con lo stato giusto (provato con N = 2^32 − 1).
+  Con V = 2 manda ancora un gruppo, qualunque. Un banco che
+  decide guardando O(k) può fermarsi al più presto con il Vcycle k + 1;
+- corse corte. È l'unico modo con gli ingressi fermi, perché durante la corsa l'host non manda niente.
+
+L'host non smette mai di mandare gruppi finché il motore non si ferma: se smette, il motore lo aspetta per sempre. Un motore
+rimasto così si recupera solo ricaricando la FPGA.
 
 Costo: una corsa di N Vcycle dura N + V − 1 periodi. Con V = 2 un solo Vcycle costa due periodi.
 
@@ -259,8 +273,9 @@ periodo j:
 - **Ingressi a flusso:** l'host manda un gruppo per Vcycle. Con V = 2 manda un gruppo in più, quello del Vcycle che si
   butta: può avere qualunque valore che stia nella larghezza. Alla corsa dopo manda quello vero.
 - **Ingressi fermi:** prima della corsa l'host scrive lo stesso valore nelle due copie e il motore non aspetta
-  ingressi. È la regola del "corri da solo" che il piano teneva per la versione 3: se si adotta la v4, la v3 non serve
-  come versione a sé.
+  ingressi. Valgono anche per le corse ferme dopo; si riscrivono dopo una corsa a flusso, un caricamento o un ripristino.
+  È la regola del "corri da solo" che il piano teneva per la versione 3: se si adotta la v4, la v3 non serve come versione
+  a sé.
 - **Uscite:** l'host le svuota sempre, anche mentre aspetta di mandare gli ingressi. Se prima manda tutto e poi legge, la
   macchina si blocca (MISURATO: 116 programmi su 116).
 - **Host reattivo** (gli ingressi di k + 1 dipendono dalle uscite di k, come in un banco di prova vero): la corsa non si
@@ -269,6 +284,9 @@ periodo j:
   blocca, né con la pausa né a clock fermo; dei 22 che non la rispettano si bloccano tutti a clock fermo, 20 con la
   pausa). Se non vale, l'host fa corse da N = 1 (con il gruppo in più a caso) o usa un programma con V = 1. Per
   non rallentare serve di più: fra i due punti devono starci L e due scambi, l'uscita che va e l'ingresso che torna.
+  Con V = 2 e una maschera diversa da 0 conta anche la fermata (qui sotto): s_f + L + due scambi < 2 · VCPL + la prima
+  scadenza degli ingressi, con s_f il ciclo del suo `XSEND`. Una fermata calcolata tardi può costare fino a 1,39 volte, quasi
+  tutto il guadagno (MISURATO sul modello, `gstack/09` M2): il compilatore la mette presto.
 - **Quando un'uscita è buona.** Una corsa che parte da j0 con V = 2 fa anche un pezzo del Vcycle j0 + N: le sue uscite,
   se arrivano, non si danno mai al banco. Con una maschera diversa da 0 c'è di più: le uscite di k possono partire prima
   che si sappia se k − 1 ha fermato il motore, e un banco di prova non torna indietro. Quindi l'host dà O(k) al banco
@@ -276,11 +294,21 @@ periodo j:
   - k è il primo Vcycle della corsa, oppure
   - ha la parola della fermata di k − 1, e in AND con la maschera vale 0.
 
-  **[Frase da correggere: §14, punto 1.]** Se non vale 0, O(k) non si dà a nessuno e non parte nessun altro gruppo. Il gruppo di ingressi di j già calcolato si
-  tiene e si rimanda uguale alla corsa dopo. Non può bloccarsi: la fermata di k − 1 parte almeno L + X cicli prima della
-  fine del periodo k (§5.4), e gli ingressi di k + 1 servono dopo. Senza questa regola il banco vede un Vcycle che non
-  c'è stato (MISURATO, `gstack/07b`: 28 fermate su 57). Con V = 1 non serve.
-- L'host butta le uscite con numero ≥ j dopo la fermata: sono del Vcycle buttato.
+  Se non vale 0, O(k) non si dà a nessuno e non parte nessun gruppo **dopo quello di k**. Il gruppo di k invece **deve
+  partire lo stesso**, anche se la parola arriva prima di O(k − 1): il periodo k, che chiude il Vcycle k − 1, lo aspetta.
+  Quando O(k − 1) arriva l'host lo calcola come sempre e lo manda. Il motore si ferma con j = k, e quel gruppo è già quello
+  giusto per la corsa dopo.
+
+  Non può bloccarsi: il gruppo di k non dipende dalla parola di k − 1, e quello di k + 1 serve solo se il motore va avanti.
+  In quel caso la fermata di k − 1 è partita almeno L + X cicli prima della fine del periodo k (§5.4), e gli ingressi di k + 1
+  servono dopo. Senza questa regola il banco vede un Vcycle che non c'è stato (MISURATO, `gstack/07b`: 28 fermate su 57).
+  Con V = 1 non c'è niente da aspettare: O(k) parte solo se k − 1 non ha fermato il motore.
+- **Gruppi già calcolati.** Con V = 1 e con V = 2, quando il motore si ferma l'host può avere già gruppi del Vcycle j e dei
+  Vcycle dopo. Li tiene **tutti** e li rimanda uguali nella corsa dopo: al banco un gruppo si chiede una volta sola, perché
+  chi genera gli stimoli può avere una memoria (numeri a caso, una coda). Fa eccezione un gruppo mandato con un valore
+  qualunque (quello in più): il gruppo vero di quel Vcycle si calcola nella corsa dopo.
+- **Dopo la fermata** l'host butta le uscite **e le parole della fermata** con numero ≥ j, anche quelle già arrivate: sono
+  del Vcycle buttato. Una parola vecchia tenuta per buona fa vedere al banco un Vcycle buttato nella corsa dopo.
 
 ### 5.6 Fra una corsa e l'altra
 - L'host avvia una corsa solo quando tutte le FPGA sono ferme **e** ha ricevuto tutte le uscite e le parole della fermata
@@ -319,7 +347,8 @@ Sostituisce il testo proposto in `fase3/CL-bozza.md` ("Testo proposto per l'ISA"
    riempiendoli di valori a caso prima di ripartire). Il **ripristino**, in quest'ordine: carica il programma con le sue
    costanti, scrive j e il numero di corsa in ogni FPGA, poi i registri (derivati compresi: hanno un nome anche loro), le
    uscite nella copia di j − 1 e le memorie. Prima j, perché decide la copia.
-   La memoria del banco di prova e il gruppo di ingressi già calcolato per j stanno nell'host: la fotografia non li ha.
+   La fotografia non ha quello che sta nell'host: la memoria del banco di prova, i gruppi di ingressi già calcolati e il
+   valore degli ingressi fermi, che vanno riscritti (§5.5).
 
 ## 7. Codifica
 - `u` è il bit 0, tranne in `LLD` (bit 15: lì il bit 0 è di `#base`). In v2 quei bit valevano sempre 0.
@@ -329,7 +358,7 @@ Sostituisce il testo proposto in `fase3/CL-bozza.md` ("Testo proposto per l'ISA"
 ## 8. File del programma
 Come in v2, con questi cambi nel JSON:
 - `isa` = 4; `voli`, `Rnd`, `Cp`, `X`, `Q`; per ogni core `Rd` e `cassetta` (posto, valore di S(0));
-- `scambi` diventa `lotti`: lista di {`tipo`, `da`, `a`, `scadenza` (solo stato e ingresso), `voci`}; l'indice nella lista
+- `scambi` diventa `lotti` (l'host in `da` e `a` si scrive `"host"`): lista di {`tipo`, `da`, `a`, `scadenza` (solo stato e ingresso), `voci`}; l'indice nella lista
   è il numero del lotto. Una voce ha:
   - `casella`: chi la riempie (non per un ingresso);
   - `stato`, `ingresso` o `uscita`, secondo il tipo: [nome, parola], che cosa porta. La fermata non ce l'ha;
@@ -341,7 +370,7 @@ Come in v2, con questi cambi nel JSON:
 - `ingressi`: solo la larghezza. I posti di cassetta di un registro o di un ingresso si ricavano dalle voci dei lotti:
   stanno scritti una volta sola;
 - `pacchi`: per ogni registro RTL messo dentro un altro, {`registro`, `bit`, `w`}: dov'è il suo bit più basso e quanto è
-  largo;
+  largo. Due pezzi non si sovrappongono;
 - `derivati`: lista di {`registro`, `memoria`, `nodi`, `indirizzo`}, in ordine di dipendenza: un indirizzo non legge un
   derivato che viene dopo, né sé stesso. `nodi` è il cono dell'indirizzo, che `anticipa.py` ha già in mano: una lista di
   [operazione FNX-IR, larghezza, argomenti, interi], in ordine. Un argomento, e `indirizzo`, è ["r", nome del registro],
@@ -433,9 +462,7 @@ motivo: 13 g di lavoro gratis contro 299 € e 14 g.
 | Se la pausa arriva a 96 core nello stesso ciclo | la sintesi |
 
 ## 14. Revisione
-**Esito: NON PULITO dopo 5 giri.** Le due skill gstack dicono PULITO al giro 5; il revisore esterno trova ancora 1 alto. Per la
-regola del progetto dopo 5 giri ci si ferma e si dice a Mirco che cosa resta. Le correzioni qui sotto **non sono ancora
-applicate**.
+**Giro 6 in corso.**
 
 Un giro = skill gstack 1.113.1.0 `plan-eng-review` sul contratto, skill `review` completa (`--all-specialists`) su modello e
 prove, e un revisore esterno: un'altra istanza di Claude (Codex non è installato), nuova a ogni giro, che riceve solo i file e
@@ -447,25 +474,4 @@ la domanda. Rapporti in `gstack/`. Voti: critici / alti / medi / bassi, solo ril
 | 2 | 0 / 2 / 1 / 4 | 0 / 1 / 5 / 6 | 0 / 1 / 3 / 1 | corretto |
 | 3 | 0 / 0 / 2 / 3 PULITO | 0 / 0 / 5 / 4 PULITO | 0 / 1 / 2 / 2 | corretto |
 | 4 | 0 / 0 / 1 / 3 PULITO | 0 / 0 / 2 / 3 PULITO | 0 / 1 / 1 / 3 | corretto |
-| 5 | 0 / 0 / 2 / 1 PULITO | 0 / 0 / 2 / 3 PULITO | **0 / 1 / 2 / 1 NON PULITO** | da correggere |
-
-### Che cosa resta, e come si corregge
-
-| N. | Voto | Rilievo provato | Correzione |
-| --- | --- | --- | --- |
-| 1 | ALTO | §5.5: "non parte nessun altro gruppo" dopo una fermata. Un host che la segue alla lettera non manda il gruppo di k, che il periodo k aspetta: 28 corse bloccate su 95. Il modello fa la cosa giusta: 0 su 95 (`09b` A1) | "non parte nessun gruppo **dopo k**; quello di k parte lo stesso". Più il guasto nelle prove |
-| 2 | MEDIO | §5.5: dopo una fermata l'host tiene solo il gruppo di j. Con ingressi a flusso ne ha già altri, fino a j + 6: un banco con memoria li perde (`09b` M1) | tenere tutti i gruppi da j in poi, con V = 1 e V = 2 |
-| 3 | MEDIO | §2.6: l'host non può finire una corsa prima di N, e la larghezza di N non è scritta (`09b` M2) | scrivere la larghezza di N e la via d'uscita (gruppi qualunque fino a N, o corse corte); un comando "basta" si valuta con il core |
-| 4 | MEDIO | §5.5: prima della corsa dopo l'host butta anche le **parole della fermata** da j in poi, non solo le uscite. Se no il banco può vedere un Vcycle buttato: 13 casi su 40 (`09` M1) | una frase, il caso minimo e due guasti |
-| 5 | MEDIO | §5.5, "per non rallentare": manca l'attesa della parola della fermata. Può costare fino a 1,39 volte, quasi tutto il guadagno (`09` M2) | aggiungere: s_f + L + due scambi < 2 · VCPL + la prima scadenza degli ingressi |
-| 6 | MEDIO | §2.4: due scritture dello stesso posto di stato nello stesso Vcycle passano il controllo, e il risultato dipende dalle corse (`10` M1) | "un posto di stato si scrive una volta sola per Vcycle", e il controllo nel caricatore (provato in copia: nessun programma giusto rifiutato) |
-| 7 | MEDIO | `guasti_v4.py` conta come preso anche un guasto che non finisce in 60 s (`10` M2). Nell'uscita salvata non succede: 105 su 105 resta | esito a parte "non finisce", limite più lungo |
-| 8 | BASSO | §6.4: gli ingressi fermi non sono nella fotografia; chi non li riscrive riparte con 0 (`09b` B1, `10` B2) | una frase e un controllo |
-| 9 | BASSO | §2.5: un valore può passare di Vcycle in una parola di memoria senza nome, e la fotografia lo perde (`10` B3) | "memoria con un nome nella mappa", e il controllo |
-| 10 | BASSO | 15 regole che si possono indebolire senza che una prova se ne accorga; il modello di oggi le rispetta (`09` B1, `10` B1) | le prove a mano, già descritte nei rapporti |
-
-### Tempo
-Stima del piano: 2,5 g. Tempo vero: 3 h circa, 5 giri di revisione compresi (22/12, 07:00-10:05 UTC). È molto sotto il 30 % di
-scarto ammesso: per la regola del progetto il lavoro si tratta come "da junior" e si rivede da capo. Tutti e 5 i giri hanno
-rivisto il contratto e il codice interi, non solo le correzioni; l'ultimo non è pulito, quindi la regola **non è ancora
-soddisfatta**.
+| 5 | 0 / 0 / 2 / 1 PULITO | 0 / 0 / 2 / 3 PULITO | **0 / 1 / 2 / 1 NON PULITO** | corretto (10 punti distinti) |

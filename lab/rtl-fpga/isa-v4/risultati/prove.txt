@@ -5,6 +5,11 @@ ok prova_larghezze
 ok prova_numero_di_corsa
 ok prova_fra_corse
 ok prova_banco
+ok prova_fermi
+ok prova_parola_vecchia
+ok prova_basta
+ok prova_rallenta
+ok prova_stimoli
 ok prova_pausa_minima
 ok prova_host_bloccato
 ok prova_code
@@ -30,7 +35,7 @@ ok prova_caso
   istruzioni: 47958
   non entra: 4
   pausa minima: 1
-  pause: 2056352
+  pause: 2048754
   programmi: 856
   programmi a clock fermo: 172
   programmi che fanno il giro dei numeri: 243
@@ -39,7 +44,8 @@ ok prova_caso
   programmi con V = 2: 458
   programmi con istruzioni in tutti e due gli stadi: 457
   programmi con letture anticipate: 242
-  regole strette provate: 147
+  regole strette provate: 161
+  stimoli già presi oltre la fermata: 99
   temporanei in doppia copia: 1248
   una coda sola per FPGA: bloccati: 17
   una coda sola per FPGA: programmi: 86
