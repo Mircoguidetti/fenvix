@@ -109,7 +109,11 @@ for Z in $ZONE; do
   if OUT=$(aws ec2 run-instances "${ARGS[@]}" --dry-run 2>&1); then :; fi
   case "$OUT" in *DryRunOperation*) ;; *OptInRequired*) echo "ERRORE: manca l'abbonamento Marketplace all'immagine"; exit 1;;
     *) echo "ERRORE (prova a secco, $Z): $OUT"; exit 1;; esac
-  if OUT=$(aws ec2 run-instances "${ARGS[@]}" --query 'Instances[0].InstanceId' --output text 2>&1); then ID=$OUT; echo "  $Z: accesa"; break; fi
+  E=$(mktemp)
+  if OUT=$(aws ec2 run-instances "${ARGS[@]}" --query 'Instances[0].InstanceId' --output text 2>$E); then rm -f $E
+    [[ "$OUT" =~ ^i-[0-9a-zA-Z]+$ ]] || { echo "ERRORE: AWS ha acceso una macchina ma il suo nome non si legge ('$OUT'): cercala in EC2 > Istanze con l'etichetta fnx-prova=fase3-p10 e terminala"; exit 1; }
+    ID=$OUT; echo "  $Z: accesa"; break; fi
+  OUT="$OUT $(cat $E)"; rm -f $E
   case "$OUT" in *InsufficientInstanceCapacity*|*Unsupported*) echo "  $Z: nessun posto ($OUT), provo la zona seguente";;
     *VcpuLimitExceeded*) echo "ERRORE: quota delle macchine Standard insufficiente (servono 16 vCPU: c'è un'altra macchina Standard accesa?)"; exit 1;;
     *) echo "ERRORE: $OUT"; exit 1;; esac
@@ -143,7 +147,10 @@ for i in $(seq 1 $((AVVIO_MIN*2))); do
     if grep -qF 'FNX|FINE|' <<<"$C"; then echo "ERRORE: la corsa si è fermata subito:"; grep -a 'FNX|' <<<"$C" | sed 's/^.*FNX|/FNX|/'
       echo "Lancia raccogli.sh adesso (termina la macchina)."; exit 1; fi
     echo "CORSA PARTITA dopo $((i/2)) min."
-    echo "Lancia raccogli.sh (stesso FNX_SHA, con export) dalle $(ora $PRESTO_MIN): prima la corsa non può essere finita."
+    echo "Se va tutto bene la corsa finisce dalle $(ora $PRESTO_MIN) in poi: lancia raccogli.sh (stesso FNX_SHA, con export) da quell'ora."
+    echo "Se qualcosa si ferma presto (XSIM o la sintesi che non compilano) la corsa finisce prima e la macchina resta accesa"
+    echo "senza lavoro (0,94 euro l'ora): per non pagarle, lancia raccogli.sh anche fra circa 2 ore ($(ora 120)); se la corsa"
+    echo "non è finita non tocca niente."
     echo "Ora limite: $(ora $LIMITE_MIN). Se raccogli.sh dice 'non ancora finita', rilancialo dopo un'ora o due; dall'ora limite"
     echo "rilancialo appena finisce, fino a $(ora $((TETTO_MIN + AVVIO_MIN))): dopo la macchina si cancella da sola e le righe si perdono."
     exit 0; fi

@@ -1,11 +1,11 @@
-nomi: uscita 0, atteso passa, come atteso: si, 387 s
-nomi-rotto: uscita 0, atteso passa, come atteso: si, 407 s
-largo: uscita 0, atteso passa, come atteso: si, 60 s
-largo-piu: uscita 0, atteso passa, come atteso: si, 93 s
-segno: uscita 0, atteso passa, come atteso: si, 49 s
-x: uscita 0, atteso passa, come atteso: si, 49 s
-vecchio: uscita 0, atteso passa, come atteso: si, 89 s
-pico: uscita 0, atteso passa, come atteso: si, 798 s
+nomi: uscita 0, atteso passa, come atteso: si, 405 s
+nomi-rotto: uscita 0, atteso passa, come atteso: si, 418 s
+largo: uscita 0, atteso passa, come atteso: si, 71 s
+largo-piu: uscita 0, atteso passa, come atteso: si, 112 s
+segno: uscita 0, atteso passa, come atteso: si, 50 s
+x: uscita 0, atteso passa, come atteso: si, 48 s
+vecchio: uscita 0, atteso passa, come atteso: si, 136 s
+pico: uscita 0, 904 s, atteso passa, come atteso: si (rifatto da solo in pico-2: la corsa di rifai_g12.sh è stata fermata dal limite di 30 minuti dei comandi in fondo, durante questo passo)
 --- prova_nomi
 a mano: `a.b` con `a/b` presente si ferma (nome ambiguo: a.b e a/b sono due nomi diversi); `a/b` è il registro 2, `a.b` esatto il registro 1; ingresso, registro e uscita `x` e registro `in:x`: voci 0, 1, 3, 2, separate
 largo: F = 1, k = 4, core 4, scambi 0
@@ -14,10 +14,10 @@ largo-2fpga: F = 2, k = 2, core 4, scambi 0
 largo-2fpga: 29 nomi uguali fra C++ e Python (11 ingressi, 8 registri di cui 0 letti dalla fotografia, 1 copie di registri, 9 uscite, 1 memorie); 200 cicli: 6600 letture uguali a veloce, ingressi scritti da C++ con lo stesso stato, 123 scritture di registri con lo stato uguale all'interprete a ogni ciclo; 0 nomi con il percorso trovati anche con i punti; errori: nome sconosciuto: nome_che_non_esiste | q7: bit accesi sopra la larghezza 7 | q7: è un'uscita, la calcola il Vcycle | mem: il motore non ha una funzione C per scrivere le memorie (serve fnxm_scrivi_m)
 gerarchia: F = 1, k = 1, core 1, scambi 0
 gerarchia: 10 nomi uguali fra C++ e Python (4 ingressi, 2 registri di cui 0 letti dalla fotografia, 0 copie di registri, 2 uscite, 2 memorie); 200 cicli: 2400 letture uguali a veloce, ingressi scritti da C++ con lo stesso stato, 60 scritture di registri con lo stato uguale all'interprete a ogni ciclo; 4 nomi con il percorso trovati anche con i punti; errori: nome sconosciuto: nome_che_non_esiste | u0/q: bit accesi sopra la larghezza 8 | q0: è un'uscita, la calcola il Vcycle | u0/m: il motore non ha una funzione C per scrivere le memorie (serve fnxm_scrivi_m)
-picorv32: F = 1, k = 8, core 8, scambi 0
-picorv32: 175 nomi uguali fra C++ e Python (8 ingressi, 148 registri di cui 0 letti dalla fotografia, 67 copie di registri, 18 uscite, 1 memorie); 200 cicli: 39600 letture uguali a veloce, ingressi scritti da C++ con lo stesso stato, 84 scritture di registri con lo stato uguale all'interprete a ogni ciclo; 0 nomi con il percorso trovati anche con i punti; errori: nome sconosciuto: nome_che_non_esiste | mem_la_firstword_reg: bit accesi sopra la larghezza 1 | trap: è un'uscita, la calcola il Vcycle | cpuregs: il motore non ha una funzione C per scrivere le memorie (serve fnxm_scrivi_m)
-picorv32-2fpga: F = 2, k = 4, core 8, scambi 89
-picorv32-2fpga: 175 nomi uguali fra C++ e Python (8 ingressi, 148 registri di cui 0 letti dalla fotografia, 147 copie di registri, 18 uscite, 1 memorie); 200 cicli: 39600 letture uguali a veloce, ingressi scritti da C++ con lo stesso stato, 105 scritture di registri con lo stato uguale all'interprete a ogni ciclo; 0 nomi con il percorso trovati anche con i punti; errori: nome sconosciuto: nome_che_non_esiste | q_insn_rs1: bit accesi sopra la larghezza 5 | mem_valid: è un'uscita, la calcola il Vcycle | cpuregs: il motore non ha una funzione C per scrivere le memorie (serve fnxm_scrivi_m)
+picorv32: F = 1, k = 4, core 4, scambi 0
+picorv32: 169 nomi uguali fra C++ e Python (8 ingressi, 142 registri di cui 0 letti dalla fotografia, 46 copie di registri, 18 uscite, 1 memorie); 200 cicli: 38400 letture uguali a veloce, ingressi scritti da C++ con lo stesso stato, 105 scritture di registri con lo stato uguale all'interprete a ogni ciclo; 0 nomi con il percorso trovati anche con i punti; errori: nome sconosciuto: nome_che_non_esiste | mem_la_firstword_reg: bit accesi sopra la larghezza 1 | trap: è un'uscita, la calcola il Vcycle | cpuregs: il motore non ha una funzione C per scrivere le memorie (serve fnxm_scrivi_m)
+picorv32-2fpga: F = 2, k = 4, core 8, scambi 91
+picorv32-2fpga: 169 nomi uguali fra C++ e Python (8 ingressi, 142 registri di cui 0 letti dalla fotografia, 161 copie di registri, 18 uscite, 1 memorie); 200 cicli: 38400 letture uguali a veloce, ingressi scritti da C++ con lo stesso stato, 117 scritture di registri con lo stato uguale all'interprete a ogni ciclo; 0 nomi con il percorso trovati anche con i punti; errori: nome sconosciuto: nome_che_non_esiste | mem_la_firstword_reg: bit accesi sopra la larghezza 1 | pcpi_valid: è un'uscita, la calcola il Vcycle | cpuregs: il motore non ha una funzione C per scrivere le memorie (serve fnxm_scrivi_m)
 --- prova_nomi --rotto
 largo: F = 1, k = 4, core 4, scambi 0
 largo: PRESO (atteso): largo ciclo 8: dopo le scritture dei registri lo stato è diverso dall'interprete (registri diversi: [])
@@ -25,10 +25,10 @@ largo-2fpga: F = 2, k = 2, core 4, scambi 0
 largo-2fpga: PRESO (atteso): largo-2fpga ciclo 7: dopo le scritture dei registri lo stato è diverso dall'interprete (registri diversi: [])
 gerarchia: F = 1, k = 1, core 1, scambi 0
 gerarchia: saltato con --rotto (nessun registro con copie: la versione rotta non cambia niente)
-picorv32: F = 1, k = 8, core 8, scambi 0
-picorv32: PRESO (atteso): picorv32 ciclo 47: dopo le scritture dei registri lo stato è diverso dall'interprete (registri diversi: ['decoded_imm_j', 'decoded_rd', 'decoded_rs1', 'decoded_rs2', 'mem_do_rinst'])
-picorv32-2fpga: F = 2, k = 4, core 8, scambi 89
-picorv32-2fpga: PRESO (atteso): picorv32-2fpga ciclo 49: dopo le scritture dei registri lo stato è diverso dall'interprete (registri diversi: ['alu_out_0_q'])
+picorv32: F = 1, k = 4, core 4, scambi 0
+picorv32: PRESO (atteso): picorv32 ciclo 47: dopo le scritture dei registri lo stato è diverso dall'interprete (registri diversi: ['instr_sb', 'decoder_trigger_q'])
+picorv32-2fpga: F = 2, k = 4, core 8, scambi 91
+picorv32-2fpga: PRESO (atteso): picorv32-2fpga ciclo 49: dopo le scritture dei registri lo stato è diverso dall'interprete (registri diversi: ['alu_out_q'])
 --- prova_largo
 chip largo, 5000 cicli: larghezze: [1, 4, 7, 33, 64, 65, 128, 130, 200]
 rtl: 5000 righe, sha256 7b8c7eb10d05c477
@@ -46,9 +46,9 @@ chip segno, 5000 cicli: porte signed: ['a', 'b', 'k', 'm', 's']; intervalli dive
 rtl: 5000 righe, sha256 a0f83438173c595b; prima riga dopo il reset: 5 0000015d 0016 00e4 0 ffffbeef
 gus: traccia uguale
 nosegno: traccia diversa, prima riga diversa: < 1 00000000 fffd 00c8 0 ffffbeef
-nomi strani: static const char *const NOMI_OUT[] = {"a\042b\134c\077\001"};; percorso nel modulo: fnx_file = "/home/claude/agw/g12r5/segno/cartella\040\042strana\042/gen/strano.fnxm";; tb_strano: 200 cicli, 0 errori
+nomi strani: static const char *const NOMI_OUT[] = {"a\042b\134c\077\001"};; percorso nel modulo: fnx_file = "/home/claude/agw/g12r6/segno/cartella\040\042strana\042/gen/strano.fnxm";; tb_strano: 200 cicli, 0 errori
 registri a.b e a/b: guscio amb: 200 Vcycle tb_amb: 200 cicli, 0 errori 
-uscita k costante nel guscio (assign k = 16'hbeef): 1; solo --fnx senza --nessun-segno: genera.py: error: con il solo --fnx il segno delle porte non si conosce: dare anche --verilog, o --nessun-segno
+uscita k costante nel guscio (dichiarazione e controllo, attese 2 righe): 2; solo --fnx senza --nessun-segno: genera.py: error: con il solo --fnx il segno delle porte non si conosce: dare anche --verilog, o --nessun-segno
 esito: 0
 --- prova_x
 giusto: uscita 0; 3000 cicli: uscite di A (ingressi puliti) e B (48108 bit in X o Z, 18000 pezzi da 32 bit con bit di avanzo sopra la larghezza) uguali a ogni ciclo x_ferma: fermato al primo X (ingresso a7: X o Z al Vcycle 0 (il motore non ha X; +FNXG_X_FERMA)) 
@@ -69,22 +69,25 @@ tipi-gus: traccia uguale
 tipi-intervalli con il banco intero: uscita 99 (99 = non si costruisce), Illegal bit or array select; type does not have a bit range, or bad dimension
 tipi-intervalli senza dut.q1[0]: traccia diversa, prima riga diversa: < 1 00 00 1 0 d 0 1000011
 tipi-rtl, righe con qs < 0: 1501
+pos: module pos (  input wire clk,  output reg [7:0] q = 8'h0,  input wire [7:0] d,  output reg [7:0] k = 8'h77,  output reg 
+pos-rtl: 3000 righe; pos-gus: traccia uguale; pos-intervalli (ordine clock, ingressi, uscite): traccia diversa, prima riga diversa: < 1 77 77 0
+scrivik-rtl (force su k): uscita 0, 3 ad 01 1; scrivik-gus: uscita 1, guscio pos: l'uscita costante k e' stata scritta da fuori (scrittura gerarchica 
 scrivi-rtl: uscita 0, 4 righe, ultima: tb_scrivi: ciclo 4 q 43
 scrivi-gus: uscita 1, guscio vecchio: l'uscita q e' stata scritta da fuori (scrittura gerarchica o force): il su
 esito: 0
---- prova_pico
-chip picorv32: clock clk, F = 1, k = 8, VCPL 587, core 8, scambi 0
+--- prova_pico (pico-2)
+chip picorv32: clock clk, F = 1, k = 4, VCPL 635, core 4, scambi 0
 ingressi 8 (non usati dal motore: [])
-uscite a registro 11; costanti: ['pcpi_insn', 'eoi']; a X (--senza): ['mem_la_read', 'mem_la_write', 'mem_la_addr', 'mem_la_wdata', 'mem_la_wstrb']
+uscite a registro 10; costanti: ['pcpi_insn', 'eoi', 'trace_data']; a X (--senza): ['mem_la_read', 'mem_la_write', 'mem_la_addr', 'mem_la_wdata', 'mem_la_wstrb']
 porte signed: []; intervalli diversi da [w-1:0]: []
 larghezze: [1, 4, 32, 36]
-file .fnxm /home/claude/agw/g12r5/pico/gen/picorv32.fnxm, sha256 97eeb9e12aa8143ee95f8790ccb680555a3fa3d430c4980071e81426aed2bf7f
-chip picorv32: clock clk, F = 2, k = 4, VCPL 614, core 8, scambi 89
+file .fnxm /home/claude/agw/g12r6/pico-2/gen/picorv32.fnxm, sha256 924658ef9f2808830ca0c0b5378d15547c93b2cc52e7508752c1250b1c0f08d0
+chip picorv32: clock clk, F = 2, k = 4, VCPL 583, core 8, scambi 91
 rtl-porte: uscita 0, G0 base: OK, tutto 05a0b1b32028b015, altre 232cf090af3908ad; 
 gus-porte: uscita 0, G0 base: OK, tutto 05a0b1b32028b015, altre 232cf090af3908ad; guscio picorv32: 621533 Vcycle
 gus2-porte: uscita 0, G0 base: OK, tutto 05a0b1b32028b015, altre 232cf090af3908ad; guscio picorv32: 621533 Vcycle
 ritardo-porte: uscita 1, G0 base: ERRORE, tutto , altre ; 
-rotto-porte: uscita 0, G0 base: OK, tutto 05a0b1b32028b015, altre ee8cbafef9e9b8f5; guscio picorv32: 621533 Vcycle
+rotto-porte: uscita 0, G0 base: OK, tutto 5ecfc5aeca77d195, altre 232cf090af3908ad; guscio picorv32: 621533 Vcycle
 gus-base: uscita 0, G0 base: OK
 gus-uvm17: uscita 0, UVM_ERROR : 0 UVM_FATAL : 0  [G0] cicli 621533, accessi 153693, scritture 11075, testo "ok\n", fine 3331305460, impronta 68aff4b0567ced7e
 esito: 0

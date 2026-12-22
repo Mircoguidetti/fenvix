@@ -13,6 +13,7 @@ cat > $T/bin/aws <<EOS
 #!/bin/bash
 echo "\$*" >> $T/chiamate.log
 [ "\${AWS_REGION:-}" = us-east-1 ] || { echo "aws finto: regione \${AWS_REGION:-vuota}" >&2; exit 1; }
+[ -f $T/avviso ] && echo "avviso finto del CLI su stderr" >&2
 case "\$*" in
   *get-caller-identity*) echo 123456789012;;
   *describe-images*VolumeSize*) cat $T/gb 2>/dev/null || echo 120;;
@@ -38,7 +39,9 @@ case "\$*" in
      echo running > $T/stato; echo i-0finto;;
   *get-console-output*--latest*) if [ -f $T/console_latest ]; then cat $T/console_latest; else cat $T/console; fi;;
   *get-console-output*) if [ -f $T/console_salvata ]; then cat $T/console_salvata; else cat $T/console; fi;;
-  *describe-instances*--instance-ids*State*) [ -f $T/stato_errore ] && exit 255; cat $T/stato;;
+  *describe-instances*--instance-ids*State*) [ -f $T/stato_errore ] && exit 255
+     [ -f $T/sparita ] && { echo "An error occurred (InvalidInstanceID.NotFound) when calling the DescribeInstances operation: The instance ID 'i-0finto' does not exist" >&2; exit 254; }
+     cat $T/stato;;
   *"Instances[0].LaunchTime"*) cat $T/lancio 2>/dev/null || date -u +%Y-%m-%dT%H:%M:%SZ;;
   *describe-instances*--instance-ids*) printf 'm7i.4xlarge\t2026-12-23T08:00:00Z\n';;
   *describe-instances*length*) [ "\$(cat $T/stato 2>/dev/null)" = running ] && echo 1 || echo 0;;
@@ -62,7 +65,7 @@ printf 'boot\nFNX|INIZIO|2026-12-23T08:01:00Z|m7i.4xlarge\n' > $T/console
 O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "CORSA PARTITA" lancio; controlla "$O" "immagine: FPGA Developer AMI 1.19.5 (Rocky Linux 8.10)  disco dell'immagine: /dev/sda1 120 GB, portato a 200 GB" lancio
 grep -q 'instance-type m7i.4xlarge' $T/chiamate.log || { echo "MANCA: m7i.4xlarge"; ok=0; }
 grep -q 'Key=fnx-prova,Value=fase3-p10' $T/chiamate.log || { echo "MANCA: etichetta fase3-p10"; ok=0; }
-grep -q 'put-metric-alarm --alarm-name fnx-p10-i-0finto .*--evaluation-periods 252 --datapoints-to-alarm 252 .*--treat-missing-data notBreaching --alarm-actions arn:aws:automate:us-east-1:ec2:terminate' $T/chiamate.log \
+grep -q 'put-metric-alarm --alarm-name fnx-p10-i-0finto --namespace AWS/EC2 --metric-name CPUUtilization --dimensions Name=InstanceId,Value=i-0finto --statistic Maximum --period 300 --evaluation-periods 252 --datapoints-to-alarm 252 --threshold 0 --comparison-operator GreaterThanOrEqualToThreshold --treat-missing-data notBreaching --alarm-actions arn:aws:automate:us-east-1:ec2:terminate' $T/chiamate.log \
   || { echo "MANCA: allarme che termina dopo 252 x 5 min"; ok=0; }
 controlla "$O" "allarme fnx-p10-i-0finto: termina la macchina circa 1260 min dopo l'accensione" allarme
 grep -q 'instance-initiated-shutdown-behavior terminate' $T/chiamate.log || { echo "MANCA: terminate allo spegnimento"; ok=0; }
@@ -85,7 +88,7 @@ printf 'FNX|INIZIO|x\nFNX|M1|beat=1\nFNX|FINE|30min|sim=PASS|build=codice_0|righ
 O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "righe FNX arrivate 3 di 5: MANCANO RIGHE" troncata
 grep -q terminate-instances $T/chiamate.log && { echo "ERRATO: ritermina"; ok=0; }
 # caso 6: disco oltre 300 GB -> si ferma prima di accendere
-pulisci() { rm -rf $T/home/* $T/console_latest $T/console_salvata $T/stato $T/lancio $T/gb $T/termina_fallisce $T/nome $T/senza_vpc $T/stato_errore $T/a_piena $T/b_piena $T/quota $T/senza_zone $T/senza_ruolo $T/ruolo_rifiutato $T/allarme_rifiutato $T/allarme $T/ruolo_preso; : > $T/chiamate.log; }
+pulisci() { rm -rf $T/home/* $T/sparita $T/avviso $T/console_latest $T/console_salvata $T/stato $T/lancio $T/gb $T/termina_fallisce $T/nome $T/senza_vpc $T/stato_errore $T/a_piena $T/b_piena $T/quota $T/senza_zone $T/senza_ruolo $T/ruolo_rifiutato $T/allarme_rifiutato $T/allarme $T/ruolo_preso; : > $T/chiamate.log; }
 # caso 6d: ruolo dell'allarme mancante -> lo crea; rifiutato -> si ferma prima di accendere
 pulisci; printf 'FNX|INIZIO|x\n' > $T/console; touch $T/senza_ruolo; O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "ruolo per l'allarme: creato" ruolo
 pulisci; printf 'FNX|INIZIO|x\n' > $T/console; touch $T/senza_ruolo $T/ruolo_preso; O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "ruolo per l'allarme: c'è (già creato)" ruolo-preso
@@ -186,6 +189,7 @@ grep -q '"VolumeType":"gp3","VolumeSize":200' $T/chiamate.log || { echo "MANCA: 
 pulisci; printf 'FNX|INIZIO|x\n' > $T/console; echo 2026-12-23T08:00:00Z > $T/lancio; O=$(corri bash $QUI/lancia.sh 2>&1)
 controlla "$O" "dalle 23/12 14:00 UTC (15:00 in Italia)" ore; controlla "$O" "Ora limite: 24/12 04:15 UTC (05:15 in Italia)" ore
 controlla "$O" "fino a 24/12 05:15 UTC (06:15 in Italia)" ore
+controlla "$O" "lancia raccogli.sh anche fra circa 2 ore (23/12 10:00 UTC (11:00 in Italia))" ore
 # caso 15: la corsa si ferma subito (FINE già sulla console all'avvio) -> lo dice ed esce con 1
 pulisci; printf 'FNX|INIZIO|x\nFNX|ERRORE|sulla_macchina.sh mancante o diverso dal commit\nFNX|FINE|0min|file|righe=3|errori=1\n' > $T/console
 O=$(corri bash $QUI/lancia.sh 2>&1); rc=$?; controlla "$O" "la corsa si è fermata subito" ferma-subito
@@ -216,5 +220,29 @@ grep -q terminate-instances $T/chiamate.log && { echo "ERRATO (limite): terminat
 # caso 19: non finita, prima dell'ora limite -> dice fra quanto è l'ora limite
 date -u -d '-600 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio; O=$(corri bash $QUI/raccogli.sh 2>&1)
 controlla "$O" "Rilancia raccogli.sh fra un'ora o due (ora limite: 1215 min dall'accensione, cioè fra 615 min)" prima-limite
+# caso 20: macchina che AWS non conosce più (terminata da tempo): vale come terminata, l'allarme si cancella
+pulisci; touch $T/sparita $T/allarme; printf 'FNX|INIZIO|x\nFNX|FINE|700min|sim=PASS|build=codice_0|righe=2|errori=0\n' > $T/console_salvata
+echo None > $T/console_latest; mkdir -p $T/home/fnx-p10-1; echo i-0finto > $T/home/fnx-p10-1/istanza.txt
+O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "già terminata" sparita; controlla "$O" "allarme fnx-p10-i-0finto cancellato" sparita
+controlla "$O" "allarmi della corsa rimasti: 0" sparita; grep -q "STATO NON LETTO" <<<"$O" && { echo "ERRATO (sparita): stato non letto"; ok=0; }
+rm -f $T/sparita
+# caso 21: il CLI scrive un avviso su stderr anche quando riesce -> lo stato resta running, la build a metà non si tocca
+pulisci; touch $T/avviso; echo running > $T/stato; date -u -d '-300 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio
+printf 'FNX|INIZIO|x\nFNX|build_inizio|60min|massimo 960min\n' > $T/console
+O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "NON ANCORA FINITA (accesa da 300 min)" avviso
+grep -q terminate-instances $T/chiamate.log && { echo "ERRATO (avviso): terminata una corsa a metà"; ok=0; }
+# caso 22: avviso su stderr anche da run-instances -> il nome della macchina resta pulito
+pulisci; touch $T/avviso; rm -f $T/stato $T/lancio; O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "macchina: i-0finto  (cartella" avviso-lancio
+[ "$(cat $T/home/fnx-p10-*/istanza.txt 2>/dev/null)" = i-0finto ] || { echo "ERRATO (avviso-lancio): istanza.txt '$(cat $T/home/fnx-p10-*/istanza.txt 2>/dev/null)'"; ok=0; }
+# caso 23: console salvata da un raccogli.sh di prima (corsa a metà), poi la macchina sparisce e AWS non dà più la
+# console -> dice che le righe dopo sono perse, non che la corsa non è arrivata alla fine
+pulisci; echo running > $T/stato; date -u -d '-600 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio
+printf 'FNX|INIZIO|x\nFNX|sim|esito=PASS\nFNX|build_inizio|200min|massimo 960min\n' > $T/console
+mkdir -p $T/home/fnx-p10-1; echo i-0finto > $T/home/fnx-p10-1/istanza.txt; O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "NON ANCORA FINITA" vecchia
+touch $T/sparita; echo None > $T/console_latest; echo None > $T/console_salvata; O=$(corri bash $QUI/raccogli.sh 2>&1)
+controlla "$O" "ATTENZIONE: AWS non dà più la console: sotto ci sono solo le righe salvate da un raccogli.sh di prima" vecchia
+controlla "$O" "CONTROLLO: console vecchia e parziale" vecchia; controlla "$O" "FNX|build_inizio|200min" vecchia
+grep -q "non è arrivata alla fine" <<<"$O" && { echo "ERRATO (vecchia): dice che la corsa non è arrivata alla fine"; ok=0; }
+rm -f $T/sparita $T/console_latest $T/console_salvata $T/avviso
 [ $ok = 1 ] && echo "TEST AWS FINTO: OK" || { echo "TEST AWS FINTO: FALLITO"; echo "$O" | tail -20; exit 1; }
 rm -rf $T
