@@ -4,38 +4,48 @@ leggero, X del caricatore: 1582; VCPL 4450: 64 %; VCPL 5040: 68 %
 pesante, X misurato: 2682; VCPL 4450: 39 %; VCPL 5040: 47 %
 pesante, X del caricatore: 3106; VCPL 4450: 30 %; VCPL 5040: 38 %
 2. Rocket 64 core, 250 MHz: kHz
-leggero, VCPL 4450: A 43.7; B al massimo 51.9; C al massimo 55.8
+leggero, VCPL 4450: A 43.7; B al massimo 51.8; C al massimo 55.8
 leggero, VCPL 5040: A 39.6; B al massimo 46.2; C al massimo 49.3
-pesante, VCPL 4450: A 35.1; B al massimo 51.9; C al massimo 55.8
+pesante, VCPL 4450: A 35.1; B al massimo 51.8; C al massimo 55.8
 pesante, VCPL 5040: A 32.4; B al massimo 46.2; C al massimo 49.3
 C/A al massimo, senza contare due volte le righe (262-402 cicli): 1.19-1.50
+un Vcycle alla volta con V = 2, contro A: tempo 1.26-1.61 volte; una fermata calcolata tardi: fino a 1.6 volte
 3. Rocket 64 core, 250 MHz: rapporti di velocità
-q 40 %: B/A 1.17-1.48; C/A 1.25-1.59; C/B 1.07-1.08; C/B d 20 1.07-1.08; C/B d 40 1.07-1.08; C/B X caricatore 0.98-1.08; C/B VCPL +10 0.97-0.98; C/B d 20 VCPL +10 0.97-0.98
-q 60 %: B/A 1.17-1.35; C/A 1.25-1.35; C/B 1.00-1.08; C/B d 20 1.07-1.19; C/B d 40 1.07-1.19; C/B X caricatore 0.92-1.08; C/B VCPL +10 0.95-0.98; C/B d 20 VCPL +10 0.97-1.09
-q 80 %: B/A 1.14-1.18; C/A 1.14-1.18; C/B 1.00-1.01; C/B d 20 1.07-1.17; C/B d 40 1.07-1.39; C/B X caricatore 0.93-0.96; C/B VCPL +10 0.93-0.94; C/B d 20 VCPL +10 0.97-1.11
-q 100 %: B/A 1.00-1.00; C/A 1.00-1.00; C/B 1.00-1.00; C/B d 20 1.14-1.18; C/B d 40 1.25-1.35; C/B X caricatore 0.94-0.95; C/B VCPL +10 0.92-0.94; C/B d 20 VCPL +10 1.08-1.10
+q 40 %: B/A 1.17-1.48; C/A 1.25-1.59; C/B 1.07-1.08; C/B d 20 1.07-1.08; C/B d 40 1.07-1.08; C/B X caricatore 0.98-1.08; C/B VCPL +10 0.97-0.98; C/B d 20 VCPL +10 0.97-0.98; C/B X caricatore VCPL +10 0.95-0.98
+q 60 %: B/A 1.17-1.35; C/A 1.25-1.35; C/B 1.00-1.08; C/B d 20 1.07-1.20; C/B d 40 1.07-1.20; C/B X caricatore 0.92-1.08; C/B VCPL +10 0.95-0.98; C/B d 20 VCPL +10 0.97-1.09; C/B X caricatore VCPL +10 0.88-0.98
+q 80 %: B/A 1.14-1.18; C/A 1.14-1.18; C/B 1.00-1.01; C/B d 20 1.07-1.17; C/B d 40 1.07-1.39; C/B X caricatore 0.93-0.96; C/B VCPL +10 0.93-0.94; C/B d 20 VCPL +10 0.97-1.12; C/B X caricatore VCPL +10 0.88-0.90
+q 100 %: B/A 1.00-1.00; C/A 1.00-1.00; C/B 1.00-1.00; C/B d 20 1.14-1.18; C/B d 40 1.25-1.35; C/B X caricatore 0.94-0.95; C/B VCPL +10 0.92-0.94; C/B d 20 VCPL +10 1.08-1.10; C/B X caricatore VCPL +10 0.88-0.89
 4. lr10, margine sull'obiettivo di 27,81 kHz (sopra 1 ci arriva), 250 MHz
-A2 toglie, 320 core, leggero: A 1.15-1.25; B q 40 1.45-1.61; C q 40 1.77-1.97; C d 20 q 40 1.77-2.01; B q 60 1.45-1.61; C q 60 1.55-1.65; C d 20 q 60 1.77-1.97; B q 80 1.32-1.42; C q 80 1.32-1.42; C d 20 q 80 1.55-1.65
-A2 toglie, 320 core, pesante: A 0.86-0.91; B q 40 1.21-1.25; C q 40 1.20-1.24; C d 20 q 40 1.39-1.42; B q 60 1.06-1.11; C q 60 1.06-1.11; C d 20 q 60 1.20-1.24; B q 80 0.95-1.00; C q 80 0.95-1.00; C d 20 q 80 1.06-1.11
+A2 toglie, 320 core, leggero: A 1.15-1.25; B q 40 1.45-1.60; C q 40 1.77-1.97; C d 20 q 40 1.77-2.01; B q 60 1.45-1.60; C q 60 1.55-1.65; C d 20 q 60 1.77-1.97; B q 80 1.32-1.42; C q 80 1.32-1.42; C d 20 q 80 1.55-1.65
+A2 toglie, 320 core, pesante: A 0.86-0.91; B q 40 1.21-1.24; C q 40 1.20-1.24; C d 20 q 40 1.39-1.42; B q 60 1.06-1.11; C q 60 1.06-1.11; C d 20 q 60 1.20-1.24; B q 80 0.95-1.00; C q 80 0.95-1.00; C d 20 q 80 1.06-1.11
 A2 toglie, 266 core, leggero: A 1.05-1.16; B q 40 1.30-1.47; C q 40 1.55-1.80; C d 20 q 40 1.55-1.80; B q 60 1.30-1.47; C q 60 1.44-1.56; C d 20 q 60 1.55-1.80; B q 80 1.22-1.33; C q 80 1.21-1.33; C d 20 q 80 1.44-1.56
 A2 toglie, 266 core, pesante: A 0.80-0.86; B q 40 1.16-1.21; C q 40 1.16-1.21; C d 20 q 40 1.36-1.39; B q 60 1.01-1.07; C q 60 1.01-1.06; C d 20 q 60 1.16-1.21; B q 80 0.89-0.95; C q 80 0.89-0.95; C d 20 q 80 1.01-1.06
-A2 non toglie, 320 core, leggero: A 0.94-1.00; B q 40 1.36-1.41; C q 40 1.36-1.41; C d 20 q 40 1.61-1.64; B q 60 1.18-1.24; C q 60 1.18-1.24; C d 20 q 60 1.36-1.41; B q 80 1.04-1.11; C q 80 1.04-1.10; C d 20 q 80 1.18-1.24
-A2 non toglie, 320 core, pesante: A 0.68-0.71; B q 40 0.88-0.90; C q 40 0.88-0.90; C d 20 q 40 0.98-0.99; B q 60 0.80-0.83; C q 60 0.80-0.83; C d 20 q 60 0.88-0.90; B q 80 0.74-0.77; C q 80 0.73-0.76; C d 20 q 80 0.80-0.83
-5. Clock della v4 (MHz) sotto cui la strada B a 250 MHz va di più (64 core)
-q 40 %, d 0 %: 232-234
-q 40 %, d 20 %: 232-234
-q 60 %, d 0 %: 232-251
-q 60 %, d 20 %: 209-234
-q 80 %, d 0 %: 246-251
-q 80 %, d 20 %: 199-234
-q 100 %, d 0 %: 251-251
-q 100 %, d 20 %: 205-209
+4b. lr10, 320 core, pesante, se A2 non toglie niente (scambio della matrice di oggi)
+raccolta e consegna di oggi, 8 parole per passo: A 0.43-0.44; B q 40 0.50-0.50; C V 1 q 40 0.50-0.50; C V 2 q 40 0.99-1.01; B q 60 0.47-0.48; C V 1 q 60 0.47-0.48; C V 2 q 60 0.94-0.96; B q 80 0.45-0.46; C V 1 q 80 0.45-0.46; C V 2 q 80 0.89-0.91
+raddoppiate, 16 parole per passo (metà dei cicli): A 0.57-0.59; B q 40 0.70-0.71; C V 1 q 40 0.70-0.71; C V 2 q 40 1.40-1.42; B q 60 0.65-0.67; C V 1 q 60 0.65-0.66; C V 2 q 60 1.30-1.33; B q 80 0.60-0.62; C V 1 q 80 0.60-0.62; C V 2 q 80 1.21-1.25
+tetto di ogni strada con 8 parole per passo: 1.22; con 16: 2.44
+4c. La regola: R = C/B su lr10, 320 core, pesante, A2 toglie, il più basso fra i due VCPL
+VCPL +0 %: q 40 d 0 1.00; q 40 d 20 1.14; q 40 d 40 1.32; q 60 d 0 1.00; q 60 d 20 1.12; q 60 d 40 1.28; q 80 d 0 1.00; q 80 d 20 1.11; q 80 d 40 1.24; q 100 d 0 1.00; q 100 d 20 1.10; q 100 d 40 1.22
+VCPL +5 %: q 40 d 0 0.98; q 40 d 20 1.13; q 40 d 40 1.32; q 60 d 0 0.98; q 60 d 20 1.11; q 60 d 40 1.27; q 80 d 0 0.98; q 80 d 20 1.09; q 80 d 40 1.23; q 100 d 0 0.97; q 100 d 20 1.07; q 100 d 40 1.20
+VCPL +10 %: q 40 d 0 0.97; q 40 d 20 1.12; q 40 d 40 1.32; q 60 d 0 0.96; q 60 d 20 1.09; q 60 d 40 1.26; q 80 d 0 0.96; q 80 d 20 1.07; q 80 d 40 1.21; q 100 d 0 0.95; q 100 d 20 1.05; q 100 d 40 1.18
+VCPL +0 %, compilato con l'X prudente del caricatore: q 40 d 0 0.83; q 40 d 20 0.93; q 60 d 0 0.85; q 60 d 20 0.93; q 80 d 0 0.86; q 80 d 20 0.94; q 100 d 0 0.87; q 100 d 20 0.94
+C con V = 2, stesso caso, margine: q 40 1.77-2.01; q 60 1.77-2.01; q 80 1.77-1.99; q 100 1.71-1.81
+5. Clock della v4, in % di quello del core di oggi, che dà R = 0.95 (VCPL uguale)
+core di oggi a 200 MHz: q 40 d 0 93 %; q 40 d 20 74 %; q 60 d 0 93 %; q 60 d 20 78 %; q 80 d 0 94 %; q 80 d 20 80 %; q 100 d 0 94 %; q 100 d 20 82 %
+core di oggi a 250 MHz: q 40 d 0 92 %; q 40 d 20 74 %; q 60 d 0 93 %; q 60 d 20 77 %; q 80 d 0 93 %; q 80 d 20 80 %; q 100 d 0 94 %; q 100 d 20 82 %
+5b. Clock minimo (MHz) per arrivare all'obiettivo su lr10, 320 core, pesante, A2 toglie
+q 40: B 179-188; C 179-189; C con V = 2 125-141
+q 60: B 215-229; C 215-229; C con V = 2 125-141
+q 80: B 251-270; C 251-270; C con V = 2 125-141
 6. Rapporto C/B se tutti e due i core hanno un altro clock (64 core)
 125 MHz: q 40 d 0 1.07-1.08; q 60 d 0 1.07-1.08; q 60 d 20 1.07-1.08; q 80 d 20 1.07-1.18
 200 MHz: q 40 d 0 1.07-1.08; q 60 d 0 1.00-1.08; q 60 d 20 1.07-1.11; q 80 d 20 1.07-1.19
-250 MHz: q 40 d 0 1.07-1.08; q 60 d 0 1.00-1.08; q 60 d 20 1.07-1.19; q 80 d 20 1.07-1.17
-300 MHz: q 40 d 0 1.00-1.08; q 60 d 0 1.00-1.08; q 60 d 20 1.07-1.19; q 80 d 20 1.08-1.16
+250 MHz: q 40 d 0 1.07-1.08; q 60 d 0 1.00-1.08; q 60 d 20 1.07-1.20; q 80 d 20 1.07-1.17
+300 MHz: q 40 d 0 1.00-1.08; q 60 d 0 1.00-1.08; q 60 d 20 1.07-1.20; q 80 d 20 1.08-1.16
 375 MHz: q 40 d 0 1.00-1.08; q 60 d 0 1.00-1.08; q 60 d 20 1.07-1.18; q 80 d 20 1.14-1.18
+BRAM36 di un core per FPGA grandi, memoria dati nelle URAM (N4-MEMORIA.md: 4 per core), su 2016
+266 core: oggi con il buffer XSEND nelle BRAM 2128; oggi con il buffer da 512 1197; v4 1418
+320 core: oggi con il buffer XSEND nelle BRAM 2560; oggi con il buffer da 512 1440; v4 1688
 7. Giorni da senior che mancano per 8 FPGA (STIMATI) e soldi delle sintesi
 misura di q, d e VCPL: A 0, B 1.5, C 1.5
 scambio fra FPGA nella CL (PCIM): A 5, B 5, C 5

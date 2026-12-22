@@ -51,7 +51,7 @@ versione 2 (`contratti/ISA.md`), che resta valida e non è stata toccata; il com
 | Rd | registri della **zona doppia** della pipeline, per core: 0 ... Rd − 1 | multiplo di 32 (il modello accetta ogni numero pari) |
 | Rnd | registri della zona doppia della rete, uguale per tutti: R − Rn ... R − Rn + Rnd − 1 (R − Rn pari) | multiplo di 32 |
 | Cp | posti della **cassetta** di ogni core; ogni posto ha due copie da 16 bit | 256 (STIMATO, §9), tetto 2.048 |
-| X | cicli che il compilatore conta per uno scambio: dall'`XSEND` arrivato nella sua coda al lotto pronto nelle cassette di chi riceve | t_x × clock (il trasporto) + scambio dentro la macchina + decisione del motore. Nel core v4 un limite alto per ogni programma lo dà il caricatore (`scambio_massimo`); numeri in §9 |
+| X | cicli che il compilatore conta per uno scambio: dall'`XSEND` arrivato nella sua coda al lotto pronto nelle cassette di chi riceve e visto dal suo motore | t_x × clock (il trasporto) + scambio dentro la macchina + decisione del motore. Nel core v4 un limite alto per ogni programma lo dà il caricatore (`scambio_massimo`); numeri in §9 |
 | Q | lotti uguali che il trasporto sa tenere prima di fermare chi manda, almeno 1 | 2 |
 
 La **cassetta** è una memoria piccola dentro ogni core dove arrivano i valori da fuori: dalle altre FPGA e dall'host.
@@ -504,7 +504,8 @@ motivo: 13 g di lavoro gratis contro 299 € e 14 g.
 ## 14. Revisione
 **Esito: PULITO.** Nove giri. Nell'ultimo le due skill e il revisore esterno danno 0 critici, 0 alti, 0 medi e 4 bassi. I 4 bassi
 sono corretti; le correzioni sono provate con `prove_v4.py` e `guasti_v4.py` interi e non le ha rilette un revisore (regola del
-22/12: con soli bassi si chiude così).
+22/12: con soli bassi si chiude così). La revisione 4.1 (solo numeri e testo) è rivista insieme a
+`docs/rtl-fpga/core-v4/CONFRONTO-D4.md`: giri e voti sono là, §7.
 
 Un giro = skill gstack 1.113.1.0 `plan-eng-review` sul contratto, skill `review` completa (`--all-specialists`) su modello e
 prove, e un revisore esterno: un'altra istanza di Claude (Codex non è installato), nuova a ogni giro, che riceve solo i file e
@@ -531,4 +532,4 @@ scritto interpreti loro, che danno gli stessi risultati del modello (tranne il b
 | Revisione | Quando | Cosa |
 | --- | --- | --- |
 | 4 | 22/12/2026 | prima versione, nove giri di revisione (§14) |
-| 4.1 | 22/12/2026 | **solo numeri e testo, nessuna regola**: X comprende lo scambio dentro la macchina, misurato sul core v4 (§1, §9); guadagno, quota del periodo e costo di una fermata tardi rifatti con quel numero (§5.5, §9); rimando al confronto D4 (§10). Il campo `isa` resta 4 e i programmi già scritti valgono uguale. Chiuso un punto di §13. Chi lo usa: `lab/rtl-fpga/isa-v4/` e `lab/rtl-fpga/core-v4/`, dove nessun programma cambia comportamento; `conti_v4.py` in `lab/rtl-fpga/isa-v4/` conta ancora solo il trasporto e per §9 vale solo per le `XRCV` |
+| 4.1 | 22/12/2026 | **solo numeri e testo, nessuna regola**: X comprende lo scambio dentro la macchina, misurato sul core v4 (§1, §9); guadagno, quota del periodo e costo di una fermata tardi rifatti con quel numero (§5.5, §9); rimando al confronto D4 (§10). Il campo `isa` resta 4 e i programmi già scritti valgono uguale. Chiuso un punto di §13. Chi lo usa: `lab/rtl-fpga/isa-v4/` e `lab/rtl-fpga/core-v4/`, dove nessun programma cambia comportamento; `conti_v4.py` in `lab/rtl-fpga/isa-v4/` conta ancora solo il trasporto e per §9 vale solo per le `XRCV`. Avviso: nessun altro lavoro usa questo contratto oggi (lo dice il coordinatore, 22/12); il cambio gli arriva con la consegna |
