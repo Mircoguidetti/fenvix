@@ -13,6 +13,9 @@
 #    traccia diversa dal chip con lo stesso banco (rtl-senza-q1).
 # 3) banco/tb_scrivi.sv scrive da fuori l'uscita q di vecchio: rtl va avanti da 0x40, gus deve fermarsi con il
 #    messaggio "scritta da fuori".
+# 4) chip/pos.v con banco/tb_pos.sv, che collega le porte per posizione (ordine clk, q, d, k, e): gus uguale a rtl;
+#    il guscio senza sorgente (--nessun-segno, porte in ordine clock, ingressi, uscite) diverso. Con +define+SCRIVI_K il
+#    banco forza da fuori l'uscita k, che nel chip è un registro e nel FNX-IR una costante: rtl va avanti, gus si ferma.
 # Esce con 1 se una di queste cose non è vera. Scrive LAVORO/prova_vecchio.txt.
 # Uso: bash prova_vecchio.sh LAVORO [CICLI]
 set -uo pipefail
@@ -26,7 +29,7 @@ J=$(nproc)
 g++ -std=c++17 -O2 -shared -fPIC -DSORGENTE_SHA="\"$(sha256sum "$MOTORE" | cut -d' ' -f1)\"" "$MOTORE" -o "$LAV/libmotore.so"
 VL="verilator -Wno-fatal -Wno-lint -Wno-style --binary -j $J --x-initial 0 --x-assign 0 --top-module tb"
 esito=0
-for chip in vecchio tipi; do
+for chip in vecchio tipi pos; do
   "$PY" -I "$QUI/genera.py" --top $chip --verilog "$QUI/chip/$chip.v" -o "$LAV/gen-$chip" > "$LAV/genera-$chip.log" 2>&1 \
     || { cat "$LAV/genera-$chip.log"; exit 1; }
   "$PY" -I "$QUI/genera.py" --top $chip --fnx "$LAV/gen-$chip/$chip.fnx" --nessun-segno -o "$LAV/gen-$chip-intervalli" \
@@ -59,6 +62,11 @@ corsa tipi-gus tb_tipi $(gus gen-tipi tipi) || { echo "tipi-gus: corsa fallita";
 SI_FERMA=1 corsa tipi-intervalli-q1 tb_tipi $(gus gen-tipi-intervalli tipi); rc_q1=$?
 DEFINE=+define+SENZA_Q1 corsa tipi-rtl-senza-q1 tb_tipi "$QUI/chip/tipi.v" || { echo "tipi-rtl-senza-q1: corsa fallita"; esito=1; }
 DEFINE=+define+SENZA_Q1 corsa tipi-intervalli tb_tipi $(gus gen-tipi-intervalli tipi) || { echo "tipi-intervalli: corsa fallita"; esito=1; }
+corsa pos-rtl tb_pos "$QUI/chip/pos.v" || { echo "pos-rtl: corsa fallita"; esito=1; }
+corsa pos-gus tb_pos $(gus gen-pos pos) || { echo "pos-gus: corsa fallita"; esito=1; }
+corsa pos-intervalli tb_pos $(gus gen-pos-intervalli pos) || { echo "pos-intervalli: corsa fallita"; esito=1; }
+DEFINE=+define+SCRIVI_K corsa scrivik-rtl tb_pos "$QUI/chip/pos.v"; rc_k_rtl=$?
+DEFINE=+define+SCRIVI_K corsa scrivik-gus tb_pos $(gus gen-pos pos); rc_k_gus=$?
 corsa scrivi-rtl tb_scrivi "$QUI/chip/vecchio.v"; rc_scrivi_rtl=$?
 corsa scrivi-gus tb_scrivi $(gus gen-vecchio vecchio); rc_scrivi_gus=$?
 diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "uguale" || echo "diversa, prima riga diversa: $(diff "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" | sed -n 2p | cut -c1-60)"; }
@@ -73,6 +81,9 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
   echo "tipi-intervalli con il banco intero: uscita $rc_q1 (99 = non si costruisce), $(grep -m1 -o 'Illegal bit or array select[^:]*' "$LAV/costruisci-tipi-intervalli-q1.log")"
   echo "tipi-intervalli senza dut.q1[0]: traccia $(cmp -s "$LAV/traccia-tipi-rtl-senza-q1.txt" "$LAV/traccia-tipi-intervalli.txt" && echo uguale || echo "diversa, prima riga diversa: $(diff "$LAV/traccia-tipi-rtl-senza-q1.txt" "$LAV/traccia-tipi-intervalli.txt" | sed -n 2p | cut -c1-60)")"
   echo "tipi-rtl, righe con qs < 0: $(awk '{print substr($NF,length($NF))}' "$LAV/traccia-tipi-rtl.txt" | grep -c 1)"
+  echo "pos: $(grep 'module pos\|^  input\|^  output' "$LAV/gen-pos/guscio_pos.sv" | tr -s ' ' | tr '\n' ' ' | cut -c1-120)"
+  echo "pos-rtl: $(wc -l < "$LAV/traccia-pos-rtl.txt") righe; pos-gus: traccia $(diversa pos gus); pos-intervalli (ordine clock, ingressi, uscite): traccia $(diversa pos intervalli)"
+  echo "scrivik-rtl (force su k): uscita $rc_k_rtl, $(sed -n 3p "$LAV/traccia-scrivik-rtl.txt"); scrivik-gus: uscita $rc_k_gus, $(grep -m1 -o 'guscio pos: .*' "$LAV/corsa-scrivik-gus.log" | cut -c1-80)"
   echo "scrivi-rtl: uscita $rc_scrivi_rtl, $(grep -c 'tb_scrivi:' "$LAV/corsa-scrivi-rtl.log") righe, ultima: $(grep 'tb_scrivi:' "$LAV/corsa-scrivi-rtl.log" | tail -1)"
   echo "scrivi-gus: uscita $rc_scrivi_gus, $(grep -m1 -o 'guscio vecchio: .*' "$LAV/corsa-scrivi-gus.log" | cut -c1-90)"
 } | tee "$LAV/prova_vecchio.txt"
@@ -86,6 +97,11 @@ cmp -s "$LAV/traccia-vecchio-rtl.txt" "$LAV/traccia-vecchio-senza-inizio.txt" &&
 cmp -s "$LAV/traccia-tipi-rtl.txt" "$LAV/traccia-tipi-gus.txt" || esito=1
 [ "$rc_q1" -eq 99 ] && grep -q 'dut.q1' "$LAV/costruisci-tipi-intervalli-q1.log" || esito=1
 cmp -s "$LAV/traccia-tipi-rtl-senza-q1.txt" "$LAV/traccia-tipi-intervalli.txt" && esito=1
+cmp -s "$LAV/traccia-pos-rtl.txt" "$LAV/traccia-pos-gus.txt" || esito=1
+cmp -s "$LAV/traccia-pos-rtl.txt" "$LAV/traccia-pos-intervalli.txt" && esito=1
+[ "$(wc -l < "$LAV/traccia-pos-rtl.txt")" -eq "$CICLI" ] || esito=1
+[ "$rc_k_rtl" -eq 0 ] && grep -q '^3 .. 01 ' "$LAV/traccia-scrivik-rtl.txt" || esito=1
+[ "$rc_k_gus" -ne 0 ] && grep -q "l'uscita costante k e' stata scritta da fuori" "$LAV/corsa-scrivik-gus.log" || esito=1
 [ "$rc_scrivi_rtl" -eq 0 ] && grep -q 'tb_scrivi: ciclo 2 q 41' "$LAV/corsa-scrivi-rtl.log" || esito=1
 [ "$rc_scrivi_gus" -ne 0 ] && grep -q "l'uscita q e' stata scritta da fuori" "$LAV/corsa-scrivi-gus.log" || esito=1
 echo "esito: $esito" | tee -a "$LAV/prova_vecchio.txt"

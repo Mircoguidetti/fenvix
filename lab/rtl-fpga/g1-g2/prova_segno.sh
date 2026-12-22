@@ -4,7 +4,7 @@
 # --json-only); nosegno = guscio generato dallo stesso FNX-IR con --nessun-segno (porte senza segno, cioè il guscio di
 # prima della correzione). rtl e gus devono dare la stessa traccia (banco/tb_segno.sv collega le uscite a fili più
 # larghi: il valore arriva esteso con il segno della porta); nosegno deve dare una traccia diversa, se no il banco non
-# vede il segno. Controlla anche che `k` sia nel guscio un'uscita costante (`assign`), non un registro, e che la porta
+# vede il segno. Controlla anche che `k` sia nel guscio un'uscita costante (valore nella dichiarazione e controllo a ogni fronte), non un registro, e che la porta
 # `g` (il nome del chandle del guscio di prima) vada. Infine (revisione gstack del giro 1, M1) un chip scritto a mano
 # nel FNX-IR con il nome del registro di uscita pieno di caratteri speciali (`"`, `\`, `?`, un byte di controllo),
 # generato in una cartella con spazio e virgolette: il guscio si deve costruire e dare q = d del ciclo prima
@@ -68,19 +68,19 @@ $VL -Mdir "$LAV/obj-amb" "$QUI/banco/tb_amb.sv" "$LAV/amb/gen/guscio_amb.sv" "$L
   -LDFLAGS -Wl,-rpath,$LAV > "$LAV/costruisci-amb.log" 2>&1 || { echo "amb: costruzione fallita"; esito=1; }
 "$LAV/obj-amb/Vtb" > "$LAV/corsa-amb.log" 2>&1 || esito=1
 diversa() { cmp -s "$LAV/traccia-rtl.txt" "$LAV/traccia-$1.txt" && echo "uguale" || echo "diversa, prima riga diversa: $(diff "$LAV/traccia-rtl.txt" "$LAV/traccia-$1.txt" | sed -n 2p | cut -c1-60)"; }
-costante=$(grep -c "assign k = 16'hbeef;" "$LAV/gen/guscio_segno.sv")
+costante=$(( $(grep -c "output reg signed \[15:0\] k = 16'hbeef" "$LAV/gen/guscio_segno.sv") + $(grep -c "if (k !== 16'hbeef)" "$LAV/gen/guscio_segno.sv") ))
 {
   echo "chip segno, $CICLI cicli: $(grep 'porte signed' "$LAV/gen/guscio_segno.txt"); $(grep costanti "$LAV/gen/guscio_segno.txt")"
   echo "rtl: $(wc -l < "$LAV/traccia-rtl.txt") righe, sha256 $(sha256sum "$LAV/traccia-rtl.txt" | cut -c1-16); prima riga dopo il reset: $(sed -n 5p "$LAV/traccia-rtl.txt")"
   for v in gus nosegno; do echo "$v: traccia $(diversa $v)"; done
   echo "nomi strani: $(grep -m1 NOMI_OUT "$ST/gen/guscio_strano.cpp"); percorso nel modulo: $(grep -m1 -o 'fnx_file = .*;' "$ST/gen/guscio_strano.sv"); $(grep -h 'tb_strano' "$LAV/corsa-strano.log" | head -1)"
   echo "registri a.b e a/b: $(grep -h 'tb_amb\|guscio amb' "$LAV/corsa-amb.log" | head -2 | tr '\n' ' ')"
-  echo "uscita k costante nel guscio (assign k = 16'hbeef): $costante; solo --fnx senza --nessun-segno: $(tail -1 "$LAV/genera-no.log")"
+  echo "uscita k costante nel guscio (dichiarazione e controllo, attese 2 righe): $costante; solo --fnx senza --nessun-segno: $(tail -1 "$LAV/genera-no.log")"
 } | tee "$LAV/prova_segno.txt"
 [ "$(wc -l < "$LAV/traccia-rtl.txt")" -ge "$CICLI" ] || esito=1
 cmp -s "$LAV/traccia-rtl.txt" "$LAV/traccia-gus.txt" || esito=1
 cmp -s "$LAV/traccia-rtl.txt" "$LAV/traccia-nosegno.txt" && esito=1
-[ "$costante" = 1 ] || esito=1
+[ "$costante" = 2 ] || esito=1
 grep -q "tb_strano: 200 cicli, 0 errori" "$LAV/corsa-strano.log" || esito=1
 grep -q "tb_amb: 200 cicli, 0 errori" "$LAV/corsa-amb.log" || esito=1
 echo "esito: $esito" | tee -a "$LAV/prova_segno.txt"
