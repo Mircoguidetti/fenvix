@@ -1,0 +1,8 @@
+FPGA 4: periodo con scambio X 2666 in coda e a = 0: 6719 -> 4792 (limite di Jackson 4640); ultimo XSEND 4039 -> 2112; calcolo 4648 -> 3887; 20 passi, 86 s
+FPGA 3: periodo con scambio X 2666 in coda e a = 0: 7199 -> 6344 (limite di Jackson 5072); ultimo XSEND 4519 -> 3664; calcolo 4543 -> 5601; 20 passi, 114 s
+FPGA 6: periodo con scambio X 2666 in coda e a = 0: 6980 -> 5430 (limite di Jackson 5071); ultimo XSEND 4300 -> 2750; calcolo 4954 -> 5071; 13 passi, 68 s
+FPGA 0: periodo con scambio X 2666 in coda e a = 0: 6093 -> 5260 (limite di Jackson 4544); ultimo XSEND 3413 -> 2580; calcolo 3625 -> 4156; 11 passi, 50 s
+FPGA 1: periodo con scambio X 2666 in coda e a = 0: 6074 -> 4951 (limite di Jackson 4661); ultimo XSEND 3394 -> 2271; calcolo 4728 -> 3938; 12 passi, 53 s
+FPGA 2: periodo con scambio X 2666 in coda e a = 0: 5906 -> 4801 (limite di Jackson 4557); ultimo XSEND 3226 -> 2121; calcolo 5081 -> 4636; 20 passi, 89 s
+FPGA 7: periodo con scambio X 2666 in coda e a = 0: 6543 -> 4894 (limite di Jackson 4605); ultimo XSEND 3863 -> 2214; calcolo 4134 -> 4281; 20 passi, 78 s
+FPGA 5: periodo con scambio X 2666 in coda e a = 0: 6091 -> 5127 (limite di Jackson 4601); ultimo XSEND 3411 -> 2447; calcolo 3913 -> 4368; 20 passi, 88 s
