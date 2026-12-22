@@ -6,7 +6,7 @@
 # più 10 min (CloudShell chiude la sessione dopo 20-30 min senza tasti premuti). Se la corsa è finita: salva la
 # console, TERMINA la macchina e controlla che non resti né la macchina né un disco della corsa. Se non è finita: non
 # la tocca, mostra a che punto è e dice quando rilanciarlo, tranne in due casi in cui la termina comunque: nessun
-# FNX|INIZIO dopo AVVIO_MIN+5 min dall'accensione (lo user-data non è partito, quindi non c'è il tetto sulla
+# riga FNX nella console di adesso dopo AVVIO_MIN+5 min dall'accensione (lo user-data non è partito, quindi non c'è il tetto sulla
 # macchina) o accesa da AVVIO_MIN+TETTO_MIN min.
 set -uo pipefail
 export AWS_DEFAULT_REGION=us-east-1 AWS_REGION=us-east-1 AWS_PAGER=""   # CloudShell imposta AWS_REGION, che vince su AWS_DEFAULT_REGION
@@ -30,12 +30,21 @@ stato() { local o e r; e=$(mktemp); o=$(aws ec2 describe-instances --instance-id
   elif grep -q 'InvalidInstanceID.NotFound' $e; then echo terminated; else echo sconosciuto; fi; rm -f $e; }
 console() { # $1 macchina; salva la console se c'è ("None" o vuota: non più disponibile, si tiene quella salvata)
   local c; c=$(aws ec2 get-console-output --instance-id $1 --latest --output text --query Output 2>/dev/null || true)
-  # senza --latest AWS dà l'ultima console salvata (fino a 64 KB): si prova se --latest non dà niente
-  [ -n "$c" ] && [ "$c" != None ] || c=$(aws ec2 get-console-output --instance-id $1 --output text --query Output 2>/dev/null || true)
-  if [ -n "$c" ] && [ "$c" != None ]; then printf '%s\n' "$c" > $W/console-$1.txt; LETTA=si; fi; }
+  if [ -n "$c" ] && [ "$c" != None ]; then ATTUALE=si
+  else
+    # senza --latest AWS dà l'ultima console salvata a un cambio di stato (fino a 64 KB): a macchina accesa può essere
+    # quella dell'accensione, quindi non sostituisce una console salvata prima con più righe FNX (rilievo M1, giro 3)
+    c=$(aws ec2 get-console-output --instance-id $1 --output text --query Output 2>/dev/null || true)
+    if [ -n "$c" ] && [ "$c" != None ] && [ -s $W/console-$1.txt ] \
+       && [ "$(grep -ac 'FNX|' <<<"$c")" -lt "$(grep -ac 'FNX|' $W/console-$1.txt)" ]; then c=""; fi
+  fi
+  if [ -n "$c" ] && [ "$c" != None ]; then printf '%s\n' "$c" > $W/console-$1.txt; LETTA=si
+    # una riga FNX vuol dire che lo script è partito: lo si ricorda, anche se FNX|INIZIO esce poi dai 64 KB
+    grep -qa 'FNX|' $W/console-$1.txt && touch $W/partita-$1; fi; }
 righe() { grep -a 'FNX|' $W/console-$1.txt 2>/dev/null | sed 's/^.*FNX|/FNX|/' | cut -c1-300; }
 for ID in $IDS; do
   LETTA=no   # diventa si se in questo giro AWS ha dato la console; se no resta quella di un raccogli.sh di prima
+  ATTUALE=no # diventa si se in questo giro AWS ha dato la console di adesso (--latest)
   echo "== macchina $ID: attendo FNX|FINE (al più 10 min)"
   for i in $(seq 1 20); do
     console $ID
@@ -51,7 +60,8 @@ for ID in $IDS; do
   if [ -n "$LT" ] && [ "$LT" != None ] && T_L=$(date -u -d "$LT" +%s 2>/dev/null); then MIN=$(( ($(date -u +%s) - T_L) / 60 )); else MIN=0; fi
   FORZA=""
   if [ "$S" = running ]; then
-    if ! grep -qF 'FNX|INIZIO|' $W/console-$ID.txt 2>/dev/null && [ $MIN -ge $MAI ]; then FORZA="corsa mai partita dopo $MIN min"
+    # "mai partita" solo se la console di adesso non ha mai avuto righe FNX (nemmeno in un raccogli.sh di prima)
+    if [ $ATTUALE = si ] && [ ! -f $W/partita-$ID ] && [ $MIN -ge $MAI ]; then FORZA="corsa mai partita dopo $MIN min"
     elif [ $MIN -ge $OLTRE ]; then FORZA="accesa da $MIN min, oltre il tetto"; fi
   fi
   [ -n "$FORZA" ] && echo "== TERMINO COMUNQUE: $FORZA"
