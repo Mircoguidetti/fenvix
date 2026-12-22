@@ -22,8 +22,13 @@
 #    con `=`, la scrive con `<=`) diverso. Lo stesso banco con tre varianti del chip (modulo bl): bl_corpo e bl_sempre
 #    (fronte nel corpo del blocco: `always begin @(posedge clk); ...` e `initial forever @(posedge clk) ...`) devono
 #    essere viste come `=`, bl_ombra (variabile locale con il nome della porta, la porta con `<=`) no; gus uguale a rtl.
-#    Anche bl_funzione (q scritta dall'argomento output di una funzione) deve essere vista come `=`.
-# 7) chip/ar.v (reset asincrono su un registro interno): genera.py si deve fermare con il messaggio "più di un fronte".
+#    Anche bl_funzione (q scritta dall'argomento output di una funzione) e bl_xref (q scritta con il nome gerarchico
+#    `bl.q`) devono essere viste come `=`.
+# 7) chip/ar.v (reset asincrono su un registro interno) e chip/ar_xref.v (lo stesso con `ar.clk`, `ar.rst`): genera.py si
+#    deve fermare con il messaggio "più di un fronte".
+# 8) chip/mem_fuori.v (scrittura in memoria con un indice più largo, avviso H6 del convertitore) e chip/sva.sv
+#    (asserzione concorrente scartata dal convertitore): genera.py si deve fermare con il messaggio "il convertitore ha
+#    accettato"; mem_fuori con --accetta-rapporto fa il guscio e scrive l'avviso nel resoconto e nel modulo.
 # Esce con 1 se una di queste cose non è vera. Scrive LAVORO/prova_vecchio.txt.
 # Uso: bash prova_vecchio.sh LAVORO [CICLI]
 set -uo pipefail
@@ -44,7 +49,12 @@ for chip in vecchio tipi pos bl; do
     > "$LAV/genera-$chip-intervalli.log" 2>&1 || { cat "$LAV/genera-$chip-intervalli.log"; exit 1; }
 done
 "$PY" -I "$QUI/genera.py" --top ar --verilog "$QUI/chip/ar.v" -o "$LAV/gen-ar" > "$LAV/genera-ar.log" 2>&1; rc_ar=$?
-for v in bl_corpo bl_sempre bl_ombra bl_funzione; do
+"$PY" -I "$QUI/genera.py" --top ar --verilog "$QUI/chip/ar_xref.v" -o "$LAV/gen-ar_xref" > "$LAV/genera-ar_xref.log" 2>&1; rc_arx=$?
+"$PY" -I "$QUI/genera.py" --top mw --verilog "$QUI/chip/mem_fuori.v" -o "$LAV/gen-mem_fuori" > "$LAV/genera-mem_fuori.log" 2>&1; rc_mf=$?
+"$PY" -I "$QUI/genera.py" --top mw --verilog "$QUI/chip/mem_fuori.v" -o "$LAV/gen-mem_fuori-accetta" --accetta-rapporto \
+  > "$LAV/genera-mem_fuori-accetta.log" 2>&1; rc_mfa=$?
+"$PY" -I "$QUI/genera.py" --top sva --verilog "$QUI/chip/sva.sv" -o "$LAV/gen-sva" > "$LAV/genera-sva.log" 2>&1; rc_sva=$?
+for v in bl_corpo bl_sempre bl_ombra bl_funzione bl_xref; do
   F=$QUI/chip/$v.v; [ -f "$F" ] || F=$QUI/chip/$v.sv
   "$PY" -I "$QUI/genera.py" --top bl --verilog "$F" -o "$LAV/gen-$v" > "$LAV/genera-$v.log" 2>&1 \
     || { cat "$LAV/genera-$v.log"; exit 1; }
@@ -87,7 +97,7 @@ DEFINE=+define+TEMPO0 corsa scrivi0-gus tb_scrivi $(gus gen-vecchio vecchio); rc
 corsa bl-rtl tb_bl "$QUI/chip/bl.v" || { echo "bl-rtl: corsa fallita"; esito=1; }
 corsa bl-gus tb_bl $(gus gen-bl bl) || { echo "bl-gus: corsa fallita"; esito=1; }
 corsa bl-intervalli tb_bl $(gus gen-bl-intervalli bl) || { echo "bl-intervalli: corsa fallita"; esito=1; }
-for v in bl_corpo bl_sempre bl_ombra bl_funzione; do
+for v in bl_corpo bl_sempre bl_ombra bl_funzione bl_xref; do
   F=$QUI/chip/$v.v; [ -f "$F" ] || F=$QUI/chip/$v.sv
   corsa $v-rtl tb_bl "$F" || { echo "$v-rtl: corsa fallita"; esito=1; }
   corsa $v-gus tb_bl $(gus gen-$v bl) || { echo "$v-gus: corsa fallita"; esito=1; }
@@ -113,7 +123,11 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
   echo "scrivi0-rtl (q scritta al tempo 0): uscita $rc_s0_rtl, $(grep 'tb_scrivi:' "$LAV/corsa-scrivi0-rtl.log" | head -2 | tr '\n' ' '); scrivi0-gus: uscita $rc_s0_gus, $(grep -m1 -o 'guscio vecchio: .*' "$LAV/corsa-scrivi0-gus.log" | cut -c1-80)"
   echo "bl: $(grep 'cambiano con =' "$LAV/gen-bl/guscio_bl.txt"); bl-rtl: $(wc -l < "$LAV/traccia-bl-rtl.txt") righe, riga 4: $(sed -n 4p "$LAV/traccia-bl-rtl.txt"); bl-gus: traccia $(diversa bl gus); bl-intervalli (q scritta con <=): traccia $(diversa bl intervalli)"
   echo "ar (reset asincrono interno): genera.py uscita $rc_ar, $(tail -1 "$LAV/genera-ar.log" | cut -c1-90)"
-  for v in bl_corpo bl_sempre bl_ombra bl_funzione; do
+  echo "ar_xref (lo stesso con nomi gerarchici): genera.py uscita $rc_arx, $(tail -1 "$LAV/genera-ar_xref.log" | cut -c1-90)"
+  echo "mem_fuori (avviso H6): genera.py uscita $rc_mf, $(grep -m1 -o 'avviso del convertitore: .*' "$LAV/genera-mem_fuori.log" | cut -c1-90)"
+  echo "mem_fuori con --accetta-rapporto: genera.py uscita $rc_mfa, $(grep -c 'ATTENZIONE, accettato' "$LAV/gen-mem_fuori-accetta/guscio_mw.sv" 2>/dev/null) righe nel modulo, resoconto: $(grep -o 'rapporto del convertitore: ACCETTATO' "$LAV/gen-mem_fuori-accetta/guscio_mw.txt" 2>/dev/null)"
+  echo "sva (asserzione nel chip): genera.py uscita $rc_sva, $(grep -m1 -o 'scartata dal convertitore.*' "$LAV/genera-sva.log" | cut -c1-90)"
+  for v in bl_corpo bl_sempre bl_ombra bl_funzione bl_xref; do
     echo "$v: $(grep 'cambiano con =' "$LAV/gen-$v/guscio_bl.txt"); riga 4 del chip: $(sed -n 4p "$LAV/traccia-$v-rtl.txt"); gus: traccia $(diversa $v gus)"
   done
   echo "scrivi-rtl: uscita $rc_scrivi_rtl, $(grep -c 'tb_scrivi:' "$LAV/corsa-scrivi-rtl.log") righe, ultima: $(grep 'tb_scrivi:' "$LAV/corsa-scrivi-rtl.log" | tail -1)"
@@ -140,9 +154,14 @@ cmp -s "$LAV/traccia-pos-rtl.txt" "$LAV/traccia-pos-intervalli.txt" && esito=1
 [ "$rc_k_rtl" -eq 0 ] && grep -q '^3 .. 01 ' "$LAV/traccia-scrivik-rtl.txt" || esito=1
 [ "$rc_k_gus" -ne 0 ] && grep -q "l'uscita costante k e' stata scritta da fuori" "$LAV/corsa-scrivik-gus.log" || esito=1
 [ "$rc_ar" -ne 0 ] && grep -q "più di un fronte" "$LAV/genera-ar.log" || esito=1
-for v in bl_corpo bl_sempre bl_funzione; do grep -q "cambiano con = nel chip (e nel guscio): \['q'\]" "$LAV/gen-$v/guscio_bl.txt" || esito=1; done
+[ "$rc_arx" -ne 0 ] && grep -q "più di un fronte" "$LAV/genera-ar_xref.log" || esito=1
+[ "$rc_mf" -ne 0 ] && grep -q "il convertitore ha accettato" "$LAV/genera-mem_fuori.log" && grep -q "(H6)" "$LAV/genera-mem_fuori.log" || esito=1
+[ "$rc_mfa" -eq 0 ] && grep -q "ATTENZIONE, accettato con --accetta-rapporto: avviso del convertitore" "$LAV/gen-mem_fuori-accetta/guscio_mw.sv" \
+  && grep -q "rapporto del convertitore: ACCETTATO" "$LAV/gen-mem_fuori-accetta/guscio_mw.txt" || esito=1
+[ "$rc_sva" -ne 0 ] && grep -q "il convertitore ha accettato" "$LAV/genera-sva.log" && grep -q "verif.clocked_assert" "$LAV/genera-sva.log" || esito=1
+for v in bl_corpo bl_sempre bl_funzione bl_xref; do grep -q "cambiano con = nel chip (e nel guscio): \['q'\]" "$LAV/gen-$v/guscio_bl.txt" || esito=1; done
 grep -q "cambiano con = nel chip (e nel guscio): \[\]" "$LAV/gen-bl_ombra/guscio_bl.txt" || esito=1
-for v in bl_corpo bl_sempre bl_ombra bl_funzione; do
+for v in bl_corpo bl_sempre bl_ombra bl_funzione bl_xref; do
   cmp -s "$LAV/traccia-$v-rtl.txt" "$LAV/traccia-$v-gus.txt" || esito=1
   [ "$(wc -l < "$LAV/traccia-$v-rtl.txt")" -eq "$CICLI" ] || esito=1
 done

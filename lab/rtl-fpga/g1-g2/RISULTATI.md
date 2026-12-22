@@ -18,7 +18,8 @@ Piano: `docs/rtl-fpga/PIANO-v4.md` fase 5, r. 474 ("G1-G2: generatore del guscio
   vecchia maniera (anche con il segno solo in `reg signed`), intervalli crescenti e spostati, porte con un tipo con
   nome (typedef, anche in un package e uno dentro l'altro, enum, parametro di tipo), porte `[0:0]`, il valore delle
   uscite al tempo 0 (con un guscio senza valore iniziale che la prova prende) e un'uscita a registro scritta da fuori
-  (il guscio si ferma). Tutto rifatto da zero da `rifai_g12.sh` (sezione "Rifatto da zero").
+  (il guscio si ferma); quello che il convertitore accetta ma dice che va diverso (una scrittura in memoria con un
+  indice più largo, un'asserzione concorrente nel chip) ferma `genera.py`. Tutto rifatto da zero da `rifai_g12.sh` (sezione "Rifatto da zero").
 - **NON verificato:** il guscio in un simulatore a 4 stati (VCS, Xcelium, Questa, xsim): Verilator è a 2 stati, quindi
   il ramo dei valori X e Z è provato solo chiamando la funzione DPI-C da C++ (`prove/prova_x.cpp`), non da un
   simulatore che passa X davvero; in un simulatore che fa girare un fronte del clock al tempo 0 prima degli `initial`
@@ -56,7 +57,7 @@ Piano: `docs/rtl-fpga/PIANO-v4.md` fase 5, r. 474 ("G1-G2: generatore del guscio
 ## Risultato in breve
 
 Sì, G1 e G2 funzionano sui chip con un clock e senza reset asincrono (un blocco con più di un fronte ferma
-`genera.py`): il guscio generato dà le stesse uscite del chip simulato da Verilator a
+`genera.py`, come gli avvisi del convertitore: sotto): il guscio generato dà le stesse uscite del chip simulato da Verilator a
 ogni ciclo, anche con porte oltre 64 bit e con porte `signed`, e PicoRV32 dietro il guscio generato finisce il firmware
 con il banco UVM di G0 (UVM_ERROR 0, stessa impronta del chip); con il programma diviso su 2 FPGA lo stesso, con il
 banco della traccia (il banco UVM è stato fatto girare solo su 1 FPGA). Il guscio
@@ -76,7 +77,7 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
 | `guscio_comune.cpp`, `.h` | G1, parte comune: apre un'istanza (motore + nomi), controlla lo sha256 del `.fnxm`, a ogni fronte scrive gli ingressi, fa un Vcycle, legge le uscite; X e Z contati (o fermata con `+FNXG_X_FERMA`) |
 | `genera.py` | G1: chip (Verilog o `.fnx`) -> `.fnxm`, `guscio_TOP.sv` (stesso nome e porte del chip), `guscio_TOP.cpp` (DPI-C del chip), resoconto |
 | `programma.py` | dal FNX-IR al `.fnxm` con compilatore e motore della fase 2 (stessa strada di `prepara_pico.py` di G0) |
-| `chip/largo.v`, `chip/gerarchia.v`, `chip/segno.v`, `chip/vecchio.v`, `chip/tipi.v`, `chip/pos.v`, `chip/bl.v`, `chip/bl_corpo.v`, `chip/bl_sempre.v`, `chip/bl_ombra.v`, `chip/bl_funzione.sv`, `chip/ar.v` | chip di prova nostri: porte di 1-200 bit e memoria da 130 bit; nomi con il percorso; porte `signed`, un'uscita costante e una porta chiamata `g`; porte alla vecchia maniera; porte con un tipo con nome; porte in un altro ordine e un registro che il convertitore fa costante; un'uscita scritta con `=` (anche con il fronte nel corpo del blocco) e una variabile locale con il nome della porta; un'uscita scritta da una funzione; un reset asincrono interno |
+| `chip/largo.v`, `chip/gerarchia.v`, `chip/segno.v`, `chip/vecchio.v`, `chip/tipi.v`, `chip/pos.v`, `chip/bl.v`, `chip/bl_corpo.v`, `chip/bl_sempre.v`, `chip/bl_ombra.v`, `chip/bl_funzione.sv`, `chip/bl_xref.sv`, `chip/ar.v`, `chip/ar_xref.v`, `chip/mem_fuori.v`, `chip/sva.sv` | chip di prova nostri: porte di 1-200 bit e memoria da 130 bit; nomi con il percorso; porte `signed`, un'uscita costante e una porta chiamata `g`; porte alla vecchia maniera; porte con un tipo con nome; porte in un altro ordine e un registro che il convertitore fa costante; un'uscita scritta con `=` (anche con il fronte nel corpo del blocco) e una variabile locale con il nome della porta; un'uscita scritta da una funzione e una scritta con il nome gerarchico (`bl.q = s`); un reset asincrono interno (anche con `ar.clk`, `ar.rst`); una memoria scritta con un indice più largo (avviso H6 del convertitore); un'asserzione concorrente nel chip |
 | `prova_nomi.py` | prova di G2 (sotto) |
 | `prova_largo.sh`, `prova_largo_piu.sh`, `banco/tb_largo.sv`, `banco/tb_largo2.sv` | prove di G1 sul chip di prova |
 | `prova_segno.sh`, `banco/tb_segno.sv`, `banco/tb_strano.sv`, `banco/tb_amb.sv` | segno delle porte, uscita costante, porta `g`, nomi con caratteri speciali, registri `a.b` e `a/b` dietro il guscio (G1) |
@@ -121,8 +122,9 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   di Verilator): un `always` o un `initial` con un fronte in qualunque punto, nella lista di sensibilità o nel corpo
   (`always begin @(posedge clk); q = ...`, `initial forever @(posedge clk) q = ...`; revisori del giro 6), con le
   variabili riconosciute per indirizzo e non per nome (una variabile locale che si chiama come la porta non conta).
-  Conta ogni scrittura che non è il bersaglio di un `<=` (gli accessi WR e RW dei VARREF, come il convertitore): `=`,
-  l'argomento `output` o `ref` di una funzione o di un task, `++`, `+=` (revisore gstack del giro 7, `chip/bl_funzione.sv`).
+  Conta ogni scrittura che non è il bersaglio di un `<=` (gli accessi WR e RW dei riferimenti a una variabile, per nome
+  o per nome gerarchico, VARREF e VARXREF, come il convertitore): `=`, l'argomento `output` o `ref` di una funzione o
+  di un task, `++`, `+=`, `bl.q = s` (revisori gstack dei giri 7 e 8, `chip/bl_funzione.sv`, `chip/bl_xref.sv`).
   Una funzione o un task che scrive variabili del modulo dal suo corpo, o un task che aspetta un fronte o un tempo,
   fermano `genera.py`. Così chi usa l'uscita come clock (un'altra istanza, un `@(posedge q)` del banco) vede il valore
   nello stesso punto del passo del chip (`chip/bl.v`, `bl_corpo.v`, `bl_sempre.v`, `bl_ombra.v`, `bl_funzione.sv`,
@@ -153,6 +155,19 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   (provato con il file del programma su 2 FPGA dato al guscio di quello su 1).
 - Le porte sono nell'ordine del sorgente (l'albero di Verilator le dà in quell'ordine, anche alla vecchia maniera con
   le dichiarazioni in un altro ordine), quindi il banco può collegarle per nome o per posizione (`banco/tb_pos.sv`).
+- Il rapporto del convertitore (revisore esterno del giro 8): il convertitore della fase 1 accetta alcune cose che nel
+  motore vanno diverse dal chip in Verilator e lo scrive nel suo rapporto (avvisi H6 e H6-ter: una memoria o un array
+  letto o scritto con un indice che può uscire; scartate `verif.*`: asserzioni, `assume` e `cover` concorrenti). Nella
+  fase 1 queste differenze le prendeva il confronto con Verilator; dietro il guscio quel confronto non c'è. Prima
+  `programma.py` buttava il rapporto e il guscio dava valori diversi in silenzio (memoria di 8 parole con un indice di
+  4 bit: chip `a8`, guscio `af`) o un test che doveva fallire passava (asserzione del chip persa). Ora `genera.py` si
+  ferma su ogni avviso (tranne "registro senza nome", che non cambia il comportamento) e su ogni scartata `verif.*`,
+  `sim.*`, `sv.*` o modulo esterno, e li elenca (`chip/mem_fuori.v`, `chip/sva.sv`); con `--accetta-rapporto` fa il
+  guscio e li scrive nel resoconto e in testa al modulo ("ATTENZIONE, accettato"). Così si fermano anche chip che vanno
+  bene, se il banco non manda mai l'indice fuori (`mw5`, `mw6` del revisore: stessa traccia del chip): lì serve
+  `--accetta-rapporto`. PicoRV32 e i nostri chip non hanno avvisi. Con il solo `--fnx` il rapporto non c'è (il
+  convertitore non passa di lì): il resoconto lo dice. `$display`, `$finish` e le asserzioni immediate li ferma già il
+  convertitore (provato: "operazione sconosciuta llhd.prb").
 - Limiti scritti nel modulo e in `genera.py`: un clock; nessun parametro (il guscio è per i valori con cui il chip è
   stato convertito; un `#(...)` nell'istanza non si costruisce).
 
@@ -220,15 +235,19 @@ stesso FNX-IR senza sorgente, che scrive q con `<=`, dà una traccia diversa dal
 `chip/bl_corpo.v` e `chip/bl_sempre.v` (fronte nel corpo) sono viste come `=` e danno la traccia del chip;
 `chip/bl_ombra.v` (variabile locale `q` scritta con `=`, porta `q` con `<=`) è vista come `<=` e dà la traccia del chip
 (riga 4: `4 04 09 09`, diversa da quella di `bl`). `chip/bl_funzione.sv` (q scritta dall'argomento `output` di una
-funzione) è vista come `=` e dà la traccia del chip. `chip/ar.v` (reset asincrono su un registro interno) ferma
-`genera.py` ("un blocco di ar ha più di un fronte").
+funzione) e `chip/bl_xref.sv` (q scritta con `bl.q = s`) sono viste come `=` e danno la traccia del chip. `chip/ar.v`
+(reset asincrono su un registro interno) e `chip/ar_xref.v` (lo stesso con `ar.clk`, `ar.rst`) fermano `genera.py`
+("un blocco di ar ha più di un fronte"). `chip/mem_fuori.v` e `chip/sva.sv` fermano `genera.py` ("il convertitore ha
+accettato il chip ma dice che nel motore può andare diverso"); `mem_fuori` con `--accetta-rapporto` fa il guscio con
+l'avviso nel resoconto e nel modulo.
 
 **G1, X e Z (`prova_x.sh`, 3.000 cicli, chiamando da C++ `fnxg_largo_ciclo`):** due istanze con gli stessi ingressi,
 una pulita e una con 48.108 bit in X o Z (dove l'altra ha 0) e 18.000 pezzi da 32 bit con bit a caso sopra la
 larghezza: uscite uguali a ogni ciclo; alla chiusura il guscio elenca i 10 ingressi con X o Z. Con `x_ferma` si ferma
 al primo X ("ingresso a7: X o Z al Vcycle 0"). Due copie rotte di `guscio_comune.cpp` sono prese: senza `& ~b` le
 uscite si separano al ciclo 3; senza la maschera della larghezza la scrittura si ferma al ciclo 0 ("bit accesi sopra
-la larghezza").
+la larghezza"). Se una copia rotta non si costruisce, la prova esce con 1 (prima, con il ciclo in una sotto-shell,
+dava `esito: 0`: revisore esterno del giro 8; provato con una copia che non si compila).
 
 **G1 su PicoRV32 (`prova_pico.sh`, firmware della fase 1, 621.533 cicli):**
 
@@ -277,8 +296,8 @@ lo stesso guscio a mano (`g0-u0/RISULTATI.md` r. 106): la macchina oggi è più 
 3. **Più clock e reset asincrono:** il guscio di G1 campiona solo il fronte di salita del suo clock. Il convertitore
    v0 accetta un reset asincrono su un registro (forma S8c-bis) ma lo legge solo al fronte del clock: se il registro è
    un'uscita il FNX-IR la dà come G3, se è interno il guscio darebbe valori diversi dal chip (revisore esterno del giro
-   7, ALTO: chip `10 11 12`, guscio `00 01 02`). Per questo `genera.py` si ferma su ogni blocco con più di un fronte
-   (`chip/ar.v`; con il solo `--fnx` il controllo non c'è, perché manca il sorgente). I chip di FNX-IR
+   7, ALTO: chip `10 11 12`, guscio `00 01 02`). Per questo `genera.py` si ferma su ogni blocco con più di un fronte,
+   anche scritti con nomi gerarchici (`chip/ar.v`, `chip/ar_xref.v`; con il solo `--fnx` il controllo non c'è, perché manca il sorgente). I chip di FNX-IR
    v2 (N5) vogliono le regole di campionamento di FNX-IR v2 §5 (misurate da N5 con `guscio.py`): è U6 più G3. Il chip
    dell'adder (l'unico banco UVM pubblico che passa oggi il convertitore di N5, `g0-u0/u5/banchi/RISULTATI.md`) ha il
    reset asincrono, e nel suo FNX-IR v2 l'uscita non è un registro: `out sum %15` con `%15 = mux 9 %9 %14 %13` (il
@@ -300,15 +319,18 @@ lo stesso guscio a mano (`g0-u0/RISULTATI.md` r. 106): la macchina oggi è più 
 | 5 | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO (`.../09-review-giro5.md`) | NON PULITO: 0 CRITICO, 2 ALTO, 0 MEDIO, 2 BASSO (`.../10-revisore-esterno-giro5.md`) | ALTI: una scrittura del banco su un'uscita al tempo 0 era cancellata dall'`initial` del guscio, senza messaggio (rifatto anche da me: chip 41, 42, 43, 44, guscio 5b, 5c, 5d, 5e; ora l'`initial` non riscrive e controlla, `+define+TEMPO0` in `banco/tb_scrivi.sv`); un'uscita che nel chip cambia con `=` nel fronte, usata come clock, dava ingressi diversi (ora `genera.py` la riconosce dall'albero di Verilator e il guscio la scrive con `=`: `chip/bl.v`, `banco/tb_bl.sv`). BASSI: due uscite dello stesso registro scritte da fuori, uscita costante che nel chip è un filo con `force` e `release` (scritti fra i limiti); messaggio "nessun clock" per un chip con solo costanti (corretto); testi su PicoRV32 con 3 costanti e `trace_data` `'bx` (corretti); `chip/pos.v` con le dichiarazioni in un altro ordine dell'intestazione (consiglio, fatto). Il 5° giro non pulito: per la regola dei 5 giri mi sono fermato e l'ho detto; il sesto giro è partito con la scelta consigliata (istruzioni del progetto, "QUANDO SI CHIUDONO LE REVISIONI", sì di Mirco del 22/12: con un rilievo medio, alto o critico si corregge e si rifà il giro) |
 | 6 | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 2 BASSO (`.../11-review-giro6.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 1 BASSO (`.../12-revisore-esterno-giro6.md`) | ALTO (trovato da tutti e due): `uscite_bloccanti` vedeva il fronte solo nella lista di sensibilità, non nel corpo (`always begin @(posedge clk); q = ...`, `initial forever @(posedge clk) q = ...`): ora cerca il fronte in tutto il blocco (`chip/bl_corpo.v`, `chip/bl_sempre.v`). MEDIO (tutti e due): le variabili si confrontavano per nome, e una variabile locale con il nome della porta faceva scrivere la porta con `=`: ora per indirizzo (`chip/bl_ombra.v`). BASSI: con il solo `--fnx` il resoconto diceva "[]" (ora "non si sa", anche nel modulo); conto del tempo; U5, ostacoli della MMU (corretto). Aperto: uscita scritta con `=` e ripresa come ingresso dello stesso chip (scritto fra i limiti) |
 | 7 | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 1 BASSO (`.../13-review-giro7.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 0 MEDIO, 2 BASSO (`.../14-revisore-esterno-giro7.md`) | ALTI (due diversi): un'uscita scritta dall'argomento `output` di una funzione non era vista come `=` (ora conta ogni scrittura che non è un `<=`, dagli accessi WR e RW dei VARREF; e una funzione o un task che scrive variabili del modulo dal corpo ferma `genera.py`); un reset asincrono su un registro interno dava valori diversi in silenzio (ora ogni blocco con più di un fronte ferma `genera.py`, `chip/ar.v`). Invece di correggere solo i due casi, due regole generali, provate su tutti i chip dei revisori dei giri 6 e 7 (`/home/claude/agw/rev-g12-*6/c`, `*7/c`). MEDIO: banco che legge l'uscita allo stesso fronte, corsa (scritto). BASSI: `--senza` vale 0 in Verilator (scritto); errori del compilatore ora come messaggio; conto del tempo |
+| 8 | NON PULITO: 0 CRITICO, 1 ALTO, 0 MEDIO, 1 BASSO (`.../15-review-giro8.md`) | NON PULITO: 0 CRITICO, 2 ALTO, 0 MEDIO, 1 BASSO (`.../16-revisore-esterno-giro8.md`) | ALTO gstack: `uscite_bloccanti` guardava solo i VARREF, non i nomi gerarchici (VARXREF): `bl.q = s` non era visto come `=` e `always @(posedge ar.clk or posedge ar.rst)` non fermava (ora tutti e due, in tutti i punti; `chip/bl_xref.sv`, `chip/ar_xref.v`). ALTI esterno (stessa causa): `programma.py` buttava il rapporto del convertitore, e una scrittura in memoria con un indice più largo (avviso H6: chip `a8`, guscio `af`) o un'asserzione concorrente del chip persa passavano in silenzio: ora `genera.py` legge il rapporto e si ferma su avvisi e scartate con un effetto, `--accetta-rapporto` per andare avanti scritto (`chip/mem_fuori.v`, `chip/sva.sv`). BASSI: docstring di `uscite_bloccanti` (corretta); `prova_x.sh` dava `esito: 0` se una copia rotta non si costruiva (ora niente sotto-shell e servono le due righe fallite) |
 
 ## Rifatto da zero
 
 `bash rifai_g12.sh CARTELLA_NUOVA` rifà tutte le prove (nomi, nomi con la versione rotta, chip di prova, altre prove
 sul chip di prova, segno e nomi, X e Z, porte come sono scritte nel sorgente con le scritture da fuori e le uscite
-scritte con `=`, PicoRV32 con i banchi di G0 e quello UVM). Corsa del 22/12 dopo le correzioni del giro 7, in
-`/home/claude/agw/g12r9` (18:57-19:31 UTC): 8 passi su 8 come attesi, uscita 0, 1.988 s (371 + 409 + 66 + 95 + 45 + 49
-+ 214 + 739). Il riassunto è in `risultati/risultato-rifai.txt`. Rispetto alla corsa del giro 6 (`g12r8`, 2.073 s)
-cambiano solo le due righe nuove di `ar` e `bl_funzione`; rispetto a quella del giro 5 (`g12r7`, 1.876 s) anche le tre
+scritte con `=`, PicoRV32 con i banchi di G0 e quello UVM). Corsa del 22/12 dopo le correzioni del giro 8, in
+`/home/claude/agw/g12r10` (20:08-20:45 UTC): 8 passi su 8 come attesi, uscita 0, 2.209 s (454 + 428 + 52 + 102 + 50 +
+45 + 233 + 845). Il riassunto è in `risultati/risultato-rifai.txt`. Rispetto alla corsa del giro 7 (`g12r9`, 1.988 s)
+cambiano solo le righe nuove di `ar_xref`, `mem_fuori` (anche con `--accetta-rapporto`), `sva` e `bl_xref`, e la riga
+"rapporto del convertitore: niente che vada diverso" di PicoRV32. Rispetto alla corsa del giro 6 (`g12r8`, 2.073 s)
+anche le due righe di `ar` e `bl_funzione`; rispetto a quella del giro 5 (`g12r7`, 1.876 s) anche le tre
 di `bl_corpo`, `bl_sempre` e `bl_ombra`. Rispetto alla corsa del giro 4 (`g12r6`, con PicoRV32
 rifatto da solo in `g12r6/pico-2` perché il limite di 30 minuti dei comandi lanciati in fondo l'aveva fermato) cambiano
 solo le righe nuove di `prova_vecchio` (`vecchio-senza-inizio`, tempo 0, `bl`) e la riga "uscite che cambiano con ="
@@ -329,12 +351,15 @@ dalle 8:40 alle 10:50 UTC insieme ai giri 3-7 dei banchi di U5 (circa 1 h 30 min
 correzioni del giro 2 dalle 10:53 alle 12:08 UTC (commit 6876c057 e d676fbc1, circa 1 h 15 min di orologio con le
 corse), correzioni del giro 3 dalle 13:00 alle 13:45 UTC circa con la corsa da zero, correzioni del giro 4 dalle 14:30
 alle 15:35 UTC circa con le corse, correzioni del giro 5 dalle 16:22 alle 17:05 UTC circa con la corsa da zero, correzioni del giro 6 dalle 17:30
-alle 18:15 UTC circa con la corsa da zero, correzioni del giro 7 dalle 18:35 alle 19:35 UTC circa con la corsa da zero.
+alle 18:15 UTC circa con la corsa da zero, correzioni del giro 7 dalle 18:35 alle 19:35 UTC circa con la corsa da zero, correzioni del giro 8 dalle 20:02 alle
+20:45 UTC circa con la corsa da zero.
 In tutto, contando anche le ore di macchina della prima versione e del giro 1 (1 h 45 + 1 h + 1 h 30 +
-30 min + 1 h 15 + 45 min + 1 h 05 + 43 min + 45 min + 1 h), circa 10 h 20 min, il 94% della stima bassa (10,3 h su
-11 h): poco sotto la forchetta 11-17 h.
-Per la regola del progetto il codice va riletto da capo, e la revisione gstack e
-quella esterna sono chieste come rilettura da capo di ogni file. Perché così corto, per quanto lo vedo: la stima è
+30 min + 1 h 15 + 45 min + 1 h 05 + 43 min + 45 min + 1 h + 43 min), circa 11 h, il 100% della stima bassa (11,0 h su
+11 h): all'inizio della forchetta 11-17 h.
+Il totale arriva alla forchetta solo con gli otto giri di correzione: la prima versione è stata circa 2 h 45 min, e i
+giri hanno trovato casi d'angolo nuovi ogni volta (un ALTO in quasi ogni giro dal 4 all'8). Per la regola del progetto
+il codice è stato riletto da capo, e la revisione gstack e quella esterna sono chieste come rilettura da capo di ogni
+file. Perché la prima versione è stata così corta, per quanto lo vedo: la stima è
 stata fatta prima di G0, che ha dato il guscio a mano, i banchi e le prove rotte da copiare; l'interfaccia C del
 motore è piccola (leggi e scrivi un registro di un core, Vcycle, fotografia); e due pezzi della stima non ci sono
 perché non si possono fare qui: la scrittura delle memorie (dipendenza dal motore, sopra) e il ramo X/Z provato in un
