@@ -239,7 +239,8 @@ class Caricatore:
         """cicli, al più, fra l'arrivo dell'ultimo XSEND di un lotto di stato o di fermata nella sua coda e il lotto "pronto" (o la parola
         della fermata), più quelli della decisione, con un trasporto di `trasporto` cicli e le porte sempre pronte. È un limite
         alto, non una stima: conta tutti i lotti della FPGA in fila davanti a questo, i passi della raccolta rimasti indietro dal
-        periodo prima e quanto una FPGA può partire dopo un'altra perché all'avvio aspetta la sua agenda. Serve a scegliere X (ISA §5.4). Se `lavoro_di_troppo` non è vuoto nessun X basta, e lo dice."""
+        periodo prima e quanto una FPGA può partire dopo un'altra perché all'avvio aspetta la sua agenda: una voce per ciclo, ma
+        una pausa non dura mai meno di hmax cicli. Serve a scegliere X (ISA §5.4). Se `lavoro_di_troppo` non è vuoto nessun X basta, e lo dice."""
         chiede(not self.lavoro_di_troppo, 'nessun X evita le pause: ' + '; '.join(self.lavoro_di_troppo))
         out = 0
         for f in range(self.p.F):
@@ -254,7 +255,7 @@ class Caricatore:
             for g in range(self.p.F):
                 entra = sum(x.righe + x.passi + 8 for x in self.arrivi[g])
                 out = max(out, esce + trasporto + entra + len(self.agenda[g]) + DP + 4)
-        return out + max(map(len, self.agenda.values()))
+        return out + max(map(len, self.agenda.values())) + max(1, self.p.NX + self.p.NY - 2)
 
     # ------------------------------------------------------------------------------------------------ parole da 64 bit
     def parole_raccolta(self, passo):
