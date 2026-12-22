@@ -2,7 +2,8 @@
 
 **Verdetto: A2 tiene** (VCPL MISURATI, t_x e quindi margini STIMATI; verdetto dato dal programma della regola,
 `lab/rtl-fpga/fase3a/a2/verdetto.py`, e rifatto in un secondo modo indipendente, `a2/controllo_verdetto.awk`:
-stesso esito). Impacchettare i contatori da 1 bit, con la
+stesso esito; quanto spesso "passerebbe" per caso se A2 non cambiasse niente: al più 5,48 %, STIMATO, sez. 1).
+Impacchettare i contatori da 1 bit, con la
 divisione fra FPGA fatta **prima** di impacchettare (divisione (a)), alza il margine verso l'obiettivo del 64 core a
 k 80 e a k 96, oltre il rumore del compilatore, sia nel caso pesante sia nel leggero.
 
@@ -61,7 +62,8 @@ leggero = t_x `lo` (sez. 3 del piano).
 | 96, pesante | (b) 1,07-1,22 | **1,41-1,60, meglio** | 1,20-1,23, uguale |
 | 96, leggero | (b) 1,30-1,47 | **1,61-1,82, meglio** | 1,37-1,40, uguale |
 
-- A2 passa a k 80 e a k 96 con la divisione (a); a k 80 anche con la (b). A k 96 la (b) dà "uguale": per questo la
+- A2 passa a k 80 e a k 96 con la divisione (a) ("per caso": 12,57 % a k 80, 5,48 % a k 96, sotto); a k 80 anche con
+  la (b). A k 96 la (b) dà "uguale": per questo la
   strada è (a). Come dice il piano (sez. 5, B1), (a) è un passo del compilatore: **si divide prima di impacchettare,
   poi si impacchetta dentro ogni FPGA**. È da passare al thread del compilatore.
 - Il caso peggiore di A2 (a) supera il caso migliore di oggi di 0,20 a k 80 (1,23 contro 1,03) e di 0,19 a k 96
@@ -153,8 +155,9 @@ altri 3,3. La scrittura scende da 2,71 a 0,83 µs, perché lo scrittore più car
 
 **VCPL** (MISURATO, con lo spostamento): con la divisione (a) A2 abbassa anche il VCPL. I prototipi dei revisori
 l'avevano già visto (piano, r. 15-16: 5.058 contro 5.376 senza spostamento); il piano B2 temeva il contrario. Con la
-divisione rifatta (b) dipende da k: a k 96 no (A2 (b) 5.781-5.900 contro oggi (b) 5.135-5.798), a k 80 sì (5.009-6.252
-contro 6.084-6.504).
+divisione rifatta (b) i campi si sovrappongono a tutti e due i k, quindi con la regola dei campi è "uguale": a k 96
+A2 (b) 5.781-5.900 contro oggi (b) 5.135-5.798, a k 80 5.009-6.252 contro 6.084-6.504 (a k 80 due semi su tre stanno
+sotto tutti quelli di oggi).
 
 | k | Oggi (a), 3 ordini | A2 (a), 3 ordini | Oggi (b) | A2 (b), 3 semi |
 | --- | --- | --- | --- | --- |
@@ -206,4 +209,5 @@ solo con il FNX-IR di lr10.
 - I piani B2-B4 non servono: A2 tiene già. B3 (impacchettare tutti i registri stretti) resta un'idea in più: dopo A2
   restano 10.315 parole di registri da meno di 16 bit (contatori compresi) su 20.165.
 - **Perché scende il VCPL:** non si sa ancora, ma c'è su tutte e 3 le divisioni di oggi (sopra). Lo decide una compilazione in più, gratis, su questa macchina: impacchettare solo `sbus`
-  (FPGA 6) o solo `mbus` (FPGA 3) e guardare quale FPGA cambia. Non è nel piano: si propone a parte.
+  (FPGA 6) o solo `mbus` (FPGA 3) e guardare quale FPGA cambia, con e senza spostamento (senza spostamento, a k 96
+  con a0, la FPGA 3 resta la più lenta: 5.058 contro 5.376). Non è nel piano: si propone a parte.
