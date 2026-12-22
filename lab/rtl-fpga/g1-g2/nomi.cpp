@@ -141,6 +141,9 @@ struct Nomi {
                 for (long q = 0; q < m; q++) ps.push_back(posto(r));
                 v.ingresso.push_back(ps);
             }
+            // un ingresso e un registro possono avere lo stesso nome nel FNX-IR (tre insiemi separati, fnx.py): gli
+            // ingressi si cercano con il prefisso "in:" (revisione gstack del giro 1, B1)
+            v.nome = "in:" + v.nome;
             aggiungi(v);
         }
         for (int tipo : {FNXN_REG, FNXN_OUT}) {
@@ -239,13 +242,13 @@ int fnxn_quanti(void *n) { return (int)((Nomi *)n)->voci.size(); }
 int fnxn_trova(void *nn, const char *nome) { return ((Nomi *)nn)->trova(nome); }
 
 // descrizione della voce i: tipo, larghezza, parole da 16 bit (per voce nelle memorie), profondità (memorie, altrimenti
-// 1) e nome (senza il prefisso "out:" delle uscite); -1 se i è fuori lista
+// 1) e nome (senza il prefisso "in:" degli ingressi e "out:" delle uscite); -1 se i è fuori lista
 int fnxn_descrivi(void *nn, int i, int *tipo, int *w, int *np, int *prof, const char **nome) {
     Nomi *n = (Nomi *)nn;
     if (i < 0 || i >= (int)n->voci.size()) { n->errore = "voce fuori lista"; return -1; }
     const Voce &v = n->voci[i];
     *tipo = v.tipo; *w = v.w; *np = v.np; *prof = v.tipo == FNXN_MEM ? v.prof : 1;
-    *nome = v.nome.c_str() + (v.tipo == FNXN_OUT ? 4 : 0);
+    *nome = v.nome.c_str() + (v.tipo == FNXN_OUT ? 4 : v.tipo == FNXN_IN ? 3 : 0);
     return 0;
 }
 

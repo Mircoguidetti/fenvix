@@ -1,7 +1,7 @@
 // Banco di G1 per PicoRV32: copia di g0-u0/uvm-pico/tb_traccia.sv (banco della traccia di G0, che controlla firmware,
-// cicli e impronta e calcola `tutto` sulle 6 uscite di G0) con in più l'impronta `altre` sulle 5 uscite a registro che il
-// guscio generato riproduce e quello a mano di G0 no (pcpi_valid, pcpi_rs1, pcpi_rs2, trace_valid, trace_data), a ogni
-// ciclo, reset compreso. Il chip simulato da Verilator e il chip dietro il guscio generato devono dare le stesse impronte.
+// cicli e impronta e calcola `tutto` sulle 6 uscite di G0) con in più l'impronta `altre` sulle 7 uscite che il guscio
+// generato riproduce e quello a mano di G0 no: 5 a registro (pcpi_valid, pcpi_rs1, pcpi_rs2, trace_valid, trace_data) e
+// 2 costanti nel FNX-IR (pcpi_insn, eoi: revisione del giro 1), a ogni ciclo, reset compreso. Il chip simulato da Verilator e il chip dietro il guscio generato devono dare le stesse impronte.
 module tb;
   localparam int RESET = 8;
   localparam logic [31:0] USCITA = 32'h1000_0000;
@@ -58,6 +58,8 @@ module tb;
     for (int b = 0; b < 4; b++) begin altre ^= pcpi_rs1[8*b +: 8]; altre *= 64'h100000001b3; end
     for (int b = 0; b < 4; b++) begin altre ^= pcpi_rs2[8*b +: 8]; altre *= 64'h100000001b3; end
     for (int b = 0; b < 5; b++) begin altre ^= 64'(trace_data >> (8*b)) & 64'hff; altre *= 64'h100000001b3; end
+    for (int b = 0; b < 4; b++) begin altre ^= pcpi_insn[8*b +: 8]; altre *= 64'h100000001b3; end
+    for (int b = 0; b < 4; b++) begin altre ^= eoi[8*b +: 8]; altre *= 64'h100000001b3; end
     if (k >= 1000000) $fatal(1, "G0 base: ERRORE: nessun trap in 1000000 cicli");
     if (k >= RESET) begin
       mescola({30'b0, t, v});
