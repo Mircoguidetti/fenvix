@@ -1,6 +1,7 @@
 # Contratto ISA del motore, versione 4: due Vcycle in volo (22/12/2026)
 
-Stato: **proposta scritta e provata su un modello, non ancora adottata**. Il core e il modello C++ di oggi seguono la
+Stato: **proposta scritta e provata su un modello, non ancora adottata. Revisione NON ancora pulita dopo 5 giri: resta 1
+rilievo alto, una frase di §5.5 (vedi §14).** Il core e il modello C++ di oggi seguono la
 versione 2 (`contratti/ISA.md`), che resta valida e non è stata toccata; il compilatore vero scrive ancora la versione 1
 (`compila.py` r. 173). Lavoro del piano:
 `PIANO-v4.md` r. 302 (ISA v4) e decisione D4 (r. 759: core subito, v4 scritta in parallelo).
@@ -275,7 +276,7 @@ periodo j:
   - k è il primo Vcycle della corsa, oppure
   - ha la parola della fermata di k − 1, e in AND con la maschera vale 0.
 
-  Se non vale 0, O(k) non si dà a nessuno e non parte nessun altro gruppo. Il gruppo di ingressi di j già calcolato si
+  **[Frase da correggere: §14, punto 1.]** Se non vale 0, O(k) non si dà a nessuno e non parte nessun altro gruppo. Il gruppo di ingressi di j già calcolato si
   tiene e si rimanda uguale alla corsa dopo. Non può bloccarsi: la fermata di k − 1 parte almeno L + X cicli prima della
   fine del periodo k (§5.4), e gli ingressi di k + 1 servono dopo. Senza questa regola il banco vede un Vcycle che non
   c'è stato (MISURATO, `gstack/07b`: 28 fermate su 57). Con V = 1 non serve.
@@ -432,3 +433,39 @@ motivo: 13 g di lavoro gratis contro 299 € e 14 g.
 | Se la pausa arriva a 96 core nello stesso ciclo | la sintesi |
 
 ## 14. Revisione
+**Esito: NON PULITO dopo 5 giri.** Le due skill gstack dicono PULITO al giro 5; il revisore esterno trova ancora 1 alto. Per la
+regola del progetto dopo 5 giri ci si ferma e si dice a Mirco che cosa resta. Le correzioni qui sotto **non sono ancora
+applicate**.
+
+Un giro = skill gstack 1.113.1.0 `plan-eng-review` sul contratto, skill `review` completa (`--all-specialists`) su modello e
+prove, e un revisore esterno: un'altra istanza di Claude (Codex non è installato), nuova a ogni giro, che riceve solo i file e
+la domanda. Rapporti in `gstack/`. Voti: critici / alti / medi / bassi, solo rilievi con la prova.
+
+| Giro | `plan-eng-review` | `review` codice | Revisore esterno | Dopo |
+| --- | --- | --- | --- | --- |
+| 1 | 0 / 4 / 5 / 5 | 0 / 2 / 4 / 4 | 0 / 4 / 6 / 4 | corretto |
+| 2 | 0 / 2 / 1 / 4 | 0 / 1 / 5 / 6 | 0 / 1 / 3 / 1 | corretto |
+| 3 | 0 / 0 / 2 / 3 PULITO | 0 / 0 / 5 / 4 PULITO | 0 / 1 / 2 / 2 | corretto |
+| 4 | 0 / 0 / 1 / 3 PULITO | 0 / 0 / 2 / 3 PULITO | 0 / 1 / 1 / 3 | corretto |
+| 5 | 0 / 0 / 2 / 1 PULITO | 0 / 0 / 2 / 3 PULITO | **0 / 1 / 2 / 1 NON PULITO** | da correggere |
+
+### Che cosa resta, e come si corregge
+
+| N. | Voto | Rilievo provato | Correzione |
+| --- | --- | --- | --- |
+| 1 | ALTO | §5.5: "non parte nessun altro gruppo" dopo una fermata. Un host che la segue alla lettera non manda il gruppo di k, che il periodo k aspetta: 28 corse bloccate su 95. Il modello fa la cosa giusta: 0 su 95 (`09b` A1) | "non parte nessun gruppo **dopo k**; quello di k parte lo stesso". Più il guasto nelle prove |
+| 2 | MEDIO | §5.5: dopo una fermata l'host tiene solo il gruppo di j. Con ingressi a flusso ne ha già altri, fino a j + 6: un banco con memoria li perde (`09b` M1) | tenere tutti i gruppi da j in poi, con V = 1 e V = 2 |
+| 3 | MEDIO | §2.6: l'host non può finire una corsa prima di N, e la larghezza di N non è scritta (`09b` M2) | scrivere la larghezza di N e la via d'uscita (gruppi qualunque fino a N, o corse corte); un comando "basta" si valuta con il core |
+| 4 | MEDIO | §5.5: prima della corsa dopo l'host butta anche le **parole della fermata** da j in poi, non solo le uscite. Se no il banco può vedere un Vcycle buttato: 13 casi su 40 (`09` M1) | una frase, il caso minimo e due guasti |
+| 5 | MEDIO | §5.5, "per non rallentare": manca l'attesa della parola della fermata. Può costare fino a 1,39 volte, quasi tutto il guadagno (`09` M2) | aggiungere: s_f + L + due scambi < 2 · VCPL + la prima scadenza degli ingressi |
+| 6 | MEDIO | §2.4: due scritture dello stesso posto di stato nello stesso Vcycle passano il controllo, e il risultato dipende dalle corse (`10` M1) | "un posto di stato si scrive una volta sola per Vcycle", e il controllo nel caricatore (provato in copia: nessun programma giusto rifiutato) |
+| 7 | MEDIO | `guasti_v4.py` conta come preso anche un guasto che non finisce in 60 s (`10` M2). Nell'uscita salvata non succede: 105 su 105 resta | esito a parte "non finisce", limite più lungo |
+| 8 | BASSO | §6.4: gli ingressi fermi non sono nella fotografia; chi non li riscrive riparte con 0 (`09b` B1, `10` B2) | una frase e un controllo |
+| 9 | BASSO | §2.5: un valore può passare di Vcycle in una parola di memoria senza nome, e la fotografia lo perde (`10` B3) | "memoria con un nome nella mappa", e il controllo |
+| 10 | BASSO | 15 regole che si possono indebolire senza che una prova se ne accorga; il modello di oggi le rispetta (`09` B1, `10` B1) | le prove a mano, già descritte nei rapporti |
+
+### Tempo
+Stima del piano: 2,5 g. Tempo vero: 3 h circa, 5 giri di revisione compresi (22/12, 07:00-10:05 UTC). È molto sotto il 30 % di
+scarto ammesso: per la regola del progetto il lavoro si tratta come "da junior" e si rivede da capo. Tutti e 5 i giri hanno
+rivisto il contratto e il codice interi, non solo le correzioni; l'ultimo non è pulito, quindi la regola **non è ancora
+soddisfatta**.
