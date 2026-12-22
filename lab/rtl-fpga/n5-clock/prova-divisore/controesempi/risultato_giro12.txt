@@ -153,3 +153,40 @@ converti.ErroreConversione: registro b: reset attivo basso non scritto come `neg
   seme 1 modo v0: 0 differenze sulle uscite in 200 tick attivi
   seme 2 modo v2: 0 differenze sulle uscite in 200 tick attivi
   seme 2 modo v0: 0 differenze sulle uscite in 200 tick attivi
+
+# misura_giro12.sh, convertitore del piano C (giro 14, dopo d5f512aa; MISURATO 22/12/2026)
+== w_e1_commento_prima.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.u (e,2:14,2:15)): circt-ve
+== w_e2_dich_commentata.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.u (e,2:14,2:15)): circt-ve
+== w_e3_dich_commentata_ff.sv
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.u (e,2:16,2:17)): circt-ve
+== w_e5_commento_su_due_righe.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.u (e,2:14,2:15)): circt-ve
+== w_c1_comm.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.t (e,2:14,2:15)): circt-ve
+== w_c2_ff.sv
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.t (e,2:16,2:17)): circt-ve
+== w_b3_timeunit.sv
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 0ac1478ddf6f615b, stati diversi 140; copia 1 diversa: []
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash 0ac1478ddf6f615b, stati diversi 140; copia 1 diversa: []
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash b6375995bcb9d2b5, stati diversi 133; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 2 registri, 0 memorie, hash b6375995bcb9d2b5, stati diversi 133; copia 1 diversa: []
+== w_a6b_timeunit.sv
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash ea4c54ee0b8988bf, stati diversi 16; copia 1 diversa: ['o', 'uscita o']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash ea4c54ee0b8988bf, stati diversi 16; copia 1 diversa: ['o', 'uscita o']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 8f8c1c5045252382, stati diversi 16; copia 1 diversa: ['o', 'uscita o']
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 8f8c1c5045252382, stati diversi 16; copia 1 diversa: ['o', 'uscita o']
+== w_a7_bits.sv
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 7f88d817178e631c, stati diversi 5; copia 1 diversa: ['uscita o']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 7f88d817178e631c, stati diversi 5; copia 1 diversa: ['uscita o']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 2f43dce1b1b8c732, stati diversi 4; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 2f43dce1b1b8c732, stati diversi 4; copia 1 diversa: []
+== w_c2_varianti_ff.sv
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: s.t (e,2:15,2:16)): circt-ve
+== w_d4_d6.sv
+converti.ErroreConversione: registro b: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --publi
+== w_d4b_d6.sv
+converti.ErroreConversione: registro b: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --publi
+== w_a3d_esc.v (solo le uscite, senza --public-flat-rw)
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.t (e,3:13,3:14)): circt-veril

@@ -94,3 +94,38 @@ ERRORE del convertitore: registro alla riga 11: clock in discesa non scritto com
 ERRORE del convertitore: registro alla riga 14: clock in discesa non scritto come `negedge porta` nel sorgente, o registro scritto da più di un blocco always (con fronti diversi): non supportato (D2)
 == z_t17.sv
 ERRORE del convertitore: operazione sconosciuta llhd.prb alla riga MLIR 34 ("../../../tmp/fnx_zeri_xfkajyx1/0__009ivhz/z_t17.sv":7:15 to :19) (J2)
+
+# misura_giro11.sh, convertitore del piano C (giro 14, dopo d5f512aa; MISURATO 22/12/2026)
+== z_t1.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.t (e,2:13,2:14)): circt-ve
+== z_t5.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.o0 (e,4:20,4:22)): circt-v
+== z_t6.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.t (e,2:13,2:14)): circt-ve
+== z_c1.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.o0 (e,3:20,3:22)): circt-v
+== z_c6.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.t (e,4:13,4:14)): circt-ve
+== z_t7.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.t (e,2:13,2:14)): circt-ve
+== z_t14.v
+converti.ErroreConversione: registro b: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --publi
+== z_t14b.v
+converti.ErroreConversione: registro b: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --publi
+== z_t8.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 399), 2 registri, 0 memorie, hash caae00866173c704, stati diversi 133; copia 1 diversa: []
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 399), 2 registri, 0 memorie, hash caae00866173c704, stati diversi 133; copia 1 diversa: []
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 399), 2 registri, 0 memorie, hash 89f75769b68f7ad8, stati diversi 133; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 399), 2 registri, 0 memorie, hash 89f75769b68f7ad8, stati diversi 133; copia 1 diversa: []
+== z_t9.sv
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 399), 2 registri, 0 memorie, hash a0500e9e3b729344, stati diversi 133; copia 1 diversa: []
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 399), 2 registri, 0 memorie, hash a0500e9e3b729344, stati diversi 133; copia 1 diversa: []
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 399), 2 registri, 0 memorie, hash cc0edce654e827e3, stati diversi 133; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 399), 2 registri, 0 memorie, hash cc0edce654e827e3, stati diversi 133; copia 1 diversa: []
+== z_n1.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 199), 2 registri, 0 memorie, hash 4f11e1ce55268b5d, stati diversi 104; copia 1 diversa: []
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 199), 2 registri, 0 memorie, hash 4f11e1ce55268b5d, stati diversi 104; copia 1 diversa: []
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 199), 2 registri, 0 memorie, hash bc6782168d1109b7, stati diversi 117; copia 1 diversa: []
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 199), 2 registri, 0 memorie, hash bc6782168d1109b7, stati diversi 117; copia 1 diversa: []
+== z_t17.sv
+converti.ErroreConversione: operazione sconosciuta llhd.prb alla riga MLIR 34 ("lab/rtl-fpga/n5-clock/prova-divisore/controesempi/z_t17.sv":7:15 to :19) (J2)

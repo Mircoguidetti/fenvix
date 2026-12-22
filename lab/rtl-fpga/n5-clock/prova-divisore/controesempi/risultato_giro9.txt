@@ -141,3 +141,35 @@ converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo di
   seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 60d699caa36c30b3, stati diversi 16; copia 1 diversa: ['uscita o0']
   seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 8413c07e40b5686e, stati diversi 16; copia 1 diversa: ['uscita o0']
   seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 8413c07e40b5686e, stati diversi 16; copia 1 diversa: ['uscita o0']
+
+# misura_giro9.sh, convertitore del piano C (giro 14, dopo d5f512aa; MISURATO 22/12/2026)
+== x_p2.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.r2 (e,8:13,8:15)): circt-v
+== x_n3.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.cnt (e,8:13,8:16)): circt-
+== x_p9.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: s.r (e,3:13,3:14)): circt-ve
+== x_g1.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: sub.r (e,3:13,3:14)): circt-
+== x_p1.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.r2 (e,3:13,3:15)): circt-v
+== x_p5.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.q (e,3:13,3:14)): circt-ve
+== x_p7.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.pa (e,3:20,3:22)): circt-v
+== x_p7b.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.ps (e,4:7,4:9)): circt-ver
+== x_bl.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.t (e,3:13,3:14)): circt-ve
+== x_ua.v
+converti.ErroreConversione: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: q.m (e,3:13
+== x_p4z.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 60d699caa36c30b3, stati diversi 16; copia 1 diversa: ['uscita o0']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 60d699caa36c30b3, stati diversi 16; copia 1 diversa: ['uscita o0']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 8413c07e40b5686e, stati diversi 16; copia 1 diversa: ['uscita o0']
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 8413c07e40b5686e, stati diversi 16; copia 1 diversa: ['uscita o0']
+== x_p6b.v
+  seme 1 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 60d699caa36c30b3, stati diversi 16; copia 1 diversa: ['uscita o0']
+  seme 1 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 60d699caa36c30b3, stati diversi 16; copia 1 diversa: ['uscita o0']
+  seme 2 modo v2: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 8413c07e40b5686e, stati diversi 16; copia 1 diversa: ['uscita o0']
+  seme 2 modo v0: 0 differenze in 200 tick attivi (fino al tick base 398), 1 registri, 0 memorie, hash 8413c07e40b5686e, stati diversi 16; copia 1 diversa: ['uscita o0']

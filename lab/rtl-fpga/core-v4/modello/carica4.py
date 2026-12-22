@@ -1,0 +1,305 @@
+"""Caricatore del core v4 (docs/rtl-fpga/core-v4/PROGETTO-core-v4.md §2): da un programma ISA v4 già controllato da
+`isa-v4/modello_v4.py` (V = 1) alle tabelle della macchina, e alle scritture sulla porta dell'host che la caricano.
+
+Le tabelle sono tre per FPGA, fisse per tutta la corsa:
+  agenda    in ordine di ciclo: "qui serve il lotto i" (scadenza) e "qui comincia il lotto i" (primo XSEND, un credito);
+  raccolta  passi che portano al più CN valori dalle code degli XSEND a una riga di un lotto in uscita;
+  consegna  per ogni lotto in arrivo, passi che portano al più CN parole di una riga alle cassette, una per core.
+
+`NonAdatto`: il programma è valido per il contratto, ma questo core non lo regge (§2.7 del progetto).
+"""
+import collections
+import os
+import sys
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(QUI, '..', '..', 'isa-v4'))
+import modello_v4 as MV  # noqa: E402  (usato da fuori: controlli statici e stato di riferimento)
+
+PAROLE_RIGA = 32                # parole da 16 bit in una riga da 64 B
+HOST = 255                      # "host" nel campo da 8 bit di chi riceve
+TIPI = {'stato': 0, 'ingresso': 1, 'fermata': 2, 'uscita': 3}
+ATTESA, CREDITO = 0, 1          # voci dell'agenda
+# misure del core costruito (parametri di fnx4_macchina.sv)
+R, RN, P = 2048, 256, 4096
+LIMITI = dict(CP=256, CN=8, XF=512, QMAX=4, NLOT=64, NAG=256, NRAC=4096, NCON=4096, NRIGHE=1024)
+MARGINE_CODA = 4                # cicli fra un passo della raccolta pronto e il posto libero nella coda (fnx4_raccolta.sv)
+
+# --- porta dell'host (fnx4_macchina.sv, fnx4_core.sv)
+SP_REG, SP_MEM, SP_PROG, SP_CTL = range(4)
+CTL_PLEN, CTL_RD, CTL_CAS = 32, 33, 8192
+(M_VCPL, M_AVVIO, M_STATO, M_ERRORI, M_CICLO, M_FATTI, M_J, M_N, M_MASCHERA, M_CORSA, M_FERMI, M_PAROLA, M_FERMATA,
+ M_NAGENDA, M_NRACCOLTA, M_NSTATO, M_RND, M_Q) = range(18)
+Z_REG, Z_AGENDA, Z_RACCOLTA, Z_CONSEGNA, Z_ARRIVI, Z_PARTENZE = range(6)
+
+
+def a_core(c, spazio, off):
+    return c << 20 | spazio << 18 | off
+
+
+def a_macchina(zona, off):
+    return 1 << 31 | zona << 28 | off
+
+
+class NonAdatto(Exception):
+    pass
+
+
+def chiede(cond, testo):
+    if not cond:
+        raise NonAdatto(testo)
+
+
+class Lotto:
+    """un lotto visto da una FPGA: posto locale, numero locale dall'altra parte, righe nella memoria."""
+
+    def __init__(self, globale, tipo, voci):
+        self.globale, self.tipo, self.voci = globale, tipo, voci
+        self.righe = (voci + PAROLE_RIGA - 1) // PAROLE_RIGA
+
+
+class Caricatore:
+    def __init__(self, doc, istruzioni, limiti=None):
+        self.lim = lim = dict(LIMITI, **(limiti or {}))
+        self.istr = istruzioni
+        self.p = p = MV.Programma(doc, istruzioni)
+        chiede(p.voli == 1, 'voli = 2: questo core fa un Vcycle alla volta')
+        chiede(p.R == R and p.Rn == RN, f'R {p.R} e Rn {p.Rn}: il banco dei registri ha R = {R} e Rn = {RN}')
+        chiede(p.L >= 3, f'L = {p.L}: il core vuole L >= 3')
+        chiede(p.vcpl <= 65535, f'VCPL {p.vcpl} sopra 65.535')
+        chiede(p.Q <= lim['QMAX'], f'Q {p.Q} sopra {lim["QMAX"]}')
+        chiede(p.Cp <= lim['CP'] or all(x < lim['CP'] for _f, _c, x in self._posti()), f'cassetta sopra {lim["CP"]} posti')
+        for fc, w in istruzioni.items():
+            chiede(len(w) <= P, f'core {fc}: {len(w)} parole di programma, il core ne tiene {P}')
+        self.arrivi = {f: [] for f in range(p.F)}               # f -> [Lotto], l'indice è il numero locale
+        self.partenze = {f: [] for f in range(p.F)}
+        self.locale_a, self.locale_da = {}, {}                  # numero globale -> locale di chi riceve, di chi manda
+        for i, x in enumerate(p.lotti):
+            if x['a'] != 'host':
+                self.locale_a[i] = len(self.arrivi[x['a']])
+                self.arrivi[x['a']].append(Lotto(i, x['tipo'], len(x['voci'])))
+            if x['da'] != 'host':
+                self.locale_da[i] = len(self.partenze[x['da']])
+                self.partenze[x['da']].append(Lotto(i, x['tipo'], len(x['voci'])))
+        self.agenda, self.raccolta, self.consegna, self.picco = {}, {}, {}, {}
+        for f in range(p.F):
+            for ll, verso in ((self.arrivi[f], 'arrivo'), (self.partenze[f], 'partenza')):
+                chiede(len(ll) <= lim['NLOT'], f'FPGA {f}: {len(ll)} lotti in {verso}, il massimo è {lim["NLOT"]}')
+                base = 0
+                for x in ll:
+                    chiede(x.righe <= 255, f'FPGA {f}: lotto di {x.voci} parole, il massimo è {255 * PAROLE_RIGA}')
+                    x.base, base = base, base + x.righe * p.Q
+                chiede(base <= lim['NRIGHE'], f'FPGA {f}: {base} righe per i lotti in {verso}, il massimo è {lim["NRIGHE"]}')
+            self._raccolta(f)
+            self._consegna(f)
+            self._agenda(f)
+
+    def _posti(self):
+        for i, x in enumerate(self.p.lotti):
+            for z in x['voci']:
+                for c, posto in z.get('posti', ()):
+                    yield x['a'], c, posto
+
+    # ------------------------------------------------------------------------------------------------ agenda
+    def _agenda(self, f):
+        p = self.p
+        v = [(p.lotti[x.globale]['scadenza'], ATTESA, i, x.tipo == 'ingresso') for i, x in enumerate(self.arrivi[f])
+             if x.tipo != 'fermata']
+        v += [(min(self.xsend[f][z['casella']] for z in p.lotti[x.globale]['voci']), CREDITO, i, False)
+              for i, x in enumerate(self.partenze[f])]
+        self.agenda[f] = sorted(v)
+        chiede(len(v) <= self.lim['NAG'], f'FPGA {f}: agenda di {len(v)} voci')
+
+    # ------------------------------------------------------------------------------------------------ raccolta
+    def _raccolta(self, f):
+        """passi: (quando, lotto, riga, ultimo, [(core, toglie, parola)]). `quando` è il ciclo di emissione del suo
+        ultimo XSEND: il passo può partire L cicli veri dopo che i core l'hanno emesso."""
+        p, CN = self.p, self.lim['CN']
+        usi = collections.defaultdict(list)                     # casella -> [(lotto, riga, parola)]
+        for i, x in enumerate(self.partenze[f]):
+            for n, z in enumerate(p.lotti[x.globale]['voci']):
+                usi[z['casella']].append((i, n // PAROLE_RIGA, n % PAROLE_RIGA))
+        code, self_x = {}, {}
+        for (g, c), ist in p.prog.items():
+            if g == f:
+                q = collections.deque((t, v['slot'], list(usi[v['slot']]))
+                                      for t, (nome, v) in sorted(ist.items()) if nome == 'XSEND')
+                if q:
+                    code[c] = q
+                self_x.update({slot: t for t, slot, _u in q})
+        if not hasattr(self, 'xsend'):
+            self.xsend = {}
+        self.xsend[f] = self_x
+        arrivati = sorted((t, c) for c, q in code.items() for t, _s, _u in q)
+        manca = [x.voci for x in self.partenze[f]]
+        passi, ora = [], -1
+        while code:
+            t, c = min((q[0][0], c) for c, q in code.items())
+            ora = max(ora + 1, t)
+            lotto, riga, _ = code[c][0][2][0]
+            corsie, quando = [], 0
+            for t, c in sorted((q[0][0], c) for c, q in code.items()):
+                if t > ora or len(corsie) == CN:
+                    break
+                u = next((u for u in code[c][0][2] if u[:2] == (lotto, riga)), None)
+                if u:
+                    code[c][0][2].remove(u)
+                    corsie.append((c, not code[c][0][2], u[2]))
+                    quando = max(quando, t)
+                    if not code[c][0][2]:
+                        code[c].popleft()
+                        if not code[c]:
+                            del code[c]
+            manca[lotto] -= len(corsie)
+            if passi:                                           # la tabella si legge in ordine
+                quando = max(quando, passi[-1][0])
+            passi.append((quando, lotto, riga, manca[lotto] == 0, corsie))
+        self.raccolta[f] = passi
+        chiede(len(passi) <= self.lim['NRAC'], f'FPGA {f}: raccolta di {len(passi)} passi')
+        chiede(len(passi) <= p.vcpl, f'FPGA {f}: {len(passi)} passi di raccolta in un periodo di {p.vcpl} cicli: il ritardo cresce sempre')
+        self.picco[f] = self._riempimento(passi, arrivati)
+        chiede(self.picco[f] <= self.lim['XF'], f'FPGA {f}: {self.picco[f]} valori in una coda degli XSEND, il massimo è {self.lim["XF"]}')
+
+    def _riempimento(self, passi, arrivati):
+        """massimo numero di valori in una coda, senza pause (§2.3 del progetto: con le pause sono di meno). Periodo
+        dopo periodo finché il ritardo della raccolta è uguale a quello del periodo prima."""
+        if not passi:
+            return 0
+        V, libero, prima, picco = self.p.vcpl, -1, None, 0
+        eventi = []
+        for k in range(10000):
+            for quando, _l, _r, _u, corsie in passi:
+                libero = max(libero + 1, quando + k * V)
+                eventi += [(libero + MARGINE_CODA, 0, c) for c, toglie, _p in corsie if toglie]
+            eventi += [(t + k * V, 1, c) for t, c in arrivati]
+            ritardo = libero - k * V
+            if ritardo == prima or k and ritardo < V + passi[0][0]:
+                break
+            prima = ritardo
+        dentro = collections.Counter()
+        for _t, metti, c in sorted(eventi):
+            dentro[c] += 1 if metti else -1
+            picco = max(picco, dentro[c])
+        return picco
+
+    # ------------------------------------------------------------------------------------------------ consegna
+    def _consegna(self, f):
+        """per ogni lotto in arrivo: passi (riga, [(core, posto, parola)]), un core una volta sola per passo."""
+        p, CN, tab = self.p, self.lim['CN'], []
+        for x in self.arrivi[f]:
+            x.primo = len(tab)
+            if x.tipo != 'fermata':
+                righe = collections.defaultdict(lambda: collections.defaultdict(list))
+                for n, z in enumerate(p.lotti[x.globale]['voci']):
+                    for c, posto in z['posti']:
+                        righe[n // PAROLE_RIGA][c].append((c, posto, n % PAROLE_RIGA))
+                for riga in sorted(righe):
+                    resto = righe[riga]
+                    while resto:                                # prima i core con più parole: i passi sono i meno possibili
+                        scelti = sorted(resto, key=lambda c: (-len(resto[c]), c))[:CN]
+                        tab.append((riga, [resto[c].pop() for c in scelti]))
+                        for c in scelti:
+                            if not resto[c]:
+                                del resto[c]
+            x.passi = len(tab) - x.primo
+        self.consegna[f] = tab
+        chiede(len(tab) <= self.lim['NCON'], f'FPGA {f}: consegna di {len(tab)} passi')
+
+    # ------------------------------------------------------------------------------------------------ scambio
+    def scambio_massimo(self, trasporto, DP):
+        """cicli, al più, fra l'arrivo dell'ultimo XSEND di un lotto di stato nella sua coda e il lotto "pronto", più quelli della
+        decisione, con un trasporto di `trasporto` cicli e le porte sempre pronte. È un limite alto, non una stima: conta
+        tutti i lotti della FPGA in fila davanti a questo. Serve a scegliere X (ISA §5.4)."""
+        out = 0
+        for f in range(self.p.F):
+            libero, ritardo = -1, 0
+            for quando, *_ in self.raccolta[f]:                 # quanto aspetta un valore prima del suo passo
+                libero = max(libero + 1, quando)
+                ritardo = max(ritardo, libero - quando + 1)
+            esce = ritardo + max((len(x[4]) for x in self.raccolta[f]), default=0) + 4 + sum(x.righe for x in self.partenze[f])
+            for g in range(self.p.F):
+                entra = sum(x.righe + x.passi + 8 for x in self.arrivi[g])
+                out = max(out, esce + trasporto + entra + len(self.agenda[g]) + DP + 4)
+        return out
+
+    # ------------------------------------------------------------------------------------------------ parole da 64 bit
+    def parole_raccolta(self, passo):
+        quando, lotto, riga, ultimo, corsie = passo
+        w = quando | lotto << 16 | riga << 22 | int(ultimo) << 32
+        for i, (c, toglie, parola) in enumerate(corsie):
+            w |= (1 | c << 1 | int(toglie) << 12 | parola << 13) << 33 + 18 * i
+        return [w >> 64 * k & (1 << 64) - 1 for k in range((33 + 18 * self.lim['CN'] + 63) // 64)]
+
+    def parole_consegna(self, passo):
+        riga, corsie = passo
+        w = riga
+        for i, (c, posto, parola) in enumerate(corsie):
+            w |= (1 | c << 1 | posto << 12 | parola << 23) << 10 + 28 * i
+        return [w >> 64 * k & (1 << 64) - 1 for k in range((10 + 28 * self.lim['CN'] + 63) // 64)]
+
+    def scritture(self, f, corsa=0, memoria=True):
+        """[(indirizzo, dato)] per la porta dell'host: il caricamento di ISA §5.6 (motore fermo). Scrive tutto: anche i
+        core senza programma, i registri a 0 e la memoria a 0 (che si può saltare, per chi l'ha appena accesa)."""
+        p, out = self.p, []
+        for c in range(p.NX * p.NY):
+            k = p.core.get((f, c))
+            w = self.istr.get((f, c), [])
+            out += [(a_core(c, SP_PROG, i), x) for i, x in enumerate(w)]
+            out += [(a_core(c, SP_CTL, CTL_PLEN), len(w)), (a_core(c, SP_CTL, CTL_RD), k['Rd'] if k else 0)]
+            out += [(a_core(c, SP_CTL, i), x) for i, x in enumerate(k['tabella'] if k else [0] * 32)]
+            v = dict(k['init']) if k else {}
+            out += [(a_core(c, SP_REG, r), v.get(r, 0)) for r in range(R)]
+            cas = dict(k['cassetta']) if k else {}
+            out += [(a_core(c, SP_CTL, CTL_CAS + 2 * q + b), cas.get(q, 0) if b == 0 else 0)
+                    for q in range(self.lim['CP']) for b in (0, 1)]
+            if memoria:
+                out += [(a_core(c, SP_MEM, a), 0) for a in range(p.W)]
+        reg = lambda n, x: (a_macchina(Z_REG, n), x)
+        out += [(a_macchina(Z_AGENDA, i), t | l << 16 | tipo << 22 | int(ing) << 23)
+                for i, (t, tipo, l, ing) in enumerate(self.agenda[f])]
+        out += [(a_macchina(Z_RACCOLTA, 4 * i + k), w) for i, x in enumerate(self.raccolta[f])
+                for k, w in enumerate(self.parole_raccolta(x))]
+        out += [(a_macchina(Z_CONSEGNA, 4 * i + k), w) for i, x in enumerate(self.consegna[f])
+                for k, w in enumerate(self.parole_consegna(x))]
+        for i, x in enumerate(self.arrivi[f]):
+            g = p.lotti[x.globale]
+            chi = HOST if g['da'] == 'host' else g['da']
+            tag = self.locale_da.get(x.globale, x.globale)      # l'host riconosce il lotto dal numero globale
+            out += [(a_macchina(Z_ARRIVI, 2 * i), TIPI[x.tipo] | x.base << 2 | x.righe << 18 | x.primo << 28 | x.passi << 44),
+                    (a_macchina(Z_ARRIVI, 2 * i + 1), chi | tag << 8)]
+        for i, x in enumerate(self.partenze[f]):
+            g = p.lotti[x.globale]
+            chi = HOST if g['a'] == 'host' else g['a']
+            tag = self.locale_a.get(x.globale, x.globale)
+            out += [(a_macchina(Z_PARTENZE, 2 * i), x.base | x.righe << 16),
+                    (a_macchina(Z_PARTENZE, 2 * i + 1), chi | tag << 8)]
+        out += [reg(M_VCPL, p.vcpl), reg(M_J, 0), reg(M_CORSA, corsa & 0xFFFF), reg(M_FERMATA, int(p.ferma)),
+                reg(M_NAGENDA, len(self.agenda[f])), reg(M_NRACCOLTA, len(self.raccolta[f])),
+                reg(M_NSTATO, sum(x.tipo == 'stato' for x in self.arrivi[f])), reg(M_RND, p.Rnd), reg(M_Q, p.Q)]
+        return out
+
+    # ------------------------------------------------------------------------------------------------ per il modello C++
+    def blocco(self):
+        """il programma come lista di interi, letta da `motore4.cpp` (stesso ordine)."""
+        p = self.p
+        out = [p.F, p.NX, p.NY, p.L, p.vcpl, p.Rnd, self.lim['CP'], p.Q, p.W, int(p.ferma), len(p.core), len(p.lotti)]
+        for (f, c), k in p.core.items():
+            ist = sorted(p.prog[(f, c)].items())
+            out += [f, c, k['Rd'], *k['tabella'], len(k['init'])]
+            out += [x for q in k['init'] for x in q] + [len(k['cassetta'])] + [x for q in k['cassetta'] for x in q]
+            out.append(len(ist))
+            for t, (nome, v) in ist:
+                imm = {'SET': 'v', 'SHL': 'k', 'SHR': 'k', 'SRA': 'k', 'FSHR': 'k', 'LLD': 'base', 'LST': 'base', 'SEND': 'core',
+                       'XSEND': 'slot', 'XRCV': 'posto', 'LUT': 'f'}.get(nome)
+                x = v['lo'] | v['w'] << 8 if nome == 'SLICE' else v[imm] if imm else 0
+                out += [t, CODICI[nome], *(v.get(q, 0) for q in ('rd', 'a', 'b', 'c', 'd')), x]
+        for i, x in enumerate(p.lotti):
+            capo = lambda y: -1 if y == 'host' else y
+            out += [TIPI[x['tipo']], capo(x['da']), capo(x['a']), self.locale_a.get(i, i), self.locale_da.get(i, i),
+                    len(x['voci'])]
+            for z in x['voci']:
+                out += [z.get('casella', -1), len(z.get('posti', []))] + [y for q in z.get('posti', []) for y in q]
+        return out
+
+
+CODICI = {n: (i.cod_val if n != 'LUT' else 30) for n, i in MV.ISA.leggi_tabella(MV.TABELLA).items()}

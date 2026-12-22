@@ -929,3 +929,389 @@ tempi (MISURATO, questa macchina): conversione 3.6 s, Verilator 17.2 s, confront
 mai confrontati in modo stretto (sempre X in Verilator): ['current_pc', 'trace_data', 'uscita pcpi_insn', 'uscita trace_data']; dichiarati: ['current_pc', 'trace_data', 'uscita pcpi_insn', 'uscita trace_data']
 
 uscita 0
+
+##### PIANO C (giro 14 non pulito; regola di Mirco del 22/12, "Il giro 14 è l'ultimo. Se non è pulito, passa a C"): niente 0 scritti
+Test della fase 1 (python3 -I test/NOME.py; test_divisore col python del venv): ultime righe e uscita
+=== test_lettore
+ok       testo_buono: accettato
+ok       senza_intestazione: la prima riga deve essere 'fnxir 0'
+ok       intestazione_ripetuta: riga 3: 'fnxir 0': intestazione 'fnxir' ripetuta
+ok       modulo_ripetuto: riga 3: 'modulo Y': riga 'modulo' ripetuta
+ok       modulo_mancante: manca la riga 'modulo'
+ok       clock_ripetuto: riga 4: 'clock altro': riga 'clock' ripetuta
+ok       clock_dopo_le_dichiarazioni: riga 4: 'clock clk': riga fuori ordine (contratto §2: modulo, clock, dichiarazioni, operazioni, next, memw, out)
+ok       senza_clock_con_stato: registri o memorie senza riga 'clock'
+ok       ingresso_col_nome_del_clock: riga 4: 'in %0 clk 4': ingresso: clk è il nome del clock
+ok       id_ripetuto: riga 5: 'reg %0 r 4 0': %0 definito due volte
+ok       id_non_definito: riga 9: 'next %1 %9': %9 usato ma non definito prima
+ok       valore_iniziale_fuori_misura: riga 5: 'reg %1 r 4 16': valore iniziale 16 fuori da 4 bit
+ok       larghezza_zero: riga 4: 'in %0 a 0': larghezza 0 < 1
+ok       registro_senza_next: registro r senza 'next'
+ok       campo_in_piu: riga 5: 'reg %1 r 4 0 extra': campo 'extra' sconosciuto (atteso 'interno')
+ok       numero_non_cifra: riga 5: 'reg %1 r 4 -1': atteso un numero, trovato '-1'
+ok       operazione_dopo_next: riga 12: '%5 = const 1 #0': riga fuori ordine (contratto §2: modulo, clock, dichiarazioni, operazioni, next, memw, out)
+ok       dichiarazione_dopo_operazione: riga 9: 'in %5 b 1': riga fuori ordine (contratto §2: modulo, clock, dichiarazioni, operazioni, next, memw, out)
+ok       uscita_ripetuta: riga 12: 'out o %0': uscita: nome o ripetuto
+ok       nome_di_stato_ripetuto: riga 6: 'mem %2 r 4 2 m': memoria: nome r ripetuto
+ok       interi_sbagliati: riga 7: '%3 = const 1 #1 #2': const: 2 interi invece di 1
+ok       cifra_non_ascii: riga 5: 'reg %1 r ٤ 0': atteso un numero, trovato '٤'
+ok       id_con_cifra_non_ascii: riga 9: 'next %1 %٠': atteso %ID, trovato %٠
+ok       riga_sconosciuta: riga 12: 'boh': riga non riconosciuta
+24 su 24 casi con l'esito atteso
+uscita 0
+=== test_errori
+ok       ciclo_for_in_funzione_chiamata_da_always: ciclo (for/while) in un processo: CIRCT 1.165 lo traduce male, "../../../tmp/test_errori/ciclo_for_in_funzione_chiamata_da_always.v":7:3 (Q4)
+ok       due_clock: registro alla riga 10: due domini di clock (c1 e c2): non supportato in v0
+ok       anello_combinatorio: anello combinatorio che passa da %1 (riga MLIR 8)
+ok       uguaglianza_con_x: predicato di comb.icmp 12 non supportato (riga 7)
+ok       latch: operazione sconosciuta llhd.prb alla riga MLIR 8 ("../../../tmp/test_errori/latch.v":2:3) (J2)
+ok       rete_elemento_senza_valore: rete "x" (riga MLIR 11): elementi senza assegnamento [0] (Q1)
+ok       firrtl_latenza_scrittura_2: memoria m: latenza di scrittura 2 non supportata (H1)
+ok       firrtl_scrittori_con_clock_diversi: memorie scritte da porte con valori di clock diversi nel modulo (blocchi always diversi nel Verilog di firtool, ordine non definito): [('Sub', '%mm')]
+ok       firrtl_rw_e_w: memoria m: porta lettura-scrittura insieme ad altre porte che scrivono: ordine non definito nel Verilog di firtool (S8i-bis)
+ok       firrtl_rw_e_rw: memoria m: porta lettura-scrittura insieme ad altre porte che scrivono: ordine non definito nel Verilog di firtool (S8i-bis)
+ok       firrtl_memoria_con_file_iniziale: memoria m con contenuto iniziale da file (#seq.firmem.init<"/tmp/test_errori/m.hex", false, true>): non supportato in v0
+ok       reset_asincrono_valore_non_costante: registro r: valore di reset asincrono non costante: non supportato in v0 (S8c-bis)
+ok       reset_asincrono_da_registro: registro r: reset asincrono non preso direttamente da un ingresso di 1 bit (attivo basso, logica o registro sul reset): non supportato in v0 (S8c-bis)
+ok       reset_asincrono_attivo_basso: registro r: reset asincrono non preso direttamente da un ingresso di 1 bit (attivo basso, logica o registro sul reset): non supportato in v0 (S8c-bis)
+ok       reset_asincrono_da_logica: registro r: reset asincrono non preso direttamente da un ingresso di 1 bit (attivo basso, logica o registro sul reset): non supportato in v0 (S8c-bis)
+ok       reset_asincrono_su_array: registro-array "m" con reset asincrono: non supportato in v0 (S8c-bis)
+ok       firrtl_reset_asincrono_non_costante: firtool è fallito (1):
+ok       reset_asincrono_da_porta: accettato
+ok       stringa_con_include: accettato
+ok       argomento_predefinito_di_funzione: accettato
+ok       locale_statica_scritta_subito: accettato
+ok       ciclo_in_initial_spento: accettato
+ok       funzione_verilog_2001_con_begin: accettato
+ok       catena_lunga_di_else_if: accettato
+ok       begin_keywords_verilog_2005: accettato
+ok       begin_keywords_solo_in_un_commento: accettato
+ok       include_con_parentesi_angolari: accettato
+ok       include_con_lo_stesso_nome_in_due_cartelle: stato iniziale o stato locale che circt-verilog perderebbe: T.t (e,7:11,7:12): valore iniziale su un tipo UNPACKARRAYDTYPE. Spostarlo su un registro s
+ok       indice_largo: avviso H6 presente
+ok       annotazione_sconosciuta_senza_opzione: firtool si ferma
+ok       annotazione_sconosciuta_con_opzione: convertito, classi nel rapporto
+ok       tabella_campi_mancanti: tabella costante alla riga MLIR 8: 3 campi per 4 elementi (S8e)
+ok       tabella_annidata: tabella costante alla riga MLIR 8: campi '[[1 : i3], -4 : i3, 2 : i3, 1 : i3]' non previsti (S8e)
+ok       tabella_campo_strano: tabella costante alla riga MLIR 8: campo '1.5 : f32' non previsto (S8e)
+ok       firrtl_mlir_valore_non_costante: registro r: valore di reset asincrono non costante: non supportato in v0 (S8c-bis)
+ok       firrtl_mlir_reset_non_porta: registro r: reset asincrono non preso direttamente da un ingresso di 1 bit (attivo basso, logica o registro sul reset): non supportato in v0 (S8c-bis)
+ok       firrtl_mlir_scrittori_senza_port_order: memoria mm: più porte che scrivono senza port_order (wuw 0): ordine non definito (S8i-bis)
+ok       mlir_scrittori_fuori_da_firrtl: memoria mm: più porte che scrivono fuori dalla strada firrtl: il controllo dei clock nel modulo non si può fare (S8i-bis)
+ok       simbolo_interno_usato_fuori_da_hierpath: simboli interni o percorsi ancora usati dopo la pulizia: ['sym'] (S8l)
+77 su 77 casi con l'esito atteso
+uscita 0
+=== test_memorie
+F_DOPPIO_VAR generato: fermato da H5 come atteso (copertura dei nomi sotto il 100% (H5): mancano in Verilator ['casez_tmp'])
+F_DOPPIO_VAR tabella : fermato da H5 come atteso (copertura dei nomi sotto il 100% (H5): mancano in Verilator ['casez_tmp'])
+F_DOPPIA_ISTANZA generato: fermato da H5 come atteso (copertura dei nomi sotto il 100% (H5): mancano in Verilator ['m_ext/r'])
+F_DOPPIA_ISTANZA tabella : fermato da H5 come atteso (copertura dei nomi sotto il 100% (H5): mancano in Verilator ['m_ext/r'])
+F_LARGO   generato: 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 60000000, X 0, avvisi [], operazioni: add concat const extract mux xor
+F_LARGO   tabella : 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 60000000, X 0, avvisi [], operazioni: add concat const extract mux xor
+F_DUE_ISTANZE generato: 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 36208, X 11792, avvisi [], operazioni: add const xor
+F_DUE_ISTANZE tabella : 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 36208, X 11792, avvisi [], operazioni: add const xor
+F_TRE_SCRITTORI generato: 3000 cicli uguali, 0 registri, 2 memorie confrontate al 100%, bit-ciclo stretti 764824, X 3176, avvisi [], operazioni: and concat eq extract memr mux
+F_TRE_SCRITTORI tabella : 3000 cicli uguali, 0 registri, 2 memorie confrontate al 100%, bit-ciclo stretti 764824, X 3176, avvisi [], operazioni: and concat eq extract memr mux
+F_ASYNC   generato: 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 48000, X 0, avvisi [], operazioni: add const mux xor
+F_ASYNC   tabella : 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 48000, X 0, avvisi [], operazioni: add const mux xor
+V_INDICI_E_FUNZIONI generato: 3000 cicli uguali, 4 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 264000, X 0, avvisi [], operazioni: add and concat const extract mux or repl shl xor
+V_INDICI_E_FUNZIONI tabella : 3000 cicli uguali, 4 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 264000, X 0, avvisi [], operazioni: add and concat const extract mux or repl shl xor
+V_SEGNO_PORTA generato: 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 24000, X 0, avvisi [], operazioni: concat extract repl
+V_SEGNO_PORTA tabella : 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 24000, X 0, avvisi [], operazioni: concat extract repl
+V_SEGNO   generato: 3000 cicli uguali, 6 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 90000, X 0, avvisi [], operazioni: concat const extract mux repl sgt shrs ult
+V_SEGNO   tabella : 3000 cicli uguali, 6 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 90000, X 0, avvisi [], operazioni: concat const extract mux repl sgt shrs ult
+V_ASYNC   generato: 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 47994, X 6, avvisi [], operazioni: add const mux xor
+V_ASYNC   tabella : 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 47994, X 6, avvisi [], operazioni: add const mux xor
+V_DIR     generato: 3000 cicli uguali, 1 registri, 3 memorie confrontate al 100%, bit-ciclo stretti 1164608, X 11392, avvisi ['memoria m_off: lettura con un indice Verilog più largo della memoria, ristretto da CIRCT: fuori misura il valore letto è X nel Verilog, quindi può differire da Verilator (H6)', 'memoria m_off: scrittura con un indice Verilog più largo della memoria, ristretto da CIRCT: fuori misura il Verilog ignora la scrittura, CIRCT la porta su un indirizzo valido, quindi può differire da Verilator (H6)'], operazioni: add concat const extract memr mux sub xor
+V_DIR     tabella : 3000 cicli uguali, 1 registri, 3 memorie confrontate al 100%, bit-ciclo stretti 1164608, X 11392, avvisi ['memoria m_off: lettura con un indice Verilog più largo della memoria, ristretto da CIRCT: fuori misura il valore letto è X nel Verilog, quindi può differire da Verilator (H6)', 'memoria m_off: scrittura con un indice Verilog più largo della memoria, ristretto da CIRCT: fuori misura il Verilog ignora la scrittura, CIRCT la porta su un indirizzo valido, quindi può differire da Verilator (H6)'], operazioni: add concat const extract memr mux sub xor
+V_BYTE    generato: 3000 cicli uguali, 0 registri, 1 memorie confrontate al 100%, bit-ciclo stretti 188512, X 3488, avvisi [], operazioni: and concat const extract memr or sub xor
+V_BYTE    tabella : 3000 cicli uguali, 0 registri, 1 memorie confrontate al 100%, bit-ciclo stretti 188512, X 3488, avvisi [], operazioni: and concat const extract memr or sub xor
+V_INIT    generato: 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 48000, X 0, avvisi [], operazioni: add xor
+V_INIT    tabella : 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 48000, X 0, avvisi [], operazioni: add xor
+V_CATENA  generato: 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 24000, X 0, avvisi [], operazioni: add const extract mux sub xor
+V_CATENA  tabella : 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 24000, X 0, avvisi [], operazioni: add const extract mux sub xor
+V_HIER    generato: 3000 cicli uguali, 0 registri, 3 memorie confrontate al 100%, bit-ciclo stretti 143452, X 548, avvisi [], operazioni: add const memr sub xor
+V_HIER    tabella : 3000 cicli uguali, 0 registri, 3 memorie confrontate al 100%, bit-ciclo stretti 143452, X 548, avvisi [], operazioni: add const memr sub xor
+V_PEZZI   generato: 3000 cicli uguali, 5 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 6000, X 0, avvisi ['registro senza nome alla riga MLIR 13 ("../../../tmp/test_memorie/V_PEZZI/V_PEZZI.v":3:25 to :31): non confrontato con Verilator', 'registro senza nome alla riga MLIR 14 ("../../../tmp/test_memorie/V_PEZZI/V_PEZZI.v":4:25 to :31): non confrontato con Verilator', 'registro senza nome alla riga MLIR 17 ("../../../tmp/test_memorie/V_PEZZI/V_PEZZI.v":6:32 to :37): non confrontato con Verilator'], operazioni: concat eq mux or xor
+V_PEZZI   tabella : 3000 cicli uguali, 5 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 6000, X 0, avvisi ['registro senza nome alla riga MLIR 13 ("../../../tmp/test_memorie/V_PEZZI/V_PEZZI.v":3:25 to :31): non confrontato con Verilator', 'registro senza nome alla riga MLIR 14 ("../../../tmp/test_memorie/V_PEZZI/V_PEZZI.v":4:25 to :31): non confrontato con Verilator', 'registro senza nome alla riga MLIR 17 ("../../../tmp/test_memorie/V_PEZZI/V_PEZZI.v":6:32 to :37): non confrontato con Verilator'], operazioni: concat eq mux or xor
+V_ARR     generato: 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 24000, X 0, avvisi [], operazioni: add const extract mux sub xor
+V_ARR     tabella : 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 24000, X 0, avvisi [], operazioni: add const extract mux sub xor
+V_ARR_N   generato: 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 24000, X 0, avvisi ['array di 5 elementi letto con un indice a 3 bit che può uscire: fuori misura qui vale un elemento scelto da CIRCT o dal convertitore, nel Verilog è X, quindi può differire da Verilator (H6-ter)', 'array di 3 elementi letto con un indice a 2 bit che può uscire: fuori misura qui vale un elemento scelto da CIRCT o dal convertitore, nel Verilog è X, quindi può differire da Verilator (H6-ter)', 'array di 512 elementi letto con un indice a 9 bit che può uscire: fuori misura qui vale un elemento scelto da CIRCT o dal convertitore, nel Verilog è X, quindi può differire da Verilator (H6-ter)'], operazioni: add concat const eq extract mux sub ugt xor
+V_ARR_N   tabella : 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 24000, X 0, avvisi ['array di 5 elementi letto con un indice a 3 bit che può uscire: fuori misura qui vale un elemento scelto da CIRCT o dal convertitore, nel Verilog è X, quindi può differire da Verilator (H6-ter)', 'array di 3 elementi letto con un indice a 2 bit che può uscire: fuori misura qui vale un elemento scelto da CIRCT o dal convertitore, nel Verilog è X, quindi può differire da Verilator (H6-ter)', 'array di 512 elementi letto con un indice a 9 bit che può uscire: fuori misura qui vale un elemento scelto da CIRCT o dal convertitore, nel Verilog è X, quindi può differire da Verilator (H6-ter)'], operazioni: add concat const eq extract mux sub ugt xor
+V_LOCALI  generato: 3000 cicli uguali, 3 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 71996, X 4, avvisi [], operazioni: add const xor
+V_LOCALI  tabella : 3000 cicli uguali, 3 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 71996, X 4, avvisi [], operazioni: add const xor
+V_ACCENTI generato: 3000 cicli uguali, 0 registri, 2 memorie confrontate al 100%, bit-ciclo stretti 191648, X 352, avvisi [], operazioni: const memr sub xor
+V_ACCENTI tabella : 3000 cicli uguali, 0 registri, 2 memorie confrontate al 100%, bit-ciclo stretti 191648, X 352, avvisi [], operazioni: const memr sub xor
+uscita 0
+=== test_operazioni
+larghezza   1, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza   1, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza   7, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza   7, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  32, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  32, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  33, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  33, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  64, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  64, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  65, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  65, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza 128, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza 128, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+uscita 0
+=== test_istanze
+errori: presi tutti
+caso a mano: mappa come attesa, .fnx uguale con e senza mappa
+caso con memoria: memorie e porte senza valore come attese, .fnx uguale
+test_istanze: tutto passato
+uscita 0
+=== test_albero_c0
+fuori misura: 8 indici x 3 valori x 2 modi, giusti (elemento 0 hw oltre la fine)
+guasto preso: bit dell'indice rovesciato: confronto.Differenza: ciclo 0: uscita o3 diversa su bit stretti: interprete 0x55, verilator 0x52 (x-assign 1: 0x52)
+guasto preso: figli del mux scambiati: confronto.Differenza: ciclo 0: uscita o2 diversa su bit stretti: interprete 0x52, verilator 0x53 (x-assign 1: 0x53)
+guasto preso: cache dei bit unica per tutti gli indici: confronto.Differenza: ciclo 0: uscita o5 diversa su bit stretti: interprete 0x50, verilator 0x4f (x-assign 1: 0x4f)
+guasti presi: 3 su 3
+uscita 0
+=== test_banco
+ok       V_DIR uscita o_asc guasta: ciclo 5: uscita o_asc diversa su bit stretti: interprete 0x94, verilator 0x95 (x-assign 1: 0x95)
+ok       V_DIR registro q_asc guasto: ciclo 5: registro q_asc diverso su bit stretti: interprete 0x94, verilator 0x95 (x-assign 1: 0x95)
+ok       V_DIR memoria m_asc guasta: ciclo 32: memoria m_asc[3] diversa su bit stretti: interprete 0x10, verilator 0x11 (x-assign 1: 0x11)
+ok       V_DIR scrittura in memoria all'indirizzo + 1: ciclo 1: memoria m_asc[15] diversa su bit stretti: interprete 0x0, verilator 0xd2 (x-assign 1: 0xd2)
+ok       V_DIR registro rinominato (copertura H5): copertura dei nomi sotto il 100% (H5): mancano in Verilator ['q_asc_rinominato']
+ok       V_DIR memoria m_asc con profondità dimezzata nel modello: copertura dei nomi sotto il 100% (H5): mancano in Verilator ['m_asc (memoria: profondità FNX-IR 8, Verilator i
+ok       V_DIR registro q_asc più largo di 4 bit nel modello: copertura dei nomi sotto il 100% (H5): mancano in Verilator ['q_asc (registro: larghezza FNX-IR 12, cifre in V
+ok       V_DIR registro q_asc più stretto di 1 bit nel modello: ciclo 0: registro q_asc in Verilator ha bit oltre la larghezza FNX-IR 7 (H5)
+ok       V_DIR uscita o_asc più stretta di 1 bit: porte diverse fra Verilator e FNX-IR (H5): solo in Verilator [('OUT', 'o_asc', 8)], solo in FNX-IR [('OUT', 'o
+ok       V_DIR uscita o_asc mancante: porte diverse fra Verilator e FNX-IR (H5): solo in Verilator [('OUT', 'o_asc', 8)], solo in FNX-IR []
+ok       F_RW2 uscita rdata_0 guasta: ciclo 41: uscita rdata_0 diversa su bit stretti: interprete 0x1b, verilator 0x1a (x-assign 1: 0x1a)
+ok       F_RW2 memoria m guasta: ciclo 98: memoria m[3] diversa su bit stretti: interprete 0x53c2, verilator 0x53c3 (x-assign 1: 0x53c3)
+ok       F_RW2 scrittura in memoria all'indirizzo + 1: ciclo 6: memoria m[1] diversa su bit stretti: interprete 0x0, verilator 0x941a (x-assign 1: 0x941a)
+ok       F_RW2 memoria m con profondità dimezzata nel modello: copertura dei nomi sotto il 100% (H5): mancano in Verilator ['m (memoria: profondità FNX-IR 4, Verilator inter
+ok       F_RW2 uscita rdata_0 più stretta di 1 bit: porte diverse fra Verilator e FNX-IR (H5): solo in Verilator [('OUT', 'rdata_0', 8)], solo in FNX-IR [('OUT', 
+ok       F_RW2 uscita rdata_0 mancante: porte diverse fra Verilator e FNX-IR (H5): solo in Verilator [('OUT', 'rdata_0', 8)], solo in FNX-IR []
+16 guasti visti su 16
+uscita 0
+=== test_misura
+ok       tetto_ferma: uscita 99 MISURA_ALBERO: uscita 99 (fermato dal tetto), 0 s, picco della memoria di tutti i processi insieme 0.00 GB, picco della 
+ok       uscita_passata: uscita 3 MISURA_ALBERO: uscita 3, 0 s, picco della memoria di tutti i processi insieme 0.00 GB, picco della macchina 1.58 GB (cam
+ok       somma_figli: uscita 0 MISURA_ALBERO: uscita 0, 2 s, picco della memoria di tutti i processi insieme 0.64 GB, picco della macchina 2.01 GB (cam
+ok       uso_senza_valore: uscita 1 
+ok       sigterm_chiude_il_gruppo: uscita 0 
+5 su 5 casi con l'esito atteso
+uscita 0
+=== test_divisore (venv)
+V_LOCALI         k=8: 500 cicli uguali, km1 8, squilibrio 0.412, giri 3, valori scambiati per ciclo 8
+V_ACCENTI        k=2: 500 cicli uguali, km1 2, squilibrio 0.111, giri 2, valori scambiati per ciclo 2
+V_ACCENTI        k=4: 500 cicli uguali, km1 5, squilibrio 0.333, giri 2, valori scambiati per ciclo 5
+V_ACCENTI        k=8: 500 cicli uguali, km1 8, squilibrio 0.778, giri 3, valori scambiati per ciclo 8
+28 casi x 3 valori di k: tutti uguali all'interprete
+uscita 0
+python3 -I lab/rtl-fpga/fase1/fnxir/converti.py verilog picorv32.v --top picorv32 -o pico_pianoC.fnx
+72a19ad213ebf11c2f5f1dc89de0a24598c0d59440350ece59e41b719d49cbeb  pico_pianoC.fnx (UGUALE a pico_prima.fnx, prima di N5; pico_giro14.fnx col converti.py di d5f512aa nella stessa corsa: 42c73f10…)
+registri: 142
+prova_pico.py (fase1, PicoRV32 contro Verilator, firmware intero):
+PicoRV32 (commit ef203c2), firmware 1784 byte, modo interprete generato
+FNX-IR: 1987 operazioni, 142 registri, 1 memorie (MISURATO)
+pulizia S2: {'chiamate_vuote_tolte': 13}; scartate: {}; avvisi: []
+cicli confrontati: 621533 (stato e uscite uguali a ogni ciclo sui bit stretti, P1), hash finale 32d346e3f6534847
+registri confrontati: 142, memorie: 1 (copertura 100%)
+solo in Verilator (non contano, H5): 126
+bit-ciclo confrontati in modo stretto: 1219438271, dipendenti da X (liberi, P1): 82051831
+uscita del firmware: 'ok\n', valore di fine: 3331305460, accessi alla memoria: 153693
+tempi (MISURATO, questa macchina): conversione 4.8 s, Verilator 20.2 s, confronto 588.8 s (1056 cicli/s per i tre simulatori insieme)
+mai confrontati in modo stretto (sempre X in Verilator): ['uscita pcpi_insn', 'uscita trace_data']; dichiarati: ['current_pc', 'trace_data', 'uscita pcpi_insn', 'uscita trace_data']
+
+uscita 0
+
+##### PIANO C con la correzione di memorie_tolte (22/12, richiesta di Mirco)
+Test della fase 1 (python3 -I test/NOME.py; test_divisore col python del venv): ultime righe e uscita
+=== test_lettore
+ok       testo_buono: accettato
+ok       senza_intestazione: la prima riga deve essere 'fnxir 0'
+ok       intestazione_ripetuta: riga 3: 'fnxir 0': intestazione 'fnxir' ripetuta
+ok       modulo_ripetuto: riga 3: 'modulo Y': riga 'modulo' ripetuta
+ok       modulo_mancante: manca la riga 'modulo'
+ok       clock_ripetuto: riga 4: 'clock altro': riga 'clock' ripetuta
+ok       clock_dopo_le_dichiarazioni: riga 4: 'clock clk': riga fuori ordine (contratto §2: modulo, clock, dichiarazioni, operazioni, next, memw, out)
+ok       senza_clock_con_stato: registri o memorie senza riga 'clock'
+ok       ingresso_col_nome_del_clock: riga 4: 'in %0 clk 4': ingresso: clk è il nome del clock
+ok       id_ripetuto: riga 5: 'reg %0 r 4 0': %0 definito due volte
+ok       id_non_definito: riga 9: 'next %1 %9': %9 usato ma non definito prima
+ok       valore_iniziale_fuori_misura: riga 5: 'reg %1 r 4 16': valore iniziale 16 fuori da 4 bit
+ok       larghezza_zero: riga 4: 'in %0 a 0': larghezza 0 < 1
+ok       registro_senza_next: registro r senza 'next'
+ok       campo_in_piu: riga 5: 'reg %1 r 4 0 extra': campo 'extra' sconosciuto (atteso 'interno')
+ok       numero_non_cifra: riga 5: 'reg %1 r 4 -1': atteso un numero, trovato '-1'
+ok       operazione_dopo_next: riga 12: '%5 = const 1 #0': riga fuori ordine (contratto §2: modulo, clock, dichiarazioni, operazioni, next, memw, out)
+ok       dichiarazione_dopo_operazione: riga 9: 'in %5 b 1': riga fuori ordine (contratto §2: modulo, clock, dichiarazioni, operazioni, next, memw, out)
+ok       uscita_ripetuta: riga 12: 'out o %0': uscita: nome o ripetuto
+ok       nome_di_stato_ripetuto: riga 6: 'mem %2 r 4 2 m': memoria: nome r ripetuto
+ok       interi_sbagliati: riga 7: '%3 = const 1 #1 #2': const: 2 interi invece di 1
+ok       cifra_non_ascii: riga 5: 'reg %1 r ٤ 0': atteso un numero, trovato '٤'
+ok       id_con_cifra_non_ascii: riga 9: 'next %1 %٠': atteso %ID, trovato %٠
+ok       riga_sconosciuta: riga 12: 'boh': riga non riconosciuta
+24 su 24 casi con l'esito atteso
+uscita 0
+=== test_errori
+ok       ciclo_for_in_funzione_chiamata_da_always: ciclo (for/while) in un processo: CIRCT 1.165 lo traduce male, "../../../tmp/test_errori/ciclo_for_in_funzione_chiamata_da_always.v":7:3 (Q4)
+ok       due_clock: registro alla riga 10: due domini di clock (c1 e c2): non supportato in v0
+ok       anello_combinatorio: anello combinatorio che passa da %1 (riga MLIR 8)
+ok       uguaglianza_con_x: predicato di comb.icmp 12 non supportato (riga 7)
+ok       latch: operazione sconosciuta llhd.prb alla riga MLIR 8 ("../../../tmp/test_errori/latch.v":2:3) (J2)
+ok       rete_elemento_senza_valore: rete "x" (riga MLIR 11): elementi senza assegnamento [0] (Q1)
+ok       firrtl_latenza_scrittura_2: memoria m: latenza di scrittura 2 non supportata (H1)
+ok       firrtl_scrittori_con_clock_diversi: memorie scritte da porte con valori di clock diversi nel modulo (blocchi always diversi nel Verilog di firtool, ordine non definito): [('Sub', '%mm')]
+ok       firrtl_rw_e_w: memoria m: porta lettura-scrittura insieme ad altre porte che scrivono: ordine non definito nel Verilog di firtool (S8i-bis)
+ok       firrtl_rw_e_rw: memoria m: porta lettura-scrittura insieme ad altre porte che scrivono: ordine non definito nel Verilog di firtool (S8i-bis)
+ok       firrtl_memoria_con_file_iniziale: memoria m con contenuto iniziale da file (#seq.firmem.init<"/tmp/test_errori/m.hex", false, true>): non supportato in v0
+ok       reset_asincrono_valore_non_costante: registro r: valore di reset asincrono non costante: non supportato in v0 (S8c-bis)
+ok       reset_asincrono_da_registro: registro r: reset asincrono non preso direttamente da un ingresso di 1 bit (attivo basso, logica o registro sul reset): non supportato in v0 (S8c-bis)
+ok       reset_asincrono_attivo_basso: registro r: reset asincrono non preso direttamente da un ingresso di 1 bit (attivo basso, logica o registro sul reset): non supportato in v0 (S8c-bis)
+ok       reset_asincrono_da_logica: registro r: reset asincrono non preso direttamente da un ingresso di 1 bit (attivo basso, logica o registro sul reset): non supportato in v0 (S8c-bis)
+ok       reset_asincrono_su_array: registro-array "m" con reset asincrono: non supportato in v0 (S8c-bis)
+ok       firrtl_reset_asincrono_non_costante: firtool è fallito (1):
+ok       reset_asincrono_da_porta: accettato
+ok       stringa_con_include: accettato
+ok       argomento_predefinito_di_funzione: accettato
+ok       locale_statica_scritta_subito: accettato
+ok       ciclo_in_initial_spento: accettato
+ok       funzione_verilog_2001_con_begin: accettato
+ok       catena_lunga_di_else_if: accettato
+ok       begin_keywords_verilog_2005: accettato
+ok       begin_keywords_solo_in_un_commento: accettato
+ok       include_con_parentesi_angolari: accettato
+ok       include_con_lo_stesso_nome_in_due_cartelle: stato iniziale o stato locale che circt-verilog perderebbe: T.t (e,7:11,7:12): valore iniziale su un tipo UNPACKARRAYDTYPE. Spostarlo su un registro s
+ok       indice_largo: avviso H6 presente
+ok       annotazione_sconosciuta_senza_opzione: firtool si ferma
+ok       annotazione_sconosciuta_con_opzione: convertito, classi nel rapporto
+ok       tabella_campi_mancanti: tabella costante alla riga MLIR 8: 3 campi per 4 elementi (S8e)
+ok       tabella_annidata: tabella costante alla riga MLIR 8: campi '[[1 : i3], -4 : i3, 2 : i3, 1 : i3]' non previsti (S8e)
+ok       tabella_campo_strano: tabella costante alla riga MLIR 8: campo '1.5 : f32' non previsto (S8e)
+ok       firrtl_mlir_valore_non_costante: registro r: valore di reset asincrono non costante: non supportato in v0 (S8c-bis)
+ok       firrtl_mlir_reset_non_porta: registro r: reset asincrono non preso direttamente da un ingresso di 1 bit (attivo basso, logica o registro sul reset): non supportato in v0 (S8c-bis)
+ok       firrtl_mlir_scrittori_senza_port_order: memoria mm: più porte che scrivono senza port_order (wuw 0): ordine non definito (S8i-bis)
+ok       mlir_scrittori_fuori_da_firrtl: memoria mm: più porte che scrivono fuori dalla strada firrtl: il controllo dei clock nel modulo non si può fare (S8i-bis)
+ok       simbolo_interno_usato_fuori_da_hierpath: simboli interni o percorsi ancora usati dopo la pulizia: ['sym'] (S8l)
+77 su 77 casi con l'esito atteso
+uscita 0
+=== test_memorie
+F_DOPPIO_VAR generato: fermato da H5 come atteso (copertura dei nomi sotto il 100% (H5): mancano in Verilator ['casez_tmp'])
+F_DOPPIO_VAR tabella : fermato da H5 come atteso (copertura dei nomi sotto il 100% (H5): mancano in Verilator ['casez_tmp'])
+F_DOPPIA_ISTANZA generato: fermato da H5 come atteso (copertura dei nomi sotto il 100% (H5): mancano in Verilator ['m_ext/r'])
+F_DOPPIA_ISTANZA tabella : fermato da H5 come atteso (copertura dei nomi sotto il 100% (H5): mancano in Verilator ['m_ext/r'])
+F_LARGO   generato: 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 60000000, X 0, avvisi [], operazioni: add concat const extract mux xor
+F_LARGO   tabella : 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 60000000, X 0, avvisi [], operazioni: add concat const extract mux xor
+F_DUE_ISTANZE generato: 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 36208, X 11792, avvisi [], operazioni: add const xor
+F_DUE_ISTANZE tabella : 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 36208, X 11792, avvisi [], operazioni: add const xor
+F_TRE_SCRITTORI generato: 3000 cicli uguali, 0 registri, 2 memorie confrontate al 100%, bit-ciclo stretti 764824, X 3176, avvisi [], operazioni: and concat eq extract memr mux
+F_TRE_SCRITTORI tabella : 3000 cicli uguali, 0 registri, 2 memorie confrontate al 100%, bit-ciclo stretti 764824, X 3176, avvisi [], operazioni: and concat eq extract memr mux
+F_ASYNC   generato: 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 48000, X 0, avvisi [], operazioni: add const mux xor
+F_ASYNC   tabella : 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 48000, X 0, avvisi [], operazioni: add const mux xor
+V_INDICI_E_FUNZIONI generato: 3000 cicli uguali, 4 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 264000, X 0, avvisi [], operazioni: add and concat const extract mux or repl shl xor
+V_INDICI_E_FUNZIONI tabella : 3000 cicli uguali, 4 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 264000, X 0, avvisi [], operazioni: add and concat const extract mux or repl shl xor
+V_SEGNO_PORTA generato: 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 24000, X 0, avvisi [], operazioni: concat extract repl
+V_SEGNO_PORTA tabella : 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 24000, X 0, avvisi [], operazioni: concat extract repl
+V_SEGNO   generato: 3000 cicli uguali, 6 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 90000, X 0, avvisi [], operazioni: concat const extract mux repl sgt shrs ult
+V_SEGNO   tabella : 3000 cicli uguali, 6 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 90000, X 0, avvisi [], operazioni: concat const extract mux repl sgt shrs ult
+V_ASYNC   generato: 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 47994, X 6, avvisi [], operazioni: add const mux xor
+V_ASYNC   tabella : 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 47994, X 6, avvisi [], operazioni: add const mux xor
+V_DIR     generato: 3000 cicli uguali, 1 registri, 3 memorie confrontate al 100%, bit-ciclo stretti 1164608, X 11392, avvisi ['memoria m_off: lettura con un indice Verilog più largo della memoria, ristretto da CIRCT: fuori misura il valore letto è X nel Verilog, quindi può differire da Verilator (H6)', 'memoria m_off: scrittura con un indice Verilog più largo della memoria, ristretto da CIRCT: fuori misura il Verilog ignora la scrittura, CIRCT la porta su un indirizzo valido, quindi può differire da Verilator (H6)'], operazioni: add concat const extract memr mux sub xor
+V_DIR     tabella : 3000 cicli uguali, 1 registri, 3 memorie confrontate al 100%, bit-ciclo stretti 1164608, X 11392, avvisi ['memoria m_off: lettura con un indice Verilog più largo della memoria, ristretto da CIRCT: fuori misura il valore letto è X nel Verilog, quindi può differire da Verilator (H6)', 'memoria m_off: scrittura con un indice Verilog più largo della memoria, ristretto da CIRCT: fuori misura il Verilog ignora la scrittura, CIRCT la porta su un indirizzo valido, quindi può differire da Verilator (H6)'], operazioni: add concat const extract memr mux sub xor
+V_BYTE    generato: 3000 cicli uguali, 0 registri, 1 memorie confrontate al 100%, bit-ciclo stretti 188512, X 3488, avvisi [], operazioni: and concat const extract memr or sub xor
+V_BYTE    tabella : 3000 cicli uguali, 0 registri, 1 memorie confrontate al 100%, bit-ciclo stretti 188512, X 3488, avvisi [], operazioni: and concat const extract memr or sub xor
+V_INIT    generato: 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 48000, X 0, avvisi [], operazioni: add xor
+V_INIT    tabella : 3000 cicli uguali, 2 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 48000, X 0, avvisi [], operazioni: add xor
+V_CATENA  generato: 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 24000, X 0, avvisi [], operazioni: add const extract mux sub xor
+V_CATENA  tabella : 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 24000, X 0, avvisi [], operazioni: add const extract mux sub xor
+V_HIER    generato: 3000 cicli uguali, 0 registri, 3 memorie confrontate al 100%, bit-ciclo stretti 143452, X 548, avvisi [], operazioni: add const memr sub xor
+V_HIER    tabella : 3000 cicli uguali, 0 registri, 3 memorie confrontate al 100%, bit-ciclo stretti 143452, X 548, avvisi [], operazioni: add const memr sub xor
+V_PEZZI   generato: 3000 cicli uguali, 5 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 6000, X 0, avvisi ['registro senza nome alla riga MLIR 13 ("../../../tmp/test_memorie/V_PEZZI/V_PEZZI.v":3:25 to :31): non confrontato con Verilator', 'registro senza nome alla riga MLIR 14 ("../../../tmp/test_memorie/V_PEZZI/V_PEZZI.v":4:25 to :31): non confrontato con Verilator', 'registro senza nome alla riga MLIR 17 ("../../../tmp/test_memorie/V_PEZZI/V_PEZZI.v":6:32 to :37): non confrontato con Verilator'], operazioni: concat eq mux or xor
+V_PEZZI   tabella : 3000 cicli uguali, 5 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 6000, X 0, avvisi ['registro senza nome alla riga MLIR 13 ("../../../tmp/test_memorie/V_PEZZI/V_PEZZI.v":3:25 to :31): non confrontato con Verilator', 'registro senza nome alla riga MLIR 14 ("../../../tmp/test_memorie/V_PEZZI/V_PEZZI.v":4:25 to :31): non confrontato con Verilator', 'registro senza nome alla riga MLIR 17 ("../../../tmp/test_memorie/V_PEZZI/V_PEZZI.v":6:32 to :37): non confrontato con Verilator'], operazioni: concat eq mux or xor
+V_ARR     generato: 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 24000, X 0, avvisi [], operazioni: add const extract mux sub xor
+V_ARR     tabella : 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 24000, X 0, avvisi [], operazioni: add const extract mux sub xor
+V_ARR_N   generato: 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 24000, X 0, avvisi ['array di 5 elementi letto con un indice a 3 bit che può uscire: fuori misura qui vale un elemento scelto da CIRCT o dal convertitore, nel Verilog è X, quindi può differire da Verilator (H6-ter)', 'array di 3 elementi letto con un indice a 2 bit che può uscire: fuori misura qui vale un elemento scelto da CIRCT o dal convertitore, nel Verilog è X, quindi può differire da Verilator (H6-ter)', 'array di 512 elementi letto con un indice a 9 bit che può uscire: fuori misura qui vale un elemento scelto da CIRCT o dal convertitore, nel Verilog è X, quindi può differire da Verilator (H6-ter)'], operazioni: add concat const eq extract mux sub ugt xor
+V_ARR_N   tabella : 3000 cicli uguali, 1 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 24000, X 0, avvisi ['array di 5 elementi letto con un indice a 3 bit che può uscire: fuori misura qui vale un elemento scelto da CIRCT o dal convertitore, nel Verilog è X, quindi può differire da Verilator (H6-ter)', 'array di 3 elementi letto con un indice a 2 bit che può uscire: fuori misura qui vale un elemento scelto da CIRCT o dal convertitore, nel Verilog è X, quindi può differire da Verilator (H6-ter)', 'array di 512 elementi letto con un indice a 9 bit che può uscire: fuori misura qui vale un elemento scelto da CIRCT o dal convertitore, nel Verilog è X, quindi può differire da Verilator (H6-ter)'], operazioni: add concat const eq extract mux sub ugt xor
+V_LOCALI  generato: 3000 cicli uguali, 3 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 71996, X 4, avvisi [], operazioni: add const xor
+V_LOCALI  tabella : 3000 cicli uguali, 3 registri, 0 memorie confrontate al 100%, bit-ciclo stretti 71996, X 4, avvisi [], operazioni: add const xor
+V_ACCENTI generato: 3000 cicli uguali, 0 registri, 2 memorie confrontate al 100%, bit-ciclo stretti 191648, X 352, avvisi [], operazioni: const memr sub xor
+V_ACCENTI tabella : 3000 cicli uguali, 0 registri, 2 memorie confrontate al 100%, bit-ciclo stretti 191648, X 352, avvisi [], operazioni: const memr sub xor
+uscita 0
+=== test_operazioni
+larghezza   1, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza   1, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza   7, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza   7, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  32, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  32, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  33, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  33, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  64, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  64, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  65, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza  65, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza 128, generato: 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+larghezza 128, tabella : 2000 cicli uguali, 32 uscite, operazioni FNX-IR usate: add and concat const divs divu eq extract mods modu mul mux ne or repl sge sgt shl shrs shru sle slt sub uge ugt ule ult xor
+uscita 0
+=== test_istanze
+errori: presi tutti
+caso a mano: mappa come attesa, .fnx uguale con e senza mappa
+caso con memoria: memorie e porte senza valore come attese, .fnx uguale
+test_istanze: tutto passato
+uscita 0
+=== test_albero_c0
+fuori misura: 8 indici x 3 valori x 2 modi, giusti (elemento 0 hw oltre la fine)
+guasto preso: bit dell'indice rovesciato: confronto.Differenza: ciclo 0: uscita o3 diversa su bit stretti: interprete 0x55, verilator 0x52 (x-assign 1: 0x52)
+guasto preso: figli del mux scambiati: confronto.Differenza: ciclo 0: uscita o2 diversa su bit stretti: interprete 0x52, verilator 0x53 (x-assign 1: 0x53)
+guasto preso: cache dei bit unica per tutti gli indici: confronto.Differenza: ciclo 0: uscita o5 diversa su bit stretti: interprete 0x50, verilator 0x4f (x-assign 1: 0x4f)
+guasti presi: 3 su 3
+uscita 0
+=== test_banco
+ok       V_DIR uscita o_asc guasta: ciclo 5: uscita o_asc diversa su bit stretti: interprete 0x94, verilator 0x95 (x-assign 1: 0x95)
+ok       V_DIR registro q_asc guasto: ciclo 5: registro q_asc diverso su bit stretti: interprete 0x94, verilator 0x95 (x-assign 1: 0x95)
+ok       V_DIR memoria m_asc guasta: ciclo 32: memoria m_asc[3] diversa su bit stretti: interprete 0x10, verilator 0x11 (x-assign 1: 0x11)
+ok       V_DIR scrittura in memoria all'indirizzo + 1: ciclo 1: memoria m_asc[15] diversa su bit stretti: interprete 0x0, verilator 0xd2 (x-assign 1: 0xd2)
+ok       V_DIR registro rinominato (copertura H5): copertura dei nomi sotto il 100% (H5): mancano in Verilator ['q_asc_rinominato']
+ok       V_DIR memoria m_asc con profondità dimezzata nel modello: copertura dei nomi sotto il 100% (H5): mancano in Verilator ['m_asc (memoria: profondità FNX-IR 8, Verilator i
+ok       V_DIR registro q_asc più largo di 4 bit nel modello: copertura dei nomi sotto il 100% (H5): mancano in Verilator ['q_asc (registro: larghezza FNX-IR 12, cifre in V
+ok       V_DIR registro q_asc più stretto di 1 bit nel modello: ciclo 0: registro q_asc in Verilator ha bit oltre la larghezza FNX-IR 7 (H5)
+ok       V_DIR uscita o_asc più stretta di 1 bit: porte diverse fra Verilator e FNX-IR (H5): solo in Verilator [('OUT', 'o_asc', 8)], solo in FNX-IR [('OUT', 'o
+ok       V_DIR uscita o_asc mancante: porte diverse fra Verilator e FNX-IR (H5): solo in Verilator [('OUT', 'o_asc', 8)], solo in FNX-IR []
+ok       F_RW2 uscita rdata_0 guasta: ciclo 41: uscita rdata_0 diversa su bit stretti: interprete 0x1b, verilator 0x1a (x-assign 1: 0x1a)
+ok       F_RW2 memoria m guasta: ciclo 98: memoria m[3] diversa su bit stretti: interprete 0x53c2, verilator 0x53c3 (x-assign 1: 0x53c3)
+ok       F_RW2 scrittura in memoria all'indirizzo + 1: ciclo 6: memoria m[1] diversa su bit stretti: interprete 0x0, verilator 0x941a (x-assign 1: 0x941a)
+ok       F_RW2 memoria m con profondità dimezzata nel modello: copertura dei nomi sotto il 100% (H5): mancano in Verilator ['m (memoria: profondità FNX-IR 4, Verilator inter
+ok       F_RW2 uscita rdata_0 più stretta di 1 bit: porte diverse fra Verilator e FNX-IR (H5): solo in Verilator [('OUT', 'rdata_0', 8)], solo in FNX-IR [('OUT', 
+ok       F_RW2 uscita rdata_0 mancante: porte diverse fra Verilator e FNX-IR (H5): solo in Verilator [('OUT', 'rdata_0', 8)], solo in FNX-IR []
+16 guasti visti su 16
+uscita 0
+=== test_misura
+ok       tetto_ferma: uscita 99 MISURA_ALBERO: uscita 99 (fermato dal tetto), 0 s, picco della memoria di tutti i processi insieme 0.00 GB, picco della 
+ok       uscita_passata: uscita 3 MISURA_ALBERO: uscita 3, 0 s, picco della memoria di tutti i processi insieme 0.00 GB, picco della macchina 0.62 GB (cam
+ok       somma_figli: uscita 0 MISURA_ALBERO: uscita 0, 2 s, picco della memoria di tutti i processi insieme 0.64 GB, picco della macchina 1.13 GB (cam
+ok       uso_senza_valore: uscita 1 
+ok       sigterm_chiude_il_gruppo: uscita 0 
+5 su 5 casi con l'esito atteso
+uscita 0
+=== test_divisore (venv)
+V_LOCALI         k=8: 500 cicli uguali, km1 8, squilibrio 0.412, giri 3, valori scambiati per ciclo 8
+V_ACCENTI        k=2: 500 cicli uguali, km1 2, squilibrio 0.111, giri 2, valori scambiati per ciclo 2
+V_ACCENTI        k=4: 500 cicli uguali, km1 5, squilibrio 0.333, giri 2, valori scambiati per ciclo 5
+V_ACCENTI        k=8: 500 cicli uguali, km1 8, squilibrio 0.778, giri 3, valori scambiati per ciclo 8
+28 casi x 3 valori di k: tutti uguali all'interprete
+uscita 0
+python3 -I lab/rtl-fpga/fase1/fnxir/converti.py verilog picorv32.v --top picorv32 -o pico_pianoC_memorie.fnx
+72a19ad213ebf11c2f5f1dc89de0a24598c0d59440350ece59e41b719d49cbeb  pico_pianoC_memorie.fnx (UGUALE a pico_prima.fnx e a pico_pianoC.fnx, rifatto nella stessa corsa con il converti.py di bd6b160a)
+registri: 142
+prova_pico.py (fase1, PicoRV32 contro Verilator, firmware intero):
+PicoRV32 (commit ef203c2), firmware 1784 byte, modo interprete generato
+FNX-IR: 1987 operazioni, 142 registri, 1 memorie (MISURATO)
+pulizia S2: {'chiamate_vuote_tolte': 13}; scartate: {}; avvisi: []
+cicli confrontati: 621533 (stato e uscite uguali a ogni ciclo sui bit stretti, P1), hash finale 32d346e3f6534847
+registri confrontati: 142, memorie: 1 (copertura 100%)
+solo in Verilator (non contano, H5): 126
+bit-ciclo confrontati in modo stretto: 1219438271, dipendenti da X (liberi, P1): 82051831
+uscita del firmware: 'ok\n', valore di fine: 3331305460, accessi alla memoria: 153693
+tempi (MISURATO, questa macchina): conversione 3.9 s, Verilator 17.8 s, confronto 490.4 s (1267 cicli/s per i tre simulatori insieme)
+mai confrontati in modo stretto (sempre X in Verilator): ['uscita pcpi_insn', 'uscita trace_data']; dichiarati: ['current_pc', 'trace_data', 'uscita pcpi_insn', 'uscita trace_data']
+
+uscita 0

@@ -1,0 +1,257 @@
+// La consegna: righe in arrivo -> memoria di arrivo -> cassette (ISA-v4 §5.1, §5.2, §5.6; PROGETTO-core-v4.md §2.4).
+//
+// Ogni lotto in arrivo ha Q posti: chi manda ha un credito per ognuno, quindi la porta di arrivo non dice mai di aspettare,
+// e i lotti non si fermano fra loro (una coda per lotto). Un lotto intero si guarda in quest'ordine:
+//   1. corsa più nuova di quella della FPGA -> aspetta (anche a FPGA ferma: la corsa sta per partire);
+//   2. corsa vecchia, o FPGA ferma (in scolo: qualunque lotto che non sia di stato) -> si butta;
+//   3. copia ancora in uso (apertura, §5.2) -> aspetta;
+//   4. se no si scrive nelle cassette, passo per passo, e alla fine è "pronto".
+// Chi aspetta si riguarda solo quando cambia qualcosa (j, stato, corsa). Quando un lotto esce, torna un credito.
+module fnx4_consegna #(
+  parameter int N = 9, parameter int CN = 8, parameter int NLOT = 64, parameter int NCON = 4096, parameter int NRIGHE = 1024
+) (
+  input  logic        clk, rst,
+  input  logic [1:0]  stato,
+  input  logic        avvio,
+  input  logic [15:0] corsa,
+  input  logic [31:0] j_ap, input logic j_ap_su,
+  input  logic [2:0]  q_max,
+  // righe in arrivo (sempre accettate)
+  input  logic        rx_v,
+  input  logic [15:0] rx_lotto, rx_corsa,
+  input  logic [31:0] rx_k,
+  input  logic [7:0]  rx_riga,
+  input  logic        rx_ultima,
+  input  logic [511:0] rx_d,
+  // tabelle, scritte dall'host a motore fermo
+  input  logic        tc_we, input logic [$clog2(NCON)+1:0] tc_wa, input logic [63:0] tc_wd,   // {passo, pezzo}
+  input  logic        da_we, input logic [$clog2(NLOT):0] da_wa, input logic [63:0] da_wd,     // {lotto, parte}
+  // cassette
+  output logic [N-1:0] cw_v,
+  output logic [11:0]  cw_a [N],
+  output logic [15:0]  cw_d [N],
+  // eventi
+  output logic        pronto_v, output logic [$clog2(NLOT)-1:0] pronto_l, output logic pronto_stato,
+  output logic        ferm_v, ferm_k0, output logic [15:0] ferm_w,
+  output logic        ferma,                 // nessuna scrittura in corso
+  output logic        e_arrivo,              // più copie di Q dello stesso lotto: il credito non è stato rispettato
+  // crediti che tornano a chi manda
+  output logic        cr_v, input logic cr_pronto,
+  output logic [7:0]  cr_a,                  // FPGA che ha mandato il lotto, 255 l'host
+  output logic [15:0] cr_lotto               // numero del lotto per chi l'ha mandato
+);
+  localparam int LB = $clog2(NLOT), RB = $clog2(NCON), HB = $clog2(NRIGHE);
+  localparam logic [1:0] FERMO = 0, SCOLO = 3;
+  localparam logic [1:0] T_STATO = 0, T_FERMATA = 2;
+  localparam int BT = 10 + 28 * CN;
+  localparam int NP = (BT + 63) / 64;
+
+  // ---------------------------------------------------------------- arrivi: {passi, primo passo, righe, base, tipo} e {numero, da chi}
+  logic [59:0] d_forma [0:NLOT-1];
+  logic [23:0] d_capo [0:NLOT-1];
+  always_ff @(posedge clk) begin
+    if (da_we && !da_wa[0]) d_forma[da_wa[LB:1]] <= da_wd[59:0];
+    if (da_we && da_wa[0]) d_capo[da_wa[LB:1]] <= da_wd[23:0];
+  end
+
+  // ---------------------------------------------------------------- porta di arrivo
+  logic          i_v, i_ultima;
+  logic [LB-1:0] i_l;
+  logic [15:0]   i_corsa;
+  logic [31:0]   i_k;
+  logic [7:0]    i_riga;
+  logic [511:0]  i_d;
+  always_ff @(posedge clk) begin
+    i_v <= rx_v && !rst; i_ultima <= rx_ultima; i_l <= rx_lotto[LB-1:0]; i_corsa <= rx_corsa; i_k <= rx_k;
+    i_riga <= rx_riga; i_d <= rx_d;
+  end
+  logic [1:0]    w_copia [0:NLOT-1], r_copia [0:NLOT-1];     // posto che si riempie, posto più vecchio
+  logic [HB-1:0] w_base [0:NLOT-1], r_base [0:NLOT-1];
+  logic [47:0]   cosa [0:4*NLOT-1];                          // {corsa, k} di ogni posto
+  wire i_fine = i_v && i_ultima;
+  wire w_giro = {1'b0, w_copia[i_l]} + 3'd1 == q_max;
+  logic          esce;                                       // il lotto `sl` lascia il suo posto
+  logic [LB-1:0] sl;                                         // lotto scelto
+  wire [59:0]    sf = d_forma[sl];
+  wire r_giro = {1'b0, r_copia[sl]} + 3'd1 == q_max;
+  always_ff @(posedge clk) begin
+    if (i_fine) cosa[{i_l, w_copia[i_l]}] <= {i_corsa, i_k};
+    if (da_we && !da_wa[0]) begin
+      w_copia[da_wa[LB:1]] <= '0; r_copia[da_wa[LB:1]] <= '0;
+      w_base[da_wa[LB:1]] <= da_wd[2 +: HB]; r_base[da_wa[LB:1]] <= da_wd[2 +: HB];
+    end else begin
+      if (i_fine) begin
+        w_copia[i_l] <= w_giro ? 2'd0 : w_copia[i_l] + 2'd1;
+        w_base[i_l] <= w_giro ? d_forma[i_l][2 +: HB] : w_base[i_l] + HB'(d_forma[i_l][27:18]);
+      end
+      if (esce) begin
+        r_copia[sl] <= r_giro ? 2'd0 : r_copia[sl] + 2'd1;
+        r_base[sl] <= r_giro ? sf[2 +: HB] : r_base[sl] + HB'(sf[27:18]);
+      end
+    end
+  end
+
+  // ---------------------------------------------------------------- quale lotto guardare
+  logic [NLOT-1:0] ce, chiuso;               // ha un lotto intero; già guardato, aspetta
+  logic [2:0]      quanti [NLOT];
+  logic            chiudi;                   // il lotto `sl` aspetta
+  logic [1:0]      stato_q;
+  logic            avvio_q;
+  wire             riguarda = stato != stato_q || avvio_q || j_ap_su;
+  always_ff @(posedge clk) begin stato_q <= stato; avvio_q <= avvio; end
+  generate
+    for (genvar i = 0; i < NLOT; i++) begin : g_lotto
+      wire su = i_fine && i_l == LB'(i), giu = esce && sl == LB'(i);
+      always_ff @(posedge clk) begin
+        if (rst) begin quanti[i] <= '0; chiuso[i] <= 1'b0; end
+        else begin
+          quanti[i] <= quanti[i] + {2'b0, su} - {2'b0, giu};
+          if (riguarda) chiuso[i] <= 1'b0;
+          else if (chiudi && sl == LB'(i)) chiuso[i] <= 1'b1;
+        end
+      end
+      assign ce[i] = quanti[i] != 0;
+    end
+  endgenerate
+  assign e_arrivo = i_fine && quanti[i_l] == q_max;
+
+  // primo candidato dopo l'ultimo servito, girando
+  function automatic logic [LB:0] scegli(input logic [NLOT-1:0] c, input logic [LB-1:0] ultimo);
+    scegli = '0;
+    for (int i = NLOT - 1; i >= 0; i--) if (c[i]) scegli = {1'b1, LB'(i)};
+    for (int i = NLOT - 1; i >= 0; i--) if (c[i] && i > 32'(ultimo)) scegli = {1'b1, LB'(i)};
+  endfunction
+  wire [LB:0] cand = scegli(ce & ~chiuso, sl);
+
+  // ---------------------------------------------------------------- macchina: sceglie, guarda, consegna
+  typedef enum logic [1:0] {SCEGLIE, LEGGE, GUARDA, CONSEGNA} fase_t;
+  fase_t         fase;
+  logic [47:0]   sc;                         // {corsa, k} del lotto scelto
+  logic [RB-1:0] ip;
+  logic [15:0]   restano;
+  logic [HB-1:0] c_base;
+  logic          c_copia, c_ferm, c_vuoto, c_stato;
+  wire [1:0]  s_tipo = sf[1:0];
+  wire [15:0] d_corsa = sc[47:32] - corsa;
+  wire [31:0] d_k = sc[31:0] - j_ap;         // k - j, modulo 2^32
+  wire nuova = !d_corsa[15] && d_corsa != 0;
+  wire vecchia = d_corsa[15] || stato == FERMO || (stato == SCOLO && s_tipo != T_STATO);
+  wire aperto = d_k[31] || d_k == 0 || (d_k == 1 && s_tipo != T_STATO);     // stato: j >= k; ingresso e fermata: j >= k - 1
+  wire butta = fase == GUARDA && !nuova && vecchia;
+  wire entra = fase == GUARDA && !nuova && !vecchia && aperto;
+  assign chiudi = fase == GUARDA && (nuova || (!vecchia && !aperto));
+  assign esce = butta || entra;
+  wire [15:0] s_passi = sf[59:44];
+  always_ff @(posedge clk) begin
+    sc <= cosa[{sl, r_copia[sl]}];
+    if (rst) begin fase <= SCEGLIE; sl <= '0; end
+    else unique case (fase)
+      SCEGLIE: if (cand[LB]) begin sl <= cand[LB-1:0]; fase <= LEGGE; end
+      LEGGE: fase <= GUARDA;
+      GUARDA: begin
+        fase <= entra ? CONSEGNA : SCEGLIE;
+        c_base <= r_base[sl]; c_stato <= s_tipo == T_STATO; c_ferm <= s_tipo == T_FERMATA;
+        c_copia <= sc[0] ^ (s_tipo == T_STATO);                  // S(k+1) nella copia (k+1) mod 2, gli ingressi in k mod 2
+        c_vuoto <= s_passi == 0;                                 // la fermata, o un lotto che nessun core legge
+        ip <= sf[28 +: RB]; restano <= (s_passi == 0) ? 16'd1 : s_passi;
+      end
+      CONSEGNA: begin
+        ip <= ip + 1'b1; restano <= restano - 1'b1;
+        if (restano == 1) fase <= SCEGLIE;
+      end
+    endcase
+  end
+
+  // ---------------------------------------------------------------- passi: tabella, riga, parole, cassette
+  logic [NP*64-1:0] pw;
+  /* verilator lint_off UNUSEDSIGNAL */
+  wire [NP*64-1:0] pu = pw;
+  /* verilator lint_on UNUSEDSIGNAL */
+  generate
+    for (genvar i = 0; i < NP; i++) begin : g_tc
+      logic [63:0] tc [0:NCON-1];
+      always_ff @(posedge clk) begin
+        if (tc_we && tc_wa[1:0] == 2'(i)) tc[tc_wa[2 +: RB]] <= tc_wd;
+        pw[i*64 +: 64] <= tc[ip];
+      end
+    end
+  endgenerate
+
+  // dati di un passo che lo accompagnano: valido, ultimo del lotto, fermata, senza parole, stato, copia, lotto
+  typedef struct packed { logic v, ultimo, ferm, vuoto, stato, copia; logic [LB-1:0] l; } segue_t;
+  segue_t e1, e2, e3, e4;
+  logic [HB-1:0] e1_base;
+  logic [CN-1:0] e2_cv;
+  logic [10:0]   e2_core [CN], e2_posto [CN], e3_core [CN], e3_posto [CN];
+  logic [4:0]    e2_par [CN];
+  logic [CN-1:0] e3_cv;
+  logic [15:0]   e3_d [CN];
+  logic [511:0]  riga_q;
+  wire [HB-1:0]  riga_a = e1_base + ((e1.ferm || e1.vuoto) ? '0 : HB'(pu[9:0]));
+  generate
+    for (genvar i = 0; i < 32; i++) begin : g_mem
+      logic [15:0] m [0:NRIGHE-1];
+      always_ff @(posedge clk) begin
+        if (i_v) m[w_base[i_l] + HB'(i_riga)] <= i_d[i*16 +: 16];
+        riga_q[i*16 +: 16] <= m[riga_a];
+      end
+    end
+  endgenerate
+  always_ff @(posedge clk) begin
+    // 1: la tabella ha letto il passo
+    e1 <= '{v: fase == CONSEGNA && !rst, ultimo: restano == 1, ferm: c_ferm, vuoto: c_vuoto, stato: c_stato, copia: c_copia, l: sl};
+    e1_base <= c_base;
+    // 2: la memoria ha letto la riga
+    e2 <= rst ? '0 : e1;
+    for (int i = 0; i < CN; i++) begin
+      e2_cv[i] <= e1.v && !e1.ferm && !e1.vuoto && pu[10 + 28*i];
+      e2_core[i] <= pu[11 + 28*i +: 11];
+      e2_posto[i] <= pu[22 + 28*i +: 11];
+      e2_par[i] <= pu[33 + 28*i +: 5];
+    end
+    // 3: parole scelte dalla riga
+    e3 <= rst ? '0 : e2;
+    e3_cv <= e2_cv;
+    for (int i = 0; i < CN; i++) begin
+      e3_core[i] <= e2_core[i]; e3_posto[i] <= e2_posto[i];
+      e3_d[i] <= riga_q[{e2.ferm ? 5'd0 : e2_par[i], 4'b0} +: 16];
+    end
+    // 4: ogni core prende la sua (al più una per passo); scritta nella cassetta alla fine del ciclo
+    e4 <= rst ? '0 : e3;
+    for (int n = 0; n < N; n++) begin
+      cw_v[n] <= 1'b0; cw_a[n] <= '0; cw_d[n] <= '0;
+      for (int i = 0; i < CN; i++) if (e3_cv[i] && e3_core[i] == 11'(n)) begin
+        cw_v[n] <= !rst; cw_a[n] <= {e3_posto[i], e3.copia}; cw_d[n] <= e3_d[i];
+      end
+    end
+    ferm_w <= e3_d[0];
+  end
+  assign pronto_v = e4.v && e4.ultimo && !e4.ferm;
+  assign pronto_l = e4.l;
+  assign pronto_stato = e4.stato;
+  assign ferm_v = e4.v && e4.ferm;
+  assign ferm_k0 = e4.copia;                 // per la fermata la copia è k mod 2
+  assign ferma = fase != CONSEGNA && !e1.v && !e2.v && !e3.v && !e4.v && !entra;
+
+  // ---------------------------------------------------------------- crediti: quanti ne deve ogni lotto, uno alla volta
+  // Il posto è libero davvero solo quando l'ultima riga è stata letta: il credito parte con la fine della consegna.
+  logic [2:0]      deve [NLOT];
+  logic [NLOT-1:0] deve_b;
+  logic [LB-1:0]   cl;
+  wire [LB:0]      cc = scegli(deve_b, cl);
+  wire             cr_prende = cc[LB] && (!cr_v || cr_pronto);
+  generate
+    for (genvar i = 0; i < NLOT; i++) begin : g_deve
+      wire [2:0] su = {2'b0, butta && sl == LB'(i)} + {2'b0, e4.v && e4.ultimo && e4.l == LB'(i)};
+      always_ff @(posedge clk) deve[i] <= rst ? 3'd0 : deve[i] + su - {2'b0, cr_prende && cc[LB-1:0] == LB'(i)};
+      assign deve_b[i] = deve[i] != 0;
+    end
+  endgenerate
+  always_ff @(posedge clk) begin
+    if (rst) begin cr_v <= 1'b0; cl <= '0; end
+    else if (!cr_v || cr_pronto) begin
+      cr_v <= cc[LB];
+      if (cc[LB]) begin cl <= cc[LB-1:0]; cr_a <= d_capo[cc[LB-1:0]][7:0]; cr_lotto <= d_capo[cc[LB-1:0]][23:8]; end
+    end
+  end
+endmodule

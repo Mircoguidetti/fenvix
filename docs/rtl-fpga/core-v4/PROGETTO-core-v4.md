@@ -1,0 +1,177 @@
+# Progetto: il core sull'ISA v4, un Vcycle alla volta (V = 1), 22/12/2026
+
+Contratto da seguire: `docs/rtl-fpga/isa-v4/ISA-v4.md`. Codice: `lab/rtl-fpga/core-v4/`. Tutto in Verilator, 0 €.
+Etichette: MISURATO, STIMATO, DICHIARATO, RIPORTATO. Le scelte sono "decise da Claude, da rivedere".
+
+## Cosa ha verificato / cosa NON ha verificato
+- Verificato (lettura del codice): i tempi e i segnali del core v2 (`fase3/rtl/fnx_core.sv`, `fnx_nodo.sv`, `fnx_macchina.sv`), il
+  modello v4 (`isa-v4/modello_v4.py`) e il contratto intero. Cercato nel repository: non esiste un core v4 né un altro uso
+  della cassetta fuori da `isa-v4/`.
+- NON verificato: area e frequenza. Nessuna di queste parti è passata da Vivado: lo fa la sintesi, a pagamento e decisa da
+  Mirco. Le misure di memoria qui sotto sono conti (STIMATO).
+- NON verificato: l'attacco alla shell F2 (chi porta le righe da una FPGA all'altra). Il core si ferma a due porte a righe
+  da 64 B; il DMA è un lavoro dopo (§5).
+
+## 1. Cosa esiste già, e come si usa
+
+| Pezzo | Dove | Uso |
+| --- | --- | --- |
+| Banco dei registri N4 | `n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v` | dal suo posto, senza copia |
+| Nodo della rete | `fase3/rtl/fnx_nodo.sv` | dal suo posto, senza copia |
+| ALU | dentro `fase3/rtl/fnx_core.sv` (un blocco `always_comb`, non un modulo) | copiata uguale in `fnx4_alu.sv`; una prova confronta i due testi e fallisce se la fase 3 cambia la sua |
+| Regole, controlli statici, modello lento | `isa-v4/modello_v4.py`, `genera_v4.py` | da fuori: ogni programma passa prima da lì |
+| Costruzione con Verilator | `fase3/banco/rtl.py` | come esempio; il banco nuovo ha più FPGA e le pause |
+| Programmi densi v2 | `fase3/banco/genera.py` | solo come esempio: non si convertono, perché violano le regole nuove di ISA §2.4 e §2.5 (il modello v4 ne rifiuta 60 su 60, MISURATO, `gstack/02`). Il generatore denso v4 è nuovo (§3) |
+| Compilatore v2 di prova | `fase3/programmi/compila_v2.py` | da fuori, per i chip veri con F = 1 (§4) |
+
+**Se la prima sintesi trova un pezzo lento.** Banco o rete: la correzione nella fase 3 arriva qui da sola, se tiene le
+stesse porte e gli stessi tempi. ALU: la prova dice che i testi sono diversi, si ricopia il blocco. Se la correzione aggiunge
+uno stadio, qui cambia solo il punto in cui l'ALU entra nella pipeline (stadio 1 → 2): L = 14 lascia 11 stadi vuoti.
+
+## 2. Come funziona
+
+### 2.1 Il core (`fnx4_core.sv`)
+Stessa pipeline della v2: emissione a t, registri a t + 1, ALU a t + 1, scrittura alla fine di t + L − 1. Cambia questo:
+1. **Periodi attaccati.** La lettura del programma, arrivata all'ultima parola, riparte dalla prima senza buchi. La prima parola
+   ha un segno `primo` e va in testa solo all'ultimo ciclo del periodo (`fine`). I 4 cicli di preparazione restano solo
+   all'avvio della corsa.
+2. **Pausa.** Il core emette solo quando la macchina dice `avanza`. Testa e contatore dei NOP restano fermi; pipeline e rete
+   vanno avanti (ISA §5.3).
+3. **Zone doppie.** Quando una parola entra nella coda si calcola, campo per campo, se è un registro di una zona doppia (5 bit
+   in più). Quando passa nella testa, il bit basso di quei campi fa XOR con j mod 2. Per la parola `primo` conta il j del periodo che
+   comincia: il bit di parità del core si gira nello stesso momento. La strada testa → banco non cambia.
+4. **Cassetta.** Una RAM da 2 · Cp parole da 16 bit per core. `XRCV` la legge allo stadio 1 ed entra nella pipeline allo stadio
+   2, come una `LLD`. La scrive solo la consegna (o l'host da fermo).
+5. **`XSEND`.** Il valore va in una coda da XF = 512 parole. La v2 ha un buffer da 4.096 × 32 bit per core: STIMATO 4 BRAM36
+   contro mezza; cassetta compresa, 3 BRAM36 in meno per core.
+
+### 2.2 Il passo (`fnx4_passo.sv`), uno per FPGA
+Tiene j, t, N, la maschera, il numero di corsa e decide a ogni ciclo vero se la FPGA avanza.
+- La decisione passa da DP registri prima di arrivare ai core, uguale per tutti: così la sintesi può spandere il segnale. Non
+  serve prevedere niente, perché tutto quello che segue è spostato di DP cicli. L'apertura dei lotti guarda j spostato di
+  altrettanto, più la lettura della cassetta: così una copia non si riscrive mentre un core la sta ancora leggendo, con
+  qualunque DP.
+- **Agenda:** una tabella in ordine di ciclo con due tipi di voce: "qui serve il lotto i" (la scadenza) e "qui comincia il
+  lotto i" (il primo `XSEND`: serve un credito). Un lettore la scorre in anticipo, una voce per ciclo, al più un periodo
+  avanti. La FPGA si ferma solo se arriva al ciclo di una voce non ancora soddisfatta. Nel primo periodo di una
+  corsa lo stato è già nella cassetta: ogni lotto di stato parte con una copia già "pronta" (ISA §5.2).
+- **Credito:** la voce "comincia il lotto i" prenota un posto se copie in viaggio più prenotazioni sono meno di Q. Quando il lotto
+  parte la prenotazione diventa una copia in viaggio. All'avvio di una corsa le prenotazioni tornano a zero (il lettore può
+  averne prese per un periodo che non c'è stato); le copie in viaggio no.
+- Fine del periodo: se il programma ha la fermata, serve la parola di j (se non ce l'ha, si contano solo gli N). Se in AND con la maschera non è 0, o se i Vcycle sono N, si passa allo
+  scolo; se no il periodo dopo comincia al ciclo dopo, senza buchi.
+- Pausa: almeno max(1, hmax) cicli.
+- Scolo: si aspettano la pipeline, la rete, la raccolta, i lotti di stato dell'ultimo Vcycle **e la consegna che sta scrivendo**
+  (di qualunque tipo: se no un ingresso a metà copre gli ingressi fermi scritti dall'host). Poi la FPGA è ferma.
+
+### 2.3 La raccolta (`fnx4_raccolta.sv`)
+Porta i valori delle code degli `XSEND` nelle righe da 32 parole dei lotti in uscita. La guida una tabella fissa, fatta dal
+caricatore: ogni passo prende al più CN = 8 parole da core diversi e le scrive in una riga. Ogni passo porta il ciclo
+logico di emissione del suo ultimo `XSEND`, e parte quando quel ciclo è stato emesso da almeno L cicli **veri**: nessun segnale
+torna dai core. Quando un lotto è completo parte. Un valore che sta in più lotti (la fermata sta in F + 1) si legge una volta
+per lotto ed esce dalla coda solo all'ultima.
+
+La raccolta non si ferma mai per altri motivi (lo spazio in uscita lo garantisce il credito). Durante una pausa i valori già
+partiti arrivano, ma arriva anche il permesso di prenderli, perché si contano cicli veri: una pausa dà solo tempo in più alla
+raccolta. Quindi il caso peggiore per le code è senza pause, e lo calcola il caricatore: un programma che le farebbe
+traboccare si rifiuta al caricamento. Una coda che trabocca accende comunque un errore.
+
+### 2.4 La consegna (`fnx4_consegna.sv`)
+Ogni lotto in arrivo ha Q posti nella memoria di arrivo: il credito garantisce che ce n'è sempre uno libero, quindi la porta di
+arrivo non dice mai "aspetta". È la forma "una coda per ogni lotto" di ISA §5.1. A ogni giro si guarda un lotto, in
+quest'ordine: corsa più nuova di quella della FPGA → aspetta, anche se la FPGA è ferma; corsa vecchia o FPGA ferma → si butta;
+copia ancora in uso → aspetta; se no si scrive nelle cassette e alla fine diventa "pronto". In tutti i casi in cui esce torna un credito.
+
+**Punto aperto di ISA §13, chiuso qui:** un core prende al più una parola per passo. L'ordine dei passi lo sceglie il
+caricatore, non il compilatore: il contratto e il lotto non cambiano.
+
+### 2.5 Le porte della macchina
+- **Host (N1):** quella della v2, con in più la cassetta, i registri della corsa (N, maschera, numero di corsa, j, ingressi
+  fermi), i conti del credito e le tabelle.
+- **Righe in uscita e in arrivo:** 512 bit con a fianco lotto, corsa, k, numero di riga e "ultima". **Crediti:** un lotto per
+  volta nei due versi. Come queste informazioni entrano nei byte di una riga lo decide il lavoro sulla shell.
+
+### 2.6 Cosa si prepara per V = 2
+Raccolta e consegna restano quasi uguali. Mancano: il bit `u` (uno spegnimento nel primo periodo), la seconda raccolta per
+lotto, la chiusura di j − 1 invece di j, l'apertura della fermata (k + V − 2 nella consegna).
+
+### 2.7 Cosa rifiuta il caricatore
+Il contratto permette più cose di questo core. Si rifiutano al caricamento, con il motivo: `voli` = 2; R diverso da 2.048 o Rn
+diverso da 256 (è il banco N4 misurato); L < 3; VCPL sopra 65.535; programma di un core più lungo di 4.096 parole; Cp, W,
+Q, numero di lotti o lunghezza delle tabelle oltre quelli costruiti; code degli `XSEND` che traboccano. Il conto delle code
+va avanti finché un periodo comincia come quello prima; se i passi della raccolta sono più dei cicli del periodo, il ritardo
+cresce sempre e il programma si rifiuta.
+
+## 3. Modello e banco
+- **Modello C++ (`motore4.cpp`)**, V = 1: esegue un Vcycle intero di tutte le FPGA e tiene ogni effetto (core, tipo, posto,
+  valore, ciclo logico). I controlli delle regole restano nel modello Python, che ogni programma attraversa prima. Il C++ si
+  prova contro il Python: stato a ogni fermata, uscite, parola della fermata.
+- **Banco (`banco4.cpp`)**: F macchine RTL, un trasporto con ritardi e fermate a caso, l'host (ingressi fermi, a flusso o
+  reattivi). Vede dalla RTL in quale ciclo vero parte ogni ciclo logico e da lì sa quando deve arrivare ogni effetto del
+  modello: confronta tutte le scritture di tutti i core a **ogni ciclo vero**, pause comprese. Poi confronta i lotti parola
+  per parola, lo stato intero a ogni fermata (diretto e con la porta dell'host), j, gli errori accesi, la durata di ogni pausa, e
+  che ogni lotto, anche verso l'host, non abbia mai più di Q copie in viaggio. Misura lo scambio dentro la macchina
+  (ultimo `XSEND` arrivato → lotto pronto, più i DP cicli della decisione e la coda dell'agenda). Con ingressi fermi, Q sufficiente
+  e un X che copre tutto questo più il trasporto, non ci devono essere pause. X non copre gli ingressi a flusso.
+- **Generatore denso v4 (`denso4.py`)**: programmi pieni (quasi nessun NOP) che rispettano ISA §2.4 e §2.5, con L da 3 a 16,
+  tori fino a 12 × 8, letture appena il valore c'è, zone doppie, molti lotti. Serve perché `genera_v4` usa L fino a 5 e al più 6
+  core.
+- **Prove:** programmi a caso di `genera_v4` (1-3 FPGA, quelli con Rn = 256 e L ≥ 3), programmi densi, prove dirette (corsa da 1,
+  fermata, lotti vecchi e nuovi, FPGA che parte tardi, consegna a metà quando il motore si ferma, credito prenotato e non usato,
+  partenza da un j e da un numero di corsa scritti dall'host (7, 65.533, 2^32 − 5), programma senza fermata, DP = L con L = 3, Q = 1, periodo pieno senza NOP, core senza programma), porta dell'host, **guasti**
+  (si rompe apposta una riga alla volta dell'RTL e si guarda che una prova se ne accorga).
+
+## 4. Chip veri, e cosa manca al compilatore per la v4
+**Senza compilatore v4** si può già provare un chip vero con **una FPGA**: PicoRV32 e Rocket compilati da `compila_v2.py`, con
+una conversione di prova (ingressi con `XRCV` in testa, uscite con `XSEND` in coda, tutto il resto spostato). Serve a provare
+il core con programmi veri, non a misurare la velocità.
+
+**Con più FPGA serve il compilatore.** Cosa manca, STIMATO in giorni da senior:
+
+| Pezzo | g | Motivo |
+| --- | --- | --- |
+| Registri a due parti con F > 1 | 1 | `compila_v2.py` fa solo F = 1: mancano gli arrivi da altre FPGA |
+| `XRCV` nel calendario al posto degli scambi a fine Vcycle | 2 | nodi nuovi, con una scadenza; un ingresso per core e poi `SEND` |
+| Divisione in lotti e scelta delle scadenze (voce B del piano, V = 1) | 3 | prima i valori per altre FPGA, poi quelli locali; si prova con X da 900 a 1.900 cicli |
+| Costanti a zero, uscite riscritte, mappa, `lotti` nel file | 1 | regole di ISA §2.5 e §8 |
+| Prove su PicoRV32 e Rocket con 2-8 FPGA, gstack e revisore | 3 | |
+| **Totale** | **10** | 0 €; lo schedule con V = 2 (5 + 2 g, `PIANO-v4.md`) è a parte |
+
+Non si comincia in questo lavoro: tocca al coordinatore decidere quando.
+
+## 5. Cosa resta fuori
+V = 2; il compilatore v4; il DMA fra FPGA e la shell; la sintesi; il runtime dell'host in C (qui il caricatore è in Python).
+
+## 6. Stima
+
+| Parte | g | Motivo | Piano B |
+| --- | --- | --- | --- |
+| Progetto | 0,5 | questo file | — |
+| Caricatore: tabelle di agenda, raccolta e consegna | 1 | tre ordinamenti, più il conto delle code | tabelle senza accorpare (una parola per passo) |
+| Modello C++ e confronto con il Python | 1,5 | più semplice di quello v2: i controlli restano nel Python | il modello Python nel banco, più lento |
+| Banco con più FPGA, trasporto e host | 2 | la parte nuova è legare i cicli veri ai logici | confronto solo dello stato a fine periodo |
+| Core: periodi attaccati, pausa, doppie, cassetta | 1,5 | ISA §10: 1 + 0,5 + 1, meno quello che sta nel passo | una pausa di hmax a ogni periodo |
+| Passo: agenda, crediti, fermata, scolo | 1,5 | ISA §10: 1 + 1,5, senza V = 2 | tutte le scadenze a inizio periodo |
+| Raccolta e consegna | 2,5 | ISA §10: 3, con una raccolta sola per lotto | CN = 1, più lente ma più semplici |
+| Porta dell'host | 0,5 | estende quella della v2 | — |
+| Generatore denso v4 | 1,5 | nuovo: regole di ISA §2.4 e §2.5 e i lotti | `genera_v4` con L e tori più grandi, meno denso |
+| Prove a caso, dirette, guasti | 3 | nella fase 3 erano 3 g (P4) + 1 g (P7), con il banco dentro | — |
+| Chip veri con F = 1 | 1 | conversione di prova, poi le corse | solo PicoRV32 |
+| gstack e revisore | 1,5 | | — |
+| **Totale** | **18** | 0 €. In ISA §10 erano 13 senza il modello C++, il generatore denso e i chip veri | |
+
+## 7. Scelte (decise da Claude, da rivedere)
+1. Agenda, raccolta e consegna guidate da tabelle fisse, non da logica che decide: il programma è già tutto noto prima.
+2. Credito preso al **primo** `XSEND` del lotto, non a ognuno: più severo del contratto, mai più permissivo.
+3. In scolo si prendono solo i lotti di stato; ingressi e fermate si buttano. Per l'ISA è come se fossero arrivati dopo.
+4. Una coda per ogni lotto, con Q fino a 4 e al più 64 lotti in arrivo e 64 in partenza per FPGA (parametri).
+5. VCPL al più 65.535 (16 bit nelle tabelle): sul Rocket a 64 core è 4.450-5.040 (MISURATO, `fase3a/a2/RISULTATI-A2.md`).
+
+## 8. Revisione
+Un giro = skill gstack 1.113.1.0 `plan-eng-review` e un revisore esterno (un'altra istanza di Claude, nuova, che riceve solo i file
+e la domanda; Codex non è installato). Rapporti in `gstack/`. Voti: critici / alti / medi / bassi, solo con la prova.
+
+| Giro | `plan-eng-review` | Revisore esterno | Dopo |
+| --- | --- | --- | --- |
+| 1 | 0 / 1 / 5 / 4 NON PULITO | 0 / 3 / 3 / 1 NON PULITO | corretti tutti: ordine dei controlli nella consegna, scolo che aspetta la consegna, conto delle code, credito, limiti dichiarati, generatore denso, Q controllato |
+| 2 | 0 / 0 / 2 / 4 PULITO | 0 / 0 / 2 / 1 PULITO | corretti tutti: programma senza fermata, limite di 4.096 parole, prova "zero pause" con tutti i ritardi, partenze scritte dall'host, conto delle code a regime |

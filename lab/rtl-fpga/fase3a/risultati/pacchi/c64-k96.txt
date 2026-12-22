@@ -1,0 +1,26 @@
+sha_impacchetta_difetto a451a2f9bd10dbab   uguale
+sha_impacchetta_per_fpga a451a2f9bd10dbab   uguale
+k 96   uguale
+vcpl 4605   uguale
+vcpl_fpga 3730 4357 4605 4124 4534 3719 4526 3770   uguale
+km1 114519.0   uguale
+parole_scambiate 20165   uguale
+registri_nuovi 140   uguale
+istruzioni_fpga 282566 283159 267519 265800 280463 283756 277796 269413   uguale
+coppie_da_0 0 432 261 356 261 261 270 261   uguale
+coppie_da_1 353 0 252 292 252 252 260 252   uguale
+coppie_da_2 292 292 0 332 292 292 300 292   uguale
+coppie_da_3 624 619 619 0 623 619 625 619   uguale
+coppie_da_4 272 272 272 317 0 416 332 272   uguale
+coppie_da_5 265 265 265 305 313 0 273 265   uguale
+coppie_da_6 451 451 451 491 465 451 0 451   uguale
+coppie_da_7 335 335 335 376 335 335 344 0   uguale
+contatori_impacchettati 2240
+lasciati 2
+nell_indirizzo 0
+non_accettati 0
+bus_ignorati 0
+fpga_pacchi 0:0 1:0 2:0 3:128 4:0 5:0 6:12 7:0
+secondi 1447
+picco_mib 8160
+PROVA C64: UGUALE ad A2 (a) a0
