@@ -232,6 +232,7 @@ class Programma:
             arr = None
         if ultimo:
             esige(t + self.L + h <= self.vcpl, f'{dove}: effetto dell\'ultimo stadio dopo la fine del periodo (§2.2)')
+        esige(t + self.L + h <= self.voli * self.vcpl, f'{dove}: effetto dopo la fine del suo Vcycle (§2.2)')
         if arr:                                                 # §2.5: effetti che non si possono buttare
             esige(arr not in self.costanti, f'{dove}: scrive la costante {arr}')
             base = arr[:2] + (arr[2] & ~1,) if self.doppio(*arr) else arr

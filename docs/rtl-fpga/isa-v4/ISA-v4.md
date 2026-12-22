@@ -20,8 +20,8 @@ versione 2 (`contratti/ISA.md`), che resta valida e non è stata toccata; il com
     Vcycle, 457 hanno istruzioni nei due stadi;
   - un banco di prova con memoria, che risponde alle uscite: 321 programmi, 142 fermate prima di N, depositi. Non vede mai
     un Vcycle che poi si butta (§5.5);
-  - 164 guasti messi apposta su regole del contratto, 164 presi; 183 usi sbagliati fatti a mano, tutti rifiutati con
-    l'errore giusto; tolto uno alla volta ognuno dei 101 controlli del modello, 92 fanno fallire una prova e per 2 la
+  - 179 guasti messi apposta su regole del contratto, 179 presi; 190 usi sbagliati fatti a mano, tutti rifiutati con
+    l'errore giusto; tolto uno alla volta ognuno dei 102 controlli del modello, 93 fanno fallire una prova e per 2 la
     prova non finisce più (gli altri 7 sono controlli del modello su sé stesso: nessun programma accettato li ha fatti
     scattare);
   - le regole che evitano i blocchi (§5.1, §5.5) servono davvero: senza, la macchina si blocca; con le regole, mai;
@@ -30,8 +30,8 @@ versione 2 (`contratti/ISA.md`), che resta valida e non è stata toccata; il com
   - la codifica: ogni parola della v2 ha gli stessi bit in v4, con `u` = 0; le operazioni danno gli stessi valori del
     modello v2 della fase 3.
 - **Una regola che il modello non può controllare del tutto:** lo stadio di una `LUT` non è scritto da nessuna parte
-  (§2.2). Se una `LUT` legge un temporaneo del Vcycle accanto, il modello non dà errore: lo vede solo il confronto con
-  l'RTL.
+  (§2.2). Se una `LUT` legge un temporaneo del Vcycle accanto, o un'altra istruzione legge il risultato di una `LUT` del
+  Vcycle accanto, il modello non dà errore: lo vede solo il confronto con l'RTL.
 - **NON verificato:**
   - su chip veri: i circuiti di prova sono piccoli (parole da 16 bit, da 7 a 38 operazioni, fino a 94 con le letture
     anticipate). Serve il compilatore vero (righe dopo del piano: schedule modulare 5 g, doppia copia 2 g, scambi 4 g);
@@ -82,9 +82,10 @@ per la pipeline, una per la rete).
   - `NOP` non fa niente.
 - Gli effetti di un'istruzione dell'ultimo stadio (di ogni istruzione, se V = 1) devono arrivare entro la fine del
   periodo, come in v2: t + L ≤ VCPL, o t + L + h + 1 ≤ VCPL per un `SEND`. In ogni programma L ≤ VCPL.
-- Gli effetti dello stadio 0 con V = 2 possono arrivare nel periodo dopo. Le regole strette della v2 (letture con una
-  scrittura in volo, due effetti sullo stesso registro, `LLD` con una `LST` in volo, scontri sulla rete) valgono sul
-  tempo logico anche a cavallo di due periodi.
+- Gli effetti dello stadio 0 con V = 2 possono arrivare nel periodo dopo, ma non oltre: t + L + h + 1 ≤ 2 · VCPL per un
+  `SEND` (per gli altri basta L ≤ VCPL). Le regole strette della v2 (letture con una scrittura in volo, due effetti
+  sullo stesso registro, `LLD` con una `LST` in volo, scontri sulla rete) valgono sul tempo logico anche a cavallo di
+  due periodi.
 
 ### 2.3 La doppia copia nei registri
 - Un registro della zona doppia ha un **nome** e un registro **fisico**: fisico = nome XOR (j mod 2), solo sul bit
@@ -389,6 +390,26 @@ Come in v2, con questi cambi nel JSON:
 padrone: il compilatore di oggi fa tutte e due le cose. Un posto di stato non può essere anche di un altro registro né di
 un'uscita.
 
+**Esempio** (una prova lo carica e lo fa girare; `tabella` ha 32 voci, qui è accorciata):
+
+```json
+{"isa": 4, "voli": 1, "F": 1, "NX": 1, "NY": 1, "R": 2048, "Rn": 256, "Rnd": 0, "W": 16384, "P": 4096, "L": 14,
+ "Cp": 256, "X": 900, "Q": 2, "vcpl": 2000,
+ "core": [{"fpga": 0, "core": 0, "Rd": 0, "init": [[10, 5]], "cassetta": [], "tabella": [0]}],
+ "registri": {"q": {"w": 16, "padrone": [[0, 0, 10]], "copie": []}},
+ "uscite": {"o": {"w": 16, "parole": [[0, 0, 11]]}},
+ "ingressi": {"i": {"w": 16}},
+ "memorie": {"m": {"fpga": 0, "core": 0, "base": 0, "w": 32, "parole_per_voce": 2, "profondita": 8}},
+ "pacchi": {"q_basso": {"registro": "q", "bit": 0, "w": 1}},
+ "derivati": [], "condizioni": [],
+ "lotti": [{"tipo": "ingresso", "da": "host", "a": 0, "scadenza": 0, "voci": [{"ingresso": ["i", 0], "posti": [[0, 0]]}]},
+           {"tipo": "uscita", "da": 0, "a": "host", "voci": [{"casella": 0, "uscita": ["o", 0]}]}]}
+```
+
+Un posto è [FPGA, core, registro]. `copie` è una lista di copie, ognuna con tutte le parole. `registri`, `uscite`,
+`ingressi`, `memorie` e `pacchi` hanno per chiave il nome. Come in v2, ogni core ha anche `inizio` e `lunghezza`, e il
+documento `bin_sha256`.
+
 Un file v2 non gira come v4: ingressi e scambi vanno ricompilati. Le parole delle istruzioni invece sono le stesse.
 
 ## 9. Conti
@@ -470,7 +491,9 @@ motivo: 13 g di lavoro gratis contro 299 € e 14 g.
 | Se la pausa arriva a 96 core nello stesso ciclo | la sintesi |
 
 ## 14. Revisione
-**Giro 9 in corso.**
+**Esito: PULITO.** Nove giri. Nell'ultimo le due skill e il revisore esterno danno 0 critici, 0 alti, 0 medi e 4 bassi. I 4 bassi
+sono corretti; le correzioni sono provate con `prove_v4.py` e `guasti_v4.py` interi e non le ha rilette un revisore (regola del
+22/12: con soli bassi si chiude così).
 
 Un giro = skill gstack 1.113.1.0 `plan-eng-review` sul contratto, skill `review` completa (`--all-specialists`) su modello e
 prove, e un revisore esterno: un'altra istanza di Claude (Codex non è installato), nuova a ogni giro, che riceve solo i file e
@@ -486,3 +509,9 @@ la domanda. Rapporti in `gstack/`. Voti: critici / alti / medi / bassi, solo ril
 | 6 | 0 / 0 / 1 / 4 PULITO | 0 / 0 / 1 / 2 PULITO | 0 / 0 / 0 / 1 PULITO | corretto; il medio è lo stesso nelle due skill |
 | 7 | 0 / 0 / 0 / 1 PULITO | 0 / 0 / 1 / 1 PULITO | 0 / 0 / 1 / 0 PULITO | corretto |
 | 8 | 0 / 0 / 0 / 1 PULITO | 0 / 0 / 1 / 1 PULITO | 0 / 0 / 0 / 1 PULITO | corretto |
+| 9 | 0 / 0 / 0 / 1 PULITO | 0 / 0 / 0 / 2 PULITO | 0 / 0 / 0 / 1 PULITO | corretto, chiuso |
+
+**Tempo:** stima del piano 2,5 giorni; vero circa 5 ore e mezza (22/12, dalle 07:00 alle 12:30 UTC). È molto sotto la stima, quindi
+vale la regola del codice "da junior": si rivede da capo. È quello che è stato fatto: a ogni giro le due skill e il revisore
+esterno hanno riletto tutto il contratto e tutto il codice, non solo le correzioni, e nei giri 7, 8 e 9 i revisori hanno
+scritto interpreti loro, che danno gli stessi risultati del modello (tranne il buco della `LUT` dichiarato in cima).
