@@ -34,7 +34,8 @@ int fnxh_macch_leggi(int f, int k, uint32_t *v);
 /* n parole contigue della porta (un solo spazio di un solo core) con XDMA, in chiamate da al più 8 KB */
 int fnxh_scrivi_blocco(int f, uint32_t a, const uint64_t *d, size_t n);
 int fnxh_leggi_blocco(int f, uint32_t a, uint64_t *d, size_t n);
-/* lo stesso con BAR4 (seconda strada): poi aspetta il contatore delle parole della CL, al più `ns` nanosecondi */
+/* lo stesso con BAR4 (seconda strada): poi aspetta il contatore delle parole della CL, al più `ns` nanosecondi, e
+ * guarda gli errori della CL e della macchina (ECL, ETEMPO, EMACCHINA; CL.md regola 9) */
 int fnxh_scrivi_bar4(int f, uint32_t a, const uint64_t *d, size_t n, uint64_t ns);
 
 /* un core: programma (np parole), lunghezza, tabella (32 voci), registri (2.048 {C, V}), memoria a 0 (w parole) */

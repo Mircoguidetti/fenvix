@@ -282,7 +282,14 @@ def prova_corsie():
     assert r == FNXH['EMACCHINA'], r
     assert P.aspetta(n0.value) == FNXH['EMACCHINA']
     assert P.hr(a) == base[0]
+    # a motore fermo con gli errori della macchina ancora accesi (da prima): EMACCHINA; spenti: OK (sono gli errori, non
+    # lo stato, a decidere: B1 della review, giro 2)
+    assert P.stato() == 0 and P.err_m() == 1
+    assert m.so.fnxh_scrivi_bar4(0, a, (u64 * 1)(0x1EEEE), 1, 200000) == FNXH['EMACCHINA']
+    assert P.hr(a) == 0x1EEEE
     P.spegni()
+    assert m.so.fnxh_scrivi_bar4(0, a, (u64 * 1)(0x0DDDD), 1, 200000) == FNXH['OK']
+    assert P.hr(a) == 0x0DDDD
 
 
 def prova_carica():
@@ -554,31 +561,37 @@ def prova_canali():
     assert P.err_cl() == 0 and P.err_m() == 0
     # 5. `avvio` dall'OCL al ciclo 0 (deciso al ciclo dopo: c + 1, c = info[1]) e AW al ciclo d: con l'AW preso
     # entro il ciclo della decisione l'avvio si rifiuta (bit 2) e la scrittura arriva tutta; dopo, l'avvio parte
-    visti = set()
-    for d in range(0, 5):
-        k += 1
-        n0 = P.nvc()
-        _, _, t_aw, c_ocl = canali(5, d, vals(k), vals(0))
-        while P.stato() != 0:
-            m.so.br_tick(m.b, 0, 10)
-        if t_aw <= c_ocl + 1:
-            visti.add('rifiutato')
-            assert P.err_cl() == G['CLE_AVVIO'] and P.nvc() == n0, (d, t_aw, c_ocl, P.err_cl(), P.nvc() - n0)
-            assert [P.hr(A + i) for i in range(8)] == vals(k) and P.err_m() == 0
-        else:
-            visti.add('partito')
-            assert P.err_cl() == 0 and P.nvc() == n0 + 1, (d, t_aw, c_ocl)
-        P.spegni()
-    assert visti == {'rifiutato', 'partito'}, visti
+    for caso in (5, 7):                                 # 7: lo stesso con l'avvio indiretto (0x1C)
+        visti = set()
+        for d in range(0, 5):
+            k += 1
+            n0 = P.nvc()
+            if caso == 7:
+                P.w(G['OCL_IND_ADDR'], A_MACCH(1))
+            _, _, t_aw, c_ocl = canali(caso, d, vals(k), vals(0))
+            while P.stato() != 0:
+                m.so.br_tick(m.b, 0, 10)
+            if t_aw <= c_ocl + 1:
+                visti.add('rifiutato')
+                assert P.err_cl() == G['CLE_AVVIO'] and P.nvc() == n0, (caso, d, t_aw, c_ocl, P.err_cl(), P.nvc() - n0)
+                assert [P.hr(A + i) for i in range(8)] == vals(k) and P.err_m() == 0
+            else:
+                visti.add('partito')
+                assert P.err_cl() == 0 and P.nvc() == n0 + 1, (caso, d, t_aw, c_ocl)
+            P.spegni()
+        assert visti == {'rifiutato', 'partito'}, (caso, visti)
     # 6. `avvio` dall'OCL mentre la scrittura aspetta il dato (P_WDATO), fa le corsie (P_WCORSIE) o aspetta bready
     # (P_BRESP): sempre rifiutato
-    for d in (0, 5, 60):
-        k += 1
-        n0 = P.nvc()
-        canali(6, d, vals(k), vals(0))
-        assert P.err_cl() == G['CLE_AVVIO'] and P.nvc() == n0 and P.stato() == 0, (d, P.err_cl())
-        assert [P.hr(A + i) for i in range(8)] == vals(k)
-        P.spegni()
+    for caso in (6, 8):                                 # 8: lo stesso con l'avvio indiretto
+        for d in (0, 5, 60):
+            k += 1
+            n0 = P.nvc()
+            if caso == 8:
+                P.w(G['OCL_IND_ADDR'], A_MACCH(1))
+            canali(caso, d, vals(k), vals(0))
+            assert P.err_cl() == G['CLE_AVVIO'] and P.nvc() == n0 and P.stato() == 0, (caso, d, P.err_cl())
+            assert [P.hr(A + i) for i in range(8)] == vals(k)
+            P.spegni()
 
 
 def prova_in_corsa():

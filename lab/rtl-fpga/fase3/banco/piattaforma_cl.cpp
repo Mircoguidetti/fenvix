@@ -364,7 +364,8 @@ struct Op {
     bool a = false, w = false, fatta = false;           // indirizzo preso, dato preso, risposta presa
     long t_a = -1, t_w = -1;
 };
-int motore(std::vector<Op> &op, long bready_da, long rready_da, long ocl_avvio_da, uint64_t *letti, long *info) {
+int motore(std::vector<Op> &op, long bready_da, long rready_da, long ocl_avvio_da, uint32_t ocl_a, uint64_t *letti,
+           long *info) {
     Vfnx_cl &t = M();
     if (!risposte_ferme()) return 1;
     bool o_aw = ocl_avvio_da < 0, o_w = ocl_avvio_da < 0, o_b = ocl_avvio_da < 0;
@@ -383,7 +384,7 @@ int motore(std::vector<Op> &op, long bready_da, long rready_da, long ocl_avvio_d
         if (wd) { t.pcis_wdata = wd->d; t.pcis_wstrb = ~0ull; t.pcis_wlast = 1; }
         t.pcis_bready = c >= bready_da; t.pcis_rready = c >= rready_da;
         bool dai_o = ocl_avvio_da >= 0 && c >= ocl_avvio_da;
-        t.ocl_awvalid = dai_o && !o_aw; t.ocl_awaddr = 0x44; t.ocl_wvalid = dai_o && !o_w; t.ocl_wdata = 1;
+        t.ocl_awvalid = dai_o && !o_aw; t.ocl_awaddr = ocl_a; t.ocl_wvalid = dai_o && !o_w; t.ocl_wdata = 1;
         t.ocl_bready = o_aw && o_w && !o_b; t.ocl_arvalid = 0; t.ocl_rready = 0;
         t.eval();
         // risposte: solo dopo l'indirizzo e il dato presi (in un ciclo prima), nell'ordine
@@ -447,6 +448,7 @@ int finta_canali(int caso, long d, uint64_t riga_a, uint64_t riga_b, const uint6
     auto L = [&](uint64_t riga, uint16_t id, long da) { return Op{false, riga * 64, id, da, 0, {}}; };
     std::vector<Op> op;
     long br = 0, rr = 0, oc = -1;
+    uint32_t oa = 0x44;                                 // avvio: 0x44, o 0x1C (indiretto, IND_ADDR già scritto)
     switch (caso) {
     case 1: op = {S(riga_a, 1, d, 0, dati)}; break;                                  // dato d cicli prima di AW
     case 2: op = {S(riga_a, 1, 0, 0, dati), L(riga_a, 2, 0)}; break;                 // AW e AR insieme
@@ -454,10 +456,12 @@ int finta_canali(int caso, long d, uint64_t riga_a, uint64_t riga_b, const uint6
     case 4: op = {L(riga_a, 1, 0), L(riga_b, 2, 0)}; rr = d; break;                  // rready basso d cicli
     case 5: op = {S(riga_a, 1, d, d, dati)}; oc = 0; break;                          // avvio OCL al ciclo 0, AW al d
     case 6: op = {S(riga_a, 1, 0, 1, dati)}; oc = d; br = 100; break;                // AW al ciclo 0, avvio OCL al d
+    case 7: op = {S(riga_a, 1, d, d, dati)}; oc = 0; oa = 0x1C; break;               // come 5, avvio indiretto
+    case 8: op = {S(riga_a, 1, 0, 1, dati)}; oc = d; br = 100; oa = 0x1C; break;     // come 6, avvio indiretto
     default: return sbaglia("finta_canali: caso sconosciuto");
     }
     info[0] = info[1] = -1;
-    return motore(op, br, rr, oc, letti, info);
+    return motore(op, br, rr, oc, oa, letti, info);
 }
 
 // ------------------------------------------------------------------ collegamento con il banco
