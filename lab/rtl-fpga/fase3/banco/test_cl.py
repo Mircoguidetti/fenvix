@@ -290,6 +290,13 @@ def prova_corsie():
     P.spegni()
     assert m.so.fnxh_scrivi_bar4(0, a, (u64 * 1)(0x0DDDD), 1, 200000) == FNXH['OK']
     assert P.hr(a) == 0x0DDDD
+    # un errore della CL acceso da prima (corsia parziale): le parole buone arrivano, ma l'host torna ECL (regola 9,
+    # "guarda 0x08"; B1 del revisore esterno, giro 3)
+    P.bar4_w(byte(a) + 4, b'\x01\x02\x03\x04')
+    assert P.err_cl() == G['CLE_PARZIALE']
+    assert m.so.fnxh_scrivi_bar4(0, a, (u64 * 8)(*[0x0CAFE] * 8), 8, 200000) == FNXH['ECL']
+    assert [P.hr(a + i) for i in range(8)] == [0x0CAFE] * 8
+    P.spegni()
 
 
 def prova_carica():
@@ -447,6 +454,20 @@ def prova_avvio_ocl_durante_pcis():
         assert P.aspetta(n0, ns=100000) == FNXH['EAVVIO']
         assert [P.hr(a + i) for i in range(24)] == vals
         P.spegni()
+    # il rifiuto vale solo per `avvio` (regola 10; B2 del revisore esterno, giro 3): durante una scrittura PCIS una
+    # scrittura indiretta in un registro di un core con i bit bassi a 1 e una lettura indiretta di `avvio` vanno
+    P.hw(ind(0, 2, 3333), 0x5555_6666)
+    P.hr(ind(0, 2, 3333))                               # il dato letto (0x20) parte da 0x5555_6666
+    n0 = P.nvc()
+    P.durante([(0, G['OCL_IND_ADDR'], ind(0, 0, 1793)), (0, G['OCL_IND_WLO'], 0x1ABCD), (0, G['OCL_IND_WHI'], 0),
+               (0, G['OCL_IND_CMD'], 1), (0, G['OCL_IND_ADDR'], A_MACCH(1)), (0, G['OCL_IND_CMD'], 0),
+               (1, G['OCL_IND_RLO'], 0)])
+    vals = [0x10000 + 5 * i for i in range(64)]       # 8 battute: un'operazione dopo ognuna
+    P.dma_w(byte(a), parole64(vals))
+    ris = P.durante_ris()
+    assert len(ris) == 7 and ris[6] == 0, ris           # `avvio` si legge 0 (CL.md §1), non il dato di prima
+    assert P.err_cl() == 0 and P.err_m() == 0 and P.nvc() == n0
+    assert P.hr(ind(0, 0, 1793)) == 0x1ABCD and [P.hr(a + i) for i in range(64)] == vals
     # a PCIS fermo lo stesso avvio va
     n0 = P.nvc()
     P.w(0x44, 1)
