@@ -115,7 +115,7 @@ lotti di stato, e quelli del Vcycle buttato non entrano nel conto (se no la FPGA
 Il contratto permette più cose di questo core. Si rifiutano al caricamento, con il motivo: `voli` = 2; R diverso da 2.048 o Rn
 diverso da 256 (è il banco N4 misurato); L < 3; VCPL sopra 65.535; programma di un core più lungo di 4.096 parole; un posto di
 cassetta usato, W, Q, numero di lotti o lunghezza delle tabelle oltre quelli costruiti; lotti di più di 255 righe, o più di 1.024 righe per verso
-contando le Q copie; code degli `XSEND` che traboccano. CN sopra 8, XF non potenza di 2, DT = 0 (li rifiuta anche la
+contando le Q copie; code degli `XSEND` che traboccano. CN sopra 8, XF non potenza di 2 o meno di 2, DT = 0 (li rifiuta anche la
 costruzione dell'RTL). `LLD`, `LST` o una memoria del chip su un core senza memoria. L, NX, NY, CN e DT devono essere **uguali** a quelli
 del core costruito, le altre misure non più grandi: su una FPGA
 vera un L o un CN diverso darebbe valori sbagliati senza nessun errore, quindi si leggono i registri delle misure prima di caricare. DP si legge
@@ -123,15 +123,19 @@ e basta: non cambia i valori, serve a scegliere X. Il conto delle code
 va avanti finché un periodo comincia come quello prima; se i passi della raccolta sono più dei cicli del periodo, il ritardo
 cresce sempre e il programma si rifiuta.
 
-Non si rifiuta, perché rallenta e basta, un'agenda con più voci dei cicli del periodo: fa pause a ogni periodo. Non è un errore, ma si dice
-all'host, una parola di ingresso che nessuno usa (`avvisi`, ISA §8). Le regole che si vedono solo eseguendo (lotti e copie che non valgono come
-il registro, cassetta di partenza, valori sopra la larghezza, letture con una scrittura in volo) il caricatore non le vede: le controlla il
-modello Python eseguendo due Vcycle, prima di ogni prova e di ogni chip vero (§3).
+Non si rifiutano, perché rallentano e basta, un'agenda con più voci dei cicli del periodo e una consegna con più lavoro dei cicli del
+periodo (6 cicli per lotto più i suoi passi): fanno pause di continuo, il caricatore lo dice (`avvisi`) e il conto dello scambio risponde
+che nessun X basta. Si dice all'host, senza rifiutare, anche una parola di ingresso che nessuno usa (ISA §8).
+
+Le regole che si vedono solo eseguendo (lotti e copie che non valgono come il registro, cassetta di partenza, valori sopra la larghezza,
+letture con una scrittura in volo) il caricatore non le vede. Le controlla il modello Python nei primi Vcycle: due prima di ogni programma
+delle prove (tranne quelli sbagliati apposta), venti prima di ogni chip vero. Una violazione che dipende dai dati e viene dopo non si vede:
+sui chip veri la mostra il confronto con l'interprete.
 
 ## 3. Modello e banco
 - **Modello C++ (`motore4.cpp`)**, V = 1: esegue un Vcycle intero di tutte le FPGA e tiene ogni effetto (core, tipo, posto,
   valore, ciclo logico). I controlli delle regole restano nel modello Python: ogni programma passa prima dai suoi
-  controlli statici e da due Vcycle eseguiti lì, perché modello C++ e RTL sarebbero d'accordo anche su un programma vietato. Il C++ si
+  controlli statici e da qualche Vcycle eseguito lì (§2.7), perché modello C++ e RTL sarebbero d'accordo anche su un programma vietato. Il C++ si
   prova contro il Python: stato a ogni fermata, uscite, parola della fermata.
 - **Banco (`banco4.cpp`)**: F macchine RTL, un trasporto con ritardi e fermate a caso, l'host (ingressi fermi, a flusso o
   reattivi). Vede dalla RTL in quale ciclo vero parte ogni ciclo logico e da lì sa quando deve arrivare ogni effetto del
@@ -139,10 +143,10 @@ modello Python eseguendo due Vcycle, prima di ogni prova e di ogni chip vero (§
   vero**, pause comprese (quelle nella cassetta si vedono dalle `XRCV` e, per lo stato, a ogni fermata). Poi confronta i lotti parola
   per parola, lo stato intero a ogni fermata (letto dalla simulazione; con la porta dell'host alla fine di ogni programma), j, gli errori
   accesi, la durata di ogni pausa, e
-  che ogni lotto, anche verso l'host, non abbia mai più di Q copie in viaggio. Misura lo scambio
-  (ultimo `XSEND` arrivato → lotto pronto, trasporto compreso); i DP cicli della decisione e la coda dell'agenda li aggiunge il conto del
-  caricatore, che conta anche i passi della raccolta rimasti indietro dal periodo prima. Con ingressi fermi, Q sufficiente, voci dell'agenda non
-  più dei cicli del periodo, FPGA che partono insieme e un X che copre tutto questo, dopo il primo periodo di
+  che ogni lotto, anche verso l'host, non abbia mai più di Q copie in viaggio. Misura lo scambio dei lotti di stato e della fermata, che nel contratto
+  hanno lo stesso X (ultimo `XSEND` arrivato → lotto pronto o parola arrivata, trasporto compreso); i DP cicli della decisione e la coda dell'agenda li aggiunge il conto del
+  caricatore, che conta anche i passi della raccolta rimasti indietro dal periodo prima. Con ingressi fermi, Q sufficiente, agenda e consegna che stanno nel
+  periodo (§2.7), FPGA che partono insieme e un X che copre tutto questo, dopo il primo periodo di
   una corsa non ci devono essere pause. Nel primo ce ne possono essere alcune corte, al più una per gruppo di scadenze vicine:
   l'agenda si legge una voce per ciclo e all'avvio ha solo i 4 cicli di preparazione di anticipo. X non copre gli ingressi a flusso.
   All'accensione registri e memorie della simulazione partono da valori a caso: un reset che manca si vede.
@@ -154,7 +158,8 @@ modello Python eseguendo due Vcycle, prima di ogni prova e di ogni chip vero (§
   partenza da un j e da un numero di corsa scritti dall'host (7, 65.533, 2^32 − 5), programma senza fermata, DP = 12 con L = 3 (serve DP ≥ L
   + 8 perché un'apertura troppo presto si veda per un lotto che già aspettava, L + 6 per uno appena arrivato; provato con il
   guasto), i limiti dichiarati uno per uno (4.096 parole, VCPL 65.535, W da 1 a 32.768, 255 righe, 64 lotti nei due versi, 8 FPGA, più di
-  2.048 passi di raccolta e di consegna, 70.000 Vcycle in una corsa, N = 2^32 − 1), i casi peggiori dello scambio, reset a metà corsa, Q =
+  2.048 passi di raccolta e di consegna, una coda con più di 256 valori, scadenze e `XSEND` oltre il ciclo 62.000, 70.000 Vcycle in una
+  corsa, N = 2^32 − 1), lo scambio con l'X calcolato (casi peggiori e programmi a caso pieni di `XSEND`: 0 pause dopo il primo periodo), reset a metà corsa, Q =
   1, periodo pieno senza NOP, core senza programma), porta dell'host, **guasti**
   (si rompe apposta una riga alla volta dell'RTL e si guarda che una prova se ne accorga).
 
@@ -216,3 +221,4 @@ e la domanda; Codex non è installato). Rapporti in `gstack/`. Voti: critici / a
 | 3 | 0 / 0 / 1 / 4 PULITO | 0 / 0 / 1 / 3 PULITO | corretti tutti: X con lo scambio dentro la macchina, numero di corsa e avvio nella stessa scrittura (il core lo faceva già, non era scritto), pausa nel primo periodo, prova con DP grande, misure del core lette prima di caricare, conto intero delle memorie, limiti delle righe, conversione dei chip veri |
 | 4 | 0 / 0 / 0 / 4 PULITO | 0 / 0 / 3 / 1 PULITO | corretti tutti: tutte le misure del core nei registri (prima mancavano CN e le tabelle), passi veri della raccolta per A2, core senza memoria (O8), pause all'avvio, frasi sul banco e sull'apertura. In più, deciso da Claude: DT registri fra raccolta e core |
 | 5 | 0 / 0 / 0 / 7 PULITO | 0 / 0 / 1 / 6 PULITO | corretti tutti: conto dello scambio con il ritardo del periodo prima (era troppo basso), regole che si vedono solo eseguendo, DP nei registri, scolo per V = 2, condizione vera per la tabella della consegna, agenda più lunga del periodo, frasi su banco, cassetta e L |
+| 6 | 0 / 0 / 1 / 2 PULITO | 0 / 0 / 1 / 1 PULITO | corretti tutti: il conto dello scambio vale anche per la fermata, dice quando la consegna non sta nel periodo, limite dichiarato del controllo a due Vcycle |

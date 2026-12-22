@@ -70,7 +70,7 @@ def libreria(NX, NY, L, W, DP, limiti, rtl=None):
                      '--x-assign', 'unique', '--x-initial', 'unique', *(f'-G{k}={v}' if k != 'SENZA_MEM' else f"-G{k}=2048'h{v:x}" for k, v in par.items()),
                      '-CFLAGS', '-fPIC -O2', *sorgenti])
             inc = os.path.join(_esegui(['verilator', '--getenv', 'VERILATOR_ROOT']), 'include')
-            _esegui(['g++', '-std=c++17', '-O2', '-shared', '-fPIC', *(f'-DCFG_{k}={par[k]}' for k in ('NX', 'NY', 'L', 'W', 'CP')),
+            _esegui(['g++', '-std=c++17', '-O2', '-shared', '-fPIC', *(f'-DCFG_{k}={par[k]}' for k in ('NX', 'NY', 'L', 'W', 'CP', 'XF')),
                      f'-DCFG_SENZA_MEM="{par["SENZA_MEM"]:x}"',
                      '-I', obj, '-I', inc, '-I', os.path.join(inc, 'vltstd'), os.path.join(QUI, 'banco4.cpp'),
                      os.path.join(obj, 'Vfnx4_macchina__ALL.a'), os.path.join(obj, 'libverilated.a'), '-Wl,-Bsymbolic',

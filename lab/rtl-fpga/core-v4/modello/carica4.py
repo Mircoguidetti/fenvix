@@ -26,6 +26,7 @@ LIMITI = dict(CP=256, CN=8, XF=512, QMAX=4, NLOT=64, NAG=256, NRAC=4096, NCON=40
 MARGINE_CODA = 4                # cicli fra un passo della raccolta pronto e il posto libero nella coda (fnx4_raccolta.sv), più DT
 
 # --- porta dell'host (fnx4_macchina.sv, fnx4_core.sv)
+CICLI_LOTTO = 6                 # cicli per scegliere un lotto arrivato e guardarlo (3), anche una seconda volta se era troppo presto
 SP_REG, SP_MEM, SP_PROG, SP_CTL = range(4)
 CTL_PLEN, CTL_RD, CTL_MEM, CTL_CAS = 32, 33, 34, 8192
 (M_VCPL, M_AVVIO, M_STATO, M_ERRORI, M_CICLO, M_FATTI, M_J, M_N, M_MASCHERA, M_CORSA, M_FERMI, M_PAROLA, M_FERMATA,
@@ -71,7 +72,7 @@ class Caricatore:
         chiede(p.Cp <= lim['CP'] or all(x < lim['CP'] for _f, _c, x in self._posti()), f'cassetta sopra {lim["CP"]} posti')
         chiede(lim['NLOT'] <= 64, 'NLOT sopra 64: il numero di lotto ha 6 bit nelle tabelle')
         chiede(1 <= lim['CN'] <= 8, f'CN = {lim["CN"]}: una voce delle tabelle ha posto per 8 corsie')
-        chiede(lim['XF'] & lim['XF'] - 1 == 0, f'XF = {lim["XF"]}: la coda degli XSEND gira a una potenza di 2')
+        chiede(lim['XF'] >= 2 and lim['XF'] & lim['XF'] - 1 == 0, f'XF = {lim["XF"]}: la coda degli XSEND gira a una potenza di 2')
         chiede(lim['DT'] >= 1, 'DT = 0: serve almeno un registro fra raccolta e core')
         senza = lambda c: lim['SENZA_MEM'] >> c & 1
         chiede(not any(senza(c) and nome in ('LLD', 'LST') for (_f, c), ii in p.prog.items() for nome, _v in ii.values()),
@@ -92,7 +93,7 @@ class Caricatore:
             if x['da'] != 'host':
                 self.locale_da[i] = len(self.partenze[x['da']])
                 self.partenze[x['da']].append(Lotto(i, x['tipo'], len(x['voci'])))
-        self.agenda, self.raccolta, self.consegna, self.picco = {}, {}, {}, {}
+        self.agenda, self.raccolta, self.consegna, self.picco, self.lavoro_di_troppo = {}, {}, {}, {}, []
         for f in range(p.F):
             for ll, verso in ((self.arrivi[f], 'arrivo'), (self.partenze[f], 'partenza')):
                 chiede(len(ll) <= lim['NLOT'], f'FPGA {f}: {len(ll)} lotti in {verso}, il massimo è {lim["NLOT"]}')
@@ -104,6 +105,12 @@ class Caricatore:
             self._raccolta(f)
             self._consegna(f)
             self._agenda(f)
+            # lavori che ogni periodo devono stare nel periodo: se no i valori restano giusti ma la FPGA fa pause di continuo, qualunque X
+            per_lotto = sum(CICLI_LOTTO + max(1, x.passi) for x in self.arrivi[f])
+            for quanti, cosa in ((len(self.agenda[f]), 'voci di agenda'), (per_lotto, 'cicli di consegna')):
+                if quanti > p.vcpl:
+                    self.lavoro_di_troppo.append(f'FPGA {f}: {quanti} {cosa} in un periodo di {p.vcpl}')
+        self.avvisi += [f'{x}: pause di continuo' for x in self.lavoro_di_troppo]
 
     def _posti(self):
         for i, x in enumerate(self.p.lotti):
@@ -225,16 +232,17 @@ class Caricatore:
 
     # ------------------------------------------------------------------------------------------------ scambio
     def scambio_massimo(self, trasporto, DP):
-        """cicli, al più, fra l'arrivo dell'ultimo XSEND di un lotto di stato nella sua coda e il lotto "pronto", più quelli della
-        decisione, con un trasporto di `trasporto` cicli e le porte sempre pronte. È un limite alto, non una stima: conta
-        tutti i lotti della FPGA in fila davanti a questo, e i passi della raccolta rimasti indietro dal periodo prima. Serve a
-        scegliere X (ISA §5.4). Vale con le voci dell'agenda non più dei cicli del periodo."""
+        """cicli, al più, fra l'arrivo dell'ultimo XSEND di un lotto di stato o di fermata nella sua coda e il lotto "pronto" (o la parola
+        della fermata), più quelli della decisione, con un trasporto di `trasporto` cicli e le porte sempre pronte. È un limite
+        alto, non una stima: conta tutti i lotti della FPGA in fila davanti a questo, e i passi della raccolta rimasti indietro dal
+        periodo prima. Serve a scegliere X (ISA §5.4). Se `lavoro_di_troppo` non è vuoto nessun X basta, e lo dice."""
+        chiede(not self.lavoro_di_troppo, 'nessun X evita le pause: ' + '; '.join(self.lavoro_di_troppo))
         out = 0
         for f in range(self.p.F):
             passi, ritardo = self.raccolta[f], 0
             ultimo = {i: max(self.xsend[f][z['casella']] for z in self.p.lotti[x.globale]['voci'])
-                      for i, x in enumerate(self.partenze[f]) if self.p.lotti[x.globale]['tipo'] == 'stato'}
-            for k, partono in self._in_fila(passi):             # dall'ultimo XSEND di un lotto di stato al passo che lo completa
+                      for i, x in enumerate(self.partenze[f]) if self.p.lotti[x.globale]['tipo'] in ('stato', 'fermata')}
+            for k, partono in self._in_fila(passi):             # dall'ultimo XSEND di un lotto al passo che lo completa
                 for libero, (_q, lotto, _r, completo, _c) in zip(partono, passi):
                     if completo and lotto in ultimo:
                         ritardo = max(ritardo, libero - k * self.p.vcpl - ultimo[lotto] + 1)

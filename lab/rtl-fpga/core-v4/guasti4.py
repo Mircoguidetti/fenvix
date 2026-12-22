@@ -165,6 +165,11 @@ GUASTI = {
     'consegna: 1.024 passi': (K, "pw[i*64 +: 64] <= tc[ip];", "pw[i*64 +: 64] <= tc[RB'(ip[9:0])];"),
     'raccolta: fine del periodo e ultimo passo insieme': (R, "rel <= rel + (atterra_fine ? 3'sd1 : 3'sd0) - ((parte && finale) ? 3'sd1 : 3'sd0);",
                                                           "rel <= atterra_fine ? rel + 3'sd1 : rel - ((parte && finale) ? 3'sd1 : 3'sd0);"),
+    'raccolta: quando a 12 bit': (R, "p_quando = pu[15:0]", "p_quando = {4'b0, pu[11:0]}"),
+    'agenda a 10 bit': (S, "voce[15:0] == t;", "voce[9:0] == t[9:0];"),
+    'agenda: ciclo a 10 bit': (S, "voce[15:0] == t;", "{6'b0, voce[9:0]} == t;"),
+    'coda degli XSEND da 256': (C, "xf[x_w[XB-1:0]] <= vu[15:0];", "xf[XB'(x_w[7:0])] <= vu[15:0];"),
+    'consegna: primo passo a 8 bit': (K, "ip <= sf[28 +: RB];", "ip <= RB'(sf[28 +: 8]);"),
     'periodo a 12 bit': (S, "t == vcpl - 1'b1", "t[11:0] == vcpl[11:0] - 1'b1"),
     'core senza memoria che dice di averla': (C, "MEM ? 64'(W) : '0", "64'(W)"),
     'NOP oltre la fine del periodo non segnalato': (C, "(av && fine && !fine_testa) || ", ""),
@@ -198,7 +203,6 @@ GUASTI = {
 #   f_v non azzerato all'avvio: con V = 1 la parola di ogni Vcycle chiuso è già stata tolta, e in scolo le fermate si buttano.
 # prove di ogni guasto, dalla più rapida: circuiti e densi piccoli, poi le dirette
 C0, C1, C2, C3 = P.CONF[:4]
-P.VALIDA = False                                                 # li controlla `prove4.py`: qui i programmi sono gli stessi
 PROVE = [(P.caso_circuito, (s, C0), {}) for s in range(20)] + [(P.caso_denso, (s, C0), {}) for s in range(8)]
 PROVE += [(P.caso_partenza, (s, C0, j, c), {}) for s, (j, c) in enumerate([(7, 65533), (2 ** 32 - 5, 65535), (2 ** 32 - 1, 7)])]
 PROVE += [(P.caso_ricarica, (s, C0), {}) for s in range(3)] + [(P.caso_comandi, (s, C0), {}) for s in range(2)]
@@ -207,7 +211,7 @@ PROVE += [(P.caso_senza_pause, (s, C0), {}) for s in range(6)] + [(P.caso_corto,
 PROVE += [(P.caso_anticipo, (s, C0), {}) for s in range(5)] + [(P.caso_partenza_piena, (0, C0), {}), (P.caso_rifiuti, (0, C0), {})]
 PROVE += [(f, a, {}) for f, a in P.LIMITE if f not in (P.limite_memoria, P.limite_indice, P.limite_righe, P.limite_tabelle)]
 PROVE += [(P.caso_denso, (s, C1), {}) for s in range(16)] + [(P.caso_ingressi, (s, C1, s % 2 == 0), {}) for s in range(8)]
-PROVE += [(P.caso_senza_pause, (s, C1), {}) for s in range(6)] + [(P.caso_corto, (1, C1, q), {}) for q in (1, 2, 3, 5)]
+PROVE += [(P.caso_senza_pause, (s, C1), {}) for s in range(6)] + [(P.caso_corto, (1, C1, q), {}) for q in (1, 2, 3, 5)] + [(P.caso_uscite, (s, C1), {}) for s in range(6)]
 PROVE += [(P.caso_errori, (1, C3, q), {}) for q in ('x', 'y', 'arrivi', 'vuota', 'lunga', 'piena', 'secca', 'arrivo')] + [(P.limite_righe, (), {}), (P.limite_tabelle, (), {})]
 PROVE += [(P.caso_denso, (s, C2), {}) for s in range(12)] + [(P.limite_memoria, (32768,), {}), (P.limite_indice, (), {}), (P.caso_denso, (0, P.SENZA), {})]
 
@@ -233,6 +237,7 @@ def uno(nome):
                 with open(os.path.join(rtl4.RTL, file), 'w') as f:
                     f.write(testo)
             rtl4._LIB.clear()
+            P.VALIDA = nome is None                             # una volta sola: i programmi sono uguali per tutti i guasti
             for f, arg, kw in PROVE:
                 try:
                     f(*arg, **kw)

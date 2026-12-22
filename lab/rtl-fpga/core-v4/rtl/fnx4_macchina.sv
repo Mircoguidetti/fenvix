@@ -13,7 +13,7 @@
 //       13 voci dell'agenda          14 passi della raccolta       15 lotti di stato in arrivo
 //       16 Rnd                       17 Q
 //       misure del core costruito (sola lettura):    18 L [7:0], NX [15:8], NY [23:16], W [39:24], CP [55:40]
-//       19 CN [7:0], NLOT [15:8], NAG [31:16], XF [47:32], NRIGHE [63:48]       20 NRAC [15:0], NCON [31:16], P [47:32], DT [55:48]
+//       19 CN [7:0], NLOT [15:8], NAG [31:16], XF [47:32], NRIGHE [63:48]       20 NRAC [15:0], NCON [31:16], P [47:32], DT [55:48], DP [63:56]
 //     1 agenda [n]; 2 raccolta [passo, pezzo da 64 bit]; 3 consegna [passo, pezzo]; 4 arrivi [lotto, parte];
 //     5 partenze [lotto, parte]: solo scrittura, tranne 5 che in lettura dà le copie in viaggio del lotto (il credito).
 // A motore non fermo una scrittura non fa niente e accende il bit 0 degli errori, come una lettura di un core.
@@ -229,7 +229,7 @@ module fnx4_macchina #(
 
   // il numero di lotto ha 6 bit nelle tabelle, il core 11 bit nelle corsie, la copia 2 bit; una voce delle tabelle ha al più 4 parole da
   // 64 bit (CN <= 8); la coda degli XSEND gira a una potenza di 2
-  if (NLOT > 64 || NRIGHE > 65535 || NX * NY > 2048 || CN < 1 || CN > 8 || XF != 1 << $clog2(XF) || DT < 1 || DP < 1) begin : g_misure
-    $fatal(1, "fnx4_macchina: misure impossibili. NLOT al più 64, NRIGHE 65.535, 2.048 core, CN da 1 a 8, XF potenza di 2, DT e DP almeno 1");
+  if (NLOT > 64 || NRIGHE > 65535 || NX * NY > 2048 || CN < 1 || CN > 8 || XF < 2 || XF != 1 << $clog2(XF) || DT < 1 || DP < 1) begin : g_misure
+    $fatal(1, "fnx4_macchina: misure impossibili. NLOT al più 64, NRIGHE 65.535, 2.048 core, CN da 1 a 8, XF potenza di 2 e almeno 2, DT e DP almeno 1");
   end
 endmodule

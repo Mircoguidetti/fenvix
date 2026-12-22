@@ -319,53 +319,192 @@ def caso_anticipo(seme, conf):
     return dict(programmi=1, **m.conti)
 
 
-def caso_scambio(forma, conf):
-    """i due casi in cui un lotto di stato aspetta di più, trovati dai revisori: tanti XSEND in fondo al periodo, che fanno partire tardi i
-    passi di quello dopo; e un passo che prende insieme valori vecchi e appena arrivati. `scambio_massimo` resta sopra, e con quell'X
-    dopo il primo periodo non ci sono pause."""
-    L, nc, rit = conf['L'], conf['NX'] * conf['NY'], 60
-    n = forma[1]
-    ii, lotti, usc, X = {(0, c): [] for c in range(nc)}, [], {}, 1
-    if forma[0] == 'fondo':
-        n2 = forma[2]
-        V = nc * (n + n2) + 5
-        for c in range(nc):
-            ii[(0, c)] = [(1 + q, 'XSEND', dict(slot=1000 * c + q, a=2)) for q in range(n)] + \
-                         [(V - L - n2 + q, 'XSEND', dict(slot=1000 * c + 500 + q, a=2)) for q in range(n2)]
-            for nome, b, quanti in (('p', 0, n), ('t', 500, n2)):
-                usc[f'{nome}{c}'] = dict(w=16 * quanti, parole=[[0, c, 2]] * quanti)
-                lotti.append([dict(casella=1000 * c + b + q, uscita=[f'{nome}{c}', q]) for q in range(quanti)])
+def _con_X(conf, fai, rit, seme=1):
+    """un programma con l'X che il caricatore calcola: `fai(X)` dà (doc, istruzioni, VCPL che serve). Con quell'X lo scambio misurato
+    resta sotto, e dopo il primo periodo non ci sono pause (progetto §3)."""
+    X, V = 1, 0
+    for _ in range(60):
+        doc, istr, serve = fai(X, V)
+        if serve > doc['vcpl']:
+            V = serve
+            continue
+        try:
+            car = carica4.Caricatore(doc, istr, limiti(conf))
+            lim = car.scambio_massimo(rit, conf['DP'])
+        except carica4.NonAdatto as e:                          # il lavoro della raccolta o della consegna non sta nel periodo
+            if 'passi di raccolta in' not in str(e) and 'nessun X' not in str(e):
+                raise
+            V = doc['vcpl'] * 17 // 16 + 1
+            continue
+        if lim <= X:
+            break
+        X = lim
     else:
-        V = 3 * n + 5 * L + 400
-        for c in range(3):
-            ii[(0, c)] = [(1 + q, 'XSEND', dict(slot=1000 * c + q, a=2)) for q in range(n)]
-            usc[f'o{c}'] = dict(w=32 * n, parole=[[0, 3 if q % 2 else c, 2] for q in range(2 * n)])
-            lotti.append([dict(casella=3000 + 3 * (q // 2) + c if q % 2 else 1000 * c + q // 2, uscita=[f'o{c}', q]) for q in range(2 * n)])
-        ii[(0, 3)] = [(1 + q, 'XSEND', dict(slot=3000 + q, a=2)) for q in range(3 * n)]
-    s = max(L, 1 + n)
-    ii[(0, 0)] += [(0, 'ADD', dict(rd=10, a=10, b=1)), (s, 'XSEND', dict(slot=60000, a=10))]
-    lotti = [dict(tipo='uscita', da=0, a='host', voci=v) for v in lotti]
-    for _ in range(2):                                          # prima con X = 1, per sapere quanto serve; poi con quello
-        scad = max(0, s + L + X - V)
-        ii[(1, 0)] = [(scad, 'XRCV', dict(rd=20, posto=0))]
-        doc, istr = a_mano(conf, ii, lotti + [dict(tipo='stato', da=0, a=1, scadenza=scad, voci=[dict(casella=60000, stato=['r', 0], posti=[[0, 0]])])],
-                           X=X, Q=4, F=2, vcpl=V, uscite=usc, registri={'r': dict(w=16, padrone=[[0, 0, 10]], copie=[])}, cassetta={(1, 0): [[0, 7]]})
-        for k in doc['core']:
-            k['init'] = [[1, 3], [2, 9]] + ([[10, 7]] if (k['fpga'], k['core']) == (0, 0) else [])
-        car = carica4.Caricatore(doc, istr, limiti(conf))
-        X = car.scambio_massimo(rit, conf['DP'])
-    assert doc['X'] == X, 'il conto dello scambio non deve dipendere da X'
-    valida(car, 1)
-    m = rtl4.Macchina(car, 1, DP=conf['DP'], ritardo=(rit, rit))
+        return None
+    valida(car, seme)
+    m = rtl4.Macchina(car, seme, DP=conf['DP'], ritardo=(rit, rit))
     m.corsa(1)
     una = m.conti['pause']
     m.corsa(12)
-    c = m.conti
-    assert c['scambio_max'] <= X, f'scambio misurato {c["scambio_max"]}, al più {X}'
-    assert c['pause'] == 2 * una, f'pause dopo il primo periodo: {c}'
     m.svuota()
     m.confronta_n1()
+    c = m.conti
+    assert c['scambio_max'] <= lim, f'scambio misurato {c["scambio_max"]}, al più {lim}'
+    assert c['pause'] == 2 * una, f'pause dopo il primo periodo: {c}'
     return dict(programmi=1, **{k: v for k, v in c.items() if k != 'scambio_max'}, scambio_max=c['scambio_max'] - rit)
+
+
+def caso_scambio(forma, conf):
+    """i casi in cui un lotto di stato o la fermata aspettano di più, trovati dai revisori. `fondo`: tanti XSEND in fondo al periodo, che
+    fanno partire tardi i passi di quello dopo. `misto`: un passo che prende insieme valori vecchi e appena arrivati."""
+    L, nc, quale, n = conf['L'], conf['NX'] * conf['NY'], forma[0], forma[1]
+    fermata, F = 'fermata' in forma, 1 if 'una' in forma else 2
+
+    def fai(X, V):
+        ii, lotti, usc = {(0, c): [] for c in range(nc)}, [], {}
+        s = max(L, 1 + n)
+        if quale == 'fondo':
+            n2 = forma[2]
+            V = max(V, nc * (n + n2) + 5)
+            for c in range(nc):
+                ii[(0, c)] = [(1 + q, 'XSEND', dict(slot=1000 * c + q, a=2)) for q in range(n)] + \
+                             [(V - L - n2 + q, 'XSEND', dict(slot=1000 * c + 500 + q, a=2)) for q in range(n2)]
+                for nome, b, quanti in (('p', 0, n), ('t', 500, n2)):
+                    usc[f'{nome}{c}'] = dict(w=16 * quanti, parole=[[0, c, 2]] * quanti)
+                    lotti.append([dict(casella=1000 * c + b + q, uscita=[f'{nome}{c}', q]) for q in range(quanti)])
+        else:
+            V = max(V, 3 * n + 5 * L + 400)
+            for c in range(3):
+                ii[(0, c)] = [(1 + q, 'XSEND', dict(slot=1000 * c + q, a=2)) for q in range(n)]
+                usc[f'o{c}'] = dict(w=32 * n, parole=[[0, 3 if q % 2 else c, 2] for q in range(2 * n)])
+                lotti.append([dict(casella=3000 + 3 * (q // 2) + c if q % 2 else 1000 * c + q // 2, uscita=[f'o{c}', q]) for q in range(2 * n)])
+            ii[(0, 3)] = [(1 + q, 'XSEND', dict(slot=3000 + q, a=2)) for q in range(3 * n)]
+        ii[(0, 0)] += [(0, 'ADD', dict(rd=10, a=10, b=1)), (s, 'XSEND', dict(slot=60000, a=10))]
+        lotti = [dict(tipo='uscita', da=0, a='host', voci=v) for v in lotti]
+        if fermata:
+            lotti += [dict(tipo='fermata', da=0, a=a, voci=[dict(casella=60000)]) for a in (*range(F), 'host')]
+            serve = s + L + X
+        else:
+            scad = max(0, s + L + X - V)
+            serve = scad + L
+            ii[(1, 0)] = [(scad, 'XRCV', dict(rd=20, posto=0))]
+            lotti.append(dict(tipo='stato', da=0, a=1, scadenza=scad, voci=[dict(casella=60000, stato=['r', 0], posti=[[0, 0]])]))
+        doc, istr = a_mano(conf, ii, lotti, X=X, Q=4, F=F, vcpl=V, uscite=usc, registri={'r': dict(w=16, padrone=[[0, 0, 10]], copie=[])},
+                           cassetta={} if fermata else {(1, 0): [[0, 7]]})
+        for k in doc['core']:
+            k['init'] = [[1, 3], [2, 9]] + ([[10, 7]] if (k['fpga'], k['core']) == (0, 0) else [])
+        return doc, istr, serve
+    out = _con_X(conf, fai, 60)
+    assert out, 'nessun X'
+    return out
+
+
+def caso_consegna_piena(conf):
+    """lotti di stato da 32 parole che vanno tutte a un core: la consegna fa un passo per parola. Se in un periodo non ci sta, il
+    caricatore dice che nessun X basta (e i valori restano giusti); se ci sta, l'X calcolato basta."""
+    L, nc, nl = conf['L'], conf['NX'] * conf['NY'], 16
+    n, ini = 32 * nl, collections.defaultdict(lambda: [[1, 257]])
+
+    def fai(X, V):
+        ii, lotti, cas = collections.defaultdict(list), [], collections.defaultdict(list)
+        base = max(L, (n + nc - 1) // nc)
+        for q in range(n):
+            c, k = q % nc, q // nc
+            ii[(0, c)] += [(k, 'ADD', dict(rd=100 + k, a=100 + k, b=1)), (base + k, 'XSEND', dict(slot=q, a=100 + k))]
+            if [100 + k, q] not in ini[(0, c)]:
+                ini[(0, c)].append([100 + k, q])
+        s = base + (n - 1) // nc
+        V = max(V, s + 2 * L + 2)
+        scad = min(max(0, s + L + X - V), V - L)
+        for i in range(nl):
+            dest, b = i % nc, i // nc * 32
+            lotti.append(dict(tipo='stato', da=0, a=1, scadenza=scad,
+                              voci=[dict(casella=i * 32 + q, stato=[f'r{i * 32 + q}', 0], posti=[[dest, b + q]]) for q in range(32)]))
+            cas[(1, dest)] += [[b + q, i * 32 + q] for q in range(32)]
+        for c in range(min(nc, nl)):
+            ii[(1, c)] = [(scad, 'XRCV', dict(rd=20, posto=0))]
+        doc, istr = a_mano(conf, ii, lotti, X=X, Q=4, F=2, vcpl=V, cassetta=cas,
+                           registri={f'r{q}': dict(w=16, padrone=[[0, q % nc, 100 + q // nc]], copie=[]) for q in range(n)})
+        for k in doc['core']:
+            k['init'] = ini[(k['fpga'], k['core'])]
+        return doc, istr, (s + L + X + L + 1) // 2 + 1
+    doc, istr, _ = fai(1, 0)
+    assert doc['vcpl'] < n
+    car = carica4.Caricatore(doc, istr, limiti(conf))
+    assert len(car.avvisi) == 1 and 'cicli di consegna' in car.avvisi[0], car.avvisi
+    try:
+        car.scambio_massimo(60, conf['DP'])
+    except carica4.NonAdatto as e:
+        assert 'nessun X' in str(e)
+    else:
+        raise AssertionError('un X per una consegna che non sta nel periodo')
+    m = macchina(doc, istr, conf, 1, ritardo=(60, 60))
+    m.corsa(20)
+    m.svuota()
+    out = _con_X(conf, lambda X, V: fai(X, max(V, n + 6 * nl)), 60)
+    assert out, 'nessun X'
+    return out
+
+
+def caso_xsend(seme, conf):
+    """programmi a caso pieni di XSEND, in lotti di stato a caso e nella fermata, col periodo più corto che l'X calcolato permette."""
+    r, L, nc = random.Random(f'xsend {seme}'), conf['L'], conf['NX'] * conf['NY']
+    ns, corpo, regs, ini, xs = r.randint(5, 60), {}, {}, collections.defaultdict(list), []
+    for f in range(2):
+        for c in range(nc):
+            n = r.choice([ns, ns, r.randint(1, ns), 0]) if f + c else ns
+            k, v = min(n, r.randint(1, 8)), []
+            ini[(f, c)].append([1, r.getrandbits(16) | 1])
+            for q in range(k):
+                v.append((q, 'ADD', dict(rd=100 + q, a=100 + q, b=1)))
+                ini[(f, c)].append([100 + q, r.getrandbits(16)])
+                regs[f'r{f}_{c}_{q}'] = dict(w=16, padrone=[[f, c, 100 + q]], copie=[])
+            t, fitto = k + L - 1, r.choice([1, 1, .6])
+            for i in range(n):
+                t += 1
+                while r.random() > fitto:
+                    t += 1
+                q = r.randrange(k)
+                v.append((t, 'XSEND', dict(slot=1000 * c + i, a=100 + q)))
+                xs.append((f, c, 1000 * c + i, q))
+            corpo[(f, c)] = v
+    fermata, dove = r.random() < .5, r.randrange(corpo[(0, 0)][-1][0] + 2)
+    if fermata:                                                 # al suo posto a caso, prima, in mezzo o dopo gli altri
+        occ = {t for t, *_ in corpo[(0, 0)]}
+        dove = next(t for t in range(dove, 10 ** 6) if t not in occ)
+        corpo[(0, 0)].append((dove, 'XSEND', dict(slot=60000, a=2)))
+        ini[(0, 0)].append([2, r.getrandbits(16)])
+    posti, lotto, cas, nl = collections.Counter(), collections.defaultdict(list), collections.defaultdict(list), r.randint(1, 12)
+    for f, c, slot, q in xs:
+        g, cc = 1 - f, r.randrange(nc)
+        if posti[(g, cc)] < 256:
+            lotto[(f, r.randrange(nl), r.randrange(2))].append(dict(casella=slot, stato=[f'r{f}_{c}_{q}', 0], posti=[[cc, posti[(g, cc)]]]))
+            cas[(g, cc)].append([posti[(g, cc)], ini[(f, c)][1 + q][1]])
+            posti[(g, cc)] += 1
+    mandati = {z['casella'] + 10 ** 6 * f for (f, *_), v in lotto.items() for z in v}
+    corpo = {fc: [x for x in v if x[1] != 'XSEND' or x[2]['slot'] == 60000 or x[2]['slot'] + 10 ** 6 * fc[0] in mandati] for fc, v in corpo.items()}
+    lotti = [dict(tipo='stato', da=f, a=1 - f, scadenza=s, voci=r.sample(v, len(v)) if r.random() < .5 else v) for (f, _i, s), v in lotto.items()]
+    lotti += [dict(tipo='fermata', da=0, a=a, voci=[dict(casella=60000)]) for a in (0, 1, 'host')] if fermata else []
+    r.shuffle(lotti)
+    fine, libero = max(t for v in corpo.values() for t, *_ in v), r.choice([1, 2, 11, 60])
+
+    def fai(X, V):
+        V = max(V, fine + L + libero)
+        ii = {fc: list(v) for fc, v in corpo.items()}
+        for fc, pp in cas.items():
+            occ = {t for t, *_ in ii[fc]}
+            vuoti = [t for t in range(1, V - L + 1) if t not in occ]
+            ii[fc] += [(t, 'XRCV', dict(rd=500 + i, posto=pp[i][0])) for i, t in enumerate(vuoti[:len(pp)])]
+        doc, istr = a_mano(conf, ii, lotti, X=X, Q=4, F=2, vcpl=V, registri=regs, cassetta=cas)
+        for k in doc['core']:
+            k['init'] = ini[(k['fpga'], k['core'])]
+        ultimi = {(f, x[2]['slot']): x[0] for (f, _c), v in ii.items() for x in v if x[1] == 'XSEND'}
+        serve = max(ultimi[(x['da'], z['casella'])] + L + X - (x.get('scadenza', 0)) for x in lotti for z in x['voci'])
+        return doc, istr, serve
+    try:
+        return _con_X(conf, fai, r.choice([1, 30, 120]), seme) or dict(saltati=1)
+    except carica4.NonAdatto:                                   # code oltre XF
+        return dict(saltati=1)
 
 
 # ---------------------------------------------------------------------------------------------------- ai limiti dichiarati (§2.7)
@@ -478,6 +617,72 @@ def limite_coda(n):
     return dict(programmi=k, **m.conti)
 
 
+def limite_lungo():
+    """VCPL 65.535 con scadenze, XRCV, XSEND e fermata oltre il ciclo 32.768 e oltre il 61.440, su due FPGA."""
+    conf, V = CONF[0], 65535
+    L = conf['L']
+    ii = lambda f: [*((q, 'XSEND', dict(slot=q, a=30 + q)) for q in range(3)), (33000, 'XRCV', dict(rd=20, posto=0)), (33010, 'XRCV', dict(rd=21, posto=1)),
+                    (33020, 'ADD', dict(rd=22, a=20, b=21)), (62000, 'XRCV', dict(rd=23, posto=2)), (62010, 'XRCV', dict(rd=24, posto=3)),
+                    (62020, 'ADD', dict(rd=25, a=23, b=24)), (62030, 'ADD', dict(rd=10, a=10, b=25)), (V - L - 300, 'XSEND', dict(slot=100, a=10)),
+                    (V - L - 299, 'XSEND', dict(slot=101, a=22)), *([(V - L - 298, 'XSEND', dict(slot=102, a=3))] if f == 0 else [])]
+    lotti = [dict(tipo='fermata', da=0, a=a, voci=[dict(casella=102)]) for a in (0, 1, 'host')]
+    for f in range(2):
+        lotti += [dict(tipo='stato', da=f, a=1 - f, scadenza=62000, voci=[dict(casella=100, stato=[f'r{f}', 0], posti=[[0, 2]])]),
+                  dict(tipo='ingresso', da='host', a=f, scadenza=33000, voci=[dict(ingresso=[f'i{f}', q], posti=[[0, q]]) for q in range(2)]),
+                  dict(tipo='ingresso', da='host', a=f, scadenza=62010, voci=[dict(ingresso=[f'z{f}', 0], posti=[[0, 3]])]),
+                  dict(tipo='uscita', da=f, a='host', voci=[dict(casella=101, uscita=[f'o{f}', 0])]),
+                  dict(tipo='uscita', da=f, a='host', voci=[dict(casella=q, uscita=[f'c{f}', q]) for q in range(3)])]
+    doc, istr = a_mano(conf, {(f, 0): ii(f) for f in range(2)}, lotti, F=2, Q=2, vcpl=V,
+                       ingr={**{f'i{f}': dict(w=32) for f in range(2)}, **{f'z{f}': dict(w=16) for f in range(2)}},
+                       registri={f'r{f}': dict(w=16, padrone=[[f, 0, 10]], copie=[]) for f in range(2)},
+                       uscite={**{f'o{f}': dict(w=16, parole=[[f, 0, 22]]) for f in range(2)},
+                               **{f'c{f}': dict(w=48, parole=[[f, 0, 30 + q] for q in range(3)]) for f in range(2)}},
+                       cassetta={(f, 0): [[2, 5 + 1 - f]] for f in range(2)})
+    for k in doc['core']:
+        if k['core'] == 0:
+            k['init'] = [[10, 5 + k['fpga']], [30, 1], [31, 2], [32, 3]] + ([[3, 1]] if k['fpga'] == 0 else [])
+    return _limite(doc, istr, conf, corse=(2, 1), ritardo=(1, 100), sfalsa=50)
+
+
+def limite_agenda():
+    """scadenze a 300 e a 1.324 (gli stessi 10 bit bassi) e un lotto che arriva fra le due: il motore deve aspettare la seconda."""
+    conf, V = CONF[0], 5000
+    a = [(300, 'ADD', dict(rd=10, a=10, b=1)), (301, 'ADD', dict(rd=11, a=11, b=1)), (310, 'XSEND', dict(slot=0, a=10)), (4000, 'XSEND', dict(slot=1, a=11))]
+    b = [(300, 'XRCV', dict(rd=20, posto=0)), (1324, 'XRCV', dict(rd=21, posto=1))]
+    doc, istr = a_mano(conf, {(0, 0): a, (1, 0): b}, [dict(tipo='stato', da=0, a=1, scadenza=(300, 1324)[i], voci=[
+        dict(casella=i, stato=[f'r{i}', 0], posti=[[0, i]])]) for i in (0, 1)], F=2, Q=2, vcpl=V, init=[(1, 7), (10, 100), (11, 200)],
+        registri={f'r{i}': dict(w=16, padrone=[[0, 0, 10 + i]], copie=[]) for i in (0, 1)}, cassetta={(1, 0): [[0, 100], [1, 200]]})
+    return _limite(doc, istr, conf, ritardo=(4800, 4800))
+
+
+def limite_fila():
+    """una coda degli XSEND con più di 256 valori, contati e visti."""
+    conf, n = CONF[0], 150
+    L, quanti = conf['L'], lambda c: n if c else 420
+    chi = lambda q: 100 + q % 50 if q % 3 else 11
+    ii = {(0, c): [(0, 'ADD', dict(rd=11, a=10, b=1)), (1, 'ADD', dict(rd=10, a=10, b=1))] +
+          [(L + 2 + q, 'XSEND', dict(slot=1000 * c + q, a=chi(q))) for q in range(quanti(c))] for c in range(4)}
+    lotti = [dict(tipo='uscita', da=0, a='host', voci=[dict(casella=1000 * c + q, uscita=[f'o{c}', q]) for q in range(quanti(c))]) for c in (1, 2, 3, 0)]
+    doc, istr = a_mano(conf, ii, lotti, Q=2, vcpl=1500, registri={f'r{c}': dict(w=16, padrone=[[0, c, 10]], copie=[]) for c in range(4)},
+                       uscite={f'o{c}': dict(w=16 * quanti(c), parole=[[0, c, chi(q)] for q in range(quanti(c))]) for c in range(4)})
+    for k in doc['core']:
+        k['init'] = [[1, 3], [10, k['core']]] + [[100 + q, 1000 * k['core'] + q] for q in range(50)]
+    m = macchina(doc, istr, conf, 1)
+    m.corsa(4)
+    m.svuota()
+    m.confronta_n1()
+    assert m.car.picco[0] >= m.riempimento_max() > 256, (m.car.picco[0], m.riempimento_max())
+    return dict(programmi=1, **m.conti)
+
+
+def limite_primi():
+    """12 lotti di ingresso da 80 parole, ognuno a un core solo: l'ultimo comincia al passo 880 della consegna."""
+    ii = {(0, c): [(300 + q, 'XRCV', dict(rd=100 + q, posto=q)) for q in range(240)] for c in range(4)}
+    lotti = [dict(tipo='ingresso', da='host', a=0, scadenza=300, voci=[dict(ingresso=[f'i{g}', q], posti=[[g % 4, g // 4 * 80 + q]]) for q in range(80)])
+             for g in range(12)]
+    return _limite(*a_mano(CONF[0], ii, lotti, Q=2, vcpl=1400, ingr={f'i{g}': dict(w=1280) for g in range(12)}), CONF[0], ritardo=(1, 300))
+
+
 def limite_righe():
     """un lotto da 255 righe in uscita e uno in ingresso, Q = 4: 1.020 righe sulle 1.024 di ogni memoria."""
     conf, r = CONF[3], random.Random(5)
@@ -554,9 +759,11 @@ def limite_fpga(seme):
 
 
 SCAMBIO = [(('fondo', 40, 40), CONF[3]), (('fondo', 20, 60), CONF[3]), (('fondo', 30, 30), CONF[0]), (('misto', 20), CONF[0]),
-           (('misto', 100), CONF[0]), (('misto', 60), CONF[1])]
+           (('misto', 100), CONF[0]), (('misto', 60), CONF[1]), (('fondo', 40, 40, 'fermata', 'una'), CONF[3]),
+           (('fondo', 40, 5, 'fermata'), CONF[3]), (('fondo', 30, 30, 'fermata', 'una'), CONF[0]), (('misto', 60, 'fermata'), CONF[1])]
 LIMITE = [(limite_programma, ()), (limite_periodo, ()), *((limite_memoria, (W,)) for W in (1, 100, 32768)), (limite_righe, ()),
-          (limite_indice, ()), (limite_tabelle, ()), (limite_corsa, ()), *((limite_coda, (n,)) for n in (1, 2, 5, 9)),
+          (limite_indice, ()), (limite_tabelle, ()), (limite_corsa, ()), (limite_lungo, ()), (limite_agenda, ()),
+          (limite_fila, ()), (limite_primi, ()), *((limite_coda, (n,)) for n in (1, 2, 5, 9)),
           *((limite_lotti, (s,)) for s in range(3)), (limite_uscite, ()), *((limite_senza_posti, (q,)) for q in (1, 4)),
           *((limite_fpga, (s,)) for s in range(4))]
 
@@ -712,6 +919,7 @@ def caso_rifiuti(_seme, conf):
     rifiuta(d, i, 'NLOT', dict(NLOT=65))
     rifiuta(d, i, 'CN = 9', dict(CN=9))
     rifiuta(d, i, 'XF = 300', dict(XF=300))
+    rifiuta(d, i, 'XF = 1', dict(XF=1))
     rifiuta(d, i, 'DT = 0', dict(DT=0))
     rifiuta(dict(d, voli=2), i, 'voli = 2')
     rifiuta(dict(d, Rn=512), i, 'Rn 512')
@@ -725,7 +933,7 @@ def caso_rifiuti(_seme, conf):
     ing = lambda n, k=0: [dict(tipo='ingresso', da='host', a=0, scadenza=0, voci=[dict(ingresso=['i', q + 200 * k], posti=[[k, q]]) for q in range(n)])]
     lotto = lambda ll, w: a_mano(conf, {(0, 0): [(0, 'SET', dict(rd=1, v=1))]}, ll, ingr={'i': dict(w=16 * w)})
     rifiuta(*lotto(ing(9), 9), 'consegna', dict(NCON=8))
-    assert carica4.Caricatore(*lotto(ing(8), 9), limiti(conf)).avvisi == ['ingresso i, parola 8: nessun core la usa']
+    assert 'ingresso i, parola 8: nessun core la usa' in carica4.Caricatore(*lotto(ing(8), 9), limiti(conf)).avvisi
     carica4.Caricatore(*lotto(ing(8), 8), dict(limiti(conf), NCON=8))
     rifiuta(*lotto(ing(1), 1), 'agenda', dict(NAG=0))
     rifiuta(*lotto(ing(40), 40), 'righe', dict(NRIGHE=2))
@@ -746,7 +954,7 @@ def caso_rifiuti(_seme, conf):
         assert pieno > 8, pieno
         rifiuta(dd, istr, 'coda degli XSEND', dict(XF=1 << (pieno - 1).bit_length() - 1))
         rifiuta(dict(dd, vcpl=n + L + 1), istr, 'ritardo cresce')
-        m = rtl4.Macchina(carica4.Caricatore(dd, istr, limiti(conf)), 0, DP=conf['DP'])      # il conto è giusto: mai oltre
+        m = macchina(dd, istr, conf, 0)                         # il conto è giusto: mai oltre
         m.corsa(3)
         m.svuota()
         m.confronta_n1()
@@ -785,7 +993,8 @@ def prove(f=1.0):
     P['partenza piena'] = [(caso_partenza_piena, (s, c)) for s, c in enumerate(CONF)]
     P['stato in anticipo'] = [(caso_anticipo, (s, CONF[s % len(CONF)])) for s in range(n(25))]
     P['limiti'] = LIMITE
-    P['scambio'] = [(caso_scambio, x) for x in SCAMBIO]
+    P['scambio'] = [(caso_scambio, x) for x in SCAMBIO] + [(caso_consegna_piena, (c,)) for c in (CONF[3], CONF[0], CONF[1])]
+    P['XSEND a caso'] = [(caso_xsend, (s, CONF[(0, 1, 3, 4)[s % 4]])) for s in range(n(200))]
     P['errori'] = [(caso_errori, (1, CONF[3], q)) for q in ('lunga', 'x', 'y', 'arrivi', 'vuota', 'piena', 'secca', 'arrivo')]
     P['rifiuti'] = [(caso_rifiuti, (0, c)) for c in CONF]
     return P
