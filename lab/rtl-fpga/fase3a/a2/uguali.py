@@ -40,9 +40,12 @@ class Diverso(Exception):
     pass
 
 
-def attesi(g):
+def attesi(g, dove=None, escludi=frozenset()):
     """Regola dei nomi della sez. 2, da capo: {id del contatore vecchio: (nome del registro nuovo, bit)} e
-    {nome del registro nuovo: [id dei contatori, bit 0 per primo]}."""
+    {nome del registro nuovo: [id dei contatori, bit 0 per primo]}.
+    Per l'opzione del compilatore (fase3a/pacchi/PIANO-PACCHI.md passo 2), di difetto come prima: escludi = nomi dei
+    registri che restano come sono; dove = {nome del contatore: FPGA}: in ogni bus si va per FPGA dalla più bassa,
+    in ordine di indice, 16 per registro nuovo, e i registri nuovi del bus si numerano di seguito."""
     per_bus = {}
     for i, d in g.regs.items():
         m = re.fullmatch(r'(.+)/tl2axi4/count(_[1-9][0-9]*|_0)?', d['nome'])
@@ -53,16 +56,21 @@ def attesi(g):
     bit, gruppo = {}, {}
     for pref, xs in per_bus.items():
         xs.sort()
-        uno = [i for _, i in xs if g.regs[i]['larghezza'] == 1]
-        for pos, c in enumerate(uno):
-            nome = f'{pref}/tl2axi4/count_pacco_{pos // 16}'
-            bit[c] = (nome, pos % 16)
-            gruppo.setdefault(nome, []).append(c)
+        uno = [i for _, i in xs if g.regs[i]['larghezza'] == 1 and g.regs[i]['nome'] not in escludi]
+        fpga = sorted({0 if dove is None else dove[g.regs[i]['nome']] for i in uno})
+        n = 0
+        for q in fpga:
+            qui = [i for i in uno if (0 if dove is None else dove[g.regs[i]['nome']]) == q]
+            for pos, c in enumerate(qui):
+                nome = f'{pref}/tl2axi4/count_pacco_{n + pos // 16}'
+                bit[c] = (nome, pos % 16)
+                gruppo.setdefault(nome, []).append(c)
+            n += -(-len(qui) // 16)
     return bit, gruppo
 
 
-def struttura(g, h):
-    bit, gruppo = attesi(g)
+def struttura(g, h, dove=None, escludi=frozenset()):
+    bit, gruppo = attesi(g, dove, escludi)
     # dichiarazioni
     if (g.nome, g.clock) != (h.nome, h.clock):
         raise Diverso(f'modulo o clock diversi: {(g.nome, g.clock)} -> {(h.nome, h.clock)}')
@@ -172,8 +180,8 @@ def struttura(g, h):
     return len(M), len(bit), len(gruppo)
 
 
-def simula(g, h, semi, cicli, modo, scrivi=print):
-    bit, gruppo = attesi(g)
+def simula(g, h, semi, cicli, modo, scrivi=print, dove=None, escludi=frozenset()):
+    bit, gruppo = attesi(g, dove, escludi)
     rn = {d['nome']: i for i, d in h.regs.items()}
     mn = {d['nome']: i for i, d in h.mems.items()}
     posto = {c: j for cs in gruppo.values() for j, c in enumerate(cs)}
