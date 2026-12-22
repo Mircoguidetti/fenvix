@@ -1,7 +1,7 @@
 senza mutanti: la prova passa
 PRESO  dove ignorato (pacchi a cavallo di FPGA)  (ErrorePacchi: pacchi: b0/tl2axi4/count_pacco_0: i suoi contatori stanno in FPGA diverse [2, 3])
-PRESO  a cavallo, nella FPGA del primo contatore, senza controllo  (Sbagliato: contatori, seme 0 (F 4, kahypar, catene True, solo_tagliate True): b0/tl2axi4/count_pacco_)
-PRESO  registri nuovi nella FPGA 0  (Sbagliato: contatori, seme 0 (F 4, kahypar, catene True, solo_tagliate True): b0/tl2axi4/count_pacco_)
+PRESO  a cavallo, nella FPGA del primo contatore, senza controllo  (Sbagliato: contatori, seme 0 (F 4, kahypar, catene True, solo_tagliate True): fpga_pacco di b0/tl2axi)
+PRESO  registri nuovi nella FPGA 0  (Sbagliato: contatori, seme 0 (F 4, kahypar, catene True, solo_tagliate True): fpga_pacco di b0/tl2axi)
 PRESO  FPGA in ordine al contrario  (Sbagliato: contatori, seme 0 (F 4, kahypar, catene True, solo_tagliate True): uguali: registro nuovo )
 PRESO  uguali senza FPGA  (Sbagliato: contatori, seme 0 (F 4, kahypar, catene True, solo_tagliate True): uguali: registro nuovo )
 PRESO  esclusione degli indirizzi tolta  (ErroreDividiFpga: pozzi dello stesso vertice in due FPGA: ('r', 'anticipa/7'))
@@ -21,5 +21,6 @@ PRESO  contatori interni accettati  (ErrorePacchi: impacchettamento: b0/tl2axi4/
 PRESO  alfa ignorato  (Sbagliato: contatori, seme 0 (F 4, kahypar, catene True, solo_tagliate True): d0 non è la divisione a)
 PRESO  next = sé stesso accettato  (ErrorePacchi: impacchettamento: b0/tl2axi4/count_10: è il next diretto di b0/tl2axi4/count_10)
 PRESO  anticipa/ riservato anche con F 1  (ErrorePacchi: mutante: anticipa/ riservato anche con F 1)
-mutanti presi: 22 su 22
+PRESO  fpga_pacco di info sbagliato  (Sbagliato: contatori, seme 0 (F 4, kahypar, catene True, solo_tagliate True): fpga_pacco di b0/tl2axi)
+mutanti presi: 23 su 23
 esito 0

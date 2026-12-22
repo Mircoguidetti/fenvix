@@ -172,6 +172,15 @@ def m_riservati_anche_f1(v):      # anticipa/ riservato anche con F = 1 (10b B2)
     return comp
 
 
+def m_fpga_pacco_sbagliato(v):    # info['pacchi']['fpga_pacco'] guastato (12b B2)
+    def comp(f, F, *, pacchi=False, **kw):
+        doc, prog, info = v(f, F, pacchi=pacchi, **kw)
+        if pacchi and info['pacchi']['fpga_pacco']:
+            info['pacchi']['fpga_pacco'] = {p: (q + 1) % max(F, 2) for p, q in info['pacchi']['fpga_pacco'].items()}
+        return doc, prog, info
+    return comp
+
+
 def m_tutti(v):
     return lambda f, contatori: set(contatori)
 
@@ -246,6 +255,7 @@ MUTANTI = [
     ('alfa ignorato', CP, 'compila_fpga_pacchi', m_alfa_ignorato),
     ('next = sé stesso accettato', CP, 'non_accettati', m_next_se_stesso),
     ('anticipa/ riservato anche con F 1', CP, 'compila_fpga_pacchi', m_riservati_anche_f1),
+    ('fpga_pacco di info sbagliato', CP, 'compila_fpga_pacchi', m_fpga_pacco_sbagliato),
 ]
 
 

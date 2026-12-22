@@ -5,6 +5,7 @@
 Uso: python3 prove_modello.py [semi]
 """
 import collections
+import multiprocessing
 import os
 import random
 import sys
@@ -55,7 +56,7 @@ def prova(s, fonte=programma):
     foto, fatti = None, 0
     for giro in range(5):
         modo = r.choice(['fermi', 'flusso', 'reattivo'] if p.reattivo else ['fermi', 'flusso'])
-        N, mas = r.choice([1, 2, 5, 9]), r.choice([0, 0, 1, 0xFFFF])
+        N, mas = r.choice([1, 2, 5, 9]), r.choice([0, 0, 1, 0xFFFF]) if p.ferma else 0
         for m in (a, b):
             if modo == 'fermi':
                 m.scrivi_ingressi_fermi(inp(giro))
@@ -81,14 +82,18 @@ def prova(s, fonte=programma):
     return fatti
 
 
+def prova_densa(s):
+    return prova(s, denso)
+
+
 if __name__ == '__main__':
     n, t0, c = int(sys.argv[1]) if len(sys.argv) > 1 else 300, time.time(), collections.Counter()
-    for s in range(n):
-        x = prova(s)
-        c['saltati' if x is None else 'programmi'] += 1
-        c['vcycle'] += x or 0
-        if s % 4 == 0:
+    with multiprocessing.get_context('fork').Pool(4) as pool:
+        for x in pool.imap(prova, range(n)):
+            c['saltati' if x is None else 'programmi'] += 1
+            c['vcycle'] += x or 0
+        for x in pool.imap(prova_densa, range(0, n, 4)):
             c['densi'] += 1
-            c['vcycle densi'] += prova(s, denso)
+            c['vcycle densi'] += x
     print(f'modello C++ uguale al Python: {c["programmi"]} programmi, {c["vcycle"]} Vcycle, {c["saltati"]} semi saltati '
           f'(Rn = 512 o schedule che non sta); {c["densi"]} programmi densi, {c["vcycle densi"]} Vcycle; {time.time() - t0:.0f} s')

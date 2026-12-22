@@ -131,6 +131,8 @@ def main():
     p = car.p
     print(f'{a.nome}: toro {p.NX} x {p.NY}, {sum(len(x) for x in p.prog.values())} istruzioni, VCPL {d2["vcpl"]} in v2, {p.vcpl} dopo la '
           f'conversione di prova, memoria {p.W} parole per core', flush=True)
+    v = MV.Macchina(p)                                          # le regole che si vedono solo eseguendo: 20 Vcycle nel modello del contratto
+    v.corsa(20, lambda k: {n: {'reset': int(k < 4), 'resetn': int(k >= 4)}.get(n, 0) for n in p.ingressi})      # 4 di reset, 16 senza
     t0 = time.time()
     m = motore4.Macchina(car) if a.solo_modello else rtl4.Macchina(car)
     print(f'costruito e caricato in {time.time() - t0:.0f} s', flush=True)

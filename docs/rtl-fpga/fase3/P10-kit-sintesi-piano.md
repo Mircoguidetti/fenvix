@@ -99,7 +99,11 @@ Tempi in `tetto.sh`:
 - `TETTO_MIN=1260` (21 h dall'avvio). La somma dei massimi dei passi 1-6 è 5 + 30 + 2 + 180 + 960 + 35 = 1.212 min
   (ogni `dnf` e il clone stanno dentro i 30 min del passo 2, il passo 1 dentro i suoi 5); con i minuti che
   `timeout -k` concede (2 ai passi 2, 4, 5, 6 e 1 al passo 3) fa 1.221; con l'avvio (fino a 15 min, `AVVIO_MIN`)
-  1.236; restano 24 min di margine (rilievi bassi del giro 1 del codice: prima il conto lasciava fuori i `dnf`). L'allarme CloudWatch a 252 periodi da 300 s fa 75.600 s, sotto il
+  1.236; restano 24 min di margine (rilievi bassi del giro 1 del codice: prima il conto lasciava fuori i `dnf`).
+  Il passo 1 e lo scaricamento di `sulla_macchina.sh` nello user-data hanno ognuno un `timeout` esterno di 5 min
+  (`curl -m` vale per ogni tentativo, non per la somma: rilievo B2 di gstack e nota del revisore esterno, giro 3); lo
+  scaricamento dello user-data sta dentro l'avvio (`AVVIO_MIN`), e lo spegnimento conta dallo user-data, quindi il
+  caso più lento finisce 5 + 1.221 = 1.226 min dopo l'inizio dello user-data, e lo spegnimento programmato è a 1.260. L'allarme CloudWatch a 252 periodi da 300 s fa 75.600 s, sotto il
   limite di un giorno (86.400 s).
 - `AVVIO_MIN=15`.
 - `TIPICO_MIN=600`.
@@ -142,7 +146,10 @@ sintesi e circa 75 €: questa corsa ne usa al più il 26,5%.
 Lo scopo è provare la CL con il modello della shell di AWS (`sh_bfm`) invece della shell finta di P9:
 - canali AXI come li guida AWS;
 - DMA spezzati a 4 KB come fa il suo motore;
-- XSIM al posto di Verilator, compresi i valori X all'accensione, che Verilator mette a 0.
+- XSIM al posto di Verilator, compresi i valori X all'accensione, che Verilator mette a 0: si vedono nelle letture
+  OCL e BAR4 (a 4 stati), non nei DMA dalla CL, perché il modello della shell passa ogni byte da `hm_put_byte(..., byte d)`
+  (`sh_dpi_tasks.svh` r. 88), a 2 stati, dove una X diventa 0 (rilievo B1 di gstack, giro 3 del codice). Sulla FPGA
+  lo stato iniziale è 0, come in Verilator, quindi non cambia l'esito.
 
 **Traccia registrata, rigiocata in XSIM.**
 - `fai_traccia.py` corre un programma di `genera.py` per 8 × 8, L = 14, W = 16.384 con il banco di P9
@@ -291,7 +298,6 @@ Fuori da questa corsa:
 | 1 (commit `a4e5cffc`) | 0/0/3/3 (`gstack/25-plan-eng-review-P10.md`; voce esterna della skill non disponibile: Codex assente, agente `Plan` assente) | 0/0/2/3 (`gstack/revisore-esterno-P10-piano.md`) | pulito per tutti e due, ma con medi: si corregge e si rifà il giro |
 | 2 (commit `c0ca576d`) | 0/0/2/4 (`gstack/26-plan-eng-review-P10-giro2.md`; voce esterna della skill non disponibile) | 0/1/1/2 (`gstack/revisore-esterno-P10-piano-giro2.md`) | **non pulito** (un alto): si corregge e si rifà il giro |
 | 3 (commit `96ec844b`) | 0/0/1/4 (`gstack/27-plan-eng-review-P10-giro3.md`; voce esterna della skill non disponibile) | 0/0/1/1 (`gstack/revisore-esterno-P10-piano-giro3.md`) | pulito per tutti e due, con un medio: si corregge e si rifà il giro |
-| 2 (commit `0c9d0253`) | 0/0/1/1 (`gstack/30-review-P10-codice-giro2.md`; specialisti in linea, Codex assente) | 0/0/1/3 (`gstack/revisore-esterno-P10-codice-giro2.md`) | pulito per tutti e due, con un medio a testa: si corregge e si rifà il giro |
 | 4 (commit `85471a0c`) | 0/0/1/5 (`gstack/28-plan-eng-review-P10-giro4.md`; voce esterna della skill non disponibile) | 0/0/0/2 (`gstack/revisore-esterno-P10-piano-giro4.md`) | pulito per tutti e due; un medio (costo fatto a mano): corretto con `costo.py` e `costo.awk`, che si rileggono nel giro 5 insieme al codice |
 
 Correzioni del giro 1 (tutte nel testo sopra):
@@ -342,6 +348,8 @@ Correzioni del giro 4 (tutte nel testo sopra):
 | Giro | gstack `review` completa (C/A/M/B) | Revisore esterno (C/A/M/B) | Esito |
 | --- | --- | --- | --- |
 | 1 (commit `04e69c98`) | 0/0/0/3 (`gstack/29-review-P10-codice-giro1.md`; specialisti fatti in linea perché l'istanza non aveva lo strumento Agent; voce esterna della skill non disponibile: Codex assente) | 0/0/1/3 (`gstack/revisore-esterno-P10-codice-giro1.md`) | pulito per tutti e due, con un medio: si corregge e si rifà il giro |
+| 2 (commit `0c9d0253`) | 0/0/1/1 (`gstack/30-review-P10-codice-giro2.md`; specialisti in linea, Codex assente) | 0/0/1/3 (`gstack/revisore-esterno-P10-codice-giro2.md`) | pulito per tutti e due, con un medio a testa: si corregge e si rifà il giro |
+| 3 (commit `352d2d48`) | 0/0/0/3 (`gstack/31-review-P10-codice-giro3.md`; specialisti in linea, Codex assente) | 0/0/1/1 (`gstack/revisore-esterno-P10-codice-giro3.md`) | pulito per tutti e due, con un medio: si corregge e si rifà il giro |
 
 Correzioni del giro 1 del codice:
 - MEDIO (esterno R1): `lancia.sh` diceva "prima la corsa non può essere finita": falso se XSIM o la sintesi si fermano
@@ -384,4 +392,17 @@ Aperti che solo la corsa vera dice (nessun test gratis li può provare), con la 
 - allarme in ritardo se a CloudWatch manca un punto: lo spegnimento sulla macchina (`shutdown` a 1.260 min, provato
   nella 3a) resta il primo freno;
 - `raccogli.sh` lanciato da una CloudShell in un'altra regione: lo script fissa `us-east-1` da sé (r. 12).
+
+Correzioni del giro 3 del codice:
+- MEDIO (esterno M1): se `get-console-output --latest` falliva, `raccogli.sh` prendeva la console senza `--latest`,
+  che a macchina accesa può essere quella dell'accensione, la scriveva sopra quella salvata e terminava come "mai
+  partita" una corsa viva. Ora la console senza `--latest` non sostituisce una salvata con più righe `FNX|`; "mai
+  partita" vale solo se in quel giro `--latest` ha risposto e se non si è mai vista una riga `FNX|` di quella macchina
+  (anche quando `FNX|INIZIO` esce poi dagli ultimi 64 KB: aperto del revisore); `test_aws_finto.sh` casi 24 e 25, che
+  con il codice di prima falliscono;
+- BASSO (gstack B2, nota dell'esterno): tempo massimo esterno agli scaricamenti (passo 1 e user-data);
+  `test_macchina.sh` caso `file_tempo`;
+- BASSO (gstack B1): le X dei DMA dalla CL non si vedono nel modello della shell: scritto nel §5;
+- BASSO (gstack B3, esterno B1): riga del giro 2 spostata nella tabella dei giri sul codice;
+- prevenzione: `test_macchina.sh` ferma solo il proprio secondo freno finto, non ogni `sleep 100000`.
 

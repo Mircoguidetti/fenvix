@@ -1,0 +1,1 @@
+modello C++ uguale al Python: 144 programmi, 2866 Vcycle, 156 semi saltati (Rn = 512 o schedule che non sta); 75 programmi densi, 1402 Vcycle; 13 s

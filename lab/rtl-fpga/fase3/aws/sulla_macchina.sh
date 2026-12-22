@@ -31,13 +31,15 @@ dice "INIZIO|$(date -u +%FT%TZ)|$(curl -sf -m 2 http://169.254.169.254/latest/me
 URL=https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA
 IFS=';' read -ra COPPIE <<<"${FNX_IMPRONTE:-}"; N=0
 # tempo massimo del passo: 5 min (FILE_MAX_MIN di tetto.sh, che qui non è ancora scaricato), contati da qui
-F0=$(date +%s); resto1() { echo $(( 300 - ($(date +%s) - F0) )); }
+# 5 min per tutto il passo 1 (FNX_FILE_S solo per le prove su questa macchina)
+F0=$(date +%s); resto1() { echo $(( ${FNX_FILE_S:-300} - ($(date +%s) - F0) )); }
 for c in "${COPPIE[@]}"; do
   read -r h f <<<"$c"; [ -n "${f:-}" ] || continue
   b=$D/file/$(basename $f)
   [ $(resto1) -gt 5 ] || { dice "ERRORE|file|tempo massimo del passo (5 min) finito prima di $f"; fine file; }
   if [ -n "${FNX_SORGENTE:-}" ]; then cp "$FNX_SORGENTE/$f" $b
-  else curl -fsSL --retry 3 --retry-max-time $(resto1) -m $(resto1) "$URL/$f" -o $b; fi
+  # timeout su tutto: curl -m vale per ogni tentativo, non per la somma (rilievo B2, giro 3)
+  else timeout -k 5 $(resto1) curl -fsSL --retry 3 -m 60 "$URL/$f" -o $b; fi
   [ "$(sha256sum $b 2>/dev/null | cut -c1-64)" = "$h" ] || { dice "ERRORE|file $f mancante o diverso dal commit"; fine file; }
   N=$((N+1))
 done

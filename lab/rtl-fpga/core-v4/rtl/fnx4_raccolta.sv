@@ -6,7 +6,7 @@
 // il conto dei cicli emessi L + DP cicli fa (`atterra`), nessun segnale torna dai core. Non si ferma per altri motivi: il
 // posto nella memoria di uscita (Q copie per lotto) lo garantisce il credito.
 // Fra la raccolta e le code dei core ci sono DT registri all'andata (`x_togli`) e DT al ritorno (`x_testa`): la sintesi può
-// spandere i due segnali su tutto il chip. Non cambia niente nei conti: tutto il passo è solo più in ritardo.
+// spandere i due segnali su tutto il chip. La tabella non cambia; il caricatore aggiunge DT al conto delle code, 2 DT allo scambio.
 module fnx4_raccolta #(
   parameter int N = 9, parameter int CN = 8, parameter int DT = 1, parameter int NLOT = 64, parameter int NRAC = 4096, parameter int NRIGHE = 1024
 ) (

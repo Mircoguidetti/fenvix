@@ -2,7 +2,7 @@
 
 **Sì, è fatta e funziona.** `lab/rtl-fpga/fase3a/pacchi/compila_pacchi.py`, funzione
 `compila_fpga_pacchi(f, F, *, pacchi=False, **kw)`, con gli stessi argomenti di `compila_fpga` (dati per nome). È spenta per difetto:
-così dà il programma di oggi, bit per bit. Accesa, sul 64 core ridà esattamente la compilazione di A2 (a) a0. Nessun
+così dà il programma di oggi, bit per bit. Accesa, sul 64 core ridà la compilazione di A2 (a) a0: lo stesso FNX-IR impacchettato (sha256) e gli stessi numeri (VCPL della macchina e per FPGA, km1, parole, matrice 8 × 8, istruzioni per FPGA); il programma stesso non è confrontato byte per byte. Nessun
 file del compilatore della fase 2 è cambiato. Piano: `PIANO-PACCHI.md`.
 
 ## Cosa ha verificato / cosa NON ha verificato
@@ -33,12 +33,12 @@ file del compilatore della fase 2 è cambiato. Piano: `PIANO-PACCHI.md`.
     - un nome fuori regola;
     - un contatore con next uguale a sé stesso o a un altro contatore;
     - un alfa diverso da 1.
-  - `mutanti_pacchi.py 150` → `risultati/pacchi/mutanti-pacchi.txt`: **22 mutanti su 22 presi**, e la prova passa
+  - `mutanti_pacchi.py 150` → `risultati/pacchi/mutanti-pacchi.txt`: **23 mutanti su 23 presi**, e la prova passa
     prima senza mutanti. Tra i mutanti: pacchi a cavallo di due FPGA, esclusione tolta, divisione non fissata,
-    controllo dell'impronta tolto, opzione spenta che cambia il programma, niente impacchettato (anche solo con F 4 o 8), registri `anticipa/<n>` abbinati per nome invece che per ordine, controlli dei nomi strani, dei contatori interni e del next uguale a sé stesso tolti, alfa ignorato, `anticipa/` riservato anche con F 1.
+    controllo dell'impronta tolto, opzione spenta che cambia il programma, niente impacchettato (anche solo con F 4 o 8), registri `anticipa/<n>` abbinati per nome invece che per ordine, controlli dei nomi strani, dei contatori interni e del next uguale a sé stesso tolti, alfa ignorato, `anticipa/` riservato anche con F 1, FPGA dei pacchi in `info` sbagliata.
   - **64 core** (`prova_c64.py`, `risultati/pacchi/c64-k96.txt` e `c64-k80.txt`): vedi la sezione "64 core".
   - Le prove di A2 passano ancora con i cambi a `impacchetta.py` e `uguali.py`: `a2/prova_impacchetta.py` (OK),
-    `a2/prova_misura.py` (OK), `a2/prova_controllo.sh` (OK); uscite in `risultati/pacchi/a2-prove.txt`.
+    `a2/prova_misura.py` (OK), `a2/prova_controllo.sh` (OK); uscite intere in `risultati/pacchi/a2-prove.txt`.
 - **NON verificato:**
   - chip veri diversi dal 64 core. Le prove con i bus divisi fra FPGA e con i contatori esclusi sono su circuiti
     a caso;
@@ -88,7 +88,9 @@ pulito per tutti e due. Ci sono 3 MEDI e 1 BASSO, e nessun programma sbagliato: 
 memorie `anticipa/` nel codice dell'opzione. Sono corretti in `gstack/07-correzioni-codice-giro2.md`. Anche il
 giro 3 è pulito per tutti e due. Ci sono 1 MEDIO e 4 BASSI, tutti sulle prove o sul documento; sono corretti in
 `gstack/09-correzioni-codice-giro3.md`. Il giro 4 è pulito per tutti e due. Ci sono 1 MEDIO e 4 BASSI, tutti sulle prove o
-sul documento; sono corretti in `gstack/11-correzioni-codice-giro4.md`. Le correzioni passano da un giro nuovo.
+sul documento; sono corretti in `gstack/11-correzioni-codice-giro4.md`. Anche il giro 5 è pulito per tutti e due.
+Ci sono 1 MEDIO e 4 BASSI, sulle prove e sulle frasi; sono corretti o scritti con il motivo in
+`gstack/13-correzioni-codice-giro5.md`. Le correzioni passano da un giro nuovo.
 
 ## Cosa resta
 

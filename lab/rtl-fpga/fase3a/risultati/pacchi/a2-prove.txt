@@ -1,5 +1,32 @@
-# prove di A2 rifatte con impacchetta.py e uguali.py dell'opzione pacchi (22/12/2026, MISURATO)
+# prove di A2 rifatte con impacchetta.py e uguali.py dell'opzione pacchi (22/12/2026, MISURATO), uscite intere
 ## prova_impacchetta.py
+caso a mano: 2 registri nuovi (16 e 1 bit), uguali per struttura e per 20 semi x 20 cicli
+si ferma (interno): x/tl2axi4/count_2: contatore interno
+si ferma (uscita): x/tl2axi4/count_3: è l'uscita z
+si ferma (next): x/tl2axi4/count_5: è il next diretto di w
+si ferma (memw): un contatore entra in una scrittura della memoria m
+si ferma (manca): bus x: indici mancanti [9]
+si ferma (doppio): x/tl2axi4/count_0: indice 0 doppio nel bus x
+si ferma (nome): x/tl2axi4/count_a: contiene tl2axi4/count ma non segue la regola dei nomi
+si ferma (zeri): x/tl2axi4/count_018: indice con zeri davanti
+si ferma (esiste): x/tl2axi4/count_pacco_1: il nome esiste già
+preso (due bit scambiati nel concat): next di x/tl2axi4/count_13 (bit 12 di x/tl2axi4/count_pacco_0): %29 corrisponde a due nodi nuovi (%2
+preso (extract sul bit sbagliato in una foglia): uscita q: il contatore x/tl2axi4/count_6 doveva diventare extract del bit 5 di x/tl2axi4/count_pacco
+preso (valore iniziale del registro nuovo con un bit sbagliato): registro nuovo x/tl2axi4/count_pacco_0: valore iniziale 18733, atteso 18729
+preso (due memw scambiate): scrittura 1 di m: %87 corrisponde a due nodi nuovi (%87 e %7)
+preso (un intero cambiato): uscita o: %86 extract 3 [0] -> %86 extract 3 [1]
+preso (next di un registro normale cambiato): next di acc: %85 and 1 [] -> %84 eq 1 []
+preso (copia giusta ma morta, quella usata sbagliata): next di acc: %85 and 1 [] -> %85 or 1 []
+preso (profondità di una memoria cambiata): memoria m: profondita 8 -> 16
+preso (uscita su un altro nodo): uscita o: %82 nuovo corrisponde a due nodi vecchi (%82 e %89)
+preso (operazione di un nodo cambiata): next di acc: %85 and 1 [] -> %85 xor 1 []
+preso (larghezza di un nodo cambiata): next di sel: %91 add 5 [] -> %91 add 6 []
+preso (larghezza di un registro normale cambiata): registro sel: larghezza 5 -> 6
+preso (valore iniziale di un registro normale cambiato): registro sel: init 3 -> 4
+preso (registro normale diventato interno): registro sel: interno False -> True
+preso (nome del clock cambiato): modulo o clock diversi: ('mano', 'clk') -> ('mano', 'altro')
+preso (nome del modulo cambiato): modulo o clock diversi: ('mano', 'clk') -> ('altro_modulo', 'clk')
+misura si ferma (due padroni): p: i suoi contatori stanno in FPGA diverse [3, 5]
 preso anche dalla simulazione (bit scambiati): seme 0, ciclo 0: registro x/tl2axi4/count_12 0 -> 1
 PROVA IMPACCHETTA: OK
 esito 0

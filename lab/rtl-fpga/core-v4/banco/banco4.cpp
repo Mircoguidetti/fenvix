@@ -37,13 +37,25 @@ uint32_t a_core(int c, int sp, int off) { return (uint32_t)c << 20 | (uint32_t)s
 struct Riga { uint16_t w[32]; };
 struct Messaggio { uint16_t corsa; uint32_t k; std::vector<Riga> righe; size_t mandate = 0; int64_t quando = 0; };
 struct Effetto { int core; char tipo; int chi; uint32_t val; };
-struct Viste { const uint32_t *cp[4], *cn[4]; const uint16_t *mem, *cas, *x_w, *x_r; };
+struct Viste {
+    const uint32_t *cp[4], *cn[4];
+    const uint16_t *mem, *cas;
+    const typename std::conditional<(2 * CFG_XF > 256), uint16_t, uint8_t>::type *x_w, *x_r;       // puntatori della coda, un bit più di XF
+    int in_coda() const { return (*x_w - *x_r) & (2 * CFG_XF - 1); }
+};
 struct Comando { int f; int64_t quando; bool scrive; uint32_t a; uint64_t d; bool fatto = false; uint64_t letto = 0; };
+
+static bool senza_mem(int c) {                              // CFG_SENZA_MEM: maschera in cifre esadecimali, un bit per core
+    static const std::string cifre = CFG_SENZA_MEM;
+    size_t k = (size_t)c / 4;
+    return k < cifre.size() && std::stoi(cifre.substr(cifre.size() - 1 - k, 1), nullptr, 16) >> c % 4 & 1;
+}
 
 struct Scheda {                                             // una FPGA vista dal banco
     std::unique_ptr<Vfnx4_macchina> t;
     std::vector<Viste> viste;
-    const uint8_t *pronto_v = nullptr, *pronto_l = nullptr;
+    const uint8_t *pronto_v = nullptr, *pronto_l = nullptr, *ferm_v = nullptr;
+    int fermata = -1;                                       // numero globale del suo lotto di fermata
     // emissione
     bool partita = false, emesso = false;
     int64_t avvio = -1, ultimo_av = 0;
@@ -128,12 +140,14 @@ struct Banco {
                 }
                 v.mem = dati<uint16_t>(f, co, "mem");
                 v.cas = dati<uint16_t>(f, co, "cas");
-                v.x_w = dati<uint16_t>(f, co, "x_w");
-                v.x_r = dati<uint16_t>(f, co, "x_r");
+                v.x_w = dati<std::remove_cv_t<std::remove_pointer_t<decltype(v.x_w)>>>(f, co, "x_w");
+                v.x_r = dati<std::remove_cv_t<std::remove_pointer_t<decltype(v.x_r)>>>(f, co, "x_r");
                 x.viste.push_back(v);
             }
             x.pronto_v = dati<uint8_t>(f, "u_consegna", "pronto_v");
             x.pronto_l = dati<uint8_t>(f, "u_consegna", "pronto_l");
+            x.ferm_v = dati<uint8_t>(f, "u_consegna", "ferm_v");
+            for (int i : x.arrivi) if (i >= 0 && m->lotti[i].tipo == FERMATA) x.fermata = i;
             x.t->rst = 1; batti(f); batti(f); x.t->rst = 0;
         }
     }
@@ -223,11 +237,12 @@ struct Banco {
         if (!bene) throw Errore{qui(f) + "effetti diversi dal modello:" + differenza(t, g)};
         c_effetti += na;
         g.clear();
-        if (t.o_stato > 1) for (auto &v : x.viste) pieno_max = std::max(pieno_max, (*v.x_w - *v.x_r) & 0x3FF);   // nella preparazione i puntatori valgono ancora quelli di prima
+        if (t.o_stato > 1) for (auto &v : x.viste) pieno_max = std::max(pieno_max, v.in_coda());   // nella preparazione i puntatori valgono ancora quelli di prima
         if (*x.pronto_v) {
             int i = x.arrivi.at(*x.pronto_l);
             if (m->lotti[i].tipo == STATO) lat_max = std::max(lat_max, n + 1 - prossimo_pronto(i));
         }
+        if (*x.ferm_v) lat_max = std::max(lat_max, n + 1 - prossimo_pronto(x.fermata));
         if (t.o_errore && !errori_ammessi) throw Errore{qui(f) + "errore acceso nella macchina"};
     }
     bool errori_ammessi = false;
@@ -428,7 +443,14 @@ struct Banco {
             }
         };
         auto ferme = [&] { for (auto &x : s) if (!x.partita || x.t->o_stato != 0) return false; return true; };
-        while (!ferme()) avanti("in corsa");
+        while (!ferme()) {
+            std::vector<bool> girava;
+            for (auto &x : s) girava.push_back(x.t->o_stato != 0);
+            avanti("in corsa");
+            for (int f = 0; f < m->F; f++)                      // ferma vuol dire anche: tutti gli XSEND già presi dalla raccolta
+                if (girava[f] && !s[f].t->o_stato)
+                    for (auto &v : s[f].viste) if (v.in_coda()) throw Errore{qui(f) + "ferma con valori ancora nelle code degli XSEND"};
+        }
         uint32_t fine = m->j;
         fermo_da = 0;
         // ferma vuol dire che ogni lotto dei Vcycle fatti è già partito: il conto del credito lo dice subito (ISA §5.6)
@@ -505,7 +527,7 @@ struct Banco {
                             throw Errore{"stato diverso, " + dove("registro", r) + ": RTL " + std::to_string(q[j][a] & 0x1FFFF) + ", modello " + std::to_string(w)};
                     if (n1 && leggi(f, a_core(c, 0, r)) != w) throw Errore{"porta dell'host: " + dove("registro", r)};
                 }
-                for (int a = 0; a < (CFG_SENZA_MEM >> c & 1 ? 0 : WC); a++) {
+                for (int a = 0; a < (senza_mem(c) ? 0 : WC); a++) {
                     if (v.mem[a] != x.M[c][a]) throw Errore{"stato diverso, " + dove("memoria", a)};
                     if (n1 && leggi(f, a_core(c, 1, a)) != x.M[c][a]) throw Errore{"porta dell'host: " + dove("memoria", a)};
                 }
