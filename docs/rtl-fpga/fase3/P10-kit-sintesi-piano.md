@@ -88,16 +88,18 @@ Il top della CL è `f2/fnx_cl_f2.sv` di P9, così com'è: 8 × 8 core, L = 14, W
 | --- | --- | --- | --- | --- |
 | 0 | freni: `shutdown -h +TETTO`, `poweroff -f`; `FNX\|INIZIO` | — | 1-5 min | 3a: 1 min |
 | 1 | file al commit, controllati con sha256 | 5 min | 1 min | come 3a |
-| 2 | Vivado (`settings64.sh`, con `bash -lc` come nella prova licenza); Python ≥ 3.10, che gli script del kit chiedono (`User_Guide_AWS_EC2_FPGA_Development_Kit.md` r. 201-205): se `python3` è più vecchio si cerca `python3.12`, `3.11`, `3.10` e lo si mette primo nel PATH con un collegamento in una nostra cartella; se non c'è nessuno, `dnf -y install python3.11` (AppStream di Rocky 8, come fa `hdk_setup.sh` per `git-lfs`, r. 75-87); se anche così manca, la simulazione si salta e la build va avanti (parte con Python 3.6; sotto 3.7 il suo pacchetto finale esce con un errore dopo Vivado, quindi l'esito del passo 5 si giudica dai DCP che ci sono, non dal codice di uscita); un errore di LFS fa saltare solo la simulazione, perché la build non usa le IP; `aws-fpga` al commit (hdk, shared, sdk/userspace); `source hdk_setup.sh` dalla radice del clone (file della shell da S3, 9 MB; IP con LFS 0,670 GB e HLx 0,087 GB, circa 0,76 GB: misurati dai revisori dei giri 2 e 3; `wget`, che `hdk_setup.sh` usa (r. 203, 208), si controlla prima e, se manca, `dnf -y install wget`, perché senza `hdk_setup.sh` esce prima di esportare le variabili che la build vuole; `hdk_setup.sh` non controlla l'esito di `git lfs pull`, quindi lo script controlla da sé che `hdk/common/ip/VIVADO_VERSION` dica 2025.2 e che i file delle IP non siano puntatori LFS); in `FNX\|kit`: commit delle IP, versione di Vivado e di Python (letta nella stessa shell che lancia `make`, dopo `settings64.sh` e `hdk_setup.sh`), spazio libero sul disco (`df`). `hdk_setup.sh` vale solo con `source`: ogni passo lungo è un `bash -lc` sotto `timeout` che rifà `source settings64.sh` e `source hdk_setup.sh -s` (senza download) | 30 min | 5-15 min | clone qui: pochi secondi; LFS e file della shell sono centinaia di MB (non misurato) |
+| 2 | Vivado (`settings64.sh`, con `bash -lc` come nella prova licenza); Python ≥ 3.10, che gli script del kit chiedono (`User_Guide_AWS_EC2_FPGA_Development_Kit.md` r. 201-205): se `python3` è più vecchio si cerca `python3.12`, `3.11`, `3.10` e lo si mette primo nel PATH con un collegamento in una nostra cartella; se non c'è nessuno, `dnf -y install python3.11` (AppStream di Rocky 8, come fa `hdk_setup.sh` per `git-lfs`, r. 75-87); se anche così manca, la simulazione si salta e la build va avanti (parte con Python 3.6; sotto 3.7 il suo pacchetto finale esce con un errore dopo Vivado, quindi l'esito del passo 5 si giudica dai DCP che ci sono, non dal codice di uscita); i file delle IP rimasti puntatori LFS fanno saltare solo la simulazione, perché la build non li legge; se invece manca `hdk/common/ip/VIVADO_VERSION` o non dice 2025.2, `hdk_setup.sh` esce (r. 242-249) prima di esportare `HDK_IP_SRC_DIR` e `HDK_BD_*` (r. 257-259), che `build_all.tcl` vuole: la corsa si ferma lì (rilievo R3 del revisore esterno, giro 1 del codice); `aws-fpga` al commit (hdk, shared, sdk/userspace); `source hdk_setup.sh` dalla radice del clone (file della shell da S3, 9 MB; IP con LFS 0,670 GB e HLx 0,087 GB, circa 0,76 GB: misurati dai revisori dei giri 2 e 3; `wget`, che `hdk_setup.sh` usa (r. 203, 208), si controlla prima e, se manca, `dnf -y install wget`, perché senza `hdk_setup.sh` esce prima di esportare le variabili che la build vuole; `hdk_setup.sh` non controlla l'esito di `git lfs pull`, quindi lo script controlla da sé che `hdk/common/ip/VIVADO_VERSION` dica 2025.2 e che i file delle IP non siano puntatori LFS); in `FNX\|kit`: commit delle IP, versione di Vivado e di Python (letta nella stessa shell che lancia `make`, dopo `settings64.sh` e `hdk_setup.sh`), spazio libero sul disco (`df`). `hdk_setup.sh` vale solo con `source`: ogni passo lungo è un `bash -lc` sotto `timeout` che rifà `source settings64.sh` e `source hdk_setup.sh -s` (senza download) | 30 min, per tutto il passo: `dnf`, clone e `hdk_setup.sh` prendono ognuno al più quello che resta | 5-15 min | clone qui: pochi secondi; LFS e file della shell sono centinaia di MB (non misurato) |
 | 3 | CL nuova con `create_new_cl.py`, lanciato dentro il clone di `aws-fpga` (cerca il modello dalla radice git della cartella corrente, r. 28-44), nostri file in `design/`, test in `verif/tests/`, traccia decompressa; `CL_DIR` esportata; `make` lanciato da `$CL_DIR/verif/scripts` e la build da `$CL_DIR/build/scripts` (`aws_build_dcp_from_cl.py` controlla che la cartella corrente stia dentro `CL_DIR`, r. 321, e poi Vivado legge `build_all.tcl` dalla cartella corrente: lanciata da `$CL_DIR` la build muore, provato dai revisori del giro 2 con un Vivado finto) | 2 min | 1 min | copie |
 | 4 | **simulazione**: `make fnx_cl_f2_base_test` con XSIM (prima volta: compila le IP della CL per XSIM) | 180 min | 30-120 min | compilazione delle IP non pubblicata; il test fa circa 1,5 milioni di cicli (§5, MISURATO sul banco finto) a una velocità di XSIM non nota |
 | 5 | **build**: `aws_build_dcp_from_cl.py -c fnx_cl_f2 -m xdma_shell --no-encrypt -t fnx` (etichetta fissa `fnx`, così i DCP si chiamano `fnx_cl_f2.fnx.<passo>.dcp`; ricette di clock predefinite: `clk_main_a0` = 250 MHz). Senza cifratura perché con la cifratura gli errori di sintesi "do not provide meaningful information" (`hdk/README.md` r. 113) e il nostro RTL non è mai passato da Vivado; l'AFI, che vuole la cifratura, non è in questa corsa | 960 min (16 h) | 5-11 h | `PIANO-v4.md` r. 379-381: 11 h per sintesi, tetto 16 h; la CL è il 27% delle LUT |
-| 6 | `rapporti.tcl`, dopo la fine della build (anche se finisce per il tempo massimo), sui DCP che ci sono: post_synth, post_opt e, per i tempi, l'ultimo che c'è nell'ordine post_route, `post_route.VIOLATED`, `post_phys_opt`, `post_place` (`build_level_1_cl.tcl` r. 99-144: se il tempo massimo scade durante il routing, i tempi di prima del routing restano); in più sulla console la riga `Slack` di ogni `*_timing.rpt` che la build ha scritto; righe `FNX\|util`, `FNX\|util_cl`, `FNX\|tempi`, `FNX\|percorso`. Mai due Vivado insieme (memoria e licenza) | 40 min | 15-30 min | apertura di tre DCP |
+| 6 | `rapporti.tcl`, dopo la fine della build (anche se finisce per il tempo massimo), sui DCP che ci sono: post_synth, post_opt e, per i tempi, l'ultimo che c'è nell'ordine post_route, `post_route.VIOLATED`, `post_phys_opt`, `post_place` (`build_level_1_cl.tcl` r. 99-144: se il tempo massimo scade durante il routing, i tempi di prima del routing restano); in più sulla console la riga `Slack` di ogni `*_timing.rpt` che la build ha scritto; righe `FNX\|util`, `FNX\|util_cl`, `FNX\|tempi`, `FNX\|percorso`. Mai due Vivado insieme (memoria e licenza) | 35 min | 15-30 min | apertura di tre DCP |
 | 7 | `FNX\|FINE\|righe=\|errori=`; poi resta accesa fino al tetto (o fino a `raccogli.sh`) | — | — | — |
 
 Tempi in `tetto.sh`:
-- `TETTO_MIN=1260` (21 h dall'avvio). La somma dei massimi dei passi 1-6 è 1.217 min; con l'avvio (fino a 15 min,
-  `AVVIO_MIN`) fa 1.232; restano 28 min di margine. L'allarme CloudWatch a 252 periodi da 300 s fa 75.600 s, sotto il
+- `TETTO_MIN=1260` (21 h dall'avvio). La somma dei massimi dei passi 1-6 è 5 + 30 + 2 + 180 + 960 + 35 = 1.212 min
+  (ogni `dnf` e il clone stanno dentro i 30 min del passo 2, il passo 1 dentro i suoi 5); con i minuti che
+  `timeout -k` concede (2 ai passi 2, 4, 5, 6 e 1 al passo 3) fa 1.221; con l'avvio (fino a 15 min, `AVVIO_MIN`)
+  1.236; restano 24 min di margine (rilievi bassi del giro 1 del codice: prima il conto lasciava fuori i `dnf`). L'allarme CloudWatch a 252 periodi da 300 s fa 75.600 s, sotto il
   limite di un giorno (86.400 s).
 - `AVVIO_MIN=15`.
 - `TIPICO_MIN=600`.
@@ -107,10 +109,13 @@ Tempi in `tetto.sh`:
   `raccogli.sh` l'ha letta con la macchina in spegnimento, `fase3a/RISULTATI.md`). Con un'attesa breve i risultati si
   perderebbero se Mirco arriva tardi (rilievo alto del giro 2). `raccogli.sh` la termina appena la trova finita.
 
-Nel caso più lento (tutti i passi al massimo, più i 2 min che `timeout -k` concede a ogni passo) `FNX|FINE` arriva
-verso 1.227 min dall'inizio dello script e lo spegnimento a 1.260; l'allarme conta dall'accensione, che è al più 15 min
+Nel caso più lento (tutti i passi al massimo, più i minuti che `timeout -k` concede) `FNX|FINE` arriva
+verso 1.221 min dall'inizio dello script e lo spegnimento a 1.260; l'allarme conta dall'accensione, che è al più 15 min
 prima. Le ore che `lancia.sh` stampa sono contate dall'accensione (`tetto.sh`):
-- `PRESTO_MIN=360`: da quando ha senso lanciare `raccogli.sh` (la fine attesa più presto);
+- `PRESTO_MIN=360`: da quando ha senso lanciare `raccogli.sh` se va tutto bene (la fine attesa più presto);
+- un controllo a 120 min: se qualcosa si ferma presto (XSIM o la sintesi che non compilano) `FNX|FINE` arriva prima e
+  la macchina resta accesa senza lavoro fino a `raccogli.sh`; `lancia.sh` lo dice e stampa l'ora del controllo, che
+  non tocca niente se la corsa non è finita (rilievo R1, MEDIO, del revisore esterno, giro 1 del codice);
 - `LIMITE_MIN=1215`: ora limite;
 - la regola per Mirco: se a 14 h dall'accensione `raccogli.sh` dice che non è finita, lo si rilancia all'ora limite
   e, se ancora non è finita, subito di nuovo ogni volta che finisce (aspetta 10 min per volta) fino al tetto
@@ -330,3 +335,27 @@ Correzioni del giro 4 (tutte nel testo sopra):
   nel `tb` finto, traccia con percorso assoluto, esito dal file del test, `AXI_MEMORY_MODEL=1`, LFS che salta solo la
   simulazione, console senza `--latest`, DCP scritto a metà, commit delle IP confrontato con `6d32be97` nella riga
   `FNX|kit`.
+
+### Giri sul codice (con il piano riletto insieme: per il piano è il giro 5)
+
+| Giro | gstack `review` completa (C/A/M/B) | Revisore esterno (C/A/M/B) | Esito |
+| --- | --- | --- | --- |
+| 1 (commit `04e69c98`) | 0/0/0/3 (`gstack/29-review-P10-codice-giro1.md`; specialisti fatti in linea perché l'istanza non aveva lo strumento Agent; voce esterna della skill non disponibile: Codex assente) | 0/0/1/3 (`gstack/revisore-esterno-P10-codice-giro1.md`) | pulito per tutti e due, con un medio: si corregge e si rifà il giro |
+
+Correzioni del giro 1 del codice:
+- MEDIO (esterno R1): `lancia.sh` diceva "prima la corsa non può essere finita": falso se XSIM o la sintesi si fermano
+  presto. Ora dice da quando finisce se va tutto bene e chiede un controllo a 2 h, che non tocca niente se la corsa
+  non è finita;
+- BASSO (gstack 1, esterno R2): `FILE_MAX_MIN` non era usato e i due `dnf` e il clone stavano fuori dai 30 min del
+  passo 2. Ora il passo 1 ha 5 min in tutto e il passo 2 30 min in tutto (ogni comando prende al più quello che
+  resta); conto del caso più lento rifatto (24 min di margine); `test_macchina.sh` caso `kit_tempo`;
+- BASSO (gstack 2): passo 6 a 35 min nel piano come in `tetto.sh`;
+- BASSO (gstack 3, esterno R3): senza `VIVADO_VERSION` delle IP la build non può partire: ora la corsa si ferma lì con
+  un errore chiaro; `test_macchina.sh` caso `ip_assenti`;
+- BASSO (esterno R4): una macchina che AWS non conosce più (`InvalidInstanceID.NotFound`) ora vale come terminata e
+  l'allarme si cancella; `test_aws_finto.sh` caso 20;
+- osservazione senza voto (gstack): nel modello della shell ogni `poke_pcis_wc` toglie 1 al contatore del DMA del
+  canale 0; il banco finto ora lo imita e il test, se una traccia ha un DMA verso la CL dopo una scrittura BAR4, lo
+  dice invece di aspettare (`test_kit.sh`, alterazione "DW dopo BW");
+- aperto preso come prevenzione (esterno): le righe dei rapporti di utilizzo sulla console sono al più 12 invece di 8.
+

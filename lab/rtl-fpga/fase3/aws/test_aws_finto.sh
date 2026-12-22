@@ -38,7 +38,9 @@ case "\$*" in
      echo running > $T/stato; echo i-0finto;;
   *get-console-output*--latest*) if [ -f $T/console_latest ]; then cat $T/console_latest; else cat $T/console; fi;;
   *get-console-output*) if [ -f $T/console_salvata ]; then cat $T/console_salvata; else cat $T/console; fi;;
-  *describe-instances*--instance-ids*State*) [ -f $T/stato_errore ] && exit 255; cat $T/stato;;
+  *describe-instances*--instance-ids*State*) [ -f $T/stato_errore ] && exit 255
+     [ -f $T/sparita ] && { echo "An error occurred (InvalidInstanceID.NotFound) when calling the DescribeInstances operation: The instance ID 'i-0finto' does not exist" >&2; exit 254; }
+     cat $T/stato;;
   *"Instances[0].LaunchTime"*) cat $T/lancio 2>/dev/null || date -u +%Y-%m-%dT%H:%M:%SZ;;
   *describe-instances*--instance-ids*) printf 'm7i.4xlarge\t2026-12-23T08:00:00Z\n';;
   *describe-instances*length*) [ "\$(cat $T/stato 2>/dev/null)" = running ] && echo 1 || echo 0;;
@@ -85,7 +87,7 @@ printf 'FNX|INIZIO|x\nFNX|M1|beat=1\nFNX|FINE|30min|sim=PASS|build=codice_0|righ
 O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "righe FNX arrivate 3 di 5: MANCANO RIGHE" troncata
 grep -q terminate-instances $T/chiamate.log && { echo "ERRATO: ritermina"; ok=0; }
 # caso 6: disco oltre 300 GB -> si ferma prima di accendere
-pulisci() { rm -rf $T/home/* $T/console_latest $T/console_salvata $T/stato $T/lancio $T/gb $T/termina_fallisce $T/nome $T/senza_vpc $T/stato_errore $T/a_piena $T/b_piena $T/quota $T/senza_zone $T/senza_ruolo $T/ruolo_rifiutato $T/allarme_rifiutato $T/allarme $T/ruolo_preso; : > $T/chiamate.log; }
+pulisci() { rm -rf $T/home/* $T/sparita $T/console_latest $T/console_salvata $T/stato $T/lancio $T/gb $T/termina_fallisce $T/nome $T/senza_vpc $T/stato_errore $T/a_piena $T/b_piena $T/quota $T/senza_zone $T/senza_ruolo $T/ruolo_rifiutato $T/allarme_rifiutato $T/allarme $T/ruolo_preso; : > $T/chiamate.log; }
 # caso 6d: ruolo dell'allarme mancante -> lo crea; rifiutato -> si ferma prima di accendere
 pulisci; printf 'FNX|INIZIO|x\n' > $T/console; touch $T/senza_ruolo; O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "ruolo per l'allarme: creato" ruolo
 pulisci; printf 'FNX|INIZIO|x\n' > $T/console; touch $T/senza_ruolo $T/ruolo_preso; O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "ruolo per l'allarme: c'è (già creato)" ruolo-preso
@@ -186,6 +188,7 @@ grep -q '"VolumeType":"gp3","VolumeSize":200' $T/chiamate.log || { echo "MANCA: 
 pulisci; printf 'FNX|INIZIO|x\n' > $T/console; echo 2026-12-23T08:00:00Z > $T/lancio; O=$(corri bash $QUI/lancia.sh 2>&1)
 controlla "$O" "dalle 23/12 14:00 UTC (15:00 in Italia)" ore; controlla "$O" "Ora limite: 24/12 04:15 UTC (05:15 in Italia)" ore
 controlla "$O" "fino a 24/12 05:15 UTC (06:15 in Italia)" ore
+controlla "$O" "lancia raccogli.sh anche fra circa 2 ore (23/12 10:00 UTC (11:00 in Italia))" ore
 # caso 15: la corsa si ferma subito (FINE già sulla console all'avvio) -> lo dice ed esce con 1
 pulisci; printf 'FNX|INIZIO|x\nFNX|ERRORE|sulla_macchina.sh mancante o diverso dal commit\nFNX|FINE|0min|file|righe=3|errori=1\n' > $T/console
 O=$(corri bash $QUI/lancia.sh 2>&1); rc=$?; controlla "$O" "la corsa si è fermata subito" ferma-subito
@@ -216,5 +219,11 @@ grep -q terminate-instances $T/chiamate.log && { echo "ERRATO (limite): terminat
 # caso 19: non finita, prima dell'ora limite -> dice fra quanto è l'ora limite
 date -u -d '-600 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio; O=$(corri bash $QUI/raccogli.sh 2>&1)
 controlla "$O" "Rilancia raccogli.sh fra un'ora o due (ora limite: 1215 min dall'accensione, cioè fra 615 min)" prima-limite
+# caso 20: macchina che AWS non conosce più (terminata da tempo): vale come terminata, l'allarme si cancella
+pulisci; touch $T/sparita $T/allarme; printf 'FNX|INIZIO|x\nFNX|FINE|700min|sim=PASS|build=codice_0|righe=2|errori=0\n' > $T/console_salvata
+echo None > $T/console_latest; mkdir -p $T/home/fnx-p10-1; echo i-0finto > $T/home/fnx-p10-1/istanza.txt
+O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "già terminata" sparita; controlla "$O" "allarme fnx-p10-i-0finto cancellato" sparita
+controlla "$O" "allarmi della corsa rimasti: 0" sparita; grep -q "STATO NON LETTO" <<<"$O" && { echo "ERRATO (sparita): stato non letto"; ok=0; }
+rm -f $T/sparita
 [ $ok = 1 ] && echo "TEST AWS FINTO: OK" || { echo "TEST AWS FINTO: FALLITO"; echo "$O" | tail -20; exit 1; }
 rm -rf $T

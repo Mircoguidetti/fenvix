@@ -32,6 +32,7 @@ cat > $T/bin/dnf <<EOS
 #!/bin/bash
 echo "dnf \$*" >> $T/dnf.log
 [ -f $T/dnf_fallisce ] && exit 1
+[ -f $T/dnf_lento ] && sleep 600
 case "\$*" in *python3.11*) ln -sf /usr/bin/python3.11 $T/vecchio/python3.11;;
   *wget*) printf '#!/bin/sh\nexec $T/wgetbin/wget "\$@"\n' > $T/sistema/wget; chmod +x $T/sistema/wget;; esac
 EOS
@@ -138,7 +139,7 @@ mkdir -p $T/sistema; for d in /usr/local/bin /usr/bin /bin; do for f in $d/*; do
 # $1 nome; variabili: REPO (radice da cui copiare i file), MODO_SIM, MODO_BUILD, PY (nuovo|vecchio), LFS (ok|puntatori),
 # DNF (ok|fallisce), SENZA_WGET (0|1), SOLO_SIM (0|1), SHA_SBAGLIATO (0|1)
 corri() {
-  local n=$1; C=$T/caso-$n; okc=1; rm -rf $C $T/af $T/*.log $T/modo_* $T/py_vecchio $T/lfs_puntatori $T/dnf_fallisce $T/top.xsim.f $T/waves_usato.tcl
+  local n=$1; C=$T/caso-$n; okc=1; rm -rf $C $T/af $T/*.log $T/modo_* $T/py_vecchio $T/lfs_puntatori $T/dnf_fallisce $T/dnf_lento $T/top.xsim.f $T/waves_usato.tcl
   rm -f $T/vecchio/python3.11; printf '#!/bin/bash\ncase "$*" in *version_info*) echo 3.6; exit 0;; esac\nexec /usr/bin/python3 "$@"\n' > $T/vecchio/python3.11; chmod +x $T/vecchio/python3.11
   rm -f $T/sistema/wget
   mkdir -p $C/fnx; cp -a $BASE $T/af
@@ -148,6 +149,8 @@ corri() {
   [ "${PY:-nuovo}" = vecchio ] && touch $T/py_vecchio
   [ "${LFS:-ok}" = puntatori ] && touch $T/lfs_puntatori
   [ "${DNF:-ok}" = fallisce ] && touch $T/dnf_fallisce
+  [ "${DNF:-ok}" = lento ] && touch $T/dnf_lento
+  [ "${IP_ASSENTI:-0}" = 1 ] && rm -f $T/af/hdk/common/ip/VIVADO_VERSION
   local R=${REPO:-$RADICE}
   HOME=$C/home FNX_SHA=0123456789abcdef FNX_LOCALE=$R FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C FNX_SOLO_SIM=${SOLO_SIM:-0} \
     bash $R/lab/rtl-fpga/fase3/aws/lancia.sh > $C/lancia.out 2>&1 || { echo "FALLITO ($n): lancia.sh: $(tail -2 $C/lancia.out)"; ok=0; okc=0; return; }
@@ -166,7 +169,7 @@ non_ha() { grep -qF -- "$2" <<<"$CONS" && { echo "ERRATO ($1): c'è $2"; ok=0; o
 righe_giuste() { local a v; a=$(grep -a 'FNX|FINE|' <<<"$CONS" | sed -n 's/.*|righe=\([0-9]*\)|.*/\1/p'); v=$(grep -c '^FNX|' <<<"$CONS")
   [ -n "$a" ] && [ "$a" = "$v" ] || { echo "ERRATO ($1): righe=$a nella riga FINE, $v sulla console"; ok=0; okc=0; }; }
 fatto() { [ $okc = 1 ] && echo "caso $1: ok" || echo "caso $1: FALLITO"; }
-VUOLE=" ${*:-tutto passa fallisce tempi violata fino_phys_opt rotta solo_sim py_collegamento py_dnf py_nessuno lfs wget wget_no sha file} "
+VUOLE=" ${*:-tutto passa fallisce tempi violata fino_phys_opt rotta solo_sim py_collegamento py_dnf py_nessuno lfs ip_assenti kit_tempo wget wget_no sha file} "
 vuole() { [[ "$VUOLE" == *" $1 "* || "$VUOLE" == *" tutto "* ]] && [ "$1" != tutto ]; }
 
 if vuole passa; then corri passa
@@ -243,8 +246,18 @@ if vuole py_nessuno; then PY=vecchio DNF=fallisce corri py_nessuno
   ha py_nessuno "FNX|salto|simulazione"; ha py_nessuno "FNX|build|"; ha py_nessuno "FNX|tempi|post_route|"
   ha py_nessuno "|sim=saltata|"; righe_giuste py_nessuno; fatto py_nessuno; fi
 if vuole lfs; then LFS=puntatori corri lfs
-  ha lfs "lfs_puntatori=5/5"; ha lfs "FNX|ERRORE|kit|IP della CL non complete (versione '2025.2', 5 puntatori LFS su 5)"
+  ha lfs "lfs_puntatori=5/5"; ha lfs "FNX|ERRORE|kit|IP della CL non scaricate (5 puntatori LFS su 5)"
   ha lfs "FNX|salto|simulazione"; ha lfs "FNX|build|codice_0"; righe_giuste lfs; fatto lfs; fi
+if vuole ip_assenti; then IP_ASSENTI=1 corri ip_assenti   # senza VIVADO_VERSION hdk_setup.sh non esporta le variabili delle IP
+  ha ip_assenti "FNX|ERRORE|kit|IP della CL assenti o di un'altra versione (''): hdk_setup.sh si ferma prima delle variabili delle IP"
+  non_ha ip_assenti "FNX|build_inizio"; ha ip_assenti "|kit|righe="; righe_giuste ip_assenti; fatto ip_assenti; fi
+if vuole kit_tempo; then   # dnf che non risponde con KIT_MAX_MIN=1: tutto il passo 2 resta dentro il minuto
+  R5=$T/repo5; rm -rf $R5; mkdir -p $R5; (cd $RADICE && tar cf - lab/rtl-fpga/fase3/aws lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R5
+  sed -i 's/^KIT_MAX_MIN=.*/KIT_MAX_MIN=1/' $R5/lab/rtl-fpga/fase3/aws/tetto.sh
+  t0=$(date +%s); REPO=$R5 PY=vecchio DNF=lento corri kit_tempo; dt=$(( $(date +%s) - t0 ))
+  [ $dt -lt 150 ] || { echo "ERRATO (kit_tempo): il passo 2 è durato più del suo massimo ($dt s)"; ok=0; okc=0; }
+  ha kit_tempo "FNX|ERRORE|kit|hdk_setup.sh non passato (tempo scaduto)"; ha kit_tempo "|1min"; non_ha kit_tempo "|2min"; righe_giuste kit_tempo
+  pkill -f "sleep 600" 2>/dev/null; fatto kit_tempo; fi
 if vuole wget; then SENZA_WGET=1 corri wget
   grep -q 'install wget' $T/dnf.log || { echo "MANCA (wget): dnf install wget"; ok=0; okc=0; }
   non_ha wget "wget mancante"; ha wget "FNX|sim|esito=PASS"; righe_giuste wget; fatto wget; fi

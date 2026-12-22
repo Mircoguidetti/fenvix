@@ -114,9 +114,11 @@ module sh_finto();
       // W
       if (!(sh_cl_dma_pcis_wvalid && !cl_sh_dma_pcis_wready)) begin
          if (sh_cl_dma_pcis_wvalid) begin
-            if (sh_cl_wr_data[0].last && sh_cl_wr_data[0].dma) begin
+            // come sh_bfm.sv r. 702-705: ogni ultima battuta W con id 0 toglie 1 al contatore del canale 0, anche
+            // quelle di poke_pcis_wc (che non lo aveva alzato), e il DMA è finito quando il contatore è 0
+            if (sh_cl_wr_data[0].last) begin
                h2c_burst_aperti--;
-               if (h2c_burst_aperti == 0) h2c_done = 1;   // come sh_bfm.sv r. 705: all'ultima battuta W
+               h2c_done = (h2c_burst_aperti == 0);
             end
             void'(sh_cl_wr_data.pop_front());
          end
