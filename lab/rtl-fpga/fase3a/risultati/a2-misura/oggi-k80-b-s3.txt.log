@@ -1,0 +1,26 @@
+circuito oggi
+k 80
+divisione b
+id s3
+metodo fissa (divisione riusata da div-oggi-s3.pkl)
+km1 113299.0
+vcpl 6504
+vcpl_senza_sposta 6547
+vcpl_fpga 4183 4730 4082 6504 4257 4672 3801 3915
+spostate 3:6547->tenuto
+parole_scambiate 34744
+parole_conto_mio 34744
+parole_contatori 15694
+parole_stretti 25927
+registri_nuovi 0
+istruzioni_fpga 277725 267967 264951 278431 273535 277961 262620 267975
+secondi 880
+picco_mib 6058
+coppie_da_0 0 414 306 279 270 270 270 270
+coppie_da_1 341 0 312 288 284 287 284 284
+coppie_da_2 398 404 0 408 397 398 397 397
+coppie_da_3 2745 2752 2773 0 2745 2745 2745 2745
+coppie_da_4 240 248 272 248 0 312 240 240
+coppie_da_5 274 283 310 283 415 0 274 319
+coppie_da_6 318 326 350 326 318 318 0 318
+coppie_da_7 319 328 351 328 319 340 319 0
