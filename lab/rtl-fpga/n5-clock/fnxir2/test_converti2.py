@@ -217,6 +217,16 @@ CASI = {
         ".y(y1)); assign y = {y1, y0};\nendmodule\nmodule s #(parameter P = 0) (input clk, input [3:0] x, "
         "output [3:0] y); logic [3:0] t; if (P) begin : gf always_ff @(posedge clk) if (x[0]) t <= 4'd4; end "
         "else begin : ga always @(posedge clk) if (x[1]) t <= 4'd6; end assign y = t;", ["clk=2"], None),
+    # giro 13 (gstack/51, gstack/52): posizione di Verilator diversa dal testo che legge circt-verilog; dal giro 14
+    # il convertitore controlla nel testo di circt-verilog che lo 0 sia arrivato (zeri_arrivati), se no decide la sonda
+    "ifdef VERILATOR con la dichiarazione nei due rami, lo 0 non arriva e la sonda ferma": (
+        "`ifdef VERILATOR\n  reg [3:0] t /* verilator public */;\n`else\n  reg [3:0] t;\n`endif\n"
+        "  always @(posedge clk) if (a) t <= 4'd4; assign y = {4'b0, t};", ["clk=2"],
+        "registro senza valore iniziale tolto"),
+    "ifdef VERILATOR con lo stesso registro scritto con dati, la sonda accetta": (
+        "`ifdef VERILATOR\n  reg [3:0] t;\n`else\n  reg [3:0] t;\n`endif\n"
+        "  reg [3:0] p = 4'd0; always @(posedge clk) begin t <= t + x[3:0]; p <= p ^ t; end assign y = {p, t};",
+        ["clk=2"], None),
     "reset da filo negato dopo un commento a blocco sulla stessa riga": (
         "wire rn = ~rst_n; /*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*/ reg [3:0] b = 4'd0; "
         "always @(posedge clk or posedge rn) if (rn) b <= 4'd5; else b <= b + x[3:0]; assign y = {4'b0, b};",

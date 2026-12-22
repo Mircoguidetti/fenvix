@@ -87,11 +87,12 @@ class Programma:
         esige(self.X >= 1 and self.Q >= 1 and self.L >= 1 and self.vcpl >= 1, 'X, Q, L e vcpl almeno 1')
         esige(self.L <= self.vcpl, 'L più lungo di VCPL (§2.2)')
         potenza = lambda x: x >= 1 and x & x - 1 == 0
-        esige(1 <= self.F <= 8 and self.NX >= 1 and self.NY >= 1 and potenza(self.R) and self.R <= 2048
+        esige(1 <= self.F <= 8 and self.NX >= 1 and self.NY >= 1 and self.NX * self.NY <= 2048 and self.R <= 2048
               and potenza(self.Rn) and self.Rn <= self.R // 2 and 1 <= self.W <= 32768 and 0 <= self.Cp <= 2048,
               'macchina fuori dai limiti (ISA v2 §1, §1)')
         self.rete = self.R - self.Rn
         esige(self.Rnd % 2 == 0 and 0 <= self.Rnd <= self.Rn, 'Rnd dispari o fuori 0-Rn')
+        esige(self.rete % 2 == 0 or self.Rnd == 0, 'zona doppia della rete che comincia da un registro dispari (§1)')
         self.hmax = self.NX + self.NY - 2                       # §5.3: durata minima di una pausa
         self.core, voci = {}, doc['core']
         for k in voci:
@@ -131,8 +132,7 @@ class Programma:
         for n, x in self.pacchi.items():                        # §8: un registro RTL che è un pezzo di un altro
             esige(n not in self.registri and x['w'] >= 1 and 0 <= x['bit'] <= self.registri[x['registro']]['w'] - x['w'],
                   f'{n}: pezzo fuori dal suo registro')
-        for x in self.derivati:
-            esige(x['registro'] in self.registri and x['memoria'] in self.memorie, 'registro derivato inesistente')
+        self._derivati()
         self.costanti = {(f, c, r) for (f, c), k in self.core.items() for r, _v in k['init']
                          if (f, c, r) not in self.posti_stato}
         for q in self.costanti:
@@ -160,7 +160,31 @@ class Programma:
         for q in self.posti_stato | self.posti_uscita:          # §2.4: chi è doppio si riscrive a ogni Vcycle
             esige(q in self.scritti or not self.doppio(*q) and (q in self.posti_stato or q in self.costanti),
                   f'posto {q} che nessuno scrive (§2.4)')
+        base = lambda f, c, r: (f, c, r) in self.scritti
+        for n, x in self.registri.items():                      # §2.4: chi scrive il padrone scrive ogni copia
+            for copia in x['copie']:
+                esige(all(base(*p) == base(*q) for p, q in zip(copia, x['padrone'])), f'{n}: copia e padrone non scritti insieme (§2.4)')
         self._lotti(doc['lotti'], invii)
+
+    def _derivati(self):
+        """§8: in ordine di dipendenza, cioè un indirizzo non legge un derivato che viene dopo; e coni senza buchi."""
+        dopo = {x['registro'] for x in self.derivati}
+        esige(len(dopo) == len(self.derivati), 'registro derivato ripetuto')
+        for x in self.derivati:
+            esige(x['registro'] in self.registri and x['memoria'] in self.memorie, 'registro derivato inesistente')
+
+            def giusto(a, quanti):
+                if a[0] == 'r':
+                    n = self.pacchi[a[1]]['registro'] if a[1] in self.pacchi else a[1]
+                    esige(n in self.registri and n not in dopo, f'derivato {x["registro"]}: legge {a[1]}, che non c\'è o viene dopo (§8)')
+                else:
+                    esige(a[0] == 'k' and type(a[1]) is int or a[0] == 'n' and 0 <= a[1] < quanti, f'derivato: argomento {a}')
+            for i, (op, cost, args) in enumerate(x['nodi']):
+                alu(op, cost, 0, 0, 0, 0, 0, 0, x.get('tabella'))       # operazione che non c'è: documento malformato
+                for a in args:
+                    giusto(a, i)
+            giusto(x['indirizzo'], len(x['nodi']))
+            dopo.remove(x['registro'])
 
     def _nome_posti(self, posti, n, w, insieme, occupati):
         esige(len(posti) == parole_di(w), f'{n}: {len(posti)} parole per {w} bit')
@@ -241,13 +265,13 @@ class Programma:
 
     def _lotti(self, lotti, invii):
         """§5.1 e §5.2: tabella dei lotti; ogni lotto ha un numero, l'indice nella lista."""
-        self.lotti, posti, usate = lotti, set(), set()
+        self.lotti, posti, usate, portate = lotti, set(), set(), defaultdict(int)
         self.lotti_di = defaultdict(list)                       # (f, casella) -> [lotto]
         self.cassette = defaultdict(list)                       # registro -> [(parola, f, core, posto)] nelle altre FPGA
         for i, x in enumerate(lotti):
             tipo, fine = x['tipo'], -1
             esige(tipo in ('stato', 'ingresso', 'uscita', 'fermata') and x['voci'], f'lotto {i} malformato')
-            esige((x['da'] == 'host') == (tipo == 'ingresso') and (x['a'] == 'host') == (tipo == 'uscita')
+            esige((x['da'] == 'host') == (tipo == 'ingresso') and x['a'] in {'uscita': ['host'], 'fermata': ['host', *range(self.F)]}.get(tipo, range(self.F))
                   and all(y == 'host' or 0 <= y < self.F for y in (x['da'], x['a'])),
                   f'lotto {i}: capi sbagliati per il tipo {tipo}')
             for z in x['voci']:
@@ -267,7 +291,7 @@ class Programma:
                         esige(x['scadenza'] <= t, f'lotto {i}: scadenza dopo l\'XRCV del ciclo {t} (§5.2)')
             x['fine_invio'] = fine
             if tipo in ('stato', 'ingresso'):
-                esige(0 <= x['scadenza'] < self.vcpl, f'lotto {i}: scadenza fuori dal periodo')
+                esige(type(x['scadenza']) is int and 0 <= x['scadenza'] < self.vcpl, f'lotto {i}: scadenza fuori dal periodo')
             if tipo == 'stato':
                 esige(x['da'] != x['a'], f'lotto {i}: stessa FPGA')
                 esige(fine + self.X <= self.vcpl + x['scadenza'], f'lotto {i}: scadenza prima dell\'arrivo (§5.4)')
@@ -275,6 +299,7 @@ class Programma:
                 for z in x['voci']:                             # che cosa porta la voce: [nome, parola]
                     (n, q), nomi = z[tipo], {'stato': self.registri, 'ingresso': self.ingressi, 'uscita': self.uscite}[tipo]
                     esige(n in nomi and 0 <= q < parole_di(nomi[n]['w']), f'lotto {i}: {tipo} {n} parola {q} inesistente')
+                    portate[(tipo, n, q)] += 1
                     if tipo == 'stato':
                         self.cassette[n] += [(q, x['a'], c, posto) for c, posto in z['posti']]
             if tipo == 'fermata':
@@ -283,13 +308,18 @@ class Programma:
         esige(set(invii) == usate, 'casella scritta ma in nessun lotto')
         esige(set(self.letture_cassetta) <= posti, 'XRCV di un posto che nessun lotto riempie')
         f = [x['a'] for x in lotti if x['tipo'] == 'fermata']
-        esige(not f or sorted(f) == list(range(self.F)), 'la fermata va a ogni FPGA, una volta')
+        esige(not f or len(f) == self.F + 1 and set(f) == {*range(self.F), 'host'}, 'la fermata va a ogni FPGA e all\'host, una volta')
+        self.ferma = bool(f)
+        for n, x in self.uscite.items():                        # §8: un'uscita va all'host tutta, una volta, o per niente
+            esige({portate[('uscita', n, q)] for q in range(parole_di(x['w']))} in ({0}, {1}), f'uscita {n}: parole mancanti o doppie nei lotti')
+        self.senza_voci = [(n, q) for n, x in self.ingressi.items() for q in range(parole_di(x['w']))
+                           if not portate[('ingresso', n, q)]]  # §8: il caricatore le dice all'host
         esige(len({(x['da'], x['voci'][0]['casella']) for x in lotti if x['tipo'] == 'fermata'}) <= 1,
               'la fermata nasce in una casella sola (§5.1)')
-        usc = [x['fine_invio'] - self.L for x in lotti if x['tipo'] == 'uscita']
+        usc = [x['fine_invio'] for x in lotti if x['tipo'] == 'uscita']
         ing = [x['scadenza'] for x in lotti if x['tipo'] == 'ingresso']
         # §5.5: un host che calcola gli ingressi di k+1 dalle uscite di k non blocca la macchina
-        self.reattivo = not usc or not ing or max(usc) < self.vcpl + min(ing)
+        self.reattivo = not usc or not ing or max(usc) <= self.vcpl + min(ing)
 
 
 class Fpga:
@@ -578,8 +608,12 @@ class Macchina:
                 if x['a'] == 'host':
                     if not self.host_legge():
                         break
-                    if vicino(corsa, self.corsa_n, BIT_CORSA) == self.corsa_n:         # §5.6: le altre sono del Vcycle buttato
+                    valido = vicino(corsa, self.corsa_n, BIT_CORSA) == self.corsa_n    # §5.6: gli altri sono del Vcycle buttato
+                    if valido:
                         k = self.k_host = vicino(k, self.k_host, BIT_K)
+                    if valido and x['tipo'] == 'fermata':
+                        self.parole[k] = valori[0]
+                    elif valido:
                         for z, v in zip(x['voci'], valori):
                             nome, q = z['uscita']
                             esige(v >> max(0, self.p.uscite[nome]['w'] - 16 * q) == 0, f'{nome}: bit accesi sopra la larghezza')
@@ -600,15 +634,19 @@ class Macchina:
     # ---- corsa (§2.6)
     def corsa(self, N, ingressi=None, maschera=0, reattivo=None):
         """ingressi: funzione Vcycle -> {nome: valore} (a flusso) oppure None (restano fermi). reattivo: funzione
-        (Vcycle, uscite del Vcycle prima) -> ingressi. Torna {Vcycle: {(uscita, parola): valore}} dei Vcycle fatti."""
+        (Vcycle, uscite del Vcycle prima) -> ingressi. In `parola` resta la fermata dell'ultimo Vcycle (§2.6). Torna {Vcycle: {(uscita, parola): valore}} dei Vcycle fatti."""
         p, j0 = self.p, self.j
         esige(N >= 1, 'corsa di 0 Vcycle')
         esige(0 <= maschera <= M16, 'maschera più larga di 16 bit')
+        esige(not maschera or p.ferma, 'maschera in un programma senza fermata (§2.6)')
         esige(reattivo is None or p.reattivo or N == 1, 'host reattivo con un programma che non lo regge (§5.5)')
         self.N, self.maschera, self.fermi = N, maschera, ingressi is None and reattivo is None
+        esige(not self.fermi or all(len(set(self.fpga[x['a']].K[c][q])) == 1 for x in p.lotti if x['tipo'] == 'ingresso'
+                                    for z in x['voci'] for c, q in z['posti']), 'ingressi fermi non scritti nelle due copie (§5.5)')
         self.corsa_n += 1
         self.in_corsa = True
-        self.uscite, self.mancano_uscite, self.k_host = {}, {}, j0
+        self.uscite, self.mancano_uscite, self.k_host, self.j0 = {}, {}, j0, j0
+        self.parole = {}                                        # Vcycle -> parola della fermata arrivata all'host
         self.n_uscite = sum(x['tipo'] == 'uscita' for x in p.lotti)
         arrivi = [i for i, x in enumerate(p.lotti) if x['tipo'] == 'ingresso']
         for g in self.fpga:
@@ -621,7 +659,7 @@ class Macchina:
                 if k == j0 + N:                                 # gruppo in più: qualunque valore (§5.5)
                     val = {q: self.rnd.getrandbits(x['w']) for q, x in p.ingressi.items()}
                 elif reattivo and k > j0:
-                    if self.mancano_uscite.get(k - 1, self.n_uscite):
+                    if self.mancano_uscite.get(k - 1, self.n_uscite) or not self.uscite_buone(k - 1):
                         break
                     val = reattivo(k, self.uscite.get(k - 1, {}))
                 else:
@@ -641,12 +679,20 @@ class Macchina:
             esige(fermo_da < troppo, f'macchina bloccata: {ora}')
         self.in_corsa = False
         fine, fermo_da = self.j, 0
-        while any(self.mancano_uscite.get(k, self.n_uscite) for k in range(j0, fine)):     # §5.6: l'host le aspetta tutte
+        while (any(self.mancano_uscite.get(k, self.n_uscite) for k in range(j0, fine))     # §5.6: l'host le aspetta tutte
+               or p.ferma and fine - 1 not in self.parole):
             self._trasporta()
             self.n += 1
             fermo_da += 1
             esige(fermo_da < troppo, 'macchina bloccata: ferma con uscite che non arrivano')
+        self.parola = self.parole.get(fine - 1)
         return {k: v for k, v in self.uscite.items() if k < fine}          # §5.5: le altre sono del Vcycle buttato
+
+    def uscite_buone(self, k):
+        """§5.5: con due Vcycle in volo O(k) vale solo se k - 1 non ha fermato il motore; se no k si butta."""
+        if self.p.voli == 1 or not self.maschera or k == self.j0:
+            return True
+        return k - 1 in self.parole and not self.parole[k - 1] & self.maschera
 
     def passa(self, cicli):
         """passa tempo vero a motore fermo: i lotti ancora in viaggio bussano (§5.2)."""

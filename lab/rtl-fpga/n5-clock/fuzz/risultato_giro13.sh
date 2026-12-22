@@ -5,6 +5,8 @@
 # del commit 1d63612f (H1V, FNX_CONVERTI; convertitore del giro 12) e seme 2 con il convertitore di oggi (H2); e da
 # tre corse di fuzz_nomi.py da 1000 casi (prova mirata sulla ricerca del nome: N1, N1V, N2, stessi convertitori).
 # (seme 2 di fuzz_nomi.py fatto in due parti: casi 0-399 con 1 processo e 400-999 con 2, stessa cartella.)
+# Dal giro 14 fuzz_nomi.py ha forme in più e rigenera altri casi: per rifare questo file usare fuzz_nomi.py e
+# fuzz_n5.py del commit 87351feb (git show 87351feb:lab/rtl-fpga/n5-clock/fuzz/fuzz_nomi.py).
 # I risultati dei giri 8-12 restano in risultato_fuzz.txt e risultato_fuzz_giro9/10/11/12.txt.
 # Uso: bash risultato_giro13.sh H1 H1V H2 N1 N1V N2   (cartelle con esiti.jsonl; vanno bene i file xz di esiti/ decompressi)
 set -eu

@@ -39,7 +39,9 @@ Verificato (MISURATO, programmi e risultati in `lab/rtl-fpga/n5-clock/`):
   11 sbagliava (8) o fermava per sbaglio (4), dal giro 13 5 sono accettati con 0 differenze e 8 si fermano (i 6
   con un commento prima del nome li ferma la sonda, 2 per D6); il convertitore del giro 12 ne accettava 11, ma col
   metodo che il giro 12 ha trovato sbagliato. Dei 13 controesempi del giro 12 (nome con escape o dato da una macro),
-  che il convertitore del giro 12 sbagliava (9), ora tutti e 13 si fermano (sezione 5).
+  che il convertitore del giro 12 sbagliava (9), ora tutti e 13 si fermano (sezione 5). Dei 5 controesempi del giro
+  13 (`ifdef VERILATOR`, `` `line ``, macro su due righe), che il convertitore del giro 13 sbagliava tutti, dal giro
+  14 tutti e 5 si fermano (sezione 5).
 - Guscio (T10): 25 forme di banco SystemVerilog e 5 forme di banco C++ misurate contro Verilator.
 - Prova a caso (sezione 9): 4000 moduli con i costrutti dei giri 5-7, registri senza valore iniziale, sotto-moduli
   con nomi di registro uguali, tipi packed, variabili di stato con `=`, sei forme di memoria, funzioni void con
@@ -59,7 +61,7 @@ NON verificato:
   trovata nei file dati (per esempio in un file incluso), una direttiva o una macro (`` ` ``, per esempio un
   `ifdef`) fra il nome e la fine della dichiarazione (fino al giro 11 anche un commento fra il nome e il `;` nel modo
   "dichiarazione", `always_ff`), dal giro 13 ogni commento `/* */`, stringa, identificatore con escape o macro prima del nome sulla
-  stessa riga e ogni nome dichiarato con escape o da una macro (la colonna di Verilator non si può usare), e tutti i registri di un design che circt-verilog rifiuta con gli 0 scritti (la
+  stessa riga e ogni nome dichiarato con escape o da una macro (la colonna di Verilator non si può usare), dal giro 14 ogni registro il cui 0 non si ritrova nel testo di circt-verilog (per esempio dichiarazione in un `ifdef VERILATOR`, dopo un `` `line ``, in una macro su più righe), e tutti i registri di un design che circt-verilog rifiuta con gli 0 scritti (la
   conversione si rifà senza copie). Restano al controllo del giro 9 (sonda), con i suoi limiti. In PicoRV32 succede a `eoi` e
   `pcpi_insn` (porte prima di un `ifdef` nell'intestazione): circt-verilog li sostituisce con 0, che è anche il
   valore della copia 0 di Verilator.
@@ -72,6 +74,14 @@ NON verificato:
   identificatore con escape, non con forme rare (stringhe con `;` in un valore iniziale, attributi `(* *)`,
   commenti dentro una macro). In un `generate for` il valore 0 vale per tutte le
   copie del blocco.
+- Controllo del giro 14 (`zeri_arrivati`): legge il testo che circt-verilog 1.165 stampa prima di llhd-deseq
+  (`llhd.sig`, `llhd.assign`, `hw.constant`); controlla che in ogni hw.module del modulo ci sia un solo segnale con
+  il nome del registro e che il suo valore iniziale sia 0, non che quel segnale sia lo stesso registro che Verilator
+  chiama con quel nome (per esempio con `ifdef VERILATOR` che dà ai due strumenti due circuiti diversi: lì anche
+  senza zeri i due strumenti simulano chip diversi). Se un'altra versione di circt-verilog stampa in un altro modo,
+  nessuno 0 risulta arrivato e i registri vanno alla sonda, che si ferma: più fermate, non risultati sbagliati
+  (STIMATO dal codice, non provato con un'altra versione). Le scritture `initial` con più di un valore costante, o
+  dentro un `if`, non contano come arrivate.
 - Fermate di troppo: un registro packed (struct, array packed) senza valore iniziale che circt-verilog toglie si
   ferma anche quando la costante è 0 e il modello sarebbe giusto (la sonda non funziona sui tipi packed; nella prova
   a caso 15 casi del seme 1, sezione 9). Non è una differenza silenziosa; il messaggio dice di scriverlo come
@@ -97,8 +107,8 @@ NON verificato:
   Verilator sui file originali); discesa del clock solo nella forma `negedge porta`.
 - Porte di clock con abilitazione: solo la cella `EICG_wrapper.v` di rocket-chip (commit 052ab7b, controllo sha256),
   strada FIRRTL (decisione di Mirco D12). Il file si scarica nei test, non è nel repo.
-- Si fermano con un messaggio (MISURATO in `risultato_test_converti2.txt`: 63 casi su 63 come atteso, 39 fermate e
-  24 forme accettate): clock generati dentro il chip (divisore), clock usati come dati, `clock_mux` (strada FIRRTL),
+- Si fermano con un messaggio (MISURATO in `risultato_test_converti2.txt`: 65 casi su 65 come atteso, 40 fermate e
+  25 forme accettate): clock generati dentro il chip (divisore), clock usati come dati, `clock_mux` (strada FIRRTL),
   discesa o reset attivo basso in altre forme, reset da logica, porte di clock fatte con logica, clock non dichiarati
   o dichiarati e non usati, periodo dispari, fase ≥ P/2, registro o memoria scritti da più di un blocco `always`
   (con clock diversi o uguali), blocchi che circt-verilog lascia come processo (`llhd.process`) o traduce usando il clock come
@@ -116,9 +126,9 @@ NON verificato:
 | Prova | File | Corse | Esito |
 |---|---|---|---|
 | Testo v2, lettore stretto, calendario | `fnxir2/risultato_test_fnx2.txt` | 24 testi + 3 modelli sbagliati + 3 calendari | 0 falliti |
-| Convertitore v2, fermate | `fnxir2/risultato_test_converti2.txt` | 63 casi | 63 come atteso |
+| Convertitore v2, fermate | `fnxir2/risultato_test_converti2.txt` | 65 casi | 65 come atteso |
 | Guasti messi apposta (fronte perso, E=R, `Rp` sbagliato in 3 modi, fase sbagliata, abilitazione spostata, registro con valore iniziale e reset attivo basso) | `fnxir2/risultato_test_guasti.txt` | 17 guasti + 19 corse giuste | 36 come atteso (guasti visti, corse giuste 0 differenze) |
-| Forme accettate da `test_converti2` (anche `negedge` clock e reset, `k++` su 2 bit, il caso a 65.535 tick attivi e il registro con reset asincrono che tiene se stesso, con valore iniziale, il registro senza valore iniziale che vale 0 o tiene se stesso, l'enum con reset al valore 0 e, dal giro 10, i registri senza valore iniziale a cui il convertitore dà 0, la memoria di un elemento e una memoria vera, una memoria piccola in un sotto-modulo con due parametri e, dal giro 11, i registri con un commento con `;` nella dichiarazione e quello in discesa dopo un registro azzerato sulla stessa riga e, dal giro 12, la variabile scritta con `always_ff` in una variante e con `always` nell'altra e, dal giro 13, il registro con un commento `/* */` prima del nome scritto solo con 0, accettato dalla sonda; i due registri con un commento `/* */` prima del nome accettati al giro 12 dal giro 13 si fermano), con e senza `--public-flat-rw` | `fnxir2/risultato_test_forme.txt` | 768 × 400 tick attivi | 0 fermate; guasto E=R visto nei due |
+| Forme accettate da `test_converti2` (anche `negedge` clock e reset, `k++` su 2 bit, il caso a 65.535 tick attivi e il registro con reset asincrono che tiene se stesso, con valore iniziale, il registro senza valore iniziale che vale 0 o tiene se stesso, l'enum con reset al valore 0 e, dal giro 10, i registri senza valore iniziale a cui il convertitore dà 0, la memoria di un elemento e una memoria vera, una memoria piccola in un sotto-modulo con due parametri e, dal giro 11, i registri con un commento con `;` nella dichiarazione e quello in discesa dopo un registro azzerato sulla stessa riga e, dal giro 12, la variabile scritta con `always_ff` in una variante e con `always` nell'altra e, dal giro 13, il registro con un commento `/* */` prima del nome scritto solo con 0, accettato dalla sonda; i due registri con un commento `/* */` prima del nome accettati al giro 12 dal giro 13 si fermano e, dal giro 14, il registro dichiarato nei due rami di un `ifdef VERILATOR` scritto con dati, accettato dalla sonda), con e senza `--public-flat-rw` | `fnxir2/risultato_test_forme.txt` | 800 × 400 tick attivi | 0 fermate; guasto E=R visto nei due |
 | Cella di rocket-chip (`cg2.fir`) | `fnxir2/risultato_test_cella.txt` | 9 | 9 come atteso; con una porta AND Verilator dà differenze e il convertitore si ferma |
 | `tre.v` (3 clock: 1:1:1, 1:2:3, 2:3:5 con fasi) e `async_fifo` (1:1, 1:1 sfasati, 1:2, 2:1, 2:3, 1:5) | `fnxir2/risultato_test_t6.txt` | 108 × 1000 tick attivi | 0 fermate; 322-952 stati diversi per corsa |
 | 2×PicoRV32, clka=2, clkb=6@1, maschera P1 | `fnxir2/risultato_due_pico.txt` | 3 semi × 2 modi × 1000 tick attivi | 0 differenze, 296 registri e 2 memorie confrontati (284 fino al giro 9, 300 al giro 10) |
@@ -270,6 +280,11 @@ programma `misura_giro13.sh`, `risultato_giro13.txt`; nome con escape `\u ` ugua
 un'altra `u` sulla riga in un attributo, in un altro modulo o in un blocco generate): col convertitore del giro 12
 (1d63612f) 9 diversi da Verilator al tick attivo 0 (0x4 contro 0x0; `v_a4` e `v_r4` sulle sole uscite), `v_a1`
 fermato dal banco (H5) e 3 fermati dal convertitore; oggi tutti e 13 fermati dal convertitore.
+I 5 controesempi dei revisori del giro 13 (`u_*`, programma `misura_giro14.sh`, `risultato_giro14.txt`;
+`ifdef VERILATOR` con la dichiarazione nei due rami `u_a2`, `u_a3`; `` `line `` `u_a4`, `u_r1`; macro su due righe
+`u_r2`, sulle sole uscite; nei file con `` `line `` il percorso del file è scritto `@SELF@` e lo mette il programma):
+col convertitore del giro 13 (87351feb) tutti e 5 diversi da Verilator al tick attivo 0 (0x4 contro 0x0); oggi tutti
+e 5 fermati dal convertitore (lo 0 non arriva al registro, la sonda lo ferma).
 - Controesempi (`prova-divisore/controesempi/`): prima della correzione 10 su 10 accettati con ~5.000 differenze
   (`risultato_q5.txt`); `po2.v` accettato dalla versione del giro 1 e `fo.v` da quella del giro 2, tutti e due con
   5.061/5.092/5.006 differenze (`risultato_po2_d7_giro1.txt`, `risultato_fo_giro2.txt`); i 4 del giro 3 (`kk.v`,
@@ -619,6 +634,20 @@ giorni-persona della stima non si confrontano con il tempo di Claude.
   esterno, sole uscite). In tutti e tre il registro vero è segnato come azzerato e non passa dalla sonda. Le frasi
   "scrive 0 in ogni registro semplice" e "nome dichiarato da una macro: resta la sonda" non valgono per queste forme.
   Lavoro fermato dopo il giro 13: decide Mirco.
+- Correzione del giro 13 (Mirco 22/12, card: "Correggo alla radice e giro 14"; regola: "Il giro 14 è l'ultimo. Se
+  non è pulito, passa a C"): dopo la conversione delle copie il convertitore legge il testo di circt-verilog prima di
+  llhd-deseq e controlla, per ogni registro a cui ha scritto 0, che in ogni hw.module del suo modulo ci sia un solo
+  segnale con quel nome con il valore 0 nella dichiarazione (`llhd.sig %c0`) o con un solo `llhd.assign` costante 0
+  (`zeri_arrivati`, `_valori_iniziali_llhd`; gli `llhd.assign` con condizione, che vengono dalle scritture con `=` nei
+  blocchi, non contano: MISURATO, senza questo 3 casi di `test_converti2` si fermavano per sbaglio). Le voci il cui 0
+  non è arrivato tornano alla sonda e le copie si rifanno senza di loro (al più 3 volte); se un valore è arrivato a
+  un segnale che non è suo (più valori iniziali, o uno diverso da quello della dichiarazione) si rifà tutto senza
+  copie. Lo stesso controllo vale per i valori 1 e 0 della sonda: se non arrivano, la sonda non vale e il registro si
+  ferma. 5 controesempi dei revisori in `prova-divisore/controesempi/u_*` (sezione 5); `test_converti2.py` 65/65 (2
+  casi nuovi con `ifdef VERILATOR`: uno fermato, uno con dati accettato dalla sonda e provato contro Verilator in
+  `test_forme`, 800 corse = 25 × 32, 0 fermate); la prova a caso mirata ha le 3 forme (sezione 9). Test della fase 1
+  con le stesse righe, `.fnx` di PicoRV32 identico (42c73f10…0c44) e 621.533 cicli uguali, prove N5 e 300 casi Q5
+  come prima, controesempi dei giri 8-13 con gli stessi esiti (MISURATO, `q5/risultato_t8_test_fase1.txt`).
 
 ## 9. Prova a caso (MISURATO, `lab/rtl-fpga/n5-clock/fuzz/`, chiesta da Mirco il 19/12 prima del giro 8)
 

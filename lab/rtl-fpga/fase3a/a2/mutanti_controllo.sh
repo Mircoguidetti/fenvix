@@ -1,19 +1,27 @@
 #!/bin/bash
 # Mutanti di a2/controllo_verdetto.awk: ognuno deve far fallire a2/prova_controllo.sh. Gira su una copia in una
 # cartella temporanea; il file vero non si tocca. Righe della lista: nome, testo da cambiare, testo nuovo (tab). Uso, dalla cartella fase3a: bash a2/mutanti_controllo.sh
-QUI=$(cd "$(dirname "$0")" && pwd); M=$(mktemp -d); mkdir -p $M/a2 $M/risultati
-cp $QUI/prova_controllo.sh $QUI/verdetto.py $M/a2/; cp $QUI/../risultati/a2-ingresso-verdetto.txt $QUI/../risultati/a2-verdetto-controllo.txt $M/risultati/
+# La copia ha la stessa forma del repo (fase3a/a2, fase3a/risultati, fase2/numeri/dati.txt), perché verdetto.py legge
+# l'obiettivo da fase2/numeri/dati.txt; prima dei mutanti la prova deve passare sulla copia non cambiata (altrimenti
+# ogni mutante sembrerebbe preso: errore del giro 6, 19b/19c ALTO 1).
+QUI=$(cd "$(dirname "$0")" && pwd); M=$(mktemp -d); C=$M/fase3a
+mkdir -p $C/a2 $C/risultati $M/fase2/numeri
+cp $QUI/prova_controllo.sh $QUI/verdetto.py $QUI/controllo_verdetto.awk $C/a2/
+cp $QUI/../risultati/a2-ingresso-verdetto.txt $QUI/../risultati/a2-verdetto-controllo.txt $C/risultati/
+cp $QUI/../../fase2/numeri/dati.txt $M/fase2/numeri/
+bash $C/a2/prova_controllo.sh > $M/base.txt 2>&1 || { echo "FERMO: la prova non passa sulla copia non cambiata:"; cat $M/base.txt; rm -r -- "$M"; exit 2; }
+echo "copia non cambiata: $(tail -1 $M/base.txt)"
 presi=0; tot=0
 while IFS=$'\t' read -r nome da a; do
   [ -z "$nome" ] && continue; tot=$((tot+1))
-  python3 - "$QUI/controllo_verdetto.awk" "$M/a2/controllo_verdetto.awk" "$da" "$a" <<'PY' || { echo "NON APPLICATO: $nome"; continue; }
+  python3 - "$QUI/controllo_verdetto.awk" "$C/a2/controllo_verdetto.awk" "$da" "$a" <<'PY' || { echo "NON APPLICATO: $nome"; continue; }
 import sys
 s = open(sys.argv[1]).read(); da, a = sys.argv[3], sys.argv[4]
-if s.count(da) < 1:
+if s.count(da) != 1 or s.replace(da, a, 1) == s:     # il testo c'è una volta sola e il mutante cambia il file
     sys.exit(1)
 open(sys.argv[2], 'w').write(s.replace(da, a, 1))
 PY
-  if bash $M/a2/prova_controllo.sh > /dev/null 2>&1; then echo "SFUGGE $nome"; else echo "PRESO  $nome"; presi=$((presi+1)); fi
+  if bash $C/a2/prova_controllo.sh > /dev/null 2>&1; then echo "SFUGGE $nome"; else echo "PRESO  $nome"; presi=$((presi+1)); fi
 done <<'LISTA'
 senza righe doppie	 || (id in vista)	
 senza leggero	if (cp == "meglio" && cl != "peggio")	if (cp == "meglio")

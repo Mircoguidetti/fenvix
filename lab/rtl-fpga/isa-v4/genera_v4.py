@@ -466,6 +466,7 @@ def _prova(cir, r, par, II, pozzi, coni, casa, ncore, core_mem, base_mem, doppi,
                 if fine > II + sc:
                     raise NonSta('lotto più tardi della sua scadenza')
                 doc['lotti'].append(dict(tipo='stato', da=f, a=g, scadenza=sc, voci=[z for z, _b in voci]))
+    for g in [*range(F), 'host']:
         doc['lotti'].append(dict(tipo='fermata', da=invii[('ferma',)].core[0], a=g,
                                  voci=[dict(casella=invii[('ferma',)].v['slot'])]))
     for i in range(len(cir.usc)):
