@@ -27,6 +27,11 @@ def main():
     if a['fnx_sha'] != b['fnx_sha']:
         print('FERMO: le due divisioni sono di FNX-IR diversi')
         sys.exit(2)
+    # B dev'essere una divisione di oggi: ha i contatori `tl2axi4/count` e nessun registro nuovo di A2
+    rb = [n[1] for n in b['blocco_pozzo'] if n[0] == 'r']
+    if not any(MS.CONTATORE in n for n in rb) or any('count_pacco_' in n for n in rb):
+        print('FERMO: la divisione B non è una divisione di oggi (contatori mancanti o registri nuovi di A2)')
+        sys.exit(2)
     ant, nomi = costruisci(a['blocco_pozzo'])
     nomi_a = {n: f for n, f in a['fpga_nome'].items() if not n.startswith('anticipa/')}
     if ant != a['anticipa'] or nomi != nomi_a:

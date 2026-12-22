@@ -15,7 +15,7 @@ k 80 e a k 96, oltre il rumore del compilatore, sia nel caso pesante sia nel leg
   `risultati/a2-verdetto-controllo.txt`; conto di t_x e margini per ogni compilazione in `risultati/a2-otto/` (da
   `conto/otto.py --matrice`).
 - **Verificato in più (MISURATO, 22/12, dopo il giro 2 di revisione):** 5 compilazioni di A2 e di oggi sulle altre due
-  divisioni di oggi (`risultati/a2-misura-extra/`, sez. 1), tutte con uscita 0.
+  divisioni di oggi (`risultati/a2-misura-extra/`, sez. 1), tutte con uscita 0 (comandi in `a2/corse_extra.sh`).
 - **Controlli fatti sulle uscite:**
   - oggi (a) a0 ridà i VCPL della fase 2: 6.084 a k 80 e 5.135 a k 96, come `fase2/numeri/dati.txt` r. 10-11;
   - le 3 divisioni rifatte sono diverse fra loro (km1 di oggi 113.539 / 113.786 / 113.299, di A2 114.816 / 116.080 /
@@ -31,9 +31,11 @@ k 80 e a k 96, oltre il rumore del compilatore, sia nel caso pesante sia nel leg
     lo stesso che `misura.py` compila in A2 a0: `impacchetta()` rifatto oggi in memoria dà lo stesso sha256
     (`a451a2f9bd10dbab...`). Gli ordini a1 e a2 sono lo stesso FNX-IR con registri rimescolati e rinominati
     (`rimescola`, provato in `a2/prova_misura.py`), non riprovati con `uguali.py`;
-  - `a2/controllo_verdetto.awk` si ferma con 2, senza stampare un verdetto, su 11 ingressi sbagliati, e dà "piano
-    B" su due casi fatti apposta (A2 uguale a oggi; A2 meglio nel pesante ma peggio nel leggero), come
-    `verdetto.py` (`a2/prova_controllo.sh`: OK; 9 mutanti dell'awk presi su 9).
+  - `a2/controllo_verdetto.awk` si ferma con 2, senza stampare un verdetto, su 12 ingressi sbagliati, e su 5 casi
+    fatti apposta dà l'esito atteso, lo stesso di `verdetto.py`: A2 uguale a oggi → piano B; meglio nel pesante e
+    peggio nel leggero → piano B; passa solo a k 80 → piano B; meglio nel pesante e uguale nel leggero → tiene;
+    minimo e massimo che scelgono divisioni di oggi diverse → tiene (`a2/prova_controllo.sh`: OK; 14 mutanti
+    dell'awk presi su 14).
 - **STIMATO:** t_x (formula della fase 3a, `lab/rtl-fpga/fase3a/RISULTATI.md`, con i numeri MISURATI della corsa del 21/12) e
   quindi i margini; il numero "per caso" (simulazione del programma, sotto); lr10 (sotto).
 - **NON verificato:**

@@ -6,7 +6,6 @@ BEGIN { per = 1e6 / 27810
   split("oggi a a0,oggi a a1,oggi a a2,oggi b s2,oggi b s3,A2 a a0,A2 a a1,A2 a a2,A2 b s1,A2 b s2,A2 b s3", L, ",")
   for (j in L) for (kk = 80; kk <= 96; kk += 16) { split(L[j], x, " "); attesa[x[1] SUBSEP kk SUBSEP x[2] SUBSEP x[3]] = 1 } }
 /^#/ { next }
-fermo { exit 2 }
 NF != 7 { print "FERMO: riga senza 7 campi: " $0; fermo = 1; exit 2 }
 { id = $1 SUBSEP $2 SUBSEP $3 SUBSEP $4
   if (!(id in attesa) || (id in vista)) { print "FERMO: riga sconosciuta o doppia: " $0; fermo = 1; exit 2 }
