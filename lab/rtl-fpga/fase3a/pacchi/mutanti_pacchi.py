@@ -71,6 +71,10 @@ def m_uguali_senza_dove(v):
     return lambda g, dove=None, escludi=frozenset(): v(g, None, escludi)
 
 
+def m_tutti(v):
+    return lambda f, contatori: set(contatori)
+
+
 def m_niente(v):
     return lambda *a, **k: set()
 
@@ -131,6 +135,7 @@ MUTANTI = [
     ('divisione oggetto ignorata', CP, 'compila_fpga_pacchi', m_oggetto_ignorato),
     ('spenta con catene spente', CP, 'compila_fpga_pacchi', m_spenta_catene),
     ('controllo dell impronta tolto', CP, 'compila_fpga_pacchi', m_senza_impronta),
+    ('niente impacchettato (tutti non accettati)', CP, 'non_accettati', m_tutti),
 ]
 
 
