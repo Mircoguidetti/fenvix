@@ -1,0 +1,21 @@
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+# fnx_core (L=14, W=16384, P=4096, XD=4096), synth_xilinx -flatten -family xcup
+        1   BUFG
+       54   CARRY4
+        1   DSP48E2
+      354   FDRE
+        2   FDSE
+      116   IBUF
+       38   INV
+      210   LUT2
+      263   LUT3
+      259   LUT4
+      986   LUT5
+      570   LUT6
+      221   OBUF
+        7   RAM32M16
+      368   RAM64M8
+       20   RAMB36E2
+       45   SRL16E
+un core: LUT logica 2288, LUT memoria 3045, FF 356, BRAM36 20.0, URAM 0, DSP 1
+64 core: LUT 341312 (26.2% di 1303680), BRAM36 1280 (63.5% di 2016), URAM 0, DSP 64
