@@ -1,0 +1,5 @@
+60 corse valide su 60
+N=1 uvm17: 5 ripetizioni; B modo 1 mediana 18.77 us (da 16.19 a 20.25), B modo 3 mediana 20.80 us (da 16.26 a 23.42); B3/B1 per ripetizione da 0.803 a 1.285, mediana 1.201; velocità lr10 RT 0/2/10 us: modo 3 2.23 / 2.16 / 1.90, modo 1 2.31 / 2.23 / 1.96
+N=1 uvm20: 5 ripetizioni; B modo 1 mediana 23.91 us (da 16.97 a 26.44), B modo 3 mediana 24.00 us (da 21.55 a 26.43); B3/B1 per ripetizione da 0.980 a 1.292, mediana 1.000; velocità lr10 RT 0/2/10 us: modo 3 2.20 / 2.13 / 1.88, modo 1 2.20 / 2.13 / 1.89
+N=8 uvm17: 5 ripetizioni; B modo 1 mediana 59.46 us (da 54.89 a 67.15), B modo 3 mediana 56.88 us (da 50.89 a 60.22); B3/B1 per ripetizione da 0.893 a 0.969, mediana 0.927; velocità lr10 RT 0/2/10 us: modo 3 1.80 / 1.76 / 1.63, modo 1 1.75 / 1.72 / 1.59
+N=8 uvm20: 5 ripetizioni; B modo 1 mediana 59.76 us (da 53.14 a 74.24), B modo 3 mediana 69.44 us (da 58.79 a 73.39); B3/B1 per ripetizione da 0.937 a 1.232, mediana 1.106; velocità lr10 RT 0/2/10 us: modo 3 1.59 / 1.56 / 1.45, modo 1 1.75 / 1.72 / 1.59
