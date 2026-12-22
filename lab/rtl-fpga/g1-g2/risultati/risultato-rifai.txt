@@ -1,11 +1,11 @@
-nomi: uscita 0, atteso passa, come atteso: si, 454 s
-nomi-rotto: uscita 0, atteso passa, come atteso: si, 428 s
-largo: uscita 0, atteso passa, come atteso: si, 52 s
-largo-piu: uscita 0, atteso passa, come atteso: si, 102 s
-segno: uscita 0, atteso passa, come atteso: si, 50 s
-x: uscita 0, atteso passa, come atteso: si, 45 s
-vecchio: uscita 0, atteso passa, come atteso: si, 233 s
-pico: uscita 0, atteso passa, come atteso: si, 845 s
+nomi: uscita 0, atteso passa, come atteso: si, 363 s
+nomi-rotto: uscita 0, atteso passa, come atteso: si, 400 s
+largo: uscita 0, atteso passa, come atteso: si, 63 s
+largo-piu: uscita 0, atteso passa, come atteso: si, 103 s
+segno: uscita 0, atteso passa, come atteso: si, 47 s
+x: uscita 0, atteso passa, come atteso: si, 51 s
+vecchio: uscita 0, atteso passa, come atteso: si, 246 s
+pico: uscita 0, atteso passa, come atteso: si, 746 s
 --- prova_nomi
 a mano: `a.b` con `a/b` presente si ferma (nome ambiguo: a.b e a/b sono due nomi diversi); `a/b` è il registro 2, `a.b` esatto il registro 1; ingresso, registro e uscita `x` e registro `in:x`: voci 0, 1, 3, 2, separate
 largo: F = 1, k = 4, core 4, scambi 0
@@ -46,7 +46,7 @@ chip segno, 5000 cicli: porte signed: ['a', 'b', 'k', 'm', 's']; intervalli dive
 rtl: 5000 righe, sha256 a0f83438173c595b; prima riga dopo il reset: 5 0000015d 0016 00e4 0 ffffbeef
 gus: traccia uguale
 nosegno: traccia diversa, prima riga diversa: < 1 00000000 fffd 00c8 0 ffffbeef
-nomi strani: static const char *const NOMI_OUT[] = {"a\042b\134c\077\001"};; percorso nel modulo: fnx_file = "/home/claude/agw/g12r10/segno/cartella\040\042strana\042/gen/strano.fnxm";; tb_strano: 200 cicli, 0 errori
+nomi strani: static const char *const NOMI_OUT[] = {"a\042b\134c\077\001"};; percorso nel modulo: fnx_file = "/home/claude/agw/g12r11/segno/cartella\040\042strana\042/gen/strano.fnxm";; tb_strano: 200 cicli, 0 errori
 registri a.b e a/b: guscio amb: 200 Vcycle tb_amb: 200 cicli, 0 errori 
 uscita k costante nel guscio (dichiarazione e controllo, attese 2 righe): 2; solo --fnx senza --nessun-segno: genera.py: error: con il solo --fnx il segno delle porte non si conosce: dare anche --verilog, o --nessun-segno
 esito: 0
@@ -77,8 +77,11 @@ bl: uscite che cambiano con = nel chip (e nel guscio): ['q']; bl-rtl: 3000 righe
 ar (reset asincrono interno): genera.py uscita 1, genera.py: un blocco di ar ha più di un fronte (reset asincrono o due clock): il FNX-IR v
 ar_xref (lo stesso con nomi gerarchici): genera.py uscita 1, genera.py: un blocco di ar ha più di un fronte (reset asincrono o due clock): il FNX-IR v
 mem_fuori (avviso H6): genera.py uscita 1, avviso del convertitore: memoria mem: scrittura con un indice Verilog più largo della mem
-mem_fuori con --accetta-rapporto: genera.py uscita 0, 1 righe nel modulo, resoconto: rapporto del convertitore: ACCETTATO
+mem_fuori con --accetta-rapporto: genera.py uscita 0, 1 righe nel modulo, resoconto: ACCETTATO con --accetta-rapporto
 sva (asserzione nel chip): genera.py uscita 1, scartata dal convertitore, nel chip ha un effetto che il guscio non ha: verif.clocked_asse
+bit_fuori (indice che può uscire): genera.py uscita 1, 2 righe trovate nel sorgente
+unico (unique case): genera.py uscita 1, case unique (sorgente e,9:12,9:16): asserzione implicita che il chip in Verilator controll
+bit_dentro: niente che vada diverso; bit_dentro-rtl: 3000 righe; gus: traccia uguale
 bl_corpo: uscite che cambiano con = nel chip (e nel guscio): ['q']; riga 4 del chip: 4 04 06 06; gus: traccia uguale
 bl_sempre: uscite che cambiano con = nel chip (e nel guscio): ['q']; riga 4 del chip: 4 04 06 06; gus: traccia uguale
 bl_ombra: uscite che cambiano con = nel chip (e nel guscio): []; riga 4 del chip: 4 04 09 09; gus: traccia uguale
@@ -93,9 +96,9 @@ ingressi 8 (non usati dal motore: [])
 uscite a registro 10; costanti: ['pcpi_insn', 'eoi', 'trace_data']; a X (--senza): ['mem_la_read', 'mem_la_write', 'mem_la_addr', 'mem_la_wdata', 'mem_la_wstrb']
 porte signed: []; intervalli diversi da [w-1:0]: []
 uscite che cambiano con = nel chip (e nel guscio): []
-rapporto del convertitore: niente che vada diverso
+rapporto del convertitore: letto; controlli del sorgente (indici che possono uscire, unique e priority): fatti; niente che vada diverso
 larghezze: [1, 4, 32, 36]
-file .fnxm /home/claude/agw/g12r10/pico/gen/picorv32.fnxm, sha256 924658ef9f2808830ca0c0b5378d15547c93b2cc52e7508752c1250b1c0f08d0
+file .fnxm /home/claude/agw/g12r11/pico/gen/picorv32.fnxm, sha256 924658ef9f2808830ca0c0b5378d15547c93b2cc52e7508752c1250b1c0f08d0
 chip picorv32: clock clk, F = 2, k = 4, VCPL 583, core 8, scambi 91
 rtl-porte: uscita 0, G0 base: OK, tutto 05a0b1b32028b015, altre 232cf090af3908ad; 
 gus-porte: uscita 0, G0 base: OK, tutto 05a0b1b32028b015, altre 232cf090af3908ad; guscio picorv32: 621533 Vcycle
