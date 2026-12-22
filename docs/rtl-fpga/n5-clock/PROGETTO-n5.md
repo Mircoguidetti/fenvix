@@ -401,3 +401,8 @@ corse per giro, RIPORTATO dai revisori).
   una macro la ricerca del nome sulla riga pulita metteva lo 0 su un'altra variabile). Decisione di Mirco del 21/12
   (card): "Torno al ripiego del giro 11". La ricerca sulla riga è tolta: se la colonna di Verilator non si può usare,
   lo 0 non si scrive e decide la sonda (più fermate, meno forme accettate).
+- Giro 13 non pulito (3 critici, già presenti dal giro 10: `ifdef VERILATOR`, `line, macro su due righe; la posizione
+  data da Verilator non è quella del testo che legge circt-verilog). Decisione di Mirco del 22/12 (card): "Correggo
+  alla radice e giro 14", con la regola "Il giro 14 è l'ultimo. Se non è pulito, passa a C" (C: niente zeri, si torna
+  alla sonda con gli stop di classe di memorie e interface). Correzione: controllo nel testo di circt-verilog che ogni
+  0 sia arrivato al suo registro, se no sonda.

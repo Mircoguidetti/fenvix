@@ -843,33 +843,52 @@ def mlir_da_verilog(file_v, top, definizioni=()):
         raise ErroreConversione(
             f"stato iniziale o stato locale che circt-verilog perderebbe: {'; '.join(trovati)}. Spostarlo su un "
             f"registro semplice nel corpo del modulo, o in un blocco initial (Q2, Q2e)")
-    sorgente = _argomenti_circt_verilog(file_v, definizioni)
-    mappa = {}
+    comando = [_strumento("circt-verilog"), "--ir-hw", "--mlir-print-debuginfo", "--mlir-print-ir-before=llhd-deseq",
+               f"--top={top}"]
+    mappa, risultato = {}, None
     if senza_iniziale and senza_iniziale["azzerare"]:
         # giro 10: copie dei file del design con 0 nei registri semplici senza valore iniziale (stesse righe, stesso
         # nome di file); le posizioni del MLIR si riportano subito ai file veri (posizioni_vere), così D2/D6 e i nomi
-        # (_nome_da_loc) leggono i file veri
-        copie, azzerati, mancati, mappa = copie_con_zeri(senza_iniziale["azzerare"], file_v, top, definizioni)
-        senza_iniziale["azzerati"] = azzerati
-        senza_iniziale["candidati"] = senza_iniziale["candidati"] + mancati
-        sorgente = _argomenti_circt_verilog(file_v, definizioni)[:-len(file_v)] + copie
-    comando = [_strumento("circt-verilog"), "--ir-hw", "--mlir-print-debuginfo", "--mlir-print-ir-before=llhd-deseq",
-               f"--top={top}"]
-    try:
-        hw, prima_di_deseq = _esegui([*comando, *sorgente], con_stderr=True)
-    except ErroreConversione:
-        if not mappa:
-            raise
-        # giro 11: le copie con gli zeri possono non piacere a circt-verilog anche se il design è giusto (forme che
-        # la ricerca sul testo non conosce): si rifà senza copie, e le voci tornano alla sonda
-        # (registri_diversi_da_zero), come prima del giro 10
-        # (se circt-verilog rifiuta anche i file veri, il messaggio è quello dei file veri)
+        # (_nome_da_loc) leggono i file veri.
+        # Giro 14 (revisori del giro 13; decisione di Mirco del 22/12, "Correggo alla radice"): la posizione della
+        # dichiarazione viene dall'albero di Verilator, ma le copie le legge circt-verilog con il suo preprocessore
+        # (`ifdef VERILATOR`, `line, macro su più righe: lo 0 finiva in un altro posto). Dopo ogni conversione si
+        # controlla nel testo di circt-verilog stesso che ogni 0 sia arrivato al suo registro (zeri_arrivati); le
+        # voci il cui 0 non è arrivato tornano alla sonda e le copie si rifanno senza di loro; se lo 0 è finito su
+        # un'altra variabile, o le voci non si stabilizzano, si rifà tutto senza copie.
+        base_candidati = list(senza_iniziale["candidati"])
+        azzerare, non_arrivati = list(senza_iniziale["azzerare"]), []
+        for _giro in range(3):
+            copie, azzerati, mancati, mappa_giro = copie_con_zeri(azzerare, file_v, top, definizioni)
+            if not azzerati:
+                break
+            try:
+                # giro 11: le copie con gli zeri possono non piacere a circt-verilog anche se il design è giusto:
+                # si rifà senza copie (sotto), e le voci tornano alla sonda (registri_diversi_da_zero)
+                hw_c, prima_c = _esegui([*comando, *_argomenti_circt_verilog(file_v, definizioni)[:-len(file_v)],
+                                         *copie], con_stderr=True)
+            except ErroreConversione:
+                break
+            prima_c = posizioni_vere(prima_c, mappa_giro)
+            mancanti, altrove = zeri_arrivati(prima_c, [(v, 0) for v in azzerati], senza_iniziale["moduli"])
+            if altrove:
+                break
+            if not mancanti:
+                risultato = (posizioni_vere(hw_c, mappa_giro), prima_c)
+                mappa = mappa_giro
+                senza_iniziale["azzerati"] = azzerati
+                senza_iniziale["candidati"] = base_candidati + non_arrivati + mancati
+                break
+            non_arrivati += mancanti
+            azzerare = [v for v in azzerare if not any(v is m for m in mancanti)]
+        if risultato is None:
+            # (se circt-verilog rifiuta anche i file veri, il messaggio è quello dei file veri)
+            senza_iniziale["azzerati"] = []
+            senza_iniziale["candidati"] = base_candidati + list(senza_iniziale["azzerare"])
+    if risultato is None:
         mappa = {}
-        senza_iniziale["candidati"] = senza_iniziale["candidati"] + senza_iniziale["azzerati"]
-        senza_iniziale["azzerati"] = []
-        sorgente = _argomenti_circt_verilog(file_v, definizioni)
-        hw, prima_di_deseq = _esegui([*comando, *sorgente], con_stderr=True)
-    hw, prima_di_deseq = posizioni_vere(hw, mappa), posizioni_vere(prima_di_deseq, mappa)
+        risultato = _esegui([*comando, *_argomenti_circt_verilog(file_v, definizioni)], con_stderr=True)
+    hw, prima_di_deseq = risultato
     _ferma_se_cicli(prima_di_deseq)
     pulito, tolte = togli_coroutine_vuote(hw)
     # circt-opt ripassa llhd-deseq sui processi rimasti: stesso controllo dei cicli (Q2f)
@@ -1201,6 +1220,71 @@ def _fine_istruzione(pulite, r, c):
     return None
 
 
+def _valori_iniziali_llhd(testo):
+    """Dal testo di circt-verilog prima di llhd-deseq (--mlir-print-ir-before=llhd-deseq: un hw.module per volta, a
+    colonna 0): {hw.module: {segnale: (nomi, valore nella dichiarazione, [valori di llhd.assign])}}. `initial NOME = v;`
+    diventa `llhd.assign %NOME, %c` e ` = v` nella dichiarazione `%NOME = llhd.sig %c` (MISURATO, circt-verilog
+    1.165); un valore non costante nella dichiarazione vale None."""
+    risultato = {}
+    for m in re.finditer(r"^hw\.module (?:private |public )?@([\w$.]+)\(.*?\{\n(.*?)\n\}", testo, flags=re.S | re.M):
+        corpo, costanti, segnali = m.group(2), {}, {}
+        for c in re.finditer(r"^\s*(%[\w$.-]+) = hw\.constant (true|false|-?\d+)\b", corpo, flags=re.M):
+            k = c.group(2)
+            costanti[c.group(1)] = 1 if k == "true" else 0 if k == "false" else int(k)
+        for riga in corpo.split("\n"):
+            d = re.match(r"\s*(%[\w$.-]+) = llhd\.sig\b(.*)$", riga)
+            if d:
+                nomi = {d.group(1)[1:]} | set(re.findall(r'\bname(?: =)? "([^"]*)"', d.group(2)))
+                ini = re.match(r'\s*(?:name "[^"]*"\s*)?(%[\w$.-]+)\s*:', d.group(2))
+                segnali[d.group(1)] = (nomi, costanti.get(ini.group(1)) if ini else "nessuno", [])
+            # solo gli llhd.assign senza condizione di una costante: quelli che vengono da un blocco (scritture con
+            # `=` in un blocco con fronte: `llhd.assign %t, %4#0 if %4#1`, MISURATO) non sono valori iniziali
+            a = re.match(r"\s*llhd\.assign (%[\w$.-]+), (%[\w$.-]+) :", riga)
+            if a and a.group(2) not in costanti:
+                a = None
+            if a and a.group(1) in segnali:
+                segnali[a.group(1)][2].append(costanti.get(a.group(2)))
+            elif a:
+                segnali.setdefault(a.group(1), (set(), "nessuno", []))[2].append(costanti.get(a.group(2)))
+        risultato[m.group(1)] = segnali
+    return risultato
+
+
+def zeri_arrivati(prima_di_deseq, coppie, moduli_verilog):
+    """Giro 14: controllo, nel testo di circt-verilog stesso, che il valore iniziale scritto per ogni (voce, valore)
+    sia arrivato al registro giusto: in ogni hw.module che viene dal modulo della voce, un solo segnale con il nome
+    della voce, con il valore nella dichiarazione (modo "dichiarazione", nessun llhd.assign) o con un solo
+    `llhd.assign` di quel valore (modo "initial"). Restituisce (voci il cui valore non è arrivato, segnali che hanno
+    ricevuto un valore iniziale che non è loro: più llhd.assign, o un llhd.assign su un segnale con un valore
+    diverso nella dichiarazione). Il secondo caso vuol dire che il testo inserito è finito su un'altra variabile."""
+    moduli = _valori_iniziali_llhd(prima_di_deseq)
+    mancanti, arrivati = [], set()
+    for voce, valore in coppie:
+        varianti = _varianti(voce["modulo"], moduli, moduli_verilog)
+        buono = bool(varianti)
+        for h in varianti:
+            trovati = [(ssa, x) for ssa, x in moduli[h].items() if voce["nome"] in x[0]]
+            if len(trovati) != 1:
+                buono = False
+                break
+            ssa, (_nomi, nella_dich, assegnati) = trovati[0]
+            if voce.get("modo") == "dichiarazione":
+                buono = buono and nella_dich == valore and not assegnati
+            else:
+                buono = buono and assegnati == [valore]
+            arrivati.add((h, ssa))
+        if not buono:
+            mancanti.append(voce)
+    altrove = []
+    for h, segnali in moduli.items():
+        for ssa, (nomi, nella_dich, assegnati) in segnali.items():
+            if (h, ssa) in arrivati:
+                continue
+            if len(assegnati) > 1 or (assegnati and nella_dich not in ("nessuno", 0) and nella_dich != assegnati[0]):
+                altrove.append(f"{h}.{ssa[1:]}")
+    return mancanti, altrove
+
+
 def _moduli_hw(testo_hw):
     """{nome del hw.module: corpo} del testo non generico."""
     return {m.group(1): m.group(2) for m in
@@ -1303,7 +1387,13 @@ def registri_diversi_da_zero(sonda, moduli, top):
                 f = os.path.join(tmp, "sonda.sv")
                 with open(f, "w") as h:
                     h.write(testo)
-                hw = _esegui([_strumento("circt-verilog"), "--ir-hw", f"--top={top}", f])
+                hw, prima = _esegui([_strumento("circt-verilog"), "--ir-hw", "--mlir-print-ir-before=llhd-deseq",
+                                     f"--top={top}", f], con_stderr=True)
+            # giro 14: la sonda vale solo se i valori scritti sono arrivati ai loro registri (zeri_arrivati)
+            mancanti, altrove = zeri_arrivati(
+                prima, [(c, valore) for c, _d in da_sondare] + [(v, 0) for v in sonda["azzerati"]], sonda["moduli"])
+            if mancanti or altrove:
+                return None
             return _moduli_hw(_hw_per_moduli(togli_coroutine_vuote(hw)[0]))
         except ErroreConversione:
             return None

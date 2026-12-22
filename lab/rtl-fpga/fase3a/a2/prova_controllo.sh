@@ -1,9 +1,8 @@
 #!/bin/bash
 # Prova di a2/controllo_verdetto.awk: sull'ingresso vero ridà risultati/a2-verdetto-controllo.txt; su 12 ingressi
-# sbagliati si ferma con 2 senza stampare un verdetto; su 9 casi fatti apposta dà l'esito atteso, lo stesso di
-# a2/verdetto.py. Gli spareggi a parità esatta di margine (per esempio quando a0, che sta sia in oggi (a) sia in
-# oggi (b), è il minimo di tutti e due) non sono qui: li prova a2/prova_verdetto.sh su verdetto.py, che dà il
-# verdetto; nei dati veri nessuno spareggio decide l'esito. I mutanti dell'awk sono in a2/mutanti_controllo.sh.
+# sbagliati si ferma con 2 senza stampare un verdetto; su 12 casi fatti apposta dà l'esito atteso, lo stesso di
+# a2/verdetto.py, compresi 3 spareggi a parità esatta (a0 minimo di oggi (a) e (b) insieme; minimo di A2 uguale al
+# massimo di oggi; massimo di A2 uguale al minimo di oggi). I mutanti dell'awk sono in a2/mutanti_controllo.sh.
 QUI=$(cd "$(dirname "$0")" && pwd); I=$QUI/../risultati/a2-ingresso-verdetto.txt; T=$(mktemp -d); ok=1
 awk -f $QUI/controllo_verdetto.awk $I | diff -q - $QUI/../risultati/a2-verdetto-controllo.txt > /dev/null || { echo "ERRATO: uscita diversa da quella salvata"; ok=0; }
 sed 's/^A2 96 b s3/A2 96 b s4/' $I > $T/sconosciuto; head -22 $I > $T/manca
@@ -76,6 +75,34 @@ for k in (80, 96):
     w += base(k, (1.15, 1.00, 1.50, 1.12, 1.18), (1.30, 1.35, 1.40), (1.15, 1.12, 1.18),
               lo_o=(10000, 10000, 10000, 1000, 1000))
 scrivi('a0leggero', w)
+# Spareggi a parità esatta (stesse righe -> stessi margini al bit):
+# pari_a0: a0 è il pesante più basso sia di oggi (a) (1,00 / 1,40 / 1,20) sia di oggi (b) (1,00 / 1,10 / 1,15): i
+#   minimi sono uguali, vince il massimo più alto, quindi (a). A2 (a) e (b) 1,30-1,35 contro (a) (massimo 1,40):
+#   uguale -> piano B. Togliendo a0 dal minimo di (b) si sceglierebbe (b) e A2 sarebbe meglio -> tiene
+w = []
+for k in (80, 96):
+    w += base(k, (1.00, 1.40, 1.20, 1.10, 1.15), (1.30, 1.35, 1.32), (1.30, 1.35, 1.32))
+scrivi('pari_a0', w)
+# tocca: il minimo pesante di A2 (a) è la stessa riga del massimo di oggi (a0 = 1,20, VCPL e t_x uguali): "meglio"
+#   vuole il minimo di A2 sopra il massimo di oggi, quindi è uguale; A2 (b) uguale a oggi -> piano B
+# toccaleggero: tutte le righe con VCPL 5000; oggi t_x pesante 10000, A2 9000; t_x leggero 8000 in a0 e in tutte le
+#   righe di A2, 5000 nelle altre di oggi. A2 pesante 1,32 contro oggi 1,30: meglio; leggero: il massimo di A2 (1,40)
+#   è uguale al minimo di oggi (a0, 1,40): non è peggio -> A2 tiene
+def riga(c, k, d, i, vcpl, lo, hi):
+    return (c, k, d, i, vcpl, lo, hi)
+w = []; z = []
+for k in (80, 96):
+    o = (1.20, 1.10, 1.15, 1.12, 1.18)
+    w += base(k, o, (1.20, 1.40, 1.45), (1.20, 1.12, 1.18))
+    for c, d, ids in (('oggi', 'a', ('a0', 'a1', 'a2')), ('oggi', 'b', ('s2', 's3')),
+                      ('A2', 'a', ('a0', 'a1', 'a2')), ('A2', 'b', ('s1', 's2', 's3'))):
+        for i in ids:
+            if c == 'oggi':
+                z.append(riga(c, k, d, i, 5000, 8000 if i == 'a0' else 5000, 10000))
+            else:
+                z.append(riga(c, k, d, i, 5000, 8000, 9000))
+scrivi('tocca', w)
+scrivi('toccaleggero', z)
 # leggugu: oggi pesante 1,10-1,20 e t_x leggero 4808 ns, quindi leggero = pesante x 1,2 (1,32-1,44); A2 (a)
 # pesante = leggero = 1,30-1,40: meglio nel pesante (contro 1,12-1,18 di oggi (b), quella scelta), uguale nel leggero
 r = []
@@ -85,7 +112,7 @@ scrivi('leggugu', r)
 scrivi('minmax', base(80, (1.15, 1.00, 1.50, 1.10, 1.20), (1.30, 1.35, 1.40), (1.15, 1.10, 1.20))
        + base(96, (1.15, 1.00, 1.50, 1.10, 1.20), (1.30, 1.35, 1.40), (1.15, 1.10, 1.20)))
 PY
-for c in "solo80 piano B" "solo96 piano B" "solob A2 tiene" "leggugu A2 tiene" "minmax A2 tiene" "sceltaleggero A2 tiene" "a0leggero A2 tiene"; do
+for c in "solo80 piano B" "solo96 piano B" "solob A2 tiene" "leggugu A2 tiene" "minmax A2 tiene" "sceltaleggero A2 tiene" "a0leggero A2 tiene" "pari_a0 piano B" "tocca piano B" "toccaleggero A2 tiene"; do
   set -- $c; f=$1; shift; atteso="$*"
   awk -f $QUI/controllo_verdetto.awk $T/$f | grep -qx "CONTROLLO: $atteso" || { echo "ERRATO: $f non dà '$atteso' (awk)"; ok=0; }
   python3 -I $QUI/verdetto.py $T/$f | grep -q "VERDETTO: $atteso" || { echo "ERRATO: $f non dà '$atteso' (verdetto.py)"; ok=0; }

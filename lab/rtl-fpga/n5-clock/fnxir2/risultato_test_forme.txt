@@ -30,4 +30,5 @@ registro con commento a blocco che contiene un punto e virgola accettato con 0: 
 discesa dopo un registro azzerato sulla stessa riga, accettata: clock {'clk': (2, 0)}, 0 fermate su 32 corse
 commento a blocco prima del nome e registro scritto solo con 0 accettato dalla sonda: clock {'clk': (2, 0)}, 0 fermate su 32 corse
 variabile scritta con always_ff in una variante e always nell altra accettata: clock {'clk': (2, 0)}, 0 fermate su 32 corse
-totale: 768 corse da 400 tick attivi, 0 fermate
+ifdef VERILATOR con lo stesso registro scritto con dati, la sonda accetta: clock {'clk': (2, 0)}, 0 fermate su 32 corse
+totale: 800 corse da 400 tick attivi, 0 fermate

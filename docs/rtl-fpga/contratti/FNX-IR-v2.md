@@ -146,6 +146,15 @@ prima del nome sulla stessa riga spostava la colonna di Verilator, e con il nome
 commento (risultato sbagliato); copie non valide per circt-verilog davano fermate sbagliate: corretti al giro 12.
 Al giro 12 la ricerca del nome sulla riga pulita metteva lo 0 su un'altra variabile quando la dichiarazione usa un
 identificatore con escape o una macro (risultato sbagliato): tolta al giro 13.
+Al giro 13 restavano forme in cui la posizione data da Verilator non è quella del testo che legge circt-verilog
+(`` `ifdef VERILATOR ``, `` `line ``, macro su più righe: lo 0 finiva in un ramo saltato o su un'altra variabile;
+risultato sbagliato, c'era dal giro 10). Dal giro 14 (decisione di Mirco del 22/12, "Correggo alla radice") il
+convertitore controlla nel testo di circt-verilog stesso, prima di llhd-deseq, che ogni valore scritto sia arrivato al
+suo registro: in ogni hw.module che viene dal suo modulo un solo segnale con quel nome, con il valore nella
+dichiarazione (`llhd.sig %c0`) o con un solo `llhd.assign` costante di quel valore (zeri_arrivati). Le voci il cui 0
+non è arrivato tornano alla sonda e le copie si rifanno senza di loro; se un valore è arrivato a una variabile che
+non è sua (più valori iniziali, o un valore diverso da quello della dichiarazione) si rifà tutto senza copie. Lo
+stesso controllo vale per i valori 1 e 0 della sonda: se non arrivano, il registro si ferma.
 
 ## 5. Banco e guscio a più clock (D9, D10; MISURATO in T10, `lab/rtl-fpga/n5-clock/guscio/`)
 

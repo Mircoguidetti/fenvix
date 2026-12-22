@@ -384,7 +384,8 @@ def un_caso(arg):
     try:
         v = os.path.join(d, "q.v")
         with open(v, "w") as f:
-            f.write(testo)
+            # giro 14: `@SELF@` (fuzz_nomi.py, direttiva `line) è il percorso del file stesso
+            f.write(testo.replace("@SELF@", v))
         try:
             p = P.prepara([v], "q", clock, d)
         except (C.ErroreConversione, fnx2.ErroreFnx2, cal.ErroreCalendario) as e:
