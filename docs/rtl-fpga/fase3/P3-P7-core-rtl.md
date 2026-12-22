@@ -101,6 +101,7 @@ file e domanda). Codex non c'è. Solo rilievi provati (comando, test o controese
 | 6 | 0/0/0/3 (`gstack/12-review-P3-P7-giro6.md`) | 0/0/0/3 (`gstack/revisore-esterno-P3-P7-giro6.md`) | PULITO tutti e due; i bassi corretti sotto |
 | 7 | 0/0/0/3 (`gstack/13-review-P3-P7-giro7.md`) | 0/0/0/4 (`gstack/revisore-esterno-P3-P7-giro7.md`) | PULITO tutti e due; i bassi corretti sotto |
 | 8 | 0/0/0/3 (`gstack/14-review-P3-P7-giro8.md`) | 0/0/0/2 (`gstack/revisore-esterno-P3-P7-giro8.md`) | PULITO tutti e due; i bassi corretti sotto |
+| 9 | 0/0/0/1 (`gstack/15-review-P3-P7-giro9.md`) | 0/0/0/1 (`gstack/revisore-esterno-P3-P7-giro9.md`) | PULITO tutti e due; lo stesso basso, corretto sotto |
 
 Rilievi del giro 1 (confermati: tutti; nessuno ribaltato) e correzioni:
 
@@ -175,3 +176,9 @@ Rilievi del giro 8 (confermati) e correzione:
 | B (tutti e due) `avvio` "con qualsiasi valore" e "letto 0" a motore fermo senza prova | scritto con 0, 2, 0xFFFF, 1: ogni volta un Vcycle; letto 0 | 2 guasti nuovi ("avvio solo con il bit 0 a 1", "avvio solo con il valore 1") per la scrittura; per "letto 0 a motore fermo" il guasto "avvio letto come VCPL solo a motore fermo" (aggiunto dopo il giro 9: "avvio letto come VCPL" lo prendeva già la lettura in corsa) |
 | B (gstack) un controllo del buffer degli XSEND perso nella correzione del giro 7 | rimesso | guasto "tabella scritta anche nel buffer degli XSEND" |
 | Note: guasti di stato e ciclo scritti a motore fermo tolti dalla lista al giro 7; "registro 15" in `CL-bozza.md`; data | rimessi (2 guasti); "registri 6-15"; data 21-22/12 | testo |
+
+Rilievo del giro 9 (confermato da tutti e due) e correzione:
+
+| Rilievo | Correzione | Prova |
+| --- | --- | --- |
+| B il guasto "avvio letto come VCPL" lo prendeva già la lettura in corsa: la riga nuova "avvio letto 0 a motore fermo" non era provata da nessun guasto, e il testo diceva "3 guasti nuovi" | aggiunto il guasto "avvio letto come VCPL solo a motore fermo"; testo corretto | preso con `('avvio letto a motore fermo', 0)` (`/tmp/giro10/guasto_nuovo.log`, MISURATO) |
