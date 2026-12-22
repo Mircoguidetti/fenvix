@@ -43,11 +43,20 @@ ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diver
   seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
   seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
 == pm_cr_commento.v (top q)
-ERRORE del convertitore: --clock clk: non è un ingresso di clock del modulo (clock: ['clka'])
+  seme 3 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): registro d diverso: interprete 0x7, verilator 0x97
+  seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): registro d diverso: interprete 0x7, verilator 0x97
+  seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): registro d diverso: interprete 0x7, verilator 0x41
+  seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): registro d diverso: interprete 0x7, verilator 0x41
 == pm_nome_V_array.v (top q)
-ERRORE del convertitore: --clock clk: non è un ingresso di clock del modulo (clock: ['clka'])
+  seme 3 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x5, verilator 0x0
+  seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x5, verilator 0x0
+  seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x5, verilator 0x0
+  seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x5, verilator 0x0
 == pm_nome_V_registro.v (top q)
-ERRORE del convertitore: --clock clk: non è un ingresso di clock del modulo (clock: ['clka'])
+  seme 3 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x6, verilator 0x0
+  seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x6, verilator 0x0
+  seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x6, verilator 0x0
+  seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x6, verilator 0x0
 == pm_nome_V_c56_3.v (top cima)
   seme 3 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita q diversa: interprete 0x9, verilator 0x0
   seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita q diversa: interprete 0x9, verilator 0x0
@@ -63,6 +72,41 @@ ERRORE del convertitore: --clock clk: non è un ingresso di clock del modulo (cl
   seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
   seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
   seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
+== pm_nome_codificato.v (top q)
+  seme 3 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x6, verilator 0x0
+  seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x6, verilator 0x0
+  seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x6, verilator 0x0
+  seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x6, verilator 0x0
+== pm_cr_include_macro (top q)
+  seme 3 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): registro d diverso: interprete 0x7, verilator 0x97
+  seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): registro d diverso: interprete 0x7, verilator 0x97
+  seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): registro d diverso: interprete 0x7, verilator 0x41
+  seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): registro d diverso: interprete 0x7, verilator 0x41
+== pm_cr_include_sub (top q)
+  seme 3 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o1 diversa: interprete 0x3, verilator 0x2
+  seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o1 diversa: interprete 0x3, verilator 0x2
+  seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o1 diversa: interprete 0x3, verilator 0x2
+  seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o1 diversa: interprete 0x3, verilator 0x2
+== pm_cr_include_D (top q)
+  seme 3 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): registro d diverso: interprete 0x7, verilator 0x97
+  seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): registro d diverso: interprete 0x7, verilator 0x97
+  seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): registro d diverso: interprete 0x7, verilator 0x41
+  seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): registro d diverso: interprete 0x7, verilator 0x41
+== pm_gen_registro_prestato.v (top q)
+  seme 3 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o1 diversa: interprete 0x5, verilator 0x0
+  seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o1 diversa: interprete 0x5, verilator 0x0
+  seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o1 diversa: interprete 0x5, verilator 0x0
+  seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o1 diversa: interprete 0x5, verilator 0x0
+== pm_include_defs (top q, reset rst_n)
+  seme 3 modo v2: 0 differenze
+  seme 3 modo v0: 0 differenze
+  seme 5 modo v2: 0 differenze
+  seme 5 modo v0: 0 differenze
+== pm_vt_reset.v (top q, reset rst_n)
+  seme 3 modo v2: 0 differenze
+  seme 3 modo v0: 0 differenze
+  seme 5 modo v2: 0 differenze
+  seme 5 modo v0: 0 differenze
 
 # misura_prova_mirata.sh, 7065644b + correzione preparata (patch docs/rtl-fpga/n5-clock/correzione-prova-mirata.patch, non nel ramo)
 == pm_elemento_a_pezzi_dati.v (top q)
@@ -101,16 +145,36 @@ ERRORE del convertitore: registro u/k: discesa o reset attivo basso in un design
 == pm_d6_line_in_macro.v (top q, reset rst_n)
 ERRORE del convertitore: registro u/k: discesa o reset attivo basso in un design con la direttiva `line, `include o con l'operatore `` delle macro (q.v): le posizioni del sorgente non si possono controllare (D2/D6); togl
 == pm_cr_d6.v (top q, reset rst_n)
-ERRORE del convertitore: carattere di fine riga che circt-verilog e Verilator contano in modo diverso (\r senza \n dopo, \v o \f) in q.v: i due strumenti possono leggere un testo diverso; usare \n o \r\n come fine riga
+ERRORE del convertitore: carattere di fine riga che circt-verilog e Verilator contano in modo diverso (\r senza \n dopo) in q.v, testo dopo il preprocessore di circt-verilog: i due strumenti possono leggere un testo dive
 == pm_cr_commento.v (top q)
-ERRORE del convertitore: carattere di fine riga che circt-verilog e Verilator contano in modo diverso (\r senza \n dopo, \v o \f) in q.v: i due strumenti possono leggere un testo diverso; usare \n o \r\n come fine riga
+ERRORE del convertitore: carattere di fine riga che circt-verilog e Verilator contano in modo diverso (\r senza \n dopo) in q.v, testo dopo il preprocessore di circt-verilog: i due strumenti possono leggere un testo dive
 == pm_nome_V_array.v (top q)
-ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: q.___05FVsm (e,2:13,2:18)): circt-
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: q.__Vsm (e,2:13,2:18)): circt-veri
 == pm_nome_V_registro.v (top q)
-ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.___05FVk (e,2:13,2:17)): circt-verilog lo sostitu
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.__Vk (e,2:13,2:17)): circt-verilog lo sostituisce
 == pm_nome_V_c56_3.v (top cima)
-ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: cima.___05FVmem (e,2:13,2:19)): ci
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: cima.__Vmem (e,2:13,2:19)): circt-
 == pm_nome_V_r55_varianti.v (top t)
-ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: s.___05FVsm (e,8:13,8:18)): circt-
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: s.__Vsm (e,8:13,8:18)): circt-veri
 == pm_d6_include_solo_circt (top q, reset rst_n)
 ERRORE del convertitore: registro u/k: discesa o reset attivo basso in un design con la direttiva `line, `include o con l'operatore `` delle macro (q.v): le posizioni del sorgente non si possono controllare (D2/D6); togl
+== pm_nome_codificato.v (top q)
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.k__x (e,2:13,2:17)): circt-verilog lo sostituisce
+== pm_cr_include_macro (top q)
+ERRORE del convertitore: carattere di fine riga che circt-verilog e Verilator contano in modo diverso (\r senza \n dopo) in testo dopo il preprocessore di circt-verilog: i due strumenti possono leggere un testo diverso; 
+== pm_cr_include_sub (top q)
+ERRORE del convertitore: carattere di fine riga che circt-verilog e Verilator contano in modo diverso (\r senza \n dopo) in testo dopo il preprocessore di circt-verilog: i due strumenti possono leggere un testo diverso; 
+== pm_cr_include_D (top q)
+ERRORE del convertitore: carattere di fine riga che circt-verilog e Verilator contano in modo diverso (\r senza \n dopo) in testo dopo il preprocessore di circt-verilog: i due strumenti possono leggere un testo diverso; 
+== pm_gen_registro_prestato.v (top q)
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: q.sm (e,2:13,2:15)): circt-verilog
+== pm_include_defs (top q, reset rst_n)
+  seme 3 modo v2: 0 differenze
+  seme 3 modo v0: 0 differenze
+  seme 5 modo v2: 0 differenze
+  seme 5 modo v0: 0 differenze
+== pm_vt_reset.v (top q, reset rst_n)
+  seme 3 modo v2: 0 differenze
+  seme 3 modo v0: 0 differenze
+  seme 5 modo v2: 0 differenze
+  seme 5 modo v0: 0 differenze

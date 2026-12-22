@@ -11,21 +11,29 @@
 # senza \n dopo (circt-verilog lo conta come fine riga, Verilator no); pm_nome_V_*: nomi che cominciano con __V
 # (saltati come variabili di Verilator); pm_d6_include_solo_circt/: `line in un file incluso solo dentro
 # `ifndef VERILATOR (cartella: q.v e y.vh).
+# Giro 3 (gstack/61, gstack/62), devono fermarsi e con 7065644b danno un valore sbagliato in silenzio:
+# pm_nome_codificato.v (`k__x` accanto a un registro `k___05Fx`, il nome codificato da Verilator); pm_cr_include_macro/, pm_cr_include_sub/,
+# pm_cr_include_D/ (\r in un file incluso con il nome da una macro, in una sottocartella, o da una -D);
+# pm_gen_registro_prestato.v (variabile `g.sm` di un blocco generate contata fra i registri dell'array `sm`).
+# Devono passare con 0 differenze (fermate di troppo tolte al giro 3): pm_include_defs/ (`include di soli `define
+# con reset attivo basso), pm_vt_reset.v (\v con reset attivo basso).
+# Colonne della lista: file top reset(- = nessuno) clock [definizioni -D separate da |].
 # Ogni file deve fermarsi o passare con 0 differenze. Convertitore v2 + confronto con Verilator (prova2.py, modi
 # v2 e v0, semi 3 e 5, 200 tick attivi).
 # Uso (dalla radice del repo, dopo source $FNX_STRUMENTI/ambiente.sh): bash .../misura_prova_mirata.sh
 # (per un altro commit: questo programma e i pm_* copiati in un albero fatto con git archive)
 set -u
 C=$(cd "$(dirname "$0")" && pwd)
-while read -r f top rst clk; do
+while read -r f top rst clk defs; do
   [ "${rst:-}" = "-" ] && rst=""
   echo "== $f (top $top${rst:+, reset $rst})"
-  python3 -I - "$C/../../fnxir2" "$C/$f" "$top" "${rst:-}" "${clk:-clka=2}" <<'PY' 2>&1 | cut -c1-220
+  python3 -I - "$C/../../fnxir2" "$C/$f" "$top" "${rst:-}" "${clk:-clka=2}" "${defs:-}" <<'PY' 2>&1 | cut -c1-220
 import os, sys, tempfile
 sys.path.insert(0, sys.argv[1])
 import prova2 as P, banco2 as B2
 C = sys.modules["converti"]
 reset = [x for x in sys.argv[4].split(",") if x]
+defs = [x for x in sys.argv[6].split("|") if x]
 import shutil
 with tempfile.TemporaryDirectory(prefix="n5_pc_") as cart:
     # i file si copiano byte per byte (un \r da solo deve restare: rilievo di gstack/60); una cartella si copia
@@ -47,7 +55,7 @@ with tempfile.TemporaryDirectory(prefix="n5_pc_") as cart:
     lavoro = os.path.join(cart, "lavoro")
     os.makedirs(lavoro)
     try:
-        p = P.prepara([f], sys.argv[3], [sys.argv[5]], lavoro)
+        p = P.prepara([f], sys.argv[3], [sys.argv[5]], lavoro, defs)
     except C.ErroreConversione as e:
         print("ERRORE del convertitore:", str(e)[:200])
         sys.exit(0)
@@ -71,10 +79,17 @@ pm_d6_commento_prima_di_line.v q rst_n clk=2
 pm_c56_2_commento_prima_di_line.v q rst_n clk=2
 pm_d6_line_in_macro.v q rst_n clk=2
 pm_cr_d6.v q rst_n clk=2
-pm_cr_commento.v q - clk=2
-pm_nome_V_array.v q - clk=2
-pm_nome_V_registro.v q - clk=2
+pm_cr_commento.v q - clka=2
+pm_nome_V_array.v q - clka=2
+pm_nome_V_registro.v q - clka=2
 pm_nome_V_c56_3.v cima - clk=2
 pm_nome_V_r55_varianti.v t - clk=2
 pm_d6_include_solo_circt q rst_n clk=2
+pm_nome_codificato.v q - clka=2
+pm_cr_include_macro q - clka=2
+pm_cr_include_sub q - clk=2
+pm_cr_include_D q - clka=2 INC=`include "y.vh"
+pm_gen_registro_prestato.v q - clk=2
+pm_include_defs q rst_n clk=2
+pm_vt_reset.v q rst_n clk=2
 LISTA
