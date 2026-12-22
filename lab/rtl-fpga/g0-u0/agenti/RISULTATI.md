@@ -31,8 +31,9 @@ agente, mentre il piano supponeva un banco pesante il 20-50% del tempo di Verila
 
 **Il costo del banco cresce di circa 4,5 µs per ogni agente in più** (MISURATO sulla prima CPU, chip in Verilator:
 4,51 e 4,55 µs con le mediane, UVM 2017 e 2020; 4,74 e 4,42 µs con la retta delle medie), partendo da 11-16 µs con un
-agente. Con 8 agenti il banco costa 43-46 µs per ciclo. Sulla seconda CPU (paragrafo qui sotto) costa il 43-58% in
-più: 18-21 µs con un agente, 63-68 con 8, 6,5-6,8 µs per agente in più (dai due punti, N = 1 e 8).
+agente. Con 8 agenti il banco costa 43-46 µs per ciclo. Sulla seconda CPU (paragrafo qui sotto) costa il 29-66% in
+più secondo la sessione (due sessioni di corse alternate, giri 3 e 4): 18-24 µs con un agente, 59-68 con 8, 5,1-6,8
+µs per agente in più (dai due punti, N = 1 e 8).
 
 Portato su lr10 con la formula del piano (STIMATO, perché il banco è misurato su PicoRV32; prima CPU):
 
@@ -54,7 +55,7 @@ bilanciato a macchina ferma (`risultati/misure_alterna2.csv`, `alterna_agenti.sh
 mediane, UVM 2017 / 2020). Con la formula **tenendo fisso il tempo di Verilator su lr10** (9.270 cicli al secondo,
 RIPORTATO, mai misurato su nessuna delle due CPU), 8 agenti danno 1,69-1,73× con RT 0 e 1,54-1,57× con RT 10 µs, e 1
 agente 2,27-2,34× con RT 0 (STIMATO). Questo è il caso prudente: sulla seconda CPU anche Verilator da solo è più lento
-(rtl-base con 8 copie 6,506 contro 4,464 µs per ciclo, 1,46 volte; con 1 copia 1,15 volte, MISURATO), e se Verilator
+(rtl-base con 8 copie 6,506 contro 4,464 µs per ciclo, 1,46 volte; con 1 copia 1,15 o 1,42 volte secondo la sessione, MISURATO), e se Verilator
 su lr10 rallentasse allo stesso modo, 8 agenti darebbero 2,16-2,22× con RT 0 (STIMATO, `risultati/analisi_alterna2.txt`).
 **Quindi con 8 agenti il numero è 1,7-1,9× con RT 0 (da 1,69 a 1,91) e 1,5-1,7× con RT 10 µs, con il tempo di
 Verilator tenuto fisso; più alto se Verilator rallenta con la CPU come il nostro banco.**
@@ -80,8 +81,8 @@ Cosa vuol dire:
   è sulla FPGA. Con il modo 3 dal nostro lato, 8 agenti sulla seconda CPU danno 1,77-1,79× con RT 0 e 1,61-1,62× con
   RT 10 µs, contro 1,69-1,73× e 1,54-1,57× con il modo 1: modo 1 e modo 3 sono uguali entro il rumore (con
   8 agenti il modo 3 costa meno in 5 ripetizioni su 10; la mediana dei rapporti per ripetizione, 0,988 e 0,991, vale
-  0,6-0,8% sulla velocità; intervallo al 95% del guadagno di velocità da circa −4% a +13%, bootstrap sulle ripetizioni
-  dei revisori del giro 5).
+  0,6-0,8% sulla velocità con RT 0; intervallo al 95% del guadagno di velocità da circa −4% a +13%, bootstrap sulle
+  ripetizioni; tutti in `risultati/analisi_alterna2.txt` e, rifatti, in `analisi_alterna2_awk.txt`).
   Resta da rifare con il programma dell'host vero (fase 4).
 - **Soluzione già nel piano per il caso con molti agenti** (`docs/rtl-fpga/testbench-clienti/STIMA.md` §4): la "strada
   B a transazioni", dove driver e monitor girano dentro il motore e UVM parla solo a ogni transazione; con PicoRV32 una
@@ -229,8 +230,11 @@ guscio.** Senza il modello sulla CPU il banco costa come nel modo 1 (rapporto de
 rapporti per ripetizione 0,92-1,00), mentre con il modello costa fino a 2,25 volte (prima CPU, UVM 2020, 8 agenti).
 Nel prodotto quindi il numero giusto è quello del modo 1: con 8 agenti modo 3 e modo 1 sono uguali entro il rumore
 (il modo 3 costa meno in 5 ripetizioni su 10; il 2-6% di velocità in più che viene dal rapporto delle mediane non è
-dimostrato, perché la mediana dei rapporti dà 0,6-0,8% e l'intervallo al 95% va da circa −4% a +13%). La posizione
-nella ripetizione pesa ancora circa ±10% sul rapporto (dispari 0,950 e 0,935, pari 1,078 e 1,012 con 8 agenti), con
+dimostrato, perché la mediana dei rapporti dà 0,6-0,8% e l'intervallo al 95% va da circa −4% a +13%). I conti sono
+in `risultati/analisi_alterna2.txt` (intervallo da −3,8% a +9,4% con UVM 2017 e da −3,8% a +12,8% con UVM 2020; con
+1 agente da −3,8% a +4,6% e da −3,0% a +5,3%) e rifatti in `analisi_alterna2_awk.txt` (bootstrap con un altro
+generatore: da −4,1% a +9,5% e da −3,6% a +12,8%). La posizione nella ripetizione pesa ancora sul rapporto: con 8
+agenti dispari e pari differiscono dell'8-13% (dispari 0,950 e 0,935, pari 1,078 e 1,012), con
 il segno opposto alle corse del revisore gstack del giro 4: per questo serve l'ordine bilanciato. Il caso meno
 favorevole del modo 2 non vale per il prodotto.
 
@@ -289,6 +293,7 @@ installato) più un revisore esterno nuovo a ogni giro (un'altra istanza di Clau
 | 3 | commit `699edbd7` | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 5 BASSO (`21-review-agenti-giro3.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO (`22-revisore-esterno-agenti-giro3.md`) |
 | 4 | commit `8dfd70e7` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 4 BASSO (`23-review-agenti-giro4.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO (`24-revisore-esterno-agenti-giro4.md`) |
 | 5 | commit `47e76e88` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 3 BASSO (`25-review-agenti-giro5.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO (`26-revisore-esterno-agenti-giro5.md`) |
+| 6 | commit `72f31847` | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO (`27-review-agenti-giro6.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO (`28-revisore-esterno-agenti-giro6.md`) |
 
 Correzioni del giro 1:
 - ALTO (gstack): la risposta in breve usava solo il modo 1 senza dirlo, con il motivo non verificato. Ora la condizione
@@ -357,3 +362,11 @@ Correzioni del giro 5 (solo testo e codice, nessuna corsa nuova):
 - BASSO (esterno): il 43-58% fra le due CPU viene da una sola sessione; ora c'è anche il 29-66% del giro 3.
 - BASSO (gstack ed esterno): i minuti in `alterna_agenti.sh` sono quelli misurati (3,0 e 0,87 per ripetizione).
 - BASSO (gstack): se tutte le ripetizioni di un N sono tolte, le due analisi lo scrivono e saltano quell'N.
+
+Correzioni del giro 6:
+- MEDIO (esterno) e BASSO 2 (gstack), lo stesso: "5 su 10", lo 0,6-0,8% e l'intervallo al 95% venivano da programmi
+  dei revisori in `/tmp`. Ora li calcolano `analisi_alterna.py` (bootstrap con seme 1) e `analisi_alterna.awk`, e i
+  file in `risultati/` sono rifatti.
+- BASSO (gstack ed esterno): la risposta in breve e "Su un'altra CPU" davano i numeri di una sola sessione; ora quelli
+  delle due (29-66%, 18-24 e 59-68 µs, 5,1-6,8 µs per agente, 1,15 o 1,42 volte).
+- Nota dei due revisori, fuori conteggio: "circa ±10%" per la posizione è ora "8-13% fra dispari e pari".
