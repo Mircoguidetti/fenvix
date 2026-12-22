@@ -1,26 +1,37 @@
 ok prova_codifica
 ok prova_alu
 ok prova_regole
+ok prova_larghezze
+ok prova_fra_corse
 ok prova_pausa_minima
 ok prova_host_bloccato
+ok prova_code
 ok prova_rete
 ok prova_caso
-  Vcycle: 17386
-  corse fermi: 1419
-  corse flusso: 1865
-  corse reattivo: 903
-  corse uno: 433
-  depositi: 902
-  fermate su un segnale prima di N: 221
-  fotografie: 939
-  istruzioni: 37394
-  non entra: 50
+  Vcycle: 19547
+  corse fermi: 1555
+  corse flusso: 1780
+  corse reattivo: 1394
+  corse uno: 179
+  depositi: 939
+  depositi con letture anticipate: 243
+  fermate su un segnale prima di N: 252
+  fotografie: 965
+  host che non legge: bloccati: 118
+  host che non legge: programmi: 118
+  host reattivo: di questi, si bloccano: 24
+  host reattivo: programmi che lo reggono, nessuno si blocca: 96
+  host reattivo: programmi che non lo reggono: 24
+  istruzioni: 48070
+  non entra: 2
   pausa minima: 1
-  pause: 999286
-  programmi: 810
-  programmi che un host reattivo blocca: 20
-  programmi con F > 1: 605
-  programmi con istruzioni in tutti e due gli stadi: 437
-  regole strette provate: 59
-  temporanei in doppia copia: 1000
-  veleno: 1850
+  pause: 1289411
+  programmi: 858
+  programmi con F > 1: 640
+  programmi con istruzioni in tutti e due gli stadi: 459
+  programmi con letture anticipate: 242
+  regole strette provate: 86
+  temporanei in doppia copia: 1235
+  una coda sola per FPGA: bloccati: 23
+  una coda sola per FPGA: programmi: 86
+  veleno: 1981

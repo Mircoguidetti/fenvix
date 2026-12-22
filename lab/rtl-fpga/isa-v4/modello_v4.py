@@ -5,7 +5,8 @@ avanza solo quando i core emettono. Lo scambio ha ritardi a caso: chi non ha i d
 Gli effetti già partiti arrivano nel tempo vero anche durante una pausa, come in una pipeline che continua a correre:
 così la prova dice se la regola della pausa (§5.3) regge davvero, e non per costruzione.
 
-Ogni regola stretta violata è un `ErroreV4`, mai un risultato sbagliato in silenzio.
+Ogni regola stretta violata è un `ErroreV4`. Una sola resta fuori: una `LUT` non dice il suo stadio (§2.2), quindi per i
+valori che legge e scrive il modello accetta tutti e due i Vcycle in volo.
 """
 import os
 import random
@@ -22,6 +23,8 @@ M16 = 0xFFFF
 SENZA_RD = ('SEND', 'XSEND', 'LST', 'NOP')
 SENZA_U = ('NOP', 'LST', 'LUT', 'XRCV')
 FERMO, CORSA, SCOLO = 'fermo', 'corsa', 'scolo'
+RIPORTO = {'GETC': 'a', 'ADDC': 'c', 'SUBB': 'c'}       # campo di cui si legge C
+parole_di = lambda w: (w + 15) // 16
 
 
 class ErroreV4(Exception):
@@ -60,6 +63,12 @@ class Programma:
     """Programma controllato (ISA-v4 §2, §4, §5, §8). `doc` è il JSON, `istruzioni[(f, c)]` le parole da 64 bit."""
 
     def __init__(self, doc, istruzioni):
+        try:
+            self._leggi(doc, istruzioni)
+        except (KeyError, TypeError, IndexError, ValueError, AttributeError) as e:
+            raise ErroreV4(f'documento malformato: {type(e).__name__} {e}') from None
+
+    def _leggi(self, doc, istruzioni):
         self.tab = ISA.leggi_tabella(TABELLA)
         self.doc = doc
         for n in ('isa', 'voli', 'F', 'NX', 'NY', 'R', 'Rn', 'Rnd', 'W', 'P', 'L', 'Cp', 'X', 'Q', 'vcpl'):
@@ -76,23 +85,30 @@ class Programma:
             fc = (k['fpga'], k['core'])
             esige(0 <= fc[0] < self.F and 0 <= fc[1] < self.NX * self.NY and fc not in self.core, f'core {fc}')
             esige(k['Rd'] % 2 == 0 and 0 <= k['Rd'] <= self.rete, f'core {fc}: Rd dispari o fuori misura')
+            init, cas = dict(map(tuple, k['init'])), dict(map(tuple, k.get('cassetta', [])))
+            esige(len(init) == len(k['init']) and all(0 <= r < self.R and 0 <= v <= M16 for r, v in init.items())
+                  and all(0 <= r < self.Cp and 0 <= v <= M16 for r, v in cas.items()), f'core {fc}: valore iniziale fuori misura')
             self.core[fc] = {'Rd': k['Rd'], 'init': [tuple(x) for x in k['init']], 'tabella': list(k['tabella']),
                              'cassetta': [tuple(x) for x in k.get('cassetta', [])]}
         # --- mappa dei nomi: posti di architettura (§2.4)
         self.registri, self.uscite, self.memorie, self.ingressi = (doc[x] for x in
                                                                    ('registri', 'uscite', 'memorie', 'ingressi'))
+        self.pacchi, self.derivati = doc.get('pacchi', {}), doc.get('derivati', [])
         self.posti_stato, self.posti_uscita = set(), set()      # nomi (f, c, r) dei registri
         for n, x in self.registri.items():
             for posto in [x['padrone']] + x['copie']:
-                for p in posto:
-                    self._nome_posto(p, n)
-                    self.posti_stato.add(tuple(p))
+                self._nome_posti(posto, n, x['w'], self.posti_stato)
         for n, x in self.uscite.items():
-            for p in x['parole']:
-                self._nome_posto(p, n)
-                self.posti_uscita.add(tuple(p))
+            self._nome_posti(x['parole'], n, x['w'], self.posti_uscita)
+        for n, x in self.pacchi.items():                        # §8: un registro RTL che è un pezzo di un altro
+            esige(n not in self.registri and x['w'] >= 1 and 0 <= x['bit'] <= self.registri[x['registro']]['w'] - x['w'],
+                  f'{n}: pezzo fuori dal suo registro')
+        for x in self.derivati:
+            esige(x['registro'] in self.registri and x['memoria'] in self.memorie, 'registro derivato inesistente')
         self.costanti = {(f, c, r) for (f, c), k in self.core.items() for r, _v in k['init']
                          if (f, c, r) not in self.posti_stato}
+        for q in self.costanti:
+            esige(not self.doppio(*q), f'costante {q} in una zona doppia (§2.5)')
         # --- istruzioni
         self.prog = {}
         invii, self.letture_cassetta = {}, defaultdict(list)
@@ -113,10 +129,14 @@ class Programma:
             self.prog[fc] = dict((t, (nome, v)) for t, nome, v in out)
         self._lotti(doc['lotti'], invii)
 
-    def _nome_posto(self, p, n):
-        f, c, r = p
-        esige((f, c) in self.core and 0 <= r < self.R, f'{n}: posto {p} inesistente')
-        esige(not self.doppio(f, c, r) or r % 2 == 0, f'{n}: posto doppio {p} dispari (§2.4)')
+    def _nome_posti(self, posti, n, w, insieme):
+        esige(len(posti) == parole_di(w), f'{n}: {len(posti)} parole per {w} bit')
+        for p in posti:
+            f, c, r = p
+            esige((f, c) in self.core and 0 <= r < self.R, f'{n}: posto {p} inesistente')
+            esige(not self.doppio(f, c, r) or r % 2 == 0, f'{n}: posto doppio {p} dispari (§2.4)')
+            esige(tuple(p) not in self.posti_stato | self.posti_uscita, f'{n}: posto {p} già di un altro nome')
+            insieme.add(tuple(p))
 
     def doppio(self, f, c, r):
         """r sta in una zona doppia (§2.3)?"""
@@ -180,6 +200,7 @@ class Programma:
             esige((x['da'] == 'host') == (tipo == 'ingresso') and (x['a'] == 'host') == (tipo == 'uscita'),
                   f'lotto {i}: capi sbagliati per il tipo {tipo}')
             for z in x['voci']:
+                esige(('posti' in z) == (tipo in ('stato', 'ingresso')), f'lotto {i}: i posti li hanno solo stato e ingressi')
                 if tipo != 'ingresso':
                     cas = (x['da'], z['casella'])
                     esige(cas in invii, f'lotto {i}: casella {cas} mai scritta')
@@ -199,6 +220,10 @@ class Programma:
             if tipo == 'stato':
                 esige(x['da'] != x['a'], f'lotto {i}: stessa FPGA')
                 esige(fine + self.X <= self.vcpl + x['scadenza'], f'lotto {i}: scadenza prima dell\'arrivo (§5.4)')
+            if tipo == 'ingresso':
+                for z in x['voci']:
+                    n, q = z['ingresso']
+                    esige(0 <= q < parole_di(self.ingressi[n]['w']), f'lotto {i}: parola {q} dell\'ingresso {n} inesistente')
             if tipo == 'fermata':
                 esige(len(x['voci']) == 1, f'lotto {i}: la fermata ha una parola sola')
                 esige(fine + self.X <= self.voli * self.vcpl, f'lotto {i}: la fermata arriva dopo la fine del Vcycle')
@@ -206,10 +231,15 @@ class Programma:
         esige(set(self.letture_cassetta) <= posti, 'XRCV di un posto che nessun lotto riempie')
         f = [x['a'] for x in lotti if x['tipo'] == 'fermata']
         esige(not f or sorted(f) == list(range(self.F)), 'la fermata va a ogni FPGA, una volta')
-        usc = [x['fine_invio'] for x in lotti if x['tipo'] == 'uscita']
+        esige(len({(x['da'], x['voci'][0]['casella']) for x in lotti if x['tipo'] == 'fermata'}) <= 1,
+              'la fermata nasce in una casella sola (§5.1)')
+        stato = {(x['a'], c, posto) for x in lotti if x['tipo'] == 'stato' for z in x['voci'] for c, posto in z['posti']}
+        nomi = [(f, c, posto) for x in self.registri.values() for _i, f, c, posto in x['cassette']]
+        esige(sorted(nomi) == sorted(stato), 'la mappa dei nomi non elenca le cassette dello stato, una volta (§6.3)')
+        usc = [x['fine_invio'] - self.L for x in lotti if x['tipo'] == 'uscita']
         ing = [x['scadenza'] for x in lotti if x['tipo'] == 'ingresso']
         # §5.5: un host che calcola gli ingressi di k+1 dalle uscite di k non blocca la macchina
-        self.reattivo = not usc or not ing or max(usc) + self.X <= self.vcpl + min(ing)
+        self.reattivo = not usc or not ing or max(usc) < self.vcpl + min(ing)
 
 
 class Fpga:
@@ -227,6 +257,7 @@ class Fpga:
                 self.K[c][posto][0] = v
         self.j = 0                                              # Vcycle nello stadio 0 (o il prossimo, da fermo)
         self.stato, self.pausa, self.pause = FERMO, 0, 0
+        self.corsa_n, self.avvio = 0, None                      # corsa in cui è; ciclo vero in cui parte la prossima
         self.effetti = defaultdict(list)                        # ciclo vero -> effetti visibili da quel ciclo
         self.arrivi_lotti = [i for i, x in enumerate(p.lotti) if x['a'] == f]
         self.attese = defaultdict(list)                         # ciclo -> lotti da aspettare prima di emettere
@@ -242,11 +273,14 @@ class Fpga:
                                        if n == 'XSEND' and v['slot'] in cas}
 
     def avvia(self):
-        self.t, self.stato, self.pausa = 0, CORSA, 0
+        self.t, self.stato, self.pausa, self.avvio = 0, CORSA, 0, None
+        self.corsa_n = self.m.corsa_n
+        self.raccolta = [{}, {}]                                # per k mod 2: lotto -> [k, {casella: valore}] (§5.1)
+        self.scritto = {}                                       # (c, fisico) -> (ciclo, Vcycle di chi scrive, e di chi prima)
         self.j0 = self.j
         self.volo, self.mvolo = {}, {}                          # (c, fisico) -> (emesso, si vede da), cicli logici
         self.colleg, self.arrivi = {}, {}                       # tempo vero: (n, nodo, direzione); (n, core)
-        self.fermate = {}                                       # Vcycle -> parola della fermata
+        self.fermate = [None, None]                             # per k mod 2: parola della fermata non ancora usata
         self.fatto = {i: (self.j0 - 1) for i in self.arrivi_lotti}   # ultimo Vcycle consegnato di ogni lotto
         for i in self.arrivi_lotti:
             if self.m.p.lotti[i]['tipo'] == 'ingresso' and self.m.fermi:
@@ -266,7 +300,8 @@ class Fpga:
         x = self.m.p.lotti[i]
         esige(k == self.fatto[i] + 1, f'lotto {i}: numero {k} fuori ordine')
         if x['tipo'] == 'fermata':
-            self.fermate[k] = valori[0]
+            esige(self.fermate[k & 1] is None, f'lotto {i}: fermata {k} sopra una non ancora usata')
+            self.fermate[k & 1] = valori[0]
         else:
             serve = k + 1 if x['tipo'] == 'stato' else k        # Vcycle che legge questi valori
             for z, val in zip(x['voci'], valori):
@@ -296,7 +331,8 @@ class Fpga:
             if fatto >= self.j0:
                 if self.fermata and self.fatto[self.fermata[0]] < fatto:
                     return self._pausa()
-                ferma = self.fermata and self.fermate[fatto] & self.m.maschera
+                ferma = self.fermata and self.fermate[fatto & 1] & self.m.maschera
+                self.fermate[fatto & 1] = None
                 if ferma or fatto - self.j0 + 1 == self.m.N:
                     if p.voli == 1:
                         self.j += 1
@@ -334,7 +370,18 @@ class Fpga:
         elif tipo == 'm':
             self.M[c][chi] = val
         else:
-            self.m.parte(self.f, chi, *val)
+            self._raccogli(chi, *val)
+
+    def _raccogli(self, casella, k, val):
+        """§5.1: un lotto parte quando ha tutte le parole del suo Vcycle; al più due raccolte aperte, scelte da k mod 2."""
+        for i in self.m.p.lotti_di[(self.f, casella)]:
+            voci = self.m.p.lotti[i]['voci']
+            di, x = self.raccolta[k & 1].setdefault(i, (k, {}))
+            esige(di == k and casella not in x, f'casella {casella} scritta due volte nel Vcycle {k}')
+            x[casella] = val
+            if len(x) == len(voci):
+                del self.raccolta[k & 1][i]
+                self.m.spedisci(i, k, [x[z['casella']] for z in voci])
 
     def _emetti(self, n):
         p = self.m.p
@@ -348,11 +395,12 @@ class Fpga:
             ultimo = u or (nome == 'LST' and p.voli == 2)
             if ultimo and self.j == self.j0:                    # §2.6: primo periodo della corsa
                 continue
-            self._esegui(n, T, c, nome, v, self.j - u)
+            self._esegui(n, T, c, nome, v, self.j - (1 if ultimo else 0))
 
     def _esegui(self, n, T, c, nome, v, k):
         p, f, L, j = self.m.p, self.f, self.m.p.L, self.j
         dove = f'FPGA {f} core {c} Vcycle {k} periodo {j} ciclo {self.t} {nome} {v}'
+        quali = {j, j - 1} if nome == 'LUT' and p.voli == 2 else {k}
 
         def leggi(campo):
             if campo not in v:
@@ -360,12 +408,19 @@ class Fpga:
             r = p.fisico(f, c, v[campo], j)
             da, a = self.volo.get((c, r), (-1, -1))             # al ciclo di emissione si legge ancora il vecchio
             esige(not da < T < a, f'{dove}: legge r{r} con una scrittura in volo')
+            # §2.5: un temporaneo, e il riporto di un posto di architettura, valgono solo nel Vcycle che li ha scritti
+            base = (f, c, r & ~1 if p.doppio(f, c, r) else r)
+            if base not in p.costanti and (campo == RIPORTO.get(nome) or base not in p.posti_stato):
+                if not (nome == 'LUT' and p.voli == 2 and j == self.j0):        # potrebbe essere dell'ultimo stadio
+                    quando, ora, prima = self.scritto.get((c, r), (0, set(), set()))
+                    esige(quali & (prima if quando == T else ora), f'{dove}: legge r{r}, non scritto in questo Vcycle')
             return self.V[c][r], self.C[c][r]
 
         def scrivi(core, r, val, dopo):
             r = p.fisico(f, core, r, j)
             esige(self.volo.get((core, r), (-1, -1))[1] <= T, f'{dove}: due effetti in volo su r{r} del core {core}')
             self.volo[(core, r)] = (T, T + dopo)
+            self.scritto[(core, r)] = (T, quali, self.scritto.get((core, r), (0, set()))[1])
             self.effetti[n + dopo].append(('r', core, r, val))
         (a, ca), (b, _), (cv, cc), (d, _) = (leggi(x) for x in 'abcd')
         if nome == 'LLD':
@@ -401,53 +456,62 @@ class Fpga:
 
 
 class Macchina:
-    """F FPGA, il trasporto e l'host. `corsa` fa N Vcycle (§2.6) e torna quando tutte le FPGA sono ferme."""
+    """F FPGA, il trasporto e l'host. `corsa` fa N Vcycle (§2.6) e torna quando tutte le FPGA sono ferme e l'host ha tutte
+    le uscite. `code`: 'lotto' (una coda per ogni lotto) o 'coppia' (una per mittente e destinatario, il minimo di §5.1).
+    `sfalsa`: ogni FPGA parte con un ritardo a caso fra 0 e `sfalsa` cicli."""
 
-    def __init__(self, prog, seme=0, ritardo=(1, 1), pause_a_caso=0.0):
+    def __init__(self, prog, seme=0, ritardo=(1, 1), pause_a_caso=0.0, code='lotto', sfalsa=0):
         self.p, self.rnd, self.ritardo, self.pause_a_caso = prog, random.Random(seme), ritardo, pause_a_caso
+        self.code, self.sfalsa = code, sfalsa
         self.fpga = [Fpga(self, f) for f in range(prog.F)]
-        self.n, self.corsa_n, self.viaggio = 0, 0, defaultdict(list)      # lotto -> [(arrivo, corsa, k, valori)]
+        self.n, self.corsa_n, self.in_corsa = 0, 0, False
+        self.viaggio = defaultdict(list)                        # coda -> [(arrivo, lotto, corsa, k, valori)]
+        self.transito = defaultdict(int)                        # (lotto, corsa) -> lotti partiti e non ancora entrati
 
     @property
     def j(self):
-        esige(len({x.j for x in self.fpga}) == 1 and all(x.stato == FERMO for x in self.fpga), 'FPGA non ferme insieme')
+        esige(not self.in_corsa, 'comando a motore non fermo (§6.1)')
+        esige(len({x.j for x in self.fpga}) == 1, 'FPGA non ferme insieme')
         return self.fpga[0].j
 
-    # ---- trasporto (§5.1): un lotto parte quando ha tutte le parole del suo Vcycle; ordine tenuto lotto per lotto
-    def parte(self, f, casella, k, val):
-        for i in self.p.lotti_di[(f, casella)]:
-            x = self.raccolta.setdefault((i, k), {})
-            esige(casella not in x, f'casella {casella} scritta due volte nel Vcycle {k}')
-            x[casella] = val
-            if len(x) == len(self.p.lotti[i]['voci']):
-                del self.raccolta[(i, k)]
-                self.spedisci(i, k, [x[z['casella']] for z in self.p.lotti[i]['voci']])
+    # ---- trasporto (§5.1)
+    def coda_di(self, i):
+        x = self.p.lotti[i]
+        return i if self.code == 'lotto' else (x['da'], x['a'])
 
     def spedisci(self, i, k, valori):
-        coda = self.viaggio[i]
+        coda = self.viaggio[self.coda_di(i)]
         quando = self.n + self.rnd.randint(*self.ritardo)
-        coda.append((max(quando, coda[-1][0] if coda else 0), self.corsa_n, k, valori))
+        coda.append((max(quando, coda[-1][0] if coda else 0), i, self.corsa_n, k, valori))
+        self.transito[(i, self.corsa_n)] += 1
+        esige(self.in_viaggio(i) <= self.p.Q, f'lotto {i}: più di Q in viaggio (§5.4)')
 
     def in_viaggio(self, i):
-        return sum(x[1] == self.corsa_n for x in self.viaggio[i])
+        return self.transito[(i, self.corsa_n)]
+
+    def host_legge(self):
+        """§5.5: l'host svuota sempre le uscite, qualunque altra cosa stia aspettando."""
+        return True
 
     def _trasporta(self):
-        for i, coda in self.viaggio.items():
-            x = self.p.lotti[i]
+        for coda in self.viaggio.values():
             while coda and coda[0][0] <= self.n:
-                _q, corsa, k, valori = coda[0]
-                if corsa != self.corsa_n:                       # §5.6: lotto di una corsa finita, si butta
-                    coda.pop(0)
-                    continue
+                _q, i, corsa, k, valori = coda[0]
+                x = self.p.lotti[i]
                 if x['a'] == 'host':
-                    self.uscite.setdefault(k, {}).update((tuple(z['uscita']), v) for z, v in zip(x['voci'], valori))
-                    self.mancano_uscite[k] = self.mancano_uscite.get(k, self.n_uscite) - 1
+                    if not self.host_legge():
+                        break
+                    if corsa == self.corsa_n:                   # §5.6: le altre sono del Vcycle buttato
+                        self.uscite.setdefault(k, {}).update((tuple(z['uscita']), v) for z, v in zip(x['voci'], valori))
+                        self.mancano_uscite[k] = self.mancano_uscite.get(k, self.n_uscite) - 1
                 else:
                     g = self.fpga[x['a']]
-                    if g.stato == FERMO or not g.puo_accettare(i, k):
-                        break
-                    g.consegna(i, k, valori)
+                    if corsa >= g.corsa_n:                      # §5.6: un lotto di una corsa vecchia si butta
+                        if g.stato == FERMO or corsa > g.corsa_n or not g.puo_accettare(i, k):
+                            break                               # da ferma non entra niente
+                        g.consegna(i, k, valori)
                 coda.pop(0)
+                self.transito[(i, corsa)] -= 1
 
     # ---- corsa (§2.6)
     def corsa(self, N, ingressi=None, maschera=0, reattivo=None):
@@ -458,90 +522,150 @@ class Macchina:
         esige(reattivo is None or p.reattivo or N == 1, 'host reattivo con un programma che non lo regge (§5.5)')
         self.N, self.maschera, self.fermi = N, maschera, ingressi is None and reattivo is None
         self.corsa_n += 1
-        self.uscite, self.mancano_uscite, self.raccolta = {}, {}, {}
+        self.in_corsa = True
+        self.uscite, self.mancano_uscite = {}, {}
         self.n_uscite = sum(x['tipo'] == 'uscita' for x in p.lotti)
+        arrivi = [i for i, x in enumerate(p.lotti) if x['tipo'] == 'ingresso']
         for g in self.fpga:
-            g.avvia()
-        prossimo, fermo_da, prima = j0, 0, None
-        while any(g.stato != FERMO for g in self.fpga):
-            # l'host dà gli ingressi da j0 a j0 + N compreso: l'ultimo gruppo serve al Vcycle buttato (§2.6)
-            while not self.fermi and prossimo <= j0 + N * (p.voli - 1) + (N - 1) * (2 - p.voli):
-                if prossimo == j0 + N:                          # gruppo in più: qualunque valore (§5.5)
+            g.avvio = self.n + self.rnd.randint(0, self.sfalsa)
+        self.prossimo, self.ultimo = j0, j0 + N + p.voli - 2    # gruppi da mandare: con V = 2 uno in più (§5.5)
+        fermo_da, prima = 0, None
+        while any(g.stato != FERMO or g.avvio is not None for g in self.fpga):
+            while not self.fermi and self.prossimo <= self.ultimo and all(self.in_viaggio(i) < p.Q for i in arrivi):
+                k = self.prossimo
+                if k == j0 + N:                                 # gruppo in più: qualunque valore (§5.5)
                     val = {q: self.rnd.getrandbits(x['w']) for q, x in p.ingressi.items()}
-                elif reattivo and prossimo > j0:
-                    if self.mancano_uscite.get(prossimo - 1, self.n_uscite):
+                elif reattivo and k > j0:
+                    if self.mancano_uscite.get(k - 1, self.n_uscite):
                         break
-                    val = reattivo(prossimo, self.uscite.get(prossimo - 1, {}))
+                    val = reattivo(k, self.uscite.get(k - 1, {}))
                 else:
-                    val = (reattivo(prossimo, None) if reattivo else ingressi(prossimo))
-                for i, x in enumerate(p.lotti):
-                    if x['tipo'] == 'ingresso':
-                        self.spedisci(i, prossimo, [val[z['ingresso'][0]] >> 16 * z['ingresso'][1] & M16
-                                                    for z in x['voci']])
-                prossimo += 1
+                    val = (reattivo(k, None) if reattivo else ingressi(k))
+                for i in arrivi:
+                    self.spedisci(i, k, [self._parola_ingresso(val, *z['ingresso']) for z in p.lotti[i]['voci']])
+                self.prossimo += 1
             self._trasporta()
             for g in self.fpga:
+                if g.avvio is not None and self.n >= g.avvio:
+                    g.avvia()
                 g.passo(self.n)
             self.n += 1
-            ora = tuple((g.stato, g.j, g.t) for g in self.fpga)
+            ora = tuple((g.stato, g.j, g.t if g.corsa_n else 0) for g in self.fpga)
             fermo_da = fermo_da + 1 if ora == prima else 0
             prima = ora
-            esige(fermo_da < 50 * (self.ritardo[1] + p.L + p.hmax + p.vcpl + 10), f'macchina bloccata: {ora}')
+            esige(fermo_da < 50 * (self.ritardo[1] + p.L + p.hmax + p.vcpl + self.sfalsa + 10), f'macchina bloccata: {ora}')
+        self.in_corsa = False
         fine = self.j
-        while any(self.in_viaggio(i) for i, x in enumerate(p.lotti) if x['tipo'] == 'uscita'):
+        while any(self.mancano_uscite.get(k, self.n_uscite) for k in range(j0, fine)):     # §5.6: l'host le aspetta tutte
             self._trasporta()
             self.n += 1
         return {k: v for k, v in self.uscite.items() if k < fine}          # §5.5: le altre sono del Vcycle buttato
+
+    def passa(self, cicli):
+        """passa tempo vero a motore fermo: i lotti ancora in viaggio bussano (§5.2)."""
+        self.j                                                  # a motore non fermo è un errore
+        for _ in range(cicli):
+            self._trasporta()
+            self.n += 1
+
+    def _parola_ingresso(self, val, nome, q):
+        esige(0 <= val[nome] < 1 << self.p.ingressi[nome]['w'], f'{nome}: ingresso più largo di {self.p.ingressi[nome]["w"]} bit')
+        return val[nome] >> 16 * q & M16
 
     # ---- porta dell'host a motore fermo (§6)
     def _posto(self, f, c, r, fase):
         return r | (fase & 1) if self.p.doppio(f, c, r) else r
 
     def leggi_registro(self, nome, copia=None):
+        if nome in self.p.pacchi:                               # §6.3: un pezzo di un registro impacchettato
+            x = self.p.pacchi[nome]
+            return self.leggi_registro(x['registro'], copia) >> x['bit'] & (1 << x['w']) - 1
         x = self.p.registri[nome]
-        return self._valore(x['padrone'] if copia is None else x['copie'][copia], self.j)
+        return self._valore(nome, x['padrone'] if copia is None else x['copie'][copia], x['w'], self.j)
 
     def leggi_uscita(self, nome):
-        return self._valore(self.p.uscite[nome]['parole'], self.j - 1)
+        x = self.p.uscite[nome]
+        return self._valore(nome, x['parole'], x['w'], self.j - 1)
 
-    def _valore(self, posti, fase):
-        return sum(self.fpga[f].V[c][self._posto(f, c, r, fase)] << 16 * i for i, (f, c, r) in enumerate(posti))
+    def _valore(self, nome, posti, w, fase):
+        v = sum(self.fpga[f].V[c][self._posto(f, c, r, fase)] << 16 * i for i, (f, c, r) in enumerate(posti))
+        esige(v >> w == 0, f'{nome}: bit accesi sopra la larghezza {w} (ISA v2 §6)')
+        return v
 
-    def scrivi_registro(self, nome, val):
+    def _scrivi(self, nome, val):
         """§6.3: padrone, copie e cassette, tutti nella copia di j."""
+        if nome in self.p.pacchi:
+            x = self.p.pacchi[nome]
+            esige(0 <= val < 1 << x['w'], f'{nome}: deposito più largo di {x["w"]} bit')
+            resto = self.leggi_registro(x['registro']) & ~((1 << x['w']) - 1 << x['bit'])
+            return self._scrivi(x['registro'], resto | val << x['bit'])
         x, j = self.p.registri[nome], self.j
+        esige(0 <= val < 1 << x['w'], f'{nome}: deposito più largo di {x["w"]} bit')
         for posti in [x['padrone']] + x['copie']:
-            for i, (f, c, r) in enumerate(posti):
-                q = self._posto(f, c, r, j)
-                self.fpga[f].V[c][q], self.fpga[f].C[c][q] = val >> 16 * i & M16, 0
+            self._scrivi_posti(posti, val, j)
         for i, f, c, posto in x['cassette']:
             self.fpga[f].K[c][posto][j & 1] = val >> 16 * i & M16
 
+    def _scrivi_posti(self, posti, val, fase):
+        for i, (f, c, r) in enumerate(posti):
+            q = self._posto(f, c, r, fase)
+            self.fpga[f].V[c][q], self.fpga[f].C[c][q] = val >> 16 * i & M16, 0
+
+    def deposita(self, registri=(), memorie=()):
+        """§6.3: registri {nome: valore} e memorie {(nome, voce): valore}; poi ricalcola i registri derivati."""
+        for n, v in dict(registri).items():
+            self._scrivi(n, v)
+        for (n, i), v in dict(memorie).items():
+            x = self.p.memorie[n]
+            self.leggi_memoria(n)                               # a motore non fermo è un errore
+            esige(0 <= i < x['profondita'] and 0 <= v < 1 << x['w'], f'{n}[{i}]: deposito fuori misura')
+            self.fpga[x['fpga']].M[x['core']][x['base'] + i] = v
+        for d in self.p.derivati:                               # nell'ordine del file: una catena torna
+            x = self.p.memorie[d['memoria']]
+            ind = self._valuta(d)
+            self._scrivi(d['registro'], self.leggi_memoria(d['memoria'])[ind] if ind < x['profondita'] else 0)
+
+    def _valuta(self, d):
+        """l'indirizzo di un registro derivato, calcolato dall'host sullo stato letto per nome."""
+        V = []
+        val = lambda a: V[a[1]] if a[0] == 'n' else (self.leggi_registro(a[1]) if a[0] == 'r' else a[1], 0)
+        for op, cost, args in d['nodi']:
+            a = [val(x) for x in args] + [(0, 0)] * 4
+            V.append(alu(op, cost, a[0][0], a[1][0], a[2][0], a[3][0], a[2][1], a[0][1], d['tabella']))
+        return val(d['indirizzo'])[0]
+
     def scrivi_ingressi_fermi(self, valori):
         """§5.5: per una corsa a ingressi fermi l'host scrive tutte e due le copie."""
-        self.j
+        self.j                                                  # a motore non fermo è un errore
         for x in self.p.lotti:
             if x['tipo'] == 'ingresso':
                 for z in x['voci']:
                     for c, posto in z['posti']:
-                        w = valori[z['ingresso'][0]] >> 16 * z['ingresso'][1] & M16
+                        w = self._parola_ingresso(valori, *z['ingresso'])
                         self.fpga[x['a']].K[c][posto][:] = [w, w]
 
     def leggi_memoria(self, nome):
+        self.j                                                  # a motore non fermo è un errore
         x = self.p.memorie[nome]
-        return self.fpga[x['fpga']].M[x['core']][x['base']:x['base'] + x['profondita']]
+        v = self.fpga[x['fpga']].M[x['core']][x['base']:x['base'] + x['profondita']]
+        esige(all(y >> x['w'] == 0 for y in v), f'{nome}: bit accesi sopra la larghezza {x["w"]}')
+        return v
 
     def fotografia(self):
-        """§6.4: il numero del prossimo Vcycle, i registri per nome e le memorie. Niente altro."""
+        """§6.4: il numero del prossimo Vcycle, i registri e le uscite per nome, le memorie. Niente altro."""
         return {'j': self.j, 'registri': {n: self.leggi_registro(n) for n in self.p.registri},
+                'uscite': {n: self.leggi_uscita(n) for n in self.p.uscite} if self.j else {},
                 'memorie': {n: list(self.leggi_memoria(n)) for n in self.p.memorie}}
 
     def ripristina(self, foto):
-        self.j
+        """§6.4: prima j, perché i depositi vanno nella copia di j. I derivati sono registri con un nome: già giusti."""
+        self.j                                                  # a motore non fermo è un errore
         for g in self.fpga:
             g.j = foto['j']
         for n, v in foto['registri'].items():
-            self.scrivi_registro(n, v)
+            self._scrivi(n, v)
+        for n, v in foto['uscite'].items():
+            self._scrivi_posti(self.p.uscite[n]['parole'], v, foto['j'] - 1)
         for n, v in foto['memorie'].items():
             x = self.p.memorie[n]
             self.fpga[x['fpga']].M[x['core']][x['base']:x['base'] + x['profondita']] = v

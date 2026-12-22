@@ -1,8 +1,14 @@
 # Secondo modo dei conti di conti_v4.py: in cicli invece che in microsecondi.
 BEGIN {
   f = 250; n = split("4450 5040", v, " "); split("3.56 7.51", t, " ")
-  w = 5632 * 8 / 16 / 96
-  printf "XRCV per core per Vcycle, almeno: %.1f\n", w
+  # colonna più pesante della matrice dopo A2: si sommano le righe e si prende il massimo
+  m[0] = "0 432 261 356 261 261 270 261"; m[1] = "353 0 252 292 252 252 260 252"; m[2] = "292 292 0 332 292 292 300 292"
+  m[3] = "624 619 619 0 623 619 625 619"; m[4] = "272 272 272 317 0 416 332 272"; m[5] = "265 265 265 305 313 0 273 265"
+  m[6] = "451 451 451 491 465 451 0 451"; m[7] = "335 335 335 376 335 335 344 0"
+  for (i = 0; i < 8; i++) { split(m[i], r, " "); for (j = 1; j <= 8; j++) somma[j] += r[j] }
+  for (j = 1; j <= 8; j++) if (somma[j] > peso) peso = somma[j]
+  w = peso / 96
+  printf "parole verso la FPGA più carica: %d; XRCV per core per Vcycle, almeno: %.1f\n", peso, w
   printf "XRCV sul periodo: %.2f-%.2f %%\n", w / v[2] * 100, w / v[1] * 100
   for (i = 1; i <= n; i++) for (j = 1; j <= 2; j++) {
     c = t[j] * f; x = int(c + 0.5)

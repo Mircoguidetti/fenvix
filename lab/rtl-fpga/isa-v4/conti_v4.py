@@ -4,13 +4,12 @@ MHZ = 250                                   # ipotesi di clock della fase 2 (non
 CORE = 96                                   # core per FPGA, k 96
 VCPL = (4450, 5040)                         # MISURATO, fase3a/a2/RISULTATI-A2.md sez. 2, A2 (a) a k 96
 TX = (3.56, 7.51)                           # STIMATO, stesso file sez. 2, t_x con 8 FPGA dopo A2 (µs)
-LETTORE = 5632                              # MISURATO, byte per ciclo del lettore più carico dopo A2 (a blocchi da 64 B)
+PAROLE = 432 + 292 + 619 + 272 + 265 + 451 + 335        # MISURATO, stesso file sez. 2: parole verso la FPGA 1, la più carica
 L = 14
 EURO_H = 0.8064 / 1.0855 * 1.22             # m7i.4xlarge con IVA, PIANO-v4.md sez. 6 (fase 0, voce D) e CONTROLLO.md N2
 
-parole = LETTORE // 2
-print(f'XRCV per core per Vcycle, almeno: {parole / CORE:.1f}')
-print(f'XRCV sul periodo: {100 * parole / CORE / VCPL[1]:.2f}-{100 * parole / CORE / VCPL[0]:.2f} %')
+print(f'parole verso la FPGA più carica: {PAROLE}; XRCV per core per Vcycle, almeno: {PAROLE / CORE:.1f}')
+print(f'XRCV sul periodo: {100 * PAROLE / CORE / VCPL[1]:.2f}-{100 * PAROLE / CORE / VCPL[0]:.2f} %')
 for v in VCPL:
     for t in TX:
         T, X = v / MHZ, round(t * MHZ)
