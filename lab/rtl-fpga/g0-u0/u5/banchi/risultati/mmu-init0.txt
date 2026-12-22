@@ -1,0 +1,1 @@
+mmu con la RAM a 0 nel convertitore di N5: ERRORE: registro x_ct_mmu_iutlb/x_ct_mmu_iplru/refill_num_index: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --public-flat-rw) MEMORIA: uscita 2, 177.2 s, massimo RSS 5045 MiB 
