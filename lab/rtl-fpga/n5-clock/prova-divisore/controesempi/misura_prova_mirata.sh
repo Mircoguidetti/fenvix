@@ -7,6 +7,10 @@
 # pm_mem_*: memorie tenute intere con un elemento scritto solo con costanti (devono passare con 0 differenze).
 # pm_d6_*, pm_c56_2_*: rilievo del revisore esterno (gstack/58): `line con un commento prima sulla stessa riga o
 # dentro una macro (devono fermarsi; con il convertitore di 7065644b danno un valore sbagliato in silenzio).
+# Giro 2 (gstack/59, gstack/60), devono fermarsi e con 7065644b danno un valore sbagliato in silenzio: pm_cr_*: un \r
+# senza \n dopo (circt-verilog lo conta come fine riga, Verilator no); pm_nome_V_*: nomi che cominciano con __V
+# (saltati come variabili di Verilator); pm_d6_include_solo_circt/: `line in un file incluso solo dentro
+# `ifndef VERILATOR (cartella: q.v e y.vh).
 # Ogni file deve fermarsi o passare con 0 differenze. Convertitore v2 + confronto con Verilator (prova2.py, modi
 # v2 e v0, semi 3 e 5, 200 tick attivi).
 # Uso (dalla radice del repo, dopo source $FNX_STRUMENTI/ambiente.sh): bash .../misura_prova_mirata.sh
@@ -22,12 +26,24 @@ sys.path.insert(0, sys.argv[1])
 import prova2 as P, banco2 as B2
 C = sys.modules["converti"]
 reset = [x for x in sys.argv[4].split(",") if x]
+import shutil
 with tempfile.TemporaryDirectory(prefix="n5_pc_") as cart:
-    f = os.path.join(cart, "q.v")
-    with open(sys.argv[2]) as h:
-        testo = h.read()
-    with open(f, "w") as h:
-        h.write(testo.replace("@SELF@", f))
+    # i file si copiano byte per byte (un \r da solo deve restare: rilievo di gstack/60); una cartella si copia
+    # intera e il file principale è q.v; @SELF@ = percorso di q.v, @DIR@ = cartella
+    d = os.path.join(cart, "src")
+    if os.path.isdir(sys.argv[2]):
+        shutil.copytree(sys.argv[2], d)
+    else:
+        os.makedirs(d)
+        shutil.copy(sys.argv[2], os.path.join(d, "q.v"))
+    f = os.path.join(d, "q.v")
+    for radice, _c, nomi in os.walk(d):
+        for x in nomi:
+            q = os.path.join(radice, x)
+            with open(q, "rb") as h:
+                testo = h.read()
+            with open(q, "wb") as h:
+                h.write(testo.replace(b"@SELF@", f.encode()).replace(b"@DIR@", d.encode()))
     lavoro = os.path.join(cart, "lavoro")
     os.makedirs(lavoro)
     try:
@@ -54,4 +70,11 @@ pm_mem_elemento_costante.v q
 pm_d6_commento_prima_di_line.v q rst_n clk=2
 pm_c56_2_commento_prima_di_line.v q rst_n clk=2
 pm_d6_line_in_macro.v q rst_n clk=2
+pm_cr_d6.v q rst_n clk=2
+pm_cr_commento.v q - clk=2
+pm_nome_V_array.v q - clk=2
+pm_nome_V_registro.v q - clk=2
+pm_nome_V_c56_3.v cima - clk=2
+pm_nome_V_r55_varianti.v t - clk=2
+pm_d6_include_solo_circt q rst_n clk=2
 LISTA

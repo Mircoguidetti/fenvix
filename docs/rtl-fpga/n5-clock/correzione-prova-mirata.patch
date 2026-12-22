@@ -1,6 +1,19 @@
 --- a/lab/rtl-fpga/fase1/fnxir/converti.py	2026-12-22 13:53:29.698250573 +0000
-+++ b/lab/rtl-fpga/fase1/fnxir/converti.py	2026-12-22 19:51:31.048282063 +0000
-@@ -858,7 +858,7 @@
++++ b/lab/rtl-fpga/fase1/fnxir/converti.py	2026-12-22 21:23:34.879695177 +0000
+@@ -831,6 +831,12 @@
+ 
+ 
+ def mlir_da_verilog(file_v, top, definizioni=()):
++    strani = righe_contate_diverse(file_v, definizioni)
++    if strani:
++        raise ErroreConversione(
++            f"carattere di fine riga che circt-verilog e Verilator contano in modo diverso (\\r senza \\n dopo, "
++            f"\\v o \\f) in {', '.join(os.path.basename(x) for x in strani[:5])}: i due strumenti possono leggere "
++            f"un testo diverso; usare \\n o \\r\\n come fine riga")
+     trovati, estensioni, senza_iniziale = valori_iniziali_non_supportati(file_v, top, definizioni)
+     if estensioni:
+         raise ErroreConversione(
+@@ -858,7 +864,7 @@
      _ferma_se_cicli(prima_di_deseq)
      if senza_iniziale and (senza_iniziale["array"] or senza_iniziale["candidati"]):
          moduli = _moduli_hw(_hw_per_moduli(pulito))
@@ -9,7 +22,22 @@
          if tolte_mem:
              raise ErroreConversione(
                  f"costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria "
-@@ -984,6 +984,8 @@
+@@ -968,9 +974,12 @@
+             continue
+         visti.add(n.get("addr"))
+         w = scritte.get(n.get("addr"), set())
+-        if "fronte" not in w or n.get("hasUserInit") or str(n.get("name", "")).startswith("__V") \
++        if "fronte" not in w or n.get("hasUserInit") \
++                or str(n.get("origName", n.get("name", ""))).startswith("__V") \
+                 or n.get("varType") not in ("VAR", "PORT"):
+-            # __V...: variabili fatte da Verilator, non nel testo
++            # __V...: variabili fatte da Verilator, non nel testo. Si guarda origName: una variabile dell'utente
++            # chiamata `__Vx` ha name "__Vx" ma origName "___05FVx" (Verilator 5.054, MISURATO dai revisori del
++            # giro 2 della prova mirata, gstack/59 e gstack/60: con name era saltata e passava sbagliata)
+             continue
+         nome = n.get("origName", n.get("name", "?"))
+         tipo = _tipo(per_indirizzo, n).get("type")
+@@ -984,6 +993,8 @@
          if tipo == "UNPACKARRAYDTYPE":
              voce["elementi"] = _elementi(per_indirizzo, n)
              voce["larghezza"] = _larghezza_elemento(per_indirizzo, n)
@@ -18,7 +46,7 @@
              risultato["array"].append(voce)
          elif tipo in _TIPI_REGISTRO:
              if tipo in ("BASICDTYPE", "ENUMDTYPE") and w <= {"fronte", "fronte_ff"} and "fronte_ff" in w \
-@@ -1011,6 +1013,38 @@
+@@ -1011,6 +1022,38 @@
      return n
  
  
@@ -57,7 +85,7 @@
  def _larghezza_elemento(per_indirizzo, var):
      """Larghezza in bit di un elemento di un array unpacked (tipo base), None se non si legge."""
      tipo = _tipo(per_indirizzo, var)
-@@ -1388,10 +1422,28 @@
+@@ -1388,10 +1431,28 @@
      return sorted({f"{c['modulo']}.{c['nome']} ({c['loc']})" for c in restano})
  
  
@@ -89,7 +117,7 @@
      testo = _esegui([_strumento("circt-opt"), *[x for x in PASSI_CIRCT_OPT if x != "--hw-flatten-modules"],
                       "--mlir-print-debuginfo"], pulito)
      alias = {}
-@@ -1402,7 +1454,7 @@
+@@ -1402,7 +1463,7 @@
          loc = loc.strip()
          if loc in alias and profondita < 20:
              return punto(alias[loc], profondita + 1)
@@ -98,7 +126,7 @@
          if m:
              return m.group(1)
          m = re.match(r'(?:fused(?:<[^>]*>)?\[)?\s*(#loc\d*)', loc)
-@@ -1419,21 +1471,60 @@
+@@ -1419,21 +1480,60 @@
              p = punto(r.group(3))
              nome = _nome_da_loc(p) if p else None
              if nome:
@@ -164,7 +192,7 @@
      tolte = set()
      per_modulo = {}
      for a in sonda["array"]:
-@@ -1448,7 +1539,8 @@
+@@ -1448,7 +1548,8 @@
          uguale = next((b for b in lista if b["nome"] == a["nome"]), None)
          if uguale is None:
              lista.append(dict(a))
@@ -174,7 +202,7 @@
              uguale["elementi"] = None
      elementi = None
      for modulo, arr in per_modulo.items():
-@@ -1471,16 +1563,34 @@
+@@ -1471,16 +1572,93 @@
              mancano = [a for a in arr if a["nome"] not in nomi_array]
              if mancano and elementi is None:
                  elementi = _elementi_per_nome(pulito)
@@ -193,11 +221,70 @@
      return sorted(tolte)
  
  
++_CARATTERI_RIGA = re.compile(rb"\r(?!\n)|[\x0b\x0c]")
++
++
++def _file_del_design(file_v):
++    """I file che circt-verilog può leggere: quelli dati e i file nominati da un `include "..." con il percorso
++    scritto (relativo al file che include o alle cartelle di inclusione, cioè le cartelle dei file dati:
++    _argomenti_circt_verilog), anche dentro rami `ifdef, letti di seguito. Se un `include ha il nome dato da una
++    macro o fra < >, si aggiungono tutti i file di testo (senza byte 0) direttamente nelle cartelle di inclusione."""
++    cartelle = sorted({os.path.dirname(os.path.abspath(x)) for x in file_v})
++    trovati = {os.path.realpath(x) for x in file_v}
++    da_leggere, incerto = list(trovati), False
++    while da_leggere:
++        f = da_leggere.pop()
++        try:
++            with open(f, "rb") as h:
++                testo = h.read(50_000_000)
++        except OSError:
++            continue
++        for m in re.finditer(rb'`include\s*("([^"\n]+)"|.)', testo):
++            if m.group(2) is None:
++                incerto = True
++                continue
++            nome = m.group(2).decode("utf-8", "surrogateescape")
++            for base in [os.path.dirname(f), *cartelle]:
++                q = os.path.realpath(os.path.join(base, nome))
++                if os.path.isfile(q) and q not in trovati:
++                    trovati.add(q)
++                    da_leggere.append(q)
++    if incerto:
++        for c in cartelle:
++            for x in sorted(os.listdir(c)):
++                q = os.path.realpath(os.path.join(c, x))
++                try:
++                    if os.path.isfile(q) and os.path.getsize(q) < 5_000_000:
++                        with open(q, "rb") as h:
++                            if b"\x00" not in h.read():
++                                trovati.add(q)
++                except OSError:
++                    continue
++    return sorted(trovati)
++
++
++def righe_contate_diverse(file_v, definizioni=()):
++    """Prova mirata del 22/12, giro 2 (revisore esterno gstack/60, MISURATO): circt-verilog conta un `\r` senza
++    `\n` dopo come fine riga, Verilator no; così un `//` commenta per Verilator del testo che circt-verilog legge
++    come codice (due circuiti diversi) e le posizioni si spostano solo per circt-verilog (D6 aggirato). Per prudenza
++    anche i caratteri \v e \f. Restituisce i file (e le definizioni -D) che li hanno."""
++    trovati = [f"-D{d}" for d in definizioni if _CARATTERI_RIGA.search(str(d).encode("utf-8", "surrogateescape"))]
++    for f in _file_del_design(file_v):
++        try:
++            with open(f, "rb") as h:
++                if _CARATTERI_RIGA.search(h.read(50_000_000)):
++                    trovati.append(f)
++        except OSError:
++            continue
++    return trovati
++
++
 +def _posizioni_sicure(file_v, definizioni=()):
 +    """Le posizioni di circt-verilog indicano il testo vero? No se un file ha una direttiva `line (sposta le
 +    posizioni: revisori dei giri 13 e 14 e del piano C) o un `include (i file inclusi non si leggono qui), o se una
-+    definizione -D contiene `line. Si cerca `line in tutto il testo (anche dentro macro e commenti: prudente)."""
-+    if any("`line" in str(d) for d in definizioni):
++    definizione -D contiene `line o `include. Si cerca `line in tutto il testo (anche dentro macro e commenti:
++    prudente), e anche l'operatore `` delle macro (giro 2 della prova mirata)."""
++    if any("`line" in str(d) or "`include" in str(d) or "``" in str(d) for d in definizioni):
 +        return False
 +    for f in file_v:
 +        try:
@@ -205,7 +292,7 @@
 +                testo = h.read()
 +        except OSError:
 +            return False
-+        if re.search(r"`line\b", testo) or re.search(r"`include\b", testo):
++        if re.search(r"`line\b", testo) or re.search(r"`include\b", testo) or "``" in testo:
 +            return False
 +    return True
 +
@@ -214,7 +301,7 @@
      cicli = processi_con_ciclo(prima_di_deseq)
      if cicli:
 --- a/lab/rtl-fpga/n5-clock/fnxir2/forme_negedge.py	2026-12-22 13:53:51.875794441 +0000
-+++ b/lab/rtl-fpga/n5-clock/fnxir2/forme_negedge.py	2026-12-22 19:43:11.450477544 +0000
++++ b/lab/rtl-fpga/n5-clock/fnxir2/forme_negedge.py	2026-12-22 21:14:18.047767042 +0000
 @@ -14,8 +14,8 @@
  di Verilator e di circt-verilog possono non coincidere, e due variabili diverse possono avere la stessa chiave (D6
  aggirato, rilievo di gstack del giro 14). Se per il registro non c'è nessun blocco con il suo nome, la conversione
@@ -226,7 +313,7 @@
  con la stessa variabile scritta in modo diverso e le stesse posizioni) non si vede.
  """
  import json
-@@ -196,14 +196,22 @@
+@@ -196,14 +196,27 @@
      # Revisori del piano C (gstack/55, gstack/56): con una direttiva `line le posizioni di Verilator e di circt-verilog
      # possono indicare due variabili diverse anche con nome e modulo controllati (`line in un ramo di `ifdef
      # VERILATOR`): se un file del design ne ha una, D2/D6 non si possono controllare e la conversione si ferma.
@@ -235,19 +322,25 @@
 +    # `/**/` prima della direttiva sulla stessa riga, o la direttiva dentro una macro, davano un valore sbagliato in
 +    # silenzio). Si cerca `line in tutto il testo di ogni file letto da Verilator (anche fuori dalle cartelle del
 +    # design), e anche l'operatore `` delle macro (una direttiva costruita incollando pezzi) e le definizioni -D.
-+    sospetti = [f"-D{d}" for d in definizioni if "`line" in str(d) or "``" in str(d)]
++    # Giro 2 della prova mirata (gstack/59): un file incluso solo dentro `ifndef VERILATOR non lo legge Verilator, e
++    # il suo `line non si vedeva: ogni `include (anche in una macro o in una -D) ferma D2/D6 come `line; e un \r
++    # senza \n dopo (gstack/60) sposta le righe solo per circt-verilog (la conversione lo ferma già, qui per
++    # prudenza).
++    sospetti = [f"-D{d}" for d in definizioni if "`line" in str(d) or "``" in str(d) or "`include" in str(d)]
 +    for v in meta.values():
 +        rp = os.path.realpath(str(v.get("realpath", "")))
          try:
-             with open(rp, encoding="utf-8", errors="surrogateescape") as f:
+-            with open(rp, encoding="utf-8", errors="surrogateescape") as f:
 -                if re.search(r"(?m)^[ \t]*`line\b", f.read()):
 -                    forme[LINE] = os.path.basename(rp)
 -                    break
++            with open(rp, encoding="utf-8", errors="surrogateescape", newline="") as f:
 +                testo = f.read()
          except OSError:
 -            pass
 +            continue
-+        if re.search(r"`line\b", testo) or "``" in testo:
++        if re.search(r"`line\b", testo) or "``" in testo or re.search(r"`include\b", testo) \
++                or re.search(r"\r(?!\n)|[\x0b\x0c]", testo):
 +            sospetti.append(os.path.basename(rp))
 +    if sospetti:
 +        forme[LINE] = sorted(set(sospetti))[0]
@@ -255,15 +348,15 @@
  
  
 --- a/lab/rtl-fpga/n5-clock/fnxir2/converti2.py	2026-12-22 13:53:51.876463620 +0000
-+++ b/lab/rtl-fpga/n5-clock/fnxir2/converti2.py	2026-12-22 19:43:21.773247680 +0000
++++ b/lab/rtl-fpga/n5-clock/fnxir2/converti2.py	2026-12-22 21:14:18.048827393 +0000
 @@ -239,8 +239,8 @@
          linea = self.forme_negedge.get(("`line",))
          if linea:
              raise ErroreConversione(f"registro {nome}: discesa o reset attivo basso in un design con la direttiva "
 -                                    f"`line ({linea}): le posizioni del sorgente non si possono controllare (D2/D6); "
 -                                    f"togliere la direttiva")
-+                                    f"`line o con l'operatore `` delle macro ({linea}): le posizioni del sorgente non si "
-+                                    f"possono controllare (D2/D6); togliere la direttiva")
++                                    f"`line, `include o con l'operatore `` delle macro ({linea}): le posizioni del sorgente "
++                                    f"non si possono controllare (D2/D6); togliere la direttiva")
          voci_chiave = [v if len(v) == 3 else (v[0], v[1], None)
                         for v in self.forme_negedge.get(_posizione(op.loc)) or []]
          proprio = nome.rsplit("/", 1)[-1]

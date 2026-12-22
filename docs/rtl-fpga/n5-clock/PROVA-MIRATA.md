@@ -22,13 +22,13 @@ Verificato (MISURATO, numeri nel file dei risultati `lab/rtl-fpga/n5-clock/fuzz/
   26 su 1000 `vicine` per la regola `` `line `` con discesa o reset attivo basso, 2 su 1000 `vicine` e 8 su 300
   `bersaglio` per le copie di grandezza diversa, e ogni elemento di una memoria piccola scritto a pezzi di bit (anche
   solo con dati).
-- La revisione del primo giro (gstack/57, gstack/58) ha trovato un errore CRITICO nel convertitore di oggi (sezione
-  3.4): una direttiva `` `line `` dopo un commento sulla stessa riga, o dentro una macro, aggira la regola D6 e dà un
-  valore sbagliato in silenzio. Corretto nella correzione preparata (sezione 4); nel ramo il convertitore lo ha
-  ancora.
+- La revisione ha trovato nel convertitore del ramo 4 forme che danno un valore sbagliato in silenzio (sezione
+  3.4): `` `line `` dopo un commento o dentro una macro (giro 1), un `\r` senza `\n` dopo, un nome che comincia con
+  `__V`, `` `line `` in un file incluso solo dentro `` `ifndef VERILATOR `` (giro 2). Tutte si fermano con la
+  correzione preparata (sezione 4); nel ramo il convertitore le ha ancora.
 - Correzione preparata (non nel ramo, patch `docs/rtl-fpga/n5-clock/correzione-prova-mirata.patch`):
   43 casi giusti su 200 `bersaglio2` (elemento scritto a pezzi con dati) passano uguali a Verilator invece di
-  fermarsi; 0 valori sbagliati su 1900 casi delle 5 famiglie; i 3 file del revisore si fermano; test della fase 1,
+  fermarsi; 0 valori sbagliati su 1900 casi delle 5 famiglie; i 10 file dei revisori si fermano; test della fase 1,
   PicoRV32 (stesso file .fnx di prima di N5, 72a19ad2…), prove N5, casi Q5, controesempi dei giri 8-14, del piano C e
   della prova mirata uguali a prima, salvo il testo di 2 fermate.
 
@@ -44,6 +44,11 @@ NON verificato:
   producono).
 - Le direttive `` `line `` costruite in un modo che non lascia la parola `line` né l'operatore ``` `` ``` nel testo:
   non se ne conosce uno, ma non si è cercato oltre.
+- Un `` `include `` con il nome dato da una macro che punta fuori dalle cartelle di inclusione: per il controllo del
+  `\r` (punto 4 della sezione 4) quel file non si legge.
+- Le corse a caso con la correzione sono state fatte prima delle correzioni del giro 2 (tranne 200 casi
+  `bersaglio2` e 200 `mem` rifatti dopo, sezione 4): le correzioni del giro 2 cambiano solo i design con `\r`,
+  `\v`, `\f`, `` `include `` o nomi `__V…`, che i generatori non producono.
 - Che le direttive `` `line `` siano lette nello stesso modo da circt-verilog e da Verilator: è il motivo per cui
   la regola di oggi ferma ogni discesa o reset attivo basso in un design con `` `line `` (sezione 3); non si è
   provato a toglierla.
@@ -55,7 +60,7 @@ Tutto in `lab/rtl-fpga/n5-clock/fuzz/` (file nuovi, nessun file di N5 cambiato):
   (`fuzz_n5.py`): convertitore v2, poi confronto ciclo per ciclo con Verilator (copia 0, confronto stretto di
   uscite e registri, modi "v2" e "v0", 200 tick attivi). Ogni caso finisce in uno di tre esiti: fermato (con un
   messaggio), accettato e uguale, accettato e DIVERSO (valore sbagliato in silenzio: deve essere 0).
-  Tre famiglie:
+  Cinque famiglie:
   - `mem` (punto 1): memorie da 8 a 64 elementi, larghe 1, 4 o 8 bit, `reg`/`logic`/`bit`, indici normali o al
     contrario, nel top o in un sotto-modulo con 1-3 copie e parametri (anche una copia in cui il parametro rende
     costante la scrittura di un elemento); scritture con indice variabile o costante, con dati o costanti,
@@ -100,12 +105,15 @@ tenuta intera": un solo stato con il nome della memoria e tutti gli elementi.
 Casi accettati e confrontati con Verilator per le forme a rischio di "elemento sostituito da una costante" (un caso
 conta una volta): in `mem` elemento scritto solo con una costante 117, con indice costante e dati 138, che tiene se
 stesso 183, pezzi di bit costanti 152, `case` con indici costanti 132, costante per un valore del parametro 268,
-tipo `bit` 261; in `firmem` scrittura solo con costanti 35, costante per un valore del parametro 45. Nessuno dà un
+memoria di tipo `bit` 134 (il conto per scelta del generatore in `risultato_prova_mirata.txt` dice `bit` 261
+perché la stessa etichetta vale anche per la scrittura di un solo bit; il 134 è contato a parte, rilievo basso di
+gstack/59); in `firmem` scrittura solo con costanti 35, costante per un valore del parametro 45. Nessuno dà un
 valore diverso da Verilator.
 
-Le fermate più frequenti in `mem` sono forme che il convertitore non accetta per classe: memoria scritta da più di
-un blocco `always` (130), memoria piccola che circt-verilog non tiene come memoria (86), discesa del clock su una
-memoria (D2).
+Le fermate più frequenti in `mem`: memoria scritta da più di un blocco `always` (130, forma che il convertitore non
+accetta per classe); memoria da 8 a 64 elementi che circt-verilog non tiene intera, cioè sostituisce in tutto o in
+parte con costanti (86: è proprio il rischio del punto 1, e il convertitore lo ferma con un messaggio); discesa del
+clock su una memoria (D2).
 
 Risposta al punto 1: nelle prove fatte nessun elemento di una memoria tenuta intera viene sostituito da una
 costante in silenzio. Non è una dimostrazione: vale per le forme generate (sezione 1).
@@ -158,8 +166,14 @@ cosa che i giri 13-15 hanno smentito più volte. Non le ho cambiate.
 | `pm_d6_commento_prima_di_line.v` | **DIFFERENZA** (4 corse su 4) | fermato |
 | `pm_c56_2_commento_prima_di_line.v` | **DIFFERENZA** (4 corse su 4) | fermato |
 | `pm_d6_line_in_macro.v` | **DIFFERENZA** (4 corse su 4) | fermato |
+| `pm_cr_d6.v` (`\r` da solo, D6) | **DIFFERENZA** | fermato |
+| `pm_cr_commento.v` (`\r` da solo in un commento) | **DIFFERENZA** | fermato |
+| `pm_nome_V_array.v`, `pm_nome_V_registro.v`, `pm_nome_V_c56_3.v`, `pm_nome_V_r55_varianti.v` (nomi `__V…`) | **DIFFERENZA** | fermati |
+| `pm_d6_include_solo_circt/` (`` `line `` in un file incluso solo per circt-verilog) | **DIFFERENZA** | fermato |
 
-### 3.4 Errore critico trovato dalla revisione nel convertitore di oggi
+Conti esatti delle corse in `prova-divisore/controesempi/risultato_prova_mirata.txt`.
+
+### 3.4 Errori trovati dalla revisione nel convertitore di oggi
 
 Il revisore esterno (gstack/58) ha mostrato che la regola "un design con `` `line `` si ferma" (forme_negedge.py,
 dopo la revisione unica) cercava la direttiva solo a inizio riga: con un commento `/**/` prima della direttiva
@@ -168,6 +182,16 @@ sulla stessa riga, o con la direttiva dentro una macro, le forme di `p_r55_d6_if
 Verilator 5). Rifatto qui: 3 file `pm_d6_*`/`pm_c56_2_*`, 4 corse su 4 diverse con il convertitore del ramo. È una
 forma che dà un valore sbagliato in silenzio: per la regola di Mirco deve fermarsi. La correzione è nella patch
 preparata (sezione 4), non nel ramo.
+
+Il secondo giro (gstack/59, gstack/60) ne ha trovate altre 3, tutte con un valore diverso da Verilator nel
+convertitore del ramo (rifatte qui, `pm_cr_*`, `pm_nome_V_*`, `pm_d6_include_solo_circt/`):
+- un `\r` senza `\n` dopo: circt-verilog lo conta come fine riga, Verilator no. Le righe si spostano solo per
+  circt-verilog (D6 aggirato) e un `//` nasconde a Verilator del codice che circt-verilog legge (due circuiti
+  diversi);
+- un nome che comincia con `__V`: il controllo dei registri e delle memorie senza valore iniziale lo saltava come
+  variabile fatta da Verilator (guardava `name`; per una variabile dell'utente Verilator scrive
+  `origName` = `___05FV…`): l'elemento o il registro costante passava;
+- un file incluso solo dentro `` `ifndef VERILATOR ``: Verilator non lo legge, quindi il suo `` `line `` non si vedeva.
 
 ## 4. Correzione preparata (non nel ramo)
 
@@ -187,6 +211,13 @@ Cosa cambia:
    si ferma.
 2. `` `line `` (forme_negedge.py): la direttiva si cerca in tutto il testo di ogni file letto da Verilator (non solo
    a inizio riga), anche l'operatore ``` `` ``` delle macro e le definizioni `-D`; il messaggio lo dice.
+3. (giro 2) Ogni `` `include `` in un file letto da Verilator (o in una `-D`) ferma la discesa e il reset attivo
+   basso come `` `line ``: il file incluso può essere letto solo da circt-verilog.
+4. (giro 2) La conversione si ferma con un messaggio se un file del design (quelli dati e quelli nominati da un
+   `` `include ``; se un `` `include `` usa una macro, anche i file di testo nelle cartelle di inclusione) o una
+   `-D` ha un `\r` senza `\n` dopo, o i caratteri `\v` o `\f`.
+5. (giro 2) Le variabili fatte da Verilator si riconoscono da `origName` (comincia con `__V`), non da `name`: una
+   variabile dell'utente chiamata `__V…` viene controllata come le altre.
 
 Prove della correzione (MISURATO): 0 valori sbagliati su 1000 `vicine`, 300 `mem`, 300 `bersaglio`, 100 `firmem`,
 200 `bersaglio2`; 43 casi giusti `bersaglio2` (B2) passano da "fermato" a "uguale"; nessun altro esito cambia.
@@ -230,4 +261,14 @@ Giro 1 (gstack/57, gstack/58), sulla prova e sulla prima parte della correzione:
   corretto nella patch, sezione 3.4), 1 MEDIO (nessun caso "elemento a pezzi" arrivava al confronto: corretto con
   la famiglia `bersaglio2`).
 
-@@GIRO2@@
+Giro 2 (gstack/59, gstack/60), sulle correzioni del giro 1: non pulito.
+- gstack/59: 2 CRITICI (nomi che cominciano con `__V` saltati dal controllo dei registri e delle memorie senza
+  valore iniziale; `` `line `` in un file incluso solo dentro `` `ifndef VERILATOR ``), 1 BASSO (tre frasi del
+  documento: memoria di tipo `bit` 134 e non 261, "memoria piccola" per memorie da 8 a 64 elementi, "tre famiglie"
+  invece di cinque). Tutti corretti (sezione 4, punti 3 e 5; testo di questo documento).
+- gstack/60: 1 CRITICO (un `\r` senza `\n` dopo: circt-verilog e Verilator contano le righe in modo diverso), 1
+  ALTO (nomi `__V…`, lo stesso rilievo di gstack/59). Corretti (sezione 4, punti 4 e 5). I conti della prova li ha
+  ritrovati giusti, rifatti in modo indipendente.
+- Tutti e 3 gli errori nuovi erano anche nel convertitore del ramo.
+
+@@GIRO3@@
