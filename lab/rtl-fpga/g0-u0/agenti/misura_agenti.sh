@@ -4,7 +4,7 @@
 # agenti,variante,ripetizione,secondi,cicli,esito,impronta  (secondi = tempo di orologio di tutto il programma, avvio
 # compreso; esito OK solo con uscita 0 e il messaggio di riuscita del banco: il banco base esce con 1 se una copia
 # sbaglia testo, fine, cicli o impronta; quello UVM dà UVM_ERROR per ogni agente che sbaglia)
-# Uso: bash misura_agenti.sh LAVORO RIPETIZIONI "N..." variante...
+# Uso: [PRIMA=K] bash misura_agenti.sh LAVORO RIPETIZIONI "N..." variante...   (ripetizioni da K, di solito 1, a RIPETIZIONI)
 set -uo pipefail
 LAV=$(cd "$1" && pwd); R=$2; NN=$3; shift 3
 source "${FNX_STRUMENTI:-/home/claude/strumenti}/ambiente.sh"

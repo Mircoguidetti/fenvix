@@ -1,0 +1,6 @@
+uvm17 istruzioni del banco per ciclo: 330267.5 con il chip in Verilator, 323857.4 dietro il guscio (-1.94%)
+uvm17 miss L1d del banco per ciclo: 617.8 con il chip in Verilator, -1998.4 dietro il guscio
+uvm17 miss L2 del banco per ciclo: -0.0 con il chip in Verilator, 4779.6 dietro il guscio
+uvm20 istruzioni del banco per ciclo: 346584.4 con il chip in Verilator, 339865.7 dietro il guscio (-1.94%)
+uvm20 miss L1d del banco per ciclo: 624.5 con il chip in Verilator, 881.2 dietro il guscio
+uvm20 miss L2 del banco per ciclo: 0.0 con il chip in Verilator, 4230.6 dietro il guscio
