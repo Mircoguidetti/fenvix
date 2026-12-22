@@ -89,6 +89,29 @@ def main():
             r = [(T_VER + b1) / (T_NOI + b2 + rt) for rt in (0, 2, 10)]
             print(f'  {u} N={n}: caso meno favorevole (modo 1 dal lato di Verilator, modo 2 dal nostro), RT 0/2/10 us: '
                   + ' / '.join(f'{x:.2f}' for x in r))
+    # differenze a coppie (revisione esterna del giro 2): la macchina cambia velocità nel tempo, quindi ogni corsa UVM
+    # dietro il guscio si confronta con la corsa gus-base della stessa ripetizione (corse una dopo l'altra)
+    for n in nn:
+        for u in ('uvm17', 'uvm20'):
+            base = {r['ripetizione']: float(r['secondi']) for r in righe if int(r['agenti']) == n and r['variante'] == 'gus-base'}
+            ds = sorted((float(r['secondi']) - base[r['ripetizione']]) / CICLI * 1e6 for r in righe
+                        if int(r['agenti']) == n and r['variante'] == f'gus-{u}' and r['ripetizione'] in base)
+            if ds:
+                print(f'  N={n} {u}: modo 2 a coppie, B per ripetizione da {ds[0]:.2f} a {ds[-1]:.2f} us, mediana '
+                      f'{statistics.median(ds):.2f} us ({len(ds)} coppie)')
+    # modo 3 (giro 2): guscio senza motore sulla CPU, uscite rilette da un file (varianti rip-*), dove misurate
+    for n in nn:
+        v = {x: [float(r['secondi']) / CICLI * 1e6 for r in righe if int(r['agenti']) == n and r['variante'] == x]
+             for x in ('rip-base', 'rip-uvm17', 'rip-uvm20')}
+        if all(v.values()):
+            for u in ('uvm17', 'uvm20'):
+                b3 = statistics.median(v[f'rip-{u}']) - statistics.median(v['rip-base'])
+                b1 = statistics.median([float(r['secondi']) / CICLI * 1e6 for r in righe if int(r['agenti']) == n
+                                        and r['variante'] == f'rtl-{u}']) - statistics.median(
+                    [float(r['secondi']) / CICLI * 1e6 for r in righe if int(r['agenti']) == n and r['variante'] == 'rtl-base'])
+                print(f'  N={n} {u}: modo 3 (mediane, {len(v[f"rip-{u}"])} corse) B = {b3:.2f} us; modo 1 (mediane) '
+                      f'{b1:.2f} us; rip-base {statistics.median(v["rip-base"]):.3f} us/ciclo; velocità lr10 con il modo 3, '
+                      f'RT 0/2/10 us: ' + ' / '.join(f'{(T_VER + b1) / (T_NOI + b3 + rt):.2f}' for rt in (0, 2, 10)))
     print(f'  quota 50% (B = T_VER): velocità RT 0 {2 * T_VER / (T_NOI + T_VER):.2f}, RT 10 '
           f'{2 * T_VER / (T_NOI + T_VER + 10):.2f}')
     for n in nn:

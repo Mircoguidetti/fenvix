@@ -5,29 +5,41 @@ uvm17 rtl (mediane): B(N=1) 11.29 us, B(N=8) 42.89 us, per agente in più 4.51 u
   N=1: B 11.29 us, quota 9.5%, velocità lr10 RT 0/2/10: 2.52 / 2.42 / 2.08
   N=4: B 26.42 us, quota 19.7%, velocità lr10 RT 0/2/10: 2.15 / 2.09 / 1.86
   agenti per la quota 20%: 4.5, per il 50%: 22.4
-uvm17 gus (mediane): B(N=1) 16.21 us, B(N=8) 49.57 us, per agente in più 4.77 us
-  N=8: B 49.57 us, quota 31.5%, velocità lr10 RT 0/2/10: 1.84 / 1.80 / 1.65
+uvm17 gus (mediane): B(N=1) 16.21 us, B(N=8) 62.96 us, per agente in più 6.68 us
+  N=8: B 62.96 us, quota 36.9%, velocità lr10 RT 0/2/10: 1.73 / 1.69 / 1.57
   N=2: B 22.88 us, quota 17.5%, velocità lr10 RT 0/2/10: 2.22 / 2.15 / 1.90
   N=1: B 16.21 us, quota 13.1%, velocità lr10 RT 0/2/10: 2.38 / 2.29 / 2.00
   N=4: B 34.87 us, quota 24.4%, velocità lr10 RT 0/2/10: 2.02 / 1.96 / 1.77
-  agenti per la quota 20%: 3.3, per il 50%: 20.2
+  agenti per la quota 20%: 2.6, per il 50%: 14.7
 uvm20 rtl (mediane): B(N=1) 14.41 us, B(N=8) 46.26 us, per agente in più 4.55 us
   N=8: B 46.26 us, quota 30.0%, velocità lr10 RT 0/2/10: 1.87 / 1.83 / 1.67
   N=2: B 18.37 us, quota 14.6%, velocità lr10 RT 0/2/10: 2.32 / 2.24 / 1.96
   N=1: B 14.41 us, quota 11.8%, velocità lr10 RT 0/2/10: 2.43 / 2.33 / 2.03
   N=4: B 28.98 us, quota 21.2%, velocità lr10 RT 0/2/10: 2.11 / 2.04 / 1.83
   agenti per la quota 20%: 3.8, per il 50%: 21.5
-uvm20 gus (mediane): B(N=1) 12.73 us, B(N=8) 117.26 us, per agente in più 14.93 us
-  N=8: B 117.26 us, quota 52.1%, velocità lr10 RT 0/2/10: 1.47 / 1.45 / 1.38
+uvm20 gus (mediane): B(N=1) 12.73 us, B(N=8) 104.09 us, per agente in più 13.05 us
+  N=8: B 104.09 us, quota 49.1%, velocità lr10 RT 0/2/10: 1.51 / 1.49 / 1.41
   N=2: B 28.82 us, quota 21.1%, velocità lr10 RT 0/2/10: 2.11 / 2.05 / 1.83
   N=1: B 12.73 us, quota 10.6%, velocità lr10 RT 0/2/10: 2.48 / 2.38 / 2.05
   N=4: B 51.87 us, quota 32.5%, velocità lr10 RT 0/2/10: 1.82 / 1.78 / 1.63
-  agenti per la quota 20%: 2.0, per il 50%: 7.4
-uvm17 N=8: modo 2 meno modo 1 (mediane) 6.68 us; caso meno favorevole RT 0/2/10: 1.76 / 1.72 / 1.58
+  agenti per la quota 20%: 2.1, per il 50%: 8.3
+uvm17 N=8: modo 3 (mediane) 36.47 us, modo 1 42.89 us; velocità lr10 RT 0/2/10: 2.08 / 2.03 / 1.83
+uvm17 N=1: modo 3 (mediane) 10.81 us, modo 1 11.29 us; velocità lr10 RT 0/2/10: 2.55 / 2.44 / 2.10
+uvm20 N=8: modo 3 (mediane) 40.17 us, modo 1 46.26 us; velocità lr10 RT 0/2/10: 2.02 / 1.97 / 1.79
+uvm20 N=1: modo 3 (mediane) 13.51 us, modo 1 14.41 us; velocità lr10 RT 0/2/10: 2.47 / 2.38 / 2.06
+uvm17 N=8: modo 2 a coppie, mediana 49.84 us
+uvm17 N=2: modo 2 a coppie, mediana 22.88 us
+uvm17 N=1: modo 2 a coppie, mediana 16.21 us
+uvm17 N=4: modo 2 a coppie, mediana 34.59 us
+uvm20 N=8: modo 2 a coppie, mediana 94.38 us
+uvm20 N=2: modo 2 a coppie, mediana 28.82 us
+uvm20 N=1: modo 2 a coppie, mediana 16.38 us
+uvm20 N=4: modo 2 a coppie, mediana 51.87 us
+uvm17 N=8: modo 2 meno modo 1 (mediane) 20.07 us; caso meno favorevole RT 0/2/10: 1.52 / 1.49 / 1.38
 uvm17 N=2: modo 2 meno modo 1 (mediane) 8.28 us; caso meno favorevole RT 0/2/10: 2.08 / 2.01 / 1.78
 uvm17 N=1: modo 2 meno modo 1 (mediane) 4.92 us; caso meno favorevole RT 0/2/10: 2.28 / 2.20 / 1.92
 uvm17 N=4: modo 2 meno modo 1 (mediane) 8.45 us; caso meno favorevole RT 0/2/10: 1.90 / 1.84 / 1.66
-uvm20 N=8: modo 2 meno modo 1 (mediane) 71.00 us; caso meno favorevole RT 0/2/10: 1.01 / 0.99 / 0.94
+uvm20 N=8: modo 2 meno modo 1 (mediane) 57.83 us; caso meno favorevole RT 0/2/10: 1.10 / 1.08 / 1.03
 uvm20 N=2: modo 2 meno modo 1 (mediane) 10.45 us; caso meno favorevole RT 0/2/10: 1.95 / 1.89 / 1.69
 uvm20 N=1: modo 2 meno modo 1 (mediane) -1.68 us; caso meno favorevole RT 0/2/10: 2.51 / 2.41 / 2.08
 uvm20 N=4: modo 2 meno modo 1 (mediane) 22.89 us; caso meno favorevole RT 0/2/10: 1.56 / 1.52 / 1.40

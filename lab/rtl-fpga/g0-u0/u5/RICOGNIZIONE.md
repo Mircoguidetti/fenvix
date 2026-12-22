@@ -47,10 +47,13 @@ da G1-G4.
    C910 del banco di Tenstorrent, il più utile da mostrare (banco UVM vero di un'azienda di chip, Verilator come
    simulatore di default). Per la MMU il modello privato non si può saltare scegliendo un test (il Makefile lo collega
    sempre). Due strade: aspettare che Tenstorrent lo renda pubblico (il commento in `.gitmodules` dice che l'indirizzo
-   cambierà "when it is made public"), oppure una libreria finta scritta da noi al posto di `libdvmmu.a`, con le stesse
-   funzioni che chiama `sv/checkers/whisper_dv_mmu_dpi.cpp` (file nostro, il banco resta com'è). Con la libreria finta
-   lo scoreboard non ha più il riferimento, quindi la prova di U5 diventa "stesse uscite del chip, ciclo per ciclo, con
-   e senza guscio" (come la traccia completa di G0), non "lo scoreboard passa". NON VERIFICATO quante funzioni servono.
+   cambierà "when it is made public"), oppure rifare noi la cartella privata `external/tt-whisper-mmu` con una versione finta:
+   non basta una libreria, perché il `Makefile` lancia `make` in quella cartella (r. 354) e compila
+   `sv/checkers/whisper_dv_mmu_dpi.cpp` con `-I` su di essa (r. 356-357), e quel file include `DvMmu.hpp` e usa una
+   classe C++ (`DvMmu`) e tipi `WdRiscv::*` (r. 33 e seguenti). Quindi servono un'intestazione, una libreria e un
+   Makefile finti, tutti nostri (il banco resta com'è). Con il modello finto lo scoreboard non ha più il riferimento, e
+   la prova di U5 diventa "stesse uscite del chip, ciclo per ciclo, con e senza guscio" (come la traccia completa di
+   G0), non "lo scoreboard passa". NON VERIFICATO quante funzioni e quanti tipi servono davvero.
 2. **Prima di N5, a 0 € e senza toccare file di altri:** costruire e far girare in Verilator 5.054 i tre banchi (senza
    guscio), per sapere se compilano con la nostra versione; e passare i loro chip dal convertitore di N5
    (`n5-clock/fnxir2/converti2.py`) da fuori, guardando la memoria (piano r. 550). Stima: 2-4 h (STIMATO: 3 banchi,
