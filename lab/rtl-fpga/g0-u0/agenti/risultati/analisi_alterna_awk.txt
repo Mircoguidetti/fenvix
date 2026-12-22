@@ -1,0 +1,4 @@
+N=8 uvm17: B modo 1 59.46 us, B modo 3 56.88 us, B3/B1 mediana 0.927; velocità lr10 RT 0/2/10 modo 3: 1.80 / 1.76 / 1.63
+N=8 uvm20: B modo 1 59.76 us, B modo 3 69.44 us, B3/B1 mediana 1.106; velocità lr10 RT 0/2/10 modo 3: 1.59 / 1.56 / 1.45
+N=1 uvm17: B modo 1 18.77 us, B modo 3 20.80 us, B3/B1 mediana 1.201; velocità lr10 RT 0/2/10 modo 3: 2.23 / 2.16 / 1.90
+N=1 uvm20: B modo 1 23.91 us, B modo 3 24.00 us, B3/B1 mediana 1.000; velocità lr10 RT 0/2/10 modo 3: 2.20 / 2.13 / 1.88

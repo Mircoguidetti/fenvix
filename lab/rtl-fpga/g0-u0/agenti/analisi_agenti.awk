@@ -36,6 +36,7 @@ NR == 1 { next }
 {
   if ($6 != "OK" || $5 != 621533 || $7 != attesa($1)) { print "corsa non valida: " $0; male = 1 }
   t[$1 "," $2] = t[$1 "," $2] " " ($4 / 621533 * 1e6); visti[$1] = 1
+  sec[$1 "," $2 "," $3] = $4
 }
 END {
   if (male) exit 1
@@ -63,6 +64,20 @@ END {
     }
     b20 = 0.2 / 0.8 * T_VER
     printf "  agenti per la quota 20%%: %.1f, per il 50%%: %.1f\n", nmin + (b20 - lo_b) / b, nmin + (T_VER - lo_b) / b
+  }
+  # modo 3: guscio senza motore sulla CPU (varianti rip-*), dove misurate; velocità con il modo 1 dal lato di Verilator
+  for (q = 1; q <= 2; q++) for (n in visti)
+    if (((n ",rip-base") in t) && ((n ",rip-" U[q]) in t)) {
+      b3 = mediana(t[n ",rip-" U[q]]) - mediana(t[n ",rip-base"]); b1 = m[n ",rtl-" U[q]] - m[n ",rtl-base"]
+      printf "%s N=%d: modo 3 (mediane) %.2f us, modo 1 %.2f us; velocità lr10 RT 0/2/10: %.2f / %.2f / %.2f\n", U[q], n,
+        b3, b1, (T_VER + b1) / (T_NOI + b3), (T_VER + b1) / (T_NOI + b3 + 2), (T_VER + b1) / (T_NOI + b3 + 10)
+    }
+  # differenze a coppie: ogni corsa gus-uvm meno la corsa gus-base della stessa ripetizione
+  for (q = 1; q <= 2; q++) for (n in visti) {
+    s = ""
+    for (k in sec) { split(k, a, ","); if (a[1] == n && a[2] == "gus-" U[q] && ((n ",gus-base," a[3]) in sec))
+      s = s " " ((sec[k] - sec[n ",gus-base," a[3]]) / 621533 * 1e6) }
+    if (s != "") printf "%s N=%d: modo 2 a coppie, mediana %.2f us\n", U[q], n, mediana(s)
   }
   for (q = 1; q <= 2; q++) for (n in visti)
     printf "%s N=%d: modo 2 meno modo 1 (mediane) %.2f us; caso meno favorevole RT 0/2/10: %.2f / %.2f / %.2f\n", U[q], n,

@@ -1,9 +1,10 @@
 #!/bin/bash
 # Misura con N agenti: costruisce le varianti per un N (Verilator così com'è, strumenti di lab/rtl-fpga/installa.sh).
 # Uso: bash costruisci_agenti.sh LAVORO N varianti...   (LAVORO/nN preparato da genera.py e prepara_multi.py)
-# Varianti: {rtl,gus,rotto}-{base,uvm17,uvm20}
+# Varianti: {rtl,gus,rotto,reg,rip}-{base,uvm17,uvm20}
 #   rtl = multi_N.v (N copie di picorv32.v) in Verilator; gus = guscio_N.sv + guscio_multi.cpp + modello C++ del
-#   motore; rotto = guscio con le uscite dell'ultima copia in ritardo di un ciclo (deve fallire).
+#   motore; rotto = guscio con le uscite dell'ultima copia in ritardo di un ciclo (deve fallire); reg = guscio che
+#   scrive le uscite di ogni ciclo in $FNX_TRACCIA; rip = guscio senza motore che le rilegge da lì (modo 3).
 #   base = un banco1.sv per copia, senza UVM; uvm17/uvm20 = N agenti di G0 (multi_pkg.sv) con UVM 2017-1.0 o 2020.3.1,
 #   gli stessi file UVM di ../costruisci.sh.
 set -euo pipefail
@@ -30,6 +31,8 @@ for v in "$@"; do
     rtl-*) CHIP="$D/multi_$N.v $PICO"; C="";;
     gus-*) CHIP="$D/guscio_$N.sv"; C="$GUS_C";;
     rotto-*) CHIP="$D/guscio_$N.sv"; C="$GUS_C -CFLAGS -DGUSCIO_ROTTO";;
+    reg-*) CHIP="$D/guscio_$N.sv"; C="$GUS_C -CFLAGS -DGUSCIO_REGISTRA";;
+    rip-*) CHIP="$D/guscio_$N.sv"; C="$GUS_C -CFLAGS -DGUSCIO_RIPETI";;
     *) echo "variante sconosciuta $v"; exit 2;;
   esac
   case $v in
