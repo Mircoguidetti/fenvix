@@ -101,7 +101,7 @@ leggero = t_x `lo` (sez. 3 del piano).
   (−8 % a k 80, −9 % a k 96) è dentro il rumore d'ordine di A2 visto in (a) (13-16 % fra il più basso e il più alto dei 3 ordini: 4.980-5.763 a k 80, 4.450-5.040 a k 96), quindi
   lì il calo del VCPL da solo non è sicuro. Anche il guadagno di margine va letto con il rumore d'ordine di tutti e
   due i circuiti, preso a ogni k (visto in (a), massimo su minimo dei 3 ordini: A2 +15,7 % a k 80 e +13,3 % a k 96,
-  oggi +3,4 % a k 80 e +14,7 % a k 96): mettendo A2 al suo ordine peggiore e oggi al suo migliore, su s2 il guadagno regge in tutti e 4 i casi (k 80 e 96, pesante e leggero), su s3 solo in
+  oggi +3,5 % a k 80 e +14,7 % a k 96): mettendo A2 al suo ordine peggiore e oggi al suo migliore, su s2 il guadagno regge in tutti e 4 i casi (k 80 e 96, pesante e leggero), su s3 solo in
   1 su 4 (k 80 pesante: 1,03 contro 0,99). Su s3 quindi il guadagno è probabile ma non provato. Non entrano nel
   verdetto, che resta quello della regola.
 - **Quanto spesso A2 "passerebbe" per caso se non cambiasse niente** (STIMATO, simulazione del programma con i
