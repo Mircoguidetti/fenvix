@@ -1,0 +1,80 @@
+== 22:27 oggi k96 a a0
+== 22:44 A2 k96 a a0
+== 22:54 oggi k96 a a1
+== 23:08 A2 k96 a a1
+== 23:19 oggi k96 a a2
+== 23:32 A2 k96 a a2
+== 23:43 oggi k96 b s2
+== 23:59 A2 k96 b s1
+== 00:13 oggi k96 b s3
+== 00:29 A2 k96 b s2
+== 01:56 riavvio dopo il riavvio della macchina (A2 k96 b s2 interrotta, si rifà)
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k96-a-a0.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k96-a-a0.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k96-a-a1.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k96-a-a1.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k96-a-a2.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k96-a-a2.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k96-b-s2.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k96-b-s1.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k96-b-s3.txt
+== 01:56 A2 k96 b s2
+== 02:58 riavvio: la macchina si ferma quando la sessione è ferma; la serie gira solo con la sessione attiva
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k96-a-a0.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k96-a-a0.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k96-a-a1.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k96-a-a1.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k96-a-a2.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k96-a-a2.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k96-b-s2.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k96-b-s1.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k96-b-s3.txt
+== 02:58 A2 k96 b s2
+== 03:09 A2 k96 b s3
+== 03:22 oggi k80 a a0
+== 03:32 A2 k80 a a0
+== 03:48 riavvio dopo un altro riavvio della macchina (A2 k80 a a0 interrotta, si rifà)
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k96-a-a0.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k96-a-a0.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k96-a-a1.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k96-a-a1.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k96-a-a2.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k96-a-a2.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k96-b-s2.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k96-b-s1.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k96-b-s3.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k96-b-s2.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k96-b-s3.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k80-a-a0.txt
+== 03:48 A2 k80 a a0
+== 04:00 oggi k80 a a1
+== 04:16 A2 k80 a a1
+== 04:29 oggi k80 a a2
+== 04:48 A2 k80 a a2
+== 05:00 oggi k80 b s2
+== 05:14 A2 k80 b s1
+== 05:25 oggi k80 b s3
+== 05:40 A2 k80 b s2
+== 05:48 ripresa: il comando aveva raggiunto il suo limite di 2 h (A2 k80 b s2 interrotta, si rifà)
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k96-a-a0.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k96-a-a0.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k96-a-a1.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k96-a-a1.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k96-a-a2.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k96-a-a2.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k96-b-s2.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k96-b-s1.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k96-b-s3.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k96-b-s2.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k96-b-s3.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k80-a-a0.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k80-a-a0.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k80-a-a1.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k80-a-a1.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k80-a-a2.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k80-a-a2.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k80-b-s2.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/A2-k80-b-s1.txt
+già fatta: /home/claude/fenvix/lab/rtl-fpga/fase3a/a2/../risultati/a2-misura/oggi-k80-b-s3.txt
+== 05:48 A2 k80 b s2
+== 06:01 A2 k80 b s3

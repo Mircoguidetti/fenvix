@@ -1,0 +1,33 @@
+Ingressi (MISURATO sulla corsa, p50): M1 288 cicli, M2 343 cicli, b(1) 3 cicli (taratura, MISURATO sul modello); L_r 1152 ns, L_w 208 ns, B_r 12.60 GB/s (M3, 32 in volo, indirizzi diversi), B_w 14.31 GB/s (M4, il più lento dei due indirizzi)
+Byte per ciclo (MISURATO, matrice vera): scrittore più carico 8960 B; lettore fra 5312 (medio o media) e 5632 B (più carico). k 1.0-1.5 e altro socket 0-404 ns: STIMATO
+PCIM diretto: t_x(8) fra 3.56 e 7.51 µs (STIMATO dai numeri MISURATI) [scrittura 834 ns, attesa 1152-2304 ns, lettura 1574-1599 ns]
+PCIM diretto con i p99 di M1 e M2: caso pesante 7.91 µs (STIMATO) [L_r 1164 ns, L_w 440 ns]
+TX_NS 3559.722871119098 7509.679544773885
+con l'host (BAR4, 1.26 GB/s): t_x(8) fra 29.26 e 29.92 µs (STIMATO) [M5 1610 ns, M8 22801 ns]
+con l'host (XDMA, 1.99 GB/s): t_x(8) fra 54.06 e 54.63 µs (STIMATO) [M5 1610 ns, M8 22801 ns]
+con l'host (BAR4, 1.26 GB/s, barriera attiva 1 µs): t_x(8) fra 7.46 e 8.12 µs (STIMATO) [M5 1610 ns, M8 1000 ns, non misurata]
+con l'host (XDMA, 1.99 GB/s, barriera attiva 1 µs): t_x(8) fra 32.26 e 32.83 µs (STIMATO) [M5 1610 ns, M8 1000 ns, non misurata]
+con l'host (BAR4, 1.26 GB/s, barriera attiva 2 µs): t_x(8) fra 8.46 e 9.12 µs (STIMATO) [M5 1610 ns, M8 2000 ns, non misurata]
+con l'host (XDMA, 1.99 GB/s, barriera attiva 2 µs): t_x(8) fra 33.26 e 33.83 µs (STIMATO) [M5 1610 ns, M8 2000 ns, non misurata]
+Soglia (fase 2, numeri/soglia.py da fuori): ciclo RTL 35.96 µs; budget di scambio del piano v3 14,68 µs (STIMATO nel piano v3). Margine = clock x (ciclo - t_x) / VCPL; sopra 1 si arriva all'obiettivo:
+  questa compilazione, con lo spostamento (VCPL 4980), PCIM diretto: 250 MHz 1.43-1.63, 375 MHz 2.14-2.44
+  questa compilazione, con lo spostamento (VCPL 4980), con l'host BAR4: 250 MHz 0.30-0.34, 375 MHz 0.45-0.50
+  questa compilazione, con lo spostamento (VCPL 4980), con l'host XDMA: 250 MHz -0.94--0.91, 375 MHz -1.41--1.36
+  questa compilazione, con lo spostamento (VCPL 4980), con l'host BAR4, barriera attiva 1 µs: 250 MHz 1.40-1.43, 375 MHz 2.10-2.15
+  questa compilazione, con lo spostamento (VCPL 4980), con l'host XDMA, barriera attiva 1 µs: 250 MHz 0.16-0.19, 375 MHz 0.24-0.28
+  questa compilazione, con lo spostamento (VCPL 4980), con l'host BAR4, barriera attiva 2 µs: 250 MHz 1.35-1.38, 375 MHz 2.02-2.07
+  questa compilazione, con lo spostamento (VCPL 4980), con l'host XDMA, barriera attiva 2 µs: 250 MHz 0.11-0.14, 375 MHz 0.16-0.20
+  questa compilazione, senza spostamento (VCPL 5719), PCIM diretto: 250 MHz 1.24-1.42, 375 MHz 1.87-2.12
+  questa compilazione, senza spostamento (VCPL 5719), con l'host BAR4: 250 MHz 0.26-0.29, 375 MHz 0.40-0.44
+  questa compilazione, senza spostamento (VCPL 5719), con l'host XDMA: 250 MHz -0.82--0.79, 375 MHz -1.22--1.19
+  questa compilazione, senza spostamento (VCPL 5719), con l'host BAR4, barriera attiva 1 µs: 250 MHz 1.22-1.25, 375 MHz 1.83-1.87
+  questa compilazione, senza spostamento (VCPL 5719), con l'host XDMA, barriera attiva 1 µs: 250 MHz 0.14-0.16, 375 MHz 0.21-0.24
+  questa compilazione, senza spostamento (VCPL 5719), con l'host BAR4, barriera attiva 2 µs: 250 MHz 1.17-1.20, 375 MHz 1.76-1.80
+  questa compilazione, senza spostamento (VCPL 5719), con l'host XDMA, barriera attiva 2 µs: 250 MHz 0.09-0.12, 375 MHz 0.14-0.18
+lr10, byte del 64 core x 3.32 (R5, STIMATO): PCIM diretto t_x(8) fra 5.99 e 11.25 µs
+lr10 caso pesante con il lettore medio invece del massimo: 11.12 µs (STIMATO)
+lr10, byte del 64 core x 2.10 (crescita della fase 2, esponente 0.62, STIMATO): PCIM diretto t_x(8) fra 4.72 e 9.29 µs
+lr10 questa compilazione, con lo spostamento (VCPL 4980), PCIM diretto: 250 MHz 1.24-1.50, 375 MHz 1.86-2.26
+lr10 questa compilazione, con lo spostamento, fattore massimo dei byte per margine 1 (caso leggero e pesante): 250 MHz 12.91 e 6.30, 375 MHz 19.25 e 10.42
+lr10 questa compilazione, senza spostamento (VCPL 5719), PCIM diretto: 250 MHz 1.08-1.31, 375 MHz 1.62-1.96
+lr10 questa compilazione, senza spostamento, fattore massimo dei byte per margine 1 (caso leggero e pesante): 250 MHz 10.09 e 4.46, 375 MHz 17.37 e 9.20

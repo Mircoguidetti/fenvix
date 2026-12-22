@@ -1,0 +1,9 @@
+k 80: oggi (a) pesante 0.9984-1.0329 leggero 1.2008-1.2422
+  A2 (a): pesante 1.2341-1.4281 meglio; leggero 1.4055-1.6264 meglio
+  A2 (b): pesante 1.1306-1.4251 meglio; leggero 1.2905-1.6210 meglio
+  A2 a k 80: passa
+k 96: oggi (b) pesante 1.0720-1.2237 leggero 1.2957-1.4718
+  A2 (a): pesante 1.4111-1.5982 meglio; leggero 1.6071-1.8201 meglio
+  A2 (b): pesante 1.1981-1.2307 uguale; leggero 1.3675-1.4020 uguale
+  A2 a k 96: passa
+CONTROLLO: A2 tiene
