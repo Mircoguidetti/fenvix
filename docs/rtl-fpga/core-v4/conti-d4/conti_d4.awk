@@ -86,7 +86,7 @@ BEGIN {
   if (misure) { split(misure, u, " "); r = 1e9
     for (i = 1; i <= 2; i++) { pb[i] = strada_b(V[i], u[2], 11.25, 787 * 3.32, u[3] / 100, 336 * 3.32)
       pc[i] = strada_c(V[i], u[1], 11.25 + (787 * 3.32 + 17) / u[1], u[3] / 100, u[4] / 100, 1 + u[5] / 100); r = min(r, pb[i] / pc[i]) }
-    printf "lr10, 320 core, pesante: R %.3f, quindi %s; margine sull'obiettivo: ", r, r >= .95 ? "v4" : "B"
+    printf "lr10, 320 core, pesante: R %.3f, quindi %s; margine sull'obiettivo: ", r, (r >= .95 ? "v4" : "B")
     apri(); vedi(m_(pb[1])); vedi(m_(pb[2])); printf "B %s, ", campo(2)
     apri(); vedi(m_(pc[1])); vedi(m_(pc[2])); print "C " campo(2); exit }
   split("B/A|C/A|C/B|C/B d 20|C/B d 40|C/B X caricatore|C/B VCPL +10|C/B d 20 VCPL +10|C/B X caricatore VCPL +10", R, "|")
