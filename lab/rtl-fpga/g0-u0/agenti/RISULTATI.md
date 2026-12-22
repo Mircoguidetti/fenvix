@@ -295,6 +295,7 @@ installato) più un revisore esterno nuovo a ogni giro (un'altra istanza di Clau
 | 5 | commit `47e76e88` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 3 BASSO (`25-review-agenti-giro5.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO (`26-revisore-esterno-agenti-giro5.md`) |
 | 6 | commit `72f31847` | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO (`27-review-agenti-giro6.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO (`28-revisore-esterno-agenti-giro6.md`) |
 | 7 | commit `aac19990` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 0 BASSO (`29-review-agenti-giro7.md`) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`30-revisore-esterno-agenti-giro7.md`) |
+| 8 | commit `aed4d5ff` | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`31-review-agenti-giro8.md`) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 0 BASSO (`32-revisore-esterno-agenti-giro8.md`) |
 
 Correzioni del giro 1:
 - ALTO (gstack): la risposta in breve usava solo il modo 1 senza dirlo, con il motivo non verificato. Ora la condizione
@@ -377,3 +378,10 @@ Correzioni del giro 7:
   `analisi_alterna.awk` cambiava a ogni corsa e il file salvato non si rifaceva. Ora usa un generatore Park-Miller
   scritto nel file, con seme 1: tre corse danno lo stesso file. Rifatti `analisi_alterna_awk.txt` e
   `analisi_alterna2_awk.txt`; nella relazione −4,2% al posto di −4,1%.
+
+Giro 8, BASSO (gstack), scritto con il motivo e non corretto: `analisi_alterna.awk` visita le ripetizioni con
+`for (k in r)`, il cui ordine POSIX lascia libero; con mawk 1.3.4 (l'awk di questa macchina, l'unico presente) l'ordine
+è sempre lo stesso e i file salvati si rifanno uguali (md5 controllati da tutti e due i revisori del giro 8). Con un
+altro awk l'intervallo del bootstrap può cambiare di qualche decimo (per esempio −3,8% invece di −4,2% con 8 agenti e
+UVM 2017, conto del revisore). I numeri della relazione vengono da `analisi_alterna.py`; il file awk è il secondo
+modo, e la conclusione (intervallo che contiene lo 0, circa −4% / +13%) non cambia.
