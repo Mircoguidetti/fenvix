@@ -1,6 +1,9 @@
 # lr10 nel nostro FNX-IR: operazioni, traffico fra le 8 FPGA e velocità (22/12/2026)
 
-@@SINTESI@@
+**In breve.** lr10, il chip dell'obiettivo 1, sta nel nostro motore e arriva al 3× con spazio: il margine è **2,4-2,7 con 266 core per
+FPGA e 2,8-3,2 con 320**, a 250 MHz su 8 FPGA (STIMATO; sopra 1 si arriva). Ma solo dopo aver tolto lo stato che non arriva alle
+uscite del chip: com'è, lr10 **non** ci arriva (0,19-0,25), per colpa di due contatori di debug della rete. Prima si temeva
+0,56-0,74. I contatori stretti di A2 in lr10 non esistono, e impacchettare altri valori non conviene. Le FPGA vere non sono state usate.
 
 **Cosa vendiamo e a chi** (`PIANO-v4.md`): ore di simulazione RTL più veloci di Verilator, dentro la CI, a startup di chip
 che usano Verilator. Qui non ci sono numeri di mercato.
@@ -11,7 +14,7 @@ Verilog pubblicato da Parendi). È il punto aperto A3 di `../n4-memoria/N4-MEMOR
 ## Cosa ha verificato / cosa NON ha verificato
 
 - **Verificato (MISURATO, questa macchina, 22/12):** le operazioni, i registri e le memorie di lr10; la divisione su 8 FPGA e le
-  parole che si scambiano (seme 1); il VCPL di ogni FPGA a 266 e a 320 core (@@NCORSE@@).
+  parole che si scambiano (seme 1); il VCPL di ogni FPGA a 266 e a 320 core (16 compilazioni, una per FPGA e per numero di core).
 - **La conversione è giusta sul 3x3** (stesso codice, 6 core invece di 97), contro Verilator 5.054 sullo stesso Verilog
   (`prova_verilator.py`, `risultati/prova-verilator-3x3.txt`): tutto lo stato uguale bit per bit per 100 cicli partendo da zero; e per 300 passi, ognuno da uno
   stato tutto a caso (5 semi): 4.316.202 confronti, 0 diversi, 4.398 saltati perché leggono oltre la fine di una memoria (un chip
@@ -82,7 +85,9 @@ di bit. Prova piccola: 11 operazioni e 1 memoria senza quel passo, 202 operazion
 in modo uguale (431.619 confronti, 0 diversi, `risultati/uguali-strade-3x3.txt`). **Conseguenza per altri:** il VCPL 3.889
 del 6 core in `../luce-giro4/RISULTATO.md` è fermato dalla sua catena più lunga (3.871), e quella catena sono i contatori di debug
 del §3: 204 istruzioni in fila con il passo e senza, 106 senza lo stato morto (misurato dal revisore esterno, `gstack/01b`).
-@@SEICORE@@ Quei file non li ho toccati.
+Rifatto qui sulla nuova
+conversione senza lo stato morto, stesso programma e stesse opzioni (1 FPGA, 256 core): **2.187 invece di 3.889** (MISURATO,
+`risultati/sei-core-senza-morti-k256.txt`). Quei file non li ho toccati.
 
 ## 3. Quanto si scambiano le 8 FPGA (punti 2 e 3)
 
@@ -134,7 +139,15 @@ clock × (35,96 µs − t_x) / VCPL: **sopra 1 lr10 arriva all'obiettivo** (27,8
 
 **lr10 senza lo stato morto: sì.**
 
-@@TABELLA@@
+| Core per FPGA | VCPL per FPGA (MISURATO) | VCPL della macchina | Margine a 250 MHz (STIMATO) | A 375 MHz (STIMATO) |
+| --- | --- | --- | --- | --- |
+| 266 | 2796 2813 2437 2801 2779 2823 **3074** 2811 | **3.074** | **2,41-2,70** | 3,61-4,05 |
+| 320 | 2535 2553 2340 2553 2560 **2607** 2592 2559 | **2.607** | **2,84-3,19** | 4,25-4,78 |
+
+Il primo numero di ogni margine è il caso pesante (t_x 6,38 µs), il secondo il leggero (2,74 µs), con lo scambio diretto fra FPGA. Con
+i valori impacchettati il caso pesante passa da 2,41 a 2,42 e da 2,84 a 2,86. Nel caso pesante a 266 core bastano circa 104 MHz per
+arrivare al 3×. Se invece lo scambio passa dall'host con i tempi misurati (BAR4, senza barriera attiva) il margine a 250 MHz scende a
+0,76-0,86 (266) e 0,89-1,02 (320): lo scambio diretto serve davvero.
 
 Il VCPL è senza lo spostamento degli alberi (che la fase 2 fa solo sulla FPGA più lenta e che può solo abbassarlo): è il numero
 prudente. File: `risultati/compila-10x10-senza-morti-k*.txt` e `risultati/otto-*.txt` (`otto.py` della fase 3a, rifatto con
@@ -148,12 +161,12 @@ prudente. File: `risultati/compila-10x10-senza-morti-k*.txt` e `risultati/otto-*
 | Divisione su 8 FPGA e conteggio | 1.126 s | 9,45 GB |
 | Divisione senza stato morto | 1.063 s | 10,22 GB, di cui 8,60 della divisione (il resto era un'altra prova accanto) |
 | Preparazione delle 8 parti | 352 s | 6,31 GB |
-| Compilazione di una FPGA | circa 5 minuti, 10-11 con lo spostamento | @@PICCOCOMP@@ |
+| Compilazione di una FPGA | da 3,5 a 8 minuti, 10-11 con lo spostamento | 5,68 GB dei soli processi della compilazione |
 
 **La memoria basta**, al contrario di quanto si temeva (limite del compito: circa 2,3 M operazioni): divisione e compilazione di lr10
 stanno sotto il tetto di 10,7 GB, 0 € e nessuna macchina più grande. Due compilazioni insieme invece lo superano (con 3 insieme:
 10,72 GB, fermate dal tetto, `risultati/compila-10x10-intero-k320.txt`; con 2 insieme fermate due volte, ma quelle uscite non le ho
-conservate): una alla volta le 8 FPGA richiedono circa 45 minuti. Una macchina con 64 GB le farebbe tutte insieme nel tempo della
+conservate): una alla volta le 8 FPGA richiedono 32-47 minuti. Una macchina con 64 GB le farebbe tutte insieme nel tempo della
 più lenta, circa 8-9 minuti (STIMATO): non serve adesso.
 
 ## 6. Cosa segue
@@ -167,7 +180,8 @@ Niente di questo è stato fatto qui: sono cambi in file di altri lavori. In ordi
 3. **Somme in fila** (`add` uno dietro l'altro): ribilanciarle ad albero come si fa già con `and` e `or`, per i chip dove quel
    contatore serve davvero. 0,5-1 giorno STIMATO; non misurato qui.
 4. **Il convertitore di oggi rifiuta lr10** (controllo Q5; provato sul 3x3, `risultati/convertitore-di-oggi-3x3.txt`): decidere come trattare le memorie senza valore iniziale. A chi ha N5.
-5. **Rifare i VCPL dei Rocket di Parendi in `luce-giro4`** senza lo stato morto e con il passo tolto (§2).
+5. **Correggere in `luce-giro4` il VCPL del 6 core** (2.187, non 3.889, §2) e rifare gli altri Rocket di Parendi (1 core). Anche il guadagno della
+   corsia sul 6 core (da 3.889 a 1.831, `../corsia-calendario/registri/RISULTATI.md` r. 107) parte da quel numero: va riletto.
 6. **Aggiornare `PIANO-v4.md` r. 69-71**, dove il margine di lr10 va ancora da 0,56 a 1,63. Al coordinatore.
 
 ## 7. Revisioni
