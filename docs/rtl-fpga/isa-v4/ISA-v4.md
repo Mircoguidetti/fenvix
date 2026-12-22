@@ -1,6 +1,6 @@
-# Contratto ISA del motore, versione 4: due Vcycle in volo (22/12/2026)
+# Contratto ISA del motore, versione 4 (revisione 4.1): due Vcycle in volo (22/12/2026)
 
-Stato: **proposta scritta e provata su un modello, non ancora adottata** (revisione: §14). Il core e il modello C++ di oggi seguono la
+Stato: **proposta scritta e provata su un modello e, per V = 1, su un core RTL in simulazione; non ancora adottata** (revisione: §14; cambi: §15). Il core e il modello C++ di oggi seguono la
 versione 2 (`contratti/ISA.md`), che resta valida e non è stata toccata; il compilatore vero scrive ancora la versione 1
 (`compila.py` r. 173). Lavoro del piano:
 `PIANO-v4.md` r. 302 (ISA v4) e decisione D4 (r. 759: core subito, v4 scritta in parallelo).
@@ -35,9 +35,10 @@ versione 2 (`contratti/ISA.md`), che resta valida e non è stata toccata; il com
 - **NON verificato:**
   - su chip veri: i circuiti di prova sono piccoli (parole da 16 bit, da 7 a 38 operazioni, fino a 94 con le letture
     anticipate). Serve il compilatore vero (righe dopo del piano: schedule modulare 5 g, doppia copia 2 g, scambi 4 g);
-  - quanto si guadagna davvero: i numeri di §9 sono un limite alto STIMATO;
+  - quanto si guadagna davvero: i numeri di §9 sono STIMATI, e il guadagno pieno è un limite alto;
   - quanti registri in più servono con due Vcycle in volo, e se 256 registri della rete bastano ancora;
-  - il circuito: niente RTL, niente sintesi. I costi di §10 sono STIMATI.
+  - il circuito: per V = 1 c'è l'RTL, provato in Verilator (`docs/rtl-fpga/core-v4/RISULTATI-core-v4.md`); niente RTL per V = 2, niente
+    sintesi. I costi di §10 sono STIMATI.
 - Il compilatore di prova non sa fare 4 programmi su 860 (due circuiti, ognuno con V = 1 e V = 2): registri singoli che si
   scambiano il valore in cerchio nello stesso Vcycle chiedono un temporaneo che lui non mette. È un limite suo, non del
   contratto.
@@ -50,7 +51,7 @@ versione 2 (`contratti/ISA.md`), che resta valida e non è stata toccata; il com
 | Rd | registri della **zona doppia** della pipeline, per core: 0 ... Rd − 1 | multiplo di 32 (il modello accetta ogni numero pari) |
 | Rnd | registri della zona doppia della rete, uguale per tutti: R − Rn ... R − Rn + Rnd − 1 (R − Rn pari) | multiplo di 32 |
 | Cp | posti della **cassetta** di ogni core; ogni posto ha due copie da 16 bit | 256 (STIMATO, §9), tetto 2.048 |
-| X | cicli che il compilatore conta per uno scambio | t_x misurato × clock |
+| X | cicli che il compilatore conta per uno scambio: dall'`XSEND` arrivato nella sua coda al lotto pronto nelle cassette di chi riceve | t_x × clock (il trasporto) + scambio dentro la macchina + decisione del motore. Nel core v4 il conto per ogni programma lo fa il caricatore (`scambio_massimo`); numeri in §9 |
 | Q | lotti uguali che il trasporto sa tenere prima di fermare chi manda, almeno 1 | 2 |
 
 La **cassetta** è una memoria piccola dentro ogni core dove arrivano i valori da fuori: dalle altre FPGA e dall'host.
@@ -293,7 +294,7 @@ periodo j:
   non rallentare serve di più: fra i due punti devono starci L e due scambi, l'uscita che va e l'ingresso che torna.
   Con V = 2 e una maschera diversa da 0 conta anche la fermata (qui sotto): s_f + L + due scambi < 2 · VCPL + la prima
   scadenza degli ingressi, con s_f il ciclo del suo `XSEND`. Una fermata calcolata tardi può costare fino a (VCPL + scambio) /
-  VCPL: 1,42 volte con i numeri di §9, cioè tutto il guadagno (MISURATO sul modello, `gstack/11` B3). Il compilatore la
+  VCPL: fino a 1,6 volte con i numeri di §9, cioè tutto il guadagno (il fatto è MISURATO sul modello, `gstack/11` B3). Il compilatore la
   mette presto.
 - **Quando un'uscita è buona.** Una corsa che parte da j0 con V = 2 fa anche un pezzo del Vcycle j0 + N: le sue uscite,
   se arrivano, non si danno mai al banco. Con una maschera diversa da 0 c'è di più: le uscite di k possono partire prima
@@ -414,21 +415,29 @@ Un file v2 non gira come v4: ingressi e scambi vanno ricompilati. Le parole dell
 
 ## 9. Conti
 Numeri del Rocket a 64 core a k 96, 250 MHz, 8 FPGA, dopo A2 (`fase3a/a2/RISULTATI-A2.md` sez. 2: VCPL 4.450-5.040
-MISURATO, t_x 3,56-7,51 µs STIMATO). Programma `lab/rtl-fpga/isa-v4/conti_v4.py`, rifatto in awk: stesse righe. Tutto
-quello che segue è STIMATO; per lr10 non c'è ancora un numero.
+MISURATO, t_x 3,56-7,51 µs STIMATO). Programma `docs/rtl-fpga/core-v4/conti-d4/conti_d4.py`, rifatto in awk: stesse righe (per le
+`XRCV` resta `lab/rtl-fpga/isa-v4/conti_v4.py`). Tutto quello che segue è STIMATO, tranne dove è scritto.
 
-- **Guadagno massimo: da 1,18 a 1,42 volte**, se lo scambio si nasconde tutto e VCPL non cresce (da 36,1-46,8 a
-  49,6-56,2 kHz). È un limite alto: dipende dal compilatore, che non c'è ancora.
+- **Quanto vale X:** trasporto 890-1.878 cicli, più lo scambio dentro la macchina 380-787 (MISURATO sull'RTL v4 con la matrice di
+  A2, `lab/rtl-fpga/core-v4/risultati/scambio-a2.txt`: `XSEND` sparsi o tutti insieme), più 17 della decisione e dell'agenda: **1.287-2.682
+  cicli**. La somma è prudente: le righe da 64 B passano sia nel trasporto sia nella macchina, quindi fino a 262-402 cicli sono contati due volte.
+- **Guadagno massimo: da 1,25 a 1,59 volte** (da 1,19 a 1,50 senza contare due volte le righe), se lo scambio si nasconde tutto e VCPL cresce solo
+  delle `XRCV` (da 32,4-43,7 a 49,3-55,8 kHz). Il confronto è con una v2 che ha lo stesso scambio veloce dentro la macchina, ma in coda al
+  calcolo; oggi non ce l'ha. È un limite alto: dipende dal compilatore, che non c'è ancora.
 - **Costo delle `XRCV`:** almeno 28 per core per Vcycle, lo 0,6 % del periodo. Un valore che serve a più core può
   entrare in uno solo e girare con i `SEND`: per questo 256 posti di cassetta sembrano larghi. Da contare sul programma
   vero.
-- **Un Vcycle alla volta con V = 2:** almeno da 1,41 a 1,70 volte il tempo della v2, senza contare i viaggi con l'host.
+- **Un Vcycle alla volta con V = 2:** almeno da 1,26 a 1,61 volte il tempo della v2, senza contare i viaggi con l'host.
   Un banco di prova che interviene a ogni ciclo va servito con un programma reattivo (§5.5) o con V = 1.
-- **V = 1 con i lotti:** nasconde lo scambio se le operazioni che servono ad altre FPGA finiscono nel primo 57-82 % del
-  periodo; nel resto si fanno quelle locali. È la voce B della catena del piano, usa le stesse regole e chiede meno al
+- **V = 1 con i lotti:** nasconde tutto lo scambio se le operazioni che servono ad altre FPGA finiscono nel primo 39-74 % del
+  periodo; nel resto si fanno quelle locali. Se finiscono più tardi il guadagno cala: 1,25-1,35 al 60 %, 1,14-1,18 all'80 %, circa 1 al 100 %.
+  In che punto finiscono davvero non è ancora misurato. È la voce B della catena del piano, usa le stesse regole e chiede meno al
   compilatore. **Consiglio di cominciare da lì** e passare a V = 2 se non basta.
 
 ## 10. Quanto costa passare alla v4 (per la decisione D4)
+**Superato in parte:** il core della prima tabella (V = 1) è fatto; cosa manca oggi e la raccomandazione aggiornata sono in
+`docs/rtl-fpga/core-v4/CONFRONTO-D4.md`.
+
 Giorni da senior, STIMATI. Il core v2 era stimato 17 g in tutto (`fase3/PROGETTO-fase3.md` §3).
 
 | Core e macchina | g | Motivo | Piano B |
@@ -515,3 +524,9 @@ la domanda. Rapporti in `gstack/`. Voti: critici / alti / medi / bassi, solo ril
 vale la regola del codice "da junior": si rivede da capo. È quello che è stato fatto: a ogni giro le due skill e il revisore
 esterno hanno riletto tutto il contratto e tutto il codice, non solo le correzioni, e nei giri 7, 8 e 9 i revisori hanno
 scritto interpreti loro, che danno gli stessi risultati del modello (tranne il buco della `LUT` dichiarato in cima).
+
+## 15. Cambi
+| Revisione | Quando | Cosa |
+| --- | --- | --- |
+| 4 | 22/12/2026 | prima versione, nove giri di revisione (§14) |
+| 4.1 | 22/12/2026 | **solo numeri e testo, nessuna regola**: X comprende lo scambio dentro la macchina, misurato sul core v4 (§1, §9); guadagno, quota del periodo e costo di una fermata tardi rifatti con quel numero (§5.5, §9); rimando al confronto D4 (§10). Il campo `isa` resta 4 e i programmi già scritti valgono uguale. Chi lo usa: `lab/rtl-fpga/isa-v4/` e `lab/rtl-fpga/core-v4/`, dove non cambia niente (§5 della `PIANO-v4.md`: chi cambia un contratto alza la versione e avvisa) |

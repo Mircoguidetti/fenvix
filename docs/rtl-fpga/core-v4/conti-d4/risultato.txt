@@ -1,0 +1,39 @@
+1. X e quota: il lotto più lento deve partire entro (VCPL - L - X) / VCPL
+VCPL 4450 caso leggero: X 1287 cicli, quota 71 %
+VCPL 4450 caso pesante: X 2682 cicli, quota 39 %
+VCPL 5040 caso leggero: X 1287 cicli, quota 74 %
+VCPL 5040 caso pesante: X 2682 cicli, quota 47 %
+2. Rocket 64 core, 250 MHz: kHz del core di oggi, della v4 con lo scambio tutto nascosto, rapporto
+VCPL 4450 caso leggero: 43.7 55.8 rapporto 1.28; senza contare due volte le righe 1.22; la v4 pareggia con un clock di 196 MHz
+VCPL 4450 caso pesante: 35.1 55.8 rapporto 1.59; senza contare due volte le righe 1.50; la v4 pareggia con un clock di 157 MHz
+VCPL 5040 caso leggero: 39.6 49.3 rapporto 1.25; senza contare due volte le righe 1.19; la v4 pareggia con un clock di 201 MHz
+VCPL 5040 caso pesante: 32.4 49.3 rapporto 1.52; senza contare due volte le righe 1.44; la v4 pareggia con un clock di 164 MHz
+corse da un Vcycle con V = 2: da 1.26 a 1.61 volte il tempo della v2
+3. Quanto resta del guadagno se le operazioni per le altre FPGA finiscono più tardi (64 core, 250 MHz)
+quota 40 %: da 1.25 a 1.59
+quota 60 %: da 1.25 a 1.35
+quota 80 %: da 1.14 a 1.18
+quota 100 %: da 1.00 a 1.00
+4. Clock diversi (64 core, tutto nascosto, tutti e due i core allo stesso clock)
+125 MHz: da 1.16 a 1.38
+200 MHz: da 1.21 a 1.51
+250 MHz: da 1.25 a 1.59
+300 MHz: da 1.28 a 1.67
+375 MHz: da 1.33 a 1.80
+5. lr10, margine sull'obiettivo di 27,81 kHz (sopra 1 ci arriva), 250 MHz
+VCPL 4450 caso leggero: X 2776; oggi 1.25; v4 con quota 40 % 1.97, 60 % 1.65, 80 % 1.42; tutto nascosto 2.01
+VCPL 4450 caso pesante: X 5442; oggi 0.91; v4 con quota 40 % 1.24, 60 % 1.11, 80 % 1.00; tutto nascosto 2.01
+VCPL 5040 caso leggero: X 2776; oggi 1.15; v4 con quota 40 % 1.77, 60 % 1.55, 80 % 1.32; tutto nascosto 1.77
+VCPL 5040 caso pesante: X 5442; oggi 0.86; v4 con quota 40 % 1.20, 60 % 1.06, 80 % 0.95; tutto nascosto 1.77
+6. Giorni da senior che mancano per 8 FPGA (STIMATI) e soldi delle sintesi
+scambio fra FPGA nella CL (PCIM): oggi 5, v4 5
+scambio veloce nel core di oggi: oggi 5, v4 0
+attacco del core alla shell: oggi 0, v4 2
+tabelle dei lotti nel compilatore: oggi 1, v4 0
+compilatore v4: oggi 0, v4 10
+programma host: oggi 11.5, v4 14.5
+comandi AWS: oggi 0.5, v4 1
+totale: oggi 23, v4 32.5
+una sintesi da 6 h: 5.44 euro; 30: 163 euro; 20 della fase 4: 109 euro
+una sintesi da 11 h: 9.97 euro; 30: 299 euro; 20 della fase 4: 199 euro
+una sintesi da 16 h: 14.50 euro; 30: 435 euro; 20 della fase 4: 290 euro
