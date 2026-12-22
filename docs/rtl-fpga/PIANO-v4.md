@@ -23,6 +23,10 @@ da questo tetto, ciascuna con un sì a parte (sezione 7, sotto la tabella). Il v
 basso, perché contava le sintesi a 6 ore (fase 3) e a 8 ore (fase 4) quando lo stesso piano dice 6-16 ore, e non contava la simulazione con il
 kit AWS (sezione 7). Fasi 0, 1 e 2: 0 €.
 
+**Due obiettivi (dal 22/12/2026, sì di Mirco):** il 3× su Verilator sul SoC grande resta; accanto c'è il secondo, con
+un banco UVM vero battere sia Verilator sia VCS su più core, in tempo e in costo (sezione 2). La strada sono i
+pacchetti UVM (fase 5), che vengono prima di G5, U5c parte 2, P2 e cocotb.
+
 **Cosa decide Mirco:** solo le cose elencate nella sezione 9 (sì per partire e per le spese, l'account AWS che può
 creare solo lui, una domanda sulla società, e i sì per ciò che esce dal progetto). Tutto il resto lo decido io e lo scrivo.
 
@@ -37,8 +41,40 @@ spostare la fine del progetto (STIMATO: calcolato dal programma su durate stimat
 startup di chip (RISC-V, AI) che usano Verilator e non comprano emulatori. Nessun colloquio con clienti finché il
 prodotto non è pronto.
 
-**Obiettivo misurabile:** sul SoC Rocket grande di riferimento (lr10) almeno 3 volte il miglior Verilator
+**Obiettivo 1, misurabile:** sul SoC Rocket grande di riferimento (lr10) almeno 3 volte il miglior Verilator
 multithread, cioè 3 × 9,27 kHz = 27,8 kHz (RIPORTATO da Parendi tab. 3, riga lr10 di `lab/rtl-fpga/dati/parendi_tab3.csv`).
+
+**Obiettivo 2 (sì di Mirco, 22/12/2026): con un banco UVM vero, battere sia Verilator sia VCS su più core, in tempo e
+in costo.** L'obiettivo 1 misura il chip da solo; questo misura il lavoro intero del cliente, banco compreso. Conti, fonti
+e motivi: `obiettivo-uvm/OBIETTIVO.md`.
+
+- **Per chi:** aziende con chip grandi e test UVM che durano ore o giorni. I blocchi piccoli con test corti no: la nostra
+  compilazione non si ripaga.
+- **Il freno è il banco, non il motore:** se pesa il 20% del tempo nessuno supera 5×, se pesa il 50% nessuno supera 2×.
+  Senza pacchetti, se il motore arriva al 3×, faremmo 2,14× e 1,50× (STIMATO, viaggio host-FPGA a 0). Per questo la strada
+  sono i pacchetti UVM (fase 5).
+- **In tempo:** stesso chip, stesse transazioni, stesso esito, banco già scritto bene. Bisogna battere il più veloce fra
+  Verilator con il banco di oggi e Verilator con gli stessi pacchetti, e il più veloce fra VCS a 1 core e su più core con
+  HyperSim (annunciato da Synopsys il 12/11/2026, senza numeri di velocità; DICHIARATO).
+- **In costo:** tutto compreso (macchine, compilazione, attesa dell'ingegnere, nostro prezzo medio di 23 $/h), scrivendo
+  durata, ora di lancio e corse per compilazione. Contro Verilator, per un test da 8 ore su lr10 con 3 corse per compilazione,
+  servono banco compreso circa **2,3-2,4×** se parte alle 9 e **3,8-4,1×** in media sulle ore di lancio (STIMATO). Contro VCS
+  si aggiunge la licenza e la soglia si calcola con i dati veri (P3).
+- **Cosa ci aspettiamo contro Verilator, con il motore al 3×** (STIMATO, da misurare): con i pacchetti circa 2,5-2,7× se il
+  banco oggi pesa il 20% e circa 2,1× se pesa il 50%. **In tempo vinciamo** (senza contare la compilazione: con una corsa
+  sola su lr10, contandola, sotto circa 2-4 ore si perde). **In costo, a 23 $/h, solo in un caso stretto:** banco al
+  20%, test da circa 3-5 a 8-9 ore lanciati alle 9, 3 corse per compilazione su lr10; con una corsa sola quasi mai. Sui test
+  di giorni no, perché di notte nessuno aspetta; sulle regressioni notturne nemmeno regalando il nostro prezzo (servono
+  16,86×, `studi/prezzi/PREZZI.md` §3.3). **Il margine è piccolo:** per il test di riferimento il motore deve fare almeno
+  2,69-2,87×, e che lr10 arrivi al 3× non è ancora sicuro: il margine sul traguardo (sopra 1 ci arriva) va da 0,56 a
+  1,11 con il compilatore di oggi e da 0,56 a 1,63 con A2 (STIMATO a 250 MHz, `fase3a/a2/RISULTATI-A2.md` §3).
+  Per allargarlo servono un motore più veloce o un prezzo più basso, che decide Mirco dopo la fase 4. Contro VCS non si sa.
+- **Raggiunto quando:** su FPGA vera, tempo e costo sono migliori di tutti i confronti qui sopra sul test di riferimento: 8 ore
+  in Verilator, lr10 o un chip della stessa taglia, 3 corse per compilazione, lancio alle 9 (contro Verilator vuol dire circa
+  2,45× banco compreso). Accanto si scrive sempre la media sulle ore di lancio. Senza una licenza si
+  può dire solo "battuto Verilator", mai "battuto VCS": quanto va VCS con UVM non è pubblico.
+- **Se i pacchetti non rendono:** si vende prima a chi fa girare software lungo sul chip, dove il banco pesa poco e il
+  3× resta, e UVM viene dopo.
 
 Architettura, concorrenti, vincolo F2 (le 8 FPGA si parlano solo tramite la memoria dell'host, issue 819) e prezzi
 restano quelli del piano v3, sezioni "Cosa costruiamo", "Concorrenti", "Vincolo F2" e "Prezzi": sono fatti
@@ -47,6 +83,8 @@ Aggiunta del 16/12/2026: Lotus (MIT, stesso metodo nostro su 8 FPGA) e FireAxe i
 Nota del 19/12/2026: sulla riga "cosa vendiamo e a chi" di questa sezione lo studio di mercato trova da 1 a 4
 aziende (`mercato/MERCATO.md`, ricontrollato); il Piano B UVM anticipato (fase 5) serve ad arrivare alle aziende con
 UVM e simulatore a pagamento. La riga resta questa: cambiarla è una decisione grande di Mirco (sezione 9 voce 8).
+Nota del 22/12/2026: il sì di Mirco all'obiettivo 2 aggiunge un secondo cliente, scritto lì sopra; la riga vale per
+l'obiettivo 1 e non cambia.
 
 ## 3. Cosa dipende da cosa, e perché
 
@@ -75,8 +113,9 @@ Regola: un lavoro aspetta un altro solo se usa la sua uscita. Altrimenti va in p
 | UVM (fase 5, U0 e U3-U5b) | U0: guscio a mano di G0; U3-U5b: guscio generato (G1-G4); stesso thread | UVM gira sul guscio; come tutto il motore oggi vale solo per chip con un clock (FNX-IR §1); per i chip con più clock serve prima il lavoro sui più clock (U6, sezione 9 voce 9) |
 | Piano B anticipato (fase 5: P0, P1, U5c parte 1) | P0: guscio a mano di G0 e guscio generato (G1-G4); P1: G1-G2; U5c parte 1: solo un Verilator all'ultimo tag | P0 e P1 controllano il guscio, quindi lo aspettano; U5c parte 1 usa il banco di OpenTitan e Verilator, non il guscio |
 | U5c parte 2 (5b) | G4, G5, N5 (FNX-IR v2) e una correzione del convertitore | il chip della UART ha il reset asincrono attivo basso, che FNX-IR v0 ferma e FNX-IR v2 accetta; il banco legge segnali interni (G5); il convertitore oggi finisce la memoria su quel chip |
+| Pacchetti UVM (fase 5, obiettivo 2) | chiusura del lavoro UVM in corso; per la tecnica bastano G1-G4 e U3; N5 solo se il chip scelto ha più clock o il reset asincrono | usano il guscio e gli stessi file del lavoro in corso: insieme si pesterebbero i piedi. Se U5 resta fermo ad aspettare N5, i pacchetti partono lo stesso, su un chip che il convertitore già accetta. La prova su FPGA aspetta anche la fase 4 |
 | G5 (5b) | G1-G2 (ricerca dei nomi), G4 e, per i fili, la sonda nel convertitore e nel FNX-IR (sì di Mirco) | i registri interni si leggono con la ricerca dei nomi; i fili solo con la sonda |
-| P2 (xsim, nella 5b) e P3 (simulatore a pagamento) | G4, un banco di U5 e un sì di Mirco; per il banco della UART anche U5c parte 2 | provano il guscio in un simulatore che non è Verilator; P2 chiede un account e la rete verso AMD (voce A) o ore di m7i (voce B), P3 una licenza |
+| P2 (xsim, nella 5b) e P3 (simulatore a pagamento) | G4, un banco di U5 e un sì di Mirco; per il banco della UART anche U5c parte 2; per l'obiettivo 2 anche i pacchetti, il chip di riferimento e la fase 4 | provano il guscio in un simulatore che non è Verilator; P2 chiede un account e la rete verso AMD (voce A) o ore di m7i (voce B), P3 una licenza |
 | Fase 5b (cocotb, K0-K2) | guscio della fase 5 (G1-G4); per ordine, UVM finita e prova finale della fase 5 | il motivo tecnico è il guscio, che cocotb usa così com'è; il resto è un ordine, non un fatto tecnico: Mirco ha deciso il 17/12/2026 prima UVM e poi cocotb, e dopo la prova finale cocotb non sta né nel margine della fase 5 né sul cammino critico (sezione 6, fase 5b) |
 | Fase 6, riga di comando e CI | sintesi della fase 4 (giorno 63,5) | la riga di comando avvia l'immagine FPGA finale |
 | Fase 6, prova di un estraneo | fine fase 5 | l'estraneo usa i testbench veri |
@@ -568,7 +607,11 @@ simulatore del cliente. Cosa resta da provare, e costa o chiede un sì:
   scelgono e si contano anche per questo (quanti leggono dentro il chip).
 - **P3, VCS, Xcelium o Questa, una volta:** prima su un banco di U5 (chip con un clock e reset che FNX-IR v0 accetta),
   poi sul banco della UART se U5c parte 2 è riuscita. È la prova vera del Piano B e dà S_c sui nostri design
-  (`mercato/MERCATO.md` §6). Serve una licenza o un account: costo e sì di Mirco a parte. DSim gratuito non c'è più
+  (`mercato/MERCATO.md` §6). Per l'obiettivo 2 (22/12) VCS si misura a 1 core e su più core con HyperSim, con e senza
+  pacchetti; se la licenza comprende HyperSim va chiesto prima. Quella misura, su un blocco, non basta per dire "battuto VCS":
+  serve anche il test di riferimento (sezione 2) con gli stessi pacchetti, quando pacchetti, chip e fase 4 ci sono. Meglio una
+  licenza sola che copra le due misure, chiesta sapendo che su lr10 una corsa di VCS a 1 core può durare circa 52 ore
+  con la media di GEM, da 7 a 151 ai suoi estremi, di solo chip (STIMATO, `obiettivo-uvm/OBIETTIVO.md` §2). Serve una licenza o un account: costo e sì di Mirco a parte. DSim gratuito non c'è più
   (supportato fino al 1/9/2026, RIPORTATO, forum Altair).
 - Le licenze del cliente in un servizio cloud restano NON VERIFICATE: sulle FPGA il simulatore del cliente dovrebbe
   girare sull'host della f2, con il suo server delle licenze. P3 come è scritta gira sul modello C++ e non lo
@@ -580,10 +623,33 @@ simulatore del cliente. Cosa resta da provare, e costa o chiede un sì:
 
 Altri piani B della fase 5: se U3 non va, il banco usa l'accesso "dal davanti" (bus del chip)
 e si dichiarano i registri non visibili (+2-4 h). Se G3 non va, v1 aggiorna le uscite solo al fronte e ferma con un
-messaggio i test che le leggono prima. Se 1,4-2,1× è troppo poco, si vende il test lungo (3×) e la strada "a
-transazioni" degli emulatori (driver sintetizzabili nel motore, 80-160 h più il lavoro del cliente, STIMATO molto
-incerto) si valuta dopo la fase 6. Con lo scambio sovrapposto (ISA v4) lo stato è in doppia copia: la fotografia di G3
+messaggio i test che le leggono prima. Se 1,4-2,1× è troppo poco, la risposta sono i pacchetti UVM qui sotto (fino al
+22/12 si valutavano dopo la fase 6) e intanto si vende il test lungo (3×). Con lo scambio sovrapposto (ISA v4) lo stato è in doppia copia: la fotografia di G3
 va rifatta su quella forma (da stimare con l'ISA v4).
+
+**Pacchetti UVM (obiettivo 2, sì di Mirco del 22/12/2026).** È la strada B "a transazioni" di
+`testbench-clienti/STIMA.md` §4: la parte del banco che tocca il chip a ogni ciclo (driver e monitor) diventa logica
+sintetizzabile nel motore, e il banco UVM sulla CPU manda e riceve un pacchetto per transazione. Il cliente deve dividere
+quella parte del banco in due.
+- **Quando:** in un lavoro suo, appena si chiude il lavoro UVM in corso; non più dopo la fase 6. Se un thread deve
+  scegliere, vengono prima di G5, U5c parte 2, P2 e cocotb.
+- **Prima domanda:** con un banco pesante, quanto guadagniamo su Verilator? Si risponde a 0 €, prima della FPGA: costo del
+  banco sulla CPU con e senza pacchetti, 1, 4, 8 agenti e il numero che porta il banco al 50% sulla CPU
+  della misura (circa 14-22), **nella stessa sessione, a corse alternate con ordine
+  bilanciato**, senza il modello del motore sulla stessa CPU (il "modo 3" di `lab/rtl-fpga/g0-u0/agenti/`; Verilator nel
+  modo 1). Il caso senza pacchetti si rifà insieme: quello già misurato viene da altre CPU, che spostano il costo del
+  43-58% (MISURATO, stesso file), abbastanza da coprire gran parte dell'effetto da vedere (circa 2-3 volte con il banco
+  al 20%). Il risultato si confronta con le soglie di
+  `obiettivo-uvm/OBIETTIVO.md` §4, rifatte sulla quota misurata.
+- **Chip e banco di riferimento:** da scegliere come primo passo di quel lavoro; i banchi pubblici di U5 sono su blocchi,
+  non su chip interi. Se non c'è un banco UVM pubblico su un chip grande che si possa usare, si scrive il nostro su un
+  chip grande che abbiamo già e si dichiara che è nostro. Per la misura a 0 € va bene il Rocket a 64 core; il test di
+  riferimento chiede lr10 o un chip della stessa taglia (3,2 volte più grande), quindi il banco si scrive perché valga su
+  tutti e due.
+- **Stima:** 80-160 h più il lavoro del cliente, 0 € fino alla prova su FPGA (STIMATO, molto incerto: si rifà nel piano
+  dei pacchetti). Non è nel calendario della sezione 4. Ha un thread suo, quindi non usa il margine della fase 5.
+- **Piano B:** se un driver non si riesce a rendere sintetizzabile resta sulla CPU e passano solo gli altri; se nemmeno
+  così si arriva alle soglie, si vende prima il software lungo (obiettivo 2, ultima voce).
 
 ### Fase 5b. cocotb (dopo UVM; aggiunta con il sì di Mirco, 17/12/2026; ordine deciso da Mirco il 17/12/2026)
 
@@ -645,7 +711,7 @@ Fuori da questa tabella, ciascuna con un sì a parte: il piano B della parte 2 d
 fase 3), le prove su FPGA della fase 5b (cocotb), le ore in più di C6 (fase 5) e, nel piano B di UVM (fase 5), le licenze del simulatore
 commerciale (non stimate), aggiunte del 17/12; P2 voce B del Piano B UVM anticipato (3,63-7,25 €, tetto 5,98-11,96 €,
 `lab/rtl-fpga/piano-b-uvm/margine.py`), la licenza di P3 e le ore di f2 per P3 sull'host (tutte e due da stimare con
-P3), aggiunte del 19/12.
+P3), aggiunte del 19/12; la prova dei pacchetti UVM su FPGA (fase 5, da stimare nel loro piano), aggiunta del 22/12.
 
 **Con i crediti (STIMATO, ipotesi prudente: l'IVA si paga su tutto il consumo):** da pagare 1.660,27 € con 100 $;
 1.568,15 € con 200 $; 646,92 € con 1.200 $.
@@ -682,8 +748,8 @@ numero vero esiste già. Con questo calendario il numero vero arriva il 26/02/20
    Testbed, EPCC, l'estraneo della fase 6); ogni nuova domanda ad AWS (quota in un'altra regione, richieste
    ripetute); l'uso dei minuti di GitHub Actions per l'azione CI (fase 6); la pagina
    pubblica con i numeri (fase 6).
-8. **Decisioni grandi, quando arrivano:** cambiare l'obiettivo di vendita (fase 2, voce E) o la riga "cosa vendiamo e a
-   chi" (sezione 2, nota del 19/12); fermarsi dopo 4 mesi
+8. **Decisioni grandi, quando arrivano:** cambiare l'obiettivo di vendita (fase 2, voce E; l'obiettivo 2 è già deciso, sì
+   di Mirco del 22/12/2026) o la riga "cosa vendiamo e a chi" (sezione 2, nota del 19/12); fermarsi dopo 4 mesi
    bloccati in fase 3 o 4 (sezione 8); approvare la proposta "il sì a una fase a pagamento copre la sua spesa fino al
    tetto" (sezione 7), da decidere insieme al sì alla 3a.
    Aggiunte del controllo del 18/12, dopo i numeri della fase 4: forma della prima vendita (Marketplace con offerta
@@ -698,6 +764,9 @@ numero vero esiste già. Con questo calendario il numero vero arriva il 26/02/20
    per la UART di OpenTitan e alla sonda per i fili letti dal banco (U5c parte 2 e G5: file del convertitore e, per la
    sonda, anche il contratto FNX-IR con versione nuova, `controlla_porte` e il generatore del guscio; da stimare); a parte, sì a P3 (licenza o account di VCS,
    Xcelium o Questa, con il costo davanti) e alle ore di f2 per far girare P3 sull'host (da stimare con P3).
+11. **Pacchetti UVM (obiettivo 2):** sì alle ore di f2 per la loro prova su FPGA, dopo la fase 4, con il costo davanti (da
+   stimare nel loro piano). Il resto è a 0 €. Per dire "battuto VCS" serve anche il sì a P3 (voce 10), con la
+   misura sul test di riferimento.
 
 ## 10. Revisione gstack e revisore esterno
 
@@ -770,6 +839,9 @@ l'ISA, per non rifare il core se l'ISA cambia. Vale questo piano.
 
 ## Fonti
 
+- Obiettivo 2: fonti web con i link in `docs/rtl-fpga/obiettivo-uvm/OBIETTIVO.md`, lette il 22/12/2026 con uno strumento che
+  riassume le pagine (da ricontrollare sull'originale prima di usarle fuori dal progetto); revisioni in
+  `docs/rtl-fpga/obiettivo-uvm/REVISIONI.md`.
 - Piano v3 `docs/rtl-fpga/PIANO-v3.md` (architettura, concorrenti, prezzi, tetti, catene) e stima
   `docs/rtl-fpga/STIMA-fasi-0-1.md` (fasi 0-1).
 - [Quote EC2](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-instance-quotas.html): Standard 5 vCPU, F 0
