@@ -1,5 +1,6 @@
 # Secondo modo dei conti di conti_d4.py, scritto da capo in microsecondi. Le strade A e B si seguono evento per evento; per la
-# v4 si cerca per dimezzamento il periodo più corto che rispetta ISA-v4.md §5.4 (s + L + X <= periodo + scadenza).
+# v4 si cerca per dimezzamento il periodo più corto che rispetta ISA-v4.md §5.4 (s + L + X <= periodo + scadenza), con la scadenza
+# mai più vicina all'invio di 57 istruzioni da 14 cicli (sovrapposizione/RISULTATO.md). Con V = 2 (volo) vale solo questo limite.
 # Uso: awk -f conti_d4.awk
 function max(a, b) { return a > b ? a : b }
 function min(a, b) { return a < b ? a : b }
@@ -7,11 +8,11 @@ function strada_a(v, f, tx, s,   ora) { ora = v / f; ora += 4 / f; ora += tx; re
 function strada_b(v, f, tx, s, q, passi,   fermo, consegnato, ultimo) {
   fermo = (v + 4) / f; consegnato = fermo + (passi + 28) / f; ultimo = (q * v + 14 + s) / f + tx
   return min(strada_a(v, f, tx, s), (consegnato > ultimo ? consegnato : ultimo) + 4 / f) }
-function strada_c(v, f, x, q, d, cresce, volo,   lo, hi, m, k) {
-  volo = volo ? volo : 1
+function strada_c(v, f, x, q, d, cresce, volo,   lo, hi, m, k, s, r) {
+  s = q * v * cresce; r = d * v * cresce; if (volo == 2) { s = v; r = v }; if (r > 0 && s - r < 57 * 14) r = s - 57 * 14
   lo = 0; hi = 1000
   for (k = 0; k < 80; k++) { m = (lo + hi) / 2
-    if (m * f >= v * cresce + 28 && q * v * cresce / f + 14 / f + x <= volo * m + d * v * cresce / f) hi = m; else lo = m }
+    if (m * f >= v * cresce + 28 && s / f + 14 / f + x <= m + r / f) hi = m; else lo = m }
   return hi }
 function minimo_b(v, t, tx, s, q, passi,   lo, hi, m, k) {
   lo = 1; hi = 5000
@@ -21,9 +22,9 @@ function apri() { LO = 1e9; HI = -1e9 }
 function vedi(r) { LO = min(LO, r); HI = max(HI, r) }
 function campo(n) { return sprintf("%." n "f-%." n "f", LO, HI) }
 # clock della v4 che pareggia un tempo t: cercato per dimezzamento
-function pareggio(v, t, tx, s, q, d, volo,   lo, hi, m, k) {
+function pareggio(v, t, tx, s, q, d, volo, cresce,   lo, hi, m, k) {
   lo = 1; hi = 5000
-  for (k = 0; k < 80; k++) { m = (lo + hi) / 2; if (strada_c(v, m, tx + (s + 17) / m, q, d, 1, volo) <= t) hi = m; else lo = m }
+  for (k = 0; k < 80; k++) { m = (lo + hi) / 2; if (strada_c(v, m, tx + (s + 17) / m, q, d, cresce ? cresce : 1, volo) <= t) hi = m; else lo = m }
   return hi }
 function rapporti(q,   i, j, w, b, x, r, y) {
   r = ""
@@ -46,22 +47,22 @@ function lr(titolo, v1, v2, t1, t2,   j, t, q, r, w, i, vv, s, p) {
   for (j = 1; j <= 2; j++) { s = 3.32 * S[j]; apri()
     for (i = 1; i <= 2; i++) vedi(1000 / 27.81 / strada_a(vv[i], F, t[j], s))
     r = "A " campo(2)
-    for (q = 40; q <= 80; q += 20) for (w = 1; w <= 3; w++) { apri()
+    for (q = 40; q <= 100; q += 20) for (w = 1; w <= 3; w++) { apri()
       for (i = 1; i <= 2; i++) {
         p = w == 1 ? strada_b(vv[i], F, t[j], s, q / 100, 336 * 3.32) : strada_c(vv[i], F, t[j] + (s + 17) / F, q / 100, w == 3 ? .2 : 0, 1)
         vedi(1000 / 27.81 / p) }
       r = r "; " (w == 1 ? "B" : w == 2 ? "C" : "C d 20") " q " q " " campo(2) }
     print titolo ", " N[j] ": " r } }
 function m_(t) { return 1000 / 27.81 / t }          # margine di un periodo in microsecondi
-function oggi(   k, s, r, q, i, w) {
-  print "4b. lr10, 320 core, pesante, se A2 non toglie niente (scambio della matrice di oggi)"
-  for (k = 1; k <= 2; k++) { s = 3167 * 3.32 / k; apri(); for (i = 1; i <= 2; i++) vedi(m_(strada_a(V[i], F, 22.25, s))); r = "A " campo(2)
-    for (q = 40; q <= 80; q += 20) for (w = 0; w <= 2; w++) { apri()
-      for (i = 1; i <= 2; i++) vedi(m_(w ? strada_c(V[i], F, 22.25 + (s + 17) / F, q / 100, 0, 1, w) : strada_b(V[i], F, 22.25, s, q / 100, 598 * 3.32)))
-      r = r "; " (w ? "C V " w : "B") " q " q " " campo(2) }
-    print (k == 1 ? "raccolta e consegna di oggi, 8 parole per passo: " : "raddoppiate, 16 parole per passo (metà dei cicli): ") r }
-  printf "tetto di ogni strada con 8 parole per passo: %.2f; con 16: %.2f\n", m_(59054 / 8 / F), m_(59054 / 16 / F) }
-function regola_(   g, q, d, i, r, m, x) {
+function oggi(   k, s, r, q, i, nome) {
+  print "4b. lr10, 320 core, pesante, se A2 non toglie niente ma VCPL resta quello di A2 (scambio della matrice di oggi)"
+  split("macchina di oggi|16 parole per passo invece di 8 (metà dei cicli)|ogni valore raccolto una volta sola|tutte e due", nome, "|")
+  for (k = 1; k <= 4; k++) { s = 3.32 * (k < 3 ? 3167 : 940 + 319) / (k % 2 ? 1 : 2)
+    apri(); for (i = 1; i <= 2; i++) vedi(m_(strada_a(V[i], F, 22.25, s))); r = "A " campo(2)
+    for (q = 40; q <= 60; q += 20) { apri(); for (i = 1; i <= 2; i++) vedi(m_(strada_b(V[i], F, 22.25, s, q / 100, 336))); r = r "; B q " q " " campo(2) }
+    apri(); for (i = 1; i <= 2; i++) vedi(m_(strada_c(V[i], F, 22.25 + (s + 17) / F, 0, 0, 1, 2)))
+    printf "%s: X %.0f; %s; C al massimo %s\n", nome[k], 22.25 * F + s + 17, r, campo(2) } }
+function regola_(   g, q, d, i, r, m, x, lo, hi) {
   print "4c. La regola: R = C/B su lr10, 320 core, pesante, A2 toglie, il più basso fra i due VCPL"
   x = 11.25 + (787 * 3.32 + 17) / F
   for (g = 0; g <= 10; g += 5) { r = ""
@@ -74,12 +75,20 @@ function regola_(   g, q, d, i, r, m, x) {
     for (i = 1; i <= 2; i++) m = min(m, strada_b(V[i], F, 11.25, 787 * 3.32, q / 100, 336 * 3.32) / strada_c(V[i], F, 11.25 + 1228 * 3.32 / F, q / 100, d / 100, 1))
     r = r (r ? "; " : "") sprintf("q %d d %d %.2f", q, d, m) }
   print "VCPL +0 %, compilato con l'X prudente del caricatore: " r
-  r = ""
-  for (q = 40; q <= 100; q += 20) { apri(); for (i = 1; i <= 2; i++) vedi(m_(strada_c(V[i], F, x, q / 100, 0, 1, 2))); r = r (r ? "; " : "") "q " q " " campo(2) }
-  print "C con V = 2, stesso caso, margine: " r }
+  apri(); for (i = 1; i <= 2; i++) vedi(m_(strada_c(V[i], F, x, 0, 0, 1, 2))); r = campo(2)
+  apri(); for (i = 1; i <= 2; i++) { lo = 0; hi = 1                  # il q di B che dà lo stesso periodo
+    for (g = 0; g < 60; g++) { m = (lo + hi) / 2; if (strada_b(V[i], F, 11.25, 787 * 3.32, m, 336 * 3.32) <= strada_c(V[i], F, x, 0, 0, 1, 2)) lo = m; else hi = m }
+    vedi(100 * lo) }
+  print "C con V = 2, stesso caso, margine: " r "; B ci arriva solo se manda tutto entro il " campo(0) " % del calcolo" }
 BEGIN {
   V[1] = 4450; V[2] = 5040; T[1] = 3.56; T[2] = 7.51; S[1] = 380; S[2] = 787; K[1] = 692; K[2] = 1228
   N[1] = "leggero"; N[2] = "pesante"; F = 250
+  if (misure) { split(misure, u, " "); r = 1e9
+    for (i = 1; i <= 2; i++) { tb[i] = strada_b(V[i], u[2], 11.25, 787 * 3.32, u[3] / 100, 336 * 3.32)
+      tc[i] = strada_c(V[i], u[1], 11.25 + (787 * 3.32 + 17) / u[1], u[3] / 100, u[4] / 100, 1 + u[5] / 100); r = min(r, tb[i] / tc[i]) }
+    printf "lr10, 320 core, pesante: R %.3f, quindi %s; margine sull'obiettivo: ", r, r >= .95 ? "v4" : "B"
+    apri(); vedi(m_(tb[1])); vedi(m_(tb[2])); printf "B %s, ", campo(2)
+    apri(); vedi(m_(tc[1])); vedi(m_(tc[2])); print "C " campo(2); exit }
   split("B/A|C/A|C/B|C/B d 20|C/B d 40|C/B X caricatore|C/B VCPL +10|C/B d 20 VCPL +10|C/B X caricatore VCPL +10", R, "|")
   print "1. X (cicli) e punto del calcolo entro cui deve partire l'ultimo valore perché la v4 nasconda tutto, con d = 0"
   for (j = 1; j <= 2; j++) for (w = 1; w <= 2; w++) { x = T[j] + (w == 1 ? S[j] + 17 : K[j]) / F
@@ -101,18 +110,20 @@ BEGIN {
   lr("A2 toglie, 320 core", 4450, 5040, 5.99, 11.25)
   lr("A2 toglie, 266 core", 4980, 5763, 5.99, 11.25)
   oggi(); regola_()
-  print "5. Clock della v4, in % di quello del core di oggi, che dà R = 0.95 (VCPL uguale)"
-  for (fb = 200; fb <= 250; fb += 50) { r = ""
+  print "5. Clock della v4, in % di quello del core di oggi (250 MHz), che dà R = 0.95"
+  for (g = 0; g <= 10; g += 5) { r = ""
     for (q = 40; q <= 100; q += 20) for (d = 0; d <= 20; d += 20) { m = 0
-      for (i = 1; i <= 2; i++) m = max(m, pareggio(V[i], strada_b(V[i], fb, 11.25, 787 * 3.32, q / 100, 336 * 3.32) / .95, 11.25, 787 * 3.32, q / 100, d / 100))
-      r = r (r ? "; " : "") sprintf("q %d d %d %.0f %%", q, d, 100 * m / fb) }
-    print "core di oggi a " fb " MHz: " r }
+      for (i = 1; i <= 2; i++) m = max(m, pareggio(V[i], strada_b(V[i], F, 11.25, 787 * 3.32, q / 100, 336 * 3.32) / .95, 11.25, 787 * 3.32, q / 100, d / 100, 1, 1 + g / 100))
+      r = r (r ? "; " : "") sprintf("q %d d %d %.0f %%", q, d, 100 * m / F) }
+    print "VCPL +" g " %: " r }
   print "5b. Clock minimo (MHz) per arrivare all'obiettivo su lr10, 320 core, pesante, A2 toglie"
-  for (q = 40; q <= 80; q += 20) { r = ""
+  for (q = 40; q <= 100; q += 20) { r = ""
     for (w = 0; w <= 2; w++) { apri()
-      for (i = 1; i <= 2; i++) vedi(w ? pareggio(V[i], 1000 / 27.81, 11.25, 787 * 3.32, q / 100, 0, w) : minimo_b(V[i], 1000 / 27.81, 11.25, 787 * 3.32, q / 100, 336 * 3.32))
-      r = r (w ? "; " : "") (w == 2 ? "C con V = 2" : w ? "C" : "B") " " campo(0) }
+      for (i = 1; i <= 2; i++) vedi(w ? pareggio(V[i], 1000 / 27.81, 11.25, 787 * 3.32, q / 100, w == 2 ? .2 : 0, 1) : minimo_b(V[i], 1000 / 27.81, 11.25, 787 * 3.32, q / 100, 336 * 3.32))
+      r = r (w ? "; " : "") (w == 2 ? "C d 20" : w ? "C d 0" : "B") " " campo(0) }
     print "q " q ": " r }
+  apri(); for (i = 1; i <= 2; i++) vedi(pareggio(V[i], 1000 / 27.81, 11.25, 787 * 3.32, 0, 0, 2))
+  print "C con V = 2: " campo(0)
   print "6. Rapporto C/B se tutti e due i core hanno un altro clock (64 core)"
   n = split("125 200 250 300 375", C, " "); split("40 60 60 80", Q, " "); split("0 0 20 20", D, " ")
   for (c = 1; c <= n; c++) { r = ""

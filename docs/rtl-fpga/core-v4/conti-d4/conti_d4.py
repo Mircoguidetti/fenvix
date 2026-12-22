@@ -3,8 +3,11 @@
   B  core di oggi, i valori partono durante il calcolo; la consegna nei registri si fa a motore fermo (contratti/ISA.md §2)
   C  core v4 con V = 1: anche la consegna si fa durante il calcolo, e ogni lotto può arrivare fino alla sua scadenza (ISA-v4.md §5.4)
 q = in che punto del calcolo (VCPL) parte l'ultimo valore per le altre FPGA; d = in che punto serve il primo valore ricevuto (scadenza).
-q e d non sono misurati. Rifatto in un altro modo, in microsecondi, in conti_d4.awk: `diff <(python3 conti_d4.py) <(awk -f
-conti_d4.awk)` è vuoto. Ogni ingresso ha la sua fonte; nessuna misura nuova."""
+Con la v4 nessun ordine e nessun V scende sotto CATENA + L + X: un valore ricevuto serve a calcolarne uno mandato (ISA-v4.md §5.4,
+sovrapposizione/RISULTATO.md). q e d non sono misurati. Rifatto in un altro modo, in microsecondi, in conti_d4.awk: `diff <(python3 conti_d4.py) <(awk -f
+conti_d4.awk)` è vuoto. Con i valori misurati: `python3 conti_d4.py <clock v4> <clock oggi> <q %> <d %> <crescita VCPL %>` (nell'awk
+`-v misure="..."` nello stesso ordine). Ogni ingresso ha la sua fonte; nessuna misura nuova."""
+import sys
 
 MHZ = 250                       # clock ipotizzato dal piano (non misurato: lo dice la sintesi)
 K96, K80 = (4450, 5040), (4980, 5763)   # VCPL MISURATI, fase3a/a2/RISULTATI-A2.md sez. 2, A2 (a), core per FPGA 96 e 80
@@ -12,8 +15,9 @@ TX_64 = (3.56, 7.51)            # µs, STIMATO, stesso file: trasporto FPGA -> m
 TX_LR10 = (5.99, 11.25)         # µs, STIMATO, fase3a/risultati/a2-otto/A2-k96-a-a0.txt, lr10 se A2 toglie la stessa parte
 TX_LR10_NO = 22.25              # µs, STIMATO, a2-otto/lr10-capo-oggi-byte-k96-a0.txt, caso pesante, lr10 se A2 non toglie niente
 SCAMBIO = (380, 787)            # cicli dentro la macchina, MISURATO sull'RTL v4, core-v4/risultati/scambio-a2.txt meno 1 di trasporto
-SCAMBIO_OGGI, PASSI_OGGI = 3167, 598    # come SCAMBIO e PASSI con la matrice di oggi (A2 non toglie), MISURATO, scambio_oggi.txt
-PAROLE_OGGI = 59054             # parole che manda la FPGA 3 in quel caso con lr10, stesso file; la raccolta ne prende 8 per passo
+SCAMBIO_OGGI = 3167             # come SCAMBIO con la matrice di oggi (A2 non toglie), MISURATO, scambio_oggi.txt
+RACCOLTA_OGGI, VALORI_OGGI = 2227, 2545 # stesso file: passi di raccolta; valori diversi della FPGA 3 se manda gli stessi a tutte
+CATENA = 57 * 14                # cicli fra un valore ricevuto e quello mandato che ne dipende: Rocket grande, sovrapposizione/RISULTATO.md
 CARICATORE = (692, 1228)        # stesso file: il conto prudente del caricatore, con decisione e agenda dentro
 RIGHE = (1.05, 1.61)            # µs di TX_64 che sono dati: 8.960 B / 14,31 + 5.312 B / 12,60; 1,5 x (8.960 / 14,31 + 5.632 / 12,60)
 PASSI, LOTTI = 336, 7           # consegna: passi (stesso file) e lotti in arrivo; 4 cicli a lotto oltre ai passi
@@ -34,8 +38,12 @@ def b(v, tx, s, q, passi=PASSI):        # finisce quando ha consegnato tutto da 
     return min(a(v, tx, s), max(v + 2 * PREP + passi + 4 * LOTTI, q * v + L + tx + s + PREP))
 
 
-def c(v, x, q, d=0.0, cresce=1.0, V=1):         # x = scambio intero, trasporto e decisione compresi; V = Vcycle in volo
-    return max(v * cresce + XRCV, ((q - d) * v * cresce + L + x) / V)
+def c(v, x, q, d=0.0, cresce=1.0):      # x = scambio intero, trasporto e decisione compresi
+    return max(v * cresce + XRCV, max((q - d) * v * cresce, CATENA if d else 0) + L + x)
+
+
+def c2(v, x):                           # V = 2: q e d non contano più, resta la catena
+    return max(v + XRCV, CATENA + L + x)
 
 
 def x4(tx, s):
@@ -45,6 +53,20 @@ def x4(tx, s):
 def campo(valori, n=2):
     return f'{min(valori):.{n}f}-{max(valori):.{n}f}'
 
+
+def misurato(f4, fb, q, d, cresce):
+    tx, s = TX_LR10[1], SCAMBIO[1] * F_LR10
+    q, d, cresce = q / 100, d / 100, 1 + cresce / 100
+    tb = [b(v, tx * fb, s, q, PASSI * F_LR10) / fb for v in K96]
+    tc = [c(v, x4(tx * f4, s), q, d, cresce) / f4 for v in K96]
+    r = min(x / y for x, y in zip(tb, tc))
+    print(f'lr10, 320 core, pesante: R {r:.3f}, quindi {"v4" if r >= SOGLIA else "B"}; margine sull\'obiettivo: '
+          f'B {campo([1e6 / x / OBIETTIVO for x in tb])}, C {campo([1e6 / x / OBIETTIVO for x in tc])}')
+
+
+if len(sys.argv) > 1:
+    misurato(*map(float, sys.argv[1:]))
+    sys.exit()
 
 CASI = [(v, i) for v in K96 for i in (0, 1)]
 NOME = ('leggero', 'pesante')
@@ -90,21 +112,19 @@ for titolo, vv, t in (('A2 toglie, 320 core', K96, TX_LR10), ('A2 toglie, 266 co
     for i in (0, 1):
         tx, s, passi = t[i] * MHZ, SCAMBIO[i] * F_LR10, PASSI * F_LR10
         fuori = [f'A {campo([1e6 * MHZ / a(v, tx, s) / OBIETTIVO for v in vv])}']
-        for q in (0.4, 0.6, 0.8):
+        for q in (0.4, 0.6, 0.8, 1.0):
             for n, p in (('B', [b(v, tx, s, q, passi) for v in vv]), ('C', [c(v, x4(tx, s), q) for v in vv]), ('C d 20', [c(v, x4(tx, s), q, 0.2) for v in vv])):
                 fuori.append(f'{n} q {100 * q:.0f} {campo([1e6 * MHZ / y / OBIETTIVO for y in p])}')
         print(f'{titolo}, {NOME[i]}: ' + '; '.join(fuori))
 
-print('4b. lr10, 320 core, pesante, se A2 non toglie niente (scambio della matrice di oggi)')
-tx, s, passi = TX_LR10_NO * MHZ, SCAMBIO_OGGI * F_LR10, PASSI_OGGI * F_LR10
-for nome, s in (('raccolta e consegna di oggi, 8 parole per passo', s), ('raddoppiate, 16 parole per passo (metà dei cicli)', s / 2)):
-    fuori = [f'A {campo([1e6 * MHZ / a(v, tx, s) / OBIETTIVO for v in K96])}']
-    for q in (0.4, 0.6, 0.8):
-        fuori.append(f'B q {100 * q:.0f} {campo([1e6 * MHZ / b(v, tx, s, q, passi) / OBIETTIVO for v in K96])}')
-        for V in (1, 2):
-            fuori.append(f'C V {V} q {100 * q:.0f} {campo([1e6 * MHZ / c(v, x4(tx, s), q, V=V) / OBIETTIVO for v in K96])}')
-    print(f'{nome}: ' + '; '.join(fuori))
-print(f'tetto di ogni strada con 8 parole per passo: {1e6 * MHZ / (PAROLE_OGGI / 8) / OBIETTIVO:.2f}; con 16: {1e6 * MHZ / (PAROLE_OGGI / 16) / OBIETTIVO:.2f}')
+print('4b. lr10, 320 core, pesante, se A2 non toglie niente ma VCPL resta quello di A2 (scambio della matrice di oggi)')
+tx, s = TX_LR10_NO * MHZ, SCAMBIO_OGGI * F_LR10
+ventaglio = (SCAMBIO_OGGI - RACCOLTA_OGGI + -(-VALORI_OGGI // 8)) * F_LR10
+for nome, s in (('macchina di oggi', s), ('16 parole per passo invece di 8 (metà dei cicli)', s / 2),
+                ('ogni valore raccolto una volta sola', ventaglio), ('tutte e due', ventaglio / 2)):
+    print(f'{nome}: X {x4(tx, s):.0f}; A {campo([1e6 * MHZ / a(v, tx, s) / OBIETTIVO for v in K96])}; '
+          + '; '.join(f'B q {100 * q:.0f} {campo([1e6 * MHZ / b(v, tx, s, q) / OBIETTIVO for v in K96])}' for q in (0.4, 0.6))
+          + f'; C al massimo {campo([1e6 * MHZ / c2(v, x4(tx, s)) / OBIETTIVO for v in K96])}')
 
 print('4c. La regola: R = C/B su lr10, 320 core, pesante, A2 toglie, il più basso fra i due VCPL')
 tx, s, passi = TX_LR10[1] * MHZ, SCAMBIO[1] * F_LR10, PASSI * F_LR10
@@ -117,27 +137,29 @@ def regola(q, d, cresce, x=x4(tx, s)):
 for cresce in (1.0, 1.05, 1.1):
     print(f'VCPL +{100 * (cresce - 1):.0f} %: ' + '; '.join(f'q {100 * q:.0f} d {100 * d:.0f} {regola(q, d, cresce):.2f}' for q in (0.4, 0.6, 0.8, 1.0) for d in (0.0, 0.2, 0.4)))
 print('VCPL +0 %, compilato con l\'X prudente del caricatore: ' + '; '.join(f'q {100 * q:.0f} d {100 * d:.0f} {regola(q, d, 1.0, tx + CARICATORE[1] * F_LR10):.2f}' for q in (0.4, 0.6, 0.8, 1.0) for d in (0.0, 0.2)))
-print('C con V = 2, stesso caso, margine: ' + '; '.join(f'q {100 * q:.0f} {campo([1e6 * MHZ / c(v, x4(tx, s), q, V=2) / OBIETTIVO for v in K96])}' for q in (0.4, 0.6, 0.8, 1.0)))
+print('C con V = 2, stesso caso, margine: ' + campo([1e6 * MHZ / c2(v, x4(tx, s)) / OBIETTIVO for v in K96])
+      + '; B ci arriva solo se manda tutto entro il ' + campo([100 * (c2(v, x4(tx, s)) - L - tx - s - PREP) / v for v in K96], 0) + ' % del calcolo')
 
-print(f'5. Clock della v4, in % di quello del core di oggi, che dà R = {SOGLIA} (VCPL uguale)')
-for fb in (200, 250):
+print(f'5. Clock della v4, in % di quello del core di oggi (250 MHz), che dà R = {SOGLIA}')
+for cresce in (1.0, 1.05, 1.1):
     f = []
     for q in (0.4, 0.6, 0.8, 1.0):
         for d in (0.0, 0.2):
             clock = []
             for v in K96:
-                t = b(v, TX_LR10[1] * fb, s, q, passi) / fb / SOGLIA                 # µs che la v4 può metterci
-                clock.append(max((v + XRCV) / t, ((q - d) * v + L + s + DP + AGENDA) / (t - TX_LR10[1])))
-            f.append(f'q {100 * q:.0f} d {100 * d:.0f} {100 * max(clock) / fb:.0f} %')
-    print(f'core di oggi a {fb} MHz: ' + '; '.join(f))
+                t = b(v, tx, s, q, passi) / MHZ / SOGLIA                             # µs che la v4 può metterci
+                k = max((q - d) * v * cresce, CATENA if d else 0) + L + s + DP + AGENDA
+                clock.append(max((v * cresce + XRCV) / t, k / (t - TX_LR10[1])))
+            f.append(f'q {100 * q:.0f} d {100 * d:.0f} {100 * max(clock) / MHZ:.0f} %')
+    print(f'VCPL +{100 * (cresce - 1):.0f} %: ' + '; '.join(f))
 
 print('5b. Clock minimo (MHz) per arrivare all\'obiettivo su lr10, 320 core, pesante, A2 toglie')
 t = 1e6 / OBIETTIVO
-for q in (0.4, 0.6, 0.8):
-    fb = [max((v + 2 * PREP + passi + 4 * LOTTI) / t, (q * v + L + s + PREP) / (t - TX_LR10[1])) for v in K96]
-    f1 = [max((v + XRCV) / t, (q * v + L + s + DP + AGENDA) / (t - TX_LR10[1])) for v in K96]
-    f2 = [max((v + XRCV) / t, (q * v + L + s + DP + AGENDA) / (2 * t - TX_LR10[1])) for v in K96]
-    print(f'q {100 * q:.0f}: B {campo(fb, 0)}; C {campo(f1, 0)}; C con V = 2 {campo(f2, 0)}')
+for q in (0.4, 0.6, 0.8, 1.0):
+    fb = [min(max((v + 2 * PREP + passi + 4 * LOTTI) / t, (q * v + L + s + PREP) / (t - TX_LR10[1])), (v + PREP + s) / (t - TX_LR10[1])) for v in K96]
+    print(f'q {100 * q:.0f}: B {campo(fb, 0)}; ' + '; '.join(
+        f'C d {100 * d:.0f} ' + campo([max((v + XRCV) / t, (max((q - d) * v, CATENA if d else 0) + L + s + DP + AGENDA) / (t - TX_LR10[1])) for v in K96], 0) for d in (0.0, 0.2)))
+print('C con V = 2: ' + campo([max((v + XRCV) / t, (CATENA + L + s + DP + AGENDA) / (t - TX_LR10[1])) for v in K96], 0))
 
 print('6. Rapporto C/B se tutti e due i core hanno un altro clock (64 core)')
 for f in (125, 200, 250, 300, 375):
