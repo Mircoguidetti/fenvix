@@ -6,7 +6,7 @@ fase 3; la regola nell'ISA la decide il padrone dell'ISA, thread della fase 2). 
 
 ## Cosa ha verificato / cosa NON ha verificato
 
-- Verificato (MISURATO, Verilator 5.054, 21/12), riga per riga, con le prove di `test_n1.py` (10 prove) e le letture
+- Verificato (MISURATO, Verilator 5.054, 21-22/12), riga per riga, con le prove di `test_n1.py` (10 prove) e le letture
   complete a ogni Vcycle delle prove a caso e dei chip veri (`P3-P7-core-rtl.md`); per ogni riga c'è anche almeno un
   guasto di `test_guasti_rtl.py` che la rompe ed è preso:
 
@@ -16,7 +16,7 @@ fase 3; la regola nell'ISA la decide il padrone dell'ISA, thread della fase 2). 
   | memoria (anche un indirizzo ≥ W: legge 0, non scrive), programma (tutti i 64 bit), tabella, lunghezza | `prova_scrivi_e_rileggi`; caricamento e lettura completa a ogni Vcycle |
   | numero e voci del buffer degli XSEND, in ordine di emissione | scambi del banco a ogni Vcycle; `prova_buffer_xsend_pieno` (4.096 voci); `prova_porta_della_macchina` (ordine) |
   | VCPL, avvio, stato, ciclo, Vcycle fatti | `prova_scrivi_e_rileggi`, `prova_registri_della_macchina_in_corsa`, `prova_porta_della_macchina` (anche VCPL 0; ciclo dopo il reset, dopo un Vcycle con VCPL 0 e in preparazione) |
-  | posti senza scrittura (—): una scrittura non fa niente, a motore fermo senza errore | `prova_porta_della_macchina` (stato, ciclo, Vcycle fatti, registro 15 della macchina; numero e voci del buffer degli XSEND, che non cambiano nemmeno lunghezza e tabella) |
+  | posti senza scrittura (—): una scrittura non fa niente, a motore fermo senza errore | `prova_porta_della_macchina` (stato, ciclo, Vcycle fatti, registri 6-15 della macchina; numero e voci del buffer degli XSEND, che non cambiano nemmeno lunghezza e tabella) |
   | errori: bit 0 | `prova_comando_in_corsa`, `prova_registri_della_macchina_in_corsa`, `prova_porta_della_macchina` |
   | errori: bit 1-3 | `prova_errori_della_rete` (programmi di scontro, solo RTL: il modello li rifiuta) |
   | errori: si spengono solo i bit scritti a 1 | `prova_porta_della_macchina` |

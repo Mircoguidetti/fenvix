@@ -238,7 +238,8 @@ def prova_porta_della_macchina():
     """le altre righe di CL-bozza sulla porta della macchina: in preparazione (stato 1) vale come in corsa (scritture
     senza effetto e con il bit 0, lettura di un core con il bit 0); `avvio` scritto in corsa; errori e Vcycle fatti
     letti in corsa; la scrittura degli errori spegne solo i bit scritti a 1; un Vcycle con VCPL 0 conta; il buffer
-    degli XSEND si legge in ordine di emissione."""
+    degli XSEND si legge in ordine di emissione. Poi le scritture a motore non fermo senza effetto (durata, conto,
+    valori), il ciclo fuori dalla corsa, i posti senza scrittura, i registri 6-15, `avvio` con qualsiasi valore."""
     T = _test_modello()
     # macchina con uno scontro sul collegamento x: dopo un Vcycle del solo RTL il bit 1 degli errori è acceso
     core = {(0, 0): {'prog': [('SEND', dict(rd=1792, a=1, core=2))], 'init': [(1, 0x11)]},
@@ -297,7 +298,9 @@ def prova_porta_della_macchina():
     casi += [(0x80000000 | r, 8, 0) for r in range(6, 16)] + [(0x8000000F, 1, 0)]
     for a, q, giusto in casi:
         n0 = m.leggi_host(0, A_NVC)
+        vecchio = m.leggi_host(0, a) if not a & 0x80000000 else None     # posto di un core: letto a motore fermo
         x, y, e, dl = durata(a, 7, q)
+        assert vecchio is None or y == vecchio, ('scrittura a motore non fermo in un core: valore dopo', hex(a), q, y)
         assert e == 1, ('scrittura a motore non fermo: errore', hex(a), q, e)
         assert dl == base, ('scrittura a motore non fermo: durata', hex(a), q, dl, base)
         assert m.leggi_host(0, A_NVC) == n0 + 1, ('scrittura a motore non fermo: Vcycle fatti', hex(a), q)
@@ -345,12 +348,21 @@ def prova_porta_della_macchina():
         m.scrivi_host(0, ind(0, 3, j), 0x1000 + j)
     voci = [4096 + i for i in (0, 1, 2, 4095)]
     prima = [m.leggi_host(0, ind(0, 3, a)) for a in voci]
+    assert prima[:3] == letti, ('buffer degli XSEND dopo le scritture della tabella', [hex(v) for v in prima])
     for a in [33] + voci:
         m.scrivi_host(0, ind(0, 3, a), 0x5A5A)
     assert m.leggi_host(0, ind(0, 3, 33)) == 3 and [m.leggi_host(0, ind(0, 3, a)) for a in voci] == prima
     assert m.leggi_host(0, ind(0, 3, 32)) == 3, 'lunghezza cambiata'
     assert [m.leggi_host(0, ind(0, 3, j)) for j in range(32)] == [0x1000 + j for j in range(32)], 'tabella cambiata'
     assert m.leggi_host(0, A_ERR) == 0
+    # `avvio` a motore fermo: qualsiasi valore scritto fa partire un Vcycle; letto dà 0
+    for d in (0, 2, 0xFFFF, 1):
+        n0 = m.leggi_host(0, A_NVC)
+        m.scrivi_host(0, A_AVVIO, d)
+        while m.leggi_host(0, A_STATO) != 0:
+            pass
+        assert m.leggi_host(0, A_NVC) == n0 + 1, ('avvio con il valore', d)
+        assert m.leggi_host(0, A_AVVIO) == 0, ('avvio letto a motore fermo', d)
 
 
 def prova_core_senza_memoria():
