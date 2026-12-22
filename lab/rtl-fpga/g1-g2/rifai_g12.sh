@@ -2,7 +2,7 @@
 # G1-G2: tutte le prove da una cartella nuova. Scrive CARTELLA/risultato.txt ed esce con 1 se una prova non dà
 # l'esito atteso (prova_nomi.py passa; prova_nomi.py --rotto passa solo se la versione rotta è presa su ogni chip
 # con copie; prova_largo.sh, prova_largo_piu.sh, prova_segno.sh, prova_x.sh, prova_vecchio.sh e prova_pico.sh passano).
-# Tempo: circa 30 minuti su 4 core (MISURATO il 22/12: 1819 s; PicoRV32 776 s, prova_nomi 423 + 398 s).
+# Tempo: circa 32 minuti su 4 core (MISURATO il 22/12 dopo il giro 3: 1932 s; PicoRV32 798 s, prova_nomi 387 + 407 s).
 # Uso: bash rifai_g12.sh CARTELLA_NUOVA
 set -uo pipefail
 QUI=$(cd "$(dirname "$0")" && pwd)
