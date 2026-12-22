@@ -1,7 +1,8 @@
 """Opzione "si divide prima di impacchettare, poi si impacchetta dentro ogni FPGA" (docs/rtl-fpga/fase3a/pacchi/
 PIANO-PACCHI.md), fuori dal compilatore della fase 2: nessun suo file cambia, lo si usa com'è.
 
-compila_fpga_pacchi(f, F, pacchi=False, **kw) -> (doc, prog, info), con gli argomenti di compila_fpga.compila_fpga.
+compila_fpga_pacchi(f, F, *, pacchi=False, **kw) -> (doc, prog, info), con gli argomenti di compila_fpga.compila_fpga
+  (tutti per nome: il terzo argomento posizionale di compila_fpga è k, qui non si accetta per non confonderlo).
   - pacchi=False: compila_fpga(f, F, **kw) e basta, lo stesso programma di oggi.
   - pacchi=True:
     1. divide il FNX-IR com'è come lo dividerebbe compila_fpga: g0 = anticipa(catene_mux(f)) (anticipa(f) con
@@ -19,7 +20,10 @@ compila_fpga_pacchi(f, F, pacchi=False, **kw) -> (doc, prog, info), con gli argo
     non impacchettati, 'nell_indirizzo', 'non_accettati', 'bus_ignorati', 'fpga_pacco': {registro nuovo: FPGA},
     'blocco_pozzo': d0.blocco_pozzo (FPGA di ogni pozzo del FNX-IR di partenza), 'fpga_nome': {registro: FPGA}}.
     Con F = 1 non c'è divisione: tutto nella FPGA 0.
-Errori: ErrorePacchi (mai un programma sbagliato), o quelli di compila_fpga.
+Errori: ErrorePacchi (mai un programma sbagliato), o quelli di compila_fpga. ErrorePacchi c'è solo su nomi
+riservati, che nel 64 core non ci sono: un registro del chip che comincia con `anticipa/` (il prefisso dei registri
+che anticipa.py crea) con F > 1, o un registro o una memoria che ha già il nome di un registro nuovo
+(`<bus>/tl2axi4/count_pacco_<n>`). Lì si usa pacchi=False.
 """
 import os
 import sys
@@ -95,9 +99,13 @@ def nell_indirizzo(fc):
     return letti
 
 
-def compila_fpga_pacchi(f, F, pacchi=False, **kw):
+def compila_fpga_pacchi(f, F, *, pacchi=False, **kw):
     if not pacchi:
         return CF.compila_fpga(f, F, **kw)
+    riservati = [d['nome'] for d in f.regs.values() if d['nome'].startswith(ANT.PREFISSO)]
+    if riservati and F > 1:
+        raise ErrorePacchi(f'registri del chip con il prefisso {ANT.PREFISSO!r}, riservato alle letture anticipate: '
+                           f'{riservati[:3]}; usare pacchi=False')
     catene, alfa = kw.get('catene', True), kw.get('alfa', 1.0)
     divisione = kw.pop('divisione', None)
     contatori = {d['nome'] for d in f.regs.values() if IP.CONTATORE in d['nome']}
