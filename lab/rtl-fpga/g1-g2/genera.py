@@ -2,9 +2,10 @@
 
 Dal chip (Verilog, con il convertitore della fase 1, o un file `.fnx` v0) fa:
 - il programma del motore e il file `.fnxm` (programma.py: compilatore e motore della fase 2 usati da fuori);
-- `guscio_TOP.sv`: un modulo con lo stesso nome e le stesse porte (nomi, larghezze anche oltre 64 bit, segno) del chip;
-  a ogni fronte di salita del clock passa gli ingressi al motore con la DPI-C, fa un Vcycle e mette sulle porte di
-  uscita il valore dei registri dopo il fronte;
+- `guscio_TOP.sv`: un modulo con lo stesso nome e le stesse porte (nomi, ordine, larghezze anche oltre 64 bit,
+  intervalli, segno) del chip; a ogni fronte di salita del clock passa gli ingressi al motore con la DPI-C, fa un Vcycle
+  e mette sulle porte di uscita il valore dei registri dopo il fronte (con `<=`, o con `=` se nel chip quell'uscita
+  cambia con `=`); si ferma con un messaggio se il banco scrive o forza un'uscita da fuori;
 - `guscio_TOP.cpp`: le funzioni DPI-C proprie del chip, sopra la parte comune (guscio_comune.cpp) e la ricerca dei nomi
   (nomi.cpp, G2).
 
@@ -12,7 +13,7 @@ Cosa copre (G1) e cosa no:
 - un clock (FNX-IR v0: `clock NOME`), reset sincrono come ingresso normale. Più clock e reset asincrono (FNX-IR v2 di
   N5) non qui: il guscio a più clock deve campionare come dice FNX-IR v2 §5 (U6 e G3).
 - uscite che nel FNX-IR sono un registro (`out NOME %r`, %r dichiarato con `reg`): esatte dopo ogni fronte; uscite che
-  sono una costante (`out NOME %c`, %c = `const`): la costante, sempre. Ogni altra uscita (logica fra registri e
+  sono una costante (`out NOME %c`, %c = `const`): la costante, controllata a ogni fronte. Ogni altra uscita (logica fra registri e
   porta, uscita che dipende da un ingresso dello stesso ciclo, filo) è G3: il generatore si ferma e le elenca; con
   `--senza NOME,...` le lascia a X (scritto nel modulo e nel resoconto).
 - segno e intervallo delle porte (`[0:7]`, `[8:1]`): il FNX-IR non li porta, quindi si leggono dal sorgente con Verilator (`--json-only`, strumento
@@ -61,9 +62,10 @@ def testo_c(s):
 
 
 def porte_da_verilog(file_v, top):
-    """{porta: (signed, intervallo)} letto dall'albero di Verilator (`--json-only`) del modulo `top`; intervallo =
-    (sinistra, destra) come scritto nel sorgente (`[0:7]`, `[8:1]`...), o None per 1 bit o per un tipo senza intervallo
-    semplice (struct, typedef di struct: il guscio scrive [w-1:0]). Porte ANSI (`varType PORT`) e alla vecchia maniera
+    """-> ({porta: (signed, intervallo)} nell'ordine del sorgente, uscite che cambiano con `=` (uscite_bloccanti)),
+    dall'albero di Verilator (`--json-only`) del modulo `top`; intervallo = (sinistra, destra) come scritto nel sorgente
+    (`[0:7]`, `[8:1]`, anche attraverso typedef, enum, parametri di tipo), o None per 1 bit senza intervallo (le porte
+    struct e a più dimensioni le ferma prima il convertitore). Porte ANSI (`varType PORT`) e alla vecchia maniera
     (`output [7:0] q; reg [7:0] q;`: `varType VAR`), tutte con `isPrimaryIO` (revisori del giro 2)."""
     verilator = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'inst', 'bin', 'verilator')
     with tempfile.TemporaryDirectory() as d:
@@ -110,7 +112,79 @@ def porte_da_verilog(file_v, top):
             segno = segno or bool(tipo.get('signed'))
             m = re.fullmatch(r'(-?\d+):(-?\d+)', str(tipo.get('range') or ''))
             porte[n['name']] = (segno, (int(m.group(1)), int(m.group(2))) if m else None)
-    return porte
+    return porte, uscite_bloccanti(cima[0], moduli)
+
+
+def _lato_sinistro(n):
+    """nomi delle variabili scritte da un lato sinistro: VARREF, anche dentro una selezione (SEL, ARRAYSEL, MEMBERSEL:
+    la base è `fromp`, l'indice non è scritto) o un concatenamento (CONCAT: `lhsp` e `rhsp`)"""
+    if isinstance(n, list):
+        return set().union(set(), *[_lato_sinistro(x) for x in n])
+    if not isinstance(n, dict):
+        return set()
+    if n.get('type') == 'VARREF':
+        return {n.get('name')}
+    chiavi = ('lhsp', 'rhsp') if n.get('type') == 'CONCAT' else ('fromp',)
+    return set().union(set(), *[_lato_sinistro(n.get(k)) for k in chiavi])
+
+
+def uscite_bloccanti(cima, moduli):
+    """porte di uscita di `cima` che nel chip cambiano con `=` in un always con un fronte (revisore esterno del giro 5):
+    la porta stessa, o una variabile collegata con `assign porta = var` (anche a catena), o la porta di uscita di
+    un'istanza collegata alla porta (`.y(porta)`), scritta con un'assegnazione bloccante (ASSIGN, non ASSIGNDLY)
+    dentro un ALWAYS con SENITEM POS/NEG/BOTH. Nel guscio queste uscite si scrivono con `=` come nel chip: chi le usa
+    come clock (un'altra istanza, un `@(posedge q)` del banco) vede gli ingressi nello stesso punto del passo."""
+    per_addr = {m.get('addr'): m for m in moduli}
+    bloccanti, alias, celle = {}, {}, {}
+
+    def dentro(n, m, a_fronte):
+        if isinstance(n, list):
+            for x in n:
+                dentro(x, m, a_fronte)
+            return
+        if not isinstance(n, dict):
+            return
+        t = n.get('type')
+        if t == 'ALWAYS':
+            fronte = any(si.get('edgeType') in ('POS', 'NEG', 'BOTH')
+                         for st in ([n['sentreep']] if isinstance(n.get('sentreep'), dict) else n.get('sentreep') or [])
+                         for si in st.get('sensesp', []) if isinstance(si, dict))
+            dentro(n.get('stmtsp'), m, fronte)
+            return
+        if t == 'ASSIGN' and a_fronte:
+            bloccanti.setdefault(m, set()).update(_lato_sinistro(n.get('lhsp')))
+        if t == 'ASSIGNW':
+            sx, dx = n.get('lhsp'), n.get('rhsp')
+            sx = sx[0] if isinstance(sx, list) and len(sx) == 1 else sx
+            dx = dx[0] if isinstance(dx, list) and len(dx) == 1 else dx
+            if isinstance(sx, dict) and sx.get('type') == 'VARREF' and isinstance(dx, dict) and dx.get('type') == 'VARREF':
+                alias.setdefault(m, {})[sx['name']] = dx['name']
+        if t == 'CELL':
+            for pin in n.get('pinsp', []):
+                e = pin.get('exprp')
+                e = e[0] if isinstance(e, list) and len(e) == 1 else e
+                if isinstance(e, dict) and e.get('type') == 'VARREF':
+                    celle.setdefault(m, []).append((e['name'], n.get('modp'), pin.get('name')))
+        for k, v in n.items():
+            if isinstance(v, (dict, list)) and k not in ('sentreep',):
+                dentro(v, m, a_fronte)
+
+    for mod in moduli:
+        dentro(mod.get('stmtsp'), mod.get('addr'), False)
+
+    def cambia_con_uguale(m, var, visti):
+        if (m, var) in visti:
+            return False
+        visti.add((m, var))
+        if var in bloccanti.get(m, set()):
+            return True
+        if var in alias.get(m, {}) and cambia_con_uguale(m, alias[m][var], visti):
+            return True
+        return any(cambia_con_uguale(sub, porta, visti) for v, sub, porta in celle.get(m, []) if v == var and sub in per_addr)
+
+    return {n['name'] for n in cima.get('stmtsp', []) if isinstance(n, dict) and n.get('type') == 'VAR'
+            and n.get('isPrimaryIO') and n.get('direction') == 'OUTPUT'
+            and cambia_con_uguale(cima.get('addr'), n['name'], set())}
 
 
 def classifica(f, senza):
@@ -118,8 +192,8 @@ def classifica(f, senza):
     (valore = nome del registro), 'const' (valore = la costante) o 'x' (in `senza`). Si ferma (ErroreGuscio) sulle
     uscite che non sono registri né costanti e non sono in `senza`."""
     if not f.clock:
-        raise ErroreGuscio('il chip non ha un clock (solo combinatorio): le uscite dipendono dagli ingressi dello '
-                           'stesso istante, è G3')
+        raise ErroreGuscio('il FNX-IR non ha un clock: nessun registro (chip combinatorio, o con solo uscite '
+                           'costanti, revisore esterno del giro 5); il guscio di G1 serve un chip con registri')
     uscite, g3 = [], []
     for n, v in f.uscite:
         w = f.larghezza(v)
@@ -163,7 +237,7 @@ def _decl(w, segno=False, intervallo=None):
     return ('signed ' if segno else '') + rng
 
 
-def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi):
+def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()):
     passati = [(n, w) for n, w, x in ingressi if x]
     reg_out = [(n, w) for n, w, t, _v in uscite if t == 'reg']
     # anche le uscite costanti sono `reg` con il valore nella dichiarazione, controllate a ogni fronte come quelle a
@@ -214,8 +288,15 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi):
           '  string fnx_file;']
     r += [f'  bit {_decl(w)}fnx_t_{n};' for n, w in reg_out]
     r += [f"  assign {n} = 'x;" for n in senza]
-    copia_bloccante = ' '.join(f'{n} = fnx_t_{n};' for n, _w in reg_out)
-    copia = ' '.join(f'{n} <= fnx_t_{n};' for n, _w in reg_out)
+    # al tempo 0 il guscio non riscrive le uscite (hanno già il valore iniziale nella dichiarazione): controlla che
+    # valgano quello del motore, così una scrittura del banco al tempo 0 fatta prima di questo `initial` lo ferma
+    # (fatta dopo, la ferma il controllo del primo fronte) invece di essere cancellata (revisore esterno del giro 5)
+    controllo_0 = [f'    if ({n} !== fnx_t_{n}) $fatal(1, "guscio {top}: al tempo 0 l\'uscita {n} non vale il valore '
+                   f'iniziale del suo registro: scritta da fuori al tempo 0? il suo registro sta nel motore, il guscio '
+                   f'non lo sa fare");' for n, _w in reg_out]
+    # un'uscita che nel chip cambia con `=` in un always con un fronte cambia con `=` anche qui (revisore esterno del
+    # giro 5); le altre con `<=`, come un registro normale
+    copia = ' '.join(f'{n} = fnx_t_{n};' if n in bloccanti else f'{n} <= fnx_t_{n};' for n, _w in reg_out)
     t_out = ''.join(f', fnx_t_{n}' for n, _w in reg_out)
     r += ['  initial begin',
           f'    if (!$value$plusargs("FNXM_{top}=%s", fnx_file)) fnx_file = {testo_c(fnxm)};',
@@ -223,7 +304,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi):
           f'    if (fnx_g == null) $fatal(1, "guscio {top}: %s", fnxg_{top}_errore(null));',
           f'    if ($test$plusargs("FNXG_X_FERMA")) fnxg_{top}_x_ferma(fnx_g);',
           f'    if (fnxg_{top}_iniziali(fnx_g{t_out}) != 0) $fatal(1, "guscio {top}: %s", fnxg_{top}_errore(fnx_g));',
-          f'    {copia_bloccante}',
+          *controllo_0,
           '  end',
           '  // al fronte: gli ingressi letti qui sono quelli del ciclo che finisce (il banco li cambia dopo il fronte)',
           f'  always @(posedge {clock}) begin',
@@ -290,8 +371,9 @@ def testo_cpp(top, ingressi, uscite, sha):
     return '\n'.join(r) + '\n'
 
 
-def genera(top, f, cartella, senza=(), F=1, porte_v=None):
-    """porte_v: {porta: (signed, intervallo)} (porte_da_verilog) o {} se nessuna porta ha segno (intervalli [w-1:0])."""
+def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=()):
+    """porte_v: {porta: (signed, intervallo)} (porte_da_verilog) o {} se nessuna porta ha segno (intervalli [w-1:0]);
+    bloccanti: uscite che nel chip cambiano con `=` (uscite_bloccanti)."""
     if not NOME_OK.match(top) or RISERVATI.match(top):
         raise ErroreGuscio(f'nome del chip {top}: il guscio generato non lo sa scrivere')
     ingressi, uscite = classifica(f, set(senza))
@@ -313,7 +395,7 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None):
     sha = hashlib.sha256(testo).hexdigest()
     fnxm = os.path.abspath(fnxm)
     with open(os.path.join(cartella, f'guscio_{top}.sv'), 'w') as fh:
-        fh.write(testo_sv(top, f.clock, ingressi, uscite, fnxm, sha, porte_v, inizi))
+        fh.write(testo_sv(top, f.clock, ingressi, uscite, fnxm, sha, porte_v, inizi, set(bloccanti)))
     with open(os.path.join(cartella, f'guscio_{top}.cpp'), 'w') as fh:
         fh.write(testo_cpp(top, ingressi, uscite, sha))
     res = [f'chip {top}: clock {f.clock}, F = {F}, k = {info.get("k")}, VCPL {info.get("vcpl")}, core {len(p.core)}, '
@@ -323,6 +405,7 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None):
            f'{[u[0] for u in uscite if u[2] == "const"]}; a X (--senza): {[u[0] for u in uscite if u[2] == "x"]}',
            f'porte signed: {sorted(n for n, (s, _r) in porte_v.items() if s)}; intervalli diversi da [w-1:0]: '
            f'{sorted(n for n, (_s, r) in porte_v.items() if r and r != (larghezze[n] - 1, 0))}',
+           f'uscite che cambiano con = nel chip (e nel guscio): {sorted(set(bloccanti) & {u[0] for u in uscite if u[2] == "reg"})}',
            f'larghezze: {sorted({w for _n, w, _x in ingressi} | {u[1] for u in uscite})}',
            f'file .fnxm {fnxm}, sha256 {sha}']
     with open(os.path.join(cartella, f'guscio_{top}.txt'), 'w') as fh:
@@ -353,8 +436,8 @@ def main():
             raise ErroreGuscio(f'convertitore o FNX-IR: {type(e).__name__}: {e}')
         if f.nome != a.top:
             raise ErroreGuscio(f'il FNX-IR è del modulo {f.nome}, non di {a.top}')
-        porte_v = porte_da_verilog(a.verilog, a.top) if a.verilog else {}
-        res = genera(a.top, f, a.o, [x for x in a.senza.split(',') if x], a.F, porte_v)
+        porte_v, bloccanti = porte_da_verilog(a.verilog, a.top) if a.verilog else ({}, set())
+        res = genera(a.top, f, a.o, [x for x in a.senza.split(',') if x], a.F, porte_v, bloccanti)
     except ErroreGuscio as e:
         raise SystemExit(f'genera.py: {e}')
     print('\n'.join(res))
