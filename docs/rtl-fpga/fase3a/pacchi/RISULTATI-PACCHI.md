@@ -1,7 +1,7 @@
 # "Si divide prima di impacchettare": l'opzione pacchi, risultati (22/12/2026)
 
 **Sì, è fatta e funziona.** `lab/rtl-fpga/fase3a/pacchi/compila_pacchi.py`, funzione
-`compila_fpga_pacchi(f, F, pacchi=False, **kw)`, con gli stessi argomenti di `compila_fpga`. È spenta per difetto:
+`compila_fpga_pacchi(f, F, *, pacchi=False, **kw)`, con gli stessi argomenti di `compila_fpga` (dati per nome). È spenta per difetto:
 così dà il programma di oggi, bit per bit. Accesa, sul 64 core ridà esattamente la compilazione di A2 (a) a0. Nessun
 file del compilatore della fase 2 è cambiato. Piano: `PIANO-PACCHI.md`.
 
@@ -18,10 +18,12 @@ file del compilatore della fase 2 è cambiato. Piano: `PIANO-PACCHI.md`.
     - **casi fatti apposta:** il controesempio dei revisori (contatore nell'indirizzo di una lettura) compila ed è
       giusto in tutte e 4 le combinazioni di catene e `solo_tagliate`. 265 circuiti con contatori che
       `impacchetta` non accetta, o con bus fuori regola, compilano e sono giusti. Una divisione fatta su un altro
-      circuito viene fermata, sia data come funzione sia come oggetto.
-  - `mutanti_pacchi.py 150` → `risultati/pacchi/mutanti-pacchi.txt`: **12 mutanti su 12 presi**, e la prova passa
+      circuito viene fermata, sia data come funzione sia come oggetto. I due nomi riservati (sotto) fermano l'opzione
+    con `ErrorePacchi`, e lo stesso circuito compila con `pacchi=False`. La prova chiede anche che l'opzione
+    impacchetti davvero: almeno un registro nuovo per circuito e almeno un bus diviso fra FPGA.
+  - `mutanti_pacchi.py 150` → `risultati/pacchi/mutanti-pacchi.txt`: **13 mutanti su 13 presi**, e la prova passa
     prima senza mutanti. Tra i mutanti: pacchi a cavallo di due FPGA, esclusione tolta, divisione non fissata,
-    controllo dell'impronta tolto, opzione spenta che cambia il programma.
+    controllo dell'impronta tolto, opzione spenta che cambia il programma, niente impacchettato.
   - **64 core** (`prova_c64.py`, `risultati/pacchi/c64-k96.txt` e `c64-k80.txt`): vedi la sezione "64 core".
   - Le prove di A2 passano ancora con i cambi a `impacchetta.py` e `uguali.py`: `a2/prova_impacchetta.py` (OK),
     `a2/prova_misura.py` (OK), `a2/prova_controllo.sh` (OK).
@@ -42,7 +44,10 @@ file del compilatore della fase 2 è cambiato. Piano: `PIANO-PACCHI.md`.
      - i contatori nell'indirizzo di una lettura anticipabile;
      - quelli che `impacchetta` non accetta;
      - i bus fuori regola.
-     Così l'opzione non si ferma su circuiti validi;
+     Così l'opzione non si ferma su circuiti validi, con due eccezioni di nomi riservati, che nel 64 core non ci
+     sono (`grep`: 0). Sono un registro del chip che comincia con `anticipa/` (il prefisso dei registri creati da
+     `anticipa.py`) con F > 1, e un registro o una memoria che ha già il nome di un registro nuovo
+     (`<bus>/tl2axi4/count_pacco_<n>`). Lì si ferma con `ErrorePacchi` e si usa `pacchi=False`;
   3. compila con quella divisione fissata.
 
   `info['pacchi']` dà la mappa contatore → (registro nuovo, bit), gli esclusi e le FPGA.
@@ -58,14 +63,15 @@ file del compilatore della fase 2 è cambiato. Piano: `PIANO-PACCHI.md`.
 | FNX-IR impacchettato (sha256) | `a451a2f9bd10dbab...` | uguale |
 | registri nuovi | 140 | 140 (128 nella FPGA 3, 12 nella 6) |
 | contatori esclusi | — | 0 (restano solo i 2 contatori da 4 bit, come in A2) |
-| tempo, memoria (k 96) | 603 s con la divisione già salvata | 1.447 s con la divisione, picco 8,2 GB su 15 |
+| tempo, memoria (k 96) | 603 s con la divisione già salvata | 1.447 s con la divisione, picco 8.160 MiB (8,0 GiB) su 15 GiB |
 
 ## Revisioni
 
 Piano: 2 giri. Il giro 1 non era pulito (1 ALTO, R1: la compilazione si fermava). Il giro 2 era pulito, con 3 MEDI
 e 5 BASSI corretti nel codice; il dettaglio è in `gstack/02-correzioni-piano-giro1.md` e nei rapporti `gstack/0*`.
 
-Codice e risultati: sotto, dopo i giri.
+Codice e risultati: il giro 1 è pulito per tutti e due i revisori. Ci sono 2 MEDI e 4 BASSI, corretti in
+`gstack/05-correzioni-codice-giro1.md`. Le correzioni passano da un giro nuovo.
 
 ## Cosa resta
 
