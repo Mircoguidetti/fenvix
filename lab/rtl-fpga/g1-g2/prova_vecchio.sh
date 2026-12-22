@@ -28,7 +28,11 @@
 #    deve fermare con il messaggio "più di un fronte".
 # 8) chip/mem_fuori.v (scrittura in memoria con un indice più largo, avviso H6 del convertitore) e chip/sva.sv
 #    (asserzione concorrente scartata dal convertitore): genera.py si deve fermare con il messaggio "il convertitore ha
-#    accettato"; mem_fuori con --accetta-rapporto fa il guscio e scrive l'avviso nel resoconto e nel modulo.
+#    accettato"; mem_fuori con --accetta-rapporto si ferma lo stesso al confronto a ingressi a caso (la differenza c'è
+#    davvero), con anche --senza-confronto fa il guscio e scrive l'avviso nel resoconto e nel modulo.
+# 10) chip/tagliato.v (indice già tagliato nell'albero di Verilator) e chip/caso_pieno.v (`(* full_case *)`): solo il
+#    confronto con Verilator a ingressi a caso li prende, genera.py si deve fermare; bl_corpo senza --senza-confronto
+#    si deve fermare perché il Verilator del confronto non si costruisce.
 # 9) chip/bit_fuori.v (bit di un vettore letto e scritto con un indice che può uscire) e chip/unico.sv (`unique case`):
 #    il convertitore non dice niente, genera.py si deve fermare lo stesso (dall'albero di Verilator). chip/bit_dentro.v
 #    (indici variabili che non possono uscire) con banco/tb_bit.sv: genera.py non si ferma, gus uguale a rtl.
@@ -54,16 +58,24 @@ done
 "$PY" -I "$QUI/genera.py" --top ar --verilog "$QUI/chip/ar.v" -o "$LAV/gen-ar" > "$LAV/genera-ar.log" 2>&1; rc_ar=$?
 "$PY" -I "$QUI/genera.py" --top ar --verilog "$QUI/chip/ar_xref.v" -o "$LAV/gen-ar_xref" > "$LAV/genera-ar_xref.log" 2>&1; rc_arx=$?
 "$PY" -I "$QUI/genera.py" --top mw --verilog "$QUI/chip/mem_fuori.v" -o "$LAV/gen-mem_fuori" > "$LAV/genera-mem_fuori.log" 2>&1; rc_mf=$?
+"$PY" -I "$QUI/genera.py" --top mw --verilog "$QUI/chip/mem_fuori.v" -o "$LAV/gen-mem_fuori-solo-accetta" --accetta-rapporto \
+  > "$LAV/genera-mem_fuori-solo-accetta.log" 2>&1; rc_mfs=$?
 "$PY" -I "$QUI/genera.py" --top mw --verilog "$QUI/chip/mem_fuori.v" -o "$LAV/gen-mem_fuori-accetta" --accetta-rapporto \
-  > "$LAV/genera-mem_fuori-accetta.log" 2>&1; rc_mfa=$?
+  --senza-confronto > "$LAV/genera-mem_fuori-accetta.log" 2>&1; rc_mfa=$?
 "$PY" -I "$QUI/genera.py" --top sva --verilog "$QUI/chip/sva.sv" -o "$LAV/gen-sva" > "$LAV/genera-sva.log" 2>&1; rc_sva=$?
 "$PY" -I "$QUI/genera.py" --top bf --verilog "$QUI/chip/bit_fuori.v" -o "$LAV/gen-bit_fuori" > "$LAV/genera-bit_fuori.log" 2>&1; rc_bf=$?
 "$PY" -I "$QUI/genera.py" --top un --verilog "$QUI/chip/unico.sv" -o "$LAV/gen-unico" > "$LAV/genera-unico.log" 2>&1; rc_un=$?
+"$PY" -I "$QUI/genera.py" --top tg --verilog "$QUI/chip/tagliato.v" -o "$LAV/gen-tagliato" > "$LAV/genera-tagliato.log" 2>&1; rc_tg=$?
+"$PY" -I "$QUI/genera.py" --top cp --verilog "$QUI/chip/caso_pieno.v" -o "$LAV/gen-caso_pieno" > "$LAV/genera-caso_pieno.log" 2>&1; rc_cp=$?
+"$PY" -I "$QUI/genera.py" --top bl --verilog "$QUI/chip/bl_corpo.v" -o "$LAV/gen-bl_corpo-confronto" > "$LAV/genera-bl_corpo-confronto.log" 2>&1; rc_bcc=$?
 "$PY" -I "$QUI/genera.py" --top bd --verilog "$QUI/chip/bit_dentro.v" -o "$LAV/gen-bit_dentro" > "$LAV/genera-bit_dentro.log" 2>&1 \
   || { cat "$LAV/genera-bit_dentro.log"; exit 1; }
 for v in bl_corpo bl_sempre bl_ombra bl_funzione bl_xref; do
   F=$QUI/chip/$v.v; [ -f "$F" ] || F=$QUI/chip/$v.sv
-  "$PY" -I "$QUI/genera.py" --top bl --verilog "$F" -o "$LAV/gen-$v" > "$LAV/genera-$v.log" 2>&1 \
+  # bl_corpo e bl_sempre hanno il fronte nel corpo del blocco: il Verilator del confronto della fase 1 (--no-timing)
+  # non li costruisce, quindi qui senza confronto (il guscio lo prova contro il chip con tb_bl.sv)
+  SC=""; case $v in bl_corpo|bl_sempre) SC=--senza-confronto;; esac
+  "$PY" -I "$QUI/genera.py" --top bl --verilog "$F" -o "$LAV/gen-$v" $SC > "$LAV/genera-$v.log" 2>&1 \
     || { cat "$LAV/genera-$v.log"; exit 1; }
 done
 # il guscio di vecchio senza il valore iniziale nella dichiarazione delle uscite
@@ -134,10 +146,15 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
   echo "ar (reset asincrono interno): genera.py uscita $rc_ar, $(tail -1 "$LAV/genera-ar.log" | cut -c1-90)"
   echo "ar_xref (lo stesso con nomi gerarchici): genera.py uscita $rc_arx, $(tail -1 "$LAV/genera-ar_xref.log" | cut -c1-90)"
   echo "mem_fuori (avviso H6): genera.py uscita $rc_mf, $(grep -m1 -o 'avviso del convertitore: .*' "$LAV/genera-mem_fuori.log" | cut -c1-90)"
-  echo "mem_fuori con --accetta-rapporto: genera.py uscita $rc_mfa, $(grep -c 'ATTENZIONE, accettato' "$LAV/gen-mem_fuori-accetta/guscio_mw.sv" 2>/dev/null) righe nel modulo, resoconto: $(grep -o 'ACCETTATO con --accetta-rapporto' "$LAV/gen-mem_fuori-accetta/guscio_mw.txt" 2>/dev/null)"
+  echo "mem_fuori con --accetta-rapporto: genera.py uscita $rc_mfs, $(grep -m1 -o 'ciclo [0-9]*: memoria mem\[[0-9]*\] diversa' "$LAV/genera-mem_fuori-solo-accetta.log") (il confronto a ingressi a caso vede la differenza)"
+  echo "mem_fuori con --accetta-rapporto e --senza-confronto: genera.py uscita $rc_mfa, $(grep -c 'ATTENZIONE, accettato' "$LAV/gen-mem_fuori-accetta/guscio_mw.sv" 2>/dev/null) righe nel modulo, resoconto: $(grep -o 'ACCETTATO con --accetta-rapporto' "$LAV/gen-mem_fuori-accetta/guscio_mw.txt" 2>/dev/null)"
   echo "sva (asserzione nel chip): genera.py uscita $rc_sva, $(grep -m1 -o 'scartata dal convertitore.*' "$LAV/genera-sva.log" | cut -c1-90)"
   echo "bit_fuori (indice che può uscire): genera.py uscita $rc_bf, $(grep -c 'indice che può uscire' "$LAV/genera-bit_fuori.log") righe trovate nel sorgente"
   echo "unico (unique case): genera.py uscita $rc_un, $(grep -m1 -o 'case unique.*' "$LAV/genera-unico.log" | cut -c1-90)"
+  echo "tagliato: genera.py uscita $rc_tg, $(grep -m1 -o 'ciclo [0-9]*: registro q diverso[^(]*' "$LAV/genera-tagliato.log")"
+  echo "caso_pieno: genera.py uscita $rc_cp, $(grep -m1 -o 'ciclo [0-9]*: registro q diverso[^(]*' "$LAV/genera-caso_pieno.log")"
+  echo "bl_corpo con il confronto: genera.py uscita $rc_bcc, $(grep -m1 -o 'Verilator del confronto non si costruisce' "$LAV/genera-bl_corpo-confronto.log")"
+  echo "bl_corpo senza: $(grep -o 'NON FATTO, --senza-confronto' "$LAV/gen-bl_corpo/guscio_bl.txt"); vecchio: $(grep -o 'confronto con Verilator.*' "$LAV/gen-vecchio/guscio_vecchio.txt" | cut -c1-90)"
   echo "bit_dentro: $(grep -o 'niente che vada diverso' "$LAV/gen-bit_dentro/guscio_bd.txt"); bit_dentro-rtl: $(wc -l < "$LAV/traccia-bit_dentro-rtl.txt") righe; gus: traccia $(diversa bit_dentro gus)"
   for v in bl_corpo bl_sempre bl_ombra bl_funzione bl_xref; do
     echo "$v: $(grep 'cambiano con =' "$LAV/gen-$v/guscio_bl.txt"); riga 4 del chip: $(sed -n 4p "$LAV/traccia-$v-rtl.txt"); gus: traccia $(diversa $v gus)"
@@ -168,12 +185,18 @@ cmp -s "$LAV/traccia-pos-rtl.txt" "$LAV/traccia-pos-intervalli.txt" && esito=1
 [ "$rc_ar" -ne 0 ] && grep -q "più di un fronte" "$LAV/genera-ar.log" || esito=1
 [ "$rc_arx" -ne 0 ] && grep -q "più di un fronte" "$LAV/genera-ar_xref.log" || esito=1
 [ "$rc_mf" -ne 0 ] && grep -q "il convertitore ha accettato" "$LAV/genera-mem_fuori.log" && grep -q "(H6)" "$LAV/genera-mem_fuori.log" || esito=1
-[ "$rc_mfa" -eq 0 ] && grep -q "ATTENZIONE, accettato con --accetta-rapporto: avviso del convertitore" "$LAV/gen-mem_fuori-accetta/guscio_mw.sv" \
+[ "$rc_mfs" -ne 0 ] && grep -q "confronto con Verilator a ingressi a caso: .*memoria mem" "$LAV/genera-mem_fuori-solo-accetta.log" || esito=1
+[ "$rc_mfa" -eq 0 ] && grep -q "NON FATTO, --senza-confronto" "$LAV/gen-mem_fuori-accetta/guscio_mw.txt" && grep -q "ATTENZIONE, accettato con --accetta-rapporto: avviso del convertitore" "$LAV/gen-mem_fuori-accetta/guscio_mw.sv" \
   && grep -q "ACCETTATO con --accetta-rapporto" "$LAV/gen-mem_fuori-accetta/guscio_mw.txt" || esito=1
 [ "$rc_sva" -ne 0 ] && grep -q "il convertitore ha accettato" "$LAV/genera-sva.log" && grep -q "verif.clocked_assert" "$LAV/genera-sva.log" || esito=1
 [ "$rc_bf" -ne 0 ] && [ "$(grep -c 'indice che può uscire' "$LAV/genera-bit_fuori.log")" -eq 2 ] || esito=1
 [ "$rc_un" -ne 0 ] && grep -q "case unique" "$LAV/genera-unico.log" || esito=1
 grep -q "niente che vada diverso" "$LAV/gen-bit_dentro/guscio_bd.txt" || esito=1
+[ "$rc_tg" -ne 0 ] && grep -q "confronto con Verilator a ingressi a caso: il chip in Verilator e il suo FNX-IR danno valori diversi" "$LAV/genera-tagliato.log" || esito=1
+[ "$rc_cp" -ne 0 ] && grep -q "confronto con Verilator a ingressi a caso: il chip in Verilator e il suo FNX-IR danno valori diversi" "$LAV/genera-caso_pieno.log" || esito=1
+[ "$rc_bcc" -ne 0 ] && grep -q "Verilator del confronto non si costruisce" "$LAV/genera-bl_corpo-confronto.log" || esito=1
+grep -q "NON FATTO, --senza-confronto" "$LAV/gen-bl_corpo/guscio_bl.txt" || esito=1
+for c in vecchio tipi pos bl; do grep -q "confronto con Verilator a ingressi a caso: 2000 cicli uguali" "$LAV/gen-$c/guscio_$c.txt" || esito=1; done
 cmp -s "$LAV/traccia-bit_dentro-rtl.txt" "$LAV/traccia-bit_dentro-gus.txt" || esito=1
 [ "$(wc -l < "$LAV/traccia-bit_dentro-rtl.txt")" -eq "$CICLI" ] || esito=1
 for v in bl_corpo bl_sempre bl_funzione bl_xref; do grep -q "cambiano con = nel chip (e nel guscio): \['q'\]" "$LAV/gen-$v/guscio_bl.txt" || esito=1; done
