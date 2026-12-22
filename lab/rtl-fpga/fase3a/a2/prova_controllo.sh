@@ -1,8 +1,9 @@
 #!/bin/bash
 # Prova di a2/controllo_verdetto.awk: sull'ingresso vero ridà risultati/a2-verdetto-controllo.txt; su 12 ingressi
-# sbagliati si ferma con 2 senza stampare un verdetto; su 8 casi fatti apposta dà l'esito atteso, lo stesso di
-# a2/verdetto.py. Le parità esatte (margini uguali al bit) non sono qui: le prova a2/prova_verdetto.sh su
-# verdetto.py, e sui dati veri non ci sono.
+# sbagliati si ferma con 2 senza stampare un verdetto; su 9 casi fatti apposta dà l'esito atteso, lo stesso di
+# a2/verdetto.py. Gli spareggi a parità esatta di margine (per esempio quando a0, che sta sia in oggi (a) sia in
+# oggi (b), è il minimo di tutti e due) non sono qui: li prova a2/prova_verdetto.sh su verdetto.py, che dà il
+# verdetto; nei dati veri nessuno spareggio decide l'esito. I mutanti dell'awk sono in a2/mutanti_controllo.sh.
 QUI=$(cd "$(dirname "$0")" && pwd); I=$QUI/../risultati/a2-ingresso-verdetto.txt; T=$(mktemp -d); ok=1
 awk -f $QUI/controllo_verdetto.awk $I | diff -q - $QUI/../risultati/a2-verdetto-controllo.txt > /dev/null || { echo "ERRATO: uscita diversa da quella salvata"; ok=0; }
 sed 's/^A2 96 b s3/A2 96 b s4/' $I > $T/sconosciuto; head -22 $I > $T/manca
@@ -67,6 +68,14 @@ for k in (80, 96):
     w += base(k, (1.15, 1.00, 1.50, 1.10, 1.20), (1.30, 1.35, 1.40), (1.15, 1.10, 1.20),
               lo_o=(1000, 1000, 1000, 10000, 10000))
 scrivi('sceltaleggero', w)
+# a0leggero: a0 è il leggero più basso di oggi (b) (t_x leggero 1000 ns in s2 e s3, leggero di (b) 1,15-1,59; senza a0
+# sarebbe 1,51-1,59). A2 (a) 1,30-1,40 (leggero = pesante) è meglio nel pesante e uguale nel leggero -> A2 tiene;
+# togliendo a0 dal minimo leggero di (b) verrebbe peggio -> piano B
+w = []
+for k in (80, 96):
+    w += base(k, (1.15, 1.00, 1.50, 1.12, 1.18), (1.30, 1.35, 1.40), (1.15, 1.12, 1.18),
+              lo_o=(10000, 10000, 10000, 1000, 1000))
+scrivi('a0leggero', w)
 # leggugu: oggi pesante 1,10-1,20 e t_x leggero 4808 ns, quindi leggero = pesante x 1,2 (1,32-1,44); A2 (a)
 # pesante = leggero = 1,30-1,40: meglio nel pesante (contro 1,12-1,18 di oggi (b), quella scelta), uguale nel leggero
 r = []
@@ -76,7 +85,7 @@ scrivi('leggugu', r)
 scrivi('minmax', base(80, (1.15, 1.00, 1.50, 1.10, 1.20), (1.30, 1.35, 1.40), (1.15, 1.10, 1.20))
        + base(96, (1.15, 1.00, 1.50, 1.10, 1.20), (1.30, 1.35, 1.40), (1.15, 1.10, 1.20)))
 PY
-for c in "solo80 piano B" "solo96 piano B" "solob A2 tiene" "leggugu A2 tiene" "minmax A2 tiene" "sceltaleggero A2 tiene"; do
+for c in "solo80 piano B" "solo96 piano B" "solob A2 tiene" "leggugu A2 tiene" "minmax A2 tiene" "sceltaleggero A2 tiene" "a0leggero A2 tiene"; do
   set -- $c; f=$1; shift; atteso="$*"
   awk -f $QUI/controllo_verdetto.awk $T/$f | grep -qx "CONTROLLO: $atteso" || { echo "ERRATO: $f non dà '$atteso' (awk)"; ok=0; }
   python3 -I $QUI/verdetto.py $T/$f | grep -q "VERDETTO: $atteso" || { echo "ERRATO: $f non dà '$atteso' (verdetto.py)"; ok=0; }

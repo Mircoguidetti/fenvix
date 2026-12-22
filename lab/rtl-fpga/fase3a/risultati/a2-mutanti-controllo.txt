@@ -1,0 +1,20 @@
+# bash a2/mutanti_controllo.sh, 22/12/2026 (MISURATO)
+PRESO  senza righe doppie
+PRESO  senza leggero
+PRESO  leggero meglio
+PRESO  maggiore o uguale
+PRESO  minore o uguale
+PRESO  scelta rovesciata
+PRESO  scelta col massimo
+PRESO  scelta col leggero
+PRESO  senza leggero <= pesante
+PRESO  tiene sempre
+PRESO  END senza fermo
+PRESO  senza forma dei numeri
+PRESO  VCPL 0 accettato
+PRESO  a0 tolto dal minimo pesante
+PRESO  a0 tolto dal minimo leggero
+PRESO  solo k 80
+PRESO  solo k 96
+PRESO  solo divisione (a)
+mutanti presi: 18 su 18

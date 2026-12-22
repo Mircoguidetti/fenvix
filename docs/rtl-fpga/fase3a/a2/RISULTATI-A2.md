@@ -32,11 +32,10 @@ k 80 e a k 96, oltre il rumore del compilatore, sia nel caso pesante sia nel leg
     lo stesso che `misura.py` compila in A2 a0: `impacchetta()` rifatto oggi in memoria dà lo stesso sha256
     (`a451a2f9bd10dbab...`). Gli ordini a1 e a2 sono lo stesso FNX-IR con registri rimescolati e rinominati
     (`rimescola`, provato in `a2/prova_misura.py`), non riprovati con `uguali.py`;
-  - `a2/controllo_verdetto.awk` si ferma con 2, senza stampare un verdetto, su 12 ingressi sbagliati, e su 5 casi
-    fatti apposta dà l'esito atteso, lo stesso di `verdetto.py`: A2 uguale a oggi → piano B; meglio nel pesante e
-    peggio nel leggero → piano B; passa solo a k 80 → piano B; meglio nel pesante e uguale nel leggero → tiene;
-    minimo e massimo che scelgono divisioni di oggi diverse → tiene (`a2/prova_controllo.sh`: OK; 14 mutanti
-    dell'awk presi su 14).
+  - `a2/controllo_verdetto.awk` si ferma con 2, senza stampare un verdetto, su 12 ingressi sbagliati, e su 9 casi
+    fatti apposta dà l'esito atteso, lo stesso di `verdetto.py` (`a2/prova_controllo.sh`: OK). I 18 mutanti dell'awk
+    in `a2/mutanti_controllo.sh` sono presi tutti (`risultati/a2-mutanti-controllo.txt`). Gli spareggi a parità
+    esatta li prova `a2/prova_verdetto.sh` su `verdetto.py` (63 mutanti presi su 63).
 - **STIMATO:** t_x (formula della fase 3a, `lab/rtl-fpga/fase3a/RISULTATI.md`, con i numeri MISURATI della corsa del 21/12) e
   quindi i margini; il numero "per caso" (simulazione del programma, sotto); lr10 (sotto).
 - **NON verificato:**
@@ -98,7 +97,9 @@ leggero = t_x `lo` (sez. 3 del piano).
   | s3 | 96 | 5.798 → 5.272 | 1,07 → 1,35 (+0,28) | 1,30 → 1,54 (+0,24) |
 
   Quindi "si divide prima di impacchettare" funziona su tutte e 3 le divisioni di oggi, non solo su a0, e il calo
-  del VCPL c'è in tutte e 6 le coppie (da −8 % a −22 %). Queste sono compilazioni con un solo ordine: non entrano nel
+  del VCPL c'è in tutte e 6 le coppie (da −8 % a −22 %). Queste sono compilazioni con un solo ordine: su s3 il calo
+  (−8 % a k 80, −9 % a k 96) è dentro il rumore d'ordine di A2 visto in (a) (13-16 % fra il più basso e il più alto dei 3 ordini: 4.980-5.763 a k 80, 4.450-5.040 a k 96), quindi
+  lì il calo del VCPL da solo non è sicuro; il guadagno di margine sì (+0,20 a +0,28, con la parte del t_x). Non entrano nel
   verdetto, che resta quello della regola.
 - **Quanto spesso A2 "passerebbe" per caso se non cambiasse niente** (STIMATO, simulazione del programma con i
   rumori presi da questi dati): 12,57 % a k 80 e 5,48 % a k 96. Il verdetto vuole tutti e due i k, che usano le
@@ -174,7 +175,9 @@ che usa i campi.
 
 ## 3. Numeri solo da guardare (non entrano nel verdetto)
 
-**375 MHz** (STIMATO, stessa formula): A2 (a) 1,85-2,44 a k 80 e 2,12-2,73 a k 96; oggi (a) 1,50-1,86 e 1,60-2,21.
+**375 MHz** (STIMATO, stessa formula; pesante e leggero, 3 ordini): A2 (a) a k 80 pesante 1,85-2,14 e leggero
+2,11-2,44, a k 96 pesante 2,12-2,40 e leggero 2,41-2,73; oggi (a) a k 80 pesante 1,50-1,55 e leggero 1,80-1,86, a
+k 96 pesante 1,60-1,84 e leggero 1,93-2,21.
 
 **Senza spostamento** (MISURATO il VCPL): A2 (a) VCPL 5.719-5.888 a k 80 e 4.584-5.164 a k 96; oggi (a) 6.084-6.294 e
 5.376-5.948. Lo spostamento conta di più con A2 a k 80 (5.888 → 5.266 in a0) che oggi (6.084 → 6.084).
@@ -208,6 +211,6 @@ solo con il FNX-IR di lr10.
   1,17-1,34 a seconda di quanto A2 toglie in lr10. Lo decide il FNX-IR di lr10, che oggi non c'è.
 - I piani B2-B4 non servono: A2 tiene già. B3 (impacchettare tutti i registri stretti) resta un'idea in più: dopo A2
   restano 10.315 parole di registri da meno di 16 bit (contatori compresi) su 20.165.
-- **Perché scende il VCPL:** non si sa ancora, ma c'è su tutte e 3 le divisioni di oggi (sopra). Lo decide una compilazione in più, gratis, su questa macchina: impacchettare solo `sbus`
+- **Perché scende il VCPL:** non si sa ancora; si vede su tutte e 3 le divisioni di oggi, su s3 dentro il rumore (sopra). Lo decide una compilazione in più, gratis, su questa macchina: impacchettare solo `sbus`
   (FPGA 6) o solo `mbus` (FPGA 3) e guardare quale FPGA cambia, con e senza spostamento (senza spostamento, a k 96
   con a0, la FPGA 3 resta la più lenta: 5.058 contro 5.376). Non è nel piano: si propone a parte.
