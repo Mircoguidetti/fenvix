@@ -18,11 +18,14 @@ Io preparo e provo i comandi; **non lancio niente su AWS**: li incolla Mirco in 
   - i file LFS sono 1.631. Qui non si scaricano (il proxy di questa macchina blocca quel repo); sulla macchina AWS sì,
     perché è pubblico (non provato, lo dice la riga `FNX|kit`).
 - STIMATO con Yosys 0.72 (`lab/rtl-fpga/fase3/aws/stima_yosys.sh`, non Vivado):
-  - un core = circa 2.300 LUT di logica, 2.990 LUT come memoria, 356 FF, 20 BRAM da 36 Kb, 1 DSP;
+  - un core = circa 2.300 LUT di logica, 3.045 LUT come memoria, 356 FF, 20 BRAM da 36 Kb, 1 DSP;
   - 64 core = circa 341.000 LUT (26% dei 1.303.680 della VU47P) e 1.280 BRAM (63% di 2.016). I totali della VU47P sono
     RIPORTATI: 1.304K LUT, 2.016 BRAM e 960 URAM (AMD DS978, citato in `provider/CONFRONTO-PROVIDER-FPGA.md`). Il conto è
     in `risultati/stima-yosys.txt`, rifatto a mano: (2.288 + 3.045) × 64 = 341.312;
-  - quindi 8 × 8 dovrebbe stare nella CL. La parte della VU47P presa dalla shell non è contata: lo dice la sintesi.
+  - la rete e la macchina (non contate da questa stima) aggiungono circa 180 LUT per core, misurato dai revisori con
+    `fnx_macchina` 2 × 2: circa 353.000 LUT, il 27%;
+  - quindi 8 × 8 dovrebbe stare nella CL. La parte presa dalla shell non è contata: la zona della CL (`pblock_CL`) si
+    legge solo dopo il collegamento con la shell, quindi la dice `rapporti.tcl` su post_opt (§4 passo 6).
 - NON verificato, e non si può gratis:
   - che XSIM compili il nostro RTL e il test;
   - quanto va veloce XSIM su 64 core;
@@ -61,8 +64,8 @@ La simulazione ha un tempo massimo suo (§4), così non mangia il tempo della si
 | `lancia.sh` | `fase3a/aws/lancia.sh` | tipo m7i.4xlarge; etichetta `fase3-p10`; allarme `fnx-p10-<id>`; elenco dei file; messaggio di quota Standard (16 vCPU su 64); controllo che il tetto stia sotto il limite degli allarmi CloudWatch (periodi × 300 s ≤ 1 giorno) |
 | `raccogli.sh` | `fase3a/aws/raccogli.sh` | etichetta, allarme, cartella; stampa anche le ultime righe di avanzamento |
 | `sulla_macchina.sh` | `fase3a/aws/sulla_macchina.sh` + la ricerca di Vivado di `vivado-licenza/sulla_macchina.sh` | passi della §4 |
-| `rapporti.tcl` | nuovo | apre i DCP della build (post_synth, post_route) e scrive tempi e risorse: la build di AWS scrive solo i 10 percorsi peggiori |
-| `kit/fnx_kit_test.sv` | nuovo | il test della simulazione (§5) |
+| `rapporti.tcl` | nuovo | apre i DCP della build e scrive tempi e risorse (la build di AWS scrive solo i 10 percorsi peggiori): post_synth (risorse sul chip intero), post_opt (risorse dentro `pblock_CL`, cioè quanto resta alla CL), post_route oppure `post_route.VIOLATED` (il nome che la build usa quando i tempi non tornano, `build_level_1_cl.tcl` r. 139-144) |
+| `kit/fnx_cl_f2_base_test.sv` | nuovo | il test della simulazione (§5); il nome è quello che si aspetta il `Makefile.tests` della cartella creata da `create_new_cl.py` |
 | `kit/registra.cpp`, `kit/fai_traccia.py` | nuovi | registrano le chiamate dell'host nel banco di P9 e scrivono la traccia (§5) |
 | `kit/traccia.txt.gz` | generato e messo nel repo | la traccia |
 | `stima_yosys.sh` | nuovo | la stima delle risorse qui sopra |
@@ -82,15 +85,15 @@ Il top della CL è `f2/fnx_cl_f2.sv` di P9, così com'è: 8 × 8 core, L = 14, W
 | --- | --- | --- | --- | --- |
 | 0 | freni: `shutdown -h +TETTO`, `poweroff -f`; `FNX\|INIZIO` | — | 1-5 min | 3a: 1 min |
 | 1 | file al commit, controllati con sha256 | 5 min | 1 min | come 3a |
-| 2 | Vivado (`settings64.sh`); `aws-fpga` al commit (hdk, shared, sdk/userspace); `source hdk_setup.sh` (file della shell da S3, IP con LFS); commit delle IP e versione di Vivado in `FNX\|kit` | 30 min | 5-15 min | clone qui: pochi secondi; LFS e file della shell sono centinaia di MB (non misurato) |
-| 3 | CL nuova con `create_new_cl.py`, nostri file in `design/`, test in `verif/tests/` | 2 min | 1 min | copie |
+| 2 | Vivado (`settings64.sh`, con `bash -lc` come nella prova licenza); Python ≥ 3.10, che gli script del kit chiedono (`User_Guide_AWS_EC2_FPGA_Development_Kit.md` r. 201-205): se `python3` è più vecchio si cerca `python3.12`, `3.11`, `3.10` e lo si mette primo nel PATH con un collegamento in una nostra cartella, senza toccare il sistema; `aws-fpga` al commit (hdk, shared, sdk/userspace); `source hdk_setup.sh` dalla radice del clone (file della shell da S3, IP con LFS); in `FNX\|kit`: commit delle IP, versione di Vivado e di Python, spazio libero sul disco (`df`) | 30 min | 5-15 min | clone qui: pochi secondi; LFS e file della shell sono centinaia di MB (non misurato) |
+| 3 | CL nuova con `create_new_cl.py`, lanciato dentro il clone di `aws-fpga` (cerca il modello dalla radice git della cartella corrente, r. 28-44), nostri file in `design/`, test in `verif/tests/`, traccia decompressa; `CL_DIR` esportata e ogni `make` e build lanciati da dentro `CL_DIR` (il kit lo controlla) | 2 min | 1 min | copie |
 | 4 | **simulazione**: `make fnx_cl_f2_base_test` con XSIM (prima volta: compila le IP della CL per XSIM) | 180 min | 30-120 min | compilazione delle IP non pubblicata; il test fa circa 2,5 milioni di cicli (§5) a una velocità di XSIM non nota |
-| 5 | **build**: `aws_build_dcp_from_cl.py -c fnx_cl_f2 -m xdma_shell` (ricette di clock predefinite: `clk_main_a0` = 250 MHz) | 780 min (13 h) | 5-11 h | `PIANO-v4.md`: 11 h per sintesi; la CL è il 26% delle LUT |
-| 6 | `rapporti.tcl` su post_synth (appena esiste, mentre la build va avanti) e su post_route; righe `FNX\|util`, `FNX\|tempi`, `FNX\|percorso` | 30 min | 10-20 min | apertura di un DCP |
+| 5 | **build**: `aws_build_dcp_from_cl.py -c fnx_cl_f2 -m xdma_shell --no-encrypt` (ricette di clock predefinite: `clk_main_a0` = 250 MHz). Senza cifratura perché con la cifratura gli errori di sintesi "do not provide meaningful information" (`hdk/README.md` r. 113) e il nostro RTL non è mai passato da Vivado; l'AFI, che vuole la cifratura, non è in questa corsa | 780 min (13 h) | 5-11 h | `PIANO-v4.md`: 11 h per sintesi; la CL è il 26% delle LUT |
+| 6 | `rapporti.tcl`, dopo la fine della build (anche se finisce per il tempo massimo), sui DCP che ci sono: post_synth, post_opt, post_route o `post_route.VIOLATED`; righe `FNX\|util`, `FNX\|util_cl`, `FNX\|tempi`, `FNX\|percorso`. Mai due Vivado insieme (memoria e licenza) | 40 min | 15-30 min | apertura di tre DCP |
 | 7 | `FNX\|FINE\|righe=\|errori=`; spegnimento DOPO_FINE_MIN dopo | — | — | — |
 
 Tempi in `tetto.sh`:
-- `TETTO_MIN=1080` (18 h dall'avvio). È la somma dei massimi dei passi 1-6 (1.027 min) più l'avvio.
+- `TETTO_MIN=1080` (18 h dall'avvio). È la somma dei massimi dei passi 1-6 (1.037 min) più l'avvio.
 - `AVVIO_MIN=15`.
 - `TIPICO_MIN=600`.
 - `DOPO_FINE_MIN=120`. Dopo `FNX|FINE` la macchina aspetta 2 h, così Mirco ha tempo di lanciare `raccogli.sh`. Non è
@@ -100,7 +103,7 @@ Tempi in `tetto.sh`:
 Il tetto vale dall'avvio. Le 2 h di attesa non lo superano mai: se la corsa finisce tardi, si spegne al tetto.
 
 **Costo (STIMATO, 0,91 €/h con IVA, `PIANO-v3.md` r. 67):**
-- caso tipico: 8-12 h, cioè 7,3-10,9 €;
+- caso atteso: la somma dei tempi attesi del passo 0-6 è 6-14 h, cioè 5,5-12,7 €;
 - tetto: 18 h più al più 5 min dell'allarme, circa 16,5 €.
 
 Il disco gp3 (120 GB nella 3a) costa centesimi. È dentro il tetto di Mirco di 5 sintesi e circa 75 €: questa corsa
@@ -123,7 +126,11 @@ Lo scopo è provare la CL con il modello della shell di AWS (`sh_bfm`) invece de
   `-Dpf_...=vero_pf_...`. Scrive ogni chiamata `pf_*` con i dati e, per le letture, il valore avuto.
 - Un'attesa attiva dell'host (letture fra due `pf_rilassa`) diventa un gruppo "rileggi finché i valori sono quelli
   finali". In XSIM il numero di letture cambia, il valore finale no.
-- Le zone di zeri sono compresse (la memoria azzerata è 8 MB).
+- Le zone di zeri sono compresse (la memoria azzerata è 8 MB). La macchina decomprime la traccia prima della
+  simulazione (`$fscanf` legge solo testo). Il nome del file è fisso nel test: nel kit gli argomenti `+...` diventano
+  `define` di compilazione, quindi `$value$plusargs` non serve.
+- Il modello della shell dà un DMA per finito all'ultima battuta, prima della risposta B (`sh_bfm.sv`, letto dai
+  revisori del giro 1): dopo ogni DMA il test aspetta che le risposte siano arrivate, prima dell'operazione dopo.
 
 `fnx_cl_f2_base_test.sv` (nome che si aspetta il `Makefile.tests` della cartella nuova) legge la traccia con `$fscanf`
 e la rigioca con le funzioni del banco di AWS:
@@ -151,11 +158,15 @@ Taglia (STIMATA):
 1. `test_aws_finto.sh`: `lancia.sh` e `raccogli.sh` con un `aws` finto. Prende i casi della 3a: zona senza posto,
    quota, allarme che fallisce, prova che non parte, macchina che non si termina, console troncata. In più: tetto
    oltre il limite dell'allarme e user-data sotto 16 KB.
-2. `test_macchina.sh`: `sulla_macchina.sh` qui, con finti `vivado`, `make`, `git` e `create_new_cl.py` che scrivono
-   rapporti finti. Controlla:
+2. `test_macchina.sh`: `sulla_macchina.sh` qui, sul clone vero del kit al commit, con gli strumenti veri del kit
+   dove girano senza Vivado (`create_new_cl.py`, `generate_sim_file_list.py`, `make -n fnx_cl_f2_base_test`) e finti
+   solo `vivado`, `xvlog`/`xelab`/`xsim`, i download di `hdk_setup.sh` e il clone (al posto della rete). I finti
+   scrivono rapporti finti. Controlla:
+   - che il test, `CL_DIR` e le cartelle siano quelli che il kit vuole (nome del modulo del test, `CL_DIR` dentro la
+     cartella corrente);
    - le righe `FNX|` e i tempi massimi;
    - che la sintesi parta anche se la simulazione fallisce;
-   - che post_synth sia letto mentre la build va avanti;
+   - che i rapporti si facciano anche con `post_route.VIOLATED.dcp` e anche quando la build è fermata dal tempo massimo;
    - la riga di controllo `righe=`.
 3. `test_kit.sh`:
    - la traccia si rigioca in Verilator sulla CL di P9 con un altro seme della shell finta (altri tempi) e torna uguale;
@@ -177,7 +188,7 @@ Resta non provato fino alla corsa: XSIM e Vivado veri, il kit sulla macchina. Og
     `lancia.sh` e la build spenta da una variabile;
   - B: test più semplice, solo OCL e un DMA, senza traccia: +0,5 g.
 - **La CL non sta nella VU47P:**
-  - la riga `FNX|util` di post_synth dice quanto manca;
+  - la riga `FNX|util_cl` di post_opt dice quanto manca dentro `pblock_CL` (se la build arriva a post_opt; se si ferma prima, `FNX|util` di post_synth sul chip intero);
   - B: 4 × 8 core, parametro del top, +0,5 g, una sintesi (circa 15 €);
   - C: programma e memoria nelle URAM (`ram_style`), +1 g;
   - D: W più piccolo per i core che non lo usano (O8).
@@ -188,7 +199,7 @@ Resta non provato fino alla corsa: XSIM e Vivado veri, il kit sulla macchina. Og
     +3 g;
   - D: catena di `PIANO-v4.md` fase 3.
 - **La build supera 13 h:**
-  - restano le righe di post_synth;
+  - restano le righe di post_synth e post_opt;
   - B: `-f SynthCL` più `ImplCL` con direttive `Default` invece di `AggressiveExplore` (opzioni dello strumento).
 - **Nessuna zona ha posto per la m7i.4xlarge:** `lancia.sh` prova tutte le zone. B: r7a.2xlarge (8 vCPU, 64 GiB,
   0,6086 $/h, `PIANO-v4.md` r. 218), più lenta.
@@ -208,3 +219,21 @@ Fuori da questa corsa:
 | prove finte della macchina e di AWS | 0,5 g | si adattano quelle della 3a |
 | gstack e revisore esterno | 0,5 g | 2-3 giri |
 | **Totale** | **2,75 g** | `PIANO-v4.md` dà 1 g alla simulazione con il kit; la differenza sono i comandi e le prove gratis, che il piano metteva nelle 30 sintesi |
+
+## 9. Revisioni del piano
+
+| Giro | gstack `plan-eng-review` (C/A/M/B) | Revisore esterno (C/A/M/B) | Esito |
+| --- | --- | --- | --- |
+| 1 (commit `a4e5cffc`) | 0/0/3/3 (`gstack/25-plan-eng-review-P10.md`; voce esterna della skill non disponibile: Codex assente, agente `Plan` assente) | 0/0/2/3 (`gstack/revisore-esterno-P10-piano.md`) | pulito per tutti e due, ma con medi: si corregge e si rifà il giro |
+
+Correzioni del giro 1 (tutte nel testo sopra):
+- post_route con i tempi violati si chiama `post_route.VIOLATED.dcp`: `rapporti.tcl` cerca tutti e due (gstack 1, esterno R4);
+- la sintesi è fuori contesto, quindi le risorse dentro la CL si leggono su post_opt con `-pblocks pblock_CL`
+  (gstack 2, esterno R1);
+- `create_new_cl.py` dentro il clone, `CL_DIR` dentro la cartella corrente, `hdk_setup.sh` dalla radice, nome del test
+  `fnx_cl_f2_base_test.sv`; `test_macchina.sh` usa gli strumenti veri del kit dove girano senza Vivado (gstack 3,
+  esterno R3);
+- build con `--no-encrypt` (esterno R2);
+- 3.045 LUT come memoria, rete e macchina in più (+180 LUT a core, 27%), caso atteso 6-14 h (gstack 4-6, esterno R5);
+- punti aperti presi come prevenzione: Python ≥ 3.10, `df`, mai due Vivado insieme, DMA che aspetta la risposta B,
+  traccia decompressa.
