@@ -1,7 +1,7 @@
 # lr10 nel nostro FNX-IR: operazioni, traffico fra le 8 FPGA e velocità (22/12/2026)
 
-**In breve.** lr10, il chip dell'obiettivo 1, sta nel nostro motore e arriva al 3× con spazio: il margine è **2,4-2,7 con 266 core per
-FPGA e 2,8-3,2 con 320**, a 250 MHz su 8 FPGA (STIMATO; sopra 1 si arriva). Ma solo dopo aver tolto lo stato che non arriva alle
+**In breve.** lr10, il chip dell'obiettivo 1, sta nel nostro motore e arriva al 3× con spazio: il margine è **2,3-2,7 con 266 core per
+FPGA (due divisioni diverse) e 2,8-3,2 con 320 (una)**, a 250 MHz su 8 FPGA (STIMATO; sopra 1 si arriva). Ma solo dopo aver tolto lo stato che non arriva alle
 uscite del chip: com'è, lr10 **non** ci arriva (0,19-0,25), per colpa di due contatori di debug della rete. Prima si temeva
 0,56-0,74 (`../fase3a/a2/RISULTATI-A2.md` §3). I contatori stretti di A2 in lr10 non esistono, e impacchettare altri valori non conviene. Le FPGA vere non sono state usate.
 
@@ -14,14 +14,15 @@ Verilog pubblicato da Parendi). È il punto aperto A3 di `../n4-memoria/N4-MEMOR
 ## Cosa ha verificato / cosa NON ha verificato
 
 - **Verificato (MISURATO, questa macchina, 22/12):** le operazioni, i registri e le memorie di lr10; la divisione su 8 FPGA e le
-  parole che si scambiano (seme 1); il VCPL di ogni FPGA a 266 e a 320 core, senza lo stato morto (16 compilazioni, una per FPGA e per numero di core).
+  parole che si scambiano (semi 1 e 2); il VCPL di ogni FPGA a 266 e a 320 core, senza lo stato morto (16 compilazioni con il seme 1, 8 con il seme 2).
 - **La conversione è giusta sul 3x3** (stesso codice, 6 core invece di 97), contro Verilator 5.054 sullo stesso Verilog
   (`prova_verilator.py`, `risultati/prova-verilator-3x3.txt`): tutto lo stato uguale bit per bit per 100 cicli partendo da zero; e per 300 passi, ognuno da uno
   stato tutto a caso (5 semi): 4.316.202 confronti, 0 diversi, 4.398 saltati perché leggono oltre la fine di una memoria (un chip
   vero non lo fa). Con lo stesso confronto, 3 guasti su 8 (una `and` cambiata in `or` a caso) si vedono in 20
   passi; gli altri 5 non cambiano niente in quei passi.
 - **Il programma compilato fa le stesse cose del chip, sul 3x3 senza lo stato morto:** compilato per 8 FPGA con lo stesso compilatore ed eseguito nel modello
-  C++ del motore, a ogni ciclo uguale all'interprete del FNX-IR: 500 cicli in 3 corse (2 da stati a caso), 6.633.500 confronti, 0 diversi; un guasto messo apposta nell'interprete si vede subito. Limiti: i registri partono da valori a caso ma le memorie da 0, e in ogni
+  C++ del motore, a ogni ciclo uguale all'interprete del FNX-IR: 700 cicli in 4 corse (3 da stati a caso), 9.286.900
+  confronti, 0 diversi, con 32, 64 e 128 core per FPGA (non 266 o 320); un guasto messo apposta nell'interprete si vede subito. Limiti: i registri partono da valori a caso ma le memorie da 0, e in ogni
   corsa cambia il 20-41% dello stato (`esegui_motore.py`,
   `risultati/esegui-motore-3x3.txt`).
 - **Togliere lo stato morto non cambia il chip, sul 3x3:** 796.020 confronti da stati a caso fra intero e senza, 0 diversi
@@ -37,8 +38,7 @@ Verilog pubblicato da Parendi). È il punto aperto A3 di `../n4-memoria/N4-MEMOR
   - lr10 intero contro Verilator: provato solo il 3x3 (i file dei moduli e la strada sono gli stessi);
   - i programmi compilati di lr10 intero non sono stati eseguiti: se ne tiene solo il VCPL (eseguito solo il 3x3, qui sopra);
   - 8 FPGA insieme, il clock (250 o 375 MHz) e quanti core stanno davvero in una FPGA: come nella fase 3a, servono le FPGA;
-  - altri semi della divisione di lr10: provato solo il seme 1. Sul 64 core i 3 semi cambiavano il VCPL di circa il 13%
-    (`../fase3a/a2/RISULTATI-A2.md` §1, 5.135-5.798 a k 96), molto meno del margine trovato qui;
+  - altri semi della divisione di lr10 oltre a due (a 266 core per FPGA i due danno VCPL 3.074 e 3.164, §4; a 320 provato solo il primo);
   - la memoria del banco di prova, che qui non c'è: deve stare nel motore o arrivare dall'host (fase 5).
 
 **Limiti della conversione (valgono per tutti i numeri qui sotto):**
@@ -152,6 +152,10 @@ i valori impacchettati il caso pesante passa da 2,41 a 2,42 e da 2,84 a 2,86. Ne
 arrivare al 3×. Se invece lo scambio passa dall'host con i tempi misurati (BAR4, senza barriera attiva) il margine a 250 MHz scende a
 0,76-0,86 (266) e 0,89-1,02 (320), cioè non basta; con una barriera attiva da 1-2 µs, che nessuno ha ancora misurato sulla F2,
 risale a 2,45-2,64 (266) e 2,89-3,11 (320). Quindi serve lo scambio diretto, **oppure** (piano B) l'host con la barriera attiva.
+
+**Con un'altra divisione (seme 2) il risultato regge.** Sempre senza lo stato morto, a 266 core: 2.827 parole invece di 3.239, VCPL
+**3.164** (per FPGA 2768 3164 2727 2781 2863 2808 2959 2820), t_x 2,70-6,29 µs, margine **2,34-2,63** a 250 MHz, contro 2,41-2,70 del seme 1, e 3,52-3,94 a 375 (STIMATO).
+File: `risultati/divisione-10x10-senza-morti-s2.txt`, `risultati/compila-10x10-senza-morti-s2-k266.txt`, `risultati/otto-senza-morti-s2-k266-coppie.txt`.
 
 Il VCPL è senza lo spostamento degli alberi (che la fase 2 fa solo sulla FPGA più lenta e che può solo abbassarlo): è il numero
 prudente. File: `risultati/compila-10x10-senza-morti-k*.txt` e `risultati/otto-*.txt` (`otto.py` della fase 3a, rifatto con
