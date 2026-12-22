@@ -1,0 +1,26 @@
+circuito oggi
+k 96
+divisione b
+id s2
+metodo kahypar
+km1 113786.0
+vcpl 5662
+vcpl_senza_sposta 5662
+vcpl_fpga 3850 5662 3953 3855 4245 4390 4769 3686
+spostate 1:5662->no
+parole_scambiate 34883
+parole_conto_mio 34883
+parole_contatori 15694
+parole_stretti 26007
+registri_nuovi 0
+istruzioni_fpga 263400 263848 279995 276403 277383 276448 276480 263914
+secondi 923
+picco_mib 5962
+coppie_da_0 0 309 270 269 269 269 277 269
+coppie_da_1 2501 0 2505 2501 2505 2501 2511 2501
+coppie_da_2 276 266 0 353 226 226 232 276
+coppie_da_3 307 347 358 0 307 307 315 307
+coppie_da_4 250 294 250 250 0 434 293 250
+coppie_da_5 316 356 316 316 390 0 324 316
+coppie_da_6 663 709 675 663 678 663 0 663
+coppie_da_7 315 355 316 315 315 315 323 0
