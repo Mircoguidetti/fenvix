@@ -1,7 +1,8 @@
 # Contratto ISA del motore, versione 4: due Vcycle in volo (22/12/2026)
 
-Stato: **proposta scritta e provata su un modello, non ancora adottata**. Il core, il modello C++ e il compilatore di
-oggi seguono la versione 2 (`contratti/ISA.md`), che resta valida e non è stata toccata. Lavoro del piano:
+Stato: **proposta scritta e provata su un modello, non ancora adottata**. Il core e il modello C++ di oggi seguono la
+versione 2 (`contratti/ISA.md`), che resta valida e non è stata toccata; il compilatore vero scrive ancora la versione 1
+(`compila.py` r. 173). Lavoro del piano:
 `PIANO-v4.md` r. 302 (ISA v4) e decisione D4 (r. 759: core subito, v4 scritta in parallelo).
 
 - Parte dalla versione 2: tutto quello che qui non è scritto resta com'è là (semantica delle istruzioni, rete, forma
@@ -12,19 +13,24 @@ oggi seguono la versione 2 (`contratti/ISA.md`), che resta valida e non è stata
 ## Cosa ha verificato / cosa NON ha verificato
 
 - **Verificato (MISURATO, 22/12, `lab/rtl-fpga/isa-v4/`, uscite in `risultati/`):**
-  - 856 programmi a caso (398 con un Vcycle in volo, 458 con due; da 1 a 3 FPGA, tori fino a 4 × 3), 19.132
-    Vcycle: registri, copie, cassette, memorie e uscite uguali a un interprete RTL scritto a parte, a ogni fermata. Sono
-    a caso i ritardi dello scambio e del credito, le pause, le partenze e la misura delle zone doppie; 242 programmi hanno
-    letture di memoria anticipate. Dei 458 programmi con due Vcycle, 457 hanno istruzioni nei due stadi;
-  - 83 guasti messi apposta su regole del contratto, 83 presi; 117 usi sbagliati fatti a mano, tutti rifiutati con l'errore
-    giusto; tolto uno alla volta ognuno degli 88 controlli del modello, 81 fanno fallire una prova (gli altri 7 sono
-    controlli del modello su sé stesso: nessun programma accettato li ha fatti scattare);
+  - 856 programmi a caso (398 con un Vcycle in volo, 458 con due; da 1 a 3 FPGA, tori fino a 4 × 3), 19.075 Vcycle:
+    registri, copie, cassette, memorie e uscite uguali a un interprete RTL scritto a parte, a ogni fermata. Sono a caso
+    i ritardi dello scambio e del credito, le pause, le partenze e la misura delle zone doppie; 242 programmi hanno
+    letture di memoria anticipate, 172 aspettano a clock fermo invece che con la pausa (§5.3). Dei 458 programmi con due
+    Vcycle, 457 hanno istruzioni nei due stadi;
+  - un banco di prova con memoria, che risponde alle uscite: 321 programmi, 142 fermate prima di N, depositi. Non vede mai
+    un Vcycle che poi si butta (§5.5);
+  - 105 guasti messi apposta su regole del contratto, 105 presi; 147 usi sbagliati fatti a mano, tutti rifiutati con
+    l'errore giusto; tolto uno alla volta ognuno dei 96 controlli del modello, 89 fanno fallire una prova (gli altri 7
+    sono controlli del modello su sé stesso: nessun programma accettato li ha fatti scattare);
   - le regole che evitano i blocchi (§5.1, §5.5) servono davvero: senza, la macchina si blocca; con le regole, mai;
-  - la durata minima di una pausa (§5.3) è quella giusta: con un ciclo in meno due messaggi si scontrano (tori 3 × 2 e 4 × 3);
+  - la durata minima di una pausa (§5.3) è quella giusta: con un ciclo in meno due messaggi si scontrano (tori 3 × 2
+    e 4 × 3);
   - la codifica: ogni parola della v2 ha gli stessi bit in v4, con `u` = 0; le operazioni danno gli stessi valori del
     modello v2 della fase 3.
-- **Una regola che il modello non può controllare del tutto:** lo stadio di una `LUT` non è scritto da nessuna parte (§2.2).
-  Se una `LUT` legge un temporaneo del Vcycle accanto, il modello non dà errore: lo vede solo il confronto con l'RTL.
+- **Una regola che il modello non può controllare del tutto:** lo stadio di una `LUT` non è scritto da nessuna parte
+  (§2.2). Se una `LUT` legge un temporaneo del Vcycle accanto, il modello non dà errore: lo vede solo il confronto con
+  l'RTL.
 - **NON verificato:**
   - su chip veri: i circuiti di prova sono piccoli (parole da 16 bit, da 7 a 38 operazioni, fino a 94 con le letture
     anticipate). Serve il compilatore vero (righe dopo del piano: schedule modulare 5 g, doppia copia 2 g, scambi 4 g);
@@ -41,7 +47,7 @@ oggi seguono la versione 2 (`contratti/ISA.md`), che resta valida e non è stata
 | --- | --- | --- |
 | V (`voli`) | Vcycle in volo nello stesso momento: 1 o 2 | lo sceglie il programma |
 | Rd | registri della **zona doppia** della pipeline, per core: 0 ... Rd − 1 | multiplo di 32 (il modello accetta ogni numero pari) |
-| Rnd | registri della zona doppia della rete, uguale per tutti: R − Rn ... R − Rn + Rnd − 1 | multiplo di 32 |
+| Rnd | registri della zona doppia della rete, uguale per tutti: R − Rn ... R − Rn + Rnd − 1 (R − Rn pari) | multiplo di 32 |
 | Cp | posti della **cassetta** di ogni core; ogni posto ha due copie da 16 bit | 256 (STIMATO, §9), tetto 2.048 |
 | X | cicli che il compilatore conta per uno scambio | t_x misurato × clock |
 | Q | lotti uguali che il trasporto sa tenere prima di fermare chi manda, almeno 1 | 2 |
@@ -95,6 +101,7 @@ cui comincia il Vcycle k, O(k) le uscite del Vcycle k.
 - Un posto **singolo** ha un registro solo, fuori dalle zone doppie.
 - Un posto **doppio** ha nella mappa un nome pari b. S(k) e O(k) stanno nel registro fisico b + (k mod 2). Il programma lo
   riscrive a **ogni** Vcycle, anche se il valore non cambia: se no un Vcycle su due legge la copia vecchia.
+- Chi scrive il padrone di una parola scrive anche tutte le sue copie, nello stesso Vcycle.
 - Quindi chi scrive un posto doppio usa questo nome:
 
   | | stadio 0 | ultimo stadio, V = 2 |
@@ -104,9 +111,9 @@ cui comincia il Vcycle k, O(k) le uscite del Vcycle k.
 
   Con V = 1 vale la colonna "stadio 0".
 
-**Quando si legge.** Il Vcycle k legge S(k) solo dopo che il Vcycle k − 1 l'ha scritto, oppure S(k + 1) dopo averlo scritto
-lui. Lo stesso per la memoria: una `LLD` del Vcycle k viene dopo tutte le `LST` di k − 1 e prima di quelle di k su quella
-parola. Se no il risultato dipende da come l'host divide le corse. Il modello lo controlla.
+**Quando si legge.** Il Vcycle k legge S(k) solo dopo che il Vcycle k − 1 l'ha scritto, oppure S(k + 1) dopo averlo
+scritto lui. Lo stesso per la memoria: una `LLD` del Vcycle k viene dopo tutte le `LST` di k − 1 e prima di quelle di k
+su quella parola. Se no il risultato dipende da come l'host divide le corse. Il modello lo controlla.
 
 ### 2.5 Cosa si può buttare
 Con V = 2, quando il motore si ferma, un Vcycle è a metà: ha fatto lo stadio 0 e basta. Il motore lo **butta** e lo
@@ -129,8 +136,8 @@ L'host non avvia più un Vcycle alla volta: avvia una **corsa** di N Vcycle, N �
 maschera della fermata, il numero della corsa e se gli ingressi sono fermi (§5.5), uguali per tutte. Le FPGA possono
 partire in momenti diversi. **All'avvio ogni FPGA dimentica quello che resta del Vcycle buttato:**
 - le raccolte a metà dei lotti che manda (§5.1);
-- quali lotti sono arrivati: gli ingressi di j e dei Vcycle dopo si aspettano di nuovo, e così gli `stato` e le `fermata` da
-  j in poi. Per lo stato di j − 1 non si aspetta niente: S(j) è già nella cassetta;
+- quali lotti sono arrivati: gli ingressi di j e dei Vcycle dopo si aspettano di nuovo, e così gli `stato` e le
+  `fermata` da j in poi. Per lo stato di j − 1 non si aspetta niente: S(j) è già nella cassetta;
 - le due parole della fermata.
 
 Senza questo, il Vcycle rifatto userebbe in silenzio i valori di quello buttato.
@@ -138,12 +145,14 @@ Senza questo, il Vcycle rifatto userebbe in silenzio i valori di quello buttato.
 1. Nel primo periodo di una corsa, con V = 2, le istruzioni dell'ultimo stadio (`u` = 1 e `LST`) non fanno niente:
    lavorerebbero per un Vcycle che è già finito.
 2. Alla fine di ogni periodo si chiude un Vcycle: j con V = 1, j − 1 con V = 2 (non nel primo periodo).
-3. La corsa finisce quando ha chiuso N Vcycle, o prima se scatta la **fermata**: una parola di 16 condizioni,
-   calcolata dal programma a ogni Vcycle, messa in AND con una maschera che l'host sceglie a ogni corsa. Se il
-   risultato non è 0, la corsa finisce con quel Vcycle. Una condizione del Vcycle k guarda i segnali **durante** k: S(k),
-   gli ingressi di k e quello che se ne calcola. Da fermo l'host legge già S(k + 1): con la condizione "r = 5" il contatore
-   r si legge 6. Chi vuole fermarsi con r = 5 nel registro chiede la condizione sul `next` di r. Per "un segnale
-   cambia" il compilatore tiene il valore del Vcycle prima in un registro di stato in più.
+3. La corsa finisce quando ha chiuso N Vcycle, o prima se scatta la **fermata**: una parola di 16 condizioni, calcolata
+   dal programma a ogni Vcycle, messa in AND con una maschera che l'host sceglie a ogni corsa (0 se il programma non ha
+   la fermata). Se il risultato non è 0, la corsa finisce con quel Vcycle. La parola arriva anche all'host (§5.1):
+   quella dell'ultimo Vcycle chiuso dice **quali** condizioni sono scattate, anche se la corsa è finita per N. Una
+   condizione del Vcycle k guarda i segnali **durante** k: S(k), gli ingressi di k e quello che se ne calcola. Da fermo
+   l'host legge già S(k + 1): con la condizione "r = 5" il contatore r si legge 6. Chi vuole fermarsi con r = 5 nel
+   registro chiede la condizione sul `next` di r. Per "un segnale cambia" il compilatore tiene il valore del Vcycle
+   prima in un registro di stato in più.
 4. Una FPGA è **ferma** quando non ha più niente in volo e, con V = 1, le sono arrivati tutti i lotti di stato
    dell'ultimo Vcycle. Il motore è fermo quando lo sono tutte.
 5. Da fermo il numero j è quello del prossimo Vcycle, uguale in tutte le FPGA. Lo stato è esattamente S(j) e O(j − 1):
@@ -161,7 +170,8 @@ Una sola istruzione nuova. Tutte le altre sono quelle della v2 con in più il bi
 
 ## 4. Rete dentro la FPGA
 Come in v2. Due messaggi non devono scontrarsi nemmeno se partono in due periodi diversi: i cicli dei collegamenti e
-degli arrivi si contano modulo VCPL. Lo controlla il caricatore, perché durante una corsa una pausa può nascondere lo scontro.
+degli arrivi si contano modulo VCPL. Lo controlla il caricatore, perché durante una corsa una pausa può nascondere lo
+scontro.
 
 ## 5. Consegne: i lotti
 
@@ -174,11 +184,12 @@ Più lotti piccoli fra le stesse due FPGA fanno partire prima i valori pronti pr
 | `stato` | FPGA | un'altra FPGA | S(k+1), va nella copia (k + 1) mod 2 |
 | `ingresso` | host | FPGA | gli ingressi di k, vanno nella copia k mod 2 |
 | `uscita` | FPGA | host | O(k) |
-| `fermata` | FPGA | ogni FPGA, anche la sua | la parola della fermata di k |
+| `fermata` | FPGA | ogni FPGA, anche la sua, **e l'host** | la parola della fermata di k |
 
-- Il lotto parte quando tutte le sue caselle sono state scritte per quel Vcycle. Con V = 2 le caselle di un lotto possono
-  stare nei due stadi: servono **due raccolte** per lotto, scelte da k mod 2. Si azzerano all'avvio di una corsa, perché il
-  Vcycle buttato può averne lasciata una a metà.
+- Il lotto parte quando tutte le sue caselle sono state scritte per quel Vcycle. Con V = 2 le caselle di un lotto
+  possono stare nei due stadi: servono **due raccolte** per lotto, scelte da k mod 2. Si azzerano all'avvio di una
+  corsa, perché il Vcycle buttato può averne lasciata una a metà.
+- Una casella può stare in più lotti (la fermata ci sta sempre), ma una volta sola in ognuno.
 - Le 16 condizioni della fermata nascono **tutte nella stessa casella** di una sola FPGA. Una condizione su registri di
   altre FPGA si calcola lì, sullo stato che arriva con i lotti: costa parole di scambio e istruzioni in più, che il
   compilatore deve contare.
@@ -187,7 +198,7 @@ Più lotti piccoli fra le stesse due FPGA fanno partire prima i valori pronti pr
 - **Ordine e code:** i lotti dallo stesso mittente allo stesso destinatario arrivano nell'ordine in cui sono partiti; il
   mittente può essere l'host, che manda in ordine di Vcycle. Un lotto che aspetta l'apertura (§5.2) può fermare solo
   lotti dello **stesso mittente**. Quindi va bene una coda per ogni mittente, una per ogni coppia o una per ogni lotto
-  (provate tutte e tre). Con una coda di arrivo unica per tutti i mittenti la macchina si blocca (MISURATO: 11
+  (provate tutte e tre). Con una coda di arrivo unica per tutti i mittenti la macchina si blocca (MISURATO: 17
   programmi su 86).
 - Il contratto non dice chi sposta i dati: le FPGA da sole attraverso la memoria dell'host (il modo PCIM della fase 3a) o
   l'host. Le regole sono le stesse.
@@ -214,9 +225,10 @@ perché leggere o riscrivere un registro con un effetto in volo è vietato. Sull
 uno dopo la pausa, si allontanano: possono toccarsi solo se la differenza fra i loro salti, al più hmax, è almeno la
 distanza fra le due partenze, che dopo la pausa è almeno hmax + 1.
 
-Vale anche fermare tutto il clock dei core, come fa Manticore (RIPORTATO, [arXiv 2301.09413](https://arxiv.org/abs/2301.09413)):
-lì la pausa può durare anche un ciclo. Un buco fra due periodi (per esempio i 4 cicli di preparazione del core di oggi)
-è una pausa e segue la stessa regola: o non c'è, o dura almeno hmax.
+Vale anche fermare tutto il clock dei core, come fa Manticore (RIPORTATO,
+[arXiv 2301.09413](https://arxiv.org/abs/2301.09413)): lì la pausa può durare anche un ciclo. Le regole di §5.4 e §5.5 vanno
+bene per tutte e due le strade. Un buco fra due periodi (per esempio i 4 cicli di preparazione del core di oggi) è una
+pausa e segue la stessa regola: o non c'è, o dura almeno hmax.
 
 ### 5.4 Perché non si blocca
 Il compilatore conta lo scambio lungo X ≥ 1 cicli. Con s il ciclo di emissione dell'ultimo `XSEND` del lotto, contato
@@ -227,10 +239,10 @@ dall'inizio del suo Vcycle:
 Se lo scambio vero è più lento di X, il motore va solo più piano. **Credito:** se il trasporto ha già Q lotti uguali non
 ancora entrati, chi manda va in pausa prima del prossimo `XSEND` di quel lotto. Contano anche quelli della corsa prima.
 L'host fa lo stesso con i suoi ingressi: manda il gruppo dopo solo quando ogni lotto di ingresso ha meno di Q copie in
-viaggio. Chi riceve rimanda indietro, per ogni lotto, quante copie ha preso o buttato; la notizia può arrivare in ritardo
-di qualsiasi tempo, e chi manda si ferma solo un po' di più (provato con ritardi a caso). Chi manda non rallenta se in Q periodi
-stanno insieme: la distanza fra il primo e l'ultimo `XSEND` del lotto, L, la consegna (attesa dell'apertura compresa) e il
-ritorno.
+viaggio. Chi riceve rimanda indietro, per ogni lotto, quante copie ha preso o buttato; la notizia può arrivare in
+ritardo di qualsiasi tempo, e chi manda si ferma solo un po' di più (provato con ritardi a caso). Chi manda non rallenta
+se in Q periodi stanno insieme: la distanza fra il primo e l'ultimo `XSEND` del lotto, L, la consegna (attesa
+dell'apertura compresa) e il ritorno.
 
 Non può bloccarsi, se valgono le regole di §5.1 (code) e §5.5 (host). Si guarda la FPGA più indietro nel tempo logico, al
 periodo j:
@@ -251,22 +263,35 @@ periodo j:
 - **Uscite:** l'host le svuota sempre, anche mentre aspetta di mandare gli ingressi. Se prima manda tutto e poi legge, la
   macchina si blocca (MISURATO: 116 programmi su 116).
 - **Host reattivo** (gli ingressi di k + 1 dipendono dalle uscite di k, come in un banco di prova vero): la corsa non si
-  blocca se l'ultimo `XSEND` delle uscite viene **prima** di VCPL + la prima scadenza degli ingressi. Il caricatore lo
-  calcola dal programma (MISURATO: 98 programmi che la rispettano, nessuno si blocca; 20 che non la rispettano, si
-  bloccano tutti). Se non vale, l'host fa corse da N = 1 (con il gruppo in più a caso) o usa un programma con V = 1. Per
+  blocca se **s + L ≤ VCPL + la prima scadenza degli ingressi**, con s il ciclo dell'ultimo `XSEND` delle uscite, contato
+  dall'inizio del suo Vcycle. Il caricatore lo calcola dal programma (MISURATO: 96 programmi che la rispettano, nessuno si
+  blocca, né con la pausa né a clock fermo; dei 22 che non la rispettano si bloccano tutti a clock fermo, 20 con la
+  pausa). Se non vale, l'host fa corse da N = 1 (con il gruppo in più a caso) o usa un programma con V = 1. Per
   non rallentare serve di più: fra i due punti devono starci L e due scambi, l'uscita che va e l'ingresso che torna.
+- **Quando un'uscita è buona.** Una corsa che parte da j0 con V = 2 fa anche un pezzo del Vcycle j0 + N: le sue uscite,
+  se arrivano, non si danno mai al banco. Con una maschera diversa da 0 c'è di più: le uscite di k possono partire prima
+  che si sappia se k − 1 ha fermato il motore, e un banco di prova non torna indietro. Quindi l'host dà O(k) al banco
+  solo quando:
+  - k è il primo Vcycle della corsa, oppure
+  - ha la parola della fermata di k − 1, e in AND con la maschera vale 0.
+
+  Se non vale 0, O(k) non si dà a nessuno e non parte nessun altro gruppo. Il gruppo di ingressi di j già calcolato si
+  tiene e si rimanda uguale alla corsa dopo. Non può bloccarsi: la fermata di k − 1 parte almeno L + X cicli prima della
+  fine del periodo k (§5.4), e gli ingressi di k + 1 servono dopo. Senza questa regola il banco vede un Vcycle che non
+  c'è stato (MISURATO, `gstack/07b`: 28 fermate su 57). Con V = 1 non serve.
 - L'host butta le uscite con numero ≥ j dopo la fermata: sono del Vcycle buttato.
 
 ### 5.6 Fra una corsa e l'altra
-- L'host avvia una corsa solo quando tutte le FPGA sono ferme **e** ha ricevuto tutte le uscite dei Vcycle fino a j − 1.
+- L'host avvia una corsa solo quando tutte le FPGA sono ferme **e** ha ricevuto tutte le uscite e le parole della fermata
+  dei Vcycle fino a j − 1.
   Una FPGA ferma può avere ancora uscite buone in viaggio: con la corsa nuova avrebbero il numero vecchio.
-- Il numero di corsa lo dà l'host e va sempre avanti, anche dopo un ripristino. **Caricamento e ripristino scrivono in ogni
-  FPGA** il numero dell'ultima corsa dell'host (0 la prima volta): una FPGA non ancora partita lo confronta con quello dei
-  lotti, e con un numero qualunque butterebbe quelli buoni.
-- Il **caricamento** di un programma scrive istruzioni e tabelle, tutti i registri (0, tranne quelli di `init`), le cassette
-  (S(0) nella copia 0), le memorie a 0, j = 0 e il numero di corsa. Prima l'host aspetta che il trasporto sia vuoto: per
-  ogni lotto le copie partite sono tante quante
-  quelle di cui è tornato il credito. Il conto lo legge in ogni FPGA (§6.1).
+- Il numero di corsa lo dà l'host e va sempre avanti, anche dopo un ripristino. **Caricamento e ripristino scrivono in
+  ogni FPGA** il numero dell'ultima corsa dell'host (0 la prima volta): una FPGA non ancora partita lo confronta con
+  quello dei lotti, e con un numero qualunque butterebbe quelli buoni.
+- Il **caricamento** di un programma scrive istruzioni e tabelle, tutti i registri (0, tranne quelli di `init`), le
+  cassette (S(0) nella copia 0), le memorie a 0, j = 0 e il numero di corsa. Prima l'host aspetta che il trasporto sia
+  vuoto: per ogni lotto le copie partite sono tante quante quelle di cui è tornato il credito. Il conto lo legge in ogni
+  FPGA (§6.1).
 - Un lotto con il numero di una corsa vecchia si butta. Uno con il numero di una corsa più nuova di quella di chi riceve
   aspetta che la FPGA parta: chi è partito prima può averglielo già mandato. (Regola della FPGA ferma: §5.2.)
 - Lo stesso ordine di §5.1 vale anche fra due corse: se no, un lotto vecchio coprirebbe quello nuovo.
@@ -283,8 +308,8 @@ Sostituisce il testo proposto in `fase3/CL-bozza.md` ("Testo proposto per l'ISA"
    - registro: si scrivono il padrone, tutte le copie e tutti i posti di cassetta di quel registro nelle altre FPGA,
      sempre nella copia di j, con C = 0. Li elencano la mappa dei nomi e le voci dei lotti di stato (§8);
    - memoria: la voce i sta nelle parole base + i · `parole_per_voce` e seguenti, come in v2;
-   - **pezzo** di un registro impacchettato (come i contatori di A2, `fase3a/a2/impacchetta.py`): l'host legge il registro,
-     cambia solo i suoi bit e lo riscrive;
+   - **pezzo** di un registro impacchettato (come i contatori di A2, `fase3a/a2/impacchetta.py`): l'host legge il
+     registro, cambia solo i suoi bit e lo riscrive;
    - **registri derivati:** il compilatore può tenere in un registro una lettura di memoria già fatta per il Vcycle dopo
      (`fase2/compilatore/anticipa.py`). Dopo un gruppo di depositi l'host li rifà **tutti**, nell'ordine del file: calcola
      l'indirizzo dai registri letti per nome, legge quella parola e la deposita (0 se l'indirizzo è fuori dalla memoria).
@@ -292,8 +317,8 @@ Sostituisce il testo proposto in `fase3/CL-bozza.md` ("Testo proposto per l'ISA"
 4. **Fotografia:** j, i registri RTL e le uscite O(j − 1) per nome, e le memorie. I temporanei non servono (provato
    riempiendoli di valori a caso prima di ripartire). Il **ripristino**, in quest'ordine: carica il programma con le sue
    costanti, scrive j e il numero di corsa in ogni FPGA, poi i registri (derivati compresi: hanno un nome anche loro), le
-   uscite nella copia di
-   j − 1 e le memorie. Prima j, perché decide la copia.
+   uscite nella copia di j − 1 e le memorie. Prima j, perché decide la copia.
+   La memoria del banco di prova e il gruppo di ingressi già calcolato per j stanno nell'host: la fotografia non li ha.
 
 ## 7. Codifica
 - `u` è il bit 0, tranne in `LLD` (bit 15: lì il bit 0 è di `#base`). In v2 quei bit valevano sempre 0.
@@ -307,16 +332,20 @@ Come in v2, con questi cambi nel JSON:
   è il numero del lotto. Una voce ha:
   - `casella`: chi la riempie (non per un ingresso);
   - `stato`, `ingresso` o `uscita`, secondo il tipo: [nome, parola], che cosa porta. La fermata non ce l'ha;
-  - `posti`: [core, posto] della cassetta dove va (solo stato e ingresso);
+  - `posti`: lista di [core, posto] della cassetta dove va (solo stato e ingresso), per esempio [[0, 3], [5, 0]];
 - `condizioni`: fino a 16 nomi; il nome i è il bit i della parola della fermata. L'host ci costruisce la maschera;
+- le parole di un'uscita stanno nei lotti tutte, una volta ognuna, o nessuna: un'uscita senza lotto si legge solo a motore
+  fermo (§6). Una parola di ingresso senza voci vuol dire che il circuito non la usa: non è un errore, ma il caricatore la
+  dice all'host;
 - `ingressi`: solo la larghezza. I posti di cassetta di un registro o di un ingresso si ricavano dalle voci dei lotti:
   stanno scritti una volta sola;
 - `pacchi`: per ogni registro RTL messo dentro un altro, {`registro`, `bit`, `w`}: dov'è il suo bit più basso e quanto è
   largo;
-- `derivati`: lista di {`registro`, `memoria`, `nodi`, `indirizzo`}, in ordine di dipendenza. `nodi` è il cono
-  dell'indirizzo, che `anticipa.py` ha già in mano: una lista di [operazione FNX-IR, larghezza, argomenti, interi], in
-  ordine. Un argomento, e `indirizzo`, è ["r", nome del registro], ["k", costante] o ["n", indice in `nodi`]. (Il modello usa
-  le operazioni dell'ISA invece di quelle FNX-IR, perché i suoi circuiti di prova sono scritti così.)
+- `derivati`: lista di {`registro`, `memoria`, `nodi`, `indirizzo`}, in ordine di dipendenza: un indirizzo non legge un
+  derivato che viene dopo, né sé stesso. `nodi` è il cono dell'indirizzo, che `anticipa.py` ha già in mano: una lista di
+  [operazione FNX-IR, larghezza, argomenti, interi], in ordine. Un argomento, e `indirizzo`, è ["r", nome del registro],
+  ["k", costante] o ["n", indice in `nodi`]. (Il modello usa le operazioni dell'ISA invece di quelle FNX-IR, perché i
+  suoi circuiti di prova sono scritti così.)
 
 **Posti in comune.** Due uscite possono stare nello stesso posto, e la copia di un registro largo può usare parole del suo
 padrone: il compilatore di oggi fa tutte e due le cose. Un posto di stato non può essere anche di un altro registro né di
@@ -334,8 +363,8 @@ quello che segue è STIMATO; per lr10 non c'è ancora un numero.
 - **Costo delle `XRCV`:** almeno 28 per core per Vcycle, lo 0,6 % del periodo. Un valore che serve a più core può
   entrare in uno solo e girare con i `SEND`: per questo 256 posti di cassetta sembrano larghi. Da contare sul programma
   vero.
-- **Un Vcycle alla volta con V = 2:** almeno da 1,41 a 1,70 volte il tempo della v2, senza contare i viaggi con l'host. Un banco di prova che interviene a ogni
-  ciclo va servito con un programma reattivo (§5.5) o con V = 1.
+- **Un Vcycle alla volta con V = 2:** almeno da 1,41 a 1,70 volte il tempo della v2, senza contare i viaggi con l'host.
+  Un banco di prova che interviene a ogni ciclo va servito con un programma reattivo (§5.5) o con V = 1.
 - **V = 1 con i lotti:** nasconde lo scambio se le operazioni che servono ad altre FPGA finiscono nel primo 57-82 % del
   periodo; nel resto si fanno quelle locali. È la voce B della catena del piano, usa le stesse regole e chiede meno al
   compilatore. **Consiglio di cominciare da lì** e passare a V = 2 se non basta.
@@ -375,7 +404,7 @@ motivo: 13 g di lavoro gratis contro 299 € e 14 g.
 
 | Punto aperto | Risposta |
 | --- | --- |
-| "La fermata arriva al ciclo k+1, il runtime deve tornare al ciclo k" (`PIANO-v4.md` r. 409) | non serve tornare indietro: il motore si ferma con lo stato giusto (§2.5, §2.6) |
+| "La fermata arriva al ciclo k+1, il runtime deve tornare al ciclo k" (`PIANO-v4.md` r. 409) | non serve tornare indietro: il motore si ferma con lo stato giusto (§2.5, §2.6), e il banco non vede il Vcycle buttato (§5.5) |
 | Regola N1 da riscrivere (`CONTROLLO.md` §N1) | §6 |
 | Fotografia G3 da rifare sulla doppia copia (`PIANO-v4.md` r. 585) | per nome, senza temporanei (§6.4); costo dentro N1 del runtime |
 | Costo del core e del runtime (`PIANO-v4.md` r. 296-297) | §10 |
@@ -384,8 +413,9 @@ motivo: 13 g di lavoro gratis contro 299 € e 14 g.
 ## 12. Scelte (decise da Claude, da rivedere)
 1. **Cassetta e `XRCV` invece di scrivere nei registri.** Una scrittura che arriva quando vuole si scontrerebbe con i
    `SEND` sulla porta della rete. Costo: lo 0,6 % di istruzioni.
-2. **Bit che alterna invece di due programmi** (uno pari, uno dispari): il programma non raddoppia. Anche Lotus tiene due
-   versioni, per i cicli pari e dispari (RIPORTATO, [ISCA 2026](https://people.csail.mit.edu/sanchez/papers/2026.lotus.isca.pdf)).
+2. **Bit che alterna invece di due programmi** (uno pari, uno dispari): il programma non raddoppia. Anche Lotus tiene
+   due versioni, per i cicli pari e dispari (RIPORTATO,
+   [ISCA 2026](https://people.csail.mit.edu/sanchez/papers/2026.lotus.isca.pdf)).
 3. **Zone doppie, non tutti i registri doppi:** costanti e stato che vive meno di un periodo restano singoli.
 4. **Il Vcycle a metà si butta e si rifà**, invece di finirlo: così la fermata è esatta e basta un bit per istruzione.
    Costo: `LST` e scritture singole solo nell'ultimo stadio, un vincolo in più per il compilatore.
