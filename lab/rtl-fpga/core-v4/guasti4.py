@@ -1,0 +1,237 @@
+"""Guasti messi apposta nel RTL v4: si cambia una riga alla volta e almeno una prova di `prove4.py` se ne deve accorgere.
+
+Per ogni guasto: una copia di `rtl/` con una riga cambiata, le librerie costruite da lì, e le prove in fila finché una
+fallisce. Un guasto che non compila, o il cui testo non c'è più esattamente una volta, è un errore della lista. Senza
+guasti le stesse prove passano (prima riga).
+
+Uso: python3 guasti4.py [--processi 4] [--solo TESTO]
+"""
+import argparse
+import multiprocessing
+import os
+import shutil
+import sys
+import tempfile
+import time
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [QUI, os.path.join(QUI, 'modello'), os.path.join(QUI, 'banco')]
+import prove4 as P  # noqa: E402
+import rtl4  # noqa: E402
+
+A, C, S, R, K, M = (f'fnx4_{x}.sv' for x in ('alu', 'core', 'passo', 'raccolta', 'consegna', 'macchina'))
+GUASTI = {
+    # ------------------------------------------------ istruzioni
+    'SET': (A, "{1'b0, s1_imm};", "{1'b0, s1_imm ^ 16'h1};"),
+    'ADD senza riporto': (A, "ADD:   alu = {1'b0, A} + {1'b0, B};", "ADD:   alu = {1'b0, A + B};"),
+    'ADDC senza C[c]': (A, "+ {1'b0, B} + {16'b0, Cc};", "+ {1'b0, B};"),
+    'SUB prestito': (A, "{({1'b0, A} < {1'b0, B}), A - B}", "{({1'b0, A} <= {1'b0, B}), A - B}"),
+    'SUBB senza C[c]': (A, "A - B - {15'b0, Cc}};", "A - B};"),
+    'GETC dal registro c': (A, "{16'b0, rd0[16]}", "{16'b0, rd2[16]}"),
+    'MUL bit spostati': (A, "prod[15:0]", "prod[16:1]"),
+    'MULH bit spostati': (A, "prod[31:16]", "prod[30:15]"),
+    'AND come OR': (A, "A & B}", "A | B}"),
+    'OR come XOR': (A, "OR_:   alu = {1'b0, A | B}", "OR_:   alu = {1'b0, A ^ B}"),
+    'SHL con il k di FSHR': (A, "A << s1_k}", "A << s1_k2}"),
+    'SRA senza segno': (A, "$signed(A) >>> s1_k", "A >> s1_k"),
+    'FSHR parole scambiate': (A, "{B, A} >> s1_k2", "{A, B} >> s1_k2"),
+    'SLICE maschera': (A, "s1_w) - 17'h1", "s1_w) - 17'h2"),
+    'SLTU minore o uguale': (A, "A < B};\n      SLTS", "A <= B};\n      SLTS"),
+    'SLTS senza segno': (A, "$signed(A) < $signed(B)", "A < B"),
+    'MUX bit 1': (A, "Cv[0] ? A : B", "Cv[1] ? A : B"),
+    'LUT ingressi scambiati': (A, "{D[i], Cv[i], B[i], A[i]}", "{D[i], B[i], Cv[i], A[i]}"),
+    'LLD prende la ALU': (C, "(st_t[2] == 3'd2) ? {1'b0, mem_q} : ", ""),
+    'XRCV prende la ALU': (C, "(st_t[2] == 3'd6) ? {1'b0, cas_q} : ", ""),
+    'LST senza predicato': (C, "t1 = rd2[0] ? 3'd3 : 3'd0", "t1 = 3'd3"),
+    'LST valore di a': (C, "{1'b0, rd1[15:0]} : alu", "{1'b0, rd0[15:0]} : alu"),
+    'SEND registro': (C, "inj_rd <= st_rd[U]", "inj_rd <= st_rd[U] ^ 8'h1"),
+    'XSEND come NOP': (C, "XSEND: t1 = 3'd5", "XSEND: t1 = 3'd0"),
+    # ------------------------------------------------ zone doppie
+    'Rd compreso': (C, "{1'b0, r} < rd_doppi", "{1'b0, r} <= rd_doppi"),
+    'Rnd compreso': (C, "{1'b0, r[7:0]} < rnd", "{1'b0, r[7:0]} <= rnd"),
+    'zona della rete mai doppia': (C, "r[10:8] == 3'b111 && {1'b0", "1'b0 && {1'b0"),
+    'campo rd: anche XSEND': (C, "op != LST && op != XSEND", "op != LST"),
+    'campo rd: LST gira': (C, "op != NOP && op != LST && op != XSEND", "op != NOP && op != XSEND"),
+    'campo a: anche SET': (C, "op != NOP && op != SET && op != XRCV", "op != NOP && op != XRCV"),
+    'campo a: anche XRCV': (C, "op != SET && op != XRCV", "op != SET"),
+    'campo b: anche SLICE': (C, "op == SRA || op == SLICE ||", "op == SRA ||"),
+    'campo b: anche SEND': (C, "\n                                   op == SEND || op == XSEND)", " op == XSEND)"),
+    'campo b: anche XSEND': (C, "op == SEND || op == XSEND)", "op == SEND)"),
+    'campo c: non la LST': (C, "op == MUX || op == LST || op == LUT", "op == MUX || op == LUT"),
+    'campo c: non la MUX': (C, "op == SUBB || op == MUX", "op == SUBB"),
+    'campo d mai': (C, "registri[0] = op == LUT", "registri[0] = 1'b0"),
+    'parità di partenza': (C, "par <= ~j0", "par <= 1'b1"),
+    'parità mai girata': (C, "(togli && prossima.primo) ? ~par : par", "par"),
+    'parità in ritardo di un periodo': (C, "prossima.gira & {5{par_n}}", "prossima.gira & {5{par}}"),
+    'XRCV: copia sbagliata': (C, "{s1_imm[5 +: CB-1], s1_par}", "{s1_imm[5 +: CB-1], ~s1_par}"),
+    'XRCV: parità della testa di dopo': (C, "s1_imm[5 +: CB-1], s1_par}", "s1_imm[5 +: CB-1], par}"),
+    # ------------------------------------------------ periodi attaccati, pausa
+    'il programma non riparte': (C, "pc <= ultima_pc ? '0 : pc + 1'b1", "pc <= pc + 1'b1"),
+    'la prima parola non aspetta il periodo': (C, "(c_n != 0) && (inizia || !prossima.primo)", "(c_n != 0)"),
+    'coda del programma corta': (C, "(credito < 3'd4)", "(credito < 3'd1)"),
+    'coda del programma lunga': (C, "(credito < 3'd4)", "(credito < 3'd5)"),
+    'NOP un ciclo in più': (C, "prossima.w[47:32] : 16'd1", "prossima.w[47:32] + 16'd1 : 16'd1"),
+    'NOP scorre in pausa': (C, "else if (av) resto", "else resto"),
+    'emette in pausa': (C, "s1_v <= av && testa_v", "s1_v <= testa_v"),
+    'carica in pausa': (C, "wire        carica = prep_fine || (av && fine_testa)", "wire        carica = prep_fine || fine_testa"),
+    'pausa di un ciclo solo': (S, "(HMAX > 1) ? HMAX - 1 : 0", "0"),
+    'pausa: il conto non si carica': (S, "in_pausa <= 1'b1; p_cnt <= 16'(PAUSA);", "in_pausa <= 1'b1;"),
+    'fine del periodo un ciclo prima': (S, "t == vcpl - 1'b1", "t == vcpl - 2'd2"),
+    'preparazione corta': (S, "NPREP = 4", "NPREP = 2"),
+    'coda degli XSEND: non si toglie': (C, "x_r + {{XB{1'b0}}, x_togli}", "x_r"),
+    # ------------------------------------------------ passo: agenda, crediti, fermata, scolo
+    'scadenza ignorata': (S, "(pronti[lv] != 0)", "1'b1"),
+    'credito ignorato': (S, "occupati[lv] < q_max", "1'b1"),
+    'credito: Q + 1': (S, "occupati[lv] < q_max", "occupati[lv] <= q_max"),
+    'stato non dato per buono nel primo periodo': (S, "(primo_giro && !e_ingresso) || (pronti", "(pronti"),
+    'stato mai aspettato': (S, "if (passa && ultima) primo_giro <= 1'b0;", ""),
+    'ingressi dati per buoni nel primo periodo': (S, "(primo_giro && !e_ingresso) || (pronti", "primo_giro || (pronti"),
+    'ingressi fermi aspettati': (S, "(e_ingresso && fermi) || (primo", "(primo"),
+    'ingressi mai aspettati': (S, "(e_ingresso && fermi) || (primo", "e_ingresso || (primo"),
+    'il lotto non si consuma': (S, "wire        prende = passa", "wire        prende = 1'b0 && passa"),
+    'pronti non azzerati all\'avvio': (S, "pronti[i] <= prep_inizio ? 3'd0 : pronti", "pronti[i] <= pronti"),
+    'prenotazioni non rese all\'avvio': (S, "occupati[i] <= prep_inizio ? vi_n : occupati", "occupati[i] <= occupati"),
+    'copie in viaggio perse all\'avvio': (S, "occupati[i] <= prep_inizio ? vi_n :", "occupati[i] <= prep_inizio ? 3'd0 :"),
+    'agenda: due periodi avanti': (S, "avanti != 2'd2", "1'b1"),
+    'agenda: non blocca': (S, "avanti == 2'd0 && voce[15:0] == t", "1'b0"),
+    'agenda: blocca un ciclo dopo': (S, "avanti == 2'd0 && voce[15:0] == t", "avanti == 2'd0 && voce[15:0] + 1'b1 == t"),
+    'fermata non aspettata': (S, "(!ha_fermata || f_v[j[0]])", "1'b1"),
+    'fermata senza maschera': (S, "|(ferm_w & maschera)", "|ferm_w"),
+    'fermata: posto sbagliato': (S, "f_ferma[j[0]]) || (n_corsa", "f_ferma[~j[0]]) || (n_corsa"),
+    'fermata: resta per dopo': (S, "if (chiude) f_v[j[0]] <= 1'b0;", ""),
+    'fermata: resta per la corsa dopo': (S, "if (prep_inizio) f_v <= '0;\n      else begin", "begin"),
+    'parola della fermata non tenuta': (S, "parola <= f_w[j[0]]", "parola <= f_w[~j[0]]"),
+    'un Vcycle in più': (S, "n_corsa + 1 == n_vcycle", "n_corsa == n_vcycle"),
+    'j fermo': (S, "if (chiude) j <= j + 1;", ""),
+    'apertura prima del tempo': (S, "assign j_ap_su = r_j[DP-1]", "assign j_ap_su = chiude"),
+    'scolo: non aspetta la pipeline': (S, "s_cnt <= 16'(NSCOLO)", "s_cnt <= 16'd0"),
+    'scolo: non aspetta la raccolta': (S, "racc_vuota && cons_ferma", "cons_ferma"),
+    'scolo: non aspetta la consegna': (S, "racc_vuota && cons_ferma", "racc_vuota"),
+    'scolo: non aspetta gli stati': (S, "cons_ferma && attesi == 0", "cons_ferma"),
+    'conti del credito letti sbagliati': (S, "assign v_n = viaggio[v_l]", "assign v_n = occupati[v_l] + 3'd1"),
+    # ------------------------------------------------ raccolta
+    'raccolta un ciclo prima': (S, "assign atterra = r_via[D-1]", "assign atterra = r_via[D-2]"),
+    'raccolta: `quando` compreso': (R, "ta > p_quando", "ta >= p_quando"),
+    'raccolta: non aspetta il periodo': (R, "(rel == 0 && ta > p_quando)", "rel == 0"),
+    'raccolta: Vcycle fermo': (R, "if (parte && finale) kw <= kw + 1;", ""),
+    'raccolta: il valore non esce': (R, "x_togli[n] = 1'b1", "x_togli[n] = 1'b0"),
+    'raccolta: esce sempre': (R, " && pu[45 + 18*i]) x_togli", ") x_togli"),
+    'raccolta: parola spostata': (R, "a_cp[i] <= pu[46 + 18*i +: 5]", "a_cp[i] <= pu[46 + 18*i +: 5] ^ 5'd1"),
+    'raccolta: riga 0 sempre': (R, "inizio[a_lotto] + HB'(a_riga)", "inizio[a_lotto]"),
+    'raccolta: una copia sola': (R, "a_giro ? 2'd0 : copia[a_lotto] + 2'd1;\n      inizio[a_lotto] <= a_giro ?", "2'd0;\n      inizio[a_lotto] <= 1'b1 ?"),
+    'raccolta: copie oltre Q': (R, "+ 3'd1 == q_max", "+ 3'd1 > q_max"),
+    'uscita: riga persa se la porta non è pronta': (R, "!tx_v || tx_pronto", "1'b1"),
+    'uscita: numero di corsa vivo': (R, "tx_corsa <= ft[LB+HB+32 +: 16]", "tx_corsa <= corsa + 16'd1"),
+    'uscita: riga non azzerata': (R, "riga <= ultima_r ? '0 : riga + 1'b1", "riga <= riga + 1'b1"),
+    # ------------------------------------------------ consegna
+    'consegna: butta la corsa nuova': (K, "butta = fase == GUARDA && !nuova && vecchia", "butta = fase == GUARDA && (nuova || vecchia)"),
+    'consegna: prende la corsa nuova': (K, "wire nuova = !d_corsa[15] && d_corsa != 0", "wire nuova = 1'b0"),
+    'consegna: prende la corsa vecchia': (K, "vecchia = d_corsa[15] || stato", "vecchia = stato"),
+    'consegna: numero di corsa senza giro': (K, "wire nuova = !d_corsa[15] && d_corsa != 0;\n  wire vecchia = d_corsa[15]", "wire nuova = sc[47:32] > corsa;\n  wire vecchia = sc[47:32] < corsa"),
+    'consegna: prende da ferma': (K, "|| stato == FERMO ||", "||"),
+    'consegna: apre subito': (K, "aperto = d_k[31] || d_k == 0", "aperto = 1'b1 || d_k == 0"),
+    'consegna: apre lo stato un periodo prima': (K, "(d_k == 1 && s_tipo != T_STATO)", "(d_k == 1)"),
+    'consegna: apre gli ingressi un periodo dopo': (K, "|| (d_k == 1 && s_tipo != T_STATO)", ""),
+    'consegna: k senza giro': (K, "aperto = d_k[31] || d_k == 0 ||", "aperto = sc[31:0] <= j_ap ||"),
+    'consegna: copia sbagliata': (K, "c_copia <= sc[0] ^ (s_tipo == T_STATO)", "c_copia <= sc[0]"),
+    'consegna: non riguarda chi aspetta (j)': (K, "avvio_q || j_ap_su", "avvio_q"),
+    'consegna: non riguarda chi aspetta (stato, avvio)': (K, "stato != stato_q || avvio_q || j_ap_su", "j_ap_su"),
+    'consegna: il posto non si libera': (K, "assign esce = butta || entra", "assign esce = butta"),
+    'consegna: un passo in meno': (K, "restano <= (s_passi == 0) ? 16'd1 : s_passi", "restano <= (s_passi <= 1) ? 16'd1 : s_passi - 16'd1"),
+    'consegna: posto spostato': (K, "e2_posto[i] <= pu[22 + 28*i +: 11]", "e2_posto[i] <= pu[22 + 28*i +: 11] ^ 11'd1"),
+    'consegna: riga 0 sempre': (K, "(e1.ferm || e1.vuoto) ? '0 : HB'(pu[9:0])", "'0"),
+    'consegna: fermata del Vcycle sbagliato': (K, "ferm_k0 = e4.copia", "ferm_k0 = ~e4.copia"),
+    'consegna: pronto prima di scrivere': (K, "pronto_v = e4.v && e4.ultimo && !e4.ferm", "pronto_v = e1.v && e1.ultimo && !e1.ferm"),
+    'consegna: ferma a metà dei passi': (K, "&& !e1.v && !e2.v && !e3.v && !e4.v && !entra", ""),
+    'consegna: copie oltre Q': (K, "wire w_giro = {1'b0, w_copia[i_l]} + 3'd1 == q_max", "wire w_giro = {1'b0, w_copia[i_l]} + 3'd1 > q_max"),
+    'consegna: mai in scolo': (K, "(stato == SCOLO && s_tipo != T_STATO)", "stato == SCOLO"),
+    'credito mai reso': (K, "cr_v <= cc[LB]", "cr_v <= 1'b0"),
+    'credito non reso per chi è buttato': (K, "{2'b0, butta && sl == LB'(i)} + ", ""),
+    'credito reso due volte': (K, "{2'b0, butta && sl == LB'(i)} +", "{2'b0, esce && sl == LB'(i)} +"),
+    'credito perso se la porta non è pronta': (K, "else if (!cr_v || cr_pronto) begin", "else begin"),
+    'credito al lotto sbagliato': (K, "cr_lotto <= d_capo[cc[LB-1:0]][23:8]", "cr_lotto <= d_capo[cc[LB-1:0]][23:8] ^ 16'd1"),
+    # ------------------------------------------------ macchina, porta dell'host, errori
+    'host: scrive i core in corsa': (M, "h_req && !macch && !attivo", "h_req && !macch"),
+    'host: scrive i registri in corsa': (M, "h_req && macch && h_we && !attivo", "h_req && macch && h_we"),
+    'host: comando vietato non segnalato': (M, "|e_x, cmd_vietato}", "|e_x, 1'b0}"),
+    'host: lettura in corsa segnalata': (M, "(!macch || h_we)", "1'b1"),
+    'host: gli errori si spengono tutti': (M, "? h_wd[7:0] : 8'b0", "? 8'hFF : 8'b0"),
+    'host: errore x muto': (M, "|e_x, cmd", "1'b0, cmd"),
+    'host: errore y muto': (M, "|e_y, |e_x", "1'b0, |e_x"),
+    'host: due arrivi muto': (M, "|e_arr, |e_y", "1'b0, |e_y"),
+    'host: coda vuota muto': (M, "|e_vuota, |e_arr", "1'b0, |e_arr"),
+    'host: coda piena muto': (M, "|e_piena, |e_vuota", "1'b0, |e_vuota"),
+    'host: raccolta a vuoto muto': (M, "|e_secca, |e_piena", "1'b0, |e_piena"),
+    'host: lotto oltre Q muto': (M, "{e_arrivo, |e_secca", "{1'b0, |e_secca"),
+    'host: riporto non scritto': (C, "wap = h_off[10:0]; wdp = h_wd[16:0]", "wap = h_off[10:0]; wdp = {1'b0, h_wd[15:0]}"),
+    'host: parte della rete non scritta': (C, "wen = h_reg_w && h_alta", "wen = 1'b0"),
+    'host: cassetta letta dal posto di dopo': (C, "s1_par} : h_off[CB-1:0]", "s1_par} : h_off[CB-1:0] + 1'b1"),
+    'host: cassetta, copie scambiate': (C, "cw_a[CB-1:0] : h_off[CB-1:0]", "cw_a[CB-1:0] : h_off[CB-1:0] ^ 1'b1"),
+    'host: j non scritto nell\'apertura': (S, "j <= j_wd; j_ap <= j_wd;", "j <= j_wd;"),
+}
+# prove di ogni guasto, dalla più rapida: circuiti e densi piccoli, poi le dirette
+PICCOLE = [(P.caso_circuito, (s, P.CONF[0]), {}) for s in range(20)] + [(P.caso_denso, (s, P.CONF[0]), {}) for s in range(8)]
+SECONDE = [(P.caso_partenza, (s, P.CONF[0], j, c), {}) for s, (j, c) in enumerate([(7, 65533), (2 ** 32 - 5, 65535), (2 ** 32 - 1, 7)])] + \
+          [(P.caso_ricarica, (0, P.CONF[0]), {}), (P.caso_comandi, (0, P.CONF[0]), {}), (P.caso_comandi, (1, P.CONF[0]), {})] + \
+          [(P.caso_consegna_a_meta, (s, P.CONF[0]), {}) for s in range(12)] + [(P.caso_senza_pause, (s, P.CONF[0]), {}) for s in range(6)] + \
+          [(P.caso_corto, (0, P.CONF[0], q), {}) for q in (1, 2, 5)] + [(P.caso_rifiuti, (0, P.CONF[0]), {})]
+TERZE = [(P.caso_denso, (s, P.CONF[1]), {}) for s in range(16)] + [(P.caso_consegna_a_meta, (s, P.CONF[1]), {}) for s in range(8)] + \
+        [(P.caso_senza_pause, (s, P.CONF[1]), {}) for s in range(6)] + [(P.caso_corto, (1, P.CONF[1], q), {}) for q in (1, 2, 3, 5)]
+QUARTE = [(P.caso_denso, (s, P.CONF[2]), {}) for s in range(12)] + \
+         [(P.caso_errori, (1, P.CONF[3], q), {}) for q in ('x', 'y', 'arrivi', 'vuota', 'piena', 'secca', 'arrivo')]
+PROVE = PICCOLE + SECONDE + TERZE + QUARTE
+
+
+def sorgente(nome):
+    file, a, b = GUASTI[nome]
+    with open(os.path.join(QUI, 'rtl', file)) as f:
+        s = f.read()
+    if s.count(a) != 1:
+        raise SystemExit(f'guasto "{nome}": il testo da cambiare c\'è {s.count(a)} volte in {file}')
+    return file, s.replace(a, b)
+
+
+def uno(nome):
+    """(nome, prova che lo prende o None, messaggio)"""
+    t0, vecchia = time.time(), (rtl4.RTL, rtl4.motore4.CARTELLA)
+    with tempfile.TemporaryDirectory(dir=os.environ.get('FNX4_TMP')) as d:
+        try:
+            if nome:
+                rtl4.RTL, rtl4.motore4.CARTELLA = os.path.join(d, 'rtl'), os.path.join(d, 'costruito')
+                shutil.copytree(os.path.join(QUI, 'rtl'), rtl4.RTL)
+                file, testo = sorgente(nome)
+                with open(os.path.join(rtl4.RTL, file), 'w') as f:
+                    f.write(testo)
+            rtl4._LIB.clear()
+            for f, arg, kw in PROVE:
+                try:
+                    f(*arg, **kw)
+                except (rtl4.DifferenzaRTL, AssertionError) as e:
+                    return nome, f'{f.__name__} {arg}', str(e)[:200], time.time() - t0
+            return nome, None, '', time.time() - t0
+        finally:
+            rtl4.RTL, rtl4.motore4.CARTELLA = vecchia
+
+
+if __name__ == '__main__':
+    a = argparse.ArgumentParser()
+    a.add_argument('--processi', type=int, default=4)
+    a.add_argument('--solo', default='')
+    a = a.parse_args()
+    nomi = [n for n in GUASTI if a.solo in n]
+    for n in nomi:
+        sorgente(n)
+    t0, sfuggiti = time.time(), []
+    with multiprocessing.get_context('fork').Pool(a.processi, maxtasksperchild=1) as pool:
+        for n, chi, msg, t in pool.imap_unordered(uno, [None] + nomi):
+            if n is None:
+                if chi:
+                    raise SystemExit(f'senza guasti le prove non passano: {chi}: {msg}')
+                print(f'senza guasti: {len(PROVE)} prove passano', flush=True)
+            elif chi:
+                print(f'preso {n}: {chi}: {msg}  ({t:.0f} s)', flush=True)
+            else:
+                sfuggiti.append(n)
+                print(f'NON PRESO {n} ({t:.0f} s)', flush=True)
+    print(f'{len(nomi) - len(sfuggiti)} guasti presi su {len(nomi)}, {time.time() - t0:.0f} s; non presi: {sfuggiti}')
+    sys.exit(bool(sfuggiti))

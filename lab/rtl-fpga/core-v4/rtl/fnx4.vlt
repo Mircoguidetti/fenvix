@@ -1,0 +1,10 @@
+`verilator_config
+// il banco di prova legge lo stato direttamente dalle memorie simulate; il banco N4 e il nodo si usano così come sono
+public_flat_rw -module "copia_bram_256" -var "m"
+public_flat_rw -module "copia_lr_256" -var "m"
+lint_off -rule DECLFILENAME -file "*/n4-memoria/*"
+lint_off -rule UNUSEDSIGNAL -file "*/n4-memoria/*"
+public_flat_rd -module "fnx4_consegna" -var "pronto_v"
+public_flat_rd -module "fnx4_consegna" -var "pronto_l"
+public_flat_rd -module "fnx4_core" -var "x_w"
+public_flat_rd -module "fnx4_core" -var "x_r"
