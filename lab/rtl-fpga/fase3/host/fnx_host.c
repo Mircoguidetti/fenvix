@@ -142,14 +142,14 @@ int fnxh_aspetta(int f, uint32_t nvc_prima, uint64_t ns) {
   int e;
   uint32_t nvc, st, em, ec;
   uint64_t t0 = pf_ns();
+  /* prima lo stato, poi Vcycle fatti: i due cambiano nello stesso ciclo, quindi con lo stato già 0 il conto letto
+   * dopo è quello finale (letti nell'altro ordine, un Vcycle che finisce fra le due letture sembrerebbe rifiutato) */
   for (;;) {
-    if ((e = fnxh_macch_leggi(f, M_NVC, &nvc))) return e;
     if ((e = fnxh_macch_leggi(f, M_STATO, &st))) return e;
-    if (nvc == nvc_prima + 1 && st == 0) break;
-    if (nvc != nvc_prima) return FNXH_EAVVIO;     /* più di un Vcycle: non è quello chiesto */
-    if (st == 0) {                                /* fermo e non contato: l'avvio è stato rifiutato */
-      if ((e = fnxh_errori(f, &em, &ec))) return e;
-      if (ec || em) return FNXH_EAVVIO;
+    if (st == 0) {
+      if ((e = fnxh_macch_leggi(f, M_NVC, &nvc))) return e;
+      if (nvc == nvc_prima + 1) break;
+      return FNXH_EAVVIO;                         /* fermo e non contato (avvio rifiutato), o contato più di una volta */
     }
     if (pf_ns() - t0 > ns) return FNXH_ETEMPO;
     pf_rilassa();

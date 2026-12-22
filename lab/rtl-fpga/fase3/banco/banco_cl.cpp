@@ -72,6 +72,7 @@ struct Banco {
     std::vector<std::vector<Viste>> viste;               // [f][c]
     std::vector<std::vector<int>> idx;                   // [f][c] -> indice del core nel modello, -1 se non c'è
     int ogni_n1 = 1;
+    int ogni_dma = 1;
     long vc = 0;
     long cicli_rtl = 0;
     long letture_n1 = 0;
@@ -138,7 +139,7 @@ struct Banco {
         return (const T *)v->datap();
     }
 
-    Banco(Macchina *mm, const std::string &parole, int n1, uint64_t seme) : m(mm), ogni_n1(n1) {
+    Banco(Macchina *mm, const std::string &parole, int n1, int ndma, uint64_t seme) : m(mm), ogni_n1(n1), ogni_dma(ndma) {
         Programma &p = m->p;
         if (p.Rn != RN || p.R != R || p.NX != NX || p.NY != NY || p.L != LC || p.W != WC)
             throw Errore{"banco: il programma ha parametri diversi dal core costruito"};
@@ -388,7 +389,7 @@ struct Banco {
         scambi();
         bool n1 = ogni_n1 > 0 && (vc % ogni_n1 == 0);
         confronta_stato(n1);
-        confronta_dma();
+        if (ogni_dma > 0 && (vc % ogni_dma == 0)) confronta_dma();
         for (int f = 0; f < p.F; f++) {
             uint32_t em = 0, ec = 0;
             ok(fnxh_errori(f, &em, &ec), "errori");
@@ -412,9 +413,9 @@ const char *br_config() {
     return s.c_str();
 }
 
-void *br_nuovo(void *modello, const char *parole, int ogni_n1, unsigned long long seme) {
+void *br_nuovo(void *modello, const char *parole, int ogni_n1, int ogni_dma, unsigned long long seme) {
     try {
-        return new Banco((Macchina *)modello, parole, ogni_n1, seme);
+        return new Banco((Macchina *)modello, parole, ogni_n1, ogni_dma, seme);
     } catch (Errore &e) {
         errore_banco = e.testo;
     } catch (std::exception &e) {
@@ -525,7 +526,10 @@ void br_reset(void *bb, int f, int n) {
     b->fpga[f]->rst_n = 1;
     b->tick(f);
 }
-// segnali di un ciclo della CL, per le prove dell'arbitro (OCL e PCIS insieme)
-Vfnx_cl *br_cl(void *bb, int f) { return ((Banco *)bb)->fpga[f].get(); }
+void br_forza(int size, int burst) { finta_forza(size, burst); }
+void br_limite(long n) { finta_limite(n); }
+void br_durante(const uint32_t *op, int n) { finta_durante(op, n); }
+int br_durante_ris(uint32_t *out, int max) { return finta_durante_ris(out, max); }
+long br_cicli_f(int f) { return finta_cicli(f); }
 
 }  // extern "C"

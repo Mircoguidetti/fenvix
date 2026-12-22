@@ -61,6 +61,9 @@ def main():
                    'RTL insieme, confronto ciclo per ciclo), sempre contro l\'interprete')
     a.add_argument('--ogni-n1', type=int, default=5000, help='con --rtl: lettura completa con la porta dell\'host ogni N '
                    'Vcycle (e dopo l\'ultimo)')
+    a.add_argument('--cl', action='store_true', help='fase 3 P9: con --rtl, il core RTL dentro la CL (fnx_cl.sv) e '
+                   'la finta shell F2: caricamento con XDMA, Vcycle con l\'OCL, XSEND con XDMA (fnx_host.c)')
+    a.add_argument('--ogni-dma', type=int, default=5000, help='con --cl: stato intero letto con XDMA ogni N Vcycle')
     a.add_argument('--uscita', help='scrive il programma v2 in NOME.fnxp.json/.bin')
     a = a.parse_args()
     testo = open(a.fnx).read()
@@ -97,8 +100,14 @@ def main():
         sys.path.insert(0, os.path.join(QUI, '..', 'banco'))
         import rtl
         t0 = time.time()
-        m = rtl.Macchina(p, ogni_n1=a.ogni_n1)
-        print(f'core RTL caricato con la porta dell\'host: {m.cicli_rtl} cicli, {time.time() - t0:.1f} s', flush=True)
+        if a.cl:
+            import rtl_cl
+            m = rtl_cl.Macchina(p, ogni_n1=a.ogni_n1, ogni_dma=a.ogni_dma)
+            print(f'core RTL nella CL caricato dall\'host (fnx_host.c, XDMA e OCL della finta shell): {m.cicli_rtl} '
+                  f'cicli, {time.time() - t0:.1f} s', flush=True)
+        else:
+            m = rtl.Macchina(p, ogni_n1=a.ogni_n1)
+            print(f'core RTL caricato con la porta dell\'host: {m.cicli_rtl} cicli, {time.time() - t0:.1f} s', flush=True)
     else:
         m = veloce.Macchina(p)
     rif = interprete.Interprete(f)
@@ -137,6 +146,13 @@ def main():
         print(f'core RTL: effetti uguali al modello a ogni ciclo e stato intero uguale a ogni Vcycle ({cicli} Vcycle, '
               f'{m.cicli_rtl} cicli RTL); letture complete con la porta dell\'host: {m.letture_n1} (ogni '
               f'{a.ogni_n1} Vcycle e dopo l\'ultimo), l\'ultima in {time.time() - t0:.1f} s', flush=True)
+        if a.cl:
+            f = m.finta()
+            print(f'finta shell: {f[0]} transazioni, la più lunga {f[1]} cicli dal suo invio (limite 2.000), '
+                  f'{f[2]} oltre il limite, {f[3]} errori di protocollo; stato intero letto con XDMA ogni '
+                  f'{a.ogni_dma} Vcycle', flush=True)
+            if f[2] or f[3]:
+                raise SystemExit('finta shell: transazioni oltre il limite o errori di protocollo')
     if banco:
         esito = {'testo': banco.testo, 'fine': banco.fine, 'cicli': cicli}
         uguale = esito == ATTESO
