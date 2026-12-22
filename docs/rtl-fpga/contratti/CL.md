@@ -10,11 +10,28 @@ Etichette: MISURATO, STIMATO, RIPORTATO, DICHIARATO.
 
 ## Cosa ha verificato / cosa NON ha verificato
 
-- Verificato (MISURATO, Verilator 5.054, 22/12) con la CL intera e una shell finta che fa la shell nel caso peggiore
-  (`lab/rtl-fpga/fase3/banco/piattaforma_cl.cpp`): ogni riga delle due tabelle e ogni regola qui sotto ha una prova
-  in `test_cl.py` e almeno un guasto di `test_guasti_cl.py` che la rompe ed è preso (elenco e numeri in
-  `docs/rtl-fpga/fase3/P9-shell-F2-risultati.md`). La porta dell'host del core (prima tabella) è anche quella
-  provata in P3-P7 (`CL-bozza.md`, `test_n1.py`), che non cambia.
+- Verificato (MISURATO, Verilator 5.054, 22/12) con la CL intera, l'host vero (`fnx_host.c`) e una shell finta che fa
+  la shell nel caso peggiore (`lab/rtl-fpga/fase3/banco/piattaforma_cl.cpp`), riga per riga nella tabella qui sotto
+  (prove di `test_cl.py`, guasti di `test_guasti_cl.py` presi; numeri in `docs/rtl-fpga/fase3/P9-shell-F2-risultati.md`).
+  La porta dell'host del core (§1, regole 1-5) è quella provata in P3-P7 (`CL-bozza.md`, `test_n1.py`, 112 guasti),
+  che non cambia; qui passa dalla CL in tutte le prove a caso e nei chip veri.
+
+  | Riga o regola | Prova | Guasto preso |
+  | --- | --- | --- |
+  | 0x00, 0x04 | `prova_registri_ocl`, `prova_mappa` | "posto sconosciuto letto come identità", "versione letta come identità" |
+  | 0x08 (i 4 bit; spenti solo i bit scritti a 1) | `prova_corsie`, `prova_finestra`, `prova_burst_forzati`, `prova_avvio_ocl_durante_pcis`, `prova_canali` | "bit 0 mai acceso", "finestra di 512 GiB", "AxSIZE non guardato", "burst non guardato in lettura", "avvio … non bloccato", "errori: si spengono tutti" |
+  | 0x0C | `prova_registri_ocl`, `prova_corsie`, `prova_reset` | "contatore: la corsia 0 non conta", "contatore non azzerato dal reset" |
+  | 0x10-0x24 (accesso indiretto) | `prova_registri_ocl`, `prova_reset`, tutte le prove (l'host li usa) | "dato indiretto con le due parti scambiate", "lettura indiretta con la parte bassa in alto", "indirizzo indiretto non azzerato dal reset", "risposta prima del dato della porta", "host: lettura indiretta solo la parte bassa" |
+  | 0x40 + 4k | `prova_registri_ocl` (k 0-15) | "registri della macchina 8-15 come 0-7" |
+  | §3 finestra, corsie, burst, ID, `rlast`, arbitro | `prova_corsie`, `prova_finestra`, `prova_lunghezze`, `prova_burst_forzati`, `prova_arbitro`, `prova_canali` | 20 guasti del ponte PCIS e dell'arbitro (corsie, righe, `bvalid`, `bid`, `rid`, `rlast`, `awready`/`arready`/`wready` fuori tempo, ponte lento) |
+  | §3 "se arrivano insieme, prima la scrittura" | `prova_canali` (caso 2) | "arready senza guardare awvalid" |
+  | regola 6 (8 KB) | `prova_tempi` | "host: scritture/letture XDMA non spezzate a 8 KB", "ponte lento" |
+  | regola 7 (un DMA per spazio) | `prova_finestra` (un DMA oltre il registro 2.047 riscrive il registro 0) | nessuno: l'host fa un DMA per spazio per come è scritto (`fnxh_carica_core`) |
+  | regola 8 (niente DMA e BAR4 insieme, aspettare ogni DMA) | è una regola d'uso che viene dai tempi (regola 6) e dalla regola 10; la finta fa una chiamata alla volta | nessuno |
+  | regola 9 (BAR4, contatore, tempo massimo) | `prova_corsie` (corsia scartata: ECL; scrittura persa nella shell: ETEMPO in 200 µs; a motore in corsa: EMACCHINA), `prova_bar4` | "attesa del contatore senza tempo massimo né errori", "BAR4 senza tempo massimo", "BAR4 senza gli errori della macchina" |
+  | regola 10 (`avvio`) | `prova_avvio_pcis`, `prova_avvio_ocl_durante_pcis`, `prova_canali` (casi 5 e 6: AW nello stesso ciclo, in attesa del dato, nelle corsie, in attesa di `bready`) | "avvio dall'OCL non bloccato", "… con l'AW preso nello stesso ciclo", "… bloccato solo durante le corsie", "avvio indiretto non bloccato" |
+  | regola 11 (`fnxh_vcycle`) | `prova_in_corsa`, `prova_avvio_ocl_durante_pcis`, `prova_tempi_host` | "fnxh_aspetta guarda solo lo stato", "fnxh_aspetta senza tempo massimo", "errori della CL non guardati dopo il Vcycle" |
+  | §5 top | `lint_f2.sh` | "rready dell'OCL scollegato", "una porta della CL che non c'è" |
 - NON verificato (e non si può gratis): che la shell vera mandi le transazioni come la finta (tempi, ordine fra OCL e
   PCIS, come la CPU spezza le scritture di BAR4, come il driver XDMA spezza una chiamata); quale tempo massimo vale per
   XDMA (le fonti AWS dicono 5 s e 8 µs: il contratto vale per 8 µs); che `pwrite`/`pread` del driver tornino solo a
@@ -79,9 +96,10 @@ Gli offset stanno in un solo posto per lingua: `localparam` in `fnx_cl.sv`, `#de
 - Sopra i 32 GiB: niente scrittura, lettura 0, bit 1. Burst non INCR o `AxSIZE` ≠ 6: niente scritture, letture 0,
   bit 3.
 - Arbitro della porta: l'OCL prima del PCIS, una richiesta per ciclo, la risposta torna a chi l'ha chiesta.
-- Velocità: una parola per ciclo, 8 cicli per battuta; un burst da 4 KB circa 2,06 µs a 250 MHz (STIMATO dal conto
-  dei cicli; la finta misura al più 1.314 cicli, 5,3 µs, per una transazione dal suo invio dentro una chiamata da
-  8 KB, MISURATO in Verilator).
+- Velocità (MISURATO in Verilator con la finta, chiamate da 4 e 8 KB, `lab/rtl-fpga/fase3/banco/misura_4k.py`): in scrittura circa
+  8,2 cicli per battuta (4 KB in 527 cicli, 2,1 µs a 250 MHz), in lettura circa 10,1 (4 KB in 648 cicli, 2,6 µs:
+  le 8 corsie, poi un ciclo per passare alla risposta e uno per darla). La transazione più lunga dal suo invio,
+  dentro una chiamata da 8 KB: 1.314 cicli (5,3 µs), sotto i 2.000.
 
 ## 4. Regole per l'host
 
@@ -100,19 +118,22 @@ Le regole 1-5 sono quelle della porta (`CL-bozza.md`, provate in P3-P7); le 6-11
    con la stessa porta. La corsa dopo un ripristino è uguale a quella dopo la fotografia.
 5. Un core costruito senza memoria locale (O8) legge 0 e non scrive: un programma con `LLD`/`LST` su quel core non si
    carica (lo rifiuta il caricatore).
-6. **Ogni chiamata XDMA al più 8 KB** (`fnxh_scrivi_blocco` e `fnxh_leggi_blocco` la spezzano): con 8 cicli per
-   battuta una chiamata più grande porta le ultime transazioni oltre gli 8 µs dal loro invio (la shell finta segna
+6. **Ogni chiamata XDMA al più 8 KB** (`fnxh_scrivi_blocco` e `fnxh_leggi_blocco` la spezzano): con 8-10 cicli
+   per battuta (§3) una chiamata più grande porta le ultime transazioni oltre gli 8 µs dal loro invio (la shell finta segna
    tutte le transazioni di una chiamata come inviate subito: 16 KB la fanno sbagliare, 8 KB no, `prova_tempi`).
 7. **Un DMA per spazio e per core**: fra due spazi ci sono buchi dove gli indirizzi si ripetono, un DMA che li
-   attraversa scrive nel posto sbagliato.
+   attraversa scrive nel posto sbagliato (dopo il registro 2.047 si riscrive il registro 0, `prova_finestra`).
 8. L'host aspetta la fine di ogni DMA prima del passo dopo, e non usa BAR4 mentre va un DMA (tutti e due passano dalla
    stessa finestra e la CL fa una transazione alla volta: insieme allungano i tempi verso gli 8 µs).
 9. Dopo scritture con BAR4 (postate: l'host non vede la risposta) l'host aspetta che 0x0C salga del numero delle
    parole scritte, **con un tempo massimo**, e guarda 0x08: una corsia scartata non si conta e senza tempo massimo
-   l'attesa non finirebbe (`fnxh_scrivi_bar4`).
+   l'attesa non finirebbe. Poi guarda gli errori della macchina: 0x0C conta le corsie che la CL passa alla porta,
+   anche quelle che la macchina butta a motore non fermo (regola 1) (`fnxh_scrivi_bar4`: ECL, ETEMPO, EMACCHINA).
 10. `avvio` via PCIS solo **nell'ultima corsia** di una transazione: le corsie dopo, nella stessa transazione,
-    trovano il motore non fermo e valgono la regola 1. `avvio` dall'OCL con una scrittura PCIS accettata e non finita
-    non parte e accende il bit 2: l'host aspetta la fine dei DMA (regola 8) prima di `avvio`.
+    trovano il motore non fermo e valgono la regola 1. `avvio` dall'OCL con una scrittura PCIS accettata e non finita,
+    o il cui indirizzo la CL prende nello stesso ciclo, non parte e accende il bit 2: l'host aspetta la fine dei DMA
+    (regola 8) prima di `avvio`. Una scrittura PCIS che arriva dopo un `avvio` partito trova il motore non fermo
+    (regola 1).
 11. Dopo ogni Vcycle l'host guarda che lo stato sia 0 e che "Vcycle fatti" sia salito di 1 (un `avvio` rifiutato si
     vede così), poi gli errori della macchina e della CL (`fnxh_vcycle`). Legge lo stato prima di "Vcycle fatti":
     al contrario un Vcycle che finisce fra le due letture sembra rifiutato (errore trovato da `prova_in_corsa`).
@@ -126,9 +147,10 @@ flop. `lint_f2.sh` lo rifà, controlla che sia uguale a quello del repo e lo pas
 
 ## 6. Limiti noti e piani B
 
-- La CL è il collo per i trasferimenti lunghi: 2 GB/s (una parola per ciclo a 250 MHz, STIMATO) contro i 7,45 GB/s
+- La CL è il collo per i trasferimenti lunghi: circa 1,9 GB/s in scrittura e 1,6 GB/s in lettura (STIMATO dai cicli
+  per battuta misurati in Verilator, §3, a 250 MHz) contro i 7,45 GB/s
   di XDMA a 1 MiB (STIMATO da 140,7 µs MISURATI nella 3a, `fase3a/RISULTATI.md` M7). Il caricamento si fa una volta
   per prova: va bene.
-- Leggere i buffer degli XSEND di 64 core costa circa 2,0 ms per Vcycle con al più 1.024 voci per core (STIMATO, P9
-  §3.1). Piano B: una seconda finestra di raccolta nella CL che dà in fila numero e voci di tutti i core, senza
+- Leggere i buffer degli XSEND di 64 core costa circa 2,1 ms per Vcycle con al più 1.024 voci per core (STIMATO: il
+  conto di P9 §3.1, con 2,6 µs di CL per 4 KB in lettura invece di 2,06). Piano B: una seconda finestra di raccolta nella CL che dà in fila numero e voci di tutti i core, senza
   toccare il core; piano C: lo scambio avviato dalla FPGA (PCIM, voce N3 della 3a).

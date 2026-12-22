@@ -11,6 +11,10 @@ Etichette: MISURATO, STIMATO, RIPORTATO, DICHIARATO (come in `PROGETTO-fase3.md`
 
 ## Cosa ha verificato / cosa NON ha verificato
 
+- Aggiornamento dopo il lavoro (22/12): i tempi del ponte di §3.1 (8 cicli per battuta, 2,06 µs per 4 KB, circa
+  2,0 ms per Vcycle per gli XSEND) sono superati dalle misure in Verilator: 8,2 cicli per battuta in scrittura e
+  10,1 in lettura (2,6 µs per 4 KB), XSEND circa 2,1 ms (`CL.md` §3 e §6, `P9-shell-F2-risultati.md`). Gli scarti
+  dal piano sono in `P9-shell-F2-risultati.md`.
 - Questo è un piano: nessun numero misurato. I fatti sulla shell vengono da `hdk/docs/AWS_Shell_Interface_Specification.md`,
   `How_To_Detect_Shell_Timeout.md` e `AWS_Shell_ERRATA.md`
   di aws/aws-fpga al commit `c0671419` (lo stesso della 3a, `fase3a/banco/prendi_aws.sh`): RIPORTATO.

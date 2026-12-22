@@ -170,9 +170,18 @@ def prova_mappa():
     cl = os.path.join(DOCS, 'contratti', 'CL.md')
     if os.path.exists(cl):
         t = open(cl).read()
+        # ogni offset nella sua riga della tabella, con il nome giusto (B5 del giro 1: non solo l'offset)
+        nome_in_riga = {'OCL_ID': 'identità', 'OCL_VERSIONE': 'versione della CL', 'OCL_ERRORI': 'errori della CL',
+                        'OCL_PAROLE': 'parole scritte dal PCIS', 'OCL_IND_ADDR': 'indirizzo indiretto',
+                        'OCL_IND_WLO': 'da scrivere, parte bassa', 'OCL_IND_WHI': 'da scrivere, parte alta',
+                        'OCL_IND_CMD': 'comando', 'OCL_IND_RLO': 'dato letto, parte bassa',
+                        'OCL_IND_RHI': 'dato letto, parte alta', 'OCL_MACCH': 'registro k della macchina'}
+        assert sorted(nome_in_riga) == sorted(nomi), sorted(nomi)
         for n in nomi:
             off = G[n]
-            assert re.search(rf'\|\s*`?0x{off:02X}`?', t), f'{n} = 0x{off:02X} non è nella tabella di CL.md'
+            righe = [r for r in t.split('\n') if re.match(rf'\|\s*`?0x{off:02X}\b', r)]
+            assert len(righe) == 1, f'{n} = 0x{off:02X}: {len(righe)} righe nella tabella di CL.md'
+            assert nome_in_riga[n] in righe[0], f'{n} = 0x{off:02X}: la riga di CL.md non dice "{nome_in_riga[n]}"'
 
 
 def prova_copie_uguali():
@@ -250,9 +259,29 @@ def prova_corsie():
     r = m.so.fnxh_scrivi_bar4(0, a, d, 8, 200000)
     m.so.br_limite(0)
     m.so.br_finta_opzioni(3, 0)
-    assert r in (FNXH['ECL'], FNXH['ETEMPO']), r
+    assert r == FNXH['ECL'], r                # la corsia scartata accende il bit 0: l'host lo vede durante l'attesa
     assert P.err_cl() & G['CLE_PARZIALE']
     assert [P.hr(a + i) for i in range(3)] == [base[0], 0x0CCCC, 0x1DDDD]
+    P.spegni()
+    # una scrittura postata che non arriva mai (persa nella shell): nessun errore, il contatore non sale; l'host esce
+    # per tempo massimo (R8, regola 9) e non aspetta per sempre
+    m.so.br_perdi_bar4(1)
+    m.so.br_limite(2_000_000)
+    t0 = m.so.br_cicli_f(0)
+    r = m.so.fnxh_scrivi_bar4(0, a, d, 8, 200000)
+    m.so.br_limite(0)
+    m.so.br_perdi_bar4(0)
+    assert r == FNXH['ETEMPO'], r
+    assert 50000 <= m.so.br_cicli_f(0) - t0 < 60000, m.so.br_cicli_f(0) - t0   # 200 µs = 50.000 cicli
+    assert P.err_cl() == 0
+    # BAR4 a motore in corsa: la parola è contata in 0x0C ma la macchina la butta (regola 1): l'host torna EMACCHINA
+    P.w(G['OCL_MACCH'], 3000)
+    n0 = ctypes.c_uint32()
+    assert m.so.fnxh_avvia(0, ctypes.byref(n0)) == 0
+    r = m.so.fnxh_scrivi_bar4(0, a, (u64 * 1)(0x1EEEE), 1, 200000)
+    assert r == FNXH['EMACCHINA'], r
+    assert P.aspetta(n0.value) == FNXH['EMACCHINA']
+    assert P.hr(a) == base[0]
     P.spegni()
 
 
@@ -313,6 +342,12 @@ def prova_finestra():
     assert P.err_cl() == G['CLE_FUORI']
     P.spegni()
     assert da_parole(P.dma_r(byte(a), 8)) == [0x12345]
+    # regola 7 (un DMA per spazio e per core): dopo il registro 2.047 gli indirizzi si ripetono (il core guarda solo i
+    # bit bassi), quindi un DMA che passa la fine dello spazio scrive di nuovo dall'inizio
+    P.hw(ind(0, 0, 0), 0x0AAAA)
+    P.dma_w(byte(ind(0, 0, 2047)), parole64([0x07777, 0x1BBBB]))
+    assert P.hr(ind(0, 0, 2047)) == 0x07777 and P.hr(ind(0, 0, 0)) == 0x1BBBB
+    assert P.err_cl() == 0
 
 
 def prova_burst_forzati():
@@ -457,6 +492,95 @@ def prova_reset():
     assert P.stato() == 0 and P.nvc() == 0 and P.err_m() == 0 and P.err_cl() == 0
 
 
+def prova_tempi_host():
+    """tempo massimo di fnxh_aspetta (un Vcycle più lungo del tempo dato: ETEMPO) ed errori della CL dopo un Vcycle
+    (fnxh_vcycle torna ECL)"""
+    m = macchina(vcpl=4000)
+    P = Porta(m)
+    t0 = m.so.br_cicli_f(0)
+    assert m.so.fnxh_vcycle(0, 2000) == FNXH['ETEMPO']        # 2 µs = 500 cicli, il Vcycle ne dura 4.000
+    assert m.so.br_cicli_f(0) - t0 < 1500, m.so.br_cicli_f(0) - t0
+    assert P.stato() in (1, 2)
+    n0 = P.nvc()
+    while P.stato() != 0:
+        m.so.br_tick(m.b, 0, 100)
+    assert P.nvc() == n0 + 1
+    # un errore della CL acceso (corsia parziale): il Vcycle va, ma fnxh_vcycle lo dice
+    a = ind(0, 0, 1700)
+    P.bar4_w(byte(a) + 4, b'\x01\x02\x03\x04')
+    assert P.err_cl() == G['CLE_PARZIALE']
+    n0 = P.nvc()
+    assert m.so.fnxh_vcycle(0, 10**8) == FNXH['ECL']
+    assert P.nvc() == n0 + 1
+    P.spegni()
+    assert m.so.fnxh_vcycle(0, 10**8) == FNXH['OK']
+
+
+def prova_canali():
+    """i canali AXI del PCIS usati come può la shell (la finta normale manda una transazione alla volta): dato prima
+    dell'indirizzo, AW e AR insieme (prima la scrittura), una seconda scrittura o lettura in attesa mentre la prima
+    aspetta bready o rready per 300 cicli, `avvio` dall'OCL nello stesso ciclo di un AW o durante una scrittura"""
+    m = macchina(vcpl=50)
+    P = Porta(m)
+    A, B = ind(0, 0, 1600), ind(0, 0, 1608)            # due righe da 64 byte (8 parole)
+    ra, rb = byte(A) // 64, byte(B) // 64
+    dati = (u64 * 16)()
+    letti = (u64 * 16)()
+    info = (ctypes.c_long * 2)()
+
+    def canali(caso, d, va, vb):
+        for i in range(8):
+            dati[i], dati[8 + i] = va[i], vb[i]
+        r = m.so.br_canali(caso, d, ra, rb, dati, letti, info)
+        assert r == 0, (caso, d, m.so.br_finta_errore())
+        return list(letti[:8]), list(letti[8:]), info[0], info[1]
+
+    def vals(k):
+        return [(0x10000 * (k & 1)) | (k * 64 + i) for i in range(8)]
+
+    k = 0
+    for d in (1, 6):                                    # 1. dato d cicli prima dell'indirizzo
+        k += 1
+        canali(1, d, vals(k), vals(0))
+        assert [P.hr(A + i) for i in range(8)] == vals(k), (d, k)
+    k += 1                                              # 2. AW e AR insieme: la lettura vede la scrittura
+    la, _, _, _ = canali(2, 0, vals(k), vals(0))
+    assert la == vals(k) and [P.hr(A + i) for i in range(8)] == vals(k)
+    k += 2                                              # 3. due scritture, bready basso 300 cicli
+    canali(3, 300, vals(k), vals(k + 1))
+    assert [P.hr(A + i) for i in range(8)] == vals(k) and [P.hr(B + i) for i in range(8)] == vals(k + 1)
+    la, lb, _, _ = canali(4, 300, vals(0), vals(0))     # 4. due letture, rready basso 300 cicli
+    assert la == vals(k) and lb == vals(k + 1)
+    assert P.err_cl() == 0 and P.err_m() == 0
+    # 5. `avvio` dall'OCL al ciclo 0 (deciso al ciclo dopo: c + 1, c = info[1]) e AW al ciclo d: con l'AW preso
+    # entro il ciclo della decisione l'avvio si rifiuta (bit 2) e la scrittura arriva tutta; dopo, l'avvio parte
+    visti = set()
+    for d in range(0, 5):
+        k += 1
+        n0 = P.nvc()
+        _, _, t_aw, c_ocl = canali(5, d, vals(k), vals(0))
+        while P.stato() != 0:
+            m.so.br_tick(m.b, 0, 10)
+        if t_aw <= c_ocl + 1:
+            visti.add('rifiutato')
+            assert P.err_cl() == G['CLE_AVVIO'] and P.nvc() == n0, (d, t_aw, c_ocl, P.err_cl(), P.nvc() - n0)
+            assert [P.hr(A + i) for i in range(8)] == vals(k) and P.err_m() == 0
+        else:
+            visti.add('partito')
+            assert P.err_cl() == 0 and P.nvc() == n0 + 1, (d, t_aw, c_ocl)
+        P.spegni()
+    assert visti == {'rifiutato', 'partito'}, visti
+    # 6. `avvio` dall'OCL mentre la scrittura aspetta il dato (P_WDATO), fa le corsie (P_WCORSIE) o aspetta bready
+    # (P_BRESP): sempre rifiutato
+    for d in (0, 5, 60):
+        k += 1
+        n0 = P.nvc()
+        canali(6, d, vals(k), vals(0))
+        assert P.err_cl() == G['CLE_AVVIO'] and P.nvc() == n0 and P.stato() == 0, (d, P.err_cl())
+        assert [P.hr(A + i) for i in range(8)] == vals(k)
+        P.spegni()
+
+
 def prova_in_corsa():
     """regola 1 via OCL e via PCIS: a motore in corsa una scrittura non fa niente e accende il bit 0"""
     for via in ('ocl', 'pcis'):
@@ -505,7 +629,7 @@ def prova_xsend_pieno():
 
 PROVE = [prova_mappa, prova_copie_uguali, prova_registri_ocl, prova_corsie, prova_bar4, prova_finestra,
          prova_burst_forzati, prova_lunghezze, prova_carica, prova_tempi, prova_avvio_pcis, prova_avvio_ocl_durante_pcis,
-         prova_arbitro, prova_reset, prova_in_corsa, prova_xsend_pieno]
+         prova_arbitro, prova_reset, prova_in_corsa, prova_xsend_pieno, prova_tempi_host, prova_canali]
 
 # prove a caso: NX, NY, F, W, VCPL (come test_caso.TORI, una parte; il core è già provato da test_caso.py)
 TORI = [(2, 2, 1, 64, None), (3, 2, 1, 128, None), (2, 2, 2, 64, None), (1, 2, 2, 64, None), (4, 4, 1, 64, None),

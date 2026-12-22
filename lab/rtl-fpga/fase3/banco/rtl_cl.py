@@ -100,6 +100,8 @@ def costruisci(NX, NY, L, W, senza_mem=()):
     t('br_reset', None, V, I, I)
     t('br_forza', None, I, I)
     t('br_limite', None, L_)
+    t('br_perdi_bar4', None, I)
+    t('br_canali', I, I, L_, ULL, ULL, P(ctypes.c_uint64), P(ctypes.c_uint64), P(L_))
     t('br_durante', None, V, I)
     t('br_durante_ris', I, V, I)
     t('br_cicli_f', L_, I)

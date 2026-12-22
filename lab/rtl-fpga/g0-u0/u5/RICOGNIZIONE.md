@@ -25,8 +25,9 @@ prima dal convertitore").
 - I tre banchi (`regfile`, `adder`, MMU di C910) si costruiscono e girano in Verilator 5.054 senza cambiare i loro file
   (MISURATO). Il banco del regfile non pilota mai il reset: con i 20 semi provati non controlla nessuna lettura, e su
   300 semi dà errori falsi con il chip giusto (revisione del giro 1); con l'opzione di Verilator
-  `+verilator+rand+reset+1`, senza cambiare il banco, controlla 77 letture su 300 semi e vede il chip rotto (77
-  differenze in 73 semi; `banchi/prova_regfile_reset.sh`, revisione del giro 2); adder e MMU vedono il chip rotto.
+  `+verilator+rand+reset+1` (tutte le variabili a 1 all'inizio, quindi niente reset), senza cambiare il banco,
+  controlla 38 letture della sequenza su 300 semi e vede il chip rotto (38 differenze in 35 semi;
+  `banchi/prova_regfile_reset.sh`, revisioni dei giri 2 e 3); adder e MMU vedono il chip rotto.
 - `tenstorrent/tt-whisper-mmu` adesso è pubblico (`git ls-remote`: `main` = ad5ce96d, lo stesso commit del
   sottomodulo): la cartella finta del punto 1 di "Cosa propongo" non serve più, e quel punto è superato.
 - Nel convertitore di N5 passa solo l'adder; regfile e MMU si fermano su regole del convertitore (sotto, in
