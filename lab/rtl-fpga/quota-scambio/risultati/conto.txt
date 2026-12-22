@@ -1,0 +1,7 @@
+compilazione | trasporto | solo calcolo oggi (A2) | niente nascosto, consegna gratis | niente nascosto, scambio intero | P con il rimedio | RTL | scambio più lungo RTL | recuperato del trasporto % | velocità contro consegna gratis | contro solo calcolo %
+a0 | 1878 | 4605 | 6483 | 7271 | 4689 | 4689.0 | 2458 | 95.5 | 1.38 | -1.8
+a0 | 890 | 4605 | 5495 | 6305 | 4097 | 4097.0 | 1558 | 157.1 | 1.34 | +12.4
+a1 | 1878 | 5040 | 6918 | 7706 | 4935 | 4935.0 | 2393 | 105.6 | 1.40 | +2.1
+a1 | 890 | 5040 | 5930 | 6740 | 4624 | 4624.0 | 1552 | 146.7 | 1.28 | +9.0
+a2 | 1878 | 4450 | 6328 | 7116 | 4676 | 4676.0 | 2368 | 88.0 | 1.35 | -4.8
+a2 | 890 | 4450 | 5340 | 6150 | 4268 | 4268.0 | 1563 | 120.4 | 1.25 | +4.3

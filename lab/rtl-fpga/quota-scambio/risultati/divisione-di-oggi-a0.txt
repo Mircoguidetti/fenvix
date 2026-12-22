@@ -1,0 +1,17 @@
+calcolo senza scambio: A2 4605, con queste divisioni 4605 [3730, 4357, 4605, 4124, 4534, 3719, 4526, 3770]; 11 s
+   X 2666: al più 4 lotti per coppia (209 in tutto): P 7041
+   X 2666: al più 7 lotti per coppia (348 in tutto): P 6714
+   X 2666: un lotto per coppia P 6550; un lotto per parola P 6766
+   FPGA 0: core [90, 95] con troppi registri di rete; margine 400: 258, P 6550
+   FPGA 0: core [90, 95] con troppi registri di rete; margine 200: 242, P 6550
+   FPGA 1: core [48] con troppi registri di rete; margine 400: 230, P 6550
+   FPGA 2: core [4, 25] con troppi registri di rete; margine 400: 246, P 6550
+   FPGA 3: core [41, 84] con troppi registri di rete; margine 400: 254, P 6546
+   FPGA 4: core [23] con troppi registri di rete; margine 400: 291, P 6546
+   FPGA 4: core [23, 43] con troppi registri di rete; margine 200: 268, P 6546
+   FPGA 4: core [23, 43] con troppi registri di rete; margine 100: 246, P 6546
+   FPGA 5: core [46] con troppi registri di rete; margine 400: 239, P 6546
+   FPGA 6: core [73, 74, 77] con troppi registri di rete; margine 400: 252, P 6546
+   FPGA 7: core [88] con troppi registri di rete; margine 400: 263, P 6546
+   FPGA 7: core [88] con troppi registri di rete; margine 200: 246, P 6546
+X 2666: P 6546 con le fasi [9, 9, 9, 0, 9, 0, 9, 9], 6555 senza; 56 lotti, al più 7 in uscita e 7 in arrivo; calcolo per FPGA [5902, 5919, 5612, 6294, 6246, 5995, 5948, 5777]; registri di rete 254; 38 s

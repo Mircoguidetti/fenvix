@@ -1,0 +1,6 @@
+4. lotti: 300 casi a caso, uguale alla scelta migliore provandole tutte; limite sui giri di FPGA: 20 casi uguali
+2. periodo con le fasi: 300 matrici a caso, uguale alla media massima sui giri
+3. calendario vero con scambio: 0 errori, {'pipeline': 989, 'rete': 292, 'cassetta': 250, 'parole': 3008}; guasti presi 35 su 35
+   lotti in tempo: 6 casi a mano giusti; tetti del core v4 controllati
+1. FPGA 2: 266667 nodi, stessi cicli del compilatore, VCPL 4605
+PROVE: OK
