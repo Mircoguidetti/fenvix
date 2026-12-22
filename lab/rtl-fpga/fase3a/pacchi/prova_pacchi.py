@@ -12,7 +12,8 @@ in prova_c64.py). Usa il compilatore della fase 2 da fuori, com'è.
    - a2/uguali.py (struttura e simulazione) sul FNX-IR impacchettato, con la FPGA di ogni contatore presa da d0;
    più i casi fatti apposta (`casi_apposta`): contatore nell'indirizzo di una lettura con un altro contatore del bus
    che legge un'altra memoria in un'altra FPGA (giro 1, R1), contatore uscita, next diretto, scritto in memoria, bus
-   con un buco, nome fuori regola;
+   con un buco; nei circuiti a caso anche contatori interni, indici con zeri davanti, indici doppi (count e
+   count_0), nomi fuori regola e alfa diverso da 1 (la prova chiede che ognuno compaia almeno una volta);
 4. senza contatori: pacchi=True dà lo stesso sha256 di pacchi=False.
 Uso: /home/claude/strumenti/venv/bin/python -I prova_pacchi.py [N]   (N circuiti per prova, di difetto 300)
 Esce con 0 se tutto passa, 1 alla prima differenza.
@@ -61,7 +62,13 @@ def circuito_con_contatori(rnd, cattivi=True):
             if buco and k == n // 2:
                 continue
             nome = f'b{b}/tl2axi4/count' if k == 0 and rnd.random() < 0.5 else f'b{b}/tl2axi4/count_{k}'
-            cont.append(f.registro(nome, 2 if rnd.random() < 0.1 else 1, rnd.choice([0, 0, 1])))
+            cont.append(f.registro(nome, 2 if rnd.random() < 0.1 else 1, rnd.choice([0, 0, 1]),
+                                   cattivi and rnd.random() < 0.02))          # a volte un contatore interno
+        if cattivi and rnd.random() < 0.15:     # nomi strani (giro 3, 08b M1): zeri davanti, doppio, fuori regola
+            strano = rnd.choice([f'b{b}/tl2axi4/count_0{n}', f'b{b}/tl2axi4/count_0' if n > 1 else None,
+                                 f'b{b}/tl2axi4/countx', f'b{b}/tl2axi4/count_{n}_a'])
+            if strano and strano not in {f.regs[c]['nome'] for c in cont}:
+                cont.append(f.registro(strano, 1, 0))
     memorie = [f.memoria(f'm{j}', rnd.choice([1, 4, 8]), rnd.choice([2, 4, 8, 16]), f'm{j}')
                for j in range(rnd.randint(1, 3))]
     valori = ingressi + registri + cont
@@ -198,11 +205,13 @@ def fpga_giusta(f, doc, info, F):
             raise Sbagliato(f'uscita {n}: FPGA {sorted(fs)}, in d0 {bp[("o", j)]}')
 
 
-def una(f, F, k, L, seme, modo, catene=True, solo_tagliate=True, cicli=25):
+def una(f, F, k, L, seme, modo, catene=True, solo_tagliate=True, cicli=25, alfa=1.0):
     """compila con pacchi=True e fa i tre controlli; ritorna info o None se non sta in k core."""
     import anticipa as ANT
     import catene_mux
     kw = dict(k=k, L=L, tab=TAB, catene=catene, solo_tagliate=solo_tagliate)
+    if alfa != 1.0:
+        kw['alfa'] = alfa
     g0, _l = ANT.anticipa(catene_mux.catene_mux(f)[0] if catene else f)
     attesa = None                         # la divisione d0 che l'opzione deve usare
     if modo == 'funzione':
@@ -212,7 +221,7 @@ def una(f, F, k, L, seme, modo, catene=True, solo_tagliate=True, cicli=25):
         kw['divisione'] = DF.dividi_fpga(g0, F, a_caso=random.Random(seme))
         attesa = kw['divisione'] if F > 1 else None
     elif F > 1:
-        attesa = DF.dividi_fpga(g0, F)
+        attesa = DF.dividi_fpga(g0, F, alfa=alfa)
     try:
         doc, prog, info = CP.compila_fpga_pacchi(f, F, pacchi=True, **kw)
     except NON_STA:
@@ -356,7 +365,8 @@ def prova_spenta(n):
 
 def prova_contatori(n):
     conti = {'compilati': 0, 'pacchi': 0, 'bus_divisi': 0, 'lasciati': 0, 'nell_indirizzo': 0, 'non_accettati': 0,
-             'bus_ignorati': 0, 'con_catene': 0}
+             'bus_ignorati': 0, 'con_catene': 0, 'interni': 0, 'zeri': 0, 'doppi': 0, 'fuori_regola': 0, 'alfa': 0}
+    import re
     per_f = {}                            # F -> (compilati, registri nuovi): l'opzione deve impacchettare a ogni F
     for s in range(n):
         rnd = random.Random(10_000 + s)
@@ -364,14 +374,21 @@ def prova_contatori(n):
         F, k, L = rnd.choice([1, 2, 4, 8]), rnd.choice([1, 2, 4]), rnd.choice([1, 3, 14])
         modo = ['kahypar', 'funzione', 'oggetto'][s % 3]
         catene, solo = s % 4 != 3, s % 5 != 4
+        alfa = 1.0 if s % 7 else rnd.choice([0.25, 3.0])      # giro 3, 08b B1: alfa diverso da 1 con KaHyPar
+        nomi = [d['nome'] for d in f.regs.values()]
+        conti['interni'] += sum(1 for d in f.regs.values() if d['interno'] and 'tl2axi4/count' in d['nome'])
+        conti['zeri'] += sum(1 for n in nomi if re.fullmatch(r'.+/tl2axi4/count_0[0-9]+', n))
+        conti['doppi'] += sum(1 for n in nomi if n.endswith('/tl2axi4/count_0') and n[:-2] in nomi)
+        conti['fuori_regola'] += sum(1 for n in nomi if 'tl2axi4/count' in n and not CP.IP.NOME.fullmatch(n))
         try:
-            info = una(f, F, k, L, s, modo, catene, solo)
+            info = una(f, F, k, L, s, modo, catene, solo, alfa=alfa)
         except Sbagliato as e:
             raise Sbagliato(f'contatori, seme {s} (F {F}, {modo}, catene {catene}, solo_tagliate {solo}): {e}') from e
         if info is None:
             continue
         p = info['pacchi']
         conti['compilati'] += 1
+        conti['alfa'] += alfa != 1.0 and modo == 'kahypar' and F > 1
         npacchi = len({x[0] for x in p['mappa'].values()})
         conti['pacchi'] += npacchi
         c, q = per_f.get(F, (0, 0))
@@ -385,11 +402,13 @@ def prova_contatori(n):
             conti[x] += len(p[x])
     # l'opzione impacchetta davvero: a ogni F almeno un registro nuovo ogni 2 circuiti compilati, qualche bus diviso,
     # e qualche circuito con catene trasformate (giro 2 sul codice, 06c M1/B1 e 06b M2)
-    for F, (c, q) in sorted(per_f.items()):
-        if 2 * q < c:
-            raise Sbagliato(f'prova 3, F {F}: {q} registri nuovi su {c} circuiti compilati')
-    if n >= 50 and (conti['bus_divisi'] == 0 or conti['con_catene'] == 0):
-        raise Sbagliato(f"prova 3: {conti['bus_divisi']} bus divisi, {conti['con_catene']} circuiti con catene")
+    if n >= 50:                           # con pochi circuiti i conti per F non dicono niente (08c B1)
+        for F, (c, q) in sorted(per_f.items()):
+            if 2 * q < c:
+                raise Sbagliato(f'prova 3, F {F}: {q} registri nuovi su {c} circuiti compilati')
+        for x in ('bus_divisi', 'con_catene', 'interni', 'zeri', 'doppi', 'fuori_regola', 'alfa'):
+            if conti[x] == 0:
+                raise Sbagliato(f'prova 3: nessun caso di {x}')
     conti['per_F'] = per_f
     return conti
 
