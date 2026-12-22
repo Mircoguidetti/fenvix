@@ -21,7 +21,7 @@ T_ZERO = 5000  # tempo del tick base 0 (prima salita di clk, 5 ns)
 
 
 def main(argv):
-    clone, uvm, d = argv[1], argv[2], argv[3]
+    clone, uvm, d = (os.path.abspath(x) for x in argv[1:4])   # assoluti: il banco gira con cwd=d (revisione giro 1)
     rotto = len(argv) > 4 and argv[4] == "rotto"
     os.makedirs(d, exist_ok=False)
     chip = os.path.join(clone, "rtl", "adder.sv")

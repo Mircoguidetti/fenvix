@@ -15,16 +15,22 @@ Per l'adder, l'unico chip che il convertitore accetta, il traffico del banco UVM
   FNX-IR v2. Tutto è stato rifatto da zero in una cartella nuova da `rifai_banchi.sh`, con gli stessi numeri (sezione
   "Rifatto da zero").
 - **NON verificato:** il banco con il chip **dietro il guscio** (non c'è ancora il guscio generato: G1-G4); la copertura
-  dei banchi (nessuno dei tre la raccoglie con Verilator: non l'ho cercata oltre il codice dei test); che la copia di
-  UVM 1.2 usata per l'adder (`gchinna/uvm-1.2`, la stessa di `mercato/uvm/prepara.sh`) sia uguale al pacchetto di
-  Accellera (il download da accellera.org è stato rifiutato dal proxy, HTTP 403); il regfile e la MMU nel modello
-  (il convertitore li ferma, sotto).
+  dei banchi: il regfile la raccoglie con Verilator (`Makefile`: `VERILATOR_COV := --coverage --coverage-user`,
+  bersagli `coverage` e `functional_coverage`; `tb/reg_coverage.svh` ha un covergroup, revisione del giro 1), la MMU
+  solo con VCS (`Makefile` r. 362-372, `COV=1` dentro `ifeq ($(SIM),vcs)`), l'adder no (nessun covergroup né opzione di
+  copertura nel repository, `grep`); non l'ho fatta girare; che la copia di UVM 1.2 usata per la **MMU**
+  (`gchinna/uvm-1.2`, la stessa di `mercato/uvm/prepara.sh`) sia uguale al pacchetto di Accellera (il download da
+  accellera.org è stato rifiutato dal proxy, HTTP 403); l'adder usa invece UVM di `uvm-verilator` (`adder-build.log`
+  r. 1: `+incdir+.../uvmvlt/src`); il regfile e la MMU nel modello (il convertitore li ferma, sotto).
 - **Macchina:** Xeon a 2,8 GHz, 4 core, 15 GiB (la stessa di `../../agenti/risultati/lscpu-22-12.txt`).
 
 ## Risultato in breve
 
 Sì, i tre banchi girano in Verilator 5.054 senza cambiare i loro file. Due su tre controllano davvero il chip
-(adder e MMU: il chip rotto dà errori UVM); il regfile no: su 20 semi non controlla nessuna lettura. Nel convertitore
+(adder e MMU: il chip rotto dà errori UVM). Il banco del regfile invece è rotto così come è pubblicato: non pilota mai
+il reset (`rst_n` è solo dichiarato in `tb/regfile_if.sv` r. 5, nessuna scrittura in `tb/`), Verilator lo tiene a 0 e
+il chip resta sempre in reset; su 20 semi non controlla nessuna lettura, e su 300 semi dà errori falsi con il chip
+giusto (sotto). Nel convertitore
 di N5 passa solo l'adder, e il suo traffico UVM rigiocato nel modello FNX-IR v2 dà 0 differenze in 44 tick (il chip
 rotto ne dà una al tick 6). Il regfile e la MMU sono fermati da due regole volute del convertitore di N5 (variabile di
 interface scritta in un blocco con fronte; memoria senza valore iniziale): serve una correzione del convertitore, che è
@@ -32,9 +38,9 @@ un file di N5 (sotto, "Cosa serve dopo").
 
 | Banco | Costruzione | Test | Chip rotto | Convertitore di N5 |
 | --- | --- | --- | --- | --- |
-| `regfile` (`iamavolk/UVM_3.1_Testbench` f6afd725) | 72 s | `reg_test` e `reg_write_only_test`: 20 semi l'uno, UVM_ERROR 0 e UVM_FATAL 0; letture controllate **0** (58 saltate da `reg_test` perché "lette prima di una scrittura") | non provato: il banco non controlla nessun dato, quindi non può vedere un chip rotto | si ferma: variabile di interface `rdata` senza valore iniziale scritta in un blocco con fronte (regola di FNX-IR v2 §4); 0,6 s, 42 MiB. Riscritto da noi con le variabili nel modulo (prova, non il chip del cliente): si ferma su una memoria senza valore iniziale |
-| `adder` (`cheajguevara/Verilator_UVM` 41aed9ff) | `make compile` così com'è | 3 semi: UVM_ERROR 0, 18 PASS su 18, corse uguali | `sum + 1`: 18 UVM_ERROR, 0 PASS | passa: 14 operazioni, 3 registri, 0 memorie, 1,0 s, 58 MiB; traffico UVM nel modello: 44 tick, **0 differenze**; chip rotto: differenza al tick 6 (modello 0x0, chip 0x1) |
-| MMU di C910 (`tenstorrent/tt-riscv-mmu-tb` b0847b7d) | 144 s | 5 test: `mmu_base_test` PASS (0 controlli), `mmu_ifu_test` 685 su 685, `mmu_lsu_test` 720 su 720, `mmu_ifu_lsu_test` 1407 su 1407, `mmu_tlb_inv_test` 5913 su 5913; 13-24 s l'uno | bit 0 dell'indirizzo fisico dell'IFU invertito: `mmu_ifu_test` FAIL, 622 errori su 685 | si ferma: memoria `fpga_ram.mem` senza valore iniziale (regola di FNX-IR v2 §4), dopo 153 s e 3.983 MiB |
+| `regfile` (`iamavolk/UVM_3.1_Testbench` f6afd725) | 72-92 s | `reg_test` e `reg_write_only_test`: 20 semi l'uno, UVM_ERROR 0 e UVM_FATAL 0; letture controllate **0** (58 saltate da `reg_test` perché "lette prima di una scrittura"). Revisione gstack del giro 1, stesso eseguibile, semi 1-300: 755 letture, 717 saltate, 1 giusta e 37 `mismatch ... actual=0x0` (UVM_ERROR) in 35 semi **con il chip giusto** (primo: seme 22, `expected=0x82, actual=0x0`), perché il chip è sempre in reset; con `+verilator+rand+reset+1` il seme 22 dà `matched: 0x82` e UVM_ERROR 0 | revisore esterno del giro 1: `rdata <= ~mem`, 20 semi, 0 UVM_ERROR (il banco non lo vede) | si ferma: variabile di interface `rdata` senza valore iniziale scritta in un blocco con fronte (regola di FNX-IR v2 §4); 0,6 s, 42 MiB. Riscritto da noi con le variabili nel modulo (prova, non il chip del cliente): si ferma su una memoria senza valore iniziale |
+| `adder` (`cheajguevara/Verilator_UVM` 41aed9ff) | `make compile` così com'è | 3 semi (dati diversi): UVM_ERROR 0, 18 PASS su 18 in ognuno | `sum + 1`: 18 UVM_ERROR, 0 PASS | passa: 14 operazioni, 3 registri, 0 memorie, 1,0 s, 58 MiB; traffico UVM nel modello: 44 tick, **0 differenze**; chip rotto: differenza al tick 6 (modello 0x0, chip 0x1) |
+| MMU di C910 (`tenstorrent/tt-riscv-mmu-tb` b0847b7d) | 144 s | 5 test: `mmu_base_test` PASS (0 controlli), `mmu_ifu_test` 685 su 685, `mmu_lsu_test` 720 su 720, `mmu_ifu_lsu_test` 1407 su 1407, `mmu_tlb_inv_test` 5913 su 5913; da 0,03 s (`mmu_base_test`) a 24 s l'uno | bit 0 dell'indirizzo fisico dell'IFU invertito: `mmu_ifu_test` FAIL, 622 errori su 685 | si ferma: memoria `fpga_ram.mem` senza valore iniziale (regola di FNX-IR v2 §4), dopo 153 s e 3.983 MiB |
 
 Tutti i numeri sono MISURATI su questa macchina. Il riassunto della corsa da zero è in `risultati/risultato-rifai.txt`
 e quello della prova della RAM a 0 in `risultati/mmu-init0.txt`; i log interi sono in `/home/claude/agw/u5b` (prima
@@ -57,7 +63,8 @@ corsa) e `/home/claude/agw/u5r` (rifatto da zero), fuori dal repository perché 
 - `adder`: `make compile UVM_HOME=... VERILATOR=verilator`, così com'è, con UVM 1.2 di `gchinna/uvm-1.2` a3cb9113 e
   `uvm-verilator` 5d72b661 (`+define+UVM_NO_DPI`).
 - MMU: `make compile` e `make run-only` del banco con variabili (`PYBIN_DIR`, `PY_INC`, `PY_SHLIB`, `CXX`,
-  `VLT_LDFLAGS_OVERRIDE`): Python 3.11 con la sua libpython (con il 3.13 di sistema manca `PyThreadState_GetUnchecked`),
+  `VLT_LDFLAGS_OVERRIDE`): Python 3.11 con le sue intestazioni e la sua libpython (con le intestazioni del 3.13, prese
+  dal `python3` del PATH, e la libpython 3.11 il simbolo `PyThreadState_GetUnchecked` non c'è: esiste solo nel 3.13),
   pacchetti Python a versione fissa e solo già compilati in una cartella nostra (`astor==0.8.1 intervaltree==3.2.1
   pybind11==3.1.0 pysv==0.3.1 sortedcontainers==2.4.0 z3-solver==5.5.0.0`), le intestazioni di lz4 v1.9.4 prese da
   GitHub con sha256 controllato e un collegamento `liblz4.so` alla `liblz4.so.1` di sistema in una cartella nostra
@@ -75,12 +82,13 @@ corsa) e `/home/claude/agw/u5r` (rifatto da zero), fuori dal repository perché 
 ## Rifatto da zero
 
 `bash rifai_banchi.sh CARTELLA_NUOVA` rifà tutto da una cartella vuota (cloni ai commit scritti, costruzioni, test,
-chip rotti, convertitore) e scrive `risultato.txt`. Corsa del 22/12 in `/home/claude/agw/u5r` (circa 30 minuti):
-stessi risultati della prima corsa per ogni test (regfile 20 + 20 semi con 0 letture controllate, adder 18 PASS su 18
+chip rotti, convertitore) e scrive `risultato.txt`. Corsa del 22/12 in `/home/claude/agw/u5r` (circa 17 minuti, dai tempi
+dei file): stessi risultati della prima corsa per ogni test (regfile: la prima corsa aveva 2 + 2 semi, uguali; la
+corsa da zero 20 + 20 semi, con 0 letture controllate; adder 18 PASS su 18
 per 3 semi e 18 errori col chip rotto, 44 tick con 0 differenze e differenza al tick 6 col chip rotto, MMU 685, 720,
 1407 e 5913 controlli giusti, 622 errori su 685 col chip rotto) e stessi messaggi del convertitore. Cambiano solo tempo
 e memoria della conversione della MMU: 132 s e 4.403 MiB (prima 153 s e 3.983 MiB): la memoria non è un numero
-fisso, va letta come "4-4,5 GiB" (MISURATO, 2 corse).
+fisso: 3,9-4,3 GiB sul chip vero (MISURATO, 2 corse) e 4,3-4,9 GiB sulla copia con la RAM a 0 (2 corse).
 
 ## Cosa serve dopo (soluzione concreta)
 
@@ -99,20 +107,25 @@ fisso, va letta come "4-4,5 GiB" (MISURATO, 2 corse).
    **Provato (MISURATO, 22/12):** una copia di `mmu_unico.v` con un blocco generate che mette a 0 ogni voce di `mem`
    in `fpga_ram` (`initial mem[i] = 0`; con un `for` dentro un `initial` il convertitore si ferma, Q4, provato). Con
    questa copia (`prova_mmu_init0.sh`, che la scrive da `mmu_unico.v`) il convertitore supera la memoria e si ferma
-   dopo 154,5 s e 4.363 MiB (prima corsa a mano) o 177,2 s e 5.045 MiB (corsa dello script, con altre prove che
-   giravano sulla macchina nello stesso momento) su un'altra regola:
+   dopo 154,5 s e 4.363 MiB (prima corsa a mano) o 177,2 s e 5.045 MiB (corsa dello script; il massimo RSS è per
+   processo, quindi la differenza non viene dalle altre prove che giravano; non ne so il motivo) su un'altra regola:
    `x_ct_mmu_iutlb/x_ct_mmu_iplru/refill_num_index: reset attivo basso non scritto come negedge porta` (D6). Il blocco
    nel sorgente è `always @(posedge lru_clk or negedge cpurst_b)` (`ct_mmu_iplru.v` r. 396): il reset è nella forma
    giusta, ma il clock `lru_clk` è un filo che esce dalla cella `gated_clk_cell` e non una porta di ingresso, e
    `forme_negedge.py` di N5 vuole che ogni fronte sia di una variabile con `direction INPUT` (r. 130). Quasi tutti i
    blocchi della MMU hanno il clock da una `gated_clk_cell`. Quindi per la MMU servono due cose nel convertitore di N5
    (lavoro del suo padrone, da stimare): la memoria senza valore iniziale e il clock che passa da una cella che lo
-   copia (`assign clk_out = clk_in`, la cella della cartella `fpga` di C910). Strada che non tocca file di altri, per
+   copia (`assign clk_out = clk_in`, la cella `gen_rtl/clk/rtl/gated_clk_cell.v` di C910). Strada che non tocca file di altri, per
    provare subito: nella copia di prova, ogni `gated_clk_cell` sostituita con un filo dritto dal clock della MMU (con
    uno script nostro), dichiarata come chip cambiato e controllata con i 5 test in Verilator (stesso esito). STIMATO
    1-2 h, e dopo la conversione si può fermare su altro: non provato.
-2. **Il regfile non vale come prova di U5**: anche tutto in Verilator non controlla nessun dato (0 letture controllate
-   su 20 semi). Serve solo come prova che il guscio regge una porta interface.
+2. **Il regfile non vale come prova di U5 così com'è**: il banco non pilota il reset, quindi con i semi provati non
+   controlla nessun dato e con altri semi dà errori falsi con il chip giusto. Per usarlo servirebbe un banco cambiato
+   (una riga che mette `rst_n` a 1 dopo qualche ciclo), cioè non più il banco pubblico così com'è: lo lascio fuori da
+   U5. Serve solo come prova che il guscio regge una porta interface.
+4. **Quando la conversione della MMU arriverà alla fine** va controllato che il modello parta con la RAM a 0 come la
+   copia in Verilator (FNX-IR v2 §4: circt-verilog perde il valore iniziale delle memorie; revisore esterno, punto
+   aperto).
 3. **La memoria del convertitore conta:** 4 GiB e 153 s per i 15.288 righe della MMU su 15 GiB di macchina. Per chip
    più grandi vale quello che il piano già dice per la UART (r. 546-550).
 
@@ -124,3 +137,9 @@ la corsa da zero di `rifai_banchi.sh` e la prova della RAM a 0). È meno della m
 progetto il lavoro va riletto da capo, e la revisione gstack e quella esterna sono state chieste come rilettura da capo
 di tutti i file, non solo del risultato. Il motivo del tempo corto, per quanto lo vedo: due dei tre banchi si
 costruiscono così come sono con variabili di `make`, e la stima contava 1 h per banco fra dipendenze ed errori.
+
+## Revisioni
+
+| Giro | gstack `review` (full, `--all-specialists`) | Revisore esterno | Cosa è cambiato |
+| --- | --- | --- | --- |
+| 1 | NON PULITO: 0 CRITICO, 1 ALTO, 2 MEDIO, 4 BASSO (`docs/rtl-fpga/g0-u0/gstack/33-review-u5-banchi-giro1.md`) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 6 BASSO (`.../34-revisore-esterno-u5-banchi-giro1.md`) | ALTO: il banco del regfile non pilota il reset (errori falsi su 35 semi su 300 con il chip giusto), corretto in tabella, nel risultato e nel punto 2 di "Cosa serve dopo". MEDI: UVM 1.2 di `gchinna` è della MMU, non dell'adder; il regfile raccoglie la copertura con Verilator. BASSI: cartella di `gated_clk_cell`, forchetta della memoria, sezione in cima di `RICOGNIZIONE.md`, semi della prima corsa, durata della corsa da zero (17 min), tempo di `mmu_base_test`, spiegazione di Python 3.13, percorsi relativi in `rigioca_adder.py` (resi assoluti). Punti aperti: i 72 s di costruzione del regfile non sono in un log (92 s nella corsa da zero); il modello con la RAM a 0 si controllerà quando la conversione della MMU finirà |
