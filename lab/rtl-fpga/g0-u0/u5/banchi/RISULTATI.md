@@ -15,8 +15,10 @@ Per l'adder, l'unico chip che il convertitore accetta, il traffico del banco UVM
   (massimo RSS dei figli, `memoria.py`); per l'adder il confronto tick per tick fra il chip nel banco UVM e il modello
   FNX-IR v2. Costruzioni, test, chip rotti e convertitore sono stati rifatti da zero in una cartella nuova da
   `rifai_banchi.sh`, con gli stessi numeri (sezione "Rifatto da zero"); le due prove aggiunte dopo
-  (`prova_regfile_reset.sh` e `prova_mmu_init0.sh`) usano quella cartella e sono state fatte una volta, con il loro
-  script.
+  (`prova_regfile_reset.sh` e `prova_mmu_init0.sh`) usano quella cartella e sono state fatte con il loro script
+  (`prova_regfile_reset.sh` due volte, con gli stessi numeri: la seconda dopo aver aggiunto la conta delle letture
+  vere; la revisione gstack del giro 4 ha ricostruito l'eseguibile del regfile in `u5r` con lo stesso comando, 600 log
+  su 600 uguali byte per byte).
 - **NON verificato:** il banco con il chip **dietro il guscio** (non c'è ancora il guscio generato: G1-G4); la copertura
   dei banchi: il regfile la raccoglie con Verilator (`Makefile`: `VERILATOR_COV := --coverage --coverage-user`,
   bersagli `coverage` e `functional_coverage`; `tb/reg_coverage.svh` ha un covergroup, revisione del giro 1), la MMU
@@ -42,8 +44,9 @@ scrittura finta, non del banco). Chip giusto: 0 differenze; chip rotto: 77 diffe
 con il chip giusto (revisori del giro 3). Nel convertitore
 di N5 passa solo l'adder, e il suo traffico UVM rigiocato nel modello FNX-IR v2 dà 0 differenze in 44 tick (il chip
 rotto ne dà una al tick 6). Il regfile e la MMU sono fermati da due regole volute del convertitore di N5 (variabile di
-interface scritta in un blocco con fronte; memoria senza valore iniziale): serve una correzione del convertitore, che è
-un file di N5 (sotto, "Cosa serve dopo").
+interface scritta in un blocco con fronte; memoria senza valore iniziale) e la MMU anche da due casi della regola D6
+(clock che passa da una cella; uscita dichiarata su due righe): servono più correzioni del convertitore, che è un file
+di N5, oppure una copia del chip riscritta da noi (sotto, "Cosa serve dopo").
 
 | Banco | Costruzione | Test | Chip rotto | Convertitore di N5 |
 | --- | --- | --- | --- | --- |
@@ -124,16 +127,26 @@ fisso: 3,9-4,3 GiB sul chip vero (MISURATO, 2 corse) e 4,3-4,9 GiB sulla copia c
    nel sorgente è `always @(posedge lru_clk or negedge cpurst_b)` (`ct_mmu_iplru.v` r. 396): il reset è nella forma
    giusta, ma il clock `lru_clk` è un filo che esce dalla cella `gated_clk_cell` e non una porta di ingresso, e
    `forme_negedge.py` di N5 vuole che ogni fronte sia di una variabile con `direction INPUT` (r. 130). Quasi tutti i
-   blocchi della MMU hanno il clock da una `gated_clk_cell`. Quindi per la MMU servono due cose nel convertitore di N5
-   (lavoro del suo padrone, da stimare): la memoria senza valore iniziale e il clock che passa da una cella che lo
-   copia (`assign clk_out = clk_in`, la cella `gen_rtl/clk/rtl/gated_clk_cell.v` di C910). Strada che non tocca file di altri, per
+   blocchi della MMU hanno il clock da una `gated_clk_cell`. Quindi per la MMU servono almeno tre cose nel convertitore
+   di N5 (lavoro del suo padrone, da stimare): la memoria senza valore iniziale, il clock che passa da una cella che lo
+   copia (`assign clk_out = clk_in`, la cella `gen_rtl/clk/rtl/gated_clk_cell.v` di C910) e l'uscita dichiarata su due
+   righe (sotto). Strada che non tocca file di altri, per
    provare subito: nella copia di prova, i blocchi che hanno il clock da una `gated_clk_cell` riscritti (con uno
    script nostro) con il clock d'ingresso della cella, che è una porta del loro modulo, dichiarata come chip cambiato e
    controllata con i 5 test in Verilator (stesso esito). Un filo dritto al posto della cella **non basta**: con un
    modulo piccolo, `assign c2 = clk` e `always @(posedge c2 or negedge rst_b)`, il convertitore si ferma sullo stesso
-   D6; con il clock preso da una porta di ingresso di un sottomodulo passa (MISURATO, 22/12, `/home/claude/agw/d6`;
-   revisore esterno del giro 3: 135 blocchi `always` su 137 da riscrivere). STIMATO 1-2 h, e dopo la conversione si può
-   fermare su altro: non provato.
+   D6; con il clock preso da una porta di ingresso di un sottomodulo passa (MISURATO, 22/12, moduli in `prove-d6/`
+   `filo.v` e `sotto.v`). Nella MMU i blocchi `always` sono 136 (non 137: `grep` contava 6 righe di commento); 131 hanno
+   il clock da `gated_clk_cell`, 5 da una porta (revisione gstack del giro 4, due conteggi).
+   **Provata dal revisore esterno del giro 4** (MISURATO da lui, una conversione intera, 159,1 s e 4.524 MiB): con i
+   blocchi riscritti il registro `x_ct_mmu_iplru/refill_num_index` passa, ma la conversione si ferma ancora su D6 per
+   `x_ct_mmu_dutlb/x_ct_mmu_dutlb_read0/dutlb_plru_read_hit_x`, che ha già clock e reset su porte: l'uscita è
+   dichiarata su due righe nello stile Verilog-1995 (`output [15:0] x;` e poi `reg [15:0] x;`), Verilator dà al
+   blocco una riga e il MLIR un'altra, e `converti2.py` cerca il blocco per posizione (r. 233-234). Rifatto da noi con
+   un modulo piccolo: `output q; reg q;` si ferma su D6, `output reg q` passa (`prove-d6/v95.v`, `v01.v`). Soluzione
+   concreta nella stessa copia di prova: una seconda riscrittura che unisce `output` e `reg` in `output reg` (le due
+   forme dichiarano la stessa porta). STIMATO 1-2 h in tutto per le due riscritture, e la conversione si può fermare
+   ancora su altro: non provato.
 2. **Il regfile vale come prova di U5 senza cambiare il banco, con `+verilator+rand+reset+1`** (revisione gstack del
    giro 2, rifatto da noi con `prova_regfile_reset.sh`, MISURATO): l'opzione mette tutto a 1, quindi il chip non è
    mai in reset; su 300 semi 38 letture della sequenza del banco controllate (più 39 di una scrittura finta a
@@ -166,3 +179,4 @@ costruiscono così come sono con variabili di `make`, e la stima contava 1 h per
 | 1 | NON PULITO: 0 CRITICO, 1 ALTO, 2 MEDIO, 4 BASSO (`docs/rtl-fpga/g0-u0/gstack/33-review-u5-banchi-giro1.md`) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 6 BASSO (`.../34-revisore-esterno-u5-banchi-giro1.md`) | ALTO: il banco del regfile non pilota il reset (errori falsi su 35 semi su 300 con il chip giusto; ricontati nel giro 2: 34), corretto in tabella, nel risultato e nel punto 2 di "Cosa serve dopo". MEDI: UVM 1.2 di `gchinna` è della MMU, non dell'adder; il regfile raccoglie la copertura con Verilator. BASSI: cartella di `gated_clk_cell`, forchetta della memoria, sezione in cima di `RICOGNIZIONE.md`, semi della prima corsa, durata della corsa da zero (17 min), tempo di `mmu_base_test`, spiegazione di Python 3.13, percorsi relativi in `rigioca_adder.py` (resi assoluti). Punti aperti: i 72 s di costruzione del regfile non sono in un log (92 s nella corsa da zero); il modello con la RAM a 0 si controllerà quando la conversione della MMU finirà |
 | 2 | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 3 BASSO (`.../35-review-u5-banchi-giro2.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 4 BASSO (`.../36-revisore-esterno-u5-banchi-giro2.md`) | ALTO: il regfile si usa senza cambiare il banco con `+verilator+rand+reset+1`; rifatto da noi su 300 semi (`prova_regfile_reset.sh`: chip giusto 77 letture e 0 differenze, chip rotto 77 differenze in 73 semi), corretti risultato, tabella e punto 2. MEDIO: l'adder usa UVM di `uvm-verilator`, non di `gchinna` (sezione "Come è fatto"). BASSI: 34 semi (non 35), memoria nell'intestazione di `rifai_banchi.sh` (3,9-4,3 GiB), numeri della lista 1-4 in ordine, "meno della metà della stima bassa" era falso (è il 60%), nella corsa da zero cambiano anche gli altri tempi (costruzione della MMU 124,3 s contro 144,2 s) |
 | 3 | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 3 BASSO (`.../37-review-u5-banchi-giro3.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 1 BASSO (`.../38-revisore-esterno-u5-banchi-giro3.md`) | ALTO (esterno) e MEDIO (gstack): `+verilator+rand+reset+1` mette tutto a 1, non a caso (verificato da noi in `verilated.cpp` r. 608-616); delle 77 letture 38 sono della sequenza e 39 di una scrittura finta a `mem[15]` (ricontate da noi nei log: chip rotto 38 differenze vere in 35 semi); corretti risultato, tabella, punto 2 e `RICOGNIZIONE.md`. MEDIO (gstack): per il regfile servono due correzioni del convertitore, non una. MEDIO (esterno): il filo dritto al posto di `gated_clk_cell` si ferma ancora su D6 (rifatto da noi con un modulo piccolo); la strada scritta ora è riscrivere i blocchi con il clock della porta. BASSI: "rifatto da zero" ristretto a `rifai_banchi.sh`; 35 semi della riga del giro 1; `prova_regfile_reset.sh` si ferma con un messaggio giusto se la cartella non c'è |
+| 4 | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 3 BASSO (`.../39-review-u5-banchi-giro4.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO (`.../40-revisore-esterno-u5-banchi-giro4.md`) | MEDIO (esterno): la strada della riscrittura dei blocchi provata dal revisore: passa `iplru` ma si ferma su D6 per un'uscita dichiarata su due righe (Verilog-1995); rifatto da noi con un modulo piccolo (`prove-d6/`), scritta la terza correzione e la seconda riscrittura. BASSI: 136 blocchi, non 137 (131 con `gated_clk_cell`); `prova_regfile_reset.sh` girato due volte; il "Risultato in breve" diceva "una correzione". Incidente nelle prove del revisore gstack: una sua copia con collegamenti ha cambiato `u5r/regfile/tb/regfile.sv`; rimesso con `git checkout` e ricostruito, 600 log su 600 uguali |
