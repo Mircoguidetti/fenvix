@@ -1,0 +1,39 @@
+{
+ "nome": "k80-N4-s1",
+ "N": 4,
+ "k": 80,
+ "seme": 1,
+ "F": 1,
+ "NX": 9,
+ "NY": 9,
+ "W": 32768,
+ "vcpl": 3963,
+ "vcpl_fpga": [
+  3963
+ ],
+ "secondi": 33.3,
+ "memorie": 161,
+ "core_con_memoria_fpga": [
+  20
+ ],
+ "parole_memoria_max": 32768,
+ "istruzioni": 217140,
+ "parole_programma_max": 3003,
+ "lld_lst": 2045,
+ "lld_lst_max": 268,
+ "send": 3111,
+ "parole_programma_max_mem": 3003,
+ "registri_max": 1998,
+ "pipeline_max": 1997,
+ "rete_max": 103,
+ "core_oltre_v2": 1,
+ "riparto": [],
+ "km1_kahypar": [
+  2749
+ ],
+ "vcpl_fpga_prima_dello_spostamento": [
+  3963
+ ],
+ "spostate": [],
+ "sha_fnx": "028ab908a756c89e"
+}

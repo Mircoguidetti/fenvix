@@ -1,0 +1,39 @@
+{
+ "nome": "k80-Noggi-s1",
+ "N": "oggi",
+ "k": 80,
+ "seme": 1,
+ "F": 1,
+ "NX": 9,
+ "NY": 9,
+ "W": 32768,
+ "vcpl": 3969,
+ "vcpl_fpga": [
+  3969
+ ],
+ "secondi": 36.6,
+ "memorie": 161,
+ "core_con_memoria_fpga": [
+  62
+ ],
+ "parole_memoria_max": 32768,
+ "istruzioni": 217064,
+ "parole_programma_max": 2951,
+ "lld_lst": 2045,
+ "lld_lst_max": 268,
+ "send": 3033,
+ "parole_programma_max_mem": 2951,
+ "registri_max": 2002,
+ "pipeline_max": 1997,
+ "rete_max": 85,
+ "core_oltre_v2": 1,
+ "riparto": [],
+ "km1_kahypar": [
+  2749
+ ],
+ "vcpl_fpga_prima_dello_spostamento": [
+  3969
+ ],
+ "spostate": [],
+ "sha_fnx": "028ab908a756c89e"
+}

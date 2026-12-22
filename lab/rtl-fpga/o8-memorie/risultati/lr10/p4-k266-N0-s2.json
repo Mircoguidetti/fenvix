@@ -1,0 +1,36 @@
+{
+ "nome": "p4-k266-N0-s2",
+ "N": 0,
+ "k": 266,
+ "seme": 2,
+ "fpga": 4,
+ "F": 1,
+ "NX": 17,
+ "NY": 16,
+ "W": 16384,
+ "vcpl": 2883,
+ "vcpl_fpga": [
+  2883
+ ],
+ "secondi": 109.8,
+ "memorie": 1185,
+ "core_con_memoria_fpga": [
+  220
+ ],
+ "parole_memoria_max": 16384,
+ "istruzioni": 543485,
+ "parole_programma_max": 2220,
+ "lld_lst": 6525,
+ "lld_lst_max": 202,
+ "send": 12322,
+ "parole_programma_max_mem": 2220,
+ "registri_max": 694,
+ "pipeline_max": 659,
+ "rete_max": 61,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  11598
+ ],
+ "picco_mib": 4597
+}

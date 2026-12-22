@@ -1,0 +1,39 @@
+{
+ "nome": "k160-N0-s1",
+ "N": 0,
+ "k": 160,
+ "seme": 1,
+ "F": 1,
+ "NX": 13,
+ "NY": 13,
+ "W": 32768,
+ "vcpl": 3368,
+ "vcpl_fpga": [
+  3368
+ ],
+ "secondi": 40.9,
+ "memorie": 161,
+ "core_con_memoria_fpga": [
+  39
+ ],
+ "parole_memoria_max": 32768,
+ "istruzioni": 221608,
+ "parole_programma_max": 1634,
+ "lld_lst": 2045,
+ "lld_lst_max": 232,
+ "send": 4705,
+ "parole_programma_max_mem": 1525,
+ "registri_max": 978,
+ "pipeline_max": 972,
+ "rete_max": 71,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  4557
+ ],
+ "vcpl_fpga_prima_dello_spostamento": [
+  3368
+ ],
+ "spostate": [],
+ "sha_fnx": "028ab908a756c89e"
+}

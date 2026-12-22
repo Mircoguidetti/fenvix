@@ -1,0 +1,83 @@
+{
+ "nome": "k126-N0-s2",
+ "N": 0,
+ "k": 126,
+ "seme": 2,
+ "F": 8,
+ "NX": 12,
+ "NY": 11,
+ "W": 32768,
+ "vcpl": 5189,
+ "vcpl_fpga": [
+  3990,
+  3772,
+  3914,
+  5189,
+  3850,
+  3699,
+  3971,
+  3901
+ ],
+ "secondi": 647.0,
+ "memorie": 945,
+ "core_con_memoria_fpga": [
+  54,
+  54,
+  51,
+  46,
+  52,
+  48,
+  58,
+  48
+ ],
+ "parole_memoria_max": 32768,
+ "istruzioni": 2185865,
+ "parole_programma_max": 2527,
+ "lld_lst": 14750,
+ "lld_lst_max": 226,
+ "send": 45051,
+ "parole_programma_max_mem": 2527,
+ "registri_max": 1963,
+ "pipeline_max": 1961,
+ "rete_max": 135,
+ "core_oltre_v2": 8,
+ "riparto": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "km1_kahypar": [
+  5560,
+  5180,
+  5433,
+  5527,
+  5645,
+  5081,
+  5478,
+  5440
+ ],
+ "vcpl_fpga_prima_dello_spostamento": [
+  3990,
+  3772,
+  3914,
+  5276,
+  3850,
+  3699,
+  3971,
+  3901
+ ],
+ "spostate": [
+  [
+   3,
+   5276,
+   5189,
+   true
+  ]
+ ],
+ "sha_fnx": "8c776d27000c6f7c"
+}

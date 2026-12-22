@@ -1,0 +1,208 @@
+## VCPL per forma: chip k N semi mediana minimo massimo
+c64 80 0 3 6084 5978 6361
+c64 96 0 3 5689 5135 5969
+c64 100 4 3 5681 5335 5819
+c64 120 2 3 4985 4884 5155
+c64 120 4 3 4912 4791 5164
+c64 126 0 3 4989 4876 5189
+c64 126 4 3 5097 4971 5227
+c64 126 8 3 5059 4895 5202
+c64 144 2 3 4823 4049 4979
+c64 151 0 3 3992 3928 4231
+c64 151 4 3 4037 3915 4302
+c64 151 8 3 4013 3823 4309
+c64 256 0 3 3044 2927 3148
+c64 256 2 1 2979 2979 2979
+c64 256 4 3 3000 2958 3235
+c64 256 8 3 3020 2942 3193
+c64 420 4 1 2865 2865 2865
+c64 420 8 1 3038 3038 3038
+gem 80 0 8 3962.5 3895 4257
+gem 80 2 8 3960.5 3909 4264
+gem 80 4 8 4063 3900 4288
+gem 80 8 8 3994.5 3941 4277
+gem 120 2 3 3912 3874 3915
+gem 126 0 3 3864 3700 3901
+gem 126 4 3 3869 3704 3907
+gem 126 8 3 3857 3736 3904
+gem 160 0 3 3423 3368 3700
+gem 208 0 3 3557 3481 3622
+gem 266 0 3 3526 3489 3573
+gem 266 4 3 3478 3458 3539
+gem 340 4 3 3420 3417 3429
+gem 340 8 3 3429 3401 3444
+gem 420 4 3 3453 3366 3460
+gem 420 8 3 3439 3366 3454
+## costo di O8 a pari core: chip k N (mediana su mediana di N 0, %), variazione di N 0 fra i semi (%)
+c64 126 4 +2.2 6.3
+c64 126 8 +1.4 6.3
+c64 151 4 +1.1 7.6
+c64 151 8 +0.5 7.6
+c64 256 2 -2.1 7.3
+c64 256 4 -1.4 7.3
+c64 256 8 -0.8 7.3
+gem 80 2 -0.1 9.1
+gem 80 4 +2.5 9.1
+gem 80 8 +0.8 9.1
+gem 126 4 +0.1 5.2
+gem 126 8 -0.2 5.2
+gem 266 4 -1.4 2.4
+## costo di O8 seme per seme (stessa divisione di KaHyPar di partenza): chip k N semi, mediana minimo massimo (%)
+c64 126 4 3 +0.7 -0.4 +4.5
+c64 126 8 3 +0.4 +0.3 +1.4
+c64 151 4 3 +1.1 -0.3 +1.7
+c64 151 8 3 +0.5 -2.7 +1.8
+c64 256 2 1 +1.8 +1.8 +1.8
+c64 256 4 3 +1.1 -1.4 +2.8
+c64 256 8 3 +0.5 -0.8 +1.4
+gem 80 2 8 +0.1 -0.5 +0.4
+gem 80 4 8 +0.2 -0.2 +8.5
+gem 80 8 8 +0.3 -0.2 +1.6
+gem 126 4 3 +0.1 +0.1 +0.2
+gem 126 8 3 +0.1 -0.2 +1.0
+gem 266 4 3 -0.3 -3.2 +0.4
+## effetto totale al carico di lr10 (64 core): caso N core k VCPL core_in_piu(%) velocità a t_x 0, 2, 10 µs
+prudente (800 URAM) 0 266 80 6084 0 1.000 1.000 1.000
+prudente (800 URAM) 2 400 120 4985 50 1.220 1.200 1.147
+prudente (800 URAM) 4 420 126 5097 58 1.194 1.176 1.130
+prudente (800 URAM) 8 420 126 5059 58 1.203 1.184 1.136
+tetto (960 URAM) 0 320 96 5689 0 1.000 1.000 1.000
+tetto (960 URAM) 2 480 144 4823 50 1.180 1.163 1.118
+tetto (960 URAM) 4 504 151 4037 57 1.409 1.364 1.253
+tetto (960 URAM) 8 504 151 4013 57 1.418 1.371 1.257
+prudente, tetto delle LUT del core di oggi 0 266 80 6084 0 1.000 1.000 1.000
+prudente, tetto delle LUT del core di oggi 4 331 100 5681 24 1.071 1.065 1.049
+tetto, tetto delle LUT del core di oggi 0 320 96 5689 0 1.000 1.000 1.000
+tetto, tetto delle LUT del core di oggi 2 398 120 4985 24 1.141 1.128 1.094
+tetto, tetto delle LUT del core di oggi 4 398 120 4912 24 1.158 1.144 1.105
+## la stessa cosa se la FPGA più lenta fosse come la seconda: caso N k VCPL della seconda (mediana), velocità a t_x 0, 2, 10 µs
+prudente (800 URAM) 0 80 5021 1.000 1.000 1.000
+prudente (800 URAM) 2 120 4006 1.253 1.225 1.156
+prudente (800 URAM) 4 126 3981 1.261 1.232 1.160
+prudente (800 URAM) 8 126 4003 1.254 1.226 1.157
+tetto (960 URAM) 0 96 4522 1.000 1.000 1.000
+tetto (960 URAM) 2 144 4023 1.124 1.110 1.076
+tetto (960 URAM) 4 151 3957 1.143 1.127 1.088
+tetto (960 URAM) 8 151 3960 1.142 1.126 1.087
+prudente, tetto delle LUT del core di oggi 0 80 5021 1.000 1.000 1.000
+prudente, tetto delle LUT del core di oggi 4 100 4585 1.095 1.086 1.062
+tetto, tetto delle LUT del core di oggi 0 96 4522 1.000 1.000 1.000
+tetto, tetto delle LUT del core di oggi 2 120 4006 1.129 1.115 1.079
+tetto, tetto delle LUT del core di oggi 4 120 3983 1.135 1.120 1.083
+## FPGA piena: chip, k migliore (mediana) senza O8 entro 266 core e con O8 entro 420, velocità con t_x 0
+gem senza O8 k 160 VCPL 3423; con O8 k 340 N 4 VCPL 3420; 1.001
+c64 senza O8 k 256 VCPL 3044; con O8 k 420 N 4 VCPL 2865; 1.062
+## copie di Gemmini in una FPGA (k 80): core_per_FPGA copie; URAM di dati servite dalla forma
+266 3
+320 4
+400 5
+480 6
+420 5
+504 6
+## tetti di core per FPGA (prudente / tetto) secondo cosa finisce prima: caso, N, URAM, BRAM, LUT come memoria, LUT in tutto, minimo
+core v2 di oggi, buffer XSEND 4096 in LUT | 0 | 266 / 320 | 420 / 504 | 164 / 197 | 197 / 236 | 164 / 197
+core v2 di oggi, buffer XSEND 4096 in LUT | 2 | 400 / 480 | 420 / 504 | 164 / 197 | 197 / 236 | 164 / 197
+core v2 di oggi, buffer XSEND 4096 in LUT | 4 | 533 / 640 | 420 / 504 | 164 / 197 | 197 / 236 | 164 / 197
+core v2 di oggi, buffer XSEND 4096 in LUT | 8 | 640 / 768 | 420 / 504 | 164 / 197 | 197 / 236 | 164 / 197
+core v2, buffer XSEND 4096 in BRAM | 0 | 266 / 320 | 210 / 252 | 1032 / 1239 | 367 / 441 | 210 / 252
+core v2, buffer XSEND 4096 in BRAM | 2 | 400 / 480 | 210 / 252 | 1032 / 1239 | 367 / 441 | 210 / 252
+core v2, buffer XSEND 4096 in BRAM | 4 | 533 / 640 | 210 / 252 | 1032 / 1239 | 367 / 441 | 210 / 252
+core v2, buffer XSEND 4096 in BRAM | 8 | 640 / 768 | 210 / 252 | 1032 / 1239 | 367 / 441 | 210 / 252
+core v2, buffer XSEND 512 in LUT | 0 | 266 / 320 | 420 / 504 | 622 / 746 | 331 / 398 | 266 / 320
+core v2, buffer XSEND 512 in LUT | 2 | 400 / 480 | 420 / 504 | 622 / 746 | 331 / 398 | 331 / 398
+core v2, buffer XSEND 512 in LUT | 4 | 533 / 640 | 420 / 504 | 622 / 746 | 331 / 398 | 331 / 398
+core v2, buffer XSEND 512 in LUT | 8 | 640 / 768 | 420 / 504 | 622 / 746 | 331 / 398 | 331 / 398
+come sopra, piu cassetta v4 da mezza BRAM | 0 | 266 / 320 | 373 / 448 | 622 / 746 | 331 / 398 | 266 / 320
+come sopra, piu cassetta v4 da mezza BRAM | 2 | 400 / 480 | 373 / 448 | 622 / 746 | 331 / 398 | 331 / 398
+come sopra, piu cassetta v4 da mezza BRAM | 4 | 533 / 640 | 373 / 448 | 622 / 746 | 331 / 398 | 331 / 398
+come sopra, piu cassetta v4 da mezza BRAM | 8 | 640 / 768 | 373 / 448 | 622 / 746 | 331 / 398 | 331 / 398
+buffer 512 e logica come Manticore (545 LUT) | 0 | 266 / 320 | 420 / 504 | 622 / 746 | 804 / 965 | 266 / 320
+buffer 512 e logica come Manticore (545 LUT) | 2 | 400 / 480 | 420 / 504 | 622 / 746 | 804 / 965 | 400 / 480
+buffer 512 e logica come Manticore (545 LUT) | 4 | 533 / 640 | 420 / 504 | 622 / 746 | 804 / 965 | 420 / 504
+buffer 512 e logica come Manticore (545 LUT) | 8 | 640 / 768 | 420 / 504 | 622 / 746 | 804 / 965 | 420 / 504
+## nel programma: chip k N, massimi sui semi: registri pipeline, rete, core oltre 1.792/256, core con memoria per FPGA, LLD+LST nel core che ne ha di più, SEND (mediana), parole di programma
+c64 80 0 1902 125 6 80 340 37979 3703
+c64 96 0 1986 162 8 91 288 40635.5 3173
+c64 100 4 1975 289 8 25 288 38255 3065
+c64 120 2 1967 150 7 48 266 42318 2595
+c64 120 4 1967 150 7 30 266 43230 2579
+c64 126 0 1961 145 8 60 238 45260 2527
+c64 126 4 1961 195 8 31 282 44858 2444
+c64 126 8 1961 152 8 15 405 47979 2548
+c64 144 2 2029 129 7 49 230 51179 2192
+c64 151 0 2044 132 7 61 212 55434 2145
+c64 151 4 2044 132 7 37 212 54866 2155
+c64 151 8 2044 159 7 18 338 58390 2293
+c64 256 0 1256 133 0 68 144 82792 1544
+c64 256 2 1246 131 0 60 138 81966 1448
+c64 256 4 1256 131 0 60 144 81923 1428
+c64 256 8 1256 131 0 32 218 84159 1669
+c64 420 4 810 73 0 71 114 119839 1145
+c64 420 8 810 77 0 52 114 120339 975
+gem 80 0 2032 98 1 66 276 3092 3182
+gem 80 2 2036 122 1 30 298 3257 3048
+gem 80 4 2036 175 1 20 364 3369 3033
+gem 80 8 2037 247 1 10 535 4027.5 3510
+gem 120 2 1560 125 0 35 238 3977 2065
+gem 126 0 1332 78 0 67 222 4094 2042
+gem 126 4 1290 124 0 29 266 4207 2096
+gem 126 8 1270 168 0 15 362 4819 2153
+gem 160 0 1032 78 0 39 232 4705 1660
+gem 208 0 968 74 0 44 210 5667 1322
+gem 266 0 805 66 0 59 192 6794 1046
+gem 266 4 805 68 0 44 192 6882 1062
+gem 340 4 641 64 0 48 192 7868 992
+gem 340 8 641 69 0 42 192 7920 964
+gem 420 4 509 68 0 52 114 9430 853
+gem 420 8 509 67 0 51 114 9430 851
+## lr10 vero, una FPGA alla volta: FPGA k N semi, VCPL mediana, minimo, massimo
+1 320 0 1 2255 2255 2255
+4 266 0 3 2844 2824 2883
+4 320 0 3 2586 2585 2593
+4 320 4 3 2603 2582 2608
+4 320 8 3 2599 2572 2605
+4 331 4 1 2550 2550 2550
+4 420 4 3 2346 2313 2451
+4 420 8 3 2369 2351 2432
+4 504 4 3 2359 2304 2396
+4 504 8 1 2364 2364 2364
+7 266 0 3 2923 2906 3238
+7 320 0 1 2958 2958 2958
+7 320 4 1 2964 2964 2964
+7 420 4 3 2364 2363 2416
+7 420 8 1 2371 2371 2371
+7 504 4 1 2316 2316 2316
+## lr10: costo di O8 a pari core, seme per seme: FPGA k N seme, VCPL senza e con O8, %
+4 320 4 1 2593 2603 +0.4
+4 320 4 2 2585 2608 +0.9
+4 320 4 3 2586 2582 -0.2
+4 320 8 1 2593 2605 +0.5
+4 320 8 2 2585 2599 +0.5
+4 320 8 3 2586 2572 -0.5
+7 320 4 1 2958 2964 +0.2
+## lr10: effetto totale di una FPGA (mediane): FPGA, core senza e con O8, N, VCPL senza e con, velocità a t_x 0, 2, 10 µs
+4 266 420 4 2844 2346 1.212 1.175 1.103
+4 266 420 8 2844 2369 1.201 1.166 1.098
+4 320 504 4 2586 2359 1.096 1.079 1.047
+4 320 504 8 2586 2364 1.094 1.078 1.046
+4 266 331 4 2844 2550 1.115 1.096 1.058
+7 266 420 4 2923 2364 1.236 1.195 1.115
+7 266 420 8 2923 2371 1.233 1.192 1.113
+7 320 504 4 2958 2316 1.277 1.228 1.133
+## lr10, nel programma (massimi sui semi): FPGA k N, registri pipeline, rete, core oltre 1.792/256, core con memoria, parole di memoria nel core più pieno, LLD+LST nel core che ne ha di più
+1 320 0 514 95 0 187 16384 120
+4 266 0 721 71 0 266 16384 202
+4 320 0 618 78 0 267 16384 186
+4 320 4 612 85 0 80 32708 239
+4 320 8 632 123 0 40 32768 255
+4 331 4 561 68 0 82 25154 224
+4 420 4 531 88 0 105 25098 208
+4 420 8 530 100 0 52 32768 320
+4 504 4 452 61 0 126 31756 150
+4 504 8 452 110 0 63 25088 269
+7 266 0 742 80 0 266 16384 216
+7 320 0 624 69 0 205 16384 188
+7 320 4 623 69 0 80 25249 188
+7 420 4 564 83 0 105 25104 158
+7 420 8 574 62 0 52 25726 232
+7 504 4 506 70 0 126 25122 154

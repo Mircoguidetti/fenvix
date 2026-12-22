@@ -1,0 +1,39 @@
+{
+ "nome": "k80-N2-s8",
+ "N": 2,
+ "k": 80,
+ "seme": 8,
+ "F": 1,
+ "NX": 9,
+ "NY": 9,
+ "W": 32768,
+ "vcpl": 3963,
+ "vcpl_fpga": [
+  3963
+ ],
+ "secondi": 38.5,
+ "memorie": 161,
+ "core_con_memoria_fpga": [
+  26
+ ],
+ "parole_memoria_max": 32768,
+ "istruzioni": 218279,
+ "parole_programma_max": 2982,
+ "lld_lst": 2045,
+ "lld_lst_max": 266,
+ "send": 3799,
+ "parole_programma_max_mem": 2881,
+ "registri_max": 2036,
+ "pipeline_max": 2036,
+ "rete_max": 106,
+ "core_oltre_v2": 1,
+ "riparto": [],
+ "km1_kahypar": [
+  2722
+ ],
+ "vcpl_fpga_prima_dello_spostamento": [
+  4184
+ ],
+ "spostate": [],
+ "sha_fnx": "028ab908a756c89e"
+}

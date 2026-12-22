@@ -1,0 +1,74 @@
+{
+ "nome": "k151-N0-s1",
+ "N": 0,
+ "k": 151,
+ "seme": 1,
+ "F": 8,
+ "NX": 13,
+ "NY": 12,
+ "W": 32768,
+ "vcpl": 4231,
+ "vcpl_fpga": [
+  3863,
+  3969,
+  3717,
+  4231,
+  3689,
+  3870,
+  3905,
+  3670
+ ],
+ "secondi": 383.8,
+ "memorie": 945,
+ "core_con_memoria_fpga": [
+  56,
+  48,
+  52,
+  42,
+  54,
+  52,
+  56,
+  55
+ ],
+ "parole_memoria_max": 32768,
+ "istruzioni": 2201249,
+ "parole_programma_max": 2104,
+ "lld_lst": 14750,
+ "lld_lst_max": 212,
+ "send": 55434,
+ "parole_programma_max_mem": 2104,
+ "registri_max": 2046,
+ "pipeline_max": 2044,
+ "rete_max": 123,
+ "core_oltre_v2": 7,
+ "riparto": [],
+ "km1_kahypar": [
+  6888,
+  6333,
+  6933,
+  6810,
+  7018,
+  6408,
+  6875,
+  6880
+ ],
+ "vcpl_fpga_prima_dello_spostamento": [
+  3863,
+  3969,
+  3717,
+  4290,
+  3689,
+  3870,
+  3905,
+  3670
+ ],
+ "spostate": [
+  [
+   3,
+   4290,
+   4231,
+   true
+  ]
+ ],
+ "sha_fnx": "8c776d27000c6f7c"
+}
