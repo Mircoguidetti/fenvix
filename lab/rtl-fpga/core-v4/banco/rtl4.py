@@ -19,13 +19,14 @@ RTL = os.environ.get('FNX4_RTL', os.path.join(RADICE, 'rtl'))
 FUORI = [os.path.normpath(os.path.join(RADICE, '..', x)) for x in
          ('n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v', 'fase3/rtl/fnx_nodo.sv')]
 NOSTRI = ['fnx4_alu.sv', 'fnx4_core.sv', 'fnx4_passo.sv', 'fnx4_raccolta.sv', 'fnx4_consegna.sv', 'fnx4_macchina.sv']
-PARAMETRI = {'CP': 'CP', 'CN': 'CN', 'XF': 'XF', 'NLOT': 'NLOT', 'NAG': 'NAG', 'NRAC': 'NRAC', 'NCON': 'NCON', 'NRIGHE': 'NRIGHE'}
+PARAMETRI = {'CP': 'CP', 'CN': 'CN', 'XF': 'XF', 'NLOT': 'NLOT', 'NAG': 'NAG', 'NRAC': 'NRAC', 'NCON': 'NCON', 'NRIGHE': 'NRIGHE',
+             'DT': 'DT', 'SENZA_MEM': 'SENZA_MEM'}
 I, U32, U64, P, L64 = ctypes.c_int, ctypes.c_uint32, ctypes.c_uint64, ctypes.c_void_p, ctypes.c_int64
 FUNZIONI = {'b4_nuovo': (P, [P, U64]), 'b4_errore_nuovo': (ctypes.c_char_p, []), 'b4_errore': (ctypes.c_char_p, [P]),
             'b4_libera': (None, [P]), 'b4_trasporto': (None, [P, I, I, I, ctypes.c_double, ctypes.c_double]),
             'b4_scritture': (I, [P, I, P, P, ctypes.c_long]), 'b4_leggi': (I, [P, I, U32, P]),
             'b4_corsa': (I, [P, U32, U32, I, P, ctypes.c_long, ctypes.c_long, U32, L64]),
-            'b4_passa': (I, [P, L64]), 'b4_svuota': (I, [P]), 'b4_confronta': (I, [P, I]),
+            'b4_passa': (I, [P, L64]), 'b4_azzera': (I, [P, L64]), 'b4_svuota': (I, [P]), 'b4_confronta': (I, [P, I]),
             'b4_comando': (I, [P, I, L64, I, U32, U64]), 'b4_comando_letto': (U64, [P, I, P]),
             'b4_errori_ammessi': (None, [P, I]), 'b4_solo_rtl': (I, [P, U32, L64]), 'b4_riempimento': (I, [P]), 'b4_conto': (L64, [P, I])}
 CONTI = ('cicli', 'effetti', 'pause', 'cicli_pausa', 'lotti', 'letture_n1', 'vcycle', 'scambio_max', 'pausa_max')
@@ -69,7 +70,7 @@ def libreria(NX, NY, L, W, DP, limiti, rtl=None):
                      '--x-assign', 'unique', '--x-initial', 'unique', *(f'-G{k}={v}' for k, v in par.items()),
                      '-CFLAGS', '-fPIC -O2', *sorgenti])
             inc = os.path.join(_esegui(['verilator', '--getenv', 'VERILATOR_ROOT']), 'include')
-            _esegui(['g++', '-std=c++17', '-O2', '-shared', '-fPIC', *(f'-DCFG_{k}={par[k]}' for k in ('NX', 'NY', 'L', 'W', 'CP')),
+            _esegui(['g++', '-std=c++17', '-O2', '-shared', '-fPIC', *(f'-DCFG_{k}={par[k]}' for k in ('NX', 'NY', 'L', 'W', 'CP', 'SENZA_MEM')),
                      '-I', obj, '-I', inc, '-I', os.path.join(inc, 'vltstd'), os.path.join(QUI, 'banco4.cpp'),
                      os.path.join(obj, 'Vfnx4_macchina__ALL.a'), os.path.join(obj, 'libverilated.a'), '-Wl,-Bsymbolic',
                      '-pthread', '-latomic', '-o', lib + '.tmp'])
@@ -115,7 +116,7 @@ class Macchina(motore4.Macchina):
 
     def carica(self):
         for f in range(self.p.F):
-            self.car.controlla_misure(self.leggi_host(f, C4.a_macchina(C4.Z_REG, C4.M_MISURE)))
+            self.car.controlla_misure(lambda a, f=f: self.leggi_host(f, a))
             self.scrivi_host(f, self.car.scritture(f, self.corsa_n))
         self._bene(self.so.b4_confronta(self.b, 0))
 
@@ -177,6 +178,12 @@ class Macchina(motore4.Macchina):
         a._scrivi_j(0, 0)
         self.pronti = self.senza_ingressi
         self.carica()
+
+    def azzera(self, cicli):
+        """reset in mezzo a una corsa del solo RTL, dopo `cicli` cicli; poi un caricamento intero."""
+        self.svuota()
+        self._bene(self.so.b4_azzera(self.b, cicli))
+        self.ricarica()
 
     def errori_ammessi(self, si):
         self.so.b4_errori_ammessi(self.b, int(si))

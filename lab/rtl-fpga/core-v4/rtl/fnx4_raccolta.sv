@@ -5,8 +5,10 @@
 // {parola, toglie, core, v}. Un passo parte quando l'XSEND emesso al ciclo `quando` del suo periodo è nella coda: lo dice
 // il conto dei cicli emessi L + DP cicli fa (`atterra`), nessun segnale torna dai core. Non si ferma per altri motivi: il
 // posto nella memoria di uscita (Q copie per lotto) lo garantisce il credito.
+// Fra la raccolta e le code dei core ci sono DT registri all'andata (`x_togli`) e DT al ritorno (`x_testa`): la sintesi può
+// spandere i due segnali su tutto il chip. Non cambia niente nei conti: tutto il passo è solo più in ritardo.
 module fnx4_raccolta #(
-  parameter int N = 9, parameter int CN = 8, parameter int NLOT = 64, parameter int NRAC = 4096, parameter int NRIGHE = 1024
+  parameter int N = 9, parameter int CN = 8, parameter int DT = 1, parameter int NLOT = 64, parameter int NRAC = 4096, parameter int NRIGHE = 1024
 ) (
   input  logic        clk, rst,
   input  logic        prep_inizio,
@@ -75,6 +77,40 @@ module fnx4_raccolta #(
     end
   end
 
+  // ---------------------------------------------------------------- il passo che parte viaggia con i suoi valori
+  typedef struct packed {
+    logic             v, ultimo;
+    logic [LB-1:0]    lotto;
+    logic [7:0]       riga;
+    logic [31:0]      k;
+    logic [18*CN-1:0] corsie;                // {parola [17:13], toglie [12], core [11:1], v [0]}
+  } passo_t;
+  passo_t       passo [1:2*DT];
+  logic [N-1:0] togli [1:DT];
+  logic [15:0]  testa [1:DT][N];
+  logic         in_viaggio;
+  always_ff @(posedge clk) begin
+    passo[1] <= '{v: parte, ultimo: p_ultimo, lotto: p_lotto, riga: p_riga, k: kw, corsie: pu[33 +: 18*CN]};
+    for (int n = 0; n < N; n++) begin
+      togli[1][n] <= 1'b0;
+      for (int i = 0; i < CN; i++)
+        if (parte && pu[33 + 18*i] && pu[34 + 18*i +: 11] == 11'(n) && pu[45 + 18*i]) togli[1][n] <= 1'b1;
+    end
+    testa[1] <= x_testa;
+    for (int d = 2; d <= DT; d++) begin togli[d] <= togli[d-1]; testa[d] <= testa[d-1]; end
+    for (int d = 2; d <= 2 * DT; d++) passo[d] <= passo[d-1];
+    if (rst) begin
+      for (int d = 1; d <= DT; d++) togli[d] <= '0;
+      for (int d = 1; d <= 2 * DT; d++) passo[d].v <= 1'b0;
+    end
+  end
+  assign x_togli = togli[DT];
+  always_comb begin
+    in_viaggio = 1'b0;
+    for (int d = 1; d <= 2 * DT; d++) in_viaggio |= passo[d].v;
+  end
+  wire passo_t p = passo[2*DT];
+
   // ---------------------------------------------------------------- stadio 1: valori delle corsie
   logic          a_v, a_ultimo;
   logic [LB-1:0] a_lotto;
@@ -83,20 +119,14 @@ module fnx4_raccolta #(
   logic [CN-1:0] a_cv;
   logic [4:0]    a_cp [CN];
   logic [15:0]   a_cd [CN];
-  always_comb begin
-    x_togli = '0;
-    for (int i = 0; i < CN; i++)
-      for (int n = 0; n < N; n++)
-        if (parte && pu[33 + 18*i] && pu[34 + 18*i +: 11] == 11'(n) && pu[45 + 18*i]) x_togli[n] = 1'b1;
-  end
   always_ff @(posedge clk) begin
-    a_v <= parte && !rst;
-    a_ultimo <= p_ultimo; a_lotto <= p_lotto; a_riga <= p_riga; a_k <= kw;
+    a_v <= p.v && !rst;
+    a_ultimo <= p.ultimo; a_lotto <= p.lotto; a_riga <= p.riga; a_k <= p.k;
     for (int i = 0; i < CN; i++) begin
-      a_cv[i] <= pu[33 + 18*i];
-      a_cp[i] <= pu[46 + 18*i +: 5];
+      a_cv[i] <= p.corsie[18*i];
+      a_cp[i] <= p.corsie[18*i + 13 +: 5];
       a_cd[i] <= '0;
-      for (int n = 0; n < N; n++) if (pu[34 + 18*i +: 11] == 11'(n)) a_cd[i] <= x_testa[n];
+      for (int n = 0; n < N; n++) if (p.corsie[18*i + 1 +: 11] == 11'(n)) a_cd[i] <= testa[DT][n];
     end
   end
 
@@ -136,7 +166,7 @@ module fnx4_raccolta #(
   end
   assign partito_v = b_v && b_ultimo;
   assign partito_l = b_lotto;
-  assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !a_v && !b_v;
+  assign vuota = (n_passi == 0 || (rel == 0 && ta == 0)) && !in_viaggio && !a_v && !b_v;
 
   logic [HB-1:0] m_ra;
   logic          m_en;

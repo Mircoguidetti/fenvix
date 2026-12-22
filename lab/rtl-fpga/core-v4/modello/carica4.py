@@ -22,14 +22,14 @@ TIPI = {'stato': 0, 'ingresso': 1, 'fermata': 2, 'uscita': 3}
 ATTESA, CREDITO = 0, 1          # voci dell'agenda
 # misure del core costruito (parametri di fnx4_macchina.sv)
 R, RN, P = 2048, 256, 4096
-LIMITI = dict(CP=256, CN=8, XF=512, QMAX=4, NLOT=64, NAG=256, NRAC=4096, NCON=4096, NRIGHE=1024)
-MARGINE_CODA = 4                # cicli fra un passo della raccolta pronto e il posto libero nella coda (fnx4_raccolta.sv)
+LIMITI = dict(CP=256, CN=8, XF=512, QMAX=4, NLOT=64, NAG=256, NRAC=4096, NCON=4096, NRIGHE=1024, DT=1, SENZA_MEM=0)      # SENZA_MEM: bit c = 1, core senza memoria
+MARGINE_CODA = 4                # cicli fra un passo della raccolta pronto e il posto libero nella coda (fnx4_raccolta.sv), più DT
 
 # --- porta dell'host (fnx4_macchina.sv, fnx4_core.sv)
 SP_REG, SP_MEM, SP_PROG, SP_CTL = range(4)
-CTL_PLEN, CTL_RD, CTL_CAS = 32, 33, 8192
+CTL_PLEN, CTL_RD, CTL_MEM, CTL_CAS = 32, 33, 34, 8192
 (M_VCPL, M_AVVIO, M_STATO, M_ERRORI, M_CICLO, M_FATTI, M_J, M_N, M_MASCHERA, M_CORSA, M_FERMI, M_PAROLA, M_FERMATA,
- M_NAGENDA, M_NRACCOLTA, M_NSTATO, M_RND, M_Q, M_MISURE) = range(19)
+ M_NAGENDA, M_NRACCOLTA, M_NSTATO, M_RND, M_Q, M_MISURE, M_MISURE2, M_MISURE3) = range(21)
 Z_REG, Z_AGENDA, Z_RACCOLTA, Z_CONSEGNA, Z_ARRIVI, Z_PARTENZE = range(6)
 
 
@@ -69,6 +69,11 @@ class Caricatore:
         chiede(p.vcpl <= 65535, f'VCPL {p.vcpl} sopra 65.535')
         chiede(p.Q <= lim['QMAX'], f'Q {p.Q} sopra {lim["QMAX"]}')
         chiede(p.Cp <= lim['CP'] or all(x < lim['CP'] for _f, _c, x in self._posti()), f'cassetta sopra {lim["CP"]} posti')
+        chiede(lim['NLOT'] <= 64, 'NLOT sopra 64: il numero di lotto ha 6 bit nelle tabelle')
+        senza = lambda c: lim['SENZA_MEM'] >> c & 1
+        chiede(not any(senza(c) and nome in ('LLD', 'LST') for (_f, c), ii in p.prog.items() for nome, _v in ii.values()),
+               'LLD o LST su un core senza memoria')
+        chiede(not any(senza(x['core']) for x in p.memorie.values()), 'una memoria del chip in un core senza memoria')
         for fc, w in istruzioni.items():
             chiede(len(w) <= P, f'core {fc}: {len(w)} parole di programma, il core ne tiene {P}')
         self.arrivi = {f: [] for f in range(p.F)}               # f -> [Lotto], l'indice è il numero locale
@@ -170,7 +175,7 @@ class Caricatore:
         for k in range(10000):
             for quando, _l, _r, _u, corsie in passi:
                 libero = max(libero + 1, quando + k * V)
-                eventi += [(libero + MARGINE_CODA, 0, c) for c, toglie, _p in corsie if toglie]
+                eventi += [(libero + MARGINE_CODA + self.lim['DT'], 0, c) for c, toglie, _p in corsie if toglie]
             eventi += [(t + k * V, 1, c) for t, c in arrivati]
             ritardo = libero - k * V
             if ritardo == prima or k and ritardo < V + passi[0][0]:
@@ -216,7 +221,7 @@ class Caricatore:
             for quando, *_ in self.raccolta[f]:                 # quanto aspetta un valore prima del suo passo
                 libero = max(libero + 1, quando)
                 ritardo = max(ritardo, libero - quando + 1)
-            esce = ritardo + max((len(x[4]) for x in self.raccolta[f]), default=0) + 4 + sum(x.righe for x in self.partenze[f])
+            esce = ritardo + max((len(x[4]) for x in self.raccolta[f]), default=0) + 4 + 2 * self.lim['DT'] + sum(x.righe for x in self.partenze[f])
             for g in range(self.p.F):
                 entra = sum(x.righe + x.passi + 8 for x in self.arrivi[g])
                 out = max(out, esce + trasporto + entra + len(self.agenda[g]) + DP + 4)
@@ -237,17 +242,28 @@ class Caricatore:
             w |= (1 | c << 1 | posto << 12 | parola << 23) << 10 + 28 * i
         return [w >> 64 * k & (1 << 64) - 1 for k in range((10 + 28 * self.lim['CN'] + 63) // 64)]
 
-    def controlla_misure(self, letto):
-        """`letto`: il registro M_MISURE della macchina, da leggere prima di caricare. Un L o un toro diverso da quello del core
-        costruito darebbe valori sbagliati senza nessun errore (§2.7 del progetto)."""
-        p, campo = self.p, lambda lo, n: letto >> lo & (1 << n) - 1
-        L, NX, NY, W, CP = campo(0, 8), campo(8, 8), campo(16, 8), campo(24, 16), campo(40, 16)
-        chiede((L, NX, NY) == (p.L, p.NX, p.NY), f'il core costruito ha L {L} e toro {NX} x {NY}, il programma L {p.L} e toro {p.NX} x {p.NY}')
-        chiede(p.W <= W and self.lim['CP'] <= CP, f'il core costruito ha W {W} e cassetta {CP}, il programma vuole W {p.W} e cassetta {self.lim["CP"]}')
+    def controlla_misure(self, leggi):
+        """`leggi(indirizzo)` con la porta dell'host, prima di caricare: il programma e le tabelle valgono solo per un core con queste
+        misure. Con altre i valori sarebbero sbagliati senza nessun errore (§2.7 del progetto)."""
+        p, lim = self.p, self.lim
+        c = {}
+        for reg, campi in ((M_MISURE, (('L', 8), ('NX', 8), ('NY', 8), ('W', 16), ('CP', 16))),
+                           (M_MISURE2, (('CN', 8), ('NLOT', 8), ('NAG', 16), ('XF', 16), ('NRIGHE', 16))),
+                           (M_MISURE3, (('NRAC', 16), ('NCON', 16), ('P', 16), ('DT', 8)))):
+            v = leggi(a_macchina(Z_REG, reg))
+            for nome, bit in campi:
+                c[nome], v = v & (1 << bit) - 1, v >> bit
+        vuole = dict(lim, L=p.L, NX=p.NX, NY=p.NY, W=p.W, P=max(map(len, self.istr.values()), default=0))
+        for n, x in c.items():
+            giusto = x == vuole[n] if n in ('L', 'NX', 'NY', 'CN', 'DT') else x >= vuole[n]
+            chiede(giusto, f'il core costruito ha {n} = {x}, il programma è fatto per {vuole[n]}')
+        for n in range(p.NX * p.NY):
+            ha = leggi(a_core(n, SP_CTL, CTL_MEM)) != 0
+            chiede(ha or lim['SENZA_MEM'] >> n & 1, f'il core {n} costruito non ha la memoria')
 
-    def scritture(self, f, corsa=0, memoria=True):
+    def scritture(self, f, corsa=0):
         """[(indirizzo, dato)] per la porta dell'host: il caricamento di ISA §5.6 (motore fermo). Scrive tutto: anche i
-        core senza programma, i registri a 0 e la memoria a 0 (che si può saltare, per chi l'ha appena accesa)."""
+        core senza programma, i registri a 0 e la memoria a 0."""
         p, out = self.p, []
         for c in range(p.NX * p.NY):
             k = p.core.get((f, c))
@@ -260,8 +276,7 @@ class Caricatore:
             cas = dict(k['cassetta']) if k else {}
             out += [(a_core(c, SP_CTL, CTL_CAS + 2 * q + b), cas.get(q, 0) if b == 0 else 0)
                     for q in range(self.lim['CP']) for b in (0, 1)]
-            if memoria:
-                out += [(a_core(c, SP_MEM, a), 0) for a in range(p.W)]
+            out += [(a_core(c, SP_MEM, a), 0) for a in range(p.W)]
         reg = lambda n, x: (a_macchina(Z_REG, n), x)
         out += [(a_macchina(Z_AGENDA, i), t | l << 16 | tipo << 22 | int(ing) << 23)
                 for i, (t, tipo, l, ing) in enumerate(self.agenda[f])]

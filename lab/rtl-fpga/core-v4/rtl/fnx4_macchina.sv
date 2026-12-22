@@ -12,7 +12,8 @@
 //       10 ingressi fermi (1)        11 parola della fermata dell'ultimo Vcycle      12 il programma ha la fermata
 //       13 voci dell'agenda          14 passi della raccolta       15 lotti di stato in arrivo
 //       16 Rnd                       17 Q
-//       18 misure del core (sola lettura): L [7:0], NX [15:8], NY [23:16], W [39:24], CP [55:40]
+//       misure del core costruito (sola lettura):    18 L [7:0], NX [15:8], NY [23:16], W [39:24], CP [55:40]
+//       19 CN [7:0], NLOT [15:8], NAG [31:16], XF [47:32], NRIGHE [63:48]       20 NRAC [15:0], NCON [31:16], P [47:32], DT [55:48]
 //     1 agenda [n]; 2 raccolta [passo, pezzo da 64 bit]; 3 consegna [passo, pezzo]; 4 arrivi [lotto, parte];
 //     5 partenze [lotto, parte]: solo scrittura, tranne 5 che in lettura dà le copie in viaggio del lotto (il credito).
 // A motore non fermo una scrittura non fa niente e accende il bit 0 degli errori, come una lettura di un core.
@@ -22,11 +23,12 @@ module fnx4_macchina #(
   parameter int NX = 3, parameter int NY = 3,
   parameter int L = 14,
   parameter int W = 16384,
-  parameter logic [2047:0] MEM_MASK = '1,   // bit n = 1: il core n ha la memoria locale
+  parameter logic [2047:0] SENZA_MEM = '0,  // bit n = 1: il core n non ha la memoria locale
   parameter int DP = 2,                     // registri fra la decisione di avanzare e i core
+  parameter int DT = 1,                     // registri fra la raccolta e le code dei core, in ognuno dei due versi
   parameter int CP = 256, parameter int XF = 512, parameter int CN = 8,
   parameter int NLOT = 64, parameter int NAG = 256, parameter int NRAC = 4096, parameter int NCON = 4096,
-  parameter int NRIGHE = 1024
+  parameter int NRIGHE = 1024, parameter int P = 4096
 ) (
   input  logic        clk, rst,
   input  logic        h_req, h_we,
@@ -129,7 +131,7 @@ module fnx4_macchina #(
     .prep_fine(prep_fine), .av(av), .fine(fine), .atterra(atterra), .atterra_fine(atterra_fine), .j(j), .j_ap(j_ap),
     .j_ap_su(j_ap_su), .fatti(fatti), .t(t), .parola(parola), .v_l(h_addr[LB:1]), .v_n(v_n));
 
-  fnx4_raccolta #(.N(N), .CN(CN), .NLOT(NLOT), .NRAC(NRAC), .NRIGHE(NRIGHE)) u_raccolta (
+  fnx4_raccolta #(.N(N), .CN(CN), .DT(DT), .NLOT(NLOT), .NRAC(NRAC), .NRIGHE(NRIGHE)) u_raccolta (
     .clk(clk), .rst(rst), .prep_inizio(prep_inizio), .j(j), .corsa(corsa), .atterra(atterra), .atterra_fine(atterra_fine),
     .n_passi(n_passi), .q_max(q_max), .x_testa(x_testa), .x_togli(x_togli), .partito_v(partito_v), .partito_l(partito_l),
     .vuota(racc_vuota), .tr_we(scrive && hz == 3'd2), .tr_wa(h_addr[$clog2(NRAC)+1:0]), .tr_wd(h_wd),
@@ -138,7 +140,7 @@ module fnx4_macchina #(
     .tx_riga(tx_riga), .tx_ultima(tx_ultima), .tx_d(tx_d));
 
   fnx4_consegna #(.N(N), .CN(CN), .NLOT(NLOT), .NCON(NCON), .NRIGHE(NRIGHE)) u_consegna (
-    .clk(clk), .rst(rst), .stato(stato), .avvio(avvio), .corsa(corsa), .j_ap(j_ap), .j_ap_su(j_ap_su), .q_max(q_max),
+    .clk(clk), .rst(rst), .stato(stato), .corsa(corsa), .j_ap(j_ap), .j_ap_su(j_ap_su), .q_max(q_max),
     .rx_v(rx_v), .rx_lotto(rx_lotto), .rx_corsa(rx_corsa), .rx_k(rx_k), .rx_riga(rx_riga), .rx_ultima(rx_ultima), .rx_d(rx_d),
     .tc_we(scrive && hz == 3'd3), .tc_wa(h_addr[$clog2(NCON)+1:0]), .tc_wd(h_wd),
     .da_we(scrive && hz == 3'd4), .da_wa(h_addr[LB:0]), .da_wd(h_wd),
@@ -163,7 +165,7 @@ module fnx4_macchina #(
       localparam int X = n % NX, Y = n / NX;
       localparam int NXM = ((X + NX - 1) % NX) + Y * NX;      // nodo x-1
       localparam int NYM = X + ((Y + NY - 1) % NY) * NX;      // nodo y-1
-      fnx4_core #(.L(L), .W(W), .MEM(MEM_MASK[n]), .CP(CP), .XF(XF)) u_core (
+      fnx4_core #(.L(L), .W(W), .MEM(!SENZA_MEM[n]), .P(P), .CP(CP), .XF(XF)) u_core (
         .clk(clk), .prep_inizio(prep_inizio), .prep_fine(prep_fine), .attivo(attivo), .av(av), .fine(fine), .j0(j[0]),
         .rnd(rnd), .h_v(cmd_core && hc == 11'(n)), .h_we(h_we), .h_sp(h_addr[19:18]), .h_off(h_addr[17:0]), .h_wd(h_wd),
         .h_rd(c_rd[n]),
@@ -215,6 +217,8 @@ module fnx4_macchina #(
       5'd16: q_reg <= 64'(rnd);
       5'd17: q_reg <= 64'(q_max);
       5'd18: q_reg <= {8'b0, 16'(CP), 16'(W), 8'(NY), 8'(NX), 8'(L)};
+      5'd19: q_reg <= {16'(NRIGHE), 16'(XF), 16'(NAG), 8'(NLOT), 8'(CN)};
+      5'd20: q_reg <= {8'b0, 8'(DT), 16'(P), 16'(NCON), 16'(NRAC)};
       default: ;
     endcase
   end
@@ -222,4 +226,7 @@ module fnx4_macchina #(
     h_rd = q_macch ? q_reg : 64'b0;
     for (int n = 0; n < N; n++) if (!q_macch && 32'(q_core) == n) h_rd = c_rd[n];
   end
+
+  // il numero di lotto ha 6 bit nelle tabelle, il core 11 bit nelle corsie, la copia 2 bit
+  initial if (NLOT > 64 || NRIGHE > 65535 || NX * NY > 2048) $fatal(1, "fnx4_macchina: NLOT al più 64, NRIGHE 65.535, 2.048 core");
 endmodule

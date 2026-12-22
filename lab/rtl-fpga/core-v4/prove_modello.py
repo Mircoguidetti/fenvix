@@ -1,5 +1,5 @@
 """Il modello C++ v4 (V = 1) contro il modello Python dell'ISA (`isa-v4/modello_v4.py`), su programmi a caso di
-`isa-v4/genera_v4.py`: a ogni fermata stesso j, stessa parola, stesse uscite, e lo stato intero uguale (tutti i registri
+`isa-v4/genera_v4.py` e di `denso4.py`: a ogni fermata stesso j, stessa parola, stesse uscite, e lo stato intero uguale (tutti i registri
 {C, V}, le memorie, i posti di cassetta di S(j)). In mezzo depositi, fotografie e ripristini, corse ferme, a flusso e reattive.
 
 Uso: python3 prove_modello.py [semi]
@@ -11,8 +11,9 @@ import sys
 import time
 
 QUI = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [os.path.join(QUI, 'modello')]
+sys.path[:0] = [os.path.join(QUI, 'modello'), os.path.join(QUI, 'banco')]
 import carica4  # noqa: E402
+import denso4  # noqa: E402
 import genera_v4 as G  # noqa: E402
 import motore4  # noqa: E402
 from carica4 import MV  # noqa: E402
@@ -36,8 +37,14 @@ def stato(m):
             {(f, c, q): m.fpga[f].K[c][q][j & 1] for x in p.cassette.values() for _i, f, c, q in x}, j, m.parola)
 
 
-def prova(s):
-    car = programma(s)
+def denso(s):
+    r = random.Random(f'modello denso {s}')
+    doc, istr, _ = denso4.genera(s, F=r.choice([1, 2, 3]), NX=r.choice([1, 2, 3]), NY=r.choice([1, 2]), L=r.choice([3, 4, 7]), fermata=r.random() < .8)
+    return carica4.Caricatore(doc, istr)
+
+
+def prova(s, fonte=programma):
+    car = fonte(s)
     if car is None:
         return None
     p, r = car.p, random.Random(s)
@@ -80,5 +87,8 @@ if __name__ == '__main__':
         x = prova(s)
         c['saltati' if x is None else 'programmi'] += 1
         c['vcycle'] += x or 0
+        if s % 4 == 0:
+            c['densi'] += 1
+            c['vcycle densi'] += prova(s, denso)
     print(f'modello C++ uguale al Python: {c["programmi"]} programmi, {c["vcycle"]} Vcycle, {c["saltati"]} semi saltati '
-          f'(Rn = 512 o schedule che non sta), {time.time() - t0:.0f} s')
+          f'(Rn = 512 o schedule che non sta); {c["densi"]} programmi densi, {c["vcycle densi"]} Vcycle; {time.time() - t0:.0f} s')

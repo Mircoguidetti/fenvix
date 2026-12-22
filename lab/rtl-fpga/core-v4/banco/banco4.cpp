@@ -57,6 +57,7 @@ struct Scheda {                                             // una FPGA vista da
     std::vector<int> arrivi, partenze;                      // numero locale -> globale
     bool chiede_lettura = false; size_t comando = 0;
     bool rx = false;
+    std::map<int, int64_t> resi;                            // per lotto in partenza: crediti tornati
     int64_t scritto[3] = {-1, -1, -1};                      // N, maschera e ingressi fermi come sono nella macchina
 };
 
@@ -81,7 +82,7 @@ struct Banco {
     int n_uscite = 0;
     std::vector<int> lotti_ingresso, lotti_uscita;
     // conti
-    int64_t c_effetti = 0, c_pause = 0, c_cicli_pausa = 0, c_lotti = 0, c_buttabili = 0, c_n1 = 0, c_vcycle = 0, lat_max = 0;
+    int64_t c_effetti = 0, c_pause = 0, c_cicli_pausa = 0, c_lotti = 0, c_n1 = 0, c_vcycle = 0, lat_max = 0;
     int64_t c_pausa_max = 0;
     int pieno_max = 0;                                      // valori in una coda degli XSEND, il massimo visto
     std::string errore;
@@ -98,6 +99,8 @@ struct Banco {
     }
 
     Banco(Modello *mm, uint64_t seme) : m(mm), rnd(seme) {
+        ctx.randReset(2);                                   // registri e memorie accesi a caso: un reset che manca si vede
+        ctx.randSeed((int)(seme % 0x7FFFFFFF) + 1);
         if (m->NX != NX_ || m->NY != NY_ || m->L != LC || m->W != WC || m->CP != CPC)
             throw Errore{"banco: programma con misure diverse dal core costruito"};
         s.resize(m->F);
@@ -220,7 +223,7 @@ struct Banco {
         if (!bene) throw Errore{qui(f) + "effetti diversi dal modello:" + differenza(t, g)};
         c_effetti += na;
         g.clear();
-        for (auto &v : x.viste) pieno_max = std::max(pieno_max, (*v.x_w - *v.x_r) & 0x3FF);
+        if (t.o_stato > 1) for (auto &v : x.viste) pieno_max = std::max(pieno_max, (*v.x_w - *v.x_r) & 0x3FF);   // nella preparazione i puntatori valgono ancora quelli di prima
         if (*x.pronto_v) {
             int i = x.arrivi.at(*x.pronto_l);
             if (m->lotti[i].tipo == STATO) lat_max = std::max(lat_max, n + 1 - prossimo_pronto(i));
@@ -290,6 +293,7 @@ struct Banco {
         if (t.cred_v) {
             t.cred_lotto = (uint16_t)x.crediti.front().second;
             viaggio[x.partenze[x.crediti.front().second]]--;
+            x.resi[x.crediti.front().second]++;
             x.crediti.pop_front();
         }
         // una riga di uno dei lotti arrivati, scelto a caso: le righe di lotti diversi si mescolano
@@ -427,6 +431,12 @@ struct Banco {
         while (!ferme()) avanti("in corsa");
         uint32_t fine = m->j;
         fermo_da = 0;
+        // ferma vuol dire che ogni lotto dei Vcycle fatti è già partito: il conto del credito lo dice subito (ISA §5.6)
+        if (n % 2) for (int f = 0; f < m->F; f++)
+            for (size_t l = 0; l < s[f].partenze.size(); l++) {
+                int64_t vero = c_vcycle + (int64_t)(fine - j0) - s[f].resi[(int)l], letto = (int64_t)leggi(f, A_ARRIVI_CREDITO | (uint32_t)l << 1);
+                if (letto != vero) throw Errore{qui(f) + "appena ferma il lotto in partenza " + std::to_string(l) + " ha " + std::to_string(letto) + " copie in viaggio, non " + std::to_string(vero)};
+            }
         auto tutte = [&] {                                      // ISA §5.6: l'host aspetta uscite e parole fino a j - 1
             for (uint32_t k = j0; k != fine; k++) {
                 auto u = uscite_avute.find(k);
@@ -450,6 +460,16 @@ struct Banco {
         confronta(false);
     }
 
+    // il solo RTL parte per una corsa lunga, senza trasporto, e dopo `cicli` cicli arriva un reset
+    void azzera(int64_t cicli) {
+        for (int f = 0; f < m->F; f++) {
+            scrivi(f, MACCHINA | G_N, 1000);
+            scrivi(f, MACCHINA | G_AVVIO, (uint16_t)(corsa_n + 1));
+            for (int64_t i = 0; i < cicli; i++) batti(f);
+            s[f].t->rst = 1; batti(f); batti(f); s[f].t->rst = 0;
+            for (auto &x : s[f].scritto) x = -1;
+        }
+    }
     void passa(int64_t cicli) { for (int64_t i = 0; i < cicli; i++) ciclo(); }
 
     // il trasporto si vuota e i crediti tornano: il conto che l'host legge è 0 per ogni lotto (ISA §5.6)
@@ -485,7 +505,7 @@ struct Banco {
                             throw Errore{"stato diverso, " + dove("registro", r) + ": RTL " + std::to_string(q[j][a] & 0x1FFFF) + ", modello " + std::to_string(w)};
                     if (n1 && leggi(f, a_core(c, 0, r)) != w) throw Errore{"porta dell'host: " + dove("registro", r)};
                 }
-                for (int a = 0; a < WC; a++) {
+                for (int a = 0; a < (CFG_SENZA_MEM >> c & 1 ? 0 : WC); a++) {
                     if (v.mem[a] != x.M[c][a]) throw Errore{"stato diverso, " + dove("memoria", a)};
                     if (n1 && leggi(f, a_core(c, 1, a)) != x.M[c][a]) throw Errore{"porta dell'host: " + dove("memoria", a)};
                 }
@@ -540,6 +560,7 @@ int b4_corsa(void *b, uint32_t N, uint32_t maschera, int modo, const uint16_t *g
     return prova(b, [&](Banco &x) { x.corsa(N, maschera, modo, g, ng, pg, numero, limite); });
 }
 int b4_passa(void *b, int64_t cicli) { return prova(b, [&](Banco &x) { x.passa(cicli); }); }
+int b4_azzera(void *b, int64_t cicli) { return prova(b, [&](Banco &x) { x.azzera(cicli); }); }
 int b4_svuota(void *b) { return prova(b, [&](Banco &x) { x.svuota(); }); }
 int b4_confronta(void *b, int n1) { return prova(b, [&](Banco &x) { x.confronta(n1 != 0); }); }
 // un comando dell'host a un ciclo vero dato, dentro la prossima corsa; b4_comando_letto dopo la corsa
