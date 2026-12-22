@@ -2,7 +2,8 @@
 # ripetizioni dove manca una delle 6 corse valide e lo scrive. Con il CSV della prima CPU come secondo file stampa
 # anche la velocità con T_VER cresciuto come rtl-base. Per il rumore: ripetizioni con B3/B1 sotto 1, guadagno di
 # velocità del modo 3 con RT 0 dalla mediana dei rapporti e con le mediane, intervallo al 95% con un bootstrap
-# (20.000 ricampionamenti, srand(1), generatore di awk: valori vicini a quelli di analisi_alterna.py, non uguali).
+# (20.000 ricampionamenti, generatore Park-Miller scritto qui con seme 1, perché srand() di mawk non fissa i numeri:
+# valori vicini a quelli di analisi_alterna.py, che usa il generatore di Python, non uguali).
 # Uso: awk -F, -f analisi_alterna.awk misure_alterna.csv [misure_agenti.csv]
 function med(s,   a, n, i, j, x) { n = split(s, a, " ");
   for (i = 2; i <= n; i++) { x = a[i] + 0; for (j = i - 1; j >= 1 && a[j] + 0 > x; j--) a[j + 1] = a[j]; a[j + 1] = x }
@@ -10,6 +11,7 @@ function med(s,   a, n, i, j, x) { n = split(s, a, " ");
 function ordina(A, lo, hi,   i, j, p, x) { if (lo >= hi) return; p = A[int((lo + hi) / 2)]; i = lo; j = hi
   while (i <= j) { while (A[i] < p) i++; while (A[j] > p) j--; if (i <= j) { x = A[i]; A[i] = A[j]; A[j] = x; i++; j-- } }
   ordina(A, lo, j); ordina(A, i, hi) }
+function caso() { SEME = (16807 * SEME) % 2147483647; return (SEME - 1) / 2147483646 }
 function v(tv, b1, b3) { return sprintf("%.2f / %.2f / %.2f", (tv + b1) / (TN + b3), (tv + b1) / (TN + b3 + 2), (tv + b1) / (TN + b3 + 10)) }
 BEGIN { TV = 1000000 / 9270; TN = 1000000 / 27800
   ATT[1] = "25f95a66e5a3a271"; ATT[2] = "a666c9a5ed8bef9d"; ATT[4] = "d6cefb2d1a029775"; ATT[8] = "00ef9d4098959b85"
@@ -36,8 +38,8 @@ END {
       if (sd != "" && sp != "") printf " (dispari %.3f, pari %.3f)", med(sd), med(sp)
       nq = split(sq, QQ, " "); split(s1, X1, " "); split(s3, X3, " "); sotto = 0
       for (i = 1; i <= nq; i++) if (QQ[i] + 0 < 1) sotto++
-      srand(1); for (b = 1; b <= 20000; b++) { c1 = ""; c3 = ""
-        for (i = 1; i <= nq; i++) { j = int(rand() * nq) + 1; c1 = c1 " " X1[j]; c3 = c3 " " X3[j] }
+      SEME = 1; for (b = 1; b <= 20000; b++) { c1 = ""; c3 = ""
+        for (i = 1; i <= nq; i++) { j = int(caso() * nq) + 1; if (j > nq) j = nq; c1 = c1 " " X1[j]; c3 = c3 " " X3[j] }
         G[b] = (TN + med(c1)) / (TN + med(c3)) - 1 }
       ordina(G, 1, 20000)
       printf "; sotto 1 in %d su %d; guadagno RT 0: %+.1f%% (mediana dei rapporti), %+.1f%% (mediane), al 95%% da %+.1f%% a %+.1f%%",

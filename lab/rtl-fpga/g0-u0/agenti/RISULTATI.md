@@ -233,7 +233,7 @@ Nel prodotto quindi il numero giusto è quello del modo 1: con 8 agenti modo 3 e
 dimostrato, perché la mediana dei rapporti dà 0,6-0,8% e l'intervallo al 95% va da circa −4% a +13%). I conti sono
 in `risultati/analisi_alterna2.txt` (intervallo da −3,8% a +9,4% con UVM 2017 e da −3,8% a +12,8% con UVM 2020; con
 1 agente da −3,8% a +4,6% e da −3,0% a +5,3%) e rifatti in `analisi_alterna2_awk.txt` (bootstrap con un altro
-generatore: da −4,1% a +9,5% e da −3,6% a +12,8%). La posizione nella ripetizione pesa ancora sul rapporto: con 8
+generatore, Park-Miller con seme fisso: da −4,2% a +9,5% e da −3,6% a +12,8%). La posizione nella ripetizione pesa ancora sul rapporto: con 8
 agenti dispari e pari differiscono dell'8-13% (dispari 0,950 e 0,935, pari 1,078 e 1,012), con
 il segno opposto alle corse del revisore gstack del giro 4: per questo serve l'ordine bilanciato. Il caso meno
 favorevole del modo 2 non vale per il prodotto.
@@ -294,6 +294,7 @@ installato) più un revisore esterno nuovo a ogni giro (un'altra istanza di Clau
 | 4 | commit `8dfd70e7` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 4 BASSO (`23-review-agenti-giro4.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO (`24-revisore-esterno-agenti-giro4.md`) |
 | 5 | commit `47e76e88` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 3 BASSO (`25-review-agenti-giro5.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO (`26-revisore-esterno-agenti-giro5.md`) |
 | 6 | commit `72f31847` | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO (`27-review-agenti-giro6.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO (`28-revisore-esterno-agenti-giro6.md`) |
+| 7 | commit `aac19990` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 0 BASSO (`29-review-agenti-giro7.md`) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`30-revisore-esterno-agenti-giro7.md`) |
 
 Correzioni del giro 1:
 - ALTO (gstack): la risposta in breve usava solo il modo 1 senza dirlo, con il motivo non verificato. Ora la condizione
@@ -370,3 +371,9 @@ Correzioni del giro 6:
 - BASSO (gstack ed esterno): la risposta in breve e "Su un'altra CPU" davano i numeri di una sola sessione; ora quelli
   delle due (29-66%, 18-24 e 59-68 µs, 5,1-6,8 µs per agente, 1,15 o 1,42 volte).
 - Nota dei due revisori, fuori conteggio: "circa ±10%" per la posizione è ora "8-13% fra dispari e pari".
+
+Correzioni del giro 7:
+- MEDIO (gstack) e BASSO (esterno), lo stesso: in mawk 1.3.4 `srand(1)` non fissa i numeri, quindi il bootstrap di
+  `analisi_alterna.awk` cambiava a ogni corsa e il file salvato non si rifaceva. Ora usa un generatore Park-Miller
+  scritto nel file, con seme 1: tre corse danno lo stesso file. Rifatti `analisi_alterna_awk.txt` e
+  `analisi_alterna2_awk.txt`; nella relazione −4,2% al posto di −4,1%.
