@@ -128,7 +128,7 @@ def matrice(nome):
             print(f'MANCA: coppie_da_{o} (8 numeri) in {nome}')
             sys.exit(2)
         for q, w in enumerate(v[f'coppie_da_{o}']):
-            if not w.isdigit():
+            if not (w.isascii() and w.isdigit()):
                 print(f'MANCA: coppie_da_{o} con un numero non valido ({w}) in {nome}')
                 sys.exit(2)
             par[(o, q)] = 64 * math.ceil(int(w) * 2 / 64)

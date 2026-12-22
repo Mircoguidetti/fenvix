@@ -35,7 +35,7 @@ END {
   if (vcpl_da != "" && matrice == "") { print "MANCA: -v vcpl_da= vuole -v matrice="; exit 2 }
   if (matrice != "") {
     while ((getline r < matrice) > 0) {
-      nc = split(r, d, /[ \t]+/)
+      sub(/^[ \t]+/, "", r); nc = split(r, d, /[ \t]+/)
       if (d[1] ~ /^(coppie_da_[0-7]|vcpl|vcpl_senza_sposta)$/ && vm[d[1]]++) { print "MANCA: la riga " d[1] " c'è due volte in " matrice; exit 2 }
       if (d[1] ~ /^coppie_da_[0-7]$/ && nc == 9) { o = substr(d[1], 11) + 0; nr++
         for (q = 2; q <= 9; q++) if (d[q] !~ /^[0-9]+$/) { print "MANCA: numero non valido in " matrice; exit 2 }
@@ -45,7 +45,7 @@ END {
     }
     close(matrice)
     if (vcpl_da != "") { mv1 = ""; mv2 = ""; na = 0
-      while ((getline r < vcpl_da) > 0) { nc = split(r, d, /[ \t]+/)
+      while ((getline r < vcpl_da) > 0) { sub(/^[ \t]+/, "", r); nc = split(r, d, /[ \t]+/)
         if (d[1] ~ /^(coppie_da_[0-7]|vcpl|vcpl_senza_sposta)$/ && va[d[1]]++) { print "MANCA: la riga " d[1] " c'è due volte in " vcpl_da; exit 2 }
         if (d[1] ~ /^coppie_da_[0-7]$/ && nc == 9) na++
         if (d[1] == "vcpl") mv1 = d[2]; if (d[1] == "vcpl_senza_sposta") mv2 = d[2] }
