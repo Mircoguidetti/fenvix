@@ -1,0 +1,41 @@
+Verilator pronto in 0 s
+UGUALI: 120 cicli, seme 1, 13607 registri e 775 memorie; bit-ciclo stretti 8110056, liberi perché dipendono da X 281422944; nomi mai stretti 7077; solo in Verilator 115067; 118 s
+Verilator pronto in 0 s
+UGUALI: 100 cicli, seme 1, da zero, 13607 registri e 775 memorie; bit-ciclo stretti 241277500, liberi perché dipendono da X 0; nomi mai stretti 0; solo in Verilator 115067; 89 s
+Verilator pronto in 0 s
+UGUALI: 60 cicli, stato nuovo a caso ogni 1, seme 1: 863272 confronti di registri, memorie intere e uscite, 848 non confrontati (letture oltre la memoria); registri e memorie che cambiano almeno una volta 11690 su 14382; 72 s
+Verilator pronto in 0 s
+UGUALI: 60 cicli, stato nuovo a caso ogni 1, seme 2: 863195 confronti di registri, memorie intere e uscite, 925 non confrontati (letture oltre la memoria); registri e memorie che cambiano almeno una volta 11647 su 14382; 74 s
+Verilator pronto in 0 s
+UGUALI: 60 cicli, stato nuovo a caso ogni 1, seme 3: 863265 confronti di registri, memorie intere e uscite, 855 non confrontati (letture oltre la memoria); registri e memorie che cambiano almeno una volta 11713 su 14382; 67 s
+Verilator pronto in 0 s
+UGUALI: 60 cicli, stato nuovo a caso ogni 1, seme 4: 863218 confronti di registri, memorie intere e uscite, 902 non confrontati (letture oltre la memoria); registri e memorie che cambiano almeno una volta 11658 su 14382; 73 s
+Verilator pronto in 0 s
+UGUALI: 60 cicli, stato nuovo a caso ogni 1, seme 5: 863252 confronti di registri, memorie intere e uscite, 868 non confrontati (letture oltre la memoria); registri e memorie che cambiano almeno una volta 11687 su 14382; 85 s
+Verilator pronto in 0 s
+UGUALI: 100 cicli, stato nuovo a caso ogni 20, seme 1: 1440126 confronti di registri, memorie intere e uscite, 74 non confrontati (letture oltre la memoria); registri e memorie che cambiano almeno una volta 9516 su 14382; 48 s
+guasto 100
+Verilator pronto in 0 s
+DIVERSI: ciclo 2, dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain/routers/input_unit_0_from_9/input_buffer/tails_1: Verilator 1, interprete 12
+guasto 777
+Verilator pronto in 0 s
+DIVERSI: ciclo 1, dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_1/routers/input_unit_0_from_10/input_buffer/qs_4/maybe_full: Verilator 0, interprete 1
+guasto 5000
+Verilator pronto in 0 s
+UGUALI: 20 cicli, stato nuovo a caso ogni 1, seme 1: 287785 confronti di registri, memorie intere e uscite, 255 non confrontati (letture oltre la memoria); registri e memorie che cambiano almeno una volta 10639 su 14382; 28 s
+guasto 8805
+Verilator pronto in 0 s
+DIVERSI: ciclo 4, dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_11/routers/output_unit_2_to_14/states_4_c: Verilator 6, interprete 5
+guasto 12345
+Verilator pronto in 0 s
+UGUALI: 20 cicli, stato nuovo a caso ogni 1, seme 1: 287785 confronti di registri, memorie intere e uscite, 255 non confrontati (letture oltre la memoria); registri e memorie che cambiano almeno una volta 10639 su 14382; 26 s
+guasto 20000
+Verilator pronto in 0 s
+UGUALI: 20 cicli, stato nuovo a caso ogni 1, seme 1: 287785 confronti di registri, memorie intere e uscite, 255 non confrontati (letture oltre la memoria); registri e memorie che cambiano almeno una volta 10639 su 14382; 25 s
+guasto 30000
+Verilator pronto in 0 s
+UGUALI: 20 cicli, stato nuovo a caso ogni 1, seme 1: 287785 confronti di registri, memorie intere e uscite, 255 non confrontati (letture oltre la memoria); registri e memorie che cambiano almeno una volta 10639 su 14382; 33 s
+guasto 37303
+Verilator pronto in 0 s
+UGUALI: 20 cicli, stato nuovo a caso ogni 1, seme 1: 287785 confronti di registri, memorie intere e uscite, 255 non confrontati (letture oltre la memoria); registri e memorie che cambiano almeno una volta 10639 su 14382; 28 s
+MISURA_ALBERO: uscita 0, 876 s, picco della memoria di tutti i processi insieme 1.30 GB, picco della macchina 9.95 GB (campioni ogni 0,2 s)

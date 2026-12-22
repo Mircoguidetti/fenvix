@@ -28,8 +28,10 @@ for v in giusto senza-x senza-maschera; do
   "$LAV/prova_x-$v" "$LAV/gen/largo.fnxm" "$CICLI" > "$LAV/corsa-$v.log" 2>&1; r=$?
   echo "$v: uscita $r; $(head -2 "$LAV/corsa-$v.log" | tr '\n' ' ' | cut -c1-300)"
   if [ $v = giusto ]; then [ $r = 0 ] || esito=1; else [ $r != 0 ] || esito=1; fi
-done | tee "$LAV/prova_x.txt"
-grep -q '^giusto: uscita 0' "$LAV/prova_x.txt" && ! grep -q '^senza-.*: uscita 0;' "$LAV/prova_x.txt" || esito=1
+done > "$LAV/prova_x.txt"   # senza pipe: il ciclo non gira in una sotto-shell, così esito e exit valgono (revisore
+cat "$LAV/prova_x.txt"      # esterno del giro 8); e servono le tre righe, le due copie rotte fallite
+grep -q '^giusto: uscita 0;' "$LAV/prova_x.txt" && [ "$(grep -c '^senza-[a-z]*: uscita [1-9][0-9]*;' "$LAV/prova_x.txt")" -eq 2 ] \
+  || esito=1
 grep -h 'ingressi con X o Z' "$LAV/corsa-giusto.log" | tee -a "$LAV/prova_x.txt"
 echo "esito: $esito" | tee -a "$LAV/prova_x.txt"
 exit $esito

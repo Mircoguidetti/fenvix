@@ -1,0 +1,2 @@
+60 cicli, stato nuovo a caso ogni 10: 796020 confronti, 0 diversi (stato intero 14382, senza morti 13247)
+ciclo 21: DIVERSI ['dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_1/routers/input_unit_0_from_10/input_buffer/qs_4/maybe_full']

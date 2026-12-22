@@ -1,0 +1,16 @@
+--- k 12
+pezzi scritti; caselle [883, 246, 363, 451, 433, 371, 178, 353]; picco 467 MiB
+uguale: vcpl 4030
+uguale: vcpl_senza_sposta 4141
+uguale: vcpl_fpga 2363 3273 3536 2590 3619 3873 4030 3796
+uguale: istruzioni 302677
+uguale: istruzioni_core_piu_pieno 4017
+uguale: compilazione_fermata assente in tutti e due
+--- k 32
+pezzi scritti; caselle [883, 246, 363, 451, 433, 371, 178, 353]; picco 467 MiB
+uguale: vcpl 3319
+uguale: vcpl_senza_sposta 3319
+uguale: vcpl_fpga 1398 3319 2198 1449 2210 2376 2429 2210
+uguale: istruzioni 312114
+uguale: istruzioni_core_piu_pieno 1646
+uguale: compilazione_fermata assente in tutti e due

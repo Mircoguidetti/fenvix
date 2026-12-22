@@ -1,0 +1,9 @@
+# esegui_motore.py sul 3x3 di lr10 senza stato morto (8 FPGA), 22/12/2026. Ultima corsa: guasto messo apposta al ciclo 5.
+compilato: 8 FPGA, k 64, vcpl 2053 (per FPGA [2053, 1804, 1435, 1485, 1766, 1789, 1805, 1844]), parole scambiate 986, 146 s
+100 cicli, seme 1, stato a caso: 1326700 confronti, 0 diversi; registri e memorie che cambiano almeno una volta 5180 su 13247; 11 s
+compilato: 8 FPGA, k 64, vcpl 2053 (per FPGA [2053, 1804, 1435, 1485, 1766, 1789, 1805, 1844]), parole scambiate 986, 156 s
+200 cicli, seme 2, da zero con reset: 2653400 confronti, 0 diversi; registri e memorie che cambiano almeno una volta 2672 su 13247; 18 s
+compilato: 8 FPGA, k 32, vcpl 2283 (per FPGA [2283, 2192, 1381, 1486, 2174, 2142, 2193, 2233]), parole scambiate 986, 111 s
+200 cicli, seme 3, stato a caso: 2653400 confronti, 0 diversi; registri e memorie che cambiano almeno una volta 5381 su 13247; 20 s
+compilato: 8 FPGA, k 64, vcpl 2053 (per FPGA [2053, 1804, 1435, 1485, 1766, 1789, 1805, 1844]), parole scambiate 986, 127 s
+ciclo 5: DIVERSI 1: [('stato', 'dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain/routers/input_unit_0_from_9/input_buffer/qs_0/maybe_full')]
