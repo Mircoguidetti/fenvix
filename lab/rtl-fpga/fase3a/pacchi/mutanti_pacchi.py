@@ -1,0 +1,160 @@
+"""Mutanti dell'opzione pacchi (PIANO-PACCHI.md, prova 6): ogni mutante cambia una parte di compila_pacchi.py, delle
+parti nuove di a2/impacchetta.py o di a2/uguali.py, dentro questo processo (nessun file cambia), e prova_pacchi deve
+dire SBAGLIATO (o fermarsi con un errore) su almeno un caso. Prima di tutto la prova deve passare senza mutanti.
+Uso: /home/claude/strumenti/venv/bin/python -I mutanti_pacchi.py [N]   (N circuiti per prova, di difetto 150)
+Esce con 0 se tutti i mutanti sono presi, con 1 se uno sfugge, con 2 se la prova non passa senza mutanti.
+"""
+import contextlib
+import os
+import sys
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, QUI)
+import prova_pacchi as P  # noqa: E402
+
+CP, IP, U = P.CP, P.CP.IP, P.uguali
+
+
+@contextlib.contextmanager
+def cambia(modulo, nome, nuovo):
+    vecchio = getattr(modulo, nome)
+    setattr(modulo, nome, nuovo(vecchio))
+    try:
+        yield
+    finally:
+        setattr(modulo, nome, vecchio)
+
+
+def tutta(n):
+    P.prova_spenta(n)
+    P.prova_contatori(n)
+    P.casi_apposta()
+
+
+def m_dove_ignorato(v):          # pacchi per bus intero, ognuno nella FPGA del suo primo contatore
+    def imp(g, dove=None, escludi=frozenset(), ignora=frozenset()):
+        return v(g, None, escludi, ignora)
+    return imp
+
+
+def m_padroni_primo(v):           # senza il controllo: la FPGA del primo contatore
+    def pad(mappa, fpga_nome):
+        out = {}
+        for c, (p, j) in sorted(mappa.items(), key=lambda x: x[1]):
+            out.setdefault(p, fpga_nome[c])
+        return out
+    return pad
+
+
+@contextlib.contextmanager
+def a_cavallo():
+    """il mutante del revisore 01c/03c: pacchi per bus intero (dove ignorato) e ognuno nella FPGA del suo primo
+    contatore, senza il controllo di padroni_pacchi: deve prenderlo la prova della FPGA giusta."""
+    with cambia(IP, 'impacchetta', m_dove_ignorato), cambia(CP.MS, 'padroni_pacchi', m_padroni_primo):
+        yield
+
+
+def m_pacchi_in_zero(v):
+    return lambda mappa, fpga_nome: {p: 0 for p in v(mappa, fpga_nome)}
+
+
+def m_fpga_al_contrario(v):       # gruppi per FPGA dalla più alta
+    def gr(g, dove=None, escludi=frozenset(), ignora=frozenset()):
+        if dove is None:
+            return v(g, dove, escludi, ignora)
+        massimo = max(dove.values(), default=0)
+        return v(g, {c: massimo - q for c, q in dove.items()}, escludi, ignora)
+    return gr
+
+
+def m_uguali_senza_dove(v):
+    return lambda g, dove=None, escludi=frozenset(): v(g, None, escludi)
+
+
+def m_niente(v):
+    return lambda *a, **k: set()
+
+
+def m_divisione_libera(v):        # il secondo passo non fissa d0
+    def comp(f, F, divisione=None, **kw):
+        if callable(divisione) and getattr(divisione, '__name__', '') == 'divisione_fissa':
+            return v(f, F, divisione=None, **kw)
+        return v(f, F, divisione=divisione, **kw)
+    return comp
+
+
+def m_oggetto_ignorato(v):        # divisione data come oggetto: si rifà con KaHyPar
+    def comp(f, F, pacchi=False, **kw):
+        if 'divisione' in kw and not callable(kw['divisione']):
+            kw = dict(kw)
+            del kw['divisione']
+        return v(f, F, pacchi=pacchi, **kw)
+    return comp
+
+
+def m_spenta_catene(v):           # pacchi=False con le catene spente
+    def comp(f, F, pacchi=False, **kw):
+        if not pacchi:
+            kw = dict(kw, catene=False)
+        return v(f, F, pacchi=pacchi, **kw)
+    return comp
+
+
+def m_senza_impronta(v):          # pacchi=True senza il controllo dell'impronta: la divisione data si usa com'è
+    import dividi_fpga as DF
+    vera = DF.impronta
+
+    def comp(f, F, pacchi=False, **kw):
+        if not pacchi:
+            return v(f, F, pacchi=pacchi, **kw)
+        DF.impronta = lambda g: None
+        try:
+            div = kw.get('divisione')
+            if div is not None and not callable(div):
+                div.impronta = None
+            return v(f, F, pacchi=pacchi, **kw)
+        finally:
+            DF.impronta = vera
+    return comp
+
+
+MUTANTI = [
+    ('dove ignorato (pacchi a cavallo di FPGA)', IP, 'impacchetta', m_dove_ignorato),
+    ('a cavallo, nella FPGA del primo contatore, senza controllo', None, None, a_cavallo),
+    ('registri nuovi nella FPGA 0', CP.MS, 'padroni_pacchi', m_pacchi_in_zero),
+    ('FPGA in ordine al contrario', IP, 'gruppi', m_fpga_al_contrario),
+    ('uguali senza FPGA', U, 'attesi', m_uguali_senza_dove),
+    ('esclusione degli indirizzi tolta', CP, 'nell_indirizzo', m_niente),
+    ('non accettati non esclusi', CP, 'non_accettati', m_niente),
+    ('bus fuori regola non ignorati', CP, 'bus_ignorati', m_niente),
+    ('divisione non fissata', CP.CF, 'compila_fpga', m_divisione_libera),
+    ('divisione oggetto ignorata', CP, 'compila_fpga_pacchi', m_oggetto_ignorato),
+    ('spenta con catene spente', CP, 'compila_fpga_pacchi', m_spenta_catene),
+    ('controllo dell impronta tolto', CP, 'compila_fpga_pacchi', m_senza_impronta),
+]
+
+
+def main():
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 150
+    try:
+        tutta(n)
+    except Exception as e:          # noqa: BLE001
+        print(f'FERMO: la prova non passa senza mutanti: {type(e).__name__}: {e}')
+        sys.exit(2)
+    print('senza mutanti: la prova passa')
+    presi = 0
+    for nome, mod, attr, fn in MUTANTI:
+        with (fn() if mod is None else cambia(mod, attr, fn)):
+            try:
+                tutta(n)
+                esito = 'SFUGGE'
+            except Exception as e:  # noqa: BLE001
+                esito = f'PRESO  ({type(e).__name__}: {str(e)[:90]})'
+                presi += 1
+        print(f'{esito.split()[0]:6} {nome}  {esito[6:].strip()}', flush=True)
+    print(f'mutanti presi: {presi} su {len(MUTANTI)}')
+    sys.exit(0 if presi == len(MUTANTI) else 1)
+
+
+if __name__ == '__main__':
+    main()

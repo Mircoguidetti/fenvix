@@ -1,0 +1,61 @@
+# misura_giro14c.sh, convertitore di oggi (piano C; MISURATO 22/12/2026)
+== c14_x1_line_bit.sv
+  seme 3 modo v2: 0 differenze
+  seme 3 modo v0: 0 differenze
+  seme 5 modo v2: 0 differenze
+  seme 5 modo v0: 0 differenze
+== c14_x3_macro_bit.sv (solo le uscite, senza --public-flat-rw)
+  seme 3 modo v2: 0 differenze sulle uscite
+  seme 3 modo v0: 0 differenze sulle uscite
+  seme 5 modo v2: 0 differenze sulle uscite
+  seme 5 modo v0: 0 differenze sulle uscite
+== c14_x4_line_int_modulo.sv
+  seme 3 modo v2: 0 differenze
+  seme 3 modo v0: 0 differenze
+  seme 5 modo v2: 0 differenze
+  seme 5 modo v0: 0 differenze
+== c14_x5_line_int_contatore.sv
+  seme 3 modo v2: 0 differenze
+  seme 3 modo v0: 0 differenze
+  seme 5 modo v2: 0 differenze
+  seme 5 modo v0: 0 differenze
+== c14_d6a_line_ifndef.v
+ERRORE del convertitore: registro b: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --public-f
+== c14_d6b_senza_line.v
+ERRORE del convertitore: registro b: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --public-f
+== c14_d6c_line.v
+ERRORE del convertitore: registro b: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --public-f
+
+# misura_giro14c.sh, albero del commit d5f512aa (giro 14, prima del piano C; git archive)
+== c14_x1_line_bit.sv
+  seme 3 modo v2: DIFFERENZA: tick attivo 1 (tick base 2): registro r diverso: interprete 0x0, verilator 0x4
+  seme 3 modo v0: DIFFERENZA: tick attivo 1 (tick base 2): registro r diverso: interprete 0x0, verilator 0x4
+  seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): registro r diverso: interprete 0x0, verilator 0x4
+  seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): registro r diverso: interprete 0x0, verilator 0x4
+== c14_x3_macro_bit.sv (solo le uscite, senza --public-flat-rw)
+  seme 3 modo v2: DIFFERENZA: tick attivo 2 (tick base 4): uscita o1 diversa: interprete 0x2, verilator senza --public-flat-rw 0xb
+  seme 3 modo v0: DIFFERENZA: tick attivo 2 (tick base 4): uscita o1 diversa: interprete 0x2, verilator senza --public-flat-rw 0xb
+  seme 5 modo v2: DIFFERENZA: tick attivo 2 (tick base 4): uscita o1 diversa: interprete 0x5, verilator senza --public-flat-rw 0x1
+  seme 5 modo v0: DIFFERENZA: tick attivo 2 (tick base 4): uscita o1 diversa: interprete 0x5, verilator senza --public-flat-rw 0x1
+== c14_x4_line_int_modulo.sv
+  seme 3 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): registro u/t diverso: interprete 0x0, verilator 0x9
+  seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): registro u/t diverso: interprete 0x0, verilator 0x9
+  seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): registro u/t diverso: interprete 0x0, verilator 0x4
+  seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): registro u/t diverso: interprete 0x0, verilator 0x4
+== c14_x5_line_int_contatore.sv
+  seme 3 modo v2: DIFFERENZA: tick attivo 1 (tick base 2): registro n diverso: interprete 0x0, verilator 0x1
+  seme 3 modo v0: DIFFERENZA: tick attivo 1 (tick base 2): registro n diverso: interprete 0x0, verilator 0x1
+  seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): registro n diverso: interprete 0x0, verilator 0x1
+  seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): registro n diverso: interprete 0x0, verilator 0x1
+== c14_d6a_line_ifndef.v
+  seme 3 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
+  seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
+  seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
+  seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
+== c14_d6b_senza_line.v
+ERRORE del convertitore: registro b: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --public-f
+== c14_d6c_line.v
+  seme 3 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
+  seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
+  seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
+  seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5

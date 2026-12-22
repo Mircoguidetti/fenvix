@@ -41,12 +41,18 @@ def nome_pacco(prefisso, n):
     return f'{prefisso}/tl2axi4/count_pacco_{n}'
 
 
-def gruppi(g):
+def gruppi(g, dove=None, escludi=frozenset(), ignora=frozenset()):
     """Ritorna {prefisso: [[id dei contatori da 1 bit del registro 0], [... del registro 1], ...]} e i contatori più
-    larghi lasciati come sono. Controlla nomi e indici."""
+    larghi lasciati come sono. Controlla nomi e indici.
+    Per l'opzione del compilatore (fase3a/pacchi, PIANO-PACCHI.md passo 2), con i valori di difetto tutto come prima:
+      - ignora: nomi di registri che non si guardano affatto (né contatori né controlli: restano come sono);
+      - escludi: nomi di contatori da 1 bit che non si impacchettano (restano registri da 1 bit), dopo i controlli;
+      - dove: {nome del contatore: FPGA}; i contatori da 1 bit di un bus si dividono per FPGA, dalla più bassa alla
+        più alta, e dentro ogni FPGA si prendono in ordine di indice, 16 per volta; i registri nuovi del bus si
+        numerano di seguito in quest'ordine. Con dove=None una FPGA sola: come prima."""
     bus = {}
     for i, d in g.regs.items():
-        if CONTATORE not in d['nome']:
+        if CONTATORE not in d['nome'] or d['nome'] in ignora:
             continue
         m = NOME.fullmatch(d['nome'])
         if not m:
@@ -63,16 +69,19 @@ def gruppi(g):
         if sorted(b) != list(range(len(b))):
             mancano = sorted(set(range(max(b) + 1)) - set(b))
             raise ErroreA2(f'bus {pref}: indici mancanti {mancano[:5]}')
-        uno = [b[k] for k in range(len(b)) if g.regs[b[k]]['larghezza'] == 1]
+        uno = [b[k] for k in range(len(b)) if g.regs[b[k]]['larghezza'] == 1 and g.regs[b[k]]['nome'] not in escludi]
         larghi += [b[k] for k in range(len(b)) if g.regs[b[k]]['larghezza'] != 1]
-        out[pref] = [uno[s:s + LARGO] for s in range(0, len(uno), LARGO)]
+        per_fpga = {}
+        for c in uno:
+            per_fpga.setdefault(0 if dove is None else dove[g.regs[c]['nome']], []).append(c)
+        out[pref] = [xs[s:s + LARGO] for _q, xs in sorted(per_fpga.items()) for s in range(0, len(xs), LARGO)]
     return out, larghi
 
 
-def impacchetta(g):
+def impacchetta(g, dove=None, escludi=frozenset(), ignora=frozenset()):
     """g: un fnx.Fnx. Ritorna (h, mappa): h è il FNX-IR nuovo (fnx.Fnx), mappa è {nome del contatore: (nome del
-    registro nuovo, bit)}."""
-    grp, _ = gruppi(g)
+    registro nuovo, bit)}. dove, escludi, ignora: vedi gruppi (di difetto come prima)."""
+    grp, _ = gruppi(g, dove, escludi, ignora)
     pacchi = [(pref, n, ids) for pref, gs in grp.items() for n, ids in enumerate(gs)]
     dentro = {c for _, _, ids in pacchi for c in ids}
     # controlli: interno, next diretto, uscita, scrittura di memoria

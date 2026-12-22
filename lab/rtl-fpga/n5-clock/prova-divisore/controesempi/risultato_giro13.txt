@@ -83,3 +83,31 @@ ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diver
   seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
   seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
   seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x4, verilator 0x0
+
+# misura_giro13.sh, convertitore del piano C (giro 14, dopo d5f512aa; MISURATO 22/12/2026)
+== v_a1_esc_gen.v
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.t (e,2:13,2:15)): circt-veril
+== v_a2_esc_mod.v
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.t (e,4:116,4:118)): circt-ver
+== v_a3_macro.v
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.t (e,5:116,5:117)): circt-ver
+== v_a4_macro_gen.sv (solo le uscite, senza --public-flat-rw)
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.t (e,3:13,3:14)): circt-veril
+== v_a5_porta_ff.sv
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.t (e,4:90,4:92)): circt-veril
+== v_a6_sonda_porta_ff.sv
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.t (e,4:90,4:92)): circt-veril
+== v_a7_esc_ff.sv
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.t (e,4:118,4:120)): circt-ver
+== v_r1_esc_genmorto.v
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.u (e,2:13,2:15)): circt-veril
+== v_r2_macro_genmorto.v
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.u (e,3:13,3:14)): circt-veril
+== v_r3_esc_ff.sv
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.u (e,2:15,2:17)): circt-veril
+== v_r4_esc_genvivo.v (solo le uscite, senza --public-flat-rw)
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.u (e,2:13,2:15)): circt-veril
+== v_r5_sonda_porta_ff.sv
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.u (e,1:49,1:51)): circt-veril
+== v_r6_esc_attributo.sv
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: q.u (e,2:29,2:31)): circt-veril

@@ -1,0 +1,195 @@
+Prova a caso N5 (fuzz_n5.py), 22/12/2026, piano C dopo il giro 14: grammatica di fuzz_n5.py del giro 13; fuzz_nomi.py con le forme del giro 13 (ifdef VERILATOR, macro su due righe, `line).
+Verilator così com'è; confronto ciclo per ciclo nei modi v2 e v0, 200 tick attivi per modo, seme del banco 1.
+Comando: python3 -I fuzz_n5.py 2000 SEME 2 DIR e python3 -I fuzz_nomi.py 1000 SEME 2 DIR (corse del giro 14: 3 processi; FNX_CONVERTI=... per un altro converti.py).
+Corse del piano C: seme 1 (n1, h1) con il converti2.py di prima della correzione del nome con il percorso dell istanza (solo fermate in più, nessuna fermata D2/D6 con un nome con /); seme 2 (n2, h2) dopo.
+Esiti salvati in esiti/ (xz). Questo file lo scrive risultato_giro14.sh.
+
+== seme 1, convertitore del piano C (esiti/seme1_pianoC.jsonl.xz)
+2000 casi: accettato_DIVERSO 0, accettato_uguale 104, fermato 1896, errore 0
+costrutto | accettato_uguale | fermato
+++/-- su una variabile di 2 o 4 bit | 4 | 207
+++/-- su una variabile di 1 bit | 0 | 153
++=, -=, ^= | 2 | 389
+x = x + 1 (con =) | 69 | 1523
+variabile temporanea t = ... letta dopo | 66 | 1278
+assegnamento usato come espressione | 0 | 243
+<= e poi = sulla stessa variabile | 0 | 282
+funzione che scrive kg (chiamata) | 0 | 251
+always @* | 55 | 932
+discesa (negedge clk) | 35 | 780
+reset attivo alto (posedge rst) | 33 | 1247
+reset attivo basso (negedge rst_n) | 14 | 1089
+due clock usati | 72 | 1616
+if dentro il blocco | 78 | 1519
+registro senza valore iniziale | 37 | 810
+registro che tiene se stesso (r <= r) | 24 | 499
+sotto-modulo con parametro | 27 | 350
+sotto-modulo usato due volte | 8 | 280
+registro del sotto-modulo senza valore iniziale | 17 | 461
+tipo packed (struct o array) | 0 | 646
+variabile di stato scritta solo con = | 22 | 572
+memoria scritta solo con costanti | 0 | 88
+memoria scritta con dati | 6 | 105
+memoria con un elemento costante e uno con dati | 0 | 97
+memoria che tiene se stessa a mano | 8 | 90
+memoria scritta tutta insieme | 0 | 105
+memoria di un elemento | 10 | 95
+memoria nel sotto-modulo (costante per K = 0) | 6 | 206
+variabile scritta da una funzione con argomento output | 28 | 602
+registro dentro una interface | 0 | 600
+always_ff | 26 | 503
+commento con ; in una dichiarazione | 14 | 558
+più dichiarazioni sulla stessa riga | 10 | 256
+commento /* */ prima della dichiarazione con dentro il nome | 9 | 522
+identificatore con escape uguale al nome di un attributo | 3 | 127
+dichiarazione data da una macro | 2 | 88
+registro senza valore iniziale dichiarato dopo un altro sulla stessa riga | 4 | 100
+
+== seme 1, converti.py del commit 87351feb (giro 13), stessi casi (esiti/seme1_giro13.jsonl.xz, corsa del giro 13)
+2000 casi: accettato_DIVERSO 0, accettato_uguale 156, fermato 1844, errore 0
+costrutto | accettato_uguale | fermato
+++/-- su una variabile di 2 o 4 bit | 6 | 205
+++/-- su una variabile di 1 bit | 0 | 153
++=, -=, ^= | 2 | 389
+x = x + 1 (con =) | 103 | 1489
+variabile temporanea t = ... letta dopo | 94 | 1250
+assegnamento usato come espressione | 0 | 243
+<= e poi = sulla stessa variabile | 0 | 282
+funzione che scrive kg (chiamata) | 0 | 251
+always @* | 82 | 905
+discesa (negedge clk) | 51 | 764
+reset attivo alto (posedge rst) | 49 | 1231
+reset attivo basso (negedge rst_n) | 23 | 1080
+due clock usati | 114 | 1574
+if dentro il blocco | 116 | 1481
+registro senza valore iniziale | 51 | 796
+registro che tiene se stesso (r <= r) | 37 | 486
+sotto-modulo con parametro | 44 | 333
+sotto-modulo usato due volte | 20 | 268
+registro del sotto-modulo senza valore iniziale | 31 | 447
+tipo packed (struct o array) | 0 | 646
+variabile di stato scritta solo con = | 55 | 539
+memoria scritta solo con costanti | 0 | 88
+memoria scritta con dati | 6 | 105
+memoria con un elemento costante e uno con dati | 0 | 97
+memoria che tiene se stessa a mano | 10 | 88
+memoria scritta tutta insieme | 0 | 105
+memoria di un elemento | 12 | 93
+memoria nel sotto-modulo (costante per K = 0) | 7 | 205
+variabile scritta da una funzione con argomento output | 54 | 576
+registro dentro una interface | 0 | 600
+always_ff | 40 | 489
+commento con ; in una dichiarazione | 23 | 549
+più dichiarazioni sulla stessa riga | 14 | 252
+commento /* */ prima della dichiarazione con dentro il nome | 15 | 516
+identificatore con escape uguale al nome di un attributo | 3 | 127
+dichiarazione data da una macro | 2 | 88
+registro senza valore iniziale dichiarato dopo un altro sulla stessa riga | 4 | 100
+-- confronta.py: A = 87351feb, B = piano C
+casi accettati e DIVERSI in A: 0: []
+casi accettati e DIVERSI in B: 0: []
+
+== seme 2, convertitore del piano C (esiti/seme2_pianoC.jsonl.xz)
+2000 casi: accettato_DIVERSO 0, accettato_uguale 102, fermato 1898, errore 0
+costrutto | accettato_uguale | fermato
+++/-- su una variabile di 2 o 4 bit | 11 | 210
+++/-- su una variabile di 1 bit | 0 | 175
++=, -=, ^= | 5 | 425
+x = x + 1 (con =) | 66 | 1493
+variabile temporanea t = ... letta dopo | 54 | 1261
+assegnamento usato come espressione | 0 | 268
+<= e poi = sulla stessa variabile | 0 | 274
+funzione che scrive kg (chiamata) | 0 | 220
+always @* | 58 | 968
+discesa (negedge clk) | 31 | 775
+reset attivo alto (posedge rst) | 31 | 1183
+reset attivo basso (negedge rst_n) | 12 | 1016
+due clock usati | 58 | 1593
+if dentro il blocco | 63 | 1493
+registro senza valore iniziale | 33 | 783
+registro che tiene se stesso (r <= r) | 32 | 484
+sotto-modulo con parametro | 24 | 398
+sotto-modulo usato due volte | 12 | 282
+registro del sotto-modulo senza valore iniziale | 21 | 451
+tipo packed (struct o array) | 0 | 597
+variabile di stato scritta solo con = | 18 | 577
+memoria scritta solo con costanti | 0 | 99
+memoria scritta con dati | 7 | 119
+memoria con un elemento costante e uno con dati | 0 | 89
+memoria che tiene se stessa a mano | 5 | 109
+memoria scritta tutta insieme | 0 | 81
+memoria di un elemento | 5 | 94
+memoria nel sotto-modulo (costante per K = 0) | 2 | 248
+variabile scritta da una funzione con argomento output | 24 | 603
+registro dentro una interface | 0 | 599
+always_ff | 22 | 471
+commento con ; in una dichiarazione | 14 | 542
+più dichiarazioni sulla stessa riga | 1 | 236
+commento /* */ prima della dichiarazione con dentro il nome | 10 | 477
+identificatore con escape uguale al nome di un attributo | 2 | 124
+dichiarazione data da una macro | 2 | 73
+registro senza valore iniziale dichiarato dopo un altro sulla stessa riga | 0 | 99
+
+== totale convertitore del piano C (semi 1 e 2)
+4000 casi: accettato_DIVERSO 0, accettato_uguale 206, fermato 3794, errore 0
+
+== prova mirata sulla ricerca del nome (fuzz_nomi.py, 1000 casi per corsa; forme per esito)
+-- seme 1, convertitore del piano C (esiti/nomi_seme1_pianoC.jsonl.xz)
+1000 casi: accettato_DIVERSO 0, accettato_uguale 120, fermato 880, errore 0
+forma | accettato_DIVERSO | accettato_uguale | fermato | errore
+semplice | 0 | 18 | 162 | 0
+escape_attributo | 0 | 10 | 179 | 0
+escape_generate | 0 | 19 | 181 | 0
+escape | 0 | 17 | 176 | 0
+macro | 0 | 12 | 176 | 0
+commento_dich | 0 | 18 | 181 | 0
+commento_nome | 0 | 14 | 172 | 0
+ifdef_verilator | 0 | 16 | 157 | 0
+macro_due_righe | 0 | 12 | 162 | 0
+line | 0 | 15 | 178 | 0
+-- seme 1, convertitore del giro 14, commit d5f512aa (esiti/nomi_seme1_giro14_d5f512aa.jsonl.xz)
+1000 casi: accettato_DIVERSO 0, accettato_uguale 154, fermato 846, errore 0
+forma | accettato_DIVERSO | accettato_uguale | fermato | errore
+semplice | 0 | 52 | 128 | 0
+escape_attributo | 0 | 13 | 176 | 0
+escape_generate | 0 | 19 | 181 | 0
+escape | 0 | 18 | 175 | 0
+macro | 0 | 12 | 176 | 0
+commento_dich | 0 | 19 | 180 | 0
+commento_nome | 0 | 15 | 171 | 0
+ifdef_verilator | 0 | 18 | 155 | 0
+macro_due_righe | 0 | 16 | 158 | 0
+line | 0 | 15 | 178 | 0
+-- seme 1, converti.py del commit 87351feb (esiti/nomi_seme1_giro14_87351feb.jsonl.xz)
+1000 casi: accettato_DIVERSO 120, accettato_uguale 154, fermato 726, errore 0
+forma | accettato_DIVERSO | accettato_uguale | fermato | errore
+semplice | 32 | 52 | 96 | 0
+escape_attributo | 8 | 13 | 168 | 0
+escape_generate | 11 | 19 | 170 | 0
+escape | 10 | 18 | 165 | 0
+macro | 12 | 12 | 164 | 0
+commento_dich | 9 | 19 | 171 | 0
+commento_nome | 7 | 15 | 164 | 0
+ifdef_verilator | 40 | 18 | 115 | 0
+macro_due_righe | 38 | 16 | 120 | 0
+line | 62 | 15 | 116 | 0
+-- seme 2, convertitore del piano C (esiti/nomi_seme2_pianoC.jsonl.xz)
+1000 casi: accettato_DIVERSO 0, accettato_uguale 133, fermato 867, errore 0
+forma | accettato_DIVERSO | accettato_uguale | fermato | errore
+semplice | 0 | 20 | 163 | 0
+escape_attributo | 0 | 16 | 171 | 0
+escape_generate | 0 | 14 | 175 | 0
+escape | 0 | 11 | 151 | 0
+macro | 0 | 22 | 179 | 0
+commento_dich | 0 | 13 | 178 | 0
+commento_nome | 0 | 20 | 163 | 0
+ifdef_verilator | 0 | 15 | 163 | 0
+macro_due_righe | 0 | 17 | 159 | 0
+line | 0 | 22 | 175 | 0
+-- confronta.py: A = d5f512aa, B = piano C (seme 1)
+casi accettati e DIVERSI in A: 0: []
+casi accettati e DIVERSI in B: 0: []
+-- confronta.py: A = 87351feb, B = piano C (seme 1)
+casi accettati e DIVERSI in A: 120: [13, 24, 29, 31, 44, 47, 49, 55, 60, 62, 67, 68, 75, 76, 79, 81, 82, 92, 97, 104, 110, 112, 119, 133, 150, 153, 154, 167, 187, 196, 197, 199, 228, 236, 243, 244, 245, 252, 285, 289, 302, 318, 331, 346, 378, 379, 388, 406, 409, 411, 420, 434, 439, 440, 458, 466, 470, 486, 496, 498, 501, 508, 512, 521, 524, 530, 533, 541, 547, 560, 561, 569, 574, 576, 593, 594, 607, 626, 635, 690, 695, 711, 718, 732, 734, 739, 744, 762, 765, 773, 797, 799, 805, 813, 816, 836, 838, 843, 845, 854, 864, 865, 881, 882, 883, 887, 901, 902, 908, 909, 917, 934, 949, 963, 969, 975, 976, 978, 984, 985]
+  in B: fermato (tolto da circt-verilog): 120
+casi accettati e DIVERSI in B: 0: []

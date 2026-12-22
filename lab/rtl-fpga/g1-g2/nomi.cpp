@@ -14,8 +14,12 @@
 // - una memoria si legge dalla fotografia (fnxm_stato); **non si scrive**: il motore non ha una funzione C che scriva
 //   le memorie (motore.cpp, extern "C": solo fnxm_scrivi_v e fnxm_scrivi_c, che scrivono i registri dei core).
 //   Serve una funzione in più nel motore (dipendenza scritta in RISULTATI.md).
-// Un nome si cerca così com'è; se non c'è, con i `.` cambiati in `/` (nel FNX-IR i percorsi sono con `/`, nei banchi
-// SystemVerilog con `.`). Se le due forme danno due nomi diversi, la ricerca si ferma (nome ambiguo).
+// Tre elenchi di nomi separati, come nel FNX-IR (fnx.py: ingressi, uscite, stato): ingressi (fnxn_trova_in), uscite
+// (fnxn_trova_out) e stato, cioè registri e memorie (fnxn_trova). Così un ingresso, un'uscita e un registro possono
+// avere lo stesso nome, qualunque sia il nome (revisioni gstack dei giri 1 e 2, B1).
+// Nello stato un nome si cerca così com'è; se non c'è, con i `.` cambiati in `/` (nel FNX-IR i percorsi sono con `/`,
+// nei banchi SystemVerilog con `.`). Se le due forme danno due nomi diversi, la ricerca si ferma (nome ambiguo).
+// fnxn_trova_esatto cerca nello stato senza cambiare i `.` (il guscio generato, che ha i nomi esatti del FNX-IR).
 #include "nomi.h"
 
 #include <cstdint>
@@ -88,7 +92,8 @@ std::string da_hex(const std::string &h) {        // come motore.cpp: '-' = test
 
 struct Nomi {
     std::vector<Voce> voci;
-    std::map<std::string, int> indice;
+    std::map<std::string, int> indice[3];          // 0 = stato (registri e memorie), 1 = ingressi, 2 = uscite
+    static int elenco(int tipo) { return tipo == FNXN_IN ? 1 : tipo == FNXN_OUT ? 2 : 0; }
     long parole_stato = 0;
     int R = 0, ncore = 0;
     std::string errore;
@@ -100,8 +105,9 @@ struct Nomi {
         return p;
     }
     void aggiungi(Voce v) {
-        if (indice.count(v.nome)) throw Errore{"nome ripetuto nel file .fnxm: " + v.nome};
-        indice[v.nome] = (int)voci.size();
+        auto &ix = indice[elenco(v.tipo)];
+        if (ix.count(v.nome)) throw Errore{"nome ripetuto nel file .fnxm: " + v.nome};
+        ix[v.nome] = (int)voci.size();
         voci.push_back(std::move(v));
     }
 
@@ -141,9 +147,6 @@ struct Nomi {
                 for (long q = 0; q < m; q++) ps.push_back(posto(r));
                 v.ingresso.push_back(ps);
             }
-            // un ingresso e un registro possono avere lo stesso nome nel FNX-IR (tre insiemi separati, fnx.py): gli
-            // ingressi si cercano con il prefisso "in:" (revisione gstack del giro 1, B1)
-            v.nome = "in:" + v.nome;
             aggiungi(v);
         }
         for (int tipo : {FNXN_REG, FNXN_OUT}) {
@@ -163,9 +166,6 @@ struct Nomi {
                 v.offset = parole_stato;
                 parole_stato += v.np;
                 v.da_foto = tipo == FNXN_OUT;
-                // un'uscita e un registro possono avere lo stesso nome (uscita `out x %r` con %r registro x):
-                // la ricerca dà il registro, l'uscita si cerca con il prefisso "out:" (fnxn_trova)
-                if (tipo == FNXN_OUT) v.nome = "out:" + v.nome;
                 aggiungi(v);
             }
         }
@@ -197,17 +197,24 @@ struct Nomi {
         foto.resize((size_t)parole_stato);
     }
 
+    int trova_in(int quale, const std::string &nome) {
+        auto a = indice[quale].find(nome);
+        if (a != indice[quale].end()) return a->second;
+        errore = std::string(quale == 1 ? "ingresso" : quale == 2 ? "uscita" : "nome") + " sconosciuto: " + nome;
+        return -1;
+    }
     int trova(const std::string &nome) {
-        auto a = indice.find(nome);
+        auto &ix = indice[0];
+        auto a = ix.find(nome);
         std::string con_barre = nome;
         for (auto &c : con_barre) if (c == '.') c = '/';
-        auto b = indice.find(con_barre);
-        if (a != indice.end() && b != indice.end() && a->second != b->second) {
+        auto b = ix.find(con_barre);
+        if (a != ix.end() && b != ix.end() && a->second != b->second) {
             errore = "nome ambiguo: " + nome + " e " + con_barre + " sono due nomi diversi";
             return -1;
         }
-        if (a != indice.end()) return a->second;
-        if (b != indice.end()) return b->second;
+        if (a != ix.end()) return a->second;
+        if (b != ix.end()) return b->second;
         errore = "nome sconosciuto: " + nome;
         return -1;
     }
@@ -240,15 +247,18 @@ const char *fnxn_errore(void *n) { return ((Nomi *)n)->errore.c_str(); }
 int fnxn_quanti(void *n) { return (int)((Nomi *)n)->voci.size(); }
 
 int fnxn_trova(void *nn, const char *nome) { return ((Nomi *)nn)->trova(nome); }
+int fnxn_trova_esatto(void *nn, const char *nome) { return ((Nomi *)nn)->trova_in(0, nome); }
+int fnxn_trova_in(void *nn, const char *nome) { return ((Nomi *)nn)->trova_in(1, nome); }
+int fnxn_trova_out(void *nn, const char *nome) { return ((Nomi *)nn)->trova_in(2, nome); }
 
 // descrizione della voce i: tipo, larghezza, parole da 16 bit (per voce nelle memorie), profondità (memorie, altrimenti
-// 1) e nome (senza il prefisso "in:" degli ingressi e "out:" delle uscite); -1 se i è fuori lista
+// 1) e nome; -1 se i è fuori lista
 int fnxn_descrivi(void *nn, int i, int *tipo, int *w, int *np, int *prof, const char **nome) {
     Nomi *n = (Nomi *)nn;
     if (i < 0 || i >= (int)n->voci.size()) { n->errore = "voce fuori lista"; return -1; }
     const Voce &v = n->voci[i];
     *tipo = v.tipo; *w = v.w; *np = v.np; *prof = v.tipo == FNXN_MEM ? v.prof : 1;
-    *nome = v.nome.c_str() + (v.tipo == FNXN_OUT ? 4 : v.tipo == FNXN_IN ? 3 : 0);
+    *nome = v.nome.c_str();
     return 0;
 }
 
@@ -289,7 +299,7 @@ int fnxn_scrivi(void *nn, void *m, int i, const uint16_t *parole) {
     Nomi *n = (Nomi *)nn;
     if (i < 0 || i >= (int)n->voci.size()) { n->errore = "voce fuori lista"; return 1; }
     const Voce &v = n->voci[i];
-    if (v.tipo == FNXN_OUT) { n->errore = v.nome.substr(4) + ": è un'uscita, la calcola il Vcycle"; return 1; }
+    if (v.tipo == FNXN_OUT) { n->errore = v.nome + ": è un'uscita, la calcola il Vcycle"; return 1; }
     if (v.tipo == FNXN_MEM) {
         n->errore = v.nome + ": il motore non ha una funzione C per scrivere le memorie (serve fnxm_scrivi_m)";
         return 1;

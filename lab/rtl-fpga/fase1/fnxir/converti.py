@@ -270,11 +270,10 @@ def valori_iniziali_non_supportati(file_v, top, definizioni=()):
     sbagliate += [f"variabile di interface senza valore iniziale scritta in un blocco con fronte: {x}: circt-verilog "
                   f"la toglie come un registro e non ne tiene il valore iniziale (Q2d); spostarla in un modulo (Q5)"
                   for x in stato["interfacce"]]
-    # giro 10: 0 nei registri semplici senza valore iniziale (come la copia 0 di Verilator); quelli la cui
-    # dichiarazione non si trova restano al controllo sul testo MLIR
-    sonda = {"candidati": stato["candidati"], "array": stato["array"], "azzerare": stato["azzerare"],
-             "azzerati": [], "moduli": _nomi_moduli(albero), "originale": testo,
-             "lingua": lingua[1] if lingua else None}
+    # giro 14, piano C (regola di Mirco del 22/12: "Il giro 14 è l'ultimo. Se non è pulito, passa a C"): niente 0
+    # scritti nei file; tutti i registri senza valore iniziale restano al controllo sul testo MLIR (sonda del giro 9)
+    sonda = {"candidati": stato["candidati"], "array": stato["array"], "moduli": _nomi_moduli(albero),
+             "originale": testo, "lingua": lingua[1] if lingua else None}
     return trovati, zeri_su_segno + sbagliate, sonda
 
 
@@ -845,49 +844,10 @@ def mlir_da_verilog(file_v, top, definizioni=()):
             f"registro semplice nel corpo del modulo, o in un blocco initial (Q2, Q2e)")
     comando = [_strumento("circt-verilog"), "--ir-hw", "--mlir-print-debuginfo", "--mlir-print-ir-before=llhd-deseq",
                f"--top={top}"]
-    mappa, risultato = {}, None
-    if senza_iniziale and senza_iniziale["azzerare"]:
-        # giro 10: copie dei file del design con 0 nei registri semplici senza valore iniziale (stesse righe, stesso
-        # nome di file); le posizioni del MLIR si riportano subito ai file veri (posizioni_vere), così D2/D6 e i nomi
-        # (_nome_da_loc) leggono i file veri.
-        # Giro 14 (revisori del giro 13; decisione di Mirco del 22/12, "Correggo alla radice"): la posizione della
-        # dichiarazione viene dall'albero di Verilator, ma le copie le legge circt-verilog con il suo preprocessore
-        # (`ifdef VERILATOR`, `line, macro su più righe: lo 0 finiva in un altro posto). Dopo ogni conversione si
-        # controlla nel testo di circt-verilog stesso che ogni 0 sia arrivato al suo registro (zeri_arrivati); le
-        # voci il cui 0 non è arrivato tornano alla sonda e le copie si rifanno senza di loro; se lo 0 è finito su
-        # un'altra variabile, o le voci non si stabilizzano, si rifà tutto senza copie.
-        base_candidati = list(senza_iniziale["candidati"])
-        azzerare, non_arrivati = list(senza_iniziale["azzerare"]), []
-        for _giro in range(3):
-            copie, azzerati, mancati, mappa_giro = copie_con_zeri(azzerare, file_v, top, definizioni)
-            if not azzerati:
-                break
-            try:
-                # giro 11: le copie con gli zeri possono non piacere a circt-verilog anche se il design è giusto:
-                # si rifà senza copie (sotto), e le voci tornano alla sonda (registri_diversi_da_zero)
-                hw_c, prima_c = _esegui([*comando, *_argomenti_circt_verilog(file_v, definizioni)[:-len(file_v)],
-                                         *copie], con_stderr=True)
-            except ErroreConversione:
-                break
-            prima_c = posizioni_vere(prima_c, mappa_giro)
-            mancanti, altrove = zeri_arrivati(prima_c, [(v, 0) for v in azzerati], senza_iniziale["moduli"])
-            if altrove:
-                break
-            if not mancanti:
-                risultato = (posizioni_vere(hw_c, mappa_giro), prima_c)
-                mappa = mappa_giro
-                senza_iniziale["azzerati"] = azzerati
-                senza_iniziale["candidati"] = base_candidati + non_arrivati + mancati
-                break
-            non_arrivati += mancanti
-            azzerare = [v for v in azzerare if not any(v is m for m in mancanti)]
-        if risultato is None:
-            # (se circt-verilog rifiuta anche i file veri, il messaggio è quello dei file veri)
-            senza_iniziale["azzerati"] = []
-            senza_iniziale["candidati"] = base_candidati + list(senza_iniziale["azzerare"])
-    if risultato is None:
-        mappa = {}
-        risultato = _esegui([*comando, *_argomenti_circt_verilog(file_v, definizioni)], con_stderr=True)
+    # giro 14, piano C: si convertono sempre i file veri (dal giro 10 al giro 14 il convertitore scriveva 0 in copie
+    # dei file nella posizione data da Verilator; con `ifdef VERILATOR`, `line, macro su più righe e tipi a 2 stati
+    # lo 0 finiva in un altro posto e cambiava il circuito: revisori dei giri 13 e 14)
+    risultato = _esegui([*comando, *_argomenti_circt_verilog(file_v, definizioni)], con_stderr=True)
     hw, prima_di_deseq = risultato
     _ferma_se_cicli(prima_di_deseq)
     pulito, tolte = togli_coroutine_vuote(hw)
@@ -986,15 +946,13 @@ def stato_senza_iniziale(albero, per_indirizzo):
     nella dichiarazione. circt-verilog 1.165 toglie un registro senza valore iniziale che può valere solo una
     costante o tenere se stesso (`if (c) q <= 4;`, `if (r) q <= 3; else q <= q;` con reset asincrono, `if (c) t = 4;`
     con t letta al fronte dopo, `if (c) setv(t, 4)`) e mette la costante anche prima della prima scrittura, dove
-    Verilator dà X (0 nella copia 0). Dal giro 10 (decisione di Mirco del 20/12): invece di cercare le forme, il
-    convertitore scrive il valore 0 (come la copia 0 di Verilator) in ogni registro semplice senza valore iniziale;
-    con un valore iniziale circt-verilog tiene il registro, o lo sostituisce con il valore iniziale, che è 0
-    (MISURATO). Restituisce un dizionario:
-    - "azzerare": variabili del modulo (anche in un blocco generate, anche porte) di tipo intero o enum, senza valore
-      iniziale, scritte in un blocco con fronte e in nessun altro posto: si dà loro 0 (testo_con_valori_iniziali);
-    - "candidati": le altre variabili del modulo senza valore iniziale scritte in un blocco con fronte, di tipo
-      intero, enum o packed (tipi packed, o scritte anche fuori da un blocco con fronte): controllo sul testo MLIR,
-      registri_diversi_da_zero;
+    Verilator dà X (0 nella copia 0). Dal giro 10 al giro 14 il convertitore scriveva 0 nei registri semplici in
+    copie dei file; dal giro 14 (piano C, regola di Mirco del 22/12) non più: tutti restano al controllo sul testo
+    MLIR. Restituisce un dizionario:
+    - "candidati": le variabili del modulo (anche in un blocco generate, anche porte) senza valore iniziale scritte
+      in un blocco con fronte (anche come argomento `output` di una funzione), di tipo intero, enum o packed:
+      controllo sul testo MLIR, registri_diversi_da_zero (la sonda scrive il suo valore con `initial`, o nella
+      dichiarazione per le variabili scritte solo da `always_ff`, modo "dichiarazione");
     - "array": array unpacked del modulo senza valore iniziale scritti in un blocco con fronte (memorie): per un array
       il valore iniziale non si può dare (circt-verilog lo perde, MISURATO), si controlla che circt-verilog lo tenga
       (memorie_tolte);
@@ -1003,7 +961,7 @@ def stato_senza_iniziale(albero, per_indirizzo):
       interface, Q2d)."""
     _blocchi, variabili = _contesto(albero)
     scritte = _scritture(albero)
-    risultato = {"azzerare": [], "candidati": [], "array": [], "interfacce": []}
+    risultato = {"candidati": [], "array": [], "interfacce": []}
     visti = set()
     for n in _nodi(albero):
         if n.get("type") != "VAR" or n.get("addr") in visti:
@@ -1026,19 +984,11 @@ def stato_senza_iniziale(albero, per_indirizzo):
         if tipo == "UNPACKARRAYDTYPE":
             voce["elementi"] = _elementi(per_indirizzo, n)
             risultato["array"].append(voce)
-        elif tipo in ("BASICDTYPE", "ENUMDTYPE") and w <= {"fronte", "fronte_ff"}:
-            if "fronte_ff" not in w:
-                # `initial NOME = 0;` dopo la dichiarazione (anche per le porte: Q2d, circt-verilog perde il valore
-                # iniziale nella dichiarazione di una porta)
-                risultato["azzerare"].append(voce)
-            elif n.get("varType") == "VAR" and tipo == "BASICDTYPE":
-                # `always_ff` vieta l'initial: valore nella dichiarazione
-                voce["modo"] = "dichiarazione"
-                risultato["azzerare"].append(voce)
-            else:
-                # porta o enum scritti da `always_ff`: resta al controllo sul testo MLIR
-                risultato["candidati"].append(voce)
         elif tipo in _TIPI_REGISTRO:
+            if tipo in ("BASICDTYPE", "ENUMDTYPE") and w <= {"fronte", "fronte_ff"} and "fronte_ff" in w \
+                    and n.get("varType") == "VAR" and tipo == "BASICDTYPE":
+                # `always_ff` vieta l'initial: la sonda scrive il suo valore nella dichiarazione
+                voce["modo"] = "dichiarazione"
             risultato["candidati"].append(voce)
     for k in risultato:
         if k != "interfacce":
@@ -1355,7 +1305,7 @@ def registri_diversi_da_zero(sonda, moduli, top):
     1) Per ogni candidato si cerca il registro nel suo modulo, in ogni hw.module che viene da quel modulo (uno per
     insieme di parametri), con il nome come lo scrive circt-verilog (prefisso del blocco generate): non nel testo
     intero, dove un nome uguale in un altro modulo lo nasconderebbe (rilettura del giro 8, MISURATO).
-    2) Per i candidati spariti in almeno un hw.module, sonda: lo stesso testo (con gli 0 dati agli altri) con
+    2) Per i candidati spariti in almeno un hw.module, sonda: lo stesso testo con
     `initial NOME = type(NOME)'(1);` dopo la dichiarazione (con un valore iniziale diverso dal valore di reset e da
     quello scritto circt-verilog non toglie il registro, MISURATO; il valore 1 tiene il registro anche quando vale
     solo 0, per esempio reset a 0 che tiene se stesso), gli stessi passi, e in ogni hw.module dove era sparito i
@@ -1380,7 +1330,7 @@ def registri_diversi_da_zero(sonda, moduli, top):
     def sonda_con(valore):
         import tempfile
         nuovo, _fatte, _mancate, _ins = _inserisci_iniziali(
-            sonda["originale"], [(c, valore) for c, _d in da_sondare] + [(v, 0) for v in sonda["azzerati"]])
+            sonda["originale"], [(c, valore) for c, _d in da_sondare])
         testo = ("`begin_keywords \"" + sonda["lingua"] + "\"\n" if sonda["lingua"] else "") + nuovo
         try:
             with tempfile.TemporaryDirectory(prefix="fnx_sonda_") as tmp:
@@ -1390,8 +1340,7 @@ def registri_diversi_da_zero(sonda, moduli, top):
                 hw, prima = _esegui([_strumento("circt-verilog"), "--ir-hw", "--mlir-print-ir-before=llhd-deseq",
                                      f"--top={top}", f], con_stderr=True)
             # giro 14: la sonda vale solo se i valori scritti sono arrivati ai loro registri (zeri_arrivati)
-            mancanti, altrove = zeri_arrivati(
-                prima, [(c, valore) for c, _d in da_sondare] + [(v, 0) for v in sonda["azzerati"]], sonda["moduli"])
+            mancanti, altrove = zeri_arrivati(prima, [(c, valore) for c, _d in da_sondare], sonda["moduli"])
             if mancanti or altrove:
                 return None
             return _moduli_hw(_hw_per_moduli(togli_coroutine_vuote(hw)[0]))
@@ -1426,126 +1375,6 @@ def registri_diversi_da_zero(sonda, moduli, top):
                     restano.append(c)
                     break
     return sorted({f"{c['modulo']}.{c['nome']} ({c['loc']})" for c in restano})
-
-
-_CARTELLE_ZERI = []
-
-
-def _albero_dei_file(file_v, top, definizioni):
-    """Albero finale di Verilator letto dai file del design così come sono (non dal testo preprocessato), con le
-    posizioni nei file veri: (albero, {lettera del file: percorso vero})."""
-    import json
-    import tempfile
-    base = os.environ.get("FNX_STRUMENTI", "/home/claude/strumenti")
-    cartelle = sorted({os.path.dirname(os.path.abspath(x)) for x in file_v})
-    with tempfile.TemporaryDirectory(prefix="fnx_vlf_") as tmp:
-        _esegui([os.path.join(base, "inst", "bin", "verilator"), "--json-only", "--dump-tree-json", "-Wno-fatal",
-                 "-Wno-lint", "-Wno-style", "--top-module", top, "-Mdir", tmp, *[f"-I{c}" for c in cartelle],
-                 *[f"-D{d}" for d in definizioni], *file_v])
-        finali = [x for x in os.listdir(tmp) if x.endswith(".tree.json")
-                  and not re.search(r"_\d{3}_[\w-]+\.tree\.json$", x)]
-        if len(finali) != 1:
-            raise ErroreConversione(f"Verilator --json-only (file del design): atteso un albero finale, trovati "
-                                    f"{sorted(finali)}")
-        with open(os.path.join(tmp, finali[0])) as f:
-            albero = json.load(f)
-        with open(os.path.join(tmp, finali[0]).replace(".tree.json", ".tree.meta.json")) as f:
-            meta = json.load(f).get("files", {})
-    return albero, {k: os.path.realpath(str(v.get("realpath", ""))) for k, v in meta.items()}
-
-
-def copie_con_zeri(voci, file_v, top, definizioni):
-    """Giro 10: copie dei file del design con il valore iniziale 0 per ogni voce (registro semplice senza valore
-    iniziale, stato_senza_iniziale), scritto con _inserisci_iniziali sulla riga della dichiarazione: le righe non
-    cambiano e il nome del file resta lo stesso; le colonne dopo un inserimento sulla stessa riga cambiano, e
-    mlir_da_verilog le riporta al file vero con la mappa restituita (posizioni_vere). La dichiarazione si cerca nell'albero di Verilator letto dai file veri (_albero_dei_file), con lo stesso
-    modulo e lo stesso nome (prefisso del blocco generate compreso), e deve essere una sola e stare in uno dei file
-    dati (non in un file incluso: la copia non verrebbe letta). Le voci che non si trovano così restano al controllo
-    sul testo MLIR (registri_diversi_da_zero). Restituisce (file da dare a circt-verilog, voci messe, voci no,
-    {copia: (file vero, {riga da 1: [(colonna da 0 in byte, lunghezza)]})} per posizioni_vere)."""
-    import atexit
-    import shutil
-    import tempfile
-    albero, file_di = _albero_dei_file(file_v, top, definizioni)
-    per_indirizzo = {n["addr"]: n for n in _nodi(albero) if "addr" in n}
-    _b, variabili = _contesto(albero)
-    posti = {}
-    for addr, (modulo, prefisso) in variabili.items():
-        n = per_indirizzo.get(addr, {})
-        nome = prefisso + n.get("origName", n.get("name", "?"))
-        posti.setdefault((modulo, nome), set()).add(str(n.get("loc", "")))
-    veri = {os.path.realpath(os.path.abspath(x)): x for x in file_v}
-    per_file, mancate = {}, []
-    for v in voci:
-        luoghi = posti.get((v["modulo"], v["nome"]), set())
-        m = re.fullmatch(r"([a-z]+),(\d+:\d+,\d+:\d+)", next(iter(luoghi))) if len(luoghi) == 1 else None
-        if not m or file_di.get(m.group(1)) not in veri:
-            mancate.append(v)
-            continue
-        per_file.setdefault(file_di[m.group(1)], []).append(dict(v, loc=f"x,{m.group(2)}"))
-    if not _CARTELLE_ZERI:
-        _CARTELLE_ZERI.append(tempfile.mkdtemp(prefix="fnx_zeri_"))
-        atexit.register(shutil.rmtree, _CARTELLE_ZERI[0], True)
-    copie, messe, mappa = [], [], {}
-    for k, x in enumerate(file_v):
-        vero = os.path.realpath(os.path.abspath(x))
-        if vero not in per_file:
-            copie.append(x)
-            continue
-        with open(x, encoding="utf-8", errors="surrogateescape") as f:
-            testo = f.read()
-        nuovo, fatte, no, inseriti = _inserisci_iniziali(testo, [(v, 0) for v in per_file[vero]])
-        mancate += [v for v in voci if any(v["modulo"] == c["modulo"] and v["nome"] == c["nome"] for c in no)]
-        messe += [v for v in voci if any(v["modulo"] == c["modulo"] and v["nome"] == c["nome"] for c in fatte)]
-        cartella = tempfile.mkdtemp(prefix=f"{k}_", dir=_CARTELLE_ZERI[0])
-        copia = os.path.join(cartella, os.path.basename(x))
-        with open(copia, "w", encoding="utf-8", errors="surrogateescape") as f:
-            f.write(nuovo)
-        copie.append(copia)
-        # colonne in byte, come le conta CIRCT (_nome_da_loc)
-        righe = testo.split("\n")
-        spost = {}
-        for rr, cc, frase in inseriti:
-            spost.setdefault(rr + 1, []).append(
-                (len(righe[rr][:cc].encode("utf-8", errors="surrogateescape")), len(frase.encode("utf-8"))))
-        mappa[copia] = (os.path.abspath(x), {r: sorted(v) for r, v in spost.items()})
-    return copie, messe, mancate, mappa
-
-
-def _colonna_vera(colonna, inseriti):
-    """Colonna (da 1, in byte) nel file vero di un punto a `colonna` nella copia, con inseriti = [(colonna da 0 nel
-    file vero, lunghezza)] ordinati; un punto dentro un testo inserito va al punto dell'inserimento."""
-    i, spostamento = colonna - 1, 0
-    for cc, lung in inseriti:
-        if i >= cc + spostamento + lung:
-            spostamento += lung
-        elif i >= cc + spostamento:
-            return cc + 1
-        else:
-            break
-    return i - spostamento + 1
-
-
-def posizioni_vere(testo, mappa):
-    """Il testo (MLIR o messaggio) con le posizioni "copia":riga:colonna riportate al file vero (nome e colonna:
-    giro 10, il testo inserito spostava le colonne dei nomi dichiarati dopo sulla stessa riga, e D2/D6 leggeva la
-    forma di un'altra variabile) e ogni altra citazione del percorso della copia sostituita con quello vero."""
-    if not mappa:
-        return testo
-    # circt-verilog scrive il percorso relativo alla cartella di lavoro (MISURATO: "../../../tmp/..."): si
-    # riconoscono le due forme e si rimette il file vero nella stessa forma
-    forme = {}
-    for copia, (vero, spost) in mappa.items():
-        forme[copia] = (vero, spost)
-        forme[os.path.relpath(copia)] = (os.path.relpath(vero), spost)
-    nomi = "|".join(re.escape(c) for c in sorted(forme, key=len, reverse=True))
-
-    def una(m):
-        vero, spost = forme[m.group(1)]
-        r, c = int(m.group(2)), int(m.group(3))
-        return f'"{vero}":{r}:{_colonna_vera(c, spost.get(r, []))}'
-    testo = re.sub(rf'"({nomi})":(\d+):(\d+)', una, testo)
-    return re.sub(nomi, lambda m: forme[m.group(0)][0], testo)
 
 
 def _elementi_per_nome(pulito):

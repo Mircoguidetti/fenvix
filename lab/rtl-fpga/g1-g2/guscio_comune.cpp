@@ -106,8 +106,9 @@ std::string sha256(const std::string &s) {
 
 bool trova(Guscio *g, Porta &p, const char *nome, int w, int tipo_atteso) {
     p.nome = nome; p.w = w;
-    std::string chiave = (tipo_atteso == FNXN_OUT ? "out:" : tipo_atteso == FNXN_IN ? "in:" : "") + std::string(nome);
-    int i = fnxn_trova(g->n, chiave.c_str());
+    // nomi esatti del FNX-IR, ognuno nel suo elenco (nessun cambio dei `.`: revisione gstack del giro 2, B1)
+    int i = tipo_atteso == FNXN_IN ? fnxn_trova_in(g->n, nome) : tipo_atteso == FNXN_OUT ? fnxn_trova_out(g->n, nome)
+                                                                                  : fnxn_trova_esatto(g->n, nome);
     if (i < 0) { g->errore = std::string("porta ") + nome + ": " + fnxn_errore(g->n); return false; }
     int tipo, ww, np, prof;
     const char *nn;

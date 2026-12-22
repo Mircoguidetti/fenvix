@@ -72,7 +72,7 @@ scambi=$(head -1 "$LAV/gen2/guscio_picorv32.txt" | grep -oE 'scambi [0-9]+' | cu
 [ "${scambi:-0}" -gt 0 ] || e=1
 # ritardo: fermato dal controllo del banco, non da un altro errore
 [ "$(rc ritardo-porte)" != 0 ] && grep -q "G0 base: ERRORE" "$LAV/corsa-ritardo-porte.log" || e=1
-# rotto: la corsa finisce (il bit è dentro il reset per `impronta`) e le impronte di tutte le uscite cambiano
+# rotto: la corsa finisce (il bit rotto è in trace_data, che `impronta` e `tutto` non leggono) e `tutto` o `altre` cambia
 [ "$(rc rotto-porte)" = 0 ] && [ -n "$(imp rotto-porte tutto)" ] && [ -n "$(imp rotto-porte altre)" ] || e=1
 [ "$(imp rtl-porte tutto)/$(imp rtl-porte altre)" != "$(imp rotto-porte tutto)/$(imp rotto-porte altre)" ] || e=1
 [ "$(rc gus-base)" = 0 ] && grep -q "G0 base: OK" "$LAV/corsa-gus-base.log" || e=1
