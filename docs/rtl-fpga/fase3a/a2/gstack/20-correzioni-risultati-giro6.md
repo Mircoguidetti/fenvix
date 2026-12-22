@@ -51,3 +51,12 @@ nell'awk (lo prova `a2/prova_verdetto.sh` su `verdetto.py`, che fa fede).
 false`; revisore esterno della skill assente) e `21b-revisore-esterno-risultati.md` (revisore esterno nuovo): 0
 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO ciascuno, lo stesso: "oggi +3,4 % a k 80" era troncato, 6294/6084 = +3,45 % →
 scritto **+3,5 %**. Nessun esito cambia (s3 k 80 pesante regge con 3,4 o 3,5).
+
+## Giro 9 (22/12/2026): PULITO, nessun rilievo
+
+`22c-review-risultati.md` (gstack `review` full, `--all-specialists`, specialisti applicati dal revisore; revisore
+esterno della skill assente) e `22b-revisore-esterno-risultati.md` (revisore esterno nuovo): 0 rilievi in ogni
+classe. I 4 rumori d'ordine rifatti: +15,7 %, +13,3 %, +3,5 %, +14,7 %, tutti arrotondati allo stesso modo.
+
+Riepilogo dei giri sui risultati: giri 1-5 puliti; giro 6 NON PULITO (1 ALTO, 1 BASSO); giro 7 pulito (2 BASSI);
+giro 8 pulito (1 BASSO); giro 9 pulito, zero rilievi. Lavoro finito.
