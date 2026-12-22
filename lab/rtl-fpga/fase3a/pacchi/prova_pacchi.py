@@ -187,7 +187,11 @@ def fpga_giusta(f, doc, info, F):
     pacchi = {}
     for c, (pacco, _j) in p['mappa'].items():
         pacchi.setdefault(pacco, set()).add(fn[c])
+    if set(p['fpga_pacco']) != set(pacchi):             # info['pacchi']['fpga_pacco'] dice il vero (12b B2)
+        raise Sbagliato(f"fpga_pacco: registri {sorted(set(p['fpga_pacco']) ^ set(pacchi))[:3]} in più o mancanti")
     for pacco, fs in pacchi.items():
+        if p['fpga_pacco'][pacco] != next(iter(fs)):
+            raise Sbagliato(f"fpga_pacco di {pacco}: {p['fpga_pacco'][pacco]}, i suoi contatori in {fs}")
         if len(fs) != 1:
             raise Sbagliato(f'{pacco}: contatori in FPGA {sorted(fs)} in d0')
         if pacco not in doc['registri']:
@@ -380,7 +384,8 @@ def prova_spenta(n):
 
 def prova_contatori(n):
     conti = {'compilati': 0, 'pacchi': 0, 'bus_divisi': 0, 'lasciati': 0, 'nell_indirizzo': 0, 'non_accettati': 0,
-             'bus_ignorati': 0, 'con_catene': 0, 'interni': 0, 'zeri': 0, 'doppi': 0, 'fuori_regola': 0, 'alfa': 0}
+             'bus_ignorati': 0, 'con_catene': 0, 'interni': 0, 'zeri': 0, 'doppi': 0, 'fuori_regola': 0, 'alfa': 0,
+             'next_diretto': 0}
     import re
     per_f = {}                            # F -> (compilati, registri nuovi): l'opzione deve impacchettare a ogni F
     for s in range(n):
@@ -395,6 +400,8 @@ def prova_contatori(n):
         conti['zeri'] += sum(1 for n in nomi if re.fullmatch(r'.+/tl2axi4/count_0[0-9]+', n))
         conti['doppi'] += sum(1 for n in nomi if n.endswith('/tl2axi4/count_0') and n[:-2] in nomi)
         conti['fuori_regola'] += sum(1 for n in nomi if 'tl2axi4/count' in n and not CP.IP.NOME.fullmatch(n))
+        conti['next_diretto'] += sum(1 for d in f.regs.values()
+                                     if 'tl2axi4/count' in d['nome'] and 'tl2axi4/count' in f.regs.get(d['next'], {}).get('nome', ''))
         try:
             info = una(f, F, k, L, s, modo, catene, solo, alfa=alfa)
         except Sbagliato as e:
@@ -421,7 +428,7 @@ def prova_contatori(n):
         for F, (c, q) in sorted(per_f.items()):
             if 2 * q < c:
                 raise Sbagliato(f'prova 3, F {F}: {q} registri nuovi su {c} circuiti compilati')
-        for x in ('bus_divisi', 'con_catene', 'interni', 'zeri', 'doppi', 'fuori_regola', 'alfa'):
+        for x in ('bus_divisi', 'con_catene', 'interni', 'zeri', 'doppi', 'fuori_regola', 'alfa', 'next_diretto'):
             if conti[x] == 0:
                 raise Sbagliato(f'prova 3: nessun caso di {x}')
     conti['per_F'] = per_f
