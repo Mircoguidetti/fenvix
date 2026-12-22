@@ -81,6 +81,18 @@ GUASTI = {
         "if (!(w_d[0] && (p_scrittura_in_corso && !(ps == P_LIBERO && pcis_awvalid)) && e_avvio(ind_addr))) os <= O_PORTA;"),
     'avvio: bit 31 non guardato (registri dei core con i bit bassi a 1 rifiutati)': (
         C, "return a[31] && a[3:0] == 4'd1;", "return a[3:0] == 4'd1;"),
+    'avvio: bit bassi non guardati (tutti i registri della macchina rifiutati)': (
+        C, "return a[31] && a[3:0] == 4'd1;", "return a[31];"),
+    'avvio: guardato solo il bit 0 (errori rifiutati)': (C, "return a[31] && a[3:0] == 4'd1;", "return a[31] && a[0];"),
+    'avvio diretto: rifiutati tutti i registri della macchina': (
+        C, "if (!(p_scrittura_in_corso && e_avvio(32'h8000_0000 | 32'(aw_a[5:2])))) os <= O_PORTA;",
+        "if (!p_scrittura_in_corso) os <= O_PORTA;"),
+    'avvio indiretto: rifiutati tutti i registri della macchina': (
+        C, "if (!(w_d[0] && p_scrittura_in_corso && e_avvio(ind_addr))) os <= O_PORTA;",
+        "if (!(w_d[0] && p_scrittura_in_corso && ind_addr[31])) os <= O_PORTA;"),
+    'lettura diretta di avvio rifiutata durante il PCIS': (
+        C, "              o_cmd_lettura <= 1'b0;\n              os <= O_PORTA;",
+        "              o_cmd_lettura <= 1'b0;\n              if (!(p_scrittura_in_corso && e_avvio(32'h8000_0000 | 32'(ar_a[5:2])))) os <= O_PORTA;"),
     'avvio indiretto: rifiutata anche la lettura': (
         C, "if (!(w_d[0] && p_scrittura_in_corso && e_avvio(ind_addr))) os <= O_PORTA;",
         "if (!(p_scrittura_in_corso && e_avvio(ind_addr))) os <= O_PORTA;"),
