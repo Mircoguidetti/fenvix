@@ -119,6 +119,9 @@ def matrice(nome):
     for r in righe_file:
         x = r.split()
         if len(x) >= 2:
+            if x[0] in v and (x[0].startswith('coppie_da_') or x[0] in ('vcpl', 'vcpl_senza_sposta')):
+                print(f'MANCA: la riga {x[0]} c\'è due volte in {nome}')
+                sys.exit(2)
             v[x[0]] = x[1:]
     for o in range(8):
         if f'coppie_da_{o}' not in v or len(v[f'coppie_da_{o}']) != 8:

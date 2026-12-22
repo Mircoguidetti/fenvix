@@ -156,7 +156,7 @@ def corpo():
         if r.returncode != 2 or 'altro FNX-IR' not in r.stdout:
             errore(f'misura non si ferma con la divisione di un altro FNX-IR: {r.returncode} {r.stdout[-200:]}')
     else:
-        print('KaHyPar non c\'è: parte 5 saltata')
+        errore('KaHyPar non c\'è (/home/claude/strumenti/venv/bin/python): parte 5 non provata')
 
 
 if __name__ == '__main__':
