@@ -37,7 +37,7 @@ case "\$*" in
      echo running > $T/stato; echo i-0finto;;
   *run-instances*subnet-b*) [ -f $T/b_piena ] && { echo "An error occurred (InsufficientInstanceCapacity)" >&2; exit 254; }
      echo running > $T/stato; echo i-0finto;;
-  *get-console-output*--latest*) if [ -f $T/console_latest ]; then cat $T/console_latest; else cat $T/console; fi;;
+  *get-console-output*--latest*) [ -f $T/latest_fallisce ] && exit 255; if [ -f $T/console_latest ]; then cat $T/console_latest; else cat $T/console; fi;;
   *get-console-output*) if [ -f $T/console_salvata ]; then cat $T/console_salvata; else cat $T/console; fi;;
   *describe-instances*--instance-ids*State*) [ -f $T/stato_errore ] && exit 255
      [ -f $T/sparita ] && { echo "An error occurred (InvalidInstanceID.NotFound) when calling the DescribeInstances operation: The instance ID 'i-0finto' does not exist" >&2; exit 254; }
@@ -88,7 +88,7 @@ printf 'FNX|INIZIO|x\nFNX|M1|beat=1\nFNX|FINE|30min|sim=PASS|build=codice_0|righ
 O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "righe FNX arrivate 3 di 5: MANCANO RIGHE" troncata
 grep -q terminate-instances $T/chiamate.log && { echo "ERRATO: ritermina"; ok=0; }
 # caso 6: disco oltre 300 GB -> si ferma prima di accendere
-pulisci() { rm -rf $T/home/* $T/sparita $T/avviso $T/console_latest $T/console_salvata $T/stato $T/lancio $T/gb $T/termina_fallisce $T/nome $T/senza_vpc $T/stato_errore $T/a_piena $T/b_piena $T/quota $T/senza_zone $T/senza_ruolo $T/ruolo_rifiutato $T/allarme_rifiutato $T/allarme $T/ruolo_preso; : > $T/chiamate.log; }
+pulisci() { rm -rf $T/home/* $T/sparita $T/avviso $T/latest_fallisce $T/console_latest $T/console_salvata $T/stato $T/lancio $T/gb $T/termina_fallisce $T/nome $T/senza_vpc $T/stato_errore $T/a_piena $T/b_piena $T/quota $T/senza_zone $T/senza_ruolo $T/ruolo_rifiutato $T/allarme_rifiutato $T/allarme $T/ruolo_preso; : > $T/chiamate.log; }
 # caso 6d: ruolo dell'allarme mancante -> lo crea; rifiutato -> si ferma prima di accendere
 pulisci; printf 'FNX|INIZIO|x\n' > $T/console; touch $T/senza_ruolo; O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "ruolo per l'allarme: creato" ruolo
 pulisci; printf 'FNX|INIZIO|x\n' > $T/console; touch $T/senza_ruolo $T/ruolo_preso; O=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O" "ruolo per l'allarme: c'è (già creato)" ruolo-preso
@@ -139,6 +139,8 @@ printf 'FNX|INIZIO|x\nFNX|FINE_MISURA|errori=0\nFNX|sim_avanzamento|40min|FINE|e
 O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "NON ANCORA FINITA" solo-fine-misura
 grep -q terminate-instances $T/chiamate.log && { echo "ERRATO (solo-fine-misura): terminata mentre misura"; ok=0; }
 printf 'boot senza righe della corsa\n' > $T/console
+# i casi 10 sono macchine nuove con lo stesso nome finto: il ricordo "partita" dei casi prima non vale
+rm -f $T/home/*/partita-*
 # caso 10: raccogli con macchina accesa da 30 min e mai partita -> termina comunque
 rm -f $T/termina_fallisce; echo running > $T/stato; date -u -d '-30 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio; : > $T/chiamate.log
 O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "TERMINO COMUNQUE: corsa mai partita" forza-inizio
@@ -150,7 +152,7 @@ grep -q terminate-instances $T/chiamate.log && { echo "ERRATO (giovane): termina
 # caso 10c: bordi delle soglie (da tetto.sh: avvio 15, tetto 1260): 19 min senza INIZIO non forza, 21 sì;
 # 1274 min con INIZIO non forza, 1276 sì
 for c in "19 boot no" "21 boot si" "1274 FNX|INIZIO|x no" "1276 FNX|INIZIO|x si"; do set -- $c
-  echo running > $T/stato; date -u -d "-$1 min" +%Y-%m-%dT%H:%M:%SZ > $T/lancio; printf '%s\n' "$2" > $T/console; : > $T/chiamate.log
+  rm -f $T/home/*/partita-*; echo running > $T/stato; date -u -d "-$1 min" +%Y-%m-%dT%H:%M:%SZ > $T/lancio; printf '%s\n' "$2" > $T/console; : > $T/chiamate.log
   O=$(corri bash $QUI/raccogli.sh 2>&1); if grep -q terminate-instances $T/chiamate.log; then r=si; else r=no; fi
   [ $r = $3 ] || { echo "ERRATO (bordo $1 min): terminata=$r, atteso $3"; ok=0; }; done
 # caso 10d: LaunchTime non letto -> non forza
@@ -244,5 +246,19 @@ controlla "$O" "ATTENZIONE: AWS non dà più la console: sotto ci sono solo le r
 controlla "$O" "CONTROLLO: console vecchia e parziale" vecchia; controlla "$O" "FNX|build_inizio|200min" vecchia
 grep -q "non è arrivata alla fine" <<<"$O" && { echo "ERRATO (vecchia): dice che la corsa non è arrivata alla fine"; ok=0; }
 rm -f $T/sparita $T/console_latest $T/console_salvata $T/avviso
+# caso 24: corsa viva da 300 min, console salvata da un raccogli.sh di prima; poi --latest fallisce e senza --latest
+# AWS dà la console dell'accensione (senza righe FNX) -> non la sostituisce e non termina la corsa
+pulisci; echo running > $T/stato; date -u -d '-300 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio
+printf 'FNX|INIZIO|x\nFNX|build_inizio|60min|massimo 960min\n' > $T/console
+mkdir -p $T/home/fnx-p10-1; echo i-0finto > $T/home/fnx-p10-1/istanza.txt; O=$(corri bash $QUI/raccogli.sh 2>&1)
+touch $T/latest_fallisce; printf '[    0.000000] Linux version 4.18\ncloud-init avvio\n' > $T/console_salvata
+O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "NON ANCORA FINITA (accesa da 300 min)" accensione
+grep -q terminate-instances $T/chiamate.log && { echo "ERRATO (accensione): terminata una corsa viva"; ok=0; }
+grep -q 'FNX|INIZIO' $T/home/fnx-p10-1/console-i-0finto.txt || { echo "ERRATO (accensione): console salvata sostituita"; ok=0; }
+# caso 25: dopo ore FNX|INIZIO è uscito dagli ultimi 64 KB ma restano altre righe FNX -> non è "mai partita"
+pulisci; echo running > $T/stato; date -u -d '-300 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio; printf 'kernel: x\nFNX|build_avanzamento|500min|fnx_cl_f2.fnx.post_place.dcp\n' > $T/console
+O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "NON ANCORA FINITA" uscita-inizio
+grep -q terminate-instances $T/chiamate.log && { echo "ERRATO (uscita-inizio): terminata una corsa viva"; ok=0; }
+rm -f $T/console_salvata $T/latest_fallisce
 [ $ok = 1 ] && echo "TEST AWS FINTO: OK" || { echo "TEST AWS FINTO: FALLITO"; echo "$O" | tail -20; exit 1; }
 rm -rf $T

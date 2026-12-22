@@ -50,7 +50,7 @@ nohup bash -c "sleep \${FNX_FRENO_S:-\$((TETTO_MIN*60))}; poweroff -f" >/dev/nul
 D=\${FNX_DIR:-/root/fnx}; mkdir -p \$D; cd \$D
 CON=\${FNX_CON:-/dev/ttyS0}; [ -w \$CON ] || CON=/dev/console
 if [ -n "\${FNX_SORGENTE:-}" ]; then cp "\$FNX_SORGENTE/$P/aws/sulla_macchina.sh" sulla_macchina.sh
-else curl -fsSL --retry 5 -m 120 $URL/$P/aws/sulla_macchina.sh -o sulla_macchina.sh; fi
+else timeout -k 5 300 curl -fsSL --retry 5 -m 60 $URL/$P/aws/sulla_macchina.sh -o sulla_macchina.sh; fi
 [ "\$(sha256sum sulla_macchina.sh 2>/dev/null | cut -c1-64)" = $H ] && exec bash sulla_macchina.sh
 { echo "FNX|INIZIO|\$(date -u +%FT%TZ)|user-data"; echo "FNX|ERRORE|sulla_macchina.sh mancante o diverso dal commit"
   echo "FNX|FINE|0min|file|righe=3|errori=1"; } >> \$CON
