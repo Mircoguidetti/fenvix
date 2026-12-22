@@ -1,0 +1,26 @@
+circuito A2
+k 96
+divisione b
+id s3
+metodo kahypar
+km1 116643.0
+vcpl 5900
+vcpl_senza_sposta 5900
+vcpl_fpga 4162 3621 3595 3649 3401 3629 3656 5900
+spostate 7:5900->no
+parole_scambiate 20681
+parole_conto_mio 20681
+parole_contatori 994
+parole_stretti 10519
+registri_nuovi 140
+istruzioni_fpga 285711 280479 279579 282829 268569 268076 281860 264399
+secondi 772
+picco_mib 6516
+coppie_da_0 0 424 220 220 350 270 220 314
+coppie_da_1 394 0 358 374 398 358 364 366
+coppie_da_2 263 263 0 320 303 263 263 271
+coppie_da_3 261 303 396 0 306 311 261 305
+coppie_da_4 415 412 402 404 0 400 404 455
+coppie_da_5 258 257 257 258 297 0 257 265
+coppie_da_6 263 272 263 263 308 263 0 409
+coppie_da_7 738 725 725 737 756 725 774 0
