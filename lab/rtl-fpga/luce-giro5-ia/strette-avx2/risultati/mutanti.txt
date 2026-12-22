@@ -1,0 +1,13 @@
+L1 con segno: prova delle conversioni SCOPERTO (8 casi su 8: B = 4 -O1, B = 4 -O1 asan, B = 4 -O3, B = 4 -O3 asan, B = 8 -O1, B = 8 -O1 asan, B = 8 -O3, B = 8 -O3 asan); chip finti B = 4: SCOPERTO (seme 5, 16 tile)
+L2 con segno: prova delle conversioni SCOPERTO (8 casi su 8: B = 4 -O1, B = 4 -O1 asan, B = 4 -O3, B = 4 -O3 asan, B = 8 -O1, B = 8 -O1 asan, B = 8 -O3, B = 8 -O3 asan); chip finti B = 4: SCOPERTO (seme 5, 3 tile)
+L4 con segno: prova delle conversioni SCOPERTO (8 casi su 8: B = 4 -O1, B = 4 -O1 asan, B = 4 -O3, B = 4 -O3 asan, B = 8 -O1, B = 8 -O1 asan, B = 8 -O3, B = 8 -O3 asan); chip finti B = 4: NON SCOPERTO (semi 0-9, 3 e 16 tile)
+S4 corsie scambiate: prova delle conversioni SCOPERTO (8 casi su 8: B = 4 -O1, B = 4 -O1 asan, B = 4 -O3, B = 4 -O3 asan, B = 8 -O1, B = 8 -O1 asan, B = 8 -O3, B = 8 -O3 asan); chip finti B = 4: SCOPERTO (seme 0, 3 tile)
+S2 byte scambiati: prova delle conversioni SCOPERTO (8 casi su 8: B = 4 -O1, B = 4 -O1 asan, B = 4 -O3, B = 4 -O3 asan, B = 8 -O1, B = 8 -O1 asan, B = 8 -O3, B = 8 -O3 asan); chip finti B = 4: SCOPERTO (seme 0, 3 tile)
+S1 byte sbagliato: prova delle conversioni SCOPERTO (8 casi su 8: B = 4 -O1, B = 4 -O1 asan, B = 4 -O3, B = 4 -O3 asan, B = 8 -O1, B = 8 -O1 asan, B = 8 -O3, B = 8 -O3 asan); chip finti B = 4: SCOPERTO (seme 0, 3 tile)
+B = 8 L1 seconda metà spostata: prova delle conversioni SCOPERTO (4 casi su 8: B = 8 -O1, B = 8 -O1 asan, B = 8 -O3, B = 8 -O3 asan); chip finti B = 8: SCOPERTO (seme 0, 3 tile)
+B = 8 L4 seconda metà spostata: prova delle conversioni SCOPERTO (4 casi su 8: B = 8 -O1, B = 8 -O1 asan, B = 8 -O3, B = 8 -O3 asan); chip finti B = 8: SCOPERTO (seme 0, 16 tile)
+B = 8 S1 metà scambiate: prova delle conversioni SCOPERTO (4 casi su 8: B = 8 -O1, B = 8 -O1 asan, B = 8 -O3, B = 8 -O3 asan); chip finti B = 8: SCOPERTO (seme 0, 3 tile)
+B = 8 S2 parte alta: prova delle conversioni SCOPERTO (4 casi su 8: B = 8 -O1, B = 8 -O1 asan, B = 8 -O3, B = 8 -O3 asan); chip finti B = 8: SCOPERTO (seme 0, 3 tile)
+B = 8 S4 metà scambiate: prova delle conversioni SCOPERTO (4 casi su 8: B = 8 -O1, B = 8 -O1 asan, B = 8 -O3, B = 8 -O3 asan); chip finti B = 8: SCOPERTO (seme 0, 16 tile)
+B = 8 Hi uguale a Lo: prova delle conversioni SCOPERTO (4 casi su 8: B = 8 -O1, B = 8 -O1 asan, B = 8 -O3, B = 8 -O3 asan); chip finti B = 8: SCOPERTO (seme 0, 3 tile)
+ESITO 11 su 12 scoperti

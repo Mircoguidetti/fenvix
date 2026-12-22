@@ -1,0 +1,11 @@
+k 80: divisione di oggi (a), campo pesante (0.9984016794791779, 1.0328632759109049), leggero (1.2007719652142737, 1.242218729299579)
+  A2 (a): pesante (1.2341058841184696, 1.4281430140913134) -> meglio; leggero (1.4054557311449656, 1.6264340117647464) -> meglio
+  A2 (b): pesante (1.1306056206260038, 1.4251410192873828) -> meglio; leggero (1.2905228049187842, 1.6210355689263245) -> meglio
+  A2 a k 80: passa, con la divisione (a)
+  "passa" per caso se A2 non cambiasse niente: 12.57 % (STIMATO, simulazione con seme 1; rumore d'ordine sa oggi = 0.0183, sa A2 = 0.09767, rumore del seme sb = 0.03409)
+k 96: divisione di oggi (b), campo pesante (1.0720304060076202, 1.2237468686741861), leggero (1.2956672809263297, 1.471793329904311)
+  A2 (a): pesante (1.4111413115426072, 1.5982364517246608) -> meglio; leggero (1.6070717021008802, 1.8201441300198735) -> meglio
+  A2 (b): pesante (1.198058701720979, 1.2306860501016181) -> uguale; leggero (1.3675167078563117, 1.4020204346490983) -> uguale
+  A2 a k 96: passa, con la divisione (a)
+  "passa" per caso se A2 non cambiasse niente: 5.48 % (STIMATO, simulazione con seme 1; rumore d'ordine sa oggi = 0.08823, sa A2 = 0.09632, rumore del seme sb = 0)
+VERDETTO: A2 tiene

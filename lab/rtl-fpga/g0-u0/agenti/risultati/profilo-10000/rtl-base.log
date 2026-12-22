@@ -1,0 +1,23 @@
+==19405== Cachegrind, a high-precision tracing profiler
+==19405== Copyright (C) 2002-2017, and GNU GPL'd, by Nicholas Nethercote et al.
+==19405== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==19405== Command: ./n8/obj-rtl-base/Vtb +FIRMWARE=firmware.hex +FNXM=n8/multi.fnxm +FERMA=10000
+==19405== 
+==19405== 
+==19405== I refs:        446,728,135
+==19405== I1  misses:     10,267,746
+==19405== LLi misses:          5,177
+==19405== I1  miss rate:        2.30%
+==19405== LLi miss rate:        0.00%
+==19405== 
+==19405== D refs:        246,264,454  (146,023,998 rd   + 100,240,456 wr)
+==19405== D1  misses:         51,889  (     24,124 rd   +      27,765 wr)
+==19405== LLd misses:         26,559  (      8,468 rd   +      18,091 wr)
+==19405== D1  miss rate:         0.0% (        0.0%     +         0.0%  )
+==19405== LLd miss rate:         0.0% (        0.0%     +         0.0%  )
+==19405== 
+==19405== LL refs:        10,319,635  ( 10,291,870 rd   +      27,765 wr)
+==19405== LL misses:          31,736  (     13,645 rd   +      18,091 wr)
+==19405== LL miss rate:          0.0% (        0.0%     +         0.0%  )
+==19405== Command: ./n8/obj-rtl-base/Vtb +FIRMWARE=firmware.hex +FNXM=n8/multi.fnxm +FERMA=10000
+FERMA: chiuso a 10000 cicli

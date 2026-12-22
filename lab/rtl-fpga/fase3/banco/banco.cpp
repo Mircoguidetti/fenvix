@@ -42,6 +42,7 @@ constexpr int NX = CFG_NX, NY = CFG_NY, NC = NX * NY, LC = CFG_L, WC = CFG_W;
 
 // indirizzi della porta dell'host (fnx_macchina.sv)
 uint32_t a_core(int c, int sp, int off) { return ((uint32_t)c << 20) | ((uint32_t)sp << 18) | (uint32_t)off; }
+constexpr long NPREP = 4;   // cicli di preparazione: il valore di fnx_macchina.sv (rtl.py non lo cambia con -G)
 constexpr uint32_t A_VCPL = 0x80000000u, A_AVVIO = 0x80000001u, A_ERR = 0x80000003u;
 
 struct Viste {                       // memorie simulate di un core (accesso diretto, senza cicli)
@@ -175,10 +176,11 @@ struct Banco {
     void corri_rtl(int f) {
         auto &t = *fpga[f];
         scrivi(f, A_AVVIO, 1);
-        long guardia = 0;
+        long guardia = 0, corsa = 0;
         for (;;) {
             t.clk = 0; t.eval();
             if (t.o_corre) {
+                corsa++;
                 int vis = (int)t.o_ciclo + 1;
                 for (int c = 0; c < NC; c++) {
                     auto campo = [&](auto &x, int w) -> uint32_t {
@@ -209,6 +211,10 @@ struct Banco {
             if (t.o_stato == 0) break;
             if (++guardia > (long)m->p.vcpl + 64) throw Errore{"RTL: il Vcycle non finisce"};
         }
+        // durata (ISA §2: un Vcycle è VCPL cicli): VCPL cicli di corsa, dopo NPREP di preparazione
+        if (corsa != (long)m->p.vcpl || guardia + 1 != (long)m->p.vcpl + NPREP)
+            throw Errore{"RTL: Vcycle di " + std::to_string(corsa) + " cicli di corsa e " + std::to_string(guardia + 1) +
+                         " in tutto (attesi VCPL = " + std::to_string(m->p.vcpl) + " e VCPL + NPREP)"};
     }
 
     // bit k di un segnale Verilator (CData/SData/IData/QData o VlWide)
@@ -449,15 +455,16 @@ int br_ripristina(void *bb, const uint32_t *in) {
 }
 // comando dell'host a motore in corsa (P6): parte un Vcycle del solo RTL (il modello non lo vede: dopo questa prova
 // la macchina non serve più), dopo `quando` cicli l'host scrive `d` in `a` e poi legge `a`; finito il Vcycle rilegge `a`
-// a motore fermo. Uscite: valore letto durante la corsa, valore dopo, registro degli errori.
-int br_comando_in_corsa(void *bb, int f, unsigned a, unsigned long long d, int quando, long long *in_corsa,
-                        long long *dopo, long long *err) {
+// a motore fermo. Con `solo_lettura` l'host non scrive, legge soltanto. Uscite: valore letto durante la corsa, valore
+// dopo, registro degli errori.
+int br_comando_in_corsa(void *bb, int f, unsigned a, unsigned long long d, int quando, int solo_lettura,
+                        long long *in_corsa, long long *dopo, long long *err) {
     Banco *b = (Banco *)bb;
     try {
         auto &t = *b->fpga[f];
         b->scrivi(f, A_AVVIO, 1);
         for (int i = 0; i < quando; i++) b->tick(t);
-        b->scrivi(f, a, d);
+        if (!solo_lettura) b->scrivi(f, a, d);
         *in_corsa = (long long)b->leggi(f, a);
         long guardia = 0;
         while (t.o_stato != 0) {

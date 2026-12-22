@@ -1,0 +1,25 @@
+==19484== Cachegrind, a high-precision tracing profiler
+==19484== Copyright (C) 2002-2017, and GNU GPL'd, by Nicholas Nethercote et al.
+==19484== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==19484== Command: /home/claude/agw/cg/n8/obj-gus-uvm17/Vtb +FIRMWARE=/home/claude/agw/cg/firmware.hex +FNXM=/home/claude/agw/cg/n8/multi.fnxm +FERMA=20000
+==19484== 
+==19484== (see section Limitations in user manual)
+==19484== NOTE: further instances of this message will not be shown
+==19484== 
+==19484== I refs:        66,930,392,833
+==19484== I1  misses:        23,608,806
+==19484== LLi misses:         7,416,930
+==19484== I1  miss rate:           0.04%
+==19484== LLi miss rate:           0.01%
+==19484== 
+==19484== D refs:        23,814,124,952  (16,655,490,754 rd   + 7,158,634,198 wr)
+==19484== D1  misses:     1,749,500,681  ( 1,173,444,640 rd   +   576,056,041 wr)
+==19484== LLd misses:       160,374,772  (   156,352,842 rd   +     4,021,930 wr)
+==19484== D1  miss rate:            7.3% (           7.0%     +           8.0%  )
+==19484== LLd miss rate:            0.7% (           0.9%     +           0.1%  )
+==19484== 
+==19484== LL refs:        1,773,109,487  ( 1,197,053,446 rd   +   576,056,041 wr)
+==19484== LL misses:        167,791,702  (   163,769,772 rd   +     4,021,930 wr)
+==19484== LL miss rate:             0.2% (           0.2%     +           0.1%  )
+==19484== Command: /home/claude/agw/cg/n8/obj-gus-uvm17/Vtb +FIRMWARE=/home/claude/agw/cg/firmware.hex +FNXM=/home/claude/agw/cg/n8/multi.fnxm +FERMA=20000
+FERMA: chiuso a 20000 cicli

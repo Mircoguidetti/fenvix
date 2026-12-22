@@ -1,0 +1,53 @@
+nomi: uscita 0, atteso passa, come atteso: si, 410 s
+nomi-rotto: uscita 0, atteso passa, come atteso: si, 414 s
+largo: uscita 0, atteso passa, come atteso: si, 70 s
+largo-piu: uscita 0, atteso passa, come atteso: si, 134 s
+pico: uscita 0, atteso passa, come atteso: si, 601 s
+--- prova_nomi
+largo: F = 1, k = 4, core 4, scambi 0
+largo: 29 nomi uguali fra C++ e Python (11 ingressi, 8 registri di cui 0 letti dalla fotografia, 1 copie di registri, 9 uscite, 1 memorie); 200 cicli: 6600 letture uguali a veloce, ingressi scritti da C++ con lo stesso stato, 105 scritture di registri con lo stato uguale all'interprete a ogni ciclo; 0 nomi con il percorso trovati anche con i punti; errori: nome sconosciuto: nome_che_non_esiste | q1: bit accesi sopra la larghezza 1 | q1: è un'uscita, la calcola il Vcycle | mem: il motore non ha una funzione C per scrivere le memorie (serve fnxm_scrivi_m)
+largo-2fpga: F = 2, k = 2, core 4, scambi 0
+largo-2fpga: 29 nomi uguali fra C++ e Python (11 ingressi, 8 registri di cui 0 letti dalla fotografia, 1 copie di registri, 9 uscite, 1 memorie); 200 cicli: 6600 letture uguali a veloce, ingressi scritti da C++ con lo stesso stato, 123 scritture di registri con lo stato uguale all'interprete a ogni ciclo; 0 nomi con il percorso trovati anche con i punti; errori: nome sconosciuto: nome_che_non_esiste | q7: bit accesi sopra la larghezza 7 | q7: è un'uscita, la calcola il Vcycle | mem: il motore non ha una funzione C per scrivere le memorie (serve fnxm_scrivi_m)
+gerarchia: F = 1, k = 1, core 1, scambi 0
+gerarchia: 10 nomi uguali fra C++ e Python (4 ingressi, 2 registri di cui 0 letti dalla fotografia, 0 copie di registri, 2 uscite, 2 memorie); 200 cicli: 2400 letture uguali a veloce, ingressi scritti da C++ con lo stesso stato, 60 scritture di registri con lo stato uguale all'interprete a ogni ciclo; 4 nomi con il percorso trovati anche con i punti; errori: nome sconosciuto: nome_che_non_esiste | u0/q: bit accesi sopra la larghezza 8 | q0: è un'uscita, la calcola il Vcycle | u0/m: il motore non ha una funzione C per scrivere le memorie (serve fnxm_scrivi_m)
+picorv32: F = 1, k = 8, core 8, scambi 0
+picorv32: 175 nomi uguali fra C++ e Python (8 ingressi, 148 registri di cui 0 letti dalla fotografia, 67 copie di registri, 18 uscite, 1 memorie); 200 cicli: 39600 letture uguali a veloce, ingressi scritti da C++ con lo stesso stato, 84 scritture di registri con lo stato uguale all'interprete a ogni ciclo; 0 nomi con il percorso trovati anche con i punti; errori: nome sconosciuto: nome_che_non_esiste | mem_la_firstword_reg: bit accesi sopra la larghezza 1 | trap: è un'uscita, la calcola il Vcycle | cpuregs: il motore non ha una funzione C per scrivere le memorie (serve fnxm_scrivi_m)
+picorv32-2fpga: F = 2, k = 4, core 8, scambi 89
+picorv32-2fpga: 175 nomi uguali fra C++ e Python (8 ingressi, 148 registri di cui 0 letti dalla fotografia, 147 copie di registri, 18 uscite, 1 memorie); 200 cicli: 39600 letture uguali a veloce, ingressi scritti da C++ con lo stesso stato, 105 scritture di registri con lo stato uguale all'interprete a ogni ciclo; 0 nomi con il percorso trovati anche con i punti; errori: nome sconosciuto: nome_che_non_esiste | q_insn_rs1: bit accesi sopra la larghezza 5 | mem_valid: è un'uscita, la calcola il Vcycle | cpuregs: il motore non ha una funzione C per scrivere le memorie (serve fnxm_scrivi_m)
+--- prova_nomi --rotto
+largo: F = 1, k = 4, core 4, scambi 0
+largo: PRESO (atteso): largo ciclo 8: dopo le scritture dei registri lo stato è diverso dall'interprete (registri diversi: [])
+largo-2fpga: F = 2, k = 2, core 4, scambi 0
+largo-2fpga: PRESO (atteso): largo-2fpga ciclo 7: dopo le scritture dei registri lo stato è diverso dall'interprete (registri diversi: [])
+gerarchia: F = 1, k = 1, core 1, scambi 0
+gerarchia: saltato con --rotto (nessun registro con copie: la versione rotta non cambia niente)
+picorv32: F = 1, k = 8, core 8, scambi 0
+picorv32: PRESO (atteso): picorv32 ciclo 47: dopo le scritture dei registri lo stato è diverso dall'interprete (registri diversi: ['decoded_imm_j', 'decoded_rd', 'decoded_rs1', 'decoded_rs2', 'mem_do_rinst'])
+picorv32-2fpga: F = 2, k = 4, core 8, scambi 89
+picorv32-2fpga: PRESO (atteso): picorv32-2fpga ciclo 49: dopo le scritture dei registri lo stato è diverso dall'interprete (registri diversi: ['alu_out_0_q'])
+--- prova_largo
+chip largo, 5000 cicli: larghezze: [1, 4, 7, 33, 64, 65, 128, 130, 200]
+rtl: 5000 righe, sha256 7b8c7eb10d05c477
+gus: traccia uguale; guscio largo: 5000 Vcycle
+rotto: traccia diversa, prima riga diversa: < 5 0 18 15684d832 ad1096d291382326 16e7af39cac291a23 32493e; guscio largo: 5000 Vcycle
+ritardo: traccia diversa, prima riga diversa: < 1 0 05 100000001 0000000000000000 10000000000000007 000000; guscio largo: 5000 Vcycle
+esito: 0
+--- prova_largo_piu
+due istanze, 3000 cicli: traccia del guscio uguale a quella del chip (3000 righe); guscio largo: 3000 Vcycle guscio largo: 3000 Vcycle 
+programma su 2 FPGA (chip largo: clock clk, F = 2, k = 2, VCPL 128, core 4), 3000 cicli: traccia uguale a quella del chip
+file .fnxm sbagliato: uscita 1, non è il file .fnxm da cui è stato generato il guscio di largo 
+esito: 0
+--- prova_pico
+chip picorv32: clock clk, F = 1, k = 8, VCPL 587, core 8
+ingressi 8 (non usati dal motore: [])
+uscite a registro 11; a X (--senza): ['mem_la_read', 'mem_la_write', 'mem_la_addr', 'mem_la_wdata', 'mem_la_wstrb', 'pcpi_insn', 'eoi']
+larghezze: [1, 4, 32, 36]
+file .fnxm /home/claude/agw/g12r2/pico/gen/picorv32.fnxm, sha256 97eeb9e12aa8143ee95f8790ccb680555a3fa3d430c4980071e81426aed2bf7f
+rtl-porte: uscita 0, G0 base: OK, tutto 05a0b1b32028b015, altre d8761d28b06f77ad; 
+gus-porte: uscita 0, G0 base: OK, tutto 05a0b1b32028b015, altre d8761d28b06f77ad; guscio picorv32: 621533 Vcycle
+ritardo-porte: uscita 1, G0 base: ERRORE, tutto , altre ; 
+rotto-porte: uscita 0, G0 base: OK, tutto 05a0b1b32028b015, altre f2db44c126436675; guscio picorv32: 621533 Vcycle
+gus-base: uscita 0, G0 base: OK
+gus-uvm17: uscita 0, UVM_ERROR : 0 UVM_FATAL : 0  [G0] cicli 621533, accessi 153693, scritture 11075, testo "ok\n", fine 3331305460, impronta 68aff4b0567ced7e
+esito: 0
+esito: 0

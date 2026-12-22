@@ -1,0 +1,10 @@
+# prova_conversioni.py 2000000, MISURATO 21/12/2026 15:26 UTC
+B = 4 -O1: 2000000 vettori, 0 corsie diverse -> UGUALI
+B = 4 -O1 asan: 200000 vettori, 0 corsie diverse -> UGUALI
+B = 4 -O3: 2000000 vettori, 0 corsie diverse -> UGUALI
+B = 4 -O3 asan: 200000 vettori, 0 corsie diverse -> UGUALI
+B = 8 -O1: 2000000 vettori, 0 corsie diverse -> UGUALI
+B = 8 -O1 asan: 200000 vettori, 0 corsie diverse -> UGUALI
+B = 8 -O3: 2000000 vettori, 0 corsie diverse -> UGUALI
+B = 8 -O3 asan: 200000 vettori, 0 corsie diverse -> UGUALI
+ESITO TUTTE UGUALI

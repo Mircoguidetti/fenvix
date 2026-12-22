@@ -1,0 +1,919 @@
+"""Prove del contratto ISA v4 sul modello di riferimento: `python3 prove_v4.py [--programmi N] [--solo nome]`.
+
+Ogni circuito a caso gira nel modello v4 e nell'interprete RTL: registri, memorie e uscite devono essere uguali a ogni
+fermata, e le uscite a flusso uguali a ogni Vcycle. Ritardi dello scambio e pause sono a caso.
+"""
+import collections
+import copy
+import random
+import sys
+
+import genera_v4 as G
+import modello_v4 as MV
+from modello_v4 import ISA, ErroreV4, Macchina, Programma
+
+CONTI = collections.Counter()
+
+
+def confronta(m, it, cir, out, dove):
+    """stato per nome a motore fermo; che ogni copia e ogni cassetta valga come il padrone lo controlla il modello."""
+    for i in range(cir.nreg):
+        v = m.leggi_registro(f'r{i}')
+        assert v == it.R[i], f'{dove}: r{i} = {v}, atteso {it.R[i]}'
+    for i in range(cir.nmem):
+        assert m.leggi_memoria(f'm{i}') == it.M[i], f'{dove}: memoria {i}'
+    if out is not None:
+        for i, v in enumerate(out):
+            assert m.leggi_uscita(f'u{i}') == v, f'{dove}: uscita {i}'
+
+
+def un_programma(seme, voli, corse=6, **kw):
+    """una vita intera: corse a flusso, ferme, reattive, con fermata, da 1 Vcycle; veleno, deposito, fotografia."""
+    cir = G.Circuito(seme)
+    r = random.Random(seme * 7 + voli)
+    fatto = G.anticipa(cir) if r.random() < 0.5 else cir       # letture anticipate, come il compilatore vero
+    try:
+        doc, ist = G.compila(fatto, seme, voli, **kw)
+    except G.NonSta:
+        CONTI['non entra'] += 1
+        return
+    p = Programma(doc, ist)
+    st, dur = doc['statistiche'], r.choice([1, 5, 60, 400])
+    clock = a_clock_fermo if seme % 5 == 0 else lambda x: x     # §5.3: la strada B
+    CONTI['programmi a clock fermo'] += seme % 5 == 0
+    nuova = lambda: clock(Macchina(p, r.random(), (1, dur), r.choice([0, 0, 0.02, 0.2]), r.choice(['lotto', 'coppia', 'mittente']),
+                             r.choice([0, 3, 300]), r.choice([0, 0, 32767, 40000, (1 << MV.BIT_CORSA) - r.randint(1, 4)])))
+    m, it = nuova(), G.Interprete(cir)
+    if r.random() < 0.3:                                        # vicino al giro dei numeri dei lotti (§5.1)
+        foto = m.fotografia()
+        m.ripristina({**foto, 'j': (1 << MV.BIT_K) - r.randint(1, 9)})
+        CONTI['programmi che fanno il giro dei numeri'] += 1
+    CONTI['programmi'] += 1
+    CONTI[f'programmi con V = {voli}'] += 1
+    CONTI['istruzioni'] += st['istruzioni']
+    CONTI['programmi con istruzioni in tutti e due gli stadi'] += st['due_lati'] == 2
+    CONTI['temporanei in doppia copia'] += st['doppi']
+    CONTI['programmi con F > 1'] += p.F > 1
+    CONTI['programmi con letture anticipate'] += bool(p.derivati)
+    lista = lambda x: [x[f'i{i}'] for i in range(cir.ninp)]
+    caso = lambda: {f'i{i}': r.getrandbits(16) for i in range(cir.ninp)}
+    for q in range(corse):
+        dove = f'seme {seme} voli {voli} corsa {q}'
+        j0, n = m.j, r.choice([1, 1, 2, 3, 7, 12])
+        modo = r.choice(['flusso', 'fermi', 'reattivo'] if p.reattivo else ['flusso', 'flusso', 'fermi', 'uno'])
+        maschera = r.choice([0, 0, 1])
+        attesi = {}
+        if modo == 'fermi':
+            v = caso()
+            m.scrivi_ingressi_fermi(v)
+            m.passa(r.choice([0, 0, 2 * dur]))
+            fatte = m.corsa(n, maschera=maschera)
+            ing = lambda k, _o: v
+        elif modo == 'flusso':
+            tutti = {k: caso() for k in range(j0, j0 + n + 1)}
+            fatte = m.corsa(n, lambda k: tutti[k], maschera=maschera)
+            ing = lambda k, _o: tutti[k]
+        else:                                                   # l'ingresso di k + 1 dipende dalle uscite di k
+            n, maschera = (1, 0) if modo == 'uno' else (n, maschera)
+            sale = r.getrandbits(16)
+
+            def ing(k, o):
+                s = sum(o.values()) if o else 0
+                return {f'i{i}': (s * 31 + sale + k * 7 + i) & 0xFFFF for i in range(cir.ninp)}
+            fatte = m.corsa(n, reattivo=ing, maschera=maschera)
+        out = None
+        for k in range(j0, j0 + n):
+            x = ing(k, attesi.get(k - 1))
+            out, ferma = it.ciclo(lista(x))
+            attesi[k] = {(f'u{i}', 0): v for i, v in enumerate(out)}
+            if ferma & maschera:
+                CONTI['fermate su un segnale prima di N'] += k < j0 + n - 1
+                break
+        assert m.j == k + 1, f'{dove} ({modo}): fermo al Vcycle {m.j}, atteso {k + 1}'
+        assert fatte == attesi, f'{dove} ({modo}): uscite a flusso diverse'
+        confronta(m, it, cir, out, f'{dove} ({modo})')
+        CONTI['Vcycle'] += k + 1 - j0
+        CONTI[f'corse {modo}'] += 1
+        x = r.random()
+        if x < 0.4:
+            m.avvelena()
+            CONTI['veleno'] += 1
+        elif x < 0.6:                                           # deposito: un registro cambiato dall'host
+            i, v, celle = r.randrange(cir.nreg), r.getrandbits(16), {}
+            it.R[i] = v
+            for q in range(cir.nmem):
+                b, w = r.randrange(cir.prof), r.getrandbits(16)
+                it.M[q][b] = celle[(f'm{q}', b)] = w
+            m.deposita({f'r{i}': v}, celle)
+            CONTI['depositi'] += 1
+            CONTI['depositi con letture anticipate'] += bool(p.derivati)
+        elif x < 0.8:                                           # fotografia in una macchina nuova e piena di veleno
+            foto = m.fotografia()
+            if r.random() < 0.7:                                # se no, nella macchina di prima
+                m = nuova()
+            m.ripristina(copy.deepcopy(foto))
+            assert m.j == foto['j'], f'{dove}: numero del Vcycle dopo il ripristino'
+            confronta(m, it, cir, out, f'{dove} (ripristinata)')
+            m.avvelena()
+            CONTI['fotografie'] += 1
+    CONTI['pause'] += sum(g.pause for g in m.fpga)
+    return p
+
+
+def prova_caso(n=400):
+    for s in range(n):
+        for voli in (1, 2):
+            un_programma(s, voli)
+    assert CONTI['programmi'] > 1.8 * n and CONTI['fermate su un segnale prima di N'] > n / 8
+    assert CONTI['programmi con istruzioni in tutti e due gli stadi'] > 0.8 * n
+    for x in ('veleno', 'depositi', 'fotografie', 'corse reattivo', 'corse fermi', 'temporanei in doppia copia', 'pause',
+              'depositi con letture anticipate'):
+        assert CONTI[x] > n / 4, x
+
+
+def prova_rete(n=60):
+    """tori più grandi, dove gli scontri dopo una pausa sono possibili."""
+    for s in range(1000, 1000 + n):
+        un_programma(s, 2, corse=2, F=2, NX=4, NY=3)
+
+
+def prova_codifica():
+    """la parola v2 di ogni istruzione è la stessa parola v4 con u = 0; ogni campo va e torna."""
+    v2, v4 = ISA.leggi_tabella(), ISA.leggi_tabella(MV.TABELLA)
+    r = random.Random(1)
+    assert set(v4) - set(v2) == {'XRCV'} and set(v2) <= set(v4)
+    for nome, i in v4.items():
+        assert ('u' in i.campi) == (nome not in MV.SENZA_U), nome
+        for _ in range(200):
+            v = {}
+            for c in i.campi:
+                lo, hi = (0, 2047) if c in ISA.REGISTRI else ISA.INTERVALLI[c]
+                v[c] = r.choice([lo, hi, r.randint(lo, hi)])
+            if 'lo' in v:
+                v['w'] = r.randint(1, 16 - v['lo'])
+            w = ISA.codifica(v4, nome, **v)
+            assert ISA.decodifica(v4, w) == (nome, v)
+            if nome in v2:
+                w2 = ISA.codifica(v2, nome, **{c: x for c, x in v.items() if c != 'u'})
+                assert ISA.decodifica(v4, w2) == (nome, {**v, 'u': 0} if 'u' in v else v), nome
+                if 'u' in v:                                    # §7: u è il bit 0, in LLD il 15
+                    assert ISA.codifica(v4, nome, **{**v, 'u': 1}) == w2 | 1 << (15 if nome == 'LLD' else 0), nome
+    assert ISA.codifica(v4, 'XRCV', rd=1027, posto=513) == 25 << 59 | 1027 << 48 | 513 << 37
+    # §5.1: i numeri dei lotti si leggono per differenza, anche a cavallo del giro
+    assert [MV.vicino(x, 65534, 16) for x in (65533, 65535, 0, 3)] == [65533, 65535, 65536, 65539]
+    assert (MV.BIT_K, MV.BIT_CORSA) == (32, 16)
+    assert MV.vicino(65535, 65537, 16) == 65535 and MV.vicino(0, 0, 32) == 0
+
+
+def prova_alu(n=150):
+    """la mia ALU contro il modello v2 della fase 3 (rivisto a parte): stesso valore e stesso riporto."""
+    import importlib.util
+    import os
+    spec = importlib.util.spec_from_file_location('rif_v2', os.path.join(MV.QUI, '..', 'fase3', 'modello', 'modello_rif.py'))
+    rif = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rif)
+    tab, r = ISA.leggi_tabella(), random.Random(2)
+    tavola = [r.getrandbits(16) for _ in range(32)]
+    interessanti = [0, 1, 0x7FFF, 0x8000, 0xFFFF]
+    val = lambda: r.choice(interessanti + [r.getrandbits(16)] * 4)
+    for nome in tab:
+        if nome in ('NOP', 'LLD', 'LST', 'SEND', 'XSEND'):
+            continue
+        for _ in range(n):
+            regs = [val() for _ in range(4)]
+            v = {c: {'rd': 9, 'a': 0, 'b': 1, 'c': 2, 'd': 3}.get(c) for c in tab[nome].campi}
+            for c in v:
+                if v[c] is None:
+                    lo, hi = ISA.INTERVALLI[c]
+                    v[c] = r.randint(lo, hi)
+            if 'lo' in v:
+                v['w'] = r.randint(1, 16 - v['lo'])
+            doc = dict(isa=2, F=1, NX=1, NY=1, R=2048, Rn=256, W=16, P=16, L=1, vcpl=4, registri={}, uscite={},
+                       memorie={}, core=[dict(fpga=0, core=0, init=[[i, x] for i, x in enumerate(regs)], tabella=tavola)])
+            m = rif.Macchina(rif.Programma(doc, {(0, 0): [ISA.codifica(tab, nome, **v)]}))
+            car = [r.getrandbits(1) for _ in range(4)]
+            m.C[(0, 0)][:4] = car
+            m.vcycle()
+            mio = MV.alu(nome, v, *regs, car[2], car[0], tavola)
+            assert mio == (m.V[(0, 0)][9], m.C[(0, 0)][9]), (nome, v, regs, car, mio)
+
+
+# ---------------------------------------------------------------------------------------------- regole strette
+TAB = ISA.leggi_tabella(MV.TABELLA)
+K = 1500                                                        # una costante che vale 1, in ogni core fatto a mano
+
+
+def I(nome, **v):
+    if nome not in MV.SENZA_U:
+        v.setdefault('u', 0)
+    return ISA.codifica(TAB, nome, **v)
+
+
+def doc_a_mano(core, vcpl=20, voli=2, **k):
+    """core: {(f, c): [(ciclo, parola)]}; registri ecc. in k."""
+    d = dict(isa=4, voli=voli, F=1, NX=3, NY=2, R=2048, Rn=256, Rnd=128, W=32, P=4096, L=3, Cp=8, X=1, Q=1, vcpl=vcpl,
+             lotti=[], registri={}, uscite={}, memorie={}, ingressi={})
+    extra = k.pop('core_extra', {})
+    d.update(k)
+    ist, d['core'] = {}, []
+    for (f, c), prog in core.items():
+        w, t = [], 0
+        for q, x in prog:
+            if q > t:
+                w.append(I('NOP', n=q - t))
+            w.append(x)
+            t = q + 1
+        ist[(f, c)] = w
+        d['core'].append(dict(dict(fpga=f, core=c, Rd=512, init=[[K, 1]], tabella=[0] * 32, cassetta=[]), **extra.get((f, c), {})))
+    return d, ist
+
+
+def fermate(casella=1, F=1, da=0, voci=None):
+    """i lotti della fermata: a ogni FPGA e all'host (§5.1)."""
+    return [dict(tipo='fermata', da=da, a=a, voci=voci or [dict(casella=casella)]) for a in [*range(F), 'host']]
+
+
+def ferma_con(testo, core, N=3, **k):
+    try:
+        m = Macchina(Programma(*doc_a_mano(core, **k)))
+        m.corsa(N)
+    except ErroreV4 as e:
+        assert testo in str(e), f'atteso "{testo}", avuto "{e}"'
+        CONTI['regole strette provate'] += 1
+        return
+    raise AssertionError(f'nessun errore: atteso "{testo}"')
+
+
+def prova_regole():
+    S = lambda r, v=1, u=0: I('SET', rd=r, v=v, u=u)
+    Z = (0, 0)
+    reg = lambda r: dict(registri={'q': dict(w=16, padrone=[[0, 0, r]], copie=[])})
+    usc = lambda r: dict(uscite={'o': dict(w=16, parole=[[0, 0, r]])})
+    # programma giusto: nessun errore
+    Macchina(Programma(*doc_a_mano({Z: [(0, S(600)), (3, I('ADD', rd=700, a=600, b=600))]}))).corsa(3)
+    ferma_con('scrittura in volo', {Z: [(0, S(600)), (2, I('ADD', rd=700, a=600, b=600))]})
+    ferma_con('scrittura in volo', {Z: [(1, I('ADD', rd=700, a=10, b=10)), (19, S(11))]}, **reg(10))   # dal periodo prima
+    # chi legge deve stare nello stesso Vcycle di chi scrive (§2.5): temporanei, e riporto di un posto di stato
+    ferma_con('non scritto in questo Vcycle', {Z: [(1, I('ADD', rd=700, a=600, b=600)), (9, S(600))]})
+    ferma_con('non scritto in questo Vcycle', {Z: [(1, I('GETC', rd=700, a=600)), (9, I('ADD', rd=600, a=K, b=K, u=1))]},
+              **reg(600))
+    Macchina(Programma(*doc_a_mano({Z: [(1, I('ADD', rd=600, a=K, b=K, u=1)), (4, I('GETC', rd=700, a=600, u=1))]},
+                                   **reg(600)))).corsa(3)
+    # latenze di LLD e XRCV: il valore si legge da t + L = 3, non prima
+    for primo, k in ((I('LLD', rd=600, a=K, base=0), {}),
+                     (I('XRCV', rd=600, posto=0), dict(ingressi={'i': dict(w=16)}, lotti=[
+                         dict(tipo='ingresso', da='host', a=0, scadenza=0, voci=[dict(ingresso=['i', 0], posti=[[0, 0]])])]))):
+        Macchina(Programma(*doc_a_mano({Z: [(0, primo), (3, I('OR', rd=700, a=600, b=600))]}, **k))).corsa(2)
+        ferma_con('scrittura in volo', {Z: [(0, primo), (2, I('OR', rd=700, a=600, b=600))]}, **k)
+    # SEND dell'ultimo stadio con h = 1: t + L + h + 1 <= VCPL
+    Programma(*doc_a_mano({Z: [(15, I('SEND', core=1, rd=2000, a=K, u=1))], (0, 1): []}))
+    ferma_con('ultimo stadio dopo la fine', {Z: [(16, I('SEND', core=1, rd=2000, a=K, u=1))], (0, 1): []})
+    ferma_con('due effetti', {Z: [(0, S(600)), (1, S(600))]})
+    ferma_con('ultimo stadio dopo la fine', {Z: [(18, S(600, u=1))]})
+    ferma_con('ultimo stadio dopo la fine', {Z: [(18, S(600))]}, voli=1)
+    ferma_con('ultimo stadio dopo la fine', {Z: [(18, I('LST', a=K, base=0, b=K, c=K))]})
+    ferma_con('u = 1 con voli = 1', {Z: [(0, S(600, u=1))]}, voli=1)
+    ferma_con('fuori dall\'ultimo stadio', {Z: [(0, S(600))]}, **reg(600))
+    ferma_con('fuori dall\'ultimo stadio', {Z: [(0, I('LUT', rd=600, a=K, b=K, c=K, d=K, f=0))]}, **reg(600))
+    ferma_con('fuori dall\'ultimo stadio', {Z: [(0, S(600))]}, **usc(600))
+    ferma_con('copia sbagliata', {Z: [(0, S(10))]}, **reg(10))
+    ferma_con('copia sbagliata', {Z: [(0, S(11, u=1))]}, **reg(10))
+    ferma_con('copia sbagliata', {Z: [(0, S(11))]}, **usc(10))
+    ferma_con('copia sbagliata', {Z: [(0, S(10))]}, voli=1, **reg(10))
+    ferma_con('dispari', {Z: [(0, S(600))]}, **reg(11))
+    ferma_con('scrive la costante', {Z: [(0, S(600))]}, core_extra={Z: dict(init=[[600, 4]])})
+    ferma_con('costante (0, 0, 10) in una zona doppia', {Z: []}, core_extra={Z: dict(init=[[10, 4]])})
+    ferma_con('valore iniziale fuori misura', {Z: []}, core_extra={Z: dict(init=[[600, 70000]])})
+    ferma_con('valore iniziale fuori misura', {Z: []}, core_extra={Z: dict(init=[[5000, 0]])})
+    ferma_con('la pipeline scrive nella parte della rete', {Z: [(0, S(1800))]})
+    ferma_con('SEND fuori dalla parte', {Z: [(0, I('SEND', core=0, rd=5, a=K))]})
+    ferma_con('core di arrivo', {Z: [(0, I('SEND', core=4, rd=2000, a=K))]})
+    ferma_con('più lungo di VCPL', {Z: [(20, S(600))]})
+    ferma_con('fuori dalla memoria', {Z: [(0, I('LLD', rd=600, a=K, base=32))]})
+    ferma_con('LLD con una LST', {Z: [(1, I('LST', a=K, base=2, b=K, c=K)), (3, I('LLD', rd=600, a=K, base=2))]})
+    # due messaggi sullo stesso collegamento, e due arrivi insieme, anche fra due periodi
+    ferma_con("modulo VCPL, ('x', 1)", {Z: [(0, I('SEND', core=2, rd=2000, a=K))], (0, 1): [(1, I('SEND', core=2, rd=2001, a=K))],
+                          (0, 2): []})
+    ferma_con("modulo VCPL, ('arrivo', 1)", {Z: [(19, I('SEND', core=1, rd=2000, a=K))], (0, 1): [(0, I('SEND', core=1, rd=2001, a=K))]})
+    # lotti
+    C = {Z: [(0, I('XSEND', slot=7, a=K)), (12, I('XRCV', rd=601, posto=0))], (1, 0): [(0, I('XSEND', slot=7, a=K)),
+                                                                                     (12, I('XRCV', rd=601, posto=0))]}
+    voce = lambda posti=((0, 0),), cas=7, q=0: dict(casella=cas, stato=[f'q{q}', 0], posti=[list(x) for x in posti])
+    L = [dict(tipo='stato', da=0, a=1, scadenza=12, voci=[voce()]), dict(tipo='stato', da=1, a=0, scadenza=12, voci=[voce(q=1)])]
+    Q = {f'q{f}': dict(w=16, padrone=[[f, 0, 1000]], copie=[]) for f in (0, 1)}
+    Macchina(Programma(*doc_a_mano(C, F=2, lotti=copy.deepcopy(L), registri=Q)), 3, (1, 90)).corsa(5)
+    ferma_con('stato q1 parola 0 inesistente', C, F=2, lotti=copy.deepcopy(L), registri={'q0': Q['q0']})
+
+    def lotti(**k):
+        x = copy.deepcopy(L)
+        x[0].update(k)
+        return dict(F=2, lotti=x, registri=Q)
+    ferma_con('scadenza dopo l\'XRCV', C, **lotti(scadenza=13))
+    ferma_con('scadenza fuori dal periodo', C, **lotti(scadenza=-1))
+    ferma_con('mai scritta', C, **lotti(voci=[voce(cas=9)]))
+    ferma_con('nessun lotto', C, F=2, lotti=L[:1], registri=Q)
+    ferma_con('stessa FPGA', C, **lotti(a=0, voci=[voce([(0, 1)])]))
+    ferma_con('nessun lotto riempie', C, **lotti(voci=[voce([(0, 3)])]))
+    ferma_con('capi sbagliati', C, **lotti(a='host'))
+    ferma_con('casella scritta due volte', {**C, Z: C[Z][:1] + [(5, I('XSEND', slot=7, a=K))] + C[Z][1:]}, **lotti())
+    tardi = {**C, Z: [(12, I('XRCV', rd=601, posto=0)), (14, I('XSEND', slot=7, a=K, u=1))]}
+    ferma_con('scadenza prima dell\'arrivo', tardi, **lotti())
+    invia = lambda t: {**C, Z: [(t, I('XSEND', slot=7, a=K, u=1)), (12, I('XRCV', rd=601, posto=0))]}
+    Programma(*doc_a_mano(invia(8), **lotti()))                 # 28 + L + X = 32 = VCPL + scadenza
+    ferma_con('scadenza prima dell\'arrivo', invia(9), **lotti())
+    fer = lambda s, u: ({Z: [(s, I('XSEND', slot=1, a=K, u=u))]}, dict(lotti=fermate()))
+    c, k = fer(17, 1)
+    ferma_con('la fermata arriva dopo', c, **k)
+    c, k = fer(3, 0)
+    ferma_con('la fermata va a ogni FPGA', {**c, (1, 0): []}, F=2, **k)
+    ferma_con('la fermata va a ogni FPGA e all\'host', c, lotti=fermate()[:1])
+    due = dict(lotti=fermate(voci=[dict(casella=1), dict(casella=2)]))
+    ferma_con('una parola sola', {Z: [(0, I('XSEND', slot=1, a=K)), (1, I('XSEND', slot=2, a=K))]}, **due)
+    ferma_con('i posti li hanno solo', {Z: [(0, I('XSEND', slot=1, a=K)), (9, I('XRCV', rd=600, posto=0))]}, lotti=fermate(
+        voci=[dict(casella=1, posti=[[0, 0]])]))
+    sua = [dict(x, da=int(x['a'] == 1)) for x in fermate(F=2)]
+    ferma_con('una casella sola', {(f, 0): [(0, I('XSEND', slot=1, a=K))] for f in (0, 1)}, F=2, lotti=sua)
+    # un SEND con h = 1 emesso al ciclo 0 si legge dal ciclo L + h + 1 = 5, non prima
+    manda = {Z: [(0, I('SEND', core=1, rd=2000, a=K))]}
+    Macchina(Programma(*doc_a_mano({**manda, (0, 1): [(5, I('OR', rd=600, a=2000, b=2000))]}))).corsa(2)
+    ferma_con('scrittura in volo', {**manda, (0, 1): [(4, I('OR', rd=600, a=2000, b=2000))]})
+    ferma_con('fuori dalla memoria', {Z: [(0, I('LST', a=K, base=32, b=K, c=K))]})
+    # documento
+    for k, x, testo in (('isa', 2, 'isa'), ('voli', 3, 'voli'), ('X', 0, 'almeno 1'), ('Q', 0, 'almeno 1'),
+                        ('L', 0, 'almeno 1'), ('Rnd', 3, 'Rnd'), ('Rnd', 512, 'Rnd'), ('P', 0, 'più di P'),
+                        ('vcpl', '9', 'non intero'), ('R', 1024, 'registro fuori misura'), ('Cp', None, 'non intero')):
+        ferma_con(testo, {Z: [(0, I('ADD', rd=9, a=1500, b=K))]}, core_extra={Z: dict(init=[])}, **{k: x})
+    ferma_con('Rd dispari', {Z: []}, core_extra={Z: dict(Rd=5)})
+    ferma_con('già di un altro nome', {Z: []}, registri={**reg(600)['registri'], 'z': reg(600)['registri']['q']})
+    ferma_con('pezzo fuori', {Z: []}, **reg(600), pacchi={'p': dict(registro='q', bit=15, w=2)})
+    ferma_con('derivato inesistente', {Z: []}, **reg(600), derivati=[dict(registro='q', memoria='m')])
+    ferma_con('ingresso i parola 1 inesistente', {Z: []}, ingressi={'i': dict(w=16)}, lotti=[
+        dict(tipo='ingresso', da='host', a=0, scadenza=0, voci=[dict(ingresso=['i', 1], posti=[[0, 0]])])])
+    ferma_con('malformato: KeyError', {Z: []}, registri={'q': dict(w=16)})
+    ferma_con('1 parole per 20 bit', {Z: []}, registri={'q': dict(w=20, padrone=[[0, 0, 600]], copie=[])})
+    ferma_con('core (0, 6)', {(0, 6): []})
+    ferma_con('inesistente', {Z: []}, registri={'q': dict(w=16, padrone=[[0, 5, 3]], copie=[])})
+    ferma_con('posto della cassetta', {Z: [(0, I('XRCV', rd=9, posto=8))]})
+    ferma_con('malformato', C, **lotti(tipo='altro'))
+    ferma_con('malformato', C, **lotti(voci=[]))
+    ferma_con('casella ripetuta', C, **lotti(voci=[voce(), voce(())]))
+    ferma_con('posto (1, 0, 0)', C, **lotti(voci=[voce([(0, 0), (0, 0)])]))
+    ferma_con('in nessun lotto', {**C, (1, 0): C[(1, 0)][:1] + [(5, I('XSEND', slot=8, a=K))] + C[(1, 0)][1:]}, **lotti())
+    ferma_con('0 Vcycle', {Z: []}, N=0)
+    ferma_con('L più lungo di VCPL', {Z: []}, vcpl=9, L=10)
+    ferma_con('copia con 1 parole', {Z: []}, registri={'q': dict(w=20, padrone=[[0, 0, 600], [0, 0, 601]], copie=[[[0, 0, 602]]])})
+    m = Macchina(Programma(*doc_a_mano({Z: []}, registri={'q': dict(w=16, padrone=[[0, 0, 600]], copie=[[[0, 0, 602]]])})))
+    m.fpga[0].V[0][602] = 1
+    for testo, f in (('una copia non vale', lambda: m.leggi_registro('q')), ('più larga di 16', lambda: m.corsa(1, maschera=1 << 16))):
+        try:
+            f()
+        except ErroreV4 as e:
+            assert testo in str(e), e
+        else:
+            raise AssertionError(testo)
+    ferma_con('più di 16', {Z: []}, condizioni=[str(x) for x in range(17)])
+    # scontro su un collegamento in y
+    ferma_con("modulo VCPL, ('y', 3)", {Z: [(0, I('SEND', core=6, rd=2000, a=K))], (0, 3): [(1, I('SEND', core=6, rd=2001, a=K))],
+                          (0, 6): []}, NY=3)
+    # memorie e lotti di uscita della mappa dei nomi
+    mem = lambda **k: dict(memorie={'m': {**dict(fpga=0, core=0, base=0, w=16, parole_per_voce=1, profondita=8), **k}})
+    ferma_con('forma sbagliata', {Z: []}, **mem(w=20))
+    ferma_con('fuori dalla memoria locale', {Z: []}, **mem(base=30))
+    due = mem()['memorie']
+    ferma_con('sovrapposte', {Z: []}, memorie={**due, 'n': {**due['m'], 'base': 7}})
+    for nome_u, q in (('boh', 0), ('o', 7)):
+        ferma_con(f'uscita {nome_u} parola {q} inesistente', {Z: [(0, I('XSEND', slot=1, a=K))]}, **usc(600), core_extra={Z: dict(init=[[K, 1], [600, 0]])},
+                  lotti=[dict(tipo='uscita', da=0, a='host', voci=[dict(casella=1, uscita=[nome_u, q])])])
+    # posti in comune (§8): due uscite sì, copia completata con il padrone sì, stato e uscita no
+    largo = dict(w=32, padrone=[[0, 0, 600], [0, 0, 601]], copie=[[[0, 1, 1950], [0, 0, 601]]])
+    Programma(*doc_a_mano({Z: [], (0, 1): []}, registri={'q': largo}, core_extra={Z: dict(init=[[620, 3]])},
+                          uscite={n: dict(w=16, parole=[[0, 0, 620]]) for n in 'ab'}))
+    ferma_con('già di un altro nome', {Z: []}, **reg(600), **usc(600))
+    # §2.4: un posto doppio si riscrive a ogni Vcycle; un'uscita che nessuno scrive è una costante, con il suo valore
+    for x, k in ((10, reg(10)), (10, usc(10)), (600, usc(600))):
+        ferma_con(f'posto (0, 0, {x}) che nessuno scrive', {Z: []}, **k)
+    m = Macchina(Programma(*doc_a_mano({Z: []}, core_extra={Z: dict(init=[[600, 0], [601, 9]])}, uscite={
+        'o': dict(w=16, parole=[[0, 0, 600]]), 'z': dict(w=16, parole=[[0, 0, 601]])}, registri=reg(602)['registri'])))
+    m.corsa(3)
+    m.avvelena()
+    assert (m.leggi_uscita('o'), m.leggi_uscita('z')) == (0, 9)
+    # §8: copie e cassette partono dal valore del padrone
+    ferma_con('una copia non vale', {Z: []}, core_extra={Z: dict(init=[[600, 5]])}, registri={
+        'q': dict(w=16, padrone=[[0, 0, 600]], copie=[[[0, 0, 602]]])})
+    ferma_con('una cassetta non vale', C, F=2, lotti=copy.deepcopy(L), registri=Q, core_extra={Z: dict(init=[[K, 1], [1000, 5]])})
+    for k in (dict(R=4096), dict(Rn=384), dict(W=40000), dict(Cp=4096), dict(F=9)):
+        ferma_con('fuori dai limiti', {Z: []}, **k)
+    ferma_con('tabella fuori misura', {Z: []}, core_extra={Z: dict(tabella=[0])})
+    d, ist = doc_a_mano({Z: []})
+    try:
+        Programma(d, {**ist, (0, 1): []})
+    except ErroreV4 as e:
+        assert 'un core che non' in str(e), e
+    else:
+        raise AssertionError('istruzioni per un core assente')
+    ferma_con('capi sbagliati', C, **lotti(a=7))
+    # v2 §2: la seconda scrittura parte quando la prima è arrivata, non un ciclo prima
+    Macchina(Programma(*doc_a_mano({Z: [(0, S(600)), (3, S(600))]}))).corsa(2)
+    ferma_con('due effetti', {Z: [(0, S(600)), (2, S(600))]})
+    ferma_con('ha già letto questa parola', {Z: [(1, I('LLD', rd=700, a=K, base=2)), (6, I('LLD', rd=701, a=K, base=2, u=1)),
+                                                 (12, I('LST', a=K, base=2, b=K, c=K))]})
+    # la fermata con V = 1 deve arrivare entro VCPL: 16 + L + X = 20
+    c, k = fer(16, 0)
+    Programma(*doc_a_mano(c, voli=1, **k))
+    c, k = fer(17, 0)
+    ferma_con('la fermata arriva dopo', c, voli=1, **k)
+    # §2.4: il Vcycle k legge S(k) dopo che k - 1 l'ha scritto; lo stesso per la memoria
+    Macchina(Programma(*doc_a_mano({Z: [(12, I('OR', rd=600, a=K, b=K, u=1)), (15, I('OR', rd=700, a=600, b=600))]},
+                                   **reg(600)))).corsa(4)
+    ferma_con('legge lo stato r600 di un altro Vcycle', {Z: [(3, I('OR', rd=700, a=600, b=600)),
+              (12, I('OR', rd=600, a=K, b=K, u=1))]}, **reg(600))
+    ferma_con('legge lo stato r11 di un altro Vcycle', {Z: [(3, I('OR', rd=700, a=11, b=11)),
+              (12, I('OR', rd=11, a=K, b=K))]}, **reg(10))
+    ferma_con('ha già letto questa parola', {Z: [(1, I('LLD', rd=700, a=K, base=2)), (12, I('LST', a=K, base=2, b=K, c=K))]})
+    ferma_con('già scritta dal suo Vcycle', {Z: [(1, I('LST', a=K, base=2, b=K, c=K)), (9, I('LLD', rd=700, a=K, base=2))]},
+              voli=1)
+    Macchina(Programma(*doc_a_mano({Z: [(5, I('LLD', rd=700, a=K, base=2)), (12, I('LST', a=K, base=2, b=K, c=K))]}, voli=1))).corsa(4)
+    prova_regole_fini(S, reg, usc)
+    # comandi a motore non fermo (§6.1): l'host li prova dentro una corsa
+    m = Macchina(Programma(*doc_a_mano({Z: []}, ingressi={'i': dict(w=4)}, memorie={
+        'm': dict(fpga=0, core=0, base=0, w=16, parole_per_voce=1, profondita=4)}, **reg(600))))
+    foto = {**m.fotografia(), 'j': 9}
+    for comando in (lambda: m.leggi_registro('q'), lambda: m.leggi_memoria('m'), lambda: m.deposita({'q': 1}),
+                    lambda: m.deposita({}, {('m', 0): 1}), m.fotografia, lambda: m.corsa(1), lambda: m.scrivi_ingressi_fermi({}),
+                    lambda: m.passa(1), lambda: m.ripristina(foto)):
+        m.in_corsa = True
+        try:
+            comando()
+        except ErroreV4 as e:
+            assert 'non fermo' in str(e), e
+        else:
+            raise AssertionError('comando accettato a motore non fermo')
+    assert m.fpga[0].j == 0, 'un comando rifiutato ha cambiato la macchina'
+
+
+def prova_regole_fini(S, reg, usc):
+    """i casi al limite delle regole, uno per uno: ognuno prende un guasto che i programmi a caso non vedono."""
+    Z = (0, 0)
+    manda = lambda rd, u=0, core=1: I('SEND', core=core, rd=rd, a=K, u=u)
+    rete = lambda r: dict(registri={'q': dict(w=16, padrone=[[0, 1, r]], copie=[])})
+    # §2.5 e §2.4 valgono anche per un SEND e per una LUT
+    ferma_con('scrive la costante', {Z: [(0, manda(1990))], (0, 1): []}, core_extra={(0, 1): dict(init=[[1990, 4]])})
+    ferma_con('fuori dall\'ultimo stadio', {Z: [(0, manda(1990))], (0, 1): []}, **rete(1990))
+    ferma_con('copia sbagliata', {Z: [(0, manda(1800))], (0, 1): []}, **rete(1800))
+    ferma_con('copia sbagliata', {Z: [(0, S(11))]}, voli=1, **usc(10))
+    ferma_con('copia sbagliata', {Z: [(0, I('LUT', rd=10, a=K, b=K, c=K, d=K, f=0))]}, **reg(10))
+    # §2.2: nella fine del periodo contano anche i salti in y
+    ferma_con('ultimo stadio dopo la fine', {Z: [(16, manda(2000, 1, 3))], (0, 3): []})
+    # v2 §2: una LST in volo ferma una LLD anche se il suo predicato è 0
+    ferma_con('LLD con una LST', {Z: [(1, I('LST', a=K, base=2, b=K, c=1501)), (3, I('LLD', rd=600, a=K, base=2))]},
+              core_extra={Z: dict(init=[[K, 1], [1501, 0]])})
+    for x in ('ADDC', 'SUBB'):                                  # §2.5: il riporto di uno stato
+        ferma_con('non scritto in questo Vcycle', {Z: [(1, I(x, rd=700, a=K, b=K, c=600)), (9, I('ADD', rd=600, a=K, b=K, u=1))]},
+                  **reg(600))
+    ferma_con('casella scritta due volte', {Z: [(0, I('XSEND', slot=1, a=K)), (9, I('XSEND', slot=1, a=K, u=1))]}, lotti=fermate())
+    entra = lambda sc: dict(ingressi={'i': dict(w=16)}, lotti=[
+        dict(tipo='ingresso', da='host', a=0, scadenza=sc, voci=[dict(ingresso=['i', 0], posti=[[0, 0]])])])
+    ferma_con('scadenza dopo l\'XRCV', {Z: [(2, I('XRCV', rd=600, posto=0)), (9, I('XRCV', rd=601, posto=0))]}, **entra(5))
+    ferma_con('scadenza fuori dal periodo', {Z: [(5, I('XRCV', rd=600, posto=0))]}, **entra(2.5))
+    # una LLD emessa L cicli dopo la LST legge il valore nuovo, anche a cavallo di due periodi
+    m = Macchina(Programma(*doc_a_mano({Z: [
+        (0, I('LLD', rd=701, a=K, base=2)), (4, I('OR', rd=601, a=701, b=701)), (12, I('ADD', rd=600, a=600, b=K)),
+        (17, I('LST', a=K, base=2, b=600, c=K))]}, voli=1, registri={
+            n: dict(w=16, padrone=[[0, 0, r]], copie=[]) for n, r in (('q', 600), ('d', 601))})))
+    m.corsa(6)
+    assert m.leggi_registro('d') == 5
+    # §6.4: il ripristino di un'uscita larga
+    p = Programma(*doc_a_mano({Z: [(0, S(600, 5)), (1, S(601, 9))]}, voli=1, uscite={'o': dict(w=20, parole=[[0, 0, 600], [0, 0, 601]])}))
+    a, b = Macchina(p), Macchina(p)
+    a.corsa(1)
+    b.ripristina(a.fotografia())
+    assert b.leggi_uscita('o') == 0x90005
+    # §6.3: anche il deposito di un pezzo rifà i derivati; il loro ordine (§8) si controlla al caricamento
+    der = lambda d, mem, da, nodi=(): dict(registro=d, memoria=mem, nodi=list(nodi), indirizzo=da)
+    k = dict(registri={n: dict(w=16, padrone=[[0, 0, 600 + i]], copie=[]) for i, n in enumerate(('q', 'd', 'e'))},
+             pacchi={'p': dict(registro='q', bit=0, w=2), 'z': dict(registro='e', bit=0, w=2)},
+             memorie={'m': dict(fpga=0, core=0, base=0, w=16, parole_per_voce=1, profondita=4)})
+    d, e = der('d', 'm', ('r', 'q')), der('e', 'm', ('r', 'd'))
+    m = Macchina(Programma(*doc_a_mano({Z: []}, **k, derivati=[d, e])))
+    m.deposita({}, {('m', i): (i + 1) % 4 for i in range(4)})
+    m.deposita({'p': 1})
+    assert (m.leggi_registro('d'), m.leggi_registro('e')) == (2, 3)
+    for testo, x in (('viene dopo', [e, d]), ('viene dopo', [der('d', 'm', ('r', 'd'))]), ('ripetuto', [d, d]),
+                     ('viene dopo', [der('d', 'm', ('r', 'z')), e]), ('viene dopo', [der('d', 'm', ('r', 'boh'))]),
+                     ('argomento', [der('d', 'm', ('n', 0))]), ('argomento', [der('d', 'm', ('n', 0), [('OR', {}, [('n', 0)])])]),
+                     ('malformato', [der('d', 'm', ('n', 0), [('BOH', {}, [])])]), ('malformato', [dict(registro='d', memoria='m')])):
+        ferma_con(testo, {Z: []}, **k, derivati=x)
+    # §2.4: padrone e copie si scrivono insieme
+    q = dict(registri={'q': dict(w=16, padrone=[[0, 0, 600]], copie=[[[0, 0, 602]]])})
+    Macchina(Programma(*doc_a_mano({Z: [(9, S(600, u=1)), (10, S(602, u=1))]}, **q))).corsa(2)
+    ferma_con('non scritti insieme', {Z: [(9, S(600, u=1))]}, **q)
+    ferma_con('non scritti insieme', {Z: [(9, S(602, u=1))]}, **q)
+    # macchina: R non è per forza una potenza di 2, ma la zona doppia della rete comincia da un registro pari
+    Programma(*doc_a_mano({Z: []}, R=1536))
+    ferma_con('registro dispari', {Z: []}, R=1535)
+    ferma_con('fuori dai limiti', {Z: []}, NX=64, NY=64)
+    # §5.5 e §2.6: ingressi fermi mai scritti, maschera senza fermata
+    m = Macchina(Programma(*doc_a_mano({Z: [(0, I('XRCV', rd=600, posto=0))]}, **entra(0))))
+    m.corsa(2, lambda k: {'i': 100 + k})
+    for testo, f in (('ingressi fermi non scritti', lambda: m.corsa(2)), ('maschera in un programma', lambda: m.corsa(2, lambda k: {'i': 0}, 1))):
+        try:
+            f()
+        except ErroreV4 as x:
+            assert testo in str(x), x
+            CONTI['regole strette provate'] += 1
+        else:
+            raise AssertionError(testo)
+    # §8: un'uscita va all'host tutta, una volta, o per niente; gli ingressi senza voci il caricatore li dice
+    manda2 = {Z: [(0, I('XSEND', slot=1, a=K)), (1, I('XSEND', slot=2, a=K))]}
+    fuori = lambda *v, w=16: dict(uscite={'o': dict(w=w, parole=[[0, 0, 600 + i] for i in range((w + 15) // 16)])},
+                                  core_extra={Z: dict(init=[[K, 1], [600, 0], [601, 0]])}, lotti=[
+        dict(tipo='uscita', da=0, a='host', voci=[dict(casella=c, uscita=['o', q])]) for c, q in v])
+    Programma(*doc_a_mano(manda2, **fuori((1, 0), (2, 1), w=20)))
+    ferma_con('parole mancanti o doppie', manda2, **fuori((1, 0), (2, 0)))
+    ferma_con('parole mancanti o doppie', manda2, **fuori((1, 0), (2, 0), w=20))
+    x = entra(0)
+    x['ingressi'] = {'i': dict(w=20), 'z': dict(w=1)}
+    assert Programma(*doc_a_mano({Z: []}, **x)).senza_voci == [('i', 1), ('z', 0)]
+
+
+def prova_banco(n=200):
+    """§5.5: un banco di prova con memoria (non si può richiamare due volte) non vede mai un Vcycle che poi si butta, e dopo una
+    fermata e un deposito la corsa riprende giusta. §2.6: l'host legge la parola dell'ultimo Vcycle chiuso."""
+    for s in range(n):
+        for voli in (1, 2):
+            cir = G.Circuito(s)
+            try:
+                p = Programma(*G.compila(cir, s, voli))
+            except G.NonSta:
+                continue
+            if not p.reattivo:
+                continue
+
+            class Banco:
+                def __init__(self):
+                    self.gruppi, self.visti, self.somma = {}, [], s
+
+                def __call__(self, k, o):
+                    if k not in self.gruppi:                    # un gruppo già calcolato si rimanda uguale
+                        assert k == len(self.gruppi)
+                        self.visti.append(k - 1)
+                        self.somma = (self.somma * 31 + sum((self.uscite[k - 1] if o is None and k else o or {}).values())) & 0xFFFF
+                        self.gruppi[k] = {f'i{i}': self.somma ^ i for i in range(cir.ninp)}
+                    return self.gruppi[k]
+            m, it, vero, finto = Macchina(p, s, (1, 40), sfalsa=20), G.Interprete(cir), Banco(), Banco()
+            vero.uscite, finto.uscite = {}, {}
+            for giro, (N, maschera) in enumerate(((12, 1), (6, 0), (5, 1 + s % 2))):      # con 2 la fermata scatta ma non conta
+                j0 = m.j
+                vero.uscite.update(m.corsa(N, reattivo=vero, maschera=maschera))
+                assert max(vero.visti) < m.j, f'seme {s} voli {voli}: il banco ha visto il Vcycle buttato'
+                for k in range(j0, j0 + N):
+                    out, ferma = it.ciclo([finto(k, finto.uscite.get(k - 1))[f'i{i}'] for i in range(cir.ninp)])
+                    finto.uscite[k] = {(f'u{i}', 0): v for i, v in enumerate(out)}
+                    if ferma & maschera:
+                        break
+                assert (m.j, m.parola, vero.uscite) == (k + 1, ferma, finto.uscite), f'seme {s} voli {voli} giro {giro}'
+                confronta(m, it, cir, out, f'banco, seme {s} voli {voli} giro {giro}')
+                CONTI['banco con memoria: fermate prima di N'] += k < j0 + N - 1
+                it.R[0] = 0x1234 + giro
+                m.deposita({'r0': 0x1234 + giro})
+            CONTI['banco con memoria: programmi'] += 1
+
+
+def prova_numero_di_corsa():
+    """§5.6: il numero di corsa di una FPGA lo scrive l'host al caricamento e al ripristino, a qualunque numero sia."""
+    p = Programma(*doc_a_mano({(0, 0): [(0, I('XRCV', rd=600, posto=0))]}, ingressi={'i': dict(w=16)}, lotti=[
+        dict(tipo='ingresso', da='host', a=0, scadenza=0, voci=[dict(ingresso=['i', 0], posti=[[0, 0]])])]))
+    for n in (0, 32767, 32768, 65535, 1 << 20):
+        m = Macchina(p, 0, (1, 20), corsa_n=n, sfalsa=300)
+        m.corsa(3, lambda k: {'i': k})
+        foto = m.fotografia()
+        m.fpga[0].corsa_n = n + 20000                           # una FPGA riavviata, con un numero qualunque
+        m.ripristina(foto)
+        m.corsa(3, lambda k: {'i': k})
+        assert m.j == 6 and m.corsa_n == n + 2
+
+
+def prova_fra_corse():
+    """§5.1 e §5.2, casi che i programmi a caso incontrano di rado."""
+    Z = (0, 0)
+    # un lotto di uscita con le caselle nei due stadi: due raccolte aperte insieme, e una a metà quando il motore si ferma
+    p = Programma(*doc_a_mano({Z: [(0, I('XSEND', slot=1, a=K, u=0)), (9, I('XSEND', slot=2, a=1501, u=1))]},
+                              core_extra={Z: dict(init=[[K, 1], [1501, 2], [610, 0], [611, 0]])}, Q=2,
+                              uscite={'o': dict(w=32, parole=[[0, 0, 610], [0, 0, 611]])},
+                              lotti=[dict(tipo='uscita', da=0, a='host', voci=[dict(casella=1, uscita=['o', 0]),
+                                                                               dict(casella=2, uscita=['o', 1])])]))
+    m = Macchina(p, 1, (1, 30))
+    for n in (1, 4, 1):
+        j = m.j
+        assert m.corsa(n) == {k: {('o', 0): 1, ('o', 1): 2} for k in range(j, j + n)}
+    # la maschera guarda tutti i 16 bit della parola
+    m = Macchina(Programma(*doc_a_mano({Z: [(0, I('XSEND', slot=1, a=1501))]}, core_extra={Z: dict(init=[[1501, 0x8000]])},
+                                       lotti=fermate())))
+    m.corsa(5, maschera=0x7FFF)
+    assert m.j == 5
+    m.corsa(5, maschera=0x8000)
+    assert m.j == 6
+    # fermata al primo Vcycle con un ingresso ancora in viaggio, poi ingressi fermi: il ritardatario non deve entrare
+    for voli in (1, 2):
+        for s in range(20):
+            m = Macchina(Programma(*doc_a_mano(
+                {Z: [(0, I('XRCV', rd=600, posto=0)), (1, I('XSEND', slot=1, a=K)), (6, I('OR', rd=700, a=600, b=600))]},
+                voli=voli, vcpl=40, Q=2, ingressi={'i': dict(w=16)},
+                lotti=[dict(tipo='ingresso', da='host', a=0, scadenza=0, voci=[dict(ingresso=['i', 0], posti=[[0, 0]])]),
+                       *fermate()])), s, (1, 200))
+            m.corsa(9, lambda k: {'i': 100 + k}, maschera=1)
+            assert m.j == 1
+            m.scrivi_ingressi_fermi({'i': 7})
+            m.passa(300)
+            m.corsa(2)
+            assert m.j == 3 and m.fpga[0].V[0][700] == 7 and m.fpga[0].K[0][0] == [7, 7], (voli, s)
+
+
+def prova_larghezze():
+    """valori che non sono di 16 bit (ISA v2 §6): ingresso, registro e uscita da 20 bit, pezzi impacchettati (§6.3)."""
+    Z, nome = (0, 0), dict(w=20, copie=[])
+
+    def macchina():
+        core = {Z: [(0, I('XRCV', rd=600, posto=0)), (1, I('XRCV', rd=601, posto=1)),
+                    (4, I('OR', rd=610, a=600, b=600, u=0)), (5, I('AND', rd=611, a=601, b=1501, u=0)),
+                    (6, I('OR', rd=620, a=600, b=600, u=0)), (7, I('OR', rd=621, a=601, b=601, u=0))]}
+        return Macchina(Programma(*doc_a_mano(
+            core, voli=1, core_extra={Z: dict(init=[[1501, 0xF]])}, ingressi={'i': dict(w=20)},
+            registri={'q': dict(nome, padrone=[[0, 0, 610], [0, 0, 611]])},
+            uscite={'o': dict(w=20, parole=[[0, 0, 620], [0, 0, 621]])},
+            pacchi={'basso': dict(registro='q', bit=0, w=1), 'mezzo': dict(registro='q', bit=14, w=4)},
+            lotti=[dict(tipo='ingresso', da='host', a=0, scadenza=0,
+                        voci=[dict(ingresso=['i', q], posti=[[0, q]]) for q in (0, 1)])])))
+    m, v = macchina(), 0xA5C3B
+    m.corsa(1, lambda k: {'i': v})
+    assert (m.leggi_registro('q'), m.leggi_uscita('o')) == (v, v)
+    assert (m.leggi_registro('basso'), m.leggi_registro('mezzo')) == (1, v >> 14 & 15)
+    m.deposita({'mezzo': 0b0110})
+    assert m.leggi_registro('q') == v & ~(15 << 14) | 0b0110 << 14 and m.leggi_registro('basso') == 1
+
+    def errore(testo, f):
+        try:
+            f()
+        except ErroreV4 as e:
+            assert testo in str(e), e
+            CONTI['regole strette provate'] += 1
+        else:
+            raise AssertionError(testo)
+    errore('ingresso più largo', lambda: m.corsa(1, lambda k: {'i': 1 << 20}))
+    errore('ingresso più largo', lambda: macchina().scrivi_ingressi_fermi({'i': 1 << 20}))
+    m = macchina()
+    errore('deposito più largo', lambda: m.deposita({'q': 1 << 20}))
+    errore('deposito più largo', lambda: m.deposita({'mezzo': 16}))
+    mem = {'m': dict(fpga=0, core=0, base=0, w=4, parole_per_voce=1, profondita=4)}
+    x = Macchina(Programma(*doc_a_mano({Z: []}, memorie=mem)))
+    x.deposita({}, {('m', 3): 15})
+    assert x.leggi_memoria('m') == [0, 0, 0, 15]
+    errore('fuori misura', lambda: x.deposita({}, {('m', 4): 0}))
+    errore('fuori misura', lambda: x.deposita({}, {('m', 0): 16}))
+    x.fpga[0].M[0][2] = 16
+    errore('bit accesi', lambda: x.leggi_memoria('m'))
+    # memoria da 32 bit: lettura, deposito, fotografia, e un derivato con il riporto nell'indirizzo (§6.3)
+    q, tab = ('r', 'q'), [0] * 32
+    der = dict(registro='d', memoria='m', tabella=tab, indirizzo=('n', 1),
+               nodi=[('ADD', {}, [q, ('k', 0xFFFF)]), ('ADDC', {}, [q, ('k', 0), ('n', 0)])])       # q, più 1 se q > 0
+    x = Macchina(Programma(*doc_a_mano({Z: []}, memorie={'m': dict(fpga=0, core=0, base=1, w=32, parole_per_voce=2, profondita=4)},
+                                       registri={'q': dict(w=16, padrone=[[0, 0, 600]], copie=[]),
+                                                 'd': dict(w=32, padrone=[[0, 0, 601], [0, 0, 602]], copie=[])}, derivati=[der])))
+    x.deposita({'q': 2}, {('m', b): 0x11110000 * b + b for b in range(4)})
+    assert x.fpga[0].M[0][1:9] == [0, 0, 1, 0x1111, 2, 0x2222, 3, 0x3333]
+    assert x.leggi_memoria('m')[3] == 0x33330003 == x.leggi_registro('d')
+    foto = x.fotografia()
+    x.deposita({'q': 8}, {('m', 3): 0})
+    assert x.leggi_registro('d') == 0                           # indirizzo 9, fuori dalla memoria
+    x.ripristina(foto)
+    assert x.fotografia() == foto and x.leggi_registro('d') == 0x33330003
+    m.fpga[0].V[0][611] = 0x10                                  # come un compilatore che dimentica una maschera
+    errore('bit accesi', lambda: m.leggi_registro('q'))
+    m.fpga[0].V[0][621] = 0x10
+    errore('bit accesi', lambda: m.leggi_uscita('o'))
+    p = Programma(*doc_a_mano({Z: [(0, I('XSEND', slot=1, a=1501))]}, core_extra={Z: dict(init=[[1501, 0x10], [620, 0]])},
+                              uscite={'o': dict(w=4, parole=[[0, 0, 620]])},
+                              lotti=[dict(tipo='uscita', da=0, a='host', voci=[dict(casella=1, uscita=['o', 0])])]))
+    errore('bit accesi', lambda: Macchina(p).corsa(1))
+    # derivati in catena (d1 = a[q], d2 = b[d1]), rifatti anche se si depositano solo memorie
+    tab = [0] * 32
+    x = Macchina(Programma(*doc_a_mano(
+        {Z: []}, registri={n: dict(w=16, padrone=[[0, 0, 600 + i]], copie=[]) for i, n in enumerate(('q', 'd1', 'd2'))},
+        memorie={n: dict(fpga=0, core=0, base=b, w=16, parole_per_voce=1, profondita=4) for n, b in (('a', 0), ('b', 8))},
+        derivati=[dict(registro=d, memoria=n, nodi=[], indirizzo=('r', y)) for d, n, y in (('d1', 'a', 'q'), ('d2', 'b', 'd1'))])))
+    x.deposita({'q': 2}, {('a', 2): 3, ('b', 3): 77})
+    assert x.leggi_registro('d2') == 77
+    x.deposita({}, {('a', 2): 1, ('b', 1): 78})
+    assert x.leggi_registro('d2') == 78
+    # il deposito azzera C
+    x = Macchina(Programma(*doc_a_mano({Z: [(1, I('ADD', rd=600, a=1501, b=K, u=1))]}, core_extra={
+        Z: dict(init=[[K, 1], [1501, 0xFFFF]])}, registri={'q': dict(w=16, padrone=[[0, 0, 600]], copie=[])})))
+    x.corsa(2)
+    prima = x.fpga[0].C[0][600]
+    x.deposita({'q': 9})
+    assert (prima, x.fpga[0].C[0][600]) == (1, 0)
+    # un registro da 20 bit in una cassetta di un'altra FPGA: ogni parola al suo posto
+    manda = [(q, I('XSEND', slot=7 + q, a=K)) for q in (0, 1)] + [(5 + q, I('OR', rd=600 + q, a=K, b=K, u=1)) for q in (0, 1)]
+    m = Macchina(Programma(*doc_a_mano(
+        {Z: manda, (1, 0): [(12 + q, I('XRCV', rd=601 + q, posto=q)) for q in (0, 1)]}, F=2,
+        registri={'q': dict(nome, padrone=[[0, 0, 600], [0, 0, 601]])}, lotti=[dict(tipo='stato', da=0, a=1, scadenza=12, voci=[
+            dict(casella=7 + q, stato=['q', q], posti=[[0, q]]) for q in (0, 1)])])))
+    m.deposita({'q': 0xA1234})
+    assert [m.fpga[1].K[0][q][0] for q in (0, 1)] == [0x1234, 0xA] and m.leggi_registro('q') == 0xA1234
+    m.fpga[1].K[0][1][0] = 3
+    errore('una cassetta non vale', lambda: m.leggi_registro('q'))
+    # C = 0 dopo un SEND: il riporto non viaggia
+    x = Macchina(Programma(*doc_a_mano(
+        {Z: [(0, I('ADD', rd=600, a=1501, b=K)), (3, I('SEND', core=1, rd=2000, a=600))],
+         (0, 1): [(1, I('OR', rd=620, a=610, b=610, u=1)), (8, I('GETC', rd=610, a=2000))]},
+        core_extra={Z: dict(init=[[K, 1], [1501, 0xFFFF]])}, registri={'q': dict(w=16, padrone=[[0, 1, 620]], copie=[])})))
+    x.corsa(2)
+    assert x.leggi_registro('q') == 0
+
+
+def prova_pausa_minima():
+    """§5.3: una pausa più corta di hmax può far scontrare due messaggi che senza pausa non si toccano; con hmax no."""
+    # il core 0 manda al core 5 (h = 3) al ciclo 0; il core 5 a sé stesso (h = 0) al ciclo 1
+    core = {(0, 0): [(0, I('SEND', core=5, rd=2000, a=K))], (0, 5): [(1, I('SEND', core=5, rd=2001, a=K))]}
+    for w in range(1, 7):
+        m = Macchina(Programma(*doc_a_mano(core)))
+        g = m.fpga[0]
+        g._pausa()
+        assert m.p.hmax == 3 and g.pausa == 2, 'toro 3 x 2: hmax 3, e il ciclo vero di adesso è il primo dei 3'
+        m.p.hmax = w
+        vecchio, volte = g._emetti, []
+
+        def emetti(n):
+            if g.t == 1 and not volte:
+                volte.append(1)
+                g.pausa = w - 1
+                g.t -= 1                                        # questo ciclo vero è il primo della pausa
+                return
+            vecchio(n)
+        g._emetti = emetti
+        try:
+            m.corsa(1)
+            esito = 'ok'
+        except ErroreV4 as e:
+            assert "('arrivo', 5)" in str(e)
+            esito = 'scontro'
+        assert esito == ('scontro' if w == 2 else 'ok'), (w, esito)
+        assert volte
+    # la stessa cosa con le pause vere, su un toro dove hmax non è NX: 4 x 3, dal core 0 all'11 (h = 5), ingresso in ritardo
+    core = {(0, 0): [(0, I('SEND', core=11, rd=2000, a=K))], (0, 11): [(1, I('SEND', core=11, rd=2001, a=K))]}
+    p = Programma(*doc_a_mano(core, NX=4, NY=3, voli=1, ingressi={'i': dict(w=16)}, lotti=[
+        dict(tipo='ingresso', da='host', a=0, scadenza=1, voci=[dict(ingresso=['i', 0], posti=[[0, 0]])])]))
+    for rit in range(1, 40):
+        Macchina(p, 0, (rit, rit)).corsa(3, lambda k: {'i': k})
+    # e in fondo al periodo, dove si aspetta la fermata
+    core = {(0, 0): [(0, I('XSEND', slot=1, a=K)), (19, I('SEND', core=5, rd=2000, a=K))],
+            (0, 5): [(0, I('SEND', core=5, rd=2001, a=K))]}
+    p = Programma(*doc_a_mano(core, Q=4, lotti=fermate()))
+    for rit in range(26, 55):
+        Macchina(p, 0, (rit, rit)).corsa(5)
+    # e quando manca il credito (§5.4)
+    core = {(0, 0): [(0, I('SEND', core=11, rd=2000, a=K))], (0, 11): [(1, I('SEND', core=11, rd=2001, a=K))],
+            (0, 5): [(1, I('XSEND', slot=1, a=K))]}
+    p = Programma(*doc_a_mano(core, 21, NX=4, NY=3, voli=1, uscite={'o': dict(w=16, parole=[[0, 5, 600]])},
+                              core_extra={(0, 5): dict(init=[[K, 1], [600, 0]])},
+                              lotti=[dict(tipo='uscita', da=0, a='host', voci=[dict(casella=1, uscita=['o', 0])])]))
+    for rit in range(1, 40):
+        Macchina(p, 0, (rit, rit)).corsa(4)
+    CONTI['pausa minima'] += 1
+
+
+def a_clock_fermo(m):
+    """§5.3, l'altra strada: chi aspetta ferma tutto il clock, anche gli effetti già partiti, un ciclo alla volta."""
+    for g in m.fpga:
+        def passo(_n, g=g, vero=g.passo, clock=[0]):
+            if g.stato != MV.FERMO:
+                prima = g.pause
+                vero(clock[0])
+                g.pausa = 0
+                clock[0] += g.pause == prima
+        g.passo = passo
+    return m
+
+
+def bloccata(m, *a, **k):
+    try:
+        m.corsa(*a, **k)
+    except ErroreV4 as e:
+        assert 'bloccata' in str(e), e
+        return True
+    return False
+
+
+def prova_host_bloccato(n=60):
+    """§5.5: un host che aspetta le uscite di k per dare gli ingressi di k + 1 non blocca mai un programma `reattivo`; gli
+    altri la corsa li rifiuta, e senza quel controllo con il clock fermo si bloccano davvero (con la pausa quasi tutti)."""
+    # il limite esatto: s + L = VCPL + scadenza va bene, un ciclo dopo no. VCPL 20, L 3, scadenza 5, XSEND nel secondo stadio
+    for t in (2, 3):
+        p = Programma(*doc_a_mano({(0, 0): [(t, I('XSEND', slot=1, a=K, u=1)), (8, I('XRCV', rd=600, posto=0))]},
+                                  ingressi={'i': dict(w=16)}, uscite={'o': dict(w=16, parole=[[0, 0, 620]])}, Q=2,
+                                  core_extra={(0, 0): dict(init=[[K, 1], [620, 0]])}, lotti=[
+            dict(tipo='ingresso', da='host', a=0, scadenza=5, voci=[dict(ingresso=['i', 0], posti=[[0, 0]])]),
+            dict(tipo='uscita', da=0, a='host', voci=[dict(casella=1, uscita=['o', 0])])]))
+        assert p.reattivo == (t == 2)
+        p.reattivo = True
+        assert bloccata(a_clock_fermo(Macchina(p)), 4, reattivo=lambda k, o: {'i': 1}) == (t == 3)
+    visti = collections.Counter()
+    for s in range(n):
+        for voli in (1, 2):
+            cir = G.Circuito(s)
+            try:
+                p = Programma(*G.compila(cir, s, voli))
+            except G.NonSta:
+                continue
+            ing = lambda k, o: {f'i{i}': 1 for i in range(cir.ninp)}
+            visti[p.reattivo] += 1
+            if p.reattivo:
+                for m in (Macchina(p, s, (1, 60)), a_clock_fermo(Macchina(p, s, (1, 60)))):
+                    assert not bloccata(m, 4, reattivo=ing, maschera=s % 2), f'seme {s} voli {voli}'
+                continue
+            try:
+                Macchina(p, s).corsa(4, reattivo=ing)
+            except ErroreV4 as e:
+                assert 'reattivo' in str(e)
+            else:
+                raise AssertionError('accettata')
+            p.reattivo = True
+            visti['bloccati'] += bloccata(Macchina(p, s), 4, reattivo=ing)
+            visti['bloccati a clock fermo'] += bloccata(a_clock_fermo(Macchina(p, s)), 4, reattivo=ing)
+    assert visti[True] and visti['bloccati'], visti
+    CONTI['host reattivo: programmi che lo reggono, nessuno si blocca'] += visti[True]
+    CONTI['host reattivo: programmi che non lo reggono'] += visti[False]
+    CONTI['host reattivo: di questi, si bloccano con la pausa'] += visti['bloccati']
+    CONTI['host reattivo: di questi, si bloccano a clock fermo'] += visti['bloccati a clock fermo']
+
+
+class HostSordo(Macchina):
+    def host_legge(self):                                       # prima manda tutto, poi legge
+        return self.prossimo > self.ultimo or not self.in_corsa
+
+
+class UnaCoda(Macchina):
+    """chi arriva alla stessa FPGA, da qualunque mittente, si mette in una coda sola nell'ordine di arrivo."""
+    def coda_di(self, i):
+        a = self.p.lotti[i]['a']
+        return ('host', i) if a == 'host' else a
+
+    def spedisci(self, i, k, valori):                           # senza il controllo su Q: qui può restare tutto fermo
+        if not hasattr(self, 'ultimo_da'):
+            self.ultimo_da = collections.Counter()
+        x, coda = self.p.lotti[i], self.viaggio[self.coda_di(i)]
+        capi = (x['da'], x['a'])
+        quando = self.ultimo_da[capi] = max(self.n + self.rnd.randint(*self.ritardo), self.ultimo_da[capi])
+        coda.append((quando, i, *self._numeri(k), valori))
+        coda.sort(key=lambda z: z[0])                           # a pari arrivo resta l'ordine di partenza
+        self.transito[i] += 1
+
+
+def prova_code(n=60):
+    """§5.1 e §5.5: servono code separate per mittente, e un host che svuota sempre le uscite. Con le due regole non si
+    blocca niente; senza, sì."""
+    visti = collections.Counter()
+    for s in range(n):
+        for voli in (1, 2):
+            cir = G.Circuito(s)
+            try:
+                p = Programma(*G.compila(cir, s, voli))
+            except G.NonSta:
+                continue
+            ing = lambda k: {f'i{i}': k for i in range(cir.ninp)}
+            fermi = ing(5)
+            for tipo in ('lotto', 'coppia', 'mittente'):
+                assert not bloccata(Macchina(p, s, (1, 60), code=tipo), 12, ing), f'seme {s} voli {voli} {tipo}'
+            if any(x['tipo'] == 'ingresso' for x in p.lotti):
+                CONTI['host che non legge: programmi'] += 1
+                CONTI['host che non legge: bloccati'] += bloccata(HostSordo(p, s, (1, 60)), 12, ing)
+            if p.F > 1:
+                m = UnaCoda(p, s, (1, 60))
+                m.scrivi_ingressi_fermi(fermi)
+                visti['una coda'] += 1
+                visti['bloccati'] += bloccata(m, 12)
+    CONTI['una coda sola per FPGA: programmi'] += visti['una coda']
+    CONTI['una coda sola per FPGA: bloccati'] += visti['bloccati']
+    assert visti['bloccati'] and CONTI['host che non legge: bloccati'], visti
+
+
+PROVE = [prova_codifica, prova_alu, prova_regole, prova_larghezze, prova_numero_di_corsa, prova_fra_corse, prova_banco,
+         prova_pausa_minima, prova_host_bloccato, prova_code,
+         prova_rete, prova_caso]
+
+
+def main():
+    a = sys.argv[1:]
+    n = int(a[a.index('--programmi') + 1]) if '--programmi' in a else 400
+    solo = a[a.index('--solo') + 1] if '--solo' in a else None
+    for f in PROVE:
+        if solo and f.__name__ != solo:
+            continue
+        f(n) if f is prova_caso else f()
+        print('ok', f.__name__, flush=True)
+    for k, v in sorted(CONTI.items()):
+        print(f'  {k}: {v}')
+
+
+if __name__ == '__main__':
+    main()

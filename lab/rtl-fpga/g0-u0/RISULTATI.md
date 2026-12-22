@@ -11,8 +11,9 @@ Revisioni: `docs/rtl-fpga/g0-u0/gstack/` (giri e rilievi in fondo a questo file)
   transazione per ogni accesso, porta di analisi, scoreboard), che legge e scrive le porte del chip a ogni ciclo,
   gira con Verilator 5.054 e UVM 2017-1.0 e con UVM 2020.3.1, con il chip in Verilator e con il chip dietro un guscio
   fatto a mano davanti al modello C++ del motore. In tutte le combinazioni: 621.533 cicli, testo `"ok\n"`, valore di
-  fine 3331305460 (uguali alla fase 1), `UVM_ERROR 0`, e la stessa **impronta** di tutti i bit delle uscite che il banco
-  legge, a ogni ciclo (`68aff4b0567ced7e`, la stessa del chip in Verilator). Dal giro 2 l'impronta la controllano i
+  fine 3331305460 (uguali alla fase 1), `UVM_ERROR 0`, e la stessa **impronta** dei bit delle uscite che il banco usa per
+  rispondere, a ogni ciclo (`68aff4b0567ced7e`, la stessa del chip in Verilator; `mem_instr`, che il monitor copia nella
+  transazione senza usarlo, non è nell'impronta: lo copre la traccia completa, più sotto). Dal giro 2 l'impronta la controllano i
   banchi stessi (errore se diversa) e `analisi.py`/`analisi.awk` su ogni corsa: 35 corse su 35 uguali
   (`risultati/misure.csv`).
 - **Verificato (MISURATO):** il costo del banco UVM per ciclo su questa macchina: **9,0-10,4 µs** con UVM 2017 e
@@ -32,7 +33,8 @@ Revisioni: `docs/rtl-fpga/g0-u0/gstack/` (giri e rilievi in fondo a questo file)
 
 **Sì, la strada regge con UVM.** Un banco UVM vero nella forma (agente, transazioni, scoreboard) gira in Verilator con
 il chip dietro il guscio e dà esattamente lo stesso comportamento del chip in Verilator, bit per bit e ciclo per ciclo,
-sulle 6 uscite che il banco legge (le altre uscite il guscio a mano non le riproduce: vedi "Come è fatto").
+sulle 6 uscite che il banco legge (traccia completa, `traccia.sh`; le altre uscite il guscio a mano non le riproduce:
+vedi "Come è fatto").
 
 **Il costo misurato del banco è basso, ma è il costo di un banco piccolo.** Questo banco tocca il chip a ogni ciclo
 (il caso peggiore del piano) e costa 9-12,6 µs per ciclo nella corsa delle tabelle (8,8-12,9 µs in cinque corse). Messo nella formula di `velocita.py` per lr10 vale il
@@ -169,11 +171,12 @@ segnale cambia" (fase 3 e 4, C6). Questo banco guarda il chip a ogni ciclo, ma f
 Il guscio `sottile` mostra perché serve l'impronta: con il solo controllo di testo, fine e cicli passerebbe.
 
 **Traccia completa (MISURATO, `risultati/traccia.txt`, `traccia.sh`, `uvm-pico/tb_traccia.sv`):** l'impronta di sopra
-copre i bit che il banco legge. Un banco a parte mescola TUTTI i bit delle 6 uscite riprodotte a ogni ciclo, reset
+copre i bit che il banco usa per rispondere (`banco_pico.usate`, non `mem_instr`). Un banco a parte mescola TUTTI i bit delle 6 uscite riprodotte a ogni ciclo, reset
 compreso: chip in Verilator e chip dietro il guscio danno `05a0b1b32028b015` tutti e due, e il guscio `sottile` si
 ferma. Il guscio `istr` (`mem_instr` sbagliato nei cicli senza richiesta, un bit che il banco non legge: idea della
-revisione gstack del giro 4) passa il controllo del banco ma cambia `tutto`, e `traccia.sh` si ferma: la traccia prende
-anche quello che l'impronta del banco non vede. `rifai.sh` lo controlla.
+revisione gstack del giro 4) passa il controllo del banco ma cambia `tutto` (`b642092267ecad95`): `traccia.sh` esce
+con 0 perché lo prende, e si fermerebbe se `tutto` restasse uguale a quello del chip. La traccia prende anche quello
+che l'impronta del banco non vede. `rifai.sh` lo controlla.
 
 ## U0: esempio Antmicro (MISURATO, `risultati/u0.txt`)
 
@@ -188,7 +191,7 @@ sulla sua). Driver, monitor, sequenza e scoreboard dell'esempio sono presi così
 | `orig-20`: esempio originale | 2020 | `UVM_ERROR 0`, `UVM_FATAL 0` | 10 uguali, 0 diversi (come il 18-19/12, `mercato/uvm/RISULTATI-UVM.md`) |
 | `rtl-17` / `gus-17`: registro in Verilator / dietro il guscio | 2017 | `UVM_ERROR 0` | 9 e 9, stessa lista di lunghezze di `orig-17` |
 | `rtl-20` / `gus-20` | 2020 | `UVM_ERROR 0` | 10 e 10, stessa lista fra loro (`diff` vuoto) |
-| `rotto-17`, `rotto-20`: guscio con l'uscita sempre a 0 | 2017, 2020 | uscita 1 | la corsa si ferma: `Null pointer dereferenced` in `sig_scoreboard.svh:24` |
+| `rotto-17`, `rotto-20`: guscio con l'uscita sempre a 0 | 2017, 2020 | uscita 1 | la corsa si ferma: `Null pointer dereferenced` in `sig_scoreboard.svh:24` (`risultati/u0_rotti.txt`) |
 
 Due cose trovate nell'esempio, non nostre:
 - **Con UVM 2017 l'esempio fa 9 confronti, non 10**, anche tutto in Verilator senza il nostro chip: l'ultima
@@ -201,7 +204,7 @@ Due cose trovate nell'esempio, non nostre:
   da tutti e due i monitor nemmeno (è quello che succede con UVM 2017). Per questo `rifai.sh` confronta anche le liste
   dei confronti, una per una, fra esempio originale, registro in Verilator e registro dietro il guscio
   (`risultati/u0_liste.txt`: 9 con UVM 2017, 10 con UVM 2020, uguali nelle tre varianti). La prova seria del guscio
-  resta quella di G0 (impronta di ogni bit letto, a ogni ciclo).
+  resta quella di G0 (impronta dei bit che il banco usa per rispondere, a ogni ciclo, più la traccia completa delle 6 uscite).
 
 ## P0, P1 e U5c parte 1 (accanto a G0, come dice l'ordine del piano)
 
@@ -211,14 +214,14 @@ Due cose trovate nell'esempio, non nostre:
   guscio di PicoRV32: 0 simboli di Verilator (restano la libreria C++ e le 7 funzioni `fnxm_*` del motore). Controllo
   negativo (`guscio/p1_negativo.cpp`, una libreria che chiama `Verilated::threadContextp()->time()`): 5 simboli di
   Verilator. Il controllo distingue i due casi; `rifai.sh` li controlla tutti e due.
-- **U5c parte 1:** l'ultimo tag di Verilator oggi è ancora v5.054 (`git ls-remote --tags`, 21/12): per la regola del
+- **U5c parte 1:** l'ultimo tag di Verilator oggi è ancora v5.054 (`git ls-remote --tags`, 21/12, `risultati/verilator_tag.txt`): per la regola del
   piano non si rifà.
 
 ## Stima contro tempo vero (regola "molto prima = codice da rivedere")
 
 Stima: 11-15 h di lavoro (STIMATO, primo messaggio del thread). Tempo vero dal sì di Mirco (11:55 UTC) al codice e
 alle prime misure finite (12:48:13 UTC, `date -u` di quel comando): circa 53 minuti (MISURATO dagli orari del
-thread e dei comandi; l'orario d'inizio non è in un file del repo). È **molto prima** della
+thread e dei comandi; nessuno dei due orari è in un file del repo). È **molto prima** della
 stima, come per la fase 1 (`REGISTRO-GSTACK.md`, voce 21, r. 34). Per regola il codice si è rivisto da capo con la domanda "cosa
 manca?": la revisione gstack del giro 1 ha trovato proprio un pezzo mancante (nessun programma controllava l'impronta,
 ALTO), aggiunto nel giro 2 insieme alla prova `sottile`.
@@ -238,6 +241,11 @@ ALTO), aggiunto nel giro 2 insieme alla prova `sottile`.
 | 1 | commit `ae5fe100` | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 3 BASSO (`gstack/01-review-giro1.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 4 BASSO (`gstack/02-revisore-esterno-giro1.md`) |
 | 2 | commit `6724e0e4` (correzioni del giro 1) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 4 BASSO (`gstack/03-review-giro2.md`) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 5 BASSO (`gstack/04-revisore-esterno-giro2.md`) |
 | 3 | commit `7358a16a` (correzioni del giro 2) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO (`gstack/05-review-giro3.md`) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 3 BASSO (`gstack/06-revisore-esterno-giro3.md`) |
+| 4 | commit `6fbc8165` (correzioni del giro 3) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO (`gstack/07-review-giro4.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 0 BASSO (`gstack/08-revisore-esterno-giro4.md`) |
+| 5 | commit `3da2abec` (correzioni del giro 4) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 3 BASSO (`gstack/09-review-giro5.md`) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`gstack/10-revisore-esterno-giro5.md`) |
+| 6 | commit `a1216b89` (correzioni del giro 5) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`gstack/11-review-giro6.md`) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`gstack/12-revisore-esterno-giro6.md`) |
+| 7 | commit `c94316a7` (correzioni del giro 6) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`gstack/13-review-giro7.md`) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 1 BASSO (`gstack/14-revisore-esterno-giro7.md`) |
+| 8 | commit `3e46d049` (correzioni del giro 7) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 0 BASSO (`gstack/15-review-giro8.md`) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 0 BASSO (`gstack/16-revisore-esterno-giro8.md`) |
 
 Correzioni del giro 1 (tutte fatte in questo commit):
 - ALTO (gstack 1) e MEDIO (esterno M1): l'impronta non era controllata da nessun programma e le prove rotte non
@@ -284,8 +292,9 @@ Correzioni del giro 3:
 
 Correzioni del giro 4 (giro 4: gstack PULITO, 1 MEDIO e 1 BASSO, `gstack/07-review-giro4.md`; esterno PULITO, 1 MEDIO,
 `gstack/08-revisore-esterno-giro4.md`):
-- MEDIO (tutti e due): la forchetta della quinta corsa (9,00-12,45 µs, 2,03-2,60×) veniva dalla corsa fermata dal disco
-  pieno, non da `risultati/rifai.txt`. Corretta con i numeri del file: 9,18-12,61 µs, 2,02-2,59×, 2,01-2,52×. Corretto
+- MEDIO (tutti e due): la forchetta della quinta corsa (9,00-12,45 µs, 2,03-2,60×) non veniva da `risultati/rifai.txt`;
+  molto probabilmente veniva dalla corsa fermata dal disco pieno, ma non è verificabile: quella cartella è stata
+  cancellata per fare spazio. Corretta con i numeri del file: 9,18-12,61 µs, 2,02-2,59×, 2,01-2,52×. Corretto
   anche "quattro corse" in "cinque".
 - BASSO (gstack): la prova negativa della traccia si fermava sull'impronta del banco, quindi nessun file mostrava che
   la traccia vede di più. Aggiunto il guscio `istr` a `traccia.sh` (`risultati/traccia.txt`).
@@ -293,3 +302,29 @@ Correzioni del giro 4 (giro 4: gstack PULITO, 1 MEDIO e 1 BASSO, `gstack/07-revi
   `istr-traccia` (le altre varianti sono quelle della quinta corsa); `rifai.sh` intero con `istr-traccia` non è stato
   rilanciato (30 minuti e 8-11 GB per una variante di 4 secondi), quindi `risultati/rifai.txt` non ha ancora la riga
   `istr-traccia`.
+
+Correzioni del giro 5 (solo testi, commenti e due file di prova in `risultati/`; nessun codice che misura cambiato):
+- BASSO (esterno): "l'impronta copre tutti i bit che il banco legge" era falso per `mem_instr`, che il monitor UVM copia
+  nella transazione ma nessuno usa. Frase corretta in cima e nel commento di `pico_pkg.sv` r. 5-7 (al giro 6 restavano altri tre punti, vedi sotto) (solo il commento: l'impronta
+  attesa non cambia); `mem_instr` lo copre la traccia completa.
+- BASSO (gstack 1): "con `istr` `traccia.sh` si ferma" era falso: esce con 0 perché lo prende. Corretto.
+- BASSO (gstack 2): l'origine di 9,00-12,45 era scritta come certa. Ora scritta come non verificabile.
+- BASSO (gstack 3): `Null pointer dereferenced` e l'ultimo tag di Verilator ora hanno un file
+  (`risultati/u0_rotti.txt`, dalla quinta corsa; `risultati/verilator_tag.txt`, rifatto il 21/12 alle 17:19 UTC). Gli
+  orari dei 53 minuti restano senza file: scritto.
+- Note: commenti di `costruisci.sh` e `traccia.sh` aggiornati con le varianti `-traccia` e `istr`.
+
+Correzioni del giro 6 (solo testi e un commento; nessun codice che misura cambiato):
+- BASSO (gstack e esterno, lo stesso): la frase "l'impronta copre i bit che il banco legge" restava in tre punti
+  (sezione della traccia completa, sezione U0, commento di `atteso_impronta` in `pico_pkg.sv`). Ora i tre punti
+  parlano dei bit che il banco usa per rispondere (`banco_pico.usate`, non `mem_instr`). Prova: un guscio che sbaglia
+  `mem_instr` in ogni ciclo con richiesta passa il banco UVM con l'impronta del chip e la traccia completa lo prende
+  (`520f5ae30a1ee389` contro `05a0b1b32028b015`, MISURATO dal revisore gstack del giro 6 e rifatto dall'esterno del
+  giro 7, cartelle cancellate; l'esterno del giro 6 cita la corsa del giro 5).
+- Note dei revisori, non rilievi, lasciate così: `risultati/u0_rotti.txt` è copiato a mano dai log della quinta corsa
+  (`rifai.sh` non lo rifà); `risultati/verilator_tag.txt` ha solo gli ultimi tre tag.
+
+Correzioni del giro 7 (solo testo):
+- BASSO (gstack e esterno, lo stesso): la riga "Note: commenti di `costruisci.sh` e `traccia.sh`..." era finita sotto
+  il giro 6; è del giro 5 ed è tornata lì. Nota dell'esterno: la prova del giro 6 l'aveva misurata solo il revisore
+  gstack; scritto.
