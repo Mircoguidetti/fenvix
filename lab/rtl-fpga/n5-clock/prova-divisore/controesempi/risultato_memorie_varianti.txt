@@ -1,0 +1,16 @@
+# misura_memorie_varianti.sh, convertitore del piano C dopo la correzione di memorie_tolte (MISURATO 22/12/2026)
+== fpga_ram_varianti1.v
+  seme 3 modo v2: 0 differenze
+  seme 3 modo v0: 0 differenze
+  seme 5 modo v2: 0 differenze
+  seme 5 modo v0: 0 differenze
+== fpga_ram_varianti2.v
+  seme 3 modo v2: 0 differenze
+  seme 3 modo v0: 0 differenze
+  seme 5 modo v2: 0 differenze
+  seme 5 modo v0: 0 differenze
+== fpga_ram_varianti3.v
+  seme 3 modo v2: 0 differenze
+  seme 3 modo v0: 0 differenze
+  seme 5 modo v2: 0 differenze
+  seme 5 modo v0: 0 differenze

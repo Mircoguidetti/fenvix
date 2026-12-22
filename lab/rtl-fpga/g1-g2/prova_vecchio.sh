@@ -1,9 +1,18 @@
 #!/bin/bash
-# G1, prova delle porte alla vecchia maniera, degli intervalli e del valore al tempo 1 (revisori del giro 2) sul chip di
-# prova chip/vecchio.v: rtl = chip in Verilator; gus = guscio generato (intervalli letti dal sorgente); intervalli =
-# guscio dello stesso FNX-IR con --nessun-segno (intervalli [w-1:0], il guscio di prima): rtl e gus devono dare la
-# stessa traccia (banco/tb_vecchio.sv: uscite e bit letti con il nome gerarchico, anche al tempo 1 prima del primo
-# fronte); intervalli deve dare una traccia diversa, se no il banco non vede gli intervalli.
+# G1, prova delle porte come sono scritte nel sorgente (revisori dei giri 2 e 3).
+# 1) chip/vecchio.v, porte alla vecchia maniera (anche con il segno solo in `reg signed`), intervalli crescenti e
+#    spostati, valore iniziale; banco/tb_vecchio.sv scrive uscite e bit letti con il nome gerarchico al tempo 0, al
+#    tempo 1 e a ogni discesa del clock. rtl = chip in Verilator; gus = guscio generato; intervalli = guscio dello
+#    stesso FNX-IR con --nessun-segno (intervalli [w-1:0] e niente segno, il guscio di prima); senza-inizio = guscio
+#    generato a cui si toglie il valore iniziale dalla dichiarazione delle uscite (com'era prima del giro 2).
+#    gus deve dare la stessa traccia di rtl; intervalli e senza-inizio una traccia diversa (se no il banco non vede gli
+#    intervalli o il tempo 0).
+# 2) chip/tipi.v, porte con un tipo con nome (typedef in un package, typedef di typedef, enum, parametro di tipo,
+#    typedef signed, [0:0]); banco/tb_tipi.sv. gus uguale a rtl. Il guscio intervalli con il banco intero non si deve
+#    costruire (legge dut.q1[0] e q1 non ha [0:0]); con il banco senza dut.q1[0] (+define+SENZA_Q1) deve dare una
+#    traccia diversa dal chip con lo stesso banco (rtl-senza-q1).
+# 3) banco/tb_scrivi.sv scrive da fuori l'uscita q di vecchio: rtl va avanti da 0x40, gus deve fermarsi con il
+#    messaggio "scritta da fuori".
 # Esce con 1 se una di queste cose non è vera. Scrive LAVORO/prova_vecchio.txt.
 # Uso: bash prova_vecchio.sh LAVORO [CICLI]
 set -uo pipefail
@@ -14,35 +23,70 @@ source "${FNX_STRUMENTI:-/home/claude/strumenti}/ambiente.sh"
 PY=${FNX_STRUMENTI:-/home/claude/strumenti}/venv/bin/python
 MOTORE=$QUI/../fase2/modello/motore.cpp
 J=$(nproc)
-"$PY" -I "$QUI/genera.py" --top vecchio --verilog "$QUI/chip/vecchio.v" -o "$LAV/gen" > "$LAV/genera.log" 2>&1 \
-  || { cat "$LAV/genera.log"; exit 1; }
-"$PY" -I "$QUI/genera.py" --top vecchio --fnx "$LAV/gen/vecchio.fnx" --nessun-segno -o "$LAV/gen-intervalli" \
-  > "$LAV/genera-intervalli.log" 2>&1 || { cat "$LAV/genera-intervalli.log"; exit 1; }
 g++ -std=c++17 -O2 -shared -fPIC -DSORGENTE_SHA="\"$(sha256sum "$MOTORE" | cut -d' ' -f1)\"" "$MOTORE" -o "$LAV/libmotore.so"
 VL="verilator -Wno-fatal -Wno-lint -Wno-style --binary -j $J --x-initial 0 --x-assign 0 --top-module tb"
-gus() { echo "$LAV/$1/guscio_vecchio.sv $LAV/$1/guscio_vecchio.cpp $QUI/guscio_comune.cpp $QUI/nomi.cpp -CFLAGS -I$QUI
-     -CFLAGS -std=c++17 -LDFLAGS -L$LAV -LDFLAGS -lmotore -LDFLAGS -Wl,-rpath,$LAV"; }
 esito=0
-for v in rtl gus intervalli; do
-  case $v in
-    rtl) C="$QUI/chip/vecchio.v";;
-    gus) C=$(gus gen);;
-    intervalli) C=$(gus gen-intervalli);;
-  esac
-  # shellcheck disable=SC2086
-  $VL -Mdir "$LAV/obj-$v" "$QUI/banco/tb_vecchio.sv" $C > "$LAV/costruisci-$v.log" 2>&1 \
-    || { echo "$v: costruzione fallita, $LAV/costruisci-$v.log"; exit 1; }
-  "$LAV/obj-$v/Vtb" +CICLI="$CICLI" +TRACCIA="$LAV/traccia-$v.txt" > "$LAV/corsa-$v.log" 2>&1 || { echo "$v: corsa fallita"; esito=1; }
+for chip in vecchio tipi; do
+  "$PY" -I "$QUI/genera.py" --top $chip --verilog "$QUI/chip/$chip.v" -o "$LAV/gen-$chip" > "$LAV/genera-$chip.log" 2>&1 \
+    || { cat "$LAV/genera-$chip.log"; exit 1; }
+  "$PY" -I "$QUI/genera.py" --top $chip --fnx "$LAV/gen-$chip/$chip.fnx" --nessun-segno -o "$LAV/gen-$chip-intervalli" \
+    > "$LAV/genera-$chip-intervalli.log" 2>&1 || { cat "$LAV/genera-$chip-intervalli.log"; exit 1; }
 done
-diversa() { cmp -s "$LAV/traccia-rtl.txt" "$LAV/traccia-$1.txt" && echo "uguale" || echo "diversa, prima riga diversa: $(diff "$LAV/traccia-rtl.txt" "$LAV/traccia-$1.txt" | sed -n 2p | cut -c1-60)"; }
+# il guscio di vecchio senza il valore iniziale nella dichiarazione delle uscite
+mkdir -p "$LAV/gen-vecchio-senza-inizio"
+cp "$LAV/gen-vecchio/guscio_vecchio.cpp" "$LAV/gen-vecchio-senza-inizio/"
+sed -E "s/^(  output reg .*) = [0-9]+'h[0-9a-f]+(,?)$/\1\2/" "$LAV/gen-vecchio/guscio_vecchio.sv" \
+  > "$LAV/gen-vecchio-senza-inizio/guscio_vecchio.sv"
+[ "$(diff "$LAV/gen-vecchio/guscio_vecchio.sv" "$LAV/gen-vecchio-senza-inizio/guscio_vecchio.sv" | grep -c '^>')" -eq 4 ] \
+  || { echo "senza-inizio: il sed non ha tolto i 4 valori iniziali"; esito=1; }
+gus() { echo "$LAV/$1/guscio_$2.sv $LAV/$1/guscio_$2.cpp $QUI/guscio_comune.cpp $QUI/nomi.cpp -CFLAGS -I$QUI
+     -CFLAGS -std=c++17 -LDFLAGS -L$LAV -LDFLAGS -lmotore -LDFLAGS -Wl,-rpath,$LAV"; }
+corsa() {  # corsa NOME BANCO SORGENTI... (esce dalla prova se non si costruisce, tranne con SI_FERMA=1: allora 99)
+  local v=$1 b=$2; shift 2
+  # shellcheck disable=SC2068
+  $VL ${DEFINE:-} -Mdir "$LAV/obj-$v" "$QUI/banco/$b.sv" $@ > "$LAV/costruisci-$v.log" 2>&1 || {
+    [ "${SI_FERMA:-0}" = 1 ] && return 99
+    echo "$v: costruzione fallita, $LAV/costruisci-$v.log"; exit 1; }
+  "$LAV/obj-$v/Vtb" +CICLI="$CICLI" +TRACCIA="$LAV/traccia-$v.txt" > "$LAV/corsa-$v.log" 2>&1
+}
+corsa vecchio-rtl tb_vecchio "$QUI/chip/vecchio.v" || { echo "vecchio-rtl: corsa fallita"; esito=1; }
+for v in gus intervalli senza-inizio; do
+  d=gen-vecchio-$v; [ $v = gus ] && d=gen-vecchio
+  corsa vecchio-$v tb_vecchio $(gus $d vecchio) || { echo "vecchio-$v: corsa fallita"; esito=1; }
+done
+corsa tipi-rtl tb_tipi "$QUI/chip/tipi.v" || { echo "tipi-rtl: corsa fallita"; esito=1; }
+corsa tipi-gus tb_tipi $(gus gen-tipi tipi) || { echo "tipi-gus: corsa fallita"; esito=1; }
+SI_FERMA=1 corsa tipi-intervalli-q1 tb_tipi $(gus gen-tipi-intervalli tipi); rc_q1=$?
+DEFINE=+define+SENZA_Q1 corsa tipi-rtl-senza-q1 tb_tipi "$QUI/chip/tipi.v" || { echo "tipi-rtl-senza-q1: corsa fallita"; esito=1; }
+DEFINE=+define+SENZA_Q1 corsa tipi-intervalli tb_tipi $(gus gen-tipi-intervalli tipi) || { echo "tipi-intervalli: corsa fallita"; esito=1; }
+corsa scrivi-rtl tb_scrivi "$QUI/chip/vecchio.v"; rc_scrivi_rtl=$?
+corsa scrivi-gus tb_scrivi $(gus gen-vecchio vecchio); rc_scrivi_gus=$?
+diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "uguale" || echo "diversa, prima riga diversa: $(diff "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" | sed -n 2p | cut -c1-60)"; }
 {
-  echo "chip vecchio, $CICLI cicli: $(grep intervalli "$LAV/gen/guscio_vecchio.txt")"
-  echo "rtl: $(wc -l < "$LAV/traccia-rtl.txt") righe, sha256 $(sha256sum "$LAV/traccia-rtl.txt" | cut -c1-16); tempo 1: $(head -1 "$LAV/traccia-rtl.txt")"
-  for v in gus intervalli; do echo "$v: traccia $(diversa $v)"; done
+  for chip in vecchio tipi; do
+    echo "chip $chip, $CICLI cicli: $(grep intervalli "$LAV/gen-$chip/guscio_$chip.txt")"
+    echo "$chip-rtl: $(wc -l < "$LAV/traccia-$chip-rtl.txt") righe, sha256 $(sha256sum "$LAV/traccia-$chip-rtl.txt" | cut -c1-16); prima riga: $(head -1 "$LAV/traccia-$chip-rtl.txt")"
+  done
+  echo "vecchio-rtl, tempo 1: $(sed -n 2p "$LAV/traccia-vecchio-rtl.txt"); righe con m < 0: $(awk '{print substr($NF,length($NF))}' "$LAV/traccia-vecchio-rtl.txt" | grep -c 1)"
+  for v in gus intervalli senza-inizio; do echo "vecchio-$v: traccia $(diversa vecchio $v)"; done
+  echo "tipi-gus: traccia $(diversa tipi gus)"
+  echo "tipi-intervalli con il banco intero: uscita $rc_q1 (99 = non si costruisce), $(grep -m1 -o 'Illegal bit or array select[^:]*' "$LAV/costruisci-tipi-intervalli-q1.log")"
+  echo "tipi-intervalli senza dut.q1[0]: traccia $(cmp -s "$LAV/traccia-tipi-rtl-senza-q1.txt" "$LAV/traccia-tipi-intervalli.txt" && echo uguale || echo "diversa, prima riga diversa: $(diff "$LAV/traccia-tipi-rtl-senza-q1.txt" "$LAV/traccia-tipi-intervalli.txt" | sed -n 2p | cut -c1-60)")"
+  echo "tipi-rtl, righe con qs < 0: $(awk '{print substr($NF,length($NF))}' "$LAV/traccia-tipi-rtl.txt" | grep -c 1)"
+  echo "scrivi-rtl: uscita $rc_scrivi_rtl, $(grep -c 'tb_scrivi:' "$LAV/corsa-scrivi-rtl.log") righe, ultima: $(grep 'tb_scrivi:' "$LAV/corsa-scrivi-rtl.log" | tail -1)"
+  echo "scrivi-gus: uscita $rc_scrivi_gus, $(grep -m1 -o 'guscio vecchio: .*' "$LAV/corsa-scrivi-gus.log" | cut -c1-90)"
 } | tee "$LAV/prova_vecchio.txt"
-[ "$(wc -l < "$LAV/traccia-rtl.txt")" -gt "$CICLI" ] || esito=1
-head -1 "$LAV/traccia-rtl.txt" | grep -q '^t1 5a 81 3c ' || esito=1
-cmp -s "$LAV/traccia-rtl.txt" "$LAV/traccia-gus.txt" || esito=1
-cmp -s "$LAV/traccia-rtl.txt" "$LAV/traccia-intervalli.txt" && esito=1
+[ "$(wc -l < "$LAV/traccia-vecchio-rtl.txt")" -gt "$CICLI" ] || esito=1
+[ "$(wc -l < "$LAV/traccia-tipi-rtl.txt")" -eq "$CICLI" ] || esito=1
+head -1 "$LAV/traccia-vecchio-rtl.txt" | grep -qx 't0 5a 81' || esito=1
+sed -n 2p "$LAV/traccia-vecchio-rtl.txt" | grep -q '^t1 5a 81 3c fd ' || esito=1
+cmp -s "$LAV/traccia-vecchio-rtl.txt" "$LAV/traccia-vecchio-gus.txt" || esito=1
+cmp -s "$LAV/traccia-vecchio-rtl.txt" "$LAV/traccia-vecchio-intervalli.txt" && esito=1
+cmp -s "$LAV/traccia-vecchio-rtl.txt" "$LAV/traccia-vecchio-senza-inizio.txt" && esito=1
+cmp -s "$LAV/traccia-tipi-rtl.txt" "$LAV/traccia-tipi-gus.txt" || esito=1
+[ "$rc_q1" -eq 99 ] && grep -q 'dut.q1' "$LAV/costruisci-tipi-intervalli-q1.log" || esito=1
+cmp -s "$LAV/traccia-tipi-rtl-senza-q1.txt" "$LAV/traccia-tipi-intervalli.txt" && esito=1
+[ "$rc_scrivi_rtl" -eq 0 ] && grep -q 'tb_scrivi: ciclo 2 q 41' "$LAV/corsa-scrivi-rtl.log" || esito=1
+[ "$rc_scrivi_gus" -ne 0 ] && grep -q "l'uscita q e' stata scritta da fuori" "$LAV/corsa-scrivi-gus.log" || esito=1
 echo "esito: $esito" | tee -a "$LAV/prova_vecchio.txt"
 exit $esito

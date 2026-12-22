@@ -48,6 +48,9 @@ OK  memoria scritta tutta insieme con costanti: costrutto che circt-verilog 1.16
 OK  memoria di un elemento scritta con dati, accettata: accettato: domini ['clk'], areset 0, 1 tick attivi
 OK  memoria vera scritta con dati, accettata: accettato: domini [], areset 0, 1 tick attivi
 OK  memoria piccola con dati in un sotto-modulo usato con due parametri, accettata: accettato: domini ['clk'], areset 0, 1 tick attivi
+OK  memoria vera in un sotto-modulo usato con tre larghezze, accettata: accettato: domini ['clk'], areset 0, 1 tick attivi
+OK  memoria piccola in un sotto-modulo con tre parametri, in uno scritta solo con costanti: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: s3.sm (e,4:101,4:103)): circt-verilog l
+OK  memoria vera in un sotto-modulo con tre parametri, in uno scritta solo con costanti, accettata: accettato: domini [], areset 0, 1 tick attivi
 OK  registro con commento che contiene un punto e virgola nella dichiarazione, fermato dalla sonda dal piano C: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: t.t (e,2:13,2:14)): circt-verilog lo sostituisce con una
 OK  registro con commento a blocco che contiene un punto e virgola, fermato dalla sonda dal piano C: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: t.t (e,2:13,2:14)): circt-verilog lo sostituisce con una
 OK  ifdef dentro la dichiarazione: niente 0, resta la sonda: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (registro senza valore iniziale tolto da circt-verilog: t.t (e,2:13,2:14)): circt-verilog lo sostituisce con una
@@ -63,4 +66,4 @@ OK  ifdef VERILATOR con la dichiarazione nei due rami, lo 0 non arriva e la sond
 OK  ifdef VERILATOR con lo stesso registro scritto con dati, la sonda accetta: accettato: domini ['clk'], areset 0, 1 tick attivi
 OK  reset da filo negato dopo un commento a blocco sulla stessa riga: registro b: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --public-flat-rw)
 OK  clock scelto con un mux (FIRRTL): registro alla riga 11: clock scelto con un mux (seq.clock_mux): non supportato (D5)
-risultati: 65 su 65 come atteso
+risultati: 68 su 68 come atteso

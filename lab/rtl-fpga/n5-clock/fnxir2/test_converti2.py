@@ -173,6 +173,30 @@ CASI = {
         "module s #(parameter [3:0] K = 4'd0)(input clk, input [3:0] x, input a, output [3:0] y); "
         "reg [3:0] sm [0:1]; always @(posedge clk) if (a) begin sm[0] <= K ? x : 4'd5; sm[1] <= K ? x : 4'd6; end "
         "assign y = sm[x[1]];", ["clk=2"], None),
+    # giro 14 (richiesta di Mirco del 22/12, prova U5 fpga_ram_varianti3.v): una memoria in un sotto-modulo usato con
+    # 3 insiemi di parametri si fermava per sbaglio (voci contate in ogni variante, `seq.firmem.read_port` contato)
+    "memoria vera in un sotto-modulo usato con tre larghezze, accettata": (
+        "wire [7:0] y0; wire [5:0] y1; wire [1:0] y2; m #(.W(8)) u0(.clk(clk), .a(x[3:0]), .w(a), .d(x), .q(y0)); "
+        "m #(.W(6)) u1(.clk(clk), .a(x[3:0]), .w(a), .d(x[5:0]), .q(y1)); "
+        "m #(.W(2)) u2(.clk(clk), .a(x[3:0]), .w(a), .d(x[1:0]), .q(y2)); assign y = y0 ^ {y1, y2};\nendmodule\n"
+        "module m #(parameter W = 2)(input clk, input [3:0] a, input w, input [W-1:0] d, output [W-1:0] q); "
+        "reg [W-1:0] qr = 0; reg [W-1:0] mem [0:15]; always @(posedge clk) if (w) begin mem[a] <= d; qr <= d; end "
+        "else qr <= mem[a]; assign q = qr;",
+        ["clk=2"], None),
+    "memoria piccola in un sotto-modulo con tre parametri, in uno scritta solo con costanti": (
+        "wire [3:0] y0, y1, y2; s3 #(.K(4'd6)) u0(.clk(clk), .x(x[3:0]), .a(a), .y(y0)); "
+        "s3 #(.K(4'd9)) u1(.clk(clk), .x(x[3:0]), .a(a), .y(y1)); "
+        "s3 #(.K(4'd0)) u2(.clk(clk), .x(x[3:0]), .a(a), .y(y2)); assign y = {y1 ^ y2, y0};\nendmodule\n"
+        "module s3 #(parameter [3:0] K = 4'd0)(input clk, input [3:0] x, input a, output [3:0] y); "
+        "reg [3:0] sm [0:1]; always @(posedge clk) if (a) begin sm[0] <= K ? x : 4'd5; sm[1] <= K ? x : 4'd6; end "
+        "assign y = sm[x[1]];", ["clk=2"], "non tiene come memoria"),
+    "memoria vera in un sotto-modulo con tre parametri, in uno scritta solo con costanti, accettata": (
+        "wire [3:0] y0, y1, y2; s4 #(.K(4'd6)) u0(.clk(clk), .x(x[3:0]), .a(a), .y(y0)); "
+        "s4 #(.K(4'd9)) u1(.clk(clk), .x(x[3:0]), .a(a), .y(y1)); "
+        "s4 #(.K(4'd0)) u2(.clk(clk), .x(x[3:0]), .a(a), .y(y2)); assign y = {y1 ^ y2, y0};\nendmodule\n"
+        "module s4 #(parameter [3:0] K = 4'd0)(input clk, input [3:0] x, input a, output [3:0] y); "
+        "reg [3:0] sm [0:15]; always @(posedge clk) if (a) sm[x] <= K ? x : 4'd5; "
+        "assign y = sm[x];", ["clk=2"], None),
     # giro 10 (gstack/45, gstack/46): copie con gli zeri; valori contro Verilator in
     # prova-divisore/controesempi/risultato_giro11.txt
     "registro con commento che contiene un punto e virgola nella dichiarazione, fermato dalla sonda dal piano C": (
