@@ -107,6 +107,15 @@ def _cambia_dw_riletto(L):
     raise RuntimeError('nessuna parola di DMA riletta')
 
 
+def _dw_dopo_bw(L):
+    # copia il primo DW (con le sue parole) subito dopo la prima scrittura BAR4
+    k = [i for i, l in enumerate(L) if l.split()[:1] == ['DW']][0]
+    _, j = _blocco(L, k, int(L[k].split()[2], 16))
+    kb = [i for i, l in enumerate(L) if l.split()[:1] == ['BW']][0]
+    _, jb = _blocco(L, kb, int(L[kb].split()[2], 16))
+    return L[:jb] + L[k:j] + L[jb:]
+
+
 def alterazioni(vtb, traccia, cartella):
     giusta = open(traccia).read().split('\n')
     casi = [('giusta', lambda L: L, True),
@@ -116,18 +125,22 @@ def alterazioni(vtb, traccia, cartella):
             ('DR cambiato', _cambia_blocco('DR'), False),
             ('BW cambiato', _cambia_blocco('BW'), False),
             ('DW riletto cambiato', _cambia_dw_riletto, False),
-            ('senza E', lambda L: [l for l in L if l != 'E'], False)]
+            ('senza E', lambda L: [l for l in L if l != 'E'], False),
+            ('DW dopo BW', _dw_dopo_bw, False, 'dopo una scrittura BAR4')]
     errori = 0
     dest = os.path.join(cartella, 'traccia.txt')
     try:
-        for nome, f, deve_passare in casi:
+        for caso in casi:
+            nome, f, deve_passare = caso[:3]
+            atteso = caso[3] if len(caso) > 3 else ''
             open(dest, 'w').write('\n'.join(f(list(giusta))))
             r = subprocess.run([vtb], capture_output=True, text=True, timeout=900, cwd=cartella)
             passato = '*** TEST PASSED ***' in r.stdout
             fine = [l for l in open(os.path.join(cartella, 'avanzamento.txt')).read().split('\n') if l.startswith('FINE|')]
             primo = next((l for l in r.stdout.split('\n') if 'FNXK ERRORE' in l), '')
             esito = 'PASS' if passato else 'FAIL'
-            giusto = passato == deve_passare and len(fine) == 1 and ('errori=0|' in fine[0]) == deve_passare
+            giusto = (passato == deve_passare and len(fine) == 1 and ('errori=0|' in fine[0]) == deve_passare
+                      and atteso in primo)
             print(f'alterazione {nome}: {esito} ({"giusto" if giusto else "SBAGLIATO"}) {primo.strip()[:110]}')
             errori += not giusto
     finally:

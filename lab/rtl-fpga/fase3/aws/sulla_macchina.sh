@@ -30,20 +30,26 @@ dice "INIZIO|$(date -u +%FT%TZ)|$(curl -sf -m 2 http://169.254.169.254/latest/me
 # 1. file al commit, controllati con le impronte di lancia.sh
 URL=https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA
 IFS=';' read -ra COPPIE <<<"${FNX_IMPRONTE:-}"; N=0
+# tempo massimo del passo: 5 min (FILE_MAX_MIN di tetto.sh, che qui non è ancora scaricato), contati da qui
+F0=$(date +%s); resto1() { echo $(( 300 - ($(date +%s) - F0) )); }
 for c in "${COPPIE[@]}"; do
   read -r h f <<<"$c"; [ -n "${f:-}" ] || continue
   b=$D/file/$(basename $f)
+  [ $(resto1) -gt 5 ] || { dice "ERRORE|file|tempo massimo del passo (5 min) finito prima di $f"; fine file; }
   if [ -n "${FNX_SORGENTE:-}" ]; then cp "$FNX_SORGENTE/$f" $b
-  else curl -fsSL --retry 3 -m 120 "$URL/$f" -o $b; fi
+  else curl -fsSL --retry 3 --retry-max-time $(resto1) -m $(resto1) "$URL/$f" -o $b; fi
   [ "$(sha256sum $b 2>/dev/null | cut -c1-64)" = "$h" ] || { dice "ERRORE|file $f mancante o diverso dal commit"; fine file; }
   N=$((N+1))
 done
 [ $N -ge 11 ] || { dice "ERRORE|solo $N file nelle impronte (attesi 11)"; fine file; }
-grep -qE '^TETTO_MIN=[0-9]+$' $D/file/tetto.sh || { dice "ERRORE|tetto.sh illeggibile"; fine file; }
+for v in TETTO_MIN KIT_MAX_MIN; do grep -qE "^$v=[0-9]+$" $D/file/tetto.sh || { dice "ERRORE|tetto.sh illeggibile ($v)"; fine file; }; done
+for v in CL_MAX_MIN SIM_MAX_MIN BUILD_MAX_MIN RAPPORTI_MAX_MIN; do grep -qE "^$v=[0-9.]+$" $D/file/tetto.sh || { dice "ERRORE|tetto.sh illeggibile ($v)"; fine file; }; done
 . $D/file/tetto.sh
 dice "file|$N file al commit, impronte giuste|$(minuti)min"
 
-# 2. Vivado, Python, kit AWS
+# 2. Vivado, Python, kit AWS: tutto il passo (dnf, clone, hdk_setup.sh) sta in KIT_MAX_MIN
+K0=$(date +%s); resto2() { local r=$(( KIT_MAX_MIN*60 - ($(date +%s) - K0) )); [ $r -gt 600 ] && r=600; [ $r -gt 0 ] || r=1; echo ${r}s; }
+resto2_tutto() { local r=$(( KIT_MAX_MIN*60 - ($(date +%s) - K0) )); [ $r -gt 0 ] || r=1; echo ${r}s; }
 S=${FNX_SETTINGS:-}; [ -n "$S" ] || S=$(ls -d /tools/Xilinx/*/Vivado/settings64.sh /tools/Xilinx/Vivado/*/settings64.sh /opt/Xilinx/*/Vivado/settings64.sh \
       /opt/Xilinx/Vivado/*/settings64.sh /opt/xilinx/*/Vivado/settings64.sh /opt/Xilinx/Vivado/settings64.sh 2>/dev/null | tail -1)
 [ -n "$S" ] || S=$(find / -xdev -maxdepth 6 -name settings64.sh -path '*Vivado*' 2>/dev/null | sort | tail -1)
@@ -65,21 +71,21 @@ scegli_py() { local p q v
   done; return 1; }
 SIM_OK=si; PYV=$(versione_py)
 if ! py_buono "$PYV"; then
-  scegli_py || { timeout 10m dnf -y install python3.11 > $D/dnf-python.log 2>&1; scegli_py; }
+  scegli_py || { timeout $(resto2) dnf -y install python3.11 > $D/dnf-python.log 2>&1; scegli_py; }
   PYV2=$(versione_py)
   if py_buono "$PYV2"; then dice "python|$PYV troppo vecchio, uso $(readlink $D/bin/python3) ($PYV2)"; PYV=$PYV2
   else dice "ERRORE|python|nessun Python >= 3.10 (python3 = $PYV): simulazione saltata, la build va avanti"; SIM_OK=no; rm -f $D/bin/python3; fi
 fi
-command -v wget >/dev/null || { timeout 10m dnf -y install wget > $D/dnf-wget.log 2>&1; command -v wget >/dev/null || dice "ERRORE|wget mancante e non installato: hdk_setup.sh non scarica i file della shell"; }
+command -v wget >/dev/null || { timeout $(resto2) dnf -y install wget > $D/dnf-wget.log 2>&1; command -v wget >/dev/null || dice "ERRORE|wget mancante e non installato: hdk_setup.sh non scarica i file della shell"; }
 if [ -z "${FNX_AWS_FPGA:-}" ]; then
   ( git init -q $A && cd $A && git remote add origin https://github.com/aws/aws-fpga.git &&
     git sparse-checkout set --cone hdk shared sdk &&
-    timeout 10m git fetch -q --depth 1 origin $AWS_COMMIT && git checkout -q FETCH_HEAD ) > $D/git.log 2>&1 \
+    timeout $(resto2) git fetch -q --depth 1 origin $AWS_COMMIT && git checkout -q FETCH_HEAD ) > $D/git.log 2>&1 \
     || { dice "ERRORE|aws-fpga non scaricato: $(tail -1 $D/git.log | cut -c1-150)"; fine rete; }
 fi
 [ "$(git -C $A rev-parse HEAD 2>/dev/null)" = $AWS_COMMIT ] || { dice "ERRORE|aws-fpga non al commit $AWS_COMMIT"; fine commit; }
 # hdk_setup.sh con i download: file della shell da S3, IP e HLx con git LFS
-timeout -k 2m ${KIT_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; export PATH='$D/bin':\$PATH; cd '$A' && source hdk_setup.sh; echo FNX_RC=\$?" > $D/kit.log 2>&1
+timeout -k 2m $(resto2_tutto) bash -lc "source '$S' >/dev/null 2>&1; export PATH='$D/bin':\$PATH; cd '$A' && source hdk_setup.sh; echo FNX_RC=\$?" > $D/kit.log 2>&1
 grep -q 'AWS HDK setup PASSED' $D/kit.log || { dice "ERRORE|kit|hdk_setup.sh non passato ($(grep -m1 -o 'FNX_RC=[0-9]*' $D/kit.log || echo 'tempo scaduto'))"; copia <(grep -E 'ERROR|rror:' $D/kit.log) kit_log 6; }
 IP=$A/hdk/common/ip
 IPC=$(git -C $IP rev-parse HEAD 2>/dev/null || echo assente); IPV=$(cat $IP/VIVADO_VERSION 2>/dev/null | xargs)
@@ -87,8 +93,12 @@ IPC=$(git -C $IP rev-parse HEAD 2>/dev/null || echo assente); IPV=$(cat $IP/VIVA
 LFS=$(git -C $IP lfs ls-files 2>/dev/null | awk '$2 == "-"' | wc -l); LFS_TOT=$(git -C $IP lfs ls-files 2>/dev/null | wc -l)
 SHELL_DCP=$A/hdk/common/shell_stable/build/checkpoints/from_aws/cl_bb_routed.xdma_shell.dcp
 dice "kit|ip=${IPC:0:12}$([ "$IPC" = $IP_ATTESO ] && echo ' (quello fissato)' || echo ' (DIVERSO da 6d32be97)')|ip_vivado=$IPV|lfs_puntatori=$LFS/$LFS_TOT|shell_dcp=$(du -m $SHELL_DCP 2>/dev/null | cut -f1)MB|$(amb 'vivado -version' 2>/dev/null | head -1 | cut -c1-40)|python=$(amb 'python3 --version' 2>&1 | tail -1)|disco_libero=$(df -h --output=avail / | tail -1 | xargs)|$(minuti)min"
-if [ "$IPV" != 2025.2 ] || [ "$LFS" != 0 ] || [ "$LFS_TOT" = 0 ]; then
-  dice "ERRORE|kit|IP della CL non complete (versione '$IPV', $LFS puntatori LFS su $LFS_TOT): simulazione saltata, la build va avanti (non usa le IP)"; SIM_OK=no; fi
+# senza il file VIVADO_VERSION giusto hdk_setup.sh esce (r. 242-249) prima di esportare HDK_IP_SRC_DIR e HDK_BD_*
+# (r. 257-259), che build_all.tcl vuole: né simulazione né build. Con i soli puntatori LFS la build va avanti
+# (non legge i file delle IP), la simulazione no.
+[ "$IPV" = 2025.2 ] || { dice "ERRORE|kit|IP della CL assenti o di un'altra versione ('$IPV'): hdk_setup.sh si ferma prima delle variabili delle IP, niente simulazione né build"; fine kit; }
+if [ "$LFS" != 0 ] || [ "$LFS_TOT" = 0 ]; then
+  dice "ERRORE|kit|IP della CL non scaricate ($LFS puntatori LFS su $LFS_TOT): simulazione saltata, la build va avanti (non legge i file delle IP)"; SIM_OK=no; fi
 [ -s $SHELL_DCP ] || { dice "ERRORE|kit|manca $SHELL_DCP: niente build"; fine kit; }
 
 # 3. la CL nuova, con lo strumento del kit (cerca il modello dalla radice git della cartella corrente)
@@ -159,7 +169,7 @@ if ls $K/fnx_cl_f2.fnx.*.dcp >/dev/null 2>&1; then
   grep -a '^FNX|' $D/rapporti.out | cut -c1-300 | tee -a $LOG >> $CON
   dice "rapporti|codice=$rc|$(minuti)min"
   for r in util_synth util_cl; do
-    copia <(grep -E '^\| +(CLB LUTs|CLB Registers|LUT as Logic|LUT as Memory|Block RAM Tile|URAM|DSPs)' $D/rapporti/$r.rpt 2>/dev/null | tr -s ' ') $r 8
+    copia <(grep -E '^\| +(CLB LUTs|CLB Registers|LUT as Logic|LUT as Memory|Block RAM Tile|URAM|DSPs)' $D/rapporti/$r.rpt 2>/dev/null | tr -s ' ') $r 12
   done
   copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $D/rapporti.vivado.log 2>/dev/null) rapporti_errore 15
 fi

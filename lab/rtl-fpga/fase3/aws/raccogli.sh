@@ -22,7 +22,10 @@ if [ -n "$F" ]; then W=$(dirname $F); IDS=$(cat $F)
 else W=$HOME/fnx-p10-raccolta; mkdir -p $W
   IDS=$(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL --query 'Reservations[].Instances[].InstanceId' --output text); fi
 echo "cartella: $W  macchine: ${IDS:-nessuna}"
-stato() { aws ec2 describe-instances --instance-ids $1 --query 'Reservations[0].Instances[0].State.Name' --output text 2>/dev/null || echo sconosciuto; }
+# stato della macchina; una macchina terminata da più di un'ora AWS non la conosce più (InvalidInstanceID.NotFound):
+# vale come terminata, così l'allarme si cancella e non si chiede di rilanciare per sempre
+stato() { local o; if o=$(aws ec2 describe-instances --instance-ids $1 --query 'Reservations[0].Instances[0].State.Name' --output text 2>&1); then echo "$o"
+  elif grep -q 'InvalidInstanceID.NotFound' <<<"$o"; then echo terminated; else echo sconosciuto; fi; }
 console() { # $1 macchina; salva la console se c'è ("None" o vuota: non più disponibile, si tiene quella salvata)
   local c; c=$(aws ec2 get-console-output --instance-id $1 --latest --output text --query Output 2>/dev/null || true)
   # senza --latest AWS dà l'ultima console salvata (fino a 64 KB): si prova se --latest non dà niente

@@ -14,15 +14,16 @@ file del compilatore della fase 2 è cambiato. Piano: `PIANO-PACCHI.md`.
     - **con contatori:** 1.000 circuiti a caso compilati con `pacchi=True` (prova 3). Ogni programma, eseguito,
       dà a ogni ciclo le stesse uscite e lo stesso stato dell'interprete sul circuito di partenza. Ogni registro
       nuovo sta nella FPGA di tutti i suoi contatori e il resto sta dove lo mette la divisione. `a2/uguali.py`
-      (struttura e simulazione) passa. In tutto ci sono 3.780 registri nuovi, 836 bus divisi fra più FPGA e 431 circuiti con catene trasformate;
+      (struttura e simulazione) passa. In tutto ci sono 3.794 registri nuovi, 900 bus divisi fra più FPGA e 448 circuiti con catene trasformate;
     - **casi fatti apposta:** il controesempio dei revisori (contatore nell'indirizzo di una lettura) compila ed è
-      giusto in tutte e 4 le combinazioni di catene e `solo_tagliate`. 283 circuiti con contatori che
+      giusto in tutte e 4 le combinazioni di catene e `solo_tagliate`. 285 circuiti con contatori che
       `impacchetta` non accetta, o con bus fuori regola, compilano e sono giusti. Una divisione fatta su un altro
       circuito viene fermata, sia data come funzione sia come oggetto. I due nomi riservati (sotto) fermano l'opzione
     con `ErrorePacchi`, e lo stesso circuito compila con `pacchi=False`. La prova chiede anche che l'opzione
     impacchetti davvero. Per ogni F (1, 2, 4, 8) vuole almeno un registro nuovo ogni 2 circuiti compilati: è un
     conto sul totale di ogni F, perché un circuito da solo può non avere registri nuovi quando tutti i suoi contatori
-    sono esclusi. Sul totale di tutti i circuiti vuole almeno un caso di ognuno di questi:
+    sono esclusi. Sul totale di tutti i circuiti vuole almeno un caso di ognuno di questi (i controlli sui conti
+    valgono da N 100 in su; con meno circuiti non dicono niente):
     - un bus diviso fra FPGA;
     - un circuito con catene di mux trasformate (le catene usano anche i contatori e a volte fanno da indirizzo a
       una lettura);
@@ -30,13 +31,14 @@ file del compilatore della fase 2 è cambiato. Piano: `PIANO-PACCHI.md`.
     - un indice con zeri davanti;
     - un indice doppio;
     - un nome fuori regola;
+    - un contatore con next uguale a sé stesso o a un altro contatore;
     - un alfa diverso da 1.
-  - `mutanti_pacchi.py 150` → `risultati/pacchi/mutanti-pacchi.txt`: **20 mutanti su 20 presi**, e la prova passa
+  - `mutanti_pacchi.py 150` → `risultati/pacchi/mutanti-pacchi.txt`: **22 mutanti su 22 presi**, e la prova passa
     prima senza mutanti. Tra i mutanti: pacchi a cavallo di due FPGA, esclusione tolta, divisione non fissata,
-    controllo dell'impronta tolto, opzione spenta che cambia il programma, niente impacchettato (anche solo con F 4 o 8), registri `anticipa/<n>` abbinati per nome invece che per ordine, controlli dei nomi strani e dei contatori interni tolti, alfa ignorato.
+    controllo dell'impronta tolto, opzione spenta che cambia il programma, niente impacchettato (anche solo con F 4 o 8), registri `anticipa/<n>` abbinati per nome invece che per ordine, controlli dei nomi strani, dei contatori interni e del next uguale a sé stesso tolti, alfa ignorato, `anticipa/` riservato anche con F 1.
   - **64 core** (`prova_c64.py`, `risultati/pacchi/c64-k96.txt` e `c64-k80.txt`): vedi la sezione "64 core".
   - Le prove di A2 passano ancora con i cambi a `impacchetta.py` e `uguali.py`: `a2/prova_impacchetta.py` (OK),
-    `a2/prova_misura.py` (OK), `a2/prova_controllo.sh` (OK).
+    `a2/prova_misura.py` (OK), `a2/prova_controllo.sh` (OK); uscite in `risultati/pacchi/a2-prove.txt`.
 - **NON verificato:**
   - chip veri diversi dal 64 core. Le prove con i bus divisi fra FPGA e con i contatori esclusi sono su circuiti
     a caso;
@@ -82,10 +84,11 @@ e 5 BASSI corretti nel codice; il dettaglio è in `gstack/02-correzioni-piano-gi
 
 Codice e risultati: il giro 1 è pulito per tutti e due i revisori. Ci sono 2 MEDI e 3 BASSI, contando una volta
 sola quelli trovati da tutti e due; sono corretti in `gstack/05-correzioni-codice-giro1.md`. Anche il giro 2 è
-pulito per tutti e due. Ci sono 3 MEDI e 1 BASSO, e nessun programma sbagliato: 2 sono sulle prove, 1 sulle
+pulito per tutti e due. Ci sono 3 MEDI e 1 BASSO, e nessun programma sbagliato: 3 sono sulle prove, 1 sulle
 memorie `anticipa/` nel codice dell'opzione. Sono corretti in `gstack/07-correzioni-codice-giro2.md`. Anche il
 giro 3 è pulito per tutti e due. Ci sono 1 MEDIO e 4 BASSI, tutti sulle prove o sul documento; sono corretti in
-`gstack/09-correzioni-codice-giro3.md`. Le correzioni passano da un giro nuovo.
+`gstack/09-correzioni-codice-giro3.md`. Il giro 4 è pulito per tutti e due. Ci sono 1 MEDIO e 4 BASSI, tutti sulle prove o
+sul documento; sono corretti in `gstack/11-correzioni-codice-giro4.md`. Le correzioni passano da un giro nuovo.
 
 ## Cosa resta
 
