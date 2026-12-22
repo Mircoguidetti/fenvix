@@ -1,0 +1,20 @@
+regfile reg_test: 20 semi, 20 con UVM_ERROR 0 e UVM_FATAL 0; letture controllate 0, saltate (lette prima di una scrittura) 58
+regfile reg_write_only_test: 20 semi, 20 con UVM_ERROR 0 e UVM_FATAL 0; letture controllate 0, saltate (lette prima di una scrittura) 0
+regfile nel convertitore di N5: ERRORE: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (variabile di interface senza valore iniziale scritta in un blocco con fronte: rdata (e,9:15,9:20): circt-verilog la toglie come un registro e non ne tiene il valore iniziale (Q2d); spostarla in un modulo
+  MEMORIA: uscita 2, 0.6 s, massimo RSS 42 MiB
+regfile riscritto da noi (prova, non il chip del cliente): ERRORE: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: regfile_riscritto.mem (e,11:17,11:20)): circt-verilog la sostituisce in tutto o in parte con costanti anche prima della prima scrit
+adder seme 1: UVM_ERROR : 0 UVM_FATAL : 0  PASS 18 FAIL 0
+adder seme 2: UVM_ERROR : 0 UVM_FATAL : 0  PASS 18 FAIL 0
+adder seme 3: UVM_ERROR : 0 UVM_FATAL : 0  PASS 18 FAIL 0
+adder nel convertitore di N5: adder: 14 operazioni, 3 registri, 0 memorie, 4 ingressi, 2 uscite, clock {'clk': (2, 0)} 
+  MEMORIA: uscita 0, 1.0 s, massimo RSS 58 MiB
+adder, traffico del banco UVM rigiocato nel modello: banco UVM: uscita 0, UVM_ERROR : 0 UVM_FATAL : 0, PASS 18, FAIL 0 modello FNX-IR v2 contro chip nel banco UVM: 44 tick attivi, 0 differenze 
+adder rotto (sum + 1 nel chip del banco, modello dal chip giusto): banco UVM: uscita 0, UVM_ERROR : 18 UVM_FATAL : 0, PASS 0, FAIL 18 modello FNX-IR v2 contro chip nel banco UVM: 6 tick attivi, DIFFERENZA: tick attivo 6 (tempo 65000, fronti ['clk']): uscita sum: modello 0x0, chip 0x1 
+mmu mmu_base_test: RUN PASS: mmu_base_test (UVM_ERROR=0 UVM_FATAL=0); SB summary: 0 checked, 0 match, 0 mismatch
+mmu mmu_ifu_test: RUN PASS: mmu_ifu_test (UVM_ERROR=0 UVM_FATAL=0); SB summary: 685 checked, 685 match, 0 mismatch
+mmu mmu_lsu_test: RUN PASS: mmu_lsu_test (UVM_ERROR=0 UVM_FATAL=0); SB summary: 720 checked, 720 match, 0 mismatch
+mmu mmu_ifu_lsu_test: RUN PASS: mmu_ifu_lsu_test (UVM_ERROR=0 UVM_FATAL=0); SB summary: 1407 checked, 1407 match, 0 mismatch
+mmu mmu_tlb_inv_test: RUN PASS: mmu_tlb_inv_test (UVM_ERROR=0 UVM_FATAL=0); SB summary: 5913 checked, 5913 match, 0 mismatch
+mmu rotta, mmu_ifu_test: RUN FAIL: mmu_ifu_test (UVM_ERROR=622 UVM_FATAL=0); SB summary: 685 checked, 63 match, 622 mismatch
+mmu nel convertitore di N5 (28 file, 15288 righe): ERRORE: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: fpga_ram.mem (e,140:23,140:26)): circt-verilog la sostituisce in tutto o in parte con costanti anche prima della prima scrittura, dove Verilator dà X; scrivere gli elementi costanti in registri semplici, o dare un reset (Q5) 
+  MEMORIA: uscita 2, 132.1 s, massimo RSS 4403 MiB

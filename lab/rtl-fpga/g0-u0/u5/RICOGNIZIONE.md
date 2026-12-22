@@ -17,7 +17,16 @@ prima dal convertitore").
   Antmicro fa girare in Verilator), i blog di Antmicro del 2024 e del 2025, ricerche sul web "UVM testbench Verilator"
   (sotto, con i link).
 
-## Risultato in breve
+## Aggiornamento del 22/12/2026 (proposta 2 fatta: `banchi/RISULTATI.md`)
+
+- I tre banchi (`regfile`, `adder`, MMU di C910) si costruiscono e girano in Verilator 5.054 senza cambiare i loro file
+  (MISURATO). Il banco del regfile non controlla nessuna lettura (0 su 20 semi); adder e MMU vedono il chip rotto.
+- `tenstorrent/tt-whisper-mmu` adesso è pubblico (`git ls-remote`: `main` = ad5ce96d, lo stesso commit del
+  sottomodulo): la cartella finta del punto 1 di "Cosa propongo" non serve più, e quel punto è superato.
+- Nel convertitore di N5 passa solo l'adder; regfile e MMU si fermano su regole del convertitore (sotto, in
+  `banchi/RISULTATI.md`, con la soluzione).
+
+## Risultato in breve (21/12/2026, prima dell'aggiornamento)
 
 Nessuno dei banchi pubblici trovati si può usare oggi per U5 così com'è. Anche l'esempio di Antmicro usato in U0 non
 ha un chip suo: il registro `reg_dut` l'abbiamo scritto noi (`../u0/reg_dut.v` r. 1; nel repository di Antmicro ci sono
@@ -37,7 +46,7 @@ da G1-G4.
 | UVM Cookbook di Siemens (33 esempi provati da Antmicro, 21 passano, `output-master/uvm-cookbook.xml`) | - | vari | 21 su 33 per Antmicro (RIPORTATO, 12/09/2025, Verilator di sviluppo) | i sorgenti non sono nel repository: lo script li prende da una cartella locale (`UVM_COOKBOOK`), scaricata da Verification Academy (NON VERIFICATO se serve un account) |
 | `iamavolk/UVM_3.1_Testbench` (MIT) | f6afd725 | regfile 16×8 | sì per l'autore (DICHIARATO, Verilator 5.055 di sviluppo, UVM della CHIPS Alliance) | reset asincrono attivo basso (`always_ff @(posedge vif.clk, negedge vif.rst_n)`, letto); la porta del chip è un'interface (`regfile_if vif`): il convertitore v0 si ferma prima del reset, perché Verilator (che il convertitore usa per controllare il testo) dice "Unsupported: Interfaced port on top level module" (MISURATO); si risolve con un modulo intorno al chip con porte semplici, scritto da noi e non dentro il chip del cliente |
 | `cheajguevara/Verilator_UVM` | 41aed9ff | sommatore con uscite a registro | sì per l'autore (DICHIARATO) | reset asincrono attivo basso (MISURATO col convertitore, sopra) |
-| `tenstorrent/tt-riscv-mmu-tb` (MMU di OpenC910, Verilator di default, v5.050) | b0847b7d | MMU di C910 (`akumartt/openc910`, ramo `tt-mmu-fixes`, f3bbd357) | sì per Tenstorrent (DICHIARATO nel README) | reset asincrono (`always @(posedge lru_clk or negedge cpurst_b)`, `ct_mmu_iplru.v` r. 396, letto); il modello di riferimento `tt-whisper-mmu` è un repository privato (`.gitmodules`: "the repo is still private") e la costruzione con Verilator lo collega sempre, per ogni test (`Makefile` r. 642-655: `$(WHISPER_OBJ)` e `$(DVMMU_LIB)`; la stessa regola stampa "EXPERIMENTAL: building full UVM TB with Verilator"); lo scoreboard confronta ogni traduzione con quel modello (README r. 16-17). Il clock gating invece non ferma: `gated_clk_cell` è `assign clk_out = clk_in` |
+| `tenstorrent/tt-riscv-mmu-tb` (MMU di OpenC910, Verilator di default, v5.050) | b0847b7d | MMU di C910 (`akumartt/openc910`, ramo `tt-mmu-fixes`, f3bbd357) | sì per Tenstorrent (DICHIARATO nel README) | reset asincrono (`always @(posedge lru_clk or negedge cpurst_b)`, `ct_mmu_iplru.v` r. 396, letto); il modello di riferimento `tt-whisper-mmu` era un repository privato il 21/12 (`.gitmodules`: "the repo is still private"; il 22/12 è pubblico, vedi l'aggiornamento) e la costruzione con Verilator lo collega sempre, per ogni test (`Makefile` r. 642-655: `$(WHISPER_OBJ)` e `$(DVMMU_LIB)`; la stessa regola stampa "EXPERIMENTAL: building full UVM TB with Verilator"); lo scoreboard confronta ogni traduzione con quel modello (README r. 16-17). Il clock gating invece non ferma: `gated_clk_cell` è `assign clk_out = clk_in` (il 22/12 smentito per il convertitore di N5: si ferma perché il fronte del blocco è un filo e non una porta di ingresso, `banchi/RISULTATI.md`) |
 | `Samip08/Ibex_dv` | fd11c3df | Ibex | Ibex sì, il banco no (DICHIARATO: nel README la voce "UVM environment, coverage model" non è ancora spuntata) | non è UVM in SystemVerilog: è pyuvm con cocotb (fase 5b), e il banco non c'è ancora |
 
 ## Cosa propongo (soluzione concreta, 0 €)
