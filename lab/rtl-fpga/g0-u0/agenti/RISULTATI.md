@@ -9,8 +9,8 @@ agente, mentre il piano supponeva un banco pesante il 20-50% del tempo di Verila
 - **Verificato (MISURATO, su questa macchina, un thread):** il banco UVM con N agenti gira con UVM 2017-1.0 e UVM
   2020.3.1 per N = 1, 2, 4, 8, con il chip in Verilator (modo 1) e con il chip dietro il guscio a mano (modo 2), e per
   N = 1 e 8 con il guscio senza motore sulla CPU (modo 3, uscite registrate dal motore e rilette da un file); tutte le
-  231 corse (156 del giro 1, 15 in più del modo 2 con 8 copie, 60 del modo 3; più 60 corse alternate modo 1 / modo 3 sulla
-  seconda CPU in `risultati/misure_alterna.csv`) danno 621.533 cicli, `UVM_ERROR 0` (o "G0 base: OK") e l'impronta attesa per quel N (controllata nel banco, in
+  231 corse (156 del giro 1, 15 in più del modo 2 con 8 copie, 60 del modo 3; più 60 e 120 corse alternate modo 1 / modo 3 sulla
+  seconda CPU in `risultati/misure_alterna.csv` e `misure_alterna2.csv`) danno 621.533 cicli, `UVM_ERROR 0` (o "G0 base: OK") e l'impronta attesa per quel N (controllata nel banco, in
   `analisi_agenti.py` e in `analisi_agenti.awk`, che la ricava con un altro calcolo); il guscio rotto (uscite
   dell'ultima copia in ritardo di un ciclo) è preso per ogni N e solo sull'agente di quella copia; il costo del banco
   per ciclo con N agenti, in due modi.
@@ -29,11 +29,12 @@ agente, mentre il piano supponeva un banco pesante il 20-50% del tempo di Verila
 
 ## Risposta in breve
 
-**Il costo del banco cresce di circa 4,5 µs per ogni agente in più** (MISURATO, chip in Verilator: 4,51 e 4,55 µs con
-le mediane, UVM 2017 e 2020; 4,74 e 4,42 µs con la retta delle medie), partendo da 11-16 µs con un agente. Con 8
-agenti il banco costa 43-46 µs per ciclo.
+**Il costo del banco cresce di circa 4,5 µs per ogni agente in più** (MISURATO sulla prima CPU, chip in Verilator:
+4,51 e 4,55 µs con le mediane, UVM 2017 e 2020; 4,74 e 4,42 µs con la retta delle medie), partendo da 11-16 µs con un
+agente. Con 8 agenti il banco costa 43-46 µs per ciclo. Sulla seconda CPU (paragrafo qui sotto) costa il 43-58% in
+più: 18-21 µs con un agente, 63-68 con 8, 6,5-6,8 µs per agente in più (dai due punti, N = 1 e 8).
 
-Portato su lr10 con la formula del piano (STIMATO, perché il banco è misurato su PicoRV32):
+Portato su lr10 con la formula del piano (STIMATO, perché il banco è misurato su PicoRV32; prima CPU):
 
 | Agenti | Costo del banco B (µs per ciclo, mediane, UVM 2017 / 2020) | Quota del banco nel tempo di Verilator | Velocità su lr10, RT 0 / 2 / 10 µs |
 | --- | --- | --- | --- |
@@ -45,34 +46,39 @@ Portato su lr10 con la formula del piano (STIMATO, perché il banco è misurato 
 (da `risultati/analisi_agenti_awk.txt`; con le medie, `risultati/analisi_agenti.txt`, B cambia fino a 1,5 µs:
 per esempio 44,36 invece di 42,89 con 8 agenti e UVM 2017).
 
-**Su un'altra CPU il banco costa di più.** Il 22/12 la macchina del progetto è ripartita con un processore diverso
-(Xeon 2,8 GHz, L2 1 MiB per core, L3 33 MiB, `risultati/lscpu-22-12.txt`; prima Xeon 2,1 GHz, L2 2 MiB per core, L3
-260 MiB, da `lscpu` del 21/12 non salvato in un file). Lì, con 5 ripetizioni alternate a macchina ferma
-(`risultati/misure_alterna.csv`, `analisi_alterna.py`, rifatto in `analisi_alterna.awk`), B con il chip in Verilator è
-18,77 / 23,91 µs con 1 agente e 59,46 / 59,76 µs con 8 (MISURATO), e la velocità su lr10 con 8 agenti scende a 1,75×
-con RT 0 e 1,59× con RT 10 µs (STIMATO, stessa formula). **Quindi con 8 agenti il numero è 1,6-1,9× (RT 0-10 µs: da
-1,59 a 1,91×) secondo la CPU**, e con 1 agente 2,2-2,5× (RT 0). Il tempo di Verilator su lr10 (9.270 cicli al secondo,
-RIPORTATO) non è stato misurato su nessuna delle due CPU: la formula mette insieme un numero riportato e un B misurato
-qui, ed è questo il motivo per cui la velocità resta STIMATA.
+**Su un'altra CPU il banco costa di più.** Il 22/12 alle 02:53 la macchina del progetto è ripartita con un processore
+diverso (Xeon 2,8 GHz, L2 1 MiB per core, L3 33 MiB, `risultati/lscpu-22-12.txt`; prima Xeon 2,1 GHz, L2 2 MiB per
+core, L3 260 MiB, da `lscpu` del 21/12 non salvato in un file). Lì, con 10 ripetizioni alternate con l'ordine
+bilanciato a macchina ferma (`risultati/misure_alterna2.csv`, `alterna_agenti.sh`, `analisi_alterna.py`, rifatto in
+`analisi_alterna.awk`), B con il chip in Verilator è 17,86 / 20,57 µs con 1 agente e 63,04 / 68,40 µs con 8 (MISURATO,
+mediane, UVM 2017 / 2020). Con la formula **tenendo fisso il tempo di Verilator su lr10** (9.270 cicli al secondo,
+RIPORTATO, mai misurato su nessuna delle due CPU), 8 agenti danno 1,69-1,73× con RT 0 e 1,54-1,57× con RT 10 µs, e 1
+agente 2,27-2,34× con RT 0 (STIMATO). Questo è il caso prudente: sulla seconda CPU anche Verilator da solo è più lento
+(rtl-base con 8 copie 6,506 contro 4,464 µs per ciclo, 1,46 volte; con 1 copia 1,15 volte, MISURATO), e se Verilator
+su lr10 rallentasse allo stesso modo, 8 agenti darebbero 2,16-2,22× con RT 0 (STIMATO, `risultati/analisi_alterna2.txt`).
+**Quindi con 8 agenti il numero è 1,7-1,9× con RT 0 (da 1,69 a 1,91) e 1,5-1,7× con RT 10 µs, con il tempo di
+Verilator tenuto fisso; più alto se Verilator rallenta con la CPU come il nostro banco.**
 
 Cosa vuol dire:
 - **La stima del piano regge, e ora sappiamo a cosa corrisponde.** Il piano diceva 1,4-2,1× su lr10 per un banco
   pesante il 20-50% (STIMATO, `testbench-clienti/velocita.py`). Con questo banco la quota del 20% arriva con circa 4
-  agenti (3,6-4,5 nelle due analisi) e quella del 50% con circa 21-22 agenti (dalla retta). Quindi con 8 agenti attivi
-  a ogni ciclo siamo a 1,87-1,91× con RT 0 e 1,67-1,70× con RT 10 µs sulla prima CPU, 1,75× e 1,59× sulla seconda; verso i 20 agenti si scende al 1,4-1,5× del piano
+  agenti (3,6-4,5 nelle due analisi) e quella del 50% con circa 21-22 agenti (dalla retta), sulla prima CPU; sulla
+  seconda con 8 agenti la quota è già 36,9-38,8%. Quindi con 8 agenti attivi
+  a ogni ciclo siamo a 1,87-1,91× con RT 0 e 1,67-1,70× con RT 10 µs sulla prima CPU, 1,69-1,73× e 1,54-1,57× sulla
+  seconda con il tempo di Verilator tenuto fisso; verso i 20 agenti si scende al 1,4-1,5× del piano
   (quota 50%).
 - **Il prodotto resta più veloce di Verilator con un banco UVM vero, ma il 3× non c'è più quando il banco tocca il
   chip a ogni ciclo.** Era già scritto nel piano; ora è misurato.
 - **Condizione, ora misurata:** la tabella usa il modo 1 (chip in Verilator). Dietro il guscio con il modello C++ del
   motore sulla stessa CPU (modo 2) il banco costa di più, ma con molto rumore. Il modo 3 è come il prodotto dal lato
   della CPU: stesso guscio, stesse chiamate DPI, ma il motore non gira sulla CPU (le uscite si rileggono da un file).
-  Lì il banco costa **come nel modo 1, entro il ±20%** (MISURATO, corse alternate modo 1 / modo 3 nelle stesse
-  ripetizioni, seconda CPU: rapporto B modo 3 / B modo 1, mediana di 5 ripetizioni, 0,93 e 1,11 con 8 agenti, 1,20 e
-  1,00 con 1 agente, UVM 2017 e 2020), mentre il modo 2 costa fino a 2,25 volte il modo 1 (prima CPU, mediane, 104,09
+  Lì il banco costa **come nel modo 1** (MISURATO, seconda CPU, 10 ripetizioni alternate con l'ordine bilanciato:
+  rapporto delle mediane B modo 3 / B modo 1 0,96 e 0,92 con 8 agenti, 0,98 e 0,92 con 1 agente, UVM 2017 e 2020;
+  mediana dei rapporti per ripetizione 0,92-1,00), mentre il modo 2 costa fino a 2,25 volte il modo 1 (prima CPU, mediane, 104,09
   contro 46,26 µs con UVM 2020 e 8 agenti). Quindi il tempo in più del modo 2 viene dal modello C++ che gira accanto al banco, che nel prodotto
-  è sulla FPGA. Con il modo 3 dal nostro lato, 8 agenti sulla seconda CPU danno 1,59-1,80× con RT 0 e 1,45-1,63× con
-  RT 10 µs, contro 1,75× e 1,59× con il modo 1: la tabella con il modo 1 vale entro circa il 10% anche per il modo 3,
-  in più o in meno secondo la versione di UVM. Resta da rifare con il programma dell'host vero (fase 4).
+  è sulla FPGA. Con il modo 3 dal nostro lato, 8 agenti sulla seconda CPU danno 1,77-1,79× con RT 0 e 1,61-1,62× con
+  RT 10 µs, contro 1,69-1,73× e 1,54-1,57× con il modo 1: usare il modo 1 è un po' prudente (2-6% sulla velocità).
+  Resta da rifare con il programma dell'host vero (fase 4).
 - **Soluzione già nel piano per il caso con molti agenti** (`docs/rtl-fpga/testbench-clienti/STIMA.md` §4): la "strada
   B a transazioni", dove driver e monitor girano dentro il motore e UVM parla solo a ogni transazione; con PicoRV32 una
   transazione ogni 4 cicli vuol dire circa un quarto dei passaggi del banco (STIMATO, conto semplice, non misurato).
@@ -152,7 +158,7 @@ simulati sulla stessa CPU), nel prodotto quel costo non c'è, perché lì il mot
 
 **La prova (MISURATO, `profilo.sh`, `profilo.py`, rifatto in `profilo.awk`, `risultati/profilo*.txt` e i log in
 `risultati/profilo-10000/` e `profilo-20000/`).** Le 6 varianti con 8 copie sotto `valgrind --tool=cachegrind`, con
-una cache simulata come quella di un core di questa macchina (L1d 48 KiB, L2 2 MiB), fermate a 10.000 e a 20.000 cicli
+una cache simulata come quella di un core della prima CPU (L1d 48 KiB, L2 2 MiB), fermate a 10.000 e a 20.000 cicli
 (`+FERMA`, aggiunto a `tb_uvm_N.sv` e `tb_base_N.sv` da `genera.py`; senza il parametro non fa niente). La
 differenza fra le due lunghezze toglie l'avvio di UVM. Per ciclo, banco = variante UVM meno variante base:
 
@@ -193,33 +199,41 @@ modo 1 è del 21/12, quindi non nelle stesse ore), mediane di 10 corse:
 del banco preso a coppie va da −7,81 a 175,68 µs.
 
 Il modo 3 più basso del modo 1 in questa tabella non si ripete nelle stesse ore (revisore esterno del giro 3: corse
-alternate con rapporto 0,89-1,06, con un altro programma che girava sulla macchina). Per questo la seconda misura,
-sulla seconda CPU a macchina ferma, alterna nella stessa ripetizione rtl-base, rtl-uvm17, rtl-uvm20, rip-base,
-rip-uvm17, rip-uvm20 (5 ripetizioni, 60 corse, tutte con l'impronta attesa; `risultati/analisi_alterna.txt` e
-`analisi_alterna_awk.txt`, che danno gli stessi valori; si rifà, dopo `rifai_agenti.sh`, con
-`FNX_TRACCIA=CARTELLA/n8/uscite.bin bash misura_agenti.sh ALTRA 5 8 rtl-base rtl-uvm17 rtl-uvm20 rip-base rip-uvm17
-rip-uvm20` e lo stesso con 1, dove ALTRA ha in `n1/` e `n8/` i collegamenti agli eseguibili e a `multi.fnxm` di
-CARTELLA e `firmware.hex`, così il CSV è separato):
+alternate con rapporto 0,89-1,06; anche quelle sono sulla seconda CPU, dalle 02:57 alle 03:15, con un altro programma
+che girava sulla macchina). Il modo 3 non è mai stato rifatto alternato sulla prima CPU, che dopo il riavvio non c'è
+più. Sulla seconda CPU ci sono due misure alternate a macchina ferma:
+- **Giro 3, ordine fisso** (`risultati/misure_alterna.csv`, 5 ripetizioni, 60 corse, sempre rtl-base, rtl-uvm17,
+  rtl-uvm20, rip-base, rip-uvm17, rip-uvm20): rapporto delle mediane 0,96 e 1,16 con 8 agenti, 1,11 e 1,00 con 1
+  (`risultati/analisi_alterna.txt`). Il revisore gstack del giro 4 ha mostrato che il rapporto cambia con l'ordine (con
+  UVM 2020 e 8 agenti 0,907 con l'ordine inverso e 1,151 con questo, 5 + 5 ripetizioni sue): questa misura non basta.
+- **Giro 4, ordine bilanciato** (`alterna_agenti.sh`: ordine diretto nelle ripetizioni dispari e inverso nelle pari;
+  `risultati/misure_alterna2.csv`, 10 ripetizioni, 120 corse, tutte con l'impronta attesa; `risultati/analisi_alterna2.txt`
+  e `analisi_alterna2_awk.txt`, che danno gli stessi valori). Questa è la misura che conta:
 
-| Agenti | UVM | B modo 1, mediana (da-a) | B modo 3, mediana (da-a) | B3 / B1 per ripetizione, mediana (da-a) | velocità su lr10 RT 0 / 2 / 10 µs, modo 3 | stessa, modo 1 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2017 | 18,77 (16,19-20,25) | 20,80 (16,26-23,42) | 1,201 (0,803-1,285) | 2,23 / 2,16 / 1,90 | 2,31 / 2,23 / 1,96 |
-| 1 | 2020 | 23,91 (16,97-26,44) | 24,00 (21,55-26,43) | 1,000 (0,980-1,292) | 2,20 / 2,13 / 1,88 | 2,20 / 2,13 / 1,89 |
-| 8 | 2017 | 59,46 (54,89-67,15) | 56,88 (50,89-60,22) | 0,927 (0,893-0,969) | 1,80 / 1,76 / 1,63 | 1,75 / 1,72 / 1,59 |
-| 8 | 2020 | 59,76 (53,14-74,24) | 69,44 (58,79-73,39) | 1,106 (0,937-1,232) | 1,59 / 1,56 / 1,45 | 1,75 / 1,72 / 1,59 |
+| Agenti | UVM | B modo 1, mediana (da-a) | B modo 3, mediana (da-a) | rapporto delle mediane | B3 / B1 per ripetizione, mediana (da-a; dispari / pari) | velocità su lr10 RT 0 / 2 / 10 µs, modo 3 | stessa, modo 1 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2017 | 17,86 (16,26-23,18) | 17,52 (15,02-21,06) | 0,981 | 0,997 (0,847-1,216; 1,025 / 0,968) | 2,35 / 2,27 / 1,98 | 2,34 / 2,25 / 1,97 |
+| 1 | 2020 | 20,57 (18,25-26,18) | 18,82 (17,62-29,61) | 0,915 | 0,919 (0,791-1,622; 0,910 / 0,927) | 2,34 / 2,26 / 1,98 | 2,27 / 2,19 / 1,93 |
+| 8 | 2017 | 63,04 (52,99-72,09) | 60,35 (55,17-74,71) | 0,957 | 0,988 (0,765-1,165; 0,950 / 1,078) | 1,77 / 1,74 / 1,61 | 1,73 / 1,69 / 1,57 |
+| 8 | 2020 | 68,40 (51,03-84,32) | 62,60 (58,33-74,84) | 0,915 | 0,991 (0,727-1,232; 0,935 / 1,012) | 1,79 / 1,75 / 1,62 | 1,69 / 1,66 / 1,54 |
+
+(velocità con il tempo di Verilator su lr10 tenuto fisso; con T_VER cresciuto come rtl-base, 1,46 volte con 8 copie,
+il modo 3 dà 2,29× con RT 0, `risultati/analisi_alterna2.txt`.)
 
 **Conclusione: il tempo in più del modo 2 viene dal modello C++ che gira accanto al banco, non dal banco né dal
-guscio.** Senza il modello sulla CPU il banco costa come nel modo 1 entro circa il ±20% (rapporto delle mediane
-0,93-1,20), mentre con il modello costa fino a 2,25 volte (prima CPU, UVM 2020, 8 agenti). Nel prodotto quindi il numero giusto è quello del modo 1,
-con un margine di circa il 10% sulla velocità in tutte e due le direzioni; il caso meno favorevole del modo 2 non vale
-per il prodotto.
+guscio.** Senza il modello sulla CPU il banco costa come nel modo 1 (rapporto delle mediane 0,92-0,98, mediana dei
+rapporti per ripetizione 0,92-1,00), mentre con il modello costa fino a 2,25 volte (prima CPU, UVM 2020, 8 agenti).
+Nel prodotto quindi il numero giusto è quello del modo 1, che è un po' prudente (la velocità con il modo 3 è più alta
+del 2-6% con 8 agenti); il caso meno favorevole del modo 2 non vale per il prodotto.
 
 **Cosa resta NON verificato.** Il meccanismo del modo 2 (cache, TLB o altro) e perché pesi di più su UVM 2020: per il
 prodotto non serve, perché nel modo 3 sparisce. Che il programma dell'host vero (guscio, DPI e scambi con la FPGA,
 fase 4) pesi sul banco quanto il guscio del modo 3, che legge solo un file: oggi quel programma non esiste. Prova per
 quando esiste: la stessa misura con il programma dell'host al posto di `rip`. Il modo 3 è misurato solo con 1 e 8
 copie (gli estremi; 2 e 4 non sono state fatte per tempo di macchina, circa 10 minuti in più). Su quale CPU girerà il
-cliente: le due CPU di questa macchina danno B diversi del 29-66%, e la velocità cambia di conseguenza (sopra).
+cliente: le due CPU di questa macchina danno B diversi del 43-58% (mediane del modo 1: 17,86 / 20,57 contro 11,29 / 14,41 µs
+con 1 agente, 63,04 / 68,40 contro 42,89 / 46,26 con 8), e la velocità cambia di conseguenza (sopra). Quanto rallenti
+Verilator su lr10 passando da una CPU all'altra: non misurato (lr10 non è nostro).
 
 ## Prove rotte (MISURATO, `risultati/prove_rotte.txt`, `prove_rotte_agenti.sh`)
 
@@ -234,7 +248,9 @@ altre.
   analisi) e circa 2 h di macchina (costruzioni, prove rotte, 156 corse), dalle 20:02 alle 23:10 UTC.
 - Giro 2 (22/12): circa 0,5 h di lavoro (modo 3, analisi, relazione) e circa 2 h di macchina (15 corse con 8 copie
   dietro il guscio, costruzioni e 60 corse del modo 3). Il modo 3 non era nella stima: è nato dal rilievo ALTO.
-- Giro 3 (22/12): circa 0,3 h di lavoro e circa 0,5 h di macchina (60 corse alternate).
+- Giro 3 (22/12): circa 0,3 h di lavoro e circa 0,32 h di macchina (60 corse alternate, 1.163 s, dalle 03:18 alle 03:37).
+- Giro 4 (22/12): circa 0,3 h di lavoro e circa 0,65 h di macchina (120 corse alternate con l'ordine bilanciato, dalle
+  04:22 alle 05:01).
 - Il lavoro è finito molto prima della stima: per la regola del progetto il codice si rivede da capo (revisione
   gstack completa e revisore esterno, sotto). La stima aveva contato il guscio con N copie come lavoro nuovo; è venuto
   quasi uguale a quello di G0.
@@ -243,8 +259,9 @@ altre.
 
 `multi.py`, `genera.py`, `prepara_multi.py`, `multi_pkg.sv`, `banco1.sv`, `guscio_multi.cpp`, `costruisci_agenti.sh`,
 `misura_agenti.sh`, `prove_rotte_agenti.sh`, `analisi_agenti.py`, `analisi_agenti.awk`, `rifai_agenti.sh`, `profilo.sh`,
-`profilo.py`, `profilo.awk`, `analisi_alterna.py`, `analisi_alterna.awk` (il modo 3 è in `guscio_multi.cpp`, `costruisci_agenti.sh` e `rifai_agenti.sh`); `risultati/`: `misure_agenti.csv`, `analisi_agenti.txt`, `analisi_agenti_awk.txt`,
-`prove_rotte.txt`, `chip.txt`, `misure_alterna.csv`, `analisi_alterna.txt`, `analisi_alterna_awk.txt`,
+`profilo.py`, `profilo.awk`, `alterna_agenti.sh`, `analisi_alterna.py`, `analisi_alterna.awk` (il modo 3 è in `guscio_multi.cpp`, `costruisci_agenti.sh` e `rifai_agenti.sh`); `risultati/`: `misure_agenti.csv`, `analisi_agenti.txt`, `analisi_agenti_awk.txt`,
+`prove_rotte.txt`, `chip.txt`, `misure_alterna.csv`, `analisi_alterna.txt`, `analisi_alterna_awk.txt`, `misure_alterna2.csv`, `analisi_alterna2.txt`,
+`analisi_alterna2_awk.txt`,
 `lscpu-22-12.txt`, `profilo.txt`, `profilo_awk.txt`, `profilo-10000/`, `profilo-20000/` (righe di
 riepilogo di cachegrind). `+FERMA` è stato aggiunto a `genera.py` dopo le 156 corse: le cime usate per le misure non
 lo avevano (senza il parametro il blocco non fa niente); i profili vengono da una costruzione nuova con 8 copie.
@@ -260,6 +277,7 @@ installato) più un revisore esterno nuovo a ogni giro (un'altra istanza di Clau
 | 1 | commit `dd3df4ed` | NON PULITO: 0 CRITICO, 1 ALTO, 2 MEDIO, 2 BASSO (`docs/rtl-fpga/g0-u0/gstack/17-review-agenti-giro1.md`) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 5 BASSO (`18-revisore-esterno-agenti-giro1.md`) |
 | 2 | commit `55169eab` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO (`19-review-agenti-giro2.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 0 MEDIO, 3 BASSO (`20-revisore-esterno-agenti-giro2.md`) |
 | 3 | commit `699edbd7` | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 5 BASSO (`21-review-agenti-giro3.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO (`22-revisore-esterno-agenti-giro3.md`) |
+| 4 | commit `8dfd70e7` | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 4 BASSO (`23-review-agenti-giro4.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO (`24-revisore-esterno-agenti-giro4.md`) |
 
 Correzioni del giro 1:
 - ALTO (gstack): la risposta in breve usava solo il modo 1 senza dirlo, con il motivo non verificato. Ora la condizione
@@ -302,3 +320,19 @@ Correzioni del giro 3:
   (`GUS8`), e i tempi del modo 3 sono quelli misurati (circa 22 minuti).
 - BASSO (gstack): `rifai_agenti.sh` con N senza 1 o 8 si fermava nel modo 3; ora il modo 3 prende solo gli N fra 1 e 8
   che ci sono.
+
+Correzioni del giro 4:
+- MEDIO (gstack): nelle corse alternate del giro 3 l'ordine era sempre lo stesso, e il rapporto modo 3 / modo 1 cambia
+  con l'ordine. Rifatto con `alterna_agenti.sh` (ordine inverso nelle ripetizioni pari), 10 ripetizioni con 1 e 8 copie,
+  120 corse: rapporto delle mediane 0,92-0,98. Tolti "in più o in meno secondo la versione di UVM" e l'1,59×.
+- MEDIO (esterno): la velocità sulla seconda CPU teneva fisso il tempo di Verilator su lr10 senza dirlo. Ora è scritto
+  come caso prudente, con accanto il caso con Verilator rallentato come rtl-base (2,16-2,29× con 8 agenti).
+- BASSO (gstack e esterno): "rapporto delle mediane" era la mediana dei rapporti; ora ci sono tutti e due, con il nome
+  giusto.
+- BASSO (gstack): i numeri della risposta in breve e la cache di cachegrind sono della prima CPU: ora lo dicono, con i
+  valori della seconda accanto.
+- BASSO (gstack): tempo di macchina del giro 3, 0,32 h e non 0,5.
+- BASSO (gstack): `analisi_alterna.awk` leggeva 0 al posto di una corsa non valida; ora toglie la ripetizione e lo
+  scrive, e lo stesso fa `analisi_alterna.py` (provato con un CSV con una corsa segnata ERRORE).
+- BASSO (esterno): anche le corse del revisore del giro 3 sono sulla seconda CPU, e il modo 3 non è mai stato rifatto
+  alternato sulla prima: ora è scritto.
