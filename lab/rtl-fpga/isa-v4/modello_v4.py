@@ -8,6 +8,7 @@ così la prova dice se la regola della pausa (§5.3) regge davvero, e non per co
 Ogni regola stretta violata è un `ErroreV4`. Una sola è controllata a metà: una `LUT` non dice il suo stadio (§2.2),
 quindi per i valori che legge e scrive il modello accetta tutti e due i Vcycle in volo.
 """
+import copy
 import os
 import random
 import sys
@@ -71,7 +72,7 @@ class Programma:
 
     def __init__(self, doc, istruzioni):
         try:
-            self._leggi(doc, istruzioni)
+            self._leggi(copy.deepcopy(doc), istruzioni)
         except (KeyError, TypeError, IndexError, ValueError, AttributeError) as e:
             raise ErroreV4(f'documento malformato: {type(e).__name__} {e}') from None
 
@@ -85,6 +86,10 @@ class Programma:
         esige(self.voli in (1, 2), 'voli fuori 1-2')
         esige(self.X >= 1 and self.Q >= 1 and self.L >= 1 and self.vcpl >= 1, 'X, Q, L e vcpl almeno 1')
         esige(self.L <= self.vcpl, 'L più lungo di VCPL (§2.2)')
+        potenza = lambda x: x >= 1 and x & x - 1 == 0
+        esige(1 <= self.F <= 8 and self.NX >= 1 and self.NY >= 1 and potenza(self.R) and self.R <= 2048
+              and potenza(self.Rn) and self.Rn <= self.R // 2 and 1 <= self.W <= 32768 and 0 <= self.Cp <= 2048,
+              'macchina fuori dai limiti (ISA v2 §1, §1)')
         self.rete = self.R - self.Rn
         esige(self.Rnd % 2 == 0 and 0 <= self.Rnd <= self.Rn, 'Rnd dispari o fuori 0-Rn')
         self.hmax = self.NX + self.NY - 2                       # §5.3: durata minima di una pausa
@@ -96,6 +101,7 @@ class Programma:
             init, cas = dict(map(tuple, k['init'])), dict(map(tuple, k.get('cassetta', [])))
             esige(len(init) == len(k['init']) and all(0 <= r < self.R and 0 <= v <= M16 for r, v in init.items())
                   and all(0 <= r < self.Cp and 0 <= v <= M16 for r, v in cas.items()), f'core {fc}: valore iniziale fuori misura')
+            esige(len(k['tabella']) == 32 and all(0 <= v <= M16 for v in k['tabella']), f'core {fc}: tabella fuori misura')
             self.core[fc] = {'Rd': k['Rd'], 'init': [tuple(x) for x in k['init']], 'tabella': list(k['tabella']),
                              'cassetta': [tuple(x) for x in k.get('cassetta', [])]}
         # --- mappa dei nomi: posti di architettura (§2.4)
@@ -132,7 +138,9 @@ class Programma:
         for q in self.costanti:
             esige(not self.doppio(*q), f'costante {q} in una zona doppia (§2.5)')
         # --- istruzioni
-        self.prog, self.scritti = {}, set()                     # posti di stato che qualcuno scrive
+        self.prog, self.scritti = {}, set()                     # posti di stato e di uscita che qualcuno scrive
+        self.rete_usata = set()                                 # collegamenti e arrivi, modulo VCPL (§4)
+        esige(set(istruzioni) <= set(self.core), 'istruzioni per un core che non c\'è')
         invii, self.letture_cassetta = {}, defaultdict(list)
         for fc, k in self.core.items():
             t, out = 0, []
@@ -149,6 +157,9 @@ class Programma:
                 t += v['n'] if nome == 'NOP' else 1
             esige(t <= self.vcpl, f'core {fc}: programma più lungo di VCPL')
             self.prog[fc] = dict((t, (nome, v)) for t, nome, v in out)
+        for q in self.posti_stato | self.posti_uscita:          # §2.4: chi è doppio si riscrive a ogni Vcycle
+            esige(q in self.scritti or not self.doppio(*q) and (q in self.posti_stato or q in self.costanti),
+                  f'posto {q} che nessuno scrive (§2.4)')
         self._lotti(doc['lotti'], invii)
 
     def _nome_posti(self, posti, n, w, insieme, occupati):
@@ -182,6 +193,10 @@ class Programma:
             esige((fc[0], v['core']) in self.core, f'{dove}: core di arrivo inesistente')
             esige(v['rd'] >= self.rete, f'{dove}: SEND fuori dalla parte della rete')
             h = self.salti(fc[1], v['core']) + 1
+            for chi, q in self.strada(fc[1], v['core'], t + self.L):
+                z = (fc[0], chi, q % self.vcpl)
+                esige(z not in self.rete_usata, f'{dove}: scontro sulla rete modulo VCPL, {chi} (§4)')
+                self.rete_usata.add(z)
             arr = (fc[0], v['core'], v['rd'])
         elif nome not in SENZA_RD:
             esige(v['rd'] < self.rete, f'{dove}: la pipeline scrive nella parte della rete')
@@ -193,9 +208,8 @@ class Programma:
         if arr:                                                 # §2.5: effetti che non si possono buttare
             esige(arr not in self.costanti, f'{dove}: scrive la costante {arr}')
             base = arr[:2] + (arr[2] & ~1,) if self.doppio(*arr) else arr
-            if base in self.posti_stato:
-                self.scritti.add(base)
             if base in self.posti_stato or base in self.posti_uscita:
+                self.scritti.add(base)
                 if self.voli == 2 and self.doppio(*arr):
                     # nome con la copia del Vcycle dell'istruzione: S(k+1) per lo stato, O(k) per le uscite
                     fase = (1 - u) if base in self.posti_stato else u
@@ -214,6 +228,17 @@ class Programma:
     def salti(self, a, b):
         return (b % self.NX - a % self.NX) % self.NX + (b // self.NX - a // self.NX) % self.NY
 
+    def strada(self, a, b, q):
+        """[(collegamento o arrivo, ciclo)] di un messaggio che entra in rete al ciclo q: prima x, poi y (ISA v2 §4)."""
+        x, y, out = a % self.NX, a // self.NX, []
+        while x != b % self.NX:
+            out.append((('x', y * self.NX + x), q))
+            x, q = (x + 1) % self.NX, q + 1
+        while y != b // self.NX:
+            out.append((('y', y * self.NX + x), q))
+            y, q = (y + 1) % self.NY, q + 1
+        return out + [(('arrivo', b), q)]
+
     def _lotti(self, lotti, invii):
         """§5.1 e §5.2: tabella dei lotti; ogni lotto ha un numero, l'indice nella lista."""
         self.lotti, posti, usate = lotti, set(), set()
@@ -222,7 +247,8 @@ class Programma:
         for i, x in enumerate(lotti):
             tipo, fine = x['tipo'], -1
             esige(tipo in ('stato', 'ingresso', 'uscita', 'fermata') and x['voci'], f'lotto {i} malformato')
-            esige((x['da'] == 'host') == (tipo == 'ingresso') and (x['a'] == 'host') == (tipo == 'uscita'),
+            esige((x['da'] == 'host') == (tipo == 'ingresso') and (x['a'] == 'host') == (tipo == 'uscita')
+                  and all(y == 'host' or 0 <= y < self.F for y in (x['da'], x['a'])),
                   f'lotto {i}: capi sbagliati per il tipo {tipo}')
             for z in x['voci']:
                 esige(('posti' in z) == (tipo in ('stato', 'ingresso')), f'lotto {i}: i posti li hanno solo stato e ingressi')
@@ -304,7 +330,7 @@ class Fpga:
         self.mscritto, self.mletto = {}, {}                     # (c, indirizzo) -> ultimo Vcycle che l'ha scritto, letto
         self.j0 = self.j
         self.volo, self.mvolo = {}, {}                          # (c, fisico) -> (emesso, si vede da), cicli logici
-        self.colleg, self.arrivi = {}, {}                       # tempo vero: (n, nodo, direzione); (n, core)
+        self.colleg = {}                                        # tempo vero: (collegamento o arrivo, ciclo) -> chi
         self.fermate = [None, None]                             # per k mod 2: parola della fermata non ancora usata
         self.fatto = {i: (self.j0 - 1) for i in self.arrivi_lotti}   # ultimo Vcycle consegnato di ogni lotto
         for i in self.arrivi_lotti:
@@ -482,14 +508,8 @@ class Fpga:
                     esige(not self._manca(i), f'{dove}: posto letto prima della consegna')
             scrivi(c, v['rd'], (self.K[c][v['posto']][j & 1], 0), L)
         elif nome == 'SEND':
-            x, y, q = c % p.NX, c // p.NX, n + L
-            for dire, passi, m in (('x', (v['core'] % p.NX - x) % p.NX, p.NX),
-                                   ('y', (v['core'] // p.NX - y) % p.NY, p.NY)):
-                for _ in range(passi):
-                    esige(self.colleg.setdefault((q, y * p.NX + x, dire), dove) is dove, f'{dove}: scontro sulla rete')
-                    x, y = ((x + 1) % m, y) if dire == 'x' else (x, (y + 1) % m)
-                    q += 1
-            esige(self.arrivi.setdefault((q, v['core']), dove) is dove, f'{dove}: due arrivi insieme')
+            for chi, q in p.strada(c, v['core'], n + L):
+                esige(self.colleg.setdefault((chi, q), dove) is dove, f'{dove}: scontro sulla rete nel tempo vero, {chi}')
             scrivi(v['core'], v['rd'], (a, 0), q + 1 - n)
         else:
             scrivi(c, v['rd'], alu(nome, v, a, b, cv, d, cc, ca, p.core[(f, c)]['tabella']), L)
@@ -500,20 +520,28 @@ class Macchina:
     le uscite. `code`: 'lotto' (una coda per ogni lotto), 'coppia' (per mittente e destinatario) o 'mittente' (il minimo, §5.1).
     `sfalsa`: ogni FPGA parte con un ritardo a caso fra 0 e `sfalsa` cicli."""
 
-    def __init__(self, prog, seme=0, ritardo=(1, 1), pause_a_caso=0.0, code='lotto', sfalsa=0):
+    def __init__(self, prog, seme=0, ritardo=(1, 1), pause_a_caso=0.0, code='lotto', sfalsa=0, corsa_n=0):
         self.p, self.rnd, self.ritardo, self.pause_a_caso = prog, random.Random(seme), ritardo, pause_a_caso
         self.code, self.sfalsa = code, sfalsa
         self.fpga = [Fpga(self, f) for f in range(prog.F)]
-        self.n, self.corsa_n, self.in_corsa = 0, 0, False
+        self.n, self.corsa_n, self.in_corsa = 0, corsa_n, False
+        self._numero_di_corsa()
         self.viaggio = defaultdict(list)                        # coda -> [(arrivo, lotto, corsa, k, valori)]
         self.transito = defaultdict(int)                        # lotto -> copie partite di cui non è tornato il credito
         self.ritorni = []                                       # [(ciclo vero, lotto)]: crediti che tornano a chi manda
+        for nome in prog.registri:                              # §8: padrone, copie e cassette partono dallo stesso valore
+            self.leggi_registro(nome)
 
     @property
     def j(self):
         esige(not self.in_corsa, 'comando a motore non fermo (§6.1)')
         esige(len({x.j for x in self.fpga}) == 1, 'FPGA non ferme insieme')
         return self.fpga[0].j
+
+    def _numero_di_corsa(self):
+        """§5.6: caricamento e ripristino scrivono in ogni FPGA il numero dell'ultima corsa dell'host."""
+        for g in self.fpga:
+            g.corsa_n = self.corsa_n
 
     # ---- trasporto (§5.1)
     def coda_di(self, i):
@@ -695,7 +723,7 @@ class Macchina:
         val = lambda a: V[a[1]] if a[0] == 'n' else (self.leggi_registro(a[1]) if a[0] == 'r' else a[1], 0)
         for op, cost, args in d['nodi']:
             a = [val(x) for x in args] + [(0, 0)] * 4
-            V.append(alu(op, cost, a[0][0], a[1][0], a[2][0], a[3][0], a[2][1], a[0][1], d['tabella']))
+            V.append(alu(op, cost, a[0][0], a[1][0], a[2][0], a[3][0], a[2][1], a[0][1], d.get('tabella')))
         return val(d['indirizzo'])[0]
 
     def scrivi_ingressi_fermi(self, valori):
@@ -733,6 +761,7 @@ class Macchina:
         self.j                                                  # a motore non fermo è un errore
         for g in self.fpga:
             g.j = foto['j']
+        self._numero_di_corsa()
         for n, v in foto['registri'].items():
             self._scrivi(n, v)
         for n, v in foto['uscite'].items():

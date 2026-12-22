@@ -202,7 +202,7 @@ def compila(cir, seme, voli=2, F=None, NX=None, NY=None, L=None, X=None, tutti_s
 
 def _prova(cir, r, par, II, pozzi, coni, casa, ncore, core_mem, base_mem, doppi, tutti_singoli, sfasa):
     voli, F, NX, NY, L, X = (par[k] for k in ('voli', 'F', 'NX', 'NY', 'L', 'X'))
-    Rn = r.choice([256, 384])
+    Rn = r.choice([256, 512])
     R, Rnd = 2048, r.choice([64, 96, 128, Rn - 128])
     Rd = defaultdict(lambda: r.choice([128, 256, 512, 1024]))   # per core
     nodi, archi = [], []                                # archi (a, b, w, d): s_b + d * II >= s_a + w
