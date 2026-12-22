@@ -86,7 +86,7 @@ scrivi('pari_a0', w)
 # tocca: il minimo pesante di A2 (a) è la stessa riga del massimo di oggi (a0 = 1,20, VCPL e t_x uguali): "meglio"
 #   vuole il minimo di A2 sopra il massimo di oggi, quindi è uguale; A2 (b) uguale a oggi -> piano B
 # toccaleggero: tutte le righe con VCPL 5000; oggi t_x pesante 10000, A2 9000; t_x leggero 8000 in a0 e in tutte le
-#   righe di A2, 5000 nelle altre di oggi. A2 pesante 1,32 contro oggi 1,30: meglio; leggero: il massimo di A2 (1,40)
+#   righe di A2, 5000 nelle altre di oggi. A2 pesante 1,35 contro oggi 1,30: meglio; leggero: il massimo di A2 (1,40)
 #   è uguale al minimo di oggi (a0, 1,40): non è peggio -> A2 tiene
 def riga(c, k, d, i, vcpl, lo, hi):
     return (c, k, d, i, vcpl, lo, hi)
