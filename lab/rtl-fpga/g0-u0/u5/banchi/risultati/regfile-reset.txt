@@ -1,0 +1,4 @@
+regfile reg_test, chip giusto, senza: semi 1-300, letture giuste 1, differenze 37, semi con UVM_ERROR 34; senza addr=15 atteso 0xff: letture giuste 1, differenze 37 in 34 semi
+regfile reg_test, chip giusto, con +verilator+rand+reset+1: semi 1-300, letture giuste 77, differenze 0, semi con UVM_ERROR 0; senza addr=15 atteso 0xff: letture giuste 38, differenze 0 in 0 semi
+regfile reg_test, chip rotto, senza: semi 1-300, letture giuste 1, differenze 37, semi con UVM_ERROR 34; senza addr=15 atteso 0xff: letture giuste 1, differenze 37 in 34 semi
+regfile reg_test, chip rotto, con +verilator+rand+reset+1: semi 1-300, letture giuste 0, differenze 77, semi con UVM_ERROR 73; senza addr=15 atteso 0xff: letture giuste 0, differenze 38 in 35 semi

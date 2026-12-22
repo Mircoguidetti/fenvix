@@ -8,7 +8,7 @@
 # (regfile: --trace-fst chiede lz4.h, che sulla macchina non c'è). I chip rotti sono copie in CARTELLA.
 # Strumenti: lab/rtl-fpga/installa.sh già lanciato (Verilator 5.054, circt-verilog, z3 in venv/bin); python3.11 con la
 # sua libpython (MMU); rete verso github.com e raw.githubusercontent.com.
-# Tempo: circa 17 minuti (MMU: 2,5 min di costruzione l'una, due costruzioni; conversione della MMU 2-2,5 min e 4-4,5 GiB).
+# Tempo: circa 17 minuti (MMU: 2,5 min di costruzione l'una, due costruzioni; conversione della MMU 2-2,5 min e 3,9-4,3 GiB).
 # Uso: bash rifai_banchi.sh CARTELLA_NUOVA
 set -euo pipefail
 QUI=$(cd "$(dirname "$0")" && pwd)
