@@ -31,7 +31,8 @@ prima dal convertitore").
 - `tenstorrent/tt-whisper-mmu` adesso è pubblico (`git ls-remote`: `main` = ad5ce96d, lo stesso commit del
   sottomodulo): la cartella finta del punto 1 di "Cosa propongo" non serve più, e quel punto è superato.
 - Nel convertitore di N5 passa solo l'adder; il regfile si ferma su regole del convertitore, la MMU prima su un errore
-  di conteggio del convertitore (la stessa memoria con 3 larghezze) e poi su altre regole (in `banchi/RISULTATI.md`,
+  di conteggio del convertitore (la stessa memoria con 3 larghezze; corretto da N5 il 22/12 alle 13:28 UTC, commit 47210950) e
+  poi su altre regole (in `banchi/RISULTATI.md`,
   con la soluzione).
 
 ## Risultato in breve (21/12/2026, prima dell'aggiornamento)

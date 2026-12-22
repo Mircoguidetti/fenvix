@@ -6,13 +6,12 @@
 //   2. corsa vecchia, o FPGA ferma (in scolo: qualunque lotto che non sia di stato) -> si butta;
 //   3. copia ancora in uso (apertura, §5.2) -> aspetta;
 //   4. se no si scrive nelle cassette, passo per passo, e alla fine è "pronto".
-// Chi aspetta si riguarda solo quando cambia qualcosa (j, stato, corsa). Quando un lotto esce, torna un credito.
+// Chi aspetta si riguarda solo quando cambia qualcosa (j o stato; una corsa nuova cambia anche lo stato). Quando un lotto esce, torna un credito.
 module fnx4_consegna #(
   parameter int N = 9, parameter int CN = 8, parameter int NLOT = 64, parameter int NCON = 4096, parameter int NRIGHE = 1024
 ) (
   input  logic        clk, rst,
   input  logic [1:0]  stato,
-  input  logic        avvio,
   input  logic [15:0] corsa,
   input  logic [31:0] j_ap, input logic j_ap_su,
   input  logic [2:0]  q_max,
@@ -96,9 +95,8 @@ module fnx4_consegna #(
   logic [2:0]      quanti [NLOT];
   logic            chiudi;                   // il lotto `sl` aspetta
   logic [1:0]      stato_q;
-  logic            avvio_q;
-  wire             riguarda = stato != stato_q || avvio_q || j_ap_su;
-  always_ff @(posedge clk) begin stato_q <= stato; avvio_q <= avvio; end
+  wire             riguarda = stato != stato_q || j_ap_su;
+  always_ff @(posedge clk) stato_q <= stato;
   generate
     for (genvar i = 0; i < NLOT; i++) begin : g_lotto
       wire su = i_fine && i_l == LB'(i), giu = esce && sl == LB'(i);

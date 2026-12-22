@@ -27,11 +27,19 @@ VERA_LFS=$(command -v git-lfs)
 mkdir -p $T/bin $T/wgetbin $T/viv/bin $T/viv/data/xsim $T/vecchio
 echo "; xsim.ini finto" > $T/viv/data/xsim/xsim.ini
 for c in shutdown poweroff; do printf '#!/bin/sh\necho "%s $*" >> %s/freni.log\n' $c $T > $T/bin/$c; done
-printf '#!/bin/sh\ncase "$*" in *meta-data*) echo m7i.4xlarge;; *) echo "curl finto: $*" >&2; exit 1;; esac\n' > $T/bin/curl
+cat > $T/bin/curl <<EOS
+#!/bin/bash
+case "\$*" in *meta-data*) echo m7i.4xlarge;;
+  *aws/sulla_macchina.sh*) o=""; while [ \$# -gt 0 ]; do [ "\$1" = -o ] && o=\$2; shift; done
+     cp "\$(cat $T/repo_curl)/lab/rtl-fpga/fase3/aws/sulla_macchina.sh" "\$o";;
+  *raw.githubusercontent.com*) [ -f $T/curl_lento ] && { sleep 600 & echo \$! >> $T/pid_finti; wait; }; exit 22;;
+  *) echo "curl finto: \$*" >&2; exit 1;; esac
+EOS
 cat > $T/bin/dnf <<EOS
 #!/bin/bash
 echo "dnf \$*" >> $T/dnf.log
 [ -f $T/dnf_fallisce ] && exit 1
+[ -f $T/dnf_lento ] && { sleep 600 & echo \$! >> $T/pid_finti; wait; }
 case "\$*" in *python3.11*) ln -sf /usr/bin/python3.11 $T/vecchio/python3.11;;
   *wget*) printf '#!/bin/sh\nexec $T/wgetbin/wget "\$@"\n' > $T/sistema/wget; chmod +x $T/sistema/wget;; esac
 EOS
@@ -59,7 +67,7 @@ cat > $T/viv/bin/vivado <<'EOS'
 #!/bin/bash
 T=__T__
 [ "$1" = -version ] && { echo "vivado v2025.2 (64-bit)"; echo "Tool Version Limit: 2025.11"; exit 0; }
-echo "vivado $* | pwd=$PWD" >> $T/vivado.log
+echo "vivado $* | pwd=$PWD | shell=${SHELL_MODE:-} encrypt=${ENCRYPT:-} cl=${CL:-}" >> $T/vivado.log
 SRC=""; LOGF=""; while [ $# -gt 0 ]; do case $1 in -source) SRC=$2; shift;; -log) LOGF=$2; shift;; -tclargs) shift; break;; esac; shift; done
 case "$SRC" in
   build_all.tcl)
@@ -71,7 +79,7 @@ case "$SRC" in
     for s in post_synth post_link post_opt post_place post_phys_opt; do
       echo "DCP $s" > $K/fnx_cl_f2.$BUILD_TAG.$s.dcp
       [ $s = post_opt ] && printf 'Slack (VIOLATED) :        -0.312ns  (required time - arrival time)\n' > $R/fnx_cl_f2.$BUILD_TAG.post_opt_timing.rpt
-      [ $M = lenta ] && [ $s = post_place ] && sleep 600
+      [ $M = lenta ] && [ $s = post_place ] && { sleep 600 & echo $! >> $T/pid_finti; wait; }
       [ $M = fino_phys_opt ] && [ $s = post_phys_opt ] && { echo "ERROR: [Route 35-1] finto" >> $LOGF; exit 1; }
     done
     case $M in violata) echo "DCP" > $K/fnx_cl_f2.$BUILD_TAG.post_route.VIOLATED.dcp;;
@@ -80,6 +88,7 @@ case "$SRC" in
     printf 'Slack (MET) :        0.051ns  (required time - arrival time)\n' > $R/fnx_cl_f2.$BUILD_TAG.post_route_timing.rpt
     exit 0;;
   */rapporti.tcl)
+    [ -f $T/rapporti_lento ] && { sleep 600 & echo $! >> $T/pid_finti; wait; }
     { echo "set argv [list $*]"; echo "source $T/stub.tcl"; echo "source $SRC"; } > $T/rapporti_avvio.tcl
     exec __TCLSH__ $T/rapporti_avvio.tcl;;
   *) echo "vivado finto: -source $SRC inatteso"; exit 1;;
@@ -123,7 +132,7 @@ case \$M in
   passa) sleep 3; echo "FINE|errori=0|ops=8077/8077|protocollo=0|t=5945200.000 ns" >> \$A; echo "*** TEST PASSED ***";;
   fallisce) echo "ERRORE|op=12|OCL 0000000000000048: 00000000 invece di 00000001" >> \$A
     echo "FINE|errori=1|ops=8077/8077|protocollo=0|t=5945200.000 ns" >> \$A; echo "*** TEST FAILED ***";;
-  lenta) sleep 600;;
+  lenta) sleep 600 & echo \$! >> $T/pid_finti; wait;;
 esac
 EOS
 chmod +x $T/bin/* $T/wgetbin/* $T/viv/bin/*
@@ -138,7 +147,7 @@ mkdir -p $T/sistema; for d in /usr/local/bin /usr/bin /bin; do for f in $d/*; do
 # $1 nome; variabili: REPO (radice da cui copiare i file), MODO_SIM, MODO_BUILD, PY (nuovo|vecchio), LFS (ok|puntatori),
 # DNF (ok|fallisce), SENZA_WGET (0|1), SOLO_SIM (0|1), SHA_SBAGLIATO (0|1)
 corri() {
-  local n=$1; C=$T/caso-$n; okc=1; rm -rf $C $T/af $T/*.log $T/modo_* $T/py_vecchio $T/lfs_puntatori $T/dnf_fallisce $T/top.xsim.f $T/waves_usato.tcl
+  local n=$1; C=$T/caso-$n; okc=1; rm -rf $C $T/af $T/*.log $T/modo_* $T/py_vecchio $T/lfs_puntatori $T/dnf_fallisce $T/dnf_lento $T/curl_lento $T/rapporti_lento $T/pid_finti $T/top.xsim.f $T/waves_usato.tcl
   rm -f $T/vecchio/python3.11; printf '#!/bin/bash\ncase "$*" in *version_info*) echo 3.6; exit 0;; esac\nexec /usr/bin/python3 "$@"\n' > $T/vecchio/python3.11; chmod +x $T/vecchio/python3.11
   rm -f $T/sistema/wget
   mkdir -p $C/fnx; cp -a $BASE $T/af
@@ -148,7 +157,11 @@ corri() {
   [ "${PY:-nuovo}" = vecchio ] && touch $T/py_vecchio
   [ "${LFS:-ok}" = puntatori ] && touch $T/lfs_puntatori
   [ "${DNF:-ok}" = fallisce ] && touch $T/dnf_fallisce
+  [ "${DNF:-ok}" = lento ] && touch $T/dnf_lento
+  [ "${IP_ASSENTI:-0}" = 1 ] && rm -f $T/af/hdk/common/ip/VIVADO_VERSION
+  [ "${RAPPORTI:-}" = lento ] && touch $T/rapporti_lento
   local R=${REPO:-$RADICE}
+  local SORG=$R; [ "${CURL:-}" = lento ] && { touch $T/curl_lento; SORG=""; echo $R > $T/repo_curl; }
   HOME=$C/home FNX_SHA=0123456789abcdef FNX_LOCALE=$R FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C FNX_SOLO_SIM=${SOLO_SIM:-0} \
     bash $R/lab/rtl-fpga/fase3/aws/lancia.sh > $C/lancia.out 2>&1 || { echo "FALLITO ($n): lancia.sh: $(tail -2 $C/lancia.out)"; ok=0; okc=0; return; }
   local UD=$(sed -n 's/^solo user-data: //p' $C/lancia.out)
@@ -156,9 +169,10 @@ corri() {
   [ -n "${REPO:-}" ] && [ "${FILE_SBAGLIATO:-0}" = 1 ] && echo "// cambiato dopo lancia.sh" >> $R/lab/rtl-fpga/fase3/rtl/fnx_core.sv
   local P0=$T/wgetbin:$PATH; [ "${SENZA_WGET:-0}" = 1 ] && P0=$T/sistema
   touch $C/console
-  ( cd $C && PATH=$T/bin:$P0 FNX_DIR=$C/fnx FNX_CON=$C/console FNX_SORGENTE=$R FNX_AWS_FPGA=$T/af FNX_SETTINGS=$T/viv/settings64.sh \
+  ( cd $C && PATH=$T/bin:$P0 FNX_DIR=$C/fnx FNX_CON=$C/console FNX_SORGENTE=$SORG FNX_FILE_S=${FILE_S:-300} FNX_AWS_FPGA=$T/af FNX_SETTINGS=$T/viv/settings64.sh \
       FNX_PASSO_S=1 FNX_FRENO_S=100000 timeout 900 bash $UD ) > $C/userdata.out 2>&1
-  pkill -f "sleep 100000" 2>/dev/null   # il secondo freno finto
+  # il secondo freno finto: solo il nostro (bash -c "sleep 100000; poweroff -f") e il suo sleep
+  for p in $(pgrep -f "sleep 100000; poweroff -f"); do pkill -P $p 2>/dev/null; kill $p 2>/dev/null; done
   CONS=$(cat $C/console)
 }
 ha() { grep -qF -- "$2" <<<"$CONS" || { echo "MANCA ($1): $2"; ok=0; okc=0; }; }
@@ -166,7 +180,7 @@ non_ha() { grep -qF -- "$2" <<<"$CONS" && { echo "ERRATO ($1): c'è $2"; ok=0; o
 righe_giuste() { local a v; a=$(grep -a 'FNX|FINE|' <<<"$CONS" | sed -n 's/.*|righe=\([0-9]*\)|.*/\1/p'); v=$(grep -c '^FNX|' <<<"$CONS")
   [ -n "$a" ] && [ "$a" = "$v" ] || { echo "ERRATO ($1): righe=$a nella riga FINE, $v sulla console"; ok=0; okc=0; }; }
 fatto() { [ $okc = 1 ] && echo "caso $1: ok" || echo "caso $1: FALLITO"; }
-VUOLE=" ${*:-tutto passa fallisce tempi violata fino_phys_opt rotta solo_sim py_collegamento py_dnf py_nessuno lfs wget wget_no sha file} "
+VUOLE=" ${*:-tutto passa fallisce tempi rapporti_tempo violata fino_phys_opt rotta solo_sim py_collegamento py_dnf py_nessuno lfs ip_assenti kit_tempo wget wget_no sha file_tempo file} "
 vuole() { [[ "$VUOLE" == *" $1 "* || "$VUOLE" == *" tutto "* ]] && [ "$1" != tutto ]; }
 
 if vuole passa; then corri passa
@@ -189,7 +203,7 @@ if vuole passa; then corri passa
   grep -q '^${TEST_NAME}$' $T/top.xsim.f && grep -q "TEST_NAME=$T/af/hdk/cl/examples/fnx_cl_f2/verif/tests/fnx_cl_f2_base_test.sv" $T/xsim_strumenti.log \
     || { echo "MANCA (passa): test nella lista di XSIM"; ok=0; okc=0; }
   grep -q "^xelab .*xil_defaultlib.fnx_cl_f2_base_test .*pwd=$T/af/hdk/cl/examples/fnx_cl_f2/verif/sim/xsim/fnx_cl_f2_base_test_sv_fast" $T/xsim_strumenti.log || { echo "MANCA (passa): xelab del test in _sv_fast"; ok=0; okc=0; }
-  grep -q "^vivado -mode batch -source build_all.tcl .*pwd=$T/af/hdk/cl/examples/fnx_cl_f2/build/scripts" $T/vivado.log || { echo "MANCA (passa): build da build/scripts"; ok=0; okc=0; }
+  grep -q "^vivado -mode batch -source build_all.tcl .*pwd=$T/af/hdk/cl/examples/fnx_cl_f2/build/scripts | shell=xdma_shell encrypt=0 cl=fnx_cl_f2$" $T/vivado.log || { echo "MANCA (passa): build da build/scripts, con xdma_shell e senza cifratura"; ok=0; okc=0; }
   [ "$(cat $T/waves_usato.tcl)" = "$(printf 'run -all\nquit')" ] || { echo "ERRATO (passa): waves.tcl"; ok=0; okc=0; }
   # freni: solo quelli dello user-data, prima di sulla_macchina.sh; niente spegnimento dopo FINE
   [ "$(grep -c '^shutdown' $T/freni.log)" = 1 ] && grep -q '^shutdown -h +1260' $T/freni.log || { echo "ERRATO (passa): freni $(cat $T/freni.log)"; ok=0; okc=0; }
@@ -209,9 +223,18 @@ if vuole tempi; then   # tempi massimi brevi (copia del repo con un altro tetto.
   ha tempi "FNX|build|tempo_scaduto|"; ha tempi "dcp: post_synth post_link post_opt post_place"
   ha tempi "FNX|tempi|post_place|"; non_ha tempi "rapporti_manca|post_synth"
   ha tempi "FNX|slack|fnx_cl_f2.fnx.post_opt_timing.rpt|Slack (VIOLATED) : -0.312ns"
-  pgrep -f "sleep 600" >/dev/null && { echo "ERRATO (tempi): processi finti rimasti accesi"; pkill -f "sleep 600"; ok=0; okc=0; }
+  # solo i processi finti di questa prova (pid in pid_finti), mai altri (rilievo B1, giro 2)
+  vivi=$(for p in $(cat $T/pid_finti 2>/dev/null); do ps -o stat= -p $p 2>/dev/null | grep -qv Z && echo $p; done)   # gli zombie (già morti) non contano
+  [ -n "$vivi" ] && { echo "ERRATO (tempi): processi finti rimasti accesi"; kill $vivi; ok=0; okc=0; }
   righe_giuste tempi; fatto tempi; fi
 
+if vuole rapporti_tempo; then   # Vivado dei rapporti che non finisce: il passo 6 resta nel suo massimo (qui 6 s)
+  R6=${REPO_RT:-$T/repo6}; [ -n "${REPO_RT:-}" ] || { rm -rf $R6; mkdir -p $R6; (cd $RADICE && tar cf - lab/rtl-fpga/fase3/aws lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R6; }
+  sed -i 's/^RAPPORTI_MAX_MIN=.*/RAPPORTI_MAX_MIN=0.1/' $R6/lab/rtl-fpga/fase3/aws/tetto.sh
+  t0=$(date +%s); REPO=$R6 RAPPORTI=lento corri rapporti_tempo; dt=$(( $(date +%s) - t0 ))
+  [ $dt -lt 300 ] || { echo "ERRATO (rapporti_tempo): la corsa è durata $dt s"; ok=0; okc=0; }
+  ha rapporti_tempo "FNX|rapporti|codice=124|"; ha rapporti_tempo "|sim=PASS|build=codice_0|"; righe_giuste rapporti_tempo
+  for p in $(cat $T/pid_finti 2>/dev/null); do kill $p 2>/dev/null; done; fatto rapporti_tempo; fi
 if vuole violata; then MODO_BUILD=violata corri violata
   ha violata "dcp: post_synth post_link post_opt post_place post_phys_opt post_route.VIOLATED"; ha violata "FNX|tempi|post_route.VIOLATED|wns_ns=-0.250"
   righe_giuste violata; fatto violata; fi
@@ -243,8 +266,18 @@ if vuole py_nessuno; then PY=vecchio DNF=fallisce corri py_nessuno
   ha py_nessuno "FNX|salto|simulazione"; ha py_nessuno "FNX|build|"; ha py_nessuno "FNX|tempi|post_route|"
   ha py_nessuno "|sim=saltata|"; righe_giuste py_nessuno; fatto py_nessuno; fi
 if vuole lfs; then LFS=puntatori corri lfs
-  ha lfs "lfs_puntatori=5/5"; ha lfs "FNX|ERRORE|kit|IP della CL non complete (versione '2025.2', 5 puntatori LFS su 5)"
+  ha lfs "lfs_puntatori=5/5"; ha lfs "FNX|ERRORE|kit|IP della CL non scaricate (5 puntatori LFS su 5)"
   ha lfs "FNX|salto|simulazione"; ha lfs "FNX|build|codice_0"; righe_giuste lfs; fatto lfs; fi
+if vuole ip_assenti; then IP_ASSENTI=1 corri ip_assenti   # senza VIVADO_VERSION hdk_setup.sh non esporta le variabili delle IP
+  ha ip_assenti "FNX|ERRORE|kit|IP della CL assenti o di un'altra versione (''): hdk_setup.sh si ferma prima delle variabili delle IP"
+  non_ha ip_assenti "FNX|build_inizio"; ha ip_assenti "|kit|righe="; righe_giuste ip_assenti; fatto ip_assenti; fi
+if vuole kit_tempo; then   # dnf che non risponde con KIT_MAX_MIN=1: tutto il passo 2 resta dentro il minuto
+  R5=$T/repo5; rm -rf $R5; mkdir -p $R5; (cd $RADICE && tar cf - lab/rtl-fpga/fase3/aws lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R5
+  sed -i 's/^KIT_MAX_MIN=.*/KIT_MAX_MIN=1/' $R5/lab/rtl-fpga/fase3/aws/tetto.sh
+  t0=$(date +%s); REPO=$R5 PY=vecchio DNF=lento corri kit_tempo; dt=$(( $(date +%s) - t0 ))
+  [ $dt -lt 150 ] || { echo "ERRATO (kit_tempo): il passo 2 è durato più del suo massimo ($dt s)"; ok=0; okc=0; }
+  ha kit_tempo "FNX|ERRORE|kit|hdk_setup.sh non passato (tempo scaduto)"; ha kit_tempo "|1min"; non_ha kit_tempo "|2min"; righe_giuste kit_tempo
+  for p in $(cat $T/pid_finti 2>/dev/null); do kill $p 2>/dev/null; done; fatto kit_tempo; fi
 if vuole wget; then SENZA_WGET=1 corri wget
   grep -q 'install wget' $T/dnf.log || { echo "MANCA (wget): dnf install wget"; ok=0; okc=0; }
   non_ha wget "wget mancante"; ha wget "FNX|sim|esito=PASS"; righe_giuste wget; fatto wget; fi
@@ -255,6 +288,11 @@ if vuole sha; then   # sulla_macchina.sh cambiato dopo lancia.sh: lo user-data n
   REPO=$R3 SHA_SBAGLIATO=1 corri sha
   ha sha "FNX|ERRORE|sulla_macchina.sh mancante o diverso dal commit"; ha sha "FNX|FINE|0min|file|righe=3|errori=1"; righe_giuste sha
   fatto sha; fi
+if vuole file_tempo; then   # GitHub che non risponde (il curl finto non rispetta -m): il passo 1 resta dentro il suo massimo (qui 20 s) per un timeout esterno
+  t0=$(date +%s); REPO=${REPO_FT:-} CURL=lento FILE_S=20 corri file_tempo; dt=$(( $(date +%s) - t0 ))
+  [ $dt -lt 60 ] || { echo "ERRATO (file_tempo): il passo 1 è durato $dt s, più del suo massimo"; ok=0; okc=0; }
+  ha file_tempo "FNX|ERRORE|file"; ha file_tempo "|file|righe="; righe_giuste file_tempo
+  for p in $(cat $T/pid_finti 2>/dev/null); do kill $p 2>/dev/null; done; fatto file_tempo; fi
 if vuole file; then   # un file della CL cambiato dopo lancia.sh: si ferma al passo 1
   R4=$T/repo4; rm -rf $R4; mkdir -p $R4; (cd $RADICE && tar cf - lab/rtl-fpga/fase3/aws lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v) | tar xf - -C $R4
   REPO=$R4 FILE_SBAGLIATO=1 corri file

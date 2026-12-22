@@ -1,7 +1,15 @@
 // ALU del core v4: è quella della fase 3, copiata uguale da `fase3/rtl/fnx_core.sv` (lì è un blocco dentro il core).
-// Il testo fra i due segni non si cambia qui: `test_alu_uguale` in `prove4.py` lo confronta con la fase 3 e fallisce se è diverso.
+// Il testo fra i due segni non si cambia qui: `caso_alu` in `prove4.py` lo confronta con la fase 3 e fallisce se è diverso.
+// La tabella delle funzioni sta qui dentro, come nella fase 3: passata intera da una porta diventerebbe 512 registri per core
+// invece di LUTRAM (Yosys, `docs/rtl-fpga/core-v4/gstack/09`).
 // Se la sintesi trova l'ALU lenta, si corregge nella fase 3 e si ricopia il blocco.
 module fnx4_alu (
+  input  logic        clk,
+  // tabella delle funzioni: scritta e riletta dall'host
+  input  logic        tab_we,
+  input  logic [4:0]  tab_a,
+  input  logic [15:0] tab_wd,
+  output logic [15:0] tab_rd,
   input  logic [4:0]  s1_op,
   input  logic [15:0] s1_imm,
   input  logic [3:0]  s1_k, s1_k2,
@@ -9,12 +17,14 @@ module fnx4_alu (
   /* verilator lint_off UNUSEDSIGNAL */
   input  logic [16:0] rd0, rd1, rd2, rd3,
   /* verilator lint_on UNUSEDSIGNAL */
-  input  logic [15:0] tab [0:31],
   output logic [16:0] ris                 // {riporto, valore}; per una LST il valore di b lo prende il core
 );
   localparam logic [4:0] SET = 1, ADD = 2, ADDC = 3, SUB = 4, SUBB = 5, GETC = 6, MUL = 7, MULH = 8,
     AND_ = 9, OR_ = 10, XOR_ = 11, SHL = 12, SHR = 13, SRA = 14, FSHR = 15, SLICE = 16, SEQ = 17, SLTU = 18,
     SLTS = 19, MUX = 20, LUT = 30;
+  logic [15:0] tab [0:31];
+  always_ff @(posedge clk) if (tab_we) tab[tab_a] <= tab_wd;
+  assign tab_rd = tab[tab_a];
   // --- inizio copia
   wire [15:0] A = rd0[15:0], B = rd1[15:0], Cv = rd2[15:0], D = rd3[15:0];
   wire        Cc = rd2[16];

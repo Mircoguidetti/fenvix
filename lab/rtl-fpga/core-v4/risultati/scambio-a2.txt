@@ -1,0 +1,3 @@
+insieme: passi di raccolta al più 547, di consegna 336; conto del caricatore senza trasporto 1228; misurato sull'RTL 787 (trasporto 1 compreso), pause 0
+fondo: passi di raccolta al più 547, di consegna 336; conto del caricatore senza trasporto 1228; misurato sull'RTL 788 (trasporto 1 compreso), pause 0
+sparsi: passi di raccolta al più 2871, di consegna 336; conto del caricatore senza trasporto 692; misurato sull'RTL 381 (trasporto 1 compreso), pause 0

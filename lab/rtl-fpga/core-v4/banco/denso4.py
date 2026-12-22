@@ -4,8 +4,8 @@ A differenza di `isa-v4/genera_v4.py` (che parte da un circuito e ha bisogno di 
 già valido ciclo per ciclo e core per core, quasi senza NOP, con L lunghe e tori grandi. Le regole da tenere sono quelle
 di ISA §2.4 e §2.5: un temporaneo si legge solo nel Vcycle che l'ha scritto, una parola di stato si scrive una volta (con
 le sue copie e i suoi XSEND, dallo stesso valore), le costanti non si scrivono, una LLD viene prima delle LST del suo
-Vcycle. Il programma lo ricontrolla sempre il modello Python dell'ISA: `Programma` al caricamento e, nelle prove, anche
-qualche Vcycle di `modello_v4.Macchina`.
+Vcycle. Il programma lo ricontrolla sempre il modello Python dell'ISA: `Programma` al caricamento e, in `prove_modello.py`,
+anche le corse di `modello_v4.Macchina`.
 """
 import collections
 import os
@@ -27,7 +27,8 @@ BORDI = [0, 1, 2, 0x7FFF, 0x8000, 0x8001, 0xFFFE, 0xFFFF]
 
 class Denso:
     def __init__(self, seme, F=2, NX=2, NY=2, L=14, W=64, vcpl=None, X=None, Q=None, CP=256, densita=0.95, fermata=True,
-                 copie=None, registri=None):
+                 copie=None, registri=None, senza_mem=0):
+        self.senza_mem = senza_mem                              # bit c = 1: niente memoria nel core c
         self.r = r = random.Random(f'denso {seme}')
         self.F, self.NX, self.NY, self.L, self.W, self.CP = F, NX, NY, L, W, CP
         self.NC = NC = NX * NY
@@ -124,7 +125,7 @@ class Denso:
         # memorie: una per core, a volte; le LLD prima di `cambio`, le LST dopo
         self.mem = {}
         for (f, c) in self.prog:
-            if r.random() < .6:
+            if r.random() < .6 and not self.senza_mem >> c & 1:
                 prof = r.choice([8, 16, 32])
                 base = r.randrange(self.W - prof + 1)
                 self.mem[(f, c)] = (base, prof, r.randrange(self.V // 4, 3 * self.V // 4))

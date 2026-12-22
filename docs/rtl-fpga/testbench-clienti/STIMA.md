@@ -204,6 +204,7 @@ simulatore SystemVerilog sulla CPU della stessa macchina, con il guscio di §3 a
 sintetizzabile dentro il motore, e UVM manda solo transazioni. Così gli emulatori arrivano a 60-491× sui banchi UVM (van
 der Schoot e Yehia, tab. I, RIPORTATO: contro un simulatore commerciale, non contro Verilator multithread), ma il cliente deve dividere il banco in due e noi dovremmo compilare quei driver
 nel motore. Stima larga: 80-160 h più il lavoro del cliente (STIMATO, molto incerto). Non prima dei numeri della fase 4.
+(Superato il 22/12/2026: la strada B viene prima, vedi `../PIANO-v4.md` fase 5, "Pacchetti UVM". Vale anche per la riga della §5.)
 
 **Piani B UVM:**
 - **Se Verilator non regge i banchi UVM (U0 o U5):** stessa strada A con il simulatore commerciale del cliente (U8): il

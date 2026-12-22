@@ -3,7 +3,7 @@
 // Esegue un Vcycle intero di tutte le FPGA, in tempo logico, e tiene ogni effetto (core, tipo, posto, valore, ciclo di
 // emissione, latenza) e ogni lotto: servono al banco RTL. Le regole dell'ISA le controlla prima, sullo stesso programma,
 // `isa-v4/modello_v4.py`; qui restano i controlli che dipendono dai dati e che cambierebbero il risultato in silenzio
-// (indirizzo fuori dalla memoria, LLD con una LST in volo). Si prova contro il modello Python (`prove4.py`).
+// (indirizzo fuori dalla memoria, LLD con una LST in volo). Si prova contro il modello Python (`prove_modello.py`).
 //
 // In un programma valido con V = 1 nessuno legge un registro con una scrittura in volo e nessun effetto passa la fine del
 // periodo (ISA §2.2): quindi gli effetti di un ciclo si applicano subito, dopo che tutti i core hanno letto.
@@ -50,7 +50,6 @@ struct Fpga {
     std::vector<int> Rd;
     std::vector<std::vector<uint16_t>> tab;
     std::vector<std::vector<int64_t>> volo;                  // per indirizzo: ciclo da cui l'ultima LST si vede
-    std::vector<uint8_t> presente;
 };
 
 struct Modello {
@@ -82,12 +81,10 @@ struct Modello {
             x.volo.assign(NC, std::vector<int64_t>(W, 0));
             x.tab.assign(NC, std::vector<uint16_t>(32, 0));
             x.Rd.assign(NC, 0);
-            x.presente.assign(NC, 0);
         }
         for (long i = 0; i < nc; i++) {
             Fpga &x = f.at(g());
             int c = (int)g();
-            x.presente.at(c) = 1;
             x.Rd[c] = (int)g();
             for (int q = 0; q < 32; q++) x.tab[c][q] = (uint16_t)g();
             for (long k = g(); k > 0; k--) { int r = (int)g(); x.V[c].at(r) = (uint16_t)g(); }

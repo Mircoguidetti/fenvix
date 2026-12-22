@@ -6,7 +6,7 @@
 # più 10 min (CloudShell chiude la sessione dopo 20-30 min senza tasti premuti). Se la corsa è finita: salva la
 # console, TERMINA la macchina e controlla che non resti né la macchina né un disco della corsa. Se non è finita: non
 # la tocca, mostra a che punto è e dice quando rilanciarlo, tranne in due casi in cui la termina comunque: nessun
-# FNX|INIZIO dopo AVVIO_MIN+5 min dall'accensione (lo user-data non è partito, quindi non c'è il tetto sulla
+# riga FNX nella console di adesso dopo AVVIO_MIN+5 min dall'accensione (lo user-data non è partito, quindi non c'è il tetto sulla
 # macchina) o accesa da AVVIO_MIN+TETTO_MIN min.
 set -uo pipefail
 export AWS_DEFAULT_REGION=us-east-1 AWS_REGION=us-east-1 AWS_PAGER=""   # CloudShell imposta AWS_REGION, che vince su AWS_DEFAULT_REGION
@@ -22,14 +22,36 @@ if [ -n "$F" ]; then W=$(dirname $F); IDS=$(cat $F)
 else W=$HOME/fnx-p10-raccolta; mkdir -p $W
   IDS=$(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL --query 'Reservations[].Instances[].InstanceId' --output text); fi
 echo "cartella: $W  macchine: ${IDS:-nessuna}"
-stato() { aws ec2 describe-instances --instance-ids $1 --query 'Reservations[0].Instances[0].State.Name' --output text 2>/dev/null || echo sconosciuto; }
+# stato della macchina; una macchina terminata da più di un'ora AWS non la conosce più (InvalidInstanceID.NotFound):
+# vale come terminata, così l'allarme si cancella e non si chiede di rilanciare per sempre
+# stderr a parte (un avviso del CLI non deve cambiare lo stato) e solo uno stato noto vale (rilievo M1, giro 2)
+stato() { local o e r; e=$(mktemp); o=$(aws ec2 describe-instances --instance-ids $1 --query 'Reservations[0].Instances[0].State.Name' --output text 2>$e); r=$?
+  if [ $r = 0 ]; then case "$o" in pending|running|shutting-down|terminated|stopping|stopped) echo "$o";; *) echo sconosciuto;; esac
+  elif grep -q 'InvalidInstanceID.NotFound' $e; then echo terminated; else echo sconosciuto; fi; rm -f $e; }
 console() { # $1 macchina; salva la console se c'è ("None" o vuota: non più disponibile, si tiene quella salvata)
   local c; c=$(aws ec2 get-console-output --instance-id $1 --latest --output text --query Output 2>/dev/null || true)
-  # senza --latest AWS dà l'ultima console salvata (fino a 64 KB): si prova se --latest non dà niente
-  [ -n "$c" ] && [ "$c" != None ] || c=$(aws ec2 get-console-output --instance-id $1 --output text --query Output 2>/dev/null || true)
-  if [ -n "$c" ] && [ "$c" != None ]; then printf '%s\n' "$c" > $W/console-$1.txt; fi; }
+  if [ -n "$c" ] && [ "$c" != None ]; then ATTUALE=si
+  else
+    # senza --latest AWS dà l'ultima console salvata a un cambio di stato (fino a 64 KB): a macchina accesa può essere
+    # quella dell'accensione, quindi non sostituisce una console salvata prima con più righe FNX (rilievo M1, giro 3)
+    c=$(aws ec2 get-console-output --instance-id $1 --output text --query Output 2>/dev/null || true)
+    # una console con FNX|FINE invece vale sempre: ha la fine della corsa (rilievo B1 di gstack, giro 4)
+    if [ -n "$c" ] && [ "$c" != None ] && [ -s $W/console-$1.txt ] && ! grep -qF 'FNX|FINE|' <<<"$c" \
+       && [ "$(grep -ac 'FNX|' <<<"$c")" -lt "$(grep -ac 'FNX|' $W/console-$1.txt)" ]; then c=""; fi
+  fi
+  if [ -n "$c" ] && [ "$c" != None ]; then
+    # oltre i 64 KB AWS perde le righe più vecchie: la console salvata con più righe FNX si tiene a parte
+    # (rilievo B3 del revisore esterno, giro 4)
+    [ -s $W/console-$1.txt ] && [ "$(grep -ac 'FNX|' <<<"$c")" -lt "$(grep -ac 'FNX|' $W/console-$1.txt)" ] \
+      && [ "$(grep -ac 'FNX|' $W/console-$1.txt)" -gt "$(grep -ac 'FNX|' $W/console-$1-prima.txt 2>/dev/null || echo 0)" ] \
+      && cp $W/console-$1.txt $W/console-$1-prima.txt
+    printf '%s\n' "$c" > $W/console-$1.txt; LETTA=si
+    # una riga FNX vuol dire che lo script è partito: lo si ricorda, anche se FNX|INIZIO esce poi dai 64 KB
+    grep -qa 'FNX|' $W/console-$1.txt && touch $W/partita-$1; fi; }
 righe() { grep -a 'FNX|' $W/console-$1.txt 2>/dev/null | sed 's/^.*FNX|/FNX|/' | cut -c1-300; }
 for ID in $IDS; do
+  LETTA=no   # diventa si se in questo giro AWS ha dato la console; se no resta quella di un raccogli.sh di prima
+  ATTUALE=no # diventa si se in questo giro AWS ha dato la console di adesso (--latest)
   echo "== macchina $ID: attendo FNX|FINE (al più 10 min)"
   for i in $(seq 1 20); do
     console $ID
@@ -45,7 +67,8 @@ for ID in $IDS; do
   if [ -n "$LT" ] && [ "$LT" != None ] && T_L=$(date -u -d "$LT" +%s 2>/dev/null); then MIN=$(( ($(date -u +%s) - T_L) / 60 )); else MIN=0; fi
   FORZA=""
   if [ "$S" = running ]; then
-    if ! grep -qF 'FNX|INIZIO|' $W/console-$ID.txt 2>/dev/null && [ $MIN -ge $MAI ]; then FORZA="corsa mai partita dopo $MIN min"
+    # "mai partita" solo se la console di adesso non ha mai avuto righe FNX (nemmeno in un raccogli.sh di prima)
+    if [ $ATTUALE = si ] && [ ! -f $W/partita-$ID ] && [ $MIN -ge $MAI ]; then FORZA="corsa mai partita dopo $MIN min"
     elif [ $MIN -ge $OLTRE ]; then FORZA="accesa da $MIN min, oltre il tetto"; fi
   fi
   [ -n "$FORZA" ] && echo "== TERMINO COMUNQUE: $FORZA"
@@ -58,7 +81,7 @@ for ID in $IDS; do
   fi
   if [ "$S" = sconosciuto ]; then echo "== STATO NON LETTO (errore di AWS, o macchina cancellata da tempo): non tocco niente, rilancia raccogli.sh fra qualche minuto"
     echo "== righe FNX salvate finora:"; righe $ID; continue; fi
-  aws ec2 describe-instances --instance-ids $ID --query 'Reservations[0].Instances[0].[InstanceType,LaunchTime]' --output text
+  aws ec2 describe-instances --instance-ids $ID --query 'Reservations[0].Instances[0].[InstanceType,LaunchTime]' --output text 2>/dev/null
   FINITA=no
   if [ "$S" != terminated ]; then
     echo "== termino $ID"; aws ec2 terminate-instances --instance-ids $ID --query 'TerminatingInstances[0].CurrentState.Name' --output text
@@ -70,13 +93,16 @@ for ID in $IDS; do
       || echo "ATTENZIONE: allarme fnx-p10-$ID non cancellato (non costa nelle prime 10; si cancella da CloudWatch > Allarmi)"
   else echo "ATTENZIONE: terminazione NON confermata: allarme fnx-p10-$ID lasciato (la termina lui); rilancia raccogli.sh fra qualche minuto"; fi
   echo "== RIASSUNTO $ID (da incollare in chat)"
+  VECCHIA=no; [ $LETTA = no ] && [ -s $W/console-$ID.txt ] && ! grep -qF 'FNX|FINE|' $W/console-$ID.txt && VECCHIA=si
+  [ $VECCHIA = si ] && echo "ATTENZIONE: AWS non dà più la console: sotto ci sono solo le righe salvate da un raccogli.sh di prima ($(date -u -r $W/console-$ID.txt '+%d/%m %H:%M UTC')), quando la corsa era a metà; le righe della corsa dopo quell'ora sono perse"
   if [ -s $W/console-$ID.txt ]; then righe $ID   # tutte: le ultime sono i risultati
   else echo "console non disponibile: la macchina era già cancellata e AWS non dà più la console, le righe della corsa sono perse"; fi
   # riga di controllo: la macchina scrive in FNX|FINE quante righe FNX ha emesso; se ne mancano, la console è troncata
   ATTESE=$(grep -a 'FNX|FINE|' $W/console-$ID.txt 2>/dev/null | sed -n 's/.*|righe=\([0-9]*\)|.*/\1/p' | tail -1)
   VISTE=$(righe $ID | wc -l)
   if [ -n "$ATTESE" ]; then [ "$VISTE" -ge "$ATTESE" ] && echo "CONTROLLO: righe FNX arrivate $VISTE di $ATTESE: complete" \
-      || echo "CONTROLLO: righe FNX arrivate $VISTE di $ATTESE: MANCANO RIGHE (file completo in $W/console-$ID.txt)"
+      || echo "CONTROLLO: righe FNX arrivate $VISTE di $ATTESE: MANCANO RIGHE (AWS tiene solo gli ultimi 64 KB della console: le righe più vecchie sono perse$([ -s $W/console-$ID-prima.txt ] && echo ", ma un raccogli.sh di prima ne ha salvate $(grep -ac 'FNX|' $W/console-$ID-prima.txt) in $W/console-$ID-prima.txt"))"
+  elif [ $VECCHIA = si ]; then echo "CONTROLLO: console vecchia e parziale: non si sa come è finita la corsa (righe perse, non un errore della corsa)"
   elif [ -s $W/console-$ID.txt ]; then echo "CONTROLLO: riga FNX|FINE assente: la corsa non è arrivata alla fine"; fi
 done
 echo "== controllo finale"

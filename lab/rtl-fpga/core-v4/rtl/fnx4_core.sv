@@ -14,7 +14,7 @@
 //   - la cassetta e XRCV; la coda degli XSEND al posto del buffer letto dall'host.
 //
 // Porta dell'host, a motore fermo (`attivo` = 0). Spazi: 0 registri, 1 memoria, 2 programma, 3 controllo: 0-31 tabella
-// delle funzioni, 32 lunghezza del programma, 33 Rd, 8.192 + 2 · posto + copia cassetta. Dato al ciclo dopo la richiesta.
+// delle funzioni, 32 lunghezza del programma, 33 Rd, 34 parole di memoria del core (sola lettura; 0: senza memoria), 8.192 + 2 · posto + copia cassetta. Dato al ciclo dopo la richiesta.
 module fnx4_core #(
   parameter int L = 14,          // latenza; L >= 3
   parameter int W = 16384,       // parole della memoria locale
@@ -163,8 +163,8 @@ module fnx4_core #(
       end else if (av) resto <= resto - 1'b1;
     end
   end
-  // manca un'istruzione, oppure il periodo ricomincia e il programma non è finito (più lungo di VCPL)
-  assign e_vuota = carica && (plen != 0) && ((c_n == 0) ? (inizia || !finito) : (inizia && !prossima.primo));
+  // manca un'istruzione, oppure il periodo ricomincia e il programma non è finito (più lungo di VCPL, anche in mezzo a un NOP)
+  assign e_vuota = (plen != 0) && ((av && fine && !fine_testa) || carica && ((c_n == 0) ? (inizia || !finito) : (inizia && !prossima.primo)));
 
   // ---------------------------------------------------------------- banco dei registri (N4, così com'è)
   logic        wep, wen;
@@ -198,10 +198,12 @@ module fnx4_core #(
     s1_base <= testa[14:0];
     s1_core <= testa[36:26];
   end
-  logic [15:0] tab [0:31];                 // tabella delle funzioni
+  wire h_scrive = h_v && h_we && !attivo;  // scritture dell'host, solo a motore fermo
+  logic [15:0] tab_rd;                     // tabella delle funzioni, per l'host
   logic [16:0] alu;
-  fnx4_alu u_alu (.s1_op(s1_op), .s1_imm(s1_imm), .s1_k(s1_k), .s1_k2(s1_k2), .s1_lo(s1_lo), .s1_w(s1_w), .s1_f(s1_f),
-    .rd0(rd0), .rd1(rd1), .rd2(rd2), .rd3(rd3), .tab(tab), .ris(alu));
+  fnx4_alu u_alu (.clk(clk), .tab_we(h_scrive && h_sp == 2'd3 && h_off[17:5] == 0), .tab_a(h_off[4:0]), .tab_wd(h_wd[15:0]), .tab_rd(tab_rd),
+    .s1_op(s1_op), .s1_imm(s1_imm), .s1_k(s1_k), .s1_k2(s1_k2), .s1_lo(s1_lo), .s1_w(s1_w), .s1_f(s1_f),
+    .rd0(rd0), .rd1(rd1), .rd2(rd2), .rd3(rd3), .ris(alu));
 
   // memoria locale e cassetta: indirizzi allo stadio 1, parola allo stadio 2
   logic [15:0] mem [0:W-1] /*verilator public_flat_rw*/;
@@ -253,7 +255,6 @@ module fnx4_core #(
   wire [16:0] vu = (U == 2) ? val2 : st_val[U];
 
   // ---------------------------------------------------------------- scritture
-  wire h_scrive = h_v && h_we && !attivo;
   wire h_reg_w = h_scrive && h_sp == 2'd0;
   wire h_alta = h_off[10:8] == 3'b111;     // registri 1.792-2.047: parte della rete
   always_comb begin
@@ -319,8 +320,7 @@ module fnx4_core #(
   // ---------------------------------------------------------------- controllo: scritto e letto dall'host
   always_ff @(posedge clk) begin
     if (h_scrive && h_sp == 2'd3) begin
-      if (h_off[17:5] == 0) tab[h_off[4:0]] <= h_wd[15:0];
-      else if (h_off == 18'd32) plen <= h_wd[PB:0];
+      if (h_off == 18'd32) plen <= h_wd[PB:0];
       else if (h_off == 18'd33) rd_doppi <= h_wd[11:0];
     end
   end
@@ -330,9 +330,10 @@ module fnx4_core #(
   always_ff @(posedge clk) begin
     q_sp <= h_sp;
     q_cas <= h_cas;
-    if (h_off[17:5] == 0) q_ctl <= {48'b0, tab[h_off[4:0]]};
+    if (h_off[17:5] == 0) q_ctl <= {48'b0, tab_rd};
     else if (h_off == 18'd32) q_ctl <= 64'(plen);
     else if (h_off == 18'd33) q_ctl <= 64'(rd_doppi);
+    else if (h_off == 18'd34) q_ctl <= MEM ? 64'(W) : '0;
     else q_ctl <= '0;
   end
   always_comb begin

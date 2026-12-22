@@ -1,0 +1,4 @@
+k320-p0 {'fpga': 0, 'k': 320, 'operazioni': 365873, 'errore': 'ErroreRegistri: riparto dei registri: giro 3 senza spostamenti, core 0: 3284 registri, più di 2.048', 'secondi': 474, 'picco_mib': 4432} istruzioni core più pieno 0
+k320-p0-letti {'fpga': 0, 'k': 320, 'operazioni': 365873, 'parole_scambio_non_lette_tolte': 3206, 'vcpl_prima': 31918, 'vcpl_dopo': 31918, 'tenuto': False, 'riparto_registri': False, 'secondi': 676, 'picco_mib': 5072} istruzioni core più pieno 1727
+k320-p1 {'fpga': 1, 'k': 320, 'operazioni': 276982, 'vcpl_prima': 2255, 'vcpl_dopo': 2198, 'tenuto': True, 'riparto_registri': False, 'secondi': 618, 'picco_mib': 4904} istruzioni core più pieno 1475
+MISURA_ALBERO: uscita 99 (fermato dal tetto), 80 s, picco della memoria di tutti i processi insieme 10.25 GB, picco della macchina 10.72 GB (campioni ogni 0,2 s)

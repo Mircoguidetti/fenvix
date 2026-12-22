@@ -1,0 +1,33 @@
+operazioni 180621 -> 176816; registri 13607 -> 12474 (13181 bit tolti); memorie 775 -> 773
+operazioni tolte per tipo: mux 1100, concat 600, or 466, and 436, add 431, xor 324, extract 202, eq 90
+  160 dut/tile_prci_domain_#/tile_reset_domain_tile/dcache/data/data_arrays_#/data_arrays_#_ext/mem_#_#/ram_RW_#_r_en_pipe_#
+  147 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/input_unit_#_from_#/states_#_flow_vnet_id
+  62 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/util_ctr_#
+  62 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/fired_#
+  41 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/input_unit_#_from_#/salloc_outs_#_flit_flow_vnet_id
+  40 dut/tile_prci_domain_#/tile_reset_domain_tile/frontend/icache/data_arrays_#/data_arrays_#_#_ext/mem_#_#/ram_RW_#_r_en_pipe_#
+  40 dut/tile_prci_domain_#/tile_reset_domain_tile/ptw/data_#_#
+  32 dut/tile_prci_domain/tile_reset_domain_tile/dcache/data/data_arrays_#/data_arrays_#_ext/mem_#_#/ram_RW_#_r_en_pipe_#
+  27 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/input_unit_#_from_#/states_#_flow_egress_node
+  27 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/input_unit_#_from_#/states_#_flow_egress_node_id
+  24 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_#_x#_flit_#_b_flow_vnet_id
+  20 dut/tile_prci_domain_#/tile_reset_domain_tile/dcache/tag_array/tag_array_ext/mem_#_#/ram_RW_#_r_en_pipe_#
+  20 dut/tile_prci_domain_#/tile_reset_domain_tile/frontend/icache/tag_array/tag_array_#_ext/mem_#_#/ram_RW_#_r_en_pipe_#
+  19 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/ingress_unit_#_from_#/out_bundle_bits_flit_flow_vnet_id
+  17 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/debug_tsc
+  17 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/debug_sample
+  17 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/util_ctr
+  17 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/fired
+  17 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_x#_flit_#_b_flow_vnet_id
+  10 dut/tile_prci_domain_#/tile_reset_domain_tile/dcache/s#_req_dprv
+  10 dut/tile_prci_domain_#/tile_reset_domain_tile/dcache/s#_req_dv
+  10 dut/tile_prci_domain_#/tile_reset_domain_tile/core/ex_ctrl_rfs#
+  10 dut/tile_prci_domain_#/tile_reset_domain_tile/core/mem_ctrl_rxs#
+  10 dut/tile_prci_domain_#/tile_reset_domain_tile/core/mem_ctrl_rfs#
+  10 dut/tile_prci_domain_#/tile_reset_domain_tile/core/wb_ctrl_rxs#
+  10 dut/tile_prci_domain_#/tile_reset_domain_tile/core/wb_ctrl_rfs#
+  10 dut/tile_prci_domain_#/tile_reset_domain_tile/core/coreMonitorBundle_rd#val_REG
+  10 dut/tile_prci_domain_#/tile_reset_domain_tile/core/coreMonitorBundle_rd#val_REG_#
+  10 dut/tile_prci_domain_#/intsource_#/reg_#/reg_#
+  8 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/routers/input_unit_#_from_#/salloc_outs_#_flit_flow_egress_node
+righe 209439 -> 203363: tutte quelle che restano sono uguali

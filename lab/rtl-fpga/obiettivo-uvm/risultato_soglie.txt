@@ -1,0 +1,83 @@
+S minima, macchine e attesa, prezzo 0: 1.434
+S minima, macchine, attesa e prezzo medio: 2.203
+S minima, solo macchine, prezzo 0: 5.546
+S minima, solo macchine, prezzo medio: 13.599
+test di 4 ore, 64 core, 1 corsa per compilazione, prezzo medio: S minima lancio alle 9 2.5-2.6, media dei lanci 3.1-3.2
+test di 4 ore, lr10, 1 corsa per compilazione, prezzo medio: S minima lancio alle 9 3.0-4.6, media dei lanci 3.8-6.1
+test di 4 ore, lr10, 3 corse per compilazione, prezzo medio: S minima lancio alle 9 2.4-2.7, media dei lanci 2.9-3.3
+test di 8 ore, 64 core, 1 corsa per compilazione, prezzo medio: S minima lancio alle 9 2.4-2.4, media dei lanci 3.9-4.0
+test di 8 ore, lr10, 1 corsa per compilazione, prezzo medio: S minima lancio alle 9 2.6-3.1, media dei lanci 4.5-5.8
+test di 8 ore, lr10, 3 corse per compilazione, prezzo medio: S minima lancio alle 9 2.3-2.4, media dei lanci 3.8-4.1
+compilazione di lr10: 1.3-2.4 ore
+lancio lunedi alle 9, S 2.54, compilazione 2202 s, prezzo medio: conviene da 3.9 a 8.5 ore di Verilator, interruzioni 0
+lancio lunedi alle 9, S 2.54, compilazione 2711 s, prezzo medio: conviene da 4.9 a 8.4 ore di Verilator, interruzioni 0
+lancio lunedi alle 9, S 3.00, compilazione 2202 s, prezzo medio: conviene da 2.0 a 10.3 ore di Verilator, interruzioni 0
+lancio lunedi alle 9, S 3.00, compilazione 2711 s, prezzo medio: conviene da 2.5 a 10.1 ore di Verilator, interruzioni 0
+S 2.54, lancio lunedi alle 9, 64 core, 1 corsa per compilazione: conviene per ore di Verilator 3.9-8.5 / 4.9-8.4
+S 2.54, lancio lunedi alle 9, lr10, 1 corsa per compilazione: conviene per ore di Verilator nessuna / nessuna
+S 2.54, lancio lunedi alle 9, lr10, 3 corse per compilazione: conviene per ore di Verilator 2.8-8.8 / 5.3-8.3
+S 2.54, lancio lunedi alle 11, 64 core, 1 corsa per compilazione: conviene per ore di Verilator 3.9-6.2 / 4.9-6.0
+S 2.54, lancio lunedi alle 11, lr10, 1 corsa per compilazione: conviene per ore di Verilator nessuna / nessuna
+S 2.54, lancio lunedi alle 11, lr10, 3 corse per compilazione: conviene per ore di Verilator 2.8-6.4 / 5.3-5.9
+test di 4.0 ore, media dei lanci, prezzo medio: S minima 3.1-3.2
+test di 4.0 ore, media dei lanci, compilazione 2202 s: prezzo massimo a S 2.06 / 2.54 / 3.00: 3.4 / 12.6 / 21.6 $/h
+test di 8.0 ore, media dei lanci, prezzo medio: S minima 3.9-4.0
+test di 8.0 ore, media dei lanci, compilazione 2202 s: prezzo massimo a S 2.06 / 2.54 / 3.00: -3.3 / 3.0 / 9.4 $/h
+test di 16.5 ore, media dei lanci, prezzo medio: S minima 6.7-6.9
+test di 16.5 ore, media dei lanci, compilazione 2202 s: prezzo massimo a S 2.06 / 2.54 / 3.00: -10.1 / -8.3 / -5.8 $/h
+test di 24.0 ore, media dei lanci, prezzo medio: S minima 5.6-5.6
+test di 24.0 ore, media dei lanci, compilazione 2202 s: prezzo massimo a S 2.06 / 2.54 / 3.00: -3.4 / -0.5 / 2.3 $/h
+test di 53.0 ore, media dei lanci, prezzo medio: S minima 4.7-4.7
+test di 53.0 ore, media dei lanci, compilazione 2202 s: prezzo massimo a S 2.06 / 2.54 / 3.00: -3.4 / 3.7 / 8.9 $/h
+test di 86.5 ore, media dei lanci, prezzo medio: S minima 5.0-5.0
+test di 86.5 ore, media dei lanci, compilazione 2202 s: prezzo massimo a S 2.06 / 2.54 / 3.00: -3.9 / -1.0 / 2.1 $/h
+test di 151.0 ore, media dei lanci, prezzo medio: S minima 5.2-5.2
+test di 151.0 ore, media dei lanci, compilazione 2202 s: prezzo massimo a S 2.06 / 2.54 / 3.00: -3.5 / 0.8 / 4.4 $/h
+durata minima del test a S 2.5, compilazione compresa: 4.3-5.5 ore di Verilator
+durata minima del test a S 3.0, compilazione compresa: 1.9-2.4 ore di Verilator
+quota del banco sopra cui S 5.546 si puo raggiungere contro il banco di oggi, k 3: 0.459
+k 3.00, banco 20%: a segnali S 2.14, tetto con motore infinito 5.00
+  viaggio 0.0 us per ciclo, S 2.203: R contro il banco di oggi 1.07; contro gli stessi pacchetti 1.13
+  viaggio 0.0 us per ciclo, S 5.546: R contro il banco di oggi impossibile; contro gli stessi pacchetti impossibile
+  viaggio 2.5 us per ciclo, S 2.203: R contro il banco di oggi 1.19; contro gli stessi pacchetti 1.40
+  viaggio 2.5 us per ciclo, S 5.546: R contro il banco di oggi impossibile; contro gli stessi pacchetti impossibile
+  viaggio 10.0 us per ciclo, S 2.203: R contro il banco di oggi 1.77; contro gli stessi pacchetti 4.90
+  viaggio 10.0 us per ciclo, S 5.546: R contro il banco di oggi impossibile; contro gli stessi pacchetti impossibile
+k 3.00, banco 50%: a segnali S 1.50, tetto con motore infinito 2.00
+  viaggio 0.0 us per ciclo, S 2.203: R contro il banco di oggi 1.74; contro gli stessi pacchetti 4.53
+  viaggio 0.0 us per ciclo, S 5.546: R contro il banco di oggi 36.67; contro gli stessi pacchetti impossibile
+  viaggio 2.5 us per ciclo, S 2.203: R contro il banco di oggi 1.81; contro gli stessi pacchetti 5.61
+  viaggio 2.5 us per ciclo, S 5.546: R contro il banco di oggi 244.10; contro gli stessi pacchetti impossibile
+  viaggio 10.0 us per ciclo, S 2.203: R contro il banco di oggi 2.08; contro gli stessi pacchetti 19.59
+  viaggio 10.0 us per ciclo, S 5.546: R contro il banco di oggi impossibile; contro gli stessi pacchetti impossibile
+k 3.00, banco 90%: a segnali S 1.07, tetto con motore infinito 1.11
+  viaggio 0.0 us per ciclo, S 2.203: R contro il banco di oggi 2.14; contro gli stessi pacchetti 40.76
+  viaggio 0.0 us per ciclo, S 5.546: R contro il banco di oggi 6.12; contro gli stessi pacchetti impossibile
+  viaggio 2.5 us per ciclo, S 2.203: R contro il banco di oggi 2.15; contro gli stessi pacchetti 50.45
+  viaggio 2.5 us per ciclo, S 5.546: R contro il banco di oggi 6.22; contro gli stessi pacchetti impossibile
+  viaggio 10.0 us per ciclo, S 2.203: R contro il banco di oggi 2.19; contro gli stessi pacchetti 176.27
+  viaggio 10.0 us per ciclo, S 5.546: R contro il banco di oggi 6.54; contro gli stessi pacchetti impossibile
+viaggio 0.0 us per ciclo: motore minimo per S 2.203 contro gli stessi pacchetti 2.203
+viaggio 2.5 us per ciclo: motore minimo per S 2.203 contro gli stessi pacchetti 2.322
+viaggio 10.0 us per ciclo: motore minimo per S 2.203 contro gli stessi pacchetti 2.768
+viaggio 0.0 us per ciclo: motore minimo per S 2.450 contro gli stessi pacchetti 2.450
+viaggio 2.5 us per ciclo: motore minimo per S 2.450 contro gli stessi pacchetti 2.597
+viaggio 10.0 us per ciclo: motore minimo per S 2.450 contro gli stessi pacchetti 3.170
+k 2.6, banco 20%, viaggio 0 / 2.5 / 10.0: S a R 4 contro gli stessi pacchetti 2.38 / 2.26 / 1.97; R per S 2.450 6.28 / 397.92 / impossibile
+k 2.6, banco 50%, viaggio 0 / 2.5 / 10.0: S a R 4 contro gli stessi pacchetti 1.97 / 1.90 / 1.72; R per S 2.450 25.13 / 1591.66 / impossibile
+k 2.6, banco 60%, viaggio 0 / 2.5 / 10.0: S a R 4 contro gli stessi pacchetti 1.81 / 1.76 / 1.61; R per S 2.450 37.70 / 2387.49 / impossibile
+k 3.0, banco 20%, viaggio 0 / 2.5 / 10.0: S a R 4 contro gli stessi pacchetti 2.68 / 2.54 / 2.17; R per S 2.450 1.98 / 2.86 / impossibile
+k 3.0, banco 50%, viaggio 0 / 2.5 / 10.0: S a R 4 contro gli stessi pacchetti 2.14 / 2.06 / 1.85; R per S 2.450 7.91 / 11.46 / impossibile
+k 3.0, banco 60%, viaggio 0 / 2.5 / 10.0: S a R 4 contro gli stessi pacchetti 1.94 / 1.88 / 1.72; R per S 2.450 11.86 / 17.19 / impossibile
+banco 20%, viaggio 0 / 2.5 us: motore minimo per S 2.450 con R 4 contro gli stessi pacchetti 2.69 / 2.87
+banco 50%, viaggio 0 / 2.5 us: motore minimo per S 2.450 con R 4 contro gli stessi pacchetti 3.84 / 4.22
+lr10, 1 corsa, S 2.54: compilazione compresa siamo in pari nel tempo a 1.8 / 3.4 ore di Verilator
+lr10, 1 corsa, S 2.06: compilazione compresa siamo in pari nel tempo a 2.1 / 4.1 ore di Verilator
+simulatore a pagamento a 1 core sul test da 8 ore di lr10, q1 1.09 / 3.20 / 24.26: 151.2 / 51.5 / 6.8 ore, solo chip
+S 2.68, lancio lunedi alle 9, lr10, 1 corsa, compilazione 4756 s: conviene per ore di Verilator 6.2-8.1
+S 2.68, lancio lunedi alle 9, lr10, 1 corsa, compilazione 8729 s: conviene per ore di Verilator nessuna
+test di 4 ore, media dei lanci, compilazione 2711 s: prezzo massimo a S 2.54 / 3.00: 10.5 / 19.0 $/h
+test di 8 ore, media dei lanci, compilazione 2711 s: prezzo massimo a S 2.54 / 3.00: 2.1 / 8.4 $/h
+test da 24 a 151 ore, ogni mezz ora, media dei lanci, prezzo medio: S minima 4.6-5.6
+test da 24 a 151 ore, ogni mezz ora, media dei lanci, compilazione 2202 s: prezzo massimo a S 2.54 da -2.0 a 5.3 $/h
+test da 24 a 151 ore, ogni mezz ora, media dei lanci, compilazione 2202 s: prezzo massimo a S 3.00 da 1.6 a 9.1 $/h

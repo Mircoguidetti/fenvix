@@ -1,0 +1,20 @@
+operazioni 180621 (di cui costanti 1890); ingressi 21; uscite 20; core (istanze tile_prci_domain) 6
+operazioni per tipo: and 41235, mux 36262, or 28858, extract 25749, xor 15318, concat 11364, eq 9995, ne 3638, const 1890, add 1677, repl 1177, sub 1118, memr 796, shru 434, ult 350, shl 300, uge 114, ugt 94, shrs 90, slt 72, sgt 60, mul 30
+registri: numero 13607, bit 114884, parole 17608, stretti 11714, da 1 bit 6404, interni 0, contatori A2 0
+registri per larghezza (i 12 più frequenti): 1 bit 6404, 3 bit 1358, 5 bit 1325, 2 bit 1228, 41 bit 444, 13 bit 354, 4 bit 352, 9 bit 301, 64 bit 292, 32 bit 204, 27 bit 186, 8 bit 152
+memorie: numero 775, piccole 469, parole 198609, parole piccole 8145
+memorie più grandi: dut/subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/bankedStore/cc_banks_3/cc_banks_0_ext/mem_0_0/ram 2048x64 = 8192 parole; dut/subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/bankedStore/cc_banks_2/cc_banks_0_ext/mem_0_0/ram 2048x64 = 8192 parole; dut/subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/bankedStore/cc_banks_1/cc_banks_0_ext/mem_0_0/ram 2048x64 = 8192 parole; dut/subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/bankedStore/cc_banks_0/cc_banks_0_ext/mem_0_0/ram 2048x64 = 8192 parole; dut/tile_prci_domain_5/tile_reset_domain_tile/frontend/icache/data_arrays_1/data_arrays_0_0_ext/mem_0_3/ram 512x32 = 1024 parole
+  registri in core (tile_prci_domain*): numero 7800, parole 10908, stretti 6186, da 1 bit 3930
+  registri in subsystem_sbus: numero 5135, parole 5959, stretti 4884, da 1 bit 2085
+  registri in subsystem_l2_wrapper: numero 544, parole 595, stretti 524, da 1 bit 314
+  registri in subsystem_cbus: numero 64, parole 73, stretti 59, da 1 bit 32
+  registri in subsystem_pbus: numero 42, parole 51, stretti 39, da 1 bit 21
+  registri in intsource: numero 13, parole 13, stretti 13, da 1 bit 13
+  registri in subsystem_mbus: numero 6, parole 6, stretti 6, da 1 bit 6
+  registri in prci_ctrl_domain: numero 3, parole 3, stretti 3, da 1 bit 3
+  memorie in subsystem_sbus: numero 388, piccole 388, parole 5167
+  memorie in core (tile_prci_domain*): numero 336, piccole 42, parole 158724
+  memorie in subsystem_l2_wrapper: numero 38, piccole 26, parole 34569
+  memorie in subsystem_cbus: numero 7, piccole 7, parole 75
+  memorie in subsystem_pbus: numero 4, piccole 4, parole 48
+  memorie in subsystem_mbus: numero 2, piccole 2, parole 26

@@ -151,6 +151,36 @@ def m_alfa_ignorato(v):           # alfa dato non usato per d0 (08b B1)
     return comp
 
 
+def m_next_se_stesso(v):          # non_accettati salta i registri il cui next è sé stessi (10b M1)
+    def na(f, contatori):
+        ids = {i for i, d in f.regs.items() if d['nome'] in contatori}
+        no = {i for i in ids if f.regs[i]['interno']}
+        no |= {d['next'] for i0, d in f.regs.items() if d['next'] in ids and d['next'] != i0}
+        no |= {x for _n, x in f.uscite if x in ids}
+        for d in f.mems.values():
+            for w in d['scritture']:
+                no |= ids & set(w)
+        return {f.regs[i]['nome'] for i in no}
+    return na
+
+
+def m_riservati_anche_f1(v):      # anticipa/ riservato anche con F = 1 (10b B2)
+    def comp(f, F, *, pacchi=False, **kw):
+        if pacchi and F == 1 and any(d['nome'].startswith('anticipa/') for d in f.regs.values()):
+            raise CP.ErrorePacchi('mutante: anticipa/ riservato anche con F 1')
+        return v(f, F, pacchi=pacchi, **kw)
+    return comp
+
+
+def m_fpga_pacco_sbagliato(v):    # info['pacchi']['fpga_pacco'] guastato (12b B2)
+    def comp(f, F, *, pacchi=False, **kw):
+        doc, prog, info = v(f, F, pacchi=pacchi, **kw)
+        if pacchi and info['pacchi']['fpga_pacco']:
+            info['pacchi']['fpga_pacco'] = {p: (q + 1) % max(F, 2) for p, q in info['pacchi']['fpga_pacco'].items()}
+        return doc, prog, info
+    return comp
+
+
 def m_tutti(v):
     return lambda f, contatori: set(contatori)
 
@@ -223,6 +253,9 @@ MUTANTI = [
     ('nomi fuori regola non ignorati', CP, 'bus_ignorati', m_fuori_regola_non_ignorati),
     ('contatori interni accettati', CP, 'non_accettati', m_interni_accettati),
     ('alfa ignorato', CP, 'compila_fpga_pacchi', m_alfa_ignorato),
+    ('next = sé stesso accettato', CP, 'non_accettati', m_next_se_stesso),
+    ('anticipa/ riservato anche con F 1', CP, 'compila_fpga_pacchi', m_riservati_anche_f1),
+    ('fpga_pacco di info sbagliato', CP, 'compila_fpga_pacchi', m_fpga_pacco_sbagliato),
 ]
 
 

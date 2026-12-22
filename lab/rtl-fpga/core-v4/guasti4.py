@@ -100,6 +100,7 @@ GUASTI = {
     'j fermo': (S, "if (chiude) j <= j + 1;", ""),
     'apertura prima del tempo': (S, "assign j_ap_su = r_j[DP-1]", "assign j_ap_su = chiude"),
     'scolo: non aspetta la pipeline': (S, "s_cnt <= 16'(NSCOLO)", "s_cnt <= 16'd0"),
+    'scolo: non aspetta la raccolta': (S, "racc_vuota && cons_ferma", "cons_ferma"),
     'scolo: non aspetta la consegna': (S, "racc_vuota && cons_ferma", "racc_vuota"),
     'scolo: non aspetta gli stati': (S, "cons_ferma && attesi == 0", "cons_ferma"),
     'conti del credito letti sbagliati': (S, "assign v_n = viaggio[v_l]", "assign v_n = occupati[v_l] + 3'd1"),
@@ -108,9 +109,15 @@ GUASTI = {
     'raccolta: `quando` compreso': (R, "ta > p_quando", "ta >= p_quando"),
     'raccolta: non aspetta il periodo': (R, "(rel == 0 && ta > p_quando)", "rel == 0"),
     'raccolta: Vcycle fermo': (R, "if (parte && finale) kw <= kw + 1;", ""),
-    'raccolta: il valore non esce': (R, "x_togli[n] = 1'b1", "x_togli[n] = 1'b0"),
-    'raccolta: esce sempre': (R, " && pu[45 + 18*i]) x_togli", ") x_togli"),
-    'raccolta: parola spostata': (R, "a_cp[i] <= pu[46 + 18*i +: 5]", "a_cp[i] <= pu[46 + 18*i +: 5] ^ 5'd1"),
+    'raccolta: il valore non esce': (R, "togli[1][n] <= 1'b1", "togli[1][n] <= 1'b0"),
+    'raccolta: ritorno dei valori un ciclo prima': (R, "passo[d] <= passo[d-1]", "passo[d] <= passo[d-1 - 32'(d == 2 * DT)]"),
+    'raccolta: vuota con un passo in viaggio': (R, "!in_viaggio && !a_v", "!a_v"),
+    'raccolta: reset della riga che manca': (R, "fr <= '0; riga <= '0; tx_v", "fr <= '0; tx_v"),
+    'raccolta: fila dei lotti corta': (R, "FB = LB + 2", "FB = LB"),
+    'raccolta: riga a 3 bit': (R, "p_riga = pu[29:22]", "p_riga = {5'b0, pu[24:22]}"),
+    'raccolta: lotto a 4 bit': (R, "p_lotto = pu[16 +: LB]", "p_lotto = LB'(pu[16 +: 4])"),
+    'raccolta: esce sempre': (R, " && pu[45 + 18*i]) togli", ") togli"),
+    'raccolta: parola spostata': (R, "a_cp[i] <= p.corsie[18*i + 13 +: 5]", "a_cp[i] <= p.corsie[18*i + 13 +: 5] ^ 5'd1"),
     'raccolta: riga 0 sempre': (R, "inizio[a_lotto] + HB'(a_riga)", "inizio[a_lotto]"),
     'raccolta: una copia sola': (R, "a_giro ? 2'd0 : copia[a_lotto] + 2'd1;\n      inizio[a_lotto] <= a_giro ?", "2'd0;\n      inizio[a_lotto] <= 1'b1 ?"),
     'raccolta: copie oltre Q': (R, "+ 3'd1 == q_max", "+ 3'd1 > q_max"),
@@ -128,8 +135,8 @@ GUASTI = {
     'consegna: apre gli ingressi un periodo dopo': (K, "|| (d_k == 1 && s_tipo != T_STATO)", ""),
     'consegna: k senza giro': (K, "aperto = d_k[31] || d_k == 0 ||", "aperto = sc[31:0] <= j_ap ||"),
     'consegna: copia sbagliata': (K, "c_copia <= sc[0] ^ (s_tipo == T_STATO)", "c_copia <= sc[0]"),
-    'consegna: non riguarda chi aspetta (j)': (K, "avvio_q || j_ap_su", "avvio_q"),
-    'consegna: non riguarda chi aspetta (stato, avvio)': (K, "stato != stato_q || avvio_q || j_ap_su", "j_ap_su"),
+    'consegna: non riguarda chi aspetta (j)': (K, "stato != stato_q || j_ap_su", "stato != stato_q"),
+    'consegna: non riguarda chi aspetta (stato, avvio)': (K, "stato != stato_q || j_ap_su", "j_ap_su"),
     'consegna: il posto non si libera': (K, "assign esce = butta || entra", "assign esce = butta"),
     'consegna: un passo in meno': (K, "restano <= (s_passi == 0) ? 16'd1 : s_passi", "restano <= (s_passi <= 1) ? 16'd1 : s_passi - 16'd1"),
     'consegna: posto spostato': (K, "e2_posto[i] <= pu[22 + 28*i +: 11]", "e2_posto[i] <= pu[22 + 28*i +: 11] ^ 11'd1"),
@@ -144,6 +151,34 @@ GUASTI = {
     'credito reso due volte': (K, "{2'b0, butta && sl == LB'(i)} +", "{2'b0, esce && sl == LB'(i)} +"),
     'credito perso se la porta non è pronta': (K, "else if (!cr_v || cr_pronto) begin", "else begin"),
     'credito al lotto sbagliato': (K, "cr_lotto <= d_capo[cc[LB-1:0]][23:8]", "cr_lotto <= d_capo[cc[LB-1:0]][23:8] ^ 16'd1"),
+    'consegna: riga in arrivo a 3 bit': (K, "HB'(i_riga)] <=", "HB'(i_riga[2:0])] <="),
+    'consegna: lotto a 4 bit': (K, "i_l <= rx_lotto[LB-1:0]", "i_l <= LB'(rx_lotto[3:0])"),
+    'consegna: lotto senza posti': (K, "!e1.ferm && !e1.vuoto && pu", "!e1.ferm && pu"),
+    # ------------------------------------------------ limiti e misure
+    'memoria: 6 bit di indirizzo': (C, "mem[m_wa[WB-1:0]] <= m_wd", "mem[WB'(m_wa[5:0])] <= m_wd"),
+    'programma: 10 bit di pc': (C, "h_off[PB-1:0] : pc[PB-1:0]]", "h_off[PB-1:0] : PB'(pc[9:0])]"),
+    'NOP a 12 bit': (C, "prossima.w[47:32] : 16'd1", "16'(prossima.w[43:32]) : 16'd1"),
+    'memoria: V[a] a 6 bit': (C, "wire  [15:0] ind = {1'b0, s1_base} + rd0[15:0]", "wire  [15:0] ind = {1'b0, s1_base} + {10'b0, rd0[5:0]}"),
+    'N a 6 bit': (S, "(n_corsa + 1 == n_vcycle)", "(6'(n_corsa + 1) == n_vcycle[5:0])"),
+    'N a 16 bit': (S, "(n_corsa + 1 == n_vcycle)", "(16'(n_corsa + 1) == n_vcycle[15:0])"),
+    'raccolta: 2.048 passi': (R, "pw[i*64 +: 64] <= tr[ir_n];", "pw[i*64 +: 64] <= tr[RB'(ir_n[10:0])];"),
+    'consegna: 1.024 passi': (K, "pw[i*64 +: 64] <= tc[ip];", "pw[i*64 +: 64] <= tc[RB'(ip[9:0])];"),
+    'raccolta: fine del periodo e ultimo passo insieme': (R, "rel <= rel + (atterra_fine ? 3'sd1 : 3'sd0) - ((parte && finale) ? 3'sd1 : 3'sd0);",
+                                                          "rel <= atterra_fine ? rel + 3'sd1 : rel - ((parte && finale) ? 3'sd1 : 3'sd0);"),
+    'raccolta: quando a 12 bit': (R, "p_quando = pu[15:0]", "p_quando = {4'b0, pu[11:0]}"),
+    'host: maschera riletta sbagliata': (M, "5'd8: q_reg <= 64'(maschera);", "5'd8: q_reg <= 64'(vcpl);"),
+    'host: ciclo riletto sbagliato': (M, "5'd4: q_reg <= 64'(t);", "5'd4: q_reg <= 64'(vcpl);"),
+    'host: ingressi fermi riletti sbagliati': (M, "5'd10: q_reg <= 64'(fermi);", "5'd10: q_reg <= 64'(!fermi);"),
+    'agenda: ciclo a 10 bit': (S, "voce[15:0] == t;", "{6'b0, voce[9:0]} == t;"),
+    'coda degli XSEND da 256': (C, "xf[x_w[XB-1:0]] <= vu[15:0];", "xf[XB'(x_w[7:0])] <= vu[15:0];"),
+    'consegna: primo passo a 8 bit': (K, "ip <= sf[28 +: RB];", "ip <= RB'(sf[28 +: 8]);"),
+    'periodo a 12 bit': (S, "t == vcpl - 1'b1", "t[11:0] == vcpl[11:0] - 1'b1"),
+    'core senza memoria che dice di averla': (C, "MEM ? 64'(W) : '0", "64'(W)"),
+    'NOP oltre la fine del periodo non segnalato': (C, "(av && fine && !fine_testa) || ", ""),
+    'reset dei crediti che manca': (S, "if (rst) begin pronti[i] <= '0; occupati[i] <= '0; viaggio[i] <= '0; end", "if (rst) begin pronti[i] <= '0; occupati[i] <= '0; end"),
+    'reset dello stato che manca': (S, "stato <= FERMO; j <= '0;", "j <= '0;"),
+    'reset della consegna che manca': (K, "if (rst) begin quanti[i] <= '0; chiuso[i] <= 1'b0; end", "if (rst) chiuso[i] <= 1'b0;"),
+    'reset dei crediti da rendere che manca': (K, "deve[i] <= rst ? 3'd0 : deve[i]", "deve[i] <= deve[i]"),
     # ------------------------------------------------ macchina, porta dell'host, errori
     'host: scrive i core in corsa': (M, "h_req && !macch && !attivo", "h_req && !macch"),
     'host: scrive i registri in corsa': (M, "h_req && macch && h_we && !attivo", "h_req && macch && h_we"),
@@ -168,19 +203,20 @@ GUASTI = {
 #   XRCV con la parità `par` al posto di `s1_par`: diverse solo se una XRCV è emessa nell'ultimo ciclo del periodo, e il
 #   contratto lo vieta (t + L <= VCPL). `s1_par` servirà con V = 2, dove si può;
 #   f_v non azzerato all'avvio: con V = 1 la parola di ogni Vcycle chiuso è già stata tolta, e in scolo le fermate si buttano;
-#   lo scolo che non aspetta la raccolta: prima di un'altra corsa l'host aspetta tutte le uscite e tutte le FPGA ferme (ISA §5.6),
-#   e ogni FPGA ferma ha già ricevuto fermate e stati: la raccolta di chiunque è già vuota. Il controllo resta come difesa.
+#   agenda confrontata a 10 bit con `t` a 10 bit: si ferma anche altre volte, mai troppo tardi. I valori non cambiano, ci sono più pause.
 # prove di ogni guasto, dalla più rapida: circuiti e densi piccoli, poi le dirette
-PICCOLE = [(P.caso_circuito, (s, P.CONF[0]), {}) for s in range(20)] + [(P.caso_denso, (s, P.CONF[0]), {}) for s in range(8)]
-SECONDE = [(P.caso_partenza, (s, P.CONF[0], j, c), {}) for s, (j, c) in enumerate([(7, 65533), (2 ** 32 - 5, 65535), (2 ** 32 - 1, 7)])] + \
-          [(P.caso_ricarica, (0, P.CONF[0]), {}), (P.caso_comandi, (0, P.CONF[0]), {}), (P.caso_comandi, (1, P.CONF[0]), {})] + \
-          [(P.caso_ingressi, (s, P.CONF[0], s % 4 == 0), {}) for s in range(16)] + [(P.caso_uscite, (s, P.CONF[0]), {}) for s in range(16)] + [(P.caso_senza_pause, (s, P.CONF[0]), {}) for s in range(6)] + \
-          [(P.caso_corto, (0, P.CONF[0], q), {}) for q in (1, 2, 5)] + [(P.caso_rifiuti, (0, P.CONF[0]), {})]
-TERZE = [(P.caso_denso, (s, P.CONF[1]), {}) for s in range(16)] + [(P.caso_ingressi, (s, P.CONF[1], s % 2 == 0), {}) for s in range(8)] + \
-        [(P.caso_senza_pause, (s, P.CONF[1]), {}) for s in range(6)] + [(P.caso_corto, (1, P.CONF[1], q), {}) for q in (1, 2, 3, 5)]
-QUARTE = [(P.caso_denso, (s, P.CONF[2]), {}) for s in range(12)] + \
-         [(P.caso_errori, (1, P.CONF[3], q), {}) for q in ('x', 'y', 'arrivi', 'vuota', 'piena', 'secca', 'arrivo')]
-PROVE = PICCOLE + SECONDE + TERZE + QUARTE
+C0, C1, C2, C3 = P.CONF[:4]
+PROVE = [(P.caso_circuito, (s, C0), {}) for s in range(20)] + [(P.caso_denso, (s, C0), {}) for s in range(8)]
+PROVE += [(P.caso_partenza, (s, C0, j, c), {}) for s, (j, c) in enumerate([(7, 65533), (2 ** 32 - 5, 65535), (2 ** 32 - 1, 7)])]
+PROVE += [(P.caso_ricarica, (s, C0), {}) for s in range(3)] + [(P.caso_comandi, (s, C0), {}) for s in range(2)]
+PROVE += [(P.caso_ingressi, (s, C0, s % 4 == 0), {}) for s in range(16)] + [(P.caso_uscite, (s, C0), {}) for s in range(16)]
+PROVE += [(P.caso_senza_pause, (s, C0), {}) for s in range(6)] + [(P.caso_corto, (0, C0, q), {}) for q in (1, 2, 5)]
+PROVE += [(P.caso_anticipo, (s, C0), {}) for s in range(5)] + [(P.caso_partenza_piena, (0, C0), {}), (P.caso_rifiuti, (0, C0), {})]
+PROVE += [(f, a, {}) for f, a in P.LIMITE if f not in (P.limite_memoria, P.limite_indice, P.limite_righe, P.limite_tabelle)]
+PROVE += [(P.caso_denso, (s, C1), {}) for s in range(16)] + [(P.caso_ingressi, (s, C1, s % 2 == 0), {}) for s in range(8)]
+PROVE += [(P.caso_senza_pause, (s, C1), {}) for s in range(6)] + [(P.caso_corto, (1, C1, q), {}) for q in (1, 2, 3, 5)] + [(P.caso_uscite, (s, C1), {}) for s in range(6)]
+PROVE += [(P.caso_errori, (1, C3, q), {}) for q in ('x', 'y', 'arrivi', 'vuota', 'lunga', 'piena', 'secca', 'arrivo')] + [(P.limite_righe, (), {}), (P.limite_tabelle, (), {})]
+PROVE += [(P.caso_denso, (s, C2), {}) for s in range(12)] + [(P.limite_memoria, (32768,), {}), (P.limite_indice, (), {}), (P.caso_denso, (0, P.SENZA), {})]
 
 
 def sorgente(nome):
@@ -204,6 +240,7 @@ def uno(nome):
                 with open(os.path.join(rtl4.RTL, file), 'w') as f:
                     f.write(testo)
             rtl4._LIB.clear()
+            P.VALIDA = nome is None                             # una volta sola: i programmi sono uguali per tutti i guasti
             for f, arg, kw in PROVE:
                 try:
                     f(*arg, **kw)

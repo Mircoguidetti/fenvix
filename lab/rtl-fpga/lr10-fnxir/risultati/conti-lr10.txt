@@ -1,0 +1,6 @@
+operazioni per core: 266 core per FPGA 1153, 320 959, 420 730, 504 609
+porte per operazione 8.15, istruzioni x86 per operazione 2.09
+parole: stimate 115794, misurate 22233, 5.2 volte meno
+stretti 73% delle parole; impacchettati 8256 (63% in meno), minimo 7672
+coppie: byte dello scrittore più carico 14336 (FPGA 1), del lettore più carico 37824 (FPGA 0, 85% delle parole), medio 5744
+pacchi_a: byte dello scrittore più carico 3456 (FPGA 1), del lettore più carico 13312 (FPGA 0, 79% delle parole), medio 2232

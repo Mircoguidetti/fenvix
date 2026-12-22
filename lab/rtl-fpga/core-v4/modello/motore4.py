@@ -135,6 +135,8 @@ class Macchina(MV.Macchina):
         self.buf = (ctypes.c_uint16 * (1 + max([len(x['voci']) for x in self.p.lotti], default=0)))()
         self.voci_ing = [z['ingresso'] for x in self.p.lotti if x['tipo'] == 'ingresso' for z in x['voci']]
         self.lotti_usc = [(i, [tuple(z['uscita']) for z in x['voci']]) for i, x in enumerate(self.p.lotti) if x['tipo'] == 'uscita']
+        for nome in self.p.registri:                            # ISA §8, come nel modello Python: padrone, copie e cassette
+            MV.Macchina.leggi_registro(self, nome)              # partono dallo stesso valore
 
     def __del__(self):
         if getattr(self, 'm', None):
