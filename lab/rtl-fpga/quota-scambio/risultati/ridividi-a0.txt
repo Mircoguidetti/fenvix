@@ -1,0 +1,8 @@
+FPGA 0, km1 di A2 4820: urgenti 36453 su 275980; per core al più 397 (media 380); carico al più 2969 (media 2875); km1 7535 (solo urgenti 1784); secondi 17 + 30 + 8
+FPGA 1, km1 di A2 4510: urgenti 29834 su 276694; per core al più 321 (media 311); carico al più 2982 (media 2882); km1 6107 (solo urgenti 1376); secondi 14 + 27 + 9
+FPGA 2, km1 di A2 4522: urgenti 23949 su 261327; per core al più 257 (media 249); carico al più 2821 (media 2722); km1 6305 (solo urgenti 1509); secondi 11 + 25 + 19
+FPGA 3, km1 di A2 4610: urgenti 64524 su 259212; per core al più 695 (media 672); carico al più 2786 (media 2700); km1 7520 (solo urgenti 2477); secondi 47 + 27 + 10
+FPGA 4, km1 di A2 4717: urgenti 30597 su 274142; per core al più 333 (media 319); carico al più 2963 (media 2856); km1 7182 (solo urgenti 1693); secondi 13 + 25 + 8
+FPGA 5, km1 di A2 4478: urgenti 27929 su 277520; per core al più 299 (media 291); carico al più 2984 (media 2891); km1 6112 (solo urgenti 1430); secondi 12 + 31 + 8
+FPGA 6, km1 di A2 4632: urgenti 30256 su 271083; per core al più 327 (media 315); carico al più 2920 (media 2824); km1 6739 (solo urgenti 1772); secondi 13 + 24 + 9
+FPGA 7, km1 di A2 4463: urgenti 24337 su 263291; per core al più 261 (media 254); carico al più 2838 (media 2743); km1 6310 (solo urgenti 1498); secondi 10 + 23 + 7

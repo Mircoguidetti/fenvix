@@ -10,7 +10,7 @@ Passi:
      a) "stesso padrone e stessi lettori": tutti i bit dei valori con la stessa FPGA padrona e lo stesso insieme di FPGA
         che li leggono, 16 per parola;
      b) "per coppia": tutti i bit da una FPGA a un'altra, 16 per parola (serve un pacco diverso per ogni destinazione);
-        contando anche i valori larghi (bit in tutto / 16) è il minimo per qualunque impacchettamento senza comprimere;
+        contando anche i valori larghi (bit in tutto / 16) è il minimo se i registri viaggiano interi, senza comprimere;
   5. --tsv: un valore che attraversa per riga (nome, larghezza, padrone, lettori);
   6. con --k: compilazione, VCPL e, se compila, la stessa uscita di misura.py che legge conto/otto.py --matrice.
 Uso (python di strumenti/venv): python -I misura_lr10.py FNX --divisione D.pkl --uscita U.txt [--tsv T.tsv] [--k K] [--seme 1]

@@ -1,0 +1,25 @@
+calcolo senza scambio: A2 4605, con queste divisioni 3826 [3717, 3601, 3420, 3620, 3532, 3576, 3826, 3622]; 17 s
+   X 1250: al più 3 lotti per coppia (70 in tutto): P 4163
+   X 1250: al più 6 lotti per coppia (91 in tutto): P 4163
+   X 1250: un lotto per coppia P 4163; un lotto per parola P 4217
+X 1250: P 4163; 106 lotti (di parole non lette 50), al più 14 in uscita e 14 in arrivo; calcolo per FPGA [4002, 3873, 3547, 4161, 3605, 3910, 3850, 3740]; registri di rete 196; 53 s
+   X 2200: al più 3 lotti per coppia (140 in tutto): P 4187
+   X 2200: al più 6 lotti per coppia (247 in tutto): P 4212
+   X 2200: un lotto per coppia P 4590; un lotto per parola P 4194
+X 2200: P 4187; 190 lotti (di parole non lette 50), al più 28 in uscita e 26 in arrivo; calcolo per FPGA [3947, 4050, 3705, 4166, 3525, 3948, 3833, 3831]; registri di rete 196; 87 s
+   X 3150: al più 3 lotti per coppia (168 in tutto): P 5588
+   X 3150: al più 6 lotti per coppia (336 in tutto): P 5232
+   X 3150: un lotto per coppia P 5536; un lotto per parola P 5115
+X 3150: P 5232; 386 lotti (di parole non lette 50), al più 49 in uscita e 49 in arrivo; calcolo per FPGA [4077, 4205, 4126, 5213, 4160, 4164, 4442, 4152]; registri di rete 189; 119 s
+   X 4000: al più 3 lotti per coppia (168 in tutto): P 6409
+   X 4000: al più 6 lotti per coppia (336 in tutto): P 6196
+   X 4000: un lotto per coppia P 6385; un lotto per parola P 5974
+   FPGA 3: core [77] con troppi registri di rete; margine 400: 307, P 6196
+   FPGA 3: core [77] con troppi registri di rete; margine 200: 300, P 6196
+   FPGA 3: core [77] con troppi registri di rete; margine 100: 243, P 6196
+X 4000: P 6196; 386 lotti (di parole non lette 50), al più 49 in uscita e 49 in arrivo; calcolo per FPGA [5087, 5120, 5143, 6188, 5168, 5152, 5458, 5158]; registri di rete 243; 150 s
+calcolo: istruzioni nel core più carico 3178, cammino più lungo 1871
+X 1250: nessun calendario sotto 3178 (decide il calcolo)
+X 2200: nessun calendario sotto 3707 (giro di 3 parole fra le FPGA)
+X 3150: nessun calendario sotto 4657 (giro di 3 parole fra le FPGA)
+X 4000: nessun calendario sotto 5507 (giro di 3 parole fra le FPGA)

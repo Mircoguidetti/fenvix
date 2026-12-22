@@ -1,0 +1,73 @@
+fnx_sha cc58e7341675cf68bb8eda42c31f875b14f018fceda70bd49d909c1e8d2b54de
+operazioni 1470854
+seme 1
+metodo kahypar
+km1 113542.0
+vertici 78669
+vertice_piu_grande 22914
+letture_anticipate 258 su 1457
+operazioni_dopo_catene_e_letture 1504983
+operazioni_fpga 202818 198228 189641 203541 202711 197639 197850 191229
+operazioni_con_copie 1583657
+valori_che_attraversano 4671
+di_cui_stretti 4377
+di_cui_da_1_bit 3981
+parole_scambiate 34865
+parole_stretti 25995
+parole_contatori_A2 15694
+parole_se_stretti_impacchettati_a 10935
+gruppi_a 33
+parole_se_stretti_impacchettati_per_coppia_b 10926
+parole_minimo_senza_comprimere 10102
+coppie_da_0 0 432 261 356 261 261 270 261
+coppie_da_1 353 0 252 292 252 252 260 252
+coppie_da_2 292 292 0 332 292 292 300 292
+coppie_da_3 2544 2539 2539 0 2543 2539 2545 2539
+coppie_da_4 272 272 272 317 0 416 332 272
+coppie_da_5 265 265 265 305 313 0 273 265
+coppie_da_6 631 631 631 671 645 631 0 631
+coppie_da_7 335 335 335 376 335 335 344 0
+pacchi_a_da_0 0 281 141 171 141 141 142 141
+pacchi_a_da_1 188 0 134 137 134 134 135 134
+pacchi_a_da_2 136 136 0 139 136 136 137 136
+pacchi_a_da_3 375 375 375 0 375 375 375 375
+pacchi_a_da_4 150 150 150 154 0 273 174 150
+pacchi_a_da_5 135 135 135 138 178 0 136 135
+pacchi_a_da_6 279 279 279 282 289 279 0 279
+pacchi_a_da_7 148 148 148 152 148 148 149 0
+pacchi_b_da_0 0 281 141 171 141 141 142 141
+pacchi_b_da_1 187 0 134 137 134 134 134 134
+pacchi_b_da_2 136 136 0 139 136 136 137 136
+pacchi_b_da_3 375 375 375 0 375 375 375 375
+pacchi_b_da_4 150 150 150 153 0 273 173 150
+pacchi_b_da_5 135 135 135 138 177 0 135 135
+pacchi_b_da_6 279 279 279 282 288 279 0 279
+pacchi_b_da_7 148 148 148 151 148 148 148 0
+famiglia_stretta 14329 ldut/mbus/coupler_to_memory_controller_port_named_axi#/tl#axi#/count_#
+famiglia_stretta 1987 ldut/sbus/system_bus_xbar/state_#_#
+famiglia_stretta 1351 ldut/sbus/coupler_to_port_named_mmio_port_axi#/tl#axi#/count_#
+famiglia_stretta 483 ldut/sbus/system_bus_xbar/beatsLeft_#
+famiglia_stretta 455 ldut/sbus/system_bus_xbar/state_#
+famiglia_stretta 455 ldut/sbus/system_bus_xbar/readys_mask_#
+famiglia_stretta 441 ldut/tile_prci_domain_#/buffer/nodeOut_a_q/enq_ptr_value
+famiglia_stretta 441 ldut/tile_prci_domain_#/buffer/nodeOut_a_q/deq_ptr_value
+famiglia_stretta 441 ldut/tile_prci_domain_#/buffer/nodeOut_a_q/maybe_full
+famiglia_stretta 441 ldut/tile_prci_domain_#/buffer/nodeIn_d_q/enq_ptr_value
+famiglia_stretta 441 ldut/tile_prci_domain_#/buffer/nodeIn_d_q/deq_ptr_value
+famiglia_stretta 441 ldut/tile_prci_domain_#/buffer/nodeIn_d_q/maybe_full
+famiglia_stretta 441 ldut/tile_prci_domain_#/buffer/nodeOut_c_q/enq_ptr_value
+famiglia_stretta 441 ldut/tile_prci_domain_#/buffer/nodeOut_c_q/deq_ptr_value
+famiglia_stretta 441 ldut/tile_prci_domain_#/buffer/nodeOut_c_q/maybe_full
+famiglia_stretta 441 ldut/tile_prci_domain_#/buffer/nodeOut_e_q/enq_ptr_value
+famiglia_stretta 441 ldut/tile_prci_domain_#/buffer/nodeOut_e_q/deq_ptr_value
+famiglia_stretta 441 ldut/tile_prci_domain_#/buffer/nodeOut_e_q/maybe_full
+famiglia_stretta 115 ldut/plic_domain/intsource_#/reg/reg
+famiglia_stretta 112 ldut/sbus/fixer/flight_#
+famiglia_stretta 112 mem/axi#frag/error_#
+famiglia_stretta 72 anticipa/#
+famiglia_stretta 57 ldut/tile_prci_domain_#/buffer/nodeIn_b_q/enq_ptr_value
+famiglia_stretta 57 ldut/tile_prci_domain_#/buffer/nodeIn_b_q/deq_ptr_value
+famiglia_stretta 57 ldut/tile_prci_domain_#/buffer/nodeIn_b_q/maybe_full
+secondi 661
+picco_mib 5369
+MISURA_ALBERO: uscita 0, 662 s, picco della memoria di tutti i processi insieme 5.63 GB, picco della macchina 6.95 GB (campioni ogni 0,2 s)

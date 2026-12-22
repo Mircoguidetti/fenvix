@@ -28,10 +28,17 @@ Cosa copre (G1) e cosa no:
 - ingressi del FNX-IR che il programma del motore non ha (non usati dal chip): la porta c'è, il valore non si passa.
 - quello che il convertitore accetta ma dice che nel motore va diverso (avvisi H6/H6-ter di memorie e array con un
   indice che può uscire, asserzioni concorrenti `verif.*` perse): il generatore si ferma e lo elenca; con
-  `--accetta-rapporto` fa il guscio e lo scrive nel resoconto e nel modulo. Con il solo `--fnx` il rapporto non c'è.
+  `--accetta-rapporto` fa il guscio e lo scrive nel resoconto e nel modulo. Lo stesso per quello che il convertitore
+  accetta senza dirlo e G1 trova nell'albero di Verilator (controlla_albero): un bit o un pezzo di un vettore scelto
+  con un indice che può uscire, `unique`/`unique0`/`priority` e `// synopsys full_case parallel_case`. Con `--fnx`
+  (anche insieme a `--verilog`) il rapporto del convertitore non c'è; i controlli del sorgente ci sono con `--verilog`.
+- prima di scrivere il guscio, con `--verilog`, il chip in Verilator contro il suo FNX-IR nell'interprete della fase 1,
+  con ingressi a caso (`--cicli-confronto`, 2000 di serie; confronto_casuale.py): il confronto della fase 1, che dietro
+  il guscio non c'era, prende anche quello che il convertitore traduce diverso senza dirlo (revisori del giro 10). Alla
+  prima differenza il generatore si ferma; `--senza-confronto` lo salta, scritto nel resoconto e nel modulo.
 
 Uso: venv/bin/python -I genera.py --top TOP (--verilog FILE... [--fnx FILE] | --fnx FILE --nessun-segno) -o CARTELLA
-     [--senza A,B] [--F N] [--accetta-rapporto]
+     [--senza A,B] [--F N] [--accetta-rapporto] [--cicli-confronto N | --senza-confronto]
 Scrive in CARTELLA: TOP.fnx, TOP.fnxm, guscio_TOP.sv, guscio_TOP.cpp, guscio_TOP.txt (resoconto).
 """
 import argparse
@@ -45,6 +52,7 @@ import tempfile
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, QUI)
+import confronto_casuale as CC  # noqa: E402
 import programma as PR  # noqa: E402
 
 NOME_OK = re.compile(r'[A-Za-z_][A-Za-z0-9_$]*\Z')
@@ -116,7 +124,94 @@ def porte_da_verilog(file_v, top):
             segno = segno or bool(tipo.get('signed'))
             m = re.fullmatch(r'(-?\d+):(-?\d+)', str(tipo.get('range') or ''))
             porte[n['name']] = (segno, (int(m.group(1)), int(m.group(2))) if m else None)
-    return porte, uscite_bloccanti(cima[0], moduli)
+    return porte, uscite_bloccanti(cima[0], moduli), controlla_albero(moduli, tipi)
+
+
+def _larghezza_tipo(a, tipi):
+    """bit del tipo con indirizzo a (BASICDTYPE dopo i tipi con nome), o None se non si sa"""
+    tipo, visti = tipi.get(a, {}), set()
+    while tipo and tipo.get('type') in ('REFDTYPE', 'PARAMTYPEDTYPE', 'ENUMDTYPE') and tipo.get('addr') not in visti:
+        visti.add(tipo.get('addr'))
+        dopo = tipo.get('refDTypep') if tipo.get('type') == 'ENUMDTYPE' or tipo.get('dtypep') == tipo.get('addr') \
+            else tipo.get('dtypep')
+        tipo = tipi.get(dopo, {})
+    if tipo.get('type') != 'BASICDTYPE':
+        return None
+    m = re.fullmatch(r'(-?\d+):(-?\d+)', str(tipo.get('range') or ''))
+    if m:
+        return abs(int(m.group(1)) - int(m.group(2))) + 1
+    return 1 if tipo.get('keyword') in ('bit', 'logic') else None
+
+
+def _costante(n):
+    m = re.fullmatch(r"(\d+)'s?([hbdo])([0-9a-fA-F_]+)", str(n.get('name', '')))
+    return int(m.group(3).replace('_', ''), {'h': 16, 'b': 2, 'd': 10, 'o': 8}[m.group(2)]) if m else None
+
+
+def _intervallo(n, tipi):
+    """(minimo, massimo) del valore di un indice nell'albero di Verilator, o None se non si sa. Prudente: un nodo che
+    non conosce vale da 0 a 2^larghezza - 1; il SEL che Verilator mette per tagliare un indice troppo largo (senza
+    declRange) non si conta come taglio, perché il taglio è proprio la cosa che il convertitore fa in un altro modo."""
+    n = _unico(n)
+    if not isinstance(n, dict):
+        return None
+    t = n.get('type')
+    if t == 'CONST':
+        v = _costante(n)
+        return (v, v) if v is not None else None
+    if t == 'EXTENDS':      # allargato con il segno da Verilator, con zeri dal FNX-IR: da -2^(w-1) (revisore gstack del giro 10)
+        w = _larghezza_tipo((_unico(n.get('lhsp')) or {}).get('dtypep'), tipi)
+        return (-(1 << (w - 1)), (1 << (w - 1)) - 1) if w else None
+    if t in ('EXTEND', 'SEL') and not (t == 'SEL' and 'declRange' in n):
+        return _intervallo(n.get('lhsp') if t == 'EXTEND' else n.get('fromp'), tipi)
+    a, b = (_intervallo(n.get(k), tipi) if n.get(k) else None for k in ('lhsp', 'rhsp'))
+    if t in ('ADD', 'SUB') and a and b:
+        return (a[0] + b[0], a[1] + b[1]) if t == 'ADD' else (a[0] - b[1], a[1] - b[0])
+    if t in ('MUL', 'SHIFTL') and a and b and b[0] == b[1] and b[0] >= 0 and a[0] >= 0:
+        k = b[0] if t == 'MUL' else 1 << b[0]
+        return (a[0] * k, a[1] * k)
+    if t == 'AND' and a and b and min(a[0], b[0]) >= 0:
+        return (0, min(a[1], b[1]))
+    if t == 'COND':
+        x, y = (_intervallo(n.get(k), tipi) for k in ('thenp', 'elsep'))
+        return (min(x[0], y[0]), max(x[1], y[1])) if x and y else None
+    w = n.get('widthConst') if t == 'SEL' else _larghezza_tipo(n.get('dtypep'), tipi)
+    return (0, (1 << w) - 1) if w else None
+
+
+def controlla_albero(moduli, tipi):
+    """Cose che il convertitore accetta senza dirlo nel suo rapporto ma che nel motore vanno diverse dal chip in Verilator
+    (revisori del giro 9): un bit o un pezzo di un vettore letto o scritto con un indice che può uscire (`v[d[3:0]]` su
+    8 bit: Verilator taglia l'indice, il FNX-IR no; nella fase 1 lo prendeva solo il confronto con Verilator,
+    FNX-IR.md r. 181-191) e le asserzioni implicite di `unique`, `unique0` e `priority` (`case` e `if`) e di
+    `// synopsys full_case parallel_case`, che il chip in Verilator controlla e il motore no. -> righe per
+    controlla_rapporto."""
+    righe = []
+    for mod in moduli:
+        for sel in _nodi(mod.get('stmtsp'), ('SEL',)):
+            if 'declRange' not in sel or (_unico(sel.get('lsbp')) or {}).get('type') == 'CONST':
+                continue
+            m = re.fullmatch(r'\[(-?\d+):(-?\d+)\]', sel['declRange'])
+            tutto = (abs(int(m.group(1)) - int(m.group(2))) + 1) * int(sel.get('declElWidth', 1)) if m else None
+            iv = _intervallo(sel.get('lsbp'), tipi)
+            if tutto is None or iv is None or iv[0] < 0 or iv[1] + int(sel.get('widthConst', 1)) > tutto:
+                da = _unico(sel.get('fromp')) or {}
+                righe.append(f'{mod.get("name")}, {da.get("name", "?")}{sel["declRange"]} (sorgente {sel.get("loc")}): '
+                             f'bit o pezzo scelto con un indice che può uscire ({iv}): fuori misura Verilator taglia '
+                             f'l\'indice o non scrive, il FNX-IR fa un\'altra cosa e il convertitore non lo dice')
+        for n in _nodi(mod.get('stmtsp'), ('CASE', 'IF')):
+            parole = [k for k in ('unique', 'unique0', 'priority', 'full', 'parallel') if n.get(k)]
+            if parole and n['type'] == 'CASE' and n.get('caseType') == 'CASE' and not set(parole) & {'full', 'parallel'}:
+                # `unique`/`priority` case con `default` e rami tutti costanti e diversi: l'asserzione non può fallire
+                # (revisore gstack del giro 10, MEDIO: lo consiglia la guida di stile di lowRISC)
+                voci = [it.get('condsp') or [] for it in n.get('itemsp') or []]
+                valori = [_costante(c) if c.get('type') == 'CONST' else None for v in voci for c in v]
+                if any(not v for v in voci) and None not in valori and len(set(valori)) == len(valori):
+                    continue
+            if parole:
+                righe.append(f'{mod.get("name")}, {n["type"].lower()} {"/".join(parole)} (sorgente {n.get("loc")}): '
+                             f'asserzione implicita che il chip in Verilator controlla e il motore no')
+    return righe
 
 
 def _nodi(n, tipi):
@@ -209,7 +304,7 @@ AVVISI_INNOCUI = ('registro senza nome alla riga MLIR',)
 SCARTATE_CON_EFFETTO = ('verif.', 'sim.', 'sv.', 'hw.instance (esterno')
 
 
-def controlla_rapporto(rapporto, accetta=False):
+def controlla_rapporto(rapporto, accetta=False, albero=()):
     """Il rapporto del convertitore dice quello che ha accettato ma che nel motore va diverso dal chip in Verilator
     (revisore esterno del giro 8): avvisi H6 e H6-ter (memoria o array con un indice che può uscire), asserzioni e
     `assume`/`cover` concorrenti perse (`verif.*`), e ogni altro avviso o scartata con un effetto. Dietro il guscio non
@@ -218,10 +313,11 @@ def controlla_rapporto(rapporto, accetta=False):
     avvisi = [m for m in rapporto.get('avvisi', []) if not m.startswith(AVVISI_INNOCUI)]
     perse = sorted(f'{k} x{v}' for k, v in rapporto.get('scartate', {}).items() if k.startswith(SCARTATE_CON_EFFETTO))
     righe = [f'avviso del convertitore: {m}' for m in avvisi] + \
-            [f'scartata dal convertitore, nel chip ha un effetto che il guscio non ha: {k}' for k in perse]
+            [f'scartata dal convertitore, nel chip ha un effetto che il guscio non ha: {k}' for k in perse] + \
+            [f'dal sorgente: {m}' for m in albero]
     if righe and not accetta:
-        raise ErroreGuscio('il convertitore ha accettato il chip ma dice che nel motore può andare diverso da '
-                           'Verilator, e dietro il guscio nessuno lo confronta:\n  ' + '\n  '.join(righe) +
+        raise ErroreGuscio('il convertitore ha accettato il chip, ma qui il motore può andare diverso da Verilator (lo '
+                           'dice il convertitore o lo trova G1 nel sorgente), e il confronto a ingressi a caso può non vederlo:\n  ' + '\n  '.join(righe) +
                            '\n  (--accetta-rapporto per fare lo stesso il guscio, con queste righe nel resoconto e '
                            'nel modulo)')
     return righe
@@ -277,7 +373,7 @@ def _decl(w, segno=False, intervallo=None):
     return ('signed ' if segno else '') + rng
 
 
-def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=(), accettati=()):
+def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=(), accettati=(), confronto=''):
     passati = [(n, w) for n, w, x in ingressi if x]
     reg_out = [(n, w) for n, w, t, _v in uscite if t == 'reg']
     # anche le uscite costanti sono `reg` con il valore nella dichiarazione, controllate a ogni fronte come quelle a
@@ -316,6 +412,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
         r.append(f'// Ingressi che il programma del motore non usa (valore non passato): {", ".join(non_passati)}')
     for m in accettati:   # --accetta-rapporto: il guscio può andare diverso dal chip qui (revisore esterno del giro 8)
         r.append(f'// ATTENZIONE, accettato con --accetta-rapporto: {m}')
+    r.append(f'// Confronto del chip in Verilator con il suo FNX-IR prima di scrivere il guscio: {confronto}')
     # gli argomenti delle funzioni DPI si chiamano come le porte: il chandle si chiama fnx_g (i nomi fnx_ sono
     # vietati alle porte), così una porta `g` non si scontra (revisore esterno del giro 1)
     r += [f'module {top} (', ',\n'.join(decl_porte), ');',
@@ -414,14 +511,23 @@ def testo_cpp(top, ingressi, uscite, sha):
     return '\n'.join(r) + '\n'
 
 
-def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rapporto=None, accetta=False):
+def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rapporto=None, accetta=False, albero=(),
+           confronto=None):
     """porte_v: {porta: (signed, intervallo)} (porte_da_verilog) o {} se nessuna porta ha segno (intervalli [w-1:0]);
     bloccanti: uscite che nel chip cambiano con `=` (uscite_bloccanti), o None se non si sa (senza sorgente);
-    rapporto: il rapporto del convertitore (controlla_rapporto), o None se il FNX-IR viene da un file (--fnx)."""
+    rapporto: il rapporto del convertitore (controlla_rapporto), o None se il FNX-IR viene da un file (--fnx);
+    albero: le righe di controlla_albero (dal sorgente, con --verilog); confronto: funzione senza argomenti che fa il
+    confronto con Verilator a ingressi a caso (confronto_casuale.py) e ne dà il testo, o un testo che dice perché non
+    si fa."""
     if not NOME_OK.match(top) or RISERVATI.match(top):
         raise ErroreGuscio(f'nome del chip {top}: il guscio generato non lo sa scrivere')
-    accettati = controlla_rapporto(rapporto, accetta) if rapporto is not None else []
+    accettati = controlla_rapporto(rapporto or {}, accetta, albero or ())
     ingressi, uscite = classifica(f, set(senza))
+    try:
+        esito_confronto = confronto() if callable(confronto) else (confronto or 'non fatto (senza --verilog)')
+    except CC.ErroreConfronto as e:
+        raise ErroreGuscio(f'confronto con Verilator a ingressi a caso: {e} (--senza-confronto per fare lo stesso il '
+                           f'guscio, scritto nel resoconto e nel modulo)')
     porte = {f.clock} | {n for n, _w in ingressi} | {u[0] for u in uscite}
     if porte_v and set(porte_v) != porte:
         raise ErroreGuscio(f'porte del sorgente diverse da quelle del FNX-IR: {sorted(set(porte_v) ^ porte)[:10]}')
@@ -445,7 +551,8 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
     sha = hashlib.sha256(testo).hexdigest()
     fnxm = os.path.abspath(fnxm)
     with open(os.path.join(cartella, f'guscio_{top}.sv'), 'w') as fh:
-        fh.write(testo_sv(top, f.clock, ingressi, uscite, fnxm, sha, porte_v, inizi, set(bloccanti or ()), accettati))
+        fh.write(testo_sv(top, f.clock, ingressi, uscite, fnxm, sha, porte_v, inizi, set(bloccanti or ()), accettati,
+                        esito_confronto))
     with open(os.path.join(cartella, f'guscio_{top}.cpp'), 'w') as fh:
         fh.write(testo_cpp(top, ingressi, uscite, sha))
     res = [f'chip {top}: clock {f.clock}, F = {F}, k = {info.get("k")}, VCPL {info.get("vcpl")}, core {len(p.core)}, '
@@ -458,9 +565,12 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
            (f'uscite che cambiano con = nel chip (e nel guscio): {sorted(set(bloccanti) & {u[0] for u in uscite if u[2] == "reg"})}'
             if bloccanti is not None else 'uscite che cambiano con = nel chip: non si sa senza --verilog (nel guscio tutte '
             'con <=; revisore esterno del giro 6)'),
-           (f'rapporto del convertitore: {"niente che vada diverso" if not accettati else "ACCETTATO con --accetta-rapporto: " + "; ".join(accettati)}'
-            if rapporto is not None else 'rapporto del convertitore: non c\'è, il FNX-IR viene da --fnx (il convertitore '
-            'non è passato di qui; revisore esterno del giro 8)'),
+           'rapporto del convertitore: ' + ('letto' if rapporto is not None else 'non c\'è, il FNX-IR viene da --fnx (il '
+                                             'convertitore non è passato di qui; revisori dei giri 8 e 9)') +
+           '; controlli del sorgente (indici che possono uscire, unique e priority): ' +
+           ('fatti' if bloccanti is not None else 'non fatti, senza --verilog') + '; ' +
+           ('niente che vada diverso' if not accettati else 'ACCETTATO con --accetta-rapporto: ' + '; '.join(accettati)),
+           f'confronto con Verilator a ingressi a caso: {esito_confronto}',
            f'larghezze: {sorted({w for _n, w, _x in ingressi} | {u[1] for u in uscite})}',
            f'file .fnxm {fnxm}, sha256 {sha}']
     with open(os.path.join(cartella, f'guscio_{top}.txt'), 'w') as fh:
@@ -478,9 +588,14 @@ def main():
     ap.add_argument('--senza', default='')
     ap.add_argument('--F', type=int, default=1)
     ap.add_argument('--accetta-rapporto', action='store_true')
+    ap.add_argument('--cicli-confronto', type=int, default=2000)
+    ap.add_argument('--senza-confronto', action='store_true')
     a = ap.parse_args()
     if not a.verilog and not a.fnx:
         ap.error('serve --verilog, --fnx o tutti e due')
+    if a.accetta_rapporto and not a.verilog:
+        ap.error('--accetta-rapporto con il solo --fnx non serve: senza sorgente non c\'è né il rapporto del '
+                 'convertitore né l\'albero di Verilator')
     if not a.verilog and not a.nessun_segno:
         ap.error('con il solo --fnx il segno delle porte non si conosce: dare anche --verilog, o --nessun-segno')
     try:
@@ -492,9 +607,16 @@ def main():
             raise ErroreGuscio(f'convertitore o FNX-IR: {type(e).__name__}: {e}')
         if f.nome != a.top:
             raise ErroreGuscio(f'il FNX-IR è del modulo {f.nome}, non di {a.top}')
-        porte_v, bloccanti = porte_da_verilog(a.verilog, a.top) if a.verilog else ({}, None)
+        porte_v, bloccanti, albero = porte_da_verilog(a.verilog, a.top) if a.verilog else ({}, None, [])
+        if not a.verilog:
+            confronto = 'non fatto: senza --verilog non c\'è il chip da far girare in Verilator'
+        elif a.senza_confronto:
+            confronto = 'NON FATTO, --senza-confronto: il guscio può dare valori diversi dal chip senza saperlo'
+        else:
+            def confronto():
+                return CC.confronta(a.verilog, a.top, f, None, a.cicli_confronto)
         res = genera(a.top, f, a.o, [x for x in a.senza.split(',') if x], a.F, porte_v, bloccanti, rapporto,
-                     a.accetta_rapporto)
+                     a.accetta_rapporto, albero, confronto)
     except ErroreGuscio as e:
         raise SystemExit(f'genera.py: {e}')
     print('\n'.join(res))
