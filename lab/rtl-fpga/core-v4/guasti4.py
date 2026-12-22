@@ -166,7 +166,9 @@ GUASTI = {
     'raccolta: fine del periodo e ultimo passo insieme': (R, "rel <= rel + (atterra_fine ? 3'sd1 : 3'sd0) - ((parte && finale) ? 3'sd1 : 3'sd0);",
                                                           "rel <= atterra_fine ? rel + 3'sd1 : rel - ((parte && finale) ? 3'sd1 : 3'sd0);"),
     'raccolta: quando a 12 bit': (R, "p_quando = pu[15:0]", "p_quando = {4'b0, pu[11:0]}"),
-    'agenda a 10 bit': (S, "voce[15:0] == t;", "voce[9:0] == t[9:0];"),
+    'host: maschera riletta sbagliata': (M, "5'd8: q_reg <= 64'(maschera);", "5'd8: q_reg <= 64'(vcpl);"),
+    'host: ciclo riletto sbagliato': (M, "5'd4: q_reg <= 64'(t);", "5'd4: q_reg <= 64'(vcpl);"),
+    'host: ingressi fermi riletti sbagliati': (M, "5'd10: q_reg <= 64'(fermi);", "5'd10: q_reg <= 64'(!fermi);"),
     'agenda: ciclo a 10 bit': (S, "voce[15:0] == t;", "{6'b0, voce[9:0]} == t;"),
     'coda degli XSEND da 256': (C, "xf[x_w[XB-1:0]] <= vu[15:0];", "xf[XB'(x_w[7:0])] <= vu[15:0];"),
     'consegna: primo passo a 8 bit': (K, "ip <= sf[28 +: RB];", "ip <= RB'(sf[28 +: 8]);"),
@@ -200,7 +202,8 @@ GUASTI = {
 #   zone doppie, `rd` per LST e XSEND e `b` per XSEND: quelle istruzioni non usano il campo, che giri o no;
 #   XRCV con la parità `par` al posto di `s1_par`: diverse solo se una XRCV è emessa nell'ultimo ciclo del periodo, e il
 #   contratto lo vieta (t + L <= VCPL). `s1_par` servirà con V = 2, dove si può;
-#   f_v non azzerato all'avvio: con V = 1 la parola di ogni Vcycle chiuso è già stata tolta, e in scolo le fermate si buttano.
+#   f_v non azzerato all'avvio: con V = 1 la parola di ogni Vcycle chiuso è già stata tolta, e in scolo le fermate si buttano;
+#   agenda confrontata a 10 bit con `t` a 10 bit: si ferma anche altre volte, mai troppo tardi. I valori non cambiano, ci sono più pause.
 # prove di ogni guasto, dalla più rapida: circuiti e densi piccoli, poi le dirette
 C0, C1, C2, C3 = P.CONF[:4]
 PROVE = [(P.caso_circuito, (s, C0), {}) for s in range(20)] + [(P.caso_denso, (s, C0), {}) for s in range(8)]

@@ -48,7 +48,10 @@ Stessa pipeline della v2: emissione a t, registri a t + 1, ALU a t + 1, scrittur
    Con 96 core il saldo è 200 BRAM36 in meno; con 9 core 61 in più. La tabella della consegna può scendere a 1.024 voci
    (8 invece di 32) se ogni parola va in un core solo **e le parole di una riga vanno in core diversi**: per la matrice di A2
    bastano 336 passi se ogni passo è pieno, ma con ogni riga intera in un core solo sono 2.666. Quella della raccolta no: servono 547
-   passi solo se ogni passo è pieno, 561-611 con gli `XSEND` in fondo al periodo, 1.824-3.195 se sono sparsi (`gstack/08`).
+   passi solo se ogni passo è pieno, 561-611 con gli `XSEND` in fondo al periodo, 1.824-3.195 se sono
+   sparsi (`gstack/08`), **e solo se le `voci` di ogni lotto sono nell'ordine in cui partono i loro `XSEND`**. Quell'ordine lo sceglie il
+   compilatore e il caricatore non può cambiarlo: con un ordine a caso, sulla FPGA 3 di A2, i passi con gli `XSEND` in fondo salgono da circa
+   550 a 840-2.350, e con gli `XSEND` sparsi possono passare 4.096, che si rifiuta (`gstack/20`).
 6. **Core senza memoria locale** (O8 di `PIANO-v4.md`, sì di Mirco): parametro `SENZA_MEM`, un bit per core.
 
 ### 2.2 Il passo (`fnx4_passo.sv`), uno per FPGA
@@ -94,8 +97,8 @@ arrivo non dice mai "aspetta". È la forma "una coda per ogni lotto" di ISA §5.
 quest'ordine: corsa più nuova di quella della FPGA → aspetta, anche se la FPGA è ferma; corsa vecchia o FPGA ferma → si butta;
 copia ancora in uso → aspetta; se no si scrive nelle cassette e alla fine diventa "pronto". In tutti i casi in cui esce torna un credito.
 
-**Punto aperto di ISA §13, chiuso qui:** un core prende al più una parola per passo. L'ordine dei passi lo sceglie il
-caricatore, non il compilatore: il contratto e il lotto non cambiano.
+**Punto aperto di ISA §13, chiuso qui:** un core prende al più una parola per passo. L'ordine dei passi della consegna lo sceglie il
+caricatore, non il compilatore: il contratto e il lotto non cambiano. Per la raccolta invece conta l'ordine delle `voci` (§2.1, punto 5).
 
 ### 2.5 Le porte della macchina
 - **Host (N1):** quella della v2, con in più la cassetta, i registri della corsa (N, maschera, numero di corsa, j, ingressi
@@ -124,8 +127,10 @@ va avanti finché un periodo comincia come quello prima; se i passi della raccol
 cresce sempre e il programma si rifiuta.
 
 Non si rifiutano, perché rallentano e basta, un'agenda con più voci dei cicli del periodo e una consegna con più lavoro dei cicli del
-periodo (6 cicli per lotto più i suoi passi): fanno pause di continuo, il caricatore lo dice (`avvisi`) e il conto dello scambio risponde
-che nessun X basta. Si dice all'host, senza rifiutare, anche una parola di ingresso che nessuno usa (ISA §8).
+periodo (3 cicli per lotto di stato o di fermata, più i suoi passi): fanno pause di continuo, il caricatore lo dice (`avvisi`) e il conto dello
+scambio risponde che nessun X basta. Il caricatore avvisa anche quando la consegna ci sta così, ma non se gli ingressi arrivano a flusso o i lotti
+arrivano in anticipo e si riguardano (altri 3 cicli per lotto). Si dice all'host, senza rifiutare, anche una parola di ingresso che nessuno usa
+(ISA §8).
 
 Le regole che si vedono solo eseguendo (lotti e copie che non valgono come il registro, cassetta di partenza, valori sopra la larghezza,
 letture con una scrittura in volo) il caricatore non le vede. Le controlla il modello Python nei primi Vcycle: due prima di ogni programma
@@ -145,10 +150,11 @@ sui chip veri la mostra il confronto con l'interprete.
   accesi, la durata di ogni pausa, e
   che ogni lotto, anche verso l'host, non abbia mai più di Q copie in viaggio. Misura lo scambio dei lotti di stato e della fermata, che nel contratto
   hanno lo stesso X (ultimo `XSEND` arrivato → lotto pronto o parola arrivata, trasporto compreso); i DP cicli della decisione e la coda dell'agenda li aggiunge il conto del
-  caricatore, che conta anche i passi della raccolta rimasti indietro dal periodo prima. Con ingressi fermi, Q sufficiente, agenda e consegna che stanno nel
+  caricatore, che conta anche i passi della raccolta rimasti indietro dal periodo prima e quanto una FPGA può partire dopo un'altra
+  perché all'avvio aspetta la sua agenda. Con ingressi fermi, Q sufficiente, agenda e consegna che stanno nel
   periodo (§2.7), FPGA che partono insieme e un X che copre tutto questo, dopo il primo periodo di
-  una corsa non ci devono essere pause. Nel primo ce ne possono essere alcune corte, al più una per gruppo di scadenze vicine:
-  l'agenda si legge una voce per ciclo e all'avvio ha solo i 4 cicli di preparazione di anticipo. X non copre gli ingressi a flusso.
+  una corsa non ci devono essere pause. Nel primo ce ne possono essere alcune corte, dove più voci dell'agenda (scadenze o primi
+  `XSEND`) cadono in cicli vicini: l'agenda si legge una voce per ciclo e all'avvio ha solo i 4 cicli di preparazione di anticipo. X non copre gli ingressi a flusso.
   All'accensione registri e memorie della simulazione partono da valori a caso: un reset che manca si vede.
 - **Generatore denso v4 (`denso4.py`)**: programmi pieni (quasi nessun NOP) che rispettano ISA §2.4 e §2.5, provati con L = 3, 4, 7 e 14,
   tori fino a 12 × 8, letture appena il valore c'è, zone doppie, molti lotti. Serve perché `genera_v4` usa L fino a 5 e al più 6
@@ -175,7 +181,7 @@ il core con programmi veri, non a misurare la velocità.
 | --- | --- | --- |
 | Registri a due parti con F > 1 | 1 | `compila_v2.py` fa solo F = 1: mancano gli arrivi da altre FPGA |
 | `XRCV` nel calendario al posto degli scambi a fine Vcycle | 2 | nodi nuovi, con una scadenza; un ingresso per core e poi `SEND` |
-| Divisione in lotti e scelta delle scadenze (voce B del piano, V = 1) | 3 | prima i valori per altre FPGA, poi quelli locali; X = trasporto (890-1.878 cicli) + scambio dentro la macchina (166-588, STIMATO sulla matrice di A2, `gstack/05`, se la raccolta non è in ritardo dal periodo prima) + DP + agenda: si prova da 1.050 a 2.500 cicli |
+| Divisione in lotti, ordine delle voci (quello degli `XSEND`, §2.1) e scelta delle scadenze (voce B del piano, V = 1) | 3 | prima i valori per altre FPGA, poi quelli locali; X = trasporto (890-1.878 cicli) + scambio dentro la macchina (166-588, STIMATO sulla matrice di A2, `gstack/05`, se la raccolta non è in ritardo dal periodo prima) + DP + agenda: si prova da 1.050 a 2.500 cicli |
 | Costanti a zero, uscite riscritte, mappa, `lotti` nel file | 1 | regole di ISA §2.5 e §8 |
 | Prove su PicoRV32 e Rocket con 2-8 FPGA, gstack e revisore | 3 | |
 | **Totale** | **10** | 0 €; lo schedule con V = 2 (5 + 2 g, `PIANO-v4.md`) è a parte |
@@ -222,3 +228,4 @@ e la domanda; Codex non è installato). Rapporti in `gstack/`. Voti: critici / a
 | 4 | 0 / 0 / 0 / 4 PULITO | 0 / 0 / 3 / 1 PULITO | corretti tutti: tutte le misure del core nei registri (prima mancavano CN e le tabelle), passi veri della raccolta per A2, core senza memoria (O8), pause all'avvio, frasi sul banco e sull'apertura. In più, deciso da Claude: DT registri fra raccolta e core |
 | 5 | 0 / 0 / 0 / 7 PULITO | 0 / 0 / 1 / 6 PULITO | corretti tutti: conto dello scambio con il ritardo del periodo prima (era troppo basso), regole che si vedono solo eseguendo, DP nei registri, scolo per V = 2, condizione vera per la tabella della consegna, agenda più lunga del periodo, frasi su banco, cassetta e L |
 | 6 | 0 / 0 / 1 / 2 PULITO | 0 / 0 / 1 / 1 PULITO | corretti tutti: il conto dello scambio vale anche per la fermata, dice quando la consegna non sta nel periodo, limite dichiarato del controllo a due Vcycle |
+| 7 | 0 / 0 / 0 / 2 PULITO | 0 / 0 / 1 / 2 PULITO | corretti tutti: ordine delle parole nei lotti in uscita (regola per il compilatore), ritardo d'avvio fra FPGA dentro X, soglia vera della consegna |

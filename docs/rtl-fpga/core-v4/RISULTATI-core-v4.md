@@ -15,19 +15,47 @@ Etichette: MISURATO, STIMATO, DICHIARATO, RIPORTATO.
 ## Prove
 `python3 prove4.py`, uscita intera in `lab/rtl-fpga/core-v4/risultati/prove4.json`.
 
-@PROVE@
+**2.006 casi, 0 errori** (MISURATO): 9.747.136 cicli veri, 39.122 Vcycle, 32.324.280 scritture uguali a quelle del modello.
 
-- **Modello C++ contro Python** (`prove_modello.py 300`): 144 programmi, 2.866 Vcycle, tutti uguali (156 semi saltati: Rn = 512, o
-  programma che non sta nel periodo).
+| Prova | Casi | Programmi | Vcycle | Effetti confrontati | Pause | Cosa guarda |
+| --- | --- | --- | --- | --- | --- | --- |
+| alu | 1 | 1 | 0 | 0 | 0 | testo della ALU uguale alla fase 3 |
+| circuiti | 1.000 | 491 | 16.250 | 793.101 | 23.535 | circuiti a caso di `genera_v4`, 1-3 FPGA (509 semi saltati: Rn = 512 o programma che non sta) |
+| densi | 400 | 400 | 10.123 | 19.112.595 | 11.154 | programmi quasi senza NOP, L 3-14 |
+| senza memoria | 20 | 20 | 575 | 640.288 | 924 | due core costruiti senza memoria locale |
+| toro 12x8 | 8 | 8 | 144 | 3.569.344 | 185 | 96 core, L = 14 |
+| partenze | 40 | 40 | 636 | 1.242.396 | 616 | j e numero di corsa scritti dall'host, anche al giro dei contatori |
+| ricarica | 20 | 20 | 464 | 882.869 | 613 | nuovo caricamento, reset a metà corsa |
+| ingressi a flusso | 80 | 80 | 2.106 | 16.848 | 222 | fermata con ingressi già mandati |
+| uscite lunghe | 40 | 40 | 537 | 310.400 | 65 | raccolta in ritardo, porta lenta |
+| periodi corti | 30 | 30 | 1.998 | 24.432 | 0 | periodo lungo quanto L |
+| senza pause | 60 | 60 | 720 | 3.295.498 | 0 | X dal conto del caricatore: 0 pause |
+| comandi in corsa | 20 | 20 | 276 | 292.697 | 27 | comandi vietati dell'host |
+| partenza piena | 5 | 5 | 55 | 1.320 | 38 | tante scadenze all'inizio |
+| stato in anticipo | 25 | 25 | 1.359 | 89.310 | 144 | una FPGA parte molto dopo |
+| limiti | 28 | 134 | 1.059 | 360.411 | 1.614 | ogni limite dichiarato nel progetto §2.7 |
+| scambio | 16 | 16 | 208 | 110.162 | 8 | casi peggiori dello scambio trovati dai revisori |
+| XSEND a caso | 200 | 200 | 2.600 | 1.574.209 | 878 | con l'X calcolato: 0 pause dopo il primo periodo |
+| errori | 8 | 8 | 0 | 0 | 0 | ogni bit di errore si accende |
+| rifiuti | 5 | 5 | 12 | 8.400 | 0 | quello che il caricatore rifiuta |
+
+- **Modello C++ contro Python** (`prove_modello.py`): 144 circuiti e 75 programmi densi, 4.268 Vcycle, tutti uguali (156 semi saltati: Rn = 512,
+  o programma che non sta nel periodo).
 - **Periodi attaccati:** nelle prove "periodi corti" e "senza pause" 0 pause; un periodo comincia al ciclo dopo la fine di quello prima.
-- **Scambio dentro la macchina**, prova "senza pause": al più 23 cicli dall'ultimo `XSEND` al lotto pronto (programmi piccoli). Per i
-  lotti veri la stima è 166-588 cicli (`gstack/05`), da mettere in X insieme al trasporto.
+- **Scambio dentro la macchina:** il caricatore calcola quanto deve valere X; nelle prove "scambio" e "XSEND a caso" lo scambio misurato non lo
+  supera mai. Per i lotti veri la stima è 166-588 cicli (`gstack/05`), da mettere in X insieme al trasporto.
 
 ## Guasti
 @GUASTI@
 
 ## Chip veri, una FPGA
-@CHIP@
+| Chip | Toro | VCPL v2 → con la conversione di prova | Corsa sul core RTL | Esito |
+| --- | --- | --- | --- | --- |
+| PicoRV32, firmware intero | 3 × 3, L 14 | 610 → 663 | 625.000 Vcycle, 1.443.880.972 scritture confrontate | uscite uguali all'interprete a ogni Vcycle, 31.375 confronti dello stato intero; firmware "ok" al ciclo 621.533, come nella fase 1 |
+| Rocket piccolo | 8 × 8, L 14 | 1.232 → 1.262 | 24.000 Vcycle, 419.193.334 scritture confrontate | uscite uguali a ogni Vcycle, 132 confronti dello stato intero |
+
+Uscite in `lab/rtl-fpga/core-v4/risultati/chip-pico.txt` e `chip-rocket.txt`. Dopo queste corse l'RTL ha cambiato solo commenti e il rifiuto di XF = 1.
+Le pause in queste corse (una per Vcycle) vengono dagli ingressi reattivi: l'host risponde alle uscite del Vcycle prima.
 
 ## Tempo
 Stima 18 g da senior (progetto §6). Fatto in mezza giornata di macchina: fuori dal ± 30 %, quindi per la regola di Mirco il codice

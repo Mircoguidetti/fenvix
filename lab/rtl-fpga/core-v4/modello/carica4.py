@@ -26,7 +26,7 @@ LIMITI = dict(CP=256, CN=8, XF=512, QMAX=4, NLOT=64, NAG=256, NRAC=4096, NCON=40
 MARGINE_CODA = 4                # cicli fra un passo della raccolta pronto e il posto libero nella coda (fnx4_raccolta.sv), più DT
 
 # --- porta dell'host (fnx4_macchina.sv, fnx4_core.sv)
-CICLI_LOTTO = 6                 # cicli per scegliere un lotto arrivato e guardarlo (3), anche una seconda volta se era troppo presto
+CICLI_LOTTO = 3                 # cicli per scegliere un lotto arrivato e guardarlo; altri 3 se era troppo presto e si riguarda
 SP_REG, SP_MEM, SP_PROG, SP_CTL = range(4)
 CTL_PLEN, CTL_RD, CTL_MEM, CTL_CAS = 32, 33, 34, 8192
 (M_VCPL, M_AVVIO, M_STATO, M_ERRORI, M_CICLO, M_FATTI, M_J, M_N, M_MASCHERA, M_CORSA, M_FERMI, M_PAROLA, M_FERMATA,
@@ -105,11 +105,15 @@ class Caricatore:
             self._raccolta(f)
             self._consegna(f)
             self._agenda(f)
-            # lavori che ogni periodo devono stare nel periodo: se no i valori restano giusti ma la FPGA fa pause di continuo, qualunque X
-            per_lotto = sum(CICLI_LOTTO + max(1, x.passi) for x in self.arrivi[f])
-            for quanti, cosa in ((len(self.agenda[f]), 'voci di agenda'), (per_lotto, 'cicli di consegna')):
+            # lavori che ogni periodo devono stare nel periodo: se no i valori restano giusti, ma la FPGA fa pause di continuo, qualunque X
+            lavoro = lambda per_lotto, ll: sum(per_lotto + max(1, x.passi) for x in ll)
+            minimo = lavoro(CICLI_LOTTO, [x for x in self.arrivi[f] if x.tipo != 'ingresso'])      # se sono fermi, gli ingressi non arrivano
+            for quanti, cosa in ((len(self.agenda[f]), 'voci di agenda'), (minimo, 'cicli di consegna')):
                 if quanti > p.vcpl:
                     self.lavoro_di_troppo.append(f'FPGA {f}: {quanti} {cosa} in un periodo di {p.vcpl}')
+            massimo = lavoro(2 * CICLI_LOTTO, self.arrivi[f])
+            if minimo <= p.vcpl < massimo:
+                self.avvisi.append(f'FPGA {f}: fino a {massimo} cicli di consegna in un periodo di {p.vcpl}, con ingressi a flusso o lotti in anticipo: può fare pause')
         self.avvisi += [f'{x}: pause di continuo' for x in self.lavoro_di_troppo]
 
     def _posti(self):
@@ -234,8 +238,8 @@ class Caricatore:
     def scambio_massimo(self, trasporto, DP):
         """cicli, al più, fra l'arrivo dell'ultimo XSEND di un lotto di stato o di fermata nella sua coda e il lotto "pronto" (o la parola
         della fermata), più quelli della decisione, con un trasporto di `trasporto` cicli e le porte sempre pronte. È un limite
-        alto, non una stima: conta tutti i lotti della FPGA in fila davanti a questo, e i passi della raccolta rimasti indietro dal
-        periodo prima. Serve a scegliere X (ISA §5.4). Se `lavoro_di_troppo` non è vuoto nessun X basta, e lo dice."""
+        alto, non una stima: conta tutti i lotti della FPGA in fila davanti a questo, i passi della raccolta rimasti indietro dal
+        periodo prima e quanto una FPGA può partire dopo un'altra perché all'avvio aspetta la sua agenda. Serve a scegliere X (ISA §5.4). Se `lavoro_di_troppo` non è vuoto nessun X basta, e lo dice."""
         chiede(not self.lavoro_di_troppo, 'nessun X evita le pause: ' + '; '.join(self.lavoro_di_troppo))
         out = 0
         for f in range(self.p.F):
@@ -250,7 +254,7 @@ class Caricatore:
             for g in range(self.p.F):
                 entra = sum(x.righe + x.passi + 8 for x in self.arrivi[g])
                 out = max(out, esce + trasporto + entra + len(self.agenda[g]) + DP + 4)
-        return out
+        return out + max(map(len, self.agenda.values()))
 
     # ------------------------------------------------------------------------------------------------ parole da 64 bit
     def parole_raccolta(self, passo):
