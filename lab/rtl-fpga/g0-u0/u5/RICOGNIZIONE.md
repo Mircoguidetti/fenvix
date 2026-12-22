@@ -11,8 +11,11 @@ prima dal convertitore").
 - **Verificato:** l'elenco dei file e il codice del chip di ogni banco qui sotto (letti dal repository al commit
   scritto); il passaggio dal convertitore della fase 1 (`fase1/fnxir/converti.py`, FNX-IR v0) per tre chip (`mem-tb`,
   `adder` e `regfile`), con il messaggio di errore copiato; il reset degli altri chip, letto nel codice.
-- **NON verificato:** che questi banchi compilino e girino con il nostro Verilator 5.054 (non li ho costruiti: la
+- **NON verificato (21/12):** che questi banchi compilino e girino con il nostro Verilator 5.054 (non li ho costruiti: la
   macchina era occupata dalle misure con N agenti); il convertitore sulla MMU di C910 (letto il codice, non lanciato); la licenza dei sorgenti del Cookbook.
+  **Il 22/12 i primi due punti sono verificati** in `banchi/RISULTATI.md` (costruiti e fatti girare; convertitore di N5
+  lanciato sui tre chip); resta non verificata la licenza del Cookbook. Che `tt-whisper-mmu` fosse privato il 21/12 è
+  letto dal commento in `.gitmodules`, l'accesso non era stato provato.
 - **Dove ho cercato:** il repository di prove di Antmicro sulle funzioni di Verilator (che elenca i banchi UVM che
   Antmicro fa girare in Verilator), i blog di Antmicro del 2024 e del 2025, ricerche sul web "UVM testbench Verilator"
   (sotto, con i link).
@@ -20,7 +23,8 @@ prima dal convertitore").
 ## Aggiornamento del 22/12/2026 (proposta 2 fatta: `banchi/RISULTATI.md`)
 
 - I tre banchi (`regfile`, `adder`, MMU di C910) si costruiscono e girano in Verilator 5.054 senza cambiare i loro file
-  (MISURATO). Il banco del regfile non controlla nessuna lettura (0 su 20 semi); adder e MMU vedono il chip rotto.
+  (MISURATO). Il banco del regfile non pilota mai il reset: con i 20 semi provati non controlla nessuna lettura, e su
+  300 semi dà errori falsi con il chip giusto (revisione del giro 1); adder e MMU vedono il chip rotto.
 - `tenstorrent/tt-whisper-mmu` adesso è pubblico (`git ls-remote`: `main` = ad5ce96d, lo stesso commit del
   sottomodulo): la cartella finta del punto 1 di "Cosa propongo" non serve più, e quel punto è superato.
 - Nel convertitore di N5 passa solo l'adder; regfile e MMU si fermano su regole del convertitore (sotto, in
