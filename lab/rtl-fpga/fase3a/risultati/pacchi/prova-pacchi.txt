@@ -1,5 +1,5 @@
 prova 1 e 4 (spenta; senza contatori pacchi=True): 1000 circuiti con lo stesso sha256
-prova 3 (contatori): {'compilati': 1000, 'pacchi': 4503, 'bus_divisi': 994, 'lasciati': 10972, 'nell_indirizzo': 4367, 'non_accettati': 2651, 'bus_ignorati': 2382}
-prova 3 (casi fatti apposta): caso R1 giusto su 4 divisioni; 265 circuiti con contatori non accettati o bus ignorati compilati e giusti
+prova 3 (contatori): {'compilati': 1000, 'pacchi': 4064, 'bus_divisi': 896, 'lasciati': 14042, 'nell_indirizzo': 8469, 'non_accettati': 2619, 'bus_ignorati': 2382, 'con_catene': 401, 'per_F': {4: (260, 1200), 1: (254, 503), 2: (244, 679), 8: (242, 1682)}}
+prova 3 (casi fatti apposta): caso R1 giusto su 4 divisioni; 258 circuiti con contatori non accettati o bus ignorati compilati e giusti
 PROVA PACCHI: OK
 esito 0

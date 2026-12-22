@@ -100,6 +100,18 @@ def circuito_con_contatori(rnd, cattivi=True):
             elif w > 1:
                 lo = rnd.randint(0, w - 1)
                 valori.append(f.op('extract', rnd.randint(1, w - lo), [a], [lo]))
+    # catene di mux lunghe (catene_mux le trasforma: da N_MIN = 8 in su) che usano anche i contatori, e a volte una
+    # lettura il cui indirizzo è la catena: così le letture anticipate cambiano id fra f, catene e impacchettamento
+    # (giro 2 sul codice, 06b M2)
+    for _c in range(rnd.choice([0, 1, 1, 2])):
+        w = rnd.choice([1, 2, 4])
+        m = adatta(prendi(senza_ingressi=True), w)
+        for _j in range(rnd.randint(8, 20)):
+            m = f.op('mux', w, [adatta(prendi(senza_ingressi=True), 1), adatta(prendi(senza_ingressi=True), w), m])
+        valori.append(m)
+        if rnd.random() < 0.6:
+            mm = rnd.choice(memorie)
+            valori.append(f.op('memr', f.mems[mm]['larghezza'], [mm, adatta(m, rnd.choice([1, 2, 3]))]))
     for r in registri:
         if cattivi and cont and rnd.random() < 0.1:
             c = rnd.choice(cont)
@@ -294,11 +306,16 @@ def casi_apposta():
             continue
         raise Sbagliato('divisione di un altro FNX-IR accettata')
     # nomi riservati: si ferma con ErrorePacchi (mai un altro errore, mai un programma sbagliato)
-    for nome in ('anticipa/x', 'x/tl2axi4/count_pacco_0'):
+    for nome, mem in (('anticipa/x', False), ('x/tl2axi4/count_pacco_0', False), ('anticipa/22', True),
+                      ('x/tl2axi4/count_pacco_0', True)):
         g = fnx.leggi_testo(f.testo())
-        r = g.registro(nome, 1, 0)
-        g.prossimo(r, r)
-        g.uscita('or', r)
+        if mem:
+            m = g.memoria(nome, 1, 2, 'mr')
+            g.uscita('or', g.op('memr', 1, [m, g.op('const', 1, [], [0])]))
+        else:
+            r = g.registro(nome, 1, 0)
+            g.prossimo(r, r)
+            g.uscita('or', r)
         g = fnx.leggi_testo(g.testo())
         try:
             CP.compila_fpga_pacchi(g, 2, pacchi=True, k=1, L=3, tab=TAB)
@@ -339,7 +356,8 @@ def prova_spenta(n):
 
 def prova_contatori(n):
     conti = {'compilati': 0, 'pacchi': 0, 'bus_divisi': 0, 'lasciati': 0, 'nell_indirizzo': 0, 'non_accettati': 0,
-             'bus_ignorati': 0}
+             'bus_ignorati': 0, 'con_catene': 0}
+    per_f = {}                            # F -> (compilati, registri nuovi): l'opzione deve impacchettare a ogni F
     for s in range(n):
         rnd = random.Random(10_000 + s)
         f = circuito_con_contatori(rnd)
@@ -354,13 +372,25 @@ def prova_contatori(n):
             continue
         p = info['pacchi']
         conti['compilati'] += 1
-        conti['pacchi'] += len({x[0] for x in p['mappa'].values()})
+        npacchi = len({x[0] for x in p['mappa'].values()})
+        conti['pacchi'] += npacchi
+        c, q = per_f.get(F, (0, 0))
+        per_f[F] = (c + 1, q + npacchi)
+        conti['con_catene'] += info.get('catene', {}).get('catene', 0) > 0       # F = 1: compila senza info
         bus = {}
         for c in p['mappa']:
             bus.setdefault(c.split('/')[0], set()).add(p['fpga_nome'][c])
         conti['bus_divisi'] += sum(len(v) > 1 for v in bus.values())
         for x in ('lasciati', 'nell_indirizzo', 'non_accettati', 'bus_ignorati'):
             conti[x] += len(p[x])
+    # l'opzione impacchetta davvero: a ogni F almeno un registro nuovo ogni 2 circuiti compilati, qualche bus diviso,
+    # e qualche circuito con catene trasformate (giro 2 sul codice, 06c M1/B1 e 06b M2)
+    for F, (c, q) in sorted(per_f.items()):
+        if 2 * q < c:
+            raise Sbagliato(f'prova 3, F {F}: {q} registri nuovi su {c} circuiti compilati')
+    if n >= 50 and (conti['bus_divisi'] == 0 or conti['con_catene'] == 0):
+        raise Sbagliato(f"prova 3: {conti['bus_divisi']} bus divisi, {conti['con_catene']} circuiti con catene")
+    conti['per_F'] = per_f
     return conti
 
 
@@ -371,8 +401,6 @@ def main():
         print(f'prova 1 e 4 (spenta; senza contatori pacchi=True): {stessi} circuiti con lo stesso sha256')
         conti = prova_contatori(n)
         print(f'prova 3 (contatori): {conti}')
-        if conti['pacchi'] < conti['compilati'] or conti['bus_divisi'] == 0:     # l'opzione impacchetta davvero
-            raise Sbagliato(f"prova 3: troppo pochi pacchi ({conti['pacchi']}) o nessun bus diviso")
         fatti, cattivi = casi_apposta()
         print(f'prova 3 (casi fatti apposta): caso R1 giusto su {fatti} divisioni; {cattivi} circuiti con contatori '
               'non accettati o bus ignorati compilati e giusti')

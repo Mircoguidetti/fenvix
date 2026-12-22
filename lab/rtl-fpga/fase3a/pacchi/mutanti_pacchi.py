@@ -71,6 +71,39 @@ def m_uguali_senza_dove(v):
     return lambda g, dove=None, escludi=frozenset(): v(g, None, escludi)
 
 
+def m_niente_con_f48(v):          # niente pacchi quando F è 4 o 8 (06c, mutante A)
+    def comp(f, F, *, pacchi=False, **kw):
+        if pacchi and F in (4, 8):
+            vecchio = CP.non_accettati
+            CP.non_accettati = lambda f_, contatori: set(contatori)
+            try:
+                return v(f, F, pacchi=pacchi, **kw)
+            finally:
+                CP.non_accettati = vecchio
+        return v(f, F, pacchi=pacchi, **kw)
+    return comp
+
+
+def m_solo_r1(v):                 # si impacchetta solo il contatore del caso R1 (06c, mutante B)
+    return lambda f, contatori: set(contatori) - {'x/tl2axi4/count_1'}
+
+
+def m_anticipa_per_nome(v):       # i registri anticipa/<n> abbinati per nome e non per ordine (06b, M2)
+    def fissa(g, oggi, rinomina, pacchi):
+        bp = oggi['blocco_pozzo']
+        chiavi = [('r', d['nome']) for d in g.regs.values()] + [('m', d['nome']) for d in g.mems.values()] + \
+                 [('o', j) for j in range(len(g.uscite))]
+        m = {}
+        for t, n in chiavi:
+            base = rinomina.get(n, n) if t == 'r' else n
+            if t == 'r' and base in pacchi:
+                m[(t, n)] = pacchi[base]
+            else:
+                m[(t, n)] = bp.get((t, base), 0)
+        return m
+    return fissa
+
+
 def m_tutti(v):
     return lambda f, contatori: set(contatori)
 
@@ -136,6 +169,9 @@ MUTANTI = [
     ('spenta con catene spente', CP, 'compila_fpga_pacchi', m_spenta_catene),
     ('controllo dell impronta tolto', CP, 'compila_fpga_pacchi', m_senza_impronta),
     ('niente impacchettato (tutti non accettati)', CP, 'non_accettati', m_tutti),
+    ('niente pacchi con F 4 o 8', CP, 'compila_fpga_pacchi', m_niente_con_f48),
+    ('solo il contatore del caso R1', CP, 'non_accettati', m_solo_r1),
+    ('anticipa/<n> abbinati per nome', CP.MS, 'fissa_per', m_anticipa_per_nome),
 ]
 
 
