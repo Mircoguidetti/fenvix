@@ -6,6 +6,8 @@ sposta_piu_lente. Non si uniscono i programmi (unisci): il VCPL della macchina �
   python -I pezzi_lr10.py compila CARTELLA P K                         VCPL senza e con spostamento -> CARTELLA/kK-pP.json
   python -I pezzi_lr10.py compila CARTELLA P K letti                   come sopra, ma le parole dello scambio che nessuno in
                                                                        questa FPGA legge non entrano (togli_non_lette)
+  python -I pezzi_lr10.py compila CARTELLA P K base                    senza lo spostamento (metà del tempo): serve solo alla
+                                                                       FPGA più lenta, come in sposta_piu_lente
   python -I pezzi_lr10.py riassumi CARTELLA K ATT.txt USCITA.txt       le righe che legge fase3a/conto/otto.py --matrice
                                                                        (coppie da ATT.txt, uscita di misura_lr10.py)
 togli_non_lette: calendario.pianifica mette nel primo core usato tutti gli ingressi che nessuna istruzione legge
@@ -87,7 +89,7 @@ def togli_non_lette(W):
     return tolte
 
 
-def compila_uno(cartella, p, k, letti=False):
+def compila_uno(cartella, p, k, letti=False, base=False):
     t = time.time()
     h = fnx.leggi_testo(open(os.path.join(cartella, f'p{p}.fnx')).read())
     caselle = pickle.load(open(os.path.join(cartella, f'p{p}.caselle.pkl'), 'rb'))
@@ -103,12 +105,13 @@ def compila_uno(cartella, p, k, letti=False):
         r = compila.compila(W, k=k, L=L, tab=tab, lut=True, esporta=esporta, sposta=False)
         ris['vcpl_prima'], ris['ist_prima'] = r[2]['vcpl'], [len(x) for x in r[1].values()]
         print(f"senza spostamento: vcpl {ris['vcpl_prima']}, {time.time() - t:.0f} s", flush=True)
-        # lo spostamento di una FPGA da sola: stessa funzione della fase 2, con una lista di una FPGA
-        lista = [r]
-        fatto = CF.sposta_piu_lente([(W, esporta)], lista, k, L, tab, True)
-        ris['vcpl_dopo'], ris['tenuto'] = lista[0][2]['vcpl'], bool(fatto and fatto[0][2])
-        ris['ist_dopo'] = [len(x) for x in lista[0][1].values()]
-        ris['riparto_registri'] = 'riparto_registri' in lista[0][2]
+        ris['riparto_registri'] = 'riparto_registri' in r[2]
+        if not base:                                # lo spostamento di una FPGA da sola: stessa funzione della fase 2,
+            # con una lista di una FPGA
+            lista = [r]
+            fatto = CF.sposta_piu_lente([(W, esporta)], lista, k, L, tab, True)
+            ris['vcpl_dopo'], ris['tenuto'] = lista[0][2]['vcpl'], bool(fatto and fatto[0][2])
+            ris['ist_dopo'] = [len(x) for x in lista[0][1].values()]
     except (compila.ErroreCompila, compila.ErroreCalendario, compila.ErroreDividi) as e:
         ris['errore'] = f'{type(e).__name__}: {str(e)[:300]}'
     ris['secondi'] = round(time.time() - t)
@@ -134,7 +137,9 @@ def riassumi(cartella, k, att, uscita):
         fatte, spostate = set(), set()
         while True:
             p = max(range(F), key=lambda p: (v[p], -p))
-            if p in fatte:
+            if p in fatte or 'tenuto' not in x[p]:
+                if 'tenuto' not in x[p]:
+                    righe.append(('spostamento_non_fatto', f'FPGA {p}'))
                 break
             fatte.add(p)
             if not x[p]['tenuto']:
@@ -158,8 +163,8 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['prepara'] and len(a) == 4:
         prepara(*a[1:])
-    elif a[:1] == ['compila'] and (len(a) == 4 or a[4:] == ['letti']):
-        compila_uno(a[1], int(a[2]), int(a[3]), len(a) == 5)
+    elif a[:1] == ['compila'] and (len(a) == 4 or a[4:] in (['letti'], ['base'])):
+        compila_uno(a[1], int(a[2]), int(a[3]), a[4:] == ['letti'], a[4:] == ['base'])
     elif a[:1] == ['riassumi'] and len(a) == 5:
         riassumi(a[1], int(a[2]), a[3], a[4])
     else:
