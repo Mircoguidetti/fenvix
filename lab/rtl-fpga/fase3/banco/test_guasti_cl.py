@@ -76,6 +76,9 @@ GUASTI = {
     'avvio dall\'OCL non bloccato': (
         C, "wire p_scrittura_in_corso = (ps == P_LIBERO && pcis_awvalid) || ps == P_WDATO || ps == P_WCORSIE || ps == P_BRESP;",
         "wire p_scrittura_in_corso = 1'b0;"),
+    'avvio indiretto non bloccato con l\'AW preso nello stesso ciclo': (
+        C, "if (!(w_d[0] && p_scrittura_in_corso && e_avvio(ind_addr))) os <= O_PORTA;",
+        "if (!(w_d[0] && (p_scrittura_in_corso && !(ps == P_LIBERO && pcis_awvalid)) && e_avvio(ind_addr))) os <= O_PORTA;"),
     'avvio indiretto non bloccato': (C, "if (!(w_d[0] && p_scrittura_in_corso && e_avvio(ind_addr))) os <= O_PORTA;",
                                      "os <= O_PORTA;"),
     # OCL
@@ -107,6 +110,8 @@ GUASTI = {
     'host: BAR4 senza tempo massimo (con gli errori guardati)': (
         H, "    if (err) return FNXH_ECL;\n    if (pf_ns() - t0 > ns) return FNXH_ETEMPO;", "    if (err) return FNXH_ECL;\n    (void)t0; (void)ns;"),
     'host: BAR4 senza gli errori della macchina': (H, "  return err ? FNXH_EMACCHINA : FNXH_OK;\n}", "  return FNXH_OK;\n}"),
+    'host: BAR4 guarda lo stato al posto degli errori della macchina': (H, "PROVA(pf_ocl_leggi(OCL_MACCH + 4u * M_ERR, &err));",
+                                                                      "PROVA(pf_ocl_leggi(OCL_MACCH + 4u * M_STATO, &err));"),
     'host: secondo pezzo degli XSEND dall\'inizio': (H, "A_CORE(c, SP_TAB, TAB_XSEND + j)", "A_CORE(c, SP_TAB, TAB_XSEND)"),
     'host: lunghezza del programma a 0': (H, "t[TAB_LUNGHEZZA] = np;", "t[TAB_LUNGHEZZA] = 0;"),
     'host: memoria non azzerata': (H, "for (size_t a = 0; a < w; a += BLOCCO)", "for (size_t a = w; a < w; a += BLOCCO)"),
