@@ -22,6 +22,8 @@
 #    con `=`, la scrive con `<=`) diverso. Lo stesso banco con tre varianti del chip (modulo bl): bl_corpo e bl_sempre
 #    (fronte nel corpo del blocco: `always begin @(posedge clk); ...` e `initial forever @(posedge clk) ...`) devono
 #    essere viste come `=`, bl_ombra (variabile locale con il nome della porta, la porta con `<=`) no; gus uguale a rtl.
+#    Anche bl_funzione (q scritta dall'argomento output di una funzione) deve essere vista come `=`.
+# 7) chip/ar.v (reset asincrono su un registro interno): genera.py si deve fermare con il messaggio "più di un fronte".
 # Esce con 1 se una di queste cose non è vera. Scrive LAVORO/prova_vecchio.txt.
 # Uso: bash prova_vecchio.sh LAVORO [CICLI]
 set -uo pipefail
@@ -41,8 +43,10 @@ for chip in vecchio tipi pos bl; do
   "$PY" -I "$QUI/genera.py" --top $chip --fnx "$LAV/gen-$chip/$chip.fnx" --nessun-segno -o "$LAV/gen-$chip-intervalli" \
     > "$LAV/genera-$chip-intervalli.log" 2>&1 || { cat "$LAV/genera-$chip-intervalli.log"; exit 1; }
 done
-for v in bl_corpo bl_sempre bl_ombra; do
-  "$PY" -I "$QUI/genera.py" --top bl --verilog "$QUI/chip/$v.v" -o "$LAV/gen-$v" > "$LAV/genera-$v.log" 2>&1 \
+"$PY" -I "$QUI/genera.py" --top ar --verilog "$QUI/chip/ar.v" -o "$LAV/gen-ar" > "$LAV/genera-ar.log" 2>&1; rc_ar=$?
+for v in bl_corpo bl_sempre bl_ombra bl_funzione; do
+  F=$QUI/chip/$v.v; [ -f "$F" ] || F=$QUI/chip/$v.sv
+  "$PY" -I "$QUI/genera.py" --top bl --verilog "$F" -o "$LAV/gen-$v" > "$LAV/genera-$v.log" 2>&1 \
     || { cat "$LAV/genera-$v.log"; exit 1; }
 done
 # il guscio di vecchio senza il valore iniziale nella dichiarazione delle uscite
@@ -83,8 +87,9 @@ DEFINE=+define+TEMPO0 corsa scrivi0-gus tb_scrivi $(gus gen-vecchio vecchio); rc
 corsa bl-rtl tb_bl "$QUI/chip/bl.v" || { echo "bl-rtl: corsa fallita"; esito=1; }
 corsa bl-gus tb_bl $(gus gen-bl bl) || { echo "bl-gus: corsa fallita"; esito=1; }
 corsa bl-intervalli tb_bl $(gus gen-bl-intervalli bl) || { echo "bl-intervalli: corsa fallita"; esito=1; }
-for v in bl_corpo bl_sempre bl_ombra; do
-  corsa $v-rtl tb_bl "$QUI/chip/$v.v" || { echo "$v-rtl: corsa fallita"; esito=1; }
+for v in bl_corpo bl_sempre bl_ombra bl_funzione; do
+  F=$QUI/chip/$v.v; [ -f "$F" ] || F=$QUI/chip/$v.sv
+  corsa $v-rtl tb_bl "$F" || { echo "$v-rtl: corsa fallita"; esito=1; }
   corsa $v-gus tb_bl $(gus gen-$v bl) || { echo "$v-gus: corsa fallita"; esito=1; }
 done
 corsa scrivi-rtl tb_scrivi "$QUI/chip/vecchio.v"; rc_scrivi_rtl=$?
@@ -107,7 +112,8 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
   echo "scrivik-rtl (force su k): uscita $rc_k_rtl, $(sed -n 3p "$LAV/traccia-scrivik-rtl.txt"); scrivik-gus: uscita $rc_k_gus, $(grep -m1 -o 'guscio pos: .*' "$LAV/corsa-scrivik-gus.log" | cut -c1-80)"
   echo "scrivi0-rtl (q scritta al tempo 0): uscita $rc_s0_rtl, $(grep 'tb_scrivi:' "$LAV/corsa-scrivi0-rtl.log" | head -2 | tr '\n' ' '); scrivi0-gus: uscita $rc_s0_gus, $(grep -m1 -o 'guscio vecchio: .*' "$LAV/corsa-scrivi0-gus.log" | cut -c1-80)"
   echo "bl: $(grep 'cambiano con =' "$LAV/gen-bl/guscio_bl.txt"); bl-rtl: $(wc -l < "$LAV/traccia-bl-rtl.txt") righe, riga 4: $(sed -n 4p "$LAV/traccia-bl-rtl.txt"); bl-gus: traccia $(diversa bl gus); bl-intervalli (q scritta con <=): traccia $(diversa bl intervalli)"
-  for v in bl_corpo bl_sempre bl_ombra; do
+  echo "ar (reset asincrono interno): genera.py uscita $rc_ar, $(tail -1 "$LAV/genera-ar.log" | cut -c1-90)"
+  for v in bl_corpo bl_sempre bl_ombra bl_funzione; do
     echo "$v: $(grep 'cambiano con =' "$LAV/gen-$v/guscio_bl.txt"); riga 4 del chip: $(sed -n 4p "$LAV/traccia-$v-rtl.txt"); gus: traccia $(diversa $v gus)"
   done
   echo "scrivi-rtl: uscita $rc_scrivi_rtl, $(grep -c 'tb_scrivi:' "$LAV/corsa-scrivi-rtl.log") righe, ultima: $(grep 'tb_scrivi:' "$LAV/corsa-scrivi-rtl.log" | tail -1)"
@@ -133,9 +139,10 @@ cmp -s "$LAV/traccia-pos-rtl.txt" "$LAV/traccia-pos-intervalli.txt" && esito=1
 [ "$(wc -l < "$LAV/traccia-pos-rtl.txt")" -eq "$CICLI" ] || esito=1
 [ "$rc_k_rtl" -eq 0 ] && grep -q '^3 .. 01 ' "$LAV/traccia-scrivik-rtl.txt" || esito=1
 [ "$rc_k_gus" -ne 0 ] && grep -q "l'uscita costante k e' stata scritta da fuori" "$LAV/corsa-scrivik-gus.log" || esito=1
-for v in bl_corpo bl_sempre; do grep -q "cambiano con = nel chip (e nel guscio): \['q'\]" "$LAV/gen-$v/guscio_bl.txt" || esito=1; done
+[ "$rc_ar" -ne 0 ] && grep -q "più di un fronte" "$LAV/genera-ar.log" || esito=1
+for v in bl_corpo bl_sempre bl_funzione; do grep -q "cambiano con = nel chip (e nel guscio): \['q'\]" "$LAV/gen-$v/guscio_bl.txt" || esito=1; done
 grep -q "cambiano con = nel chip (e nel guscio): \[\]" "$LAV/gen-bl_ombra/guscio_bl.txt" || esito=1
-for v in bl_corpo bl_sempre bl_ombra; do
+for v in bl_corpo bl_sempre bl_ombra bl_funzione; do
   cmp -s "$LAV/traccia-$v-rtl.txt" "$LAV/traccia-$v-gus.txt" || esito=1
   [ "$(wc -l < "$LAV/traccia-$v-rtl.txt")" -eq "$CICLI" ] || esito=1
 done

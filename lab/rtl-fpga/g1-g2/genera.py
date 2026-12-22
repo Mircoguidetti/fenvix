@@ -11,7 +11,8 @@ Dal chip (Verilog, con il convertitore della fase 1, o un file `.fnx` v0) fa:
 
 Cosa copre (G1) e cosa no:
 - un clock (FNX-IR v0: `clock NOME`), reset sincrono come ingresso normale. Più clock e reset asincrono (FNX-IR v2 di
-  N5) non qui: il guscio a più clock deve campionare come dice FNX-IR v2 §5 (U6 e G3).
+  N5) non qui: il guscio a più clock deve campionare come dice FNX-IR v2 §5 (U6 e G3). Con `--verilog` un blocco con
+  più di un fronte (`always @(posedge clk or posedge rst)`) ferma il generatore, anche su un registro interno.
 - uscite che nel FNX-IR sono un registro (`out NOME %r`, %r dichiarato con `reg`): esatte dopo ogni fronte; uscite che
   sono una costante (`out NOME %c`, %c = `const`): la costante, controllata a ogni fronte. Ogni altra uscita (logica fra registri e
   porta, uscita che dipende da un ingresso dello stesso ciclo, filo) è G3: il generatore si ferma e le elenca; con
@@ -115,19 +116,6 @@ def porte_da_verilog(file_v, top):
     return porte, uscite_bloccanti(cima[0], moduli)
 
 
-def _lato_sinistro(n):
-    """variabili (indirizzo `varp` del VAR nell'albero) scritte da un lato sinistro: VARREF, anche dentro una selezione
-    (SEL, ARRAYSEL, MEMBERSEL: la base è `fromp`, l'indice non è scritto) o un concatenamento (CONCAT: `lhsp` e `rhsp`)"""
-    if isinstance(n, list):
-        return set().union(set(), *[_lato_sinistro(x) for x in n])
-    if not isinstance(n, dict):
-        return set()
-    if n.get('type') == 'VARREF':
-        return {n.get('varp')}
-    chiavi = ('lhsp', 'rhsp') if n.get('type') == 'CONCAT' else ('fromp',)
-    return set().union(set(), *[_lato_sinistro(n.get(k)) for k in chiavi])
-
-
 def _nodi(n, tipi):
     """tutti i nodi di quei tipi nel sotto-albero di n"""
     if isinstance(n, list):
@@ -156,10 +144,37 @@ def uscite_bloccanti(cima, moduli):
     `@(posedge q)` del banco) o le legge al fronte vede il valore nello stesso punto del passo."""
     bloccanti, alias, celle = set(), {}, {}
     for mod in moduli:
+        # una variabile del modulo scritta dentro il corpo di una funzione o di un task (non da un argomento): quando
+        # cambia lo decide chi chiama, e G1 non lo segue: si ferma (revisore gstack del giro 7)
+        for ft in _nodi(mod.get('stmtsp'), ('FUNC', 'TASK')):
+            if any(True for _x in _nodi(ft, ('SENITEM', 'EVENTCONTROL', 'DELAY'))):
+                raise ErroreGuscio(f'il task {ft.get("name")} di {mod.get("name")} aspetta un fronte o un tempo: G1 '
+                                   f'vede i fronti solo nei blocchi always e initial')
+            locali = {v.get('addr') for v in _nodi(ft, ('VAR',))}
+            fuori = sorted({r.get('name') for r in _nodi(ft, ('VARREF',))
+                            if r.get('access') in ('WR', 'RW') and r.get('varp') not in locali})
+            if fuori:
+                raise ErroreGuscio(f'la funzione o il task {ft.get("name")} di {mod.get("name")} scrive variabili del '
+                                   f'modulo dal suo corpo ({", ".join(fuori[:5])}): G1 non sa dire quando cambiano')
         for proc in _nodi(mod.get('stmtsp'), ('ALWAYS', 'INITIAL')):
-            if any(si.get('edgeType') in ('POS', 'NEG', 'BOTH') for si in _nodi(proc, ('SENITEM',))):
-                for a in _nodi(proc, ('ASSIGN',)):
-                    bloccanti |= _lato_sinistro(a.get('lhsp'))
+            fronti = {(si.get('edgeType'), tuple(sorted(r.get('varp') for r in _nodi(si, ('VARREF',)))))
+                      for si in _nodi(proc, ('SENITEM',)) if si.get('edgeType') in ('POS', 'NEG', 'BOTH')}
+            # più di un fronte nello stesso blocco (`always @(posedge clk or posedge rst)`, reset asincrono): il
+            # FNX-IR v0 legge il reset solo al fronte del clock, il chip subito; G1 si ferma (revisore esterno del
+            # giro 7). Il caso di un'uscita con il reset asincrono lo ferma già il FNX-IR (G3)
+            if len({v for _e, v in fronti}) > 1:
+                raise ErroreGuscio(f'un blocco di {mod.get("name")} ha più di un fronte (reset asincrono o due clock): '
+                                   f'il FNX-IR v0 legge tutto solo al fronte del clock, il chip no; è FNX-IR v2 (N5), '
+                                   f'non G1')
+            if fronti:
+                # ogni scrittura che non è il bersaglio di un `<=` cambia subito: `=`, un argomento output o ref di
+                # una funzione o di un task, `++`, `+=` (revisori dei giri 6 e 7: si contano gli accessi WR e RW dei
+                # VARREF, come fa il convertitore)
+                ritardate = set()
+                for a in _nodi(proc, ('ASSIGNDLY',)):
+                    ritardate |= {id(r) for r in _nodi(a.get('lhsp'), ('VARREF',))}
+                bloccanti |= {r.get('varp') for r in _nodi(proc, ('VARREF',))
+                              if r.get('access') in ('WR', 'RW') and id(r) not in ritardate}
         for a in _nodi(mod.get('stmtsp'), ('ASSIGNW',)):
             sx, dx = _unico(a.get('lhsp')), _unico(a.get('rhsp'))
             if isinstance(sx, dict) and sx.get('type') == 'VARREF' and isinstance(dx, dict) and dx.get('type') == 'VARREF':
@@ -382,7 +397,12 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None):
         raise ErroreGuscio(f'il clock {f.clock} è signed')
     per_nome = {d['nome']: d for d in f.regs.values()}
     inizi = {n: per_nome[r]['init'] for n, _w, t, r in uscite if t == 'reg'}
-    p, fnxm, info = PR.prepara(f, cartella, top, F=F)
+    try:
+        p, fnxm, info = PR.prepara(f, cartella, top, F=F)
+    except ErroreGuscio:
+        raise
+    except Exception as e:      # errori del compilatore della fase 2: un messaggio, non un traceback (revisore esterno
+        raise ErroreGuscio(f'compilatore del motore: {type(e).__name__}: {e}')   # del giro 7)
     ingressi = controlla_programma(p, ingressi, uscite)
     testo = open(fnxm, 'rb').read()
     sha = hashlib.sha256(testo).hexdigest()
