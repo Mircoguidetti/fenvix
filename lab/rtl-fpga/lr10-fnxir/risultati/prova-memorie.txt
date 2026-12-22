@@ -1,0 +1,9 @@
+== convertitore della fase 1 (fase1/fnxir/converti.py)
+due_letture: 11 operazioni, 0 registri, 1 memorie, 7 ingressi, 2 uscite
+mem %7 Memory 64 31 Memory
+== strada di luce-giro4 (converti_leggero.py)
+due_letture: 202 operazioni, 1 registri, 0 memorie, 7 ingressi, 2 uscite
+reg %7 Memory 1984 0
+== converti_lr10.py
+due_letture: 11 operazioni, 0 registri, 1 memorie, 7 ingressi, 2 uscite
+mem %7 Memory 64 31 Memory

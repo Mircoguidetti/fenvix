@@ -1,0 +1,17 @@
+== lr10 (Parendi 46cb8a7, BigRocket10x10CoreMeshConfig)
+file 1568, righe con "axi" 0
+  BTB: 1 registri count* larghi [2:0]
+  MulDiv: 1 registri count* larghi [6:0]
+  PTW: 1 registri count* larghi [1:0]
+== controllo: il nostro 64 core
+file 1, righe con "axi" 42571
+  TLToAXI4_1: 2048 registri count* larghi 1 bit
+  TLToAXI4: 192 registri count* larghi 1 bit
+  TLToAXI4: 2 registri count* larghi [3:0]
+  TLBroadcastTracker: 1 registri count* larghi [6:0]
+  TLBroadcastTracker_1: 1 registri count* larghi [6:0]
+  TLBroadcastTracker_2: 1 registri count* larghi [6:0]
+  TLBroadcastTracker_3: 1 registri count* larghi [6:0]
+  BTB: 1 registri count* larghi [2:0]
+  PTW: 1 registri count* larghi [1:0]
+  MulDiv: 1 registri count* larghi [6:0]

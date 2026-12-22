@@ -1,0 +1,11 @@
+memorie logiche dentro DigitalTop: N4 5600, FNX-IR 5592; con gli stessi bit: 5592
+solo in N4 (nome, bit):
+subsystem_sbus/system_bus_noc/noc/nif_slave/b/q/ram_ext	123
+subsystem_sbus/system_bus_noc/noc/nif_slave_2/b/q/ram_ext	123
+subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_97/routers/ingress_unit_1_from_291/route_q/ram_ext	16
+subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_97/routers/ingress_unit_1_from_291/vcalloc_buffer/ram_ext	202
+subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_97/routers/ingress_unit_1_from_291/vcalloc_q/ram_ext	8
+subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_98/routers/ingress_unit_1_from_295/route_q/ram_ext	16
+subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_98/routers/ingress_unit_1_from_295/vcalloc_buffer/ram_ext	202
+subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_98/routers/ingress_unit_1_from_295/vcalloc_q/ram_ext	8
+solo nel FNX-IR (nome, bit):
