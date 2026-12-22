@@ -1,0 +1,7 @@
+== 06:49 oggi 96 s2
+== 07:04 A2 96 s2
+== 07:21 A2 96 s3
+== 07:36 A2 80 s2
+== 07:50 A2 80 s3
+# (aggiunto dopo) le 5 corse qui sopra sono finite con uscita 0: ogni .txt c'è solo dopo `misura.py ... && mv`
+# (comandi in a2/corse_extra.sh); i .log non hanno righe di errore.

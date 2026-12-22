@@ -77,7 +77,7 @@ def costruisci(NX, NY, L, W, senza_mem=()):
         f.restype = ris
         f.argtypes = list(arg)
     t('br_config', ctypes.c_char_p)
-    t('br_nuovo', V, V, ctypes.c_char_p, I, ULL)
+    t('br_nuovo', V, V, ctypes.c_char_p, I, I, ULL)
     t('br_errore_nuovo', ctypes.c_char_p)
     t('br_libera', None, V)
     t('br_vcycle', I, V)
@@ -98,6 +98,11 @@ def costruisci(NX, NY, L, W, senza_mem=()):
     t('br_durata', L_, V, I, I)
     t('br_azzera_durata', None, V, I)
     t('br_reset', None, V, I, I)
+    t('br_forza', None, I, I)
+    t('br_limite', None, L_)
+    t('br_durante', None, V, I)
+    t('br_durante_ris', I, V, I)
+    t('br_cicli_f', L_, I)
     # piattaforma e host, per le prove dirette
     u32, u64 = ctypes.c_uint32, ctypes.c_uint64
     t('pf_scegli', I, I)
@@ -119,6 +124,7 @@ def costruisci(NX, NY, L, W, senza_mem=()):
     t('fnxh_vcycle', I, I, u64)
     t('fnxh_xsend', I, I, I, V, ctypes.c_size_t, P(ctypes.c_size_t))
     t('fnxh_errori', I, I, P(u32), P(u32))
+    t('fnxh_carica_core', I, I, I, V, ctypes.c_size_t, V, V, ctypes.c_size_t)
     del UL
     return so
 
@@ -136,7 +142,7 @@ def libreria(NX, NY, L, W, senza_mem=()):
 class Macchina(rtl.Macchina):
     """come rtl.Macchina, ma l'host passa dalla CL (OCL e PCIS) con la shell finta"""
 
-    def __init__(self, prog, ogni_n1=1, senza_mem=(), seme=1):
+    def __init__(self, prog, ogni_n1=1, senza_mem=(), seme=1, ogni_dma=1):
         if prog.isa != 2 or prog.R != rtl.R or prog.Rn != rtl.RN or prog.L < 3:
             raise NonAdatto(f'il core RTL ha R = {rtl.R} e Rn = {rtl.RN} (ISA v2): programma isa {prog.isa}, '
                             f'R {prog.R}, Rn {prog.Rn}, L {prog.L}')
@@ -148,7 +154,7 @@ class Macchina(rtl.Macchina):
         self.h = so.fnxm_carica(esporta.testo(prog).encode())
         if not self.h:
             raise ErroreModello(so.fnxm_errore_caricamento().decode())
-        self.b = so.br_nuovo(self.h, rtl.parole(prog).encode(), ogni_n1, seme)
+        self.b = so.br_nuovo(self.h, rtl.parole(prog).encode(), ogni_n1, ogni_dma, seme)
         if not self.b:
             testo = so.br_errore_nuovo().decode('utf-8', 'surrogatepass')
             so.fnxm_libera(self.h)

@@ -14,6 +14,8 @@ k 80 e a k 96, oltre il rumore del compilatore, sia nel caso pesante sia nel leg
   `risultati/a2-ingresso-verdetto.txt` (da `a2/righe.py`); verdetto in `risultati/a2-verdetto.txt`; secondo conto in
   `risultati/a2-verdetto-controllo.txt`; conto di t_x e margini per ogni compilazione in `risultati/a2-otto/` (da
   `conto/otto.py --matrice`).
+- **Verificato in più (MISURATO, 22/12, dopo il giro 2 di revisione):** 5 compilazioni di A2 e di oggi sulle altre due
+  divisioni di oggi (`risultati/a2-misura-extra/`, sez. 1), tutte con uscita 0 (comandi in `a2/corse_extra.sh`).
 - **Controlli fatti sulle uscite:**
   - oggi (a) a0 ridà i VCPL della fase 2: 6.084 a k 80 e 5.135 a k 96, come `fase2/numeri/dati.txt` r. 10-11;
   - le 3 divisioni rifatte sono diverse fra loro (km1 di oggi 113.539 / 113.786 / 113.299, di A2 114.816 / 116.080 /
@@ -29,7 +31,11 @@ k 80 e a k 96, oltre il rumore del compilatore, sia nel caso pesante sia nel leg
     lo stesso che `misura.py` compila in A2 a0: `impacchetta()` rifatto oggi in memoria dà lo stesso sha256
     (`a451a2f9bd10dbab...`). Gli ordini a1 e a2 sono lo stesso FNX-IR con registri rimescolati e rinominati
     (`rimescola`, provato in `a2/prova_misura.py`), non riprovati con `uguali.py`;
-  - `a2/controllo_verdetto.awk` si ferma con 2 su ingressi sbagliati (`a2/prova_controllo.sh`: OK).
+  - `a2/controllo_verdetto.awk` si ferma con 2, senza stampare un verdetto, su 12 ingressi sbagliati, e su 5 casi
+    fatti apposta dà l'esito atteso, lo stesso di `verdetto.py`: A2 uguale a oggi → piano B; meglio nel pesante e
+    peggio nel leggero → piano B; passa solo a k 80 → piano B; meglio nel pesante e uguale nel leggero → tiene;
+    minimo e massimo che scelgono divisioni di oggi diverse → tiene (`a2/prova_controllo.sh`: OK; 14 mutanti
+    dell'awk presi su 14).
 - **STIMATO:** t_x (formula della fase 3a, `lab/rtl-fpga/fase3a/RISULTATI.md`, con i numeri MISURATI della corsa del 21/12) e
   quindi i margini; il numero "per caso" (simulazione del programma, sotto); lr10 (sotto).
 - **NON verificato:**
@@ -73,6 +79,25 @@ leggero = t_x `lo` (sez. 3 del piano).
   stimato di t_x: il revisore gstack del giro 1 l'ha rifatto con tutti i t_x uguali, con t_x di A2 uguali a quelli
   di oggi, e con tutti i t_x × 1,5 e × 2, e "A2 tiene" resta (`gstack/14c-review-risultati.md`). Il margine assoluto
   invece sì: con i t_x raddoppiati il caso peggiore di A2 a k 80 scende da 1,23 a 0,91.
+- **Non vale per una sola divisione** (controllo in più chiesto dal revisore esterno del giro 2, MISURATO il VCPL,
+  STIMATO t_x; `risultati/a2-misura-extra/confronto.txt`, da `a2/confronto_extra.py`). Le 6 compilazioni di A2 (a)
+  stanno tutte sulla stessa divisione (a0). Si è compilato A2 anche sulle altre due divisioni di oggi (s2 e s3,
+  quelle di oggi (b)), con l'ordine di oggi, a k 80 e a k 96: 4 compilazioni più una di oggi su s2 per provare la
+  divisione ricostruita (`a2/divisione_da_b.py`), che ridà esattamente il VCPL di prima (5.662). Su ognuna delle 3
+  divisioni A2 alza il margine e abbassa il VCPL:
+
+  | Divisione di oggi | k | VCPL oggi → A2 | Pesante oggi → A2 | Leggero oggi → A2 |
+  | --- | --- | --- | --- | --- |
+  | a0 | 80 | 6.084 → 5.266 | 1,03 → 1,35 (+0,32) | 1,24 → 1,54 (+0,30) |
+  | a0 | 96 | 5.135 → 4.605 | 1,22 → 1,54 (+0,32) | 1,47 → 1,76 (+0,29) |
+  | s2 | 80 | 6.307 → 4.925 | 0,999 → 1,45 (+0,45) | 1,20 → 1,65 (+0,45) |
+  | s2 | 96 | 5.662 → 4.553 | 1,11 → 1,57 (+0,45) | 1,34 → 1,78 (+0,44) |
+  | s3 | 80 | 6.504 → 5.964 | 0,956 → 1,19 (+0,24) | 1,16 → 1,36 (+0,20) |
+  | s3 | 96 | 5.798 → 5.272 | 1,07 → 1,35 (+0,28) | 1,30 → 1,54 (+0,24) |
+
+  Quindi "si divide prima di impacchettare" funziona su tutte e 3 le divisioni di oggi, non solo su a0, e il calo
+  del VCPL c'è in tutte e 6 le coppie (da −8 % a −22 %). Queste sono compilazioni con un solo ordine: non entrano nel
+  verdetto, che resta quello della regola.
 - **Quanto spesso A2 "passerebbe" per caso se non cambiasse niente** (STIMATO, simulazione del programma con i
   rumori presi da questi dati): 12,57 % a k 80 e 5,48 % a k 96. Il verdetto vuole tutti e due i k, che usano le
   stesse divisioni: per il verdetto il numero è al più il più piccolo dei due (5,48 %); vale il prodotto (0,69 %)
@@ -128,7 +153,8 @@ altri 3,3. La scrittura scende da 2,71 a 0,83 µs, perché lo scrittore più car
 
 **VCPL** (MISURATO, con lo spostamento): con la divisione (a) A2 abbassa anche il VCPL. I prototipi dei revisori
 l'avevano già visto (piano, r. 15-16: 5.058 contro 5.376 senza spostamento); il piano B2 temeva il contrario. Con la
-divisione rifatta (b) no: a k 96 A2 (b) 5.781-5.900 contro oggi (b) 5.135-5.798.
+divisione rifatta (b) dipende da k: a k 96 no (A2 (b) 5.781-5.900 contro oggi (b) 5.135-5.798), a k 80 sì (5.009-6.252
+contro 6.084-6.504).
 
 | k | Oggi (a), 3 ordini | A2 (a), 3 ordini | Oggi (b) | A2 (b), 3 semi |
 | --- | --- | --- | --- | --- |
@@ -179,5 +205,5 @@ solo con il FNX-IR di lr10.
   1,17-1,34 a seconda di quanto A2 toglie in lr10. Lo decide il FNX-IR di lr10, che oggi non c'è.
 - I piani B2-B4 non servono: A2 tiene già. B3 (impacchettare tutti i registri stretti) resta un'idea in più: dopo A2
   restano 10.315 parole di registri da meno di 16 bit (contatori compresi) su 20.165.
-- **Perché scende il VCPL:** lo decide una compilazione in più, gratis, su questa macchina: impacchettare solo `sbus`
+- **Perché scende il VCPL:** non si sa ancora, ma c'è su tutte e 3 le divisioni di oggi (sopra). Lo decide una compilazione in più, gratis, su questa macchina: impacchettare solo `sbus`
   (FPGA 6) o solo `mbus` (FPGA 3) e guardare quale FPGA cambia. Non è nel piano: si propone a parte.

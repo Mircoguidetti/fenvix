@@ -1,0 +1,2 @@
+generato: 10 corse, media 67.669 us/ciclo, min 57.097, max 75.966, corse non OK 0
+mano: 10 corse, media 66.858 us/ciclo, min 59.631, max 76.069, corse non OK 0

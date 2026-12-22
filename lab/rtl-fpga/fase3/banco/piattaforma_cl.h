@@ -19,4 +19,11 @@ finta_stat finta_statistiche();
 const char *finta_errore();
 void finta_azzera_errore();
 long finta_cicli(int f);
+// prove dirette: AxSIZE/AxBURST della prossima chiamata PCIS; n operazioni OCL (terne tipo, offset, valore; tipo 0
+// scrittura, 1 lettura, 2 reset della CL) fatte una dopo ogni battuta presa della prossima chiamata PCIS
+void finta_forza(int size, int burst);
+// prove: dopo altri n cicli della FPGA scelta ogni accesso OCL fallisce (0: nessun limite)
+void finta_limite(long cicli_in_piu);
+void finta_durante(const uint32_t *op, int n);
+int finta_durante_ris(uint32_t *out, int max);
 #endif
