@@ -236,7 +236,7 @@ class Programma:
             esige(arr not in self.costanti, f'{dove}: scrive la costante {arr}')
             base = arr[:2] + (arr[2] & ~1,) if self.doppio(*arr) else arr
             if base in self.posti_stato or base in self.posti_uscita:
-                esige(base not in self.scritti, f'{dove}: scrive {base} due volte nello stesso Vcycle (§2.4)')
+                esige(base not in self.scritti or base not in self.posti_stato, f'{dove}: scrive {base} due volte nello stesso Vcycle (§2.4)')
                 self.scritti.add(base)
                 if self.voli == 2 and self.doppio(*arr):
                     # nome con la copia del Vcycle dell'istruzione: S(k+1) per lo stato, O(k) per le uscite

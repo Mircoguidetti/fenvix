@@ -118,12 +118,18 @@ PRESO     fine del lotto presa dall'ultima voce  [prova_regole: AssertionError n
 PRESO     deposito largo: nelle copie solo la parola bassa  [prova_regole: ErroreV4 q: una copia non vale come il padrone]
 PRESO     bit accesi guardati solo nella parola 0 di un'uscita  [prova_regole: AssertionError nessun errore: atteso "bit accesi"]
 PRESO     al più 15 condizioni  [prova_regole: ErroreV4 condizioni ripetute o più di 16]
+PRESO     uscita scritta due volte rifiutata  [prova_regole: ErroreV4 core (0, 0) ciclo 5 ADD: scrive (0, 0, 620) due volte nello stesso Vcycle (§2.4)]
+PRESO     stato scritto due volte da due SEND  [prova_regole: AssertionError nessun errore: atteso "due volte nello stesso Vcycle"]
+PRESO     LST nella memoria di un altro core  [prova_regole: AssertionError nessun errore: atteso "non è di nessuna memoria"]
+PRESO     costante nella zona doppia della rete  [prova_regole: AssertionError nessun errore: atteso "in una zona doppia"]
+PRESO     memorie di core diversi con la stessa base rifiutate  [prova_regole: ErroreV4 memorie a e b sovrapposte]
+PRESO     ingressi fermi creduti buoni dopo una corsa a flusso da N = 1  [prova_fermi: AssertionError ingressi fermi mai riscritti]
 PRESO     LUT nominata come nello stadio 0  [prova_banco: AssertionError banco, seme 6 voli 2 giro 0: r0 = 13319, atteso 57509]
 PRESO     regola §2.5 tolta: stato singolo scritto nello stadio 0  [prova_caso: ErroreV4 r1: una cassetta non vale come il padrone]
 PRESO     regola §2.5 tolta: LST nello stadio 0  [prova_banco: ErroreV4 FPGA 1 core 2 Vcycle 0 periodo 1 ciclo 14 LST {'a': 1600, 'base': 3, 'b': 1027, 'c': 1025}]
 PRESO     compilatore: vite oltre II in registri singoli  [prova_banco: ErroreV4 FPGA 0 core 0 Vcycle 0 periodo 1 ciclo 2 OR {'rd': 257, 'a': 259, 'b': 259, 'u': 1}: legge]
 PRESO     compilatore: scadenza un ciclo dopo  [prova_banco: ErroreV4 lotto 2: scadenza dopo l'XRCV del ciclo 0 (§5.2)]
-guasti delle regole: 125 presi su 125
+guasti delle regole: 131 presi su 131
 controlli tolti uno alla volta: 90 visti da una prova su 99
   non visto, r. 393: esige(k == self.fatto[i] + 1, f'lotto {i}: numero {k} fuori ordine')
   non visto, r. 395: esige(self.fermate[k & 1] is None, f'lotto {i}: fermata {k} sopra una non ancora usata')

@@ -555,12 +555,26 @@ def prova_una_parola_sola(S, reg):
     # §2.4: un posto di stato si scrive una volta sola per Vcycle
     for r, u in ((600, 1), (11, 0)):
         ferma_con('due volte nello stesso Vcycle', {Z: [(2, S(r, u=u)), (13, S(r, u=u))]}, **reg(r & ~1))
+    due = lambda t: (t, I('SEND', core=1, rd=2000, a=K))
+    ferma_con('due volte nello stesso Vcycle', {Z: [due(1), due(9)], (0, 1): []}, voli=1,
+              registri={'q': dict(w=16, padrone=[[0, 1, 2000]], copie=[])})
+    # il registro di un'uscita invece può fare prima da temporaneo: conta l'ultima scrittura
+    for voli in (1, 2):
+        u = voli - 1
+        m = Macchina(Programma(*doc_a_mano({Z: [(1, S(620, 40, u)), (5, I('ADD', rd=620, a=620, b=K, u=u))]}, voli=voli,
+                                           uscite={'o': dict(w=16, parole=[[0, 0, 620]])})))
+        m.corsa(3)
+        assert m.leggi_uscita('o') == 41
     # §2.5: la memoria che conta è quella con un nome; la LLD di una parola qualunque va bene
     una = lambda b: dict(memorie={'m': dict(fpga=0, core=0, base=b, w=16, parole_per_voce=1, profondita=4)})
     scrive = {Z: [(1, I('LST', a=K, base=6, b=K, c=K))]}
     Macchina(Programma(*doc_a_mano(scrive, **una(4)))).corsa(2)
     ferma_con('non è di nessuna memoria', scrive, **una(8))
     ferma_con('non è di nessuna memoria', scrive, **una(3))
+    ferma_con('non è di nessuna memoria', {Z: [], (0, 1): scrive[Z]}, **una(4))        # il nome vale solo nel suo core
+    stesse = {n: dict(una(4)['memorie']['m'], core=c) for c, n in enumerate('ab')}      # stessa base, core diversi: va bene
+    Programma(*doc_a_mano({Z: [], (0, 1): []}, memorie=stesse))
+    ferma_con('in una zona doppia', {Z: []}, core_extra={Z: dict(init=[[1800, 4]])})
     Macchina(Programma(*doc_a_mano({Z: [(1, I('LLD', rd=700, a=K, base=6))]}, **una(8)))).corsa(2)
     ferma_con('già scritta dal suo Vcycle', {Z: [(1, I('LST', a=K, base=2, b=K, c=K)), (9, I('LLD', rd=700, a=K, base=2, u=1))]})
     ferma_con('non scritto in questo Vcycle', {Z: [(1, I('ADD', rd=700, a=600, b=K)), (9, I('ADD', rd=600, a=K, b=K))]},
@@ -609,7 +623,7 @@ def prova_fermi():
     stessa.ripristina(m.fotografia())
     m.corsa(3)                                                  # fermi due corse di fila: non serve riscriverli
     assert m.leggi_registro('q') == 42
-    m.corsa(2, lambda k: {'i': 5})
+    m.corsa(1, lambda k: {'i': 5})                              # basta un Vcycle a flusso
     for x in (m, nuova, stessa):
         try:
             x.corsa(3)
@@ -706,6 +720,7 @@ def prova_stimoli(n=60):
                 for k in range(j0, m.j):
                     out, _f = it.ciclo([gruppi[k][f'i{i}'] for i in range(cir.ninp)])
                 confronta(m, it, cir, out, f'stimoli, seme {s} voli {voli}')
+    assert CONTI['stimoli già presi oltre la fermata'] > n / 2
 
 
 def prova_banco(n=200):

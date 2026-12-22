@@ -160,6 +160,13 @@ GUASTI = [
     ('bit accesi guardati solo nella parola 0 di un\'uscita', 'm', "esige(v >> max(0, self.p.uscite[nome]['w'] - 16 * q) == 0,",
      "esige(q or v >> self.p.uscite[nome]['w'] == 0,"),
     ('al più 15 condizioni', 'm', "<= 16, 'condizioni", "<= 15, 'condizioni"),
+    ('uscita scritta due volte rifiutata', 'm', "base not in self.scritti or base not in self.posti_stato,", "base not in self.scritti,"),
+    ('stato scritto due volte da due SEND', 'm', "base not in self.scritti or base not in", "base not in self.scritti or nome == 'SEND' or base not in"),
+    ('LST nella memoria di un altro core', 'm', "any((x['fpga'], x['core']) == (f, c) and x['base'] <= ind", "any(x['base'] <= ind"),
+    ('costante nella zona doppia della rete', 'm', "esige(not self.doppio(*q), f'costante", "esige(q[2] >= self.rete or not self.doppio(*q), f'costante"),
+    ('memorie di core diversi con la stessa base rifiutate', 'm', "(z['fpga'], z['core']) != y or ", ""),
+    ('ingressi fermi creduti buoni dopo una corsa a flusso da N = 1', 'm', "self.pronti = self.fermi or self.senza_ingressi",
+     "self.pronti = self.fermi or self.senza_ingressi or self.pronti and N == 1"),
     ('LUT nominata come nello stadio 0', 'gg', "st = q.s // II", "st = 0 if q.nome == 'LUT' else q.s // II",
      "st, v = x.s // II, dict(x.v)", "st, v = 0 if x.nome == 'LUT' else x.s // II, dict(x.v)"),
     ('regola §2.5 tolta: stato singolo scritto nello stadio 0', 'mg', "esige(ultimo, f'{dove}: scrive il posto singolo",
@@ -201,7 +208,7 @@ def prova(lavoro):
     import prove_v4
 
     def tempo(*_a):
-        raise TimeoutError(f'non finisce in {TEMPO} s')
+        raise TimeoutError('non finisce in tempo')
     signal.signal(signal.SIGALRM, tempo)
     signal.alarm(TEMPO if prog > 45 else TEMPO // 2)                                         # le prove sane finiscono in molto meno
     for f in prove_v4.PROVE[-1:] if solo_caso else prove_v4.PROVE:      # solo_caso: la regola serve davvero?
