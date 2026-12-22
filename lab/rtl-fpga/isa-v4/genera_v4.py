@@ -202,7 +202,9 @@ def compila(cir, seme, voli=2, F=None, NX=None, NY=None, L=None, X=None, tutti_s
 
 def _prova(cir, r, par, II, pozzi, coni, casa, ncore, core_mem, base_mem, doppi, tutti_singoli, sfasa):
     voli, F, NX, NY, L, X = (par[k] for k in ('voli', 'F', 'NX', 'NY', 'L', 'X'))
-    R, Rn, Rnd, Rd = 2048, 256, 128, 512
+    Rn = r.choice([256, 384])
+    R, Rnd = 2048, r.choice([64, 96, 128, Rn - 128])
+    Rd = defaultdict(lambda: r.choice([128, 256, 512, 1024]))   # per core
     nodi, archi = [], []                                # archi (a, b, w, d): s_b + d * II >= s_a + w
 
     def metti(*a, **k):
@@ -414,7 +416,7 @@ def _prova(cir, r, par, II, pozzi, coni, casa, ncore, core_mem, base_mem, doppi,
         cas0[(f, c)].append([posto, cir.iniziali[i]])
     istr = {}
     for fc in attivi:
-        doc['core'].append(dict(fpga=fc[0], core=fc[1], Rd=Rd, init=init[fc], tabella=cir.tab, cassetta=cas0[fc]))
+        doc['core'].append(dict(fpga=fc[0], core=fc[1], Rd=Rd[fc], init=init[fc], tabella=cir.tab, cassetta=cas0[fc]))
         parole, t = [], 0
         for q in sorted(per_core[fc]):
             if q > t:
@@ -426,14 +428,14 @@ def _prova(cir, r, par, II, pozzi, coni, casa, ncore, core_mem, base_mem, doppi,
         f, c = casa[('reg', i)], core_pozzo[('reg', i)]
         doc['registri'][f'r{i}'] = dict(
             w=16, padrone=[[f, c, nomi_stato[(i, f, c)][0]]],
-            copie=[[[g, d, b]] for (q, g, d), (b, _z) in nomi_stato.items() if q == i and (g, d) != (f, c)],
-            cassette=[[0, g, d, posto] for (g, d, q), (posto, _x) in voci_stato.items() if q == i])
+            copie=[[[g, d, b]] for (q, g, d), (b, _z) in nomi_stato.items() if q == i and (g, d) != (f, c)])
     for i in range(len(cir.usc)):
         doc['uscite'][f'u{i}'] = dict(w=16, parole=[list(scr_usc[i].core) + [nomi_usc[i][0]]])
     for m in range(cir.nmem):
         doc['memorie'][f'm{m}'] = dict(fpga=casa[('mem', m)], core=core_mem[m], base=base_mem[m], w=16,
                                        parole_per_voce=1, profondita=cir.prof)
     doc['ingressi'] = {f'i{i}': dict(w=16) for i in range(cir.ninp)}
+    doc['condizioni'] = ['ferma']
     doc['derivati'] = [dict(registro=f'r{i}', memoria=f'm{m}', tabella=cir.tab, **_cono(cir, ind))
                        for i, m, ind in getattr(cir, 'derivati', ())]
 
@@ -456,7 +458,7 @@ def _prova(cir, r, par, II, pozzi, coni, casa, ncore, core_mem, base_mem, doppi,
                 if h == g and casa[('reg', i)] == f:
                     per[i][0].append([c, posto])
                     per[i][1].append(x.s)
-            for voci in taglia([(dict(casella=invii[('stato', i)].v['slot'], posti=a), min(b))
+            for voci in taglia([(dict(casella=invii[('stato', i)].v['slot'], stato=[f'r{i}', 0], posti=a), min(b))
                                 for i, (a, b) in per.items()]):
                 sl = {z['casella'] for z, _b in voci}
                 fine = max(x.s for x in invii.values() if x.core[0] == f and x.v['slot'] in sl) + L + X
@@ -554,17 +556,19 @@ class Registri:
     (§2.3); gli altri si dividono un registro singolo finché le loro vite, modulo II, non si toccano."""
 
     def __init__(self, II, voli, R, Rn, Rnd, Rd):
-        self.II, self.rete = II, R - Rn
-        self.lib = {('p', True): (0, 2), ('p', False): (Rd, 1), ('n', True): (self.rete, 2), ('n', False): (self.rete + Rnd, 1)}
+        self.II, self.rete, self.R, self.Rnd, self.Rd = II, R - Rn, R, Rnd, Rd
         self.pros = defaultdict(int)
         self.usati = defaultdict(list)                  # (fc, parte, doppio) -> [(registro, cicli occupati)]
 
     def fisso(self, fc, rete, doppio):
         z = ('n' if rete else 'p', bool(doppio))
-        b, passo = self.lib[z]
-        n = self.pros[(fc, z)]
+        meta = self.rete + self.Rnd if rete else self.Rd[fc]    # dove finisce la zona doppia
+        da, a = ((self.rete if rete else 0), meta) if doppio else (meta, self.R if rete else self.rete)
+        b = da + self.pros[(fc, z)] * (2 if doppio else 1)
         self.pros[(fc, z)] += 1
-        return b + n * passo, bool(doppio)
+        if b >= a:
+            raise NonSta('registri finiti')
+        return b, bool(doppio)
 
     def temporaneo(self, fc, rete, s, fine):
         # occupato dal ciclo dopo l'emissione all'ultima lettura (o all'arrivo), estremi compresi
