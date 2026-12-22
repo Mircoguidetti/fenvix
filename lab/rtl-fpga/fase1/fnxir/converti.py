@@ -983,6 +983,7 @@ def stato_senza_iniziale(albero, per_indirizzo):
                 "modo": "initial"}
         if tipo == "UNPACKARRAYDTYPE":
             voce["elementi"] = _elementi(per_indirizzo, n)
+            voce["larghezza"] = _larghezza_elemento(per_indirizzo, n)
             risultato["array"].append(voce)
         elif tipo in _TIPI_REGISTRO:
             if tipo in ("BASICDTYPE", "ENUMDTYPE") and w <= {"fronte", "fronte_ff"} and "fronte_ff" in w \
@@ -1008,6 +1009,16 @@ def _elementi(per_indirizzo, var):
         while tipo.get("type") in ("REFDTYPE", "TYPEDEFDTYPE") and tipo.get("refDTypep") in per_indirizzo:
             tipo = per_indirizzo[tipo["refDTypep"]]
     return n
+
+
+def _larghezza_elemento(per_indirizzo, var):
+    """Larghezza in bit di un elemento di un array unpacked (tipo base), None se non si legge."""
+    tipo = _tipo(per_indirizzo, var)
+    while tipo.get("type") == "UNPACKARRAYDTYPE":
+        tipo = per_indirizzo.get(tipo.get("refDTypep"), {})
+        while tipo.get("type") in ("REFDTYPE", "TYPEDEFDTYPE") and tipo.get("refDTypep") in per_indirizzo:
+            tipo = per_indirizzo[tipo["refDTypep"]]
+    return _larghezza_tipo(tipo)
 
 
 def _nel_tipo(albero, indirizzo):
@@ -1378,7 +1389,7 @@ def registri_diversi_da_zero(sonda, moduli, top):
 
 
 def _elementi_per_nome(pulito):
-    """{hw.module: {nome: n}}: registri senza nome (`%N = seq.firreg ... : iW`) per nome Verilog al punto del testo
+    """{hw.module: {nome: [larghezze]}}: registri senza nome (`%N = seq.firreg ... : iW`) per nome Verilog al punto del testo
     dove circt-verilog li mette (per l'elemento di un array diviso in registri: il nome dell'array nel lato sinistro
     della scrittura, MISURATO). Gli stessi passi di _hw_per_moduli, con le posizioni (--mlir-print-debuginfo)."""
     testo = _esegui([_strumento("circt-opt"), *[x for x in PASSI_CIRCT_OPT if x != "--hw-flatten-modules"],
@@ -1402,13 +1413,13 @@ def _elementi_per_nome(pulito):
                          flags=re.S | re.M):
         conta = {}
         for riga in m.group(2).split("\n"):
-            r = re.match(r"\s*%\d+ = seq\.firreg\b(.*?) : i\d+ loc\((.*)\)\s*$", riga)
+            r = re.match(r"\s*%\d+ = seq\.firreg\b(.*?) : i(\d+) loc\((.*)\)\s*$", riga)
             if not r or re.search(r'\bname(?: =)? "', r.group(1)):
                 continue
-            p = punto(r.group(2))
+            p = punto(r.group(3))
             nome = _nome_da_loc(p) if p else None
             if nome:
-                conta[nome] = conta.get(nome, 0) + 1
+                conta.setdefault(nome, []).append(int(r.group(2)))
         risultato[m.group(1)] = conta
     return risultato
 
@@ -1420,16 +1431,25 @@ def memorie_tolte(sonda, moduli, pulito):
     registro per ogni elemento (array piccolo diviso in registri senza nome: si contano quelli messi da circt-verilog
     sul nome dell'array, _elementi_per_nome). Altrimenti circt-verilog l'ha sostituito in tutto o in parte con
     costanti (elemento costante e uno con dati, tenuta scritta a mano, scrittura di tutto l'array, MISURATO dai
-    revisori del giro 9): si ferma, qualunque sia la forma. Restituisce le memorie tolte, come testo."""
+    revisori del giro 9): si ferma. Un array diviso in registri si accetta solo con esattamente un registro per
+    elemento della larghezza dell'elemento, e solo se tutte le copie del modulo (parametri) hanno gli stessi elementi
+    e la stessa larghezza (revisori del piano C). Restituisce le memorie tolte, come testo."""
     tolte = set()
     per_modulo = {}
     for a in sonda["array"]:
         # Verilator fa una copia del modulo per ogni insieme di parametri: la stessa memoria arriva una volta per
         # copia; si conta una volta sola, e ogni hw.module la deve tenere (giro 14, prova U5 fpga_ram_varianti3.v:
         # con 3 varianti le 3 voci uguali erano contate in ogni variante e la memoria si fermava per sbaglio)
+        # Le copie possono avere un numero di elementi o una larghezza diversi (parametri): per un array diviso in
+        # registri si accetta solo se tutte le copie hanno lo stesso numero di elementi e la stessa larghezza
+        # (revisori del piano C, gstack/55 e gstack/56: con una voce sola la variante a 3 elementi passava con i
+        # 2 registri dell'altra); altrimenti l'array diviso in registri si ferma (fermate di troppo possibili).
         lista = per_modulo.setdefault(a["modulo"], [])
-        if not any(b["nome"] == a["nome"] for b in lista):
-            lista.append(a)
+        uguale = next((b for b in lista if b["nome"] == a["nome"]), None)
+        if uguale is None:
+            lista.append(dict(a))
+        elif (uguale.get("elementi"), uguale.get("larghezza")) != (a.get("elementi"), a.get("larghezza")):
+            uguale["elementi"] = None
     elementi = None
     for modulo, arr in per_modulo.items():
         varianti = _varianti(modulo, moduli, sonda["moduli"])
@@ -1452,9 +1472,10 @@ def memorie_tolte(sonda, moduli, pulito):
             if mancano and elementi is None:
                 elementi = _elementi_per_nome(pulito)
             # array diviso in un registro per elemento (solo senza blocco generate: il nome nel testo è quello
-            # dell'array)
-            mancano = [a for a in mancano if "." in a["nome"] or not a.get("elementi")
-                       or elementi.get(h, {}).get(a["testo"], 0) < a["elementi"]]
+            # dell'array): esattamente un registro per elemento, ciascuno largo quanto l'elemento (revisori del
+            # piano C: un elemento scritto a pezzi diventava due registri e copriva un elemento tolto)
+            mancano = [a for a in mancano if "." in a["nome"] or not a.get("elementi") or not a.get("larghezza")
+                       or elementi.get(h, {}).get(a["testo"], []) != [a["larghezza"]] * a["elementi"]]
             if len(mancano) > memorie:
                 tolte.update(f"{modulo}.{a['nome']} ({a['loc']})" for a in mancano)
     return sorted(tolte)

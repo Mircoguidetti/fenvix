@@ -1,0 +1,57 @@
+# misura_pianoC.sh, convertitore di oggi (dopo le correzioni della revisione del piano C; MISURATO 22/12/2026)
+== p_r55_mem_varianti_elementi.v (top t)
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: s.sm (e,8:13,8:15)): circt-verilog
+== p_r55_mem_varianti_fermata_di_troppo.v (top t)
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: s.sm (e,8:13,8:15)): circt-verilog
+== p_r55_mem_elemento_diviso.v (top t)
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: t.sm (e,2:13,2:15)): circt-verilog
+== p_r55_d6_ifdef_line.v (top q, reset rst_n)
+ERRORE del convertitore: registro u/k: discesa o reset attivo basso in un design con la direttiva `line (q.v): le posizioni del sorgente non si possono controllare (D2/D6); togliere la direttiva
+== p_r55_d6_controllo_senza_ifdef.v (top q, reset rst_n)
+ERRORE del convertitore: registro u/k: discesa o reset attivo basso in un design con la direttiva `line (q.v): le posizioni del sorgente non si possono controllare (D2/D6); togliere la direttiva
+== p_c56_1_memoria_varianti_elementi.v (top cima)
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: m.mem (e,2:13,2:16)): circt-verilo
+== p_c56_m2_memoria_due_dimensioni.v (top cima)
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: m.mem (e,2:13,2:16)): circt-verilo
+== p_c56_3_memoria_elemento_diviso.v (top cima)
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: cima.mem (e,2:13,2:16)): circt-ver
+== p_c56_2_d6_stesso_nome_line.v (top q, reset rst_n)
+ERRORE del convertitore: registro u/k: discesa o reset attivo basso in un design con la direttiva `line (q.v): le posizioni del sorgente non si possono controllare (D2/D6); togliere la direttiva
+
+# misura_pianoC.sh, albero del commit c4d21662 (piano C con la prima correzione delle memorie; git archive)
+== p_r55_mem_varianti_elementi.v (top t)
+  seme 3 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita y diversa: interprete 0x50, verilator 0x0
+  seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita y diversa: interprete 0x50, verilator 0x0
+  seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita y diversa: interprete 0x50, verilator 0x0
+  seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita y diversa: interprete 0x50, verilator 0x0
+== p_r55_mem_varianti_fermata_di_troppo.v (top t)
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: s.sm (e,8:13,8:15)): circt-verilog
+== p_r55_mem_elemento_diviso.v (top t)
+  seme 3 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita y diversa: interprete 0x5, verilator 0x0
+  seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita y diversa: interprete 0x5, verilator 0x0
+  seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita y diversa: interprete 0x5, verilator 0x0
+  seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita y diversa: interprete 0x5, verilator 0x0
+== p_r55_d6_ifdef_line.v (top q, reset rst_n)
+  seme 3 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
+  seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
+  seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
+  seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
+== p_r55_d6_controllo_senza_ifdef.v (top q, reset rst_n)
+ERRORE del convertitore: registro u/k: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --public-flat-rw)
+== p_c56_1_memoria_varianti_elementi.v (top cima)
+  seme 3 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita qa diversa: interprete 0x7, verilator 0x0
+  seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita qa diversa: interprete 0x7, verilator 0x0
+  seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita qa diversa: interprete 0x7, verilator 0x0
+  seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita qa diversa: interprete 0x7, verilator 0x0
+== p_c56_m2_memoria_due_dimensioni.v (top cima)
+ERRORE del convertitore: costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria senza valore iniziale che circt-verilog non tiene come memoria: m.mem (e,2:13,2:16)): circt-verilo
+== p_c56_3_memoria_elemento_diviso.v (top cima)
+  seme 3 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita q diversa: interprete 0x9, verilator 0x0
+  seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita q diversa: interprete 0x9, verilator 0x0
+  seme 5 modo v2: 0 differenze
+  seme 5 modo v0: 0 differenze
+== p_c56_2_d6_stesso_nome_line.v (top q, reset rst_n)
+  seme 3 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
+  seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
+  seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
+  seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5

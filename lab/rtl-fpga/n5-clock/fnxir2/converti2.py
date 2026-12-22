@@ -228,17 +228,27 @@ class Convertitore2(C.Convertitore):
         """Vero se ogni blocco `always` che scrive il registro `op` (albero di Verilator, forme_negedge.py) ha
         tanti fronti quanti operandi di clock e reset, tutti `posedge`/`negedge` di una porta di ingresso, e tanti
         `negedge` quanti ne dice il MLIR (D2, D6). Una forma diversa, nessun blocco o la strada FIRRTL: falso.
-        Dal giro 14 contano solo i blocchi della variabile con lo stesso nome del registro (ultima parte del nome
-        del MLIR, dopo il percorso dell'istanza `u/` e il prefisso del blocco generate `g.`): con `line,
-        `ifdef VERILATOR o macro due variabili diverse
-        possono avere la stessa posizione (rilievo di gstack del giro 14)."""
+        Dal giro 14 contano solo i blocchi della variabile con lo stesso nome del registro (nome del MLIR dopo il
+        percorso dell'istanza `u/`, con il prefisso del blocco generate `g.`): con `line, `ifdef VERILATOR o macro
+        due variabili diverse possono avere la stessa posizione (rilievo di gstack del giro 14). Dopo i revisori del
+        piano C: blocchi di due moduli diversi con quel nome sulla stessa chiave fermano, e un design con `line
+        ferma con un messaggio suo."""
         if self.forme_negedge is None or self.strada != "verilog":
             return False
         nome = (L.prop(op.proprieta, "name") or "").strip('"')
-        blocchi = [voci for n, voci in self.forme_negedge.get(_posizione(op.loc)) or []
-                   if nome and n == re.split(r"[./]", nome)[-1]]
-        if not blocchi:
+        linea = self.forme_negedge.get(("`line",))
+        if linea:
+            raise ErroreConversione(f"registro {nome}: discesa o reset attivo basso in un design con la direttiva "
+                                    f"`line ({linea}): le posizioni del sorgente non si possono controllare (D2/D6); "
+                                    f"togliere la direttiva")
+        voci_chiave = [v if len(v) == 3 else (v[0], v[1], None)
+                       for v in self.forme_negedge.get(_posizione(op.loc)) or []]
+        proprio = nome.rsplit("/", 1)[-1]
+        scelti = [(voci, mod) for n, voci, mod in voci_chiave
+                  if nome and (n == proprio or (mod is None and n == re.split(r"[./]", nome)[-1]))]
+        if not scelti or len({mod for _v, mod in scelti}) > 1:
             return False
+        blocchi = [voci for voci, _m in scelti]
         n_fronti = 2 if L.ha_parola(op.proprieta, "isAsync") else 1
         n_neg = self._negedge_attesi(op)
         for voci in blocchi:

@@ -59,3 +59,31 @@ ERRORE del convertitore: registro b: reset attivo basso non scritto come `negedg
   seme 3 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
   seme 5 modo v2: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
   seme 5 modo v0: DIFFERENZA: tick attivo 0 (tick base 0): uscita o0 diversa: interprete 0x0, verilator 0x5
+
+# misura_giro14c.sh dopo le correzioni della revisione del piano C (MISURATO 22/12/2026): c14_d6a e c14_d6c si fermano per la direttiva `line
+== c14_x1_line_bit.sv
+  seme 3 modo v2: 0 differenze
+  seme 3 modo v0: 0 differenze
+  seme 5 modo v2: 0 differenze
+  seme 5 modo v0: 0 differenze
+== c14_x3_macro_bit.sv (solo le uscite, senza --public-flat-rw)
+  seme 3 modo v2: 0 differenze sulle uscite
+  seme 3 modo v0: 0 differenze sulle uscite
+  seme 5 modo v2: 0 differenze sulle uscite
+  seme 5 modo v0: 0 differenze sulle uscite
+== c14_x4_line_int_modulo.sv
+  seme 3 modo v2: 0 differenze
+  seme 3 modo v0: 0 differenze
+  seme 5 modo v2: 0 differenze
+  seme 5 modo v0: 0 differenze
+== c14_x5_line_int_contatore.sv
+  seme 3 modo v2: 0 differenze
+  seme 3 modo v0: 0 differenze
+  seme 5 modo v2: 0 differenze
+  seme 5 modo v0: 0 differenze
+== c14_d6a_line_ifndef.v
+ERRORE del convertitore: registro k: discesa o reset attivo basso in un design con la direttiva `line (q.v): le posizioni del sorgente non si possono controllare (D2/D6); togliere la direttiva
+== c14_d6b_senza_line.v
+ERRORE del convertitore: registro b: reset attivo basso non scritto come `negedge porta` nel sorgente: non supportato (D6; con `posedge` di un filo negato Verilator risponde diverso secondo --public-f
+== c14_d6c_line.v
+ERRORE del convertitore: registro k: discesa o reset attivo basso in un design con la direttiva `line (q.v): le posizioni del sorgente non si possono controllare (D2/D6); togliere la direttiva

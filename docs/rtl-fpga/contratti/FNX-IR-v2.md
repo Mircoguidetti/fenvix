@@ -117,8 +117,10 @@ troppo: si scrive come vettore di bit con un valore iniziale, come dice il messa
 senza valore iniziale scritte in un blocco con fronte: il valore iniziale non si può dare (circt-verilog lo perde,
 MISURATO), quindi si controlla che circt-verilog le tenga in ogni hw.module che viene dal loro modulo, come
 `seq.firmem` (contate: il nome si perde), come registro-array con il loro nome, o con un registro per elemento messo
-sul nome della memoria nel sorgente; altrimenti si fermano, qualunque sia la forma (elementi costanti, tenuta
-scritta a mano, scrittura di tutta la memoria, parametri). Si ferma anche ogni variabile di una interface senza
+sul nome della memoria nel sorgente, esattamente uno per elemento e largo quanto l'elemento, con tutte le copie
+del modulo (parametri) della stessa grandezza (revisori del piano C: un elemento scritto a pezzi o copie di grandezza
+diversa nascondevano un elemento sostituito da una costante); altrimenti si fermano (elementi costanti, tenuta
+scritta a mano, scrittura di tutta la memoria, parametri; fermate di troppo possibili). Si ferma anche ogni variabile di una interface senza
 valore iniziale scritta in un blocco con fronte (circt-verilog la toglie come un registro e non tiene il valore
 iniziale di una variabile di interface, Q2d). Limiti: dentro una memoria che circt-verilog tiene non si controlla
 che un elemento non sia sostituito con una costante (nelle prove non succede, non è dimostrato).
@@ -134,12 +136,15 @@ nei file: le forme del giro 9 (funzione con argomento `output`, variabili di sta
 ogni scrittura conta (`_scritture`) e il registro tolto da circt-verilog si ferma se la sua costante non è 0.
 
 Reset attivo basso e discesa (D2, D6) dal giro 14: la forma della lista di sensibilità si legge nell'albero di
-Verilator sui file veri e si cerca con la posizione della dichiarazione (file, riga, colonna); con `` `line `` (anche
-visto solo da circt-verilog) due variabili diverse potevano avere la stessa posizione e il registro con la forma
+Verilator sui file veri e si cerca con la posizione della dichiarazione (file, riga, colonna); con `` `line `` due
+variabili diverse potevano avere la stessa posizione e il registro con la forma
 vietata leggeva quella dell'altra (rilievo di gstack del giro 14, risultato sbagliato dal giro 12). Ora contano solo i
 blocchi della variabile con lo stesso nome del registro del MLIR (ultima parte, dopo il percorso dell'istanza `u/` e il
 prefisso del blocco generate `g.`):
-se non ce ne sono, si ferma.
+se non ce ne sono, si ferma. Dopo la revisione del piano C: il nome si confronta intero (con il prefisso del
+blocco generate), blocchi di moduli diversi sulla stessa posizione fermano, e in un design con una direttiva
+`` `line `` (che Verilator applica anche nei rami saltati di un `` `ifdef ``) ogni registro con discesa o reset
+attivo basso si ferma con un messaggio.
 
 ## 5. Banco e guscio a più clock (D9, D10; MISURATO in T10, `lab/rtl-fpga/n5-clock/guscio/`)
 
