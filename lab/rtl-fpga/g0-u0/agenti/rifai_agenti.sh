@@ -4,9 +4,12 @@
 # Strumenti: lab/rtl-fpga/installa.sh già lanciato; UVM 2020.3.1 in UVM20 (come ../rifai.sh, commit 78c06547).
 # Spazio: circa 6-8 GB (file precompilati di Verilator); tempo: circa 40 min di costruzione, 31-34 min per ogni
 # ripetizione completa e 2,2-2,7 min per ogni ripetizione in più delle varianti senza guscio (schema di RISULTATI.md: 3 e 10).
-# Modo 3 (guscio senza motore sulla CPU, uscite registrate e rilette): per gli N in MODO3 (di default "1 8", vuoto per
-# saltarlo), 10 ripetizioni; circa 4 min di costruzione, 6 min di registrazione e 18 min di corse per N = 1 e 8.
-# Uso: [MODO3="1 8"] bash rifai_agenti.sh CARTELLA_NUOVA [RIPETIZIONI=3] ["N..."="1 2 4 8"] [RIPETIZIONI_SENZA_GUSCIO=10]
+# Con 8 copie fra gli N: GUS8 (di default 5) ripetizioni in più, alternate, delle varianti dietro il guscio, come nel
+# CSV di RISULTATI.md (circa 17 min l'una).
+# Modo 3 (guscio senza motore sulla CPU, uscite registrate e rilette): per gli N in MODO3 (di default quelli fra 1 e 8
+# che sono negli N, vuoto per saltarlo), 10 ripetizioni; per N = 1 e 8 circa 6 min di costruzione, 5 min di
+# registrazione e 12 min di corse, circa 22 min in tutto.
+# Uso: [GUS8=5] [MODO3="1 8"] bash rifai_agenti.sh CARTELLA_NUOVA [RIPETIZIONI=3] ["N..."="1 2 4 8"] [RIPETIZIONI_SENZA_GUSCIO=10]
 set -euo pipefail
 QUI=$(cd "$(dirname "$0")" && pwd)
 LAV=$1; R=${2:-3}; NN=${3:-1 2 4 8}; RR=${4:-10}
@@ -42,7 +45,11 @@ bash "$QUI/misura_agenti.sh" "$LAV" "$R" "$NN" rtl-base rtl-uvm17 rtl-uvm20 gus-
 if [ "$RR" -gt "$R" ]; then
   PRIMA=$((R + 1)) bash "$QUI/misura_agenti.sh" "$LAV" "$RR" "$NN" rtl-base rtl-uvm17 rtl-uvm20 > /dev/null
 fi
-for n in ${MODO3-1 8}; do
+if [[ " $NN " == *" 8 "* ]] && [ "${GUS8:-5}" -gt 0 ]; then
+  PRIMA=$((R + 1)) bash "$QUI/misura_agenti.sh" "$LAV" "$((R + ${GUS8:-5}))" 8 gus-base gus-uvm17 gus-uvm20 > /dev/null
+fi
+M3=""; for n in $NN; do [ "$n" = 1 ] || [ "$n" = 8 ] && M3="$M3 $n"; done
+for n in ${MODO3-$M3}; do
   bash "$QUI/costruisci_agenti.sh" "$LAV" "$n" reg-base rip-base rip-uvm17 rip-uvm20
   # registra le uscite del motore con il banco semplice (deve finire con "G0 base: OK"), poi le rilegge senza motore
   FNX_TRACCIA="$LAV/n$n/uscite.bin" "$LAV/n$n/obj-reg-base/Vtb" +FIRMWARE="$LAV/firmware.hex" +FNXM="$LAV/n$n/multi.fnxm" \

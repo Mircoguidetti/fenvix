@@ -1,0 +1,26 @@
+circuito oggi
+k 96
+divisione a
+id a1
+metodo fissa
+km1 113539.0
+vcpl 5846
+vcpl_senza_sposta 5948
+vcpl_fpga 3781 3998 3834 5846 4040 4086 4798 3935
+spostate 3:5948->tenuto
+parole_scambiate 34865
+parole_conto_mio 34865
+parole_contatori 15694
+parole_stretti 25995
+registri_nuovi 0
+istruzioni_fpga 278749 278596 263281 263472 276546 279411 273456 265175
+secondi 802
+picco_mib 6930
+coppie_da_0 0 432 261 356 261 261 270 261
+coppie_da_1 353 0 252 292 252 252 260 252
+coppie_da_2 292 292 0 332 292 292 300 292
+coppie_da_3 2544 2539 2539 0 2543 2539 2545 2539
+coppie_da_4 272 272 272 317 0 416 332 272
+coppie_da_5 265 265 265 305 313 0 273 265
+coppie_da_6 631 631 631 671 645 631 0 631
+coppie_da_7 335 335 335 376 335 335 344 0
