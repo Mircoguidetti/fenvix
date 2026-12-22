@@ -1,0 +1,269 @@
+--- a/lab/rtl-fpga/fase1/fnxir/converti.py	2026-12-22 13:53:29.698250573 +0000
++++ b/lab/rtl-fpga/fase1/fnxir/converti.py	2026-12-22 19:51:31.048282063 +0000
+@@ -858,7 +858,7 @@
+     _ferma_se_cicli(prima_di_deseq)
+     if senza_iniziale and (senza_iniziale["array"] or senza_iniziale["candidati"]):
+         moduli = _moduli_hw(_hw_per_moduli(pulito))
+-        tolte_mem = memorie_tolte(senza_iniziale, moduli, pulito)
++        tolte_mem = memorie_tolte(senza_iniziale, moduli, pulito, _posizioni_sicure(file_v, definizioni))
+         if tolte_mem:
+             raise ErroreConversione(
+                 f"costrutto che circt-verilog 1.165 traduce in modo diverso da Verilator e dallo standard (memoria "
+@@ -984,6 +984,8 @@
+         if tipo == "UNPACKARRAYDTYPE":
+             voce["elementi"] = _elementi(per_indirizzo, n)
+             voce["larghezza"] = _larghezza_elemento(per_indirizzo, n)
++            voce["indici"] = _indici(per_indirizzo, n)
++            voce["bit_basso"] = _bit_basso_elemento(per_indirizzo, n)
+             risultato["array"].append(voce)
+         elif tipo in _TIPI_REGISTRO:
+             if tipo in ("BASICDTYPE", "ENUMDTYPE") and w <= {"fronte", "fronte_ff"} and "fronte_ff" in w \
+@@ -1011,6 +1013,38 @@
+     return n
+ 
+ 
++def _indici(per_indirizzo, var):
++    """Indici dichiarati di un array unpacked a una dimensione (`[0:3]` o `[3:0]` -> [0, 1, 2, 3]), None con più
++    dimensioni o se non si legge (prova mirata del 22/12: elemento scritto a pezzi di bit)."""
++    tipo = _tipo(per_indirizzo, var)
++    if tipo.get("type") != "UNPACKARRAYDTYPE":
++        return None
++    m = re.fullmatch(r"\[(-?\d+):(-?\d+)\]", str(tipo.get("declRange", "")))
++    sotto = per_indirizzo.get(tipo.get("refDTypep"), {})
++    while sotto.get("type") in ("REFDTYPE", "TYPEDEFDTYPE") and sotto.get("refDTypep") in per_indirizzo:
++        sotto = per_indirizzo[sotto["refDTypep"]]
++    if not m or sotto.get("type") == "UNPACKARRAYDTYPE":
++        return None
++    a, b = sorted((int(m.group(1)), int(m.group(2))))
++    return list(range(a, b + 1))
++
++
++def _bit_basso_elemento(per_indirizzo, var):
++    """Bit più basso dell'elemento di un array unpacked (`reg [4:1] m [..]` -> 1, un bit senza intervallo -> 0), None
++    se l'intervallo non è `[alto:basso]` con alto >= basso o non si legge."""
++    tipo = _tipo(per_indirizzo, var)
++    while tipo.get("type") == "UNPACKARRAYDTYPE":
++        tipo = per_indirizzo.get(tipo.get("refDTypep"), {})
++        while tipo.get("type") in ("REFDTYPE", "TYPEDEFDTYPE") and tipo.get("refDTypep") in per_indirizzo:
++            tipo = per_indirizzo[tipo["refDTypep"]]
++    if tipo.get("type") != "BASICDTYPE":
++        return None
++    m = re.fullmatch(r"(-?\d+):(-?\d+)", str(tipo.get("range", "")))
++    if m:
++        return int(m.group(2)) if int(m.group(1)) >= int(m.group(2)) else None
++    return 0 if _larghezza_tipo(tipo) == 1 else None
++
++
+ def _larghezza_elemento(per_indirizzo, var):
+     """Larghezza in bit di un elemento di un array unpacked (tipo base), None se non si legge."""
+     tipo = _tipo(per_indirizzo, var)
+@@ -1388,10 +1422,28 @@
+     return sorted({f"{c['modulo']}.{c['nome']} ({c['loc']})" for c in restano})
+ 
+ 
++def _testo_da_loc(loc):
++    """Testo del sorgente fra le due colonne di una posizione `"file":riga:col to :col2` (stessa riga; col2 esclusa,
++    in byte come circt-verilog), None se non si legge."""
++    m = re.match(r'"([^"]+)":(\d+):(\d+) to (\d+)?:(\d+)$', loc or "")
++    if not m or (m.group(4) and m.group(4) != m.group(2)) or not os.path.exists(m.group(1)):
++        return None
++    with open(m.group(1), "rb") as f:
++        righe = f.read().split(b"\n")
++    r, c1, c2 = int(m.group(2)), int(m.group(3)), int(m.group(5))
++    if r < 1 or r - 1 >= len(righe) or not 1 <= c1 < c2:
++        return None
++    try:
++        return righe[r - 1][c1 - 1:c2 - 1].decode("ascii")
++    except UnicodeDecodeError:
++        return None
++
++
+ def _elementi_per_nome(pulito):
+-    """{hw.module: {nome: [larghezze]}}: registri senza nome (`%N = seq.firreg ... : iW`) per nome Verilog al punto del testo
+-    dove circt-verilog li mette (per l'elemento di un array diviso in registri: il nome dell'array nel lato sinistro
+-    della scrittura, MISURATO). Gli stessi passi di _hw_per_moduli, con le posizioni (--mlir-print-debuginfo)."""
++    """{hw.module: {nome: [(larghezza, testo)]}}: registri senza nome (`%N = seq.firreg ... : iW`) per nome Verilog al
++    punto del testo dove circt-verilog li mette (per l'elemento di un array diviso in registri: il nome dell'array nel
++    lato sinistro della scrittura, MISURATO), con il testo del lato sinistro (`sm[0][1:0]`, _testo_da_loc). Gli
++    stessi passi di _hw_per_moduli, con le posizioni (--mlir-print-debuginfo)."""
+     testo = _esegui([_strumento("circt-opt"), *[x for x in PASSI_CIRCT_OPT if x != "--hw-flatten-modules"],
+                      "--mlir-print-debuginfo"], pulito)
+     alias = {}
+@@ -1402,7 +1454,7 @@
+         loc = loc.strip()
+         if loc in alias and profondita < 20:
+             return punto(alias[loc], profondita + 1)
+-        m = re.match(r'(?:fused(?:<[^>]*>)?\[)?\s*("([^"]+)":\d+:\d+)', loc)
++        m = re.match(r'(?:fused(?:<[^>]*>)?\[)?\s*("([^"]+)":\d+:\d+(?: to (?:\d+)?:\d+)?)', loc)
+         if m:
+             return m.group(1)
+         m = re.match(r'(?:fused(?:<[^>]*>)?\[)?\s*(#loc\d*)', loc)
+@@ -1419,21 +1471,60 @@
+             p = punto(r.group(3))
+             nome = _nome_da_loc(p) if p else None
+             if nome:
+-                conta.setdefault(nome, []).append(int(r.group(2)))
++                conta.setdefault(nome, []).append((int(r.group(2)), _testo_da_loc(p)))
+         risultato[m.group(1)] = conta
+     return risultato
+ 
+ 
+-def memorie_tolte(sonda, moduli, pulito):
++def _diviso_per_intero(registri, a, posizioni_sicure):
++    """Un array diviso da circt-verilog in registri senza nome (`registri` = [(larghezza, testo del lato sinistro)])
++    è tenuto per intero? Sì con esattamente un registro per elemento largo quanto l'elemento (revisori del piano C).
++    Prova mirata del 22/12 (fermata di troppo: un elemento scritto a pezzi di bit con dati fermava l'array): sì anche
++    quando ogni registro si attribuisce dal testo a un elemento e a un intervallo di bit (`m[2]`, `m[2][5:3]`, `m[2][4]`,
++    indici decimali) largo quanto il registro, e i registri di ogni indice dichiarato coprono tutti i bit
++    dell'elemento una volta sola. Solo con posizioni sicure (nessun `line né `include nei file, nessuna -D con
++    `line), array a una dimensione ed elemento `[alto:basso]`; altrimenti no (si ferma, come prima)."""
++    larghezza, indici, basso = a.get("larghezza"), a.get("indici"), a.get("bit_basso")
++    if [w for w, _t in registri] == [larghezza] * (a.get("elementi") or -1):
++        return True
++    if not posizioni_sicure or not larghezza or not indici or basso is None:
++        return False
++    coperti = {i: [] for i in indici}
++    for w, testo in registri:
++        m = re.fullmatch(rf"{re.escape(a['testo'])}\[(\d+)\](?:\[(\d+)(?::(\d+))?\])?",
++                         re.sub(r"\s+", "", testo or ""))
++        if not m or int(m.group(1)) not in coperti:
++            return False
++        if m.group(2) is None:
++            alto, bassa = larghezza - 1, 0
++        else:
++            alto = int(m.group(2)) - basso
++            bassa = (int(m.group(3)) if m.group(3) is not None else int(m.group(2))) - basso
++        if not 0 <= bassa <= alto < larghezza or alto - bassa + 1 != w:
++            return False
++        coperti[int(m.group(1))].append((bassa, alto))
++    for pezzi in coperti.values():
++        fino = 0
++        for bassa, alto in sorted(pezzi):
++            if bassa != fino:
++                return False
++            fino = alto + 1
++        if fino != larghezza:
++            return False
++    return True
++
++
++def memorie_tolte(sonda, moduli, pulito, posizioni_sicure=False):
+     """Q5-quinquies, memorie (giro 10, decisione di Mirco del 20/12): ogni array unpacked senza valore iniziale scritto
+     in un blocco con fronte deve restare, in ogni hw.module che viene dal suo modulo, un registro-array
+     (`seq.firreg ... : !hw.array<...>`, con il suo nome), una `seq.firmem` (il nome si perde: si contano), o un
+     registro per ogni elemento (array piccolo diviso in registri senza nome: si contano quelli messi da circt-verilog
+     sul nome dell'array, _elementi_per_nome). Altrimenti circt-verilog l'ha sostituito in tutto o in parte con
+     costanti (elemento costante e uno con dati, tenuta scritta a mano, scrittura di tutto l'array, MISURATO dai
+-    revisori del giro 9): si ferma. Un array diviso in registri si accetta solo con esattamente un registro per
+-    elemento della larghezza dell'elemento, e solo se tutte le copie del modulo (parametri) hanno gli stessi elementi
+-    e la stessa larghezza (revisori del piano C). Restituisce le memorie tolte, come testo."""
++    revisori del giro 9): si ferma. Un array diviso in registri si accetta solo se _diviso_per_intero lo dice tenuto
++    per intero (un registro per elemento largo quanto l'elemento, o, con posizioni sicure, registri attribuiti dal
++    testo a elementi e bit che coprono tutto: prova mirata del 22/12), e solo se tutte le copie del modulo (parametri)
++    hanno gli stessi elementi, indici e larghezza (revisori del piano C). Restituisce le memorie tolte, come testo."""
+     tolte = set()
+     per_modulo = {}
+     for a in sonda["array"]:
+@@ -1448,7 +1539,8 @@
+         uguale = next((b for b in lista if b["nome"] == a["nome"]), None)
+         if uguale is None:
+             lista.append(dict(a))
+-        elif (uguale.get("elementi"), uguale.get("larghezza")) != (a.get("elementi"), a.get("larghezza")):
++        elif (uguale.get("elementi"), uguale.get("larghezza"), uguale.get("indici"), uguale.get("bit_basso")) != \
++                (a.get("elementi"), a.get("larghezza"), a.get("indici"), a.get("bit_basso")):
+             uguale["elementi"] = None
+     elementi = None
+     for modulo, arr in per_modulo.items():
+@@ -1471,16 +1563,34 @@
+             mancano = [a for a in arr if a["nome"] not in nomi_array]
+             if mancano and elementi is None:
+                 elementi = _elementi_per_nome(pulito)
+-            # array diviso in un registro per elemento (solo senza blocco generate: il nome nel testo è quello
+-            # dell'array): esattamente un registro per elemento, ciascuno largo quanto l'elemento (revisori del
+-            # piano C: un elemento scritto a pezzi diventava due registri e copriva un elemento tolto)
++            # array diviso in registri (solo senza blocco generate: il nome nel testo è quello dell'array):
++            # _diviso_per_intero (un registro per elemento largo quanto l'elemento, o registri che si attribuiscono
++            # dal testo a elementi e bit e coprono ogni bit di ogni elemento una volta sola; revisori del piano C:
++            # un elemento scritto a pezzi diventava due registri e copriva un elemento tolto)
+             mancano = [a for a in mancano if "." in a["nome"] or not a.get("elementi") or not a.get("larghezza")
+-                       or elementi.get(h, {}).get(a["testo"], []) != [a["larghezza"]] * a["elementi"]]
++                       or not _diviso_per_intero(elementi.get(h, {}).get(a["testo"], []), a, posizioni_sicure)]
+             if len(mancano) > memorie:
+                 tolte.update(f"{modulo}.{a['nome']} ({a['loc']})" for a in mancano)
+     return sorted(tolte)
+ 
+ 
++def _posizioni_sicure(file_v, definizioni=()):
++    """Le posizioni di circt-verilog indicano il testo vero? No se un file ha una direttiva `line (sposta le
++    posizioni: revisori dei giri 13 e 14 e del piano C) o un `include (i file inclusi non si leggono qui), o se una
++    definizione -D contiene `line. Si cerca `line in tutto il testo (anche dentro macro e commenti: prudente)."""
++    if any("`line" in str(d) for d in definizioni):
++        return False
++    for f in file_v:
++        try:
++            with open(f, encoding="utf-8", errors="surrogateescape") as h:
++                testo = h.read()
++        except OSError:
++            return False
++        if re.search(r"`line\b", testo) or re.search(r"`include\b", testo):
++            return False
++    return True
++
++
+ def _ferma_se_cicli(prima_di_deseq):
+     cicli = processi_con_ciclo(prima_di_deseq)
+     if cicli:
+--- a/lab/rtl-fpga/n5-clock/fnxir2/forme_negedge.py	2026-12-22 13:53:51.875794441 +0000
++++ b/lab/rtl-fpga/n5-clock/fnxir2/forme_negedge.py	2026-12-22 19:43:11.450477544 +0000
+@@ -14,8 +14,8 @@
+ di Verilator e di circt-verilog possono non coincidere, e due variabili diverse possono avere la stessa chiave (D6
+ aggirato, rilievo di gstack del giro 14). Se per il registro non c'è nessun blocco con il suo nome, la conversione
+ si ferma. Dopo i revisori del piano C: il nome si confronta intero (prefisso del blocco generate compreso), blocchi di
+-moduli diversi sulla stessa chiave con lo stesso nome fermano, e un file con una direttiva `line ferma ogni registro
+-con discesa o reset attivo basso. Limite: un design che dà ai due strumenti due circuiti diversi (`ifdef VERILATOR`
++moduli diversi sulla stessa chiave con lo stesso nome fermano, e un file con una direttiva `line (in qualsiasi punto del testo, anche in
++una macro) o con l'operatore `` ferma ogni registro con discesa o reset attivo basso. Limite: un design che dà ai due strumenti due circuiti diversi (`ifdef VERILATOR`
+ con la stessa variabile scritta in modo diverso e le stesse posizioni) non si vede.
+ """
+ import json
+@@ -196,14 +196,22 @@
+     # Revisori del piano C (gstack/55, gstack/56): con una direttiva `line le posizioni di Verilator e di circt-verilog
+     # possono indicare due variabili diverse anche con nome e modulo controllati (`line in un ramo di `ifdef
+     # VERILATOR`): se un file del design ne ha una, D2/D6 non si possono controllare e la conversione si ferma.
+-    for rp in sorted(set(percorsi.values())):
++    # Prova mirata del 22/12 (revisore esterno, gstack/58): cercare `line solo a inizio riga non bastava (un commento
++    # `/**/` prima della direttiva sulla stessa riga, o la direttiva dentro una macro, davano un valore sbagliato in
++    # silenzio). Si cerca `line in tutto il testo di ogni file letto da Verilator (anche fuori dalle cartelle del
++    # design), e anche l'operatore `` delle macro (una direttiva costruita incollando pezzi) e le definizioni -D.
++    sospetti = [f"-D{d}" for d in definizioni if "`line" in str(d) or "``" in str(d)]
++    for v in meta.values():
++        rp = os.path.realpath(str(v.get("realpath", "")))
+         try:
+             with open(rp, encoding="utf-8", errors="surrogateescape") as f:
+-                if re.search(r"(?m)^[ \t]*`line\b", f.read()):
+-                    forme[LINE] = os.path.basename(rp)
+-                    break
++                testo = f.read()
+         except OSError:
+-            pass
++            continue
++        if re.search(r"`line\b", testo) or "``" in testo:
++            sospetti.append(os.path.basename(rp))
++    if sospetti:
++        forme[LINE] = sorted(set(sospetti))[0]
+     return forme
+ 
+ 
+--- a/lab/rtl-fpga/n5-clock/fnxir2/converti2.py	2026-12-22 13:53:51.876463620 +0000
++++ b/lab/rtl-fpga/n5-clock/fnxir2/converti2.py	2026-12-22 19:43:21.773247680 +0000
+@@ -239,8 +239,8 @@
+         linea = self.forme_negedge.get(("`line",))
+         if linea:
+             raise ErroreConversione(f"registro {nome}: discesa o reset attivo basso in un design con la direttiva "
+-                                    f"`line ({linea}): le posizioni del sorgente non si possono controllare (D2/D6); "
+-                                    f"togliere la direttiva")
++                                    f"`line o con l'operatore `` delle macro ({linea}): le posizioni del sorgente non si "
++                                    f"possono controllare (D2/D6); togliere la direttiva")
+         voci_chiave = [v if len(v) == 3 else (v[0], v[1], None)
+                        for v in self.forme_negedge.get(_posizione(op.loc)) or []]
+         proprio = nome.rsplit("/", 1)[-1]

@@ -1,0 +1,233 @@
+# Prova mirata dopo la chiusura di N5 (22/12/2026)
+
+Chiesta da Mirco il 22/12/2026 alle 15:14 UTC, a 0 € e senza riaprire N5: "Coprine due: (1) le memorie che
+circt-verilog tiene intere, per vedere se un elemento viene sostituito da una costante; (2) le 3 forme appena
+corrette, con delle varianti vicine, per controllare che si fermino con un messaggio e che i casi giusti vicini
+continuino a passare. Confronta sempre con Verilator. Scrivi la prova in un file separato. Se serve cambiare
+converti.py, prepara la correzione ma non fare push finché Mirco non te lo dice."
+
+## Cosa ha verificato / cosa NON ha verificato
+
+Verificato (MISURATO, numeri nel file dei risultati `lab/rtl-fpga/n5-clock/fuzz/risultato_prova_mirata.txt`):
+- Punto 1, memorie tenute intere: 1000 casi `mem` (673 accettati, tutti con la memoria tenuta da circt-verilog
+  come registro-array) e 200 casi `firmem` (168 accettati, 64 con una `seq.firmem` e 104 con un registro-array):
+  **0 valori sbagliati in silenzio**; ogni forma a rischio (elemento scritto solo con costanti, elemento che tiene
+  se stesso, pezzi costanti, `case`, costante per un valore del parametro, tipi `bit`) arriva al confronto con
+  Verilator in decine o centinaia di casi.
+- Punto 2, le 3 forme corrette: 1000 casi `vicine`, 300 `bersaglio` e 200 `bersaglio2`, **0 valori sbagliati in
+  silenzio** con il convertitore di oggi. Sugli stessi casi il convertitore di prima delle correzioni (c4d21662) ne
+  sbaglia 3 (memoria divisa in registri con copie di grandezza diversa), che oggi si fermano con un messaggio: la
+  prova vede l'errore che le correzioni hanno tolto.
+- Fermate di troppo delle correzioni (casi giusti vicini che prima passavano uguali a Verilator e ora si fermano):
+  26 su 1000 `vicine` per la regola `` `line `` con discesa o reset attivo basso, 2 su 1000 `vicine` e 8 su 300
+  `bersaglio` per le copie di grandezza diversa, e ogni elemento di una memoria piccola scritto a pezzi di bit (anche
+  solo con dati).
+- La revisione del primo giro (gstack/57, gstack/58) ha trovato un errore CRITICO nel convertitore di oggi (sezione
+  3.4): una direttiva `` `line `` dopo un commento sulla stessa riga, o dentro una macro, aggira la regola D6 e dà un
+  valore sbagliato in silenzio. Corretto nella correzione preparata (sezione 4); nel ramo il convertitore lo ha
+  ancora.
+- Correzione preparata (non nel ramo, patch `docs/rtl-fpga/n5-clock/correzione-prova-mirata.patch`):
+  43 casi giusti su 200 `bersaglio2` (elemento scritto a pezzi con dati) passano uguali a Verilator invece di
+  fermarsi; 0 valori sbagliati su 1900 casi delle 5 famiglie; i 3 file del revisore si fermano; test della fase 1,
+  PicoRV32 (stesso file .fnx di prima di N5, 72a19ad2…), prove N5, casi Q5, controesempi dei giri 8-14, del piano C e
+  della prova mirata uguali a prima, salvo il testo di 2 fermate.
+
+NON verificato:
+- Le memorie con più di una dimensione, le memorie scritte da un task o da una funzione, le memorie dentro una
+  interface e le memorie con `generate`: la prova non le genera (il convertitore le ferma per classe o non le ha
+  mai accettate nelle prove di N5, ma qui non sono state provate a caso).
+- La correzione preparata non è nel ramo e non è stata provata dal lavoro U5 sui suoi banchi (la sua prova U5 qui
+  dà gli stessi esiti del convertitore di oggi).
+- La correzione preparata è stata riletta solo dal secondo giro di revisione (sezione 6); le corse `vicine`, `mem`
+  e `bersaglio` con la correzione sono state fatte prima della parte `` `line `` della correzione (quella parte
+  cambia solo i design con `` `line `` non a inizio riga o con l'operatore ``` `` ```, che questi generatori non
+  producono).
+- Le direttive `` `line `` costruite in un modo che non lascia la parola `line` né l'operatore ``` `` ``` nel testo:
+  non se ne conosce uno, ma non si è cercato oltre.
+- Che le direttive `` `line `` siano lette nello stesso modo da circt-verilog e da Verilator: è il motivo per cui
+  la regola di oggi ferma ogni discesa o reset attivo basso in un design con `` `line `` (sezione 3); non si è
+  provato a toglierla.
+
+## 1. Come è fatta la prova
+
+Tutto in `lab/rtl-fpga/n5-clock/fuzz/` (file nuovi, nessun file di N5 cambiato):
+- `prova_mirata.py`: genera moduli piccoli a caso e li passa alla stessa macchina della prova a caso di N5
+  (`fuzz_n5.py`): convertitore v2, poi confronto ciclo per ciclo con Verilator (copia 0, confronto stretto di
+  uscite e registri, modi "v2" e "v0", 200 tick attivi). Ogni caso finisce in uno di tre esiti: fermato (con un
+  messaggio), accettato e uguale, accettato e DIVERSO (valore sbagliato in silenzio: deve essere 0).
+  Tre famiglie:
+  - `mem` (punto 1): memorie da 8 a 64 elementi, larghe 1, 4 o 8 bit, `reg`/`logic`/`bit`, indici normali o al
+    contrario, nel top o in un sotto-modulo con 1-3 copie e parametri (anche una copia in cui il parametro rende
+    costante la scrittura di un elemento); scritture con indice variabile o costante, con dati o costanti,
+    elementi che tengono se stessi, pezzi di bit (anche costanti), `case` con indici costanti, uno o due blocchi
+    su uno o due clock, in salita o in discesa; letture con indice variabile, costante e registrate.
+  - `vicine` (punto 2): varianti vicine delle 3 forme corrette dopo la revisione unica (memoria piccola divisa in
+    registri con copie di grandezza uguale o diversa; elemento di una memoria piccola scritto a pezzi di bit;
+    reset attivo basso e discesa con `` `line `` in posti diversi, anche dentro `` `ifdef VERILATOR ``).
+  - `bersaglio` (punto 2, aggiunta dopo la prima corsa): le stesse 3 forme con le scelte pesate verso le forme
+    esatte dei revisori (`p_r55_*`, `p_c56_*`) e verso i loro vicini giusti, che in `vicine` escono di rado.
+  - `firmem` (punto 1, aggiunta dopo la revisione gstack/57): una scrittura e una lettura, la forma in cui
+    circt-verilog fa una `seq.firmem`.
+  - `bersaglio2` (punto 2, aggiunta dopo la revisione gstack/58): `bersaglio` con gli elementi letti uno per uno
+    (in `vicine` e `bersaglio` la lettura `{sm[0], ...}` faceva fermare il convertitore su `hw.bitcast` e nessun
+    caso "elemento a pezzi" arrivava al confronto) e con `` `line `` dopo un commento o in una macro.
+- `analisi_mirata.py`: conti per famiglia e per forma, e confronto caso per caso fra due convertitori sugli stessi
+  casi (il testo di un caso dipende solo da seme e numero).
+- `conta_firmem.py`: per i casi accettati della famiglia `mem`, quanti hanno davvero la memoria tenuta intera da
+  circt-verilog (`seq.firmem` o registro-array).
+- `prova-divisore/controesempi/misura_prova_mirata.sh` e i file `pm_*.v`: 10 casi scritti a mano (3 sono i
+  controesempi del revisore esterno, gstack/58).
+- `risultato_prova_mirata.sh` e `risultato_prova_mirata.txt`: i conti, dagli esiti salvati in `esiti/pm_*.jsonl.xz`.
+
+Convertitori confrontati sugli stessi casi: quello di oggi (ramo `claude/agenti`, commit 7065644b), quello di
+prima delle correzioni della revisione unica (commit c4d21662, albero intero con `git archive`), e quello con la
+correzione preparata qui (sezione 4).
+
+## 2. Punto 1: memorie tenute intere
+
+Risultati MISURATI (seme 1, convertitore di oggi; conti in `fuzz/risultato_prova_mirata.txt`):
+
+| famiglia | casi | accettati e uguali | fermati | accettati e DIVERSI |
+|---|---|---|---|---|
+| `mem` | 1000 | 673 | 327 | 0 |
+| `firmem` | 200 | 168 | 32 | 0 |
+
+Come circt-verilog tiene la memoria nei casi accettati (MISURATO con `conta_firmem.py`): in `mem` 673 su 673 come
+registro-array (con più di una lettura circt-verilog 1.165 non fa una `seq.firmem`: rilievo di gstack/57, per questo
+c'è la famiglia `firmem`); in `firmem` 64 `seq.firmem` e 104 registro-array. Le due forme sono tutte e due "memoria
+tenuta intera": un solo stato con il nome della memoria e tutti gli elementi.
+
+Casi accettati e confrontati con Verilator per le forme a rischio di "elemento sostituito da una costante" (un caso
+conta una volta): in `mem` elemento scritto solo con una costante 117, con indice costante e dati 138, che tiene se
+stesso 183, pezzi di bit costanti 152, `case` con indici costanti 132, costante per un valore del parametro 268,
+tipo `bit` 261; in `firmem` scrittura solo con costanti 35, costante per un valore del parametro 45. Nessuno dà un
+valore diverso da Verilator.
+
+Le fermate più frequenti in `mem` sono forme che il convertitore non accetta per classe: memoria scritta da più di
+un blocco `always` (130), memoria piccola che circt-verilog non tiene come memoria (86), discesa del clock su una
+memoria (D2).
+
+Risposta al punto 1: nelle prove fatte nessun elemento di una memoria tenuta intera viene sostituito da una
+costante in silenzio. Non è una dimostrazione: vale per le forme generate (sezione 1).
+
+## 3. Punto 2: le 3 forme corrette e i loro vicini
+
+### 3.1 Valori sbagliati
+
+| famiglia | casi | oggi: uguali / fermati / DIVERSI | prima (c4d21662): DIVERSI |
+|---|---|---|---|
+| `vicine` | 1000 | 290 / 710 / 0 | 1 (caso 315) |
+| `bersaglio` | 300 | 56 / 244 / 0 | 2 (casi 85, 209) |
+| `bersaglio2` | 200 | 37 / 163 / 0 | non provato |
+
+I 3 casi sbagliati dal convertitore di prima sono tutti memoria piccola divisa in registri in un sotto-modulo con
+copie di grandezza diversa e un elemento costante solo per un valore del parametro (la forma di
+`p_r55_mem_varianti_elementi.v`): oggi si fermano con il messaggio "memoria senza valore iniziale che circt-verilog
+non tiene come memoria". Le altre due forme (elemento scritto a pezzi, `` `line `` dentro `` `ifdef VERILATOR ``) il
+convertitore di prima non le ha sbagliate in queste corse: sono coperte dai file dei revisori (`p_*`) e da quelli
+scritti a mano (`pm_*`), che oggi si fermano tutti.
+
+### 3.2 Casi giusti vicini che non passano più (fermate di troppo)
+
+Confronto caso per caso, convertitore di prima -> oggi (MISURATO):
+- `vicine`: 26 casi `V3` (reset attivo basso o discesa in un design con `` `line ``, anche quando il risultato era
+  giusto) e 2 casi `V1` (copie di grandezza diversa) passano da "uguale" a "fermato";
+- `bersaglio`: 8 casi `B1` (copie di grandezza diversa) da "uguale" a "fermato";
+- elemento di una memoria piccola scritto a pezzi di bit: si ferma sempre, anche con soli dati (casi scritti a
+  mano `pm_elemento_a_pezzi_dati.v`, `pm_elemento_a_pezzi_bit_da_1.v`: con il convertitore di prima passavano
+  uguali a Verilator). Questa fermata di troppo la toglie la correzione preparata (sezione 4).
+
+Le altre due restano: sono il prezzo delle regole prudenti scelte dopo la revisione unica. Per le copie di
+grandezza diversa servirebbe sapere quale copia di circt-verilog (`s`, `s_0`, ...) corrisponde a quale insieme di
+parametri; per `` `line `` servirebbe provare che circt-verilog e Verilator leggono la direttiva nello stesso modo,
+cosa che i giri 13-15 hanno smentito più volte. Non le ho cambiate.
+
+### 3.3 Casi scritti a mano
+
+`prova-divisore/controesempi/misura_prova_mirata.sh` (convertitore + Verilator, semi 3 e 5, modi v2 e v0):
+
+| file | oggi | con la correzione |
+|---|---|---|
+| `pm_elemento_a_pezzi_dati.v` (giusto) | fermato | 0 differenze |
+| `pm_elemento_intero_e_pezzo.v` (giusto) | 0 differenze | 0 differenze |
+| `pm_elemento_a_pezzi_bit_da_1.v` (giusto, `reg [4:1]`) | fermato | 0 differenze |
+| `pm_pezzo_costante.v` | fermato | fermato |
+| `pm_elemento_mai_scritto.v` | fermato | fermato |
+| `pm_mem_scritta_solo_costante.v` | 0 differenze | 0 differenze |
+| `pm_mem_elemento_costante.v` | 0 differenze | 0 differenze |
+| `pm_d6_commento_prima_di_line.v` | **DIFFERENZA** (4 corse su 4) | fermato |
+| `pm_c56_2_commento_prima_di_line.v` | **DIFFERENZA** (4 corse su 4) | fermato |
+| `pm_d6_line_in_macro.v` | **DIFFERENZA** (4 corse su 4) | fermato |
+
+### 3.4 Errore critico trovato dalla revisione nel convertitore di oggi
+
+Il revisore esterno (gstack/58) ha mostrato che la regola "un design con `` `line `` si ferma" (forme_negedge.py,
+dopo la revisione unica) cercava la direttiva solo a inizio riga: con un commento `/**/` prima della direttiva
+sulla stessa riga, o con la direttiva dentro una macro, le forme di `p_r55_d6_ifdef_line.v` e
+`p_c56_2_d6_stesso_nome_line.v` passano e danno un valore diverso da Verilator al tick 0 (uscita o0: interprete 0,
+Verilator 5). Rifatto qui: 3 file `pm_d6_*`/`pm_c56_2_*`, 4 corse su 4 diverse con il convertitore del ramo. È una
+forma che dà un valore sbagliato in silenzio: per la regola di Mirco deve fermarsi. La correzione è nella patch
+preparata (sezione 4), non nel ramo.
+
+## 4. Correzione preparata (non nel ramo)
+
+Patch: `docs/rtl-fpga/n5-clock/correzione-prova-mirata.patch` (copia in `/mnt/project-files/n5-prova-mirata/`) (si applica a 7065644b con
+`git apply`; tocca `lab/rtl-fpga/fase1/fnxir/converti.py`, `lab/rtl-fpga/n5-clock/fnxir2/forme_negedge.py` e
+`converti2.py`). Non è nel ramo: Mirco ha chiesto di non fare push di converti.py finché non lo dice lui, perché il
+lavoro U5 usa il convertitore di adesso.
+
+Cosa cambia:
+1. Elemento scritto a pezzi (converti.py, `memorie_tolte`): un array piccolo diviso da circt-verilog in registri
+   si accetta anche quando ogni registro si attribuisce dal testo a un elemento e a un intervallo di bit
+   (`m[2]`, `m[2][5:3]`, `m[2][4]`, indici decimali; il testo è quello indicato dalla posizione del registro nel
+   MLIR), largo quanto il registro, e i registri di ogni indice dichiarato coprono tutti i bit dell'elemento una
+   volta sola. Solo con posizioni sicure: nessun `` `line `` né `` `include `` nei file e nessuna `-D` con
+   `` `line ``; array a una dimensione; elemento `[alto:basso]`. Altrimenti si ferma come prima. Un pezzo o un
+   elemento che circt-verilog sostituisce con una costante non ha registro, quindi la copertura non è completa e
+   si ferma.
+2. `` `line `` (forme_negedge.py): la direttiva si cerca in tutto il testo di ogni file letto da Verilator (non solo
+   a inizio riga), anche l'operatore ``` `` ``` delle macro e le definizioni `-D`; il messaggio lo dice.
+
+Prove della correzione (MISURATO): 0 valori sbagliati su 1000 `vicine`, 300 `mem`, 300 `bersaglio`, 100 `firmem`,
+200 `bersaglio2`; 43 casi giusti `bersaglio2` (B2) passano da "fermato" a "uguale"; nessun altro esito cambia.
+`test_converti2.py` 68 su 68; test della fase 1 uguali; PicoRV32 .fnx identico (72a19ad2…cbeb) e firmware uguale a
+Verilator (prova_pico uscita 0); `test_fnx2`, `test_guasti`, `test_cella`, `test_t6`, `test_forme`, `misura_t7`,
+`due_pico` uguali; 300 casi Q5 uguali; controesempi dei giri 8-14, delle memorie e del piano C uguali, salvo il
+testo della fermata di `c14_d6a`/`c14_d6c` (ora nomina anche l'operatore ``` `` ```); prova U5 con gli stessi esiti.
+
+## 5. Come rifare
+
+Dopo `bash lab/rtl-fpga/installa.sh` e `source /home/claude/strumenti/ambiente.sh`, dalla cartella
+`lab/rtl-fpga/n5-clock/fuzz`:
+
+```
+python3 -I prova_mirata.py mem 1000 1 4 /tmp/pm/nuovo_mem
+python3 -I prova_mirata.py vicine 1000 1 4 /tmp/pm/nuovo_vic
+python3 -I prova_mirata.py bersaglio 300 1 4 /tmp/pm/nuovo_ber
+python3 -I prova_mirata.py firmem 200 1 3 /tmp/pm/nuovo_fm
+python3 -I prova_mirata.py bersaglio2 200 1 3 /tmp/pm/nuovo_b2
+python3 -I analisi_mirata.py vic=/tmp/pm/nuovo_vic ... [--confronta A B]
+python3 -I conta_firmem.py /tmp/pm/nuovo_mem 1 mem 2
+bash risultato_prova_mirata.sh > risultato_prova_mirata.txt    # conti dagli esiti salvati in esiti/pm_*.jsonl.xz
+```
+
+Per un altro convertitore: `git archive <commit> lab/rtl-fpga` in una cartella, `prova_mirata.py` copiato nella
+stessa posizione, e gli stessi comandi da lì (le correzioni sono anche in `converti2.py` e `forme_negedge.py`:
+`FNX_CONVERTI` non basta). Durata su questa macchina (4 processori): circa 1 ora per 1000 casi `mem`, 40 minuti
+per 1000 casi `vicine`.
+
+## 6. Revisione
+
+Skill gstack `review` (full review, `--all-specialists`, eseguita a mano da un'altra istanza di Claude: gstack non è
+installato) e revisore esterno (un'altra istanza di Claude con solo i file e la domanda; Codex non c'è).
+
+Giro 1 (gstack/57, gstack/58), sulla prova e sulla prima parte della correzione: non pulito.
+- gstack/57: 1 ALTO (la famiglia `mem` non produce mai una `seq.firmem`: corretto con la famiglia `firmem`), 2 BASSI
+  (`conta_firmem.py` contava le istruzioni invece dei casi: corretto; commenti di `memorie_tolte` non aggiornati
+  nella patch: corretti). Nessun rilievo sulla correzione delle memorie (21 design costruiti per ingannarla: 10
+  accettati con 0 differenze, 11 fermati).
+- gstack/58: 1 CRITICO (`` `line `` dopo un commento o in una macro aggira D6, anche nel convertitore del ramo:
+  corretto nella patch, sezione 3.4), 1 MEDIO (nessun caso "elemento a pezzi" arrivava al confronto: corretto con
+  la famiglia `bersaglio2`).
+
+@@GIRO2@@
