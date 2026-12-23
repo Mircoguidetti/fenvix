@@ -65,7 +65,8 @@ Tutto sulla **velocità con t_x 2,74** (quella con 6,38 si riporta accanto), mac
 2. **I core oltre 331 servono con la corsia** se 420 batte 315 di almeno il 5% come mediana, e in tutti e tre i semi va più veloce. **Non servono** se in tutti e tre resta sotto il 5%.
 3. Altrimenti si aggiungono i semi 4, 5 e 6 sulle stesse FPGA e si rifà la regola con 6 semi: **serve** con mediana almeno 5% e almeno 5 semi su 6 sopra 1; **non serve** con mediana sotto il 5% e almeno 4
    semi su 6 sotto il 5%. Solo il resto è **non deciso**, e si scrive così. *(La parte "non serve" con 6 semi è stata aggiunta dopo aver visto le FPGA 5 e 6 del seme 1, su rilievo del revisore: prima non c'era modo di arrivarci.)*
-4. Ogni VCPL con la corsia è un **limite alto**: il calendario è un'euristica e scendeva ancora al passo 30. Prima del verdetto la FPGA che comanda, a 315 e a 420 core, si rifà con `--migliora-affina 10`, e si riporta accanto.
+4. Ogni VCPL con la corsia è un **limite alto**: il calendario è un'euristica. Entra nella regola il numero più basso trovato con la ricerca del §"Cosa è cambiato", la stessa per ogni FPGA, seme e
+   numero di core. Accanto si scrive il `limite`, sotto il quale quel grafo non può scendere.
 
 Perché: in O8, senza corsia, da 331 a 420 core la velocità va da 0,96 a 1,05 secondo il seme; un seme solo non dice niente.
 
@@ -88,9 +89,23 @@ macchina, 5-6 vere; più 12 corse corte senza corsia, e 2 ore di revisioni. Se s
 Se una corsa è troppo lunga: meno passi del piano B 2 (il numero che esce è un limite alto del VCPL, e si scrive). Se la corsia a 8 posti non basta (posti
 pieni), si prova quella a 16 posti (`--nf 16`) solo nel calendario, scritta come "non sintetizzata".
 
+## Cosa è cambiato dopo il giro 3 (23/12, 04:00 ora italiana), e perché
+
+Il revisore esterno del giro 3 ha provato che cercando più a lungo il VCPL della FPGA 5 scende ancora di molto, più della soglia del 5%. In Python cercare a lungo su 8 FPGA non sta in una notte. Quindi:
+- **`corsia.cpp`** rifà grafo, calendario e banchi con le stesse regole e nello stesso ordine, circa 30 volte più veloce. Controllo (`prove.py`, MISURATO): sulle FPGA 5 e 6, con e senza corsia, stessi VCPL,
+  stesso limite e **stesso ciclo, posto, porta e banco per tutti i 965.142 nodi** della versione Python.
+- **La ricerca è più lunga e parte da una corsia vuota**, invece che dall'insieme del modello del giro 4: a ogni passo vanno nella corsia le catene critiche dei C nodi che finiscono più tardi (prima solo una), 3
+  giri di priorità per passo, fine dopo 40 passi senza migliorare. C è 16: con C 4 si trova quasi lo stesso (FPGA 5: 1.566 contro 1.578; FPGA 6: 2.202 contro 2.194) in
+  un tempo triplo. I valori sono stati scelti provando le FPGA 5 e 6 a 315 core, seme 1: lì il risultato è
+  quindi un po' favorito; sulle altre FPGA, sugli altri semi e a 420 core no.
+- **Tre semi su tutte e 8 le FPGA**, non più solo sulla 5 e sulla 6: 72 corse (315 e 420 core con la corsia, 331 senza).
+- Il confronto senza corsia ha 30 giri di priorità: di più non serve, il numero smette di scendere subito.
+- La regola per decidere resta quella, con le stesse soglie.
+
 ## Revisioni del piano
 
 | Giro | gstack `plan-eng-review` | Revisore esterno | Esito |
 | --- | --- | --- | --- |
 | 1 | 0 CRITICO, 1 ALTO, 5 MEDIO, 3 BASSO (`gstack/01-…`) | 0 / 0 / 2 / 3 (`gstack/02-…`) | NON PULITO: corretti tutti (regola per decidere, attesa, memoria, banchi, registri, nomi dei file, `--nf 16`) |
-| 2 | 0 / 1 / 1 / 4 (`gstack/03-…`): la corsia spezzava 2 catene di riporto su 879 e il ricontrollo non lo vedeva | 0 / 0 / 2 / 3 (`gstack/04-…`) | NON PULITO: corretti tutti, le due corse fatte si rifanno |
+| 2 | 0 / 1 / 1 / 4 (`gstack/03-…`): la corsia spezzava 2 riporti su 879 nella FPGA 5 e il ricontrollo non lo vedeva | 0 / 0 / 2 / 3 (`gstack/04-…`) | NON PULITO: corretti tutti, le due corse fatte si rifanno |
+| 3 | 0 / 0 / 0 / 3 (`gstack/05-…`) | 0 / 0 / 1 / 2 (`gstack/06-…`) | PULITO, con un medio (la ricerca troppo corta): cambiato il metodo come sopra, il nuovo codice passa dalla revisione dei risultati |

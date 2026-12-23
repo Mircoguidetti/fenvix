@@ -1,6 +1,6 @@
-"""Secondo modo, indipendente: ricontrolla un calendario finale salvato da `corsia_lr10.py --disegno` partendo dal programma W.
+"""Secondo modo, indipendente: ricontrolla un calendario finale partendo dal programma W.
 
-Non usa gli archi del compilatore, `calendario_corsia.py` né `calendario_vincolato.py`: chi legge che cosa si rifà dalle istruzioni di W
+Non usa gli archi del compilatore, `corsia.cpp`, `calendario_corsia.py` né `calendario_vincolato.py`: chi legge che cosa si rifà dalle istruzioni di W
 (con le LUT già fuse, `lut.fondi`, come fa `compila`), e da lì si controlla ogni regola su (nodo, core, ciclo). Voci:
   programma   ogni istruzione una volta sola, una scrittura per parola di stato, un invio per parola mandata alle altre FPGA
   dati        ogni valore letto è già arrivato in quel core (latenza della pipeline e degli invii)
@@ -12,10 +12,12 @@ Non usa gli archi del compilatore, `calendario_corsia.py` né `calendario_vincol
   banchi      posti e porte della corsia unici per ciclo, chi scrive nel suo banco, un indirizzo per banco e campo per ciclo, <= 256 registri
   vcpl        il VCPL scritto è la fine dell'ultimo nodo
 Conta anche i registri dei core normali nelle due parti dell'ISA v2 (1.792 e 256): non è un errore del calendario, è un numero.
+CALENDARIO: il .cal di `corsia.cpp` (accanto al suo .div.pkl) o il .pkl di `corsia_lr10.py --disegno`.
 Con --guasti ogni voce si prova con un guasto messo apposta: deve accorgersene.
-Uso: venv-o8/python -I ricontrolla.py PEZZI DISEGNO.pkl ... [--guasti] [--o USCITA.tsv]
+Uso: venv-o8/python -I ricontrolla.py PEZZI CALENDARIO ... [--guasti] [--o USCITA.tsv]
 """
 import argparse
+import array
 import collections
 import os
 import pickle
@@ -28,6 +30,30 @@ import lut  # noqa: E402
 
 CAMPI = ('a', 'b', 'c', 'd')
 VOCI = ('programma', 'dati', 'riporto', 'stato', 'memorie', 'posti', 'rete', 'banchi', 'vcpl')
+
+
+def leggi_cal(f, W, esporta):
+    """Il calendario scritto da `corsia.cpp`, nella stessa forma di quelli di `corsia_lr10.py`. Usa di `prepara.py` solo la divisione."""
+    a = array.array('i')
+    with open(f, 'rb') as h:
+        a.frombytes(h.read())
+    n, nv, vcpl, Lf, salto, nf = a[:6]
+    with open(f.replace('-senza', '')[:-4] + '.div.pkl', 'rb') as h:
+        d = pickle.load(h)
+    ks = [k for k, x in enumerate(W.istr) if x['nome'] != 'SET']
+    nodi, posto, porta = [], {}, {}
+    for i in range(n):
+        tipo, c, dest, k, x, t, s, j = a[6 + 8 * i:14 + 8 * i]
+        tipo = ('op', 'invio', 'scrivi', 'copia', 'xinvio')[tipo]
+        dest = esporta[x] if tipo == 'xinvio' else None if dest < 0 else dest
+        nodi.append((tipo, c, dest, ks[k] if tipo == 'op' else None, None if tipo == 'op' else x, t))
+        if s >= 0:
+            posto[i] = s
+        if j >= 0:
+            porta[i] = j
+    base = d['NX'] * d['NY']
+    banco = {(base, v): b for v, b in enumerate(a[6 + 8 * n:6 + 8 * n + nv]) if b >= 0}
+    return dict(d, nodi=nodi, posto=posto, porta=porta, banco=banco, vcpl=vcpl, L=14, Lf=Lf, salto=salto, nf=nf, prof=256)
 
 
 def insieme_massimo(vite):
@@ -195,7 +221,12 @@ def controlla(W, esporta, d, k_core, N):
            'carico_max_normale': max(v for c, v in carico.items() if c < base),
            'mandano': len({z[1] for z in nodi if z[0] in ('invio', 'copia') and z[1] < base <= z[2]}),
            'ricevono': len({z[2] for z in nodi if z[0] in ('invio', 'copia') and z[2] < base <= z[1]}),
+           'send_corsia': sum(1 for z in nodi if z[0] in ('invio', 'copia') and z[1] >= base),
+           'arrivi_corsia': sum(1 for z in nodi if z[0] in ('invio', 'copia') and z[2] >= base),
+           'xsend_corsia': sum(1 for z in nodi if z[0] == 'xinvio' and z[1] >= base),
            'registri_max_banco': max(reg.values(), default=0),
+           'core_oltre_v2': sum(1 for c in set(pip) | set(fp) | set(ret) | set(fr)
+                                if insieme_massimo(pip[c]) + fp[c] > 1792 or insieme_massimo(ret[c]) + fr[c] > 256),
            'pipeline_max': max(insieme_massimo(pip[c]) + fp[c] for c in set(pip) | set(fp)),
            'rete_max': max(insieme_massimo(ret[c]) + fr[c] for c in set(ret) | set(fr))}
     return {v: err[v] for v in VOCI if err[v]}, num
@@ -261,13 +292,17 @@ def main():
         nome = os.path.basename(f)[:-4]
         W, esporta = lr10.programma(o.pezzi, nome[1])
         W = lut.fondi(W)[0]
-        with open(f, 'rb') as h:
-            d = pickle.load(h)
+        if f.endswith('.cal'):
+            d = leggi_cal(f, W, esporta)
+        else:
+            with open(f, 'rb') as h:
+                d = pickle.load(h)
         k_core, N = int(nome.split('-')[1][1:]), int(nome.split('-')[2][1:])
         err, num = controlla(W, esporta, d, k_core, N)
         male |= bool(err)
         if not righe:
             righe.append('nome\terrori\t' + '\t'.join(num))
+            print(righe[0])
         righe.append(f'{nome}\t{err or 0}\t' + '\t'.join(str(v) for v in num.values()))
         print(righe[-1], flush=True)
         if o.guasti:
