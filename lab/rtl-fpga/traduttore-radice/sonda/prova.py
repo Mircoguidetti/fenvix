@@ -16,8 +16,11 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(QUI, "..", "..", "n5-clock", "fnxir2"))
 import prova2 as P  # noqa: E402
 import banco2 as B2  # noqa: E402
+sys.path.insert(0, QUI)
+import bench_generate  # noqa: E402
 
 C = sys.modules["converti"]
+bench_generate.patch(B2)
 
 
 def copia(file_v, cart):
@@ -65,6 +68,11 @@ def main(a):
             esiti = corse("a")
         except C.ErroreConversione as e:
             print(a[0], a[1], "FERMATO:", str(e)[:300].replace("\n", " "))
+            return
+        except sys.modules["fnx"].ErroreFnx as e:
+            if "ripetuto" not in str(e):
+                raise
+            print(a[0], a[1], "FERMATO: two registers with the same readable name (names.py will tell them apart):", e)
             return
         except B2.V.ErroreVerilator as e:
             m = re.search(r"%Error[^\n]*" + re.escape(os.path.join(cart, "sorgenti")) + r"\S*: (.*)", str(e))
@@ -125,8 +133,8 @@ def opzioni_verilator(altre):
     def run(cmd, *b, **k):
         if altre and isinstance(cmd, list) and "--public-flat-rw" in cmd:
             cmd = cmd[:1] + list(altre) + cmd[1:]
-        if SANITIZE and isinstance(cmd, list) and cmd[0] == "g++":
-            cmd = cmd + SANITIZE
+        if isinstance(cmd, list) and cmd[0] == "g++":
+            cmd = [bench_generate.library(x, os.path.dirname(cmd[-1])) if str(x).endswith("/vlib.cpp") else x for x in cmd] + SANITIZE
         return vera(cmd, *b, **k)
     subprocess.run = run
     try:

@@ -2,6 +2,7 @@
 import os, re, tempfile, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import radice2 as R
+import case_items
 import normalize
 def metti(P, C):
     C2, L = P.C2, sys.modules["leggi_mlir"]
@@ -10,10 +11,12 @@ def metti(P, C):
     def mlir(file_v, top, defs=()):
         tmp = tempfile.mkdtemp(prefix="radice_"); T = os.path.join(tmp, "unico.sv")
         try:
-            open(T, "w").write(normalize.one_bit_parameters(R.testo_unico(file_v, defs)))
+            open(T, "w").write(normalize.single_text(R.testo_unico(file_v, defs)))
+            for _ in range(3):   # a second reading only when a `case` word had to change
+                try: ir = R.ir0(T, top); break
+                except case_items.Rewrite as e: text = open(T).read(); open(T, "w").write(case_items.rewrite(text, e.args[0]))
             C.stato_senza_iniziale = lambda a, p: {"candidati": [], "array": [], "interfacce": []}
             trovati, est, _ = vecchi_controlli([T], top, ())
-            ir = R.ir0(T, top)
             import radice as RR
             cur = RR.INFO["curate"]
             fatte = {f"(e,{a}:{b}," for a, b in RR.INFO["pos_scritture"]}

@@ -3,7 +3,10 @@
 2. blocchi always @(*) che Verilator ha tolto (nessuna variabile letta): si tolgono, copia per copia del modulo."""
 import glob, json, os, random, re, shutil, subprocess, sys, tempfile
 from radice import Errore, esegui, S, CB
+import case_items
+import constant_x
 import four_state
+import initial_values
 
 LOC = re.compile(r'^(#loc\d+) = loc\("(?:[^"\\]|\\.)*":(\d+):(\d+)(?: to (?:(\d+))?:(\d+))?\)$')
 RIGA = re.compile(r'^\s*(?:(%\S+)(?::\d+)? = )?([\w.]+)\s?(.*?)(?: loc\((#loc\d+)\))?$')
@@ -13,16 +16,16 @@ def alberi(T, top):
     d = tempfile.mkdtemp(prefix="tab_")
     try:
         esegui([S + "/inst/bin/verilator", "--json-only", "--dump-tree-json", "--dumpi-tree-json", "3", "-Wno-fatal", "-Wno-lint", "-Wno-style",
-                "--no-timing", "--quiet", "--top-module", top, "-Mdir", d, T])
+                "--no-timing", "--quiet", "--top-module", top, "--prefix", "Vt", "-Mdir", d, T])   # fixed prefix: a top called data_width must not look like the tree of the width step
         def prendi(nome, dopo=0):
-            f = sorted(x for x in glob.glob(d + f"/*_{nome}.tree.json") if int(re.search(r"_(\d{3})_", os.path.basename(x)).group(1)) > dopo)
+            f = sorted(x for x in glob.glob(d + f"/Vt_[0-9][0-9][0-9]_{nome}.tree.json") if int(os.path.basename(x)[3:6]) > dopo)
             if not f: raise Errore("albero di Verilator: manca il passo " + nome)
-            return json.load(open(f[0])), int(re.search(r"_(\d{3})_", os.path.basename(f[0])).group(1))
+            return json.load(open(f[0])), int(os.path.basename(f[0])[3:6])
         w, n = prendi("width")
         # il primo albero stampato dopo quello delle larghezze (Verilator stampa un passo solo se ha cambiato qualcosa)
-        dopo = sorted((int(m.group(1)), x) for x in glob.glob(d + "/*.tree.json") for m in [re.search(r"_(\d{3})_\w+\.tree\.json$", x)] if m and int(m.group(1)) > n)
-        finale = [x for x in glob.glob(d + "/*.tree.json") if not re.search(r"_\d{3}_\w+\.tree\.json$", x)]
-        return w, json.load(open(dopo[0][1] if dopo else finale[0]))
+        dopo = sorted((int(m.group(1)), x) for x in glob.glob(d + "/*.tree.json") for m in [re.search(r"/Vt_(\d{3})_\w+\.tree\.json$", x)] if m and int(m.group(1)) > n)
+        finale = [d + "/Vt.tree.json"]
+        return w, json.load(open(dopo[0][1] if dopo else finale[0])), prendi("linkjump")[0]
     finally: shutil.rmtree(d, ignore_errors=True)
 
 
@@ -30,6 +33,7 @@ def pos(n):
     m = re.match(r"\w+,(\d+):(\d+)", n.get("loc", "")); return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
 
 
+GATE = re.compile(r"\b(?:bufif[01]|notif[01]|r?[npc]mos)\b[^;]*$")   # tri-state gates: circt writes their x and z by itself
 LITERAL = re.compile(r"[A-Za-z_][\w$]*(?:(?:::|\.)[A-Za-z_][\w$]*)*|(?:\d[\d_]*\s*)?'\s*[sS]?[bodhBODH]\s*[\w?]+|'[01xzXZ]|\d[\d_]*")
 # operations on integers that Verilator folds when every operand is a constant
 FOLDS = {"moore." + x for x in "not neg and or xor reduce_or reduce_and reduce_xor bool_cast add sub mul divu divs modu mods powu pows shl shr ashr eq ne case_eq case_ne wildcard_eq "
@@ -559,7 +563,9 @@ def applica(mlir, T, top, info):
 
 
 def applica_(mlir, T, top, info):
-    testo = open(T).read().split("\n"); w, c = alberi(T, top); (mw, tw), (mc, _) = leggi(w), leggi(c)
+    testo = open(T).read().split("\n"); w, c, first = alberi(T, top); (mw, tw), (mc, _) = leggi(w), leggi(c)
+    try: x_names = constant_x.check(first, w)
+    except constant_x.Doubt as e: raise Errore(f"constant at line {e.args[0]}: {e.args[1]}; Verilator and circt-verilog give it different values") from None
     loc = {}
     for l in mlir.split("\n"):
         m = LOC.match(l)
@@ -575,6 +581,8 @@ def applica_(mlir, T, top, info):
         m = re.match(r"(\s*%\S+ = moore\.constant )(-?\d+)( : [li](\d+) loc\((#loc\d+)\))$", l)
         if m and m.group(5) in accessi and not -(1 << int(m.group(4)) - 1) <= int(m.group(2)) < 1 << int(m.group(4)):
             v = int(m.group(2)) % (1 << int(m.group(4))); righe[i] = f"{m.group(1)}{v - (1 << int(m.group(4))) if v >> int(m.group(4)) - 1 else v}{m.group(3)}"
+    bad = initial_values.check(righe, lambda l: loc.get(re.search(r"loc\((#loc\d+)\)", l).group(1), "?")[0] if "loc(#loc" in l else "?")
+    if bad: raise Errore(f"initial value with z digits and ones at line {bad}: Verilator turns the register into a tri-state net")
     # copie di modulo: coppie (circt, Verilator) seguendo le istanze dal top
     cm, corr = {}, None
     for l in righe:
@@ -721,6 +729,13 @@ def applica_(mlir, T, top, info):
                 vb = verilator_const([L[:2]], len(cb[0]))
                 if len(cb[0]) > 1 and re.match(r"[A-Za-z_]", testo[L[0] - 1][L[1] - 1]) and any(re.fullmatch(r"'[01xz]", n.get("name", "")) for mm in mw for n in mw[mm]["con"].get(L[:2], [])):
                     raise Errore(f"parameter at line {L[0]} column {L[1]}: its value has no width ('0 or '1), Verilator gives it 1 bit and circt-verilog 32")
+                if not vb and x_names.get(testo[L[0] - 1][L[1] - 1:L[3] - 1].split("::")[-1]) == 3: raise Errore(f"parameter at line {L[0]} column {L[1]}: computed from x digits, and its value was not found in Verilator's tree")
+                if vb and re.match(r"[A-Za-z_]", testo[L[0] - 1][L[1] - 1]) and any(x != y and x in "01" and y in "01" for x, y in zip(vb[0][-vb[1]:], cb[0][-vb[1]:])):
+                    raise Errore(f"parameter at line {L[0]} column {L[1]}: circt-verilog gives it a value different from Verilator's")
+            elif L and cb:
+                # a cast or a function of constants, already computed by circt: with x digits the two programs disagree
+                here = "\n".join(testo[L[0] - 1:L[2]]); here = here[L[1] - 1:len(here) - len(testo[L[2] - 1]) + L[3] - 1]
+                if four_state.has_x(cb[0]) and not GATE.search(testo[L[0] - 1][:L[1] - 1]) and not re.fullmatch(r"[\s(]*(?:" + LITERAL.pattern + r")[\s)]*", here) or x_names.keys() & set(re.findall(r"[A-Za-z_]\w*", here)): raise Errore(f"constant with X inside a cast at line {L[0]} column {L[1]}: the value is not defined")
             if vb and any(x != y and x in "01" and y in "01" for x, y in zip(vb[0][-vb[1]:], cb[0][-vb[1]:])): vb = None   # not the same constant: 3'(5'sha) - b
             if vb:
                 vb = vb[0]
@@ -888,5 +903,7 @@ def applica_(mlir, T, top, info):
         else: out.append(f"{base}_f = {fin}"); out.append(f"{r} = moore.sbv_to_packed {base}_f : {es}{L_}")
     fuori = "\n".join(out)
     if dubbie: fuori = controlla_dubbie(fuori, dubbie, viste, mw, tw)
+    try: case_items.check(righe, fuori.split("\n"), loc)
+    except ValueError as e: raise Errore(f"case at {e}: labels with x or z digits, or not understood; circt-verilog may drop its default branch") from None
     info["indici"], info["alwnever"], info["estensioni"], info["curate"] = n_idx, n_alw, n_est, curate; info["memorie"], info["scritture"], info["pos_scritture"] = n_mem, n_scr, scritte
     return fuori
