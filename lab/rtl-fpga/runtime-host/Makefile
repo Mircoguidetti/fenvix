@@ -4,7 +4,7 @@ SRC = $(wildcard src/*.c)
 DIP = $(SRC) $(wildcard src/*.h) $(wildcard include/*.h) prove/memoria.c Makefile
 B = build
 # le prove contano la memoria presa e resa, e fanno fallire una richiesta: solo nella libreria delle prove, i sorgenti sono gli stessi
-AVVOLGI = -Wl,--wrap=malloc,--wrap=calloc,--wrap=realloc,--wrap=free
+AVVOLGI = -Wl,--wrap=malloc,--wrap=calloc,--wrap=realloc,--wrap=free,--wrap=fwrite
 
 all: $(B)/libfnxrt.a $(B)/prove.so $(B)/prove-asan.so
 $(B)/libfnxrt.a: $(DIP)

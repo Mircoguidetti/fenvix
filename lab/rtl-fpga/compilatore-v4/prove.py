@@ -158,12 +158,15 @@ def guarda_registri(P, info, R, Rn):
     return sorted(male)
 
 
-def caso_uno(s):
-    """P2: -> contatori."""
+def caso_uno(s, sposta=None):
+    """P2: -> contatori. sposta: se non è None, al posto dell'opzione che esce dal seme."""
     f, F, o, kw = caso(s)
-    conta, sistema, scegli = collections.Counter(), registri4.sistema, registri4.scegli
+    o.sposta = o.sposta if sposta is None else sposta
+    conta, sistema, scegli, tempi_ = collections.Counter(), registri4.sistema, registri4.scegli, tempi.tempi
+    non_stavano = set()                                       # i core che in questa FPGA e in questo candidato non stavano
 
     def guarda(*a, **q):
+        non_stavano.clear()
         r = sistema(*a, **q)
         conta['core con costanti anche nella rete'] += sum(v[0] + v[2] > o.R - o.Rn for v in r[0].parti.values())
         for male in guarda_registri(r[0], r[2], o.R, o.Rn):
@@ -173,12 +176,22 @@ def caso_uno(s):
 
     def fuori(P, W, R, Rn):                                   # un core sta se e solo se sta nei tre limiti, anche pieno fino all'ultimo
         r = scegli(P, W, R, Rn)
+        non_stavano.update(r)
         conta['core pieni fino all\'ultimo registro'] += sum(sum(v) == R or v[1] == Rn for c, v in P.parti.items() if c not in r)
         if sorted(r) != sorted(c for c, (a, b, k) in P.parti.items() if a > R - Rn or b > Rn or a + b + k > R):
             conta['SBAGLIATO'] += 1
             conta[f'seme {s}: core che stanno e che non stanno'] += 1
         return r
-    registri4.sistema, registri4.scegli = guarda, fuori
+
+    def ritardi(P, NX, NY, L, testa=None):                    # §3.6: si ritardano solo i SEND, e solo quelli verso un core che non stava
+        for i, ciclo in (testa or {}).items():
+            z = P.nodi[i]
+            conta['SEND ritardati, controllati'] += ciclo > 0
+            if ciclo > 0 and (z.tipo != 'invio' or z.dest not in non_stavano):
+                conta['SBAGLIATO'] += 1
+                conta[f'seme {s}: ritardato un nodo che non è un SEND verso un core che non sta'] += 1
+        return tempi_(P, NX, NY, L, testa)
+    registri4.sistema, registri4.scegli, tempi.tempi = guarda, fuori, ritardi
     try:
         doc, prog, info = C.compila(f, F, o, **kw)
     except morti.ErroreMorti:
@@ -188,7 +201,7 @@ def caso_uno(s):
             return collections.Counter({'SBAGLIATO': 1, f'seme {s}: {str(e)[:200]}': 1})
         return collections.Counter({motivo(e): 1})
     finally:
-        registri4.sistema, registri4.scegli = sistema, scegli
+        registri4.sistema, registri4.scegli, tempi.tempi = sistema, scegli, tempi_
     e = esegui(f, doc, prog, 20, s, python=s % 4 == 0, tolti=info['tolti'])
     if not e and F > 1 and s % 4 == 1:                        # come P8: ogni FPGA da sola contro il suo pezzo, con le parole che arrivano a caso
         for x in filter(None, info['parti']):
@@ -233,10 +246,10 @@ def caso_uno(s):
         if 'spostati' in x:
             q = info['fronte'].fpga[x['p']]
             try:
-                rifatta = C.candidato(q, C.senza_non_lette(q), x['div'], o, TAB, riparti=False)[0]
+                rifatta, div, _i = C.candidato(q, C.senza_non_lette(q), x['div'], o, TAB, riparti=False)
             except C.NON_STA:
-                rifatta = None
-            if rifatta != x['parte']:
+                rifatta, div = None, x['div']
+            if rifatta != x['parte'] or div.core != x['div'].core:
                 conta['SBAGLIATO'] += 1
                 conta[f'seme {s}: dopo lo spostamento la divisione non è quella del programma'] += 1
     for x in [x for x in info['prima_di_spostare'] if x]:     # §3.7: il VCPL più corto; a parità l'ultimo XSEND più presto
@@ -384,6 +397,9 @@ def divisione_uno(s):
         if p == 2 and (max(carico.values()) > tetto or d.urgenti != tot):
             conta['SBAGLIATO'] += 1
             conta[f'seme {s}: urgenti per core {sorted(carico.values())}, al più {tetto:.0f}'] += 1
+        if set(d.core.values()) != set(range(NX * NY)):       # §3.4: i core del toro sono tutti
+            conta['SBAGLIATO'] += 1
+            conta[f'seme {s}: core usati {sorted(set(d.core.values()))}'] += 1
         conta['un passo solo: urgenti non in parti uguali'] += p == 1 and max(carico.values()) > tetto
     conta['due passi: urgenti in parti uguali'] += 1
     if div[2, 1].core == div[2, 2].core:
@@ -407,6 +423,45 @@ def chip_memorie(quante, profondita, lette=None):
         f.scrivi(m, f.op('extract', 1, [i], [0]), i, v)
     f.uscita('o', i)
     return fnx.leggi_testo(f.testo())
+
+
+def catena_di_mux(quanti, spia=False):
+    """una catena di mux, come i case dei chip veri. spia: ogni gradino lo legge anche un registro morto."""
+    f = fnx.Fnx()
+    f.nome, f.clock = 'catena', 'clk'
+    sel, x = f.registro('sel', quanti, 1), f.registro('x', 16, 0)
+    dati = [f.registro(f'd{j}', 16, j) for j in range(quanti)]
+    v = x
+    for j in range(quanti):
+        v = f.op('mux', 16, [f.op('extract', 1, [sel], [j]), dati[j], v])
+        if spia:
+            f.prossimo(f.registro(f'spia{j}', 16, 0), v)
+    f.prossimo(sel, f.op('add', quanti, [sel, sel]))
+    f.prossimo(x, v)
+    for d in dati:
+        f.prossimo(d, f.op('add', 16, [d, x]))
+    f.uscita('o', x)
+    return fnx.leggi_testo(f.testo())
+
+
+def catene(_s=0):
+    """§3.1 e §3.2: le catene di mux si raccolgono, come nella fase 2 (P1 non ne ha), e lo stato morto si toglie prima: se no i registri morti
+    che leggono i gradini le nascondono. In memoria e su disco."""
+    conta = collections.Counter()
+    for spia, F in ((False, 1), (False, 2), (True, 1), (True, 2)):
+        f, vivo = catena_di_mux(60, spia), catena_di_mux(60)
+        div = (lambda g: DF.dividi_fpga(g, 2, a_caso=random.Random(1))) if F == 2 else None
+        o = C.Opzioni(2, 2, 1, (1,), (1,), tieni_parole=True)
+        d1, p1, _i = CF.compila_fpga(vivo, F, k=4, L=14, divisione=div, sposta=False, tab=TAB)
+        doc, prog, info = C.compila(f, F, o, divisione=div)
+        with tempfile.TemporaryDirectory() as d:
+            su_disco = C.compila_su_disco(None, os.path.join(d, 'x'), F, o, divisione=div, detto=lambda *_: None, f=f)[:2]
+        mux = info['fronte'].info['catene']['mux']
+        bene = doc['vcpl'] == d1['vcpl'] and sequenza(prog) == sequenza(p1) and su_disco == (doc, prog) and mux == 60
+        bene = bene and esegui(f, doc, prog, 70, 1, tolti=info['tolti']) is None and len(info['tolti']) == 60 * spia
+        conta['come nella fase 2' if bene else 'SBAGLIATO'] += 1
+        conta[f'catena, spie {spia}, F {F}: VCPL {doc["vcpl"]}, fase 2 {d1["vcpl"]}, mux raccolti {mux}'] += not bene
+    return conta
 
 
 def limiti():
@@ -441,6 +496,7 @@ def limiti():
             ('senza memorie e meno di N core: N non conta', senza, 2, 4, 16384),
             ('memorie senza istruzioni, in tutto 45.000, un core con memoria', chip_memorie(3, 15000, 1), 2, 2, poche),
             ('memorie senza istruzioni, in tutto 45.000, due core con memoria', chip_memorie(3, 15000, 1), 4, 2, 32768),
+            ('memorie senza istruzioni, in tutto 60.000: metà per core', chip_memorie(4, 15000, 1), 4, 2, 32768),
             ('N 3, che non è una potenza di 2', chip_memorie(4, 100), 6, 3, 32768)):
         o = C.Opzioni(NX, 1, N, (1, 2), L=3)
         try:
@@ -459,11 +515,20 @@ def limiti():
             e = f'memorie nei core {sorted(con)}'
         conta['al limite, compilati e uguali' if e is None else 'SBAGLIATO'] += 1
         conta[f'{nome}: {e}'] += e is not None
-    # posti fissi (§3.4): quelli misurati da O8 per N 2, 4 e 8; per ogni N sono k // N, e su un toro multiplo di N uno per riga ogni N
+    for NX, NY, N in ((6, 4, 3), (5, 4, 5), (3, 3, 3)):       # N senza un passo di O8, su più righe: passo 1
+        f = circuito_grande(random.Random(1), 6)
+        doc, prog, _i = C.compila(f, 1, C.Opzioni(NX, NY, N, (1,), L=3), tieni_stato=True)
+        con = {d['core'] for d in doc['memorie'].values()}
+        bene = esegui(f, doc, prog, 30, 1) is None and all((c % NX + c // NX) % N == 0 for c in con)
+        conta['N qualunque su più righe' if bene else 'SBAGLIATO'] += 1
+        conta[f'toro {NX} x {NY}, N {N}: memorie nei core {sorted(con)}'] += not bene
+    # posti fissi (§3.4): quelli misurati da O8 per N 2, 4 e 8; per ogni N sono k // N, e per gli altri N quelli con x + y multiplo di N
     for NX, NY in ((4, 4), (8, 8), (12, 8), (18, 18), (5, 7)):
         for N in range(1, 10):
             p = dividi4.posti_memoria(NX, NY, N)
             bene = len(set(p)) == NX * NY // N and p == sorted(p) and (N not in o8.PASSO or p == o8.posti_memoria(NX * NY, NX, NY, N))
+            if N not in o8.PASSO and (NX % N == 0 or NY % N == 0):
+                bene = bene and all((c % NX + c // NX) % N == 0 for c in p)
             if N not in o8.PASSO and NX % N == 0:
                 bene = bene and all(sum(c // NX == y for c in p) == NX // N for y in range(NY))
             conta['posti fissi giusti' if bene else 'SBAGLIATO'] += 1
@@ -524,6 +589,20 @@ def limiti():
         conta['un ingresso x:a è accettato'] += 1
     except fronte.ErroreFronte:
         conta['nome riservato rifiutato'] += 1
+    for quante in (65536, 65537):                             # caselle di una FPGA: il numero sta in 16 bit (ISA §2)
+        f = fnx.Fnx()
+        f.nome, f.clock = 'caselle', 'clk'
+        a, b = f.registro('a', 16 * quante, 1), f.registro('b', 16 * quante, 0)
+        f.prossimo(a, b)
+        f.prossimo(b, a)
+        f.uscita('o', f.op('extract', 16, [b], [0]))
+        try:
+            r = fronte.prepara(fnx.leggi_testo(f.testo()), 2, lambda g: DF.dividi_fpga(g, 2, a_caso=random.Random(1)), tieni_parole=True)
+            bene = max(r.info['caselle']) == quante == 65536
+        except fronte.ErroreFronte as e:
+            bene = quante > 65536 and 'più di 65.536 caselle' in str(e)
+        conta['caselle al limite' if bene else 'SBAGLIATO'] += 1
+        conta[f'{quante} caselle: giudizio sbagliato'] += not bene
     # proprio al limite si compila, una parola più in là no
     o = C.Opzioni(1, 1, 1, (1,), L=3)
     giusto, lunga = documento.P_MAX, max(map(len, C.compila(senza, 1, o)[1].values()))
@@ -679,11 +758,13 @@ def _senza_ritardi():
 
 
 SOLO_INSIEME = (35, 364, 1383, 2056)       # semi di `caso` che stanno solo spostando chi scrive una parola insieme a chi la legge (§3.6 b)
+SOLO_VIA = (95, 635, 699, 1155)            # semi che stanno solo portando via da un core chi legge una copia
+RITARDI_E_ALBERI = (5875, 6115)            # semi che stanno solo con i rimedi, dove lo spostamento di alberi non ha da dove partire
 
 
 def rimedi(_s=0):
     """§3.6: chip che stanno nei registri solo grazie a un rimedio. (a) con R e Rn veri: una somma larga 200 parole con gli addendi fatti in
-    altri core; senza ritardare i SEND non sta. (b) i semi SOLO_INSIEME."""
+    altri core; senza ritardare i SEND non sta. (b) i semi qui sopra."""
     conta, r = collections.Counter(), random.Random(1)
     f = fnx.Fnx()
     f.nome, f.clock = 'somma', 'clk'
@@ -716,8 +797,8 @@ def rimedi(_s=0):
         conta['a: senza ritardi non sta'] += 1
     finally:
         rimetti()
-    for s in SOLO_INSIEME:
-        c = caso_uno(s)
+    for s in SOLO_INSIEME + SOLO_VIA + RITARDI_E_ALBERI:
+        c = caso_uno(s, True if s in RITARDI_E_ALBERI else None)
         conta['b: stanno' if c['eseguiti'] and not c['SBAGLIATO'] else 'SBAGLIATO'] += 1
     return conta
 
@@ -828,6 +909,11 @@ def opzioni(_s=0):
         guarda(not e and tolti == [] and r['F'] == 1, f'--tieni-stato-morto: {e} {tolti}')
         guarda(r and r['opzioni'] == {'NX': 3, 'NY': 2, 'N': 4, 'semi': [1, 2, 3], 'passi': [2], 'L': 14, 'R': 2048, 'Rn': 256, 'tieni_parole': False,
                                       'sposta': False}, f'valori di serie: {r and r["opzioni"]}')
+        e, r, _t = corri('--toro', '3x2')
+        guarda(not e and r['F'] == 8, f'valore di serie di --F: {e} {r and r["F"]}')
+        with contextlib.redirect_stderr(io.StringIO()):
+            e, _r, _t = corri('--F', 1, '--toro', '3x2', '--tieni-stato-morto', '--osserva', 'guardato')
+        guarda(e, '--osserva insieme a --tieni-stato-morto accettato')
         with open(chip, 'w', encoding='utf-8') as h:                                       # si ferma già la legalizzazione della fase 2
             h.write(chip_memorie(1, 40000).testo())
         e, _r, _t = corri('--F', 1, '--toro', '2x1', '--memorie-ogni', 2)
@@ -1073,6 +1159,34 @@ def prova_morti(chip):
 
 # ---- P6: guasti ----
 
+def nei_semi(prova, *semi):
+    """la prova sempre sugli stessi semi: per i guasti che si vedono in pochi circuiti."""
+    return lambda _s: sum((prova(s) for s in semi), collections.Counter())
+
+
+def catene_prima():
+    """guasto: le catene di mux si cercano prima di togliere lo stato morto."""
+    vero = morti.togli
+    morti.togli = lambda f, osserva=(): vero(catene_mux.catene_mux(f)[0], osserva)
+    return lambda: setattr(morti, 'togli', vero)
+
+
+def ritardi_a_tutti():
+    """guasto: se una rete è piena si ritardano i SEND verso ogni core, non solo verso quello."""
+    return testo(registri4, "z.tipo == 'invio' and z.dest in margine and (z.dest, z.x) in P.prima:\n                testa[z.n] = max(0, P.prima[(z.dest, z.x)] - T.durata(z, L) - MARGINI[margine[z.dest]])",
+                 "margine and z.tipo == 'invio' and (z.dest, z.x) in P.prima:\n                testa[z.n] = max(0, P.prima[(z.dest, z.x)] - T.durata(z, L) - MARGINI[max(margine.values())])")()
+
+
+def arrivi_tardi():
+    """guasto: quello che arriva da fuori (ingressi, altre FPGA) si legge solo dal ciclo 5."""
+    vero = tempi.tempi
+
+    def tempi_(P, NX, NY, L, testa=None):
+        fuori = {(c, x) for c, xs in P.ingr.items() for x in xs}
+        return vero(P, NX, NY, L, {**{z.n: 5 for z in P.nodi if any((z.core, x) in fuori for x in z.legge)}, **(testa or {})})
+    tempi.tempi = tempi_
+    return lambda: setattr(tempi, 'tempi', vero)
+
 def testo(modulo, vecchio, nuovo):
     """guasto: una riga del codice cambiata (il modulo si riesegue col testo guasto)."""
     def metti():
@@ -1223,7 +1337,7 @@ GUASTI = [                                                    # (nome, regola de
     ('senza memorie N conta', '3.4', testo(dividi4, 'if N > 1 and W.memorie:\n        pezzo', 'if N > 1:\n        pezzo'), lambda _s: limiti()),
     ('con le memorie, meno di N core si accettano', '3.4', testo(dividi4, 'M = k // N\n', 'M = max(1, k // N)\n'), lambda _s: limiti()),
     ('memorie senza istruzioni non contate', '3.4', testo(dividi4, 'if uso[b] + p > o8.W_MEM:', 'if False:'), lambda _s: limiti()),
-    ('memorie senza istruzioni nel core 0', '3.4', testo(dividi4, 'b = min(sorted(con), key=lambda q: uso[q])', 'b = 0'), riparto_uno),
+    ('memorie senza istruzioni nel core 0', '3.4', testo(dividi4, 'b = min(sorted(con), key=lambda q: uso[q])', 'b = 0'), lambda _s: limiti()),
     ('posti fissi diversi da quelli di O8', '3.4', testo(dividi4, 'o8.PASSO.get(N, 1)', '1'), lambda _s: limiti()),
     ('posti sul toro scelti senza guardare il traffico', '3.4', testo(dividi4, 'pos = o8.posti(traffico, k, NX, NY, con, fissi)', 'pos = o8.posti({}, k, NX, NY, con, fissi)'), lambda _s: limiti()),
     ('memoria di un core con N > 1: la regola di oggi', '3.7', testo(dividi4, 'return o8.W_MEM if N > 1 and W.memorie else parole_per_core(W)', 'return parole_per_core(W)'), lambda _s: limiti()),
@@ -1234,10 +1348,10 @@ GUASTI = [                                                    # (nome, regola de
     ('ingressi nella parte della rete', '3.6', testo(registri4, '    for c, xs in P.ingr.items():\n        fp[c] += xs', '    for c, xs in P.ingr.items():\n        fn[c] += xs'), caso_uno),
     ('riparto: ingressi contati nella rete', '3.6', testo(registri4, 'return {c: (0, 1) for c in lettori}\n', 'return {c: (1, 1) for c in lettori}\n'), riparto_uno),
     ('riparto: costanti contate nella rete', '3.6', testo(registri4, 'return {c: (2, 1) for c in lettori}\n', 'return {c: (1, 1) for c in lettori}\n'), riparto_uno),
-    ('riparto: si spostano anche le memorie', '3.6', testo(registri4, 'not in visti and not vs & con_mem and', 'not in visti and'), riparto_uno),
+    ('riparto: si spostano anche le memorie', '3.6', testo(registri4, 'not in visti and not vs & con_mem and', 'not in visti and'), nei_semi(riparto_uno, 8, 19, 238)),
     ('riparto: in core lontani', '3.6', testo(registri4, 'D.salti(c, d, NX, NY) <= V]', 'True]'), riparto_uno),
     ('al più 3 giri di rimedi invece di 8', '3.6', testo(registri4, 'GIRI = 8\n', 'GIRI = 3\n'), caso_uno),
-    ('spostamento di alberi: il riparto cambia la divisione sotto', '3.8', testo(C, 'tab, riparti=False)', 'tab, riparti=True)'), caso_uno),
+    ('spostamento di alberi: il riparto cambia la divisione sotto', '3.8', testo(C, 'tab, riparti=False)', 'tab, riparti=True)'), nei_semi(caso_uno, 15, 710, 1165)),
     ('un Rn fuori dai limiti accettato', '3', testo(C, '            if not bene:\n', "            if not bene and not cosa.startswith('Rn'):\n"), lambda _s: limiti()),
     ('si osserva uno stato che non c\'è, senza dirlo', '3.1', testo(morti, '    if sconosciuti:\n', '    osserva = [n for n in osserva if n in di_nome]\n    if False:\n'), lambda _s: limiti()),
     ('ultimo XSEND: preso il primo', '3.7', testo(C, "ultimo = max((z.t for z in P.nodi", "ultimo = min((z.t for z in P.nodi"), caso_uno),
@@ -1252,9 +1366,28 @@ GUASTI = [                                                    # (nome, regola de
     ('un programma proprio al limite si rifiuta', '3.7', testo(documento, 'if len(x) > P_MAX}', 'if len(x) >= P_MAX}'), lambda _s: limiti()),
     ('una memoria proprio al limite si rifiuta', '3.7', testo(documento, 'if max(uso.values(), default=0) > W_core:', 'if max(uso.values(), default=0) >= W_core:'), lambda _s: limiti()),
     ('valore di serie di --memorie-ogni', '3', testo(C, "'--memorie-ogni', type=int, default=4", "'--memorie-ogni', type=int, default=2"), opzioni),
+    ('valore di serie di --F', '3', testo(C, "'--F', type=int, default=8", "'--F', type=int, default=4"), opzioni),
+    ('--osserva insieme a --tieni-stato-morto', '3.1', testo(C, 'if x.tieni_stato_morto and x.osserva:', 'if False:'), opzioni),
+    ('limite delle caselle tolto', '3.9', testo(fronte, 'if max(len(c) for c in casella) > 0x10000:', 'if False:'), lambda _s: limiti()),
     ('i candidati di una corsa vecchia restano', '3.7', testo(C, "n.startswith(('cand-', 'fpga', 'unito'))", "n.startswith(('fpga', 'unito'))"), disco_uno),
     ('una divisione data di un altro chip si accetta', '3', testo(fronte, '    if d.F != F or d.impronta != DF.impronta(g):\n', '    if False:\n'), lambda _s: limiti()),
     ('lunghezza del programma: quella del core più corto', '3.7', testo(C, "programma=max((len(v)", "programma=min((len(v)"), caso_uno),
+    ('nessuna uscita dipende da uno stato, e si va avanti', '3.1', testo(morti, 'if stati and not any(i in vivi for i in stati):', 'if False:'), lambda _s: prova_morti([])),
+    ('catene di mux cercate prima di togliere lo stato morto', '3.1', catene_prima, catene),
+    ('catene di mux non raccolte', '3.2', testo(fronte, "f, r.info['catene'] = catene_mux.catene_mux(f)", "r.info['catene'] = {'catene': 0, 'mux': 0, 'piu_lunga': 0}"), catene),
+    ('parole non bilanciate', '3.2', testo(fronte, 'bilancia.bilancia(legalizza.legalizza(W))[0]', 'legalizza.legalizza(W)'), uguale_uno),
+    ('LUT non fuse', '3.2', testo(fronte, 'return LUT.fondi(bilancia.bilancia(legalizza.legalizza(W))[0])[0]', 'return bilancia.bilancia(legalizza.legalizza(W))[0]'), uguale_uno),
+    ('memorie senza istruzioni sempre nel primo core con memoria', '3.4', testo(dividi4, 'b = min(sorted(con), key=lambda q: uso[q])', 'b = min(con)'), lambda _s: limiti()),
+    ('posti fissi con N 3: passo 2', '3.4', testo(dividi4, 'o8.PASSO.get(N, 1)', 'o8.PASSO.get(N, 2)'), lambda _s: limiti()),
+    ('posti fissi con N 3: passo 0', '3.4', testo(dividi4, 'o8.PASSO.get(N, 1)', 'o8.PASSO.get(N, 0)'), lambda _s: limiti()),
+    ('con N 1 le memorie per la strada di N > 1', '3.4', testo(dividi4, 'if N > 1 and W.memorie:\n        pezzo', 'if W.memorie:\n        pezzo'), uguale_uno),
+    ('un core del toro resta vuoto', '3.4', testo(dividi4, 'time.time(), NX * NY, D.Grafo(W)', 'time.time(), NX * NY - (NX * NY > 1), D.Grafo(W)'), divisione_uno),
+    ('gli arrivi non sono pronti dal ciclo 0', '3.5', arrivi_tardi, uguale_uno),
+    ('rimedio a: ritardati i SEND verso tutti i core', '3.6', ritardi_a_tutti, caso_uno),
+    ('rimedio b: chi legge una copia non se ne va', '3.6', testo(registri4, '            out.append((frozenset(chi[x]), None))\n', ''), rimedi),
+    ('spostamento di alberi: il riparto si fa anche quando non si deve', '3.8', testo(registri4, 'if da_ripartire and riparti:', 'if da_ripartire:'), nei_semi(caso_uno, 15, 710, 1165)),
+    ('spostamento di alberi: se non può partire si ferma tutto', '3.8', testo(C, '    except registri4.ErroreParti: ', '    except ZeroDivisionError: '), rimedi),
+    ('su disco il controllo non si fa', '3.9', testo(C, 'not o.tieni_parole) for p in vive]', 'not o.tieni_parole) for p in []]'), disco_ferma),
     ('programma scritto prima del controllo', '3.9', testo(C, '        ferma_se_sbagliato(doc, F, o, scelti, fatti, errori)\n        detto(', '        modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella())\n        ferma_se_sbagliato(doc, F, o, scelti, fatti, errori)\n        detto('), disco_ferma),
 ]
 
@@ -1270,7 +1403,7 @@ def guasto_uno(a):
     togli = metti()
     try:
         if prova:                                             # una regola di scelta: il programma resta giusto, la guarda una prova apposta
-            for s in semi if prova[0] in (caso_uno, riparto_uno) else list(semi)[:QUANTI.get(prova[0], 0)] or [0]:
+            for s in semi if prova[0] in (caso_uno, riparto_uno, uguale_uno) else list(semi)[:QUANTI.get(prova[0], 0)] or [0]:
                 try:
                     c = prova[0](s)
                 except Exception as e:                        # senza guasto la prova finisce: qui il compilatore si è fermato
@@ -1355,6 +1488,9 @@ def main():
         c = rimedi()
         print('P2, chip che stanno solo con un rimedio:', dict(+c))
         male += ['rimedi'] * bool(c['SBAGLIATO'])
+        c = catene()
+        print('P1 e P2, catene di mux:', dict(+c))
+        male += ['catene'] * bool(c['SBAGLIATO'])
         c = limiti()
         print('P2, ai limiti del core:', dict(+c))
         male += ['limiti'] * bool(c['SBAGLIATO'])
