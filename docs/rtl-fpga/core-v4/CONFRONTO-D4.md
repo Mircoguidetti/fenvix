@@ -36,9 +36,11 @@ cioè 2,85-2,94 volte Verilator invece di 3: vicino, e già un buon risultato. P
 
 **Il rischio vero è il clock della v4,** mai sintetizzata. Per questo la sintesi viene prima del compilatore.
 
+**Più avanti servirà un altro tuo sì:** prima delle 30 sintesi si prova il vero lr10 nel compilatore, circa 143 €. Sono già nel piano (fase 4), solo anticipati, e uguali per B e per la v4.
+
 **Se il taglio degli scambi (A2) su lr10 non funziona, nessuna delle tre arriva all'obiettivo nel caso pesante** (al massimo 0,53). Cosa si farebbe: §3. Si sa prima delle 30 sintesi (§6, passo 5).
 
-**Le parole:** *obiettivo* = lr10 tre volte più veloce che con Verilator, cioè 27,81 kHz (`PIANO-v4.md` §2). *VCPL* = cicli di clock che servono per calcolare un ciclo del chip. *A2* = modifica del compilatore che toglie scambi fra FPGA. *CL* = la parte
+**Le parole:** *obiettivo* = lr10 tre volte più veloce che con Verilator, cioè 27,81 kHz (`PIANO-v4.md` §2). *FNX-IR* = il chip tradotto nel nostro formato, da cui parte il compilatore. *VCPL* = cicli di clock che servono per calcolare un ciclo del chip. *A2* = modifica del compilatore che toglie scambi fra FPGA. *CL* = la parte
 nostra dentro la FPGA di AWS. *PCIM* = la via con cui una FPGA scrive da sola nella memoria dell'host. *`XSEND`* = istruzione che manda un valore a un'altra FPGA.
 *BRAM, LUT* = memorie e logica della FPGA. *Leggero, pesante* = caso migliore e peggiore del trasporto fra FPGA.
 *Due cicli in volo* = la FPGA comincia a calcolare il ciclo dopo del chip mentre i valori di quello prima viaggiano ancora fra le FPGA.
@@ -103,7 +105,7 @@ uno scambio tarda, la macchina aspetta e il risultato non cambia (`ISA-v4.md` §
 | 320 core, **pesante** | **0,86-0,88** | 1,01-1,04 | 1,00-1,04 | 1,12-1,16 |
 | 266 core, pesante | 0,81-0,83 | **0,95-0,98** | **0,95-0,97** | 1,08-1,10 |
 
-`RISULTATI-A2.md` §3 dava a lr10 con A2 1,34-1,63 per la strada A: contava solo il trasporto, senza lo scambio dentro la macchina (circa 2.600-3.100 cicli su lr10), misurato dopo.
+`RISULTATI-A2.md` §3 dava a lr10 con A2 1,34-1,63 a 320 core (1,17-1,42 a 266) per la strada A: contava solo il trasporto, senza lo scambio dentro la macchina (circa 2.600-3.100 cicli su lr10), misurato dopo.
 
 **Se A2 su lr10 non toglie niente** (caso pesante, 320 core, con il VCPL di A2): A 0,43-0,44, B 0,47-0,50, C al massimo 0,53. **Cosa si farebbe:** nella raccolta leggere una volta sola
 il valore che va a tutte le altre FPGA (sul 64 core la FPGA più carica manda circa 2.540 parole a ognuna; qui si suppone che siano le stesse) e portare raccolta e consegna da 8 a 16 parole per
@@ -207,7 +209,7 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
      **Crescita = (scambio con 3 copie − scambio con 1) × 1,25**, arrotondata in su (STIMATO: da 3 a 3,32 copie il conto del caricatore cresce al più di 1,195 volte in 60 casi; con l'ultimo
      tratto misurato sull'RTL viene 1,224). Esempio, con due casi già misurati: B da 1.107 a 1.715 cicli, crescita 760; v4 da 1.742 a 2.441, crescita 874.
    - **Si ripete il comando con le due crescite in fondo, su tutti e quattro gli ordini,** perché l'ordine migliore può cambiare. A un ordine non ancora misurato si dà la crescita più bassa fra
-     quelle misurate per la stessa strada nello stesso caso. Se vince un ordine non misurato si misura anche quello e si ripete, finché vince un ordine misurato: R e margini sono i suoi. Vale dopo ogni misura nuova, anche quelle fatte per i due cicli in volo.
+     quelle misurate per la stessa strada, in tutti i casi. Se vince un ordine non misurato si misura anche quello e si ripete, finché vince un ordine misurato: R e margini sono i suoi. Vale dopo ogni misura nuova, anche quelle fatte per i due cicli in volo.
    - **La strada la dice R,** con tutti e sei i casi: **da 0,95 in su v4, sotto B.** Se non danno tutti la stessa, **decide Mirco**; io consiglio quella che esce in più casi e, a pari numero, la v4.
    - **L'obiettivo lo dicono i tre casi a 80 core** (266 su lr10): vale il margine più basso dei tre per la strada scelta, e deve essere almeno 1.
      I casi a 96 core (320 su lr10) valgono per l'obiettivo solo quando O8 è finito: nel core c'è già come parametro, nel contratto e nel compilatore no.
@@ -249,7 +251,7 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
    - **Il margine** si legge per la strada scelta, alla taglia sintetizzata (266 core, o 320 con O8). Se il circuito ha due cicli in volo si danno VCPL, distanza e scambio dei programmi ricompilati per due
      e si legge la colonna **v4**: la colonna "due cicli in volo" è una stima, che serve solo prima di avere quei programmi. `scambio_vero.py` oggi misura solo un ciclo in volo, e con due si ferma e lo
      dice: adattarlo è dentro i 14 giorni (§4).
-   - **lr10 si compila solo per la strada scelta.** Al posto dei numeri dell'altra si ripetono i suoi, e si legge solo il suo margine.
+   - **lr10 si compila solo per la strada scelta.** Al posto dei numeri dell'altra si ripetono i suoi, e si legge solo il suo margine. Se la strada è la v4, come ultimo invio di B si scrive 100.
    - **Se la soluzione cambia il circuito** si rifà questa sintesi (un'altra delle 5, o un altro sì di Mirco, 9-20 €). Se cambia il programma (O8, due cicli in volo, un altro ordine degli invii) si
      ricompila anche lr10: ogni volta fino a 143 € e 2,5 giorni in più, con un altro sì di Mirco. Il suo FNX-IR si conserva, così si rifà solo il compilatore.
 
@@ -264,7 +266,7 @@ rete (256 o 512) si sceglie come al passo 2 guardando solo gli ordini di B: i pr
 
 ## 7. Revisione
 Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `review` completa (`--all-specialists`) su conti e contratto 4.1, e un revisore esterno
-(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`100`.
+(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`103`.
 
 | Giro | `plan-ceo-review` | `review` conti e ISA 4.1 | Revisore esterno | Dopo |
 | --- | --- | --- | --- | --- |
@@ -292,3 +294,4 @@ Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `revie
 | 22 | 0 / 0 / 2 / 2 PULITO | 0 / 0 / 1 / 1 PULITO | 0 / 0 / 2 / 1 PULITO | passo 5: il comando accetta i numeri di lr10 vero (prima teneva fisso il trasporto stimato); si provano tre ordini; scritto quanto costa ricompilare lr10 |
 | 23 | 0 / 0 / 2 / 3 PULITO | 0 / 0 / 0 / 2 PULITO | 0 / 0 / 1 / 1 PULITO | passo 5: lr10 vero deve anche starci nel circuito (righe, posti, registri), non solo essere veloce; con due cicli in volo si legge il programma ricompilato |
 | 24 | 0 / 0 / 1 / 2 PULITO | 0 / 0 / 0 / 3 PULITO | 0 / 0 / 0 / 1 PULITO | `scambio_vero.py` si ferma da solo con un programma per due cicli in volo, che misurerebbe troppo bello; passo 5 più corto: lr10 si compila solo per la strada scelta |
+| 25 | 0 / 0 / 0 / 3 PULITO | 0 / 0 / 0 / 1 PULITO | 0 / 0 / 0 / 1 PULITO | solo bassi: corretti, prove automatiche rifatte, revisione chiusa (regola del 22/12) |
