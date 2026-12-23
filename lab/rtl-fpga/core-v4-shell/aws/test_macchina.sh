@@ -188,7 +188,7 @@ non_ha() { grep -qF -- "$2" <<<"$CONS" && { echo "ERRATO ($1): c'è $2"; ok=0; o
 righe_giuste() { local a v; a=$(grep -a 'FNX|FINE|' <<<"$CONS" | sed -n 's/.*|righe=\([0-9]*\)|.*/\1/p'); v=$(grep -c '^FNX|' <<<"$CONS")
   [ -n "$a" ] && [ "$a" = "$v" ] || { echo "ERRATO ($1): righe=$a nella riga FINE, $v sulla console"; ok=0; okc=0; }; }
 verdict() { local want got A=$RADICE/lab/rtl-fpga/core-v4-shell
-  case $1 in tempi|fino_phys_opt) want='NON RIESCE';; rapporti_tempo|rotta|ip_assenti|wget_no|sha|file_tempo|file) want='SENZA NUMERI';; *) want=V4;; esac
+  case $1 in tempi|fino_phys_opt) want='NON RIESCE';; rapporti_tempo|rotta|ip_assenti|wget_no|file_tempo|file) want='SENZA NUMERI';; sha) want='NON SI DECIDE NIENTE';; *) want=V4;; esac
   cp $C/console $C/console-x.txt
   got=$(W=$C; eval "$(grep '^righe()' $A/aws/raccogli.sh)"; righe x > $C/run.txt; python3 $A/regola.py --corsa $C/run.txt 2>&1)
   grep -q "^$want: " <<<"$got" || { echo "WRONG ($1): expected $want, regola.py says: $got"; ok=0; okc=0; }; }

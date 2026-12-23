@@ -195,6 +195,7 @@ grep -q '"VolumeType":"gp3","VolumeSize":200' $T/chiamate.log || { echo "MANCA: 
 pulisci; printf 'FNX|INIZIO|x\n' > $T/console; echo 2026-12-23T08:00:00Z > $T/lancio; O=$(corri bash $QUI/lancia.sh 2>&1)
 controlla "$O" "dalle 23/12 13:30 UTC (14:30 in Italia)" ore; controlla "$O" "Ora limite: 24/12 01:35 UTC (02:35 in Italia)" ore
 controlla "$O" "fino a 24/12 02:35 UTC (03:35 in Italia)" ore
+FNX_SHA=locale; controlla "$O" "export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash" comando-raccolta
 controlla "$O" "lancia raccogli.sh anche fra circa 2 ore (23/12 10:00 UTC (11:00 in Italia))" ore
 # caso 15: la corsa si ferma subito (FINE già sulla console all'avvio) -> lo dice ed esce con 1
 pulisci; printf 'FNX|INIZIO|x\nFNX|ERRORE|sulla_macchina.sh mancante o diverso dal commit\nFNX|FINE|0min|file|righe=3|errori=1\n' > $T/console
@@ -225,7 +226,7 @@ controlla "$O" "FNX|build_avanzamento|900min|fnx_cl_f2.fnx.post_place.dcp" limit
 grep -q terminate-instances $T/chiamate.log && { echo "ERRATO (limite): terminata"; ok=0; }
 # caso 19: non finita, prima dell'ora limite -> dice fra quanto è l'ora limite
 date -u -d '-600 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio; O=$(corri bash $QUI/raccogli.sh 2>&1)
-controlla "$O" "Rilancia raccogli.sh fra un'ora o due (ora limite: 1055 min dall'accensione, cioè fra 455 min)" prima-limite
+controlla "$O" "Rilancia raccogli.sh fra un'ora o due (ora limite: 1055 min dall'accensione, cioè fra 455 min)" prima-limite; controlla "$O" "export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash" comando-raccolta-2
 # caso 20: macchina che AWS non conosce più (terminata da tempo): vale come terminata, l'allarme si cancella
 pulisci; touch $T/sparita $T/allarme; printf 'FNX|INIZIO|x\nFNX|FINE|700min|sim=PASS|build=codice_0|righe=2|errori=0\n' > $T/console_salvata
 echo None > $T/console_latest; mkdir -p $T/home/fnx-v4-1; echo i-0finto > $T/home/fnx-v4-1/istanza.txt

@@ -156,7 +156,7 @@ for i in $(seq 1 $((AVVIO_MIN*2))); do
   C=$(aws ec2 get-console-output --instance-id $ID --latest --output text --query Output 2>/dev/null || true)
   if grep -qF 'FNX|INIZIO|' <<<"$C"; then
     if grep -qF 'FNX|FINE|' <<<"$C"; then echo "ERRORE: la corsa si è fermata subito:"; grep -a 'FNX|' <<<"$C" | sed 's/^.*FNX|/FNX|/'
-      echo "Lancia raccogli.sh adesso (termina la macchina)."; exit 1; fi
+      echo "Lancia raccogli.sh adesso (termina la macchina):"; echo "export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash"; exit 1; fi
     echo "CORSA PARTITA dopo $((i/2)) min."
     echo "Se va tutto bene la corsa finisce dalle $(ora $PRESTO_MIN) in poi: lancia raccogli.sh (stesso FNX_SHA, con export) da quell'ora."
     echo "Se qualcosa si ferma presto (la sintesi che non legge il codice) la corsa finisce prima e la macchina resta accesa"
@@ -164,6 +164,7 @@ for i in $(seq 1 $((AVVIO_MIN*2))); do
     echo "non è finita non tocca niente."
     echo "Ora limite: $(ora $LIMITE_MIN). Se raccogli.sh dice 'non ancora finita', rilancialo dopo un'ora o due; dall'ora limite"
     echo "rilancialo appena finisce, fino a $(ora $((TETTO_MIN + AVVIO_MIN))): dopo la macchina si cancella da sola e le righe si perdono."
+    echo "Il comando per raccogliere, sempre questo:"; echo "export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash"
     exit 0; fi
   echo "  ... $((i*30/60)) min"
 done

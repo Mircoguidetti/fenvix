@@ -30,6 +30,7 @@ Uso: python3 regola.py --corsa FILE [rifatte]        FILE: quello che stampa rac
      rifatte: sintesi fatte dopo la prima andata male (SOTTO o NON RIESCE), contando questa ma non quelle SENZA NUMERI: 0 finché nessuna prima di questa è andata male,
      poi 1, poi sempre 2
 """
+import hashlib
 import itertools
 import os
 import re
@@ -82,7 +83,7 @@ STEPS = {
 }
 # How a run ends is read by `read_run`, not by a person. The same words in the plan and in LEGGIMI.md
 ORDER = ('Come è finita la corsa lo legge `python3 regola.py --corsa FILE [rifatte]` dalle righe FNX, in quest\'ordine: (1) il file non è intero o non si '
-         'capisce (più di una corsa, manca FNX|FINE, le righe FNX non sono quante ne dice righe=, una riga è spezzata, instradamento non letto), oppure la build è stata '
+         'capisce (più di una corsa, manca FNX|FINE, le righe FNX non sono quante ne dice righe=, il loro testo non dà l\'impronta= scritta dalla macchina, instradamento non letto), oppure la build è stata '
          'fermata dal tempo massimo ma ci sono i numeri di un circuito instradato: il programma si ferma e lo dice, non si decide niente; '
          '(2) build fermata dal tempo massimo: NON RIESCE; (3) una riga della regola con i numeri di un circuito instradato e collegato tutto ("post_route: collegato tutto" o '
          '"post_route.VIOLATED: collegato tutto"), quella finale o, se la finale non li ha, quella dei 20.000 arrivi: V4, SOTTO o INCERTO; (4) Vivado dà un errore di posto (DRC '
@@ -162,6 +163,12 @@ class Unreadable(Exception):
     """The file does not say how the run ended: nothing may be decided, and above all nothing relaunched, from it."""
 
 
+def fingerprint(text):
+    """of the FNX lines before the last one, like `fine` in aws/sulla_macchina.sh; blanks and accented letters are left out, because a console or a copy can change them"""
+    rows = re.findall(r'^[ \t]*(FNX\|(?!FINE\|).*)', text, re.M)
+    return hashlib.md5(re.sub('[^!-~]', '', ''.join(rows)).encode()).hexdigest()[:12]
+
+
 def read_run(text):
     """(verdict or None if the numbers decide, [S, oggi, scambio, host] or None, why)"""
     lines = [m[1].strip().split('|') for m in re.finditer(r'^[ \t]*(FNX\|.*)', text, re.M)]
@@ -171,15 +178,16 @@ def read_run(text):
     if len(of('INIZIO')) > 1 or len(of('FINE')) > 1:
         raise Unreadable('nel file c\'è più di una corsa: ne serve uno per corsa, con l\'ultimo RIASSUNTO di raccogli.sh')
     if not of('FINE'):
-        raise Unreadable('manca FNX|FINE: la corsa non è finita o la console è incompleta. Si rilancia raccogli.sh, non la sintesi; se dice che le righe '
-                         'sono perse, decide Claude con gstack')
+        raise Unreadable('manca FNX|FINE: la corsa non è finita o la console è incompleta. Si rilancia raccogli.sh, non la sintesi; se la macchina è '
+                         'già terminata o le righe sono perse, decide Claude con gstack')
     said = [x[6:] for x in of('FINE')[0] if x.startswith('righe=')]
     if said != [str(len(lines))]:
         raise Unreadable(f'le righe FNX nel file sono {len(lines)}, la corsa ne ha scritte {said[0] if said else "?"}. Si riprende tutto il RIASSUNTO di raccogli.sh; se mancano anche lì, '
                          'non si rilancia la sintesi: decide Claude con gstack')
-    broken = [x for x in re.split(r'^[ \t]*FNX\|FINE', re.split(r'^[ \t]*FNX\|INIZIO', text, flags=re.M)[-1], flags=re.M)[0].splitlines()[1:] if x.strip() and not x.lstrip().startswith('FNX|')]
-    if broken:
-        raise Unreadable(f'fra le righe della corsa c\'è "{broken[0].strip()[:60]}", che non comincia con FNX|: è una riga spezzata, si riprende tutto intero')
+    mark = [x[9:] for x in of('FINE')[0] if x.startswith('impronta=')]
+    if mark != [fingerprint(text)]:
+        raise Unreadable('le righe FNX non sono quelle scritte dalla macchina (impronta diversa o mancante): una riga è rovinata. Si riprende tutto il RIASSUNTO di raccogli.sh; se è '
+                         'rovinata anche lì, non si rilancia la sintesi: decide Claude con gstack')
     for x in of('regola'):
         if not re.fullmatch(r'post_\w+(\.VIOLATED)?: (collegato tutto|NON COLLEGATO TUTTO, numeri solo indicativi)', x[-1]):
             raise Unreadable(f'la riga della regola finisce con "{x[-1]}": si guardano le righe FNX|instradamento. '
@@ -219,7 +227,7 @@ def check_runs():
 
     def run(text, extra=0):
         """a whole run: the last line says how many there are, like `fine` in sulla_macchina.sh"""
-        return f'{start}{text}\nFNX|FINE|600min|build=codice_0|righe={len(re.findall(r"^ *FNX[|]", text, re.M)) + 2 + extra}|errori=0'
+        return f'{start}{text}\nFNX|FINE|600min|build=codice_0|righe={len(re.findall(r"^ *FNX[|]", text, re.M)) + 2 + extra}|errori=0|impronta={fingerprint(start + text)}'
     good, missing = final + numbers('190.0', routed), 'manca la classe scambio: il conto non si può fare|errori=0|' + routed
     stopped = 'FNX|build|codice_1|300min|dcp: post_synth post_opt\nFNX|build_errore|'
     late, off = 'FNX|build|tempo_scaduto|1000min|dcp: post_route\n', 'NON COLLEGATO TUTTO, numeri solo indicativi'
@@ -239,12 +247,12 @@ def check_runs():
             for repeats in '012':
                 out = from_run(run(text), repeats).splitlines()
                 assert any(x.startswith(wanted) for x in out[1:3]) and (wanted[:5] == 'SENZA' or any(x.startswith(f'conto usato: {repeats} ') for x in out)), (text, repeats, out)
-    half, unread = good[:60] + '\n' + good[60:], 'post_route: INSTRADAMENTO NON LETTO, guardare le righe instradamento'
+    unread = 'post_route: INSTRADAMENTO NON LETTO, guardare le righe instradamento'
     unreadable = {'manca FNX|FINE': [good, '', start + good], 'più di una corsa': [run(good) + '\n' + run(good), run(good) + run('')[len(start):], start + run(good)],
                   'le righe FNX nel file sono': [run(good, 1), run(good, -1), run(good).replace('righe=3', 'x=3'), run(good).replace(good, ''), run(good).split('\n', 1)[1], '\n'.join(run(good).splitlines()[-1:])],
-                  'è una riga spezzata': [run(half), run(good[:-9] + '\n' + good[-9:])],
+                  'impronta diversa o mancante': [run(good).replace('regola|finale', 'reg\nola|finale'), run(good).replace('|impronta', '|x'), run(good).replace('S=130.0', 'S=230.0')],
                   'la riga della regola finisce con': [run(good + '`'), run(final + numbers('190.0', unread)),
-                                                       run(final + missing.replace(routed, unread)), run(worst + numbers('190.0', routed)[:-9] + '\n' + good), run(good + '\n' + worst + numbers('190.0', routed)[:-9]), run(good + '\n' + worst + 'S=2')],
+                                                       run(final + missing.replace(routed, unread)), run(worst + numbers('190.0', unread) + '\n' + good), run(good + '\n' + worst + numbers('190.0', unread)), run(good + '\n' + worst + 'S=2')],
                   'fermata al tempo massimo, ma': [run(late + good), run(late + worst + numbers('190.0', 'post_route.VIOLATED: collegato tutto'))]}
     for wanted, texts in unreadable.items():
         for text in texts:
@@ -252,6 +260,8 @@ def check_runs():
             assert out.startswith('NON SI DECIDE NIENTE: ') and wanted in out and '\n' not in out, (wanted, text, out)
     for text in itertools.chain(*runs.values()):               # whatever is lost or broken in the file, the answer is the same or none at all
         whole = run(text)
+        printed = f'== macchina i-0: attendo FNX|FINE (al più 10 min)\n== RIASSUNTO i-0 (da incollare in chat)\n{whole}\nCONTROLLO: righe FNX arrivate 5 di 5: complete\n== controllo finale\n'
+        assert from_run(printed, '1') == from_run(printed.replace('\n', '  \r\n'), '1') == from_run(whole, '1')
         answer, rows = from_run(whole, '1'), whole.splitlines(keepends=True)
         damaged = [''.join(rows[:i] + rows[j:]) for i, j in itertools.combinations(range(len(rows) + 1), 2)] + [whole[:i] + '\n' + whole[i:] for i in range(len(whole))]
         for other in damaged:

@@ -48,7 +48,7 @@ console() { # $1 macchina; salva la console se c'è ("None" o vuota: non più di
     printf '%s\n' "$c" > $W/console-$1.txt; LETTA=si
     # una riga FNX vuol dire che lo script è partito: lo si ricorda, anche se FNX|INIZIO esce poi dai 64 KB
     grep -qa 'FNX|' $W/console-$1.txt && touch $W/partita-$1; fi; }
-righe() { grep -ao 'FNX|.*' $W/console-$1.txt 2>/dev/null | cut -c1-300; }
+righe() { LC_ALL=C grep -ao 'FNX|.*' $W/console-$1.txt 2>/dev/null | cut -c1-300; }
 for ID in $IDS; do
   LETTA=no   # diventa si se in questo giro AWS ha dato la console; se no resta quella di un raccogli.sh di prima
   ATTUALE=no # diventa si se in questo giro AWS ha dato la console di adesso (--latest)
@@ -77,6 +77,7 @@ for ID in $IDS; do
     righe $ID | grep -E 'FNX\|(INIZIO|kit|build_inizio|build_avanzamento|build|ERRORE)\|' | tail -12
     if [ $MIN -ge $LIMITE_MIN ]; then echo "== Siamo oltre l'ora limite: rilancia raccogli.sh subito, e ancora appena finisce, fino a $OLTRE min dall'accensione."
     else echo "== Rilancia raccogli.sh fra un'ora o due (ora limite: $LIMITE_MIN min dall'accensione, cioè fra $((LIMITE_MIN-MIN)) min)."; fi
+    echo "export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash"
     continue
   fi
   if [ "$S" = sconosciuto ]; then echo "== STATO NON LETTO (errore di AWS, o macchina cancellata da tempo): non tocco niente, rilancia raccogli.sh fra qualche minuto"

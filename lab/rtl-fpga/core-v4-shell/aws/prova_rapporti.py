@@ -236,15 +236,31 @@ def controlla(righe, pezzo, percorsi, falliti=(), circuito='post_route: collegat
 
 def ended(lines):
     """how regola.py reads the end of this run, after the filter of raccogli.sh (None: the numbers decide)"""
-    lines = [x for x in lines if x.startswith('FNX|')]
     with open(os.path.join(QUI, 'raccogli.sh')) as f:
         keep = next(x for x in f if x.startswith('righe() {'))
+    with open(os.path.join(QUI, 'sulla_macchina.sh')) as f:
+        script = f.read()
+    says = script[script.index('dice() {'):script.index('dice "INIZIO|')]
     with tempfile.TemporaryDirectory() as d:
-        with open(os.path.join(d, 'console-x.txt'), 'w') as f:
-            f.write('\n'.join(['[   12.3] boot', *('[   99.9] ' * (i % 2) + x for i, x in enumerate(lines)), f'FNX|FINE|600min|righe={len(lines) + 1}', '']))
-        text = subprocess.run(['bash', '-c', keep + 'righe x'], env={**os.environ, 'W': d}, capture_output=True, text=True, check=True).stdout
+        with open(os.path.join(d, 'log'), 'w') as f:
+            f.write('\n'.join([x[:300] for x in lines if x.startswith('FNX|')] + ['FNX|nota|caffè \\ $x "y" \'z\'  doppio', '']))
+        env = {**os.environ, 'W': d, 'LOG': f'{d}/log', 'CON': f'{d}/last', 'T0': '0'}
+        subprocess.run(['bash', '-c', says + 'fine build=codice_0'], env=env, check=True)
+        with open(f'{d}/log') as f, open(f'{d}/last') as g:
+            log = f.read()
+            assert log.endswith(g.read()) and '|impronta=' in log
+        # what a serial console does: other lines in the middle, a prefix, CR at the end, a broken accent
+        with open(f'{d}/console-x.txt', 'wb') as f:
+            f.write(b'\r\n'.join([b'[   12.3] boot', *(b'[   99.9] ' * (i % 2) + x for i, x in enumerate(log.encode().replace('è'.encode(), b'\xc3').splitlines())), b'login: ']))
+        printed = subprocess.run(['bash', '-c', keep + 'righe x'], env=env, capture_output=True, check=True).stdout.decode(errors='replace')
     try:
-        return regola.read_run(text)[0]
+        verdict = regola.read_run(printed)[0]
+        k = len(printed) // 2                                   # one character less, anywhere: refused
+        try:
+            regola.read_run(printed[:k].rstrip()[:-1] + printed[k:])
+        except regola.Unreadable:
+            return verdict
+        raise AssertionError('a damaged line was accepted')
     except regola.Unreadable:
         return 'unreadable'
 
