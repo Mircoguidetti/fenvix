@@ -275,8 +275,7 @@ def leggi_verso(t):
                             for o, i in tab.items(): v[o] = None if o in v and v[o] != i else i
 TOLTI=[]
 MOTIVI=[]
-RIDUCI = "builtin.module(hw.module(llhd-sig2reg,cse,canonicalize,llhd-hoist-signals,cse,canonicalize))"
-if os.environ.get("RID"): RIDUCI = RIDUCI.replace("hw.module(", "hw.module(llhd-lower-processes,cse,canonicalize,llhd-remove-control-flow,cse,canonicalize,")
+RIDUCI = "builtin.module(hw.module(llhd-lower-processes,cse,canonicalize,llhd-remove-control-flow,cse,canonicalize,llhd-sig2reg,cse,canonicalize,llhd-hoist-signals,cse,canonicalize))"
 def norm(t): return re.sub(r"loc\(.*?\)|#loc\d*|%\w+", "", t)
 def pipeline2(ir, controllo=lambda t: None):
     """passi 3-5 del PIANO alla lettera (4a: task vuoti; 4b; 4c; tabella dei versi con origini)"""
@@ -284,11 +283,10 @@ def pipeline2(ir, controllo=lambda t: None):
     import converti as _C
     ir = passi(_C.togli_coroutine_vuote(passi(ir, "builtin.module()", False))[0], "builtin.module()", True)
     t, sig, ist = prepara_ir0(ir)
-    if not os.environ.get("DOPO_INLINE"): leggi_verso(t)
     t = passi(t, P1)
     if '"scf.' in t:
         t = esegui([CB + "mlir-opt", "--allow-unregistered-dialect", "--pass-pipeline=builtin.module(convert-scf-to-cf{allow-pattern-rollback=true})", *GEN], t)
-    if os.environ.get("DOPO_INLINE"): t = passi(t, "builtin.module(llhd-inline-calls,symbol-dce)"); leggi_verso(t)
+    t = passi(t, "builtin.module(llhd-inline-calls,symbol-dce)"); leggi_verso(t)
     t = passi(t, P2.replace(",llhd-deseq", "")); controllo(t)
     reg = {}; giri = 0
     while True:

@@ -91,7 +91,7 @@ def pipeline(ir0, zeri=True):
 INFO = {}
 def ir0(testo_file, top):
     import tabella
-    a = esegui([CB + "circt-verilog", "--import-only", "--mlir-print-debuginfo", f"--top={top}", *W_CIRCT, testo_file])
+    a = esegui([CB + "circt-verilog", "--import-only", "--mlir-print-debuginfo", "--timescale=1ns/1ps", f"--top={top}", *W_CIRCT, testo_file])
     info = INFO; info.clear(); b = tabella.applica(a, testo_file, top, info)
     if os.environ.get("TAB_DEBUG"): print(info, file=sys.stderr); open("/tmp/cr/x/dopo.mlir", "w").write(b)
     return esegui([CB + "circt-verilog", "--format=mlir", "--ir-llhd", *GEN], b)
