@@ -202,7 +202,7 @@ if vuole passa; then corri passa
   ha passa "FNX|rapporti|v2025.2 (finto)"; ha passa "FNX|tempi|post_route"
   ha passa "FNX|percorso|solo_v4 -> raccolta|slack_ns=-0.250|richiesto_ns=4.000|mhz=235.3|livelli=12|dati_ns=4.100"
   ha passa "FNX|da_a|solo_v4 -> raccolta|u_m/u_m4/u_passo/t_reg/C -> u_m/u_m4/u_raccolta/riga_reg/D"
-  ha passa "FNX|pezzi|alu=1 cassetta=1 passo=1 raccolta=1"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|S=235.3|oggi=235.3|scambio=235.3|conto_D4=100.0%|conto_severo=100.0%|errori=0|post_route: collegato tutto"
+  ha passa "FNX|pezzi|alu=1 cassetta=1 passo=1 raccolta=1"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|S=235.3|oggi=235.3|scambio=235.3|conto_pezzi=100.00%|conto_severo=100.00%|errori=0|post_route: collegato tutto"
   ha passa "FNX|build_errore|CRITICAL WARNING: [Route 35-7] finto"
   ha passa "FNX|util_pezzi|| g_core[0].u_core | mod | 1271 |"; non_ha passa "g_core[1].u_core"
   [ "$(grep -c "^FNX|util_pezzi|" <<<"$CONS")" = 11 ] && for p in u_rf u_alu u_passo u_raccolta u_consegna u_anello; do ha passa "FNX|util_pezzi|| $p |"; done || { echo "ERRATO (passa): righe util_pezzi"; ok=0; okc=0; }

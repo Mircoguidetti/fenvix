@@ -144,7 +144,7 @@ proc get_timing_paths {args} { return s1 }
          '  ha passa "FNX|percorso_da|clk_main_a0|u_m/nodo_3/r_q_reg/C"; ha',
          '  ha passa "FNX|percorso|solo_v4 -> raccolta|slack_ns=-0.250|richiesto_ns=4.000|mhz=235.3|livelli=12|dati_ns=4.100"\n'
          '  ha passa "FNX|da_a|solo_v4 -> raccolta|u_m/u_m4/u_passo/t_reg/C -> u_m/u_m4/u_raccolta/riga_reg/D"\n'
-         '  ha passa "FNX|pezzi|alu=1 cassetta=1 passo=1 raccolta=1"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|S=235.3|oggi=235.3|scambio=235.3|conto_D4=100.0%|conto_severo=100.0%|errori=0|post_route: collegato tutto"\n'
+         '  ha passa "FNX|pezzi|alu=1 cassetta=1 passo=1 raccolta=1"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|S=235.3|oggi=235.3|scambio=235.3|conto_pezzi=100.00%|conto_severo=100.00%|errori=0|post_route: collegato tutto"\n'
          '  ha passa "FNX|build_errore|CRITICAL WARNING: [Route 35-7] finto"\n'
          '  ha passa "FNX|util_pezzi|| g_core[0].u_core | mod | 1271 |"; non_ha passa "g_core[1].u_core"\n'
          '  [ "$(grep -c "^FNX|util_pezzi|" <<<"$CONS")" = 11 ] && for p in u_rf u_alu u_passo u_raccolta u_consegna u_anello; do ha passa "FNX|util_pezzi|| $p |"; done || { echo "ERRATO (passa): righe util_pezzi"; ok=0; okc=0; }\n  ha', 1),

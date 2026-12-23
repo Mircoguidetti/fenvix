@@ -61,10 +61,10 @@ Dopo questa corsa nell'RTL sono cambiati solo commenti.
 ## Chip veri, una FPGA
 | Chip | Toro | VCPL v2 → con la conversione di prova | Corsa sul core RTL | Esito |
 | --- | --- | --- | --- | --- |
-| PicoRV32, firmware intero | 3 × 3, L 14 | 610 → 663 | 625.000 Vcycle, 1.443.880.972 scritture confrontate | uscite uguali all'interprete a ogni Vcycle, 31.375 confronti dello stato intero; firmware "ok" al ciclo 621.533, come nella fase 1 |
+| PicoRV32, firmware intero | 3 × 3, L 14 | 610 → 663 | 625.000 Vcycle, 1.443.880.972 scritture confrontate | uscite uguali all'interprete a ogni Vcycle, 625.125 confronti dello stato intero; firmware "ok" al ciclo 621.533, come nella fase 1 |
 | Rocket piccolo | 8 × 8, L 14 | 1.232 → 1.262 | 24.000 Vcycle, 419.193.334 scritture confrontate | uscite uguali a ogni Vcycle, 24.005 confronti dello stato intero (23/12, consegna nuova) |
 
-Uscite in `lab/rtl-fpga/core-v4/risultati/chip-pico.txt` e `chip-rocket.txt`. La corsa del Rocket è del 23/12, con la consegna nuova. Quella del PicoRV32 è del 22/12, con la consegna di prima: con la nuova si sta rifacendo.
+Uscite in `lab/rtl-fpga/core-v4/risultati/chip-pico.txt` e `chip-rocket.txt`. Tutte e due le corse sono del 23/12, con la consegna nuova.
 Le pause in queste corse (una per Vcycle) vengono dagli ingressi reattivi: l'host risponde alle uscite del Vcycle prima.
 
 ## Tempo

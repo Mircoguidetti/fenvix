@@ -226,7 +226,7 @@ proc regola {nome} {
     set v($c) [expr {min(250.0, $m)}]
   }
   set comune [expr {min($v(oggi), $v(scambio))}]
-  puts [format "FNX|regola|%s|S=%.1f|oggi=%.1f|scambio=%.1f|conto_D4=%.1f%%|conto_severo=%.1f%%|errori=%d|%s" $nome $v(solo_v4) $v(oggi) $v(scambio) \
+  puts [format "FNX|regola|%s|S=%.1f|oggi=%.1f|scambio=%.1f|conto_pezzi=%.2f%%|conto_severo=%.2f%%|errori=%d|%s" $nome $v(solo_v4) $v(oggi) $v(scambio) \
     [expr {100.0 * min($v(solo_v4), $comune) / $comune}] [expr {100.0 * $v(solo_v4) / $v(oggi)}] $sbagli $circuito]
 }
 

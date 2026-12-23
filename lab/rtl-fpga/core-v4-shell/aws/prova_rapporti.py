@@ -214,7 +214,7 @@ def controlla(righe, pezzo, percorsi, falliti=(), circuito='post_route: collegat
             continue
         s, oggi, scambio = (min(250, float(r1(mhz(v[c])))) for c in CONTANO)
         c = min(oggi, scambio)
-        vuole = f'|S={s:.1f}|oggi={oggi:.1f}|scambio={scambio:.1f}|conto_D4={100 * min(s, c) / c:.1f}%|conto_severo={100 * s / oggi:.1f}%|'
+        vuole = f'|S={s:.1f}|oggi={oggi:.1f}|scambio={scambio:.1f}|conto_pezzi={100 * min(s, c) / c:.2f}%|conto_severo={100 * s / oggi:.2f}%|'
         assert vuole in riga, (vuole, riga)
     return regola[1].removesuffix('|' + circuito)
 

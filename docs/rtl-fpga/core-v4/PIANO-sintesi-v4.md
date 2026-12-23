@@ -60,15 +60,15 @@ I conti di ogni prova si rileggono lanciandola; nessuno è copiato qui.
 
 | Prova lunga | Durata qui | Si divide? | Perché dura |
 | --- | --- | --- | --- |
-| `guasti4.py`, i guasti del core | 42 min (22/12, da sola) | sì, un guasto per volta: già in parallelo sui 4 core | 170 guasti, e ognuno ricompila il core per ogni taglia |
-| chip veri, `chip4.py` | PicoRV32 19 min, Rocket 7,5 min (22/12, da soli) | no: un Vcycle dopo l'altro; i due insieme sì | 625.000 e 24.000 Vcycle, ognuno confrontato con l'interprete |
+| `guasti4.py`, i guasti del core | 42 min (22/12, 167 guasti, da sola); 83 min (23/12, 170 guasti, con 2 processi e altre prove in corso) | sì, un guasto per volta: già in parallelo sui 4 core | 170 guasti, e ognuno ricompila il core per ogni taglia |
+| chip veri, `chip4.py` | PicoRV32 19 min, Rocket 7,5 min (22/12, da soli); 38 e 34 min (23/12, con altre prove in corso e più confronti dello stato) | no: un Vcycle dopo l'altro; i due insieme sì | 625.000 e 24.000 Vcycle, ognuno confrontato con l'interprete |
 | `guasti_cl4.py` | 11 min | sì, un guasto per volta: già in parallelo sui 4 core | ogni guasto ricompila la CL con Verilator |
 | `stima_yosys.py` | 6 min | sì, un pezzo per volta: già 2 insieme | la CL intera 2 × 2 da sola ne chiede 3 |
 | `test_macchina.sh` | 5 min | sì, per casi | copia il kit AWS vero |
-| `prove4.py` (2.019 casi), `prove_cl4.py` | 4 e 3 min | già in parallelo | molte compilazioni piccole |
+| `prove4.py` (2.019 casi), `prove_cl4.py` | 4-6 e 3 min | già in parallelo | molte compilazioni piccole |
 
 - GitHub Actions non conviene: ogni macchina deve prima compilare Verilator 5.054 (4-5 minuti, MISURATO in `n5-clock/PROVA-DIVISORE.md` e `piano-b-uvm/TEMPO.md`) e scaricare Yosys o il kit AWS. Anche con i guasti divisi su molte
-  macchine si passerebbe da 11 minuti a circa 6 per la CL e da 42 a circa 12 per il core (STIMATO: 20 macchine, preparazione compresa). Il core è cambiato una volta in questo lavoro: mezz'ora in meno, contro un file
+  macchine si passerebbe da 11 minuti a circa 6 per la CL e da 42 a circa 12 per il core (STIMATO: 20 macchine, preparazione compresa). Il core è cambiato una volta in questo lavoro: da mezz'ora a un'ora in meno, contro un file
   workflow da scrivere, rivedere e controllare con un caso uguale nei due posti. E i guasti girano mentre si fa altro. *Deciso da Claude, da rivedere.* La memoria qui basta: tutte sono arrivate in fondo nei 15 GB.
 - I risultati sono passa o non passa e conteggi: non dipendono dalla macchina. I tempi della tabella sì, e non si confrontano con altri.
 - Solo la sintesi non può girare gratis: Vivado con la VU47P e la shell F2 non c'è né qui né su GitHub (`CONFRONTO-D4.md` §5). Va su AWS e la lancia Mirco.
@@ -96,12 +96,13 @@ Nel dubbio un percorso conta "solo v4", cioè contro la v4: per esempio la B avr
 - S = peggiore "solo v4"; C = peggiore fra "oggi" e "scambio", cioè i pezzi che ha anche la B.
 - O = quanto va almeno il core di oggi: il più alto fra "oggi" in questa corsa e il percorso peggiore della corsa P10, se c'è. Quel percorso può essere in un punto che non c'entra (porta dell'host, buffer degli `XSEND`): vale lo stesso,
   perché tutto il resto va almeno così. È un minimo, quindi può solo rendere il conto più severo.
-- **D4 alla lettera:** min(S, B) / B. B è il più basso fra C e il percorso peggiore di P10, se quel percorso è in un pezzo comune (ALU, banco, rete...). Se è nel buffer degli `XSEND` D4 lo esclude; se è nella porta dell'host lo escludo io,
-  come nella corsa della v4, perché è uguale in tutte le strade. Allora, o senza P10, B = C.
+- **D4 alla lettera:** min(S, B) / B. B è il più basso fra C e il percorso peggiore di P10. Se quel percorso è nel buffer degli `XSEND` D4 lo esclude: allora, o senza P10, B = C. Se è nella porta dell'host D4 lo conta;
+  gli altri due conti no, perché è uguale in tutte le strade.
 - **Conto dei pezzi:** min(S, C) / C, cioè senza P10. **Conto severo:** S / O. In quest'ordine ognuno è uguale o più severo di quello prima.
 - Tutti e tre almeno 95 %: v4. Tutti e tre sotto: si corregge il pezzo peggiore una volta, poi B.
-- **Se non sono d'accordo: incerto.** Con D4 alla lettera sarebbe v4: gli altri due li ho aggiunti io, quindi decide Mirco con i numeri davanti. Le cause possibili sono tre, e `regola.py` dice quale:
+- **Se non sono d'accordo: incerto.** Con D4 alla lettera sarebbe v4: gli altri due li ho aggiunti io, quindi decide Mirco con i numeri davanti. Le cause possibili sono quattro, e `regola.py` dice quale:
   - *un pezzo comune va più piano in P10, da solo, che dentro la v4.* Esempio: S 160, oggi e scambio 170, P10 150: 100 %, 94 % e 94 %. La B potrebbe fare quello che quei pezzi hanno appena fatto, quindi propongo di trattarlo come "sotto";
+  - *P10 è fermo nella porta dell'host.* Stessi numeri, stessi conti: solo D4 alla lettera la conta. Stessa proposta;
   - *raccolta o consegna vanno più piano del core di oggi* e nascondono la differenza. Esempio: S 125, scambio 120, oggi 240: i primi due conti danno 100 %, quello severo 52 %. Il tentativo di D4 si usa per correggere quel pezzo;
   - *i pezzi del core di oggi vanno più piano dentro la v4 che da soli in P10.* Esempio: S 190, oggi 195, scambio 250, P10 240: 97 % e 79 %. Raccolta e consegna non c'entrano: si guarda perché (fili lunghi, posto) prima di decidere.
   Le ultime due possono capitare insieme.
@@ -112,6 +113,8 @@ Nel dubbio un percorso conta "solo v4", cioè contro la v4: per esempio la B avr
 - **Due strade nella stessa corsa, che si controllano:** prima i 20.000 arrivi peggiori, messi in classe uno per uno (danno già S, "oggi" e "scambio", se poi il tempo finisce); poi il peggiore di ogni pezzo. Vale sempre il più lento.
 - **Limite dichiarato:** Vivado lavora prima sui percorsi peggiori; quando uno resta fuori, gli altri possono non essere tirati al massimo. I numeri dei pezzi sono quindi minimi, non il meglio possibile. Se P10 non c'è, un pezzo di oggi
   tirato poco può far sembrare S più vicino di quanto è: `regola.py` lo ricorda quando dice "v4" senza P10.
+- **Altro limite:** le misure che l'host scrive prima della corsa (`rnd`, `plen`, `vcpl`) stanno nel passo, quindi un loro percorso conta "solo v4" anche se durante la corsa sono ferme. Se il peggiore parte da lì (riga `FNX|da_a`), si dice
+  a Mirco prima di chiamarlo "sotto".
 - L'area per pezzo esce da `report_utilization -hierarchical` sulla stessa corsa (dei 64 core se ne stampa uno).
 
 ## 5. I comandi AWS
@@ -170,3 +173,4 @@ Ogni giro: skill gstack completa più un revisore esterno nuovo (un'altra istanz
 | 2 | piano e codice, `cc6515b2` | `plan-eng-review` 0/2/2/0; `review` completa 0/0/3/2 | 0/1/0/2 | NON PULITO. Alti: (1) O mancante o preso dalla porta dell'host cambiava la risposta; (2) due catene di 28 e 21 livelli in consegna e raccolta. Corretti in §2 e §4. Medi: inizio del periodo contato "solo v4", righe dell'area tagliate, raccolte di Vivado oltre 500 oggetti, `-quiet` che nasconde gli errori, fila dei crediti mai piena nelle prove. Corretti tutti, con i bassi |
 | 3 | piano e codice, `0a96ded8` | `plan-eng-review` 0/0/3/1; `review` completa 0/0/1/2 | 0/0/2/1 | PULITO per tutti e tre, ma con medi: per la regola si corregge e si rifà. Medi: il consiglio di "incerto" nominava il pezzo sbagliato; numeri di un circuito non collegato presi per buoni; un registro solo dalla consegna ai 64 core; margine dei percorsi visto con un filo solo. Corretti tutti, con i bassi. Il core è cambiato (tempo della consegna): rifatte tutte le sue prove |
 | 4 | piano e codice, `20cfc500` | `plan-eng-review` 0/0/1/4; `review` completa 0/0/0/3 | 0/0/0/2 | PULITO per tutti e tre, con un medio, sulla regola: P10 non entrava nel clock della B come scritto in D4, e il piano non lo diceva. Ora i conti sono tre e quello di D4 alla lettera c'è. Corretti i bassi (numeri e frasi vecchie, tabella dei tempi, consiglio). La lista intera dei guasti del core, finita durante il giro, ne ha preso 169 su 170: aggiunta la prova che mancava |
+| 5 | piano e codice, `071af0f1` | `plan-eng-review` 0/0/0/2; `review` completa 0/0/1/1 | 0/0/0/2 | PULITO per tutti e tre, con un medio, sulla regola: con P10 fermo nella porta dell'host il programma chiamava "D4 alla lettera" un conto che la escludeva, e diceva "sotto" senza passare da Mirco. Ora è "incerto". Corretti i bassi (nome del conto sulla console, tempi della tabella, percentuali con due decimali) |
