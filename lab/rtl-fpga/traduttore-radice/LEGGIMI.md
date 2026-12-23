@@ -7,9 +7,15 @@ scritto**.
 - `casi/aperte/`: le forme trovate dalle revisioni, con le attese scritte nella sezione 5.1 del piano.
 - `casi/revisori/`: tutti i Verilog scritti dai revisori nei 5 giri, per rifarli come prova in più. Molti sono giusti o si
   fermano: non sono tutti errori.
-- `sonda/`: codice **provvisorio** usato per scrivere il piano e corretto dai revisori fino al giro 5. Non è il codice finale: non
-  segue ancora tutte le regole del piano (nomi leggibili, blocchi `ALWNEVER`, `full_case`). Uso in `sonda/prova.py`.
+- `sonda/`: codice **provvisorio** usato per scrivere il piano e corretto dai revisori fino al giro 6. Non è il codice finale: non
+  segue ancora tutte le regole del piano (nomi leggibili, `full_case`, nomi dentro un `generate`). `prova.py` confronta un file con
+  Verilator sul file originale; `radice.py`, `radice2.py` sono i passi 1-5; `tabella.py` è il passo 2 (indici, blocchi tolti,
+  estensioni di segno letti dall'albero di Verilator); `innesto.py` lo attacca alla copia del convertitore; `regressioni_n5.py`
+  rifà con questa strada i casi a caso di N5 che oggi passano.
 - `casi/indice/`: i 5 file della 18ª forma (indice fuori misura), clock `clk=2`, senza reset.
+- `casi/giro6/`: gli 88 file scritti dai revisori del giro 6 su indici e blocchi tolti, una cartella per revisore.
+- `casi/a-caso/`: due programmi che scrivono moduli con indici a caso (`genera1.py` semplici, `genera2.py` difficili) e `corri.py`,
+  che li confronta con Verilator. Il seme decide il modulo: lo stesso numero dà sempre lo stesso file.
 - `raccolte/`: programmi della prova piccola sulle raccolte di test scritte da altri (sezione 5.4): `raccolte.tsv` (indirizzi e
   commit), `scarica.py`, `conta.py` (moduli utili, solo Verilator), `pilota.py` (campione), `elenco.py` (un elenco, una
   riga per caso), `rifai.py`, `cc.sh` (non ricompila il runtime di Verilator). I file delle raccolte non sono nel repo.
