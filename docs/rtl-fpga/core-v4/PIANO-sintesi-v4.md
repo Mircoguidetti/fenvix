@@ -122,20 +122,23 @@ Nel dubbio un percorso conta "solo v4", cioè contro la v4: per esempio la B avr
 - **Incerto anche se la regola passa ma i pezzi di oggi, dentro la v4, vanno meno del 95 % di 112,9 MHz**, che hanno già fatto da soli: la proposta è guardare perché, prima di decidere.
 - **I casi incerti li decide Claude con gstack**, con i numeri davanti; a Mirco si dice cosa si è deciso e perché. Prima li decideva Mirco: è cambiato con il controllo del piano del 23/12 (decisione 3, RIPORTATO dal coordinatore). In un caso
   incerto la proposta è sempre di restare sulla v4, la strada che Mirco ha già scelto; si passa alla B solo con "sotto".
-- **Cosa si fa,** in ogni caso e a ogni sintesi. Il tentativo unico si conta dalla prima risposta "sotto": se la prima corsa dice "v4" e si corregge solo la porta dell'host, resta intero. La tabella la stampa `regola.py --tabella`, e `regola.py --prova` controlla che sia
+- **Cosa si fa,** in ogni caso e a ogni sintesi. Il tentativo unico si conta dalla prima sintesi andata male, cioè "sotto" o non riuscita (non ci sta, non si collega tutto, oltre 16 ore): se la prima dice "v4" e si corregge solo la porta dell'host, resta intero. La tabella la stampa `regola.py --tabella`, e `regola.py --prova` controlla che sia
   uguale a questa e che ogni caso abbia un passo solo. L'eccezione (host più lento dopo la correzione) è *decisa da Claude, da rivedere*: costa al più una sintesi in più, dentro le 5 e solo se Mirco dice sì.
 
-| Risposta | Il più lento di tutti è la porta dell'host? | Sintesi rifatte dopo la prima risposta "sotto", contando questa | Cosa si fa |
+| Risposta | Il più lento di tutti è la porta dell'host? | Sintesi fatte dopo la prima andata male, contando questa | Cosa si fa |
 | --- | --- | --- | --- |
 | V4 | no | qualsiasi | si tiene il core v4 |
 | V4 | sì | qualsiasi | si tiene il core v4 e si corregge la porta dell'host. Nessuna sintesi in più: il conto si rifà con la prossima già in programma |
 | INCERTO | no | qualsiasi | non si passa alla B: decide Claude con gstack, con la proposta del programma |
 | INCERTO | sì | qualsiasi | non si passa alla B: decide Claude con gstack, con la proposta del programma, e si corregge anche la porta dell'host |
-| SOTTO | no | 0 | si corregge il pezzo peggiore solo v4 (1-2 giorni) e si fa la seconda sintesi |
-| SOTTO | sì | 0 | si correggono il pezzo peggiore solo v4 e la porta dell'host (1-2 giorni) e si fa la seconda sintesi |
+| SOTTO | no | 0 | si corregge il pezzo peggiore solo v4 (1-2 giorni) e si rifà la sintesi |
+| SOTTO | sì | 0 | si correggono il pezzo peggiore solo v4 e la porta dell'host (1-2 giorni) e si rifà la sintesi |
 | SOTTO | no | 1 | strada B |
-| SOTTO | sì | 1 | si corregge la porta dell'host e si chiede a Mirco un'altra sintesi, dentro le 5 |
+| SOTTO | sì | 1 | si corregge la porta dell'host e si chiede a Mirco un'altra sintesi, dentro le 5; se dice no, strada B |
 | SOTTO | sì o no | 2 o più | strada B |
+| NON RIESCE | sì o no | 0 | si corregge il punto che l'ha fermata (1-2 giorni) e si rifà la sintesi |
+| NON RIESCE | sì o no | 1 | strada B |
+| NON RIESCE | sì o no | 2 o più | strada B |
 
 - **Il secondo numero è 140 MHz** (`PIANO-v4.md` passo 5): quello che serve per 3 volte Verilator con i numeri di oggi. Si confronta con il clock vero di questa v4, il più basso di S, oggi, scambio e host. Se la regola passa ma il clock è sotto
   140, si resta sulla v4 e si corregge il punto lento prima del resto del circuito (0 €). Con il compilatore finito la soglia si rifà: (VCPL + 707) / 29,6 MHz (`CONFRONTO-D4.md` §5): prima si rifà quel conto.
@@ -197,7 +200,7 @@ tabelle arriva a 1,21 con 0,4 ns: non conta per la scelta (§4) e si corregge co
 
 **Se va male:**
 - *Vivado non legge il codice:* la corsa finisce in meno di un'ora, ma la macchina resta accesa finché non si lancia `raccogli.sh`: al controllo delle 2 ore sono circa 2 €. Si corregge e si rilancia. Prima lo leggono Verilator e Yosys, quindi è poco probabile.
-- *La v4 sta sotto il 95 %, non ci sta o supera le 16 ore:* un tentativo solo sul pezzo indicato dai rapporti (altri registri con DP e DT, o la logica di quel pezzo), poi la strada B (`CONFRONTO-D4.md` §5), tranne il caso qui sotto.
+- *La v4 sta sotto il 95 %, non ci sta o supera le 16 ore:* un tentativo solo sul pezzo indicato dai rapporti (altri registri con DP e DT, o la logica di quel pezzo), poi la strada B (`CONFRONTO-D4.md` §5). L'unica eccezione è nella tabella di §4.
 - *Il pezzo peggiore è nella porta dell'host* (adesso ha sei registri): si corregge con un altro registro, uguale per tutte le strade, e vale la tabella di §4.
 - *Il pezzo peggiore è raccolta o consegna:* si corregge, servirebbe anche alla B; se nasconde una S lenta (conto severo sotto il 95 %) è il caso "incerto" di §4.
 
@@ -219,3 +222,4 @@ Ogni giro: skill gstack completa più un revisore esterno nuovo (un'altra istanz
 | 11 | piano e codice, `d588ba8a` | `plan-eng-review` 0/0/1/2; `review` completa 0/0/4/1 | 0/0/0/3 | PULITO per tutti e tre, nessun errore nel circuito nuovo. Medi: un avviso che mancava nella regola (se il più lento è l'host, gli altri numeri possono essere più bassi del vero) e quattro buchi delle prove, corretti. Metodo cambiato: la ricerca dei fili larghi si ferma da sola se trova un registro che non sa dove mettere |
 | 12 | piano e codice, `3763e9ae` | `plan-eng-review` 0/0/2/2; `review` completa 0/0/1/2 | 0/0/1/2 | PULITO per tutti e tre, nessun errore nel circuito (13,7 milioni di cicli uguali a prima). Medi: se il più lento è l'host, piano, programma e documenti non dicevano la stessa cosa; la ricerca dei fili larghi non si fermava sui vettori di registri sconosciuti. Metodo cambiato: la frase sull'host è una sola e una prova controlla che i tre documenti e il programma la dicano uguale; l'avviso si prova su 14.641 combinazioni di numeri |
 | 13 | solo le correzioni del giro 12, `cb37252d` | `plan-eng-review` 0/0/2/2; `review` completa 0/0/0/4 | 0/0/0/4 | PULITO per tutti e tre. I due medi: due casi della seconda sintesi non dicevano con chiarezza il passo dopo. Metodo cambiato: al posto delle frasi c'è una tabella con tutti i casi (§4), stampata dal programma; `--prova` controlla che ogni caso abbia un passo solo, che la B arrivi solo dopo un "sotto" già corretto e che il piano abbia la stessa tabella |
+| 14 | solo le correzioni del giro 13, `b2e9332e` | `plan-eng-review` 0/0/1/1; `review` completa 0/0/0/2 | 0/0/1/3 | PULITO per tutti e tre. Il medio, uguale per i due revisori: la tabella non aveva il caso della sintesi che non riesce. Aggiunto. La prova ora ha la tabella attesa scritta una seconda volta a mano: 11 guasti messi apposta, 11 presi |

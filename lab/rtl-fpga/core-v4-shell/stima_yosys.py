@@ -125,6 +125,10 @@ def check_guard():
         except AssertionError:
             continue
         raise RuntimeError(f'core_di accepts the unknown register {name} from {file}')
+    for name, core in (('u_m.u_m4.c_rd[0]', 3), ('u_m.u_m4.c_rd[255]', 0), ('u_m.u_m4.c_rd[100]', 2), ('u_m.u_m4.g_core[2].k_rnd[0]', 2), ('u_m.u_m4.e_core[1][3]', 1),
+                       ('u_m.u_m4.d_x[3]', None), ('u_m.u_m4.e_riga[1][3]', None)):
+        if core_di(('$x', (name,), 'fnx4_macchina.sv')) != core:
+            raise RuntimeError(f'core_di puts {name} in the wrong place')
 
 
 def prova_larghi(nome):
