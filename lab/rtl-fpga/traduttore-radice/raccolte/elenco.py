@@ -37,7 +37,7 @@ def main(a):
             if len(r) > 2 and r[2] and r[2] != c:
                 contro += 1
                 nota = "  ATTESO " + r[2]
-            dett = e.split(":", 1)[1].split("\n")[0][:160] if "DIVERSO" in e else ""
+            dett = ":" + e.split(":", 1)[1].split("\n")[0][:160] if ":" in e and "saltato" not in e else ""
             print("CASO", r[0], r[1], "|", c + dett + nota, f"| {t:.1f}s", flush=True)
     print("CONTO", a[2], dict(conto), "| diversi dall'atteso:", contro, f"| {time.time() - t0:.0f} s, {len(righe)} casi")
     return 1 if contro else 0
