@@ -1,48 +1,50 @@
 1. X (cicli) e punto del calcolo entro cui deve partire l'ultimo valore perché la v4 nasconda tutto, con d = 0 (scambio di quando partono entro il 40 %, il più lungo)
-leggero, X misurato: VCPL 4610: 2392, 48 %; VCPL 5144: 2281, 55 %
-leggero, X del caricatore: VCPL 4610: 2850, 38 %; VCPL 5144: 2740, 46 %
-pesante, X misurato: VCPL 4610: 3380, 26 %; VCPL 5144: 3268, 36 %
-pesante, X del caricatore: VCPL 4610: 3838, 16 %; VCPL 5144: 3728, 27 %
+leggero, X misurato: VCPL 4717: 2709, 42 %; VCPL 5144: 2281, 55 %; VCPL 4610: 2392, 48 %
+leggero, X del caricatore: VCPL 4717: 3156, 33 %; VCPL 5144: 2740, 46 %; VCPL 4610: 2850, 38 %
+pesante, X misurato: VCPL 4717: 3697, 21 %; VCPL 5144: 3269, 36 %; VCPL 4610: 3380, 26 %
+pesante, X del caricatore: VCPL 4717: 4144, 12 %; VCPL 5144: 3728, 27 %; VCPL 4610: 3838, 16 %
 2. Rocket 64 core, 250 MHz: kHz
-leggero, VCPL 4548 e 4610: A 38.2; B al massimo 50.6; C al massimo 54.2
+leggero, VCPL 4605 e 4717: A 36.5; B al massimo 49.9; C al massimo 53.0
 leggero, VCPL 5036 e 5144: A 36.6; B al massimo 46.1; C al massimo 48.6
-pesante, VCPL 4548 e 4610: A 33.2; B al massimo 50.6; C al massimo 54.2
+leggero, VCPL 4548 e 4610: A 38.2; B al massimo 50.6; C al massimo 54.2
+pesante, VCPL 4605 e 4717: A 31.9; B al massimo 49.9; C al massimo 53.0
 pesante, VCPL 5036 e 5144: A 32.0; B al massimo 46.1; C al massimo 48.6
-C/A al massimo: 1.33-1.63
-C/A al massimo, senza contare due volte le righe (262-402 cicli): 1.28-1.55
-un Vcycle alla volta con V = 2, contro A: tempo 1.22-1.51 volte; una fermata calcolata tardi: fino a 1.7 volte
+pesante, VCPL 4548 e 4610: A 33.2; B al massimo 50.6; C al massimo 54.2
+C/A al massimo: 1.33-1.66
+C/A al massimo, senza contare due volte le righe (262-402 cicli): 1.28-1.58
+un Vcycle alla volta con V = 2, contro A: tempo 1.20-1.51 volte; una fermata calcolata tardi: fino a 1.8 volte
 3. Rocket 64 core, 250 MHz: rapporti di velocità
-q 40 %: B/A 1.26-1.45; C/A 1.33-1.46; C/B 0.99-1.07; C/B d 20 1.05-1.13; C/B d 40 1.05-1.13; C/B X caricatore 0.91-1.05; C/B +10 0.96-0.97; C/B d 20 +10 0.96-1.02; C/B X caricatore +10 0.88-0.97
-q 60 %: B/A 1.25-1.30; C/A 1.25-1.32; C/B 0.99-1.05; C/B d 20 1.05-1.19; C/B d 40 1.05-1.30; C/B X caricatore 0.91-0.96; C/B +10 0.94-0.96; C/B d 20 +10 0.96-1.14; C/B X caricatore +10 0.87-0.91
-q 80 %: B/A 1.13-1.15; C/A 1.11-1.14; C/B 0.99-0.99; C/B d 20 1.15-1.18; C/B d 40 1.16-1.36; C/B X caricatore 0.92-0.93; C/B +10 0.93-0.94; C/B d 20 +10 1.05-1.11; C/B X caricatore +10 0.86-0.88
-q 100 %: B/A 1.00-1.00; C/A 0.98-0.98; C/B 0.98-0.98; C/B d 20 1.12-1.15; C/B d 40 1.30-1.36; C/B X caricatore 0.92-0.93; C/B +10 0.91-0.93; C/B d 20 +10 1.06-1.08; C/B X caricatore +10 0.86-0.88
+q 40 %: B/A 1.26-1.45; C/A 1.33-1.46; C/B 0.97-1.07; C/B d 20 1.05-1.15; C/B d 40 1.05-1.15; C/B X caricatore 0.90-1.05; C/B +10 0.94-0.97; C/B d 20 +10 0.96-1.05; C/B X caricatore +10 0.87-0.97
+q 60 %: B/A 1.25-1.30; C/A 1.23-1.32; C/B 0.99-1.05; C/B d 20 1.05-1.19; C/B d 40 1.05-1.33; C/B X caricatore 0.91-0.96; C/B +10 0.94-0.96; C/B d 20 +10 0.96-1.14; C/B X caricatore +10 0.87-0.91
+q 80 %: B/A 1.11-1.15; C/A 1.09-1.14; C/B 0.98-0.99; C/B d 20 1.13-1.18; C/B d 40 1.16-1.36; C/B X caricatore 0.91-0.93; C/B +10 0.92-0.94; C/B d 20 +10 1.05-1.11; C/B X caricatore +10 0.86-0.88
+q 100 %: B/A 1.00-1.00; C/A 0.97-0.98; C/B 0.97-0.98; C/B d 20 1.11-1.15; C/B d 40 1.28-1.36; C/B X caricatore 0.91-0.93; C/B +10 0.91-0.93; C/B d 20 +10 1.05-1.08; C/B X caricatore +10 0.86-0.88
 4. lr10, margine sull'obiettivo di 27,81 kHz (sopra 1 ci arriva), 250 MHz, A2 toglie
-320 core, leggero: A 0.99-1.02; B q 40 1.38-1.39; C d 0 q 40 1.36-1.38; C d 20 q 40 1.61-1.61; C d 40 q 40 1.64-1.68; B q 60 1.22-1.23; C d 0 q 60 1.21-1.23; C d 20 q 60 1.40-1.41; C d 40 q 60 1.65-1.67; B q 80 1.10-1.13; C d 0 q 80 1.09-1.12; C d 20 q 80 1.24-1.26; C d 40 q 80 1.45-1.45; B q 100 0.99-1.02; C d 0 q 100 0.98-1.01; C d 20 q 100 1.10-1.12; C d 40 q 100 1.26-1.27
-320 core, pesante: A 0.86-0.89; B q 40 1.15-1.16; C d 0 q 40 1.13-1.15; C d 20 q 40 1.30-1.30; C d 40 q 40 1.32-1.35; B q 60 1.03-1.05; C d 0 q 60 1.03-1.04; C d 20 q 60 1.16-1.17; C d 40 q 60 1.33-1.34; B q 80 0.94-0.97; C d 0 q 80 0.94-0.96; C d 20 q 80 1.05-1.07; C d 40 q 80 1.19-1.20; B q 100 0.86-0.89; C d 0 q 100 0.85-0.88; C d 20 q 100 0.95-0.96; C d 40 q 100 1.06-1.07
-266 core, leggero: A 0.92-0.95; B q 40 1.26-1.28; C d 0 q 40 1.25-1.26; C d 20 q 40 1.47-1.50; C d 40 q 40 1.52-1.53; B q 60 1.12-1.13; C d 0 q 60 1.11-1.13; C d 20 q 60 1.29-1.30; C d 40 q 60 1.51-1.53; B q 80 1.01-1.03; C d 0 q 80 1.01-1.04; C d 20 q 80 1.16-1.17; C d 40 q 80 1.35-1.37; B q 100 0.92-0.95; C d 0 q 100 0.92-0.96; C d 20 q 100 1.04-1.08; C d 40 q 100 1.21-1.23
-266 core, pesante: A 0.81-0.84; B q 40 1.06-1.08; C d 0 q 40 1.06-1.07; C d 20 q 40 1.21-1.23; C d 40 q 40 1.24-1.29; B q 60 0.96-0.97; C d 0 q 60 0.96-0.97; C d 20 q 60 1.09-1.09; C d 40 q 60 1.24-1.28; B q 80 0.88-0.89; C d 0 q 80 0.88-0.90; C d 20 q 80 0.99-1.00; C d 40 q 80 1.13-1.14; B q 100 0.81-0.84; C d 0 q 100 0.81-0.84; C d 20 q 100 0.90-0.93; C d 40 q 100 1.03-1.04
+320 core, leggero: A 0.98-1.02; B q 40 1.33-1.38; C d 0 q 40 1.30-1.37; C d 20 q 40 1.51-1.60; C d 40 q 40 1.54-1.66; B q 60 1.18-1.23; C d 0 q 60 1.17-1.23; C d 20 q 60 1.34-1.40; C d 40 q 60 1.55-1.66; B q 80 1.07-1.12; C d 0 q 80 1.05-1.11; C d 20 q 80 1.18-1.26; C d 40 q 80 1.35-1.44; B q 100 0.98-1.02; C d 0 q 100 0.96-1.00; C d 20 q 100 1.07-1.12; C d 40 q 100 1.21-1.26
+320 core, pesante: A 0.86-0.88; B q 40 1.11-1.15; C d 0 q 40 1.09-1.14; C d 20 q 40 1.23-1.29; C d 40 q 40 1.26-1.34; B q 60 1.01-1.04; C d 0 q 60 1.00-1.04; C d 20 q 60 1.12-1.16; C d 40 q 60 1.27-1.33; B q 80 0.92-0.96; C d 0 q 80 0.91-0.96; C d 20 q 80 1.01-1.06; C d 40 q 80 1.13-1.19; B q 100 0.86-0.88; C d 0 q 100 0.84-0.87; C d 20 q 100 0.93-0.96; C d 40 q 100 1.02-1.06
+266 core, leggero: A 0.91-0.95; B q 40 1.25-1.27; C d 0 q 40 1.25-1.26; C d 20 q 40 1.46-1.49; C d 40 q 40 1.51-1.55; B q 60 1.11-1.14; C d 0 q 60 1.11-1.13; C d 20 q 60 1.28-1.31; C d 40 q 60 1.50-1.55; B q 80 1.00-1.02; C d 0 q 80 1.00-1.03; C d 20 q 80 1.15-1.18; C d 40 q 80 1.34-1.37; B q 100 0.91-0.95; C d 0 q 100 0.91-0.96; C d 20 q 100 1.04-1.07; C d 40 q 100 1.20-1.23
+266 core, pesante: A 0.81-0.83; B q 40 1.06-1.07; C d 0 q 40 1.05-1.06; C d 20 q 40 1.20-1.22; C d 40 q 40 1.24-1.29; B q 60 0.95-0.98; C d 0 q 60 0.95-0.97; C d 20 q 60 1.08-1.10; C d 40 q 60 1.23-1.27; B q 80 0.87-0.89; C d 0 q 80 0.87-0.90; C d 20 q 80 0.99-1.00; C d 40 q 80 1.12-1.14; B q 100 0.81-0.83; C d 0 q 100 0.81-0.84; C d 20 q 100 0.90-0.93; C d 40 q 100 1.02-1.04
 4b. lr10, 320 core, pesante, se A2 non toglie niente ma VCPL resta quello di A2 (scambio della matrice di oggi)
 macchina di oggi: A 0.43-0.44; B q 20 0.52-0.52; B q 40 0.50-0.50; B q 60 0.47-0.48; C d 0 q 40 0.49-0.50; C d 0 q 60 0.47-0.48; C d 20 q 40 0.52-0.53; C d 20 q 60 0.49-0.50; C con V = 2 0.53-0.53
 16 parole per passo invece di 8 (metà dei cicli): A 0.57-0.58; B q 20 0.75-0.75; B q 40 0.70-0.71; B q 60 0.65-0.66; C d 0 q 40 0.70-0.71; C d 0 q 60 0.65-0.66; C d 20 q 40 0.76-0.76; C d 20 q 60 0.70-0.71; C con V = 2 0.77-0.77
 ogni valore raccolto una volta sola: A 0.61-0.63; B q 20 0.83-0.83; B q 40 0.76-0.78; B q 60 0.70-0.72; C d 0 q 40 0.76-0.77; C d 0 q 60 0.70-0.72; C d 20 q 40 0.83-0.84; C d 20 q 60 0.76-0.77; C con V = 2 0.85-0.85
 tutte e due: A 0.71-0.74; B q 20 1.03-1.03; B q 40 0.93-0.95; B q 60 0.84-0.86; C d 0 q 40 0.92-0.94; C d 0 q 60 0.83-0.86; C d 20 q 40 1.03-1.04; C d 20 q 60 0.92-0.94; C con V = 2 1.06-1.06
-4c. La regola: R = C/B su lr10, 266 e 320 core, pesante, A2 toglie, il più basso fra i quattro programmi
-+0 %: q 40 d 0 0.99; q 40 d 20 1.12; q 40 d 40 1.15; q 60 d 0 0.99; q 60 d 20 1.12; q 60 d 40 1.27; q 80 d 0 0.99; q 80 d 20 1.10; q 80 d 40 1.24; q 100 d 0 0.99; q 100 d 20 1.09; q 100 d 40 1.20
-+5 %: q 40 d 0 0.98; q 40 d 20 1.11; q 40 d 40 1.15; q 60 d 0 0.98; q 60 d 20 1.11; q 60 d 40 1.26; q 80 d 0 0.97; q 80 d 20 1.08; q 80 d 40 1.22; q 100 d 0 0.96; q 100 d 20 1.06; q 100 d 40 1.19
-+10 %: q 40 d 0 0.96; q 40 d 20 1.11; q 40 d 40 1.15; q 60 d 0 0.96; q 60 d 20 1.09; q 60 d 40 1.25; q 80 d 0 0.95; q 80 d 20 1.07; q 80 d 40 1.21; q 100 d 0 0.94; q 100 d 20 1.04; q 100 d 40 1.17
-+0 %, compilato con l'X prudente del caricatore: q 40 d 0 0.93; q 40 d 20 1.06; q 60 d 0 0.94; q 60 d 20 1.06; q 80 d 0 0.95; q 80 d 20 1.04; q 100 d 0 0.94; q 100 d 20 1.03
-C/A al massimo, stesso caso: 1.50-1.60
-con il tratto lungo della catena (1078 cicli) R scende al massimo di 0.05; a +0 % e d almeno 20 % il più basso è 1.09
-C con V = 2, stesso caso, margine: 1.39-1.48; B se manda tutto entro il 20 % del calcolo: 1.22-1.26
+4c. La regola: R = C/B su lr10, 266 e 320 core, pesante, A2 toglie, il più basso fra i sei programmi
++0 %: q 40 d 0 0.98; q 40 d 20 1.11; q 40 d 40 1.13; q 60 d 0 0.99; q 60 d 20 1.11; q 60 d 40 1.26; q 80 d 0 0.99; q 80 d 20 1.09; q 80 d 40 1.22; q 100 d 0 0.98; q 100 d 20 1.08; q 100 d 40 1.19
++5 %: q 40 d 0 0.97; q 40 d 20 1.10; q 40 d 40 1.13; q 60 d 0 0.97; q 60 d 20 1.10; q 60 d 40 1.25; q 80 d 0 0.97; q 80 d 20 1.07; q 80 d 40 1.21; q 100 d 0 0.96; q 100 d 20 1.06; q 100 d 40 1.17
++10 %: q 40 d 0 0.96; q 40 d 20 1.09; q 40 d 40 1.13; q 60 d 0 0.96; q 60 d 20 1.08; q 60 d 40 1.24; q 80 d 0 0.95; q 80 d 20 1.06; q 80 d 40 1.19; q 100 d 0 0.94; q 100 d 20 1.04; q 100 d 40 1.16
++0 %, compilato con l'X prudente del caricatore: q 40 d 0 0.93; q 40 d 20 1.04; q 60 d 0 0.94; q 60 d 20 1.05; q 80 d 0 0.94; q 80 d 20 1.04; q 100 d 0 0.94; q 100 d 20 1.03
+C/A al massimo, stesso caso: 1.49-1.59
+con il tratto lungo della catena (1078 cicli) R scende al massimo di 0.04; a +0 % e d almeno 20 % il più basso è 1.08
+C con V = 2, stesso caso, margine: 1.33-1.47; B se manda tutto entro il 20 % del calcolo: 1.20-1.25
 5. Clock della v4, in % di quello del core di oggi (250 MHz), che dà R = 0.95
-+0 %: q 40 d 0 94 %; q 40 d 20 77 %; q 60 d 0 94 %; q 60 d 20 79 %; q 80 d 0 94 %; q 80 d 20 81 %; q 100 d 0 95 %; q 100 d 20 83 %
-+5 %: q 40 d 0 96 %; q 40 d 20 78 %; q 60 d 0 96 %; q 60 d 20 80 %; q 80 d 0 97 %; q 80 d 20 83 %; q 100 d 0 98 %; q 100 d 20 85 %
-+10 %: q 40 d 0 98 %; q 40 d 20 79 %; q 60 d 0 99 %; q 60 d 20 82 %; q 80 d 0 100 %; q 80 d 20 85 %; q 100 d 0 101 %; q 100 d 20 88 %
++0 %: q 40 d 0 95 %; q 40 d 20 79 %; q 60 d 0 94 %; q 60 d 20 80 %; q 80 d 0 95 %; q 80 d 20 82 %; q 100 d 0 96 %; q 100 d 20 84 %
++5 %: q 40 d 0 97 %; q 40 d 20 79 %; q 60 d 0 97 %; q 60 d 20 81 %; q 80 d 0 98 %; q 80 d 20 84 %; q 100 d 0 98 %; q 100 d 20 86 %
++10 %: q 40 d 0 98 %; q 40 d 20 80 %; q 60 d 0 99 %; q 60 d 20 82 %; q 80 d 0 100 %; q 80 d 20 86 %; q 100 d 0 101 %; q 100 d 20 89 %
 5b. Clock minimo (MHz) per arrivare all'obiettivo su lr10, 266 e 320 core, pesante, A2 toglie
-q 40: B 201-229; C d 0 203-230; C d 20 165-187
-q 60: B 234-266; C d 0 234-266; C d 20 197-221
-q 80: B 262-301; C d 0 265-301; C d 20 227-253
-q 100: B 296-336; C d 0 301-336; C d 20 264-289
+q 40: B 203-230; C d 0 205-232; C d 20 167-189
+q 60: B 236-268; C d 0 236-268; C d 20 199-223
+q 80: B 264-303; C d 0 267-303; C d 20 229-255
+q 100: B 298-338; C d 0 303-338; C d 20 265-291
 C con V = 2: 143-163
 6. BRAM36 di un core per FPGA grandi, memoria dati nelle URAM (N4-MEMORIA.md: 4 per core), su 2016
 266 core: oggi con il buffer XSEND nelle BRAM 2128; B, buffer da 512 e tabelle dello scambio 1285; v4 1418

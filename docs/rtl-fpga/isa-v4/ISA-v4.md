@@ -295,7 +295,7 @@ periodo j:
   non rallentare serve di più: fra i due punti devono starci L e due scambi, l'uscita che va e l'ingresso che torna.
   Con V = 2 e una maschera diversa da 0 conta anche la fermata (qui sotto): s_f + L + due scambi < 2 · VCPL + la prima
   scadenza degli ingressi, con s_f il ciclo del suo `XSEND`. Una fermata calcolata tardi può costare fino a (VCPL + scambio) /
-  VCPL: fino a 1,7 volte con i numeri di §9, cioè tutto il guadagno (il fatto è MISURATO sul modello, `gstack/11` B3). Il compilatore la
+  VCPL: fino a 1,8 volte con i numeri di §9, cioè tutto il guadagno (il fatto è MISURATO sul modello, `gstack/11` B3). Il compilatore la
   mette presto.
 - **Quando un'uscita è buona.** Una corsa che parte da j0 con V = 2 fa anche un pezzo del Vcycle j0 + N: le sue uscite,
   se arrivano, non si danno mai al banco. Con una maschera diversa da 0 c'è di più: le uscite di k possono partire prima
@@ -418,22 +418,22 @@ Un file v2 non gira come v4: ingressi e scambi vanno ricompilati. Le parole dell
 Numeri del Rocket a 64 core a k 96, 250 MHz, 8 FPGA, dopo A2 (`fase3a/a2/RISULTATI-A2.md` sez. 2: VCPL 4.450-5.040
 MISURATO, 4.610-5.144 con le `XRCV`; t_x 3,56-7,51 µs STIMATO). Programma `docs/rtl-fpga/core-v4/conti-d4/conti_d4.py`, rifatto in awk: stesse righe. Tutto quello che segue è STIMATO, tranne dove è scritto.
 
-- **Quanto vale X:** trasporto 890-1.878 cicli, più lo scambio dentro la macchina 896-1.485 (MISURATO sull'RTL v4 con due
+- **Quanto vale X:** trasporto 890-1.878 cicli, più lo scambio dentro la macchina 896-1.802 (MISURATO sull'RTL v4 con tre
   programmi del Rocket a 96 core per FPGA e i loro core di arrivo veri, `XSEND` dove li mette il compilatore o tutti entro il 40 % del calcolo; `docs/rtl-fpga/core-v4/conti-d4/scambio_vero.txt`: più i valori partono presto, più fanno fila), più 17 della decisione e dell'agenda:
-  **1.803-3.380 cicli**. Il conto prudente del caricatore dà **2.275-3.838**: con quello non ci sono pause dopo il primo periodo di una corsa, con il primo ce ne può essere qualcuna. La somma è prudente: le
+  **1.803-3.696 cicli**. Il conto prudente del caricatore dà **2.275-4.144**: con quello non ci sono pause dopo il primo periodo di una corsa, con il primo ce ne può essere qualcuna. La somma è prudente: le
   righe da 64 B passano sia nel trasporto sia nella macchina, quindi fino a 262-402 cicli sono contati due volte.
-- **Guadagno massimo sulla v2 che scambia in coda al calcolo: da 1,33 a 1,63 volte** (1,28-1,55 senza contare due volte le righe), se lo scambio si
-  nasconde tutto e VCPL cresce solo delle `XRCV` (da 32,0-38,2 a 48,6-54,2 kHz). **Gran parte non viene dalla v4:** anche la v2 può mandare i valori
-  durante il calcolo e consegnarli a motore fermo. Contro quella, a pari compilatore, la v4 vale 0,98-1,07 volte con scadenze a 0 e 1,05-1,36 con
+- **Guadagno massimo sulla v2 che scambia in coda al calcolo: da 1,33 a 1,66 volte** (1,28-1,58 senza contare due volte le righe), se lo scambio si
+  nasconde tutto e VCPL cresce solo delle `XRCV` (da 31,9-38,2 a 48,6-54,2 kHz). **Gran parte non viene dalla v4:** anche la v2 può mandare i valori
+  durante il calcolo e consegnarli a motore fermo. Contro quella, a pari compilatore, la v4 vale 0,97-1,07 volte con scadenze a 0 e 1,05-1,36 con
   scadenze al 20-40 % del calcolo (`docs/rtl-fpga/core-v4/CONFRONTO-D4.md` §3).
-- **Costo delle `XRCV`: VCPL cresce dell'1,7-3,6 %** (MISURATO, Rocket a 64 core con A2, quattro programmi, `docs/rtl-fpga/core-v4/conti-d4/xrcv.txt`), se il compilatore divide i valori:
+- **Costo delle `XRCV`: VCPL cresce dell'1,7-3,6 %** (MISURATO, Rocket a 64 core con A2, sei programmi, `docs/rtl-fpga/core-v4/conti-d4/xrcv.txt`), se il compilatore divide i valori:
   **di uno stesso lotto un core ne riceve al più 16**, gli altri entrano da un altro core e arrivano con un `SEND`. Senza dividerli il core più carico ne ha 548, più dei 256 posti, VCPL
   cresce del 6,9 % e lo scambio con i valori mandati entro il 40 % del calcolo sale da 1.485 a 1.841 cicli (un programma), perché un core prende un valore per ciclo. I registri della rete vivi insieme arrivano a 384 in
-  qualche core: il compilatore manda quei `SEND` più tardi, o il banco della rete diventa da 512 (0 BRAM, 536 LUT in più per core, `n4-memoria/BANCO-DIVISO.md`).
-- **Un Vcycle alla volta con V = 2:** almeno da 1,22 a 1,51 volte il tempo della v2, senza contare i viaggi con l'host.
+  qualche core: il compilatore manda quei `SEND` più tardi, o il banco della rete diventa da 512 (Rn è un parametro; 0 BRAM e 536 LUT in più per core, `n4-memoria/BANCO-DIVISO.md`; il core costruito oggi ha 256 fisso).
+- **Un Vcycle alla volta con V = 2:** almeno da 1,20 a 1,51 volte il tempo della v2, senza contare i viaggi con l'host.
   Un banco di prova che interviene a ogni ciclo va servito con un programma reattivo (§5.5) o con V = 1.
-- **V = 1 con i lotti:** con scadenze a 0 nasconde tutto lo scambio se le operazioni che servono ad altre FPGA finiscono nel primo 26-55 % del
-  calcolo (VCPL; 16-46 % con l'X del caricatore); nel resto si fanno quelle locali. Una scadenza più tardi sposta il limite della stessa quantità (§5.4).
+- **V = 1 con i lotti:** con scadenze a 0 nasconde tutto lo scambio se le operazioni che servono ad altre FPGA finiscono nel primo 21-55 % del
+  calcolo (VCPL; 12-46 % con l'X del caricatore); nel resto si fanno quelle locali. Una scadenza più tardi sposta il limite della stessa quantità (§5.4).
   In che punto finiscono davvero, e quando servono i valori ricevuti, non è ancora misurato. È la voce B della catena del piano, usa le stesse regole e chiede meno al
   compilatore. **Consiglio di cominciare da lì** e passare a V = 2 se non basta. Nemmeno V = 2 scende sotto L + X più il calcolo
   fra un valore ricevuto e quello mandato che ne dipende (§5.4): V = 2 toglie l'obbligo di mandare presto, non lo scambio.

@@ -15,22 +15,22 @@ Le strade per 8 FPGA sono tre:
 | | A: core di oggi, prima calcola e poi scambia | B: core di oggi, manda i valori mentre calcola | C: core v4, manda e riceve mentre calcola |
 | --- | --- | --- | --- |
 | Rocket 64 core, velocità al massimo (STIMATO) | 32-38 kHz | 46-51 kHz | 49-54 kHz |
-| lr10, il chip dell'obiettivo, caso pesante (STIMATO): sopra 1 arriva all'obiettivo | 0,81-0,89 | da 0,81-0,89 (valori mandati tardi) a 1,06-1,16 (mandati entro il 40 % del calcolo) | da 0,81-0,88 a 1,21-1,30 (se in più quelli ricevuti servono dopo il 20 %) |
+| lr10, il chip dell'obiettivo, caso pesante (STIMATO): sopra 1 arriva all'obiettivo | 0,81-0,88 | da 0,81-0,88 (valori mandati tardi) a 1,06-1,15 (mandati entro il 40 % del calcolo) | da 0,81-0,87 a 1,20-1,29 (se in più quelli ricevuti servono dopo il 20 %) |
 | Lavoro che manca (giorni da senior, STIMATI) | 26 | 30,5 | 35 |
 | Soldi | 30 sintesi, 299 € | uguale | uguale |
-| Passo dopo | nessuno | nessuno | due cicli del chip in volo: lr10 pesante a 1,39-1,48 senza dover mandare i valori presto (altri 14 giorni; solo se il banco di prova non interviene a ogni ciclo) |
+| Passo dopo | nessuno | nessuno | due cicli del chip in volo: lr10 pesante a 1,33-1,47 senza dover mandare i valori presto (altri 14 giorni; solo se il banco di prova non interviene a ogni ciclo) |
 
-**La verità sul guadagno.** Contro A la v4 va al massimo 1,33-1,63 volte più veloce sul Rocket a 64 core e 1,50-1,60 su lr10 pesante, ma gran parte viene dal mandare i valori presto, e quello può farlo anche B.
-**Contro B la v4 vale poco:** su lr10 pesante perde circa l'1 % se i valori ricevuti servono subito, vince del 9-12 % se servono dopo il 20 % del calcolo.
+**La verità sul guadagno.** Contro A la v4 va al massimo 1,33-1,66 volte più veloce sul Rocket a 64 core e 1,49-1,59 su lr10 pesante, ma gran parte viene dal mandare i valori presto, e quello può farlo anche B.
+**Contro B la v4 vale poco:** su lr10 pesante perde l'1-2 % se i valori ricevuti servono subito, vince dell'8-11 % se servono dopo il 20 % del calcolo.
 
 **Perché la consiglio lo stesso:**
 1. Costa 4,5 giorni più di B e 0 € in più. Il suo core è già scritto e provato; il circuito di B no.
-2. Ha un passo dopo, se il primo non basta. Con due cicli in volo lr10 pesante arriva a 1,39-1,48 anche se i valori partono tardi; B arriva a 1,22-1,26, e solo se li manda
+2. Ha un passo dopo, se il primo non basta. Con due cicli in volo lr10 pesante arriva a 1,33-1,47 anche se i valori partono tardi; B arriva a 1,20-1,25, e solo se li manda
    **tutti** entro il 20 % del calcolo. Costa altri 14 giorni (§4), e si fa solo se serve.
-3. Con lo stesso clock perde al massimo l'1 % su lr10 pesante e il 2 % sul Rocket a 64 core. Il suo programma è già contato con le istruzioni in più (MISURATO, §2); se si allunga di un
+3. Con lo stesso clock perde al massimo il 2 % su lr10 pesante e il 3 % sul Rocket a 64 core. Il suo programma è già contato con le istruzioni in più (MISURATO, §2); se si allunga di un
    altro 10 % può perdere fino al 6 % e al 9 % (14 % se il compilatore conta lo scambio troppo lungo), e allora la regola può dire B.
 
-**Nel caso pesante nessuna strada è al sicuro con un ciclo in volo:** se i valori partono entro il 60 % del calcolo e servono subito, a 266 core B e v4 si fermano a 0,96-0,97. Le soluzioni:
+**Nel caso pesante nessuna strada è al sicuro con un ciclo in volo:** se i valori partono entro il 60 % del calcolo e servono subito, a 266 core B e v4 si fermano a 0,95-0,98. Le soluzioni:
 mandarli entro il 40 %, usarli dopo il 20 %, o i due cicli in volo della v4. Quale basta lo dice la misura del passo 3 (§6), a 0 €.
 
 **Il rischio vero è il clock della v4,** mai sintetizzata. Per questo la sintesi viene prima del compilatore.
@@ -49,27 +49,31 @@ nostra dentro la FPGA di AWS. *PCIM* = la via con cui una FPGA scrive da sola ne
   core, e un core ne prende uno per ciclo: con il compilatore di oggi sono **1.128 cicli nella v4 e 1.491 in B**, 1.841 e 1.673 se partono entro il 40 % del calcolo (un programma, MISURATO).
   In più un core ne riceverebbe fino a 548, e la cassetta della v4 ha 256 posti.
 - **Rimedio, uguale per le due strade:** di uno stesso lotto (i valori che vanno da una FPGA a un'altra) un core ne riceve al più 16; gli altri entrano da un altro core e girano sulla
-  rete. Così al più sono 112 posti per core, e sullo stesso programma lo scambio scende in tre casi su quattro (nel quarto è uguale: 1.128 e 1.141). Quattro programmi per strada, Rocket a 64 core (MISURATO, `conti-d4/xrcv.txt` e `scambio_vero.txt`). Tutti i conti usano questi numeri:
+  rete. Così al più sono 112 posti per core, e sullo stesso programma lo scambio scende in tre casi su quattro (nel quarto è uguale: 1.128 e 1.141). Sei programmi per strada (80 e 96 core, tre ordini di partenza), Rocket a 64 core (MISURATO, `conti-d4/xrcv.txt` e `scambio_vero.txt`). Tutti i conti usano questi numeri:
 
   | | VCPL rispetto a oggi | scambio, valori mandati come oggi | scambio, tutti mandati entro il 40 % del calcolo |
   | --- | --- | --- | --- |
-  | B (vale anche per A) | da −0,1 a +2,2 % | 877-1.260 cicli | 1.338-1.847 |
-  | v4 (ogni valore ricevuto costa anche un'istruzione, `XRCV`) | da +1,7 a +3,6 % | 749-1.141 | 1.374-1.915 |
+  | B (vale anche per A) | da −0,1 a +2,2 % | 877-1.354 cicli | 1.338-1.847 |
+  | v4 (ogni valore ricevuto costa anche un'istruzione, `XRCV`) | da +1,7 a +3,6 % | 749-1.401 | 1.374-1.915 |
 
-  A pari ordine il programma della v4 è l'1,3-2,1 % più lungo di quello di B. Mandare prima fa partire prima, ma allunga la fila: i conti lo comprendono.
-- **Lo scambio di lr10** è STIMATO: quello del 64 core più 1.651 cicli. È il caso peggiore fra 24, contati dal caricatore (che dà un limite alto) con 3 e 4 copie di ogni core e di ogni valore.
-- **Non ancora a posto:** i registri della rete sono 256 per core, e in 3-6 FPGA su 8 qualche core ne vuole di più, fino a 384, in tutte e due le strade. Il compilatore deve mandare quei
-  valori più tardi: è dentro i suoi giorni (STIMATO). **Piano B, già misurato:** banco della rete da 512 registri, 0 BRAM e 536 LUT in più per core (`n4-memoria/BANCO-DIVISO.md`); a 266
-  core sono circa 143.000 LUT. Con due cicli in volo ne possono servire di più: quanti, non è misurato.
+  A pari ordine il programma della v4 è l'1,3-2,4 % più lungo di quello di B. Mandare prima fa partire prima, ma allunga la fila: i conti lo comprendono.
+- **Sono contate solo le parole che qualcuno legge,** 17.216 su 20.165 (il 15 % in meno). Il compilatore di oggi manda anche le altre: toglierle è nel lavoro del compilatore, uguale per tutte le
+  strade. A mandarle, lo scambio cresce di circa 220 cicli e R non cambia (RIPORTATO, revisore esterno del giro 12).
+- **Lo scambio di lr10** è STIMATO: quello del 64 core più 1.699 cicli. È il caso peggiore fra 60, contati dal caricatore (che dà un limite alto) con 3 e 4 copie di ogni core e di ogni
+  valore. È prudente: con 2 copie sull'RTL la crescita vera è il 39-59 % di quella contata (3 casi, `scambio_vero.txt`).
+- **Non ancora a posto:** i registri della rete sono 256 per core, e in 3-7 FPGA su 8 qualche core ne vuole di più, fino a 384, in tutte e due le strade. Con al più
+  32 valori per lotto invece di 16 il programma peggiore ne vuole ancora 320 (MISURATO). Il compilatore deve mandare quei
+  valori più tardi: è dentro i suoi giorni (STIMATO). **Piano B:** banco della rete da 512 registri, 0 BRAM e 536 LUT in più per core (MISURATO con
+  Yosys, `n4-memoria/BANCO-DIVISO.md`; il clock no); a 266 core sono circa 143.000 LUT. Costa 1 giorno (§4), e si decide **prima** della sintesi della v4 (§6, passo 2). Con due cicli in volo ne possono servire di più: quanti, non è misurato.
 - **NON misurati:** in che punto del calcolo parte l'ultimo valore per le altre FPGA (**q**); in che punto serve il primo ricevuto (**d**, la scadenza); **quanto
   cresce VCPL** con gli ordini che mandano prima i valori e li usano dopo. Entrano in R e si misurano prima di scegliere (§6, passo 3).
 - **La catena:** un valore ricevuto serve a calcolarne uno mandato, quindi nessuna strada scende sotto catena + scambio, nemmeno con due cicli in volo
   (`ISA-v4.md` §5.4). Qui 798 cicli, da Rocket grande (`sovrapposizione/RISULTATO.md`), più 14 nella v4; su lr10 non è misurata. È la media di
-  due tratti: con il più lungo (1.078) R scende al massimo di 0,05, e con il programma di oggi resta 1,09 o più se d è almeno il 20 %.
+  due tratti: con il più lungo (1.078) R scende al massimo di 0,04, e con il programma di oggi resta 1,08 o più se d è almeno il 20 %.
 - **NON verificato, serve la sintesi:** area e clock dei tre. VCPL è a 96 core per FPGA (per lr10 lo stesso carico per core, a 320), la sintesi in corso è a 64: il suo clock
   è un **limite alto** per lr10, che riempie molto di più la FPGA (§5).
 - **B è solo un conto:** il suo circuito non esiste. Il contratto di oggi lo permette per gli scambi (`contratti/ISA.md` §5).
-- **lr10 è STIMATO:** il suo FNX-IR non c'è. I byte sono quelli del 64 core × 3,32. Con 3 e 4 copie le tabelle di raccolta e consegna bastano: al più 3.306 e 1.251 passi su
+- **lr10 è STIMATO:** il suo FNX-IR non c'è. I byte sono quelli del 64 core × 3,32. Con 3 e 4 copie le tabelle di raccolta e consegna bastano: al più 3.306 e 1.254 passi su
   4.096 (`scambio_vero.txt`), con al più 2 lotti in volo per coppia di FPGA.
 - **NON verificato:** 8 FPGA insieme; il trasporto è STIMATO da una FPGA. Che la sintesi in corso sia partita lo dice il coordinatore (DICHIARATO).
 - I giorni sono da senior e STIMATI. I lavori simili sono finiti molto prima (core v4: 18 g stimati, mezza giornata), ma vale per tutte e tre le strade.
@@ -80,23 +84,23 @@ nostra dentro la FPGA di AWS. *PCIM* = la via con cui una FPGA scrive da sola ne
 
 | Dove servono i valori ricevuti | programma della v4 com'è misurato (§2) | altro +5 % | altro +10 % |
 | --- | --- | --- | --- |
-| subito (d = 0) | 0,99 | 0,96-0,98 | **0,94-0,96: qui la scelta può passare a B** |
-| dopo il 20 % del calcolo | 1,09-1,12 | 1,06-1,11 | 1,04-1,11 |
-| dopo il 40 % | 1,15-1,27 | 1,15-1,26 | 1,15-1,25 |
+| subito (d = 0) | 0,98-0,99 | 0,96-0,97 | **0,94-0,96: qui la scelta può passare a B** |
+| dopo il 20 % del calcolo | 1,08-1,11 | 1,06-1,10 | 1,04-1,09 |
+| dopo il 40 % | 1,13-1,26 | 1,13-1,25 | 1,13-1,24 |
 
 Gli intervalli sono per q dal 40 al 100 %. **Perché 0,95 e non 1:** si accetta fino al 5 % in meno oggi in cambio del passo dopo, che B non ha.
-Il compilatore deve contare lo scambio con il valore misurato, non con il limite prudente del caricatore: con quello, a d = 0, R scende a 0,93-0,95. Il contratto lo permette: se
+Il compilatore deve contare lo scambio con il valore misurato, non con il limite prudente del caricatore: con quello, a d = 0, R scende a 0,93-0,94. Il contratto lo permette: se
 uno scambio tarda, la macchina aspetta e il risultato non cambia (`ISA-v4.md` §5.4).
 
 **lr10**, margine sull'obiettivo di 27,81 kHz, 250 MHz, q 60 % (STIMATO):
 
 | | A | B | C, d = 0 | C, d = 20 % |
 | --- | --- | --- | --- | --- |
-| 320 core, leggero | 0,99-1,02 | 1,22-1,24 | 1,21-1,23 | 1,40-1,41 |
-| 320 core, **pesante** | **0,86-0,89** | 1,03-1,05 | 1,03-1,04 | 1,16-1,17 |
-| 266 core, pesante | 0,81-0,84 | **0,96-0,97** | **0,96-0,97** | 1,09 |
+| 320 core, leggero | 0,98-1,02 | 1,18-1,23 | 1,17-1,23 | 1,34-1,40 |
+| 320 core, **pesante** | **0,86-0,88** | 1,01-1,04 | 1,00-1,04 | 1,12-1,16 |
+| 266 core, pesante | 0,81-0,83 | **0,95-0,98** | **0,95-0,97** | 1,08-1,10 |
 
-`RISULTATI-A2.md` §3 dava a lr10 con A2 1,34-1,63 per la strada A: contava solo il trasporto, senza lo scambio dentro la macchina (circa 2.400-2.900 cicli su lr10), misurato dopo.
+`RISULTATI-A2.md` §3 dava a lr10 con A2 1,34-1,63 per la strada A: contava solo il trasporto, senza lo scambio dentro la macchina (circa 2.600-3.100 cicli su lr10), misurato dopo.
 
 **Se A2 su lr10 non toglie niente** (caso pesante, 320 core, con il VCPL di A2): A 0,43-0,44, B 0,47-0,50, C al massimo 0,53. **Cosa si farebbe:** nella raccolta leggere una volta sola
 il valore che va a tutte le altre FPGA (sul 64 core la FPGA più carica manda circa 2.540 parole a ognuna; qui si suppone che siano le stesse) e portare raccolta e consegna da 8 a 16 parole per
@@ -107,13 +111,13 @@ d = 20 %; con due arriva a 1,06. Al meglio appena sopra, STIMATO, non disegnato;
 
 | | q 40 % | q 60 % | q 80 % | q 100 % |
 | --- | --- | --- | --- | --- |
-| B contro A | 1,26-1,45 | 1,25-1,30 | 1,13-1,15 | 1,00 |
-| C contro A, d = 0 | 1,33-1,46 | 1,25-1,32 | 1,11-1,14 | 0,98 |
-| C contro B, d = 0 | 0,99-1,07 | 0,99-1,05 | 0,99 | 0,98 |
-| C contro B, d = 20 % | 1,05-1,13 | 1,05-1,19 | 1,15-1,18 | 1,12-1,15 |
-| C contro B, d = 20 %, altro +10 % | 0,96-1,02 | 0,96-1,14 | 1,05-1,11 | 1,06-1,08 |
-| C contro B, d = 0, altro +10 % | 0,96-0,97 | 0,94-0,96 | 0,93-0,94 | 0,91-0,93 |
-| il peggio: anche con il limite prudente del caricatore | 0,88-0,97 | 0,87-0,91 | 0,86-0,88 | 0,86-0,88 |
+| B contro A | 1,26-1,45 | 1,25-1,30 | 1,11-1,15 | 1,00 |
+| C contro A, d = 0 | 1,33-1,46 | 1,23-1,32 | 1,09-1,14 | 0,97-0,98 |
+| C contro B, d = 0 | 0,97-1,07 | 0,99-1,05 | 0,98-0,99 | 0,97-0,98 |
+| C contro B, d = 20 % | 1,05-1,15 | 1,05-1,19 | 1,13-1,18 | 1,11-1,15 |
+| C contro B, d = 20 %, altro +10 % | 0,96-1,05 | 0,96-1,14 | 1,05-1,11 | 1,05-1,08 |
+| C contro B, d = 0, altro +10 % | 0,94-0,97 | 0,94-0,96 | 0,92-0,94 | 0,91-0,93 |
+| il peggio: anche con il limite prudente del caricatore | 0,87-0,97 | 0,87-0,91 | 0,86-0,88 | 0,86-0,88 |
 
 **Chip che stanno in una FPGA sola:** la v4 non li fa calcolare più in fretta. Ha però già la corsa di N cicli senza passare dall'host; nel core di oggi è un lavoro a
 parte (8-13 ore, `PIANO-v4.md` fase 3, "corri da solo"), non contato qui.
@@ -130,6 +134,7 @@ parte (8-13 ore, `PIANO-v4.md` fase 3, "corri da solo"), non contato qui.
 | Comandi AWS da rifare | 0,5 | 0,5 | 1 | il circuito cambia in tutti e tre i casi |
 | Programma e memoria nelle URAM | 1 | 1 | 1 | solo per la taglia di lr10; stima di P10 §7 |
 | **Totale** | **26** | **30,5** | **35** | |
+| Banco della rete da 512, **solo se serve** (§2) | — | +1 | +1 | la variante c'è già in `n4-memoria/banco-diviso`; oggi core, caricatore e modello hanno 256 fisso: parametro 0,25, prova di equivalenza e prove del core 0,5, revisione 0,25 |
 | Due cicli in volo, **solo se servono** | — | — | +14 | compilatore 7 (`PIANO-v4.md`: 5 + 2); core 4: spegnimento del primo periodo 0,5, seconda raccolta 0,5, fermata e scolo 1, prove e guasti 1, revisione 1 (`PROGETTO-core-v4.md` §2.6); modello C++ 1,5 (oggi fa solo V = 1), caricatore 0,5, regole dell'host 1 (`ISA-v4.md` §5.5) |
 
 **I due numeri di D4:**
@@ -150,7 +155,7 @@ Le sintesi già approvate (5, circa 75 €) non sono perse: ALU, banco dei regis
 | **Il percorso peggiore**: conta più di tutti | in ALU, banco o rete | niente fra B e C: la correzione vale per tutti |
 | | nella parte che emette le istruzioni | **contro la v4**: lì la v4 aggiunge il segnale che ferma tutti i core e le zone doppie. Si correggono prima della sua sintesi |
 | | nel buffer degli `XSEND` | niente fra B e C: tutte e due lo rimpiccioliscono. Per il clock di B conta il percorso dopo |
-| **Il clock** | serve per R, come clock di B (§6, passo 4) | dice se B può bastare: per lr10 pesante gli servono 201-229 MHz con q 40 %, 234-266 con q 60 %, 262-301 con q 80 %. La v4 con due cicli in volo ne vuole 143-163 |
+| **Il clock** | serve per R, come clock di B (§6, passo 4) | dice se B può bastare: per lr10 pesante gli servono 203-230 MHz con q 40 %, 236-268 con q 60 %, 264-303 con q 80 %. La v4 con due cicli in volo ne vuole 143-163 |
 | **Dove finiscono i buffer degli `XSEND`** (4.096 posti per core) | nelle BRAM (4 per core) | la v4 usa 104 BRAM in meno a 64 core e 200 in meno a 96 |
 | | nelle LUT, come fa Yosys (`stima-yosys.txt`: 20 BRAM per core, buffer non compresi) | la v4 vuole fino a 152 BRAM in più a 64 core e libera circa 2.560 LUT per core |
 | **Ore di una sintesi** | 6, 11 o 16 | più sono lente, più conviene non farle su un core che cambierà |
@@ -165,17 +170,20 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
 
 | | com'è misurato | altro +5 % | altro +10 % |
 | --- | --- | --- | --- |
-| d = 0 | 94-95 % | 96-98 % | 98-101 % |
-| d = 20 % | 77-83 % | 78-85 % | 79-88 % |
+| d = 0 | 94-96 % | 97-98 % | 98-101 % |
+| d = 20 % | 79-84 % | 79-86 % | 80-89 % |
 
 ## 6. Cosa fare, in ordine
 1. **Subito, 0 €:** attacco della v4 alla shell, comandi AWS e stima dell'area con Yosys (3 giorni), con i rapporti che stampano il percorso peggiore **pezzo per pezzo** (oggi
    `rapporti.tcl` stampa solo il peggiore di tutti); scambio PCIM nella CL (5 giorni, serve in ogni caso).
-2. **Una sintesi della v4**, 64 core come quella in corso, dentro le 5 già approvate. Il comando lo lancia Mirco. **Raccolta e consegna devono essere collegate** (al PCIM, o fra loro con un
+2. **Una sintesi della v4**, 64 core come quella in corso, dentro le 5 già approvate. Il comando lo lancia Mirco. **Prima si decide il banco della rete** con i programmi del passo 3, che
+   è gratis e finisce prima dell'attacco alla shell: se in ognuno dei sei casi l'ordine che vince (comando del passo 4, con 250 MHz per tutte e due) sta in 256 registri si sintetizza il core com'è, se no con il banco da 512. Oggi ne vogliono
+   più di 256 tutti i programmi misurati, quindi è probabile il 512. Così il clock misurato è quello del circuito che si usa. **Raccolta e consegna devono essere collegate** (al PCIM, o fra loro con un
    giro di registri): con le porte ferme a zero, come sono oggi nella CL, il sintetizzatore ne toglie gran parte e il clock esce troppo bello. Se il clock è sotto quello del core di
    oggi per un percorso solo, un registro in più su quel percorso (1-2 giorni e un'altra delle 5 sintesi, come il piano B di P10).
 3. **Intanto, 0 €** (1,5 giorni): si compila il Rocket a 64 core con ordini nuovi, a 80 e a 96 core per FPGA e con tre ordini di partenza ciascuno: 30 ordini, compilato una volta
-   per B e una per la v4 (`conti-d4/xrcv.py`, al più 16 valori di un lotto per core) e poi provato sull'RTL (`scambio_vero.py`). Sono 60 programmi, circa 7 ore di computer, due
+   per B e una per la v4 (`conti-d4/xrcv.py`, al più 16 valori di un lotto per core) e poi provato sull'RTL (`scambio_vero.py 3`, cioè 3 righe
+   aperte, come le misure di §2). Sono 60 programmi, circa 7 ore di computer, due
    alla volta:
    - l'ordine "per B", con i valori per le altre FPGA prima di tutto;
    - quattro ordini "per la v4", in cui in più i valori ricevuti si usano non prima dello 0, 10, 20 e 40 % del calcolo. Il compilatore di oggi da solo li usa subito, e il vantaggio della
@@ -190,10 +198,13 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
    - Tutti e cinque gli ordini valgono per tutte e due le strade. In ogni caso ognuna si tiene **quello che le dà il margine più alto stampato dal comando** (per la v4 sempre
      quello con un ciclo in volo; a pari margine, il VCPL più basso), e con quei due si legge R e la scelta. Quanto arriva la v4 con due cicli si legge a parte, dall'ordine che lo dà più
      alto: vale al posto di quello stampato.
-   - **Registri della rete:** un programma che ne vuole più di 256 conta solo con il banco da 512 (§2), e lo si scrive accanto a R. Sopra 512 non conta: si ricompila con al più 32 valori
-     per lotto e core, che sono meno giri sulla rete.
-   - **R da 0,95 in su: v4. Sotto: B.** Se i sei casi non danno tutti la stessa scelta, **decide Mirco**: io consiglio la v4.
-   - Se la v4 arriva all'obiettivo solo con due cicli in volo lo scrive (14 giorni in più); se in quel caso B ci arriva già, **decide Mirco**.
+   - **Registri della rete:** un programma conta solo se sta nel banco che è stato sintetizzato (256 o 512). Se no si ricompila con al più 32 valori per lotto e core, che sono meno giri
+     sulla rete.
+   - **R da 0,95 in su: v4. Sotto: B.** Conta la strada, v4 o B: se i sei casi non danno tutti la stessa, **decide Mirco**, e io consiglio la v4.
+   - Se la v4 arriva all'obiettivo solo con due cicli in volo lo scrive. Per lr10 si guardano i casi a 80 core (266 su lr10); quelli a 96 (320) solo con O8. I 14 giorni in più li **decide
+     Mirco**, dopo il passo 5: la v4 con un ciclo serve comunque prima. Se in quel caso B arriva già all'obiettivo, **decide Mirco** subito.
+   - **Se un margine cade fra 0,92 e 1**, prima di dire che non arriva si misura lo scambio sull'RTL con 3 copie (`scambio_vero.py --copie 3`, più di mezz'ora l'una, 0 €): il conto
+     dello scambio di lr10 è prudente (§2).
    - Se la strada scelta non arriva all'obiettivo, **decide Mirco**: gli si porta il conto con le soluzioni (un registro sul percorso peggiore, un ordine migliore degli invii, la v4
      con due cicli in volo anche se R diceva B).
 
@@ -211,7 +222,7 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
 
 ## 7. Revisione
 Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `review` completa (`--all-specialists`) su conti e contratto 4.1, e un revisore esterno
-(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`61`.
+(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`64`.
 
 | Giro | `plan-ceo-review` | `review` conti e ISA 4.1 | Revisore esterno | Dopo |
 | --- | --- | --- | --- | --- |
@@ -226,3 +237,4 @@ Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `revie
 | 9 | 0 / 0 / 2 / 2 PULITO | 0 / 0 / 0 / 4 PULITO | 0 / 0 / 0 / 2 PULITO | distanza e ordine migliore definiti in un modo solo; §1 e §3 dicono la stessa regola di §6 |
 | 10 | 0 / 0 / 1 / 2 PULITO | 0 / 0 / 0 / 5 PULITO | 0 / 0 / 1 / 0 PULITO | trovato un numero troppo basso: le `XRCV` allungano il programma del 3-4 %, non dello 0,6 %. Misurato, conti rifatti: contro B la v4 perde l'1-2 % invece di pareggiare quando i valori servono subito |
 | 11 | 0 / 0 / 2 / 1 PULITO | 0 / 0 / 1 / 4 PULITO | **0 / 1 / 0 / 1 NON PULITO** | lo scambio dentro la macchina era misurato con core di arrivo a caso: rimisurato con quelli veri, rimedio provato, conti, carta e contratto rifatti; R sempre con un ciclo in volo; regola sui registri della rete |
+| 12 | 0 / 0 / 2 / 4 PULITO | 0 / 0 / 0 / 3 PULITO | 0 / 0 / 0 / 3 PULITO | misurato anche il terzo ordine di partenza, il peggiore; il banco dei registri della rete si decide prima della sintesi; crescita dello scambio di lr10 contata su 60 casi |

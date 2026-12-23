@@ -1,16 +1,137 @@
 # Uscite di xrcv.py (MISURATO, 22/12/2026): Rocket a 64 core (FNX-IR sha256 cc58e7341675cf68..., lo stesso di PIANO-A2.md), A2, divisione (a), 8 FPGA, L = 14.
 # VCPL di oggi: lab/rtl-fpga/fase3a/risultati/a2-misura/A2-k<k>-a-<ordine>.txt. Prova dei programmi: xrcv.py prova, 120 su 120 uguali all'interprete per ogni strada e tetto.
 # strada, tetto per lotto | core per FPGA | ordine | VCPL di oggi -> nuovo | crescita | posti nel core più carico | registri della rete vivi insieme, al massimo | FPGA sopra 256
-B 16 | 96 | a2 | 4450 -> 4548 | +2.2 % | 112 | 308 | 3
-v4 16 | 96 | a2 | 4450 -> 4610 | +3.6 % | 112 | 313 | 3
+B 16 | 96 | a0 | 4605 -> 4605 | +0.0 % | 112 | 374 | 4
+v4 16 | 96 | a0 | 4605 -> 4717 | +2.4 % | 112 | 376 | 4
 B 16 | 96 | a1 | 5040 -> 5036 | -0.1 % | 112 | 352 | 6
 v4 16 | 96 | a1 | 5040 -> 5144 | +2.1 % | 112 | 347 | 5
+B 16 | 96 | a2 | 4450 -> 4548 | +2.2 % | 112 | 308 | 3
+v4 16 | 96 | a2 | 4450 -> 4610 | +3.6 % | 112 | 313 | 3
+B 16 | 80 | a0 | 5266 -> 5262 | -0.1 % | 112 | 366 | 7
+v4 16 | 80 | a0 | 5266 -> 5380 | +2.2 % | 112 | 370 | 6
 B 16 | 80 | a1 | 4980 -> 5002 | +0.4 % | 112 | 330 | 6
 v4 16 | 80 | a1 | 4980 -> 5066 | +1.7 % | 112 | 323 | 5
 B 16 | 80 | a2 | 5763 -> 5763 | +0.0 % | 112 | 368 | 3
 v4 16 | 80 | a2 | 5763 -> 5875 | +1.9 % | 112 | 384 | 3
+v4 32 | 80 | a2 | 5763 -> 5965 | +3.5 % | 224 | 320 | 2
 B 0 | 96 | a2 | 4450 -> 4450 | +0.0 % | 548 | 93 | 0
 v4 0 | 96 | a2 | 4450 -> 4758 | +6.9 % | 548 | 201 | 0
+
+## B 16, k 96, a0
+circuito A2
+k 96
+divisione a
+id a0
+metodo fissa
+km1 114519.0
+vcpl 4605
+vcpl_senza_sposta 5090
+vcpl_fpga 3737 4357 4605 4157 4534 3719 4526 3770
+spostate 3:5090->tenuto 2:4605->no
+parole_scambiate 20165
+parole_conto_mio 20165
+parole_contatori 994
+parole_stretti 10315
+registri_nuovi 140
+istruzioni_fpga 283857 284652 268934 267310 281790 285147 279254 270813
+secondi 764
+picco_mib 6714
+strada B tetto 16
+fpga_0 vcpl 3737 valori 2149 al_massimo_in_un_core 112 send_in_piu 1328 registri_rete_vivi 329
+fpga_1 vcpl 4357 valori 2206 al_massimo_in_un_core 112 send_in_piu 1375 registri_rete_vivi 254
+fpga_2 vcpl 4605 valori 2004 al_massimo_in_un_core 112 send_in_piu 1394 registri_rete_vivi 208
+fpga_3 vcpl 4157 valori 2481 al_massimo_in_un_core 112 send_in_piu 1455 registri_rete_vivi 221
+fpga_4 vcpl 4534 valori 2103 al_massimo_in_un_core 112 send_in_piu 1308 registri_rete_vivi 374
+fpga_5 vcpl 3719 valori 2186 al_massimo_in_un_core 112 send_in_piu 1360 registri_rete_vivi 205
+fpga_6 vcpl 4526 valori 2190 al_massimo_in_un_core 112 send_in_piu 1391 registri_rete_vivi 319
+fpga_7 vcpl 3770 valori 1969 al_massimo_in_un_core 112 send_in_piu 1340 registri_rete_vivi 307
+
+## v4 16, k 96, a0
+circuito A2
+k 96
+divisione a
+id a0
+metodo fissa
+km1 114519.0
+vcpl 4717
+vcpl_senza_sposta 5162
+vcpl_fpga 3736 4464 4717 4229 4648 3785 4638 3882
+spostate 3:5162->tenuto 2:4717->no
+parole_scambiate 20165
+parole_conto_mio 20165
+parole_contatori 994
+parole_stretti 10315
+registri_nuovi 140
+istruzioni_fpga 286007 286892 270991 269790 283896 287303 281446 272804
+secondi 806
+picco_mib 6719
+strada v4 tetto 16
+fpga_0 vcpl 3736 valori 2149 al_massimo_in_un_core 112 send_in_piu 1328 registri_rete_vivi 329
+fpga_1 vcpl 4464 valori 2206 al_massimo_in_un_core 112 send_in_piu 1354 registri_rete_vivi 254
+fpga_2 vcpl 4717 valori 2004 al_massimo_in_un_core 112 send_in_piu 1390 registri_rete_vivi 208
+fpga_3 vcpl 4229 valori 2481 al_massimo_in_un_core 112 send_in_piu 1455 registri_rete_vivi 219
+fpga_4 vcpl 4648 valori 2103 al_massimo_in_un_core 112 send_in_piu 1303 registri_rete_vivi 376
+fpga_5 vcpl 3785 valori 2186 al_massimo_in_un_core 112 send_in_piu 1347 registri_rete_vivi 222
+fpga_6 vcpl 4638 valori 2190 al_massimo_in_un_core 112 send_in_piu 1391 registri_rete_vivi 308
+fpga_7 vcpl 3882 valori 1969 al_massimo_in_un_core 112 send_in_piu 1340 registri_rete_vivi 316
+
+## B 16, k 96, a1
+circuito A2
+k 96
+divisione a
+id a1
+metodo fissa
+km1 114519.0
+vcpl 5036
+vcpl_senza_sposta 5164
+vcpl_fpga 4328 3772 3602 5036 3776 3825 4129 4107
+spostate 3:5164->tenuto
+parole_scambiate 20165
+parole_conto_mio 20165
+parole_contatori 994
+parole_stretti 10315
+registri_nuovi 140
+istruzioni_fpga 284416 284056 268682 269443 282189 284860 279082 270844
+secondi 816
+picco_mib 6715
+strada B tetto 16
+fpga_0 vcpl 4328 valori 2154 al_massimo_in_un_core 112 send_in_piu 1411 registri_rete_vivi 352
+fpga_1 vcpl 3772 valori 2210 al_massimo_in_un_core 112 send_in_piu 1307 registri_rete_vivi 260
+fpga_2 vcpl 3602 valori 2010 al_massimo_in_un_core 112 send_in_piu 1311 registri_rete_vivi 211
+fpga_3 vcpl 5036 valori 2471 al_massimo_in_un_core 112 send_in_piu 1455 registri_rete_vivi 279
+fpga_4 vcpl 3776 valori 2100 al_massimo_in_un_core 112 send_in_piu 1487 registri_rete_vivi 249
+fpga_5 vcpl 3825 valori 2187 al_massimo_in_un_core 112 send_in_piu 1403 registri_rete_vivi 273
+fpga_6 vcpl 4129 valori 2189 al_massimo_in_un_core 112 send_in_piu 1506 registri_rete_vivi 291
+fpga_7 vcpl 4107 valori 1969 al_massimo_in_un_core 112 send_in_piu 1268 registri_rete_vivi 312
+
+## v4 16, k 96, a1
+circuito A2
+k 96
+divisione a
+id a1
+metodo fissa
+km1 114519.0
+vcpl 5144
+vcpl_senza_sposta 5272
+vcpl_fpga 4431 3860 3713 5144 3859 3938 4227 3832
+spostate 3:5272->tenuto
+parole_scambiate 20165
+parole_conto_mio 20165
+parole_contatori 994
+parole_stretti 10315
+registri_nuovi 140
+istruzioni_fpga 286677 286277 270705 271956 284356 287074 281293 272751
+secondi 841
+picco_mib 6720
+strada v4 tetto 16
+fpga_0 vcpl 4431 valori 2154 al_massimo_in_un_core 112 send_in_piu 1402 registri_rete_vivi 347
+fpga_1 vcpl 3860 valori 2210 al_massimo_in_un_core 112 send_in_piu 1306 registri_rete_vivi 249
+fpga_2 vcpl 3713 valori 2010 al_massimo_in_un_core 112 send_in_piu 1299 registri_rete_vivi 215
+fpga_3 vcpl 5144 valori 2471 al_massimo_in_un_core 112 send_in_piu 1455 registri_rete_vivi 283
+fpga_4 vcpl 3859 valori 2100 al_massimo_in_un_core 112 send_in_piu 1479 registri_rete_vivi 249
+fpga_5 vcpl 3938 valori 2187 al_massimo_in_un_core 112 send_in_piu 1400 registri_rete_vivi 279
+fpga_6 vcpl 4227 valori 2189 al_massimo_in_un_core 112 send_in_piu 1498 registri_rete_vivi 295
+fpga_7 vcpl 3832 valori 1969 al_massimo_in_un_core 112 send_in_piu 1249 registri_rete_vivi 311
 
 ## B 16, k 96, a2
 circuito A2
@@ -70,63 +191,63 @@ fpga_5 vcpl 4432 valori 2183 al_massimo_in_un_core 112 send_in_piu 1338 registri
 fpga_6 vcpl 4563 valori 2196 al_massimo_in_un_core 112 send_in_piu 1281 registri_rete_vivi 309
 fpga_7 vcpl 3792 valori 1972 al_massimo_in_un_core 112 send_in_piu 1288 registri_rete_vivi 193
 
-## B 16, k 96, a1
+## B 16, k 80, a0
 circuito A2
-k 96
+k 80
 divisione a
-id a1
+id a0
 metodo fissa
 km1 114519.0
-vcpl 5036
-vcpl_senza_sposta 5164
-vcpl_fpga 4328 3772 3602 5036 3776 3825 4129 4107
-spostate 3:5164->tenuto
+vcpl 5262
+vcpl_senza_sposta 5888
+vcpl_fpga 4267 4143 4043 5262 4289 4153 4779 4135
+spostate 3:5888->tenuto
 parole_scambiate 20165
 parole_conto_mio 20165
 parole_contatori 994
 parole_stretti 10315
 registri_nuovi 140
-istruzioni_fpga 284416 284056 268682 269443 282189 284860 279082 270844
-secondi 816
-picco_mib 6715
+istruzioni_fpga 283122 283337 267922 268679 281247 284026 278206 269996
+secondi 666
+picco_mib 6600
 strada B tetto 16
-fpga_0 vcpl 4328 valori 2154 al_massimo_in_un_core 112 send_in_piu 1411 registri_rete_vivi 352
-fpga_1 vcpl 3772 valori 2210 al_massimo_in_un_core 112 send_in_piu 1307 registri_rete_vivi 260
-fpga_2 vcpl 3602 valori 2010 al_massimo_in_un_core 112 send_in_piu 1311 registri_rete_vivi 211
-fpga_3 vcpl 5036 valori 2471 al_massimo_in_un_core 112 send_in_piu 1455 registri_rete_vivi 279
-fpga_4 vcpl 3776 valori 2100 al_massimo_in_un_core 112 send_in_piu 1487 registri_rete_vivi 249
-fpga_5 vcpl 3825 valori 2187 al_massimo_in_un_core 112 send_in_piu 1403 registri_rete_vivi 273
-fpga_6 vcpl 4129 valori 2189 al_massimo_in_un_core 112 send_in_piu 1506 registri_rete_vivi 291
-fpga_7 vcpl 4107 valori 1969 al_massimo_in_un_core 112 send_in_piu 1268 registri_rete_vivi 312
+fpga_0 vcpl 4267 valori 2158 al_massimo_in_un_core 112 send_in_piu 1447 registri_rete_vivi 310
+fpga_1 vcpl 4143 valori 2206 al_massimo_in_un_core 112 send_in_piu 1489 registri_rete_vivi 333
+fpga_2 vcpl 4043 valori 2007 al_massimo_in_un_core 112 send_in_piu 1291 registri_rete_vivi 207
+fpga_3 vcpl 5262 valori 2467 al_massimo_in_un_core 112 send_in_piu 1591 registri_rete_vivi 302
+fpga_4 vcpl 4289 valori 2098 al_massimo_in_un_core 112 send_in_piu 1412 registri_rete_vivi 366
+fpga_5 vcpl 4153 valori 2183 al_massimo_in_un_core 112 send_in_piu 1381 registri_rete_vivi 270
+fpga_6 vcpl 4779 valori 2184 al_massimo_in_un_core 112 send_in_piu 1487 registri_rete_vivi 275
+fpga_7 vcpl 4135 valori 1969 al_massimo_in_un_core 112 send_in_piu 1363 registri_rete_vivi 301
 
-## v4 16, k 96, a1
+## v4 16, k 80, a0
 circuito A2
-k 96
+k 80
 divisione a
-id a1
+id a0
 metodo fissa
 km1 114519.0
-vcpl 5144
-vcpl_senza_sposta 5272
-vcpl_fpga 4431 3860 3713 5144 3859 3938 4227 3832
-spostate 3:5272->tenuto
+vcpl 5380
+vcpl_senza_sposta 6000
+vcpl_fpga 4372 4143 4165 5380 4380 4257 4853 4244
+spostate 3:6000->tenuto
 parole_scambiate 20165
 parole_conto_mio 20165
 parole_contatori 994
 parole_stretti 10315
 registri_nuovi 140
-istruzioni_fpga 286677 286277 270705 271956 284356 287074 281293 272751
-secondi 841
-picco_mib 6720
+istruzioni_fpga 285300 285521 269939 271169 283347 286270 280392 271969
+secondi 668
+picco_mib 6605
 strada v4 tetto 16
-fpga_0 vcpl 4431 valori 2154 al_massimo_in_un_core 112 send_in_piu 1402 registri_rete_vivi 347
-fpga_1 vcpl 3860 valori 2210 al_massimo_in_un_core 112 send_in_piu 1306 registri_rete_vivi 249
-fpga_2 vcpl 3713 valori 2010 al_massimo_in_un_core 112 send_in_piu 1299 registri_rete_vivi 215
-fpga_3 vcpl 5144 valori 2471 al_massimo_in_un_core 112 send_in_piu 1455 registri_rete_vivi 283
-fpga_4 vcpl 3859 valori 2100 al_massimo_in_un_core 112 send_in_piu 1479 registri_rete_vivi 249
-fpga_5 vcpl 3938 valori 2187 al_massimo_in_un_core 112 send_in_piu 1400 registri_rete_vivi 279
-fpga_6 vcpl 4227 valori 2189 al_massimo_in_un_core 112 send_in_piu 1498 registri_rete_vivi 295
-fpga_7 vcpl 3832 valori 1969 al_massimo_in_un_core 112 send_in_piu 1249 registri_rete_vivi 311
+fpga_0 vcpl 4372 valori 2158 al_massimo_in_un_core 112 send_in_piu 1447 registri_rete_vivi 310
+fpga_1 vcpl 4143 valori 2210 al_massimo_in_un_core 112 send_in_piu 1471 registri_rete_vivi 337
+fpga_2 vcpl 4165 valori 2007 al_massimo_in_un_core 112 send_in_piu 1284 registri_rete_vivi 211
+fpga_3 vcpl 5380 valori 2467 al_massimo_in_un_core 112 send_in_piu 1591 registri_rete_vivi 246
+fpga_4 vcpl 4380 valori 2098 al_massimo_in_un_core 112 send_in_piu 1405 registri_rete_vivi 370
+fpga_5 vcpl 4257 valori 2183 al_massimo_in_un_core 112 send_in_piu 1381 registri_rete_vivi 278
+fpga_6 vcpl 4853 valori 2184 al_massimo_in_un_core 112 send_in_piu 1486 registri_rete_vivi 279
+fpga_7 vcpl 4244 valori 1969 al_massimo_in_un_core 112 send_in_piu 1354 registri_rete_vivi 302
 
 ## B 16, k 80, a1
 circuito A2
@@ -232,17 +353,46 @@ parole_contatori 994
 parole_stretti 10315
 registri_nuovi 140
 istruzioni_fpga 285146 285325 270219 269351 283441 286383 280438 272184
-secondi 727
+secondi 774
 picco_mib 6609
 strada v4 tetto 16
 fpga_0 vcpl 4156 valori 2151 al_massimo_in_un_core 112 send_in_piu 1384 registri_rete_vivi 223
 fpga_1 vcpl 4164 valori 2202 al_massimo_in_un_core 112 send_in_piu 1420 registri_rete_vivi 384
 fpga_2 vcpl 4053 valori 2004 al_massimo_in_un_core 112 send_in_piu 1361 registri_rete_vivi 219
-fpga_3 vcpl 5875 valori 2617 al_massimo_in_un_core 112 send_in_piu 1559 registri_rete_vivi 258
+fpga_3 vcpl 5875 valori 2482 al_massimo_in_un_core 112 send_in_piu 1589 registri_rete_vivi 263
 fpga_4 vcpl 4165 valori 2104 al_massimo_in_un_core 112 send_in_piu 1433 registri_rete_vivi 255
 fpga_5 vcpl 4636 valori 2186 al_massimo_in_un_core 112 send_in_piu 1425 registri_rete_vivi 246
 fpga_6 vcpl 4998 valori 2197 al_massimo_in_un_core 112 send_in_piu 1493 registri_rete_vivi 249
 fpga_7 vcpl 5031 valori 1971 al_massimo_in_un_core 112 send_in_piu 1262 registri_rete_vivi 304
+
+## v4 32, k 80, a2
+circuito A2
+k 80
+divisione a
+id a2
+metodo fissa
+km1 114519.0
+vcpl 5965
+vcpl_senza_sposta 5965
+vcpl_fpga 4200 4131 4053 5965 4161 4742 5049 5138
+spostate 3:5965->no
+parole_scambiate 20165
+parole_conto_mio 20165
+parole_contatori 994
+parole_stretti 10315
+registri_nuovi 140
+istruzioni_fpga 284613 284798 269706 268650 282974 285803 279986 271637
+secondi 810
+picco_mib 6607
+strada v4 tetto 32
+fpga_0 vcpl 4200 valori 2156 al_massimo_in_un_core 224 send_in_piu 795 registri_rete_vivi 202
+fpga_1 vcpl 4131 valori 2209 al_massimo_in_un_core 224 send_in_piu 932 registri_rete_vivi 320
+fpga_2 vcpl 4053 valori 2006 al_massimo_in_un_core 224 send_in_piu 793 registri_rete_vivi 198
+fpga_3 vcpl 5965 valori 2496 al_massimo_in_un_core 224 send_in_piu 869 registri_rete_vivi 237
+fpga_4 vcpl 4161 valori 2108 al_massimo_in_un_core 224 send_in_piu 937 registri_rete_vivi 191
+fpga_5 vcpl 4742 valori 2193 al_massimo_in_un_core 224 send_in_piu 814 registri_rete_vivi 204
+fpga_6 vcpl 5049 valori 2212 al_massimo_in_un_core 224 send_in_piu 903 registri_rete_vivi 210
+fpga_7 vcpl 5138 valori 1978 al_massimo_in_un_core 224 send_in_piu 721 registri_rete_vivi 282
 
 ## B 0, k 96, a2
 circuito A2

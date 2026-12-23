@@ -177,8 +177,11 @@ def main():
     misura.main()
     with open(uscita, 'a') as f:
         f.write(f'strada {strada} tetto {tetto}\n')
-        for p, (n, v) in enumerate(nomi):                     # l'ultimo calendario di questa FPGA con il VCPL tenuto
-            c = next(c for c in reversed(CONTI) if c[1] == v and {x for x in c[0] if x.startswith('x:')} <= n)
+        for p, (n, v) in enumerate(nomi):                     # il calendario tenuto di questa FPGA: stesso VCPL e stessi arrivi del programma finito
+            arrivi = sum(len(cc) for (_da, a), voci in LOTTI.items() if a == p for *_x, cc in voci)
+            c = next((c for c in CONTI if c[1:3] == (v, arrivi) and {x for x in c[0] if x.startswith('x:')} <= n), None)
+            if not c:
+                sys.exit(f'FPGA {p}: nessun calendario con VCPL {v} e {arrivi} valori ricevuti')
             f.write(f'fpga_{p} vcpl {v} valori {c[2]} al_massimo_in_un_core {c[3]} send_in_piu {c[4]} registri_rete_vivi {c[5]}\n')
     pickle.dump(LOTTI, open(uscita + '.lotti', 'wb'))
 

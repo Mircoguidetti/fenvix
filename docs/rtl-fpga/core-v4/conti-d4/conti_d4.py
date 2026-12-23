@@ -27,7 +27,7 @@ ARCO = 77 * 14                  # il più lungo dei due: vale per B, che riceve 
 RIGHE = (1.05, 1.61)            # µs di TX_64 che sono dati: 8.960 B / 14,31 + 5.312 B / 12,60; 1,5 x (8.960 / 14,31 + 5.632 / 12,60)
 LOTTI = 7                       # lotti in arrivo; 4 cicli a lotto oltre ai passi della consegna
 F_LR10 = 3.32                   # byte di lr10 / byte del 64 core, STIMATO (R5, stesso file di TX_LR10); vale anche per i passi di consegna
-S_LR10 = 1651                   # cicli di scambio che lr10 ha in più del 64 core: il più alto fra 24 casi, conto del caricatore con 3 e 4 copie, a
+S_LR10 = 1699                   # cicli di scambio che lr10 ha in più del 64 core: il più alto fra 60 casi, conto del caricatore con 3 e 4 copie, a
                                 # 3,32 (scambio_vero.txt). La raccolta non cresce come i valori: i passi portano più parole
 PREP = 4                        # cicli fra due Vcycle nella v2 (NPREP di fase3/rtl/fnx_macchina.sv)
 L, DP, AGENDA = 14, 3, 14       # latenza; registri della decisione; voci dell'agenda (7 lotti in arrivo, 7 in partenza)
@@ -125,7 +125,7 @@ def margini(periodi):
 print('1. X (cicli) e punto del calcolo entro cui deve partire l\'ultimo valore perché la v4 nasconda tutto, con d = 0 (scambio di quando partono entro il 40 %, il più lungo)')
 for i in (0, 1):
     for nome, x in (('misurato', lambda p: p.s4[0.4] + DP + AGENDA), ('del caricatore', lambda p: p.k4[0.4])):
-        print(f'{NOME[i]}, X {nome}: ' + '; '.join(f'VCPL {p.v4}: {TX_64[i] * MHZ + x(p):.0f}, {100 * (1 - (L + TX_64[i] * MHZ + x(p)) / p.v4):.0f} %' for p in P64))
+        print(f'{NOME[i]}, X {nome}: ' + '; '.join(f'VCPL {p.v4}: {TX_64[i] * MHZ + x(p) + 1e-6:.0f}, {100 * (1 - (L + TX_64[i] * MHZ + x(p)) / p.v4):.0f} %' for p in P64))
 
 print('2. Rocket 64 core, 250 MHz: kHz')
 for p, i in sorted(CASI, key=lambda z: z[1]):
@@ -168,7 +168,7 @@ for nome, s, meta in (('macchina di oggi', SCAMBIO_OGGI, 1), ('16 parole per pas
     print(f'{nome}: A {margini(a(p, tx) for p in pp)}; ' + '; '.join(f'B q {100 * q:.0f} {margini(b(p, tx, q) for p in pp)}' for q in (0.2, 0.4, 0.6))
           + ''.join(f'; C d {100 * d:.0f} q {100 * q:.0f} {margini(c(p, tx, q, d) for p in pp)}' for d in (0.0, 0.2) for q in (0.4, 0.6)) + f'; C con V = 2 {margini(c2(p, tx) for p in pp)}')
 
-print('4c. La regola: R = C/B su lr10, 266 e 320 core, pesante, A2 toglie, il più basso fra i quattro programmi')
+print('4c. La regola: R = C/B su lr10, 266 e 320 core, pesante, A2 toglie, il più basso fra i sei programmi')
 
 
 def regola(q, d, cresce, **altro):
