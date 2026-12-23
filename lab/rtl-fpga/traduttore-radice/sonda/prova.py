@@ -116,7 +116,10 @@ def undefined_reference(run_all, folder, results):
     for path, line, what in errors:
         for q in glob.glob(os.path.join(folder, "c", "**", os.path.basename(path)), recursive=True):
             with open(q) as g:
-                near = "".join(g.readlines()[max(0, int(line) - 12):int(line)])
+                lines = g.readlines()[:int(line)]
+            start = len(lines) - 1   # from the beginning of the statement that holds the shift, which can take many lines
+            while start > 0 and not lines[start - 1].rstrip().endswith((";", "{", "}")): start -= 1
+            near = "".join(lines[start:])
             if any(re.search(r"__DOT__" + re.escape(n.replace(".", "__DOT__")) + r"\b", near) for n in names):
                 return " RIFERIMENTO INDEFINITO: " + what
     return ""

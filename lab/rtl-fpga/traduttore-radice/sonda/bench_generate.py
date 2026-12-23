@@ -5,17 +5,23 @@ import re
 
 NAME = "const std::string nome = vpi_get_str(vpiFullName, h);"   # parameters are not state, and a real one stops Verilator's VPI
 OLD = "vpi_iterate(vpiModule, modulo)"
+VISIT = "scorri(h, out);"   # an interface passed through a modport lists itself among its own scopes: without this the visit never ends
+ONCE = """static std::vector<std::string> open_scopes;
+            const std::string scope = vpi_get_str(vpiFullName, h);
+            if (std::find(open_scopes.begin(), open_scopes.end(), scope) == open_scopes.end()) {
+                open_scopes.push_back(scope); scorri(h, out); open_scopes.pop_back();
+            }"""
 
 
 def library(original, folder):
     """path of the changed copy of vlib.cpp"""
     with open(original) as h:
         text = h.read()
-    if text.count(OLD) != 1 or text.count(NAME) != 1:
+    if text.count(OLD) != 1 or text.count(NAME) != 1 or text.count(VISIT) != 1:
         raise ValueError("vlib.cpp has changed: the visit of the modules is not where it was")
     path = os.path.join(folder, "vlib_generate.cpp")
     with open(path, "w") as h:
-        h.write(text.replace(OLD, "vpi_iterate(vpiInternalScope, modulo)").replace(NAME, "if (vpi_get(vpiType, h) == vpiRealVar || vpi_get(vpiType, h) == vpiParameter) { vpi_release_handle(h); continue; }\n            " + NAME))
+        h.write("#include <algorithm>\n#include <string>\n#include <vector>\n" + text.replace(VISIT, ONCE).replace(OLD, "vpi_iterate(vpiInternalScope, modulo)").replace(NAME, "if (vpi_get(vpiType, h) == vpiRealVar || vpi_get(vpiType, h) == vpiParameter) { vpi_release_handle(h); continue; }\n            " + NAME))
     return path
 
 

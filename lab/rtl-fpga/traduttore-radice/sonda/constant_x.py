@@ -7,7 +7,7 @@ X = re.compile(r"['?](?:s?[bodh][0-9a-f_]*[xz]|[xz]$)", re.I)   # Verilator writ
 TYPES = {"BASICDTYPE", "REFDTYPE", "PACKARRAYDTYPE", "UNPACKARRAYDTYPE", "ENUMDTYPE", "STRUCTDTYPE", "UNIONDTYPE", "RANGE", "PARAMTYPEDTYPE", "MEMBERDTYPE", "BRACKETARRAYDTYPE", "CONSTDTYPE"}
 TWO_STATES = {"byte", "shortint", "int", "longint", "bit"}
 BINARY = {"ADD": lambda a, b: a + b, "SUB": lambda a, b: a - b, "MUL": lambda a, b: a * b, "MULS": lambda a, b: a * b, "DIV": lambda a, b: a // b if b else None, "DIVS": lambda a, b: a // b if b else None,
-          "MODDIV": lambda a, b: a % b if b else None, "MODDIVS": lambda a, b: a % b if b else None, "SHIFTL": lambda a, b: a << b if b < 999 else None, "SHIFTR": lambda a, b: a >> b, "POW": lambda a, b: a ** b if 0 <= b < 999 else None,
+          "MODDIV": lambda a, b: a % b if b else None, "MODDIVS": lambda a, b: a % b if b else None, "SHIFTL": lambda a, b: a << b if 0 <= b < 999 else None, "SHIFTR": lambda a, b: a >> b if b >= 0 else None, "POW": lambda a, b: a ** b if 0 <= b < 999 else None,
           "GT": lambda a, b: a > b, "LT": lambda a, b: a < b, "GTE": lambda a, b: a >= b, "LTE": lambda a, b: a <= b, "EQ": lambda a, b: a == b, "NEQ": lambda a, b: a != b, "LOGAND": lambda a, b: bool(a and b), "LOGOR": lambda a, b: bool(a or b)}
 
 

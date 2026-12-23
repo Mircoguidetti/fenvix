@@ -2,11 +2,13 @@
 1. indici variabili di vettori e memorie: la catena di conti che circt fa sull'indice si rifa alla larghezza e con il segno di Verilator;
 2. blocchi always @(*) che Verilator ha tolto (nessuna variabile letta): si tolgono, copia per copia del modulo."""
 import glob, json, os, random, re, shutil, subprocess, sys, tempfile
+from collections import Counter
 from radice import Errore, esegui, S, CB
 import case_items
 import constant_x
 import four_state
 import initial_values
+import real_values
 
 LOC = re.compile(r'^(#loc\d+) = loc\("(?:[^"\\]|\\.)*":(\d+):(\d+)(?: to (?:(\d+))?:(\d+))?\)$')
 RIGA = re.compile(r'^\s*(?:(%\S+)(?::\d+)? = )?([\w.]+)\s?(.*?)(?: loc\((#loc\d+)\))?$')
@@ -33,6 +35,8 @@ def pos(n):
     m = re.match(r"\w+,(\d+):(\d+)", n.get("loc", "")); return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
 
 
+X_SOURCE = re.compile(r"'\s*(?:[sS]?[bodhBODH]\s*[\da-fA-F_]*)?[xXzZ?]|[/%]|(?<![$.\w])[A-Za-z_]\w*\s*\(")   # x or z digits, a division, a function; the other x constants (the start of $onehot, of an enum) circt makes by itself
+STREAM = re.compile(r"(\{\s*)(?:<<|>>)")
 GATE = re.compile(r"\b(?:bufif[01]|notif[01]|r?[npc]mos)\b[^;]*$")   # tri-state gates: circt writes their x and z by itself
 LITERAL = re.compile(r"[A-Za-z_][\w$]*(?:(?:::|\.)[A-Za-z_][\w$]*)*|(?:\d[\d_]*\s*)?'\s*[sS]?[bodhBODH]\s*[\w?]+|'[01xzXZ]|\d[\d_]*")
 # operations on integers that Verilator folds when every operand is a constant
@@ -48,12 +52,30 @@ def const_bits(n, w):
     b = (m.group(5) or m.group(6)).upper(); return "0" * (w - len(b)) + b if len(b) <= w else None
 
 
-def same_variable(n):
-    """True when both operands are the same whole variable, looking through extensions."""
-    def base(x):
+def same_operands(n):
+    """True when the two operands of a division are written the same way, looking through extensions."""
+    def key(x):
         while x.get("type") in ("EXTEND", "EXTENDS"): x = x["lhsp"][0]
-        return x.get("varp") if x.get("type") == "VARREF" else None
-    a, b = base(n["lhsp"][0]), base(n["rhsp"][0]); return a is not None and a == b
+        return (x.get("type"), x.get("name"), x.get("varp"), *(key(y) for v in x.values() if isinstance(v, list) for y in v if isinstance(y, dict)))
+    return key(n["lhsp"][0]) == key(n["rhsp"][0])
+
+
+def divisions_left(T, top):
+    """places of the divisions that are still there in the last tree of Verilator, with the options of the reference model. Verilator writes 1 for
+    x / x (V3Const.cpp:4512), so for x = 0 the result is 1 and not 0, but only where the two operands are still the same variable when it looks"""
+    d = tempfile.mkdtemp(prefix="div_"); found = set()
+    try:
+        esegui([S + "/inst/bin/verilator", "--cc", "--dumpi-tree-json", "3", "-Wno-fatal", "-Wno-lint", "-Wno-style", "--no-timing", "--quiet", "--no-assert", "--public-flat-rw",
+                "--x-initial", "0", "--x-assign", "0", "--top-module", top, "--prefix", "Vt", "-Mdir", d, T])
+        todo = [json.load(open(d + "/Vt_990_final.tree.json"))]
+    finally: shutil.rmtree(d, ignore_errors=True)
+    while todo:
+        x = todo.pop()
+        if isinstance(x, dict):
+            if x.get("type") in ("DIV", "DIVS"): found.add(pos(x))
+            todo.extend(v for v in x.values() if isinstance(v, (dict, list)))
+        elif isinstance(x, list): todo.extend(x)
+    return found
 
 
 def leggi(albero):
@@ -75,7 +97,7 @@ def leggi(albero):
                 if q.get("type") == "CONST": x["type"] = "CONST"; x["name"] = q["name"]; x["dtypep"] = q["dtypep"]
     mod = {}
     for m in albero["modulesp"]:
-        r = {"sel": {}, "alw": {}, "ist": {}, "parola": {}, "est": {}, "pot": {}, "div": {}, "con": {}, "orig": m.get("origName")}
+        r = {"sel": {}, "alw": {}, "ist": {}, "parola": {}, "est": {}, "pot": {}, "div": {}, "con": {}, "left": {}, "orig": m.get("origName")}
         def v(n, p):
             if isinstance(n, list):
                 for x in n: v(x, p)
@@ -88,7 +110,10 @@ def leggi(albero):
             t = t or ""
             if t in ("EXTEND", "EXTENDS"): r["est"].setdefault(pos(n), []).append((t, n["lhsp"][0], n))
             if t == "CONST": r["con"].setdefault(pos(n), []).append(n)
-            if t in ("DIV", "DIVS"): r["div"].setdefault(pos(n), []).append(same_variable(n))
+            if t == "SHIFTL":   # Verilator moves a stream to the left of a wider destination, but not in the port of an instance or the argument of a function
+                x = n["lhsp"][0]; x = x["lhsp"][0] if x.get("type") == "EXTEND" else x
+                if x.get("type") in ("STREAML", "STREAMR") and pos(x) == pos(n): r["left"].setdefault(pos(n), []).append(n)
+            if t in ("DIV", "DIVS"): r["div"].setdefault(pos(n), []).append((same_operands(n), n["dtypep"]))
             if t.startswith("POW"): r["pot"].setdefault(pos(n), []).append(n["rhsp"][0])
             if t == "CELL": r["ist"].setdefault(pos(n), []).append(ad.get(n.get("modp"), {}).get("name"))
             for x in n.values():
@@ -555,6 +580,32 @@ def controlla_dubbie(testo, dubbie, viste, mw, tw):
     return "\n".join(righe)
 
 
+def without_unused_functions(lines):
+    """functions that only computed parameters: circt-verilog keeps them in the text, but nobody calls them any more"""
+    while True:
+        calls = Counter(x for l in lines for x in re.findall(r'@(?:"[^"]*"|[\w$.]+)', l)); out, end = [], None
+        for l in lines:
+            if end is not None:
+                if l.startswith(end): end = None
+                continue
+            m = re.match(r'(\s*)func\.func private (@(?:"[^"]*"|[\w$.]+))\(.*\{$', l)
+            if m and calls[m.group(2)] == 1: end = m.group(1) + "}"; continue
+            out.append(l)
+        if len(out) == len(lines): return out
+        lines = out
+
+
+def stream_targets(tw):
+    """{<<3{t}} = d: circt-verilog cuts t in slices, Verilator and the standard cut d; the same bits only when the slices are whole. {>>{t}} = d with a wider d: Verilator takes the left part"""
+    for n in list(tw.ad.values()):
+        if not (n.get("type") or "").startswith("ASSIGN") or not n.get("lhsp"): continue
+        s = n["lhsp"][0]
+        if s.get("type") not in ("STREAML", "STREAMR"): continue
+        to, value = tw(s["lhsp"][0])[0], tw(n["rhsp"][0])[0]; size = const_bits(s["rhsp"][0], 32) if s["rhsp"][0].get("type") == "CONST" else None
+        if to is None or value is None or not size or set(size) - {"0", "1"} or (to % int(size, 2) if s["type"] == "STREAML" else value > to):
+            raise Errore(f"stream on the left side at line {pos(s)[0]}: slices that do not fill it, or a wider value")
+
+
 def applica(mlir, T, top, info):
     """il testo di circt-verilog --import-only con indici, estensioni, potenze e blocchi tolti come li fa Verilator"""
     prima = sys.getrecursionlimit(); sys.setrecursionlimit(200000)   # alberi di Verilator molto profondi (else if in fila)
@@ -566,6 +617,7 @@ def applica_(mlir, T, top, info):
     testo = open(T).read().split("\n"); w, c, first = alberi(T, top); (mw, tw), (mc, _) = leggi(w), leggi(c)
     try: x_names = constant_x.check(first, w)
     except constant_x.Doubt as e: raise Errore(f"constant at line {e.args[0]}: {e.args[1]}; Verilator and circt-verilog give it different values") from None
+    stream_targets(tw)
     loc = {}
     for l in mlir.split("\n"):
         m = LOC.match(l)
@@ -573,7 +625,7 @@ def applica_(mlir, T, top, info):
     # (* nome = "testo" *) nel sorgente: circt li stampa e poi non li rilegge; non cambiano nessun valore
     at = r'sv\.attributes = \[(?:"(?:[^"\\]|\\.)*"|[^\]"])*\]'
     mlir = re.sub(r"(?<=\{)" + at + r", |, " + at + r"(?=[,}])| attributes \{" + at + r"\}| \{" + at + r"\}", "", mlir)
-    righe = mlir.split("\n")
+    righe = without_unused_functions(mlir.split("\n"))
     # circt stampa costanti che non stanno nel tipo ("2 : l1") quando porta un indice stretto alla base del vettore, e poi non le
     # rilegge. Quel conto e' alla posizione dell'accesso e si rifa' piu' sotto: qui la costante si riduce al tipo solo per rileggerla
     accessi = {m.group(1) for l in righe for m in [re.search(r" = moore\.dyn_extract.* loc\((#loc\d+)\)$", l)] if m}
@@ -605,7 +657,7 @@ def applica_(mlir, T, top, info):
                 else: raise Errore(f"istanza alla riga {p[0]}: {len(xs)} copie per circt e {len(ys)} per Verilator")
             coda += zip(xs, ys)
     out, corr, defs, visti = [], None, {}, {}
-    posti, dubbie, viste, costanti, costanti_larghe, cval, cyield = Posti(testo, loc), [], set(), {}, {}, {}, {}   # cval: value of every constant expression
+    posti, dubbie, viste, costanti, costanti_larghe, cval, cyield, reals, chosen = Posti(testo, loc), [], set(), {}, {}, {}, {}, {}, {}   # cval: value of every constant expression
     def estensione(punti, wf, wt):
         """che cosa fa Verilator (EXTEND o EXTENDS) al primo punto dove allarga un valore di wf bit, in tutte le copie del modulo"""
         ms = coppie.get(corr) if corr else None
@@ -630,7 +682,7 @@ def applica_(mlir, T, top, info):
                 if ms or here: found |= here or {None}
             if len(found) == 1 and None not in found: return found.pop()
         return None
-    n_idx = n_alw = n_est = n_mem = n_scr = n_sal = n_pot = 0; scritte = set(); guardie, rami, corpi, pila = {}, {}, {}, []; sicure = set(); curate = set(); salta = None; k = 0
+    left = None; n_idx = n_alw = n_est = n_mem = n_scr = n_sal = n_pot = 0; scritte = set(); guardie, rami, corpi, pila = {}, {}, {}, []; sicure = set(); curate = set(); salta = None; k = 0
     def nodi(tab, p):
         """nodi di Verilator alla posizione, uno per copia di generate; tutte le copie di modulo devono dire lo stesso"""
         ms = coppie.get(corr) if corr else None
@@ -642,7 +694,7 @@ def applica_(mlir, T, top, info):
             if re.match(re.escape(salta) + r"\}", l): salta = None
             continue
         m = re.match(r"\s*(?:moore\.module (?:private )?@(\S+?)\(|(func\.func))", l)
-        if m: corr = m.group(1).strip('"') if m.group(1) else None; defs, visti = {}, {}; costanti, costanti_larghe = {}, {}; cval.clear(); cyield.clear(); guardie, rami, corpi, pila = {}, {}, {}, []; sicure = set(); out.append(l); continue
+        if m: corr = m.group(1).strip('"') if m.group(1) else None; defs, visti = {}, {}; costanti, costanti_larghe = {}, {}; cval.clear(); cyield.clear(); chosen.clear(); guardie, rami, corpi, pila = {}, {}, {}, []; sicure = set(); out.append(l); continue
         m = re.match(r"(\s*)moore\.procedure always_comb \{$", l)
         if m:
             ind = m.group(1); j = next(q for q in range(k, len(righe)) if righe[q].startswith(ind + "}")); lo = re.search(r"loc\((#loc\d+)\)$", righe[j])
@@ -659,6 +711,10 @@ def applica_(mlir, T, top, info):
             if len(voti) > 1: raise Errore(f"always @(*) alla riga {p[0]}: tolto da Verilator solo in alcune copie dello stesso modulo di circt")
             if voti == {False}: salta = ind; n_alw += 1; continue
             out.append(l); continue
+        if chosen:
+            d_ = re.match(r"\s*(%[\w.$]+) = ", l)
+            if d_: chosen.pop(d_.group(1), None)   # the same name, used again somewhere else
+            l = re.sub(r"%[\w.$]+", lambda x: chosen.get(x.group(0), x.group(0)), l)
         m = RIGA.match(l)
         chiude = l.strip() == "}" or bool(re.match(r"\s*\} loc\(", l)); meta = bool(re.match(r"\s*\} \{$", l))
         if (chiude or meta) and pila and pila[-1]:
@@ -676,6 +732,10 @@ def applica_(mlir, T, top, info):
                     co, ys = cyield.pop(c_[0])   # constant condition, or the same constant on both sides
                     if len(ys) == 2 and co and co in "01" and ys[co == "0"]: cval[c_[0]] = ys[co == "0"]
                     elif len(ys) == 2 and ys[0] and ys[0] == ys[1]: cval[c_[0]] = ys[0]
+                    v = cval.get(c_[0])
+                    if v and four_state.has_x(v):   # (0 ? a : 4'bx): the x digits would be lost when circt-verilog turns the choice into gates; a constant keeps them
+                        n = "%chosen_" + c_[0][1:]; d_ = re.search(r"-> ([li])\d+", defs[c_[0]][1]).group(1); chosen[c_[0]] = n; cval[n] = v; defs[n] = ("moore.constant", four_state.show(v, d_), None)
+                        out.append(l); out.append(f"{n} = moore.constant {defs[n][1]}" + (f" loc({q.group(1)})" if q else "")); continue
         elif l.rstrip().endswith("{") and not meta: pila.append((m.group(1), len(out) + 1, None) if m and m.group(2) == "moore.conditional" else None)
         q = re.match(r"\s*moore\.yield (%[\w.$]+) : ", l)
         if q and pila and pila[-1]:
@@ -711,6 +771,23 @@ def applica_(mlir, T, top, info):
         if not m or not m.group(1): out.append(l); continue
         r, op, resto, lo = m.groups(); defs[r] = (op, resto, lo)
         cval.pop(r, None)
+        if op.endswith("_real") or op in ("moore.fneg", *("moore." + x for x in real_values.TWO)): reals[r] = real_values.compute(op, resto, reals, cval)
+        elif op == "moore.real_to_int":
+            L = loc.get(lo); v = reals.get(resto.split(" : ")[0].strip()); q = re.search(r"-> ([li])(\d+)$", resto)
+            v = None if v is None or not L or not q else real_values.to_integer(v, bool(re.search(r"\$rtoi\s*\(\s*$", "\n".join(testo[max(0, L[0] - 3):L[0] - 1] + [testo[L[0] - 1][:L[1] - 1]]))))
+            if v is None: raise Errore(f"real number turned into an integer at line {L[0] if L else '?'}: not a constant")
+            v %= 1 << int(q.group(2)); cval[r] = four_state.bits(v, int(q.group(2)))
+            defs[r] = ("moore.constant", four_state.show(cval[r], q.group(1)), lo); out.append(f"{r} = moore.constant {defs[r][1]}" + (f" loc({lo})" if lo else "")); continue
+        stream = STREAM.match("\n".join(testo[loc[lo][0] - 1:loc[lo][2]]), loc[lo][1] - 1) if op in ("moore.zext", "moore.sext", "moore.trunc") and lo in loc else None
+        if stream:
+            # {<<{d}} into a wider place: the bits go to the left and the zeros to the right; circt-verilog puts them the other way round
+            x, wf, wt = re.match(r"(%[\w$.]+) : [li](\d+) -> [li](\d+)$", resto).groups(); d_ = re.search(r"-> ([li])\d+$", resto).group(1)
+            before = stream.group(1).split("\n"); q = (loc[lo][0] + len(before) - 1, len(before[-1]) + (loc[lo][1] if len(before) == 1 else 1))
+            ms = [mm for mm in coppie.get(corr) or mw if mm in mw]; left = {any(tw(n)[0] == int(wt) for n in mw[mm]["left"].get(q, [])) for mm in ms}
+            if op != "moore.zext" or len(left) != 1: raise Errore(f"stream into a place of another width at line {loc[lo][0]}")
+            if left == {True}:
+                zeros = "%zeros_" + r[1:]; L_ = f" loc({lo})"; n_ = int(wt) - int(wf)
+                out.append(f"{zeros} = moore.constant 0 : {d_}{n_}{L_}"); out.append(f"{r} = moore.concat {x}, {zeros} : (!moore.{d_}{wf}, !moore.{d_}{n_}) -> {d_}{wt}{L_}"); defs[r] = ("moore.concat", f"{x}, {zeros} : (!moore.{d_}{wf}, !moore.{d_}{n_}) -> {d_}{wt}", lo); continue
         if op in FOLDS:
             cs = [cval.get(x) for x in re.findall(r"%[\w.$]+", resto.split(" : ")[0])]; d_, w_ = tipo_ris(op, resto); z = None
             if all(cs):
@@ -735,7 +812,7 @@ def applica_(mlir, T, top, info):
             elif L and cb:
                 # a cast or a function of constants, already computed by circt: with x digits the two programs disagree
                 here = "\n".join(testo[L[0] - 1:L[2]]); here = here[L[1] - 1:len(here) - len(testo[L[2] - 1]) + L[3] - 1]
-                if four_state.has_x(cb[0]) and not GATE.search(testo[L[0] - 1][:L[1] - 1]) and not re.fullmatch(r"[\s(]*(?:" + LITERAL.pattern + r")[\s)]*", here) or x_names.keys() & set(re.findall(r"[A-Za-z_]\w*", here)): raise Errore(f"constant with X inside a cast at line {L[0]} column {L[1]}: the value is not defined")
+                if four_state.has_x(cb[0]) and X_SOURCE.search(here) and not GATE.search(testo[L[0] - 1][:L[1] - 1]) and not re.fullmatch(r"[\s(]*(?:" + LITERAL.pattern + r")[\s)]*", here) or x_names.keys() & set(re.findall(r"[A-Za-z_]\w*", here)): raise Errore(f"constant with X inside a cast at line {L[0]} column {L[1]}: the value is not defined")
             if vb and any(x != y and x in "01" and y in "01" for x, y in zip(vb[0][-vb[1]:], cb[0][-vb[1]:])): vb = None   # not the same constant: 3'(5'sha) - b
             if vb:
                 vb = vb[0]
@@ -777,10 +854,12 @@ def applica_(mlir, T, top, info):
                 costanti[lo] = (v1, w_, v_)
             costanti["ultima"] = (lo, costanti[lo]); cval[r] = four_state.bits(costanti[lo][0], w_); out.append(l); continue
         if op in ("moore.divu", "moore.divs"):
-            # x / x: Verilator always writes 1 (V3Const.cpp:4512), even for x = 0, where the standard says X
             u = posti.di(r, defs); ms = coppie.get(corr) if corr else None
-            if {z for mm in (ms or mw) if u and mm in mw for z in mw[mm]["div"].get(u[0], [])} == {True}:
-                t_ = resto.rsplit(" : ", 1)[1]; defs[r] = ("moore.constant", f"1 : {t_}", lo); l = f"{r} = moore.constant {-1 if larg(t_) == 1 else 1} : {t_}" + (f" loc({lo})" if lo else "")
+            same = {z for mm in (ms or mw) if u and mm in mw for z in mw[mm]["div"].get(u[0], [])}
+            if any(s for s, _ in same):
+                if left is None: left = divisions_left(T, top)
+                if u[0] in left and len({z for mm in mw for z in mw[mm]["div"].get(u[0], [])}) > 1: raise Errore(f"division of a value by itself at line {u[0][0]}: it has more than one width")
+                if u[0] not in left: t_ = resto.rsplit(" : ", 1)[1]; defs[r] = ("moore.constant", f"1 : {t_}", lo); l = f"{r} = moore.constant {-1 if larg(t_) == 1 else 1} : {t_}" + (f" loc({lo})" if lo else "")
             out.append(l); continue
         if op in ("moore.powu", "moore.pows"):
             # x ** y: circt taglia y alla larghezza di x (4'd2 ** 5'd16 diventa 4'd2 ** 4'd0). Il conto si fa alla larghezza di y e si taglia dopo

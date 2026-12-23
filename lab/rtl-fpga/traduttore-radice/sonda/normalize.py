@@ -2,6 +2,8 @@
 The text keeps its lines; the reference model is always built from the customer's original files."""
 import re
 
+import unique_if
+
 TOKEN = re.compile(r'\s+|"(?:\\.|[^"\\])*"|\\\S+|[A-Za-z_][\w$]*|(?:\d[\d_]*\s*)?\'\s*[sS]?[bodhBODH]\s*[\w?]+|\'[01xzXZ]|\d[\w.]*|.', re.S)
 
 
@@ -54,4 +56,4 @@ def drop_line_directives(text):
 
 
 def single_text(text):
-    return separate_colon_plus(one_bit_parameters(drop_case_attributes(drop_line_directives(text))))
+    return separate_colon_plus(unique_if.explicit_check(one_bit_parameters(drop_case_attributes(drop_line_directives(text))), TOKEN))
