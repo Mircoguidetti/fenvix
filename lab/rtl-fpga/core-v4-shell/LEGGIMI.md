@@ -20,10 +20,10 @@ Prima `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054). Yosys 0.72 
 | --- | --- | --- |
 | `bash lint_f2.sh` | il top con i file veri di AWS | 10 s |
 | `python3 prove_cl4.py` | programmi veri attraverso OCL e PCIS, anello, comandi vietati, 8 × 8 | 3 min |
-| `python3 guasti_cl4.py` | guasti nell'adattatore, nell'anello e nella porta dell'host della macchina | @GCL@ |
+| `python3 guasti_cl4.py` | guasti nell'adattatore, nell'anello e nella porta dell'host della macchina | circa 15 min (in misura) |
 | `python3 fai_ponte.py --controlla` | il ponte è quello generato | 1 s |
 | `python3 prove_ponte.py` | le prove del ponte di P9 sul ponte nuovo, e i cicli di una chiamata da 4 e 8 KB | 1 min |
-| `python3 prove_ponte.py --guasti [--parte K/N]` | guasti nel ponte | @PONTE@ |
+| `python3 prove_ponte.py --guasti [--parte K/N]` | guasti nel ponte | circa 20 min in 3 parti (in misura) |
 | `python3 aws/prova_rapporti.py` | i pezzi e i conti di `rapporti.tcl`, con Vivado finto e i nomi veri | 5 s |
 | `python3 aws/fai_aws.py --controlla` | i comandi AWS sono quelli generati | 1 s |
 | `bash aws/test_aws_finto.sh` | i comandi, con `aws` finto | 20 s |

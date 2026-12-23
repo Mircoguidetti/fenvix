@@ -77,8 +77,8 @@ I conti di ogni prova si rileggono lanciandola; nessuno è copiato qui.
 | --- | --- | --- | --- |
 | `guasti4.py`, i guasti del core | 42 min (22/12, 167 guasti, da sola); 83 min (23/12, 170 guasti, con 2 processi e altre prove in corso) | sì, un guasto per volta: già in parallelo sui 4 core | 171 guasti, e ognuno ricompila il core per ogni taglia |
 | chip veri, `chip4.py` | PicoRV32 19 min, Rocket 7,5 min (22/12, da soli); 38 e 34 min (23/12, con altre prove in corso e più confronti dello stato) | no: un Vcycle dopo l'altro; i due insieme sì | 625.000 e 24.000 Vcycle, ognuno confrontato con l'interprete |
-| `prove_ponte.py --guasti` | @PONTE@ | sì, un guasto per volta (`--parte K/N`) | ogni guasto ricompila la CL di P9 e rifà 18 prove |
-| `guasti_cl4.py` | @GCL@ | sì, un guasto per volta: già in parallelo sui 4 core | ogni guasto ricompila la CL con Verilator |
+| `prove_ponte.py --guasti` | circa 20 min in 3 parti (in misura) | sì, un guasto per volta (`--parte K/N`) | ogni guasto ricompila la CL di P9 e rifà 18 prove |
+| `guasti_cl4.py` | circa 15 min (in misura) | sì, un guasto per volta: già in parallelo sui 4 core | ogni guasto ricompila la CL con Verilator |
 | `stima_yosys.py` | 6 min | sì, un pezzo per volta: già 2 insieme | la CL intera 2 × 2 da sola ne chiede 3 |
 | `test_macchina.sh` | 5 min | sì, per casi | copia il kit AWS vero |
 | `prove4.py` (2.022 casi), `prove_cl4.py` | 4-9 e 3 min, secondo le altre prove in corso | già in parallelo | molte compilazioni piccole |
@@ -119,6 +119,7 @@ Nel dubbio un percorso conta "solo v4", cioè contro la v4: per esempio la B avr
 - **I casi incerti li decide Claude con gstack**, con i numeri davanti; a Mirco si dice cosa si è deciso e perché.
 - **Il secondo numero è 140 MHz** (`PIANO-v4.md` passo 5): quello che serve per 3 volte Verilator con i numeri di oggi. Si confronta con il clock vero di questa v4, il più basso di S, oggi, scambio e host. Se la regola passa ma il clock è sotto
   140, si resta sulla v4 e si corregge il punto lento prima del resto del circuito (0 €). Con il compilatore finito quel numero scende (circa 110-116 MHz con il VCPL di adesso, STIMATO in `CONTROLLO-WEEKEND.md`): prima si rifà il conto.
+  3 volte vuol dire che il motore funziona; per andare in vendita ne servono 5,5 (Mirco, 23/12). Con lo stesso periodo servirebbero circa 257 MHz, più del tetto di 250: quella distanza la deve fare il compilatore, accorciando il periodo (VCPL).
 - **La porta dell'host non entra nella scelta:** la B l'avrebbe uguale. La riga della regola la stampa (`host=`) e `regola.py` la conta nel clock vero.
 - **"Sotto" per un percorso dalla consegna alle cassette, dal passo alla consegna, o fra raccolta e code:** conta contro la v4, ma anche la B ne avrebbe uno simile. `regola.py` lo ricorda: lì la correzione si fa comunque.
 - **I numeri valgono solo se il circuito è collegato tutto.** Se la corsa si ferma prima, o l'instradamento non riesce, i ritardi dei fili sono stime: la riga della regola finisce con "collegato tutto" o con "NON COLLEGATO TUTTO, numeri solo
