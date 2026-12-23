@@ -1,0 +1,14 @@
+cocotb, bench (mode 1)                 38.18 us/cycle
+cocotb, bench_falling                  25.28 us/cycle
+cocotb, bench, variable at 0           81.03 us/cycle
+cocotb, clock only                      4.30 us/cycle
+our Python alone                        1.80 us/cycle
+mode 1 minus our Python                36.38 us/cycle
+in front of the shell (mode 2)         46.44 us/cycle
+mode 2 minus mode 1                     8.26 us/cycle
+options of cocotb                       0.57 us/cycle
+lr10, round trip 0 / 2 / 10 us (ESTIMATED)
+cocotb, clock only                   2.79 / 2.65 / 2.23
+cocotb, bench_falling                2.17 / 2.11 / 1.87
+cocotb, bench (mode 1)               1.97 / 1.92 / 1.74
+cocotb, bench, variable at 0         1.61 / 1.59 / 1.49
