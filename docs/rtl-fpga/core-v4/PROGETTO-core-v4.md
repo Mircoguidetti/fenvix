@@ -43,7 +43,7 @@ Stessa pipeline della v2: emissione a t, registri a t + 1, ALU a t + 1, scrittur
 4. **Cassetta.** Una RAM da 2 · Cp parole da 16 bit per core. `XRCV` la legge allo stadio 1 ed entra nella pipeline allo stadio
    2, come una `LLD`. La scrive solo la consegna (o l'host da fermo).
 5. **`XSEND`.** Il valore va in una coda da XF = 512 parole. La v2 ha un buffer da 4.096 × 32 bit per core: STIMATO 4 BRAM36
-   contro mezza; cassetta compresa, 3 BRAM36 in meno per core. In cambio la macchina ha memorie nuove, una volta per FPGA:
+   (se Vivado lo mette nelle BRAM; Yosys lo mette nelle LUT, `CONFRONTO-D4-stime.md` §5) contro mezza; cassetta compresa, 3 BRAM36 in meno per core. In cambio la macchina ha memorie nuove, una volta per FPGA:
    raccolta 24, consegna 32, righe dei lotti in partenza e in arrivo 32, cioè 88 BRAM36 con le misure di partenza (STIMATO).
    Con 96 core il saldo è 200 BRAM36 in meno; con 9 core 61 in più. La tabella della consegna può scendere a 1.024 voci
    (8 invece di 32) se ogni parola va in un core solo **e le parole di una riga vanno in core diversi**: per la matrice di A2
@@ -181,7 +181,7 @@ il core con programmi veri, non a misurare la velocità.
 | --- | --- | --- |
 | Registri a due parti con F > 1 | 1 | `compila_v2.py` fa solo F = 1: mancano gli arrivi da altre FPGA |
 | `XRCV` nel calendario al posto degli scambi a fine Vcycle | 2 | nodi nuovi, con una scadenza; un ingresso per core e poi `SEND` |
-| Divisione in lotti, ordine delle voci (quello degli `XSEND`, §2.1) e scelta delle scadenze (voce B del piano, V = 1) | 3 | prima i valori per altre FPGA, poi quelli locali; X = trasporto (890-1.878 cicli) + scambio dentro la macchina + DP + agenda. Con la matrice di A2 (8 FPGA, 96 core) lo scambio dentro la macchina è 381 cicli con gli `XSEND` sparsi e 787-788 se partono tutti insieme (MISURATO sull'RTL, `scambio_a2.py`; il conto del caricatore, che è un limite alto e comprende DP e agenda, dà 692 e 1.228). Si prova da 1.250 a 3.150 cicli (890 + 381 e 1.878 + 1.228, arrotondati) e l'X giusto per ogni programma lo dà `scambio_massimo` |
+| Divisione in lotti, ordine delle voci (quello degli `XSEND`, §2.1) e scelta delle scadenze (voce B del piano, V = 1) | 3 | prima i valori per altre FPGA, poi quelli locali; X = trasporto (890-1.878 cicli) + scambio dentro la macchina + DP + agenda. Con la matrice di A2 (8 FPGA, 96 core) lo scambio dentro la macchina è 381 cicli con gli `XSEND` sparsi e 787-788 se partono tutti insieme (MISURATO sull'RTL, `scambio_a2.py`; il conto del caricatore, che è un limite alto e comprende DP e agenda, dà 692 e 1.228), ma lì i core di arrivo sono a caso. Con quelli veri è 1.128-1.841 (un programma), e 749-1.915 (sei programmi) se di uno stesso lotto un core riceve al più 16 valori e gli altri arrivano con un `SEND` (`conti-d4/scambio_vero.txt`): la divisione in lotti deve farlo. Si prova da 1.650 a 4.300 cicli (890 + 749 e 1.878 + 2.390, arrotondati) e l'X giusto per ogni programma lo dà `scambio_massimo` |
 | Costanti a zero, uscite riscritte, mappa, `lotti` nel file | 1 | regole di ISA §2.5 e §8 |
 | Prove su PicoRV32 e Rocket con 2-8 FPGA, gstack e revisore | 3 | |
 | **Totale** | **10** | 0 €; lo schedule con V = 2 (5 + 2 g, `PIANO-v4.md`) è a parte |

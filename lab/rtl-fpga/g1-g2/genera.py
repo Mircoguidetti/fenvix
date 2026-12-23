@@ -375,26 +375,58 @@ def _decl(w, segno=False, intervallo=None):
     return ('signed ' if segno else '') + rng
 
 
-DIRETTIVA = re.compile(r'^\s*`(timescale|default_nettype|unconnected_drive|nounconnected_drive|resetall|celldefine|'
-                       r'endcelldefine)\b.*$', re.MULTILINE)
+APRE = ('module', 'macromodule', 'interface', 'program', 'package', 'class', 'checker', 'primitive', 'config')
+PEZZO_TEMPO = re.compile(r'"(?:\\.|[^"\\\n])*"|(?P<dir>^[ \t]*`(?:timescale|default_nettype|unconnected_drive|'
+                         r'nounconnected_drive|resetall|celldefine|endcelldefine)\b.*$)|'
+                         r'(?P<apre>(?:^|(?<=;))\s*(?:' + '|'.join(APRE) + r')\b(?:\s+(?:static|automatic))?\s*'
+                         r'(?P<nome>[A-Za-z_][A-Za-z0-9_$]*)?)|'
+                         r'(?P<chiude>\bend(?:' + '|'.join(APRE) + r')\b)|(?P<tempo>\btime(?:unit|precision)\b[^;]*;)',
+                         re.MULTILINE)
 
 
-def direttive_da_verilog(file_v):
-    """-> (ultimo `timescale` dei file del chip o None, righe da mettere dopo il modulo del guscio). Le direttive e i
+def direttive_da_verilog(file_v, top=None):
+    """-> (righe da mettere in testa al guscio, righe da mettere dopo il modulo del guscio). Le direttive e i
     `define` di un file valgono anche per i file compilati dopo (IEEE 1800 §22.5.1, §22.7): un banco senza `timescale`
     dopo il chip prende quello del chip, un `ifdef del banco vede le macro del chip. Il guscio le ripete, nello stesso
     ordine, così il banco dopo il guscio vede lo stesso (revisore esterno del giro 14, ALTO: `#5` diventava 5 ps e il
     chip faceva 12 cicli, il guscio 12.000). Si leggono con il preprocessore di Verilator (`-E`, gli `include` già dentro);
-    i `define` sono quelli che restano alla fine dei file (`--dump-defines`) meno quelli che Verilator ha già da solo."""
+    i `define` sono quelli che restano alla fine dei file (`--dump-defines`) meno quelli che Verilator ha già da solo.
+    Anche `timeunit` e `timeprecision` fuori da un modulo valgono per i file dopo (IEEE 1800 §3.14.2.3; revisore esterno
+    del giro 15, ALTO: lo stesso effetto con la forma SystemVerilog): vanno nella stessa lista, al loro posto. In testa
+    vanno il `timescale e l'`unconnected_drive che valgono dove comincia il modulo del chip (contano anche per il chip
+    stesso: revisore esterno del giro 15, BASSO, un ingresso scollegato tirato a 1 nel chip e a 0 nel guscio) e i
+    `timeunit`/`timeprecision` fuori dai moduli scritti prima."""
     verilator = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'inst', 'bin', 'verilator')
     def pre(*arg):
-        r = subprocess.run([verilator, '-E', '-P', *arg], capture_output=True, text=True)
+        r = subprocess.run([verilator, '-E', '-P', '-Wno-fatal', *arg], capture_output=True, text=True)
         if r.returncode:
             raise ErroreGuscio(f'Verilator -E (direttive del chip) si è fermato: {r.stderr[-500:]}')
         return r.stdout
     testo = pre(*file_v)
-    righe = [m.group(0).strip() for m in DIRETTIVA.finditer(testo)]
-    scale = [x for x in righe if x.startswith('`timescale')]
+    righe, prima, scala, spinta, fondo, visto = [], [], None, None, 0, False
+    for m in PEZZO_TEMPO.finditer(testo):
+        if m.group('dir'):
+            x = m.group('dir').strip()
+            righe.append(x)
+            if not visto:
+                if x.startswith('`timescale'):
+                    scala = x
+                elif x.startswith(('`unconnected_drive', '`nounconnected_drive')):
+                    spinta = x if x.startswith('`unconnected') else None
+                elif x.startswith('`resetall'):
+                    scala, spinta = None, None
+        elif m.group('apre'):
+            if fondo == 0 and top is not None and m.group('nome') == top and \
+                    re.match(r'\s*(?:module|macromodule)\b', m.group('apre')):
+                visto = True
+            fondo += 1
+        elif m.group('chiude'):
+            fondo = max(fondo - 1, 0)
+        elif m.group('tempo') and fondo == 0:
+            righe.append(m.group('tempo').strip())
+            if not visto:
+                prima.append(m.group('tempo').strip())
+    prima = [x for x in (scala, spinta) if x] + prima
     with tempfile.TemporaryDirectory() as d:
         vuoto = os.path.join(d, 'vuoto.v')
         open(vuoto, 'w').write('\n')
@@ -412,11 +444,11 @@ def direttive_da_verilog(file_v):
         return out
     gia = set(macro(base))
     definite = [m for m in macro(fine) if m not in gia]
-    return (scale[-1] if scale else None), righe + definite
+    return prima, righe + definite
 
 
 def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=(), accettati=(), confronto='',
-             direttive=None):
+             direttive=None, case_tenuti=()):
     passati = [(n, w) for n, w, x in ingressi if x]
     reg_out = [(n, w) for n, w, t, _v in uscite if t == 'reg']
     # anche le uscite costanti sono `reg` con il valore nella dichiarazione, controllate a ogni fronte come quelle a
@@ -455,16 +487,17 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
         r.append(f'// Ingressi che il programma del motore non usa (valore non passato): {", ".join(non_passati)}')
     for m in accettati:   # --accetta-rapporto: il guscio può andare diverso dal chip qui (revisore esterno del giro 8)
         r.append(f'// ATTENZIONE, accettato con --accetta-rapporto: {m}')
+    for m in case_tenuti:
+        r.append(f'// ATTENZIONE: {m}')
     r.append(f'// Confronto del chip in Verilator con il suo FNX-IR prima di scrivere il guscio: {confronto}')
-    scala, dopo = direttive if direttive is not None else (None, [])
+    prima, dopo = direttive if direttive is not None else ([], [])
     if direttive is None:
         r.append('// Direttive e `define del file del chip: non lette (senza --verilog); un banco che le eredita dal file '
                  'del chip qui non le trova')
     elif dopo:
         r.append('// Il `timescale, le direttive e i `define del file del chip sono ripetuti alla fine, così valgono per i '
                  'file compilati dopo come con il chip')
-    if scala:
-        r.insert(0, scala)
+    r = list(prima) + r
     # gli argomenti delle funzioni DPI si chiamano come le porte: il chandle si chiama fnx_g (i nomi fnx_ sono
     # vietati alle porte), così una porta `g` non si scontra (revisore esterno del giro 1)
     r += [f'module {top} (', ',\n'.join(decl_porte), ');',
@@ -575,6 +608,12 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
     if not NOME_OK.match(top) or RISERVATI.match(top):
         raise ErroreGuscio(f'nome del chip {top}: il guscio generato non lo sa scrivere')
     accettati = controlla_rapporto(rapporto or {}, accetta, albero or ())
+    tenuti = (rapporto or {}).get('attributi_case_tenuti')
+    # senza `full_case`/`parallel_case` il convertitore si ferma: si tengono, e lo si scrive (giro 15)
+    case_tenuti = [f'{tenuti[0]} `full_case`/`parallel_case` tenuti negli attributi, perché senza il convertitore si '
+                   f'ferma ({tenuti[1][:160]}): dove nessuna voce di quei case vale, il motore fa come la sintesi '
+                   f'(l\'ultima voce) e il simulatore no (tiene il valore di prima); il confronto a ingressi a caso '
+                   f'lo prova ma non arriva a uno stato raro'] if tenuti else []
     ingressi, uscite = classifica(f, set(senza))
     try:
         esito_confronto = confronto() if callable(confronto) else (confronto or 'non fatto (senza --verilog)')
@@ -605,7 +644,7 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
     fnxm = os.path.abspath(fnxm)
     with open(os.path.join(cartella, f'guscio_{top}.sv'), 'w') as fh:
         fh.write(testo_sv(top, f.clock, ingressi, uscite, fnxm, sha, porte_v, inizi, set(bloccanti or ()), accettati,
-                        esito_confronto, direttive))
+                        esito_confronto, direttive, case_tenuti))
     with open(os.path.join(cartella, f'guscio_{top}.cpp'), 'w') as fh:
         fh.write(testo_cpp(top, ingressi, uscite, sha))
     res = [f'chip {top}: clock {f.clock}, F = {F}, k = {info.get("k")}, VCPL {info.get("vcpl")}, core {len(p.core)}, '
@@ -618,14 +657,18 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
            (f'uscite che cambiano con = nel chip (e nel guscio): {sorted(set(bloccanti) & {u[0] for u in uscite if u[2] == "reg"})}'
             if bloccanti is not None else 'uscite che cambiano con = nel chip: non si sa senza --verilog (nel guscio tutte '
             'con <=; revisore esterno del giro 6)'),
-           'rapporto del convertitore: ' + ('letto' if rapporto is not None else 'non c\'è, il FNX-IR viene da --fnx (il '
+           'rapporto del convertitore: ' + (f'letto (al convertitore il chip senza `full_case`/`parallel_case` negli '
+                                             f'attributi, che il simulatore ignora: '
+                                             f'{rapporto.get("senza_attributi_case", 0)} tolti)'
+                                             if rapporto is not None else 'non c\'è, il FNX-IR viene da --fnx (il '
                                              'convertitore non è passato di qui; revisori dei giri 8 e 9)') +
            '; controlli del sorgente (indici che possono uscire, unique e priority): ' +
            ('fatti' if bloccanti is not None else 'non fatti, senza --verilog') + '; ' +
-           ('niente che vada diverso' if not accettati else 'ACCETTATO con --accetta-rapporto: ' + '; '.join(accettati)),
+           ('niente che vada diverso' if not accettati else 'ACCETTATO con --accetta-rapporto: ' + '; '.join(accettati)) +
+           ''.join(f'; ATTENZIONE: {m}' for m in case_tenuti),
            f'confronto con Verilator a ingressi a caso: {esito_confronto}',
            ('direttive e `define del file del chip ripetuti nel guscio: ' +
-            (f'{direttive[0] or "nessun `timescale"}, {len(direttive[1])} righe dopo il modulo' if direttive is not None else
+            (f'in testa {"; ".join(direttive[0]) or "niente"}, {len(direttive[1])} righe dopo il modulo' if direttive is not None else
              'non letti, senza --verilog')),
            f'larghezze: {sorted({w for _n, w, _x in ingressi} | {u[1] for u in uscite})}',
            f'file .fnxm {fnxm}, sha256 {sha}']
@@ -664,7 +707,7 @@ def main():
         if f.nome != a.top:
             raise ErroreGuscio(f'il FNX-IR è del modulo {f.nome}, non di {a.top}')
         porte_v, bloccanti, albero = porte_da_verilog(a.verilog, a.top) if a.verilog else ({}, None, [])
-        direttive = direttive_da_verilog(a.verilog) if a.verilog else None
+        direttive = direttive_da_verilog(a.verilog, a.top) if a.verilog else None
         if not a.verilog:
             confronto = 'non fatto: senza --verilog non c\'è il chip da far girare in Verilator'
         elif a.senza_confronto:

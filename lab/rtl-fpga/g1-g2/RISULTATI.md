@@ -78,11 +78,11 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
 | `guscio_comune.cpp`, `.h` | G1, parte comune: apre un'istanza (motore + nomi), controlla lo sha256 del `.fnxm`, a ogni fronte scrive gli ingressi, fa un Vcycle, legge le uscite; X e Z contati (o fermata con `+FNXG_X_FERMA`) |
 | `genera.py` | G1: chip (Verilog o `.fnx`) -> `.fnxm`, `guscio_TOP.sv` (stesso nome e porte del chip), `guscio_TOP.cpp` (DPI-C del chip), resoconto |
 | `programma.py` | dal FNX-IR al `.fnxm` con compilatore e motore della fase 2 (stessa strada di `prepara_pico.py` di G0) |
-| `chip/largo.v`, `chip/gerarchia.v`, `chip/segno.v`, `chip/vecchio.v`, `chip/tipi.v`, `chip/pos.v`, `chip/bl.v`, `chip/bl_corpo.v`, `chip/bl_sempre.v`, `chip/bl_ombra.v`, `chip/bl_funzione.sv`, `chip/bl_xref.sv`, `chip/ar.v`, `chip/ar_xref.v`, `chip/mem_fuori.v`, `chip/sva.sv`, `chip/bit_fuori.v`, `chip/unico.sv`, `chip/bit_dentro.v`, `chip/tagliato.v`, `chip/caso_pieno.v`, `chip/reset_ni.v`, `chip/reset_axi.v`, `chip/reset_lungo.v`, `chip/reset_quattro.v`, `chip/timer.v`, `chip/trappola.v`, `chip/scala.v`, `chip/generato.v` | chip di prova nostri: porte di 1-200 bit e memoria da 130 bit; nomi con il percorso; porte `signed`, un'uscita costante e una porta chiamata `g`; porte alla vecchia maniera; porte con un tipo con nome; porte in un altro ordine e un registro che il convertitore fa costante; un'uscita scritta con `=` (anche con il fronte nel corpo del blocco) e una variabile locale con il nome della porta; un'uscita scritta da una funzione e una scritta con il nome gerarchico (`bl.q = s`); un reset asincrono interno (anche con `ar.clk`, `ar.rst`); una memoria scritta con un indice più largo (avviso H6 del convertitore); un'asserzione concorrente nel chip; un bit di un vettore letto e scritto con un indice che può uscire; un `unique case`; indici variabili che non possono uscire; un indice già tagliato da Verilator; `(* full_case *)`; un reset `rst_ni`; un reset AXI `aresetn` con un secondo reset di verso opposto; registri in un `generate` |
+| `chip/largo.v`, `chip/gerarchia.v`, `chip/segno.v`, `chip/vecchio.v`, `chip/tipi.v`, `chip/pos.v`, `chip/bl.v`, `chip/bl_corpo.v`, `chip/bl_sempre.v`, `chip/bl_ombra.v`, `chip/bl_funzione.sv`, `chip/bl_xref.sv`, `chip/ar.v`, `chip/ar_xref.v`, `chip/mem_fuori.v`, `chip/sva.sv`, `chip/bit_fuori.v`, `chip/unico.sv`, `chip/bit_dentro.v`, `chip/tagliato.v`, `chip/caso_pieno.v`, `chip/reset_ni.v`, `chip/reset_axi.v`, `chip/reset_lungo.v`, `chip/reset_quattro.v`, `chip/timer.v`, `chip/trappola.v`, `chip/scala.v`, `chip/unita.sv`, `chip/spinta.v`, `chip/registro_fisso.v`, `chip/generato.v` | chip di prova nostri: porte di 1-200 bit e memoria da 130 bit; nomi con il percorso; porte `signed`, un'uscita costante e una porta chiamata `g`; porte alla vecchia maniera; porte con un tipo con nome; porte in un altro ordine e un registro che il convertitore fa costante; un'uscita scritta con `=` (anche con il fronte nel corpo del blocco) e una variabile locale con il nome della porta; un'uscita scritta da una funzione e una scritta con il nome gerarchico (`bl.q = s`); un reset asincrono interno (anche con `ar.clk`, `ar.rst`); una memoria scritta con un indice più largo (avviso H6 del convertitore); un'asserzione concorrente nel chip; un bit di un vettore letto e scritto con un indice che può uscire; un `unique case`; indici variabili che non possono uscire; un indice già tagliato da Verilator; `(* full_case *)`; un reset `rst_ni`; un reset AXI `aresetn` con un secondo reset di verso opposto; registri in un `generate` |
 | `prova_nomi.py` | prova di G2 (sotto) |
 | `prova_largo.sh`, `prova_largo_piu.sh`, `banco/tb_largo.sv`, `banco/tb_largo2.sv` | prove di G1 sul chip di prova |
 | `prova_segno.sh`, `banco/tb_segno.sv`, `banco/tb_strano.sv`, `banco/tb_amb.sv` | segno delle porte, uscita costante, porta `g`, nomi con caratteri speciali, registri `a.b` e `a/b` dietro il guscio (G1) |
-| `prova_vecchio.sh`, `banco/tb_vecchio.sv`, `banco/tb_tipi.sv`, `banco/tb_scrivi.sv`, `banco/tb_pos.sv`, `banco/tb_bl.sv`, `banco/tb_scala.sv` | porte alla vecchia maniera, intervalli `[0:7]` e `[8:1]`, segno solo in `reg signed`, valore iniziale al tempo 0 e 1, tipi con nome, `[0:0]`, uscita a registro scritta da fuori, porte collegate per posizione, uscita costante forzata da fuori, uscita scritta al tempo 0, uscita scritta con `=` che fa da clock (G1) |
+| `prova_vecchio.sh`, `banco/tb_vecchio.sv`, `banco/tb_tipi.sv`, `banco/tb_scrivi.sv`, `banco/tb_pos.sv`, `banco/tb_bl.sv`, `banco/tb_scala.sv`, `banco/tb_unita.sv`, `banco/tb_spinta.sv`, `banco/tb_registro.sv` | porte alla vecchia maniera, intervalli `[0:7]` e `[8:1]`, segno solo in `reg signed`, valore iniziale al tempo 0 e 1, tipi con nome, `[0:0]`, uscita a registro scritta da fuori, porte collegate per posizione, uscita costante forzata da fuori, uscita scritta al tempo 0, uscita scritta con `=` che fa da clock (G1) |
 | `prova_x.sh`, `prove/prova_x.cpp` | X, Z e bit sopra la larghezza sulle porte di ingresso, chiamando da C++ la funzione DPI-C generata (G1) |
 | `prova_pico.sh`, `banco/tb_pico_porte.sv`, `esadecimale.py` | prova di G1 su PicoRV32 con i banchi di G0 |
 | `prova_semi.py`, `risultati/semi.txt` | quante volte il confronto a ingressi a caso prende un guasto noto, cambiando il seme |
@@ -186,8 +186,19 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   e il motore no. Un `unique` o `priority` `case` con `default` e rami tutti costanti e diversi non può fallire e
   non ferma (revisore gstack del giro 10, MEDIO: è la forma che consiglia la guida di stile di lowRISC); `casez` e rami
   variabili sì. Gli attributi `(* full_case, parallel_case *)` Verilator non li controlla, ma CIRCT li usa come la
-  sintesi (con nessun caso vero prende l'ultimo: revisore esterno del giro 10, chip `00`, guscio `22`); nell'albero
-  di Verilator non ci sono, quindi li prende il confronto a ingressi a caso (`chip/caso_pieno.v`). Provato su tutti i
+  sintesi (con nessun caso vero prende l'ultimo: revisore esterno del giro 10, chip `00`, guscio `22`). Fino al giro
+  14 li prendeva solo il confronto a ingressi a caso, che però non arriva a un caso dietro un indirizzo fisso a 32 bit
+  (revisore esterno del giro 15, MEDIO: `chip/registro_fisso.v`, chip `00`, guscio `22`). Dal giro 15 `programma.py`
+  dà al convertitore una copia del file senza i nomi `full_case` e `parallel_case` negli attributi (stesse righe e
+  colonne, gli altri file della cartella collegati per gli `include`): sono indicazioni per la sintesi, che il
+  simulatore ignora, e così il motore fa come il simulatore. `chip/caso_pieno.v` e `chip/registro_fisso.v` ora danno
+  la traccia del chip; il resoconto dice quanti nomi sono stati tolti. Se un attributo così arriva da un `include` o
+  da una macro, `genera.py` si ferma con un messaggio. Se senza quei nomi il convertitore si ferma, si converte il
+  file vero e il resoconto e il modulo lo dicono con una riga "ATTENZIONE" (la differenza resta possibile, il
+  confronto a ingressi a caso la prova): è il caso di PicoRV32, dove `(* full_case *) case (mem_wordsize)` a 2 bit con
+  3 voci in un `always @*` per il simulatore è un latch, che il FNX-IR non ha ("operazione sconosciuta llhd.prb"), e
+  dove i 26 nomi restano (MISURATO, stesso `.fnxm` di prima, sha256 924658ef...). Il `// synopsys full_case` scritto come commento resta al
+  punto (b) qui sopra. Provato su tutti i
   chip dei revisori del giro 9 (fra 7981ade9 e 7453f5fa cambiano 22 chip su 105: quelli fermati in più, fra cui `u1`
   e `z5`, che davano già la traccia del chip; revisore gstack del giro 10) e su
   `chip/bit_fuori.v`, `chip/unico.sv` (fermati) e `chip/bit_dentro.v` (non fermato, traccia uguale al chip).
@@ -212,7 +223,11 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   fermano tutti e 8, `reset_lungo`, `timer` e `trappola`. Quanto spesso il confronto prende un guasto noto, cambiando
   il seme (`prova_semi.py`, `risultati/semi.txt`, MISURATO): con 2000 cicli `timer` 14 volte su 20, `trappola` 15 su
   20, `reset_lungo` 20 su 20; con 8000 cicli `timer` 10 su 10 e `trappola` 10 su 10. Per questo le corse sono
-  passate a 8000 cicli: PicoRV32 costa 130 s invece di 107 (MISURATO, `genera.py` intero). Con più di 3 reset le
+  passate a 8000 cicli: PicoRV32 costa 130 s invece di 107 (MISURATO, `genera.py` intero). Queste misure sono del giro
+  14, quando il guasto di `timer`, `trappola` e `reset_lungo` era un `(* full_case *)` (i chip di b9298e14); dal giro
+  15 l'attributo non va più al convertitore e il guasto dei chip dei reset è un bit letto con un indice di 4 bit su 8
+  (come `chip/tagliato.v`, quando `d[4]` = 1): si fermano tutti nella corsa attesa, le misure sui semi non sono
+  rifatte con il guasto nuovo. Con più di 3 reset le
   combinazioni erano 8 a caso, 6 diverse con 4 reset, e mancava `!rst_ni || !rst_aon_ni || !trst_ni || sw_rst_i`
   (revisore gstack del giro 13, BASSO). Prima si riconoscevano solo i nomi che cominciano con `rst`/`reset` e si facevano due corse, tutti alti e tutti
   bassi: un reset AXI `aresetn`, o due reset di verso opposto (`!rst_ni || sw_rst`), lasciavano il chip in reset e il
@@ -222,10 +237,11 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   prima differenza si ferma. Se il chip ha reset, ogni corsa parte con 6 cicli non confrontati con i reset a 0 e poi a
   1 (un reset in tutti e due i versi): senza, nella corsa con il verso sbagliato si confrontavano gli stati prima di
   ogni reset, che nel chip sono X, e PicoRV32 si fermava al ciclo 0 (`cpu_state` a 0 non è nessun caso del suo
-  `(* parallel_case, full_case *) case (cpu_state)`: Verilator non fa niente, il FNX-IR prende l'ultimo caso e mette
-  `set_mem_do_rdata` a 1; `g12r13/pico`). Quindi una differenza che c'è solo prima del primo reset (come questa di
-  PicoRV32) non si vede: un banco che non fa il reset all'inizio può vedere il guscio diverso dal chip. Prende tutti gli 11 chip dei revisori del giro 10 (indice con segno `sg2`, `sg3`, `sgw`, `sgm`; indice già
-  tagliato `o7`, `o8`, `o10`, `o11`; `full_case` `a5`, `a9`, `a10`: fermati fra il ciclo 0 e il 16) e passa sui chip
+  `(* parallel_case, full_case *) case (cpu_state)`: Verilator non fa niente, il FNX-IR prendeva l'ultimo caso e
+  metteva `set_mem_do_rdata` a 1; `g12r13/pico`; in PicoRV32 gli attributi restano, vedi sopra). Una differenza che c'è solo prima del primo reset non si vede: un banco che non fa il reset
+  all'inizio può vedere il guscio diverso dal chip. Prende tutti gli 11 chip dei revisori del giro 10 (indice con segno `sg2`, `sg3`, `sgw`, `sgm`; indice già
+  tagliato `o7`, `o8`, `o10`, `o11`; `full_case` `a5`, `a9`, `a10`: fermati fra il ciclo 0 e il 16; dal giro 15 i tre
+  `full_case` non hanno più la differenza: `genera.py` passa, con 1, 2 e 2 nomi tolti e 8000 cicli uguali, MISURATO) e passa sui chip
   normali (PicoRV32: cinque corse da 8000 cicli uguali, 142 registri e 1 memoria; i nostri chip: circa 20-25 s l'uno).
   Il resoconto dice anche, per ogni corsa, quanti bit-ciclo dello stato sono confrontati in modo stretto e quali nomi
   mai, perché X in Verilator (revisore gstack del giro 11, MEDIO). In PicoRV32 (`g14r1`, 8000 cicli): corsa a caso 39%
@@ -255,10 +271,17 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   quello del chip, e un suo `ifdef vede le macro del chip. Il guscio non li aveva: con il chip `#5` erano 5 ns e il
   banco faceva 12 cicli, con il guscio 5 ps e 12.000 cicli, senza avvisi. Ora `genera.py` li legge con il
   preprocessore di Verilator (`-E`, gli `include` già dentro; `--dump-defines` per le macro che restano alla fine dei
-  file, meno quelle che Verilator ha da solo) e li scrive nel guscio: l'ultimo `timescale` in cima, e dopo il modulo
-  le direttive (`timescale`, `default_nettype`, `unconnected_drive`, `resetall`, `celldefine`) nello stesso ordine e
-  i `define`. `chip/scala.v` con `banco/tb_scala.sv` compilato dopo dà la stessa riga con il chip e con il guscio
-  ("a 120ns d 61 q 62", 12 cicli). Limite: con il solo `--fnx` non ci sono i file del chip e non si leggono (scritto
+  file, meno quelle che Verilator ha da solo; con `-Wno-fatal`, così una macro ridefinita non ferma: revisore gstack
+  del giro 15, BASSO) e li scrive nel guscio. Dopo il modulo vanno le direttive (`timescale`, `default_nettype`,
+  `unconnected_drive`, `resetall`, `celldefine`) e i `timeunit`/`timeprecision` fuori dai moduli, nello stesso
+  ordine, e i `define`. In testa vanno il `timescale` e l'`unconnected_drive` che valgono dove comincia il modulo del
+  chip, e i `timeunit`/`timeprecision` fuori dai moduli scritti prima: contano anche per le porte del chip (revisore
+  esterno del giro 15: `timeunit 1ns;` fuori dal modulo, ALTO, il guscio faceva 12.000 cicli invece di 12;
+  `unconnected_drive pull1`, BASSO, un ingresso scollegato valeva 1 nel chip e 0 nel guscio). `chip/scala.v` con
+  `banco/tb_scala.sv` compilato dopo dà la stessa riga con il chip e con il guscio ("a 120ns d 61 q 62", 12 cicli);
+  lo stesso `chip/unita.sv` con `banco/tb_unita.sv` ("a 120ns d 41 q 42", 12 Vcycle) e `chip/spinta.v` con
+  `banco/tb_spinta.sv` ("d 41 q 41"). I moduli si riconoscono dalle parole `module`, `interface`, `package`, `class`
+  e simili all'inizio di un'istruzione: un `timeunit` dentro un modulo non si copia. Limite: con il solo `--fnx` non ci sono i file del chip e non si leggono (scritto
   nel modulo); un `define dato con `+define+` al banco vale per tutti e due ed è lo stesso.
 
 ## Prove (MISURATO, Xeon 2,8 GHz, 4 core)
@@ -331,7 +354,8 @@ funzione) e `chip/bl_xref.sv` (q scritta con `bl.q = s`) sono viste come `=` e d
 accettato il chip ma dice che nel motore può andare diverso"); `mem_fuori` con `--accetta-rapporto` fa il guscio con
 l'avviso nel resoconto e nel modulo. `chip/bit_fuori.v` (2 righe: lettura e scrittura) e `chip/unico.sv` fermano
 `genera.py` dall'albero di Verilator; `chip/bit_dentro.v` con `banco/tb_bit.sv` no, e dà la traccia del chip.
-`chip/tagliato.v` e `chip/caso_pieno.v` li ferma solo il confronto a ingressi a caso (ciclo 3 e ciclo 5); `bl_corpo.v`
+`chip/tagliato.v` lo ferma solo il confronto a ingressi a caso (ciclo 3); `chip/caso_pieno.v` dal giro 15 passa, con
+"2 tolti" nel resoconto; `bl_corpo.v`
 senza `--senza-confronto` si ferma perché il Verilator del confronto non si costruisce; i guscio di `vecchio`, `tipi`,
 `pos` e `bl` hanno "8000 cicli uguali" nel resoconto. `chip/reset_ni.v` (reset `rst_ni`, guasto dopo 15 cicli fuori
 dal reset) si ferma nella corsa "reset attivi bassi"; `chip/reset_axi.v` nella corsa "aresetn basso, sw_rst alto";
@@ -426,12 +450,21 @@ lo stesso guscio a mano (`g0-u0/RISULTATI.md` r. 106): la macchina oggi è più 
 | 12 | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 2 BASSO (`.../23-review-giro12.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 1 BASSO (`.../24-revisore-esterno-giro12.md`) | ALTO esterno, MEDIO gstack (stesso caso): i reset dei bus AXI (`aresetn`, `S_AXI_ARESETN`, `HRESETn`, `PRESETn`) non si riconoscevano e il guscio diverso dal chip passava (ora `rst` o `reset` in qualunque punto del nome). MEDIO esterno, BASSO gstack: due reset di verso opposto, con le sole corse tutti alti e tutti bassi uno restava sempre attivo (ora una corsa per ogni combinazione dei versi; `chip/reset_axi.v`). BASSO (tutti e due): i numeri dei bit mai stretti di PicoRV32 erano del giro 11 (corretti con quelli di `g12r14`) |
 | 13 | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO (`.../25-review-giro13.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 0 MEDIO, 0 BASSO (`.../26-revisore-esterno-giro13.md`) | ALTO esterno: con i reset rari in tutta la corsa il chip non restava mai fuori dal reset più di 264 cicli e un guasto dopo un contatore a 300 passava (ora reset rari solo nel primo quarto; `chip/reset_lungo.v`). BASSO gstack: con 4 reset 8 combinazioni a caso ne davano 6 diverse (ora tutte le 16; con di più tutti uguali e uno diverso). BASSO gstack: commenti di `confronta` e di `MAX_COMBINAZIONI` vecchi (corretti) |
 | 14 | NON PULITO: 0 CRITICO, 1 ALTO, 0 MEDIO, 1 BASSO (`.../27-review-giro14.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 0 MEDIO, 0 BASSO (`.../28-revisore-esterno-giro14.md`) | ALTO gstack: con i reset rari solo nel primo quarto un processore che va in trap lavorava pochi cicli e un guasto passava (ora due corse per verso, e 8000 cicli di serie; `chip/trappola.v`, `chip/timer.v`, `prova_semi.py`). ALTO esterno: il guscio non aveva il `timescale` e i `define` del file del chip, e un banco compilato dopo cambiava senza avvisi (ora li ripete; `chip/scala.v`, `banco/tb_scala.sv`). BASSO gstack: le 16 combinazioni con 4 reset senza prova (ora `chip/reset_quattro.v`) |
+| 15 | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO (`.../29-review-giro15.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 1 BASSO (`.../30-revisore-esterno-giro15.md`) | ALTO esterno: `timeunit`/`timeprecision` fuori dal modulo si perdevano come il `timescale` (ora ripetuti; `chip/unita.sv`). MEDIO esterno: un `(* full_case *)` dietro un indirizzo fisso a 32 bit il confronto a ingressi a caso non lo toccava e il guscio dava `22` invece di `00` (ora il convertitore riceve il chip senza `full_case`/`parallel_case`, che il simulatore ignora; `chip/registro_fisso.v`; i chip dei reset hanno un altro guasto). BASSO esterno: `unconnected_drive` non valeva per le porte del guscio (ora anche in testa; `chip/spinta.v`). BASSO gstack: `verilator -E` senza `-Wno-fatal` fermava un chip con una macro ridefinita (corretto). BASSO gstack: "circa 40 volte" nella docstring, con 8000 cicli circa 160 (corretto) |
 
 ## Rifatto da zero
 
 `bash rifai_g12.sh CARTELLA_NUOVA` rifà tutte le prove (nomi, nomi con la versione rotta, chip di prova, altre prove
 sul chip di prova, segno e nomi, X e Z, porte come sono scritte nel sorgente con le scritture da fuori e le uscite
-scritte con `=`, PicoRV32 con i banchi di G0 e quello UVM). Corsa del 23/12 dopo le correzioni del giro 14, in
+scritte con `=`, PicoRV32 con i banchi di G0 e quello UVM). Corsa del 23/12 dopo le correzioni del giro 15, in
+`/home/claude/agw/g15r2` (06:15-06:43 UTC): 8 passi su 8 come attesi, uscita 0, 1.708 s (218 + 216 + 55 + 96 + 42 +
+45 + 481 + 555). Il riassunto è in `risultati/risultato-rifai.txt`. Rispetto alla corsa del giro 14 cambiano
+`caso_pieno` (ora passa, "2 tolti"), i cicli di `reset_ni`, `reset_quattro` e `trappola` (il guasto nuovo), le righe
+nuove di `registro_fisso`, `unita` e `spinta`, e nel resoconto di PicoRV32 la riga del rapporto ("ATTENZIONE: 26
+`full_case`/`parallel_case` tenuti") e quella delle direttive; le corse del confronto di PicoRV32 sono uguali. La prima
+corsa dopo il giro 15 (`g15r1`) si è fermata al primo passo: senza gli attributi PicoRV32 non si convertiva, e la
+correzione è il ritorno al file vero descritto sopra.
+Corsa del 23/12 dopo le correzioni del giro 14, in
 `/home/claude/agw/g14r1` (04:55-05:23 UTC): 8 passi su 8 come attesi, uscita 0, 1.696 s (224 + 218 + 55 + 99 + 45 +
 47 + 455 + 553). Il riassunto è in `risultati/risultato-rifai.txt`. Rispetto alla corsa del giro 13 (`g13r1`,
 03:25-03:54 UTC, 8 su 8, 1.738 s) cambiano le righe nuove di `reset_quattro`, `timer`, `trappola` e `scala`, i cicli
@@ -479,12 +512,13 @@ alle 18:15 UTC circa con la corsa da zero, correzioni del giro 7 dalle 18:35 all
 23:50 UTC circa con la corsa da zero, correzioni del giro 11 dalle 00:30 alle 01:45 UTC circa (23/12) con due corse da
 zero, correzioni del giro 12 dalle 02:17 alle 02:57 UTC circa con la corsa da zero, correzioni del giro 13 dalle 03:20 alle
 04:00 UTC circa con la corsa da zero, correzioni del giro 14 dalle 04:25 alle 05:30 UTC circa con le misure dei semi e
-la corsa da zero.
+la corsa da zero, correzioni del giro 15 dalle 05:55 alle 06:50 UTC circa con due corse da zero (la prima fermata da
+PicoRV32 senza gli attributi `full_case`, vedi sopra).
 In tutto, contando anche le ore di macchina della prima versione e del giro 1 (1 h 45 + 1 h + 1 h 30 +
-30 min + 1 h 15 + 45 min + 1 h 05 + 43 min + 45 min + 1 h + 43 min + 47 min + 1 h 14 + 1 h 15 + 40 min + 40 min + 1 h 05),
-circa 16 h 40 min, il 152% della stima bassa (1.002 min su 660): dentro la forchetta 11-17 h, vicino al tetto.
-Il totale arriva alla forchetta solo con i quattordici giri di correzione: la prima versione è stata circa 2 h 45 min, e i
-giri hanno trovato casi d'angolo nuovi ogni volta (un ALTO in quasi ogni giro dal 4 al 14). Per la regola del progetto
+30 min + 1 h 15 + 45 min + 1 h 05 + 43 min + 45 min + 1 h + 43 min + 47 min + 1 h 14 + 1 h 15 + 40 min + 40 min + 1 h 05
++ 55 min), circa 17 h 35 min, il 160% della stima bassa (1.057 min su 660): FUORI dalla forchetta 11-17 h, di circa
+35 minuti. Il totale passa la forchetta solo con i quindici giri di correzione: la prima versione è stata circa 2 h 45 min, e i
+giri hanno trovato casi d'angolo nuovi ogni volta (un ALTO in quasi ogni giro dal 4 al 15). Per la regola del progetto
 il codice è stato riletto da capo, e la revisione gstack e quella esterna sono chieste come rilettura da capo di ogni
 file. Perché la prima versione è stata così corta, per quanto lo vedo: la stima è
 stata fatta prima di G0, che ha dato il guscio a mano, i banchi e le prove rotte da copiare; l'interfaccia C del

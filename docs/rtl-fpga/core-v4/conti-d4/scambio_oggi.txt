@@ -1,0 +1,6 @@
+oggi, fondo, lotti in volo 4: rifiutato dal caricatore: FPGA 3: 2240 righe per i lotti in partenza, il massimo è 1024
+oggi, fondo, lotti in volo 1: passi di raccolta 2227, di consegna 598; misurato sull'RTL 3168 (trasporto 1 compreso), pause 7
+oggi, sparsi, lotti in volo 1: rifiutato dal caricatore: FPGA 3: raccolta di 4564 passi
+lr10 se A2 toglie, sparsi, VCPL 4450: passi di raccolta 4257, di consegna 1109; il massimo di oggi è 4096
+lr10 se A2 toglie, sparsi, VCPL 5040: passi di raccolta 4723, di consegna 1110; il massimo di oggi è 4096
+lr10 se A2 non toglie: la FPGA 3 manda 59054 parole, a 8 per passo almeno 7382 passi, a 16 3691

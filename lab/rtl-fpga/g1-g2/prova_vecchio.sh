@@ -30,8 +30,9 @@
 #    (asserzione concorrente scartata dal convertitore): genera.py si deve fermare con il messaggio "il convertitore ha
 #    accettato"; mem_fuori con --accetta-rapporto si ferma lo stesso al confronto a ingressi a caso (la differenza c'è
 #    davvero), con anche --senza-confronto fa il guscio e scrive l'avviso nel resoconto e nel modulo.
-# 10) chip/tagliato.v (indice già tagliato nell'albero di Verilator) e chip/caso_pieno.v (`(* full_case *)`): solo il
-#    confronto con Verilator a ingressi a caso li prende, genera.py si deve fermare; bl_corpo senza --senza-confronto
+# 10) chip/tagliato.v (indice già tagliato nell'albero di Verilator): solo il confronto con Verilator a ingressi a caso
+#    lo prende, genera.py si deve fermare; chip/caso_pieno.v (`(* full_case *)`, che il simulatore ignora): genera.py
+#    toglie l'attributo prima del convertitore e non si ferma (giro 15); bl_corpo senza --senza-confronto
 #    si deve fermare perché il Verilator del confronto non si costruisce. chip/reset_ni.v (reset attivo basso `rst_ni`,
 #    il guasto solo dopo 15 cicli fuori dal reset): si deve fermare nella corsa "reset attivi bassi"; chip/generato.v
 #    (registri in un generate, nomi che la fase 1 non traduce): non si ferma, confronto solo sulle uscite.
@@ -41,7 +42,10 @@
 #    alto): si deve fermare nella corsa con quei versi. chip/scala.v (`timescale e `define nel file del chip) con
 #    banco/tb_scala.sv compilato dopo, senza `timescale suo: il guscio deve dare la stessa riga del chip.
 #    chip/timer.v (si aggiorna ogni 300 cicli fuori dal reset) e chip/trappola.v (un processore in miniatura che va in
-#    trap con un'istruzione a caso fino al reset): si devono fermare tutti e due.
+#    trap con un'istruzione a caso fino al reset): si devono fermare tutti e due. chip/registro_fisso.v (full_case dietro
+#    un indirizzo fisso a 32 bit) con banco/tb_registro.sv, chip/unita.sv (`timeunit` fuori dal modulo) con
+#    banco/tb_unita.sv e chip/spinta.v (`unconnected_drive pull1`) con banco/tb_spinta.sv: chip e guscio, compilati
+#    prima del banco, devono dare le stesse righe (giro 15).
 # 9) chip/bit_fuori.v (bit di un vettore letto e scritto con un indice che può uscire) e chip/unico.sv (`unique case`):
 #    il convertitore non dice niente, genera.py si deve fermare lo stesso (dall'albero di Verilator). chip/bit_dentro.v
 #    (indici variabili che non possono uscire) con banco/tb_bit.sv: genera.py non si ferma, gus uguale a rtl.
@@ -144,6 +148,22 @@ corsa bit_dentro-gus tb_bit $(gus gen-bit_dentro bd) || { echo "bit_dentro-gus: 
 corsa scrivi-rtl tb_scrivi "$QUI/chip/vecchio.v"; rc_scrivi_rtl=$?
 corsa scrivi-gus tb_scrivi $(gus gen-vecchio vecchio); rc_scrivi_gus=$?
 # il chip (o il guscio) prima del banco, così il banco eredita il `timescale e il `define del file del chip
+prima() {  # prima NOME TOP CHIP BANCO: genera, poi chip e guscio prima del banco; rc_prima_NOME = 0 se le righe tb_ sono uguali
+  local n=$1 t=$2 c=$3 b=$4 r=1
+  "$PY" -I "$QUI/genera.py" --top "$t" --verilog "$QUI/chip/$c" -o "$LAV/gen-$n" > "$LAV/genera-$n.log" 2>&1 \
+    || { cat "$LAV/genera-$n.log"; exit 1; }
+  # shellcheck disable=SC2046
+  $VL -Mdir "$LAV/obj-$n-rtl" "$QUI/chip/$c" "$QUI/banco/$b" > "$LAV/costruisci-$n-rtl.log" 2>&1 \
+    && "$LAV/obj-$n-rtl/Vtb" > "$LAV/corsa-$n-rtl.log" 2>&1 \
+    && $VL -Mdir "$LAV/obj-$n-gus" $(gus "gen-$n" "$t") "$QUI/banco/$b" > "$LAV/costruisci-$n-gus.log" 2>&1 \
+    && "$LAV/obj-$n-gus/Vtb" > "$LAV/corsa-$n-gus.log" 2>&1 \
+    && [ -n "$(grep '^tb_' "$LAV/corsa-$n-rtl.log")" ] \
+    && [ "$(grep '^tb_' "$LAV/corsa-$n-rtl.log")" = "$(grep '^tb_' "$LAV/corsa-$n-gus.log")" ] && r=0
+  eval "rc_prima_$n=$r"
+}
+prima registro_fisso rb registro_fisso.v tb_registro.sv
+prima unita tu unita.sv tb_unita.sv
+prima spinta ud spinta.v tb_spinta.sv
 # shellcheck disable=SC2046
 $VL -Mdir "$LAV/obj-scala-rtl" "$QUI/chip/scala.v" "$QUI/banco/tb_scala.sv" > "$LAV/costruisci-scala-rtl.log" 2>&1 \
   && "$LAV/obj-scala-rtl/Vtb" > "$LAV/corsa-scala-rtl.log" 2>&1; rc_sc_rtl=$?
@@ -177,7 +197,7 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
   echo "bit_fuori (indice che può uscire): genera.py uscita $rc_bf, $(grep -c 'indice che può uscire' "$LAV/genera-bit_fuori.log") righe trovate nel sorgente"
   echo "unico (unique case): genera.py uscita $rc_un, $(grep -m1 -o 'case unique.*' "$LAV/genera-unico.log" | cut -c1-90)"
   echo "tagliato: genera.py uscita $rc_tg, $(grep -m1 -o 'ciclo [0-9]*: registro q diverso[^(]*' "$LAV/genera-tagliato.log")"
-  echo "caso_pieno: genera.py uscita $rc_cp, $(grep -m1 -o 'ciclo [0-9]*: registro q diverso[^(]*' "$LAV/genera-caso_pieno.log")"
+  echo "caso_pieno: genera.py uscita $rc_cp"
   echo "bl_corpo con il confronto: genera.py uscita $rc_bcc, $(grep -m1 -o 'Verilator del confronto non si costruisce' "$LAV/genera-bl_corpo-confronto.log")"
   echo "bl_corpo senza: $(grep -o 'NON FATTO, --senza-confronto' "$LAV/gen-bl_corpo/guscio_bl.txt"); vecchio: $(grep -o 'confronto con Verilator.*' "$LAV/gen-vecchio/guscio_vecchio.txt" | cut -c1-90)"
   echo "reset_ni: genera.py uscita $rc_rn, $(grep -m1 -o 'corsa "[^"]*", seme [0-9]*): ciclo [0-9]*' "$LAV/genera-reset_ni.log")"
@@ -186,6 +206,10 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
   echo "reset_quattro: genera.py uscita $rc_r4, $(grep -m1 -o 'corsa "[^"]*", seme [0-9]*): ciclo [0-9]*' "$LAV/genera-reset_quattro.log")"
   echo "timer: genera.py uscita $rc_tm, $(grep -m1 -o 'corsa "[^"]*", seme [0-9]*): ciclo [0-9]*' "$LAV/genera-timer.log")"
   echo "trappola: genera.py uscita $rc_tr, $(grep -m1 -o 'corsa "[^"]*", seme [0-9]*): ciclo [0-9]*' "$LAV/genera-trappola.log")"
+  for n in registro_fisso unita spinta; do
+    echo "$n: chip $(grep '^tb_' "$LAV/corsa-$n-rtl.log" | tr '\n' ' '); guscio $(grep '^tb_\|Vcycle' "$LAV/corsa-$n-gus.log" | tr '\n' ' ')"
+  done
+  echo "caso_pieno: $(grep -o 'full_case`/`parallel_case[^)]*' "$LAV/gen-caso_pieno/guscio_cp.txt")"
   echo "scala: rtl uscita $rc_sc_rtl, $(grep -m1 -o 'tb_scala: .*' "$LAV/corsa-scala-rtl.log"); gus uscita $rc_sc_gus, $(grep -m1 -o 'tb_scala: .*' "$LAV/corsa-scala-gus.log")"
   echo "generato: genera.py uscita $rc_gn, $(grep -o 'SOLO SULLE USCITE[^,]*' "$LAV/gen-generato/guscio_gn.txt")"
   echo "bit_dentro: $(grep -o 'niente che vada diverso' "$LAV/gen-bit_dentro/guscio_bd.txt"); bit_dentro-rtl: $(wc -l < "$LAV/traccia-bit_dentro-rtl.txt") righe; gus: traccia $(diversa bit_dentro gus)"
@@ -226,7 +250,10 @@ cmp -s "$LAV/traccia-pos-rtl.txt" "$LAV/traccia-pos-intervalli.txt" && esito=1
 [ "$rc_un" -ne 0 ] && grep -q "case unique" "$LAV/genera-unico.log" || esito=1
 grep -q "niente che vada diverso" "$LAV/gen-bit_dentro/guscio_bd.txt" || esito=1
 [ "$rc_tg" -ne 0 ] && grep -q "confronto con Verilator a ingressi a caso: il chip in Verilator e il suo FNX-IR danno valori diversi" "$LAV/genera-tagliato.log" || esito=1
-[ "$rc_cp" -ne 0 ] && grep -q "confronto con Verilator a ingressi a caso: il chip in Verilator e il suo FNX-IR danno valori diversi" "$LAV/genera-caso_pieno.log" || esito=1
+[ "$rc_cp" -eq 0 ] && grep -q "che il simulatore ignora: 2 tolti" "$LAV/gen-caso_pieno/guscio_cp.txt" || esito=1
+[ "$rc_prima_registro_fisso" -eq 0 ] && grep -q 'tb_rb: dopo la scrittura di 04 q 00' "$LAV/corsa-registro_fisso-rtl.log" || esito=1
+[ "$rc_prima_unita" -eq 0 ] && grep -q 'guscio tu: 12 Vcycle' "$LAV/corsa-unita-gus.log" || esito=1
+[ "$rc_prima_spinta" -eq 0 ] && grep -q 'tb_ud: d 41 q 41' "$LAV/corsa-spinta-rtl.log" || esito=1
 [ "$rc_bcc" -ne 0 ] && grep -q "Verilator del confronto non si costruisce" "$LAV/genera-bl_corpo-confronto.log" || esito=1
 grep -q "NON FATTO, --senza-confronto" "$LAV/gen-bl_corpo/guscio_bl.txt" || esito=1
 [ "$rc_rn" -ne 0 ] && grep -q 'corsa "reset attivi bassi"' "$LAV/genera-reset_ni.log" || esito=1
