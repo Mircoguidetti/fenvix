@@ -17,7 +17,7 @@ struct pezzo {
   int regole;                   /* codice, se la strada ha rotto le sue regole */
   uint64_t buoni;               /* cicli da contare */
   uint32_t parola;              /* dell'ultimo ciclo contato */
-  char testo[FNX_TESTO];
+  char testo[600];
 };
 
 void fnx_svuota_coda(struct coda *c) {
@@ -56,7 +56,7 @@ static void chiedi(fnxrt *rt, const fnxrt_banco *b, uint64_t k) {
   for (uint32_t i = 0; i < rt->ning; i++)
     if (troppo_largo(v + rt->ing[i].banco, rt->ing[i].w)) {
       c->errore = FNXRT_EBANCO;
-      snprintf(c->testo, sizeof c->testo, "ingresso %.100s: bit accesi sopra la larghezza %u", rt->ing[i].nome, rt->ing[i].w);
+      snprintf(c->testo, sizeof c->testo, "ingresso %.300s: bit accesi sopra la larghezza %u", rt->ing[i].nome, rt->ing[i].w);
       return;
     }
   c->n++;
@@ -101,7 +101,7 @@ static int ecco_uscite(void *n, uint64_t k, const uint32_t *val, uint32_t parola
   if (p->flusso) {
     if (!rt->coda.n) {                          /* la macchina è arrivata al ciclo dell'errore */
       p->rotto = rt->coda.errore;
-      snprintf(p->testo, sizeof p->testo, "banco, ingressi del ciclo %llu: %.200s", (unsigned long long)k, rt->coda.testo);
+      snprintf(p->testo, sizeof p->testo, "banco, ingressi del ciclo %llu: %s", (unsigned long long)k, rt->coda.testo);
       return 0;
     }
     rt->coda.primo++;
@@ -109,8 +109,8 @@ static int ecco_uscite(void *n, uint64_t k, const uint32_t *val, uint32_t parola
   }
   for (uint32_t i = 0; i < rt->nusc; i++)
     if (rt->usc[i].banco != FNXRT_NESSUN_POSTO && troppo_largo(val + rt->usc[i].banco, rt->usc[i].w)) {
-      char che[160];
-      snprintf(che, sizeof che, "uscita %.100s: bit accesi sopra la larghezza", rt->usc[i].nome);
+      char che[400];
+      snprintf(che, sizeof che, "uscita %.300s: bit accesi sopra la larghezza", rt->usc[i].nome);
       return regola(p, FNXRT_EMACCHINA, che, k);
     }
   p->buoni++;
@@ -127,7 +127,7 @@ static int fermi_pronti(fnxrt *rt) {
   if (fnxrt_gruppi_in_coda(rt))
     return fnx_errore(rt, FNXRT_ESTATO, "ci sono %zu gruppi in coda: una corsa a ingressi fermi li perderebbe (fnxrt_scarta_gruppi)", fnxrt_gruppi_in_coda(rt));
   for (uint32_t i = 0; i < rt->ning; i++)
-    if (!rt->ing[i].dato) return fnx_errore(rt, FNXRT_ESTATO, "ingresso %.100s: serve fnxrt_ingresso prima di una corsa a ingressi fermi", rt->ing[i].nome);
+    if (!rt->ing[i].dato) return fnx_errore(rt, FNXRT_ESTATO, "ingresso %.300s: serve fnxrt_ingresso prima di una corsa a ingressi fermi", rt->ing[i].nome);
   return 0;
 }
 
@@ -136,14 +136,14 @@ static int un_pezzo(fnxrt *rt, uint32_t N, uint16_t maschera, const fnxrt_banco 
   struct pezzo p = {.rt = rt, .b = b, .j0 = rt->j, .fine = rt->j + N, .maschera = maschera, .gruppo = rt->j, .uscite = rt->j};
   fnx_corsa c;
   uint32_t fatti = 0;
-  char testo[FNX_TESTO] = "";
+  char testo[FNX_TESTO + 1] = "";
   int e;
   p.flusso = b && b->ingressi;
   p.reattivo = p.flusso && b->reattivo;
   if (p.flusso) {                               /* il primo gruppo prima di partire: un errore qui lascia tutto com'è */
     if (!rt->coda.n && !rt->coda.errore) chiedi(rt, b, rt->j);
     if (!rt->coda.n) {
-      e = fnx_errore(rt, rt->coda.errore, "banco, ingressi del ciclo %llu: %.200s", (unsigned long long)rt->j, rt->coda.testo);
+      e = fnx_errore(rt, rt->coda.errore, "banco, ingressi del ciclo %llu: %s", (unsigned long long)rt->j, rt->coda.testo);
       rt->coda.errore = 0;                      /* dato: chi riprova si vede chiedere di nuovo questo ciclo */
       return e;
     }
@@ -200,7 +200,7 @@ int fnxrt_ingresso(fnxrt *rt, int h, const uint32_t *val) {
   if (e) return e;
   if (h < 0 || h >= fnxrt_quanti(rt) || rt->nomi[h].classe != FNXRT_INGRESSO || !val) return fnx_errore(rt, FNXRT_EARGOMENTI, "il numero %d non è di un ingresso", h);
   x = &rt->ing[rt->nomi[h].i];
-  if (troppo_largo(val, x->w)) return fnx_errore(rt, FNXRT_EARGOMENTI, "%.100s: bit accesi sopra la larghezza %u", x->nome, x->w);
+  if (troppo_largo(val, x->w)) return fnx_errore(rt, FNXRT_EARGOMENTI, "%.300s: bit accesi sopra la larghezza %u", x->nome, x->w);
   memcpy(rt->fermi + x->banco, val, 4 * (size_t)parole32(x->w));
   x->dato = rt->fermi_da_scrivere = 1;
   return FNXRT_OK;
@@ -214,7 +214,7 @@ int fnxrt_scarta_gruppi(fnxrt *rt) {
 }
 
 int fnxrt_carica(fnxrt *rt) {
-  char testo[FNX_TESTO] = "";
+  char testo[FNX_TESTO + 1] = "";
   int e;
   if (rt->dentro || rt->cond == ROTTA) return fnx_pronta(rt, 0);
   if ((e = rt->s.carica(rt->s.x, testo))) return fnx_strada_rotta(rt, e, "caricamento", testo);

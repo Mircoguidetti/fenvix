@@ -1,5 +1,6 @@
 """Esegue un programma sul modello C++ dell'ISA v2 (`fase3/modello/veloce.py`) e lo confronta con l'interprete del FNX-IR a ogni ciclo: uscite,
-registri e memorie per nome. Scrive quanti ne confronta e quanti cambiano: se non cambia niente la prova non vale e si ferma.
+registri e memorie per nome. Scrive quanti ne confronta e quanti cambiano: se non cambia niente la prova non vale e si ferma. Le uscite possono
+anche non cambiare mai (dal reset, in pochi cicli): il numero è scritto, e lì il confronto delle uscite non prova niente.
 
 Uso: python esegui.py CHIP.fnx NOME --cicli N [--reset 20] [--a-caso SEME [--ogni K]] [--pico FIRMWARE]
      python esegui.py --cartella NOME.lavoro --fpga P --candidato FILE --cicli N --a-caso SEME     (una FPGA da sola: PIANO P8)
@@ -40,7 +41,7 @@ def scrivi_registro(m, p, nome, v):
 
 
 def confronta(f, p, cicli, ingressi, a_caso=None, ogni=0, osserva=None, tolti=()):
-    """f: FNX-IR; p: Programma; ingressi(ciclo) -> valori. -> dict con quanti registri e memorie confrontati e cambiati."""
+    """f: FNX-IR; p: Programma; ingressi(ciclo) -> valori. -> dict con quanti registri, memorie e uscite confrontati e cambiati."""
     m, rif = veloce.Macchina(p), interprete.Interprete(f)
     nomi_r = {d['nome']: i for i, d in f.regs.items()}
     anticipati = {n for n in p.registri if n not in nomi_r}
@@ -50,7 +51,7 @@ def confronta(f, p, cicli, ingressi, a_caso=None, ogni=0, osserva=None, tolti=()
     if a_caso and anticipati:
         raise Diverso('registri a caso: il chip deve avere anche i registri delle letture anticipate (NOME.lavoro/chip.fnx)')
     a_caso_su = [n for n in nomi_r if n in p.registri] if a_caso else []
-    visti, cambiati, prima = set(), set(), {}
+    visti, cambiati, prima, uscite = set(), set(), {}, {}
     t_m = 0.0
     for c in range(cicli):
         if a_caso_su and (c == 0 or (ogni and c % ogni == 0)):
@@ -69,6 +70,8 @@ def confronta(f, p, cicli, ingressi, a_caso=None, ogni=0, osserva=None, tolti=()
         rif.fronte()
         if s['uscite'] != att:
             raise Diverso(f'ciclo {c}: uscite diverse: {[n for n in att if s["uscite"].get(n) != att[n]][:5]}')
+        for n, v in att.items():
+            uscite.setdefault(n, set()).add(v)
         diversi = []
         stato = rif.stato()
         stato.update({n: rif.R[i] for n, i in nomi_r.items()})                # anche i registri interni
@@ -90,7 +93,8 @@ def confronta(f, p, cicli, ingressi, a_caso=None, ogni=0, osserva=None, tolti=()
         raise Diverso('in tutta la corsa non cambia niente: la prova non vale')
     mem = set(p.memorie)
     return {'cicli': c + 1, 'registri': len(visti - mem), 'registri_cambiati': len(cambiati - mem), 'memorie': len(visti & mem),
-            'memorie_cambiate': len(cambiati & mem), 'anticipati': len(anticipati), 'vcycle_al_secondo': round((c + 1) / max(t_m, 1e-9), 1)}
+            'memorie_cambiate': len(cambiati & mem), 'uscite': len(uscite), 'uscite_cambiate': sum(len(v) > 1 for v in uscite.values()),
+            'anticipati': len(anticipati), 'vcycle_al_secondo': round((c + 1) / max(t_m, 1e-9), 1)}
 
 
 def main():

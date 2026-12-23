@@ -70,7 +70,7 @@ def circuito(rnd):
         elif nome == 'mux':
             y = op('mux', w, [largo(prendi(pulito), 1), a, largo(b, w)])
         elif nome == 'concat':
-            x = [a, b] + [prendi(pulito) for _ in range(rnd.choice([0, 0, 1, 4]))]
+            x = [a, b] + [prendi(pulito) for _ in range(rnd.choice([0, 0, 0, 1, 1, 4, 4, 30]))]
             y = op('concat', sum(f.larghezze[z] for z in x), x)
         elif nome == 'const':
             y = op('const', w, [], [rnd.getrandbits(w)])
@@ -215,6 +215,7 @@ class Finta:
         self.j, self.fermi = 0, None
         self.chiamate, self.guasto_a, self.guasto = 0, 0, 0     # la chiamata numero guasto_a torna `guasto`
         self.quante = collections.Counter()     # chiamate per funzione
+        self.cicli_chiesti = set()              # i k delle domande a `posto`
         self.testo_guasto = None                # al posto del solito testo
         self.errori = []                        # eccezioni nelle funzioni chiamate dal C: lì non fermano niente
         self.avviso = C.create_string_buffer(avviso.encode())
@@ -261,6 +262,7 @@ class Finta:
     # --- posti
     def _posto(self, f, c, r, k):
         assert (f, c) in self.c.core and r % 2 == 0, 'posto che non esiste'
+        self.cicli_chiesti.add(k)
         return r | k & 1
 
     def fisico(self, p, k):
