@@ -44,7 +44,7 @@ Perché una riga in più e non bit rubati ai dati: le 32 parole riempiono la rig
   nel posto `pos` mod 2^A. Un messaggio occupa 1 + `righe` posti di fila, e può girare dalla fine all'inizio dell'anello.
 - **Campanelli di un partecipante:** una riga da 64 B allineata. Otto posti da 8 byte: il posto i lo scrive solo la FPGA i. Per la FPGA n il posto n (il suo) lo scrive l'host.
 - **Un campanello** (8 byte, scritti in un colpo solo): byte 0-2 `coda`, byte 3-5 `letto`, byte 6-7 `sessione`.
-  - `coda`: chi lo scrive ha scritto nell'anello verso di te tutte le righe con `pos` < `coda`;
+  - `coda`: chi lo scrive ha scritto nell'anello verso di te tutte le righe con `pos` < `coda`. Sta **sempre alla fine di un messaggio intero**;
   - `letto`: chi lo scrive ha finito di leggere, dal tuo anello verso di lui, tutte le righe con `pos` < `letto`: quei posti sono liberi.
 - Tutti i numeri partono da 0 all'accensione e si confrontano per differenza modulo 2^24. **Vale solo il campanello con la sessione giusta, e solo se va avanti:** due
   letture possono tornare in ordine diverso da come sono partite, quindi un valore più vecchio si ignora.
@@ -59,7 +59,7 @@ Perché una riga in più e non bit rubati ai dati: le 32 parole riempiono la rig
 1. **Ordine:** i messaggi di una coppia si leggono e si consegnano nell'ordine di `pos`. È più di quanto chiede ISA v4 §5.1 (una coda per mittente).
 2. **Chi manda** scrive prima le righe del messaggio, poi il campanello. Una FPGA usa sempre lo stesso `AWID`. L'host mette una barriera di
    scrittura (`release`) fra le righe e il campanello.
-3. **Chi riceve non si fida del campanello:** controlla `segno`, `sessione`, `pos`, `da`, che il messaggio non superi la `coda` vista, `crediti` ≤ 16, e il `crc`.
+3. **Chi riceve non si fida del campanello:** controlla `segno`, `sessione`, `pos`, `da`, che il messaggio non superi la fine del tratto chiesto (la `coda` vista quando sono partite quelle letture), `crediti` ≤ 16, e il `crc`.
    Se qualcosa non torna, la memoria non ha ancora tutte le righe: butta il messaggio e quelli dopo dello stesso mittente, e **rilegge** da lì. Le riletture si contano.
    Così il risultato non dipende da un ordine fra scritture che AWS non scrive da nessuna parte (§7).
 4. **Chi riceve non si ferma mai per colpa di chi manda, e viceversa:** leggere non aspetta mai di poter scrivere. Per questo non può bloccarsi (`PROGETTO-scambio.md` §3).
@@ -67,14 +67,16 @@ Perché una riga in più e non bit rubati ai dati: le 32 parole riempiono la rig
 6. **Me stesso non è un partecipante.** Righe e crediti che una FPGA manda a sé stessa (la fermata, ISA v4 §5.1) tornano sempre indietro dentro il modulo. Il suo +6 (§5) si ignora, e il modulo
    non scrive e non suona mai a sé stesso: nella sua riga di campanelli il posto n è dell'host.
 7. **Accendere e spegnere, in quest'ordine.** Ogni accensione usa una sessione nuova.
-   1. Spegnere tutte le FPGA (registro 2 a 0) e aspettare `fermo` da tutte. Da spento `tx_pronto`, `cr_pronto`, `rx_v` e `cred_v` sono 0, e il modulo butta quello che ha dentro.
-   2. Se il trasporto non era vuoto (ISA v4 §5.6: di ogni lotto sono tornati tutti i crediti), lotti e crediti in viaggio **si sono persi**: `rst` a **tutti** i core, prima di riaccendere. Il `rst` del core è **separato**
+   1. Spegnere tutte le FPGA (registro 2 a 0) e aspettare `fermo` da tutte (registro 3 uguale a 2: se la CL non risponde la shell dà `0xFFFFFFFF`, spec r. 219, che non vuol dire ferma). Da spento `tx_pronto`, `cr_pronto`, `rx_v` e `cred_v` sono 0, e il modulo butta quello che ha dentro.
+   2. Se il trasporto non era vuoto (ISA v4 §5.6: di ogni lotto, **compresi quelli mandati dall'host**, sono tornati tutti i crediti), lotti e crediti in viaggio **si sono persi**: `rst` a **tutti** i core, prima di riaccendere. Il `rst` del core è **separato**
       da quello del modulo, che non si azzera mai con letture o scritture in volo.
-   3. Aspettare 1 ms (una scrittura potrebbe vedersi dopo `BRESP`, §7), poi azzerare anelli e campanelli.
-   4. Scrivere i registri e la sessione, la stessa in tutte.
-   5. Accenderle una dopo l'altra, in qualunque ordine. Poi, se i core hanno avuto `rst`, caricarli da capo.
-8. **La memoria non si libera finché una FPGA è accesa:** da accesa legge e scrive di continuo a indirizzi fisici, anche a macchina ferma. L'host la libera solo dopo `fermo` di tutte. Un programma host, appena parte,
-   fa il punto 1 della regola 7 prima di chiedere memoria. Gli anelli stanno in un file di pagine grandi, che resta al suo posto se il programma cade.
+   3. Aspettare 1 ms (una scrittura potrebbe vedersi dopo `BRESP`, §7). Solo adesso la memoria si può azzerare o liberare.
+   4. **Azzerare sempre anelli e campanelli,** anche se il file c'era già: dentro ci sono i messaggi di prima.
+   5. Scrivere i registri e la sessione, la stessa in tutte.
+   6. Accenderle una dopo l'altra, in qualunque ordine: l'accensione azzera errori e contatori. Poi, se i core hanno avuto `rst`, caricarli da capo.
+8. **La memoria non si libera finché una FPGA è accesa:** da accesa legge e scrive di continuo a indirizzi fisici, anche a macchina ferma. L'host la libera solo dopo i punti 1 e 3 della regola 7. **Un programma host appena partito
+   fa i punti 1-3, poi chiede la memoria e fa i punti 4-6, e dà sempre `rst` e caricamento a tutti i core,** anche se i conti nelle FPGA sono a zero: lì si vedono solo i lotti partiti dalle FPGA, e un ingresso mandato dal programma
+   di prima può essere ancora nella consegna. La sessione nuova è la più alta letta nei registri 6 delle FPGA, più 1. Da sola non basta: dopo una ricarica dell'AFI i registri ripartono da 0, quindi l'azzeramento serve sempre. Gli anelli stanno in un file di pagine grandi, che resta al suo posto se il programma cade.
 9. **Dopo un errore 1, 2, 3, 4 o 6 la corsa non vale:** l'host rifà la regola 7 dal punto 1, con `rst` e caricamento. Una riga persa (errore 1) non torna: chi legge la rilegge finché non si spegne. Se `fermo` non arriva entro 1 s
    il bus è scaduto e si ricarica l'AFI (spec della shell r. 304).
 
@@ -97,8 +99,8 @@ Un solo clock, lo stesso della CL (`clk_main_a0`); `rst` attivo alto.
 | 0 | identità `0x464E5853` ("FNXS"), sola lettura |
 | 1 | versione del formato (1), sola lettura |
 | 2 | comando: bit 0 `acceso`. Da 0 a 1 fa ripartire tutto da `pos` 0. Vale solo da `fermo` |
-| 3 | stato: bit 0 acceso; bit 1 `fermo` (niente in volo sul bus: solo da spento); bit 2 niente da mandare (righe, crediti e campanelli nuovi; quelli ripetuti non contano) |
-| 4 | errori (i bit scritti a 1 si spengono): 0 registro scritto da acceso (tranne 2 per spegnere, 4 e 7, che si possono sempre scrivere), o accensione prima di `fermo`: la scrittura si ignora; 1 `BRESP` diverso da 0; 2 `RRESP` diverso da 0; 3 riga o credito per un partecipante non attivo (buttati); 4 lotto uscito male dalla macchina (righe non in ordine o mescolate, o più di 255: **il lotto si butta tutto**, fino al primo `tx_ultima` compreso); 5 campanello impossibile (`coda` o `letto` oltre l'anello: ignorato); 6 lo stesso messaggio riletto 255 volte di fila |
+| 3 | stato: bit 0 acceso; bit 1 `fermo` (niente in volo sul bus: solo da spento); bit 2 niente da mandare: righe, crediti e campanelli nuovi sono già passati al bus (quelli ripetuti non contano) |
+| 4 | errori (i bit scritti a 1 si spengono): 0 registro scritto da acceso (tranne 2 per spegnere, 4 e 7, che si possono sempre scrivere), o accensione prima di `fermo`: la scrittura si ignora; 1 `BRESP` diverso da 0; 2 `RRESP` diverso da 0; 3 riga o credito per un partecipante non attivo (buttati); 4 lotto uscito male dalla macchina (righe non in ordine o mescolate, o più di 255: **il lotto si butta tutto**, fino al primo `tx_ultima` compreso; di un lotto per sé stessa si buttano la riga sbagliata e quelle dopo); 5 campanello impossibile (`coda` o `letto` oltre l'anello: ignorato); 6 un partecipante che rilegge da 2-3 ms senza andare avanti (più del ritardo ammesso al §7) |
 | 5 | bit 2-0 numero di questa FPGA; bit 11-8 A |
 | 6 | sessione (16 bit) |
 | 7 | bit 15-0 cicli fra uno sguardo ai campanelli e il prossimo (almeno 1; di partenza 48); bit 31-16 cicli che un credito aspetta un messaggio su cui salire (di partenza 64) |
@@ -128,5 +130,8 @@ La strada A è lo stesso caso con tutti i valori mandati alla fine. **Con due ci
 ## 7. Cosa non si sa della shell vera
 Non scritto nei documenti di AWS e non provato (serve la F2): in che ordine un'altra FPGA vede due scritture della stessa FPGA; se 8 byte e 64 B allineati arrivano
 interi; quanto dopo `BRESP` una scrittura si vede. Il contratto non ne dipende per i dati (regola 3), né per l'ordine fra due campanelli (si ripetono, §3). Ne dipende per due cose. La prima: dopo `BRESP` una scrittura si vede entro 1 ms
-(conta solo per riaccendere, regola 7; se fosse falso si accende l'errore 6). La seconda: **gli 8 byte allineati di un campanello devono arrivare interi**. Se arrivassero a metà, un `letto` sbagliato potrebbe far riscrivere un posto non ancora letto. PCIe e i processori x86 trattano 8 byte allineati come un pezzo
+(conta per riaccendere e per liberare la memoria, regole 7 e 8, e per l'errore 6). La seconda: **gli 8 byte allineati di un campanello devono arrivare interi**. Se arrivassero a metà, un `letto` sbagliato potrebbe far riscrivere un posto non ancora letto. PCIe e i processori x86 trattano 8 byte allineati come un pezzo
 solo (è la base di ogni coda fra scheda e processore), quindi è un'ipotesi piccola, ma resta un'ipotesi.
+
+**Quanto vale il controllo.** Una riga vecchia dietro una testata nuova la ferma solo il CRC: a ogni controllo fallito resta 1 possibilità su 2^32 di prenderla per buona. Se le riletture sono poche non conta;
+se fossero 1 lotto su 1.000 sul Rocket a 64 core sarebbe un valore sbagliato ogni 18 giorni circa (STIMATO). Quindi l'host scrive sempre il contatore delle riletture (registro 22) accanto al risultato.
