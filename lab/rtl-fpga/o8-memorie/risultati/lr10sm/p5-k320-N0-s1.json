@@ -1,0 +1,38 @@
+{
+ "nome": "p5-k320-N0-s1",
+ "N": 0,
+ "k": 320,
+ "seme": 1,
+ "fpga": 5,
+ "F": 1,
+ "NX": 18,
+ "NY": 18,
+ "W": 16384,
+ "vcpl": 2607,
+ "vcpl_fpga": [
+  2607
+ ],
+ "secondi": 101.4,
+ "memorie": 1238,
+ "core_con_memoria_fpga": [
+  214
+ ],
+ "parole_memoria_max": 16384,
+ "istruzioni": 405298,
+ "parole_programma_max": 1463,
+ "lld_lst": 11287,
+ "lld_lst_max": 180,
+ "send": 13210,
+ "xsend_max": 38,
+ "core_usati": 320,
+ "parole_programma_max_mem": 1452,
+ "registri_max": 599,
+ "pipeline_max": 585,
+ "rete_max": 86,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  12782
+ ],
+ "picco_mib": 4041
+}

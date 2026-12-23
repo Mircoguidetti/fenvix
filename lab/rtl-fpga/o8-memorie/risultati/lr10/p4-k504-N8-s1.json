@@ -1,0 +1,36 @@
+{
+ "nome": "p4-k504-N8-s1",
+ "N": 8,
+ "k": 504,
+ "seme": 1,
+ "fpga": 4,
+ "F": 1,
+ "NX": 23,
+ "NY": 22,
+ "W": 32768,
+ "vcpl": 2364,
+ "vcpl_fpga": [
+  2364
+ ],
+ "secondi": 152.7,
+ "memorie": 1185,
+ "core_con_memoria_fpga": [
+  63
+ ],
+ "parole_memoria_max": 25088,
+ "istruzioni": 562744,
+ "parole_programma_max": 1371,
+ "lld_lst": 6525,
+ "lld_lst_max": 269,
+ "send": 22526,
+ "parole_programma_max_mem": 1371,
+ "registri_max": 488,
+ "pipeline_max": 452,
+ "rete_max": 110,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  20782
+ ],
+ "picco_mib": 8112
+}

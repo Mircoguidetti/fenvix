@@ -1,0 +1,38 @@
+{
+ "nome": "p6-k266-N0-s3",
+ "N": 0,
+ "k": 266,
+ "seme": 3,
+ "fpga": 6,
+ "F": 1,
+ "NX": 17,
+ "NY": 16,
+ "W": 16384,
+ "vcpl": 2929,
+ "vcpl_fpga": [
+  2929
+ ],
+ "secondi": 120.6,
+ "memorie": 1239,
+ "core_con_memoria_fpga": [
+  232
+ ],
+ "parole_memoria_max": 16384,
+ "istruzioni": 543074,
+ "parole_programma_max": 2231,
+ "lld_lst": 7065,
+ "lld_lst_max": 196,
+ "send": 12754,
+ "xsend_max": 16,
+ "core_usati": 266,
+ "parole_programma_max_mem": 2231,
+ "registri_max": 667,
+ "pipeline_max": 616,
+ "rete_max": 59,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  11832
+ ],
+ "picco_mib": 4612
+}

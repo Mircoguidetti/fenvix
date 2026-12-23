@@ -1,0 +1,82 @@
+{
+ "nome": "k100-N4-s3",
+ "N": 4,
+ "k": 100,
+ "seme": 3,
+ "F": 8,
+ "NX": 10,
+ "NY": 10,
+ "W": 32768,
+ "vcpl": 5819,
+ "vcpl_fpga": [
+  3833,
+  4379,
+  3917,
+  5819,
+  3834,
+  3899,
+  4585,
+  3730
+ ],
+ "secondi": 507.9,
+ "memorie": 945,
+ "core_con_memoria_fpga": [
+  25,
+  25,
+  25,
+  25,
+  25,
+  25,
+  25,
+  25
+ ],
+ "parole_memoria_max": 32768,
+ "istruzioni": 2175422,
+ "parole_programma_max": 3065,
+ "lld_lst": 14750,
+ "lld_lst_max": 284,
+ "send": 38255,
+ "parole_programma_max_mem": 2968,
+ "registri_max": 1977,
+ "pipeline_max": 1974,
+ "rete_max": 92,
+ "core_oltre_v2": 8,
+ "riparto": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  7
+ ],
+ "km1_kahypar": [
+  4817,
+  4343,
+  4521,
+  4729,
+  4721,
+  4463,
+  4681,
+  4627
+ ],
+ "vcpl_fpga_prima_dello_spostamento": [
+  3833,
+  4379,
+  3917,
+  5831,
+  3834,
+  3899,
+  4585,
+  3730
+ ],
+ "spostate": [
+  [
+   3,
+   5831,
+   5819,
+   true
+  ]
+ ],
+ "sha_fnx": "8c776d27000c6f7c"
+}

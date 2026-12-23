@@ -1,0 +1,82 @@
+{
+ "nome": "k120-N4-s2",
+ "N": 4,
+ "k": 120,
+ "seme": 2,
+ "F": 8,
+ "NX": 11,
+ "NY": 11,
+ "W": 32768,
+ "vcpl": 4912,
+ "vcpl_fpga": [
+  3877,
+  3894,
+  3927,
+  4912,
+  3938,
+  3844,
+  3967,
+  3894
+ ],
+ "secondi": 575.8,
+ "memorie": 945,
+ "core_con_memoria_fpga": [
+  30,
+  30,
+  30,
+  30,
+  30,
+  30,
+  30,
+  30
+ ],
+ "parole_memoria_max": 32768,
+ "istruzioni": 2183323,
+ "parole_programma_max": 2579,
+ "lld_lst": 14750,
+ "lld_lst_max": 256,
+ "send": 43230,
+ "parole_programma_max_mem": 2511,
+ "registri_max": 1963,
+ "pipeline_max": 1961,
+ "rete_max": 148,
+ "core_oltre_v2": 6,
+ "riparto": [
+  0,
+  1,
+  2,
+  4,
+  5,
+  6,
+  7
+ ],
+ "km1_kahypar": [
+  5368,
+  4942,
+  5155,
+  5396,
+  5427,
+  4839,
+  5244,
+  5195
+ ],
+ "vcpl_fpga_prima_dello_spostamento": [
+  3877,
+  3894,
+  3927,
+  5104,
+  3938,
+  3844,
+  3967,
+  3894
+ ],
+ "spostate": [
+  [
+   3,
+   5104,
+   4912,
+   true
+  ]
+ ],
+ "sha_fnx": "8c776d27000c6f7c"
+}

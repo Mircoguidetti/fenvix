@@ -1,0 +1,9 @@
+calcolo senza scambio: A2 0, con queste divisioni 3788 [3509, 3708, 3788, 3601, 3754, 3447, 3594, 3472]; 26 s
+   X 2675: al più 3 lotti per coppia (168 in tutto): P 4706
+   X 2675: al più 6 lotti per coppia (336 in tutto): P 4719
+   X 2675: un lotto per coppia P 4955; un lotto per parola P 4632
+X 2675: P 4706; 218 lotti (di parole non lette 50), al più 28 in uscita e 28 in arrivo; calcolo per FPGA [3800, 4223, 3893, 4129, 4339, 3955, 3876, 4034]; registri di rete 224; 97 s
+   X 1706: al più 3 lotti per coppia (70 in tutto): P 4026
+   X 1706: al più 6 lotti per coppia (91 in tutto): P 4025
+   X 1706: un lotto per coppia P 4136; un lotto per parola P 4077
+X 1706: P 4025; 141 lotti (di parole non lette 50), al più 49 in uscita e 19 in arrivo; calcolo per FPGA [3759, 3794, 3989, 3962, 4024, 3877, 3792, 3877]; registri di rete 151; 175 s

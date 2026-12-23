@@ -2,7 +2,7 @@
 (stessa strada di g0-u0/guscio/prepara_pico.py e di fase2/modello/prova_pico_cpp.py; nessun file loro cambiato).
 
 prepara(fnx, cartella, nome, F=1) -> (p, percorso_fnxm, info): p = modello_rif.Programma.
-fnx_da_verilog(file_v, top) -> Fnx v0 (convertitore della fase 1).
+fnx_da_verilog(file_v, top) -> Fnx v0 (convertitore della fase 1); fnx_e_rapporto: anche il rapporto del convertitore.
 fnx_da_testo(testo) -> Fnx v0 (lettore stretto della fase 1). FNX-IR v2 (N5) non qui: G1 è per i chip con un clock
 (genera.py).
 """
@@ -22,10 +22,14 @@ import isa as ISA  # noqa: E402
 import modello_rif  # noqa: E402
 
 
-def fnx_da_verilog(file_v, top, definizioni=()):
+def fnx_e_rapporto(file_v, top, definizioni=()):
+    """-> (Fnx v0, rapporto del convertitore {'scartate': {op: n}, 'avvisi': [testo]})."""
     testo, _info = converti.mlir_da_verilog(list(file_v), top, definizioni)
-    f, _r = converti.converti_testo(testo, 'verilog')
-    return f
+    return converti.converti_testo(testo, 'verilog')
+
+
+def fnx_da_verilog(file_v, top, definizioni=()):
+    return fnx_e_rapporto(file_v, top, definizioni)[0]
 
 
 def fnx_da_testo(testo):

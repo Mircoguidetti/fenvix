@@ -1,0 +1,36 @@
+{
+ "nome": "p7-k420-N8-s1",
+ "N": 8,
+ "k": 420,
+ "seme": 1,
+ "fpga": 7,
+ "F": 1,
+ "NX": 21,
+ "NY": 20,
+ "W": 32768,
+ "vcpl": 2371,
+ "vcpl_fpga": [
+  2371
+ ],
+ "secondi": 134.4,
+ "memorie": 1203,
+ "core_con_memoria_fpga": [
+  52
+ ],
+ "parole_memoria_max": 25726,
+ "istruzioni": 578993,
+ "parole_programma_max": 1567,
+ "lld_lst": 6418,
+ "lld_lst_max": 232,
+ "send": 20120,
+ "parole_programma_max_mem": 1500,
+ "registri_max": 582,
+ "pipeline_max": 574,
+ "rete_max": 62,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  18299
+ ],
+ "picco_mib": 7156
+}

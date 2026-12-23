@@ -1,0 +1,39 @@
+{
+ "nome": "k208-N0-s1",
+ "N": 0,
+ "k": 208,
+ "seme": 1,
+ "F": 1,
+ "NX": 15,
+ "NY": 14,
+ "W": 32768,
+ "vcpl": 3622,
+ "vcpl_fpga": [
+  3622
+ ],
+ "secondi": 48.0,
+ "memorie": 161,
+ "core_con_memoria_fpga": [
+  36
+ ],
+ "parole_memoria_max": 32768,
+ "istruzioni": 223819,
+ "parole_programma_max": 1322,
+ "lld_lst": 2045,
+ "lld_lst_max": 210,
+ "send": 5530,
+ "parole_programma_max_mem": 1214,
+ "registri_max": 973,
+ "pipeline_max": 968,
+ "rete_max": 69,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  5503
+ ],
+ "vcpl_fpga_prima_dello_spostamento": [
+  3622
+ ],
+ "spostate": [],
+ "sha_fnx": "028ab908a756c89e"
+}

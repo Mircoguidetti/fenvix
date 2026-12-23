@@ -1,0 +1,74 @@
+{
+ "nome": "k420-N8-s1",
+ "N": 8,
+ "k": 420,
+ "seme": 1,
+ "F": 8,
+ "NX": 21,
+ "NY": 20,
+ "W": 32768,
+ "vcpl": 3038,
+ "vcpl_fpga": [
+  2052,
+  2257,
+  2034,
+  3038,
+  2136,
+  2097,
+  2214,
+  2203
+ ],
+ "secondi": 748.7,
+ "memorie": 945,
+ "core_con_memoria_fpga": [
+  52,
+  52,
+  52,
+  52,
+  52,
+  52,
+  52,
+  52
+ ],
+ "parole_memoria_max": 32768,
+ "istruzioni": 2372906,
+ "parole_programma_max": 975,
+ "lld_lst": 14750,
+ "lld_lst_max": 114,
+ "send": 120339,
+ "parole_programma_max_mem": 870,
+ "registri_max": 817,
+ "pipeline_max": 810,
+ "rete_max": 77,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  15524,
+  14544,
+  14787,
+  14640,
+  15539,
+  14512,
+  15042,
+  14928
+ ],
+ "vcpl_fpga_prima_dello_spostamento": [
+  2052,
+  2257,
+  2034,
+  3190,
+  2136,
+  2097,
+  2214,
+  2203
+ ],
+ "spostate": [
+  [
+   3,
+   3190,
+   3038,
+   true
+  ]
+ ],
+ "sha_fnx": "8c776d27000c6f7c"
+}

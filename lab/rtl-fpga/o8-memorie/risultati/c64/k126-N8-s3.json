@@ -1,0 +1,82 @@
+{
+ "nome": "k126-N8-s3",
+ "N": 8,
+ "k": 126,
+ "seme": 3,
+ "F": 8,
+ "NX": 12,
+ "NY": 11,
+ "W": 32768,
+ "vcpl": 5059,
+ "vcpl_fpga": [
+  3960,
+  3882,
+  3932,
+  5059,
+  3954,
+  4012,
+  3998,
+  3906
+ ],
+ "secondi": 479.9,
+ "memorie": 945,
+ "core_con_memoria_fpga": [
+  15,
+  15,
+  15,
+  15,
+  15,
+  15,
+  15,
+  15
+ ],
+ "parole_memoria_max": 32768,
+ "istruzioni": 2188943,
+ "parole_programma_max": 2548,
+ "lld_lst": 14750,
+ "lld_lst_max": 405,
+ "send": 47979,
+ "parole_programma_max_mem": 2412,
+ "registri_max": 1963,
+ "pipeline_max": 1961,
+ "rete_max": 152,
+ "core_oltre_v2": 8,
+ "riparto": [
+  0,
+  1,
+  2,
+  4,
+  5,
+  6,
+  7
+ ],
+ "km1_kahypar": [
+  5577,
+  5143,
+  5372,
+  5464,
+  5608,
+  5179,
+  5497,
+  5469
+ ],
+ "vcpl_fpga_prima_dello_spostamento": [
+  3960,
+  3882,
+  3932,
+  5087,
+  3954,
+  4012,
+  3998,
+  3906
+ ],
+ "spostate": [
+  [
+   3,
+   5087,
+   5059,
+   true
+  ]
+ ],
+ "sha_fnx": "8c776d27000c6f7c"
+}

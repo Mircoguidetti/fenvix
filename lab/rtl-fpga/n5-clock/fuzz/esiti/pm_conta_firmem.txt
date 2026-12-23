@@ -1,0 +1,6 @@
+# python3 -I conta_firmem.py <esiti nuovo_fm> 1 firmem 2
+168 casi accettati (seme 1, famiglia firmem): firmem 64, registro-array 104
+casi accettati con almeno una seq.firmem, per scelta del generatore: bit 18, copie_P0 3, copie_P00 3, copie_P000 1, copie_P001 2, copie_P01 2, copie_P010 0, copie_P011 0, copie_P1 3, copie_P10 1, copie_P100 3, copie_P101 1, copie_P11 6, copie_P110 1, copie_P111 0, cost 20, cost_per_P 23, d16 13, d32 22, d64 29, dati 21, firmem 64, giu 25, lettura_comb 31, lettura_reg 33, logic 27, negedge 0, pezzo 0, posedge 64, reg 19, sotto 26, su 39, top 38, w1 30, w4 17, w8 17
+# python3 -I conta_firmem.py <esiti nuovo_mem> 1 mem 2
+673 casi accettati (seme 1, famiglia mem): registro-array 673
+casi accettati con almeno una seq.firmem, per scelta del generatore: always_ff_negedge 0, always_ff_posedge 0, always_negedge 0, always_posedge 0, bit 0, case 0, copia_D16_P0 0, copia_D16_P1 0, copia_D32_P0 0, copia_D32_P1 0, copia_D64_P0 0, copia_D64_P1 0, cost_cost 0, cost_dati 0, costante_per_P 0, d16 0, d32 0, d64 0, d8 0, dati 0, dati_cost 0, giu 0, lettura_cost 0, lettura_reg 0, logic 0, pezzi_cost 0, pezzo 0, reg 0, rmw 0, sotto 0, su 0, tiene_cost 0, w1 0, w4 0, w8 0, xor 0

@@ -1,0 +1,1 @@
+valori 2095, stretti 1915, parole 2827, parole stretti 1927, pacchi a 1365, pacchi b 1353, minimo 1270

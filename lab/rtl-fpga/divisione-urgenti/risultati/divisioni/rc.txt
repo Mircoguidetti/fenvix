@@ -1,0 +1,7 @@
+140 gruppi di contatori dalla FPGA 7 alle FPGA [7, 6, 2, 0]
+pronto: 76569 vertici, 69207120 operazioni nei coni dei registri, 2420 blocchi, 2242 contatori, 37 s
+partenza: km1 113373, istruzioni urgenti [26085, 39019, 26043, 28089, 33183, 26263, 24251, 56223], istruzioni [273460, 267314, 289666, 283228, 290382, 280993, 273055, 277615] = 2235713, parole 34838, in arrivo [4496, 4780, 4659, 4747, 4662, 4703, 4485, 2306], in uscita [2791, 2543, 2147, 1890, 2023, 1848, 2584, 19012]
+contatori sparsi: km1 126153, istruzioni urgenti [35745, 39019, 35703, 28089, 33183, 26263, 33911, 37903], istruzioni [283120, 267314, 299326, 283228, 290382, 280993, 282715, 259295] = 2246373, parole 34838, in arrivo [3936, 4780, 4099, 4747, 4662, 4703, 3925, 3986], in uscita [6711, 2543, 6067, 1890, 2023, 1848, 6504, 7252]
+dopo: km1 128044, istruzioni urgenti [35343, 35125, 30944, 32974, 25246, 35442, 35473, 35413], istruzioni [283253, 265015, 290571, 290573, 290578, 285211, 285292, 257269] = 2247762, parole 35308, in arrivo [3844, 4702, 4641, 4887, 4752, 4570, 3910, 4002], in uscita [7321, 2033, 3243, 2586, 1993, 4596, 6921, 6615]
+parametri {'grafo': '/tmp/u/grafo.pkl', 'pesi': '/tmp/u/pesi.pkl', 'partenza': '/tmp/u/c2.pkl', 'seme': 3, 'uscita': '/tmp/u/rc.pkl', 'parti': 4, 'T': 33000, 'K': 8, 'C': 3, 'mosse': 1300000.0, 'caldo': 60, 'freddo': 0.5, 'limite': 0}, limite 290382
+costo 2881294, mosse accettate 6045, vertici spostati 3269, 126 s

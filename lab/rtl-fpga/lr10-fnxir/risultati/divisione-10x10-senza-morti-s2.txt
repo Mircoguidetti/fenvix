@@ -1,0 +1,73 @@
+fnx_sha f810c4ef84a875728cb115029c838c3eed4911c02a09834c0f9fa0ca6ad6b386
+operazioni 2415167
+seme 2
+metodo kahypar
+km1 7821.0
+vertici 181620
+vertice_piu_grande 16949
+letture_anticipate 0 su 10062
+operazioni_dopo_catene_e_letture 2462639
+operazioni_fpga 318072 295161 304854 311933 289128 317345 318830 311931
+operazioni_con_copie 2467254
+valori_che_attraversano 2095
+di_cui_stretti 1915
+di_cui_da_1_bit 543
+parole_scambiate 2827
+parole_stretti 1927
+parole_contatori_A2 0
+parole_se_stretti_impacchettati_a 1365
+gruppi_a 48
+parole_se_stretti_impacchettati_per_coppia_b 1353
+parole_minimo_senza_comprimere 1270
+coppie_da_0 0 104 62 45 65 29 31 30
+coppie_da_1 56 0 62 16 97 1 59 16
+coppie_da_2 47 49 0 75 100 47 66 30
+coppie_da_3 48 16 80 0 80 0 16 0
+coppie_da_4 76 94 121 75 0 135 90 150
+coppie_da_5 18 0 62 0 144 0 28 0
+coppie_da_6 32 22 93 16 97 5 0 1
+coppie_da_7 33 16 32 0 160 0 0 0
+pacchi_a_da_0 0 50 30 22 31 15 15 15
+pacchi_a_da_1 26 0 30 9 46 1 29 9
+pacchi_a_da_2 23 23 0 37 46 23 31 15
+pacchi_a_da_3 23 8 38 0 38 0 8 0
+pacchi_a_da_4 37 45 58 37 0 66 44 73
+pacchi_a_da_5 9 0 30 0 67 0 14 0
+pacchi_a_da_6 16 11 45 9 46 3 0 1
+pacchi_a_da_7 15 8 15 0 75 0 0 0
+pacchi_b_da_0 0 50 30 22 31 15 15 15
+pacchi_b_da_1 25 0 29 8 45 1 28 8
+pacchi_b_da_2 23 23 0 37 46 23 31 15
+pacchi_b_da_3 23 8 38 0 38 0 8 0
+pacchi_b_da_4 37 45 58 37 0 66 44 73
+pacchi_b_da_5 9 0 30 0 67 0 14 0
+pacchi_b_da_6 15 10 44 8 45 2 0 1
+pacchi_b_da_7 15 8 15 0 75 0 0 0
+famiglia_stretta 136 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_x#_flit_#_v
+famiglia_stretta 136 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_x#_flit_#_b_head
+famiglia_stretta 136 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_x#_flit_#_b_tail
+famiglia_stretta 136 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_x#_flit_#_b_flow_ingress_node
+famiglia_stretta 136 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_x#_flit_#_b_flow_ingress_node_id
+famiglia_stretta 136 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_x#_flit_#_b_flow_egress_node
+famiglia_stretta 136 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_x#_flit_#_b_flow_egress_node_id
+famiglia_stretta 136 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_x#_flit_#_b_virt_channel_id
+famiglia_stretta 119 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_x#_vc_free_r_#
+famiglia_stretta 81 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_x#_credit_return_r
+famiglia_stretta 68 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_x#_flit_#_b_flow_vnet_id
+famiglia_stretta 55 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_x#_credit_return_r_#
+famiglia_stretta 44 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_#_x#_flit_#_v
+famiglia_stretta 44 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_#_x#_flit_#_b_head
+famiglia_stretta 44 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_#_x#_flit_#_b_tail
+famiglia_stretta 44 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_#_x#_flit_#_b_flow_vnet_id
+famiglia_stretta 44 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_#_x#_flit_#_b_flow_ingress_node
+famiglia_stretta 44 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_#_x#_flit_#_b_flow_ingress_node_id
+famiglia_stretta 44 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_#_x#_flit_#_b_flow_egress_node
+famiglia_stretta 44 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_#_x#_flit_#_b_flow_egress_node_id
+famiglia_stretta 44 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_#_x#_flit_#_b_virt_channel_id
+famiglia_stretta 38 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_#_x#_vc_free_r_#
+famiglia_stretta 32 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_#_x#_credit_return_r_#
+famiglia_stretta 17 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_x#_vc_free_r
+famiglia_stretta 12 dut/subsystem_sbus/system_bus_noc/noc/noc/router_sink_domain_#/buffer_#_x#_credit_return_r
+secondi 992
+picco_mib 8194
+MISURA_ALBERO: uscita 0, 993 s, picco della memoria di tutti i processi insieme 8.59 GB, picco della macchina 9.60 GB (campioni ogni 0,2 s)

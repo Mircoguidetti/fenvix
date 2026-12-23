@@ -1,0 +1,43 @@
+calcolo senza scambio: A2 4450, con queste divisioni 3906 [3906, 3606, 3391, 3814, 3633, 3787, 3556, 3397]; 26 s
+   X 2666: al più 3 lotti per coppia (168 in tutto): P 4849
+   X 2666: al più 6 lotti per coppia (336 in tutto): P 4651
+   X 2666: un lotto per coppia P 5005; un lotto per parola P 4592
+   FPGA 3: core [84] con troppi registri di rete; margine 400: 330, P 4651
+   FPGA 3: core [84] con troppi registri di rete; margine 200: 326, P 4651
+   FPGA 3: core [84] con troppi registri di rete; margine 100: 323, P 4651
+   FPGA 3: core [84] con troppi registri di rete; margine 50: 322, P 4651
+   FPGA 3: core [84] con troppi registri di rete; margine 100: 323, P 4651
+   FPGA 3: core [84] con troppi registri di rete; margine 50: 322, P 4651
+   FPGA 3: core [84] con troppi registri di rete; margine 25: 322, P 4651
+   FPGA 3: core [84] con troppi registri di rete; margine 100: 323, P 4651
+   FPGA 3: core [84] con troppi registri di rete; margine 50: 322, P 4651
+   FPGA 3: core [84] con troppi registri di rete; margine 25: 322, P 4651
+   FPGA 3: core [84] con troppi registri di rete; margine 100: 323, P 4651
+   FPGA 3: core [84] con troppi registri di rete; margine 50: 322, P 4651
+   FPGA 3: core [84] con troppi registri di rete; margine 25: 322, P 4651
+   FPGA 3: core [84] con troppi registri di rete; margine 100: 323, P 4651
+   FPGA 3: core [84] con troppi registri di rete; margine 50: 322, P 4651
+   FPGA 3: core [84] con troppi registri di rete; margine 25: 322, P 4651
+   FPGA 3: NON STA, registri di rete sopra 256 in ogni prova
+X 2666: P 4651; 386 lotti (di parole non lette 50), al più 49 in uscita e 49 in arrivo; calcolo per FPGA [4035, 4089, 3782, 4630, 3878, 3967, 3979, 3797]; registri di rete 331; 95 s
+   X 1700: al più 3 lotti per coppia (70 in tutto): P 4036
+   X 1700: al più 6 lotti per coppia (91 in tutto): P 4038
+   X 1700: un lotto per coppia P 4042; un lotto per parola P 4085
+   FPGA 3: core [84] con troppi registri di rete; margine 400: 330, P 4036
+   FPGA 3: core [84] con troppi registri di rete; margine 200: 326, P 4036
+   FPGA 3: core [84] con troppi registri di rete; margine 100: 323, P 4036
+   FPGA 3: core [84] con troppi registri di rete; margine 50: 322, P 4036
+   FPGA 3: core [84] con troppi registri di rete; margine 100: 323, P 4036
+   FPGA 3: core [84] con troppi registri di rete; margine 50: 322, P 4036
+   FPGA 3: core [84] con troppi registri di rete; margine 25: 322, P 4036
+   FPGA 3: core [84] con troppi registri di rete; margine 100: 323, P 4036
+   FPGA 3: core [84] con troppi registri di rete; margine 50: 322, P 4036
+   FPGA 3: core [84] con troppi registri di rete; margine 25: 322, P 4036
+   FPGA 3: core [84] con troppi registri di rete; margine 100: 323, P 4036
+   FPGA 3: core [84] con troppi registri di rete; margine 50: 322, P 4036
+   FPGA 3: core [84] con troppi registri di rete; margine 25: 322, P 4036
+   FPGA 3: core [84] con troppi registri di rete; margine 100: 323, P 4036
+   FPGA 3: core [84] con troppi registri di rete; margine 50: 322, P 4036
+   FPGA 3: core [84] con troppi registri di rete; margine 25: 322, P 4036
+   FPGA 3: NON STA, registri di rete sopra 256 in ogni prova
+X 1700: P 4036; 120 lotti (di parole non lette 50), al più 28 in uscita e 16 in arrivo; calcolo per FPGA [3916, 3941, 3657, 3928, 3855, 3955, 4034, 3745]; registri di rete 331; 161 s

@@ -1,0 +1,36 @@
+{
+ "nome": "p7-k320-N4-s1",
+ "N": 4,
+ "k": 320,
+ "seme": 1,
+ "fpga": 7,
+ "F": 1,
+ "NX": 18,
+ "NY": 18,
+ "W": 32768,
+ "vcpl": 2964,
+ "vcpl_fpga": [
+  2964
+ ],
+ "secondi": 101.7,
+ "memorie": 1203,
+ "core_con_memoria_fpga": [
+  80
+ ],
+ "parole_memoria_max": 25249,
+ "istruzioni": 571824,
+ "parole_programma_max": 2001,
+ "lld_lst": 6418,
+ "lld_lst_max": 188,
+ "send": 15377,
+ "parole_programma_max_mem": 1975,
+ "registri_max": 665,
+ "pipeline_max": 623,
+ "rete_max": 69,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  14900
+ ],
+ "picco_mib": 5638
+}

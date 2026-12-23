@@ -1,0 +1,38 @@
+{
+ "nome": "p5-k400-N2-s3",
+ "N": 2,
+ "k": 400,
+ "seme": 3,
+ "fpga": 5,
+ "F": 1,
+ "NX": 20,
+ "NY": 20,
+ "W": 32768,
+ "vcpl": 2770,
+ "vcpl_fpga": [
+  2770
+ ],
+ "secondi": 102.8,
+ "memorie": 1238,
+ "core_con_memoria_fpga": [
+  197
+ ],
+ "parole_memoria_max": 32768,
+ "istruzioni": 414674,
+ "parole_programma_max": 1243,
+ "lld_lst": 11287,
+ "lld_lst_max": 128,
+ "send": 15844,
+ "xsend_max": 42,
+ "core_usati": 400,
+ "parole_programma_max_mem": 1243,
+ "registri_max": 523,
+ "pipeline_max": 521,
+ "rete_max": 76,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  15681
+ ],
+ "picco_mib": 4880
+}
