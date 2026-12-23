@@ -132,3 +132,6 @@ Non scritto nei documenti di AWS e non provato (serve la F2): in che ordine un'a
 interi; quanto dopo `BRESP` una scrittura si vede. Il contratto non ne dipende per i dati (regola 3), né per l'ordine fra due campanelli (si ripetono, §3). Ne dipende per due cose. La prima: dopo `BRESP` una scrittura si vede entro 1 ms
 (conta per riaccendere e per liberare la memoria, regole 7 e 8, e per l'errore 6). La seconda: **gli 8 byte allineati di un campanello devono arrivare interi**. Se arrivassero a metà, un `letto` sbagliato potrebbe far riscrivere un posto non ancora letto. PCIe e i processori x86 trattano 8 byte allineati come un pezzo
 solo (è la base di ogni coda fra scheda e processore), quindi è un'ipotesi piccola, ma resta un'ipotesi.
+
+**Quanto vale il controllo.** Una riga vecchia dietro una testata nuova la ferma solo il CRC: a ogni controllo fallito resta 1 possibilità su 2^32 di prenderla per buona. Se le riletture sono poche non conta;
+se fossero 1 lotto su 1.000 sul Rocket a 64 core sarebbe un valore sbagliato ogni 18 giorni circa (STIMATO). Quindi l'host scrive sempre il contatore delle riletture (registro 22) accanto al risultato.

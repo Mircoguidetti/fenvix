@@ -15,7 +15,7 @@ Qui si fa il **modulo a sé**, provato in Verilator. L'innesto nella CL viene do
 1. **Un anello per coppia e una riga di campanelli per lettore.** Un solo scrittore e un solo lettore per anello: nessuna gara. Una sola lettura da 64 B guarda tutti i mittenti, come contava il piano della 3a (§5).
 2. **Sguardi in fila.** Il conto della 3a aspettava uno sguardo prima di fare il prossimo: da 1 a 2 letture di attesa (288-576 cicli). Qui ne parte uno ogni 48 cicli, fino a 8 in
    volo: l'attesa scende a una lettura più 0-48 cicli. Costa 1,3 byte per ciclo su 50 di banda in lettura.
-3. **Testata per lotto, con i crediti dentro.** Un credito aspetta al più 64 cicli un messaggio su cui salire, poi parte da solo.
+3. **Testata per lotto, con i crediti dentro.** Un credito aspetta al più 64 cicli un messaggio su cui salire; poi parte da solo, appena il canale di scrittura è libero e nell'anello c'è un posto.
 4. **Controllo CRC-32C e rilettura.** Costa circa 4-8 mila LUT (STIMATO, si misura con Yosys) e i cicli per leggere il lotto intero prima di darlo alla macchina. In cambio la correttezza dei dati non dipende da un ordine che AWS non garantisce,
    e il contatore delle riletture dirà sulla F2 se l'ordine c'è. *Piano B:* se il CRC tiene basso il clock, più registri nel suo albero (un ciclo in più, niente altro cambia).
 5. **Il lotto intero nel modulo prima di scrivere e prima di consegnare.** I lotti sono corti (sul Rocket a 64 core 252-625 parole per coppia, cioè 8-20 righe, MISURATO, `a2-misura/A2-k96-a-a0.txt`), quindi costa pochi cicli.
@@ -53,7 +53,7 @@ il controllo scorre i posti nell'ordine in cui sono stati riservati, quindi quan
 ## 3. Perché non si blocca e non perde niente
 - **Leggere non aspetta mai di scrivere.** Le righe buone vanno alla macchina, che le accetta sempre (il credito della v4 garantisce il posto); i crediti ricevuti pure. Quindi ogni anello prima o poi si svuota.
 - **`letto` torna sempre:** viaggia nel campanello, che non ha bisogno di posto in nessun anello e passa davanti ai messaggi. Con il resto di 2^A / 4 non detto, chi manda vede almeno 3/4 di anello libero: 384 righe con A = 9, più del messaggio più lungo (256).
-- **I crediti tornano sempre:** il messaggio di soli crediti vuole un posto, che si libera per il punto sopra. Un credito aspetta al più 64 cicli.
+- **I crediti tornano sempre:** il messaggio di soli crediti vuole un posto, che si libera per il punto sopra.
 - **Buffer in arrivo:** 512 righe, un messaggio al più 256. I messaggi interi escono, quindi quello a metà trova posto.
 - **La corsa dopo:** lo scambio resta acceso fra una corsa e l'altra. Il numero di corsa passa e basta: chi butta i lotti vecchi è la consegna della v4 (ISA v4 §5.2).
 
@@ -69,13 +69,13 @@ permette 512 / 420 = 1,22 righe per ciclo, sopra le 0,79 di 12,60 GB/s: il buffe
 ## 5. Prove
 **Memoria host finta (`banco/`), nuova:** riprende dalla 3a le latenze a scelta e la fotografia dei dati, e aggiunge quello che serve qui: più FPGA e host sulla stessa memoria; risposte in ordine sparso e mescolate fra ID; `ready` a caso su ogni canale; banda di
 lettura e scrittura limitata; scritture che si vedono in ritardo, anche **fuori ordine, a metà lotto** (il campanello prima delle righe) **e a pezzi da 8 byte dentro una riga**; errori `SLVERR`. Fa da arbitro delle regole del §5 del contratto: un ID già in volo, più di 32 letture, un confine di 4 KB,
-`WSTRB` sbagliato, un `AWADDR` che non è il primo byte scritto, un segnale che cambia mentre `valid` aspetta, una scrittura fuori dalla memoria data o su un posto non ancora letto sono errori della prova.
+`WSTRB` sbagliato, un `AWADDR` che non è il primo byte scritto, un segnale che cambia mentre `valid` aspetta, `RREADY` o `BREADY` basso, `WVALID` che manca per più di 16 cicli dopo l'indirizzo (la shell ne dà 2.000), una scrittura fuori dalla memoria data o su un posto non ancora letto sono errori della prova.
 
 | Prova | Cosa guarda |
 | --- | --- |
 | a caso | 1-8 FPGA più l'host, lotti a caso (1-255 righe), crediti, ritardi, sessioni, A 9-15: ogni riga e ogni credito arriva una volta sola, giusto, in ordine per coppia |
 | me stesso | tutti e 9 i bit `attivo` a 1, l'host suona una volta e tace: il suo campanello resta, il lotto di fermata verso sé stessa arriva |
-| risposte lontane | riletture con letture fra 20 e 2.000 cicli, righe che si vedono fino a 3.000 cicli dopo, lotti da 1-20 righe, almeno 100 corse; e un caso diretto: un messaggio che fallisce, dietro una lettura da 2.000 cicli, righe nuove in 20 cicli, consegna fermata da `rx_pronto` finché arriva la risposta vecchia: nessuna risposta vecchia copre righe nuove (con un guasto apposta che toglie l'attesa) |
+| risposte lontane | riletture con letture fra 20 e 2.000 cicli, righe che si vedono fino a 3.000 cicli dopo, lotti da 1-20 righe, almeno 100 corse; e un caso diretto: un messaggio che fallisce, dietro una lettura da 2.000 cicli, righe nuove in 20 cicli, consegna fermata da `rx_pronto` finché arriva la risposta vecchia, almeno 512 righe da leggere dopo il fallimento (il buffer deve fare il giro): nessuna risposta vecchia copre righe nuove (con un guasto apposta che toglie l'attesa) |
 | fuori ordine | campanello visto prima delle righe: riletture > 0 e dati giusti; due campanelli dello stesso posto invertiti e poi silenzio: arriva tutto lo stesso |
 | `rx_pronto` a caso | la macchina che riceve si ferma per tempi corti a caso: niente perso, `RREADY` sempre alto |
 | anello pieno | lettore lento, anello da 512 righe, lotti da 255: nessun blocco, nessun posto riscritto prima di `letto` |
@@ -127,3 +127,4 @@ Un giro = skill gstack 1.113.3.0 (commit 25e7792) e un revisore esterno (un'altr
 | 2 | `plan-eng-review`: 0 / 0 / 4 / 4 PULITO (`gstack/02`) | 0 / 0 / 3 / 3 PULITO (600 corse su 600 buone nel suo modello; senza ripetere i campanelli 27 bloccate su 300) | corretti tutti (tre erano gli stessi per i due): me stesso, posto liberato solo dopo la risposta, elenco unico per accendere e spegnere, memoria da non liberare, che cosa fare dopo un errore, registri scrivibili da acceso, stima 7 giorni e non 5, prove e motivi delle durate |
 | 3 | `plan-eng-review`: 0 / 0 / 1 / 4 PULITO (`gstack/03`) | 0 / 0 / 1 / 2 PULITO (1.500 corse, 2,29 M lotti nel suo modello, 0 blocchi, 0 errori) | corretti tutti. Il medio è lo stesso per i due: un host che riparte dopo una caduta dà sempre `rst` e caricamento. Poi: errori azzerati dall'accensione, errore 6 a tempo, memoria liberata dopo 1 ms, prova "risposte lontane" più dura |
 | 4 | `plan-eng-review`: 0 / 0 / 0 / 2 PULITO (`gstack/04`) | 0 / 0 / 1 / 1 PULITO (1.900 corse su 1.900 buone nel suo modello) | corretti tutti. Il medio: chi riparte azzera sempre la memoria, perché la sessione può ripetersi dopo una ricarica dell'AFI. Poi: `coda` solo a fine messaggio, righe viste a pezzi, caso diretto per le risposte lontane |
+| 5 | `plan-eng-review`: 0 / 0 / 0 / 2 PULITO (`gstack/05`) | 0 / 0 / 0 / 2 PULITO (900 corse su 900 buone nel suo modello, 3,9 M lotti, 3.147 riaccensioni con `rst`) | corretti i 4 bassi. **Progetto chiuso** |
