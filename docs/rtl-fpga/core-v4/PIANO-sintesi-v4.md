@@ -117,7 +117,7 @@ Nel dubbio un percorso conta "solo v4", cioè contro la v4: per esempio la B avr
 - **Due strade nella stessa corsa, che si controllano:** prima i 20.000 arrivi peggiori, messi in classe uno per uno (danno già S, "oggi" e "scambio", se poi il tempo finisce); poi il peggiore di ogni pezzo. Vale sempre il più lento.
 - **Limite dichiarato:** Vivado lavora prima sui percorsi peggiori; quando uno resta fuori, gli altri possono non essere tirati al massimo. I numeri dei pezzi sono quindi minimi, non il meglio possibile. Se P10 non c'è, un pezzo di oggi
   tirato poco può far sembrare S più vicino di quanto è: `regola.py` lo ricorda quando dice "v4" senza P10.
-- **Altro limite:** le misure che l'host scrive prima della corsa (`rnd`, `plen`, `vcpl`) stanno nella porta, ma arrivano al passo e all'emissione, quindi un loro percorso conta "solo v4" anche se durante la corsa sono ferme. Se il peggiore parte da lì (riga `FNX|da_a`: `u_m4/rnd_reg`, `u_m4/vcpl_reg`, `plen_reg`), si dice
+- **Altro limite:** le misure che l'host scrive a motore fermo (`rnd`, `vcpl`, `n_vcycle`, `ha_fermata`, `maschera`, `fermi`, `n_agenda`, `n_passi`, `n_stato`, `q_max`, e nei core `plen` e `rd_doppi`) stanno nella porta, ma arrivano al passo e all'emissione, quindi un loro percorso conta "solo v4" anche se durante la corsa sono ferme. Se il peggiore parte da lì (riga `FNX|da_a`: `u_m4/rnd_reg` e così via), si dice
   a Mirco prima di chiamarlo "sotto".
 - L'area per pezzo esce da `report_utilization -hierarchical` sulla stessa corsa (dei 64 core se ne stampa uno).
 
@@ -163,7 +163,7 @@ tabelle arriva a 1,21 con 0,4 ns: non conta per la scelta (§4) e si corregge co
 | **Totale** | **2,75** | in D4 erano 3: il ponte riusato toglie un quarto di giorno |
 
 **Se va male:**
-- *Vivado non legge il codice:* la corsa finisce in meno di un'ora (circa 1 €), si corregge e si rilancia. Prima lo leggono Verilator e Yosys, quindi è poco probabile.
+- *Vivado non legge il codice:* la corsa finisce in meno di un'ora, ma la macchina resta accesa finché non si lancia `raccogli.sh`: al controllo delle 2 ore sono circa 2 €. Si corregge e si rilancia. Prima lo leggono Verilator e Yosys, quindi è poco probabile.
 - *La v4 sta sotto il 95 %, non ci sta o supera le 16 ore:* un tentativo solo sul pezzo indicato dai rapporti (altri registri con DP e DT, o la logica di quel pezzo), poi la strada B (`CONFRONTO-D4.md` §5).
 - *Il pezzo peggiore è nella porta dell'host* (arriva a tutti i core in un ciclo): non conta per la scelta e si corregge con un registro, uguale per tutte le strade.
 - *Il pezzo peggiore è raccolta o consegna:* regola "incerto" di §4.
@@ -180,3 +180,4 @@ Ogni giro: skill gstack completa più un revisore esterno nuovo (un'altra istanz
 | 5 | piano e codice, `071af0f1` | `plan-eng-review` 0/0/0/2; `review` completa 0/0/1/1 | 0/0/0/2 | PULITO per tutti e tre, con un medio, sulla regola: con P10 fermo nella porta dell'host il programma chiamava "D4 alla lettera" un conto che la escludeva, e diceva "sotto" senza passare da Mirco. Ora è "incerto". Corretti i bassi (nome del conto sulla console, tempi della tabella, percentuali con due decimali) |
 | 6 | piano e codice, `4f28b495` | `plan-eng-review` 0/0/2/2; `review` completa 0/0/0/3 | 0/0/0/2 | PULITO per tutti e tre, con due medi, sulla lettura del risultato: (1) "v4" senza avviso se i pezzi di oggi vanno, dentro la v4, molto meno che in P10: ora è "incerto"; (2) tre percorsi contati "oggi" (dallo stato all'emissione, da stato e stadi agli errori) nella v4 hanno logica in più: ora contano "solo v4". Corretti i bassi, con tre prove nuove |
 | 7 | piano e codice, `10c44f19` | `plan-eng-review` 0/0/1/1; `review` completa 0/0/0/2 | 0/0/0/1 | PULITO per tutti e tre, con un medio: il programma diceva "v4" senza nominare la porta dell'host, che può essere il pezzo più lento della v4 costruita. Ora il clock vero si chiede e si dice sempre. Corretti i bassi, con una prova in più sull'anello |
+| 8 | piano e codice, `d4a04250` | `plan-eng-review` 0/0/0/3; `review` completa 0/0/0/2 | 0/0/0/1 | PULITO per tutti e tre, solo bassi: corretti, prove automatiche rifatte, revisione chiusa (regola del 22/12) |

@@ -24,6 +24,8 @@ Il posto del percorso di P10 (righe FNX|percorso_da|clk_main_a0 e percorso_a) si
 Valgono solo se la riga della v4 finisce con "collegato tutto": se no i ritardi dei fili sono stime. P10 si usa solo se la sua riga dei
 tempi è FNX|tempi|post_route o FNX|tempi|post_route.VIOLATED: gli altri punti della corsa sono prima dei fili veri.
 
+host può essere ? (la riga dei 20.000 arrivi, se i rapporti si sono fermati a metà).
+
 Uso: python3 regola.py S oggi scambio host [P10 comune|xsend|host]        python3 regola.py --prova
 """
 import itertools
@@ -60,8 +62,8 @@ SCAMBIO_LENTO = 'raccolta o consegna vanno più piano del core di oggi e nascond
 OGGI_LENTO = ('i pezzi del core di oggi vanno più piano dentro la v4 che da soli (P10): si guarda perché (riga FNX|da_a: fili lunghi, posto), '
               'prima di decidere')
 SOTTO = ('si corregge una volta il pezzo peggiore solo v4, poi la strada B. Se il suo percorso va dalla consegna alle cassette, dal passo alla '
-         'consegna, o fra raccolta e code, si corregge comunque: la B ne avrebbe uno simile. Se parte da u_m4/rnd_reg, u_m4/vcpl_reg o plen_reg, ferme durante la corsa, si '
-         'dice a Mirco prima')
+         'consegna, o fra raccolta e code, si corregge comunque: la B ne avrebbe uno simile. Se parte da una misura che l\'host scrive a motore fermo '
+         '(elenco nel piano, §4), si dice a Mirco prima')
 
 
 def consiglio(s, oggi, scambio, p10=None, posto=None):
@@ -89,10 +91,18 @@ def risposta(s, oggi, scambio, host, *p10):
         r.append('decide Mirco: con D4 alla lettera sarebbe v4')
     if e == 'V4' and (not p10 or p10[1] != 'comune'):
         r.append('il clock dei pezzi del core di oggi da soli non è misurato (P10 manca, o è fermo altrove): O è solo un minimo, e potrebbero fare di più')
+    o = max(min(oggi, TETTO), min(p10[0], TETTO) if p10 else 0)
+    if e == 'V4' and scambio < float(SOGLIA) * o:
+        r.append('raccolta o consegna vanno più piano del core di oggi: la B le avrebbe uguali, ma si correggono comunque')
     q = {'solo v4': s, 'pezzi di oggi': oggi, 'raccolta e consegna': scambio, "porta dell'host": host}
+    letta = host is not None
+    if not letta:
+        del q["porta dell'host"]
     vero = min(min(q.values()), TETTO)
-    r.append(f'clock vero di questa v4: {vero:g} MHz' + ('' if vero == TETTO else ', per ' + ' e '.join(k for k, v in q.items() if v == vero)))
-    if host < min(s, oggi, scambio, TETTO):
+    r.append(f'clock vero di questa v4: {"" if letta else "al più "}{vero:g} MHz' + ('' if vero == TETTO else ', per ' + ' e '.join(k for k, v in q.items() if v == vero)))
+    if not letta:
+        r.append("porta dell'host non letta: potrebbe essere lei la più lenta")
+    elif host < min(s, oggi, scambio, TETTO):
         r.append("la porta dell'host è la più lenta e non entra nei conti: D4 non la nomina, è uguale in tutte le strade e si corregge con un registro. "
                  'Va corretta comunque prima di usare questo clock')
     return r
@@ -131,6 +141,10 @@ def prova():
                  (160, 170, 170, 150, 'comune'): [P10_LENTO], (160, 170, 170, 150, 'host'): [P10_HOST]}.items():
         assert consiglio(*n) == t, (n, consiglio(*n))
     for n, dentro, fuori in [((154.6, 151.1, 143.5, 125.2), ['V4: ', '125.2 MHz, per porta dell', 'Va corretta comunque'], ['decide Mirco']),
+                             ((240, 245, 200, 220), ['V4: ', '200 MHz, per raccolta e consegna', 'si correggono comunque'], ['Va corretta']),
+                             ((239, 240, 121, 250, 240, 'comune'), ['121 MHz, per raccolta e consegna'], ['Va corretta']),
+                             ((260, 256, 270, 255), ['V4: ', 'questa v4: 250 MHz'], ['Va corretta', 'si correggono comunque']),
+                             ((200, 200, 200, None), ['V4: ', 'al più 200 MHz', 'non letta'], ['Va corretta']),
                              ((240, 245, 250, 250), ['V4: ', '240 MHz, per solo v4', 'non è misurato'], ['Va corretta']),
                              ((260, 251, 270, 255, 262, 'comune'), ['V4: ', 'questa v4: 250 MHz'], ['per ', 'Va corretta', 'non è misurato']),
                              ((240, 195, 250, 230, 240, 'comune'), ['INCERTO', 'decide Mirco', '195 MHz, per pezzi di oggi'], ['Va corretta']),
@@ -146,6 +160,6 @@ if __name__ == '__main__':
     else:
         a = sys.argv[1:]
         assert len(a) == 4 or len(a) == 6 and a[5] in POSTI, __doc__
-        n = [float(x) for x in a[:5]] + a[5:]
-        assert min(n[:5]) > 0, __doc__
+        n = [None if (i, x) == (3, '?') else float(x) for i, x in enumerate(a[:5])] + a[5:]
+        assert all(x is None or 0 < x < 10000 for x in n[:5]), __doc__
         print('\n'.join(risposta(*n)))

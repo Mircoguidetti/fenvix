@@ -189,7 +189,7 @@ proc per_pezzi {} {
   cerca prova "anello ->" $anello [unisci {*}$miei ponte anello]
   cerca prova "-> anello" [unisci {*}$miei ponte] $anello
   # le due strade: se la prima ha un percorso peggiore, i gruppi di celle non sono quelli giusti (vale comunque il peggiore)
-  foreach c {solo_v4 oggi scambio} {
+  foreach c {solo_v4 oggi scambio host} {
     if {![info exists GENERALE($c)]} continue
     set g [lindex $GENERALE($c) 0]
     set esito [expr {![info exists PEZZI_P($c)] || $g < [lindex $PEZZI_P($c) 0] - 0.0005 ? "IL GENERALE NE HA UNO PEGGIORE: vale quello" : "torna"}]

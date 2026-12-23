@@ -201,6 +201,13 @@ def controlla(righe, pezzo, percorsi, falliti=(), circuito='post_route: collegat
         if not arr and c in primi:
             riga = [x for x in righe if x.startswith(f'FNX|generale|{c}|')]
             assert len(riga) == 1 and f'slack_ns={primi[c]:.3f}|' in riga[0], (c, primi[c], riga)
+    # le tre ricerche dell'host
+    gruppi = {'ponte -> macchina': lambda d, a: d == 'ponte' and a not in ('ponte', 'anello'), 'macchina -> ponte e porta': lambda d, a: d not in ('ponte', 'anello') and a in ('ponte', 'porta'),
+              'dentro il ponte': lambda d, a: d == a == 'ponte'}
+    for nome, vale in gruppi.items():
+        v = [s for a, b, s in percorsi if vale(pezzo[a.rpartition('/')[0]], pezzo[b.rpartition('/')[0]])]
+        riga = [x for x in righe if x.startswith(f'FNX|percorso|host {nome}|')]
+        assert falliti or not v or len(riga) == 1 and f'slack_ns={min(v):.3f}|' in riga[0], (nome, v and min(v), riga)
     regola = [x for x in righe if x.startswith('FNX|regola|')]
     assert [x.split('|')[2] for x in regola] == ['dai 20.000 arrivi peggiori', 'finale'], regola
     prima = {c: primi.get(c) for c in CONTANO}
