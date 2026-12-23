@@ -48,7 +48,7 @@ console() { # $1 macchina; salva la console se c'è ("None" o vuota: non più di
     printf '%s\n' "$c" > $W/console-$1.txt; LETTA=si
     # una riga FNX vuol dire che lo script è partito: lo si ricorda, anche se FNX|INIZIO esce poi dai 64 KB
     grep -qa 'FNX|' $W/console-$1.txt && touch $W/partita-$1; fi; }
-righe() { grep -a 'FNX|' $W/console-$1.txt 2>/dev/null | sed 's/^.*FNX|/FNX|/' | cut -c1-300; }
+righe() { grep -ao 'FNX|.*' $W/console-$1.txt 2>/dev/null | cut -c1-300; }
 for ID in $IDS; do
   LETTA=no   # diventa si se in questo giro AWS ha dato la console; se no resta quella di un raccogli.sh di prima
   ATTUALE=no # diventa si se in questo giro AWS ha dato la console di adesso (--latest)

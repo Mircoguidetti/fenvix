@@ -205,7 +205,7 @@ proc per_pezzi {} {
 # il circuito è collegato tutto e senza errori? Prima dell'instradamento, o se non è riuscito, i ritardi dei fili sono stime
 proc instradamento {nome} {
   global out circuito
-  set circuito "$nome: INSTRADAMENTO NON LETTO, guardare le righe FNX|instradamento"
+  set circuito "$nome: INSTRADAMENTO NON LETTO, guardare le righe instradamento"
   report_route_status -file $out/instradamento.rpt
   set fd [open $out/instradamento.rpt]; set righe [split [read $fd] "\n"]; close $fd
   foreach r [lrange [lsearch -all -inline $righe {*# of *}] 0 14] { puts "FNX|instradamento|[string trim [regsub -all {(\.\.+|\s)+} $r { }]]" }

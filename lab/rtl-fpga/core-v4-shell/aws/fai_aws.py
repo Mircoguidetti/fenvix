@@ -55,6 +55,8 @@ CAMBI = {
         ('fnx-p10-', 'fnx-v4-', None),
         ('fase3-p10', 'core-v4-sintesi', 1),
         ('kit|sim|sim_avanzamento|build_inizio', 'kit|build_inizio', 1),
+        # from the first FNX| of the line, not from the last one
+        ("righe() { grep -a 'FNX|' $W/console-$1.txt 2>/dev/null | sed 's/^.*FNX|/FNX|/' |", "righe() { grep -ao 'FNX|.*' $W/console-$1.txt 2>/dev/null |", 1),
     ],
     'sulla_macchina.sh': [
         ('# Fase 3, P10: gira', '# Sintesi di prova del core v4 (fatto da fai_aws.py da fase3/aws/sulla_macchina.sh: non si cambia a mano): gira', 1),
@@ -139,6 +141,13 @@ proc get_timing_paths {args} { return s1 }
         ('FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C FNX_SOLO_SIM=${SOLO_SIM:-0} \\', 'FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C \\', 1),
         ('tutto passa fallisce tempi rapporti_tempo violata fino_phys_opt rotta solo_sim py_collegamento', 'tutto passa tempi rapporti_tempo violata fino_phys_opt rotta py_collegamento', 1),
         ('FNX|file|11 file', f'FNX|file|{N} file', 1),
+        # the last check of every case: its lines, as raccogli.sh prints them, give the right verdict in regola.py
+        ('fatto() { [', '''verdict() { local want got A=$RADICE/''' + MIO + '''
+  case $1 in tempi|fino_phys_opt) want='NON RIESCE';; rapporti_tempo|rotta|ip_assenti|wget_no|sha|file_tempo|file) want='SENZA NUMERI';; *) want=V4;; esac
+  cp $C/console $C/console-x.txt
+  got=$(W=$C; eval "$(grep '^righe()' $A/aws/raccogli.sh)"; righe x > $C/run.txt; python3 $A/regola.py --corsa $C/run.txt 2>&1)
+  grep -q "^$want: " <<<"$got" || { echo "WRONG ($1): expected $want, regola.py says: $got"; ok=0; okc=0; }; }
+fatto() { verdict $1; [''', 1),
         ('"design: cl_id_defines.vh fnx_cl.sv fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_core.sv fnx_macchina.sv fnx_nodo.sv rf_diviso_rete256_lutram.v"\n'
          '  ha passa "traccia FNXTRACCIA 1 8077"\n'
          '  ha passa "FNX|sim_avanzamento|"; ha passa "FNX|sim|esito=PASS|codice=0|"; ha passa "FINE|errori=0|ops=8077/8077|protocollo=0"\n',

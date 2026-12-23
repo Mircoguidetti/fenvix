@@ -235,9 +235,16 @@ def controlla(righe, pezzo, percorsi, falliti=(), circuito='post_route: collegat
 
 
 def ended(lines):
-    """how regola.py reads the end of this run (None: the numbers decide)"""
+    """how regola.py reads the end of this run, after the filter of raccogli.sh (None: the numbers decide)"""
+    lines = [x for x in lines if x.startswith('FNX|')]
+    with open(os.path.join(QUI, 'raccogli.sh')) as f:
+        keep = next(x for x in f if x.startswith('righe() {'))
+    with tempfile.TemporaryDirectory() as d:
+        with open(os.path.join(d, 'console-x.txt'), 'w') as f:
+            f.write('\n'.join(['[   12.3] boot', *('[   99.9] ' * (i % 2) + x for i, x in enumerate(lines)), f'FNX|FINE|600min|righe={len(lines) + 1}', '']))
+        text = subprocess.run(['bash', '-c', keep + 'righe x'], env={**os.environ, 'W': d}, capture_output=True, text=True, check=True).stdout
     try:
-        return regola.read_run('\n'.join([*lines, 'FNX|FINE|600min']))[0]
+        return regola.read_run(text)[0]
     except regola.Unreadable:
         return 'unreadable'
 
@@ -291,7 +298,7 @@ def main():
     assert ended(righe) == 'SENZA NUMERI'                      # numbers of a circuit that is only placed
     # circuito non collegato, con errori, o stato che non si legge: la riga della regola lo dice
     for strade, detto in (('0 0', 'NON COLLEGATO TUTTO, numeri solo indicativi'), ('1 1', 'NON COLLEGATO TUTTO, numeri solo indicativi'),
-                          ('? ?', 'INSTRADAMENTO NON LETTO, guardare le righe FNX|instradamento'), ('errore', 'INSTRADAMENTO NON LETTO, guardare le righe FNX|instradamento')):
+                          ('? ?', 'INSTRADAMENTO NON LETTO, guardare le righe instradamento'), ('errore', 'INSTRADAMENTO NON LETTO, guardare le righe instradamento')):
         righe = corri(cell, percorsi, strade=strade)
         controlla(righe, pezzo, percorsi, circuito='post_route: ' + detto)
         assert ended(righe) == ('NON RIESCE' if detto.startswith('NON') else 'unreadable'), strade
