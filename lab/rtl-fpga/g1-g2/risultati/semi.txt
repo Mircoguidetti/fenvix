@@ -1,0 +1,93 @@
+# prova_semi.py (23/12, MISURATO): quante volte il confronto prende il guasto, cambiando il seme (semi 100-119 con 2000 cicli, 100-109 con 8000; lanciato con una copia di prova_semi.py che ha 2000 di serie)
+# chip: tm = chip/timer.v, tr = chip/trappola.v, rn = chip/reset_lungo.v (copie dei revisori con un altro commento o nome)
+# codice: confronto_casuale.py dopo le correzioni del giro 14 (due corse per verso)
+== semi-tm.txt
+100 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+101 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+102 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+103 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+104 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+105 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+106 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+107 passa
+108 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+109 passa
+110 passa
+111 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+112 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+113 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+114 passa
+115 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+116 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+117 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+118 passa
+119 passa
+presi 14 su 20
+== semi-tr2.txt
+100 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+101 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+102 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+103 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+104 passa
+105 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+106 passa
+107 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+108 passa
+109 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+110 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+111 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+112 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+113 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+114 passa
+115 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+116 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+117 passa
+118 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+119 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+presi 15 su 20
+== semi-rn300.txt
+100 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+101 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+102 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+103 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+104 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+105 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+106 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+107 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+108 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+109 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+110 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+111 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+112 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+113 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+114 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+115 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+116 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+117 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+118 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+119 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+presi 20 su 20
+== semi-tm-8000.txt
+100 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+101 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+102 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+103 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+104 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+105 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+106 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+107 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+108 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+109 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+presi 10 su 10
+== semi-tr2-8000.txt
+100 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+101 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+102 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+103 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+104 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+105 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+106 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+107 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+108 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+109 preso il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (corsa "rese
+presi 10 su 10
