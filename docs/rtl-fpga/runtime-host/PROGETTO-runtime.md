@@ -76,8 +76,9 @@ Nessun pezzo del nucleo nomina lotti, cassette, crediti o il bit di j. Con la st
 - **Deposito:** un gruppo di registri, pezzi e parole di memoria. Prima si controlla tutto, poi si scrive; poi si rifanno tutti i derivati, nell'ordine del file. Depositare un registro derivato, o un suo pezzo, è un
   errore: il valore si perderebbe subito.
 - **Fotografia:** oggetto in memoria, salvabile su file con l'impronta del programma. Il file ha anche lo sha256 di tutto il suo contenuto. Rimetterla in un altro programma è un errore. Il ripristino non ricarica il programma: costanti e istruzioni non cambiano mai (ISA §2.5).
-- **Errori:** un codice e un testo, mai una stampa o un'uscita. Dopo un errore della strada lo stato non è noto e serve `fnxrt_carica`. **Memoria finita:** la memoria si prende prima di toccare la macchina o di chiamare il banco,
-  quindi l'errore arriva a macchina ferma, con stato buono e coda intatta. Se serve a metà di un pezzo (coda che cresce), si riserva prima e vale come l'errore del banco allo stesso ciclo, ma con il suo codice.
+- **Errori:** un codice e un testo, mai una stampa o un'uscita. Dopo un errore della strada lo stato non è noto e serve `fnxrt_carica`. **Memoria finita:** ogni funzione prende la memoria che
+  le serve prima di toccare la macchina: se manca, lo stato è buono e la coda intatta. La sola presa a corsa avviata è il posto in coda del gruppo k: si prende prima di chiamare il banco, e se manca vale come un errore del
+  banco sugli ingressi di k, con il codice suo.
 - **Nessuna variabile globale,** nessuna dipendenza oltre alla libreria C, nessuna chiamata di rete (regola N9 del piano).
 
 ## 4. Verso la macchina (`fnx_strada.h`)
