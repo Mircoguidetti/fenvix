@@ -1,0 +1,2 @@
+registri 13667 e 13607, memorie 715 e 775; sciolte in un registro dalla strada vecchia: 60; stessi nomi e misure per tutto il resto: True
+30 stati a caso: 431619 confronti, 441 non confrontati (dipendono da letture oltre la memoria), 0 elementi diversi

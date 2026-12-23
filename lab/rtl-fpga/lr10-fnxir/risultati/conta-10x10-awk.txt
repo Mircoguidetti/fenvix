@@ -1,0 +1,3 @@
+operazioni 2454447 (costanti 10727); ingressi 21; uscite 20; core 97
+registri 184767, bit 1685120, parole 244301, stretti 155895, da 1 bit 88020, interni 0, contatori A2 0
+memorie 9770, piccole 5005, parole 2668675, parole piccole 95875, più grande dut/subsystem_l2_wrapper/l2/inclusive_cache_bank_sched/bankedStore/cc_banks_0/cc_banks_0_ext/mem_0_0/ram 8192

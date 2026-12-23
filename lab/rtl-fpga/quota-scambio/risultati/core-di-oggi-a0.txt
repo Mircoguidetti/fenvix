@@ -1,0 +1,3 @@
+calcolo senza scambio: A2 4605, con queste divisioni 3826 [3717, 3601, 3420, 3620, 3532, 3576, 3826, 3622]; 19 s
+X 2666: P 5080 con le fasi [563, 563, 563, 0, 563, 563, 563, 563]; 106 lotti (di parole non lette 50), al più 14 in uscita e 14 in arrivo; calcolo per FPGA [3713, 3839, 3480, 4005, 3563, 3855, 3810, 3642]; registri di rete 196; 20 s
+X 1700: P 4114 con le fasi [563, 563, 563, 0, 563, 563, 563, 563]; 106 lotti (di parole non lette 50), al più 14 in uscita e 14 in arrivo; calcolo per FPGA [3713, 3839, 3480, 4005, 3563, 3855, 3810, 3642]; registri di rete 196; 21 s

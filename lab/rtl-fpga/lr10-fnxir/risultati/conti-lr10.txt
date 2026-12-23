@@ -1,0 +1,12 @@
+operazioni per core: 266 core per FPGA 1153, 320 959, 420 730, 504 609
+porte per operazione 8.15, istruzioni x86 per operazione 2.09
+divisione-10x10-s1.txt
+parole: stimate 115794, misurate 22233, 5.2 volte meno
+stretti 73% delle parole; impacchettati 8256 (63% in meno), minimo 7672
+coppie: byte dello scrittore più carico 14336 (FPGA 1), del lettore più carico 37824 (FPGA 0, 85% delle parole), medio 5744
+pacchi_a: byte dello scrittore più carico 3456 (FPGA 1), del lettore più carico 13312 (FPGA 0, 79% delle parole), medio 2232
+divisione-10x10-senza-morti-s1.txt
+parole: stimate 115794, misurate 3239, 35.7 volte meno
+stretti 68% delle parole; impacchettati 1547 (52% in meno), minimo 1454
+coppie: byte dello scrittore più carico 2176 (FPGA 5), del lettore più carico 2112 (FPGA 5, 29% delle parole), medio 992
+pacchi_a: byte dello scrittore più carico 1088 (FPGA 5), del lettore più carico 1088 (FPGA 2, 29% delle parole), medio 544
