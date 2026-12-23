@@ -86,7 +86,7 @@ function regola_(   g, q, d, i, r, cala, uguale) {
   print "C con V = 2, stesso caso, margine: " r "; B se manda tutto entro il 20 % del calcolo: " campo(2) }
 BEGIN {
   CAT = 58; SL = 1699; T[1] = 3.56; T[2] = 7.51; TL[1] = 5.99; TL[2] = 11.25; N[1] = "leggero"; N[2] = "pesante"; F = 250
-  if (misure) { n = split(misure, u, " "); if (n != 9 && n != 11) { print "servono 9 o 11 numeri"; exit 1 }
+  if (misure != "") { n = split(misure, u, " "); if (n != 9 && n != 11) { print "servono 9 o 11 numeri"; exit 1 }
     if (n == 9) u[10] = u[11] = SL
     split("50 50 1000 1 100 100 1000 -100 100 0 0", bassi, " "); split("500 500 20000 100 10000 10000 20000 100 10000 5000 5000", alti, " ")
     for (i = 1; i <= 11; i++) { if (u[i] !~ /^-?[0-9]+([.][0-9]+)?$/) { print "non è un numero: " u[i]; exit 1 }

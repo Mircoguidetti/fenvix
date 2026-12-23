@@ -8,7 +8,7 @@ più"). **Decide Mirco.** Etichette: MISURATO, STIMATO, DICHIARATO, RIPORTATO.
 
 - **Le 30 sintesi sul core di oggi così com'è non si fanno.** Con 8 FPGA non sa scambiare in fretta, e il pezzo che manca cambia il circuito: andrebbero rifatte.
 - **La scelta si conferma con R** (velocità della v4 diviso velocità della strada B, §3), rifatto con i valori misurati in sei casi prima di scrivere il
-  compilatore. **R da 0,95 in su: v4. Sotto: B.** Se i sei casi non sono d'accordo, o se la strada scelta non arriva all'obiettivo, decide Mirco prima di andare avanti (§6).
+  compilatore. **R da 0,95 in su: v4. Sotto: B.** Se i sei casi non sono d'accordo, o se la strada scelta non arriva all'obiettivo, decide Mirco (§6).
 
 Le strade per 8 FPGA sono tre:
 
@@ -181,13 +181,12 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
    più di 256 tutti i programmi misurati, quindi è probabile il 512. Così il clock misurato è quello del circuito che si usa. **Raccolta e consegna devono essere collegate** (al PCIM, o fra loro con un
    giro di registri): con le porte ferme a zero, come sono oggi nella CL, il sintetizzatore ne toglie gran parte e il clock esce troppo bello. Se il clock è sotto quello del core di
    oggi per un percorso solo, un registro in più su quel percorso (1-2 giorni e un'altra delle 5 sintesi, come il piano B di P10).
-3. **Intanto, 0 €** (1,5 giorni): si compila il Rocket a 64 core con ordini nuovi, a 80 e a 96 core per FPGA e con tre ordini di partenza ciascuno: 30 ordini, compilato una volta
+3. **Intanto, 0 €** (1,5 giorni): si compila il Rocket a 64 core con ordini nuovi, a 80 e a 96 core per FPGA e con tre ordini di partenza ciascuno: 24 ordini, compilato una volta
    per B e una per la v4 (`conti-d4/xrcv.py`, al più 16 valori di un lotto per core) e poi provato sull'RTL (`scambio_vero.py 3`, cioè 3 righe
-   aperte, come le misure di §2). Sono 60 programmi, circa 7 ore di computer, due
-   alla volta:
-   - l'ordine "per B", con i valori per le altre FPGA prima di tutto;
-   - quattro ordini "per la v4", in cui in più i valori ricevuti si usano non prima dello 0, 10, 20 e 40 % del calcolo. Il compilatore di oggi da solo li usa subito, e il vantaggio della
-     v4 non si vedrebbe.
+   aperte, come le misure di §2). Sono 48 programmi, circa 11 ore di computer,
+   uno alla volta (6,8 GB l'uno, MISURATO: due insieme possono passare l'80 % della memoria):
+   - uno con i valori per le altre FPGA prima di tutto, e quelli ricevuti usati subito, come fa da solo il compilatore di oggi;
+   - tre in cui in più i valori ricevuti si usano non prima del 10, 20 e 40 % del calcolo: senza, il vantaggio della v4 non si vedrebbe.
 
    Per ogni programma si leggono VCPL, registri della rete e scambio sull'RTL (quello del 64 core: il comando qui sotto aggiunge lui i cicli di lr10); per B anche i passi di consegna e
    l'**ultimo invio** (in % di VCPL); per la v4 la
@@ -195,20 +194,24 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
    serve al 20 % del ciclo dopo, distanza 40; è negativa se serve più tardi di quanto parte. Vale la più alta fra i lotti (prudente).
 4. **Si calcola R, prima di scrivere il compilatore,** una volta per ognuno dei sei casi (tre ordini di partenza, 80 e 96 core):
    `python3 conti_d4.py <clock v4> <clock B> <B: VCPL> <ultimo invio %> <scambio> <passi di consegna> <v4: VCPL> <distanza %> <scambio> [<crescita B> <crescita v4>]`
-   - **Prima si scelgono gli ordini,** con i primi nove numeri. Tutti e cinque gli ordini valgono per tutte e due le strade, e ognuna si tiene quello che le dà il margine più alto (per la v4
+   - **Prima si scelgono gli ordini,** con i primi nove numeri. Tutti e quattro gli ordini valgono per tutte e due le strade, e ognuna si tiene quello che le dà il margine più alto (per la v4
      sempre quello con un ciclo in volo; a pari margine, il VCPL più basso). Un programma conta solo se i suoi **registri della rete** stanno nel banco che è stato sintetizzato (256 o 512);
      se no si ricompila con al più 32 valori per lotto e core, che sono meno giri sulla rete.
-   - **Poi si misura lo scambio di lr10, sempre,** per i due ordini scelti: `scambio_vero.py --copie 3 3 <file>.lotti`. In tutto 12 prove da circa un'ora e un quarto, due alla volta: 7-8 ore di
+   - **Poi si misura lo scambio di lr10, sempre,** per i due ordini scelti: `scambio_vero.py --copie 3 3 <file>.lotti`. Almeno 12 prove da circa un'ora e un quarto, due alla volta: 7-8 ore di
      computer, 0 €. Senza, il comando aggiunge 1.699 cicli, che sono prudenti per l'obiettivo ma possono spostare R verso B (§2).
      **Crescita = (scambio con 3 copie − scambio con 1) × 1,25**, arrotondata in su (STIMATO: da 3 a 3,32 copie il conto del caricatore cresce al più di 1,195 volte in 60 casi; con l'ultimo
      tratto misurato sull'RTL viene 1,224). Esempio, con due casi già misurati: B da 1.107 a 1.715 cicli, crescita 760; v4 da 1.742 a 2.441, crescita 874.
-   - **Si ripete il comando con le due crescite in fondo:** R e margini sono quelli di questa stampa.
+   - **Si ripete il comando con le due crescite in fondo, su tutti e quattro gli ordini,** perché l'ordine migliore può cambiare. A un ordine non ancora misurato si dà la crescita più bassa fra
+     quelle misurate per la stessa strada nello stesso caso. Se vince un ordine non misurato si misura anche quello e si ripete, finché vince un ordine misurato: R e margini sono i suoi.
    - **La strada la dice R,** con tutti e sei i casi: **da 0,95 in su v4, sotto B.** Se non danno tutti la stessa, **decide Mirco**; io consiglio quella che esce in più casi e, a pari numero, la v4.
-   - **L'obiettivo lo dicono i tre casi a 80 core** (266 su lr10; quelli a 96, cioè 320, solo con O8): vale il margine più basso dei tre per la strada scelta, e deve essere almeno 1.
-   - Se la strada è la v4 e con un ciclo in volo non arriva, si guarda il margine con due cicli (il più basso dei tre casi, ognuno con l'ordine che lo dà più alto e la sua crescita: al più altre 3 prove). Se
+   - **L'obiettivo lo dicono i tre casi a 80 core** (266 su lr10): vale il margine più basso dei tre per la strada scelta, e deve essere almeno 1.
+     I casi a 96 core (320 su lr10) valgono per l'obiettivo solo quando O8 è fatto nel circuito: oggi non lo è.
+   - Se la strada è la v4 e con un ciclo in volo non arriva, si guarda il margine con due cicli (il più basso dei tre casi, ognuno con l'ordine che lo dà più alto, scelto e misurato allo stesso modo). Se
      arriva, la v4 con un ciclo si fa lo stesso per prima, e i 14 giorni in più li **decide Mirco** dopo il passo 5. Se però B arriva già (il più basso dei suoi tre), **decide Mirco** subito.
    - Se non arriva nemmeno così, o se la strada è B e non arriva, **decide Mirco**: gli si porta il conto con le soluzioni (un registro sul percorso peggiore, un ordine migliore degli invii,
      la v4 con due cicli in volo anche se R diceva B).
+   - **Ogni volta che a 80 core la strada scelta non arriva con un ciclo in volo,** ma il più basso dei suoi tre casi a 96 sì, a Mirco si porta anche **O8 con 320 core**: 3-4 giorni (§5) invece di 14,
+     vale per B e per la v4. Il clock a 320 core, con la FPGA più piena, lo conferma la sintesi del passo 5.
 
    La "Scelta" che il comando stampa applica le stesse regole a un caso solo: la decisione si prende su tutti e sei come scritto qui.
 
@@ -217,7 +220,7 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
    Se una sintesi non dà un clock (non sta, o supera 16 ore) si segue `P10` §7; se manca quello del core di oggi, si usano i pezzi della v4.
 5. **Prima delle 30 sintesi** se ne fa una della strada scelta alla taglia di lr10, cioè **266 core** (320 solo con O8), dentro le 5 approvate; se sono finite, o se sono finiti i 75 €, serve un sì di Mirco
    (9-20 €). Il clock vero di lr10 è quello. La scelta non cambia più: si rifà solo il controllo dell'obiettivo, con lo stesso comando, il clock nuovo in tutti e due i posti e le crescite del
-   passo 4, e si legge solo il margine della strada scelta, il più basso dei tre casi a 80 core.
+   passo 4, e si legge solo il margine della strada scelta, il più basso dei tre casi a 80 core (a 96, se la sintesi è a 320 core con O8).
 
 **Piano B, e quanto costa cambiare idea:**
 - **dalla v4 a B** dopo la sintesi: si perdono 3 giorni e una sintesi (9-20 €), due se si prova il registro; raccolta e consegna della v4 si riusano;
@@ -227,7 +230,7 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
 
 ## 7. Revisione
 Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `review` completa (`--all-specialists`) su conti e contratto 4.1, e un revisore esterno
-(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`70`.
+(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`73`.
 
 | Giro | `plan-ceo-review` | `review` conti e ISA 4.1 | Revisore esterno | Dopo |
 | --- | --- | --- | --- | --- |
@@ -245,3 +248,4 @@ Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `revie
 | 12 | 0 / 0 / 2 / 4 PULITO | 0 / 0 / 0 / 3 PULITO | 0 / 0 / 0 / 3 PULITO | misurato anche il terzo ordine di partenza, il peggiore; il banco dei registri della rete si decide prima della sintesi; crescita dello scambio di lr10 contata su 60 casi |
 | 13 | 0 / 0 / 2 / 2 PULITO | 0 / 0 / 1 / 2 PULITO | 0 / 0 / 1 / 1 PULITO | la misura dello scambio di lr10 con 3 copie adesso entra nel comando, al posto dei 1.699 cicli, e per le due strade insieme; si fa da 0,85 in su; costo di O8 scritto |
 | 14 | 0 / 0 / 2 / 3 PULITO | 0 / 0 / 0 / 2 PULITO | 0 / 0 / 1 / 0 PULITO | §6 passo 4 riscritto più semplice: lo scambio di lr10 si misura sempre, senza soglie; detto cosa fare se i casi si dividono sull'obiettivo |
+| 15 | 0 / 0 / 1 / 3 PULITO | 0 / 0 / 0 / 2 PULITO | 0 / 0 / 1 / 1 PULITO | gli ordini si riscelgono dopo la misura; O8 con 320 core fra le soluzioni; un ordine doppio tolto |
