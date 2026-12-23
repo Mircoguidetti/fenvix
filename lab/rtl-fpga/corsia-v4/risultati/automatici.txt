@@ -1,0 +1,15 @@
+uguale    riga 115: '1' -> '2' larghezza 1 o 2: una parola tutte e due
+uguale    riga 185: 'k[1] >= n' -> 'k[1] > n' un arrivo nel ciclo di adesso è già stato controllato: i nuovi arrivano dopo
+uguale    riga 198: 'prima[-1][1] if prima else None' -> '(None)' solo il testo di un errore
+uguale    riga 203: 'fine - self.j * p.vcpl' -> '(fine + self.j * p.vcpl)' solo il testo di un errore
+uguale    riga 206: '1' -> '2' si tiene una scrittura in più, più vecchia: conta sempre l'ultima
+uguale    riga 233: '"core " + str(c) if s is None else "corsia posto " + str(s)' -> '("core " + str(c))' solo il testo di un errore
+uguale    riga 233: '"core " + str(c) if s is None else "corsia posto " + str(s)' -> '("corsia posto " + str(s))' solo il testo di un errore
+uguale    riga 233: 's is None' -> 's is not None' solo il testo di un errore
+uguale    riga 238: '0' -> '1' un campo che l'istruzione non ha: `alu` non lo guarda
+uguale    riga 238: '0' -> '1' un campo che l'istruzione non ha: `alu` non lo guarda
+uguale    riga 242: '1' -> '2' nessuna scrittura: l'intervallo resta vuoto, prima del ciclo 0
+uguale    riga 242: '1' -> '2' nessuna scrittura: l'intervallo resta vuoto, prima del ciclo 0
+uguale    riga 270: '1' -> '2' nessuna scrittura: finisce comunque prima del ciclo 0
+uguale    riga 270: '1' -> '2' nessuna scrittura: finisce comunque prima del ciclo 0
+248 cambi: {'visti': 234, 'uguali': 14, 'SFUGGITI': 0}

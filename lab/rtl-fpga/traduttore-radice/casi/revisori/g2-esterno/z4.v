@@ -1,0 +1,1 @@
+module t(input clk, input a, input [3:0] x, output [3:0] y); reg [3:0] q; reg [3:0] w; always @* case (x[1:0]) 0: w = 4'bz; 1: w = 4'b1z1x; default: w = x; endcase always @(posedge clk) q <= w; assign y = q; endmodule
