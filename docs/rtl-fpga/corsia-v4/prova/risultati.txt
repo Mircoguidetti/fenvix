@@ -1,0 +1,11 @@
+# Uscita di prove.py, 23/12/2026, Verilator 5.054
+P1 passa: 24 istruzioni, 7200 parole andata e ritorno, 711 parole sbagliate rifiutate, codici uguali a isa-v4.csv
+P2 passa: 20 programmi da 200 cicli: 26196 scritture e 2638 SEND/XSEND con ciclo, core e registro, 16013 arrivi su 8 porte: 0 differenze; un campo spostato di un bit: trovati 7 su 7
+P3 passa: 1x1 Sc 4: 6 cicli (hmax 0), scontri 0; con 5: 46; con hmax: 48; 1x1 Sc 5: 5 cicli (hmax 0), scontri 0; con 4: 46; con hmax: 57; 2x2 Sc 4: 8 cicli (hmax 2), scontri 0; con 7: 31; con hmax: 272; 2x2 Sc 5: 7 cicli (hmax 2), scontri 0; con 6: 31; con hmax: 329; 3x4 Sc 4: 11 cicli (hmax 5), scontri 0; con 10: 10; con hmax: 524; 3x4 Sc 5: 10 cicli (hmax 5), scontri 0; con 9: 10; con hmax: 345; 4x4 Sc 4: 12 cicli (hmax 6), scontri 0; con 11: 4; con hmax: 366; 4x4 Sc 5: 11 cicli (hmax 6), scontri 0; con 10: 4; con hmax: 216; 6x5 Sc 4: 15 cicli (hmax 9), scontri 0; con 14: 3; con hmax: 128; 6x5 Sc 5: 14 cicli (hmax 9), scontri 0; con 13: 3; con hmax: 73
+P4 passa: catene intere accettate; legami spezzati rifiutati 5 su 5, diretti e attraverso un'altra istruzione
+P5 passa: 87 guasti su 13 controlli, ognuno preso dal suo; il contratto elenca gli stessi numeri
+P6 passa: 73 regole tolte o sbagliate una alla volta nei controlli, tutte viste da P4 o P5
+
+# Uscita di conta_salvati.py
+p5-k315-N4-s1.pkl {'VCPL': 2027, 'istruzioni': 8168, 'costanti e valori da fuori': 109, 'parole di stato': 160, 'parole del posto più lungo': 1751, 'XSEND': 0, 'SEND da corsia a corsia': 0}
+p6-k315-N4-s1.pkl {'VCPL': 2541, 'istruzioni': 7829, 'costanti e valori da fuori': 27, 'parole di stato': 223, 'parole del posto più lungo': 2181, 'XSEND': 0, 'SEND da corsia a corsia': 0}
