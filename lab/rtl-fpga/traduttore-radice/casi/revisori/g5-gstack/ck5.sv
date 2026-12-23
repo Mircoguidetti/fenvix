@@ -1,0 +1,1 @@
+module t(input clk, input rst, input [3:0] x, output y); logic ck; assign ck = clk; reg r1 = 0; reg [1:0] l, l2; assign y = r1; always @(posedge ck or posedge rst) if (rst) r1 <= 1; else begin l <= x[1:0]; l2 <= l; r1 <= r1 + 1; end endmodule

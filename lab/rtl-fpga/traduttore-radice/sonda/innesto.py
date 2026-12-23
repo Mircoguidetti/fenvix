@@ -1,0 +1,60 @@
+"""Prototipo: attacca radice2 al convertitore e al banco da fuori."""
+import os, re, tempfile, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import radice2 as R
+def metti(P, C):
+    C2, L = P.C2, sys.modules["leggi_mlir"]
+    stato = {}
+    vecchi_controlli = C.valori_iniziali_non_supportati
+    def mlir(file_v, top, defs=()):
+        tmp = tempfile.mkdtemp(prefix="radice_"); T = os.path.join(tmp, "unico.sv")
+        try:
+            open(T, "w").write(R.testo_unico(file_v, defs))
+            C.stato_senza_iniziale = lambda a, p: {"candidati": [], "array": [], "interfacce": []}
+            trovati, est, _ = vecchi_controlli([T], top, ())
+            if trovati or est: raise C.ErroreConversione("controlli Q2/Q5: " + "; ".join(est + trovati))
+            hw, info = R.pipeline2(R.ir0(T, top), lambda t: C._ferma_se_cicli(t))
+            pulito, tolte = C.togli_coroutine_vuote(hw)
+            info["file"] = T; stato["info"] = info
+            gen = C._esegui([C._strumento("circt-opt"), *[x for x in C.PASSI_CIRCT_OPT if x != "--llhd-deseq"], "--mlir-print-op-generic", "--mlir-print-debuginfo"], pulito)
+            gen = re.sub(r'(?m)^(\s*%\d+ = "seq\.firreg"\(.*?<\{.*?), preset = 0 : i\d+(\}> : \(.*\) -> !hw)', r'\1\2', gen)
+            stato["gen"] = gen
+            return gen, {"chiamate_vuote_tolte": tolte}
+        except R.Errore as e: raise C.ErroreConversione(str(e))
+    C.mlir_da_verilog = mlir
+    P.C2._forme_negedge = lambda *a: {}
+    def umano(nome):
+        info = stato["info"]; out = []
+        for p in nome.split("/"):
+            m = re.fullmatch(r"([si])(\d+)", p)
+            out.append((info["sig"] if m.group(1) == "s" else info["ist"])[int(m.group(2))]["nome"] if m else p)
+        return "/".join(out)
+    def reg_info(loc):
+        m = re.search(r'"fnx\.r":(\d+):', loc or ""); return stato["info"]["reg"].get(int(m.group(1))) if m else None
+    V2 = C2.Convertitore2
+    C.Convertitore._nome_verilog = staticmethod(lambda nome, loc: (nome.rsplit("/", 1)[0] + "/" if "/" in nome else "") + f's{reg_info(loc)["sig"]}')
+    def sorg(self, op):
+        i = reg_info(op.loc) or {}
+        _s, c = self._risali(op.operandi[1]); inv = c is not None and c.nome == "seq.clock_inv"
+        if inv and i.get("clock") != "neg": return False
+        self._reset_pos = getattr(self, "_reset_pos", {})
+        if len(op.operandi) == 4 and op.operandi[2] not in self.ssa_ingressi:
+            if i.get("reset") == "pos": self._reset_pos[op.risultati[0]] = True
+            elif i.get("reset") != "neg": return False
+        return True
+    V2._sorgente_negedge = sorg
+    vs = V2._stato
+    def _stato(self):
+        vs(self)
+        for res in getattr(self, "_reset_pos", {}):
+            q, r, v = self.reg_asincroni[res]; d = self.fnx.regs[q]
+            d["iniziale" if "iniziale" in d else "init"] = self.fnx.nodi[v][3][0]
+    V2._stato = _stato
+    vc = V2.converti
+    def conv(self):
+        f = vc(self)
+        for d in list(f.regs.values()) + list(f.mems.values()):
+            d["nome"] = umano(d["nome"])
+            if d.get("vnome"): d["vnome"] = umano(d["vnome"])
+        return f
+    V2.converti = conv

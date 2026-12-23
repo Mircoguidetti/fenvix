@@ -1,0 +1,1 @@
+module t(input clk, input a, input [3:0] x, output [3:0] z, output [3:0] w); reg [3:0] m, y; always @(posedge clk) m <= #1 x; assign #2 z = m; always @(posedge clk) begin #1; y <= x; end assign w = y; endmodule
