@@ -26,7 +26,7 @@ LIMITI = dict(CP=256, CN=8, XF=512, QMAX=4, NLOT=64, NAG=256, NRAC=4096, NCON=40
 MARGINE_CODA = 4                # cicli fra un passo della raccolta pronto e il posto libero nella coda (fnx4_raccolta.sv), più DT
 
 # --- porta dell'host (fnx4_macchina.sv, fnx4_core.sv)
-CICLI_LOTTO = 3                 # cicli per scegliere un lotto arrivato e guardarlo; altri 3 se era troppo presto e si riguarda
+CICLI_LOTTO = 4                 # cicli per scegliere un lotto arrivato e guardarlo; altri 4 se era troppo presto e si riguarda
 SP_REG, SP_MEM, SP_PROG, SP_CTL = range(4)
 CTL_PLEN, CTL_RD, CTL_MEM, CTL_CAS = 32, 33, 34, 8192
 (M_VCPL, M_AVVIO, M_STATO, M_ERRORI, M_CICLO, M_FATTI, M_J, M_N, M_MASCHERA, M_CORSA, M_FERMI, M_PAROLA, M_FERMATA,
@@ -253,7 +253,7 @@ class Caricatore:
                         ritardo = max(ritardo, libero - k * self.p.vcpl - ultimo[lotto] + 1)
             esce = ritardo + max((len(x[4]) for x in self.raccolta[f]), default=0) + 4 + 2 * self.lim['DT'] + sum(x.righe for x in self.partenze[f])
             for g in range(self.p.F):
-                entra = sum(x.righe + x.passi + 8 for x in self.arrivi[g])
+                entra = sum(x.righe + x.passi + 5 + CICLI_LOTTO for x in self.arrivi[g]) + self.lim['DT']
                 out = max(out, esce + trasporto + entra + len(self.agenda[g]) + DP + 4)
         return out + max(map(len, self.agenda.values())) + max(1, self.p.NX + self.p.NY - 2)
 
