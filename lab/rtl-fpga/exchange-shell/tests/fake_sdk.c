@@ -158,7 +158,7 @@ long fake_syscall(long number, ...) {
   }
   if (number == SYS_get_mempolicy) {                           /* where a page is: where it was preferred */
     if (fake->no_mempolicy) return -1;
-    *(int *)a[0] = fake->policy_node_mask == 2;
+    *(int *)a[0] = a[4] == (MPOL_F_NODE | MPOL_F_ADDR) && a[3] ? fake->policy_node_mask == 2 : MPOL_PREFERRED + 40;
     return 0;
   }
   if (number == SYS_getcpu) { *(unsigned *)a[1] = 1; return 0; }

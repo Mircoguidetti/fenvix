@@ -43,6 +43,7 @@ def run(cmd, **k):
 def verilate(name, top, sources, main, *more):
     to = os.path.join(BUILD, name)
     shutil.rmtree(to, ignore_errors=True)
+    os.makedirs(BUILD, exist_ok=True)
     r, t = run(['verilator', '--cc', '--exe', '--build', '-j', '2', '--x-assign', 'unique', '--x-initial', 'unique', '-Wno-fatal', '-O3', '--top-module', top, '--Mdir', to,
                 *more, *sources, main, '-o', 'bench'])
     if r:
