@@ -1,165 +1,405 @@
-"""La regola del 95 % (PIANO-sintesi-v4.md §4), con i numeri delle due corse.
+"""La regola del 95 % (PIANO-sintesi-v4.md §4), con i numeri della corsa della v4: riga FNX|regola|finale.
 
-Dalla corsa della v4, riga FNX|regola|finale:
   S        clock del peggior percorso che ha solo la v4
   oggi     peggiore fra i pezzi che ci sono uguali nel core di oggi
   scambio  peggiore fra gli altri che avrebbe anche la B (raccolta e consegna)
-  host     peggiore fra il ponte o la porta dell'host e il resto. Non entra nei conti: è uguale in tutte le strade e si corregge con un
-           registro. Ma questa v4 va al più così: il programma dice sempre il suo clock vero, il più basso dei quattro
-Dalla corsa del core di oggi (P10), se c'è:
-  P10      il clock del suo percorso peggiore, riga FNX|percorso|clk_main_a0. Di qualunque pezzo sia (porta dell'host, buffer degli
-           XSEND, ...), i pezzi comuni vanno almeno così: è un minimo per O, mai un massimo.
+  host     peggiore fra il ponte o la porta dell'host e il resto. Non entra nel conto: è uguale in tutte le strade. Se è il più lento di tutti
+           cambia il passo dopo (tabella STEPS)
 
-C = min(oggi, scambio), il clock dei pezzi che ha anche la B. O = max(oggi, P10), il core di oggi: un minimo. Tutti al più 250 MHz.
-  D4 alla lettera   = min(S, B) / B, con B = min(C, P10); se il percorso peggiore di P10 è nel buffer degli XSEND, o senza P10, B = C
-  conto dei pezzi   = min(S, C) / C
-  conto severo      = S / O
-D4 (CONFRONTO-D4.md §5) è il primo. Gli altri due li ha aggiunti chi ha scritto questo programma: sono uguali o più severi, nell'ordine.
-Tutti e tre almeno 95 %: v4. Tutti e tre sotto: SOTTO. Se no INCERTO: decide Mirco, sapendo che D4 alla lettera direbbe v4.
-INCERTO anche se i tre passano ma i pezzi di oggi, dentro la v4, vanno meno del 95 % di P10: la v4 costruita andrebbe piano come loro, e S alto lo nasconde.
-Il posto del percorso di P10 (righe FNX|percorso_da|clk_main_a0 e percorso_a) si dice sempre:
-  comune   ALU, banco, stadi, memoria, rete, stato, emissione, errori
-  xsend    il buffer degli XSEND: D4 lo esclude, perché la B lo rimpicciolisce
-  host     il ponte o la porta dell'host: D4 non lo esclude, quindi conta in B; nel conto dei pezzi no, perché è uguale in tutte le strade
-Valgono solo se la riga della v4 finisce con "collegato tutto": se no i ritardi dei fili sono stime. P10 si usa solo se la sua riga dei
-tempi è FNX|tempi|post_route o FNX|tempi|post_route.VIOLATED: gli altri punti della corsa sono prima dei fili veri.
+Il clock della B è C = min(oggi, scambio): i pezzi della v4 che la B avrebbe uguali. La corsa del core di oggi (P10) è finita a 112,9 MHz
+(MISURATO su AWS, RIPORTATO dal coordinatore il 23/12), ma il suo percorso peggiore è il filo fra il ponte dell'host e i core, che ora ha dei
+registri nella v4 e li avrebbe anche nella B: non è il clock della B. I suoi rapporti danno un percorso solo, quindi degli altri pezzi si sa
+solo che vanno almeno a 112,9. Così la regola vale come è scritta in PIANO-v4.md e in CONFRONTO-D4.md §5. Ogni clock conta al più 250 MHz.
 
-host può essere ? (la riga dei 20.000 arrivi, se i rapporti si sono fermati a metà).
+  regola          = min(S, C) / C                      è quella che decide: almeno 95 % v4, se no SOTTO
+  conto severo    = S / oggi                           controlla che una raccolta lenta non nasconda una S lenta
 
-Uso: python3 regola.py S oggi scambio host [P10 comune|xsend|host]        python3 regola.py --prova
+SOTTO: una correzione sola, una seconda sintesi, poi la strada B. INCERTO: la regola dice v4, ma il conto severo no, oppure i pezzi di oggi
+vanno meno del 95 % dei 112,9 MHz che hanno già fatto da soli. Lì decide Claude con gstack, con la proposta che il programma stampa.
+Cosa si fa in ogni caso, anche alla seconda e alla terza sintesi, è in STEPS: la stessa tabella è nel piano, e --prova controlla che sia uguale.
+Il secondo numero da guardare è il clock vero di questa v4 (il più basso dei quattro) contro 140 MHz: 3 volte Verilator con i numeri di oggi
+(PIANO-v4.md, passo 5). Sotto non cambia la scelta fra v4 e B, ma il punto lento si corregge prima del resto del circuito.
+
+Valgono solo se la riga finisce con "collegato tutto": se no i ritardi dei fili sono stime. host può essere ?: nessuna
+ricerca ha trovato percorsi della sua porta, quindi non è lei la più lenta. La tabella STEPS vale solo per questa prova a 64 core: per la sintesi di
+lr10 vale CONFRONTO-D4.md §5 punto 4.
+
+Uso: python3 regola.py --corsa FILE [rifatte]        FILE: quello che stampa raccogli.sh, anche incollato
+     python3 regola.py S oggi scambio host [rifatte]        python3 regola.py non-riesce [rifatte]        python3 regola.py senza-numeri
+     python3 regola.py --prova        python3 regola.py --tabella
+     rifatte: sintesi fatte dopo la prima andata male (SOTTO o NON RIESCE), contando questa ma non quelle SENZA NUMERI: 0 finché nessuna prima di questa è andata male,
+     poi 1, poi sempre 2
 """
+import hashlib
 import itertools
+import os
+import re
+import subprocess
 import sys
+import tempfile
 from fractions import Fraction
 
 TETTO, SOGLIA = 250, Fraction(95, 100)
-POSTI = ('comune', 'xsend', 'host')
+P10 = 112.9                                                     # MHz, percorso peggiore del core di oggi: il filo dell'host
+SERVONO = 140                                                   # MHz, PIANO-v4.md passo 5
 
 
-def conti(s, oggi, scambio, p10=None, posto=None):
-    """(D4 alla lettera, conto dei pezzi, conto severo)"""
-    assert (p10 is None) == (posto is None) and posto in (None, *POSTI)
-    s, oggi, scambio, p = (min(Fraction(str(x)), TETTO) for x in (s, oggi, scambio, p10 or 0))
+def conti(s, oggi, scambio):
+    """(regola, conto severo)"""
+    s, oggi, scambio = (min(Fraction(str(x)), TETTO) for x in (s, oggi, scambio))
     c = min(oggi, scambio)
-    b = min(c, p) if posto in ('comune', 'host') else c
-    return min(s, b) / b, min(s, c) / c, s / max(oggi, p)
+    return min(s, c) / c, s / oggi
 
 
-def esito(*n):
-    passa = [x >= SOGLIA for x in conti(*n)]
-    return 'V4' if all(passa) and not oggi_lento(*n) else 'INCERTO' if any(passa) else 'SOTTO'
+def oggi_lento(oggi):
+    return Fraction(str(oggi)) < SOGLIA * Fraction(str(P10))
 
 
-def oggi_lento(s, oggi, scambio, p10=None, posto=None):
-    return p10 is not None and min(Fraction(str(oggi)), TETTO) < SOGLIA * min(Fraction(str(p10)), TETTO)
+def esito(s, oggi, scambio):
+    regola, severo = conti(s, oggi, scambio)
+    return 'SOTTO' if regola < SOGLIA else 'V4' if severo >= SOGLIA and not oggi_lento(oggi) else 'INCERTO'
 
 
-P10_LENTO = ('un pezzo comune va più piano nel core di oggi da solo (P10) che dentro la v4. D4 alla lettera direbbe v4, ma quei pezzi hanno '
-             'appena fatto di più, e la B potrebbe farlo anche lei. Proposta: come SOTTO, cioè si corregge una volta il pezzo peggiore solo v4')
-P10_HOST = ('il core di oggi (P10) è fermo nella porta dell\'host. D4 alla lettera la conta e direbbe v4, ma è uguale in tutte le strade e si corregge con un '
-            'registro: i pezzi comuni, dentro la v4, hanno fatto di più. Proposta: come SOTTO, cioè si corregge una volta il pezzo peggiore solo v4')
-SCAMBIO_LENTO = 'raccolta o consegna vanno più piano del core di oggi e nascondono la differenza: si correggono quelle e si rifà la sintesi'
-OGGI_LENTO = ('i pezzi del core di oggi vanno più piano dentro la v4 che da soli (P10): si guarda perché (riga FNX|da_a: fili lunghi, posto), '
-              'prima di decidere')
-SOTTO = ('si corregge una volta il pezzo peggiore solo v4, poi la strada B. Se il suo percorso va dalla consegna alle cassette, dal passo alla '
-         'consegna, o fra raccolta e code, si corregge comunque: la B ne avrebbe uno simile. Se parte da una misura che l\'host scrive a motore fermo '
-         '(elenco nel piano, §4), si dice a Mirco prima')
+V4, SOTTO, INCERTO, FAILED, NO_NUMBERS = 'V4', 'SOTTO', 'INCERTO', 'NON RIESCE', 'SENZA NUMERI'
+OTHER = 'un caso che qui non c\'è'                              # closes the table: nothing is ever paid or dropped by default
+# What to do next, for the 64-core trial only. Key: (verdict, is the host port the slowest of all, how many syntheses were done after the first bad one, SOTTO or
+# FAILED, this one included).
+# None = whatever the value. The plan has the same table, printed by --tabella: `documents_agree` checks it.
+STEPS = {
+    (V4, False, None): 'si tiene il core v4',
+    (V4, True, None): "si tiene il core v4 e si corregge la porta dell'host. Nessuna sintesi in più: la porta si riguarda nella prossima già in programma",
+    (INCERTO, False, None): 'non si passa alla B: decide Claude con gstack, con la proposta del programma',
+    (INCERTO, True, None): "non si passa alla B: decide Claude con gstack, con la proposta del programma, e si corregge anche la porta dell'host",
+    (SOTTO, False, 0): 'si corregge il pezzo peggiore solo v4 (1-2 giorni) e si rifà la sintesi',
+    (SOTTO, True, 0): "si correggono il pezzo peggiore solo v4 e la porta dell'host (1-2 giorni) e si rifà la sintesi",
+    (SOTTO, False, 1): 'strada B',
+    (SOTTO, True, 1): "si corregge la porta dell'host e si chiede a Mirco un'altra sintesi, dentro le 5; se dice no, strada B",
+    (SOTTO, None, 2): 'strada B',
+    (FAILED, None, 0): 'si corregge il punto che l\'ha fermata (1-2 giorni) e si rifà la sintesi',
+    (FAILED, None, 1): 'strada B',
+    (FAILED, None, 2): 'strada B',
+    (NO_NUMBERS, None, None): 'si corregge quello che è andato storto e si rilancia, con un sì di Mirco. Non conta come tentativo',
+    (OTHER, None, None): 'non si paga niente e non si cambia strada: decide Claude con gstack, e una sintesi in più la lancia solo Mirco',
+}
+# How a run ends is read by `read_run`, not by a person. The same words in the plan and in LEGGIMI.md
+ORDER = ("Come è finita la corsa lo legge `python3 regola.py --corsa FILE [rifatte]` dalle righe FNX, in quest'ordine: (1) il file non è intero o non si "
+         "capisce (più di una corsa o quella di un altro commit, manca FNX|FINE, le righe FNX non sono quante ne dice righe=, il loro testo non dà l'impronta= "
+         "scritta dalla macchina, instradamento non letto), oppure il circuito è arrivato in fondo (c'è un post_route e non risulta scollegato) ma la riga "
+         'finale della regola manca, non ha i numeri o ha errori= diverso da 0, o la build è stata fermata dal tempo massimo: il programma si ferma e lo dice, '
+         'non si decide niente; (2) build fermata dal tempo massimo: NON RIESCE; (3) la riga finale della regola con i numeri di un circuito instradato e '
+         'collegato tutto ("post_route: collegato tutto" o "post_route.VIOLATED: collegato tutto"): V4, SOTTO o INCERTO; (4) Vivado dà un errore di posto (DRC '
+         'UTLZ), piazzamento o instradamento, o il circuito instradato non è collegato tutto: NON RIESCE; (5) tutto il resto: SENZA NUMERI. Una corsa SENZA '
+         'NUMERI non si conta fra le sintesi rifatte, ma conta nelle 5 e nei soldi.')
+# The exception to "one attempt, then B": the same words in the other two documents
+EXCEPTION = ("Una sola eccezione: se dopo la correzione la v4 è ancora sotto, ma il pezzo più lento di tutti è la porta dell'host, si corregge lei e si chiede a Mirco un'altra "
+             'sintesi, dentro le 5; se è sotto anche lì, B. Il tentativo si conta dalla prima sintesi andata male, cioè sotto il 95 % o non riuscita (tabella in `PIANO-sintesi-v4.md` §4).')
+SOTTO_NOTE = ('se il percorso peggiore solo v4 va dalla consegna alle cassette, dal passo alla consegna, fra raccolta e code, o dallo stato o dal passo alle copie di ogni '
+              'core (k_...), si corregge comunque: la B ne avrebbe uno simile. Se parte da una misura che l\'host scrive a motore fermo (elenco nel piano, §4), prima si '
+              'guarda se è un percorso vero')
+HOST_NOTE = "il più lento di tutti è la porta dell'host: Vivado lavora prima su quello, quindi gli altri numeri possono essere più bassi del vero"
+SCAMBIO_LENTO = ('raccolta o consegna vanno più piano dei pezzi di oggi e nascondono una S lenta. Proposta: si tiene la v4, si corregge prima quel pezzo, che '
+                 'servirebbe anche alla B, insieme al peggiore solo v4, e si rifà il conto con la sintesi dopo')
+OGGI_LENTO = ('i pezzi di oggi vanno più piano dentro la v4 che da soli. Proposta: si guarda perché (riga FNX|da_a: fili lunghi, posto) e si corregge '
+              'quello prima di decidere')
 
 
-def consiglio(s, oggi, scambio, p10=None, posto=None):
-    """[cosa fare]: l'esito INCERTO ha quattro cause. Se passano tutti, sono i pezzi di oggi. Se manca solo il conto severo si nomina chi, da solo, porta C sotto quello che gli serve."""
-    e = esito(s, oggi, scambio, p10, posto)
-    if e == 'V4':
-        return ['si tiene il core v4']
-    if e == 'SOTTO':
-        return [SOTTO]
-    c = conti(s, oggi, scambio, p10, posto)
-    if min(c) >= SOGLIA:
-        return [OGGI_LENTO]
-    if c[1] < SOGLIA:
-        return [P10_HOST if posto == 'host' else P10_LENTO]
-    o = max(min(oggi, TETTO), min(p10 or 0, TETTO))
-    return [t for v, t in ((scambio, SCAMBIO_LENTO), (oggi, OGGI_LENTO)) if v < o]
+def proposals(s, oggi, scambio):
+    """what to do in an INCERTO case"""
+    return [SCAMBIO_LENTO] * (conti(s, oggi, scambio)[1] < SOGLIA) + [OGGI_LENTO] * oggi_lento(oggi)
 
 
-def risposta(s, oggi, scambio, host, *p10):
+def next_step(verdict, host_slowest, repeats):
+    found = [text for (v, h, c), text in STEPS.items() if v == verdict and h in (None, host_slowest) and c in (None, repeats)]
+    assert len(found) == 1, (verdict, host_slowest, repeats, found)
+    return found[0]
+
+
+def table():
+    yes_no = {None: 'sì o no', True: 'sì', False: 'no'}
+    counts = {None: 'qualsiasi', 0: '0', 1: '1', 2: '2 o più'}
+    head = ["| Risposta | Il più lento di tutti è la porta dell'host? | Sintesi fatte dopo la prima andata male, contando questa (SENZA NUMERI non si conta) | Cosa si fa |", '| --- | --- | --- | --- |']
+    return '\n'.join(head + [f'| {v} | {yes_no[h]} | {counts[c]} | {text} |' for (v, h, c), text in STEPS.items()])
+
+
+def count_used(repeats):
+    return f'conto usato: {repeats} sintesi rifatte dopo la prima andata male, questa compresa (si cambia con il numero in fondo al comando)'
+
+
+def risposta(s, oggi, scambio, host, repeats=0):
     """le righe da leggere"""
-    n = (s, oggi, scambio, *p10)
-    e, c = esito(*n), conti(*n)
-    r = ['D4 alla lettera {:.2f} %, conto dei pezzi {:.2f} %, conto severo {:.2f} %'.format(*(100 * float(x) for x in c)), f'{e}: ' + '; e '.join(consiglio(*n))]
-    if e == 'INCERTO':
-        r.append('decide Mirco: con D4 alla lettera sarebbe v4')
-    if e == 'V4' and (not p10 or p10[1] != 'comune'):
-        r.append('il clock dei pezzi del core di oggi da soli non è misurato (P10 manca, o è fermo altrove): O è solo un minimo, e potrebbero fare di più')
-    o = max(min(oggi, TETTO), min(p10[0], TETTO) if p10 else 0)
-    if e == 'V4' and scambio < float(SOGLIA) * o:
+    n = (s, oggi, scambio)
+    e = esito(*n)
+    host_slowest = host is not None and host < min(*n, TETTO)
+    r = ['regola del 95 %: {:.2f} %, conto severo {:.2f} %'.format(*(100 * float(x) for x in conti(*n))), f'{e}: {next_step(e, host_slowest, repeats)}', count_used(repeats)]
+    if host_slowest:
+        r.append(HOST_NOTE)
+    if e == INCERTO:
+        r += ['proposta: ' + x for x in proposals(*n)]
+    if e == SOTTO:
+        r.append(SOTTO_NOTE)
+    if e == 'V4' and scambio < float(SOGLIA) * min(oggi, TETTO):
         r.append('raccolta o consegna vanno più piano del core di oggi: la B le avrebbe uguali, ma si correggono comunque')
+    if e != 'SOTTO' and min(s, TETTO) < float(SOGLIA) * min(max(oggi, scambio), TETTO):
+        r.append('la S è sotto il 95 % del pezzo più veloce fra gli altri: può essere stata tirata poco, si guarda anche lei')
     q = {'solo v4': s, 'pezzi di oggi': oggi, 'raccolta e consegna': scambio, "porta dell'host": host}
     letta = host is not None
     if not letta:
-        del q["porta dell'host"]
+        del q["porta dell'host"]                                # no search found a path of it (rapporti.tcl), so not the slowest
     vero = min(min(q.values()), TETTO)
-    r.append(f'clock vero di questa v4: {"" if letta else "al più "}{vero:g} MHz' + ('' if vero == TETTO else ', per ' + ' e '.join(k for k, v in q.items() if v == vero)))
+    chi = '' if vero == TETTO else ', per ' + ' e '.join(k for k, v in q.items() if v == vero)
+    r.append(f'clock vero di questa v4: {vero:g} MHz{chi}')
     if not letta:
-        r.append("porta dell'host non letta: potrebbe essere lei la più lenta")
-    elif host < min(s, oggi, scambio, TETTO):
-        r.append("la porta dell'host è la più lenta e non entra nei conti: D4 non la nomina, è uguale in tutte le strade e si corregge con un registro. "
-                 'Va corretta comunque prima di usare questo clock')
+        r.append("porta dell'host non trovata fra i percorsi: non è lei la più lenta")
+    if e == 'SOTTO' and oggi_lento(oggi):
+        r.append('anche i pezzi di oggi vanno più piano dentro la v4 che da soli: si guarda perché, prima di correggere')
+    if vero < SERVONO:
+        r.append(f'sotto i {SERVONO} MHz che servono per 3 volte Verilator con i numeri di oggi: il punto lento si corregge prima del resto del circuito '
+                 '(0 €). Prima si rifà quel conto con il compilatore di adesso. Questo numero, da solo, non è un motivo per passare alla B')
+    else:
+        r.append(f'almeno {SERVONO} MHz: bastano per 3 volte Verilator con i numeri di oggi')
     return r
+
+
+class Unreadable(Exception):
+    """The file does not say how the run ended: nothing may be decided, and above all nothing relaunched, from it."""
+
+
+def fingerprint(text):
+    """of the FNX lines before the last one, like `fine` in aws/sulla_macchina.sh. Accented letters, tabs, double blanks and blanks at the end are left out, because a console or a copy
+    can change them"""
+    rows = re.findall(r'^[ \t]*(FNX\|(?!FINE\|).*)', text, re.M)
+    return hashlib.md5(''.join(re.sub('[^ -~]', '', re.sub('[ \t]+', ' ', x)).rstrip(' ') for x in rows).encode()).hexdigest()[:12]
+
+
+def read_run(text):
+    """(verdict or None if the numbers decide, [S, oggi, scambio, host] or None, why)"""
+    lines = [m[1].strip().split('|') for m in re.finditer(r'^[ \t]*(FNX\|.*)', text, re.M)]
+
+    def of(*start):
+        return [x for x in lines if x[1:1 + len(start)] == list(start)]
+    if len(of('INIZIO')) > 1 or len(of('FINE')) > 1:
+        raise Unreadable('nel file c\'è più di una corsa: ne serve uno per corsa, con l\'ultimo RIASSUNTO di raccogli.sh')
+    if 'ALTRA CORSA' in text:
+        raise Unreadable('raccogli.sh dice che il risultato è di un\'altra corsa, con un altro commit: decide Claude con gstack')
+    if not of('FINE'):
+        raise Unreadable('manca FNX|FINE: la corsa non è finita o la console è incompleta. Si rilancia raccogli.sh, non la sintesi; se la macchina è '
+                         'già terminata o le righe sono perse, decide Claude con gstack')
+    said = [x[6:] for x in of('FINE')[0] if x.startswith('righe=')]
+    if said != [str(len(lines))]:
+        raise Unreadable(f'le righe FNX nel file sono {len(lines)}, la corsa ne ha scritte {said[0] if said else "?"}. Si riprende tutto il RIASSUNTO di raccogli.sh; se mancano anche lì, '
+                         'non si rilancia la sintesi: decide Claude con gstack')
+    mark = [x[9:] for x in of('FINE')[0] if x.startswith('impronta=')]
+    if mark != [fingerprint(text)]:
+        raise Unreadable('le righe FNX non sono quelle scritte dalla macchina (impronta diversa o mancante): una riga è rovinata. Si riprende tutto il RIASSUNTO di raccogli.sh; se è '
+                         'rovinata anche lì, non si rilancia la sintesi: decide Claude con gstack')
+    for x in of('regola'):
+        if not re.fullmatch(r'post_\w+(\.VIOLATED)?: (collegato tutto|NON COLLEGATO TUTTO, numeri solo indicativi)', x[-1]):
+            raise Unreadable(f'la riga della regola finisce con "{x[-1]}": si guardano le righe FNX|instradamento. '
+                             'Non si rilancia la sintesi: decide Claude con gstack')
+    unrouted = any(len(x) > 4 and x[2].startswith('post_route') and (x[3] == 'collegato tutto=0' or x[4] == 'con errori=1') for x in of('instradamento'))
+    if not unrouted and any('post_route' in '|'.join(x[2:]) for x in lines if x[1] in ('build', 'instradamento', 'regola')):
+        # there is a circuit: only its complete final row may decide. Without it nobody pays for another one before reading what is there. The 20.000 worst
+        # arrivals, or a failed search, can hide a slower path
+        if of('build', 'tempo_scaduto'):
+            raise Unreadable('la build si è fermata al tempo massimo, ma il circuito era già instradato: decide Claude con gstack')
+        x = next((x for x in of('regola', 'finale') if x[-1].startswith('post_route')), [''])
+        v = dict(y.split('=', 1) for y in x[3:] if '=' in y)
+        if 'S' not in v or v['errori'] != '0':
+            raise Unreadable('il circuito c\'è, ma i suoi numeri mancano o sono parziali: i rapporti si sono fermati a metà o una ricerca è fallita (righe FNX|rapporti). Non si rilancia '
+                             'la sintesi: decide Claude con gstack')
+        return None, [v[k] for k in ('S', 'oggi', 'scambio', 'host')], f'riga finale, {x[-1]}'
+    if of('build', 'tempo_scaduto'):
+        return FAILED, None, 'la build si è fermata al tempo massimo'
+    if any(re.match(r'ERROR: \[(Place |Route |DRC UTLZ-)', '|'.join(x[2:])) for x in of('build_errore')):
+        return FAILED, None, 'Vivado dà un errore di posto, di piazzamento o di instradamento'
+    if unrouted:
+        return FAILED, None, 'il circuito instradato non è collegato tutto'
+    return NO_NUMBERS, None, 'la corsa è finita senza numeri validi'
+
+
+def from_run(text, repeats):
+    try:
+        verdict, numbers, why = read_run(text)
+    except Unreadable as e:
+        return f'NON SI DECIDE NIENTE: {e}'
+    which = re.search(r'FNX\|INIZIO\|([^|\n]*)(?:.*(commit=\w+))?', text)
+    return f'corsa partita il {which[1]} (UTC), {which[2] or "commit non scritto"}\nletto dalla corsa: {why}\n' + main([*(numbers or [{FAILED: 'non-riesce', NO_NUMBERS: 'senza-numeri'}[verdict]]), *[repeats] * (verdict != NO_NUMBERS)])
+
+
+def check_runs():
+    """One case for every way a run can end; what each row does is checked in `check_steps`."""
+    def numbers(host, end, s='130.0', errors=0):
+        return f'S={s}|oggi=200.0|scambio=210.0|host={host}|conto_pezzi=65.00%|conto_severo=65.00%|errori={errors}|{end}'
+    final, worst, routed = 'FNX|regola|finale|', 'FNX|regola|dai 20.000 arrivi peggiori|', 'post_route: collegato tutto'
+    start = 'FNX|INIZIO|2026-12-24T18:00:00Z|m7i|commit=0123456789ab|16 cpu\n'
+
+    def run(text, extra=0):
+        """a whole run: the last line says how many there are, like `fine` in sulla_macchina.sh"""
+        return f'{start}{text}\nFNX|FINE|600min|build=codice_0|righe={len(re.findall(r"^ *FNX[|]", text, re.M)) + 2 + extra}|errori=0|impronta={fingerprint(start + text)}'
+    good, missing = final + numbers('190.0', routed), 'manca la classe scambio: il conto non si può fare|errori=0|' + routed
+    stopped = 'FNX|build|codice_1|300min|dcp: post_synth post_opt\nFNX|build_errore|'
+    late, off = 'FNX|build|tempo_scaduto|1000min|dcp: post_route\n', 'NON COLLEGATO TUTTO, numeri solo indicativi'
+    runs = {'SOTTO: ': [good, '\n  ' + good.replace('post_route:', 'post_route.VIOLATED:') + '  ', final + numbers('?', routed),
+                        worst + numbers('190.0', routed, s='240.0') + '\n' + good,                                # the final row wins
+                        'FNX|build_errore|ERROR: [Route 35-9] finto\n' + good, 'FNX|build|codice_1|500min|dcp: post_route.VIOLATED\n' + good],     # good numbers win over an error line
+            'NON RIESCE: ': ['FNX|build|tempo_scaduto|1000min|dcp: post_place\n' + final + numbers('190.0', 'post_place: collegato tutto'), late.replace('route', 'place').strip(), late + 'FNX|instradamento|post_route|collegato tutto=0|con errori=0', stopped + 'ERROR: [Place 30-487] x', stopped + 'ERROR: [Route 35-7] x', stopped + 'ERROR: [DRC UTLZ-1] x',
+                             stopped + 'ERROR: [Place 30-487] x\nFNX|tempi|nessun DCP dopo il collegamento si apre',
+                             'FNX|instradamento|post_route|collegato tutto=1|con errori=1\n' + final + numbers('190.0', 'post_route: ' + off),
+                             'FNX|instradamento|post_route.VIOLATED|collegato tutto=0|con errori=0\n' + final + numbers('190.0', 'post_route.VIOLATED: ' + off),
+                             'FNX|instradamento|post_route|collegato tutto=0|con errori=0\n' + final + numbers('190.0', 'post_route: ' + off)],
+            'SENZA NUMERI: ': ['', stopped + 'ERROR: [Synth 8-439] module not found', stopped + 'ERROR: [DRC NSTD-1] x', stopped + 'CRITICAL WARNING: [Place 30-1] x', 'FNX|ERRORE|kit|niente build',
+                               'FNX|rapporti_non_aperto|post_route|x\nFNX|instradamento|post_phys_opt|collegato tutto=0|con errori=0\n' + final +
+                               numbers('190.0', 'post_phys_opt: ' + off), final + missing.replace('post_route', 'post_place'), final + numbers('190.0', 'post_place: collegato tutto')]}
+    for wanted, texts in runs.items():
+        for text in texts:
+            for repeats in '012':
+                out = from_run(run(text), repeats).splitlines()
+                assert out[0] == 'corsa partita il 2026-12-24T18:00:00Z (UTC), commit=0123456789ab' and any(x.startswith(wanted) for x in out[2:4]) and (wanted[:5] == 'SENZA' or any(x.startswith(f'conto usato: {repeats} ') for x in out)), (text, repeats, out)
+    unread = 'post_route: INSTRADAMENTO NON LETTO, guardare le righe instradamento'
+    unreadable = {'manca FNX|FINE': [good, '', start + good], 'più di una corsa': [run(good) + '\n' + run(good), run(good) + run('')[len(start):], start + run(good)],
+                  'le righe FNX nel file sono': [run(good, 1), run(good, -1), run(good).replace('righe=3', 'x=3'), run(good).replace(good, ''), run(good).split('\n', 1)[1], '\n'.join(run(good).splitlines()[-1:])],
+                  'impronta diversa o mancante': [run(good).replace('regola|finale', 'reg\nola|finale'), run(good).replace('|impronta', '|x'), run(good).replace('S=130.0', 'S=230.0'), run(good).replace('|regola|finale', '| regola|finale'), run(good).replace('S=130.0', 'S=1 30.0')],
+                  'la riga della regola finisce con': [run(good + '`'), run(final + numbers('190.0', unread)),
+                                                       run(final + missing.replace(routed, unread)), run(worst + numbers('190.0', unread) + '\n' + good), run(good + '\n' + worst + numbers('190.0', unread)), run(good + '\n' + worst + 'S=2')],
+                  'i suoi numeri mancano o sono parziali': [run(final + missing), run(worst + missing), run(final + missing.replace('errori=0', 'errori=4')), run('FNX|build|codice_0|500min|dcp: post_place post_route'),
+                                             run('FNX|instradamento|post_route|collegato tutto=1|con errori=0'),
+                                             run('FNX|build|codice_0|500min|dcp: post_route\nFNX|rapporti_non_aperto|post_route|x\n' + final + numbers('190.0', 'post_phys_opt: collegato tutto')), run(worst + numbers('190.0', routed)), run(final + missing + '\n' + worst + numbers('190.0', routed)), run(final + numbers('190.0', routed, errors=2)),
+                                             run(worst + numbers('190.0', routed) + '\n' + final + numbers('190.0', routed, errors=1))],
+                  'è di un\'altra corsa': ['ATTENZIONE: ALTRA CORSA: queste righe\n' + run(good)],
+                  'fermata al tempo massimo, ma': [run(late.strip()), run(late + 'FNX|rapporti_non_aperto|post_route|x'), run(late + 'FNX|instradamento|post_route|collegato tutto=1|con errori=0'),
+                                                   run(late.replace('route', 'route.VIOLATED').strip()), run(late + good), run(late + worst + numbers('190.0', 'post_route.VIOLATED: collegato tutto'))]}
+    for wanted, texts in unreadable.items():
+        for text in texts:
+            out = from_run(text, '0')
+            assert out.startswith('NON SI DECIDE NIENTE: ') and wanted in out and '\n' not in out, (wanted, text, out)
+    # every combination of what the scripts can write, against the rule written a second time: a circuit is paid again only if there is none
+    for build, dcp, status, others, last, error in itertools.product(('codice_0', 'codice_1', 'tempo_scaduto'), ('nessuno', 'post_place', 'post_route', 'post_route.VIOLATED'), ('ok', 'open', 'shorted', 'unread'),
+                                                                     ('', 'lost', 'numbers'), ('', 'lost', 'failed search', 'numbers'), ('', 'ERROR: [Place 30-487] x', 'ERROR: [Synth 8-439] x')):
+        ends = dcp + {'ok': ': collegato tutto', 'unread': ': INSTRADAMENTO NON LETTO, guardare le righe instradamento'}.get(status, ': ' + off)
+        row = {'': '', 'lost': 'manca la classe oggi: il conto non si può fare|errori=1|' + ends, 'numbers': numbers('190.0', ends), 'failed search': numbers('190.0', ends, errors=1)}
+        said = {'ok': '1|con errori=0', 'open': '0|con errori=0', 'shorted': '1|con errori=1'}.get(status)
+        text = '\n'.join([f'FNX|build|{build}|500min|dcp: {dcp}'] + [f'FNX|build_errore|{error}'] * bool(error) + ([f'FNX|instradamento|{dcp}|collegato tutto={said}'] * bool(said) +
+                         [worst + row[others]] * bool(others) + [final + row[last]] * bool(last)) * (dcp != 'nessuno'))
+        circuit = 'route' in dcp and status in ('ok', 'unread')
+        if status == 'unread' and dcp != 'nessuno' and (others or last) or circuit and (build == 'tempo_scaduto' or last != 'numbers'):
+            wanted = 'NON SI DECIDE NIENTE'
+        elif circuit:
+            wanted = 'SOTTO'
+        else:
+            wanted = 'NON RIESCE' if build == 'tempo_scaduto' or 'Place' in error or 'route' in dcp else 'SENZA NUMERI'
+        assert re.search(f'^{wanted}: ', from_run(run(text), '0'), re.M), (wanted, text, from_run(run(text), '0'))
+    for text in itertools.chain(*runs.values()):               # whatever is lost or broken in the file, the answer is the same or none at all
+        whole = run(text)
+        printed = f'== macchina i-0: attendo FNX|FINE (al più 10 min)\n== RIASSUNTO i-0 (da incollare in chat)\n{whole}\nCONTROLLO: righe FNX arrivate 5 di 5: complete\n== controllo finale\n'
+        assert from_run(printed, '1') == from_run(printed.replace('\n', '  \r\n'), '1') == from_run(whole, '1')
+        answer, rows = from_run(whole, '1'), whole.splitlines(keepends=True)
+        damaged = [''.join(rows[:i] + rows[j:]) for i, j in itertools.combinations(range(len(rows) + 1), 2)] + [whole[:i] + '\n' + whole[i:] for i in range(len(whole))]
+        for other in damaged:
+            assert from_run(other, '1').startswith(('NON SI DECIDE NIENTE: ', answer)), (other, answer)
+    assert from_run(run(good), '1').endswith('\n'.join(risposta(130, 200, 210, 190, 1)))
+    with tempfile.TemporaryDirectory() as d:
+        name = os.path.join(d, 'corsa.txt')
+        with open(name, 'w', encoding='utf-8') as f:
+            f.write(run(good))
+        assert main(['--corsa', name]) == from_run(run(good), '0') and main(['--corsa', name, '2']) == from_run(run(good), '2')
+
+
+def documents_agree():
+    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'docs', 'rtl-fpga')
+    for name, text in (('core-v4/PIANO-sintesi-v4.md', f'\n\n{table()}\n\n{ORDER}\n'), ('../../lab/rtl-fpga/core-v4-shell/LEGGIMI.md', ORDER), ('core-v4/CONFRONTO-D4.md', EXCEPTION), ('PIANO-v4.md', EXCEPTION)):   # nothing after the last row
+        with open(os.path.join(base, name), encoding='utf-8') as f:
+            assert text in f.read(), f'{name} does not state the rule as regola.py does'
+
+
+def check_steps():
+    """What each step does, written here a second time by hand, and the order of the rows a person reads."""
+    marks = dict(keep='si tiene il core v4', stay='non si passa alla B: decide Claude con gstack', part='corregg', v4_part='il pezzo peggiore solo v4',
+                 host="la porta dell'host", stop='il punto che l\'ha fermata', again='si rifà la sintesi', relaunch='si rilancia, con un sì di Mirco', free='Non conta come tentativo',
+                 hold='non si paga niente e non si cambia strada: decide Claude con gstack', ask="si chiede a Mirco un'altra sintesi, dentro le 5", b='strada B')
+    expected = {V4: ['keep', 'keep part host'] * 3, INCERTO: ['stay', 'stay part host'] * 3,
+                SOTTO: ['part v4_part again', 'part v4_part host again', 'b', 'part host ask b', 'b', 'b'], FAILED: ['part stop again'] * 2 + ['b'] * 4, NO_NUMBERS: ['part relaunch free'] * 6, OTHER: ['hold'] * 6}
+    for v, steps in expected.items():
+        for wanted, (c, h) in zip(steps, itertools.product(range(3), (False, True)), strict=True):
+            step = next_step(v, h, c)
+            assert {k for k, x in marks.items() if x in step} == set(wanted.split()), (v, h, c, step)
+            assert not ('ask' in wanted) or step.endswith('se dice no, strada B'), step
+            assert ' passa alla strada B' not in step and ('più' in step) == (v == OTHER or v == V4 and h), step
+            assert v != V4 or not h or 'Nessuna sintesi in più' in step, step
+    for row in ("| SOTTO | sì | 1 | si corregge la porta dell'host e si chiede", '| SOTTO | no | 1 | strada B |', '| SOTTO | no | 0 | si corregge il', '| NON RIESCE | sì o no | 0 | si corregge',
+                '| SOTTO | sì o no | 2 o più | strada B |'):
+        assert row in table(), row
 
 
 def prova():
     casi = {(240, 245, 250): 'V4', (260, 251, 270): 'V4', (200, 200, 200): 'V4', (237, 200, 200): 'V4', (250, 120, 130): 'V4',
             (200, 250, 250): 'SOTTO', (237.5, 250, 250): 'V4', (237.4, 250, 250): 'SOTTO', (165, 200, 200): 'SOTTO',
-            (125, 240, 120): 'INCERTO',                         # l'esempio del piano: la raccolta lenta nasconde S
-            (165, 200, 200, 170, 'host'): 'INCERTO',            # P10 ferma nella porta dell'host: solo D4 alla lettera la conta
-            (160, 200, 200, 170, 'host'): 'SOTTO', (165, 200, 200, 170, 'xsend'): 'SOTTO',
-            (130, 200, 200, 120, 'xsend'): 'SOTTO',             # P10 ferma nel buffer degli XSEND: D4 lo esclude
-            (160, 170, 170, 150, 'comune'): 'INCERTO',          # P10 ferma in un pezzo comune: S è sopra P10 ma sotto i pezzi della v4
-            (215, 240, 240, 200, 'comune'): 'INCERTO', (140, 170, 170, 150, 'comune'): 'SOTTO',
-            (190, 195, 195, 240, 'comune'): 'INCERTO',          # P10 dice che i pezzi di oggi possono andare molto meglio
-            (240, 195, 250, 240, 'comune'): 'INCERTO', (227, 195, 250, 240, 'comune'): 'INCERTO',     # la v4 costruita va a 195, S alto lo nasconde
-            (240, 228, 250, 240, 'comune'): 'V4', (240, 195, 250): 'V4',
-            (180, 200, 230, 180, 'host'): 'INCERTO', (160, 170, 170, 150, 'host'): 'INCERTO'}
+            (107.3, 113, 113): 'SOTTO',                         # il caso che la regola presa alla lettera avrebbe chiamato v4: 107,3 contro i 112,9 di P10
+            (108, 120, 120): 'SOTTO', (150, 200, 200): 'SOTTO',
+            (125, 240, 120): 'INCERTO',                         # la raccolta lenta nasconde S
+            (200, 107, 200): 'INCERTO', (200, 107.3, 200): 'V4', (105, 107, 100): 'INCERTO', (105, 110, 110): 'V4'}
     for n, e in casi.items():
         assert esito(*n) == e, (n, esito(*n), e)
-    for (s, g, x, p), posto in itertools.product(itertools.product(range(100, 301, 20), repeat=4), POSTI):    # secondo modo, in interi
-        n = (s, g, x, p, posto)
-        s1, g1, x1, p1 = (min(v, 250) for v in (s, g, x, p))
-        lettera = any(20 * s1 >= 19 * v for v in ((g1, x1, p1) if posto != 'xsend' else (g1, x1)))
-        pezzi, severo = 20 * s1 >= 19 * min(g1, x1), 20 * s1 >= 19 * max(g1, p1)
-        assert (lettera or not pezzi) and (pezzi or not severo)                            # nell'ordine, ognuno è più severo di quello prima
-        lento = 20 * g1 < 19 * p1
-        assert esito(*n) == {3: 'INCERTO' if lento else 'V4', 0: 'SOTTO'}.get(lettera + pezzi + severo, 'INCERTO')
-        assert esito(*n) != 'V4' or esito(s, g, x) == 'V4'                                 # P10 non può far dire v4 se senza non lo si direbbe
-        if esito(*n) == 'INCERTO':                                                         # il consiglio nomina solo chi va piano
-            piano = [t for v, t in ((x1, SCAMBIO_LENTO), (g1, OGGI_LENTO)) if v < max(g1, p1)] if not severo and pezzi else [OGGI_LENTO] if severo else [{'comune': P10_LENTO, 'host': P10_HOST}[posto]]
-            assert consiglio(*n) == piano != []
-            assert pezzi or p1 < min(g1, x1)
-    for n, t in {(125, 240, 120): [SCAMBIO_LENTO], (190, 195, 250, 240, 'comune'): [OGGI_LENTO], (240, 195, 200, 240, 'comune'): [OGGI_LENTO], (200, 200, 250, 250, 'xsend'): [OGGI_LENTO],
-                 (190, 195, 195, 240, 'host'): [SCAMBIO_LENTO, OGGI_LENTO], (190, 240, 195, 240, 'comune'): [SCAMBIO_LENTO],
-                 (160, 170, 170, 150, 'comune'): [P10_LENTO], (160, 170, 170, 150, 'host'): [P10_HOST]}.items():
-        assert consiglio(*n) == t, (n, consiglio(*n))
-    for n, dentro, fuori in [((154.6, 151.1, 143.5, 125.2), ['V4: ', '125.2 MHz, per porta dell', 'Va corretta comunque'], ['decide Mirco']),
-                             ((240, 245, 200, 220), ['V4: ', '200 MHz, per raccolta e consegna', 'si correggono comunque'], ['Va corretta']),
-                             ((239, 240, 121, 250, 240, 'comune'), ['121 MHz, per raccolta e consegna'], ['Va corretta']),
-                             ((260, 256, 270, 255), ['V4: ', 'questa v4: 250 MHz'], ['Va corretta', 'si correggono comunque']),
-                             ((200, 200, 200, None), ['V4: ', 'al più 200 MHz', 'non letta'], ['Va corretta']),
-                             ((240, 245, 250, 250), ['V4: ', '240 MHz, per solo v4', 'non è misurato'], ['Va corretta']),
-                             ((260, 251, 270, 255, 262, 'comune'), ['V4: ', 'questa v4: 250 MHz'], ['per ', 'Va corretta', 'non è misurato']),
-                             ((240, 195, 250, 230, 240, 'comune'), ['INCERTO', 'decide Mirco', '195 MHz, per pezzi di oggi'], ['Va corretta']),
-                             ((200, 200, 250, 200, 200, 'xsend'), ['V4: ', '200 MHz, per solo v4 e pezzi di oggi e porta', 'non è misurato'], ['Va corretta'])]:
+    for s, g, x in itertools.product(range(90, 301, 5), repeat=3):  # secondo modo, in interi (decimi di MHz per i 112,9)
+        s1, g1, x1 = (min(v, 250) for v in (s, g, x))
+        regola, severo, lento = 20 * s1 >= 19 * min(g1, x1), 20 * s1 >= 19 * g1, 200 * g1 < 19 * 1129
+        assert esito(s, g, x) == ('SOTTO' if not regola else 'V4' if severo and not lento else 'INCERTO'), (s, g, x)
+        assert regola or not severo                             # il conto severo non passa mai da solo
+        piano = [t for t, vale in ((SCAMBIO_LENTO, regola and not severo), (OGGI_LENTO, regola and lento)) if vale]
+        assert not regola or proposals(s, g, x) == piano, (s, g, x, proposals(s, g, x))
+        assert bool(piano) == (esito(s, g, x) == INCERTO), (s, g, x)
+        assert severo or not regola or x1 < g1                  # se manca solo il conto severo, è perché raccolta o consegna vanno più piano
+    check_steps()
+    check_runs()
+    for *n, c in itertools.product(*[range(90, 291, 20)] * 4, range(3)):    # verdict, host and repeats reach the table unchanged
+        lines, slowest = risposta(*n, c), n[3] < 250 and n[3] < min(n[:3])
+        assert lines[1] == f'{esito(*n[:3])}: {next_step(esito(*n[:3]), slowest, c)}' and (HOST_NOTE in lines) == slowest, (n, c)
+        assert (SOTTO_NOTE in lines) == (esito(*n[:3]) == SOTTO), n
+    for n, dentro, fuori in [((154.6, 151.1, 143.5, 125.2), ['V4: ', "125.2 MHz, per porta dell'host", 'sotto i 140', HOST_NOTE], ['proposta: ', 'almeno 140']),
+                             ((240, 245, 200, 220), ['V4: ', '200 MHz, per raccolta e consegna', 'si correggono comunque', 'almeno 140'], ['sotto i 140', 'tirata poco']),
+                             ((260, 256, 270, 255), ['V4: ', 'questa v4: 250 MHz', 'almeno 140'], [', per ', 'si correggono comunque']),
+                             ((145, 145, 240, 250), ['V4: ', 'tirata poco', 'almeno 140'], ['proposta: ']),
+                             ((105, 105, 240, 250), ['INCERTO: ', 'tirata poco'], ['almeno 140']), ((130, 200, 200, 250), ['SOTTO: '], ['tirata poco']),
+                             ((120, 130, 130, 90), ['SOTTO: ', HOST_NOTE, '90 MHz'], ['anche i pezzi di oggi']),
+                             ((120, 130, 130, 119), ['SOTTO: ', HOST_NOTE], []), ((120, 130, 130, 120), ['SOTTO: '], [HOST_NOTE]), ((100, 106, 200, 200), ['SOTTO: ', 'anche i pezzi di oggi'], ['proposta: ']),
+                             ((200, 200, 200, None), ['V4: ', 'questa v4: 200 MHz', 'non trovata fra i percorsi', 'almeno 140'], ['sotto i 140']),
+                             ((130, 200, 200, None), ['SOTTO: ', 'questa v4: 130 MHz', 'sotto i 140'], ['almeno 140']),
+                             ((125, 240, 120, 250), ['INCERTO: ', SCAMBIO_LENTO, 'proposta: ', '120 MHz'], ['Mirco']),
+                             ((130, 200, 200, 190, 1), ['SOTTO: strada B'], ['seconda sintesi']), ((130, 200, 200, None, 1), ['SOTTO: strada B'], [HOST_NOTE]),
+                             ((130, 200, 200, 120, 1), ["un'altra sintesi", HOST_NOTE], ['SOTTO: strada B']), ((130, 200, 200, 120, 2), ['SOTTO: strada B'], []), ((130, 200, 200, None, 2), ['SOTTO: strada B'], [HOST_NOTE]),
+                             ((139.9, 140, 140, 140), ['V4: ', 'sotto i 140'], ['almeno 140']), ((140, 140, 140, 140), ['V4: ', 'almeno 140'], ['sotto i'])]:
         t = '\n'.join(risposta(*n))
-        assert all(x in t for x in dentro) and not any(x in t for x in fuori), (n, t)
+        assert all(y in t for y in dentro) and not any(y in t for y in fuori), (n, t)
+    out = subprocess.run([sys.executable, os.path.abspath(__file__), '130', '200', '210', '120', '1'], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == '\n'.join(risposta(130, 200, 210, 120, 1)), out      # the real command line, all five numbers
+    assert main(['non-riesce']).startswith('NON RIESCE: si corregge') and all(main(['non-riesce', x]).startswith('NON RIESCE: strada B') for x in '12')
+    assert main(['senza-numeri']).startswith('SENZA NUMERI: si corregge') and main(['130', '200', '210', '120', '2']).splitlines()[1] == 'SOTTO: strada B'
+    assert all(x in EXCEPTION for x in ("la v4 è ancora sotto, ma il pezzo più lento di tutti è la porta dell'host", "si chiede a Mirco un'altra sintesi, dentro le 5",
+                                                                             'se è sotto anche lì, B', 'dalla prima sintesi andata male')), EXCEPTION
+    assert table().startswith("| Risposta | Il più lento di tutti è la porta dell'host? | Sintesi fatte dopo la prima andata male, contando questa (SENZA NUMERI non si conta) | Cosa si fa |\n")
+    assert main(['145', '200', '210', '190']) == '\n'.join(risposta(145, 200, 210, 190)) and main(['145', '200', '210', '?', '1']) == '\n'.join(risposta(145, 200, 210, None, 1))
+    documents_agree()
     print('regola.py: prove passate')
+
+
+def main(args):
+    if args[:1] == ['--corsa'] and len(args) in (2, 3):
+        with open(args[1], encoding='utf-8', errors='replace') as f:
+            return from_run(f.read(), (args[2:] or ['0'])[0])
+    if args == ['senza-numeri']:
+        return f'{NO_NUMBERS}: {next_step(NO_NUMBERS, False, 0)}'
+    if args[:1] == ['non-riesce'] and args[1:] in ([], ['0'], ['1'], ['2']):
+        n = int((args[1:] or [0])[0])
+        return f'{FAILED}: {next_step(FAILED, False, n)}\n{count_used(n)}'
+    assert len(args) in (4, 5) and args[4:] in ([], ['0'], ['1'], ['2']), __doc__
+    n = [None if (i, x) == (3, '?') else float(x) for i, x in enumerate(args[:4])]
+    assert all(x is None or 0 < x < 10000 for x in n), __doc__
+    return '\n'.join(risposta(*n, *map(int, args[4:])))
 
 
 if __name__ == '__main__':
     if sys.argv[1:] == ['--prova']:
         prova()
+    elif sys.argv[1:] == ['--tabella']:
+        print(table() + '\n\n' + ORDER)
     else:
-        a = sys.argv[1:]
-        assert len(a) == 4 or len(a) == 6 and a[5] in POSTI, __doc__
-        n = [None if (i, x) == (3, '?') else float(x) for i, x in enumerate(a[:5])] + a[5:]
-        assert all(x is None or 0 < x < 10000 for x in n[:5]), __doc__
-        print('\n'.join(risposta(*n)))
+        print(main(sys.argv[1:]))

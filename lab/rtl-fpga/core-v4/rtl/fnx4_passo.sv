@@ -31,8 +31,11 @@ module fnx4_passo #(
   input  logic        racc_vuota, cons_ferma,
   // verso la macchina
   output logic [1:0]  stato,                 // 0 fermo, 1 preparazione, 2 corsa, 3 scolo
-  output logic        attivo, prep_inizio, prep_fine,
-  output logic        av, fine,              // ai core
+  output logic        attivo,                // motore non fermo; si spegne un ciclo dopo `stato`
+  output logic        prep_inizio,
+  // quello che i core vedono dal ciclo dopo: chi li usa ne tiene un registro per core (fnx4_macchina.sv)
+  output logic        attivo_d, prep_inizio_d, prep_fine_d,
+  output logic        av_d, fine_d,          // av, fine: i core emettono in questo ciclo, è l'ultimo del periodo
   output logic        atterra, atterra_fine, // `via` di L + DP - 1 cicli fa: alla raccolta
   output logic [31:0] j, j_ap,               // Vcycle in corso; lo stesso per l'apertura dei lotti (in ritardo di DP cicli)
   output logic        j_ap_su,               // j_ap cambia alla fine di questo ciclo
@@ -117,8 +120,9 @@ module fnx4_passo #(
     r_fine <= rst ? '0 : D'({r_fine, via_fine});
     r_j    <= rst ? '0 : DP'({r_j, chiude});
   end
-  assign av = r_via[DP-1];
-  assign fine = r_fine[DP-1];
+  // l'ultimo dei DP registri è quello di ogni core
+  assign av_d = !rst && (DP == 1 ? via : r_via[(DP > 1 ? DP : 2) - 2]);
+  assign fine_d = !rst && (DP == 1 ? via_fine : r_fine[(DP > 1 ? DP : 2) - 2]);
   assign atterra = r_via[D-1];
   assign atterra_fine = r_via[D-1] && r_fine[D-1];
   assign j_ap_su = r_j[DP-1];
@@ -127,9 +131,18 @@ module fnx4_passo #(
   logic signed [LB+3:0] attesi;              // stati di Vcycle chiusi, meno quelli entrati (può essere un attimo negativo)
   wire signed [LB+3:0] n_stato_s = $signed({3'b0, n_stato});
 
-  assign attivo = stato != FERMO;
+  // `attivo` è un registro, che si accende con `stato` e si spegne un ciclo dopo: così la copia di ogni core nasce da poca logica e il
+  // filo lungo sta fra due registri
+  assign attivo_d = !rst && (stato != FERMO || avvio);
+  assign prep_inizio_d = !rst && stato == FERMO && avvio;
+  logic  quasi;                              // penultimo ciclo della preparazione
+  assign prep_fine_d = !rst && quasi;
+  always_ff @(posedge clk) begin
+    attivo <= attivo_d;
+    quasi <= !rst && stato == PREP && pcnt == 16'(NPREP - 3);
+  end
   assign prep_inizio = stato == PREP && pcnt == 0;
-  assign prep_fine = stato == PREP && pcnt == 16'(NPREP - 1);
+  wire   prep_fine = stato == PREP && pcnt == 16'(NPREP - 1);
   always_ff @(posedge clk) begin
     if (rst) begin
       stato <= FERMO; j <= '0; j_ap <= '0; fatti <= '0; t <= '0; parola <= '0; pcnt <= '0; f_v <= '0; f_ferma <= '0;
@@ -185,5 +198,5 @@ module fnx4_passo #(
     end
   end
 
-  initial if (DP < 1 || L < 3) $fatal(1, "fnx4_passo: servono DP >= 1 e L >= 3");
+  initial if (DP < 1 || L < 3 || NPREP < 3) $fatal(1, "fnx4_passo: servono DP >= 1, L >= 3 e NPREP >= 3");
 endmodule

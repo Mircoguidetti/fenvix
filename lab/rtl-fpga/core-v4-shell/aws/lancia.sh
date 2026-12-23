@@ -36,7 +36,7 @@ FILE="$P/aws/tetto.sh
   lab/rtl-fpga/core-v4/rtl/fnx4_macchina.sv
   $P/rtl/fnx4_anello.sv
   $P/rtl/fnx4_per_cl.sv
-  lab/rtl-fpga/fase3/rtl/fnx_cl.sv"
+  $P/rtl/fnx4_cl.sv"
 for f in $FILE $P/aws/sulla_macchina.sh; do
   # FNX_LOCALE=<radice del repo>: copia locale, solo per le prove su questa macchina (test_aws_finto.sh, test_macchina.sh)
   if [ -n "${FNX_LOCALE:-}" ]; then cp "$FNX_LOCALE/$f" carico/; else curl -fsSL "$URL/$f" -o carico/$(basename $f); fi
@@ -63,8 +63,8 @@ CON=\${FNX_CON:-/dev/ttyS0}; [ -w \$CON ] || CON=/dev/console
 if [ -n "\${FNX_SORGENTE:-}" ]; then cp "\$FNX_SORGENTE/$P/aws/sulla_macchina.sh" sulla_macchina.sh
 else timeout -k 5 300 curl -fsSL --retry 5 -m 60 $URL/$P/aws/sulla_macchina.sh -o sulla_macchina.sh; fi
 [ "\$(sha256sum sulla_macchina.sh 2>/dev/null | cut -c1-64)" = $H ] && exec bash sulla_macchina.sh
-{ echo "FNX|INIZIO|\$(date -u +%FT%TZ)|user-data"; echo "FNX|ERRORE|sulla_macchina.sh mancante o diverso dal commit"
-  echo "FNX|FINE|0min|file|righe=3|errori=1"; } >> \$CON
+R=\$(echo "FNX|INIZIO|\$(date -u +%FT%TZ)|user-data"; echo "FNX|ERRORE|sulla_macchina.sh mancante o diverso dal commit")
+{ echo "\$R"; echo "FNX|FINE|0min|file|righe=3|errori=1|impronta=\$(echo "\$R" | tr -d '\n' | md5sum | cut -c1-12)"; } >> \$CON
 EOF
 B=$(wc -c < user-data.sh); echo "user-data: $B byte"; [ "$B" -lt 16000 ] || { echo "ERRORE: user-data oltre 16 KB"; exit 1; }
 [ "${FNX_SOLO_USERDATA:-0}" = 1 ] && { echo "solo user-data: $W/user-data.sh"; exit 0; }
@@ -78,7 +78,7 @@ case "$NOME" in *FPGA*Developer*|*FPGA*Dev*|*fpga*dev*) ;; *) echo "ERRORE: imma
 [ "$GB" -le $DISCO_GB ] || { echo "ERRORE: il disco dell'immagine ($GB GB) è più grande dei $DISCO_GB GB del conto del costo"; exit 1; }
 ATTIVE=$(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL Name=instance-state-name,Values=pending,running,stopping,stopped \
   --query 'length(Reservations[].Instances[])' --output text)
-[ "$ATTIVE" = 0 ] || { echo "ERRORE: c'è già una macchina della corsa ($ATTIVE): prima raccogli.sh"; exit 1; }
+[ "$ATTIVE" = 0 ] || { echo "ERRORE: c'è già una macchina della corsa ($ATTIVE): prima raccogli.sh, con questo comando:"; echo "export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash"; exit 1; }
 VPC=$(aws ec2 describe-vpcs --filters Name=isDefault,Values=true --query 'Vpcs[0].VpcId' --output text)
 [ "$VPC" != None ] || { echo "ERRORE: nessuna VPC predefinita (si crea con 'aws ec2 create-default-vpc', gratis: chiedere prima)"; exit 1; }
 # zone che offrono la m7i.4xlarge e la sottorete predefinita di ognuna: se una zona non ha posto, si prova la seguente
@@ -131,6 +131,7 @@ for Z in $ZONE; do
 done
 [ -n "$ID" ] || { echo "ERRORE: nessuna zona ha posto per la $TIPO adesso: riprova più tardi (non si è speso niente)"; exit 1; }
 echo "$ID" > $W/istanza.txt; echo "macchina: $ID  (cartella $W)"
+echo "se questa pagina si chiude, la corsa va avanti da sola: si controlla e si raccoglie con questo comando"; echo "export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash"
 # freno esterno: CPUUtilization (misurata da AWS fuori dalla macchina, ogni 5 min) >= 0 per TETTO_MIN/5 punti di
 # fila: l'allarme scatta circa TETTO_MIN dopo l'accensione anche se la macchina è bloccata, e la termina. Punti
 # mancanti = non scatta (con "breaching" scatterebbe subito, perché prima dell'accensione non ci sono punti).
@@ -146,24 +147,25 @@ else
     || echo "ERRORE: terminazione NON riuscita: lancia raccogli.sh o console EC2 > $ID > Terminate"
   exit 1
 fi
-# le ore per raccogli.sh, contate dall'accensione come l'allarme (UTC e ora italiana)
+# le ore per raccogli.sh, contate dall'accensione come l'allarme
 LT=$(aws ec2 describe-instances --instance-ids $ID --query 'Reservations[0].Instances[0].LaunchTime' --output text 2>/dev/null || true)
 T_L=$(date -u -d "$LT" +%s 2>/dev/null || date -u +%s)
-ora() { echo "$(date -u -d @$((T_L + $1*60)) '+%d/%m %H:%M') UTC ($(TZ=Europe/Rome date -d @$((T_L + $1*60)) '+%H:%M') in Italia)"; }
+ora() { TZ=Europe/Rome date -d @$((T_L + $1*60)) '+%d/%m alle %H:%M'; }   # sempre ora italiana
 echo "== 5. attendo FNX|INIZIO sulla console (max $AVVIO_MIN min)"
 for i in $(seq 1 $((AVVIO_MIN*2))); do
   sleep ${FNX_ATTESA_S:-30}
   C=$(aws ec2 get-console-output --instance-id $ID --latest --output text --query Output 2>/dev/null || true)
   if grep -qF 'FNX|INIZIO|' <<<"$C"; then
     if grep -qF 'FNX|FINE|' <<<"$C"; then echo "ERRORE: la corsa si è fermata subito:"; grep -a 'FNX|' <<<"$C" | sed 's/^.*FNX|/FNX|/'
-      echo "Lancia raccogli.sh adesso (termina la macchina)."; exit 1; fi
+      echo "Lancia raccogli.sh adesso (termina la macchina):"; echo "export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash"; exit 1; fi
     echo "CORSA PARTITA dopo $((i/2)) min."
-    echo "Se va tutto bene la corsa finisce dalle $(ora $PRESTO_MIN) in poi: lancia raccogli.sh (stesso FNX_SHA, con export) da quell'ora."
+    echo "Se va tutto bene la corsa finisce dal $(ora $PRESTO_MIN) in poi: lancia raccogli.sh (stesso FNX_SHA, con export) da quell'ora."
     echo "Se qualcosa si ferma presto (la sintesi che non legge il codice) la corsa finisce prima e la macchina resta accesa"
     echo "senza lavoro (0,94 euro l'ora): per non pagarle, lancia raccogli.sh anche fra circa 2 ore ($(ora 120)); se la corsa"
     echo "non è finita non tocca niente."
-    echo "Ora limite: $(ora $LIMITE_MIN). Se raccogli.sh dice 'non ancora finita', rilancialo dopo un'ora o due; dall'ora limite"
-    echo "rilancialo appena finisce, fino a $(ora $((TETTO_MIN + AVVIO_MIN))): dopo la macchina si cancella da sola e le righe si perdono."
+    echo "Se raccogli.sh dice 'non ancora finita', dice anche a che ora rilanciarlo. Ora limite: $(ora $LIMITE_MIN)."
+    echo "Il $(ora $TETTO_MIN) la macchina si cancella da sola e le righe si perdono. Tutte le ore sono italiane."
+    echo "Il comando per raccogliere, sempre questo:"; echo "export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash"
     exit 0; fi
   echo "  ... $((i*30/60)) min"
 done

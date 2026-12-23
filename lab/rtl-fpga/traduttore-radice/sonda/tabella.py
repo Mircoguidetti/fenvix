@@ -55,21 +55,24 @@ def const_bits(n, w):
 
 
 def divisions_left(T, top):
-    """places of the divisions that are still there in the last tree of Verilator, with the options of the reference model. Verilator writes 1 for
-    x / x (V3Const.cpp:4512), so for x = 0 the result is 1 and not 0, but only where the two operands are still the same variable when it looks"""
-    d = tempfile.mkdtemp(prefix="div_"); found = set()
+    """{place: what Verilator has made of the divisions written there}, with the options of the reference model: "kept", "one" (x / x became 1, V3Const.cpp:4512),
+    "zero" (a table took their place: V3Table computes every value, and 0 / 0 is 0 there), "mixed". Every tree that Verilator writes is read,
+    to see at which step they go"""
+    d = tempfile.mkdtemp(prefix="div_"); seen = {}
     try:
-        esegui([S + "/inst/bin/verilator", "--cc", "--dumpi-tree-json", "3", "-Wno-fatal", "-Wno-lint", "-Wno-style", "--no-timing", "--quiet", "--no-assert", "--public-flat-rw",
+        esegui([S + "/inst/bin/verilator", "--cc", "--dumpi-tree-json", "9", "-Wno-fatal", "-Wno-lint", "-Wno-style", "--no-timing", "--quiet", "--no-assert", "--public-flat-rw",
                 "--x-initial", "0", "--x-assign", "0", "--top-module", top, "--prefix", "Vt", "-Mdir", d, T])
-        todo = [json.load(open(d + "/Vt_990_final.tree.json"))]
+        files = sorted(glob.glob(d + "/Vt_*.tree.json"))
+        for k, f in enumerate(files):
+            text = open(f).read(); now = Counter((int(a), int(b)) for a, b in re.findall(r'"type":"DIVS?",(?:"name":"[^"]*",)?"addr":"[^"]*","loc":"\w+,(\d+):(\d+)', text))
+            if not k and sum(now.values()) != text.count('"type":"DIV"') + text.count('"type":"DIVS"'): raise Errore("division: a line of Verilator's tree that is not understood")
+            for p in now.keys() | seen.keys(): seen.setdefault(p, []).append((now[p], "table" if f.endswith("_table.tree.json") else "other"))
     finally: shutil.rmtree(d, ignore_errors=True)
-    while todo:
-        x = todo.pop()
-        if isinstance(x, dict):
-            if x.get("type") in ("DIV", "DIVS"): found.add(pos(x))
-            todo.extend(v for v in x.values() if isinstance(v, (dict, list)))
-        elif isinstance(x, list): todo.extend(x)
-    return found
+    out = {}
+    for p, steps in seen.items():
+        gone = {what for (n, _), (m, what) in zip(steps, steps[1:]) if m < n}
+        out[p] = "mixed" if steps[-1][0] and gone or len(gone) > 1 else "kept" if not gone else "zero" if gone == {"table"} else "one"
+    return out
 
 
 def leggi(albero):
@@ -881,14 +884,11 @@ def applica_(mlir, T, top, info):
             if all(defs.get(x, ("",))[0] == "moore.constant" or cval.get(x) for x in re.findall(r"%[\w.$]+", resto)): here = []   # two numbers: every program divides them
             elif not here: raise Errore(f"division at line {loc.get(lo, '?')[0]}: not found in Verilator's tree")
             kinds = {sampler.kind(z) for z in here}
-            if kinds - {"plain"}:
+            if kinds - {"plain"} and not (kinds <= {"never", "plain"} and all(sampler.variables(z) <= signals for z in here)):   # Verilator keeps every signal of the circuit, so it never sees two of them as one
                 if left is None: left = divisions_left(T, top)
-                everywhere = {(sampler.kind(z), z["dtypep"]) for mm in mw for z in mw[mm]["div"].get(u[0], [])}
-                if u[0] in left:   # still there at least once
-                    if "same" in kinds and len(everywhere) > 1: raise Errore(f"division of a value by itself at line {u[0][0]}: not the same in every copy")
-                elif kinds <= {"never", "plain"} and all(sampler.variables(z) <= signals for z in here): pass   # Verilator keeps every signal of the circuit, so it never sees two of them as one: the division was not needed
-                elif kinds != {"same"}: raise Errore(f"division at line {u[0][0]}: Verilator has removed it and it is not clear what it wrote instead")
-                else: t_ = resto.rsplit(" : ", 1)[1]; defs[r] = ("moore.constant", f"1 : {t_}", lo); l = f"{r} = moore.constant {-1 if larg(t_) == 1 else 1} : {t_}" + (f" loc({lo})" if lo else "")
+                fate = left.get(u[0], "mixed"); everywhere = {(sampler.kind(z), z["dtypep"]) for mm in mw for z in mw[mm]["div"].get(u[0], [])}
+                if fate == "mixed" or "same" in kinds and len(everywhere) > 1 or fate == "one" and kinds != {"same"}: raise Errore(f"division at line {u[0][0]}: Verilator has removed it and it is not clear what it wrote instead")
+                if fate == "one": t_ = resto.rsplit(" : ", 1)[1]; defs[r] = ("moore.constant", f"1 : {t_}", lo); l = f"{r} = moore.constant {-1 if larg(t_) == 1 else 1} : {t_}" + (f" loc({lo})" if lo else "")
             out.append(l); continue
         if op in ("moore.powu", "moore.pows"):
             # x ** y: circt taglia y alla larghezza di x (4'd2 ** 5'd16 diventa 4'd2 ** 4'd0). Il conto si fa alla larghezza di y e si taglia dopo

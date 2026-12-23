@@ -187,7 +187,12 @@ ha() { grep -qF -- "$2" <<<"$CONS" || { echo "MANCA ($1): $2"; ok=0; okc=0; }; }
 non_ha() { grep -qF -- "$2" <<<"$CONS" && { echo "ERRATO ($1): c'è $2"; ok=0; okc=0; }; }
 righe_giuste() { local a v; a=$(grep -a 'FNX|FINE|' <<<"$CONS" | sed -n 's/.*|righe=\([0-9]*\)|.*/\1/p'); v=$(grep -c '^FNX|' <<<"$CONS")
   [ -n "$a" ] && [ "$a" = "$v" ] || { echo "ERRATO ($1): righe=$a nella riga FINE, $v sulla console"; ok=0; okc=0; }; }
-fatto() { [ $okc = 1 ] && echo "caso $1: ok" || echo "caso $1: FALLITO"; }
+verdict() { local want got A=$RADICE/lab/rtl-fpga/core-v4-shell
+  case $1 in tempi|fino_phys_opt) want='NON RIESCE';; ip_assenti|wget_no|sha|file_tempo|file) want='SENZA NUMERI';; rapporti_tempo|rotta) want='NON SI DECIDE NIENTE';; *) want=V4;; esac
+  cp $C/console $C/console-x.txt
+  got=$(W=$C; eval "$(grep '^righe()' $A/aws/raccogli.sh)"; righe x > $C/run.txt; python3 $A/regola.py --corsa $C/run.txt 2>&1)
+  grep -q "^$want: " <<<"$got" || { echo "WRONG ($1): expected $want, regola.py says: $got"; ok=0; okc=0; }; }
+fatto() { verdict $1; [ $okc = 1 ] && echo "caso $1: ok" || echo "caso $1: FALLITO"; }
 VUOLE=" ${*:-tutto passa tempi rapporti_tempo violata fino_phys_opt rotta py_collegamento py_dnf py_nessuno lfs ip_assenti kit_tempo wget wget_no sha file_tempo file} "
 vuole() { [[ "$VUOLE" == *" $1 "* || "$VUOLE" == *" tutto "* ]] && [ "$1" != tutto ]; }
 
@@ -195,7 +200,7 @@ if vuole passa; then corri passa
   ha passa "FNX|INIZIO|"; ha passa "|m7i.4xlarge|commit=0123456789ab"; ha passa "FNX|file|15 file al commit, impronte giuste"
   ha passa "FNX|vivado_settings|$T/viv/settings64.sh"
   ha passa "|ip=6d32be972e6d (quello fissato)|ip_vivado=2025.2|lfs_puntatori=0/5|shell_dcp=2MB|vivado v2025.2 (64-bit)|python=Python 3."
-  ha passa "design: cl_id_defines.vh fnx4_alu.sv fnx4_anello.sv fnx4_consegna.sv fnx4_core.sv fnx4_macchina.sv fnx4_passo.sv fnx4_per_cl.sv fnx4_raccolta.sv fnx_cl.sv fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_nodo.sv rf_diviso_rete256_lutram.v"
+  ha passa "design: cl_id_defines.vh fnx4_alu.sv fnx4_anello.sv fnx4_cl.sv fnx4_consegna.sv fnx4_core.sv fnx4_macchina.sv fnx4_passo.sv fnx4_per_cl.sv fnx4_raccolta.sv fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_nodo.sv rf_diviso_rete256_lutram.v"
   non_ha passa "FNX|sim"
   ha passa "FNX|build|codice_0|"; ha passa "dcp: post_synth post_link post_opt post_place post_phys_opt post_route"
   ha passa "FNX|build_errore|CRITICAL WARNING: [Constraints 18-1056] finto"

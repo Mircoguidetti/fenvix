@@ -54,7 +54,7 @@ def circt_side(text, position):
         m = LINE.match(l)
         if not m: continue
         name, op, rest, lo = m.groups()
-        if now is not None and position.get(lo): now["operations"][(op, rest.rsplit(" : ", 1)[-1], position[lo][:2])] += 1
+        if now is not None and position.get(lo): now["operations"][(op, rest.rsplit(" : ", 1)[-1], position[lo])] += 1
         if op == "dbg.variable":
             q = re.match(r'"((?:[^"\\]|\\.)*)", (\S+) : (.*)$', rest); full = q.group(1); where = now
             if "::" in full and now is None: k, full = full.split("::", 1); where = out.setdefault(k, {"parameters": [], "variables": [], "operations": Counter()})
@@ -62,10 +62,26 @@ def circt_side(text, position):
         elif op == "moore.constant": q = re.match(r"(\S+) : ([li])(\d+)$", rest); value[name] = digits(q.group(1), int(q.group(3))) if q else None
         elif op == "moore.constant_real": value[name] = real(rest.split(" : ")[0])
         elif op in ("moore.array_create", "moore.struct_create", "moore.sbv_to_packed", "moore.int_to_logic", "moore.logic_to_int", "moore.concat"):
-            xs = [value.get(x) for x in re.findall(r"%[\w.$]+", rest.split(" : ")[0])]; value[name] = "".join(xs) if xs and all(isinstance(x, str) for x in xs) else None
-        elif op == "moore.packed_to_sbv": value[name] = value.get(rest.split(" : ")[0])
+            value[name] = together([value.get(x) for x in re.findall(r"%[\w.$]+", rest.split(" : ")[0])])
+        elif op == "moore.constant_string": value[name] = written(rest.rsplit(" : ", 1)[0][1:-1], 16)
+        elif op in ("moore.packed_to_sbv", "moore.int_to_string"): value[name] = value.get(rest.split(" : ")[0])
         elif now is not None and op in ("moore.net", "moore.variable") and re.match(r"    \S", l): now["variables"].append((position.get(lo, (0, 0))[:2], name, bits(re.sub(r"^(?:.* )?<(.*)>$", r"\1", rest.split(" : ", 1)[-1]))))
     return out
+
+
+def together(xs):
+    """the value of an array or of a struct: bits if everything in it is bits, otherwise the list of the values"""
+    if not xs or None in xs: return None
+    return "".join(xs) if all(isinstance(x, str) for x in xs) else tuple(xs)
+
+
+def written(t, base):
+    """a string, from the way circt-verilog (base 16) or Verilator (base 8) writes it"""
+    def one(m):
+        k = m.group(1)
+        return {"n": "\n", "t": "\t", "\\": "\\", '"': '"'}.get(k) or chr(int(k, base))
+    known = r'\\([0-9A-Fa-f]{2}|[\\"nt])' if base == 16 else r'\\([0-7]{3}|[\\"nt])'
+    return ("string", re.sub(known, one, t)) if "\\" not in re.sub(known, "", t) else None
 
 
 def digits(t, w):
@@ -102,8 +118,15 @@ def verilator_side(tree, const_bits):
     def content(v, w):
         if v.get("type") == "CONST":
             t = v.get("name", "")
+            if t[:2] == t[-2:] == '\\"' and len(t) > 3: return written(t[2:-2], 8)
             if re.fullmatch(r"-?[\d.]+(?:e[-+]?\d+)?|-?inf", t): return float(t)
             return const_bits(v, w)
+        if v.get("type") == "CONSARRAY":   # by index, while circt-verilog writes them from the left
+            d = ad.get(v.get("dtypep"), {})
+            while d.get("type") in ("REFDTYPE", "CONSTDTYPE") and d.get("refDTypep"): d = ad.get(d["refDTypep"], {})
+            if d.get("type") != "UNPACKARRAYDTYPE": return None
+            a, b = (int(x) for x in d["declRange"][1:-1].split(":")); w = width(ad.get(d["refDTypep"], {})); items = {x.get("index", 0): x["valuep"][0] for x in v.get("itemsp", [])}; rest = (v.get("defaultp") or [{}])[0]
+            xs = [content(items.get(k, rest), w) for k in range(abs(a - b) + 1)]; return together(xs[::-1] if a > b else xs)
         return None
     out = {}
     for m in tree["modulesp"]:
@@ -126,6 +149,7 @@ def verilator_side(tree, const_bits):
     return out
 
 
+SAME_VALUE = {"zext", "sext", "trunc", "int_to_logic", "logic_to_int", "sbv_to_packed", "packed_to_sbv", "conversion"}   # may be there or not, following the widths
 KINDS = {"REFDTYPE", "ENUMDTYPE", "CONSTDTYPE", "DEFIMPLICITDTYPE", "BASICDTYPE", "PACKARRAYDTYPE", "UNPACKARRAYDTYPE", "STRUCTDTYPE", "UNIONDTYPE"}
 
 
@@ -160,9 +184,8 @@ def compare(circt, verilator, pairs, places, ends, blocks):
             if len(ours) != len(v["parameters"]): raise Different(f"module {v['original']}: circt-verilog has {len(ours)} parameters and Verilator {len(v['parameters'])} [{[x[0] for x in ours][:12]} {[x[0] for x in v['parameters']][:12]}]")
             for (n, w, x), (n2, w2, x2) in zip(ours, v["parameters"]):
                 if (n == "#") != (n2 == "#"): raise Different(f"module {v['original']}: `generate for` with a different number of rounds")
-                if x is None and x2 is None: continue   # not a number: a string, a class
                 if x is None or x2 is None: raise Different(f"module {v['original']}, parameter {n}: a value that this program cannot read, in {'circt-verilog' if x is None else 'Verilator'}")
-                if x != x2 and not (isinstance(x, float) and isinstance(x2, float) and abs(x - x2) <= 1e-5 * abs(x)): raise Different(f"module {v['original']}, parameter {n}: {show(x)} for circt-verilog, {show(x2)} for Verilator")
+                if not same(x, x2): raise Different(f"module {v['original']}, parameter {n}: {show(x)} for circt-verilog, {show(x2)} for Verilator")
             for n, w2 in v["ports"].items():
                 w = c["ports"].get(n)
                 if w is not None and w2 is not None and w != w2: raise Different(f"module {v['original']}, port {n}: {w} bits for circt-verilog, {w2} for Verilator")
@@ -176,16 +199,25 @@ def compare(circt, verilator, pairs, places, ends, blocks):
                 for (w, n), (w2, n2) in zip(x, y):
                     if w is not None and w2 is not None and w != w2: raise Different(f"module {v['original']}, {n2}: {w} bits for circt-verilog, {w2} for Verilator")
             if not places.get(v["original"]): continue
-            by_line = {}
-            for (op, kind, q), k in c["operations"].items(): by_line.setdefault(q[0], []).append((q, k))
+            by_line, written_by = {}, Counter()
+            for (op, kind, q), k in c["operations"].items():
+                if op.removeprefix("moore.") not in SAME_VALUE: by_line.setdefault(q[0], Counter())[(op, kind if op == "moore.constant" else "", q[:2])] += k   # the types change from one round of a `generate for` to the next; the same constant can be there twice with two types
+                if op.endswith("_assign"): written_by[q] += k
             for p in sorted(places[v["original"]]):
                 want = v["assignments"].get(p, 0)
-                n = min((k for row in range(p[0], ends[p][0] + 1) for q, k in by_line.get(row, []) if p <= q <= ends[p]), default=0)   # what is written once is there once
+                around = [q for q in written_by if q[:2] <= p < q[2:]]   # in a process: the assignment itself, the smallest one around this place
+                if around and written_by[min(around, key=lambda q: (q[2] - q[0], q[3] - q[1]))] == want: continue
+                n = min((k for row in range(p[0], ends[p][0] + 1) for (op, kind, q), k in by_line.get(row, {}).items() if p <= q <= ends[p]), default=0)   # what is written once is there once
                 if n == want: continue
                 # `assign a = other.name` leaves nothing at its own place: circt-verilog puts it at the `begin` of its block, with the other assignments of the block
                 block = blocks.get(p)
-                if not n and block and sum(k for (op, kind, q), k in c["operations"].items() if op == "moore.assign" and q == block) == sum(v["assignments"].get(q, 0) for q in places[v["original"]] if blocks.get(q) == block): continue
+                if not n and block and sum(k for (op, kind, q), k in c["operations"].items() if op == "moore.assign" and q[:2] == block) == sum(v["assignments"].get(q, 0) for q in places[v["original"]] if blocks.get(q) == block): continue
                 raise Different(f"module {v['original']}, line {p[0]}: assignment built {n} times by circt-verilog and {want} by Verilator")
+
+
+def same(x, y):
+    if isinstance(x, tuple) and isinstance(y, tuple): return len(x) == len(y) and all(map(same, x, y))
+    return x == y or isinstance(x, float) and isinstance(y, float) and abs(x - y) <= 1e-5 * abs(x)
 
 
 def show(x): return x if not isinstance(x, str) else f"{len(x)}'b{x}" if len(x) < 9 or set(x) - {"0", "1"} else f"{len(x)}'h{int(x, 2):x}"

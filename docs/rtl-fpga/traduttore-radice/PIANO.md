@@ -53,8 +53,15 @@ Verificato prima di scrivere il piano (MISURATO il 23/12/2026 su questa macchina
 - La prima correzione della 17ª e della 18ª (togliere testo dove c'è l'avviso, tagliare l'indice ai bit del vettore)
   **era sbagliata**: il giro 6 ha trovato casi che oggi passano e con quella correzione no. Il motivo è uno: imitava
   Verilator con una regola nostra invece di **leggere** cosa ha fatto Verilator. Rifatta così (sezione 3, passo 2,
-  "tabella dall'albero") e provata nella sonda: i 483 file di `casi/attesi.tsv` (forme, forme aperte, giro 6, indici,
-  espressioni, costrutti) danno 0 differenze (342) o si fermano con un messaggio (140); 1 legge fuori dalla fine di un vettore e lì è Verilator a non dare un valore stabile; nessuno è diverso.
+  "tabella dall'albero") e provata nella sonda (numeri sotto).
+- **Una causa comune, trovata dai due revisori al giro 7: le costanti che decidono la forma del circuito** (27ª forma, nella tabella della sezione 1). Parametri,
+  larghezze, ripetizioni e rami di `generate` li calcola circt-verilog da solo, e la sonda li confrontava con Verilator solo per le cifre X scritte nel testo. Se i
+  due programmi danno valori diversi nasce un altro circuito, senza avviso: una funzione con una variabile mai azzerata, `'1` passato da fuori a un parametro senza
+  tipo, `{<<{}}` dentro un parametro, `unique if` in una funzione che calcola un parametro. Ora si confrontano **tutti** (sezione 3, passo 2, "tutta l'elaborazione").
+  Con lo stesso giro: 28ª forma, `shortreal` (32 bit per circt, 64 per Verilator), e altri modi di scrivere `x / x`. Dei 61 file dei due revisori il
+  convertitore di oggi ne sbaglia **almeno 44 in silenzio**, la sonda 0: 36 passano, 23 si fermano, 2 hanno un riferimento non definito in Verilator.
+- Tutti i file noti insieme, `casi/attesi.tsv` (602: forme, forme aperte, giro 6, indici, espressioni, costrutti, giro 7, costanti): 430 passano, 170 si fermano
+  con un messaggio, 2 hanno un riferimento non definito o instabile; **nessuno è diverso**. I primi 483 rifatti anche su GitHub nella corsa 5.
 - Sonda della strada "radice" (sezione 3) sugli stessi 26 file: 24 file con **0 differenze, accettati**; 2 file si
   fermano perché la sonda dà a due registri diversi lo stesso nome leggibile (`f[0].k` e `f_0.k`; `\g.k ` e `g.k`). È
   il pezzo che manca alla sonda (sezione 3, passo 6).
@@ -73,7 +80,7 @@ NON verificato (lo misura questa prova):
 ## 1. Causa vera, forma per forma
 
 L'ipotesi di partenza era "i due programmi leggono due testi diversi" più "i nomi si scontrano". È vera **solo in
-parte**. I meccanismi sono cinque, e il primo non dipende dal testo:
+parte**. I meccanismi sono sei, e il primo non dipende dal testo:
 
 - **M1, il valore iniziale perso.** In Verilog un registro senza valore iniziale parte da X; Verilator (opzioni del
   progetto) parte da 0; circt-verilog lo considera libero e, se il registro non viene mai scritto con altro, **lo
@@ -96,6 +103,10 @@ parte**. I meccanismi sono cinque, e il primo non dipende dal testo:
   scritto nel sorgente. Quando il conto fa il giro, esce o ha il segno, i due usano bit diversi (forme 18 e 19). Della
   stessa famiglia sono la potenza (forma 20) e il segno delle estensioni: circt allunga con il segno, o già allungate se
   sono costanti, anche i valori che lo standard vuole allungati con gli zeri. Oggi queste ultime fermano il convertitore.
+
+- **M6, le costanti calcolate due volte.** Ogni programma calcola per conto suo i parametri e poi costruisce il circuito. Dove i due conti danno valori
+  diversi (cifre X, valori senza larghezza, funzioni, numeri con la virgola) vengono fuori due circuiti diversi, e niente nel resto della strada lo vede,
+  perché dopo quel punto il valore è già diventato una forma. Le forme 21 e 22 sono casi particolari di questa.
 
 | # | Forma (file della prova) | Meccanismo | Un testo unico da solo basta? |
 | --- | --- | --- | --- |
@@ -125,6 +136,8 @@ parte**. I meccanismi sono cinque, e il primo non dipende dal testo:
 | 24 | `{<<{d}}` in un posto più largo (`casi/constructs/stream_*`) | M4 | **no** |
 | 25 | numero con la virgola messo in un intero (`casi/constructs/real_*`) | M4 | **no** |
 | 26 | `unique if` con due condizioni vere insieme (`casi/constructs/unique_*`) | M4 | sì, scrivendo il controllo di Verilator |
+| 27 | parametro, larghezza o ramo di `generate` calcolato in due modi (`casi/giro7/`) | M6 | **no** |
+| 28 | `shortreal` (`casi/giro7/esterno/*sr*`) | M6 | sì, scrivendo `real` |
 
 `pm_nome_escape_punto` è un caso in più (nome con escape e punto), aperto e poi chiuso dalla patch: si tiene nella
 prova.
@@ -156,7 +169,10 @@ il nostro lavoro sta sul testo del formato intermedio che i programmi stampano e
    confronto lo vedrebbe.
    `unique if` diventa un `if` normale con davanti il controllo di Verilator scritto in Verilog (`if (!$onehot0({|(b), |(a)})) ; else if (a) …`,
    `sonda/unique_if.py`). In un `always_comb` senza valore di partenza il ramo saltato vuol dire tenere il valore vecchio, cioè un latch: lì ci si ferma.
-   Altre tre riscritture del testo (`sonda/normalize.py`): le righe `` `line `` del cliente si tolgono, perché spostano i numeri di riga dei due
+   Se `unique if` sta in una funzione che calcola una costante, Verilator lì esegue il primo ramo come un `if` normale: circt-verilog legge anche il testo **non**
+   riscritto e, se due condizioni sono vere insieme, lo rifiuta lui, e ci si ferma.
+   Altre cinque riscritture del testo (`sonda/normalize.py`): `shortreal` diventa `real` (28ª forma); `'1` passato da fuori a un parametro senza tipo diventa
+   `1'b1` (per nome e per posto; con `defparam` ci si ferma); le righe `` `line `` del cliente si tolgono, perché spostano i numeri di riga dei due
    programmi (le macro lì sono già espanse); `= '1` diventa `= 1'b1` nei parametri senza tipo (22ª forma; se il valore arriva
    per altre strade ci si ferma), e `:+` diventa `: +`, perché lì Verilator conta una colonna in più fino a fine riga (`verilog.l:952`,
    l'unico posto del suo lettore che torna indietro) e gli abbinamenti per posizione non tornavano: 33 file di VlogHammer su 300, che si fermavano per questo.
@@ -182,6 +198,10 @@ il nostro lavoro sta sul testo del formato intermedio che i programmi stampano e
    - il **valore di ogni costante** (letterale, parametro, scelta fra costanti) si legge dall'albero di Verilator nello stesso punto;
      con cifre X il conto si fa a quattro valori come Verilator (`sonda/four_state.py`). Se una costante con X entra in un conto
      o in un confronto con delle variabili ci si ferma: il valore di Verilator dipende dall'ordine delle sue semplificazioni;
+   - **tutta l'elaborazione** (`sonda/elaboration.py`): `circt-verilog -g` stampa ogni parametro, e ogni variabile di `generate for`, con il valore e la larghezza, copia
+     per copia del modulo; Verilator li ha nel suo albero. Si confrontano in ordine: valore e larghezza di ogni parametro (anche array e testi), numero di giri dei `generate for`, numero e
+     larghezza di variabili e porte, istanze, e quante volte è stato costruito ogni assegnamento scritto dentro un `generate`. Se una cosa sola è diversa, o se
+     un valore non si sa leggere, ci si ferma con nome e riga. Sui 792 file di altri che passavano non ne ferma nessuno (MISURATO);
    - i **parametri** si guardano nell'albero di prima del calcolo (`sonda/constant_x.py`): se il valore nasce da un conto con cifre X o da
      una divisione per zero, si confrontano i due valori in ogni punto d'uso e ci si ferma se sono diversi o se decidono la forma del
      circuito (`generate`, intervalli). `localparam DC = 4'bxx01;` scritto e basta va bene;
@@ -190,10 +210,14 @@ il nostro lavoro sta sul testo del formato intermedio che i programmi stampano e
      due parole vogliono dire la stessa cosa; se ci sono, ci si ferma;
    - `{<<{d}}` allargato: se nell'albero di Verilator in quel punto c'è lo spostamento a sinistra, gli zeri vanno a destra; se non c'è, resta com'è;
    - i conti con la virgola fra costanti si rifanno in doppia precisione, come Verilator, e il passaggio a intero arrotonda (`$rtoi` tronca, come vuole
-     lo standard); se il numero non è una costante ci si ferma (`sonda/real_values.py`). Le funzioni usate solo per calcolare parametri si tolgono dal
+     lo standard, e oltre 32 bit ci si ferma); se il numero non è una costante ci si ferma (`sonda/real_values.py`). Le funzioni usate solo per calcolare parametri si tolgono dal
      testo: circt le lascia anche se nessuno le chiama più, e una funzione con `real` fermava tutto;
-   - `x / x` con lo stesso operando: Verilator mette 1 anche per x = 0, ma solo se i due operandi sono ancora la stessa variabile quando li guarda. Non si
-     indovina: si legge dal suo **ultimo** albero se la divisione c'è ancora (`divisions_left`, solo quando il testo ha una divisione così);
+   - `x / x` con x = 0: Verilator dà 1 se i due operandi sono la stessa variabile **dopo le sue semplificazioni** (`(b | 0) / b`, `{b[7:4], b[3:0]} / b`), 0 se la
+     divisione resta, e 0 anche se trasforma tutta l'espressione in una **tabella** di valori già calcolati (succede con pochi bit di ingresso e tante operazioni).
+     I due operandi si calcolano su 64 gruppi di valori a caso (`sonda/divisions.py`): se sono diversi la divisione è normale; se sono sempre uguali si leggono **tutti** gli
+     alberi che Verilator scrive, passo per passo, e si guarda in quale passo la divisione sparisce. Se non si capisce ci si ferma. Verilator non guarda
+     attraverso le variabili (provato: filo, blocco combinatorio, argomenti di una funzione, due registri uguali);
+   - gli argomenti di una funzione o di un `task` usati come indice: circt non scrive dove sono usati, quindi si controlla il **nome** invece del punto;
    - gli attributi con un valore (`(* nome = "testo" *)`) si tolgono: circt li stampa e poi non li sa rileggere;
    - un'estensione con il segno senza il suo nodo di Verilator, se il suo valore arriva a qualcosa, ferma il convertitore.
 
@@ -248,8 +272,13 @@ il nostro lavoro sta sul testo del formato intermedio che i programmi stampano e
 Il **banco** è una copia di `banco2.py` e `vlib.cpp` in questa cartella, con quattro cambi: visita anche i blocchi
 generate (quello di oggi li salta), legge i nomi con escape, aggiunge `--no-assert` (con ingressi a caso un `unique
 case` fa morire Verilator), e **ricompone i registri scritti a pezzi** prima di confrontarli (oggi li salta: in 7 dei
-24 file della sonda i registri confrontati erano zero). I primi due sono già nella sonda (`sonda/bench_generate.py`), insieme alle porte con
-indici negativi (`[3:-4]`).
+24 file della sonda i registri confrontati erano zero). Sono tutti già nella sonda (`sonda/bench_generate.py`, `sonda/bench_all.py`), insieme alle porte con
+indici negativi (`[3:-4]`). Un pezzo che non si riesce ad abbinare si stampa (`NOT COMPARED`). Le corse 1-5 sono state fatte **senza** i registri ricomposti.
+
+Dal giro 7 il banco **non si ferma alla prima differenza**: dopo ogni fronte elenca tutti i registri, le memorie e le uscite diversi e rimette nel nostro
+modello il valore di Verilator, così ogni registro si giudica da solo e un errore non sporca quelli che lo leggono. Un registro si scusa come "riferimento instabile" solo se Verilator
+stesso gli dà due valori partendo dallo stesso stato e dagli stessi ingressi, e come "riferimento indefinito" solo se la riga segnalata da gcc scrive
+**quel** registro. Se ne resta anche uno solo diverso, il caso è *diverso*. Prima un registro incerto poteva nascondere un errore vero nello stesso file (`mask.sv`).
 
 **Lingua del codice** (regola di Mirco del 23/12): tutto il codice nuovo è in inglese, cioè nomi dei file e delle cartelle,
 funzioni, variabili, commenti, messaggi d'errore, test, workflow e messaggi di commit. Il codice vero va in
@@ -330,11 +359,14 @@ Si corregge finché escono errori veri e nuovi; se due giri di fila danno lo ste
   invertito; testo di circt al posto del testo unico; un pezzo di registro con il valore iniziale sbagliato;
   `full_case` tenuto; `seq-reg-of-vec-to-mem` rimesso; blocco che Verilator toglie lasciato dov'è; indice lasciato come lo fa circt; controllo
   "fuori misura" tolto; segno delle estensioni lasciato come lo fa circt; costanti con X fatte da circt; parametri senza tipo non
-  riscritti; `case` con voci ripetute lasciato com'è; `{<<{d}}` lasciato come lo fa circt; virgola troncata; `unique if` lasciato com'è. Sono 17. Il guasto 2 toglie il
+  riscritti; `case` con voci ripetute lasciato com'è; `{<<{d}}` lasciato come lo fa circt; virgola troncata; `unique if` lasciato com'è; potenza lasciata come la fa circt;
+  elaborazione non confrontata; `x / x` sempre 0; `shortreal` lasciato com'è. Sono 21. Il guasto 2 toglie il
   valore e lascia il segno, se no il controllo finale fermerebbe tutto. Ogni guasto deve far fallire almeno un file di
-  questa sezione, e tutti tranne il primo con un *diverso*, non con una fermata.
+  questa sezione, e tutti tranne il primo con un *diverso*, non con una fermata. Quale guasto prova quale forma: Modifica 1 → 4, 6, 8, 10, 12; Modifica 2 e pezzo di registro → 15;
+  verso → 1, 2, 5, 9, 14; testo di circt → 3, 7, 11, 13; `seq-reg-of-vec-to-mem` → 16; blocco tolto → 17; indice, "fuori misura" e segno → 18, 19; potenza → 20; costanti con X → 21; parametri
+  senza tipo → 22; `case` → 23; `{<<{}}` → 24; virgola → 25; `unique if` → 26; elaborazione → 27; `shortreal` → 28; `full_case` e `x / x` → i loro file.
 - **Casi a caso** (`casi/a-caso/`), cambio di metodo deciso dopo il giro 6: due giri di fila avevano trovato lo stesso tipo
-  di errore, e a mano se ne provano poche decine. **Cinque** programmi scrivono moduli:
+  di errore, e a mano se ne provano poche decine. **Sei** programmi scrivono moduli:
   - `genera1.py`: indici semplici, fino a 5 a modulo;
   - `genera2.py`: indici difficili, 3 a modulo (divisioni, resti, scelte, `$signed`, allargamenti, concatenazioni, memorie a due
     indici, enum, blocchi combinatori), con i limiti dichiarati a caso nei due versi;
@@ -344,7 +376,10 @@ Si corregge finché escono errori veri e nuovi; se due giri di fila danno lo ste
   - `gen_structure.py`: struttura, 4 pezzi a modulo (moduli dentro moduli con porte e parametri di larghezza e segno diversi, lo
     stesso modulo due volte con parametri diversi, `generate for` e `if`, funzioni, macchine a stati con `enum`, `case`, `casez`,
     `casex`, registri a pezzi, valori iniziali, reset sincroni e asincroni, due versi del clock, memorie). È stato aggiunto perché
-    gli altri quattro provano le espressioni ma non come i moduli stanno insieme.
+    gli altri quattro provano le espressioni ma non come i moduli stanno insieme;
+  - `gen_parameters.py` (dal giro 7): le costanti che decidono la forma. Moduli con parametri di 15 tipi, valori da fuori per nome, per posto e con `defparam`, `'0`
+    e `'1`, cifre X, funzioni con cicli e variabili non azzerate, usati in `generate`, larghezze, ripetizioni ed espressioni; divisioni con lo stesso operando scritto in 13 modi.
+    I revisori del giro 7 avevano trovato i loro errori proprio in posti che nessuno dei cinque generatori scriveva. Primi 112 casi qui: 78 passano, 34 si fermano, 0 diversi.
 
   A questi si aggiunge, dal 23/12 sera, **un file per ogni costrutto** (`casi/constructs/`, 269 file con le varianti): i generatori rifanno migliaia di volte le stesse parole del
   linguaggio, quindi una parola che non scrivono non la provano mai. L'elenco viene dallo standard e dal sorgente di circt-verilog 1.165 che legge il
@@ -360,7 +395,11 @@ Si corregge finché escono errori veri e nuovi; se due giri di fila danno lo ste
   | 2 (run 51385260846) | 200000-203999, metà `genera3` | 3.385 | 598 | 9 | 8 | 8 nostri: `x / x` e costanti dentro una conversione, corretti; 1 è un errore di Verilator (sotto) |
   | 3 (run 51399915675) | 300000-303999, un quarto `gen_constants` | 3.398 | 586 | 6 | 10 | tutti dal generatore di costanti: 5 parametri calcolati con cifre X, 1 è la 23ª forma; corretti |
   | 4 (run 51410873938) | 400000-403999, un quarto `gen_structure`, un quarto `gen_constants` | 3.270 | 723 | 2, più 3 guasti | 2 | 1 costante con X scelta da `? :`, 1 `x / x` su 33 bit; i guasti: spostamento negativo (2) e una costante di 0 bit; corretti tutti |
-  | 5 | 500000-503999 | in corso mentre si rilegge questo piano | | | | |
+  | 5 (run 51420841656) | 500000-503999, come la 4 | 3.328 | 670 | **0**, e 0 guasti | 2 | nessuno. I file di altri di questa corsa: 0 valori sbagliati |
+  | 6 (run 51436748158) | 600000-603999, un quarto `gen_parameters`, con il banco nuovo | in corso mentre si rilegge questo piano | | | | |
+
+  La corsa 5 da sola soddisfaceva il criterio, ma il giro 7 ha poi trovato errori in posti che i generatori non scrivevano: 0 su 4.000 vale solo per quello che i
+  generatori sanno scrivere. Per questo ogni errore trovato a mano diventa prima un generatore e poi una correzione, e il criterio vale sull'**ultima** corsa, con tutti i generatori.
 
   Nella corsa 4 sono passati anche i 1.651 file di altri: 791 passano (oggi 424), 529 si fermano, 325 saltati, **0 valori sbagliati**, 1 guasto del banco
   (corretto), 1 instabile, 1 lento, 3 senza riferimento.
@@ -369,16 +408,18 @@ Si corregge finché escono errori veri e nuovi; se due giri di fila danno lo ste
   x = 32 in su. Lì il valore giusto è 0 e Verilator dà altro. Il programma lo riconosce da solo: ogni *diverso* si rifà con il modello
   compilato con il controllo degli spostamenti di gcc (`-fsanitize=shift-exponent`), e conta come "riferimento indefinito" solo se la
   riga segnalata scrive proprio il registro diverso. Si elenca per nome, mai in silenzio.
-- **Casi noti in un comando solo:** `casi/attesi.tsv` ha i 483 file di questa sezione con top, reset, clock ed esito atteso;
+- **Casi noti in un comando solo:** `casi/attesi.tsv` ha i 602 file di questa sezione con top, reset, clock ed esito atteso;
   `casi/rifai.py` li rifà e stampa solo quelli cambiati. Gira anche su GitHub a ogni corsa.
 - I 7 file con reset negato anche contro Verilator senza `--public-flat-rw`: uguali dal primo reset in poi.
 
 ### 5.2 Nessuna regressione
 Per ogni caso si confrontano l'esito di oggi e quello di "radice". Ammesso: passa → passa, fermato → passa, fermato →
-fermato, diverso → passa. **Non ammesso: passa → fermato, diverso → fermato (salvo il valore iniziale con `z` e 1 e la
-memoria con reset asincrono, un `full_case` non dimostrabile e un conto che mescola cifre X scritte e variabili, come `4'bxx00 + a`: 3 file di VlogHammer
-su 300 e uno di Verilator, dove oggi il valore torna solo per caso), qualunque cosa → diverso.** Uno di questi si corregge
-o fa fallire il criterio.
+fermato, diverso → passa. **Non ammesso: passa → fermato (salvo un `full_case` non dimostrabile e un conto che mescola cifre X e variabili, come
+`4'bxx00 + a` o un parametro che vale X per circt e non per Verilator: 3 file di VlogHammer su 300, uno di Verilator e `cfunx`, dove oggi il valore torna solo per caso),
+qualunque cosa → diverso.** Uno di questi si corregge o fa fallire il criterio.
+**Diverso → fermato** è ammesso solo se il messaggio dice riga e motivo, e si elenca per nome fra le forme da far passare: un errore che si vede è meglio di uno che
+non si vede, ma per Mirco non è risolto. Oggi sono: valore iniziale con `z` e 1, memoria con reset asincrono, memoria scritta tutta insieme (`memone`), funzione che calcola un parametro con una
+variabile non azzerata, `{<<{}}` dentro un parametro, `'1` dato con `defparam`, `$rtoi` oltre 32 bit.
 - Controesempi dei giri 8-14, del piano C, della prova mirata, delle memorie e di Q5 (`prova-divisore/controesempi/`).
 - Test automatici di N5 e della fase 1. Quelli che provano i controlli tolti dal passo 7 non hanno più oggetto: si
   elencano uno per uno, e il loro Verilog si confronta con Verilator.
@@ -561,7 +602,7 @@ Le altre raccolte non sono prese a caso, sono scritte per mettere in difficoltà
 errori, non a calcolare la percentuale.
 
 **Tre conti che si riportano sempre**, anche se il risultato è bello:
-- *quanto è fitta la rete*: per ognuna delle 26 forme si toglie dalla strada nuova il pezzo che la cura (gli stessi
+- *quanto è fitta la rete*: per ognuna delle 28 forme si toglie dalla strada nuova il pezzo che la cura (gli stessi
   guasti di 5.1) e si conta in quanti moduli del lotto di lavoro si vede. Le forme che nessuna raccolta vede si scrivono
   per nome: lì lo 0 vale solo per i nostri casi;
 - *quante cause nuove* in ogni lotto e quante viste una volta sola (stima di Chao di quelle che mancano ancora);
@@ -583,7 +624,7 @@ Il conto degli errori resta stretto: uguaglianza con Verilator, nessuna maschera
 
 | Lavoro | Stima | Motivo |
 | --- | --- | --- |
-| Moduli `tree_table.py`, `lowering.py` e `patch.py` (passi 1-5, 7-9) | 6 h | la sonda c'è già (2.278 righe); va riscritta con un lettore del formato intermedio che si ferma su ogni riga non riconosciuta |
+| Moduli `tree_table.py`, `lowering.py` e `patch.py` (passi 1-5, 7-9) | 6 h | la sonda c'è già (2.857 righe); va riscritta con un lettore del formato intermedio che si ferma su ogni riga non riconosciuta |
 | Nomi leggibili (passo 6) | 2 h | due alberi da abbinare; generate, array di istanze, nomi con escape |
 | Innesto sulla copia e test | 1,5 h | 5 funzioni sostituite; i test sono quelli di N5 |
 | Banco: copia con generate, nomi con escape, registri ricomposti, reset e istruzioni nuovi; runtime di Verilator compilato una volta | 3 h | i revisori hanno provato già due dei cambi; il resto è sul confronto, che deve essere giusto prima di tutto |
@@ -609,18 +650,19 @@ spazio dei file salvati che è pieno): circa 30 s dal secondo giro (STIMATO, si 
 
 | Prova | Qui (4 processori) | Si divide? | Su GitHub, 16 macchine | Scelta |
 | --- | --- | --- | --- | --- |
-| 5.1, circa 150 file × (oggi, radice) e circa 60 × 17 guasti | 20 min | sì, per file | 5 min più installazione: pari, e ogni correzione vuole un push | qui |
+| 5.1, 602 file × (oggi, radice) e circa 60 × 21 guasti | circa 80 min (MISURATO: 2 s a caso con 4 insieme) | sì, per file | circa 5 min più installazione, nella stessa corsa dei casi a caso | **GitHub**; qui solo i file toccati da una correzione |
 | 5.1 casi a caso, 4.000 | circa 3 h (11 s a caso, 4 insieme) | sì, per caso | MISURATO: 17-24 min per 250 casi a macchina, più circa 6 di strumenti: **circa 30 min** | **GitHub** |
 | 5.2 controesempi e test (circa 200 file) | 10-15 min | sì | nessun guadagno | qui |
 | 5.2 prova a caso, 2.200 casi | 30-40 min in sottofondo | sì, per caso | circa 10 min, ma usa un altro programma da adattare; qui gira mentre GitHub fa le raccolte | qui |
 | 5.3 A, 22 chip | 15-30 min; i più grandi qualche minuto l'uno | sì, per chip | memoria uguale (16 GB), nessun guadagno | qui |
 | 5.3 B, 400-500 moduli × 2 convertitori | 25-40 min | sì, per modulo | circa 10 min, stesso programma delle raccolte | **GitHub** |
-| 5.4 lotto di lavoro, circa 15.200 moduli | circa 3 h a corsa | sì, per modulo | 11 min più 2-6 di preparazione: **circa 15 min** | **GitHub** |
-| 5.4 lotto di esame, circa 8.800 moduli | circa 3 h | sì, per modulo | **circa 18 min** | **GitHub** |
-| 5.4 "quanto è fitta la rete", 17 guasti sui soli moduli che passano (il modello di Verilator si riusa) | circa 2,5 h | sì | circa 12 min, nella stessa corsa | **GitHub** |
+| 5.4 lotto di lavoro, circa 15.200 moduli | circa 7 h a corsa | sì, per modulo | **circa 30 min** | **GitHub** |
+| 5.4 lotto di esame, circa 8.800 moduli | circa 6 h | sì, per modulo | **circa 27 min** | **GitHub** |
+| 5.4 "quanto è fitta la rete", 21 guasti sui soli moduli che passano (il modello di Verilator si riusa) | circa 5 h | sì | circa 24 min, in una corsa a parte | **GitHub** |
 
-In tutto, con 5 corse del lotto di lavoro, 2 di esame e i guasti: circa 24 h di attesa qui contro circa 2 h su GitHub
-(STIMATO dai costi sopra: circa 2.900 confrontati × 12,5 s più 12.300 fermati × 0,9 s a corsa). Se le forme in più
+In tutto, con 5 corse del lotto di lavoro, 2 di esame e i guasti: circa 52 h di attesa qui contro circa 4 h su GitHub
+(STIMATO; i tempi sono rifatti con la strada nuova, che ne fa passare quasi il doppio di quella di oggi: nelle corse 4 e 5 i 1.651 file di altri hanno voluto circa 3 min a
+macchina, su 16). Se le forme in più
 riescono, VlogHammer e Verismith si confrontano quasi tutti: altre 5 h a corsa qui, 20 minuti su GitHub. **Scelta: le raccolte e i moduli uno per uno su GitHub, il resto qui.** Workflow
 `.github/workflows/traduttore-radice.yml`: parte solo quando cambiano `github/corsa.txt` o `github/parti.json` di
 questa cartella; macchine standard, gratuite sui repo pubblici; al massimo 16 insieme su 20, per lasciarne 4 agli altri
@@ -656,8 +698,8 @@ di slang resterebbero.
 | 3 | `gstack/05`: 0 critici, 1 alto, 1 medio, 1 basso | `gstack/06`: 0 critici, 1 alto, 0 medi, 2 bassi | non pulito; nessun nuovo errore silenzioso nella strada. Corretti: verso letto una volta dal formato del passo 2, tolta la regola "mai letti", stato confrontato prima del primo fronte, un seme con il reset spento all'inizio, verso dei reset misurato con Verilator |
 | 4 | `gstack/07`: 0 critici, 2 alti, 3 medi, 2 bassi | `gstack/08`: 1 critico, 1 alto, 2 medi, 1 basso | non pulito; il critico è una 16ª forma silenziosa che c'è anche oggi. Corretti: passo di circt tolto, tabella del verso letta dopo l'espansione delle funzioni, regole separate dall'ordine dei passi, registri mancanti misurati, guasti solo dove cambiano il `.fnx`, `full_case` tenuto solo se dimostrato |
 | 5 | `gstack/09`: **pulito**, 2 bassi | `gstack/10`: 1 critico, 1 basso | **non pulito**: il critico è la 17ª forma, che c'è anche oggi. Corretti nel testo il critico e i 3 bassi; la correzione **non è ancora stata riletta** |
-
 | 6 (corto) | `gstack/11`: 4 critici, 2 alti, 1 medio, 8 bassi | `gstack/12`: 6 critici, 1 alto, 3 medi, 7 bassi | non pulito; i critici sono le due correzioni nuove (17ª e 18ª forma) sbagliate in alcuni casi, una 19ª forma, H6 che è un avviso e non una fermata, e la regola "poco provato" che toglieva dal conto moduli sbagliati. Corretti tutti: tabella dall'albero, ricontrollo dentro il traduttore, casi a caso, regole e numeri di 5.4 |
+| 7 (corto) | `gstack/13`: 3 critici, 2 alti, 2 medi, 2 bassi | `gstack/14`: 5 critici, 1 alto, 3 medi, 2 bassi | non pulito; quasi tutti i critici hanno **una causa sola**, le costanti che decidono la forma (27ª forma). Cambiato metodo: non si corregge più un parametro alla volta, si confronta tutta l'elaborazione. Corretti anche: `shortreal`, `x / x` scritto in modi diversi, `unique if` nelle funzioni che calcolano un parametro, indice passato a una funzione (una regressione), il banco che nascondeva un errore dietro un registro incerto, `$rtoi` oltre 32 bit, messaggi incomprensibili, stime. I 61 file dei revisori sono in `casi/giro7/` |
 
 Dopo il giro 5 ci si è fermati e si è chiesto a Mirco. Il 23/12/2026 (13:18 UTC) ha scelto: un giro corto
 sull'ultima correzione e sulla sezione 5.4, e se è pulito si costruisce. Alle 13:58 UTC ha detto sì a GitHub per le
@@ -665,9 +707,11 @@ raccolte. Lo stesso giorno le istruzioni del progetto hanno tolto il numero mass
 trova problemi veri e nuovi, e se due giri trovano lo stesso tipo di problema **si cambia metodo**. È quello che si è
 fatto qui: gli errori sugli indici non si cercano più a mano, li cercano i casi a caso (5.1).
 
-Cambiato dopo il giro 6, da rileggere: sezione in cima (dalla 20ª alla 26ª forma), sezione 1 (M4, M5, righe 16-26), passi 1 e 2, banco, lingua
-del codice, 5.1 (cinque generatori, corse, riferimento sbagliato di Verilator, guasti), 5.4, 5.5, sezione 6. La 20ª e la 21ª le ha trovate
+Cambiato dopo il giro 7, da rileggere: sezione in cima (causa comune), sezione 1 (M6, righe 27 e 28), passi 1 e 2 ("tutta l'elaborazione", `x / x`, argomenti di
+funzione, riscritture), banco, 5.1 (guasti e quale forma provano, sesto generatore, corsa 5), 5.2 (eccezioni), tempi della sezione 6. La 20ª e la 21ª le ha trovate
 VlogHammer, la 22ª e la 23ª il generatore di costanti, la 24ª, la 25ª e la 26ª i file per costrutto: cioè le prove automatiche, non i revisori.
+Prima del giro 8 le correzioni nuove sono state attaccate con altri 35 file (`casi/constants/`, nomi `dv`, `dw`, `el`, `fa`, `sa`, `sb`): 1 valore sbagliato (la tabella di Verilator, sopra) e 2
+fermate inutili (parametri array; `generate for` uno dentro l'altro con larghezze diverse), corretti.
 
 Scelte fatte da Claude su punti aperti dei revisori, da rivedere: la Modifica 1 resta (serve per le variabili mai
 scritte); registri struct e array packed si fermano in questa prova; nessun secondo tentativo automatico senza la
