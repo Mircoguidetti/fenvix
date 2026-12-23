@@ -35,7 +35,10 @@ class ErroreConfronto(Exception):
 # qualche corsa in più). Il verso non si indovina dal nome (revisori del giro 11: rst_ni, rst_l, rstb sono attivi
 # bassi, rst_in alto): si fa una corsa per ogni combinazione dei versi (revisori del giro 12: `!rst_ni || sw_rst`)
 RESET = re.compile(r'rst|reset', re.IGNORECASE)
-MAX_COMBINAZIONI = 8   # fino a 3 reset tutte le combinazioni; con di più, 8 combinazioni a caso (seme fisso)
+# fino a 4 reset tutte le combinazioni dei versi (2, 4, 8 o 16); con di più tutti alti, tutti bassi e quelle con un
+# solo reset di verso diverso dagli altri (revisore gstack del giro 13: con 4 reset 8 combinazioni a caso ne davano 6
+# diverse e mancava `!rst_ni || !rst_aon_ni || !trst_ni || sw_rst_i`)
+MAX_TUTTE = 4
 
 
 def ingressi_reset(ingressi):
@@ -44,11 +47,15 @@ def ingressi_reset(ingressi):
 
 class BancoCasuale:
     """Ingressi a caso su tutte le porte (seme fisso). Con `attivo` = {nome: valore}, quei reset valgono il valore attivo
-    nei primi 3 cicli e poi nel 2% dei cicli, così il chip esce dal reset; senza, ogni bit è a caso al 50%."""
+    nei primi 3 cicli e poi nel 2% dei cicli del primo quarto della corsa (`fine_rari`), e mai dopo: così il chip esce
+    dal reset e resta fuori almeno per gli ultimi 3/4 dei cicli (revisore esterno del giro 13, ALTO: con il 2% in tutta
+    la corsa il chip non restava mai fuori dal reset più di 264 cicli e un contatore che scatta a 300 passava); senza,
+    ogni bit è a caso al 50%."""
 
-    def __init__(self, ingressi, seme, attivo=None):
+    def __init__(self, ingressi, seme, attivo=None, fine_rari=0):
         self.ingr = ingressi
         self.attivo = attivo or {}
+        self.fine_rari = fine_rari
         self.r = random.Random(seme)
         self.finito = False
 
@@ -57,7 +64,7 @@ class BancoCasuale:
         for n, w in self.ingr:
             if n in self.attivo:
                 a = self.attivo[n]
-                d[n] = a if (k < 3 or self.r.random() < 0.02) else 1 - a
+                d[n] = a if (k < 3 or (k < self.fine_rari and self.r.random() < 0.02)) else 1 - a
             else:
                 d[n] = self.r.getrandbits(w)
         return d
@@ -149,7 +156,8 @@ def _elenco(nomi, n=8):
 
 def confronta(file_v, top, f, cartella=None, cicli=2000, seme=7):
     """cartella None: i due Verilator si costruiscono in una cartella temporanea, cancellata alla fine. Corse: una con
-    ogni bit a caso al 50%, e per ogni verso dei reset (tutti attivi alti, tutti attivi bassi) una con i reset rari."""
+    ogni bit a caso al 50%, e per ogni combinazione dei versi dei reset (vedi MAX_TUTTE) una con i reset rari nel primo
+    quarto e poi mai."""
     if cicli < 1:
         raise ErroreConfronto(f'cicli del confronto: {cicli}, ne serve almeno 1')
     if cartella is None:
@@ -166,19 +174,20 @@ def confronta(file_v, top, f, cartella=None, cicli=2000, seme=7):
     rst = ingressi_reset(ingr)
     corse = [('a caso', None)]
     if rst:
-        if len(rst) <= 3:
+        if len(rst) <= MAX_TUTTE:
             versi = list(itertools.product((1, 0), repeat=len(rst)))
         else:
-            rv = random.Random(seme + 2000)
-            versi = [tuple([1] * len(rst)), tuple([0] * len(rst))] + \
-                [tuple(rv.getrandbits(1) for _ in rst) for _ in range(MAX_COMBINAZIONI - 2)]
+            versi = [tuple([1] * len(rst)), tuple([0] * len(rst))]
+            for x in (1, 0):
+                for i in range(len(rst)):
+                    versi.append(tuple(1 - x if j == i else x for j in range(len(rst))))
         for v in versi:
             nome = ('reset attivi alti' if all(v) else 'reset attivi bassi') if len(set(v)) == 1 and len(rst) == 1 \
                 else 'reset attivi ' + ', '.join(f'{n} {"alto" if x else "basso"}' for n, x in zip(rst, v))
             corse.append((nome, dict(zip(rst, v))))
     righe = []
     for j, (nome, attivo) in enumerate(corse):
-        banco = BancoCasuale(ingr, seme + j, attivo)
+        banco = BancoCasuale(ingr, seme + j, attivo, cicli // 4)
         banco.seme = seme + j
         try:
             tipo, r = _una_corsa(so0, so1, cartella, str(j), top, f, ingr, usc, banco, cicli, set(rst))
@@ -195,4 +204,4 @@ def confronta(file_v, top, f, cartella=None, cicli=2000, seme=7):
             righe.append(f'{nome}: {cicli} cicli uguali SOLO SULLE USCITE (i nomi dei registri non si traducono, H5), '
                          f'bit-ciclo stretti {100 * r[0] // max(r[1], 1)}%')
     return (f'reset riconosciuti {rst or "nessuno"}' + (f' (prima di ogni corsa 6 cicli non confrontati con i reset a 0 '
-            f'e poi a 1)' if rst else '') + '; ' + '; '.join(righe))
+            f'e poi a 1; reset rari fino al ciclo {cicli // 4}, poi mai)' if rst else '') + '; ' + '; '.join(righe))
