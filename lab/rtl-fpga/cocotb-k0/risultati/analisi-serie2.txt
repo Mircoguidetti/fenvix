@@ -1,0 +1,35 @@
+Corse (secondi): media, minimo, massimo, scarto
+  rtl-senza       5 corse     0.639     0.572     0.686  20.0%
+  rtl-base        5 corse     1.102     1.019     1.188  16.6%
+  rtl-banco       5 corse    24.030    20.716    31.584  52.5%
+  rtl-discesa     5 corse    18.956    16.056    21.754  35.5%
+  rtl-solo_clock  5 corse     2.721     2.474     3.165  27.9%
+  rtl-vuoto       5 corse     0.349     0.320     0.403  26.0%
+  puro            5 corse     1.071     0.805     1.325  64.6%
+  rtl-banco_ts0   3 corse    64.364    51.919    74.776  44.0%
+  gus-base        3 corse    38.605    35.331    42.713  20.9%
+  gus-banco       3 corse    73.939    72.230    76.808   6.3%
+  gus-solo_clock  3 corse    40.012    37.018    43.437  17.3%
+Costo per ciclo (us): media, e da quanto a quanto nelle singole ripetizioni
+  cocotb, banco (modo 1)                36.33   da 30.77 a 48.49 (5)
+  cocotb, banco_discesa                 28.17   da 23.57 a 32.67 (5)
+  cocotb, banco, variabile a 0         101.22   da 81.27 a 117.75 (3)
+  cocotb, solo clock                     3.82   da 3.42 a 4.53 (5)
+  nostro Python da solo                  1.72   da 1.29 a 2.13 (5)
+  modo 1 meno nostro Python             34.61   da 28.95 a 46.36 (5)
+  cocotb davanti al guscio (modo 2)     56.29   da 54.21 a 58.85 (3)
+  opzioni --vpi --public-flat-rw         0.74   da 0.54 a 0.99 (5)
+  solo clock, di più col guscio         -0.34   da -1.41 a 0.47 (3): il segno cambia, non si distingue dal rumore
+  modo 2 meno modo 1                    19.96   da 21.38 a 25.04 (3)
+Tempo da dentro il test contro tempo del processo meno avvio
+  rtl-banco       -0.2%
+  rtl-discesa     +0.1%
+  rtl-banco_ts0   +0.0%
+  rtl-solo_clock  +1.0%
+  gus-banco       -0.0%
+  gus-solo_clock  +0.0%
+lr10 (STIMATO): velocità contro il miglior Verilator multithread, viaggio host-FPGA 0 / 2 / 10 us
+  cocotb, solo clock                  2.81 / 2.67 / 2.24
+  cocotb, banco_discesa               2.12 / 2.06 / 1.83
+  cocotb, banco (modo 1)              1.99 / 1.94 / 1.75
+  cocotb, banco, variabile a 0        1.52 / 1.50 / 1.42

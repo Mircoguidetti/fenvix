@@ -1,0 +1,6 @@
+Wed Dec 23 14:34:00 UTC 2026
+model name	: Intel(R) Xeon(R) Processor @ 2.10GHz
+Verilator 5.054 2026-11-01 rev v5.054
+cocotb==2.0.1
+find_libpython==0.5.1
+Python 3.13.18
