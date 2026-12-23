@@ -99,8 +99,8 @@ Con queste tre la v4 ha i suoi posti alternati e le sue cassette senza che il nu
 corsa la strada chiama due funzioni del nucleo: "dammi il gruppo del ciclo k" e "ecco le uscite del ciclo k". La seconda si chiama a **ogni** ciclo, con la parola delle condizioni, anche se nessuna uscita arriva. Il nucleo
 controlla che lo faccia in ordine, una volta sola, e in modo reattivo solo dopo le uscite di k − 1: se no è un errore della strada.
 
-**I testi:** ogni funzione della strada che fallisce scrive il suo testo in uno spazio dato dal nucleo, che lo mette nel suo errore. Dopo l'apertura il nucleo chiede alla strada anche i suoi avvisi, e li aggiunge ai propri: gli ingressi
-senza voci (ISA §8) li conosce solo lei, perché stanno nei `lotti`.
+**I testi:** ogni funzione della strada che fallisce scrive il suo testo in uno spazio dato dal nucleo, che lo mette nel suo errore. Dopo l'apertura il nucleo chiede alla strada i suoi avvisi, e li passa a chi usa la libreria: gli ingressi
+senza voci (ISA §8) li conosce solo lei, perché stanno nei `lotti`. Il nucleo di suo non ne ha.
 
 ## 5. I derivati, e un buco del contratto
 ISA §8 li scrive con operazioni FNX-IR: [operazione, larghezza, argomenti, interi]. L'host legge i registri che servono, calcola l'indirizzo, legge la parola e la deposita (0 se l'indirizzo è fuori). In una catena il secondo
@@ -112,7 +112,7 @@ sta nella larghezza che la regola FNX-IR vuole per quell'argomento.
 
 ## 6. La macchina finta
 In Python (`prove/finta.py`), collegata con `ctypes` dietro `fnx_strada.h`. Non ha istruzioni né core che calcolano: ha i **posti** (registri, memorie e, se accese, copie di fuori) e a ogni ciclo
-1. legge lo stato del chip dai posti, scegliendo a caso per ogni lettura una delle copie: una copia dimenticata da un deposito cambia il risultato;
+1. all'inizio di ogni corsa controlla che **tutte** le copie di ogni registro abbiano lo stesso valore, e legge lo stato del chip: una copia dimenticata da un deposito è un errore subito, non solo se il caso la sceglie;
 2. calcola il ciclo con `fase1/fnxir/interprete.py`, già provato contro Verilator;
 3. riscrive tutti i posti, e riempie di valori a caso quelli che il contratto dice "non contano". Ogni registro ha 17 bit, con C a caso dopo ogni ciclo; dopo un deposito deve essere 0.
 
