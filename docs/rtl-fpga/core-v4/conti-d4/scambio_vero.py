@@ -6,7 +6,8 @@ stessa consegna, quindi si misura qui anche lei. I posti di cassetta sono 1.024,
 valori per lo stesso core (la consegna porta 8 valori per passo e uno solo per core). RIGHE = 1 è l'ordine degli XSEND e basta.
 Con --entro Q i cicli degli XSEND si stringono in proporzione, così che l'ultimo parta al Q % di VCPL: è come sarebbe un ordine che manda presto.
 Con --copie N ogni core e ogni valore diventano N: un chip N volte più grande, con lo stesso carico per core e più core per FPGA. Serve per lr10.
-Se una FPGA usa più di 96 core (lr10 vero, 266 o 320) la griglia del core cresce da sola, a righe da 24.
+Se una FPGA usa più di 96 core (lr10 vero, 266 o 320) la griglia del core cresce da sola, a righe da 24, e valgono i limiti
+del circuito (carica4.LIMITI: 1.024 righe con 2 lotti in volo, 256 posti di cassetta): se il programma non ci sta il caricatore si ferma con NonAdatto.
 Con --conto 1 si ferma al conto del caricatore, senza RTL (pochi secondi).
 Uso: python3 scambio_vero.py [--entro Q] [--copie N] [--conto 1] RIGHE FILE.lotti ...     (Verilator; circa un minuto per file, con --copie 3 circa un'ora e un quarto)"""
 import collections
@@ -45,7 +46,7 @@ def ordina(voci, aperte):
     return [v for r in righe for v in r]
 
 
-def programma(lotti, conf, aperte, vcpl):
+def programma(lotti, conf, aperte, vcpl, Q=4):
     L, nc = conf['L'], conf['NX'] * conf['NY']
     numero = [{} for _ in range(F)]                         # i core usati di ogni FPGA, rinumerati da 0
     for (o, g), voci in sorted(lotti.items()):
@@ -85,7 +86,7 @@ def programma(lotti, conf, aperte, vcpl):
     for g in range(F):
         c = next(c for c in range(nc) if posto[g, c] and all(t != vcpl - L for t, *_x in istr[g, c]))
         istr[g, c].append((vcpl - L, 'XRCV', dict(rd=20, posto=0)))
-    doc, parole = prove4.a_mano(conf, istr, docs, X=X, Q=4, F=F, vcpl=vcpl, registri=regs, cassetta=cassetta)
+    doc, parole = prove4.a_mano(conf, istr, docs, X=X, Q=Q, F=F, vcpl=vcpl, registri=regs, cassetta=cassetta)
     for k in doc['core']:
         k['init'] = init[k['fpga'], k['core']]
     return dict(doc, Cp=1024), parole, max(posto.values())
@@ -110,11 +111,14 @@ def main():
         lotti = pickle.load(open(nome, 'rb'))
         core = max(len({x for (o, g), vv in lotti.items() for v in vv for x in ([v[1]] if o == f else []) + (v[3] if g == f else [])}) for f in range(F))
         conf = prove4.GRANDE if copie == 1 and core <= 96 else dict(prove4.GRANDE, NX=24, NY=max(4 * copie, -(-core * copie // 24)))
-        limiti = dict(prove4.limiti(conf), CP=1024, **({} if conf is prove4.GRANDE else dict(NRIGHE=4096)))
+        vero = copie == 1 and core > 96
+        limiti = dict(prove4.limiti(conf), **({} if vero else dict(CP=1024)), **(dict(NRIGHE=4096) if copie > 1 else {}))
         vcpl = next(int(r.split()[1]) for r in open(nome.removesuffix('.lotti')) if r.startswith('vcpl '))
         if entro:
             lotti = stringi(lotti, vcpl * entro // 100)
-        doc, parole, posti = programma(copia(lotti, copie), conf, aperte, vcpl)
+        doc, parole, posti = programma(copia(lotti, copie), conf, aperte, vcpl, 2 if vero else 4)
+        if vero:
+            doc['Cp'] = 256
         car = carica4.Caricatore(doc, parole, limiti)
         if not opz['--conto']:
             prove4.valida(car, 1)

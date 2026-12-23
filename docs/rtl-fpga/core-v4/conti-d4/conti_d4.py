@@ -13,7 +13,7 @@ Con altri valori misurati (nell'awk `-v misure="..."` nello stesso ordine):
 Lo scambio è quello del 64 core: il comando aggiunge i cicli di lr10, cioè S_LR10 o le due crescite misurate, se ci sono. Con il trasporto in fondo i
 numeri sono già quelli di lr10 vero: crescite 0 e 0, e i passi di consegna restano come sono. Il trasporto è il secondo TX_NS di fase3a/conto/otto.py --matrice, / 1000.
 Distanza di un lotto = suo ultimo invio meno sua scadenza, in % del VCPL della v4 (40 se parte al 60 % e serve al 20 % del ciclo dopo;
-negativa se serve più tardi di quanto parte); si dà la più alta fra i lotti, che è prudente. Ogni ingresso ha la sua fonte."""
+negativa se serve più tardi di quanto parte; con due cicli in volo può passare 100); si dà la più alta fra i lotti, che è prudente. Ogni ingresso ha la sua fonte."""
 import os
 import re
 import sys
@@ -84,10 +84,10 @@ def campo(valori, n=2):
 
 def misurato(f4, fb, vb, q, sb, pb, v4, distanza, s4, piu_b=S_LR10, piu_4=S_LR10, tx=0):
     """La regola di CONFRONTO-D4.md §6, per un ordine di partenza e un numero di core: ogni strada con il suo programma."""
-    if not (50 <= f4 <= 500 and 50 <= fb <= 500 and 1000 <= vb <= 20000 and 1000 <= v4 <= 20000 and 1 <= q <= 100 and -100 <= distanza <= 100
+    if not (50 <= f4 <= 500 and 50 <= fb <= 500 and 1000 <= vb <= 20000 and 1000 <= v4 <= 20000 and 1 <= q <= 100 and -100 <= distanza <= 200
             and 100 <= sb <= 20000 and 100 <= s4 <= 20000 and 100 <= pb <= 10000
             and 0 <= piu_b <= 5000 and 0 <= piu_4 <= 5000 and (not tx or 1 <= tx <= 100 and not piu_b and not piu_4)):
-        sys.exit('clock in MHz (50-500), VCPL in cicli (1000-20000), ultimo invio (1-100) e distanza (-100-100) in %, '
+        sys.exit('clock in MHz (50-500), VCPL in cicli (1000-20000), ultimo invio (1-100) e distanza (-100-200) in %, '
                  'scambio (100-20000), passi (100-10000), crescite (0-5000), trasporto in µs (1-100, solo con crescite 0 e 0)')
     p = Programma([vb, pb / PASSI_LR10 if tx else pb] + [sb + piu_b - S_LR10] * 5 + [v4] + [s4 + piu_4 - S_LR10] * 10, True)
     q, s4, tx = q / 100, s4 + piu_4 + DP + AGENDA, tx or TX_LR10[1]

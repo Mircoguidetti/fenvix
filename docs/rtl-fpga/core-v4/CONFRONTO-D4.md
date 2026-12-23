@@ -27,7 +27,7 @@ Le strade per 8 FPGA sono tre:
 **Perché la consiglio lo stesso:**
 1. Costa 4,5 giorni più di B e 0 € in più. Il suo core è già scritto e provato; il circuito di B no.
 2. Ha un passo dopo, se il primo non basta. Con due cicli in volo lr10 pesante arriva a 1,33-1,47 anche se i valori partono tardi; B arriva a 1,20-1,25, e solo se li manda
-   **tutti** entro il 20 % del calcolo. Costa altri 14 giorni (§4), e si fa solo se serve.
+   **tutti** entro il 20 % del calcolo. Costa altri 14 giorni (§4), più 9-163 € e fino a 2,5 giorni se si rifanno sintesi e prova di lr10 (§6, passo 5), e si fa solo se serve.
 3. Con lo stesso clock perde al massimo il 2 % su lr10 pesante e il 3 % sul Rocket a 64 core. Il suo programma è già contato con le istruzioni in più (MISURATO, §2); se si allunga di un
    altro 10 % può perdere fino al 6 % e al 9 % (14 % se il compilatore conta lo scambio troppo lungo), e allora la regola può dire B.
 
@@ -191,7 +191,7 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
    - uno con i valori per le altre FPGA prima di tutto, e quelli ricevuti usati subito, come fa da solo il compilatore di oggi;
    - tre in cui in più i valori ricevuti si usano non prima del 10, 20 e 40 % del calcolo: senza, il vantaggio della v4 non si vedrebbe.
 
-   `xrcv.py` non sa ancora scegliere questi ordini né stampare ultimo invio e distanza: si aggiungono qui, dentro gli 1,5 giorni.
+   `xrcv.py` non sa ancora scegliere questi ordini, stampare ultimo invio e distanza, né lavorare a 266 o 320 core (`misura.py` accetta solo 80 e 96; serve al passo 5): si aggiungono qui, dentro gli 1,5 giorni.
 
    Per ogni programma si leggono VCPL, registri della rete e scambio sull'RTL (quello del 64 core: il comando qui sotto porta lui scambio e passi alla taglia di lr10); per B anche i passi di consegna e
    l'**ultimo invio** (in % di VCPL); per la v4 la
@@ -233,7 +233,7 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
      clock vero di lr10 è quello;
    - **lr10 vero passato nel compilatore,** per sapere quanto toglie A2 e quanti cicli vuole: i tre ordini di partenza, con l'ordine degli invii scelto al passo 4. È già nella fase 4 del piano
      (r7i.8xlarge, 60 ore, 2,5 giorni, circa 143 € a listino): qui si anticipa, sposta le 30 di circa 2 giorni (la sintesi gira nello stesso tempo) e serve il sì di Mirco. Prima, sulla stessa macchina, si
-     genera il suo FNX-IR (qui non ci sta: non ci stanno nemmeno 80 core, MISURATO, `RISULTATI-fase1.md`); prepararlo prima è mezza giornata, 0 € (STIMATO). Senza questa prova, le 30
+     genera il suo FNX-IR (qui non ci sta: già a 96 core del nostro Rocket finisce la memoria, MISURATO, `fase1/RISULTATI-fase1.md`); prepararlo prima è mezza giornata, 0 € (STIMATO). Senza questa prova, le 30
      partirebbero sperando che A2 funzioni: se non funziona il circuito cambia (§3) e si rifanno, 299 € e 14 giorni.
 
    **Poi si rifà il controllo dell'obiettivo con lo stesso comando,** in ognuno dei tre ordini, con i numeri di lr10 vero, `0 0` al posto delle crescite e in fondo il **trasporto** in µs:
@@ -242,10 +242,14 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
    - i clock sono quelli nuovi: per la strada scelta quello di questa sintesi, per l'altra quello della regola "Clock di B" letta sul rapporto nuovo (se la sintesi è di B, per la v4 il più basso fra
      questo e il suo del passo 2). R non si guarda più: la strada resta quella scelta.
 
-   **Regola unica: le 30 partono se il circuito appena sintetizzato ha un margine di almeno 1,** il più basso dei tre ordini, letto per come è fatto quel circuito: con un ciclo in volo, o con due se
-   li ha (programmi ricompilati per due); alla taglia sintetizzata, 266 core o 320 con O8. Se no aspettano e **decide Mirco** fra le soluzioni del passo 4. Se la soluzione cambia il circuito si
-   rifà questa sintesi (un'altra delle 5, o un altro sì di Mirco, 9-20 €). Se cambia il programma (O8, due cicli in volo, un altro ordine degli invii) si ricompila anche lr10: ogni volta fino a
-   143 € e 2,5 giorni in più, con un altro sì di Mirco. Il suo FNX-IR si conserva, così si rifà solo il compilatore.
+   **Regola unica: le 30 partono se lr10 vero, in tutti e tre gli ordini, sta nel circuito appena sintetizzato e ha un margine di almeno 1.** Se no aspettano e **decide Mirco** fra le soluzioni
+   del passo 4; se qualche ordine ce la fa, io consiglio di partire con quello.
+   - **Ci sta** = il caricatore di `scambio_vero.py` accetta il programma (con lr10 vero usa i limiti del circuito: 1.024 righe con 2 lotti in volo, 256 posti di cassetta) e i registri della rete stanno nel
+     banco sintetizzato (256 o 512). Se il caricatore lo rifiuta, di solito A2 non ha tolto abbastanza (§3).
+   - **Il margine** si legge per la strada scelta, alla taglia sintetizzata (266 core, o 320 con O8). Se il circuito ha due cicli in volo si danno VCPL, distanza e scambio dei programmi ricompilati per due
+     e si legge la colonna **v4**: la colonna "due cicli in volo" è una stima, che serve solo prima di avere quei programmi.
+   - **Se la soluzione cambia il circuito** si rifà questa sintesi (un'altra delle 5, o un altro sì di Mirco, 9-20 €). Se cambia il programma (O8, due cicli in volo, un altro ordine degli invii) si
+     ricompila anche lr10: ogni volta fino a 143 € e 2,5 giorni in più, con un altro sì di Mirco. Il suo FNX-IR si conserva, così si rifà solo il compilatore.
 
 **Piano B, e quanto costa cambiare idea:**
 - **dalla v4 a B** dopo la sintesi: si perdono 3 giorni e una sintesi (9-20 €), due se si prova il registro; raccolta e consegna della v4 si riusano. Dopo il
@@ -258,7 +262,7 @@ rete (256 o 512) si sceglie come al passo 2 guardando solo gli ordini di B: i pr
 
 ## 7. Revisione
 Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `review` completa (`--all-specialists`) su conti e contratto 4.1, e un revisore esterno
-(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`94`.
+(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`97`.
 
 | Giro | `plan-ceo-review` | `review` conti e ISA 4.1 | Revisore esterno | Dopo |
 | --- | --- | --- | --- | --- |
@@ -284,3 +288,4 @@ Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `revie
 | 20 | 0 / 0 / 1 / 4 PULITO | 0 / 0 / 0 / 0 PULITO | 0 / 0 / 0 / 1 PULITO | passo 5: una regola sola, vale per qualunque circuito si sintetizzi |
 | 21 | 0 / 0 / 2 / 2 PULITO | 0 / 0 / 0 / 1 PULITO | 0 / 0 / 0 / 0 PULITO | prima delle 30 sintesi si passa lr10 vero nel compilatore (già nel piano, si anticipa); con un margine vicino a 1 Mirco può anche partire così |
 | 22 | 0 / 0 / 2 / 2 PULITO | 0 / 0 / 1 / 1 PULITO | 0 / 0 / 2 / 1 PULITO | passo 5: il comando accetta i numeri di lr10 vero (prima teneva fisso il trasporto stimato); si provano tre ordini; scritto quanto costa ricompilare lr10 |
+| 23 | 0 / 0 / 2 / 3 PULITO | 0 / 0 / 0 / 2 PULITO | 0 / 0 / 1 / 1 PULITO | passo 5: lr10 vero deve anche starci nel circuito (righe, posti, registri), non solo essere veloce; con due cicli in volo si legge il programma ricompilato |

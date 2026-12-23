@@ -49,3 +49,4 @@
 250 250 5262 60 4560 1704 5380 40 4560 0 0 22.25: lr10, pesante: R 1.080; margine: B 0.676, v4 0.730, v4 con due cicli in volo 0.819. Scelta: decide Mirco: R dice v4, ma non arriva all'obiettivo
 250 250 5262 60 10514 1985 5380 40 10514 0 0 22.25: lr10, pesante: R 1.054; margine: B 0.466, v4 0.492, v4 con due cicli in volo 0.531. Scelta: decide Mirco: R dice v4, ma non arriva all'obiettivo
 240 236 5110 45 2247 1069 5290 25 2366 0 0 14.6: lr10, pesante: R 1.127; margine: B 1.059, v4 1.194, v4 con due cicli in volo 1.285. Scelta: v4
+250 250 5262 60 2600 1069 5420 160 2600 0 0 11.25: lr10, pesante: R 0.608; margine: B 1.046, v4 0.636, v4 con due cicli in volo 1.437. Scelta: B

@@ -91,7 +91,7 @@ BEGIN {
     if (n == 9) u[10] = u[11] = SL
     if (n == 12 && (u[10] != 0 || u[11] != 0)) { print "con il trasporto le crescite sono 0 e 0"; exit 1 }
     if (n < 12) u[12] = 11.25          # il dodicesimo: trasporto di lr10 vero, e allora i passi non si moltiplicano
-    split("50 50 1000 1 100 100 1000 -100 100 0 0 1", bassi, " "); split("500 500 20000 100 20000 10000 20000 100 20000 5000 5000 100", alti, " ")
+    split("50 50 1000 1 100 100 1000 -100 100 0 0 1", bassi, " "); split("500 500 20000 100 20000 10000 20000 200 20000 5000 5000 100", alti, " ")
     for (i = 1; i <= 12; i++) { if (u[i] !~ /^-?[0-9]+([.][0-9]+)?$/) { print "non è un numero: " u[i]; exit 1 }
       if (u[i] + 0 < bassi[i] + 0 || u[i] + 0 > alti[i] + 0) { print "fuori intervallo: " u[i]; exit 1 } }
     xx = u[12] + (u[9] + u[11] + 17) / u[1]
