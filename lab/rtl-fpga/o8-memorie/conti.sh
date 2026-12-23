@@ -75,9 +75,10 @@ END { q = split("266 331 4 266 400 2 266 420 4 320 504 4 266 320 0 266 331 0", w
   for (f in m) { for (i = 1; i <= m[f]; i++) for (j = i + 1; j <= m[f]; j++) if (lista[f, j] < lista[f, i]) { x = lista[f, i]; lista[f, i] = lista[f, j]; lista[f, j] = x }
     h = int((m[f] + 1) / 2); mez[f] = (m[f] % 2) ? lista[f, h] : (lista[f, h] + lista[f, h + 1]) / 2 }
   riga("mediana", mez)
-  z = split("266 0 331 4 420 4", g); for (i = 1; i < z; i += 2) { A = B = 0
-    for (p = 0; p < 8; p++) { x = g[i] " " g[i + 1] " " p; if (uno[x] > A) A = uno[x]; if (best[x] > B) B = best[x] }
-    printf "margine seme1 %d %d %.2f %.2f\nmargine migliore %d %d %.2f %.2f\n", g[i], g[i + 1], 250 * 33.22 / A, 250 * 29.58 / A, g[i], g[i + 1], 250 * 33.22 / B, 250 * 29.58 / B }
+  z = split("266 0 331 4 420 4", g); for (i = 1; i < z; i += 2) { A = B = na = nb = 0
+    for (p = 0; p < 8; p++) { x = g[i] " " g[i + 1] " " p; na += (x in uno); nb += (x in best); if (uno[x] > A) A = uno[x]; if (best[x] > B) B = best[x] }
+    if (na == 8) printf "margine seme1 %d %d %.2f %.2f\n", g[i], g[i + 1], 250 * 33.22 / A, 250 * 29.58 / A
+    if (nb == 8) printf "margine migliore %d %d %.2f %.2f\n", g[i], g[i + 1], 250 * 33.22 / B, 250 * 29.58 / B }
   for (i = 1; i <= NR; i++) { split(r[i], c, "\t"); x = c[1] " 0 " c[3]
     if (c[2] && ((x, c[4]) in tutti)) printf "costo %d %d %d %d %d %d %+.1f\n", c[3], c[1], c[2], c[4], tutti[x, c[4]], c[5], 100 * (c[5] - tutti[x, c[4]]) / tutti[x, c[4]] } }'
 jq -rs '[(map(.xsend_max) | max), (map(.pipeline_max) | max), (map(.rete_max) | max), (map(.core_oltre_v2) | max)] | "massimi " + (map(tostring) | join(" "))' "$D"/lr10sm/p*.json

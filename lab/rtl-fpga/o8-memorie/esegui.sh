@@ -48,7 +48,7 @@ $PY $L/pezzi_lr10.py prepara $LR/dt.fnx $LR/d.pkl $LR/pezzi
 X="$PY lr10.py $LR/pezzi --o $T/r/lr10"
 $X --proc 2 1:320:0:1 4:331:4:1 7:320:0:1 7:320:4:1 $(for s in 1 2 3; do echo 7:266:0:$s; for c in 266:0 320:0 320:4 320:8; do echo 4:$c:$s; done; done)
 $X --proc 1 7:420:8:1 7:504:4:1 4:504:8:1 $(for s in 1 2 3; do echo 7:420:4:$s; for c in 420:4 420:8 504:4; do echo 4:$c:$s; done; done)
-# 6b. lr10 senza lo stato morto (lr10-fnxir/togli_morti.py), tutte le 8 FPGA; senza O8 è già misurato lì (noti-lr10.tsv)
+# 6b. lr10 senza lo stato morto (lr10-fnxir/togli_morti.py), tutte le 8 FPGA; senza O8 a 266 e 320 core è già misurato lì (noti-lr10.tsv)
 SM=$T/lr10sm; mkdir -p $SM
 [ -e $SM/dt.fnx ] || $PY $L/togli_morti.py $LR/dt.fnx $SM/dt.fnx
 $PY $L/misura_lr10.py $SM/dt.fnx --divisione $SM/d.pkl --uscita $SM/divisione.txt

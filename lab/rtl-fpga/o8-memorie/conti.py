@@ -80,12 +80,15 @@ def lr10(cartella):
 
 
 def macchina(cartella):
-    """lr10 senza lo stato morto, tutte le 8 FPGA: il VCPL della macchina è quello della FPGA più lenta. Senza O8 il seme 1 è
+    """lr10 senza lo stato morto, tutte le 8 FPGA: il VCPL della macchina è quello della FPGA più lenta. Senza O8, a 266 e 320 core, il seme 1 è
     già misurato (`lr10-fnxir/risultati/compila-10x10-senza-morti-k*.txt`, in noti-lr10.tsv). Tre conti: tutte le FPGA con il
     seme 1; per ogni FPGA la mediana dei semi provati; il seme migliore (altri semi solo sulle FPGA 5 e 6, le più lente).
     t_x 2,74 e 6,38 µs: la stima di `RISULTATI-LR10.md` §4."""
     v = collections.defaultdict(dict)
     d = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(cartella, 'lr10sm', 'p*.json')))]
+    for x in d:
+        if 'errore' in x:
+            print(f"# NON STA: lr10 senza stato morto {x['nome']}: {x['errore']}")
     d = [x for x in d if 'errore' not in x]
     for x in d:
         v[(x['k'], x['N'], x['fpga'])][x['seme']] = x['vcpl']
@@ -108,13 +111,16 @@ def macchina(cartella):
         print(f'## lr10 senza stato morto, {nome}: core senza e con O8, N, VCPL della macchina senza e con, velocità a t_x 0, 2.74, 6.38 µs')
         for k0, k1, N in MACCHINA:
             x = [[scegli(v[(k, n, p)]) for p in range(8) if (k, n, p) in v] for k, n in ((k0, 0), (k1, N))]
-            if [len(y) for y in x] == [8, 8]:
+            if [len(y) for y in x] == [8, 8] and None not in x[0] + x[1]:
                 a, b = map(max, x)
                 print(nome, k0, k1, N, f'{a:g} {b:g}', ' '.join(f'{(a + F_MHZ * t) / (b + F_MHZ * t):.3f}' for t in (0, 2.74, 6.38)))
     print('## lr10 senza stato morto: margine sul traguardo, f (35,96 us - t_x) / VCPL: scelta core N, t_x 2.74 e 6.38 µs')
     for nome, scegli in (('seme1', lambda y: y.get(1)), ('migliore', lambda y: min(y.values()))):
         for k, N in ((266, 0), (331, 4), (420, 4)):
-            b = max(scegli(v[(k, N, p)]) for p in range(8))
+            x = [scegli(v.get((k, N, p), {1: None})) for p in range(8)]
+            if None in x:
+                continue
+            b = max(x)
             print('margine', nome, k, N, ' '.join(f'{F_MHZ * (35.96 - t) / b:.2f}' for t in (2.74, 6.38)))
     print('## lr10 senza stato morto: massimi: XSEND in un core, registri pipeline, rete, core oltre 1.792/256')
     if d:

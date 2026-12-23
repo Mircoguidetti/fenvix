@@ -88,13 +88,14 @@ di macchina: provare 2-3 semi e tenere il migliore.
 
 VCPL di ogni FPGA (seme 1, da 0 a 7): 266 senza O8: 2.796 2.813 2.437 2.801 2.779 2.823 **3.074** 2.811 (RIPORTATO); 331 N 4: 2.517 2.514 2.550 2.540
 2.510 **2.570** 2.556 2.534; 331 senza O8: 2.507 2.513 2.548 2.522 2.501 **2.570** 2.568 2.543; 420 N 4: 2.431 2.369 2.188 2.300 2.353 **2.710** 2.691 2.283; 504 N 4: **2.583** 2.335 1.945 2.257 2.320 2.522 2.285 2.355.
-Altri semi (2 e 3) solo sulle FPGA 5 e 6, le più lente, a 266, 331, 400 (la 5) e 420 core.
+Altri semi (2 e 3) solo sulle FPGA 5 e 6, le più lente, a 266, 331 (senza O8 solo la 5), 400 (la 5) e 420 core.
 
 **Una FPGA media guadagna di più della macchina** (la mediana delle 8 va da 2.806 a 2.361, 1,19 con t_x 0), ma la macchina aspetta la più lenta, e a
 420 core è la 5 (con il seme 1, quasi uguale la 6). La 5 ha la fila più lunga (99) e manda più parole di tutte (965); perché resti indietro non è
 stato misurato. Fra N 2 a 400 e N 4 a 420 non si distingue: la FPGA 5 da sola, cambiando
 solo seme, va da 2.382 a 2.788. Il revisore del giro 3 ha rifatto la FPGA 5 con altri 3 semi: con 6 semi la mediana è 2.606 a 331 core (N 4), 2.680 a 400
-(N 2) e 2.630 a 420 (N 4). L'1,22-1,28 di N 2 viene da un seme solo su 6.
+(N 2) e 2.630 a 420 (N 4) (valori in `gstack/06-esterno-giro3.md`;
+non sono in `risultati/` né in `esegui.sh`). L'1,22-1,28 di N 2 viene da un seme solo su 6.
 
 **Perché i core in più servono poco (fila MISURATA, `risultati/minimo-lr10sm.txt`; che sia lei il freno è STIMATO).** In ogni FPGA c'è una fila di 90 istruzioni (99 nella FPGA 5) in cui ognuna aspetta
 il risultato di quella prima, e ogni attesa dura 14 cicli: 1.260-1.386 cicli, senza contare i viaggi fra core. Il lavoro invece si divide: circa
@@ -171,8 +172,8 @@ buffer degli `XSEND` (4.096 × 32 bit). Prudente / tetto, minimo fra URAM, BRAM,
 2. Buffer a 512 voci: nei programmi provati un core fa al più 254 `XSEND` nel 64 core e 68 in lr10, quindi basta. Il core v4 ha già una coda da 512
    (`../core-v4/PROGETTO-core-v4.md` punto 5). 0 giorni in più.
 3. Snellire la logica: per 420 core ne restano 2.586 LUT per core in tutto, contro 3.273 dopo il punto 2, cioè la logica deve scendere da
-   2.468 a circa 1.780 (−28%). I core senza memoria possono anche togliere il circuito di `LLD` e `LST` (non contato qui).
-   E tenere nelle LUT, non in BRAM, la cassetta e la coda del v4 (le LUT come memoria bastano per 622 core).
+   2.468 a circa 1.780 (−28%; con coda e cassetta del v4 nelle LUT circa 1.720, −30%). I core senza memoria possono anche togliere il circuito di `LLD` e `LST` (non contato qui).
+   E tenere nelle LUT, non in BRAM, la cassetta e la coda del v4 (le LUT come memoria bastano per 576 core).
    Lo misura la sintesi della fase 3; se non ci si arriva, resta 331 / 398, il 24% di core in più dei 266 / 320 del piano.
 
 La colonna "senza O8" vale con 2 URAM di dati per core; con 1 sola (chip con memorie fino a 32 KiB) la riga 2 dà 331 / 398 anche senza O8. Le righe 3b e
@@ -221,11 +222,12 @@ Registri che servirebbero nelle due parti dell'ISA v2, massimo sui semi (limiti 
   (dividere come oggi, poi spostare le memorie) basta: non serve cambiare KaHyPar.
 - **Piano B:** N 2. Nel caso prudente va come N 4 (64 core: 1,22 contro 1,19; lr10: non si distinguono); nel tetto del 64 core va meno (1,18 contro 1,41).
   Poi memorie piccole in BRAM.
-- **Provare la corsia su lr10 con O8 a 331 core** (`../corsia-calendario/registri/RISULTATI.md`): sul Rocket a 6 core porta il VCPL da 3.889 a 1.831 (RIPORTATO;
+- **Provare la corsia su lr10 con O8 a circa 315 core** (con la corsia nella stessa FPGA ne restano 315 / 382 invece di 331 / 398, perché
+  prende 53.384 LUT: STIMATO, `../corsia-calendario/registri/RISULTATI.md` §1): sul Rocket a 6 core porta il VCPL da 3.889 a 1.831 (RIPORTATO;
   quel 3.889 contiene lo stato morto, quindi su lr10 pulito il guadagno sarà minore). È la prova che dice se i core sopra 331 servono.
 - **Togliere lo stato morto** nel compilatore vero: è il primo lavoro da fare per lr10, prima di O8 (`../lr10-fnxir/RISULTATI-LR10.md` §6).
 
-**Durata:** stima del piano 3-5 h; vera @@DUR@@. In più rispetto al piano ci sono i semi chiesti dalla prima revisione
+**Durata:** stima del piano 3-5 h; vera circa 7 h con le quattro revisioni, dalle 19:28 del 22/12 ora italiana. In più rispetto al piano ci sono i semi chiesti dalla prima revisione
 (46 corse del 64 core da circa 9 minuti, 3 alla volta) e lr10 vero (102 corse), che da stasera si poteva fare.
 
 ## 7. Revisioni
@@ -235,4 +237,4 @@ Registri che servirebbero nelle due parti dell'ISA v2, massimo sui semi (limiti 
 | 1 | piano e strumento | `plan-eng-review`: 0 CRITICO, 3 ALTO, 4 MEDIO, 3 BASSO (`gstack/01-…`) | 0 / 2 / 1 / 3 (`gstack/02-…`) | NON PULITO, corretto |
 | 2 | risultati e codice | `review` completa: 0 / 1 / 6 / 7 (`gstack/03-…`) | 0 / 2 / 3 / 5 (`gstack/04-…`) | NON PULITO, corretto; aggiunte 61 corse di lr10 senza stato morto |
 | 3 | tutto, dopo le correzioni | `review` completa: 0 / 0 / 0 / 7 (`gstack/05-…`) | 0 / 0 / 1 / 1 (`gstack/06-…`) | PULITO, ma con un medio: corretto (le URAM di lr10), aggiunte 7 corse |
-| 4 | le correzioni del giro 3 | in corso | in corso | |
+| 4 | le correzioni del giro 3 | `review` completa: 0 / 0 / 0 / 4 (`gstack/07-…`) | 0 / 0 / 0 / 2 (`gstack/08-…`) | **PULITO**, solo bassi: corretti, prove automatiche rifatte, chiuso |
