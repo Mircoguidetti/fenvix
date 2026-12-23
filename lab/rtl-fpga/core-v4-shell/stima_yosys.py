@@ -55,8 +55,11 @@ def yosys(cart, comandi):
 
 # registri di fnx4_macchina.sv che non sono di un core solo: se ne compare un altro, `core_di` deve sapere dove sta
 # (Yosys also gives this level the names of outputs of the central modules: j, stato, cr_v...)
-CENTRALI = re.compile(r'u_m\.u_m4\.(d_\w+|m_\w+|e_avvio|q_\w+|g_porta\.r_\w+|g_risposta\.(a|b)_\w+|n_\w+|e_riga|rnd|err|corsa|maschera|fermi|ha_fermata|r_rst|parola|(u_passo\.)?vcpl'
-                      r'|j|j_ap|j_ap_su|t|stato|fatti|atterra|partito_l)(\[\d+\])*'
+# One index only, two for the per-row arrays: a second index on any other name is a per-core array
+CORES = 4                                                   # in the 2 x 2 CL, the only one read whole
+CENTRALI = re.compile(r'u_m\.u_m4\.(d_\w+|m_\w+|e_avvio|q_\w+|g_porta\.r_\w+|g_risposta\.(a_\w+|b_(?!riga)\w+)|n_\w+|rnd|err|corsa|maschera|fermi|ha_fermata|r_rst|parola|(u_passo\.)?vcpl'
+                      r'|j|j_ap|j_ap_su|t|stato|fatti|atterra|partito_l)\[\d+\]'
+                      r'|u_m\.u_m4\.(e_riga|g_risposta\.b_riga)(\[\d+\]){1,2}'
                       r'|(u_m\.m_rd|h_rd|u_m\.o_stato)\[\d+\]')
 CORE_FILES = ('fnx4_macchina.sv', 'fnx4_core.sv', 'fnx_nodo.sv', 'rf_diviso_rete256_lutram.v')
 MACHINE_LEVEL = re.compile(r'u_m\.u_m4\.(?!u_|g_core\[)')     # by name too: Yosys gives register arrays the file of its own library
@@ -65,10 +68,11 @@ MACHINE_LEVEL = re.compile(r'u_m\.u_m4\.(?!u_|g_core\[)')     # by name too: Yos
 def core_di(chi):
     """il core (con il suo nodo e le sue copie dei segnali) in cui sta un registro della CL, o None. L'uscita di un nodo ha anche il nome
     dell'ingresso di quello accanto: vale il nodo da cui esce. Si ferma se il posto non è chiaro: un registro di core preso per centrale
-    nasconderebbe un filo largo."""
+    nasconderebbe un filo largo. (12 unnamed registers of the 2 x 2 CL do sit in a core: `larghi` counts them apart; put back in their core by hand,
+    in review round 13, they changed nothing.)"""
     nomi = (chi[0], *chi[1])
     n = {int(x) for nome in nomi for x in re.findall(r'(?:g_core\[|\be_core\[)(\d+)\]', nome)}
-    n |= {int(x) // 64 for nome in nomi for x in re.findall(r'^u_m\.u_m4\.c_rd\[(\d+)\]$', nome)}     # Yosys chiama così r_rd di ogni core
+    n |= {CORES - 1 - int(x) // 64 for nome in nomi for x in re.findall(r'^u_m\.u_m4\.c_rd\[(\d+)\]$', nome)}     # r_rd of every core; core 0 is on top
     if len(n) > 1:
         n = {int(x) for nome in nomi for x in re.findall(r'g_core\[(\d+)\]\.u_nodo\.o[xy]_', nome)}
         assert len(n) == 1, f'in che core sta {chi}?'
@@ -113,12 +117,14 @@ APPOSTA = {
 
 def check_guard():
     """`core_di` must stop on a per-core register it does not know, whatever file Yosys gives it."""
-    for file in ('fnx4_macchina.sv', '/share/xilinx/ff_map.v'):
+    library = '/share/xilinx/ff_map.v'
+    for name, file in (('u_m.u_m4.c_err[2][1]', library), ('u_m.u_m4.c_err[2][1]', 'fnx4_macchina.sv'), ('u_m.u_m4.d_err[2][1]', library),
+                       ('u_m.u_m4.e_x[1][3]', library), ('u_m.z[1]', 'fnx4_core.sv')):
         try:
-            core_di(('$x', ('u_m.u_m4.c_err[2][1]',), file))
+            core_di(('$x', (name,), file))
         except AssertionError:
             continue
-        raise RuntimeError(f'core_di accepts an unknown register from {file}')
+        raise RuntimeError(f'core_di accepts the unknown register {name} from {file}')
 
 
 def prova_larghi(nome):

@@ -11,5 +11,5 @@
 | --- | --- | --- |
 | M1 | se il più lento è l'host, §4 e programma dicevano "niente B", gli altri documenti "poi B" (120/130/130/90) | una frase sola, uguale nei tre documenti e nel programma; `regola.py --prova` controlla che lo sia |
 | M2 | con risposta "v4" l'avviso sull'host mancava (124/130/130/90) | l'avviso esce per ogni risposta |
-| B1 | piano: "il più lento di tutti"; programma: più lento di oltre il 5 % | tolto il margine, provato su 10.000 combinazioni |
+| B1 | piano: "il più lento di tutti"; programma: più lento di oltre il 5 % | tolto il margine, provato su 14.641 combinazioni |
 | B2 | `LEGGIMI.md`: quattro fili messi apposta, sono cinque | corretto |
