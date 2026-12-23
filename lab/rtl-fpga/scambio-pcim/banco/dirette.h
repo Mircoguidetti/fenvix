@@ -1,0 +1,141 @@
+// Prove dirette: una per numero. Ognuna mette lo scambio in un caso preciso e scrive che cosa si aspetta.
+struct Diretta : Corsa {
+  static Conf base(int n) {
+    Conf c; c.n = n; c.a = 9; c.canali = 1; c.lotti = 20; c.righe = 20; c.t.lr0 = 100; c.t.lr1 = 300; c.t.v1 = 50; c.t.pronto = 8;
+    return c;
+  }
+  Diretta(const Conf &c, uint64_t seme) : Corsa(c, seme) { spegni(); nuovi_canali(); accendi(); }
+  uint32_t errori(int f) { return reg(f, FNXS_R_ERRORI, false, 0); }
+  void vuole(bool v, const char *s) { if (!v) male(s); }
+  void passi(int n) { for (int i = 0; i < n && !rotta(); i++) { passo(); host(); } }
+  void corri() { traffico = true; gira(); }
+  void manda_crude(int f) { for (int i = 0; i < 20000 && !(crude[f].empty() && crudi_cr[f].empty()); i++) { passo(); host(); } vuole(crude[f].empty() && crudi_cr[f].empty(), "le righe date a mano non entrano"); }
+  // dopo un errore: regola 9, con rst e caricamento
+  void ricomincia() { traffico = false; spegni(); nuovi_canali(); accendi(); corri(); controlla_fine(); }
+  uint64_t *campanello(int scrive, int legge) { return (uint64_t *)(void *)(h.vir[legge] + fnxs_off_camp(h.a) + 8 * fnxs_posto(scrive, legge)); }
+};
+
+static Esito diretta(int num) {
+  Conf c = Diretta::base(num == 1 || num == 5 ? 1 : 3);
+  if (num == 7) c.t.v1 = 0;
+  std::unique_ptr<Diretta> p(new Diretta(c, 1000 + num)); Diretta &k = *p;
+  auto cruda = [&](int f, int a, int lotto, int riga, bool ultima, int kk = 5) { k.crude[f].push_back({a, lotto, 7, kk, riga, ultima}); };
+  switch (num) {
+    case 1: {                              // registri: valori riletti, scritture vietate da acceso, accensione prima di `fermo`
+      k.vuole(k.reg(0, 0, false, 0) == FNXS_IDENTITA && k.reg(0, 1, false, 0) == 1, "identità o versione");
+      k.vuole(k.reg(0, 2, false, 0) == 1 && k.reg(0, 6, false, 0) == k.h.sessione, "acceso o sessione");
+      k.vuole(k.reg(0, 32 + 64, false, 0) == (uint32_t)k.h.fis[H] && k.reg(0, 32 + 65, false, 0) == (uint32_t)(k.h.fis[H] >> 32), "indirizzo riletto");
+      for (int r : {0, 1, 3, 5, 6, 8, 9, 16, 32, 96, 102}) {
+        uint32_t prima = k.reg(0, r, false, 0);
+        k.reg(0, r, true, ~prima);
+        k.vuole(k.errori(0) == 1, "scritto da acceso: manca l'errore 0"); k.vuole(k.reg(0, r, false, 0) == prima || r == 3 || r == 16, "scritto da acceso: è cambiato");
+        k.reg(0, 4, true, 1); k.vuole(k.errori(0) == 0, "il bit 0 non si spegne");
+      }
+      k.reg(0, 7, true, 100 | 30 << 16); k.vuole(k.errori(0) == 0 && k.reg(0, 7, false, 0) == (100 | 30 << 16), "il registro 7 si scrive anche da acceso");
+      k.traffico = true; k.gira(2000);
+      k.reg(0, 2, true, 0); k.vuole(!(k.reg(0, 3, false, 0) & 2), "banco: serve qualcosa in volo");
+      k.reg(0, 2, true, 1); k.vuole(k.errori(0) & 1, "acceso prima di fermo: manca l'errore 0");
+      k.vuole(k.reg(0, 2, false, 0) == 0, "acceso prima di fermo");
+      k.ricomincia();
+      break;
+    }
+    case 2:                                // una scrittura persa: errore 1, poi 6 perché chi legge rilegge per sempre; la regola 9 rimette a posto
+      k.traffico = true; k.gira(3000); k.mem.p[0].guasta_w = 0;
+      for (int i = 0; i < 3000; i++) { k.passo(); k.host(); }
+      k.vuole(k.errori(0) & 2, "BRESP: manca l'errore 1");
+      k.ricomincia();
+      break;
+    case 3:                                // una lettura andata male: errore 2, si rilegge e arriva tutto
+      k.traffico = true; k.gira(2000); k.mem.p[1].guasta_r = 3; k.gira();
+      k.vuole(k.errori(1) == 4, "RRESP: manca l'errore 2, o ce ne sono altri");
+      k.ricomincia();
+      break;
+    case 4:                                // righe e crediti per chi non c'è: errore 3, buttati, il resto va avanti
+      for (int a : {5, 9, 200}) {
+        cruda(0, a, 1, 0, false); cruda(0, a, 1, 1, true); k.manda_crude(0); k.passi(20);
+        k.vuole(k.errori(0) == 8, "riga per chi non c'è: manca l'errore 3"); k.reg(0, 4, true, 8);
+        k.crudi_cr[0].push_back({a, 3}); k.manda_crude(0); k.passi(20);
+        k.vuole(k.errori(0) == 8, "credito per chi non c'è: manca l'errore 3"); k.reg(0, 4, true, 8);
+      }
+      k.corri(); k.controlla_fine();
+      break;
+    case 5: case 6: {                      // lotti usciti male: errore 4, si buttano interi, quelli dopo arrivano
+      int a = num == 5 ? 255 : 1;
+      auto uno = [&](const char *s) { k.manda_crude(0); k.passi(30); k.vuole(k.errori(0) == 16, s); k.reg(0, 4, true, 16); };
+      cruda(0, a, 1, 0, false); cruda(0, a, 1, 2, true); uno("riga saltata");
+      cruda(0, a, 1, 1, false); cruda(0, a, 1, 2, true); uno("lotto che non parte da 0");
+      cruda(0, a, 1, 0, false); cruda(0, a, 2, 1, false); cruda(0, a, 1, 1, false); cruda(0, a, 2, 2, true); uno("due lotti mescolati");
+      cruda(0, a, 1, 0, false); cruda(0, a, 1, 1, true, 6); uno("k cambiato a metà");
+      cruda(0, a, 1, 0, false); cruda(0, 0, 1, 1, true); uno("destinazione cambiata a metà");
+      for (int i = 0; i < 256; i++) cruda(0, a, 1, i, i == 255);
+      uno("lotto da 256 righe");
+      k.corri(); k.controlla_fine();
+      break;
+    }
+    case 7: {                              // campanelli impossibili: errore 5, ignorati, e il traffico non se ne accorge
+      uint64_t s = (uint64_t)k.h.sessione << 48;
+      for (int i = 0; i < 2; i++) {
+        uint64_t v = i ? s | (uint64_t)((POS0 + 3) & 0xFFFFFF) << 24 | POS0 : s | (uint64_t)POS0 << 24 | ((POS0 + 513) & 0xFFFFFF);
+        k.mem.campanello_host(1, s | (uint64_t)POS0 << 24);
+        *k.campanello(0, 1) = v; k.passi(450);
+        k.vuole(k.errori(1) & 32, i ? "letto impossibile: manca l'errore 5" : "coda impossibile: manca l'errore 5");
+        *k.campanello(0, 1) = 0; k.passi(450); k.reg(1, 4, true, 32);
+      }
+      *k.campanello(0, 1) = (uint64_t)(k.h.sessione + 1) << 48 | ((POS0 + 9) & 0xFFFFFF);   // sessione sbagliata: niente
+      k.passi(450); k.vuole(k.errori(1) == 0, "un campanello di un'altra sessione conta");
+      k.corri(); k.controlla_fine();
+      break;
+    }
+    case 8: {                              // il campanello dice di leggere, ma le righe non ci sono mai: errore 6, dopo 2-3 ms
+      *k.campanello(0, 1) = (uint64_t)k.h.sessione << 48 | (uint64_t)POS0 << 24 | ((POS0 + 2) & 0xFFFFFF);
+      uint64_t t0 = k.mem.ciclo; uint32_t e = 0;
+      while (!(e & 64) && k.mem.ciclo - t0 < 900000) { for (int i = 0; i < 2000; i++) { k.passo(); *k.campanello(0, 1) = (uint64_t)k.h.sessione << 48 | (uint64_t)POS0 << 24 | ((POS0 + 2) & 0xFFFFFF); } e = k.errori(1); }
+      uint64_t t = k.mem.ciclo - t0;
+      k.vuole(e == 64 && t > 2 << 18 && t < (3 << 18) + 5000, "errore 6: manca, o non fra 2 e 3 volte 2^18 cicli");
+      k.ricomincia();
+      break;
+    }
+    case 9: case 10: {                     // l'ultimo campanello si perde (o lo copre uno vecchio), poi silenzio: la ripetizione rimette a posto
+      int d = num == 9 ? 1 : H;
+      for (auto &z : k.can) z.rimasti = z.s == 0 && z.d == d;
+      k.traffico = true;
+      uint64_t t0 = k.mem.ciclo; bool tolto = false;
+      while (!k.finito() && k.mem.ciclo - t0 < 20000 && !k.rotta()) {
+        k.passo(); k.host();
+        uint64_t camp = k.h.fis[d] + fnxs_off_camp(k.h.a);
+        if (!tolto) for (auto i = k.mem.in_arrivo.begin(); i != k.mem.in_arrivo.end(); ++i) if (i->second.ind == camp && k.mem.an[0][d].scritte) { k.mem.in_arrivo.erase(i); tolto = true; break; }
+      }
+      k.vuole(tolto, "banco: il campanello non si è visto"); k.vuole(k.finito(), "il campanello perso non si ripete");
+      break;
+    }
+    case 11: case 12: {                    // una risposta vecchia arriva dopo righe nuove sullo stesso posto del buffer
+      // FPGA 1 riceve dalla 0: il primo messaggio non si vede subito, quindi fallisce; la seconda lettura del tratto ci mette 3.000 cicli.
+      for (auto &z : k.can) z.rimasti = z.s == 0 && z.d == 1 ? 40 : 0;
+      for (auto &z : k.can) z.cred = z.q = 4;
+      k.c.attesa_credito = 0; k.c.buchi = 0; k.c.righe = num == 11 ? 255 : 60; k.c.rx_ferma = 60; k.c.rx_lunga = 60; k.mem.t.lr0 = k.mem.t.lr1 = 20; k.mem.t.v1 = 0;
+      k.mem.lenta = 1; k.mem.rovina = 1;
+      k.corri(); k.controlla_fine();
+      k.vuole(k.mem.lenta == 0 && k.mem.rovina == 0 && k.riletture > 0, "banco: il caso non si è presentato");
+      break;
+    }
+    case 13: {                             // crediti: 16 insieme, lo stesso numero più volte, soli, e l'attesa del registro 7
+      for (int i = 0; i < 100; i++) k.crudi_cr[0].push_back({1, 77});
+      Canale z{1, 0, 0, 77, 200, 0, 0}; k.parte[1].clear(); k.can.assign(1, z); k.parte[1][77] = 0; k.arrivo[0].clear();
+      k.traffico = false; k.manda_crude(0); k.passi(4000);
+      k.vuole(k.can[0].cred == 100, "crediti persi o doppi");
+      uint32_t soli = k.reg(0, 18, false, 0); k.vuole(soli >= 7 && soli <= 40, "messaggi di soli crediti: troppi o troppo pochi");
+      break;
+    }
+    case 14: {                             // CRC-32C: il valore noto, con e senza l'istruzione del processore; la tabella dell'RTL la provano tutte le corse
+      const char *s = "123456789"; k.vuole(~fnxs_crc(0xFFFFFFFFu, s, 9) == 0xE3069283u, "CRC-32C del valore noto");
+      uint8_t b[64]; for (int g = 0; g < 200; g++) {
+        for (auto &y : b) y = (uint8_t)k.caso.g();
+        uint32_t a = fnxs_crc(0xFFFFFFFFu, b, 64), d = 0xFFFFFFFFu; for (uint8_t y : b) d = fnxs_crc(d, &y, 1);   // a un byte alla volta non usa l'istruzione
+        k.vuole(a == d, "CRC: le due strade non danno lo stesso valore");
+      }
+      break;
+    }
+    default: k.male("prova che non c'è");
+  }
+  return {!k.rotta(), k.perche(), k.mem.ciclo, k.lotti_ok, k.crediti_ok, k.riletture};
+}
