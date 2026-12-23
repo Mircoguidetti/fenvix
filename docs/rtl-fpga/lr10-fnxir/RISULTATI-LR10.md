@@ -196,7 +196,7 @@ Niente di questo è stato fatto qui: sono cambi in file di altri lavori. In ordi
    contatore serve davvero. 0,5-1 giorno STIMATO; non misurato qui.
 4. **Il convertitore di oggi rifiuta lr10** (controllo Q5; provato sul 3x3, `risultati/convertitore-di-oggi-3x3.txt`): decidere come trattare le memorie senza valore iniziale. A chi ha N5.
 5. **Aggiungere in `luce-giro4` il VCPL del 6 core senza stato morto** (2.187; il 3.889 è del chip intero e resta, §2) e rifare gli altri Rocket di Parendi (1 core). Anche il guadagno della
-   corsia sul 6 core (da 3.889 a 1.831, `../corsia-calendario/registri/RISULTATI.md` r. 107) parte da quel numero: va riletto.
+   corsia sul 6 core (da 3.889 a **1.851**, `../corsia-calendario/registri/RISULTATI.md` §5, tabella Lf 2 / Lf 4) parte da quel numero: va riletto.
 6. **Aggiornare `PIANO-v4.md` r. 69-71**, dove il margine di lr10 va ancora da 0,56 a 1,63. Al coordinatore.
 
 ## 7. Revisioni
