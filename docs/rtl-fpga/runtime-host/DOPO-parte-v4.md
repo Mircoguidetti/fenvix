@@ -1,6 +1,6 @@
 # La parte del programma host che dipende dalla v4: disegno, in attesa
 
-23/12/2026. **Non si costruisce adesso.** Aspetta l'esito della sintesi di prova del core v4: con la strada B si butterebbe (circa 4-5 g su 9,5, STIMATO). È il disegno
+23/12/2026. **Non si costruisce adesso.** Aspetta l'esito della sintesi di prova del core v4: con la strada B si butterebbe (circa 5,5 g su 9,5, STIMATO). È il disegno
 passato dal giro 1 di revisione (`gstack/01`, `01b`), tolto da `PROGETTO-runtime.md` quando il lavoro è stato ridotto al nucleo. Si riguarda quando si riparte:
 - il collegamento con il nucleo ora è `fnx_strada.h` (`PROGETTO-runtime.md` §4), e questi pezzi stanno dietro a quello;
 - chi porta i lotti da una FPGA all'altra e all'host lo scrive il lavoro sul PCIM: la porta qui sotto si adatta al suo contratto.
