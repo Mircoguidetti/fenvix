@@ -1,7 +1,0 @@
-N               tutte        n=10  RAM attesa  368.3 MiB  MemAvailable macchina +   32 MiB  t80  6.43 s  MemFree +   32 MiB
-S-zram-lz4      tutte        n=20  RAM attesa  176.6 MiB  MemAvailable macchina +  250 MiB  t80  0.88 s  MemFree +  262 MiB
-S-disco         tutte        n=20  RAM attesa   77.5 MiB  MemAvailable macchina +  297 MiB  t80  0.68 s  MemFree +  376 MiB
-S-disco-pigro   tutte        n=10  RAM attesa   51.1 MiB  MemAvailable macchina +  305 MiB  t80  0.63 s  MemFree +  383 MiB
-F-zram-lz4      tutte        n=20  RAM attesa  165.9 MiB  MemAvailable macchina +  268 MiB  t80  0.93 s  MemFree +  266 MiB
-F-disco         tutte        n=20  RAM attesa   60.8 MiB  MemAvailable macchina +  308 MiB  t80  0.65 s  MemFree +  377 MiB
-R-anticipato    tutte        n=20  RAM attesa   24.9 MiB  MemAvailable macchina +  394 MiB  t80  0.30 s  MemFree +  393 MiB

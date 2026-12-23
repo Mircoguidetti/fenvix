@@ -1,9 +1,0 @@
-URL: https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027
-Scaricata: 2026-12-13 19:17 UTC
-HTTP: 403 text/html; charset=UTF-8 
----
-Just a moment... | Gartner
-Gartner.com
-To ensure a secure connection and verify you're human, please complete the validation process, if prompted.
-Ray ID:
-a6974f2b5c5b7ef3

@@ -1,4 +1,0 @@
-URL: https://www.regione.piemonte.it/governo/bollettino/abbonati/2024/45/attach/dgr_00348_1050_08112024.pdf
-Scaricata: 2026-12-14 14:31 UTC
-HTTP: 000 curl: (35) Recv failure: Connection reset by peer
----

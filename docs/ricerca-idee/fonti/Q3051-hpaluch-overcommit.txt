@@ -1,5 +1,0 @@
-URL: https://github.com/hpaluch/hpaluch.github.io/wiki/Hypervisor-Memory-overcommit-tests
-Scaricata: 2026-12-13 23:02 UTC
-HTTP: 403 application/json; charset=utf-8 
----
-{"message":"This GitHub API path is not available: sessions are bound to their configured repositories. Use repository-scoped endpoints (repos/{owner}/{repo}/...).","documentation_url":"https://docs.anthropic.com/en/docs/claude-code/github-actions"}

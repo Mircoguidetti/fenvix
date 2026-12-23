@@ -1,4 +1,0 @@
-URL: https://www.lw.com/en/insights/european-packaging-and-packaging-waste-regulation-summary-of-provisions-and-new-guidance
-Scaricata: 2026-12-13 21:39 UTC
-HTTP: 000 curl: (28) Operation timed out after 60002 milliseconds with 0 bytes received
----

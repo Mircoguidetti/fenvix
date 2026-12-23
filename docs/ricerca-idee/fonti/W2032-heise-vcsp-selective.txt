@@ -1,7 +1,0 @@
-URL: https://heise.de/-10496751
-Scaricata: 2026-12-14 13:25 UTC
-HTTP: 403 text/html; charset=utf-8 
----
-Request blocked
-Request blocked
-Friendly Guard Proxy blocked this request.

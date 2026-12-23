@@ -1,2 +1,0 @@
-Spark context available as 'sc' (master = spark://127.0.0.1:7077, app id = app-20261214175309-0000).
-Spark session available as 'spark'.

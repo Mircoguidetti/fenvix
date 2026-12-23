@@ -1,5 +1,5 @@
-// Chip di prova di G1 (revisore gstack del giro 16): il `(* full_case *)` arriva solo dall'include corpo.vh:
-// G1 non lo sa togliere e genera.py si deve fermare con un messaggio.
+// Chip di prova di G1 (revisore gstack del giro 16): il `(* full_case *)` arriva solo dall'include corpo.vh. Fino al
+// giro 22 genera.py si fermava; dalla revisione da capo il testo unico di Verilator lo fa vedere e si toglie ("2 tolti").
 module rb(clk, rst, we, addr, wdata, q);
   input clk, rst, we;
   input [31:0] addr;
