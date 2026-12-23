@@ -1,0 +1,3 @@
+sr1_k64_Lf4_s4	prima	948	880	674	dopo	937	880	694	spezzati	0 di 108	0 di 108	0 di 108	diverso	corsa sr1_k64_Lf4_s4, seme 1: VCPL 694, 5129 istruzioni della corsia, 456 cicli dell'host prima del Vcycle	letture confrontate 10219: diverse 0	uscite (scritture e SEND) confrontate 5129: posti con uscite diverse 0
+br1_k128_Lf4_s4	prima	1099	1020	789	dopo	1101	982	783	spezzati	0 di 299	0 di 299	0 di 299	diverso
+br6_k256_Lf4_s4	prima	2279	1927	1851	dopo	2279	1927	1851	spezzati	0 di 2118	0 di 2118	0 di 2118	uguale

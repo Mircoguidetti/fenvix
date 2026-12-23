@@ -10,7 +10,7 @@ sbagliato. Il compilatore tiene insieme le catene; la corsia spostava le istruzi
 
 - **MISURATO:** i legami e le catene spezzati in tutti i calendari pubblicati con la corsia di PicoRV32 (k 16 e k 4) e di Rocket piccolo (k 64), anche con i banchi: 14 corse rifatte con lo stesso programma, tutte uguali al pubblicato (§5). Se le tre verifiche esistenti li vedono. Se un ciclo del chip viene davvero sbagliato, con stati a caso.
 - **MISURATO, solo sul primo calendario ("A lista", invio `isa`):** 16 PicoRV32, Rocket grande e Rocket a 6 core (§1, seconda tabella). Vale anche per il piano B 1, che cambia i tempi e non la divisione delle istruzioni.
-- **NON verificato:** di questi tre chip, il piano B 2 dove è diverso dal B 1 (aggiunge istruzioni alla corsia, il conto può cambiare) e il B 3; il Rocket a 64 core, non contato. Quanto cambierebbe il VCPL con le catene intere. Se gli stati a caso che danno un risultato sbagliato
+- **NON verificato:** di questi tre chip, il piano B 2 dove è diverso dal B 1 (aggiunge istruzioni alla corsia, il conto può cambiare) e il B 3, tranne la forma scelta (contata dopo); il Rocket a 64 core, non contato. Quanto cambierebbe il VCPL con le catene intere, tranne la forma scelta sui tre Rocket (rifatta dopo, `RIMISURA.md`: 694, 783, 1.851). Se gli stati a caso che danno un risultato sbagliato
   si presentano in un programma vero: per dirlo serve eseguire il programma compilato con la corsia, che non c'è.
 
 ## In breve
@@ -101,11 +101,11 @@ Descrivono un programma che sbaglierebbe dei conti. Non sono ritirati: vanno rif
 - **Colpiti:** tutte le colonne "A lista" e "Piano B 1", con e senza banchi, tranne la riga del piano B 3, e i B 2 uguali al B 1: Rocket a 6 core **1.885, 1.902, 1.831** a gruppo, 1.924 e 1.840 a due gruppi, 2.009 e 1.919 separati; Rocket grande 988, 975, 1.085, 1.053, 1.298 separati e
   1.168 a gruppo con l'invio fuso. Con loro ogni guadagno e confronto che ne viene (tra cui 2,12× in `registri/RISULTATI.md` r. 46, 2,06× e 2,03× del 6 core, 1,87× del 6 core separati, 1,65× e 1,53× del Rocket grande separati; Lf 4 / Lf 2 +8,6%, +4,6% e +6,7%; le incertezze 3,9% e 4,6%).
   Il 1.831 è citato anche in `../o8-memorie/RISULTATI-O8.md` r. 228 e in `../lr10-fnxir/RISULTATI-LR10.md` r. 199.
-- **Non contati, da trattare come dubbi:** i B 2 diversi dal B 1 (tra cui 737, 747, 779, 760, 789 del Rocket grande e 1.787, cioè 2,18×, del 6 core): partono da una divisione con riporti spezzati e aggiungono istruzioni. E il B 3 del Rocket grande (1.058 a lista, 999).
+- **Non contati, da trattare come dubbi:** i B 2 diversi dal B 1 (tra cui 737, 747, 779, 760 del Rocket grande, 789 rifatto dopo: 783, e 1.787, cioè 2,18×, del 6 core): partono da una divisione con riporti spezzati e aggiungono istruzioni. E il B 3 del Rocket grande (1.058 a lista, 999).
 
-**Rocket a 6 core con Lf 4 e 16 PicoRV32:** a lista e B 1 a posto; il B 2 dove è diverso dal B 1 (tra cui 1.838, 1.851 e 409) non contato. **Rocket a 64 core:** non contato.
+**Rocket a 6 core con Lf 4 e 16 PicoRV32:** a lista e B 1 a posto; il B 2 dove è diverso dal B 1 (tra cui 1.838 e 409) non contato, tranne il 1.851 della forma scelta: contato dopo, 0 (`RIMISURA.md`). **Rocket a 64 core:** non contato.
 
-**Di quanto cambierebbero:** non lo so per il Rocket, e non lo indovino. I dati vicini sono due, tutti e due con pochi riporti spezzati, quindi non si estendono: PicoRV32 k 4 a gruppo resta 226 (MISURATO, `con_catene`, `risultati/prova-k4.txt`), lr10 FPGA 5 con 315 core passa da 2.029 a
+**Di quanto cambierebbero:** nella forma scelta poco: 674 → 694, 789 → 783, 1.851 uguale (`RIMISURA.md`). Per le altre forme non lo so, e non lo indovino. Gli altri dati vicini sono due, tutti e due con pochi riporti spezzati, quindi non si estendono: PicoRV32 k 4 a gruppo resta 226 (MISURATO, `con_catene`, `risultati/prova-k4.txt`), lr10 FPGA 5 con 315 core passa da 2.029 a
 2.027 cicli (MISURATO).
 
 ## 3. Le verifiche di oggi lo lasciano passare (MISURATO)
@@ -121,7 +121,7 @@ chiede una cosa sbagliata.
 **Rimedio, già scritto:** la voce "riporto" di `lab/rtl-fpga/corsia-lr10/ricontrolla.py`, che ferma una corsa se un riporto e chi lo legge stanno in core diversi. Quando si riapre quel programma va in `misura_fpga`, accanto a ogni chiamata di `verifica` (che da
 sola non riceve le istruzioni del chip e non può vedere i riporti).
 
-## 4. La rimisura più piccola che serve (non avviata)
+## 4. La rimisura più piccola che serve (**fatta il 23/12: `RIMISURA.md`**, 694, 783 e 1.851)
 
 **Un passo solo:** rifare la forma scelta (un gruppo, invio `isa`, banchi, Lf 4) con `con_catene`, contando i legami sul calendario finale. Rocket piccolo circa 6 minuti, Rocket grande 9, Rocket a 6 core 21 (STIMATO dai tempi pubblicati,
 una corsa alla volta). Costo 0 €. Un gruppo solo con `con_catene` non lascia legami spezzati nel primo calendario di nessuno dei chip contati (tabella sopra).

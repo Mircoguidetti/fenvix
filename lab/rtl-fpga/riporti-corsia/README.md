@@ -5,6 +5,7 @@ Risultato: `docs/rtl-fpga/riporti-corsia/RISULTATI.md`. Nessun file di altri cam
 - `conta_riporti.py`: rifà una corsa pubblicata e conta i riporti spezzati in ogni suo calendario; `corri.sh`: le 14 corse e il confronto con `conta.sh`.
 - `conta.sh`: secondo conto, in awk, sulle istruzioni e i core scritti da `conta_riporti.py` (indipendente nel conto, non nei dati).
 - `conta_primo.py`: il conto veloce sul primo calendario ("A lista"), anche per i chip grandi; `risultati/primo.txt`, con il secondo conto in awk sulla destra.
+- `rimisura.py` e `rimisura.sh`: i tre Rocket rifatti nella forma scelta con le catene intere (`risultati/rimisura/`, `docs/rtl-fpga/riporti-corsia/RIMISURA.md`); `frequenza.sh`: i µs con quei numeri.
 - `b2.sh`: dove il piano B 2 pubblicato è lo stesso calendario del B 1 (`risultati/b2.txt`), quindi vale il conto di `conta_primo.py`.
 - `prova_k4.py`: il PicoRV32 k 4 rifatto con le catene intere (`risultati/prova-k4.txt`).
 - `prova_conto.py PEZZI VECCHIO.pkl NUOVO.pkl TSV`: il conto su un caso noto e su guasti messi apposta. PEZZI = i pezzi di lr10 senza stato morto (`o8-memorie/esegui.sh`, passo 6b); i due calendari sono `p5-k315-N4-s1.pkl` di
