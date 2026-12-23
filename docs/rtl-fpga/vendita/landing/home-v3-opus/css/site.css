@@ -89,7 +89,7 @@ html:not(.js) .dd:hover .ddp,html:not(.js) .dd:focus-within .ddp,.dd.open .ddp{o
 .panel{position:absolute;inset:0;overflow:clip}
 #chip{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}
 .stage.on #chip{opacity:calc(.6 + .4*var(--in))}
-.veil{position:absolute;inset:0;background:linear-gradient(#fff 60px,rgba(255,255,255,0) 34%),linear-gradient(0deg,#fff,rgba(255,255,255,0) 26%),radial-gradient(ellipse 54% 46% at 50% 53%,rgba(255,255,255,.86) 40%,rgba(255,255,255,0));opacity:calc(1 - var(--in))}
+.veil{position:absolute;inset:0;background:linear-gradient(#fff 60px,rgba(255,255,255,0) 34%),linear-gradient(0deg,#fff,rgba(255,255,255,0) 26%),radial-gradient(ellipse 54% 46% at 50% 53%,rgba(255,255,255,.86) 40%,rgba(255,255,255,0));opacity:calc((1 - var(--in))*var(--veil,1))}
 .slot{position:absolute;inset:max(0px,50svh - 500px) 0 max(0px,50svh - 500px) calc(var(--gut) + min(41vw,560px) - min(9vw,80px))}
 .chip-flat{display:none;grid-area:2/3;position:sticky;top:0;width:100%;height:min(100svh,1000px);object-fit:contain}
 .no3d .stage,html:not(.js) .stage{display:none}.no3d .chip-flat,html:not(.js) .chip-flat{display:block}

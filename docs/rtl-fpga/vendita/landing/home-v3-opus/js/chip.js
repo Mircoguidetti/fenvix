@@ -10,11 +10,11 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = v => { v = clamp(v); return v * v * (3 - 2 * v); };
 const mix = (a, b, t) => a + (b - a) * t;
 
-// The build, once, when the page opens. Seconds: the edges come down first, then the cache, then the 64 cores in a wave;
-// the two blue blocks land grey and light up last.
-const FALL = .5, LIGHT = 1.62, WHOLE = 2;
-export const BUILT = 3.2;   // whole, then opened in eight
-const landing = b => b.c === PALE ? .42 + (b.z - 4) / 12 * .24 : b.c === WHITE ? .66 + (b.x + 22 - b.z) / 40 * .5 : (b.x + (b.z ? 6 : 0)) / 24 * .4;
+// The opening, once, when the page loads. Seconds: thin traces come in and draw the floorplan, the blocks rise from them
+// in a wave while the traces run into the chip, then the chip opens in eight.
+const RISE = .8, RUN = 1.5, WHOLE = 3.2;
+export const BUILT = 4.4;
+const rising = c => 1.65 + (c.x0 - c.z0 + N) / (2 * N) * .7;
 
 let seed = 20261223;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -57,13 +57,14 @@ for (const b of blocks) {
     cells.push({
       xg: gx + inset + gc * (b.x + i - gx + .5) - N / 2, sg: gc,
       x0: b.x + inset + cw * (i + .5) - N / 2, z0: b.z + inset + cd * (j + .5) - N / 2, sx: cw, sz: cd, h,
-      col: new THREE.Color(tint), lift: 1.5 + rnd() * 5.5, r: rnd(), r2: rnd(), at: landing(b), lamp: b.c === BLUE
+      col: new THREE.Color(tint), lift: 1.5 + rnd() * 5.5, r: rnd(), r2: rnd()
     });
   }
 }
 const slots = [...Array(CELLS).keys()];
 for (let i = CELLS - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [slots[i], slots[j]] = [slots[j], slots[i]]; }
 cells.forEach((c, i) => {
+  c.at = rising(c);
   const s = slots[i], b = Math.floor(s / 72), k = s % 72, B = boardPos(b);
   c.board = b;
   // which of the eight parts of the die it belongs to, and its place in that part
@@ -72,6 +73,34 @@ cells.forEach((c, i) => {
   c.x3 = B.x + (k % 12 - 5.5) * .96; c.z3 = B.z + (Math.floor(k / 12) - 2.5) * .96;
   c.x2 = c.x0 * 1.16 + (c.r - .5) * .5; c.z2 = c.z0 * 1.16 + (c.r2 - .5) * .5;
 });
+
+/* ---------- the traces of the opening: every line of the floorplan once, some of them arriving from outside ---------- */
+const traces = [];
+{
+  const add = (ax, az, bx, bz, out) => {
+    if (rnd() < .5) [ax, az, bx, bz] = [bx, bz, ax, az];
+    const pts = [[ax, az], [bx, bz]], flat = az === bz, dir = flat ? Math.sign(ax - bx) : Math.sign(az - bz);
+    if (out) {
+      // straight out of the die, one turn, and out again
+      const go = 2 + Math.floor(rnd() * 6), turn = (2 + Math.floor(rnd() * 6)) * (rnd() < .5 ? -1 : 1), far = 6 + Math.floor(rnd() * 12);
+      const k = flat ? [ax + dir * go, az] : [ax, az + dir * go], q = flat ? [k[0], az + turn] : [ax + turn, k[1]];
+      pts.unshift(flat ? [q[0] + dir * far, q[1]] : [q[0], q[1] + dir * far], q, k);
+    }
+    const legs = []; let len = 0;
+    for (let i = 1; i < pts.length; i++) {
+      const [x, z] = pts[i - 1], dx = pts[i][0] - x, dz = pts[i][1] - z, l = Math.abs(dx) + Math.abs(dz);
+      legs.push({ x: x - N / 2, z: z - N / 2, ux: dx / l, uz: dz / l, at: len, l }); len += l;
+    }
+    traces.push({ legs, len, own: len - Math.abs(ax - bx) - Math.abs(az - bz), wait: rnd() * (out ? .35 : .8) });
+  };
+  for (const z of [0, 4, 8, 12, 16, 20, 24]) add(0, z, 24, z, true);
+  for (const x of [0, 8, 12, 16, 24]) add(x, x % 24 ? 4 : 0, x, x % 24 ? 20 : 24, x % 24 === 0);
+  for (const z of [6, 10, 14, 18]) { add(0, z, 8, z, z % 8 === 6); add(16, z, 24, z, z % 8 === 2); }
+  for (const x of [4, 20]) add(x, 4, x, 20, false);
+  for (const x of [9, 15]) add(x, 0, x, 4, true);
+  for (const x of [7, 12, 17]) add(x, 20, x, 24, true);
+}
+const LEGS = traces.reduce((n, t) => n + t.legs.length, 0);
 
 /* ---------- camera per act: yaw, pitch, units across, centre x/y offset as a share of the view ---------- */
 const VIEWS = [
@@ -116,6 +145,10 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
   inst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   scene.add(inst);
 
+  const wireMat = new THREE.MeshBasicMaterial({ transparent: true, depthTest: false });
+  const wires = new THREE.InstancedMesh(new THREE.BoxGeometry(1, .001, 1), wireMat, LEGS);
+  wires.frustumCulled = false; wires.renderOrder = 2; scene.add(wires);
+
   /* links between neighbouring FPGAs, with one packet each */
   const pairs = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [2, 4], [4, 6], [1, 3], [3, 5], [5, 7]];
   const linkMat = new THREE.MeshBasicMaterial({ color: 0xc3c8ca, transparent: true });
@@ -130,7 +163,7 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
   });
 
   const inkC = new THREE.Color(INK), paper = new THREE.Color(0xffffff), mist = new THREE.Color(0xeef1f3);
-  const M = new THREE.Matrix4(), col = new THREE.Color(), blue = new THREE.Color(BLUE), hot = new THREE.Color(0x4d7dff), unlit = new THREE.Color(SLATE);
+  const M = new THREE.Matrix4(), col = new THREE.Color(), blue = new THREE.Color(BLUE), hot = new THREE.Color(0x4d7dff);
   let W = 1, H = 1, px = 0, py = 0, centred = false, slot = { x: 0, y: 0, w: 1, h: 1 };
 
   function resize() {
@@ -183,27 +216,46 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
       if (run > 0) glow = Math.max(glow, run * Math.exp(-beat * 4.2) * (c.r > .42 ? .95 : .12));
       x += c.sx0 * split; z += c.sz0 * split; h = mix(h, .2, ghost);
       x += (c.xg - c.x0) * ghost; sx = mix(sx, c.sg, ghost);
-      if (built < WHOLE) {
-        const f = clamp((built - c.at) / FALL), grow = smooth(f * 2.2);
-        y += (9 - 4 * ghost) * (1 - f) ** 3 * (1 - a); sx *= grow || 1e-4; sz *= grow || 1e-4; h *= grow || 1e-4;
-      }
+      const f = built < WHOLE ? smooth((built - c.at) / RISE) : 1;
+      if (f < 1) { h *= f; if (!f) sx = sz = h = 1e-4; }
       M.makeScale(sx, h + hop * .5 * (c.r > .42 ? 1 : .2), sz); M.setPosition(x, y, z);
       inst.setMatrixAt(i, M);
-      col.copy(c.col); if (c.lamp && built < WHOLE) col.lerp(unlit, 1 - smooth((built - LIGHT) / .3));
+      col.copy(c.col);
       col.lerp(paper, ghost * .92);
       col.lerp(c.col.b > .98 && c.col.r < .1 ? hot : blue, glow);
+      if (f < 1) col.lerp(paper, 1 - f);
       inst.setColorAt(i, col);
     }
     inst.instanceMatrix.needsUpdate = true; inst.instanceColor.needsUpdate = true;
 
+    // the opening traces: the head runs to the end, then the part outside follows it into the chip
+    const v = view(p);
+    wires.visible = built > 0 && built < WHOLE + .1 && ghost > 0;
+    if (wires.visible) {
+      let n = 0;
+      wireMat.opacity = ghost * (1 - smooth((built - 2.5) / .8));
+      for (const t of traces) {
+        const u = clamp((built - t.wait) / RUN), head = t.len * smooth(u), tail = t.own * smooth((built - 2) / 1.1);
+        col.copy(paper).lerp(inkC, .36 + .34 * (1 - smooth((built - t.wait - RUN) / .5)));
+        for (const g of t.legs) {
+          const from = Math.max(tail - g.at, 0), to = Math.min(head - g.at, g.l), l = Math.max(to - from, 0), m = (from + to) / 2;
+          M.makeScale(l && (g.ux ? l : 1 / v.px), 1, l && (g.uz ? l : 1.25 / v.px)); M.setPosition(g.x + g.ux * m, .22, g.z + g.uz * m);
+          wires.setMatrixAt(n, M); wires.setColorAt(n++, col);
+        }
+      }
+      wires.instanceMatrix.needsUpdate = true; wires.instanceColor.needsUpdate = true;
+    }
+
     // die -> FPGAs
-    const s = smooth((p - 1.25) / 1.1), thin = 1 - .78 * ghost;
+    const solid = built < WHOLE ? smooth((built - 1.8) / 1.2) : 1;
+    const s = smooth((p - 1.25) / 1.1), thin = Math.max(1e-3, (1 - .78 * ghost) * solid);
     slabs.forEach((m, b) => {
       const B = boardPos(b);
+      m.visible = solid > 0;
       m.position.set(mix(B.x0, B.x, s) + B.gx * split, -.9 * thin - Math.sin(s * Math.PI) * 1, mix(B.z0, B.z, s) + B.gz * split);
       m.scale.set(mix(BOARD_W, BOARD_W + .7, s), thin, mix(BOARD_D, BOARD_D + .7, s));
     });
-    slabMat.color.copy(inkC).lerp(mist, ghost); floor.material.opacity = .13 - .11 * ghost; floor.position.y = -2.1 + 1.7 * ghost;
+    slabMat.color.copy(inkC).lerp(mist, ghost).lerp(paper, 1 - solid); floor.material.opacity = .13 - .11 * ghost; floor.position.y = -2.1 + 1.7 * ghost;
     const gone = Math.max(ghost, smooth((p - 1.1) / .5));
     carrier.visible = gone < 1; carrier.castShadow = gone < .5; carrier.material.opacity = 1 - gone; carrier.position.y = -1.4 - gone * .6;
 
@@ -217,7 +269,6 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
     });
 
     // camera
-    const v = view(p);
     const idle = reduce ? 0 : Math.sin(time * .35) * 1.6;
     const yaw = (v.yaw + idle + px * 5) * Math.PI / 180, pitch = (v.pitch + py * 3) * Math.PI / 180;
     cam.left = -v.x / v.px; cam.right = (W - v.x) / v.px; cam.top = v.y / v.px; cam.bottom = (v.y - H) / v.px;
