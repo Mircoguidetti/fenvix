@@ -1,0 +1,67 @@
+# Faults made on purpose in run_tests.py (faults.py; fase1 and fase2 at commit 83607f9c); everything MEASURED
+  core (0, 1) instruction 38: none; without Verilator: nothing; 
+  core (0, 0) instruction 258: difference; without Verilator: nothing; add: DIFFERENCE FROM VERILATOR: ciclo 136: registro decoded_imm diverso su bit stretti: interpr
+  core (0, 1) instruction 532: none; without Verilator: nothing; 
+  core (0, 0) instruction 482: difference; without Verilator: wrong text; add: DIFFERENCE FROM VERILATOR: ciclo 152: registro is_lui_auipc_jal diverso su bit stretti: in
+  core (0, 3) instruction 443: difference; without Verilator: wrong text; add: DIFFERENCE FROM VERILATOR: ciclo 0: registro cpu_state diverso su bit stretti: interprete 
+  core (0, 3) instruction 255: difference; without Verilator: nothing; add: DIFFERENCE FROM VERILATOR: ciclo 153: registro irq_mask diverso su bit stretti: interprete
+  core (0, 3) instruction 348: difference; without Verilator: nothing; add: DIFFERENCE FROM VERILATOR: ciclo 159: registro mem_wordsize diverso su bit stretti: interp
+  core (0, 2) instruction 494: none; without Verilator: nothing; 
+  core (0, 1) instruction 347: difference; without Verilator: wrong text; add: DIFFERENCE FROM VERILATOR: ciclo 14: registro alu_out_q diverso su bit stretti: interprete
+  core (0, 0) instruction 384: none; without Verilator: nothing; 
+  core (0, 3) instruction 412: difference; without Verilator: wrong text; add: DIFFERENCE FROM VERILATOR: ciclo 153: registro reg_op1 diverso su bit stretti: interprete 
+  core (0, 0) instruction 116: none; without Verilator: nothing; 
+  core (0, 2) instruction 536: difference; without Verilator: wrong text; add: DIFFERENCE FROM VERILATOR: ciclo 150: registro reg_next_pc diverso su bit stretti: interpr
+  core (0, 3) instruction 186: none; without Verilator: nothing; 
+  core (0, 0) instruction 8: none; without Verilator: nothing; 
+  core (0, 3) instruction 238: difference; without Verilator: wrong text; add: DIFFERENCE FROM VERILATOR: ciclo 160: registro mem_do_rinst diverso su bit stretti: interp
+  core (0, 2) instruction 30: difference; without Verilator: wrong text; add: DIFFERENCE FROM VERILATOR: ciclo 210: registro reg_out diverso su bit stretti: interprete 
+  core (0, 1) instruction 425: model error; without Verilator: model error only; add: MODEL ERROR: Vcycle 0: core (0, 1) ciclo 425 AND r165, r158, r149 (fault): legge r148 del 
+  core (0, 0) instruction 418: difference; without Verilator: nothing; add: DIFFERENCE FROM VERILATOR: ciclo 138: registro cached_insn_rs1 diverso su bit stretti: int
+  core (0, 2) instruction 240: difference; without Verilator: wrong text; lb: DIFFERENCE FROM VERILATOR: ciclo 250: registro reg_out diverso su bit stretti: interprete 
+  core (0, 0) instruction 125: none; without Verilator: nothing; 
+  core (0, 0) instruction 91: difference; without Verilator: wrong text; add: DIFFERENCE FROM VERILATOR: ciclo 414: registro decoded_imm diverso su bit stretti: interpr
+  core (0, 0) instruction 104: difference; without Verilator: wrong text; add: DIFFERENCE FROM VERILATOR: ciclo 414: registro decoded_imm diverso su bit stretti: interpr
+  core (0, 0) instruction 37: none; without Verilator: nothing; 
+  core (0, 2) instruction 501: difference; without Verilator: wrong text; add: DIFFERENCE FROM VERILATOR: ciclo 15: registro reg_pc diverso su bit stretti: interprete 0x
+  core (0, 1) instruction 375: none; without Verilator: nothing; 
+  core (0, 3) instruction 141: difference; without Verilator: wrong text; add: DIFFERENCE FROM VERILATOR: ciclo 0: registro irq_mask diverso su bit stretti: interprete 0
+  core (0, 0) instruction 118: none; without Verilator: nothing; 
+  core (0, 1) instruction 396: difference; without Verilator: wrong text; add: DIFFERENCE FROM VERILATOR: ciclo 13: registro is_lbu_lhu_lw diverso su bit stretti: interp
+  core (0, 3) instruction 207: none; without Verilator: nothing; 
+  core (0, 3) instruction 444: difference; without Verilator: wrong text; add: DIFFERENCE FROM VERILATOR: ciclo 155: registro mem_wordsize diverso su bit stretti: interp
+  core (0, 1) instruction 442: difference; without Verilator: wrong text; add: DIFFERENCE FROM VERILATOR: ciclo 140: registro instr_auipc diverso su bit stretti: interpr
+  core (0, 2) instruction 355: difference; without Verilator: wrong text; add: DIFFERENCE FROM VERILATOR: ciclo 136: registro reg_next_pc diverso su bit stretti: interpr
+  core (0, 1) instruction 433: model error; without Verilator: model error only; add: MODEL ERROR: Vcycle 0: core (0, 1) ciclo 433 AND r170, r166, r151 (fault): legge r150 del 
+  core (0, 1) instruction 384: none; without Verilator: nothing; 
+  core (0, 3) instruction 296: difference; without Verilator: wrong text; add: DIFFERENCE FROM VERILATOR: ciclo 153: registro reg_op1 diverso su bit stretti: interprete 
+  core (0, 2) instruction 126: none; without Verilator: nothing; 
+  core (0, 0) instruction 88: difference; without Verilator: wrong text; add: DIFFERENCE FROM VERILATOR: ciclo 164: registro reg_sh diverso su bit stretti: interprete 0
+  core (0, 3) instruction 115: difference; without Verilator: wrong text; add: DIFFERENCE FROM VERILATOR: ciclo 15: registro reg_pc diverso su bit stretti: interprete 0x
+  core (0, 0) instruction 409: model error; without Verilator: model error only; add: MODEL ERROR: Vcycle 13: q_insn_rd: bit accesi sopra la larghezza 5 (ISA.md §6, forma dei v
+caught     40 instructions changed (seed 1, programs ('add', 'lb', 'sh', 'bge')), at least 16 differences from Verilator: {'none': 14, 'difference': 23, 'model error': 3}; without Verilator: {'wrong text': 19, 'model error only': 3, 'nothing': 18}
+caught     wrong expected value in add.S: ["text 'add..ERROR\\n'", 'final value None']
+caught     div on the base chip (trap): ["text 'div..'", 'final value None']
+caught     divu on the base chip (trap): ["text 'divu..'", 'final value None']
+caught     mul on the base chip (trap): ["text 'mul..'", 'final value None']
+caught     mulh on the base chip (trap): ["text 'mulh..'", 'final value None']
+caught     mulhsu on the base chip (trap): ["text 'mulhsu..'", 'final value None']
+caught     mulhu on the base chip (trap): ["text 'mulhu..'", 'final value None']
+caught     rem on the base chip (trap): ["text 'rem..'", 'final value None']
+caught     remu on the base chip (trap): ["text 'remu..'", 'final value None']
+caught     limit of 500 cycles: ['the chip did not stop within the cycle limit', "text 'add..'", 'final value None']
+caught     right list: it does not stop: None
+caught     program removed from the folder: programs other than the 45 expected: missing ['xor'], extra []
+caught     fase1 different from the fixed commit: fase1/, fase2/ or isa.csv differ from commit 924dc4a9:
+lab/rtl-fpga/fase1/fnxir/converti.py
+lab/rtl-fpga/fase1/prova_pico.py
+
+caught     mul/rd changed at cycle 500 in mul: ['DIFFERENCE FROM VERILATOR: ciclo 500: registro mul/rd diverso su bit stretti: interprete 0x7fffc00000000008, verilator 0x7fffc00000000000 (x-assign 1: 0x7fffc00000000000)']
+caught     div/quotient changed at cycle 500 in div: ['DIFFERENCE FROM VERILATOR: ciclo 500: registro div/quotient diverso su bit stretti: interprete 0xb, verilator 0x3 (x-assign 1: 0x3)']
+caught     register with an invented name: ["COVERAGE OF THE NAMES: copertura dei nomi sotto il 100% (H5): mancano in Verilator ['mul/invented']"]
+caught     second run different: ["the run with the model alone is different: ('sub..OK\\n', 24589, 2042, 516) against ('add..OK\\n', 24589, 2074, 524)"]
+caught     right verdict: no error: []
+caught     verdict: a program not run: ['the programs run are not the expected ones']
+caught     verdict: a program not passed: ['programs not passed']
+caught     verdict: one more never-strict name: ["never-strict names other than the declared ones ['uscita pcpi_insn', 'uscita trace_data']"]
+outcome: ALL CAUGHT
