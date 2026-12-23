@@ -21,7 +21,7 @@ static double op(const char *n, double d) { auto i = opz.find(n); return i == op
 
 struct Conf {
   int n = 2, a = 9, canali = 2, lotti = 30, righe = 20, q = 2;  // canali per coppia, lotti per canale, righe al più, copie
-  int attesa_credito = 200, buchi = 2;                          // ritardo al più di un credito; buchi in tx: 0-8 su 8
+  int attesa_credito = 200, attesa_min = 0, buchi = 2;          // ritardo al più, e almeno, di un credito; buchi in tx: 0-8 su 8
   int rx_ferma = 0, rx_lunga = 20;                              // rx_pronto: quante volte su 256 si ferma, e per quanto al più
   int host_ogni = 20, host_pausa = 0;                           // cicli fra due giri dell'host; pausa lunga, ogni tanto
   int stessa = 1;                                               // la FPGA manda anche a sé stessa
@@ -30,7 +30,7 @@ struct Conf {
   Tempi t;
 };
 struct Lotto { int can; uint16_t corsa; uint32_t k; int righe; std::vector<uint32_t> d; };
-struct Canale { int s, d; uint16_t ld, ls; int q, cred, rimasti; };
+struct Canale { int s, d; uint16_t ld, ls; int q, cred, rimasti, righe = 0; };   // righe: 0 = a caso
 
 struct Corsa {
   Conf c; Caso caso; Memoria mem;
@@ -42,7 +42,8 @@ struct Corsa {
   std::string male_s;
   uint64_t moto = 0, lotti_ok = 0, crediti_ok = 0, host_prossimo = 0, riletture = 0, righe_ok = 0;
   uint64_t tot_mess = 0, tot_righe = 0, righe_a_host = 0, righe_da_host = 0;
-  bool traffico = false;
+  bool traffico = false, rilegge_ok = false;
+  uint64_t prima_tx = 0, ultima_tx = 0, prima_rx = 0, ultima_rx = 0;      // per la prova "durata"
   struct Macchina {                                            // la macchina finta di una FPGA
     bool tx = false; Lotto l; int riga = 0; int s = 0;
     std::map<uint16_t, Lotto> arr;
@@ -53,6 +54,7 @@ struct Corsa {
   std::multimap<uint64_t, std::pair<int, uint16_t>> crediti_host;
   struct Cruda { int a, lotto, corsa, k, riga; bool ultima; };  // righe e crediti dati a mano, anche sbagliati (prove dirette)
   std::deque<Cruda> crude[8];
+  bool guarda[8]{}; uint32_t ing_prima[8]{};
   std::deque<std::pair<int, uint16_t>> crudi_cr[8];
 
   Corsa(const Conf &c_, uint64_t seme) : c(c_), caso(seme * 7919 + 13), mem(9 * ((size_t)2048 << c_.a) + 4096, 0x4000000000ull, caso) {
@@ -106,7 +108,7 @@ struct Corsa {
   }
   Lotto fai_lotto(int i) {
     Lotto l; l.can = i; l.corsa = (uint16_t)caso.g(); l.k = (uint32_t)caso.g();
-    l.righe = can[i].s == can[i].d ? 1 : (int)(caso.su(1, 8) ? c.righe : caso.fra(1, c.righe));
+    l.righe = can[i].righe ? can[i].righe : can[i].s == can[i].d ? 1 : (int)(caso.su(1, 8) ? c.righe : caso.fra(1, c.righe));
     l.d.resize(l.righe * 16); for (auto &w : l.d) w = (uint32_t)caso.g();
     can[i].cred--; can[i].rimasti--;
     return l;
@@ -121,7 +123,7 @@ struct Corsa {
     if (e.can != a->second || e.corsa != l.corsa || e.k != l.k || e.righe != l.righe) return male(o.str() + "lotto fuori ordine o testata sbagliata");
     if (e.d != l.d) return male(o.str() + "dati sbagliati");
     q.pop_front(); lotti_ok++; righe_ok += l.righe; moto = mem.ciclo;
-    uint64_t t = mem.ciclo + 1 + caso(c.attesa_credito + 1);
+    uint64_t t = mem.ciclo + 1 + c.attesa_min + caso(c.attesa_credito + 1);
     (d == H ? crediti_host : mac[d].crediti).emplace(t, std::make_pair(k.s, k.ls));
   }
   void credito(int s, uint16_t num) {
@@ -167,11 +169,13 @@ struct Corsa {
     } else if (v->tx_v && v->tx_pronto) {
       if (m.riga == 0) { const Canale &k = can[m.l.can]; attesi[k.s][k.d].push_back(m.l); if (k.s != k.d) tot_mess++; }
       if (can[m.l.can].s != can[m.l.can].d) tot_righe++;
-      moto = mem.ciclo;
+      moto = mem.ciclo; if (!prima_tx) prima_tx = mem.ciclo; ultima_tx = mem.ciclo;
       if (++m.riga == m.l.righe) m.tx = false;
     }
     if (m.cr && v->cr_v && v->cr_pronto && crudi_cr[f].empty()) m.cr = false;
     if (v->rx_v && v->rx_pronto) {
+      if (!prima_rx) prima_rx = mem.ciclo;
+      ultima_rx = mem.ciclo;
       Lotto &l = m.arr[v->rx_lotto];
       if (v->rx_riga == 0) { if (!l.d.empty()) male("lotto ricominciato a metà"); l.corsa = v->rx_corsa; l.k = v->rx_k; l.righe = 0; }
       if (v->rx_riga != l.righe || l.corsa != v->rx_corsa || l.k != v->rx_k) male("righe non in ordine in arrivo a " + std::to_string(f));
@@ -187,8 +191,15 @@ struct Corsa {
       v->clk = 0; mem.guida((int)f, v); guida((int)f); v->eval();
       if (!v->rst) mem.campiona((int)f, v);
       campiona((int)f);
+      if (!v->c_req) { v->c_req = 1; v->c_we = 0; v->c_addr = FNXS_R_STATO; guarda[f] = true; }    // lo stato si guarda a ogni ciclo libero
     }
-    for (auto &v : x) { v->clk = 1; v->eval(); }
+    for (size_t f = 0; f < x.size(); f++) {
+      Modulo *v = x[f].get(); bool ing = v->tx_v || v->cr_v;
+      v->clk = 1; v->eval();
+      ing_prima[f] = ing_prima[f] << 1 | ing;
+      mem.stato((int)f, v, guarda[f] && !v->rst ? v->c_rd : 0, ing_prima[f] & 7);
+      if (guarda[f]) { guarda[f] = false; v->c_req = 0; }
+    }
   }
   void host() {                                                 // un giro del programma host
     if (mem.ciclo < host_prossimo) return;
@@ -265,7 +276,19 @@ struct Corsa {
     }
     if (mess - soli != tot_mess || righe != tot_righe) male("contatori: messaggi o righe mandate non tornano");
     if (buoni != mess - h.messaggi + h.mandati || righe_r != righe - righe_a_host + righe_da_host) male("contatori: messaggi o righe ricevute non tornano");
+    // se le scritture si vedono in ordine, il campanello arriva sempre dopo le sue righe: niente da rileggere
+    if (c.t.in_ordine && !c.t.pezzi && !rilegge_ok && riletture) male("riletture con la memoria in ordine");
     if (!fnxs_niente(&h)) male("l'host ha ancora crediti da ridare");
+    // le testate rimaste negli anelli: quello che il contratto dice "0" è 0
+    for (int z = 0; z < 9; z++) if (z < c.n || z == H) for (uint64_t r = 0; r < (uint64_t)8 << c.a; r++) {
+      const uint8_t *t = h.vir[z] + 64 * r; uint32_t w0; memcpy(&w0, t, 4);
+      if (w0 != (FNXS_SEGNO | (uint32_t)h.sessione << 16)) continue;
+      bool zero = t[18] == 0 && t[19] == 0;
+      for (int i = 24; i < 32; i++) zero &= t[i] == 0;
+      for (int i = 32 + 2 * t[17]; i < 64; i++) zero &= t[i] == 0;
+      for (int i = 8; i < 16; i++) zero &= t[16] || t[i] == 0;
+      if (!zero) { male("testata con dei byte che dovevano essere 0"); return; }
+    }
   }
 };
 
@@ -338,9 +361,11 @@ static Esito corsa_a_caso(const std::string &fam, uint64_t seme) {
   return {!k.rotta(), k.perche(), k.mem.ciclo, k.lotti_ok, k.crediti_ok, k.riletture};
 }
 
+#include "durata.h"
 #include "dirette.h"
 
 int main(int argc, char **argv) {
+  if (argc == 6 && !strcmp(argv[1], "durata")) return durata(atof(argv[2]), atoi(argv[3]), argv[4], atoi(argv[5]));
   if (argc < 4) { fprintf(stderr, "uso: banco <famiglia> <primo seme> <quanti> [parola=valore ...]\n"); return 2; }
   for (int i = 4; i < argc; i++) { std::string s = argv[i]; size_t p = s.find('='); if (p == std::string::npos) return 2; opz[s.substr(0, p)] = atof(s.c_str() + p + 1); }
   std::string fam = argv[1]; uint64_t s0 = strtoull(argv[2], nullptr, 0), n = strtoull(argv[3], nullptr, 0), male = 0, cicli = 0, lotti = 0, crediti = 0, ril = 0;

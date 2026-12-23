@@ -5,7 +5,8 @@
 //                               crediti in attesa ---^                 campanelli (precedenza) ---^
 //
 // Un messaggio parte solo se nell'anello c'è posto per tutto. Il campanello viene dopo le righe, sullo stesso AWID.
-// Quando `acceso` va a 0 non partono altri indirizzi; quelli già dati ricevono i loro dati, poi `quieto` si alza.
+// Quando `acceso` va a 0 non partono altri indirizzi; quelli già dati ricevono i loro dati (righe che nessun campanello annuncia: il
+// contenuto non conta più), poi `quieto` si alza.
 module fnxs_manda #(
   parameter int BB = 9,                    // log2 delle righe del buffer
   parameter int CONFERME = 32,             // scritture in volo al più
@@ -268,8 +269,7 @@ module fnxs_manda #(
       hf[mw[LM-1:0]] <= {z3_h[511:192], z3_c, z3_h[159:0]};
       mf[mw[LM-1:0]] <= z3_m;
     end
-    // le testate restano finché W non le ha lette, anche da spento: la fila riparte solo a bus fermo
-    if (rst || (!acceso && quieto)) mw <= '0; else if (z3_v && !azzera) mw <= mw + 1'b1;
+    if (azzera) mw <= '0; else if (z3_v) mw <= mw + 1'b1;
   end
 
   // ================================================================ campanelli da suonare
@@ -300,7 +300,7 @@ module fnxs_manda #(
   logic [LF:0]   fw, fr;
   wire [LF:0]    f_occ = fw - fr;
   wire          aw_ok = m_awvalid && m_awready;
-  wire          emetti_ok = acceso && (!m_awvalid || m_awready) && f_occ < (LF+1)'((1 << LF) - 1)
+  wire          emetti_ok = (!m_awvalid || m_awready) && f_occ < (LF+1)'((1 << LF) - 1)
                             && 32'(in_volo) + 32'(m_awvalid) < CONFERME;
   wire [6:0]    al_4k = 7'd64 - {1'b0, e_pos[5:0]};
   wire [6:0]    e_len = e_resto > 9'(al_4k) ? al_4k : e_resto[6:0];
@@ -381,7 +381,7 @@ module fnxs_manda #(
   always_ff @(posedge clk) begin
     n_riga <= buf_en && !azzera;
     if (azzera) r <= '0; else if (buf_en) r <= r + 1'b1;
-    if (rst || (!acceso && quieto)) hr <= '0; else if (scorre && g_v && g_prima) hr <= hr + 1'b1;
+    if (azzera) hr <= '0; else if (scorre && g_v && g_prima) hr <= hr + 1'b1;
     if (rst) begin g_v <= 1'b0; fr <= '0; s_v <= 1'b0; m_wvalid <= 1'b0; end
     else begin
       if (scorre) begin

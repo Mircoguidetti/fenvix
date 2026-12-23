@@ -24,6 +24,7 @@ struct Caso {                    // un generatore solo per prova: stesso seme, s
 
 struct Tempi {
   bool misurati = false;         // latenza di lettura dalla tabella M1 della 3a, invece che fra lr0 e lr1
+  double k = 1.0; uint32_t extra = 0;    // solo con `misurati`: latenze per k, più `extra` cicli (8 FPGA insieme e l'altro socket, STIMATI in otto.py)
   uint32_t lr0 = 20, lr1 = 400;  // lettura: dall'indirizzo al primo dato
   uint32_t lw0 = 5, lw1 = 80;    // conferma di scrittura
   uint32_t v0 = 0, v1 = 0;       // quanto dopo l'ultimo dato una scrittura si vede
@@ -46,7 +47,7 @@ struct Memoria {
   struct Scritta { uint64_t ind; uint64_t strb; uint8_t d[64]; };
   std::multimap<uint64_t, Scritta> in_arrivo;                  // quando si vede -> cosa
   struct Anello { uint64_t scritte = 0, letto = 0; };          // conto di righe scritte e liberate, da parte dell'arbitro
-  struct Raffica { uint64_t ind; int n, fatte; uint64_t nata; bool rotta; };
+  struct Raffica { uint64_t ind; int n, fatte; uint64_t num; bool rotta; };
   struct Lettura { uint64_t ind; int n, fatte; uint64_t foto, pronta; bool rotta, vista; std::vector<uint8_t> d; };
   struct Porta {
     std::deque<Raffica> aw;
@@ -60,6 +61,7 @@ struct Memoria {
     uint64_t righe_r = 0, righe_w = 0, aw_tot = 0, ar_tot = 0, max_volo = 0;
     int guasta_w = -1, guasta_r = -1;                          // fra quante scritture / letture dare SLVERR (-1 mai)
     uint64_t ultimo_moto = 0;
+    uint64_t dati_aw[3]{}, niente_da = ~0ull;     // indirizzi dati finora, al ciclo prima e a quello prima ancora; quanti erano quando il modulo ha detto `niente`
   } p[8];
 
   // disposizione: serve all'arbitro per sapere di chi è ogni indirizzo
@@ -70,6 +72,7 @@ struct Memoria {
   bool acceso = false;
   // per le prove dirette: la prima riga scritta dalla FPGA 0 alla 1 si vede dopo 600 cicli; la seconda lettura di righe della 1 dura 3.000 cicli
   int rovina = 0, lenta = 0, viste_1 = 0;
+  bool aw_chiuso = false;                                      // la shell non prende indirizzi di scrittura
 
   Memoria(size_t byte, uint64_t b, Caso &c) : m(byte), base(b), caso(c) {}
 
@@ -94,7 +97,7 @@ struct Memoria {
     // M1 della 3a (corsa-21-12.txt r. 20-26): cicli per n righe, meno le n righe stesse
     static const int nn[] = {1, 2, 4, 8, 16, 32, 64}, c[] = {288, 294, 304, 315, 334, 344, 416};
     int i = 0; while (i < 6 && nn[i] < righe) i++;
-    return (uint32_t)(c[i] - nn[i]);
+    return (uint32_t)((c[i] - nn[i]) * t.k) + t.extra;
   }
 
   // l'host scrive il suo campanello: l'arbitro ne ha bisogno per sapere quali posti sono liberi
@@ -102,7 +105,7 @@ struct Memoria {
 
   template <class M> void guida(int f, M *x) {                 // ingressi del modulo, prima del fronte
     Porta &q = p[f];
-    x->m_awready = caso.su(t.pronto, 8);
+    x->m_awready = !aw_chiuso && caso.su(t.pronto, 8);
     q.gettoni_w = std::min(q.gettoni_w + t.banda_w, 4.0);
     x->m_wready = q.gettoni_w >= 1.0 && caso.su(t.pronto, 8);
     x->m_arready = caso.su(t.pronto, 8);
@@ -155,9 +158,10 @@ struct Memoria {
       if (l < 0 || (ind & ~63ull) + 64 * len > zona_di[l] + zona) male("FPGA %d: scrittura fuori posto a 0x%lx", f, (unsigned long)ind);
       if (!acceso) male("FPGA %d: scrittura a moduli fermi", f);
       bool rotta = q.guasta_w == 0; if (q.guasta_w >= 0) q.guasta_w--;
-      q.aw.push_back({ind, len, 0, ciclo, rotta});
+      q.aw.push_back({ind, len, 0, q.aw_tot, rotta});
     }
     if (x->m_bvalid) q.b.pop_front();
+    q.dati_aw[2] = q.dati_aw[1]; q.dati_aw[1] = q.dati_aw[0]; q.dati_aw[0] = q.aw_tot + (x->m_awvalid && !x->m_awready);
 
     if (x->m_arvalid && x->m_arready) {
       q.ar_tot++;
@@ -199,11 +203,13 @@ struct Memoria {
         uint32_t coda = v & 0xFFFFFF, let = v >> 24 & 0xFFFFFF;
         if (((coda - pos0) & 0xFFFFFF) != (an[f][l].scritte & 0xFFFFFF)) male("FPGA %d: campanello per %d con coda %u e %lu righe scritte", f, l, coda, (unsigned long)an[f][l].scritte);
         if (((let - camp_letto[f][l]) & 0xFFFFFF) >> 23) male("FPGA %d: letto torna indietro", f);
-        camp_letto[f][l] = let; an[l][f].letto = (let - pos0) & 0xFFFFFF;
+        if (coda != camp_coda[f][l] && w.num > q.niente_da) male("FPGA %d: ha detto `niente`, e poi suona una cosa nuova", f);
+        camp_coda[f][l] = coda; camp_letto[f][l] = let; an[l][f].letto = (let - pos0) & 0xFFFFFF;
       } else {                                                 // una riga di un anello: sempre la prossima, e in un posto già letto
         int posto = (int)(off / ab);
         if (posto != f || l == f) male("FPGA %d: scrive nell'anello %d di %d", f, posto, l);
         else {
+          if (w.num > q.niente_da) male("FPGA %d: ha detto `niente`, e poi scrive una riga", f);
           Anello &z = an[f][l];
           if (strb != ~0ull) male("FPGA %d: WSTRB non pieno", f);
           if (off % ab / 64 != ((pos0 + z.scritte) & ((1u << a) - 1))) male("FPGA %d: riga fuori ordine nell'anello di %d", f, l);
@@ -230,6 +236,12 @@ struct Memoria {
       q.b.push_back({q1, w.rotta ? 2 : 0});
       q.aw.pop_front();
     }
+  }
+  // quello che dice il registro di stato, letto a ogni ciclo: `niente` racconta due cicli fa. `ingresso`: da allora la macchina ha dato qualcosa
+  template <class M> void stato(int f, M *x, uint32_t st, bool ingresso) {
+    if (st & 2 && (!vuota(f) || x->m_awvalid || x->m_wvalid || x->m_arvalid)) male("FPGA %d: dice `fermo` con qualcosa in volo", f);
+    if (ingresso) p[f].niente_da = ~0ull;
+    else if (st & 4 && p[f].niente_da == ~0ull) p[f].niente_da = p[f].dati_aw[2];
   }
   bool vuota(int f) const { return p[f].aw.empty() && p[f].b.empty() && p[f].r.empty(); }
 };

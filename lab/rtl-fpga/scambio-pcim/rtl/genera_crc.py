@@ -29,25 +29,25 @@ def crc32c(dati):
 if __name__ == "__main__":
     assert crc32c(b"123456789") == 0xE3069283
     col = [crc_riga(1 << k) for k in range(512)]
-    print("// Scritto da genera_crc.py: non si cambia a mano. CRC-32C di una riga da 512 bit, bit j = ^(M[j] & riga).")
-    print("localparam logic [511:0] CRC_M [0:31] = '{")
-    for j in range(32):
+    print("// Scritto da genera_crc.py: non si cambia a mano. CRC-32C di una riga da 512 bit, bit j = ^(M[j] & riga), M[j] = CRC_M[512*j +: 512].")
+    print("localparam logic [16383:0] CRC_M = {        // M[31] in alto")
+    for j in reversed(range(32)):
         m = sum(((col[k] >> j) & 1) << k for k in range(512))
-        print(f"  512'h{m:0128x}" + ("," if j < 31 else ""))
+        print(f"  512'h{m:0128x}" + ("," if j else ""))
     print("};")
     print("""// 8 pezzi da 64 bit: il primo stadio. Il secondo è lo XOR dei pezzi (crc_unisci).
 function automatic logic [255:0] crc_pezzi(input logic [511:0] d);
   for (int j = 0; j < 32; j++)
-    for (int g = 0; g < 8; g++) crc_pezzi[j*8 + g] = ^(CRC_M[j][g*64 +: 64] & d[g*64 +: 64]);
+    for (int g = 0; g < 8; g++) crc_pezzi[j*8 + g] = ^(CRC_M[j*512 + g*64 +: 64] & d[g*64 +: 64]);
 endfunction
 function automatic logic [31:0] crc_unisci(input logic [255:0] p);
   for (int j = 0; j < 32; j++) crc_unisci[j] = ^p[j*8 +: 8];
 endfunction
 // il registro spostato di una riga: M·{0, s}
 function automatic logic [31:0] crc_avanti(input logic [31:0] s);
-  for (int j = 0; j < 32; j++) crc_avanti[j] = ^(CRC_M[j][31:0] & s);
+  for (int j = 0; j < 32; j++) crc_avanti[j] = ^(CRC_M[j*512 +: 32] & s);
 endfunction
 // il contributo dei byte 20-23 di una riga: serve a togliere dalla testata letta il suo campo crc
 function automatic logic [31:0] crc_campo(input logic [31:0] c);
-  for (int j = 0; j < 32; j++) crc_campo[j] = ^(CRC_M[j][191:160] & c);
+  for (int j = 0; j < 32; j++) crc_campo[j] = ^(CRC_M[j*512 + 160 +: 32] & c);
 endfunction""")

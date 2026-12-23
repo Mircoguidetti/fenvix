@@ -63,10 +63,14 @@ static Esito diretta(int num) {
       int a = num == 5 ? 255 : 1;
       auto uno = [&](const char *s) { k.manda_crude(0); k.passi(30); k.vuole(k.errori(0) == 16, s); k.reg(0, 4, true, 16); };
       cruda(0, a, 1, 0, false); cruda(0, a, 1, 2, true); uno("riga saltata");
+      cruda(0, a, 1, 0, false); cruda(0, a, 1, 2, false); cruda(0, a, 1, 3, false); cruda(0, a, 1, 4, true); uno("riga saltata, e poi quelle giuste");
       cruda(0, a, 1, 1, false); cruda(0, a, 1, 2, true); uno("lotto che non parte da 0");
       cruda(0, a, 1, 0, false); cruda(0, a, 2, 1, false); cruda(0, a, 1, 1, false); cruda(0, a, 2, 2, true); uno("due lotti mescolati");
       cruda(0, a, 1, 0, false); cruda(0, a, 1, 1, true, 6); uno("k cambiato a metà");
-      cruda(0, a, 1, 0, false); cruda(0, 0, 1, 1, true); uno("destinazione cambiata a metà");
+      cruda(0, a, 1, 0, false); cruda(0, a, 2, 1, true); uno("numero di lotto cambiato a metà");
+      cruda(0, a, 1, 0, false); k.crude[0].push_back({a, 1, 8, 5, 1, true}); uno("corsa cambiata a metà");
+      cruda(0, a, 1, 0, false); cruda(0, 255 + 1 - a, 1, 1, true); uno("destinazione cambiata a metà");
+      cruda(0, a, 1, 0, false); cruda(0, 0, 1, 1, true); uno("finisce in un lotto per sé stessa");
       for (int i = 0; i < 256; i++) cruda(0, a, 1, i, i == 255);
       uno("lotto da 256 righe");
       k.corri(); k.controlla_fine();
@@ -114,13 +118,13 @@ static Esito diretta(int num) {
       for (auto &z : k.can) z.cred = z.q = 4;
       k.c.attesa_credito = 0; k.c.buchi = 0; k.c.righe = num == 11 ? 255 : 60; k.c.rx_ferma = 60; k.c.rx_lunga = 60; k.mem.t.lr0 = k.mem.t.lr1 = 20; k.mem.t.v1 = 0;
       k.mem.lenta = 1; k.mem.rovina = 1;
-      k.corri(); k.controlla_fine();
+      k.rilegge_ok = true; k.corri(); k.controlla_fine();
       k.vuole(k.mem.lenta == 0 && k.mem.rovina == 0 && k.riletture > 0, "banco: il caso non si è presentato");
       break;
     }
     case 13: {                             // crediti: 16 insieme, lo stesso numero più volte, soli, e l'attesa del registro 7
       for (int i = 0; i < 100; i++) k.crudi_cr[0].push_back({1, 77});
-      Canale z{1, 0, 0, 77, 200, 0, 0}; k.parte[1].clear(); k.can.assign(1, z); k.parte[1][77] = 0; k.arrivo[0].clear();
+      Canale z{1, 0, 0, 77, 200, 0, 0, 0}; k.parte[1].clear(); k.can.assign(1, z); k.parte[1][77] = 0; k.arrivo[0].clear();
       k.traffico = false; k.manda_crude(0); k.passi(4000);
       k.vuole(k.can[0].cred == 100, "crediti persi o doppi");
       uint32_t soli = k.reg(0, 18, false, 0); k.vuole(soli >= 7 && soli <= 40, "messaggi di soli crediti: troppi o troppo pochi");
@@ -135,6 +139,45 @@ static Esito diretta(int num) {
       }
       break;
     }
+    case 15: {                             // latenza: un lotto da 8 righe con i tempi misurati arriva entro 640 cicli (progetto §4: 640-740 STIMATI)
+      Giro g = un_giro(conf_durata(2, 1, 0), 5, {{0, 1, 8}});
+      k.vuole(g.bene && g.da_ultima < 640, "un lotto da solo ci mette troppo");
+      break;
+    }
+    case 16: {                             // `letto` si ridà ogni quarto di anello anche se non c'è altro da dire (qui i crediti tornano tardissimo)
+      std::vector<std::array<int, 3>> l; for (int i = 0; i < 40; i++) l.push_back({1, 0, 20});
+      Conf d = conf_durata(8, 1, 0); d.a = 9; d.attesa_min = 60000;
+      Giro g = un_giro(d, 5, l, 4);        // 160 lotti, 3.360 righe in un anello da 512: senza, si aspetterebbe la ripetizione (4.096 cicli)
+      k.vuole(g.bene, g.perche.c_str()); k.vuole(g.tutto < 14000, ("flusso lento con l'anello piccolo: " + std::to_string(g.tutto)).c_str());
+      break;
+    }
+    case 17:                               // tante righe per sé stessa con la macchina che si ferma: la fila corta non trabocca
+      for (auto &z : k.can) { z.rimasti = z.s == 0 && z.d == 0 ? 300 : 0; z.q = z.cred = 64; }
+      k.c.rx_ferma = 60; k.c.rx_lunga = 80; k.c.buchi = 0; k.c.attesa_credito = 0;
+      k.corri(); k.controlla_fine();
+      break;
+    case 18:                               // tanti lotti da una riga e chi riceve quasi sempre fermo: la fila dei lotti pronti (64) si riempie prima del buffer
+      for (auto &z : k.can) { z.rimasti = z.s == 0 && z.d == 1 ? 900 : 0; z.q = z.cred = 900; }
+      k.c.righe = 1; k.c.rx_ferma = 200; k.c.rx_lunga = 300; k.c.buchi = 0; k.c.attesa_credito = 0;
+      k.corri(); k.controlla_fine();
+      break;
+    case 19: {                             // una CL che non risponde: la shell dà 0xFFFFFFFF, che non è né `fermo` né `acceso`
+      auto leggi = k.h.p.leggi; auto aspetta = k.h.p.aspetta_us;
+      k.h.p.leggi = [](void *t, int f, unsigned r) { return f == 1 && r == FNXS_R_STATO ? 0xFFFFFFFFu : ((Corsa *)t)->reg(f, r, false, 0); };
+      k.h.p.aspetta_us = [](void *, unsigned) {};
+      k.vuole(fnxs_spegni(&k.h) == -1, "una FPGA che non risponde passa per ferma");
+      k.vuole(fnxs_accendi(&k.h) == -1, "una FPGA che non risponde passa per accesa");
+      k.h.p.leggi = leggi; k.h.p.aspetta_us = aspetta;
+      k.ricomincia();
+      break;
+    }
+    case 20:                               // spenta con un indirizzo che la shell non ha ancora preso e nient'altro in volo: non è ferma
+      k.mem.aw_chiuso = true; k.traffico = true; k.passi(1000); k.traffico = false;
+      k.reg(0, 2, true, 0); k.passi(3000);
+      k.vuole(!(k.reg(0, 3, false, 0) & 2), "ferma con un indirizzo di scrittura in attesa");
+      k.mem.aw_chiuso = false; k.passi(1000); k.vuole(k.reg(0, 3, false, 0) == 2, "non si ferma");
+      k.ricomincia();
+      break;
     default: k.male("prova che non c'è");
   }
   return {!k.rotta(), k.perche(), k.mem.ciclo, k.lotti_ok, k.crediti_ok, k.riletture};

@@ -176,7 +176,7 @@ module fnxs_ricevi #(
   logic [BQ-1:0] qf [0:(1<<LQ)-1];         // le letture nell'ordine dei posti: al più NID
   logic [LQ:0]   qw, qr;
   wire           ar_ok = !m_arvalid || m_arready;
-  wire           sg_via = !azzera && ar_ok && sg_ora && sg_n != 4'(NSG) && !(&sg_occ);
+  wire           sg_via = !azzera && ar_ok && sg_ora && sg_n != 4'(NSG);     // con sg_n < 8 un ID è libero
   wire           ri_via = !azzera && ar_ok && !sg_via && cs == C_EMETTI && ep_req[c_p] == ep_att[c_p] && id_v && liberi >= (BB+1)'(c_len);
   wire [6:0]     al_4k = 7'd64 - {1'b0, c_pos[5:0]};
   logic          libera_v;                 // CONTROLLA ha finito con questo ID

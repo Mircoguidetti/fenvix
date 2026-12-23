@@ -67,7 +67,7 @@ Perché una riga in più e non bit rubati ai dati: le 32 parole riempiono la rig
 6. **Me stesso non è un partecipante.** Righe e crediti che una FPGA manda a sé stessa (la fermata, ISA v4 §5.1) tornano sempre indietro dentro il modulo. Il suo +6 (§5) si ignora, e il modulo
    non scrive e non suona mai a sé stesso: nella sua riga di campanelli il posto n è dell'host.
 7. **Accendere e spegnere, in quest'ordine.** Ogni accensione usa una sessione nuova.
-   1. Spegnere tutte le FPGA (registro 2 a 0) e aspettare `fermo` da tutte. Da spento `tx_pronto`, `cr_pronto`, `rx_v` e `cred_v` sono 0, e il modulo butta quello che ha dentro.
+   1. Spegnere tutte le FPGA (registro 2 a 0) e aspettare `fermo` da tutte (registro 3 uguale a 2: se la CL non risponde la shell dà `0xFFFFFFFF`, spec r. 219, che non vuol dire ferma). Da spento `tx_pronto`, `cr_pronto`, `rx_v` e `cred_v` sono 0, e il modulo butta quello che ha dentro.
    2. Se il trasporto non era vuoto (ISA v4 §5.6: di ogni lotto, **compresi quelli mandati dall'host**, sono tornati tutti i crediti), lotti e crediti in viaggio **si sono persi**: `rst` a **tutti** i core, prima di riaccendere. Il `rst` del core è **separato**
       da quello del modulo, che non si azzera mai con letture o scritture in volo.
    3. Aspettare 1 ms (una scrittura potrebbe vedersi dopo `BRESP`, §7). Solo adesso la memoria si può azzerare o liberare.

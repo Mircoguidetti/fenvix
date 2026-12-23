@@ -85,6 +85,9 @@ static inline void fnxs_suona(struct fnxs_host *h, int i) {
 }
 
 /* ------------------------------------------------------------------ accendere e spegnere (regole 7 e 8) */
+/* Lo stato, senza il bit `niente`. Se la CL non risponde la shell dà tutti 1 (spec della shell r. 219): non è né acceso né fermo. */
+static inline uint32_t fnxs_stato(struct fnxs_host *h, int i) { return h->p.leggi(h->p.ctx, i, FNXS_R_STATO) & ~(uint32_t)FNXS_NIENTE; }
+
 static inline void fnxs_reg64(struct fnxs_host *h, int i, unsigned reg, uint64_t v) {
   h->p.scrivi(h->p.ctx, i, reg, (uint32_t)v); h->p.scrivi(h->p.ctx, i, reg + 1, (uint32_t)(v >> 32));
 }
@@ -95,14 +98,15 @@ static inline int fnxs_spegni(struct fnxs_host *h) {
   for (int i = 0; i < h->n; i++) h->p.scrivi(h->p.ctx, i, FNXS_R_COMANDO, 0);
   for (int i = 0; i < h->n; i++) {
     unsigned us = 0;
-    while (!(h->p.leggi(h->p.ctx, i, FNXS_R_STATO) & FNXS_FERMO) && us < 1000000) { h->p.aspetta_us(h->p.ctx, 10); us += 10; }
+    while (fnxs_stato(h, i) != FNXS_FERMO && us < 1000000) { h->p.aspetta_us(h->p.ctx, 10); us += 10; }
     if (us >= 1000000) male = -1;
   }
   h->p.aspetta_us(h->p.ctx, 1000);
   return male;
 }
 
-/* Punti 4-6: azzera sempre la memoria, scrive i registri, accende. Da chiamare dopo fnxs_spegni. 0 = tutte accese. */
+/* Punti 4-6: azzera sempre la memoria, scrive i registri, accende. Da chiamare dopo fnxs_spegni. 0 = tutte accese;
+ * -1 = no, e qualcuna può essere accesa: si rifà fnxs_spegni prima di toccare la memoria. */
 static inline int fnxs_accendi(struct fnxs_host *h) {
   uint32_t s = 0;
   for (int i = 0; i < h->n; i++) {
@@ -134,7 +138,7 @@ static inline int fnxs_accendi(struct fnxs_host *h) {
   }
   for (int i = 0; i < h->n; i++) {
     h->p.scrivi(h->p.ctx, i, FNXS_R_COMANDO, 1);
-    if (!(h->p.leggi(h->p.ctx, i, FNXS_R_STATO) & FNXS_ACCESO)) return -1;
+    if (fnxs_stato(h, i) != FNXS_ACCESO) return -1;
   }
   return 0;
 }
@@ -235,7 +239,7 @@ static inline void fnxs_gira(struct fnxs_host *h) {
     while (h->f[i].rw != h->f[i].rr && fnxs_manda(h, i, 0, 0, 0, 0, 0)) {}
 }
 
-/* Niente in viaggio dalla parte dell'host: non ha crediti da ridare né messaggi non letti dalle FPGA. */
+/* L'host non ha più crediti da ridare. Che il trasporto sia vuoto lo dicono i crediti tornati, di tutti i lotti (ISA v4 §5.6). */
 static inline int fnxs_niente(struct fnxs_host *h) {
   for (int i = 0; i < h->n; i++) if (h->f[i].rw != h->f[i].rr) return 0;
   return 1;
