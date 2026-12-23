@@ -15,14 +15,15 @@ function strada_c(w, f, x, q, d, volo,   lo, hi, m, k, s, r) {
   for (k = 0; k < 80; k++) { m = (lo + hi) / 2
     if (m * f >= w && s / f + 14 / f + x <= m + r / f) hi = m; else lo = m }
   return hi }
-# scambio del programma i quando l'ultimo valore parte a q; z = 3.32 per lr10, dove lo scambio ha SL cicli in più e la consegna z volte i passi
+# scambio del programma i quando l'ultimo valore parte a q; z = 3.32 per lr10, dove lo scambio ha SL cicli in più e la consegna 2,85 volte i passi
+function consegna(i, z) { return PB[i] * (z > 1 ? 2.85 : 1) }
 function sB(i, z, q) { return SB[i, int(q * 100 + .5)] + (z > 1 ? SL : 0) }
 function s4(i, z, q) { return SQ[i, int(q * 100 + .5)] + (z > 1 ? SL : 0) }
 # strada B con due scambi: `s` se manda mentre calcola, `t` se manda tutto alla fine
 function doppia(v, f, tx, s, t, passi, q) { return min(strada_a(v, f, tx, t), strada_b(v, f, tx, s, passi, q)) }
 function minimo_b(i, t, tx, z, q,   lo, hi, m, k) {
   lo = 1; hi = 5000
-  for (k = 0; k < 80; k++) { m = (lo + hi) / 2; if (doppia(VB[i], m, tx, sB(i, z, q), sB(i, z, 1), PB[i] * z, q) <= t) hi = m; else lo = m }
+  for (k = 0; k < 80; k++) { m = (lo + hi) / 2; if (doppia(VB[i], m, tx, sB(i, z, q), sB(i, z, 1), consegna(i, z), q) <= t) hi = m; else lo = m }
   return hi }
 # clock della v4 che pareggia un tempo t
 function pareggio(i, t, tx, z, q, d, volo, g,   lo, hi, m, k) {
@@ -31,7 +32,7 @@ function pareggio(i, t, tx, z, q, d, volo, g,   lo, hi, m, k) {
   return hi }
 # le tre strade del programma i, a F, con z volte i valori; g = quanto si allunga la v4; car = con il conto del caricatore
 function pA(i, tx, z) { return strada_a(VB[i], F, tx, sB(i, z, 1)) }
-function pB(i, tx, z, q) { return doppia(VB[i], F, tx, sB(i, z, q), sB(i, z, 1), PB[i] * z, q) }
+function pB(i, tx, z, q) { return doppia(VB[i], F, tx, sB(i, z, q), sB(i, z, 1), consegna(i, z), q) }
 function pC(i, tx, z, q, d, g, car, volo) { return strada_c(VQ[i] * (g ? g : 1), F, tx + (car ? KQ[i, int(q * 100 + .5)] + (z > 1 ? SL : 0) : s4(i, z, volo == 2 ? 1 : q) + 17) / F, q, d, volo) }
 # il q migliore, con d al 40 % per la v4
 function maxB(i, tx, z,   q, m) { m = 1e9; for (q = 20; q <= 100; q += 20) m = min(m, pB(i, tx, z, q / 100)); return m }
@@ -92,7 +93,7 @@ BEGIN {
     for (i = 1; i <= 11; i++) { if (u[i] !~ /^-?[0-9]+([.][0-9]+)?$/) { print "non è un numero: " u[i]; exit 1 }
       if (u[i] + 0 < bassi[i] + 0 || u[i] + 0 > alti[i] + 0) { print "fuori intervallo: " u[i]; exit 1 } }
     xx = 11.25 + (u[9] + u[11] + 17) / u[1]
-    pb = strada_b(u[3], u[2], 11.25, u[5] + u[10], u[6] * 3.32, u[4] / 100); pc = strada_c(u[7], u[1], xx, u[8] / 100, 0); r = pb / pc
+    pb = strada_b(u[3], u[2], 11.25, u[5] + u[10], u[6] * 2.85, u[4] / 100); pc = strada_c(u[7], u[1], xx, u[8] / 100, 0); r = pb / pc + 1e-9
     mb = m_(pb); mc = m_(pc); m2 = m_(strada_c(u[7], u[1], xx, 0, 0, 2))
     printf "lr10, pesante: R %.3f; margine: B %s, v4 %s, v4 con due cicli in volo %s. Scelta: ", int(r * 1000) / 1000, tronca(mb), tronca(mc), tronca(m2)
     if (r < .95 && mb >= 1) print "B"

@@ -28,7 +28,8 @@ CATENA = 57 * 14                # cicli fra un valore ricevuto e quello mandato 
 ARCO = 77 * 14                  # il più lungo dei due: vale per B, che riceve tutto a inizio calcolo
 RIGHE = (1.05, 1.61)            # µs di TX_64 che sono dati: 8.960 B / 14,31 + 5.312 B / 12,60; 1,5 x (8.960 / 14,31 + 5.632 / 12,60)
 LOTTI = 7                       # lotti in arrivo; 4 cicli a lotto oltre ai passi della consegna
-F_LR10 = 3.32                   # byte di lr10 / byte del 64 core, STIMATO (R5, stesso file di TX_LR10); vale anche per i passi di consegna
+F_LR10 = 3.32                   # byte di lr10 / byte del 64 core, STIMATO (R5, stesso file di TX_LR10)
+PASSI_LR10 = 2.85               # passi di consegna di lr10 / del 64 core: media dei 30 casi di B a 3,32 copie, da 2,77 a 2,95 (scambio_vero.txt)
 S_LR10 = 1699                   # cicli di scambio che lr10 ha in più del 64 core: il più alto fra 60 casi, conto del caricatore con 3 e 4 copie, a
                                 # 3,32 (scambio_vero.txt). La raccolta non cresce come i valori: i passi portano più parole
 PREP = 4                        # cicli fra due Vcycle nella v2 (NPREP di fase3/rtl/fnx_macchina.sv)
@@ -47,7 +48,7 @@ class Programma:
         self.vb, self.pb, *sb = numeri[:7]
         self.v4, *s4 = numeri[7:13]
         g = S_LR10 if lr10 else 0
-        self.pb *= F_LR10 if lr10 else 1
+        self.pb *= PASSI_LR10 if lr10 else 1
         self.sb, self.s4, self.k4 = ({q: x + g for q, x in zip(TUTTI, y)} for y in (sb, s4, numeri[13:]))
 
 
@@ -89,7 +90,7 @@ def misurato(f4, fb, vb, q, sb, pb, v4, distanza, s4, piu_b=S_LR10, piu_4=S_LR10
     p = Programma([vb, pb] + [sb + piu_b - S_LR10] * 5 + [v4] + [s4 + piu_4 - S_LR10] * 10, True)
     q, s4 = q / 100, s4 + piu_4 + DP + AGENDA
     tb, tc, t2 = b(p, TX_LR10[1] * fb, q, sb + piu_b) / fb, c(p, TX_LR10[1] * f4, distanza / 100, s=s4) / f4, c2(p, TX_LR10[1] * f4) / f4
-    r = tb / tc
+    r = tb / tc + 1e-9          # come in tronca: un R esatto non deve scendere per l'arrotondamento
     mb, mc, m2 = (1e6 / x / OBIETTIVO for x in (tb, tc, t2))
     if r < SOGLIA:
         scelta = 'B' if mb >= 1 else 'decide Mirco: R dice B, ma B non arriva all\'obiettivo'
@@ -170,8 +171,8 @@ tx = TX_LR10_NO * MHZ
 unica = SCAMBIO_OGGI - RACCOLTA_OGGI + -(-VALORI_OGGI // 8)
 for nome, s, meta in (('macchina di oggi', SCAMBIO_OGGI, 1), ('16 parole per passo invece di 8 (metà dei cicli)', SCAMBIO_OGGI, 2),
                       ('ogni valore raccolto una volta sola', unica, 1), ('tutte e due', unica, 2)):
-    x = s / meta * F_LR10                                       # qui la raccolta è piena: cresce come i valori
-    pp = [Programma([p.vb, PASSI_OGGI / meta] + [x - S_LR10] * 5 + [p.v4] + [x - S_LR10] * 10, True) for p in P64]
+    x = s / meta * F_LR10                                       # qui raccolta e consegna sono piene: crescono come i valori
+    pp = [Programma([p.vb, PASSI_OGGI / meta * F_LR10 / PASSI_LR10] + [x - S_LR10] * 5 + [p.v4] + [x - S_LR10] * 10, True) for p in P64]
     print(f'{nome}: A {margini(a(p, tx) for p in pp)}; ' + '; '.join(f'B q {100 * q:.0f} {margini(b(p, tx, q) for p in pp)}' for q in (0.2, 0.4, 0.6))
           + ''.join(f'; C d {100 * d:.0f} q {100 * q:.0f} {margini(c(p, tx, q, d) for p in pp)}' for d in (0.0, 0.2) for q in (0.4, 0.6)) + f'; C con V = 2 {margini(c2(p, tx) for p in pp)}')
 
