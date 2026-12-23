@@ -64,3 +64,17 @@ for nome, x in X64.items():
     ca, cb = [v + PREP + x for v in CALCOLO], [max(t, v + p + CONSEGNA) + PREP for t, v, p in zip(B64[nome], LUNGA, PASSI64)]
     print(f'{nome}: A {ca[0]} {ca[1]} {ca[2]}; B {cb[0]} {cb[1]} {cb[2]}; v4 {V4[nome][0]} {V4[nome][1]} {V4[nome][2]}; '
           f'v4 contro A {campo([y / z for y, z in zip(ca, V4[nome])], 2)}; v4 contro B {campo([y / z for y, z in zip(cb, V4[nome])], 2)}')
+print('4. Gli altri numeri della carta su lr10, 266 core')
+XRCV, FINI = 1.024, [x / 100 for x in range(20, 101)]
+OSPITE = (25.23, 26.65)             # µs, lo scambio fatto dal programma dell'host (BAR4): il più basso e il più alto di otto-senza-morti*-k266-coppie.txt
+print(f"scambio fatto dall'host, 250 MHz: A {volte([a(v, t * MHZ) for v in VCPL for t in OSPITE])}; ultimo invio che basta per 3 volte (%): " + '; '.join(
+    f'{n} {100 * max(q for q in FINI if all(1e6 * MHZ / s(q, 0)(v, OSPITE[1] * MHZ) / VERILATOR >= 3 for v in VCPL)):.0f}' for n, s in STRADE[1:]))
+T3 = 1e6 / 3 / VERILATOR            # la barriera attiva: il trasporto si ricava dai margini 2,64 e 2,40 di RISULTATI-LR10.md §4 (margine = (T3 - trasporto) x clock / VCPL)
+print(f'host con la barriera attiva: A {volte([a(v, T3 * MHZ - m * v) for v, m in zip(VCPL, (2.64, 2.40))])}')
+for XRCV in (1.024, 1.07):
+    p = [min(b(v, t * MHZ, q) / (c(v, t * MHZ * k, q, 0) / k) for v in VCPL for t in TX for q in FINI) for k in (1, .95)]
+    print(f'v4 contro B nel caso peggiore, programma x {XRCV}: a pari clock {p[0]:.2f}, con il 95 % del clock {p[1]:.2f}')
+XRCV = 1.024
+print('v4 contro B nel caso migliore: ' + '; '.join(f'd {100 * d:.0f} % ' + f'{max(b(v, t * MHZ, q) / c(v, t * MHZ, q, d) for v in VCPL for t in TX for q in FINI):.2f}' for d in (.2, .4)))
+CATENA = 1850
+print(f'fila di 1.850 cicli, pesante, q 40 %: B {volte([b(v, TX[1] * MHZ, .4) for v in VCPL])}; v4 {volte([c(v, TX[1] * MHZ, .4, 0) for v in VCPL])}')

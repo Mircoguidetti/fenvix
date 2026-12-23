@@ -17,3 +17,10 @@ q 100 %, v4 d 0, programma più lungo del 7 %: 138
 3. Rocket a 64 core: cicli per ogni ciclo del chip (a0, a1, a2) e quante volte va più veloce la v4 a pari clock
 lento: A 6496 7356 6765; B 5084 5135 5061; v4 4690 4696 4679; v4 contro A 1.39-1.57; v4 contro B 1.08-1.09
 veloce: A 5530 6390 5799; B 4415 4992 4651; v4 4163 4643 4327; v4 contro A 1.33-1.38; v4 contro B 1.06-1.08
+4. Gli altri numeri della carta su lr10, 266 core
+scambio fatto dall'host, 250 MHz: A 2.6-2.7; ultimo invio che basta per 3 volte (%): B 51; v4 d 0 50; v4 d 20 70
+host con la barriera attiva: A 5.1-5.8
+v4 contro B nel caso peggiore, programma x 1.024: a pari clock 0.98, con il 95 % del clock 0.94
+v4 contro B nel caso peggiore, programma x 1.07: a pari clock 0.95, con il 95 % del clock 0.91
+v4 contro B nel caso migliore: d 20 % 1.18; d 40 % 1.38
+fila di 1.850 cicli, pesante, q 40 %: B 6.5-6.5; v4 6.5-6.5

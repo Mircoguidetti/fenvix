@@ -48,4 +48,24 @@ BEGIN {
     for (i = 0; i <= 2; i++) { A = calc[i + 1] + 4 + X[x]; B = giro[x, i]; C = v4[x, "a" i]; sa = sa " " A; sb = sb " " B; sc = sc " " C; W[i + 1] = A / C; G[i + 1] = B / C }
     g = campo(2); for (i = 1; i <= 3; i++) W[i] = G[i]
     print M[x] ": A" sa "; B" sb "; v4" sc "; v4 contro A " g "; v4 contro B " campo(2) }
+  print "4. Gli altri numeri della carta su lr10, 266 core"
+  h[1] = 1e9
+  for (i = 1; i <= 2; i++) { F = R (i == 1 ? "otto-senza-morti-k266-coppie.txt" : "otto-senza-morti-s2-k266-coppie.txt"); close(F)
+    while ((getline r < F) > 0) if (r ~ /BAR4/ && match(r, /fra [0-9.]+ e [0-9.]+/)) { split(substr(r, RSTART, RLENGTH), u, " ")
+      if (r !~ /barriera/) { h[1] = min(h[1], u[2]); h[2] = max(h[2], u[4]) } else { W[++nb] = 3 * T3 / ta(vc[i], 250, u[2]); W[++nb] = 3 * T3 / ta(vc[i], 250, u[4]) } } }
+  K = nb; barriera = campo(1)
+  for (i = 0; i < 4; i++) W[i + 1] = 3 * T3 / ta(vc[1 + i % 2], 250, h[1 + int(i / 2)]); K = 4
+  s = "scambio fatto dall'host, 250 MHz: A " campo(1) "; ultimo invio che basta per 3 volte (%):"
+  # a rovescio: quanti cicli restano prima dell'ultimo invio, se il giro deve durare T3
+  g = T3 * 250 - h[2] * 250 - dentro - 14; w = max(vc[1], vc[2])
+  s = s sprintf(" B %d; v4 d 0 %d; v4 d 20 %d", (g - 4) / w * 100, g / (w * allunga) * 100, g / (w * allunga) * 100 + 20); print s
+  print "host con la barriera attiva: A " barriera
+  for (z = 0; z <= 1; z++) { allunga = z ? 1.07 : salva; p1 = p2 = 9
+    for (i = 1; i <= 2; i++) for (j = 1; j <= 2; j++) for (q = 20; q <= 100; q++) { B = tb(vc[i], 250, tx[j], q / 100); p1 = min(p1, B / tc(vc[i], 250, tx[j], q / 100, 0)); p2 = min(p2, B / tc(vc[i], 237.5, tx[j], q / 100, 0)) }
+    printf "v4 contro B nel caso peggiore, programma x %s: a pari clock %.2f, con il 95 %% del clock %.2f\n", allunga, p1, p2 }
+  allunga = salva; s = ""
+  for (d = 20; d <= 40; d += 20) { p1 = 0; for (i = 1; i <= 2; i++) for (j = 1; j <= 2; j++) for (q = 20; q <= 100; q++) p1 = max(p1, tb(vc[i], 250, tx[j], q / 100) / tc(vc[i], 250, tx[j], q / 100, d / 100)); s = s (s ? "; " : "") "d " d " % " sprintf("%.2f", p1) }
+  print "v4 contro B nel caso migliore: " s
+  K = 2; fila = 1850; for (i = 1; i <= 2; i++) W[i] = 3 * T3 / tb(vc[i], 250, tx[2], .4); s = campo(1); for (i = 1; i <= 2; i++) W[i] = 3 * T3 / tc(vc[i], 250, tx[2], .4, 0)
+  print "fila di 1.850 cicli, pesante, q 40 %: B " s "; v4 " campo(1)
 }
