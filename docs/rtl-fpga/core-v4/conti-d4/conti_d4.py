@@ -1,4 +1,4 @@
-"""Conti del confronto D4 (../CONFRONTO-D4.md): tre strade per 8 FPGA, a pari compilatore. Tutto in cicli del core.
+"""Conti del confronto D4 (../CONFRONTO-D4-stime.md): tre strade per 8 FPGA, a pari compilatore. Tutto in cicli del core.
   A  core di oggi (ISA v2), scambio tutto dopo il calcolo
   B  core di oggi, i valori partono durante il calcolo; la consegna nei registri si fa a motore fermo (contratti/ISA.md §2)
   C  core v4 con V = 1: anche la consegna si fa durante il calcolo, e ogni lotto può arrivare fino alla sua scadenza (ISA-v4.md §5.4)
@@ -36,7 +36,7 @@ S_LR10 = 1699                   # cicli di scambio che lr10 ha in più del 64 co
 PREP = 4                        # cicli fra due Vcycle nella v2 (NPREP di fase3/rtl/fnx_macchina.sv)
 L, DP, AGENDA = 14, 3, 14       # latenza; registri della decisione; voci dell'agenda (7 lotti in arrivo, 7 in partenza)
 OBIETTIVO = 27810               # Hz, 3 x 9,27 kHz su lr10 (PIANO-v4.md §2)
-SOGLIA = 0.95                   # regola di CONFRONTO-D4.md §6
+SOGLIA = 0.95                   # regola di CONFRONTO-D4-stime.md §6
 EURO_H = 0.8064 / 1.0855 * 1.22 # m7i.4xlarge con IVA (PIANO-v4.md §6, fase 0)
 Q = (0.4, 0.6, 0.8, 1.0)
 TUTTI = (0.2,) + Q               # i q a cui lo scambio è misurato
@@ -83,7 +83,7 @@ def campo(valori, n=2):
 
 
 def misurato(f4, fb, vb, q, sb, pb, v4, distanza, s4, piu_b=S_LR10, piu_4=S_LR10, tx=0):
-    """La regola di CONFRONTO-D4.md §6, per un ordine di partenza e un numero di core: ogni strada con il suo programma."""
+    """La regola di CONFRONTO-D4-stime.md §6, per un ordine di partenza e un numero di core: ogni strada con il suo programma."""
     if not (50 <= f4 <= 500 and 50 <= fb <= 500 and 1000 <= vb <= 20000 and 1000 <= v4 <= 20000 and 1 <= q <= 100 and -100 <= distanza <= 200
             and 100 <= sb <= 20000 and 100 <= s4 <= 20000 and 100 <= pb <= 10000
             and 0 <= piu_b <= 5000 and 0 <= piu_4 <= 5000 and (not tx or 1 <= tx <= 100 and not piu_b and not piu_4)):

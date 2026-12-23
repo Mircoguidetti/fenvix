@@ -8,7 +8,7 @@ Con --entro Q i cicli degli XSEND si stringono in proporzione, così che l'ultim
 Con --copie N ogni core e ogni valore diventano N: un chip N volte più grande, con lo stesso carico per core e più core per FPGA. Serve per lr10.
 Se una FPGA ha più di 96 core (lr10 vero, 266 o 320) la griglia del core cresce da sola, a righe da 24, e valgono i limiti
 del circuito (carica4.LIMITI: 1.024 righe con 2 lotti in volo, 256 posti di cassetta): se il programma non ci sta si ferma e lo dice.
-Vale per un ciclo del chip in volo: con due un valore può partire dopo VCPL, e qui si ferma (l'adattamento è nei 14 giorni di CONFRONTO-D4.md §4).
+Vale per un ciclo del chip in volo: con due un valore può partire dopo VCPL, e qui si ferma (l'adattamento è nei 14 giorni di CONFRONTO-D4-stime.md §4).
 Con --conto 1 si ferma al conto del caricatore, senza RTL (pochi secondi).
 Uso: python3 scambio_vero.py [--entro Q] [--copie N] [--conto 1] RIGHE FILE.lotti ...     (Verilator; circa un minuto per file, con --copie 3 circa un'ora e un quarto)"""
 import collections

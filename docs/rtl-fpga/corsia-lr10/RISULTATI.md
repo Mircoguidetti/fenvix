@@ -117,7 +117,8 @@ Tetto prudente di O8: 1.086.400 LUT, 3.273 per core. Corsia Lf 4: 26.716 LUT pi�
 - **Seconda, a pagamento (sì di Mirco):** sintesi con corsia, incroci e core normali insieme. È la prova che manca per la frequenza e per il numero vero di core. Piano B se non regge i 250 MHz: un registro in più sugli
   incroci (ritardo più lungo verso la corsia, si misura prima nel calendario), poi due corsie da 4 posti.
 - **Nota per chi usa `corsia-calendario`:** `divisione_con_corsia` può mettere una somma con riporto nella corsia e lasciare fuori chi le dà il riporto (2 casi su 879 nella FPGA 5 di lr10). Il programma sbaglierebbe i
-  conti. Rimedio, già usato qui: spostare la catena di riporto intera (`con_catene` in `corsia_lr10.py`). I numeri già scritti per Rocket e PicoRV32 usano quel codice; quanto cambiano non è misurato. Non ho toccato quei file.
+  conti. Rimedio, già usato qui: spostare la catena di riporto intera (`con_catene` in `corsia_lr10.py`). I numeri già scritti per Rocket e PicoRV32 usano quel codice: quanti riporti spezzano è contato in `../riporti-corsia/RISULTATI.md` (Rocket piccolo, Rocket grande, Rocket a 6 core con Lf 2 e PicoRV32 k 4 sì, PicoRV32 k 16 no).
+  `con_catene` basta per un gruppo solo; per due corsie da 4 posti serve prima l'assegnazione per catene. Non ho toccato quei file.
 
 ## 7. Revisioni
 

@@ -1,4 +1,4 @@
-"""I valori che arrivano dalle altre FPGA, per la strada B e per la v4 (CONFRONTO-D4.md §2): quanto allungano il programma e in quali core
+"""I valori che arrivano dalle altre FPGA, per la strada B e per la v4 (CONFRONTO-D4-stime.md §2): quanto allungano il programma e in quali core
 arrivano. Rocket a 64 core con A2, 8 FPGA. Il compilatore della fase 2 e misura.py di A2 si usano da fuori, come sono: si cambiano quattro
 punti di `pianifica`, qui in memoria.
   STRADA v4  ogni valore ricevuto costa una XRCV nel calendario (un ciclo di emissione, pronto dopo L); al più 256 posti di cassetta per core

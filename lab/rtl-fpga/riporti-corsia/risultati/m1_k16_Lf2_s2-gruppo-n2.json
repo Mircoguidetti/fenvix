@@ -1,0 +1,66 @@
+{
+ "corsa": "m1_k16_Lf2_s2-gruppo-n2",
+ "uguale_al_pubblicato": true,
+ "calendari": [
+  {
+   "legami": 16,
+   "catene": 9,
+   "legami_con_la_corsia": 0,
+   "legami_spezzati": 0,
+   "catene_spezzate": 0,
+   "da_a": {},
+   "vcpl": 200,
+   "istruzioni_corsia": 718,
+   "errori_di_verifica": {},
+   "danno": {
+    "prove": 0,
+    "cicli_con_riporto_perso": 0,
+    "cicli_sbagliati": 0,
+    "parole_di_stato_sbagliate": 0
+   },
+   "rotti": [],
+   "errori_di_verifica_banchi": {},
+   "colonna": "vincolo lista"
+  },
+  {
+   "legami": 16,
+   "catene": 9,
+   "legami_con_la_corsia": 0,
+   "legami_spezzati": 0,
+   "catene_spezzate": 0,
+   "da_a": {},
+   "vcpl": 200,
+   "istruzioni_corsia": 718,
+   "errori_di_verifica": {},
+   "danno": {
+    "prove": 0,
+    "cicli_con_riporto_perso": 0,
+    "cicli_sbagliati": 0,
+    "parole_di_stato_sbagliate": 0
+   },
+   "rotti": [],
+   "errori_di_verifica_banchi": {},
+   "colonna": "vincolo B1"
+  },
+  {
+   "legami": 16,
+   "catene": 9,
+   "legami_con_la_corsia": 0,
+   "legami_spezzati": 0,
+   "catene_spezzate": 0,
+   "da_a": {},
+   "vcpl": 173,
+   "istruzioni_corsia": 818,
+   "errori_di_verifica": {},
+   "danno": {
+    "prove": 0,
+    "cicli_con_riporto_perso": 0,
+    "cicli_sbagliati": 0,
+    "parole_di_stato_sbagliate": 0
+   },
+   "rotti": [],
+   "errori_di_verifica_banchi": {},
+   "colonna": "vincolo B2"
+  }
+ ]
+}

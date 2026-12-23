@@ -43,7 +43,7 @@ Stessa pipeline della v2: emissione a t, registri a t + 1, ALU a t + 1, scrittur
 4. **Cassetta.** Una RAM da 2 · Cp parole da 16 bit per core. `XRCV` la legge allo stadio 1 ed entra nella pipeline allo stadio
    2, come una `LLD`. La scrive solo la consegna (o l'host da fermo).
 5. **`XSEND`.** Il valore va in una coda da XF = 512 parole. La v2 ha un buffer da 4.096 × 32 bit per core: STIMATO 4 BRAM36
-   (se Vivado lo mette nelle BRAM; Yosys lo mette nelle LUT, `CONFRONTO-D4.md` §5) contro mezza; cassetta compresa, 3 BRAM36 in meno per core. In cambio la macchina ha memorie nuove, una volta per FPGA:
+   (se Vivado lo mette nelle BRAM; Yosys lo mette nelle LUT, `CONFRONTO-D4-stime.md` §5) contro mezza; cassetta compresa, 3 BRAM36 in meno per core. In cambio la macchina ha memorie nuove, una volta per FPGA:
    raccolta 24, consegna 32, righe dei lotti in partenza e in arrivo 32, cioè 88 BRAM36 con le misure di partenza (STIMATO).
    Con 96 core il saldo è 200 BRAM36 in meno; con 9 core 61 in più. La tabella della consegna può scendere a 1.024 voci
    (8 invece di 32) se ogni parola va in un core solo **e le parole di una riga vanno in core diversi**: per la matrice di A2

@@ -1,0 +1,39 @@
+m16_k128_Lf2_s2	gruppo:isa	B1 444	B2 409	calendario nuovo: non contato
+m16_k128_Lf2_s2	gruppo:fuso	B1 388	B2 382	calendario nuovo: non contato
+m16_k128_Lf2_s2	separati:isa	B1 555	B2 494	calendario nuovo: non contato
+m16_k128_Lf2_s2	separati:fuso	B1 499	B2 466	calendario nuovo: non contato
+m16_k128_Lf4_s4	gruppo:isa	B1 438	B2 420	calendario nuovo: non contato
+m16_k128_Lf4_s4	gruppo:fuso	B1 389	B2 387	calendario nuovo: non contato
+m16_k128_Lf4_s4	separati:isa	B1 523	B2 506	calendario nuovo: non contato
+m16_k128_Lf4_s4	separati:fuso	B1 487	B2 487	stesso calendario
+br1_k128_Lf2_s2	gruppo:isa	B1 934	B2 737	calendario nuovo: non contato
+br1_k128_Lf2_s2	gruppo:fuso	B1 907	B2 723	calendario nuovo: non contato
+br1_k128_Lf2_s2	separati:isa	B1 988	B2 988	stesso calendario
+br1_k128_Lf2_s2	separati:fuso	B1 975	B2 975	stesso calendario
+br1_k128_Lf2_s2_dagruppo	gruppo:isa	B1 978	B2 782	calendario nuovo: non contato
+br1_k128_Lf4_s4	gruppo:isa	B1 1011	B2 760	calendario nuovo: non contato
+br1_k128_Lf4_s4	gruppo:fuso	B1 978	B2 750	calendario nuovo: non contato
+br1_k128_Lf4_s4	separati:isa	B1 1085	B2 1085	stesso calendario
+br1_k128_Lf4_s4	separati:fuso	B1 1053	B2 1053	stesso calendario
+br1_k64_Lf2_s2	gruppo:isa	B1 1178	B2 1051	calendario nuovo: non contato
+br1_k64_Lf2_s2	gruppo:fuso	B1 1156	B2 1071	calendario nuovo: non contato
+br1_k64_Lf2_s2	separati:isa	B1 1320	B2 1307	calendario nuovo: non contato
+br1_k64_Lf2_s2	separati:fuso	B1 1298	B2 1298	stesso calendario
+br1_k64_Lf4_s4	gruppo:isa	B1 1206	B2 1083	calendario nuovo: non contato
+br1_k64_Lf4_s4	gruppo:fuso	B1 1168	B2 1168	stesso calendario
+br1_k64_Lf4_s4	separati:isa	B1 1485	B2 1382	calendario nuovo: non contato
+br1_k64_Lf4_s4	separati:fuso	B1 1451	B2 1324	calendario nuovo: non contato
+br6_k256_Lf2_s2	gruppo:isa	B1 1885	B2 1885	stesso calendario
+br6_k256_Lf2_s2	separati:isa	B1 2009	B2 2009	stesso calendario
+br6_k256_Lf2_s2_lungo	gruppo:isa	B1 1805	B2 1787	calendario nuovo: non contato
+br6_k256_Lf2_s2_lungo	separati:isa	B1 1919	B2 1919	stesso calendario
+br6_k256_Lf4_s4	gruppo:isa	B1 1904	B2 1838	calendario nuovo: non contato
+br6_k256_Lf4_s4	separati:isa	B1 2036	B2 2012	calendario nuovo: non contato
+vincolo-br1_k128_Lf2_s2-gruppi2-n4	banchi	B1 969	B2 779	calendario nuovo: non contato
+vincolo-br1_k128_Lf2_s2-gruppo-n4	banchi	B1 978	B2 747	calendario nuovo: non contato
+vincolo-br1_k128_Lf4_s4-gruppo-n4	banchi	B1 1020	B2 789	calendario nuovo: non contato
+vincolo-br6_k256_Lf2_s2-gruppi2-n4	banchi	B1 1924	B2 1924	stesso calendario
+vincolo-br6_k256_Lf2_s2-gruppo-n4	banchi	B1 1902	B2 1902	stesso calendario
+vincolo-br6_k256_Lf2_s2_lungo-gruppi2-n4	banchi	B1 1840	B2 1840	stesso calendario
+vincolo-br6_k256_Lf2_s2_lungo-gruppo-n4	banchi	B1 1831	B2 1831	stesso calendario
+vincolo-br6_k256_Lf4_s4-gruppo-n4	banchi	B1 1927	B2 1851	calendario nuovo: non contato

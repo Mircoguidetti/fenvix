@@ -1,0 +1,67 @@
+Scambio dentro la macchina con le parole di lr10 vero: lr10_lotti.py, poi scambio_vero.py --entro Q 3. I core di arrivo sono quelli del Rocket a 64 core (STIMATO). 23/12/2026
+--- conto del caricatore (limite alto), 12 programmi per 5 momenti dell'ultimo invio
+lr10-B-16-k80-a0, ultimo XSEND al 20 % di VCPL, righe aperte 3: al più 52 posti in un core; passi di raccolta al più 493, di consegna 141; conto del caricatore senza trasporto 652
+lr10-B-16-k80-a0, ultimo XSEND al 40 % di VCPL, righe aperte 3: al più 52 posti in un core; passi di raccolta al più 528, di consegna 141; conto del caricatore senza trasporto 579
+lr10-B-16-k80-a0, ultimo XSEND al 60 % di VCPL, righe aperte 3: al più 52 posti in un core; passi di raccolta al più 579, di consegna 141; conto del caricatore senza trasporto 532
+lr10-B-16-k80-a0, ultimo XSEND al 80 % di VCPL, righe aperte 3: al più 52 posti in un core; passi di raccolta al più 622, di consegna 141; conto del caricatore senza trasporto 489
+lr10-B-16-k80-a0, ultimo XSEND al 100 % di VCPL, righe aperte 3: al più 52 posti in un core; passi di raccolta al più 645, di consegna 141; conto del caricatore senza trasporto 451
+lr10-B-16-k80-a1, ultimo XSEND al 20 % di VCPL, righe aperte 3: al più 52 posti in un core; passi di raccolta al più 514, di consegna 138; conto del caricatore senza trasporto 659
+lr10-B-16-k80-a1, ultimo XSEND al 40 % di VCPL, righe aperte 3: al più 52 posti in un core; passi di raccolta al più 547, di consegna 140; conto del caricatore senza trasporto 595
+lr10-B-16-k80-a1, ultimo XSEND al 60 % di VCPL, righe aperte 3: al più 52 posti in un core; passi di raccolta al più 611, di consegna 141; conto del caricatore senza trasporto 538
+lr10-B-16-k80-a1, ultimo XSEND al 80 % di VCPL, righe aperte 3: al più 52 posti in un core; passi di raccolta al più 647, di consegna 141; conto del caricatore senza trasporto 487
+lr10-B-16-k80-a1, ultimo XSEND al 100 % di VCPL, righe aperte 3: al più 52 posti in un core; passi di raccolta al più 683, di consegna 141; conto del caricatore senza trasporto 460
+lr10-B-16-k80-a2, ultimo XSEND al 20 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 516, di consegna 144; conto del caricatore senza trasporto 693
+lr10-B-16-k80-a2, ultimo XSEND al 40 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 582, di consegna 144; conto del caricatore senza trasporto 665
+lr10-B-16-k80-a2, ultimo XSEND al 60 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 612, di consegna 145; conto del caricatore senza trasporto 612
+lr10-B-16-k80-a2, ultimo XSEND al 80 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 654, di consegna 145; conto del caricatore senza trasporto 580
+lr10-B-16-k80-a2, ultimo XSEND al 100 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 684, di consegna 144; conto del caricatore senza trasporto 544
+lr10-B-16-k96-a0, ultimo XSEND al 20 % di VCPL, righe aperte 3: al più 55 posti in un core; passi di raccolta al più 483, di consegna 142; conto del caricatore senza trasporto 622
+lr10-B-16-k96-a0, ultimo XSEND al 40 % di VCPL, righe aperte 3: al più 55 posti in un core; passi di raccolta al più 517, di consegna 143; conto del caricatore senza trasporto 544
+lr10-B-16-k96-a0, ultimo XSEND al 60 % di VCPL, righe aperte 3: al più 55 posti in un core; passi di raccolta al più 545, di consegna 143; conto del caricatore senza trasporto 458
+lr10-B-16-k96-a0, ultimo XSEND al 80 % di VCPL, righe aperte 3: al più 55 posti in un core; passi di raccolta al più 573, di consegna 143; conto del caricatore senza trasporto 425
+lr10-B-16-k96-a0, ultimo XSEND al 100 % di VCPL, righe aperte 3: al più 55 posti in un core; passi di raccolta al più 623, di consegna 143; conto del caricatore senza trasporto 425
+lr10-B-16-k96-a1, ultimo XSEND al 20 % di VCPL, righe aperte 3: al più 53 posti in un core; passi di raccolta al più 458, di consegna 146; conto del caricatore senza trasporto 617
+lr10-B-16-k96-a1, ultimo XSEND al 40 % di VCPL, righe aperte 3: al più 53 posti in un core; passi di raccolta al più 518, di consegna 146; conto del caricatore senza trasporto 548
+lr10-B-16-k96-a1, ultimo XSEND al 60 % di VCPL, righe aperte 3: al più 53 posti in un core; passi di raccolta al più 578, di consegna 146; conto del caricatore senza trasporto 447
+lr10-B-16-k96-a1, ultimo XSEND al 80 % di VCPL, righe aperte 3: al più 53 posti in un core; passi di raccolta al più 619, di consegna 146; conto del caricatore senza trasporto 444
+lr10-B-16-k96-a1, ultimo XSEND al 100 % di VCPL, righe aperte 3: al più 53 posti in un core; passi di raccolta al più 627, di consegna 146; conto del caricatore senza trasporto 444
+lr10-B-16-k96-a2, ultimo XSEND al 20 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 472, di consegna 145; conto del caricatore senza trasporto 572
+lr10-B-16-k96-a2, ultimo XSEND al 40 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 540, di consegna 145; conto del caricatore senza trasporto 437
+lr10-B-16-k96-a2, ultimo XSEND al 60 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 596, di consegna 146; conto del caricatore senza trasporto 425
+lr10-B-16-k96-a2, ultimo XSEND al 80 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 620, di consegna 146; conto del caricatore senza trasporto 424
+lr10-B-16-k96-a2, ultimo XSEND al 100 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 669, di consegna 146; conto del caricatore senza trasporto 424
+lr10-v4-16-k80-a0, ultimo XSEND al 20 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 491, di consegna 138; conto del caricatore senza trasporto 658
+lr10-v4-16-k80-a0, ultimo XSEND al 40 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 548, di consegna 139; conto del caricatore senza trasporto 612
+lr10-v4-16-k80-a0, ultimo XSEND al 60 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 591, di consegna 139; conto del caricatore senza trasporto 536
+lr10-v4-16-k80-a0, ultimo XSEND al 80 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 628, di consegna 139; conto del caricatore senza trasporto 450
+lr10-v4-16-k80-a0, ultimo XSEND al 100 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 645, di consegna 139; conto del caricatore senza trasporto 448
+lr10-v4-16-k80-a1, ultimo XSEND al 20 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 491, di consegna 142; conto del caricatore senza trasporto 652
+lr10-v4-16-k80-a1, ultimo XSEND al 40 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 538, di consegna 145; conto del caricatore senza trasporto 593
+lr10-v4-16-k80-a1, ultimo XSEND al 60 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 592, di consegna 145; conto del caricatore senza trasporto 512
+lr10-v4-16-k80-a1, ultimo XSEND al 80 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 617, di consegna 146; conto del caricatore senza trasporto 470
+lr10-v4-16-k80-a1, ultimo XSEND al 100 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 651, di consegna 146; conto del caricatore senza trasporto 463
+lr10-v4-16-k80-a2, ultimo XSEND al 20 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 504, di consegna 142; conto del caricatore senza trasporto 655
+lr10-v4-16-k80-a2, ultimo XSEND al 40 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 557, di consegna 145; conto del caricatore senza trasporto 605
+lr10-v4-16-k80-a2, ultimo XSEND al 60 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 617, di consegna 145; conto del caricatore senza trasporto 544
+lr10-v4-16-k80-a2, ultimo XSEND al 80 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 643, di consegna 145; conto del caricatore senza trasporto 478
+lr10-v4-16-k80-a2, ultimo XSEND al 100 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 651, di consegna 145; conto del caricatore senza trasporto 441
+lr10-v4-16-k96-a0, ultimo XSEND al 20 % di VCPL, righe aperte 3: al più 53 posti in un core; passi di raccolta al più 487, di consegna 144; conto del caricatore senza trasporto 637
+lr10-v4-16-k96-a0, ultimo XSEND al 40 % di VCPL, righe aperte 3: al più 53 posti in un core; passi di raccolta al più 521, di consegna 144; conto del caricatore senza trasporto 543
+lr10-v4-16-k96-a0, ultimo XSEND al 60 % di VCPL, righe aperte 3: al più 53 posti in un core; passi di raccolta al più 540, di consegna 143; conto del caricatore senza trasporto 432
+lr10-v4-16-k96-a0, ultimo XSEND al 80 % di VCPL, righe aperte 3: al più 53 posti in un core; passi di raccolta al più 569, di consegna 143; conto del caricatore senza trasporto 426
+lr10-v4-16-k96-a0, ultimo XSEND al 100 % di VCPL, righe aperte 3: al più 53 posti in un core; passi di raccolta al più 626, di consegna 143; conto del caricatore senza trasporto 425
+lr10-v4-16-k96-a1, ultimo XSEND al 20 % di VCPL, righe aperte 3: al più 59 posti in un core; passi di raccolta al più 449, di consegna 145; conto del caricatore senza trasporto 591
+lr10-v4-16-k96-a1, ultimo XSEND al 40 % di VCPL, righe aperte 3: al più 59 posti in un core; passi di raccolta al più 522, di consegna 146; conto del caricatore senza trasporto 499
+lr10-v4-16-k96-a1, ultimo XSEND al 60 % di VCPL, righe aperte 3: al più 59 posti in un core; passi di raccolta al più 582, di consegna 147; conto del caricatore senza trasporto 432
+lr10-v4-16-k96-a1, ultimo XSEND al 80 % di VCPL, righe aperte 3: al più 59 posti in un core; passi di raccolta al più 627, di consegna 147; conto del caricatore senza trasporto 432
+lr10-v4-16-k96-a1, ultimo XSEND al 100 % di VCPL, righe aperte 3: al più 59 posti in un core; passi di raccolta al più 642, di consegna 147; conto del caricatore senza trasporto 432
+lr10-v4-16-k96-a2, ultimo XSEND al 20 % di VCPL, righe aperte 3: al più 52 posti in un core; passi di raccolta al più 458, di consegna 145; conto del caricatore senza trasporto 599
+lr10-v4-16-k96-a2, ultimo XSEND al 40 % di VCPL, righe aperte 3: al più 52 posti in un core; passi di raccolta al più 539, di consegna 146; conto del caricatore senza trasporto 516
+lr10-v4-16-k96-a2, ultimo XSEND al 60 % di VCPL, righe aperte 3: al più 52 posti in un core; passi di raccolta al più 563, di consegna 146; conto del caricatore senza trasporto 426
+lr10-v4-16-k96-a2, ultimo XSEND al 80 % di VCPL, righe aperte 3: al più 52 posti in un core; passi di raccolta al più 624, di consegna 147; conto del caricatore senza trasporto 426
+lr10-v4-16-k96-a2, ultimo XSEND al 100 % di VCPL, righe aperte 3: al più 52 posti in un core; passi di raccolta al più 645, di consegna 147; conto del caricatore senza trasporto 426
+--- sull'RTL della v4 in Verilator, 4 casi
+lr10-B-16-k80-a2, ultimo XSEND al 100 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 684, di consegna 144; conto del caricatore senza trasporto 544; misurato sull'RTL 289 (trasporto 1 compreso), pause 0
+lr10-B-16-k80-a2, ultimo XSEND al 40 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 582, di consegna 144; conto del caricatore senza trasporto 665; misurato sull'RTL 410 (trasporto 1 compreso), pause 0
+lr10-v4-16-k80-a0, ultimo XSEND al 40 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 548, di consegna 139; conto del caricatore senza trasporto 612; misurato sull'RTL 357 (trasporto 1 compreso), pause 0
+lr10-v4-16-k80-a2, ultimo XSEND al 20 % di VCPL, righe aperte 3: al più 54 posti in un core; passi di raccolta al più 504, di consegna 142; conto del caricatore senza trasporto 655; misurato sull'RTL 400 (trasporto 1 compreso), pause 0

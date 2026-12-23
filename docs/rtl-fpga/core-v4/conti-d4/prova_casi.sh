@@ -94,5 +94,6 @@ trap 'rm -r "$t"' EXIT
 sbagliati rifiuta > "$t/no"; [ -s "$t/no" ] && { cat "$t/no"; exit 1; }
 casi py > "$t/py"; casi aw > "$t/awk"
 python3 conti_d4.py > "$t/conti_py"; awk -f conti_d4.awk > "$t/conti_awk"
-[ "$1" = salva ] && { cp "$t/py" casi.txt; cp "$t/conti_py" risultato.txt; }
-diff "$t/py" "$t/awk" && diff casi.txt "$t/py" && diff "$t/conti_py" "$t/conti_awk" && diff risultato.txt "$t/conti_py" && echo "tutto uguale"
+python3 lr10_vero.py > "$t/lr10_py"; awk -f lr10_vero.awk > "$t/lr10_awk"
+[ "$1" = salva ] && { cp "$t/py" casi.txt; cp "$t/conti_py" risultato.txt; cp "$t/lr10_py" lr10_vero.txt; }
+diff "$t/py" "$t/awk" && diff casi.txt "$t/py" && diff "$t/conti_py" "$t/conti_awk" && diff risultato.txt "$t/conti_py" && diff "$t/lr10_py" "$t/lr10_awk" && diff lr10_vero.txt "$t/lr10_py" && echo "tutto uguale"
