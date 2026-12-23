@@ -142,6 +142,7 @@ def dopo_deseq(t, sig, reg0=None):
                 vie = [radice(x) for x in dest.get(m.group(2), [])]
                 if len(vie) == 1 and vie[0]:
                     k, off, ty2, ini, per = vie[0]
+                    info["at"] = (off, larg(ty), larg(sig[k]["tipo"]))   # first bit, width, width of the whole signal: names.py and the bench put the pieces together again
                     info["sig"], info["pezzo"] = k, per
                     v = valore(ini, d, sig[k]["tipo"]) if ini else 0
                     mp = mappe(b); tab = VERSO.get(k) or {}
@@ -158,7 +159,8 @@ def dopo_deseq(t, sig, reg0=None):
                         else: prop += f", preset = 0 : i{w}" 
                 elif "preset" not in re.sub(r'"(?:\\.|[^"\\])*"', "", prop): raise Errore(f"registro senza valore iniziale di cui non si trova il segnale: {m.group(8)} {dest.get(m.group(2))}")
                 nm = f's{info["sig"]}' + "".join(f"[{x}]" for x in (info["pezzo"] or ())) if info["sig"] else f"r{i}"
-                prop = re.sub(r'\bname = "((?:[^"\\]|\\.)*)"', f'name = "{nm if not info["pezzo"] else ""}"', prop)
+                piece = f"s{info['sig']}p{i}" if info["pezzo"] and re.fullmatch(r"i\d+", ty) else ""
+                prop = re.sub(r'\bname = "((?:[^"\\]|\\.)*)"', f'name = "{nm if not info["pezzo"] else piece}"', prop)
                 reg[i] = info
                 r = f'{m.group(1)}{m.group(3)}{m.group(4)}{prop}{m.group(6)}{ty} loc("fnx.r":{i}:1)'
             out.append(r)

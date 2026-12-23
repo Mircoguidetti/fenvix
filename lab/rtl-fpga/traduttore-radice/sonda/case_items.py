@@ -14,7 +14,7 @@ def groups(lines):
     """{(procedure, selector, place of the statement): labels}, only where every label is a comparison made by `case`"""
     out, const, compare, scope = {}, {}, {}, 0
     for l in lines:
-        if re.match(r"\s*(?:moore\.module|moore\.procedure|func\.func)\b", l): scope += 1; const, compare = ({} if "procedure" not in l else const), {}
+        if re.match(r"\s*(?:moore\.module|moore\.procedure|func\.func|moore\.coroutine)\b", l): scope += 1; const, compare = ({} if "procedure" not in l else const), {}
         m = re.match(r"\s*(%[\w.$]+) = moore\.(constant|case_eq|int_to_logic|logic_to_int|to_builtin_int) (.*?)(?: loc\((#loc\d+)\))?$", l)
         if not m: continue
         r, op, rest, lo = m.groups()
