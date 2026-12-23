@@ -1,4 +1,5 @@
 # K0: gli stessi conti di analisi.py rifatti con le mediane e, per lr10, con le frequenze (kHz) invece dei tempi.
+# Le mediane sono di tutte le corse di una variante: non ripetizione per ripetizione come in analisi.py.
 # Uso: awk -f analisi.awk misure.csv
 BEGIN { FS = ","; C = 621533 }
 FNR > 1 { n[$1]++; t[$1, n[$1]] = $3 }

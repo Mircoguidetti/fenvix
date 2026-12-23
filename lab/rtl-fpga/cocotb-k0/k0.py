@@ -23,6 +23,8 @@ import banco
 TUTTO = '05a0b1b32028b015'       # g0-u0/risultati/traccia.txt: chip in Verilator, banco SystemVerilog
 TUTTO_ISTR = 'b642092267ecad95'  # idem, guscio con mem_instr sbagliato
 SOTTILE = 'cc24953d101cd4ef'     # g0-u0/risultati/prove_rotte.txt: guscio con mem_valid sbagliato
+# idem, guscio con le uscite in ritardo: si ferma al limite dopo aver fatto questi accessi, non per un chip morto
+ROTTO = 'nessun trap in 1000000 cicli; accessi 326412, scritture 683, impronta 7b7be821e2cf026e'
 CAMBI = 307385                   # cicli in cui mem_valid cambia (revisioni del piano, giro 1)
 GUSCI = {'gus': None, 'rotto': 'GUSCIO_ROTTO', 'sottile': 'GUSCIO_SOTTILE', 'istr': 'GUSCIO_ISTR'}
 AVVISI = ['-Wno-fatal', '-Wno-lint', '-Wno-style']  # come costruisci.sh
@@ -134,7 +136,7 @@ def prove(lav):
             prova(p, *passa(e, t))
     prova('P2', *passa('gus', 'banco', 'ts0', clock='py'))
     errore = ris['rotto', 'banco'][1]
-    prova('P3', errore and f'nessun trap in {banco.LIMITE} cicli' in errore, f'rotto banco: {errore}')
+    prova('P3', errore and ROTTO in errore, f'rotto banco: {errore}')
     errore, esito = ris['sottile', 'banco'][1:3]
     solo = {**giusto, 'impronta': SOTTILE}
     prova('P4', errore and 'K0 ERRORE: impronta' in errore and all(esito.get(n) == v for n, v in solo.items()),
@@ -151,6 +153,11 @@ def prove(lav):
     prova('P9', errore and 'guscio: manca +FNXM=programma.fnxm' in log, f'gus senza +FNXM: {errore}')
     errore = ris['rtl', 'vuoto'][1]
     prova('P9', errore is None, f'rtl senza +FNXM: {errore or "passato"}')
+    # lo stesso per i due eseguibili con il banco SystemVerilog, che servono solo alla misura
+    errore = corsa_base(lav, 'gus-base', 'gus', fnxm=False)[1]
+    prova('P9', errore and 'guscio: manca +FNXM=programma.fnxm' in errore, 'gus-base senza +FNXM: si ferma')
+    errore = corsa_base(lav, 'rtl-base', 'rtl', fnxm=False)[1]
+    prova('P9', errore is None, f'rtl-base senza +FNXM: {errore or "passato"}')
     _, errore, esito, _ = ris['rtl', 'conta_clock']
     prova('P10', errore is None and esito.get('fronti') == giusto['cicli'], f'rtl conta_clock: {errore or "passato"}; {esito}')
     prova('registra', *passa('rtl', 'registra'))
@@ -161,10 +168,12 @@ def prove(lav):
     return 0 if tutte else 1
 
 
-def corsa_base(lav, variante, eseguibile):
+def corsa_base(lav, variante, eseguibile, fnxm=True):
     """Il banco SystemVerilog di G0, che controlla da solo tutti i valori e scrive "G0 base: OK"."""
     d = 'obj-rtl-base' if variante == 'rtl-senza' else f'obj-vpi-{eseguibile}'
-    cmd = [os.path.join(lav, d, 'Vtb'), f'+FIRMWARE={lav}/firmware.hex', f'+FNXM={lav}/pico.fnxm']
+    cmd = [os.path.join(lav, d, 'Vtb'), f'+FIRMWARE={lav}/firmware.hex']
+    if fnxm:
+        cmd.append(f'+FNXM={lav}/pico.fnxm')
     t0 = time.perf_counter()
     p = subprocess.run(cmd, capture_output=True, text=True)
     secondi = time.perf_counter() - t0

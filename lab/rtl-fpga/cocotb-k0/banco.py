@@ -51,7 +51,8 @@ class Banco:
     def passo(self, trap, valid):
         """Fronte k con trap e mem_valid del ciclo k. Se torna True c'è un accesso nuovo: va chiamato accesso()."""
         if self.k >= LIMITE:
-            raise NessunTrap(f'nessun trap in {LIMITE} cicli')
+            raise NessunTrap(f'nessun trap in {LIMITE} cicli; accessi {self.accessi}, scritture {self.scritture}, '
+                             f'impronta {self.impronta:016x}')
         nuovo = False
         if self.k >= RESET:
             self._mescola(trap << 1 | valid)

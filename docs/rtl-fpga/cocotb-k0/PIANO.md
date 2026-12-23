@@ -84,13 +84,13 @@ riproduce (`trap`, `mem_valid`, `mem_instr`, `mem_addr`, `mem_wdata`, `mem_wstrb
 | --- | --- |
 | P1 `banco`, `banco_discesa` sul chip in Verilator | tutti i valori della domanda 1 |
 | P2 gli stessi due sul guscio; e `banco` con `COCOTB_TRUST_INERTIAL_WRITES=0`, cioè con le scritture fatte come cocotb le fa sugli altri simulatori (aggiunta mentre scrivevo il codice) | gli stessi |
-| P3 `banco` sul guscio `GUSCIO_ROTTO` | fallisce con "nessun trap in 1000000 cicli" |
+| P3 `banco` sul guscio `GUSCIO_ROTTO` | fallisce con "nessun trap in 1000000 cicli", dopo gli stessi accessi, scritture e impronta visti in G0 (326.412, 683, `7b7be821e2cf026e`): così non passa un chip morto |
 | P4 `banco` sul guscio `GUSCIO_SOTTILE` | fallisce **solo** per l'impronta, che è `cc24953d101cd4ef` (la stessa vista dal banco SystemVerilog) |
 | P5 `traccia` su chip e guscio | `tutto` = `05a0b1b32028b015` (`g0-u0/risultati/traccia.txt`) |
 | P6 `traccia` sul guscio `GUSCIO_ISTR` | `banco` va bene, `tutto` = `b642092267ecad95` |
 | P7 `sonda` su chip e guscio | nei fronti in cui `mem_valid` cambia conta le letture del valore vecchio e del nuovo. `sonda`: 307.385 vecchi e 0 nuovi. `sonda_tardi`, la stessa lettura messa dopo `ReadOnly`: 0 vecchi e 307.385 nuovi. Se le due non si distinguono, la sonda è nel posto sbagliato |
 | P8 un test con un nome che non esiste | lo script lo segna come errore, non come corsa buona |
-| P9 il guscio senza `+FNXM` | fallisce con "guscio: manca +FNXM=programma.fnxm" nel log: prova che l'eseguibile "guscio" non è il chip. Il chip senza `+FNXM` invece passa: prova il contrario |
+| P9 il guscio senza `+FNXM` | fallisce con "guscio: manca +FNXM=programma.fnxm" nel log: prova che l'eseguibile "guscio" non è il chip. Il chip senza `+FNXM` invece passa: prova il contrario. Lo stesso per i due eseguibili con il banco SystemVerilog |
 | P10 `conta_clock` sul chip | 621.533 fronti di salita |
 
 **Un errore che sembra un successo:** fuori da pytest `runner.test()` non si ferma se un test cocotb fallisce, e
