@@ -1,17 +1,17 @@
 /tmp/prova_pico/pico8_v2: toro 3 x 3, 2312 istruzioni, VCPL 610 in v2, 663 dopo la conversione di prova, memoria 64 parole per core
-costruito e caricato in 22 s
-  50000 Vcycle, 196 s
-  100000 Vcycle, 352 s
-  150000 Vcycle, 529 s
-  200000 Vcycle, 713 s
-  250000 Vcycle, 886 s
-  300000 Vcycle, 1064 s
-  350000 Vcycle, 1250 s
-  400000 Vcycle, 1445 s
-  450000 Vcycle, 1631 s
-  500000 Vcycle, 1821 s
-  550000 Vcycle, 2012 s
-  600000 Vcycle, 2184 s
-625000 Vcycle: uscite uguali all'interprete a ogni Vcycle, 625125 confronti dello stato intero, 2267 s (276 Vcycle/s)
-core RTL: ogni effetto uguale al modello; {'cicli': 433752625, 'effetti': 1443880972, 'pause': 624875, 'cicli_pausa': 19371125, 'lotti': 1250000, 'letture_n1': 125, 'vcycle': 625000, 'scambio_max': 0, 'pausa_max': 31}
+costruito e caricato in 36 s
+  50000 Vcycle, 190 s
+  100000 Vcycle, 419 s
+  150000 Vcycle, 673 s
+  200000 Vcycle, 1064 s
+  250000 Vcycle, 1434 s
+  300000 Vcycle, 1781 s
+  350000 Vcycle, 2048 s
+  400000 Vcycle, 2310 s
+  450000 Vcycle, 2552 s
+  500000 Vcycle, 2730 s
+  550000 Vcycle, 2897 s
+  600000 Vcycle, 3088 s
+625000 Vcycle: uscite uguali all'interprete a ogni Vcycle, 625125 confronti dello stato intero, 3180 s (197 Vcycle/s)
+core RTL: ogni effetto uguale al modello; {'cicli': 433752750, 'effetti': 1443880972, 'pause': 624875, 'cicli_pausa': 19371125, 'lotti': 1250000, 'letture_n1': 125, 'vcycle': 625000, 'scambio_max': 0, 'pausa_max': 31}
 firmware: {'testo': 'ok\n', 'fine': 3331305460, 'cicli': 621533}; fase 1: {'testo': 'ok\n', 'fine': 3331305460, 'cicli': 621533}: uguale

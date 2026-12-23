@@ -23,7 +23,7 @@ minuti() { echo $(( ($(date +%s)-T0)/60 )); }
 copia() { [ -r "$1" ] && head -n "$3" "$1" | cut -c1-250 | sed "s/^/FNX|$2|/" | tee -a $LOG >> $CON; }
 fine() { # $1 = esito; riga di controllo: quante righe FNX sono uscite e quante di errore (raccogli.sh le conta)
   local r e; r=$(grep -c '^FNX|' $LOG); e=$(grep -c '^FNX|ERRORE' $LOG)
-  dice "FINE|$(minuti)min|$1|righe=$((r+1))|errori=$e"
+  dice "FINE|$(minuti)min|$1|righe=$((r+1))|errori=$e|impronta=$(grep -a '^FNX|' $LOG | LC_ALL=C tr -s '\t ' ' ' | LC_ALL=C sed 's/[^ -~]//g; s/ *$//' | tr -d '\n' | md5sum | cut -c1-12)"
   exit 0; }   # resta accesa fino al tetto: i freni dello user-data sono già programmati
 dice "INIZIO|$(date -u +%FT%TZ)|$(curl -sf -m 2 http://169.254.169.254/latest/meta-data/instance-type 2>/dev/null || echo ?)|commit=${FNX_SHA:0:12}|$(nproc) cpu|$(free -g | awk '/^Mem:/{print $2}') GB"
 
@@ -108,7 +108,7 @@ if [ "$LFS" != 0 ] || [ "$LFS_TOT" = 0 ]; then
 timeout -k 1m ${CL_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; export PATH='$D/bin':\$PATH; cd '$A/hdk/cl/examples' && python3 create_new_cl.py --new_cl_name fnx_cl_f2" > $D/cl.log 2>&1
 [ -f $CL/design/fnx_cl_f2.sv ] && [ -f $CL/build/scripts/aws_build_dcp_from_cl.py ] \
   || { dice "ERRORE|cl|create_new_cl.py non ha creato la cartella: $(tail -1 $D/cl.log | cut -c1-150)"; fine cl; }
-for f in fnx4_alu.sv fnx4_anello.sv fnx4_consegna.sv fnx4_core.sv fnx4_macchina.sv fnx4_passo.sv fnx4_per_cl.sv fnx4_raccolta.sv fnx_cl.sv fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_nodo.sv rf_diviso_rete256_lutram.v; do
+for f in fnx4_alu.sv fnx4_anello.sv fnx4_cl.sv fnx4_consegna.sv fnx4_core.sv fnx4_macchina.sv fnx4_passo.sv fnx4_per_cl.sv fnx4_raccolta.sv fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_nodo.sv rf_diviso_rete256_lutram.v; do
   cp $D/file/$f $CL/design/ || { dice "ERRORE|cl|copia di $f"; fine cl; }
 done
 dice "cl|$CL|design: $(cd $CL/design && ls | tr '\n' ' ')|$(minuti)min"
@@ -133,7 +133,7 @@ if true; then
   FATTI=$(for s in post_synth post_link post_opt post_place post_phys_opt post_route post_route.VIOLATED; do [ -f $K/fnx_cl_f2.fnx.$s.dcp ] && printf '%s ' $s; done)
   B=codice_$rc; [ $rc = 124 ] || [ $rc = 137 ] && B=tempo_scaduto
   dice "build|$B|$(minuti)min|dcp: ${FATTI:-nessuno}"
-  copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $CL/build/scripts/fnx.vivado.log 2>/dev/null | awk '/^ERROR|\[(Route|Place) /{print; next} {r[n++] = $0} END {for (i = 0; i < n; i++) print r[i]}') build_errore 15
+  copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $CL/build/scripts/fnx.vivado.log 2>/dev/null | awk '/^ERROR/{print; next} /\[(Route|Place) /{a[m++] = $0; next} {r[n++] = $0} END {for (i = 0; i < m; i++) print a[i]; for (i = 0; i < n; i++) print r[i]}') build_errore 15
   [ $rc = 0 ] || copia <(tail -n 15 $D/build.log) build_uscita 15
 fi
 

@@ -10,4 +10,4 @@ lab/rtl-fpga/core-v4/rtl/fnx4_consegna.sv
 lab/rtl-fpga/core-v4/rtl/fnx4_macchina.sv
 lab/rtl-fpga/core-v4-shell/rtl/fnx4_anello.sv
 lab/rtl-fpga/core-v4-shell/rtl/fnx4_per_cl.sv
-lab/rtl-fpga/fase3/rtl/fnx_cl.sv
+lab/rtl-fpga/core-v4-shell/rtl/fnx4_cl.sv

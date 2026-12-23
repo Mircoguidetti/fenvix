@@ -4,7 +4,7 @@ core possono stare, e se una catena di logica è troppo lunga (tempi_yosys.py), 
 Ogni pezzo da solo, con le porte libere (niente viene tolto), poi la somma per 64 core. Il core di oggi si rifà con lo stesso
 lettore (`read_slang`). Controllo per un'altra strada: la CL intera 2 x 2 contro la somma dei suoi pezzi 2 x 2.
 
-Uso: python3 stima_yosys.py [--processi 3]      (scrive risultati/stima-yosys.txt; circa 5 minuti)
+Uso: python3 stima_yosys.py [--processi 3]      (scrive risultati/stima-yosys.txt; circa 6 minuti; rc 1 se qualcosa è oltre i limiti)
 """
 import argparse
 import multiprocessing
@@ -28,6 +28,7 @@ OGGI = ['lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v', 'lab/
 VOCI = ('LUT', 'LUTRAM', 'SRL', 'FF', 'BRAM36', 'DSP')
 LUT_CHIP, BRAM_CHIP, BRAM_LIBERE = 1303680, 2016, 1680     # BRAM libere con la shell: CONFRONTO-D4.md; per le LUT si suppone la stessa parte (STIMATO)
 SOGLIA = 0.90
+LIVELLI_COPIA = 3                                           # logica prima del filo che va a tutti i core
 # quanto può essere più lento del core di oggi, con ogni filo: quello che ha solo la v4 deve stare nel 95 % della regola; gli altri nel 10 %
 TROPPO = {'solo_v4': 1 / 0.95, 'scambio': 1.10}
 # etichetta: (file, modulo, parametri, volte nella CL 8 x 8, volte nella CL 2 x 2)
@@ -52,15 +53,100 @@ def yosys(cart, comandi):
         raise RuntimeError(f'{comandi[:200]}\n{r.stdout[-1500:]}{r.stderr[-1500:]}')
 
 
+# registri di fnx4_macchina.sv che non sono di un core solo: se ne compare un altro, `core_di` deve sapere dove sta
+# (Yosys also gives this level the names of outputs of the central modules: j, stato, cr_v...)
+# One index only, two for the per-row arrays: a second index on any other name is a per-core array
+CORES = 4                                                   # in the 2 x 2 CL, the only one read whole
+CENTRALI = re.compile(r'u_m\.u_m4\.(d_\w+|m_\w+|e_avvio|q_\w+|g_porta\.r_\w+|g_risposta\.(a_\w+|b_(?!riga)\w+)|n_\w+|rnd|err|corsa|maschera|fermi|ha_fermata|r_rst|parola|(u_passo\.)?vcpl'
+                      r'|j|j_ap|j_ap_su|t|stato|fatti|atterra|partito_l)\[\d+\]'
+                      r'|u_m\.u_m4\.(e_riga|g_risposta\.b_riga)(\[\d+\]){1,2}'
+                      r'|(u_m\.m_rd|h_rd|u_m\.o_stato)\[\d+\]')
+CORE_FILES = ('fnx4_macchina.sv', 'fnx4_core.sv', 'fnx_nodo.sv', 'rf_diviso_rete256_lutram.v')
+MACHINE_LEVEL = re.compile(r'u_m\.u_m4\.(?!u_|g_core\[)')     # by name too: Yosys gives register arrays the file of its own library
+
+
+def core_di(chi):
+    """il core (con il suo nodo e le sue copie dei segnali) in cui sta un registro della CL, o None. L'uscita di un nodo ha anche il nome
+    dell'ingresso di quello accanto: vale il nodo da cui esce. Si ferma se il posto non è chiaro: un registro di core preso per centrale
+    nasconderebbe un filo largo. (12 unnamed registers of the 2 x 2 CL do sit in a core: `larghi` counts them apart; put back in their core by hand,
+    in review round 13, they changed nothing.)"""
+    nomi = (chi[0], *chi[1])
+    n = {int(x) for nome in nomi for x in re.findall(r'(?:g_core\[|\be_core\[)(\d+)\]', nome)}
+    n |= {CORES - 1 - int(x) // 64 for nome in nomi for x in re.findall(r'^u_m\.u_m4\.c_rd\[(\d+)\]$', nome)}     # r_rd of every core; core 0 is on top
+    if len(n) > 1:
+        n = {int(x) for nome in nomi for x in re.findall(r'g_core\[(\d+)\]\.u_nodo\.o[xy]_', nome)}
+        assert len(n) == 1, f'in che core sta {chi}?'
+    suspect = bool(chi[1]) and (chi[2] in CORE_FILES or bool(MACHINE_LEVEL.match(chi[1][0])))
+    assert n or not suspect or CENTRALI.fullmatch(chi[1][0]), f'sta in un core? {chi}'
+    return n.pop() if n else None
+
+
+def e_copia(chi):
+    return any(re.match(r'u_m\.u_m4\.g_core\[\d+\]\.(k_|g_porta\.r_)', x) for x in chi[1])
+
+
+def sintetizza(cart, file, modulo, par, cambio=None):
+    """b.json e b.stat in `cart`; `cambio`: (file, testo, testo nuovo), per le prove."""
+    for f in file:
+        shutil.copy(os.path.join(RADICE, f), cart)
+    if cambio:
+        f, vero, falso = cambio
+        testo = open(os.path.join(cart, f)).read()
+        assert testo.count(vero) == 1, (f, vero, testo.count(vero))
+        with open(os.path.join(cart, f), 'w') as g:
+            g.write(testo.replace(vero, falso))
+    # due processi: in uno solo, dopo read_slang, la sintesi a volte finisce prima di scrivere il conto
+    yosys(cart, f'read_slang --threads 1 --top {modulo} {par} {" ".join(os.path.basename(f) for f in file)}; write_rtlil a.il')
+    # `keep` sta sui fili: Yosys lo guarda sulle celle, e senza unirebbe le copie dei registri che Vivado tiene separate
+    yosys(cart, f'read_rtlil a.il; select -set k t:$*ff* a:keep %ci1 %i; setattr -set keep 1 @k; synth_xilinx -flatten -family xcup -top {modulo}; tee -q -o b.stat stat; write_json b.json')
+
+
+def larghi(cart, r):
+    return tempi_yosys.larghi(r, core_di, e_copia, set(range(4)), tempi_yosys.ingressi(os.path.join(cart, 'b.json'), 'fnx_cl'))
+
+
+# fili larghi messi apposta: (file, testo, testo nuovo), in che elenco deve uscire (0 andata, 1 ritorno, 4 ingressi) e come finisce il suo nome
+APPOSTA = {
+    'reset del top ai core': (('fnx4_per_cl.sv', '.clk(clk), .rst(m_rst), .h_req(v_req)', '.clk(clk), .rst(rst), .h_req(v_req)'), 4, 'rst_n'),
+    'un registro della macchina in tutti i nodi': (('fnx4_macchina.sv', '.clk(clk), .attivo(k_attivo),', '.clk(clk), .attivo(k_attivo && !ha_fermata),'), 0, '.ha_fermata'),
+    'un registro della macchina in tutti i core': (('fnx4_macchina.sv', '.rnd(k_rnd), .h_v', '.rnd(rnd), .h_v'), 0, '.rnd'),
+    'errori di tutti i core in un registro': (('fnx4_macchina.sv', 'for (int y = 0; y < NY; y++) e_tutti |= e_riga[y];', 'for (int n = 0; n < N; n++) e_tutti |= e_core[n];'), 1, '.err'),
+    'letture di tutti i core in un registro': (('fnx4_macchina.sv', 'for (int y = 0; y < NY; y++) somma |= b_riga[y];', 'for (int n = 0; n < N; n++) somma |= c_rd[n];'), 1, 'm_rd'),
+}
+
+
+def check_guard():
+    """`core_di` must stop on a per-core register it does not know, whatever file Yosys gives it."""
+    library = '/share/xilinx/ff_map.v'
+    for name, file in (('u_m.u_m4.c_err[2][1]', library), ('u_m.u_m4.c_err[2][1]', 'fnx4_macchina.sv'), ('u_m.u_m4.d_err[2][1]', library),
+                       ('u_m.u_m4.e_x[1][3]', library), ('u_m.z[1]', 'fnx4_core.sv')):
+        try:
+            core_di(('$x', (name,), file))
+        except AssertionError:
+            continue
+        raise RuntimeError(f'core_di accepts the unknown register {name} from {file}')
+    for name, core in (('u_m.u_m4.c_rd[0]', 3), ('u_m.u_m4.c_rd[255]', 0), ('u_m.u_m4.c_rd[100]', 2), ('u_m.u_m4.g_core[2].k_rnd[0]', 2), ('u_m.u_m4.e_core[1][3]', 1),
+                       ('u_m.u_m4.d_x[3]', None), ('u_m.u_m4.e_riga[1][3]', None)):
+        if core_di(('$x', (name,), 'fnx4_macchina.sv')) != core:
+            raise RuntimeError(f'core_di puts {name} in the wrong place')
+
+
+def prova_larghi(nome):
+    cambio, dove, atteso = APPOSTA[nome]
+    cart = tempfile.mkdtemp(prefix='stima-yosys-')
+    try:
+        sintetizza(cart, V4, 'fnx_cl', '-GNX=2 -GNY=2 -GW=64 -GL=4', cambio)
+        trovati = larghi(cart, tempi_yosys.rete(os.path.join(cart, 'b.json'), 'fnx_cl'))[dove]
+    finally:
+        shutil.rmtree(cart, ignore_errors=True)
+    return nome, any(x.endswith(atteso) for x in trovati), trovati
+
+
 def pezzo(nome):
     t0, (file, modulo, par, *_) = time.time(), PEZZI[nome]
     cart = tempfile.mkdtemp(prefix='stima-yosys-')
     try:
-        for f in file:
-            shutil.copy(os.path.join(RADICE, f), cart)
-        # due processi: in uno solo, dopo read_slang, la sintesi a volte finisce prima di scrivere il conto
-        yosys(cart, f'read_slang --threads 1 --top {modulo} {par} {" ".join(os.path.basename(f) for f in file)}; write_rtlil a.il')
-        yosys(cart, f'read_rtlil a.il; synth_xilinx -flatten -family xcup -top {modulo}; tee -q -o b.stat stat; write_json b.json')
+        sintetizza(cart, file, modulo, par)
         r = tempi_yosys.rete(os.path.join(cart, 'b.json'), modulo)
         tempi = [tempi_yosys.peggiori(r, filo).get('') for filo in tempi_yosys.FILI]
         if modulo == 'fnx_cl':                                  # la CL intera: il peggiore di ogni classe della regola
@@ -68,7 +154,8 @@ def pezzo(nome):
             dove = tempi_yosys.pezzo_di(r, [(n.removeprefix(p.PREF), m, s) for n, m, s in p.registri()], p.atteso, p.TABELLA)
             tempi += [tempi_yosys.peggiori(r, filo, dove, p.classe) for filo in tempi_yosys.FILI]
             ignoti = sum(x == 'altro' for x in dove.visti.values())
-            assert ignoti < len(dove.visti) / 100, f'{ignoti} registri di {len(dove.visti)} senza pezzo'
+            assert ignoti < len(dove.visti) / 100, f'{ignoti} registri di {len(dove.visti)} senza pezzo: {[tempi_yosys.detto(k) for k, x in dove.visti.items() if x == "altro"][:12]}'
+            tempi.append(larghi(cart, r))
         c = {b: int(a) for a, b in re.findall(r'^ +(\d+) +([A-Z][A-Z0-9_]+)$', open(os.path.join(cart, 'b.stat')).read(), re.M)}
     finally:
         shutil.rmtree(cart, ignore_errors=True)
@@ -86,7 +173,15 @@ def pezzo(nome):
 if __name__ == '__main__':
     a = argparse.ArgumentParser()
     a.add_argument('--processi', type=int, default=3)
+    a.add_argument('--prova-larghi', action='store_true', help='mette dei fili larghi apposta: la ricerca deve trovarli')
     a = a.parse_args()
+    check_guard()
+    if a.prova_larghi:
+        with multiprocessing.get_context('fork').Pool(a.processi) as pool:
+            esiti = pool.map(prova_larghi, APPOSTA, chunksize=1)
+        for nome, trovato, elenco in esiti:
+            print(f'{"trovato" if trovato else "NON TROVATO"}: {nome} ({", ".join(elenco) or "niente"})')
+        sys.exit(not all(x[1] for x in esiti))
     ordine = sorted(PEZZI, key=lambda n: ('intera' not in n, '8 x 8' not in n))
     with multiprocessing.get_context('fork').Pool(a.processi) as pool:
         ris = {n: (v, s, t) for n, v, t, s in pool.imap_unordered(pezzo, ordine, chunksize=1)}
@@ -126,9 +221,22 @@ if __name__ == '__main__':
                      f'{n:18s}  tutti i percorsi entrano da un altro pezzo: vedi la CL intera')
     righe += ['', f'{"classe, CL 2 x 2":18s}{capo}  livelli  da -> a']
     for c in ('solo_v4', 'scambio', 'oggi', 'host', 'prova'):
-        righe.append(riga_tempi(c, [x[c] for x in ris['CL intera 2 x 2'][2][3:]], TROPPO.get(c, 99)))
+        righe.append(riga_tempi(c, [x[c] for x in ris['CL intera 2 x 2'][2][3:6]], TROPPO.get(c, 99)))
     righe += [f'TROPPO LENTI: {", ".join(lente)}' if lente else 'niente oltre i limiti']
+    andata, ritorno, lunga, senza, entra = ris['CL intera 2 x 2'][2][6]
+    # la tabella dell'ALU e i contatori di un core si leggono con la stessa logica in tutti i core, sugli stessi indirizzi: Yosys ne fa una
+    # copia sola, presa dal registro di un core. Nel codice ognuno usa il suo, e in Vivado `keep` sta sul segnale
+    uniti = [x for x in andata if re.fullmatch(r'u_m\.u_m4\.g_core\[\d+\]\.g_porta\.r_addr', x)]
+    andata = [x for x in andata if x not in uniti]
+    male = bool(andata or ritorno or entra or lunga[0] > LIVELLI_COPIA)
+    righe += ['', f'# Fili larghi: registri collegati a tutti i core, senza un altro registro in mezzo ({senza} registri senza nome non guardati)',
+              f'da un registro a tutti i core: {", ".join(andata) or "nessuno"}', f'da tutti i core a un registro: {", ".join(ritorno) or "nessuno"}',
+              f'da un ingresso della CL (il reset, la shell) a tutti i core o alle loro copie: {", ".join(entra) or "nessuno"}',
+              f'da un registro alla copia di ogni core: {lunga[0]} livelli, da {lunga[1]} (al più {LIVELLI_COPIA})',
+              f'letture uguali unite da Yosys fra i core, non nel codice: {", ".join(uniti) or "nessuna"}',
+              'FILI LARGHI DA CORREGGERE' if male else 'nessun filo largo']
     os.makedirs(os.path.join(QUI, 'risultati'), exist_ok=True)
     with open(os.path.join(QUI, 'risultati', 'stima-yosys.txt'), 'w') as f:
         f.write('\n'.join(righe) + '\n')
     print('\n'.join(righe))
+    sys.exit(bool(lente or male or bram > SOGLIA * BRAM_LIBERE))

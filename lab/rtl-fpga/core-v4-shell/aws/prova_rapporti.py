@@ -21,6 +21,9 @@ import sys
 import tempfile
 
 QUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(QUI))
+import regola  # noqa: E402
+
 RADICE = os.path.normpath(os.path.join(QUI, '..', '..', '..', '..'))
 YOSYS = os.environ.get('FNX_YOSYS', '/home/claude/strumenti/venv-yosys/bin/yowasp-yosys')
 TCLSH = os.environ.get('FNX_TCLSH', '/home/claude/strumenti/inst-tcl/bin/tclsh8.6')
@@ -32,10 +35,13 @@ CORE = {**dict.fromkeys('im im_q im_primo im_ultimo im_vq pc c_n c_testa c_coda 
         **dict.fromkeys('mem mem_q'.split(), 'memoria'), **dict.fromkeys('cas cas_q'.split(), 'cassetta'),
         **dict.fromkeys('xf x_w x_r x_testa'.split(), 'coda'), **dict.fromkeys('inj_v inj_dst inj_rd inj_val'.split(), 'rete'),
         **dict.fromkeys('q_sp q_cas q_ctl plen rd_doppi'.split(), 'porta')}
-MACCHINA = {**dict.fromkeys('vcpl maschera corsa n_vcycle fermi ha_fermata n_agenda n_passi n_stato rnd q_max h_ack q_macch q_core q_reg'.split(), 'porta'),
-            'err': 'errori'}
-TABELLA = {'fnx_cl': 'ponte', 'fnx_macchina': 'anello', 'fnx4_anello': 'anello', 'fnx4_macchina': MACCHINA, 'fnx4_core': CORE, 'fnx4_alu': 'alu',
-           'fnx4_passo': collections.defaultdict(lambda: 'passo', stato='stato', pcnt='stato'), 'fnx4_raccolta': 'raccolta', 'fnx4_consegna': 'consegna',
+MACCHINA = {**dict.fromkeys('vcpl maschera corsa n_vcycle fermi ha_fermata n_agenda n_passi n_stato rnd k_rnd q_max q_ack q_macch q_reg'.split(), 'porta'),
+            **dict.fromkeys('err e_core e_riga r_rst'.split(), 'errori'), **dict.fromkeys('k_attivo k_prep_inizio k_prep_fine'.split(), 'stato'),
+            **dict.fromkeys('k_av k_fine k_j0'.split(), 'passo'),
+            **dict.fromkeys('d_req d_we d_avvio d_core d_addr d_wd r_req r_we r_avvio r_addr r_wd r_letto r_rd a_reg b_reg a_ack b_ack b_riga h_ack h_rd'.split(), 'ponte')}
+TABELLA = {'fnx_cl': 'ponte', 'fnx_macchina': {**dict.fromkeys('n_req n_we n_addr n_wd m_rst'.split(), 'ponte'), **dict.fromkeys('freno y_leggi y_scrivi y_quale y_wd z_leggi z_scrivi z_quale z_wd q_reg'.split(), 'anello')},
+            'fnx4_anello': 'anello', 'fnx4_macchina': MACCHINA, 'fnx4_core': CORE, 'fnx4_alu': 'alu',
+           'fnx4_passo': collections.defaultdict(lambda: 'passo', stato='stato', pcnt='stato', attivo='stato', quasi='stato'), 'fnx4_raccolta': 'raccolta', 'fnx4_consegna': 'consegna',
            'fnx_nodo': 'rete', 'rf_diviso_rete256_lutram': 'banco', 'copia_bram_256': 'banco', 'copia_lr_256': 'banco'}
 DA_V4, A_V4 = {'passo', 'cassetta', 'coda', 'altro'}, {'stato', 'passo', 'emissione', 'cassetta', 'coda', 'altro'}
 CONTANO = ('solo_v4', 'oggi', 'scambio')
@@ -119,9 +125,9 @@ set LIMITE 500
 rename concat concat_vero
 proc concat {args} { foreach a $args { if {[llength $a] > 500 && $::LIMITE != 0} { error "\[Common 17-736\] raccolta di [llength $a] oggetti" } }; return [concat_vero {*}$args] }
 proc get_pblocks {args} { return pblock_CL }
-proc get_clocks {args} { return clk_main_a0 }
+proc get_clocks {args} { if {$::GUASTO eq {clock}} { error finto }; if {$::GUASTO eq {no clock}} { return {} }; return clk_main_a0 }
 proc report_utilization {args} { set fd [open [lindex $args end] w]; puts $fd "| finto |"; close $fd }
-proc report_timing_summary {args} { set fd [open [lindex $args end] w]; puts $fd finto; close $fd }
+proc report_timing_summary {args} { if {$::GUASTO eq {tempi}} { error finto }; set fd [open [lindex $args end] w]; puts $fd finto; close $fd }
 proc get_cells {args} { global REF
   if {[lsearch $args -quiet] >= 0} { error "get_cells con -quiet: un errore non si vedrebbe" }
   set tipi {}; foreach x [split [string map {|| @} [lindex $args [expr {[lsearch $args -filter] + 1}]]] @] { lappend tipi [lindex $x 2] }
@@ -228,6 +234,37 @@ def controlla(righe, pezzo, percorsi, falliti=(), circuito='post_route: collegat
     return regola[1].removesuffix('|' + circuito)
 
 
+def ended(lines):
+    """how regola.py reads the end of this run, after the filter of raccogli.sh (None: the numbers decide)"""
+    with open(os.path.join(QUI, 'raccogli.sh')) as f:
+        keep = next(x for x in f if x.startswith('righe() {'))
+    with open(os.path.join(QUI, 'sulla_macchina.sh')) as f:
+        script = f.read()
+    says = script[script.index('dice() {'):script.index('dice "INIZIO|')]
+    with tempfile.TemporaryDirectory() as d:
+        with open(os.path.join(d, 'log'), 'w') as f:
+            f.write('\n'.join([x[:300] for x in lines if x.startswith('FNX|')] + ['FNX|nota|caffè \\ $x "y" \'z\'  doppio', '']))
+        env = {**os.environ, 'W': d, 'LOG': f'{d}/log', 'CON': f'{d}/last', 'T0': '0'}
+        subprocess.run(['bash', '-c', says + 'fine build=codice_0'], env=env, check=True)
+        with open(f'{d}/log') as f, open(f'{d}/last') as g:
+            log = f.read()
+            assert log.endswith(g.read()) and '|impronta=' in log
+        # what a serial console does: other lines in the middle, a prefix, CR at the end, a broken accent
+        with open(f'{d}/console-x.txt', 'wb') as f:
+            f.write(b'\r\n'.join([b'[   12.3] boot', *(b'[   99.9] ' * (i % 2) + x for i, x in enumerate(log.encode().replace('è'.encode(), b'\xc3').splitlines())), b'login: ']))
+        printed = subprocess.run(['bash', '-c', keep + 'righe x'], env=env, capture_output=True, check=True).stdout.decode(errors='replace')
+    try:
+        verdict = regola.read_run(printed)[0]
+        k = len(printed) // 2                                   # one character less, anywhere: refused
+        try:
+            regola.read_run(printed[:k].rstrip()[:-1] + printed[k:])
+        except regola.Unreadable:
+            return verdict
+        raise AssertionError('a damaged line was accepted')
+    except regola.Unreadable:
+        return 'unreadable'
+
+
 def main():
     regs = registri()
     pezzo = celle(regs)
@@ -268,23 +305,34 @@ def main():
     assert len(esiti) == 6
     print(f'percorsi: 6 disegni a caso, {len(percorsi)} percorsi ciascuno: S, C, i peggiori di ogni pezzo e i conti sono quelli ricalcolati')
 
+    assert ended(righe) is None
+
     # 3. i casi storti (con l'ultimo disegno)
     righe = corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route.VIOLATED', 'post_place'), rotti=('post_route.VIOLATED',))
     assert 'FNX|tempi|post_place' in righe and any('non_aperto|post_route.VIOLATED' in x for x in righe)
     controlla(righe, pezzo, percorsi, circuito='post_place: collegato tutto')
+    assert ended(righe) == 'SENZA NUMERI'                      # numbers of a circuit that is only placed
     # circuito non collegato, con errori, o stato che non si legge: la riga della regola lo dice
     for strade, detto in (('0 0', 'NON COLLEGATO TUTTO, numeri solo indicativi'), ('1 1', 'NON COLLEGATO TUTTO, numeri solo indicativi'),
-                          ('? ?', 'INSTRADAMENTO NON LETTO, guardare le righe FNX|instradamento'), ('errore', 'INSTRADAMENTO NON LETTO, guardare le righe FNX|instradamento')):
+                          ('? ?', 'INSTRADAMENTO NON LETTO, guardare le righe instradamento'), ('errore', 'INSTRADAMENTO NON LETTO, guardare le righe instradamento')):
         righe = corri(cell, percorsi, strade=strade)
         controlla(righe, pezzo, percorsi, circuito='post_route: ' + detto)
+        assert ended(righe) == ('NON RIESCE' if detto.startswith('NON') else 'unreadable'), strade
         assert strade == 'errore' or 'FNX|instradamento|# of routable nets : 37433 :' in righe, righe[:8]
     righe = corri(cell, percorsi, dcp=())
-    assert any('nessun DCP' in x for x in righe) and not any('regola' in x for x in righe)
+    assert any('nessun DCP' in x for x in righe) and not any('regola' in x for x in righe) and ended(righe) == 'SENZA NUMERI'
     # una ricerca che fallisce: si vede nel conto degli errori, e resta quello che dicono i 20.000 arrivi
     primo = next(n for n in cell if pezzo[n] == 'consegna')
     righe = corri(cell, percorsi, guasto=primo.replace('[', '\\[').replace(']', '\\]'))
     assert sum('rapporti_errore' in x for x in righe) == 2, [x for x in righe if 'errore' in x]
-    assert controlla(righe, pezzo, percorsi, falliti=('consegna',)).endswith('errori=2')
+    assert controlla(righe, pezzo, percorsi, falliti=('consegna',)).endswith('errori=2') and ended(righe) == 'unreadable'
+    # an error in a report that the rule does not use is said and does not count; without the clock the first way is missing, and that counts
+    for broken, reads in (('tempi', None), ('clock', 'unreadable'), ('no clock', 'unreadable')):
+        righe = corri(cell, percorsi, guasto=broken)
+        assert any('rapporti_errore' in x or 'clock assente' in x for x in righe) and ended(righe) == reads, broken
+    ring = next(n for n in cell if pezzo[n] == 'anello')
+    righe = corri(cell, percorsi, guasto=ring.replace('[', '\\[').replace(']', '\\]'))
+    assert any('rapporti_errore|prova ' in x for x in righe) and righe[-2].endswith('errori=0|post_route: collegato tutto') and ended(righe) is None, righe[-4:]
     # registro sconosciuto: conta come solo v4 e si dice il nome
     n = PREF + 'u_m/u_m4/u_nuovo/x_reg[0]'
     p2, per2 = {**pezzo, n: 'altro'}, percorsi + [(per['banco'][0] + '/C', n + '/D', -9.0), (n + '/C', per['banco'][1] + '/D', -8.5)]
@@ -299,10 +347,10 @@ def main():
     controlla(righe, p2, per2, falliti=('stadi',))
     # il tempo finisce dopo poche ricerche: la prima riga della regola c'è già
     righe = corri(cell, percorsi, tempo=6)
-    assert sum(x.startswith('FNX|regola|dai 20.000') for x in righe) == 1 and not any('finale' in x for x in righe)
+    assert sum(x.startswith('FNX|regola|dai 20.000') for x in righe) == 1 and not any('finale' in x for x in righe) and ended(righe) == 'unreadable'
     # manca una classe
     righe = corri(cell, [x for x in percorsi if classe(pezzo[x[0][:-2]], pezzo[x[1][:-2]]) != 'scambio'])
-    assert any('manca la classe scambio' in x for x in righe)
+    assert any('manca la classe scambio' in x for x in righe) and ended(righe) == 'unreadable'
     print('casi storti: circuito non collegato, DCP rotto e mancante, ricerca fallita, registro sconosciuto, partenza da un DSP, tempo finito, classe vuota: tutti detti nelle righe')
 
 

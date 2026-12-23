@@ -7,6 +7,7 @@ stessa parola della fermata. `confronta()` legge tutto lo stato della FPGA 0 con
 import ctypes
 import fcntl
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -34,7 +35,8 @@ class DifferenzaCL(Exception):
 
 def sorgenti():
     out = [os.path.join(RADICE, x.strip()) for x in open(os.path.join(QUI, '..', 'sorgenti.txt')) if x.strip() and x[0] != '#']
-    return [os.path.join(MIO_RTL, os.path.basename(x)) if os.path.dirname(x).endswith('core-v4-shell/rtl') else x for x in out]
+    mio = lambda x: os.path.join(MIO_RTL, os.path.basename(x))  # la copia con il guasto ha anche il file del core cambiato
+    return [mio(x) if os.path.dirname(x).endswith('core-v4-shell/rtl') or os.path.exists(mio(x)) else x for x in out]
 
 
 def _con_fila(percorso, fila):
@@ -89,21 +91,32 @@ def libreria(NX, NY, L, W, senza_mem=0, fila=5):
     return so
 
 
-def anello(seme, cicli):
-    """l'anello da solo, con righe e crediti a caso (banco_anello.cpp): (righe, righe per l'host, crediti, cicli con la fila
-    delle righe piena, cicli con quella dei crediti piena)."""
-    sv, cpp = os.path.join(MIO_RTL, 'fnx4_anello.sv'), os.path.join(QUI, 'banco_anello.cpp')
-    dove = os.path.join(CARTELLA, f'anello-{motore4.sha(sv, cpp)}')
+def _da_solo(nome, sv, cpp, modulo, par, seme, cicli):
+    """costruisce una volta un banco in C++ con dentro solo `modulo` e lo lancia: i conti che stampa, o l'errore."""
+    cpp = os.path.join(QUI, cpp)
+    dove = os.path.join(CARTELLA, f'{nome}-{motore4.sha(*sv, cpp)}')
     os.makedirs(dove, exist_ok=True)
-    prog = os.path.join(dove, 'Vfnx4_anello')
+    prog = os.path.join(dove, f'V{modulo}')
     with open(os.path.join(dove, 'lucchetto'), 'w') as f:
         fcntl.flock(f, fcntl.LOCK_EX)
         if not os.path.exists(prog):
-            _esegui(['verilator', '--cc', '--exe', '--build', '--Mdir', dove, '--top-module', 'fnx4_anello', '-Wno-fatal', '--x-initial', 'unique', sv, cpp])
+            _esegui(['verilator', '--cc', '--exe', '--build', '-j', '2', '--Mdir', dove, '--top-module', modulo, '-Wno-fatal', '--x-assign', 'unique', '--x-initial', 'unique', *par, *sv, cpp])
     r = subprocess.run([prog, str(seme), str(cicli)], capture_output=True, text=True)
     if r.returncode:
-        raise DifferenzaCL(f'anello da solo: {r.stdout.strip()}')
-    return [int(x) for x in r.stdout.split()]
+        raise DifferenzaCL(f'{nome} da solo: {r.stdout.strip()}')
+    return [int(x) for x in re.findall(r'\d+', r.stdout)]
+
+
+def anello(seme, cicli):
+    """l'anello da solo, con righe e crediti a caso (banco_anello.cpp): (righe, righe per l'host, crediti, cicli con la fila
+    delle righe piena, cicli con quella dei crediti piena)."""
+    return _da_solo('anello', [os.path.join(MIO_RTL, 'fnx4_anello.sv')], 'banco_anello.cpp', 'fnx4_anello', [], seme, cicli)
+
+
+def porta(seme, cicli):
+    """la porta dell'host da sola, con un core (banco_porta.cpp): (letture, avvii, comandi dopo l'avvio rifiutati, presi, reset)."""
+    sv = [os.path.join(CORE4, 'rtl', 'fnx4.vlt'), *(x for x in sorgenti() if not x.endswith('fnx4_cl.sv'))]
+    return _da_solo('porta', sv, 'banco_porta.cpp', 'fnx_macchina', ['-GNX=1', '-GNY=1', '-GL=4', '-GW=64'], seme, cicli)
 
 
 class CL:

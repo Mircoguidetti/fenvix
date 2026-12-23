@@ -112,6 +112,15 @@ caricatore, non il compilatore: il contratto e il lotto non cambiano. Per la rac
 - **Righe in uscita e in arrivo:** 512 bit con a fianco lotto, corsa, k, numero di riga e "ultima". **Crediti:** un lotto per
   volta nei due versi. Come queste informazioni entrano nei byte di una riga lo decide il lavoro sulla shell.
 
+- **Dal 23/12: nessun registro della macchina arriva dentro tutti i core, e nessuno dipende da tutti** (`fnx4_macchina.sv`, `fnx4_passo.sv`). I core sono sparsi su tutto il chip: un filo così decide il clock, come nel core di oggi
+  (112,9 MHz, `CONFRONTO-D4.md` §5). Ogni core ha la sua copia, in un registro, di quello che riceve: motore non fermo, preparazione, avanza, fine del periodo, `Rnd`, bit basso di j. I cicli sono gli stessi, perché la copia prende il
+  valore che il registro del passo sta per prendere (`…_d`). Gli errori tornano con un registro per core e uno per riga. Tre cose si vedono da fuori:
+  - il motore risulta fermo un ciclo dopo (il passo è già fermo, i core lo sanno il ciclo dopo; in mezzo `o_stato` dice ancora "scolo");
+  - gli errori dei core si accendono 2 cicli dopo;
+  - la preparazione deve durare almeno 3 cicli (`NPREP`; sono 4).
+- **`HR`: registri sulla porta dell'host.** Con `HR = 0` la macchina risponde il ciclo dopo, come sempre: è quella delle prove del core. Con `HR = 1`, per la CL vera, ci sono due registri all'andata (il secondo è di ogni core) e tre al ritorno
+  (core, riga, uscita): risponde 6 cicli dopo. La provano le prove della CL (`core-v4-shell/prove_cl4.py` e `guasti_cl4.py`).
+
 ### 2.6 Cosa si prepara per V = 2
 Raccolta e consegna restano quasi uguali. Mancano: il bit `u` (uno spegnimento nel primo periodo), la seconda raccolta per
 lotto, la chiusura di j − 1 invece di j, l'apertura della fermata (k + V − 2 nella consegna), e lo scolo: con V = 2 non aspetta i
@@ -193,6 +202,10 @@ Non si comincia in questo lavoro: tocca al coordinatore decidere quando.
 
 ## 5. Cosa resta fuori
 V = 2; il compilatore v4; il DMA fra FPGA e la shell; la sintesi; il runtime dell'host in C (qui il caricatore è in Python).
+
+**Un difetto piccolo da correggere con il prossimo cambio del core** (trovato il 23/12 da un revisore; c'era già il 22/12): dopo una corsa con zero passi di raccolta, se l'host carica un altro programma senza fare il reset, la raccolta
+può partire appena si scrive `n_passi`, a motore fermo e con le tabelle vecchie, e mandare righe che nessuno ha chiesto (`fnx4_raccolta.sv`, `rel`). Per ora: un reset prima di ogni caricamento. Correzione: `rel` e `ta` a zero quando
+`n_passi` è zero, con una prova. Non cambia la sintesi di prova.
 
 ## 6. Stima
 

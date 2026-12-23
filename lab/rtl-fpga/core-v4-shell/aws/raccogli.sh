@@ -14,13 +14,20 @@ ETI=fnx-prova; VAL=core-v4-sintesi
 TT=$(mktemp)
 if [ -n "${FNX_LOCALE:-}" ]; then cp "$FNX_LOCALE/lab/rtl-fpga/core-v4-shell/aws/tetto.sh" $TT   # solo per le prove su questa macchina
 else curl -fsSL "https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:?manca FNX_SHA (export FNX_SHA=<commit>)}/lab/rtl-fpga/core-v4-shell/aws/tetto.sh" -o $TT; fi
-for v in TETTO_MIN AVVIO_MIN LIMITE_MIN; do grep -qE "^$v=[0-9]+$" $TT || { echo "ERRORE: tetto.sh illeggibile ($v)"; exit 1; }; done
+for v in TETTO_MIN AVVIO_MIN LIMITE_MIN; do grep -qE "^$v=[0-9]+$" $TT || { echo "ERRORE: tetto.sh non scaricato o illeggibile ($v). Rilancia questo comando fra 10 minuti:"; echo "export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash"; exit 1; }; done
 . $TT; rm -f $TT; MAI=$((AVVIO_MIN+5)); OLTRE=$((AVVIO_MIN+TETTO_MIN))
 # cartella e macchina dell'ultimo lancia.sh che ha acceso una macchina (istanza.txt)
-F=$(ls -t $HOME/fnx-v4-*/istanza.txt 2>/dev/null | head -1)
-if [ -n "$F" ]; then W=$(dirname $F); IDS=$(cat $F)
-else W=$HOME/fnx-v4-raccolta; mkdir -p $W
-  IDS=$(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL --query 'Reservations[].Instances[].InstanceId' --output text); fi
+for i in 1 2 3; do
+  L=$(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL --query 'Reservations[].Instances[].[LaunchTime,InstanceId,State.Name]' --output text) && break
+  L=errore; sleep ${FNX_ATTESA_S:-30}; done
+[ "$L" = errore ] && { echo "== ELENCO DELLE MACCHINE NON LETTO (errore di AWS): non tocco niente. Rilancia questo comando fra 10 minuti:"
+  echo "export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash"; exit 1; }
+IDS=$(sort <<<"$L" | awk '$2 ~ /^i-/{x = $2; if ($3 !~ /^(terminated|shutting-down)$/) on = $2} END {print on ? on : x}')   # one that is still on comes first
+if [ -n "$IDS" ]; then F=$(grep -lxF "$IDS" $HOME/fnx-v4-*/istanza.txt 2>/dev/null | head -1)
+  [ -n "$F" ] || { F=$HOME/fnx-v4-raccolta-$IDS/istanza.txt; mkdir -p ${F%/*}; echo "$IDS" > $F; }
+else F=$(ls -t $HOME/fnx-v4-*/istanza.txt 2>/dev/null | head -1); fi
+if [ -n "$F" ]; then W=$(dirname $F); IDS=$(cat $F); else W=$HOME; fi
+[ -n "$IDS" ] || echo "== AWS non elenca nessuna macchina di questa corsa e qui non c'è la sua cartella. Se il lancio è stato fatto da un'altra regione di CloudShell, si rilancia questo comando da lì. Se il lancio non ha mai scritto \"macchina: i-…\", non è partito niente e si può rifare; se no, non si rilancia la sintesi."
 echo "cartella: $W  macchine: ${IDS:-nessuna}"
 # stato della macchina; una macchina terminata da più di un'ora AWS non la conosce più (InvalidInstanceID.NotFound):
 # vale come terminata, così l'allarme si cancella e non si chiede di rilanciare per sempre
@@ -48,7 +55,7 @@ console() { # $1 macchina; salva la console se c'è ("None" o vuota: non più di
     printf '%s\n' "$c" > $W/console-$1.txt; LETTA=si
     # una riga FNX vuol dire che lo script è partito: lo si ricorda, anche se FNX|INIZIO esce poi dai 64 KB
     grep -qa 'FNX|' $W/console-$1.txt && touch $W/partita-$1; fi; }
-righe() { grep -a 'FNX|' $W/console-$1.txt 2>/dev/null | sed 's/^.*FNX|/FNX|/' | cut -c1-300; }
+righe() { LC_ALL=C grep -ao 'FNX|.*' $W/console-$1.txt 2>/dev/null | cut -c1-300; }
 for ID in $IDS; do
   LETTA=no   # diventa si se in questo giro AWS ha dato la console; se no resta quella di un raccogli.sh di prima
   ATTUALE=no # diventa si se in questo giro AWS ha dato la console di adesso (--latest)
@@ -75,8 +82,13 @@ for ID in $IDS; do
   if [ -z "$FORZA" ] && ! grep -qF 'FNX|FINE|' $W/console-$ID.txt 2>/dev/null && [ "$S" = running ]; then
     echo "== NON ANCORA FINITA (accesa da $MIN min). A che punto è:"
     righe $ID | grep -E 'FNX\|(INIZIO|kit|build_inizio|build_avanzamento|build|ERRORE)\|' | tail -12
-    if [ $MIN -ge $LIMITE_MIN ]; then echo "== Siamo oltre l'ora limite: rilancia raccogli.sh subito, e ancora appena finisce, fino a $OLTRE min dall'accensione."
-    else echo "== Rilancia raccogli.sh fra un'ora o due (ora limite: $LIMITE_MIN min dall'accensione, cioè fra $((LIMITE_MIN-MIN)) min)."; fi
+    NEXT=$((MIN + 90)); [ $NEXT -lt $PRESTO_MIN ] && NEXT=$PRESTO_MIN; [ $NEXT -gt $LIMITE_MIN ] && NEXT=$LIMITE_MIN
+    ora() { TZ=Europe/Rome date -d @$((T_L + $1*60)) '+%d/%m alle %H:%M'; }
+    if [ $LETTA = no ] && [ $MIN -lt $LIMITE_MIN ]; then echo "== AWS non dà la console, quindi non si sa se è finita: rilancia questo comando fra 10 minuti."
+    elif [ $MIN = 0 ]; then echo "== Ora di accensione non letta: rilancia questo comando fra 10 minuti."
+    elif [ $MIN -ge $LIMITE_MIN ]; then echo "== Siamo oltre l'ora limite: rilancia subito questo comando, finché non finisce."
+    else echo "== Rilancia questo comando il $(ora $NEXT). Ora limite: $(ora $LIMITE_MIN)."; fi
+    [ $MIN = 0 ] || [ $MIN -ge $TETTO_MIN ] || echo "Il $(ora $TETTO_MIN) la macchina si cancella da sola e le righe si perdono. Tutte le ore sono italiane."
     continue
   fi
   if [ "$S" = sconosciuto ]; then echo "== STATO NON LETTO (errore di AWS, o macchina cancellata da tempo): non tocco niente, rilancia raccogli.sh fra qualche minuto"
@@ -93,10 +105,13 @@ for ID in $IDS; do
       || echo "ATTENZIONE: allarme fnx-v4-$ID non cancellato (non costa nelle prime 10; si cancella da CloudWatch > Allarmi)"
   else echo "ATTENZIONE: terminazione NON confermata: allarme fnx-v4-$ID lasciato (la termina lui); rilancia raccogli.sh fra qualche minuto"; fi
   echo "== RIASSUNTO $ID (da incollare in chat)"
+  RC=$(righe $ID | sed -n 's/^FNX|INIZIO|.*|commit=\([0-9a-f]*\).*/\1/p' | head -1); C12=${FNX_SHA:-}; C12=${C12:0:12}
+  [ -n "$RC" ] && [ -n "$C12" ] && [[ "$RC" != "$C12"* && "$C12" != "$RC"* ]] && echo "ATTENZIONE: ALTRA CORSA: queste righe sono della corsa con commit $RC, non di quella con commit $C12" | tee $W/altra-$ID.txt || : > $W/altra-$ID.txt
+  { cat $W/altra-$ID.txt; righe $ID; } > $W/righe-$ID.txt; rm -f $W/altra-$ID.txt   # the file to download says it too
   VECCHIA=no; [ $LETTA = no ] && [ -s $W/console-$ID.txt ] && ! grep -qF 'FNX|FINE|' $W/console-$ID.txt && VECCHIA=si
   [ $VECCHIA = si ] && echo "ATTENZIONE: AWS non dà più la console: sotto ci sono solo le righe salvate da un raccogli.sh di prima ($(date -u -r $W/console-$ID.txt '+%d/%m %H:%M UTC')), quando la corsa era a metà; le righe della corsa dopo quell'ora sono perse"
   if [ -s $W/console-$ID.txt ]; then righe $ID   # tutte: le ultime sono i risultati
-  else echo "console non disponibile: la macchina era già cancellata e AWS non dà più la console, le righe della corsa sono perse"; fi
+  else echo "console non disponibile: la macchina era già cancellata e AWS non dà più la console, le righe della corsa sono perse. Se sono già state raccolte da un'altra regione di CloudShell, il file righe-$ID.txt è lì. Non si rilancia la sintesi"; fi
   # riga di controllo: la macchina scrive in FNX|FINE quante righe FNX ha emesso; se ne mancano, la console è troncata
   ATTESE=$(grep -a 'FNX|FINE|' $W/console-$ID.txt 2>/dev/null | sed -n 's/.*|righe=\([0-9]*\)|.*/\1/p' | tail -1)
   VISTE=$(righe $ID | wc -l)
@@ -106,7 +121,9 @@ for ID in $IDS; do
   elif [ -s $W/console-$ID.txt ]; then echo "CONTROLLO: riga FNX|FINE assente: la corsa non è arrivata alla fine"; fi
 done
 echo "== controllo finale"
-echo "macchine della corsa non terminate: $(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL Name=instance-state-name,Values=pending,running,stopping,stopped,shutting-down --query 'length(Reservations[].Instances[])' --output text)"
+N=$(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL Name=instance-state-name,Values=pending,running,stopping,stopped,shutting-down --query 'length(Reservations[].Instances[])' --output text)
+echo "macchine della corsa non terminate: ${N:-non letto}"
 echo "allarmi della corsa rimasti: $(aws cloudwatch describe-alarms --alarm-name-prefix fnx-v4- --query 'length(MetricAlarms)' --output text)"
 echo "dischi della corsa rimasti: $(aws ec2 describe-volumes --filters Name=tag:$ETI,Values=$VAL --query 'length(Volumes)' --output text)"
-echo "file completi in $W (scaricabili da Actions > Download file)"
+[ -z "$IDS" ] || echo "file completi in $W (scaricabili da Actions > Download file; per regola.py: righe-<macchina>.txt)"
+[ "$N" = 0 ] || { echo "== Una macchina è ancora accesa, o AWS non ha risposto. Il comando da rilanciare, sempre questo:"; echo "export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash"; }
