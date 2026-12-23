@@ -48,7 +48,9 @@
 #    prima del banco, devono dare le stesse righe (giro 15). Lo stesso chip/stella_spazio.v (`always @(* )` con uno
 #    spazio, poi un full_case) con banco/tb_stella_spazio.sv e chip/unita_dentro.sv (`timeunit` dentro il modulo) con
 #    banco/tb_unita.sv; chip/attributo_include/attributo_include.v (full_case solo da un include): genera.py si deve
-#    fermare (giro 16).
+#    fermare (giro 16). chip/attributo_tre.v (`(* keep, parallel_case, full_case = 1 *)`) con banco/tb_registro.sv:
+#    "2 tolti" e le righe del chip; chip/unico_tutti.sv (`unique case` con tutti i valori, senza `default`): genera.py
+#    non si ferma (giro 17).
 # 9) chip/bit_fuori.v (bit di un vettore letto e scritto con un indice che può uscire) e chip/unico.sv (`unique case`):
 #    il convertitore non dice niente, genera.py si deve fermare lo stesso (dall'albero di Verilator). chip/bit_dentro.v
 #    (indici variabili che non possono uscire) con banco/tb_bit.sv: genera.py non si ferma, gus uguale a rtl.
@@ -169,6 +171,8 @@ prima unita tu unita.sv tb_unita.sv
 prima spinta ud spinta.v tb_spinta.sv
 prima stella_spazio rc stella_spazio.v tb_stella_spazio.sv
 prima unita_dentro tu unita_dentro.sv tb_unita.sv
+prima attributo_tre rb attributo_tre.v tb_registro.sv
+"$PY" -I "$QUI/genera.py" --top ut --verilog "$QUI/chip/unico_tutti.sv" -o "$LAV/gen-unico_tutti" > "$LAV/genera-unico_tutti.log" 2>&1; rc_ut=$?
 "$PY" -I "$QUI/genera.py" --top rb --verilog "$QUI/chip/attributo_include/attributo_include.v" -o "$LAV/gen-attributo_include" \
   > "$LAV/genera-attributo_include.log" 2>&1; rc_ai=$?
 # shellcheck disable=SC2046
@@ -213,7 +217,8 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
   echo "reset_quattro: genera.py uscita $rc_r4, $(grep -m1 -o 'corsa "[^"]*", seme [0-9]*): ciclo [0-9]*' "$LAV/genera-reset_quattro.log")"
   echo "timer: genera.py uscita $rc_tm, $(grep -m1 -o 'corsa "[^"]*", seme [0-9]*): ciclo [0-9]*' "$LAV/genera-timer.log")"
   echo "trappola: genera.py uscita $rc_tr, $(grep -m1 -o 'corsa "[^"]*", seme [0-9]*): ciclo [0-9]*' "$LAV/genera-trappola.log")"
-  for n in registro_fisso unita spinta stella_spazio unita_dentro; do
+  echo "unico_tutti: genera.py uscita $rc_ut"
+  for n in registro_fisso unita spinta stella_spazio unita_dentro attributo_tre; do
     echo "$n: chip $(grep '^tb_' "$LAV/corsa-$n-rtl.log" | tr '\n' ' '); guscio $(grep '^tb_\|Vcycle' "$LAV/corsa-$n-gus.log" | tr '\n' ' ')"
   done
   echo "attributo_include: genera.py uscita $rc_ai, $(grep -o 'in un attributo che viene da un include[^:]*' "$LAV/genera-attributo_include.log")"
@@ -265,6 +270,9 @@ grep -q "niente che vada diverso" "$LAV/gen-bit_dentro/guscio_bd.txt" || esito=1
 [ "$rc_prima_stella_spazio" -eq 0 ] && grep -q 'tb_rc: q 5a p 3c' "$LAV/corsa-stella_spazio-rtl.log" \
   && grep -q 'che il simulatore ignora: 2 tolti' "$LAV/gen-stella_spazio/guscio_rc.txt" || esito=1
 [ "$rc_prima_unita_dentro" -eq 0 ] && grep -q 'guscio tu: 12 Vcycle' "$LAV/corsa-unita_dentro-gus.log" || esito=1
+[ "$rc_prima_attributo_tre" -eq 0 ] && grep -q 'tb_rb: dopo la scrittura di 04 q 00' "$LAV/corsa-attributo_tre-gus.log" \
+  && grep -q 'che il simulatore ignora: 2 tolti' "$LAV/gen-attributo_tre/guscio_rb.txt" || esito=1
+[ "$rc_ut" -eq 0 ] || esito=1
 [ "$rc_ai" -ne 0 ] && grep -q 'in un attributo che viene da un include o da una macro' "$LAV/genera-attributo_include.log" || esito=1
 [ "$rc_bcc" -ne 0 ] && grep -q "Verilator del confronto non si costruisce" "$LAV/genera-bl_corpo-confronto.log" || esito=1
 grep -q "NON FATTO, --senza-confronto" "$LAV/gen-bl_corpo/guscio_bl.txt" || esito=1

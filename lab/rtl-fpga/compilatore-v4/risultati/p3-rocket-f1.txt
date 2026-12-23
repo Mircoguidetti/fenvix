@@ -1,0 +1,6 @@
+fronte: parole lette 0, non lette 0, caselle [0]; 1 s
+  FPGA 0 seme 2 passi 2: VCPL 1517, ultimo XSEND -1, urgenti 0, registri (228, 34, 419), programma 800, rimedi 0 giri (0 core ritardati, 0 istruzioni); 2 s, 69 MiB
+  FPGA 0 seme 1 passi 2: VCPL 1525, ultimo XSEND -1, urgenti 0, registri (301, 29, 279), programma 862, rimedi 0 giri (0 core ritardati, 0 istruzioni); 2 s, 68 MiB
+  FPGA 0 seme 3 passi 2: VCPL 1636, ultimo XSEND -1, urgenti 0, registri (222, 27, 280), programma 824, rimedi 0 giri (0 core ritardati, 0 istruzioni); 2 s, 69 MiB
+controllo del programma finito: 0 errori, 17104 istruzioni, 0 s
+VCPL 1517 (per FPGA [1517], semi [2]); 5 s

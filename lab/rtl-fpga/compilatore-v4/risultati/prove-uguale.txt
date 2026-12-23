@@ -1,0 +1,5 @@
+P1, opzioni spente contro il compilatore della fase 2: 6 s
+      400  uguali
+      155  uguali con F = 1
+      245  uguali con F > 1
+TUTTO BENE

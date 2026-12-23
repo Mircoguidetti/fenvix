@@ -1,0 +1,16 @@
+P2, circuiti a caso contro l'interprete: 51 s
+     1577  F > 1
+      851  N > 1 con memorie
+       38  alberi spostati
+      896  due passi con lavoro urgente
+     2059  eseguiti
+      509  parole non lette tolte
+       19  rifiutato: dopo 8 giri
+      273  rifiutato: nessun rimedio
+       49  rifiutato: nessuno stato arriva a un'uscita
+      138  rimedio a, SEND ritardati
+       70  rimedio a, senza non sta
+      113  rimedio b, istruzioni spostate
+       64  scelta decisa dall'ultimo XSEND
+      926  stato morto tolto
+TUTTO BENE

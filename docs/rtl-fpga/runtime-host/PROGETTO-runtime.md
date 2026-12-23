@@ -1,181 +1,199 @@
-# Progetto: il programma dell'host per il motore v4, provato sul modello (fase 4, 23/12/2026)
+# Progetto: il nucleo del programma dell'host (fase 4, 23/12/2026)
 
-Libreria C che comanda le FPGA: carica un programma, lo fa correre per N cicli o fino a una condizione, legge e scrive registri e
-memorie **per nome**, fa e rimette una fotografia. Codice: `lab/rtl-fpga/runtime-host/`. Costo: 0 €.
+Libreria C con la parte del programma host che **non dipende dal core**: legge il programma, trova i nomi, legge e scrive registri e memorie, ricalcola i registri
+derivati, fa e rimette una fotografia, divide una corsa lunga e parla con il banco di prova. Codice: `lab/rtl-fpga/runtime-host/`. Costo: 0 €.
 Etichette: MISURATO, STIMATO, DICHIARATO, RIPORTATO. Le scelte sono "decise da Claude, da rivedere".
 
-Base: `PIANO-v4.md` §3 ("la parte sul modello software può partire prima") e fase 4; contratto `isa-v4/ISA-v4.md` §2.6, §5.5, §5.6, §6, §8;
-giorni in `core-v4/CONFRONTO-D4-stime.md` §4.
+**Perimetro (sì di Mirco del 23/12):** solo il nucleo, provato su una macchina finta. Fino all'esito della sintesi di prova della v4 restano fuori posti alternati, caricatore in C, lotti e le due
+macchine di prova (modello C++ e RTL): il loro disegno è in `DOPO-parte-v4.md`. Base: `PIANO-v4.md` §3; contratto `isa-v4/ISA-v4.md` §2.6, §5.5, §6, §8.
 
 ## Cosa ha verificato / cosa NON ha verificato
-- **Verificato (cercato nel repository il 23/12, `grep` su `lab/` e `docs/`):** un programma host in C per la v4 non esiste. Ci sono
-  `fase3/host/fnx_host.c` (CL di oggi, ISA v2: carica un core e fa un Vcycle alla volta, senza nomi), `core-v4/modello/carica4.py`
-  (caricatore v4, Python), le funzioni per nome di `isa-v4/modello_v4.py` (Python) e `g1-g2/nomi.cpp` (ricerca dei nomi per il guscio, sul
-  modello della fase 2).
-- **Verificato (letto):** spazi e posti della porta dell'host sono gli stessi nella macchina della fase 3 e nella v4 per registri e memoria
-  (`fnx_cl_mappa.h`, `carica4.py`): la parte comune può usarli senza sapere quale core c'è sotto.
-- **NON verificato:** niente gira su una FPGA; la via con cui i lotti arrivano nella memoria dell'host (PCIM) è di un altro lavoro.
-- **NON verificato:** nessun compilatore scrive ancora un file di programma v4 per più FPGA. I programmi delle prove vengono dai generatori a caso di
-  `isa-v4` e `core-v4`. Il loro formato è quello di ISA §8 tranne i `derivati`, che lì usano le operazioni dell'ISA e non quelle FNX-IR: le prove li traducono (§8).
-- **Limite, come per `carica4.py`:** i controlli statici non vedono le regole che si violano solo eseguendo (una lettura con una scrittura in volo, una copia che non vale come il
-  padrone). Le controlla il modello Python nei primi Vcycle, prima che un programma arrivi qui (`PROGETTO-core-v4.md` §2.7).
+- **Verificato (cercato nel repository il 23/12):** un nucleo così non esiste. Ci sono `fase3/host/fnx_host.c` (CL di oggi, senza nomi), le funzioni per nome di `isa-v4/modello_v4.py` (Python) e
+  `g1-g2/nomi.cpp` (ricerca dei nomi per il guscio, sul modello della fase 2).
+- **Verificato (letto):** spazi e posti della porta dell'host per registri e memoria sono gli stessi nella macchina della fase 3 e nella v4 (`fnx_cl_mappa.h`, `carica4.py`).
+- **NON verificato, e non lo sarà in questo lavoro:** che il nucleo funzioni con una macchina vera, o con i modelli del motore. La macchina finta dice se il nucleo rispetta il contratto come l'ho capito io;
+  se l'ho capito male, sbagliano tutti e due. Lo dirà la parte rimandata.
+- **NON verificato:** nessun compilatore scrive ancora `pacchi`, `derivati` e `condizioni` di ISA §8.
 
 ## 1. Cosa fa e cosa no
-**Fa:** tutto quello che ISA v4 chiede all'host con V = 1 (un Vcycle alla volta, l'unico che il core costruito sa fare).
-**Non fa:** V = 2 (rifiutato con un messaggio), la parte che parla con la CL, il PCIM, `$display` e `$finish`, i chip veri su più FPGA.
+**Fa:** le cose elencate sopra, per un programma nel formato di ISA v4 §8. Vale anche con la strada B, a una condizione da scrivere nel piano della B: che il suo compilatore scriva quel formato, con ogni uscita in un
+posto suo. Oggi non lo fa: un'uscita della v2 può stare su un registro di arrivo dello scambio e si legge prima dello scambio; il nucleo la rifiuta (posto di stato in comune), non la legge sbagliata. Un'uscita sul registro di un
+ingresso invece il nucleo non la può vedere (ISA §8 degli ingressi scrive solo la larghezza): la evita il compilatore della B.
+**Solo V = 1,** come il core v4 di oggi: un programma con `voli` diverso da 1 lo rifiuta il nucleo. Con V = 2 la parola delle condizioni di k arriva dopo che serve il gruppo k + 1 (ISA §5.5), quindi andrebbe separata dalle uscite in `fnx_strada.h`.
+**Non fa:** caricare le tabelle del core, muovere lotti o scambi, parlare con la CL, `$display` e `$finish`, misurare tempi e fermare una macchina bloccata (lo fa chi sta sotto).
 
 ## 2. Pezzi
 
 ```
           chi usa la libreria (riga di comando, guscio, prove)
                               |  include/fnx_rt.h
-   NUCLEO   nomi, valori, deposito, pezzi, derivati, fotografia, corsa lunga divisa in corse
-                              |  struct strada (src/interno.h)
-   STRADA v4   posti alternati (posti.c) · caricatore (carica.c) · corsa e lotti (lotti.c)
-                              |  include/fnx_porta.h
-   MACCHINA    modello C++ (motore4)  |  RTL in Verilator  |  un giorno: CL + PCIM
+   NUCLEO   programma · nomi · valori · deposito · pezzi · derivati · fotografia · corsa
+                              |  include/fnx_strada.h
+   STRADA   macchina finta (prove)   |   dopo: v4, oppure B
 ```
 
-| Pezzo | File | Se si sceglie la strada B |
-| --- | --- | --- |
-| Interfaccia per chi la usa | `include/fnx_rt.h` | resta |
-| Lettore JSON stretto, sha256 | `src/json.c`, `src/sha256.c` | resta |
-| Mappa dei nomi: registri, pezzi, uscite, ingressi, memorie, condizioni | `src/programma.c` | resta |
-| Lettura, deposito, fotografia, file della fotografia | `src/stato.c` | resta |
-| Registri derivati: operazioni FNX-IR sull'host | `src/derivati.c` | resta |
-| Corsa di N cicli divisa in corse, stato della libreria | `src/corsa.c` | resta |
-| **Posti alternati** | `src/v4/posti.c` | **si butta** |
-| **Caricatore in C**: controlli e tabelle di agenda, raccolta, consegna | `src/v4/carica.c` | **si butta** |
-| **Lotti**: ingressi, uscite, parola della fermata, crediti | `src/v4/lotti.c` | **si butta** |
+| File | Cosa |
+| --- | --- |
+| `include/fnx_rt.h` | l'interfaccia per chi la usa |
+| `include/fnx_strada.h` | quello che il nucleo chiede a chi sta sotto |
+| `src/json.c`, `src/sha256.c` | lettore JSON stretto (chiavi ripetute = errore; interi di qualunque lunghezza, perché una costante di un indirizzo può essere larga) e impronta |
+| `src/programma.c` | i due file del programma, la mappa dei nomi e i suoi controlli |
+| `src/stato.c` | lettura, deposito, pezzi, fotografia e suo file |
+| `src/derivati.c` | le operazioni FNX-IR sull'host e il ricalcolo |
+| `src/corsa.c` | la corsa divisa in pezzi, il banco, la coda dei gruppi |
 
-I tre pezzi della v4 stanno in una cartella loro e si scrivono per ultimi. Una prova compila il nucleo **senza** quella cartella e lo fa girare su una strada
-finta con posti singoli e senza lotti: un simbolo della v4 nel nucleo non compila, un posto alternato dà un valore sbagliato.
+Nessun pezzo del nucleo nomina lotti, cassette, crediti o il bit di j. Con la strada B, alla condizione di §1, non si butta niente di questo.
 
 ## 3. L'interfaccia (`fnx_rt.h`)
-- **Valori:** parole da 32 bit, la prima è la più bassa, nell'ordine di `svBitVecVal` dello standard SystemVerilog. Un bit acceso sopra la larghezza è un errore, in lettura e in scrittura:
+- **Valori:** parole da 32 bit, la prima è la più bassa, nell'ordine di `svBitVecVal` dello standard SystemVerilog. Un bit acceso sopra la larghezza, in un valore dato alla libreria, è un errore:
   il guscio, che riceve `svLogicVecVal` e può avere bit a caso lì sopra, converte e maschera, come fa già (`g1-g2/guscio_comune.cpp`).
-- **Nomi:** `fnxrt_cerca(classe, nome)` dà un numero; poi si usa quello. Tre classi, perché un registro e un'uscita possono avere lo stesso nome:
-  stato (registri, pezzi, memorie), ingressi, uscite. Un registro e una memoria con lo stesso nome si rifiutano (in FNX-IR non succede). Le condizioni della fermata hanno una funzione loro, che dà il
-  bit della maschera; una maschera con bit senza condizione, o in un programma senza fermata, è un errore.
-- **Uscite:** quella che non sta in nessun lotto si legge solo da fermo (ISA §8): `fnxrt_info` dice quali arrivano al banco, le altre non hanno un posto nei suoi dati. A ciclo 0 un'uscita non ha un valore: leggerla è un errore, e la
+- **Il riporto:** un registro della macchina ha 17 bit, {C, V}. Il valore è solo V: il nucleo butta C in lettura e scrive C = 0 (ISA §6.3). I bit di V
+  sopra la larghezza devono essere 0 (ISA v2 §6, come controlla `modello_v4.py`): se non lo sono, è un errore della macchina.
+  Lo stesso per le parole di memoria, anche quelle lette per i derivati.
+- **Nomi:** `fnxrt_cerca(classe, nome)` dà un numero; poi si usa quello. Tre classi, perché un registro e un'uscita possono avere lo stesso nome: stato (registri, pezzi, memorie), ingressi, uscite.
+  Due nomi uguali nella stessa classe si rifiutano. Le condizioni della fermata hanno una funzione loro, che dà il bit della maschera; un bit senza condizione è un errore, e
+  due condizioni con lo stesso nome si rifiutano.
+- **Uscite:** `fnxrt_info` dice quali arrivano al banco durante la corsa; le altre si leggono solo da fermo e non hanno un posto nei suoi dati. A ciclo 0 un'uscita non ha un valore: leggerla è un errore, e la
   fotografia non le ha.
-- **Avvisi:** una funzione dà il testo di quello che non è un errore ma va detto (una parola di ingresso che nessun core usa, pause previste).
-- **Corsa:** `fnxrt_corri(n, maschera, banco, esito)`. `n` a 64 bit; 0 non fa niente. `esito` dice i cicli fatti, se si è fermata per la maschera e la parola
-  delle condizioni dell'ultimo ciclo. Tre modi:
-  - *fermi*: gli ingressi restano quelli dati con `fnxrt_ingresso`. Se uno non è stato dato dopo un caricamento, un ripristino o una corsa con un banco, è un
-    errore (ISA §5.5 e §6.4 chiedono di riscriverli);
+- **Avvisi:** una funzione dà il testo di quello che non è un errore ma va detto (per esempio un ingresso che nessun core usa: lo sa la strada, §4).
+- **Corsa:** `fnxrt_corri(n, maschera, banco, esito)`. `n` a 64 bit; 0 non fa niente. `esito` dice i cicli fatti, se si è fermata per la maschera e la parola delle condizioni dell'ultimo ciclo. Il banco ha due funzioni, ingressi e uscite, e possono mancare. Tre modi:
+  - *fermi* (manca la funzione degli ingressi; quella delle uscite può esserci): gli ingressi restano quelli dati con `fnxrt_ingresso`. Se uno non è stato dato dopo un caricamento, un ripristino o una corsa a flusso o reattiva, è un errore (ISA §5.5 e §6.4 chiedono di riscriverli);
   - *flusso*: una funzione dà gli ingressi del ciclo k, chiamata una volta sola per ogni k, in ordine, anche in anticipo;
-  - *reattivo*: come il flusso, ma la funzione di k si chiama solo dopo che le uscite di k − 1 sono state consegnate. Con V = 1 ogni programma valido regge un host reattivo (ISA §2.2 e §5.5).
+  - *reattivo*: la funzione di k si chiama solo dopo che le uscite di k − 1 sono state consegnate.
   Le uscite si consegnano una volta sola per ciclo, in ordine, e solo per cicli davvero fatti.
-- **Gruppi avanzati:** se la corsa si ferma prima, gli ingressi già calcolati per i cicli dopo restano in coda e partono nella corsa dopo (ISA §5.5). Una
-  corsa a ingressi fermi con gruppi in coda è un errore, non una perdita in silenzio; `fnxrt_scarta_gruppi` li butta se chi chiama lo vuole. Ogni gruppo ha il suo ciclo a 64 bit,
-  controllato prima di mandarlo. **Caricamento e ripristino svuotano la coda** (ISA §6.4) e i cicli chiesti al banco ripartono da j: rimettere a posto la memoria del banco tocca a chi chiama.
-  `fnxrt_gruppi_in_coda` dice quanti sono, per chi fotografa.
-- **Deposito:** un gruppo di registri, pezzi e parole di memoria. Prima si controlla tutto, poi si scrive; poi si rifanno tutti i derivati. Depositare un
-  registro derivato, o un suo pezzo, è un errore: il valore si perderebbe subito.
-- **Fotografia:** oggetto in memoria, salvabile su file con l'impronta del programma. Ripristinarla in un altro programma è un errore.
-- **Errori:** un codice e un testo, mai una stampa o un'uscita. Dopo un errore che lascia la macchina in uno stato non noto (porta, tempo, errore del motore)
-  serve `fnxrt_carica`. Il primo gruppo si chiede al banco prima di avviare: se dà errore la corsa non parte e lo stato resta buono. Dopo, un errore del banco fa finire
-  la corsa ripetendo l'ultimo gruppo (il motore non si può fermare a metà, ISA §2.6), e poi la libreria accetta solo un caricamento o un ripristino. Per questo una corsa con un banco si divide in pezzi da al più 65.536
-  cicli. La misura del pezzo si può cambiare. La fermata si riconosce dalla parola delle condizioni, non dai cicli mancanti: può scattare all'ultimo ciclo di un pezzo.
+- **Pezzi di corsa:** N nella macchina ha 32 bit, quindi una corsa lunga si divide. Se il banco ha almeno una funzione il pezzo è al più di 65.536 cicli, perché il motore non si può fermare a metà; senza, è di 2^32 − 1. La
+  misura si può cambiare, in tutti e tre i modi. La fermata si riconosce dalla parola delle condizioni, non dai cicli mancanti: può scattare proprio all'ultimo ciclo di un pezzo.
+- **Gruppi avanzati:** se la corsa si ferma prima, gli ingressi già calcolati per i cicli dopo restano in coda e partono nella corsa dopo (ISA §5.5), ognuno con il suo ciclo a 64 bit. Una corsa a ingressi fermi
+  con gruppi in coda è un errore, non una perdita in silenzio; `fnxrt_scarta_gruppi` li butta se chi chiama lo vuole, e allora
+  al banco si chiede di nuovo dal ciclo della macchina. `fnxrt_gruppi_in_coda` dice quanti sono.
+- **Coda e fotografia:** la fotografia porta con sé i gruppi in coda, e il ripristino **mette la coda della fotografia al posto di quella che c'è**. Così al banco, rimesso com'era in quel momento da chi chiama, si chiede il
+  primo gruppo che non aveva ancora dato, e nessun gruppo di un'altra storia arriva alla macchina (ISA §6.4). Un caricamento svuota la coda.
+- **Errore del banco.** Sbaglia al ciclo k se la funzione degli ingressi o quella delle uscite di k torna errore, o se un ingresso è troppo largo.
+  - **Ingressi di k:** l'errore entra in coda al posto del gruppo, e per la coda **è un gruppo come gli altri**: si conta, sta nella fotografia e nel suo file, si scarta con `fnxrt_scarta_gruppi`, e una corsa a ingressi fermi con lui in coda
+    è un errore. Dopo di lui non se ne chiedono altri. Conta solo quando la macchina arriva a k: così una corsa a flusso o reattiva dà lo stesso esito qualunque sia l'anticipo della strada.
+  - Se k è il primo ciclo di una corsa o di un pezzo, la macchina non parte: errore, stato buono fermo a k. Se no finisce il pezzo con l'ultimo gruppo ripetuto, e poi serve un caricamento o un ripristino. Le uscite da k in poi non si
+    consegnano. Dato l'errore, esce dalla coda: chi riprova si vede chiedere di nuovo k.
+  - **Uscite di k:** da lì il banco non si chiama più, il pezzo finisce ripetendo l'ultimo gruppo, e poi serve un caricamento o un ripristino. Vale anche a ingressi fermi.
+  - Se ce ne sono due, vale quello del ciclo più basso (nello stesso ciclo, quello sugli ingressi). `esito` conta i cicli prima di k; per un errore sulle uscite conta anche k. La parola delle condizioni è quella dell'ultimo ciclo contato.
+- **Chiamate dal banco:** dentro le sue funzioni il banco può solo cercare nomi e leggere le informazioni. Ogni altra funzione della libreria torna errore e non cambia niente.
+- **Tre condizioni, sempre dette:** *da caricare* (dopo l'apertura e dopo un errore della strada o della macchina: serve `fnxrt_carica`), *buona*, *da rimettere* (dopo un errore del banco a macchina partita: serve un caricamento o un ripristino).
+  Se la condizione non è buona, ogni funzione che tocca la macchina o la coda torna errore e non cambia niente; cercare nomi, leggere informazioni e leggere una fotografia da file si può in ogni condizione. Quindi una fotografia si rimette in un
+  processo nuovo solo dopo `fnxrt_carica`: senza, le costanti mancano e i valori sono sbagliati in silenzio.
+- **Deposito:** un gruppo di registri, pezzi e parole di memoria. Prima si controlla tutto, poi si applicano nell'ordine del gruppo, ognuno vede quelli prima (due pezzi dello stesso
+  registro si sommano); poi si rifanno tutti i derivati, nell'ordine del file. Depositare un registro derivato, o un suo pezzo, è un
+  errore: il valore si perderebbe subito.
+- **Fotografia:** oggetto in memoria, salvabile su file con l'impronta del programma. Il file ha anche lo sha256 di tutto il suo contenuto. Rimetterla in un altro programma è un errore. Il ripristino non ricarica il programma: costanti e istruzioni non cambiano mai (ISA §2.5).
+- **Errori:** un codice e un testo, mai una stampa o un'uscita. Dopo un errore della strada lo stato non è noto e serve `fnxrt_carica`. **Memoria finita:** ogni funzione prende la memoria che
+  le serve prima di toccare la macchina: se manca, condizione, stato e coda restano com'erano. La sola presa a corsa avviata è il posto in coda del gruppo k: si prende prima di chiamare il banco, e se manca vale come un errore del
+  banco sugli ingressi di k, con il codice suo; solo, non entra nella fotografia: il banco per k non è stato chiamato.
 - **Nessuna variabile globale,** nessuna dipendenza oltre alla libreria C, nessuna chiamata di rete (regola N9 del piano).
 
-## 4. La porta verso la macchina (`fnx_porta.h`)
-Nove funzioni in una struttura: scrivere e leggere parole contigue della porta N1; spedire un lotto di ingressi; ricevere un lotto per l'host (non aspetta);
-rendere un credito; sapere quali crediti sono tornati; azzerare; orologio; attesa.
-**Azzerare vuol dire macchine e trasporto insieme:** dopo, nessun lotto e nessun credito di prima può più arrivare. Non dice come viaggiano i byte: quello lo decide `CL.md` quando il PCIM è
-scritto. Se la forma di `CL.md` non ci sta, cambia questa struttura e `lotti.c`, non il nucleo.
+## 4. Verso la macchina (`fnx_strada.h`)
+Una struttura di funzioni. Il nucleo chiede: leggere e scrivere parole contigue della porta N1 a motore fermo; caricare tutto; scrivere il numero del ciclo; scrivere gli ingressi fermi; fare **una** corsa di N
+cicli (N a 32 bit). Tre domande possono mancare, e allora vale il caso semplice:
+- *in che registro fisico sta il posto r nel ciclo k?* (se manca: r);
+- *quali altri posti hanno, nel ciclo k, una copia della parola q di questo registro?* La risposta è una lista di [FPGA, indirizzo della porta] (se manca: nessuno, oltre alle `copie` della mappa);
+- *quest'uscita arriva durante la corsa?* (se manca: sì).
 
-## 5. La corsa e i lotti
-1. Da fermo: ingressi fermi nelle due copie, se serve; N, maschera e modo in ogni FPGA; poi l'avvio, con il numero di corsa nella stessa scrittura.
-2. Giro: svuota sempre i lotti arrivati; manda un gruppo se ogni lotto di ingresso ha meno di Q copie in viaggio; guarda se le FPGA sono ferme.
-3. Un ciclo è **completo** quando sono arrivati tutti i suoi lotti di uscita e, se c'è, la parola della fermata. I crediti di quei lotti tornano allora. Così bastano
-   Q posti per lotto. Non può bloccare: una FPGA ferma per questo credito è almeno Q cicli avanti a quella che manca, che non aspetta niente da lei
-   (ISA §5.4, stesso ragionamento). Si prova sull'RTL.
-4. Finita: tutte ferme, tutti i cicli completi, stesso j ovunque uguale al conto dell'host, registro degli errori a 0.
-5. **Errore di tempo:** per `attesa` nanosecondi non arriva un lotto né un credito **e** in nessuna FPGA cambiano stato, j o ciclo t (si leggono anche in corsa). Una corsa lunga a ingressi fermi e senza uscite quindi non lo fa scattare. Il tempo
-   passato nelle funzioni del banco non conta. Il testo dell'errore dà lo stato di ogni FPGA.
+Con queste tre la v4 ha i suoi posti alternati e le sue cassette senza che il nucleo li conosca (provato con un prototipo in Python dal giro 2, `gstack/02`: 298 programmi, 4.172 corse, 0 differenze). Durante la
+corsa la strada chiama due funzioni del nucleo: "dammi il gruppo del ciclo k" e "ecco le uscite del ciclo k". La seconda si chiama a **ogni** ciclo, con la parola delle condizioni, anche se nessuna uscita arriva. Il nucleo
+controlla che lo faccia in ordine, una volta sola, e in modo reattivo solo dopo le uscite di k − 1: se no è un errore della strada.
 
-Il conto dei cicli dell'host è a 64 bit; nella macchina vanno i 32 bassi. 2^32 è pari, quindi la copia giusta non cambia.
+**I testi:** ogni funzione della strada che fallisce scrive il suo testo in uno spazio dato dal nucleo, che lo mette nel suo errore. Dopo l'apertura il nucleo chiede alla strada anche i suoi avvisi, e li aggiunge ai propri: gli ingressi
+senza voci (ISA §8) li conosce solo lei, perché stanno nei `lotti`.
 
-## 6. Il caricatore in C
-Stesse regole e **stesse tabelle, bit per bit,** di `carica4.py`; e gli stessi controlli statici di `modello_v4.Programma` per V = 1. ISA §4 e §5.5 li danno al
-caricatore, e un programma sbagliato su una FPGA vera dà valori sbagliati in silenzio. La prova è il confronto: stessa immagine della macchina, e
-stessi programmi accettati e rifiutati. In più controlla lo sha256 del binario, le chiavi ripetute, e che padrone, copie e cassette partano uguali.
+## 5. I derivati, e un buco del contratto
+ISA §8 li scrive con operazioni FNX-IR: [operazione, larghezza, argomenti, interi]. L'host legge i registri che servono, calcola l'indirizzo, legge la parola e la deposita (0 se l'indirizzo è fuori). In una catena il secondo
+usa il primo già rifatto.
 
-**L'ordine del caricamento** (ISA §5.6):
-1. Se una FPGA non è ferma, o l'ultima corsa è finita con un errore: azzerare. Se la macchina non sa farlo, errore.
-2. Se no: prendere e rendere i lotti rimasti, e aspettare che le copie in viaggio siano 0, nel conto dell'host e in quello di ogni FPGA (zona 5). Senza, un credito vecchio porta il conto sotto zero e la
-   macchina si blocca (MISURATO dai revisori sull'RTL: 27 casi su 30 e 13 su 14 sbagliati con un reset a trasporto pieno; 0 con il trasporto vuoto).
-3. Leggere le misure del core costruito (registri 18-20 e la memoria di ogni core) e confrontarle con il programma e con le tabelle: con altre misure i valori sarebbero sbagliati senza errore.
-4. Scrivere tutto, poi rileggere il registro degli errori.
+**Buco, da dire al padrone dell'ISA:** un argomento ["k", costante] non ha larghezza, ma `concat`, `repl` e i confronti con segno la usano (`fase1/fnxir/ops.py`; le altre operazioni no). In un confronto con segno la libreria
+prende quella dell'altro argomento, che la regola FNX-IR vuole uguale. Rifiuta solo `concat` e `repl` con una costante così, e i confronti con segno fra due costanti: lì il compilatore usa un nodo `const`. Rifiuta anche una costante che non
+sta nella larghezza che la regola FNX-IR vuole per quell'argomento.
 
-**Un buco del contratto, da dire al padrone dell'ISA:** nei `derivati` un argomento ["k", costante] non ha larghezza, ma `concat`, `repl`, `extract`, gli spostamenti e i confronti ne hanno bisogno. La libreria prende la larghezza dall'altro argomento dove la regola
-FNX-IR le vuole uguali, e rifiuta gli altri casi: lì il compilatore usa un nodo `const`.
+## 6. La macchina finta
+In Python (`prove/finta.py`), collegata con `ctypes` dietro `fnx_strada.h`. Non ha istruzioni né core che calcolano: ha i **posti** (registri, memorie e, se accese, copie di fuori) e a ogni ciclo
+1. legge lo stato del chip dai posti, scegliendo a caso per ogni lettura una delle copie: una copia dimenticata da un deposito cambia il risultato;
+2. calcola il ciclo con `fase1/fnxir/interprete.py`, già provato contro Verilator;
+3. riscrive tutti i posti, e riempie di valori a caso quelli che il contratto dice "non contano". Ogni registro ha 17 bit, con C a caso dopo ogni ciclo; dopo un deposito deve essere 0.
 
-## 7. Le macchine di prova
-- **`macchine/modello.cpp`:** `motore4.cpp` (incluso da fuori, non toccato) dietro la porta. Veloce: serve per il numero di prove. Consegna i lotti in ordine a caso fra lotti
-  diversi, con crediti in ritardo a caso, e rifiuta un comando che la macchina vera rifiuterebbe.
-- **`macchine/rtl.cpp`:** 1-3 `fnx4_macchina` in Verilator (file del core usati da fuori) con un trasporto a ritardi a caso. Qui si vedono crediti e blocchi, e
-  qui il caricatore in C carica davvero la macchina, dalla porta.
+Due forme: *semplice* (posti singoli, come la strada B) e *alternata* (posti in due copie scelte dal ciclo e copie di fuori, come la v4). La seconda sono poche righe della macchina finta: serve a sapere adesso che le tre domande di §4 bastano.
+Chiede i gruppi in anticipo a caso e consegna le uscite quando capita. Sceglie a caso alcune uscite che **non arrivano** durante la corsa: al banco devono mancare, e da fermo devono leggersi giuste. A caso ha un avviso da dare.
+Parte con tutti i posti a caso e segnala ogni accesso prima del caricamento.
+Un errore Python dentro una funzione chiamata dal C non ferma niente da solo (`ctypes` torna al C un numero qualunque, anche 0 = bene): ogni funzione lo cattura, lo conserva e torna errore, e la prova alla fine fallisce se ce n'è uno.
 
-## 8. Prove
+I circuiti sono FNX-IR a caso: registri, ingressi e uscite da 1 a 100 bit, memorie larghe e strette, più porte, ogni tanto una costante larga in un indirizzo. Quali letture anticipare e con che nomi lo decide il programma vero del
+compilatore, `fase2/compilatore/anticipa.py`, anche in catena. Due cose che lui non scrive le scrive la prova: il cono di ogni indirizzo nel formato di ISA §8, preso dal circuito **prima** di `anticipa`; e i `pacchi`,
+mettendo insieme registri a caso ma non derivati (il modello di riferimento li rifiuta), anche quelli che un cono legge. Ci sono anche i posti in comune di ISA §8: due uscite nello stesso posto, una copia larga che usa parole del padrone. Le costanti di un cono si scrivono a caso come nodo `const` o come ["k"], dove §5 lo permette.
+**Riferimento:** l'interprete sul circuito **prima** di `anticipa`, che non sa niente di posti, copie, pezzi e derivati. Riceve le stesse azioni, per nome.
+I registri derivati lì non ci sono: dopo ogni azione si confrontano con la parola di memoria che l'indirizzo del riferimento indica.
+
+## 7. Prove
 Ognuna con un errore che prenderebbe; alla fine i **guasti**: si rompe una riga alla volta della libreria e una prova deve accorgersene.
 
 | Prova | Confronto |
 | --- | --- |
-| Lettore JSON e sha256 | con quelli di Python, su testi giusti e rotti |
-| Operazioni FNX-IR dei derivati | con `fase1/fnxir/ops.py`, larghezze da 1 a 200 bit |
-| Sequenze di azioni a caso (corse nei tre modi, depositi, fotografie, ripristini, caricamenti) su programmi a caso, 1-3 FPGA | con `motore4.Macchina` guidata da Python, dopo ogni azione: fotografia, uscite, parola, tutto lo stato fisico |
-| Le stesse contro l'interprete RTL di `genera_v4` | riferimento che non conosce l'ISA |
-| Derivati, anche in catena | i circuiti passano da `genera_v4.anticipa`; alla libreria va il documento con i `nodi` tradotti in FNX-IR, al modello l'originale |
-| Fotografia, corsa a flusso fermata con gruppi in coda, ripristino, corsa | con il modello e con l'interprete |
-| Uscita tolta dai lotti | non arriva al banco, si legge da fermo |
-| Valori larghi | i registri a 16 bit dei generatori vengono uniti a caso in registri fino a 80 bit, con copie e pezzi |
-| N cicli = N corse da 1; N = 0; condizione vera al primo ciclo, mai, all'ultimo, all'ultimo di un pezzo e al primo del pezzo dopo (pezzi da 1 a 5), nei tre modi; corse a cavallo di 2^32 | stato uguale |
-| Caricatore | immagine uguale a `carica4.py`; programmi rotti apposta accettati e rifiutati insieme; macchina che dichiara misure diverse, una alla volta |
-| RTL, 1-3 FPGA, ritardi a caso, host lento, ricaricamento dopo una fermata e dopo un errore a metà corsa, anche con un altro programma | uguale al modello, nessun blocco |
-| Porta che fallisce alla n-esima chiamata, macchina che non si ferma, banco che dà errore (anche al primo gruppo), banco lento | errore giusto, nessun accesso sbagliato (AddressSanitizer e UBSan) |
-| Fotografia su file: rovinata, tagliata, di un altro programma | rifiutata |
-| PicoRV32 con una FPGA (`core-v4/chip/chip4.py`) | nomi, larghezze e memorie vere |
+| Lettore JSON e sha256 | con quelli di Python (resi stretti: chiavi ripetute, `NaN` e `Infinity` sono errori), su testi giusti e rotti |
+| Operazioni FNX-IR | con `fase1/fnxir/ops.py`, larghezze da 1 a 200 bit. Valori di confine e non solo a caso: 0, 1, massimo, minimo negativo, argomenti uguali, spostamenti vicini a w e a 2^32, minimo / −1 a 32 e 64 bit |
+| Sequenze di azioni a caso: corse nei tre modi con e senza maschera, letture, depositi (registri, pezzi, memorie; anche due pezzi dello stesso registro), fotografie, ripristini, caricamenti; le due forme della macchina finta, con uscite che non arrivano | dopo ogni azione tutto lo stato, il ciclo, le uscite consegnate, la parola: uguali al riferimento |
+| Confini: N = 0 e 1; condizione vera al primo ciclo, mai, all'ultimo, all'ultimo di un pezzo e al primo del pezzo dopo (pezzi da 1 a 5), nei tre modi; ciclo a cavallo di 2^32 (la prova scrive un file di fotografia con quel ciclo); n = 2^32 + 5 con una fermata dopo più di 5 cicli e i pezzi di misura normale | con il riferimento |
+| Corsa a flusso fermata, fotografia con gruppi in coda, altre corse, ripristino, corsa; il banco è un generatore a caso rimesso com'era alla fotografia. Anche passando dal file | con il riferimento, e nessun gruppo perso o chiesto due volte |
+| Errori del banco: a ogni ciclo k (primo, a metà, primo di un pezzo, dopo la fermata), sugli ingressi, sulle uscite e su tutti e due; ingresso troppo largo; poi altre due corse, anche una a ingressi fermi (con prima `fnxrt_scarta_gruppi` se la coda non è vuota; senza, errore); fotografia e ripristino con l'errore in coda | esito, cicli fatti, stato buono o no, uscite consegnate: uguali con ogni anticipo della macchina finta (corse a flusso, reattive, o ferme dopo lo scarto con un banco che dipende solo da k) |
+| Chiamate al banco | in ordine, nessuna due volte tranne dopo un errore, uno scarto, un caricamento o un ripristino; in modo reattivo l'elenco esatto |
+| Banco che chiama la libreria dalle sue funzioni | errore, e la corsa finisce uguale |
+| Ogni funzione in ognuna delle tre condizioni; un bit acceso sopra la larghezza in un registro, in una memoria, nella parola di un derivato, in un'uscita (da fermo e in corsa: il banco non la riceve); fotografia su file rimessa in una libreria aperta da capo, senza e con caricamento | errore e niente accessi, oppure uguale al riferimento |
+| Avvisi e testi della strada | presenti e assenti |
+| Programmi rotti apposta, un errore alla volta | rifiutati con l'errore giusto |
+| Strada che fallisce alla n-esima chiamata, per ogni n; memoria che finisce alla n-esima richiesta | errore giusto, nessun accesso sbagliato (AddressSanitizer e UBSan), nessun gruppo perso: il posto in coda si prende prima di chiamare il banco |
+| Strada che chiede gruppi fuori ordine o consegna due volte | errore della strada |
+| Fotografia su file: ogni byte rovinato, tagliata, di un altro programma | rifiutata |
+
+## 8. Dove gira
+**Deciso: contenitore di Claude, per tutto.** Strumenti: `gcc` e `python3`, che ci sono già (il nucleo non usa Verilator né CIRCT). Macchina: 4 processori, 15 GB. Durate STIMATE, da sostituire con quelle vere.
+
+| Prova | Durata qui, 4 processi | Si divide? | Memoria | Su GitHub Actions |
+| --- | --- | --- | --- | --- |
+| Tutte le prove una volta | 2-5 min | sì, per seme | sotto 1 GB | 1-2 min in più per far partire la macchina e copiare il ramo; stessi 4 processori: nessun guadagno |
+| Le stesse con AddressSanitizer | 5-10 min | sì, per seme | sotto 2 GB | come sopra |
+| Guasti, circa 80; ci si ferma alla prima prova che se ne accorge | 5-15 min, più 2-5 per ogni guasto non preso | sì, per guasto | sotto 1 GB | con 4 macchine 3-6 min: si risparmiano al più 10 minuti a corsa, ma ogni giro passa da un commit e da un'attesa |
+
+**Stesso risultato nei due posti?** Sì per "passa o non passa": semi fissi e nessun tempo misurato. Un compilatore di versione diversa può solo dare avvisi diversi.
+**Perché non GitHub:** le macchine standard sono gratis (il ramo è pubblico), ma il guadagno è di minuti e ogni giro di correzione chiede un commit e un'attesa. **Quando si rifà il conto:** se le durate vere di una
+prova passano i 60 minuti; allora un file workflow solo per questa cartella, e prima un caso uguale nei due posti.
 
 ## 9. Stima
 
 | Lavoro | g da senior | Motivo |
 | --- | --- | --- |
-| Nucleo: JSON, nomi, valori, deposito con pezzi e derivati, fotografia | 2 | ISA §10 ne conta 1,5; in più JSON, sha256 e il file della fotografia |
-| Corsa e lotti | 1,5 | ISA §10 |
-| Corsa su più FPGA, errori, ripartenza | 1 | ISA §10 |
-| Caricatore in C con i controlli | 1,5 | `CONFRONTO-D4-stime.md` ne conta 1 per le tabelle; i controlli in più 0,5 |
-| Due macchine di prova | 1 | si riusano modello e RTL |
-| Prove, guasti | 1,5 | |
-| gstack e revisore | 1 | |
-| **Totale** | **9,5** | 0 €. Sta dentro i 14,5 g del runtime v4. Che cosa ci sia nei 5 che restano nessun file lo dice riga per riga; la parte con la CL sì, il PCIM no (5 g a parte in `CONFRONTO-D4-stime.md` §4) |
+| Nucleo: programma, nomi, valori, deposito, pezzi, derivati, fotografia | 2 | ISA §10 conta 1,5 per le funzioni per nome; in più JSON, sha256 e il file della fotografia |
+| Corsa, coda dei gruppi, errori | 0,5 | la parte senza lotti |
+| Macchina finta, prove, guasti | 0,75 | l'interprete e `anticipa` ci sono già |
+| gstack e revisore | 0,75 | |
+| **Totale** | **4** | 0 €, dei 9,5 stimati per tutta la parte sul modello |
 
-In ore mie è molto meno: il contratto v4 era stimato 2,5 g ed è costato 5 ore e mezza (`ISA-v4.md` §14). Vale la regola: se finisce molto prima, si rilegge tutto
-da capo, non solo le correzioni.
-
-**Se si sceglie la strada B** si buttano `src/v4/` e le sue prove; il resto resta.
+In ore mie è molto meno: il contratto v4 era stimato 2,5 g ed è costato 5 ore e mezza (`ISA-v4.md` §14). Vale la regola: se finisce molto prima, si rilegge tutto da capo, non solo le correzioni.
 
 ## 10. Piano B
 | Se non va | Allora |
 | --- | --- |
-| Il caricatore in C non dà le stesse tabelle | le tabelle le scrive `carica4.py` in un file, e la libreria le carica |
-| Restituire i crediti a ciclo completo rallenta o blocca | credito subito, e coda lunga per i lotti arrivati prima |
-| L'RTL è troppo lento per molte prove | poche configurazioni piccole sull'RTL, il numero sul modello |
+| Le tre domande di §4 non bastano per la forma alternata | il nucleo passa alla strada la lista intera delle parole da scrivere, e la strada la completa |
+| Il JSON di lr10 è troppo lento da leggere in C | lo stesso contenuto in un file binario nostro, scritto da un programma Python |
+| La macchina finta in Python è troppo lenta per molte prove | circuiti più piccoli; poi la si riscrive in C |
 
 ## 11. Scelte (decise da Claude, da rivedere)
 1. C e non C++: come `fase3/host/`, e il guscio lo può collegare in qualunque simulatore senza la libreria C++.
-2. La libreria legge il file del compilatore (ISA §8) così com'è, senza un formato in mezzo.
-3. Il ripristino non ricarica il programma se è già caricato: costanti e istruzioni non cambiano mai durante una corsa (ISA §2.5).
-4. Un errore in più di quanti ne chiede il contratto dove l'alternativa è perdere un dato in silenzio (gruppi in coda, derivati depositati, ingressi non dati).
+2. La libreria legge il file del compilatore (ISA §8) così com'è, senza un formato in mezzo. Le parti che non conosce (`lotti`, `cassetta`, ...) le passa alla strada.
+3. Un errore in più di quanti ne chiede il contratto dove l'alternativa è perdere un dato in silenzio (gruppi in coda, derivati depositati, ingressi non dati).
 
 ## 12. Revisione
-Un giro = skill gstack `plan-eng-review` su questo file e un revisore esterno (un'altra istanza di Claude, solo file e domanda; Codex non è installato). Poi, sul codice, `review` completa e
-revisore esterno. Voti: critici / alti / medi / bassi.
+Un giro = skill gstack `plan-eng-review` su questo file e un revisore esterno nuovo (un'altra istanza di Claude, solo file e domanda; Codex non è installato). Poi, sul codice, `review` completa con
+`--all-specialists` e revisore esterno. Voti: critici / alti / medi / bassi, solo con la prova.
 
 | Giro | `plan-eng-review` | Revisore esterno | Dopo |
 | --- | --- | --- | --- |
-| 1 | 0 / 2 / 5 / 6 NON PULITO | 0 / 1 / 5 / 7 NON PULITO | corretti tutti: ordine del caricamento e trasporto vuoto, gruppi in coda dopo un ripristino, errore di tempo, misure del core, uscite senza lotto, derivati nelle prove, confini fra pezzi, frasi. Tolto il ramo "programma che non regge un host reattivo": con V = 1 non esiste |
-
-La regola dei crediti a ciclo completo (§5, punto 3) l'hanno provata tutti e due: 1.496 programmi sul modello Python e 60 sull'RTL, 0 blocchi (MISURATO dai revisori, `gstack/01` e `01b`).
+| 1 (progetto intero) | 0 / 2 / 5 / 6 NON PULITO | 0 / 1 / 5 / 7 NON PULITO | corretti tutti (`gstack/01`, `01b`). Poi il progetto è stato ridotto al nucleo: i rilievi su caricamento, trasporto e misure del core sono ora in `DOPO-parte-v4.md` |
+| 2 (solo nucleo) | 0 / 0 / 2 / 7 PULITO | 0 / 0 / 4 / 5 PULITO | corretti tutti (`gstack/02`, `02b`); ci sono medi, quindi si rifà il giro |
+| 3 | 0 / 0 / 3 / 3 PULITO | 0 / 0 / 3 / 3 PULITO | corretti tutti (`gstack/03`, `03b`); ci sono medi, quindi si rifà il giro |
+| 4 | 0 / 0 / 1 / 3 PULITO | 0 / 0 / 1 / 2 PULITO | corretti tutti (`gstack/04`); c'è un medio, lo stesso per tutti e due, quindi si rifà il giro |
+| 5 | 0 / 0 / 0 / 3 PULITO | 0 / 0 / 1 / 2 PULITO | corretti tutti (`gstack/05`); il medio corretto si fa rileggere |
+| 6 | 0 / 0 / 1 / 3 PULITO | 0 / 0 / 1 / 4 PULITO | corretti tutti (`gstack/06`); tolte le regole speciali sull'errore in coda, che davano un medio a ogni giro. Si fa rileggere |
+| 7 | 0 / 0 / 0 / 3 PULITO | 0 / 0 / 0 / 4 PULITO | solo bassi: corretti, piano chiuso senza un altro giro (`gstack/07`) |

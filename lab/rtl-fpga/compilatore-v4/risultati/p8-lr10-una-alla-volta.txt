@@ -1,0 +1,16 @@
+FPGA 0 (cand-0-2-3.pkl): letti programma e chip: 10 s; VCPL 2540, F 1, core 324
+FPGA 0 (cand-0-2-3.pkl): UGUALE all'interprete a ogni ciclo: {'cicli': 100, 'registri': 20799, 'registri_cambiati': 13516, 'memorie': 1185, 'memorie_cambiate': 876, 'anticipati': 0, 'vcycle_al_secondo': 8.6}; 37 s
+FPGA 1 (cand-1-2-3.pkl): letti programma e chip: 8 s; VCPL 2526, F 1, core 324
+FPGA 1 (cand-1-2-3.pkl): UGUALE all'interprete a ogni ciclo: {'cicli': 100, 'registri': 20791, 'registri_cambiati': 13210, 'memorie': 1185, 'memorie_cambiate': 917, 'anticipati': 0, 'vcycle_al_secondo': 8.9}; 34 s
+FPGA 2 (cand-2-1-2.pkl): letti programma e chip: 9 s; VCPL 2196, F 1, core 324
+FPGA 2 (cand-2-1-2.pkl): UGUALE all'interprete a ogni ciclo: {'cicli': 100, 'registri': 23878, 'registri_cambiati': 19710, 'memorie': 1366, 'memorie_cambiate': 996, 'anticipati': 0, 'vcycle_al_secondo': 18.4}; 28 s
+FPGA 3 (cand-3-1-2.pkl): letti programma e chip: 11 s; VCPL 2531, F 1, core 324
+FPGA 3 (cand-3-1-2.pkl): UGUALE all'interprete a ogni ciclo: {'cicli': 100, 'registri': 20791, 'registri_cambiati': 12946, 'memorie': 1185, 'memorie_cambiate': 879, 'anticipati': 0, 'vcycle_al_secondo': 8.3}; 40 s
+FPGA 4 (cand-4-1-2.pkl): letti programma e chip: 9 s; VCPL 2535, F 1, core 324
+FPGA 4 (cand-4-1-2.pkl): UGUALE all'interprete a ogni ciclo: {'cicli': 100, 'registri': 20801, 'registri_cambiati': 12948, 'memorie': 1185, 'memorie_cambiate': 851, 'anticipati': 0, 'vcycle_al_secondo': 9.6}; 35 s
+FPGA 5 (cand-5-1-1.pkl): letti programma e chip: 6 s; VCPL 2457, F 1, core 324
+FPGA 5 (cand-5-1-1.pkl): UGUALE all'interprete a ogni ciclo: {'cicli': 100, 'registri': 22682, 'registri_cambiati': 18332, 'memorie': 1238, 'memorie_cambiate': 794, 'anticipati': 0, 'vcycle_al_secondo': 20.7}; 24 s
+FPGA 6 (cand-6-2-2.pkl): letti programma e chip: 9 s; VCPL 2556, F 1, core 324
+FPGA 6 (cand-6-2-2.pkl): UGUALE all'interprete a ogni ciclo: {'cicli': 100, 'registri': 21600, 'registri_cambiati': 13209, 'memorie': 1239, 'memorie_cambiate': 894, 'anticipati': 0, 'vcycle_al_secondo': 7.8}; 41 s
+FPGA 7 (cand-7-2-2.pkl): letti programma e chip: 9 s; VCPL 2523, F 1, core 324
+FPGA 7 (cand-7-2-2.pkl): UGUALE all'interprete a ogni ciclo: {'cicli': 100, 'registri': 20796, 'registri_cambiati': 12976, 'memorie': 1185, 'memorie_cambiate': 847, 'anticipati': 0, 'vcycle_al_secondo': 9.1}; 33 s
