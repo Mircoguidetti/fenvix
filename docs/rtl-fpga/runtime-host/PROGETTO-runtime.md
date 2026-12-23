@@ -52,23 +52,26 @@ Nessun pezzo del nucleo nomina lotti, cassette, crediti o il bit di j. Con la st
 - **Uscite:** `fnxrt_info` dice quali arrivano al banco durante la corsa; le altre si leggono solo da fermo e non hanno un posto nei suoi dati. A ciclo 0 un'uscita non ha un valore: leggerla è un errore, e la
   fotografia non le ha.
 - **Avvisi:** una funzione dà il testo di quello che non è un errore ma va detto (per esempio un ingresso che nessun core usa: lo sa la strada, §4).
-- **Corsa:** `fnxrt_corri(n, maschera, banco, esito)`. `n` a 64 bit; 0 non fa niente. `esito` dice i cicli fatti, se si è fermata per la maschera e la parola delle condizioni dell'ultimo ciclo. Tre modi:
-  - *fermi*: gli ingressi restano quelli dati con `fnxrt_ingresso`. Se uno non è stato dato dopo un caricamento, un ripristino o una corsa con un banco, è un errore (ISA §5.5 e §6.4 chiedono di riscriverli);
+- **Corsa:** `fnxrt_corri(n, maschera, banco, esito)`. `n` a 64 bit; 0 non fa niente. `esito` dice i cicli fatti, se si è fermata per la maschera e la parola delle condizioni dell'ultimo ciclo. Il banco ha due funzioni, ingressi e uscite, e possono mancare. Tre modi:
+  - *fermi* (manca la funzione degli ingressi; quella delle uscite può esserci): gli ingressi restano quelli dati con `fnxrt_ingresso`. Se uno non è stato dato dopo un caricamento, un ripristino o una corsa con un banco, è un errore (ISA §5.5 e §6.4 chiedono di riscriverli);
   - *flusso*: una funzione dà gli ingressi del ciclo k, chiamata una volta sola per ogni k, in ordine, anche in anticipo;
   - *reattivo*: la funzione di k si chiama solo dopo che le uscite di k − 1 sono state consegnate.
   Le uscite si consegnano una volta sola per ciclo, in ordine, e solo per cicli davvero fatti.
-- **Pezzi di corsa:** N nella macchina ha 32 bit, quindi una corsa lunga si divide. Con un banco il pezzo è al più di 65.536 cicli, perché il motore non si può fermare a metà; a ingressi fermi è di 2^32 − 1. La
+- **Pezzi di corsa:** N nella macchina ha 32 bit, quindi una corsa lunga si divide. Se il banco ha almeno una funzione il pezzo è al più di 65.536 cicli, perché il motore non si può fermare a metà; senza, è di 2^32 − 1. La
   misura si può cambiare, in tutti e tre i modi. La fermata si riconosce dalla parola delle condizioni, non dai cicli mancanti: può scattare proprio all'ultimo ciclo di un pezzo.
 - **Gruppi avanzati:** se la corsa si ferma prima, gli ingressi già calcolati per i cicli dopo restano in coda e partono nella corsa dopo (ISA §5.5), ognuno con il suo ciclo a 64 bit. Una corsa a ingressi fermi
   con gruppi in coda è un errore, non una perdita in silenzio; `fnxrt_scarta_gruppi` li butta se chi chiama lo vuole. `fnxrt_gruppi_in_coda` dice quanti sono.
 - **Coda e fotografia:** la fotografia porta con sé i gruppi in coda, e il ripristino **mette la coda della fotografia al posto di quella che c'è**. Così al banco, rimesso com'era in quel momento da chi chiama, si chiede il
   primo gruppo che non aveva ancora dato, e nessun gruppo di un'altra storia arriva alla macchina (ISA §6.4). Un caricamento svuota la coda.
-- **Errore del banco sugli ingressi del ciclo k:** conta solo se la macchina arriva al ciclo k. Finché non ci arriva, in coda c'è un segno al posto del gruppo, e dopo quello non se ne chiedono altri.
-  - Se la corsa si ferma prima di k, è riuscita e lo stato è buono: l'errore lo dà la corsa dopo, senza partire.
-  - Se k è il primo ciclo di una corsa o di un pezzo, la macchina non parte: errore, stato buono fermo a k, `esito` dice i cicli fatti.
-  - Se k è a metà di un pezzo, la macchina finisce il pezzo con l'ultimo gruppo ripetuto. Le uscite da k in poi **non** si consegnano, `esito` dice i cicli fino a k, e poi la libreria accetta solo un caricamento o un ripristino.
-  Dato l'errore, il segno si toglie: chi riprova si vede chiedere di nuovo k. La fotografia non porta il segno. Un ingresso troppo largo vale come un errore del banco.
-- **Errore del banco sulle uscite del ciclo k:** non se ne consegnano altre, il pezzo finisce, e poi serve un caricamento o un ripristino. `esito` dice i cicli fino a k compreso.
+- **Errore del banco.** Sbaglia al ciclo k se la funzione degli ingressi o quella delle uscite di k torna errore, o se un ingresso è troppo largo. Vale una regola sola, che non dipende da quanto la strada chiede in anticipo:
+  - un errore sugli ingressi di k conta **solo se la macchina arriva a k**. Fino ad allora in coda, dopo i gruppi buoni, c'è un segno: non se ne chiedono altri, il segno non conta come gruppo, e resta lì anche per le corse dopo;
+  - se il segno è al primo ciclo di una corsa o di un pezzo, la macchina non parte: errore, stato buono fermo a k;
+  - se no la macchina finisce il pezzo con l'ultimo gruppo ripetuto, e poi la libreria accetta solo un caricamento o un ripristino. Le uscite da k in poi non si consegnano;
+  - un errore sulle uscite di k conta sempre, anche a ingressi fermi: da lì il banco non si chiama più, il pezzo finisce ripetendo l'ultimo gruppo, e poi serve un caricamento o un ripristino;
+  - se ce ne sono due, vale quello del ciclo più basso (nello stesso ciclo, quello sugli ingressi). `esito` conta i cicli prima di k; per un errore sulle uscite conta anche k.
+
+  Dato l'errore, il segno si toglie: chi riprova si vede chiedere di nuovo k. La fotografia, il caricamento, il ripristino e `fnxrt_scarta_gruppi` non lo tengono.
+- **Chiamate dal banco:** dentro le sue funzioni il banco può solo cercare nomi e leggere le informazioni. Ogni altra funzione della libreria torna errore e non cambia niente.
 - **Deposito:** un gruppo di registri, pezzi e parole di memoria. Prima si controlla tutto, poi si scrive; poi si rifanno tutti i derivati, nell'ordine del file. Depositare un registro derivato, o un suo pezzo, è un
   errore: il valore si perderebbe subito.
 - **Fotografia:** oggetto in memoria, salvabile su file con l'impronta del programma. Il file ha anche lo sha256 di tutto il suo contenuto. Rimetterla in un altro programma è un errore. Il ripristino non ricarica il programma: costanti e istruzioni non cambiano mai (ISA §2.5).
@@ -94,7 +97,8 @@ ISA §8 li scrive con operazioni FNX-IR: [operazione, larghezza, argomenti, inte
 usa il primo già rifatto.
 
 **Buco, da dire al padrone dell'ISA:** un argomento ["k", costante] non ha larghezza, ma `concat`, `repl` e i confronti con segno la usano (`fase1/fnxir/ops.py`; le altre operazioni no). In un confronto con segno la libreria
-prende quella dell'altro argomento, che la regola FNX-IR vuole uguale. Rifiuta solo `concat` e `repl` con una costante così, e i confronti con segno fra due costanti: lì il compilatore usa un nodo `const`.
+prende quella dell'altro argomento, che la regola FNX-IR vuole uguale. Rifiuta solo `concat` e `repl` con una costante così, e i confronti con segno fra due costanti: lì il compilatore usa un nodo `const`. Rifiuta anche una costante che non
+sta nella larghezza che la regola FNX-IR vuole per quell'argomento.
 
 ## 6. La macchina finta
 In Python (`prove/finta.py`), collegata con `ctypes` dietro `fnx_strada.h`. Non ha istruzioni né core che calcolano: ha i **posti** (registri, memorie e, se accese, copie di fuori) e a ogni ciclo
@@ -104,7 +108,7 @@ In Python (`prove/finta.py`), collegata con `ctypes` dietro `fnx_strada.h`. Non 
 
 Due forme: *semplice* (posti singoli, come la strada B) e *alternata* (posti in due copie scelte dal ciclo e copie di fuori, come la v4). La seconda sono poche righe della macchina finta: serve a sapere adesso che le tre domande di §4 bastano.
 Chiede i gruppi in anticipo a caso e consegna le uscite quando capita. Sceglie a caso alcune uscite che **non arrivano** durante la corsa: al banco devono mancare, e da fermo devono leggersi giuste. A caso ha un avviso da dare.
-Un errore Python dentro una funzione chiamata dal C non ferma niente da solo (`ctypes` torna 0, cioè "bene"): ogni funzione lo cattura, lo conserva e torna errore, e la prova alla fine fallisce se ce n'è uno.
+Un errore Python dentro una funzione chiamata dal C non ferma niente da solo (`ctypes` torna al C un numero qualunque, anche 0 = bene): ogni funzione lo cattura, lo conserva e torna errore, e la prova alla fine fallisce se ce n'è uno.
 
 I circuiti sono FNX-IR a caso: registri, ingressi e uscite da 1 a 100 bit, memorie larghe e strette, più porte, ogni tanto una costante larga in un indirizzo. Quali letture anticipare e con che nomi lo decide il programma vero del
 compilatore, `fase2/compilatore/anticipa.py`, anche in catena. Due cose che lui non scrive le scrive la prova: il cono di ogni indirizzo nel formato di ISA §8, preso dal circuito **prima** di `anticipa`; e i `pacchi`,
@@ -120,12 +124,14 @@ Ognuna con un errore che prenderebbe; alla fine i **guasti**: si rompe una riga 
 | Lettore JSON e sha256 | con quelli di Python, su testi giusti e rotti |
 | Operazioni FNX-IR | con `fase1/fnxir/ops.py`, larghezze da 1 a 200 bit. Valori di confine e non solo a caso: 0, 1, massimo, minimo negativo, argomenti uguali, spostamenti vicini a w e a 2^32, minimo / −1 a 32 e 64 bit |
 | Sequenze di azioni a caso: corse nei tre modi con e senza maschera, letture, depositi (registri, pezzi, memorie), fotografie, ripristini, caricamenti; le due forme della macchina finta, con uscite che non arrivano | dopo ogni azione tutto lo stato, il ciclo, le uscite consegnate, la parola: uguali al riferimento |
-| Confini: N = 0 e 1; condizione vera al primo ciclo, mai, all'ultimo, all'ultimo di un pezzo e al primo del pezzo dopo (pezzi da 1 a 5), nei tre modi; ciclo a cavallo di 2^32 | con il riferimento |
+| Confini: N = 0 e 1; condizione vera al primo ciclo, mai, all'ultimo, all'ultimo di un pezzo e al primo del pezzo dopo (pezzi da 1 a 5), nei tre modi; ciclo a cavallo di 2^32; n = 2^32 + 5 con una fermata presto e i pezzi di misura normale | con il riferimento |
 | Corsa a flusso fermata, fotografia con gruppi in coda, altre corse, ripristino, corsa; il banco è un generatore a caso rimesso com'era alla fotografia. Anche passando dal file | con il riferimento, e nessun gruppo perso o chiesto due volte |
-| Banco: una chiamata per ciclo, in ordine; errore al ciclo k per ogni k della corsa (primo, a metà, primo di un pezzo, dopo la fermata), sugli ingressi e sulle uscite; ingresso troppo largo | elenco delle chiamate, cicli fatti, stato buono o no: uguali con ogni anticipo della macchina finta |
+| Errori del banco: a ogni ciclo k (primo, a metà, primo di un pezzo, dopo la fermata), sugli ingressi, sulle uscite e su tutti e due; ingresso troppo largo; poi altre due corse | esito, cicli fatti, stato buono o no, uscite consegnate: uguali con ogni anticipo della macchina finta |
+| Chiamate al banco | in ordine, nessuna due volte; in modo reattivo l'elenco esatto |
+| Banco che chiama la libreria dalle sue funzioni | errore, e la corsa finisce uguale |
 | Avvisi e testi della strada | presenti e assenti |
 | Programmi rotti apposta, un errore alla volta | rifiutati con l'errore giusto |
-| Strada che fallisce alla n-esima chiamata, per ogni n; memoria che finisce alla n-esima richiesta | errore giusto, nessun accesso sbagliato (AddressSanitizer e UBSan) |
+| Strada che fallisce alla n-esima chiamata, per ogni n; memoria che finisce alla n-esima richiesta | errore giusto, nessun accesso sbagliato (AddressSanitizer e UBSan), nessun gruppo perso: il posto in coda si prende prima di chiamare il banco |
 | Strada che chiede gruppi fuori ordine o consegna due volte | errore della strada |
 | Fotografia su file: ogni byte rovinato, tagliata, di un altro programma | rifiutata |
 
@@ -136,7 +142,7 @@ Ognuna con un errore che prenderebbe; alla fine i **guasti**: si rompe una riga 
 | --- | --- | --- | --- | --- |
 | Tutte le prove una volta | 2-5 min | sì, per seme | sotto 1 GB | 1-2 min in più per far partire la macchina e copiare il ramo; stessi 4 processori: nessun guadagno |
 | Le stesse con AddressSanitizer | 5-10 min | sì, per seme | sotto 2 GB | come sopra |
-| Guasti, circa 80 | 5-15 min | sì, per guasto | sotto 1 GB | con 4 macchine 3-6 min: si risparmiano al più 10 minuti a corsa, ma ogni giro passa da un commit e da un'attesa |
+| Guasti, circa 80; ci si ferma alla prima prova che se ne accorge | 5-15 min, più 2-5 per ogni guasto non preso | sì, per guasto | sotto 1 GB | con 4 macchine 3-6 min: si risparmiano al più 10 minuti a corsa, ma ogni giro passa da un commit e da un'attesa |
 
 **Stesso risultato nei due posti?** Sì per "passa o non passa": semi fissi e nessun tempo misurato. Un compilatore di versione diversa può solo dare avvisi diversi.
 **Perché non GitHub:** le macchine standard sono gratis (il ramo è pubblico), ma il guadagno è di minuti e ogni giro di correzione chiede un commit e un'attesa. **Quando si rifà il conto:** se le durate vere di una
@@ -174,3 +180,4 @@ Un giro = skill gstack `plan-eng-review` su questo file e un revisore esterno nu
 | --- | --- | --- | --- |
 | 1 (progetto intero) | 0 / 2 / 5 / 6 NON PULITO | 0 / 1 / 5 / 7 NON PULITO | corretti tutti (`gstack/01`, `01b`). Poi il progetto è stato ridotto al nucleo: i rilievi su caricamento, trasporto e misure del core sono ora in `DOPO-parte-v4.md` |
 | 2 (solo nucleo) | 0 / 0 / 2 / 7 PULITO | 0 / 0 / 4 / 5 PULITO | corretti tutti (`gstack/02`, `02b`); ci sono medi, quindi si rifà il giro |
+| 3 | 0 / 0 / 3 / 3 PULITO | 0 / 0 / 3 / 3 PULITO | corretti tutti (`gstack/03`, `03b`); ci sono medi, quindi si rifà il giro |
