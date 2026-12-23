@@ -69,7 +69,7 @@ Velocità = (VCPL_a / 250 + t_x) / (VCPL_b / 250 + t_x), in µs. t_x 2,74 e 6,38
 - Risposta 1: se il 331 senza corsia arrivasse al suo limite (2.416-2.441) e la corsia restasse com'è, la corsia andrebbe ancora **1,074-1,086** volte più veloce. Per queste tre divisioni la risposta non dipende dal nostro calendario.
 - Risposta 2: se i 315 core arrivassero al limite dell'insieme trovato (2.099-2.111) e i 420 restassero come sono, i 420 andrebbero **1,061-1,068** volte più veloci. Con il limite più basso visto nel seme 1 (2.059,
   con un altro insieme) sarebbe **1,048**. Quindi non è una garanzia: una ricerca migliore solo a 315 core potrebbe portare il guadagno sotto il 5%.
-- **Prova contraria, fuori dalla regola** (MISURATO, FPGA 6 e 0, seme 1, `risultati/lunga-s1.jsonl`): stessa ricerca ma più lunga (8 catene, 5 giri per passo, pazienza 60, 9-12 minuti a corsa), 0 errori al ricontrollo.
+- **Prova contraria, fuori dalla regola** (MISURATO, FPGA 6 e 0, seme 1, `risultati/lunga-s1.jsonl`): stesso programma, ricerca più lunga e più fine (8 catene invece di 16, 5 giri per passo invece di 3, pazienza 60 invece di 40; 10-12 minuti a corsa), 0 errori al ricontrollo.
   A 315 core quasi non cambia (FPGA 6: 2.194 → 2.203; FPGA 0: 2.185 → 2.171), a 420 scende ancora (1.933 → 1.885; 1.931 → 1.886). Su queste due FPGA cercare di più allarga il guadagno dei 420 core, non lo stringe.
 
 Margine sul traguardo di 27,8 kHz (3 volte il miglior Verilator), con t_x 2,74 e 6,38, mediana dei semi: 331 senza corsia 3,25 e 2,89; 315 con la corsia 3,77 e 3,36; 420 con la corsia 4,30 e 3,83; 420 senza corsia 3,11 e 2,77. Sopra 1 il traguardo è raggiunto. È lo stesso conto di `../lr10-fnxir/RISULTATI-LR10.md` §4.
@@ -129,5 +129,6 @@ Tetto prudente di O8: 1.086.400 LUT, 3.273 per core. Corsia Lf 4: 26.716 LUT pi�
 | 4, codice | 0 / 0 / 2 / 5 | nel giro 5 | pulito; corretti tutti |
 | 5, risultati | 0 / 0 / 2 / 4 | 0 / 0 / 3 / 2 | numeri confermati; corrette le frasi che dicevano più della misura |
 | 6, dopo le correzioni | 0 / 0 / 0 / 2 | 0 / 0 / 0 / 2 | **PULITO**; corretti i bassi, prove automatiche rifatte |
+| 7, solo la ricerca più lunga di §2 | prima rilettura 0 / 0 / 1 / 3 (il passo 5 di `esegui.sh`) | seconda, revisore nuovo: 0 / 0 / 0 / 2 | **PULITO**; corretti tutti. Aggiunta piccola: due revisori esterni, senza rifare la skill gstack intera |
 
-**Durata:** dalle 02:05 alle 07:00 del 23/12, ora italiana. Il piano diceva 5-6 ore di macchina più 2 di revisioni.
+**Durata:** dalle 02:05 alle 07:01 del 23/12, ora italiana. Il piano diceva 5-6 ore di macchina più 2 di revisioni.

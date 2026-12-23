@@ -1,6 +1,6 @@
 #!/bin/bash
 # Rifà tutto. Prima servono i pezzi di lr10 senza stato morto (`o8-memorie/esegui.sh`, passo 6b). Le corse già in risultati/ non si rifanno.
-# Uso: bash esegui.sh PEZZI [CARTELLA]     Tempo: circa 2 ore e mezza con 4 CPU, fino a 9 GB con una divisione alla volta.
+# Uso: bash esegui.sh PEZZI [CARTELLA]     Tempo: circa 2 ore e mezza, più 45 minuti per il passo 5, con 4 CPU, fino a 9 GB con una divisione alla volta.
 set -euo pipefail
 cd "$(dirname "$0")"
 PEZZI=$1 T=${2:-/tmp/corsia-lr10}
@@ -28,9 +28,12 @@ $PY ricontrolla.py "$PEZZI" "$C" --guasti | tee risultati/guasti.txt
 # 4. tabelle in due modi
 python3 conti.py > risultati/conti.txt
 bash conti.sh risultati > risultati/conti-awk.txt
-# 5. a parte: ricerca più lunga sulle FPGA 0 e 6, seme 1 (circa 12 minuti)
+# 5. a parte: ricerca più lunga sulle FPGA 0 e 6, seme 1 (circa 45 minuti una alla volta, 12 con 4 insieme), poi il ricontrollo
+mkdir -p "$T/lunga"
 for x in 0:315 0:420 6:315 6:420; do
   n="p${x%:*}-k${x#*:}-N4-s1"
-  [ -e "$T/bin/$n.bin" ] || $PY prepara.py "$PEZZI" --o "$T/bin" --proc 1 "$x:4:1"
-  "$T/corsia" "$T/bin/$n.bin" "$T/$n-lunga.cal" --giri 5 --passi 600 --giri-passo 5 --pazienza 60 --catene 8
+  $PY prepara.py "$PEZZI" --o "$T/bin" --proc 1 "$x:4:1" >&2      # salta le divisioni già fatte
+  ln -sf "$(realpath "$T/bin/$n.div.pkl")" "$T/lunga/"
+  "$T/corsia" "$T/bin/$n.bin" "$T/lunga/$n.cal" --giri 5 --passi 600 --giri-passo 5 --pazienza 60 --catene 8
 done > risultati/lunga-s1.jsonl
+$PY ricontrolla.py "$PEZZI" "$T"/lunga/*.cal > risultati/lunga-ricontrollo.txt
