@@ -17,7 +17,7 @@ Tutti e tre almeno 95 %: v4. Tutti e tre sotto: SOTTO. Se no INCERTO: decide Mir
 Il posto del percorso di P10 (righe FNX|percorso_da|clk_main_a0 e percorso_a) si dice sempre:
   comune   ALU, banco, stadi, memoria, rete, stato, emissione, errori
   xsend    il buffer degli XSEND: D4 lo esclude, perché la B lo rimpicciolisce
-  host     il ponte o la porta dell'host: D4 non lo esclude, quindi conta in B; negli altri due conti no, perché è uguale in tutte le strade
+  host     il ponte o la porta dell'host: D4 non lo esclude, quindi conta in B; nel conto dei pezzi no, perché è uguale in tutte le strade
 Valgono solo se la riga della v4 finisce con "collegato tutto": se no i ritardi dei fili sono stime. P10 si usa solo se la sua riga dei
 tempi è FNX|tempi|post_route o FNX|tempi|post_route.VIOLATED: gli altri punti della corsa sono prima dei fili veri.
 

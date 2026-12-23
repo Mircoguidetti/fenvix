@@ -97,7 +97,7 @@ Nel dubbio un percorso conta "solo v4", cioè contro la v4: per esempio la B avr
 - O = quanto va almeno il core di oggi: il più alto fra "oggi" in questa corsa e il percorso peggiore della corsa P10, se c'è. Quel percorso può essere in un punto che non c'entra (porta dell'host, buffer degli `XSEND`): vale lo stesso,
   perché tutto il resto va almeno così. È un minimo, quindi può solo rendere il conto più severo.
 - **D4 alla lettera:** min(S, B) / B. B è il più basso fra C e il percorso peggiore di P10. Se quel percorso è nel buffer degli `XSEND` D4 lo esclude: allora, o senza P10, B = C. Se è nella porta dell'host D4 lo conta;
-  gli altri due conti no, perché è uguale in tutte le strade.
+  il conto dei pezzi no, perché è uguale in tutte le strade, e in quello severo sta solo in O, che è un minimo.
 - **Conto dei pezzi:** min(S, C) / C, cioè senza P10. **Conto severo:** S / O. In quest'ordine ognuno è uguale o più severo di quello prima.
 - Tutti e tre almeno 95 %: v4. Tutti e tre sotto: si corregge il pezzo peggiore una volta, poi B.
 - **Se non sono d'accordo: incerto.** Con D4 alla lettera sarebbe v4: gli altri due li ho aggiunti io, quindi decide Mirco con i numeri davanti. Le cause possibili sono quattro, e `regola.py` dice quale:
