@@ -5,7 +5,7 @@ Questo testo dice solo che cosa si aggiunge o cambia rispetto a `../isa-v4/ISA-v
 Un programma senza corsia resta `isa` = 4 e non cambia.
 
 - Tabella delle istruzioni, fonte unica della codifica: `corsia-v4.csv`. Lettore, codifica e controlli di riferimento: `prova/corsia_isa.py`. Prove: `prova/prove.py`.
-- Passo C1 di `../PIANO-v4.md`. Piano e scelte: `PIANO.md`. **Stato: C1 chiuso, C3 può partire** (C2 aspetta che si chiuda la prima parte del compilatore v4: è sul ramo dal 23/12, ancora in revisione). Lo usano C2 (compilatore), C3 (interprete) e C7 (circuito).
+- Passo C1 di `../PIANO-v4.md`. Piano e scelte: `PIANO.md`. **Stato: C1 chiuso, C3 chiuso** (`interprete/RISULTATI.md`; C2 aspetta che si chiuda la prima parte del compilatore v4: è sul ramo dal 23/12, ancora in revisione). Lo usano C2 (compilatore), C3 (interprete) e C7 (circuito).
 - Quando il thread del core v4 chiude, questo testo si unisce a `ISA-v4.md`.
 
 ## Cosa ha verificato / cosa NON ha verificato

@@ -8,13 +8,13 @@ Codice: `lab/rtl-fpga/corsia-v4/`. Piano: `PIANO.md`. Uscite: `lab/rtl-fpga/cors
 | Prova | Risultato |
 | --- | --- |
 | P1 | i 20 programmi già confrontati con `corsia.v`: 26.196 scritture, 2.638 invii, 16.013 arrivi, **0 differenze** |
-| P2 | 400 circuiti a caso, 9.171 Vcycle: stato, memorie e uscite uguali all'interprete RTL. 286 programmi con catene di riporto nella corsia, 139 con un riporto a 1, 200 con registri riusati appena liberi |
-| P3 | gli 87 guasti di C1 presi ognuno dal suo controllo, più 53 che si vedono solo sul documento o sul registro 21 |
+| P2 | 400 circuiti a caso, 9.171 Vcycle: stato, memorie e uscite uguali all'interprete RTL. 286 programmi con catene di riporto nella corsia, 139 con un riporto a 1 (su 200 guardati), 200 con registri riusati appena liberi |
+| P3 | gli 87 guasti di C1 presi ognuno dal suo controllo, più 60 che si vedono solo sul documento o sul registro 21 |
 | P4 | 13.000 programmi, 12.500 rotti in un punto: controllo prima di partire e controllo mentre gira **sempre d'accordo**. K8, che C1 non aveva provato fino in fondo, è scattato 3.403 volte |
 | P5 | pausa del §6: 0 scontri su 8 tori e latenze; con un ciclo in meno 120. 4.484 pause della fermata, 0 scontri |
 | P6 | stato, copie, uscite e pacchi nella corsia fino al registro 4.095 |
-| P7 | circuito finto da 14.252 operazioni, 324 core, 20 Vcycle in una corsa: 3,9 s per Vcycle, 296 MB (Intel Xeon 2,60 GHz, un core). Quindi 200 cicli in 12,9 minuti (**STIMATO**, calcolato dai 20). Il limite era 30 |
-| P8 | 100 regole tolte o sbagliate una alla volta: **100 viste**. In più 248 cambi fatti in automatico, uno per ogni confronto, numero, segno, condizione e chiamata: 234 visti, 14 non cambiano nessuna risposta e il perché è scritto (`cambi_automatici.py`) |
+| P7 | circuito finto da 14.252 operazioni, 324 core, 20 Vcycle in una corsa: 2,8 s per Vcycle, 303 MB (Intel Xeon 2,60 GHz, un core). Quindi 200 cicli in 9,2 minuti (**STIMATO**, calcolato dai 20; la stessa prova ha dato fra 2,3 e 3,9 s secondo quanto era carica la macchina). Il limite era 30 |
+| P8 | 101 regole tolte o sbagliate una alla volta: **101 viste**. In più 260 cambi fatti in automatico, uno per ogni confronto, numero, segno, condizione e chiamata: 244 visti, 2 fermati perché riempiono la memoria, 14 non cambiano nessuna risposta e il perché è scritto (`cambi_automatici.py`). **0 sfuggiti** |
 | P9 | 60 `XSEND` di fila dalla corsia: 15 valori in coda, anche con la corsia sulla FPGA 1. Contando s + L ne sarebbero sembrati 5 |
 
 **NON verificato:**
@@ -33,3 +33,9 @@ Codice: `lab/rtl-fpga/corsia-v4/`. Piano: `PIANO.md`. Uscite: `lab/rtl-fpga/cors
 | --- | --- | --- | --- |
 | 1 | piano | 0 / 1 / 5 / 2, non pulito (`gstack/01`) | 0 / 1 / 3 / 2, non pulito (`gstack/02`) |
 | 2 | piano, codice, prove | 0 / 0 / 2 / 6, pulito (`gstack/03`) | 0 / 0 / 2 / 3, pulito (`gstack/04`) |
+| 3 | piano, codice, prove | 0 / 0 / 0 / 3, pulito (`gstack/05`) | 0 / 0 / 0 / 3, pulito (`gstack/06`), un revisore nuovo |
+
+Al giro 3 tutti e due i pareri erano puliti con soli bassi: corretti, rifatte tutte le prove automatiche sul codice finale, chiuso senza un altro giro (regola del 22/12).
+
+## Tempo
+Stimato dal piano 2 g (circa 4,4 ore), stimato qui 3,2 ore. **MISURATO: circa 3,8 ore**, dalle 10:16 alle 14:05 UTC del 23/12. In più rispetto alla stima: i cambi automatici, che non erano previsti. Dentro il doppio e la metà: il codice non va rifatto da capo.

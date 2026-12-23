@@ -1,6 +1,6 @@
-# Piano: la corsia nell'interprete del motore (C3), 23/12/2026, versione 3
+# Piano: la corsia nell'interprete del motore (C3), 23/12/2026, versione 4
 
-Corretto dopo il giro 1 (`gstack/01`, `gstack/02`) e il giro 2 (`gstack/03`, `gstack/04`): tutti i rilievi accettati, con la loro prova. Le modifiche stanno in fondo.
+Corretto dopo il giro 1 (`gstack/01`, `gstack/02`) e il giro 2 (`gstack/03`, `gstack/04`) e il giro 3 (`gstack/05`, `gstack/06`, solo bassi): tutti i rilievi accettati, con la loro prova. Le modifiche stanno in fondo.
 
 **Cosa vendiamo e a chi** (`../../PIANO-v4.md` r. 40-42): ore di simulazione RTL più veloci di Verilator, dentro la CI, a startup di chip. Qui non ci sono numeri di mercato.
 
@@ -44,7 +44,7 @@ Un programma `isa` = 4 passa ancora da `modello_v4.py`, che non cambia.
 | `_nome_posti` | rifiuta i registri da 2.048 in su | per la corsia vale 0-4.095 |
 | `_statico`, `_esegui` | un `SEND` verso NX · NY è rifiutato, e la sua strada nel toro non finirebbe mai | per la corsia niente toro: una porta d'arrivo per banco |
 | `colleg` e le note di ogni Vcycle | non si buttano fino a fine corsa: circa 85 MB per Vcycle sul circuito di P7 (MISURATO, giro 2) | si buttano a ogni Vcycle |
-| valori di `init`, `tabella`, `cassetta`, `Rd` | la v4 guarda solo l'intervallo: 7.5 passa | solo interi (K13) |
+| numeri del documento | la v4 guarda solo l'intervallo: 7.5 passa | in tutto il documento solo interi (K13) |
 | `prog`, una istruzione per ciclo | la corsia ne ha 8 | mappa a parte, posto per posto |
 | `avvelena` | avvelena 2.048 registri: i temporanei della corsia (banchi 8-15) resterebbero puliti | tutti e 4.096, valore e riporto |
 | pausa (hmax) | con la corsia può servire più lunga | minimo del §6, per FPGA |
@@ -102,9 +102,17 @@ Il piano dice 2 g, cioè circa 4 ore e mezza al ritmo del piano (2,2 ore per gio
 | Rilievo | Correzione |
 | --- | --- |
 | Memoria che cresce a ogni Vcycle (medio, tutti e due) | le note si buttano a ogni Vcycle; P7 fa 20 Vcycle in una corsa e controlla la memoria |
-| P8 non copriva ogni regola (medio, tutti e due) | casi nuovi in P3, P6 e P9, registri riusati in P2 e P4, elenco da 77 a 100 guasti, e i cambi automatici su ogni riga (`cambi_automatici.py`) |
+| P8 non copriva ogni regola (medio, tutti e due) | casi nuovi in P3, P6 e P9, registri riusati in P2 e P4, elenco da 77 a 100 guasti (101 dopo il giro 3), e i cambi automatici su ogni riga (`cambi_automatici.py`) |
 | Numeri di P7 diversi dal file; `guasti.txt` composto da due corse (bassi) | rilanciati, copiati dall'uscita |
 | Un valore non intero in un core normale; `F` enorme (bassi) | rifiutati |
 | `Limiti` chiedeva le istruzioni a parte, che chi legge i file non ha (basso) | le prende dal programma |
 | `strada`: codice che nessuno usa (basso) | tolta |
 | Scelta vuota delle prove che esce 0; minimo dei riporti 48 e non 50 (bassi) | corretti |
+
+## Cosa è cambiato dopo il giro 3 (pulito per tutti e due, solo bassi)
+| Rilievo | Correzione |
+| --- | --- |
+| Un numero non intero nei nomi, nei lotti o nelle memorie passava, poi un errore di Python (tutti e due) | un controllo solo su tutto il documento, con i casi in P3 |
+| Nessuna prova con la parte della rete diversa da 1.792-2.047 (gstack) | tre programmi con R e Rn diversi in P6, due guasti in più |
+| `cambi_automatici.py` contava come visto un cambio fermato dal tempo, e saltava le condizioni fatte di un nome solo (gstack; esterno) | contati a parte; condizioni aggiunte |
+| 139 programmi con riporto a 1: contati su 200, non su 400 (esterno) | scritto in `RISULTATI.md` |

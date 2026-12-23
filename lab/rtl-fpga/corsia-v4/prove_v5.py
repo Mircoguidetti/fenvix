@@ -359,7 +359,7 @@ def p3():
     prova(None, registri={'q': reg((0, 6, 4095))})              # l'ultimo registro
     prova('inesistente', registri={'q': reg((0, 6, 4096))})
     prova('inesistente', registri={'q': reg((0, 6, -1))})
-    prova('inesistente', registri={'q': reg((0, 6, 1.5))})
+    prova(13, registri={'q': reg((0, 6, 1.5))})
     prova('inesistente', registri={'q': reg((0, 7, 5))})        # un core dopo la corsia
     prova('inesistente', registri={'q': reg((0, 0, 2048))})     # nei core normali il limite resta 2.047
     prova('inesistente', posti=None, core={0: []}, registri={'q': reg((0, 6, 5))})
@@ -394,10 +394,15 @@ def p3():
     prova(1, isa=4)
     prova(1, isa=5.0)                                           # uguale a 5, ma non intero
     prova(None, lambda a: a['posti'][0].append((40, 'OR', dict(rd=P(0, 5), a=P(7, 9), b=P(7, 9)))), uscite={'u': dict(w=16, parole=[[0, 6, P(0, 5)]])})      # un'uscita sì
-    for campo, v in (('init', [[1, 7.5]]), ('tabella', [0] * 31 + [0.5]), ('cassetta', [[0, 1.0]]), ('Rd', 0.0), ('core', 0.0)):
+    for campo, v in (('init', [[1, 7.5]]), ('tabella', [0] * 31 + [0.5]), ('cassetta', [[0, 1.0]]), ('Rd', 0.0), ('Rd', False), ('core', 0.0)):
         doc, ist, dati = a_mano(**copy.deepcopy(base))
         doc['core'][0][campo] = v
         rifiuta(lambda: carica(doc, ist, dati), 13, conto)
+    # e in ogni altra parte del documento: nomi, larghezze, memorie, ingressi, posti dei lotti
+    for k in (dict(registri={'q': reg((0, 0, 20.0))}), dict(registri={'q': dict(reg((0, 0, 20)), w=16.0)}), dict(uscite={'u': dict(w=16, parole=[[0, 0.0, 20]])}),
+              dict(memorie={'m': dict(fpga=0, core=0, base=0.5, w=16, parole_per_voce=1, profondita=4)}), dict(ingressi={'i': {'w': 16.0}}),
+              dict(ingressi={'i': {'w': 16}}, lotti=[dict(tipo='ingresso', da='host', a=0, scadenza=0, voci=[dict(ingresso=['i', 0], posti=[[0, 0.0]])])])):
+        prova(13, **k)
     # un SEND verso la corsia dove la corsia non c'è: prima di partire e mentre gira
     prova(7, posti=None)
     rifiuta(lambda: V5.Macchina(V5.Programma(*a_mano(**{**copy.deepcopy(base), 'posti': None}), senza=None)).corsa(1), 7, conto)
@@ -779,6 +784,12 @@ def _casi_a_mano(P):
     assert {r: v for r, v in enumerate(g.V[6]) if v} == {5: 11, 6: 22} and not any(g.C[6]) and m.p.isa == m.p.doc['isa'] == 5
     m.corsa(1)
     assert (g.V[0][20], g.V[0][1800]) == (11, 22)
+    # la parte della rete comincia a R - Rn, dovunque sia
+    for R, Rn, rd in ((1024, 256, 800), (1024, 512, 512), (512, 64, 511)):
+        m = V5.Macchina(V5.Programma(*a_mano({0: [(0, 'SEND', dict(core=1, rd=rd, a=1))], 1: []}, {0: [(0, 'SEND', dict(core=0, rd=rd, a=5))]},
+                                             R=R, Rn=Rn, core_init={0: [[1, 7]]}, init=[[5, 6]])))
+        m.corsa(1)
+        assert (m.fpga[0].V[0][rd], m.fpga[0].V[1][rd]) == (6, 7)
     # K7 mentre gira: un core che non c'è, e un registro oltre R
     for core, posti in (({0: [(0, 'SEND', dict(core=1, rd=900, a=1))]}, {}), ({0: [(0, 'SEND', dict(core=0, rd=1024, a=1))]}, {}),
                         ({0: []}, {0: [(0, 'SEND', dict(core=1, rd=900, a=5))]}), ({0: []}, {0: [(0, 'SEND', dict(core=0, rd=1024, a=5))]})):
@@ -810,7 +821,7 @@ def memoria():
 def p7():
     """tempo per Vcycle con un circuito finto grande come il Rocket piccolo (14.252 operazioni, contratti/ISA.md)"""
     cir = G.Circuito(1, memorie=False)
-    r, quante, lato = random.Random(7), 1500 if VELOCE else 14252, 8 if VELOCE else 18      # 18 x 18 come lr10: ogni registro si usa una volta sola
+    r, quante, lato = random.Random(7), 1500 if VELOCE else 14252, 8 if VELOCE else 18      # 18 x 18 come lr10
     cir.nreg = 1200
     cir.iniziali = [r.getrandbits(16) for _ in range(cir.nreg)]
     cir.nodi, cir.scritture = [], []
