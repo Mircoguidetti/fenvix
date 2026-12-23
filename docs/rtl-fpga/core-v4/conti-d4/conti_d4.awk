@@ -39,7 +39,7 @@ function maxB(i, tx, z,   q, m) { m = 1e9; for (q = 20; q <= 100; q += 20) m = m
 function maxC(i, tx, z,   q, m) { m = 1e9; for (q = 20; q <= 100; q += 20) m = min(m, pC(i, tx, z, q / 100, .4)); return m }
 function apri() { LO = 1e9; HI = -1e9 }
 function vedi(r) { LO = min(LO, r); HI = max(HI, r) }
-function tronca(x) { return sprintf("%.2f", int(x * 100 + 1e-9) / 100) }
+function tronca(x) { return sprintf("%.3f", int(x * 1000) / 1000) }
 function campo(n) { return sprintf("%." n "f-%." n "f", LO, HI) }
 function m_(t) { return 1000 / 27.81 / t }          # margine di un periodo in microsecondi
 function rapporti(q,   i, j, w, u, r) {
@@ -95,7 +95,7 @@ BEGIN {
     xx = 11.25 + (u[9] + u[11] + 17) / u[1]
     pb = strada_b(u[3], u[2], 11.25, u[5] + u[10], u[6] * 2.85, u[4] / 100); pc = strada_c(u[7], u[1], xx, u[8] / 100, 0); r = pb / pc + 1e-9
     mb = m_(pb) + 1e-9; mc = m_(pc) + 1e-9; m2 = m_(strada_c(u[7], u[1], xx, 0, 0, 2)) + 1e-9
-    printf "lr10, pesante: R %.3f; margine: B %s, v4 %s, v4 con due cicli in volo %s. Scelta: ", int(r * 1000) / 1000, tronca(mb), tronca(mc), tronca(m2)
+    printf "lr10, pesante: R %s; margine: B %s, v4 %s, v4 con due cicli in volo %s. Scelta: ", tronca(r), tronca(mb), tronca(mc), tronca(m2)
     if (r < .95 && mb >= 1) print "B"
     if (r < .95 && mb < 1) print "decide Mirco: R dice B, ma B non arriva all'obiettivo" (m2 >= 1 ? "; la v4 con due cicli in volo sì (14 giorni in più)" : "")
     if (r >= .95 && mc >= 1) print "v4"

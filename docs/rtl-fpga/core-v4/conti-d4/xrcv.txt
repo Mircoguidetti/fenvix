@@ -1,6 +1,6 @@
 # Uscite di xrcv.py (MISURATO, 22/12/2026): Rocket a 64 core (FNX-IR sha256 cc58e7341675cf68..., lo stesso di PIANO-A2.md), A2, divisione (a), 8 FPGA, L = 14.
 # VCPL di oggi: lab/rtl-fpga/fase3a/risultati/a2-misura/A2-k<k>-a-<ordine>.txt. Prova dei programmi: xrcv.py prova, 120 su 120 uguali all'interprete per ogni strada e tetto.
-# Parole diverse che un altro core legge, contate nei lotti (FILE.txt.lotti): 17216 su 20165 scambiate, in ognuno dei 15 programmi qui sotto.
+# Parole mandate a un'altra FPGA e lette da almeno un suo core (un valore che va a più FPGA conta una volta per ognuna), contate nei lotti (FILE.txt.lotti): 17216 su 20165, in ognuno dei 15 programmi qui sotto.
 # strada, tetto per lotto | core per FPGA | ordine | VCPL di oggi -> nuovo | crescita | posti nel core più carico | registri della rete vivi insieme, al massimo | FPGA sopra 256
 B 16 | 96 | a0 | 4605 -> 4605 | +0.0 % | 112 | 374 | 4
 v4 16 | 96 | a0 | 4605 -> 4717 | +2.4 % | 112 | 376 | 4

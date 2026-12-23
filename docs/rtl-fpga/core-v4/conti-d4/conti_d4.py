@@ -74,7 +74,7 @@ def meglio(strada, p, tx, *altro):      # il q migliore
 
 
 def tronca(x):
-    return f'{int(x * 100 + 1e-9) / 100:.2f}'
+    return f'{int(x * 1000) / 1000:.3f}'
 
 
 def campo(valori, n=2):
@@ -104,7 +104,7 @@ def misurato(f4, fb, vb, q, sb, pb, v4, distanza, s4, piu_b=S_LR10, piu_4=S_LR10
         scelta = 'decide Mirco: B arriva all\'obiettivo, la v4 solo con due cicli in volo (14 giorni in più)'
     else:
         scelta = 'v4, con due cicli in volo (14 giorni in più)'
-    print(f'lr10, pesante: R {int(r * 1000) / 1000:.3f}; margine: B {tronca(mb)}, v4 {tronca(mc)}, v4 con due cicli in volo {tronca(m2)}. Scelta: {scelta}')
+    print(f'lr10, pesante: R {tronca(r)}; margine: B {tronca(mb)}, v4 {tronca(mc)}, v4 con due cicli in volo {tronca(m2)}. Scelta: {scelta}')
 
 
 if len(sys.argv) > 1:

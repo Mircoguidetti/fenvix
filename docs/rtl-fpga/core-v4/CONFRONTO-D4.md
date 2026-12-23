@@ -225,18 +225,20 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
 5. **Prima delle 30 sintesi** se ne fa una della strada scelta alla taglia di lr10, cioè **266 core** (320 solo con O8), dentro le 5 approvate; se sono finite, o se sono finiti i 75 €, serve un sì di Mirco
    (9-20 €). Il clock vero di lr10 è quello. **Poi si rifà il controllo dell'obiettivo del passo 4 tale e quale,** con i clock nuovi: per la strada scelta quello di questa sintesi, per l'altra quello
    della regola "Clock di B" letta sul rapporto nuovo (se la sintesi è di B, per la v4 il più basso fra questo e il suo del passo 2). R non si guarda più: la strada resta quella scelta.
-   Se arriva all'obiettivo si parte con le 30. Se no le 30 non partono e **decide Mirco** fra le soluzioni del passo 4; un'altra sintesi prende un'altra delle 5 o un altro sì di Mirco (9-20 €).
+   Se la sintesi è a 320 core con O8, al posto dei tre casi a 80 si guardano i tre a 96, ricompilati con O8.
+   **Le 30 partono solo se la strada scelta arriva con un ciclo in volo.** Se no aspettano e **decide Mirco** fra le soluzioni del passo 4, due cicli in volo compresi. Se la
+   soluzione cambia il circuito si fa prima quella, poi di nuovo questa sintesi (un'altra delle 5, o un altro sì di Mirco, 9-20 €), poi le 30.
 
 **Piano B, e quanto costa cambiare idea:**
 - **dalla v4 a B** dopo la sintesi: si perdono 3 giorni e una sintesi (9-20 €), due se si prova il registro; raccolta e consegna della v4 si riusano. Dopo il
-  passo 5 le sintesi perse sono una in più, e si perde la parte del compilatore già scritta solo per la v4 (al più 4 giorni, §4);
+  passo 5 le sintesi perse sono una in più, e si perde la parte del compilatore già scritta solo per la v4 (al più 6 giorni: `XRCV` 2, costanti e mappa 1, prove 3, `PROGETTO-core-v4.md` §4);
 - **da B alla v4** più tardi: si perdono i 5 giorni dello scambio veloce e, a sintesi fatte, 299 € e 14 giorni.
 
 **Se Mirco dice no alla v4:** si va con B, non con A, e il passo 1 parte lo stesso con il solo PCIM.
 
 ## 7. Revisione
 Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `review` completa (`--all-specialists`) su conti e contratto 4.1, e un revisore esterno
-(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`82`.
+(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`85`.
 
 | Giro | `plan-ceo-review` | `review` conti e ISA 4.1 | Revisore esterno | Dopo |
 | --- | --- | --- | --- | --- |
@@ -258,3 +260,4 @@ Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `revie
 | 16 | 0 / 0 / 1 / 1 PULITO | 0 / 0 / 0 / 2 PULITO | 0 / 0 / 1 / 0 PULITO | passi di consegna di lr10 × 2,85 invece di 3,32 (erano a favore della v4; le tabelle non cambiano); O8 si riprova con il compilatore cambiato prima della sintesi |
 | 17 | 0 / 0 / 1 / 2 PULITO | 0 / 0 / 0 / 1 PULITO | 0 / 0 / 0 / 1 PULITO | passo 5: scritto cosa si fa se con il clock vero l'obiettivo non è raggiunto; O8 costa 2,5-3 giorni, non 3-4 |
 | 18 | 0 / 0 / 1 / 4 PULITO | 0 / 0 / 0 / 1 PULITO | 0 / 0 / 0 / 1 PULITO | passo 5 accorciato: si rifà il controllo del passo 4, ogni strada con il suo clock |
+| 19 | 0 / 0 / 2 / 2 PULITO | 0 / 0 / 0 / 1 PULITO | 0 / 0 / 0 / 0 PULITO | passo 5: le 30 partono solo se si arriva con un ciclo in volo; con O8 si guardano i casi a 96 |
