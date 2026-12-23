@@ -5,12 +5,15 @@ trovate un giro dopo l'altro): nella fase 1 le prendeva questo confronto, dietro
 stesso confronto della fase 1 (`fase1/banco/confronto.py`, due Verilator con x-assign 0 e 1, uscite, registri e memorie
 dopo ogni fronte), così com'è, da fuori; cambia solo il banco: ingressi a caso su tutte le porte.
 
-confronta(file_v, top, f, cartella=None, cicli=2000, seme=7) -> testo per il resoconto; ErroreConfronto alla prima differenza o se
+confronta(file_v, top, f, cartella=None, cicli=2000, seme=7) -> testo per il resoconto (anche i bit mai confrontati in
+modo stretto, perché X in Verilator); ErroreConfronto alla prima differenza o se
 il confronto non si può fare (il guscio allora non si scrive: `--senza-confronto` per farlo lo stesso, scritto nel
 resoconto e nel modulo).
 """
 import os
 import random
+import re
+import shutil
 import sys
 import tempfile
 
@@ -19,39 +22,41 @@ FASE1 = os.path.join(QUI, '..', 'fase1')
 sys.path[:0] = [os.path.join(FASE1, 'fnxir'), os.path.join(FASE1, 'banco')]
 import interprete  # noqa: E402
 import verilator as V  # noqa: E402
-from confronto import Differenza, confronta as confronta_fase1  # noqa: E402
+from confronto import Differenza, _maschera, confronta as confronta_fase1  # noqa: E402
 
 
 class ErroreConfronto(Exception):
     pass
 
 
-def _reset(nome):
-    """None se non è un reset; altrimenti il valore attivo (1, o 0 per i nomi che finiscono in n / _n / _b)"""
-    b = nome.lower()
-    if 'rst' not in b and 'reset' not in b:
-        return None
-    return 0 if b.endswith(('n', '_n', '_b')) and not b.endswith('reset') else 1
+# un ingresso di 1 bit che si chiama come un reset: `rst` o `reset` all'inizio del nome o di un suo pezzo, con o senza
+# `n` davanti (rst, rst_n, rst_ni, nrst, rstb, sys_rst, resetn; non burst, first). Il verso non si indovina dal nome
+# (revisori del giro 11: rst_ni, rst_l, rstb sono attivi bassi, rst_in alto): il confronto si fa con tutti e due
+RESET = re.compile(r'(^|[_\d])n?(rst|reset)', re.IGNORECASE)
+
+
+def ingressi_reset(ingressi):
+    return [n for n, w in ingressi if w == 1 and RESET.search(n)]
 
 
 class BancoCasuale:
-    """Ingressi a caso su tutte le porte (seme fisso). Un ingresso che si chiama come un reset è attivo nei primi 3 cicli
-    e poi nel 2% dei cicli, così il chip esce dal reset (come BancoGenerico di fase1/test/test_memorie.py)."""
+    """Ingressi a caso su tutte le porte (seme fisso). Con `attivo` = {nome: valore}, quei reset valgono il valore attivo
+    nei primi 3 cicli e poi nel 2% dei cicli, così il chip esce dal reset; senza, ogni bit è a caso al 50%."""
 
-    def __init__(self, ingressi, seme):
+    def __init__(self, ingressi, seme, attivo=None):
         self.ingr = ingressi
+        self.attivo = attivo or {}
         self.r = random.Random(seme)
         self.finito = False
 
     def ingressi(self, k):
         d = {}
         for n, w in self.ingr:
-            a = _reset(n)
-            if a is None:
-                d[n] = self.r.getrandbits(w)
+            if n in self.attivo:
+                a = self.attivo[n]
+                d[n] = a if (k < 3 or self.r.random() < 0.02) else 1 - a
             else:
-                attivo = k < 3 or self.r.random() < 0.02
-                d[n] = (a if attivo else 1 - a) if w == 1 else (self.r.getrandbits(w) if not attivo else 0)
+                d[n] = self.r.getrandbits(w)
         return d
 
     def osserva(self, k, o):
@@ -61,8 +66,89 @@ class BancoCasuale:
         return {}
 
 
+def _solo_uscite(interp, vl0, vl1, f, banco, cicli):
+    """Come confronta della fase 1 ma solo sulle uscite (bit stretti: uguali nei due Verilator), per i chip i cui nomi
+    dei registri la fase 1 non traduce (H5, per esempio un registro in un blocco generate: revisore gstack del giro 11)."""
+    w = {n: f.larghezza(v) for n, v in f.uscite}
+    stretti = tutti = 0
+    for k in range(cicli):
+        ing = banco.ingressi(k)
+        for sim in (interp, vl0, vl1):
+            sim.imposta(ing)
+        oi, o0, o1 = interp.valuta(), vl0.valuta(), vl1.valuta()
+        for n in oi:
+            m = _maschera(o0[n], o1[n], w[n])
+            stretti += bin(m).count('1')
+            tutti += w[n]
+            if (oi[n] ^ o0[n]) & m:
+                raise Differenza(f'ciclo {k}: uscita {n} diversa su bit stretti: interprete {oi[n]:#x}, verilator '
+                                 f'{o0[n]:#x} (x-assign 1: {o1[n]:#x})')
+        for sim in (interp, vl0, vl1):
+            sim.fronte()
+    return stretti, tutti
+
+
+PREFISSO = (0, 0, 0, 1, 1, 1)
+
+
+def _prefisso(sims, ingr, rst, seme):
+    """Prima di confrontare, se il chip ha reset: 6 cicli con i reset a 0 e poi a 1 (gli altri ingressi a caso), così
+    il chip ha avuto un reset in tutti e due i versi, e poi il banco della corsa. Senza, nella corsa con il verso
+    sbagliato il chip non ha mai il reset all'inizio e si confrontano stati prima di ogni reset, che nel chip sono X:
+    PicoRV32 con `cpu_state` a 0 (nessun caso del `(* full_case *) case (cpu_state)`) dà `set_mem_do_rdata` 0 in
+    Verilator e 1 nel FNX-IR, che prende l'ultimo caso. Questi cicli non si confrontano (limite scritto in RISULTATI)."""
+    if not rst:
+        return
+    r = random.Random(seme + 1000)
+    for v in PREFISSO:
+        ing = {n: (v if n in rst else r.getrandbits(w)) for n, w in ingr}
+        for sim in sims:
+            sim.imposta(ing)
+            sim.valuta()
+        for sim in sims:
+            sim.fronte()
+
+
+def _una_corsa(so0, so1, cartella, nome, top, f, ingr, usc, banco, cicli, rst=()):
+    """una corsa con due Verilator nuovi (copie delle librerie: ogni copia caricata ha il suo stato)"""
+    c0, c1 = os.path.join(cartella, f'v0-{nome}.so'), os.path.join(cartella, f'v1-{nome}.so')
+    shutil.copy(so0, c0)
+    shutil.copy(so1, c1)
+    vl0 = V.ModelloVerilator(c0, top, ingr, usc, f.clock)
+    vl1 = V.ModelloVerilator(c1, top, ingr, usc, f.clock, rand_reset=1)
+    try:
+        try:
+            it = interprete.Interprete(f, 'generato')
+            _prefisso((it, vl0, vl1), ingr, rst, banco.seme)
+            r = confronta_fase1(it, vl0, vl1, f, top, banco, cicli)
+            return ('tutto', r)
+        except Differenza as e:
+            if 'copertura dei nomi' not in str(e):
+                raise
+        vl0.chiudi()
+        vl1.chiudi()
+        shutil.copy(so0, c0 + '2')
+        shutil.copy(so1, c1 + '2')
+        vl0 = V.ModelloVerilator(c0 + '2', top, ingr, usc, f.clock)
+        vl1 = V.ModelloVerilator(c1 + '2', top, ingr, usc, f.clock, rand_reset=1)
+        banco.r = random.Random(banco.seme)
+        it = interprete.Interprete(f, 'generato')
+        _prefisso((it, vl0, vl1), ingr, rst, banco.seme)
+        return ('uscite', _solo_uscite(it, vl0, vl1, f, banco, cicli))
+    finally:
+        vl0.chiudi()
+        vl1.chiudi()
+
+
+def _elenco(nomi, n=8):
+    return 'nessuno' if not nomi else f'{len(nomi)} nomi: ' + ', '.join(nomi[:n]) + (', ...' if len(nomi) > n else '')
+
+
 def confronta(file_v, top, f, cartella=None, cicli=2000, seme=7):
-    """cartella None: i due Verilator si costruiscono in una cartella temporanea, cancellata alla fine."""
+    """cartella None: i due Verilator si costruiscono in una cartella temporanea, cancellata alla fine. Corse: una con
+    ogni bit a caso al 50%, e per ogni verso dei reset (tutti attivi alti, tutti attivi bassi) una con i reset rari."""
+    if cicli < 1:
+        raise ErroreConfronto(f'cicli del confronto: {cicli}, ne serve almeno 1')
     if cartella is None:
         with tempfile.TemporaryDirectory(prefix='fnx_confronto_') as d:
             return confronta(file_v, top, f, d, cicli, seme)
@@ -74,15 +160,26 @@ def confronta(file_v, top, f, cartella=None, cicli=2000, seme=7):
                         x_initial='unique')
     except V.ErroreVerilator as e:
         raise ErroreConfronto(f'Verilator del confronto non si costruisce: {str(e)[-400:]}')
-    vl0 = V.ModelloVerilator(so0, top, ingr, usc, f.clock)
-    vl1 = V.ModelloVerilator(so1, top, ingr, usc, f.clock, rand_reset=1)
-    try:
-        r = confronta_fase1(interprete.Interprete(f, 'generato'), vl0, vl1, f, top, BancoCasuale(ingr, seme), cicli)
-    except Differenza as e:
-        raise ErroreConfronto(f'il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso (seme '
-                              f'{seme}): {e}')
-    finally:
-        vl0.chiudi()
-        vl1.chiudi()
-    return (f'{r["cicli"]} cicli uguali con ingressi a caso (seme {seme}), {r["registri_confrontati"]} registri e '
-            f'{r["memorie_confrontate"]} memorie confrontati a ogni fronte')
+    rst = ingressi_reset(ingr)
+    corse = [('a caso', None)] + ([('reset attivi alti', {n: 1 for n in rst}), ('reset attivi bassi', {n: 0 for n in rst})]
+                                  if rst else [])
+    righe = []
+    for j, (nome, attivo) in enumerate(corse):
+        banco = BancoCasuale(ingr, seme + j, attivo)
+        banco.seme = seme + j
+        try:
+            tipo, r = _una_corsa(so0, so1, cartella, str(j), top, f, ingr, usc, banco, cicli, set(rst))
+        except Differenza as e:
+            raise ErroreConfronto(f'il chip in Verilator e il suo FNX-IR danno valori diversi con ingressi a caso '
+                                  f'(corsa "{nome}", seme {seme + j}): {e}')
+        if tipo == 'tutto':
+            tot = r['bit_ciclo_stretti'] + r['bit_ciclo_x']
+            righe.append(f'{nome}: {r["cicli"]} cicli uguali, {r["registri_confrontati"]} registri e '
+                         f'{r["memorie_confrontate"]} memorie a ogni fronte, bit-ciclo dello stato confrontati in modo '
+                         f'stretto {100 * r["bit_ciclo_stretti"] // max(tot, 1)}%, mai stretti (X in Verilator): '
+                         f'{_elenco(r["mai_stretti"])}')
+        else:
+            righe.append(f'{nome}: {cicli} cicli uguali SOLO SULLE USCITE (i nomi dei registri non si traducono, H5), '
+                         f'bit-ciclo stretti {100 * r[0] // max(r[1], 1)}%')
+    return (f'reset riconosciuti {rst or "nessuno"}' + (f' (prima di ogni corsa 6 cicli non confrontati con i reset a 0 '
+            f'e poi a 1)' if rst else '') + '; ' + '; '.join(righe))
