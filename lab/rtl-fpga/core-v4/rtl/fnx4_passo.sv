@@ -108,11 +108,13 @@ module fnx4_passo #(
   wire via = stato == CORSA && (!da_chiudere || (chiude && !basta)) && !blocca && !(in_pausa && p_cnt != 0);
   wire via_fine = via && t == vcpl - 1'b1;
 
-  logic [D-1:0] r_via, r_fine;
-  logic [DP-1:0] r_j;
+  // viaggiano sul chip: registri veri, che la sintesi può spandere e copiare, non una memoria a scorrimento (SRL), che sta in un
+  // punto solo. L'attributo è per Vivado, il reset per Yosys, che l'attributo non lo guarda
+  (* shreg_extract = "no" *) logic [D-1:0] r_via, r_fine;
+  (* shreg_extract = "no" *) logic [DP-1:0] r_j;
   always_ff @(posedge clk) begin
     r_via  <= rst ? '0 : D'({r_via, via});
-    r_fine <= D'({r_fine, via_fine});
+    r_fine <= rst ? '0 : D'({r_fine, via_fine});
     r_j    <= rst ? '0 : DP'({r_j, chiude});
   end
   assign av = r_via[DP-1];

@@ -1,0 +1,22 @@
+// Prove della pagina: python3 -m http.server 8102 in questa cartella, poi: node prove/test.js. Immagini in /tmp.
+const {chromium}=require('playwright');const fs=require('fs'),U='http://localhost:8102/';let bad=0;
+const ok=(n,c,x='')=>{if(!c)bad++;console.log(c?'ok ':'NO ',n,x)};
+const gl={args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']};
+(async()=>{const b=await chromium.launch(gl);
+const sizes=[[1440,640],[1440,900],[820,1100],[390,844],[360,640],[844,390],[2560,1300]].map(async([w,h])=>{const p=await b.newPage({viewport:{width:w,height:h}}),e=[];p.on('pageerror',x=>e.push(x.message));p.on('console',m=>m.type()==='error'&&e.push(m.text()));
+  await p.goto(U);await p.waitForFunction(()=>window.fenvixScreens);await p.waitForTimeout(500);await p.evaluate(()=>fenvixScreens.set(7));await p.waitForTimeout(100);await p.screenshot({path:`/tmp/t${w}x${h}.png`,fullPage:w<900});
+  const r=await p.evaluate(()=>{const R=e=>e.getBoundingClientRect(),q=s=>[...document.querySelectorAll(s)].map(R);return{over:document.documentElement.scrollWidth-innerWidth,cta:Math.max(...q('.head .btn,.lede').map(r=>r.bottom)),top:Math.min(...q('.scr').map(r=>r.top)),caps:q('figcaption').map(r=>r.bottom),cap:[...document.querySelectorAll('figcaption')].every(c=>c.scrollWidth<=c.clientWidth),n:fenvixScreens.screens.map(s=>s.chars),lit:fenvixScreens.screens.map(s=>s.lit)}});
+  const k=w+'x'+h;ok(k+' errori',!e.length,e.join());ok(k+' laterale',r.over<=0,r.over);ok(k+' schermi sotto i pulsanti',r.top-r.cta>=26,r.top-r.cta);ok(k+' tempi interi',r.cap);ok(k+' Fenvix finito e blu, Verilator sotto il 30%',r.lit[1]===1&&r.lit[0]===0&&r.n[0]/r.n[1]<.3,r.n.join());if(w===1440)ok(k+' i due tempi si vedono senza scorrere',Math.max(...r.caps)<=h,r.caps.join());await p.close()});
+const time=(async()=>{const p=await b.newPage({viewport:{width:900,height:700}});await p.goto(U);
+  const t=await p.evaluate(()=>new Promise(res=>{let f,v;const go=()=>{const s=window.fenvixScreens;if(s){const[a,c]=s.screens;if(c.done&&!f)f=s.clock;if(a.done&&!v)v=s.clock;if(v)return res([f,v])}requestAnimationFrame(go)};go()}));const k=(t[1]-.4)/(t[0]-.4);ok('rapporto dei tempi 5,5 ± 0,1',Math.abs(k-5.5)<.1,k.toFixed(3));
+  ok('stesse righe alla fine',await p.evaluate(()=>{const s=fenvixScreens;s.set(30);return s.screens[0].chars===s.screens[1].chars&&s.screens.every(x=>x.done)}));
+  await p.setViewportSize({width:1200,height:800});await p.waitForTimeout(300);ok('ridimensiona',await p.evaluate(()=>Math.abs(document.getElementById('stage').getBoundingClientRect().width-1200)<1));
+  ok('link morti',await p.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].every(a=>document.querySelector(a.getAttribute('href')))));
+  await p.evaluate(()=>{document.body.style.paddingBottom='3000px';scrollTo(0,2500)});await p.waitForTimeout(300);const a=await p.evaluate(()=>fenvixScreens.clock);await p.waitForTimeout(400);ok('fuori vista fermo',a===await p.evaluate(()=>fenvixScreens.clock))})();
+const still=(async()=>{const c=await b.newContext({reducedMotion:'reduce'}),p=await c.newPage();await p.goto(U);await p.waitForFunction(()=>window.fenvixScreens);const a=await p.evaluate(()=>[fenvixScreens.clock,fenvixScreens.screens[1].lit]);await p.waitForTimeout(300);ok('riduci movimento: fermo, Fenvix blu',a[1]===1&&a[0]===await p.evaluate(()=>fenvixScreens.clock))})();
+const nojs=(async()=>{const c=await b.newContext({javaScriptEnabled:false,viewport:{width:1440,height:900}}),p=await c.newPage();await p.goto(U);await p.waitForTimeout(400);await p.screenshot({path:'/tmp/tnojs.png'});ok('senza JavaScript: due immagini ferme',await p.locator('.flat').nth(1).isVisible())})();
+const nogl=(async()=>{const x=await chromium.launch({args:['--disable-gpu','--disable-3d-apis']}),p=await x.newPage();await p.goto(U);await p.waitForTimeout(600);ok('senza 3D: due immagini ferme',await p.locator('.flat').first().isVisible());await x.close()})();
+const menu=(async()=>{const p=await b.newPage({viewport:{width:390,height:844}});await p.goto(U);await p.click('#menu');const l=p.locator('.ddp a').first();ok('menu telefono',await l.isVisible());await p.keyboard.press('Escape');ok('menu chiuso',!await l.isVisible())})();
+await Promise.all([...sizes,time,still,nojs,nogl,menu]);
+const all=['index.html','js/screens.js'].map(f=>fs.readFileSync(f,'utf8')).join();ok('niente 4x o 5x',!/(?<![\d.])[45]x\b/.test(all));ok('8 h / 5,5 = 1 h 27 min',Math.floor(480/5.5)===87);
+await b.close();console.log(bad?bad+' FALLITE':'TUTTE PASSATE')})();
