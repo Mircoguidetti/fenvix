@@ -6,7 +6,15 @@ volta, con Mirco.
 **Cosa vendiamo e a chi:** simulazione RTL ciclo per ciclo su FPGA AWS, nel conto AWS del cliente; per chi progetta e verifica
 chip e oggi usa Verilator.
 
-## Deciso da Mirco (23/12)
+## Cambio di disegno (23/12, 17:29)
+
+Le due trame non sono piaciute: guardandole non si capiva a cosa servivano. **Scartate** (restano nel commit `2742ef7d`). Mirco ha
+detto "prova" a questa idea: lo stesso chip che avvia Linux su due schermi grandi in 3D, Verilator e Fenvix, con le stesse
+righe. Fenvix finisce e diventa blu mentre Verilator è ancora all'inizio. Sotto, 8 h e 1 h 27 min (8 h / 5,5). Titolo uguale.
+Deve capirsi anche da fermo. Com'è fatto: `README.md`. Le sezioni 3 e 4 qui sotto parlano del disegno scartato; 1, 2 e 5 valgono
+ancora, con una differenza: ora si usa three.js, copiato dalla home allo stesso commit.
+
+## Deciso da Mirco (23/12), prima versione
 
 - Titolo "Same result. 5.5x faster." Sotto: "Every cycle matches Verilator. You just stop waiting for it."
 - Disegno: due trame di linee sottili, una sopra l'altra. Quella di Fenvix si disegna 5,5 volte più in fretta. Quando arriva
