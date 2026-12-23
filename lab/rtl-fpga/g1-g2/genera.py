@@ -398,16 +398,17 @@ PEZZO_TEMPO = re.compile(r'"(?:\\.|[^"\\\n])*"|(?P<dir>^[ \t]*`(?:timescale|defa
 
 
 CONTROLLO = re.compile(r'`(ifdef|ifndef|elsif)\b[ \t]*(\([^)\n]*\)|[A-Za-z_][A-Za-z0-9_$]*)')
-GUARDIA = re.compile(r'`ifndef[ \t]+([A-Za-z_][A-Za-z0-9_$]*)\s*`define[ \t]+\1[ \t]*(?:\n|$)')
+GUARDIA = re.compile(r'`ifndef[ \t]+([A-Za-z_][A-Za-z0-9_$]*)\s*`define[ \t]+\1\b[^\n]*(?:\n|$)')
 COMMENTO = re.compile(r'"(?:\\.|[^"\\\n])*"|//[^\n]*|/\*.*?\*/', re.S)
 
 
 def macro_controllate(file_v, pre):
     """-> nomi delle macro che i file del chip (e i loro `include`, presi dalle righe `line di Verilator -E) controllano
     con `ifdef, `ifndef o `elsif, meno quelle usate solo come guardia di un include (`ifndef X subito seguito da
-    `define X vuoto). Il guscio è fatto con lo stato che queste macro hanno in `genera.py` (solo quelle di Verilator):
-    un banco che ne definisce una con `+define+` o in un file prima del chip cambierebbe il chip e non il guscio
-    (revisore esterno del giro 18, MEDIO: con `+define+LUNGO` il banco dopo il chip faceva 20 cicli, dopo il guscio 5)."""
+    `define X, anche con un valore: revisore gstack del giro 19). Un banco che ne definisce una con `+define+` o in un
+    file prima del chip cambierebbe il chip e non il guscio (revisore esterno del giro 18, MEDIO: con `+define+LUNGO` il
+    banco dopo il chip faceva 20 cicli, dopo il guscio 5). direttive_da_verilog tiene solo quelle che cambiano davvero
+    il testo del chip o le sue macro."""
     letti = []
     for m in re.finditer(r'^`line \d+ "((?:\\.|[^"\\])*)"', pre(*file_v, piatto=False), re.M):
         f = m.group(1).replace('\\"', '"').replace('\\\\', '\\')
@@ -496,9 +497,32 @@ def direttive_da_verilog(file_v, top=None):
         return out
     gia = set(macro(base))
     definite = [m for m in macro(fine) if m not in gia]
-    di_verilator = {m.group(1) for m in re.finditer(r'^`define[ \t]+([A-Za-z_][A-Za-z0-9_$]*)', base, re.M)}
-    controllate = [(n, n in di_verilator) for n in macro_controllate(file_v, pre)]
-    return prima, righe + definite, dentro, controllate
+    di_verilator = {m.group(1): m.group(2).strip() for m in
+                    re.finditer(r'^`define[ \t]+([A-Za-z_][A-Za-z0-9_$]*)([^\n]*)', base, re.M)}
+    # una macro controllata conta solo se definirla (o toglierla, per quelle di Verilator) cambia il testo del chip o le
+    # macro che restano: una macro che il chip definisce da solo in un suo header non cambia niente, anche se il banco
+    # ha già letto quell'header (revisori del giro 19, MEDIO: il guscio si fermava dove il chip era uguale)
+    def senza(t, n):
+        return [m for m in macro(t) if not re.match(rf'`define[ \t]+{re.escape(n)}\b', m)]
+    controllate = []
+    for n in macro_controllate(file_v, pre):
+        a = f'-U{n}' if n in di_verilator else f'-D{n}'
+        try:
+            cambia = pre(a, *file_v) != testo or senza(pre('--dump-defines', a, *file_v), n) != senza(fine, n)
+        except ErroreGuscio:
+            cambia = True
+        if cambia:
+            controllate.append((n, n in di_verilator))
+    return prima, righe + definite, dentro, controllate, di_verilator
+
+
+def definizioni_per_convertitore(direttive):
+    """Le macro di Verilator (`VERILATOR`, `SYSTEMVERILOG`...) che cambiano il chip vanno date anche al convertitore,
+    che non le ha: così il FNX-IR prende lo stesso ramo del chip in Verilator e del confronto (revisore esterno del giro
+    19, MEDIO: con `ifdef VERILATOR il FNX-IR aveva l'altro ramo, chip q 11, guscio q 12 con --senza-confronto)."""
+    if direttive is None:
+        return []
+    return [f'{n}={direttive[4][n]}' if direttive[4][n] else n for n, c in direttive[3] if c]
 
 
 def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=(), accettati=(), confronto='',
@@ -544,7 +568,7 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
     for m in case_tenuti:
         r.append(f'// ATTENZIONE: {m}')
     r.append(f'// Confronto del chip in Verilator con il suo FNX-IR prima di scrivere il guscio: {confronto}')
-    prima, dopo, dentro, controllate = direttive if direttive is not None else ([], [], [], [])
+    prima, dopo, dentro, controllate = direttive[:4] if direttive is not None else ([], [], [], [])
     if direttive is None:
         r.append('// Direttive e `define del file del chip: non lette (senza --verilog); un banco che le eredita dal file '
                  'del chip qui non le trova')
@@ -553,10 +577,11 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
                  'file compilati dopo come con il chip')
     guardie = []
     if controllate:
-        guardie.append('// Macro che il file del chip controlla con `ifdef/`ifndef/`elsif: il guscio è fatto con il loro stato in '
-                       'genera.py (definite solo quelle di Verilator). Se il banco ne cambia una (+define+ o un file '
-                       'compilato prima), qui il guscio non compila e dice quale: per quel banco serve il chip vero (genera.py non passa '
-                       'ancora i `define al chip, scritto fra i limiti)')
+        guardie.append('// Macro che il file del chip controlla con `ifdef/`ifndef/`elsif e che, definite o tolte, cambiano il '
+                       'chip (provato in genera.py con -D e -U): il guscio è fatto con lo stato scritto qui sotto (definite '
+                       'solo quelle di Verilator, date anche al convertitore). Se dove si compila il guscio lo stato è diverso '
+                       '(+define+, un file compilato prima, un altro simulatore), il guscio non compila e dice quale: lì serve '
+                       'il chip vero (genera.py non passa ancora altri `define al chip, scritto fra i limiti)')
         for n, c in controllate:
             guardie += [f'`{"ifndef" if c else "ifdef"} {n}',
                         f'`FNX_GUSCIO_FERMO_la_macro_{n}_{"non_e_definita" if c else "e_definita"}_nel_banco_ma_il_guscio_e_fatto_'
@@ -763,7 +788,9 @@ def main():
         ap.error('con il solo --fnx il segno delle porte non si conosce: dare anche --verilog, o --nessun-segno')
     try:
         try:
-            f, rapporto = (PR.fnx_da_testo(open(a.fnx).read()), None) if a.fnx else PR.fnx_e_rapporto(a.verilog, a.top)
+            direttive = direttive_da_verilog(a.verilog, a.top) if a.verilog else None
+            f, rapporto = (PR.fnx_da_testo(open(a.fnx).read()), None) if a.fnx else \
+                PR.fnx_e_rapporto(a.verilog, a.top, definizioni_per_convertitore(direttive))
         except ErroreGuscio:
             raise
         except Exception as e:      # errori del convertitore o del FNX-IR: un messaggio, non un traceback
@@ -771,7 +798,6 @@ def main():
         if f.nome != a.top:
             raise ErroreGuscio(f'il FNX-IR è del modulo {f.nome}, non di {a.top}')
         porte_v, bloccanti, albero = porte_da_verilog(a.verilog, a.top) if a.verilog else ({}, None, [])
-        direttive = direttive_da_verilog(a.verilog, a.top) if a.verilog else None
         if not a.verilog:
             confronto = 'non fatto: senza --verilog non c\'è il chip da far girare in Verilator'
         elif a.senza_confronto:

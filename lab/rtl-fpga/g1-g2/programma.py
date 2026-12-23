@@ -173,7 +173,7 @@ def _fnx_e_rapporto(file_v, top, definizioni):
             # SIGTERM tenuto fermo mentre si cancella, e consegnato dopo (revisore gstack del giro 18, BASSO)
             principale = threading.current_thread() is threading.main_thread()
             if principale:
-                signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGTERM})
+                maschera = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGTERM})
             try:
                 for c in copie:
                     if not c.startswith(d):
@@ -182,8 +182,8 @@ def _fnx_e_rapporto(file_v, top, definizioni):
                         except OSError:
                             pass
             finally:
-                if principale:
-                    signal.pthread_sigmask(signal.SIG_UNBLOCK, {signal.SIGTERM})
+                if principale:     # la maschera di prima, non sbloccato sempre (revisore gstack del giro 19, BASSO)
+                    signal.pthread_sigmask(signal.SIG_SETMASK, maschera)
     rapporto['senza_attributi_case'] = tolti
     if tenuti:
         rapporto['attributi_case_tenuti'] = tenuti
