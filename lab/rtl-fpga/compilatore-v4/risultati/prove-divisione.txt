@@ -1,4 +1,4 @@
-P2, divisione in due passi: lavoro urgente e semi: 3 s
+P2, divisione in due passi: lavoro urgente e semi: 7 s
       100  due passi: urgenti in parti uguali
       100  semi diversi, divisioni diverse
       152  un passo solo: urgenti non in parti uguali
