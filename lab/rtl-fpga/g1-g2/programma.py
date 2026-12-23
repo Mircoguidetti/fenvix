@@ -8,9 +8,11 @@ fnx_da_testo(testo) -> Fnx v0 (lettore stretto della fase 1). FNX-IR v2 (N5) non
 """
 import os
 import re
+import signal
 import subprocess
 import sys
 import tempfile
+import threading
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 RTL = os.path.join(QUI, '..')
@@ -63,14 +65,14 @@ def _senza_attributi_case(t):
         if len(via_) == len(pezzi):
             return _bianco(m.group(0))
         c = list(dentro)
-        for k in via_:
-            a, b, _v = pezzi[k]
-            # la virgola dopo, o se è l'ultima voce quella prima
-            if k + 1 < len(pezzi):
-                b += 1
-            else:
-                a -= 1
-            c[a:b] = list(_bianco(''.join(c[a:b])))
+        tenute = [k for k in range(len(pezzi)) if k not in via_]
+        for k, (a, b, _v) in enumerate(pezzi):
+            if k in via_:
+                c[a:b] = list(_bianco(''.join(c[a:b])))
+            # la virgola dopo una voce resta solo fra due voci tenute (revisore gstack del giro 17, MEDIO:
+            # `(* keep, parallel_case, full_case = 1 *)` diventava `(* keep, *)`)
+            if k + 1 < len(pezzi) and (k in via_ or k == tenute[-1]):
+                c[b] = ' '
         g = m.group(0)
         return g[:inizio] + ''.join(c) + g[inizio + len(dentro):]
     nuovo = PEZZI.sub(via, t)
@@ -98,6 +100,19 @@ def fnx_e_rapporto(file_v, top, definizioni=()):
     di `mem_wordsize` a 2 bit con 3 voci in un `always @*`, che per il simulatore è un latch, che il FNX-IR non ha), si
     converte il file vero e il rapporto ha 'attributi_case_tenuti': (quanti, perché senza si ferma)."""
     file_v = list(file_v)
+    # con SIGTERM le copie accanto ai file veri si cancellano lo stesso (revisore gstack del giro 17, BASSO); con
+    # SIGKILL restano (nome `.fnx_senza_case_PID_...`)
+    vecchio = signal.getsignal(signal.SIGTERM)
+    if threading.current_thread() is threading.main_thread():
+        signal.signal(signal.SIGTERM, lambda *_a: sys.exit(143))
+    try:
+        return _fnx_e_rapporto(file_v, top, definizioni)
+    finally:
+        if threading.current_thread() is threading.main_thread():
+            signal.signal(signal.SIGTERM, vecchio)
+
+
+def _fnx_e_rapporto(file_v, top, definizioni):
     with tempfile.TemporaryDirectory(prefix='fnx_senza_case_') as d:
         usati, tolti, copie = [], 0, {}
         try:
@@ -144,8 +159,8 @@ def fnx_e_rapporto(file_v, top, definizioni=()):
                 if not copie:
                     raise
                 m = str(e)
-                for c, v in copie.items():     # i messaggi con il nome del file vero, non della copia
-                    m = m.replace(c, v)
+                for c, v in copie.items():     # i messaggi con il nome del file vero, non della copia (anche il solo
+                    m = m.replace(c, v).replace(os.path.basename(c), os.path.basename(v))   # nome: giro 17)
                 tenuti = (tolti, ' '.join(m.split())[:300])     # su una riga: va in un commento del guscio
                 testo, _info = converti.mlir_da_verilog(file_v, top, definizioni)
                 f, rapporto = converti.converti_testo(testo, 'verilog')
