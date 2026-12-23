@@ -17,6 +17,13 @@
 # pm_gen_registro_prestato.v (variabile `g.sm` di un blocco generate contata fra i registri dell'array `sm`).
 # Devono passare con 0 differenze (fermate di troppo tolte al giro 3): pm_include_defs/ (`include di soli `define
 # con reset attivo basso), pm_vt_reset.v (\v con reset attivo basso).
+# Giro 4 (gstack/63, gstack/64), devono fermarsi: pm_nome_escape_punto.v (`\g.k ` accanto al blocco generate g con k:
+# con la correzione del giro 3 passava sbagliato), pm_gen_f0_e_blocco_f_0.v (`f[0]` e un blocco `f_0`),
+# pm_modulo_chiamato_s_0.v (modulo dell'utente `s_0` accanto alle copie di `s`), pm_d6_line_da_argomento.v e
+# pm_pezzo_costante_line_da_argomento.v (`line costruito da una macro con argomento: `define LA(d) `d ...; il
+# secondo con la correzione del giro 3 passava sbagliato). Devono passare con 0 differenze: pm_copie_indici_diversi.v,
+# pm_copie_bit_basso_diversi.v (copie di un sotto-modulo con indici o bit più basso diversi: la correzione del giro 3
+# le fermava).
 # Colonne della lista: file top reset(- = nessuno) clock [definizioni -D separate da |].
 # Ogni file deve fermarsi o passare con 0 differenze. Convertitore v2 + confronto con Verilator (prova2.py, modi
 # v2 e v0, semi 3 e 5, 200 tick attivi).
@@ -92,4 +99,11 @@ pm_cr_include_D q - clka=2 INC=`include "y.vh"
 pm_gen_registro_prestato.v q - clk=2
 pm_include_defs q rst_n clk=2
 pm_vt_reset.v q rst_n clk=2
+pm_nome_escape_punto.v q - clka=2
+pm_gen_f0_e_blocco_f_0.v q - clka=2
+pm_modulo_chiamato_s_0.v t - clka=2
+pm_d6_line_da_argomento.v q rst_n clk=2
+pm_pezzo_costante_line_da_argomento.v q - clka=2
+pm_copie_indici_diversi.v t - clka=2
+pm_copie_bit_basso_diversi.v t - clka=2
 LISTA
