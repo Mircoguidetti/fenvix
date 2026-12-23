@@ -6,6 +6,7 @@ stessa consegna, quindi si misura qui anche lei. I posti di cassetta sono 1.024,
 valori per lo stesso core (la consegna porta 8 valori per passo e uno solo per core). RIGHE = 1 è l'ordine degli XSEND e basta.
 Con --entro Q i cicli degli XSEND si stringono in proporzione, così che l'ultimo parta al Q % di VCPL: è come sarebbe un ordine che manda presto.
 Con --copie N ogni core e ogni valore diventano N: un chip N volte più grande, con lo stesso carico per core e più core per FPGA. Serve per lr10.
+Se una FPGA usa più di 96 core (lr10 vero, 266 o 320) la griglia del core cresce da sola, a righe da 24.
 Con --conto 1 si ferma al conto del caricatore, senza RTL (pochi secondi).
 Uso: python3 scambio_vero.py [--entro Q] [--copie N] [--conto 1] RIGHE FILE.lotti ...     (Verilator; circa un minuto per file, con --copie 3 circa un'ora e un quarto)"""
 import collections
@@ -105,10 +106,11 @@ def main():
     while arg[0] in opz:
         opz[arg[0]], arg = int(arg[1]), arg[2:]
     entro, copie, aperte = opz['--entro'], opz['--copie'], int(arg[0])
-    conf = prove4.GRANDE if copie == 1 else dict(prove4.GRANDE, NX=24, NY=4 * copie)
-    limiti = dict(prove4.limiti(conf), CP=1024, **({} if copie == 1 else dict(NRIGHE=4096)))
     for nome in arg[1:]:
         lotti = pickle.load(open(nome, 'rb'))
+        core = max(len({x for (o, g), vv in lotti.items() for v in vv for x in ([v[1]] if o == f else []) + (v[3] if g == f else [])}) for f in range(F))
+        conf = prove4.GRANDE if copie == 1 and core <= 96 else dict(prove4.GRANDE, NX=24, NY=max(4 * copie, -(-core * copie // 24)))
+        limiti = dict(prove4.limiti(conf), CP=1024, **({} if conf is prove4.GRANDE else dict(NRIGHE=4096)))
         vcpl = next(int(r.split()[1]) for r in open(nome.removesuffix('.lotti')) if r.startswith('vcpl '))
         if entro:
             lotti = stringi(lotti, vcpl * entro // 100)

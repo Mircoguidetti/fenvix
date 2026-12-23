@@ -87,13 +87,15 @@ function regola_(   g, q, d, i, r, cala, uguale) {
   print "C con V = 2, stesso caso, margine: " r "; B se manda tutto entro il 20 % del calcolo: " campo(2) }
 BEGIN {
   CAT = 58; SL = 1699; T[1] = 3.56; T[2] = 7.51; TL[1] = 5.99; TL[2] = 11.25; N[1] = "leggero"; N[2] = "pesante"; F = 250
-  if (misure != "") { n = split(misure, u, " "); if (n != 9 && n != 11) { print "servono 9 o 11 numeri"; exit 1 }
+  if (misure != "") { n = split(misure, u, " "); if (n != 9 && n != 11 && n != 12) { print "servono 9, 11 o 12 numeri"; exit 1 }
     if (n == 9) u[10] = u[11] = SL
-    split("50 50 1000 1 100 100 1000 -100 100 0 0", bassi, " "); split("500 500 20000 100 10000 10000 20000 100 10000 5000 5000", alti, " ")
-    for (i = 1; i <= 11; i++) { if (u[i] !~ /^-?[0-9]+([.][0-9]+)?$/) { print "non è un numero: " u[i]; exit 1 }
+    if (n == 12 && (u[10] != 0 || u[11] != 0)) { print "con il trasporto le crescite sono 0 e 0"; exit 1 }
+    if (n < 12) u[12] = 11.25          # il dodicesimo: trasporto di lr10 vero, e allora i passi non si moltiplicano
+    split("50 50 1000 1 100 100 1000 -100 100 0 0 1", bassi, " "); split("500 500 20000 100 20000 10000 20000 100 20000 5000 5000 100", alti, " ")
+    for (i = 1; i <= 12; i++) { if (u[i] !~ /^-?[0-9]+([.][0-9]+)?$/) { print "non è un numero: " u[i]; exit 1 }
       if (u[i] + 0 < bassi[i] + 0 || u[i] + 0 > alti[i] + 0) { print "fuori intervallo: " u[i]; exit 1 } }
-    xx = 11.25 + (u[9] + u[11] + 17) / u[1]
-    pb = strada_b(u[3], u[2], 11.25, u[5] + u[10], u[6] * 2.85, u[4] / 100); pc = strada_c(u[7], u[1], xx, u[8] / 100, 0); r = pb / pc + 1e-9
+    xx = u[12] + (u[9] + u[11] + 17) / u[1]
+    pb = strada_b(u[3], u[2], u[12], u[5] + u[10], u[6] * (n == 12 ? 1 : 2.85), u[4] / 100); pc = strada_c(u[7], u[1], xx, u[8] / 100, 0); r = pb / pc + 1e-9
     mb = m_(pb) + 1e-9; mc = m_(pc) + 1e-9; m2 = m_(strada_c(u[7], u[1], xx, 0, 0, 2)) + 1e-9
     printf "lr10, pesante: R %s; margine: B %s, v4 %s, v4 con due cicli in volo %s. Scelta: ", tronca(r), tronca(mb), tronca(mc), tronca(m2)
     if (r < .95 && mb >= 1) print "B"
