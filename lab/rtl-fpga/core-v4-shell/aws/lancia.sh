@@ -147,7 +147,7 @@ else
     || echo "ERRORE: terminazione NON riuscita: lancia raccogli.sh o console EC2 > $ID > Terminate"
   exit 1
 fi
-# le ore per raccogli.sh, contate dall'accensione come l'allarme (UTC e ora italiana)
+# le ore per raccogli.sh, contate dall'accensione come l'allarme
 LT=$(aws ec2 describe-instances --instance-ids $ID --query 'Reservations[0].Instances[0].LaunchTime' --output text 2>/dev/null || true)
 T_L=$(date -u -d "$LT" +%s 2>/dev/null || date -u +%s)
 ora() { TZ=Europe/Rome date -d @$((T_L + $1*60)) '+%d/%m alle %H:%M'; }   # sempre ora italiana

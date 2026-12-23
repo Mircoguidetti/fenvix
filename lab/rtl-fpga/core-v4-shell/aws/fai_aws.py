@@ -49,6 +49,7 @@ CAMBI = {
         (Tra('FILE="$P/aws/tetto.sh', 'for f in $FILE $P/aws/sulla_macchina.sh'), 'FILE="' + '\n  '.join(FILE).replace(MIO, '$P') + '"\n', 1),
         (' FNX_SOLO_SIM=${FNX_SOLO_SIM:-0}', '', 1),
         ('(XSIM o la sintesi che non compilano)', '(la sintesi che non legge il codice)', 1),
+        ("contate dall'accensione come l'allarme (UTC e ora italiana)", "contate dall'accensione come l'allarme", 1),
         (Tra('ora() { echo', 'echo "== 5. attendo'), 'ora() { TZ=Europe/Rome date -d @$((T_L + $1*60)) \'+%d/%m alle %H:%M\'; }   # sempre ora italiana\n', 1),
         ('la corsa finisce dalle $(ora', 'la corsa finisce dal $(ora', 1),
         (Tra('    echo "Ora limite: $(ora', '    exit 0; fi\n  echo'), '    echo "Se raccogli.sh dice \'non ancora finita\', dice anche a che ora rilanciarlo. Ora limite: $(ora $LIMITE_MIN)."\n'
@@ -74,19 +75,32 @@ CAMBI = {
         (Tra('    if [ $MIN -ge $LIMITE_MIN ]; then echo "== Siamo', '    continue\n'), r'''    NEXT=$((MIN + 90)); [ $NEXT -lt $PRESTO_MIN ] && NEXT=$PRESTO_MIN; [ $NEXT -gt $LIMITE_MIN ] && NEXT=$LIMITE_MIN
     ora() { TZ=Europe/Rome date -d @$((T_L + $1*60)) '+%d/%m alle %H:%M'; }
     if [ $MIN = 0 ]; then echo "== Ora di accensione non letta: rilancia questo comando fra 10 minuti."
-    elif [ $MIN -ge $LIMITE_MIN ]; then echo "== Siamo oltre l'ora limite: rilancia subito questo comando, finché non finisce. Il $(ora $TETTO_MIN) (ora italiana) la macchina si cancella da sola."
-    else echo "== Rilancia questo comando il $(ora $NEXT) (ora italiana)."; fi
-    echo "''' + COLLECT + '"\n', 1),
-        # the machine that is on wins over an old folder; its name is saved, so that it stays the last run after it is terminated
-        ('F=$(ls -t $HOME/fnx-v4-*/istanza.txt 2>/dev/null | head -1)\n', r'''ON=$(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL Name=instance-state-name,Values=pending,running,stopping,stopped --query 'Reservations[].Instances[].InstanceId' --output text)
-[ "$ON" = None ] && ON=""; F=""
-if [ -n "$ON" ]; then F=$(grep -lxF "$ON" $HOME/fnx-v4-*/istanza.txt 2>/dev/null | head -1)
-  [ -n "$F" ] || { F=$HOME/fnx-v4-raccolta-${ON%%[[:space:]]*}/istanza.txt; mkdir -p ${F%/*}; echo "$ON" > $F; }; fi
-[ -n "$F" ] || F=$(ls -t $HOME/fnx-v4-*/istanza.txt 2>/dev/null | head -1)
+    elif [ $MIN -ge $LIMITE_MIN ]; then echo "== Siamo oltre l'ora limite: rilancia subito questo comando, finché non finisce."
+    else echo "== Rilancia questo comando il $(ora $NEXT). Ora limite: $(ora $LIMITE_MIN)."; fi
+    [ $MIN = 0 ] || echo "Il $(ora $TETTO_MIN) la macchina si cancella da sola e le righe si perdono. Tutte le ore sono italiane."
+''', 1),
+        # whenever something is still on, or AWS did not answer, the last words are the command to paste
+        ('echo "macchine della corsa non terminate: $(aws ec2', 'N=$(aws ec2', 1),
+        ("shutting-down --query 'length(Reservations[].Instances[])' --output text)\"", "shutting-down --query 'length(Reservations[].Instances[])' --output text)\n"
+         'echo "macchine della corsa non terminate: ${N:-non letto}"', 1),
+        ('(scaricabili da Actions > Download file)"', '(scaricabili da Actions > Download file; per regola.py: righe-<macchina>.txt)"\n'
+         f'[ "$N" = 0 ] || {{ echo "== Una macchina è ancora accesa, o AWS non ha risposto. Il comando da rilanciare, sempre questo:"; echo "{COLLECT}"; }}', 1),
+        # the last machine that AWS knows wins over the folders, which may be of an older run or of another region; its name is saved, for when AWS forgets it.
+        # If AWS does not answer, nothing is chosen
+        (Tra('F=$(ls -t $HOME/fnx-v4-*/istanza.txt', 'echo "cartella: $W'), r'''for i in 1 2 3; do
+  L=$(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL --query 'Reservations[].Instances[].[LaunchTime,InstanceId]' --output text) && break
+  L=errore; sleep ${FNX_ATTESA_S:-30}; done
+[ "$L" = errore ] && { echo "== ELENCO DELLE MACCHINE NON LETTO (errore di AWS): non tocco niente. Rilancia questo comando fra 10 minuti:"
+  echo "''' + COLLECT + r'''"; exit 1; }
+IDS=$(sort <<<"$L" | awk '$2 ~ /^i-/{x = $2} END {print x}')
+if [ -n "$IDS" ]; then F=$(grep -lxF "$IDS" $HOME/fnx-v4-*/istanza.txt 2>/dev/null | head -1)
+  [ -n "$F" ] || { F=$HOME/fnx-v4-raccolta-$IDS/istanza.txt; mkdir -p ${F%/*}; echo "$IDS" > $F; }
+else F=$(ls -t $HOME/fnx-v4-*/istanza.txt 2>/dev/null | head -1); fi
+if [ -n "$F" ]; then W=$(dirname $F); IDS=$(cat $F); else W=$HOME; fi
 ''', 1),
         ('  echo "== RIASSUNTO $ID (da incollare in chat)"\n', r'''  echo "== RIASSUNTO $ID (da incollare in chat)"
-  RC=$(righe $ID | sed -n 's/^FNX|INIZIO|.*|commit=\([0-9a-f]*\).*/\1/p' | head -1); C12=${FNX_SHA:-}; C12=${C12:0:12}
-  [ -n "$RC" ] && [ -n "$C12" ] && [[ "$RC" != "$C12"* ]] && echo "ATTENZIONE: ALTRA CORSA: queste righe sono della corsa con commit $RC, non di quella con commit $C12"
+  righe $ID > $W/righe-$ID.txt; RC=$(sed -n 's/^FNX|INIZIO|.*|commit=\([0-9a-f]*\).*/\1/p' $W/righe-$ID.txt | head -1); C12=${FNX_SHA:-}; C12=${C12:0:12}
+  [ -n "$RC" ] && [ -n "$C12" ] && [[ "$RC" != "$C12"* && "$C12" != "$RC"* ]] && echo "ATTENZIONE: ALTRA CORSA: queste righe sono della corsa con commit $RC, non di quella con commit $C12"
 ''', 1),
         # from the first FNX| of the line, not from the last one
         ("righe() { grep -a 'FNX|' $W/console-$1.txt 2>/dev/null | sed 's/^.*FNX|/FNX|/' |", "righe() { LC_ALL=C grep -ao 'FNX|.*' $W/console-$1.txt 2>/dev/null |", 1),
@@ -150,10 +164,7 @@ if [ -n "$ON" ]; then F=$(grep -lxF "$ON" $HOME/fnx-v4-*/istanza.txt 2>/dev/null
          'controlla "$O2" "ALTRA CORSA: queste righe sono della corsa con commit 0123456789ab, non di quella con commit locale" altra-corsa\n'
          'O2=$(corri env FNX_SHA=0123456789abcdef bash $QUI/raccogli.sh 2>&1); grep -q "ALTRA CORSA" <<<"$O2" && { echo "ERRATO: stessa corsa detta altra"; ok=0; }\n'
          'controlla "$O" "lancia raccogli.sh anche fra circa 2 ore', 1),
-        ('prima-limite\n', f'prima-limite; controlla "$O" "{COLLECT}" comando-raccolta-2\n'
-         # after 2 hours: come back when the run can be over; close to the limit: at the limit, not after it
-         'for c in "120 330" "1000 1055"; do set -- $c; date -u -d "-$1 min" +%Y-%m-%dT%H:%M:%SZ > $T/lancio; O=$(corri bash $QUI/raccogli.sh 2>&1)\n'
-         '  controlla "$O" "Rilancia questo comando il $(TZ=Europe/Rome date -d "@$(( $(date -d "$(cat $T/lancio)" +%s) + $2*60 ))" "+%d/%m alle %H:%M") (ora italiana)." "ora-$1"; done\n', 1),
+        ('prima-limite\n', f'prima-limite; controlla "$O" "{COLLECT}" comando-raccolta-2\n', 1),
         ("# caso 3: raccogli mentre",
          "grep -qF 'ResourceType=volume,Tags=[{Key=fnx-prova,Value=core-v4-sintesi}]' $T/chiamate.log || { echo \"MANCA: etichetta del disco\"; ok=0; }\n"
          "grep -q 'Name=instance-state-name,Values=pending,running,stopping,stopped' $T/chiamate.log || { echo \"MANCA: stati della macchina già accesa\"; ok=0; }\n"
@@ -164,11 +175,9 @@ if [ -n "$ON" ]; then F=$(grep -lxF "$ON" $HOME/fnx-v4-*/istanza.txt 2>/dev/null
         ('24/12 04:15 UTC (05:15 in Italia)', '24/12 alle 02:35', 1),
         ('"fino a 24/12 05:15 UTC (06:15 in Italia)"', '"Il 24/12 alle 03:20 la macchina si cancella da sola"', 1),
         ('(23/12 10:00 UTC (11:00 in Italia))', '(23/12 alle 11:00)', 1),
-        ("Rilancia raccogli.sh fra un'ora o due (ora limite: 1215 min dall'accensione, cioè fra 615 min)",
-         'Rilancia questo comando il $(TZ=Europe/Rome date -d "@$(( $(date -d "$(cat $T/lancio)" +%s) + 690*60 ))" "+%d/%m alle %H:%M") (ora italiana).', 1),
+        ("Rilancia raccogli.sh fra un'ora o due (ora limite: 1215 min dall'accensione, cioè fra 615 min)", 'Rilancia questo comando il ', 1),
         ("oltre l'ora limite: rilancia raccogli.sh subito", "oltre l'ora limite: rilancia subito questo comando", 1),
-        ('*describe-instances*) cat $T/stato >/dev/null 2>&1 && echo i-0finto;;',
-         '*describe-instances*) S=\\$(cat $T/stato 2>/dev/null) || exit 0; case "\\$*" in *instance-state-name*"\\$S"*) ;; *instance-state-name*) exit 0;; esac; echo i-0finto;;', 1),
+        ('*describe-instances*) cat $T/stato >/dev/null 2>&1 && echo i-0finto;;', '*describe-instances*) cat $T/stato >/dev/null 2>&1 && echo 2026-12-23T08:00:00+00:00 i-0finto; exit 0;;', 1),
         (CARTELLE10, CARTELLE, 1),
     ],
     'test_macchina.sh': [

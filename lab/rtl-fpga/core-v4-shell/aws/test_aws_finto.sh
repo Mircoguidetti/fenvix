@@ -46,7 +46,7 @@ case "\$*" in
   *describe-instances*--instance-ids*) [ -f $T/sparita ] && { echo "An error occurred (InvalidInstanceID.NotFound) when calling the DescribeInstances operation" >&2; exit 254; }
      printf 'm7i.4xlarge\t2026-12-23T08:00:00Z\n';;
   *describe-instances*length*) [ "\$(cat $T/stato 2>/dev/null)" = running ] && echo 1 || echo 0;;
-  *describe-instances*) S=\$(cat $T/stato 2>/dev/null) || exit 0; case "\$*" in *instance-state-name*"\$S"*) ;; *instance-state-name*) exit 0;; esac; echo i-0finto;;
+  *describe-instances*) cat $T/stato >/dev/null 2>&1 && echo 2026-12-23T08:00:00+00:00 i-0finto; exit 0;;
   *terminate-instances*) [ -f $T/termina_fallisce ] && { echo "An error occurred (RequestLimitExceeded)" >&2; exit 254; }
      echo terminated > $T/stato; echo shutting-down;;
   *"wait instance-terminated"*) exit 0;;
@@ -233,9 +233,7 @@ controlla "$O" "FNX|build_avanzamento|900min|fnx_cl_f2.fnx.post_place.dcp" limit
 grep -q terminate-instances $T/chiamate.log && { echo "ERRATO (limite): terminata"; ok=0; }
 # caso 19: non finita, prima dell'ora limite -> dice fra quanto è l'ora limite
 date -u -d '-600 min' +%Y-%m-%dT%H:%M:%SZ > $T/lancio; O=$(corri bash $QUI/raccogli.sh 2>&1)
-controlla "$O" "Rilancia questo comando il $(TZ=Europe/Rome date -d "@$(( $(date -d "$(cat $T/lancio)" +%s) + 690*60 ))" "+%d/%m alle %H:%M") (ora italiana)." prima-limite; controlla "$O" "export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash" comando-raccolta-2
-for c in "120 330" "1000 1055"; do set -- $c; date -u -d "-$1 min" +%Y-%m-%dT%H:%M:%SZ > $T/lancio; O=$(corri bash $QUI/raccogli.sh 2>&1)
-  controlla "$O" "Rilancia questo comando il $(TZ=Europe/Rome date -d "@$(( $(date -d "$(cat $T/lancio)" +%s) + $2*60 ))" "+%d/%m alle %H:%M") (ora italiana)." "ora-$1"; done
+controlla "$O" "Rilancia questo comando il " prima-limite; controlla "$O" "export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash" comando-raccolta-2
 # caso 20: macchina che AWS non conosce più (terminata da tempo): vale come terminata, l'allarme si cancella
 pulisci; touch $T/sparita $T/allarme; printf 'FNX|INIZIO|x\nFNX|FINE|700min|sim=PASS|build=codice_0|righe=2|errori=0\n' > $T/console_salvata
 echo None > $T/console_latest; mkdir -p $T/home/fnx-v4-1; echo i-0finto > $T/home/fnx-v4-1/istanza.txt

@@ -27,6 +27,7 @@ Prima `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054). Yosys 0.72 
 | `python3 aws/prova_rapporti.py` | i pezzi e i conti di `rapporti.tcl`, con Vivado finto e i nomi veri | 5 s |
 | `python3 aws/fai_aws.py --controlla` | i comandi AWS sono quelli generati | 1 s |
 | `bash aws/test_aws_finto.sh` | i comandi, con `aws` finto | 20 s |
+| `python3 aws/test_collect.py` | la raccolta in tutte le situazioni: ore, cartelle di altre corse, macchina spenta, errori di AWS | 1 min |
 | `FNX_KIT_BASE=<kit> bash aws/test_macchina.sh` | la macchina, con il kit vero e Vivado finto | 5 min |
 | `python3 regola.py --prova` | la regola | 1 s |
 | `python3 equivalenze.py` | la logica riscritta ad albero nel core è uguale a prima, per tutti gli ingressi | 5 s |
@@ -44,10 +45,10 @@ Prima `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054). Yosys 0.72 
    export FNX_SHA=<commit>; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash
    ```
    Se dice "NON ANCORA FINITA" va tutto bene, non ha toccato niente e dice a che ora rifarlo. Se la corsa si è fermata presto, spegne la macchina, che se no resta accesa a 0,94 €/h.
-3. **Raccolta.** Lo stesso comando, all'ora detta dal controllo. Se dice ancora "NON ANCORA FINITA", si rifà all'ora che scrive. Salva le righe e spegne la macchina. All'ultima ora scritta dal lancio la macchina si cancella da sola e le righe si perdono.
+3. **Raccolta.** Lo stesso comando, all'ora detta dal controllo. Se dice ancora "NON ANCORA FINITA", si rifà all'ora che scrive. Salva le righe e spegne la macchina. All'ultima ora, scritta dal lancio e da ogni controllo, la macchina si cancella da sola e le righe si perdono.
 
 ## Dopo la corsa
-Si salva in un file nuovo, uno per corsa, quello che stampa `raccogli.sh` e si lancia `python3 regola.py --corsa FILE`: dice come è finita la corsa, cosa fare e a quanto va davvero questa v4 (140 MHz: 3 volte Verilator con i numeri di oggi).
+Si salva in un file nuovo, uno per corsa, quello che stampa `raccogli.sh` (oppure si scarica `righe-<macchina>.txt` dalla cartella che scrive in fondo) e si lancia `python3 regola.py --corsa FILE`: dice come è finita la corsa, cosa fare e a quanto va davvero questa v4 (140 MHz: 3 volte Verilator con i numeri di oggi).
 
 Come è finita la corsa lo legge `python3 regola.py --corsa FILE [rifatte]` dalle righe FNX, in quest'ordine: (1) il file non è intero o non si capisce (più di una corsa o quella di un altro commit, manca FNX|FINE, le righe FNX non sono quante ne dice righe=, il loro testo non dà l'impronta= scritta dalla macchina, instradamento non letto), oppure la build è stata fermata dal tempo massimo ma il circuito è instradato: il programma si ferma e lo dice, non si decide niente; (2) build fermata dal tempo massimo: NON RIESCE; (3) una riga della regola con i numeri di un circuito instradato e collegato tutto ("post_route: collegato tutto" o "post_route.VIOLATED: collegato tutto"), quella finale o, se la finale non li ha, quella dei 20.000 arrivi: V4, SOTTO o INCERTO; (4) Vivado dà un errore di posto (DRC UTLZ), piazzamento o instradamento, o il circuito instradato non è collegato tutto: NON RIESCE; (5) tutto il resto: SENZA NUMERI. Una corsa SENZA NUMERI non si conta fra le sintesi rifatte, ma conta nelle 5 e nei soldi.
 
