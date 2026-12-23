@@ -14,6 +14,7 @@ Lo scambio è quello del 64 core: il comando aggiunge i cicli di lr10, cioè S_L
 Distanza di un lotto = suo ultimo invio meno sua scadenza, in % del VCPL della v4 (40 se parte al 60 % e serve al 20 % del ciclo dopo;
 negativa se serve più tardi di quanto parte); si dà la più alta fra i lotti, che è prudente. Ogni ingresso ha la sua fonte."""
 import os
+import re
 import sys
 
 MHZ = 250                       # clock ipotizzato dal piano (non misurato: lo dice la sintesi)
@@ -109,6 +110,9 @@ if len(sys.argv) > 1:
     if len(sys.argv) not in (10, 12):
         sys.exit('servono 9 numeri: clock v4, clock B; di B: VCPL, ultimo invio, scambio, passi di consegna; della v4: VCPL, distanza, scambio; '
                  'più, se misurate, le crescite dello scambio di B e della v4 per lr10')
+    for u in sys.argv[1:]:
+        if not re.fullmatch(r'-?[0-9]+([.][0-9]+)?', u):
+            sys.exit(f'non è un numero: {u}')
     misurato(*map(float, sys.argv[1:]))
     sys.exit()
 
