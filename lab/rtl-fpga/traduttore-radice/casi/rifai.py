@@ -26,7 +26,7 @@ def esito(modo, r):
         except subprocess.TimeoutExpired:
             return "lento", ""
     o = (p.stdout.strip().split("\n") or [""])[-1]
-    for segno, nome in (("RIFERIMENTO INSTABILE", "instabile"), ("RIFERIMENTO INDEFINITO", "indefinito"), ("SENZA RIFERIMENTO", "senza riferimento"), ("DIFFERENZA", "DIVERSO"), ("| 0 differenze", "passa"), ("FERMATO", "fermato")):
+    for segno, nome in (("DIFFERENZA", "DIVERSO"), ("RIFERIMENTO INSTABILE", "instabile"), ("RIFERIMENTO INDEFINITO", "indefinito"), ("SENZA RIFERIMENTO", "senza riferimento"), ("| 0 differenze", "passa"), ("FERMATO", "fermato")):
         if segno in o:
             return nome, o.split(".v ", 1)[-1][:220]
     return "guasto", (p.stderr.strip().split("\n") or [""])[-1][:220]

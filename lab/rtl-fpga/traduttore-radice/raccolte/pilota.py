@@ -38,9 +38,9 @@ def caso(x):
         o=r.stdout.strip().split('\n')[-1]
         if 'FERMATO' in o: return racc,p,top,tipo+' fermato: '+o.split('FERMATO:',1)[1][:200]
         if 'SENZA RIFERIMENTO:' in o: return racc,p,top,tipo+' senza riferimento: '+o.split('RIFERIMENTO:',1)[1][:200]
+        if 'DIFFERENZA' in o: return racc,p,top,tipo+' DIVERSO: '+o.split('|',1)[1][:300]
         if 'RIFERIMENTO INSTABILE' in o: return racc,p,top,tipo+' riferimento instabile: '+o.split('|',1)[1][:300]
         if 'RIFERIMENTO INDEFINITO' in o: return racc,p,top,tipo+' riferimento indefinito: '+o.split('INDEFINITO:',1)[1][:200]
-        if 'DIFFERENZA' in o: return racc,p,top,tipo+' DIVERSO: '+o.split('|',1)[1][:300]
         if '0 differenze' in o: return racc,p,top,tipo+' passa'
         return racc,p,top,tipo+' guasto: '+(r.stderr.strip().split('\n') or [''])[-1][:250]
     except Exception as e: return racc,p,top,'errore pilota '+repr(e)[:200]
