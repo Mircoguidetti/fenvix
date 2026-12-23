@@ -75,12 +75,12 @@ lettura e scrittura limitata; scritture che si vedono in ritardo, anche **fuori 
 | --- | --- |
 | a caso | 1-8 FPGA più l'host, lotti a caso (1-255 righe), crediti, ritardi, sessioni, A 9-15: ogni riga e ogni credito arriva una volta sola, giusto, in ordine per coppia |
 | me stesso | tutti e 9 i bit `attivo` a 1, l'host suona una volta e tace: il suo campanello resta, il lotto di fermata verso sé stessa arriva |
-| risposte lontane | riletture con ritardi di lettura fra 20 e 2.000 cicli: nessuna risposta vecchia copre righe nuove (con un guasto apposta che toglie l'attesa) |
+| risposte lontane | riletture con letture fra 20 e 2.000 cicli, righe che si vedono fino a 3.000 cicli dopo, lotti da 1-20 righe, almeno 100 corse: nessuna risposta vecchia copre righe nuove (con un guasto apposta che toglie l'attesa) |
 | fuori ordine | campanello visto prima delle righe: riletture > 0 e dati giusti; due campanelli dello stesso posto invertiti e poi silenzio: arriva tutto lo stesso |
 | `rx_pronto` a caso | la macchina che riceve si ferma per tempi corti a caso: niente perso, `RREADY` sempre alto |
 | anello pieno | lettore lento, anello da 512 righe, lotti da 255: nessun blocco, nessun posto riscritto prima di `letto` |
 | giro di `pos` | partenza vicino a 2^24 (parametro solo per le prove) |
-| errori | ognuno dei 7 bit; `SLVERR`; scritture dei registri da acceso; un lotto con le righe mescolate si butta e quelli dopo arrivano; spegnere in mezzo al traffico: il modulo arriva a `fermo`, e dopo `rst` dei core, caricamento e sessione nuova la corsa dà i valori giusti, senza niente di quella vecchia; dopo un `SLVERR` la stessa strada; host che riparte trovando i moduli accesi: li spegne, e dopo `fermo` nessuna scrittura |
+| errori | ognuno dei 7 bit; `SLVERR`; scritture dei registri da acceso; un lotto con le righe mescolate si butta e quelli dopo arrivano; spegnere in mezzo al traffico: il modulo arriva a `fermo`, e dopo `rst` dei core, caricamento e sessione nuova la corsa dà i valori giusti, senza niente di quella vecchia; dopo un `SLVERR` la stessa strada; host che cade con un ingresso già consegnato e non ancora usato: quello nuovo spegne (dopo `fermo` nessuna scrittura), dà `rst`, carica, e la corsa dopo dà i valori giusti |
 | CRC | la tabella contro un CRC-32C scritto a parte e contro il valore noto di "123456789" (`0xE3069283`) |
 | **macchine v4 vere** | 2-3 `fnx4_macchina` con il loro scambio e l'host C: i programmi a caso di `core-v4` (usati da fuori), uscite, fermata e stato finale uguali al modello C++ |
 | durata | latenze e bande MISURATE nella 3a, quantità di Rocket a 64 core e lr10 (`a2-misura`, `lr10-fnxir/risultati`): cicli dall'ultima riga uscita all'ultima entrata, accanto a 890 e 1.878 |
@@ -89,7 +89,7 @@ lettura e scrittura limitata; scritture che si vedono in ritardo, anche **fuori 
 ### Dove girano (regola di Mirco del 23/12): nel contenitore di Claude
 | Prova | Durata qui, 4 processi (STIMATO) | Si divide? | Su GitHub Actions |
 | --- | --- | --- | --- |
-| a caso, fuori ordine, me stesso, risposte lontane, `rx_pronto`, anello pieno, giro di `pos`, errori, CRC | 5-10 min: circa 1.000 corse da 50.000 cicli con 8 moduli, a 0,1-0,2 M cicli/s per processo, più 1-2 min di compilazione | sì, per seme | stessa macchina (4 vCPU, 16 GB, RIPORTATO dalla documentazione di GitHub) più l'installazione degli strumenti, circa 5 min (MISURATO in questo contenitore, non su GitHub): più lento |
+| a caso, fuori ordine, me stesso, risposte lontane, `rx_pronto`, anello pieno, giro di `pos`, errori, CRC | 2-4 min: circa 1.000 corse da 50.000 cicli, a 0,1-0,2 M cicli/s per processo (IPOTESI, si misura alla prima prova), più 1-2 min di compilazione | sì, per seme | stessa macchina (4 vCPU, 16 GB, RIPORTATO dalla documentazione di GitHub) più l'installazione degli strumenti, circa 5 min (MISURATO in questo contenitore, non su GitHub): più lento |
 | macchine v4 vere | 5-10 min (le 2.009 prove del core v4: 475 s, MISURATO) | sì, per seme | uguale |
 | guasti, circa 70 | 15-25 min (i 167 del core v4: 2.528 s, MISURATO) | sì, per guasto | con 4 macchine circa 5 + 5 min: 5-15 min risparmiati, meno di quanto costa scrivere e provare il flusso |
 | durata, Yosys | 2-5 min: poche corse da meno di 100.000 cicli, e una sintesi di due moduli senza core | no | uguale |
@@ -125,3 +125,4 @@ Un giro = skill gstack 1.113.3.0 (commit 25e7792) e un revisore esterno (un'altr
 | --- | --- | --- | --- |
 | 1 | `plan-eng-review`: 0 / 2 / 3 / 2 NON PULITO (`gstack/01`) | interrotto dallo stop del 23/12 prima del rapporto | corretti tutti: indirizzo dei campanelli, lotti interi per la strada B, regola di `rx_pronto`, campanelli ripetuti, spegnimento e `rst` separato, tempi di lettura misurati, CRC. Aggiunto dove girano le prove |
 | 2 | `plan-eng-review`: 0 / 0 / 4 / 4 PULITO (`gstack/02`) | 0 / 0 / 3 / 3 PULITO (600 corse su 600 buone nel suo modello; senza ripetere i campanelli 27 bloccate su 300) | corretti tutti (tre erano gli stessi per i due): me stesso, posto liberato solo dopo la risposta, elenco unico per accendere e spegnere, memoria da non liberare, che cosa fare dopo un errore, registri scrivibili da acceso, stima 7 giorni e non 5, prove e motivi delle durate |
+| 3 | `plan-eng-review`: 0 / 0 / 1 / 4 PULITO (`gstack/03`) | 0 / 0 / 1 / 2 PULITO (1.500 corse, 2,29 M lotti nel suo modello, 0 blocchi, 0 errori) | corretti tutti. Il medio è lo stesso per i due: un host che riparte dopo una caduta dà sempre `rst` e caricamento. Poi: errori azzerati dall'accensione, errore 6 a tempo, memoria liberata dopo 1 ms, prova "risposte lontane" più dura |
