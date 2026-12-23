@@ -43,7 +43,8 @@ startup di chip. Qui non ci sono numeri di mercato. Piano: `PIANO-O8.md`. Progra
    O8 serve comunque: senza, un motore che ospita anche memorie da 64 KiB ha al più 266 / 320 core, e ogni core in più vale per chip più
    grandi e per più copie insieme.
    N 4 non dà mai meno core di N 2 o di N 8, e nel VCPL costa come loro; N 2 è il piano B, provato anche su lr10. Attenzione: sul 64
-   core a k 100 N 4 supera i 256 registri di rete in un seme su 3 (289); il rimedio è al §4. **N lo decide Mirco.**
+   core a k 100 N 4 supera i 256 registri di rete in un seme su 3 (289); il rimedio è al §4.
+   **N = 4 è una scelta del coordinatore (23/12/2026), non una decisione di Mirco: Mirco può cambiarla fino alle sintesi.**
 
 ## 1. Quanto cresce il VCPL a pari core (MISURATO)
 
@@ -217,8 +218,9 @@ Registri che servirebbero nelle due parti dell'ISA v2, massimo sui semi (limiti 
 
 ## 6. Cosa resta
 
-- **N:** decisione di Mirco (raccomandato 4).
-- **Compilatore:** la scelta delle memorie di `o8.py` va portata nel compilatore vero; N4 stimava 1-1,5 g. Il modo semplice
+- **N:** per ora 4, scelto dal coordinatore il 23/12/2026 su raccomandazione di questo documento, con N 2 come piano B. Non è una decisione
+  di Mirco, che può cambiarlo fino alle sintesi.
+- **Compilatore:** non si tocca adesso, lo usano altri lavori aperti. Dopo, la scelta delle memorie di `o8.py` va portata nel compilatore vero; N4 stimava 1-1,5 g. Il modo semplice
   (dividere come oggi, poi spostare le memorie) basta: non serve cambiare KaHyPar.
 - **Piano B:** N 2. Nel caso prudente va come N 4 (64 core: 1,22 contro 1,19; lr10: non si distinguono); nel tetto del 64 core va meno (1,18 contro 1,41).
   Poi memorie piccole in BRAM.
@@ -238,3 +240,5 @@ Registri che servirebbero nelle due parti dell'ISA v2, massimo sui semi (limiti 
 | 2 | risultati e codice | `review` completa: 0 / 1 / 6 / 7 (`gstack/03-…`) | 0 / 2 / 3 / 5 (`gstack/04-…`) | NON PULITO, corretto; aggiunte 61 corse di lr10 senza stato morto |
 | 3 | tutto, dopo le correzioni | `review` completa: 0 / 0 / 0 / 7 (`gstack/05-…`) | 0 / 0 / 1 / 1 (`gstack/06-…`) | PULITO, ma con un medio: corretto (le URAM di lr10), aggiunte 7 corse |
 | 4 | le correzioni del giro 3 | `review` completa: 0 / 0 / 0 / 4 (`gstack/07-…`) | 0 / 0 / 0 / 2 (`gstack/08-…`) | **PULITO**, solo bassi: corretti, prove automatiche rifatte, chiuso |
+
+Dopo il giro 4 è stata aggiunta solo la nota su chi ha scelto N = 4 (In breve 5 e §6): nessun numero cambiato, nessun altro giro.
