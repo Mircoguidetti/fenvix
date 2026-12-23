@@ -70,12 +70,12 @@ static size_t di_fila(const struct lista *l, size_t i, uint32_t *n) {
 }
 
 static int leggi_porta(fnxrt *rt, uint32_t f, uint32_t a, uint32_t *d, uint32_t n) {
-  char testo[FNX_TESTO] = "";
+  char testo[FNX_TESTO + 1] = "";
   int e = rt->s.leggi(rt->s.x, f, a, d, n, testo);
   return e ? fnx_strada_rotta(rt, e, "lettura dalla macchina", testo) : 0;
 }
 static int scrivi_porta(fnxrt *rt, uint32_t f, uint32_t a, const uint32_t *d, uint32_t n) {
-  char testo[FNX_TESTO] = "";
+  char testo[FNX_TESTO + 1] = "";
   int e = rt->s.scrivi(rt->s.x, f, a, d, n, testo);
   return e ? fnx_strada_rotta(rt, e, "scrittura nella macchina", testo) : 0;
 }
@@ -111,32 +111,24 @@ int fnx_largo(fnxrt *rt, const uint32_t *v, uint32_t w, const char *nome) {
 }
 
 /* ---- memorie ---- */
-/* `n` voci da `voce`, parole32(w) parole l'una */
+/* `n` voci da `voce`, parole32(w) parole l'una. Una memoria sta in un core, quindi in una chiamata sola: W <= 32768 */
 static int leggi_memoria(fnxrt *rt, const struct memoria *m, uint32_t voce, uint32_t n, uint32_t *v) {
-  uint32_t nel = NEL_GRUPPO / m->ppv, p = parole32(m->w);
+  uint32_t p = parole32(m->w);
+  int e;
+  if (!n) return 0;
   memset(v, 0, 4 * (size_t)n * p);
-  for (uint32_t i = 0; i < n; i += nel) {
-    uint32_t q = n - i < nel ? n - i : nel;
-    int e = leggi_porta(rt, m->f, m->a + (voce + i) * m->ppv, rt->gruppo, q * m->ppv);
-    if (e) return e;
-    for (uint32_t z = 0; z < q; z++) {
-      uint32_t *d = v + (size_t)(i + z) * p;
-      for (uint32_t k = 0; k < m->ppv; k++) d[k / 2] |= (rt->gruppo[z * m->ppv + k] & 0xffff) << 16 * (k % 2);
-      if ((e = fnx_largo(rt, d, m->w, m->nome))) return e;
-    }
+  if ((e = leggi_porta(rt, m->f, m->a + voce * m->ppv, rt->gruppo, n * m->ppv))) return e;
+  for (uint32_t z = 0; z < n; z++, v += p) {
+    for (uint32_t k = 0; k < m->ppv; k++) v[k / 2] |= (rt->gruppo[z * m->ppv + k] & 0xffff) << 16 * (k % 2);
+    if ((e = fnx_largo(rt, v, m->w, m->nome))) return e;
   }
   return 0;
 }
 static int scrivi_memoria(fnxrt *rt, const struct memoria *m, uint32_t voce, uint32_t n, const uint32_t *v) {
-  uint32_t nel = NEL_GRUPPO / m->ppv, p = parole32(m->w);
-  for (uint32_t i = 0; i < n; i += nel) {
-    uint32_t q = n - i < nel ? n - i : nel;
-    int e;
-    for (uint32_t z = 0; z < q; z++)
-      for (uint32_t k = 0; k < m->ppv; k++) rt->gruppo[z * m->ppv + k] = v[(size_t)(i + z) * p + k / 2] >> 16 * (k % 2) & 0xffff;
-    if ((e = scrivi_porta(rt, m->f, m->a + (voce + i) * m->ppv, rt->gruppo, q * m->ppv))) return e;
-  }
-  return 0;
+  if (!n) return 0;
+  for (uint32_t z = 0; z < n; z++, v += parole32(m->w))
+    for (uint32_t k = 0; k < m->ppv; k++) rt->gruppo[z * m->ppv + k] = v[k / 2] >> 16 * (k % 2) & 0xffff;
+  return scrivi_porta(rt, m->f, m->a + voce * m->ppv, rt->gruppo, n * m->ppv);
 }
 
 /* ---- per nome ---- */
@@ -154,13 +146,13 @@ int fnxrt_leggi(fnxrt *rt, int h, uint32_t voce, uint32_t n, uint32_t *val) {
   x = &rt->nomi[h];
   if (x->tipo == FNXRT_MEMORIA) {
     const struct memoria *m = &rt->mem[x->i];
-    if (voce > m->voci || n > m->voci - voce) return fnx_errore(rt, FNXRT_EARGOMENTI, "%.100s: %u voci da %u, ma ne ha %u", m->nome, n, voce, m->voci);
+    if (voce > m->voci || n > m->voci - voce) return fnx_errore(rt, FNXRT_EARGOMENTI, "%.300s: %u voci da %u, ma ne ha %u", m->nome, n, voce, m->voci);
     return leggi_memoria(rt, m, voce, n, val);
   }
-  if (voce || n != 1) return fnx_errore(rt, FNXRT_EARGOMENTI, "%.100s: non è una memoria, serve voce = 0 e n = 1", x->nome);
+  if (voce || n != 1) return fnx_errore(rt, FNXRT_EARGOMENTI, "%.300s: non è una memoria, serve voce = 0 e n = 1", x->nome);
   if (x->tipo == FNXRT_PORTA_OUT) {
     u = &rt->usc[x->i];
-    if (!rt->j) return fnx_errore(rt, FNXRT_ESTATO, "%.100s: a ciclo 0 un'uscita non ha ancora un valore", x->nome);
+    if (!rt->j) return fnx_errore(rt, FNXRT_ESTATO, "%.300s: a ciclo 0 un'uscita non ha ancora un valore", x->nome);
   } else {
     if (x->tipo == FNXRT_PARTE) p = &rt->parti[x->i];
     r = &rt->reg[p ? p->reg : x->i];
@@ -198,13 +190,13 @@ static int controlla_deposito(fnxrt *rt, const fnxrt_dep *d, size_t i) {
   if (d->h < 0 || d->h >= fnxrt_quanti(rt) || rt->nomi[d->h].classe != FNXRT_STATO)
     return fnx_errore(rt, FNXRT_EARGOMENTI, "deposito %zu: il numero %d non è di un registro o di una memoria", i, d->h);
   x = &rt->nomi[d->h];
-  if ((r = di_chi(rt, d)) && r->derivato) return fnx_errore(rt, FNXRT_EARGOMENTI, "%.100s: è un registro derivato, si ricalcola da solo", x->nome);
+  if ((r = di_chi(rt, d)) && r->derivato) return fnx_errore(rt, FNXRT_EARGOMENTI, "%.300s: è un registro derivato, si ricalcola da solo", x->nome);
   w = x->tipo == FNXRT_REGISTRO ? r->w : x->tipo == FNXRT_PARTE ? rt->parti[x->i].w : rt->mem[x->i].w;
   if (!r) voci = rt->mem[x->i].voci;
-  if (d->voce > voci || d->n > voci - d->voce || (r && d->n != 1)) return fnx_errore(rt, FNXRT_EARGOMENTI, "%.100s: deposito di %u voci da %u, ma ne ha %u", x->nome, d->n, d->voce, voci);
-  if (d->n && !d->val) return fnx_errore(rt, FNXRT_EARGOMENTI, "%.100s: deposito senza valori", x->nome);
+  if (d->voce > voci || d->n > voci - d->voce || (r && d->n != 1)) return fnx_errore(rt, FNXRT_EARGOMENTI, "%.300s: deposito di %u voci da %u, ma ne ha %u", x->nome, d->n, d->voce, voci);
+  if (d->n && !d->val) return fnx_errore(rt, FNXRT_EARGOMENTI, "%.300s: deposito senza valori", x->nome);
   for (uint32_t z = 0; z < d->n; z++)
-    if (troppo_largo(d->val + (size_t)z * parole32(w), w)) return fnx_errore(rt, FNXRT_EARGOMENTI, "%.100s: bit accesi sopra la larghezza %u", x->nome, w);
+    if (troppo_largo(d->val + (size_t)z * parole32(w), w)) return fnx_errore(rt, FNXRT_EARGOMENTI, "%.300s: bit accesi sopra la larghezza %u", x->nome, w);
   return 0;
 }
 
@@ -297,7 +289,7 @@ int fnxrt_fotografa(fnxrt *rt, fnxrt_foto **out) {
 /* ISA §6.4, nell'ordine: il ciclo, i registri (derivati compresi), le uscite del ciclo prima, le memorie. Il programma non si
  * ricarica: costanti e istruzioni non le scrive nessuno (ISA §2.5) */
 int fnxrt_ripristina(fnxrt *rt, const fnxrt_foto *f) {
-  char testo[FNX_TESTO] = "";
+  char testo[FNX_TESTO + 1] = "";
   struct lista l = {0};
   uint32_t *coda = NULL;
   size_t nc;
@@ -354,17 +346,17 @@ static int scrivi_foto(FILE *o, const fnxrt_foto *f) {
   metti(t + 40, f->j, 8);
   metti(t + 48, f->ncoda, 8);
   metti(t + 56, (uint64_t)f->errore, 4);
-  sha256_inizia(&h);
+  fnx_sha256_inizia(&h);
   for (size_t i = 0; i <= m; i++) {
     if (i == m || k + 4 > sizeof t) {
-      sha256_aggiungi(&h, t, k);
+      fnx_sha256_aggiungi(&h, t, k);
       if (fwrite(t, 1, k, o) != k) return 0;
       k = 0;
     }
     if (i < m) metti(t + k, f->v[i], 4);
     k += 4;
   }
-  sha256_finisci(&h, fine);
+  fnx_sha256_finisci(&h, fine);
   return fwrite(fine, 1, 32, o) == 32;
 }
 
@@ -415,12 +407,12 @@ int fnxrt_foto_leggi(fnxrt *rt, const char *file, fnxrt_foto **out) {
     f->errore = prendi(t + 56, 4) != 0;
     m = f->nstato + f->ncoda * f->ngruppo;
     p = (uint8_t *)f->v;                        /* si legge sul posto, poi si gira se serve */
-    sha256_inizia(&h);
-    sha256_aggiungi(&h, t, TESTA);
+    fnx_sha256_inizia(&h);
+    fnx_sha256_aggiungi(&h, t, TESTA);
     if (fread(p, 1, 4 * m, i) != 4 * m || fread(t, 1, 32, i) != 32) e = fnx_errore(rt, FNXRT_EFILE, "%.400s: non si legge fino in fondo", file);
     else {
-      sha256_aggiungi(&h, p, 4 * m);
-      sha256_finisci(&h, fine);
+      fnx_sha256_aggiungi(&h, p, 4 * m);
+      fnx_sha256_finisci(&h, fine);
       if (memcmp(t, fine, 32)) e = fnx_errore(rt, FNXRT_EFILE, "%.400s: fotografia rovinata", file);
       for (size_t k = 0; k < m; k++) f->v[k] = (uint32_t)prendi(p + 4 * k, 4);
     }

@@ -39,7 +39,12 @@ MIRATI = [
     ('derivati.c', 'confronta(ind, parole32(x->ind.w), &m->voci, 1) < 0', 'ind[0] < m->voci'),
     ('derivati.c', 'pieno = op == SHRS && segno(a, w) ? UINT32_MAX : 0', 'pieno = 0'),
     ('derivati.c', 'if (b[i]) k = w;', ''),
-    ('programma.c', 'c->off = 0;', ''),
+    ('stato.c', 'memset(v, 0, 4 * (size_t)n * p);', 'memset(v, 0, 4 * p);'),
+    ('stato.c', '(r = di_chi(rt, d)) && r->derivato', '(r = di_chi(rt, d)) && r->derivato && x->tipo == FNXRT_REGISTRO'),
+    ('corsa.c', 'o = esito ? esito : &qui', 'o = esito'),
+    ('programma.c', 'r->derivato && r->cache == SIZE_MAX', 'y->tipo == FNXRT_REGISTRO && r->derivato && r->cache == SIZE_MAX'),
+    ('programma.c', 'o->derivato = rt->reg[rt->parti[n->i].reg].derivato', 'o->derivato = 0'),
+    ('programma.c', 'if (rt->cond != ROTTA) rt->cond = DA_CARICARE;', 'rt->cond = DA_CARICARE;'),
     ('programma.c', 'rt->usc[i].banco = rt->s.arriva && !rt->s.arriva(rt->s.x, i) ? FNXRT_NESSUN_POSTO : rt->nbusc', 'rt->usc[i].banco = rt->nbusc'),
 ]
 CORRI = """
@@ -118,7 +123,7 @@ def corri(o, prove, semi, resta, asan):
     """vero se le prove si accorgono del guasto; un giro senza fine conta, e si ferma dopo `resta` secondi"""
     ambiente = dict(os.environ, FNXRT_LIB=o)
     if asan:
-        ambiente.update(LD_PRELOAD=asan, ASAN_OPTIONS='detect_leaks=0')
+        ambiente.update(LD_PRELOAD=asan, PYTHONMALLOC='malloc', ASAN_OPTIONS='detect_leaks=0')
     limite = None if asan else lambda: resource.setrlimit(resource.RLIMIT_AS, (3 << 30, 3 << 30))
     try:
         return subprocess.run([sys.executable, '-B', '-c', CORRI % (QUI, prove, semi)], env=ambiente, capture_output=True, timeout=resta, preexec_fn=limite).returncode != 0
@@ -131,8 +136,13 @@ def prova(file, i, riga, c, righe, oggetti, oggetti_asan, asan):
     prove = ORDINE.get(file, MIRATE + ['sequenze'])
     with tempfile.TemporaryDirectory() as t:
         for rotta in c:
+            if rotta is None:                   # senza guasto
+                with open(os.path.join(CASA, 'src', file), encoding='utf-8') as f:
+                    testo = f.read()
+            else:
+                testo = '\n'.join(righe[:i] + [rotta] + righe[i + 1:])
             with open(os.path.join(t, file), 'w', encoding='utf-8') as f:
-                f.write('\n'.join(righe[:i] + [rotta] + righe[i + 1:]).replace('"../include/', f'"{CASA}/include/').replace('#include "interno.h"', f'#include "{CASA}/src/interno.h"'))
+                f.write(testo.replace('"../include/', f'"{CASA}/include/').replace('#include "interno.h"', f'#include "{CASA}/src/interno.h"'))
             o, bene = collega(t, file, oggetti, [])
             if bene:
                 break
@@ -157,7 +167,7 @@ def main():
     noti = set()
     if os.path.exists(NOTI):
         with open(NOTI, encoding='utf-8') as f:
-            noti = {tuple(r.rstrip('\n').split(' | ')[:2]) for r in f if ' | ' in r}
+            noti = {tuple(r.rstrip('\n').split('\t')[:3]) for r in f if '\t' in r}
     inizio, conta, male = time.time(), {}, 0
     with tempfile.TemporaryDirectory() as t:
         interi = {}
@@ -170,8 +180,12 @@ def main():
         asan = subprocess.run(['gcc', '-print-file-name=libasan.so'], capture_output=True, text=True, check=True).stdout.strip()
         tutti = [*(x for x in mirati() if x[0] in a.file), *(x for f in a.file for x in scegli(f, a.giro))][k - 1::n]
         with cf.ThreadPoolExecutor(a.processi) as e:
+            # prima, senza guasti, con le stesse prove e gli stessi tempi: se non passano, ogni guasto sembrerebbe preso
+            sani = [e.submit(prova, f, 0, '', [None], None, interi['normali'], interi['asan'], asan) for f in sorted({x[0] for x in tutti})]
+            if any(s.result()[0] != 'NON PRESO' for s in sani):
+                sys.exit('le prove non passano sulla libreria senza guasti')
             for (file, i, riga, _c, _r), (esito, rotta) in zip(tutti, e.map(lambda x: prova(*x, interi['normali'], interi['asan'], asan), tutti)):
-                noto = esito == 'NON PRESO' and (file, rotta.strip()) in noti
+                noto = esito == 'NON PRESO' and (file, riga.strip(), rotta.strip()) in noti
                 conta['noto' if noto else esito] = conta.get('noto' if noto else esito, 0) + 1
                 if esito == 'NON PRESO' and not noto:
                     male += 1

@@ -142,8 +142,7 @@ class Rt:
     def leggi(self, classe, nome, voce=0, n=1):
         h = self.h[classe, nome]
         p = parole(self.info[h]['w'])
-        d = (u32 * (p * n + 1))()
-        d[p * n] = 0xdeadbeef
+        d = (u32 * (p * n + 1))(*[0xdeadbeef] * (p * n + 1))      # chi chiama può dare memoria sporca
         self._(L.fnxrt_leggi(self.r, h, voce, n, d))
         assert d[p * n] == 0xdeadbeef, 'scrive oltre la fine'
         v = [da_parole(d, p, i * p) for i in range(n)]

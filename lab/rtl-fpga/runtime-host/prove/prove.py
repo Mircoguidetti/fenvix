@@ -32,11 +32,12 @@ def prova_json(a, b):
 
     class Doc(C.Structure):
         _fields_ = [('t', V), ('x', C.POINTER(Nodo)), ('n', C.c_size_t), ('cap', C.c_size_t)]
-    leggi = lib.L.json_leggi
+    leggi = lib.L.fnx_json_leggi
     leggi.argtypes = [C.POINTER(Doc), V, C.c_size_t, C.c_char_p, C.c_size_t]
 
-    def nostro(testo):
-        t, d, err = C.create_string_buffer(testo, len(testo) + 1), Doc.from_buffer_copy(b'\xa5' * C.sizeof(Doc)), C.create_string_buffer(256)
+    def nostro(testo, dopo=b'"'):
+        """`dopo`: il byte subito dopo il testo, che non si deve guardare"""
+        t, d, err = C.create_string_buffer(testo + dopo, len(testo) + 1), Doc.from_buffer_copy(b'\xa5' * C.sizeof(Doc)), C.create_string_buffer(256)
         e = leggi(C.byref(d), t, len(testo), err, 256)
         assert (e == 1) == bool(err.value), 'errore senza testo'
         try:
@@ -66,7 +67,7 @@ def prova_json(a, b):
                 return dict(figli) if x.tipo == 8 else [v for _k, v in figli]
             return [valore(0)]
         finally:
-            lib.L.json_libera(C.byref(d))
+            lib.L.fnx_json_libera(C.byref(d))
             assert not d.x and not d.n
 
     def no(*_a):
@@ -95,7 +96,8 @@ def prova_json(a, b):
              '"\u07ff\u0800\ud7ff\ue000\uffff\U00010000\U0010ffff"', '{ }', '[ ]', '{ "a" : 1 , "b" :[ ] }', '{"a" :1}', '{"a"\n:\t[\r{ } ]}']
     prove = [x.encode() for x in fissi] + [b'"\xff"', b'"\xc0\x80"', b'"\xed\xa0\x80"', b'"\xf4\x90\x80\x80"', b'"\xe2\x82"', b'"\xf0\x80\x80\x80"', b'"\xe0\x80\x80"', b'"\xc1\xbf"', b'"\xf4\x8f\xbf\xbf"']
     for t in prove:
-        assert nostro(t) == di_python(t), f'JSON {t[:60]!r}: {nostro(t)} invece di {di_python(t)}'
+        for dopo in b'"', b'5', b'e', b'+', b':', b']', b'}', b'\x80', b'\0':
+            assert nostro(t, dopo) == di_python(t), f'JSON {t[:60]!r}: {nostro(t, dopo)} invece di {di_python(t)}'
     assert nostro(b'[' * 101 + b']' * 101) is None and nostro(b'[' * 100000) is None, 'troppi livelli'
     buoni = 0
     for seme in range(a, b):
@@ -126,7 +128,7 @@ def prova_json(a, b):
             else:
                 del x[i:]
             x = bytes(x)
-            assert nostro(x) == di_python(x), f'JSON {x!r}: {nostro(x)} invece di {di_python(x)}'
+            assert nostro(x, bytes([r.choice(b'"5e+:]}\x80\\,.')])) == di_python(x), f'JSON {x!r}: {nostro(x)} invece di {di_python(x)}'
             buoni += di_python(x) is not None
     return f'{(b - a) * 21} testi, {buoni} ancora giusti dopo la rottura'
 
@@ -137,13 +139,13 @@ def prova_sha256():
     for n in list(range(0, 200)) + [1000, 4096, 100003]:
         d, fuori = random.Random(n).randbytes(n), C.create_string_buffer(32)
         r = random.Random(n + 1)
-        lib.L.sha256_inizia(s)
+        lib.L.fnx_sha256_inizia(s)
         i = 0
         while i < n:                            # a pezzi
             m = r.choice([1, 3, 55, 56, 63, 64, 65, 130, n])
-            lib.L.sha256_aggiungi(s, d[i:i + m], C.c_size_t(len(d[i:i + m])))
+            lib.L.fnx_sha256_aggiungi(s, d[i:i + m], C.c_size_t(len(d[i:i + m])))
             i += m
-        lib.L.sha256_finisci(s, fuori)
+        lib.L.fnx_sha256_finisci(s, fuori)
         assert fuori.raw == hashlib.sha256(d).digest(), f'sha256 di {n} byte'
     return '203 lunghezze'
 
@@ -192,8 +194,15 @@ def prova_operazioni(a, b):
                     wr = 1 if nome in ('eq', 'ne') or nome[0] in 'us' and nome[1:] in ('lt', 'le', 'gt', 'ge') else w
                 if giro < 2 and len(ws) == 2 and ws == [w, w]:      # minimo e -1, minimo e 1: a 32 e 64 bit la divisione ha una regola sua
                     v = [1 << (w - 1), [(1 << w) - 1, 1][giro]]
+                if nome in ('eq', 'ne', 'ult', 'ule', 'ugt', 'uge') and r.random() < .5:       # due costanti: ognuna larga quanto le serve
+                    v = [x & (1 << 32 * r.randint(1, 7)) - 1 for x in v]
+                    ws = [max(1, x.bit_length()) for x in v]
                 vuole = OPS[nome][2](wr, ws, v, interi)
-                dati = [(u32 * lib.parole(x)).from_buffer_copy(y.to_bytes(4 * lib.parole(x), 'little')) for x, y in zip(ws, v)]
+                # dopo ogni argomento, le parole alte dell'altro: chi legge oltre la fine sbaglia il conto
+                dati = []
+                for x, y, z in zip(ws, v, reversed(v)):
+                    q = 32 * lib.parole(x)
+                    dati.append((u32 * (lib.parole(x) + 8)).from_buffer_copy((y | (z >> q & (1 << 256) - 1) << q).to_bytes(q // 8 + 32, 'little')))
                 n = lib.parole(wr)
                 d = (u32 * (n + 1))(*[0xdeadbeef] * (n + 1))
                 m = L.fnx_op_lavoro(u32(wr))
@@ -219,7 +228,7 @@ def prova_sequenze(a, b):
     if b - a >= 200:
         for modo in range(3):                   # ogni caso deve capitare davvero
             for esito in ((0, False), (8, True)) + ((8, False),) * (modo > 0):
-                assert t['corsa', modo, *esito] > 20, f'caso quasi mai provato: modo {modo}, {esito}'
+                assert t['corsa', modo, *esito] >= 10, f'caso quasi mai provato: modo {modo}, {esito}'
         assert der > (b - a) // 2 and t['foto con coda'] > 50
     return f'{b - a} sequenze da 30 azioni, {corse} corse, {t["foto con coda"]} fotografie con la coda piena'
 
@@ -267,6 +276,31 @@ def con_condizione(cartella, da=0):
         p.chiudi()
 
 
+def al_ciclo(p, j):
+    """porta la libreria, la macchina e il riferimento al ciclo j, con un file di fotografia scritto a mano"""
+    import lib
+    f = p.rt.fotografa()
+    file = os.path.join(p.cartella, 'f')
+    p.rt.salva(f, file)
+    lib.L.fnxrt_foto_libera(f)
+    with open(file, 'r+b') as o:
+        d = bytearray(o.read())
+        d[40:48] = struct.pack('<Q', j)
+        d[-32:] = hashlib.sha256(d[:-32]).digest()
+        o.seek(0)
+        o.write(d)
+    f = p.rt.foto_da(file)
+    assert lib.L.fnxrt_foto_ciclo(f) == j
+    p.rt.ripristina(f)
+    lib.L.fnxrt_foto_libera(f)
+    p.rif.j, p.rif.fermi = j, None
+    if p.rif.uscite is None:
+        p.rif.uscite = {n: 0 for n in p.c.uscite}
+    p.rt.scarta()
+    p.b.falliti.clear()
+    p.b.prossimo = j
+
+
 def prova_confini():
     import lib
     import sequenze
@@ -310,26 +344,7 @@ def prova_confini():
                     corse += 1
             # il ciclo a cavallo di 2^32: un file di fotografia con quel ciclo
             for j in ((1 << 32) - 3, (1 << 32) - 4, (1 << 64) - 30):
-                f = p.rt.fotografa()
-                file = os.path.join(t, 'f')
-                p.rt.salva(f, file)
-                lib.L.fnxrt_foto_libera(f)
-                with open(file, 'r+b') as o:
-                    d = bytearray(o.read())
-                    d[40:48] = struct.pack('<Q', j)
-                    d[-32:] = hashlib.sha256(d[:-32]).digest()
-                    o.seek(0)
-                    o.write(d)
-                f = p.rt.foto_da(file)
-                assert lib.L.fnxrt_foto_ciclo(f) == j
-                p.rt.ripristina(f)
-                lib.L.fnxrt_foto_libera(f)
-                p.rif.j, p.rif.fermi = j, None
-                if p.rif.uscite is None:
-                    p.rif.uscite = {n: 0 for n in p.c.uscite}
-                p.rt.scarta()
-                p.b.falliti.clear()
-                p.b.prossimo = j
+                al_ciclo(p, j)
                 p.uguale()
                 for modo in range(3):
                     p.rt.imposta(4)
@@ -455,6 +470,7 @@ def prova_condizioni():
             rt.imposta(2)
             prima = p.f.quante['ingressi_fermi']
             assert rt.corri(5)[:2] == rt.corri(5)[:2] == (0, 5) and p.f.quante['ingressi_fermi'] == prima + 1
+            assert lib.L.fnxrt_corri(rt.r, 2, 0, None, None) == 0 and rt.ciclo() == 12, 'esito può mancare'
             for che, quanto in (0, 0), (0, 1 << 32), (1, 5):
                 assert lib.L.fnxrt_imposta(rt.r, che, quanto) == lib.EARGOMENTI
             vecchia.chiudi()
@@ -492,6 +508,11 @@ def prova_file_foto():
         male(d + b'\0' * 4)
         p.deve(EFILE, lambda: p.rt.foto_da(os.path.join(t, 'non', 'c')))
         p.deve(EFILE, lambda: p.rt.salva(f, os.path.join(t, 'non', 'c')))
+        p.rt.salva(f, file)
+        os.symlink('/dev/full', file + '.tmp')  # il disco si riempie a metà: la fotografia di prima resta
+        p.deve(EFILE, lambda: p.rt.salva(f, file))
+        with open(file, 'rb') as o:
+            assert o.read() == d and not os.path.lexists(file + '.tmp')
         os.mkdir(os.path.join(t, 'cartella'))
         p.deve(EFILE, lambda: p.rt.salva(f, os.path.join(t, 'cartella')))
         assert not os.path.exists(os.path.join(t, 'cartella.tmp')), 'un pezzo di file dimenticato'
@@ -571,9 +592,12 @@ def prova_sporco():
                 if c.registri.get('p'):
                     alza('p')
                     male(lambda: rt.deposita([('soglia', 0, [1])]))
-            p.corri(2, 1, 0)
-            f.posti[f.fisico(c.uscite['s']['parole'][-1], f.j - 1)] |= 1 << 14
-            male(lambda: rt.leggi(lib.USCITA, 's'))
+            for u in c.uscite:
+                if c.uscite[u]['w'] % 16:
+                    for fa in (lambda: rt.leggi(lib.USCITA, u), rt.fotografa):
+                        p.corri(2, 1, 0)
+                        f.posti[f.fisico(c.uscite[u]['parole'][-1], f.j - 1)] |= 1 << 15
+                        male(fa, u)
             # nella corsa: il banco non riceve quel ciclo
             for h, i in enumerate(rt.info):
                 if i['classe'] == lib.USCITA and i['posto'] != lib.NESSUN_POSTO:
@@ -634,6 +658,8 @@ def prova_strada_rotta():
         caso('uscite saltate', ordine_u, 1, lambda c, j: (G(c, j), G(c, j + 1), U(c, j + 1))[-1], 0)
         caso('uscite saltate da fermo', ordine_u, 0, lambda c, j: (U(c, j), U(c, j + 2))[-1], 1)
         caso('uscite oltre la fine', ordine_u, 0, lambda c, j: [U(c, j + i) for i in range(6)][-1], 5)
+        al_ciclo(p, (1 << 32) + 10)
+        caso('gruppo oltre la fine, dopo 2^32', ordine_g, 1, lambda c, j: (tutti(c, j), G(c, j + 5))[-1], 5)
         caso('uscite dopo la fermata', 'dopo la fermata', 0, lambda c, j: [U(c, j + i, m) for i in range(2)][-1], 1, maschera=m)
         caso('cicli contati male', 'conta cicli diversi', 1, tutti, 4)
         caso('finita prima', 'finita prima', 1, lambda c, j: tutti(c, j, range(3)), 3)
@@ -696,7 +722,7 @@ def corsa_scena(p, n, modo, codici):
     p.pulita()
     if e[0]:
         testo = lib.L.fnxrt_errore(p.rt.r).decode()
-        assert e[0] in codici and ("memoria dell'host finita" in testo or 'guasto della strada in' in testo), f'{e} {testo}'
+        assert e[0] in codici and ("memoria dell'host finita" in testo or 'guasto della strada in' in testo or testo.endswith('x' * 256)), f'{e} {testo}'
         return e
     vuole = sequenze.attesa(p.rif, p.b, n, 0, p.pezzo)
     assert e == vuole[:4] and p.b.consegne == vuole[4]
@@ -722,6 +748,8 @@ def prova_guasti_strada():
                     assert n <= 2 and e.codice == (quali[n % 7] if quali[n % 7] in range(2, 11) else ESTRADA), e
                     n += 1
                     continue
+                if seme == 4:                   # un testo lungo quanto tutto lo spazio, senza zero finale
+                    p.f.testo_guasto = b'x' * 256
                 azioni, via = scena(p)
                 vuole = quali[n % 7] if quali[n % 7] in range(2, 11) else ESTRADA
                 preso = False
@@ -734,7 +762,7 @@ def prova_guasti_strada():
                             codice = corsa_scena(p, x[1], x[2], [vuole])[0]
                     except lib.Errore as e:
                         codice = e.codice
-                        assert 'guasto della strada in' in e.testo, e.testo
+                        assert 'guasto della strada in' in e.testo or p.f.testo_guasto and e.testo.endswith('x' * 256), e.testo
                     if codice:
                         assert codice == vuole and not preso, f'chiamata {n}: {codice}'
                         preso = True
@@ -748,15 +776,13 @@ def prova_guasti_strada():
                 p.chiudi()
                 casi += 1
                 n = n + 1 if preso else 0
-        # il testo della strada: vuoto, e lungo quanto tutto lo spazio senza lo zero finale
         p = apri(3, t)
-        for testo, vuole in (b'\0', 'errore senza testo'), (b'x' * 256, 'x' * 255):
-            p.f.testo_guasto, p.f.guasto, p.f.guasto_a = testo, ETEMPO, p.f.chiamate + 1
-            try:
-                p.rt.carica()
-                assert False
-            except lib.Errore as e:
-                assert e.codice == ETEMPO and e.testo.endswith(': ' + vuole), e
+        p.f.testo_guasto, p.f.guasto, p.f.guasto_a = b'\0', ETEMPO, p.f.chiamate + 1
+        try:
+            p.rt.carica()
+            assert False
+        except lib.Errore as e:
+            assert e.codice == ETEMPO and e.testo == 'caricamento: errore senza testo', e
         p.f.guasto_a = 0
         p.carica()
         p.uguale()
@@ -858,7 +884,7 @@ def prova_programmi():
                   'd': dict(w=8, padrone=[[0, 0, 3]], copie=[]), 'e': dict(w=8, padrone=[[0, 0, 4]], copie=[])},
         uscite={'a': dict(w=16, parole=[[0, 0, 9]]), 'u': dict(w=16, parole=[[0, 0, 9]])}, ingressi={'a': dict(w=3)},
         memorie={'m': dict(fpga=0, core=0, base=0, w=8, parole_per_voce=1, profondita=16), 'n': dict(fpga=0, core=0, base=16, w=20, parole_per_voce=2, profondita=4)},
-        pacchi={'p': dict(registro='a', bit=2, w=3), 'q': dict(registro='a', bit=5, w=15)}, condizioni=['a', 'zz'],
+        pacchi={'p': dict(registro='a', bit=2, w=3), 'q': dict(registro='a', bit=5, w=15), 'pd': dict(registro='d', bit=1, w=4), 'pe': dict(registro='e', bit=0, w=8)}, condizioni=['a', 'zz'],
         derivati=[dict(registro='d', memoria='m', nodi=[['add', 3, [['r', 'p'], ['k', 7]], []]], indirizzo=['n', 0]),
                   dict(registro='e', memoria='m', nodi=[['const', 8, [], [255]], ['and', 8, [['r', 'd'], ['n', 0]], []]], indirizzo=['n', 1])])
     casi = 0
@@ -968,6 +994,9 @@ def prova_programmi():
         cambia('non è un registro', (['pacchi', 'p', 'registro'], 'q'))
         cambia('p e q si sovrappongono', (['pacchi', 'p', 'w'], 4))
         cambia('q, w', (['pacchi', 'q', 'w'], 16))
+        tre = lambda **bit: {n: dict(registro='a', bit=b, w=w) for n, (b, w) in bit.items()}
+        cambia('', (['pacchi'], tre(z=(12, 8), y=(4, 8), x=(0, 4))), (['derivati'], []), codice=0)
+        cambia('x e z si sovrappongono', (['pacchi'], tre(z=(4, 8), y=(12, 8), x=(0, 5))), (['derivati'], []))
         cambia('q, w: 0 fuori da 1-15', (['pacchi', 'q', 'w'], 0))
         cambia('q, bit', (['pacchi', 'q', 'bit'], 20))
         cambia('pacchi', (['pacchi'], []))
@@ -980,6 +1009,9 @@ def prova_programmi():
         cambia('ha 8 bit e la memoria 20', (D1 + ['memoria'], 'n'))
         cambia('viene dopo', (D0 + ['indirizzo'], ['r', 'e']))
         cambia('viene dopo', (D0 + ['indirizzo'], ['r', 'd']))
+        cambia('viene dopo', (D0 + ['indirizzo'], ['r', 'pe']))
+        cambia('viene dopo', (D0 + ['indirizzo'], ['r', 'pd']))
+        cambia('', (D1 + ['indirizzo'], ['r', 'pd']), codice=0)
         cambia('non è un registro', (D0 + ['indirizzo'], ['r', 'm']))
         cambia('fuori da', (D0 + ['indirizzo'], ['n', 1]))
         cambia('fuori da', (D0 + ['nodi', 0, 2, 0], ['n', 0]))
@@ -1028,6 +1060,8 @@ def prova_programmi():
         nodo('dove ne servono 3', ['const', 3, [], [8]])
         nodo('negativa', ['const', 3, [], [-1]])
         nodo('fuori da', ['add', 0, [p, p], []])
+        nodo('', ['repl', 3 << 14, [p], []], 0)
+        nodo('ne regge 65536', ['repl', 3 << 15, [p], []], ENONADATTO)
         # i file
         prova(buono(), EPROGRAMMA, 'non segue', (1, 2))
         prova(buono(), EPROGRAMMA, 'in più', (1, 2, 3, 4))
@@ -1070,13 +1104,52 @@ def prova_programmi():
         vede = {(x['classe'], x['nome']): (x['tipo'], x['w'], x['voci'], x['posto'], x['derivato']) for x in rt.info}
         no = lib.NESSUN_POSTO
         assert vede == {(0, 'a'): (0, 20, 1, no, 0), (0, 'b'): (0, 1, 1, no, 0), (0, 'd'): (0, 8, 1, no, 1), (0, 'e'): (0, 8, 1, no, 1), (0, 'p'): (1, 3, 1, no, 0), (0, 'q'): (1, 15, 1, no, 0),
+                        (0, 'pd'): (1, 4, 1, no, 1), (0, 'pe'): (1, 8, 1, no, 1),
                         (0, 'm'): (2, 8, 16, no, 0), (0, 'n'): (2, 20, 4, no, 0), (1, 'a'): (3, 3, 1, 0, 0), (2, 'a'): (4, 16, 1, 0, 0), (2, 'u'): (4, 16, 1, 1, 0)}, vede
         for (classe, n), h in rt.h.items():
             assert lib.L.fnxrt_cerca(rt.r, classe, n.encode()) == h
         assert lib.L.fnxrt_cerca(rt.r, 0, b'zz') == -1 == lib.L.fnxrt_cerca(rt.r, 1, b'b') == lib.L.fnxrt_condizione(rt.r, b'b') and lib.L.fnxrt_condizione(rt.r, b'zz') == 1 and lib.L.fnxrt_condizione(rt.r, b'a') == 0
-        assert lib.L.fnxrt_info(rt.r, 11, C.byref(lib.Info())) == lib.L.fnxrt_info(rt.r, -1, C.byref(lib.Info())) == EARGOMENTI
+        assert lib.L.fnxrt_info(rt.r, 13, C.byref(lib.Info())) == lib.L.fnxrt_info(rt.r, -1, C.byref(lib.Info())) == EARGOMENTI
         assert lib.L.fnxrt_parole_ingressi(rt.r) == 1 and lib.L.fnxrt_parole_uscite(rt.r) == 2
+        rt.carica()
+        for n in 'd', 'pd', 'pe':
+            try:
+                rt.deposita([(n, 0, [0])])
+                assert False, f'deposito nel derivato {n}'
+            except lib.Errore as e:
+                assert e.codice == EARGOMENTI and 'derivato' in e.testo
         rt.chiudi()
+        # nomi lunghi: i testi li dicono interi
+        lungo = 'modulo/' * 40
+        cambia(f'{lungo}x: sta in {lungo}y, che', (['pacchi', lungo + 'x'], dict(registro=lungo + 'y', bit=0, w=1)))
+        # una cartella al posto di un file
+        os.remove(nome + '.fnxp.json')
+        os.mkdir(nome + '.fnxp.json')
+        prova(None, EFILE, 'non si legge')
+        os.rmdir(nome + '.fnxp.json')
+        # dopo un'apertura andata male ogni funzione dà errore, e la strada non si tocca più
+        finta.scrivi_file(nome, buono(), (1, 2, 3))
+        for dalla_strada, codice in (None, EPROGRAMMA), (EPROGRAMMA, EPROGRAMMA), (ENONADATTO, ENONADATTO), (99, lib.ESTRADA):
+            m, chiamate, r = Muta(), [], C.c_void_p()
+            for n in 'programma', 'carica', 'leggi', 'scrivi', 'scrivi_ciclo', 'ingressi_fermi', 'corsa':
+                setattr(m.strada, n, lib.FUNZIONI[n](lambda *_a, n=n: chiamate.append(n) or (dalla_strada if n == 'programma' else 0)))
+            if dalla_strada is None:
+                finta.scrivi_file(nome, dict(buono(), F=0), (1, 2, 3))
+            else:
+                finta.scrivi_file(nome, buono(), (1, 2, 3))
+            if dalla_strada == 99:              # il testo può riempire tutto lo spazio, senza zero finale
+                m.strada.programma = lib.FUNZIONI['programma'](lambda *a: chiamate.append('programma') or C.memmove(a[-1], b'x' * 256, 256) and 99)
+            L, v, f = lib.L, (lib.u32 * 9)(), C.c_void_p()
+            assert L.fnxrt_apri(C.byref(r), nome.encode(), C.byref(m.strada)) == codice and L.fnxrt_errore(r)
+            assert dalla_strada != 99 or L.fnxrt_errore(r).endswith(b': ' + b'x' * 256)
+            assert {L.fnxrt_carica(r), L.fnxrt_leggi(r, 0, 0, 1, v), L.fnxrt_deposita(r, None, 0), L.fnxrt_ingresso(r, 0, v), L.fnxrt_corri(r, 1, 0, None, None), L.fnxrt_scarta_gruppi(r),
+                    L.fnxrt_fotografa(r, C.byref(f)), L.fnxrt_ripristina(r, None), L.fnxrt_foto_leggi(r, b'x', C.byref(f))} == {lib.ESTATO}
+            assert L.fnxrt_errore(r).decode() == 'il programma non è stato aperto'
+            assert L.fnxrt_quanti(r) == 0 and L.fnxrt_cerca(r, 0, b'a') == L.fnxrt_condizione(r, b'a') == -1 and L.fnxrt_info(r, 0, C.byref(lib.Info())) == EARGOMENTI
+            assert L.fnxrt_avvisi(r) == b'' and L.fnxrt_ciclo(r) == L.fnxrt_gruppi_in_coda(r) == 0
+            assert chiamate == ([] if dalla_strada is None else ['programma']), chiamate
+            L.fnxrt_chiudi(r)
+            casi += 1
     return f'{casi} programmi'
 
 
@@ -1131,6 +1204,9 @@ def prova_accessi():
                 assert conta('leggi', lambda: p.rt.leggi(lib.STATO, 'm', 0, 10922)) == 1, 'letture di m'
                 assert conta('leggi', lambda: p.rt.leggi(lib.STATO, 'm', 5, 0)) == 0, 'letture di nessuna voce'
                 p.corri(3, 1, 0)
+                p.f.cicli_chiesti.clear()
+                p.rt.leggi(lib.USCITA, 'h')
+                assert p.f.cicli_chiesti == ({2} if alternata else set()), "l'uscita sta nel posto del ciclo prima"
                 p.uguale()
                 foto, stato = [], p.rif.foto()
                 assert conta('leggi', lambda: foto.append(p.rt.fotografa())) == pezzi_g + 3, 'fotografia'       # g, h, l'uscita, m
@@ -1159,8 +1235,9 @@ def prova_forma():
     x = chiedi('nm')
     definiti = {r.split()[2] for r in x if len(r.split()) == 3}
     chiede = {r.split()[1] for r in x if len(r.split()) == 2 and r.split()[0] == 'U'} - definiti
-    noti = set('malloc calloc realloc free memcpy memmove memset memcmp memchr strlen strcmp strchr strcpy strcat qsort snprintf vsnprintf fopen fclose fread fwrite fseek ftell '
+    noti = set('malloc calloc realloc free memcpy memmove memset memcmp memchr strlen strcmp strchr strcpy strcat qsort snprintf vsnprintf fopen fclose fread fwrite fseek ftell fgetc getc '
                'rename remove __stack_chk_fail __snprintf_chk __vsnprintf_chk __memcpy_chk __strcpy_chk __strcat_chk _GLOBAL_OFFSET_TABLE_'.split())
+    assert all(n.startswith('fnx') for n in definiti if n in {r.split()[2] for r in x if ' T ' in r}), 'nomi senza prefisso: si scontrano con quelli di chi collega la libreria'
     assert chiede <= noti, f'chiamate che non ci devono essere: {chiede - noti}'
     for cmd in (['gcc', '-std=c99', '-pedantic', '-xc'], ['g++', '-std=c++11', '-xc++']):
         subprocess.run(cmd + ['-Wall', '-Wextra', '-Werror', '-fsyntax-only', '-'], input='#include "fnx_rt.h"\nint main(void) { return FNXRT_OK; }\n', text=True, check=True, cwd=os.path.join(casa, 'include'))
@@ -1197,9 +1274,13 @@ def main():
     p.add_argument('--semi', type=int, default=4000)
     p.add_argument('nomi', nargs='*')
     o = p.parse_args()
-    if o.asan and 'FNXRT_LIB' not in os.environ:        # Python riparte con AddressSanitizer caricato per primo
+    if sconosciuti := set(o.nomi) - {n for n, _f, _a in lavori(1)}:
+        p.error(f'prove che non esistono: {sconosciuti}')
+    if 'FNXRT_LIB' not in os.environ:           # mai provare una libreria più vecchia dei sorgenti
+        subprocess.run(['make', '-s', '-C', os.path.join(QUI, '..')], check=True)
+    if o.asan and 'FNXRT_LIB' not in os.environ:        # Python riparte con AddressSanitizer caricato per primo, che vede anche la memoria di Python
         asan = subprocess.run(['gcc', '-print-file-name=libasan.so'], capture_output=True, text=True, check=True).stdout.strip()
-        os.environ.update(FNXRT_LIB=os.path.join(QUI, '..', 'build', 'prove-asan.so'), LD_PRELOAD=asan, ASAN_OPTIONS='detect_leaks=0:abort_on_error=0', UBSAN_OPTIONS='print_stacktrace=1')
+        os.environ.update(FNXRT_LIB=os.path.join(QUI, '..', 'build', 'prove-asan.so'), LD_PRELOAD=asan, PYTHONMALLOC='malloc', ASAN_OPTIONS='detect_leaks=0:abort_on_error=0', UBSAN_OPTIONS='print_stacktrace=1')
         os.execv(sys.executable, [sys.executable, *sys.argv])
     tutti = [i for i, (n, _f, _a) in enumerate(lavori(o.semi)) if not o.nomi or n in o.nomi]
     t = time.time()

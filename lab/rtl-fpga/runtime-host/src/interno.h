@@ -4,7 +4,7 @@
 #include "../include/fnx_rt.h"
 #include "json.h"
 
-#define NEL_GRUPPO 32768u       /* parole di fila al più in una chiamata alla porta */
+#define NEL_GRUPPO FNX_NEL_GRUPPO
 
 enum condizione { ROTTA, DA_CARICARE, BUONA, DA_RIMETTERE };    /* ROTTA: l'apertura è fallita */
 
@@ -36,14 +36,14 @@ struct coda {                   /* gruppi già dati dal banco, dal ciclo rt->j i
   uint32_t *v;
   size_t primo, n, cap;         /* in gruppi */
   int errore;                   /* 0, o il codice dell'errore che sta in fondo, al ciclo j + n */
-  char testo[FNX_TESTO];
+  char testo[512];
 };
 
 struct fnxrt {
   enum condizione cond;
   int dentro;                   /* 1: siamo dentro una corsa, o una funzione del banco */
   int codice;                   /* dell'ultimo errore, con il suo testo */
-  char testo[768];
+  char testo[1024];
   fnx_strada s;
   char *json, *avvisi;
   uint64_t *istr;
