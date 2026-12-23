@@ -47,8 +47,8 @@
 #    banco/tb_unita.sv e chip/spinta.v (`unconnected_drive pull1`) con banco/tb_spinta.sv: chip e guscio, compilati
 #    prima del banco, devono dare le stesse righe (giro 15). Lo stesso chip/stella_spazio.v (`always @(* )` con uno
 #    spazio, poi un full_case) con banco/tb_stella_spazio.sv e chip/unita_dentro.sv (`timeunit` dentro il modulo) con
-#    banco/tb_unita.sv; chip/attributo_include/attributo_include.v (full_case solo da un include): genera.py si deve
-#    fermare (giro 16). chip/attributo_tre.v (`(* keep, parallel_case, full_case = 1 *)`) con banco/tb_registro.sv:
+#    banco/tb_unita.sv; chip/attributo_include/attributo_include.v (full_case solo da un include): nel giro 16 genera.py
+#    si doveva fermare, dalla revisione da capo passa (sotto). chip/attributo_tre.v (`(* keep, parallel_case, full_case = 1 *)`) con banco/tb_registro.sv:
 #    "2 tolti" e le righe del chip; chip/unico_tutti.sv (`unique case` con tutti i valori, senza `default`): genera.py
 #    non si ferma (giro 17). chip/macro_banco.v (`timescale e una macro del banco scelti con `ifdef LUNGO) con
 #    banco/tb_macro_banco.sv: senza +define+ le righe del chip; con +define+LUNGO il chip fa 20 cicli e il guscio non si
@@ -65,7 +65,12 @@
 #    Revisione da capo (23/12): chip/attributo_include ora passa ("2 tolti", il full_case dell'include si vede nel testo
 #    unico di Verilator); chip/ordine/ (macro di def.v provata in ordine.v), chip/precisione.v e chip/precisione_due/
 #    (sotto-modulo con una precisione più fine) e chip/separati/ (header dato con -I) con i loro banchi: chip e guscio
-#    devono dare la stessa riga; chip/separati senza -I e chip/precisione_dentro.sv: genera.py si deve fermare.
+#    devono dare la stessa riga; chip/separati senza -I: genera.py si deve fermare. Giro 23 (stato del tempo misurato
+#    con le sonde): chip/precisione_dentro.sv (`timeprecision` più fine in un sotto-modulo), chip/tempo_coda.v
+#    (`timescale in fondo), chip/tempo_defs/ (file di `define con un suo `timescale), chip/tempo_resetall.v, chip/parole.v
+#    (`begin_keywords), chip/cartella_lavoro/ (include cercato nella cartella di lavoro, genera.py e banco chiamati da
+#    lì) e chip/serie_header/ senza define: chip e guscio devono dare la stessa riga; chip/serie_header con
+#    +define+PASSO=8'h05: il chip cambia e il guscio non si deve costruire.
 # 9) chip/bit_fuori.v (bit di un vettore letto e scritto con un indice che può uscire) e chip/unico.sv (`unique case`):
 #    il convertitore non dice niente, genera.py si deve fermare lo stesso (dall'albero di Verilator). chip/bit_dentro.v
 #    (indici variabili che non possono uscire) con banco/tb_bit.sv: genera.py non si ferma, gus uguale a rtl.
@@ -276,12 +281,42 @@ OR="$QUI/chip/ordine/def.v $QUI/chip/ordine/ordine.v"; P2="$QUI/chip/precisione_
   > "$LAV/genera-separati.log" 2>&1 || { cat "$LAV/genera-separati.log"; exit 1; }
 "$PY" -I "$QUI/genera.py" --top ic --verilog "$QUI/chip/separati/rtl/ic.v" -o "$LAV/gen-separati-senza-I" \
   > "$LAV/genera-separati-senza-I.log" 2>&1; rc_sep_senza=$?
-"$PY" -I "$QUI/genera.py" --top pd --verilog "$QUI/chip/precisione_dentro.sv" -o "$LAV/gen-precisione_dentro" \
-  > "$LAV/genera-precisione_dentro.log" 2>&1; rc_pd=$?
+TD="$QUI/chip/tempo_defs/defs.v $QUI/chip/tempo_defs/top.v"
+for x in "precisione_dentro pd $QUI/chip/precisione_dentro.sv" "tempo_coda prec $QUI/chip/tempo_coda.v" \
+         "tempo_defs prec $TD" "tempo_resetall prec $QUI/chip/tempo_resetall.v" "parole bk $QUI/chip/parole.v" \
+         "serie_header vs $QUI/chip/serie_header/vs.v"; do
+  # shellcheck disable=SC2086
+  set -- $x; n=$1 t=$2; shift 2
+  # shellcheck disable=SC2068
+  "$PY" -I "$QUI/genera.py" --top "$t" --verilog $@ -o "$LAV/gen-$n" > "$LAV/genera-$n.log" 2>&1 \
+    || { cat "$LAV/genera-$n.log"; exit 1; }
+done
+# chiamati dalla cartella del chip: l'include si cerca prima lì, come fa Verilator
+CL="$QUI/chip/cartella_lavoro"
+(cd "$CL" && "$PY" -I "$QUI/genera.py" --top ord2 --verilog rtl/top.v -o "$LAV/gen-cartella_lavoro") \
+  > "$LAV/genera-cartella_lavoro.log" 2>&1 || { cat "$LAV/genera-cartella_lavoro.log"; exit 1; }
 coppia ordine oc "" "$OR" tb_ordine
 coppia precisione prec "" "$QUI/chip/precisione.v" tb_precisione
 coppia precisione_due prec "" "$P2" tb_precisione_due
 coppia separati ic "-I$QUI/chip/separati/include" "$QUI/chip/separati/rtl/ic.v" tb_separati
+coppia precisione_dentro pd "" "$QUI/chip/precisione_dentro.sv" tb_precisione_dentro
+coppia tempo_coda prec "" "$QUI/chip/tempo_coda.v" tb_precisione
+coppia tempo_defs prec "" "$TD" tb_precisione
+coppia tempo_resetall prec "" "$QUI/chip/tempo_resetall.v" tb_precisione
+coppia parole bk "" "$QUI/chip/parole.v" tb_parole
+coppia serie_header vs "" "$QUI/chip/serie_header/vs.v" tb_serie_header
+DEFINE_SH="+define+PASSO=8'h05"
+coppia serie_header_def vs "$DEFINE_SH" "$QUI/chip/serie_header/vs.v" tb_serie_header
+# shellcheck disable=SC2046
+$VL "$DEFINE_SH" -Mdir "$LAV/obj-serie_header_def-gus" $(gus gen-serie_header vs) "$QUI/banco/tb_serie_header.sv" \
+  > "$LAV/costruisci-serie_header_def-gus.log" 2>&1; rc_serie_header_def_gus=$?
+(cd "$CL" && $VL -Mdir "$LAV/obj-cartella_lavoro-rtl" rtl/top.v "$QUI/banco/tb_cartella_lavoro.sv" \
+  > "$LAV/costruisci-cartella_lavoro-rtl.log" 2>&1 && "$LAV/obj-cartella_lavoro-rtl/Vtb" > "$LAV/corsa-cartella_lavoro-rtl.log" 2>&1)
+rc_cartella_lavoro_rtl=$?
+# shellcheck disable=SC2046
+$VL -Mdir "$LAV/obj-cartella_lavoro-gus" $(gus gen-cartella_lavoro ord2) "$QUI/banco/tb_cartella_lavoro.sv" \
+  > "$LAV/costruisci-cartella_lavoro-gus.log" 2>&1 && "$LAV/obj-cartella_lavoro-gus/Vtb" > "$LAV/corsa-cartella_lavoro-gus.log" 2>&1
+rc_cartella_lavoro_gus=$?
 diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "uguale" || echo "diversa, prima riga diversa: $(diff "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" | sed -n 2p | cut -c1-60)"; }
 {
   for chip in vecchio tipi; do
@@ -330,11 +365,11 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
     echo "$n: chip $(grep '^tb_' "$LAV/corsa-$n-rtl.log" | tr '\n' ' '); guscio $(grep '^tb_\|Vcycle' "$LAV/corsa-$n-gus.log" | tr '\n' ' ')"
   done
   echo "attributo_include (full_case solo dall'include, ora visibile nel testo unico): genera.py uscita $rc_ai, $(grep -o 'che il simulatore ignora: [0-9]* tolti' "$LAV/gen-attributo_include/guscio_rb.txt" 2>/dev/null)"
-  for n in ordine precisione precisione_due separati; do
+  for n in ordine precisione precisione_due separati precisione_dentro tempo_coda tempo_defs tempo_resetall parole serie_header cartella_lavoro; do
     echo "$n: chip uscita $(eval echo \$rc_${n}_rtl), $(grep -m1 -o 'tb_[a-z]*: .*' "$LAV/corsa-$n-rtl.log"); guscio uscita $(eval echo \$rc_${n}_gus), $(grep -m1 -o 'tb_[a-z]*: .*' "$LAV/corsa-$n-gus.log")"
   done
   echo "separati senza -I: genera.py uscita $rc_sep_senza, $(grep -m1 -o 'Cannot find include file[^\n]*' "$LAV/genera-separati-senza-I.log")"
-  echo "precisione_dentro: genera.py uscita $rc_pd, $(grep -m1 -o 'precisione del tempo più fine[^(]*' "$LAV/genera-precisione_dentro.log")"
+  echo "serie_header con +define+PASSO=8'h05: chip uscita $rc_serie_header_def_rtl, $(grep -m1 -o 'tb_vs: .*' "$LAV/corsa-serie_header_def-rtl.log"); guscio costruito uscita $rc_serie_header_def_gus, $(grep -m1 -o 'FNX_GUSCIO_FERMO_[A-Za-z_]*' "$LAV/costruisci-serie_header_def-gus.log")"
   echo "caso_pieno: $(grep -o 'full_case`/`parallel_case[^)]*' "$LAV/gen-caso_pieno/guscio_cp.txt")"
   echo "scala: rtl uscita $rc_sc_rtl, $(grep -m1 -o 'tb_scala: .*' "$LAV/corsa-scala-rtl.log"); gus uscita $rc_sc_gus, $(grep -m1 -o 'tb_scala: .*' "$LAV/corsa-scala-gus.log")"
   echo "generato: genera.py uscita $rc_gn, $(grep -o 'SOLO SULLE USCITE[^,]*' "$LAV/gen-generato/guscio_gn.txt")"
@@ -417,7 +452,19 @@ grep -q "niente che vada diverso" "$LAV/gen-bit_dentro/guscio_bd.txt" || esito=1
 [ "$rc_separati_rtl" -eq 0 ] && [ "$rc_separati_gus" -eq 0 ] && grep -q 'tb_ic: q 43' "$LAV/corsa-separati-rtl.log" \
   && grep -q 'tb_ic: q 43' "$LAV/corsa-separati-gus.log" || esito=1
 [ "$rc_sep_senza" -ne 0 ] && grep -q 'Cannot find include file' "$LAV/genera-separati-senza-I.log" || esito=1
-[ "$rc_pd" -ne 0 ] && grep -q 'precisione del tempo più fine del modulo in cima dentro un altro modulo' "$LAV/genera-precisione_dentro.log" || esito=1
+uguali() {  # uguali NOME RIGA: chip e guscio costruiti e corsi, tutti e due con la riga
+  [ "$(eval echo \$rc_${1}_rtl)" -eq 0 ] && [ "$(eval echo \$rc_${1}_gus)" -eq 0 ] && grep -q "$2" "$LAV/corsa-$1-rtl.log" \
+    && grep -q "$2" "$LAV/corsa-$1-gus.log" || { echo "$1: atteso \"$2\" con il chip e con il guscio"; esito=1; }
+}
+uguali precisione_dentro 'tb_prec: a 100ns 21 fronti, q 3d'
+uguali tempo_coda 'tb_prec: a 100ns 25 fronti, q 49'
+uguali tempo_defs 'tb_prec: a 100ns 25 fronti, q 49'
+uguali tempo_resetall 'tb_prec: a 100ns 21 fronti, q 3d'
+uguali parole 'tb_bk: q 42'
+uguali serie_header 'tb_vs: q 41'
+uguali cartella_lavoro 'tb_ord2: q 45'
+[ "$rc_serie_header_def_rtl" -eq 0 ] && grep -q 'tb_vs: q 45' "$LAV/corsa-serie_header_def-rtl.log" && [ "$rc_serie_header_def_gus" -ne 0 ] \
+  && grep -q 'FNX_GUSCIO_FERMO_la_macro_PASSO_e_definita' "$LAV/costruisci-serie_header_def-gus.log" || esito=1
 [ "$rc_bcc" -ne 0 ] && grep -q "Verilator del confronto non si costruisce" "$LAV/genera-bl_corpo-confronto.log" || esito=1
 grep -q "NON FATTO, --senza-confronto" "$LAV/gen-bl_corpo/guscio_bl.txt" || esito=1
 [ "$rc_rn" -ne 0 ] && grep -q 'corsa "reset attivi bassi"' "$LAV/genera-reset_ni.log" || esito=1

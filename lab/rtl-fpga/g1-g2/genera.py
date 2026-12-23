@@ -48,6 +48,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -79,8 +80,11 @@ CARTELLE_IN_PIU = []   # -I di genera.py, prima delle cartelle dei file del chip
 
 
 def _cartelle(file_v):
-    """-I date a genera.py, poi le cartelle dei file del chip, come per il convertitore."""
-    dirs = list(dict.fromkeys([*map(os.path.abspath, CARTELLE_IN_PIU),
+    """-I date a genera.py, poi la cartella di lavoro, come le cerca Verilator 5.054 (prima le -I, poi la cartella di
+    lavoro: provato con lo stesso header in tutte e due); poi, solo se lì non c'è, le cartelle dei file del chip, che
+    Verilator non guarda (revisore esterno del giro 23, MEDIO: con `./cfg.vh` e `rtl/cfg.vh` diversi e nessuna -I il
+    chip leggeva `./cfg.vh`, genera.py `rtl/cfg.vh`)."""
+    dirs = list(dict.fromkeys([*map(os.path.abspath, CARTELLE_IN_PIU), os.getcwd(),
                                *sorted({os.path.dirname(os.path.abspath(x)) for x in file_v})]))
     return [f'-I{c}' for c in dirs]
 
@@ -102,10 +106,22 @@ def testo_unico(file_v, cartella, top):
     r = subprocess.run([verilator, '-E', '-Wno-fatal', *_cartelle(file_v), *file_v], capture_output=True, text=True)
     if r.returncode:
         raise ErroreGuscio(f'Verilator -E (testo del chip) si è fermato: {_primo_errore(r.stderr)}')
+    testo = r.stdout
+    if '`begin_keywords' in testo:
+        # il convertitore vuole il file che comincia con `begin_keywords` (Q2f-bis, fase1/fnxir/converti.py), e
+        # `verilator -E` mette prima una riga `line (revisore gstack del giro 23, MEDIO: un chip che passava si fermava
+        # sempre). Se il convertitore accetta i file veri (tutti cominciano con la stessa versione), il testo unico ha
+        # una sola `begin_keywords` in testa e una sola `end_keywords` in fondo; le righe tolte restano vuote
+        lingua = PR.converti._lingua_begin_keywords(file_v)
+        if not lingua:
+            raise ErroreGuscio('`begin_keywords solo in un include: non supportato (Q2f-bis)')
+        versione = lingua[1]
+        testo = re.sub(r'^[ \t]*`(?:begin_keywords[ \t]+"[^"]*"|end_keywords)[ \t]*$', '', testo, flags=re.M)
+        testo = f'`begin_keywords "{versione}"\n{testo}`end_keywords\n'
     os.makedirs(cartella, exist_ok=True)
     out = os.path.join(cartella, f'chip-{top}.e.v')
     with open(out, 'w') as fh:
-        fh.write(r.stdout)
+        fh.write(testo)
     letti = []
     for m in re.finditer(r'^`line \d+ "((?:\\.|[^"\\])*)"', r.stdout, re.M):
         f = m.group(1).replace('\\"', '"').replace('\\\\', '\\')
@@ -443,10 +459,12 @@ def _senza_commenti(t):
 
 
 def _guardia_del_file(t):
-    """-> (nome, corpo) se tutto il file è dentro `ifndef X / `define X ... `endif (la guardia di un include, anche con
-    un valore), altrimenti (None, t). Solo la forma che copre tutto il file: un `ifndef X `define X 5 `endif in mezzo
-    al file è il valore di serie di una macro, e va controllato (revisori del giro 20, ALTO)."""
-    m = re.match(rf'\s*`ifndef[ \t]+({NOME_MACRO})[ \t]*\r?\n\s*`define[ \t]+\1\b[^\n]*\n', t)
+    """-> (nome, corpo) se tutto il file è dentro `ifndef X / `define X ... `endif con `define X senza valore (la guardia
+    di un include), altrimenti (None, t). Solo la forma che copre tutto il file: un `ifndef X `define X 5 `endif in mezzo
+    al file è il valore di serie di una macro, e va controllato (revisori del giro 20, ALTO). Con un valore non è una
+    guardia neanche se copre tutto il file (revisore esterno del giro 23, MEDIO: `ifndef PASSO / `define PASSO 8'h01 /
+    `define BASE ... / `endif, con +define+PASSO=8'h05 chip q 45, guscio q 41 senza avvisi)."""
+    m = re.match(rf'\s*`ifndef[ \t]+({NOME_MACRO})[ \t]*\r?\n\s*`define[ \t]+\1[ \t]*\r?\n', t)
     if not m:
         return None, t
     fondo = 1
@@ -568,20 +586,98 @@ def macro_controllate(file_v, pre):
         return sorted(prove - guardie), [], sorted(tolte)
 
 
-UNITA_FS = {'s': 10**15, 'ms': 10**12, 'us': 10**9, 'ns': 10**6, 'ps': 10**3, 'fs': 1}
+# Lo stato del tempo e delle macro che il chip lascia ai file compilati dopo (e prima) si misura con Verilator, non si
+# calcola con delle regole (revisione da capo e giro 23, tre ALTO di fila sulla precisione: un sotto-modulo più fine,
+# un `timescale senza moduli dopo, un `resetall prima del modulo). Le sonde sono moduli mai usati dal chip; `verilator
+# --cc` (senza compilare il C++, meno di un secondo) scrive nel C++ l'unità e la precisione di tutta la simulazione, l'unità
+# di ogni sonda (`$printtimescale`) e i ritardi già nell'unità della simulazione (`#1.25`, `#2.4`).
+SONDE = {
+    'libera': 'module fnx_sonda_libera; initial begin $printtimescale; #1.25 $finish; end endmodule\n',
+    'propria': '`timescale 1s/1s\nmodule fnx_sonda_propria; initial begin $printtimescale; #2.4 $finish; end endmodule\n',
+    'cima': '`timescale 1s/1s\nmodule fnx_sonde; fnx_sonda_libera a(); fnx_sonda_propria b(); endmodule\n',
+    'cima_sola': '`timescale 1s/1s\nmodule fnx_sonde; fnx_sonda_propria b(); endmodule\n',
+    'prima_fine': '`timescale 1s/1fs\nmodule fnx_sonda_prima; endmodule\n',
+    'prima_scala': '`timescale 10ns/10ps\n',
+}
+# (nome, sonde prima del chip, sonde dopo): dopo il chip (il banco compilato dopo, senza e con un `timescale suo: la sonda
+# libera, senza, apre un modulo e unisce anche la precisione che eredita), il banco compilato prima, un file
+# prima con una precisione più fine (si vede un `resetall del chip), un `timescale prima senza moduli (lo prende il chip
+# che non ne ha uno suo)
+PROVE_TEMPO = [('banco dopo', [], ['libera', 'propria', 'cima']),
+               ('banco dopo con il suo timescale', [], ['propria', 'cima_sola']),
+               ('banco prima', ['propria'], ['libera', 'cima']),
+               ('banco prima, niente dopo', ['propria'], ['cima_sola']),
+               ('file prima più fine', ['prima_fine'], ['libera', 'propria', 'cima']),
+               ('timescale prima', ['prima_scala'], ['libera', 'propria', 'cima'])]
 
 
-def _precisione(righe):
-    """-> la precisione (in fs) data dall'ultima riga che ne ha una (`timescale X/Y, timeprecision Y, timeunit X/Y),
-    o None."""
-    p = None
-    for x in righe:
-        m = re.match(r'\s*`timescale\s+\d+\s*[a-z]+\s*/\s*(\d+)\s*([a-z]+)', x) or \
-            re.match(r'\s*timeprecision\s+(\d+)\s*([a-z]+)', x) or \
-            re.match(r'\s*timeunit\s+\d+\s*[a-z]+\s*/\s*(\d+)\s*([a-z]+)', x)
-        if m and m.group(2) in UNITA_FS:
-            p = int(m.group(1)) * UNITA_FS[m.group(2)]
-    return p
+def _stato_tempo(file_v, cartelle):
+    """-> {prova: testo} con lo stato del tempo visto dalle sonde intorno ai file file_v (vedi SONDE)."""
+    verilator = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'inst', 'bin', 'verilator')
+    stato = {}
+    with tempfile.TemporaryDirectory(prefix='fnx_sonde_') as d:
+        for k, v in SONDE.items():
+            open(os.path.join(d, f'{k}.sv'), 'w').write(v)
+        for nome, prima, dopo in PROVE_TEMPO:
+            o = os.path.join(d, 'obj')
+            shutil.rmtree(o, ignore_errors=True)
+            r = subprocess.run([verilator, '--cc', '--timing', '-Wno-fatal', '-Wno-lint', '-Wno-style', '-Wno-MULTITOP',
+                                *cartelle, '--top-module', 'fnx_sonde', *[os.path.join(d, f'{k}.sv') for k in prima],
+                                *file_v, *[os.path.join(d, f'{k}.sv') for k in dopo], '-Mdir', o],
+                               capture_output=True, text=True)
+            if r.returncode:
+                raise ErroreGuscio(f'Verilator --cc (sonde del tempo, {nome}) si è fermato: {_primo_errore(r.stderr)}')
+            testo = ''.join(open(os.path.join(o, x)).read() for x in sorted(os.listdir(o)) if x.endswith('.cpp'))
+            stato[nome] = ' '.join(re.findall(r'timeunit\(-?\d+\)|timeprecision\(-?\d+\)', testo) +
+                                   sorted(re.findall(r'VL_PRINTTIMESCALE\("[^"]*", "[^"]*"|delay\(0x[0-9a-fA-F]+', testo)))
+    return stato
+
+
+def _precisione_di(stato):
+    """10^e secondi della simulazione dal testo di _stato_tempo -> `timeprecision` scritto come in Verilog."""
+    e = int(re.search(r'timeprecision\((-?\d+)\)', stato).group(1))
+    for u, b in (('s', 0), ('ms', -3), ('us', -6), ('ns', -9), ('ps', -12), ('fs', -15)):
+        if e >= b:
+            return f'{10 ** (e - b)}{u}'
+    raise ErroreGuscio(f'precisione 1e{e} s: più fine di 1fs')
+
+
+def controlla_stato(file_v, testo_guscio, top, cartelle):
+    """Misura con Verilator (vedi SONDE) lo stato del tempo intorno al chip e intorno al guscio, e le macro che restano
+    alla fine (`--dump-defines`). Se la precisione del guscio è più grossa, gli aggiunge in fondo un modulo vuoto con la
+    `timeprecision` del chip (in Verilator vale per tutta la simulazione, IEEE 1800 §3.14.3) e misura di nuovo. Se resta
+    diverso: ErroreGuscio, con i due stati. -> il testo del guscio (con il modulo in più, se serviva)."""
+    chip = _stato_tempo(file_v, cartelle)
+    with tempfile.TemporaryDirectory(prefix='fnx_guscio_') as d:
+        g = os.path.join(d, f'guscio_{top}.sv')
+        def misura(t):
+            open(g, 'w').write(t)
+            return _stato_tempo([g], [])
+        gus = misura(testo_guscio)
+        if gus != chip:
+            p = _precisione_di(chip['banco dopo con il suo timescale'])
+            testo_guscio += ('\n// la precisione del tempo che il chip lascia (misurata con Verilator, vedi genera.py, SONDE)\n'
+                             f'// verilator lint_off MULTITOP\nmodule fnx_precisione_{top}; timeprecision {p}; endmodule\n'
+                             '// verilator lint_on MULTITOP\n')
+            gus = misura(testo_guscio)
+        diverse = [k for k in chip if chip[k] != gus[k]]
+        if diverse:
+            k = diverse[0]
+            raise ErroreGuscio(f'stato del tempo diverso fra chip e guscio con le sonde ({k}): chip "{chip[k]}", guscio '
+                               f'"{gus[k]}": il banco avrebbe ritardi diversi (forma non provata)')
+        verilator = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'inst', 'bin', 'verilator')
+        def macro(arg, fv):
+            r = subprocess.run([verilator, '-E', '-P', '-Wno-fatal', '--dump-defines', *arg, *fv], capture_output=True,
+                               text=True)
+            if r.returncode:
+                raise ErroreGuscio(f'Verilator -E (macro alla fine) si è fermato: {_primo_errore(r.stderr)}')
+            return sorted(set(r.stdout.split('\n')) - {''})
+        mc, mg = macro(cartelle, file_v), macro([], [g])
+        if mc != mg:
+            dif = sorted(set(mc) ^ set(mg))
+            raise ErroreGuscio(f'macro diverse alla fine del chip e del guscio ({dif[0][:120]}): il banco dopo vedrebbe '
+                               f'macro diverse (forma non provata)')
+    return testo_guscio
 
 
 def direttive_da_verilog(file_v, top=None):
@@ -611,7 +707,6 @@ def direttive_da_verilog(file_v, top=None):
         return r.stdout
     testo = pre(*file_v)
     righe, prima, scala, spinta, fondo, visto, nel_top, dentro = [], [], None, None, 0, False, False, []
-    altri_dentro = []
     for m in PEZZO_TEMPO.finditer(testo):
         if m.group('dir'):
             x = m.group('dir').strip()
@@ -634,33 +729,11 @@ def direttive_da_verilog(file_v, top=None):
                 nel_top = False
         elif m.group('tempo') and fondo == 1 and nel_top:
             dentro.append(m.group('tempo').strip())
-        elif m.group('tempo') and fondo >= 1:
-            altri_dentro.append(m.group('tempo').strip())
         elif m.group('tempo') and fondo == 0:
             righe.append(m.group('tempo').strip())
             if not visto:
                 prima.append(m.group('tempo').strip())
     prima = [x for x in (scala, spinta) if x] + prima
-    # In Verilator 5.054 la precisione del tempo è la più fine di tutti i moduli: un sotto-modulo del chip con una
-    # precisione più fine di quella del modulo in cima cambia anche i ritardi del banco (`#1.25`), e il guscio non ha i
-    # sotto-moduli (revisione da capo, revisore esterno, ALTO: chip 40 fronti e q 76, guscio 38 e q 70). Forme provate:
-    # la precisione viene da un `timescale o da un timeunit/timeprecision fuori dai moduli: dopo quella riga, fra le righe
-    # ripetute in fondo al guscio, va un modulo vuoto mai usato, che porta la stessa precisione. Un timeunit/timeprecision
-    # dentro un altro modulo del chip con una precisione più fine: non provato, genera.py si ferma.
-    p_top = _precisione(dentro) or _precisione(prima)
-    fine_sotto = [x for x in altri_dentro if _precisione([x]) and (p_top is None or _precisione([x]) < p_top)]
-    if fine_sotto:
-        raise ErroreGuscio(f'precisione del tempo più fine del modulo in cima dentro un altro modulo del chip '
-                           f'({fine_sotto[0]}): cambierebbe i ritardi del banco e il guscio non la porta (forma non provata)')
-    con_moduli, k = [], 0
-    for x in righe:
-        con_moduli.append(x)
-        q = _precisione([x])
-        if q is not None and (p_top is None or q < p_top):
-            k += 1
-            con_moduli += ['// verilator lint_off MULTITOP', f'module fnx_precisione_{top or "chip"}_{k}; endmodule',
-                           '// verilator lint_on MULTITOP']
-    righe = con_moduli
     with tempfile.TemporaryDirectory() as d:
         vuoto = os.path.join(d, 'vuoto.v')
         open(vuoto, 'w').write('\n')
@@ -874,13 +947,13 @@ def testo_cpp(top, ingressi, uscite, sha):
 
 
 def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rapporto=None, accetta=False, albero=(),
-           confronto=None, direttive=None, letti=()):
+           confronto=None, direttive=None, letti=(), stato=None):
     """porte_v: {porta: (signed, intervallo)} (porte_da_verilog) o {} se nessuna porta ha segno (intervalli [w-1:0]);
     bloccanti: uscite che nel chip cambiano con `=` (uscite_bloccanti), o None se non si sa (senza sorgente);
     rapporto: il rapporto del convertitore (controlla_rapporto), o None se il FNX-IR viene da un file (--fnx);
     albero: le righe di controlla_albero (dal sorgente, con --verilog); confronto: funzione senza argomenti che fa il
     confronto con Verilator a ingressi a caso (confronto_casuale.py) e ne dà il testo, o un testo che dice perché non
-    si fa; direttive: (direttive_da_verilog) o None senza sorgente."""
+    si fa; direttive: (direttive_da_verilog) o None senza sorgente; stato: i file del chip per controlla_stato, o None."""
     if not NOME_OK.match(top) or RISERVATI.match(top):
         raise ErroreGuscio(f'nome del chip {top}: il guscio generato non lo sa scrivere')
     accettati = controlla_rapporto(rapporto or {}, accetta, albero or ())
@@ -918,9 +991,12 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
     testo = open(fnxm, 'rb').read()
     sha = hashlib.sha256(testo).hexdigest()
     fnxm = os.path.abspath(fnxm)
+    testo_g = testo_sv(top, f.clock, ingressi, uscite, fnxm, sha, porte_v, inizi, set(bloccanti or ()), accettati,
+                       esito_confronto, direttive, case_tenuti)
+    if stato is not None:
+        testo_g = controlla_stato(stato, testo_g, top, _cartelle(stato))
     with open(os.path.join(cartella, f'guscio_{top}.sv'), 'w') as fh:
-        fh.write(testo_sv(top, f.clock, ingressi, uscite, fnxm, sha, porte_v, inizi, set(bloccanti or ()), accettati,
-                        esito_confronto, direttive, case_tenuti))
+        fh.write(testo_g)
     with open(os.path.join(cartella, f'guscio_{top}.cpp'), 'w') as fh:
         fh.write(testo_cpp(top, ingressi, uscite, sha))
     res = [f'chip {top}: clock {f.clock}, F = {F}, k = {info.get("k")}, VCPL {info.get("vcpl")}, core {len(p.core)}, '
@@ -949,6 +1025,10 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
            'file del chip letti da Verilator (il guscio vale per questi; il banco deve trovare gli stessi `include): ' +
            ('; '.join(f'{x} (sha256 {hashlib.sha256(open(x, "rb").read()).hexdigest()[:12]})' for x in letti) or
             'nessuno, senza --verilog'),
+           ('stato del tempo e macro alla fine, misurati con Verilator e le sonde intorno al chip e al guscio: uguali in '
+            f'{len(PROVE_TEMPO)} prove (' + '; '.join(n for n, _p, _d in PROVE_TEMPO) + ')' +
+            (f', con il modulo vuoto fnx_precisione_{top} per la precisione' if f'module fnx_precisione_{top};' in testo_g
+             else '') if stato is not None else 'stato del tempo e macro alla fine: non misurati, senza --verilog'),
            f'larghezze: {sorted({w for _n, w, _x in ingressi} | {u[1] for u in uscite})}',
            f'file .fnxm {fnxm}, sha256 {sha}']
     with open(os.path.join(cartella, f'guscio_{top}.txt'), 'w') as fh:
@@ -999,7 +1079,7 @@ def main():
             def confronto():
                 return CC.confronta([unico], a.top, f, None, a.cicli_confronto)
         res = genera(a.top, f, a.o, [x for x in a.senza.split(',') if x], a.F, porte_v, bloccanti, rapporto,
-                     a.accetta_rapporto, albero, confronto, direttive, letti)
+                     a.accetta_rapporto, albero, confronto, direttive, letti, a.verilog or None)
     except ErroreGuscio as e:
         raise SystemExit(f'genera.py: {e}')
     print('\n'.join(res))
