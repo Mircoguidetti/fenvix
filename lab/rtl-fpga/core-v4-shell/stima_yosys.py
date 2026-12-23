@@ -55,7 +55,7 @@ def yosys(cart, comandi):
 
 def core_di(chi):
     """il core (con il suo nodo e le sue copie dei segnali) in cui sta un registro della CL, o None."""
-    n = {int(x) for nome in (chi[0], *chi[1]) for x in re.findall(r'g_core\[(\d+)\]\.', nome)}
+    n = {int(x) for nome in (chi[0], *chi[1]) for x in re.findall(r'(?:g_core\[|\be_core\[)(\d+)\]', nome)}
     return n.pop() if len(n) == 1 else None
 
 
@@ -81,7 +81,7 @@ def pezzo(nome):
             tempi += [tempi_yosys.peggiori(r, filo, dove, p.classe) for filo in tempi_yosys.FILI]
             ignoti = sum(x == 'altro' for x in dove.visti.values())
             assert ignoti < len(dove.visti) / 100, f'{ignoti} registri di {len(dove.visti)} senza pezzo'
-            tempi.append(tempi_yosys.larghi(r, core_di, e_copia, set(range(4))))
+            tempi.append(tempi_yosys.larghi(r, core_di, e_copia, set(range(4)), tempi_yosys.ingressi(os.path.join(cart, 'b.json'), modulo)))
         c = {b: int(a) for a, b in re.findall(r'^ +(\d+) +([A-Z][A-Z0-9_]+)$', open(os.path.join(cart, 'b.stat')).read(), re.M)}
     finally:
         shutil.rmtree(cart, ignore_errors=True)
@@ -141,14 +141,15 @@ if __name__ == '__main__':
     for c in ('solo_v4', 'scambio', 'oggi', 'host', 'prova'):
         righe.append(riga_tempi(c, [x[c] for x in ris['CL intera 2 x 2'][2][3:6]], TROPPO.get(c, 99)))
     righe += [f'TROPPO LENTI: {", ".join(lente)}' if lente else 'niente oltre i limiti']
-    andata, ritorno, lunga, senza = ris['CL intera 2 x 2'][2][6]
+    andata, ritorno, lunga, senza, entra = ris['CL intera 2 x 2'][2][6]
     # la tabella dell'ALU e i contatori di un core si leggono con la stessa logica in tutti i core, sugli stessi indirizzi: Yosys ne fa una
     # copia sola, presa dal registro di un core. Nel codice ognuno usa il suo, e in Vivado `keep` sta sul segnale
     uniti = [x for x in andata if re.fullmatch(r'u_m\.u_m4\.g_core\[\d+\]\.g_porta\.r_addr', x)]
     andata = [x for x in andata if x not in uniti]
-    larghi = bool(andata or ritorno or lunga[0] > LIVELLI_COPIA)
+    larghi = bool(andata or ritorno or entra or lunga[0] > LIVELLI_COPIA)
     righe += ['', f'# Fili larghi: registri collegati a tutti i core, senza un altro registro in mezzo ({senza} registri senza nome non guardati)',
               f'da un registro a tutti i core: {", ".join(andata) or "nessuno"}', f'da tutti i core a un registro: {", ".join(ritorno) or "nessuno"}',
+              f'da un ingresso della CL (il reset, la shell) a tutti i core o alle loro copie: {", ".join(entra) or "nessuno"}',
               f'da un registro alla copia di ogni core: {lunga[0]} livelli, da {lunga[1]} (al più {LIVELLI_COPIA})',
               f'letture uguali unite da Yosys fra i core, non nel codice: {", ".join(uniti) or "nessuna"}',
               'FILI LARGHI DA CORREGGERE' if larghi else 'nessun filo largo']

@@ -50,7 +50,7 @@ def esito(s, oggi, scambio):
 
 V4 = 'si tiene il core v4'
 SOTTO = ('si corregge una volta il pezzo peggiore solo v4 (1-2 giorni), seconda sintesi, poi la strada B. Se il suo percorso va dalla consegna alle '
-         'cassette, dal passo alla consegna, o fra raccolta e code, si corregge comunque: la B ne avrebbe uno simile. Se parte da una misura che '
+         'cassette, dal passo alla consegna, fra raccolta e code, o dallo stato o dal passo alle copie di ogni core (k_...), si corregge comunque: la B ne avrebbe uno simile. Se parte da una misura che '
          'l\'host scrive a motore fermo (elenco nel piano, §4), prima si guarda se è un percorso vero')
 SCAMBIO_LENTO = ('raccolta o consegna vanno più piano dei pezzi di oggi e nascondono una S lenta. Proposta: si tiene la v4, si corregge prima quel pezzo, che '
                  'servirebbe anche alla B, insieme al peggiore solo v4, e si rifà il conto con la sintesi dopo')
@@ -75,6 +75,8 @@ def risposta(s, oggi, scambio, host):
         r.append('decide Claude con gstack: la regola da sola direbbe v4')
     if e == 'V4' and scambio < float(SOGLIA) * min(oggi, TETTO):
         r.append('raccolta o consegna vanno più piano del core di oggi: la B le avrebbe uguali, ma si correggono comunque')
+    if e == 'V4' and min(s, TETTO) < float(SOGLIA) * min(max(oggi, scambio), TETTO):
+        r.append('la S è uguale al pezzo più lento degli altri, ma sotto il 95 % del più veloce: può essere stata tirata poco, si guarda anche lei')
     q = {'solo v4': s, 'pezzi di oggi': oggi, 'raccolta e consegna': scambio, "porta dell'host": host}
     letta = host is not None
     if not letta:
@@ -86,7 +88,7 @@ def risposta(s, oggi, scambio, host):
         r.append("porta dell'host non letta: potrebbe essere lei la più lenta")
     if vero < SERVONO:
         r.append(f'sotto i {SERVONO} MHz che servono per 3 volte Verilator con i numeri di oggi: il punto lento si corregge prima del resto del circuito '
-                 '(0 €). Prima si rifà quel conto con il compilatore di adesso. Non è un motivo per passare alla B')
+                 '(0 €). Prima si rifà quel conto con il compilatore di adesso. Questo numero, da solo, non è un motivo per passare alla B')
     elif letta:
         r.append(f'almeno {SERVONO} MHz: bastano per 3 volte Verilator con i numeri di oggi')
     return r
@@ -110,8 +112,9 @@ def prova():
         assert consiglio(s, g, x) == ([V4] if regola and severo and not lento else piano or [SOTTO]), (s, g, x, consiglio(s, g, x))
         assert severo or not regola or x1 < g1                  # se manca solo il conto severo, è perché raccolta o consegna vanno più piano
     for n, dentro, fuori in [((154.6, 151.1, 143.5, 125.2), ['V4: ', "125.2 MHz, per porta dell'host", 'sotto i 140'], ['decide Claude', 'almeno 140']),
-                             ((240, 245, 200, 220), ['V4: ', '200 MHz, per raccolta e consegna', 'si correggono comunque', 'almeno 140'], ['sotto i']),
+                             ((240, 245, 200, 220), ['V4: ', '200 MHz, per raccolta e consegna', 'si correggono comunque', 'almeno 140'], ['sotto i 140', 'tirata poco']),
                              ((260, 256, 270, 255), ['V4: ', 'questa v4: 250 MHz', 'almeno 140'], [', per ', 'si correggono comunque']),
+                             ((145, 145, 240, 250), ['V4: ', 'tirata poco', 'almeno 140'], ['decide Claude']),
                              ((200, 200, 200, None), ['V4: ', 'al più 200 MHz', 'non letta'], ['almeno 140', 'sotto i 140']),
                              ((130, 200, 200, None), ['SOTTO: ', 'al più 130 MHz', 'sotto i 140'], ['almeno 140']),
                              ((125, 240, 120, 250), ['INCERTO: ', SCAMBIO_LENTO, 'decide Claude', '120 MHz'], ['Mirco']),

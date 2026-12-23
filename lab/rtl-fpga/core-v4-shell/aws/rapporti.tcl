@@ -62,7 +62,7 @@ set CORE {u_m4/g_core\[\d+\]\.u_core/}
 set PEZZI [list \
   anello    {u_anello/.*} \
   anello    [reg {freno|[yz]_\w+|q_reg}] \
-  ponte     [reg {n_req|n_we|n_addr|n_wd}] \
+  ponte     [reg {n_req|n_we|n_addr|n_wd|m_rst}] \
   ponte     {u_m4/(g_core\[\d+\]\.)?(g_porta|g_risposta)\..*} \
   ponte     "u_m4/[reg {d_req|d_we|d_avvio|d_core|d_addr|d_wd|h_ack|h_rd}]" \
   stato     "u_m4/u_passo/[reg stato|pcnt|attivo|quasi]" \
@@ -82,7 +82,7 @@ set PEZZI [list \
   coda      "$CORE[reg {xf|x_w|x_r|x_testa}]" \
   emissione "$CORE[reg {im|im_q|im_primo|im_ultimo|im_vq|pc|c_n|c_testa|c_coda|coda|testa|testa_v|resto|par|finito}]" \
   porta     "$CORE[reg {q_sp|q_cas|q_ctl|plen|rd_doppi}]" \
-  errori    "u_m4/[reg {err|e_core|e_riga}]" \
+  errori    "u_m4/[reg {err|e_core|e_riga|r_rst}]" \
   porta     "u_m4/[reg {vcpl|maschera|corsa|n_vcycle|fermi|ha_fermata|n_agenda|n_passi|n_stato|rnd|k_rnd|q_max|q_ack|q_macch|q_reg}]" \
 ]
 # il pezzo di un nome intero (cella o piedino)

@@ -122,7 +122,7 @@ morto con le parole non lette (+1). Queste due servono a tutte le strade, e il l
 
 **Quale numero della sintesi in corso (core di oggi) può cambiare la risposta:**
 - *(risposta, 23/12: 112,9 MHz, fermo sul filo fra il ponte dell'host e i core; vedi "Il clock della B" qui sopra)*
-- **il suo clock:** era uno dei due numeri che danno il clock della B. Più è alto rispetto alla v4, più la risposta va verso la B;
+- **il suo clock:** non conta più: il suo percorso peggiore è un filo che ogni strada corregge;
 - **dove sta il percorso peggiore:** se è nella parte che emette le istruzioni è un cattivo segno per la v4, che lì aggiunge logica, e va corretto prima della sua sintesi. Se è in ALU, banco o rete non cambia niente
   fra le strade. Se è nel buffer degli `XSEND` il clock vale solo come minimo, perché B e v4 quel buffer lo rimpiccioliscono;
 - **le BRAM:** se ne servono molte più del previsto, a 266 core la v4 com'è adesso è la prima a non starci. Ne vuole 1.418 e la B 1.285, su 1.680 libere con la shell; con la coda nelle LUT ne vuole 1.285 anche la v4 (STIMATO, `CONFRONTO-D4-stime.md` §5).

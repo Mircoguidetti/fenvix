@@ -112,7 +112,7 @@ caricatore, non il compilatore: il contratto e il lotto non cambiano. Per la rac
 - **Righe in uscita e in arrivo:** 512 bit con a fianco lotto, corsa, k, numero di riga e "ultima". **Crediti:** un lotto per
   volta nei due versi. Come queste informazioni entrano nei byte di una riga lo decide il lavoro sulla shell.
 
-- **Dal 23/12: nessun registro della macchina arriva a tutti i core, e nessuno dipende da tutti** (`fnx4_macchina.sv`, `fnx4_passo.sv`). I core sono sparsi su tutto il chip: un filo così decide il clock, come nel core di oggi
+- **Dal 23/12: nessun registro della macchina arriva dentro tutti i core, e nessuno dipende da tutti** (`fnx4_macchina.sv`, `fnx4_passo.sv`). I core sono sparsi su tutto il chip: un filo così decide il clock, come nel core di oggi
   (112,9 MHz, `CONFRONTO-D4.md` §5). Ogni core ha la sua copia, in un registro, di quello che riceve: motore non fermo, preparazione, avanza, fine del periodo, `Rnd`, bit basso di j. I cicli sono gli stessi, perché la copia prende il
   valore che il registro del passo sta per prendere (`…_d`). Gli errori tornano con un registro per core e uno per riga. Tre cose si vedono da fuori:
   - il motore risulta fermo un ciclo dopo (il passo è già fermo, i core lo sanno il ciclo dopo; in mezzo `o_stato` dice ancora "scolo");

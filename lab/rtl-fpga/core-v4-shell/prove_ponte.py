@@ -1,8 +1,10 @@
 """Il ponte `rtl/fnx4_cl.sv` da solo, con tutte le prove del ponte della fase 3 (`fase3/banco/test_cl.py`, usate da fuori e non cambiate).
 
 Quelle prove hanno dentro la macchina di oggi, che risponde il ciclo dopo: qui le si mettono davanti dei registri, così risponde RIT cicli
-dopo come quella v4. In più: i cicli di una chiamata XDMA da 4 e 8 KB, che devono restare quelli di oggi (`CL.md` §3, limite 8 µs).
-Con --guasti: i guasti di `test_guasti_cl.py` che valgono anche per questo ponte e quelli scritti qui, solo con le prove dirette.
+dopo come quella v4. In più: i cicli di una chiamata XDMA da 4 e 8 KB, che devono restare quelli di oggi (`CL.md` §3, limite 8 µs); e un banco a caso
+(`banco/banco_ponte.cpp`) con letture, scritture, OCL e reset insieme e la shell che si ferma quando vuole: le prove di P9 non la fermano
+abbastanza a lungo da riempire le due battute aperte.
+Con --guasti: i guasti di `test_guasti_cl.py` che valgono anche per questo ponte e quelli scritti qui, con il banco a caso e, se non basta, con le prove dirette.
 
 Uso: python3 prove_ponte.py [--caso 28] [--seme 1]
      python3 prove_ponte.py --guasti [--parte K/N] [--solo TESTO]
@@ -10,6 +12,7 @@ Uso: python3 prove_ponte.py [--caso 28] [--seme 1]
 import argparse
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import time
@@ -36,8 +39,9 @@ NUOVI = {
     'lettura: corsia fuori finestra non a zero': ("p_va_porta[RIT] ? h_rd : 64'b0", 'h_rd'),
     'lettura: battuta mandata prima che sia intera': ("if (p_va[RIT] && p_va_corsia[RIT] == 3'd7)", "if (p_va[RIT] && p_va_corsia[RIT] == 3'd6)"),
     'lettura: battuta in p_rbuf sovrascritta': ('if (p_composta && (!p_rv || r_presa))', 'if (p_composta)'),
-    'lettura: tre battute aperte': ('if (aperte_n < 2\'d2) begin p_chiede', 'if (aperte_n < 2\'d3) begin p_chiede'),
-    'lettura: una battuta aperta alla volta': ("if (aperte_n < 2'd2) begin p_chiede <= 1'b1; p_aperte <= aperte_n + 2'd1; end\n              end", 'end'),
+    'lettura: tre battute aperte': ("aperte_n < 2'd2", "aperte_n < 2'd3", 2),
+    'lettura: una battuta aperta alla volta': ("aperte_n < 2'd2", "aperte_n < 2'd1", 2),
+    'lettura: la battuta dopo si apre un ciclo più tardi': ("if (aperte_n < 2'd2) begin p_chiede <= 1'b1; p_aperte <= aperte_n + 2'd1; end\n              end", 'end'),
     'lettura: la battuta che aspettava non parte': ("else if (!p_chiede && !p_tutte && aperte_n < 2'd2)", "else if (1'b0)"),
     'lettura: letture in viaggio al reset': ("p_va <= '0; p_composta <= 1'b0; p_rv <= 1'b0;", "p_composta <= 1'b0;"),
     'OCL: risposta un ciclo prima': ('O_RISPOSTA: if (o_atteso[RIT])', 'O_RISPOSTA: if (o_atteso[RIT-1])'),
@@ -74,8 +78,8 @@ def usa(cartella, guasto=None):
     testo = open(PONTE).read()
     if guasto:
         n = testo.count(guasto[0])
-        assert n == 1, f'guasto non applicabile: «{guasto[0]}» c\'è {n} volte'
-        testo = testo.replace(*guasto)
+        assert n == (guasto[2] if len(guasto) > 2 else 1), f'guasto non applicabile: «{guasto[0]}» c\'è {n} volte'
+        testo = testo.replace(*guasto[:2])
     ponte = os.path.join(cartella, 'fnx4_cl.sv')
     with open(ponte, 'w') as f:
         f.write(testo)
@@ -96,6 +100,22 @@ def tempi():
     return ', '.join(out)
 
 
+def a_caso(cartella, semi, cicli):
+    """il ponte che sta in `cartella` con la macchina finta e tutto a caso (banco_ponte.cpp)."""
+    dove = os.path.join(cartella, 'a_caso')
+    r = subprocess.run(['verilator', '--cc', '--exe', '--build', '-j', '2', '--Mdir', dove, '--top-module', 'fnx_cl', '-GNX=1', '-GNY=1', '-Wno-fatal', '--x-assign', 'unique',
+                        '--x-initial', 'unique', os.path.join(QUI, 'banco', 'macchina_finta.sv'), os.path.join(cartella, 'fnx4_cl.sv'), os.path.join(QUI, 'banco', 'banco_ponte.cpp')],
+                       capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError(f'il banco a caso non compila:\n{r.stderr[-3000:]}')
+    conti = []
+    for s in semi:
+        r = subprocess.run([os.path.join(dove, 'Vfnx_cl'), str(s), str(cicli)], capture_output=True, text=True)
+        assert r.returncode == 0, f'a caso, seme {s}: {r.stdout.strip() or r.returncode}'
+        conti.append([int(x) for x in re.findall(r'\d+', r.stdout)])
+    return [sum(x) for x in zip(*conti)]
+
+
 def guasti(parte, solo):
     k, n = (int(x) for x in parte.split('/'))
     tutti = {**{x: g[1:] for x, g in test_guasti_cl.GUASTI.items() if g[0] == 'fnx_cl.sv' and x not in RISCRITTI}, **NUOVI}
@@ -107,6 +127,7 @@ def guasti(parte, solo):
             usa(d, g)
             t, preso = time.time(), ''
             try:
+                a_caso(d, range(1, 4), 2000000)
                 for p in test_cl.PROVE:
                     p()
                 tempi()
@@ -132,6 +153,7 @@ if __name__ == '__main__':
     with tempfile.TemporaryDirectory(prefix='ponte-') as d:
         rtl_cl.CARTELLA = os.path.join(d, 'costruito')
         usa(d)
+        print('a caso: {} letture ({} battute), {} scritture, {} accessi OCL, {} reset, tutto giusto'.format(*a_caso(d, range(1, 9), 10000000)), flush=True)
         for p in test_cl.PROVE:
             p()
         print(f'{len(test_cl.PROVE)} prove dirette passate; {tempi()}', flush=True)

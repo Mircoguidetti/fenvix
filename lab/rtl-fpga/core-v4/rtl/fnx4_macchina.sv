@@ -122,7 +122,9 @@ module fnx4_macchina #(
 
   logic [5:0]   e_core [N], e_riga [NY], e_tutti;    // {secca, piena, vuota, arrivo, y, x}: errori di un core, di una riga di core
   logic         e_arrivo;
+  logic [1:0]   r_rst;                               // il reset non va nei registri degli errori dei core: si buttano i primi due valori
   always_ff @(posedge clk) begin
+    r_rst <= {r_rst[0], rst};
     if (rst) begin
       vcpl <= '0; maschera <= '0; corsa <= '0; n_vcycle <= '0; fermi <= 1'b0; ha_fermata <= 1'b0; n_agenda <= '0;
       n_passi <= '0; n_stato <= '0; rnd <= '0; q_max <= 3'd1; err <= '0;
@@ -142,7 +144,7 @@ module fnx4_macchina #(
         default: ;
       endcase
       err <= (err & ~((s_reg && m_addr[4:0] == 5'd3) ? m_wd[7:0] : 8'b0))
-             | {e_arrivo, e_tutti, cmd_vietato};
+             | {e_arrivo, r_rst == 0 ? e_tutti : 6'b0, cmd_vietato};
     end
   end
   always_comb begin
@@ -152,7 +154,7 @@ module fnx4_macchina #(
   always_ff @(posedge clk)
     for (int y = 0; y < NY; y++) begin
       e_riga[y] <= '0;
-      for (int x = 0; x < NX; x++) for (int b = 0; b < 6; b++) if (!rst && e_core[y * NX + x][b]) e_riga[y][b] <= 1'b1;
+      for (int x = 0; x < NX; x++) for (int b = 0; b < 6; b++) if (e_core[y * NX + x][b]) e_riga[y][b] <= 1'b1;
     end
 
   // ---------------------------------------------------------------- passo, raccolta, consegna
@@ -210,14 +212,15 @@ module fnx4_macchina #(
       localparam int X = n % NX, Y = n / NX;
       localparam int NXM = ((X + NX - 1) % NX) + Y * NX;      // nodo x-1
       localparam int NYM = X + ((Y + NY - 1) % NY) * NX;      // nodo y-1
-      // la copia di questo core. `rnd` e il bit basso di j cambiano solo a motore fermo, prima dell'avvio
+      // la copia di questo core. `rnd` cambia solo a motore fermo; del bit basso di j il core guarda solo il
+      // valore alla partenza
       (* keep = "true" *) logic       k_attivo, k_prep_inizio, k_prep_fine, k_av, k_fine, k_j0;
       (* keep = "true" *) logic [8:0] k_rnd;
       logic e_x, e_y, e_arr, e_vuota, e_piena, e_secca;
       always_ff @(posedge clk) begin
         k_attivo <= attivo_d; k_prep_inizio <= prep_inizio_d; k_prep_fine <= prep_fine_d; k_av <= av_d; k_fine <= fine_d;
         k_j0 <= j[0]; k_rnd <= rnd;
-        e_core[n] <= rst ? '0 : {e_secca, e_piena, e_vuota, e_arr, e_y, e_x};
+        e_core[n] <= {e_secca, e_piena, e_vuota, e_arr, e_y, e_x};
       end
       assign c_av[n] = k_av;
       assign c_fine[n] = k_fine;
@@ -231,7 +234,7 @@ module fnx4_macchina #(
         (* keep = "true" *) logic [63:0] r_wd;
         logic [63:0] r_rd;
         always_ff @(posedge clk) begin
-          r_req <= d_core[n] && !rst; r_we <= d_we; r_addr <= d_addr[19:0]; r_wd <= d_wd;
+          r_req <= d_core[n]; r_we <= d_we; r_addr <= d_addr[19:0]; r_wd <= d_wd;
           r_letto <= r_req;
           r_rd <= r_letto ? k_rd : '0;
         end

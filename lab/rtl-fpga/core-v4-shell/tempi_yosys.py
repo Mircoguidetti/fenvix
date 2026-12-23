@@ -53,6 +53,12 @@ def rete(file, modulo):
     return parte, viene, arrivi
 
 
+def ingressi(file, modulo):
+    """{filo: nome} degli ingressi del modulo, tranne il clock."""
+    m = json.load(open(file))['modules'][modulo]
+    return {b: n for n, p in m['ports'].items() if p['direction'] == 'input' and n != 'clk' for b in p['bits'] if isinstance(b, int)}
+
+
 def detto(chi):
     cella, nomi, _file = chi
     return nomi[0] if nomi else cella
@@ -151,10 +157,11 @@ def peggiori(r, filo, gruppo=lambda chi: '', classe=lambda da, a: ''):
     return out
 
 
-def larghi(r, core, copia, tutti):
-    """(andata, ritorno, (livelli, da), senza_nome): i registri che senza un altro registro in mezzo arrivano dentro tutti i core; quelli che
+def larghi(r, core, copia, tutti, fuori):
+    """(andata, ritorno, (livelli, da), senza_nome, ingressi): i registri che senza un altro registro in mezzo arrivano dentro tutti i core; quelli che
     dipendono da tutti i core; la strada con più livelli verso le copie dei segnali, che ogni core ha apposta per tenere corto quel filo;
-    quanti registri non si sa dove stanno. `core(chi)`: il core in cui sta un registro, o None; `copia(chi)`: è una di quelle copie."""
+    quanti registri non si sa dove stanno; gli ingressi (`fuori`, {filo: nome}: dietro c'è un registro del top) che arrivano a tutti i core o
+    alle loro copie. `core(chi)`: il core in cui sta un registro, o None; `copia(chi)`: è una di quelle copie."""
     parte, viene, arrivi = r
     ordine, visti = [], set()                                   # ogni filo dopo quelli da cui dipende
     for b, _a in arrivi:
@@ -171,16 +178,19 @@ def larghi(r, core, copia, tutti):
                 visti.add(x)
                 ordine.append(x)
                 pila.pop()
-    va, da, liv = {}, {b: {core(chi)} - {None} for b, (_ns, chi) in parte.items()}, {}
+    va, vc, da, liv = {}, {}, {b: {core(chi)} - {None} for b, (_ns, chi) in parte.items()}, {}
     for b, a in arrivi:
+        if core(a) is not None:
+            vc.setdefault(b, set()).add(core(a))
         if copia(a):
             liv[b] = 0
         elif core(a) is not None:
             va.setdefault(b, set()).add(core(a))
     for b in reversed(ordine):
         for i, _ns, n in viene.get(b, ()):
-            if b in va:
-                va.setdefault(i, set()).update(va[b])
+            for v in (va, vc):
+                if b in v:
+                    v.setdefault(i, set()).update(v[b])
             if b in liv:
                 liv[i] = max(liv.get(i, 0), liv[b] + n)
     for b in ordine:
@@ -190,4 +200,5 @@ def larghi(r, core, copia, tutti):
     ritorno = {corto(a) for b, a in arrivi if da[b] >= tutti}
     senza = {chi for _ns, chi in parte.values() if not chi[1] and chi[0][0] == '$'}
     lunga = max((n, corto(parte[b][1])) for b, n in liv.items() if b in parte)
-    return sorted(andata), sorted(ritorno), lunga, len(senza)
+    entra = {n for b, n in fuori.items() if vc.get(b, set()) >= tutti}
+    return sorted(andata), sorted(ritorno), lunga, len(senza), sorted(entra)

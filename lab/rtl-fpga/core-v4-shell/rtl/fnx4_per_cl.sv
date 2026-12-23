@@ -46,12 +46,15 @@ module fnx_macchina #(
   logic         n_req, n_we;
   logic [31:0]  n_addr;
   logic [63:0]  n_wd;
+  // anche il reset: nel top è un registro solo, e da qui in poi ce n'è uno vicino al passo (come `stato`)
+  (* keep = "true" *) logic m_rst;
   always_ff @(posedge clk) begin
+    m_rst <= rst;
     n_req <= h_req && !rst; n_we <= h_we; n_addr <= h_addr; n_wd <= h_wd;
   end
 
   fnx4_macchina #(.NX(NX), .NY(NY), .L(L), .W(W), .SENZA_MEM(~MEM_MASK), .DP(DP), .DT(DT), .HR(1)) u_m4 (
-    .clk(clk), .rst(rst), .h_req(n_req), .h_we(n_we), .h_addr(n_addr), .h_wd(n_wd), .h_ack(h_ack), .h_rd(m_rd),
+    .clk(clk), .rst(m_rst), .h_req(n_req), .h_we(n_we), .h_addr(n_addr), .h_wd(n_wd), .h_ack(h_ack), .h_rd(m_rd),
     .tx_v(tx_v), .tx_pronto(tx_pronto), .tx_a(tx_a), .tx_lotto(tx_lotto), .tx_corsa(tx_corsa), .tx_k(tx_k),
     .tx_riga(tx_riga), .tx_ultima(tx_ultima), .tx_d(tx_d),
     .rx_v(rx_v), .rx_lotto(rx_lotto), .rx_corsa(rx_corsa), .rx_k(rx_k), .rx_riga(rx_riga), .rx_ultima(rx_ultima), .rx_d(rx_d),
@@ -75,10 +78,10 @@ module fnx_macchina #(
   wire         zona = n_addr[31:28] == 4'hE;
   always_ff @(posedge clk) begin
     y_leggi <= n_req && zona;
-    y_scrivi <= n_req && !rst && n_we && zona && n_addr[27:0] == 0;
+    y_scrivi <= n_req && n_we && zona && n_addr[27:0] == 0;
     y_quale <= n_addr[1:0]; y_wd <= n_wd[15:0];
-    z_leggi <= y_leggi; z_scrivi <= y_scrivi && !rst; z_quale <= y_quale; z_wd <= y_wd;
-    if (rst) freno <= '0;
+    z_leggi <= y_leggi; z_scrivi <= y_scrivi; z_quale <= y_quale; z_wd <= y_wd;
+    if (m_rst) freno <= '0;
     else if (z_scrivi && o_stato == 0) freno <= z_wd;
     unique case (z_quale)
       2'd0: q_reg[0] <= {16'b0, freno};
@@ -92,7 +95,7 @@ module fnx_macchina #(
   assign h_rd = m_rd | {32'b0, q_reg[3]};                    // la macchina risponde 0 agli indirizzi di questa zona
 
   fnx4_anello u_anello (
-    .clk(clk), .rst(rst), .freno(freno),
+    .clk(clk), .rst(m_rst), .freno(freno),
     .tx_v(tx_v), .tx_pronto(tx_pronto), .tx_a(tx_a), .tx_lotto(tx_lotto), .tx_corsa(tx_corsa), .tx_k(tx_k),
     .tx_riga(tx_riga), .tx_ultima(tx_ultima), .tx_d(tx_d), .cr_v(cr_v), .cr_pronto(cr_pronto), .cr_a(cr_a), .cr_lotto(cr_lotto),
     .rx_v(rx_v), .rx_lotto(rx_lotto), .rx_corsa(rx_corsa), .rx_k(rx_k), .rx_riga(rx_riga), .rx_ultima(rx_ultima), .rx_d(rx_d),
