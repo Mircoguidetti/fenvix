@@ -60,7 +60,7 @@ nostra dentro la FPGA di AWS. *PCIM* = la via con cui una FPGA scrive da sola ne
 - **Sono contate solo le parole che qualcuno legge,** 17.216 su 20.165 (il 15 % in meno). Il compilatore di oggi manda anche le altre: toglierle è nel lavoro del compilatore, uguale per tutte le
   strade. A mandarle, lo scambio cresce di circa 220 cicli e R non cambia (RIPORTATO, revisore esterno del giro 12).
 - **Lo scambio di lr10** è STIMATO: quello del 64 core più 1.699 cicli. È il caso peggiore fra 60, contati dal caricatore (che dà un limite alto) con 3 e 4 copie di ogni core e di ogni
-  valore. È prudente: con 2 copie sull'RTL la crescita vera è il 39-59 % di quella contata (3 casi, `scambio_vero.txt`).
+  valore. È prudente: con 2 e 3 copie sull'RTL la crescita vera è il 39-59 % di quella contata (5 casi, MISURATO, `scambio_vero.txt`).
 - **Non ancora a posto:** i registri della rete sono 256 per core, e in 3-7 FPGA su 8 qualche core ne vuole di più, fino a 384, in tutte e due le strade. Con al più
   32 valori per lotto invece di 16 il programma peggiore ne vuole ancora 320 (MISURATO). Il compilatore deve mandare quei
   valori più tardi: è dentro i suoi giorni (STIMATO). **Piano B:** banco della rete da 512 registri, 0 BRAM e 536 LUT in più per core (MISURATO con
@@ -162,7 +162,7 @@ Le sintesi già approvate (5, circa 75 €) non sono perse: ALU, banco dei regis
 
 **Per lr10** (266-320 core per FPGA, programma e memoria nelle URAM) il core di oggi con il buffer nelle BRAM non ci sta: 2.128-2.560 su 2.016. B con il buffer piccolo e la v4 sì, ma
 strette: 1.285-1.528 e 1.418-1.688. Con la shell (`capacita/CAPACITA.md` §2) lo spazio sicuro è per **266 core**:
-le URAM libere sono circa 800 e ne servono 3 per core. A 320 core serve anche tenere le memorie solo in alcuni core (O8, lavoro a parte), e la v4 supera di 8 le 1.680 BRAM libere: se ne
+le URAM libere sono circa 800 e ne servono 3 per core. A 320 core serve anche tenere le memorie solo in alcuni core (O8, già approvata da Mirco come D5 di `PIANO-v4.md`: 3-4 giorni in `n4-memoria/N4-MEMORIA.md` §5, uguali per tutte le strade e non contati in §4), e la v4 supera di 8 le 1.680 BRAM libere: se ne
 recuperano 16 con la tabella della consegna da 2.048 posti. Le LUT a 320 core sarebbero circa 945.000 su 1.303.680, il 72 % (numeri di Yosys e di P10, buffer escluso; shell e pezzi nuovi della v4 non contati); con il banco della rete da 512, se serve,
 circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
 
@@ -177,7 +177,7 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
 1. **Subito, 0 €:** attacco della v4 alla shell, comandi AWS e stima dell'area con Yosys (3 giorni), con i rapporti che stampano il percorso peggiore **pezzo per pezzo** (oggi
    `rapporti.tcl` stampa solo il peggiore di tutti); scambio PCIM nella CL (5 giorni, serve in ogni caso).
 2. **Una sintesi della v4**, 64 core come quella in corso, dentro le 5 già approvate. Il comando lo lancia Mirco. **Prima si decide il banco della rete** con i programmi del passo 3, che
-   è gratis e finisce prima dell'attacco alla shell: se in ognuno dei sei casi l'ordine che vince (comando del passo 4, con 250 MHz per tutte e due) sta in 256 registri si sintetizza il core com'è, se no con il banco da 512. Oggi ne vogliono
+   è gratis e finisce prima dell'attacco alla shell: se in ognuno dei sei casi i due ordini che vincono, quello di B e quello della v4 (comando del passo 4, con 250 MHz per tutte e due), stanno in 256 registri si sintetizza il core com'è, se no con il banco da 512. Oggi ne vogliono
    più di 256 tutti i programmi misurati, quindi è probabile il 512. Così il clock misurato è quello del circuito che si usa. **Raccolta e consegna devono essere collegate** (al PCIM, o fra loro con un
    giro di registri): con le porte ferme a zero, come sono oggi nella CL, il sintetizzatore ne toglie gran parte e il clock esce troppo bello. Se il clock è sotto quello del core di
    oggi per un percorso solo, un registro in più su quel percorso (1-2 giorni e un'altra delle 5 sintesi, come il piano B di P10).
@@ -203,8 +203,11 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
    - **R da 0,95 in su: v4. Sotto: B.** Conta la strada, v4 o B: se i sei casi non danno tutti la stessa, **decide Mirco**, e io consiglio la v4.
    - Se la v4 arriva all'obiettivo solo con due cicli in volo lo scrive. Per lr10 si guardano i casi a 80 core (266 su lr10); quelli a 96 (320) solo con O8. I 14 giorni in più li **decide
      Mirco**, dopo il passo 5: la v4 con un ciclo serve comunque prima. Se in quel caso B arriva già all'obiettivo, **decide Mirco** subito.
-   - **Se un margine cade fra 0,92 e 1**, prima di dire che non arriva si misura lo scambio sull'RTL con 3 copie (`scambio_vero.py --copie 3`, più di mezz'ora l'una, 0 €): il conto
-     dello scambio di lr10 è prudente (§2).
+   - **Se il margine di una delle due strade cade fra 0,85 e 1** (più sotto non basta nemmeno la crescita più piccola misurata, da 200 MHz in su), prima di dire che non arriva si misura lo scambio di lr10, che nel comando è prudente (§2): per i due ordini scelti, quello di B e
+     quello della v4, `scambio_vero.py --copie 3 3 <file>.lotti` (circa un'ora e un quarto l'uno, 0 €). Per ognuno, **crescita = (scambio con 3 copie − scambio con 1) × 1,2**, arrotondata in su
+     (da 3 a 3,32 copie il conto del caricatore cresce al più di 1,195 volte, in 60 casi). Si ripete il comando con le due crescite in fondo, `<crescita B> <crescita v4>`, sempre
+     tutte e due: prendono il posto dei 1.699 cicli, gli altri nove numeri restano uguali. R, margini e scelta sono quelli della nuova stampa. Esempio, con due casi già misurati:
+     B da 1.107 a 1.715 cicli, crescita 730; v4 da 1.742 a 2.441, crescita 839.
    - Se la strada scelta non arriva all'obiettivo, **decide Mirco**: gli si porta il conto con le soluzioni (un registro sul percorso peggiore, un ordine migliore degli invii, la v4
      con due cicli in volo anche se R diceva B).
 
@@ -222,7 +225,7 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
 
 ## 7. Revisione
 Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `review` completa (`--all-specialists`) su conti e contratto 4.1, e un revisore esterno
-(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`64`.
+(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`67`.
 
 | Giro | `plan-ceo-review` | `review` conti e ISA 4.1 | Revisore esterno | Dopo |
 | --- | --- | --- | --- | --- |
@@ -238,3 +241,4 @@ Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `revie
 | 10 | 0 / 0 / 1 / 2 PULITO | 0 / 0 / 0 / 5 PULITO | 0 / 0 / 1 / 0 PULITO | trovato un numero troppo basso: le `XRCV` allungano il programma del 3-4 %, non dello 0,6 %. Misurato, conti rifatti: contro B la v4 perde l'1-2 % invece di pareggiare quando i valori servono subito |
 | 11 | 0 / 0 / 2 / 1 PULITO | 0 / 0 / 1 / 4 PULITO | **0 / 1 / 0 / 1 NON PULITO** | lo scambio dentro la macchina era misurato con core di arrivo a caso: rimisurato con quelli veri, rimedio provato, conti, carta e contratto rifatti; R sempre con un ciclo in volo; regola sui registri della rete |
 | 12 | 0 / 0 / 2 / 4 PULITO | 0 / 0 / 0 / 3 PULITO | 0 / 0 / 0 / 3 PULITO | misurato anche il terzo ordine di partenza, il peggiore; il banco dei registri della rete si decide prima della sintesi; crescita dello scambio di lr10 contata su 60 casi |
+| 13 | 0 / 0 / 2 / 2 PULITO | 0 / 0 / 1 / 2 PULITO | 0 / 0 / 1 / 1 PULITO | la misura dello scambio di lr10 con 3 copie adesso entra nel comando, al posto dei 1.699 cicli, e per le due strade insieme; si fa da 0,85 in su; costo di O8 scritto |

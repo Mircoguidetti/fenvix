@@ -7,7 +7,7 @@ valori per lo stesso core (la consegna porta 8 valori per passo e uno solo per c
 Con --entro Q i cicli degli XSEND si stringono in proporzione, così che l'ultimo parta al Q % di VCPL: è come sarebbe un ordine che manda presto.
 Con --copie N ogni core e ogni valore diventano N: un chip N volte più grande, con lo stesso carico per core e più core per FPGA. Serve per lr10.
 Con --conto 1 si ferma al conto del caricatore, senza RTL (pochi secondi).
-Uso: python3 scambio_vero.py [--entro Q] [--copie N] [--conto 1] RIGHE FILE.lotti ...     (Verilator; circa un minuto per file, con --copie 3 mezz'ora)"""
+Uso: python3 scambio_vero.py [--entro Q] [--copie N] [--conto 1] RIGHE FILE.lotti ...     (Verilator; circa un minuto per file, con --copie 3 circa un'ora e un quarto)"""
 import collections
 import os
 import pickle

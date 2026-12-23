@@ -420,7 +420,7 @@ MISURATO, 4.610-5.144 con le `XRCV`; t_x 3,56-7,51 µs STIMATO). Programma `docs
 
 - **Quanto vale X:** trasporto 890-1.878 cicli, più lo scambio dentro la macchina 896-1.802 (MISURATO sull'RTL v4 con tre
   programmi del Rocket a 96 core per FPGA e i loro core di arrivo veri, `XSEND` dove li mette il compilatore o tutti entro il 40 % del calcolo; `docs/rtl-fpga/core-v4/conti-d4/scambio_vero.txt`: più i valori partono presto, più fanno fila), più 17 della decisione e dell'agenda:
-  **1.803-3.696 cicli**. Il conto prudente del caricatore dà **2.275-4.144**: con quello non ci sono pause dopo il primo periodo di una corsa, con il primo ce ne può essere qualcuna. La somma è prudente: le
+  **1.803-3.697 cicli**. Il conto prudente del caricatore dà **2.275-4.144**: con quello non ci sono pause dopo il primo periodo di una corsa, con il primo ce ne può essere qualcuna. La somma è prudente: le
   righe da 64 B passano sia nel trasporto sia nella macchina, quindi fino a 262-402 cicli sono contati due volte.
 - **Guadagno massimo sulla v2 che scambia in coda al calcolo: da 1,33 a 1,66 volte** (1,28-1,58 senza contare due volte le righe), se lo scambio si
   nasconde tutto e VCPL cresce solo delle `XRCV` (da 31,9-38,2 a 48,6-54,2 kHz). **Gran parte non viene dalla v4:** anche la v2 può mandare i valori

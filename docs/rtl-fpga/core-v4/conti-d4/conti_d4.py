@@ -9,7 +9,8 @@ VCPL e scambio dentro la macchina di ogni strada sono MISURATI, programma per pr
 ricevuti sono divisi fra i core nello stesso modo per tutte le strade. Lo scambio dipende da q: più i valori partono presto, più fanno fila. "+5 %" e "+10 %" = quanto la v4 si allunga oltre a quello.
 Rifatto in un altro modo, in microsecondi, in conti_d4.awk; `prova_casi.sh` controlla che dicano lo stesso.
 Con altri valori misurati (nell'awk `-v misure="..."` nello stesso ordine):
-  python3 conti_d4.py <clock v4> <clock B> <B: VCPL> <ultimo invio %> <scambio> <passi di consegna> <v4: VCPL> <distanza %> <scambio>
+  python3 conti_d4.py <clock v4> <clock B> <B: VCPL> <ultimo invio %> <scambio> <passi di consegna> <v4: VCPL> <distanza %> <scambio> [<crescita B> <crescita v4>]
+Lo scambio è quello del 64 core: il comando aggiunge i cicli di lr10, cioè S_LR10 o le due crescite misurate, se ci sono.
 Distanza di un lotto = suo ultimo invio meno sua scadenza, in % del VCPL della v4 (40 se parte al 60 % e serve al 20 % del ciclo dopo;
 negativa se serve più tardi di quanto parte); si dà la più alta fra i lotti, che è prudente. Ogni ingresso ha la sua fonte."""
 import os
@@ -78,14 +79,15 @@ def campo(valori, n=2):
     return f'{min(valori):.{n}f}-{max(valori):.{n}f}'
 
 
-def misurato(f4, fb, vb, q, sb, pb, v4, distanza, s4):
+def misurato(f4, fb, vb, q, sb, pb, v4, distanza, s4, piu_b=S_LR10, piu_4=S_LR10):
     """La regola di CONFRONTO-D4.md §6, per un ordine di partenza e un numero di core: ogni strada con il suo programma."""
     if not (50 <= f4 <= 500 and 50 <= fb <= 500 and 1000 <= vb <= 20000 and 1000 <= v4 <= 20000 and 1 <= q <= 100 and -100 <= distanza <= 100
-            and 100 <= sb <= 10000 and 100 <= s4 <= 10000 and 100 <= pb <= 10000):
-        sys.exit('clock in MHz (50-500), VCPL in cicli (1000-20000), ultimo invio (1-100) e distanza (-100-100) in %, scambio e passi (100-10000)')
-    p = Programma([vb, pb] + [sb] * 5 + [v4] + [s4] * 10, True)
-    q, s4 = q / 100, s4 + S_LR10 + DP + AGENDA
-    tb, tc, t2 = b(p, TX_LR10[1] * fb, q, sb + S_LR10) / fb, c(p, TX_LR10[1] * f4, distanza / 100, s=s4) / f4, c2(p, TX_LR10[1] * f4) / f4
+            and 100 <= sb <= 10000 and 100 <= s4 <= 10000 and 100 <= pb <= 10000
+            and 0 <= piu_b <= 5000 and 0 <= piu_4 <= 5000):
+        sys.exit('clock in MHz (50-500), VCPL in cicli (1000-20000), ultimo invio (1-100) e distanza (-100-100) in %, scambio e passi (100-10000), crescite (0-5000)')
+    p = Programma([vb, pb] + [sb + piu_b - S_LR10] * 5 + [v4] + [s4 + piu_4 - S_LR10] * 10, True)
+    q, s4 = q / 100, s4 + piu_4 + DP + AGENDA
+    tb, tc, t2 = b(p, TX_LR10[1] * fb, q, sb + piu_b) / fb, c(p, TX_LR10[1] * f4, distanza / 100, s=s4) / f4, c2(p, TX_LR10[1] * f4) / f4
     r = tb / tc
     mb, mc, m2 = (1e6 / x / OBIETTIVO for x in (tb, tc, t2))
     if r < SOGLIA:
@@ -104,8 +106,9 @@ def misurato(f4, fb, vb, q, sb, pb, v4, distanza, s4):
 
 
 if len(sys.argv) > 1:
-    if len(sys.argv) != 10:
-        sys.exit('servono 9 numeri: clock v4, clock B; di B: VCPL, ultimo invio, scambio, passi di consegna; della v4: VCPL, distanza, scambio')
+    if len(sys.argv) not in (10, 12):
+        sys.exit('servono 9 numeri: clock v4, clock B; di B: VCPL, ultimo invio, scambio, passi di consegna; della v4: VCPL, distanza, scambio; '
+                 'più, se misurate, le crescite dello scambio di B e della v4 per lr10')
     misurato(*map(float, sys.argv[1:]))
     sys.exit()
 

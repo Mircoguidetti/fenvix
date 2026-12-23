@@ -252,7 +252,9 @@ v4-16-k96-a2, ultimo XSEND al 40 % di VCPL, righe aperte 3: al più 112 posti in
 v4-16-k96-a2, ultimo XSEND al 60 % di VCPL, righe aperte 3: al più 112 posti in un core; passi di raccolta al più 2440, di consegna 355; conto del caricatore senza trasporto 1821
 v4-16-k96-a2, ultimo XSEND al 80 % di VCPL, righe aperte 3: al più 112 posti in un core; passi di raccolta al più 2520, di consegna 354; conto del caricatore senza trasporto 1643
 # Cicli in più a 3,32 copie (da 3 a 4 in proporzione) rispetto a 1: da 1144 a 1699 nei 60 casi. lr10 prende il più alto (S_LR10 in conti_d4.py)
-# 4. Due copie sull'RTL (MISURATO dal revisore esterno del giro 12): la crescita vera è il 39-59 % di quella contata dal caricatore
+# 4. Due e tre copie sull'RTL (MISURATO dai revisori dei giri 12 e 13): la crescita vera è il 39-59 % di quella contata dal caricatore
 B-16-k96-a2, copie 2, righe aperte 3: al più 112 posti in un core; passi di raccolta al più 2988, di consegna 640; conto del caricatore senza trasporto 2055; misurato sull'RTL 1289 (trasporto 1 compreso), pause 0
 v4-16-k80-a1, copie 2, ultimo XSEND al 40 % di VCPL, righe aperte 3: al più 112 posti in un core; passi di raccolta al più 2580, di consegna 639; conto del caricatore senza trasporto 2931; misurato sull'RTL 2189 (trasporto 1 compreso), pause 0
 B-16-k96-a2, copie 2, ultimo XSEND al 40 % di VCPL, righe aperte 3: al più 112 posti in un core; passi di raccolta al più 2402, di consegna 643; conto del caricatore senza trasporto 2633; misurato sull'RTL 1888 (trasporto 1 compreso), pause 0
+B-16-k96-a2, copie 3, righe aperte 3: al più 112 posti in un core; passi di raccolta al più 3216, di consegna 941; conto del caricatore senza trasporto 2751; misurato sull'RTL 1715 (trasporto 1 compreso), pause 0
+v4-16-k80-a1, copie 3, ultimo XSEND al 60 % di VCPL, righe aperte 3: al più 112 posti in un core; passi di raccolta al più 2995, di consegna 946; conto del caricatore senza trasporto 3484; misurato sull'RTL 2441 (trasporto 1 compreso), pause 2
