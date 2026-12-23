@@ -1,0 +1,17 @@
+nome	errori	nodi	vcpl	nodi_corsia	carico_max_normale	mandano	ricevono	send_corsia	arrivi_corsia	xsend_corsia	registri_max_banco	core_oltre_v2	pipeline_max	rete_max
+p6-k315-N4-s1	0	551591	2194	15816	1915	128	143	3787	5301	0	256	0	631	155
+guasto programma: preso {'programma': 1, 'dati': 142}
+guasto dati: preso {'dati': 1, 'vcpl': 1}
+guasto stato: preso {'dati': 2, 'stato': 3, 'posti': 1}
+guasto stato: preso {'dati': 1, 'stato': 2, 'posti': 1}
+guasto riporto: preso {'dati': 5, 'riporto': 2, 'posti': 1}
+guasto memorie: preso {'memorie': 11}
+guasto memorie: preso {'dati': 3, 'memorie': 1, 'posti': 1}
+guasto memorie: preso {'dati': 3, 'memorie': 5, 'posti': 1}
+guasto posti: preso {'dati': 19, 'posti': 1}
+guasto rete: preso {'dati': 7, 'posti': 1, 'rete': 17}
+guasto banchi: preso {'banchi': 12617}
+guasto banchi: preso {'banchi': 6034}
+guasto banchi: preso {'banchi': 2}
+guasto banchi: preso {'banchi': 16}
+guasto vcpl: preso {'vcpl': 1}

@@ -1,0 +1,5 @@
+nome	errori	nodi	vcpl	nodi_corsia	carico_max_normale	mandano	ricevono	send_corsia	arrivi_corsia	xsend_corsia	registri_max_banco	core_oltre_v2	pipeline_max	rete_max
+p0-k315-N4-s1	0	539021	2171	16088	1860	119	140	3834	5207	0	256	0	613	129
+p0-k420-N4-s1	0	540493	1886	13634	1444	132	161	3152	4546	0	238	0	523	120
+p6-k315-N4-s1	0	551584	2203	16485	1913	129	133	3911	5184	0	256	0	623	150
+p6-k420-N4-s1	0	553102	1885	13875	1404	132	167	3269	4599	0	256	0	585	115
