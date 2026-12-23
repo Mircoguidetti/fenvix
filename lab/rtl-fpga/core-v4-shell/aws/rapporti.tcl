@@ -1,0 +1,266 @@
+# Sintesi di prova del core v4: risorse e tempi pezzo per pezzo (docs/rtl-fpga/core-v4/PIANO-sintesi-v4.md §4).
+# Uso: vivado -mode batch -source rapporti.tcl -tclargs <cartella checkpoints> <cl> <tag> <cartella uscita>
+# La parte che apre i DCP e quella delle risorse sono le stesse di fase3/aws/rapporti.tcl. In più, sull'ultimo DCP che si apre:
+# - ogni registro e memoria della CL va in un pezzo (dal nome); ogni percorso in una classe: prova, host, solo_v4, oggi, scambio;
+# - prima, in un colpo, i 20.000 arrivi peggiori messi in classe: danno già S, scambio e oggi, se poi il tempo finisse;
+# - poi, per ogni pezzo di arrivo, il percorso peggiore di ogni classe; le due strade si controllano a vicenda;
+# - se il circuito è collegato tutto: se no i numeri sono solo indicativi, e la riga della regola lo dice;
+# - i conti della regola del 95 %; quello finale, con il numero della corsa del core di oggi, lo fa regola.py.
+# Righe FNX|... sull'uscita; sulla_macchina.sh le copia sulla console. Ogni parte è in un catch: un errore in una non ferma le altre.
+set cdir [lindex $argv 0]; set cl [lindex $argv 1]; set tag [lindex $argv 2]; set out [lindex $argv 3]
+file mkdir $out
+puts "FNX|rapporti|[version -short]"
+# riga per riga: se il tempo massimo ferma Vivado, quello che è già scritto resta
+catch {fconfigure stdout -buffering line}
+# senza questo Vivado taglia (o rifiuta) le raccolte di più di 500 oggetti quando diventano liste (UG894)
+if {[catch {set_param tcl.collectionResultDisplayLimit 0} e]} { puts "FNX|rapporti_nota|limite delle raccolte: $e" }
+
+proc dcp {nome} {
+  global cdir cl tag
+  return [file join $cdir "$cl.$tag.$nome.dcp"]
+}
+
+# apre un DCP; 1 se aperto
+proc apri {nome} {
+  set f [dcp $nome]
+  if {![file exists $f]} { puts "FNX|rapporti_manca|$nome"; return 0 }
+  if {[catch {open_checkpoint $f} e]} {
+    puts "FNX|rapporti_non_aperto|$nome|[string range [string map {"\n" " "} $e] 0 150]"
+    catch {close_project}
+    return 0
+  }
+  return 1
+}
+
+proc chiudi {} { catch {close_design}; catch {close_project} }
+
+# 1. post_synth
+if {[apri post_synth]} {
+  if {[catch {report_utilization -file $out/util_synth.rpt} e]} { puts "FNX|rapporti_errore|util_synth|$e" }
+  chiudi
+}
+
+# 2. post_opt, risorse dentro pblock_CL
+if {[apri post_opt]} {
+  if {[catch {
+    set pb [get_pblocks -quiet pblock_CL]
+    if {[llength $pb] == 0} {
+      puts "FNX|rapporti_errore|util_cl|pblock_CL assente, pblock: [join [get_pblocks -quiet] ,]"
+      report_utilization -file $out/util_cl.rpt
+    } else {
+      report_utilization -pblocks $pb -file $out/util_cl.rpt
+    }
+  } e]} { puts "FNX|rapporti_errore|util_cl|$e" }
+  chiudi
+}
+
+# 3. i pezzi: nome e modo di riconoscerlo, in ordine (vale il primo che va bene). Il nome che si guarda è senza la strada fino
+# alla macchina ("u_m4/g_core[3].u_core/cas_q_reg[0]"). `reg` riconosce un registro o una memoria come li chiama Vivado:
+# "x_reg", "x_reg[3]", "x_reg_0_63_0_7", "FSM_onehot_x_reg[1]", "g_st[4].x_reg[4][0]", "x_reg[3]_rep__0", "x_reg[2]_srl3".
+proc reg {nomi} { return "(g_\\w+(\\\[\\d+\\\])?\\.)*(FSM_\\w+?_)?($nomi)_reg(\\W.*|_.*)?" }
+set CORE {u_m4/g_core\[\d+\]\.u_core/}
+set PEZZI [list \
+  anello    {u_anello/.*} \
+  anello    [reg {freno|q_zona|q_reg}] \
+  stato     "u_m4/u_passo/[reg stato|pcnt]" \
+  passo     {u_m4/u_passo/.*} \
+  raccolta  {u_m4/u_raccolta/.*} \
+  consegna  {u_m4/u_consegna/.*} \
+  rete      {u_m4/g_core\[\d+\]\.u_nodo/.*} \
+  rete      "$CORE[reg inj_\\w+]" \
+  banco     "${CORE}u_rf/.*" \
+  alu       "${CORE}u_alu/.*" \
+  alu       "${CORE}(g_\\w+(\\\[\\d+\\\])?\\.)*st_\\w+_reg\\\[2\\\].*" \
+  stadi     "$CORE[reg {s1_\w+|st_\w+}]" \
+  memoria   "$CORE[reg {mem|mem_q}]" \
+  cassetta  "$CORE[reg {cas|cas_q}]" \
+  coda      "$CORE[reg {xf|x_w|x_r|x_testa}]" \
+  emissione "$CORE[reg {im|im_q|im_primo|im_ultimo|im_vq|pc|c_n|c_testa|c_coda|coda|testa|testa_v|resto|par|finito}]" \
+  porta     "$CORE[reg {q_sp|q_cas|q_ctl|plen|rd_doppi}]" \
+  errori    "u_m4/[reg err]" \
+  porta     "u_m4/[reg {vcpl|maschera|corsa|n_vcycle|fermi|ha_fermata|n_agenda|n_passi|n_stato|rnd|q_max|h_ack|q_macch|q_core|q_reg}]" \
+]
+# il pezzo di un nome intero (cella o piedino)
+proc pezzo {nome} {
+  global PEZZI
+  if {![regexp {^.*?/?u_fnx/u_m/(.*)$} $nome -> n]} { return ponte }
+  foreach {p re} $PEZZI { if {[regexp "^(?:$re)$" $n]} { return $p } }
+  return altro
+}
+# le classi (piano §4). `oggi`: parte e arriva in pezzi che ci sono uguali nel core di oggi; `scambio`: gli altri che avrebbe
+# anche la strada B, cioè raccolta e consegna. Insieme sono i "comuni".
+set DA_V4 {passo cassetta coda altro}
+set A_V4 {stato passo emissione cassetta coda altro}   ;# emissione anche dallo stato: nella v4 il credito della fila guarda se comincia il periodo
+set ERR_V4 {stato emissione stadi}                     ;# verso gli errori: nella v4 ci sono più condizioni ("finito", coda piena)
+set DA_OGGI {stato emissione banco alu stadi memoria rete errori}
+set A_OGGI {banco alu stadi memoria rete errori}
+proc classe {da a} {
+  global DA_V4 A_V4 ERR_V4 DA_OGGI A_OGGI
+  if {$da eq "anello" || $a eq "anello"} { return prova }
+  if {$da eq "ponte" || $a in {ponte porta}} { return host }
+  if {$da in $DA_V4 || $a in $A_V4} { return solo_v4 }
+  if {$a eq "errori" && $da in $ERR_V4} { return solo_v4 }
+  if {$da in $DA_OGGI && $a in $A_OGGI} { return oggi }
+  return scambio
+}
+proc mhz {req sl} { if {$req eq "" || $sl eq "" || $req - $sl <= 0} { return ? }; return [format %.1f [expr {1000.0 / ($req - $sl)}]] }
+proc corto {nome} { regsub {^.*?u_fnx/} $nome {} nome; return $nome }
+proc riga_percorso {etichetta p} {
+  set req [get_property REQUIREMENT $p]; set sl [get_property SLACK $p]
+  puts "FNX|percorso|$etichetta|slack_ns=$sl|richiesto_ns=$req|mhz=[mhz $req $sl]|livelli=[get_property LOGIC_LEVELS $p]|dati_ns=[get_property DATAPATH_DELAY $p]"
+  puts "FNX|da_a|$etichetta|[corto [get_property STARTPOINT_PIN $p]] -> [corto [get_property ENDPOINT_PIN $p]]"
+}
+proc errore {dove e} { incr ::sbagli; puts "FNX|rapporti_errore|$dove|[string range [string map {"\n" " "} $e] 0 150]" }
+
+proc tieni {tab cl sl req} { upvar #0 $tab T; if {![info exists T($cl)] || $sl < [lindex $T($cl) 0]} { set T($cl) [list $sl $req] } }
+
+# prima strada: i 20.000 arrivi peggiori, ognuno con il suo percorso peggiore, in classe uno per uno
+proc generale {clk} {
+  global PEGGIO GENERALE
+  foreach p [get_timing_paths -max_paths 20000 -nworst 1 -setup -to $clk] {
+    set sl [get_property SLACK $p]
+    if {$sl eq ""} continue
+    set da [get_property STARTPOINT_PIN $p]; set a [get_property ENDPOINT_PIN $p]; set req [get_property REQUIREMENT $p]
+    set c [classe [pezzo $da] [pezzo $a]]
+    incr n($c)
+    if {![info exists GENERALE($c)] || $sl < [lindex $GENERALE($c) 0]} { set q($c) "[corto $da] -> [corto $a]" }
+    tieni GENERALE $c $sl $req; tieni PEGGIO $c $sl $req
+  }
+  foreach c {solo_v4 oggi scambio host prova} {
+    if {![info exists n($c)]} { puts "FNX|generale|$c|nessuno fra gli arrivi peggiori"; continue }
+    lassign $GENERALE($c) sl req
+    puts "FNX|generale|$c|$n($c) arrivi|slack_ns=$sl|mhz=[mhz $req $sl]"
+    puts "FNX|generale_da_a|$c|$q($c)"
+  }
+}
+
+# seconda strada: il peggiore da un gruppo di celle a un altro. Senza -quiet: con quello un errore di Vivado sembrerebbe "nessuno"
+proc cerca {cl etichetta da a} {
+  if {![llength $da] || ![llength $a]} { return }
+  if {[catch {
+    set p [get_timing_paths -max_paths 1 -nworst 1 -setup -from $da -to $a]
+    if {![llength $p]} { puts "FNX|percorso|$cl $etichetta|nessuno" } else {
+      set p [lindex $p 0]
+      riga_percorso "$cl $etichetta" $p
+      set sl [get_property SLACK $p]; set req [get_property REQUIREMENT $p]
+      if {$sl ne ""} { tieni PEZZI_P $cl $sl $req; tieni PEGGIO $cl $sl $req }
+    }
+  } e]} { errore "$cl $etichetta" $e }
+}
+# una lista sola con le celle di quei pezzi (niente concat: vedi il limite delle raccolte)
+proc unisci {args} { global CELLE; set r {}; foreach p $args { if {[info exists CELLE($p)]} { foreach c $CELLE($p) { lappend r $c } } }; return $r }
+
+proc per_pezzi {} {
+  global CELLE GENERALE PEZZI_P DA_V4 A_V4 ERR_V4 DA_OGGI A_OGGI
+  # celle di partenza e di arrivo: registri e memorie (anche quelle fatte di LUT), mai i DSP, che qui sono solo logica
+  foreach c [get_cells -hierarchical -filter {REF_NAME =~ FD* || REF_NAME =~ RAM* || REF_NAME =~ SRL* || REF_NAME =~ URAM*}] {
+    set n [get_property NAME $c]
+    set p [pezzo $n]
+    if {$p eq "ponte" && ![string match *u_fnx/* $n]} { continue }          ;# la shell e il top: li guarda l'altra strada
+    lappend CELLE($p) $c
+    if {$p eq "altro" && [llength $CELLE(altro)] <= 5} { puts "FNX|non_riconosciuto|[corto $n]" }
+  }
+  set r {}; foreach p [lsort [array names CELLE]] { lappend r "$p=[llength $CELLE($p)]" }
+  puts "FNX|pezzi|[join $r { }]"
+  set miei {stato passo emissione banco alu stadi memoria rete errori cassetta coda raccolta consegna porta altro}
+  set v4 [unisci {*}$DA_V4]
+  set non_v4 {}; set resto {}; set err_oggi {}
+  foreach p $miei {
+    if {$p ni $DA_V4} { lappend non_v4 $p; if {$p ni $DA_OGGI} { lappend resto $p } }
+    if {$p in $DA_OGGI && $p ni $ERR_V4} { lappend err_oggi $p }
+  }
+  set tutti [unisci {*}$miei]; set com [unisci {*}$non_v4]; set oggi [unisci {*}$DA_OGGI]; set altri [unisci {*}$resto]
+  foreach a $miei {
+    if {$a eq "porta" || ![info exists CELLE($a)]} continue
+    if {$a in $A_V4} { cerca solo_v4 "-> $a" $tutti $CELLE($a); continue }
+    if {$a eq "errori"} {
+      cerca solo_v4 "-> $a" [unisci {*}$DA_V4 {*}$ERR_V4] $CELLE($a)
+      cerca oggi "-> $a" [unisci {*}$err_oggi] $CELLE($a)
+      cerca scambio "-> $a" $altri $CELLE($a)
+      continue
+    }
+    cerca solo_v4 "-> $a" $v4 $CELLE($a)
+    if {$a in $A_OGGI} { cerca oggi "-> $a" $oggi $CELLE($a); cerca scambio "-> $a" $altri $CELLE($a) } else { cerca scambio "-> $a" $com $CELLE($a) }
+  }
+  set ponte [unisci ponte]; set anello [unisci anello]
+  cerca host "ponte -> macchina" $ponte $tutti
+  cerca host "macchina -> ponte e porta" $tutti [unisci ponte porta]
+  cerca host "dentro il ponte" $ponte $ponte
+  cerca prova "anello ->" $anello [unisci {*}$miei ponte anello]
+  cerca prova "-> anello" [unisci {*}$miei ponte] $anello
+  # le due strade: se la prima ha un percorso peggiore, i gruppi di celle non sono quelli giusti (vale comunque il peggiore)
+  foreach c {solo_v4 oggi scambio host} {
+    if {![info exists GENERALE($c)]} continue
+    set g [lindex $GENERALE($c) 0]
+    set esito [expr {![info exists PEZZI_P($c)] || $g < [lindex $PEZZI_P($c) 0] - 0.0005 ? "IL GENERALE NE HA UNO PEGGIORE: vale quello" : "torna"}]
+    puts "FNX|controllo|$c|$esito"
+  }
+}
+
+# il circuito è collegato tutto e senza errori? Prima dell'instradamento, o se non è riuscito, i ritardi dei fili sono stime
+proc instradamento {nome} {
+  global out circuito
+  set circuito "$nome: INSTRADAMENTO NON LETTO, guardare le righe FNX|instradamento"
+  report_route_status -file $out/instradamento.rpt
+  set fd [open $out/instradamento.rpt]; set righe [split [read $fd] "\n"]; close $fd
+  foreach r [lrange [lsearch -all -inline $righe {*# of *}] 0 14] { puts "FNX|instradamento|[string trim [regsub -all {(\.\.+|\s)+} $r { }]]" }
+  set tutto [string trim [report_route_status -boolean_check ROUTED_FULLY]]
+  set rotto [string trim [report_route_status -boolean_check ERRORS_IN_ROUTES]]
+  puts "FNX|instradamento|$nome|collegato tutto=$tutto|con errori=$rotto"
+  if {$tutto eq "1" && $rotto eq "0"} { set circuito "$nome: collegato tutto" } elseif {$tutto eq "0" || $rotto eq "1"} {
+    set circuito "$nome: NON COLLEGATO TUTTO, numeri solo indicativi" }
+}
+
+proc regola {nome} {
+  global PEGGIO sbagli circuito
+  foreach c {solo_v4 oggi scambio} {
+    if {![info exists PEGGIO($c)]} { puts "FNX|regola|$nome|manca la classe $c: il conto non si può fare|errori=$sbagli|$circuito"; return }
+    set m [mhz [lindex $PEGGIO($c) 1] [lindex $PEGGIO($c) 0]]
+    if {$m eq "?"} { puts "FNX|regola|$nome|clock di $c non letto|errori=$sbagli|$circuito"; return }
+    set v($c) [expr {min(250.0, $m)}]
+  }
+  set comune [expr {min($v(oggi), $v(scambio))}]
+  # la porta dell'host non entra nei conti (è uguale in tutte le strade), ma la v4 costruita va al più così: regola.py lo dice
+  set host ?
+  if {[info exists PEGGIO(host)]} { set host [mhz [lindex $PEGGIO(host) 1] [lindex $PEGGIO(host) 0]] }
+  if {$host ne "?"} { set host [format %.1f [expr {min(250.0, $host)}]] }
+  puts [format "FNX|regola|%s|S=%.1f|oggi=%.1f|scambio=%.1f|host=%s|conto_pezzi=%.2f%%|conto_severo=%.2f%%|errori=%d|%s" $nome $v(solo_v4) $v(oggi) $v(scambio) $host \
+    [expr {100.0 * min($v(solo_v4), $comune) / $comune}] [expr {100.0 * $v(solo_v4) / $v(oggi)}] $sbagli $circuito]
+}
+
+# 4. tempi e risorse per pezzo sull'ultimo DCP che si apre (come fase3/aws/rapporti.tcl)
+set sbagli 0
+set fatto 0
+foreach nome {post_route post_route.VIOLATED post_phys_opt post_place} {
+  if {![file exists [dcp $nome]]} { continue }
+  if {![apri $nome]} { continue }
+  puts "FNX|tempi|$nome"
+  if {[catch {instradamento $nome} e]} { errore instradamento $e }
+  if {[catch { report_timing_summary -max_paths 10 -file $out/tempi.rpt } e]} { errore tempi.rpt $e }
+  if {[catch { report_utilization -hierarchical -file $out/util_pezzi.rpt } e]} { errore util_pezzi $e }
+  if {[catch {
+    foreach tipo {setup hold} {
+      set p [get_timing_paths -max_paths 1 -nworst 1 -$tipo]
+      if {[llength $p]} { puts "FNX|tempi_tutto|$tipo|gruppo=[get_property GROUP $p]|slack_ns=[get_property SLACK $p]" }
+    }
+  } e]} { errore tempi_tutto $e }
+  set c {}
+  if {[catch {
+    set c [get_clocks -quiet clk_main_a0]
+    if {![llength $c]} { puts "FNX|percorso|clk_main_a0|clock assente, clock: [join [lrange [get_clocks -quiet] 0 15] ,]" } else {
+      set pm [get_timing_paths -max_paths 1 -nworst 1 -setup -to $c]
+      if {[llength $pm]} { riga_percorso clk_main_a0 $pm }
+    }
+  } e]} { errore clk_main_a0 $e }
+  if {[llength $c]} {
+    if {[catch {generale $c} e]} { errore generale $e }
+    if {[catch {regola {dai 20.000 arrivi peggiori}} e]} { errore regola $e }
+  }
+  if {[catch per_pezzi e]} { errore per_pezzi $e }
+  if {[catch {regola finale} e]} { errore regola $e }
+  chiudi
+  set fatto 1
+  break
+}
+if {!$fatto} { puts "FNX|tempi|nessun DCP dopo il collegamento si apre" }
+puts "FNX|rapporti_fine"

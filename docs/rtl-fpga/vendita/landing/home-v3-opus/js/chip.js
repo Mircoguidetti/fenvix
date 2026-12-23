@@ -10,8 +10,8 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = v => { v = clamp(v); return v * v * (3 - 2 * v); };
 const mix = (a, b, t) => a + (b - a) * t;
 
-// The opening, once, when the page loads. Seconds: thin traces come in and draw the floorplan, the blocks rise from them
-// in a wave while the traces run into the chip, then the chip opens in eight.
+// The opening, once, when the page loads. Seconds: a few thin traces come in from the page and draw the eight parts, the
+// blocks rise from them in a wave, then the chip opens in eight and the traces from outside stay, lighter.
 const RISE = .8, RUN = 1.5, WHOLE = 3.2;
 export const BUILT = 4.4;
 const rising = c => 1.65 + (c.x0 - c.z0 + N) / (2 * N) * .7;
@@ -66,7 +66,6 @@ for (let i = CELLS - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [sl
 cells.forEach((c, i) => {
   c.at = rising(c);
   const s = slots[i], b = Math.floor(s / 72), k = s % 72, B = boardPos(b);
-  c.board = b;
   // which of the eight parts of the die it belongs to, and its place in that part
   const u = c.x0 < 0 ? 0 : 1, q = Math.min(3, Math.floor((c.z0 + N / 2) / BOARD_D)), part = boardPos(q * 2 + u);
   c.sx0 = part.gx; c.sz0 = part.gz; c.lx = c.x0 + N / 2 - u * BOARD_W; c.lz = c.z0 + N / 2 - q * BOARD_D;
@@ -87,9 +86,9 @@ const traces = [];
   };
   // [x, z] where it meets the die, the way out, how far to the turn, the turn, how far beyond it
   for (const [x, z, ox, oz, go, turn, far, wait] of [
-    [0, 9, -1, 0, 4, -3, 15, 0], [0, 15, -1, 0, 7, 3, 9, .25], [0, 21, -1, 0, 3, 3, 12, .1],
-    [5, 24, 0, 1, 3, -2, 8, .3], [16, 24, 0, 1, 5, 3, 12, .05], [21, 24, 0, 1, 2, 5, 10, .35],
-    [24, 15, 1, 0, 4, 3, 14, .15], [24, 5, 1, 0, 3, -2, 12, .4], [3, 0, 0, -1, 3, -5, 9, .2]
+    [0, 9, -1, 0, 4, -3, 15, 0], [0, 15, -1, 0, 7, 3, 9, .25], [0, 21, -1, 0, 3, 3, 20, .1],
+    [5, 24, 0, 1, 3, -2, 18, .3], [16, 24, 0, 1, 5, 3, 12, .05], [21, 24, 0, 1, 2, 5, 10, .35],
+    [24, 15, 1, 0, 4, 3, 14, .15], [24, 5, 1, 0, 3, -2, 20, .4], [3, 0, 0, -1, 3, -5, 9, .2]
   ]) {
     const kx = x + ox * go, kz = z + oz * go, qx = ox ? kx : kx + turn, qz = ox ? kz + turn : kz;
     add([[qx + ox * far, qz + oz * far], [qx, qz], [kx, kz], [x, z]], boardPos(Math.min(3, Math.floor(z / BOARD_D)) * 2 + (x < 12 ? 0 : 1)), wait);
@@ -186,7 +185,7 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
 
   // `built`: seconds since the build began, BUILT or more once the chip is whole
   function draw(p, time, built = BUILT) {
-    const open = smooth(p - 1), place = clamp(p - 2), run = smooth((p - 3) * 1.4);
+    const place = clamp(p - 2), run = smooth((p - 3) * 1.4);
     // the hero: pale, low and open in eight; on the way to act 1 it closes and takes its colours
     const ghost = 1 - smooth((p - .3) / .65), split = smooth((built - WHOLE - .2) / .9) * (1 - smooth(p / .8));
     // cells
@@ -275,6 +274,7 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
     cam.left = -v.x / v.px; cam.right = (W - v.x) / v.px; cam.top = v.y / v.px; cam.bottom = (v.y - H) / v.px;
     cam.position.set(Math.sin(yaw) * Math.cos(pitch) * 90, Math.sin(pitch) * 90, Math.cos(yaw) * Math.cos(pitch) * 90);
     cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
+    renderer.setRenderTarget(null);   // a context lost while the shadows were being drawn leaves their target set
     renderer.render(scene, cam);
   }
 
