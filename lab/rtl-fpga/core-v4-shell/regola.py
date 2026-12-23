@@ -83,7 +83,7 @@ STEPS = {
 }
 # How a run ends is read by `read_run`, not by a person. The same words in the plan and in LEGGIMI.md
 ORDER = ('Come è finita la corsa lo legge `python3 regola.py --corsa FILE [rifatte]` dalle righe FNX, in quest\'ordine: (1) il file non è intero o non si '
-         'capisce (più di una corsa, manca FNX|FINE, le righe FNX non sono quante ne dice righe=, il loro testo non dà l\'impronta= scritta dalla macchina, instradamento non letto), oppure la build è stata '
+         'capisce (più di una corsa o quella di un altro commit, manca FNX|FINE, le righe FNX non sono quante ne dice righe=, il loro testo non dà l\'impronta= scritta dalla macchina, instradamento non letto), oppure la build è stata '
          'fermata dal tempo massimo ma il circuito è instradato: il programma si ferma e lo dice, non si decide niente; '
          '(2) build fermata dal tempo massimo: NON RIESCE; (3) una riga della regola con i numeri di un circuito instradato e collegato tutto ("post_route: collegato tutto" o '
          '"post_route.VIOLATED: collegato tutto"), quella finale o, se la finale non li ha, quella dei 20.000 arrivi: V4, SOTTO o INCERTO; (4) Vivado dà un errore di posto (DRC '
@@ -178,6 +178,8 @@ def read_run(text):
         return [x for x in lines if x[1:1 + len(start)] == list(start)]
     if len(of('INIZIO')) > 1 or len(of('FINE')) > 1:
         raise Unreadable('nel file c\'è più di una corsa: ne serve uno per corsa, con l\'ultimo RIASSUNTO di raccogli.sh')
+    if 'ALTRA CORSA' in text:
+        raise Unreadable('raccogli.sh dice che il risultato è di un\'altra corsa, con un altro commit: decide Claude con gstack')
     if not of('FINE'):
         raise Unreadable('manca FNX|FINE: la corsa non è finita o la console è incompleta. Si rilancia raccogli.sh, non la sintesi; se la macchina è '
                          'già terminata o le righe sono perse, decide Claude con gstack')
@@ -194,11 +196,10 @@ def read_run(text):
             raise Unreadable(f'la riga della regola finisce con "{x[-1]}": si guardano le righe FNX|instradamento. '
                              'Non si rilancia la sintesi: decide Claude con gstack')
     rules = {x[2]: x for x in of('regola') if any(y.startswith('S=') for y in x) and re.fullmatch(r'post_route(\.VIOLATED)?: collegato tutto', x[-1])}
+    unrouted = any(len(x) > 4 and x[2].startswith('post_route') and (x[3] == 'collegato tutto=0' or x[4] == 'con errori=1') for x in of('instradamento'))
     if of('build', 'tempo_scaduto'):
-        if rules:
-            raise Unreadable('la build si è fermata al tempo massimo, ma ci sono i numeri di un circuito instradato: decide Claude con gstack')
-        if any(x[2].startswith('post_route') and x[3:] == ['collegato tutto=1', 'con errori=0'] for x in of('instradamento')):
-            raise Unreadable('la build si è fermata al tempo massimo e il circuito è instradato, ma i numeri mancano: decide Claude con gstack')
+        if 'post_route' in of('build', 'tempo_scaduto')[0][-1] and not unrouted:
+            raise Unreadable('la build si è fermata al tempo massimo, ma il circuito era già instradato: decide Claude con gstack')
         return FAILED, None, 'la build si è fermata al tempo massimo'
     for which in ('finale', 'dai 20.000 arrivi peggiori'):
         x = rules.get(which)
@@ -208,7 +209,7 @@ def read_run(text):
                 f'. ATTENZIONE, errori={v["errori"]}: prima si leggono le righe FNX|rapporti_errore' * (v['errori'] != '0')
     if any(re.match(r'ERROR: \[(Place |Route |DRC UTLZ-)', '|'.join(x[2:])) for x in of('build_errore')):
         return FAILED, None, 'Vivado dà un errore di posto, di piazzamento o di instradamento'
-    if any(len(x) > 4 and x[2].startswith('post_route') and (x[3] == 'collegato tutto=0' or x[4] == 'con errori=1') for x in of('instradamento')):
+    if unrouted:
         return FAILED, None, 'il circuito instradato non è collegato tutto'
     return NO_NUMBERS, None, 'la corsa è finita senza numeri validi'
 
@@ -218,7 +219,8 @@ def from_run(text, repeats):
         verdict, numbers, why = read_run(text)
     except Unreadable as e:
         return f'NON SI DECIDE NIENTE: {e}'
-    return f'letto dalla corsa: {why}\n' + main([*(numbers or [{FAILED: 'non-riesce', NO_NUMBERS: 'senza-numeri'}[verdict]]), *[repeats] * (verdict != NO_NUMBERS)])
+    which = re.search(r'FNX\|INIZIO\|([^|\n]*)(?:.*(commit=\w+))?', text)
+    return f'corsa partita il {which[1]} (UTC), {which[2] or "commit non scritto"}\nletto dalla corsa: {why}\n' + main([*(numbers or [{FAILED: 'non-riesce', NO_NUMBERS: 'senza-numeri'}[verdict]]), *[repeats] * (verdict != NO_NUMBERS)])
 
 
 def check_runs():
@@ -226,7 +228,7 @@ def check_runs():
     def numbers(host, end, s='130.0', errors=0):
         return f'S={s}|oggi=200.0|scambio=210.0|host={host}|conto_pezzi=65.00%|conto_severo=65.00%|errori={errors}|{end}'
     final, worst, routed = 'FNX|regola|finale|', 'FNX|regola|dai 20.000 arrivi peggiori|', 'post_route: collegato tutto'
-    start = 'FNX|INIZIO|2026-12-24T18:00:00Z|m7i\n'
+    start = 'FNX|INIZIO|2026-12-24T18:00:00Z|m7i|commit=0123456789ab|16 cpu\n'
 
     def run(text, extra=0):
         """a whole run: the last line says how many there are, like `fine` in sulla_macchina.sh"""
@@ -237,7 +239,7 @@ def check_runs():
     runs = {'SOTTO: ': [good, '\n  ' + good.replace('post_route:', 'post_route.VIOLATED:') + '  ', worst + numbers('?', routed), final + missing + '\n' + worst + numbers('190.0', routed),
                         worst + numbers('190.0', routed, s='240.0') + '\n' + good,                                # the final row wins
                         'FNX|build_errore|ERROR: [Route 35-9] finto\n' + good, 'FNX|build|codice_1|500min|dcp: post_route.VIOLATED\n' + good],     # good numbers win over an error line
-            'NON RIESCE: ': ['FNX|build|tempo_scaduto|1000min|dcp: post_place\n' + final + numbers('190.0', 'post_place: collegato tutto'), late.strip(), late + 'FNX|instradamento|post_place|collegato tutto=1|con errori=0', late + 'FNX|instradamento|post_route|collegato tutto=0|con errori=0', stopped + 'ERROR: [Place 30-487] x', stopped + 'ERROR: [Route 35-7] x', stopped + 'ERROR: [DRC UTLZ-1] x',
+            'NON RIESCE: ': ['FNX|build|tempo_scaduto|1000min|dcp: post_place\n' + final + numbers('190.0', 'post_place: collegato tutto'), late.replace('route', 'place').strip(), late + 'FNX|instradamento|post_route|collegato tutto=0|con errori=0', stopped + 'ERROR: [Place 30-487] x', stopped + 'ERROR: [Route 35-7] x', stopped + 'ERROR: [DRC UTLZ-1] x',
                              stopped + 'ERROR: [Place 30-487] x\nFNX|tempi|nessun DCP dopo il collegamento si apre',
                              'FNX|instradamento|post_route|collegato tutto=1|con errori=1\n' + final + numbers('190.0', 'post_route: ' + off),
                              'FNX|instradamento|post_route.VIOLATED|collegato tutto=0|con errori=0\n' + final + numbers('190.0', 'post_route.VIOLATED: ' + off),
@@ -249,15 +251,16 @@ def check_runs():
         for text in texts:
             for repeats in '012':
                 out = from_run(run(text), repeats).splitlines()
-                assert any(x.startswith(wanted) for x in out[1:3]) and (wanted[:5] == 'SENZA' or any(x.startswith(f'conto usato: {repeats} ') for x in out)), (text, repeats, out)
+                assert out[0] == 'corsa partita il 2026-12-24T18:00:00Z (UTC), commit=0123456789ab' and any(x.startswith(wanted) for x in out[2:4]) and (wanted[:5] == 'SENZA' or any(x.startswith(f'conto usato: {repeats} ') for x in out)), (text, repeats, out)
     unread = 'post_route: INSTRADAMENTO NON LETTO, guardare le righe instradamento'
     unreadable = {'manca FNX|FINE': [good, '', start + good], 'più di una corsa': [run(good) + '\n' + run(good), run(good) + run('')[len(start):], start + run(good)],
                   'le righe FNX nel file sono': [run(good, 1), run(good, -1), run(good).replace('righe=3', 'x=3'), run(good).replace(good, ''), run(good).split('\n', 1)[1], '\n'.join(run(good).splitlines()[-1:])],
                   'impronta diversa o mancante': [run(good).replace('regola|finale', 'reg\nola|finale'), run(good).replace('|impronta', '|x'), run(good).replace('S=130.0', 'S=230.0'), run(good).replace('|regola|finale', '| regola|finale'), run(good).replace('S=130.0', 'S=1 30.0')],
                   'la riga della regola finisce con': [run(good + '`'), run(final + numbers('190.0', unread)),
                                                        run(final + missing.replace(routed, unread)), run(worst + numbers('190.0', unread) + '\n' + good), run(good + '\n' + worst + numbers('190.0', unread)), run(good + '\n' + worst + 'S=2')],
-                  'fermata al tempo massimo e il circuito è instradato': [run(late + 'FNX|instradamento|post_route|collegato tutto=1|con errori=0')],
-                  'fermata al tempo massimo, ma': [run(late + good), run(late + worst + numbers('190.0', 'post_route.VIOLATED: collegato tutto'))]}
+                  'è di un\'altra corsa': ['ATTENZIONE: ALTRA CORSA: queste righe\n' + run(good)],
+                  'fermata al tempo massimo, ma': [run(late.strip()), run(late + 'FNX|rapporti_non_aperto|post_route|x'), run(late + 'FNX|instradamento|post_route|collegato tutto=1|con errori=0'),
+                                                   run(late.replace('route', 'route.VIOLATED').strip()), run(late + good), run(late + worst + numbers('190.0', 'post_route.VIOLATED: collegato tutto'))]}
     for wanted, texts in unreadable.items():
         for text in texts:
             out = from_run(text, '0')

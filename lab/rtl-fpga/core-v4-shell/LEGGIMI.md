@@ -38,18 +38,18 @@ Prima `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054). Yosys 0.72 
    ```
    export FNX_SHA=<commit>; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/core-v4-shell/aws/lancia.sh | bash
    ```
-   Alla fine deve dire "CORSA PARTITA". Stampa anche gli orari e il comando per raccogliere, già pronto. Se la pagina si chiude prima, la corsa va avanti da sola e si usa il comando qui sotto.
+   Alla fine deve dire "CORSA PARTITA". Stampa anche gli orari e il comando per raccogliere, già pronto. Se la pagina si chiude dopo "macchina: i-…", la corsa va avanti da sola e si usa il comando qui sotto. Se si chiude prima, non è partito niente: si rifà il lancio (se una macchina c'è già lo dice, e non ne accende un'altra).
 2. **Controllo dopo 2 ore.**
    ```
    export FNX_SHA=<commit>; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash
    ```
-   Se dice "NON ANCORA FINITA" va tutto bene e non ha toccato niente. Se la corsa si è fermata presto, spegne la macchina, che se no resta accesa a 0,94 €/h.
-3. **Raccolta.** Lo stesso comando, dall'ora che ha stampato il lancio e prima dell'ora limite. Se dice "NON ANCORA FINITA" si rifà dopo un'ora o due; oltre l'ora limite, subito. Salva le righe e spegne la macchina. Oltre l'ultima ora scritta dal lancio la macchina si cancella da sola e le righe si perdono.
+   Se dice "NON ANCORA FINITA" va tutto bene, non ha toccato niente e dice a che ora rifarlo. Se la corsa si è fermata presto, spegne la macchina, che se no resta accesa a 0,94 €/h.
+3. **Raccolta.** Lo stesso comando, all'ora detta dal controllo. Se dice ancora "NON ANCORA FINITA", si rifà all'ora che scrive. Salva le righe e spegne la macchina. All'ultima ora scritta dal lancio la macchina si cancella da sola e le righe si perdono.
 
 ## Dopo la corsa
 Si salva in un file nuovo, uno per corsa, quello che stampa `raccogli.sh` e si lancia `python3 regola.py --corsa FILE`: dice come è finita la corsa, cosa fare e a quanto va davvero questa v4 (140 MHz: 3 volte Verilator con i numeri di oggi).
 
-Come è finita la corsa lo legge `python3 regola.py --corsa FILE [rifatte]` dalle righe FNX, in quest'ordine: (1) il file non è intero o non si capisce (più di una corsa, manca FNX|FINE, le righe FNX non sono quante ne dice righe=, il loro testo non dà l'impronta= scritta dalla macchina, instradamento non letto), oppure la build è stata fermata dal tempo massimo ma il circuito è instradato: il programma si ferma e lo dice, non si decide niente; (2) build fermata dal tempo massimo: NON RIESCE; (3) una riga della regola con i numeri di un circuito instradato e collegato tutto ("post_route: collegato tutto" o "post_route.VIOLATED: collegato tutto"), quella finale o, se la finale non li ha, quella dei 20.000 arrivi: V4, SOTTO o INCERTO; (4) Vivado dà un errore di posto (DRC UTLZ), piazzamento o instradamento, o il circuito instradato non è collegato tutto: NON RIESCE; (5) tutto il resto: SENZA NUMERI. Una corsa SENZA NUMERI non si conta fra le sintesi rifatte, ma conta nelle 5 e nei soldi.
+Come è finita la corsa lo legge `python3 regola.py --corsa FILE [rifatte]` dalle righe FNX, in quest'ordine: (1) il file non è intero o non si capisce (più di una corsa o quella di un altro commit, manca FNX|FINE, le righe FNX non sono quante ne dice righe=, il loro testo non dà l'impronta= scritta dalla macchina, instradamento non letto), oppure la build è stata fermata dal tempo massimo ma il circuito è instradato: il programma si ferma e lo dice, non si decide niente; (2) build fermata dal tempo massimo: NON RIESCE; (3) una riga della regola con i numeri di un circuito instradato e collegato tutto ("post_route: collegato tutto" o "post_route.VIOLATED: collegato tutto"), quella finale o, se la finale non li ha, quella dei 20.000 arrivi: V4, SOTTO o INCERTO; (4) Vivado dà un errore di posto (DRC UTLZ), piazzamento o instradamento, o il circuito instradato non è collegato tutto: NON RIESCE; (5) tutto il resto: SENZA NUMERI. Una corsa SENZA NUMERI non si conta fra le sintesi rifatte, ma conta nelle 5 e nei soldi.
 
 - **`rifatte`:** dopo la prima sintesi andata male (SOTTO o NON RIESCE) si aggiunge in fondo al comando quante se ne sono fatte da allora: 1 alla successiva, poi sempre 2, senza contare le SENZA NUMERI. Il programma ripete il conto che ha usato.
 - Se il programma scrive ATTENZIONE con `errori=`, prima si leggono le righe `FNX|rapporti_errore`.

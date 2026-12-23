@@ -150,7 +150,7 @@ fi
 # le ore per raccogli.sh, contate dall'accensione come l'allarme (UTC e ora italiana)
 LT=$(aws ec2 describe-instances --instance-ids $ID --query 'Reservations[0].Instances[0].LaunchTime' --output text 2>/dev/null || true)
 T_L=$(date -u -d "$LT" +%s 2>/dev/null || date -u +%s)
-ora() { echo "$(date -u -d @$((T_L + $1*60)) '+%d/%m %H:%M') UTC ($(TZ=Europe/Rome date -d @$((T_L + $1*60)) '+%H:%M') in Italia)"; }
+ora() { TZ=Europe/Rome date -d @$((T_L + $1*60)) '+%d/%m alle %H:%M'; }   # sempre ora italiana
 echo "== 5. attendo FNX|INIZIO sulla console (max $AVVIO_MIN min)"
 for i in $(seq 1 $((AVVIO_MIN*2))); do
   sleep ${FNX_ATTESA_S:-30}
@@ -159,12 +159,12 @@ for i in $(seq 1 $((AVVIO_MIN*2))); do
     if grep -qF 'FNX|FINE|' <<<"$C"; then echo "ERRORE: la corsa si è fermata subito:"; grep -a 'FNX|' <<<"$C" | sed 's/^.*FNX|/FNX|/'
       echo "Lancia raccogli.sh adesso (termina la macchina):"; echo "export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash"; exit 1; fi
     echo "CORSA PARTITA dopo $((i/2)) min."
-    echo "Se va tutto bene la corsa finisce dalle $(ora $PRESTO_MIN) in poi: lancia raccogli.sh (stesso FNX_SHA, con export) da quell'ora."
+    echo "Se va tutto bene la corsa finisce dal $(ora $PRESTO_MIN) in poi: lancia raccogli.sh (stesso FNX_SHA, con export) da quell'ora."
     echo "Se qualcosa si ferma presto (la sintesi che non legge il codice) la corsa finisce prima e la macchina resta accesa"
     echo "senza lavoro (0,94 euro l'ora): per non pagarle, lancia raccogli.sh anche fra circa 2 ore ($(ora 120)); se la corsa"
     echo "non è finita non tocca niente."
-    echo "Ora limite: $(ora $LIMITE_MIN). Se raccogli.sh dice 'non ancora finita', rilancialo dopo un'ora o due; dall'ora limite"
-    echo "rilancialo appena finisce, fino a $(ora $((TETTO_MIN + AVVIO_MIN))): dopo la macchina si cancella da sola e le righe si perdono."
+    echo "Se raccogli.sh dice 'non ancora finita', dice anche a che ora rilanciarlo. Ora limite: $(ora $LIMITE_MIN)."
+    echo "Il $(ora $TETTO_MIN) la macchina si cancella da sola e le righe si perdono. Tutte le ore sono italiane."
     echo "Il comando per raccogliere, sempre questo:"; echo "export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash"
     exit 0; fi
   echo "  ... $((i*30/60)) min"
