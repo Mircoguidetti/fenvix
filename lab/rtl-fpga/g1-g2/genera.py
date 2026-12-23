@@ -430,8 +430,9 @@ def _guardia_del_file(t):
 
 
 def macro_controllate(file_v, pre):
-    """-> nomi delle macro che i file del chip (e i loro `include`) controllano con `ifdef, `ifndef o `elsif e il cui
-    stato all'inizio del chip conta. Un banco che ne definisce una con `+define+` o in un file prima del chip
+    """-> (nomi delle macro che i file del chip, e i loro `include`, controllano con `ifdef, `ifndef o `elsif e il cui
+    stato all'inizio del chip conta; [(guardia, macro, definita)] per le macro della forma (a) dentro un header con la
+    guardia (b); nomi tolti con `undef). Un banco che ne definisce una con `+define+` o in un file prima del chip
     cambierebbe il chip e non il guscio (revisore esterno del giro 18, MEDIO: con `+define+LUNGO` il banco dopo il chip
     faceva 20 cicli, dopo il guscio 5): il guscio le controlla tutte. Solo due forme, provate, non si controllano
     (giro 20, la strada "solo le forme già provate" dopo un ALTO del giro 20 sulla prova con -D del giro 19, che lasciava
@@ -441,18 +442,19 @@ def macro_controllate(file_v, pre):
     (b) la guardia che copre tutto un header (`ifndef X / `define X ... `endif fino alla fine del file).
     I file si leggono nell'ordine di Verilator, seguendo gli `include (anche quelli dentro un ramo che non si prende:
     più macro, mai meno). Se un `include non si trova da qui, o Verilator legge un file che qui non si è letto, non si
-    toglie niente: si controllano tutte le macro provate in tutti i file letti da Verilator, meno le guardie (b)."""
+    toglie la forma (a): si controllano tutte le macro provate in tutti i file letti da Verilator, meno le guardie (b)."""
     cartelle = sorted({os.path.dirname(os.path.abspath(x)) for x in file_v})
-    stato, letti, guardie, provate, legami = {}, set(), set(), set(), {}
+    stato, letti, guardie, provate, legami, tolte = {}, set(), set(), set(), {}, set()
 
     class NonSeguito(Exception):
         pass
 
     def trova(nome, da):
-        # come Verilator: prima le cartelle -I in ordine, poi quella del file; se due file diversi hanno quel nome non
-        # si sa quale legge il banco, e non si toglie niente (revisore gstack del giro 21, BASSO)
+        # come Verilator: le cartelle -I in ordine (non quella del file né quella di lavoro: revisore gstack del giro
+        # 22, BASSO); se due file diversi hanno quel nome lì non si sa quale legge il banco, e la forma (a) non vale
+        # (revisore gstack del giro 21, BASSO)
         trovati = []
-        for c in [*cartelle, os.path.dirname(os.path.abspath(da)), os.getcwd()]:
+        for c in cartelle:
             q = os.path.abspath(os.path.join(c, nome))
             if os.path.isfile(q) and q not in trovati:
                 trovati.append(q)
@@ -487,6 +489,8 @@ def macro_controllate(file_v, pre):
                 fondo = max(fondo - 1, 0)
             elif d in ('define', 'undef'):
                 n = re.match(rf'[ \t]*({NOME_MACRO})', t[pos:fine_riga])
+                if n and d == 'undef':
+                    tolte.add(n.group(1))
                 if n and base + fondo == 0:
                     stato.setdefault(n.group(1), 'fissata')
                     for x in sopra:     # lo stato dopo l'header, se il banco l'ha già letto (vedi testo_sv)
@@ -518,7 +522,7 @@ def macro_controllate(file_v, pre):
             raise NonSeguito('file letti da Verilator e non qui')
         fissate = {n for n, k in stato.items() if k == 'fissata'} & provate
         return (sorted(n for n, k in stato.items() if k == 'controllata' and n not in guardie),
-                sorted((g, n, v) for g, m in legami.items() for n, v in m.items() if n in fissate))
+                sorted((g, n, v) for g, m in legami.items() for n, v in m.items() if n in fissate), sorted(tolte))
     except NonSeguito:
         prove, guardie = set(), set()
         for f in dict.fromkeys(da_verilator + [os.path.abspath(x) for x in file_v]):
@@ -526,12 +530,14 @@ def macro_controllate(file_v, pre):
             guardie.add(g)
             for c in CONTROLLO.finditer(t):
                 prove.update(re.findall(NOME_MACRO, c.group(2)))
-        return sorted(prove - guardie), []
+            tolte.update(re.findall(rf'`undef[ \t]+({NOME_MACRO})', t))
+        return sorted(prove - guardie), [], sorted(tolte)
 
 
 def direttive_da_verilog(file_v, top=None):
     """-> (righe da mettere in testa al guscio, righe da mettere dopo il modulo del guscio, righe da mettere dentro,
-    [(macro controllata dal chip, definita in genera.py)] (vedi macro_controllate), {macro di Verilator: corpo}). Le
+    [(macro controllata dal chip, definita in genera.py)] (vedi macro_controllate), {macro di Verilator: corpo},
+    [(guardia, macro, definita)] (vedi macro_controllate)). Le
     direttive e i
     `define` di un file valgono anche per i file compilati dopo (IEEE 1800 §22.5.1, §22.7): un banco senza `timescale`
     dopo il chip prende quello del chip, un `ifdef del banco vede le macro del chip. Il guscio le ripete, nello stesso
@@ -601,8 +607,21 @@ def direttive_da_verilog(file_v, top=None):
     definite = [m for m in macro(fine) if m not in gia]
     di_verilator = {m.group(1): m.group(2).strip() for m in
                     re.finditer(r'^`define[ \t]+([A-Za-z_][A-Za-z0-9_$]*)([^\n]*)', base, re.M)}
-    nomi, legami = macro_controllate(file_v, pre)
+    nomi, legami, tolte = macro_controllate(file_v, pre)
     controllate = [(n, n in di_verilator) for n in nomi]
+    # un `undef del chip vale anche per i file dopo: se toglie una macro che il banco aveva già definito (provato con
+    # -D), il guscio la toglie anche lui dopo il modulo, prima dei `define (revisore esterno del giro 22, BASSO: il
+    # banco dopo il chip vedeva PIU non definita, dopo il guscio definita)
+    alla_fine = {m.group(1) for m in re.finditer(rf'^`define[ \t]+({NOME_MACRO})', fine, re.M)}
+    for n in tolte:
+        if n in alla_fine:
+            continue
+        try:
+            con = pre('--dump-defines', f'-D{n}', *file_v)
+        except ErroreGuscio:     # con la macro definita il chip non passa il preprocessore: la si toglie lo stesso
+            con = ''
+        if not re.search(rf'^`define[ \t]+{re.escape(n)}\b', con, re.M):
+            definite.insert(0, f'`undef {n}')
     return prima, righe + definite, dentro, controllate, di_verilator, legami
 
 
@@ -861,7 +880,7 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
            ''.join(f'; ATTENZIONE: {m}' for m in case_tenuti),
            f'confronto con Verilator a ingressi a caso: {esito_confronto}',
            ('direttive e `define del file del chip ripetuti nel guscio: ' +
-            (f'in testa {"; ".join(direttive[0]) or "niente"}, {len(direttive[1])} righe dopo il modulo, {" ".join(direttive[2]) or "niente"} dentro il modulo; macro controllate dal chip con `ifdef, il guscio si ferma se il banco le cambia: {", ".join(n for n, _c in direttive[3]) or "nessuna"}' if direttive is not None else
+            (f'in testa {"; ".join(direttive[0]) or "niente"}, {len(direttive[1])} righe dopo il modulo, {" ".join(direttive[2]) or "niente"} dentro il modulo; macro controllate dal chip con `ifdef, il guscio si ferma se il banco le cambia: {", ".join(n for n, _c in direttive[3]) or "nessuna"}; macro degli header controllate se il banco ha già letto l\'header: {", ".join(f"{n} ({g})" for g, n, _v in direttive[5]) or "nessuna"}' if direttive is not None else
              'non letti, senza --verilog')),
            f'larghezze: {sorted({w for _n, w, _x in ingressi} | {u[1] for u in uscite})}',
            f'file .fnxm {fnxm}, sha256 {sha}']

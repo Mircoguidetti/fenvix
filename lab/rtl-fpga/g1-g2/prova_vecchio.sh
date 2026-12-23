@@ -60,7 +60,8 @@
 #    +define+PASSO=8'h05, e con +define+FPGA +define+USA_DSP, il chip cambia e il guscio non si deve costruire (giro 20).
 #    chip/macro_corpo.v (`ifdef GRANDE dentro il corpo di un `define) con +define+GRANDE, e chip/macro_header con
 #    banco/prima_macro_header_tolta.sv compilato prima (include l'header e toglie MH_VELOCE): il chip cambia e il guscio
-#    non si deve costruire (giro 21).
+#    non si deve costruire (giro 21). chip/macro_tolta.v (`undef alla fine) dopo banco/prima_macro_tolta.sv, con
+#    banco/tb_macro_tolta.sv: chip e guscio devono dare "MT_PIU non definita" (giro 22).
 # 9) chip/bit_fuori.v (bit di un vettore letto e scritto con un indice che può uscire) e chip/unico.sv (`unique case`):
 #    il convertitore non dice niente, genera.py si deve fermare lo stesso (dall'albero di Verilator). chip/bit_dentro.v
 #    (indici variabili che non possono uscire) con banco/tb_bit.sv: genera.py non si ferma, gus uguale a rtl.
@@ -218,6 +219,17 @@ rc_mht_rtl=$?
 # shellcheck disable=SC2046
 $VL -I"$MH" -Mdir "$LAV/obj-macro_header-gus-tolta" "$PRE" "$QUI/banco/tb_macro_header.sv" $(gus gen-macro_header mh) \
   > "$LAV/costruisci-macro_header-gus-tolta.log" 2>&1; rc_mht_gus=$?
+# un `undef alla fine del file del chip: con un file prima che definisce la stessa macro, il banco dopo deve vederla
+# non definita anche con il guscio
+"$PY" -I "$QUI/genera.py" --top mt --verilog "$QUI/chip/macro_tolta.v" -o "$LAV/gen-macro_tolta" > "$LAV/genera-macro_tolta.log" 2>&1 \
+  || { cat "$LAV/genera-macro_tolta.log"; exit 1; }
+$VL -Mdir "$LAV/obj-macro_tolta-rtl" "$QUI/banco/prima_macro_tolta.sv" "$QUI/chip/macro_tolta.v" "$QUI/banco/tb_macro_tolta.sv" \
+  > "$LAV/costruisci-macro_tolta-rtl.log" 2>&1 && "$LAV/obj-macro_tolta-rtl/Vtb" > "$LAV/corsa-macro_tolta-rtl.log" 2>&1
+rc_mtl_rtl=$?
+# shellcheck disable=SC2046
+$VL -Mdir "$LAV/obj-macro_tolta-gus" "$QUI/banco/prima_macro_tolta.sv" $(gus gen-macro_tolta mt) "$QUI/banco/tb_macro_tolta.sv" \
+  > "$LAV/costruisci-macro_tolta-gus.log" 2>&1 && "$LAV/obj-macro_tolta-gus/Vtb" > "$LAV/corsa-macro_tolta-gus.log" 2>&1
+rc_mtl_gus=$?
 # con +define+LUNGO: il chip fa 20 cicli, il guscio (fatto senza LUNGO) non si deve costruire, con il nome della macro
 $VL +define+LUNGO -Mdir "$LAV/obj-macro_banco-rtl-lungo" "$QUI/chip/macro_banco.v" "$QUI/banco/tb_macro_banco.sv" \
   > "$LAV/costruisci-macro_banco-rtl-lungo.log" 2>&1 && "$LAV/obj-macro_banco-rtl-lungo/Vtb" > "$LAV/corsa-macro_banco-rtl-lungo.log" 2>&1
@@ -274,6 +286,7 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
   echo "macro_banco con +define+LUNGO: chip uscita $rc_mb_rtl, $(grep -m1 -o 'tb_mb: .*' "$LAV/corsa-macro_banco-rtl-lungo.log"); guscio costruito uscita $rc_mb_gus, $(grep -m1 -o 'FNX_GUSCIO_FERMO_[A-Za-z_]*' "$LAV/costruisci-macro_banco-gus-lungo.log")"
   echo "macro_header (banco prima, stesso header): chip uscita $rc_mh_rtl, $(grep -m1 -o 'tb_mh: .*' "$LAV/corsa-macro_header-rtl.log"); guscio uscita $rc_mh_gus, $(grep -m1 -o 'tb_mh: .*' "$LAV/corsa-macro_header-gus.log")"
   echo "macro_header con l'header già letto e MH_VELOCE tolta: chip uscita $rc_mht_rtl, $(grep -m1 -o 'tb_mh: .*' "$LAV/corsa-macro_header-rtl-tolta.log"); guscio costruito uscita $rc_mht_gus, $(grep -m1 -o 'FNX_GUSCIO_FERMO_[A-Za-z_]*' "$LAV/costruisci-macro_header-gus-tolta.log")"
+  echo "macro_tolta (file prima con la stessa macro): chip uscita $rc_mtl_rtl, $(grep -m1 -o 'tb_mt: .*' "$LAV/corsa-macro_tolta-rtl.log"); guscio uscita $rc_mtl_gus, $(grep -m1 -o 'tb_mt: .*' "$LAV/corsa-macro_tolta-gus.log")"
   for n in macro_serie macro_dentro macro_corpo; do
     echo "$n con i define: chip uscita $(eval echo \$rc_cd_${n}_rtl), $(grep -m1 -o 'tb_[a-z]*: .*' "$LAV/corsa-$n-rtl-def.log"); guscio costruito uscita $(eval echo \$rc_cd_${n}_gus), $(grep -m1 -o 'FNX_GUSCIO_FERMO_[A-Za-z_]*' "$LAV/costruisci-$n-gus-def.log")"
   done
@@ -348,6 +361,8 @@ grep -q "niente che vada diverso" "$LAV/gen-bit_dentro/guscio_bd.txt" || esito=1
   && grep -q 'FNX_GUSCIO_FERMO_la_macro_GRANDE_e_definita' "$LAV/costruisci-macro_corpo-gus-def.log" || esito=1
 [ "$rc_mht_rtl" -eq 0 ] && grep -q 'tb_mh: 5 cicli, q 52' "$LAV/corsa-macro_header-rtl-tolta.log" && [ "$rc_mht_gus" -ne 0 ] \
   && grep -q 'FNX_GUSCIO_FERMO_la_guardia_CFG_MH_VH_e_definita_ma_la_macro_MH_VELOCE' "$LAV/costruisci-macro_header-gus-tolta.log" || esito=1
+[ "$rc_mtl_rtl" -eq 0 ] && [ "$rc_mtl_gus" -eq 0 ] && grep -q 'tb_mt: q 41, MT_PIU non definita' "$LAV/corsa-macro_tolta-rtl.log" \
+  && grep -q 'tb_mt: q 41, MT_PIU non definita' "$LAV/corsa-macro_tolta-gus.log" || esito=1
 [ "$rc_mb_rtl" -eq 0 ] && grep -q 'tb_mb: 20 cicli, q 41' "$LAV/corsa-macro_banco-rtl-lungo.log" || esito=1
 [ "$rc_mb_gus" -ne 0 ] && grep -q 'FNX_GUSCIO_FERMO_la_macro_LUNGO_e_definita_nel_banco' "$LAV/costruisci-macro_banco-gus-lungo.log" || esito=1
 [ "$rc_ai" -ne 0 ] && grep -q 'in un attributo che viene da un include o da una macro' "$LAV/genera-attributo_include.log" || esito=1
