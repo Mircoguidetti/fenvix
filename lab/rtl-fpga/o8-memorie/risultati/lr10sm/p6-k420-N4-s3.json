@@ -1,0 +1,38 @@
+{
+ "nome": "p6-k420-N4-s3",
+ "N": 4,
+ "k": 420,
+ "seme": 3,
+ "fpga": 6,
+ "F": 1,
+ "NX": 21,
+ "NY": 20,
+ "W": 32768,
+ "vcpl": 2480,
+ "vcpl_fpga": [
+  2480
+ ],
+ "secondi": 125.9,
+ "memorie": 1239,
+ "core_con_memoria_fpga": [
+  105
+ ],
+ "parole_memoria_max": 25336,
+ "istruzioni": 552890,
+ "parole_programma_max": 1520,
+ "lld_lst": 7065,
+ "lld_lst_max": 190,
+ "send": 18184,
+ "xsend_max": 16,
+ "core_usati": 420,
+ "parole_programma_max_mem": 1513,
+ "registri_max": 561,
+ "pipeline_max": 537,
+ "rete_max": 68,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  17878
+ ],
+ "picco_mib": 6890
+}

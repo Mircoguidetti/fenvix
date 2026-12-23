@@ -1,0 +1,38 @@
+{
+ "nome": "p3-k400-N2-s1",
+ "N": 2,
+ "k": 400,
+ "seme": 1,
+ "fpga": 3,
+ "F": 1,
+ "NX": 20,
+ "NY": 20,
+ "W": 32768,
+ "vcpl": 2354,
+ "vcpl_fpga": [
+  2354
+ ],
+ "secondi": 135.7,
+ "memorie": 1185,
+ "core_con_memoria_fpga": [
+  126
+ ],
+ "parole_memoria_max": 25098,
+ "istruzioni": 539317,
+ "parole_programma_max": 1541,
+ "lld_lst": 6525,
+ "lld_lst_max": 172,
+ "send": 17206,
+ "xsend_max": 14,
+ "core_usati": 400,
+ "parole_programma_max_mem": 1525,
+ "registri_max": 580,
+ "pipeline_max": 532,
+ "rete_max": 73,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  17206
+ ],
+ "picco_mib": 6438
+}

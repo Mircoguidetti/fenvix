@@ -1,0 +1,38 @@
+{
+ "nome": "p5-k420-N4-s1",
+ "N": 4,
+ "k": 420,
+ "seme": 1,
+ "fpga": 5,
+ "F": 1,
+ "NX": 21,
+ "NY": 20,
+ "W": 32768,
+ "vcpl": 2710,
+ "vcpl_fpga": [
+  2710
+ ],
+ "secondi": 89.1,
+ "memorie": 1238,
+ "core_con_memoria_fpga": [
+  105
+ ],
+ "parole_memoria_max": 24764,
+ "istruzioni": 422728,
+ "parole_programma_max": 1201,
+ "lld_lst": 11287,
+ "lld_lst_max": 197,
+ "send": 21021,
+ "xsend_max": 33,
+ "core_usati": 420,
+ "parole_programma_max_mem": 1124,
+ "registri_max": 452,
+ "pipeline_max": 433,
+ "rete_max": 80,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  15818
+ ],
+ "picco_mib": 5052
+}

@@ -1,46 +1,51 @@
 # Risultati di O8 (A1): le memorie solo in 1 core su N (22/12/2026)
 
-**Cosa vendiamo e a chi** (`../PIANO-v4.md` r. 36-38): ore di simulazione RTL più veloci di Verilator, dentro la CI, a
+**Cosa vendiamo e a chi** (`../PIANO-v4.md` r. 40-42): ore di simulazione RTL più veloci di Verilator, dentro la CI, a
 startup di chip. Qui non ci sono numeri di mercato. Piano: `PIANO-O8.md`. Programmi e uscite: `lab/rtl-fpga/o8-memorie/`
 (`esegui.sh` rifà tutto). Costo 0 €. Nessun file di compilatore, motore, ISA o RTL è stato cambiato.
 
 ## Cosa ha verificato / cosa NON ha verificato
 
-- **MISURATO:** il VCPL di 149 compilazioni, con le memorie dove le mette il compilatore di oggi oppure solo in 1 core
-  su 2, 4 o 8, su tre chip: Gemmini 16×16, Rocket a 64 core su 8 FPGA e **lr10 vero** (2 delle sue 8 FPGA, la 4 e la 7).
-  Che i programmi con O8 di Gemmini e del 64 core sono giusti (§5). Registri, istruzioni e core usati.
-- **STIMATO:** la velocità (formula di `../fase2/NUMERI.md` §1, con 250 MHz e t_x 0, 2 e 10 µs: nessuno dei due è misurato
-  su 8 FPGA); i core per FPGA (URAM, BRAM e LUT divisi per quello che usa un core; le LUT vengono da Yosys, non da Vivado).
-- **RIPORTATO** da `lab/rtl-fpga/lr10-fnxir/` (altro lavoro, ancora in corso): il modo di convertire e dividere lr10, usato qui
-  com'è (stesso sha256, `7a69877a…`; la FPGA 1 a 320 core ridà il loro VCPL, 2.255), e il VCPL della FPGA 0.
+- **MISURATO:** il VCPL di 209 compilazioni, con le memorie dove le mette il compilatore di oggi oppure solo in 1 core
+  su 2, 4 o 8, su tre chip: Gemmini 16×16, Rocket a 64 core su 8 FPGA e **lr10 vero** (tutte le 8 FPGA della versione senza
+  lo stato morto; le FPGA 4 e 7 di quella intera). Che i programmi con O8 di Gemmini e del 64 core sono giusti (§5).
+  Registri, istruzioni e core usati.
+- **STIMATO:** la velocità (formula di `../fase2/NUMERI.md` §1, con 250 MHz e t_x da 0 a 10 µs: nessuno dei due è misurato
+  su 8 FPGA; 2,74-6,38 µs è la stima per lr10 di `../lr10-fnxir/RISULTATI-LR10.md` §4); i core per FPGA (URAM, BRAM e LUT
+  divisi per quello che usa un core; le LUT vengono da Yosys, non da Vivado).
+- **RIPORTATO** da `../lr10-fnxir/RISULTATI-LR10.md` (altro lavoro di stasera): il modo di convertire e dividere lr10 e di togliere lo
+  stato morto, usati qui com'è, e i VCPL di lr10 senza O8 a 266 e 320 core (tre FPGA rifatte qui: 1, 5 e 6, stessi numeri).
 - **NON verificato, e perché:** i core per FPGA della sintesi vera (serve Vivado, fase 3); il VCPL con il compilatore
-  dell'ISA v4 (non esiste ancora: questi sono programmi ISA v1, come i numeri di N4); il programma di lr10 contro
+  dell'ISA v4 (non esiste ancora: questi sono programmi ISA v1, come i numeri di N4); i programmi di lr10 contro
   l'interprete (si compila una FPGA alla volta, quindi non c'è un programma intero da correre: su lr10 si controlla solo
-  che `LLD` e `LST` stiano nei core giusti); le FPGA 0, 2, 3, 5 e 6 di lr10 con O8.
+  che `LLD` e `LST` stiano nei core giusti); lr10 con altri semi della divisione fra FPGA (un seme solo).
 - **Accanto al confronto va detto:** Gemmini a 80 core **non passa le regole di oggi sui registri** (1.792 per i calcoli,
   256 per la rete, `compila_v2.py`), e non le passa già senza O8 (§4).
 
 ## In breve
 
-1. **Mettere le memorie in 1 core su N non costa quasi niente.** A pari core il VCPL cambia fra −0,3% e +1,8% (mediana, stesso
-   seme), con N 2, 4 e 8, su tutti e tre i chip. **La domanda di A1 ha risposta: del guadagno di core di O8 (da 266 a 420)
-   il VCPL se ne mangia al più il 2%.**
-2. **Ma il 58% di core in più non è il 58% di velocità.** Su lr10 vero, passando da 266 a 420 core, una FPGA va **1,21-1,24 volte**
-   più veloce; dal tetto di 320 a 504, 1,10-1,28. Il motivo: da circa 400 core per FPGA in su il VCPL di lr10 non scende più
-   (fra 2.304 e 2.451 in tutte le corse a 420 e a 504 core). Cosa lo ferma lì non è stato cercato: è la prossima misura utile
-   se si vuole velocità dai core in più.
-3. **Il core di oggi non arriva a 420 core con O8 da solo:** finiscono prima le LUT (STIMATO, Yosys). Si arriva a 331 / 398
-   riducendo il buffer degli `XSEND` da 4.096 a 512 voci (il core v4 lo fa già), e a 420 / 504 solo snellendo anche
-   la logica del core (§3). Con 331 core lr10 va 1,12 volte più veloce.
-4. **Raccomandazione: tenere O8, con N = 4.** N 2, 4 e 8 sono uguali nel VCPL; N 4 dà gli stessi core di N 8 finché i BRAM
-   sono 4 per core, e lascia più spazio ai registri di rete (N 8 arriva a 247 su 256 in Gemmini). N 2 è il piano B, già
-   provato: 400 / 480 core, stessa velocità entro il rumore. **N lo decide Mirco.**
+1. **Mettere le memorie in 1 core su N costa poco o niente.** A pari core il VCPL cambia in mediana fra −0,3% e +1,8% (stesso
+   seme, §1), con N 2, 4 e 8, su tutti e tre i chip; confrontando le mediane fra loro fino a +2,5%. Il caso peggiore è un seme di
+   Gemmini a +8,5%, che si evita provando 2-3 semi.
+2. **Ma il 58% di core in più dà poca velocità in più.** Su lr10 intero, da 266 a 420 core per FPGA la macchina va **1,08-1,12 volte** più
+   veloce; a 331 core, meno core, va uguale o meglio: **1,09-1,16** (STIMATO, con i t_x stimati per lr10; con t_x 0, il limite alto,
+   1,13-1,15 e 1,14-1,20). Dal tetto di 320 a 504 core non cambia niente (1,01).
+3. **Il motivo più probabile:** in ogni FPGA c'è una fila di 90-99 istruzioni che si aspettano una con l'altra, 1.260-1.386 cicli che nessun numero di
+   core toglie (MISURATO, §2); da circa 390 core in su pesa più del lavoro da dividere. **La soluzione è un lavoro già fatto in parte:** la
+   corsia (`../corsia-calendario/`), che accorcia l'attesa fra due istruzioni in fila. Va provata su lr10 insieme a O8.
+4. **Il core di oggi non arriva a 420 core con O8 da solo** (STIMATO, §3): con programma e dati nelle URAM e il buffer degli `XSEND` da 512
+   voci si arriva a **331 / 398**. Per lr10 basta così: gli altri core oggi non servono alla velocità.
+5. **Raccomandazione: tenere O8, con N = 4, e non spendere giorni per passare da 331 a 420 core** finché la fila di istruzioni non è più corta.
+   O8 serve comunque: senza, i core sono al più 266 / 320, e ogni core in più vale per chip più grandi e per più copie insieme.
+   N 4 non dà mai meno core di N 2 o di N 8, e nel VCPL costa come loro; N 2 è il piano B, provato anche su lr10. Attenzione: sul 64
+   core a k 100 N 4 supera i 256 registri di rete in un seme su 3 (289); il rimedio è al §4. **N lo decide Mirco.**
 
 ## 1. Quanto cresce il VCPL a pari core (MISURATO)
 
 Mediane, minimo e massimo sui semi di KaHyPar. "Costo" confronta la stessa divisione di partenza, seme per seme (mediana;
 fra parentesi minimo e massimo). *Questo confronto a coppie è stato aggiunto dopo aver visto i primi numeri; la regola
-scritta prima (differenza fra mediane sotto la variazione fra i semi = "non distinguibile") dà la stessa risposta.*
+scritta prima (differenza fra mediane sotto la variazione fra i semi = "non distinguibile") dà "non distinguibile" su Gemmini e
+64 core; su lr10, FPGA 4, la differenza si distingue ma è piccola: +17 cicli (N 4) e +13 (N 8) contro 8 di variazione, cioè +0,7% e +0,5%.*
 
 | Chip e core per FPGA | semi | senza O8 | N 2 | N 4 | N 8 |
 | --- | --- | --- | --- | --- | --- |
@@ -52,6 +57,8 @@ scritta prima (differenza fra mediane sotto la variazione fra i semi = "non dist
 | 64 core, k 256 | 3 (N 2: 1) | 3.044 (2.927-3.148) | 2.979, costo +1,8% | 3.000, costo +1,1% (−1,4..+2,8) | 3.020, costo +0,5% (−0,8..+1,4) |
 | **lr10, FPGA 4, k 320** | 3 | 2.586 (2.585-2.593) | | 2.603, costo +0,4% (−0,2..+0,9) | 2.599, costo +0,5% (−0,5..+0,5) |
 | **lr10, FPGA 7, k 320** | 1 | 2.958 | | 2.964, costo +0,2% | |
+| **lr10 senza stato morto, FPGA 5, k 331** | 3 | 2.602 (2.570-2.852) | 2.603, costo +0,1% (−0,3..+1,3) | 2.570, costo −0,3% (−1,3..0,0) | |
+| **lr10 senza stato morto, FPGA 5, k 420** | 3 | 2.665 (2.535-2.682) | | 2.676, costo +1,0% (+0,4..+1,9) | 2.714, costo +1,2% (1 seme) |
 
 **Le 4 compilazioni previste da N4, seme 1, contro i numeri di allora:** 64 core k 256: 2.927 → N 4 2.958 (+1,1%), N 8 2.942
 (+0,5%). Gemmini k 80: 3.969 → N 4 3.963 (−0,2%), N 8 3.961 (−0,2%). Lo strumento, senza O8, ridà 2.927 e 3.969 e mette tutte
@@ -62,7 +69,37 @@ di macchina: provare 2-3 semi e tenere il migliore.
 
 ## 2. Quanto si va più veloci con i core in più
 
-### lr10 vero (MISURATO il VCPL, STIMATA la velocità)
+### lr10 intero, 8 FPGA, senza lo stato morto (MISURATO il VCPL, STIMATA la velocità)
+
+| Core per FPGA | N | VCPL della macchina: seme 1 / mediana / seme migliore | velocità contro 266, t_x 2,74 µs | t_x 6,38 µs | t_x 0 |
+| --- | --- | --- | --- | --- | --- |
+| 266 (prudente) | senza O8 | 3.074 / 3.074 / 2.929 | 1 | 1 | 1 |
+| **331** (§3) | 4 | 2.570 / 2.570 / 2.568 | **1,11-1,16** | 1,09-1,12 | 1,14-1,20 |
+| 400 | 2 | 2.407 / 2.770 / 2.407 | 1,09-1,22 | 1,07-1,17 | 1,11-1,28 |
+| **420** | 4 | 2.710 / 2.676 / 2.584 | **1,11-1,12** | 1,08-1,09 | 1,13-1,15 |
+| 320 (tetto) | senza O8 | 2.607 | 1,10-1,14 | 1,08-1,11 | 1,12-1,18 |
+| 504 (tetto) | 4 | 2.583 | contro 320: 1,01 | 1,01 | 1,01 |
+
+VCPL di ogni FPGA (seme 1, da 0 a 7): 266 senza O8: 2.796 2.813 2.437 2.801 2.779 2.823 **3.074** 2.811 (RIPORTATO); 331 N 4: 2.517 2.514 2.550 2.540
+2.510 **2.570** 2.556 2.534; 420 N 4: 2.431 2.369 2.188 2.300 2.353 **2.710** 2.691 2.283; 504 N 4: **2.583** 2.335 1.945 2.257 2.320 2.522 2.285 2.355.
+Altri semi (2 e 3) solo sulle FPGA 5 e 6, le più lente, a 266, 331, 400 (la 5) e 420 core.
+
+**Una FPGA media guadagna di più della macchina** (la mediana delle 8 va da 2.806 a 2.361, 1,19 con t_x 0), ma la macchina aspetta la più lenta, e a
+420 core è la 5 (o la 6): quella che riceve più parole dalle altre. Fra N 2 a 400 e N 4 a 420 non si distingue: la FPGA 5 da sola, cambiando
+solo seme, va da 2.382 a 2.788.
+
+**Perché i core in più servono poco (fila MISURATA, `risultati/minimo-lr10sm.txt`; che sia lei il freno è STIMATO).** In ogni FPGA c'è una fila di 90 istruzioni (99 nella FPGA 5) in cui ognuna aspetta
+il risultato di quella prima, e ogni attesa dura 14 cicli: 1.260-1.386 cicli, senza contare i viaggi fra core. Il lavoro invece si divide: circa
+487.000 istruzioni per FPGA sono 1.833 per core a 266 core, 1.473 a 331, 1.161 a 420. Da circa 390 core in su la fila
+pesa più del lavoro (nella FPGA 5, che ha 361.000 istruzioni e la fila più lunga, già da 260). Il VCPL resta circa il doppio della fila: il resto sono i viaggi
+fra core e le attese, che qui non sono stati separati.
+
+"Stato morto" sono i registri che nessuna uscita del chip legge
+(`../lr10-fnxir/RISULTATI-LR10.md` §3); senza toglierli lr10 non arriva all'obiettivo, con o senza O8. Margine sul traguardo (clock × (35,96 µs − t_x) /
+VCPL, sopra 1 si arriva a 3 volte Verilator): 2,9-3,2 a 331 core e 2,7-3,1 a 420,
+contro 2,4-2,7 a 266 senza O8 (RIPORTATO quest'ultimo; STIMATI).
+
+### Due FPGA di lr10 com'è, con più semi
 
 | FPGA di lr10 | core senza → con O8 | N | VCPL senza → con (mediane) | velocità, t_x 0 | t_x 2 µs | t_x 10 µs |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -70,13 +107,11 @@ di macchina: provare 2-3 semi e tenere il migliore.
 | 4 (3 semi) | 266 → 420 | 8 | 2.844 → 2.369 | 1,20 | 1,17 | 1,10 |
 | 4 (3 semi; N 8: 1) | 320 → 504 (tetto) | 4 / 8 | 2.586 → 2.359 / 2.364 | **1,10** / 1,09 | 1,08 | 1,05 |
 | 4 (331: 1 seme) | 266 → 331 (LUT del core di oggi, §3) | 4 | 2.844 → 2.550 | 1,12 | 1,10 | 1,06 |
-| 7 (3 semi) | 266 → 420 | 4 | 2.923 → 2.364 | **1,24** | 1,19 | 1,11 |
+| 7 (3 semi) | 266 → 420 | 4 | 2.923 → 2.364 | **1,24** | 1,20 | 1,11 |
 | 7 (1 seme) | 320 → 504 | 4 | 2.958 → 2.316 | **1,28** | 1,23 | 1,13 |
 
-- Vale per una FPGA alla volta. La velocità della macchina è quella della FPGA più lenta: **oggi è la FPGA 0, con VCPL
-  31.918 a 320 core (RIPORTATO, `lr10-fnxir/risultati/compila-10x10-intero-k320.txt`)**, perché riceve quasi tutto lo
-  scambio. Finché resta così, i core in più non danno velocità su lr10 intero: prima va corretta quella (il lavoro è
-  già in corso, in `lr10-fnxir`). Le altre FPGA misurate da loro e qui stanno fra 2.255 e 3.238.
+- Questa tabella è della versione **intera** di lr10, FPGA 4 e 7 soltanto, e serve per la variazione fra i semi: la sua FPGA 0 ha un
+  VCPL di 31.918 per due contatori di debug, e ferma tutto (RIPORTATO). La versione giusta è quella della tabella sopra.
 - I numeri sono senza lo spostamento di alberi (−2,5% di VCPL sulla FPGA 1, RIPORTATO): è lo stesso per tutte le forme.
 
 ### Rocket a 64 core con il carico che si stimava per lr10 (MISURATO il VCPL, STIMATA la velocità)
@@ -95,8 +130,8 @@ grande il doppio di lr10, non per lr10.
 | | 480 (k 144) | 2 | 4.823 (4.049-4.979) | 1,18 | 1,16 | 1,12 |
 | | 504 (k 151) | 4 | 4.037 (3.915-4.302) | 1,41 | 1,36 | 1,25 |
 | | 504 (k 151) | 8 | 4.013 (3.823-4.309) | 1,42 | 1,37 | 1,26 |
-| LUT di oggi (§3) | 331 (k 100), prudente | 4 | 5.681 (5.335-5.819) | 1,07 | 1,06 | 1,05 |
-| | 398 (k 120), tetto | 4 | 4.912 (4.791-5.164) | 1,16 | 1,14 | 1,11 |
+| LUT di oggi (§3) | 331 (k 100), prudente | 4 | 5.681 (5.335-5.819) | 1,07 | 1,07 | 1,05 |
+| | 398 (k 120), tetto | 4 | 4.912 (4.791-5.164) | 1,16 | 1,14 | 1,10 |
 
 Il rumore qui è grande: fra k 80 e k 96 i semi cambiano il VCPL del 6-15%, e quasi tutto dipende da una FPGA (la 3).
 Se fosse veloce come la seconda più lenta, i guadagni sarebbero 1,25-1,26 nel caso prudente e 1,12-1,14 nel tetto (t_x 0).
@@ -104,32 +139,36 @@ Se fosse veloce come la seconda più lenta, i guadagni sarebbero 1,25-1,26 nel c
 ### I due chip di prova così come sono
 
 - **Una copia di Gemmini non va più veloce** con più core: VCPL migliore 3.423 entro 266 core, 3.420 entro 420. Ma **ne stanno
-  5 invece di 3** in una FPGA (6 invece di 4 nel tetto): più simulazioni insieme allo stesso prezzo. STIMATO (420 / 80).
+  5 invece di 3** in una FPGA (6 invece di 4 nel tetto): più simulazioni insieme allo stesso prezzo. STIMATO (420 / 80). A 331 / 398 core (§3) sono 4 e 4: una in più
+  solo nel caso prudente.
 - **64 core:** da 256 a 420 core per FPGA il VCPL scende del 6% (3.044 → 2.865, un seme solo a 420: dentro il rumore).
 
-## 3. Il tetto dei core per FPGA: con il core di oggi finiscono prima le LUT (STIMATO)
+## 3. Il tetto dei core per FPGA: O8 da solo non basta (STIMATO)
 
-N4 contava URAM e BRAM, non le LUT: il core allora non c'era. Il core di oggi (`lab/rtl-fpga/fase3/aws/risultati/stima-yosys.txt`,
-Yosys) usa 2.288 LUT di logica, circa 180 di rete, e 3.045 LUT come memoria, di cui 2.560 sono il buffer degli `XSEND`
-(4.096 × 32 bit). Prudente / tetto, minimo fra URAM, BRAM, LUT come memoria e LUT in tutto:
+N4 contava URAM e BRAM con 4 BRAM per core, perché il core allora non c'era. Il core di oggi (`lab/rtl-fpga/fase3/aws/risultati/stima-yosys.txt`,
+Yosys) usa 20 BRAM (programma e dati sono lì), 2.288 LUT di logica, circa 180 di rete, e 3.045 LUT come memoria, di cui 2.560 sono il
+buffer degli `XSEND` (4.096 × 32 bit). Prudente / tetto, minimo fra URAM, BRAM, LUT come memoria e LUT in tutto:
 
 | Core | senza O8 | N 2 | N 4 | N 8 | chi finisce prima (N 4) |
 | --- | --- | --- | --- | --- | --- |
-| di oggi | 164 / 197 | 164 / 197 | 164 / 197 | 164 / 197 | LUT come memoria |
-| buffer `XSEND` da 4.096 in BRAM | 210 / 252 | 210 / 252 | 210 / 252 | 210 / 252 | BRAM |
-| **buffer `XSEND` da 512 voci** | 266 / 320 | **331 / 398** | **331 / 398** | **331 / 398** | LUT in tutto |
-| buffer da 512 e logica come Manticore (545 LUT) | 266 / 320 | 400 / 480 | **420 / 504** | **420 / 504** | BRAM (N 2: URAM) |
+| di oggi (20 BRAM) | 84 / 100 | 84 / 100 | 84 / 100 | 84 / 100 | BRAM |
+| 1. programma e dati nelle URAM (4 BRAM) | 164 / 197 | 164 / 197 | 164 / 197 | 164 / 197 | LUT come memoria |
+| **2. e buffer `XSEND` da 512 voci** | 266 / 320 | **331 / 398** | **331 / 398** | **331 / 398** | LUT in tutto |
+| 3a. e logica come Manticore (545 LUT) | 266 / 320 | 400 / 480 | **420 / 504** | **420 / 504** | BRAM (N 2: URAM) |
+| 3b. come 3a, con la cassetta del v4 (4,5 BRAM) | 266 / 320 | 373 / 448 | 373 / 448 | 373 / 448 | BRAM |
+| 3c. come 3b, con la coda `XSEND` in BRAM (5 BRAM) | 266 / 320 | 336 / 403 | 336 / 403 | 336 / 403 | BRAM |
 
 **Soluzione, in ordine:**
-1. Buffer a 512 voci: nei programmi provati un core fa al più 254 `XSEND`, quindi basta. Il core v4 lo ha già (coda XF = 512,
-   `../core-v4/PROGETTO-core-v4.md` punto 5). 0 giorni in più.
-2. Programma e dati nelle URAM invece che nei 20 BRAM di oggi: è il piano C di P10, +1 g (STIMATO lì).
-3. Snellire la logica: per 420 core ne restano circa 2.586 LUT per core in tutto, contro 5.513 di oggi e 3.273 dopo il punto 1.
-   I core senza memoria possono anche togliere il circuito di `LLD` e `LST` (non contato qui). Lo misura la sintesi della
-   fase 3; se non ci si arriva, il risultato resta 331 / 398, cioè il 24% di core in più di oggi.
+1. Programma e dati nelle URAM: è il piano C di P10, +1 g (STIMATO lì).
+2. Buffer a 512 voci: nei programmi provati un core fa al più 254 `XSEND` nel 64 core e 68 in lr10, quindi basta. Il core v4 ha già una coda da 512
+   (`../core-v4/PROGETTO-core-v4.md` punto 5). 0 giorni in più.
+3. Snellire la logica: per 420 core ne restano 2.586 LUT per core in tutto, contro 3.273 dopo il punto 2, cioè la logica deve scendere da
+   2.468 a circa 1.780 (−28%). I core senza memoria possono anche togliere il circuito di `LLD` e `LST` (non contato qui).
+   E tenere nelle LUT, non in BRAM, la cassetta e la coda del v4 (le LUT come memoria bastano per 622 core).
+   Lo misura la sintesi della fase 3; se non ci si arriva, resta 331 / 398, il 24% di core in più dei 266 / 320 del piano.
 
-Tutto questo si conferma solo con Vivado: le LUT di Yosys sono una stima e la parte della shell è dentro le 800 / 960 URAM
-ma per LUT e BRAM è presa in proporzione.
+Tutto questo si conferma solo con Vivado. Il caso prudente lascia fuori un sesto della FPGA per la shell; il tetto non lascia niente (a 398 core si usa
+il 99,9% delle LUT), quindi il numero credibile è quello prudente.
 
 ## 4. Registri e programma: O8 non peggiora le regole di oggi (MISURATO)
 
@@ -140,23 +179,26 @@ Registri che servirebbero nelle due parti dell'ISA v2, massimo sui semi (limiti 
 | Gemmini k 80 | 2.032 / 2.036 / 2.037 | 98 / 175 / **247** | 1 / 1 / 1 |
 | 64 core k 126 (8 FPGA) | 1.961 / 1.961 / 1.961 | 145 / 195 / 152 | 8 / 8 / 8 |
 | 64 core k 256 (8 FPGA) | 1.256 / 1.256 / 1.256 | 133 / 131 / 131 | 0 / 0 / 0 |
-| **lr10 FPGA 4, k 320** | 618 / 612 / 632 | 78 / 85 / 123 | 0 / 0 / 0 |
+| **lr10 intero, FPGA 4, k 320** | 618 / 612 / 632 | 78 / 85 / 123 | 0 / 0 / 0 |
 
 - I core oltre il limite dei **calcoli** ci sono già senza O8 e restano lo stesso numero.
-- I registri di **rete** crescono con O8. Gemmini N 8 arriva a 247. Un caso supera 256: 64 core a k 100 con N 4, un seme (289).
+- I registri di **rete** crescono con O8. Gemmini N 8 arriva a 247. Su lr10 senza stato morto si arriva al più a 234. Un caso supera 256: 64 core a k 100 con N 4, un seme (289).
   Rimedio: il riparto dei registri oggi guarda solo il totale; nel compilatore v4 deve guardare anche la rete.
 - `LLD` + `LST` nel core che ne ha di più raddoppiano con N 8 (Gemmini da 276 a 535), ma il programma del core più lungo resta
   sotto le 4.096 istruzioni di una URAM (al più 3.703).
 
 ## 5. I programmi sono giusti? (MISURATO)
 
-- **Modello C++ contro interprete, a ogni ciclo:** Gemmini k 80 senza O8 e con N 2, 4, 8: 400 cicli uguali; 64 core (corsa in corso mentre si scrive: `risultati/modello-c64.txt`).
+- **Modello C++ contro interprete, a ogni ciclo:** Gemmini k 80 senza O8 e con N 2, 4, 8: 400 cicli uguali; 64 core, 5 programmi (k 256 con N 2, 4, 8; k 126 N 4; k 151 N 8): 300 cicli
+  uguali (`risultati/modello-gem.txt`, `modello-c64.txt`).
 - **Guasto messo apposta:** togliendo le `LST` di un core il confronto se ne accorge al ciclo 90.
 - **Regola di O8:** a ogni compilazione si legge il programma finito: nessuna `LLD` o `LST` fuori dai core con memoria, che stanno
   sempre negli stessi posti (la FPGA si sintetizza una volta sola), e mai più di 32.768 parole per core.
 - **Prove dello strumento** (`risultati/prove.txt`): stessi posti del compilatore di oggi in 60 casi, 180 casi con il vincolo, 200
   casi di scelta delle memorie, 4 guasti presi su 4.
-- **Conti in due modi:** `conti.py` e `conti.sh` (jq, sort, awk) danno gli stessi numeri (`risultati/conti.txt`, `conti-awk.txt`).
+- **Conti in due modi:** `conti.py` e `conti.sh` (jq, sort, awk) danno gli stessi numeri (`risultati/conti.txt`, `conti-awk.txt`,
+  confronto in `confronta.sh`). Non rifatte nel secondo modo: le righe "FPGA piena", le velocità "come la seconda più lenta" e la
+  fila più lunga (`minimo.py`, che usa la funzione del compilatore).
 - **Core usati davvero** (`risultati/usati.tsv`): il toro può avere qualche posto più di k; a k 126 se ne usano fino a 129, a k 96 fino
   a 100. Vale per tutte le forme allo stesso modo.
 
@@ -165,12 +207,19 @@ Registri che servirebbero nelle due parti dell'ISA v2, massimo sui semi (limiti 
 - **N:** decisione di Mirco (raccomandato 4).
 - **Compilatore:** la scelta delle memorie di `o8.py` va portata nel compilatore vero; N4 stimava 1-1,5 g. Il modo semplice
   (dividere come oggi, poi spostare le memorie) basta: non serve cambiare KaHyPar.
-- **Piano B** se la sintesi dà meno core del previsto: N 2, stessa velocità entro il rumore; poi memorie piccole in BRAM.
-- **lr10 intero con O8:** quando la FPGA 0 sarà corretta (`lr10-fnxir`).
+- **Piano B:** N 2. Nel caso prudente va come N 4 (64 core: 1,22 contro 1,19; lr10: non si distinguono); nel tetto del 64 core va meno (1,18 contro 1,41).
+  Poi memorie piccole in BRAM.
+- **Provare la corsia su lr10 con O8 a 331 core** (`../corsia-calendario/registri/RISULTATI.md`): sul Rocket a 6 core porta il VCPL da 3.889 a 1.831 (RIPORTATO;
+  quel 3.889 contiene lo stato morto, quindi su lr10 pulito il guadagno sarà minore). È la prova che dice se i core sopra 331 servono.
+- **Togliere lo stato morto** nel compilatore vero: è il primo lavoro da fare per lr10, prima di O8 (`../lr10-fnxir/RISULTATI-LR10.md` §6).
 
-**Durata:** stima del piano 3-5 h; vera: vedi §7. In più rispetto al piano ci sono i semi chiesti dalla prima revisione
-(46 corse del 64 core da circa 9 minuti, 3 alla volta) e lr10 vero (34 corse), che da stasera si poteva fare.
+**Durata:** stima del piano 3-5 h; vera circa 7 h con le revisioni, dalle 19:28 ora italiana. In più rispetto al piano ci sono i semi chiesti dalla prima revisione
+(46 corse del 64 core da circa 9 minuti, 3 alla volta) e lr10 vero (94 corse), che da stasera si poteva fare.
 
 ## 7. Revisioni
 
-Giro 1 (piano e codice): `gstack/01-plan-eng-review.md` e `gstack/02-esterno-piano.md`, NON PULITO, corretto. Giro 2: in corso.
+| Giro | Cosa | gstack | Revisore esterno | Esito |
+| --- | --- | --- | --- | --- |
+| 1 | piano e strumento | `plan-eng-review`: 0 CRITICO, 3 ALTO, 4 MEDIO, 3 BASSO (`gstack/01-…`) | 0 / 2 / 1 / 3 (`gstack/02-…`) | NON PULITO, corretto |
+| 2 | risultati e codice | `review` completa: 0 / 1 / 6 / 7 (`gstack/03-…`) | 0 / 2 / 3 / 5 (`gstack/04-…`) | NON PULITO, corretto; aggiunte 60 corse di lr10 senza stato morto |
+| 3 | tutto, dopo le correzioni | in corso | in corso | |

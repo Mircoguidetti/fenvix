@@ -1,0 +1,8 @@
+k80-N0-s1: corri: 400 Vcycle in 4.364 s (91.7 Vcycle/s), VCPL 3969, 80 core, 215692 istruzioni per Vcycle
+k80-N2-s1: corri: 400 Vcycle in 4.457 s (89.7 Vcycle/s), VCPL 3958, 80 core, 215674 istruzioni per Vcycle
+k80-N4-s1: corri: 400 Vcycle in 4.369 s (91.6 Vcycle/s), VCPL 3963, 80 core, 215770 istruzioni per Vcycle
+k80-N8-s1: corri: 400 Vcycle in 4.464 s (89.6 Vcycle/s), VCPL 3961, 80 core, 216437 istruzioni per Vcycle
+4 programmi, 400 cicli: stato uguale all'interprete a ogni ciclo, hash finale 1429bd6a784c133d
+guasto: 134 LST tolte dal core (0, 51)
+rotto: corri: 400 Vcycle in 4.584 s (87.3 Vcycle/s), VCPL 3963, 80 core, 215636 istruzioni per Vcycle
+guasto preso al ciclo 90

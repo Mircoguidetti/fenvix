@@ -76,6 +76,24 @@ tetto, tetto delle LUT del core di oggi 0 320 96 5689 0 1.000 1.000 1.000
 tetto, tetto delle LUT del core di oggi 2 398 120 4985 24 1.141 1.128 1.094
 tetto, tetto delle LUT del core di oggi 4 398 120 4912 24 1.158 1.144 1.105
 ## la stessa cosa se la FPGA più lenta fosse come la seconda: caso N k VCPL della seconda (mediana), velocità a t_x 0, 2, 10 µs
+seconda c64 80 0 5021
+seconda c64 96 0 4522
+seconda c64 100 4 4585
+seconda c64 120 2 4006
+seconda c64 120 4 3983
+seconda c64 126 0 3990
+seconda c64 126 4 3981
+seconda c64 126 8 4003
+seconda c64 144 2 4023
+seconda c64 151 0 3968
+seconda c64 151 4 3957
+seconda c64 151 8 3960
+seconda c64 256 0 2731
+seconda c64 256 2 2694
+seconda c64 256 4 2702
+seconda c64 256 8 2711
+seconda c64 420 4 2258
+seconda c64 420 8 2257
 prudente (800 URAM) 0 80 5021 1.000 1.000 1.000
 prudente (800 URAM) 2 120 4006 1.253 1.225 1.156
 prudente (800 URAM) 4 126 3981 1.261 1.232 1.160
@@ -100,26 +118,38 @@ c64 senza O8 k 256 VCPL 3044; con O8 k 420 N 4 VCPL 2865; 1.062
 420 5
 504 6
 ## tetti di core per FPGA (prudente / tetto) secondo cosa finisce prima: caso, N, URAM, BRAM, LUT come memoria, LUT in tutto, minimo
-core v2 di oggi, buffer XSEND 4096 in LUT | 0 | 266 / 320 | 420 / 504 | 164 / 197 | 197 / 236 | 164 / 197
-core v2 di oggi, buffer XSEND 4096 in LUT | 2 | 400 / 480 | 420 / 504 | 164 / 197 | 197 / 236 | 164 / 197
-core v2 di oggi, buffer XSEND 4096 in LUT | 4 | 533 / 640 | 420 / 504 | 164 / 197 | 197 / 236 | 164 / 197
-core v2 di oggi, buffer XSEND 4096 in LUT | 8 | 640 / 768 | 420 / 504 | 164 / 197 | 197 / 236 | 164 / 197
-core v2, buffer XSEND 4096 in BRAM | 0 | 266 / 320 | 210 / 252 | 1032 / 1239 | 367 / 441 | 210 / 252
-core v2, buffer XSEND 4096 in BRAM | 2 | 400 / 480 | 210 / 252 | 1032 / 1239 | 367 / 441 | 210 / 252
-core v2, buffer XSEND 4096 in BRAM | 4 | 533 / 640 | 210 / 252 | 1032 / 1239 | 367 / 441 | 210 / 252
-core v2, buffer XSEND 4096 in BRAM | 8 | 640 / 768 | 210 / 252 | 1032 / 1239 | 367 / 441 | 210 / 252
-core v2, buffer XSEND 512 in LUT | 0 | 266 / 320 | 420 / 504 | 622 / 746 | 331 / 398 | 266 / 320
-core v2, buffer XSEND 512 in LUT | 2 | 400 / 480 | 420 / 504 | 622 / 746 | 331 / 398 | 331 / 398
-core v2, buffer XSEND 512 in LUT | 4 | 533 / 640 | 420 / 504 | 622 / 746 | 331 / 398 | 331 / 398
-core v2, buffer XSEND 512 in LUT | 8 | 640 / 768 | 420 / 504 | 622 / 746 | 331 / 398 | 331 / 398
-come sopra, piu cassetta v4 da mezza BRAM | 0 | 266 / 320 | 373 / 448 | 622 / 746 | 331 / 398 | 266 / 320
-come sopra, piu cassetta v4 da mezza BRAM | 2 | 400 / 480 | 373 / 448 | 622 / 746 | 331 / 398 | 331 / 398
-come sopra, piu cassetta v4 da mezza BRAM | 4 | 533 / 640 | 373 / 448 | 622 / 746 | 331 / 398 | 331 / 398
-come sopra, piu cassetta v4 da mezza BRAM | 8 | 640 / 768 | 373 / 448 | 622 / 746 | 331 / 398 | 331 / 398
+core v2 di oggi (20 BRAM: programma e dati in BRAM) | 0 | 266 / 320 | 84 / 100 | 164 / 197 | 197 / 236 | 84 / 100
+core v2 di oggi (20 BRAM: programma e dati in BRAM) | 2 | 400 / 480 | 84 / 100 | 164 / 197 | 197 / 236 | 84 / 100
+core v2 di oggi (20 BRAM: programma e dati in BRAM) | 4 | 533 / 640 | 84 / 100 | 164 / 197 | 197 / 236 | 84 / 100
+core v2 di oggi (20 BRAM: programma e dati in BRAM) | 8 | 640 / 768 | 84 / 100 | 164 / 197 | 197 / 236 | 84 / 100
+programma e dati in URAM, buffer XSEND 4096 in LUT | 0 | 266 / 320 | 420 / 504 | 164 / 197 | 197 / 236 | 164 / 197
+programma e dati in URAM, buffer XSEND 4096 in LUT | 2 | 400 / 480 | 420 / 504 | 164 / 197 | 197 / 236 | 164 / 197
+programma e dati in URAM, buffer XSEND 4096 in LUT | 4 | 533 / 640 | 420 / 504 | 164 / 197 | 197 / 236 | 164 / 197
+programma e dati in URAM, buffer XSEND 4096 in LUT | 8 | 640 / 768 | 420 / 504 | 164 / 197 | 197 / 236 | 164 / 197
+programma e dati in URAM, buffer XSEND 4096 in BRAM | 0 | 266 / 320 | 210 / 252 | 1032 / 1239 | 367 / 441 | 210 / 252
+programma e dati in URAM, buffer XSEND 4096 in BRAM | 2 | 400 / 480 | 210 / 252 | 1032 / 1239 | 367 / 441 | 210 / 252
+programma e dati in URAM, buffer XSEND 4096 in BRAM | 4 | 533 / 640 | 210 / 252 | 1032 / 1239 | 367 / 441 | 210 / 252
+programma e dati in URAM, buffer XSEND 4096 in BRAM | 8 | 640 / 768 | 210 / 252 | 1032 / 1239 | 367 / 441 | 210 / 252
+buffer XSEND 512 in LUT | 0 | 266 / 320 | 420 / 504 | 622 / 746 | 331 / 398 | 266 / 320
+buffer XSEND 512 in LUT | 2 | 400 / 480 | 420 / 504 | 622 / 746 | 331 / 398 | 331 / 398
+buffer XSEND 512 in LUT | 4 | 533 / 640 | 420 / 504 | 622 / 746 | 331 / 398 | 331 / 398
+buffer XSEND 512 in LUT | 8 | 640 / 768 | 420 / 504 | 622 / 746 | 331 / 398 | 331 / 398
+buffer 512, piu cassetta v4 da mezza BRAM | 0 | 266 / 320 | 373 / 448 | 622 / 746 | 331 / 398 | 266 / 320
+buffer 512, piu cassetta v4 da mezza BRAM | 2 | 400 / 480 | 373 / 448 | 622 / 746 | 331 / 398 | 331 / 398
+buffer 512, piu cassetta v4 da mezza BRAM | 4 | 533 / 640 | 373 / 448 | 622 / 746 | 331 / 398 | 331 / 398
+buffer 512, piu cassetta v4 da mezza BRAM | 8 | 640 / 768 | 373 / 448 | 622 / 746 | 331 / 398 | 331 / 398
 buffer 512 e logica come Manticore (545 LUT) | 0 | 266 / 320 | 420 / 504 | 622 / 746 | 804 / 965 | 266 / 320
 buffer 512 e logica come Manticore (545 LUT) | 2 | 400 / 480 | 420 / 504 | 622 / 746 | 804 / 965 | 400 / 480
 buffer 512 e logica come Manticore (545 LUT) | 4 | 533 / 640 | 420 / 504 | 622 / 746 | 804 / 965 | 420 / 504
 buffer 512 e logica come Manticore (545 LUT) | 8 | 640 / 768 | 420 / 504 | 622 / 746 | 804 / 965 | 420 / 504
+buffer 512, logica come Manticore, cassetta v4 | 0 | 266 / 320 | 373 / 448 | 622 / 746 | 804 / 965 | 266 / 320
+buffer 512, logica come Manticore, cassetta v4 | 2 | 400 / 480 | 373 / 448 | 622 / 746 | 804 / 965 | 373 / 448
+buffer 512, logica come Manticore, cassetta v4 | 4 | 533 / 640 | 373 / 448 | 622 / 746 | 804 / 965 | 373 / 448
+buffer 512, logica come Manticore, cassetta v4 | 8 | 640 / 768 | 373 / 448 | 622 / 746 | 804 / 965 | 373 / 448
+logica come Manticore, cassetta v4 e coda XSEND da 512 in BRAM | 0 | 266 / 320 | 336 / 403 | 1032 / 1239 | 1054 / 1265 | 266 / 320
+logica come Manticore, cassetta v4 e coda XSEND da 512 in BRAM | 2 | 400 / 480 | 336 / 403 | 1032 / 1239 | 1054 / 1265 | 336 / 403
+logica come Manticore, cassetta v4 e coda XSEND da 512 in BRAM | 4 | 533 / 640 | 336 / 403 | 1032 / 1239 | 1054 / 1265 | 336 / 403
+logica come Manticore, cassetta v4 e coda XSEND da 512 in BRAM | 8 | 640 / 768 | 336 / 403 | 1032 / 1239 | 1054 / 1265 | 336 / 403
 ## nel programma: chip k N, massimi sui semi: registri pipeline, rete, core oltre 1.792/256, core con memoria per FPGA, LLD+LST nel core che ne ha di più, SEND (mediana), parole di programma
 c64 80 0 1902 125 6 80 340 37979 3703
 c64 96 0 1986 162 8 91 288 40635.5 3173
@@ -180,6 +210,9 @@ gem 420 8 509 67 0 51 114 9430 851
 4 320 8 2 2585 2599 +0.5
 4 320 8 3 2586 2572 -0.5
 7 320 4 1 2958 2964 +0.2
+## lr10: regola del piano: FPGA k N, differenza fra le mediane (cicli), variazione di N 0 fra i semi (cicli)
+regola 4 320 4 17 8
+regola 4 320 8 13 8
 ## lr10: effetto totale di una FPGA (mediane): FPGA, core senza e con O8, N, VCPL senza e con, velocità a t_x 0, 2, 10 µs
 4 266 420 4 2844 2346 1.212 1.175 1.103
 4 266 420 8 2844 2369 1.201 1.166 1.098
@@ -206,3 +239,50 @@ gem 420 8 509 67 0 51 114 9430 851
 7 420 4 564 83 0 105 25104 158
 7 420 8 574 62 0 52 25726 232
 7 504 4 506 70 0 126 25122 154
+## lr10 senza stato morto: k N, VCPL di ogni FPGA (da 0 a 7), seme 1 e poi gli altri
+macchina 266 0 2796 2813 2437 2801 2779 2823/2693/2991 3074/3133/2929 2811
+macchina 320 0 2535 2553 2340 2553 2560 2607 2592 2559
+macchina 320 4 - - - - - 2608 - -
+macchina 320 8 - - - - - 2608 - -
+macchina 331 0 - - - - - 2570/2852/2602 - -
+macchina 331 2 - - - - - 2603/2854/2593 - -
+macchina 331 4 2517 2514 2550 2540 2510 2570/2843/2568 2556/2546/2538 2534
+macchina 400 2 2407 2377 2217 2354 2363 2382/2788/2770 2357 2322
+macchina 420 0 - - - - - 2682/2665/2535 2705 -
+macchina 420 4 2431 2369 2188 2300 2353 2710/2676/2584 2691/2320/2480 2283
+macchina 420 8 - - - - - 2714 - -
+macchina 504 4 2583 2335 1945 2257 2320 2522 2285 2355
+## lr10 senza stato morto: costo di O8 a pari core, seme per seme: FPGA k N seme, VCPL senza e con O8, %
+costo 5 320 4 1 2607 2608 +0.0
+costo 5 320 8 1 2607 2608 +0.0
+costo 5 331 2 1 2570 2603 +1.3
+costo 5 331 2 2 2852 2854 +0.1
+costo 5 331 2 3 2602 2593 -0.3
+costo 5 331 4 1 2570 2570 +0.0
+costo 5 331 4 2 2852 2843 -0.3
+costo 5 331 4 3 2602 2568 -1.3
+costo 5 420 4 1 2682 2710 +1.0
+costo 5 420 4 2 2665 2676 +0.4
+costo 5 420 4 3 2535 2584 +1.9
+costo 5 420 8 1 2682 2714 +1.2
+costo 6 420 4 1 2705 2691 -0.5
+## lr10 senza stato morto, seme1: core senza e con O8, N, VCPL della macchina senza e con, velocità a t_x 0, 2.74, 6.38 µs
+seme1 266 331 4 3074 2570 1.196 1.155 1.121
+seme1 266 400 2 3074 2407 1.277 1.216 1.167
+seme1 266 420 4 3074 2710 1.134 1.107 1.085
+seme1 320 504 4 2607 2583 1.009 1.007 1.006
+seme1 266 320 0 3074 2607 1.179 1.142 1.111
+## lr10 senza stato morto, mediana: core senza e con O8, N, VCPL della macchina senza e con, velocità a t_x 0, 2.74, 6.38 µs
+mediana 266 331 4 3074 2570 1.196 1.155 1.121
+mediana 266 400 2 3074 2770 1.110 1.088 1.070
+mediana 266 420 4 3074 2676 1.149 1.118 1.093
+mediana 320 504 4 2607 2583 1.009 1.007 1.006
+mediana 266 320 0 3074 2607 1.179 1.142 1.111
+## lr10 senza stato morto, migliore: core senza e con O8, N, VCPL della macchina senza e con, velocità a t_x 0, 2.74, 6.38 µs
+migliore 266 331 4 2929 2568 1.141 1.111 1.087
+migliore 266 400 2 2929 2407 1.217 1.169 1.130
+migliore 266 420 4 2929 2584 1.134 1.106 1.083
+migliore 320 504 4 2607 2583 1.009 1.007 1.006
+migliore 266 320 0 2929 2607 1.124 1.098 1.077
+## lr10 senza stato morto: massimi: XSEND in un core, registri pipeline, rete, core oltre 1.792/256
+massimi 68 719 234 0
