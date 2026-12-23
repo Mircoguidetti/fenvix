@@ -31,9 +31,17 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
+      max-parallel: 16
       matrix:
         parte: ${{ fromJSON(needs.parti.outputs.elenco) }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/strumenti
+            !~/strumenti/src-verilator
+            !~/strumenti/flex-2.6.4
+          key: strumenti-${{ runner.os }}-${{ hashFiles('lab/rtl-fpga/installa.sh') }}
       - run: sudo apt-get update -q && sudo apt-get install -y -q autoconf bison
       - run: bash lab/rtl-fpga/traduttore-radice/github/corri.sh ${{ matrix.parte }} ${{ needs.parti.outputs.quante }}
