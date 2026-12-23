@@ -1,4 +1,0 @@
-conf=B T=3623878656 heap=1670381568 xmem=1670381568 rep=3 sl=MEMORY_AND_DISK
-esito=ok stato=finito rc_driver=0
-max_usage=3623878656 failcnt=7979
-oom_kill_disable 0 oom_kill 0 

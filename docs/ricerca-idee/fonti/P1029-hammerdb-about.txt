@@ -1,8 +1,0 @@
-URL: https://hammerdb.com/about.html
-Scaricata: 2026-12-13 22:41 UTC
-HTTP: 200 text/html 
----
-HammerDB Ltd | Professional Services
-About HammerDB Ltd and our professional services:
-Services
-.

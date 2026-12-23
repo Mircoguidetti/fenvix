@@ -1,4 +1,0 @@
-URL: https://www.normattiva.it/eli/id/2025/02/18/25G00019/CONSOLIDATED/20260111
-Scaricata: 2026-12-14 14:26 UTC
-HTTP: 000 curl: (35) Recv failure: Connection reset by peer
----

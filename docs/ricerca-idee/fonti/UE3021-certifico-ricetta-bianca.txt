@@ -1,4 +1,0 @@
-URL: https://certifico.com/news/ricetta-bianca-elettronica-ricetta-non-a-carico-ssn-note
-Scaricata: 2026-12-14 13:56 UTC
-HTTP: 000 curl: (35) Recv failure: Connection reset by peer
----

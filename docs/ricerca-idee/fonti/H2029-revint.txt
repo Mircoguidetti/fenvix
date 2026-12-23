@@ -1,9 +1,0 @@
-URL: https://www.revintsolutions.com/
-Scaricata: 2026-12-13 19:28 UTC
-HTTP: 403 text/html 
----
-Access Denied
-Access Denied
-You don't have permission to access "http://www.r1rcm.com/" on this server.
-Reference #18.5553d117.1797190109.38d90721
-https://errors.edgesuite.net/18.5553d117.1797190109.38d90721

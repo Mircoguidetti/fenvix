@@ -1,9 +1,0 @@
-costo per vCPU-ora (canone mensile) = 0.012163 $
-GitHub     prezzo per vCPU-ora 0.1800 $  pareggio 6.8%
-Blacksmith prezzo per vCPU-ora 0.1200 $  pareggio 10.1%
-Ubicloud   prezzo per vCPU-ora 0.0600 $  pareggio 20.3%
-GitHub     a ore: pareggio 7.8%
-Blacksmith a ore: pareggio 11.7%
-Ubicloud   a ore: pareggio 23.4%
-Blacksmith $/cliente: 10000 (5000 clienti) 5000 (10000)
-cliente da 2500 vCPU: 78 macchine, 21859 $/mese (= 78 x 259 EUR x 1.082)

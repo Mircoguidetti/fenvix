@@ -1,7 +1,0 @@
-URL: https://www.latitudemedia.com/news/how-nira-energy-is-using-software-to-unclog-the-interconnection-queue
-Scaricata: 2026-12-14 13:54 UTC
-HTTP: 403 text/html 
----
-403 Forbidden
-403 Forbidden
-nginx

@@ -1,7 +1,0 @@
-URL: https://www.foley.com/insights/publications/2026/03/ercots-proposed-batch-zero-process-what-developers-of-large-loads-need-to-kno/
-Scaricata: 2026-12-14 13:56 UTC
-HTTP: 403 text/html 
----
-403 Forbidden
-403 Forbidden
-nginx

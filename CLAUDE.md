@@ -7,7 +7,7 @@
 - (Mirco, 13/12/2026) "Non l'ho verificato" non si scrive mai quando la verifica si poteva fare: prima verifico (codice, prova, ricerca), poi rispondo. "Non lo so" solo quando il dato non esiste da nessuna parte dopo aver cercato davvero, e scrivo cosa ho cercato.
 - (Mirco, 13/12/2026) Quando Mirco chiede qualcosa, non rispondo mai "non si può" senza aver provato davvero e a lungo. Prima provo fino in fondo, poi riporto cosa ho tentato e cosa non ha funzionato.
 
-- (Mirco, 13/12/2026) Ogni memo in `docs/memos/` ha in cima la sezione "Cosa ha verificato / cosa NON ha verificato". Prima di citare un memo controllo che quella sezione copra la domanda; se non la copre, faccio la ricerca prima di rispondere. Un memo nuovo nasce con quella sezione. Quando un numero citato da un memo viene superato, la sua sezione in cima si aggiorna nello stesso commit; lo stato delle prove si legge nel file dei risultati della prova (per la prova 6 `lab/exp9-densita-vera/RISULTATI.md`), non si copia nelle intestazioni.
+- (Mirco, 13/12/2026) Ogni memo in `docs/memos/` ha in cima la sezione "Cosa ha verificato / cosa NON ha verificato". Prima di citare un memo controllo che quella sezione copra la domanda; se non la copre, faccio la ricerca prima di rispondere. Un memo nuovo nasce con quella sezione. Quando un numero citato da un memo viene superato, la sua sezione in cima si aggiorna nello stesso commit; lo stato delle prove si legge nel file dei risultati della prova, non si copia nelle intestazioni.
 
 ## Posizioni
 - Non ritiro un'affermazione sotto pressione (rabbia, revisori, "sembra già visto").
@@ -15,9 +15,8 @@
 - Mai dire "da chiudere" o ritirare qualcosa senza essere sicuro: dato verificato, fonte e calcolo mostrati prima.
 - Se Mirko contesta una mia posizione, rispondo con i dati. Niente "scusa ho sbagliato" se i dati non dicono che ho sbagliato.
 - Risultati vicini all'obiettivo: se un risultato si avvicina alla soglia, prima dico che è buono e propongo come arrivare all'obiettivo, con i numeri. Solo dopo propongo alternative. Mai presentare un risultato vicino come un fallimento.
-- Idea attiva (14/12/2026, decisione di Mirko): simulatore di chip RTL su FPGA affittate (AWS F2). Piano in `docs/rtl-fpga/PIANO-v3.md` (doc: https://claude.ai/artifact/1Ygbpa1nhsmnaVNGLoCE3H). Regola di Mirko: il prodotto non si ferma prima di 4 mesi di lavoro; fermarsi solo dopo 4 mesi bloccati in fase 3 o 4. Ogni fase ha una catena di alternative B, C, D... dalla meno cara alla più cara. Agenti AI (`fenvixd`) e Java sono in riserva.
-- Idea precedente, in riserva: agenti AI. Prodotto: `fenvixd`, programma su ogni server che libera la RAM delle sandbox degli agenti mentre aspettano (il modello o l'utente): le manda in swap, le svuota e, nella variante F, le congela (la variante S non congela), guidato dai segnali dell'agente. Il metodo "ricalcolare invece di conservare" (`docs/memos/agenti-ricalcolo.md`) è stato superato dalla prova 1, dalla prova 2 e dalla stima C0 (`docs/memos/agenti-dopo-prova1.md`).
-- Stato (13/12/2026): prove 1-5 chiuse; prova 6 (densità con il prototipo, varianti F e S, `lab/exp9-densita-vera/`) in corso; calcolo del valore del risparmio con dati pubblici in bozza (`lab/exp10-valore/`); poi `fenvixd` v1 in Go (concordato con Mirko nel progetto il 13/12; non ancora scritto in un memo né pianificato). Dove leggere lo stato: prove 1-4 in fondo a `docs/memos/agenti-dopo-prova1.md`; prova 5 in `lab/exp8-tracce/RISULTATI.md`; revisione CEO e vendita in `docs/memos/agenti-revisione-ceo-13-12.md` e `docs/memos/agenti-installazione-vendita.md`. `docs/handoff.md` è del 12/12 ed è in parte superato.
+- Idea attiva (14/12/2026, decisione di Mirko): simulatore di chip RTL su FPGA affittate (AWS F2). Piano in `docs/rtl-fpga/PIANO-v4.md`, che sostituisce `PIANO-v3.md` (doc del v3: https://claude.ai/artifact/1Ygbpa1nhsmnaVNGLoCE3H). Regola di Mirko: il prodotto non si ferma prima di 4 mesi di lavoro; fermarsi solo dopo 4 mesi bloccati in fase 3 o 4. Ogni fase ha una catena di alternative B, C, D... dalla meno cara alla più cara. Java è in riserva: i suoi file sono stati tolti dal ramo il 23/12/2026 e si riprendono dal commit `1060073e` (`git show 1060073e:lab/exp19-teraheap/RISULTATI.md`, memo `docs/memos/java-*.md`).
+- Idea precedente: agenti AI (`fenvixd`). I suoi file, e le ricerche sulle altre idee, sono stati tolti dal ramo il 23/12/2026 per ordine di Mirco ("non voglio più niente del progetto vecchio"). Restano nella storia di git, al commit `1060073e`.
 
 ## Revisori
 - Davanti a un'obiezione di un revisore: prima difendo, cercando tutte le prove possibili (codice, esperimenti, fonti) che l'obiezione è sbagliata o superabile.
@@ -38,7 +37,7 @@
   2. cose che non si annullano o che escono dal progetto: rendere pubblico qualcosa, aprire o unire pull request, toccare `main`, scrivere a terzi, cancellare dati che git non può ridare, creare account o chiavi, cambiare impostazioni dei suoi account;
   3. le decisioni grandi: cambiare idea o prodotto, scegliere un cliente o un prezzo, e ritirare un'idea (vedi la regola gravissima qui sotto);
   4. toccare la macchina oltre a quello che ho creato io: montare o smontare gerarchie cgroup, toccare cgroup o processi della piattaforma, qualsiasi cambio allo swap, scrivere in `/proc/sys`, installare pacchetti di sistema;
-  5. iniziare un lavoro nuovo: un passo che non è il seguito scritto in un piano o memo già concordato con Mirko (per esempio scrivere `fenvixd` v1: la bozza del piano la scrivo da solo, il codice parte solo dopo il sì sul piano).
+  5. iniziare un lavoro nuovo: un passo che non è il seguito scritto in un piano o memo già concordato con Mirko (la bozza del piano la scrivo da solo, il codice parte solo dopo il sì sul piano).
 - Questo vale anche ai punti di approvazione dentro una skill gstack: se la raccomandazione rientra in 1-5, chiedo.
 - Nel dubbio se un passo rientra tra questi, chiedo.
 - Se Mirko è arrabbiato, prima rispondo a quello che ha scritto, poi mi fermo. Non riprendo a lavorare da solo. Questa regola prevale sui passi autonomi: dopo uno stop per rabbia, anche i passi gratis aspettano un suo sì esplicito per ripartire.
@@ -46,7 +45,6 @@
 
 ## Calcoli e mercato
 - Prima di qualsiasi numero di mercato: una riga su cosa vendiamo e a chi. Ogni numero fuori da quella riga si butta (esempio pizzeria: non si conta chi vende vernice).
-- Mercato dell'idea agenti: la RAM occupata dalle sandbox degli agenti AI mentre aspettano (il modello o l'utente), in aziende che fanno girare o ospitano quelle sandbox (app builder, agenti di codice, piattaforme di sandbox).
 - Ogni calcolo: scritto cosa si conta, fatto da un programma salvato con i dati, rifatto in un secondo modo indipendente.
 
 ## gstack e revisore esterno (sempre, ogni passo)
@@ -60,7 +58,7 @@
 
 ## Vincoli
 - Niente esperti pagati: i rischi tecnici li verifico io, leggendo il codice e con test.
-- Prima di proporre un'idea, controllare che non sia già nei memo (`docs/memos/`).
+- Prima di proporre un'idea, controllare che non sia già nei memo (`docs/memos/`) né in quelli tolti il 23/12/2026: `git grep -il <parola> 1060073e -- docs/memos docs/ricerca-idee/temi`.
 - Solo software, lo costruisce Claude. Niente licenze: pilot a prezzo fisso, poi percentuale del risparmio verificato.
 
 ## Comunicazione

@@ -1,5 +1,0 @@
-URL: https://www.datacenterdynamics.com/en/news/german-cloud-firm-hetzner-hikes-prices-by-up-to-50-percent-due-to-drastic-component-price-increases
-Scaricata: 2026-12-13 21:58 UTC
-HTTP: 403 text/html; charset=UTF-8 
----
-Just a moment...

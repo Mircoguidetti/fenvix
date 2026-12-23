@@ -1,6 +1,0 @@
-URL: https://acea.it/content/dam/acea-energia/guida-lettura-bolletta/250210_AE_Guida_Tecnica_EE_Prezzo_indicizzato.pdf
-Scaricata: 2026-12-13 19:51 UTC
-HTTP: 404 text/html;charset=utf-8 
----
-File not found
-A custom errorhandler for 404 responses

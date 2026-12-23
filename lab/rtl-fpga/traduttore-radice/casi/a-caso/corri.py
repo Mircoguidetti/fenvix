@@ -1,5 +1,5 @@
 """Genera casi a caso e li passa dal traduttore contro Verilator. Uso: corri.py oggi|radice QUANTI SEME [PARTE/PARTI] [LAVORI]
-Meta' con genera1 (indici semplici, 6 per modulo), meta' con genera2 (indici difficili, 3 per modulo). Stampa solo i casi che non passano."""
+Un quarto con genera1 (indici semplici, 2 o 5 per modulo), un quarto con genera2 (indici difficili, 3 per modulo), meta' con genera3 (espressioni, 6 per modulo). Stampa solo i casi che non passano."""
 import collections
 import os
 import random
@@ -15,6 +15,7 @@ sys.path.insert(0, QUI)
 sys.path.insert(0, os.path.join(QUI, "..", "..", "raccolte"))
 import genera1  # noqa: E402
 import genera2  # noqa: E402
+import genera3  # noqa: E402
 import lancia  # noqa: E402
 
 PROVA = os.path.join(QUI, "..", "..", "sonda", "prova.py")
@@ -24,6 +25,8 @@ def fai(seme):
     """testo e nome del caso di quel seme: sempre lo stesso"""
     r = random.Random(f"caso{seme}")
     nome = f"caso_{seme}"
+    if seme % 4 > 1 and seme >= 200000:   # fino a 199999 i semi della prima corsa, senza genera3
+        return nome, genera3.modulo(nome, r, 6)
     if seme % 2:
         return nome, genera2.modulo(nome, r, "mix3", 3)
     return nome, genera1.modulo(nome, r, r.choice(["rv", "wv", "rm", "wm"]), 5 if r.random() < .5 else 2)
@@ -52,6 +55,8 @@ def main(a):
                 return s, "DIVERSO: " + o.split("|", 1)[1][:200]
             if "| 0 differenze" in o:
                 return s, "passa"
+            if "SENZA RIFERIMENTO" in o:
+                return s, "senza riferimento: " + o.split("RIFERIMENTO:", 1)[1][:200]
             if "FERMATO" in o:
                 return s, "fermato: " + o.split("FERMATO:", 1)[1][:200]
             return s, "guasto: " + (r.stderr.strip().split("\n") or [""])[-1][:200]
@@ -62,7 +67,7 @@ def main(a):
             conto[c] += 1
             if c == "fermato":
                 motivi[re.sub(r"\(.*?\)|\{.*?\}|\"[^\"]*\"|\d+|#loc\d*", "#", e[9:])[:90]] += 1
-            if c in ("DIVERSO", "guasto", "lento"):
+            if c in ("DIVERSO", "guasto", "lento", "senza riferimento"):
                 print("CASO", s, e, flush=True)
             if c == "fermato" and motivi[re.sub(r"\(.*?\)|\{.*?\}|\"[^\"]*\"|\d+|#loc\d*", "#", e[9:])[:90]] <= 2:
                 print("CASO", s, e, flush=True)

@@ -3,8 +3,11 @@
 Uso (dopo aver caricato l'ambiente degli strumenti, dalla radice del repo):
   python3 -I lab/rtl-fpga/traduttore-radice/sonda/prova.py oggi|radice FILE.v[,ALTRO.v] TOP RESET|- CLOCK=PERIODO[,...] [DEF|DEF]
 """
+import contextlib
 import os
+import re
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -42,20 +45,60 @@ def main(a):
     defs = [d for d in (a[5] if len(a) > 5 else "").split("|") if d]
     with tempfile.TemporaryDirectory(prefix="sonda_") as cart:
         file_v = copia(file_v, cart)
+
+        def corse(sotto, altre=()):
+            """converte, compila il riferimento (con altre opzioni di Verilator, se date) e confronta: 2 semi x 2 modi"""
+            os.makedirs(os.path.join(cart, sotto))
+            with opzioni_verilator(["--no-assert", *altre]):   # con ingressi a caso un "unique case" fa morire Verilator
+                p = P.prepara(file_v, a[2], a[4].split(","), os.path.join(cart, sotto), defs)
+            esiti = []
+            for seme in (3, 5):
+                for modo in ("v2", "v0"):
+                    try:
+                        P.corsa(p, modo, seme, 200, reset)
+                        esiti.append("0 differenze")
+                    except B2.Differenza as e:
+                        esiti.append("DIFFERENZA " + str(e)[:150])
+            return esiti
         try:
-            p = P.prepara(file_v, a[2], a[4].split(","), cart, defs)
+            esiti = corse("a")
         except C.ErroreConversione as e:
             print(a[0], a[1], "FERMATO:", str(e)[:300].replace("\n", " "))
             return
-        esiti = []
-        for seme in (3, 5):
-            for modo in ("v2", "v0"):
-                try:
-                    P.corsa(p, modo, seme, 200, reset)
-                    esiti.append("0 differenze")
-                except B2.Differenza as e:
-                    esiti.append("DIFFERENZA " + str(e)[:150])
-        print(a[0], a[1], "|", " / ".join(sorted(set(esiti))), f"({len(esiti)} corse)")
+        except B2.V.ErroreVerilator as e:
+            m = re.search(r"%Error[^\n]*" + re.escape(os.path.join(cart, "sorgenti")) + r"\S*: (.*)", str(e))
+            if not m and re.search(r"Verilator threw signal|Command Failed .*verilator_bin", str(e)):
+                print(a[0], a[1], "SENZA RIFERIMENTO: Verilator muore sul file originale")
+                return
+            if not m:
+                raise
+            # Verilator stesso rifiuta il file originale (per esempio una porta con il nome del modulo): non c'e' con cosa confrontare
+            print(a[0], a[1], "SENZA RIFERIMENTO:", m.group(1)[:200])
+            return
+        nota = ""
+        if any(x != "0 differenze" for x in esiti):
+            # il riferimento e' definito? -fno-expand cambia solo come Verilator scrive le fette di vettori larghi: se i valori
+            # cambiano, Verilator sta leggendo memoria oltre la fine (PIANO.md 5.4, riferimento instabile)
+            altri = corse("b", ["-fno-expand"])
+            if altri != esiti:
+                nota = " RIFERIMENTO INSTABILE, con -fno-expand: " + " / ".join(sorted(set(altri)))
+        print(a[0], a[1], "|", " / ".join(sorted(set(esiti))), f"({len(esiti)} corse)" + nota)
+
+
+@contextlib.contextmanager
+def opzioni_verilator(altre):
+    """aggiunge opzioni di riga di comando alle chiamate di Verilator che compilano il riferimento"""
+    vera = subprocess.run
+
+    def run(cmd, *b, **k):
+        if altre and isinstance(cmd, list) and "--public-flat-rw" in cmd:
+            cmd = cmd[:1] + list(altre) + cmd[1:]
+        return vera(cmd, *b, **k)
+    subprocess.run = run
+    try:
+        yield
+    finally:
+        subprocess.run = vera
 
 
 if __name__ == "__main__":

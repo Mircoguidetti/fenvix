@@ -1,8 +1,0 @@
-Modo A (Eurostat SBS 2023, UE27, J63.1)
-  imprese 10-19: 2871  20-49: 1663  50-249: 969  >=250: 244
-  provider medi (20-249 addetti): 241 - 722
-  sensibilità con 10-19 addetti: 504 - 1511
-Modo B (PeeringDB, UE27)
-  K=318  precisione p=0.94 (47/50)  richiamo r=0.39 (9/23)  senza paese q=0.384
-  organizzazioni di hosting stimate H=1241
-  provider con VPS e flotta >50 server: 250 - 379
