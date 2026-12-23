@@ -32,7 +32,16 @@
 #    davvero), con anche --senza-confronto fa il guscio e scrive l'avviso nel resoconto e nel modulo.
 # 10) chip/tagliato.v (indice già tagliato nell'albero di Verilator) e chip/caso_pieno.v (`(* full_case *)`): solo il
 #    confronto con Verilator a ingressi a caso li prende, genera.py si deve fermare; bl_corpo senza --senza-confronto
-#    si deve fermare perché il Verilator del confronto non si costruisce.
+#    si deve fermare perché il Verilator del confronto non si costruisce. chip/reset_ni.v (reset attivo basso `rst_ni`,
+#    il guasto solo dopo 15 cicli fuori dal reset): si deve fermare nella corsa "reset attivi bassi"; chip/generato.v
+#    (registri in un generate, nomi che la fase 1 non traduce): non si ferma, confronto solo sulle uscite.
+#    chip/reset_axi.v (`aresetn` attivo basso e `sw_rst` attivo alto): si deve fermare nella corsa con quei due versi.
+#    chip/reset_lungo.v (come reset_ni, ma il guasto solo dopo 300 cicli fuori dal reset): si deve fermare nella corsa
+#    "reset attivi bassi, reset rari solo nel primo quarto". chip/reset_quattro.v (4 reset, tre attivi bassi e uno
+#    alto): si deve fermare nella corsa con quei versi. chip/scala.v (`timescale e `define nel file del chip) con
+#    banco/tb_scala.sv compilato dopo, senza `timescale suo: il guscio deve dare la stessa riga del chip.
+#    chip/timer.v (si aggiorna ogni 300 cicli fuori dal reset) e chip/trappola.v (un processore in miniatura che va in
+#    trap con un'istruzione a caso fino al reset): si devono fermare tutti e due.
 # 9) chip/bit_fuori.v (bit di un vettore letto e scritto con un indice che può uscire) e chip/unico.sv (`unique case`):
 #    il convertitore non dice niente, genera.py si deve fermare lo stesso (dall'albero di Verilator). chip/bit_dentro.v
 #    (indici variabili che non possono uscire) con banco/tb_bit.sv: genera.py non si ferma, gus uguale a rtl.
@@ -68,6 +77,15 @@ done
 "$PY" -I "$QUI/genera.py" --top tg --verilog "$QUI/chip/tagliato.v" -o "$LAV/gen-tagliato" > "$LAV/genera-tagliato.log" 2>&1; rc_tg=$?
 "$PY" -I "$QUI/genera.py" --top cp --verilog "$QUI/chip/caso_pieno.v" -o "$LAV/gen-caso_pieno" > "$LAV/genera-caso_pieno.log" 2>&1; rc_cp=$?
 "$PY" -I "$QUI/genera.py" --top bl --verilog "$QUI/chip/bl_corpo.v" -o "$LAV/gen-bl_corpo-confronto" > "$LAV/genera-bl_corpo-confronto.log" 2>&1; rc_bcc=$?
+"$PY" -I "$QUI/genera.py" --top rn --verilog "$QUI/chip/reset_ni.v" -o "$LAV/gen-reset_ni" > "$LAV/genera-reset_ni.log" 2>&1; rc_rn=$?
+"$PY" -I "$QUI/genera.py" --top ra --verilog "$QUI/chip/reset_axi.v" -o "$LAV/gen-reset_axi" > "$LAV/genera-reset_axi.log" 2>&1; rc_ra=$?
+"$PY" -I "$QUI/genera.py" --top rl --verilog "$QUI/chip/reset_lungo.v" -o "$LAV/gen-reset_lungo" > "$LAV/genera-reset_lungo.log" 2>&1; rc_rl=$?
+"$PY" -I "$QUI/genera.py" --top r4 --verilog "$QUI/chip/reset_quattro.v" -o "$LAV/gen-reset_quattro" > "$LAV/genera-reset_quattro.log" 2>&1; rc_r4=$?
+"$PY" -I "$QUI/genera.py" --top tm --verilog "$QUI/chip/timer.v" -o "$LAV/gen-timer" > "$LAV/genera-timer.log" 2>&1; rc_tm=$?
+"$PY" -I "$QUI/genera.py" --top tr --verilog "$QUI/chip/trappola.v" -o "$LAV/gen-trappola" > "$LAV/genera-trappola.log" 2>&1; rc_tr=$?
+"$PY" -I "$QUI/genera.py" --top sc --verilog "$QUI/chip/scala.v" -o "$LAV/gen-scala" > "$LAV/genera-scala.log" 2>&1 \
+  || { cat "$LAV/genera-scala.log"; exit 1; }
+"$PY" -I "$QUI/genera.py" --top gn --verilog "$QUI/chip/generato.v" -o "$LAV/gen-generato" > "$LAV/genera-generato.log" 2>&1; rc_gn=$?
 "$PY" -I "$QUI/genera.py" --top bd --verilog "$QUI/chip/bit_dentro.v" -o "$LAV/gen-bit_dentro" > "$LAV/genera-bit_dentro.log" 2>&1 \
   || { cat "$LAV/genera-bit_dentro.log"; exit 1; }
 for v in bl_corpo bl_sempre bl_ombra bl_funzione bl_xref; do
@@ -125,6 +143,13 @@ corsa bit_dentro-rtl tb_bit "$QUI/chip/bit_dentro.v" || { echo "bit_dentro-rtl: 
 corsa bit_dentro-gus tb_bit $(gus gen-bit_dentro bd) || { echo "bit_dentro-gus: corsa fallita"; esito=1; }
 corsa scrivi-rtl tb_scrivi "$QUI/chip/vecchio.v"; rc_scrivi_rtl=$?
 corsa scrivi-gus tb_scrivi $(gus gen-vecchio vecchio); rc_scrivi_gus=$?
+# il chip (o il guscio) prima del banco, così il banco eredita il `timescale e il `define del file del chip
+# shellcheck disable=SC2046
+$VL -Mdir "$LAV/obj-scala-rtl" "$QUI/chip/scala.v" "$QUI/banco/tb_scala.sv" > "$LAV/costruisci-scala-rtl.log" 2>&1 \
+  && "$LAV/obj-scala-rtl/Vtb" > "$LAV/corsa-scala-rtl.log" 2>&1; rc_sc_rtl=$?
+# shellcheck disable=SC2046
+$VL -Mdir "$LAV/obj-scala-gus" $(gus gen-scala sc) "$QUI/banco/tb_scala.sv" > "$LAV/costruisci-scala-gus.log" 2>&1 \
+  && "$LAV/obj-scala-gus/Vtb" > "$LAV/corsa-scala-gus.log" 2>&1; rc_sc_gus=$?
 diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "uguale" || echo "diversa, prima riga diversa: $(diff "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" | sed -n 2p | cut -c1-60)"; }
 {
   for chip in vecchio tipi; do
@@ -155,6 +180,14 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
   echo "caso_pieno: genera.py uscita $rc_cp, $(grep -m1 -o 'ciclo [0-9]*: registro q diverso[^(]*' "$LAV/genera-caso_pieno.log")"
   echo "bl_corpo con il confronto: genera.py uscita $rc_bcc, $(grep -m1 -o 'Verilator del confronto non si costruisce' "$LAV/genera-bl_corpo-confronto.log")"
   echo "bl_corpo senza: $(grep -o 'NON FATTO, --senza-confronto' "$LAV/gen-bl_corpo/guscio_bl.txt"); vecchio: $(grep -o 'confronto con Verilator.*' "$LAV/gen-vecchio/guscio_vecchio.txt" | cut -c1-90)"
+  echo "reset_ni: genera.py uscita $rc_rn, $(grep -m1 -o 'corsa "[^"]*", seme [0-9]*): ciclo [0-9]*' "$LAV/genera-reset_ni.log")"
+  echo "reset_axi: genera.py uscita $rc_ra, $(grep -m1 -o 'corsa "[^"]*", seme [0-9]*): ciclo [0-9]*' "$LAV/genera-reset_axi.log")"
+  echo "reset_lungo: genera.py uscita $rc_rl, $(grep -m1 -o 'corsa "[^"]*", seme [0-9]*): ciclo [0-9]*' "$LAV/genera-reset_lungo.log")"
+  echo "reset_quattro: genera.py uscita $rc_r4, $(grep -m1 -o 'corsa "[^"]*", seme [0-9]*): ciclo [0-9]*' "$LAV/genera-reset_quattro.log")"
+  echo "timer: genera.py uscita $rc_tm, $(grep -m1 -o 'corsa "[^"]*", seme [0-9]*): ciclo [0-9]*' "$LAV/genera-timer.log")"
+  echo "trappola: genera.py uscita $rc_tr, $(grep -m1 -o 'corsa "[^"]*", seme [0-9]*): ciclo [0-9]*' "$LAV/genera-trappola.log")"
+  echo "scala: rtl uscita $rc_sc_rtl, $(grep -m1 -o 'tb_scala: .*' "$LAV/corsa-scala-rtl.log"); gus uscita $rc_sc_gus, $(grep -m1 -o 'tb_scala: .*' "$LAV/corsa-scala-gus.log")"
+  echo "generato: genera.py uscita $rc_gn, $(grep -o 'SOLO SULLE USCITE[^,]*' "$LAV/gen-generato/guscio_gn.txt")"
   echo "bit_dentro: $(grep -o 'niente che vada diverso' "$LAV/gen-bit_dentro/guscio_bd.txt"); bit_dentro-rtl: $(wc -l < "$LAV/traccia-bit_dentro-rtl.txt") righe; gus: traccia $(diversa bit_dentro gus)"
   for v in bl_corpo bl_sempre bl_ombra bl_funzione bl_xref; do
     echo "$v: $(grep 'cambiano con =' "$LAV/gen-$v/guscio_bl.txt"); riga 4 del chip: $(sed -n 4p "$LAV/traccia-$v-rtl.txt"); gus: traccia $(diversa $v gus)"
@@ -196,7 +229,17 @@ grep -q "niente che vada diverso" "$LAV/gen-bit_dentro/guscio_bd.txt" || esito=1
 [ "$rc_cp" -ne 0 ] && grep -q "confronto con Verilator a ingressi a caso: il chip in Verilator e il suo FNX-IR danno valori diversi" "$LAV/genera-caso_pieno.log" || esito=1
 [ "$rc_bcc" -ne 0 ] && grep -q "Verilator del confronto non si costruisce" "$LAV/genera-bl_corpo-confronto.log" || esito=1
 grep -q "NON FATTO, --senza-confronto" "$LAV/gen-bl_corpo/guscio_bl.txt" || esito=1
-for c in vecchio tipi pos bl; do grep -q "confronto con Verilator a ingressi a caso: 2000 cicli uguali" "$LAV/gen-$c/guscio_$c.txt" || esito=1; done
+[ "$rc_rn" -ne 0 ] && grep -q 'corsa "reset attivi bassi"' "$LAV/genera-reset_ni.log" || esito=1
+[ "$rc_ra" -ne 0 ] && grep -q 'corsa "reset attivi aresetn basso, sw_rst alto"' "$LAV/genera-reset_axi.log" || esito=1
+[ "$rc_rl" -ne 0 ] && grep -q 'corsa "reset attivi bassi, reset rari solo nel primo quarto"' "$LAV/genera-reset_lungo.log" || esito=1
+[ "$rc_r4" -ne 0 ] && grep -q 'corsa "reset attivi rst_ni basso, rst_aon_ni basso, trst_ni basso, sw_rst_i alto' "$LAV/genera-reset_quattro.log" || esito=1
+[ "$rc_tm" -ne 0 ] && grep -q 'corsa "reset attivi' "$LAV/genera-timer.log" || esito=1
+[ "$rc_tr" -ne 0 ] && grep -q 'corsa "reset attivi bassi' "$LAV/genera-trappola.log" || esito=1
+[ "$rc_sc_rtl" -eq 0 ] && [ "$rc_sc_gus" -eq 0 ] && grep -q 'tb_scala: a 120ns d 61 q 62' "$LAV/corsa-scala-rtl.log" \
+  && grep -q 'tb_scala: a 120ns d 61 q 62' "$LAV/corsa-scala-gus.log" && grep -q 'guscio sc: 12 Vcycle' "$LAV/corsa-scala-gus.log" \
+  || esito=1
+[ "$rc_gn" -eq 0 ] && grep -q "SOLO SULLE USCITE" "$LAV/gen-generato/guscio_gn.txt" || esito=1
+for c in vecchio tipi pos bl; do grep -q "confronto con Verilator a ingressi a caso: .*a caso: 8000 cicli uguali, " "$LAV/gen-$c/guscio_$c.txt" || esito=1; done
 cmp -s "$LAV/traccia-bit_dentro-rtl.txt" "$LAV/traccia-bit_dentro-gus.txt" || esito=1
 [ "$(wc -l < "$LAV/traccia-bit_dentro-rtl.txt")" -eq "$CICLI" ] || esito=1
 for v in bl_corpo bl_sempre bl_funzione bl_xref; do grep -q "cambiano con = nel chip (e nel guscio): \['q'\]" "$LAV/gen-$v/guscio_bl.txt" || esito=1; done

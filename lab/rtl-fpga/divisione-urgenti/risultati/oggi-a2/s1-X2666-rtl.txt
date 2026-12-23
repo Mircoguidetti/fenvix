@@ -1,0 +1,2 @@
+P 4679, trasporto 2032, X usato nel calendario 2666; caricatore: scambio al più 3713 (senza trasporto 1681), passi di raccolta 2301, di consegna 470, coda degli XSEND 32; 1 s
+RTL: 4679.0 cicli veri per Vcycle a regime, scambio più lungo 2473, corse [(30170, 0), (58244, 0)]; 62 s

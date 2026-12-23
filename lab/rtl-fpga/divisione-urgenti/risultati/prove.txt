@@ -1,0 +1,8 @@
+1. sposta.cpp: 30 grafi a caso, costo uguale a quello rifatto da capo
+2. divisione nuova: 80576 pozzi, 140 gruppi di contatori interi; guasto apposta rifiutato (vertice spezzato: ('m', 'ldut/tile_prci_domain_63/...)
+3. a0, urgenti per FPGA, due modi uguali: oggi [36453, 29834, 23949, 64524, 30597, 27929, 30256, 24337], nuova [35844, 32952, 30202, 34518, 25444, 36077, 35939, 35129]
+4. a0, stesso circuito: 77018 fra registri e memorie, ognuno una volta sola, uguali a oggi (a parte le letture anticipate)
+3. a1, urgenti per FPGA, due modi uguali: oggi [36453, 29834, 23949, 64524, 30597, 27929, 30256, 24337], nuova [35844, 32952, 30202, 34518, 25444, 36077, 35939, 35129]
+4. a1, stesso circuito: 77018 fra registri e memorie, ognuno una volta sola, uguali a oggi (a parte le letture anticipate)
+3. a2, urgenti per FPGA, due modi uguali: oggi [36453, 29834, 23949, 64524, 30597, 27929, 30256, 24337], nuova [35844, 32952, 30202, 34518, 25444, 36077, 35939, 35129]
+4. a2, stesso circuito: 77018 fra registri e memorie, ognuno una volta sola, uguali a oggi (a parte le letture anticipate)

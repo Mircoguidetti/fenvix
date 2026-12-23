@@ -1,0 +1,10 @@
+FPGA 0: errori 0; {'ultimo': 2773, 'fine': 4159, 'xrcv': 2050, 'istruzioni': 285172, 'urgenti': 14.7, 'P90': 2618}; {'pipeline': 1062, 'rete': 108, 'cassetta': 215, 'parole': 3122}
+FPGA 1: errori 0; {'ultimo': 2030, 'fine': 3813, 'xrcv': 2367, 'istruzioni': 269269, 'urgenti': 14.9, 'P90': 1947}; {'pipeline': 802, 'rete': 189, 'cassetta': 250, 'parole': 2993}
+FPGA 2: errori 0; {'ultimo': 3093, 'fine': 4390, 'xrcv': 2246, 'istruzioni': 286583, 'urgenti': 12.7, 'P90': 1970}; {'pipeline': 959, 'rete': 123, 'cassetta': 229, 'parole': 3252}
+FPGA 3: errori 0; {'ultimo': 1935, 'fine': 3695, 'xrcv': 2272, 'istruzioni': 296642, 'urgenti': 13.6, 'P90': 1881}; {'pipeline': 776, 'rete': 109, 'cassetta': 250, 'parole': 3281}
+FPGA 4: errori 0; {'ultimo': 3046, 'fine': 3948, 'xrcv': 2207, 'istruzioni': 288838, 'urgenti': 10.9, 'P90': 1945}; {'pipeline': 748, 'rete': 90, 'cassetta': 250, 'parole': 3159}
+FPGA 5: errori 0; {'ultimo': 1990, 'fine': 4178, 'xrcv': 2009, 'istruzioni': 288960, 'urgenti': 14.8, 'P90': 1829}; {'pipeline': 762, 'rete': 146, 'cassetta': 216, 'parole': 3165}
+FPGA 6: errori 0; {'ultimo': 2841, 'fine': 3706, 'xrcv': 2067, 'istruzioni': 287314, 'urgenti': 14.6, 'P90': 2638}; {'pipeline': 1015, 'rete': 120, 'cassetta': 153, 'parole': 3196}
+FPGA 7: errori 0; {'ultimo': 2773, 'fine': 3711, 'xrcv': 2382, 'istruzioni': 260578, 'urgenti': 15.8, 'P90': 2297}; {'pipeline': 856, 'rete': 137, 'cassetta': 250, 'parole': 2895}
+P 4396 (fasi [0, 0, 0, 0, 0, 0, 0, 0]); calcolo più lungo 4390; lotti 385, in ritardo 0, margine più piccolo 0; ultimo XSEND 3093, scadenze da 0 a 4395
+CONTROLLO: OK

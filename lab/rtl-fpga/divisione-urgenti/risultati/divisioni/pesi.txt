@@ -1,0 +1,32 @@
+  altro concat n: 0.69
+  altro resto 1: 0.72
+  altro concat 16: 0.73
+  altro mux 16: 1.26
+  altro mux 1: 2.38
+  altro resto n: 0.43
+  altro extract 1: 1.04
+  altro extract 16: 0.73
+  altro eq 1: 0.95
+  altro resto 16: 0.57
+  contatore resto n: 0.74
+  altro mux n: 1.55
+  altro extract n: 0.59
+  altro ne 1: 1.12
+  contatore resto 1: 0.65
+  contatore extract 1: 0.67
+  contatore extract 16: 0.70
+  contatore mux 16: 0.70
+  contatore mux 1: 0.69
+  contatore concat 16: 0.70
+  altro mul n: 0.86
+  altro memr 1: 0.70
+  altro memr 16: 0.70
+  altro memr n: 0.70
+1538 registri; stima / vero, centili 5 25 50 75 95: [0.81, 0.96, 1.0, 1.03, 1.11]; con peso 1 per operazione: [0.86, 1.04, 1.18, 1.28, 1.39]
+solo contatori: 16836 istruzioni stimate, ne mancano 6452: fattore 1.38
+/tmp/u/a0: urgenti stimati [35753, 28972, 23792, 64524, 30320, 27148, 29869, 24233]
+           veri            [36453, 29834, 23949, 64524, 30597, 27929, 30256, 24337]
+/tmp/u/pg-a0: urgenti stimati [33149, 31687, 25931, 31021, 29764, 31129, 41182, 39882]
+              veri            [34783, 29475, 26432, 31604, 30239, 31365, 42475, 40352]
+/tmp/u/c2-a0: urgenti stimati [26085, 39019, 26043, 28089, 33183, 26263, 24251, 56223]
+              veri            [26233, 36882, 26298, 28900, 33777, 26916, 24312, 58531]

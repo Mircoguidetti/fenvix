@@ -1,0 +1,5 @@
+pronto: 76569 vertici, 69207120 operazioni nei coni dei registri, 2420 blocchi, 2242 contatori, 36 s
+partenza: km1 120064, istruzioni urgenti [33149, 31687, 25931, 31021, 29764, 31129, 41182, 39882], istruzioni [289007, 260811, 288820, 280462, 289351, 281322, 289080, 262344] = 2241197, parole 35337, in arrivo [4900, 4710, 4693, 4613, 4704, 4761, 3351, 3605], in uscita [2251, 1593, 2566, 3004, 2525, 3187, 10857, 9354]
+dopo: km1 119443, istruzioni urgenti [31562, 31969, 24514, 31562, 24549, 31495, 40234, 40688], istruzioni [285564, 260905, 289547, 281080, 289547, 281564, 289434, 263168] = 2240809, parole 35175, in arrivo [4834, 4669, 4734, 4553, 4732, 4681, 3426, 3546], in uscita [2184, 1764, 2121, 3210, 2231, 3561, 10265, 9839]
+parametri {'grafo': '/tmp/u/grafo.pkl', 'pesi': '/tmp/u/pesi.pkl', 'partenza': '/tmp/u/pg.pkl', 'seme': 3, 'uscita': '/tmp/u/qc.pkl', 'T': 33000, 'K': 8, 'C': 3, 'mosse': 1300000.0, 'caldo': 60, 'freddo': 0.5, 'limite': 0}, limite 289351
+costo 2861552, mosse accettate 4713, vertici spostati 1788, 133 s

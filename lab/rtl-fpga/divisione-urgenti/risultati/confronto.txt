@@ -1,0 +1,28 @@
+TRASPORTO lento
+  oggi  a0: semi 4690 / 4770 / 4716; media 4725, mediana 4716, scelta 4650, migliore 4650
+  oggi  a1: semi 4696 / 4473 / 4794; media 4654, mediana 4696, scelta 4476, migliore 4473
+  oggi  a2: semi 4679 / 4651* / 4682; media 4671, mediana 4679, scelta 4682, migliore 4679
+  rc    a0: semi 4463 / 4441 / 4445; media 4450, mediana 4445, scelta 4487, migliore 4441 | contro oggi: media -5.8 %, mediana -5.7 %, scelta -3.5 %, migliore -4.5 %
+  rc    a1: semi 4437 / 4445 / 4595; media 4492, mediana 4445, scelta 4442, migliore 4437 | contro oggi: media -3.5 %, mediana -5.3 %, scelta -0.8 %, migliore -0.8 %
+  rc    a2: semi 4507 / 4440 / 4575; media 4507, mediana 4507, scelta 4571, migliore 4440 | contro oggi: media -3.5 %, mediana -3.7 %, scelta -2.4 %, migliore -5.1 %
+  rc    in media contro oggi: media -4.3 %, mediana -4.9 %, scelta -2.2 %, migliore -3.5 %
+  c2    a0: semi 4716 / 4685 / 4664; media 4688, mediana 4685, scelta 4714, migliore 4664 | contro oggi: media -0.8 %, mediana -0.7 %, scelta +1.4 %, migliore +0.3 %
+  c2    a1: semi 4668 / 4706 / 4610; media 4661, mediana 4668, scelta 4769, migliore 4610 | contro oggi: media +0.2 %, mediana -0.6 %, scelta +6.5 %, migliore +3.1 %
+  c2    a2: semi 4679 / 4595 / 4521; media 4598, mediana 4595, scelta 4643, migliore 4521 | contro oggi: media -1.5 %, mediana -1.8 %, scelta -0.8 %, migliore -3.4 %
+  c2    in media contro oggi: media -0.7 %, mediana -1.0 %, scelta +2.4 %, migliore -0.0 %
+  c1    a0: semi 4666 / 4677 / 4670; media 4671, mediana 4670, scelta 4697, migliore 4666 | contro oggi: media -1.1 %, mediana -1.0 %, scelta +1.0 %, migliore +0.3 %
+  c3    a0: semi 4680 / 4679 / 4601; media 4653, mediana 4679, scelta 4634, migliore 4601 | contro oggi: media -1.5 %, mediana -0.8 %, scelta -0.3 %, migliore -1.1 %
+TRASPORTO veloce
+  oggi  a0: semi 4163 / 4277 / 4188; media 4209, mediana 4188, scelta 4188, migliore 4163
+  oggi  a1: semi 4643 / 4097 / 4226; media 4322, mediana 4226, scelta 3999, migliore 3999
+  oggi  a2: semi 4327 / 4036* / 4101; media 4155, mediana 4101, scelta 4038, migliore 4038
+  rc    a0: semi 4113 / 4202 / 3958; media 4091, mediana 4113, scelta 3949, migliore 3949 | contro oggi: media -2.8 %, mediana -1.8 %, scelta -5.7 %, migliore -5.1 %
+  rc    a1: semi 3964 / 4082 / 3965; media 4004, mediana 3965, scelta 4082, migliore 3964 | contro oggi: media -7.4 %, mediana -6.2 %, scelta +2.1 %, migliore -0.9 %
+  rc    a2: semi 4196 / 4100 / 4078; media 4125, mediana 4100, scelta 3994, migliore 3994 | contro oggi: media -0.7 %, mediana -0.0 %, scelta -1.1 %, migliore -1.1 %
+  rc    in media contro oggi: media -3.6 %, mediana -2.7 %, scelta -1.6 %, migliore -2.4 %
+  c2    a0: semi 4124 / 4097 / 3989; media 4070, mediana 4097, scelta 4035, migliore 3989 | contro oggi: media -3.3 %, mediana -2.2 %, scelta -3.7 %, migliore -4.2 %
+  c2    a1: semi 4248 / 4025 / 4251; media 4175, mediana 4248, scelta 4037, migliore 4025 | contro oggi: media -3.4 %, mediana +0.5 %, scelta +1.0 %, migliore +0.7 %
+  c2    a2: semi 4412 / 4316 / 4185; media 4304, mediana 4316, scelta 4316, migliore 4185 | contro oggi: media +3.6 %, mediana +5.2 %, scelta +6.9 %, migliore +3.6 %
+  c2    in media contro oggi: media -1.0 %, mediana +1.2 %, scelta +1.4 %, migliore +0.0 %
+  c1    a0: semi 4122 / 4561 / 4130; media 4271, mediana 4130, scelta 4018, migliore 4018 | contro oggi: media +1.5 %, mediana -1.4 %, scelta -4.1 %, migliore -3.5 %
+  c3    a0: semi 4627 / 4081 / 4119; media 4276, mediana 4119, scelta 4027, migliore 4027 | contro oggi: media +1.6 %, mediana -1.6 %, scelta -3.8 %, migliore -3.3 %

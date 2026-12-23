@@ -1,0 +1,13 @@
+calcolo senza scambio: A2 5040, con queste divisioni 3992 [3729, 3718, 3484, 3659, 3885, 3579, 3992, 3501]; 41 s
+   X 2666: al più 3 lotti per coppia (168 in tutto): P 4604
+   X 2666: al più 6 lotti per coppia (336 in tutto): P 4473
+   X 2666: un lotto per coppia P 4828; un lotto per parola P 4441
+   FPGA 3: core [87] con troppi registri di rete; margine 400: 313, P 4473
+   FPGA 3: core [87] con troppi registri di rete; margine 200: 242, P 4473
+   FPGA 6: core [13] con troppi registri di rete; margine 400: 262, P 4473
+   FPGA 6: core [13] con troppi registri di rete; margine 200: 201, P 4473
+X 2666: P 4473; 386 lotti (di parole non lette 50), al più 49 in uscita e 49 in arrivo; calcolo per FPGA [4052, 4185, 3798, 4450, 3809, 4116, 3944, 3878]; registri di rete 242; 141 s
+   X 1700: al più 3 lotti per coppia (70 in tutto): P 4097
+   X 1700: al più 6 lotti per coppia (91 in tutto): P 4097
+   X 1700: un lotto per coppia P 4112; un lotto per parola P 4179
+X 1700: P 4097; 120 lotti (di parole non lette 50), al più 28 in uscita e 16 in arrivo; calcolo per FPGA [3783, 4016, 3729, 3981, 3616, 3899, 4095, 3619]; registri di rete 230; 242 s
