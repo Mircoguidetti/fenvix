@@ -30,28 +30,53 @@ import modello_rif  # noqa: E402
 # voce). Il guscio deve fare come il chip nel simulatore: il convertitore riceve una copia del file senza quei due nomi
 # (revisore esterno del giro 15, MEDIO: dietro un indirizzo fisso a 32 bit il confronto a ingressi a caso non arriva
 # mai, e il guscio dava 22 dove il chip dà 00). Il resto del file resta uguale carattere per carattere (stesse righe e
-# colonne); le copie stanno in una cartella con un collegamento a ogni altro file della cartella vera, per gli include.
-PEZZI = re.compile(r'"(?:\\.|[^"\\\n])*"|/\*.*?\*/|//[^\n]*|\(\*(?!\))(.*?)\*\)', re.S)
+# colonne); le copie stanno accanto ai file veri (nome che comincia con `.fnx_senza_case_`, cancellate alla fine).
+# un attributo comincia con `(*` NON seguito da `)` o da spazi e `)`: `@(*)` e `@(* )` sono la lista di sensibilità
+# (revisore esterno del giro 16, ALTO: `@(* )` preso per un attributo arrivava fino al primo `*)` del file)
+PEZZI = re.compile(r'"(?:\\.|[^"\\\n])*"|/\*.*?\*/|//[^\n]*|\(\*(?!\s*\))(.*?)\*\)', re.S)
 SOLO_SINTESI = {'full_case', 'parallel_case'}
 
 
+def _bianco(t):
+    return ''.join(c if c == '\n' else ' ' for c in t)
+
+
 def _senza_attributi_case(t):
-    """-> (testo senza full_case e parallel_case negli attributi, quanti tolti); stessa lunghezza e stesse righe."""
+    """-> (testo senza full_case e parallel_case negli attributi, quanti tolti). Si cambiano in spazi solo i caratteri
+    di quei nomi (con il loro `= valore` e una virgola vicina), o tutto l'attributo se non resta altro: stessa lunghezza
+    e gli a capo allo stesso posto (controllato), niente cambia fuori dagli attributi."""
     tolti = 0
 
     def via(m):
         nonlocal tolti
         if m.group(1) is None:
             return m.group(0)
-        voci = [v.strip() for v in m.group(1).split(',')]
-        resto = [v for v in voci if re.split(r'\s*=', v)[0].strip() not in SOLO_SINTESI]
-        if len(resto) == len(voci):
+        dentro, inizio = m.group(1), m.start(1) - m.start(0)
+        pezzi, pos = [], 0
+        for v in dentro.split(','):
+            pezzi.append((pos, pos + len(v), v))
+            pos += len(v) + 1
+        via_ = [k for k, (_a, _b, v) in enumerate(pezzi) if re.split(r'=', v)[0].strip() in SOLO_SINTESI]
+        if not via_:
             return m.group(0)
-        tolti += len(voci) - len(resto)
-        nuovo = f'(* {", ".join(resto)} *)' if resto else ''
-        vecchio = m.group(0)
-        return nuovo + ''.join('\n' if c == '\n' else ' ' for c in vecchio[len(nuovo):])
-    return PEZZI.sub(via, t), tolti
+        tolti += len(via_)
+        if len(via_) == len(pezzi):
+            return _bianco(m.group(0))
+        c = list(dentro)
+        for k in via_:
+            a, b, _v = pezzi[k]
+            # la virgola dopo, o se è l'ultima voce quella prima
+            if k + 1 < len(pezzi):
+                b += 1
+            else:
+                a -= 1
+            c[a:b] = list(_bianco(''.join(c[a:b])))
+        g = m.group(0)
+        return g[:inizio] + ''.join(c) + g[inizio + len(dentro):]
+    nuovo = PEZZI.sub(via, t)
+    if len(nuovo) != len(t) or [k for k, x in enumerate(nuovo) if x == '\n'] != [k for k, x in enumerate(t) if x == '\n']:
+        raise converti.ErroreConversione('G1: togliere full_case/parallel_case ha cambiato le righe del file')
+    return nuovo, tolti
 
 
 def _ancora_attributi(file_v, definizioni):
@@ -75,45 +100,63 @@ def fnx_e_rapporto(file_v, top, definizioni=()):
     file_v = list(file_v)
     with tempfile.TemporaryDirectory(prefix='fnx_senza_case_') as d:
         usati, tolti, copie = [], 0, {}
-        for i, x in enumerate(file_v):
-            t = open(x, errors='surrogateescape').read()
-            nuovo, n = _senza_attributi_case(t)
-            if not n:
-                usati.append(x)
-                continue
-            tolti += n
-            vera = os.path.dirname(os.path.abspath(x))
-            cart = os.path.join(d, f'c{i}')
-            os.makedirs(cart)
-            for e in os.listdir(vera):
-                if e != os.path.basename(x):
-                    os.symlink(os.path.join(vera, e), os.path.join(cart, e))
-            copia = os.path.join(cart, os.path.basename(x))
-            with open(copia, 'w', errors='surrogateescape') as fh:
-                fh.write(nuovo)
-            usati.append(copia)
-            copie[copia] = os.path.abspath(x)
-        resto = _ancora_attributi(usati, definizioni) if copie else []
-        if resto:
-            raise converti.ErroreConversione(
-                f'`full_case` o `parallel_case` in un attributo che viene da un include o da una macro ({resto[0][:80]}):'
-                f' il simulatore li ignora, il convertitore no, e qui G1 non li sa togliere')
-        tenuti = None
         try:
-            testo, _info = converti.mlir_da_verilog(usati, top, definizioni)
-            for c, v in copie.items():
-                testo = testo.replace(c, v)
-            f, rapporto = converti.converti_testo(testo, 'verilog')
-        except converti.ErroreConversione as e:
-            if not copie:
-                raise
-            m = str(e)
-            for c, v in copie.items():     # i messaggi con il nome del file vero, non della copia
-                m = m.replace(c, v)
-            tenuti = (tolti, m[:300])
-            testo, _info = converti.mlir_da_verilog(file_v, top, definizioni)
-            f, rapporto = converti.converti_testo(testo, 'verilog')
-            tolti = 0
+            for i, x in enumerate(file_v):
+                t = open(x, errors='surrogateescape').read()
+                nuovo, n = _senza_attributi_case(t)
+                if not n:
+                    usati.append(x)
+                    continue
+                tolti += n
+                # la copia accanto al file vero, così gli `include` relativi (anche `../`) trovano gli stessi file
+                # (revisore gstack del giro 16, BASSO); se la cartella non si può scrivere, in una cartella a parte con un
+                # collegamento a ogni altro file della cartella vera
+                vera = os.path.dirname(os.path.abspath(x))
+                copia = os.path.join(vera, f'.fnx_senza_case_{os.getpid()}_{i}_{os.path.basename(x)}')
+                try:
+                    with open(copia, 'x', errors='surrogateescape') as fh:
+                        fh.write(nuovo)
+                except OSError:
+                    cart = os.path.join(d, f'c{i}')
+                    os.makedirs(cart)
+                    for e in os.listdir(vera):
+                        if e != os.path.basename(x):
+                            os.symlink(os.path.join(vera, e), os.path.join(cart, e))
+                    copia = os.path.join(cart, os.path.basename(x))
+                    with open(copia, 'w', errors='surrogateescape') as fh:
+                        fh.write(nuovo)
+                usati.append(copia)
+                copie[copia] = os.path.abspath(x)
+            # sempre, anche senza copie: un attributo può arrivare solo da un include o da una macro (revisore gstack
+            # del giro 16, MEDIO)
+            resto = _ancora_attributi(usati, definizioni)
+            if resto:
+                raise converti.ErroreConversione(
+                    f'`full_case` o `parallel_case` in un attributo che viene da un include o da una macro '
+                    f'({resto[0][:80]}): il simulatore li ignora, il convertitore no, e qui G1 non li sa togliere')
+            tenuti = None
+            try:
+                testo, _info = converti.mlir_da_verilog(usati, top, definizioni)
+                for c, v in copie.items():
+                    testo = testo.replace(c, v)
+                f, rapporto = converti.converti_testo(testo, 'verilog')
+            except converti.ErroreConversione as e:
+                if not copie:
+                    raise
+                m = str(e)
+                for c, v in copie.items():     # i messaggi con il nome del file vero, non della copia
+                    m = m.replace(c, v)
+                tenuti = (tolti, ' '.join(m.split())[:300])     # su una riga: va in un commento del guscio
+                testo, _info = converti.mlir_da_verilog(file_v, top, definizioni)
+                f, rapporto = converti.converti_testo(testo, 'verilog')
+                tolti = 0
+        finally:
+            for c in copie:
+                if not c.startswith(d):
+                    try:
+                        os.remove(c)
+                    except OSError:
+                        pass
     rapporto['senza_attributi_case'] = tolti
     if tenuti:
         rapporto['attributi_case_tenuti'] = tenuti

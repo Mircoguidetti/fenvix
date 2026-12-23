@@ -1,8 +1,8 @@
 // Chip di prova di G1 (revisore gstack del giro 13): 4 reset, tre attivi bassi (rst_ni, rst_aon_ni, trst_ni) e uno
-// Il guasto (giro 15): un bit letto con un indice di 4 bit su un vettore di 8, come chip/tagliato.v, quando d[4] = 1. Fino al
-// giro 14 era un `(* parallel_case, full_case *)`, che ora genera.py toglie prima del convertitore (il simulatore lo ignora).
 // attivo alto (sw_rst_i), guasto dopo 15 cicli fuori dal reset. Con 8 combinazioni a caso dei versi
 // la loro mancava e il guscio diverso passava: ora tutte le 16.
+// Il guasto (giro 15): un bit letto con un indice di 4 bit su un vettore di 8, come chip/tagliato.v, quando d[4] = 1. Fino al
+// giro 14 era un `(* parallel_case, full_case *)`, che ora genera.py toglie prima del convertitore (il simulatore lo ignora).
 module r4(clk, rst_ni, rst_aon_ni, trst_ni, sw_rst_i, d, q);
   input clk;
   input rst_ni;
