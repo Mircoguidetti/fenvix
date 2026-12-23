@@ -1,6 +1,6 @@
 file di fuori: modello_v4.py 65a0521fca genera_v4.py 36e026815b prove_v4.py 82076fd425 carica4.py 9de920ad0e isa.py b15b76f7cd modello_rif.py bf2d4cd8ec prova_corsia.py a94137d400 corsia_isa.py b4414b319f prove.py 839cc1e86d corsia-v4.csv 454754dc52 isa-v4.csv dfb52c4e6c
-P1 passa (11 s): 20 programmi già confrontati con corsia.v: 26196 scritture e 2638 SEND/XSEND con ciclo, posto, registro, valore e riporto, 16013 arrivi: 0 differenze; letture a t + 19 e t + 9 giuste, un ciclo prima K9 nei due modi
-P2 passa (54 s): 400 programmi, 9171 Vcycle: stato, memorie e uscite uguali all'interprete RTL
+P1 passa (12 s): 20 programmi già confrontati con corsia.v: 26196 scritture e 2638 SEND/XSEND con ciclo, posto, registro, valore e riporto, 16013 arrivi: 0 differenze; letture a t + 19 e t + 9 giuste, un ciclo prima K9 nei due modi
+P2 passa (49 s): 400 programmi, 9171 Vcycle: stato, memorie e uscite uguali all'interprete RTL
      Vcycle: 9171
      banco 0: 59
      banco 1: 75
@@ -62,8 +62,8 @@ P2 passa (54 s): 400 programmi, 9171 Vcycle: stato, memorie e uscite uguali all'
      xsend_corsia: programmi: 309
 P3 passa (0 s): 87 guasti su 13 controlli, ognuno preso dal suo; il contratto elenca gli stessi numeri; catene intere accettate; legami spezzati rifiutati 5 su 5, diretti e attraverso un'altra istruzione
      {'programmi scritti e riletti': 73, 'sette posti: K13': 1, 'non scrivibili: solo i controlli di C1': 2, 'K13': 18}
-     altri guasti, solo sul documento o sul registro 21: 53
-P4 passa (78 s): 13000 programmi, i due modi danno sempre la stessa risposta
+     altri guasti, solo sul documento o sul registro 21: 60
+P4 passa (76 s): 13000 programmi, i due modi danno sempre la stessa risposta
      K10: 672
      K11: 157
      K12: 487
@@ -91,7 +91,7 @@ P4 passa (78 s): 13000 programmi, i due modi danno sempre la stessa risposta
      guasto scrive: 1043
      guasto sposta: 1777
      solo regole della v4: 1424
-P5 passa (7 s): cicli di pausa: 1x1 L 14 Lf 4 Sc 4: 6; 2x2 L 14 Lf 4 Sc 4: 8; 4x3 L 14 Lf 4 Sc 4: 11; 6x5 L 14 Lf 4 Sc 4: 15; 4x3 L 14 Lf 4 Sc 5: 10; 2x1 L 3 Lf 2 Sc 6: 5; 3x2 L 5 Lf 4 Sc 6: 5; 3x3 L 8 Lf 4 Sc 4: 4: 0 scontri; con un ciclo in meno 120, almeno uno per ogni caso; 4484 pause della fermata, 0 scontri
+P5 passa (6 s): cicli di pausa: 1x1 L 14 Lf 4 Sc 4: 6; 2x2 L 14 Lf 4 Sc 4: 8; 4x3 L 14 Lf 4 Sc 4: 11; 6x5 L 14 Lf 4 Sc 4: 15; 4x3 L 14 Lf 4 Sc 5: 10; 2x1 L 3 Lf 2 Sc 6: 5; 3x2 L 5 Lf 4 Sc 6: 5; 3x3 L 8 Lf 4 Sc 4: 4: 0 scontri; con un ciclo in meno 120, almeno uno per ogni caso; 4484 pause della fermata, 0 scontri
 P6 passa (0 s): padrone, copie, uscita e pacco nei registri 0, 2.047, 2.048 e 4.095 della corsia: letti, eseguiti, depositati, fotografati e ripristinati
-P7 passa (87 s): 14252 operazioni, 32807 istruzioni di cui 925 nella corsia, 324 core, VCPL 2012: caricamento 3.0 s, 3.86 s per Vcycle, 20 Vcycle in una corsa, 296 MB; 200 Vcycle in 12.9 minuti, calcolati da questi (un core di Intel(R) Xeon(R) Processor @ 2.60GHz)
-P9 passa (2 s): valori in coda con 60 XSEND di fila: core 5, corsia 15, tutti e due 38; limiti provati al numero esatto e uno sotto: {'XF': 3, 'NRAC': 40, 'NAG': 40, 'NCON': 40, 'NLOT': 40, 'NRIGHE': 40, 'P': 1}
+P7 passa (67 s): 14252 operazioni, 32807 istruzioni di cui 925 nella corsia, 324 core, VCPL 2012: caricamento 3.9 s, 2.75 s per Vcycle, 20 Vcycle in una corsa, 303 MB; 200 Vcycle in 9.2 minuti, calcolati da questi (un core di Intel(R) Xeon(R) Processor @ 2.60GHz)
+P9 passa (1 s): valori in coda con 60 XSEND di fila: core 5, corsia 15, tutti e due 38; limiti provati al numero esatto e uno sotto: {'XF': 3, 'NRAC': 40, 'NAG': 40, 'NCON': 40, 'NLOT': 40, 'NRIGHE': 40, 'P': 1}
