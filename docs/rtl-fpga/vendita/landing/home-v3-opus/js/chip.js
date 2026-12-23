@@ -14,7 +14,8 @@ let seed = 20261223;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
 /* ---------- floorplan: x, z, width, depth (in cells), height, colour ---------- */
-const WHITE = 0xffffff, PALE = 0xb4c8fa, SLATE = 0x5d6f7c, MID = 0xd5dee6;
+// greys only; blue is kept for the two blue blocks and for whatever is working right now
+const WHITE = 0xffffff, PALE = 0xe9ebec, SLATE = 0x50565a, MID = 0xd3d6d8;
 const blocks = [
   { x: 0, z: 0, w: 9, d: 4, h: .7, c: SLATE, name: 'ddr' },
   { x: 9, z: 0, w: 6, d: 4, h: 1.0, c: BLUE, name: 'pcie' },
@@ -40,10 +41,10 @@ for (const b of blocks) {
   for (let i = 0; i < b.w; i++) for (let j = 0; j < b.d; j++) {
     // small height and colour steps give each block its own texture: core with its cache, memory banks, PHY strips
     let h = b.h, tint = b.c;
-    if (b.name === 'core') { if (i === 1 && j === 1) { h = b.h - .35; tint = 0xc9d7fb; } else if (i === 0 && j === 1) h = b.h - .12; }
+    if (b.name === 'core') { if (i === 1 && j === 1) { h = b.h - .35; tint = 0xc6cacc; } else if (i === 0 && j === 1) h = b.h - .12; }
     else if (b.name === 'l2') h = b.h - (j % 2 ? .14 : 0);
-    else if (b.c === SLATE) { h = b.h - (i % 3 === 2 ? .22 : 0); if (j === 3) tint = 0x7f909c; }
-    else if (b.c === MID && (i + j) % 4 === 0) { h = b.h + .22; tint = 0xeef2f5; }
+    else if (b.c === SLATE) { h = b.h - (i % 3 === 2 ? .22 : 0); if (j === 3) tint = 0x6f767a; }
+    else if (b.c === MID && (i + j) % 4 === 0) { h = b.h + .22; tint = 0xf0f1f2; }
     else if (b.c === BLUE && j === 0) { h = b.h - .2; tint = 0x5b86f5; }
     cells.push({
       x0: b.x + inset + cw * (i + .5) - N / 2, z0: b.z + inset + cd * (j + .5) - N / 2, sx: cw, sz: cd, h,
@@ -77,7 +78,7 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
   const scene = new THREE.Scene();
   const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 220);
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xaebccb, 1.75));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xbcbfc1, 1.75));
   const sun = new THREE.DirectionalLight(0xffffff, 1.85);
   sun.position.set(-26, 46, 14);
   sun.castShadow = true;
@@ -94,7 +95,7 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
   const slabGeo = roundedSlab(1, 1, .9);
   const slabMat = new THREE.MeshStandardMaterial({ color: INK, roughness: .5, metalness: .15 });
   const slabs = [...Array(8).keys()].map(() => { const m = new THREE.Mesh(slabGeo, slabMat); m.castShadow = m.receiveShadow = true; scene.add(m); return m; });
-  const carrier = new THREE.Mesh(roundedSlab(28, 28, .5, 1.1), new THREE.MeshStandardMaterial({ color: 0xf4f6f7, roughness: .8, transparent: true }));
+  const carrier = new THREE.Mesh(roundedSlab(28, 28, .5, 1.1), new THREE.MeshStandardMaterial({ color: 0xf5f6f6, roughness: .8, transparent: true }));
   carrier.castShadow = carrier.receiveShadow = true; scene.add(carrier);
 
   const box = new THREE.BoxGeometry(1, 1, 1); box.translate(0, .5, 0);
@@ -105,7 +106,7 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
 
   /* links between neighbouring FPGAs, with one packet each */
   const pairs = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [2, 4], [4, 6], [1, 3], [3, 5], [5, 7]];
-  const linkMat = new THREE.MeshBasicMaterial({ color: 0x9db8fb, transparent: true });
+  const linkMat = new THREE.MeshBasicMaterial({ color: 0xc3c8ca, transparent: true });
   const packMat = new THREE.MeshBasicMaterial({ color: BLUE, transparent: true });
   const links = pairs.map(([a, b], i) => {
     const A = boardPos(a), B = boardPos(b), horiz = A.z === B.z, len = horiz ? GAP_X - .7 : GAP_Z - .7;
@@ -184,7 +185,7 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
     const idle = reduce ? 0 : Math.sin(time * .35) * 1.6;
     const yaw = (v.yaw + idle + px * 5) * Math.PI / 180, pitch = (v.pitch + py * 3) * Math.PI / 180, asp = W / H;
     const span = Math.max(v.span, v.span * .92 * asp), hw = span / 2, hh = hw / asp;
-    const cx = -v.ox * span, cy = v.oy * span;
+    const cx = -v.ox * span, cy = v.oy * v.span;
     cam.left = -hw + cx; cam.right = hw + cx; cam.top = hh + cy; cam.bottom = -hh + cy;
     cam.position.set(Math.sin(yaw) * Math.cos(pitch) * 90, Math.sin(pitch) * 90, Math.cos(yaw) * Math.cos(pitch) * 90);
     cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
