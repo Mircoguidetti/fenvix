@@ -241,6 +241,10 @@ def compila(cir, seme, voli=1, F=None, NX=None, NY=None, L=None, Lf=None, Sc=Non
         for o in lld[m]:
             prima(o, ws[0], 1)
     _calendario(ops, r, NX, NY, L, Lf, Sc, base, 0 if compatto else 0.1)
+    riusati = 0
+    if seme % 2:                                                # metà dei circuiti riscrive i registri appena si liberano, come farà il compilatore
+        riusati = _riusa(ops, lambda o: o.t + ritardo.get(o, quando(o)), base, {(f, c, rd) for (_i, f, c), rd in posto_reg.items()} |
+                         {(*k, rd) for k, x in init.items() for rd, _v in x} | {(*d[:2], rd) for d, rd in usc})
     # ---- istruzioni
     normali, veloci = defaultdict(dict), defaultdict(dict)
     for o in ops:
@@ -302,11 +306,40 @@ def compila(cir, seme, voli=1, F=None, NX=None, NY=None, L=None, Lf=None, Sc=Non
                derivati=[dict(registro=f'r{i}', memoria=f'm{m}', tabella=cir.tab, **G4._cono(cir, ind)) for i, m, ind in getattr(cir, 'derivati', ())])
     in_corsia = [o for o in ops if o.dove[1] == 'V']
     doc['statistiche'] = dict(
-        istruzioni=len(ops), due_lati=1, doppi=0, corsia=len(in_corsia), corsie=len(corsie),
+        istruzioni=len(ops), due_lati=1, doppi=0, corsia=len(in_corsia), corsie=len(corsie), riusati=riusati,
         riporti_corsia=sum(o.nome in RIPORTO for o in in_corsia), riporti_core=sum(o.nome in RIPORTO for o in ops) - sum(o.nome in RIPORTO for o in in_corsia),
         xsend_corsia=sum(o.nome == 'XSEND' for o in in_corsia), stato_corsia=sum(c == 'V' for _i, _f, c in posto_reg),
         verso=sum(o.nome == 'SEND' and o.v['core'] == base for o in ops), dalla=sum(o.nome == 'SEND' for o in in_corsia))
     return doc, (istruzioni, dati)
+
+
+def _riusa(ops, visibile, base, fissi):
+    """cambia nome ai temporanei perché un registro si riscriva appena si può: nel ciclo dell'ultima lettura, o quando l'ultima scrittura è arrivata.
+    Restano nel loro banco (porte e copie di lettura non cambiano). `fissi`: stato, costanti e uscite. Rende quanti sono riusati"""
+    letture, zone, riusati = defaultdict(list), defaultdict(list), 0
+    for o in ops:
+        for x in 'abcd':
+            if x in o.v:
+                letture[(*o.dove[:2], o.v[x])].append((o, x))
+    for o in ops:
+        if 'rd' in o.v:
+            c = o.dove[1] if o.nome != 'SEND' else 'V' if o.v['core'] == base else o.v['core']
+            y = (o.dove[0], c, o.v['rd'])
+            if y not in fissi:
+                zone[(*y[:2], y[2] // 256 if c == 'V' else y[2] >= 1792)].append((o.t, max([visibile(o)] + [a.t for a, _x in letture[y]]), o.n, y))
+    for lista in zone.values():
+        liberi = []                                             # (da quando, registro)
+        for t, fine, n, y in sorted(lista):
+            rd = y[2]
+            if liberi and min(liberi)[0] <= t:
+                libero = min(liberi)
+                liberi.remove(libero)
+                rd, riusati = libero[1], riusati + 1
+            ops[n].v['rd'] = rd
+            for a, x in letture[y]:
+                a.v[x] = rd
+            liberi.append((fine, rd))
+    return riusati
 
 
 def _calendario(ops, r, NX, NY, L, Lf, Sc, base, sparge):

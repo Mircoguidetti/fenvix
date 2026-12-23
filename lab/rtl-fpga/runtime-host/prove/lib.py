@@ -79,6 +79,8 @@ def carica_libreria():
 
 L = carica_libreria()
 memoria = C.c_long.in_dll(L, 'fnx_prova_memoria')        # la richiesta di memoria che fallisce (memoria.c)
+finita = C.c_long.in_dll(L, 'fnx_prova_finita')          # 1: da quella in poi falliscono tutte
+scrive = C.c_long.in_dll(L, 'fnx_prova_scrive')          # la fwrite che scrive meno del dovuto
 vive = C.c_long.in_dll(L, 'fnx_prova_vive')              # quanta memoria è presa e non ancora resa
 
 
@@ -113,10 +115,11 @@ class Rt:
         self.r, self.strada = C.c_void_p(), strada
         e = L.fnxrt_apri(C.byref(self.r), programma.encode(), C.byref(strada) if strada else None)
         if e:
-            testo = L.fnxrt_errore(self.r).decode(errors='replace')
+            x = Errore(e, L.fnxrt_errore(self.r).decode(errors='replace'))
+            x.avvisi = L.fnxrt_avvisi(self.r).decode(errors='replace') if self.r else ''
             L.fnxrt_chiudi(self.r)
             self.r = None
-            raise Errore(e, testo)
+            raise x
         self.info = []
         for h in range(L.fnxrt_quanti(self.r)):
             i = Info()

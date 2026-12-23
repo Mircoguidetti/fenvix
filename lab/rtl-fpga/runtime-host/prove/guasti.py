@@ -4,7 +4,7 @@
 
 Per ogni riga con del codice sceglie un cambio fra quelli possibili (confronto spostato, e/o scambiati, condizione negata, istruzione
 tolta, 1 al posto di 0): `--giro` ne sceglie un altro. Prima le prove normali; se non si accorgono di niente, le stesse con AddressSanitizer e
-UBSan. Un guasto non preso si stampa; quelli che non cambiano niente sono in guasti-noti.txt, con il motivo. Esce con 1 se ce n'è uno non
+UBSan. Un guasto non preso, o che non fa finire le prove, si stampa; quelli che non cambiano niente sono in guasti-noti.txt, con il motivo. Esce con 1 se ce n'è uno non
 preso e non noto."""
 import argparse
 import concurrent.futures as cf
@@ -12,6 +12,7 @@ import os
 import random
 import re
 import resource
+import signal
 import subprocess
 import sys
 import tempfile
@@ -20,11 +21,11 @@ import time
 QUI = os.path.dirname(os.path.abspath(__file__))
 CASA = os.path.join(QUI, '..')
 CC = ['gcc', '-std=c11', '-O0', '-w', '-fPIC']
-AVVOLGI = ['-Wl,--wrap=malloc,--wrap=calloc,--wrap=realloc,--wrap=free']
+AVVOLGI = ['-Wl,--wrap=malloc,--wrap=calloc,--wrap=realloc,--wrap=free,--wrap=fwrite']
 ASAN = ['-g', '-fsanitize=address,undefined', '-fno-sanitize-recover=all']
 NOTI = os.path.join(QUI, 'guasti-noti.txt')
 # le prove, dalla più adatta al file rotto; pochi semi, in un processo solo
-MIRATE = ['programmi', 'confini', 'errori_banco', 'sporco', 'strada_rotta', 'dal_banco', 'condizioni', 'guasti_strada', 'memoria', 'file_foto', 'accessi']
+MIRATE = ['programmi', 'confini', 'errori_banco', 'sporco', 'strada_rotta', 'dal_banco', 'condizioni', 'guasti_strada', 'memoria', 'file_foto', 'accessi', 'limiti']
 ORDINE = {'json.c': ['json', 'programmi', 'memoria'], 'sha256.c': ['sha256', 'condizioni'], 'derivati.c': ['operazioni', 'sequenze'] + MIRATE}
 # errori verosimili che i cambi automatici non fanno: (file, com'è, come diventa)
 MIRATI = [
@@ -34,6 +35,8 @@ MIRATI = [
     ('stato.c', 'for (uint32_t c = 0; c < x->copie; c++)', 'for (uint32_t c = 1; c < x->copie; c++)'),
     ('stato.c', 'rt->s.fuori && q < x->np', 'rt->s.fuori && q < 1'),
     ('stato.c', 'u ? rt->j - 1 : rt->j)', 'rt->j)'),
+    ('stato.c', 'f->j = rt->j;', 'f->j = (uint32_t)rt->j;'),
+    ('derivati.c', 'for (uint32_t k = z->nargs; k--;) {', 'for (uint32_t k = z->nargs < 8 ? z->nargs : 8; k--;) {'),
     ('stato.c', 'f->errore = rt->coda.errore == FNXRT_EBANCO', 'f->errore = 0'),
     ('stato.c', '(rt->gruppo[l->x[z].a - l->x[i].a] & 0xffff)', 'rt->gruppo[l->x[z].a - l->x[i].a]'),
     ('derivati.c', 'confronta(ind, parole32(x->ind.w), &m->voci, 1) < 0', 'ind[0] < m->voci'),
@@ -42,6 +45,14 @@ MIRATI = [
     ('stato.c', 'memset(v, 0, 4 * (size_t)n * p);', 'memset(v, 0, 4 * p);'),
     ('stato.c', '(r = di_chi(rt, d)) && r->derivato', '(r = di_chi(rt, d)) && r->derivato && x->tipo == FNXRT_REGISTRO'),
     ('corsa.c', 'o = esito ? esito : &qui', 'o = esito'),
+    ('corsa.c', 'n > UINT64_MAX - rt->j', 'n >= UINT64_MAX - rt->j'),
+    ('stato.c', 'f->errore = rt->coda.errore == FNXRT_EBANCO', 'f->errore = rt->coda.errore != 0'),
+    ('stato.c', 'bene = scrivi_foto(o, f);', 'scrivi_foto(o, f);'),
+    ('derivati.c', 'm->a + ind[0] * m->ppv + q', 'm->a + (ind[0] & 0xfff) * m->ppv + q'),
+    ('programma.c', 'x->a = FNX_INDIRIZZO(core, FNX_SP_MEM, base);', 'x->a = FNX_INDIRIZZO(core & 1023, FNX_SP_MEM, base);'),
+    ('programma.c', 'i >= r->np && p->fpga == q->fpga && p->ind', 'i >= r->np && p->ind'),
+    ('programma.c', 'if (!v) return fnx_memoria(rt), -1;', 'if (!v) return -1;'),
+    ('stato.c', 'rt->nbing && g < f->ncoda', 'g < f->ncoda'),
     ('programma.c', 'r->derivato && r->cache == SIZE_MAX', 'y->tipo == FNXRT_REGISTRO && r->derivato && r->cache == SIZE_MAX'),
     ('programma.c', 'o->derivato = rt->reg[rt->parti[n->i].reg].derivato', 'o->derivato = 0'),
     ('programma.c', 'if (rt->cond != ROTTA) rt->cond = DA_CARICARE;', 'rt->cond = DA_CARICARE;'),
@@ -104,6 +115,11 @@ def scegli(file, giro):
             yield file, i, riga, c, righe
 
 
+def quale(righe, i):
+    """'1' per la prima riga scritta così nel file, '2' per la seconda..."""
+    return str(sum(x.strip() == righe[i].strip() for x in righe[:i + 1]))
+
+
 def mirati():
     for file, da, a in MIRATI:
         with open(os.path.join(CASA, 'src', file), encoding='utf-8') as f:
@@ -120,15 +136,17 @@ def collega(t, file, oggetti, opzioni):
 
 
 def corri(o, prove, semi, resta, asan):
-    """vero se le prove si accorgono del guasto; un giro senza fine conta, e si ferma dopo `resta` secondi"""
+    """'' se le prove passano, 'preso' se una fallisce, 'non finisce' dopo `resta` secondi, 'UCCISO' se le ha fermate il sistema (memoria
+    della macchina finita: non dice niente del guasto)"""
     ambiente = dict(os.environ, FNXRT_LIB=o)
     if asan:
         ambiente.update(LD_PRELOAD=asan, PYTHONMALLOC='malloc', ASAN_OPTIONS='detect_leaks=0')
     limite = None if asan else lambda: resource.setrlimit(resource.RLIMIT_AS, (3 << 30, 3 << 30))
     try:
-        return subprocess.run([sys.executable, '-B', '-c', CORRI % (QUI, prove, semi)], env=ambiente, capture_output=True, timeout=resta, preexec_fn=limite).returncode != 0
+        e = subprocess.run([sys.executable, '-B', '-c', CORRI % (QUI, prove, semi)], env=ambiente, capture_output=True, timeout=resta, preexec_fn=limite).returncode
+        return '' if not e else 'UCCISO' if e == -signal.SIGKILL else 'preso'
     except subprocess.TimeoutExpired:
-        return True
+        return 'non finisce'
 
 
 def prova(file, i, riga, c, righe, oggetti, oggetti_asan, asan):
@@ -148,12 +166,11 @@ def prova(file, i, riga, c, righe, oggetti, oggetti_asan, asan):
                 break
         else:
             return 'non compila', c[0]
-        if corri(o, prove, 400, 90, None):
-            return 'preso', rotta
+        if esito := corri(o, prove, 400, 90, None):
+            return esito, rotta
         o, bene = collega(t, file, oggetti_asan, ASAN)
-        if not bene or corri(o, prove, 200, 240, asan):
-            return 'preso con AddressSanitizer', rotta
-        return 'NON PRESO', rotta
+        esito = corri(o, prove, 200, 240, asan) if bene else 'preso'
+        return esito + ' con AddressSanitizer' if esito else 'NON PRESO', rotta
 
 
 def main():
@@ -167,7 +184,7 @@ def main():
     noti = set()
     if os.path.exists(NOTI):
         with open(NOTI, encoding='utf-8') as f:
-            noti = {tuple(r.rstrip('\n').split('\t')[:3]) for r in f if '\t' in r}
+            noti = {tuple(r.rstrip('\n').split('\t')[:4]) for r in f if '\t' in r}
     inizio, conta, male = time.time(), {}, 0
     with tempfile.TemporaryDirectory() as t:
         interi = {}
@@ -185,11 +202,11 @@ def main():
             if any(s.result()[0] != 'NON PRESO' for s in sani):
                 sys.exit('le prove non passano sulla libreria senza guasti')
             for (file, i, riga, _c, _r), (esito, rotta) in zip(tutti, e.map(lambda x: prova(*x, interi['normali'], interi['asan'], asan), tutti)):
-                noto = esito == 'NON PRESO' and (file, riga.strip(), rotta.strip()) in noti
+                noto = esito == 'NON PRESO' and (file, quale(_r, i), riga.strip(), rotta.strip()) in noti
                 conta['noto' if noto else esito] = conta.get('noto' if noto else esito, 0) + 1
-                if esito == 'NON PRESO' and not noto:
-                    male += 1
-                    print(f'NON PRESO {file}:{i + 1}\n    era  {riga.strip()}\n    ora  {rotta.strip()}', flush=True)
+                if esito[:3] in ('NON', 'UCC', 'non') and not noto:      # quelli che non finiscono si guardano a mano: la macchina può solo essere lenta
+                    male += esito[:3] in ('NON', 'UCC')
+                    print(f'{esito} {file}:{i + 1} ({quale(_r, i)})\n    era  {riga.strip()}\n    ora  {rotta.strip()}', flush=True)
     print(f'giro {a.giro}, parte {a.parte}: {conta} in {time.time() - inizio:.0f} s')
     sys.exit(male > 0)
 

@@ -1,52 +1,50 @@
 Guasti che nessuna prova può prendere, perché il risultato non cambia o perché qui non si può provocare il caso.
-Una riga l'uno, con una tabulazione fra un campo e l'altro: file, com'era la riga, come diventa, motivo.
-derivati.c	for (uint32_t i = na > nb ? na : nb; i--;) {	for (uint32_t i = na >= nb ? na : nb; i--;) {	a parità è lo stesso numero
-derivati.c	if (k > w) k = w;	if (k >= w) k = w;	a parità è lo stesso numero
-json.c	char c = l->p < l->n ? l->d->t[l->p] : 0;	char c = l->p <= l->n ? l->d->t[l->p] : 0;	è già alla fine: il controllo dopo rifiuta lo stesso il documento
-json.c	if (d->n >= UINT32_MAX) return (uint32_t)sbaglia(l, "documento troppo grande");	if (0) return (uint32_t)sbaglia(l, "documento troppo grande");	serve un documento da più di 4 GB
-json.c	if (d->x[oggetto].tipo != J_OGGETTO) return 0;	;	i figli di una lista hanno come chiave tutto il documento: non è uguale a nessun nome cercato
-json.c	if (l->esito) return 0;	;	dopo la memoria finita si scrive sul nodo 0, e il documento è rifiutato lo stesso
-json.c	if (l->p - p0 > UINT32_MAX) return sbaglia(l, "numero troppo lungo");	;	serve un documento da più di 4 GB
-json.c	if (l->p < l->n && (t[l->p] == '+' || t[l->p] == '-')) l->p++;	if (l->p <= l->n && (t[l->p] == '+' || t[l->p] == '-')) l->p++;	è già alla fine: il controllo dopo rifiuta lo stesso il documento
-json.c	if (l->p >= l->n || t[l->p] != '"') return sbaglia(l, "serve un testo fra virgolette");	if (l->p > l->n || t[l->p] != '"') return sbaglia(l, "serve un testo fra virgolette");	è già alla fine: il controllo dopo rifiuta lo stesso il documento
-json.c	if (l->p >= l->n || t[l->p] != ':') return sbaglia(l, "mancano i due punti");	if (l->p > l->n || t[l->p] != ':') return sbaglia(l, "mancano i due punti");	è già alla fine: il controllo dopo rifiuta lo stesso il documento
-json.c	if (l->p >= l->n) return sbaglia(l, "testo senza fine");	;	oltre la fine il controllo dell'UTF-8 non ha più byte e rifiuta lo stesso il documento
-json.c	int n = utf8((const unsigned char *)t + l->p, l->n - l->p);	int n = utf8((const unsigned char *)t + l->p, l->n + l->p);	un carattere tagliato dalla fine del testo si rifiuta un giro dopo, come testo senza fine
-json.c	return 0;	return -1;	l'errore resta scritto in l->esito: chi chiama continua un po', ma il documento è rifiutato lo stesso con il primo testo
-json.c	return h ^ h >> 32;	return h ^ h << 32;	cambia solo come si spargono i nomi nella tabella
-json.c	size_t cap = d->cap ? 2 * d->cap : 256;	size_t cap = d->cap ? 2 + d->cap : 256;	cambia solo quanta memoria si chiede in anticipo, o quante volte
-json.c	static int finita(struct lettore *l) { l->esito = 2; return 0; }	static int finita(struct lettore *l) { l->esito = 2; return -1; }	l'errore resta scritto in l->esito: chi chiama continua un po', ma il documento è rifiutato lo stesso con il primo testo
-programma.c	c->ccost = cap;	;	cambia solo quanta memoria si chiede in anticipo, o quante volte
-programma.c	c->off = 0;	c->off = 1;	cambia solo quanta memoria si chiede in anticipo, o quante volte
-programma.c	else if (!(*t = malloc((size_t)lungo + 1))) e = fnx_memoria(rt);	else if (!(*t = malloc((size_t)lungo + 0))) e = fnx_memoria(rt);	di un file vuoto la libreria C di Linux dà comunque un posto valido; altrove potrebbe dare NULL
-programma.c	fnx_sha256_inizia(&h);                            /* l'impronta del programma: il JSON ha dentro lo sha256 del binario */	;	l'impronta è un altro numero, ma sempre uno diverso per ogni programma
-programma.c	for (; s->x[h]; h = (h + 1) & (s->m - 1))	for (; s->x[h]; h = (h - 1) & (s->m - 1))	si cerca all'indietro invece che in avanti, ma sempre nello stesso verso
-programma.c	for (k = o[i] + 1; k < (X(o[i]).segue ? X(o[i]).segue : D->n); k++) nposti += X(k).tipo == J_LISTA && X(k).n == 3;	for (k = o[i] + 1; k < (X(o[i]).segue ? X(o[i]).segue : D->n); k++) nposti += X(k).tipo == J_LISTA || X(k).n == 3;	cambia solo quanta memoria si chiede in anticipo, o quante volte
-programma.c	for (size_t n = 0, v = 1; v <= l; v++)        /* nell'ordine del file dentro ogni livello */	for (size_t n = 0, v = 0; v <= l; v++)        /* nell'ordine del file dentro ogni livello */	un giro in più che non trova nessuno
-programma.c	for (uint32_t i = 0; i < 2; i++)              /* quanti posti in tutto: al più uno per ogni lista da tre */	for (uint32_t i = 0; i <= 2; i++)              /* quanti posti in tutto: al più uno per ogni lista da tre */	cambia solo quanta memoria si chiede in anticipo, o quante volte
-programma.c	free(t);	;	serve un disco che si rompe a metà di una lettura
-programma.c	if (r) v[n++] = (uint32_t)r;	if (!(r)) v[n++] = (uint32_t)r;	aggiunge parole a zero in cima, che la riga dopo toglie; il riporto ha già la sua parola
-programma.c	if (z->w > c->w) c->w = z->w;	if (z->w >= c->w) c->w = z->w;	a parità è lo stesso numero
-programma.c	int regola, kk[3] = {0, 0, 0};	int regola, kk[3] = {0, 1, 0};	valore iniziale che non si legge mai così
-programma.c	return (size_t)(h ^ h >> 29);	return (size_t)(h ^ h << 29);	cambia solo come si spargono i nomi nella tabella
-programma.c	return p < q ? -1 : p > q;	return p < q ? -1 : p >= q;	due elementi uguali: qui non ce ne sono, o il loro ordine non conta
-programma.c	return x->reg != y->reg ? (x->reg < y->reg ? -1 : 1) : x->bit < y->bit ? -1 : x->bit > y->bit;	return x->reg != y->reg ? (x->reg < y->reg ? -1 : 1) : x->bit <= y->bit ? -1 : x->bit > y->bit;	due elementi uguali: qui non ce ne sono, o il loro ordine non conta
-programma.c	rt->ultimo = calloc(rt->nbing + 1, sizeof *rt->ultimo);	rt->ultimo = calloc(rt->nbing + 0, sizeof *rt->ultimo);	di zero parole la libreria C di Linux dà comunque un posto valido; altrove potrebbe dare NULL
-programma.c	uint32_t *di, l = 0;	uint32_t *di, l = 1;	un giro in più che non trova nessuno
-programma.c	uint32_t l = 0;	uint32_t l = 1;	tutti i livelli salgono di uno: l'ordine è lo stesso
-programma.c	uint64_t h = 1469598103934665603u + (uint64_t)classe;	uint64_t h = 1469598103934665603u - (uint64_t)classe;	cambia solo come si spargono i nomi nella tabella
-programma.c	uint64_t w = 0;	uint64_t w = 1;	esce dalla cima dopo otto spostamenti
-programma.c	va_end(a);	;	su x86-64 non fa niente
-programma.c	x->prendi = c->nprendi;	;	si copiano anche i registri dei coni prima, che poi vengono coperti: più lento, stesso risultato
-stato.c	else if (lungo < TESTA + 32 || fread(t, 1, TESTA, i) != TESTA || memcmp(t, "FNXFOTO1", 8))	else if (lungo < TESTA - 32 || fread(t, 1, TESTA, i) != TESTA || memcmp(t, "FNXFOTO1", 8))	un file così corto si rifiuta poi per la lunghezza
-stato.c	fnxrt_foto *f = m > (SIZE_MAX / 2 - sizeof *f) / 4 ? NULL : calloc(1, sizeof *f + 4 * m);	fnxrt_foto *f = m >= (SIZE_MAX / 2 - sizeof *f) / 4 ? NULL : calloc(1, sizeof *f + 4 * m);	serve una fotografia grande quanto tutta la memoria
-stato.c	for (size_t k = 0; k < m; k++) f->v[k] = (uint32_t)prendi(p + 4 * k, 4);	for (size_t k = 0; k <= m; k++) f->v[k] = (uint32_t)prendi(p + 4 * k, 4);	la struttura finisce con 4 byte di riempimento: la parola in più è lì
-stato.c	for (uint32_t i = 0; i < rt->nmem && !e; i++) e = scrivi_memoria(rt, &rt->mem[i], 0, rt->mem[i].voci, f->v + rt->mem[i].off);	for (uint32_t i = 0; i <= rt->nmem && !e; i++) e = scrivi_memoria(rt, &rt->mem[i], 0, rt->mem[i].voci, f->v + rt->mem[i].off);	la memoria in più è tutta a zero: zero voci, niente da scrivere
-stato.c	l->cap = cap;	;	cambia solo quanta memoria si chiede in anticipo, o quante volte
-stato.c	long lungo = 0;	long lungo = 1;	valore iniziale che non si legge mai così
-stato.c	return x->f != y->f ? (x->f < y->f ? -1 : 1) : x->a < y->a ? -1 : x->a > y->a;	return x->f != y->f ? (x->f <= y->f ? -1 : 1) : x->a < y->a ? -1 : x->a > y->a;	due elementi uguali: qui non ce ne sono, o il loro ordine non conta
-stato.c	rt->toccato[r - rt->reg] = 1;	rt->toccato[r - rt->reg] = 0;	il registro si scrive due volte; vince il valore giusto perché il qsort di glibc non scambia gli elementi uguali
-stato.c	size_t cap = 2 * (l->n + altri);	size_t cap = 2 + (l->n + altri);	cambia solo quanta memoria si chiede in anticipo, o quante volte
-stato.c	size_t m = 0;	size_t m = 1;	valore iniziale che non si legge mai così
-stato.c	size_t nt = 0, parole = 0;	size_t nt = 0, parole = 1;	cambia solo quanta memoria si chiede in anticipo, o quante volte
-stato.c	uint64_t nc = 0;	uint64_t nc = 1;	valore iniziale che non si legge mai così
+Una riga l'uno, con una tabulazione fra un campo e l'altro: file, quale delle righe scritte uguali, com'era la riga, come diventa, motivo.
+derivati.c	1	for (uint32_t i = na > nb ? na : nb; i--;) {	for (uint32_t i = na >= nb ? na : nb; i--;) {	a parità è lo stesso numero
+derivati.c	1	if (k > w) k = w;	if (k >= w) k = w;	a parità è lo stesso numero
+json.c	1	char c = l->p < l->n ? l->d->t[l->p] : 0;	char c = l->p <= l->n ? l->d->t[l->p] : 0;	è già alla fine: il controllo dopo rifiuta lo stesso il documento
+json.c	1	if (d->n >= UINT32_MAX) return (uint32_t)sbaglia(l, "documento troppo grande");	if (0) return (uint32_t)sbaglia(l, "documento troppo grande");	serve un documento da più di 4 GB
+json.c	1	if (d->x[oggetto].tipo != J_OGGETTO) return 0;	;	i figli di una lista hanno come chiave tutto il documento: non è uguale a nessun nome cercato
+json.c	1	if (l->p - p0 > UINT32_MAX) return sbaglia(l, "numero troppo lungo");	;	serve un documento da più di 4 GB
+json.c	1	if (l->p < l->n && (t[l->p] == '+' || t[l->p] == '-')) l->p++;	if (l->p <= l->n && (t[l->p] == '+' || t[l->p] == '-')) l->p++;	è già alla fine: il controllo dopo rifiuta lo stesso il documento
+json.c	1	if (l->p >= l->n || t[l->p] != '"') return sbaglia(l, "serve un testo fra virgolette");	if (l->p > l->n || t[l->p] != '"') return sbaglia(l, "serve un testo fra virgolette");	è già alla fine: il controllo dopo rifiuta lo stesso il documento
+json.c	1	if (l->p >= l->n || t[l->p] != ':') return sbaglia(l, "mancano i due punti");	if (l->p > l->n || t[l->p] != ':') return sbaglia(l, "mancano i due punti");	è già alla fine: il controllo dopo rifiuta lo stesso il documento
+json.c	1	if (l->p >= l->n) return sbaglia(l, "testo senza fine");	;	oltre la fine il controllo dell'UTF-8 non ha più byte e rifiuta lo stesso il documento
+json.c	1	return h ^ h >> 32;	return h ^ h << 32;	cambia solo come si spargono i nomi nella tabella
+json.c	1	size_t cap = d->cap ? 2 * d->cap : 256;	size_t cap = d->cap ? 2 + d->cap : 256;	cambia solo quanta memoria si chiede in anticipo, o quante volte
+json.c	1	static int finita(struct lettore *l) { l->esito = 2; return 0; }	static int finita(struct lettore *l) { l->esito = 2; return -1; }	l'errore resta scritto in l->esito: chi chiama continua un po', ma il documento è rifiutato lo stesso con il primo testo
+programma.c	1	c->ccost = cap;	;	cambia solo quanta memoria si chiede in anticipo, o quante volte
+programma.c	1	c->off = 0;	c->off = 1;	cambia solo quanta memoria si chiede in anticipo, o quante volte
+programma.c	1	else if (!(*t = malloc((size_t)lungo + 1))) e = fnx_memoria(rt);	else if (!(*t = malloc((size_t)lungo + 0))) e = fnx_memoria(rt);	di un file vuoto la libreria C di Linux dà comunque un posto valido; altrove potrebbe dare NULL
+programma.c	1	fnx_sha256_inizia(&h);                            /* l'impronta del programma: il JSON ha dentro lo sha256 del binario */	;	l'impronta è un altro numero, ma sempre uno diverso per ogni programma
+programma.c	1	for (; s->x[h]; h = (h + 1) & (s->m - 1))	for (; s->x[h]; h = (h - 1) & (s->m - 1))	si cerca all'indietro invece che in avanti, ma sempre nello stesso verso
+programma.c	1	for (k = o[i] + 1; k < (X(o[i]).segue ? X(o[i]).segue : D->n); k++) nposti += X(k).tipo == J_LISTA && X(k).n == 3;	for (k = o[i] + 1; k < (X(o[i]).segue ? X(o[i]).segue : D->n); k++) nposti += X(k).tipo == J_LISTA || X(k).n == 3;	cambia solo quanta memoria si chiede in anticipo, o quante volte
+programma.c	1	for (size_t n = 0, v = 1; v <= l; v++)        /* nell'ordine del file dentro ogni livello */	for (size_t n = 0, v = 0; v <= l; v++)        /* nell'ordine del file dentro ogni livello */	un giro in più che non trova nessuno
+programma.c	1	for (uint32_t i = 0; i < 2; i++)              /* quanti posti in tutto: al più uno per ogni lista da tre */	for (uint32_t i = 0; i <= 2; i++)              /* quanti posti in tutto: al più uno per ogni lista da tre */	cambia solo quanta memoria si chiede in anticipo, o quante volte
+programma.c	1	if (r) v[n++] = (uint32_t)r;	if (!(r)) v[n++] = (uint32_t)r;	aggiunge parole a zero in cima, che la riga dopo toglie; il riporto ha già la sua parola
+programma.c	1	if (z->w > c->w) c->w = z->w;	if (z->w >= c->w) c->w = z->w;	a parità è lo stesso numero
+programma.c	1	int regola, kk[3] = {0, 0, 0};	int regola, kk[3] = {0, 1, 0};	valore iniziale che non si legge mai così
+programma.c	1	return (size_t)(h ^ h >> 29);	return (size_t)(h ^ h << 29);	cambia solo come si spargono i nomi nella tabella
+programma.c	1	return p < q ? -1 : p > q;	return p < q ? -1 : p >= q;	due elementi uguali: qui non ce ne sono, o il loro ordine non conta
+programma.c	1	return x->reg != y->reg ? (x->reg < y->reg ? -1 : 1) : x->bit < y->bit ? -1 : x->bit > y->bit;	return x->reg != y->reg ? (x->reg < y->reg ? -1 : 1) : x->bit <= y->bit ? -1 : x->bit > y->bit;	due elementi uguali: qui non ce ne sono, o il loro ordine non conta
+programma.c	1	rt->ultimo = calloc(rt->nbing + 1, sizeof *rt->ultimo);	rt->ultimo = calloc(rt->nbing + 0, sizeof *rt->ultimo);	di zero parole la libreria C di Linux dà comunque un posto valido; altrove potrebbe dare NULL
+programma.c	1	uint32_t *di, l = 0;	uint32_t *di, l = 1;	un giro in più che non trova nessuno
+programma.c	1	uint32_t l = 0;	uint32_t l = 1;	tutti i livelli salgono di uno: l'ordine è lo stesso
+programma.c	1	uint64_t h = 1469598103934665603u + (uint64_t)classe;	uint64_t h = 1469598103934665603u - (uint64_t)classe;	cambia solo come si spargono i nomi nella tabella
+programma.c	1	uint64_t w = 0;	uint64_t w = 1;	esce dalla cima dopo otto spostamenti
+programma.c	1	va_end(a);	;	su x86-64 non fa niente
+programma.c	1	x->prendi = c->nprendi;	;	si copiano anche i registri dei coni prima, che poi vengono coperti: più lento, stesso risultato
+stato.c	1	else if (lungo < TESTA + 32 || fread(t, 1, TESTA, i) != TESTA || memcmp(t, "FNXFOTO1", 8))	else if (lungo < TESTA - 32 || fread(t, 1, TESTA, i) != TESTA || memcmp(t, "FNXFOTO1", 8))	un file così corto si rifiuta poi per la lunghezza
+stato.c	1	fnxrt_foto *f = m > (SIZE_MAX / 2 - sizeof *f) / 4 ? NULL : calloc(1, sizeof *f + 4 * m);	fnxrt_foto *f = m >= (SIZE_MAX / 2 - sizeof *f) / 4 ? NULL : calloc(1, sizeof *f + 4 * m);	serve una fotografia grande quanto tutta la memoria
+stato.c	1	for (size_t k = 0; k < m; k++) f->v[k] = (uint32_t)prendi(p + 4 * k, 4);	for (size_t k = 0; k <= m; k++) f->v[k] = (uint32_t)prendi(p + 4 * k, 4);	la struttura finisce con 4 byte di riempimento: la parola in più è lì
+stato.c	1	for (uint32_t i = 0; i < rt->nmem && !e; i++) e = scrivi_memoria(rt, &rt->mem[i], 0, rt->mem[i].voci, f->v + rt->mem[i].off);	for (uint32_t i = 0; i <= rt->nmem && !e; i++) e = scrivi_memoria(rt, &rt->mem[i], 0, rt->mem[i].voci, f->v + rt->mem[i].off);	la memoria in più è tutta a zero: zero voci, niente da scrivere
+stato.c	1	l->cap = cap;	;	cambia solo quanta memoria si chiede in anticipo, o quante volte
+stato.c	1	long lungo = 0;	long lungo = 1;	valore iniziale che non si legge mai così
+stato.c	1	return x->f != y->f ? (x->f < y->f ? -1 : 1) : x->a < y->a ? -1 : x->a > y->a;	return x->f != y->f ? (x->f <= y->f ? -1 : 1) : x->a < y->a ? -1 : x->a > y->a;	due elementi uguali: qui non ce ne sono, o il loro ordine non conta
+stato.c	1	rt->toccato[r - rt->reg] = 1;	rt->toccato[r - rt->reg] = 0;	il registro si scrive due volte; vince il valore giusto perché il qsort di glibc non scambia gli elementi uguali
+stato.c	1	size_t cap = 2 * (l->n + altri);	size_t cap = 2 + (l->n + altri);	cambia solo quanta memoria si chiede in anticipo, o quante volte
+stato.c	1	size_t m = 0;	size_t m = 1;	valore iniziale che non si legge mai così
+stato.c	1	size_t nt = 0, parole = 0;	size_t nt = 0, parole = 1;	cambia solo quanta memoria si chiede in anticipo, o quante volte
+stato.c	1	uint64_t nc = 0;	uint64_t nc = 1;	valore iniziale che non si legge mai così
+json.c	2	return 0;	return -1;	l'errore resta scritto in l->esito: il documento è rifiutato lo stesso con il primo testo
+stato.c	1	for (uint32_t i = 0; i < rt->nreg; i++)	for (uint32_t i = 0; i <= rt->nreg; i++)	la voce in più di rt->reg c'è sempre ed è a 0: larghezza 0, quindi niente da controllare

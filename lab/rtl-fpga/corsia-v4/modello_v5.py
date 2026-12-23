@@ -31,7 +31,6 @@ def copia_privata(percorso, nome):
     return m
 
 
-sys.path.insert(0, os.path.join(LAB, 'isa-v4'))                 # carica4.py cerca lì il modello della v4
 MV = copia_privata(os.path.join(LAB, 'isa-v4', 'modello_v4.py'), 'modello_v4_per_corsia')
 K = copia_privata(os.path.join(PROVA, 'corsia_isa.py'), 'corsia_isa_v5')
 RIF = copia_privata(os.path.join(LAB, 'fase3', 'modello', 'modello_rif.py'), 'modello_rif_per_corsia')      # solo per leggere i file v2/v4
@@ -49,7 +48,7 @@ class Programma(MV.Programma):
     """`dati`: i byte di NOME.fnxc.bin. `senza`: controlli K da non fare prima di partire, solo per le prove (None: tutti)."""
 
     def __init__(self, doc, istruzioni, dati=b'', senza=()):
-        self.dati, self.senza = dati, senza
+        self.dati, self.senza, self.istruzioni = dati, senza, istruzioni
         super().__init__(doc, istruzioni)
 
     @classmethod
@@ -66,8 +65,12 @@ class Programma(MV.Programma):
         for n in ('isa', 'voli', 'F', 'NX', 'NY', 'L', 'Lf', 'Sc', 'Pc', 'vcpl', 'R', 'Rn', 'Rnd'):
             K.esige(type(doc.get(n)) is int, 1, f'parametro {n} mancante o non intero')
         self.base, self.Lf, self.Sc, self.Pc = doc['NX'] * doc['NY'], doc['Lf'], doc['Sc'], doc['Pc']
+        MV.esige(1 <= doc['F'] <= 8, 'F fuori dai limiti (ISA v4 §1)')
         MV.esige(set(istruzioni) <= {(k['fpga'], k['core']) for k in doc['core']}, 'istruzioni per un core che non c\'è')
         self.corsie = {c['fpga']: c for c in K.leggi_corsie(doc['corsie'], self.dati, doc['corsia_sha256'], doc['F'])}      # K13
+        for k in doc['core']:                                   # la v4 guarda solo l'intervallo: 7.5 le andrebbe bene
+            K.esige(all(type(x) is int for x in (k['fpga'], k['core'], k['Rd'], *k['tabella'], *(y for z in (*k['init'], *k.get('cassetta', ())) for y in z))), 13,
+                    f'core {(k["fpga"], k["core"])}: un numero non è intero')
         self._controlli(doc, istruzioni)                        # K1-K12
         self.veloci = {}                                        # f -> {ciclo: [(posto, nome, campi)]}
         for f, c in self.corsie.items():
@@ -150,9 +153,6 @@ class Programma(MV.Programma):
         else:
             super()._statico(fc, k, t, nome, v, invii)
 
-    def strada(self, a, b, q):
-        return super().strada(a, b, q) if b < self.base else [(('arrivo', b), q)]
-
     def _lotti(self, lotti, invii):
         """un XSEND della corsia conta s + L come gli altri (CORSIA §5), e la corsia non ha cassetta"""
         MV.esige(all(c != self.base for x in lotti for z in x['voci'] for c, _q in z.get('posti', ())), 'posto di cassetta nella corsia')
@@ -175,13 +175,15 @@ class Fpga(MV.Fpga):
     def avvia(self):
         super().avvia()
         self.autore = {}                                        # (core, registro) -> [(T, istruzione che l'ha scritto)], le ultime due
-        self.letti, self.xsend, self.caselle = {}, set(), set()
 
     def _pausa(self):
         super()._pausa()
         self.pausa = self.m.p.pausa_minima[self.f] - 1          # questo ciclo vero è già il primo
 
     def _emetti(self, n):
+        if self.t == 0:                                         # le note del Vcycle prima non servono più: senza questo la memoria cresce a ogni Vcycle
+            self.colleg = {k: x for k, x in self.colleg.items() if k[1] >= n}
+            self.letti, self.xsend, self.caselle = {}, set(), set()
         super()._emetti(n)
         if self.corsia:
             for s, nome, v in self.m.p.veloci[self.f].get(self.t, ()):
@@ -204,8 +206,8 @@ class Fpga(MV.Fpga):
             self.autore[(c, r)] = self.autore.get((c, r), [])[-1:] + [(T, nome)]
 
     def _casella(self, slot, dove):
-        regola((self.j, slot) not in self.caselle, 12, f'{dove}: casella scritta due volte')
-        self.caselle.add((self.j, slot))
+        regola(slot not in self.caselle, 12, f'{dove}: casella scritta due volte')
+        self.caselle.add(slot)
 
     def _esegui(self, n, T, c, nome, v, k):
         """core normale: la v4 fa il lavoro, tranne il SEND verso la corsia"""
@@ -213,7 +215,7 @@ class Fpga(MV.Fpga):
         if nome == 'SEND':
             if v['core'] == p.base:
                 return self._veloce(n, c, None, nome, v)
-            if not (0 <= v['core'] < p.base and (self.f, v['core']) in p.core and p.rete <= v['rd'] < p.R):
+            if not ((self.f, v['core']) in p.core and p.rete <= v['rd'] < p.R):
                 return regola(False, 7, f'{dove}: arrivo sbagliato')
         self._riporto(T, c, nome, v, dove)
         super()._esegui(n, T, c, nome, v, k)
@@ -267,8 +269,9 @@ class Fpga(MV.Fpga):
             regola(v['rd'] // K.BANCO == K.PORTE + s, 4, f'{dove}: scrive nel banco {v["rd"] // K.BANCO}')
         regola(self.volo.get((d, v['rd']), (-1, -1))[1] <= T, 9, f'{dove}: due effetti in volo su r{v["rd"]} del core {d}')
         self.volo[(d, v['rd'])] = (T, T + dopo)
-        # per le letture dei core normali (`MV.Fpga._esegui`): ciclo, Vcycle di chi scrive, e di chi aveva scritto prima
-        self.scritto[(d, v['rd'])] = (T, {self.j}, (self.scritto.get((d, v['rd'])) or (0, self.di_prima(d, v['rd'])))[1])
+        # per le letture dei core normali (`MV.Fpga._esegui`): ciclo e Vcycle di chi scrive. Chi aveva scritto prima (terzo posto) non serve: in ogni
+        # ciclo la corsia viene dopo i core, che quindi leggono sempre prima di questa scrittura
+        self.scritto[(d, v['rd'])] = (T, {self.j}, set())
         self._effetto(T, d, v['rd'], nome, T + dopo, dove)
         self.effetti[n + dopo].append(('r', d, v['rd'], val))
 
@@ -314,15 +317,11 @@ class Limiti(CARICA.Caricatore):
     """I limiti di `carica4.py` (parole per core, code, tabelle) su un programma con la corsia, che per la raccolta è un core in più.
     Le tabelle che ne escono, X e le scritture dell'host sono lavoro della C7: qui conta solo se il programma entra (`NonAdatto`)."""
 
-    def __init__(self, p, istruzioni, limiti=None):
+    def __init__(self, p, limiti=None):
         CARICA.MV = types.SimpleNamespace(Programma=lambda _doc, _ist: p)       # già letto e controllato
-        super().__init__(p.doc, istruzioni, limiti)
-
-    def _raccolta(self, f):
-        self.di_corsia = f in self.p.corsie
-        super()._raccolta(f)
+        super().__init__(p.doc, p.istruzioni, limiti)
 
     def _riempimento(self, passi, arrivati):
         """nella coda un valore della corsia entra già a s + Lf, non a s + L (CORSIA §10, C7 (e))"""
         p = self.p
-        return super()._riempimento(passi, [(t - (p.L - p.Lf if self.di_corsia and c == p.base else 0), c) for t, c in arrivati])
+        return super()._riempimento(passi, [(t - (p.L - p.Lf if c == p.base else 0), c) for t, c in arrivati])

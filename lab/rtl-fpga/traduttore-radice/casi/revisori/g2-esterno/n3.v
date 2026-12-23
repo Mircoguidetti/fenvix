@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] x, output [3:0] z); reg [3:0] m; wire [3:0] w; genvar i; generate for (i=0;i<4;i=i+1) begin: g assign w[i] = x[3-i]; end endgenerate always @(posedge clk) m <= w; assign z = m; endmodule

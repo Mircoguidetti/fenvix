@@ -152,9 +152,9 @@ Ognuna con un errore che prenderebbe; alla fine i **guasti**: si rompe una riga 
 
 | Prova | Durata qui, 4 processi | Si divide? | Memoria | Su GitHub Actions |
 | --- | --- | --- | --- | --- |
-| Tutte le prove una volta | 24 s (2-5 min) | sì, per seme | sotto 1 GB | 1-2 min in più per far partire la macchina e copiare il ramo; stessi 4 processori: nessun guadagno |
-| Le stesse con AddressSanitizer | 117 s (5-10 min) | sì, per seme | sotto 2 GB | come sopra |
-| Guasti, 1.071 invece degli 80 previsti (li sceglie un programma, uno per riga); ci si ferma alla prima prova che se ne accorge | 21 min (5-15) | sì, per guasto | sotto 2 GB | con 4 macchine circa 6 min: si risparmiano 15 minuti, ma si fanno poche volte e si leggono i risultati a mano |
+| Tutte le prove una volta | 25 s (2-5 min) | sì, per seme | sotto 1 GB | 1-2 min in più per far partire la macchina e copiare il ramo; stessi 4 processori: nessun guadagno |
+| Le stesse con AddressSanitizer | 134 s (5-10 min) | sì, per seme | sotto 2 GB | come sopra |
+| Guasti, 1.092 invece degli 80 previsti (li sceglie un programma, uno per riga); ci si ferma alla prima prova che se ne accorge | 21-33 min (5-15) | sì, per guasto | sotto 2 GB | con 4 macchine circa 6 min: si risparmiano 15 minuti, ma si fanno poche volte e si leggono i risultati a mano |
 
 **Stesso risultato nei due posti?** Sì per "passa o non passa": semi fissi e nessun tempo misurato. Un compilatore di versione diversa può solo dare avvisi diversi.
 **Perché non GitHub:** le macchine standard sono gratis (il ramo è pubblico), ma il guadagno è di minuti e ogni giro di correzione chiede un commit e un'attesa. **Quando si rifà il conto:** se le durate vere di una
@@ -203,3 +203,5 @@ Sul codice (`review` completa con `--all-specialists`):
 | Giro | gstack `review` | Revisore esterno | Dopo |
 | --- | --- | --- | --- |
 | 1 | 0 / 0 / 2 / 7 PULITO | 0 / 0 / 1 / 4 PULITO | corretti tutti (`gstack/08`); ci sono medi, quindi si rifà il giro |
+| 2 | 0 / 0 / 0 / 3 PULITO | 0 / 0 / 1 / 4 PULITO | corretti tutti (`gstack/09`); c'è un medio, quindi si rifà il giro |
+| 3 | 0 / 0 / 0 / 3 PULITO | 0 / 0 / 0 / 4 PULITO | solo bassi: corretti, prove rifatte, revisione chiusa senza un altro giro (`gstack/10`) |

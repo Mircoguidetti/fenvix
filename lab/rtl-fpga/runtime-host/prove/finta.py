@@ -70,7 +70,7 @@ def circuito(rnd):
         elif nome == 'mux':
             y = op('mux', w, [largo(prendi(pulito), 1), a, largo(b, w)])
         elif nome == 'concat':
-            x = [a, b] + [prendi(pulito) for _ in range(rnd.choice([0, 0, 1, 4]))]
+            x = [a, b] + [prendi(pulito) for _ in range(rnd.choice([0, 0, 0, 1, 1, 4, 4, 30]))]
             y = op('concat', sum(f.larghezze[z] for z in x), x)
         elif nome == 'const':
             y = op('const', w, [], [rnd.getrandbits(w)])
