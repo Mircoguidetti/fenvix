@@ -56,6 +56,12 @@ GUASTI = {
     'porta: registri letti un ciclo prima': (M, 'b_reg <= a_reg;', "b_reg <= q_macch ? q_reg : '0;"),
     'porta: registri letti anche con un core': (M, "a_reg <= q_macch ? q_reg : '0;", 'a_reg <= q_reg;'),
     'porta: avvio un ciclo prima del suo dato': (M, 'r_avvio <= d_avvio && !rst;', 'r_avvio <= va_avvio && !rst;'),
+    'reset: richiesta del ciclo prima': (P, 'v_req = n_req && !rst;', 'v_req = n_req;'),
+    'reset: un ciclo dopo ancora': (P, 'm_rst <= rst;', 'm_rst0 <= rst; m_rst <= m_rst0;', '  (* keep = "true" *) logic m_rst;', '  logic m_rst, m_rst0;'),
+    'reset: n_req non lo guarda': (P, 'n_req <= h_req && !rst;', 'n_req <= h_req;'),
+    'reset: primi registri della macchina': (M, "d_req <= h_req && !rst; d_avvio <= va_avvio && !rst; d_core <= rst ? '0 : va_core;", 'd_req <= h_req; d_avvio <= va_avvio; d_core <= va_core;'),
+    'reset: secondi registri della macchina': (M, 'r_req <= d_req && !rst; r_avvio <= d_avvio && !rst;', 'r_req <= d_req; r_avvio <= d_avvio;'),
+    'reset: errori dei core subito dopo': (M, 'r_rst == 0 ? e_tutti', "1'b1 ? e_tutti"),
     'porta: una riga di core muta': (M, 'for (int y = 0; y < NY; y++) somma', 'for (int y = 1; y < NY; y++) somma'),
     'un registro in meno verso i core': (P, '.DP(DP)', '.DP(DP - 1)'),
     'un registro in più nella raccolta': (P, '.DT(DT)', '.DT(DT + 1)'),
@@ -68,12 +74,14 @@ def prova(x):
     try:
         rtl = shutil.copytree(os.path.join(QUI, 'rtl'), os.path.join(tmp, 'rtl'))
         if guasto:
-            f, vero, falso = guasto
+            f, *cambi = guasto
             testo = open(os.path.join(rtl if f != M else os.path.join(QUI, '..', 'core-v4', 'rtl'), f)).read()
-            if testo.count(vero) != 1:
-                return nome, f'ERRORE DELLA LISTA: «{vero}» c\'è {testo.count(vero)} volte in {f}', 0
+            for vero, falso in zip(cambi[::2], cambi[1::2]):
+                if testo.count(vero) != 1:
+                    return nome, f'ERRORE DELLA LISTA: «{vero}» c\'è {testo.count(vero)} volte in {f}', 0
+                testo = testo.replace(vero, falso)
             with open(os.path.join(rtl, f), 'w') as g:
-                g.write(testo.replace(vero, falso))
+                g.write(testo)
         r = subprocess.run([sys.executable, os.path.join(QUI, 'prove_cl4.py'), '--rapide', '--processi', '1'], capture_output=True, text=True,
                            env=dict(os.environ, FNX4CL_RTL=rtl, FNX4CL_CARTELLA=os.path.join(tmp, 'costruito')))
         righe = [z for z in r.stdout.splitlines() if z.startswith('ERRORE')]

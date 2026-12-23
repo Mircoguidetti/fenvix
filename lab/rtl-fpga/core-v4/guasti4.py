@@ -8,6 +8,7 @@ Uso: python3 guasti4.py [--processi 4] [--solo TESTO]
 """
 import argparse
 import multiprocessing
+import multiprocessing.pool
 import os
 import shutil
 import sys
@@ -73,7 +74,7 @@ GUASTI = {
     'pausa di un ciclo solo': (S, "(HMAX > 1) ? HMAX - 1 : 0", "0"),
     'pausa: il conto non si carica': (S, "in_pausa <= 1'b1; p_cnt <= 16'(PAUSA);", "in_pausa <= 1'b1;"),
     'fine del periodo un ciclo prima': (S, "t == vcpl - 1'b1", "t == vcpl - 2'd2"),
-    'preparazione corta': (S, "NPREP = 4", "NPREP = 2"),
+    'preparazione corta': (S, "NPREP = 4", "NPREP = 3"),
     'coda degli XSEND: non si toglie': (C, "x_r + {{XB{1'b0}}, x_togli}", "x_r"),
     # ------------------------------------------------ passo: agenda, crediti, fermata, scolo
     'scadenza ignorata': (S, "(pronti[lv] != 0)", "1'b1"),
@@ -186,7 +187,7 @@ GUASTI = {
     # ------------------------------------------------ macchina, porta dell'host, errori
     'host: scrive i core in corsa': (M, ".h_v(k_req && !k_attivo)", ".h_v(k_req)"),
     'host: scrive i registri in corsa': (M, "m_req && macch && m_we && !attivo", "m_req && macch && m_we"),
-    'host: comando vietato non segnalato': (M, "e_tutti, cmd_vietato}", "e_tutti, 1'b0}"),
+    'host: comando vietato non segnalato': (M, ": 6'b0, cmd_vietato}", ": 6'b0, 1'b0}"),
     'host: lettura in corsa segnalata': (M, "(!macch || m_we)", "1'b1"),
     'host: gli errori si spengono tutti': (M, "? m_wd[7:0] : 8'b0", "? 8'hFF : 8'b0"),
     'host: errore x muto': (M, "e_y, e_x};", "e_y, 1'b0};"),
@@ -195,7 +196,7 @@ GUASTI = {
     'host: coda vuota muto': (M, "e_piena, e_vuota, e_arr, e_y", "e_piena, 1'b0, e_arr, e_y"),
     'host: coda piena muto': (M, "{e_secca, e_piena, e_vuota, e_arr", "{e_secca, 1'b0, e_vuota, e_arr"),
     'host: raccolta a vuoto muto': (M, "{e_secca, e_piena, e_vuota, e_arr", "{1'b0, e_piena, e_vuota, e_arr"),
-    'host: lotto oltre Q muto': (M, "{e_arrivo, e_tutti", "{1'b0, e_tutti"),
+    'host: lotto oltre Q muto': (M, "{e_arrivo, r_rst", "{1'b0, r_rst"),
     'host: errori della prima riga di core muti': (M, "for (int y = 0; y < NY; y++) e_tutti", "for (int y = 1; y < NY; y++) e_tutti"),
     'host: fermo un ciclo prima dei core': (M, "(stato == 2'd0 && attivo) ? 2'd3 : stato", "stato"),
     # ------------------------------------------------ la copia dei segnali di ogni core
@@ -266,6 +267,26 @@ def uno(nome):
             rtl4.RTL, rtl4.motore4.CARTELLA = vecchia
 
 
+def _figlio(nome, tubo):
+    tubo.send(uno(nome))
+    tubo.close()
+
+
+def a_parte(nome):
+    """`uno` in un processo suo: se il circuito rotto lo fa morire ($fatal, memoria), si vede e le altre prove vanno avanti."""
+    ctx = multiprocessing.get_context('fork')
+    di_qua, di_la = ctx.Pipe(duplex=False)
+    p = ctx.Process(target=_figlio, args=(nome, di_la))
+    p.start()
+    di_la.close()
+    try:
+        r = di_qua.recv()
+    except EOFError:
+        r = nome, None, 'IL PROCESSO È MORTO: il guasto va scritto in un altro modo', 0
+    p.join()
+    return r
+
+
 if __name__ == '__main__':
     a = argparse.ArgumentParser()
     a.add_argument('--processi', type=int, default=4)
@@ -275,8 +296,8 @@ if __name__ == '__main__':
     for n in nomi:
         sorgente(n)
     t0, sfuggiti = time.time(), []
-    with multiprocessing.get_context('fork').Pool(a.processi, maxtasksperchild=1) as pool:
-        for n, chi, msg, t in pool.imap_unordered(uno, [None] + nomi):
+    with multiprocessing.pool.ThreadPool(a.processi) as pool:
+        for n, chi, msg, t in pool.imap_unordered(a_parte, [None] + nomi):
             if n is None:
                 if chi:
                     raise SystemExit(f'senza guasti le prove non passano: {chi}: {msg}')
@@ -285,6 +306,6 @@ if __name__ == '__main__':
                 print(f'preso {n}: {chi}: {msg}  ({t:.0f} s)', flush=True)
             else:
                 sfuggiti.append(n)
-                print(f'NON PRESO {n} ({t:.0f} s)', flush=True)
+                print(f'NON PRESO {n} ({t:.0f} s) {msg}', flush=True)
     print(f'{len(nomi) - len(sfuggiti)} guasti presi su {len(nomi)}, {time.time() - t0:.0f} s; non presi: {sfuggiti}')
     sys.exit(bool(sfuggiti))

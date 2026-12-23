@@ -86,7 +86,7 @@ I conti di ogni prova si rileggono lanciandola; nessuno è copiato qui.
 | `test_macchina.sh` | 5 min | sì, per casi | copia il kit AWS vero |
 | `prove4.py` (2.022 casi), `prove_cl4.py` | 4-9 e 3 min, secondo le altre prove in corso | già in parallelo | molte compilazioni piccole |
 
-- GitHub Actions non conviene: ogni macchina deve prima compilare Verilator 5.054 (4-5 minuti, MISURATO in `n5-clock/PROVA-DIVISORE.md` e `piano-b-uvm/TEMPO.md`) e scaricare Yosys o il kit AWS. Anche con i guasti divisi su molte
+- GitHub Actions non conviene: ogni macchina deve prima compilare Verilator 5.054 (4-5 minuti, MISURATO in `n5-clock/PROVA-DIVISORE.md` e `piano-b-uvm/TEMPO.md`; esiste un'immagine già pronta, `verilator/verilator:v5.054`, che li toglie, ma qui non è provata) e scaricare Yosys o il kit AWS. Anche con i guasti divisi su molte
   macchine si passerebbe da 11 minuti a circa 6 per la CL e da 42 a circa 12 per il core (STIMATO: 20 macchine, preparazione compresa). La lista intera si è rifatta una volta in questo lavoro: da mezz'ora a un'ora in meno, contro un file
   workflow da scrivere, rivedere e controllare con un caso uguale nei due posti. E i guasti girano mentre si fa altro. *Deciso da Claude, da rivedere.* La memoria qui basta: tutte sono arrivate in fondo nei 15 GB.
 - I risultati sono passa o non passa e conteggi: non dipendono dalla macchina. I tempi della tabella sì, e non si confrontano con altri.
@@ -123,7 +123,7 @@ Nel dubbio un percorso conta "solo v4", cioè contro la v4: per esempio la B avr
   incerto la proposta è sempre di restare sulla v4, la strada che Mirco ha già scelto; si passa alla B solo con "sotto".
 - **Il secondo numero è 140 MHz** (`PIANO-v4.md` passo 5): quello che serve per 3 volte Verilator con i numeri di oggi. Si confronta con il clock vero di questa v4, il più basso di S, oggi, scambio e host. Se la regola passa ma il clock è sotto
   140, si resta sulla v4 e si corregge il punto lento prima del resto del circuito (0 €). Con il compilatore finito la soglia si rifà: (VCPL + 707) / 29,6 MHz (`CONFRONTO-D4.md` §5): prima si rifà quel conto.
-  3 volte vuol dire che il motore funziona; per andare in vendita ne servono 5,5 (Mirco, 23/12). Su lr10 a 250 MHz la v4
+  3 volte vuol dire che il motore funziona; per andare in vendita ne servono 5,5 (Mirco, 23/12). Su lr10, con 266 core per FPGA e 250 MHz, la v4
   ne fa 4,9-8,6, secondo quando il programma manda i valori alle altre FPGA (STIMATO, `conti-d4/lr10_vero.txt`): servono il clock e il compilatore, e questa corsa risponde solo per il clock.
 - **La porta dell'host non entra nella scelta:** la B l'avrebbe uguale. La riga della regola la stampa (`host=`) e `regola.py` la conta nel clock vero.
 - **"Sotto" per un percorso dalla consegna alle cassette, dal passo alla consegna, fra raccolta e code, o dallo stato o dal passo alle copie di ogni core (`k_…`):** conta contro la v4, ma anche la B ne avrebbe uno simile (nel core di oggi lo stato arriva a tutti i core). `regola.py` lo ricorda: lì la correzione si fa comunque.
@@ -132,8 +132,8 @@ Nel dubbio un percorso conta "solo v4", cioè contro la v4: per esempio la B avr
 
 - **Due strade nella stessa corsa, che si controllano:** prima i 20.000 arrivi peggiori, messi in classe uno per uno (danno già S, "oggi" e "scambio", se poi il tempo finisce); poi il peggiore di ogni pezzo. Vale sempre il più lento.
 - **Limite dichiarato:** Vivado lavora prima sui percorsi peggiori; quando uno resta fuori, gli altri possono non essere tirati al massimo. I numeri dei pezzi sono quindi minimi, non il meglio possibile: un pezzo di oggi
-  tirato poco può far sembrare S più vicino di quanto è. Se S è sotto il 95 % del migliore fra "oggi" e "scambio", `regola.py` lo dice.
-- **Altro limite:** le misure che l'host scrive a motore fermo (`rnd`, `vcpl`, `n_vcycle`, `ha_fermata`, `maschera`, `fermi`, `n_agenda`, `n_passi`, `n_stato`, `q_max`, e nei core `plen` e `rd_doppi`) stanno nella porta, ma arrivano al passo e all'emissione, quindi un loro percorso conta "solo v4" anche se durante la corsa sono ferme. Se il peggiore parte da lì (riga `FNX|da_a`: `u_m4/rnd_reg` e così via), si dice
+  tirato poco può far sembrare S più vicino di quanto è. Se S è sotto il 95 % del migliore fra "oggi" e "scambio" e la risposta non è già "sotto", `regola.py` lo dice.
+- **Altro limite:** le misure che l'host scrive a motore fermo (`rnd`, `vcpl`, `n_vcycle`, `ha_fermata`, `maschera`, `fermi`, `n_agenda`, `n_passi`, `n_stato`, `q_max`, e nei core `plen`, `rd_doppi` e la copia di `rnd`, `k_rnd`) stanno nella porta, ma arrivano al passo e all'emissione, quindi un loro percorso conta "solo v4" anche se durante la corsa sono ferme. Se il peggiore parte da lì (riga `FNX|da_a`: `u_m4/g_core[n].k_rnd_reg` e così via), si dice
   prima di chiamarlo "sotto" e si guarda se è un percorso vero.
 - L'area per pezzo esce da `report_utilization -hierarchical` sulla stessa corsa (dei 64 core se ne stampa uno).
 

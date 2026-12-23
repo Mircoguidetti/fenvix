@@ -1,7 +1,8 @@
 // Il ponte fnx4_cl.sv con macchina_finta.sv: letture e scritture PCIS, accessi OCL e reset a caso, tutto insieme.
 // Uso: Vfnx_cl SEME CICLI     rc 1 e una riga ERRORE al primo sbaglio
 // Controlla: ogni battuta letta (dati, rid, rlast, rvalid e dati fermi senza rready), mai due transazioni prese insieme, ogni parola
-// scritta (indirizzo, dato, ordine; niente di più), ogni risposta OCL, niente dopo un reset, niente bloccato. Una lettura con la shell sempre
+// scritta (indirizzo, dato, ordine; niente di più), ogni risposta OCL, niente dopo un reset. Niente bloccato: se la shell è pronta, dopo 400
+// cicli qualcosa deve essere andato avanti, e un accesso OCL finisce in 60. Una lettura con la shell sempre
 // pronta e senza OCL non supera 35 cicli ogni 4 battute, più 14.
 #include "Vfnx_cl.h"
 #include "verilated.h"
@@ -40,7 +41,7 @@ int main(int argc, char **argv) {
     bool w_offerta = false, w_finita = false, fermo = false, comoda = false;
     U corsie[8] = {}, prima[8] = {};
     W32 strobe_lo = 0, strobe_hi = 0;
-    long t_presa = 0;
+    long t_presa = 0, t_pcis = 0, t_ocl = 0;              // cicli in cui la shell era pronta e il ponte non ha fatto niente: PCIS, OCL
     std::deque<Parola> attese;                            // parole del PCIS che devono arrivare alla macchina
     // OCL: una scrittura o una lettura indiretta, a passi
     int passo = 0, rst = 5;
@@ -58,6 +59,7 @@ int main(int argc, char **argv) {
         d.rst_n = rst == 0;
         if (rst) {
             rst--;
+            t_pcis = t_ocl = 0;
             offerta = presa = w_offerta = fermo = aw = w = ar = mandato = o_attesa = false;
             passo = 0;
             attese.clear();
@@ -144,7 +146,12 @@ int main(int argc, char **argv) {
                 if (presa) return errore("due transazioni prese insieme");
                 p = o; presa = true; offerta = false; battuta = w_battuta = 0; w_finita = false; t_presa = t; comoda = passo == 0;
             }
-            if (presa && t - t_presa > 600000) return errore("transazione bloccata");
+            const bool avanti = (d.pcis_rvalid && d.pcis_rready) || (d.pcis_wvalid && d.pcis_wready) || (d.pcis_bvalid && d.pcis_bready);
+            if (avanti || !presa) t_pcis = 0;
+            else if (p.scrive ? (w_finita ? d.pcis_bready : d.pcis_wvalid) : d.pcis_rready) t_pcis++;
+            if (t_pcis > 400) return errore("PCIS bloccato");
+            if ((d.ocl_bvalid && d.ocl_bready) || (d.ocl_rvalid && d.ocl_rready) || !passo) t_ocl = 0;
+            else if (d.ocl_bready && d.ocl_rready && ++t_ocl > 60) return errore("OCL bloccato al passo %d", passo);
             // OCL
             if (aw && d.ocl_awready) { aw = false; if (passo == 4) o_attesa = true; }
             if (w && d.ocl_wready) w = false;

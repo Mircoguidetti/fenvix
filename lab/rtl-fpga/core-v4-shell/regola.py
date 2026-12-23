@@ -75,8 +75,8 @@ def risposta(s, oggi, scambio, host):
         r.append('decide Claude con gstack: la regola da sola direbbe v4')
     if e == 'V4' and scambio < float(SOGLIA) * min(oggi, TETTO):
         r.append('raccolta o consegna vanno più piano del core di oggi: la B le avrebbe uguali, ma si correggono comunque')
-    if e == 'V4' and min(s, TETTO) < float(SOGLIA) * min(max(oggi, scambio), TETTO):
-        r.append('la S è uguale al pezzo più lento degli altri, ma sotto il 95 % del più veloce: può essere stata tirata poco, si guarda anche lei')
+    if e != 'SOTTO' and min(s, TETTO) < float(SOGLIA) * min(max(oggi, scambio), TETTO):
+        r.append('la S è sotto il 95 % del pezzo più veloce fra gli altri: può essere stata tirata poco, si guarda anche lei')
     q = {'solo v4': s, 'pezzi di oggi': oggi, 'raccolta e consegna': scambio, "porta dell'host": host}
     letta = host is not None
     if not letta:
@@ -115,6 +115,7 @@ def prova():
                              ((240, 245, 200, 220), ['V4: ', '200 MHz, per raccolta e consegna', 'si correggono comunque', 'almeno 140'], ['sotto i 140', 'tirata poco']),
                              ((260, 256, 270, 255), ['V4: ', 'questa v4: 250 MHz', 'almeno 140'], [', per ', 'si correggono comunque']),
                              ((145, 145, 240, 250), ['V4: ', 'tirata poco', 'almeno 140'], ['decide Claude']),
+                             ((105, 105, 240, 250), ['INCERTO: ', 'tirata poco'], ['almeno 140']), ((130, 200, 200, 250), ['SOTTO: '], ['tirata poco']),
                              ((200, 200, 200, None), ['V4: ', 'al più 200 MHz', 'non letta'], ['almeno 140', 'sotto i 140']),
                              ((130, 200, 200, None), ['SOTTO: ', 'al più 130 MHz', 'sotto i 140'], ['almeno 140']),
                              ((125, 240, 120, 250), ['INCERTO: ', SCAMBIO_LENTO, 'decide Claude', '120 MHz'], ['Mirco']),

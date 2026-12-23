@@ -48,13 +48,14 @@ module fnx_macchina #(
   logic [63:0]  n_wd;
   // anche il reset: nel top è un registro solo, e da qui in poi ce n'è uno vicino al passo (come `stato`)
   (* keep = "true" *) logic m_rst;
+  wire          v_req = n_req && !rst;         // la macchina vede il reset un ciclo dopo: una richiesta di quel ciclo si butta qui
   always_ff @(posedge clk) begin
     m_rst <= rst;
     n_req <= h_req && !rst; n_we <= h_we; n_addr <= h_addr; n_wd <= h_wd;
   end
 
   fnx4_macchina #(.NX(NX), .NY(NY), .L(L), .W(W), .SENZA_MEM(~MEM_MASK), .DP(DP), .DT(DT), .HR(1)) u_m4 (
-    .clk(clk), .rst(m_rst), .h_req(n_req), .h_we(n_we), .h_addr(n_addr), .h_wd(n_wd), .h_ack(h_ack), .h_rd(m_rd),
+    .clk(clk), .rst(m_rst), .h_req(v_req), .h_we(n_we), .h_addr(n_addr), .h_wd(n_wd), .h_ack(h_ack), .h_rd(m_rd),
     .tx_v(tx_v), .tx_pronto(tx_pronto), .tx_a(tx_a), .tx_lotto(tx_lotto), .tx_corsa(tx_corsa), .tx_k(tx_k),
     .tx_riga(tx_riga), .tx_ultima(tx_ultima), .tx_d(tx_d),
     .rx_v(rx_v), .rx_lotto(rx_lotto), .rx_corsa(rx_corsa), .rx_k(rx_k), .rx_riga(rx_riga), .rx_ultima(rx_ultima), .rx_d(rx_d),
@@ -77,8 +78,8 @@ module fnx_macchina #(
   logic [31:0] q_reg [0:3];
   wire         zona = n_addr[31:28] == 4'hE;
   always_ff @(posedge clk) begin
-    y_leggi <= n_req && zona;
-    y_scrivi <= n_req && n_we && zona && n_addr[27:0] == 0;
+    y_leggi <= v_req && zona;
+    y_scrivi <= v_req && n_we && zona && n_addr[27:0] == 0;
     y_quale <= n_addr[1:0]; y_wd <= n_wd[15:0];
     z_leggi <= y_leggi; z_scrivi <= y_scrivi; z_quale <= y_quale; z_wd <= y_wd;
     if (m_rst) freno <= '0;

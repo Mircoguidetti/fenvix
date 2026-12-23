@@ -44,6 +44,8 @@ NUOVI = {
     'lettura: la battuta dopo si apre un ciclo più tardi': ("if (aperte_n < 2'd2) begin p_chiede <= 1'b1; p_aperte <= aperte_n + 2'd1; end\n              end", 'end'),
     'lettura: la battuta che aspettava non parte': ("else if (!p_chiede && !p_tutte && aperte_n < 2'd2)", "else if (1'b0)"),
     'lettura: letture in viaggio al reset': ("p_va <= '0; p_composta <= 1'b0; p_rv <= 1'b0;", "p_composta <= 1'b0;"),
+    'lettura: una battuta persa ogni tanto': ('if (r_presa) begin p_rv <= 1\'b0;', "if (r_presa || (o_req && p_uscita[3:0] == 5)) begin p_rv <= 1'b0;"),
+    'OCL: una risposta persa ogni tanto': ('O_RISPOSTA: if (o_atteso[RIT])', "O_RISPOSTA: if (o_atteso[RIT] && !(p_composta && p_rv && p_uscita[1:0] == 3))"),
     'OCL: risposta un ciclo prima': ('O_RISPOSTA: if (o_atteso[RIT])', 'O_RISPOSTA: if (o_atteso[RIT-1])'),
     'OCL: risposta senza aspettare': ('O_RISPOSTA: if (o_atteso[RIT])', "O_RISPOSTA: if (1'b1)"),
 }

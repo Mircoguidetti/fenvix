@@ -54,9 +54,10 @@ def rete(file, modulo):
 
 
 def ingressi(file, modulo):
-    """{filo: nome} degli ingressi del modulo, tranne il clock."""
+    """{filo: nome} degli ingressi del modulo, tranne il clock: il filo dopo l'IBUF che synth_xilinx mette su ognuno."""
     m = json.load(open(file))['modules'][modulo]
-    return {b: n for n, p in m['ports'].items() if p['direction'] == 'input' and n != 'clk' for b in p['bits'] if isinstance(b, int)}
+    dopo = {c['connections']['I'][0]: c['connections']['O'][0] for c in m['cells'].values() if c['type'] == 'IBUF'}
+    return {dopo.get(b, b): n for n, p in m['ports'].items() if p['direction'] == 'input' and n != 'clk' for b in p['bits'] if isinstance(b, int)}
 
 
 def detto(chi):
@@ -200,5 +201,7 @@ def larghi(r, core, copia, tutti, fuori):
     ritorno = {corto(a) for b, a in arrivi if da[b] >= tutti}
     senza = {chi for _ns, chi in parte.values() if not chi[1] and chi[0][0] == '$'}
     lunga = max((n, corto(parte[b][1])) for b, n in liv.items() if b in parte)
+    usati = {i for x in viene.values() for i, *_ in x} | {b for b, _a in arrivi}
+    assert len(usati & set(fuori)) > len(fuori) / 2, f'solo {len(usati & set(fuori))} ingressi su {len(fuori)} si trovano nella rete'
     entra = {n for b, n in fuori.items() if vc.get(b, set()) >= tutti}
     return sorted(andata), sorted(ritorno), lunga, len(senza), sorted(entra)
