@@ -9,6 +9,7 @@ più"). **Decide Mirco.** Etichette: MISURATO, STIMATO, DICHIARATO, RIPORTATO.
 - **Le 30 sintesi sul core di oggi così com'è non si fanno.** Con 8 FPGA non sa scambiare in fretta, e il pezzo che manca cambia il circuito: andrebbero rifatte.
 - **La scelta si conferma con R** (velocità della v4 diviso velocità della strada B, §3), rifatto con i valori misurati in sei casi prima di scrivere il
   compilatore. **R da 0,95 in su: v4. Sotto: B.** Se i sei casi non sono d'accordo, o se la strada scelta non arriva all'obiettivo, decide Mirco (§6).
+  Se la v4 ci arriva solo con due cicli in volo, e B non ci arriva, si parte lo stesso con la v4, e i 14 giorni in più li decide Mirco dopo la sintesi alla taglia di lr10.
 
 Le strade per 8 FPGA sono tre:
 
@@ -179,9 +180,9 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
    `rapporti.tcl` stampa solo il peggiore di tutti); scambio PCIM nella CL (5 giorni, serve in ogni caso).
 2. **Una sintesi della v4**, 64 core come quella in corso, dentro le 5 già approvate. Il comando lo lancia Mirco. **Prima si decide il banco della rete** con i programmi del passo 3, che
    è gratis e finisce prima dell'attacco alla shell: se in ognuno dei sei casi i due ordini che vincono, quello di B e quello della v4 (comando del passo 4 senza crescite, con 250 MHz per tutte e due), stanno in 256 registri si sintetizza il core com'è, se no con il banco da 512. Oggi ne vogliono
-   più di 256 tutti i programmi misurati, quindi è probabile il 512. Così il clock misurato è quello del circuito che si usa. **Raccolta e consegna devono essere collegate** (al PCIM, o fra loro con un
+   più di 256 tutti i programmi misurati con i valori divisi fra i core, quindi è probabile il 512. Così il clock misurato è quello del circuito che si usa. **Raccolta e consegna devono essere collegate** (al PCIM, o fra loro con un
    giro di registri): con le porte ferme a zero, come sono oggi nella CL, il sintetizzatore ne toglie gran parte e il clock esce troppo bello. Se il clock è sotto quello del core di
-   oggi per un percorso solo, un registro in più su quel percorso (1-2 giorni e un'altra delle 5 sintesi, come il piano B di P10).
+   oggi per un percorso solo, e per quello al passo 4 la v4 perde o non arriva all'obiettivo, un registro in più su quel percorso (1-2 giorni e un'altra delle 5 sintesi, come il piano B di P10).
 3. **Intanto, 0 €** (1,5 giorni): si compila il Rocket a 64 core con ordini nuovi, a 80 e a 96 core per FPGA e con tre ordini di partenza ciascuno: 24 ordini, compilato una volta
    per B e una per la v4 (`conti-d4/xrcv.py`, al più 16 valori di un lotto per core) e poi provato sull'RTL (`scambio_vero.py 3`, cioè 3 righe
    aperte, come le misure di §2). Sono 48 programmi, circa 11 ore di computer,
@@ -203,7 +204,7 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
      **Crescita = (scambio con 3 copie − scambio con 1) × 1,25**, arrotondata in su (STIMATO: da 3 a 3,32 copie il conto del caricatore cresce al più di 1,195 volte in 60 casi; con l'ultimo
      tratto misurato sull'RTL viene 1,224). Esempio, con due casi già misurati: B da 1.107 a 1.715 cicli, crescita 760; v4 da 1.742 a 2.441, crescita 874.
    - **Si ripete il comando con le due crescite in fondo, su tutti e quattro gli ordini,** perché l'ordine migliore può cambiare. A un ordine non ancora misurato si dà la crescita più bassa fra
-     quelle misurate per la stessa strada nello stesso caso. Se vince un ordine non misurato si misura anche quello e si ripete, finché vince un ordine misurato: R e margini sono i suoi.
+     quelle misurate per la stessa strada nello stesso caso. Se vince un ordine non misurato si misura anche quello e si ripete, finché vince un ordine misurato: R e margini sono i suoi. Vale dopo ogni misura nuova, anche quelle fatte per i due cicli in volo.
    - **La strada la dice R,** con tutti e sei i casi: **da 0,95 in su v4, sotto B.** Se non danno tutti la stessa, **decide Mirco**; io consiglio quella che esce in più casi e, a pari numero, la v4.
    - **L'obiettivo lo dicono i tre casi a 80 core** (266 su lr10): vale il margine più basso dei tre per la strada scelta, e deve essere almeno 1.
      I casi a 96 core (320 su lr10) valgono per l'obiettivo solo quando O8 è finito: nel core c'è già come parametro, nel contratto e nel compilatore no.
@@ -225,20 +226,21 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
 5. **Prima delle 30 sintesi** se ne fa una della strada scelta alla taglia di lr10, cioè **266 core** (320 solo con O8), dentro le 5 approvate; se sono finite, o se sono finiti i 75 €, serve un sì di Mirco
    (9-20 €). Il clock vero di lr10 è quello. **Poi si rifà il controllo dell'obiettivo del passo 4 tale e quale,** con i clock nuovi: per la strada scelta quello di questa sintesi, per l'altra quello
    della regola "Clock di B" letta sul rapporto nuovo (se la sintesi è di B, per la v4 il più basso fra questo e il suo del passo 2). R non si guarda più: la strada resta quella scelta.
-   Se la sintesi è a 320 core con O8, al posto dei tre casi a 80 si guardano i tre a 96, ricompilati con O8.
-   **Le 30 partono solo se la strada scelta arriva con un ciclo in volo.** Se no aspettano e **decide Mirco** fra le soluzioni del passo 4, due cicli in volo compresi. Se la
-   soluzione cambia il circuito si fa prima quella, poi di nuovo questa sintesi (un'altra delle 5, o un altro sì di Mirco, 9-20 €), poi le 30.
+   **Regola unica: le 30 partono solo se il circuito appena sintetizzato ha un margine di almeno 1,** il più basso dei tre casi, letto per come è fatto quel circuito: con un ciclo in volo, o con due se
+   li ha; sui casi a 80 core, o su quelli a 96 ricompilati con O8 se è a 320. Se no **decide Mirco** fra le soluzioni del passo 4. Se la soluzione cambia il circuito si rifanno questa sintesi
+   (un'altra delle 5, o un altro sì di Mirco, 9-20 €) e questo controllo.
 
 **Piano B, e quanto costa cambiare idea:**
 - **dalla v4 a B** dopo la sintesi: si perdono 3 giorni e una sintesi (9-20 €), due se si prova il registro; raccolta e consegna della v4 si riusano. Dopo il
   passo 5 le sintesi perse sono una in più, e si perde la parte del compilatore già scritta solo per la v4 (al più 6 giorni: `XRCV` 2, costanti e mappa 1, prove 3, `PROGETTO-core-v4.md` §4);
 - **da B alla v4** più tardi: si perdono i 5 giorni dello scambio veloce e, a sintesi fatte, 299 € e 14 giorni.
 
-**Se Mirco dice no alla v4:** si va con B, non con A, e il passo 1 parte lo stesso con il solo PCIM.
+**Se Mirco dice no alla v4:** si va con B, non con A, e il passo 1 parte lo stesso con il solo PCIM. I passi 3 e 4 si fanno solo per B: nel comando si ripetono i suoi numeri al posto di quelli della v4 e si
+legge solo il suo margine, con il clock del core di oggi fuori dal buffer degli `XSEND`. Se quel clock non si conosce, l'obiettivo si controlla al passo 5.
 
 ## 7. Revisione
 Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `review` completa (`--all-specialists`) su conti e contratto 4.1, e un revisore esterno
-(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`85`.
+(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`88`.
 
 | Giro | `plan-ceo-review` | `review` conti e ISA 4.1 | Revisore esterno | Dopo |
 | --- | --- | --- | --- | --- |
@@ -261,3 +263,4 @@ Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `revie
 | 17 | 0 / 0 / 1 / 2 PULITO | 0 / 0 / 0 / 1 PULITO | 0 / 0 / 0 / 1 PULITO | passo 5: scritto cosa si fa se con il clock vero l'obiettivo non è raggiunto; O8 costa 2,5-3 giorni, non 3-4 |
 | 18 | 0 / 0 / 1 / 4 PULITO | 0 / 0 / 0 / 1 PULITO | 0 / 0 / 0 / 1 PULITO | passo 5 accorciato: si rifà il controllo del passo 4, ogni strada con il suo clock |
 | 19 | 0 / 0 / 2 / 2 PULITO | 0 / 0 / 0 / 1 PULITO | 0 / 0 / 0 / 0 PULITO | passo 5: le 30 partono solo se si arriva con un ciclo in volo; con O8 si guardano i casi a 96 |
+| 20 | 0 / 0 / 1 / 4 PULITO | 0 / 0 / 0 / 0 PULITO | 0 / 0 / 0 / 1 PULITO | passo 5: una regola sola, vale per qualunque circuito si sintetizzi |
