@@ -110,9 +110,13 @@ static inline int fnxs_spegni(struct fnxs_host *h) {
 }
 
 /* Punti 4-6: azzera sempre la memoria, scrive i registri, accende. Da chiamare dopo fnxs_spegni. 0 = tutte accese;
- * -1 = no, e qualcuna può essere accesa: si rifà fnxs_spegni prima di toccare la memoria. */
+ * -1 = no, e qualcuna può essere accesa: si rifà fnxs_spegni prima di toccare la memoria. Se una FPGA della macchina non è ferma,
+ * o `a` (9-15), `n` (1-8) o `tutte` sono sbagliati, dà -1 senza toccare niente. */
 static inline int fnxs_accendi(struct fnxs_host *h) {
   uint32_t s = 0;
+  if (h->a < 9 || h->a > 15) return -1;
+  if (h->n < 1 || h->tutte < h->n || h->tutte > 8) return -1;
+  for (int i = 0; i < h->tutte; i++) if (fnxs_stato(h, i) != FNXS_FERMO) return -1;
   for (int i = 0; i < h->n; i++) {
     uint32_t v = h->p.leggi(h->p.ctx, i, FNXS_R_SESSIONE) & 0xFFFF;
     if (h->p.leggi(h->p.ctx, i, FNXS_R_ID) != FNXS_IDENTITA || h->p.leggi(h->p.ctx, i, FNXS_R_VERSIONE) != 1) return -1;

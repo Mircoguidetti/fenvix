@@ -351,6 +351,7 @@ static Esito corsa_a_caso(const std::string &fam, uint64_t seme) {
         for (auto &v : k.x) v->rst = 1;
         k.passo(); k.passo();
         for (auto &v : k.x) v->rst = 0;
+        k.passo();                         // `fermo` torna alto un ciclo dopo `rst`: qui l'host legge senza ritardo, sulla scheda no
       }
       if (k.caso.su(1, 2)) { fnxs_host z = k.h; memset(&k.h, 0, sizeof k.h); k.h.p = z.p; k.h.n = z.n; k.h.tutte = z.tutte; k.h.a = z.a; k.h.pos0 = z.pos0; k.h.cadenza = z.cadenza;
         memcpy(k.h.vir, z.vir, sizeof z.vir); memcpy(k.h.fis, z.fis, sizeof z.fis); }     // un programma host nuovo

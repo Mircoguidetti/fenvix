@@ -88,6 +88,7 @@ struct Vera {
     for (auto &v : x) { v->rst_core = 1; v->rst = anche_moduli; }
     passo(); passo();
     for (auto &v : x) v->rst_core = v->rst = 0;
+    if (anche_moduli) passo();             // `fermo` torna alto un ciclo dopo `rst`: qui l'host legge senza ritardo, sulla scheda no
   }
   void host() {
     if (mem.ciclo < host_prossimo) return;

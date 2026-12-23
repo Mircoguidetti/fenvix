@@ -173,6 +173,11 @@ static Esito diretta(int num) {
       k.h.p.leggi = [](void *t, int f, unsigned r) { uint32_t v = ((Corsa *)t)->reg(f, r, false, 0); return f == 1 && r == FNXS_R_VERSIONE ? v + 1 : v; };
       k.vuole(fnxs_accendi(&k.h) == -1 && !(k.reg(0, 2, false, 0) & 1), "si accende con un'altra versione");
       k.h.p.leggi = leggi; k.h.p.aspetta_us = aspetta;
+      auto scrivi = k.h.p.scrivi;          // una che non sente il comando resta ferma: non sono tutte accese
+      k.h.p.scrivi = [](void *t, int f, unsigned r, uint32_t v) { if (f != 1 || r != FNXS_R_COMANDO) ((Corsa *)t)->reg(f, r, true, v); };
+      k.mem.disponi(3, k.h.a, POS0, k.h.fis); k.mem.acceso = true;
+      k.vuole(fnxs_accendi(&k.h) == -1 && (k.reg(0, 2, false, 0) & 1), "una FPGA che non si accende passa per accesa");
+      k.h.p.scrivi = scrivi;
       k.ricomincia();
       break;
     }
@@ -329,6 +334,68 @@ static Esito diretta(int num) {
       Conf d = Diretta::base(1); d.canali = 4; d.lotti = 1; d.righe = 2; d.q = 4; d.stessa = 0; d.attesa_credito = 20; Corsa z(d, 5); z.spegni(); z.nuovi_canali();
       for (auto &y : z.can) y.rimasti = 2500;
       z.accendi(); z.traffico = true; z.gira(); z.controlla_fine(); k.vuole(!z.rotta(), z.perche().c_str());
+      break;
+    }
+    case 39: {                             // l'host non accende se una FPGA non è ferma o se i suoi numeri sono sbagliati, e non tocca niente
+      k.traffico = true; k.gira(2000); uint16_t s = k.h.sessione;
+      k.vuole(fnxs_accendi(&k.h) == -1 && k.h.sessione == s && k.errori(0) == 0, "si riaccende senza spegnere");
+      k.corri(); k.controlla_fine(); k.traffico = false; k.spegni();
+      for (int a : {8, 16}) { k.h.a = a; k.vuole(fnxs_accendi(&k.h) == -1, "`a` sbagliato passa"); }
+      k.h.a = 9;
+      for (int n : {0, 4, 9}) { k.h.n = n; k.vuole(fnxs_accendi(&k.h) == -1, "`n` sbagliato passa"); }
+      k.h.n = 3; k.mem.acceso = true; k.reg(2, 2, true, 1); k.h.n = 2; k.vuole(fnxs_accendi(&k.h) == -1, "si accende con una FPGA della macchina ancora accesa");
+      k.h.n = 3; k.vuole(k.h.sessione == s, "ha toccato qualcosa"); k.ricomincia();
+      break;
+    }
+    case 40:                               // un programma nuovo con meno FPGA: a quelle di prima nessuno scrive più
+      k.traffico = true; k.gira(2000); k.traffico = false; k.spegni(); k.h.n = k.c.n = 2; k.nuovi_canali(); k.accendi(); k.corri(); k.controlla_fine();
+      break;
+    case 41: {                             // le due code dell'host piene (1.024 crediti): errore bit 1, niente si perde
+      for (int i = 0; i < FNXS_CODA_CREDITI; i++) k.vuole(fnxs_rendi(&k.h, 0, (uint16_t)i) == 1, "la coda da rendere si riempie prima");
+      k.vuole(!k.h.errore && !fnxs_rendi(&k.h, 0, 9) && k.h.errore == 2, "un credito di troppo da rendere passa");
+      k.h.f[0].rr = k.h.f[0].rw; k.h.errore = 0;
+      for (int i = 0; i < 1100; i++) k.crudi_cr[0].push_back({255, (uint16_t)i});
+      fnxs_lotto l; uint16_t c1; int visti = 0; uint64_t t0 = k.mem.ciclo;
+      while (!k.h.errore && k.mem.ciclo - t0 < 40000) { k.passo(); fnxs_ricevi(&k.h, 0, &l); }
+      k.vuole(k.h.errore == 2 && k.h.f[0].aw - k.h.f[0].ar <= FNXS_CODA_CREDITI && k.h.f[0].aw > FNXS_CODA_CREDITI - 16, "coda dei crediti avuti piena: manca l'errore");
+      k.h.errore = 0;
+      while (visti < 1100 && k.mem.ciclo - t0 < 80000 && !k.rotta()) {
+        while (fnxs_credito(&k.h, 0, &c1)) k.vuole(c1 == visti++, "un credito perso o fuori ordine");
+        k.passo(); fnxs_ricevi(&k.h, 0, &l);
+      }
+      k.vuole(visti == 1100, "crediti persi con la coda piena"); k.ricomincia();
+      break;
+    }
+    case 42: {                             // chi legge gira fra i partecipanti: sei mandano di continuo, la 7 un lotto per volta e non aspetta che abbiano finito
+      Corsa z(conf_durata(8, 1, 0), 1); std::vector<std::array<int, 3>> l;
+      for (int f = 0; f < 6; f++) for (int j = 0; j < 8; j++) l.push_back({f, 6, 20});
+      l.push_back({7, 6, 1}); solo_questi(z, l, 60); for (auto &y : z.can) y.q = y.cred = 8;
+      z.can.back().q = z.can.back().cred = 1; z.traffico = true; uint64_t u = z.mem.ciclo, peggio = 0, prima = 0; int visti = 0;
+      while (!z.rotta() && visti < 6 && peggio < 20000) {
+        z.passo(); z.host(); peggio = std::max(peggio, z.mem.ciclo - u);
+        if (z.can.back().arrivo != prima) { prima = z.can.back().arrivo; u = z.mem.ciclo; visti++; }
+      }
+      k.vuole(!z.rotta(), z.perche().c_str()); k.vuole(peggio < 20000, "un mittente aspetta che gli altri abbiano finito");
+      break;
+    }
+    case 43: {                             // SLVERR con dati credibili: si buttano lo stesso. Una testata, una riga, uno sguardo
+      int rotte = 0;
+      for (int che : {0, 1}) {
+        Corsa z(Diretta::base(2), 5); solo_questi(z, {{0, 1, 100}}, 1); uint64_t inizio = z.h.fis[1] + fnxs_off_anello(z.h.a, 0);
+        bool fatto = false; z.rilegge_ok = true;
+        // il credito torna alla 0 in un messaggio di una riga sola; le righe da 64 in poi arrivano in una lettura senza testata
+        z.mem.rompi = [&](int f, int id, uint64_t ind) { bool v = !fatto && id < 24 && (che ? f == 1 && ind >= inizio + 4096 && ind < inizio + 32768 : f == 0); fatto |= v; return v; };
+        int f = che; z.traffico = true; z.gira(); uint32_t e = z.reg(f, 4, false, 0), ri = z.reg(f, 22, false, 0); z.reg(f, 4, true, e); z.controlla_fine(); rotte += fatto;
+        k.vuole(!z.rotta(), z.perche().c_str()); k.vuole(ri == 1 && e == 4, che ? "una riga con SLVERR passa" : "una testata con SLVERR passa");
+      }
+      // l'anello da 0 a 1 è pieno e la 1 ferma; uno sguardo con SLVERR dice alla 0 che la 1 ha letto tutto: se ci crede, scrive sopra
+      k.mac[1].ferma_fino = ~0ull; for (int j = 0; j < 20; j++) for (int i = 0; i < 127; i++) cruda(0, 1, j, i, i == 126);
+      for (int i = 0; i < 8000; i++) k.passo();
+      bool fatto = false; k.mem.rompi = [&](int f, int id, uint64_t) { bool v = !fatto && f == 0 && id >= 24; fatto |= v; return v; };
+      k.mem.bugia = [&](uint8_t *d) { uint64_t v; memcpy(&v, d + 8, 8); v = (v & ~(0xFFFFFFull << 24)) | ((k.mem.an[0][1].scritte + POS0) & 0xFFFFFF) << 24; memcpy(d + 8, &v, 8); };
+      for (int i = 0; i < 4000; i++) k.passo();
+      k.vuole(rotte + fatto == 3 && k.errori(0) == 4, "banco: il caso non si è presentato"); k.mem.rompi = nullptr; k.mem.bugia = nullptr;
+      k.crude[0].clear(); k.ricomincia();
       break;
     }
     default: k.male("prova che non c'è");

@@ -9,6 +9,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <deque>
+#include <functional>
 #include <map>
 #include <random>
 #include <string>
@@ -50,7 +51,7 @@ struct Memoria {
   std::multimap<uint64_t, Scritta> in_arrivo;                  // quando si vede -> cosa
   struct Anello { uint64_t scritte = 0, letto = 0; };          // conto di righe scritte e liberate, da parte dell'arbitro
   struct Raffica { uint64_t ind; int n, fatte; uint64_t num; bool rotta; };
-  struct Lettura { uint64_t ind; int n, fatte; uint64_t foto, pronta; bool rotta, vista; std::vector<uint8_t> d; };
+  struct Lettura { uint64_t ind; int n, fatte; uint64_t foto, pronta; bool rotta, vista; std::vector<uint8_t> d; bool credibile = false; };
   struct Battuta { uint64_t strb; uint8_t d[64]; bool ultima; };
   struct Porta {
     std::deque<Raffica> aw;
@@ -77,6 +78,8 @@ struct Memoria {
   // per le prove dirette: la prima riga scritta dalla FPGA 0 alla 1 si vede dopo 600 cicli; la seconda lettura di righe della 1 dura 3.000 cicli
   int rovina = 0, lenta = 0, viste_1 = 0;
   bool aw_chiuso = false, w_chiuso = false;                    // la shell non prende indirizzi, o dati, di scrittura
+  // SLVERR con dati credibili invece di 0xEE. `rompi`: questa lettura (FPGA, ID, indirizzo) va male? `bugia`: cambia i suoi dati veri
+  std::function<bool(int, int, uint64_t)> rompi; std::function<void(uint8_t *)> bugia;
 
   Memoria(size_t byte, uint64_t b, Caso &c) : m(byte), base(b), caso(c) {}
 
@@ -119,7 +122,8 @@ struct Memoria {
     q.rv = false; x->m_rvalid = 0; x->m_rlast = 0;
     for (auto &l : q.r) if (!l.second.vista && l.second.foto <= ciclo) {
       l.second.vista = true; l.second.d.assign(l.second.n * 64, 0xEE);
-      if (!l.second.rotta) memcpy(l.second.d.data(), &m[l.second.ind - base], l.second.d.size());
+      if (!l.second.rotta || l.second.credibile) memcpy(l.second.d.data(), &m[l.second.ind - base], l.second.d.size());
+      if (l.second.credibile && bugia) bugia(l.second.d.data());
     }
     if (q.gettoni_r < 1.0) return;
     if (q.id_ora < 0 || t.mescola) {
@@ -180,8 +184,8 @@ struct Memoria {
       if (!acceso) male("FPGA %d: lettura a moduli fermi", f);
       uint32_t lr = latenza(len);
       if (lenta && f == 1 && ind - zona_di[1] < 8 * ((uint64_t)64 << a) && ++viste_1 == 2) { lr = 3000; lenta = 0; }
-      bool rotta = q.guasta_r == 0; if (q.guasta_r >= 0) q.guasta_r--;
-      q.r[x->m_arid] = {ind, len, 0, ciclo + 1 + (t.misurati ? lr / 2 : caso(lr)), ciclo + lr, rotta, false, {}};
+      bool cr = rompi && rompi(f, x->m_arid, ind), rotta = q.guasta_r == 0 || cr; if (q.guasta_r >= 0) q.guasta_r--;
+      q.r[x->m_arid] = {ind, len, 0, ciclo + 1 + (t.misurati ? lr / 2 : caso(lr)), ciclo + lr, rotta, false, {}, cr};
       if (q.r.size() > 32) male("FPGA %d: più di 32 letture in volo", f);
       q.max_volo = std::max<uint64_t>(q.max_volo, q.r.size());
     }

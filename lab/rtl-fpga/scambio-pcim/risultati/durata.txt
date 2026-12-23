@@ -1,36 +1,36 @@
 # Rocket a 64 core, k 96 (A2-k96-a-a0.txt)
 k 1.00, extra 0 cicli, 10 giri
-un lotto da 1 righe                tutto   540-  578 (media   563)  dall'ultima riga uscita: prima entrata   540-  578, ultima   540-  578
-un lotto da 8 righe                tutto   594-  628 (media   608)  dall'ultima riga uscita: prima entrata   580-  614, ultima   587-  621
-un lotto da 20 righe               tutto   633-  677 (media   661)  dall'ultima riga uscita: prima entrata   595-  639, ultima   614-  658
-un lotto da 64 righe               tutto   864-  911 (media   887)  dall'ultima riga uscita: prima entrata   738-  785, ultima   801-  848
-un lotto da 255 righe              tutto  1714- 1748 (media  1728)  dall'ultima riga uscita: prima entrata  1206- 1240, ultima  1460- 1494
-8 FPGA, un ciclo del programma     tutto   782-  826 (media   798)  dall'ultima riga uscita: prima entrata   445-  479, ultima   643-  687
-banda: 8 FPGA, 7 x 80 lotti da 20  tutto 16628-16689 (media 16657)  righe per ciclo e per FPGA 0.672
+un lotto da 1 righe                tutto   535-  580 (media   559)  dall'ultima riga uscita: prima entrata   535-  580, ultima   535-  580
+un lotto da 8 righe                tutto   595-  630 (media   613)  dall'ultima riga uscita: prima entrata   581-  616, ultima   588-  623
+un lotto da 20 righe               tutto   634-  666 (media   648)  dall'ultima riga uscita: prima entrata   596-  628, ultima   615-  647
+un lotto da 64 righe               tutto   869-  901 (media   883)  dall'ultima riga uscita: prima entrata   743-  775, ultima   806-  838
+un lotto da 255 righe              tutto  1702- 1745 (media  1728)  dall'ultima riga uscita: prima entrata  1194- 1237, ultima  1448- 1491
+8 FPGA, un ciclo del programma     tutto   791-  819 (media   804)  dall'ultima riga uscita: prima entrata   446-  475, ultima   652-  680
+banda: 8 FPGA, 7 x 80 lotti da 20  tutto 16580-16707 (media 16660)  righe per ciclo e per FPGA 0.672
 # Rocket a 64 core, k 96 (A2-k96-a-a0.txt)
 k 1.50, extra 101 cicli, 10 giri
-un lotto da 1 righe                tutto  1035- 1155 (media  1087)  dall'ultima riga uscita: prima entrata  1035- 1155, ultima  1035- 1155
-un lotto da 8 righe                tutto  1121- 1210 (media  1152)  dall'ultima riga uscita: prima entrata  1107- 1196, ultima  1114- 1203
-un lotto da 20 righe               tutto  1164- 1236 (media  1197)  dall'ultima riga uscita: prima entrata  1126- 1198, ultima  1145- 1217
-un lotto da 64 righe               tutto  1470- 1504 (media  1484)  dall'ultima riga uscita: prima entrata  1344- 1378, ultima  1407- 1441
-un lotto da 255 righe              tutto  2531- 2575 (media  2559)  dall'ultima riga uscita: prima entrata  2023- 2067, ultima  2277- 2321
-8 FPGA, un ciclo del programma     tutto  1394- 1423 (media  1408)  dall'ultima riga uscita: prima entrata   956-  993, ultima  1255- 1284
-banda: 8 FPGA, 7 x 80 lotti da 20  tutto 25070-25571 (media 25368)  righe per ciclo e per FPGA 0.442
+un lotto da 1 righe                tutto  1037- 1129 (media  1074)  dall'ultima riga uscita: prima entrata  1037- 1129, ultima  1037- 1129
+un lotto da 8 righe                tutto  1115- 1184 (media  1143)  dall'ultima riga uscita: prima entrata  1101- 1170, ultima  1108- 1177
+un lotto da 20 righe               tutto  1160- 1210 (media  1178)  dall'ultima riga uscita: prima entrata  1122- 1172, ultima  1141- 1191
+un lotto da 64 righe               tutto  1471- 1506 (media  1489)  dall'ultima riga uscita: prima entrata  1345- 1380, ultima  1408- 1443
+un lotto da 255 righe              tutto  2532- 2564 (media  2546)  dall'ultima riga uscita: prima entrata  2024- 2056, ultima  2278- 2310
+8 FPGA, un ciclo del programma     tutto  1384- 1426 (media  1410)  dall'ultima riga uscita: prima entrata   964- 1006, ultima  1245- 1287
+banda: 8 FPGA, 7 x 80 lotti da 20  tutto 24881-25068 (media 24964)  righe per ciclo e per FPGA 0.449
 # lr10 (compila-10x10-senza-morti-k266.txt)
 k 1.00, extra 0 cicli, 10 giri
-un lotto da 1 righe                tutto   540-  578 (media   563)  dall'ultima riga uscita: prima entrata   540-  578, ultima   540-  578
-un lotto da 8 righe                tutto   594-  628 (media   608)  dall'ultima riga uscita: prima entrata   580-  614, ultima   587-  621
-un lotto da 20 righe               tutto   633-  677 (media   661)  dall'ultima riga uscita: prima entrata   595-  639, ultima   614-  658
-un lotto da 64 righe               tutto   864-  911 (media   887)  dall'ultima riga uscita: prima entrata   738-  785, ultima   801-  848
-un lotto da 255 righe              tutto  1714- 1748 (media  1728)  dall'ultima riga uscita: prima entrata  1206- 1240, ultima  1460- 1494
-8 FPGA, un ciclo del programma     tutto   648-  665 (media   656)  dall'ultima riga uscita: prima entrata   505-  540, ultima   615-  632
-banda: 8 FPGA, 7 x 80 lotti da 20  tutto 16628-16689 (media 16657)  righe per ciclo e per FPGA 0.672
+un lotto da 1 righe                tutto   535-  580 (media   559)  dall'ultima riga uscita: prima entrata   535-  580, ultima   535-  580
+un lotto da 8 righe                tutto   595-  630 (media   613)  dall'ultima riga uscita: prima entrata   581-  616, ultima   588-  623
+un lotto da 20 righe               tutto   634-  666 (media   648)  dall'ultima riga uscita: prima entrata   596-  628, ultima   615-  647
+un lotto da 64 righe               tutto   869-  901 (media   883)  dall'ultima riga uscita: prima entrata   743-  775, ultima   806-  838
+un lotto da 255 righe              tutto  1702- 1745 (media  1728)  dall'ultima riga uscita: prima entrata  1194- 1237, ultima  1448- 1491
+8 FPGA, un ciclo del programma     tutto   644-  661 (media   652)  dall'ultima riga uscita: prima entrata   508-  536, ultima   611-  628
+banda: 8 FPGA, 7 x 80 lotti da 20  tutto 16580-16707 (media 16660)  righe per ciclo e per FPGA 0.672
 # lr10 (compila-10x10-senza-morti-k266.txt)
 k 1.50, extra 101 cicli, 10 giri
-un lotto da 1 righe                tutto  1035- 1155 (media  1087)  dall'ultima riga uscita: prima entrata  1035- 1155, ultima  1035- 1155
-un lotto da 8 righe                tutto  1121- 1210 (media  1152)  dall'ultima riga uscita: prima entrata  1107- 1196, ultima  1114- 1203
-un lotto da 20 righe               tutto  1164- 1236 (media  1197)  dall'ultima riga uscita: prima entrata  1126- 1198, ultima  1145- 1217
-un lotto da 64 righe               tutto  1470- 1504 (media  1484)  dall'ultima riga uscita: prima entrata  1344- 1378, ultima  1407- 1441
-un lotto da 255 righe              tutto  2531- 2575 (media  2559)  dall'ultima riga uscita: prima entrata  2023- 2067, ultima  2277- 2321
-8 FPGA, un ciclo del programma     tutto  1169- 1197 (media  1182)  dall'ultima riga uscita: prima entrata   999- 1048, ultima  1136- 1164
-banda: 8 FPGA, 7 x 80 lotti da 20  tutto 25070-25571 (media 25368)  righe per ciclo e per FPGA 0.442
+un lotto da 1 righe                tutto  1037- 1129 (media  1074)  dall'ultima riga uscita: prima entrata  1037- 1129, ultima  1037- 1129
+un lotto da 8 righe                tutto  1115- 1184 (media  1143)  dall'ultima riga uscita: prima entrata  1101- 1170, ultima  1108- 1177
+un lotto da 20 righe               tutto  1160- 1210 (media  1178)  dall'ultima riga uscita: prima entrata  1122- 1172, ultima  1141- 1191
+un lotto da 64 righe               tutto  1471- 1506 (media  1489)  dall'ultima riga uscita: prima entrata  1345- 1380, ultima  1408- 1443
+un lotto da 255 righe              tutto  2532- 2564 (media  2546)  dall'ultima riga uscita: prima entrata  2024- 2056, ultima  2278- 2310
+8 FPGA, un ciclo del programma     tutto  1159- 1203 (media  1179)  dall'ultima riga uscita: prima entrata  1001- 1064, ultima  1126- 1170
+banda: 8 FPGA, 7 x 80 lotti da 20  tutto 24881-25068 (media 24964)  righe per ciclo e per FPGA 0.449
