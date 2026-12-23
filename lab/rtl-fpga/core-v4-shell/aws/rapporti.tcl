@@ -115,6 +115,8 @@ proc riga_percorso {etichetta p} {
   puts "FNX|percorso|$etichetta|slack_ns=$sl|richiesto_ns=$req|mhz=[mhz $req $sl]|livelli=[get_property LOGIC_LEVELS $p]|dati_ns=[get_property DATAPATH_DELAY $p]"
   puts "FNX|da_a|$etichetta|[corto [get_property STARTPOINT_PIN $p]] -> [corto [get_property ENDPOINT_PIN $p]]"
 }
+# an error in what the rule does not use: said, but not counted in errori=
+proc avviso {dove e} { incr ::sbagli -1; errore $dove $e }
 proc errore {dove e} { incr ::sbagli; puts "FNX|rapporti_errore|$dove|[string range [string map {"\n" " "} $e] 0 150]" }
 
 proc tieni {tab cl sl req} { upvar #0 $tab T; if {![info exists T($cl)] || $sl < [lindex $T($cl) 0]} { set T($cl) [list $sl $req] } }
@@ -241,14 +243,14 @@ foreach nome {post_route post_route.VIOLATED post_phys_opt post_place} {
   if {![apri $nome]} { continue }
   puts "FNX|tempi|$nome"
   if {[catch {instradamento $nome} e]} { errore instradamento $e }
-  if {[catch { report_timing_summary -max_paths 10 -file $out/tempi.rpt } e]} { errore tempi.rpt $e }
-  if {[catch { report_utilization -hierarchical -file $out/util_pezzi.rpt } e]} { errore util_pezzi $e }
+  if {[catch { report_timing_summary -max_paths 10 -file $out/tempi.rpt } e]} { avviso tempi.rpt $e }
+  if {[catch { report_utilization -hierarchical -file $out/util_pezzi.rpt } e]} { avviso util_pezzi $e }
   if {[catch {
     foreach tipo {setup hold} {
       set p [get_timing_paths -max_paths 1 -nworst 1 -$tipo]
       if {[llength $p]} { puts "FNX|tempi_tutto|$tipo|gruppo=[get_property GROUP $p]|slack_ns=[get_property SLACK $p]" }
     }
-  } e]} { errore tempi_tutto $e }
+  } e]} { avviso tempi_tutto $e }
   set c {}
   if {[catch {
     set c [get_clocks -quiet clk_main_a0]
@@ -256,7 +258,7 @@ foreach nome {post_route post_route.VIOLATED post_phys_opt post_place} {
       set pm [get_timing_paths -max_paths 1 -nworst 1 -setup -to $c]
       if {[llength $pm]} { riga_percorso clk_main_a0 $pm }
     }
-  } e]} { errore clk_main_a0 $e }
+  } e]} { avviso clk_main_a0 $e }
   if {[llength $c]} {
     if {[catch {generale $c} e]} { errore generale $e }
     if {[catch {regola {dai 20.000 arrivi peggiori}} e]} { errore regola $e }

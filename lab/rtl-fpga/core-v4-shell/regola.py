@@ -20,8 +20,8 @@ Cosa si fa in ogni caso, anche alla seconda e alla terza sintesi, è in STEPS: l
 Il secondo numero da guardare è il clock vero di questa v4 (il più basso dei quattro) contro 140 MHz: 3 volte Verilator con i numeri di oggi
 (PIANO-v4.md, passo 5). Sotto non cambia la scelta fra v4 e B, ma il punto lento si corregge prima del resto del circuito.
 
-Valgono solo se la riga finisce con "collegato tutto": se no i ritardi dei fili sono stime. host può essere ?: la sua
-porta non è fra i 20.000 arrivi peggiori, quindi non è lei la più lenta. La tabella STEPS vale solo per questa prova a 64 core: per la sintesi di
+Valgono solo se la riga finisce con "collegato tutto": se no i ritardi dei fili sono stime. host può essere ?: nessuna
+ricerca ha trovato percorsi della sua porta, quindi non è lei la più lenta. La tabella STEPS vale solo per questa prova a 64 core: per la sintesi di
 lr10 vale CONFRONTO-D4.md §5 punto 4.
 
 Uso: python3 regola.py --corsa FILE [rifatte]        FILE: quello che stampa raccogli.sh, anche incollato
@@ -84,12 +84,12 @@ STEPS = {
 # How a run ends is read by `read_run`, not by a person. The same words in the plan and in LEGGIMI.md
 ORDER = ("Come è finita la corsa lo legge `python3 regola.py --corsa FILE [rifatte]` dalle righe FNX, in quest'ordine: (1) il file non è intero o non si "
          "capisce (più di una corsa o quella di un altro commit, manca FNX|FINE, le righe FNX non sono quante ne dice righe=, il loro testo non dà l'impronta= "
-         'scritta dalla macchina, instradamento non letto), ci sono solo numeri parziali (la riga finale della regola manca o ha errori= diverso da 0), oppure '
-         'la build è stata fermata dal tempo massimo ma il circuito è instradato: il programma si ferma e lo dice, non si decide niente; (2) build fermata dal '
-         'tempo massimo: NON RIESCE; (3) la riga finale della regola con i numeri di un circuito instradato e collegato tutto ("post_route: collegato tutto" o '
-         '"post_route.VIOLATED: collegato tutto"): V4, SOTTO o INCERTO; (4) Vivado dà un errore di posto (DRC UTLZ), piazzamento o instradamento, o il circuito '
-         'instradato non è collegato tutto: NON RIESCE; (5) tutto il resto: SENZA NUMERI. Una corsa SENZA NUMERI non si conta fra le sintesi rifatte, ma conta '
-         'nelle 5 e nei soldi.')
+         'scritta dalla macchina, instradamento non letto), oppure il circuito è arrivato in fondo (post_route, collegato tutto) ma la riga finale della regola '
+         'manca, non ha i numeri o ha errori= diverso da 0, o la build è stata fermata dal tempo massimo: il programma si ferma e lo dice, non si decide '
+         'niente; (2) build fermata dal tempo massimo: NON RIESCE; (3) la riga finale della regola con i numeri di un circuito instradato e collegato tutto '
+         '("post_route: collegato tutto" o "post_route.VIOLATED: collegato tutto"): V4, SOTTO o INCERTO; (4) Vivado dà un errore di posto (DRC UTLZ), '
+         'piazzamento o instradamento, o il circuito instradato non è collegato tutto: NON RIESCE; (5) tutto il resto: SENZA NUMERI. Una corsa SENZA NUMERI non '
+         'si conta fra le sintesi rifatte, ma conta nelle 5 e nei soldi.')
 # The exception to "one attempt, then B": the same words in the other two documents
 EXCEPTION = ("Una sola eccezione: se dopo la correzione la v4 è ancora sotto, ma il pezzo più lento di tutti è la porta dell'host, si corregge lei e si chiede a Mirco un'altra "
              'sintesi, dentro le 5; se è sotto anche lì, B. Il tentativo si conta dalla prima sintesi andata male, cioè sotto il 95 % o non riuscita (tabella in `PIANO-sintesi-v4.md` §4).')
@@ -144,12 +144,12 @@ def risposta(s, oggi, scambio, host, repeats=0):
     q = {'solo v4': s, 'pezzi di oggi': oggi, 'raccolta e consegna': scambio, "porta dell'host": host}
     letta = host is not None
     if not letta:
-        del q["porta dell'host"]                                # not among the 20.000 worst arrivals (rapporti.tcl), so not the slowest
+        del q["porta dell'host"]                                # no search found a path of it (rapporti.tcl), so not the slowest
     vero = min(min(q.values()), TETTO)
     chi = '' if vero == TETTO else ', per ' + ' e '.join(k for k, v in q.items() if v == vero)
     r.append(f'clock vero di questa v4: {vero:g} MHz{chi}')
     if not letta:
-        r.append("porta dell'host fuori dai 20.000 arrivi peggiori: non è lei la più lenta")
+        r.append("porta dell'host non trovata fra i percorsi: non è lei la più lenta")
     if e == 'SOTTO' and oggi_lento(oggi):
         r.append('anche i pezzi di oggi vanno più piano dentro la v4 che da soli: si guarda perché, prima di correggere')
     if vero < SERVONO:
@@ -196,19 +196,20 @@ def read_run(text):
         if not re.fullmatch(r'post_\w+(\.VIOLATED)?: (collegato tutto|NON COLLEGATO TUTTO, numeri solo indicativi)', x[-1]):
             raise Unreadable(f'la riga della regola finisce con "{x[-1]}": si guardano le righe FNX|instradamento. '
                              'Non si rilancia la sintesi: decide Claude con gstack')
-    rules = {x[2]: x for x in of('regola') if any(y.startswith('S=') for y in x) and re.fullmatch(r'post_route(\.VIOLATED)?: collegato tutto', x[-1])}
     unrouted = any(len(x) > 4 and x[2].startswith('post_route') and (x[3] == 'collegato tutto=0' or x[4] == 'con errori=1') for x in of('instradamento'))
-    if of('build', 'tempo_scaduto'):
-        if 'post_route' in of('build', 'tempo_scaduto')[0][-1] and not unrouted:
+    if not unrouted and any('post_route' in '|'.join(x[2:]) for x in lines if x[1] in ('build', 'instradamento', 'regola')):
+        # there is a circuit: only its complete final row may decide. Without it nobody pays for another one before reading what is there. The 20.000 worst
+        # arrivals, or a failed search, can hide a slower path
+        if of('build', 'tempo_scaduto'):
             raise Unreadable('la build si è fermata al tempo massimo, ma il circuito era già instradato: decide Claude con gstack')
-        return FAILED, None, 'la build si è fermata al tempo massimo'
-    if rules:                                                   # the 20.000 worst arrivals, or a failed search, can hide a slower path
-        x = rules.get('finale', [])
+        x = next((x for x in of('regola', 'finale') if x[-1].startswith('post_route')), [''])
         v = dict(y.split('=', 1) for y in x[3:] if '=' in y)
-        if v.get('errori') != '0':
-            raise Unreadable('il circuito è buono ma i numeri sono parziali: i rapporti si sono fermati a metà o una ricerca è fallita (righe FNX|rapporti). Non si rilancia la sintesi: '
-                             'decide Claude con gstack')
+        if 'S' not in v or v['errori'] != '0':
+            raise Unreadable('il circuito c\'è, ma i suoi numeri mancano o sono parziali: i rapporti si sono fermati a metà o una ricerca è fallita (righe FNX|rapporti). Non si rilancia '
+                             'la sintesi: decide Claude con gstack')
         return None, [v[k] for k in ('S', 'oggi', 'scambio', 'host')], f'riga finale, {x[-1]}'
+    if of('build', 'tempo_scaduto'):
+        return FAILED, None, 'la build si è fermata al tempo massimo'
     if any(re.match(r'ERROR: \[(Place |Route |DRC UTLZ-)', '|'.join(x[2:])) for x in of('build_errore')):
         return FAILED, None, 'Vivado dà un errore di posto, di piazzamento o di instradamento'
     if unrouted:
@@ -248,7 +249,7 @@ def check_runs():
                              'FNX|instradamento|post_route|collegato tutto=0|con errori=0\n' + final + numbers('190.0', 'post_route: ' + off)],
             'SENZA NUMERI: ': ['', stopped + 'ERROR: [Synth 8-439] module not found', stopped + 'ERROR: [DRC NSTD-1] x', stopped + 'CRITICAL WARNING: [Place 30-1] x', 'FNX|ERRORE|kit|niente build',
                                'FNX|rapporti_non_aperto|post_route|x\nFNX|instradamento|post_phys_opt|collegato tutto=0|con errori=0\n' + final +
-                               numbers('190.0', 'post_phys_opt: ' + off), final + missing, final + numbers('190.0', 'post_place: collegato tutto')]}
+                               numbers('190.0', 'post_phys_opt: ' + off), final + missing.replace('post_route', 'post_place'), final + numbers('190.0', 'post_place: collegato tutto')]}
     for wanted, texts in runs.items():
         for text in texts:
             for repeats in '012':
@@ -260,7 +261,9 @@ def check_runs():
                   'impronta diversa o mancante': [run(good).replace('regola|finale', 'reg\nola|finale'), run(good).replace('|impronta', '|x'), run(good).replace('S=130.0', 'S=230.0'), run(good).replace('|regola|finale', '| regola|finale'), run(good).replace('S=130.0', 'S=1 30.0')],
                   'la riga della regola finisce con': [run(good + '`'), run(final + numbers('190.0', unread)),
                                                        run(final + missing.replace(routed, unread)), run(worst + numbers('190.0', unread) + '\n' + good), run(good + '\n' + worst + numbers('190.0', unread)), run(good + '\n' + worst + 'S=2')],
-                  'i numeri sono parziali': [run(worst + numbers('190.0', routed)), run(final + missing + '\n' + worst + numbers('190.0', routed)), run(final + numbers('190.0', routed, errors=2)),
+                  'i suoi numeri mancano o sono parziali': [run(final + missing), run(worst + missing), run(final + missing.replace('errori=0', 'errori=4')), run('FNX|build|codice_0|500min|dcp: post_place post_route'),
+                                             run('FNX|instradamento|post_route|collegato tutto=1|con errori=0'),
+                                             run('FNX|build|codice_0|500min|dcp: post_route\nFNX|rapporti_non_aperto|post_route|x\n' + final + numbers('190.0', 'post_phys_opt: collegato tutto')), run(worst + numbers('190.0', routed)), run(final + missing + '\n' + worst + numbers('190.0', routed)), run(final + numbers('190.0', routed, errors=2)),
                                              run(worst + numbers('190.0', routed) + '\n' + final + numbers('190.0', routed, errors=1))],
                   'è di un\'altra corsa': ['ATTENZIONE: ALTRA CORSA: queste righe\n' + run(good)],
                   'fermata al tempo massimo, ma': [run(late.strip()), run(late + 'FNX|rapporti_non_aperto|post_route|x'), run(late + 'FNX|instradamento|post_route|collegato tutto=1|con errori=0'),
@@ -269,6 +272,22 @@ def check_runs():
         for text in texts:
             out = from_run(text, '0')
             assert out.startswith('NON SI DECIDE NIENTE: ') and wanted in out and '\n' not in out, (wanted, text, out)
+    # every combination of what the scripts can write, against the rule written a second time: a circuit is paid again only if there is none
+    for build, dcp, status, others, last, error in itertools.product(('codice_0', 'codice_1', 'tempo_scaduto'), ('nessuno', 'post_place', 'post_route', 'post_route.VIOLATED'), ('ok', 'open', 'shorted', 'unread'),
+                                                                     ('', 'lost', 'numbers'), ('', 'lost', 'failed search', 'numbers'), ('', 'ERROR: [Place 30-487] x', 'ERROR: [Synth 8-439] x')):
+        ends = dcp + {'ok': ': collegato tutto', 'unread': ': INSTRADAMENTO NON LETTO, guardare le righe instradamento'}.get(status, ': ' + off)
+        row = {'': '', 'lost': 'manca la classe oggi: il conto non si può fare|errori=1|' + ends, 'numbers': numbers('190.0', ends), 'failed search': numbers('190.0', ends, errors=1)}
+        said = {'ok': '1|con errori=0', 'open': '0|con errori=0', 'shorted': '1|con errori=1'}.get(status)
+        text = '\n'.join([f'FNX|build|{build}|500min|dcp: {dcp}'] + [f'FNX|build_errore|{error}'] * bool(error) + ([f'FNX|instradamento|{dcp}|collegato tutto={said}'] * bool(said) +
+                         [worst + row[others]] * bool(others) + [final + row[last]] * bool(last)) * (dcp != 'nessuno'))
+        circuit = 'route' in dcp and status in ('ok', 'unread')
+        if status == 'unread' and dcp != 'nessuno' and (others or last) or circuit and (build == 'tempo_scaduto' or last != 'numbers'):
+            wanted = 'NON SI DECIDE NIENTE'
+        elif circuit:
+            wanted = 'SOTTO'
+        else:
+            wanted = 'NON RIESCE' if build == 'tempo_scaduto' or 'Place' in error or 'route' in dcp else 'SENZA NUMERI'
+        assert re.search(f'^{wanted}: ', from_run(run(text), '0'), re.M), (wanted, text, from_run(run(text), '0'))
     for text in itertools.chain(*runs.values()):               # whatever is lost or broken in the file, the answer is the same or none at all
         whole = run(text)
         printed = f'== macchina i-0: attendo FNX|FINE (al più 10 min)\n== RIASSUNTO i-0 (da incollare in chat)\n{whole}\nCONTROLLO: righe FNX arrivate 5 di 5: complete\n== controllo finale\n'
@@ -342,7 +361,7 @@ def prova():
                              ((105, 105, 240, 250), ['INCERTO: ', 'tirata poco'], ['almeno 140']), ((130, 200, 200, 250), ['SOTTO: '], ['tirata poco']),
                              ((120, 130, 130, 90), ['SOTTO: ', HOST_NOTE, '90 MHz'], ['anche i pezzi di oggi']),
                              ((120, 130, 130, 119), ['SOTTO: ', HOST_NOTE], []), ((120, 130, 130, 120), ['SOTTO: '], [HOST_NOTE]), ((100, 106, 200, 200), ['SOTTO: ', 'anche i pezzi di oggi'], ['proposta: ']),
-                             ((200, 200, 200, None), ['V4: ', 'questa v4: 200 MHz', 'fuori dai 20.000', 'almeno 140'], ['sotto i 140']),
+                             ((200, 200, 200, None), ['V4: ', 'questa v4: 200 MHz', 'non trovata fra i percorsi', 'almeno 140'], ['sotto i 140']),
                              ((130, 200, 200, None), ['SOTTO: ', 'questa v4: 130 MHz', 'sotto i 140'], ['almeno 140']),
                              ((125, 240, 120, 250), ['INCERTO: ', SCAMBIO_LENTO, 'proposta: ', '120 MHz'], ['Mirco']),
                              ((130, 200, 200, 190, 1), ['SOTTO: strada B'], ['seconda sintesi']), ((130, 200, 200, None, 1), ['SOTTO: strada B'], [HOST_NOTE]),

@@ -74,7 +74,7 @@ CAMBI = {
         # one hour to come back at, never past the limit
         (Tra('    if [ $MIN -ge $LIMITE_MIN ]; then echo "== Siamo', '    continue\n'), r'''    NEXT=$((MIN + 90)); [ $NEXT -lt $PRESTO_MIN ] && NEXT=$PRESTO_MIN; [ $NEXT -gt $LIMITE_MIN ] && NEXT=$LIMITE_MIN
     ora() { TZ=Europe/Rome date -d @$((T_L + $1*60)) '+%d/%m alle %H:%M'; }
-    if [ $LETTA = no ]; then echo "== AWS non dà la console, quindi non si sa se è finita: rilancia questo comando fra 10 minuti."
+    if [ $LETTA = no ] && [ $MIN -lt $LIMITE_MIN ]; then echo "== AWS non dà la console, quindi non si sa se è finita: rilancia questo comando fra 10 minuti."
     elif [ $MIN = 0 ]; then echo "== Ora di accensione non letta: rilancia questo comando fra 10 minuti."
     elif [ $MIN -ge $LIMITE_MIN ]; then echo "== Siamo oltre l'ora limite: rilancia subito questo comando, finché non finisce."
     else echo "== Rilancia questo comando il $(ora $NEXT). Ora limite: $(ora $LIMITE_MIN)."; fi
@@ -84,7 +84,7 @@ CAMBI = {
         ('echo "macchine della corsa non terminate: $(aws ec2', 'N=$(aws ec2', 1),
         ("shutting-down --query 'length(Reservations[].Instances[])' --output text)\"", "shutting-down --query 'length(Reservations[].Instances[])' --output text)\n"
          'echo "macchine della corsa non terminate: ${N:-non letto}"', 1),
-        ('(scaricabili da Actions > Download file)"', '(scaricabili da Actions > Download file; per regola.py: righe-<macchina>.txt)"\n'
+        ('echo "file completi in $W (scaricabili da Actions > Download file)"', '[ -z "$IDS" ] || echo "file completi in $W (scaricabili da Actions > Download file; per regola.py: righe-<macchina>.txt)"\n'
          f'[ "$N" = 0 ] || {{ echo "== Una macchina è ancora accesa, o AWS non ha risposto. Il comando da rilanciare, sempre questo:"; echo "{COLLECT}"; }}', 1),
         # the last machine that AWS knows wins over the folders, which may be of an older run or of another region; its name is saved, for when AWS forgets it.
         # If AWS does not answer, nothing is chosen
@@ -98,6 +98,7 @@ if [ -n "$IDS" ]; then F=$(grep -lxF "$IDS" $HOME/fnx-v4-*/istanza.txt 2>/dev/nu
   [ -n "$F" ] || { F=$HOME/fnx-v4-raccolta-$IDS/istanza.txt; mkdir -p ${F%/*}; echo "$IDS" > $F; }
 else F=$(ls -t $HOME/fnx-v4-*/istanza.txt 2>/dev/null | head -1); fi
 if [ -n "$F" ]; then W=$(dirname $F); IDS=$(cat $F); else W=$HOME; fi
+[ -n "$IDS" ] || echo "== AWS non elenca nessuna macchina di questa corsa e qui non c'è la sua cartella. Se il lancio è stato fatto da un'altra regione di CloudShell, si rilancia questo comando da lì. Non si rilancia la sintesi."
 ''', 1),
         ('  echo "== RIASSUNTO $ID (da incollare in chat)"\n', r'''  echo "== RIASSUNTO $ID (da incollare in chat)"
   RC=$(righe $ID | sed -n 's/^FNX|INIZIO|.*|commit=\([0-9a-f]*\).*/\1/p' | head -1); C12=${FNX_SHA:-}; C12=${C12:0:12}
@@ -212,7 +213,7 @@ proc get_timing_paths {args} { return s1 }
         ('FNX|file|11 file', f'FNX|file|{N} file', 1),
         # the last check of every case: its lines, as raccogli.sh prints them, give the right verdict in regola.py
         ('fatto() { [', '''verdict() { local want got A=$RADICE/''' + MIO + '''
-  case $1 in tempi|fino_phys_opt) want='NON RIESCE';; rapporti_tempo|rotta|ip_assenti|wget_no|sha|file_tempo|file) want='SENZA NUMERI';; *) want=V4;; esac
+  case $1 in tempi|fino_phys_opt) want='NON RIESCE';; ip_assenti|wget_no|sha|file_tempo|file) want='SENZA NUMERI';; rapporti_tempo|rotta) want='NON SI DECIDE NIENTE';; *) want=V4;; esac
   cp $C/console $C/console-x.txt
   got=$(W=$C; eval "$(grep '^righe()' $A/aws/raccogli.sh)"; righe x > $C/run.txt; python3 $A/regola.py --corsa $C/run.txt 2>&1)
   grep -q "^$want: " <<<"$got" || { echo "WRONG ($1): expected $want, regola.py says: $got"; ok=0; okc=0; }; }

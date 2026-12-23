@@ -343,7 +343,7 @@ def main():
     assert sum(x.startswith('FNX|regola|dai 20.000') for x in righe) == 1 and not any('finale' in x for x in righe) and ended(righe) == 'unreadable'
     # manca una classe
     righe = corri(cell, [x for x in percorsi if classe(pezzo[x[0][:-2]], pezzo[x[1][:-2]]) != 'scambio'])
-    assert any('manca la classe scambio' in x for x in righe) and ended(righe) == 'SENZA NUMERI'
+    assert any('manca la classe scambio' in x for x in righe) and ended(righe) == 'unreadable'
     print('casi storti: circuito non collegato, DCP rotto e mancante, ricerca fallita, registro sconosciuto, partenza da un DSP, tempo finito, classe vuota: tutti detti nelle righe')
 
 

@@ -80,9 +80,9 @@ def check(minutes, folders, state, console, failing):
     if after == 'running' or failing == 'all':
         assert out.rstrip().endswith(COMMAND), 'the last words are not the command'
     if after == 'running' and failing not in ('all', 'list', 'state', 'launch', 'terminate'):
-        assert minutes >= CEILING or f'Il {hour(CEILING)} la macchina si cancella da sola' in out, 'no last hour'
+        assert (minutes < CEILING) == (f'Il {hour(CEILING)} la macchina si cancella da sola' in out), 'the last hour is missing, or past'
         when = min(max(minutes + 90, SOON), LIMIT)              # the script may be a minute late
-        said = ['fra 10 minuti'] if failing == 'console' else ['rilancia subito questo comando'] if minutes >= LIMIT else [f'il {hour(m)}. Ora limite: {hour(LIMIT)}.' for m in (when, min(when + 1, LIMIT))]
+        said = ['rilancia subito questo comando'] if minutes >= LIMIT else ['fra 10 minuti'] if failing == 'console' else [f'il {hour(m)}. Ora limite: {hour(LIMIT)}.' for m in (when, min(when + 1, LIMIT))]
         assert any(x in out for x in said), 'wrong hour'
     if after == 'running' and failing in ('state', 'launch', 'list'):
         assert re.search('NON LETTO|non letta', out), 'an AWS error is not said'
@@ -97,6 +97,7 @@ def check(minutes, folders, state, console, failing):
     if works:                                                   # the last one that AWS knows, or else the newest folder
         last = {'forgotten': OLD, 'none-listed': (FOLDERS[folders] or ['nessuna'])[-1]}.get(state, NEW)
         assert f'macchine: {last}\n' in out, 'wrong machine'
+        assert (last == 'nessuna') == ('Non si rilancia la sintesi' in out) != ('file completi in' in out), 'no run found, and it does not say so'
 
 
 def main():
