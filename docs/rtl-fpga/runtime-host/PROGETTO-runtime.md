@@ -53,7 +53,7 @@ Nessun pezzo del nucleo nomina lotti, cassette, crediti o il bit di j. Con la st
   fotografia non le ha.
 - **Avvisi:** una funzione dà il testo di quello che non è un errore ma va detto (per esempio un ingresso che nessun core usa: lo sa la strada, §4).
 - **Corsa:** `fnxrt_corri(n, maschera, banco, esito)`. `n` a 64 bit; 0 non fa niente. `esito` dice i cicli fatti, se si è fermata per la maschera e la parola delle condizioni dell'ultimo ciclo. Il banco ha due funzioni, ingressi e uscite, e possono mancare. Tre modi:
-  - *fermi* (manca la funzione degli ingressi; quella delle uscite può esserci): gli ingressi restano quelli dati con `fnxrt_ingresso`. Se uno non è stato dato dopo un caricamento, un ripristino o una corsa con un banco, è un errore (ISA §5.5 e §6.4 chiedono di riscriverli);
+  - *fermi* (manca la funzione degli ingressi; quella delle uscite può esserci): gli ingressi restano quelli dati con `fnxrt_ingresso`. Se uno non è stato dato dopo un caricamento, un ripristino o una corsa a flusso o reattiva, è un errore (ISA §5.5 e §6.4 chiedono di riscriverli);
   - *flusso*: una funzione dà gli ingressi del ciclo k, chiamata una volta sola per ogni k, in ordine, anche in anticipo;
   - *reattivo*: la funzione di k si chiama solo dopo che le uscite di k − 1 sono state consegnate.
   Le uscite si consegnano una volta sola per ciclo, in ordine, e solo per cicli davvero fatti.
@@ -64,7 +64,8 @@ Nessun pezzo del nucleo nomina lotti, cassette, crediti o il bit di j. Con la st
 - **Coda e fotografia:** la fotografia porta con sé i gruppi in coda, e il ripristino **mette la coda della fotografia al posto di quella che c'è**. Così al banco, rimesso com'era in quel momento da chi chiama, si chiede il
   primo gruppo che non aveva ancora dato, e nessun gruppo di un'altra storia arriva alla macchina (ISA §6.4). Un caricamento svuota la coda.
 - **Errore del banco.** Sbaglia al ciclo k se la funzione degli ingressi o quella delle uscite di k torna errore, o se un ingresso è troppo largo. Vale una regola sola, che non dipende da quanto la strada chiede in anticipo:
-  - un errore sugli ingressi di k conta **solo se la macchina arriva a k**. Fino ad allora in coda, dopo i gruppi buoni, c'è un segno: non se ne chiedono altri, il segno non conta come gruppo, e resta lì anche per le corse dopo;
+  - un errore sugli ingressi di k conta **solo se la macchina arriva a k**. Fino ad allora in coda, dopo i gruppi buoni, c'è un segno: non se ne chiedono altri, il segno non conta come gruppo, e resta lì per le corse a flusso e reattive
+    dopo. Una corsa a ingressi fermi non lo guarda e, quando parte, lo toglie;
   - se il segno è al primo ciclo di una corsa o di un pezzo, la macchina non parte: errore, stato buono fermo a k;
   - se no la macchina finisce il pezzo con l'ultimo gruppo ripetuto, e poi la libreria accetta solo un caricamento o un ripristino. Le uscite da k in poi non si consegnano;
   - un errore sulle uscite di k conta sempre, anche a ingressi fermi: da lì il banco non si chiama più, il pezzo finisce ripetendo l'ultimo gruppo, e poi serve un caricamento o un ripristino;
@@ -75,7 +76,8 @@ Nessun pezzo del nucleo nomina lotti, cassette, crediti o il bit di j. Con la st
 - **Deposito:** un gruppo di registri, pezzi e parole di memoria. Prima si controlla tutto, poi si scrive; poi si rifanno tutti i derivati, nell'ordine del file. Depositare un registro derivato, o un suo pezzo, è un
   errore: il valore si perderebbe subito.
 - **Fotografia:** oggetto in memoria, salvabile su file con l'impronta del programma. Il file ha anche lo sha256 di tutto il suo contenuto. Rimetterla in un altro programma è un errore. Il ripristino non ricarica il programma: costanti e istruzioni non cambiano mai (ISA §2.5).
-- **Errori:** un codice e un testo, mai una stampa o un'uscita. Dopo un errore della strada lo stato non è noto e serve `fnxrt_carica`.
+- **Errori:** un codice e un testo, mai una stampa o un'uscita. Dopo un errore della strada lo stato non è noto e serve `fnxrt_carica`. **Memoria finita:** la memoria si prende prima di toccare la macchina o di chiamare il banco,
+  quindi l'errore arriva a macchina ferma, con stato buono e coda intatta. Se serve a metà di un pezzo (coda che cresce), si riserva prima e vale come l'errore del banco allo stesso ciclo, ma con il suo codice.
 - **Nessuna variabile globale,** nessuna dipendenza oltre alla libreria C, nessuna chiamata di rete (regola N9 del piano).
 
 ## 4. Verso la macchina (`fnx_strada.h`)
@@ -112,7 +114,7 @@ Un errore Python dentro una funzione chiamata dal C non ferma niente da solo (`c
 
 I circuiti sono FNX-IR a caso: registri, ingressi e uscite da 1 a 100 bit, memorie larghe e strette, più porte, ogni tanto una costante larga in un indirizzo. Quali letture anticipare e con che nomi lo decide il programma vero del
 compilatore, `fase2/compilatore/anticipa.py`, anche in catena. Due cose che lui non scrive le scrive la prova: il cono di ogni indirizzo nel formato di ISA §8, preso dal circuito **prima** di `anticipa`; e i `pacchi`,
-mettendo insieme registri a caso, anche quelli che un cono legge.
+mettendo insieme registri a caso, anche quelli che un cono legge. Le costanti di un cono si scrivono a caso come nodo `const` o come ["k"], dove §5 lo permette.
 **Riferimento:** l'interprete sul circuito **prima** di `anticipa`, che non sa niente di posti, copie, pezzi e derivati. Riceve le stesse azioni, per nome.
 I registri derivati lì non ci sono: dopo ogni azione si confrontano con la parola di memoria che l'indirizzo del riferimento indica.
 
@@ -124,9 +126,9 @@ Ognuna con un errore che prenderebbe; alla fine i **guasti**: si rompe una riga 
 | Lettore JSON e sha256 | con quelli di Python, su testi giusti e rotti |
 | Operazioni FNX-IR | con `fase1/fnxir/ops.py`, larghezze da 1 a 200 bit. Valori di confine e non solo a caso: 0, 1, massimo, minimo negativo, argomenti uguali, spostamenti vicini a w e a 2^32, minimo / −1 a 32 e 64 bit |
 | Sequenze di azioni a caso: corse nei tre modi con e senza maschera, letture, depositi (registri, pezzi, memorie), fotografie, ripristini, caricamenti; le due forme della macchina finta, con uscite che non arrivano | dopo ogni azione tutto lo stato, il ciclo, le uscite consegnate, la parola: uguali al riferimento |
-| Confini: N = 0 e 1; condizione vera al primo ciclo, mai, all'ultimo, all'ultimo di un pezzo e al primo del pezzo dopo (pezzi da 1 a 5), nei tre modi; ciclo a cavallo di 2^32; n = 2^32 + 5 con una fermata presto e i pezzi di misura normale | con il riferimento |
+| Confini: N = 0 e 1; condizione vera al primo ciclo, mai, all'ultimo, all'ultimo di un pezzo e al primo del pezzo dopo (pezzi da 1 a 5), nei tre modi; ciclo a cavallo di 2^32; n = 2^32 + 5 con una fermata dopo più di 5 cicli e i pezzi di misura normale | con il riferimento |
 | Corsa a flusso fermata, fotografia con gruppi in coda, altre corse, ripristino, corsa; il banco è un generatore a caso rimesso com'era alla fotografia. Anche passando dal file | con il riferimento, e nessun gruppo perso o chiesto due volte |
-| Errori del banco: a ogni ciclo k (primo, a metà, primo di un pezzo, dopo la fermata), sugli ingressi, sulle uscite e su tutti e due; ingresso troppo largo; poi altre due corse | esito, cicli fatti, stato buono o no, uscite consegnate: uguali con ogni anticipo della macchina finta |
+| Errori del banco: a ogni ciclo k (primo, a metà, primo di un pezzo, dopo la fermata), sugli ingressi, sulle uscite e su tutti e due; ingresso troppo largo; poi altre due corse, anche una a ingressi fermi dopo `fnxrt_scarta_gruppi` | esito, cicli fatti, stato buono o no, uscite consegnate: uguali con ogni anticipo della macchina finta |
 | Chiamate al banco | in ordine, nessuna due volte; in modo reattivo l'elenco esatto |
 | Banco che chiama la libreria dalle sue funzioni | errore, e la corsa finisce uguale |
 | Avvisi e testi della strada | presenti e assenti |
@@ -181,3 +183,4 @@ Un giro = skill gstack `plan-eng-review` su questo file e un revisore esterno nu
 | 1 (progetto intero) | 0 / 2 / 5 / 6 NON PULITO | 0 / 1 / 5 / 7 NON PULITO | corretti tutti (`gstack/01`, `01b`). Poi il progetto è stato ridotto al nucleo: i rilievi su caricamento, trasporto e misure del core sono ora in `DOPO-parte-v4.md` |
 | 2 (solo nucleo) | 0 / 0 / 2 / 7 PULITO | 0 / 0 / 4 / 5 PULITO | corretti tutti (`gstack/02`, `02b`); ci sono medi, quindi si rifà il giro |
 | 3 | 0 / 0 / 3 / 3 PULITO | 0 / 0 / 3 / 3 PULITO | corretti tutti (`gstack/03`, `03b`); ci sono medi, quindi si rifà il giro |
+| 4 | 0 / 0 / 1 / 3 PULITO | 0 / 0 / 1 / 2 PULITO | corretti tutti (`gstack/04`); c'è un medio, lo stesso per tutti e due, quindi si rifà il giro |
