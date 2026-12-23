@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Every test of the exchange behind the F2 shell that runs without special hardware (docs/rtl-fpga/exchange-shell/PIANO.md §4).
-   run_tests.py [--quick] [--processes 4] [group ...]     groups: lint skid tap cl host bench duration plain cores
-Writes results/tests.txt and results/duration.txt when it runs all of them and without --quick.
+   run_tests.py [--quick] [--first] [--processes 4] [group ...]     groups: lint skid tap cl host bench duration plain cores
+--first: the exchange bench stops at the first wrong run (for run_faults.py). Writes results/tests.txt and results/duration.txt when it runs all of them and without --quick.
 Before: `bash lab/rtl-fpga/installa.sh`, `source` its ambiente.sh, `bash lab/rtl-fpga/fase3/f2/prendi_aws_cl.sh`, and the SDK sources of aws-fpga
 (commit c0671419) in $AWS_FPGA. What it builds goes to $XS_BUILD, never in the repository. The test on real huge pages is tests/huge_pages.sh."""
 import argparse
@@ -160,8 +160,19 @@ def bench(pool, quick):
     exe = exchange_bench(pool)
     jobs = [(c, 'dirette', n, 1) for c in 'np' for n in range(1, prove.N_DIRETTE + 1)]
     jobs += [(c, f, s, min(q, s0 + n - s)) for c, f, s0, n, q in prove.CASO for n in [max(q, n // 10) if quick else n] for s in range(s0, s0 + n, q)]
-    total, bad = {}, {}
-    for (c, f, s, n), (r, t) in zip(jobs, pool.map(lambda x: run([exe[x[0]], x[1], str(x[2]), str(x[3])]), jobs)):
+    total, bad, wrong = {}, {}, []
+
+    def one(x):
+        if FIRST and wrong:
+            return None
+        r, t = run([exe[x[0]], x[1], str(x[2]), str(x[3])])
+        if r:
+            wrong.append(x)
+        return r, t
+    for (c, f, s, n), done in zip(jobs, pool.map(one, jobs)):
+        if done is None:
+            continue
+        r, t = done
         m = re.search(r'(\d+) corse, (\d+) male, (\d+) cicli, (\d+) lotti, (\d+) crediti, (\d+) riletture', t)
         v = [int(x) for x in m.groups()] if m else [n, n, 0, 0, 0, 0]
         k = ('direct cases' if f == 'dirette' else f) + (', positions about to wrap' if c == 'p' else '')
@@ -206,7 +217,7 @@ def duration(pool, quick):
     return out + [('duration: every run right', ok, '')]
 
 
-DURATION = []
+DURATION, FIRST = [], False
 
 
 def real_cores(shell, quick, processes):
@@ -235,11 +246,14 @@ def real_cores(shell, quick, processes):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--quick', action='store_true')
+    p.add_argument('--first', action='store_true')
     p.add_argument('--processes', type=int, default=4)
     p.add_argument('groups', nargs='*')
     a = p.parse_args()
     if set(a.groups) - set(GROUPS):
         p.error('groups: ' + ' '.join(GROUPS))
+    global FIRST
+    FIRST = a.first
     t0, lines, failed = time.time(), [], 0
 
     def say(x):
@@ -256,7 +270,7 @@ def main():
                 say(f'{"ok  " if passed else "FAIL"}  {name}' + (f': {note}' if note else ''))
             say(f'      [{g}: {time.time() - t1:.0f} s]')
     say(f'{"FAILED: " + str(failed) if failed else "ALL PASSED"} in {time.time() - t0:.0f} s with {a.processes} processes')
-    if not a.groups and not a.quick:
+    if not a.groups and not a.quick and not a.first:
         os.makedirs(os.path.join(HERE, 'results'), exist_ok=True)
         open(os.path.join(HERE, 'results', 'tests.txt'), 'w').write('\n'.join(lines) + '\n')
         open(os.path.join(HERE, 'results', 'duration.txt'), 'w').write('\n'.join(DURATION) + '\n')
