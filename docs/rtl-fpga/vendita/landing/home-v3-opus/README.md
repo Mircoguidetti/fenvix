@@ -1,0 +1,25 @@
+# Home v3, versione Opus 5.6 (23/12/2026)
+
+Proposta di home nuova, da confrontare con quella di oggi (fenvix.dev) e con la versione Fable. **Non è online:** il sito
+cambia solo quando Mirco sceglie. Tutto quello che serve è in questa cartella; non c'è nessun passo di build.
+
+Per vederla: `python3 -m http.server` in questa cartella, poi `http://localhost:8000`.
+
+| File | Cosa fa |
+|---|---|
+| `index.html` | testi e struttura; icone Lucide 0.469.0 e logo di `fenvix-landing` già dentro |
+| `css/site.css` | stile: solo bianco `#fff` e scuro `#0F1A1F`, blu `#2F64F0` come accento |
+| `js/chip.js` | la scena 3D (three.js): 576 celle che da chip intero diventano 8 FPGA |
+| `js/track.js` | lega la scena allo scorrimento e mette le etichette |
+| `js/page.js` | menu e tutte le altre animazioni |
+| `vendor/` | three.js 0.170.0 e GSAP 3.12.5, copiati da npm senza modifiche |
+| `img/chip.webp` | immagine ferma della scena, usata finché il 3D si carica o se manca WebGL |
+
+## Da dove vengono i numeri
+
+- **"4x"**: deciso da Mirco (OBIETTIVO, non misurato). Tutti i tempi della pagina sono 4x applicato a un esempio: 8 h → 2 h,
+  7h 52m → 1h 58m, 5h 12m → 1h 18m, 3h 20m → 50m.
+- **Giornata di lavoro**: conto fatto nella pagina (09:00-19:00, 30 minuti di correzione fra una prova e l'altra).
+- **Forma d'onda**: MISURATA con Verilator 5.020 su PicoRV32 (`testbench_ez.v` del suo repository), cicli 430-477 dopo
+  l'avvio. Il lato "Fenvix" mostra gli stessi dati: non è una registrazione del nostro motore.
+- **Cicli, MB del registro di sicurezza, ore della settimana, nomi dei test**: esempi illustrativi.

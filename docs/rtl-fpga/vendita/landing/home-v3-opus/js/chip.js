@@ -1,0 +1,216 @@
+// The 3D chip: one SoC floorplan that opens up, spreads over eight FPGAs and runs.
+// 576 instanced cells do the whole story. `p` goes from 0 to 4, one unit per caption:
+//   0 hero   1 floorplan   2 split into small processors   3 placed on eight FPGAs   4 running in step
+import * as THREE from '../vendor/three.module.min.js';
+
+const N = 24, CELLS = N * N;
+const INK = 0x0f1a1f, BLUE = 0x2f64f0;
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+const mix = (a, b, t) => a + (b - a) * t;
+
+let seed = 20261223;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+/* ---------- floorplan: x, z, width, depth (in cells), height, colour ---------- */
+const WHITE = 0xffffff, PALE = 0xb4c8fa, SLATE = 0x5d6f7c, MID = 0xd5dee6;
+const blocks = [
+  { x: 0, z: 0, w: 9, d: 4, h: .7, c: SLATE, name: 'ddr' },
+  { x: 9, z: 0, w: 6, d: 4, h: 1.0, c: BLUE, name: 'pcie' },
+  { x: 15, z: 0, w: 9, d: 4, h: .7, c: SLATE, name: 'ddr2' },
+  { x: 0, z: 20, w: 7, d: 4, h: .8, c: MID, name: 'eth' },
+  { x: 7, z: 20, w: 5, d: 4, h: 1.1, c: BLUE, name: 'irq' },
+  { x: 12, z: 20, w: 5, d: 4, h: .8, c: MID, name: 'rom' },
+  { x: 17, z: 20, w: 7, d: 4, h: .7, c: SLATE, name: 'io' }
+];
+for (let r = 0; r < 4; r++) for (let c = 0; c < 2; c++) blocks.push({ x: 8 + c * 4, z: 4 + r * 4, w: 4, d: 4, h: .9, c: PALE, name: 'l2' });
+for (const x0 of [0, 16]) for (let r = 0; r < 8; r++) for (let c = 0; c < 4; c++) blocks.push({ x: x0 + c * 2, z: 4 + r * 2, w: 2, d: 2, h: 1.35, c: WHITE, name: 'core' });
+
+/* ---------- where every cell sits in each act ---------- */
+const BOARD_W = 12, BOARD_D = 6, GAP_X = 3.2, GAP_Z = 2.5;
+const boardPos = b => {
+  const c = b % 2, r = b >> 1;
+  return { x0: (c - .5) * BOARD_W, z0: (r - 1.5) * BOARD_D, x: (c - .5) * (BOARD_W + GAP_X), z: (r - 1.5) * (BOARD_D + GAP_Z) };
+};
+const cells = [];
+for (const b of blocks) {
+  const inset = b.name === 'core' ? .13 : .16;
+  const cw = (b.w - inset * 2) / b.w, cd = (b.d - inset * 2) / b.d;
+  for (let i = 0; i < b.w; i++) for (let j = 0; j < b.d; j++) {
+    // small height and colour steps give each block its own texture: core with its cache, memory banks, PHY strips
+    let h = b.h, tint = b.c;
+    if (b.name === 'core') { if (i === 1 && j === 1) { h = b.h - .35; tint = 0xc9d7fb; } else if (i === 0 && j === 1) h = b.h - .12; }
+    else if (b.name === 'l2') h = b.h - (j % 2 ? .14 : 0);
+    else if (b.c === SLATE) { h = b.h - (i % 3 === 2 ? .22 : 0); if (j === 3) tint = 0x7f909c; }
+    else if (b.c === MID && (i + j) % 4 === 0) { h = b.h + .22; tint = 0xeef2f5; }
+    else if (b.c === BLUE && j === 0) { h = b.h - .2; tint = 0x5b86f5; }
+    cells.push({
+      x0: b.x + inset + cw * (i + .5) - N / 2, z0: b.z + inset + cd * (j + .5) - N / 2, sx: cw, sz: cd, h,
+      col: new THREE.Color(tint), lift: 1.5 + rnd() * 5.5, r: rnd(), r2: rnd()
+    });
+  }
+}
+const slots = [...Array(CELLS).keys()];
+for (let i = CELLS - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [slots[i], slots[j]] = [slots[j], slots[i]]; }
+cells.forEach((c, i) => {
+  const s = slots[i], b = Math.floor(s / 72), k = s % 72, B = boardPos(b);
+  c.board = b;
+  c.x3 = B.x + (k % 12 - 5.5) * .96; c.z3 = B.z + (Math.floor(k / 12) - 2.5) * .96;
+  c.x2 = c.x0 * 1.16 + (c.r - .5) * .5; c.z2 = c.z0 * 1.16 + (c.r2 - .5) * .5;
+});
+
+/* ---------- camera per act: yaw, pitch, units across, centre x/y offset as a share of the view ---------- */
+const VIEWS = [
+  { yaw: -38, pitch: 40, span: 39, ox: .075, oy: .01 },
+  { yaw: -20, pitch: 58, span: 42, ox: .09, oy: 0 },
+  { yaw: -34, pitch: 38, span: 50, ox: .07, oy: -.05 },
+  { yaw: -30, pitch: 46, span: 50, ox: .075, oy: 0 },
+  { yaw: -42, pitch: 41, span: 50, ox: .07, oy: 0 }
+];
+
+export function createChip(canvas, { reduce = false, small = false } = {}) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: false, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 220);
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xaebccb, 1.75));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.85);
+  sun.position.set(-26, 46, 14);
+  sun.castShadow = true;
+  sun.shadow.mapSize.setScalar(small ? 1024 : 2048);
+  Object.assign(sun.shadow.camera, { left: -32, right: 32, top: 32, bottom: -32, near: 1, far: 120 });
+  sun.shadow.radius = 5; sun.shadow.bias = -.0006; sun.shadow.normalBias = .03;
+  scene.add(sun);
+
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), new THREE.ShadowMaterial({ color: INK, opacity: .13 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -2.1; floor.receiveShadow = true;
+  scene.add(floor);
+
+  /* eight dark slabs: together they are the die, apart they are the FPGAs */
+  const slabGeo = roundedSlab(1, 1, .9);
+  const slabMat = new THREE.MeshStandardMaterial({ color: INK, roughness: .5, metalness: .15 });
+  const slabs = [...Array(8).keys()].map(() => { const m = new THREE.Mesh(slabGeo, slabMat); m.castShadow = m.receiveShadow = true; scene.add(m); return m; });
+  const carrier = new THREE.Mesh(roundedSlab(28, 28, .5, 1.1), new THREE.MeshStandardMaterial({ color: 0xf4f6f7, roughness: .8, transparent: true }));
+  carrier.castShadow = carrier.receiveShadow = true; scene.add(carrier);
+
+  const box = new THREE.BoxGeometry(1, 1, 1); box.translate(0, .5, 0);
+  const inst = new THREE.InstancedMesh(box, new THREE.MeshStandardMaterial({ roughness: .55 }), CELLS);
+  inst.castShadow = inst.receiveShadow = true; inst.frustumCulled = false;
+  inst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  scene.add(inst);
+
+  /* links between neighbouring FPGAs, with one packet each */
+  const pairs = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [2, 4], [4, 6], [1, 3], [3, 5], [5, 7]];
+  const linkMat = new THREE.MeshBasicMaterial({ color: 0x9db8fb, transparent: true });
+  const packMat = new THREE.MeshBasicMaterial({ color: BLUE, transparent: true });
+  const links = pairs.map(([a, b], i) => {
+    const A = boardPos(a), B = boardPos(b), horiz = A.z === B.z, len = horiz ? GAP_X - .7 : GAP_Z - .7;
+    const line = new THREE.Mesh(new THREE.BoxGeometry(horiz ? len : .9, .05, horiz ? .9 : len), linkMat);
+    line.position.set((A.x + B.x) / 2, -1.05, (A.z + B.z) / 2);
+    const pack = new THREE.Mesh(new THREE.BoxGeometry(.62, .3, .62), packMat);
+    scene.add(line, pack);
+    return { line, pack, horiz, len, dir: i % 2 ? 1 : -1 };
+  });
+
+  const M = new THREE.Matrix4(), col = new THREE.Color(), blue = new THREE.Color(BLUE), hot = new THREE.Color(0x4d7dff);
+  let W = 1, H = 1, px = 0, py = 0, centred = false;
+
+  function resize() {
+    const r = canvas.getBoundingClientRect();
+    if (!r.width) return;
+    W = r.width; H = r.height;
+    renderer.setSize(W, H, false);
+  }
+
+  function view(p) {
+    const i = Math.min(3, Math.floor(p)), t = smooth(p - i), a = VIEWS[i], b = VIEWS[i + 1], v = {};
+    for (const k in a) v[k] = mix(a[k], b[k], t);
+    return v;
+  }
+
+  function draw(p, time) {
+    const open = smooth(p - 1), place = clamp(p - 2), run = smooth((p - 3) * 1.4);
+    // cells
+    const beat = (time * .9) % 1, hop = run * Math.exp(-beat * 7) * Math.min(1, beat * 30);
+    for (let i = 0; i < CELLS; i++) {
+      const c = cells[i];
+      const a = smooth(clamp((p - 1) * 1.5 - c.r * .5));
+      const b = smooth(clamp(place * 1.7 - c.r2 * .7));
+      let x = mix(c.x0, c.x2, a), z = mix(c.z0, c.z2, a), y = mix(0, c.lift + (reduce ? 0 : Math.sin(time * .9 + c.r * 6.28) * .22), a);
+      let sx = mix(c.sx, .7, a), sz = mix(c.sz, .7, a), h = mix(c.h, .7, a);
+      if (b > 0) {
+        x = mix(x, c.x3, b); z = mix(z, c.z3, b); y = mix(y, 0, b) + Math.sin(b * Math.PI) * 2.2;
+        h = mix(h, .55, b); sx = mix(sx, .74, b); sz = mix(sz, .74, b);
+      }
+      // activity: a wave that crosses the die while it is whole, one common beat once it runs
+      let glow = 0;
+      if (p < 1.6) {
+        const d = Math.hypot(c.x0 + 9, c.z0 - 11), w = (time * 9) % 62 - 6;
+        glow = Math.exp(-Math.pow((d - w) / 2.1, 2)) * .85 * (1 - a) * (c.r > .3 ? 1 : .35);
+      }
+      if (run > 0) glow = Math.max(glow, run * Math.exp(-beat * 4.2) * (c.r > .42 ? .95 : .12));
+      M.makeScale(sx, h + hop * .5 * (c.r > .42 ? 1 : .2), sz); M.setPosition(x, y, z);
+      inst.setMatrixAt(i, M);
+      col.copy(c.col).lerp(c.col.b > .98 && c.col.r < .1 ? hot : blue, glow);
+      inst.setColorAt(i, col);
+    }
+    inst.instanceMatrix.needsUpdate = true; inst.instanceColor.needsUpdate = true;
+
+    // die -> FPGAs
+    const s = smooth((p - 1.25) / 1.1);
+    slabs.forEach((m, b) => {
+      const B = boardPos(b);
+      m.position.set(mix(B.x0, B.x, s), -.9 - Math.sin(s * Math.PI) * 1, mix(B.z0, B.z, s));
+      m.scale.set(mix(BOARD_W, BOARD_W + .7, s), 1, mix(BOARD_D, BOARD_D + .7, s));
+    });
+    const gone = smooth((p - 1.1) / .5);
+    carrier.visible = gone < 1; carrier.material.opacity = 1 - gone; carrier.position.y = -1.4 - gone * .6;
+
+    // links
+    const la = smooth((p - 2.75) / .3);
+    linkMat.opacity = la; packMat.opacity = la * run;
+    links.forEach(l => {
+      l.line.visible = la > 0; l.pack.visible = la * run > .02;
+      const u = (smooth(clamp((beat - .25) / .6)) - .5) * l.dir * (l.len - .5);
+      l.pack.position.set(l.line.position.x + (l.horiz ? u : 0), -.95, l.line.position.z + (l.horiz ? 0 : u));
+    });
+
+    // camera
+    const v = view(p); if (centred) v.ox = 0;   // on a phone the text is below, not beside
+    const idle = reduce ? 0 : Math.sin(time * .35) * 1.6;
+    const yaw = (v.yaw + idle + px * 5) * Math.PI / 180, pitch = (v.pitch + py * 3) * Math.PI / 180, asp = W / H;
+    const span = Math.max(v.span, v.span * .92 * asp), hw = span / 2, hh = hw / asp;
+    const cx = -v.ox * span, cy = v.oy * span;
+    cam.left = -hw + cx; cam.right = hw + cx; cam.top = hh + cy; cam.bottom = -hh + cy;
+    cam.position.set(Math.sin(yaw) * Math.cos(pitch) * 90, Math.sin(pitch) * 90, Math.cos(yaw) * Math.cos(pitch) * 90);
+    cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
+    renderer.render(scene, cam);
+  }
+
+  /* centre of a named block, in canvas pixels (for the HTML labels) */
+  const P = new THREE.Vector3();
+  function project(name) {
+    const b = blocks.find(k => k.name === name.split(':')[0]);
+    P.set(b.x + b.w / 2 - N / 2, b.h, b.z + b.d / 2 - N / 2);
+    if (name.endsWith(':mid')) P.z += 8;
+    P.project(cam);
+    return [(P.x + 1) / 2 * W, (1 - P.y) / 2 * H];
+  }
+
+  resize();
+  return { draw, resize, project, centre(on) { centred = on; }, pointer(x, y) { px = x; py = y; } };
+}
+
+function roundedSlab(w, d, h, r = .05) {
+  const s = new THREE.Shape(), x = -w / 2, y = -d / 2;
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + d - r);
+  s.quadraticCurveTo(x + w, y + d, x + w - r, y + d); s.lineTo(x + r, y + d); s.quadraticCurveTo(x, y + d, x, y + d - r);
+  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+  const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false, curveSegments: 8 });
+  g.rotateX(-Math.PI / 2);
+  return g;
+}
