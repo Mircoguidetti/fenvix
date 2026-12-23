@@ -37,7 +37,7 @@ della parte host diceva di no. Il modulo non c'entrava: corretto il banco, rifat
 I programmi veri provati erano 300: 29 dei 60 circuiti a caso non si compilano con le misure piccole del banco e si saltano. Le riletture servono: vogliono dire che il campanello si è visto prima delle righe, e il modulo se n'è accorto ogni volta.
 
 - **Il banco è severo anche con sé stesso:** controlla ogni riga, ogni credito, ogni regola del bus, e a ogni ciclo libero se il modulo dice il vero quando dice `fermo` o `niente`.
-- **Guasti apposta:** @GUASTI@ (`risultati/guasti.txt`). In più il guasto "core senza `rst` dopo una caduta dell'host": preso 8 volte su 8.
+- **Guasti apposta:** 137 messi uno alla volta nel modulo e nella parte host, **137 presi**, in 1.501 s (`risultati/guasti.txt`). In più il guasto "core senza `rst` dopo una caduta dell'host": preso 8 volte su 8.
 - **Prove dei revisori** (`gstack/06`-`08b`): due banchi scritti da zero, 174 e 633 corse, e questo banco reso più duro, 440, 225, 59 e 172 corse: a scambio acceso 0 dati sbagliati. La parte host su un processore vero mentre altri fili cambiano la memoria: 252 milioni di messaggi, 0 sbagliati.
 
 ## 3. Quanto dura (MISURATO in simulazione; 1 ciclo = 4 ns a 250 MHz)
@@ -58,7 +58,7 @@ I programmi veri provati erano 300: 29 dei 60 circuiti a caso non si compilano c
 LUT 23.352 (21.815 di logica e 1.537 di memoria, 1,79 % della VU47P), FF 13.515 (0,52 %), BRAM36 16,5 (0,82 %) per FPGA. MISURATO con Yosys, `risultati/stima-yosys.txt`. Il progetto stimava circa 16 BRAM36.
 
 ## 5. Tempo di lavoro contro la stima
-Stima: 5 giorni per questo modulo. Fatto in circa 5 ore di lavoro di Claude, revisioni comprese. **Vale la regola di Mirco: finito molto prima, quindi il codice si considera da junior e si rilegge da capo.** Fatto: riletto tutto riga per riga (trovato un difetto nella parte host: una scheda che non
+Stima: 5 giorni per questo modulo. Fatto in circa 5 ore e mezza di lavoro di Claude, revisioni comprese. **Vale la regola di Mirco: finito molto prima, quindi il codice si considera da junior e si rilegge da capo.** Fatto: riletto tutto riga per riga (trovato un difetto nella parte host: una scheda che non
 risponde passava per ferma), poi in ogni giro due revisori hanno riletto tutto da zero (§7; il rilievo più serio: una regola di AXI4 violata). Dal primo banco completo a oggi, per le revisioni, le prove dirette sono passate da 20 a 43 e i guasti apposta da 92 a 137. La stima dell'innesto resta 2 giorni.
 
 ## 6. Che cosa serve per l'innesto nella CL (non fatto qui)
