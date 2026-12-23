@@ -1,0 +1,1 @@
+lr10 senza stato morto: morti.py f810c4ef84a875728cb115029c838c3eed4911c02a09834c0f9fa0ca6ad6b386 togli_morti.py f810c4ef84a875728cb115029c838c3eed4911c02a09834c0f9fa0ca6ad6b386 UGUALE 12631 fra registri e memorie tolti
