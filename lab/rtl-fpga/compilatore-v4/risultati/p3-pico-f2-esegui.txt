@@ -1,0 +1,3 @@
+letti programma e chip: 0 s; VCPL 616, F 2, core 32
+firmware: 'ok\n' 3331305460 621533
+UGUALE all'interprete a ogni ciclo: {'cicli': 621533, 'registri': 102, 'registri_cambiati': 74, 'memorie': 1, 'memorie_cambiate': 1, 'anticipati': 0, 'vcycle_al_secondo': 8090.7}; 138 s

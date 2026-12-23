@@ -1,0 +1,1 @@
+12477 operazioni, 719 registri, 41 memorie; dopo 12000 cicli: segno di fine 0xc0ffee01, valore 0x2d13de8 (atteso 0x2d13de8), mcycle 10692
