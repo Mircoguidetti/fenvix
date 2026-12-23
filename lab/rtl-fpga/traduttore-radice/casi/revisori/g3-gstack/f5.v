@@ -1,0 +1,1 @@
+module t(input clk, input rst_n, input a, input [3:0] x, output y); parameter DBG = 0; reg r1 = 0; reg [1:0] l, l2, l3; reg yy; assign y = yy; always @* begin yy = r1; if (DBG) yy = l[0]; end always @(posedge clk or negedge rst_n) if (!rst_n) r1 <= 1; else begin r1 <= r1 + 1; l <= x[1:0]; end endmodule
