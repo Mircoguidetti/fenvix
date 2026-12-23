@@ -398,39 +398,126 @@ PEZZO_TEMPO = re.compile(r'"(?:\\.|[^"\\\n])*"|(?P<dir>^[ \t]*`(?:timescale|defa
 
 
 CONTROLLO = re.compile(r'`(ifdef|ifndef|elsif)\b[ \t]*(\([^)\n]*\)|[A-Za-z_][A-Za-z0-9_$]*)')
-GUARDIA = re.compile(r'`ifndef[ \t]+([A-Za-z_][A-Za-z0-9_$]*)\s*`define[ \t]+\1\b[^\n]*(?:\n|$)')
+NOME_MACRO = r'[A-Za-z_][A-Za-z0-9_$]*'
+DIRETTIVA = re.compile(r'`(ifdef|ifndef|elsif|else|endif|define|undef|include)\b')
 COMMENTO = re.compile(r'"(?:\\.|[^"\\\n])*"|//[^\n]*|/\*.*?\*/', re.S)
 
 
+def _senza_commenti(t):
+    """I commenti diventano spazi (con gli stessi a capo); le stringhe restano (servono agli `include)."""
+    return COMMENTO.sub(lambda m: m.group(0) if m.group(0).startswith('"') else '\n' * m.group(0).count('\n') + ' ', t)
+
+
+def _guardia_del_file(t):
+    """-> (nome, corpo) se tutto il file è dentro `ifndef X / `define X ... `endif (la guardia di un include, anche con
+    un valore), altrimenti (None, t). Solo la forma che copre tutto il file: un `ifndef X `define X 5 `endif in mezzo
+    al file è il valore di serie di una macro, e va controllato (revisori del giro 20, ALTO)."""
+    m = re.match(rf'\s*`ifndef[ \t]+({NOME_MACRO})[ \t]*\r?\n\s*`define[ \t]+\1\b[^\n]*\n', t)
+    if not m:
+        return None, t
+    fondo = 1
+    for d in DIRETTIVA.finditer(t, m.end()):
+        if d.group(1) in ('ifdef', 'ifndef'):
+            fondo += 1
+        elif d.group(1) == 'endif':
+            fondo -= 1
+            if fondo == 0:
+                if t[d.end():].strip():
+                    return None, t
+                corpo = t[m.end():d.start()]
+                return (m.group(1), corpo) if corpo.strip() else (None, t)
+    return None, t
+
+
 def macro_controllate(file_v, pre):
-    """-> nomi delle macro che i file del chip (e i loro `include`, presi dalle righe `line di Verilator -E) controllano
-    con `ifdef, `ifndef o `elsif, meno quelle usate solo come guardia di un include (`ifndef X subito seguito da
-    `define X, anche con un valore: revisore gstack del giro 19). Un banco che ne definisce una con `+define+` o in un
-    file prima del chip cambierebbe il chip e non il guscio (revisore esterno del giro 18, MEDIO: con `+define+LUNGO` il
-    banco dopo il chip faceva 20 cicli, dopo il guscio 5). direttive_da_verilog tiene solo quelle che cambiano davvero
-    il testo del chip o le sue macro."""
-    letti = []
+    """-> nomi delle macro che i file del chip (e i loro `include`) controllano con `ifdef, `ifndef o `elsif e il cui
+    stato all'inizio del chip conta. Un banco che ne definisce una con `+define+` o in un file prima del chip
+    cambierebbe il chip e non il guscio (revisore esterno del giro 18, MEDIO: con `+define+LUNGO` il banco dopo il chip
+    faceva 20 cicli, dopo il guscio 5): il guscio le controlla tutte. Solo due forme, provate, non si controllano
+    (giro 20, la strada "solo le forme già provate" dopo un ALTO del giro 20 sulla prova con -D del giro 19, che lasciava
+    passare il valore di serie e due macro una dentro l'altra):
+    (a) una macro che il chip definisce o toglie (`define, `undef) fuori da ogni `ifdef prima di provarla: da lì in
+        poi il suo stato non dipende dal banco (revisori del giro 19, MEDIO: l'header del chip incluso anche dal banco);
+    (b) la guardia che copre tutto un header (`ifndef X / `define X ... `endif fino alla fine del file).
+    I file si leggono nell'ordine di Verilator, seguendo gli `include (anche quelli dentro un ramo che non si prende:
+    più macro, mai meno). Se un `include non si trova da qui, o Verilator legge un file che qui non si è letto, non si
+    toglie niente: si controllano tutte le macro provate in tutti i file letti da Verilator, meno le guardie (b)."""
+    cartelle = sorted({os.path.dirname(os.path.abspath(x)) for x in file_v})
+    stato, letti, guardie = {}, set(), set()
+
+    class NonSeguito(Exception):
+        pass
+
+    def trova(nome, da):
+        for c in [os.path.dirname(os.path.abspath(da)), *cartelle, os.getcwd()]:
+            q = os.path.join(c, nome)
+            if os.path.isfile(q):
+                return os.path.abspath(q)
+        raise NonSeguito(nome)
+
+    def leggi(f, base, catena):
+        if len(catena) > 40 or f in catena:
+            raise NonSeguito(f)
+        letti.add(os.path.abspath(f))
+        g, t = _guardia_del_file(_senza_commenti(open(f, errors='surrogateescape').read()))
+        if g:
+            guardie.add(g)
+        fondo, pos = 0, 0
+        while True:
+            m = DIRETTIVA.search(t, pos)
+            if not m:
+                return
+            d, pos = m.group(1), m.end()
+            fine_riga = t.find('\n', pos)
+            fine_riga = len(t) if fine_riga < 0 else fine_riga
+            if d in ('ifdef', 'ifndef', 'elsif'):
+                c = CONTROLLO.match(t, m.start())
+                for n in re.findall(NOME_MACRO, c.group(2) if c else ''):
+                    stato.setdefault(n, 'controllata')
+                if d != 'elsif':
+                    fondo += 1
+            elif d == 'endif':
+                fondo = max(fondo - 1, 0)
+            elif d in ('define', 'undef'):
+                n = re.match(rf'[ \t]*({NOME_MACRO})', t[pos:fine_riga])
+                if n and base + fondo == 0:
+                    stato.setdefault(n.group(1), 'fissata')
+                if d == 'define':    # il corpo, con le righe che continuano con \, non si legge come direttive
+                    while fine_riga < len(t) and t[fine_riga - 1:fine_riga] == '\\':
+                        nx = t.find('\n', fine_riga + 1)
+                        fine_riga = len(t) if nx < 0 else nx
+                    pos = fine_riga
+            elif d == 'include':
+                n = re.match(r'[ \t]*(?:"([^"\n]+)"|<([^>\n]+)>)', t[pos:fine_riga])
+                if not n:
+                    raise NonSeguito(t[pos:fine_riga])
+                leggi(trova(n.group(1) or n.group(2), f), base + fondo, catena + [f])
+
+    da_verilator = []
     for m in re.finditer(r'^`line \d+ "((?:\\.|[^"\\])*)"', pre(*file_v, piatto=False), re.M):
         f = m.group(1).replace('\\"', '"').replace('\\\\', '\\')
-        if f not in letti and os.path.isfile(f):
-            letti.append(f)
-    for x in file_v:
-        if os.path.abspath(x) not in map(os.path.abspath, letti):
-            letti.append(x)
-    prove, guardie = {}, {}
-    for f in letti:
-        t = COMMENTO.sub(lambda m: '\n' * m.group(0).count('\n') + ' ', open(f, errors='surrogateescape').read())
-        for m in CONTROLLO.finditer(t):
-            for n in re.findall(r'[A-Za-z_][A-Za-z0-9_$]*', m.group(2)):
-                prove[n] = prove.get(n, 0) + 1
-        for m in GUARDIA.finditer(t):
-            guardie[m.group(1)] = guardie.get(m.group(1), 0) + 1
-    return sorted(n for n, k in prove.items() if guardie.get(n, 0) < k)
+        if os.path.isfile(f) and os.path.abspath(f) not in da_verilator:
+            da_verilator.append(os.path.abspath(f))
+    try:
+        for x in file_v:
+            leggi(os.path.abspath(x), 0, [])
+        if not set(da_verilator) <= letti:
+            raise NonSeguito('file letti da Verilator e non qui')
+        return sorted(n for n, k in stato.items() if k == 'controllata' and n not in guardie)
+    except NonSeguito:
+        prove, guardie = set(), set()
+        for f in dict.fromkeys(da_verilator + [os.path.abspath(x) for x in file_v]):
+            g, t = _guardia_del_file(_senza_commenti(open(f, errors='surrogateescape').read()))
+            guardie.add(g)
+            for c in CONTROLLO.finditer(t):
+                prove.update(re.findall(NOME_MACRO, c.group(2)))
+        return sorted(prove - guardie)
 
 
 def direttive_da_verilog(file_v, top=None):
     """-> (righe da mettere in testa al guscio, righe da mettere dopo il modulo del guscio, righe da mettere dentro,
-    [(macro controllata dal chip, definita in genera.py)], vedi macro_controllate). Le direttive e i
+    [(macro controllata dal chip, definita in genera.py)] (vedi macro_controllate), {macro di Verilator: corpo}). Le
+    direttive e i
     `define` di un file valgono anche per i file compilati dopo (IEEE 1800 §22.5.1, §22.7): un banco senza `timescale`
     dopo il chip prende quello del chip, un `ifdef del banco vede le macro del chip. Il guscio le ripete, nello stesso
     ordine, così il banco dopo il guscio vede lo stesso (revisore esterno del giro 14, ALTO: `#5` diventava 5 ps e il
@@ -499,25 +586,12 @@ def direttive_da_verilog(file_v, top=None):
     definite = [m for m in macro(fine) if m not in gia]
     di_verilator = {m.group(1): m.group(2).strip() for m in
                     re.finditer(r'^`define[ \t]+([A-Za-z_][A-Za-z0-9_$]*)([^\n]*)', base, re.M)}
-    # una macro controllata conta solo se definirla (o toglierla, per quelle di Verilator) cambia il testo del chip o le
-    # macro che restano: una macro che il chip definisce da solo in un suo header non cambia niente, anche se il banco
-    # ha già letto quell'header (revisori del giro 19, MEDIO: il guscio si fermava dove il chip era uguale)
-    def senza(t, n):
-        return [m for m in macro(t) if not re.match(rf'`define[ \t]+{re.escape(n)}\b', m)]
-    controllate = []
-    for n in macro_controllate(file_v, pre):
-        a = f'-U{n}' if n in di_verilator else f'-D{n}'
-        try:
-            cambia = pre(a, *file_v) != testo or senza(pre('--dump-defines', a, *file_v), n) != senza(fine, n)
-        except ErroreGuscio:
-            cambia = True
-        if cambia:
-            controllate.append((n, n in di_verilator))
+    controllate = [(n, n in di_verilator) for n in macro_controllate(file_v, pre)]
     return prima, righe + definite, dentro, controllate, di_verilator
 
 
 def definizioni_per_convertitore(direttive):
-    """Le macro di Verilator (`VERILATOR`, `SYSTEMVERILOG`...) che cambiano il chip vanno date anche al convertitore,
+    """Le macro di Verilator (`VERILATOR`, `SYSTEMVERILOG`...) che il chip controlla vanno date anche al convertitore,
     che non le ha: così il FNX-IR prende lo stesso ramo del chip in Verilator e del confronto (revisore esterno del giro
     19, MEDIO: con `ifdef VERILATOR il FNX-IR aveva l'altro ramo, chip q 11, guscio q 12 con --senza-confronto)."""
     if direttive is None:
@@ -577,8 +651,8 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
                  'file compilati dopo come con il chip')
     guardie = []
     if controllate:
-        guardie.append('// Macro che il file del chip controlla con `ifdef/`ifndef/`elsif e che, definite o tolte, cambiano il '
-                       'chip (provato in genera.py con -D e -U): il guscio è fatto con lo stato scritto qui sotto (definite '
+        guardie.append('// Macro che il file del chip controlla con `ifdef/`ifndef/`elsif prima di definirle da solo: il '
+                       'guscio è fatto con lo stato scritto qui sotto (definite '
                        'solo quelle di Verilator, date anche al convertitore). Se dove si compila il guscio lo stato è diverso '
                        '(+define+, un file compilato prima, un altro simulatore), il guscio non compila e dice quale: lì serve '
                        'il chip vero (genera.py non passa ancora altri `define al chip, scritto fra i limiti)')
