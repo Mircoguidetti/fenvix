@@ -6,7 +6,8 @@
 //   2. corsa vecchia, o FPGA ferma (in scolo: qualunque lotto che non sia di stato) -> si butta;
 //   3. copia ancora in uso (apertura, §5.2) -> aspetta;
 //   4. se no si scrive nelle cassette, passo per passo, e alla fine è "pronto".
-// La decisione prende due cicli: GUARDA fa i confronti, DECIDE li usa. Se fra i due cambia qualcosa (stato, corsa o j) si guarda di nuovo.
+// La decisione prende due cicli: GUARDA fa i confronti, DECIDE li usa. Se fra i due cambia lo stato o j si guarda di nuovo;
+// il numero di corsa cambia solo a FPGA ferma (lì un lotto si butta o aspetta) e l'avvio cambia anche lo stato.
 // Fra la consegna e le cassette ci sono DT registri, come fra la raccolta e le code: la sintesi può spanderli su tutto il chip.
 // Chi aspetta si riguarda solo quando cambia qualcosa (j o stato; una corsa nuova cambia anche lo stato). Quando un lotto esce, torna un credito.
 module fnx4_consegna #(

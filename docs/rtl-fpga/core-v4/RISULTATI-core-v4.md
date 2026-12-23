@@ -15,7 +15,7 @@ Etichette: MISURATO, STIMATO, DICHIARATO, RIPORTATO.
 ## Prove
 `python3 prove4.py`, uscita intera in `lab/rtl-fpga/core-v4/risultati/prove4.json`.
 
-**2.016 casi, 0 errori** (MISURATO, 23/12, con la consegna nuova: decisione in due cicli e DT registri verso i core, `PROGETTO-core-v4.md` §2.4): 13.162.974 cicli veri, 61.974 Vcycle, 32.546.717 scritture uguali
+**2.019 casi, 0 errori** (MISURATO, 23/12, con la consegna nuova: decisione in due cicli e DT registri verso i core, `PROGETTO-core-v4.md` §2.4): 13.173.452 cicli veri, 62.133 Vcycle, 32.553.968 scritture uguali
 a quelle del modello.
 
 | Prova | Casi | Programmi | Vcycle | Effetti confrontati | Pause | Cosa guarda |
@@ -33,7 +33,7 @@ a quelle del modello.
 | senza pause | 60 | 60 | 720 | 3.430.166 | 0 | X dal conto del caricatore: 0 pause |
 | comandi in corsa | 20 | 20 | 276 | 292.697 | 30 | comandi vietati dell'host |
 | partenza piena | 5 | 5 | 55 | 1.320 | 38 | tante scadenze all'inizio |
-| stato in anticipo | 25 | 25 | 1.359 | 89.310 | 144 | una FPGA parte molto dopo |
+| stato in anticipo | 28 | 28 | 1.518 | 96.561 | 165 | una FPGA parte molto dopo; 3 casi con DP = 16 e DT = 1, dove l'apertura è al limite |
 | attimi | 7 | 163 | 22.813 | 87.652 | 0 | un lotto guardato proprio nel ciclo in cui cambia j, la corsa o lo stato |
 | limiti | 28 | 134 | 1.059 | 360.411 | 1.620 | i limiti del progetto §2.7; tabelle fino a 3.000 passi su 4.096, code fino a 316 valori su 512 |
 | scambio | 19 | 19 | 247 | 110.279 | 8 | casi peggiori dello scambio trovati dai revisori |
@@ -52,17 +52,19 @@ a quelle del modello.
   la prova, non un compilatore.
 
 ## Guasti
-`python3 guasti4.py`: una riga dell'RTL rotta alla volta, poi le prove. **167 presi su 167** il 22/12 (MISURATO, `risultati/guasti.txt`). Il 23/12, con la consegna nuova, la lista è di 170: i 31 della consegna sono presi tutti (MISURATO), la lista intera si sta rifacendo.
+`python3 guasti4.py`: una riga dell'RTL rotta alla volta, poi le prove. **170 presi su 170** (MISURATO il 23/12 con la consegna nuova, `risultati/guasti.txt`).
+La corsa intera ne ha presi 169: "apertura prima del tempo" (22/12: preso) non si vedeva più, perché la consegna ora scrive uno o più cicli dopo e con le taglie provate il guasto non fa danni. Con DP = 16 e DT = 1
+ne fa: `caso_anticipo` lo prende con 8 semi su 8, ed è entrato nelle prove e nella lista.
 Nel primo giro erano 133 su 134; i guasti che i revisori hanno trovato fuori dalla lista sono entrati nella lista, con una prova che li vede.
-Dopo questa corsa è cambiato solo il conto di X del caricatore, che nessuna delle prove che hanno preso i guasti usa.
+Dopo questa corsa nell'RTL sono cambiati solo commenti.
 
 ## Chip veri, una FPGA
 | Chip | Toro | VCPL v2 → con la conversione di prova | Corsa sul core RTL | Esito |
 | --- | --- | --- | --- | --- |
 | PicoRV32, firmware intero | 3 × 3, L 14 | 610 → 663 | 625.000 Vcycle, 1.443.880.972 scritture confrontate | uscite uguali all'interprete a ogni Vcycle, 31.375 confronti dello stato intero; firmware "ok" al ciclo 621.533, come nella fase 1 |
-| Rocket piccolo | 8 × 8, L 14 | 1.232 → 1.262 | 24.000 Vcycle, 419.193.334 scritture confrontate | uscite uguali a ogni Vcycle, 132 confronti dello stato intero |
+| Rocket piccolo | 8 × 8, L 14 | 1.232 → 1.262 | 24.000 Vcycle, 419.193.334 scritture confrontate | uscite uguali a ogni Vcycle, 24.005 confronti dello stato intero (23/12, consegna nuova) |
 
-Uscite in `lab/rtl-fpga/core-v4/risultati/chip-pico.txt` e `chip-rocket.txt`. Queste corse sono del 22/12, prima che la consegna cambiasse (23/12): sul codice nuovo si stanno rifacendo, e fino ad allora i chip veri sono provati solo con la consegna di prima.
+Uscite in `lab/rtl-fpga/core-v4/risultati/chip-pico.txt` e `chip-rocket.txt`. La corsa del Rocket è del 23/12, con la consegna nuova. Quella del PicoRV32 è del 22/12, con la consegna di prima: con la nuova si sta rifacendo.
 Le pause in queste corse (una per Vcycle) vengono dagli ingressi reattivi: l'host risponde alle uscite del Vcycle prima.
 
 ## Tempo

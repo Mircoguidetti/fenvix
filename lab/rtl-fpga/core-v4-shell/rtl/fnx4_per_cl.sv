@@ -16,7 +16,7 @@ module fnx_macchina #(
   parameter int NPREP = 4,
   /* verilator lint_on UNUSEDPARAM */
   parameter int DP = 3,                        // registri fra la decisione di avanzare e i core
-  parameter int DT = 2                         // registri fra la raccolta e i core, per verso
+  parameter int DT = 2                         // registri fra raccolta o consegna e i core, per verso
 ) (
   input  logic        clk,
   input  logic        rst,

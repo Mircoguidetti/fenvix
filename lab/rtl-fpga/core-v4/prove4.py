@@ -29,6 +29,7 @@ ISA, TAB = MV.ISA, denso4.TAB
 CONF = [dict(NX=2, NY=2, L=4, DP=2), dict(NX=3, NY=2, L=3, DP=12, DT=3), dict(NX=1, NY=1, L=3, DP=1, CN=1, NLOT=32, DT=2),
         dict(NX=4, NY=3, L=14, DP=2), dict(NX=2, NY=3, L=7, DP=3, CN=2)]
 LONTANI = dict(NX=2, NY=1, L=3, DP=1, DT=12)                    # molti registri fra raccolta, consegna e core
+LENTI = dict(NX=2, NY=1, L=3, DP=16, DT=1)                      # i core leggono molto dopo il passo e la consegna scrive subito: l'apertura è al limite
 SENZA = dict(NX=2, NY=2, L=4, DP=2, SENZA_MEM=0b0110)            # due core senza memoria locale
 VALIDA = True                                                    # `guasti4.py` lo spegne: i programmi sono sempre gli stessi
 GRANDE = dict(NX=12, NY=8, L=14, DP=3)
@@ -1071,7 +1072,7 @@ def prove(f=1.0):
     P['senza pause'] = [(caso_senza_pause, (s, CONF[s % len(CONF)])) for s in range(n(60))]
     P['comandi in corsa'] = [(caso_comandi, (s, CONF[s % len(CONF)])) for s in range(n(20))]
     P['partenza piena'] = [(caso_partenza_piena, (s, c)) for s, c in enumerate(CONF)]
-    P['stato in anticipo'] = [(caso_anticipo, (s, CONF[s % len(CONF)])) for s in range(n(25))]
+    P['stato in anticipo'] = [(caso_anticipo, (s, CONF[s % len(CONF)])) for s in range(n(25))] + [(caso_anticipo, (s, LENTI)) for s in range(3)]
     P['attimi'] = [(f, (s, CONF[c])) for f in (caso_attimo_j, caso_attimo_avvio) for s, c in ((0, 0), (1, 1), (2, 3))] + [(caso_attimo_avvio, (3, LONTANI))]
     P['limiti'] = LIMITE
     P['scambio'] = [(caso_scambio, x) for x in SCAMBIO] + [(caso_consegna_piena, (c,)) for c in (CONF[3], CONF[0], CONF[1])] + \
