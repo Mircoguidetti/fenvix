@@ -436,7 +436,9 @@ scritte con `=`, PicoRV32 con i banchi di G0 e quello UVM). Corsa del 23/12 dopo
 47 + 455 + 553). Il riassunto è in `risultati/risultato-rifai.txt`. Rispetto alla corsa del giro 13 (`g13r1`,
 03:25-03:54 UTC, 8 su 8, 1.738 s) cambiano le righe nuove di `reset_quattro`, `timer`, `trappola` e `scala`, i cicli
 dove si fermano `reset_ni`, `reset_axi` e `reset_lungo` (le corse sono due per verso, con altri semi, e di 8000 cicli),
-e nei resoconti "8000 cicli uguali", le cinque corse di PicoRV32 e la riga delle direttive. Fra la corsa del giro 12
+e nei resoconti "8000 cicli uguali", le cinque corse di PicoRV32 e la riga delle direttive. Dopo la corsa è cambiato
+solo il testo di quella riga (prima "timescale `timescale 1 ns / 1 ps, 5 righe", come nel riassunto; ora "`timescale
+1 ns / 1 ps, 5 righe dopo il modulo"), provato con `chip/scala.v`. Fra la corsa del giro 12
 (`g12r15`, 02:18-02:54 UTC, 8 su 8, 2.100 s) e quella del giro 13 cambiavano la riga nuova di `reset_lungo` e, nel resoconto di PicoRV32, "reset rari
 fino al ciclo 500, poi mai" e i numeri della corsa con i reset attivi bassi (39% e 15 nomi invece di 41% e 11). Fra
 la corsa del giro 11 (`g12r14`, 2.335 s) e quella del giro 12 cambiava solo la riga nuova di `reset_axi`. Fra la corsa del giro 10 e quella del
