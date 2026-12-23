@@ -82,10 +82,11 @@ def pezzo_di(r, registri, atteso, tabella):
             per_nome.setdefault(n.rpartition('.')[2], []).append(n)
     costante = lambda modulo: tabella[modulo] if isinstance(tabella.get(modulo), str) else None
     memoria = {}
+    alias = {'.o_stato': '.stato', '.c_rd': '.h_rd', 'u_m.m_rd': 'u_m.u_m4.h_rd'}      # fili che Yosys preferisce al nome del registro
 
     def cerca(chi):
         cella, nomi, file = chi
-        puliti = [(re.sub(r'(\[\d+\])+$', '', n.replace('.o_stato', '.stato')), n) for n in nomi]
+        puliti = [(re.sub(r'(\[\d+\])+$', '', re.sub('|'.join(map(re.escape, alias)), lambda x: alias[x[0]], n)), n) for n in nomi]
         for x, n in [(cella, cella), *puliti]:                  # il suo nome vero; di una memoria, "m.0.3" o "m.0"
             while x:
                 if x in veri:

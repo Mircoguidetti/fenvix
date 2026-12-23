@@ -31,6 +31,7 @@ Prima `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054). Yosys 0.72 
 | `python3 regola.py --prova` | la regola | 1 s |
 | `python3 equivalenze.py` | la logica riscritta ad albero nel core è uguale a prima, per tutti gli ingressi | 5 s |
 | `python3 stima_yosys.py` | area, percorso peggiore di ogni pezzo e di ogni classe, e nessun registro collegato a tutti i core (`tempi_yosys.py`) | 6 min |
+| `python3 stima_yosys.py --prova-larghi` | la ricerca dei registri collegati a tutti i core ne trova quattro messi apposta | 4 min |
 
 ## Dopo la corsa
 La riga `FNX|regola|finale|…` dà S, oggi, scambio e host. Se manca (i rapporti si sono fermati a metà) si usa `FNX|regola|dai 20.000 arrivi peggiori|…`, che ha gli stessi numeri presi da una strada sola; lì `host` può essere `?`. Vale solo se finisce con "collegato tutto"; se `errori=` non è 0, prima si leggono le righe `FNX|rapporti_errore`. `python3 regola.py S oggi scambio host` dice cosa fare e a quanto va davvero questa v4 (140 MHz: 3 volte Verilator con i numeri di oggi). La porta dell'host non entra nella scelta, ma conta nel clock vero.
