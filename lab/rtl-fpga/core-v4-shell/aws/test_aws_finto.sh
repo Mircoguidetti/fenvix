@@ -196,6 +196,10 @@ pulisci; printf 'FNX|INIZIO|x\n' > $T/console; echo 2026-12-23T08:00:00Z > $T/la
 controlla "$O" "dalle 23/12 13:30 UTC (14:30 in Italia)" ore; controlla "$O" "Ora limite: 24/12 01:35 UTC (02:35 in Italia)" ore
 controlla "$O" "fino a 24/12 02:35 UTC (03:35 in Italia)" ore
 FNX_SHA=locale; controlla "$O" "export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash" comando-raccolta
+[ "$(grep -c "^export FNX_SHA=locale; curl .*raccogli.sh | bash$" <<<"$O")" = 2 ] || { echo "MANCA: comando di raccolta subito dopo il lancio"; ok=0; }
+F=$(grep -m1 "^export FNX_SHA=" <<<"$O"); F=${F#*fenvix/locale/}; [ -f "$RADICE/${F% | bash}" ] || { echo "ERRATO: non è nel repo: ${F% | bash}"; ok=0; }
+O2=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O2" "prima raccogli.sh, con questo comando" secondo-lancio; controlla "$O2" "$F" secondo-lancio
+mkdir -p $T/home/fnx-v4-1; for I in $T/home/fnx-v4-*/istanza.txt; do echo i-0vecchia > $I; done; O2=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O2" "fnx-v4-raccolta  macchine: i-0finto" cartella-vecchia
 controlla "$O" "lancia raccogli.sh anche fra circa 2 ore (23/12 10:00 UTC (11:00 in Italia))" ore
 # caso 15: la corsa si ferma subito (FINE già sulla console all'avvio) -> lo dice ed esce con 1
 pulisci; printf 'FNX|INIZIO|x\nFNX|ERRORE|sulla_macchina.sh mancante o diverso dal commit\nFNX|FINE|0min|file|righe=3|errori=1\n' > $T/console

@@ -49,7 +49,13 @@ CAMBI = {
         (Tra('FILE="$P/aws/tetto.sh', 'for f in $FILE $P/aws/sulla_macchina.sh'), 'FILE="' + '\n  '.join(FILE).replace(MIO, '$P') + '"\n', 1),
         (' FNX_SOLO_SIM=${FNX_SOLO_SIM:-0}', '', 1),
         ('(XSIM o la sintesi che non compilano)', '(la sintesi che non legge il codice)', 1),
-        # the command to paste hours later, when CloudShell has forgotten FNX_SHA
+        # the command to paste hours later, when CloudShell has forgotten FNX_SHA: also right after the machine is on, because the page can close before the end
+        ('prima raccogli.sh"; exit 1', f'prima raccogli.sh, con questo comando:"; echo "{COLLECT}"; exit 1', 1),
+        ('(cartella $W)"\n', f'(cartella $W)"\necho "se questa pagina si chiude, la corsa va avanti da sola: si controlla e si raccoglie con questo comando"; echo "{COLLECT}"\n', 1),
+        # the run that could not start has a fingerprint too, so that regola.py reads it
+        (Tra('{ echo "FNX|INIZIO|', 'EOF\nB=$('), r'''R=\$(echo "FNX|INIZIO|\$(date -u +%FT%TZ)|user-data"; echo "FNX|ERRORE|sulla_macchina.sh mancante o diverso dal commit")
+{ echo "\$R"; echo "FNX|FINE|0min|file|righe=3|errori=1|impronta=\$(echo "\$R" | tr -d '\n' | md5sum | cut -c1-12)"; } >> \$CON
+''', 1),
         ('    exit 0; fi\n  echo "  ... $((i*30/60)) min"', f'    echo "Il comando per raccogliere, sempre questo:"; echo "{COLLECT}"\n    exit 0; fi\n  echo "  ... $((i*30/60)) min"', 1),
         ('echo "Lancia raccogli.sh adesso (termina la macchina)."', f'echo "Lancia raccogli.sh adesso (termina la macchina):"; echo "{COLLECT}"', 1),
     ],
@@ -62,6 +68,10 @@ CAMBI = {
         ('kit|sim|sim_avanzamento|build_inizio', 'kit|build_inizio', 1),
         ('ora limite: $LIMITE_MIN min dall\'accensione, cioè fra $((LIMITE_MIN-MIN)) min)."; fi\n',
          f'ora limite: $LIMITE_MIN min dall\'accensione, cioè fra $((LIMITE_MIN-MIN)) min)."; fi\n    echo "{COLLECT}"\n', 1),
+        # another CloudShell folder may hold only an old run: the machine that is on wins
+        ('--output text); fi\necho "cartella:', '--output text); fi\n'
+         'ON=$(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL Name=instance-state-name,Values=pending,running,stopping,stopped --query \'Reservations[].Instances[].InstanceId\' --output text)\n'
+         'if [ -n "$ON" ] && [ "$ON" != None ] && [[ " $ON " != *"$IDS"* ]]; then W=$HOME/fnx-v4-raccolta; mkdir -p $W; IDS=$ON; fi\necho "cartella:', 1),
         # from the first FNX| of the line, not from the last one
         ("righe() { grep -a 'FNX|' $W/console-$1.txt 2>/dev/null | sed 's/^.*FNX|/FNX|/' |", "righe() { LC_ALL=C grep -ao 'FNX|.*' $W/console-$1.txt 2>/dev/null |", 1),
     ],
@@ -97,7 +107,7 @@ CAMBI = {
          "$D/rapporti/util_pezzi.rpt 2>/dev/null | tr -s ' ') util_pezzi 20\n# la riga Slack dei 10 percorsi", 1),
         ('fine "sim=$SIM|build=$B"', 'fine "build=$B"', 1),
         # so that regola.py can tell a run from one with a damaged line
-        ('|errori=$e"\n', '|errori=$e|impronta=$(grep -a \'^FNX|\' $LOG | LC_ALL=C tr -cd \'!-~\' | md5sum | cut -c1-12)"\n', 1),
+        ('|errori=$e"\n', '|errori=$e|impronta=$(grep -a \'^FNX|\' $LOG | LC_ALL=C tr -s \'\\t \' \' \' | LC_ALL=C sed \'s/[^ -~]//g; s/ *$//\' | tr -d \'\\n\' | md5sum | cut -c1-12)"\n', 1),
     ],
     'costo.py': [('# Fase 3, P10: costo', '# Sintesi di prova del core v4 (copia di fase3/aws/costo.py, fatta da fai_aws.py): costo', 1)],
     'costo.awk': [],
@@ -113,7 +123,13 @@ CAMBI = {
         ('1260', '1100', None),
         ('1274', '1114', None), ('1276', '1116', None), ('1280', '1120', None), ('1230', '1070', None),
         (' FNX_SOLO_SIM=0', '', 1),
-        ('controlla "$O" "lancia raccogli.sh anche fra circa 2 ore', f'FNX_SHA=locale; controlla "$O" "{COLLECT}" comando-raccolta\ncontrolla "$O" "lancia raccogli.sh anche fra circa 2 ore', 1),
+        ('controlla "$O" "lancia raccogli.sh anche fra circa 2 ore', f'FNX_SHA=locale; controlla "$O" "{COLLECT}" comando-raccolta\n'
+         '[ "$(grep -c "^export FNX_SHA=locale; curl .*raccogli.sh | bash$" <<<"$O")" = 2 ] || { echo "MANCA: comando di raccolta subito dopo il lancio"; ok=0; }\n'
+         # the address in the printed command is a file of this repository
+         'F=$(grep -m1 "^export FNX_SHA=" <<<"$O"); F=${F#*fenvix/locale/}; [ -f "$RADICE/${F% | bash}" ] || { echo "ERRATO: non è nel repo: ${F% | bash}"; ok=0; }\n'
+         'O2=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O2" "prima raccogli.sh, con questo comando" secondo-lancio; controlla "$O2" "$F" secondo-lancio\n'
+         'mkdir -p $T/home/fnx-v4-1; for I in $T/home/fnx-v4-*/istanza.txt; do echo i-0vecchia > $I; done; O2=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O2" "fnx-v4-raccolta  macchine: i-0finto" cartella-vecchia\n'
+         'controlla "$O" "lancia raccogli.sh anche fra circa 2 ore', 1),
         ('prima-limite\n', f'prima-limite; controlla "$O" "{COLLECT}" comando-raccolta-2\n', 1),
         ("# caso 3: raccogli mentre",
          "grep -qF 'ResourceType=volume,Tags=[{Key=fnx-prova,Value=core-v4-sintesi}]' $T/chiamate.log || { echo \"MANCA: etichetta del disco\"; ok=0; }\n"
@@ -154,7 +170,7 @@ proc get_timing_paths {args} { return s1 }
         ('FNX|file|11 file', f'FNX|file|{N} file', 1),
         # the last check of every case: its lines, as raccogli.sh prints them, give the right verdict in regola.py
         ('fatto() { [', '''verdict() { local want got A=$RADICE/''' + MIO + '''
-  case $1 in tempi|fino_phys_opt) want='NON RIESCE';; rapporti_tempo|rotta|ip_assenti|wget_no|file_tempo|file) want='SENZA NUMERI';; sha) want='NON SI DECIDE NIENTE';; *) want=V4;; esac
+  case $1 in tempi|fino_phys_opt) want='NON RIESCE';; rapporti_tempo|rotta|ip_assenti|wget_no|sha|file_tempo|file) want='SENZA NUMERI';; *) want=V4;; esac
   cp $C/console $C/console-x.txt
   got=$(W=$C; eval "$(grep '^righe()' $A/aws/raccogli.sh)"; righe x > $C/run.txt; python3 $A/regola.py --corsa $C/run.txt 2>&1)
   grep -q "^$want: " <<<"$got" || { echo "WRONG ($1): expected $want, regola.py says: $got"; ok=0; okc=0; }; }

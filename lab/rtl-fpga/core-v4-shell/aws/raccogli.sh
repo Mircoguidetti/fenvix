@@ -21,6 +21,8 @@ F=$(ls -t $HOME/fnx-v4-*/istanza.txt 2>/dev/null | head -1)
 if [ -n "$F" ]; then W=$(dirname $F); IDS=$(cat $F)
 else W=$HOME/fnx-v4-raccolta; mkdir -p $W
   IDS=$(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL --query 'Reservations[].Instances[].InstanceId' --output text); fi
+ON=$(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL Name=instance-state-name,Values=pending,running,stopping,stopped --query 'Reservations[].Instances[].InstanceId' --output text)
+if [ -n "$ON" ] && [ "$ON" != None ] && [[ " $ON " != *"$IDS"* ]]; then W=$HOME/fnx-v4-raccolta; mkdir -p $W; IDS=$ON; fi
 echo "cartella: $W  macchine: ${IDS:-nessuna}"
 # stato della macchina; una macchina terminata da più di un'ora AWS non la conosce più (InvalidInstanceID.NotFound):
 # vale come terminata, così l'allarme si cancella e non si chiede di rilanciare per sempre

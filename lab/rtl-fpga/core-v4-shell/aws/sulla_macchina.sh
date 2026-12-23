@@ -23,7 +23,7 @@ minuti() { echo $(( ($(date +%s)-T0)/60 )); }
 copia() { [ -r "$1" ] && head -n "$3" "$1" | cut -c1-250 | sed "s/^/FNX|$2|/" | tee -a $LOG >> $CON; }
 fine() { # $1 = esito; riga di controllo: quante righe FNX sono uscite e quante di errore (raccogli.sh le conta)
   local r e; r=$(grep -c '^FNX|' $LOG); e=$(grep -c '^FNX|ERRORE' $LOG)
-  dice "FINE|$(minuti)min|$1|righe=$((r+1))|errori=$e|impronta=$(grep -a '^FNX|' $LOG | LC_ALL=C tr -cd '!-~' | md5sum | cut -c1-12)"
+  dice "FINE|$(minuti)min|$1|righe=$((r+1))|errori=$e|impronta=$(grep -a '^FNX|' $LOG | LC_ALL=C tr -s '\t ' ' ' | LC_ALL=C sed 's/[^ -~]//g; s/ *$//' | tr -d '\n' | md5sum | cut -c1-12)"
   exit 0; }   # resta accesa fino al tetto: i freni dello user-data sono già programmati
 dice "INIZIO|$(date -u +%FT%TZ)|$(curl -sf -m 2 http://169.254.169.254/latest/meta-data/instance-type 2>/dev/null || echo ?)|commit=${FNX_SHA:0:12}|$(nproc) cpu|$(free -g | awk '/^Mem:/{print $2}') GB"
 
