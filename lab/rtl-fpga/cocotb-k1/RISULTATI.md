@@ -18,9 +18,10 @@ tutti i bit delle 13 uscite uguali a ogni ciclo, reset compreso (MISURATO).
 
 ## Cosa ha verificato / cosa NON ha verificato
 
-- **Verificato (MISURATO):** le prove qui sotto, da zero con `rerun.sh`, con il guscio di due commit: 6db27969, quello fissato
-  per K1, e c1ad3fd4, l'ultimo del ramo che tocca `g1-g2/` (dopo la revisione da capo). 23 corse su 23 a tutti e due,
-  con gli stessi valori: il generatore è cambiato, ma per PicoRV32 il programma del motore è identico (stesso sha256).
+- **Verificato (MISURATO):** le prove qui sotto, da zero con `rerun.sh`, con il guscio di tre commit: 6db27969, quello fissato
+  per K1, poi c1ad3fd4 e fe96b0c3, i due seguenti che toccano `g1-g2/`. 23 corse su 23 a tutti e tre, con gli stessi valori.
+  Fra i tre il generatore cambia, ma per PicoRV32 il programma del motore è identico, e fra gli ultimi due anche tutto il
+  guscio.
 - **Cercata e trovata la causa** della differenza senza reset (sotto).
 - **NON verificato:** uscite che dipendono da ingressi dello stesso ciclo (G3, poi K2); altri chip, più clock, reset
   asincroni; valori X; altri simulatori; FPGA; banchi cocotb di altri. La velocità non è stata misurata: quella di cocotb è in
@@ -48,7 +49,7 @@ tutti i bit delle 13 uscite uguali a ogni ciclo, reset compreso (MISURATO).
 
 **Controprove:** dopo le prove, il programma prende gli esiti veri, ne sbaglia apposta un campo alla volta e li ridà al
 giudizio, che deve dire "non torna". Le ha viste tutte: 1.201 su
-1.201 a 6db27969, 1.198 su 1.198 a c1ad3fd4 (lì tre impronte di Q8 si provano insieme e non una per una). In più, un bit
+1.201 a 6db27969, 1.198 su 1.198 agli altri due commit (lì le impronte di Q8 si provano insieme e non una per una). In più, un bit
 sbagliato in un ciclo solo, su ognuna delle 18 uscite, cambia l'impronta che la contiene e nessun'altra.
 
 ## Senza reset il guscio parte e il chip in Verilator no
