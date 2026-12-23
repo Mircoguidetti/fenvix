@@ -14,9 +14,13 @@ scritto**.
   rifà con questa strada i casi a caso di N5 che oggi passano.
 - `casi/indice/`: i 5 file della 18ª forma (indice fuori misura), clock `clk=2`, senza reset.
 - `casi/giro6/`: gli 88 file scritti dai revisori del giro 6 su indici e blocchi tolti, una cartella per revisore.
-- `casi/a-caso/`: due programmi che scrivono moduli con indici a caso (`genera1.py` semplici, `genera2.py` difficili) e `corri.py`,
-  che li confronta con Verilator. Il seme decide il modulo: lo stesso numero dà sempre lo stesso file.
+- `casi/expressions/`: i file piccoli delle espressioni che erano sbagliate (potenza, `x / x`, estensioni di segno).
+- `casi/attesi.tsv`: tutti i casi noti con top, reset, clock ed esito atteso; `casi/rifai.py` li rifà e stampa solo quelli cambiati.
+- `casi/a-caso/`: tre programmi che scrivono moduli a caso (`genera1.py` indici semplici, `genera2.py` indici difficili,
+  `genera3.py` espressioni) e `corri.py`, che li confronta con Verilator. Il seme decide il modulo: lo stesso numero dà sempre lo stesso file.
 - `raccolte/`: programmi della prova piccola sulle raccolte di test scritte da altri (sezione 5.4): `raccolte.tsv` (indirizzi e
   commit), `scarica.py`, `conta.py` (moduli utili, solo Verilator), `pilota.py` (campione), `elenco.py` (un elenco, una
   riga per caso), `rifai.py`, `cc.sh` (non ricompila il runtime di Verilator). I file delle raccolte non sono nel repo.
 - `github/`: la stessa prova su GitHub Actions; `prova-uguale.tsv` sono i 180 file con l'esito misurato qui.
+
+Dal 23/12/2026 il codice nuovo si scrive in inglese (regola di Mirco). Quello che c'è già resta com'è: la traduzione è un lavoro a parte.

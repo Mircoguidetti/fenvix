@@ -285,7 +285,10 @@ def pipeline2(ir, controllo=lambda t: None):
     t, sig, ist = prepara_ir0(ir)
     t = passi(t, P1)
     if '"scf.' in t:
+        # mlir-opt does not know hw.module, so it cannot find a function called from inside one: hide the calls for this pass
+        t = t.replace('"func.call"(', '"fnx.call"(')
         t = esegui([CB + "mlir-opt", "--allow-unregistered-dialect", "--pass-pipeline=builtin.module(convert-scf-to-cf{allow-pattern-rollback=true})", *GEN], t)
+        t = t.replace('"fnx.call"(', '"func.call"(')
     t = passi(t, "builtin.module(llhd-inline-calls,symbol-dce)"); leggi_verso(t)
     t = passi(t, P2.replace(",llhd-deseq", "")); controllo(t)
     reg = {}; giri = 0

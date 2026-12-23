@@ -29,6 +29,14 @@ def pos(n):
     m = re.match(r"\w+,(\d+):(\d+)", n.get("loc", "")); return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
 
 
+def same_variable(n):
+    """True when both operands are the same whole variable, looking through extensions."""
+    def base(x):
+        while x.get("type") in ("EXTEND", "EXTENDS"): x = x["lhsp"][0]
+        return x.get("varp") if x.get("type") == "VARREF" else None
+    a, b = base(n["lhsp"][0]), base(n["rhsp"][0]); return a is not None and a == b
+
+
 def leggi(albero):
     """modulo -> {'sel': {pos: [nodo]}, 'alw': {pos: [percorso]}, 'ist': {pos: [modulo]}}, piu' larghezza dei tipi."""
     ad = {}
@@ -48,7 +56,7 @@ def leggi(albero):
                 if q.get("type") == "CONST": x["type"] = "CONST"; x["name"] = q["name"]; x["dtypep"] = q["dtypep"]
     mod = {}
     for m in albero["modulesp"]:
-        r = {"sel": {}, "alw": {}, "ist": {}, "parola": {}, "est": {}, "pot": {}, "orig": m.get("origName")}
+        r = {"sel": {}, "alw": {}, "ist": {}, "parola": {}, "est": {}, "pot": {}, "div": {}, "orig": m.get("origName")}
         def v(n, p):
             if isinstance(n, list):
                 for x in n: v(x, p)
@@ -60,6 +68,7 @@ def leggi(albero):
             if t == "ALWAYS" and n.get("keyword") != "cont_assign": r["alw"].setdefault(pos(n), []).append(p); r["parola"][pos(n)] = n.get("keyword")
             t = t or ""
             if t in ("EXTEND", "EXTENDS"): r["est"].setdefault(pos(n), []).append((t, n["lhsp"][0], n))
+            if t in ("DIV", "DIVS"): r["div"].setdefault(pos(n), []).append(same_variable(n))
             if t.startswith("POW"): r["pot"].setdefault(pos(n), []).append(n["rhsp"][0])
             if t == "CELL": r["ist"].setdefault(pos(n), []).append(ad.get(n.get("modp"), {}).get("name"))
             for x in n.values():
@@ -671,6 +680,12 @@ def applica_(mlir, T, top, info):
                 if v1 != v_ % (1 << w_):
                     v1 = v1 - (1 << w_) if v1 >> (w_ - 1) else v1; l = re.sub(r"moore\.constant -?\d+", f"moore.constant {v1}", l, count=1); defs[r] = (op, re.sub(r"^-?\d+", str(v1), resto), lo); n_est += 1
                 costanti[lo] = (v1, w_, v_)
+            out.append(l); continue
+        if op in ("moore.divu", "moore.divs"):
+            # x / x: Verilator always writes 1 (V3Const.cpp:4512), even for x = 0, where the standard says X
+            u = posti.di(r, defs); ms = coppie.get(corr) if corr else None
+            if {z for mm in (ms or mw) if u and mm in mw for z in mw[mm]["div"].get(u[0], [])} == {True}:
+                t_ = resto.rsplit(" : ", 1)[1]; defs[r] = ("moore.constant", f"1 : {t_}", lo); l = f"{r} = moore.constant {-1 if larg(t_) == 1 else 1} : {t_}" + (f" loc({lo})" if lo else "")
             out.append(l); continue
         if op in ("moore.powu", "moore.pows"):
             # x ** y: circt taglia y alla larghezza di x (4'd2 ** 5'd16 diventa 4'd2 ** 4'd0). Il conto si fa alla larghezza di y e si taglia dopo
