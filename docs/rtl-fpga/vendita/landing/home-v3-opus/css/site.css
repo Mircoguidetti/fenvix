@@ -88,8 +88,8 @@ html:not(.js) .dd:hover .ddp,html:not(.js) .dd:focus-within .ddp,.dd.open .ddp{o
 .stage{grid-area:1/1/3/4;position:sticky;top:0;height:100svh;align-self:start;--in:0}
 .panel{position:absolute;inset:0;overflow:clip}
 #chip{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}
-.stage.on #chip{opacity:calc(.62 + .38*var(--in))}
-.veil{position:absolute;inset:0;background:radial-gradient(ellipse 52% 44% at 50% 53%,rgba(255,255,255,.82) 35%,rgba(255,255,255,0));opacity:calc(1 - var(--in))}
+.stage.on #chip{opacity:calc(.6 + .4*var(--in))}
+.veil{position:absolute;inset:0;background:linear-gradient(#fff 60px,rgba(255,255,255,0) 34%),linear-gradient(0deg,#fff,rgba(255,255,255,0) 26%),radial-gradient(ellipse 54% 46% at 50% 53%,rgba(255,255,255,.86) 40%,rgba(255,255,255,0));opacity:calc(1 - var(--in))}
 .slot{position:absolute;inset:max(0px,50svh - 500px) 0 max(0px,50svh - 500px) calc(var(--gut) + min(41vw,560px) - min(9vw,80px))}
 .chip-flat{display:none;grid-area:2/3;position:sticky;top:0;width:100%;height:min(100svh,1000px);object-fit:contain}
 .no3d .stage,html:not(.js) .stage{display:none}.no3d .chip-flat,html:not(.js) .chip-flat{display:block}
@@ -231,6 +231,7 @@ footer .brand{color:var(--ink)}
   .hero{grid-area:1/1;min-height:100svh;z-index:4}
   .stage{grid-area:1/1/4/2;height:calc(54svh - 68px);top:68px;z-index:3}
   .panel{inset:0 0 auto;height:calc(100svh - 68px);background:#fff;clip-path:inset(0 0 calc(var(--in)*46svh) 0)}
+  .veil{background:linear-gradient(#fff,rgba(255,255,255,0) 26%),radial-gradient(ellipse 80% 30% at 50% 46%,rgba(255,255,255,.72) 40%,rgba(255,255,255,0))}
   .slot{inset:0 0 auto;height:calc(54svh - 68px);border-bottom:1px solid rgba(225,230,230,var(--in))}
   .chip-flat{grid-area:2/1;position:static;height:46svh}
   .acts{grid-area:3/1;padding-inline:var(--gut)}

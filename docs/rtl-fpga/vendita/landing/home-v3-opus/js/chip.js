@@ -52,7 +52,10 @@ for (const b of blocks) {
     else if (b.c === SLATE) { h = b.h - (i % 3 === 2 ? .22 : 0); if (j === 3) tint = 0x6f767a; }
     else if (b.c === MID && (i + j) % 4 === 0) { h = b.h + .22; tint = 0xf0f1f2; }
     else if (b.c === BLUE && j === 0) { h = b.h - .2; tint = 0x5b86f5; }
+    // in the hero the die is calmer: one low height, and the cores drawn four by two instead of one by one
+    const core = b.name === 'core', gx = core ? b.x - b.x % 4 : b.x, gw = core ? 4 : b.w, gc = (gw - inset * 2) / gw;
     cells.push({
+      xg: gx + inset + gc * (b.x + i - gx + .5) - N / 2, sg: gc,
       x0: b.x + inset + cw * (i + .5) - N / 2, z0: b.z + inset + cd * (j + .5) - N / 2, sx: cw, sz: cd, h,
       col: new THREE.Color(tint), lift: 1.5 + rnd() * 5.5, r: rnd(), r2: rnd(), at: landing(b), lamp: b.c === BLUE
     });
@@ -149,7 +152,7 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
     const px = slot.w / Math.max(v.span, v.span * .92 * slot.w / slot.h);
     return { px, x: slot.x + slot.w * (.5 + (centred ? 0 : v.ox)), y: slot.y + slot.h / 2 + v.oy * v.span * px };
   }
-  const heroFrame = () => ({ px: Math.max(W * .0275, H * (centred ? .024 : .036)), x: W / 2, y: H * .52 });
+  const heroFrame = () => ({ px: centred ? Math.max(W * .024, H * .022) : Math.max(W * .0225, H * .024), x: W / 2, y: H * .52 });
 
   // `built`: seconds since the build began, BUILT or more once the chip is whole
   function draw(p, time, built = BUILT) {
@@ -175,10 +178,11 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
         glow = Math.exp(-Math.pow((d - w) / 2.1, 2)) * .85 * (1 - a) * (c.r > .3 ? 1 : .35) * (1 - ghost);
         // the same sweep in all eight parts at once
         const e = c.lx + c.lz * .4, u = (time * .3) % 1 * 26 - 5;
-        glow += Math.exp(-(((e - u) / 1.7) ** 2)) * .34 * ghost * split * (c.r > .3 ? 1 : .4);
+        glow += Math.exp(-(((e - u) / 1.7) ** 2)) * .24 * ghost * split * (c.r > .3 ? 1 : .4);
       }
       if (run > 0) glow = Math.max(glow, run * Math.exp(-beat * 4.2) * (c.r > .42 ? .95 : .12));
-      x += c.sx0 * split; z += c.sz0 * split; h *= 1 - .55 * ghost;
+      x += c.sx0 * split; z += c.sz0 * split; h = mix(h, .2, ghost);
+      x += (c.xg - c.x0) * ghost; sx = mix(sx, c.sg, ghost);
       if (built < WHOLE) {
         const f = clamp((built - c.at) / FALL), grow = smooth(f * 2.2);
         y += (9 - 4 * ghost) * (1 - f) ** 3 * (1 - a); sx *= grow || 1e-4; sz *= grow || 1e-4; h *= grow || 1e-4;
@@ -186,20 +190,20 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
       M.makeScale(sx, h + hop * .5 * (c.r > .42 ? 1 : .2), sz); M.setPosition(x, y, z);
       inst.setMatrixAt(i, M);
       col.copy(c.col); if (c.lamp && built < WHOLE) col.lerp(unlit, 1 - smooth((built - LIGHT) / .3));
-      col.lerp(paper, ghost * .84);
+      col.lerp(paper, ghost * .92);
       col.lerp(c.col.b > .98 && c.col.r < .1 ? hot : blue, glow);
       inst.setColorAt(i, col);
     }
     inst.instanceMatrix.needsUpdate = true; inst.instanceColor.needsUpdate = true;
 
     // die -> FPGAs
-    const s = smooth((p - 1.25) / 1.1);
+    const s = smooth((p - 1.25) / 1.1), thin = 1 - .78 * ghost;
     slabs.forEach((m, b) => {
       const B = boardPos(b);
-      m.position.set(mix(B.x0, B.x, s) + B.gx * split, -.9 - Math.sin(s * Math.PI) * 1, mix(B.z0, B.z, s) + B.gz * split);
-      m.scale.set(mix(BOARD_W, BOARD_W + .7, s), 1, mix(BOARD_D, BOARD_D + .7, s));
+      m.position.set(mix(B.x0, B.x, s) + B.gx * split, -.9 * thin - Math.sin(s * Math.PI) * 1, mix(B.z0, B.z, s) + B.gz * split);
+      m.scale.set(mix(BOARD_W, BOARD_W + .7, s), thin, mix(BOARD_D, BOARD_D + .7, s));
     });
-    slabMat.color.copy(inkC).lerp(mist, ghost); floor.material.opacity = .13 - .07 * ghost;
+    slabMat.color.copy(inkC).lerp(mist, ghost); floor.material.opacity = .13 - .11 * ghost; floor.position.y = -2.1 + 1.7 * ghost;
     const gone = Math.max(ghost, smooth((p - 1.1) / .5));
     carrier.visible = gone < 1; carrier.castShadow = gone < .5; carrier.material.opacity = 1 - gone; carrier.position.y = -1.4 - gone * .6;
 
