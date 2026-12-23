@@ -6,7 +6,7 @@ stessa consegna, quindi si misura qui anche lei. I posti di cassetta sono 1.024,
 valori per lo stesso core (la consegna porta 8 valori per passo e uno solo per core). RIGHE = 1 è l'ordine degli XSEND e basta.
 Con --entro Q i cicli degli XSEND si stringono in proporzione, così che l'ultimo parta al Q % di VCPL: è come sarebbe un ordine che manda presto.
 Con --copie N ogni core e ogni valore diventano N: un chip N volte più grande, con lo stesso carico per core e più core per FPGA. Serve per lr10.
-Se una FPGA usa più di 96 core (lr10 vero, 266 o 320) la griglia del core cresce da sola, a righe da 24, e valgono i limiti
+Se una FPGA ha più di 96 core (lr10 vero, 266 o 320) la griglia del core cresce da sola, a righe da 24, e valgono i limiti
 del circuito (carica4.LIMITI: 1.024 righe con 2 lotti in volo, 256 posti di cassetta): se il programma non ci sta si ferma e lo dice.
 Vale per un ciclo del chip in volo: con due un valore può partire dopo VCPL, e qui si ferma (l'adattamento è nei 14 giorni di CONFRONTO-D4.md §4).
 Con --conto 1 si ferma al conto del caricatore, senza RTL (pochi secondi).
@@ -109,12 +109,12 @@ def main():
         opz[arg[0]], arg = int(arg[1]), arg[2:]
     entro, copie, aperte = opz['--entro'], opz['--copie'], int(arg[0])
     for nome in arg[1:]:
-        lotti = pickle.load(open(nome, 'rb'))
-        core = max(len({x for (o, g), vv in lotti.items() for v in vv for x in ([v[1]] if o == f else []) + (v[3] if g == f else [])}) for f in range(F))
+        lotti, righe = pickle.load(open(nome, 'rb')), [r.split() for r in open(nome.removesuffix('.lotti'))]
+        vcpl, k = (next(int(r[1]) for r in righe if r[0] == x) for x in ('vcpl', 'k'))
+        core = max(k, *(len({x for (o, g), vv in lotti.items() for v in vv for x in ([v[1]] if o == f else []) + (v[3] if g == f else [])}) for f in range(F)))
         conf = prove4.GRANDE if copie == 1 and core <= 96 else dict(prove4.GRANDE, NX=24, NY=max(4 * copie, -(-core * copie // 24)))
         vero = copie == 1 and core > 96
         limiti = dict(prove4.limiti(conf), **({} if vero else dict(CP=1024)), **(dict(NRIGHE=4096) if copie > 1 else {}))
-        vcpl = next(int(r.split()[1]) for r in open(nome.removesuffix('.lotti')) if r.startswith('vcpl '))
         if max(v[0] for vv in lotti.values() for v in vv) >= vcpl:
             sys.exit(f'{nome}: un XSEND parte dopo VCPL ({vcpl}), è un programma per due cicli in volo: qui lo scambio uscirebbe troppo corto')
         if entro:
