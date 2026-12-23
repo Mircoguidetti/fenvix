@@ -75,7 +75,7 @@
 
   <!-- the chip: a watermark behind the hero text, then the subject beside the captions. .slot is the place it moves to -->
   <div class="stage" id="stage" aria-hidden="true">
-    <div class="panel" id="panel">
+    <div class="panel">
       <canvas id="chip"></canvas>
       <div class="veil"></div>
       <div class="slot" id="slot"><div class="cyc" id="cyc"><small>Cycle</small><b>48,213,907</b></div></div>
@@ -234,7 +234,7 @@
 </footer>
 
 <script src="vendor/gsap.min.js"></script>
-<script src="js/page.js"></script>
+<script src="js/page.js" onerror="document.documentElement.classList.remove('js')"></script>
 <script type="module" src="js/track.js" onerror="document.documentElement.classList.add('no3d')"></script>
 </body>
 </html>

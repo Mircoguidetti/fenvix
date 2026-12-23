@@ -12,7 +12,7 @@ try { chip = createChip(canvas, { reduce, small: phone.matches }); } catch (e) {
 
 if (chip) {
   let marks = [], line = 0, p = 0, on = true, lost = false, raf = 0, then = 0, mx = 0, my = 0, tx = 0, ty = 0;
-  let built = reduce ? BUILT : -.35, zero = 0;   // the build waits for the base to fade in; `zero` is when the chip starts working
+  let built = reduce ? BUILT : -.35, zero = 0;   // the opening waits for the canvas to fade in; `zero` is when the chip starts working
 
   const measure = () => {
     line = innerHeight * (phone.matches ? .74 : .5);
@@ -38,7 +38,8 @@ if (chip) {
     const on = Math.min(1, Math.max(0, (p - .15) / .7));
     stage.style.setProperty('--in', on.toFixed(3));                       // the veil goes, the phone panel closes to its height
     stage.style.setProperty('--veil', Math.min(1, Math.max(.7, .7 + (built - 1.6) / 4)).toFixed(3));   // thinner while the traces draw
-    hero.style.opacity = 1 - Math.min(1, Math.max(0, (p - .12) / .45));   // the text leaves before the chip takes its colours
+    const seen = 1 - Math.min(1, Math.max(0, (p - .12) / .45));           // the text leaves before the chip takes its colours
+    hero.style.opacity = seen; hero.style.pointerEvents = seen < .3 ? 'none' : '';   // its buttons lie over the chip on phones
     const running = p > 3.45;
     cyc.classList.toggle('show', running);
     if (running && !reduce) cycN.textContent = (48213907 + Math.floor(time * 8200)).toLocaleString('en-US');
@@ -72,10 +73,10 @@ if (chip) {
     if (matchMedia('(hover: hover) and (pointer: fine)').matches)
       addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   }
-  // three.js rebuilds its state by itself after a restore: hide the scene meanwhile, then start again
-  canvas.addEventListener('webglcontextlost', () => { lost = true; built = BUILT; stage.classList.remove('on'); cyc.classList.remove('show'); });
+  // three.js rebuilds its state by itself after a restore: meanwhile the page is the one without WebGL
+  canvas.addEventListener('webglcontextlost', () => { lost = true; built = BUILT; cyc.classList.remove('show'); hero.style.opacity = hero.style.pointerEvents = ''; document.documentElement.classList.add('no3d'); });
   canvas.addEventListener('webglcontextrestored', () => setTimeout(() => {
-    lost = false; stage.classList.add('on');
+    lost = false; document.documentElement.classList.remove('no3d'); refresh();
     if (reduce) still(true); else { if (on && !raf) raf = requestAnimationFrame(loop); }
   }));
   requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('on')));

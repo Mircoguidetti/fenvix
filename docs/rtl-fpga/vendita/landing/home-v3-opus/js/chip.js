@@ -10,8 +10,8 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = v => { v = clamp(v); return v * v * (3 - 2 * v); };
 const mix = (a, b, t) => a + (b - a) * t;
 
-// The opening, once, when the page loads. Seconds: thin traces come in and draw the floorplan, the blocks rise from them
-// in a wave while the traces run into the chip, then the chip opens in eight.
+// The opening, once, when the page loads. Seconds: a few thin traces come in from the page and draw the eight parts, the
+// blocks rise from them in a wave, then the chip opens in eight and the traces from outside stay, lighter.
 const RISE = .8, RUN = 1.5, WHOLE = 3.2;
 export const BUILT = 4.4;
 const rising = c => 1.65 + (c.x0 - c.z0 + N) / (2 * N) * .7;
@@ -66,7 +66,6 @@ for (let i = CELLS - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [sl
 cells.forEach((c, i) => {
   c.at = rising(c);
   const s = slots[i], b = Math.floor(s / 72), k = s % 72, B = boardPos(b);
-  c.board = b;
   // which of the eight parts of the die it belongs to, and its place in that part
   const u = c.x0 < 0 ? 0 : 1, q = Math.min(3, Math.floor((c.z0 + N / 2) / BOARD_D)), part = boardPos(q * 2 + u);
   c.sx0 = part.gx; c.sz0 = part.gz; c.lx = c.x0 + N / 2 - u * BOARD_W; c.lz = c.z0 + N / 2 - q * BOARD_D;
@@ -186,7 +185,7 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
 
   // `built`: seconds since the build began, BUILT or more once the chip is whole
   function draw(p, time, built = BUILT) {
-    const open = smooth(p - 1), place = clamp(p - 2), run = smooth((p - 3) * 1.4);
+    const place = clamp(p - 2), run = smooth((p - 3) * 1.4);
     // the hero: pale, low and open in eight; on the way to act 1 it closes and takes its colours
     const ghost = 1 - smooth((p - .3) / .65), split = smooth((built - WHOLE - .2) / .9) * (1 - smooth(p / .8));
     // cells
