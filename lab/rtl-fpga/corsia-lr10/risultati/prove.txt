@@ -1,0 +1,4 @@
+p5-k315-N4-s1 senza corsia: 2687 e 2669, Python 2687 e 2669: uguali
+p5-k315-N4-s1 con la corsia: 2027, Python 2027, limite 1725 e 1725; 413523 nodi: uguali
+p6-k315-N4-s1 senza corsia: 2631 e 2631, Python 2631 e 2631: uguali
+p6-k315-N4-s1 con la corsia: 2541, Python 2541, limite 2156 e 2156; 551619 nodi: uguali

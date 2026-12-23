@@ -1,7 +1,9 @@
 // Chip di prova di G1 (revisori del giro 11): reset sincrono attivo basso chiamato `rst_ni` (stile lowRISC), un
-// contatore che deve arrivare a 15 fuori dal reset, poi un `(* full_case *)` che il convertitore traduce diverso dal
+// contatore che deve arrivare a 15 fuori dal reset, poi un guasto che il convertitore traduce diverso dal
 // simulatore. Con tutti i bit a caso il chip esce dal reset per 15 cicli di fila quasi mai: il confronto lo deve
 // prendere nella corsa con i reset attivi bassi (il verso non si indovina dal nome), e genera.py si deve fermare.
+// Il guasto (giro 15): un bit letto con un indice di 4 bit su un vettore di 8, come chip/tagliato.v, quando d[4] = 1. Fino al
+// giro 14 era un `(* parallel_case, full_case *)`, che ora genera.py toglie prima del convertitore (il simulatore lo ignora).
 module rn(clk, rst_ni, d, q);
   input clk;
   input rst_ni;
@@ -10,14 +12,7 @@ module rn(clk, rst_ni, d, q);
   reg [7:0] q = 8'h00;
   reg [3:0] c = 4'd0;
   reg [7:0] w;
-  always @* begin
-    w = 8'h00;
-    (* parallel_case, full_case *)
-    case (1'b1)
-      d[0]: w = 8'h11;
-      d[1]: w = 8'h22;
-    endcase
-  end
+  always @* w = {7'b0, d[{d[4], d[2:0]}]};   // guasto come chip/tagliato.v: indice di 4 bit su 8 bit
   always @(posedge clk) begin
     if (!rst_ni) begin c <= 4'd0; q <= 8'h00; end
     else begin

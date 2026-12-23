@@ -1,0 +1,2 @@
+/tmp/multi1/multi.fnx: 200 cicli, 142 registri, 5 uscite, 0 scritture in memoria, valori diversi 0
+/tmp/sr1/dt.fnx: 20 cicli, 1122 registri, 20 uscite, 1400 scritture in memoria, valori diversi 0

@@ -1,0 +1,232 @@
+{
+ "corsa": "sr1_k64_Lf4_s4-dacapo",
+ "uguale_al_pubblicato": true,
+ "calendari": [
+  {
+   "legami": 108,
+   "catene": 51,
+   "legami_con_la_corsia": 12,
+   "legami_spezzati": 6,
+   "catene_spezzate": 5,
+   "da_a": {
+    "normale -> corsia": 4,
+    "corsia -> normale": 2
+   },
+   "vcpl": 948,
+   "istruzioni_corsia": 3056,
+   "errori_di_verifica": {},
+   "danno": {
+    "prove": 200,
+    "cicli_con_riporto_perso": 178,
+    "cicli_sbagliati": 26,
+    "parole_di_stato_sbagliate": 3
+   },
+   "rotti": [
+    [
+     3963,
+     "ADDC",
+     64,
+     3962,
+     "ADD",
+     17
+    ],
+    [
+     11582,
+     "ADDC",
+     55,
+     11581,
+     "ADDC",
+     64
+    ],
+    [
+     11585,
+     "ADDC",
+     64,
+     11584,
+     "ADDC",
+     55
+    ],
+    [
+     11586,
+     "ADDC",
+     55,
+     11585,
+     "ADDC",
+     64
+    ],
+    [
+     22204,
+     "ADDC",
+     64,
+     22203,
+     "ADDC",
+     56
+    ],
+    [
+     23885,
+     "ADDC",
+     64,
+     23884,
+     "ADDC",
+     26
+    ]
+   ],
+   "errori_di_verifica_banchi": {},
+   "pubblicato": false,
+   "colonna": "da capo lista"
+  },
+  {
+   "legami": 108,
+   "catene": 51,
+   "legami_con_la_corsia": 12,
+   "legami_spezzati": 6,
+   "catene_spezzate": 5,
+   "da_a": {
+    "normale -> corsia": 4,
+    "corsia -> normale": 2
+   },
+   "vcpl": 880,
+   "istruzioni_corsia": 3056,
+   "errori_di_verifica": {},
+   "danno": {
+    "prove": 200,
+    "cicli_con_riporto_perso": 178,
+    "cicli_sbagliati": 26,
+    "parole_di_stato_sbagliate": 3
+   },
+   "rotti": [
+    [
+     3963,
+     "ADDC",
+     64,
+     3962,
+     "ADD",
+     17
+    ],
+    [
+     11582,
+     "ADDC",
+     55,
+     11581,
+     "ADDC",
+     64
+    ],
+    [
+     11585,
+     "ADDC",
+     64,
+     11584,
+     "ADDC",
+     55
+    ],
+    [
+     11586,
+     "ADDC",
+     55,
+     11585,
+     "ADDC",
+     64
+    ],
+    [
+     22204,
+     "ADDC",
+     64,
+     22203,
+     "ADDC",
+     56
+    ],
+    [
+     23885,
+     "ADDC",
+     64,
+     23884,
+     "ADDC",
+     26
+    ]
+   ],
+   "errori_di_verifica_banchi": {},
+   "pubblicato": false,
+   "colonna": "da capo B1"
+  },
+  {
+   "legami": 108,
+   "catene": 51,
+   "legami_con_la_corsia": 12,
+   "legami_spezzati": 6,
+   "catene_spezzate": 5,
+   "da_a": {
+    "normale -> corsia": 4,
+    "corsia -> normale": 2
+   },
+   "vcpl": 674,
+   "istruzioni_corsia": 3747,
+   "errori_di_verifica": {},
+   "danno": {
+    "prove": 200,
+    "cicli_con_riporto_perso": 178,
+    "cicli_sbagliati": 26,
+    "parole_di_stato_sbagliate": 3
+   },
+   "rotti": [
+    [
+     3963,
+     "ADDC",
+     64,
+     3962,
+     "ADD",
+     17
+    ],
+    [
+     11582,
+     "ADDC",
+     55,
+     11581,
+     "ADDC",
+     64
+    ],
+    [
+     11585,
+     "ADDC",
+     64,
+     11584,
+     "ADDC",
+     55
+    ],
+    [
+     11586,
+     "ADDC",
+     55,
+     11585,
+     "ADDC",
+     64
+    ],
+    [
+     22204,
+     "ADDC",
+     64,
+     22203,
+     "ADDC",
+     56
+    ],
+    [
+     23885,
+     "ADDC",
+     64,
+     23884,
+     "ADDC",
+     26
+    ]
+   ],
+   "errori_di_verifica_banchi": {},
+   "prova_da_capo": {
+    "esce": 0,
+    "testo": [
+     "corsa sr1_k64_Lf4_s4, seme 1: VCPL 674, 5212 istruzioni della corsia, 472 cicli dell'host prima del Vcycle",
+     "letture confrontate 10427: diverse 0",
+     "uscite (scritture e SEND) confrontate 5212: posti con uscite diverse 0"
+    ]
+   },
+   "colonna": "da capo B2"
+  }
+ ]
+}

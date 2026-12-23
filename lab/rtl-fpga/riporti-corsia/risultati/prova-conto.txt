@@ -1,0 +1,8 @@
+vecchio {'legami': 879, 'catene': 339, 'legami_con_la_corsia': 4, 'legami_spezzati': 2, 'catene_spezzate': 2, 'da_a': {'normale -> corsia': 2}}
+nuovo {'legami': 879, 'catene': 339, 'legami_con_la_corsia': 5, 'legami_spezzati': 0, 'catene_spezzate': 0, 'da_a': {}}
+guasto 215393 2 atteso 2
+guasto 271562 1 atteso 1
+guasto 345537 1 atteso 1
+tutto come atteso
+nuovo 879 0 0
+vecchio 879 2 2

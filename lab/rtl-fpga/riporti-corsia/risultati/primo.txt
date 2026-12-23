@@ -1,0 +1,22 @@
+m1_k4_Lf2_s2	gruppo	a lista 227	spezzati 1 di 16	catene 1 di 9	{'normale -> corsia': 1}	cicli sbagliati 0 di 1000	errori di verifica {}	con_catene 0	22 s	awk: 16 1 1
+m1_k4_Lf2_s2	separati	a lista 391	spezzati 2 di 16	catene 2 di 9	{'corsia -> corsia': 1, 'normale -> corsia': 1}	cicli sbagliati 0 di 1000	errori di verifica {}	con_catene 1	22 s	awk: 16 2 2
+sr1_k64_Lf2_s2	gruppo	a lista 997	spezzati 6 di 108	catene 5 di 51	{'normale -> corsia': 4, 'corsia -> normale': 2}	cicli sbagliati 26 di 200	errori di verifica {}	con_catene 0	66 s	awk: 108 6 5
+sr1_k64_Lf2_s2	separati	a lista 1075	spezzati 6 di 108	catene 5 di 51	{'normale -> corsia': 4, 'corsia -> normale': 2}	cicli sbagliati 26 di 200	errori di verifica {}	con_catene 3	66 s	awk: 108 6 5
+sr1_k64_Lf4_s4	gruppo	a lista 929	spezzati 6 di 108	catene 5 di 51	{'normale -> corsia': 4, 'corsia -> normale': 2}	cicli sbagliati 26 di 200	errori di verifica {}	con_catene 0	58 s	awk: 108 6 5
+sr1_k64_Lf4_s4	separati	a lista 1089	spezzati 6 di 108	catene 5 di 51	{'normale -> corsia': 4, 'corsia -> normale': 2}	cicli sbagliati 26 di 200	errori di verifica {}	con_catene 3	58 s	awk: 108 6 5
+m16_k128_Lf2_s2	gruppo	a lista 444	spezzati 0 di 256	catene 0 di 144	{}	cicli sbagliati 0 di 0	errori di verifica {}	con_catene 0	37 s	awk: 256 0 0
+m16_k128_Lf2_s2	separati	a lista 555	spezzati 0 di 256	catene 0 di 144	{}	cicli sbagliati 0 di 0	errori di verifica {}	con_catene 0	37 s	awk: 256 0 0
+m16_k128_Lf4_s4	gruppo	a lista 442	spezzati 0 di 256	catene 0 di 144	{}	cicli sbagliati 0 di 0	errori di verifica {}	con_catene 0	40 s	awk: 256 0 0
+m16_k128_Lf4_s4	separati	a lista 545	spezzati 0 di 256	catene 0 di 144	{}	cicli sbagliati 0 di 0	errori di verifica {}	con_catene 0	40 s	awk: 256 0 0
+br1_k128_Lf2_s2	gruppo	a lista 1083	spezzati 13 di 299	catene 13 di 115	{'normale -> corsia': 13}	cicli sbagliati 30 di 200	errori di verifica {}	con_catene 0	155 s	awk: 299 13 13
+br1_k128_Lf2_s2	separati	a lista 1166	spezzati 14 di 299	catene 14 di 115	{'normale -> corsia': 13, 'corsia -> corsia': 1}	cicli sbagliati 30 di 200	errori di verifica {}	con_catene 4	155 s	awk: 299 14 14
+br1_k128_Lf4_s4	gruppo	a lista 1088	spezzati 13 di 299	catene 13 di 115	{'normale -> corsia': 13}	cicli sbagliati 30 di 200	errori di verifica {}	con_catene 0	168 s	awk: 299 13 13
+br1_k128_Lf4_s4	separati	a lista 1192	spezzati 14 di 299	catene 14 di 115	{'normale -> corsia': 13, 'corsia -> corsia': 1}	cicli sbagliati 30 di 200	errori di verifica {}	con_catene 4	168 s	awk: 299 14 14
+br1_k64_Lf2_s2	gruppo	a lista 1552	spezzati 3 di 299	catene 3 di 115	{'normale -> corsia': 3}	cicli sbagliati 10 di 200	errori di verifica {}	con_catene 0	183 s	awk: 299 3 3
+br1_k64_Lf2_s2	separati	a lista 1627	spezzati 4 di 299	catene 4 di 115	{'corsia -> corsia': 1, 'normale -> corsia': 3}	cicli sbagliati 11 di 200	errori di verifica {}	con_catene 5	183 s	awk: 299 4 4
+br1_k64_Lf4_s4	gruppo	a lista 1594	spezzati 2 di 299	catene 2 di 115	{'normale -> corsia': 2}	cicli sbagliati 10 di 200	errori di verifica {}	con_catene 0	158 s	awk: 299 2 2
+br1_k64_Lf4_s4	separati	a lista 1712	spezzati 2 di 299	catene 2 di 115	{'normale -> corsia': 2}	cicli sbagliati 10 di 200	errori di verifica {}	con_catene 2	158 s	awk: 299 2 2
+br6_k256_Lf2_s2	gruppo	a lista 2308	spezzati 4 di 2118	catene 3 di 798	{'normale -> corsia': 3, 'corsia -> normale': 1}	cicli sbagliati 17 di 200	errori di verifica {}	con_catene 0	959 s	awk: 2118 4 3
+br6_k256_Lf2_s2	separati	a lista 2355	spezzati 4 di 2118	catene 3 di 798	{'normale -> corsia': 3, 'corsia -> normale': 1}	cicli sbagliati 17 di 200	errori di verifica {}	con_catene 3	959 s	awk: 2118 4 3
+br6_k256_Lf4_s4	gruppo	a lista 2274	spezzati 0 di 2118	catene 0 di 798	{}	cicli sbagliati 0 di 0	errori di verifica {}	con_catene 0	585 s	awk: 2118 0 0
+br6_k256_Lf4_s4	separati	a lista 2326	spezzati 0 di 2118	catene 0 di 798	{}	cicli sbagliati 0 di 0	errori di verifica {}	con_catene 0	585 s	awk: 2118 0 0

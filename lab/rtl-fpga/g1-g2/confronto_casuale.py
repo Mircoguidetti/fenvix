@@ -1,11 +1,11 @@
 """G1: prima di scrivere il guscio, il chip in Verilator contro il suo FNX-IR nell'interprete della fase 1, con ingressi
 a caso, ciclo per ciclo (revisori del giro 10). Il convertitore della fase 1 accetta alcune cose che traduce in modo
-diverso da Verilator senza dirlo (indici con segno o già tagliati da Verilator, l'attributo `(* full_case *)`, e altre
+diverso da Verilator senza dirlo (indici con segno o già tagliati da Verilator, l'attributo `(* full_case *)` quando G1 lo deve tenere, e altre
 trovate un giro dopo l'altro): nella fase 1 le prendeva questo confronto, dietro il guscio non c'era. Qui si usa lo
 stesso confronto della fase 1 (`fase1/banco/confronto.py`, due Verilator con x-assign 0 e 1, uscite, registri e memorie
 dopo ogni fronte), così com'è, da fuori; cambia solo il banco: ingressi a caso su tutte le porte.
 
-confronta(file_v, top, f, cartella=None, cicli=2000, seme=7) -> testo per il resoconto (anche i bit mai confrontati in
+confronta(file_v, top, f, cartella=None, cicli=8000, seme=7) -> testo per il resoconto (anche i bit mai confrontati in
 modo stretto, perché X in Verilator); ErroreConfronto alla prima differenza o se
 il confronto non si può fare (il guscio allora non si scrive: `--senza-confronto` per farlo lo stesso, scritto nel
 resoconto e nel modulo).
@@ -47,10 +47,13 @@ def ingressi_reset(ingressi):
 
 class BancoCasuale:
     """Ingressi a caso su tutte le porte (seme fisso). Con `attivo` = {nome: valore}, quei reset valgono il valore attivo
-    nei primi 3 cicli e poi nel 2% dei cicli del primo quarto della corsa (`fine_rari`), e mai dopo: così il chip esce
-    dal reset e resta fuori almeno per gli ultimi 3/4 dei cicli (revisore esterno del giro 13, ALTO: con il 2% in tutta
-    la corsa il chip non restava mai fuori dal reset più di 264 cicli e un contatore che scatta a 300 passava); senza,
-    ogni bit è a caso al 50%."""
+    nei primi 3 cicli e poi nel 2% dei cicli fino al ciclo `fine_rari`, e mai dopo; senza, ogni bit è a caso al 50%.
+    Per ogni combinazione dei versi si fanno due corse: una con i reset rari in tutta la corsa (il chip riparte dal reset
+    circa 160 volte in 8000 cicli: un processore che va in trap con un'istruzione a caso riparte e lavora di nuovo; revisore gstack
+    del giro 14, ALTO: con i reset solo all'inizio PicoRV32 lavorava 63 cicli invece di 289 e un guasto dopo pochi
+    cicli di lavoro passava) e una con i reset rari solo nel primo quarto, così il chip resta fuori dal reset almeno per
+    gli ultimi 3/4 dei cicli (revisore esterno del giro 13, ALTO: con il 2% in tutta la corsa il chip non restava mai
+    fuori dal reset più di 264 cicli e un contatore che scatta a 300 passava)."""
 
     def __init__(self, ingressi, seme, attivo=None, fine_rari=0):
         self.ingr = ingressi
@@ -154,10 +157,10 @@ def _elenco(nomi, n=8):
     return 'nessuno' if not nomi else f'{len(nomi)} nomi: ' + ', '.join(nomi[:n]) + (', ...' if len(nomi) > n else '')
 
 
-def confronta(file_v, top, f, cartella=None, cicli=2000, seme=7):
+def confronta(file_v, top, f, cartella=None, cicli=8000, seme=7):
     """cartella None: i due Verilator si costruiscono in una cartella temporanea, cancellata alla fine. Corse: una con
-    ogni bit a caso al 50%, e per ogni combinazione dei versi dei reset (vedi MAX_TUTTE) una con i reset rari nel primo
-    quarto e poi mai."""
+    ogni bit a caso al 50%, e per ogni combinazione dei versi dei reset (vedi MAX_TUTTE) due (vedi BancoCasuale): con i
+    reset rari in tutta la corsa e solo nel primo quarto."""
     if cicli < 1:
         raise ErroreConfronto(f'cicli del confronto: {cicli}, ne serve almeno 1')
     if cartella is None:
@@ -172,7 +175,7 @@ def confronta(file_v, top, f, cartella=None, cicli=2000, seme=7):
     except V.ErroreVerilator as e:
         raise ErroreConfronto(f'Verilator del confronto non si costruisce: {str(e)[-400:]}')
     rst = ingressi_reset(ingr)
-    corse = [('a caso', None)]
+    corse = [('a caso', None, 0)]
     if rst:
         if len(rst) <= MAX_TUTTE:
             versi = list(itertools.product((1, 0), repeat=len(rst)))
@@ -184,10 +187,11 @@ def confronta(file_v, top, f, cartella=None, cicli=2000, seme=7):
         for v in versi:
             nome = ('reset attivi alti' if all(v) else 'reset attivi bassi') if len(set(v)) == 1 and len(rst) == 1 \
                 else 'reset attivi ' + ', '.join(f'{n} {"alto" if x else "basso"}' for n, x in zip(rst, v))
-            corse.append((nome, dict(zip(rst, v))))
+            corse.append((nome, dict(zip(rst, v)), cicli))
+            corse.append((nome + ', reset rari solo nel primo quarto', dict(zip(rst, v)), cicli // 4))
     righe = []
-    for j, (nome, attivo) in enumerate(corse):
-        banco = BancoCasuale(ingr, seme + j, attivo, cicli // 4)
+    for j, (nome, attivo, fine) in enumerate(corse):
+        banco = BancoCasuale(ingr, seme + j, attivo, fine)
         banco.seme = seme + j
         try:
             tipo, r = _una_corsa(so0, so1, cartella, str(j), top, f, ingr, usc, banco, cicli, set(rst))
@@ -204,4 +208,5 @@ def confronta(file_v, top, f, cartella=None, cicli=2000, seme=7):
             righe.append(f'{nome}: {cicli} cicli uguali SOLO SULLE USCITE (i nomi dei registri non si traducono, H5), '
                          f'bit-ciclo stretti {100 * r[0] // max(r[1], 1)}%')
     return (f'reset riconosciuti {rst or "nessuno"}' + (f' (prima di ogni corsa 6 cicli non confrontati con i reset a 0 '
-            f'e poi a 1; reset rari fino al ciclo {cicli // 4}, poi mai)' if rst else '') + '; ' + '; '.join(righe))
+            f'e poi a 1; per ogni verso una corsa con i reset rari in tutta la corsa e una con i reset rari solo fino '
+            f'al ciclo {cicli // 4})' if rst else '') + '; ' + '; '.join(righe))

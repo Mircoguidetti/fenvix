@@ -16,10 +16,12 @@ parallelo.
 mostrare: 12/03/2027, 12,4 settimane (STIMATO). Fatto tutto in fila, una fase dopo l'altra, sarebbero 151,5 giorni,
 21,6 settimane (STIMATO, stesso programma, senza le installazioni che servono solo ai thread paralleli). Il parallelo
 fa risparmiare 9,3 settimane senza spendere un euro in più: si spendono gli stessi soldi, solo prima.
+**Queste date non sono aggiornate:** mancano le aggiunte dal 17/12 in poi, il core v4 e la corsia (sezione 4, "Margini"). La data
+nuova non è calcolata.
 
 **Quanto costa:** 1.752,40 € con IVA stimati nelle fasi 3a-6, tetto bloccato 3.818,16 € (STIMATO,
-`lab/rtl-fpga/piano-v4/costi_v4.py`, rifatto in `costi_v4_awk.sh`: stesso risultato). Le aggiunte del 17/12 e del 19/12 (Piano B UVM anticipato) hanno voci a pagamento fuori
-da questo tetto, ciascuna con un sì a parte (sezione 7, sotto la tabella). Il v3 diceva 1.548,48 €: era
+`lab/rtl-fpga/piano-v4/costi_v4.py`, rifatto in `costi_v4_awk.sh`: stesso risultato). Le aggiunte del 17/12, del 19/12 (Piano B UVM anticipato), del 22/12 e del 23/12 hanno voci a pagamento fuori
+da questo tetto, ciascuna con un sì a parte, in parte già dato (sezione 7, sotto la tabella). Il v3 diceva 1.548,48 €: era
 basso, perché contava le sintesi a 6 ore (fase 3) e a 8 ore (fase 4) quando lo stesso piano dice 6-16 ore, e non contava la simulazione con il
 kit AWS (sezione 7). Fasi 0, 1 e 2: 0 €.
 
@@ -44,6 +46,22 @@ prodotto non è pronto.
 **Obiettivo 1, misurabile:** sul SoC Rocket grande di riferimento (lr10) almeno 3 volte il miglior Verilator
 multithread, cioè 3 × 9,27 kHz = 27,8 kHz (RIPORTATO da Parendi tab. 3, riga lr10 di `lab/rtl-fpga/dati/parendi_tab3.csv`).
 
+**Dove siamo sull'obiettivo 1 (23/12/2026):** lr10 vero, compilato per 8 FPGA con 266 core l'una, ci arriva: **da 4,9 a 8,6
+volte** il miglior Verilator con il core v4 a 250 MHz (STIMATO da VCPL MISURATI, 3.074 e 3.164 con due divisioni;
+`core-v4/CONFRONTO-D4.md` §3). Non è ancora provato su FPGA. Vale a queste condizioni:
+- **si toglie dal chip lo stato morto,** cioè i registri che non arrivano a nessuna uscita (due contatori di debug fanno quasi
+  tutto il danno). Senza toglierlo lr10 **non** ci arriva: margine 0,19-0,25, dove 1 è il traguardo (STIMATO,
+  `lr10-fnxir/RISULTATI-LR10.md` §4). Quei registri non si possono più guardare nel debug. Il lavoro è nella fase 3, passo 3;
+- **le FPGA si scambiano i valori da sole** attraverso la memoria dell'host (PCIM, da costruire: fase 3). Piano B: li sposta
+  l'host con una barriera attiva da 1-2 µs, da misurare;
+- **il circuito regge almeno 131-138 MHz** (STIMATO): lo dicono le sintesi;
+- **il banco di prova non interviene a ogni ciclo.** Se lo fa, si scambia due volte per ciclo e si va più piano.
+
+Non verificato: 8 FPGA insieme, il clock, i programmi di lr10 intero eseguiti (eseguito solo il 3x3, 6 core), e il VCPL con la regola del
+banco dei registri diviso. In `RISULTATI-LR10.md` §4 c'è un altro numero, il margine (VCPL ammesso diviso VCPL): 2,34-2,70 a
+266 core e 2,84-3,19 a 320 (STIMATO). Lì il traguardo è 1, non 3: è raggiunto. Non conta lo scambio dentro la macchina, quindi
+qui vale il numero di `CONFRONTO-D4.md`.
+
 **Obiettivo 2 (sì di Mirco, 22/12/2026): con un banco UVM vero, battere sia Verilator sia VCS su più core, in tempo e
 in costo.** L'obiettivo 1 misura il chip da solo; questo misura il lavoro intero del cliente, banco compreso. Conti, fonti
 e motivi: `obiettivo-uvm/OBIETTIVO.md`.
@@ -65,10 +83,11 @@ e motivi: `obiettivo-uvm/OBIETTIVO.md`.
   sola su lr10, contandola, sotto circa 2-4 ore si perde). **In costo, a 23 $/h, solo in un caso stretto:** banco al
   20%, test da circa 3-5 a 8-9 ore lanciati alle 9, 3 corse per compilazione su lr10; con una corsa sola quasi mai. Sui test
   di giorni no, perché di notte nessuno aspetta; sulle regressioni notturne nemmeno regalando il nostro prezzo (servono
-  16,86×, `studi/prezzi/PREZZI.md` §3.3). **Il margine è piccolo:** per il test di riferimento il motore deve fare almeno
-  2,69-2,87×, e che lr10 arrivi al 3× non è ancora sicuro: il margine sul traguardo (sopra 1 ci arriva) va da 0,56 a
-  1,11 con il compilatore di oggi e da 0,56 a 1,63 con A2 (STIMATO a 250 MHz, `fase3a/a2/RISULTATI-A2.md` §3).
-  Per allargarlo servono un motore più veloce o un prezzo più basso, che decide Mirco dopo la fase 4. Contro VCS non si sa.
+  16,86×, `studi/prezzi/PREZZI.md` §3.3). **Quanto deve fare il motore:** per il test di riferimento almeno 2,69-2,87×. lr10
+  vero è stimato a 4,9-8,6×, alle condizioni scritte nell'obiettivo 1: sulla carta basta, su FPGA non è provato. (Fino al
+  22/12 qui c'era un margine da 0,56 a 1,63, stimato dal Rocket a 64 core: lr10 vero scambia molto meno.) I conti di
+  questa voce restano con il motore al 3×, il caso prudente: con un motore più veloce il caso in cui si vince in costo si
+  allarga, di quanto non è calcolato. Il prezzo lo decide Mirco dopo la fase 4. Contro VCS non si sa.
 - **Raggiunto quando:** su FPGA vera, tempo e costo sono migliori di tutti i confronti qui sopra sul test di riferimento: 8 ore
   in Verilator, lr10 o un chip della stessa taglia, 3 corse per compilazione, lancio alle 9 (contro Verilator vuol dire circa
   2,45× banco compreso). Accanto si scrive sempre la media sulle ore di lancio. Senza una licenza si
@@ -103,13 +122,18 @@ Regola: un lavoro aspetta un altro solo se usa la sua uscita. Altrimenti va in p
 | Fase 3a, misura | quota F2 a 192 vCPU | la misura usa una f2.48xlarge, che ha 192 vCPU |
 | Fase 3, parte gratis (core RTL in Verilator) | generatore di istruzioni (fase 2, giorno 17) | l'insieme di istruzioni è provato solo quando il generatore ha compilato un chip vero con esso: partire prima vuol dire rifare il core se l'insieme cambia |
 | Fase 3, integrazione con la shell | fine 3a | si riprende il codice DMA della 3a, già provato su FPGA vera |
-| Fase 3, sintesi a pagamento | fine fase 2 (giorno 33) | si spende per sintetizzare solo dopo che il modello dice quanti core e che frequenza servono |
-| Fase 4, runtime host | fine simulazione della CL (fase 3, giorno 32,5) | il runtime parla con l'interfaccia della CL, che lì è fissata |
-| Fase 4, SoC grande su r7i.8xlarge | fine fase 2 e fine delle sintesi della fase 3 | il SoC grande lo compila il nostro compilatore (finito con la fase 2); la r7i (32 vCPU) parte dopo le 3 m7i della fase 3 (48 vCPU) perché insieme farebbero 80 vCPU, più delle 64 chieste |
+| Fase 3, sintesi di prova del core v4 (D4, 23/12) | attacco della v4 alla shell e comandi AWS (3 g, 0 €); **risultato della sintesi in corso sul core di oggi** | quella in corso dà uno dei due numeri per il clock della B e dice dove sta il percorso peggiore: se è nella parte che emette le istruzioni si corregge prima di lanciare; senza quella correzione si rischia di pagare due sintesi della v4 invece di una. Il risultato di questa dice se si fa la v4 o la strada B |
+| Corsia, prova gratis su PicoRV32 e Rocket piccolo (C1-C5a, fase 3, 23/12) | contratto ISA v4 (scritto); prima parte del compilatore v4 sul ramo. La nota sui riporti spezzati c'è già (`riporti-corsia/RISULTATI.md`, 23/12) | il compilatore con la corsia usa quello della v4 da fuori: partire prima vuol dire inseguire file che cambiano. Non aspetta la sintesi di prova: i due chip stanno in una FPGA |
+| Corsia, calendario di lr10 (C5b) e domanda a Mirco | C1-C5a, scelta fra v4 e B, compilatore per 8 FPGA della strada scelta | lr10 sta su 8 FPGA |
+| Corsia, circuito (C7) | sì di Mirco dopo C5b | prima non si sa se serve |
+| Fase 3, sintesi alla taglia di lr10 | scelta fra v4 e B; PCIM nella CL; programma e memoria nelle URAM; O8; lr10 compilato per la strada scelta e controllato nei limiti del core; con la B, anche lo scambio veloce dentro il core (5 g); **decisione di Mirco sulla corsia e, se è sì, il suo circuito (C7)** | la corsia cambia il circuito in ogni strada: deciderla dopo vuol dire rifare questa sintesi, o le 30 |
+| Fase 3, 30 sintesi a pagamento | fine fase 2 (giorno 33); dal 23/12 anche la sintesi alla taglia di lr10, con il clock che basta (fase 3, passo 5) | si spende per sintetizzare solo dopo che il modello dice quanti core e che frequenza servono, e una volta sola, sul core giusto |
+| Fase 4, runtime host | fine simulazione della CL (fase 3, giorno 32,5); dal 23/12, per la parte che parla con la CL, anche la scelta fra v4 e B e l'interfaccia del PCIM scritta in `CL.md` | il runtime parla con l'interfaccia della CL, che la v4 e il PCIM cambiano. La parte sul modello software può partire prima |
+| Fase 4, SoC grande su r7i.8xlarge (**per lr10 non serve più:** si compila su questa macchina a 0 €, prima della sintesi alla sua taglia; nota nella fase 4) | fine fase 2 e fine delle sintesi della fase 3 | il SoC grande lo compila il nostro compilatore (finito con la fase 2); la r7i (32 vCPU) parte dopo le 3 m7i della fase 3 (48 vCPU) perché insieme farebbero 80 vCPU, più delle 64 chieste |
 | Fase 4, sintesi e misura | fine fase 3 | le 8 FPGA usano il core già provato su 1 FPGA |
 | Fase 5, parte gratis | runtime host (fase 4, giorno 44) | $display e $finish passano dal runtime host |
 | Fase 5, prova finale | fine fase 4 | la prova è sul SoC grande sulle 8 FPGA |
-| Giro "corri da solo", parte 1 (fase 4) | regola nell'ISA (padrone dell'ISA, aggiunta del 17/12) | il giro tiene fermi gli ingressi, che l'ISA v1 oggi vieta (§6) |
+| Giro "corri da solo", parte 1 (fase 4) | regola nell'ISA (padrone dell'ISA, aggiunta del 17/12); solo con la strada B: con la v4 la regola è già nel contratto (`isa-v4/ISA-v4.md` §5.5) | il giro tiene fermi gli ingressi, che l'ISA v1 oggi vieta (§6) |
 | UVM (fase 5, U0 e U3-U5b) | U0: guscio a mano di G0; U3-U5b: guscio generato (G1-G4); stesso thread | UVM gira sul guscio; come tutto il motore oggi vale solo per chip con un clock (FNX-IR §1); per i chip con più clock serve prima il lavoro sui più clock (U6, sezione 9 voce 9) |
 | Piano B anticipato (fase 5: P0, P1, U5c parte 1) | P0: guscio a mano di G0 e guscio generato (G1-G4); P1: G1-G2; U5c parte 1: solo un Verilator all'ultimo tag | P0 e P1 controllano il guscio, quindi lo aspettano; U5c parte 1 usa il banco di OpenTitan e Verilator, non il guscio |
 | U5c parte 2 (5b) | G4, G5, N5 (FNX-IR v2) e una correzione del convertitore | il chip della UART ha il reset asincrono attivo basso, che FNX-IR v0 ferma e FNX-IR v2 accetta; il banco legge segnali interni (G5); il convertitore oggi finisce la memoria su quel chip |
@@ -159,7 +183,9 @@ fino al 09/01/2027); quota Standard 15,5 g; sì di Mirco alla fase 2 e alla fase
 sì ogni giorno di ritardo oltre la mezza giornata sposta la fine di un giorno; sì alla 3a 19,5 g, alla fase 4 10 g,
 alla fase 5 13,5 g, alla fase 6 8 g. Le aggiunte del 17/12 ("corri da solo", cocotb, UVM) e del 19/12
 (Piano B anticipato: P0, P1, U5c parte 1 nel margine della fase 5, +3-6 h; G5, U5c parte 2 e P2 nella 5b) non sono in questo calendario: il loro
-effetto è scritto nella fase 5, sotto la tabella del banco del cliente (UVM, poi cocotb).
+effetto è scritto nella fase 5, sotto la tabella del banco del cliente (UVM, poi cocotb). Non ci sono nemmeno il core v4 e
+la corsia (23/12): i loro giorni di lavoro sono nella fase 3, ma di quanto spostano la fine non è calcolato. Quindi il
+26/02/2027 e il 12/03/2027 non valgono più come date.
 
 **Quanti thread insieme:** al massimo 3 thread di costruzione nello stesso momento, in tre periodi: 24-25/12/2026
 (fasi 1, 2, 3a), 02-03/01/2027 (fasi 2, 3a, 3) e 01-03/02/2027 (fasi 3, 4, 5).
@@ -364,7 +390,17 @@ delle sintesi: la fine si sposta di almeno 3 g (0,5 g di installazione e 2,5 g d
 rifare dopo le sintesi del core v2: niente ritardo ora, ma sintesi in più a pagamento. Thread insieme, contati come la
 sezione 4: con la strada (2), fra il giorno 47 e il 49,5 girerebbero 4 thread (F3.5, F4.2, F5.1 e questo), uno più
 del massimo di 3; con la strada (1) F3.4, F3.5 e F4.2 si spostano di 3 g più il cambio del core, e i 4 thread ci sono
-solo se il cambio del core dura meno di 3 g. Anche questo si decide con Mirco. Il calendario della sezione 4 non è aggiornato finché Mirco non sceglie.
+solo se il cambio del core dura meno di 3 g. Anche questo si decide con Mirco. (Scelto il 23/12, qui sotto.) Il calendario della sezione 4 non è aggiornato.
+
+**Aggiornamento del 23/12/2026: Mirco ha scelto il core v4 (D4, sezione 11), quindi la strada (1): il core si cambia prima
+delle 30 sintesi.** Come va avanti è nella fase 3. Dei lavori della tabella qui sopra:
+- il contratto ISA v4 è scritto (`isa-v4/ISA-v4.md`, versione 4.2), con le risposte ai punti che il piano gli lasciava (§11 di quel
+  file) e i costi di core e runtime (oggi in `core-v4/CONFRONTO-D4.md` §4). Diventa il contratto del motore se la sintesi di prova va
+  bene; fino ad allora è una proposta, e il padrone è il thread del core v4 (deciso da Claude, da rivedere);
+- il core v4 costruito fa **un ciclo del chip alla volta**, e manda e riceve mentre calcola. Nella catena qui sotto è la voce B, che
+  non è la "strada B" della fase 3;
+- i due cicli in volo (schedule modulare, doppia copia) non si fanno adesso: lr10 arriva all'obiettivo senza (STIMATO). Restano
+  come passo dopo, se serve: 14 g in più, core e runtime compresi (STIMATO, `core-v4/CONFRONTO-D4-stime.md` §4).
 
 **Catena (se lo schedule a due cicli non arriva vicino al limite):**
 - B: niente due cicli in volo, solo l'invio valore per valore dentro lo stesso ciclo: nasconde una parte dello scambio;
@@ -422,6 +458,79 @@ C: clock extra fino a 450-500 MHz, 5 sintesi, 72,51 €, +7 g; D: istruzioni in 
 +14 g; E: core con registri in LUT, 10 sintesi, 145,01 €, +7-14 g; F: ultima voce: dopo 4 mesi bloccati qui, decide
 Mirco.
 
+**Aggiunta (scelta di Mirco, 23/12/2026): si passa al core v4, con una sintesi di prova (D4).** Base:
+`core-v4/CONFRONTO-D4.md` (29 giri di revisione, ultimo PULITO). Le strade erano tre: **A**, il core di oggi che prima calcola
+e poi scambia; **B**, il core di oggi che manda i valori mentre calcola; **v4**, che manda e riceve mentre calcola. A 3 volte
+Verilator arrivano tutte e tre (STIMATO): la v4 serve per andare più veloce. Sul Rocket a 64 core, a pari clock, va 1,33-1,57
+volte la A e 1,06-1,09 volte la B (calendari della v4 MISURATI; trasporto, A e B STIMATI). Il core v4 è scritto e provato in
+Verilator (2.009 casi, 0 errori, MISURATO, `core-v4/RISULTATI-core-v4.md`); clock e spazio veri non si sanno.
+
+| Passo | Stima e costo | Regola |
+| --- | --- | --- |
+| 1. Attacco della v4 alla shell, comandi AWS, spazio con Yosys | 3 g, 0 € | i rapporti danno il percorso peggiore pezzo per pezzo; raccolta e consegna collegate fra loro, se no il clock esce troppo bello. **Se nella sintesi in corso (core di oggi) il percorso peggiore è nella parte che emette le istruzioni, si corregge prima di lanciare la v4,** che lì aggiunge logica. Se quella sintesi non dà un clock, per la B si usano solo i pezzi della v4 |
+| 2. Sintesi di prova della v4, 64 core | 9-20 €, dentro le 5 già approvate; la lancia Mirco | **se il clock della v4 è sotto il 95 % di quello della strada B si fa la B.** Un clock sopra 250 MHz conta 250. Il clock della B è STIMATO: il più basso fra quello del core di oggi, senza contare il buffer degli `XSEND` (sintesi in corso), e quello dei pezzi della v4 che la B avrebbe uguali. Prima di passare alla B, se la v4 è sotto il 95 %, non sta nella FPGA o supera le 16 ore, si prova una correzione sola: 1-2 g e un'altra delle 5 sintesi, sempre lanciata da Mirco (viene da `CONFRONTO-D4.md` §5; sulla scheda non c'era) |
+| 3. Scambio avviato dalle FPGA nella CL (PCIM) 5 g; programma e memoria nelle URAM 1 g; O8 2,5-3 g; compilatore per 8 FPGA 10 g (B: 6); **togliere lo stato morto** e le parole che nessuno legge, divisione in due passi, 2 g | 0 € | servono a tutte le strade. La prima parte del compilatore v4 è già in lavoro in un suo thread: registri in due parti con più FPGA, divisione in due passi, stato morto e parole non lette, memorie in 1 core su 4 (DICHIARATO, non ancora sul ramo). Con la B si aggiungono 5 g per lo scambio veloce dentro il core. lr10 si converte con la versione fissata del convertitore (commit 8581e1fc): quella di oggi lo rifiuta (`lr10-fnxir/RISULTATI-LR10.md` §6) |
+| 4. **Prima si compila lr10** per la strada scelta (0 €, questa macchina) e si controlla che stia in tutti i limiti del core, anche nei 256 registri della rete. Poi la sintesi alla sua taglia, con la CL completa | 9-20 €, dentro le 5; **se contiene la corsia chiede un altro sì** | 331 core per FPGA con O8; con la corsia circa 309-314 (vedi sotto); se non ci stanno, 266. A 331 core la v4 vuole 1.743 BRAM su 1.680: prima si sposta la coda degli `XSEND` nelle LUT. Se i registri della rete non bastano si provano altri semi, poi il banco da 512: +1 g e 266 core. Su lr10 il massimo visto è 253 su 256 (con la corsia, programmi dell'ISA v1); sul Rocket a 64 core un seme ne ha voluti 331 (MISURATO, `divisione-urgenti/RISULTATI.md`) |
+| 5. Le 30 sintesi della tabella qui sopra | già nel costo della fase | partono solo se lr10 ci sta e il clock del passo 4 basta: **140 MHz** con i numeri di oggi. Con il compilatore finito la soglia si rifà: (VCPL + 707) / 29,6 MHz. Se manca una delle due cose, decide Mirco. Sotto 250 MHz servono altri 3 g per un clock più lento nella CL |
+
+Lavoro che manca con la v4: 35,5 g, contro 31 della B e 28 della A (STIMATI, compilatore e runtime compresi, O8 escluso). Contro
+la B la fine si sposta di circa 4,5 g, che comprendono i 3 g in più del runtime host; contro il calendario della sezione 4 non è
+calcolato. **Soldi:** le 5 sintesi approvate sono al
+massimo circa 75 € (`fase3/P10-kit-sintesi-piano.md`); se finiscono le 5 o i 75 €, serve un altro sì. Le 30 sul core di oggi
+così com'è non si fanno: andrebbero rifatte (299 € e 14 g). **Piano B:** la strada B, che arriva all'obiettivo lo stesso; tornarci
+dopo la sintesi di prova costa 3 g e 9-20 €, il doppio degli euro e 1-2 g in più se si è fatta anche la correzione.
+
+**Aggiunta (sì di Mirco, 23/12/2026): la corsia nel piano del motore.** Base: `corsia-lr10/RISULTATI.md`. La corsia è un core
+speciale, uno per FPGA, per le istruzioni che si aspettano una con l'altra. **Forma:** un gruppo solo da 8 posti (8 istruzioni per
+ciclo), risultato pronto dopo 4 cicli invece di 14 (Lf 4). **Quanto vale:** su lr10 il VCPL scende da 2.570 (331 core senza
+corsia) a 2.200 (315 core con la corsia; MISURATO sul calendario, mediana di 3 semi), cioè 1,10-1,13 volte più veloce (STIMATO); circa 1,08-1,10 contando anche lo scambio dentro la macchina
+(STIMATO: (2.570 + 707 + t) / (2.200 + 707 + t), con t 685 o 1.595 cicli di trasporto).
+Da sola regge 250 MHz (MISURATO, Vivado); insieme ai core normali non è provato. **Non misurato:** il guadagno con la v4. Questi
+numeri vengono dal compilatore dell'ISA v1, con lo scambio in coda al calcolo.
+
+*Prima la prova gratis: il programma vero con la corsia, non solo il calendario.*
+
+| Lavoro | Stima | Motivo |
+| --- | --- | --- |
+| C1. La corsia nel contratto ISA v4, con versione nuova: posti, ritardi, banchi dei registri, codifica, passaggio dei valori fra corsia e core normali, regola dei riporti | 2 g | come l'ISA v1 in fase 2 |
+| C2. La corsia nel compilatore, in file separati che lo usano da fuori (diventa un'opzione del compilatore, spenta per difetto, solo dopo il sì di Mirco); **le catene di riporto entrano intere** (`con_catene`, `lab/rtl-fpga/corsia-lr10/corsia_lr10.py`) | 5 g | il calendario c'è già, da fuori, in due programmi uguali (Python e C++); mancano le istruzioni codificate e il collegamento con il compilatore v4 |
+| C3. La corsia nell'interprete del motore | 2 g | le regole sono già scritte per la prova del Verilog (`corsia-calendario/registri/prova_corsia.py`) |
+| C4. **Controllo dei riporti spezzati**, su ogni calendario e sul programma finito (sotto) | 0,5 g | per lr10 c'è già |
+| C5a. PicoRV32 e Rocket piccolo eseguiti e confrontati con Verilator; VCPL della forma scelta (un gruppo, Lf 4) rimisurato con le catene intere su Rocket piccolo, Rocket grande e Rocket a 6 core | 1 g | corse già automatiche; la rimisura è di circa 36 minuti di macchina (STIMATO, `riporti-corsia/RISULTATI.md` §4) e si può fare anche prima, da fuori |
+| C5b. Il calendario di lr10 con il compilatore della strada scelta, 3 semi: con la corsia, e senza a 331 core con la stessa priorità corretta | 0,5 g | senza quel confronto si darebbe alla corsia un merito del calendario. La ricerca c'è già (la volta scorsa meno di 5 ore in tutto, revisioni comprese); con la v4 non è mai stata fatta |
+| C6. gstack e revisore | 2 g | come le altre fasi |
+| **Totale della prova gratis** | **13 g, 0 €** | STIMATO, deciso da Claude, da rivedere: chi prende il lavoro rifà la stima nel suo piano. **Non comprende il circuito (C7)** |
+| C7. Il circuito, solo dopo il sì di Mirco: memorie di programma della corsia, incroci con i core normali, caricamento, pausa della v4 (4 g); prove in Verilator contro l'interprete e guasti (3 g); gstack e revisore (1 g) | 8 g, 0 € | STIMATO, da rifare come sopra. Oggi `corsia.v` è solo la corsia da sola: gli incroci non sono nel Verilog e la codifica non è scritta (`corsia-calendario/registri/RISULTATI.md`). Base: la raccolta e la consegna della v4 erano stimate 3 g, le prove di tutto il core v4 altri 3 (`isa-v4/ISA-v4.md` §10) |
+
+**Il controllo dei riporti (C4).** Un `SEND` azzera il riporto (ISA §4): se una somma con riporto sta nella corsia e quella che le
+dà il riporto sta in un core normale, il programma sbaglia i conti. `divisione_con_corsia` può farlo, e le verifiche di
+`corsia-calendario` (`verifica`, `verifica_banchi`) non guardano dove nasce il riporto. Quindi:
+- ogni `ADDC`, `SUBB` e `GETC` deve stare nello stesso core, o nella stessa corsia, dell'istruzione che gli dà il riporto. Un solo
+  caso fuori posto ferma la compilazione. La regola è già in `lab/rtl-fpga/corsia-lr10/ricontrolla.py`, voce `riporto`;
+- il controllo si prova con guasti messi apposta, e nelle corse contro Verilator si usano anche valori che fanno nascere il
+  riporto: se il riporto vale 0, l'errore non si vede;
+- i numeri di lr10 sono a posto: 0 errori al ricontrollo (MISURATO, `corsia-lr10/RISULTATI.md` §5). **I calendari già pubblicati con la
+  corsia no, per una parte dei chip** (MISURATO, `riporti-corsia/RISULTATI.md` §1 e §2): il Rocket piccolo ha 6 legami spezzati su 108
+  con 8 posti, e sbaglia 26 cicli su 200 con stati a caso; sono colpiti anche il Rocket grande, il Rocket a 6 core con Lf 2 e PicoRV32 k 4
+  (1 legame su 16). PicoRV32 k 16 ne ha 0; il Rocket a 64 core non è contato. Quei VCPL non si usano per decidere: C5a rifà solo la forma
+  scelta (Lf 4) sui tre Rocket, gli altri restano segnati come colpiti. La scelta della corsia non cambia: viene da lr10.
+
+**Poi, con un altro sì di Mirco:** il circuito (C7, 8 g, 0 €) e la sintesi con la corsia, gli incroci e i core normali insieme
+(9-20 €). È la sintesi alla taglia di lr10 (passo 4 qui sopra) con la corsia dentro, non una in più. La domanda va a Mirco, con giorni e euro, se la
+prova gratis è uguale a Verilator, ha 0 riporti spezzati e su lr10, con la strada scelta, il guadagno di velocità è almeno del 5 % come
+mediana e la corsia è più veloce in tutti e tre i semi. È la regola della misura (`corsia-lr10/PIANO.md`), con il trasporto leggero (2,74 µs) e in
+più lo scambio dentro la macchina; il numero con quello pesante si scrive accanto (deciso da Claude, da rivedere). Se i tre semi non bastano a decidere se ne
+provano altri tre, come al punto 3 di quella regola. Accanto alla corsia restano 314 core per FPGA con gli incroci su
+misura, 309 con un circuito solo (STIMATO); la misura è a 315. Se il passo 4 è pronto e la corsia no, si chiede a Mirco: aspettare, o
+fare la sintesi senza corsia e forse rifarla (9-20 €).
+
+**Se la sintesi di prova dice strada B:** la corsia resta valida, ma C1, C2 e C3 si portano sull'ISA v2, quella del core di oggi,
+C5a si rifà e C7 si ristima. Le parole delle istruzioni sono le stesse, i file dei programmi no (`isa-v4/ISA-v4.md` §8); quanto costa si stima lì.
+
+**Piano B della corsia:** se non regge i 250 MHz con i core accanto, un registro in più sugli incroci, provato prima nel calendario;
+poi due gruppi da 4 posti. Ma con due gruppi `con_catene` non basta: `assegna_separati` divide le istruzioni fra i gruppi una a
+una e spezza di nuovo la catena (1 legame sul Rocket piccolo, MISURATO, `riporti-corsia/RISULTATI.md`), quindi va corretta prima. Se la corsia non conviene, il motore resta a 331 core senza: l'obiettivo si raggiunge lo stesso (STIMATO).
+
 **Aggiunta (sì di Mirco, 17/12/2026): "corri da solo per N cicli o finché un segnale cambia".** Base:
 `docs/rtl-fpga/testbench-clienti/STIMA.md` §2 (7 giri di revisione, ultimo PULITO). Quando il banco di prova del
 cliente (cocotb o UVM) gira sulla CPU, ogni suo intervento costa un viaggio host-FPGA e il tempo del banco. Se il banco
@@ -447,6 +556,10 @@ con l'ISA v1 l'host consegna gli `XSEND` e scrive gli ingressi fra ogni Vcycle (
 | Parte 2: contatore e confronto nel core RTL, stesse prove su 1 FPGA; la stessa logica nel modello C++ la scrive il padrone del modello su richiesta, con un'opzione spenta per difetto: la fase 2 finché è aperta; se la parte 2 arriva dopo (piano B qui sotto), il lavoro dello scambio sovrapposto, che dopo la fase 2 cambia il modello con la stessa regola; se anche quel lavoro ha chiuso (giorno 53), la fase 3 stessa, con la stessa opzione spenta e avvisando i thread aperti, come eccezione dichiarata alla regola delle cartelle | 6-10 h di lavoro | logica piccola, dentro il "Core in RTL provato con Verilator", 0 €; passa nelle 30 sintesi già in piano |
 | Con lo scambio sovrapposto (ISA v4, due cicli in volo): la fermata arriva al ciclo k+1; il runtime deve tornare al ciclo k (o dirlo al banco) | da stimare con l'ISA v4 | senza questa regola il banco vedrebbe un ciclo in più senza errore |
 
+**Con il core v4 (23/12)** la corsa di N cicli con la fermata è già nel core (`isa-v4/ISA-v4.md` §10). La regola nell'ISA (`isa` = 3), la parte 2
+e il piano B qui sotto servono solo se si fa la strada B: per la v4 la regola è in `isa-v4/ISA-v4.md` §5.5. La riga sulla fermata non serve più in
+nessuna strada: la B non ha due cicli in volo, e per la v4 non c'è da tornare indietro (`isa-v4/ISA-v4.md` §11).
+
 **Piano B:** se la parte 2 non entra nel core (tempi della sintesi o spazio), su 8 FPGA non cambia niente (il giro è
 già nella parte 1); su 1 FPGA il giro passa dall'host a ogni ciclo, senza Python (velocità per 1 FPGA non stimata).
 Se la parte 2 va aggiunta dopo le sintesi della fase 3: 1-2 sintesi sue, 14,50-29 € (72,51 € per 5 sintesi, come
@@ -457,8 +570,8 @@ sopra), da chiedere a Mirco. Con la stima (441,67 € contro 713,80 € di tetto
 | Lavoro | Stima | Motivo |
 | --- | --- | --- |
 | Installazione nel thread nuovo | 0,5 g | macchina nuova |
-| Runtime host per 8 FPGA, provato sul modello software | 10,5 g | come v3; parte gratis, mentre la fase 3 sintetizza |
-| SoC grande compilato su r7i.8xlarge (60 h) | 2,5 g | questa macchina ha 15 GB, ne servono 256; 60 h di macchina sono 2,5 giorni |
+| Runtime host per 8 FPGA, provato sul modello software | 10,5 g; con la v4 14,5 g, compreso 1 g di "corri da solo" (fase 3, D4) | come v3; parte gratis, mentre la fase 3 sintetizza |
+| SoC grande compilato su r7i.8xlarge (60 h) | 2,5 g | questa macchina ha 15 GB, ne servono 256; 60 h di macchina sono 2,5 giorni. **Superato per lr10 (23/12):** diviso e compilato qui, una FPGA alla volta, sotto 10,7 GB e a 0 € (MISURATO, `lr10-fnxir/RISULTATI-LR10.md` §5). La spesa resta nel tetto della sezione 7 e si chiede solo se il compilatore nuovo supera la memoria di questa macchina |
 | 20 sintesi in 4 macchine parallele | 7 g | 20 × 11 h / 4 macchine = 55 h di macchina (2,3 giorni); il resto è correggere |
 | Misura e confronto con Verilator, GEM e Parendi (30 h di f2.48xlarge); Lotus e FireAxe con i numeri pubblicati | 7 g | come v3; Lotus aggiunto il 16/12 (`CONCORRENTI-16-12.md`), nessuna ora in più per i numeri pubblicati; il confronto sullo stesso design è da stimare |
 | gstack e revisore | 2 g | **mancava nel v3** come riga a sé |
@@ -534,7 +647,7 @@ UVM erano 6-9,6 giorni e restavano 3,9-7,5 giorni; sezione 4 non aggiornata); co
 giorni del piano) sarebbero 36-58 giorni e sposterebbero la fine. Sul cammino critico stanno invece regola ISA (2-3 h), parte
 2 (6-10 h, F3.1 ha 0,5 g di margine) e C6 (10-20 h, dentro F5.3): 18-33 h, cioè fino a 2,25-4,1 giorni in più sulla
 fine del progetto con 8 h al giorno, fino a 9-17 giorni con il ritmo della fase 2 (`lab/rtl-fpga/testbench-clienti/calendario_tre_passi.py`,
-non cambiato dall'ordine nuovo). Rimedio se il margine non basta (caso alto, o ritmo più lento): U4 e la parte di U5 oltre il
+non cambiato dall'ordine nuovo). Questo vale con la strada B: con il core v4 di quelle tre voci resta solo C6 (10-20 h, cioè 1,25-2,5 giorni, STIMATO). Rimedio se il margine non basta (caso alto, o ritmo più lento): U4 e la parte di U5 oltre il
 primo banco pubblico passano nella fase 5b, prima di cocotb (3-5 h più 6-13,3 h, cioè 9-18,3 h fuori dal margine, STIMATO: U5
 diviso in parti uguali fra 2 o 3 banchi), deciso da Claude, da rivedere.
 
@@ -625,7 +738,8 @@ Altri piani B della fase 5: se U3 non va, il banco usa l'accesso "dal davanti" (
 e si dichiarano i registri non visibili (+2-4 h). Se G3 non va, v1 aggiorna le uscite solo al fronte e ferma con un
 messaggio i test che le leggono prima. Se 1,4-2,1× è troppo poco, la risposta sono i pacchetti UVM qui sotto (fino al
 22/12 si valutavano dopo la fase 6) e intanto si vende il test lungo (3×). Con lo scambio sovrapposto (ISA v4) lo stato è in doppia copia: la fotografia di G3
-va rifatta su quella forma (da stimare con l'ISA v4).
+va rifatta su quella forma, **anche con il core v4 scelto, che fa un ciclo alla volta**: si salva e si rimette anche il numero del ciclo, e i
+valori ricevuti dalle altre FPGA hanno due copie. Come si fa è in `isa-v4/ISA-v4.md` §6, punti 3 e 4. Con due cicli in volo si aggiungono i registri in doppia copia.
 
 **Pacchetti UVM (obiettivo 2, sì di Mirco del 22/12/2026).** È la strada B "a transazioni" di
 `testbench-clienti/STIMA.md` §4: la parte del banco che tocca il chip a ogni ciclo (driver e monitor) diventa logica
@@ -711,7 +825,9 @@ Fuori da questa tabella, ciascuna con un sì a parte: il piano B della parte 2 d
 fase 3), le prove su FPGA della fase 5b (cocotb), le ore in più di C6 (fase 5) e, nel piano B di UVM (fase 5), le licenze del simulatore
 commerciale (non stimate), aggiunte del 17/12; P2 voce B del Piano B UVM anticipato (3,63-7,25 €, tetto 5,98-11,96 €,
 `lab/rtl-fpga/piano-b-uvm/margine.py`), la licenza di P3 e le ore di f2 per P3 sull'host (tutte e due da stimare con
-P3), aggiunte del 19/12; la prova dei pacchetti UVM su FPGA (fase 5, da stimare nel loro piano), aggiunta del 22/12.
+P3), aggiunte del 19/12; la prova dei pacchetti UVM su FPGA (fase 5, da stimare nel loro piano), aggiunta del 22/12. Le 5
+sintesi prima delle 30 (fase 3: core di oggi, prova della v4, taglia di lr10) sono già approvate fino a circa 75 € e non hanno
+una riga nella tabella: qui si contano in più delle 30 (`fase3/P10-kit-sintesi-piano.md` contava la prima fra le 30). Quella con la corsia chiede un altro sì (9-20 €), aggiunta del 23/12.
 
 **Con i crediti (STIMATO, ipotesi prudente: l'IVA si paga su tutto il consumo):** da pagare 1.660,27 € con 100 $;
 1.568,15 € con 200 $; 646,92 € con 1.200 $.
@@ -727,8 +843,8 @@ Il prodotto non si ferma prima di 4 mesi di lavoro (121 giorni, 17,3 settimane d
 Se una fase si blocca prima, si continua con la sua catena e si riparte dall'inizio della catena con le misure nuove.
 Fermarsi è possibile solo dopo 4 mesi bloccati in fase 3 o 4, e lo decide Mirco. In fase 1 o 2 a 4 mesi non ci si
 ferma: si continua e si dice a Mirco dove siamo, con i numeri e il motivo. In fase 5 o 6 non ci si ferma mai: il
-numero vero esiste già. Con questo calendario il numero vero arriva il 26/02/2027, 7 settimane prima della scadenza
-(STIMATO).
+numero vero esiste già. Con il calendario della sezione 4 il numero vero arrivava il 26/02/2027, 7 settimane prima della scadenza
+(STIMATO); la data con le aggiunte dal 17/12 in poi non è calcolata.
 
 ## 9. Cosa serve da Mirco, nell'ordine
 
@@ -767,6 +883,10 @@ numero vero esiste già. Con questo calendario il numero vero arriva il 26/02/20
 11. **Pacchetti UVM (obiettivo 2):** sì alle ore di f2 per la loro prova su FPGA, dopo la fase 4, con il costo davanti (da
    stimare nel loro piano). Il resto è a 0 €. Per dire "battuto VCS" serve anche il sì a P3 (voce 10), con la
    misura sul test di riferimento.
+12. **Core v4 e corsia (fase 3, 23/12):** lanciare la sintesi di prova della v4 quando i comandi sono pronti e la sintesi in corso sul core
+   di oggi ha dato il risultato (già approvata, 9-20 €); dopo la prova gratis della corsia, sì o no a costruirne il circuito (8 g, 0 €, STIMATO) e a metterlo nella sintesi
+   alla taglia di lr10 (9-20 €), **prima** di quella sintesi. Le sintesi le lancia sempre Mirco: anche quella di correzione della v4,
+   se serve, e quella alla taglia di lr10. Decide lui anche se lr10 non sta nella FPGA o se il clock non basta (fase 3, passo 5).
 
 ## 10. Revisione gstack e revisore esterno
 
@@ -814,20 +934,35 @@ sezione 4 non è aggiornata (Mirco: conta l'ordine, non la data).
 Riserva delle leve di velocità (nessun lavoro finché la 3a non misura t_x, tranne R2 per la D2 qui sotto):
 `controllo-piano/CONTROLLO.md` §2.
 
-### Decisioni D1-D6 di Mirco (D5 il 18/12/2026, le altre il 21/12/2026)
+### Decisioni D1-D6 di Mirco (D5 il 18/12/2026, le altre il 21/12/2026; D4 completata il 23/12/2026)
 
 Testo delle domande e dati: `controllo-piano/CONTROLLO.md` §3. D5: Mirco, 18/12 12:59 UTC, "O8 sì, O5 no per ora"
 (`n4-memoria/N4-MEMORIA.md` r. 90-91). D1-D4 e D6: Mirco, 21/12 11:51 UTC, "Sì a tutto" alle raccomandazioni del
-coordinatore (messaggio delle 11:45 UTC), che sono quelle di `CONTROLLO.md` §3.
+coordinatore (messaggio delle 11:45 UTC), che sono quelle di `CONTROLLO.md` §3. D4, seconda parte: Mirco, 23/12 07:28 UTC,
+scheda "Passiamo al core v4 e gli diamo una delle 5 sintesi già approvate?", risposta "Sì, core v4 con sintesi di prova".
 
 | # | Decisione | Cosa cambia nel piano |
 | --- | --- | --- |
 | D1 | **No** all'esecuzione selettiva | non entra nel piano né nella riserva: sul compilatore che abbiamo (D) vale 1,0001 (MISURATO, `esecuzione-selettiva/RISULTATO.md` r. 255). Al suo posto lo spento (D2) |
 | D2 | **Sì** al knock-out più fine (R2), circa 3 h, 0 € (STIMATO); **no** alla misura di selettiva e spento insieme | R2 si fa ora, prima della 3a (unica eccezione alla regola "riserva ferma fino a t_x", perché è gratis e già stimata); risultato in `idee-fable/RISULTATI-KO-FINE.md`. Soglia: 1,15 con 266 core. **Fatto il 21/12: 1,119 (MISURATO, +1,3% su S' con la stessa pulizia), sotto la soglia; R2 resta nella riserva con questo numero** |
 | D3 | **Sì** alla spesa della fase 3a: 78,46 € stimati, tetto 129,46 € (STIMATO, `costi_v4.py`) | sezione 9 voce 5 fatta. La 3a non parte prima della quota F2 di AWS; il giorno in cui si accende la prima macchina pagata si chiede comunque a Mirco un sì a quella spesa |
-| D4 | Core della fase 3 **sull'ISA v1 subito**, ISA v4 scritta **in parallelo** | nessun ritardo sul core (regola r. 63 rispettata). Prima delle 30 sintesi si confrontano due numeri, costo del cambio del core e costo delle sintesi in più, e si sceglie con quelli |
+| D4 | 21/12: core della fase 3 sull'ISA v1 subito, ISA v4 in parallelo. **23/12: si passa al core v4, con una sintesi di prova** | il confronto dei costi chiesto il 21/12 è fatto (`core-v4/CONFRONTO-D4.md`). Preparazione 3 giorni a 0 €, poi, visto il risultato della sintesi in corso sul core di oggi, la sintesi la lancia Mirco (9-20 €, dentro le 5 già approvate). **Se il clock della v4 è sotto il 95 % di quello della strada B, si fa la B.** Passi, regole e piano B: fase 3 |
 | D5 | **Sì a O8** (memoria dati solo in alcuni core, forma "1 core su N con 2 URAM di dati"), **no a O5** per ora (programma condiviso) | il core della fase 3 si disegna con O8; O5 resta fuori finché Mirco non lo riapre (in N4-MEMORIA r. 84-86 c'è il caso, 2 BRAM per core o meno, in cui O5 darebbe core in più) |
 | D6 | **Sì a N2** (debug sul motore vero, nella 5b) e **sì a N7** strada (a) (i design di Lotus nel nostro motore) | N2: fino a 8,90 € di FPGA, chiesti a Mirco quando si arriva alla 5b. N7 (a): 0 €. Strada (b) (lr10 nel compilatore di Lotus) solo se la (a) non si può fare, con un nuovo sì. Il calendario resta quello con N2 e N7 (+3-5,5 g sulla fine della fase 6, sopra) |
+
+**Corsia nel piano.** Mirco, 23/12/2026 07:28 UTC, scheda "Mettere la corsia nel piano del motore?", risposta "Sì, nel piano":
+prima la prova gratis con il programma vero, poi un altro sì per la sintesi a pagamento. Lavori, controllo dei riporti e piano B:
+fase 3.
+
+**Revisioni delle modifiche del 23/12** (D4, corsia, margine di lr10). gstack `plan-eng-review` 1.113.3.0 (commit 1496096e, solo
+clonato) più un revisore esterno nuovo a ogni giro. Voti: critici / alti / medi / bassi.
+
+| Giro | gstack | Revisore esterno | Esito |
+| --- | --- | --- | --- |
+| 1 | 0 / 2 / 7 / 6 | 0 / 0 / 5 / 6 | corretti |
+| 2 | 0 / 0 / 0 / 7 | 0 / 0 / 1 / 5 | corretti |
+| 3 | 0 / 0 / 1 / 4 | 0 / 0 / 0 / 2 | corretti |
+| 4 | 0 / 0 / 0 / 3 | 0 / 0 / 0 / 2 | **pulito per tutti e due**; bassi corretti, conti e controlli automatici rifatti, chiuso senza un altro giro (regola del 22/12) |
 
 ## Rapporto con `PARALLELO-fasi.md`
 
