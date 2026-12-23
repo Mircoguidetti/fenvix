@@ -1,15 +1,19 @@
 # fenvix
 
-Simulatore di chip RTL (Verilog/SystemVerilog) su FPGA affittate: la simulazione dei chip molto più veloce di Verilator,
-come servizio a ore dentro la CI di chi progetta chip.
+Simulatore di chip RTL (Verilog/SystemVerilog) su FPGA affittate, come servizio a ore dentro la CI di chi progetta chip.
+Obiettivo: 5,5 volte più veloce di Verilator per andare live (deciso da Mirco il 23/12/2026; il 3× scritto nel piano è la
+soglia per dire che il motore funziona).
 
-**Per riprendere il lavoro: leggi prima `docs/rtl-fpga/HANDOFF.md`, poi `CLAUDE.md`.**
+Stato: pre-prodotto. La velocità su FPGA vera non è ancora misurata.
 
-- `docs/rtl-fpga/`: piani, decisioni, risultati e revisioni. Il piano in vigore è `docs/rtl-fpga/PIANO-v4.md`.
+**Per riprendere il lavoro: leggi `CLAUDE.md`, poi `docs/rtl-fpga/PIANO-v4.md` (il piano in vigore).**
+
+- `docs/rtl-fpga/`: piani, decisioni, risultati e revisioni. `HANDOFF.md` è il passaggio di consegne del 14/12: la
+  sezione 6 (come lavorare con Mirko) vale ancora e va letta.
 - `lab/rtl-fpga/`: codice, prove e misure (convertitore, compilatore, modello, motore, kit AWS).
 - `docs/memos/rtl-fpga-verifica-14-12.md`: la verifica dell'idea, con le fonti.
 - `studi/prezzi/`: prezzi e valore per il cliente.
-- In riserva: Java (`lab/exp19-teraheap/`, `docs/memos/java-*.md`, con le loro fonti in `docs/ricerca-idee/`).
+- In riserva: Java (`lab/exp19-teraheap/`, `docs/memos/java-*.md`, con parte delle fonti in `docs/ricerca-idee/`).
 
 Il progetto precedente (agenti AI, `fenvixd`) e le ricerche su altre idee sono stati tolti dal ramo il 23/12/2026 per
 ordine di Mirco. Restano nella storia di git, al commit `1060073e`.

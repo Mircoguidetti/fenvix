@@ -774,3 +774,153 @@ Elenco completo dei percorsi delle cartelle dei giri (classe dall'elenco del gru
 Campioni.tsv CATALOGATI (DATI) letti con programma (durata, picchi): B/T3221225472/H1824522240/rep2 142 righe, 152 s, usage max 3072 MiB, 9 executor; rep3 140 righe, 150 s, 9 executor; B/T3221225472/H1825361101/rep1 118 righe, 125 s, 7 executor; B/T4026531840/H2629828608/rep1 167 righe, 181 s, usage max 3840 MiB, 9 executor; B/T4831838208/H3435134976/rep2 79 righe, 84 s, 2 executor; rep3 77 righe, 82 s, 2 executor; C/T2576351232/H413138944/rep1 57 righe, 59 s, usage max 2457 MiB, dirty max 628 MiB, H2 max 508 MiB, 1 executor; C/T3221225472/H912680550_nonpartito/rep1 295 righe, 301 s, usage max 1437 MiB, H2 0, 59 PID di executor diversi visti (executor che morivano subito).
 
 Conteggio: 356 file LEGGI letti per intero su 356; 95 file DATI catalogati su 95; non letti: nessuno. Nota onesta: i 48 campioni.tsv LEGGI li ho letti riga per riga ma convertiti in MiB e secondi relativi (non i byte originali); per alcuni giri B ho guardato le colonne meminfo e Rss H2 in un passaggio separato (Rss H2 di A/A1/B controllato con programma: sempre 0). I 56 memory.stat.fine: righe base lette per tutti, righe total_* lette per circa i primi 33 (fino a B/T4831838208/H1717567488) e per gli altri controllate con programma (uguali alle righe base).
+
+## Altre voci sull'idea Java (spostate qui il 23/12/2026 da `04-memo-c.md` e `17-calc1.md`)
+
+### `docs/memos/java-12-domande-14-12.md` (287 righe) — LETTO TUTTO
+- Cosa contiene: l'idea Java (fenvix-java: OpenJDK modificata che tiene gli oggetti freddi fuori dal lavoro del GC, così
+  Linux li comprime o li sposta su NVMe) alle 12 domande, con gstack `/office-hours` (lavoro autonomo autorizzato da
+  Mirko con "avvia") e 5 giri di revisore esterno. Solo ricerca, niente esperimenti. Concorrenti (Azul, Oracle,
+  OpenJDK, rightsizing K8s, MEXT/VMware/TMO, Hitachi uCosminexus, ricerca TeraHeap/Clove/FlexHeap), mercato, prova
+  più piccola, coerenza con il passato.
+- Decisioni con data (14/12/2026, Claude, "mia responsabilità"): verdetto "Va avanti, ma con l'angolo cambiato": NameNode
+  non è un mercato ma solo banco di prova; angolo giusto Spark con cache nell'heap su server propri/hosting (cache Java
+  tipo Ehcache vengono dopo). Prova successiva: prova TeraHeap del giro W1 a 0 €, serve sì di Mirko. Nota: il CLAUDE.md
+  del ramo `claude/agenti` dice "Idea attiva: agenti AI"; il memo non cambia l'idea attiva (decide Mirko). Registro notte
+  14/12: Mirko ha detto "Java non serve", la prova TeraHeap resta ferma.
+- Numeri: NameNode LinkedIn 380 GB di heap per 1,1 miliardi di oggetti; cluster 3 volumi, 1,6 miliardi di oggetti
+  (RIPORTATO, J15). Valore RAM liberabile su tutte le NameNode (12 nodi, caso generoso) 6-22 mila $/anno, nostra quota
+  1.900-6.500 $/anno; anche raddoppiando la quota fredda sotto 13 mila $ (12.981 e 8.703) (STIMATO, `J_namenode_valore.*`).
+  Modo 1: ~2,8 TB × 21,3% = 596 GB; modo 2: 55,8 B × 8,1 miliardi = 421 GiB (STIMATO; 55,8 B MISURATO in exp2b).
+  TeraHeap 1,3-4,6× meno DRAM, +21-48% più veloce di G1 a pari DRAM, fino a 73% più veloce di Spark con cache su disco
+  (RIPORTATO, W4002). Spark (MISURATO, `lab/exp3-spark`): off-heap −45% RAM su RDD (−43% DataFrame) ma query 2,1-2,4×
+  più lente e ~2,8× CPU; nostro −24% RDD, −10% DataFrame (stima/calcolo); SoftMaxHeapSize −25% RSS senza rallentare
+  (0,094 s vs 0,103 s); prodotto + SoftMax −48% (STIMATO); 23,7-26,3% RSS liberabile con RDD letti al 10%. Azul 58,5 M$
+  /anno (stima GetLatka, non verificata); Ausgrid licenze −80% (DICHIARATO). Oracle listino −94% sotto 3.000 dipendenti
+  (RIPORTATO). Compact Object Headers −22% heap SPECjbb (RIPORTATO). G1 restituzione a tempo −15-45% (RIPORTATO). RAM
+  45-48% del prezzo istanza cloud (STIMATO, W1). Per 1 TB di RAM executor: on-prem 3,4-22,1 mila $ una tantum, cloud
+  2,5-17,7 mila $/anno, nostra quota 30% 0,8-5,3 mila $/anno (STIMATO, riduzione DRAM ipotesi 17-50%). OVH +28-87%,
+  Hetzner AX102 +149% (RIPORTATO, "prima" da aggregatore). MEXT 3,99 $/GB/anno (una fonte, non verificato). Databricks
+  7 mld $ ricavi annualizzati, >1.000 clienti sopra 1 M$ (DICHIARATO). JEP 546 in JDK 28, uscita 9/3/2027. Tempo
+  prototipo 3-6 mesi, produzione 12+ mesi (STIMATO, non verificato). Revisione: 0/1/4/3, 0/0/5/4, 0/0/2/1, 0/0/1/2,
+  0/0/0/2; ultimo pulito.
+- Domande aperte: ricavi di Azul; prezzo MEXT; quanta parte dei job Spark tiene oggetti nell'heap; tempo/costo per
+  costruire la JVM; se un cliente paga; se TeraHeap con metà DRAM batte G1 (prova proposta); che il prodotto non
+  rallenti; nessuna misura pubblica della quota fredda di una NameNode.
+- Collegamenti: `idee-stile-olix.md`, `confronto-java-pagine.md` (ramo memo-e-laboratorio), `W1-shock-ram.md` (ramo
+  `claude/festive-planck-nqs3n9`), `lab/exp1-pageout/RISULTATI.md`, `lab/exp2b-namenode-20/`, `lab/exp3-spark/README.md`,
+  calcoli `J_namenode_valore.*`, `W1_risparmio_A_v2.*`, fonti J01-J23, W4002, W1032, W1049, W4022, W4023, W4010,
+  W1027, W1029, W1019, U1001, RB001, RB003, RB004, D042, D043.
+
+### `docs/memos/java-red-flag-14-12.md` (166 righe) — LETTO TUTTO
+- Cosa contiene: seguito del memo java-12-domande: "nessuno lo vende" è un red flag? Passo autorizzato da Mirko
+  ("avvia", 14/12 15:59), solo verifiche su carta, non la prova TeraHeap. (a) incassi di chi vende JVM migliori,
+  (b) perché nessuno ha fatto un prodotto da TeraHeap, (c) quota di Spark dove la JVM non si cambia; 4 giri di revisore.
+- Decisioni con data (14/12/2026, Claude): "No, il red flag non uccide l'idea": il bisogno (meno RAM su Java) si vende
+  già (Azul Prime, Terracotta, Hitachi, ScaleOps/CloudBolt), è vuoto solo il metodo. Azul diventa concorrente diretto da
+  battere sui GB; la prova TeraHeap deve confrontarsi anche con Azul Prime; resta ferma fino a un nuovo sì di Mirko.
+  Riga di vendita ristretta a chi "può scegliere la JVM" (EMR, Kubernetes, server propri/hosting).
+- Numeri: Azul Prime "−20% e oltre di costo cloud" (DICHIARATO, K02); con ActiveViam "−50% di costo" (DICHIARATO, J01);
+  azionisti Azul ~340 M$ nel 2020 (RIPORTATO, K01); Thoma Bravo maggioranza dic. 2025 (RIPORTATO); stima 58,5 M$/anno
+  non verificata; Terracotta 55 dipendenti nel 2011, "oltre 100 GB" (RIPORTATO). OVH DDR5 "sei volte" (DICHIARATO);
+  TrendForce +58-63% 2Q26, +13-18% 3Q26 (RIPORTATO, previsioni). Quota Databricks tra le aziende con Spark: modo 1
+  49-62%, modo 2 62-77% (STIMATO, `J_spark_gestito.py/.awk`); fuori Databricks 12-21 mila organizzazioni (modo 1) o
+  ~18 mila domini (modo 2). Shock DDR5 da settembre 2025 (RIPORTATO, W4008). Revisione: 0/2/1/1, 0/1/3/3, 0/0/2/3,
+  0/0/0/0.
+- Domande aperte: ricavi veri di Azul; se una JVM modificata funziona in container Databricks o immagine EMR Serverless;
+  quanto riduce Azul su carichi con molti oggetti freddi; quota Databricks su serverless/ML/Graviton; perché i
+  ricercatori TeraHeap non hanno fondato un'azienda; quota di RAM (non di aziende) fuori da Databricks.
+- Collegamenti: `java-12-domande-14-12.md`, `idee-stile-olix.md` (r.304), `Q5-spark-spesa.md`, `W1-shock-ram.md`, calcoli
+  `J_spark_gestito.*`, fonti K01-K16, J01, J08, J13, J22, W4002, W4008, W1030, W1019, U1001, U1002, D042, D043.
+
+### `docs/ricerca-idee/calcoli/J_namenode_valore.awk` (21 righe) — LETTO TUTTO
+- Cosa contiene: secondo modo per il valore della RAM liberata dalla JVM modificata sulle NameNode Hadoop (idea Java attiva). Indipendente nei prezzi e nel peso per oggetto, NON nella misura dei byte freddi. Usa la nostra misura di laboratorio (lab/exp2b-namenode-20, ramo memo-e-laboratorio, caso Yahoo 8M file): 1.121.310.856 byte freddi su 8 M file + 12 M blocchi + ~84.000 cartelle (IPOTESI).
+- Decisioni con data: nessuna; 2026-12-14.
+- Numeri: 1.121.310.856 byte freddi (MISURATO, lab); 55,8 byte liberabili per oggetto (MISURATO/STIMATO); oggetti contati 8,1e9 (STIMATO: 1,6e9 x 3 + 1,1e9 x 3, observer IPOTESI); 421 GiB liberabili; prezzi AWS on-demand 2,74-2,87 e riservata 1,23-1,32 $/GiB-mese (DICHIARATO, da W1_valore_gb_v2.out).
+- Domande aperte: numero di observer non noto.
+- Collegamenti: J15 (LinkedIn), W1_valore_gb_v2.out (altro ramo), lab/exp2b-namenode-20 README.
+
+### `docs/ricerca-idee/calcoli/J_namenode_valore.out` (4 righe) — LETTO TUTTO
+- Cosa contiene: uscita del modo 1: valore massimo ("caso generoso") della RAM liberabile su tutte le NameNode del cluster Hadoop più grande pubblicato (LinkedIn fine 2020).
+- Decisioni con data: nessuna; 2026-12-14.
+- Numeri (STIMATO): heap totale 2.798 GB, liberabili 596 GB; acquisto una tantum 11.801-25.748 $; noleggio 14.602-21.635 $/anno; nostra quota 30% 4.381-6.491 $/anno; con quota fredda raddoppiata max 12.981 $/anno.
+- Domande aperte: valore molto piccolo anche sul cluster più grande del mondo pubblicato.
+- Collegamenti: J_namenode_valore.py.
+
+### `docs/ricerca-idee/calcoli/J_namenode_valore.py` (16 righe) — LETTO TUTTO
+- Cosa contiene: "Cosa si conta": valore in $ della RAM che la JVM modificata libererebbe su TUTTE le NameNode di LinkedIn; "caso generoso, per vedere il massimo".
+- Decisioni con data: nel file nessuna; dai messaggi di commit del 2026-12-14: dopo il giro 1 del revisore esterno il calcolo passa a "NameNode su tutto il cluster" e viene aggiunto il secondo modo "con prezzi indipendenti" (il .awk); dopo il giro 4 "raddoppio della quota nei programmi" (riga "quota fredda raddoppiata"). Chi ha deciso: revisore esterno chiede, Claude corregge.
+- Numeri: heap 380 GB per 1,1e9 oggetti, cluster 1,6e9 oggetti in 3 volumi, satellite della stessa dimensione (RIPORTATO, J15 r.28/42/66); 3 nodi per volume (IPOTESI); quota liberabile 21,3% (MISURATO, lab/exp2b caso Yahoo, applicata all'heap come approssimazione); noleggio Hetzner 24,5-36,3 $/GB-anno, acquisto 19,8-43,2 $/GB (STIMATO, W1_valore_gb_v2.out ramo festive).
+- Domande aperte: observer per volume non dichiarati da LinkedIn.
+- Collegamenti: J15, lab/exp2b, W1_valore_gb_v2.out.
+
+### `docs/ricerca-idee/calcoli/J_namenode_valore_awk.out` (5 righe) — LETTO TUTTO
+- Cosa contiene: uscita del modo 2.
+- Decisioni con data: nessuna; 2026-12-14.
+- Numeri (STIMATO): 55,8 byte per oggetto; 8,10e9 oggetti; 421 GiB liberabili (contro 596 GB del modo 1); AWS on-demand 13.848-14.505 $/anno; riservata 6.217-6.671 $/anno; nostra quota 30% 1.865-4.352 $/anno; raddoppiata max 8.703 $/anno.
+- Domande aperte: i due modi danno lo stesso ordine di grandezza (migliaia di $/anno), non lo stesso numero.
+- Collegamenti: J_namenode_valore.awk.
+
+### `docs/ricerca-idee/calcoli/J_spark_gestito.awk` (9 righe) — LETTO TUTTO
+- Cosa contiene: secondo modo, nessun ingresso in comune: classifica "Big Data Analytics" di 6sense (K13): Databricks 30.374 domini, Azure Databricks 29.711, Hadoop 12.174, Spark SQL 6.155.
+- Decisioni con data: nessuna; 2026-12-14.
+- Numeri: domini (RIPORTATO, 6sense); limiti: domini non RAM, sovrapposti.
+- Domande aperte: nessuna.
+- Collegamenti: K13.
+
+### `docs/ricerca-idee/calcoli/J_spark_gestito.out` (2 righe) — LETTO TUTTO
+- Cosa contiene: uscita modo 1: quota Databricks fra le organizzazioni Spark.
+- Decisioni con data: nessuna; 2026-12-14.
+- Numeri (STIMATO): Databricks 49-62% del totale contato; fuori da Databricks 12.392-21.138 organizzazioni (con doppioni).
+- Domande aperte: unità diverse e sovrapposte, "solo un ordine di grandezza".
+- Collegamenti: J_spark_gestito.py.
+
+### `docs/ricerca-idee/calcoli/J_spark_gestito.py` (11 righe) — LETTO TUTTO
+- Cosa contiene: quale parte di chi usa Spark sta su Databricks (dove cambiare la JVM è più difficile: solo con container personalizzati, non su serverless/ML/Graviton) e quale su piattaforme dove la JVM si cambia (EMR via JAVA_HOME, Dataproc, Cloudera/Kubernetes).
+- Decisioni con data: nessuna; 2026-12-14.
+- Numeri: Databricks >20.000 organizzazioni (DICHIARATO, Q5024); EMR 3.525-9.813, Dataproc 190-2.648, Cloudera 8.677 domini (RIPORTATO, Enlyft/Sumble/6sense).
+- Domande aperte: sovrapposizioni.
+- Collegamenti: Q5-spark-spesa.md (ramo festive-planck-nqs3n9, r.101-108), Q5024.
+
+### `docs/ricerca-idee/calcoli/J_spark_gestito_awk.out` (2 righe) — LETTO TUTTO
+- Cosa contiene: uscita modo 2.
+- Decisioni con data: nessuna; 2026-12-14.
+- Numeri (STIMATO): quota Databricks 62-77%; 18.329 domini Hadoop + Spark SQL fuori da Databricks.
+- Domande aperte: nessuna.
+- Collegamenti: J_spark_gestito.awk.
+
+## Fonti web dell'idea Java (spostate qui il 23/12/2026 da `fonti-agenti.md`)
+
+- `docs/ricerca-idee/fonti/D042-scaleops-java.txt` | 6985 B | 194 righe | https://scaleops.com/blog/introducing-java-resource-management/ | 2026-12-13 19:09 UTC | Smarter JVM Resource Management on Kubernetes / ScaleOps | citato da: docs/memos/copia-prodotto-angolo-14-12.md, docs/memos/java-12-domande-14-12.md, docs/memos/java-red-flag-14-12.md, docs/memos/piattaforma-costi-alla-bumble.md (+4)
+- `docs/ricerca-idee/fonti/D043-stormforge-java.txt` | 6279 B | 212 righe | https://www.cloudbolt.io/solution-guides/java-heap-optimization/ | 2026-12-13 19:09 UTC | Java Heap Optimization / CloudBolt | citato da: docs/memos/copia-prodotto-angolo-14-12.md, docs/memos/java-12-domande-14-12.md, docs/memos/java-red-flag-14-12.md, docs/ricerca-idee/temi/D-risparmio-percentuale.md (+2)
+- `docs/ricerca-idee/fonti/java-12-domande/J01-azul-fy26.txt` | 8344 B | 78 righe | - | - | Azul Delivers Strong FY26 Momentum Fueled by Java Platform Innovation, Channel Expansion and a Growing Enterpr | citato da: docs/memos/java-12-domande-14-12.md, docs/memos/java-red-flag-14-12.md
+- `docs/ricerca-idee/fonti/java-12-domande/J02-jep546.txt` | 4833 B | 119 righe | - | - | JEP 546 Lets ZGC Size its Own Heap in JDK 28, behind an Opt-In Flag - InfoQ | citato da: docs/memos/java-12-domande-14-12.md
+- `docs/ricerca-idee/fonti/java-12-domande/J03-jep-g1-ahs.txt` | 13936 B | 241 righe | - | - | JEP draft: Automatic Heap Sizing for G1 | citato da: docs/memos/java-12-domande-14-12.md
+- `docs/ricerca-idee/fonti/java-12-domande/J04-jep545.txt` | 7412 B | 161 righe | - | - | JEP 545 Moves ZGC Memory Preparation off the Startup Path in JDK 28 - InfoQ | citato da: docs/memos/java-12-domande-14-12.md
+- `docs/ricerca-idee/fonti/java-12-domande/J05-g1-idle-uncommit.txt` | 10224 B | 292 righe | - | - | JEP draft: G1: Time-Based Heap Uncommit During Idle Periods | citato da: docs/memos/java-12-domande-14-12.md
+- `docs/ricerca-idee/fonti/java-12-domande/J06-clove.txt` | 87421 B | 1753 righe | - | - | Clove: Object-Level CXL Memory Management in Managed Runtimes | citato da: docs/memos/java-12-domande-14-12.md
+- `docs/ricerca-idee/fonti/java-12-domande/J08-infotech-oracle.txt` | 2169 B | 75 righe | - | - | Oracle Cut the Java Price and Sharpened the Audit in the Same Quarter / Infotech | citato da: docs/memos/java-12-domande-14-12.md, docs/memos/java-red-flag-14-12.md
+- `docs/ricerca-idee/fonti/java-12-domande/J10-thoma-azul.txt` | 7054 B | 48 righe | - | - | Azul Announces Strategic Investment from Thoma Bravo / Thoma Bravo | citato da: docs/memos/java-12-domande-14-12.md
+- `docs/ricerca-idee/fonti/java-12-domande/J11-itbrief-azul.txt` | 4843 B | 64 righe | - | - | Thoma Bravo backs Azul to accelerate global Java platform growth | citato da: docs/memos/java-12-domande-14-12.md
+- `docs/ricerca-idee/fonti/java-12-domande/J13-latka-azul.txt` | 1802 B | 91 righe | - | - | Azul Revenue 2025: $58.5M Est. | citato da: docs/memos/java-12-domande-14-12.md, docs/memos/java-red-flag-14-12.md
+- `docs/ricerca-idee/fonti/java-12-domande/J15-linkedin-exabyte.txt` | 36080 B | 230 righe | - | - | The exabyte club: LinkedIn’s journey of scaling the Hadoop Distributed File System | citato da: docs/memos/java-12-domande-14-12.md, docs/ricerca-idee/calcoli/J_namenode_valore.awk, docs/ricerca-idee/calcoli/J_namenode_valore.py
+- `docs/ricerca-idee/fonti/java-12-domande/J16-cloudera-fy26.txt` | 6833 B | 74 righe | - | - | Cloudera rides hybrid AI surge with strong FY26 gains | citato da: docs/memos/java-12-domande-14-12.md
+- `docs/ricerca-idee/fonti/java-12-domande/J19-obase.txt` | 93020 B | 3927 righe | - | - | OBASE: Object-Based Address-Space Engineering to Improve Memory Tiering | citato da: docs/memos/java-12-domande-14-12.md
+- `docs/ricerca-idee/fonti/java-12-domande/J21-jep439.txt` | 28933 B | 373 righe | - | - | JEP 439: Generational ZGC | citato da: docs/memos/java-12-domande-14-12.md
+- `docs/ricerca-idee/fonti/java-12-domande/J22-hitachi-HJ080201.txt` | 11819 B | 161 righe | - | - | 7.2.2 Mechanism of suppressing Full GC by using the Explicit Memory Management functionality : Expansion Guide | citato da: docs/memos/java-12-domande-14-12.md, docs/memos/java-red-flag-14-12.md
+- `docs/ricerca-idee/fonti/java-12-domande/J22-hitachi-HJ080214.txt` | 7781 B | 111 righe | - | - | 7.6.5 Moving the objects from the Java heap to the Explicit memory block based on a reference relation : Expan | citato da: docs/memos/java-12-domande-14-12.md, docs/memos/java-red-flag-14-12.md
+- `docs/ricerca-idee/fonti/java-12-domande/J23-ehcache-tiering.txt` | 15941 B | 416 righe | - | - | Ehcache Tiering Options | citato da: docs/memos/java-12-domande-14-12.md
+- `docs/ricerca-idee/fonti/java-red-flag/K01-wiki-azul.txt` | 10519 B | 466 righe | - | - | Azul Systems - Wikipedia | citato da: docs/memos/java-red-flag-14-12.md
+- `docs/ricerca-idee/fonti/java-red-flag/K02-aisoftware-azul.txt` | 19865 B | 161 righe | - | - | Azul - The AI & Software Report | citato da: docs/memos/java-red-flag-14-12.md
+- `docs/ricerca-idee/fonti/java-red-flag/K03-azul-close-tb.txt` | 5939 B | 51 righe | - | - | Azul Closes Strategic Investment from Thoma Bravo - Azul / Better Java Performance, Superior Java Support | citato da: docs/memos/java-red-flag-14-12.md
+- `docs/ricerca-idee/fonti/java-red-flag/K04-reg-sag-terracotta.txt` | 7966 B | 119 righe | - | - | Software AG chomps Terracotta | citato da: docs/memos/java-red-flag-14-12.md
+- `docs/ricerca-idee/fonti/java-red-flag/K05-infoq-bigmemory.txt` | 6647 B | 94 righe | - | - | Terracotta's BigMemory Aiming to Eliminate Garbage Collection for Java Caches - InfoQ | citato da: docs/memos/java-red-flag-14-12.md
+- `docs/ricerca-idee/fonti/java-red-flag/K06-emr-jvm.txt` | 11434 B | 395 righe | - | - | Configure applications to use a specific Java Virtual Machine - Amazon EMR | citato da: docs/memos/java-red-flag-14-12.md
+- `docs/ricerca-idee/fonti/java-red-flag/K07-emr-serverless-java.txt` | 2667 B | 81 righe | - | - | Using Java 17 with Amazon EMR Serverless - Amazon EMR | citato da: docs/memos/java-red-flag-14-12.md
+- `docs/ricerca-idee/fonti/java-red-flag/K10-kolokasis-cv.txt` | 10373 B | 374 righe | - | - | Iacovos G. Kolokasis | citato da: docs/memos/java-red-flag-14-12.md
+- `docs/ricerca-idee/fonti/java-red-flag/K11-dbx-rt18.txt` | 108948 B | 6302 righe | - | - | Databricks Runtime 18.0 (EoS) / Databricks on AWS | citato da: docs/memos/java-red-flag-14-12.md
+- `docs/ricerca-idee/fonti/java-red-flag/K12-dbx-custom-containers.txt` | 15672 B | 281 righe | - | - | --- | citato da: docs/memos/java-red-flag-14-12.md
+- `docs/ricerca-idee/fonti/java-red-flag/K13-6sense-databricks.txt` | 7350 B | 340 righe | - | - | Databricks - Market Share, Competitor Insights in Big Data Analytics | citato da: docs/memos/java-red-flag-14-12.md, docs/ricerca-idee/calcoli/J_spark_gestito.awk
+- `docs/ricerca-idee/fonti/java-red-flag/K14-6sense-azure-dbx.txt` | 7896 B | 340 righe | - | - | Azure Databricks - Market Share, Competitor Insights in Big Data Analytics | citato da: docs/memos/java-red-flag-14-12.md
+- `docs/ricerca-idee/fonti/java-red-flag/K15-dbx-serverless-limits.txt` | 11234 B | 352 righe | - | - | Serverless compute limitations / Databricks on AWS | citato da: docs/memos/java-red-flag-14-12.md
+- `docs/ricerca-idee/fonti/java-red-flag/K16-emr-serverless-custom-image.txt` | 10965 B | 371 righe | - | - | Customizing an EMR Serverless image - Amazon EMR | citato da: docs/memos/java-red-flag-14-12.md, lab/exp9-densita-vera/PIANO.md

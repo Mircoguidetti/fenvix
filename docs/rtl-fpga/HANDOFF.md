@@ -6,9 +6,9 @@
 > crediti gratuiti (per esempio AWS Activate per startup) e altre offerte gratuite di FPGA.
 
 Per chi riprende il lavoro in un progetto nuovo, da zero. Leggi tutto questo file, poi `CLAUDE.md` alla radice del
-repo (regole del fondatore, valgono sempre), poi `docs/rtl-fpga/PIANO.md`.
+repo (regole del fondatore, valgono sempre), poi `docs/rtl-fpga/PIANO-v4.md`.
 
-## Cosa ha verificato / cosa NON ha verificato
+## Cosa ha verificato / cosa NON ha verificato (al 14/12; dopo vale `PIANO-v4.md`)
 
 - **Verificato:** tutto quello che è nel memo `docs/memos/rtl-fpga-verifica-14-12.md` (5 giri di revisore esterno)
   e nel piano (3 giri, l'ultimo pulito): numeri degli articoli, prezzi AWS dal listino, conti rifatti in due modi.
@@ -33,7 +33,7 @@ divide su centinaia o migliaia di piccoli processori che lavorano insieme, dentr
 Ricerca di riferimento: Manticore (EPFL, 225 core su FPGA), Parendi (EPFL, 5.888 core su IPU Graphcore), WaferSim
 (Toronto, Cerebras, solo simulato).
 
-## 3. Cosa sappiamo (dal memo di verifica)
+## 3. Cosa sappiamo (dal memo di verifica del 14/12; numeri di oggi in `PIANO-v4.md`)
 
 - Sui SoC Rocket grandi, Parendi va 85× un core Verilator e 4,13× il miglior Verilator multithread (lr10), e in una
   regressione costa 0,52 volte la CPU. Limite: test solo in Verilog, senza DPI.
@@ -45,7 +45,7 @@ Ricerca di riferimento: Manticore (EPFL, 225 core su FPGA), Parendi (EPFL, 5.888
 - Concorrenti: VeriFire (SilverLining EDA, emulazione su FPGA AWS come servizio), FireSim (gratis), GEM/Jacquard su
   GPU (gratis, 5-40× dichiarati), i tre grandi.
 
-## 4. Il piano (dettagli in `PIANO.md`)
+## 4. Il piano del 14/12 (superato, dettagli in `PIANO.md`: vale `PIANO-v4.md`)
 
 | Fase | Cosa | Durata | Costo AWS |
 |---|---|---|---|
@@ -58,7 +58,7 @@ Ricerca di riferimento: Manticore (EPFL, 225 core su FPGA), Parendi (EPFL, 5.888
 
 Totale circa 5-6 mesi e circa 1.185 $, solo nelle fasi 3-6, meno i crediti gratuiti. Soglie di stop in fase 1, 2, 3 e 4 (in `PIANO.md`).
 
-## 5. Stato e prossimo passo
+## 5. Stato e prossimo passo al 14/12 (superati: vale `PIANO-v4.md`)
 
 - **Fatto:** verifica (memo), piano, revisioni gstack (`docs/memos/rtl-fpga-verifica-14-12-revisione-ceo.md`,
   `docs/rtl-fpga/PIANO-revisione.md`).
@@ -79,3 +79,30 @@ Le regole sono in `CLAUDE.md` e valgono sempre. In breve:
 - mai ritirare un'idea senza dati verificati; un risultato vicino alla soglia è buono e si propone come arrivarci;
 - comportarsi da CEO: dire quando non si è d'accordo, con i dati;
 - Mirko parla con i clienti solo con il prodotto in mano: niente contatti esterni.
+
+Copiato parola per parola il 23/12/2026 dalla sezione 6 di `docs/handoff.md`, tolto dal ramo (i file che cita si leggono
+al commit `1060073e`). "Le regole nuove stanno qui" vuol dire: in questa sezione.
+
+- Cose che Mirko ha chiesto il 12 dicembre:
+  - spiegazioni semplici, con i nomi chiari delle cose (language server, sandbox, MEXT);
+  - niente tono "positivo all'inizio e in ginocchio alla fine": la difficoltà fa parte del lavoro, non è un limite;
+  - lavori lunghi (come questo passaggio di consegne) si fanno con gstack, non a mano.
+- Cose che Mirko ha chiesto la sera del 12 dicembre (con molta forza: per lui sono regole, non preferenze):
+  - **Mai ritirarsi.** Prima di mollare qualsiasi cosa, chiedersi: "ho davvero finito tutte le strade, o sto prendendo
+    la via facile?". Si molla solo quando non c'è più niente da provare, e lo si mostra con i dati.
+  - **Una prova non basta per chiudere niente.** Il 12 dicembre Claude stava per lasciare gli agenti dopo una sola
+    prova della "pulizia" (garbage collector, solo su Node, memo `docs/memos/agenti-pulizia-runtime.md`). Mirko l'ha
+    chiamata "la via più facile". Più strade, più ambienti, poi si decide.
+  - **Non dargli ragione senza verificare.** Mirko si definisce incompetente: anche quando insiste o si arrabbia, quello
+    che dice si controlla con codice, misure o fonti prima di accettarlo. "Hai ragione" solo con il dato in mano.
+  - **Un risultato "wow" dopo poche misure va sospettato.** I risultati seri richiedono mesi. Ogni risultato grande va
+    presentato con l'elenco concreto di cosa potrebbe essere sbagliato.
+  - **I concorrenti sono un buon segno.** Vuole un mercato già validato e un modo diverso, più furbo, di fare la stessa
+    cosa (il suo esempio: Olix rispetto a Nvidia). Un campo vuoto lo insospettisce.
+  - **Non vuole idee legate a un solo linguaggio di programmazione.** Preferisce metodi che valgano per tutti i
+    programmi e si possano allargare.
+  - **Non girare in tondo e non fare troppe domande.** Portare una direzione decisa e spingerla fino in fondo. Quando dà
+    un mandato preciso ("trova il modo diverso"), si lavora fino alla risposta con i numeri, dando aggiornamenti brevi.
+    Il mandato vale per il lavoro che ha chiesto; un passo nuovo (come la prova 1) vuole comunque il suo "sì".
+  - **Non proporre di scrivere regole in CLAUDE.md al posto di lavorare.** Le regole nuove stanno qui.
+  - Spiegazioni con esempi semplici (la "cantina" per la memoria spostata su disco) e nomi chiari dei concorrenti.
