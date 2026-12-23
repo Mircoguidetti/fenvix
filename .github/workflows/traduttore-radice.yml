@@ -1,0 +1,39 @@
+# Raccolte di test Verilog di altri contro Verilator (docs/rtl-fpga/traduttore-radice/PIANO.md, sezioni 5.4 e 6).
+# Parte solo quando cambia lab/rtl-fpga/traduttore-radice/github/corsa.txt o parti.json sul ramo claude/agenti.
+name: traduttore-radice
+on:
+  push:
+    branches: [claude/agenti]
+    paths:
+      - lab/rtl-fpga/traduttore-radice/github/corsa.txt
+      - lab/rtl-fpga/traduttore-radice/github/parti.json
+permissions:
+  contents: read
+concurrency:
+  group: traduttore-radice
+  cancel-in-progress: true
+jobs:
+  parti:
+    runs-on: ubuntu-24.04
+    outputs:
+      elenco: ${{ steps.p.outputs.elenco }}
+      quante: ${{ steps.p.outputs.quante }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          n=$(cat lab/rtl-fpga/traduttore-radice/github/parti.json)
+          echo "quante=$n" >> "$GITHUB_OUTPUT"
+          echo "elenco=$(python3 -c "import json;print(json.dumps(list(range($n))))")" >> "$GITHUB_OUTPUT"
+  corsa:
+    needs: parti
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: ${{ fromJSON(needs.parti.outputs.elenco) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q autoconf bison
+      - run: bash lab/rtl-fpga/traduttore-radice/github/corri.sh ${{ matrix.parte }} ${{ needs.parti.outputs.quante }}
