@@ -113,10 +113,11 @@ class Rt:
         self.r, self.strada = C.c_void_p(), strada
         e = L.fnxrt_apri(C.byref(self.r), programma.encode(), C.byref(strada) if strada else None)
         if e:
-            testo = L.fnxrt_errore(self.r).decode(errors='replace')
+            x = Errore(e, L.fnxrt_errore(self.r).decode(errors='replace'))
+            x.avvisi = L.fnxrt_avvisi(self.r).decode(errors='replace') if self.r else ''
             L.fnxrt_chiudi(self.r)
             self.r = None
-            raise Errore(e, testo)
+            raise x
         self.info = []
         for h in range(L.fnxrt_quanti(self.r)):
             i = Info()

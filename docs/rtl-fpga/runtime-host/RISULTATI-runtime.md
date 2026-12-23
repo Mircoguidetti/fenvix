@@ -20,7 +20,7 @@ Etichette: MISURATO (qui), STIMATO, RIPORTATO (dai revisori).
 | Corse ai confini (N, condizioni, pezzi, 2^32, 2^64) | 2.940 | giuste |
 | Errori del banco a ogni ciclo, 3 corse per caso | 1.760 | giusti |
 | Strada che fallisce alla chiamata n / memoria che finisce alla richiesta n | 151 / 172 | errore giusto, e dopo si riparte |
-| Strada che non rispetta le regole / programmi buoni e rotti / file di fotografia rovinati | 17 / 183 / 496 | accettati o rifiutati come si deve |
+| Strada che non rispetta le regole / programmi buoni e rotti / file di fotografia rovinati | 17 / 185 / 521 | accettati o rifiutati come si deve |
 
 Tutto insieme: 24 s; con AddressSanitizer e UBSan 117 s. Alla fine di ogni prova la memoria presa è stata resa tutta. Righe provate (gcov): tutte, 1.397 su 1.397.
 

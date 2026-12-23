@@ -34,6 +34,8 @@ MIRATI = [
     ('stato.c', 'for (uint32_t c = 0; c < x->copie; c++)', 'for (uint32_t c = 1; c < x->copie; c++)'),
     ('stato.c', 'rt->s.fuori && q < x->np', 'rt->s.fuori && q < 1'),
     ('stato.c', 'u ? rt->j - 1 : rt->j)', 'rt->j)'),
+    ('stato.c', 'f->j = rt->j;', 'f->j = (uint32_t)rt->j;'),
+    ('derivati.c', 'for (uint32_t k = z->nargs; k--;) {', 'for (uint32_t k = z->nargs < 8 ? z->nargs : 8; k--;) {'),
     ('stato.c', 'f->errore = rt->coda.errore == FNXRT_EBANCO', 'f->errore = 0'),
     ('stato.c', '(rt->gruppo[l->x[z].a - l->x[i].a] & 0xffff)', 'rt->gruppo[l->x[z].a - l->x[i].a]'),
     ('derivati.c', 'confronta(ind, parole32(x->ind.w), &m->voci, 1) < 0', 'ind[0] < m->voci'),
@@ -104,6 +106,11 @@ def scegli(file, giro):
             yield file, i, riga, c, righe
 
 
+def quale(righe, i):
+    """'1' per la prima riga scritta così nel file, '2' per la seconda..."""
+    return str(sum(x.strip() == righe[i].strip() for x in righe[:i + 1]))
+
+
 def mirati():
     for file, da, a in MIRATI:
         with open(os.path.join(CASA, 'src', file), encoding='utf-8') as f:
@@ -167,7 +174,7 @@ def main():
     noti = set()
     if os.path.exists(NOTI):
         with open(NOTI, encoding='utf-8') as f:
-            noti = {tuple(r.rstrip('\n').split('\t')[:3]) for r in f if '\t' in r}
+            noti = {tuple(r.rstrip('\n').split('\t')[:4]) for r in f if '\t' in r}
     inizio, conta, male = time.time(), {}, 0
     with tempfile.TemporaryDirectory() as t:
         interi = {}
@@ -185,11 +192,11 @@ def main():
             if any(s.result()[0] != 'NON PRESO' for s in sani):
                 sys.exit('le prove non passano sulla libreria senza guasti')
             for (file, i, riga, _c, _r), (esito, rotta) in zip(tutti, e.map(lambda x: prova(*x, interi['normali'], interi['asan'], asan), tutti)):
-                noto = esito == 'NON PRESO' and (file, riga.strip(), rotta.strip()) in noti
+                noto = esito == 'NON PRESO' and (file, quale(_r, i), riga.strip(), rotta.strip()) in noti
                 conta['noto' if noto else esito] = conta.get('noto' if noto else esito, 0) + 1
                 if esito == 'NON PRESO' and not noto:
                     male += 1
-                    print(f'NON PRESO {file}:{i + 1}\n    era  {riga.strip()}\n    ora  {rotta.strip()}', flush=True)
+                    print(f'NON PRESO {file}:{i + 1} ({quale(_r, i)})\n    era  {riga.strip()}\n    ora  {rotta.strip()}', flush=True)
     print(f'giro {a.giro}, parte {a.parte}: {conta} in {time.time() - inizio:.0f} s')
     sys.exit(male > 0)
 

@@ -203,3 +203,4 @@ Sul codice (`review` completa con `--all-specialists`):
 | Giro | gstack `review` | Revisore esterno | Dopo |
 | --- | --- | --- | --- |
 | 1 | 0 / 0 / 2 / 7 PULITO | 0 / 0 / 1 / 4 PULITO | corretti tutti (`gstack/08`); ci sono medi, quindi si rifà il giro |
+| 2 | 0 / 0 / 0 / 3 PULITO | 0 / 0 / 1 / 4 PULITO | corretti tutti (`gstack/09`); c'è un medio, quindi si rifà il giro |

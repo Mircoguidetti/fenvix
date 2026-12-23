@@ -23,7 +23,7 @@ sys.path.insert(0, QUI)
 
 
 # ---------------------------------------------------------------------------------------------- JSON e sha256
-def prova_json(a, b):
+def prova_json(da, a):
     import lib
     V = C.c_void_p
 
@@ -98,9 +98,23 @@ def prova_json(a, b):
     for t in prove:
         for dopo in b'"', b'5', b'e', b'+', b':', b']', b'}', b'\x80', b'\0':
             assert nostro(t, dopo) == di_python(t), f'JSON {t[:60]!r}: {nostro(t, dopo)} invece di {di_python(t)}'
+    # testi rotti oltre i primi 16 byte, che Python tiene in un posto suo: qui AddressSanitizer vede chi legge o scrive fuori
+    for t, dopo in (b'"' + b'a' * 40 + b'\xe2', b'\x80'), (b'"' + b'a' * 40, b'5'), (b'[' + b'0,' * 255 + b'x]', b'"'), (b'[' * 20 + b'"' + b'\\u12', b'5'):
+        assert nostro(t, dopo) is None is di_python(t), t
+    # la memoria che finisce alla richiesta n, dalla prima
+    for t in b'5', b'"a"', b'null', b'[]', b'{"a":[1,"b"],"c":0}', b'[' + b'0,' * 600 + b'0]':
+        n = 1
+        while n:
+            b, d, err = C.create_string_buffer(t, len(t) + 1), Doc(), C.create_string_buffer(256)
+            lib.memoria.value = n
+            e = leggi(C.byref(d), b, len(t), err, 256)
+            preso, lib.memoria.value = lib.memoria.value == 0, 0
+            lib.L.fnx_json_libera(C.byref(d))
+            assert e == (2 if preso else 0), f'{t[:20]}, richiesta {n}: {e}'
+            n = n + 1 if preso else 0
     assert nostro(b'[' * 101 + b']' * 101) is None and nostro(b'[' * 100000) is None, 'troppi livelli'
     buoni = 0
-    for seme in range(a, b):
+    for seme in range(da, a):
         r = random.Random(seme)
 
         def caso(fondo):
@@ -130,7 +144,7 @@ def prova_json(a, b):
             x = bytes(x)
             assert nostro(x, bytes([r.choice(b'"5e+:]}\x80\\,.')])) == di_python(x), f'JSON {x!r}: {nostro(x)} invece di {di_python(x)}'
             buoni += di_python(x) is not None
-    return f'{(b - a) * 21} testi, {buoni} ancora giusti dopo la rottura'
+    return f'{(a - da) * 21} testi, {buoni} ancora giusti dopo la rottura'
 
 
 def prova_sha256():
@@ -352,6 +366,16 @@ def prova_confini():
                     p.corri(7, modo, 0)
                     p.uguale()
                     corse += 1
+                stato, file = p.rif.foto(), os.path.join(t, 'oltre')
+                f = p.rt.fotografa()
+                assert lib.L.fnxrt_foto_ciclo(f) == p.rif.j
+                p.rt.salva(f, file)
+                p.corri(2, 1, 0)
+                p.rt.ripristina(z := p.rt.foto_da(file))
+                p.rif.rimetti(stato)
+                p.uguale()
+                lib.L.fnxrt_foto_libera(f)
+                lib.L.fnxrt_foto_libera(z)
             assert p.rt.corri(20)[0] == lib.EARGOMENTI, 'il ciclo passa 2^64'
             p.chiudi()
     return f'{corse} corse'
@@ -504,6 +528,19 @@ def prova_file_foto():
             male(d[:i] + bytes([d[i] ^ 1 << r.randrange(8)]) + d[i + 1:])
             male(d[:i])
             n += 2
+        testa, parole = 60, list(struct.unpack(f'<{(len(d) - 92) // 4}I', d[60:-32]))
+        larghi = [x['w'] for x in p.c.registri.values()] + [x['w'] for x in p.c.uscite.values()] + [x['w'] for x in p.c.memorie.values() for _ in range(x['profondita'])]
+        larghi += list(p.c.ingressi.values()) * p.rt.in_coda()
+        i = 0
+        for w in larghi:                        # un bit sopra la larghezza, con lo sha256 rifatto
+            i += lib.parole(w)
+            if w % 32:
+                y = list(parole)
+                y[i - 1] |= 1 << w % 32
+                x = d[:testa] + struct.pack(f'<{len(y)}I', *y)
+                male(x + hashlib.sha256(x).digest())
+                n += 1
+        assert i == len(parole) and p.rt.in_coda()
         male(d + b'\0')
         male(d + b'\0' * 4)
         p.deve(EFILE, lambda: p.rt.foto_da(os.path.join(t, 'non', 'c')))
@@ -827,6 +864,7 @@ def prova_memoria():
                     n = 0
                 except lib.Errore as e:
                     assert e.codice == EMEMORIA and e.testo == "memoria dell'host finita", e
+                    assert e.avvisi in ('', 'avviso'), f'avvisi mai scritti: {e.avvisi!r}'
                     n += 1
                     casi += 1
                 lib.memoria.value = 0
@@ -1122,6 +1160,15 @@ def prova_programmi():
         # nomi lunghi: i testi li dicono interi
         lungo = 'modulo/' * 40
         cambia(f'{lungo}x: sta in {lungo}y, che', (['pacchi', lungo + 'x'], dict(registro=lungo + 'y', bit=0, w=1)))
+        cambia('n' * 300, (['registri', 'n' * 5000], dict(w=0, padrone=[], copie=[])))
+        # un file che dà meno byte di quanti ne dichiara
+        corto = '/sys/kernel/mm/transparent_hugepage/enabled'
+        if os.path.exists(corto):
+            finta.scrivi_file(nome, buono(), (1, 2, 3))
+            os.remove(nome + '.fnxp.bin')
+            os.symlink(corto, nome + '.fnxp.bin')
+            prova(None, EFILE, 'non si legge fino in fondo')
+            os.remove(nome + '.fnxp.bin')
         # una cartella al posto di un file
         os.remove(nome + '.fnxp.json')
         os.mkdir(nome + '.fnxp.json')

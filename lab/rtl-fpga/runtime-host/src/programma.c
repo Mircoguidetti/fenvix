@@ -639,12 +639,12 @@ static int apri(fnxrt *rt, const char *programma) {
   }
   s = rt->s.avvisi ? rt->s.avvisi(rt->s.x) : NULL;
   rt->avvisi = malloc((s ? strlen(s) : 0) + 1);
+  if (rt->avvisi) strcpy(rt->avvisi, s ? s : "");
   rt->gruppo = malloc(4 * NEL_GRUPPO);
   rt->toccato = calloc((size_t)rt->nreg + 1, sizeof *rt->toccato);
   rt->fermi = calloc(rt->nbing + 1, sizeof *rt->fermi);
   rt->ultimo = calloc(rt->nbing + 1, sizeof *rt->ultimo);
   if (!rt->avvisi || !rt->gruppo || !rt->toccato || !rt->fermi || !rt->ultimo) return fnx_memoria(rt);
-  strcpy(rt->avvisi, s ? s : "");
   return 0;
 }
 

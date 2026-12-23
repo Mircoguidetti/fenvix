@@ -118,7 +118,7 @@ typedef struct fnxrt_foto fnxrt_foto;
 int fnxrt_fotografa(fnxrt *rt, fnxrt_foto **foto);
 int fnxrt_ripristina(fnxrt *rt, const fnxrt_foto *foto);                           /* in condizione buona o da rimettere */
 uint64_t fnxrt_foto_ciclo(const fnxrt_foto *foto);
-int fnxrt_foto_salva(fnxrt *rt, const fnxrt_foto *foto, const char *file);         /* in ogni condizione, ma non dal banco */
+int fnxrt_foto_salva(fnxrt *rt, const fnxrt_foto *foto, const char *file);         /* in ogni condizione, ma non dal banco. Passa da `file`.tmp */
 int fnxrt_foto_leggi(fnxrt *rt, const char *file, fnxrt_foto **foto);              /* come sopra */
 void fnxrt_foto_libera(fnxrt_foto *foto);
 

@@ -377,6 +377,21 @@ int fnxrt_foto_salva(fnxrt *rt, const fnxrt_foto *f, const char *file) {
   return bene ? FNXRT_OK : fnx_errore(rt, FNXRT_EFILE, "%.400s: non si scrive", file);
 }
 
+/* ogni valore sta nella sua larghezza? Lo sha256 non lo dice, se il file l'ha scritto un altro programma */
+static int foto_sana(const fnxrt *rt, const fnxrt_foto *f) {
+  for (uint32_t i = 0; i < rt->nreg; i++)
+    if (troppo_largo(f->v + rt->reg[i].off, rt->reg[i].w)) return 0;
+  for (uint32_t i = 0; i < rt->nusc; i++)
+    if (troppo_largo(f->v + rt->usc[i].off, rt->usc[i].w)) return 0;
+  for (uint32_t i = 0; i < rt->nmem; i++)
+    for (uint32_t z = 0; z < rt->mem[i].voci; z++)
+      if (troppo_largo(f->v + rt->mem[i].off + (size_t)z * parole32(rt->mem[i].w), rt->mem[i].w)) return 0;
+  for (size_t g = 0; g < f->ncoda; g++)
+    for (uint32_t i = 0; i < rt->ning; i++)
+      if (troppo_largo(f->v + f->nstato + g * f->ngruppo + rt->ing[i].banco, rt->ing[i].w)) return 0;
+  return 1;
+}
+
 int fnxrt_foto_leggi(fnxrt *rt, const char *file, fnxrt_foto **out) {
   struct sha256 h;
   uint8_t t[4096], fine[32], *p;
@@ -415,6 +430,7 @@ int fnxrt_foto_leggi(fnxrt *rt, const char *file, fnxrt_foto **out) {
       fnx_sha256_finisci(&h, fine);
       if (memcmp(t, fine, 32)) e = fnx_errore(rt, FNXRT_EFILE, "%.400s: fotografia rovinata", file);
       for (size_t k = 0; k < m; k++) f->v[k] = (uint32_t)prendi(p + 4 * k, 4);
+      if (!e && !foto_sana(rt, f)) e = fnx_errore(rt, FNXRT_EFILE, "%.400s: ha bit accesi sopra una larghezza", file);
     }
   }
   if (i) fclose(i);
