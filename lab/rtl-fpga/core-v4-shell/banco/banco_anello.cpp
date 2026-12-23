@@ -17,23 +17,26 @@ int main(int argc, char **argv) {
     std::deque<Riga> righe;                       // attese in uscita
     std::deque<int> crediti;                      // dalla macchina, in ordine; numeri pari
     std::map<int, long> host;                     // crediti dell'host che mancano; numeri dispari
-    long n_righe = 0, n_host = 0, n_cred = 0, piene = 0;
-    int pt = 50, pc = 50;
+    long n_righe = 0, n_host = 0, n_cred = 0, piene = 0, cr_fermi = 0;
+    int pt = 50, pc = 50, ph = 33, pu = 50, pe = 25;     // per cento: riga, credito, riga per l'host, ultima riga, credito per l'host
     auto errore = [&](const char *c, long k) { printf("ERRORE al ciclo %ld: %s\n", k, c); exit(1); };
     auto ciclo = [&] { t->clk = 0; t->eval(); t->clk = 1; t->eval(); };
     t->rst = 1; t->tx_v = t->cr_v = 0; t->freno = 0; ciclo(); ciclo(); t->rst = 0;
     bool tx_su = false, cr_su = false;            // come la macchina: una voce offerta resta ferma finché non è presa
     for (long k = 0; k < cicli; k++) {
         const bool scarica = k > cicli - 4000;    // alla fine tutto deve uscire
-        if (k % 500 == 0) { pt = r() % 101; pc = r() % 101; t->freno = scarica || r() % 2 ? 0 : r() % 12; }
+        if (k % 500 == 0) { pt = r() % 101; pc = r() % 101; t->freno = scarica || r() % 2 ? 0 : r() % 12;
+            ph = 33; pu = 50; pe = 25;
+            if (r() % 3 == 0) { pt = pc = ph = pu = 100; pe = 0; t->freno = 0; }      // i crediti dell'host passano prima: la fila degli altri si riempie
+        }
         if (scarica) pt = pc = 0;
         if (!tx_su && (int)(r() % 100) < pt) {
             tx_su = true;
-            t->tx_a = r() % 3 ? r() % 255 : 255;
-            t->tx_lotto = (r() % 32768) * 2 + 1; t->tx_corsa = r(); t->tx_k = r(); t->tx_riga = r(); t->tx_ultima = r() % 2;
+            t->tx_a = (int)(r() % 100) < ph ? 255 : r() % 255;
+            t->tx_lotto = (r() % 32768) * 2 + 1; t->tx_corsa = r(); t->tx_k = r(); t->tx_riga = r(); t->tx_ultima = (int)(r() % 100) < pu;
             for (int i = 0; i < 16; i++) t->tx_d[i] = r();
         }
-        if (!cr_su && (int)(r() % 100) < pc) { cr_su = true; t->cr_a = r() % 4 ? r() % 255 : 255; t->cr_lotto = (r() % 32768) * 2; }
+        if (!cr_su && (int)(r() % 100) < pc) { cr_su = true; t->cr_a = (int)(r() % 100) < pe ? 255 : r() % 255; t->cr_lotto = (r() % 32768) * 2; }
         t->tx_v = tx_su; t->cr_v = cr_su;
         t->clk = 0; t->eval();
         if (tx_su && t->tx_pronto) {
@@ -45,6 +48,7 @@ int main(int argc, char **argv) {
             }
         } else if (tx_su) piene++;
         if (cr_su && t->cr_pronto) { cr_su = false; if (t->cr_a != 255) crediti.push_back(t->cr_lotto); }
+        else if (cr_su) cr_fermi++;
         t->clk = 1; t->eval();
         if (t->rx_v) {
             uint32_t d = 0; for (int i = 0; i < 16; i++) d = d * 31 + t->rx_d[i];
@@ -62,6 +66,6 @@ int main(int argc, char **argv) {
     if (!crediti.empty()) errore("crediti non usciti", cicli);
     if (t->n_righe != n_righe || t->n_host != n_host) errore("conti delle righe", cicli);
     if (t->piena != (piene > 0)) errore("piena", cicli);
-    printf("%ld %ld %ld %ld\n", n_righe, n_host, n_cred, piene);
+    printf("%ld %ld %ld %ld %ld\n", n_righe, n_host, n_cred, piene, cr_fermi);
     return 0;
 }

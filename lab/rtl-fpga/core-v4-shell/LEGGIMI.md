@@ -10,7 +10,7 @@ Il core v4 (`../core-v4`) dentro la CL della fase 3, per sapere da Vivado quanto
 | `sorgenti.txt` | l'elenco dei file, uno solo per tutti gli strumenti |
 | `aws/` | i comandi per Mirco e la macchina. `fai_aws.py` li fa da quelli di P10; a mano ci sono solo `tetto.sh` e `rapporti.tcl` |
 | `regola.py` | dai clock delle due corse a: v4, B o incerto |
-| `risultati/` | area con Yosys |
+| `risultati/` | area e percorso peggiore di ogni pezzo, con Yosys |
 
 ## Prove (gratis)
 Prima `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054). Yosys 0.72 e tclsh 8.6 stanno in `/home/claude/strumenti`; `FNX_YOSYS` e `FNX_TCLSH` ne indicano altri.
@@ -18,14 +18,15 @@ Prima `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054). Yosys 0.72 
 | Comando | Cosa prova | Tempo |
 | --- | --- | --- |
 | `bash lint_f2.sh` | il top con i file veri di AWS | 10 s |
-| `python3 prove_cl4.py` | programmi veri attraverso OCL e PCIS, anello, comandi vietati, 8 × 8 | 4 min |
-| `python3 guasti_cl4.py` | guasti nell'adattatore e nell'anello | 6 min |
+| `python3 prove_cl4.py` | programmi veri attraverso OCL e PCIS, anello, comandi vietati, 8 × 8 | 3 min |
+| `python3 guasti_cl4.py` | guasti nell'adattatore e nell'anello | 11 min |
 | `python3 aws/prova_rapporti.py` | i pezzi e i conti di `rapporti.tcl`, con Vivado finto e i nomi veri | 5 s |
 | `python3 aws/fai_aws.py --controlla` | i comandi AWS sono quelli generati | 1 s |
 | `bash aws/test_aws_finto.sh` | i comandi, con `aws` finto | 20 s |
 | `FNX_KIT_BASE=<kit> bash aws/test_macchina.sh` | la macchina, con il kit vero e Vivado finto | 5 min |
 | `python3 regola.py --prova` | la regola | 1 s |
-| `python3 stima_yosys.py` | area | 6 min |
+| `python3 equivalenze.py` | la logica riscritta ad albero nel core è uguale a prima, per tutti gli ingressi | 5 s |
+| `python3 stima_yosys.py` | area, e percorso peggiore di ogni pezzo (`tempi_yosys.py`) | 6 min |
 
 ## Dopo la corsa
-Le righe `FNX|regola|…` danno S e C. `python3 regola.py S C [O]` dice cosa fare; O è il clock del core di oggi, dalla sua corsa.
+La riga `FNX|regola|finale|…` dà S, oggi e scambio. `python3 regola.py S oggi scambio [P10]` dice cosa fare; P10 è il clock del percorso peggiore della corsa del core di oggi (`FNX|percorso|clk_main_a0|…|fmax_mhz=…`), di qualunque pezzo sia.

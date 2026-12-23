@@ -5,7 +5,9 @@
    segnale nuovo nel codice che non è nella tabella è un errore. Si provano anche i nomi che Vivado può dare (FSM_, _rep, _srl,
    memorie fatte di LUT, blocchi generate).
 2. Un Vivado finto con migliaia di percorsi a caso fra quei registri: S, C, i peggiori di ogni pezzo e i conti devono essere
-   quelli ricalcolati qui. Poi i casi storti: DCP mancanti, una ricerca che fallisce, un registro sconosciuto, un gruppo sbagliato.
+   quelli ricalcolati qui. Il finto si comporta come UG835 e UG894: con -quiet un errore non si vede, e una raccolta di più di 500
+   oggetti non si può trasformare in lista. Poi i casi storti: DCP mancanti, una ricerca che fallisce, un registro sconosciuto, un gruppo
+   sbagliato, il tempo che finisce a metà.
 
 Uso: python3 prova_rapporti.py
 """
@@ -33,9 +35,11 @@ CORE = {**dict.fromkeys('im im_q im_primo im_ultimo im_vq pc c_n c_testa c_coda 
 MACCHINA = {**dict.fromkeys('vcpl maschera corsa n_vcycle fermi ha_fermata n_agenda n_passi n_stato rnd q_max h_ack q_macch q_core q_reg'.split(), 'porta'),
             'err': 'errori'}
 TABELLA = {'fnx_cl': 'ponte', 'fnx_macchina': 'anello', 'fnx4_anello': 'anello', 'fnx4_macchina': MACCHINA, 'fnx4_core': CORE, 'fnx4_alu': 'alu',
-           'fnx4_passo': collections.defaultdict(lambda: 'passo', stato='stato'), 'fnx4_raccolta': 'raccolta', 'fnx4_consegna': 'consegna',
+           'fnx4_passo': collections.defaultdict(lambda: 'passo', stato='stato', pcnt='stato'), 'fnx4_raccolta': 'raccolta', 'fnx4_consegna': 'consegna',
            'fnx_nodo': 'rete', 'rf_diviso_rete256_lutram': 'banco', 'copia_bram_256': 'banco', 'copia_lr_256': 'banco'}
 DA_V4, A_V4 = {'passo', 'cassetta', 'coda', 'altro'}, {'stato', 'passo', 'emissione', 'cassetta', 'coda', 'altro'}
+CONTANO = ('solo_v4', 'oggi', 'scambio')
+COME_OGGI = {'banco', 'alu', 'stadi', 'memoria', 'rete', 'errori'}
 
 
 def atteso(modulo, segnale, indice=None):
@@ -50,7 +54,11 @@ def classe(da, a):
         return 'prova'
     if da == 'ponte' or a in ('ponte', 'porta'):
         return 'host'
-    return 'solo_v4' if da in DA_V4 or a in A_V4 else 'comune'
+    if (da, a) == ('stato', 'emissione'):
+        return 'oggi'
+    if da in DA_V4 or a in A_V4:
+        return 'solo_v4'
+    return 'oggi' if a in COME_OGGI and da in COME_OGGI | {'stato', 'emissione'} else 'scambio'
 
 
 def registri():
@@ -106,11 +114,16 @@ proc version {args} { return "v2025.2 (finto)" }
 proc open_checkpoint {f} { set fd [open $f]; set c [read $fd]; close $fd; if {[string match *ROTTO* $c]} { error "checkpoint finto rotto" } }
 proc close_design {} {}
 proc close_project {} {}
+proc set_param {n v} { if {$n ne "tcl.collectionResultDisplayLimit"} { error "parametro $n" }; set ::LIMITE $v }
+set LIMITE 500
+rename concat concat_vero
+proc concat {args} { foreach a $args { if {[llength $a] > 500 && $::LIMITE != 0} { error "\[Common 17-736\] raccolta di [llength $a] oggetti" } }; return [concat_vero {*}$args] }
 proc get_pblocks {args} { return pblock_CL }
 proc get_clocks {args} { return clk_main_a0 }
 proc report_utilization {args} { set fd [open [lindex $args end] w]; puts $fd "| finto |"; close $fd }
 proc report_timing_summary {args} { set fd [open [lindex $args end] w]; puts $fd finto; close $fd }
 proc get_cells {args} { global REF
+  if {[lsearch $args -quiet] >= 0} { error "get_cells con -quiet: un errore non si vedrebbe" }
   set r {}; foreach {n ref} $REF { if {[regexp {^(FD|RAM|SRL|URAM)} $ref]} { lappend r $n } }; return $r }
 proc get_property {p o} { global ORD
   if {$p eq "NAME"} { return $o }
@@ -119,11 +132,13 @@ proc get_property {p o} { global ORD
   foreach x $o { if {$k >= 0} { lappend r [lindex $ORD [string range $x 1 end] $k] } else { lappend r 7 } }
   if {[llength $o] == 1} { return [lindex $r 0] }; return $r }
 # ORD: percorsi {piedino_da piedino_a slack richiesto} dal peggiore al migliore
-proc get_timing_paths {args} { global ORD GUASTO
+proc get_timing_paths {args} { global ORD GUASTO TEMPO
+  if {[incr ::chiamate] > $TEMPO} { puts "tempo finito"; exit 0 }
   set max [lindex $args [expr {[lsearch $args -max_paths] + 1}]]
   set da {}; set a {}
   if {[set i [lsearch $args -from]] >= 0} { foreach c [lindex $args $i+1] { dict set da $c 1 }; foreach c [lindex $args $i+3] { dict set a $c 1 } }
-  if {$GUASTO ne "" && [dict size $a] && [string match $GUASTO [lindex [dict keys $a] 0]]} { error "ricerca finta fallita" }
+  if {$GUASTO ne "" && [dict size $a] && [string match $GUASTO [lindex [dict keys $a] 0]]} {
+    if {[lsearch $args -quiet] >= 0} { return {} }; error "ricerca finta fallita" }
   set r {}; set n 0
   foreach p $ORD { lassign $p x y
     set y2 [file dirname $y]
@@ -134,7 +149,7 @@ proc get_timing_paths {args} { global ORD GUASTO
 '''
 
 
-def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='', rotti=()):
+def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='', rotti=(), tempo=99999):
     """rapporti.tcl con quei percorsi: le righe FNX."""
     with tempfile.TemporaryDirectory() as t:
         for d in dcp:
@@ -142,13 +157,15 @@ def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='
                 f.write('ROTTO' if d in rotti else 'x')
         with open(os.path.join(t, 'avvio.tcl'), 'w') as f:
             graffe = lambda x: '{' + x + '}'
-            f.write(STUB + f'set GUASTO {graffe(guasto)}\nset REF {{\n' + '\n'.join(f'{graffe(n)} {r}' for n, r in cell.items()) + '\n}\nset ORD {\n'
+            f.write(STUB + f'set TEMPO {tempo}\nset GUASTO {graffe(guasto)}\nset REF {{\n' + '\n'.join(f'{graffe(n)} {r}' for n, r in cell.items()) + '\n}\nset ORD {\n'
                     + '\n'.join('{' + f'{graffe(a)} {graffe(b)} {s:.3f} 4.000' + '}' for a, b, s in sorted(percorsi, key=lambda x: x[2])) + '\n}\n'
                     + f'set argv [list {t} fnx_cl_f2 fnx {t}/uscita]\nsource {QUI}/rapporti.tcl\n')
         r = subprocess.run([TCLSH, os.path.join(t, 'avvio.tcl')], capture_output=True, text=True)
         assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
         righe = r.stdout.splitlines()
-        assert righe[-1] == 'FNX|rapporti_fine' and all(x.startswith('FNX|') and len(x) <= 300 for x in righe), r.stdout[-1500:]
+        assert tempo < 99999 or righe[-1] == 'FNX|rapporti_fine'
+        righe = [x for x in righe if x != 'tempo finito']
+        assert all(x.startswith('FNX|') and len(x) <= 300 for x in righe), r.stdout[-1500:]
         return righe
 
 
@@ -171,18 +188,25 @@ def controlla(righe, pezzo, percorsi, falliti=()):
     for c, s in arrivi.values():
         primi[c] = min(primi.get(c, 99), s)
     for (c, *arr), s in peggio.items():
-        if arr and c in ('solo_v4', 'comune') and arr[0] not in falliti:
+        if arr and c in CONTANO and arr[0] not in falliti:
             riga = [x for x in righe if x.startswith(f'FNX|percorso|{c} -> {arr[0]}|')]
             assert len(riga) == 1 and f'slack_ns={s:.3f}|' in riga[0] and f'|mhz={r1(mhz(s))}|' in riga[0], (c, arr, s, riga)
         if not arr and c in primi:
-            s = primi[c]
-            riga = [x for x in righe if x.startswith(f'FNX|controllo|{c}|')]
-            assert len(riga) == 1 and f'slack_ns={s:.3f}|' in riga[0], (c, s, riga)
-    s, c = (min(250, float(r1(mhz(peggio[k,])))) for k in ('solo_v4', 'comune'))
-    vuole = f'S={s:.1f}|C={c:.1f}|conto_D4={100 * min(s, c) / c:.1f}%|conto_severo={100 * s / 250:.1f}%'
+            riga = [x for x in righe if x.startswith(f'FNX|generale|{c}|')]
+            assert len(riga) == 1 and f'slack_ns={primi[c]:.3f}|' in riga[0], (c, primi[c], riga)
     regola = [x for x in righe if x.startswith('FNX|regola|')]
-    assert len(regola) == 1 and vuole in regola[0], (vuole, regola)
-    return regola[0]
+    assert [x.split('|')[2] for x in regola] == ['dai 20.000 arrivi peggiori', 'finale'], regola
+    prima = {c: primi.get(c) for c in CONTANO}
+    finale = {c: min([primi.get(c, 99)] + [s for (k, *arr), s in peggio.items() if arr and k == c and arr[0] not in falliti]) for c in CONTANO}
+    for v, riga in zip((prima, finale), regola):
+        if None in v.values():
+            assert 'manca la classe' in riga, riga
+            continue
+        s, oggi, scambio = (min(250, float(r1(mhz(v[c])))) for c in CONTANO)
+        c = min(oggi, scambio)
+        vuole = f'|S={s:.1f}|oggi={oggi:.1f}|scambio={scambio:.1f}|conto_D4={100 * min(s, c) / c:.1f}%|conto_severo={100 * s / oggi:.1f}%|'
+        assert vuole in riga, (vuole, riga)
+    return regola[1]
 
 
 def main():
@@ -210,7 +234,7 @@ def main():
     esiti = set()
     for seme in range(6):
         r = random.Random(seme)
-        base = {c: r.uniform(-4, 1) for c in ('prova', 'host', 'solo_v4', 'comune')}
+        base = {c: r.uniform(-4, 1) for c in ('prova', 'host', *CONTANO)}
         percorsi = []
         for a in per:
             for b in per:
@@ -220,7 +244,7 @@ def main():
         cell = {n: r.choice(['FDRE', 'FDSE', 'RAMB36E2', 'RAMD64E', 'RAM64M8', 'SRL16E']) for n in tutte}
         righe = corri(cell, percorsi)
         esiti.add(controlla(righe, pezzo, percorsi))
-        assert not [x for x in righe if 'errore' in x.split('|')[1] or 'PEGGIORE' in x or 'non_riconosciuto' in x], righe
+        assert not [x for x in righe if 'errore' in x.split('|')[1] or 'IL GENERALE' in x or 'nota' in x or 'non_riconosciuto' in x], righe
         assert sum(x.startswith('FNX|pezzi|') for x in righe) == 1
     assert len(esiti) == 6
     print(f'percorsi: 6 disegni a caso, {len(percorsi)} percorsi ciascuno: S, C, i peggiori di ogni pezzo e i conti sono quelli ricalcolati')
@@ -231,7 +255,7 @@ def main():
     controlla(righe, pezzo, percorsi)
     righe = corri(cell, percorsi, dcp=())
     assert any('nessun DCP' in x for x in righe) and not any('regola' in x for x in righe)
-    # una ricerca che fallisce: si vede, e il controllo per l'altra strada rimette a posto S o C
+    # una ricerca che fallisce: si vede nel conto degli errori, e resta quello che dicono i 20.000 arrivi
     primo = next(n for n in cell if pezzo[n] == 'consegna')
     righe = corri(cell, percorsi, guasto=primo.replace('[', '\\[').replace(']', '\\]'))
     assert sum('rapporti_errore' in x for x in righe) == 2, [x for x in righe if 'errore' in x]
@@ -246,12 +270,15 @@ def main():
     n = per['alu'][0].rpartition('/')[0] + '/prod_reg'
     p2, per2 = {**pezzo, n: 'alu'}, percorsi + [(n + '/CLK', per['stadi'][0] + '/D', -9.0)]
     righe = corri({**cell, n: 'DSP48E2'}, per2)
-    assert any('PEGGIORE DI QUELLO TROVATO SOPRA' in x for x in righe)
+    assert 'FNX|controllo|oggi|IL GENERALE NE HA UNO PEGGIORE: vale quello' in righe
     controlla(righe, p2, per2, falliti=('stadi',))
+    # il tempo finisce dopo poche ricerche: la prima riga della regola c'è già
+    righe = corri(cell, percorsi, tempo=6)
+    assert sum(x.startswith('FNX|regola|dai 20.000') for x in righe) == 1 and not any('finale' in x for x in righe)
     # manca una classe
-    righe = corri(cell, [x for x in percorsi if classe(pezzo[x[0][:-2]], pezzo[x[1][:-2]]) != 'comune'])
-    assert any('manca la classe comune' in x for x in righe)
-    print('casi storti: DCP rotto e mancante, ricerca fallita, registro sconosciuto, partenza da un DSP, classe vuota: tutti detti nelle righe')
+    righe = corri(cell, [x for x in percorsi if classe(pezzo[x[0][:-2]], pezzo[x[1][:-2]]) != 'scambio'])
+    assert any('manca la classe scambio' in x for x in righe)
+    print('casi storti: DCP rotto e mancante, ricerca fallita, registro sconosciuto, partenza da un DSP, tempo finito, classe vuota: tutti detti nelle righe')
 
 
 if __name__ == '__main__':

@@ -90,6 +90,9 @@ def comandi(seme, conf):
     m.scrivi_ingressi_fermi({n: 0x5A5A for n in m.p.ingressi})
     m.corsa(3)
     m.confronta()
+    for k in (cl4.AN_RIGHE, cl4.AN_HOST, cl4.AN_PIENA, 4, 1 << 20):
+        cl.anello(k, 7)
+        esige(cl.anello(cl4.AN_FRENO) == 300, f'il freno cambia scrivendo al registro {k} dell\'anello')
     # a motore in corsa: ogni scrittura e ogni accesso a un core non fa niente e accende il bit 0
     prima = cl.leggi(C4.a_core(0, C4.SP_REG, 5))
     for k, (cosa, fai) in enumerate({
@@ -119,7 +122,7 @@ def comandi(seme, conf):
 def anello(seme, cicli):
     n = cl4.anello(seme, cicli)
     esige(min(n) > 100, f'prova dell\'anello troppo vuota: {n}')
-    return collections.Counter(dict(zip(('righe', 'righe host', 'crediti', 'cicli con la fila piena'), n)))
+    return collections.Counter(dict(zip(('righe', 'righe host', 'crediti', 'cicli con la fila piena', 'cicli con i crediti fermi'), n)))
 
 
 def prove():

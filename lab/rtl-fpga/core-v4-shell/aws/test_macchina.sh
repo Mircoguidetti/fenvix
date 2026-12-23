@@ -102,8 +102,9 @@ proc open_checkpoint {f} { set fd [open $f]; set c [read $fd]; close $fd
 proc close_design {} {}
 proc close_project {} {}
 proc report_utilization {args} {
-  if {[lsearch $args -hierarchical] >= 0} { set fd [open [lindex $args end] w]; foreach n {fnx_cl_f2 WRAPPER/CL u_m4 g_core\[0\].u_core g_core\[1\].u_core} {
-    puts $fd "|         $n |  mod |  1271 |" }; close $fd; return }
+  if {[lsearch $args -hierarchical] >= 0} { set fd [open [lindex $args end] w]; set r {fnx_cl_f2 WRAPPER/CL u_fnx u_m u_anello u_m4}
+    for {set k 0} {$k < 64} {incr k} { lappend r "g_core\[$k\].u_core" u_alu u_rf cp0 "g_core\[$k\].u_nodo" }; lappend r u_consegna u_passo u_raccolta
+    foreach n $r { puts $fd "|         $n |  mod |  1271 |" }; close $fd; return }
   set f [lindex $args [expr {[lsearch $args -file] + 1}]]; set fd [open $f w]
   if {[lsearch $args -pblocks] >= 0} { puts $fd "| CLB LUTs | 0 | 0 | 353000 | 0 | 0 | 0 | 1000000 | 35.30 |" } else {
     puts $fd "| CLB LUTs* | 341312 | 0 | 0 | 1303680 | 26.18 |"; puts $fd "| Block RAM Tile | 1280 | 0 | 0 | 2016 | 63.49 |" }
@@ -198,8 +199,10 @@ if vuole passa; then corri passa
   ha passa "FNX|rapporti|v2025.2 (finto)"; ha passa "FNX|tempi|post_route"
   ha passa "FNX|percorso|solo_v4 -> raccolta|slack_ns=-0.250|richiesto_ns=4.000|mhz=235.3|livelli=12|dati_ns=4.100"
   ha passa "FNX|da_a|solo_v4 -> raccolta|u_m/u_m4/u_passo/t_reg/C -> u_m/u_m4/u_raccolta/riga_reg/D"
-  ha passa "FNX|pezzi|alu=1 cassetta=1 passo=1 raccolta=1"; ha passa "FNX|regola|S=235.3|C=235.3|conto_D4=100.0%|conto_severo=94.1%"
-  ha passa "FNX|util_pezzi|| g_core[0].u_core | mod | 1271 |"; non_ha passa "g_core[1].u_core"; ha passa "FNX|rapporti_fine"
+  ha passa "FNX|pezzi|alu=1 cassetta=1 passo=1 raccolta=1"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|S=235.3|oggi=235.3|scambio=235.3|conto_D4=100.0%|conto_severo=100.0%|errori=0"
+  ha passa "FNX|util_pezzi|| g_core[0].u_core | mod | 1271 |"; non_ha passa "g_core[1].u_core"
+  [ "$(grep -c "^FNX|util_pezzi|" <<<"$CONS")" = 11 ] && for p in u_rf u_alu u_passo u_raccolta u_consegna u_anello; do ha passa "FNX|util_pezzi|| $p |"; done || { echo "ERRATO (passa): righe util_pezzi"; ok=0; okc=0; }
+  ha passa "FNX|rapporti_fine"
   ha passa "FNX|util_synth|| CLB LUTs* | 341312 | 0 | 0 | 1303680 | 26.18 |"; ha passa "FNX|util_cl|| CLB LUTs | 0 | 0 | 353000 |"
   ha passa "FNX|slack|fnx_cl_f2.fnx.post_route_timing.rpt|Slack (MET) : 0.051ns"
   ha passa "min|build=codice_0|"; righe_giuste passa; non_ha passa "FNX|ERRORE"

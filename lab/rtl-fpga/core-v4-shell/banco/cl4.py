@@ -90,7 +90,8 @@ def libreria(NX, NY, L, W, senza_mem=0, fila=5):
 
 
 def anello(seme, cicli):
-    """l'anello da solo, con righe e crediti a caso (banco_anello.cpp): (righe, righe per l'host, crediti, cicli con la fila piena)."""
+    """l'anello da solo, con righe e crediti a caso (banco_anello.cpp): (righe, righe per l'host, crediti, cicli con la fila
+    delle righe piena, cicli con quella dei crediti piena)."""
     sv, cpp = os.path.join(MIO_RTL, 'fnx4_anello.sv'), os.path.join(QUI, 'banco_anello.cpp')
     dove = os.path.join(CARTELLA, f'anello-{motore4.sha(sv, cpp)}')
     os.makedirs(dove, exist_ok=True)

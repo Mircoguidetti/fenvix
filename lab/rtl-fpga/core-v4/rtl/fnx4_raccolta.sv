@@ -39,6 +39,7 @@ module fnx4_raccolta #(
   localparam int BT = 33 + 18 * CN;          // bit di un passo
   localparam int NP = (BT + 63) / 64;        // pezzi da 64 bit
   localparam int FB = LB + 2;                // lotti da mandare: al più NLOT x 4
+  localparam int NB = N > 1 ? $clog2(N) : 1; // bit che bastano per il numero di un core
 
   // ---------------------------------------------------------------- tabella dei passi
   logic [RB-1:0]   ir, ir_n;
@@ -126,8 +127,7 @@ module fnx4_raccolta #(
     for (int i = 0; i < CN; i++) begin
       a_cv[i] <= p.corsie[18*i];
       a_cp[i] <= p.corsie[18*i + 13 +: 5];
-      a_cd[i] <= '0;
-      for (int n = 0; n < N; n++) if (p.corsie[18*i + 1 +: 11] == 11'(n)) a_cd[i] <= testa[DT][n];
+      a_cd[i] <= ({1'b0, p.corsie[18*i + 1 +: 11]} < 12'(N)) ? testa[DT][p.corsie[18*i + 1 +: NB]] : 16'd0;
     end
   end
 

@@ -80,8 +80,8 @@ CAMBI = {
         (Tra('if [ "${FNX_SOLO_SIM:-0}" = 1 ]', '  dice "build_inizio|'), 'if true; then\n', 1),
         ('# 6. rapporti sui DCP', '# 5. rapporti sui DCP', 1),
         ("# la riga Slack dei 10 percorsi",
-         "# le risorse pezzo per pezzo, dalla gerarchia: nome | modulo | LUT | logica | LUTRAM | SRL | FF | RAMB36 | RAMB18 | ...; dei 64 core il primo\n"
-         "copia <(grep -E '^\\| +(Instance|u_fnx|u_m|u_m4|u_anello|u_passo|u_raccolta|u_consegna|g_core\\[0\\]\\.u_core|u_rf|u_alu|g_core\\[0\\]\\.u_nodo) ' "
+         "# le risorse pezzo per pezzo, dalla gerarchia: nome | modulo | LUT | logica | LUTRAM | SRL | FF | RAMB36 | RAMB18 | ...; dei 64 core uno solo\n"
+         "copia <(awk -F'|' '{ n = $2; gsub(/ /, \"\", n) } n ~ /^(Instance|u_fnx|u_m|u_m4|u_anello|u_passo|u_raccolta|u_consegna|g_core\\[0\\]\\.u_core|u_rf|u_alu|g_core\\[0\\]\\.u_nodo)$/ && !v[n]++' "
          "$D/rapporti/util_pezzi.rpt 2>/dev/null | tr -s ' ') util_pezzi 20\n# la riga Slack dei 10 percorsi", 1),
         ('fine "sim=$SIM|build=$B"', 'fine "build=$B"', 1),
     ],
@@ -114,8 +114,9 @@ CAMBI = {
         (CARTELLE10, CARTELLE, None),
         ('lab/rtl-fpga/fase3/aws/', f'{MIO}/aws/', None),
         ('proc report_utilization {args} {', 'proc report_utilization {args} {\n'
-         '  if {[lsearch $args -hierarchical] >= 0} { set fd [open [lindex $args end] w]; foreach n {fnx_cl_f2 WRAPPER/CL u_m4 g_core\\[0\\].u_core g_core\\[1\\].u_core} {\n'
-         '    puts $fd "|         $n |  mod |  1271 |" }; close $fd; return }', 1),
+         '  if {[lsearch $args -hierarchical] >= 0} { set fd [open [lindex $args end] w]; set r {fnx_cl_f2 WRAPPER/CL u_fnx u_m u_anello u_m4}\n'
+         '    for {set k 0} {$k < 64} {incr k} { lappend r "g_core\\[$k\\].u_core" u_alu u_rf cp0 "g_core\\[$k\\].u_nodo" }; lappend r u_consegna u_passo u_raccolta\n'
+         '    foreach n $r { puts $fd "|         $n |  mod |  1271 |" }; close $fd; return }', 1),
         (Tra('proc get_timing_paths {args}', 'proc get_clocks {args}'), '''proc get_cells {args} { set r {}
   foreach n {u_passo/t_reg u_raccolta/riga_reg g_core\\[0\\].u_core/cas_q_reg g_core\\[0\\].u_core/st_val_reg\\[2\\]} { lappend r WRAPPER/CL/u_fnx/u_m/u_m4/$n }; return $r }
 proc get_timing_paths {args} { return s1 }
@@ -135,8 +136,9 @@ proc get_timing_paths {args} { return s1 }
          '  ha passa "FNX|percorso_da|clk_main_a0|u_m/nodo_3/r_q_reg/C"; ha',
          '  ha passa "FNX|percorso|solo_v4 -> raccolta|slack_ns=-0.250|richiesto_ns=4.000|mhz=235.3|livelli=12|dati_ns=4.100"\n'
          '  ha passa "FNX|da_a|solo_v4 -> raccolta|u_m/u_m4/u_passo/t_reg/C -> u_m/u_m4/u_raccolta/riga_reg/D"\n'
-         '  ha passa "FNX|pezzi|alu=1 cassetta=1 passo=1 raccolta=1"; ha passa "FNX|regola|S=235.3|C=235.3|conto_D4=100.0%|conto_severo=94.1%"\n'
-         '  ha passa "FNX|util_pezzi|| g_core[0].u_core | mod | 1271 |"; non_ha passa "g_core[1].u_core"; ha', 1),
+         '  ha passa "FNX|pezzi|alu=1 cassetta=1 passo=1 raccolta=1"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|S=235.3|oggi=235.3|scambio=235.3|conto_D4=100.0%|conto_severo=100.0%|errori=0"\n'
+         '  ha passa "FNX|util_pezzi|| g_core[0].u_core | mod | 1271 |"; non_ha passa "g_core[1].u_core"\n'
+         '  [ "$(grep -c "^FNX|util_pezzi|" <<<"$CONS")" = 11 ] && for p in u_rf u_alu u_passo u_raccolta u_consegna u_anello; do ha passa "FNX|util_pezzi|| $p |"; done || { echo "ERRATO (passa): righe util_pezzi"; ok=0; okc=0; }\n  ha', 1),
         ('"|sim=PASS|build=codice_0|"; righe_giuste passa', '"min|build=codice_0|"; righe_giuste passa', 1),
         (Tra('  # il kit al posto giusto: test e file', '  grep -q "^vivado -mode batch -source build_all.tcl'), '', 1),
         (Tra('  [ "$(cat $T/waves_usato.tcl)" =', '  # freni: solo quelli'), '', 1),

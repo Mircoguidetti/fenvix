@@ -149,8 +149,8 @@ if ls $K/fnx_cl_f2.fnx.*.dcp >/dev/null 2>&1; then
   done
   copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $D/rapporti.vivado.log 2>/dev/null) rapporti_errore 15
 fi
-# le risorse pezzo per pezzo, dalla gerarchia: nome | modulo | LUT | logica | LUTRAM | SRL | FF | RAMB36 | RAMB18 | ...; dei 64 core il primo
-copia <(grep -E '^\| +(Instance|u_fnx|u_m|u_m4|u_anello|u_passo|u_raccolta|u_consegna|g_core\[0\]\.u_core|u_rf|u_alu|g_core\[0\]\.u_nodo) ' $D/rapporti/util_pezzi.rpt 2>/dev/null | tr -s ' ') util_pezzi 20
+# le risorse pezzo per pezzo, dalla gerarchia: nome | modulo | LUT | logica | LUTRAM | SRL | FF | RAMB36 | RAMB18 | ...; dei 64 core uno solo
+copia <(awk -F'|' '{ n = $2; gsub(/ /, "", n) } n ~ /^(Instance|u_fnx|u_m|u_m4|u_anello|u_passo|u_raccolta|u_consegna|g_core\[0\]\.u_core|u_rf|u_alu|g_core\[0\]\.u_nodo)$/ && !v[n]++' $D/rapporti/util_pezzi.rpt 2>/dev/null | tr -s ' ') util_pezzi 20
 # la riga Slack dei 10 percorsi peggiori che la build ha scritto
 for r in $CL/build/reports/*_timing.rpt; do
   [ -f "$r" ] && copia <(grep -m1 -E '^Slack' "$r" | tr -s ' ') "slack|$(basename $r)" 1

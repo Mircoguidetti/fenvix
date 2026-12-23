@@ -113,11 +113,27 @@ module fnx4_consegna #(
   endgenerate
   assign e_arrivo = i_fine && quanti[i_l] == q_max;
 
+  // il candidato più basso, ad albero: con 64 lotti 6 livelli, invece di una catena
+  function automatic logic [LB:0] primo(input logic [NLOT-1:0] c);
+    logic [(1<<LB)-1:0]         v;
+    logic [(1<<LB)-1:0][LB-1:0] x;
+    v = (1 << LB)'(c);
+    x = '0;
+    for (int s = 0; s < LB; s++)
+      for (int n = 0; n < (1 << (LB - 1 - s)); n++) begin
+        x[n] = v[2*n] ? x[2*n] : (x[2*n+1] | LB'(1 << s));
+        v[n] = v[2*n] | v[2*n+1];
+      end
+    primo = {v[0], x[0] & {LB{v[0]}}};
+  endfunction
   // primo candidato dopo l'ultimo servito, girando
   function automatic logic [LB:0] scegli(input logic [NLOT-1:0] c, input logic [LB-1:0] ultimo);
-    scegli = '0;
-    for (int i = NLOT - 1; i >= 0; i--) if (c[i]) scegli = {1'b1, LB'(i)};
-    for (int i = NLOT - 1; i >= 0; i--) if (c[i] && i > 32'(ultimo)) scegli = {1'b1, LB'(i)};
+    logic [NLOT-1:0] dopo;
+    logic [LB:0]     p, q;
+    for (int i = 0; i < NLOT; i++) dopo[i] = c[i] && i > 32'(ultimo);
+    p = primo(dopo);
+    q = primo(c);
+    scegli = p[LB] ? p : q;
   endfunction
   wire [LB:0] cand = scegli(ce & ~chiuso, sl);
 

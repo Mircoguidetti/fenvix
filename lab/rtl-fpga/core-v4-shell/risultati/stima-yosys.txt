@@ -3,20 +3,35 @@ pezzo                   LUT   LUTRAM      SRL       FF   BRAM36      DSP   nella
 core v4                1271      448       44      360       21        1   x 64
 nodo                    113        0        0       72        0        0   x 64
 passo 8 x 8            1737       16        0      850      0.5        0   x 1
-raccolta 8 x 8         9610      104      183     3117       39        0   x 1
-consegna 8 x 8        11550      184        0     3578       46        0   x 1
+raccolta 8 x 8         8189      104      183     3117       39        0   x 1
+consegna 8 x 8        11516      184        0     3578       46        0   x 1
 anello                   72      352        0     1320        0        0   x 1
 passo 2 x 2            1996       16        0      850      0.5        0   x 0
-raccolta 2 x 2         4282      104      183     1077       39        0   x 0
-consegna 2 x 2         3938      184        0     1838       46        0   x 0
-CL intera 2 x 2       16227     2440      359     8566    169.5        4   x 0
+raccolta 2 x 2         4031      104      183     1077       39        0   x 0
+consegna 2 x 2         3943      184        0     1838       46        0   x 0
+CL intera 2 x 2       16255     2440      359     8566    169.5        4   x 0
 core di oggi           2299     3000       45      356       20        1   x 0
 
-somma 8 x 8          111545    29328     2999    36513   1429.5       64   senza ponte e registri della macchina
-somma 2 x 2           15824     2448      359     6813    169.5        4
-intera 2 x 2          16227     2440      359     8566    169.5        4
-differenza              403       -8        0     1753        0        0   ponte e registri della macchina, meno quello che Yosys semplifica fra un pezzo e l'altro
+somma 8 x 8          110090    29328     2999    36513   1429.5       64   senza ponte e registri della macchina
+somma 2 x 2           15578     2448      359     6813    169.5        4
+intera 2 x 2          16255     2440      359     8566    169.5        4
+differenza              677       -8        0     1753        0        0   ponte e registri della macchina, meno quello che Yosys semplifica fra un pezzo e l'altro
 
-8 x 8: 144267 LUT in tutto (11.1 % del chip, 13.3 % di quelle libere, se la shell tiene delle LUT la stessa parte che delle BRAM)
+8 x 8: 143086 LUT in tutto (11.0 % del chip, 13.2 % di quelle libere, se la shell tiene delle LUT la stessa parte che delle BRAM)
 8 x 8: 1429.5 BRAM36, 85.1 % delle 1680 libere (soglia 90 %): ci sta
 core di oggi, 64: 342016 LUT, 1280 BRAM36, senza nodi, ponte e macchina
+
+# Percorso peggiore dentro ogni pezzo, STIMATO dalla rete di Yosys (tempi_yosys.py); il metro è il core di oggi. Soglia 1.1 volte
+pezzo                 ns  livelli  volte  da -> a
+core v4             5.02        7   1.00  u_rf.cp0.rd[15] -> st_val[0][46]
+nodo                tutti i percorsi entrano da un altro pezzo: vedi la CL intera
+passo 8 x 8         4.53       11   0.90  lv[2] -> pronti[9][2]
+raccolta 8 x 8      3.87        9   0.77  ? -> FDRE senza nome (/share/xilinx/ff_map.v:68.41-68.95)
+consegna 8 x 8      5.21       13   1.04  sc[0] -> RAM64M8 senza nome (/share/xilinx/lutrams_xc5v_map.v:779.2-805.3)
+anello              1.53        4   0.30  fw[1] -> u_v[0]
+passo 2 x 2         4.27       10   0.85  lv[1] -> voce[0]
+raccolta 2 x 2      3.37        7   0.67  ? -> FDRE senza nome (/share/xilinx/ff_map.v:68.41-68.95)
+consegna 2 x 2      5.21       13   1.04  sc[0] -> RAM64M8 senza nome (/share/xilinx/lutrams_xc5v_map.v:779.2-805.3)
+CL intera 2 x 2     5.21       13   1.04  u_m.u_m4.u_consegna.sc[0] -> RAM64M8 senza nome (/share/xilinx/lutrams_xc5v_map.v:779.2-805.3)
+core di oggi        5.02        7   1.00  u_rf.cp0.rd[15] -> st_val[0][46]
+nessun pezzo oltre la soglia
