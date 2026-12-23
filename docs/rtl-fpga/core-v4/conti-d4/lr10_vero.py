@@ -2,7 +2,7 @@
 conti_d4.py; qui i numeri sono presi dai file degli altri lavori, non più stimati dal 64 core. Rifatto in un altro modo in lr10_vero.awk.
 Uso: python3 lr10_vero.py     (uscita salvata in lr10_vero.txt; `sh prova_casi.sh` controlla che python e awk dicano lo stesso)"""
 MHZ, VERILATOR = 250, 9270          # clock IPOTIZZATO; Hz del miglior Verilator su lr10 (PIANO-v4.md §2, RIPORTATO)
-L, PREP, FISSI = 14, 4, 17          # latenza; cicli fra due Vcycle nel core di oggi; decisione e agenda nella v4
+L, PREP = 14, 4                     # latenza; cicli fra due Vcycle nel core di oggi. Decisione e agenda della v4 sono già dentro il conto del caricatore
 CONSEGNA = 28                       # 7 lotti in arrivo, 4 cicli l'uno, nella strada B
 # --- lr10 senza stato morto, 266 core per FPGA
 VCPL = (3074, 3164)                 # MISURATO, due divisioni: ../../lr10-fnxir/RISULTATI-LR10.md §4
@@ -13,8 +13,9 @@ XRCV = 1.024                        # quanto si allunga il programma della v4, i
 # --- Rocket 64 core, 96 core per FPGA, compilazioni a0, a1, a2, MISURATI: ../../quota-scambio/RISULTATI.md §1, §2 e §4
 X64 = {'lento': 2666, 'veloce': 1700}
 V4 = {'lento': (4690, 4696, 4679), 'veloce': (4163, 4643, 4327)}
-B64 = {'lento': (5080, 5131, 5057), 'veloce': (4114, 4606, 4258)}       # prima di scrivere i valori nei registri
-CALCOLO = (3826, 4686, 4095)                                            # stessa divisione, senza XRCV: è il programma di A e di B
+B64 = {'lento': (5080, 5131, 5057), 'veloce': (4114, 4606, 4258)}       # da un inizio all'altro; X comprende già la consegna
+CALCOLO = (3826, 4686, 4095)                                            # stessa divisione, mandando alla fine: è il programma di A
+LUNGA = (4005, 4606, 4258)                                              # la FPGA che calcola di più nei calendari di B: lab/rtl-fpga/quota-scambio/risultati/core-di-oggi-a*.txt
 PASSI64 = (378, 354, 361)                                               # passi di consegna, dati.txt, 96 core
 
 
@@ -28,7 +29,7 @@ def b(v, tx, q):
 
 def c(v, tx, q, d):
     v *= XRCV
-    return max(v, max((q - d) * v, CATENA + L) + L + tx + DENTRO + FISSI)
+    return max(v, max((q - d) * v, CATENA + L) + L + tx + DENTRO)
 
 
 def campo(x, n=1):
@@ -52,11 +53,14 @@ print('1. lr10 vero, 266 core per FPGA, 250 MHz: quante volte il miglior Verilat
 for nome, t in zip(('leggero', 'pesante'), TX):
     for q in (.4, .6, .8, 1.0):
         print(f'{nome}, q {100 * q:.0f} %: ' + '; '.join(f'{n} {volte([s(q, 0)(v, t * MHZ) for v in VCPL])}' for n, s in STRADE))
+print('   v4 contro B a pari clock: ' + '; '.join(f'd {100 * d:.0f} % ' + campo([b(v, t * MHZ, q) / c(v, t * MHZ, q, d) for v in VCPL for t in TX for q in (.4, .6, .8, 1.0)], 2) for d in (0, .2, .4)))
 print('2. Clock che serve per arrivare a 3 volte, caso pesante, divisione peggiore (MHz)')
 for q in (.4, .6, .8, 1.0):
     print(f'q {100 * q:.0f} %: ' + '; '.join(f'{n} {clock(s(q, 0))}' for n, s in STRADE))
+XRCV = 1.07                         # come se il programma della v4 si allungasse del 7 %: il caso a0 di quota-scambio, 3.826 -> 4.094
+print(f'q 100 %, v4 d 0, programma più lungo del 7 %: {clock(lambda v, t: c(v, t, 1.0, 0))}')
 print('3. Rocket a 64 core: cicli per ogni ciclo del chip (a0, a1, a2) e quante volte va più veloce la v4 a pari clock')
 for nome, x in X64.items():
-    ca, cb = [v + PREP + x for v in CALCOLO], [v + p + CONSEGNA + PREP for v, p in zip(B64[nome], PASSI64)]
+    ca, cb = [v + PREP + x for v in CALCOLO], [max(t, v + p + CONSEGNA) + PREP for t, v, p in zip(B64[nome], LUNGA, PASSI64)]
     print(f'{nome}: A {ca[0]} {ca[1]} {ca[2]}; B {cb[0]} {cb[1]} {cb[2]}; v4 {V4[nome][0]} {V4[nome][1]} {V4[nome][2]}; '
           f'v4 contro A {campo([y / z for y, z in zip(ca, V4[nome])], 2)}; v4 contro B {campo([y / z for y, z in zip(cb, V4[nome])], 2)}')

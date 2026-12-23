@@ -1,4 +1,4 @@
-# Contratto ISA del motore, versione 4 (revisione 4.1): due Vcycle in volo (22/12/2026)
+# Contratto ISA del motore, versione 4 (revisione 4.2): due Vcycle in volo (22/12/2026)
 
 Stato: **proposta scritta e provata su un modello e, per V = 1, su un core RTL in simulazione; non ancora adottata** (revisione: §14; cambi: §15). Il core e il modello C++ di oggi seguono la
 versione 2 (`contratti/ISA.md`), che resta valida e non è stata toccata; il compilatore vero scrive ancora la versione 1
@@ -425,7 +425,7 @@ MISURATO, 4.610-5.144 con le `XRCV`; t_x 3,56-7,51 µs STIMATO). Programma `docs
 - **Guadagno massimo sulla v2 che scambia in coda al calcolo: da 1,33 a 1,66 volte** (1,28-1,58 senza contare due volte le righe), se lo scambio si
   nasconde tutto e VCPL cresce solo delle `XRCV` (da 31,9-38,2 a 48,6-54,2 kHz). **Gran parte non viene dalla v4:** anche la v2 può mandare i valori
   durante il calcolo e consegnarli a motore fermo. Contro quella, a pari compilatore, la v4 vale 0,97-1,07 volte con scadenze a 0 e 1,05-1,36 con
-  scadenze al 20-40 % del calcolo (`docs/rtl-fpga/core-v4/CONFRONTO-D4-stime.md` §3).
+  scadenze al 20-40 % del calcolo (STIMATO, `docs/rtl-fpga/core-v4/conti-d4/risultato.txt`). Con i calendari completi del 23/12 è 1,06-1,09 (`docs/rtl-fpga/core-v4/CONFRONTO-D4.md` §3).
 - **Costo delle `XRCV`: VCPL cresce dell'1,7-3,6 %** (MISURATO, Rocket a 64 core con A2, sei programmi, `docs/rtl-fpga/core-v4/conti-d4/xrcv.txt`), se il compilatore divide i valori:
   **di uno stesso lotto un core ne riceve al più 16**, gli altri entrano da un altro core e arrivano con un `SEND`. Senza dividerli il core più carico ne ha 548, più dei 256 posti, VCPL
   cresce del 6,9 % e lo scambio con i valori mandati entro il 40 % del calcolo sale da 1.485 a 1.841 cicli (un programma), perché un core prende un valore per ciclo. I registri della rete vivi insieme arrivano a 384 in
@@ -434,7 +434,7 @@ MISURATO, 4.610-5.144 con le `XRCV`; t_x 3,56-7,51 µs STIMATO). Programma `docs
   Un banco di prova che interviene a ogni ciclo va servito con un programma reattivo (§5.5) o con V = 1.
 - **V = 1 con i lotti:** con scadenze a 0 nasconde tutto lo scambio se le operazioni che servono ad altre FPGA finiscono nel primo 21-55 % del
   calcolo (VCPL; 12-46 % con l'X del caricatore); nel resto si fanno quelle locali. Una scadenza più tardi sposta il limite della stessa quantità (§5.4).
-  In che punto finiscono davvero, e quando servono i valori ricevuti, non è ancora misurato. È la voce B della catena del piano, usa le stesse regole e chiede meno al
+  In che punto finiscono davvero, e quando servono i valori ricevuti, è misurato sul Rocket a 64 core (`docs/rtl-fpga/quota-scambio/RISULTATI.md` §2); su lr10 no. È la voce B della catena del piano, usa le stesse regole e chiede meno al
   compilatore. **Consiglio di cominciare da lì** e passare a V = 2 se non basta. Nemmeno V = 2 scende sotto L + X più il calcolo
   fra un valore ricevuto e quello mandato che ne dipende (§5.4): V = 2 toglie l'obbligo di mandare presto, non lo scambio.
 
@@ -535,3 +535,4 @@ scritto interpreti loro, che danno gli stessi risultati del modello (tranne il b
 | --- | --- | --- |
 | 4 | 22/12/2026 | prima versione, nove giri di revisione (§14) |
 | 4.1 | 22/12/2026 | **solo numeri e testo, nessuna regola**: X comprende lo scambio dentro la macchina, misurato sul core v4 (§1, §9); guadagno, quota del periodo e costo di una fermata tardi rifatti con quel numero (§5.5, §9); costo delle `XRCV` misurato, 1,7-3,6 % invece di 0,6 %, con la regola di dividere i valori fra i core (§9, §12); lo scambio dentro la macchina è quello con i core di arrivo veri, non i 381-788 cicli di `scambio-a2.txt`, che li mette a caso (§9); rimando al confronto D4 (§10). Il campo `isa` resta 4 e i programmi già scritti valgono uguale. Chiuso un punto di §13. Chi lo usa: `lab/rtl-fpga/isa-v4/` e `lab/rtl-fpga/core-v4/`, dove nessun programma cambia comportamento; `conti_v4.py` in `lab/rtl-fpga/isa-v4/` conta ancora solo il trasporto e la media delle `XRCV`, quindi per §9 non vale più (anche dove il suo `LEGGIMI.md` dice "i conti di §9"). Avviso: nessun altro lavoro usa questo contratto oggi (lo dice il coordinatore, 22/12); il cambio gli arriva con la consegna |
+| 4.2 | 23/12/2026 | **solo testo, nessuna regola** (§9): dove finiscono gli invii è misurato sul Rocket a 64 core; aggiunto il guadagno sulla v2 che manda durante il calcolo con i calendari completi; il confronto con i numeri stimati si chiama ora `CONFRONTO-D4-stime.md`. Il campo `isa` resta 4 |
