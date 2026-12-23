@@ -1,0 +1,35 @@
+Runs (seconds): mean, minimum, maximum, spread
+  rtl-plain       5 runs     0.580     0.503     0.636  26.4%
+  rtl-base        5 runs     0.979     0.824     1.178  43.0%
+  rtl-bench       5 runs    24.072    17.227    31.441  82.5%
+  rtl-falling     5 runs    19.660    14.811    25.743  73.8%
+  rtl-clock_only  5 runs     2.834     2.452     3.181  29.7%
+  rtl-empty       5 runs     0.324     0.220     0.493  124.2%
+  pure            5 runs     1.210     1.027     1.456  41.7%
+  rtl-bench_ts0   3 runs    52.735    49.332    57.234  16.0%
+  shell-base      3 runs    31.918    30.346    33.365  10.0%
+  shell-bench     3 runs    61.140    60.585    61.624   1.7%
+  shell-clock_only 3 runs    34.380    30.187    39.105  29.5%
+Cost per cycle (us): mean, and from how much to how much in the single repetitions
+  cocotb, bench (mode 1)                36.63   from 26.04 to 48.50 (5)
+  cocotb, bench_falling                 29.53   from 21.91 to 39.00 (5)
+  cocotb, bench, variable at 0          82.95   from 77.45 to 90.00 (3)
+  cocotb, clock only                     4.04   from 3.50 to 4.60 (5)
+  our Python alone                       1.95   from 1.65 to 2.34 (5)
+  mode 1 minus our Python               34.69   from 24.38 to 46.23 (5)
+  cocotb before the shell (mode 2)      46.58   from 43.35 to 49.81 (3)
+  options --vpi --public-flat-rw         0.64   from 0.52 to 0.87 (5)
+  clock only, extra with the shell       1.05   from -3.81 to 8.65 (3): the sign changes, it cannot be told from noise
+  mode 2 minus mode 1                   11.53   from 1.30 to 20.54 (3)
+Time from inside the test against time of the process minus startup
+  rtl-bench       -0.2%
+  rtl-falling     -0.0%
+  rtl-bench_ts0   +0.1%
+  rtl-clock_only  +0.2%
+  shell-bench     +0.1%
+  shell-clock_only +0.1%
+lr10 (ESTIMATED): speed against the best multithreaded Verilator, host-FPGA round trip 0 / 2 / 10 us
+  cocotb, clock only                  2.80 / 2.66 / 2.24
+  cocotb, bench_falling               2.10 / 2.04 / 1.82
+  cocotb, bench (mode 1)              1.99 / 1.94 / 1.75
+  cocotb, bench, variable at 0        1.60 / 1.58 / 1.48
