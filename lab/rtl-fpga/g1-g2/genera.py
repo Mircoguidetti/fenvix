@@ -215,6 +215,12 @@ def controlla_albero(moduli, tipi):
                 valori = [_costante(c) if c.get('type') == 'CONST' else None for v in voci for c in v]
                 if any(not v for v in voci) and None not in valori and len(set(valori)) == len(valori):
                     continue
+                # senza `default` ma con tutti i valori del selettore, costanti e diversi: non può fallire nemmeno così
+                # (revisore esterno del giro 17, BASSO: 4 valori su 2 bit, o tutti gli stati di un enum)
+                w = _larghezza_tipo((_unico(n.get('exprp')) or {}).get('dtypep'), tipi)
+                if all(voci) and None not in valori and w is not None and w <= 16 and \
+                        len(set(valori)) == len(valori) == 2 ** w:
+                    continue
             if parole:
                 righe.append(f'{mod.get("name")}, {n["type"].lower()} {"/".join(parole)} (sorgente {n.get("loc")}): '
                              f'asserzione implicita che il chip in Verilator controlla e il motore no')
