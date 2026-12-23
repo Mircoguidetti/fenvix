@@ -16,8 +16,11 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(QUI, "..", "..", "n5-clock", "fnxir2"))
 import prova2 as P  # noqa: E402
 import banco2 as B2  # noqa: E402
+sys.path.insert(0, QUI)
+import bench_generate  # noqa: E402
 
 C = sys.modules["converti"]
+bench_generate.patch(B2)
 
 
 def copia(file_v, cart):
@@ -66,6 +69,11 @@ def main(a):
         except C.ErroreConversione as e:
             print(a[0], a[1], "FERMATO:", str(e)[:300].replace("\n", " "))
             return
+        except sys.modules["fnx"].ErroreFnx as e:
+            if "ripetuto" not in str(e):
+                raise
+            print(a[0], a[1], "FERMATO: two registers with the same readable name (names.py will tell them apart):", e)
+            return
         except B2.V.ErroreVerilator as e:
             m = re.search(r"%Error[^\n]*" + re.escape(os.path.join(cart, "sorgenti")) + r"\S*: (.*)", str(e))
             if not m and re.search(r"Verilator threw signal|Command Failed .*verilator_bin", str(e)):
@@ -108,7 +116,10 @@ def undefined_reference(run_all, folder, results):
     for path, line, what in errors:
         for q in glob.glob(os.path.join(folder, "c", "**", os.path.basename(path)), recursive=True):
             with open(q) as g:
-                near = "".join(g.readlines()[max(0, int(line) - 12):int(line)])
+                lines = g.readlines()[:int(line)]
+            start = len(lines) - 1   # from the beginning of the statement that holds the shift, which can take many lines
+            while start > 0 and not lines[start - 1].rstrip().endswith((";", "{", "}")): start -= 1
+            near = "".join(lines[start:])
             if any(re.search(r"__DOT__" + re.escape(n.replace(".", "__DOT__")) + r"\b", near) for n in names):
                 return " RIFERIMENTO INDEFINITO: " + what
     return ""
@@ -125,8 +136,8 @@ def opzioni_verilator(altre):
     def run(cmd, *b, **k):
         if altre and isinstance(cmd, list) and "--public-flat-rw" in cmd:
             cmd = cmd[:1] + list(altre) + cmd[1:]
-        if SANITIZE and isinstance(cmd, list) and cmd[0] == "g++":
-            cmd = cmd + SANITIZE
+        if isinstance(cmd, list) and cmd[0] == "g++":
+            cmd = [bench_generate.library(x, os.path.dirname(cmd[-1])) if str(x).endswith("/vlib.cpp") else x for x in cmd] + SANITIZE
         return vera(cmd, *b, **k)
     subprocess.run = run
     try:
