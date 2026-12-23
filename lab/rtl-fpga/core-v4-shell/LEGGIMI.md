@@ -1,0 +1,31 @@
+# Core v4 nella shell di AWS: sintesi di prova
+
+Il core v4 (`../core-v4`) dentro la CL della fase 3, per sapere da Vivado quanto va veloce ogni pezzo. Piano, regola e revisioni:
+`docs/rtl-fpga/core-v4/PIANO-sintesi-v4.md`. Niente qui dentro tocca il core di oggi: `fase3` si usa da fuori, com'è.
+
+| File | Cosa |
+| --- | --- |
+| `rtl/fnx4_per_cl.sv` | un modulo `fnx_macchina` con dentro la macchina v4 e l'anello: `fnx_cl.sv` non se ne accorge |
+| `rtl/fnx4_anello.sv` | rimanda alla macchina le righe e i crediti che manda (solo per la prova) |
+| `sorgenti.txt` | l'elenco dei file, uno solo per tutti gli strumenti |
+| `aws/` | i comandi per Mirco e la macchina. `fai_aws.py` li fa da quelli di P10; a mano ci sono solo `tetto.sh` e `rapporti.tcl` |
+| `regola.py` | dai clock delle due corse a: v4, B o incerto |
+| `risultati/` | area con Yosys |
+
+## Prove (gratis)
+Prima `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054). Yosys 0.72 e tclsh 8.6 stanno in `/home/claude/strumenti`; `FNX_YOSYS` e `FNX_TCLSH` ne indicano altri.
+
+| Comando | Cosa prova | Tempo |
+| --- | --- | --- |
+| `bash lint_f2.sh` | il top con i file veri di AWS | 10 s |
+| `python3 prove_cl4.py` | programmi veri attraverso OCL e PCIS, anello, comandi vietati, 8 × 8 | 4 min |
+| `python3 guasti_cl4.py` | guasti nell'adattatore e nell'anello | 6 min |
+| `python3 aws/prova_rapporti.py` | i pezzi e i conti di `rapporti.tcl`, con Vivado finto e i nomi veri | 5 s |
+| `python3 aws/fai_aws.py --controlla` | i comandi AWS sono quelli generati | 1 s |
+| `bash aws/test_aws_finto.sh` | i comandi, con `aws` finto | 20 s |
+| `FNX_KIT_BASE=<kit> bash aws/test_macchina.sh` | la macchina, con il kit vero e Vivado finto | 5 min |
+| `python3 regola.py --prova` | la regola | 1 s |
+| `python3 stima_yosys.py` | area | 6 min |
+
+## Dopo la corsa
+Le righe `FNX|regola|…` danno S e C. `python3 regola.py S C [O]` dice cosa fare; O è il clock del core di oggi, dalla sua corsa.

@@ -85,9 +85,10 @@ module fnx4_raccolta #(
     logic [31:0]      k;
     logic [18*CN-1:0] corsie;                // {parola [17:13], toglie [12], core [11:1], v [0]}
   } passo_t;
+  // `togli` e `testa` viaggiano sul chip: registri veri, non una memoria a scorrimento (SRL)
   passo_t       passo [1:2*DT];
-  logic [N-1:0] togli [1:DT];
-  logic [15:0]  testa [1:DT][N];
+  (* shreg_extract = "no" *) logic [N-1:0] togli [1:DT];
+  (* shreg_extract = "no" *) logic [15:0]  testa [1:DT][N];
   logic         in_viaggio;
   always_ff @(posedge clk) begin
     passo[1] <= '{v: parte, ultimo: p_ultimo, lotto: p_lotto, riga: p_riga, k: kw, corsie: pu[33 +: 18*CN]};
