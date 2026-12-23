@@ -2,6 +2,7 @@
 import os, re, subprocess, sys, tempfile
 S = os.environ.get("FNX_STRUMENTI", "/home/claude/strumenti")
 CB = S + "/circt/bin/"
+W_CIRCT = ["-W", "no-multiple-always-assigns"]
 class Errore(Exception): pass
 def esegui(cmd, ingresso=None):
     env = dict(os.environ); env["LD_LIBRARY_PATH"] = S + "/inst/lib"
@@ -87,4 +88,10 @@ def pipeline(ir0, zeri=True):
     t = passi(t, P2)
     if zeri: t, _ = metti_preset(t)
     return passi(t, P3, False)
-def ir0(testo_file, top): return esegui([CB + "circt-verilog", "--ir-llhd", *GEN, f"--top={top}", testo_file])
+INFO = {}
+def ir0(testo_file, top):
+    import tabella
+    a = esegui([CB + "circt-verilog", "--import-only", "--mlir-print-debuginfo", f"--top={top}", *W_CIRCT, testo_file])
+    info = INFO; info.clear(); b = tabella.applica(a, testo_file, top, info)
+    if os.environ.get("TAB_DEBUG"): print(info, file=sys.stderr); open("/tmp/cr/x/dopo.mlir", "w").write(b)
+    return esegui([CB + "circt-verilog", "--format=mlir", "--ir-llhd", *GEN], b)

@@ -1,0 +1,22 @@
+P1: OK; rtl banco: passato; cicli 621533, accessi 153693, scritture 11075, testo 'ok\n', fine 3331305460, impronta '68aff4b0567ced7e'
+P1: OK; rtl banco_discesa: passato; cicli 621533, accessi 153693, scritture 11075, testo 'ok\n', fine 3331305460, impronta '68aff4b0567ced7e'
+P2: OK; gus banco: passato; cicli 621533, accessi 153693, scritture 11075, testo 'ok\n', fine 3331305460, impronta '68aff4b0567ced7e'
+P2: OK; gus banco_discesa: passato; cicli 621533, accessi 153693, scritture 11075, testo 'ok\n', fine 3331305460, impronta '68aff4b0567ced7e'
+P2: OK; gus banco ts0: passato; cicli 621533, accessi 153693, scritture 11075, testo 'ok\n', fine 3331305460, impronta '68aff4b0567ced7e', clock 'py'
+P3: OK; rotto banco: NessunTrap nessun trap in 1000000 cicli; accessi 326412, scritture 683, impronta 7b7be821e2cf026e
+P4: OK; sottile banco: AssertionError K0 ERRORE: impronta 'cc24953d101cd4ef', atteso '68aff4b0567ced7e'
+P5: OK; rtl traccia: passato; cicli 621533, accessi 153693, scritture 11075, testo 'ok\n', fine 3331305460, impronta '68aff4b0567ced7e', tutto '05a0b1b32028b015'
+P5: OK; gus traccia: passato; cicli 621533, accessi 153693, scritture 11075, testo 'ok\n', fine 3331305460, impronta '68aff4b0567ced7e', tutto '05a0b1b32028b015'
+P6: OK; istr traccia: passato; cicli 621533, accessi 153693, scritture 11075, testo 'ok\n', fine 3331305460, impronta '68aff4b0567ced7e', tutto 'b642092267ecad95'
+P7: OK; rtl sonda: passato; cicli 621533, accessi 153693, scritture 11075, testo 'ok\n', fine 3331305460, impronta '68aff4b0567ced7e', vecchi 307385, nuovi 0
+P7: OK; rtl sonda_tardi: passato; cicli 621533, accessi 153693, scritture 11075, testo 'ok\n', fine 3331305460, impronta '68aff4b0567ced7e', vecchi 0, nuovi 307385
+P7: OK; gus sonda: passato; cicli 621533, accessi 153693, scritture 11075, testo 'ok\n', fine 3331305460, impronta '68aff4b0567ced7e', vecchi 307385, nuovi 0
+P7: OK; gus sonda_tardi: passato; cicli 621533, accessi 153693, scritture 11075, testo 'ok\n', fine 3331305460, impronta '68aff4b0567ced7e', vecchi 0, nuovi 307385
+P8: OK; rtl non_esiste: test eseguiti [], chiesto non_esiste
+P9: OK; gus senza +FNXM: SimFailure Simulator shut down prematurely
+P9: OK; rtl senza +FNXM: passato
+P9: OK; gus-base senza +FNXM: si ferma
+P9: OK; rtl-base senza +FNXM: passato
+P10: OK; rtl conta_clock: passato; {'interno': 9.080146352000156, 'clock': 'gpi', 'fronti': 621533}
+registra: OK; rtl registra: passato; cicli 621533, accessi 153693, scritture 11075, testo 'ok\n', fine 3331305460, impronta '68aff4b0567ced7e'
+TUTTE LE PROVE TORNANO

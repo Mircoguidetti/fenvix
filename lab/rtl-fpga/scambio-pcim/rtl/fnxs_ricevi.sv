@@ -176,8 +176,10 @@ module fnxs_ricevi #(
   logic [BQ-1:0] qf [0:(1<<LQ)-1];         // le letture nell'ordine dei posti: al più NID
   logic [LQ:0]   qw, qr;
   wire           ar_ok = !m_arvalid || m_arready;
-  wire           sg_via = !azzera && ar_ok && sg_ora && sg_n != 4'(NSG);     // con sg_n < 8 un ID è libero
-  wire           ri_via = !azzera && ar_ok && !sg_via && cs == C_EMETTI && ep_req[c_p] == ep_att[c_p] && id_v && liberi >= (BB+1)'(c_len);
+  logic          tocca_ri;                 // dopo uno sguardo tocca alle righe, se ce ne sono: una shell che regge poche letture non le ferma
+  wire           ri_puo = cs == C_EMETTI && ep_req[c_p] == ep_att[c_p] && id_v && liberi >= (BB+1)'(c_len);
+  wire           sg_via = !azzera && ar_ok && sg_ora && sg_n != 4'(NSG) && !(ri_puo && tocca_ri);     // con sg_n < 8 un ID è libero
+  wire           ri_via = !azzera && ar_ok && !sg_via && ri_puo;
   wire [6:0]     al_4k = 7'd64 - {1'b0, c_pos[5:0]};
   logic          libera_v;                 // CONTROLLA ha finito con questo ID
   logic [4:0]    libera_t;
@@ -193,6 +195,7 @@ module fnxs_ricevi #(
         m_araddr <= c_base | {34'd0, c_pos & (giro_a - 24'd1), 6'd0};
       end
     end
+    if (azzera || ri_via) tocca_ri <= 1'b0; else if (sg_via) tocca_ri <= 1'b1;
     // sguardi
     if (azzera) begin sg_occ <= '0; sg_n <= '0; sg_conta <= '0; sg_ora <= 1'b1; end
     else begin

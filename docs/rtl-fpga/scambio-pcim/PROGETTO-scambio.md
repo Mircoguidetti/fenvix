@@ -42,7 +42,7 @@ memoria host ► AR/R ► sguardi (ID 24-31) ► coda e letto di ogni partecipan
 | `host/fnxs_host.h` | la parte host, in C: disposizione degli anelli, manda, ricevi, crediti. La usa il banco, e la userà il programma host |
 
 **Chi manda.** Le righe entrano nel buffer mentre si calcola il CRC. Con `tx_ultima` il lotto va in fila; se una riga era fuori ordine si butta tutto il lotto. Il messaggio parte se nell'anello c'è posto per tutto; la testata prende i crediti che aspettano per quel
-partecipante. Si scrive a raffiche spezzate ai 4 KB, poi il campanello. Un solo `AWID`. Se un anello è pieno il lotto in testa aspetta, ma crediti e campanelli per tutti continuano a partire.
+partecipante. Si scrive a raffiche spezzate ai 4 KB, poi il campanello. Un solo `AWID`. Se un anello è pieno il lotto in testa aspetta, ma i campanelli per tutti continuano a partire, e anche i crediti, finché chi non ha posto non ne deve ricevere più di 16: allora aspettano tutti, e si sblocca quando lui legge (regole 4 e 5 del contratto).
 
 **Chi riceve.** Un campanello nuovo alza `coda[p]`. Un partecipante alla volta, a giro, si chiede tutto il tratto da dove si era arrivati fino a `coda[p]`, a raffiche da al più 64 righe, ognuna con un ID
 suo e il suo posto già riservato nel buffer. Le risposte arrivano in qualunque ordine. Il controllo scorre le righe in ordine appena ci sono, una per ciclo, usando un riassunto di ogni riga (32 bit di CRC e i campi della testata) tenuto in una
@@ -82,7 +82,7 @@ lettura e scrittura limitata; scritture che si vedono in ritardo, anche **fuori 
 | giro di `pos` | partenza vicino a 2^24 (parametro solo per le prove) |
 | errori | ognuno dei 7 bit; `SLVERR`; scritture dei registri da acceso; un lotto con le righe mescolate si butta e quelli dopo arrivano; spegnere in mezzo al traffico: il modulo arriva a `fermo`, e dopo `rst` dei core, caricamento e sessione nuova la corsa dà i valori giusti, senza niente di quella vecchia; dopo un `SLVERR` la stessa strada; host che cade con un ingresso già consegnato e non ancora usato: quello nuovo spegne (dopo `fermo` nessuna scrittura), azzera, dà `rst`, carica, e la corsa dopo dà i valori giusti (macchina v4 vera). Lo stesso con l'AFI ricaricata (registri a 0) e lo stesso file, con un guasto apposta: l'host non azzera |
 | CRC | la tabella contro un CRC-32C scritto a parte e contro il valore noto di "123456789" (`0xE3069283`) |
-| **macchine v4 vere** | 2-3 `fnx4_macchina` con il loro scambio e l'host C: i programmi a caso di `core-v4` (usati da fuori), uscite, fermata e stato finale uguali al modello C++ |
+| **macchine v4 vere** | 1-4 `fnx4_macchina` con il loro scambio e l'host C: i programmi a caso di `core-v4` (usati da fuori), uscite, fermata e stato finale uguali al modello C++ |
 | durata | latenze e bande MISURATE nella 3a, quantità di Rocket a 64 core e lr10 (`a2-misura`, `lr10-fnxir/risultati`): cicli dall'ultima riga uscita all'ultima entrata, accanto a 890 e 1.878 |
 | guasti | una riga dell'RTL rotta alla volta: almeno una prova se ne accorge |
 
@@ -116,7 +116,7 @@ Yosys conta celle, anche lui uguale ovunque. **Quando si cambia idea:** se una p
 
 ## 7. Che cosa serve per l'innesto nella CL (dopo la sintesi di prova; non in questo lavoro)
 Si scrive nei risultati, con i numeri. L'elenco di partenza: gli anelli in un file di pagine grandi e un programma host che appena parte spegne tutte le FPGA (contratto, regola 8); un `rst` del core separato da quello del modulo, con un comando nell'OCL; collegare le porte a `cl_sh_pcim_*`; un posto per i registri nell'OCL (`CL.md` §2, padrone la fase 3); `rx_pronto` = 1; un registro AXI (`axi_register_slice`) verso la shell come fa AWS
-in `cl_pcim_mstr.sv`; pagine grandi, indirizzi fisici e bus master nel programma host (già fatti nella 3a, `misura/piattaforma_vera.c`).
+in `cl_pcim_mstr.sv`; pagine grandi, indirizzi fisici e bus master nel programma host (`RISULTATI-scambio.md` §6 punto 5).
 
 ## 8. Revisione
 Un giro = skill gstack 1.113.3.0 (commit 25e7792) e un revisore esterno (un'altra istanza di Claude, nuova, con solo i file e la domanda; Codex non è installato). Rapporti in `gstack/`. Voti: critici / alti / medi / bassi, solo con la prova.

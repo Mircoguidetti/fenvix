@@ -6,16 +6,6 @@ const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const onView = (el, fn, opt) => { const io = new IntersectionObserver(es => es.forEach(e => fn(e.isIntersecting, io)), opt); io.observe(el); return io; };
 const motion = !reduce && !!window.gsap;
-if (motion) document.documentElement.classList.add('motion');
-
-/* one clock for every loop, so "Pause motion" can stop them all */
-const clock = window.fenvixClock = { off: false, lost: 0, at: 0, now() { return (this.off ? this.at : performance.now()) - this.lost; },
-  toggle() { const t = performance.now(); if (this.off) this.lost += t - this.at; else this.at = t; this.off = !this.off; return this.off; } };
-$('pause').addEventListener('click', e => {
-  const off = clock.toggle();
-  if (off) gsap.globalTimeline.pause(); else gsap.globalTimeline.resume();
-  e.currentTarget.textContent = off ? 'Resume motion' : 'Pause motion';
-});
 
 /* ---------- navigation ---------- */
 const nav = $('nav'), menu = $('menu'), dd = $('dd'), ddb = $('ddb');
@@ -99,53 +89,11 @@ let held = null;
 hours.addEventListener('pointerdown', () => { held = hours.value; });
 hours.addEventListener('pointercancel', () => { if (held !== null && held !== hours.value) { hours.value = held; hours.dispatchEvent(new Event('input')); } held = null; });
 hours.addEventListener('input', () => { dayTween?.kill(); day.classList.remove('playing'); drawDay(); });
-$('again').addEventListener('click', () => { if (clock.off) $('pause').click(); playDay(); });
 drawDay();
-if (motion) onView(day, (v, io) => { if (v && !clock.off) { io.disconnect(); playDay(); } }, { rootMargin: '0px 0px -8% 0px' });
+if (motion) onView(day, (v, io) => { if (v) { io.disconnect(); playDay(); } }, { rootMargin: '0px 0px -8% 0px' });
 
-/* ---------- the same waveform twice, under a line you can drag ---------- */
-// PicoRV32 running the counter loop of its own testbench_ez.v, traced with Verilator 5.020 (see README)
-const T = {"mem_valid":[0,1,1,0,0,1,1,0,1,1,0,0,1,1,0,0,1,1,0,1,1,0,0,1,1,0,0,1,1,0,1,1,0,0,1,1,0,0,1,1,0,1,1,0,0,1,1,0],"mem_ready":[0,0,1,0,0,0,1,0,0,1,0,0,0,1,0,0,0,1,0,0,1,0,0,0,1,0,0,0,1,0,0,1,0,0,0,1,0,0,0,1,0,0,1,0,0,0,1,0],"mem_addr":[1020,16,16,16,16,20,20,20,1020,1020,1020,1020,8,8,8,8,12,12,12,1020,1020,1020,1020,16,16,16,16,20,20,20,1020,1020,1020,1020,8,8,8,8,12,12,12,1020,1020,1020,1020,16,16,16],"mem_rdata":[14,14,2138147,2138147,2138147,2138147,4284477551,4284477551,4284477551,14,14,14,14,41219,41219,41219,41219,1114387,1114387,1114387,15,15,15,15,2138147,2138147,2138147,2138147,4284477551,4284477551,4284477551,15,15,15,15,41219,41219,41219,41219,1114387,1114387,1114387,16,16,16,16,2138147,2138147],"reg_pc":[12,12,12,16,16,16,16,16,16,16,16,20,8,8,8,8,8,8,8,8,8,8,12,12,12,16,16,16,16,16,16,16,16,20,8,8,8,8,8,8,8,8,8,8,12,12,12,16]};
-const plot = $('plot'), wipe = $('wipe'), hex = v => (v >>> 0).toString(16).padStart(8, '0');
-const ROWS = [['clk', 'clk'], ['mem_valid', 'bit'], ['mem_ready', 'bit'], ['mem_addr', 'bus'], ['mem_rdata', 'bus'], ['reg_pc', 'bus']];
-$('sig').innerHTML = ROWS.map(r => `<div>${r[0]}</div>`).join('');
-function drawWaves() {
-  const w = plot.clientWidth, narrow = innerWidth <= 600, n = narrow ? 18 : 48, sx = w / n, rh = 54, y0 = 52;
-  let s = '';
-  ROWS.forEach(([name, kind], i) => {
-    const hi = y0 + i * rh + (narrow ? 22 : 14), lo = y0 + i * rh + (narrow ? 45 : 40), mid = (hi + lo) / 2;
-    if (narrow) s += `<text x="12" y="${y0 + i * rh + 14}">${name}</text>`;
-    if (kind === 'clk') { let d = ''; for (let k = 0; k < n; k++) d += `M${k * sx} ${lo}V${hi}h${sx / 2}V${lo}h${sx / 2}`; s += `<path d="${d}"/>`; return; }
-    const v = T[name];
-    if (kind === 'bit') { let d = `M0 ${v[0] ? hi : lo}`; for (let k = 1; k < n; k++) if (v[k] !== v[k - 1]) d += `H${k * sx}V${v[k] ? hi : lo}`; s += `<path d="${d}H${w}"/>`; return; }
-    for (let a = 0; a < n;) {
-      let b = a + 1; while (b < n && v[b] === v[a]) b++;
-      const x = a * sx, y = b * sx, e = 4;
-      s += `<path d="M${x + e} ${hi}H${y - e}L${y} ${mid}L${y - e} ${lo}H${x + e}L${x} ${mid}Z"/>`;
-      if (y - x > 84) s += `<text x="${x + 11}" y="${mid + 4.5}">${hex(v[a])}</text>`;
-      else if (y - x > 58) s += `<text x="${x + 10}" y="${mid + 4.5}">+${hex(v[a]).slice(-4)}</text>`; // cut on the left, marked as GTKWave does
-      a = b;
-    }
-  });
-  for (const id of ['wv', 'wf']) { $(id).setAttribute('viewBox', `0 0 ${w} 388`); $(id).innerHTML = s; }
-}
-let sway, touched = false, drag = null, was = 50;
-const setWipe = v => { const edge = 28 / plot.clientWidth * 100; plot.style.setProperty('--w', clamp(v, edge, 100 - edge) + '%'); };
-const take = () => { touched = true; sway?.kill(); };
-wipe.addEventListener('input', () => { take(); setWipe(+wipe.value); });
-// the whole plot is the handle; the range input stays for the keyboard and screen readers
-const dragTo = e => { const r = plot.getBoundingClientRect(); wipe.value = (e.clientX - r.left) / r.width * 100; setWipe(+wipe.value); };
-plot.addEventListener('pointerdown', e => { if (e.button) return; take(); was = wipe.value; drag = e.pointerId; plot.setPointerCapture(drag); if (e.pointerType === 'mouse') dragTo(e); });
-plot.addEventListener('pointermove', e => { if (e.pointerId === drag) dragTo(e); });
-for (const t of ['pointerup', 'pointercancel']) plot.addEventListener(t, e => { if (e.pointerId !== drag) return; drag = null; if (t === 'pointercancel') { wipe.value = was; setWipe(+was); } });
-addEventListener('pageshow', () => { if ($('hoursOut').textContent !== hours.value + ' h') drawDay(); if (!sway?.isActive()) setWipe(+wipe.value); });
-const roW = new ResizeObserver(drawWaves); roW.observe(plot);
-if (motion) onView(plot, (v, io) => {
-  if (!v) return; io.disconnect(); if (touched) return;
-  const s = { x: 50 };
-  sway = gsap.timeline({ onUpdate: () => { setWipe(s.x); wipe.value = s.x; } })
-    .to(s, { x: 82, duration: 1.5, ease: 'power2.inOut' }).to(s, { x: 20, duration: 2.1, ease: 'power2.inOut' }).to(s, { x: 50, duration: 1.4, ease: 'power2.inOut' });
-}, { rootMargin: '0px 0px -30% 0px' });
+// the browser can restore the slider after Back: draw the day again
+addEventListener('pageshow', () => { if ($('hoursOut').textContent !== hours.value + ' h') drawDay(); });
 
 /* ---------- CI run: one line changes, then the long tests pass ---------- */
 const TESTS = [['linux_boot', 472], ['irq_storm', 312], ['dma_stress', 200]];
@@ -170,46 +118,107 @@ if (motion) {
   });
   tl.to(footI, { opacity: 1, duration: .3 }, 7.8);
   tl.progress(1); let seen = false;
-  onView(run, v => { if (!v) tl.pause(); else if (!seen && !clock.off) { seen = true; tl.restart(); } else tl.play(); }, { threshold: .35 });
+  onView(run, v => { if (!v) tl.pause(); else if (!seen) { seen = true; tl.restart(); } else tl.play(); }, { threshold: .35 });
 }
 
-/* ---------- rolling window: cycles stream in, old ones fall away, a failure freezes it ---------- */
+/* ---------- a failing test: it runs, takes snapshots, fails, and only its last stretch is replayed ---------- */
 {
-  const cv = $('tapec'), g = cv.getContext('2d'), tape = $('tape'), win = $('win'), label = $('tcyc');
-  const PX = 13, FAIL = 48213907, RUN = 7.5, HOLD = 4.5, V = 5.2;   // V = columns per second
-  let W, H, L, R, rows, on = false, raf = 0, t0 = 0, cols = 0;
-  const hash = (c, r) => { let x = (c * 374761393 + r * 668265263) | 0; x = Math.imul(x ^ (x >>> 13), 1274126177); return ((x ^ (x >>> 16)) >>> 0) / 4294967296; };
-  // a signal keeps its value for a few cycles, like real state does
-  const value = (c, r) => { const len = 2 + Math.floor(hash(r, 991) * 9), k = Math.floor((c + r * 3) / len); return hash(k, r); };
-  const size = () => {
-    const b = cv.getBoundingClientRect(), t = win.getBoundingClientRect();
-    W = b.width; H = b.height; L = t.left - b.left; R = t.right - b.left;
-    cv.width = W * dpr; cv.height = H * dpr; rows = Math.floor((H - 78) / PX); cols = Math.ceil((R + 200) / PX);
-    frame(reduce || !on ? RUN + 1 : (clock.now() - t0) / 1000);
-  };
-  function frame(sec) {
-    const t = sec % (RUN + HOLD), hit = t >= RUN, head = FAIL - Math.max(0, RUN - t) * V, c0 = Math.floor(head), sub = head - c0;
-    tape.classList.toggle('hit', hit);
-    label.textContent = 'cycle ' + c0.toLocaleString('en-US');
-    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-    for (let k = 0; k < cols; k++) {
-      const c = c0 - k, x = R - 16 - (k + sub) * PX, out = clamp((L + 6 - x) / Math.max(90, L), 0, 1);
-      if (x < -PX || out >= 1) continue;
-      const enter = k === 0 ? clamp(sub * 3 + (hit ? 1 : 0), .15, 1) : 1;
-      for (let r = 0; r < rows; r++) {
-        const v = value(c, r), y = 54 + r * PX + out * out * (30 + hash(c, r) * 120);
-        const last = hit && k === 0;
-        if (v < .34 && !last) { g.globalAlpha = (1 - out) * enter; g.fillStyle = '#E4E9EA'; g.fillRect(x + 3.5, y + 3.5, 3, 3); continue; }
-        g.globalAlpha = (1 - out) * enter;
-        g.fillStyle = last ? '#C9262C' : v > .82 ? '#2F64F0' : v > .6 ? '#B4C8FA' : '#0F1A1F';
-        g.fillRect(x, y, PX - 3, PX - 3);
+  const svg = $('rsvg'), box = $('replay'), FAIL = 48213907, N = 36;
+  // an example, not a recording: the first two interrupts get their acknowledge, the third never does
+  const SIG = [
+    ['clk'],
+    ['irq', [5, 9, 16, 20, 27]],
+    ['irq_ack', [7, 9, 18, 20]],
+    ['state', [[0, 'RUN'], [7, 'HANDLER'], [13, 'RUN'], [18, 'HANDLER'], [24, 'RUN']]],
+    ['pc', [[0, '8000_1a40'], [4, '8000_1a44'], [7, '8000_2f10'], [10, '8000_2f14'], [13, '8000_1a48'], [18, '8000_2f10'], [21, '8000_2f14'], [24, '8000_1a4c'], [29, '8000_1a50']]]
+  ];
+  const ROWS = w => w < 706 ? SIG.slice(0, 4) : SIG;   // the pc values need the width
+  const LATE = 29;   // the cycle where the third acknowledge was due
+  const s = motion ? { run: 0, back: 0, open: 0, rep: 0, tag: 0 } : { run: 1, back: 1, open: 1, rep: 1, tag: 1 };
+  const mix = (a, b, t) => a + (b - a) * t;
+  let g = {}, el = {};
+
+  function build() {
+    const W = svg.clientWidth; if (!W) return;
+    const narrow = W < 640, sig = ROWS(W), L = W - 1, shots = narrow ? 4 : 7, gap = L / (shots + (narrow ? .8 : .72)), xs = shots * gap;
+    const y = 74, bh = 12, top = y + bh + (narrow ? 76 : 92), rh = narrow ? 58 : 46, x0 = narrow ? 0 : 104, bot = top + sig.length * rh + 58, dx = (L - x0) / N;
+    g = { L, xs, y, bh, top, bot, x0, dx, shots, gap };
+    let wave = '', names = '', words = '', wait = '';
+    sig.forEach(([name, v], i) => {
+      const yr = top + 8 + i * rh, hi = yr + (narrow ? 26 : 11), lo = yr + (narrow ? 48 : 35), mid = (hi + lo) / 2, X = k => x0 + k * dx;
+      names += `<text class="m q" x="${narrow ? 12 : 0}" y="${narrow ? yr + 16 : mid + 5}">${name}</text>`;
+      wait += `M${x0} ${mid}H${L}`;
+      if (name === 'clk') { let d = ''; for (let k = 0; k < N; k++) d += `M${X(k)} ${lo}V${hi}h${dx / 2}V${lo}h${dx / 2}`; wave += `<path d="${d}"/>`; return; }
+      if (typeof v[0] === 'number') {
+        let up = 0, d = `M${x0} ${lo}`;
+        for (const k of v) { up ^= 1; d += `H${X(k)}V${up ? hi : lo}`; }
+        const late = name === 'irq_ack';
+        wave += `<path d="${d}H${late ? X(LATE) : L}"/>`;
+        if (late) { wave += `<path class="bad" d="M${X(LATE)} ${lo}H${L}"/>`; words += `<text class="r" x="${(X(LATE) + L) / 2}" y="${lo - 9}" text-anchor="middle">${L - X(LATE) < 130 ? 'no ack' : 'no acknowledge'}</text>`; }
+        return;
       }
-    }
-    g.globalAlpha = 1;
+      v.forEach(([k, label], j) => {
+        const a = X(k), b = j + 1 < v.length ? X(v[j + 1][0]) : L, e = 4;
+        wave += `<path d="M${a + e} ${hi}H${b - e}L${b} ${mid}L${b - e} ${lo}H${a + e}L${a} ${mid}Z"/>`;
+        const short = name === 'pc' ? label.slice(-4) : 'ISR', fit = t => t.length * 8.5 + 13 < b - a;
+        if (fit(label)) words += `<text class="m" x="${a + 11}" y="${mid + 5}">${label}</text>`;
+        else if (fit(short)) words += `<text class="m" x="${a + 10}" y="${mid + 5}">${short}</text>`;
+      });
+    });
+    const f = y + bh, h = top - f, r = 14;
+    const cams = [...Array(shots).keys()].map(i => { const x = (i + 1) * gap; return `<g class="shot" data-x="${x}"><path d="M${x} 62V${y}" stroke="currentColor" stroke-width="1.75"/><use class="cam" href="#i-camera" x="${x - 12}" y="34" width="24" height="24"/></g>`; }).join('');
+    svg.setAttribute('viewBox', `0 0 ${W} ${bot + 2}`); svg.style.height = bot + 2 + 'px';
+    svg.innerHTML = `<defs><clipPath id="rclip"><rect id="rcr" x="${x0}" y="${top}" height="${bot - top}" width="0"/></clipPath></defs>
+      <path id="rfun" fill="#EEF3FE" d="M${xs} ${f}C${xs} ${f + h * .62} ${x0} ${f + h * .38} ${x0} ${top}V${bot - r}Q${x0} ${bot} ${x0 + r} ${bot}H${L}V${f}Z"/>
+      <rect x="0" y="${y}" width="${L}" height="${bh}" fill="#E1E6E6"/><rect id="rrun" x="0" y="${y}" height="${bh}" fill="#0F1A1F"/>
+      <rect id="rlast" x="${xs}" y="${y}" width="${L - xs}" height="${bh}" fill="#B4C8FA"/><rect id="rrep" x="${xs}" y="${y}" height="${bh}" fill="#2F64F0"/>
+      ${cams}
+      <text id="rlab" class="q" x="0" y="16">${narrow ? 'Snapshots' : 'Snapshots while the test runs'}</text>
+      <text id="rcyc" x="${L}" y="16" text-anchor="end"></text>
+      <text id="ronly" class="b" x="${L - 16}" y="${top - 14}" text-anchor="end">Only this stretch is replayed</text>
+      <path id="rwait" stroke="#E1E6E6" stroke-width="1.5" d="${wait}"/>
+      <text id="rspan" class="q" x="${x0 + (narrow ? 12 : 16)}" y="${bot - 16}">${W < 300 ? '' : narrow ? 'Last ' : 'The last '}${N} cycles</text>
+      ${names}<g clip-path="url(#rclip)"><g class="wave">${wave}</g>${words}</g>
+      <path id="rcur" stroke="#2F64F0" stroke-width="2"/><path id="rhead" fill="#2F64F0"/>
+      <path id="rfail" stroke="#C9262C" stroke-width="2.5"/>
+      <g id="rtag"><path d="M${L - 176} ${bot}V${bot - 32}q0 -10 10 -10H${L}V${bot}Z" fill="#0F1A1F"/><use href="#i-file-down" x="${L - 160}" y="${bot - 30}" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><text class="m w" x="${L - 132}" y="${bot - 16}">irq_storm.fst</text></g>`;
+    el = Object.fromEntries(['rcr', 'rwait', 'rfun', 'rrun', 'rlast', 'rrep', 'rcyc', 'ronly', 'rspan', 'rcur', 'rhead', 'rfail', 'rtag'].map(id => [id, $(id)]));
+    el.shots = [...svg.querySelectorAll('.shot')];
+    paint();
   }
-  const loop = () => { raf = 0; if (!on) return; frame((clock.now() - t0) / 1000); raf = requestAnimationFrame(loop); };
-  const roT = new ResizeObserver(size); roT.observe(cv);
-  if (!reduce) onView(tape, v => { if (v && !on && !clock.off) t0 = clock.now(); on = v; if (on && !raf) raf = requestAnimationFrame(loop); });
+  function paint() {
+    if (!el.rrun) return;
+    const { L, xs, y, bh, top, bot, x0 } = g, at = s.run * L, failed = s.run >= 1;
+    el.rrun.setAttribute('width', at);
+    for (const c of el.shots) c.style.opacity = at >= +c.dataset.x ? 1 : 0;
+    el.shots.at(-1).style.color = s.back >= 1 ? '#1D4ED8' : '';
+    el.rcyc.textContent = (failed ? 'Fails at cycle ' : 'Cycle ') + Math.floor(s.run * FAIL).toLocaleString('en-US');
+    el.rcyc.setAttribute('class', failed ? 'r' : '');
+    el.rlast.style.opacity = s.back >= 1 ? 1 : 0;
+    el.rrep.setAttribute('width', s.rep * (L - xs));
+    el.rfun.style.opacity = el.ronly.style.opacity = el.rspan.style.opacity = s.open;
+    el.rwait.style.opacity = 1 - s.open;
+    el.rcr.setAttribute('width', s.rep * (L - x0 + 1));
+    // the blue marker goes back to the last snapshot, then moves along the bar and the waveform together
+    const moving = s.back > 0 && s.rep < 1, hx = s.back < 1 ? mix(L, xs, s.back) : mix(xs, L, s.rep), wx = mix(x0, L, s.rep);
+    el.rhead.style.opacity = moving ? 1 : 0; el.rhead.setAttribute('d', `M${hx} ${y - 3}l-7 -11h14z`);
+    el.rcur.style.opacity = moving && s.rep > 0 ? 1 : 0; el.rcur.setAttribute('d', `M${wx} ${top}V${bot}`);
+    el.rfail.style.opacity = failed ? 1 : 0; el.rfail.setAttribute('d', `M${L} 26V${mix(y + bh, bot, s.open)}`);
+    el.rtag.style.opacity = s.tag;
+  }
+  const roR = new ResizeObserver(build); roR.observe(box); build();
+  if (motion) {
+    const tl = gsap.timeline({ paused: true, onUpdate: paint });
+    tl.fromTo(s, { run: 0 }, { run: 1, duration: 2.8, ease: 'none' })
+      .fromTo(s, { back: 0 }, { back: 1, duration: .8, ease: 'power2.inOut' }, 3.5)
+      .fromTo(s, { open: 0 }, { open: 1, duration: .6, ease: 'power2.out' }, 4.2)
+      .fromTo(s, { rep: 0 }, { rep: 1, duration: 3, ease: 'none' }, 4.8)
+      .fromTo(s, { tag: 0 }, { tag: 1, duration: .3 }, 7.9);
+    // it plays once and rests on the finished picture; it plays again only after leaving the screen
+    let played = false;
+    onView(box, v => { if (v && !played) { played = true; tl.restart(); } }, { threshold: .35 });
+    onView(box, v => { if (!v) { played = false; tl.pause(0); paint(); } });
+  }
 }
 
 /* ---------- traffic that never leaves the account ---------- */
@@ -223,7 +232,7 @@ if (motion) {
   if (motion) {
     let k = 0, sum = all, timer = 0;
     const step = () => {
-      if (clock.off || document.hidden) return;
+      if (document.hidden) return;
       if (k === FLOW.length) k = 0;
       if (k === 0) { sum = 0; for (const r of rows.children) r.style.opacity = .4; }   // a new run starts, the old rows fade
       const f = FLOW[k++], shown = { v: sum }; sum += f[2];
@@ -235,68 +244,69 @@ if (motion) {
   }
 }
 
-/* ---------- a week of use: tall bars are the hours with a test running ---------- */
-{
-  const RUNS = [[10, 2], [15, 2], [33, 3], [39, 2], [57, 2], [61, 4], [83, 2], [87, 3], [105, 2], [110, 6], [130, 3]];
-  const billed = new Set(RUNS.flatMap(([a, n]) => [...Array(n).keys()].map(i => a + i))), row = $('hrs'), out = $('billed');
-  row.innerHTML = [...Array(168).keys()].map(h => `<i class="${billed.has(h) ? 'b' : ''}"></i>`).join('');
-  out.textContent = billed.size;
-  if (motion) onView(row, (v, io) => {
-    if (!v || clock.off) return; io.disconnect();
-    const s = { h: 0 }, bars = [...row.children], order = [...billed].sort((a, b) => a - b);
-    order.forEach(h => bars[h].classList.remove('b'));
-    gsap.to(s, { h: 168, duration: 3, ease: 'none', onUpdate() {
-      const past = order.filter(h => h < s.h); past.forEach(h => bars[h].classList.add('b')); out.textContent = past.length;
-    } });
-  }, { rootMargin: '0px 0px -4% 0px' });
-}
+/* ---------- pricing: the meter only moves while it can be seen ---------- */
+if (motion) onView($('plans'), v => $('plans').classList.toggle('go', v));
 
-/* ---------- copy ---------- */
-let back = 0;
-$('copy').addEventListener('click', e => {
-  const b = e.currentTarget, t = b.querySelector('span');
-  const say = (msg, ok) => { t.textContent = msg; b.classList.toggle('done', ok); clearTimeout(back); back = setTimeout(() => { t.textContent = 'Copy'; b.classList.remove('done'); }, 1600); };
-  (navigator.clipboard?.writeText($('cmd').textContent) ?? Promise.reject()).then(() => say('Copied', true), () => {
-    getSelection().selectAllChildren($('cmd')); say('Selected', false);
-  });
-});
-
-/* ---------- a wafer under test, die by die ---------- */
-{
-  const cv = $('wafer'), g = cv.getContext('2d');
-  let W, H, dies = [], on = false, raf = 0, t0 = clock.now(), Rr, cx, cy;
-  const size = () => {
-    const b = cv.getBoundingClientRect(); W = b.width; H = b.height; cv.width = W * dpr; cv.height = H * dpr;
-    Rr = Math.min(W * .46, 620); if (W < 600) Rr = W * .62; cx = W / 2; cy = Rr + 6;
-    const d = Rr / (W < 600 ? 7.5 : 11.5), dw = d, dh = d * .84; dies = [];
-    for (let r = 0, y = cy - Rr + dh * .55; y < H; y += dh, r++) {
-      const line = [];
-      for (let i = -14; i <= 14; i++) {
-        const x = cx + i * dw - dw / 2, ex = Math.max(Math.abs(x - cx), Math.abs(x + dw - cx)), ey = Math.max(Math.abs(y - cy), Math.abs(y + dh - cy));
-        if (Math.hypot(ex, ey) < Rr - 8) line.push([x, y, dw, dh]);
+/* ---------- thin wires behind the last section, as on fenvix.dev: they never cross the text ---------- */
+function wires(cv, keep) {
+  const g = cv.getContext('2d'), P = 26, LAYERS = 4, STEP = 2.8, DRAW = 3.2, GLOW = 1.4, HOLD = 4, FADE = 2.4, PAD = 28;
+  const CYCLE = LAYERS * STEP + DRAW + HOLD + FADE;
+  let W = 0, H = 0, nets = [], seed = 11, round = 0, t0 = performance.now(), on = false, raf = 0;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  function route() {
+    seed = 11 + round * 7919; nets = [];
+    const cols = Math.max(4, Math.floor(W / P)), rows = Math.max(4, Math.floor(H / P)), c = cv.getBoundingClientRect();
+    const no = keep.map(e => { const r = e.getBoundingClientRect(); return [r.left - c.left - PAD, r.top - c.top - PAD, r.right - c.left + PAD, r.bottom - c.top + PAD]; });
+    const hits = ([ax, ay], [bx, by]) => no.some(([l, t, r, b]) => Math.max(ax, bx) >= l && Math.min(ax, bx) <= r && Math.max(ay, by) >= t && Math.min(ay, by) <= b);
+    for (let layer = 0; layer < LAYERS; layer++) {
+      const want = Math.max(2, Math.round(cols * rows / ((34 + layer * 10) * 8)));
+      for (let k = 0, tries = 0; k < want && tries < want * 30; tries++) {
+        let x = Math.floor(rnd() * cols), y = Math.floor(rnd() * rows), flat = layer % 2 === 0, len = 0;
+        const pts = [[x * P + .5, y * P + .5]], legs = 2 + Math.floor(rnd() * 3);
+        for (let j = 0; j < legs; j++, flat = !flat) {
+          const d = (2 + Math.floor(rnd() * 9)) * (rnd() < .5 ? -1 : 1), [px, py] = pts[pts.length - 1];
+          if (flat) x = clamp(x + d, 0, cols); else y = clamp(y + d, 0, rows);
+          pts.push([x * P + .5, y * P + .5]); len += Math.abs(x * P + .5 - px) + Math.abs(y * P + .5 - py);
+        }
+        const wait = layer * STEP + rnd() * (STEP - .3);
+        if (len && !pts.some((q, j) => j && hits(pts[j - 1], q))) { nets.push({ pts, len, wait }); k++; }
       }
-      if (r % 2) line.reverse(); dies.push(...line);
     }
-    frame(reduce ? 1e6 : (clock.now() - t0) / 1000);
-  };
-  function frame(sec) {
-    const n = dies.length, cyc = n / 9 + 3, k = reduce ? n * .62 : (sec % cyc) * 9, fade = reduce ? 1 : clamp((cyc - sec % cyc) / 1, 0, 1);
-    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-    g.lineWidth = 1.5; g.strokeStyle = '#C9D2D3'; g.beginPath(); g.arc(cx, cy, Rr, 0, 7); g.stroke();
-    dies.forEach(([x, y, w, h], i) => {
-      const age = k - i, X = x + 2, Y = y + 2, w2 = w - 4, h2 = h - 4;
-      g.globalAlpha = 1; g.strokeStyle = '#DCE2E3'; g.lineWidth = 1; g.strokeRect(X + .5, Y + .5, w2 - 1, h2 - 1);
-      if (age <= 0) return;
-      const hot = Math.exp(-age / 5);
-      g.globalAlpha = fade * .16; g.fillStyle = '#2F64F0'; g.fillRect(X, Y, w2, h2);
-      g.globalAlpha = fade * hot; g.fillRect(X, Y, w2, h2);
-      g.globalAlpha = fade * (.35 + hot * .65); g.fillStyle = hot > .3 ? '#fff' : '#2F64F0';
-      const u = w2 / 8; g.fillRect(X + u, Y + u, u * 2, h2 - u * 2); g.fillRect(X + u * 5, Y + u, u * 2, h2 - u * 2); g.fillRect(X + u * 3.4, Y + u, u * 1.2, h2 * .4);
-    });
+  }
+  function trace({ pts, len }, share) {
+    let left = len * share;
+    g.beginPath(); g.moveTo(...pts[0]);
+    for (let i = 1; i < pts.length && left > 0; i++) {
+      const [ax, ay] = pts[i - 1], [bx, by] = pts[i], seg = Math.abs(bx - ax) + Math.abs(by - ay), u = seg ? Math.min(1, left / seg) : 1;
+      g.lineTo(ax + (bx - ax) * u, ay + (by - ay) * u); left -= seg;
+    }
+    g.stroke();
+  }
+  function frame(t) {
+    const fade = clamp((CYCLE - t) / FADE, 0, 1);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineWidth = 1;
+    for (const n of nets) {
+      const age = t - n.wait, p = clamp(age / DRAW, 0, 1), glow = clamp(1 - (age - DRAW) / GLOW, 0, 1);
+      if (p <= 0) continue;
+      g.globalAlpha = fade; g.strokeStyle = 'rgba(15,26,31,.075)'; trace(n, p);
+      if (glow > 0) { g.globalAlpha = fade * glow * (p < 1 ? .9 : .6); g.strokeStyle = 'rgba(15,26,31,.12)'; trace(n, p); }
+    }
     g.globalAlpha = 1;
   }
-  const loop = () => { raf = 0; if (!on) return; frame((clock.now() - t0) / 1000); raf = requestAnimationFrame(loop); };
-  const roF = new ResizeObserver(size); roF.observe(cv);
-  if (!reduce) onView(cv, v => { if (v && !on && !clock.off) t0 = clock.now(); on = v; if (on && !raf) raf = requestAnimationFrame(loop); });
+  const rest = LAYERS * STEP + DRAW + GLOW;   // everything drawn: the still picture for reduced motion
+  const tick = now => {
+    const t = (now - t0) / 1000, r = Math.floor(t / CYCLE);
+    if (r !== round) { round = r; route(); }
+    frame(t % CYCLE);
+  };
+  const size = () => {
+    const b = cv.getBoundingClientRect(); if (!b.width) return;
+    W = b.width; H = b.height; cv.width = W * dpr; cv.height = H * dpr; route();
+    if (reduce) frame(rest); else tick(performance.now());
+  };
+  const loop = now => { raf = 0; if (!on) return; tick(now); raf = requestAnimationFrame(loop); };
+  const roL = new ResizeObserver(size); roL.observe(cv); document.fonts?.ready.then(size);
+  if (!reduce) onView(cv, v => { on = v; if (on && !raf) raf = requestAnimationFrame(loop); });
 }
+wires($('flines'), [...document.querySelectorAll('#start .wrap > *')]);
 }

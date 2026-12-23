@@ -30,7 +30,7 @@ struct Conf {
   Tempi t;
 };
 struct Lotto { int can; uint16_t corsa; uint32_t k; int righe; std::vector<uint32_t> d; };
-struct Canale { int s, d; uint16_t ld, ls; int q, cred, rimasti, righe = 0; };   // righe: 0 = a caso
+struct Canale { int s, d; uint16_t ld, ls; int q, cred, rimasti, righe = 0; uint64_t arrivo = 0; };   // righe: 0 = a caso; arrivo: dell'ultimo lotto
 
 struct Corsa {
   Conf c; Caso caso; Memoria mem;
@@ -43,6 +43,7 @@ struct Corsa {
   uint64_t moto = 0, lotti_ok = 0, crediti_ok = 0, host_prossimo = 0, riletture = 0, righe_ok = 0;
   uint64_t tot_mess = 0, tot_righe = 0, righe_a_host = 0, righe_da_host = 0;
   bool traffico = false, rilegge_ok = false;
+  uint64_t ritardo_credito[9]{};                               // da quando un lotto arriva a quando chi l'ha mandato ha il credito, al più
   uint64_t prima_tx = 0, ultima_tx = 0, prima_rx = 0, ultima_rx = 0;      // per la prova "durata"
   struct Macchina {                                            // la macchina finta di una FPGA
     bool tx = false; Lotto l; int riga = 0; int s = 0;
@@ -59,9 +60,10 @@ struct Corsa {
 
   Corsa(const Conf &c_, uint64_t seme) : c(c_), caso(seme * 7919 + 13), mem(9 * ((size_t)2048 << c_.a) + 4096, 0x4000000000ull, caso) {
     mem.t = c.t;
+    Verilated::randReset(2); Verilated::randSeed((int)(seme % 2000000000) + 1);              // i registri senza `rst` partono a caso
     // le zone, in ordine a caso e con buchi: un indirizzo sbagliato si vede
     std::vector<int> o{0, 1, 2, 3, 4, 5, 6, 7, 8}; std::shuffle(o.begin(), o.end(), caso.g);
-    h.n = c.n; h.a = c.a; h.pos0 = POS0; h.cadenza = c.cadenza;
+    h.n = h.tutte = c.n; h.a = c.a; h.pos0 = POS0; h.cadenza = c.cadenza;
     for (int i = 0; i < 9; i++) { uint64_t off = (uint64_t)o[i] * ((uint64_t)2048 << c.a); h.vir[i] = &mem.m[off]; h.fis[i] = mem.base + off; }
     for (auto &b : mem.m) b = (uint8_t)caso.g();                 // la memoria all'inizio è sporca
     h.p.ctx = this;
@@ -122,7 +124,7 @@ struct Corsa {
     Lotto &e = q.front();
     if (e.can != a->second || e.corsa != l.corsa || e.k != l.k || e.righe != l.righe) return male(o.str() + "lotto fuori ordine o testata sbagliata");
     if (e.d != l.d) return male(o.str() + "dati sbagliati");
-    q.pop_front(); lotti_ok++; righe_ok += l.righe; moto = mem.ciclo;
+    q.pop_front(); lotti_ok++; righe_ok += l.righe; moto = k.arrivo = mem.ciclo;
     uint64_t t = mem.ciclo + 1 + c.attesa_min + caso(c.attesa_credito + 1);
     (d == H ? crediti_host : mac[d].crediti).emplace(t, std::make_pair(k.s, k.ls));
   }
@@ -131,7 +133,7 @@ struct Corsa {
     if (a == parte[s].end()) return male("credito sconosciuto a " + std::to_string(s));
     Canale &k = can[a->second];
     if (++k.cred > k.q) male("un credito di troppo a " + std::to_string(s));
-    crediti_ok++; moto = mem.ciclo;
+    crediti_ok++; moto = mem.ciclo; ritardo_credito[s] = std::max(ritardo_credito[s], mem.ciclo - k.arrivo);
   }
 
   void guida(int f) {
@@ -197,7 +199,7 @@ struct Corsa {
       Modulo *v = x[f].get(); bool ing = v->tx_v || v->cr_v;
       v->clk = 1; v->eval();
       ing_prima[f] = ing_prima[f] << 1 | ing;
-      mem.stato((int)f, v, guarda[f] && !v->rst ? v->c_rd : 0, ing_prima[f] & 7);
+      bool letto = guarda[f] && !v->rst; mem.stato((int)f, v, letto ? v->c_rd : 0, ing_prima[f] & 7, letto);
       if (guarda[f]) { guarda[f] = false; v->c_req = 0; }
     }
   }
@@ -217,7 +219,7 @@ struct Corsa {
       int i = scegli_canale(H);
       if (i < 0) break;
       Canale prima = can[i]; Lotto l = fai_lotto(i);
-      if (fnxs_manda(&h, prima.d, prima.ld, l.corsa, l.k, l.righe, l.d.data())) { attesi[H][prima.d].push_back(l); moto = mem.ciclo; righe_da_host += l.righe; }
+      if (fnxs_manda(&h, prima.d, prima.ld, l.corsa, l.k, l.righe, l.d.data()) == 1) { attesi[H][prima.d].push_back(l); moto = mem.ciclo; righe_da_host += l.righe; }
       else can[i] = prima;
     }
     while (!crediti_host.empty() && crediti_host.begin()->first <= mem.ciclo) {
@@ -318,6 +320,7 @@ static Conf conf_a_caso(const std::string &fam, uint64_t seme) {
   }
   if (fam == "mestesso") { c.n = (int)r.fra(1, 3); c.lotti = 40; c.canali = 1; }
   if (fam == "spegni") { c.riavvii = 3; c.n = (int)r.fra(1, 5); c.lotti = 40; c.host_pausa = 0; if (r.su(1, 2)) c.t.v1 = 3000; }
+  c.t.aw_aspetta_w = r.su(1, 4); if (r.su(1, 8)) c.t.letture = r.fra(1, 8);
 #define O(campo) c.campo = (decltype(c.campo))op(#campo, (double)c.campo)
   O(n); O(a); O(canali); O(lotti); O(righe); O(q); O(attesa_credito); O(buchi); O(rx_ferma); O(host_ogni); O(host_pausa); O(cadenza);
   O(t.lr0); O(t.lr1); O(t.v1); O(t.in_ordine); O(t.pezzi); O(t.mescola); O(t.pronto); O(t.banda_r); O(t.banda_w);
@@ -348,8 +351,9 @@ static Esito corsa_a_caso(const std::string &fam, uint64_t seme) {
         for (auto &v : k.x) v->rst = 1;
         k.passo(); k.passo();
         for (auto &v : k.x) v->rst = 0;
+        k.passo();                         // `fermo` torna alto un ciclo dopo `rst`: qui l'host legge senza ritardo, sulla scheda no
       }
-      if (k.caso.su(1, 2)) { fnxs_host z = k.h; memset(&k.h, 0, sizeof k.h); k.h.p = z.p; k.h.n = z.n; k.h.a = z.a; k.h.pos0 = z.pos0; k.h.cadenza = z.cadenza;
+      if (k.caso.su(1, 2)) { fnxs_host z = k.h; memset(&k.h, 0, sizeof k.h); k.h.p = z.p; k.h.n = z.n; k.h.tutte = z.tutte; k.h.a = z.a; k.h.pos0 = z.pos0; k.h.cadenza = z.cadenza;
         memcpy(k.h.vir, z.vir, sizeof z.vir); memcpy(k.h.fis, z.fis, sizeof z.fis); }     // un programma host nuovo
       k.nuovi_canali();                    // rst e caricamento dei core
       if (!k.accendi()) break;

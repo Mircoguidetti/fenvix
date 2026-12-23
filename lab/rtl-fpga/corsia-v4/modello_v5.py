@@ -44,6 +44,13 @@ def regola(cond, num, testo):
         raise Errore(num, testo)
 
 
+def solo_interi(x, dove='documento'):
+    """K13: la v4 guarda solo gli intervalli, e 7.5 le andrebbe bene"""
+    K.esige(type(x) not in (float, bool), 13, f'{dove}: {x} non è un numero intero')
+    for k, y in x.items() if type(x) is dict else enumerate(x) if type(x) in (list, tuple) else ():
+        solo_interi(y, f'{dove}, {k}')
+
+
 class Programma(MV.Programma):
     """`dati`: i byte di NOME.fnxc.bin. `senza`: controlli K da non fare prima di partire, solo per le prove (None: tutti)."""
 
@@ -65,12 +72,10 @@ class Programma(MV.Programma):
         for n in ('isa', 'voli', 'F', 'NX', 'NY', 'L', 'Lf', 'Sc', 'Pc', 'vcpl', 'R', 'Rn', 'Rnd'):
             K.esige(type(doc.get(n)) is int, 1, f'parametro {n} mancante o non intero')
         self.base, self.Lf, self.Sc, self.Pc = doc['NX'] * doc['NY'], doc['Lf'], doc['Sc'], doc['Pc']
+        solo_interi(doc)
         MV.esige(1 <= doc['F'] <= 8, 'F fuori dai limiti (ISA v4 §1)')
         MV.esige(set(istruzioni) <= {(k['fpga'], k['core']) for k in doc['core']}, 'istruzioni per un core che non c\'è')
         self.corsie = {c['fpga']: c for c in K.leggi_corsie(doc['corsie'], self.dati, doc['corsia_sha256'], doc['F'])}      # K13
-        for k in doc['core']:                                   # la v4 guarda solo l'intervallo: 7.5 le andrebbe bene
-            K.esige(all(type(x) is int for x in (k['fpga'], k['core'], k['Rd'], *k['tabella'], *(y for z in (*k['init'], *k.get('cassetta', ())) for y in z))), 13,
-                    f'core {(k["fpga"], k["core"])}: un numero non è intero')
         self._controlli(doc, istruzioni)                        # K1-K12
         self.veloci = {}                                        # f -> {ciclo: [(posto, nome, campi)]}
         for f, c in self.corsie.items():
@@ -114,7 +119,7 @@ class Programma(MV.Programma):
             if c != self.base:
                 super()._nome_posti([(f, c, r)], n, 1, insieme, occupati)
                 continue
-            MV.esige(f in self.corsie and type(r) is int and 0 <= r < K.RC, f'{n}: posto {(f, c, r)} inesistente')
+            MV.esige(f in self.corsie and 0 <= r < K.RC, f'{n}: posto {(f, c, r)} inesistente')
             MV.esige((f, c, r) not in occupati, f'{n}: posto {(f, c, r)} già di un altro nome')
             insieme.add((f, c, r))
 
