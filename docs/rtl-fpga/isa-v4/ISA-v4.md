@@ -1,4 +1,4 @@
-# Contratto ISA del motore, versione 4 (revisione 4.2): due Vcycle in volo (22/12/2026)
+# Contratto ISA del motore, versione 4 (revisione 4.2): due Vcycle in volo (23/12/2026)
 
 Stato: **proposta scritta e provata su un modello e, per V = 1, su un core RTL in simulazione; non ancora adottata** (revisione: §14; cambi: §15). Il core e il modello C++ di oggi seguono la
 versione 2 (`contratti/ISA.md`), che resta valida e non è stata toccata; il compilatore vero scrive ancora la versione 1
@@ -425,7 +425,7 @@ MISURATO, 4.610-5.144 con le `XRCV`; t_x 3,56-7,51 µs STIMATO). Programma `docs
 - **Guadagno massimo sulla v2 che scambia in coda al calcolo: da 1,33 a 1,66 volte** (1,28-1,58 senza contare due volte le righe), se lo scambio si
   nasconde tutto e VCPL cresce solo delle `XRCV` (da 31,9-38,2 a 48,6-54,2 kHz). **Gran parte non viene dalla v4:** anche la v2 può mandare i valori
   durante il calcolo e consegnarli a motore fermo. Contro quella, a pari compilatore, la v4 vale 0,97-1,07 volte con scadenze a 0 e 1,05-1,36 con
-  scadenze al 20-40 % del calcolo (STIMATO, `docs/rtl-fpga/core-v4/conti-d4/risultato.txt`). Con i calendari completi del 23/12 è 1,06-1,09 (`docs/rtl-fpga/core-v4/CONFRONTO-D4.md` §3).
+  scadenze al 20-40 % del calcolo (STIMATO, `docs/rtl-fpga/core-v4/conti-d4/risultato.txt`). Con i calendari completi del 23/12 è 1,06-1,09 (v4 MISURATA a parte il trasporto, l'altra STIMATA, `docs/rtl-fpga/core-v4/CONFRONTO-D4.md` §3).
 - **Costo delle `XRCV`: VCPL cresce dell'1,7-3,6 %** (MISURATO, Rocket a 64 core con A2, sei programmi, `docs/rtl-fpga/core-v4/conti-d4/xrcv.txt`), se il compilatore divide i valori:
   **di uno stesso lotto un core ne riceve al più 16**, gli altri entrano da un altro core e arrivano con un `SEND`. Senza dividerli il core più carico ne ha 548, più dei 256 posti, VCPL
   cresce del 6,9 % e lo scambio con i valori mandati entro il 40 % del calcolo sale da 1.485 a 1.841 cicli (un programma), perché un core prende un valore per ciclo. I registri della rete vivi insieme arrivano a 384 in

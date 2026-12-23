@@ -6,8 +6,8 @@ Richiesta: `PIANO-v4.md` §11, D4. **Decide Mirco.** Etichette: MISURATO, STIMAT
 **Domanda per Mirco: passiamo al core v4 e gli diamo una delle 5 sintesi già approvate (di solito 9-15 €, al massimo 20)? Io consiglio sì.**
 
 - **La notizia buona:** l'obiettivo (lr10 tre volte più veloce che con Verilator) adesso è raggiunto **in tutte e tre le strade**, anche con il core di oggi, se il circuito regge circa 131-138 MHz
-  (STIMATO) e se le FPGA si scambiano i valori da sole attraverso la memoria dell'host (PCIM). Se a spostarli è il programma dell'host, con i tempi misurati la A non basta, e B e v4 ci arrivano
-  solo a pelo. Ieri sembrava al limite, perché lr10 era stimato; stanotte è stato compilato quello vero, e fra le FPGA manda molto meno.
+  (STIMATO) e se le FPGA si scambiano i valori da sole attraverso la memoria dell'host (PCIM). Se a spostarli è il programma dell'host, con i tempi misurati la A si ferma a 2,6; B e v4
+  arrivano a 3 solo se i valori partono entro circa metà del calcolo, e questo su lr10 non è misurato. Ieri sembrava al limite, perché lr10 era stimato; stanotte è stato compilato quello vero, e fra le FPGA manda molto meno.
 - **Quindi la v4 non serve per arrivare a 3 volte. Serve per andare più veloce:** a pari clock 1,33-1,57 volte la strada A e **1,06-1,09 volte la strada B** sul Rocket a 64 core (§3). Un test più
   corto costa meno FPGA: con il motore al 3× contro Verilator si vince in costo solo in un caso stretto (`PIANO-v4.md` §2). Contro la B è un vantaggio piccolo, e resta solo se il clock regge.
 - **Il prezzo:** circa 7,5 giorni in più di A e 4,5 in più di B (STIMATI), e i 9-20 € della sintesi di prova, già approvati.
@@ -30,7 +30,7 @@ Richiesta: `PIANO-v4.md` §11, D4. **Decide Mirco.** Etichette: MISURATO, STIMAT
 della B si fa la B (§5). Fra 95 e 100 % si accetta che su lr10 la v4 possa andare un po' più piano, perché il circuito c'è già e ha un passo dopo.
 
 **Le parole:** *lr10* = il chip dell'obiettivo, 97 core Rocket. *Sintesi* = la traduzione del nostro circuito in quello vero della FPGA: dice clock e spazio. *Clock* = la frequenza che il circuito regge
-davvero. *Trasporto* = il viaggio dei valori da una FPGA all'altra; *leggero* e *pesante* (o *veloce* e *lento*) sono il suo caso migliore e peggiore. *VCPL* = cicli di clock per calcolare un ciclo del chip.
+davvero, contata al più 250 MHz perché la CL gira lì. *Trasporto* = il viaggio dei valori da una FPGA all'altra; *leggero* e *pesante* (o *veloce* e *lento*) sono il suo caso migliore e peggiore. *VCPL* = cicli di clock per calcolare un ciclo del chip.
 *XSEND* = l'istruzione che manda un valore a un'altra FPGA. *Raccolta* e *consegna* = i pezzi che mettono insieme i valori in partenza e portano ai core quelli arrivati. *CL* = la parte nostra dentro la
 FPGA di AWS. *PCIM* = la via con cui una FPGA scrive da sola nella memoria dell'host, dove le altre leggono (su F2 un filo diretto fra FPGA non c'è). *O8* = la memoria dei dati solo in 1 core su 4, per farci stare più core. *BRAM*, *URAM*, *LUT*, *ALU* = memorie, logica e calcolo della FPGA. *Yosys* = un programma gratis che stima lo spazio.
 
@@ -98,19 +98,22 @@ morto con le parole non lette (+1). Queste due servono a tutte le strade, e il l
 ## 5. Cosa fare, in ordine
 1. **Subito, 0 €:** attacco della v4 alla shell, comandi AWS, area con Yosys (3 giorni). Raccolta e consegna devono essere collegate fra loro con un giro di registri: con le porte ferme a zero
    il sintetizzatore ne toglie gran parte e il clock esce troppo bello. I rapporti devono stampare il percorso peggiore **pezzo per pezzo** (oggi `rapporti.tcl` stampa solo il peggiore di tutti).
-2. **Una sintesi della v4,** 64 core come quella in corso, dentro le 5 approvate. La lancia Mirco. **La regola: se il clock della v4 è almeno il 95 % di quello della B si fa la v4, se no la B.**
+2. **Una sintesi della v4,** 64 core come quella in corso, dentro le 5 approvate. La lancia Mirco. **La regola: se il clock della v4 è almeno il 95 % di quello della B si fa la v4, se no la B.** Un clock sopra 250 MHz conta 250: se la v4 regge 250 MHz si fa la v4.
    - *Perché 95:* nel caso peggiore del Rocket la v4 resta alla pari (1,06 × 0,95 = 1,01). Su lr10 può finire fino al 6 % dietro (9-10 % se il programma si allunga del 7 %), se i valori partono alla fine e servono subito: l'obiettivo si raggiunge lo stesso.
    - *Il clock della B* è STIMATO, perché il suo circuito non c'è. È il più basso fra due: il core di oggi, fuori dal buffer degli `XSEND` (sintesi in corso), e i pezzi della v4 che la B avrebbe uguali (ALU, banco,
      rete, raccolta, consegna). Se del core di oggi quel numero manca, si usa solo il secondo. Così un percorso lento in un pezzo comune non conta contro la v4: la B lo avrebbe uguale.
    - *Se la v4 è sotto il 95 %, non sta nella FPGA o supera le 16 ore,* un tentativo solo: si corregge quel punto (1-2 giorni) e si rifà la sintesi (9-20 €, sempre dentro le 5). Se non basta, B.
    - *Soldi:* le sintesi approvate sono 5 e circa 75 €. Con questa carta se ne usano di solito 3, al più tutte e 5, compresa quella in corso; se i 75 € finiscono prima, serve un sì di Mirco.
-3. **Poi lo scambio fra le FPGA nella CL** (PCIM, 5 giorni, 0 €), che serve a tutte le strade, O8 e il compilatore.
+3. **Poi, 0 €:** lo scambio fra le FPGA nella CL (PCIM, 5 giorni), programma e memoria nelle URAM (già in §4), O8 e il compilatore. Servono a tutte le strade.
+   *Se il PCIM non funziona:* si torna allo scambio fatto dall'host, ma con una barriera attiva da 1-2 µs (da misurare): così la A fa 5,1-5,8 volte Verilator (STIMATO dai margini di `RISULTATI-LR10.md` §4, con in più lo scambio dentro la macchina).
 4. **Una sintesi alla taglia di lr10** con la CL completa (9-20 €, dentro le 5): 331 core per FPGA con O8, come da D5; se non ci stanno, 266. A 331 la v4 vuole 1.743 BRAM su 1.680, quindi la sua coda degli
    `XSEND` va nelle LUT (`../o8-memorie/RISULTATI-O8.md` §3): si fa prima di questa sintesi. **Le 30 sintesi partono solo dopo, con due condizioni:**
-   - lr10 compilato per la v4 ci sta (se i registri della rete passano 256 serve il banco da 512, +1 giorno);
-   - il clock è almeno **140 MHz**. Bastano per 3 volte in ogni caso di §3, anche con il programma più lungo del 7 % (138 MHz). Con il compilatore finito la soglia si rifà: MHz = (VCPL della v4 + 707) / 29,6.
+   - lr10 compilato per la strada scelta ci sta (se i registri della rete passano 256 serve il banco da 512, +1 giorno);
+   - il clock è almeno **140 MHz**. Bastano per 3 volte in ogni caso di §3, anche con il programma più lungo del 7 % (138 MHz). Con il compilatore finito la soglia si rifà: MHz = (VCPL + 707) / 29,6, che per la B è
+     prudente. Sotto 250 MHz serve anche un clock più lento nella CL: 3 giorni, uguali per tutte le strade e non contati in §4 (`../fase3/P10-kit-sintesi-piano.md` §7).
 
-   Se una manca, decide Mirco: si corregge il percorso peggiore, o si usano meno core per FPGA.
+   Se una manca, decide Mirco: si corregge il percorso peggiore, o si usano meno core per FPGA. **Prima delle 30 Mirco decide anche sulla corsia** (un core speciale per FPGA: lr10 1,10-1,13 volte più veloce, STIMATO,
+   `../corsia-lr10/RISULTATI.md`): cambia il circuito in ogni strada, e deciderla dopo vorrebbe dire rifare le 30.
 
 **Quale numero della sintesi in corso (core di oggi) può cambiare la risposta:**
 - **il suo clock:** è uno dei due numeri che danno il clock della B. Più è alto rispetto alla v4, più la risposta va verso la B;
@@ -129,3 +132,4 @@ La prima versione ha fatto 25 giri (tabella in `CONFRONTO-D4-stime.md` §7, rapp
 | --- | --- | --- | --- | --- |
 | 26 | 0 / 1 / 3 / 5 NON PULITO | 0 / 1 / 2 / 2 NON PULITO | 0 / 1 / 3 / 2 NON PULITO | corretto: la consegna della B era contata due volte, quindi il vantaggio della v4 su B è 6-9 % e non 7-17 %; soglia della v4 dal 90 al 95 %; le 30 sintesi aspettano il PCIM |
 | 27 | 0 / 0 / 2 / 6 PULITO | 0 / 0 / 1 / 3 PULITO | 0 / 0 / 3 / 3 PULITO | corretto: lo scambio passa dalla memoria dell'host, O8 rimessa, perdita massima su lr10, condizioni per le 30 |
+| 28 | 0 / 0 / 1 / 4 PULITO | 0 / 0 / 0 / 1 PULITO | 0 / 1 / 1 / 4 NON PULITO | corretto: la regola non diceva che un clock conta al più 250 MHz; scambio dall'host, URAM, corsia e strada B nel passo 4 |
