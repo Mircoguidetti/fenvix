@@ -1,6 +1,6 @@
 # Progetto: lo scambio fra FPGA avviato dalle FPGA (PCIM), 23/12/2026
 
-Lavoro: `PIANO-v4.md`, fase 3, passo 3 della tabella D4 (5 giorni STIMATI, 0 €, di cui circa 3 per questo modulo e 2 per l'innesto, che non è qui). Sì di Mirco: 23/12, 09:08 UTC, "Sì, tutti e tre". Contratto (formato, porte, registri): `SCAMBIO.md`. Codice: `lab/rtl-fpga/scambio-pcim/`.
+Lavoro: `PIANO-v4.md`, fase 3, passo 3 della tabella D4 (0 €). **La stima è salita da 5 a 7 giorni:** 5 per questo modulo con le sue prove (§6) e 2 per l'innesto, che non è qui; il piano ne dava 5 in tutto. Sì di Mirco: 23/12, 09:08 UTC, "Sì, tutti e tre". Contratto (formato, porte, registri): `SCAMBIO.md`. Codice: `lab/rtl-fpga/scambio-pcim/`.
 Qui si fa il **modulo a sé**, provato in Verilator. L'innesto nella CL viene dopo la sintesi di prova (§7). Etichette: MISURATO, STIMATO, DICHIARATO, RIPORTATO. Le scelte sono "decise da Claude, da rivedere".
 
 ## Cosa ha verificato / cosa NON ha verificato
@@ -48,6 +48,7 @@ partecipante. Si scrive a raffiche spezzate ai 4 KB, poi il campanello. Un solo 
 suo e il suo posto già riservato nel buffer. Le risposte arrivano in qualunque ordine. Il controllo scorre le righe in ordine appena ci sono, una per ciclo, usando un riassunto di ogni riga (32 bit di CRC e i campi della testata) tenuto in una
 memoria piccola, così la porta di lettura del buffer grande resta alla consegna. Se un messaggio non va bene, quel partecipante si rilegge dal messaggio in poi; quello che era già in volo si butta. Per questo basta un bit di generazione per partecipante:
 il controllo scorre i posti nell'ordine in cui sono stati riservati, quindi quando un messaggio nuovo fallisce quelli della generazione prima sono già passati tutti.
+**Un posto del buffer si libera solo quando la sua risposta è arrivata, anche se è della generazione vecchia:** se no una risposta in ritardo coprirebbe righe nuove già controllate, e la macchina riceverebbe un valore sbagliato senza nessun errore.
 
 ## 3. Perché non si blocca e non perde niente
 - **Leggere non aspetta mai di scrivere.** Le righe buone vanno alla macchina, che le accetta sempre (il credito della v4 garantisce il posto); i crediti ricevuti pure. Quindi ogni anello prima o poi si svuota.
@@ -73,11 +74,13 @@ lettura e scrittura limitata; scritture che si vedono in ritardo, anche **fuori 
 | Prova | Cosa guarda |
 | --- | --- |
 | a caso | 1-8 FPGA più l'host, lotti a caso (1-255 righe), crediti, ritardi, sessioni, A 9-15: ogni riga e ogni credito arriva una volta sola, giusto, in ordine per coppia |
+| me stesso | tutti e 9 i bit `attivo` a 1, l'host suona una volta e tace: il suo campanello resta, il lotto di fermata verso sé stessa arriva |
+| risposte lontane | riletture con ritardi di lettura fra 20 e 2.000 cicli: nessuna risposta vecchia copre righe nuove (con un guasto apposta che toglie l'attesa) |
 | fuori ordine | campanello visto prima delle righe: riletture > 0 e dati giusti; due campanelli dello stesso posto invertiti e poi silenzio: arriva tutto lo stesso |
 | `rx_pronto` a caso | la macchina che riceve si ferma per tempi corti a caso: niente perso, `RREADY` sempre alto |
 | anello pieno | lettore lento, anello da 512 righe, lotti da 255: nessun blocco, nessun posto riscritto prima di `letto` |
 | giro di `pos` | partenza vicino a 2^24 (parametro solo per le prove) |
-| errori | ognuno dei 7 bit; `SLVERR`; scritture dei registri da acceso; un lotto con le righe mescolate si butta e quelli dopo arrivano; spegnere in mezzo al traffico: il modulo arriva a `fermo`, e dopo `rst` dei core, caricamento e sessione nuova la corsa dà i valori giusti, senza niente di quella vecchia |
+| errori | ognuno dei 7 bit; `SLVERR`; scritture dei registri da acceso; un lotto con le righe mescolate si butta e quelli dopo arrivano; spegnere in mezzo al traffico: il modulo arriva a `fermo`, e dopo `rst` dei core, caricamento e sessione nuova la corsa dà i valori giusti, senza niente di quella vecchia; dopo un `SLVERR` la stessa strada; host che riparte trovando i moduli accesi: li spegne, e dopo `fermo` nessuna scrittura |
 | CRC | la tabella contro un CRC-32C scritto a parte e contro il valore noto di "123456789" (`0xE3069283`) |
 | **macchine v4 vere** | 2-3 `fnx4_macchina` con il loro scambio e l'host C: i programmi a caso di `core-v4` (usati da fuori), uscite, fermata e stato finale uguali al modello C++ |
 | durata | latenze e bande MISURATE nella 3a, quantità di Rocket a 64 core e lr10 (`a2-misura`, `lr10-fnxir/risultati`): cicli dall'ultima riga uscita all'ultima entrata, accanto a 890 e 1.878 |
@@ -86,10 +89,10 @@ lettura e scrittura limitata; scritture che si vedono in ritardo, anche **fuori 
 ### Dove girano (regola di Mirco del 23/12): nel contenitore di Claude
 | Prova | Durata qui, 4 processi (STIMATO) | Si divide? | Su GitHub Actions |
 | --- | --- | --- | --- |
-| a caso, fuori ordine, errori, CRC | 5-10 min | sì, per seme | stessa macchina (4 vCPU, 16 GB, RIPORTATO) più circa 5 min per installare gli strumenti (MISURATO il 15/12): più lento |
+| a caso, fuori ordine, me stesso, risposte lontane, `rx_pronto`, anello pieno, giro di `pos`, errori, CRC | 5-10 min: circa 1.000 corse da 50.000 cicli con 8 moduli, a 0,1-0,2 M cicli/s per processo, più 1-2 min di compilazione | sì, per seme | stessa macchina (4 vCPU, 16 GB, RIPORTATO dalla documentazione di GitHub) più l'installazione degli strumenti, circa 5 min (MISURATO in questo contenitore, non su GitHub): più lento |
 | macchine v4 vere | 5-10 min (le 2.009 prove del core v4: 475 s, MISURATO) | sì, per seme | uguale |
 | guasti, circa 70 | 15-25 min (i 167 del core v4: 2.528 s, MISURATO) | sì, per guasto | con 4 macchine circa 5 + 5 min: 5-15 min risparmiati, meno di quanto costa scrivere e provare il flusso |
-| durata, Yosys | 2-5 min | no | uguale |
+| durata, Yosys | 2-5 min: poche corse da meno di 100.000 cicli, e una sintesi di due moduli senza core | no | uguale |
 
 **Memoria:** meno di 2 GB per processo (STIMATO: 8 moduli piccoli e una memoria finta da pochi MB), su 15. **Il risultato è lo stesso nei due posti:** Verilator fissato a 5.054, semi fissi, e le durate sono in cicli simulati, non in secondi.
 Yosys conta celle, anche lui uguale ovunque. **Quando si cambia idea:** se una prova vera supera 1 ora, il conto si rifà; se allora conviene GitHub, un file workflow solo per questa cartella e un caso uguale nei due posti prima di fidarsi.
@@ -107,12 +110,12 @@ Yosys conta celle, anche lui uguale ovunque. **Quando si cambia idea:** se una p
 | Prove a caso, dirette, durata, guasti | 0,75 | si riusa lo schema di `prove4.py` e `guasti4.py` | — |
 | Macchine v4 vere attaccate | 0,5 | caricatore e modello ci sono già | solo programmi con lo stato fra FPGA, senza host reattivo |
 | gstack e revisore | 0,25 | | — |
-| **Totale** | **5** | 0 €. Se il lavoro finisce molto prima vale la regola di Mirco: il codice si rilegge tutto da capo | |
+| **Totale di questo lavoro** | **5** (più 2 di innesto) | 0 €. Se il lavoro finisce molto prima vale la regola di Mirco: il codice si rilegge tutto da capo | |
 
 **Se il PCIM non funziona sulla F2:** resta il piano B di `CONFRONTO-D4.md` §5 (sposta l'host, con la barriera attiva). Il formato dei messaggi e la parte host servono anche lì.
 
 ## 7. Che cosa serve per l'innesto nella CL (dopo la sintesi di prova; non in questo lavoro)
-Si scrive nei risultati, con i numeri. L'elenco di partenza: un `rst` del core separato da quello del modulo, con un comando nell'OCL; collegare le porte a `cl_sh_pcim_*`; un posto per i registri nell'OCL (`CL.md` §2, padrone la fase 3); `rx_pronto` = 1; un registro AXI (`axi_register_slice`) verso la shell come fa AWS
+Si scrive nei risultati, con i numeri. L'elenco di partenza: gli anelli in un file di pagine grandi e un programma host che appena parte spegne tutte le FPGA (contratto, regola 8); un `rst` del core separato da quello del modulo, con un comando nell'OCL; collegare le porte a `cl_sh_pcim_*`; un posto per i registri nell'OCL (`CL.md` §2, padrone la fase 3); `rx_pronto` = 1; un registro AXI (`axi_register_slice`) verso la shell come fa AWS
 in `cl_pcim_mstr.sv`; pagine grandi, indirizzi fisici e bus master nel programma host (già fatti nella 3a, `misura/piattaforma_vera.c`).
 
 ## 8. Revisione
@@ -121,3 +124,4 @@ Un giro = skill gstack 1.113.3.0 (commit 25e7792) e un revisore esterno (un'altr
 | Giro | Skill | Revisore esterno | Dopo |
 | --- | --- | --- | --- |
 | 1 | `plan-eng-review`: 0 / 2 / 3 / 2 NON PULITO (`gstack/01`) | interrotto dallo stop del 23/12 prima del rapporto | corretti tutti: indirizzo dei campanelli, lotti interi per la strada B, regola di `rx_pronto`, campanelli ripetuti, spegnimento e `rst` separato, tempi di lettura misurati, CRC. Aggiunto dove girano le prove |
+| 2 | `plan-eng-review`: 0 / 0 / 4 / 4 PULITO (`gstack/02`) | 0 / 0 / 3 / 3 PULITO (600 corse su 600 buone nel suo modello; senza ripetere i campanelli 27 bloccate su 300) | corretti tutti (tre erano gli stessi per i due): me stesso, posto liberato solo dopo la risposta, elenco unico per accendere e spegnere, memoria da non liberare, che cosa fare dopo un errore, registri scrivibili da acceso, stima 7 giorni e non 5, prove e motivi delle durate |
