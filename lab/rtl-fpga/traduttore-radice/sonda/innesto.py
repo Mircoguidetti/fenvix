@@ -2,6 +2,22 @@
 import os, re, tempfile, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import radice2 as R
+import case_items
+import normalize
+def without_empty_values(text):
+    """circt-opt sometimes leaves a constant of zero bits inside a concatenation: it carries nothing, and the converter does not know it"""
+    if not re.search(r"\bi0\b", text): return text
+    out = []
+    for l in text.split("\n"):
+        if re.match(r'\s*%\S+ = "hw\.constant"\(\) <\{value = 0 : i0\}>', l): continue
+        m = re.match(r'(\s*%\S+ = "comb\.concat"\()([^)]*)(\).* : \()([^)]*)(\) -> .*)$', l)
+        if m:
+            keep = [(a, t) for a, t in zip(m.group(2).split(", "), m.group(4).split(", ")) if t != "i0"]
+            l = m.group(1) + ", ".join(a for a, _ in keep) + m.group(3) + ", ".join(t for _, t in keep) + m.group(5)
+        out.append(l)
+    return "\n".join(out)
+
+
 def metti(P, C):
     C2, L = P.C2, sys.modules["leggi_mlir"]
     stato = {}
@@ -9,10 +25,15 @@ def metti(P, C):
     def mlir(file_v, top, defs=()):
         tmp = tempfile.mkdtemp(prefix="radice_"); T = os.path.join(tmp, "unico.sv")
         try:
-            open(T, "w").write(R.testo_unico(file_v, defs))
+            text = R.testo_unico(file_v, defs)
+            try: text = normalize.single_text(text)
+            except ValueError as e: raise C.ErroreConversione(str(e)) from None
+            open(T, "w").write(text)
+            for _ in range(3):   # a second reading only when a `case` word had to change
+                try: ir = R.ir0(T, top); break
+                except case_items.Rewrite as e: text = open(T).read(); open(T, "w").write(case_items.rewrite(text, e.args[0]))
             C.stato_senza_iniziale = lambda a, p: {"candidati": [], "array": [], "interfacce": []}
             trovati, est, _ = vecchi_controlli([T], top, ())
-            ir = R.ir0(T, top)
             import radice as RR
             cur = RR.INFO["curate"]
             fatte = {f"(e,{a}:{b}," for a, b in RR.INFO["pos_scritture"]}
@@ -21,13 +42,15 @@ def metti(P, C):
             def innocua(e):
                 m = re.search(r"valore con segno \(CONST \??(\d+)\??'\??sh([0-9a-f]+)\) esteso con zeri", e); return bool(m) and int(m.group(2), 16) >> (int(m.group(1)) - 1) == 0
             est = [e for e in est if not innocua(e)]
-            est = [e for e in est if not (lambda m: m and (int(m.group(1)), int(m.group(2))) in cur)(re.match(r"riga (\d+) colonna (\d+):", e))]
+            # Q2g sulle espressioni: non per posizione ma una per una, in tabella.py (Posti, controlla_dubbie)
+            est = [e for e in est if not re.match(r"riga \d+ colonna \d+: (?:circt-verilog estende con|valore con segno \()|moore\.sext senza posizione", e)]
             if trovati or est: raise C.ErroreConversione("controlli Q2/Q5: " + "; ".join(est + trovati))
             hw, info = R.pipeline2(ir, lambda t: C._ferma_se_cicli(t))
             pulito, tolte = C.togli_coroutine_vuote(hw)
             info["file"] = T; stato["info"] = info
             gen = C._esegui([C._strumento("circt-opt"), *[x for x in C.PASSI_CIRCT_OPT if x != "--llhd-deseq"], "--mlir-print-op-generic", "--mlir-print-debuginfo"], pulito)
             gen = re.sub(r'(?m)^(\s*%\d+ = "seq\.firreg"\(.*?<\{.*?), preset = 0 : i\d+(\}> : \(.*\) -> !hw)', r'\1\2', gen)
+            gen = without_empty_values(gen)
             stato["gen"] = gen
             return gen, {"chiamate_vuote_tolte": tolte}
         except R.Errore as e: raise C.ErroreConversione(str(e))
@@ -62,7 +85,8 @@ def metti(P, C):
     V2._stato = _stato
     vc = V2.converti
     def conv(self):
-        f = vc(self)
+        try: f = vc(self)
+        except RecursionError: raise C.ErroreConversione("ciclo di sola logica (un segnale che dipende da se stesso senza un registro in mezzo)") from None
         for d in list(f.regs.values()) + list(f.mems.values()):
             d["nome"] = umano(d["nome"])
             if d.get("vnome"): d["vnome"] = umano(d["vnome"])

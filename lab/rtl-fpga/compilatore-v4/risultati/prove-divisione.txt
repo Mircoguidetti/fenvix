@@ -1,5 +1,7 @@
-P2, divisione in due passi: lavoro urgente e semi: 7 s
+P2, divisione in due passi: lavoro urgente e semi: 29 s
       100  due passi: urgenti in parti uguali
+      200  placement with 8 and 9 cores
       100  semi diversi, divisioni diverse
       152  un passo solo: urgenti non in parti uguali
+      100  urgent work placed by hand
 TUTTO BENE

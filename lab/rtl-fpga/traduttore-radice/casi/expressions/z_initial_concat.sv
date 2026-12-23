@@ -1,0 +1,1 @@
+module z_initial_concat(input clk, input a, input [3:0] x, output reg [3:0] q); reg [3:0] r = {2'bz1, 2'b01}; reg [7:0] k; initial begin k = a ? 8'bzzzz1111 : 8'd3; end always @(posedge clk) begin if (a) r <= x; q <= r + k; end endmodule

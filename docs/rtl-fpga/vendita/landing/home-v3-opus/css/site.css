@@ -118,7 +118,13 @@ html:not(.js) .dd:hover .ddp,html:not(.js) .dd:focus-within .ddp,.dd.open .ddp{o
 .who b{display:block;font-size:20px;font-weight:700;color:#fff}.who span{display:block;font-size:15px;color:var(--dm);padding-right:12px}
 .bar{position:relative;height:clamp(64px,7vw,96px);overflow:hidden}
 .blk{position:absolute;top:0;bottom:0;border-radius:10px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:12px 14px;font-weight:600;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden}
-.blk .i{width:20px;height:20px}
+.blk .i{width:20px;height:20px;flex:none}
+.blk.f,.blk.cut{container-type:inline-size}.blk.thin{padding-inline:0}.blk>span:empty{display:none}.f>span,.cut>span{min-width:0;overflow:hidden;text-overflow:ellipsis}.blk .i{margin-left:auto}
+/* no room for both: the time, or in the narrow ones the tick, centred when it is wider than the space inside */
+@container (max-width:92px){.cut>span{display:none}}
+@container (max-width:104px){.f>span+.i{display:none}}
+@container (max-width:77px){.f>span{display:none}.f>span+.i{display:block}}
+@container (max-width:24px){.f>span+.i{margin-inline:calc(50% - 10px)}}
 .blk.v{background:#33454d;color:#E6ECEE}
 .blk.f{background:var(--blue);color:#fff}
 .blk.cut{border-radius:10px 0 0 10px}
@@ -142,11 +148,12 @@ html:not(.js) .dd:hover .ddp,html:not(.js) .dd:focus-within .ddp,.dd.open .ddp{o
 .diff span{display:block;padding:0 22px;white-space:pre;min-width:max-content}
 .diff .d{color:#8296a0}
 .del{background:rgba(248,113,113,.13);color:#fca5a5}.add{background:rgba(47,100,240,.32);color:#dbe6ff}
-.tests{border-top:1px solid var(--dl);padding:8px 22px 4px;font-size:15.5px}
-.tests>div{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px;gap:12px;align-items:center;height:50px}
-.tests .th{height:36px;font-size:14px;color:var(--dm)}
-.tests .nm{display:flex;align-items:center;gap:12px;font:500 14.5px var(--mono);color:#fff}
-.tests .t{font-variant-numeric:tabular-nums;color:var(--dm)}.tests .t2{font-variant-numeric:tabular-nums;color:#fff;font-weight:600}
+/* one grid for all the rows: the columns and the rows grow with larger text */
+.tests{border-top:1px solid var(--dl);padding:8px 22px 4px;font-size:15.5px;display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(92px,max-content));column-gap:12px}
+.tests>div{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;min-height:50px;white-space:nowrap}
+.tests .th{min-height:36px;font-size:14px;color:var(--dm)}
+.tests .nm{min-width:0;white-space:normal;overflow-wrap:anywhere;display:flex;align-items:center;gap:12px;font:500 14.5px var(--mono);color:#fff}
+.tests .t{font-variant-numeric:tabular-nums;color:var(--dm)}.tests .t2{min-width:6.2ch;font-variant-numeric:tabular-nums;color:#fff;font-weight:600}
 .ring{width:20px;height:20px;flex:none}
 .ring circle{fill:none;stroke:rgba(255,255,255,.18);stroke-width:2.5}
 .ring .a{stroke:var(--sky);stroke-dasharray:50.3;stroke-dashoffset:50.3;transform:rotate(-90deg);transform-origin:10px 10px}
@@ -251,7 +258,6 @@ footer .brand{color:var(--ink)}
   .axis{bottom:0}
   .lane{display:block}.who{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;background:var(--ink);position:relative}
   .who span{padding:0;text-align:right}
-  .blk.slim span{display:none}
   .score{grid-template-columns:1fr 1fr;align-items:start}.score .note{grid-column:1/-1}
   .score>div{flex-direction:column;align-items:flex-start;gap:22px}
 }
@@ -262,7 +268,7 @@ footer .brand{color:var(--ink)}
   .axis i:nth-child(even){display:none}
   .blk{padding:8px 9px}.blk span{font-size:13px}
   .diff{font-size:13px}.diff span{padding:0 16px}.rh,.tests,.rf{padding-inline:16px}
-  .tests>div{grid-template-columns:minmax(0,1fr) 68px 68px;gap:8px}
+  .tests{grid-template-columns:minmax(0,1fr) repeat(2,minmax(68px,max-content));column-gap:8px}
   .tests .nm{font-size:13.5px;gap:9px}
   .facts{grid-template-columns:minmax(0,1fr)}
   .ph{flex-direction:column;align-items:flex-start}
@@ -271,5 +277,9 @@ footer .brand{color:var(--ink)}
   .fl{margin-left:-10px}
 }
 @media(max-width:387px){.meter{grid-template-columns:minmax(0,1fr);gap:8px}}
-html:not(.js) :is(.day,.score,.run,.replay,.log,.menu,.cyc,.dial,.split:has(.dial) .sub){display:none}
+html:not(.js) :is(.day,.score,.run,.replay,.log,.menu,.cyc,.dial,.split:has(.dial) .sub:not(noscript *)){display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-property:opacity,color,background-color!important}}
+@media(max-width:350px){.blk.v{padding-inline:5px}}
+@media(max-width:340px){.tests{grid-template-columns:minmax(0,1fr) repeat(2,minmax(58px,max-content));column-gap:6px}}
+/* already large, or in a box of fixed width whose times are written beside it too: a phone's larger text setting would cut them */
+h1,.score strong,.blk{-webkit-text-size-adjust:100%;text-size-adjust:100%}

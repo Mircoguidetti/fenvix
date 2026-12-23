@@ -1,4 +1,0 @@
-S-libero  n=10 RAM=  69.1 CPU=  1.12 densita_u0.1= 332
-R-tardi   n=10 RAM=  11.7 CPU=  3.55 densita_u0.1= 349
-N         n=10 RAM= 210.3 CPU=  0.88 densita_u0.1= 131
-F-pigro   n=10 RAM=  21.5 CPU=  0.59 densita_u0.1= 612

@@ -1,11 +1,11 @@
 # Compilatore v4, prima parte: risultati (23/12/2026)
 
-**Stato: revisione NON PULITA dopo 6 giri (il sesto autorizzato da Mirco). Lavoro fermo in attesa di Mirco (§4, rilievi aperti del giro 6).** Nessun difetto trovato nel compilatore: mancano le prove di tre regole del piano.
+**Stato: corretti i rilievi del giro 6 con un cambio di metodo (§4), giro 7 da fare.** Nessun difetto trovato nel compilatore.
 
 **Esito: la prima parte c'è e passa le prove del piano.** Da un FNX-IR esce un programma ISA v2 per 1-8 FPGA, con stato morto tolto, parole che
 nessuno legge non mandate, divisione fra i core in due passi con 3 divisioni, memorie in 1 core su N e registri in due parti.
 Su lr10 intero (8 FPGA, 324 core l'una) il Vcycle è di **2.556 cicli**; sul Rocket a 64 core (8 FPGA, 96 core l'una) di **3.603**, sotto la soglia di 3.781.
-La seconda parte (`XRCV`, lotti, scadenze, formato v4) non è cominciata. La scelta di D4 è arrivata il 23/12: core v4, con una sintesi di prova (`../PIANO-v4.md`).
+La seconda parte (`XRCV`, lotti, scadenze, formato v4) non è cominciata: parte quando questa si chiude, prima lotti e ordine degli invii. La scelta di D4 è arrivata il 23/12: core v4, con una sintesi di prova (`../PIANO-v4.md`).
 
 Piano: `PIANO-compilatore-v4.md`. Codice e uso: `lab/rtl-fpga/compilatore-v4/LEGGIMI.md`. Rapporti e log: `lab/rtl-fpga/compilatore-v4/risultati/`.
 Tutto su questa macchina (4 core, 16 GB), 0 €. Ogni numero è MISURATO qui, se non c'è scritto altro.
@@ -14,7 +14,7 @@ Tutto su questa macchina (4 core, 16 GB), 0 €. Ogni numero è MISURATO qui, se
 
 ## Cosa ha verificato / cosa NON ha verificato
 - **Verificato:** i programmi girano sul modello dell'ISA v2 della fase 3 e danno a ogni ciclo le uscite, i registri e le memorie dell'interprete del
-  FNX-IR (§1); un controllo scritto a parte rilegge ogni programma finito (P5); 117 guasti messi apposta nel codice, tutti presi (P6).
+  FNX-IR (§1); un controllo scritto a parte rilegge ogni programma finito (P5); 164 guasti messi apposta nel codice, tutti presi, e un programma prova che le prove bastano (P6).
 - **NON verificato:**
   - **La velocità vera.** Il VCPL (cicli di un Vcycle) è quello del calendario. Clock, trasporto fra le FPGA e scambio non ci sono: qui lo scambio è a fine Vcycle e non è contato.
   - **I core per FPGA** (12 × 8 per il 64 core, 18 × 18 per lr10) sono parametri, non misure: li decidono le sintesi.
@@ -25,13 +25,14 @@ Tutto su questa macchina (4 core, 16 GB), 0 €. Ogni numero è MISURATO qui, se
 
 | # | Prova | Esito |
 | --- | --- | --- |
-| P1 | Opzioni spente contro il compilatore della fase 2 | **passa**: 400 circuiti su 400 (155 con F = 1, 245 con F > 1), stesso VCPL e stesse istruzioni agli stessi cicli. Con F > 1 la divisione fra le FPGA è data dalla prova, uguale per tutti e due. In nessuno è partito un rimedio |
+| P1 | Opzioni spente contro il compilatore della fase 2 | **passa**: 400 circuiti su 400 (155 con F = 1, 245 con F > 1), stesso VCPL e stesse istruzioni agli stessi cicli. Con F > 1 la divisione fra le FPGA è a caso, uguale per tutti e due, in 121; in 124 ognuno fa la sua, quella di serie. In nessuno è partito un rimedio |
 | P2 | Circuiti a caso contro l'interprete | **passa**: 2.400 circuiti, 2.059 eseguiti, 0 sbagliati. 341 rifiutati: 292 perché nessun rimedio dei registri bastava (R è piccolo apposta, da 16 in su), 49 senza stato vivo. Il confronto è con il chip di partenza, e in 399 circuiti ogni FPGA gira anche da sola. Rimedio (a) provato in 138 e indispensabile in 70, rimedio (b) in 113, parole tolte in 509, alberi spostati in 38, scelta decisa dall'ultimo `XSEND` in 64 |
-| P2 | Prove mirate | **passano**: registro di 3 parole letto in una sola (6 su 6); ai bordi (troppe istruzioni, troppa memoria, meno di N core, nessuna memoria, N 3, parametri fuori dall'ISA) si compila giusto o si rifiuta con il motivo di ogni seme; lavoro urgente in parti uguali e semi diversi (100 su 100); due tetti in ogni core dopo un riparto; chi va a quale rimedio, e i conti di padroni, copie e arrivi dei `SEND` uguali ai registri veri, e nessun ingresso o costante contato dove non c'è (642 riparti); chip che stanno solo con un rimedio, uno per (a) con R 2.048 e Rn 256 e 10 a caso; catene di 60 mux raccolte come nella fase 2 e anche quando dei registri morti ne leggono i gradini; memorie senza istruzioni dove c'è posto; N 3 e 5 su tori con più righe; ritardati solo i `SEND` verso un core che non stava (7.978 controllati nei 2.400 circuiti); strada su disco contro strada in memoria (240 circuiti: 211 programmi uguali, 29 rifiuti uguali, tutti i candidati rimasti su disco), anche con programmi guasti, che si fermano in tutte e due senza lasciare un file; ogni opzione della riga di comando tranne `--processi`; processo ucciso a metà |
+| P2 | Prove mirate | **passano**: registro di 3 parole letto in una sola (6 su 6); ai bordi (troppe istruzioni, troppa memoria, meno di N core, nessuna memoria, N 3, parametri fuori dall'ISA) si compila giusto o si rifiuta con il motivo di ogni seme; lavoro urgente in parti uguali e semi diversi (100 su 100); due tetti in ogni core dopo un riparto; chi va a quale rimedio, e i conti di padroni, copie e arrivi dei `SEND` uguali ai registri veri, e nessun ingresso o costante contato dove non c'è (642 riparti); chip che stanno solo con un rimedio, uno per (a) con R 2.048 e Rn 256 e 10 a caso; catene di 60 mux raccolte come nella fase 2 e anche quando dei registri morti ne leggono i gradini; memorie senza istruzioni dove c'è posto; N 3 e 5 su tori con più righe; ritardati solo i `SEND` verso un core che non stava (19.504 controllati nei 2.400 circuiti, contando anche quelli rifiutati); strada su disco contro strada in memoria (240 circuiti: 211 programmi uguali, 29 rifiuti uguali, tutti i candidati rimasti su disco), anche con programmi guasti, che si fermano in tutte e due senza lasciare un file; ogni opzione della riga di comando; al più i processi insieme chiesti; processo ucciso a metà |
 | P3 | Chip veri | **passa**, tabella sotto |
 | P4 | Stato morto contro `togli_morti.py` | **passa**: stesso testo su 57 circuiti a caso (in altri 3 non resta stato: `morti.py` si ferma, come vuole il piano, mentre `togli_morti.py` scrive un chip vuoto), PicoRV32, 3x3 e lr10 intero (12.631 fra registri e memorie tolti, stesso sha256). Il 3x3 **con** lo stato morto: VCPL 3.399 invece di 2.094 (un seme, senza `--sposta`, tutti e due). Con e senza, le uscite sono quelle del chip: 60 cicli con ingressi e registri a caso ogni 10, uguali all'interprete; delle 20 uscite ne cambiano 17 senza stato morto e 12 con (`p4-3x3-a-caso.txt`). Dal reset, in 100 cicli, è uguale ma non cambia nessuna uscita: lì contano solo registri e memorie |
 | P5 | Controllo a parte del programma finito | **0 errori** su ogni programma di P2, P3, P7 e P8. Gira a ogni compilazione e ferma |
-| P6 | Guasti messi apposta | **passa**: 117 su 117 presi, con due gruppi diversi di circuiti a caso (semi da 0 e da 5.000: `prove-guasti.txt`, `prove-guasti-5000.txt`). Da 4 a 25 per ognuno dei capitoli da 3.1 a 3.9 del piano, più 9 per opzioni ed esecuzione di una FPGA da sola: l'elenco, con la regola di ognuno, è in `prove-guasti.txt` |
+| P6 | Guasti messi apposta | **passa**: 164 su 164 presi, con due gruppi diversi di circuiti a caso (semi da 0 e da 5.000: `prove-guasti.txt`, `prove-guasti-5000.txt`). L'elenco, con la regola di ognuno, è in `prove-guasti.txt` |
+| P6 | Le prove bastano? (`coverage_check.py`, nuovo) | **passa**. **Regole:** il §3 del piano, parola per parola, è diviso in 64 pezzi: 55 hanno i guasti che li rompono, 9 non sono regole (titolo, motivi, misure). **Errori del controllo a parte:** 15.522 programmi finiti rovinati apposta fanno uscire tutti i suoi 42 tipi di errore; i 1.273 che accetta li accetta anche il modello della ISA, con gli stessi risultati. **Codice:** 1.359 condizioni, confini, costanti, segni e chiamate cambiati a macchina, uno alla volta: 1.129 visti da una prova, 230 senza effetto, ognuno con il motivo in `mutants.txt`, 0 scoperti |
 | P7 | Rocket a 64 core, 8 FPGA, toro 12 × 8 | **passa**: VCPL **3.603** con N 4, 3.594 con N 1; soglia 3.781 (§2) |
 | P8 | lr10 senza stato morto, 8 FPGA, toro 18 × 18, N 4 | **passa**: sta nei limiti, VCPL **2.556**, 0 errori del controllo, ogni FPGA da sola e la macchina intera uguali all'interprete. I due passi costano +1,2 %: non costano (§3) |
 
@@ -96,22 +97,28 @@ di revisione rilegge tutto il codice, e i giri sul codice sono qui sotto. Voti: 
 | 3 | 0 / 1 / 2 / 4 NON PULITO (`gstack/13`) | 0 / 1 / 2 / 1 NON PULITO (`gstack/13b`) | chip che stanno solo con un rimedio dei registri; conti del riparto contro i registri veri; ogni opzione della riga di comando; programmi guasti che devono fermarsi anche su disco; 11 guasti nuovi; lr10 intero contro il chip di partenza; 3x3 con lo stato morto; "3 processi" al posto di "2" nella tabella di P7 |
 | 4 | 0 / 1 / 2 / 5 NON PULITO (`gstack/14`) | 0 / 1 / 0 / 1 NON PULITO (`gstack/14b`) | nessun difetto nel compilatore, che non è cambiato: solo prove e frasi. Prove per le regole che non ne avevano (senza memorie N non conta, memoria di un core, motivo di ogni seme, candidati su disco, costanti prima nella pipeline, conti di ingressi e costanti, file scritto prima del controllo, parametri), 3x3 a caso con e senza stato morto, uscite contate anche per lr10. Poi abbiamo cambiato a macchina una alla volta le righe del compilatore e aggiunto i controlli che mancavano (casi proprio al limite, ultimo `XSEND` riletto dal programma, ultima porta, valori di serie). 42 guasti nuovi in tutto |
 | 5 | 0 / 1 / 0 / 4 NON PULITO (`gstack/15`) | 0 / 4 / 1 / 4 NON PULITO (`gstack/15b`) | prove per i rilievi di sotto, poi riletto il §3 del piano cercando le altre regole senza un guasto (il giro 6 ne ha trovate ancora tre); frasi corrette; 19 guasti nuovi. Il compilatore non è cambiato |
-| 6 | 0 / 1 / 1 / 1 NON PULITO (`gstack/16`) | 0 / 1 / 0 / 2 NON PULITO (`gstack/16b`) | niente: era l'unico giro in più autorizzato, ci si ferma |
+| 6 | 0 / 1 / 1 / 1 NON PULITO (`gstack/16`) | 0 / 1 / 0 / 2 NON PULITO (`gstack/16b`) | cambio di metodo (sotto): le quattro prove mancanti, poi `coverage_check.py`, che ha trovato altre regole senza prova e tre controlli mancanti in `controlla4.py`. 47 guasti nuovi |
 
 In nessun giro è stato trovato un programma sbagliato uscito da una corsa normale.
 
-### Rilievi aperti del giro 6
-Il codice di oggi rispetta queste regole; il rilievo è che si possono togliere e `prove.py` resta verde (117 guasti presi su 117 anche così).
+### Dopo il giro 6: cambio di metodo
+I giri 5 e 6 avevano trovato lo stesso tipo di problema: una regola del piano che il codice rispetta ma che nessuna prova guarda. Cercarle a mano ne lasciava sempre qualcuna.
+Per la regola di Mirco del 23/12 (due giri con lo stesso tipo di problema: si cambia metodo) ora le cerca un programma, `coverage_check.py`, che fallisce se una regola, un errore del controllo o una riga del codice restano senza prova.
 
-| Voto | Regola senza una prova | Trovato da | Correzione proposta (non fatta) |
-| --- | --- | --- | --- |
-| alto | §3.2: senza `--divisione`, la divisione fra le FPGA è quella della fase 2 (KaHyPar). A caso, il Rocket piccolo con 4 FPGA passa da 1.220 a 1.766 | gstack | P1 anche con la divisione di serie, F da 2 a 4 |
-| alto | §3.6: al più 8 giri in tutto fra i rimedi. Rifatto da noi su 2.400 circuiti: oggi mai più di 8 giri; con il limite a 20 li passa 61 volte e `caso` resta verde | tutti e due | contare i giri di ogni calendario |
-| alto | §3.4: con N 1 i posti della fase 2 fino a 8 core compresi. Con 8 core trattati come 9: da −2 a +4 cicli | gstack | un toro 4 × 2 con N 1 |
-| medio | `--processi` non ha una prova: con 1 al posto del valore chiesto il programma è lo stesso, cambiano tempo e memoria | gstack | guardare il numero che arriva al compilatore |
+**I rilievi del giro 6, chiusi:**
 
-Le tre prove degli alti sono già state scritte dal revisore gstack fuori dal repository: passano con il codice di oggi e prendono i guasti (`gstack/16`). Bassi: nel piano "P7 sta sotto i 10 minuti" vale per la sola compilazione
-(con l'esecuzione 13 minuti e mezzo); nel piano "KaHyPar si ferma con meno vertici che core" non è vero, si ferma solo senza iperarchi; nessuna prova guarda la legalizzazione in processi separati. Non provato da nessuno: il limite dei processi insieme (`processi.py`).
+| Voto | Regola | Prova nuova in `prove.py` |
+| --- | --- | --- |
+| alto | §3.2: senza `--divisione`, la divisione fra le FPGA è quella della fase 2 | `uguale`: 124 circuiti con la divisione di serie, uguali istruzione per istruzione |
+| alto | §3.6: al più 8 giri fra i rimedi | `caso`: i giri di ogni calendario contati da fuori |
+| alto | §3.4: con N 1 i posti della fase 2 fino a 8 core compresi | `divisione`: quale funzione sceglie i posti con 8 e con 9 core |
+| medio | `--processi` | il numero che arriva al compilatore, e quanti processi sono vivi insieme |
+
+Bassi: corrette le due frasi del piano; la legalizzazione in processi separati ha la sua prova.
+
+**Che cosa ha trovato in più il programma:** nessun difetto nel compilatore; altre regole senza una prova, ora coperte (i legami passati a KaHyPar, il lavoro urgente diviso a mano quando i core bastano per tutti, un core con la sola uscita costante,
+i registri e i lettori contati nel riparto, il conto delle istruzioni spostate, la memoria più grande messa per prima, il tetto di 2.048 core, le righe di comando sbagliate, i file di passaggio cancellati) e **tre controlli che mancavano in `controlla4.py`**: il posto di un'uscita in un core non dichiarato, il posto di un'uscita in un registro che non esiste, un core fuori dal toro.
+Nessun programma sbagliato poteva uscire per questo: il modello della ISA rifiuta tutti e tre i casi quando il file si scrive. Ora li rifiuta anche il controllo. Il resto del compilatore non è cambiato, quindi le misure di P3, P7 e P8 valgono ancora.
 
 ### I rilievi del giro 5, chiusi con una prova
 Il codice rispettava già tutte queste regole: il rilievo era che si potevano togliere e `prove.py` restava verde. Ora ognuna ha il suo guasto, e viene preso.

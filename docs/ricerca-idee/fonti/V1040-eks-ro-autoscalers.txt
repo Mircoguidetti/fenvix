@@ -1,5 +1,0 @@
-URL: https://docs.aws.amazon.com/eks/latest/userguide/auto-ro-autoscalers.html
-Scaricata: 2026-12-14 12:11 UTC
-HTTP: 200 text/html 
----
-Amazon EKS

@@ -1,4 +1,0 @@
-URL: https://www.dirittobancario.it/wp-content/uploads/2026/09/2026-Giuffre-Gestione-sinistri-AI.pdf
-Scaricata: 2026-12-14 14:29 UTC
-HTTP: 000 curl: (35) Recv failure: Connection reset by peer
----

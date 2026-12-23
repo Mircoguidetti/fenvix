@@ -1,4 +1,0 @@
-URL: https://www.missioncriticalmagazine.com/articles/93447-unlocking-stranded-power-to-enable-data-center-resiliency
-Scaricata: 2026-12-13 23:27 UTC
-HTTP: 200 text/html 
----

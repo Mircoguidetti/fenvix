@@ -1,5 +1,0 @@
-URL: https://www.uber.com/en-GB/blog/ureview/
-Scaricata: 2026-12-14 14:23 UTC
-HTTP: 406 text/plain; charset=utf-8 
----
-Not Acceptable

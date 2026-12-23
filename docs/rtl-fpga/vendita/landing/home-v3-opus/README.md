@@ -1,7 +1,8 @@
 # Home v3, versione Opus 5.6 (23/12/2026)
 
-Proposta di home nuova, da confrontare con quella di oggi (fenvix.dev) e con la versione Fable. **Non è online:** il sito
-cambia solo quando Mirco sceglie. Tutto quello che serve è in questa cartella, tranne i caratteri (Archivo e JetBrains Mono), che arrivano da Google Fonts; non c'è nessun passo di build.
+La home di fenvix.dev. **Online dal 23/12/2026** (sì di Mirco): il sito si pubblica con Vercel dal ramo `main` di
+`fenvix-landing`, commit `f20fbe8`, dove questi file stanno in `index.html` e `site/home/`. Là cambiano solo titolo, icone,
+percorsi e immagine per i link condivisi. Questa cartella resta la copia di lavoro: una modifica qui non va online da sola. Tutto quello che serve è in questa cartella, tranne i caratteri (Archivo e JetBrains Mono), che arrivano da Google Fonts; non c'è nessun passo di build.
 
 Per vederla: `python3 -m http.server` in questa cartella, poi `http://localhost:8000`.
 
@@ -17,8 +18,9 @@ Per vederla: `python3 -m http.server` in questa cartella, poi `http://localhost:
 
 ## Da dove vengono i numeri
 
-- **"4x"**: deciso da Mirco (OBIETTIVO, non misurato). Tutti i tempi della pagina sono 4x applicato a un esempio: 8 h → 2 h,
-  7h 52m → 1h 58m, 5h 12m → 1h 18m, 3h 20m → 50m.
+- **"5.5x"**: deciso da Mirco il 23/12 al posto di 4x (OBIETTIVO per il lancio, non misurato). Tutti i tempi della pagina
+  sono 5.5x applicato a un esempio, arrotondati al minuto: 8 h → 1 h 27 min, 7h 52m → 1h 26m, 5h 12m → 57m, 3h 20m → 36m. Il
+  numero sta in `SPEED` (`js/page.js`) e nei testi di `index.html`.
 - **Giornata di lavoro**: conto fatto nella pagina (09:00-19:00, 30 minuti di correzione fra una prova e l'altra).
 - **Forma d'onda del debug** (`irq_storm`: due interrupt con risposta, il terzo senza): ESEMPIO disegnato a mano, non una
   registrazione. Il debug a fotografie con ricalcolo dell'ultimo tratto è PREVISTO dal piano (N2 in `PIANO-v4.md`), non

@@ -1,5 +1,0 @@
-Spark context available as 'sc' (master = spark://127.0.0.1:7077, app id = app-20261214182427-0000).
-Spark session available as 'spark'.
-PR_TEMPO_S 33.995
-PR_SOMMA 100000.000000
-PR_TOP 99962 631.928577

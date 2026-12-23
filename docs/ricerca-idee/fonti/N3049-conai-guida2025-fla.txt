@@ -1,4 +1,0 @@
-URL: https://www.federlegnoarredo.it/ContentsFiles/GUIDA CONAI 2025.pdf
-Scaricata: 2026-12-13 21:41 UTC
-HTTP: 000 curl: (3) URL rejected: Malformed input to a URL function
----

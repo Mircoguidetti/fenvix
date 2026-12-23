@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Fenvix simulates your chip</title>
+<meta name="claude:search" content="Product page that explains how Fenvix simulates a chip. A dark figure shows one run from left to right: a testbench on the CPU, eight FPGAs whose processors work in thin blue lines cycle after cycle, and values passing through the machine's memory. Below: a command explained line by line, why it is faster, a comparison with Verilator and when to use each.">
+<meta name="description" content="What happens when Fenvix simulates your chip: the testbench stays on the CPU, the design runs on up to eight AWS FPGAs, and every clock cycle matches Verilator.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230F1A1F' fill-rule='evenodd' d='M9.4 1.5h5.2a5.5 5.5 0 0 1 5.5 5.5v10a5.5 5.5 0 0 1-5.5 5.5H9.4a5.5 5.5 0 0 1-5.5-5.5V7a5.5 5.5 0 0 1 5.5-5.5zM8.6 2.3h4.2a3.6 3.6 0 0 1 3.6 3.6v12.2a3.6 3.6 0 0 1-3.6 3.6H8.6a3.6 3.6 0 0 1-3.6-3.6V5.9a3.6 3.6 0 0 1 3.6-3.6z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- icons: Lucide 0.469.0 (ISC) -->
+<svg class="sprite" aria-hidden="true">
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2" /> <rect width="6" height="6" x="9" y="9" rx="1" /> <path d="M15 2v2" /> <path d="M15 20v2" /> <path d="M2 15h2" /> <path d="M2 9h2" /> <path d="M20 15h2" /> <path d="M20 9h2" /> <path d="M9 2v2" /> <path d="M9 20v2" /></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></symbol>
+<symbol id="i-scan-search" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <circle cx="12" cy="12" r="3" /> <path d="m16 16-1.9-1.9" /></symbol>
+<symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+</svg>
+
+<nav id="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K" aria-label="Fenvix home"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="mk1" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor"/><stop offset=".45" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity=".3"/></linearGradient></defs><path fill-rule="evenodd" fill="url(#mk1)" d="M9.4 1.5h5.2a5.5 5.5 0 0 1 5.5 5.5v10a5.5 5.5 0 0 1-5.5 5.5H9.4a5.5 5.5 0 0 1-5.5-5.5V7a5.5 5.5 0 0 1 5.5-5.5zM8.6 2.3h4.2a3.6 3.6 0 0 1 3.6 3.6v12.2a3.6 3.6 0 0 1-3.6 3.6H8.6a3.6 3.6 0 0 1-3.6-3.6V5.9a3.6 3.6 0 0 1 3.6-3.6z"/></svg>FENVIX</a>
+    <div class="links" id="links">
+      <div class="dd" id="dd">
+        <button class="ddb" id="ddb" aria-expanded="false" aria-controls="ddp">Product <svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <div class="ddp" id="ddp">
+          <a href="#top" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg><span><b>Simulation</b><small>Your RTL on AWS FPGAs, about 5.5x faster</small></span></a>
+          <a href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#compiler"><svg class="i" aria-hidden="true"><use href="#i-cpu"/></svg><span><b>Compiler</b><small>From Verilog to eight FPGAs, with no synthesis</small></span></a>
+          <a href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#debug"><svg class="i" aria-hidden="true"><use href="#i-scan-search"/></svg><span><b>Debug</b><small>A waveform of what led up to the failure</small></span></a>
+          <a href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#ci"><svg class="i" aria-hidden="true"><use href="#i-workflow"/></svg><span><b>CI integration</b><small>One line in the pipeline you already run</small></span></a>
+        </div>
+      </div>
+      <a href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#security">Security</a>
+      <a href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#pricing">Pricing</a>
+      <a href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#ci">Docs</a>
+    </div>
+    <div class="navr">
+      <a class="btn ink" href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#pricing">Get started</a>
+      <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<header class="wrap top" id="top">
+  <h1>How Fenvix simulates your chip</h1>
+  <p>Your testbench stays on the CPU. The chip it tests runs on FPGAs, divided among hundreds of small processors that all work at the same time. This is one run, from left to right.</p>
+</header>
+
+<section class="dark run" aria-label="One run, cycle by cycle">
+  <div class="wrap">
+    <div id="fig" role="img" aria-label="A timeline of one run. The testbench on the CPU sets the inputs, then waits. On eight FPGAs, many processors start each clock cycle together and work for part of it, while values pass from one FPGA to another through the machine's memory. The next cycle starts only when all of them are done. After millions of cycles the testbench checks the outputs."><canvas id="cycles" aria-hidden="true"></canvas></div>
+    <ul class="keys">
+      <li><svg viewBox="0 0 150 26" aria-hidden="true"><rect y="3" width="64" height="20" rx="5" fill="#fff"/><path d="M70 13H150" stroke="#9AABB2" stroke-width="1.5" stroke-dasharray="2 5"/></svg><b>Your test starts the run</b><p>It sets the inputs, lets the chip run by itself, and steps in again when it has something to change or check.</p></li>
+      <li><svg viewBox="0 0 150 26" aria-hidden="true"><g stroke-width="4"><path d="M0 5H92" stroke="#2F64F0"/><path d="M0 13H124" stroke="#8DB3FF"/><path d="M0 21H70" stroke="#5C88F7"/></g><path d="M92 5H150M124 13H150M70 21H150" stroke="rgba(255,255,255,.16)"/></svg><b>Each blue line is a processor</b><p>It works out its own small piece of the chip, then waits for the others. The figure shows ten for each FPGA; there are hundreds.</p></li>
+      <li><svg viewBox="0 0 150 26" aria-hidden="true"><path d="M3 3V13H92V23" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="3" cy="3" r="3" fill="#fff"/><circle cx="92" cy="23" r="3" fill="#fff"/></svg><b>Values travel meanwhile</b><p>When one FPGA needs a value from another, it passes through the machine’s memory while both keep working.</p></li>
+      <li><svg viewBox="0 0 150 26" aria-hidden="true"><path d="M74 0V26" stroke="#fff" stroke-width="2"/><g stroke-width="4" stroke="#5C88F7"><path d="M0 7H52M0 19H64M76 7H128M76 19H140"/></g></svg><b>The next cycle starts for all</b><p>Nobody begins a cycle until everyone has finished the last one. So at every clock edge your chip is in the same state as in Verilator.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>From the command to the result</h2>
+    <ol class="steps">
+      <li><code><i>$</i> fenvix run --top soc</code><div><b>You point it at your top module</b><p>It opens the files you already give Verilator: Verilog, SystemVerilog, or the Verilog that Chisel generates.</p></div></li>
+      <li><code><em>split</em>&nbsp; soc into 2,128 programs</code><div><b>The design becomes many small programs</b><p>One per processor. Parts of the chip that talk to each other a lot end up close together. When you change a line, only the programs are rebuilt, in minutes, and nothing goes through synthesis. <a href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#compiler">How the compiler works</a></p></div></li>
+      <li><code><em>load</em>&nbsp;&nbsp; 8 FPGAs on f2.48xlarge</code><div><b>The programs load onto the FPGAs</b><p>They are the eight FPGAs of one AWS F2 instance, started in your own account. The circuit inside them is always the same one, ready before you arrive.</p></div></li>
+      <li><code><em>run</em>&nbsp;&nbsp;&nbsp; linux_boot&nbsp; 263,104,882 cycles</code><div><b>The cycles run</b><p>This is the picture above, repeated until your test ends. What your chip prints appears in the console as it happens.</p></div></li>
+      <li><code><em>pass</em>&nbsp;&nbsp; linux_boot&nbsp; 1h 26m</code><div><b>You get the result your scripts expect</b><p>An exit code, the console log and a JUnit report. The same test takes 7h 52m in Verilator. If it fails, you also get a waveform of the cycles that led there. <a href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#debug">How debug works</a></p></div></li>
+    </ol>
+    <p class="small">Example output for a large SoC.</p>
+  </div>
+</section>
+
+<section class="line">
+  <div class="wrap why">
+    <div class="txt">
+      <h2>Why it takes less time</h2>
+      <p>In every cycle, all the logic of your chip has to be worked out. Verilator shares it among the threads of a CPU, and past a certain number of threads, adding more stops helping. The best run we compare with uses 28.</p>
+      <p>A Fenvix processor is much simpler and slower than a CPU core. But there are hundreds on every FPGA, each with its own values beside it, so each has very little to do before the next cycle. On large SoCs the whole run ends about 5.5x sooner.</p>
+    </div>
+    <div class="count">
+      <figure><figcaption><b>One CPU</b>28 threads</figcaption><canvas id="cpu" role="img" aria-label="28 squares, one for each CPU thread"></canvas></figure>
+      <figure><figcaption><b>Eight FPGAs</b>2,128 small processors</figcaption><canvas id="fpga" role="img" aria-label="2,128 small squares in eight groups, one for each processor"></canvas></figure>
+    </div>
+  </div>
+</section>
+
+<section class="line">
+  <div class="wrap same">
+    <div>
+      <h2>What stays the same</h2>
+      <ul>
+        <li>Your Verilog and SystemVerilog files</li>
+        <li>The state of the chip at every clock edge</li>
+        <li>Your testbench, in SystemVerilog, UVM or cocotb</li>
+        <li><code>$display</code>, <code>$finish</code> and the exit code</li>
+        <li>The same seed gives the same run</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What changes</h2>
+      <table>
+        <thead><tr><td></td><th scope="col">Verilator</th><th scope="col">Fenvix</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Where the chip runs</th><td data-l="Verilator">On the threads of one CPU</td><td data-l="Fenvix">On small processors in up to eight FPGAs</td></tr>
+          <tr><th scope="row">After you edit the RTL</th><td data-l="Verilator">Rebuilds a C++ program</td><td data-l="Fenvix">Rebuilds the processor programs, in minutes</td></tr>
+          <tr><th scope="row">Waveforms</th><td data-l="Verilator">Every cycle you choose to trace</td><td data-l="Fenvix">The last stretch before a failure, as FST or VCD</td></tr>
+          <tr><th scope="row">Signals you can look at</th><td data-l="Verilator">Everything you trace</td><td data-l="Fenvix">Everything that can affect an output. Logic that drives nothing is removed</td></tr>
+          <tr><th scope="row">Speed on a large SoC</th><td data-l="Verilator">Its best multithreaded run</td><td data-l="Fenvix">About 5.5x faster</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="line">
+  <div class="wrap">
+    <h2>When to use it</h2>
+    <div class="when">
+      <div><h3>Run it on Fenvix</h3><p>Long tests on the whole chip: booting Linux, real software, the nightly regression. The more the chip runs by itself, the more you gain. If the testbench steps in on every cycle, the FPGAs wait for it and the gain is smaller.</p></div>
+      <div><h3>Keep it in Verilator</h3><p>Unit tests, single blocks, and anything that already ends in a few minutes. They end before the extra speed pays off.</p></div>
+    </div>
+    <p class="more">Next: <a href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#compiler">Compiler</a>, <a href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#debug">Debug</a>, <a href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#ci">CI integration</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="mk2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor"/><stop offset=".45" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity=".3"/></linearGradient></defs><path fill-rule="evenodd" fill="url(#mk2)" d="M9.4 1.5h5.2a5.5 5.5 0 0 1 5.5 5.5v10a5.5 5.5 0 0 1-5.5 5.5H9.4a5.5 5.5 0 0 1-5.5-5.5V7a5.5 5.5 0 0 1 5.5-5.5zM8.6 2.3h4.2a3.6 3.6 0 0 1 3.6 3.6v12.2a3.6 3.6 0 0 1-3.6 3.6H8.6a3.6 3.6 0 0 1-3.6-3.6V5.9a3.6 3.6 0 0 1 3.6-3.6z"/></svg>FENVIX</span>
+    <span>RTL simulation on AWS FPGAs</span>
+    <div class="fl"><a href="#top" aria-current="page">Simulation</a><a href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#compiler">Compiler</a><a href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#debug">Debug</a><a href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#ci">CI integration</a><a href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#security">Security</a><a href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#pricing">Pricing</a><a href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#ci">Docs</a></div>
+  </div>
+</footer>
+
+<script src="js/nav.js"></script>
+<script src="js/figures.js"></script>
+</body>
+</html>

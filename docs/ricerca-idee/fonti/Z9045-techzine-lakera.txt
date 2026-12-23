@@ -1,6 +1,0 @@
-URL: https://www.techzine.eu/news/security/134686/check-point-acquires-lakera-for-comprehensive-ai-security
-Scaricata: 2026-12-14 14:25 UTC
-HTTP: 403 text/html 
----
-Error 403 Forbidden
-403 Forbidden

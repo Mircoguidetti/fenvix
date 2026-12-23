@@ -1,0 +1,763 @@
+"""Checks that the tests are enough: no rule and no check in the code can disappear without a test noticing.
+
+  rules    `rules.txt` holds §3 of the plan word for word, in pieces: each piece is either a rule, with the faults of `prove.py` that break it, or
+           says why it is not one. A changed or new sentence in the plan, a rule without a fault, or a fault that no rule names: fails.
+           (That the faults are caught is proved by `prove.py guasti`.)
+  errors   every error type written in `controlla4.py` really comes out when finished programs are damaged on purpose, and no damaged program
+           that gives different results passes the check.
+  mutants  every condition, boundary, constant, sign and call of the compiler is changed by machine, one at a time: either a test notices, or
+           the change is listed in `mutants.txt` with the reason why it is not an error. A mutant neither seen nor listed, or a line of
+           `mutants.txt` that no longer matches the code: fails.
+
+Usage: python coverage_check.py [rules | errors | mutants | all] [--processes 4] [--include-listed] [--modules compila4 ...]
+Exits with 1 on failure. `rules` is instant, `errors` takes a quarter of a minute, `mutants` about an hour with 4 processes.
+"""
+import argparse
+import ast
+import collections
+import contextlib
+import copy
+import io
+import os
+import random
+import re
+import resource
+import shutil
+import signal
+import sys
+import tempfile
+import time
+
+import prove as P
+import controlla4
+import isa as ISA
+import modello_rif
+import processi as PR
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PLAN = os.path.join(HERE, '..', '..', '..', 'docs', 'rtl-fpga', 'compilatore-v4', 'PIANO-compilatore-v4.md')
+MODULES = {m.__name__: m for m in (P.morti, P.fronte, P.dividi4, P.tempi, P.registri4, P.documento, P.C, PR, controlla4)}
+
+
+# ---- rules ----
+
+def _section_3():
+    with open(PLAN, encoding='utf-8') as h:
+        t = h.read()
+    return ' '.join(t[re.search(r'^## 3\.', t, re.M).start():re.search(r'^## 4\.', t, re.M).start()].split())
+
+
+def read_rules():
+    """rules.txt -> [(faults or None, reason or None, text of the plan)]."""
+    pieces = []
+    with open(os.path.join(HERE, 'rules.txt'), encoding='utf-8') as h:
+        for line in h.read().splitlines():
+            if line.startswith('[faults] '):
+                pieces.append((line[9:].split('; '), None, []))
+            elif line.startswith('[not a rule]'):
+                pieces.append((None, line[12:].strip(), []))
+            elif line.startswith('> '):
+                pieces[-1][2].append(line[2:])
+            elif line and not line.startswith('# '):
+                raise SystemExit(f'rules.txt: cannot parse this line: {line}')
+    return [(g, m, ' '.join(' '.join(x).split())) for g, m, x in pieces]
+
+
+def rules():
+    """-> what is wrong."""
+    pieces, plan = read_rules(), _section_3()
+    wrong, at = [], 0
+    for faults, why, x in pieces:                             # the pieces, one after the other, are §3
+        if not x or not plan.startswith(x, at):
+            return [f'rules.txt is no longer §3 of the plan. In the plan: "{plan[at:at + 80]}", in rules.txt: "{x[:80]}"']
+        at += len(x)
+        at += plan[at:at + 1] == ' '
+        if not faults and not why:
+            wrong.append(f'neither a fault nor a reason: {x[:80]}')
+    if at != len(plan):
+        wrong.append(f'the end of §3 is missing in rules.txt: "{plan[at:at + 80]}"')
+    known = {x[0]: x[1] for x in P.GUASTI}
+    if len(known) != len(P.GUASTI):
+        wrong.append('two faults with the same name')
+    used = {n for g, _m, _x in pieces for n in g or ()}
+    wrong += [f'fault not in prove.py: {n}' for n in sorted(used - set(known))]
+    wrong += [f'fault of §3 that no rule names: {n}' for n, r in known.items() if r.startswith('3') and n not in used]
+    print(f'rules: {len(pieces)} pieces of §3, {sum(bool(g) for g, _m, _x in pieces)} with their faults ({len(used)} different), '
+          f'{sum(bool(m) for _g, m, _x in pieces)} that are not rules')
+    return wrong
+
+
+# ---- errors of the checker ----
+
+def error_types():
+    """the error types written in controlla4.py, as regular expressions."""
+    with open(controlla4.__file__, encoding='utf-8') as h:
+        t = h.read()
+    names = re.findall(r"""err\[f?'((?:[^'\\]|\\.)+)'\]""", t) + re.findall(r"""errori\['([^']+ [^']+)'\] =""", t)
+    return sorted({re.sub(r'\\{\w+\\}', '.+', re.escape(n.replace("\\'", "'"))) for n in names})
+
+
+DAMAGES = ('init', 'init beyond R', 'instruction', 'register', 'carry', 'memory base', 'wait', 'swapped', 'Vcycle', 'place of a slot', 'slot missing a place',
+           'empty slot', 'owner', 'owner elsewhere', 'copy', 'missing copy', 'missing register', 'width', 'name', 'place of an input', 'place of an output',
+           'missing output', 'memory', 'missing memory', 'memory elsewhere', 'table', 'missing core', 'P', 'extra FPGA', 'SEND', 'same slot', 'extra SEND', 'extra SET', 'same SET',
+           'renamed register', 'renamed LLD register', 'LLD after LST', 'idle slot', 'core outside the torus')
+
+
+def _all_places(doc):
+    """every list of places [FPGA, core, register] of the document."""
+    return [ps for x in doc['registri'].values() for ps in [x['padrone'], *x['copie']]] + [x['destinazioni'] for x in doc['scambi']] + \
+        [ps for x in doc['ingressi'].values() for ps in x['parole']] + [x['parole'] for x in doc['uscite'].values()]
+
+
+def damage(kind, doc, prog, r):
+    """a random change of the requested kind in a finished program. -> (doc, instructions), or None if impossible here."""
+    doc, prog = copy.deepcopy(doc), {k: list(v) for k, v in prog.items()}
+
+    def pick(wanted):
+        v = [(fc, i, n, x) for fc, p in sorted(prog.items()) for i, w in enumerate(p) for n, x in [ISA.decodifica(P.TAB, w)] if wanted(n)]
+        return r.choice(v) if v else None
+
+    def put(fc, i, n, v):
+        try:
+            prog[fc][i] = ISA.codifica(P.TAB, n, **v)
+        except (ISA.ErroreISA, ValueError):
+            return None
+        return doc, prog
+
+    def other(x):
+        """the same place with another register."""
+        return [x[0], x[1], r.choice([x[2] ^ 1, r.randrange(doc['R']), doc['R']])]
+    core = r.choice(doc['core'])
+    if kind == 'init':
+        if core['init'] and r.random() < .7:
+            i = r.randrange(len(core['init']))
+            core['init'][i] = [core['init'][i][0], core['init'][i][1] ^ 1]
+        else:
+            q = r.randrange(doc['R'])
+            if q in dict(map(tuple, core['init'])):
+                return None
+            core['init'].append([q, r.randint(1, 9)])
+    elif kind == 'init beyond R':
+        core['init'].append([doc['R'], 1])
+    elif kind in ('instruction', 'register', 'carry', 'memory base'):
+        x = pick({'instruction': lambda n: n != 'NOP', 'register': lambda n: n != 'NOP', 'carry': lambda n: n in ('ADDC', 'SUBB', 'GETC'),
+                    'memory base': lambda n: n in ('LLD', 'LST')}[kind])
+        if not x:
+            return None
+        fc, i, n, v = x
+        v = dict(v)
+        if kind == 'carry':
+            c = 'a' if n == 'GETC' else 'c'
+        elif kind == 'memory base':
+            c = 'base'
+        else:
+            c = r.choice([c for c in v if kind == 'instruction' or c in ISA.REGISTRI] or [None])
+        if c is None:
+            return None
+        v[c] = r.choice([v[c] ^ 1, max(0, v[c] - 1), r.randrange(doc['R']), doc['R']]) if c in ISA.REGISTRI else max(c in ('w', 'n'), v[c] + r.choice([-1, 1, 2]))
+        return put(fc, i, n, v)
+    elif kind == 'wait':
+        x = pick(lambda n: n == 'NOP')
+        if not x:
+            return None
+        fc, i, n, v = x
+        if v['n'] > 1:
+            return put(fc, i, n, {'n': v['n'] + r.choice([-1, 1])})
+        del prog[fc][i]
+    elif kind == 'swapped':
+        fc = r.choice(sorted(prog) or [None])
+        if len(prog.get(fc, ())) < 2:
+            return None
+        i = r.randrange(len(prog[fc]) - 1)
+        prog[fc][i], prog[fc][i + 1] = prog[fc][i + 1], prog[fc][i]
+    elif kind == 'Vcycle':
+        doc['vcpl'] -= r.choice([1, 2, doc['vcpl'] // 2])
+    elif kind in ('place of a slot', 'slot missing a place', 'empty slot'):
+        v = [s for s in doc['scambi'] if s['destinazioni']]
+        if not v:
+            return None
+        d = r.choice(v)['destinazioni']
+        i = r.randrange(len(d))
+        if kind == 'empty slot':
+            d.clear()
+        elif kind == 'slot missing a place':
+            del d[i]
+        else:
+            d[i] = other(d[i])
+    elif kind in ('owner', 'owner elsewhere', 'copy', 'missing copy'):
+        v = [x for x in doc['registri'].values() if kind.startswith('owner') or x['copie']]
+        if not v or (kind == 'owner elsewhere' and doc['F'] == 1):
+            return None
+        x = r.choice(v)
+        if kind == 'missing copy':
+            del x['copie'][r.randrange(len(x['copie']))]
+            return doc, prog
+        places = r.choice(x['copie']) if kind == 'copy' else x['padrone']
+        i = r.randrange(len(places))
+        places[i] = other(places[i]) if kind != 'owner elsewhere' else [(places[i][0] + 1) % doc['F'], *places[i][1:]]
+    elif kind in ('missing register', 'width', 'name', 'missing output', 'missing memory'):
+        where = {'missing register': 'registri', 'missing output': 'uscite', 'missing memory': 'memorie'}.get(kind) or r.choice(['registri', 'uscite', 'ingressi'])
+        if not doc[where]:
+            return None
+        n = r.choice(sorted(doc[where]))
+        if kind == 'width':
+            doc[where][n]['w'] += 1
+        else:
+            x = doc[where].pop(n)
+            if kind == 'name':
+                doc[where][n + '_'] = x
+    elif kind in ('place of an input', 'place of an output'):
+        v = [p for x in doc['ingressi'].values() for p in x['parole'] if p] if kind == 'place of an input' else [x['parole'] for x in doc['uscite'].values()]
+        if not v:
+            return None
+        places = r.choice(v)
+        i = r.randrange(len(places))
+        places[i] = other(places[i])
+    elif kind in ('memory', 'memory elsewhere'):
+        if not doc['memorie']:
+            return None
+        m = r.choice([doc['memorie'][n] for n in sorted(doc['memorie'])])
+        if kind == 'memory elsewhere':
+            m['core'] = r.randrange(doc['NX'] * doc['NY'] + 1)
+        else:
+            c = r.choice(['base', 'profondita', 'w', 'parole_per_voce'])
+            m[c] = max(c != 'base', m[c] + r.choice([-1, 1, doc['W']]))
+    elif kind == 'table':
+        x = pick(lambda n: n == 'LUT')
+        if not x:
+            return None
+        core = next(c for c in doc['core'] if (c['fpga'], c['core']) == x[0])
+        core['tabella'] = list(core['tabella'])
+        core['tabella'][x[3]['f']] ^= r.choice([0xFFFF, 1 << r.randrange(16)])
+    elif kind == 'missing core':
+        doc['core'].remove(core)
+    elif kind == 'P':
+        doc['P'] = max(map(len, prog.values()), default=1) - 1
+    elif kind == 'extra FPGA':
+        prog[(doc['F'], 0)] = [ISA.codifica(P.TAB, 'NOP', n=1)]
+    elif kind in ('SEND', 'same slot'):
+        x = pick(lambda n: n == ('SEND' if kind == 'SEND' else 'XSEND'))
+        if not x:
+            return None
+        fc, i, n, v = x
+        field, top = ('core', doc['NX'] * doc['NY'] + 1) if kind == 'SEND' else ('slot', 1 + len(doc['scambi']))
+        return put(fc, i, n, dict(v, **{field: r.randrange(top)}))
+    elif kind == 'extra SEND':                              # a wait becomes a SEND: it collides with the others
+        x = pick(lambda n: n == 'NOP')
+        y = pick(lambda n: n == 'SEND')
+        if not x or not y:
+            return None
+        fc, i, _n, v = x
+        if put(fc, i, 'SEND', dict(y[3], core=r.randrange(doc['NX'] * doc['NY']))) and v['n'] > 1:
+            prog[fc].insert(i + r.randrange(2), ISA.codifica(P.TAB, 'NOP', n=v['n'] - 1))
+    elif kind in ('extra SET', 'same SET'):                   # a wait becomes a SET on a constant, an input or an arrival; 'same SET': on a constant,
+        x = pick(lambda n: n == 'NOP')                        # with the value it already has
+        if not x:
+            return None
+        fc, i, _n, v = x
+        state = {tuple(p) for x in doc['registri'].values() for ps in [x['padrone'], *x['copie']] for p in ps}
+        constants = {q: k for c in doc['core'] if (c['fpga'], c['core']) == fc for q, k in c['init'] if (*fc, q) not in state}
+        host = {p[2] for x in doc['ingressi'].values() for ps in x['parole'] for p in ps if tuple(p[:2]) == fc}
+        host |= {p[2] for x in doc['scambi'] for p in x['destinazioni'] if tuple(p[:2]) == fc}
+        q = r.choice(sorted(q for q in (constants if kind == 'same SET' else set(constants) | host) if q < doc['R'] - doc['Rn']) or [None])
+        if q is None:
+            return None
+        put(fc, i, 'SET', {'rd': q, 'v': constants[q] if kind == 'same SET' else r.randrange(1 << 16)})
+        if v['n'] > 1:
+            prog[fc].insert(i + r.randrange(2), ISA.codifica(P.TAB, 'NOP', n=v['n'] - 1))
+    elif kind == 'idle slot':                                 # a slot that goes nowhere: the results are right, but nobody needs it (§3.3)
+        x = pick(lambda n: n == 'NOP')
+        y = sorted(q for c in doc['core'] if x and (c['fpga'], c['core']) == x[0] for q, _k in c['init'])
+        if not y:
+            return None
+        fc, i, _n, v = x
+        slot = 1 + max((s['casella'] for s in doc['scambi']), default=0)
+        doc['scambi'].append({'fpga': fc[0], 'casella': slot, 'destinazioni': []})
+        prog[fc][i] = ISA.codifica(P.TAB, 'XSEND', a=r.choice(y), slot=slot)
+        if v['n'] > 1:
+            prog[fc].insert(i + r.randrange(2), ISA.codifica(P.TAB, 'NOP', n=v['n'] - 1))
+    elif kind == 'core outside the torus':                    # everywhere, program and document
+        k = doc['NX'] * doc['NY']
+        fc = core['fpga'], core['core']
+        for w in prog.values():
+            for i, x in enumerate(w):
+                n, v = ISA.decodifica(P.TAB, x)
+                if n == 'SEND' and v['core'] == fc[1]:
+                    w[i] = ISA.codifica(P.TAB, n, **dict(v, core=k))
+        if fc in prog:
+            prog[fc[0], k] = prog.pop(fc)
+        core['core'] = k
+        for places in _all_places(doc):
+            places[:] = [[p[0], k, p[2]] if tuple(p[:2]) == fc else p for p in places]
+        for m in doc['memorie'].values():
+            m['core'] = k if (m['fpga'], m['core']) == fc else m['core']
+    elif kind == 'LLD after LST':
+        x = pick(lambda n: n == 'LST')
+        y = [i for i, w in enumerate(prog[x[0]]) if ISA.decodifica(P.TAB, w)[0] == 'LLD' and i < x[1]] if x else None
+        if not y:
+            return None
+        w, i, j = prog[x[0]], r.choice(y), x[1]
+        w[i], w[j] = w[j], w[i]
+    elif kind in ('renamed register', 'renamed LLD register'):      # everywhere in a core, program and document: only the parts of the bank can be wrong
+        fc = r.choice(sorted(prog) or [None])
+        new = r.choice([doc['R'], doc['R'] - 1, doc['R'] - doc['Rn'], doc['R'] - doc['Rn'] - 1, r.randrange(doc['R'])])
+        q = r.choice(sorted({v[c] for w in prog.get(fc, ()) for n, v in [ISA.decodifica(P.TAB, w)] if n != 'NOP' for c in ISA.REGISTRI if c in v}) or [None])
+        q = r.choice([q, r.choice(sorted({v['rd'] for (f, _c), w in prog.items() if f == fc[0] for x in w for n, v in [ISA.decodifica(P.TAB, x)]
+                                          if n == 'SEND' and v['core'] == fc[1]}) or [q])])
+        if kind == 'renamed LLD register':
+            x = pick(lambda n: n == 'LLD')
+            fc, q = (x[0], x[3]['rd']) if x else (fc, None)
+            new = r.choice([new, doc['R'] - doc['Rn']])
+        if q is None:
+            return None
+        swap = {q: new, new: q}
+        for (f, c), w in prog.items():
+            for i, x in enumerate(w):
+                n, v = ISA.decodifica(P.TAB, x)
+                here = {k: swap.get(v[k], v[k]) for k in ISA.REGISTRI if k in v and (k != 'rd' or n != 'SEND') and (f, c) == fc}
+                if n == 'SEND' and (f, v['core']) == fc:
+                    here['rd'] = swap.get(v['rd'], v['rd'])
+                if here and not put((f, c), i, n, dict(v, **here)):
+                    return None
+        for c in doc['core']:
+            if (c['fpga'], c['core']) == fc:
+                c['init'] = [[swap.get(a, a), b] for a, b in c['init']]
+        for places in _all_places(doc):
+            places[:] = [[*p[:2], swap.get(p[2], p[2])] if tuple(p[:2]) == fc else p for p in places]
+    return doc, prog
+
+
+def _chip(name):
+    f = P.fnx.Fnx()
+    f.nome, f.clock = name, 'clk'
+    return f
+
+
+def lone_constant():
+    """a constant output, zero, alone in its FPGA: if its core is not declared nothing else is wrong."""
+    f = _chip('lone_constant')
+    a = f.registro('a', 16, 3)
+    f.prossimo(a, f.op('add', 16, [a, a]))
+    f.uscita('a', a)
+    f.uscita('z', f.op('const', 16, [], [0]))
+    return P.fnx.leggi_testo(f.testo()), 2, P.C.Opzioni(2, 2, 1, (1,)), dict(divisione=lambda g: P.DF.dividi_fpga(g, 2, a_caso=random.Random(3)))
+
+
+def wide_initial_value():
+    """a register of three words, all with different initial values, that every FPGA reads."""
+    f = _chip('wide_initial_value')
+    a, b = f.registro('a', 48, 0x123456789ABC), f.registro('b', 48, 0xFEDCBA987654)
+    f.prossimo(a, f.op('add', 48, [a, b]))
+    f.prossimo(b, f.op('xor', 48, [a, b]))
+    f.uscita('a', a)
+    f.uscita('b', b)
+    return P.fnx.leggi_testo(f.testo()), 2, P.C.Opzioni(2, 1, 1, (1,)), dict(divisione=lambda g: P.DF.dividi_fpga(g, 2, a_caso=random.Random(1)))
+
+
+def idle_memories():
+    """four memories, three without instructions: if they overlap no instruction is wrong."""
+    return P.chip_memorie(4, 16, 1), 1, P.C.Opzioni(1, 1, 1, (1,), R=1024, Rn=128), dict(tieni_stato=True)
+
+
+def one_memory_core_in_eight():
+    """two memories on a 4 x 4 torus with N 8."""
+    return P.chip_memorie(2, 16), 1, P.C.Opzioni(4, 4, 8, (1,), R=1024, Rn=128), {}
+
+
+SPECIAL = (lone_constant, wide_initial_value, idle_memories, one_memory_core_in_eight)      # the seeds -1, -2, -3, -4
+
+
+def recount(doc, prog, p):
+    """the counts of `controlla_fpga`, done again from the instructions: highest register written in each part, longest program."""
+    split = doc['R'] - doc['Rn']
+    mine = [ISA.decodifica(P.TAB, x) for (f, _c), w in prog.items() if f == p for x in w]
+    written = {v['rd'] for n, v in mine if 'rd' in v}
+    return {'istruzioni': sum(n != 'NOP' for n, _v in mine), 'pipeline': max((q + 1 for q in written if q < split), default=0),
+            'rete': max((q + 1 - split for q in written if q >= split), default=0), 'programma': max((len(w) for (f, _c), w in prog.items() if f == p), default=0)}
+
+
+def tight(doc, prog):
+    """the same program with every limit exactly at its value: program length, Vcycle filled with waits, local memory."""
+    doc, prog = copy.deepcopy(doc), {k: list(v) for k, v in prog.items()}
+    for w in prog.values():
+        free = doc['vcpl'] - sum(v['n'] if n == 'NOP' else 1 for n, v in (ISA.decodifica(P.TAB, x) for x in w))
+        if free:
+            w.append(ISA.codifica(P.TAB, 'NOP', n=free))
+    doc['memorie'] = dict(reversed(doc['memorie'].items()))   # and the memories listed the other way round
+    doc['P'] = max(map(len, prog.values()))
+    doc['W'] = max((m['base'] + m['parole_per_voce'] * m['profondita'] for m in doc['memorie'].values()), default=doc['W'])
+    return doc, prog
+
+
+def errors(seeds, times=2):
+    """finished programs damaged on purpose. -> counters: `error: TYPE` for every type that came out."""
+    count = collections.Counter()
+    for s in seeds:
+        f, F, o, kw = P.caso(s) if s >= 0 else SPECIAL[-1 - s]()
+        try:
+            doc, prog, info = P.C.compila(f, F, o, **kw)
+        except (P.morti.ErroreMorti, P.C.ErroreCompila4) as e:
+            if isinstance(e, P.C.ErroreCompila4) and not P.motivo(e):
+                count['SBAGLIATO'] += 1
+                count[f'seed {s}: {str(e)[:150]}'] += 1
+            continue
+        Ws, r = {q.p: q.W for q in info['fronte'].fpga if q}, random.Random(s)
+        for p, counts in controlla4.controlla(doc, prog, Ws, o.N, not o.tieni_parole, P.TAB)[1].items():
+            if {**counts, **recount(doc, prog, p)} != counts:
+                count['SBAGLIATO'] += 1
+                count[f'seed {s}: FPGA {p}, counts {counts}, recounted {recount(doc, prog, p)}'] += 1
+        x = tight(doc, prog)
+        wrong = controlla4.controlla(*x, Ws, o.N, not o.tieni_parole, P.TAB)[0] or P.esegui(f, *x, 12, s, python=True, tolti=info['tolti'])
+        count['programs exactly at their limits'] += not wrong
+        if wrong:
+            count['SBAGLIATO'] += 1
+            count[f'seed {s}: a program exactly at its limits is refused: {str(wrong)[:100]}'] += 1
+        for kind in DAMAGES * times:
+            x = damage(kind, doc, prog, r)
+            if x is None or x == (doc, prog):
+                continue
+            e = controlla4.controlla(*x, Ws, o.N, not o.tieni_parole, P.TAB)[0]
+            count['damaged programs'] += 1
+            for q, v in e.items():
+                for n in v if isinstance(v, dict) else [q]:
+                    count[f'error: {n}'] += 1
+            if not e and kind == 'idle slot' and not o.tieni_parole:
+                count['SBAGLIATO'] += 1
+                count[f'seed {s}, {kind}: not refused'] += 1
+            if e and (kind == 'same SET' or (kind == 'idle slot' and o.tieni_parole)) and not P.esegui(f, *x, 12, s, python=True, tolti=info['tolti']):
+                count['SBAGLIATO'] += 1
+                count[f'seed {s}, {kind}: a right program is refused: {str(e)[:100]}'] += 1
+            if not e:                                         # it must be the same program written in another way: the Python model accepts it, with
+                try:                                          # every rule of the ISA, and it gives the same results
+                    differs = P.esegui(f, *x, 12, s, python=True, tolti=info['tolti'])
+                except (KeyError, IndexError) as y:           # a changed name
+                    differs = str(y)
+                count['no error, same results'] += not differs
+                if differs:
+                    count['SBAGLIATO'] += 1
+                    count[f'seed {s}, {kind}: the checker sees nothing, but {differs[:100]}'] += 1
+    return count
+
+
+def split_carry(seeds):
+    """a carry chain split between two cores: the value travels with a SEND, the carry does not. The checker refuses whatever the model refuses."""
+    count, undo = collections.Counter(), P.spezza(('ADDC', 'SUBB', 'GETC'))()
+    try:
+        for s in seeds:
+            f, F, o, kw = P.caso(s)
+            try:
+                doc, prog, info = P.C.compila(f, F, o, ferma=False, **kw)
+            except (P.morti.ErroreMorti, P.C.ErroreCompila4):
+                continue
+            wrong = P.esegui(f, doc, prog, 12, s, python=True, tolti=info['tolti'])
+            count['split carry chains'] += bool(wrong)
+            if wrong and not info['errori']:
+                count['SBAGLIATO'] += 1
+                count[f'seed {s}, split carry chain: the checker sees nothing, but {wrong[:100]}'] += 1
+    finally:
+        undo()
+    return count
+
+
+def memories_in_wrong_cores():
+    """a program for N 1, with memories also in odd cores, checked as if only one core in two, or in four, had memory: it must be refused."""
+    count, f = collections.Counter(), P.chip_memorie(4, 16)
+    doc, prog, info = P.C.compila(f, 1, P.C.Opzioni(2, 2, 1, (1,)))
+    for N in (1, 2, 4):
+        e = controlla4.controlla(doc, prog, {0: info['fronte'].fpga[0].W}, N, True, P.TAB)[0]
+        ok = set(e.get(0, ())) == ({'memoria in un core senza memoria'} if N > 1 else set())
+        count['memories in cores without memory' if ok else 'SBAGLIATO'] += 1
+        count[f'seed -: memories of a program for N 1 checked with N {N}: {e}'] += not ok
+    return count
+
+
+def came_out(count):
+    """{error type: how many times it came out}."""
+    return {t: sum(n for k, n in count.items() if k.startswith('error: ') and re.fullmatch(t, k[7:])) for t in error_types()}
+
+
+def all_errors(processes, say=print):
+    count = collections.Counter()
+    for _a, c in PR.in_processi(errors, [range(-4, 0)] * 10 + [range(i, i + 10) for i in range(0, 240, 10)], processes):
+        count.update(c)
+    count.update(split_carry(range(60)))
+    count.update(memories_in_wrong_cores())
+    out = came_out(count)
+    say(f'errors: {count["damaged programs"]} damaged programs, {count["no error, same results"]} without errors and with the same results; '
+        f'{count["split carry chains"]} split carry chains refused; '
+        f'{count["programs exactly at their limits"]} programs exactly at their limits accepted; '
+        f'{sum(map(bool, out.values()))} error types came out of {len(out)}')
+    for t, n in out.items():
+        say(f'   {n:6d}  {t}')
+    return [f'controlla4 error that never came out: {t}' for t, n in out.items() if not n] + [k for k, n in count.items() if n and k.startswith('seed')]
+
+
+FAST_SEEDS = (-1, -2, -3, -4, 1, 60, 102, 32, 100)               # together they bring out every error type at least twice, in two seconds
+
+
+def fast_errors():
+    count = errors(FAST_SEEDS)
+    count.update(errors(range(-4, 0), 40))
+    count.update(split_carry(range(24)))
+    count.update(memories_in_wrong_cores())
+    count['SBAGLIATO'] += not all(came_out(count).values())
+    return count
+
+
+# ---- mutants ----
+
+OPERATORS = {ast.Lt: ast.LtE, ast.LtE: ast.Lt, ast.Gt: ast.GtE, ast.GtE: ast.Gt, ast.Eq: ast.NotEq, ast.NotEq: ast.Eq, ast.In: ast.NotIn, ast.NotIn: ast.In,
+         ast.Is: ast.IsNot, ast.IsNot: ast.Is}
+
+
+class Mutant(ast.NodeTransformer):
+    """applies mutation number k (none with k = -1). `names`: the name of each one, stable when only other lines of the file change:
+    function | what changes | original text, and a number if that function has more than one like it."""
+
+    def __init__(self, k=-1):
+        self.k, self.names, self.counts, self.path = k, [], collections.Counter(), []
+
+    def hit(self, node, what):
+        name = f'{".".join(self.path) or "-"} | {what} | {" ".join(ast.unparse(node).split())[:160]}'
+        self.counts[name] += 1
+        self.names.append(name + (f' #{self.counts[name]}' if self.counts[name] > 1 else ''))
+        return len(self.names) - 1 == self.k
+
+    def visit_JoinedStr(self, n):                             # texts and messages are left alone
+        return n
+
+    def visit_Raise(self, n):
+        return n
+
+    def visit_FunctionDef(self, n):
+        self.path.append(n.name)
+        self.generic_visit(n)
+        self.path.pop()
+        return n
+
+    def visit_ClassDef(self, n):
+        return self.visit_FunctionDef(n)
+
+    def visit_Compare(self, n):
+        self.generic_visit(n)
+        if len(n.ops) == 1 and type(n.ops[0]) in OPERATORS:
+            b = OPERATORS[type(n.ops[0])]
+            if self.hit(n, f'{type(n.ops[0]).__name__} -> {b.__name__}'):
+                n.ops = [b()]
+        return n
+
+    def visit_BoolOp(self, n):
+        self.generic_visit(n)
+        for i in range(len(n.values)):
+            if self.hit(n, f'without term {i + 1}'):
+                v = n.values[:i] + n.values[i + 1:]
+                return v[0] if len(v) == 1 else ast.copy_location(ast.BoolOp(n.op, v), n)
+        return n
+
+    def visit_BinOp(self, n):
+        self.generic_visit(n)
+        for a, b in ((ast.Add, ast.Sub), (ast.Sub, ast.Add)):
+            if isinstance(n.op, a) and not isinstance(n.left, (ast.Constant, ast.JoinedStr)):
+                if self.hit(n, f'{a.__name__} -> {b.__name__}'):
+                    n.op = b()
+                break
+        return n
+
+    def visit_Constant(self, n):
+        if type(n.value) is int and self.hit(n, 'constant + 1'):
+            return ast.copy_location(ast.Constant(n.value + 1), n)
+        if type(n.value) is bool and self.hit(n, 'negated'):
+            return ast.copy_location(ast.Constant(not n.value), n)
+        return n
+
+    def visit_Call(self, n):
+        self.generic_visit(n)
+        if isinstance(n.func, ast.Name) and n.func.id in ('min', 'max') and self.hit(n, 'min <-> max'):
+            n.func.id = {'min': 'max', 'max': 'min'}[n.func.id]
+        return n
+
+    def visit_UnaryOp(self, n):
+        self.generic_visit(n)
+        if isinstance(n.op, ast.USub) and not isinstance(n.operand, ast.Constant) and self.hit(n, 'without the minus'):
+            return n.operand
+        return n
+
+    def visit_If(self, n):
+        self.generic_visit(n)
+        if self.hit(n.test, 'if never'):
+            n.test = ast.copy_location(ast.Constant(False), n)
+        return n
+
+    def visit_IfExp(self, n):
+        self.generic_visit(n)
+        for first in (True, False):
+            if self.hit(n, 'always the first' if first else 'always the second'):
+                return n.body if first else n.orelse
+        return n
+
+    def visit_comprehension(self, n):
+        self.generic_visit(n)
+        for i, x in enumerate(n.ifs):
+            if self.hit(x, 'without the filter'):
+                n.ifs = n.ifs[:i] + n.ifs[i + 1:]
+                break
+        return n
+
+    def visit_Expr(self, n):
+        if isinstance(n.value, ast.Constant) or ast.unparse(n).startswith('detto('):      # a docstring, or a message
+            return n
+        if isinstance(n.value, ast.Call) and self.hit(n, 'call removed'):
+            return ast.copy_location(ast.Pass(), n)
+        self.generic_visit(n)
+        return n
+
+    def visit_AugAssign(self, n):
+        if self.hit(n, 'line removed'):
+            return ast.copy_location(ast.Pass(), n)
+        self.generic_visit(n)
+        return n
+
+
+def _tree(module):
+    with open(MODULES[module].__file__, encoding='utf-8') as h:
+        return ast.parse(h.read())
+
+
+def mutations(module):
+    m = Mutant()
+    m.visit(_tree(module))
+    return m.names
+
+
+def _tests(module):
+    """the tests, in pieces: first those that usually notice at once."""
+    once = lambda f: lambda: f()
+    if module == 'controlla4':
+        yield 'errors', fast_errors
+        yield 'limiti', once(P.limiti)
+        for s in range(0, 60, 5):
+            yield 'errors', lambda s=s: errors(range(s, s + 5), 1)
+        yield 'command line', once(P.riga_di_comando)
+        return
+    for s in range(12):
+        yield 'caso', lambda s=s: P.caso_uno(s)
+    for name, f in (('mano', P.a_mano), ('limiti', P.limiti), ('catene', P.catene), ('processi', P.process_counts),
+                    ('processi', P.killed_process), ('opzioni', P.opzioni), ('morti', lambda: P.prova_morti([]))):
+        yield name, once(f)
+    for name, f, start, a in (('uguale', P.uguale_uno, 0, 80), ('caso', P.caso_uno, 12, 300), ('divisione', P.divisione_uno, 0, 3), ('riparto', P.riparto_uno, 0, 100),
+                           ('disco', P.disco_uno, 0, 30), ('disco_ferma', P.disco_ferma, 0, 25)):
+        for s in range(start, a):
+            yield name, lambda f=f, s=s: f(s)
+    for s in (105, 216):                                      # network full: exactly full of copies; too many constants for delays to be enough
+        yield 'riparto', lambda s=s: P.riparto_uno(s)
+    yield 'rimedi', once(P.rimedi)
+    yield 'comando', once(P.riga_di_comando)
+
+
+class _Timeout(BaseException):
+    pass
+
+
+def _ring(*_a):
+    raise _Timeout
+
+
+def try_mutant(a):
+    """-> (who notices or None, seconds)."""
+    module, k = a
+    t0, m = time.time(), Mutant(k)
+    os.dup2(os.open(os.devnull, os.O_WRONLY), 2)
+    resource.setrlimit(resource.RLIMIT_AS, (3 << 30, 3 << 30))
+    tree = ast.fix_missing_locations(m.visit(_tree(module)))
+    signal.signal(signal.SIGALRM, _ring)
+    signal.alarm(120)
+    who = 'loading'
+    folder = tempfile.mkdtemp()                             # the real command line runs the files: the changed one is needed there too
+    P.QUI = os.path.join(folder, 'compilatore-v4')
+    shutil.copytree(HERE, P.QUI, ignore=lambda d, names: [n for n in names if not n.endswith('.py')])
+    for n in os.listdir(os.path.join(HERE, '..')):
+        if n != 'compilatore-v4':
+            os.symlink(os.path.abspath(os.path.join(HERE, '..', n)), os.path.join(folder, n))
+    with open(os.path.join(P.QUI, module + '.py'), 'w', encoding='utf-8') as h:
+        h.write(ast.unparse(tree))
+    try:
+        exec(compile(tree, MODULES[module].__file__, 'exec'), MODULES[module].__dict__)      # noqa: S102  (our own code, with one change)
+        for who, f in _tests(module):
+            signal.alarm(120)
+            c = f()
+            if c['SBAGLIATO'] or c['semi uguali']:
+                return who, time.time() - t0
+    except _Timeout:
+        return who + ' (never ends)', time.time() - t0
+    except BaseException as e:                                # noqa: B902  (the compiler or the test stops)
+        return f'{who} ({type(e).__name__})', time.time() - t0
+    finally:
+        signal.alarm(0)
+        shutil.rmtree(folder)
+    return None, time.time() - t0
+
+
+def _alone(a):
+    """try_mutant in its own process: if the mutant kills it (KaHyPar crashes, out of memory), a test has noticed."""
+    try:
+        return list(PR.in_processi(try_mutant, [a], 1))[0][1]
+    except PR.ErroreProcesso as e:
+        return f'dies ({str(e)[:80]})', 0
+
+
+def read_mutants():
+    """mutants.txt: `# reason`, then the mutants with that reason, one per line: module | function | what changes | text."""
+    listed, why = {}, None
+    with open(os.path.join(HERE, 'mutants.txt'), encoding='utf-8') as h:
+        for line in h.read().splitlines():
+            if line.startswith('# '):
+                why = line[2:]
+            elif line.strip():
+                listed[line] = why
+    return listed
+
+
+def mutants(processes, modules, include_listed=False, say=print):
+    listed = read_mutants()
+    every = {f'{m} | {n}': (m, k) for m in modules for k, n in enumerate(mutations(m))}
+    wrong = [f'listed but not in the code: {n}' for n in listed if n.split(' | ')[0] in modules and n not in every]
+    wrong += [f'without a reason: {n}' for n, x in listed.items() if not x]
+    todo = [n for n in every if include_listed or n not in listed]
+    say(f'mutants: {len(every)}, listed in mutants.txt {sum(n in listed for n in every)}, to try {len(todo)}')
+    random.Random(0).shuffle(todo)
+    who = collections.Counter()
+    name_of = {a: n for n, a in every.items()}
+    for a, (seen, _sec) in PR.in_processi(_alone, [every[n] for n in todo], processes, lambda a: name_of[a]):
+        n = name_of[a]
+        who[seen.split(' (')[0] if seen else 'nobody'] += 1
+        if not seen and n not in listed:
+            wrong.append(f'NOT SEEN: {n}')
+            say(wrong[-1])
+        elif seen and n in listed:
+            say(f'listed, but a test notices ({seen}): {n}')
+    say(f'mutants seen by: {dict(who)}')
+    return wrong
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument('which', nargs='?', default='all', choices=['rules', 'errors', 'mutants', 'all'])
+    a.add_argument('--processes', type=int, default=4)
+    a.add_argument('--include-listed', action='store_true', help='also try the mutants of mutants.txt')
+    a.add_argument('--modules', nargs='+', default=list(MODULES), choices=list(MODULES))
+    x = a.parse_args()
+    P.tempi.libreria()
+    P.veloce.libreria()
+    wrong = []
+    if x.which in ('rules', 'all'):
+        wrong += rules()
+    if x.which in ('errors', 'all'):
+        wrong += all_errors(x.processes)
+    if x.which in ('mutants', 'all'):
+        wrong += mutants(x.processes, x.modules, x.include_listed, lambda *b: print(*b, flush=True))
+    print('\n'.join(wrong + ['ALL GOOD' if not wrong else 'FAILED']))
+    sys.exit(bool(wrong))
+
+
+if __name__ == '__main__':
+    main()

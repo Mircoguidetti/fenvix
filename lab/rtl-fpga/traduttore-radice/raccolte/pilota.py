@@ -4,7 +4,7 @@ import sys,os,json,re,random,tempfile,shutil,subprocess,collections,time
 from concurrent.futures import ThreadPoolExecutor
 import albero
 PROVA=os.path.join(QUI,'..','sonda','prova.py')
-VIET=re.compile(rb'\$(system|c\d*\s*\(|fopen|fwrite|fdisplay|writemem|dumpfile|readmem|fread|fgets)|"DPI')
+VIET=re.compile(rb'`systemc_|\$(system|c(pure)?\d*\s*\(|fopen|fwrite|fdisplay|writemem|dumpfile|readmem|fread|fgets)|"DPI')
 RST=re.compile(r'(^|_)(a?n?rst|a?reset|a?rst_?n|reset_?n|clear|clr|res)(_|n|$)',re.I)
 def caso(x):
     racc,p,top=x; d=tempfile.mkdtemp(dir=LAV+'/t')
@@ -37,6 +37,9 @@ def caso(x):
         except subprocess.TimeoutExpired: return racc,p,top,tipo+' lento'
         o=r.stdout.strip().split('\n')[-1]
         if 'FERMATO' in o: return racc,p,top,tipo+' fermato: '+o.split('FERMATO:',1)[1][:200]
+        if 'SENZA RIFERIMENTO:' in o: return racc,p,top,tipo+' senza riferimento: '+o.split('RIFERIMENTO:',1)[1][:200]
+        if 'RIFERIMENTO INSTABILE' in o: return racc,p,top,tipo+' riferimento instabile: '+o.split('|',1)[1][:300]
+        if 'RIFERIMENTO INDEFINITO' in o: return racc,p,top,tipo+' riferimento indefinito: '+o.split('INDEFINITO:',1)[1][:200]
         if 'DIFFERENZA' in o: return racc,p,top,tipo+' DIVERSO: '+o.split('|',1)[1][:300]
         if '0 differenze' in o: return racc,p,top,tipo+' passa'
         return racc,p,top,tipo+' guasto: '+(r.stderr.strip().split('\n') or [''])[-1][:250]

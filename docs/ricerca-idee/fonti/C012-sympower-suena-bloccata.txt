@@ -1,6 +1,0 @@
-URL: https://www.energy-storage.news/sympower-and-suena-raise-combined-e27-million-for-european-bess-optimisation-international-expansion/
-Scaricata: 2026-12-13 19:08 UTC
-HTTP: 403 text/html 
----
-Error 403 Forbidden
-403 Forbidden

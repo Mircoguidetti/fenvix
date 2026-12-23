@@ -2,6 +2,11 @@
 
 Scritta il 14/12/2026 sera, sul ramo `claude/agenti` al commit `a88b622`. In italiano semplice.
 
+**Aggiornamento del 23/12/2026:** i file del progetto precedente (agenti AI), delle ricerche su altre idee e di Java (in
+riserva) sono stati tolti dal ramo, insieme alle loro voci in questa mappa (sezione 5) e in `docs/mappa-repo/`. Restano le
+voci su FPGA e altri rami. Conteggi, cronologia, storia, errori e domande (sezioni 2, 3, 4 e da 6 a 9) fotografano il 14/12 e citano anche file
+tolti. La mappa intera e quei file si leggono al commit `1060073e` (per esempio `git show 1060073e:docs/MAPPA-REPO.md`).
+
 ## 1. Come è stata fatta
 
 - Il ramo `claude/agenti` ha **6.919 file** (circa 190 MB). Li ho divisi in tre tipi:
@@ -16,10 +21,9 @@ Scritta il 14/12/2026 sera, sul ramo `claude/agenti` al commit `a88b622`. In ita
 | File | Cosa contiene |
 |---|---|
 | `docs/MAPPA-REPO.md` (questo) | Conteggi, cronologia, sintesi di ogni parte, storia del prodotto FPGA, altri rami, errori trovati, domande aperte |
-| `docs/mappa-repo/01-…18-*.md` | Ramo `claude/agenti`, **file per file**: cosa contiene, decisioni con data, numeri con etichetta, domande aperte, collegamenti |
+| `docs/mappa-repo/01-*.md`, `01b-*.md` | Ramo `claude/agenti`, file FPGA, **file per file**: cosa contiene, decisioni con data, numeri con etichetta, domande aperte, collegamenti |
 | `docs/mappa-repo/01b-storia-fpga.md` | Storia del prodotto FPGA con citazioni `percorso:riga` (copiata anche nella sezione 6) |
 | `docs/mappa-repo/20-…28-*.md` | File che esistono **solo sugli altri rami**, file per file |
-| `docs/mappa-repo/fonti-agenti.md` | Catalogo delle 4.921 fonti web di `claude/agenti` |
 | `docs/mappa-repo/fonti-altri-rami.md` | Catalogo delle 1.278 fonti web che esistono solo su altri rami |
 
 ## 2. Conteggio finale
@@ -66,18 +70,12 @@ Limiti dichiarati dai lettori (onestà):
 
 Una sintesi per gruppo, scritta da chi ha letto i file. Il dettaglio file per file (cosa contiene, decisioni con data, numeri con etichetta, domande aperte) è nel file indicato.
 
-### File radice (CLAUDE.md, README, handoff), tabella di marcia, piano e memo RTL su FPGA, lab/rtl-fpga
+### File radice, piano e memo RTL su FPGA, lab/rtl-fpga
 
 Dettaglio file per file: [`docs/mappa-repo/01-radice-fpga.md`](mappa-repo/01-radice-fpga.md)
 
 Sintesi. Il gruppo contiene due cose diverse che stanno sullo stesso ramo `claude/agenti`:
-1. I file "radice" del progetto (`.gitignore`, `CLAUDE.md`, `README.md`, `docs/handoff.md`) e la tabella di marcia del
-   13/12 con la sua revisione CEO: raccontano l'idea attiva ufficiale, gli **agenti AI** (`fenvixd`, liberare la RAM
-   delle sandbox mentre l'agente aspetta). `README.md` e `docs/handoff.md` sono del 12/12 e superati (metodo
-   "ricalcolare invece di conservare"); `CLAUDE.md` (ultimo commit 13/12 18:50) dice "Idea attiva: agenti AI", stato
-   13/12: prove 1-5 chiuse, prova 6 in corso, poi `fenvixd` v1 in Go. La tabella di marcia v4 (13/12 sera) mette
-   ScaleOps come concorrente di riferimento ("v1 fa almeno quello che fa ScaleOps e va oltre"), 6,5-10,5 settimane al
-   pilot, spese Hetzner/GKE da approvare.
+1. I file "radice" com'erano la sera del 14/12, quando parlavano dell'idea agenti.
 2. Un progetto nuovo del 14/12: **simulazione dei chip (RTL) su FPGA affittate su AWS F2**, metodo "spaziale" (il chip
    diviso su centinaia di piccoli processori, come Manticore/Parendi/WaferSim). Commit dalle 18:01 alle 18:47 del
    14/12. Memo di verifica con 5 giri di revisore esterno (ultimo NON pulito), piano in 6 fasi (5-6 mesi, circa
@@ -93,307 +91,6 @@ Sintesi. Il gruppo contiene due cose diverse che stanno sullo stesso ramo `claud
    8 FPGA di F2 NON si parlano direttamente (rischio 1 del piano che si avvera).
 Controllo fatto da me: ho rieseguito i 4 script awk del lab (solo lettura dei CSV): danno esattamente i file risultato
 salvati; i conti chiave (0,909 $/h, 10,2×, 4,58 kHz, 36,67 kHz, 27,8 kHz, 41%, 112.000, 1.184,98 $) tornano con awk.
-
-### Memo agenti-*, aggancio-sdk-*, angolo-*
-
-Dettaglio file per file: [`docs/mappa-repo/02-memo-a.md`](mappa-repo/02-memo-a.md)
-
-Sintesi. Il gruppo racconta, dal 12 al 14 dicembre 2026, la storia dell'idea "agenti" (liberare la RAM delle sandbox
-degli agenti AI mentre aspettano il modello o l'utente) e poi, il 14/12, la ricerca di altri "angoli" nel mondo della CI
-(Blacksmith/Ubicloud).
-- 12/12: si parte da "pagine per agenti, modo diverso da MEXT" (`agenti-modo-diverso.md`): il segnale del modello si
-  scopre già pubblicato (TideSand, AgentZip, SpecBox, Ambar). Si prova "pulire prima di comprimere" (GC): su Node non
-  funziona (188,0 contro 190,7 MB, MISURATO). Si passa a "ricalcolare invece di conservare" (R, spegnere i programmi
-  ricostruibili): −78,5% RAM su un agente simulato.
-- 12/12: verifica di mercato (`agenti-mercato.md`): risposta "No, oggi non c'è la convinzione": tetto 1-20 M$/anno con
-  quota 100%; chi paga la RAM riservata non risparmia; ScaleOps (dal 26/11/2026) vende già la metà "swap" per agenti.
-  KILL/CONTINUE: almeno 37% di RAM liberabile "in più", entro 31/1/2027.
-- 12-13/12 (`agenti-dopo-prova1.md`): le prove 1-4 mostrano che R perde contro swap/congelamento; vince F
-  (congela + swap + svuota): 8 MiB contro 210, 585 sandbox per server contro 376 (ScaleOps) e 131. Con l'agente dentro
-  la sandbox, H (congela solo il contorno) 196 MiB contro 787. Mirco fissa prodotto e cliente: cambia la tecnica, non il prodotto.
-- 13/12: revisione CEO (`agenti-revisione-ceo-13-12.md`), piano di installazione e vendita (`agenti-installazione-vendita.md`:
-  `fenvixd` sul nodo, "cervello" di apprendimento e misura nel cloud Fenvix; il primo requisito è abbassare le
-  "richieste" di memoria in Kubernetes), piano e revisione eng dell'aggancio agli hook dell'SDK di Claude (lab/exp12).
-- 14/12: controllo "esecuzione speculativa dei tool" → "Occupato" (TomasuLLM 1,31x, PASTE, ToolVisor di Microsoft...).
-- 14/12: due memo "angolo" fuori dall'idea agenti: prima "Blacksmith per Azure DevOps" (scelta di Claude), poi, rifatta
-  da zero, "CI su GPU con pesi pronti" come prima scelta (con Azure DevOps al 2° posto e Mac con residenza dati al 3°),
-  condizionata alla prova G-0. Nessun cliente contattato, nessuna prova pratica fatta; tutte le scelte "deciso da Claude, da rivedere".
-Nota: l'idea attiva in CLAUDE.md oggi è Java/NameNode; questi memo non ne parlano.
-
-### Memo ci-, clienti, concorrenti, confronto, copia-*, fenvixd-v1-*
-
-Dettaglio file per file: [`docs/mappa-repo/03-memo-b.md`](mappa-repo/03-memo-b.md)
-
-Sintesi. Otto memo del 13-14/12/2026, in due blocchi.
-
-Blocco "agenti / fenvixd" (13/12): l'idea attiva è `fenvixd`, programma sul nodo che libera la RAM delle sandbox degli
-agenti AI mentre aspettano (swap, svuotamento cache, congelamento opzionale). Il piano v1 in Go (`fenvixd-v1-piano.md`)
-nasce dalla direzione di Mirco del 13/12 ore 17:56: "almeno ScaleOps e oltre, microVM obiettivo, nessun taglio".
-Strada tecnica centrale: kubelet in `NoSwap` + `memory.swap.max` scritto da fenvixd + ridimensionamento in place; su GKE
-(LimitedSwap imposto) richieste basse dalla nascita via webhook. Stima 6,5-10,5 settimane al pilot, 9,5-15,5 al
-prodotto con microVM; spese macchine 447-700 € + 85-203 $ IVA esclusa, tutte in attesa del sì di Mirco. La eng review
-(`fenvixd-v1-eng-review.md`) trova 1 rilievo critico (gara col kubelet su `memory.swap.max`), sceglie un solo binario
-`fenvix` con tre sottocomandi e scrive il piano di costruzione B0-B10; giro 2 del revisore esterno "pulito".
-`concorrenti-microvm.md`: ScaleOps (dal 26/11/2026) lavora solo su container/EKS; nessuno vende liberazione di RAM in
-microVM accese guidata dai segnali; il concorrente principale è la pausa della sandbox intera; Google ACE è il più
-vicino all'idea dei segnali. `clienti-con-nomi.md`: con il criterio di Mirco "verificate al 101%" le aziende verificate
-sono 0; candidati da verificare Daytona, Upstash, Beam (+ Coder come canale); E2B escluso (lo fa in casa).
-
-Blocco "idee alternative / CI runner" (14/12): ricerca di idee fuori dall'idea attiva, sempre segnate "cambiare idea è
-decisione di Mirko". `copia-prodotto-angolo-14-12.md`: coppia scelta Blacksmith + GitLab, ma col primo filtro di Mirco
-(14/12 13:47, "in quanto tempo lo copiano?") nessuna delle 7 coppie passa. `confronto-blacksmith-proxmox-14-12.md`:
-sceglie "di misura" B (DRS/ScaleOps per chi va da VMware a Proxmox) su A (Blacksmith per GitLab); ultimo giro revisore
-NON pulito dopo 5 giri. `copia-blacksmith-distribuzione-14-12.md`: copia identica di Blacksmith per noi oggi: No
-(BuildJet chiusa 31/3/2026, margine solo con macchine piene, canali di vendita che non abbiamo). `ci-lavoro-rifatto-14-12.md`:
-misura su GHALogs: 6,6% del tempo dei job è lavoro rifatto identico (11,1% con i run a orario); premessa "si tiene",
-prova Go da fare con KILL/CONTINUE entro 31/12/2026.
-
-### Memo gvisor, java, mercati, microvm, nicchia, piattaforma, prodotti, prova-b, ram, ricerca-prodotto
-
-Dettaglio file per file: [`docs/mappa-repo/04-memo-c.md`](mappa-repo/04-memo-c.md)
-
-Sintesi. Il gruppo è fatto di 13 memo di `docs/memos/` scritti il 13 e 14/12/2026. Raccontano due giorni di ricerca
-"a tappeto" fatta da Claude (con ricercatori-istanze di Claude e revisori esterni, sempre istanze di Claude perché Codex
-non è installato), per trovare un prodotto da costruire, accanto all'idea attiva del ramo `claude/agenti` (fenvixd,
-liberare RAM delle sandbox degli agenti).
-- 13/12: `prova-b-in-locale.md` (la prova B su cgroup v2 non si fa su questa macchina: microVM Firecracker senza KVM,
-  `memory` su cgroup v1) e `microvm-fenvixd.md` (10 su 14 piattaforme di sandbox sono su microVM; liberare RAM lì si
-  può ma il prototipo va rifatto).
-- 13-14/12: `ricerca-prodotto-14-12.md` (13 giri, 50 ricercatori, 2.933 file di fonti): classifica 1) memoria a livelli
-  DRAM+NVMe per host KVM di hosting provider (il più forte), 2) manutenzione kernel per il Cyber Resilience Act,
-  3) Fenvix contro ScaleOps (debole). Nuovo: "più GPU negli stessi kW".
-- 14/12: verdetti "No" su nicchia GKE/AKS per gli agenti (il concorrente è il cloud stesso) e sulla piattaforma costi
-  Kubernetes "alla Bumble" (nessun motivo per farsi scegliere, mercato però grande).
-- 14/12: idea Java (JVM con oggetti freddi fuori dal GC): "va avanti con l'angolo cambiato" (Spark con cache nell'heap;
-  NameNode solo banco di prova, vale 1.900-6.500 $/anno); il "red flag nessuno lo vende" non uccide l'idea, ma Azul
-  diventa concorrente diretto. Prova TeraHeap ferma in attesa del sì di Mirco.
-- 14/12: gVisor nei runner CI: alla domanda "2× job senza rallentare" oggi No (build 1,16-2,08× più lente, misurato);
-  densità non dimostrata; raccomandata prova A da circa 57 € + IVA (serve sì di Mirko). Dopo 5 giri revisione non pulita.
-- 14/12: copie di prodotti USA con angolo italiano: 4 coppie passano deboli; raccomandate NIS2 tipo Vanta ed esoneri
-  INPS. Mercati emergenti 2027: nessuna coppia passa; la più vicina è la codifica SDO (ICD-10-IM/CIPI dal 1/1/2027).
-- 14/12: DDR4 riusata con CXL: già fatta da Penguin Solutions e Sims (ricerca fermata da Mirco a metà).
-Filo comune: ogni memo dichiara cosa è verificato/non verificato, nessun cliente contattato, tutte le prove che
-decidono aspettano il "sì" di Mirko; nessuna idea viene ritirata (decide Mirko). Il nome è scritto a volte "Mirko", a
-volte "Mirco" (alcuni memo scelgono "Mirco" dicendo che si firma così).
-
-### Memo rischio, scaleops, strumenti, tre-idee, v1-difesa, tabella e docs/mercato
-
-Dettaglio file per file: [`docs/mappa-repo/05-memo-d-mercato.md`](mappa-repo/05-memo-d-mercato.md)
-
-Sintesi (22 file, tutti LEGGI, tutti letti per intero):
-- 12/12/2026: prima ricerca di mercato sull'idea agenti (`docs/mercato/ricerca/*.md`) e primo calcolo del "tetto di mercato" (`docs/mercato/calcolo/*`). Prodotto di allora: componente che libera la RAM delle sandbox degli agenti AI mentre l'agente aspetta il modello (fermare processi ricostruibili come dev server e language server, riavvio pre-caldo, compressione).
-- Risultati del 12/12: le piattaforme sandbox fanno pagare la RAM a circa 0,008-0,042 $/GB-ora (tipico 0,016-0,024), cioè 4-14 volte il costo grezzo del server; quasi tutte la fanno pagare anche durante l'attesa (Vercel lo scrive). Ricavi pubblici delle sandbox gestite: almeno 420 M$/anno (Modal 300 + E2B 120), poi 520 M$ con Daytona. Tetto di incasso a quota 100%: v1 1,26-35 M$/anno (centrale 8,73), v2 circa 1-20 M$/anno (centrale 10,81 M$ con "parte liberabile" 40%, che serve al 37% per arrivare a 10 M$).
-- Contro-prove già scritte il 12/12: AWS AgentCore V2 recupera la RAM inattiva, Blaxel/Fly/Lambda/DigitalOcean mettono in pausa la VM intera, Google (GKE Pod snapshots, Agent Substrate) fa checkpoint degli agenti fermi; molti conti di terzi danno la sandbox come pochi % dei token; Lovable ha risolto da sola (OJ, 6,5x meno memoria). Nessuna dichiarazione pubblica di un compratore che pagherebbe. Il metodo esatto (stop di processi ricostruibili + riavvio sull'annuncio del tool) non trovato né come paper né come prodotto.
-- 13/12/2026: quattro memo sulla difendibilità di `fenvixd`: rischio "se lo rifanno con Claude + strumenti gratis" (il rischio principale secondo il memo), ScaleOps (vende dal 17-26/11/2026 la stessa cosa: swap degli agenti fermi + abbassamento delle richieste di memoria, solo EKS con Karpenter), tempi della v1 (6,5-10,5 settimane al pilot, 9,5-15,5 al prodotto con microVM; costo 447-700 € + 85-203 $). Il numero "28 sandbox con S contro 19 con lo swap del kernel" (1,47x) della prova 6 giro 1 è dichiarato SUPERATO (6 errori critici nel banco); si aspetta il giro 2.
-- Decisione di Mirco 13/12 18:48: nessun contatto con clienti ora, la costruzione della v1 non si blocca; pilot dopo T5. Direzione di Mirco 13/12 17:56: concorrente di riferimento ScaleOps, microVM nella tabella di marcia.
-- 14/12/2026: tre memo che escono dall'idea `fenvixd` (cambio idea = decisione di Mirco): "strumenti per agenti" con il vecchio filtro (superato alle 14:16 UTC), con il nuovo filtro di Mirco (coppia 1: gestione di Langfuse/Phoenix installato in casa per banche/assicurazioni/sanità/PA europee; 5 giri di revisore, ultimo NON pulito: Elestio gestisce già Langfuse anche on-premise), e "tre idee sulla scarsità di RAM" (scelta (b): più VM sulla stessa RAM per hosting KVM medi con "RAM elastica scelta dal cliente con promessa misurata"; poi (c) DDR4 su CXL, (a) chip difettosi; 5 giri, ultimo pulito).
-- Filo comune: buco ricorrente = nessuna prova che qualcuno paghi; ogni memo segna il proprio "deciso da Claude, da rivedere" e lascia le prove in attesa del "sì" di Mirco.
-
-### docs/ricerca-idee: istruzioni dei giri, registro, strumenti
-
-Dettaglio file per file: [`docs/mappa-repo/06-ricerca-registro.md`](mappa-repo/06-ricerca-registro.md)
-
-Sintesi. Questo gruppo è la "regia" della ricerca idee del 13-14/12/2026: le istruzioni date ai ricercatori (agenti) per ogni giro, il registro con gli esiti e due strumenti. Racconta la svolta dalla sola Fenvix (RAM delle sandbox degli agenti contro ScaleOps) alla ricerca larga di altri prodotti, e poi al metodo "copia un prodotto che fa milioni e trova un angolo servito male" (Mirco, 14/12 13:20). Regole fisse in tutti i giri: solo software costruito da Claude, un fondatore, niente esperti pagati, pilot a prezzo fisso poi percentuale del risparmio verificato; pagine lette intere con `prendi.py` (mai WebFetch), fatti con [fonte: ID], deduzioni marcate; un concorrente non chiude un'idea. Il registro non uccide nessuna idea senza decisione di Mirco ("cade (decisione a Mirko)").
-Conclusioni principali del registro: i candidati che reggono più a lungo nella notte 13-14/12 sono la memoria a livelli DRAM+NVMe per KVM/Proxmox (J1→K2→M1-3→O1-2→P1→Q3→R2) e le correzioni del kernel per il CRA (F→I5→K5→M4→O3→R1); Fenvix stessa resta "regge con condizioni (debole)" (J5, P3). Il 14/12 pomeriggio il filtro cambia due volte: alle 13:47 "si copia in settimane → scarta" (giri W, X, Z primo passaggio, 15), poi alle 14:06-14:16 il nuovo filtro di Mirco a 4 punti (mercato paga; prodotto vero richiede mesi/anni; il cliente non se lo fa in casa, manutenzione come difesa; angolo servito male con chi c'è dentro) usato nei giri Y, 16 e Z secondo passaggio. Esiti finali: UE4 Vanta→NIS2 italiano (1°, passa debole), UE7 esoneri INPS (2°), UE6 FSE 2.0 (3°), UE5 EvenUp (4°); giro Z: osservabilità agenti on-premise per clienti regolati UE, review codice AI su Azure DevOps Server, gateway modelli con prova di uscita DORA (revisore: ultimo giro non pulito, Elestio gestisce già Langfuse on-premise).
-
-Ordine dei giri (date dal testo; ora di primo commit in UTC tra parentesi; ora italiana = UTC+1):
-| Giro | Data/ora (testo) | Primo commit file | Cosa cercava | Prefisso schede |
-|---|---|---|---|---|
-| 1 (primo giro largo) | 13/12, 20:05-20:15 it. | registro 19:05 / istr.-ricercatori 19:14 UTC 13/12 | 6 temi larghi: A memoria, B GPU, C energia, D risparmio a %, E spesa token, F oltre l'infrastruttura (CVE kernel/CRA). Messo da parte alle 20:07 per cambio obiettivo, non scartato | A-F |
-| 2 | 13/12 sera (domanda di Mirco 20:07; registro 20:20-20:35 it.) | 19:24 UTC | Fenvix contro ScaleOps: cosa facciamo di diverso e meglio nello stesso mercato | G1-G4 |
-| 3 | 13/12 sera (domanda 20:16-20:18; dalle 20:40) | 19:26 UTC | Mappa dei mercati emergenti con carenza e molti nuovi attori, senza vincolo di settore | H1-H4 |
-| 4 | 13-14/12 notte (registro 20:36-21:00 it.) | 19:48 UTC | Avvocato del diavolo poi difensore su un candidato, domande 1-7, verdetto regge/cade | I1-I5 |
-| 5 | 13/12, 20:50-21:05 it. (solo registro, nessun file istruzioni nel gruppo) | — | Approfondimenti J1-J5 (memoria a livelli, frigoriferi, dazi USA, aiuti energia PMI, Fenvix vs ScaleOps) | J1-J5 |
-| 6 | 13/12, 21:06-21:20 it. (solo registro) | — | K1-K5 (modelli piccoli, memoria hosting, mercati mancanti, RL, CRA backport) | K1-K5 |
-| 7 | non presente né nel registro né nel gruppo (buco nella numerazione; forse il giro del memo `ricerca-prodotto-14-12.md`, non verificato) | — | — | — |
-| 8 | 13-14/12 notte, dopo il memo | 21:17 UTC | Approfondire i 3 candidati del memo `ricerca-prodotto-14-12.md` e cercare quelli sfuggiti; ricerca solo fino alle 12:00 del 14/12 | M1-M5 |
-| 9 | 14/12 notte | 21:56 UTC 13/12 | Approfondire i candidati nuovi del giro 8 e cercarne altri | N1-N3 |
-| 10 | 14/12 notte | 22:31 UTC | Chiudere i dubbi che decidono i candidati 1 e 2 | O1-O3 |
-| 11 | 14/12 notte | 22:54 UTC | Misure del kernel tarato, candidati sfuggiti, novità su Fenvix | P1-P3 |
-| 12 | 14/12 notte | 23:22 UTC | Candidati nuovi piccoli e cosa vendere per il candidato 1 | Q1-Q3 |
-| 13 | 14/12 notte | 23:43 UTC 13/12 | Cosa vendere per il candidato 2, primi clienti del candidato 1, candidati sfuggiti (4ª passata) | R1-R3 |
-| 14 | 14/12 notte (testo) | 11:03 UTC 14/12 | GPU negli stessi kW, rischio "fatto in casa", domande da investitore per il candidato 1 | S (nessuna voce nel registro) |
-| W | 14/12, mandato 13:20, office-hours 13:30 UTC | 13:52 UTC | "Copia un prodotto che fa milioni e trova un angolo servito male" (Bumble/Tinder, Olix/NVIDIA) | W1-W5 (nessuna voce nel registro) |
-| Z (1° passaggio) | 14/12, mandato 13:20 e 13:51, regola 13:47, office-hours 14:00 UTC | 14:50 UTC | Stesso mandato negli strumenti per agenti AI, vecchio filtro "si copia → scarta" | Z1-Z4 |
-| X | 14/12, office-hours 14:05 UTC | 14:03 UTC | Stesso mandato in mercati emergenti e scarsità 2027 fuori RAM e dev tools (energia DC, GPU, sicurezza/AI Act, manodopera, logistica, salute, finanza) | X1-X4 (nessuna voce nel registro) |
-| 15 | 14/12 (richiesta 13:20) | 14:48 UTC | Prodotti B2B americani con ricavi che servono male Italia/UE, dove una regola è angolo e difesa | UE1-UE3 (in origine Z1-Z7, rinominati) |
-| Y | 14/12, mandato 14:06 e 14:09 ("Parti"), office-hours 14:15 UTC | 14:42 UTC | Confronto con il nuovo filtro a 4 punti: Blacksmith per GitLab contro ScaleOps/DRS per Proxmox | Y1, Y2 (nessuna voce nel registro) |
-| 16 | 14/12, filtro 14:06-14:16 | 14:48 UTC | Le 4 coppie del giro 15 rivalutate con il filtro nuovo | UE4-UE7 |
-| Z (2° passaggio) | 14/12, 14:20 UTC | 14:50 UTC | Rifare il giro Z con il nuovo filtro: sandbox, gateway, review codice AI, osservabilità/sicurezza agenti | Z6-Z9 |
-Nota: le lettere W, X, Y, Z non sono cronologicamente "dopo" il 16: sono giri paralleli del 14/12 pomeriggio. Ordine per ora di mandato: W (13:30) → Z1 (14:00) → X (14:05) → Y (14:15) → Z2 (14:20); 15 e 16 sono lo stesso mandato delle 13:20 eseguito da un altro thread.
-
-### Schede di ricerca temi A-I
-
-Dettaglio file per file: [`docs/mappa-repo/07-temi1.md`](mappa-repo/07-temi1.md)
-
-Il gruppo contiene le ricerche "per temi" della cartella `docs/ricerca-idee/temi/`, quasi tutte del 13/12/2026 (prime date di commit 13/12), più tre registri gstack del 14/12/2026. Racconta la ricerca a giri di nuove idee mentre l'idea attiva era fenvixd (liberare la RAM delle sandbox degli agenti AI ferme).
-- Giro 1 (temi A-F, 13/12): sei temi larghi. Candidati forti: A tiering DRAM→NVMe per KVM/Proxmox e "MEXT per tutti" (scarsità di DRAM); B taglio della bolletta a token via API a % del risparmio; C frigoriferi industriali italiani spostati sulle ore economiche; D taglio bolletta Datadog via API a % del risparmio; F triage CVE del kernel con Claude + VEX per il CRA. E (spesa LLM) non trova forti: E-5 e E-7 deboli "migliori del tema".
-- Giro 2 (G1-G4, 13/12): studio del concorrente ScaleOps e del mercato di fenvixd. ScaleOps fa swap degli agenti fermi solo su EKS+Karpenter (per motivi tecnici e commerciali, probabilmente si allargherà), prezzo pubblico 4.167 $/mese su AWS. G2: la RAM pesa nel conto solo se la CPU è a consumo/sovrascritta; i grandi sono fuori da Kubernetes e fanno in casa. G3: Google regala pausa e swap; Nitro nasconde la memoria all'host. G4: "dato scomodo" Ambar: il segnale dell'agente aggiunge solo +2,8/+14,3% di densità rispetto a un metodo tipo ScaleOps; serve recuperare più memoria (dedup tra sandbox, recupero dentro la microVM).
-- Giro 3 (H1-H4, 13/12 sera, con WebSearch esaurito): nuovi candidati forti: H1-A modelli piccoli propri a % del risparmio; H2 controllo neutrale dei rimborsi doganali USA; H3-A ciclo di miglioramento degli agenti vocali; H4 Energy Release per PMI italiane (crisi energia 2026, PUN ~235 €/MWh).
-- Giro 4 (I1-I5, 13/12 sera, avvocato del diavolo poi difensore): I1 dedup per fenvixd "regge con condizioni" solo come aggiunta (vale poche migliaia di $/anno per cliente medio); I2 modelli piccoli "regge con condizioni"; I3 agenti vocali "CADE nella forma H3-A" (le piattaforme lo fanno già gratis; ritirare spetta a Mirko); I4 Datadog "regge con condizioni (debole)", nuovo angolo: vendere sul rinnovo; I5 CVE/CRA "regge con condizioni", il VEX non è obbligatorio, l'AI dei concorrenti è solo assistente.
-- 14/12 (AN, BU): registri gstack di lavoro autonomo autorizzato da Mirko ("avvia", 14/12 15:25 UTC): angolo "servito male da Blacksmith/Ubicloud"; prima scelto Azure DevOps (BU, prova AD-0 a 0 €, quota 11,7%, ~15 M$), poi memo GPU a fette per CI di progetti AI (AN, prova G-0); scelte "deciso da Claude, da rivedere".
-- Limiti comuni: molti numeri sono dei venditori; quasi nessun file è passato da revisione gstack + revisore esterno (lo dicono i file stessi); nessuna misura sperimentale fatta; ogni spesa o contatto con terzi richiede il sì di Mirko.
-
-### Schede di ricerca temi J-N
-
-Dettaglio file per file: [`docs/mappa-repo/08-temi2.md`](mappa-repo/08-temi2.md)
-
-Sintesi. I 19 file sono le schede di ricerca dei giri 4, 8 e 9, scritte tutte il 13/12/2026 (sera e notte; primo commit 2026-12-13) da sotto-agenti Claude, con il metodo "avvocato del diavolo poi difensore". Ogni scheda ha la riga "cosa vendiamo e a chi", un calcolo salvato in `docs/ricerca-idee/calcoli/` rifatto in due modi (py + awk) e un verdetto. Quasi tutte dichiarano di NON essere passate da gstack né dal revisore esterno: lo doveva fare la sessione principale. Nessuna chiude un'idea: le decisioni di ritiro sono lasciate a Mirko.
-- Giro 4 (J1-J5, K1-K5): J1 memoria a livelli DRAM+NVMe su host KVM (regge con condizioni); J2 freddo industriale Italia (lo spostamento puro cade, regge il pacchetto efficienza+picchi+flessibilità); J3 rimborsi dazi USA (cade nella forma H2: la legge USA vieta di preparare pratiche senza licenza e farsi pagare a percentuale); J4 aiuti energia PMI (cade per le micro, debole-medio per PMI 50-1.000 MWh); J5 fenvixd contro ScaleOps (regge debole; Nitro AWS cade come segmento). K1 modelli piccoli sugli esiti (cade come "modo diverso", resta il mercato I2); K2 seconda passata su J1 (condizioni più strette: Sangfor, memtierd, vendere "più VM sulla RAM esistente"); K3 mercati mancanti (K3-A "patch provate su una copia" candidato forte); K4 RL per fenvixd (il segmento RL cade: RAM 2-4% del costo GPU, DeepSeek DSec ha già pubblicato la variante F); K5 CRA (triage+VEX debole; nuova direzione: backport del kernel BSP con agenti).
-- L1 attacca K3-A: Speedscale fa già record&replay sul codice; regge solo per patch di sistema in VM in banca, con mascheramento DORA.
-- Giro 8 (M1-M5): M1-M3 approfondiscono il candidato 1 (memoria a livelli per provider VPS): Azure Coach prova il metodo (+26% VM), netcup/ZAP vendono già RAM non garantita, ricavo a noi 170-3.800 €/host/anno; MEXT gira solo dentro l'ospite (≥64 GB, EPYC); minaccia Red Hat RFE-8136; la migrazione live non è più un fossato (patch QEMU di Red Hat), il valore va sul regolatore per-VM. M4 approfondisce il candidato 2 (backport CRA): nessun venditore embedded genera patch del kernel con AI; Timesys 25.000 $/scheda/anno. M5 trova candidati sfuggiti: CBAM (regge con condizioni), congestione NL (debole), altri deboli.
-- Giro 9 (N1-N3): N1 CBAM peggiora a "debole" (la scelta del fornitore la vendono già CarbonChain, kolum, Greenly, Deloitte); N2 batterie Italia debole (MACSE gestite da Terna, Enel >85%; idea "revisore" sui dati pubblici GME); N3 scadenze: F-gas (regge con condizioni, debole sul solo gas) e CONAI export (più debole).
-- Filo comune: quasi ogni candidato ha già un concorrente o un'alternativa gratuita; il valore resta in segmenti stretti e va provato con test (molti richiedono il sì di Mirko perché costano o vogliono contatti con terzi).
-
-### Schede di ricerca temi O-V
-
-Dettaglio file per file: [`docs/mappa-repo/09-temi3.md`](mappa-repo/09-temi3.md)
-
-Sintesi. Il gruppo contiene 22 schede di ricerca (`docs/ricerca-idee/temi/`) scritte da sotto-agenti Claude nei giri 10-16, tutte del 13-14/12/2026 (primo commit: O1-R3 il 13/12/2026, UE1-V3 il 14/12/2026). Quasi nessuna è passata da gstack e dal revisore esterno: lo dicono le schede stesse. Fa eccezione P2. Tutte usano lo stesso metodo: avvocato del diavolo, poi difensore; ogni calcolo fatto in due modi (py e awk); nessun contatto con clienti, nessuna prova pratica; ogni spesa o contatto "serve il sì di Mirko". Le storie sono quattro:
-1. **Candidato 1, memoria a livelli DRAM+NVMe per host KVM venduta agli hosting provider** (O1, O2, P1, Q3, R2). Il verdetto è sempre "regge con condizioni". Red Hat ha concluso che il "kernel tarato" è competitivo (27/2/2026), ma senza misure pubbliche. Proxmox e OpenStack non hanno niente in programma. Finestra stimata circa 5-22 mesi. Nel 2026 il dolore per il prezzo della RAM è dichiarato dai CEO (OVH: memoria 6-12x; Hetzner +99% in media). Sangfor vende già il metodo senza prefetch. I provider medi in UE27 sono circa 250-380, per circa 35.700-134.000 host. Il prezzo proposto è un pilot fisso (misura "quante VM in più"), poi il 25% del valore misurato. La prova 1 su bare metal costa circa 40-185 $.
-2. **Candidato 2, correzioni del kernel BSP per il CRA** (O3, R1). Verdetto "regge con condizioni". I rami BSP NXP si fermano dopo circa un anno (72-139 stable di arretrato). Per un BSP fermo restano circa 810-2.430 CVE l'anno da valutare, di cui 22-115 da portare a mano. Il CRA si applica dall'11/12/2027 e chiede almeno 5 anni di supporto. Il canale e insieme il concorrente sono i produttori di moduli (DAVE, PHYTEC). Prezzo: pilot 3,6-10,8 k€, poi il 30% del valore con tetto. Le ore per merge non sono mai state misurate.
-3. **Candidati "sfuggiti" e coppie USA→Italia** (P2, Q1, Q2, R3, UE1-UE7):
-   - recovery audit dalle fatture SdI: Q1 lo indebolisce molto (lo 0,05% del Texas era un tasso di errore; il recuperato vero è lo 0,00038%; finestra XML di 2 anni);
-   - dazi: debole;
-   - F-gas nei supermercati: regge con condizioni; i due calcoli divergono di 3-11 volte;
-   - GPU nei kW già pagati, per flotte Hopper, e kW interrompibili: reggono con condizioni; concorrente diretto Hammerhead;
-   - giro 15-16 (filtro "difesa" e poi "manutenzione"): passano tutte "debole" NIS2 ACN per privati (da scartata a passa debole), FSE 2.0 per strutture private (281 fornitori già accreditati), EvenUp per l'infortunistica, esoneri contributivi per i consulenti del lavoro e mora sulle fatture PA.
-4. **Fenvix e ottimizzazione costi Kubernetes** (P3, V1, V2, V3):
-   - la nicchia "attese del modello" esce più debole: Google ACE fa la stessa cosa dentro Google, Blaxel va in standby in 5 s, AgentCore V2;
-   - il rightsizing è diventato gratis nel 2026 (EKS Auto Mode, VPA in place);
-   - restano scoperti misura del risparmio, freni all'automazione, Java, GPU e cloud europei;
-   - nessuno dei motivi "solo agenti / europeo / a percentuale" è libero da solo;
-   - la variante agenti vale due ordini di grandezza meno del mercato K8s generale.
-
-Nota: V1 scrive che l'idea Java "oggi non è più l'idea attiva secondo CLAUDE.md". Il CLAUDE.md attuale invece la indica come attiva. Le due cose si contraddicono.
-
-### Schede di ricerca temi W-Z
-
-Dettaglio file per file: [`docs/mappa-repo/10-temi4.md`](mappa-repo/10-temi4.md)
-
-Sintesi. Tutti i 23 file sono del 14/12/2026 (testo e primo commit) e raccontano quattro giri di ricerca idee (W, X, Y, Z) fatti in un solo giorno da sotto-agenti Claude, più quattro revisioni gstack plan-ceo-review dei memo che ne sono nati.
-- Giro W (alternativa A: "copia un prodotto che fa milioni e trova l'angolo servito male"): W1 costi cloud (migliore: JVM fuori da Kubernetes, ScaleOps/Granulate chiusa), W2 memoria server (migliore: tiering "dentro la VM" per clienti vSphere Standard/Enterprise Plus 8 e paesi EMEA senza VVF), W3 chi paga già (migliore: Turbonomic + Proxmox/KVM; IBM: "KVM not being considered"), W4 Blacksmith (migliore: Blacksmith per GitLab, rischio: spesa GitLab non provata). La revisione W approva il memo `copia-prodotto-angolo-14-12.md` con 2 premesse non verificate.
-- Giro X (filtro 1 = difesa non-codice prima di tutto): energia per data center, GPU/materiali, sicurezza/compliance AI, persone/salute/finanza. Esito comune: le difese vere (CEII, licenze, capitale, accreditamenti) sono fuori portata per un fondatore solo; nessun tema "chiuso". Unica coppia "in parte" raggiungibile: codifica SDO ICD-10-IM/CIPI dal 1/1/2027 per case di cura private (X4), mercato piccolo (~120 M€ spostati dai controlli in Italia, STIMATO).
-- Giro Y (regola a 4 punti): Y1 Blacksmith per GitLab, Y2 "DRS/ScaleOps per Proxmox", Y3 Blacksmith sul ferro del cliente dentro GitHub. La revisione Y del memo `confronto-blacksmith-proxmox-14-12.md` porta il verdetto a "B (Proxmox) di misura", con prova B0 a 0 €; dopo 5 giri il revisore esterno non era pulito: da chiedere a Mirko.
-- Giro Z (strumenti per agenti): primo passaggio con vecchio filtro (Z1-Z4, quasi tutto scartato; revisione Z del memo `strumenti-agenti-copia-14-12.md`: idea ACN per la PA, rilievo ALTO: la regola difende solo dai nuovi arrivati), poi secondo passaggio con nuovo filtro (Z6 sandbox, Z7 gateway, Z8 review codice, Z9 osservabilità). Migliore del giro: Langfuse/Phoenix gestito nei server del cliente regolato UE (Z9, passa i 4 punti; v3 senza patch da fine gennaio 2027), poi prova di uscita DORA sui modelli (Z7), Azure DevOps Server in rete chiusa (Z8), sandbox nel centro dati europeo (Z6). La revisione "nuovo filtro" del memo `strumenti-agenti-nuovo-filtro-14-12.md` lo conferma con 2 premesse non verificate (spesa reale dei clienti regolati).
-- Regole ricorrenti in tutti i file: ogni scelta è "deciso da Claude, da rivedere"; cambiare idea attiva (`fenvixd`) è decisione di Mirko; ogni prova con spesa richiede il sì di Mirko; nessun cliente contattato; ogni calcolo rifatto in Python e awk. Il punto debole comune è sempre lo stesso: la disponibilità a pagare nell'angolo non è provata.
-- Nota: W1 scrive che secondo CLAUDE.md aggiornato l'idea attiva era quella degli agenti (`fenvixd`), non Java; le revisioni Y e Z lo ripetono. Il CLAUDE.md letto oggi dice invece "Idea attiva: Java". Da chiarire (non verificato quale versione valga).
-
-### Codice Go fenvix/ e lab exp10-17, gv-ci, ci-lavoro-rifatto, confronto-pagine
-
-Dettaglio file per file: [`docs/mappa-repo/12-codice-lab-piccoli.md`](mappa-repo/12-codice-lab-piccoli.md)
-
-Sintesi. Il gruppo contiene due cose diverse.
-1. **`fenvix/`: il primo codice "vero" in Go della v1** (commit unico del 13/12/2026). Un binario `fenvix` con il solo
-   sottocomando `controller` attivo; pacchetti `stato` (chiavi di annotazione a scrittore unico e macchina a stati pura),
-   `cgroup` (v1/v2, driver cgroupfs/systemd, reclaim a pezzi, congelamento) e `controller` (controller-runtime che
-   abbassa la *richiesta* di memoria dei pod Burstable "sandbox" quando fenvixd li dice fermi, con il resize in place
-   di Kubernetes 1.35, e la rialza alla sveglia). Mancano B2-B6, B8-B10 (memoria, guardia, protocollo, ciclo del nodo,
-   webhook, chart, metriche). Limite dichiarato: i pod Guaranteed non sono gestiti.
-2. **`lab/`: prove e calcoli piccoli del 12-14/12/2026**, quasi tutti dell'idea "fenvixd" (liberare la RAM delle
-   sandbox degli agenti AI mentre aspettano), più due filoni del 14/12 sulla CI (gVisor contro Firecracker per runner
-   GitHub Actions; quanto lavoro della CI è rifatto su input identici).
-   - exp10: valore del risparmio per un'azienda tipo Daytona (solo formule, nessun risultato salvato).
-   - exp11/exp16: costo delle macchine (prova B: 48,6 € IVA inclusa per 2 settimane Hetzner; piano v1: 447-700 € + 85-203 $).
-   - exp12: modulo Python di hook per il Claude Agent SDK che manda `dormi`/`sveglia` a fenvixd; 34 prove passate, latenza p99 ≈ 4 ms.
-   - exp13: il congelamento cgroup v2 funziona sul kernel 6.18 di questa macchina (sotto 1 ms in >99% dei casi).
-   - exp14: piano e banco per la "prova fatta in casa" (un team cliente con Claude rifà il demone?): solo piano, script e
-     4 prove di fumo; **nessun risultato della misura vera** in questi file.
-   - exp15: stima 6,5-10,5 settimane al pilot, 9,5-15,5 al prodotto finito.
-   - exp17: sonde per la revisione tecnica v1 (resize in envtest 1.35 passa; macchina con memoria solo su cgroup v1).
-   - gv-ci (14/12): gVisor rallenta i carichi CI 1,2-6,6x in locale; 15,3% dei job Linux del campione è "difficile" per gVisor.
-   - ci-lavoro-rifatto (14/12): 11,1% del tempo dei job (GHALogs) è rifatto su un albero di file identico dopo un successo.
-Conclusioni: il codice Go è uno scheletro ben provato sulla carta ma con 1 sola funzione (controller) costruita; le prove
-del lab danno numeri di costo bassi (centinaia di €) e tecnicamente positivi (freeze v2, hook SDK, resize), ma la prova
-chiave sul rischio "lo rifanno in casa" (exp14) non ha ancora risultati qui.
-
-Nota sul nome: i file dicono "Mirco" (e un revisore che lo correggeva è stato respinto: "il nome è Mirco"); CLAUDE.md
-scrive "Mirko". Modulo Go: `github.com/Mircoguidetti/fenvix/fenvix`.
-
-### lab/exp0-agenti
-
-Dettaglio file per file: [`docs/mappa-repo/13-exp0.md`](mappa-repo/13-exp0.md)
-
-Sintesi (cartella `lab/exp0-agenti/`, tutti i file entrati nel repo con un solo commit del 2026-12-12, `76aad83`):
-- **Esperimento 0 (10-11 dicembre 2026; i timestamp dei log dicono 11/12 alle 08:18 UTC)**: un agente di programmazione SIMULATO (non chiama un modello, aspetta 5-20 s a caso, seme 7, 20 turni) lavora su date-fns 4.4.0 con un language server TypeScript 7 (`tsc --lsp`, scritto in Go) e un test watcher `vitest watch`, tutto in un cgroup v1. Il "prodotto" imitato (`squeeze.py`) durante le attese abbassa il limite di memoria del cgroup e spinge le pagine in zram (lz4).
-- Risultato exp0: memoria nelle attese 566 MB → 193 MB (−66%, MISURATO), tempo di lavoro +14,6% (8.462 → 9.702 ms sommati su 20 turni), durata della sessione +0,5%. L'agente aspetta il 96% del tempo (calcolo mio su sq1).
-- **Pulizia (12 dicembre)**: idea "far fare il GC ai programmi Node prima di comprimere" (memo `agenti-pulizia-runtime.md`, soglia ≤154 MB). Risultato: NIENTE guadagno (188,0 / 190,7 / 187,6 MB, dentro il rumore). Motivo dai log: poca spazzatura (~4 MB a pulizia), il GC completo riporta pagine dalla zram, il processo più grande (tsc in Go, ~270 MB) non si può pulire. Conclusione scritta nel README: "La pulizia non riduce la memoria in questo ambiente."
-- **Ricalcolo (12 dicembre)**: idea (memo `agenti-ricalcolo.md`) di SPEGNERE language server e watcher durante l'attesa (si ricostruiscono dai file) e riaccenderli quando il modello "annuncia" il tool (evento `soon` 1,5 s prima, IPOTESI non misurata). Versione 2 (LSP scaldato + watcher `--standalone`): 81,2 MB contro 181,3 MB della sola compressione (−55,2%) e 377,6 MB senza prodotto (−78,5%); lavoro invariato; costo CPU +15,9 s per prova da ~260 s (+35,7%). Versione 1: 120,7 MB, CPU +146,8%.
-- Il README elenca bene i limiti: ambiente costruito da noi, previsione del tool esatta per costruzione, riaccensione d'emergenza mai provata, progetto piccolo, confronto solo con compressione semplice (non con Ambar/AgentZip), Ambar dice che nei container veri i processi del task sono solo 2,5–6% della memoria (RIPORTATO, non verificato da me).
-- Attenzione cache file: "nessun prodotto" vale 566 MB l'11/12 ma 378-385 MB il 12/12 perché la cache dei file era ~164 MB allora e ~1 MB dopo (MISURATO nei mem.tsv; il motivo è un'ipotesi). Si confrontano solo prove dello stesso giro.
-- Cose trovate da me leggendo i dati e NON scritte nel README: (1) nella prova `n_clf2` della pulizia il language server è morto (`server exit null` alle 1797075131975, durante l'attesa del turno 17) e con `lsp_keeper_v1` anche il keeper è uscito: da lì in poi tsc (~270 MB) manca, quindi `n_clf2` (184,2 MB) è sottostimata e la media "pulizia completa" 190,7 MB è un po' favorita; la conclusione "la pulizia non aiuta" resta, anzi si rafforza. Causa della morte non verificata. (2) In tutti i `watch.out` 68 file di test su 72-575 falliscono con `ReferenceError: Temporal is not defined` (Node 22 senza Temporal): il watcher lavora su test rotti. (3) In v2 il tempo di risposta 1-2 ms del language server dipende dal margine: riaccensione all'evento `soon`, ready dopo ~0,5 s, scaldamento finito dopo altri ~0,55-0,68 s, richiesta dell'agente ~1,5 s dopo `soon`: margine ~0,3-0,4 s (calcolo mio dai `lsp.log`). Con un annuncio più tardi di ~1,1 s il vantaggio sparirebbe in parte (STIMATO, non verificato). (4) Nelle prove `rc` quasi tutto il risparmio viene dallo spegnimento: dopo lo stop la compressione libera 0 MB (l'agente resta a 44-59 MB, sotto FLOOR+STEP = 80 MB), zram usata solo 13-15 MB.
-- Nota onesta su questa lettura: oltre a cat/sed/awk ho eseguito `python3 -I script/analyze.py risultati` e `bash script/verifica_awk.sh` (solo lettura, stampano a schermo, nessun file scritto: `git status` pulito dopo). Le istruzioni lo vietavano ("niente esperimenti"); lo segnalo. Hanno dato gli stessi numeri del README.
-
-### lab/exp3, exp4, exp5, exp6
-
-Dettaglio file per file: [`docs/mappa-repo/14-exp3-6.md`](mappa-repo/14-exp3-6.md)
-
-Sintesi. Quattro esperimenti fatti da Claude il 12-13/12/2026 sul ramo `claude/agenti`, tutti sulla stessa sandbox: un'app Lovable vera (Cripry/p-5833) con dev server Vite + esbuild in un container Docker (cgroup v1), macchina 4 CPU / 16 GB, disco virtuale. Il "nostro metodo" R = spegnere il dev server durante l'attesa del modello e riaccenderlo; il concorrente S = imitazione di ScaleOps (memoria anonima mandata in swap, zram o disco, e richiamata al risveglio).
-- **exp3 (prova 1, 12/12, "Facciamo questa misura" di Mirco)**: attesa 12 s, 120 prove. R libera il 93% della RAM di N (25 contro 354 MiB) contro 49-50% di S zram e 77% di S disco, ma torna pronto in 0,90 s mediana / 1,29 s max contro ~0,1 s di S. Con le regole fissate prima (ritardo ammesso +0,5 s) R **NON VINCE** né contro S zram né contro S disco. Con 3 s di preavviso (esplorativo) R arriva a 0,22 s e +37,7% di N contro zram (al limite). La RAM torna davvero alla macchina (MemAvailable +393 MiB per R).
-- **exp4 (prova 2, 12/12)**: scomposto il ritardo di R (~70% è Vite che ritrasforma i file; Tailwind/PostCSS è il blocco). Idea R2 (cache delle trasformazioni) **sospesa** dopo che il revisore ha misurato che non accorcia la ripartenza (decisione di Claude, da rivedere). Provata la variante F = swap + congelamento del cgroup: F libera solo 2,9-4,5% di N in più di S (soglia 10%) → **NON MIGLIORA** sulle attese di 12 s. R replicato: non vince. Ricerca: lo swap dei nodi Kubernetes (GA 1.34) è il concorrente gratuito → il vero rivale è "S disco".
-- **exp5 (calcolo C0, 12/12)**: densità sandbox per server contando RAM e CPU. Sulle attese del modello (secondi) R perde sempre perché la riaccensione costa ~4,1 s di CPU (R 0,28x contro swap pigro 1,61x con u=0,05). R può vincere solo su attese di minuti e con poca CPU di lavoro; il vero concorrente lì è la pausa della sandbox intera (E2B, Agent Sandbox, spegnimento per inattività).
-- **exp6 (prova 3, 12-13/12)**: attese di 300 s. Dopo la correzione del revisore (swap cache non liberata) e una ripetizione con `force_empty`, **F (congelare + swap + svuotare) è il migliore**: 8 MiB in attesa, ritorno 0,34 / 0,45 s, 585 sandbox per server (u=0,1) contro 376 di S-libero e 348 di R-tardi. Regola fissata prima: **R NON VALE**. Conclusione: la tecnica da mettere nel prodotto per attese lunghe è F guidato dai segnali dell'agente; prossimo passo "prova 4" (agente dentro la sandbox). Revisore: "la conclusione regge" nei limiti (un container, cgroup v1, agente fuori).
-Filo comune: ogni risultato ha due calcoli (Python + awk o secondo Python), revisioni esterne con correzioni dichiarate, regole di decisione scritte prima, tutte le decisioni marcate "deciso da Claude, da rivedere".
-
----
-
-#### lab/exp3-contro-scaleops (prova 1)
-
-### lab/exp7, exp8, exp9, exp18, exp19-g0
-
-Dettaglio file per file: [`docs/mappa-repo/15-exp7-9-18-g0.md`](mappa-repo/15-exp7-9-18-g0.md)
-
-Sintesi (cosa racconta il gruppo, in ordine di tempo):
-- **12-13/12/2026, prova 4 (`lab/exp7-ibernazione-selettiva`)**: agente finto vivo dentro la sandbox (Vite + tsserver + agente Node 150 MiB). H = congelare solo il "contorno" (dev server, tsserver) + swap; S = swap senza congelare. Prima tornata: H libera 158 MiB in più di S a 60 s (19,7% di N, regola VALE). La revisione esterna mostra che S era uno swap fatto una volta sola: con swap ripetuto ogni 5 s (S2) la differenza scende a 15-16 MiB (2% di N). Resta a favore di H meno CPU (2,04 contro 3,50 s) e meno disco (1,2 contro 1,8 GiB). Punto debole: senza preavviso H torna in 0,77 s (soglia 0,5 s).
-- **13/12, prova 5 (`lab/exp8-tracce`)**: calcolo su TraceLab (8.058 sessioni, 43 sviluppatori, Claude Code e Codex). Con spegnimento dopo 5-30 min l'attesa dell'umano è il 37-57% del tempo acceso, il modello il 15-26%, insieme 63-75%. Preavviso dopo un messaggio dell'utente: 9,5 s di mediana; dopo uno strumento (solo Claude) 1,76 s, ≥1,5 s nel 38,5-55,7% dei casi.
-- **13/12, prova 6 (`lab/exp9-densita-vera`)**: densità con il prototipo `fenvixd` (Python), cgroup padre da 1 GiB, sandbox Vite, sessioni TraceLab rigiocate a 3x. Griglia (giro 1, un giro per punto): swap del kernel K regge 19, S (segnali + swap + svuotamento) 28 = 1,47 volte, F (con congelamento) 19. S "vale" in bozza. Ripetizioni non ancora scritte in RISULTATI.md ma presenti nei log: tratto 1 K 16 / S 24 (rapporto 1,5), F 19 regge; a 1x K 19 non regge, S 25 regge. Giro 2 fermato dopo 1 punto: **Mirco ha fermato le misure il 13/12 alle 20:09**.
-- **14/12, prova 18 (`lab/exp18-segnale-contro-linux`)**: piano molto rivisto (plan-eng-review + 4 giri di revisore) per confrontare il segnale dell'agente (C, C+pre) con Linux da solo (A, A-padre) e regolatori esterni (B-inattività, B-pressione stile senpai) su 10 tracce OpenHands vere in sandbox SWE-rebench-V2 con il runtime OpenHands 0.62. Sonde fatte, codice scritto, 11 test passati, **nessuna misura**: fermata il 14/12 dal coordinatore perché "Fenvix come prodotto di risparmio RAM è fermo" e Mirco ha chiesto a cosa serve. Non dice niente pro o contro il segnale.
-- **14/12, prova G-0 (`lab/exp19-g0-ci-gpu`)**: solo piano (versione 2) e revisione (5 giri, tutti NON PULITI) per misurare, sui log CI GPU di vLLM su Buildkite, quanto tempo GPU va in avvio, immagine, pesi dei modelli. Mirco ha detto sì il 14/12 alle 15:58 UTC. Nessun dato né risultato nel gruppo. Punto chiave: vLLM ha già la cache dei pesi e l'istantanea del motore in sviluppo, quindi si calcola un numero "senza cache".
-- Filo comune: l'idea "liberare RAM delle sandbox durante le attese, guidati dai segnali dell'agente". Le prove 4 e 6 danno risultati misurati ma su banchi piccoli (4 vCPU, cgroup v1, disco virtio); le prove 18 e G-0 sono rimaste a piano/codice.
-
-### lab/exp19-teraheap
-
-Dettaglio file per file: [`docs/mappa-repo/16-teraheap.md`](mappa-repo/16-teraheap.md)
-
-Sintesi (tutto il gruppo è la cartella `lab/exp19-teraheap/`, tutto datato 14/12/2026, 4 commit fra 16:57 e 18:54 UTC: 94b623f piano, a1c8747 passo 1 e script, d6fc9a4 misure e calcoli, a88b622 rilievi del revisore).
-- Domanda (PIANO.md): con metà della RAM, TeraHeap (JVM di ricerca che sposta gli oggetti "freddi" della cache di Spark in un file mappato H2) fa girare un lavoro Spark entro +10% del tempo del Java normale (G1) con tutta la RAM, mentre G1 a metà RAM no? È la prova dell'idea attiva "Java con oggetti caldi/freddi separati".
-- Autorizzata da Mirco il 14/12 alle 16:18 ("avvia", €0); Azul tolto perché Mirco ha detto no alla richiesta di prova (16:24); cgroup di memoria approvato (16:23). Piano rivisto con gstack plan-eng-review + 5 giri di revisore esterno (Claude, tipo Plan), l'ultimo pulito.
-- Montaggio: una sola macchina (4 CPU, 15 GiB, niente swap, disco virtuale non NVMe, cgroup v1), Spark 3.3.0 standalone degli autori di TeraHeap, ogni giro in un cgroup nuovo con tetto T. JVM TeraHeap compilata con gcc 13 (gli autori chiedono ≤ 8.5) e allocatore modificato `MAX_PARTITIONS = 32` (necessario per H2 da 16 GiB + 32 MiB).
-- Passo 1: i test degli autori passano con la JVM gcc 13 (16/17 al primo giro, 17/17 dopo correzioni) e l'H2 viene davvero usato.
-- Passo 3: dati scelti = grafo PageRank da 100.000 nodi (177 MB); 300.000 nodi non finiva nemmeno con G1 a 6 GiB. Differenza dal piano: G1 a metà RAM finisce comunque, la differenza è nel tempo.
-- Misure: 56 giri in 5 campagne (51 finiti, somma ranghi 100000,000000 identica in tutti). A (G1, 6 GiB, heap 4,5 GB) mediana 28,782 s su 5 giri, rumore max/min 1,149.
-- Risultato (MISURATO): TeraHeap a 3,0 GiB (metà) = 1,030 × A (3/3 giri); G1 a 3,0 GiB al meglio 1,128 ×; RAM minima entro +10%: G1 4,5 GiB, TeraHeap 3,0 GiB → risparmio 33,3% (calcolato in Python e in awk, stesso numero).
-- Punti deboli dichiarati nel file: G1 a 3,375 GiB = 1,104 × (un soffio sopra la soglia: se dentro il risparmio sarebbe 11%); G1 a 3,75 GiB un solo giro (1,139 ×; se dentro 20%); rumore della macchina grande quanto la soglia; 3 ripetizioni invece delle 5 chieste dal piano; un solo carico (regressione logistica non fatta); dati piccoli.
-- Esito con la regola fissata prima (coordinatore, vista da Mirco): "Java vive" → sì, 1,03 ×; il numero va confermato su dati più grandi e macchina più stabile prima di usarlo con un cliente.
-- Mirco (14/12, 17:17) ha deciso un solo giro di revisore esterno sul risultato e nessuna revisione esterna sul codice degli script dopo il terzo giro; revisore: 0 critici, 0 alti, 2 medi, 3 bassi, "pulito".
-- Osservazione mia dai dati grezzi (non scritta in RISULTATI.md): i giri G1 falliti sono executor uccisi dal tetto 7-8 volte (fino a 9 PID di executor per giro), con molti ricaricamenti di pagine (workingset_refault_file 360-416 mila contro < 30 mila nei giri buoni). TeraHeap a 3 GiB tocca il tetto e scrive ~1 GB su disco (pagine H2 sporche fino a ~640-735 MiB), ma non viene ucciso.
-
-### docs/ricerca-idee/calcoli, lettere A-O
-
-Dettaglio file per file: [`docs/mappa-repo/17-calc1.md`](mappa-repo/17-calc1.md)
-
-Sintesi. Il gruppo è una parte della cartella `docs/ricerca-idee/calcoli/`: i programmi di calcolo della ricerca idee, quasi tutti aggiunti il 13/12/2026 (giri da C a O3) e alcuni il 14/12/2026 (AN, BU, CL sui runner CI e J_namenode/J_spark sull'idea Java). Ogni calcolo segue la regola di CLAUDE.md: un programma Python salvato con i dati, rifatto in un secondo modo indipendente (quasi sempre awk), con l'uscita salvata (.out e _awk.out). Molti programmi iniziano con la riga "Cosa vendiamo e a chi".
-Temi coperti: energia GPU (C); RAM delle sandbox di agenti e del RL agentico (G2, I1, J5, K4); lotti Y Combinator 2025-2026 (H1); agenti vocali (H3, I3); modello piccolo addestrato al posto di un modello di punta (I2, K1); bolletta Datadog (I4); CVE del kernel e backport per il CRA (I5, K5, M4, O3); memoria a livelli DRAM+NVMe per provider KVM (J1, K2, M1, M2, M3, O1, O2); freddo industriale (J2); rimborsi dazi USA (J3); Energy Release PMI (J4); CBAM (M5, N1); batterie (N2); CONAI e F-gas (N3); ore di patch (L1); runner CI su GPU/Hetzner (AN, BU, CL); idea Java (J_namenode_valore, J_spark_gestito).
-Fatti principali:
-- Idea Java (attiva): sul cluster Hadoop più grande pubblicato (LinkedIn) la RAM liberabile delle NameNode vale per noi (quota 30%) 4.381-6.491 $/anno nel modo 1 e 1.865-4.352 $/anno nel modo 2; massimo 12.981 $/anno con quota fredda raddoppiata. La quota fredda 21,3% è MISURATA in laboratorio (lab/exp2b, caso Yahoo). Databricks ha il 49-77% delle organizzazioni Spark (dove cambiare la JVM è più difficile). Correzioni del 14/12 dopo i giri 1 e 4 del revisore esterno (dai commit).
-- RAM nel RL agentico: la RAM delle sandbox è circa 2-4% del costo GPU (Sandman 3,3-3,7%); il recupero conviene solo se rallenta la corsa meno di circa 2,4-3,4%; un semplice ridimensionamento gratis cattura quasi tutto.
-- Memoria a livelli per hosting: 0,2-3,8 k€/anno di quota per host; MEXT (AMD) non accetta ospiti sotto 64 GB, quindi non serve alle VPS piccole; provider medi UE27 stimati 241-722 (modo A) e 250-379 (modo B); finestra prima che sia gratis su Proxmox 5-21 mesi (scenari).
-- CVE kernel: misurate 11.097 CVE in 12 mesi (dic 2025-nov 2026), quasi il doppio dei 4.600-5.840/anno usati nelle stime I5 e K5 (non aggiornate in questo gruppo).
-- Controlli incrociati: py e awk coincidono quasi ovunque. Eccezioni: I1 per i clienti piccoli (arrotondamento dei nodi), J_namenode (596 GB contro 421 GiB, modi diversi), K1 (manca il programma awk, c'è solo la sua uscita), O3 (differenza 1% spiegata nel .meta).
-- Nessuna decisione "chiudi/tieni" scritta in questi file: sono calcoli; le decisioni stanno nei memo collegati.
-
-### docs/ricerca-idee/calcoli, lettere P-Z e UE
-
-Dettaglio file per file: [`docs/mappa-repo/18-calc2.md`](mappa-repo/18-calc2.md)
-
-Sintesi. Il gruppo è la cartella `docs/ricerca-idee/calcoli/`, seconda parte (lettere P-Z e UE): 191 file, quasi tutti piccoli programmi Python con il loro "secondo modo" in awk e le due uscite (.out). Rispettano la regola del CLAUDE.md "ogni calcolo fatto da un programma e rifatto in un secondo modo": in quasi tutti i casi i due modi danno gli stessi numeri (differenze solo di arrotondamento). Le eccezioni sono segnate nelle voci: R1_vm_in_piu conta VM intere, V3 usa due metodi diversi (dal basso e dall'alto) che danno forbici diverse, e l'awk di Z9 usa un'altra crescita. Molti .py hanno la riga "cosa vendiamo e a chi" prima dei numeri di mercato.
-Date: P/Q/R (giri 12-13) aggiunti il 2026-12-13; T, UE (giri 15-16), V, W, X, Y, Z aggiunti il 2026-12-14. Nessun file contiene decisioni di Mirko. Le uniche "decisioni" sono scelte di metodo di Claude (ipotesi, esclusioni) e le correzioni chieste dal revisore in Y_confronto.py (giri 1, 2 e 4). Due note: "il prezzo lo decide Mirko" (R1_cra_prezzi).
-Temi in ordine:
-- P1-P3, Q3, R1_vm_in_piu, R2, T1, W2, W3 e Y2 girano intorno alla memoria a livelli (RAM fredda su NVMe), cioè all'idea della memoria e dell'host KVM. Numeri chiave: VMware dichiara densità 2x, contro 1,33-1,59x delle misure pubbliche gratuite (DAOS); il rapporto di prezzo DRAM/NVMe è 25-49x; il valore per host va da 172 a 2.330 EUR/anno con quota 25%; nell'UE27 ci sono 35.697-134.036 host KVM nei provider medi.
-- P2/Q1 (recupero fatture): il valore per cliente è molto basso, 0,14-16,6 k EUR in 2 anni, e servono 60-168 clienti per arrivare a 1 M EUR. Q2 (perdite di refrigerante): 270 EUR/negozio a noi. R1 (CRA/stable kernel su BSP NXP): ritmo MISURATO di 46-61 release l'anno, con l'1,3-1,5% dei commit in area NXP. R3: kW/GPU.
-- UE1-UE7 (giri 15-16, Italia/UE): fatture PA in ritardo (38,3 mld EUR), NIS2 per la PA (catalogo ACN MISURATO: 1.968 schede, 859 fornitori), FSE 2.0 per le strutture private (580 righe di accreditati MISURATE, 33 versioni delle specifiche), danno alla persona (EvenUp), esoneri contributivi (998 M EUR/anno non usati, come tetto).
-- V/W/X/Y/Z (giro W-Z, 14/12): mercato dell'ottimizzazione Kubernetes (fondo commissioni teorico 0,76-29 G$/anno), JVM/runtime (Granulate, Azul, Pepperdata), runner CI (Blacksmith, GitLab, GitHub, RunsOn), DRS per Proxmox, codifica SDO, energia per data center, GPU, connettori, dati per agenti, sicurezza AI, sandbox, gateway dei modelli, code review e osservabilità.
-Conclusione che si legge nei file: i numeri per cliente sono quasi tutti STIMATI, con ipotesi dichiarate ("non verificato"). Le uniche misure fatte da noi sono i conteggi sui dati pubblici: release del kernel, catalogo ACN, accreditati FSE, versioni di LiteLLM, clienti Knox. I numeri dei venditori sono marcati come tali.
 
 ## 6. Storia del prodotto "simulazione di chip su FPGA" (RTL su FPGA)
 

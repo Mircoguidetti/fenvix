@@ -1,5 +1,0 @@
-URL: https://linux.slashdot.org/story/26/03/28/0717258/linux-maintainer-greg-kroah-hartman-says-ai-tools-now-useful-finding-real-bugs
-Scaricata: 2026-12-13 21:09 UTC
-HTTP: 403 text/html; charset=UTF-8 
----
-Just a moment...

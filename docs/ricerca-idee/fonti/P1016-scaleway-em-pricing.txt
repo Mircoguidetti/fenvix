@@ -1,8 +1,0 @@
-URL: https://www.scaleway.com/en/pricing/elastic-metal
-Scaricata: 2026-12-13 22:39 UTC
-HTTP: 403 text/html 
----
-Establishing a secure connection ...
-Establishing a secure connection...
-Request ID:
-69aa593b87e919a816abaae70f73fe1c
