@@ -2,9 +2,9 @@
 
 Scritta il 14/12/2026 sera, sul ramo `claude/agenti` al commit `a88b622`. In italiano semplice.
 
-**Aggiornamento del 23/12/2026:** i file del progetto precedente (agenti AI) e delle ricerche su altre idee sono stati
-tolti dal ramo, insieme alle loro voci in questa mappa (sezione 5) e in `docs/mappa-repo/`. Restano le voci su FPGA, Java
-e altri rami. Conteggi, cronologia, storia, errori e domande (sezioni 2, 3, 4 e da 6 a 9) fotografano il 14/12 e citano anche file
+**Aggiornamento del 23/12/2026:** i file del progetto precedente (agenti AI), delle ricerche su altre idee e di Java (in
+riserva) sono stati tolti dal ramo, insieme alle loro voci in questa mappa (sezione 5) e in `docs/mappa-repo/`. Restano le
+voci su FPGA e altri rami. Conteggi, cronologia, storia, errori e domande (sezioni 2, 3, 4 e da 6 a 9) fotografano il 14/12 e citano anche file
 tolti. La mappa intera e quei file si leggono al commit `1060073e` (per esempio `git show 1060073e:docs/MAPPA-REPO.md`).
 
 ## 1. Come è stata fatta
@@ -21,7 +21,7 @@ tolti. La mappa intera e quei file si leggono al commit `1060073e` (per esempio 
 | File | Cosa contiene |
 |---|---|
 | `docs/MAPPA-REPO.md` (questo) | Conteggi, cronologia, sintesi di ogni parte, storia del prodotto FPGA, altri rami, errori trovati, domande aperte |
-| `docs/mappa-repo/01-*.md`, `01b-*.md`, `16-*.md` | Ramo `claude/agenti`, file FPGA e Java, **file per file**: cosa contiene, decisioni con data, numeri con etichetta, domande aperte, collegamenti |
+| `docs/mappa-repo/01-*.md`, `01b-*.md` | Ramo `claude/agenti`, file FPGA, **file per file**: cosa contiene, decisioni con data, numeri con etichetta, domande aperte, collegamenti |
 | `docs/mappa-repo/01b-storia-fpga.md` | Storia del prodotto FPGA con citazioni `percorso:riga` (copiata anche nella sezione 6) |
 | `docs/mappa-repo/20-…28-*.md` | File che esistono **solo sugli altri rami**, file per file |
 | `docs/mappa-repo/fonti-altri-rami.md` | Catalogo delle 1.278 fonti web che esistono solo su altri rami |
@@ -91,32 +91,6 @@ Sintesi. Il gruppo contiene due cose diverse che stanno sullo stesso ramo `claud
    8 FPGA di F2 NON si parlano direttamente (rischio 1 del piano che si avvera).
 Controllo fatto da me: ho rieseguito i 4 script awk del lab (solo lettura dei CSV): danno esattamente i file risultato
 salvati; i conti chiave (0,909 $/h, 10,2×, 4,58 kHz, 36,67 kHz, 27,8 kHz, 41%, 112.000, 1.184,98 $) tornano con awk.
-
-### lab/exp19-teraheap
-
-Dettaglio file per file: [`docs/mappa-repo/16-teraheap.md`](mappa-repo/16-teraheap.md)
-
-Sintesi (tutto il gruppo è la cartella `lab/exp19-teraheap/`, tutto datato 14/12/2026, 4 commit fra 16:57 e 18:54 UTC: 94b623f piano, a1c8747 passo 1 e script, d6fc9a4 misure e calcoli, a88b622 rilievi del revisore).
-- Domanda (PIANO.md): con metà della RAM, TeraHeap (JVM di ricerca che sposta gli oggetti "freddi" della cache di Spark in un file mappato H2) fa girare un lavoro Spark entro +10% del tempo del Java normale (G1) con tutta la RAM, mentre G1 a metà RAM no? È la prova dell'idea allora attiva "Java con oggetti caldi/freddi separati".
-- Autorizzata da Mirco il 14/12 alle 16:18 ("avvia", €0); Azul tolto perché Mirco ha detto no alla richiesta di prova (16:24); cgroup di memoria approvato (16:23). Piano rivisto con gstack plan-eng-review + 5 giri di revisore esterno (Claude, tipo Plan), l'ultimo pulito.
-- Montaggio: una sola macchina (4 CPU, 15 GiB, niente swap, disco virtuale non NVMe, cgroup v1), Spark 3.3.0 standalone degli autori di TeraHeap, ogni giro in un cgroup nuovo con tetto T. JVM TeraHeap compilata con gcc 13 (gli autori chiedono ≤ 8.5) e allocatore modificato `MAX_PARTITIONS = 32` (necessario per H2 da 16 GiB + 32 MiB).
-- Passo 1: i test degli autori passano con la JVM gcc 13 (16/17 al primo giro, 17/17 dopo correzioni) e l'H2 viene davvero usato.
-- Passo 3: dati scelti = grafo PageRank da 100.000 nodi (177 MB); 300.000 nodi non finiva nemmeno con G1 a 6 GiB. Differenza dal piano: G1 a metà RAM finisce comunque, la differenza è nel tempo.
-- Misure: 56 giri in 5 campagne (51 finiti, somma ranghi 100000,000000 identica in tutti). A (G1, 6 GiB, heap 4,5 GB) mediana 28,782 s su 5 giri, rumore max/min 1,149.
-- Risultato (MISURATO): TeraHeap a 3,0 GiB (metà) = 1,030 × A (3/3 giri); G1 a 3,0 GiB al meglio 1,128 ×; RAM minima entro +10%: G1 4,5 GiB, TeraHeap 3,0 GiB → risparmio 33,3% (calcolato in Python e in awk, stesso numero).
-- Punti deboli dichiarati nel file: G1 a 3,375 GiB = 1,104 × (un soffio sopra la soglia: se dentro il risparmio sarebbe 11%); G1 a 3,75 GiB un solo giro (1,139 ×; se dentro 20%); rumore della macchina grande quanto la soglia; 3 ripetizioni invece delle 5 chieste dal piano; un solo carico (regressione logistica non fatta); dati piccoli.
-- Esito con la regola fissata prima (coordinatore, vista da Mirco): "Java vive" → sì, 1,03 ×; il numero va confermato su dati più grandi e macchina più stabile prima di usarlo con un cliente.
-- Mirco (14/12, 17:17) ha deciso un solo giro di revisore esterno sul risultato e nessuna revisione esterna sul codice degli script dopo il terzo giro; revisore: 0 critici, 0 alti, 2 medi, 3 bassi, "pulito".
-- Osservazione mia dai dati grezzi (non scritta in RISULTATI.md): i giri G1 falliti sono executor uccisi dal tetto 7-8 volte (fino a 9 PID di executor per giro), con molti ricaricamenti di pagine (workingset_refault_file 360-416 mila contro < 30 mila nei giri buoni). TeraHeap a 3 GiB tocca il tetto e scrive ~1 GB su disco (pagine H2 sporche fino a ~640-735 MiB), ma non viene ucciso.
-
-### Memo e calcoli Java
-
-Dettaglio file per file: [`docs/mappa-repo/16-teraheap.md`](mappa-repo/16-teraheap.md)
-
-- 14/12: idea Java (JVM con oggetti freddi fuori dal GC): "va avanti con l'angolo cambiato" (Spark con cache nell'heap;
-  NameNode solo banco di prova, vale 1.900-6.500 $/anno); il "red flag nessuno lo vende" non uccide l'idea, ma Azul
-  diventa concorrente diretto. La prova TeraHeap, ferma quando fu scritto il memo, è stata fatta il 14/12 (qui sopra).
-- Idea Java (oggi in riserva): sul cluster Hadoop più grande pubblicato (LinkedIn) la RAM liberabile delle NameNode vale per noi (quota 30%) 4.381-6.491 $/anno nel modo 1 e 1.865-4.352 $/anno nel modo 2; massimo 12.981 $/anno con quota fredda raddoppiata. La quota fredda 21,3% è MISURATA in laboratorio (lab/exp2b, caso Yahoo). Databricks ha il 49-77% delle organizzazioni Spark (dove cambiare la JVM è più difficile). Correzioni del 14/12 dopo i giri 1 e 4 del revisore esterno (dai commit).
 
 ## 6. Storia del prodotto "simulazione di chip su FPGA" (RTL su FPGA)
 

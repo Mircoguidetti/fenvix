@@ -13,7 +13,7 @@ Stato: pre-prodotto. La velocità su FPGA vera non è ancora misurata.
 - `lab/rtl-fpga/`: codice, prove e misure (convertitore, compilatore, modello, motore, kit AWS).
 - `docs/memos/rtl-fpga-verifica-14-12.md`: la verifica dell'idea, con le fonti.
 - `studi/prezzi/`: prezzi e valore per il cliente.
-- In riserva: Java (`lab/exp19-teraheap/`, `docs/memos/java-*.md`, con parte delle fonti in `docs/ricerca-idee/`).
 
-Il progetto precedente (agenti AI, `fenvixd`) e le ricerche su altre idee sono stati tolti dal ramo il 23/12/2026 per
-ordine di Mirco. Restano nella storia di git, al commit `1060073e`.
+Dal 23/12/2026, per ordine di Mirco, nel ramo ci sono solo il simulatore FPGA e la mappa del
+repository (`docs/MAPPA-REPO.md`, con le voci sugli altri rami). Il progetto precedente (agenti AI, `fenvixd`), le
+ricerche su altre idee e l'idea Java (che resta in riserva) si leggono nella storia di git, al commit `1060073e`.
