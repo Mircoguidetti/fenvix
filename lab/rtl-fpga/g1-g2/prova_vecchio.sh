@@ -62,6 +62,10 @@
 #    banco/prima_macro_header_tolta.sv compilato prima (include l'header e toglie MH_VELOCE): il chip cambia e il guscio
 #    non si deve costruire (giro 21). chip/macro_tolta.v (`undef alla fine) dopo banco/prima_macro_tolta.sv, con
 #    banco/tb_macro_tolta.sv: chip e guscio devono dare "MT_PIU non definita" (giro 22).
+#    Revisione da capo (23/12): chip/attributo_include ora passa ("2 tolti", il full_case dell'include si vede nel testo
+#    unico di Verilator); chip/ordine/ (macro di def.v provata in ordine.v), chip/precisione.v e chip/precisione_due/
+#    (sotto-modulo con una precisione più fine) e chip/separati/ (header dato con -I) con i loro banchi: chip e guscio
+#    devono dare la stessa riga; chip/separati senza -I e chip/precisione_dentro.sv: genera.py si deve fermare.
 # 9) chip/bit_fuori.v (bit di un vettore letto e scritto con un indice che può uscire) e chip/unico.sv (`unique case`):
 #    il convertitore non dice niente, genera.py si deve fermare lo stesso (dall'albero di Verilator). chip/bit_dentro.v
 #    (indici variabili che non possono uscire) con banco/tb_bit.sv: genera.py non si ferma, gus uguale a rtl.
@@ -246,6 +250,38 @@ $VL -Mdir "$LAV/obj-scala-rtl" "$QUI/chip/scala.v" "$QUI/banco/tb_scala.sv" > "$
 # shellcheck disable=SC2046
 $VL -Mdir "$LAV/obj-scala-gus" $(gus gen-scala sc) "$QUI/banco/tb_scala.sv" > "$LAV/costruisci-scala-gus.log" 2>&1 \
   && "$LAV/obj-scala-gus/Vtb" > "$LAV/corsa-scala-gus.log" 2>&1; rc_sc_gus=$?
+# revisione da capo: chip di più file con una macro fra i file (ordine), precisione più fine in un sotto-modulo (nello
+# stesso file e in due file), header in un'altra cartella dato con -I (separati), precisione dentro un sotto-modulo
+# (forma non provata: genera.py si deve fermare). Il chip e il guscio, compilati prima del banco, devono dare la stessa
+# riga. coppia NOME TOP "OPZIONI-VERILATOR" "FILE-DEL-CHIP" BANCO
+coppia() {
+  local n=$1 t=$2 o=$3 c=$4 b=$5
+  # shellcheck disable=SC2086
+  $VL $o -Mdir "$LAV/obj-$n-rtl" $c "$QUI/banco/$b.sv" > "$LAV/costruisci-$n-rtl.log" 2>&1 \
+    && "$LAV/obj-$n-rtl/Vtb" > "$LAV/corsa-$n-rtl.log" 2>&1; eval "rc_${n}_rtl=$?"
+  # shellcheck disable=SC2046,SC2086
+  $VL -Mdir "$LAV/obj-$n-gus" $(gus gen-$n $t) "$QUI/banco/$b.sv" > "$LAV/costruisci-$n-gus.log" 2>&1 \
+    && "$LAV/obj-$n-gus/Vtb" > "$LAV/corsa-$n-gus.log" 2>&1; eval "rc_${n}_gus=$?"
+}
+OR="$QUI/chip/ordine/def.v $QUI/chip/ordine/ordine.v"; P2="$QUI/chip/precisione_due/top.v $QUI/chip/precisione_due/sub.v"
+# shellcheck disable=SC2086
+"$PY" -I "$QUI/genera.py" --top oc --verilog $OR -o "$LAV/gen-ordine" > "$LAV/genera-ordine.log" 2>&1 \
+  || { cat "$LAV/genera-ordine.log"; exit 1; }
+"$PY" -I "$QUI/genera.py" --top prec --verilog "$QUI/chip/precisione.v" -o "$LAV/gen-precisione" > "$LAV/genera-precisione.log" 2>&1 \
+  || { cat "$LAV/genera-precisione.log"; exit 1; }
+# shellcheck disable=SC2086
+"$PY" -I "$QUI/genera.py" --top prec --verilog $P2 -o "$LAV/gen-precisione_due" > "$LAV/genera-precisione_due.log" 2>&1 \
+  || { cat "$LAV/genera-precisione_due.log"; exit 1; }
+"$PY" -I "$QUI/genera.py" --top ic --verilog "$QUI/chip/separati/rtl/ic.v" -I "$QUI/chip/separati/include" -o "$LAV/gen-separati" \
+  > "$LAV/genera-separati.log" 2>&1 || { cat "$LAV/genera-separati.log"; exit 1; }
+"$PY" -I "$QUI/genera.py" --top ic --verilog "$QUI/chip/separati/rtl/ic.v" -o "$LAV/gen-separati-senza-I" \
+  > "$LAV/genera-separati-senza-I.log" 2>&1; rc_sep_senza=$?
+"$PY" -I "$QUI/genera.py" --top pd --verilog "$QUI/chip/precisione_dentro.sv" -o "$LAV/gen-precisione_dentro" \
+  > "$LAV/genera-precisione_dentro.log" 2>&1; rc_pd=$?
+coppia ordine oc "" "$OR" tb_ordine
+coppia precisione prec "" "$QUI/chip/precisione.v" tb_precisione
+coppia precisione_due prec "" "$P2" tb_precisione_due
+coppia separati ic "-I$QUI/chip/separati/include" "$QUI/chip/separati/rtl/ic.v" tb_separati
 diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "uguale" || echo "diversa, prima riga diversa: $(diff "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" | sed -n 2p | cut -c1-60)"; }
 {
   for chip in vecchio tipi; do
@@ -293,7 +329,12 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
   for n in registro_fisso unita spinta stella_spazio unita_dentro attributo_tre macro_banco macro_verilator macro_serie macro_dentro macro_corpo; do
     echo "$n: chip $(grep '^tb_' "$LAV/corsa-$n-rtl.log" | tr '\n' ' '); guscio $(grep '^tb_\|Vcycle' "$LAV/corsa-$n-gus.log" | tr '\n' ' ')"
   done
-  echo "attributo_include: genera.py uscita $rc_ai, $(grep -o 'in un attributo che viene da un include[^:]*' "$LAV/genera-attributo_include.log")"
+  echo "attributo_include (full_case solo dall'include, ora visibile nel testo unico): genera.py uscita $rc_ai, $(grep -o 'che il simulatore ignora: [0-9]* tolti' "$LAV/gen-attributo_include/guscio_rb.txt" 2>/dev/null)"
+  for n in ordine precisione precisione_due separati; do
+    echo "$n: chip uscita $(eval echo \$rc_${n}_rtl), $(grep -m1 -o 'tb_[a-z]*: .*' "$LAV/corsa-$n-rtl.log"); guscio uscita $(eval echo \$rc_${n}_gus), $(grep -m1 -o 'tb_[a-z]*: .*' "$LAV/corsa-$n-gus.log")"
+  done
+  echo "separati senza -I: genera.py uscita $rc_sep_senza, $(grep -m1 -o 'Cannot find include file[^\n]*' "$LAV/genera-separati-senza-I.log")"
+  echo "precisione_dentro: genera.py uscita $rc_pd, $(grep -m1 -o 'precisione del tempo più fine[^(]*' "$LAV/genera-precisione_dentro.log")"
   echo "caso_pieno: $(grep -o 'full_case`/`parallel_case[^)]*' "$LAV/gen-caso_pieno/guscio_cp.txt")"
   echo "scala: rtl uscita $rc_sc_rtl, $(grep -m1 -o 'tb_scala: .*' "$LAV/corsa-scala-rtl.log"); gus uscita $rc_sc_gus, $(grep -m1 -o 'tb_scala: .*' "$LAV/corsa-scala-gus.log")"
   echo "generato: genera.py uscita $rc_gn, $(grep -o 'SOLO SULLE USCITE[^,]*' "$LAV/gen-generato/guscio_gn.txt")"
@@ -365,7 +406,18 @@ grep -q "niente che vada diverso" "$LAV/gen-bit_dentro/guscio_bd.txt" || esito=1
   && grep -q 'tb_mt: q 41, MT_PIU non definita' "$LAV/corsa-macro_tolta-gus.log" || esito=1
 [ "$rc_mb_rtl" -eq 0 ] && grep -q 'tb_mb: 20 cicli, q 41' "$LAV/corsa-macro_banco-rtl-lungo.log" || esito=1
 [ "$rc_mb_gus" -ne 0 ] && grep -q 'FNX_GUSCIO_FERMO_la_macro_LUNGO_e_definita_nel_banco' "$LAV/costruisci-macro_banco-gus-lungo.log" || esito=1
-[ "$rc_ai" -ne 0 ] && grep -q 'in un attributo che viene da un include o da una macro' "$LAV/genera-attributo_include.log" || esito=1
+[ "$rc_ai" -eq 0 ] && grep -q 'che il simulatore ignora: 2 tolti' "$LAV/gen-attributo_include/guscio_rb.txt" \
+  && grep -q 'a caso: 8000 cicli uguali' "$LAV/gen-attributo_include/guscio_rb.txt" || esito=1
+[ "$rc_ordine_rtl" -eq 0 ] && [ "$rc_ordine_gus" -eq 0 ] && grep -q 'tb_oc: q 42' "$LAV/corsa-ordine-rtl.log" \
+  && grep -q 'tb_oc: q 42' "$LAV/corsa-ordine-gus.log" || esito=1
+[ "$rc_precisione_rtl" -eq 0 ] && [ "$rc_precisione_gus" -eq 0 ] && grep -q 'tb_prec: a 100ns 21 fronti, q 3d' "$LAV/corsa-precisione-rtl.log" \
+  && grep -q 'tb_prec: a 100ns 21 fronti, q 3d' "$LAV/corsa-precisione-gus.log" || esito=1
+[ "$rc_precisione_due_rtl" -eq 0 ] && [ "$rc_precisione_due_gus" -eq 0 ] && grep -q 'tb_prec: a 100ns 40 fronti, q 76' "$LAV/corsa-precisione_due-rtl.log" \
+  && grep -q 'tb_prec: a 100ns 40 fronti, q 76' "$LAV/corsa-precisione_due-gus.log" || esito=1
+[ "$rc_separati_rtl" -eq 0 ] && [ "$rc_separati_gus" -eq 0 ] && grep -q 'tb_ic: q 43' "$LAV/corsa-separati-rtl.log" \
+  && grep -q 'tb_ic: q 43' "$LAV/corsa-separati-gus.log" || esito=1
+[ "$rc_sep_senza" -ne 0 ] && grep -q 'Cannot find include file' "$LAV/genera-separati-senza-I.log" || esito=1
+[ "$rc_pd" -ne 0 ] && grep -q 'precisione del tempo più fine del modulo in cima dentro un altro modulo' "$LAV/genera-precisione_dentro.log" || esito=1
 [ "$rc_bcc" -ne 0 ] && grep -q "Verilator del confronto non si costruisce" "$LAV/genera-bl_corpo-confronto.log" || esito=1
 grep -q "NON FATTO, --senza-confronto" "$LAV/gen-bl_corpo/guscio_bl.txt" || esito=1
 [ "$rc_rn" -ne 0 ] && grep -q 'corsa "reset attivi bassi"' "$LAV/genera-reset_ni.log" || esito=1
