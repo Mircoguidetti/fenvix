@@ -21,6 +21,9 @@ import sys
 import tempfile
 
 QUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(QUI))
+import regola  # noqa: E402
+
 RADICE = os.path.normpath(os.path.join(QUI, '..', '..', '..', '..'))
 YOSYS = os.environ.get('FNX_YOSYS', '/home/claude/strumenti/venv-yosys/bin/yowasp-yosys')
 TCLSH = os.environ.get('FNX_TCLSH', '/home/claude/strumenti/inst-tcl/bin/tclsh8.6')
@@ -231,6 +234,11 @@ def controlla(righe, pezzo, percorsi, falliti=(), circuito='post_route: collegat
     return regola[1].removesuffix('|' + circuito)
 
 
+def ended(lines):
+    """how regola.py reads the end of this run (None: the numbers decide)"""
+    return regola.read_run('\n'.join(lines))[0]
+
+
 def main():
     regs = registri()
     pezzo = celle(regs)
@@ -271,18 +279,22 @@ def main():
     assert len(esiti) == 6
     print(f'percorsi: 6 disegni a caso, {len(percorsi)} percorsi ciascuno: S, C, i peggiori di ogni pezzo e i conti sono quelli ricalcolati')
 
+    assert ended(righe) is None
+
     # 3. i casi storti (con l'ultimo disegno)
     righe = corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route.VIOLATED', 'post_place'), rotti=('post_route.VIOLATED',))
     assert 'FNX|tempi|post_place' in righe and any('non_aperto|post_route.VIOLATED' in x for x in righe)
     controlla(righe, pezzo, percorsi, circuito='post_place: collegato tutto')
+    assert ended(righe) == 'SENZA NUMERI'                      # numbers of a circuit that is only placed
     # circuito non collegato, con errori, o stato che non si legge: la riga della regola lo dice
     for strade, detto in (('0 0', 'NON COLLEGATO TUTTO, numeri solo indicativi'), ('1 1', 'NON COLLEGATO TUTTO, numeri solo indicativi'),
                           ('? ?', 'INSTRADAMENTO NON LETTO, guardare le righe FNX|instradamento'), ('errore', 'INSTRADAMENTO NON LETTO, guardare le righe FNX|instradamento')):
         righe = corri(cell, percorsi, strade=strade)
         controlla(righe, pezzo, percorsi, circuito='post_route: ' + detto)
+        assert ended(righe) == ('NON RIESCE' if detto.startswith('NON') else 'SENZA NUMERI'), strade
         assert strade == 'errore' or 'FNX|instradamento|# of routable nets : 37433 :' in righe, righe[:8]
     righe = corri(cell, percorsi, dcp=())
-    assert any('nessun DCP' in x for x in righe) and not any('regola' in x for x in righe)
+    assert any('nessun DCP' in x for x in righe) and not any('regola' in x for x in righe) and ended(righe) == 'SENZA NUMERI'
     # una ricerca che fallisce: si vede nel conto degli errori, e resta quello che dicono i 20.000 arrivi
     primo = next(n for n in cell if pezzo[n] == 'consegna')
     righe = corri(cell, percorsi, guasto=primo.replace('[', '\\[').replace(']', '\\]'))
@@ -302,10 +314,10 @@ def main():
     controlla(righe, p2, per2, falliti=('stadi',))
     # il tempo finisce dopo poche ricerche: la prima riga della regola c'è già
     righe = corri(cell, percorsi, tempo=6)
-    assert sum(x.startswith('FNX|regola|dai 20.000') for x in righe) == 1 and not any('finale' in x for x in righe)
+    assert sum(x.startswith('FNX|regola|dai 20.000') for x in righe) == 1 and not any('finale' in x for x in righe) and ended(righe) is None
     # manca una classe
     righe = corri(cell, [x for x in percorsi if classe(pezzo[x[0][:-2]], pezzo[x[1][:-2]]) != 'scambio'])
-    assert any('manca la classe scambio' in x for x in righe)
+    assert any('manca la classe scambio' in x for x in righe) and ended(righe) == 'SENZA NUMERI'
     print('casi storti: circuito non collegato, DCP rotto e mancante, ricerca fallita, registro sconosciuto, partenza da un DSP, tempo finito, classe vuota: tutti detti nelle righe')
 
 
