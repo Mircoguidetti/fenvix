@@ -1,0 +1,6 @@
+senza stato morto (/tmp/v4/p3/m3n):
+letti programma e chip: 3 s; VCPL 1996, F 8, core 288
+UGUALE all'interprete a ogni ciclo: {'cicli': 60, 'registri': 12485, 'registri_cambiati': 7952, 'memorie': 773, 'memorie_cambiate': 403, 'uscite': 20, 'uscite_cambiate': 17, 'anticipati': 0, 'vcycle_al_secondo': 26.8}; 11 s
+con lo stato morto, un seme (/tmp/v4/p4/m3t):
+letti programma e chip: 4 s; VCPL 3399, F 8, core 288
+UGUALE all'interprete a ogni ciclo: {'cicli': 60, 'registri': 13716, 'registri_cambiati': 9162, 'memorie': 775, 'memorie_cambiate': 403, 'uscite': 20, 'uscite_cambiate': 12, 'anticipati': 0, 'vcycle_al_secondo': 18.4}; 13 s

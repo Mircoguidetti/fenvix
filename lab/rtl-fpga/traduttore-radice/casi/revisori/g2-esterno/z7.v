@@ -1,0 +1,1 @@
+module t(input clk, input a, input [3:0] x, output [3:0] y); reg [3:0] q; function [3:0] f(input [3:0] p); if (p[0]) f = 4'bzz11; else f = p; endfunction always @(posedge clk) q <= f(x); assign y = q; endmodule

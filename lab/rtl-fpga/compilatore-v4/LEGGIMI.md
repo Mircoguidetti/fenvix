@@ -4,7 +4,7 @@ Da un FNX-IR a un programma ISA v2 per F FPGA (scambio a fine Vcycle), con: stat
 fra i core in due passi con più semi, memorie in 1 core su N, registri in due parti (calcoli e rete), controllo del programma finito a ogni
 compilazione. Piano e revisioni: `docs/rtl-fpga/compilatore-v4/PIANO-compilatore-v4.md`. Risultati: `docs/rtl-fpga/compilatore-v4/RISULTATI-compilatore-v4.md`.
 
-La parte del solo core v4 (`XRCV`, lotti, scadenze, formato v4) non c'è: aspetta la decisione D4.
+La parte del solo core v4 (`XRCV`, lotti, scadenze, formato v4) non c'è ancora.
 
 ## Uso
 ```
@@ -46,7 +46,7 @@ caso il compilatore non parte.
 | `processi.py` | un processo per FPGA e seme; se uno muore si ferma tutto e lo dice; se muore il padre muoiono anche i figli |
 | `controlla4.py` | controllo scritto a parte del programma finito |
 | `esegui.py` | esegue un programma sul modello C++ e lo confronta con l'interprete |
-| `esegui_grande.py` | lo stesso confronto contro il chip di partenza, con modello e interprete uno dopo l'altro, per i chip che insieme non stanno in memoria (lr10 intero) |
+| `esegui_grande.py` | lo stesso confronto contro il chip di partenza, con modello e interprete uno dopo l'altro, per i chip troppo grandi per l'interprete di serie (lr10 intero) |
 | `rocket_piccolo.py` | il Rocket piccolo della fase 1 in FNX-IR, per P3 |
 | `prove.py` | prove automatiche: circuiti a caso, confronto con la fase 2, stato morto, guasti |
 | `confronto_passi.py` | due passi contro uno, dal rapporto di una compilazione con `--anche-un-passo` |
@@ -55,6 +55,6 @@ caso il compilatore non parte.
 Tutto il resto (`fase1`, `fase2/compilatore`, `fase3/modello`, `quota-scambio`, `o8-memorie`) si usa da fuori: nessun file loro cambia.
 
 ## Prove
-`python prove.py` (circa 5 minuti con 4 processi) le fa tutte; `caso`, `uguale`, `mano`, `divisione`, `riparto`, `disco`, `comando`, `morti` o `guasti` una
+`python prove.py` (circa 7 minuti con 4 processi) le fa tutte; `caso`, `uguale`, `mano`, `divisione`, `riparto`, `disco`, `comando`, `morti` o `guasti` una
 sola. `disco` confronta la strada della riga di comando con quella in memoria; `comando` usa la riga di comando vera, controlla ogni
 opzione e uccide il processo a metà.

@@ -1,9 +1,10 @@
 /* Quello che il nucleo del programma host chiede a chi parla con la macchina (docs/rtl-fpga/runtime-host/PROGETTO-runtime.md §4).
  * Una "strada" è una di queste strutture: la v4, la strada B, o la macchina finta delle prove.
  *
- * Le funzioni che tornano un codice danno 0, oppure FNXRT_ENONADATTO, FNXRT_ESTRADA, FNXRT_ETEMPO, FNXRT_EMACCHINA o
- * FNXRT_EMEMORIA (fnx_rt.h); un altro numero vale FNXRT_ESTRADA. In quel caso scrivono il loro testo in `err` (FNX_TESTO byte,
- * zero finale compreso). Dopo un errore di una funzione che tocca la macchina il nucleo vuole un caricamento.
+ * Le funzioni che tornano un codice danno 0 oppure un errore, e allora scrivono il loro testo in `err` (FNX_TESTO byte, zero finale compreso).
+ * Gli errori: FNXRT_ENONADATTO, FNXRT_ESTRADA, FNXRT_ETEMPO, FNXRT_EMACCHINA, FNXRT_EMEMORIA (fnx_rt.h) e, solo da programma(),
+ * FNXRT_EPROGRAMMA: il programma viola il contratto nella parte che controlla la strada. Un altro numero vale FNXRT_ESTRADA.
+ * Dopo un errore di una funzione che tocca la macchina il nucleo vuole un caricamento.
  *
  * Indirizzi: la porta N1 di una FPGA, uguale nella fase 3 e nella v4: core << 20 | spazio << 18 | posto. */
 #ifndef FNX_STRADA_H
@@ -15,6 +16,7 @@ extern "C" {
 #endif
 
 #define FNX_TESTO 256
+#define FNX_NEL_GRUPPO 32768u   /* parole al più in una leggi() o in una scrivi() */
 #define FNX_SP_REG 0u           /* registri: 17 bit, {C, V} */
 #define FNX_SP_MEM 1u           /* memoria locale: parole da 16 bit */
 #define FNX_INDIRIZZO(core, spazio, posto) ((uint32_t)(core) << 20 | (uint32_t)(spazio) << 18 | (uint32_t)(posto))

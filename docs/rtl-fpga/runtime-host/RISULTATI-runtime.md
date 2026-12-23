@@ -1,0 +1,45 @@
+# Risultati: il nucleo del programma dell'host (fase 4, 23/12/2026)
+
+**Fatto.** Libreria C che legge un programma ISA v4 (V = 1), legge e scrive registri e memorie per nome, ricalcola i registri derivati, fa e rimette
+fotografie (anche su file), divide le corse lunghe e parla con il banco di prova. Codice in `lab/rtl-fpga/runtime-host/`, uso in `LEGGIMI.md`, disegno in `PROGETTO-runtime.md`. Costo 0 €.
+Etichette: MISURATO (qui), STIMATO, RIPORTATO (dai revisori).
+
+## Cosa ha verificato / cosa NON ha verificato
+- **Verificato:** il nucleo si comporta come il contratto (ISA v4 §2.6, §5.5, §6, §8) su una macchina finta in Python, contro l'interprete FNX-IR della fase 1; niente accessi sbagliati alla memoria; quello che
+  succede quando sbagliano la strada, il banco, il file o la memoria.
+- **Verificato dai revisori (RIPORTATO, `gstack/08`):** sopra il modello di riferimento del contratto, `isa-v4/modello_v4.py`, con lotti e cassette: 2.673 e 449 programmi, 0 differenze. Solo V = 1 e parole da 16 bit.
+- **NON verificato, perché la parte v4 è rimandata (`DOPO-parte-v4.md`):** il nucleo con una macchina vera, con l'RTL, con il modello C++ del motore; i posti alternati veri.
+- **NON verificato, perché non esiste ancora:** un programma scritto dal compilatore vero nel formato di ISA §8.
+
+## Le prove (MISURATO, Intel Xeon 2,1 GHz, 4 processi, gcc 13.3, Python 3.13)
+| Che cosa | Quanto | Esito |
+| --- | --- | --- |
+| Sequenze a caso di 30 azioni, confrontate con il riferimento dopo ogni azione | 4.000 | 0 differenze |
+| Operazioni FNX-IR contro `ops.py`, larghezze 1-200 bit | 832.000 casi | 0 differenze |
+| Testi JSON contro il lettore di Python | 84.000 | 0 differenze |
+| Corse ai confini (N, condizioni, pezzi, 2^32, 2^64) | 2.940 | giuste |
+| Errori del banco a ogni ciclo, 3 corse per caso | 1.760 | giusti |
+| Strada che fallisce alla chiamata n / memoria che finisce alla richiesta n | 151 / 172 | errore giusto, e dopo si riparte |
+| Strada che non rispetta le regole / programmi buoni e rotti / file di fotografia rovinati | 17 / 185 / 521 | accettati o rifiutati come si deve |
+
+Tutto insieme: 24 s; con AddressSanitizer e UBSan 117 s. Alla fine di ogni prova la memoria presa è stata resa tutta. Righe provate (gcov): tutte, 1.397 su 1.397.
+
+**Guasti.** Si rompe una riga alla volta e le prove se ne devono accorgere: ne sono stati fatti 1.071. Il conto finale, dopo le ultime correzioni, sta girando (sarà scritto qui). Quelli che nessuna prova può prendere sono in
+`prove/guasti-noti.txt`, ognuno con il motivo.
+
+**Velocità (MISURATO, un programma inventato con 1.000.000 di registri da 16 bit, JSON da 126 MB, senza macchina sotto):** apertura 3,2 s, fotografia 0,15 s, ripristino 0,29 s, 762 MB al massimo.
+Il tempo vero lo farà il trasporto verso la macchina, che qui non c'è.
+
+## Quello che serve sapere agli altri
+1. **Al padrone dell'ISA:** in `derivati` di §8 una costante `["k", v]` non ha larghezza, ma `concat`, `repl` e i confronti con segno la usano. La libreria la prende dall'altro argomento dove la regola FNX-IR le vuole
+   uguali, e rifiuta `concat` e `repl` con una costante così e il confronto con segno fra due. **Soluzione:** in quei casi il compilatore scrive un nodo `const`, che la larghezza ce l'ha. Una riga in §8 basta.
+2. **Alla strada B:** il nucleo va bene anche per lei, se il suo compilatore scrive il formato di §8 con ogni uscita in un posto suo (non su un registro di stato o di arrivo).
+3. **A chi scrive una strada:** tutto quello che deve fare è in `include/fnx_strada.h`. Al più 32.768 parole per chiamata.
+4. **Limite scelto qui (da rivedere):** i nodi dei coni dei derivati arrivano a 65.536 bit; una divisione così larga costa un quarto di secondo (RIPORTATO 0,255 s), e il costo va con il quadrato.
+
+## Tempo
+Stima 4 g da senior; tempo vero circa 3 ore e mezza (dalle 8:18 alle 11:50 UTC), revisioni comprese. È molto meno della stima, quindi vale la regola: il codice è stato riletto tutto da capo dopo le prove (via le parti morte: una copia doppia di `concat`, il ciclo delle memorie a
+pezzi che non poteva mai servire, tre campi inutili) e rivisto da due revisori che lo hanno letto riga per riga.
+
+## Revisione
+Piano: 7 giri. Codice: vedi la tabella in fondo a `PROGETTO-runtime.md` e i rapporti in `gstack/`.

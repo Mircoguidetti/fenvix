@@ -8,6 +8,7 @@
 #include <string.h>
 
 #define LARGHEZZA_MASSIMA (1u << 24)
+#define LARGHEZZA_NODO (1u << 16)       /* nei coni: una divisione costa il quadrato della larghezza, qui un quarto di secondo */
 
 int fnx_errore(fnxrt *rt, int codice, const char *f, ...) {
   va_list a;
@@ -27,8 +28,9 @@ int fnx_pronta(fnxrt *rt, int pure_da_rimettere) {
 
 int fnx_strada_rotta(fnxrt *rt, int codice, const char *dove, const char *testo) {
   if (rt->cond != ROTTA) rt->cond = DA_CARICARE;
-  if (codice != FNXRT_ENONADATTO && codice != FNXRT_ETEMPO && codice != FNXRT_EMACCHINA && codice != FNXRT_EMEMORIA) codice = FNXRT_ESTRADA;
-  return fnx_errore(rt, codice, "%s: %.*s", dove, FNX_TESTO - 1, testo[0] ? testo : "errore senza testo");
+  if (!(rt->cond == ROTTA && codice == FNXRT_EPROGRAMMA) && codice != FNXRT_ENONADATTO && codice != FNXRT_ETEMPO && codice != FNXRT_EMACCHINA &&
+      codice != FNXRT_EMEMORIA) codice = FNXRT_ESTRADA;
+  return fnx_errore(rt, codice, "%s: %s", dove, testo[0] ? testo : "errore senza testo");
 }
 
 /* ---- lettura del documento ---- */
@@ -46,17 +48,17 @@ static int intero(fnxrt *rt, uint32_t i, const char *che, int64_t min, int64_t m
   return 0;
 }
 static int campo(fnxrt *rt, uint32_t o, const char *nome, const char *k, int64_t min, int64_t max, uint32_t *v) {
-  char che[160];
-  snprintf(che, sizeof che, "%.100s, %s", nome, k);
-  return intero(rt, json_cerca(D, o, k), che, min, max, v);
+  char che[400];
+  snprintf(che, sizeof che, "%.300s, %s", nome, k);
+  return intero(rt, fnx_json_cerca(D, o, k), che, min, max, v);
 }
 static int cerca_tipo(fnxrt *rt, uint32_t o, const char *nome, const char *k, int tipo, uint32_t *i) {
-  *i = json_cerca(D, o, k);
-  if (!*i || X(*i).tipo != tipo) return VIOLA("%.100s: %s %s", nome, k, *i ? "non ha la forma giusta" : "manca");
+  *i = fnx_json_cerca(D, o, k);
+  if (!*i || X(*i).tipo != tipo) return VIOLA("%.300s: %s %s", nome, k, *i ? "non ha la forma giusta" : "manca");
   return 0;
 }
 static int testo(fnxrt *rt, uint32_t i, const char *che, const char **s) {
-  if (!i || X(i).tipo != J_TESTO) return VIOLA("%.100s: serve un nome", che);
+  if (!i || X(i).tipo != J_TESTO) return VIOLA("%.300s: serve un nome", che);
   *s = D->t + X(i).v.testo;
   return 0;
 }
@@ -77,7 +79,7 @@ static int trova(const fnxrt *rt, int classe, const char *s) {
 }
 static int aggiungi(fnxrt *rt, int classe, int tipo, const char *s, uint32_t i) {
   size_t h;
-  if (trova(rt, classe, s) >= 0) return VIOLA("due nomi uguali: %.100s", s);
+  if (trova(rt, classe, s) >= 0) return VIOLA("due nomi uguali: %.300s", s);
   rt->nomi[rt->nnomi] = (struct nome){s, classe, tipo, i};
   for (h = impasta(classe, s) & (rt->mtab - 1); rt->tab[h];) h = (h + 1) & (rt->mtab - 1);
   rt->tab[h] = ++rt->nnomi;
@@ -105,25 +107,25 @@ struct mappa {                  /* quello che serve solo durante l'apertura */
 
 /* [FPGA, core, registro] */
 static int leggi_posto(fnxrt *rt, const struct mappa *m, uint32_t i, const char *nome, fnx_posto *p) {
-  uint32_t v[3], k = json_figlio(D, i);
-  if (X(i).tipo != J_LISTA || X(i).n != 3) return VIOLA("%.100s: un posto è [FPGA, core, registro]", nome);
+  uint32_t v[3], k = fnx_json_figlio(D, i);
+  if (X(i).tipo != J_LISTA || X(i).n != 3) return VIOLA("%.300s: un posto è [FPGA, core, registro]", nome);
   for (int z = 0; z < 3; z++, k = X(k).segue)
     if (intero(rt, k, nome, 0, (int64_t)(z == 0 ? m->F : z == 1 ? m->core : m->R) - 1, &v[z])) return -1;
-  if (!m->ce[v[0] * m->core + v[1]]) return VIOLA("%.100s: il core %u della FPGA %u non c'è", nome, v[1], v[0]);
+  if (!m->ce[v[0] * m->core + v[1]]) return VIOLA("%.300s: il core %u della FPGA %u non c'è", nome, v[1], v[0]);
   *p = (fnx_posto){v[0], FNX_INDIRIZZO(v[1], FNX_SP_REG, v[2])};
   return 0;
 }
 /* np posti in rt->posti */
 static int leggi_posti(fnxrt *rt, const struct mappa *m, uint32_t i, const char *nome, uint32_t np) {
-  uint32_t k = json_figlio(D, i);
-  if (X(i).tipo != J_LISTA || X(i).n != np) return VIOLA("%.100s: servono %u posti", nome, np);
+  uint32_t k = fnx_json_figlio(D, i);
+  if (X(i).tipo != J_LISTA || X(i).n != np) return VIOLA("%.300s: servono %u posti", nome, np);
   for (; k; k = X(k).segue)
     if (leggi_posto(rt, m, k, nome, &rt->posti[rt->nposti++])) return -1;
   return 0;
 }
 
 static int registri(fnxrt *rt, struct mappa *m, uint32_t o) {
-  for (uint32_t k = json_figlio(D, o); k; k = X(k).segue) {
+  for (uint32_t k = fnx_json_figlio(D, o); k; k = X(k).segue) {
     struct registro *r = &rt->reg[rt->nreg];
     uint32_t pad, cop, c;
     r->nome = CHIAVE(k);
@@ -135,13 +137,13 @@ static int registri(fnxrt *rt, struct mappa *m, uint32_t o) {
     r->np = parole16(r->w);
     r->copie = 1 + X(cop).n;
     if (leggi_posti(rt, m, pad, r->nome, r->np)) return -1;
-    for (c = json_figlio(D, cop); c; c = X(c).segue)
+    for (c = fnx_json_figlio(D, cop); c; c = X(c).segue)
       if (leggi_posti(rt, m, c, r->nome, r->np)) return -1;
     for (size_t i = 0; i < (size_t)r->copie * r->np; i++) {
       const fnx_posto *p = &rt->posti[r->posti + i], *q = &rt->posti[r->posti + i % r->np];
       if (i >= r->np && p->fpga == q->fpga && p->indirizzo == q->indirizzo) continue;   /* la copia usa la parola del padrone (§8) */
       if (dentro(&m->stato, *p, 1))
-        return VIOLA("%.100s: il posto [%u, %u, %u] è già di un registro", r->nome, p->fpga, p->indirizzo >> 20, p->indirizzo & 0x3ffff);
+        return VIOLA("%.300s: il posto [%u, %u, %u] è già di un registro", r->nome, p->fpga, p->indirizzo >> 20, p->indirizzo & 0x3ffff);
     }
     if (aggiungi(rt, FNXRT_STATO, FNXRT_REGISTRO, r->nome, rt->nreg)) return -1;
     rt->nstato += parole32(r->w);
@@ -156,21 +158,21 @@ static int per_registro_e_bit(const void *a, const void *b) {
 }
 static int parti(fnxrt *rt, uint32_t o) {
   if (!o) return 0;
-  for (uint32_t k = json_figlio(D, o); k; k = X(k).segue) {
+  for (uint32_t k = fnx_json_figlio(D, o); k; k = X(k).segue) {
     struct parte *p = &rt->parti[rt->nparti++];
     const char *s;
     int h;
     p->nome = CHIAVE(k);
-    if (testo(rt, json_cerca(D, k, "registro"), p->nome, &s)) return -1;
-    if ((h = trova(rt, FNXRT_STATO, s)) < 0) return VIOLA("%.100s: sta in %.100s, che non è un registro", p->nome, s);
+    if (testo(rt, fnx_json_cerca(D, k, "registro"), p->nome, &s)) return -1;
+    if ((h = trova(rt, FNXRT_STATO, s)) < 0) return VIOLA("%.300s: sta in %.300s, che non è un registro", p->nome, s);
     p->reg = rt->nomi[h].i;
     if (campo(rt, k, p->nome, "bit", 0, (int64_t)rt->reg[p->reg].w - 1, &p->bit) ||
         campo(rt, k, p->nome, "w", 1, (int64_t)rt->reg[p->reg].w - p->bit, &p->w)) return -1;
   }
   if (rt->nparti) qsort(rt->parti, rt->nparti, sizeof *rt->parti, per_registro_e_bit);
-  for (uint32_t i = 0; i < rt->nparti; i++) {
+  for (uint32_t i = 1; i < rt->nparti; i++) {
     const struct parte *p = &rt->parti[i], *q = p - 1;
-    if (i && q->reg == p->reg && q->bit + q->w > p->bit) return VIOLA("%.100s e %.100s si sovrappongono", q->nome, p->nome);
+    if (q->reg == p->reg && q->bit + q->w > p->bit) return VIOLA("%.300s e %.300s si sovrappongono", q->nome, p->nome);
   }
   for (uint32_t i = 0; i < rt->nparti; i++)     /* dopo: finché si leggono, i nomi di stato sono solo registri */
     if (aggiungi(rt, FNXRT_STATO, FNXRT_PARTE, rt->parti[i].nome, i)) return -1;
@@ -178,7 +180,7 @@ static int parti(fnxrt *rt, uint32_t o) {
 }
 
 static int uscite(fnxrt *rt, struct mappa *m, uint32_t o) {
-  for (uint32_t k = json_figlio(D, o); k; k = X(k).segue) {
+  for (uint32_t k = fnx_json_figlio(D, o); k; k = X(k).segue) {
     struct uscita *u = &rt->usc[rt->nusc];
     uint32_t p;
     u->nome = CHIAVE(k);
@@ -188,7 +190,7 @@ static int uscite(fnxrt *rt, struct mappa *m, uint32_t o) {
     u->np = parole16(u->w);
     if (leggi_posti(rt, m, p, u->nome, u->np)) return -1;
     for (uint32_t i = 0; i < u->np; i++)
-      if (dentro(&m->stato, rt->posti[u->posti + i], 0)) return VIOLA("uscita %.100s: un suo posto è di un registro", u->nome);
+      if (dentro(&m->stato, rt->posti[u->posti + i], 0)) return VIOLA("uscita %.300s: un suo posto è di un registro", u->nome);
     if (aggiungi(rt, FNXRT_USCITA, FNXRT_PORTA_OUT, u->nome, rt->nusc)) return -1;
     rt->nstato += parole32(u->w);
     rt->nusc++;
@@ -197,7 +199,7 @@ static int uscite(fnxrt *rt, struct mappa *m, uint32_t o) {
 }
 
 static int ingressi(fnxrt *rt, uint32_t o) {
-  for (uint32_t k = json_figlio(D, o); k; k = X(k).segue) {
+  for (uint32_t k = fnx_json_figlio(D, o); k; k = X(k).segue) {
     struct ingresso *x = &rt->ing[rt->ning];
     x->nome = CHIAVE(k);
     x->banco = rt->nbing;
@@ -216,7 +218,7 @@ static int per_posto(const void *a, const void *b) {
 static int memorie(fnxrt *rt, const struct mappa *m, uint32_t o) {
   const struct memoria **per;
   int e = 0;
-  for (uint32_t k = json_figlio(D, o); k; k = X(k).segue) {
+  for (uint32_t k = fnx_json_figlio(D, o); k; k = X(k).segue) {
     struct memoria *x = &rt->mem[rt->nmem];
     uint32_t core, base;
     x->nome = CHIAVE(k);
@@ -224,9 +226,9 @@ static int memorie(fnxrt *rt, const struct mappa *m, uint32_t o) {
     if (campo(rt, k, x->nome, "fpga", 0, (int64_t)m->F - 1, &x->f) || campo(rt, k, x->nome, "core", 0, (int64_t)m->core - 1, &core) ||
         campo(rt, k, x->nome, "base", 0, (int64_t)m->W - 1, &base) || campo(rt, k, x->nome, "w", 1, 16 * (int64_t)m->W, &x->w) ||
         campo(rt, k, x->nome, "parole_per_voce", 1, m->W, &x->ppv) || campo(rt, k, x->nome, "profondita", 1, m->W, &x->voci)) return -1;
-    if (!m->ce[x->f * m->core + core]) return VIOLA("memoria %.100s: il core %u della FPGA %u non c'è", x->nome, core, x->f);
-    if (x->ppv != parole16(x->w)) return VIOLA("memoria %.100s: %u parole per voce, ma %u bit ne vogliono %u", x->nome, x->ppv, x->w, parole16(x->w));
-    if ((uint64_t)base + (uint64_t)x->ppv * x->voci > m->W) return VIOLA("memoria %.100s: esce dalla memoria del core", x->nome);
+    if (!m->ce[x->f * m->core + core]) return VIOLA("memoria %.300s: il core %u della FPGA %u non c'è", x->nome, core, x->f);
+    if (x->ppv != parole16(x->w)) return VIOLA("memoria %.300s: %u parole per voce, ma %u bit ne vogliono %u", x->nome, x->ppv, x->w, parole16(x->w));
+    if ((uint64_t)base + (uint64_t)x->ppv * x->voci > m->W) return VIOLA("memoria %.300s: esce dalla memoria del core", x->nome);
     x->a = FNX_INDIRIZZO(core, FNX_SP_MEM, base);
     if (aggiungi(rt, FNXRT_STATO, FNXRT_MEMORIA, x->nome, rt->nmem)) return -1;
     rt->nstato += (size_t)parole32(x->w) * x->voci;
@@ -238,7 +240,7 @@ static int memorie(fnxrt *rt, const struct mappa *m, uint32_t o) {
   qsort(per, rt->nmem, sizeof *per, per_posto);
   for (uint32_t i = 1; i < rt->nmem && !e; i++)
     if (per[i - 1]->f == per[i]->f && per[i - 1]->a + per[i - 1]->ppv * per[i - 1]->voci > per[i]->a)
-      e = VIOLA("le memorie %.100s e %.100s si sovrappongono", per[i - 1]->nome, per[i]->nome);
+      e = VIOLA("le memorie %.300s e %.300s si sovrappongono", per[i - 1]->nome, per[i]->nome);
   free(per);
   return e;
 }
@@ -246,10 +248,10 @@ static int memorie(fnxrt *rt, const struct mappa *m, uint32_t o) {
 static int condizioni(fnxrt *rt, uint32_t o) {
   if (!o) return 0;
   if (X(o).tipo != J_LISTA || X(o).n > 16) return VIOLA("condizioni: serve una lista di 16 nomi al più");
-  for (uint32_t k = json_figlio(D, o); k; k = X(k).segue) {
+  for (uint32_t k = fnx_json_figlio(D, o); k; k = X(k).segue) {
     if (testo(rt, k, "condizioni", &rt->cnd[rt->ncnd])) return -1;
     for (int i = 0; i < rt->ncnd; i++)
-      if (!strcmp(rt->cnd[i], rt->cnd[rt->ncnd])) return VIOLA("condizione %.100s ripetuta", rt->cnd[i]);
+      if (!strcmp(rt->cnd[i], rt->cnd[rt->ncnd])) return VIOLA("condizione %.300s ripetuta", rt->cnd[i]);
     rt->ncnd++;
   }
   return 0;
@@ -273,8 +275,8 @@ static int posto_costanti(fnxrt *rt, struct coni *c, size_t n) {
 /* un intero >= 0 di qualunque lunghezza; g->w sono i suoi bit, almeno 1 */
 static int costante(fnxrt *rt, struct coni *c, uint32_t i, const char *nome, struct arg *g) {
   uint32_t *v, n = 1;
-  if (!i || (X(i).tipo != J_INTERO && X(i).tipo != J_GRANDE)) return VIOLA("derivato %.100s: serve un intero", nome);
-  if (X(i).tipo == J_INTERO ? X(i).v.i < 0 : D->t[X(i).v.testo] == '-') return VIOLA("derivato %.100s: costante negativa", nome);
+  if (!i || (X(i).tipo != J_INTERO && X(i).tipo != J_GRANDE)) return VIOLA("derivato %.300s: serve un intero", nome);
+  if (X(i).tipo == J_INTERO ? X(i).v.i < 0 : D->t[X(i).v.testo] == '-') return VIOLA("derivato %.300s: costante negativa", nome);
   if (posto_costanti(rt, c, X(i).tipo == J_INTERO ? 2 : X(i).n / 9 + 2)) return -1;
   v = rt->costanti + c->ncost;
   if (X(i).tipo == J_INTERO) {
@@ -301,7 +303,7 @@ static int costante(fnxrt *rt, struct coni *c, uint32_t i, const char *nome, str
 }
 /* la costante g, larga w bit: una copia con gli zeri sopra */
 static int allarga(fnxrt *rt, struct coni *c, struct arg *g, uint32_t w, const char *nome) {
-  if (g->w > w) return VIOLA("derivato %.100s: una costante da %u bit dove ne servono %u", nome, g->w, w);
+  if (g->w > w) return VIOLA("derivato %.300s: una costante da %u bit dove ne servono %u", nome, g->w, w);
   if (posto_costanti(rt, c, parole32(w))) return -1;
   memcpy(rt->costanti + c->ncost, rt->costanti + g->off, 4 * (size_t)parole32(g->w));
   *g = (struct arg){1, c->ncost, w};
@@ -314,8 +316,8 @@ static int argomento(fnxrt *rt, struct coni *c, const struct derivato *x, uint32
   const char *nome = rt->reg[x->reg].nome, *t, *s;
   uint32_t a, b, n;
   *k = 0;
-  if (!i || X(i).tipo != J_LISTA || X(i).n != 2) return VIOLA("derivato %.100s: argomento che non è una coppia", nome);
-  a = json_figlio(D, i);
+  if (!i || X(i).tipo != J_LISTA || X(i).n != 2) return VIOLA("derivato %.300s: argomento che non è una coppia", nome);
+  a = fnx_json_figlio(D, i);
   b = X(a).segue;
   if (testo(rt, a, nome, &t)) return -1;
   if (!strcmp(t, "k")) {
@@ -336,10 +338,10 @@ static int argomento(fnxrt *rt, struct coni *c, const struct derivato *x, uint32
     int h;
     if (testo(rt, b, nome, &s)) return -1;
     if ((h = trova(rt, FNXRT_STATO, s)) < 0 || (y = &rt->nomi[h])->tipo == FNXRT_MEMORIA)
-      return VIOLA("derivato %.100s: legge %.100s, che non è un registro", nome, s);
+      return VIOLA("derivato %.300s: legge %.300s, che non è un registro", nome, s);
     *p = y->tipo == FNXRT_PARTE ? (struct prendi){0, c->off, rt->parti[y->i].bit, rt->parti[y->i].w} : (struct prendi){0, c->off, 0, rt->reg[y->i].w};
     r = &rt->reg[y->tipo == FNXRT_PARTE ? rt->parti[y->i].reg : y->i];
-    if (r->derivato && r->cache == SIZE_MAX) return VIOLA("derivato %.100s: legge %.100s, che viene dopo o è lui (ISA §8)", nome, s);
+    if (r->derivato && r->cache == SIZE_MAX) return VIOLA("derivato %.300s: legge %.300s, che viene dopo o è lui (ISA §8)", nome, s);
     if (r->cache == SIZE_MAX) {
       r->cache = rt->ncache;
       rt->ncache += parole32(r->w);
@@ -351,7 +353,7 @@ static int argomento(fnxrt *rt, struct coni *c, const struct derivato *x, uint32
     c->nprendi++;
     return 0;
   }
-  return VIOLA("derivato %.100s: argomento \"%.20s\" sconosciuto", nome, t);
+  return VIOLA("derivato %.300s: argomento \"%.20s\" sconosciuto", nome, t);
 }
 
 /* livello di un cono: uno più del più alto dei derivati che legge */
@@ -371,23 +373,23 @@ static int larghezze(fnxrt *rt, struct coni *c, const struct nodo *z, uint32_t i
   case REGOLA_SPOSTA: vuole[0] = z->w; break;
   case REGOLA_MUX: vuole[0] = 1; vuole[1] = vuole[2] = z->w; break;
   case REGOLA_CONFRONTO: case REGOLA_SEGNO:
-    if (z->w != 1) return VIOLA("derivato %.100s, nodo %u: un confronto ha 1 bit", nome, i);
+    if (z->w != 1) return VIOLA("derivato %.300s, nodo %u: un confronto ha 1 bit", nome, i);
     if (k[0] && k[1]) {
-      if (regola == REGOLA_SEGNO) return VIOLA("derivato %.100s, nodo %u: confronto con segno fra due costanti senza larghezza", nome, i);
+      if (regola == REGOLA_SEGNO) return VIOLA("derivato %.300s, nodo %u: confronto con segno fra due costanti senza larghezza", nome, i);
     } else vuole[0] = vuole[1] = g[k[0] ? 1 : 0].w;
     break;
   case REGOLA_PEZZO:
-    if (!k[0] && (uint64_t)z->i0 + z->w > g[0].w) return VIOLA("derivato %.100s, nodo %u: extract fuori dal valore", nome, i);
+    if (!k[0] && (uint64_t)z->i0 + z->w > g[0].w) return VIOLA("derivato %.300s, nodo %u: extract fuori dal valore", nome, i);
     break;
   case REGOLA_REPL:
-    if (k[0]) return VIOLA("derivato %.100s, nodo %u: repl di una costante senza larghezza", nome, i);
-    if (z->w % g[0].w) return VIOLA("derivato %.100s, nodo %u: repl con una larghezza non multipla", nome, i);
+    if (k[0]) return VIOLA("derivato %.300s, nodo %u: repl di una costante senza larghezza", nome, i);
+    if (z->w % g[0].w) return VIOLA("derivato %.300s, nodo %u: repl con una larghezza non multipla", nome, i);
     break;
   }
   for (uint32_t a = 0; a < z->nargs; a++) {
     if (!vuole[a]) continue;
     if (k[a] ? allarga(rt, c, &g[a], vuole[a], nome) : 0) return -1;
-    if (g[a].w != vuole[a]) return VIOLA("derivato %.100s, nodo %u: %u bit invece di %u", nome, i, g[a].w, vuole[a]);
+    if (g[a].w != vuole[a]) return VIOLA("derivato %.300s, nodo %u: %u bit invece di %u", nome, i, g[a].w, vuole[a]);
   }
   return 0;
 }
@@ -398,39 +400,40 @@ static int un_nodo(fnxrt *rt, struct coni *c, struct derivato *x, uint32_t i, ui
   uint32_t a, w, args, interi, k, somma = 0;
   struct arg *g = &rt->args[c->nargs];
   int regola, kk[3] = {0, 0, 0};
-  if (X(v).tipo != J_LISTA || X(v).n != 4) return VIOLA("derivato %.100s, nodo %u: serve [operazione, larghezza, argomenti, interi]", nome, i);
-  a = json_figlio(D, v);
+  if (X(v).tipo != J_LISTA || X(v).n != 4) return VIOLA("derivato %.300s, nodo %u: serve [operazione, larghezza, argomenti, interi]", nome, i);
+  a = fnx_json_figlio(D, v);
   w = X(a).segue;
   args = X(w).segue;
   interi = X(args).segue;
   if (testo(rt, a, nome, &s) || intero(rt, w, "derivato, larghezza di un nodo", 1, LARGHEZZA_MASSIMA, &z->w)) return -1;
-  if ((z->op = fnx_op_cerca(s)) < 0) return VIOLA("derivato %.100s, nodo %u: operazione %.40s sconosciuta", nome, i, s);
+  if ((z->op = fnx_op_cerca(s)) < 0) return VIOLA("derivato %.300s, nodo %u: operazione %.40s sconosciuta", nome, i, s);
+  if (z->w > LARGHEZZA_NODO) return fnx_errore(rt, FNXRT_ENONADATTO, "derivato %.300s, nodo %u: %u bit, questa libreria ne regge %u", nome, i, z->w, LARGHEZZA_NODO), -1;
   regola = fnx_op_regola(z->op);
   if (X(args).tipo != J_LISTA || X(interi).tipo != J_LISTA || (fnx_op_args(z->op) >= 0 ? X(args).n != (uint32_t)fnx_op_args(z->op) : !X(args).n) ||
-      X(interi).n != (regola == REGOLA_COST || regola == REGOLA_PEZZO)) return VIOLA("derivato %.100s, nodo %u: argomenti di %s sbagliati", nome, i, s);
+      X(interi).n != (regola == REGOLA_COST || regola == REGOLA_PEZZO)) return VIOLA("derivato %.300s, nodo %u: argomenti di %s sbagliati", nome, i, s);
   z->args = c->nargs;
   z->nargs = X(args).n;
   c->nargs += z->nargs;
   if (z->w > c->w) c->w = z->w;
   if (regola == REGOLA_COST) {
     struct arg q;
-    if (costante(rt, c, json_figlio(D, interi), nome, &q) || allarga(rt, c, &q, z->w, nome)) return -1;
+    if (costante(rt, c, fnx_json_figlio(D, interi), nome, &q) || allarga(rt, c, &q, z->w, nome)) return -1;
     z->off = q.off;
     c->nnodi++;
     return 0;
   }
-  if (regola == REGOLA_PEZZO && intero(rt, json_figlio(D, interi), "derivato, extract", 0, UINT32_MAX, &z->i0)) return -1;
-  k = json_figlio(D, args);
+  if (regola == REGOLA_PEZZO && intero(rt, fnx_json_figlio(D, interi), "derivato, extract", 0, UINT32_MAX, &z->i0)) return -1;
+  k = fnx_json_figlio(D, args);
   for (uint32_t q = 0; q < z->nargs; q++, k = X(k).segue) {
     int cost;
     if (argomento(rt, c, x, i, k, &g[q], &cost)) return -1;
     if (regola == REGOLA_CONCAT) {
-      if (cost) return VIOLA("derivato %.100s, nodo %u: concat di una costante senza larghezza", nome, i);
-      if (g[q].w > z->w - somma) return VIOLA("derivato %.100s, nodo %u: concat più largo di %u bit", nome, i, z->w);
+      if (cost) return VIOLA("derivato %.300s, nodo %u: concat di una costante senza larghezza", nome, i);
+      if (g[q].w > z->w - somma) return VIOLA("derivato %.300s, nodo %u: concat più largo di %u bit", nome, i, z->w);
       somma += g[q].w;
     } else kk[q] = cost;
   }
-  if (regola == REGOLA_CONCAT ? somma != z->w : 0) return VIOLA("derivato %.100s, nodo %u: concat di %u bit invece di %u", nome, i, somma, z->w);
+  if (regola == REGOLA_CONCAT ? somma != z->w : 0) return VIOLA("derivato %.300s, nodo %u: concat di %u bit invece di %u", nome, i, somma, z->w);
   if (regola != REGOLA_CONCAT && larghezze(rt, c, z, i, g, kk, nome)) return -1;
   z->off = c->off;
   c->off += parole32(z->w);
@@ -443,18 +446,18 @@ static int un_derivato(fnxrt *rt, struct coni *c, uint32_t v) {
   const char *s, *nome;
   uint32_t nodi, i = 0;
   int k;
-  if (testo(rt, json_cerca(D, v, "registro"), "derivati", &nome) || testo(rt, json_cerca(D, v, "memoria"), "derivati", &s)) return -1;
+  if (testo(rt, fnx_json_cerca(D, v, "registro"), "derivati", &nome) || testo(rt, fnx_json_cerca(D, v, "memoria"), "derivati", &s)) return -1;
   x->reg = rt->nomi[trova(rt, FNXRT_STATO, nome)].i;            /* già controllato */
-  if ((k = trova(rt, FNXRT_STATO, s)) < 0 || rt->nomi[k].tipo != FNXRT_MEMORIA) return VIOLA("derivato %.100s: %.100s non è una memoria", nome, s);
+  if ((k = trova(rt, FNXRT_STATO, s)) < 0 || rt->nomi[k].tipo != FNXRT_MEMORIA) return VIOLA("derivato %.300s: %.300s non è una memoria", nome, s);
   x->mem = rt->nomi[k].i;
-  if (rt->mem[x->mem].w != rt->reg[x->reg].w) return VIOLA("derivato %.100s: ha %u bit e la memoria %u", nome, rt->reg[x->reg].w, rt->mem[x->mem].w);
+  if (rt->mem[x->mem].w != rt->reg[x->reg].w) return VIOLA("derivato %.300s: ha %u bit e la memoria %u", nome, rt->reg[x->reg].w, rt->mem[x->mem].w);
   if (cerca_tipo(rt, v, nome, "nodi", J_LISTA, &nodi)) return -1;
   x->nodi = c->nnodi;
   x->prendi = c->nprendi;
   c->off = 0;
-  for (uint32_t z = json_figlio(D, nodi); z; z = X(z).segue)
+  for (uint32_t z = fnx_json_figlio(D, nodi); z; z = X(z).segue)
     if (un_nodo(rt, c, x, i++, z)) return -1;
-  if (argomento(rt, c, x, i, json_cerca(D, v, "indirizzo"), &x->ind, &k)) return -1;
+  if (argomento(rt, c, x, i, fnx_json_cerca(D, v, "indirizzo"), &x->ind, &k)) return -1;
   x->nnodi = c->nnodi - x->nodi;
   x->nprendi = c->nprendi - x->prendi;
   if (c->off > rt->nconti) rt->nconti = c->off;
@@ -471,18 +474,18 @@ static int derivati(fnxrt *rt, uint32_t o) {
   if (!o) return 0;
   if (X(o).tipo != J_LISTA) return VIOLA("derivati: serve una lista");
   if (!(nder = X(o).n)) return 0;
-  for (uint32_t v = json_figlio(D, o); v; v = X(v).segue) {     /* segna i derivati e conta lo spazio per nodi e argomenti */
-    uint32_t nodi = json_cerca(D, v, "nodi");
+  for (uint32_t v = fnx_json_figlio(D, o); v; v = X(v).segue) {     /* segna i derivati e conta lo spazio per nodi e argomenti */
+    uint32_t nodi = fnx_json_cerca(D, v, "nodi");
     const char *s;
     int h;
-    if (testo(rt, json_cerca(D, v, "registro"), "derivati", &s)) return -1;
-    if ((h = trova(rt, FNXRT_STATO, s)) < 0 || rt->nomi[h].tipo != FNXRT_REGISTRO) return VIOLA("derivato %.100s: non è un registro", s);
-    if (rt->reg[rt->nomi[h].i].derivato) return VIOLA("derivato %.100s ripetuto", s);
+    if (testo(rt, fnx_json_cerca(D, v, "registro"), "derivati", &s)) return -1;
+    if ((h = trova(rt, FNXRT_STATO, s)) < 0 || rt->nomi[h].tipo != FNXRT_REGISTRO) return VIOLA("derivato %.300s: non è un registro", s);
+    if (rt->reg[rt->nomi[h].i].derivato) return VIOLA("derivato %.300s ripetuto", s);
     rt->reg[rt->nomi[h].i].derivato = 1;
     nmem += rt->reg[rt->nomi[h].i].np;
     nargs++;                                    /* l'indirizzo */
-    for (uint32_t z = nodi ? json_figlio(D, nodi) : 0; z; z = X(z).segue, nnodi++)
-      for (uint32_t a = json_figlio(D, z); a; a = X(a).segue)
+    for (uint32_t z = nodi ? fnx_json_figlio(D, nodi) : 0; z; z = X(z).segue, nnodi++)
+      for (uint32_t a = fnx_json_figlio(D, z); a; a = X(a).segue)
         if (X(a).tipo == J_LISTA) nargs += X(a).n;
   }
   rt->der = calloc(nder, sizeof *rt->der);
@@ -490,10 +493,10 @@ static int derivati(fnxrt *rt, uint32_t o) {
   rt->nodi = calloc(nnodi + 1, sizeof *rt->nodi);
   rt->args = calloc(nargs, sizeof *rt->args);
   rt->prendi = calloc(nargs, sizeof *rt->prendi);
-  rt->letti = calloc((size_t)rt->nreg + 1, sizeof *rt->letti);
+  rt->letti = calloc(rt->nreg, sizeof *rt->letti);
   rt->lmem.x = calloc(nmem, sizeof *rt->lmem.x);
   if (!rt->der || !rt->ord || !rt->nodi || !rt->args || !rt->prendi || !rt->letti || !rt->lmem.x) return fnx_memoria(rt), -1;
-  for (uint32_t v = json_figlio(D, o); v; v = X(v).segue)
+  for (uint32_t v = fnx_json_figlio(D, o); v; v = X(v).segue)
     if (un_derivato(rt, &c, v)) return -1;
   rt->cache = malloc(4 * (rt->ncache + 1));
   rt->conti = malloc(4 * (rt->nconti + fnx_op_lavoro(c.w) + 1));
@@ -515,7 +518,7 @@ static int derivati(fnxrt *rt, uint32_t o) {
 }
 
 /* ---- apertura ---- */
-/* tutto un file, con uno zero in fondo */
+/* tutto un file. Il primo byte si prova a leggere subito: di una cartella ftell dà una lunghezza senza senso */
 static int leggi_file(fnxrt *rt, const char *programma, const char *coda, char **t, size_t *n) {
   size_t m = strlen(programma) + strlen(coda) + 1;
   char *nome = malloc(m);
@@ -524,12 +527,11 @@ static int leggi_file(fnxrt *rt, const char *programma, const char *coda, char *
   int e = FNXRT_OK;
   if (!nome) return fnx_memoria(rt);
   snprintf(nome, m, "%s%s", programma, coda);
-  if (!(f = fopen(nome, "rb")) || fseek(f, 0, SEEK_END) || (lungo = ftell(f)) < 0 || fseek(f, 0, SEEK_SET))
+  if (!(f = fopen(nome, "rb")) || fseek(f, 0, SEEK_END) || (lungo = ftell(f)) < 0 || fseek(f, 0, SEEK_SET) || (lungo && fgetc(f) == EOF) || fseek(f, 0, SEEK_SET))
     e = fnx_errore(rt, FNXRT_EFILE, "%.400s: non si legge", nome);
   else if (!(*t = malloc((size_t)lungo + 1))) e = fnx_memoria(rt);
   else {
     *n = (size_t)lungo;
-    (*t)[*n] = 0;
     if (fread(*t, 1, *n, f) != *n) e = fnx_errore(rt, FNXRT_EFILE, "%.400s: non si legge fino in fondo", nome);
   }
   if (f) fclose(f);
@@ -540,7 +542,7 @@ static int leggi_file(fnxrt *rt, const char *programma, const char *coda, char *
 /* i core, e i programmi uno dopo l'altro nel file binario (ISA §8) */
 static int core(fnxrt *rt, struct mappa *m, uint32_t o, size_t nistr) {
   size_t atteso = 0;
-  for (uint32_t k = json_figlio(D, o); k; k = X(k).segue) {
+  for (uint32_t k = fnx_json_figlio(D, o); k; k = X(k).segue) {
     uint32_t f, c, i, n;
     if (campo(rt, k, "core", "fpga", 0, (int64_t)m->F - 1, &f) || campo(rt, k, "core", "core", 0, (int64_t)m->core - 1, &c) ||
         campo(rt, k, "core", "inizio", 0, UINT32_MAX, &i) || campo(rt, k, "core", "lunghezza", 0, UINT32_MAX, &n)) return -1;
@@ -555,7 +557,7 @@ static int core(fnxrt *rt, struct mappa *m, uint32_t o, size_t nistr) {
 
 static int documento(fnxrt *rt, struct mappa *m, size_t nistr) {
   static const char *const obbligo[] = {"registri", "uscite", "memorie", "ingressi"};
-  uint32_t v, nx, ny, k, o[4], p = json_cerca(D, 0, "pacchi"), lista;
+  uint32_t v, nx, ny, k, o[4], p = fnx_json_cerca(D, 0, "pacchi"), lista;
   size_t nposti = 0, mt = 16, ms = 16;
   if (X(0).tipo != J_OGGETTO) return VIOLA("il documento non è un oggetto");
   if (campo(rt, 0, "programma", "isa", 0, INT32_MAX, &v)) return -1;
@@ -588,14 +590,14 @@ static int documento(fnxrt *rt, struct mappa *m, size_t nistr) {
   rt->mtab = mt;
   m->stato.m = ms;
   return registri(rt, m, o[0]) || parti(rt, p) || uscite(rt, m, o[1]) || memorie(rt, m, o[2]) || ingressi(rt, o[3]) ||
-         condizioni(rt, json_cerca(D, 0, "condizioni")) || derivati(rt, json_cerca(D, 0, "derivati")) ? -1 : 0;
+         condizioni(rt, fnx_json_cerca(D, 0, "condizioni")) || derivati(rt, fnx_json_cerca(D, 0, "derivati")) ? -1 : 0;
 }
 
 static int apri(fnxrt *rt, const char *programma) {
   struct mappa m = {0};
   struct sha256 h;
   uint8_t bin[32];
-  char *t = NULL, testo_err[FNX_TESTO] = "", esa[65];
+  char *t = NULL, testo_err[FNX_TESTO + 1] = "", esa[65];
   const char *s;
   size_t n, nbin;
   uint32_t i;
@@ -614,17 +616,17 @@ static int apri(fnxrt *rt, const char *programma) {
     for (int b = 7; b >= 0; b--) w = w << 8 | (uint8_t)t[8 * k + (size_t)b];
     rt->istr[k] = w;
   }
-  sha256_inizia(&h);
-  sha256_aggiungi(&h, t, nbin);
-  sha256_finisci(&h, bin);
+  fnx_sha256_inizia(&h);
+  fnx_sha256_aggiungi(&h, t, nbin);
+  fnx_sha256_finisci(&h, bin);
   free(t);
-  sha256_inizia(&h);                            /* l'impronta del programma: il JSON ha dentro lo sha256 del binario */
-  sha256_aggiungi(&h, rt->json, n);
-  sha256_finisci(&h, rt->impronta);
-  if ((e = json_leggi(D, rt->json, n, testo_err, sizeof testo_err)))
+  fnx_sha256_inizia(&h);                            /* l'impronta del programma: il JSON ha dentro lo sha256 del binario */
+  fnx_sha256_aggiungi(&h, rt->json, n);
+  fnx_sha256_finisci(&h, rt->impronta);
+  if ((e = fnx_json_leggi(D, rt->json, n, testo_err, sizeof testo_err)))
     return e == 2 ? fnx_memoria(rt) : fnx_errore(rt, FNXRT_EPROGRAMMA, "%s", testo_err);
   for (i = 0; i < 32; i++) snprintf(esa + 2 * i, 3, "%02x", bin[i]);
-  if (nbin % 8 || !(i = json_cerca(D, 0, "bin_sha256")) || testo(rt, i, "bin_sha256", &s) || strcmp(s, esa))
+  if (nbin % 8 || !(i = fnx_json_cerca(D, 0, "bin_sha256")) || testo(rt, i, "bin_sha256", &s) || strcmp(s, esa))
     return fnx_errore(rt, FNXRT_EPROGRAMMA, "il file binario non è quello scritto con questo JSON (bin_sha256)");
   e = documento(rt, &m, nbin / 8) ? 1 : 0;
   free(m.ce);
@@ -637,12 +639,12 @@ static int apri(fnxrt *rt, const char *programma) {
   }
   s = rt->s.avvisi ? rt->s.avvisi(rt->s.x) : NULL;
   rt->avvisi = malloc((s ? strlen(s) : 0) + 1);
+  if (rt->avvisi) strcpy(rt->avvisi, s ? s : "");
   rt->gruppo = malloc(4 * NEL_GRUPPO);
   rt->toccato = calloc((size_t)rt->nreg + 1, sizeof *rt->toccato);
   rt->fermi = calloc(rt->nbing + 1, sizeof *rt->fermi);
   rt->ultimo = calloc(rt->nbing + 1, sizeof *rt->ultimo);
   if (!rt->avvisi || !rt->gruppo || !rt->toccato || !rt->fermi || !rt->ultimo) return fnx_memoria(rt);
-  strcpy(rt->avvisi, s ? s : "");
   return 0;
 }
 
@@ -661,7 +663,7 @@ int fnxrt_apri(fnxrt **out, const char *programma, const fnx_strada *strada) {
 
 void fnxrt_chiudi(fnxrt *rt) {
   if (!rt || rt->dentro) return;
-  json_libera(&rt->doc);
+  fnx_json_libera(&rt->doc);
   free(rt->json); free(rt->avvisi); free(rt->istr);
   free(rt->reg); free(rt->parti); free(rt->mem); free(rt->usc); free(rt->ing); free(rt->posti); free(rt->nomi); free(rt->tab);
   free(rt->der); free(rt->ord); free(rt->nodi); free(rt->args); free(rt->prendi); free(rt->costanti); free(rt->conti); free(rt->cache);
