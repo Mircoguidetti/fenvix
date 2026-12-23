@@ -1,0 +1,39 @@
+{
+ "nome": "k340-N8-s2",
+ "N": 8,
+ "k": 340,
+ "seme": 2,
+ "F": 1,
+ "NX": 19,
+ "NY": 18,
+ "W": 32768,
+ "vcpl": 3401,
+ "vcpl_fpga": [
+  3401
+ ],
+ "secondi": 77.7,
+ "memorie": 161,
+ "core_con_memoria_fpga": [
+  42
+ ],
+ "parole_memoria_max": 32768,
+ "istruzioni": 229252,
+ "parole_programma_max": 961,
+ "lld_lst": 2045,
+ "lld_lst_max": 126,
+ "send": 7887,
+ "parole_programma_max_mem": 810,
+ "registri_max": 612,
+ "pipeline_max": 610,
+ "rete_max": 69,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  7771
+ ],
+ "vcpl_fpga_prima_dello_spostamento": [
+  3456
+ ],
+ "spostate": [],
+ "sha_fnx": "028ab908a756c89e"
+}

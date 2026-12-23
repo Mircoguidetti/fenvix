@@ -89,6 +89,7 @@ def numeri(conf, doc, prog, infos, secondi):
                lld_lst=sum(n['LLD'] + n['LST'] for n in per_core.values()),
                lld_lst_max=max((n['LLD'] + n['LST'] for n in per_core.values()), default=0),
                send=sum(n['SEND'] for n in per_core.values()),
+               xsend_max=max(n['XSEND'] for n in per_core.values()), core_usati=len(per_core),
                parole_programma_max_mem=max((len(prog[pc]) for pc in usa_mem), default=0),
                registri_max=max(max(i['registri'].values()) for i in infos if i),
                pipeline_max=max(a for i in infos if i for a, _b in i['parti'].values()),

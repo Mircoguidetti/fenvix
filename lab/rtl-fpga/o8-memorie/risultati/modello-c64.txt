@@ -1,0 +1,7 @@
+k256-N2-s1: corri: 300 Vcycle in 38.045 s (7.9 Vcycle/s), VCPL 2979, 2048 core, 2211899 istruzioni per Vcycle
+k256-N4-s1: corri: 300 Vcycle in 37.023 s (8.1 Vcycle/s), VCPL 2958, 2048 core, 2211914 istruzioni per Vcycle
+k256-N8-s1: corri: 300 Vcycle in 46.982 s (6.4 Vcycle/s), VCPL 2942, 2048 core, 2214092 istruzioni per Vcycle
+k126-N4-s1: corri: 300 Vcycle in 33.148 s (9.1 Vcycle/s), VCPL 5097, 1017 core, 2174360 istruzioni per Vcycle
+k151-N8-s1: corri: 300 Vcycle in 36.863 s (8.1 Vcycle/s), VCPL 4309, 1208 core, 2188112 istruzioni per Vcycle
+5 programmi, 300 cicli: stato uguale all'interprete a ogni ciclo, hash finale 2b2474832407b648
+uscita 0
