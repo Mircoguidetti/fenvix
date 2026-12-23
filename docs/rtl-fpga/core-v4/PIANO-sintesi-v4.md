@@ -122,13 +122,13 @@ Nel dubbio un percorso conta "solo v4", cioè contro la v4: per esempio la B avr
 - **Incerto anche se la regola passa ma i pezzi di oggi, dentro la v4, vanno meno del 95 % di 112,9 MHz**, che hanno già fatto da soli: la proposta è guardare perché, prima di decidere.
 - **I casi incerti li decide Claude con gstack**, con i numeri davanti; a Mirco si dice cosa si è deciso e perché. Prima li decideva Mirco: è cambiato con il controllo del piano del 23/12 (decisione 3, RIPORTATO dal coordinatore). In un caso
   incerto la proposta è sempre di restare sulla v4, la strada che Mirco ha già scelto; si passa alla B solo con "sotto".
-- **Cosa si fa,** in ogni caso e a ogni sintesi. Il tentativo unico si conta dalla prima sintesi andata male, cioè "sotto" o non riuscita (non ci sta, non si collega tutto, oltre 16 ore): se la prima dice "v4" e si corregge solo la porta dell'host, resta intero. La tabella la stampa `regola.py --tabella`, e `regola.py --prova` controlla che sia
-  uguale a questa e che ogni caso abbia un passo solo. L'eccezione (host più lento dopo la correzione) è *decisa da Claude, da rivedere*: costa al più una sintesi in più, dentro le 5 e solo se Mirco dice sì.
+- **Cosa si fa** dopo ogni sintesi di questa prova a 64 core. Per quella di lr10 non vale: lì c'è `CONFRONTO-D4.md` §5 punto 4. Il tentativo unico si conta dalla prima sintesi andata male, cioè "sotto" o non riuscita (non ci sta, non si collega tutto, oltre 16 ore): se la prima dice "v4" e si corregge solo la porta dell'host, resta intero. La tabella la stampa `regola.py --tabella`, e `regola.py --prova` controlla che sia
+  uguale a questa e che ogni caso abbia un passo solo; l'ultima riga copre tutto quello che non è previsto. L'eccezione (host più lento dopo la correzione) è *decisa da Claude, da rivedere*: costa al più una sintesi in più, dentro le 5 e solo se Mirco dice sì.
 
 | Risposta | Il più lento di tutti è la porta dell'host? | Sintesi fatte dopo la prima andata male, contando questa | Cosa si fa |
 | --- | --- | --- | --- |
 | V4 | no | qualsiasi | si tiene il core v4 |
-| V4 | sì | qualsiasi | si tiene il core v4 e si corregge la porta dell'host. Nessuna sintesi in più: il conto si rifà con la prossima già in programma |
+| V4 | sì | qualsiasi | si tiene il core v4 e si corregge la porta dell'host. Nessuna sintesi in più: la porta si riguarda nella prossima già in programma |
 | INCERTO | no | qualsiasi | non si passa alla B: decide Claude con gstack, con la proposta del programma |
 | INCERTO | sì | qualsiasi | non si passa alla B: decide Claude con gstack, con la proposta del programma, e si corregge anche la porta dell'host |
 | SOTTO | no | 0 | si corregge il pezzo peggiore solo v4 (1-2 giorni) e si rifà la sintesi |
@@ -139,6 +139,8 @@ Nel dubbio un percorso conta "solo v4", cioè contro la v4: per esempio la B avr
 | NON RIESCE | sì o no | 0 | si corregge il punto che l'ha fermata (1-2 giorni) e si rifà la sintesi |
 | NON RIESCE | sì o no | 1 | strada B |
 | NON RIESCE | sì o no | 2 o più | strada B |
+| SENZA NUMERI | sì o no | qualsiasi | si corregge quello che è andato storto e si rilancia, con un sì di Mirco. Non conta come tentativo |
+| un caso che qui non c'è | sì o no | qualsiasi | non si paga niente e non si cambia strada: decide Claude con gstack, e una sintesi in più la lancia solo Mirco |
 
 - **Il secondo numero è 140 MHz** (`PIANO-v4.md` passo 5): quello che serve per 3 volte Verilator con i numeri di oggi. Si confronta con il clock vero di questa v4, il più basso di S, oggi, scambio e host. Se la regola passa ma il clock è sotto
   140, si resta sulla v4 e si corregge il punto lento prima del resto del circuito (0 €). Con il compilatore finito la soglia si rifà: (VCPL + 707) / 29,6 MHz (`CONFRONTO-D4.md` §5): prima si rifà quel conto.
@@ -199,7 +201,7 @@ tabelle arriva a 1,21 con 0,4 ns: non conta per la scelta (§4) e si corregge co
 | **Totale** | **2,75** | in D4 erano 3: il ponte quasi uguale toglie un quarto di giorno |
 
 **Se va male:**
-- *Vivado non legge il codice:* la corsa finisce in meno di un'ora, ma la macchina resta accesa finché non si lancia `raccogli.sh`: al controllo delle 2 ore sono circa 2 €. Si corregge e si rilancia. Prima lo leggono Verilator e Yosys, quindi è poco probabile.
+- *Vivado non legge il codice:* la corsa finisce in meno di un'ora, ma la macchina resta accesa finché non si lancia `raccogli.sh`: al controllo delle 2 ore sono circa 2 €. Si corregge e si rilancia, con un sì di Mirco ("senza numeri" in §4: non conta come tentativo). Prima lo leggono Verilator e Yosys, quindi è poco probabile.
 - *La v4 sta sotto il 95 %, non ci sta o supera le 16 ore:* un tentativo solo sul pezzo indicato dai rapporti (altri registri con DP e DT, o la logica di quel pezzo), poi la strada B (`CONFRONTO-D4.md` §5). L'unica eccezione è nella tabella di §4.
 - *Il pezzo peggiore è nella porta dell'host* (adesso ha sei registri): si corregge con un altro registro, uguale per tutte le strade, e vale la tabella di §4.
 - *Il pezzo peggiore è raccolta o consegna:* si corregge, servirebbe anche alla B; se nasconde una S lenta (conto severo sotto il 95 %) è il caso "incerto" di §4.
