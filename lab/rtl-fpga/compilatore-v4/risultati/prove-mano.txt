@@ -1,5 +1,5 @@
 P2, caso a mano: {'uguali': 6}
 processo ucciso: il processo di 1 è morto (codice -9): di solito è finita la memoria
 P2, chip che stanno solo con un rimedio: {'a: sta con i SEND ritardati': 1, 'a: senza ritardi non sta': 1, 'b: stanno': 4}
-P2, ai limiti del core: {'rifiutati con il motivo': 3, "lungo: FPGA 0: nessun candidato sta nei limiti: [(1, 2, 'ErroreCompila: programmi oltre 4096 parole: {0: 8403}')]": 0, "memorie: FPGA 0: nessun candidato sta nei limiti: [(1, 2, 'ErroreDividi: le memorie (40000 parole) non stanno in 1 core da 32768 parole')]": 0, 'al limite, compilato': 1}
+P2, ai limiti del core: {'rifiutati con il motivo di ogni seme': 5, 'al limite, compilati e uguali': 6, 'posti fissi giusti': 45, 'posti sul toro meglio del caso': 2, 'istruzioni senza legami in parti uguali': 3, 'ultima porta chiusa': 9, 'ingresso x:a con una FPGA': 1, 'nome riservato rifiutato': 1, 'programma proprio al limite': 2, 'memoria proprio al limite': 4, 'divisione sbagliata rifiutata': 2, 'parametri sbagliati rifiutati': 16}
 TUTTO BENE
