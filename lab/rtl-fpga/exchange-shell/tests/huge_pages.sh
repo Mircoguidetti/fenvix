@@ -37,7 +37,7 @@ run_all() {                                                    # run_all <folder
   sudo rm "$rings/ring-1"
   sudo bash -c 'echo 2 > /sys/kernel/mm/hugepages/hugepages-2048kB/nr_hugepages'
   check "the pages are finished: an error, not a crash" sudo "$out/test" "$out" "$rings" fails "no free huge page"
-  sudo rm -f "$rings"/ring-*
+  sudo rm -f "$rings/ring-0" "$rings/ring-1" "$rings/ring-host"                 # by name: this user cannot list the directory
   sudo bash -c 'echo 12 > /sys/kernel/mm/hugepages/hugepages-2048kB/nr_hugepages'
   sudo chmod 777 "$rings"; mkdir "$out/user"; sudo chown nobody "$out/user"
   # the runner's homes are closed to others: a copy of the program where nobody can read it
