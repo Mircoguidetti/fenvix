@@ -52,6 +52,9 @@ queste memorie riempiono quasi tutto (nel caso trovato, il 98 %), il compilatore
 | `esegui_grande.py` | lo stesso confronto contro il chip di partenza, con modello e interprete uno dopo l'altro, per i chip troppo grandi per l'interprete di serie (lr10 intero) |
 | `rocket_piccolo.py` | il Rocket piccolo della fase 1 in FNX-IR, per P3 |
 | `prove.py` | prove automatiche: circuiti a caso, confronto con la fase 2, stato morto, guasti |
+| `coverage_check.py` | prova che le prove bastano: regole del piano, errori del controllo, righe del codice cambiate a macchina (sotto) |
+| `rules.txt` | tutto il §3 del piano a pezzi, ognuno con i guasti che lo rompono o il motivo per cui non è una regola |
+| `mutants.txt` | i cambiamenti del codice che nessuna prova vede, ognuno con il motivo per cui non è un errore |
 | `confronto_passi.py` | due passi contro uno, dal rapporto di una compilazione con `--anche-un-passo` |
 | `misura_c64.py` | il Rocket a 64 core del confronto (contatori impacchettati, divisione di A2) |
 
@@ -61,3 +64,13 @@ Tutto il resto (`fase1`, `fase2/compilatore`, `fase3/modello`, `quota-scambio`, 
 `python prove.py` (circa 7 minuti con 4 processi) le fa tutte; `caso`, `uguale`, `mano`, `divisione`, `riparto`, `disco`, `comando`, `morti` o `guasti` una
 sola. `disco` confronta la strada della riga di comando con quella in memoria; `comando` usa la riga di comando vera, controlla ogni
 opzione e uccide il processo a metà.
+
+`python coverage_check.py` prova che `prove.py` basta. Esce con un errore se qualcosa manca.
+
+| Parte | Che cosa fa fallire | Tempo (4 processi) |
+| --- | --- | --- |
+| `rules` | una frase del §3 cambiata o nuova, una regola senza un guasto in `prove.py`, un guasto che nessuna regola nomina | un attimo |
+| `errors` | un errore di `controlla4.py` che non esce mai; un programma rovinato che il controllo accetta e il modello della ISA no | un quarto di minuto |
+| `mutants` | una condizione, un confine, una costante, un segno o una chiamata che si può cambiare senza che una prova se ne accorga, se non è in `mutants.txt` con il motivo | circa un'ora; `--modules registri4` ne prova uno solo |
+
+Chi cambia il §3 del piano aggiorna `rules.txt`; chi cambia il codice rilancia `mutants` sul modulo cambiato.

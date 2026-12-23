@@ -30,10 +30,12 @@ import compila_fpga as CF  # noqa: E402
 import dividi_fpga as DF  # noqa: E402
 import dividi as D  # noqa: E402
 import o8  # noqa: E402
+import ridividi as RD  # noqa: E402
 import calendario as CAL  # noqa: E402
 from test_anticipa import circuito  # noqa: E402
 import compila4 as C  # noqa: E402
 import controlla4  # noqa: E402
+from legalizza import CAMPI_REG  # noqa: E402
 import dividi4  # noqa: E402
 import documento  # noqa: E402
 import fronte  # noqa: E402
@@ -164,10 +166,29 @@ def caso_uno(s, sposta=None):
     o.sposta = o.sposta if sposta is None else sposta
     conta, sistema, scegli, tempi_ = collections.Counter(), registri4.sistema, registri4.scegli, tempi.tempi
     non_stavano = set()                                       # i core che in questa FPGA e in questo candidato non stavano
+    moved, rebalance = [0], registri4._riparti                # instructions moved by the rebalances of this candidate
+    choices = [0]                                             # how many times registers were assigned: once, plus once per round of fixes
 
     def guarda(*a, **q):
         non_stavano.clear()
-        r = sistema(*a, **q)
+        choices[0] = moved[0] = 0
+        reason = ''
+        try:
+            r = sistema(*a, **q)
+        except registri4.ErroreParti as e:
+            reason = str(e)
+            raise
+        finally:                                              # §3.6: at most 8 rounds, and giving up because of rounds only after all of them
+            conta['schedules with 8 rounds'] += choices[0] == 9
+            if choices[0] > 9 or ('giri' in reason and choices[0] != 9):
+                conta['SBAGLIATO'] += 1
+                conta[f'seed {s}: {choices[0] - 1} rounds of fixes'] += 1
+        if r[2]['spostate'] != moved[0]:
+            conta['SBAGLIATO'] += 1
+            conta[f'seed {s}: {r[2]["spostate"]} moved instructions reported, {moved[0]} moved'] += 1
+        if r[2]['giri'] != choices[0] - 1 or (choices[0] == 1 and (r[2]['ritardi'] or r[2]['spostate'])):
+            conta['SBAGLIATO'] += 1
+            conta[f'seed {s}: {r[2]["giri"]} rounds of fixes reported, {choices[0] - 1} done'] += 1
         conta['core con costanti anche nella rete'] += sum(v[0] + v[2] > o.R - o.Rn for v in r[0].parti.values())
         for male in guarda_registri(r[0], r[2], o.R, o.Rn):
             conta['SBAGLIATO'] += 1
@@ -175,6 +196,7 @@ def caso_uno(s, sposta=None):
         return r
 
     def fuori(P, W, R, Rn):                                   # un core sta se e solo se sta nei tre limiti, anche pieno fino all'ultimo
+        choices[0] += 1
         r = scegli(P, W, R, Rn)
         non_stavano.update(r)
         conta['core pieni fino all\'ultimo registro'] += sum(sum(v) == R or v[1] == Rn for c, v in P.parti.items() if c not in r)
@@ -191,6 +213,11 @@ def caso_uno(s, sposta=None):
                 conta['SBAGLIATO'] += 1
                 conta[f'seme {s}: ritardato un nodo che non è un SEND verso un core che non sta'] += 1
         return tempi_(P, NX, NY, L, testa)
+    def counted(*a):
+        r = rebalance(*a)
+        moved[0] += r[1]
+        return r
+    registri4._riparti = counted
     registri4.sistema, registri4.scegli, tempi.tempi = guarda, fuori, ritardi
     try:
         doc, prog, info = C.compila(f, F, o, **kw)
@@ -199,8 +226,9 @@ def caso_uno(s, sposta=None):
     except C.ErroreCompila4 as e:
         if not motivo(e):
             return collections.Counter({'SBAGLIATO': 1, f'seme {s}: {str(e)[:200]}': 1})
-        return collections.Counter({motivo(e): 1})
+        return collections.Counter({motivo(e): 1}) + conta
     finally:
+        registri4._riparti = rebalance
         registri4.sistema, registri4.scegli, tempi.tempi = sistema, scegli, tempi_
     e = esegui(f, doc, prog, 20, s, python=s % 4 == 0, tolti=info['tolti'])
     if not e and F > 1 and s % 4 == 1:                        # come P8: ogni FPGA da sola contro il suo pezzo, con le parole che arrivano a caso
@@ -310,20 +338,21 @@ def sequenza(prog):
 
 
 def uguale_uno(s):
-    """P1: con le opzioni spente le stesse istruzioni agli stessi cicli del compilatore della fase 2."""
+    """P1: con le opzioni spente le stesse istruzioni agli stessi cicli del compilatore della fase 2. With F > 1, every other seed
+    partitions the FPGAs with the default (KaHyPar), the rest at random."""
     r = random.Random(s)
     f = circuito(r)
     F, L = r.choice([1, 1, 2, 3, 4]), r.choice([3, 14])
     k, NX, NY = r.choice([(1, 1, 1), (2, 2, 1), (4, 2, 2), (6, 3, 2), (9, 3, 3), (12, 4, 3)])
-    div = lambda g: DF.dividi_fpga(g, F, a_caso=random.Random(s))
+    div = (lambda g: DF.dividi_fpga(g, F, a_caso=random.Random(s))) if F > 1 and s % 2 else None
     o = C.Opzioni(NX, NY, 1, (1,), (1,), L, tieni_parole=True)
-    d1, p1, _i = CF.compila_fpga(f, F, k=k, L=L, divisione=div if F > 1 else None, sposta=False, tab=TAB)
-    d2, p2, info = C.compila(f, F, o, True, divisione=div if F > 1 else None)
+    d1, p1, _i = CF.compila_fpga(f, F, k=k, L=L, divisione=div, sposta=False, tab=TAB)
+    d2, p2, info = C.compila(f, F, o, True, divisione=div)
     if any(x and x['giri'] for x in info['scelti']):
         return collections.Counter({'con un rimedio, non confrontati': 1})
     if d1['vcpl'] != d2['vcpl'] or sequenza(p1) != sequenza(p2):
         return collections.Counter({'SBAGLIATO': 1, f'seme {s}: diverso dalla fase 2 (F {F}, k {k}, L {L})': 1})
-    return collections.Counter({'uguali': 1, f'uguali con {"F = 1" if F == 1 else "F > 1"}': 1})
+    return collections.Counter({'uguali': 1, 'uguali con F = 1' if F == 1 else 'uguali con F > 1, ' + ('random partition' if div else 'default partition'): 1})
 
 
 def a_mano():
@@ -389,8 +418,29 @@ def divisione_uno(s):
     urgente = {}
     for k in range(len(W.istr) - 1, -1, -1):
         urgente[k] = W.istr[k]['rd'] in capo or any(urgente[u] for u in chi_usa[k])
-    div = {(p, seme): dividi4.dividi(W, q.esporta, NX, NY, 1, seme, p) for p in (1, 2) for seme in (1, 2)}
+    g, received, real_partition = D.Grafo(W), [], RD._parti
+    RD._parti = lambda weights, nets, k, *a: received.append((sorted(weights), collections.Counter(len(set(x)) for x in nets), k)) or real_partition(weights, nets, k, *a)
+    try:
+        div = {(p, seme): dividi4.dividi(W, q.esporta, NX, NY, 1, seme, p) for p in (1, 2) for seme in (1, 2)}
+        calls = len(received)
+        few = len({g.vertice[k] for k, u in urgente.items() if u and k in g.vertice})
+        dividi4.dividi(W, q.esporta, few, 1, 1, 1, 2)
+    finally:
+        RD._parti = real_partition
     tot = sum(1 for k, u in urgente.items() if u and W.istr[k]['nome'] != 'SET')
+    # what KaHyPar receives: first only the urgent work with all its nets, then everything
+    weight = collections.Counter(g.vertice[k] for k, u in urgente.items() if u and k in g.vertice)
+    nets = collections.Counter(len({x for x in pin if x in weight}) for _v, pin, _s in g.archi)
+    del nets[0], nets[1]                                      # a single vertex is not a net
+    first = sorted(weight.values()), nets, NX * NY
+    second = sorted(g.pesi), collections.Counter(len(set(pin)) for _v, pin, _s in g.archi), NX * NY
+    if [(a, collections.Counter({n: v for n, v in b.items() if n > 1}), k) if i % 2 == 0 else (a, b, k) for i, (a, b, k) in enumerate(received[:calls])] != [first, second] * 2:
+        conta['SBAGLIATO'] += 1
+        conta[f'seed {s}: KaHyPar does not receive the urgent work and then everything'] += 1
+    # §3.4, small cases: with as many cores as urgent vertices the first step is done by hand and KaHyPar only runs the second one
+    ok = 1 < few < len(g.pesi) and received[calls:] == [(*second[:2], few)]
+    conta['urgent work placed by hand' if ok else 'SBAGLIATO'] += 1
+    conta[f'seed {s}: {few} urgent vertices on {few} cores, KaHyPar runs {len(received) - calls} times'] += not ok
     tetto = 1.03 * -(-tot // (NX * NY))                       # il limite di KaHyPar con epsilon 3 %
     for (p, seme), d in div.items():
         carico = collections.Counter(d.core[k] for k, u in urgente.items() if u and k in d.core)
@@ -401,6 +451,16 @@ def divisione_uno(s):
             conta['SBAGLIATO'] += 1
             conta[f'seme {s}: core usati {sorted(set(d.core.values()))}'] += 1
         conta['un passo solo: urgenti non in parti uguali'] += p == 1 and max(carico.values()) > tetto
+    for NX, NY in ((4, 2), (3, 3)):                           # §3.4, N 1: `dividi._posti` up to 8 cores included, then the local search (with 8
+        used, real = [], (D._posti, o8.posti)                 # cores phase 2 builds a 3 x 3 torus with an empty slot, so P1 cannot check this)
+        D._posti, o8.posti = lambda *a: used.append('exhaustive') or real[0](*a), lambda *a: used.append('search') or real[1](*a)
+        try:
+            dividi4.dividi(W, q.esporta, NX, NY, 1, 1, 2)
+        finally:
+            D._posti, o8.posti = real
+        ok = used == ['exhaustive' if NX * NY <= 8 else 'search']
+        conta['placement with 8 and 9 cores' if ok else 'SBAGLIATO'] += 1
+        conta[f'seed {s}: placement on the {NX} x {NY} torus with {used}'] += not ok
     conta['due passi: urgenti in parti uguali'] += 1
     if div[2, 1].core == div[2, 2].core:
         conta['semi uguali'] += 1
@@ -422,6 +482,18 @@ def chip_memorie(quante, profondita, lette=None):
     for m in mem:
         f.scrivi(m, f.op('extract', 1, [i], [0]), i, v)
     f.uscita('o', i)
+    return fnx.leggi_testo(f.testo())
+
+
+def idle_memories(depths):
+    """a counter and 16-bit memories without instructions, one for each depth."""
+    f = fnx.Fnx()
+    f.nome, f.clock = 'idle_memories', 'clk'
+    a = f.registro('a', 16, 1)
+    f.prossimo(a, f.op('add', 16, [a, a]))
+    f.uscita('a', a)
+    for j, depth in enumerate(depths):
+        f.memoria(f'm{j}', 16, depth, f'm{j}')
     return fnx.leggi_testo(f.testo())
 
 
@@ -497,6 +569,7 @@ def limiti():
             ('memorie senza istruzioni, in tutto 45.000, un core con memoria', chip_memorie(3, 15000, 1), 2, 2, poche),
             ('memorie senza istruzioni, in tutto 45.000, due core con memoria', chip_memorie(3, 15000, 1), 4, 2, 32768),
             ('memorie senza istruzioni, in tutto 60.000: metà per core', chip_memorie(4, 15000, 1), 4, 2, 32768),
+            ('idle memories that fit only when the biggest go first', idle_memories((6000, 6000, 6000, 14000, 32000)), 4, 2, 32768),
             ('N 3, che non è una potenza di 2', chip_memorie(4, 100), 6, 3, 32768)):
         o = C.Opzioni(NX, 1, N, (1, 2), L=3)
         try:
@@ -522,6 +595,17 @@ def limiti():
         bene = esegui(f, doc, prog, 30, 1) is None and all((c % NX + c // NX) % N == 0 for c in con)
         conta['N qualunque su più righe' if bene else 'SBAGLIATO'] += 1
         conta[f'toro {NX} x {NY}, N {N}: memorie nei core {sorted(con)}'] += not bene
+    for value in (0, 5):                                      # a constant output, alone in its FPGA: its core must still be declared
+        f = fnx.Fnx()
+        f.nome, f.clock = 'constant', 'clk'
+        a = f.registro('a', 16, 3)
+        f.prossimo(a, f.op('add', 16, [a, a]))
+        f.uscita('a', a)
+        f.uscita('z', f.op('const', 16, [], [value]))
+        f = fnx.leggi_testo(f.testo())
+        doc, prog, _i = C.compila(f, 2, C.Opzioni(2, 2, 1, (1,)), divisione=lambda g: DF.dividi_fpga(g, 2, a_caso=random.Random(3)))
+        ok = esegui(f, doc, prog, 5, 1) is None and doc['uscite']['z']['parole'][0][0] != doc['uscite']['a']['parole'][0][0]
+        conta['constant output alone' if ok else 'SBAGLIATO'] += 1
     # posti fissi (§3.4): quelli misurati da O8 per N 2, 4 e 8; per ogni N sono k // N, e per gli altri N quelli con x + y multiplo di N
     for NX, NY in ((4, 4), (8, 8), (12, 8), (18, 18), (5, 7)):
         for N in range(1, 10):
@@ -633,10 +717,10 @@ def limiti():
     # parametri fuori dai limiti dell'ISA: rifiutati uno per uno, prima di compilare
     buoni = dict(NX=2, NY=2, N=1, semi=(1,), passi=(2,), L=14, R=2048, Rn=256)
     for k, v in (('NX', 0), ('NY', 0), ('NX', 1025), ('N', 0), ('semi', ()), ('passi', ()), ('passi', (3,)), ('L', 0), ('R', 1), ('R', 2049),
-                 ('Rn', 0), ('Rn', 3), ('Rn', 2048), ('F', 0), ('F', 9), ('osserva', ['non_c_è'])):
+                 ('Rn', 0), ('Rn', 3), ('Rn', 2048), ('F', 0), ('F', 9), ('osserva', ['non_c_è']), ('2049 cores', dict(NX=683, NY=3))):
         with tempfile.TemporaryDirectory() as d:
             try:
-                o = C.Opzioni(**{**buoni, **({k: v} if k in buoni else {})})
+                o = C.Opzioni(**{**buoni, **({k: v} if k in buoni else v if k == '2049 cores' else {})})
                 C.compila_su_disco(None, os.path.join(d, 'x'), v if k == 'F' else 1, o, osserva=v if k == 'osserva' else (), detto=lambda *_: None, f=senza)
                 e = 'accettato'
             except Exception as x:                            # qualunque altro errore vuol dire che il parametro è passato
@@ -678,8 +762,16 @@ def riparto_uno(s):
         # ingressi e costanti: ogni posto contato c'è davvero, in quella parte. Quelli che servono solo a scrivere un padrone non sono contati
         in_piu = {(x, c, parte) for quali in (K.ingressi, K.kost) for x in quali if K.lettori.get(x)
                   for c, (parte, _q) in K._posti(x, K.lettori[x], None).items()}
+        amounts = {(x, c, q) for x in parole | set(K.ingressi) | set(K.kost) if K.lettori.get(x) or x in parole     # state, inputs, constants: one whole register
+                   for c, (_p, q) in K._posti(x, K.lettori.get(x, {}), K.padrone.get(x)).items() if q != 1}
         in_piu -= {(x, c, 0) for c, xs in Q.ingr.items() for x in xs} | {(x, c, 2) for c, xs in Q.cost.items() for x in xs}
-        return contati ^ nodi | in_piu
+        readers = collections.defaultdict(collections.Counter)                   # who reads what, recounted from the partition
+        for k, d in enumerate(K.W.istr):
+            if d['nome'] != 'SET':
+                for x in {d[c] for c in CAMPI_REG if c in d}:
+                    readers[x][K.core[k]] += 1
+        wrong_readers = {(x, -1, 'readers') for x in set(readers) | set(K.lettori) if readers.get(x, {}) != K.lettori.get(x, {})}
+        return contati ^ nodi | in_piu | amounts | wrong_readers
 
     calendari, sistema, scegli = [0], registri4.sistema, registri4.scegli      # quanti ne ha visti `sistema` fin qui
 
@@ -726,7 +818,7 @@ def riparto_uno(s):
         x = veri(K, r[0])
         if x:
             conta['SBAGLIATO'] += 1
-            conta[f'seme {s}: {len(x)} posti contati diversi da quelli veri, per esempio {sorted(x)[:3]}'] += 1
+            conta[f'seme {s}: {len(x)} posti contati diversi da quelli veri, per esempio {sorted(x, key=str)[:3]}'] += 1
         for c in set(prima) | set(K.usa):
             a, b = prima.get(c, [0, 0, 0]), K.usa.get(c, [0, 0, 0])
             if c not in male and sum(fuori(b)) > sum(fuori(a)) + 1e-6:
@@ -861,7 +953,7 @@ def opzioni(_s=0):
         if not bene:
             conta[f'non passa: {cosa}'] += 1
     with tempfile.TemporaryDirectory() as d:
-        u, chip = os.path.join(d, 'x'), os.path.join(d, 'chip.fnx')
+        u, chip, used = os.path.join(d, 'x'), os.path.join(d, 'chip.fnx'), []
         f = circuito_grande(random.Random(1))
         morti_ = [f.registro(n, 16, 0) for n in ('guardato', 'morto', 'morto2')]
         for x in morti_:
@@ -873,13 +965,19 @@ def opzioni(_s=0):
             """-> (errore o None, rapporto, stato tolto)."""
             prima = sys.argv
             sys.argv = ['compila4.py', chip, '--uscita', u, *map(str, a)]
+            real = C.compila_su_disco
+
+            def record_processes(*b):
+                used.append(b[7])
+                return real(*b)
+            C.compila_su_disco = record_processes
             try:
                 with contextlib.redirect_stdout(io.StringIO()):
                     C.main()
             except SystemExit as e:
                 return str(e), None, None
             finally:
-                sys.argv = prima
+                sys.argv, C.compila_su_disco = prima, real
             with open(u + '.rapporto.json', encoding='utf-8') as h, open(u + '.tolti.txt', encoding='utf-8') as t:
                 return None, json.load(h), t.read().split()
 
@@ -887,7 +985,8 @@ def opzioni(_s=0):
             with open(u + '.lavoro/divisione.json', encoding='utf-8') as h:
                 return json.load(h)
         e, r, tolti = corri('--F', 2, '--toro', '3x2', '--memorie-ogni', 5, '--semi', 2, 4, '--anche-un-passo', '--sposta', '--osserva', 'guardato',
-                            '--L', 9, '--R', 1024, '--Rn', 128)
+                            '--L', 9, '--R', 1024, '--Rn', 128, '--processi', 3)
+        guarda(used == [3], f'--processi 3: {used}')
         guarda(not e and r['opzioni'] == {'NX': 3, 'NY': 2, 'N': 5, 'semi': [2, 4], 'passi': [2, 1], 'L': 9, 'R': 1024, 'Rn': 128,
                                           'tieni_parole': False, 'sposta': True}, f'opzioni: {e} {r and r["opzioni"]}')
         guarda(r and r['F'] == 2 and {(c['p'], c['seme'], c['passi']) for c in r['candidati']} == {(p, s, q) for p in (0, 1) for s in (2, 4) for q in (1, 2)},
@@ -905,20 +1004,81 @@ def opzioni(_s=0):
         guarda(e and 'divisione per 2 FPGA' in e, f'--divisione per un altro numero di FPGA: {e}')
         e, _r, _t = corri('--F', 2, '--toro', '3x2', '--divisione', nome)                 # un altro chip: `guardato` non c'è più
         guarda(e and 'impronta' in e, f'--divisione di un altro chip: {e}')
-        e, r, tolti = corri('--F', 1, '--toro', '3x2', '--tieni-stato-morto')
+        e, r, tolti = corri('--F', 1, '--toro', '3x2', '--tieni-stato-morto', '--processi', 1, '--passi', 2)
         guarda(not e and tolti == [] and r['F'] == 1, f'--tieni-stato-morto: {e} {tolti}')
         guarda(r and r['opzioni'] == {'NX': 3, 'NY': 2, 'N': 4, 'semi': [1, 2, 3], 'passi': [2], 'L': 14, 'R': 2048, 'Rn': 256, 'tieni_parole': False,
                                       'sposta': False}, f'valori di serie: {r and r["opzioni"]}')
         e, r, _t = corri('--toro', '3x2')
         guarda(not e and r['F'] == 8, f'valore di serie di --F: {e} {r and r["F"]}')
+        guarda(used[-1] == 2, f'default of --processi: {used[-1]}')
         with contextlib.redirect_stderr(io.StringIO()):
-            e, _r, _t = corri('--F', 1, '--toro', '3x2', '--tieni-stato-morto', '--osserva', 'guardato')
-        guarda(e, '--osserva insieme a --tieni-stato-morto accettato')
+            for wrong in (('--tieni-stato-morto', '--osserva', 'guardato'), ('--passi', 1, '--anche-un-passo'), ('--processi', 0), ('--toro', '3'),
+                          ('--toro', '3x2x1')):
+                before = len(used)
+                e, _r, _t = corri('--F', 1, '--toro', '3x2', *wrong)
+                guarda(e == '2' and len(used) == before, f'{wrong} accepted: {e}')           # 2: argparse stops it, before compiling
         with open(chip, 'w', encoding='utf-8') as h:                                       # si ferma già la legalizzazione della fase 2
             h.write(chip_memorie(1, 40000).testo())
         e, _r, _t = corri('--F', 1, '--toro', '2x1', '--memorie-ogni', 2)
         guarda(e and e.startswith('NON COMPILATO') and 'memoria m0: 40000 × 1 parole, più di 32.768' in e, f'memoria troppo grande: {e}')
     return conta
+
+
+def _die(_x):
+    os.kill(os.getpid(), signal.SIGKILL)
+
+
+def killed_process(_s=0):
+    """a killed process is reported: the compiler neither hangs nor goes on without it."""
+    try:
+        done = list(PR.in_processi(_die, [1], 1))
+    except PR.ErroreProcesso:
+        return collections.Counter({'killed process reported': 1})
+    return collections.Counter({'SBAGLIATO': 1, f'killed process not reported: {done}': 1})
+
+
+def _mark(a):
+    """a job that writes when it starts and when it ends."""
+    name, i = a
+    for sign in ('+', '-'):
+        with open(name, 'a', encoding='utf-8') as h:
+            h.write(sign)
+        time.sleep(.05 * (sign == '+') * (1 + i % 2))
+
+
+def process_counts(_s=0):
+    """§3.2, memory: every FPGA and every candidate in its own process, and never more processes at once than requested."""
+    count, real = collections.Counter(), PR.in_processi
+    with tempfile.TemporaryDirectory() as d:
+        name = os.path.join(d, 'marks')
+        for wanted in (1, 2, 3):
+            open(name, 'w', encoding='utf-8').close()
+            done = len(list(real(_mark, [(name, i) for i in range(7)], wanted)))
+            alive = most = 0
+            with open(name, encoding='utf-8') as h:
+                for sign in h.read():
+                    alive += 1 if sign == '+' else -1
+                    most = max(most, alive)
+            count['never more processes than requested' if (done, most) == (7, wanted) else 'SBAGLIATO'] += 1
+
+        def record(fun, jobs, wanted, *a):                    # to a file: legalization is started by a child
+            jobs = list(jobs)
+            with open(name, 'a', encoding='utf-8') as h:
+                h.write(f'{fun.__name__} {len(jobs)} {wanted}\n')
+            return real(fun, jobs, wanted, *a)
+        open(name, 'w', encoding='utf-8').close()
+        PR.in_processi = record
+        try:
+            C.compila_su_disco(None, os.path.join(d, 'x'), 3, C.Opzioni(2, 2, 1, (1, 2)), processi=2, detto=lambda *_: None, f=circuito_grande(random.Random(1)),
+                               divisione=lambda g: DF.dividi_fpga(g, 3, a_caso=random.Random(1)))
+        finally:
+            PR.in_processi = real
+        with open(name, encoding='utf-8') as h:
+            lines = h.read().splitlines()
+        ok = lines == ['_fronte 1 1', '_una 3 2', '_lavoro 6 2', '_controllo 3 2']
+        count['one process per FPGA and per candidate' if ok else 'SBAGLIATO'] += 1
+        count[f'processes: {lines}'] += not ok
+    return count
 
 
 def disco_uno(s):
@@ -983,6 +1143,9 @@ def disco_uno(s):
                             male(f'pezzo{p}.fnx diverso')
             if b[2]['vcpl_prima_dello_spostamento'] != max(x['vcpl'] for x in a[2]['prima_di_spostare'] if x):
                 male('VCPL prima dello spostamento diverso')
+            left = [n for n in os.listdir(u + '.lavoro') if n.startswith(('unito', 'w'))]
+            if left:
+                male(f'temporary files left on disk: {left}')
             if su_disco != attesi:
                 male(f'candidati su disco {su_disco}, attesi {attesi}')
             conta['candidati rimasti su disco'] += len(su_disco)
@@ -1368,6 +1531,14 @@ GUASTI = [                                                    # (nome, regola de
     ('valore di serie di --memorie-ogni', '3', testo(C, "'--memorie-ogni', type=int, default=4", "'--memorie-ogni', type=int, default=2"), opzioni),
     ('valore di serie di --F', '3', testo(C, "'--F', type=int, default=8", "'--F', type=int, default=4"), opzioni),
     ('--osserva insieme a --tieni-stato-morto', '3.1', testo(C, 'if x.tieni_stato_morto and x.osserva:', 'if False:'), opzioni),
+    ('--anche-un-passo together with --passi 1', '4 P8', testo(C, 'if x.anche_un_passo and x.passi == 1:', 'if False:'), opzioni),
+    ('--processi 0 accepted', '3.2', testo(C, '    if x.processi < 1:', '    x.processi = max(1, x.processi)\n    if False:'), opzioni),
+    ('a malformed torus is accepted', '3.4', testo(C, "        a.error(f'--toro {x.toro}", "        NX = NY = 3\n        str(f'--toro {x.toro}"), opzioni),
+    ('small case: KaHyPar even with no more urgent vertices than cores', '3.4', testo(dividi4, 'if len(vs) <= k or not archi_u:', 'if not archi_u:'), divisione_uno),
+    ('KaHyPar does not see all the nets of the urgent work', '3.4', testo(dividi4, 'if len(p) >= 2]', 'if len(p) >= 3]'), divisione_uno),
+    ('a core with only a constant output is not declared', '3.9', testo(documento, '    core |= set(Pn.posto_uscita.values())\n', ''), lambda _s: limiti()),
+    ('rebalance: an owner counts as two registers', '3.6', testo(registri4, 'padrone: (0, 1)}', 'padrone: (0, 2)}'), riparto_uno),
+    ('rebalance: readers are not updated', '3.6', testo(registri4, '                self.lettori[x][arrivo] += 1\n', '                self.lettori[x][arrivo] += 2\n'), riparto_uno),
     ('limite delle caselle tolto', '3.9', testo(fronte, 'if max(len(c) for c in casella) > 0x10000:', 'if False:'), lambda _s: limiti()),
     ('i candidati di una corsa vecchia restano', '3.7', testo(C, "n.startswith(('cand-', 'fpga', 'unito'))", "n.startswith(('fpga', 'unito'))"), disco_uno),
     ('una divisione data di un altro chip si accetta', '3', testo(fronte, '    if d.F != F or d.impronta != DF.impronta(g):\n', '    if False:\n'), lambda _s: limiti()),
@@ -1388,6 +1559,45 @@ GUASTI = [                                                    # (nome, regola de
     ('spostamento di alberi: il riparto si fa anche quando non si deve', '3.8', testo(registri4, 'if da_ripartire and riparti:', 'if da_ripartire:'), nei_semi(caso_uno, 15, 710, 1165)),
     ('spostamento di alberi: se non può partire si ferma tutto', '3.8', testo(C, '    except registri4.ErroreParti: ', '    except ZeroDivisionError: '), rimedi),
     ('su disco il controllo non si fa', '3.9', testo(C, 'not o.tieni_parole) for p in vive]', 'not o.tieni_parole) for p in []]'), disco_ferma),
+    ('default FPGA partition: random instead of KaHyPar', '3.2', testo(fronte, 'DF.dividi_fpga(g, F, alfa=alfa)\n    if d.F', "DF.dividi_fpga(g, F, a_caso=__import__('random').Random(4))\n    if d.F"), uguale_uno),
+    ('default FPGA partition: balances something else', '3.2', testo(fronte, 'DF.dividi_fpga(g, F, alfa=alfa)\n    if d.F', 'DF.dividi_fpga(g, F, alfa=0.0)\n    if d.F'), uguale_uno),
+    ('all FPGAs legalized in a single process', '3.2', testo(fronte, 'if cartella and processi > 1:', 'if False:'), process_counts),
+    ('more processes at once than requested', '3.2', testo(PR, 'len(vivi) < quanti', 'len(vivi) <= quanti'), process_counts),
+    ('the command line ignores --processi', '3', testo(C, 'if x.divisione else None, x.processi, lambda', 'if x.divisione else None, 1, lambda'), opzioni),
+    ('N 1: local search placement with 8 cores', '3.4', testo(dividi4, 'elif math.factorial(k) <= D.', 'elif math.factorial(k) < D.'), divisione_uno),
+    ('N 1: still exhaustive placement with 9 cores', '3.4', testo(dividi4, 'elif math.factorial(k) <= D.TUTTE_LE_DISPOSIZIONI:', 'elif k <= 9:'), divisione_uno),
+    ('up to 20 rounds of fixes while the message says 8', '3.6', testo(registri4, 'if passo == giri:', 'if passo == 20:'), caso_uno),
+    ('up to 7 rounds of fixes while the message says 8', '3.6', testo(registri4, 'if passo == giri:', 'if passo == 7:'), caso_uno),
+    ('moved instructions are not counted', '3.6', testo(registri4, "                info['spostate'] += mosse\n", ''), caso_uno),
+    ('rounds with fix a only are not counted', '3.6', testo(registri4, '        if da_ripartire and riparti:\n', '        passo -= not da_ripartire\n        if da_ripartire and riparti:\n'), nei_semi(caso_uno, 1851)),
+    ('dead state: whatever another state reads is kept', '3.1', testo(morti, "    while pila:\n", "    pila += [a for r in f.regs.values() for a in f.nodi.get(r['next'], (0, 0, ()))[2] if a in f.regs]\n    while pila:\n"), lambda _s: prova_morti([])),
+    ('--osserva keeps all the state', '3.1', testo(morti, '[di_nome[n] for n in osserva]', '(list(f.regs) + list(f.mems) if osserva else [])'), lambda _s: prova_morti([])),
+    ('the command line ignores --tieni-stato-morto', '3.1', testo(C, 'x.F, o, x.tieni_stato_morto,', 'x.F, o, False,'), opzioni),
+    ('slots also for words nobody reads', '3.3', testo(fronte, '                    chieste[rn].add(j)', '                    pass\n                chieste[rn].add(j)'), caso_uno),
+    ('a register also for words nobody reads', '3.3', testo(fronte, 'if y in usati or tieni_parole:', 'if True:'), caso_uno),
+    ('second step: urgent instructions are not fixed', '3.4', testo(dividi4, 'k, seme, eps, fermi)\n    if any(pezzo[v] != b for v, b in fermi.items()):', 'k, seme, eps)\n    if False:'), divisione_uno),
+    ('with F 1 two steps differ from today', '3.4', testo(dividi4, 'return (*D._kahypar(g, k, seme, eps), 0)', 'return (*D._kahypar(g, k, seme + 1, eps), 0)'), uguale_uno),
+    ('torus not a multiple of N: fewer cores with memory', '3.4', testo(dividi4, "    tutti += [c for c in range(k) if (c % NX + passo * (c // NX)) % N]", '    pass'), lambda _s: limiti()),
+    ('memories without instructions: those already placed do not count', '3.4', testo(dividi4, '        uso[b] += p\n        dove', '        dove'), lambda _s: limiti()),
+    ('owners in the network part', '3.6', testo(registri4, '        fp[o].append(x)\n', '        fn[o].append(x)\n'), caso_uno),
+    ('copies in the pipeline part', '3.6', testo(registri4, '            fn[c].append(x)\n', '            fp[c].append(x)\n'), caso_uno),
+    ('the same seed for all the FPGAs', '3.7', testo(C, '    return scelti\n\n\ndef sposta_una', "    for p in vive:\n        scelti[p] = next((r for r in risultati if r['p'] == p and 'errore' not in r and r['seme'] == scelti[vive[0]]['seme']), scelti[p])\n    return scelti\n\n\ndef sposta_una"), caso_uno),
+    ('default of --semi', '3.7', testo(C, 'default=[1, 2, 3]', 'default=[1, 2]'), opzioni),
+    ('the command line ignores --sposta', '3.8', testo(C, 'x.Rn, x.tieni_parole, x.sposta', 'x.Rn, x.tieni_parole, False'), opzioni),
+    ('the command line ignores --tieni-parole', '3.3', testo(C, 'x.Rn, x.tieni_parole, x.sposta', 'x.Rn, False, x.sposta'), opzioni),
+    ('the command line ignores --passi', '3.4', testo(C, 'else (x.passi,)', 'else (2,)'), opzioni),
+    ('the command line ignores --anche-un-passo', '4 P8', testo(C, '(2, 1) if x.anche_un_passo', '(2,) if x.anche_un_passo'), opzioni),
+    ('the command line ignores --memorie-ogni', '3', testo(C, 'Opzioni(NX, NY, x.memorie_ogni,', 'Opzioni(NX, NY, 4,'), opzioni),
+    ('the command line swaps the sides of the torus', '3', testo(C, 'o = Opzioni(NX, NY,', 'o = Opzioni(NY, NX,'), opzioni),
+    ('the command line ignores --L', '3', testo(C, 'x.L, x.R, x.Rn, x.tieni_parole', '14, x.R, x.Rn, x.tieni_parole'), opzioni),
+    ('the command line ignores --R', '3', testo(C, 'x.L, x.R, x.Rn, x.tieni_parole', 'x.L, 2048, x.Rn, x.tieni_parole'), opzioni),
+    ('the command line ignores --Rn', '3', testo(C, 'x.L, x.R, x.Rn, x.tieni_parole', 'x.L, x.R, 256, x.tieni_parole'), opzioni),
+    ('the command line ignores --F', '3', testo(C, 'compila_su_disco(x.fnx, x.uscita, x.F,', 'compila_su_disco(x.fnx, x.uscita, 2,'), opzioni),
+    ('the FPGA partition is not saved', '3', testo(C, '    if fr.divisione is not None:', '    if False:'), opzioni),
+    ('candidates are not written to disk', '3.7', testo(C, "    if 'errore' not in r:\n        with open(os.path.join(cartella, nome), 'wb')", "    if 'errore' not in r and seme != max(o.semi):\n        with open(os.path.join(cartella, nome), 'wb')"), disco_uno),
+    ('ISA version 1 in the document', '3.9', testo(documento, "doc = {'isa': 2,", "doc = {'isa': 1,"), caso_uno),
+    ('always Rn 256 in the document', '3.9', testo(documento, "'Rn': Rn, 'L': L, 'W'", "'Rn': 256, 'L': L, 'W'"), caso_uno),
+    ('the program is not written', '3.9', testo(C, '        modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella())\n', ''), disco_uno),
     ('programma scritto prima del controllo', '3.9', testo(C, '        ferma_se_sbagliato(doc, F, o, scelti, fatti, errori)\n        detto(', '        modello_rif.scrivi_file(uscita, doc, prog, ISA.leggi_tabella())\n        ferma_se_sbagliato(doc, F, o, scelti, fatti, errori)\n        detto('), disco_ferma),
 ]
 
@@ -1480,11 +1690,12 @@ def main():
         c = a_mano()
         print('P2, caso a mano:', dict(+c))
         male += ['mano'] * bool(c['SBAGLIATO'])
-        try:                                              # un processo ucciso si vede, non blocca il compilatore
-            list(PR.in_processi(lambda _x: os.kill(os.getpid(), 9), [1], 1))
-            male.append('processo morto')
-        except PR.ErroreProcesso as e:
-            print('processo ucciso:', e)
+        c = killed_process()
+        print('P2, killed process:', dict(+c))
+        male += ['killed process'] * bool(c['SBAGLIATO'])
+        c = process_counts()
+        print('P2, processes:', dict(+c))
+        male += ['processes'] * bool(c['SBAGLIATO'])
         c = rimedi()
         print('P2, chip che stanno solo con un rimedio:', dict(+c))
         male += ['rimedi'] * bool(c['SBAGLIATO'])
@@ -1503,7 +1714,7 @@ def main():
         male += ['morti'] * bool(c['SBAGLIATO'] or not c['tolgono qualcosa'] or not c['rifiutati'])
     if vuole('uguale'):
         c = gira(x.processi, uguale_uno, x.da, max(300, x.quanti // 4), 'P1, opzioni spente contro il compilatore della fase 2')
-        male += ['uguale'] * bool(c['SBAGLIATO'] or not c['uguali con F = 1'] or not c['uguali con F > 1'])
+        male += ['uguale'] * bool(c['SBAGLIATO'] or not c['uguali con F = 1'] or not c['uguali con F > 1, default partition'])
     if vuole('caso'):
         c = gira(x.processi, caso_uno, x.da, x.quanti, 'P2, circuiti a caso contro l\'interprete')
         servono = ['rimedio a, SEND ritardati', 'rimedio a, senza non sta', 'rimedio b, istruzioni spostate', 'parole non lette tolte', 'alberi spostati',

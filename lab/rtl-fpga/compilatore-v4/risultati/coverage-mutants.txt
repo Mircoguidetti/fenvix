@@ -1,0 +1,46 @@
+# 1. The eight modules of the compiler, before the last four tests were added (57 minutes, 4 processes)
+mutants: 918, listed in mutants.txt 165, to try 753
+NOT SEEN: documento | parte | constant + 1 | 0
+NOT SEEN: compila4 | Opzioni.__init__ | constant + 1 | 2048 #2
+NOT SEEN: dividi4 | _a_mano | LtE -> Lt | len(pesi) <= k
+NOT SEEN: compila4 | compila_su_disco | constant + 1 | 4
+NOT SEEN: registri4 | _scansione | constant + 1 | 1
+NOT SEEN: dividi4 | _memorie_n | without the minus | -mp[1]
+NOT SEEN: dividi4 | dividi | without term 2 | N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2))
+NOT SEEN: fronte | _caselle | call removed | q.non_lette.append((rn, j))
+NOT SEEN: dividi4 | _pezzi | without term 2 | passi == 2 and esporta
+NOT SEEN: processi | in_processi | call removed | p.terminate()
+NOT SEEN: registri4 | sistema | line removed | info['spostate'] += mosse
+NOT SEEN: compila4 | Opzioni.__init__ | constant + 1 | 3
+NOT SEEN: registri4 | _riparti | constant + 1 | 0 #6
+NOT SEEN: registri4 | sistema | constant + 1 | 0 #9
+NOT SEEN: registri4 | _riparti | if never | ora < -ng - 1e-09
+NOT SEEN: fronte | prepara | negated | False
+NOT SEEN: compila4 | scegli | constant + 1 | 300
+NOT SEEN: registri4 | sistema | constant + 1 | 2048
+NOT SEEN: tempi | libreria | call removed | os.makedirs(COSTRUITI, exist_ok=True)
+NOT SEEN: fronte | _caselle | if never | len(q.esporta) != len(casella[q.p])
+NOT SEEN: dividi4 | dividi | without term 3 | N < 1 or NX < 1 or NY < 1 or (passi not in (1, 2))
+NOT SEEN: processi | _figlio | constant + 1 | 0 #2
+NOT SEEN: dividi4 | _memorie_n | if never | p > o8.W_MEM
+NOT SEEN: registri4 | sistema | Gt -> GtE | b > Rn
+NOT SEEN: processi | in_processi | call removed | la.close()
+NOT SEEN: fronte | prepara | Gt -> GtE | processi > 1
+NOT SEEN: compila4 | main | negated | True #3
+NOT SEEN: compila4 | compila_su_disco | without term 2 | r and {k: v for k, v in r.items()}
+NOT SEEN: fronte | _una | constant + 1 | 4
+NOT SEEN: processi | in_processi | call removed | p.join() #3
+NOT SEEN: registri4 | _Conti.__init__ | constant + 1 | 32 #2
+NOT SEEN: registri4 | _Conti.__init__ | constant + 1 | 1 #5
+mutants seen by: {'limiti': 91, 'caso': 316, 'opzioni': 68, 'riparto': 95, 'nobody': 32, 'rimedi': 50, 'disco': 15, 'dies': 3, 'catene': 28, 'divisione': 8, 'uguale': 9, 'disco_ferma': 7, 'mano': 14, 'comando': 4, 'processi': 10, 'morti': 2, 'loading': 1}
+
+# 2. Of those not seen above, 28 went to mutants.txt with their reason; the other four, tried again with the new tests:
+seen by caso: registri4 | sistema | line removed | info['spostate'] += mosse
+seen by limiti: dividi4 | _memorie_n | without the minus | -mp[1]
+seen by limiti (never ends): compila4 | Opzioni.__init__ | constant + 1 | 2048 #2
+seen by processi (never ends): processi | in_processi | call removed | la.close()
+
+# 3. The checker controlla4.py, with the final tests (6 minutes, 4 processes)
+mutants: 441, listed in mutants.txt 37, to try 404
+mutants seen by: {'errors': 395, 'limiti': 6, 'command line': 3}
+ALL GOOD
