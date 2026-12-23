@@ -1,0 +1,1 @@
+module t(input clk, input [3:0] x, output [3:0] z); reg [3:0] m, k; integer i; always @* begin k = 0; for (i=0;i<4;i=i+1) if (x[i]) k = k + 1; end always @(posedge clk) m <= k; assign z = m;  endmodule

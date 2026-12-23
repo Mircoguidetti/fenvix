@@ -1,0 +1,6 @@
+P2, caso a mano: {'uguali': 6}
+processo ucciso: il processo di 1 è morto (codice -9): di solito è finita la memoria
+P2, chip che stanno solo con un rimedio: {'a: sta con i SEND ritardati': 1, 'a: senza ritardi non sta': 1, 'b: stanno': 10}
+P1 e P2, catene di mux: {'come nella fase 2': 4}
+P2, ai limiti del core: {'rifiutati con il motivo di ogni seme': 5, 'al limite, compilati e uguali': 7, 'N qualunque su più righe': 3, 'posti fissi giusti': 45, 'posti sul toro meglio del caso': 2, 'istruzioni senza legami in parti uguali': 3, 'ultima porta chiusa': 9, 'ingresso x:a con una FPGA': 1, 'nome riservato rifiutato': 1, 'caselle al limite': 2, 'programma proprio al limite': 2, 'memoria proprio al limite': 4, 'divisione sbagliata rifiutata': 2, 'parametri sbagliati rifiutati': 16}
+TUTTO BENE

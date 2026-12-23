@@ -1,0 +1,7 @@
+chip VCPL_Lf2 VCPL_Lf4 rapporto us_Lf2 us_Lf4 guadagno_Lf4 (calendario CON i vincoli dei banchi, ../risultati)
+sr1_k64 666 694 1.042 2.817 2.776 +1.5%
+   Lf 4 contro Lf 2 a 240.8 MHz: -0.4%; due gruppi da 4 (Lf 2, 250 MHz): VCPL 693, 2.772 us, Lf 4 -0.1%
+br1_k128 747 783 1.048 3.159 3.132 +0.9%
+   Lf 4 contro Lf 2 a 240.8 MHz: -1.0%; due gruppi da 4 (Lf 2, 250 MHz): VCPL 779, 3.116 us, Lf 4 -0.5%
+br6_k256 1902 1851 0.973 8.044 7.404 +8.6%
+   Lf 4 contro Lf 2 a 240.8 MHz: +6.7%; due gruppi da 4 (Lf 2, 250 MHz): VCPL 1924, 7.696 us, Lf 4 +3.9%

@@ -1,0 +1,4 @@
+modello: VCPL 2556, F 8, core 2592; 114 s
+verita: 2454447 operazioni, 184767 registri, 9770 memorie; 115 s
+UGUALE all'interprete a ogni ciclo: {'cicli': 60, 'registri': 172138, 'registri_cambiati': 102819, 'memorie': 9768, 'memorie_cambiate': 4502, 'uscite': 20, 'uscite_cambiate': 12}
+MISURA_ALBERO: uscita 0, 252 s, picco della memoria di tutti i processi insieme 4.87 GB, picco della macchina 5.42 GB (campioni ogni 0,2 s)

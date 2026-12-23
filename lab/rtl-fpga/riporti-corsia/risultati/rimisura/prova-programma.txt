@@ -1,0 +1,2 @@
+m1_k16_Lf2_s2	prima	200	200	160	dopo	200	200	160	spezzati	0 di 16	0 di 16	0 di 16	uguale	corsa m1_k16_Lf2_s2, seme 1: VCPL 160, 1232 istruzioni della corsia, 176 cicli dell'host prima del Vcycle	letture confrontate 2774: diverse 0	uscite (scritture e SEND) confrontate 1232: posti con uscite diverse 0
+senza con_catene, PicoRV32 k 4: errori {} {} 0 {'riporto': 1}

@@ -1,10 +1,10 @@
 // Chip di prova di G1 (revisore esterno del giro 13): come chip/reset_ni.v, ma il contatore deve arrivare a 300 fuori
-// Il guasto (giro 15): un bit letto con un indice di 4 bit su un vettore di 8, come chip/tagliato.v, quando d[4] = 1. Fino al
-// giro 14 era un `(* parallel_case, full_case *)`, che ora genera.py toglie prima del convertitore (il simulatore lo ignora).
 // dal reset (un timer, un divisore di baud, un watchdog) prima del guasto che il convertitore traduce diverso
 // dal simulatore. Con i reset rari in tutta la corsa il chip non restava mai fuori dal reset per 300 cicli di fila e
 // il guscio diverso passava: ora i reset rari sono solo nel primo quarto, e genera.py si deve fermare nella corsa con
 // i reset attivi bassi.
+// Il guasto (giro 15): un bit letto con un indice di 4 bit su un vettore di 8, come chip/tagliato.v, quando d[4] = 1. Fino al
+// giro 14 era un `(* parallel_case, full_case *)`, che ora genera.py toglie prima del convertitore (il simulatore lo ignora).
 module rl(clk, rst_ni, d, q);
   input clk;
   input rst_ni;

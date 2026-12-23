@@ -8,9 +8,11 @@ fnx_da_testo(testo) -> Fnx v0 (lettore stretto della fase 1). FNX-IR v2 (N5) non
 """
 import os
 import re
+import signal
 import subprocess
 import sys
 import tempfile
+import threading
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 RTL = os.path.join(QUI, '..')
@@ -30,28 +32,53 @@ import modello_rif  # noqa: E402
 # voce). Il guscio deve fare come il chip nel simulatore: il convertitore riceve una copia del file senza quei due nomi
 # (revisore esterno del giro 15, MEDIO: dietro un indirizzo fisso a 32 bit il confronto a ingressi a caso non arriva
 # mai, e il guscio dava 22 dove il chip dà 00). Il resto del file resta uguale carattere per carattere (stesse righe e
-# colonne); le copie stanno in una cartella con un collegamento a ogni altro file della cartella vera, per gli include.
-PEZZI = re.compile(r'"(?:\\.|[^"\\\n])*"|/\*.*?\*/|//[^\n]*|\(\*(?!\))(.*?)\*\)', re.S)
+# colonne); le copie stanno accanto ai file veri (nome che comincia con `.fnx_senza_case_`, cancellate alla fine).
+# un attributo comincia con `(*` NON seguito da `)` o da spazi e `)`: `@(*)` e `@(* )` sono la lista di sensibilità
+# (revisore esterno del giro 16, ALTO: `@(* )` preso per un attributo arrivava fino al primo `*)` del file)
+PEZZI = re.compile(r'"(?:\\.|[^"\\\n])*"|/\*.*?\*/|//[^\n]*|\(\*(?!\s*\))(.*?)\*\)', re.S)
 SOLO_SINTESI = {'full_case', 'parallel_case'}
 
 
+def _bianco(t):
+    return ''.join(c if c == '\n' else ' ' for c in t)
+
+
 def _senza_attributi_case(t):
-    """-> (testo senza full_case e parallel_case negli attributi, quanti tolti); stessa lunghezza e stesse righe."""
+    """-> (testo senza full_case e parallel_case negli attributi, quanti tolti). Si cambiano in spazi solo i caratteri
+    di quei nomi (con il loro `= valore` e una virgola vicina), o tutto l'attributo se non resta altro: stessa lunghezza
+    e gli a capo allo stesso posto (controllato), niente cambia fuori dagli attributi."""
     tolti = 0
 
     def via(m):
         nonlocal tolti
         if m.group(1) is None:
             return m.group(0)
-        voci = [v.strip() for v in m.group(1).split(',')]
-        resto = [v for v in voci if re.split(r'\s*=', v)[0].strip() not in SOLO_SINTESI]
-        if len(resto) == len(voci):
+        dentro, inizio = m.group(1), m.start(1) - m.start(0)
+        pezzi, pos = [], 0
+        for v in dentro.split(','):
+            pezzi.append((pos, pos + len(v), v))
+            pos += len(v) + 1
+        via_ = [k for k, (_a, _b, v) in enumerate(pezzi) if re.split(r'=', v)[0].strip() in SOLO_SINTESI]
+        if not via_:
             return m.group(0)
-        tolti += len(voci) - len(resto)
-        nuovo = f'(* {", ".join(resto)} *)' if resto else ''
-        vecchio = m.group(0)
-        return nuovo + ''.join('\n' if c == '\n' else ' ' for c in vecchio[len(nuovo):])
-    return PEZZI.sub(via, t), tolti
+        tolti += len(via_)
+        if len(via_) == len(pezzi):
+            return _bianco(m.group(0))
+        c = list(dentro)
+        tenute = [k for k in range(len(pezzi)) if k not in via_]
+        for k, (a, b, _v) in enumerate(pezzi):
+            if k in via_:
+                c[a:b] = list(_bianco(''.join(c[a:b])))
+            # la virgola dopo una voce resta solo fra due voci tenute (revisore gstack del giro 17, MEDIO:
+            # `(* keep, parallel_case, full_case = 1 *)` diventava `(* keep, *)`)
+            if k + 1 < len(pezzi) and (k in via_ or k == tenute[-1]):
+                c[b] = ' '
+        g = m.group(0)
+        return g[:inizio] + ''.join(c) + g[inizio + len(dentro):]
+    nuovo = PEZZI.sub(via, t)
+    if len(nuovo) != len(t) or [k for k, x in enumerate(nuovo) if x == '\n'] != [k for k, x in enumerate(t) if x == '\n']:
+        raise converti.ErroreConversione('G1: togliere full_case/parallel_case ha cambiato le righe del file')
+    return nuovo, tolti
 
 
 def _ancora_attributi(file_v, definizioni):
@@ -73,47 +100,90 @@ def fnx_e_rapporto(file_v, top, definizioni=()):
     di `mem_wordsize` a 2 bit con 3 voci in un `always @*`, che per il simulatore è un latch, che il FNX-IR non ha), si
     converte il file vero e il rapporto ha 'attributi_case_tenuti': (quanti, perché senza si ferma)."""
     file_v = list(file_v)
+    # con SIGTERM le copie accanto ai file veri si cancellano lo stesso (revisore gstack del giro 17, BASSO); con
+    # SIGKILL restano (nome `.fnx_senza_case_PID_...`)
+    vecchio = signal.getsignal(signal.SIGTERM)
+    if threading.current_thread() is threading.main_thread():
+        signal.signal(signal.SIGTERM, lambda *_a: sys.exit(143))
+    try:
+        return _fnx_e_rapporto(file_v, top, definizioni)
+    finally:
+        if threading.current_thread() is threading.main_thread():
+            signal.signal(signal.SIGTERM, vecchio)
+
+
+def _fnx_e_rapporto(file_v, top, definizioni):
     with tempfile.TemporaryDirectory(prefix='fnx_senza_case_') as d:
         usati, tolti, copie = [], 0, {}
-        for i, x in enumerate(file_v):
-            t = open(x, errors='surrogateescape').read()
-            nuovo, n = _senza_attributi_case(t)
-            if not n:
-                usati.append(x)
-                continue
-            tolti += n
-            vera = os.path.dirname(os.path.abspath(x))
-            cart = os.path.join(d, f'c{i}')
-            os.makedirs(cart)
-            for e in os.listdir(vera):
-                if e != os.path.basename(x):
-                    os.symlink(os.path.join(vera, e), os.path.join(cart, e))
-            copia = os.path.join(cart, os.path.basename(x))
-            with open(copia, 'w', errors='surrogateescape') as fh:
-                fh.write(nuovo)
-            usati.append(copia)
-            copie[copia] = os.path.abspath(x)
-        resto = _ancora_attributi(usati, definizioni) if copie else []
-        if resto:
-            raise converti.ErroreConversione(
-                f'`full_case` o `parallel_case` in un attributo che viene da un include o da una macro ({resto[0][:80]}):'
-                f' il simulatore li ignora, il convertitore no, e qui G1 non li sa togliere')
-        tenuti = None
         try:
-            testo, _info = converti.mlir_da_verilog(usati, top, definizioni)
-            for c, v in copie.items():
-                testo = testo.replace(c, v)
-            f, rapporto = converti.converti_testo(testo, 'verilog')
-        except converti.ErroreConversione as e:
-            if not copie:
-                raise
-            m = str(e)
-            for c, v in copie.items():     # i messaggi con il nome del file vero, non della copia
-                m = m.replace(c, v)
-            tenuti = (tolti, m[:300])
-            testo, _info = converti.mlir_da_verilog(file_v, top, definizioni)
-            f, rapporto = converti.converti_testo(testo, 'verilog')
-            tolti = 0
+            for i, x in enumerate(file_v):
+                t = open(x, errors='surrogateescape').read()
+                nuovo, n = _senza_attributi_case(t)
+                if not n:
+                    usati.append(x)
+                    continue
+                tolti += n
+                # la copia accanto al file vero, così gli `include` relativi (anche `../`) trovano gli stessi file
+                # (revisore gstack del giro 16, BASSO); se la cartella non si può scrivere, in una cartella a parte con un
+                # collegamento a ogni altro file della cartella vera
+                vera = os.path.dirname(os.path.abspath(x))
+                copia = os.path.join(vera, f'.fnx_senza_case_{os.getpid()}_{i}_{os.path.basename(x)}')
+                # nella lista prima di scriverla: un SIGTERM durante la scrittura la cancella lo stesso (revisore gstack
+                # del giro 18, BASSO: con un chip da 150 MB la copia restava)
+                copie[copia] = os.path.abspath(x)
+                try:
+                    with open(copia, 'x', errors='surrogateescape') as fh:
+                        fh.write(nuovo)
+                except OSError:
+                    del copie[copia]
+                    cart = os.path.join(d, f'c{i}')
+                    os.makedirs(cart)
+                    for e in os.listdir(vera):
+                        if e != os.path.basename(x):
+                            os.symlink(os.path.join(vera, e), os.path.join(cart, e))
+                    copia = os.path.join(cart, os.path.basename(x))
+                    with open(copia, 'w', errors='surrogateescape') as fh:
+                        fh.write(nuovo)
+                usati.append(copia)
+                copie[copia] = os.path.abspath(x)
+            # sempre, anche senza copie: un attributo può arrivare solo da un include o da una macro (revisore gstack
+            # del giro 16, MEDIO)
+            resto = _ancora_attributi(usati, definizioni)
+            if resto:
+                raise converti.ErroreConversione(
+                    f'`full_case` o `parallel_case` in un attributo che viene da un include o da una macro '
+                    f'({resto[0][:80]}): il simulatore li ignora, il convertitore no, e qui G1 non li sa togliere')
+            tenuti = None
+            try:
+                testo, _info = converti.mlir_da_verilog(usati, top, definizioni)
+                for c, v in copie.items():
+                    testo = testo.replace(c, v)
+                f, rapporto = converti.converti_testo(testo, 'verilog')
+            except converti.ErroreConversione as e:
+                if not copie:
+                    raise
+                m = str(e)
+                for c, v in copie.items():     # i messaggi con il nome del file vero, non della copia (anche il solo
+                    m = m.replace(c, v).replace(os.path.basename(c), os.path.basename(v))   # nome: giro 17)
+                tenuti = (tolti, ' '.join(m.split())[:300])     # su una riga: va in un commento del guscio
+                testo, _info = converti.mlir_da_verilog(file_v, top, definizioni)
+                f, rapporto = converti.converti_testo(testo, 'verilog')
+                tolti = 0
+        finally:
+            # SIGTERM tenuto fermo mentre si cancella, e consegnato dopo (revisore gstack del giro 18, BASSO)
+            principale = threading.current_thread() is threading.main_thread()
+            if principale:
+                maschera = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGTERM})
+            try:
+                for c in copie:
+                    if not c.startswith(d):
+                        try:
+                            os.remove(c)
+                        except OSError:
+                            pass
+            finally:
+                if principale:     # la maschera di prima, non sbloccato sempre (revisore gstack del giro 19, BASSO)
+                    signal.pthread_sigmask(signal.SIG_SETMASK, maschera)
     rapporto['senza_attributi_case'] = tolti
     if tenuti:
         rapporto['attributi_case_tenuti'] = tenuti

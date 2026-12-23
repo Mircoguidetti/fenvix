@@ -1,0 +1,2 @@
+m1_k4_Lf2_s2	gruppo:isa lista, gruppo:isa B1, gruppo:isa B2, gruppo:fuso lista, gruppo:fuso B1, gruppo:fuso B2	spezzati 1	cicli 20000	con un riporto perso 4485	con il risultato sbagliato 8	primo 1088	registri sbagliati 1
+m1_k4_Lf2_s2	separati:isa lista, separati:isa B1, separati:isa B2, separati:fuso lista, separati:fuso B1, separati:fuso B2	spezzati 2	cicli 20000	con un riporto perso 11412	con il risultato sbagliato 166	primo 29	registri sbagliati 7
