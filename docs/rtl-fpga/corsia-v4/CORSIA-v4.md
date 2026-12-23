@@ -5,7 +5,7 @@ Questo testo dice solo che cosa si aggiunge o cambia rispetto a `../isa-v4/ISA-v
 Un programma senza corsia resta `isa` = 4 e non cambia.
 
 - Tabella delle istruzioni, fonte unica della codifica: `corsia-v4.csv`. Lettore, codifica e controlli di riferimento: `prova/corsia_isa.py`. Prove: `prova/prove.py`.
-- Passo C1 di `../PIANO-v4.md`. Piano e scelte: `PIANO.md`. **Stato: C1 chiuso, C3 può partire** (C2 aspetta che si chiuda la prima parte del compilatore v4: è sul ramo dal 23/12, ancora in revisione). Lo usano C2 (compilatore), C3 (interprete) e C7 (circuito).
+- Passo C1 di `../PIANO-v4.md`. Piano e scelte: `PIANO.md`. **Stato: C1 chiuso, C3 chiuso** (`interprete/RISULTATI.md`; C2 aspetta che si chiuda la prima parte del compilatore v4: è sul ramo dal 23/12, ancora in revisione). Lo usano C2 (compilatore), C3 (interprete) e C7 (circuito).
 - Quando il thread del core v4 chiude, questo testo si unisce a `ISA-v4.md`.
 
 ## Cosa ha verificato / cosa NON ha verificato
@@ -155,8 +155,8 @@ della rete scritta solo dai messaggi. Quelli li fanno `modello_v4.py` e `carica4
 | Chi | Cosa deve sapere |
 | --- | --- |
 | **C2, compilatore** | `Rd` e `Rnd` a 0; catene di riporto intere (`con_catene`); valori da fuori con `XRCV` e `SEND` (33 cicli), non più fissi nei registri della corsia; un `XSEND` per ciclo. Il resto il calendario lo fa già (`calendario_vincolato.py`): posti, porte, banchi, un registro per campo |
-| **C3, interprete** | i 13 controlli, con i loro guasti; pausa minima del §6 al posto di hmax, che oggi sta in `modello_v4.py` e `banco4.cpp`; mappa dei nomi con registri fino a 4.095 nella corsia |
-| **C7, circuito** | (a) `inj_rd` porta 8 bit: verso la corsia ne servono 11; (b) un messaggio per il core NX · NY va deviato **prima** di `fnx_nodo`, se no gira nel toro e non arriva; (c) l'arrivo dalla corsia si unisce a quello del toro sulla stessa porta; (d) pausa minima e scolo in `fnx4_passo.sv` (`PAUSA`, `NSCOLO`) e il conto di X in `carica4.py`; (e) la raccolta con un core in più: i lotti contano s + L, ma nella coda il valore entra già a s + Lf, e il conto del riempimento in `carica4.py` deve usare quello; (f) la lettura dell'host, che in `corsia.v` non c'è; (g) il registro di arrivo di un `SEND` esce già, su `wa`: è anche quello che distingue un `SEND` (`wa` bit 10-8 = 7) da un `XSEND` (`wa` = 0), che escono dallo stesso `sv`; (h) il registro 21 con le misure |
+| **C3, interprete** | i 13 controlli, con i loro guasti; pausa minima del §6 al posto di hmax, che oggi sta in `modello_v4.py` (quella di `banco4.cpp` passa a C7); mappa dei nomi con registri fino a 4.095 nella corsia |
+| **C7, circuito** | (a) `inj_rd` porta 8 bit: verso la corsia ne servono 11; (b) un messaggio per il core NX · NY va deviato **prima** di `fnx_nodo`, se no gira nel toro e non arriva; (c) l'arrivo dalla corsia si unisce a quello del toro sulla stessa porta; (d) pausa minima e scolo in `fnx4_passo.sv` (`PAUSA`, `NSCOLO`), pausa minima in `banco4.cpp` (oggi accetta da max(1, hmax) in su) e il conto di X in `carica4.py`; (e) la raccolta con un core in più: i lotti contano s + L, ma nella coda il valore entra già a s + Lf, e il conto del riempimento in `carica4.py` deve usare quello; (f) la lettura dell'host, che in `corsia.v` non c'è; (g) il registro di arrivo di un `SEND` esce già, su `wa`: è anche quello che distingue un `SEND` (`wa` bit 10-8 = 7) da un `XSEND` (`wa` = 0), che escono dallo stesso `sv`; (h) il registro 21 con le misure |
 
 **V = 2, se un giorno serve:** `u` ha già il suo bit, e nella corsia ce l'ha anche `LUT`. Mancano le zone doppie nei banchi e la parità del periodo nella corsia. È una versione nuova.
 

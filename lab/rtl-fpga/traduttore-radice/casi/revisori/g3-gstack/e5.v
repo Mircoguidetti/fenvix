@@ -1,0 +1,1 @@
+module t(input clk, input rst_n, input a, input [3:0] x, output [3:0] y); parameter DBG = 0; reg [3:0] q, l; assign y = DBG ? l : q; always @(posedge clk or negedge rst_n) if (!rst_n) q <= 4'd9; else begin q <= x; l <= x; end endmodule

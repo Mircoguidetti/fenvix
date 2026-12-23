@@ -234,6 +234,13 @@ class Prova:
                 b.falliti.clear()               # il banco riparte dal ciclo della macchina
                 b.prossimo = self.rif.j
             if self.rif.fermi is None and self.c.ingressi:
+                if r.random() < .5:             # tutti meno uno: non basta
+                    manca = r.choice(list(self.c.ingressi))
+                    for m in self.c.ingressi:
+                        if m != manca:
+                            rt.ingresso(m, self.valore(self.c.ingressi[m]))
+                    e = rt.corri(n, maschera)
+                    assert e[:2] == (ESTATO, 0) and f'ingresso {manca}: ' in lib.L.fnxrt_errore(rt.r).decode(), f'senza {manca} è partita: {e}'
                 if r.random() < .3:
                     assert rt.corri(n, maschera)[:2] == (ESTATO, 0), 'una corsa ferma senza ingressi è partita'
                 self.ingressi_fermi()
@@ -347,6 +354,12 @@ class Prova:
             for fa in (lambda: self.rt.leggi(lib.STATO, n), lambda: self.rt.deposita([]), self.rt.fotografa, self.rt.scarta):
                 self.deve(ESTATO, fa)
             assert self.rt.corri(1)[0] == ESTATO and self.rt.in_coda() == 0
+            for m, w in self.c.ingressi.items():
+                self.deve(ESTATO, lambda: self.rt.ingresso(m, 0))
+            if self.foto:                       # queste invece vanno in ogni condizione
+                file = os.path.join(self.cartella, 'rotta')
+                self.rt.salva(self.foto[0][0], file)
+                lib.L.fnxrt_foto_libera(self.rt.foto_da(file))
             self.r.choice([self.carica, self.ripristina] if self.foto else [self.carica])()
         else:
             pesi = [10, 5, 12 if self.rt.in_coda() else 2, 3, .5, 1, 1]

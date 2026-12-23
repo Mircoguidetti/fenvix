@@ -1,0 +1,11 @@
+Interprete con codice Python generato (interprete.Interprete(f), di serie) da solo su lr10 intero, sotto misura_albero.py --tetto 13.5:
+letto: 2454447 operazioni
+MISURA_ALBERO: uscita 99 (fermato dal tetto), 38 s, picco della memoria di tutti i processi insieme 12.94 GB, picco della macchina 13.50 GB (campioni ogni 0,2 s)
+
+Programma:
+"""lr10 nell'interprete con codice Python generato: quanta memoria prende (argomento: chip)"""
+import sys; sys.path.insert(0,'/home/claude/fenvix/lab/rtl-fpga/compilatore-v4')
+import percorsi, fnx, interprete
+f=fnx.leggi_testo(open(sys.argv[1],encoding='utf-8').read()); print('letto',len(f.nodi),flush=True)
+r=interprete.Interprete(f); print('costruito',flush=True)
+r.imposta({n:0 for _i,n,_w in f.ingressi}); r.valuta(); r.fronte(); print('un ciclo fatto',flush=True)

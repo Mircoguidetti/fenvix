@@ -1,11 +1,11 @@
-"""Come `esegui.py --a-caso`, per i chip che non stanno in memoria insieme al loro interprete (lr10 intero): prima corre il modello, da solo in un
+"""Come `esegui.py --a-caso`, per i chip troppo grandi per farlo insieme (lr10 intero): prima corre il modello, da solo in un
 processo, poi l'interprete, da solo in un altro; tutti e due scrivono su disco ogni ciclo, e alla fine si confrontano i due file.
 
 Uso: python esegui_grande.py CHIP.fnx NOME --tolti NOME.tolti.txt --cicli N --a-caso SEME [--ogni K]
 CHIP.fnx è il chip dato al compilatore, non quello riscritto (NOME.lavoro/chip.fnx): così si provano anche stato morto e catene. Il programma non
 deve avere letture anticipate: sarebbero registri che nel chip non ci sono, e a caso non si possono mettere uguali. Ingressi a caso a ogni ciclo e
 registri a caso ogni K cicli (0: solo all'inizio): il valore dipende solo da seme, ciclo e nome, quindi è lo stesso nelle due corse. Dello stato tolto
-si guardano solo i nomi. L'interprete è nel modo `tabella`, più lento ma senza codice Python generato: con quello lr10 passa i 13 GB anche da solo.
+si guardano solo i nomi. L'interprete è nel modo `tabella`, più lento ma senza codice Python generato: con quello lr10 è stato fermato a 12,94 GB.
 Se non cambia niente la prova non vale.
 """
 import argparse
@@ -77,7 +77,7 @@ def confronta(file_m, file_v, cicli, tolti=()):
         reg_v = {n: w for n, w in reg_v.items() if n not in tolti}
         if reg_m != reg_v or any(ing_v.get(n) != w for n, w in ing_m.items()):
             raise esegui.Diverso(f'nomi o larghezze diversi fra programma e chip: {sorted(set(reg_m.items()) ^ set(reg_v.items()))[:5]}')
-        prima, cambiati = {}, set()
+        prima, cambiati, valori = {}, set(), {}
         for c in range(cicli):
             (messi, uscite, stato), (messi_v, uscite_v, stato_v) = pickle.load(a), pickle.load(b)
             messi_v, stato_v = ({n: v for n, v in x.items() if n not in tolti} for x in (messi_v, stato_v))
@@ -86,13 +86,15 @@ def confronta(file_m, file_v, cicli, tolti=()):
             diversi = [n for n, v in stato_v.items() if stato[n] != v] + [n for n, v in uscite_v.items() if uscite.get(n) != v]
             if diversi:
                 raise esegui.Diverso(f'ciclo {c}: {len(diversi)} valori diversi, per esempio {diversi[:5]}')
+            for n, v in uscite_v.items():
+                valori.setdefault(n, set()).add(v)
             prima.update(messi)                               # messo dalla prova: non conta come cambiato
             cambiati |= {n for n, v in stato.items() if n in prima and prima[n] != v}
             prima = stato
     if not cambiati:
         raise esegui.Diverso('in tutta la corsa non cambia niente: la prova non vale')
     return {'cicli': cicli, 'registri': len(reg_m), 'registri_cambiati': len(cambiati & reg_m.keys()), 'memorie': len(stato) - len(reg_m),
-            'memorie_cambiate': len(cambiati - reg_m.keys())}
+            'memorie_cambiate': len(cambiati - reg_m.keys()), 'uscite': len(valori), 'uscite_cambiate': sum(len(v) > 1 for v in valori.values())}
 
 
 def main():

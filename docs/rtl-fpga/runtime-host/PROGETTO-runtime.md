@@ -148,13 +148,13 @@ Ognuna con un errore che prenderebbe; alla fine i **guasti**: si rompe una riga 
 | Fotografia su file: ogni byte rovinato, tagliata, di un altro programma | rifiutata |
 
 ## 8. Dove gira
-**Deciso: contenitore di Claude, per tutto.** Strumenti: `gcc` e `python3`, che ci sono già (il nucleo non usa Verilator né CIRCT). Macchina: 4 processori, 15 GB. Durate STIMATE, da sostituire con quelle vere.
+**Deciso: contenitore di Claude, per tutto.** Strumenti: `gcc` e `python3`, che ci sono già (il nucleo non usa Verilator né CIRCT). Macchina: 4 processori, 15 GB. Durate MISURATE il 23/12 (le stime di prima fra parentesi).
 
 | Prova | Durata qui, 4 processi | Si divide? | Memoria | Su GitHub Actions |
 | --- | --- | --- | --- | --- |
-| Tutte le prove una volta | 2-5 min | sì, per seme | sotto 1 GB | 1-2 min in più per far partire la macchina e copiare il ramo; stessi 4 processori: nessun guadagno |
-| Le stesse con AddressSanitizer | 5-10 min | sì, per seme | sotto 2 GB | come sopra |
-| Guasti, circa 80; ci si ferma alla prima prova che se ne accorge | 5-15 min, più 2-5 per ogni guasto non preso | sì, per guasto | sotto 1 GB | con 4 macchine 3-6 min: si risparmiano al più 10 minuti a corsa, ma ogni giro passa da un commit e da un'attesa |
+| Tutte le prove una volta | 25 s (2-5 min) | sì, per seme | sotto 1 GB | 1-2 min in più per far partire la macchina e copiare il ramo; stessi 4 processori: nessun guadagno |
+| Le stesse con AddressSanitizer | 134 s (5-10 min) | sì, per seme | sotto 2 GB | come sopra |
+| Guasti, 1.092 invece degli 80 previsti (li sceglie un programma, uno per riga); ci si ferma alla prima prova che se ne accorge | 21-33 min (5-15) | sì, per guasto | sotto 2 GB | con 4 macchine circa 6 min: si risparmiano 15 minuti, ma si fanno poche volte e si leggono i risultati a mano |
 
 **Stesso risultato nei due posti?** Sì per "passa o non passa": semi fissi e nessun tempo misurato. Un compilatore di versione diversa può solo dare avvisi diversi.
 **Perché non GitHub:** le macchine standard sono gratis (il ramo è pubblico), ma il guadagno è di minuti e ogni giro di correzione chiede un commit e un'attesa. **Quando si rifà il conto:** se le durate vere di una
@@ -197,3 +197,11 @@ Un giro = skill gstack `plan-eng-review` su questo file e un revisore esterno nu
 | 5 | 0 / 0 / 0 / 3 PULITO | 0 / 0 / 1 / 2 PULITO | corretti tutti (`gstack/05`); il medio corretto si fa rileggere |
 | 6 | 0 / 0 / 1 / 3 PULITO | 0 / 0 / 1 / 4 PULITO | corretti tutti (`gstack/06`); tolte le regole speciali sull'errore in coda, che davano un medio a ogni giro. Si fa rileggere |
 | 7 | 0 / 0 / 0 / 3 PULITO | 0 / 0 / 0 / 4 PULITO | solo bassi: corretti, piano chiuso senza un altro giro (`gstack/07`) |
+
+Sul codice (`review` completa con `--all-specialists`):
+
+| Giro | gstack `review` | Revisore esterno | Dopo |
+| --- | --- | --- | --- |
+| 1 | 0 / 0 / 2 / 7 PULITO | 0 / 0 / 1 / 4 PULITO | corretti tutti (`gstack/08`); ci sono medi, quindi si rifà il giro |
+| 2 | 0 / 0 / 0 / 3 PULITO | 0 / 0 / 1 / 4 PULITO | corretti tutti (`gstack/09`); c'è un medio, quindi si rifà il giro |
+| 3 | 0 / 0 / 0 / 3 PULITO | 0 / 0 / 0 / 4 PULITO | solo bassi: corretti, prove rifatte, revisione chiusa senza un altro giro (`gstack/10`) |

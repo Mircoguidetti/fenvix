@@ -29,13 +29,13 @@ static void blocco(struct sha256 *s, const uint8_t *p) {
   for (int i = 0; i < 8; i++) s->h[i] += v[i];
 }
 
-void sha256_inizia(struct sha256 *s) {
+void fnx_sha256_inizia(struct sha256 *s) {
   static const uint32_t h[8] = {0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19};
   memcpy(s->h, h, sizeof h);
   s->n = 0;
 }
 
-void sha256_aggiungi(struct sha256 *s, const void *d, size_t n) {
+void fnx_sha256_aggiungi(struct sha256 *s, const void *d, size_t n) {
   const uint8_t *p = d;
   while (n) {
     size_t r = s->n % 64, m = 64 - r < n ? 64 - r : n;
@@ -50,12 +50,12 @@ void sha256_aggiungi(struct sha256 *s, const void *d, size_t n) {
   }
 }
 
-void sha256_finisci(struct sha256 *s, uint8_t out[32]) {
+void fnx_sha256_finisci(struct sha256 *s, uint8_t out[32]) {
   static const uint8_t uno[64] = {0x80};
   uint64_t bit = s->n * 8;
   uint8_t l[8];
-  sha256_aggiungi(s, uno, 1 + (119 - s->n % 64) % 64);
+  fnx_sha256_aggiungi(s, uno, 1 + (119 - s->n % 64) % 64);
   for (int i = 0; i < 8; i++) l[i] = (uint8_t)(bit >> (56 - 8 * i));
-  sha256_aggiungi(s, l, 8);
+  fnx_sha256_aggiungi(s, l, 8);
   for (int i = 0; i < 32; i++) out[i] = (uint8_t)(s->h[i / 4] >> (24 - 8 * (i % 4)));
 }

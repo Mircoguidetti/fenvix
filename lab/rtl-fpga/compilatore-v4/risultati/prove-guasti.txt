@@ -1,58 +1,119 @@
-P6, guasti: 320 s
+P6, guasti: 325 s
    preso     3 divisione accettata per un altro chip: {'presi': 3, 'prove': 3}
+   preso     3 divisione accettata per un altro numero di FPGA: {'presi': 3, 'prove': 3}
    preso     3 la riga di comando ignora --divisione: {'presi': 3, 'prove': 3}
    preso     3 la riga di comando ignora i semi: {'presi': 3, 'prove': 3}
+   preso     3 un Rn fuori dai limiti accettato: {'presi': 3, 'prove': 3}
+   preso     3 una divisione data di un altro chip si accetta: {'si ferma (IndexError)': 3, 'presi': 3, 'prove': 3}
+   preso     3 valore di serie di --F: {'presi': 3, 'prove': 3}
+   preso     3 valore di serie di --memorie-ogni: {'presi': 3, 'prove': 3}
+   preso     3.1 --osserva insieme a --tieni-stato-morto: {'presi': 3, 'prove': 3}
+   preso     3.1 catene di mux cercate prima di togliere lo stato morto: {'presi': 3, 'prove': 3}
+   preso     3.1 i nomi tolti non sono tutti scritti: {'presi': 3, 'prove': 3}
+   preso     3.1 il chip si compila con lo stato morto, ma si dice tolto: {'presi': 101, 'prove': 300}
    preso     3.1 la riga di comando ignora --osserva: {'presi': 3, 'prove': 3}
+   preso     3.1 nessuna uscita dipende da uno stato, e si va avanti: {'presi': 3, 'prove': 3}
+   preso     3.1 si osserva uno stato che non c'è, senza dirlo: {'presi': 3, 'prove': 3}
    preso     3.1 stato morto: il next dei registri vivi non si segue: {'si ferma (ErroreFnx)': 173, 'presi': 173, 'programmi': 103, 'rifiutati': 24}
    preso     3.1 stato morto: le scritture delle memorie vive non si seguono: {'programmi': 176, 'si ferma (ErroreFnx)': 96, 'presi': 96, 'rifiutati': 28}
+   preso     3.2 LUT non fuse: {'presi': 118, 'prove': 300}
+   preso     3.2 catene di mux non raccolte: {'presi': 3, 'prove': 3}
    preso     3.2 letture anticipate: divisione rifatta senza quella di prima: {'si ferma (KeyError)': 229, 'presi': 229, 'programmi': 61, 'rifiutati': 10}
-   preso     3.3 numero della parola preso dalla posizione: {'programmi': 261, 'presi dal controllo a parte': 60, 'presi': 60, 'eseguiti e diversi': 52, 'rifiutati': 39}
+   preso     3.2 parole non bilanciate: {'presi': 44, 'prove': 300}
+   preso     3.2 restano anche le letture anticipate che non servono: {'presi': 51, 'prove': 300}
+   preso     3.2 un ingresso con il nome di una copia fra FPGA è accettato: {'si ferma (ErroreCompila4)': 3, 'presi': 3, 'prove': 3}
+   preso     3.3 nelle copie manca il posto del padrone: {'programmi': 261, 'presi dal controllo a parte': 102, 'presi': 102, 'eseguiti e diversi': 102, 'rifiutati': 39}
+   preso     3.3 numero della parola preso dalla posizione: {'programmi': 261, 'rifiutati': 39, 'presi dal controllo a parte': 60, 'presi': 60, 'eseguiti e diversi': 52}
    preso     3.3 un `next` non conta come lettura: {'programmi': 220, 'si ferma (KeyError)': 48, 'presi': 48, 'rifiutati': 32}
    preso     3.3 un'uscita non conta come lettura: {'programmi': 237, 'rifiutati': 38, 'si ferma (ErroreCompila4)': 25, 'presi': 25}
    preso     3.4 catena di riporto spezzata: {'programmi': 262, 'rifiutati': 38, 'presi dal controllo a parte': 114, 'presi': 114, 'eseguiti e diversi': 71}
+   preso     3.4 con N 1 le memorie per la strada di N > 1: {'presi': 69, 'prove': 300}
+   preso     3.4 con le memorie, meno di N core si accettano: {'presi': 3, 'prove': 3}
    preso     3.4 il primo passo della divisione non si fa: {'presi': 36, 'prove': 36}
    preso     3.4 il seme non conta: {'presi': 36, 'prove': 36}
+   preso     3.4 istruzioni senza legami, tutte nel primo core: {'presi': 3, 'prove': 3}
    preso     3.4 memorie dove capita con N > 1: {'programmi': 265, 'rifiutati': 35, 'presi dal controllo a parte': 72, 'presi': 72, 'eseguiti e diversi': 0}
    preso     3.4 memorie nei primi core invece che nei posti fissi: {'programmi': 260, 'rifiutati': 40, 'presi dal controllo a parte': 37, 'presi': 37, 'eseguiti e diversi': 0}
+   preso     3.4 memorie senza istruzioni nel core 0: {'presi': 3, 'prove': 3}
+   preso     3.4 memorie senza istruzioni non contate: {'presi': 3, 'prove': 3}
+   preso     3.4 memorie senza istruzioni sempre nel primo core con memoria: {'presi': 3, 'prove': 3}
+   preso     3.4 posti fissi con N 3: passo 0: {'si ferma (ErroreCompila4)': 3, 'presi': 3, 'prove': 3}
+   preso     3.4 posti fissi con N 3: passo 2: {'si ferma (ErroreCompila4)': 3, 'presi': 3, 'prove': 3}
+   preso     3.4 posti fissi diversi da quelli di O8: {'presi': 3, 'prove': 3}
+   preso     3.4 posti sul toro scelti senza guardare il traffico: {'presi': 3, 'prove': 3}
+   preso     3.4 senza memorie N conta: {'presi': 3, 'prove': 3}
+   preso     3.4 un core del toro resta vuoto: {'presi': 36, 'prove': 36}
    preso     3.4 un passo solo, ma scritto come due: {'presi': 35, 'prove': 36}
    preso     3.4 una LLD in un altro core: {'programmi': 262, 'rifiutati': 38, 'presi dal controllo a parte': 144, 'presi': 144, 'eseguiti e diversi': 30}
-   preso     3.5 LLD dopo una LST: {'programmi': 264, 'rifiutati': 36, 'presi dal controllo a parte': 49, 'presi': 49, 'eseguiti e diversi': 16}
+   preso     3.5 LLD dopo una LST: {'programmi': 264, 'presi dal controllo a parte': 49, 'presi': 49, 'eseguiti e diversi': 16, 'rifiutati': 36}
    preso     3.5 LST in ordine sbagliato: {'programmi': 265, 'rifiutati': 35, 'presi dal controllo a parte': 47, 'presi': 47, 'eseguiti e diversi': 6}
+   preso     3.5 gli arrivi non sono pronti dal ciclo 0: {'presi': 282, 'prove': 300}
    preso     3.5 un SEND dura un ciclo meno del vero: {'programmi': 261, 'rifiutati': 39, 'presi dal controllo a parte': 45, 'presi': 45, 'eseguiti e diversi': 45}
    preso     3.5 un risultato si legge un ciclo prima: {'programmi': 259, 'presi dal controllo a parte': 256, 'presi': 256, 'eseguiti e diversi': 256, 'rifiutati': 41}
+   preso     3.6 al più 3 giri di rimedi invece di 8: {'presi': 37, 'prove': 300}
    preso     3.6 arrivi dei SEND nella parte della pipeline: {'programmi': 281, 'presi dal controllo a parte': 247, 'presi': 247, 'eseguiti e diversi': 247, 'rifiutati': 19}
+   preso     3.6 costanti prima nella rete: {'presi': 242, 'prove': 300}
    preso     3.6 costanti sopra i registri della rete: {'programmi': 261, 'rifiutati': 39, 'presi dal controllo a parte': 15, 'presi': 15, 'eseguiti e diversi': 14}
+   preso     3.6 il rimedio a anche per chi ha la pipeline piena: {'presi': 7, 'prove': 300}
+   preso     3.6 il rimedio a anche per chi ha troppe copie: {'presi': 4, 'prove': 300}
+   preso     3.6 ingressi nella parte della rete: {'presi': 214, 'prove': 300}
    preso     3.6 registro di un'uscita riusato: {'programmi': 261, 'presi dal controllo a parte': 112, 'presi': 112, 'eseguiti e diversi': 100, 'rifiutati': 39}
    preso     3.6 registro libero prima dell'ultima lettura: {'programmi': 262, 'presi dal controllo a parte': 211, 'presi': 211, 'eseguiti e diversi': 211, 'rifiutati': 38}
    preso     3.6 rimedio a: i SEND non partono più tardi: {'presi': 3, 'prove': 3}
+   preso     3.6 rimedio a: ritardati i SEND verso tutti i core: {'presi': 18, 'prove': 300}
+   preso     3.6 rimedio b: chi legge una copia non se ne va: {'presi': 3, 'prove': 3}
    preso     3.6 rimedio b: chi scrive una parola non va insieme a chi la legge: {'presi': 3, 'prove': 3}
    preso     3.6 riparto: arrivi contati nella pipeline: {'presi': 99, 'prove': 300}
    preso     3.6 riparto: copie contate nella pipeline: {'presi': 88, 'prove': 300}
+   preso     3.6 riparto: costanti contate nella rete: {'presi': 95, 'prove': 300}
    preso     3.6 riparto: il core d'arrivo non si guarda: {'presi': 59, 'prove': 300}
+   preso     3.6 riparto: in core lontani: {'presi': 2, 'prove': 300}
+   preso     3.6 riparto: ingressi contati nella rete: {'presi': 96, 'prove': 300}
    preso     3.6 riparto: le copie di una parola spostata non si contano: {'presi': 44, 'prove': 300}
+   preso     3.6 riparto: si spostano anche le memorie: {'presi': 3, 'prove': 3}
    preso     3.6 riparto: spezza i gruppi: {'programmi': 262, 'rifiutati': 38, 'presi dal controllo a parte': 3, 'presi': 3, 'eseguiti e diversi': 1}
    preso     3.6 riparto: un tetto solo: {'presi': 16, 'prove': 300}
+   preso     3.6 un core pieno fino all'ultimo registro si rifiuta: {'presi': 3, 'prove': 300}
    preso     3.6 un tetto solo per i registri: {'programmi': 282, 'si ferma (ErroreISA)': 6, 'presi': 48, 'presi dal controllo a parte': 42, 'eseguiti e diversi': 42, 'rifiutati': 12}
    preso     3.7 a parità vince l'ultimo XSEND più tardi: {'presi': 5, 'prove': 300}
+   preso     3.7 i candidati di una corsa vecchia restano: {'presi': 104, 'prove': 120}
+   preso     3.7 i candidati non scelti si cancellano: {'presi': 74, 'prove': 120}
    preso     3.7 limite del programma tolto: {'presi': 3, 'prove': 3}
    preso     3.7 limite della memoria tolto: {'presi': 3, 'prove': 3}
+   preso     3.7 lunghezza del programma: quella del core più corto: {'presi': 228, 'prove': 300}
+   preso     3.7 memoria di un core con N 1: sempre due URAM: {'presi': 3, 'prove': 3}
+   preso     3.7 memoria di un core con N > 1: la regola di oggi: {'si ferma (ErroreCompila4)': 3, 'presi': 3, 'prove': 3}
+   preso     3.7 nell'errore il motivo di un seme solo: {'presi': 3, 'prove': 3}
    preso     3.7 scelto il candidato più lungo: {'presi': 86, 'prove': 300}
-   preso     3.7 su disco solo il primo seme: {'presi': 28, 'prove': 120}
+   preso     3.7 su disco solo il primo seme: {'presi': 52, 'prove': 120}
+   preso     3.7 ultimo XSEND: preso il primo: {'presi': 168, 'prove': 300}
+   preso     3.7 un programma proprio al limite si rifiuta: {'presi': 3, 'prove': 3}
+   preso     3.7 una memoria proprio al limite si rifiuta: {'si ferma (ErroreCompila4)': 3, 'presi': 3, 'prove': 3}
+   preso     3.8 spostamento di alberi: il riparto cambia la divisione sotto: {'presi': 3, 'prove': 3}
+   preso     3.8 spostamento di alberi: il riparto si fa anche quando non si deve: {'presi': 3, 'prove': 3}
+   preso     3.8 spostamento di alberi: se non può partire si ferma tutto: {'si ferma (ErroreParti)': 3, 'presi': 3, 'prove': 3}
    preso     3.8 spostamento fermato dopo la prima FPGA: {'presi': 2, 'prove': 300}
+   preso     3.8 spostamento tenuto anche se non scende: {'presi': 81, 'prove': 300}
    preso     3.8 spostamento tenuto anche se peggiora: {'presi': 90, 'prove': 300}
    preso     3.8 spostata la FPGA più svelta: {'presi': 68, 'prove': 300}
    preso     3.8 su disco lo spostamento non si tiene: {'presi': 6, 'prove': 120}
    preso     3.9 base della memoria sbagliata: {'programmi': 261, 'presi dal controllo a parte': 13, 'presi': 13, 'eseguiti e diversi': 6, 'rifiutati': 39}
    preso     3.9 caselle scambiate fra due parole: {'programmi': 261, 'presi dal controllo a parte': 170, 'presi': 170, 'eseguiti e diversi': 155, 'rifiutati': 39}
    preso     3.9 costante cambiata: {'programmi': 261, 'presi dal controllo a parte': 231, 'presi': 231, 'eseguiti e diversi': 138, 'rifiutati': 39}
+   preso     3.9 esce un programma con altri parametri: {'presi': 3, 'prove': 3}
+   preso     3.9 esce un programma fatto con altri candidati: {'presi': 3, 'prove': 3}
    preso     3.9 gli errori del controllo non fermano: {'presi': 59, 'prove': 75}
-   preso     3.9 il programma vecchio resta: {'presi': 16, 'prove': 120}
+   preso     3.9 il programma vecchio resta: {'presi': 120, 'prove': 120}
+   preso     3.9 limite delle caselle tolto: {'presi': 3, 'prove': 3}
+   preso     3.9 programma scritto prima del controllo: {'presi': 59, 'prove': 75}
    preso     3.9 su disco gli errori degli scambi si perdono: {'presi': 43, 'prove': 75}
    preso     3.9 su disco gli errori di una FPGA si perdono: {'presi': 52, 'prove': 75}
    preso     3.9 su disco il controllo accetta le parole non lette: {'presi': 9, 'prove': 75}
    preso     3.9 su disco il controllo non sa N: {'presi': 7, 'prove': 75}
+   preso     3.9 su disco il controllo non si fa: {'presi': 53, 'prove': 75}
    preso     3.9 un SEND verso un core che non esiste: {'programmi': 261, 'presi dal controllo a parte': 228, 'presi': 228, 'eseguiti e diversi': 228, 'rifiutati': 39}
    preso     3.9 una destinazione della casella manca: {'programmi': 261, 'presi dal controllo a parte': 196, 'presi': 196, 'eseguiti e diversi': 183, 'rifiutati': 39}
    preso     3.9 una larghezza cambiata nel documento: {'programmi': 261, 'presi dal controllo a parte': 261, 'presi': 261, 'eseguiti e diversi': 73, 'rifiutati': 39}
    preso     3.9 valore iniziale di un arrivo preso dalla parola 0: {'programmi': 261, 'presi dal controllo a parte': 114, 'presi': 114, 'eseguiti e diversi': 95, 'rifiutati': 39}
+   preso     4 P8 una FPGA da sola: un ingresso con una parola in meno: {'presi': 36, 'prove': 300}
 TUTTO BENE

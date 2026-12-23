@@ -1,0 +1,1 @@
+module t(input clk, input a, b, input [3:0] x, output [7:4] z); reg [7:4] m = 4'd9; reg [4:7] n = 4'd5; always @(posedge clk) begin if (a) m[5:4] <= x[1:0]; if (b) m[7] <= x[2]; if (a) n[4:5] <= x[1:0]; end assign z = m ^ {n[4],n[6:7],n[5]}; endmodule

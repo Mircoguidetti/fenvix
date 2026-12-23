@@ -1,9 +1,14 @@
-P2, circuiti a caso contro l'interprete: 51 s
+P2, circuiti a caso contro l'interprete: 25 s
      1577  F > 1
+     1129  FPGA eseguite anche da sole
       851  N > 1 con memorie
+     7978  SEND ritardati, controllati
        38  alberi spostati
+      515  core con costanti anche nella rete
+     2144  core pieni fino all'ultimo registro
       896  due passi con lavoro urgente
      2059  eseguiti
+      741  letture anticipate
       509  parole non lette tolte
        19  rifiutato: dopo 8 giri
       273  rifiutato: nessun rimedio

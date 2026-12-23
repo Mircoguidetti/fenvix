@@ -7,7 +7,7 @@
 
 struct lettore {
   struct fnx_json *d;
-  size_t n, p;
+  size_t n, p;                  /* si legge solo prima di n */
   char *err;
   size_t nerr;
   int esito;
@@ -58,7 +58,6 @@ static int utf8(const unsigned char *p, size_t resta) {
   unsigned c = p[0], v;
   int n = c < 0x80 ? 1 : c >= 0xc2 && c < 0xe0 ? 2 : c >= 0xe0 && c < 0xf0 ? 3 : c >= 0xf0 && c < 0xf5 ? 4 : 0;
   if (!n || (size_t)n > resta) return 0;
-  if (n == 1) return 1;
   v = c & (0x7fu >> n);
   for (int i = 1; i < n; i++) {
     if ((p[i] & 0xc0) != 0x80) return 0;
@@ -178,7 +177,7 @@ static int chiavi(struct lettore *l, uint32_t i) {
     for (; tab[h]; h = (h + 1) & (m - 1))
       if (!strcmp(t + x[tab[h]].chiave, t + x[k].chiave)) {
         sbaglia(l, "chiave ripetuta");
-        snprintf(l->err, l->nerr, "JSON: chiave ripetuta \"%.80s\"", t + x[k].chiave);
+        snprintf(l->err, l->nerr, "JSON: chiave ripetuta \"%.200s\"", t + x[k].chiave);
         free(tab);
         return 0;
       }
@@ -252,7 +251,7 @@ static int valore(struct lettore *l, int fondo) {
   return c == '[' || chiavi(l, i);
 }
 
-int json_leggi(struct fnx_json *d, char *t, size_t n, char *err, size_t nerr) {
+int fnx_json_leggi(struct fnx_json *d, char *t, size_t n, char *err, size_t nerr) {
   struct lettore l = {d, n, 0, err, nerr, 0};
   memset(d, 0, sizeof *d);
   d->t = t;
@@ -263,18 +262,18 @@ int json_leggi(struct fnx_json *d, char *t, size_t n, char *err, size_t nerr) {
   return l.esito;
 }
 
-void json_libera(struct fnx_json *d) {
+void fnx_json_libera(struct fnx_json *d) {
   free(d->x);
   memset(d, 0, sizeof *d);
 }
 
-uint32_t json_figlio(const struct fnx_json *d, uint32_t i) {
+uint32_t fnx_json_figlio(const struct fnx_json *d, uint32_t i) {
   return (d->x[i].tipo == J_LISTA || d->x[i].tipo == J_OGGETTO) && d->x[i].n ? i + 1 : 0;
 }
 
-uint32_t json_cerca(const struct fnx_json *d, uint32_t oggetto, const char *chiave) {
+uint32_t fnx_json_cerca(const struct fnx_json *d, uint32_t oggetto, const char *chiave) {
   if (d->x[oggetto].tipo != J_OGGETTO) return 0;
-  for (uint32_t k = json_figlio(d, oggetto); k; k = d->x[k].segue)
+  for (uint32_t k = fnx_json_figlio(d, oggetto); k; k = d->x[k].segue)
     if (!strcmp(d->t + d->x[k].chiave, chiave)) return k;
   return 0;
 }

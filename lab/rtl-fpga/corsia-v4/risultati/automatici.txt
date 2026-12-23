@@ -1,0 +1,17 @@
+fermato   riga 154: "v['core'] == self.base" -> "v['core'] != self.base" P6: MemoryError ''
+uguale    riga 120: '1' -> '2' larghezza 1 o 2: una parola tutte e due
+uguale    riga 190: 'k[1] >= n' -> 'k[1] > n' un arrivo nel ciclo di adesso è già stato controllato: i nuovi arrivano dopo
+uguale    riga 203: 'prima[-1][1] if prima else None' -> '(None)' solo il testo di un errore
+uguale    riga 208: 'fine - self.j * p.vcpl' -> '(fine + self.j * p.vcpl)' solo il testo di un errore
+uguale    riga 211: '1' -> '2' si tiene una scrittura in più, più vecchia: conta sempre l'ultima
+fermato   riga 221: "v['core'] == p.base" -> "v['core'] != p.base" P6: MemoryError ''
+uguale    riga 238: '"core " + str(c) if s is None else "corsia posto " + str(s)' -> '("core " + str(c))' solo il testo di un errore
+uguale    riga 238: '"core " + str(c) if s is None else "corsia posto " + str(s)' -> '("corsia posto " + str(s))' solo il testo di un errore
+uguale    riga 238: 's is None' -> 's is not None' solo il testo di un errore
+uguale    riga 243: '0' -> '1' un campo che l'istruzione non ha: `alu` non lo guarda
+uguale    riga 243: '0' -> '1' un campo che l'istruzione non ha: `alu` non lo guarda
+uguale    riga 247: '1' -> '2' nessuna scrittura: l'intervallo resta vuoto, prima del ciclo 0
+uguale    riga 247: '1' -> '2' nessuna scrittura: l'intervallo resta vuoto, prima del ciclo 0
+uguale    riga 275: '1' -> '2' nessuna scrittura: finisce comunque prima del ciclo 0
+uguale    riga 275: '1' -> '2' nessuna scrittura: finisce comunque prima del ciclo 0
+260 cambi: {'visti': 244, 'uguali': 14, 'SFUGGITI': 0, 'fermati da tempo o memoria': 2}

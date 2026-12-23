@@ -23,9 +23,9 @@ struct fnx_json {
   size_t n, cap;
 };
 
-/* `t` ha un byte in più dopo `n`. Torna 0, 1 se il testo è sbagliato (con err), 2 se manca la memoria. Va liberato sempre */
-int json_leggi(struct fnx_json *d, char *t, size_t n, char *err, size_t nerr);
-void json_libera(struct fnx_json *d);
-uint32_t json_figlio(const struct fnx_json *d, uint32_t i);                        /* il primo, 0 se non ce n'è */
-uint32_t json_cerca(const struct fnx_json *d, uint32_t oggetto, const char *chiave); /* 0 se non c'è o non è un oggetto */
+/* Dei `n` byte di `t` si scrive solo dentro. Torna 0, 1 se il testo è sbagliato (con err), 2 se manca la memoria. Va liberato sempre */
+int fnx_json_leggi(struct fnx_json *d, char *t, size_t n, char *err, size_t nerr);
+void fnx_json_libera(struct fnx_json *d);
+uint32_t fnx_json_figlio(const struct fnx_json *d, uint32_t i);                        /* il primo, 0 se non ce n'è */
+uint32_t fnx_json_cerca(const struct fnx_json *d, uint32_t oggetto, const char *chiave); /* 0 se non c'è o non è un oggetto */
 #endif

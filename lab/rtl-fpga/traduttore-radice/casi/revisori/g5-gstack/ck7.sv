@@ -1,0 +1,1 @@
+module t(input clk, input rst, input [3:0] x, output y, output logic k); logic ck; assign ck = ~clk; reg r1 = 0; reg [1:0] l; wire [1:0] m = l + 1; wire d = m[0]; assign y = r1; always_ff @(posedge ck) k <= x[0]; always @(posedge ck or posedge rst) if (rst) r1 <= 1; else begin l <= x[1:0]; r1 <= r1 + 1; end endmodule
