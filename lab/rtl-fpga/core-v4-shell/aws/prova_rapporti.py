@@ -32,10 +32,13 @@ CORE = {**dict.fromkeys('im im_q im_primo im_ultimo im_vq pc c_n c_testa c_coda 
         **dict.fromkeys('mem mem_q'.split(), 'memoria'), **dict.fromkeys('cas cas_q'.split(), 'cassetta'),
         **dict.fromkeys('xf x_w x_r x_testa'.split(), 'coda'), **dict.fromkeys('inj_v inj_dst inj_rd inj_val'.split(), 'rete'),
         **dict.fromkeys('q_sp q_cas q_ctl plen rd_doppi'.split(), 'porta')}
-MACCHINA = {**dict.fromkeys('vcpl maschera corsa n_vcycle fermi ha_fermata n_agenda n_passi n_stato rnd q_max h_ack q_macch q_core q_reg'.split(), 'porta'),
-            'err': 'errori'}
-TABELLA = {'fnx_cl': 'ponte', 'fnx_macchina': 'anello', 'fnx4_anello': 'anello', 'fnx4_macchina': MACCHINA, 'fnx4_core': CORE, 'fnx4_alu': 'alu',
-           'fnx4_passo': collections.defaultdict(lambda: 'passo', stato='stato', pcnt='stato'), 'fnx4_raccolta': 'raccolta', 'fnx4_consegna': 'consegna',
+MACCHINA = {**dict.fromkeys('vcpl maschera corsa n_vcycle fermi ha_fermata n_agenda n_passi n_stato rnd k_rnd q_max q_ack q_macch q_reg'.split(), 'porta'),
+            **dict.fromkeys('err e_core e_riga'.split(), 'errori'), **dict.fromkeys('k_attivo k_prep_inizio k_prep_fine'.split(), 'stato'),
+            **dict.fromkeys('k_av k_fine k_j0'.split(), 'passo'),
+            **dict.fromkeys('d_req d_we d_avvio d_core d_addr d_wd r_req r_we r_avvio r_addr r_wd r_letto r_rd a_reg b_reg a_ack b_ack b_riga h_ack h_rd'.split(), 'ponte')}
+TABELLA = {'fnx_cl': 'ponte', 'fnx_macchina': {**dict.fromkeys('n_req n_we n_addr n_wd'.split(), 'ponte'), **dict.fromkeys('freno y_leggi y_scrivi y_quale y_wd z_leggi z_scrivi z_quale z_wd q_reg'.split(), 'anello')},
+            'fnx4_anello': 'anello', 'fnx4_macchina': MACCHINA, 'fnx4_core': CORE, 'fnx4_alu': 'alu',
+           'fnx4_passo': collections.defaultdict(lambda: 'passo', stato='stato', pcnt='stato', attivo='stato', quasi='stato'), 'fnx4_raccolta': 'raccolta', 'fnx4_consegna': 'consegna',
            'fnx_nodo': 'rete', 'rf_diviso_rete256_lutram': 'banco', 'copia_bram_256': 'banco', 'copia_lr_256': 'banco'}
 DA_V4, A_V4 = {'passo', 'cassetta', 'coda', 'altro'}, {'stato', 'passo', 'emissione', 'cassetta', 'coda', 'altro'}
 CONTANO = ('solo_v4', 'oggi', 'scambio')

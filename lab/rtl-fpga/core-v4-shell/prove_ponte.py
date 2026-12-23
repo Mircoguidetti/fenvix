@@ -1,0 +1,138 @@
+"""Il ponte `rtl/fnx4_cl.sv` da solo, con tutte le prove del ponte della fase 3 (`fase3/banco/test_cl.py`, usate da fuori e non cambiate).
+
+Quelle prove hanno dentro la macchina di oggi, che risponde il ciclo dopo: qui le si mettono davanti dei registri, così risponde RIT cicli
+dopo come quella v4. In più: i cicli di una chiamata XDMA da 4 e 8 KB, che devono restare quelli di oggi (`CL.md` §3, limite 8 µs).
+Con --guasti: i guasti di `test_guasti_cl.py` che valgono anche per questo ponte e quelli scritti qui, solo con le prove dirette.
+
+Uso: python3 prove_ponte.py [--caso 28] [--seme 1]
+     python3 prove_ponte.py --guasti [--parte K/N] [--solo TESTO]
+"""
+import argparse
+import os
+import re
+import sys
+import tempfile
+import time
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+FASE3 = os.path.join(QUI, '..', 'fase3')
+sys.path.insert(0, os.path.join(FASE3, 'banco'))
+import rtl  # noqa: E402
+import rtl_cl  # noqa: E402
+import test_cl  # noqa: E402
+import test_guasti_cl  # noqa: E402
+
+PONTE = os.path.join(QUI, 'rtl', 'fnx4_cl.sv')
+RIT = int(re.search(r'localparam int RIT = (\d+);', open(PONTE).read())[1])
+OGGI = {'w': {4096: 540, 8192: 1070}, 'r': {4096: 660, 8192: 1310}}      # cicli al più: CL.md §3 dice 527 e 648 per 4 KB
+# quelli di oggi che nominano righe riscritte: qui sotto ci sono i loro gemelli
+RISCRITTI = {'lettura: dato nella corsia sbagliata', 'lettura: riga della battuta dopo uguale', 'rlast una battuta prima', 'arready alto mentre aspetta rready'}
+NUOVI = {
+    'lettura: dato nella corsia sbagliata': ('p_componi[p_va_corsia[RIT]*64 +: 64]', 'p_componi[p_corsia*64 +: 64]'),
+    'lettura: riga della battuta dopo uguale': ("p_riga <= p_riga + 1; p_battuta <= p_battuta + 1;\n                if (aperte_n", "p_battuta <= p_battuta + 1;\n                if (aperte_n"),
+    'rlast una battuta prima': ('pcis_rlast = p_uscita == p_len;', 'pcis_rlast = p_uscita + 1 == p_len || p_len == 0;'),
+    'arready alto mentre aspetta rready': ('pcis_arready = ps == P_LIBERO && !pcis_awvalid && !rst;', 'pcis_arready = (ps == P_LIBERO || p_rv) && !pcis_awvalid && !rst;'),
+    'lettura: risposta presa un ciclo prima': ('if (p_va[RIT]) p_componi[p_va_corsia[RIT]', 'if (p_va[RIT-1]) p_componi[p_va_corsia[RIT-1]'),
+    'lettura: corsia fuori finestra non a zero': ("p_va_porta[RIT] ? h_rd : 64'b0", 'h_rd'),
+    'lettura: battuta mandata prima che sia intera': ("if (p_va[RIT] && p_va_corsia[RIT] == 3'd7)", "if (p_va[RIT] && p_va_corsia[RIT] == 3'd6)"),
+    'lettura: battuta in p_rbuf sovrascritta': ('if (p_composta && (!p_rv || r_presa))', 'if (p_composta)'),
+    'lettura: tre battute aperte': ('if (aperte_n < 2\'d2) begin p_chiede', 'if (aperte_n < 2\'d3) begin p_chiede'),
+    'lettura: una battuta aperta alla volta': ("if (aperte_n < 2'd2) begin p_chiede <= 1'b1; p_aperte <= aperte_n + 2'd1; end\n              end", 'end'),
+    'lettura: la battuta che aspettava non parte': ("else if (!p_chiede && !p_tutte && aperte_n < 2'd2)", "else if (1'b0)"),
+    'lettura: letture in viaggio al reset': ("p_va <= '0; p_composta <= 1'b0; p_rv <= 1'b0;", "p_composta <= 1'b0;"),
+    'OCL: risposta un ciclo prima': ('O_RISPOSTA: if (o_atteso[RIT])', 'O_RISPOSTA: if (o_atteso[RIT-1])'),
+    'OCL: risposta senza aspettare': ('O_RISPOSTA: if (o_atteso[RIT])', "O_RISPOSTA: if (1'b1)"),
+}
+
+
+def macchina_lenta(cartella):
+    """la macchina di oggi con 2 registri sulla porta all'andata e RIT - 3 al ritorno: porte e gerarchia uguali, dentro vede i segnali v_*."""
+    t = open(os.path.join(rtl.RTL, 'fnx_macchina.sv')).read()
+    i = t.index('\n);\n', t.index('\nmodule fnx_macchina #(')) + 4
+    corpo = re.sub(r'(?<!\.)\bh_(req|we|addr|wd|ack|rd)\b', r'v_\1', t[i:])
+    fuori = os.path.join(cartella, 'fnx_macchina.sv')
+    with open(fuori, 'w') as f:
+        f.write(t[:i] + f"""
+  logic [97:0] v_a [1:2];
+  logic [64:0] v_r [1:{RIT - 3}];
+  logic        v_req, v_we, v_ack;
+  logic [31:0] v_addr;
+  logic [63:0] v_wd, v_rd;
+  assign {{v_req, v_we, v_addr, v_wd}} = v_a[2];
+  assign {{h_ack, h_rd}} = v_r[{RIT - 3}];
+  always_ff @(posedge clk) begin
+    v_a[1] <= {{h_req && !rst, h_we, h_addr, h_wd}};
+    v_a[2] <= {{v_a[1][97] && !rst, v_a[1][96:0]}};
+    v_r[1] <= {{v_ack, v_rd}};
+    for (int d = 2; d <= {RIT - 3}; d++) v_r[d] <= v_r[d-1];
+  end
+""" + corpo)
+    return fuori
+
+
+def usa(cartella, guasto=None):
+    testo = open(PONTE).read()
+    if guasto:
+        n = testo.count(guasto[0])
+        assert n == 1, f'guasto non applicabile: «{guasto[0]}» c\'è {n} volte'
+        testo = testo.replace(*guasto)
+    ponte = os.path.join(cartella, 'fnx4_cl.sv')
+    with open(ponte, 'w') as f:
+        f.write(testo)
+    rtl_cl.SORGENTI_RTL = [x for x in rtl.SORGENTI_RTL if not x.endswith('/fnx_macchina.sv')] + [macchina_lenta(cartella), ponte]
+    rtl_cl._LIBRERIE.clear()
+
+
+def tempi():
+    m = test_cl.macchina()
+    p, a, out = test_cl.Porta(m), test_cl.byte(test_cl.ind(0, 2, 0)), []
+    for verso, fai in (('w', lambda n: p.dma_w(a, bytes(n), intero=True)), ('r', lambda n: p.dma_r(a, n, intero=True))):
+        for n, al_piu in OGGI[verso].items():
+            c0 = m.so.br_cicli_f(0)
+            fai(n)
+            c = m.so.br_cicli_f(0) - c0
+            assert c <= al_piu, f'{verso} {n} B: {c} cicli, al più {al_piu}'
+            out.append(f'{verso} {n} B {c} cicli')
+    return ', '.join(out)
+
+
+def guasti(parte, solo):
+    k, n = (int(x) for x in parte.split('/'))
+    tutti = {**{x: g[1:] for x, g in test_guasti_cl.GUASTI.items() if g[0] == 'fnx_cl.sv' and x not in RISCRITTI}, **NUOVI}
+    male, t0 = 0, time.time()
+    scelti = [x for x in tutti.items() if solo in x[0]][k::n]
+    for nome, g in [('senza guasti', None), *scelti]:
+        with tempfile.TemporaryDirectory(prefix='guasto-ponte-') as d:
+            rtl_cl.CARTELLA = os.path.join(d, 'costruito')
+            usa(d, g)
+            t, preso = time.time(), ''
+            try:
+                for p in test_cl.PROVE:
+                    p()
+                tempi()
+            except (rtl.DifferenzaRTL, AssertionError) as e:
+                preso = f'{type(e).__name__}: {str(e)[:140]}'
+        bene = bool(preso) == bool(g)
+        male += not bene
+        print(f'{"bene" if bene else "MALE"} {time.time() - t:4.0f} s  {nome}: {preso or "nessun errore"}', flush=True)
+    print(f'{len(scelti)} guasti, {male} righe non a posto, {time.time() - t0:.0f} s')
+    return male
+
+
+if __name__ == '__main__':
+    a = argparse.ArgumentParser()
+    a.add_argument('--caso', type=int, default=28)
+    a.add_argument('--seme', type=int, default=1)
+    a.add_argument('--guasti', action='store_true')
+    a.add_argument('--parte', default='0/1')
+    a.add_argument('--solo', default='')
+    a = a.parse_args()
+    if a.guasti:
+        sys.exit(bool(guasti(a.parte, a.solo)))
+    with tempfile.TemporaryDirectory(prefix='ponte-') as d:
+        rtl_cl.CARTELLA = os.path.join(d, 'costruito')
+        usa(d)
+        for p in test_cl.PROVE:
+            p()
+        print(f'{len(test_cl.PROVE)} prove dirette passate; {tempi()}', flush=True)
+        sys.exit(bool(a.caso and test_cl.caso(a.caso, a.seme)))

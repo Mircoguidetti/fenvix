@@ -5,7 +5,7 @@
 # - prima, in un colpo, i 20.000 arrivi peggiori messi in classe: danno già S, scambio e oggi, se poi il tempo finisse;
 # - poi, per ogni pezzo di arrivo, il percorso peggiore di ogni classe; le due strade si controllano a vicenda;
 # - se il circuito è collegato tutto: se no i numeri sono solo indicativi, e la riga della regola lo dice;
-# - i conti della regola del 95 %; quello finale, con il numero della corsa del core di oggi, lo fa regola.py.
+# - i conti della regola del 95 %; cosa fare lo dice regola.py, dagli stessi numeri.
 # Righe FNX|... sull'uscita; sulla_macchina.sh le copia sulla console. Ogni parte è in un catch: un errore in una non ferma le altre.
 set cdir [lindex $argv 0]; set cl [lindex $argv 1]; set tag [lindex $argv 2]; set out [lindex $argv 3]
 file mkdir $out
@@ -61,8 +61,13 @@ proc reg {nomi} { return "(g_\\w+(\\\[\\d+\\\])?\\.)*(FSM_\\w+?_)?($nomi)_reg(\\
 set CORE {u_m4/g_core\[\d+\]\.u_core/}
 set PEZZI [list \
   anello    {u_anello/.*} \
-  anello    [reg {freno|q_zona|q_reg}] \
-  stato     "u_m4/u_passo/[reg stato|pcnt]" \
+  anello    [reg {freno|[yz]_\w+|q_reg}] \
+  ponte     [reg {n_req|n_we|n_addr|n_wd}] \
+  ponte     {u_m4/(g_core\[\d+\]\.)?(g_porta|g_risposta)\..*} \
+  ponte     "u_m4/[reg {d_req|d_we|d_avvio|d_core|d_addr|d_wd|h_ack|h_rd}]" \
+  stato     "u_m4/u_passo/[reg stato|pcnt|attivo|quasi]" \
+  stato     "u_m4/[reg {k_attivo|k_prep_inizio|k_prep_fine}]" \
+  passo     "u_m4/[reg {k_av|k_fine|k_j0}]" \
   passo     {u_m4/u_passo/.*} \
   raccolta  {u_m4/u_raccolta/.*} \
   consegna  {u_m4/u_consegna/.*} \
@@ -77,8 +82,8 @@ set PEZZI [list \
   coda      "$CORE[reg {xf|x_w|x_r|x_testa}]" \
   emissione "$CORE[reg {im|im_q|im_primo|im_ultimo|im_vq|pc|c_n|c_testa|c_coda|coda|testa|testa_v|resto|par|finito}]" \
   porta     "$CORE[reg {q_sp|q_cas|q_ctl|plen|rd_doppi}]" \
-  errori    "u_m4/[reg err]" \
-  porta     "u_m4/[reg {vcpl|maschera|corsa|n_vcycle|fermi|ha_fermata|n_agenda|n_passi|n_stato|rnd|q_max|h_ack|q_macch|q_core|q_reg}]" \
+  errori    "u_m4/[reg {err|e_core|e_riga}]" \
+  porta     "u_m4/[reg {vcpl|maschera|corsa|n_vcycle|fermi|ha_fermata|n_agenda|n_passi|n_stato|rnd|k_rnd|q_max|q_ack|q_macch|q_reg}]" \
 ]
 # il pezzo di un nome intero (cella o piedino)
 proc pezzo {nome} {

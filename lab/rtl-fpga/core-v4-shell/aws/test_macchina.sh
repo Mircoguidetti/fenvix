@@ -195,7 +195,7 @@ if vuole passa; then corri passa
   ha passa "FNX|INIZIO|"; ha passa "|m7i.4xlarge|commit=0123456789ab"; ha passa "FNX|file|15 file al commit, impronte giuste"
   ha passa "FNX|vivado_settings|$T/viv/settings64.sh"
   ha passa "|ip=6d32be972e6d (quello fissato)|ip_vivado=2025.2|lfs_puntatori=0/5|shell_dcp=2MB|vivado v2025.2 (64-bit)|python=Python 3."
-  ha passa "design: cl_id_defines.vh fnx4_alu.sv fnx4_anello.sv fnx4_consegna.sv fnx4_core.sv fnx4_macchina.sv fnx4_passo.sv fnx4_per_cl.sv fnx4_raccolta.sv fnx_cl.sv fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_nodo.sv rf_diviso_rete256_lutram.v"
+  ha passa "design: cl_id_defines.vh fnx4_alu.sv fnx4_anello.sv fnx4_cl.sv fnx4_consegna.sv fnx4_core.sv fnx4_macchina.sv fnx4_passo.sv fnx4_per_cl.sv fnx4_raccolta.sv fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_nodo.sv rf_diviso_rete256_lutram.v"
   non_ha passa "FNX|sim"
   ha passa "FNX|build|codice_0|"; ha passa "dcp: post_synth post_link post_opt post_place post_phys_opt post_route"
   ha passa "FNX|build_errore|CRITICAL WARNING: [Constraints 18-1056] finto"

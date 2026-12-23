@@ -1,156 +1,123 @@
-"""La regola del 95 % (PIANO-sintesi-v4.md §4), con i numeri delle due corse.
+"""La regola del 95 % (PIANO-sintesi-v4.md §4), con i numeri della corsa della v4: riga FNX|regola|finale.
 
-Dalla corsa della v4, riga FNX|regola|finale:
   S        clock del peggior percorso che ha solo la v4
   oggi     peggiore fra i pezzi che ci sono uguali nel core di oggi
   scambio  peggiore fra gli altri che avrebbe anche la B (raccolta e consegna)
-  host     peggiore fra il ponte o la porta dell'host e il resto. Non entra nei conti: è uguale in tutte le strade e si corregge con un
-           registro. Ma questa v4 va al più così: il programma dice sempre il suo clock vero, il più basso dei quattro
-Dalla corsa del core di oggi (P10), se c'è:
-  P10      il clock del suo percorso peggiore, riga FNX|percorso|clk_main_a0. Di qualunque pezzo sia (porta dell'host, buffer degli
-           XSEND, ...), i pezzi comuni vanno almeno così: è un minimo per O, mai un massimo.
+  host     peggiore fra il ponte o la porta dell'host e il resto. Non conta per la scelta: è uguale in tutte le strade
 
-C = min(oggi, scambio), il clock dei pezzi che ha anche la B. O = max(oggi, P10), il core di oggi: un minimo. Tutti al più 250 MHz.
-  D4 alla lettera   = min(S, B) / B, con B = min(C, P10); se il percorso peggiore di P10 è nel buffer degli XSEND, o senza P10, B = C
-  conto dei pezzi   = min(S, C) / C
-  conto severo      = S / O
-D4 (CONFRONTO-D4.md §5) è il primo. Gli altri due li ha aggiunti chi ha scritto questo programma: sono uguali o più severi, nell'ordine.
-Tutti e tre almeno 95 %: v4. Tutti e tre sotto: SOTTO. Se no INCERTO: decide Mirco, sapendo che D4 alla lettera direbbe v4.
-INCERTO anche se i tre passano ma i pezzi di oggi, dentro la v4, vanno meno del 95 % di P10: la v4 costruita andrebbe piano come loro, e S alto lo nasconde.
-Il posto del percorso di P10 (righe FNX|percorso_da|clk_main_a0 e percorso_a) si dice sempre:
-  comune   ALU, banco, stadi, memoria, rete, stato, emissione, errori
-  xsend    il buffer degli XSEND: D4 lo esclude, perché la B lo rimpicciolisce
-  host     il ponte o la porta dell'host: D4 non lo esclude, quindi conta in B; nel conto dei pezzi no, perché è uguale in tutte le strade
-Valgono solo se la riga della v4 finisce con "collegato tutto": se no i ritardi dei fili sono stime. P10 si usa solo se la sua riga dei
-tempi è FNX|tempi|post_route o FNX|tempi|post_route.VIOLATED: gli altri punti della corsa sono prima dei fili veri.
+Il clock della B è C = min(oggi, scambio): i pezzi della v4 che la B avrebbe uguali. La corsa del core di oggi (P10) è finita a 112,9 MHz
+(MISURATO su AWS, RIPORTATO dal coordinatore il 23/12), ma il suo percorso peggiore è il filo fra il ponte dell'host e i core, che ora ha dei
+registri nella v4 e li avrebbe anche nella B: non è il clock della B. I suoi rapporti danno un percorso solo, quindi degli altri pezzi si sa
+solo che vanno almeno a 112,9. Così la regola vale come è scritta in PIANO-v4.md e in CONFRONTO-D4.md §5. Ogni clock conta al più 250 MHz.
 
-host può essere ? (la riga dei 20.000 arrivi, se i rapporti si sono fermati a metà).
+  regola          = min(S, C) / C                      è quella che decide: almeno 95 % v4, se no SOTTO
+  conto severo    = S / oggi                           controlla che una raccolta lenta non nasconda una S lenta
 
-Uso: python3 regola.py S oggi scambio host [P10 comune|xsend|host]        python3 regola.py --prova
+SOTTO: una correzione sola, una seconda sintesi, poi la strada B. INCERTO: la regola dice v4, ma il conto severo no, oppure i pezzi di oggi
+vanno meno del 95 % dei 112,9 MHz che hanno già fatto da soli. Lì decide Claude con gstack, con la proposta che il programma stampa.
+Il secondo numero da guardare è il clock vero di questa v4 (il più basso dei quattro) contro 140 MHz: 3 volte Verilator con i numeri di oggi
+(PIANO-v4.md, passo 5). Sotto non cambia la scelta fra v4 e B, ma il punto lento si corregge prima del resto del circuito.
+
+Valgono solo se la riga finisce con "collegato tutto": se no i ritardi dei fili sono stime. host può essere ? (la riga dei 20.000 arrivi, se i
+rapporti si sono fermati a metà).
+
+Uso: python3 regola.py S oggi scambio host        python3 regola.py --prova
 """
 import itertools
 import sys
 from fractions import Fraction
 
 TETTO, SOGLIA = 250, Fraction(95, 100)
-POSTI = ('comune', 'xsend', 'host')
+P10 = 112.9                                                     # MHz, percorso peggiore del core di oggi: il filo dell'host
+SERVONO = 140                                                   # MHz, PIANO-v4.md passo 5
 
 
-def conti(s, oggi, scambio, p10=None, posto=None):
-    """(D4 alla lettera, conto dei pezzi, conto severo)"""
-    assert (p10 is None) == (posto is None) and posto in (None, *POSTI)
-    s, oggi, scambio, p = (min(Fraction(str(x)), TETTO) for x in (s, oggi, scambio, p10 or 0))
+def conti(s, oggi, scambio):
+    """(regola, conto severo)"""
+    s, oggi, scambio = (min(Fraction(str(x)), TETTO) for x in (s, oggi, scambio))
     c = min(oggi, scambio)
-    b = min(c, p) if posto in ('comune', 'host') else c
-    return min(s, b) / b, min(s, c) / c, s / max(oggi, p)
+    return min(s, c) / c, s / oggi
 
 
-def esito(*n):
-    passa = [x >= SOGLIA for x in conti(*n)]
-    return 'V4' if all(passa) and not oggi_lento(*n) else 'INCERTO' if any(passa) else 'SOTTO'
+def oggi_lento(oggi):
+    return Fraction(str(oggi)) < SOGLIA * Fraction(str(P10))
 
 
-def oggi_lento(s, oggi, scambio, p10=None, posto=None):
-    return p10 is not None and min(Fraction(str(oggi)), TETTO) < SOGLIA * min(Fraction(str(p10)), TETTO)
+def esito(s, oggi, scambio):
+    regola, severo = conti(s, oggi, scambio)
+    return 'SOTTO' if regola < SOGLIA else 'V4' if severo >= SOGLIA and not oggi_lento(oggi) else 'INCERTO'
 
 
-P10_LENTO = ('un pezzo comune va più piano nel core di oggi da solo (P10) che dentro la v4. D4 alla lettera direbbe v4, ma quei pezzi hanno '
-             'appena fatto di più, e la B potrebbe farlo anche lei. Proposta: come SOTTO, cioè si corregge una volta il pezzo peggiore solo v4')
-P10_HOST = ('il core di oggi (P10) è fermo nella porta dell\'host. D4 alla lettera la conta e direbbe v4, ma è uguale in tutte le strade e si corregge con un '
-            'registro: i pezzi comuni, dentro la v4, hanno fatto di più. Proposta: come SOTTO, cioè si corregge una volta il pezzo peggiore solo v4')
-SCAMBIO_LENTO = 'raccolta o consegna vanno più piano del core di oggi e nascondono la differenza: si correggono quelle e si rifà la sintesi'
-OGGI_LENTO = ('i pezzi del core di oggi vanno più piano dentro la v4 che da soli (P10): si guarda perché (riga FNX|da_a: fili lunghi, posto), '
-              'prima di decidere')
-SOTTO = ('si corregge una volta il pezzo peggiore solo v4, poi la strada B. Se il suo percorso va dalla consegna alle cassette, dal passo alla '
-         'consegna, o fra raccolta e code, si corregge comunque: la B ne avrebbe uno simile. Se parte da una misura che l\'host scrive a motore fermo '
-         '(elenco nel piano, §4), si dice a Mirco prima')
+V4 = 'si tiene il core v4'
+SOTTO = ('si corregge una volta il pezzo peggiore solo v4 (1-2 giorni), seconda sintesi, poi la strada B. Se il suo percorso va dalla consegna alle '
+         'cassette, dal passo alla consegna, o fra raccolta e code, si corregge comunque: la B ne avrebbe uno simile. Se parte da una misura che '
+         'l\'host scrive a motore fermo (elenco nel piano, §4), prima si guarda se è un percorso vero')
+SCAMBIO_LENTO = ('raccolta o consegna vanno più piano dei pezzi di oggi e nascondono una S lenta. Proposta: si tiene la v4, si corregge prima quel pezzo, che '
+                 'servirebbe anche alla B, insieme al peggiore solo v4, e si rifà il conto con la sintesi dopo')
+OGGI_LENTO = ('i pezzi di oggi vanno più piano dentro la v4 che da soli. Proposta: si guarda perché (riga FNX|da_a: fili lunghi, posto) e si corregge '
+              'quello prima di decidere')
 
 
-def consiglio(s, oggi, scambio, p10=None, posto=None):
-    """[cosa fare]: l'esito INCERTO ha quattro cause. Se passano tutti, sono i pezzi di oggi. Se manca solo il conto severo si nomina chi, da solo, porta C sotto quello che gli serve."""
-    e = esito(s, oggi, scambio, p10, posto)
-    if e == 'V4':
-        return ['si tiene il core v4']
-    if e == 'SOTTO':
-        return [SOTTO]
-    c = conti(s, oggi, scambio, p10, posto)
-    if min(c) >= SOGLIA:
-        return [OGGI_LENTO]
-    if c[1] < SOGLIA:
-        return [P10_HOST if posto == 'host' else P10_LENTO]
-    o = max(min(oggi, TETTO), min(p10 or 0, TETTO))
-    return [t for v, t in ((scambio, SCAMBIO_LENTO), (oggi, OGGI_LENTO)) if v < o]
+def consiglio(s, oggi, scambio):
+    """[cosa fare]"""
+    e = esito(s, oggi, scambio)
+    if e != 'INCERTO':
+        return [{'V4': V4, 'SOTTO': SOTTO}[e]]
+    return [SCAMBIO_LENTO] * (conti(s, oggi, scambio)[1] < SOGLIA) + [OGGI_LENTO] * oggi_lento(oggi)
 
 
-def risposta(s, oggi, scambio, host, *p10):
+def risposta(s, oggi, scambio, host):
     """le righe da leggere"""
-    n = (s, oggi, scambio, *p10)
-    e, c = esito(*n), conti(*n)
-    r = ['D4 alla lettera {:.2f} %, conto dei pezzi {:.2f} %, conto severo {:.2f} %'.format(*(100 * float(x) for x in c)), f'{e}: ' + '; e '.join(consiglio(*n))]
+    n = (s, oggi, scambio)
+    e = esito(*n)
+    r = ['regola del 95 %: {:.2f} %, conto severo {:.2f} %'.format(*(100 * float(x) for x in conti(*n))), f'{e}: ' + '; e '.join(consiglio(*n))]
     if e == 'INCERTO':
-        r.append('decide Mirco: con D4 alla lettera sarebbe v4')
-    if e == 'V4' and (not p10 or p10[1] != 'comune'):
-        r.append('il clock dei pezzi del core di oggi da soli non è misurato (P10 manca, o è fermo altrove): O è solo un minimo, e potrebbero fare di più')
-    o = max(min(oggi, TETTO), min(p10[0], TETTO) if p10 else 0)
-    if e == 'V4' and scambio < float(SOGLIA) * o:
+        r.append('decide Claude con gstack: la regola da sola direbbe v4')
+    if e == 'V4' and scambio < float(SOGLIA) * min(oggi, TETTO):
         r.append('raccolta o consegna vanno più piano del core di oggi: la B le avrebbe uguali, ma si correggono comunque')
     q = {'solo v4': s, 'pezzi di oggi': oggi, 'raccolta e consegna': scambio, "porta dell'host": host}
     letta = host is not None
     if not letta:
         del q["porta dell'host"]
     vero = min(min(q.values()), TETTO)
-    r.append(f'clock vero di questa v4: {"" if letta else "al più "}{vero:g} MHz' + ('' if vero == TETTO else ', per ' + ' e '.join(k for k, v in q.items() if v == vero)))
+    chi = '' if vero == TETTO else ', per ' + ' e '.join(k for k, v in q.items() if v == vero)
+    r.append(f'clock vero di questa v4: {"" if letta else "al più "}{vero:g} MHz{chi}')
     if not letta:
         r.append("porta dell'host non letta: potrebbe essere lei la più lenta")
-    elif host < min(s, oggi, scambio, TETTO):
-        r.append("la porta dell'host è la più lenta e non entra nei conti: D4 non la nomina, è uguale in tutte le strade e si corregge con un registro. "
-                 'Va corretta comunque prima di usare questo clock')
+    if vero < SERVONO:
+        r.append(f'sotto i {SERVONO} MHz che servono per 3 volte Verilator con i numeri di oggi: il punto lento si corregge prima del resto del circuito '
+                 '(0 €). Prima si rifà quel conto con il compilatore di adesso. Non è un motivo per passare alla B')
+    elif letta:
+        r.append(f'almeno {SERVONO} MHz: bastano per 3 volte Verilator con i numeri di oggi')
     return r
 
 
 def prova():
     casi = {(240, 245, 250): 'V4', (260, 251, 270): 'V4', (200, 200, 200): 'V4', (237, 200, 200): 'V4', (250, 120, 130): 'V4',
             (200, 250, 250): 'SOTTO', (237.5, 250, 250): 'V4', (237.4, 250, 250): 'SOTTO', (165, 200, 200): 'SOTTO',
-            (125, 240, 120): 'INCERTO',                         # l'esempio del piano: la raccolta lenta nasconde S
-            (165, 200, 200, 170, 'host'): 'INCERTO',            # P10 ferma nella porta dell'host: solo D4 alla lettera la conta
-            (160, 200, 200, 170, 'host'): 'SOTTO', (165, 200, 200, 170, 'xsend'): 'SOTTO',
-            (130, 200, 200, 120, 'xsend'): 'SOTTO',             # P10 ferma nel buffer degli XSEND: D4 lo esclude
-            (160, 170, 170, 150, 'comune'): 'INCERTO',          # P10 ferma in un pezzo comune: S è sopra P10 ma sotto i pezzi della v4
-            (215, 240, 240, 200, 'comune'): 'INCERTO', (140, 170, 170, 150, 'comune'): 'SOTTO',
-            (190, 195, 195, 240, 'comune'): 'INCERTO',          # P10 dice che i pezzi di oggi possono andare molto meglio
-            (240, 195, 250, 240, 'comune'): 'INCERTO', (227, 195, 250, 240, 'comune'): 'INCERTO',     # la v4 costruita va a 195, S alto lo nasconde
-            (240, 228, 250, 240, 'comune'): 'V4', (240, 195, 250): 'V4',
-            (180, 200, 230, 180, 'host'): 'INCERTO', (160, 170, 170, 150, 'host'): 'INCERTO'}
+            (107.3, 113, 113): 'SOTTO',                         # il caso che la regola presa alla lettera avrebbe chiamato v4: 107,3 contro i 112,9 di P10
+            (108, 120, 120): 'SOTTO', (150, 200, 200): 'SOTTO',
+            (125, 240, 120): 'INCERTO',                         # la raccolta lenta nasconde S
+            (200, 107, 200): 'INCERTO', (200, 107.3, 200): 'V4', (105, 107, 100): 'INCERTO', (105, 110, 110): 'V4'}
     for n, e in casi.items():
         assert esito(*n) == e, (n, esito(*n), e)
-    for (s, g, x, p), posto in itertools.product(itertools.product(range(100, 301, 20), repeat=4), POSTI):    # secondo modo, in interi
-        n = (s, g, x, p, posto)
-        s1, g1, x1, p1 = (min(v, 250) for v in (s, g, x, p))
-        lettera = any(20 * s1 >= 19 * v for v in ((g1, x1, p1) if posto != 'xsend' else (g1, x1)))
-        pezzi, severo = 20 * s1 >= 19 * min(g1, x1), 20 * s1 >= 19 * max(g1, p1)
-        assert (lettera or not pezzi) and (pezzi or not severo)                            # nell'ordine, ognuno è più severo di quello prima
-        lento = 20 * g1 < 19 * p1
-        assert esito(*n) == {3: 'INCERTO' if lento else 'V4', 0: 'SOTTO'}.get(lettera + pezzi + severo, 'INCERTO')
-        assert esito(*n) != 'V4' or esito(s, g, x) == 'V4'                                 # P10 non può far dire v4 se senza non lo si direbbe
-        if esito(*n) == 'INCERTO':                                                         # il consiglio nomina solo chi va piano
-            piano = [t for v, t in ((x1, SCAMBIO_LENTO), (g1, OGGI_LENTO)) if v < max(g1, p1)] if not severo and pezzi else [OGGI_LENTO] if severo else [{'comune': P10_LENTO, 'host': P10_HOST}[posto]]
-            assert consiglio(*n) == piano != []
-            assert pezzi or p1 < min(g1, x1)
-    for n, t in {(125, 240, 120): [SCAMBIO_LENTO], (190, 195, 250, 240, 'comune'): [OGGI_LENTO], (240, 195, 200, 240, 'comune'): [OGGI_LENTO], (200, 200, 250, 250, 'xsend'): [OGGI_LENTO],
-                 (190, 195, 195, 240, 'host'): [SCAMBIO_LENTO, OGGI_LENTO], (190, 240, 195, 240, 'comune'): [SCAMBIO_LENTO],
-                 (160, 170, 170, 150, 'comune'): [P10_LENTO], (160, 170, 170, 150, 'host'): [P10_HOST]}.items():
-        assert consiglio(*n) == t, (n, consiglio(*n))
-    for n, dentro, fuori in [((154.6, 151.1, 143.5, 125.2), ['V4: ', '125.2 MHz, per porta dell', 'Va corretta comunque'], ['decide Mirco']),
-                             ((240, 245, 200, 220), ['V4: ', '200 MHz, per raccolta e consegna', 'si correggono comunque'], ['Va corretta']),
-                             ((239, 240, 121, 250, 240, 'comune'), ['121 MHz, per raccolta e consegna'], ['Va corretta']),
-                             ((260, 256, 270, 255), ['V4: ', 'questa v4: 250 MHz'], ['Va corretta', 'si correggono comunque']),
-                             ((200, 200, 200, None), ['V4: ', 'al più 200 MHz', 'non letta'], ['Va corretta']),
-                             ((240, 245, 250, 250), ['V4: ', '240 MHz, per solo v4', 'non è misurato'], ['Va corretta']),
-                             ((260, 251, 270, 255, 262, 'comune'), ['V4: ', 'questa v4: 250 MHz'], ['per ', 'Va corretta', 'non è misurato']),
-                             ((240, 195, 250, 230, 240, 'comune'), ['INCERTO', 'decide Mirco', '195 MHz, per pezzi di oggi'], ['Va corretta']),
-                             ((200, 200, 250, 200, 200, 'xsend'), ['V4: ', '200 MHz, per solo v4 e pezzi di oggi e porta', 'non è misurato'], ['Va corretta'])]:
+    for s, g, x in itertools.product(range(90, 301, 5), repeat=3):  # secondo modo, in interi (decimi di MHz per i 112,9)
+        s1, g1, x1 = (min(v, 250) for v in (s, g, x))
+        regola, severo, lento = 20 * s1 >= 19 * min(g1, x1), 20 * s1 >= 19 * g1, 200 * g1 < 19 * 1129
+        assert esito(s, g, x) == ('SOTTO' if not regola else 'V4' if severo and not lento else 'INCERTO'), (s, g, x)
+        assert regola or not severo                             # il conto severo non passa mai da solo
+        piano = [t for t, vale in ((SCAMBIO_LENTO, regola and not severo), (OGGI_LENTO, regola and lento)) if vale]
+        assert consiglio(s, g, x) == ([V4] if regola and severo and not lento else piano or [SOTTO]), (s, g, x, consiglio(s, g, x))
+        assert severo or not regola or x1 < g1                  # se manca solo il conto severo, è perché raccolta o consegna vanno più piano
+    for n, dentro, fuori in [((154.6, 151.1, 143.5, 125.2), ['V4: ', "125.2 MHz, per porta dell'host", 'sotto i 140'], ['decide Claude', 'almeno 140']),
+                             ((240, 245, 200, 220), ['V4: ', '200 MHz, per raccolta e consegna', 'si correggono comunque', 'almeno 140'], ['sotto i']),
+                             ((260, 256, 270, 255), ['V4: ', 'questa v4: 250 MHz', 'almeno 140'], [', per ', 'si correggono comunque']),
+                             ((200, 200, 200, None), ['V4: ', 'al più 200 MHz', 'non letta'], ['almeno 140', 'sotto i 140']),
+                             ((130, 200, 200, None), ['SOTTO: ', 'al più 130 MHz', 'sotto i 140'], ['almeno 140']),
+                             ((125, 240, 120, 250), ['INCERTO: ', SCAMBIO_LENTO, 'decide Claude', '120 MHz'], ['Mirco']),
+                             ((139.9, 140, 140, 140), ['V4: ', 'sotto i 140'], ['almeno 140']), ((140, 140, 140, 140), ['V4: ', 'almeno 140'], ['sotto i'])]:
         t = '\n'.join(risposta(*n))
-        assert all(x in t for x in dentro) and not any(x in t for x in fuori), (n, t)
+        assert all(y in t for y in dentro) and not any(y in t for y in fuori), (n, t)
     print('regola.py: prove passate')
 
 
@@ -159,7 +126,7 @@ if __name__ == '__main__':
         prova()
     else:
         a = sys.argv[1:]
-        assert len(a) == 4 or len(a) == 6 and a[5] in POSTI, __doc__
-        n = [None if (i, x) == (3, '?') else float(x) for i, x in enumerate(a[:5])] + a[5:]
-        assert all(x is None or 0 < x < 10000 for x in n[:5]), __doc__
+        assert len(a) == 4, __doc__
+        n = [None if (i, x) == (3, '?') else float(x) for i, x in enumerate(a)]
+        assert all(x is None or 0 < x < 10000 for x in n), __doc__
         print('\n'.join(risposta(*n)))

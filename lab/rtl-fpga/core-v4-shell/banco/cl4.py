@@ -34,7 +34,8 @@ class DifferenzaCL(Exception):
 
 def sorgenti():
     out = [os.path.join(RADICE, x.strip()) for x in open(os.path.join(QUI, '..', 'sorgenti.txt')) if x.strip() and x[0] != '#']
-    return [os.path.join(MIO_RTL, os.path.basename(x)) if os.path.dirname(x).endswith('core-v4-shell/rtl') else x for x in out]
+    mio = lambda x: os.path.join(MIO_RTL, os.path.basename(x))  # la copia con il guasto ha anche il file del core cambiato
+    return [mio(x) if os.path.dirname(x).endswith('core-v4-shell/rtl') or os.path.exists(mio(x)) else x for x in out]
 
 
 def _con_fila(percorso, fila):

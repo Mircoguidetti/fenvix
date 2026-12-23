@@ -108,7 +108,7 @@ if [ "$LFS" != 0 ] || [ "$LFS_TOT" = 0 ]; then
 timeout -k 1m ${CL_MAX_MIN}m bash -lc "source '$S' >/dev/null 2>&1; export PATH='$D/bin':\$PATH; cd '$A/hdk/cl/examples' && python3 create_new_cl.py --new_cl_name fnx_cl_f2" > $D/cl.log 2>&1
 [ -f $CL/design/fnx_cl_f2.sv ] && [ -f $CL/build/scripts/aws_build_dcp_from_cl.py ] \
   || { dice "ERRORE|cl|create_new_cl.py non ha creato la cartella: $(tail -1 $D/cl.log | cut -c1-150)"; fine cl; }
-for f in fnx4_alu.sv fnx4_anello.sv fnx4_consegna.sv fnx4_core.sv fnx4_macchina.sv fnx4_passo.sv fnx4_per_cl.sv fnx4_raccolta.sv fnx_cl.sv fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_nodo.sv rf_diviso_rete256_lutram.v; do
+for f in fnx4_alu.sv fnx4_anello.sv fnx4_cl.sv fnx4_consegna.sv fnx4_core.sv fnx4_macchina.sv fnx4_passo.sv fnx4_per_cl.sv fnx4_raccolta.sv fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_nodo.sv rf_diviso_rete256_lutram.v; do
   cp $D/file/$f $CL/design/ || { dice "ERRORE|cl|copia di $f"; fine cl; }
 done
 dice "cl|$CL|design: $(cd $CL/design && ls | tr '\n' ' ')|$(minuti)min"

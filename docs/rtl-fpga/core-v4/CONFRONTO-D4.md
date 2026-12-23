@@ -100,8 +100,12 @@ morto con le parole non lette (+1). Queste due servono a tutte le strade, e il l
    il sintetizzatore ne toglie gran parte e il clock esce troppo bello. I rapporti devono stampare il percorso peggiore **pezzo per pezzo** (oggi `rapporti.tcl` stampa solo il peggiore di tutti).
 2. **Una sintesi della v4,** 64 core come quella in corso, dentro le 5 approvate. La lancia Mirco. **La regola: se il clock della v4 è almeno il 95 % di quello della B si fa la v4, se no la B.** Un clock sopra 250 MHz conta 250: se la v4 regge 250 MHz si fa la v4.
    - *Perché 95:* nel caso peggiore del Rocket la v4 resta alla pari (1,06 × 0,95 = 1,01). Su lr10 può finire fino al 6 % dietro (9-10 % se il programma si allunga del 7 %), se i valori partono alla fine e servono subito: l'obiettivo si raggiunge lo stesso.
-   - *Il clock della B* è STIMATO, perché il suo circuito non c'è. È il più basso fra due: il core di oggi, fuori dal buffer degli `XSEND` (sintesi in corso), e i pezzi della v4 che la B avrebbe uguali (ALU, banco,
-     rete, raccolta, consegna). Se del core di oggi quel numero manca, si usa solo il secondo. Così un percorso lento in un pezzo comune non conta contro la v4: la B lo avrebbe uguale.
+   - *Il clock della B* è STIMATO, perché il suo circuito non c'è. È quello dei pezzi della v4 che la B avrebbe uguali (ALU, banco, rete, raccolta, consegna). Così un percorso lento in un pezzo comune non conta contro
+     la v4: la B lo avrebbe uguale.
+     *Cambiato il 23/12, prima della sintesi della v4.* Prima si prendeva il più basso fra quello e il core di oggi, fuori dal buffer degli `XSEND`. La sintesi del core di oggi ha dato 112,9 MHz (MISURATO, RIPORTATO dal
+     coordinatore), con il percorso peggiore sul filo fra il ponte dell'host e i core. Quel filo si corregge con un registro in tutte le strade: nella v4 è già corretto. Contarlo nella B vorrebbe dire che alla v4 bastano 107 MHz, solo
+     perché a lei il filo è stato corretto e alla B no. Quindi si toglie, come il buffer degli `XSEND`; il percorso dopo non si conosce, perché i rapporti di quella corsa ne danno uno solo.
+   - *I casi dubbi* (la regola dice v4, ma raccolta o consegna più lente nascondono la differenza, o i pezzi di oggi vanno più piano che da soli) li decide Claude con gstack, con le proposte scritte in `PIANO-sintesi-v4.md` §4.
    - *Se la v4 è sotto il 95 %, non sta nella FPGA o supera le 16 ore,* un tentativo solo: si corregge quel punto (1-2 giorni) e si rifà la sintesi (9-20 €, sempre dentro le 5). Se non basta, B.
    - *Soldi:* le sintesi approvate sono 5 e circa 75 €. Con questa carta se ne usano di solito 3, compresa quella in corso; se le 5 o i 75 € finiscono, serve un sì di Mirco.
 3. **Poi, 0 €:** lo scambio fra le FPGA nella CL (PCIM, 5 giorni), programma e memoria nelle URAM (già in §4), O8 e il compilatore. Servono a tutte le strade. Se la strada è la B, anche lo scambio veloce dentro
@@ -117,7 +121,8 @@ morto con le parole non lette (+1). Queste due servono a tutte le strade, e il l
    `../corsia-lr10/RISULTATI.md`): cambia il circuito in ogni strada, e deciderla dopo vorrebbe dire rifare questa sintesi, o le 30.
 
 **Quale numero della sintesi in corso (core di oggi) può cambiare la risposta:**
-- **il suo clock:** è uno dei due numeri che danno il clock della B. Più è alto rispetto alla v4, più la risposta va verso la B;
+- *(risposta, 23/12: 112,9 MHz, fermo sul filo fra il ponte dell'host e i core; vedi "Il clock della B" qui sopra)*
+- **il suo clock:** era uno dei due numeri che danno il clock della B. Più è alto rispetto alla v4, più la risposta va verso la B;
 - **dove sta il percorso peggiore:** se è nella parte che emette le istruzioni è un cattivo segno per la v4, che lì aggiunge logica, e va corretto prima della sua sintesi. Se è in ALU, banco o rete non cambia niente
   fra le strade. Se è nel buffer degli `XSEND` il clock vale solo come minimo, perché B e v4 quel buffer lo rimpiccioliscono;
 - **le BRAM:** se ne servono molte più del previsto, a 266 core la v4 com'è adesso è la prima a non starci. Ne vuole 1.418 e la B 1.285, su 1.680 libere con la shell; con la coda nelle LUT ne vuole 1.285 anche la v4 (STIMATO, `CONFRONTO-D4-stime.md` §5).

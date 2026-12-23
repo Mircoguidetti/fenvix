@@ -36,7 +36,7 @@ FILE="$P/aws/tetto.sh
   lab/rtl-fpga/core-v4/rtl/fnx4_macchina.sv
   $P/rtl/fnx4_anello.sv
   $P/rtl/fnx4_per_cl.sv
-  lab/rtl-fpga/fase3/rtl/fnx_cl.sv"
+  $P/rtl/fnx4_cl.sv"
 for f in $FILE $P/aws/sulla_macchina.sh; do
   # FNX_LOCALE=<radice del repo>: copia locale, solo per le prove su questa macchina (test_aws_finto.sh, test_macchina.sh)
   if [ -n "${FNX_LOCALE:-}" ]; then cp "$FNX_LOCALE/$f" carico/; else curl -fsSL "$URL/$f" -o carico/$(basename $f); fi

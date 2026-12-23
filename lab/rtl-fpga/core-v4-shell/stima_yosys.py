@@ -4,7 +4,7 @@ core possono stare, e se una catena di logica è troppo lunga (tempi_yosys.py), 
 Ogni pezzo da solo, con le porte libere (niente viene tolto), poi la somma per 64 core. Il core di oggi si rifà con lo stesso
 lettore (`read_slang`). Controllo per un'altra strada: la CL intera 2 x 2 contro la somma dei suoi pezzi 2 x 2.
 
-Uso: python3 stima_yosys.py [--processi 3]      (scrive risultati/stima-yosys.txt; circa 5 minuti)
+Uso: python3 stima_yosys.py [--processi 3]      (scrive risultati/stima-yosys.txt; circa 6 minuti; rc 1 se qualcosa è oltre i limiti)
 """
 import argparse
 import multiprocessing
@@ -28,6 +28,7 @@ OGGI = ['lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v', 'lab/
 VOCI = ('LUT', 'LUTRAM', 'SRL', 'FF', 'BRAM36', 'DSP')
 LUT_CHIP, BRAM_CHIP, BRAM_LIBERE = 1303680, 2016, 1680     # BRAM libere con la shell: CONFRONTO-D4.md; per le LUT si suppone la stessa parte (STIMATO)
 SOGLIA = 0.90
+LIVELLI_COPIA = 3                                           # logica prima del filo che va a tutti i core
 # quanto può essere più lento del core di oggi, con ogni filo: quello che ha solo la v4 deve stare nel 95 % della regola; gli altri nel 10 %
 TROPPO = {'solo_v4': 1 / 0.95, 'scambio': 1.10}
 # etichetta: (file, modulo, parametri, volte nella CL 8 x 8, volte nella CL 2 x 2)
@@ -52,6 +53,16 @@ def yosys(cart, comandi):
         raise RuntimeError(f'{comandi[:200]}\n{r.stdout[-1500:]}{r.stderr[-1500:]}')
 
 
+def core_di(chi):
+    """il core (con il suo nodo e le sue copie dei segnali) in cui sta un registro della CL, o None."""
+    n = {int(x) for nome in (chi[0], *chi[1]) for x in re.findall(r'g_core\[(\d+)\]\.', nome)}
+    return n.pop() if len(n) == 1 else None
+
+
+def e_copia(chi):
+    return any(re.match(r'u_m\.u_m4\.g_core\[\d+\]\.(k_|g_porta\.r_)', x) for x in chi[1])
+
+
 def pezzo(nome):
     t0, (file, modulo, par, *_) = time.time(), PEZZI[nome]
     cart = tempfile.mkdtemp(prefix='stima-yosys-')
@@ -60,7 +71,8 @@ def pezzo(nome):
             shutil.copy(os.path.join(RADICE, f), cart)
         # due processi: in uno solo, dopo read_slang, la sintesi a volte finisce prima di scrivere il conto
         yosys(cart, f'read_slang --threads 1 --top {modulo} {par} {" ".join(os.path.basename(f) for f in file)}; write_rtlil a.il')
-        yosys(cart, f'read_rtlil a.il; synth_xilinx -flatten -family xcup -top {modulo}; tee -q -o b.stat stat; write_json b.json')
+        # `keep` sta sui fili: Yosys lo guarda sulle celle, e senza unirebbe le copie dei registri che Vivado tiene separate
+        yosys(cart, f'read_rtlil a.il; select -set k t:$*ff* a:keep %ci1 %i; setattr -set keep 1 @k; synth_xilinx -flatten -family xcup -top {modulo}; tee -q -o b.stat stat; write_json b.json')
         r = tempi_yosys.rete(os.path.join(cart, 'b.json'), modulo)
         tempi = [tempi_yosys.peggiori(r, filo).get('') for filo in tempi_yosys.FILI]
         if modulo == 'fnx_cl':                                  # la CL intera: il peggiore di ogni classe della regola
@@ -69,6 +81,7 @@ def pezzo(nome):
             tempi += [tempi_yosys.peggiori(r, filo, dove, p.classe) for filo in tempi_yosys.FILI]
             ignoti = sum(x == 'altro' for x in dove.visti.values())
             assert ignoti < len(dove.visti) / 100, f'{ignoti} registri di {len(dove.visti)} senza pezzo'
+            tempi.append(tempi_yosys.larghi(r, core_di, e_copia, set(range(4))))
         c = {b: int(a) for a, b in re.findall(r'^ +(\d+) +([A-Z][A-Z0-9_]+)$', open(os.path.join(cart, 'b.stat')).read(), re.M)}
     finally:
         shutil.rmtree(cart, ignore_errors=True)
@@ -126,9 +139,21 @@ if __name__ == '__main__':
                      f'{n:18s}  tutti i percorsi entrano da un altro pezzo: vedi la CL intera')
     righe += ['', f'{"classe, CL 2 x 2":18s}{capo}  livelli  da -> a']
     for c in ('solo_v4', 'scambio', 'oggi', 'host', 'prova'):
-        righe.append(riga_tempi(c, [x[c] for x in ris['CL intera 2 x 2'][2][3:]], TROPPO.get(c, 99)))
+        righe.append(riga_tempi(c, [x[c] for x in ris['CL intera 2 x 2'][2][3:6]], TROPPO.get(c, 99)))
     righe += [f'TROPPO LENTI: {", ".join(lente)}' if lente else 'niente oltre i limiti']
+    andata, ritorno, lunga, senza = ris['CL intera 2 x 2'][2][6]
+    # la tabella dell'ALU e i contatori di un core si leggono con la stessa logica in tutti i core, sugli stessi indirizzi: Yosys ne fa una
+    # copia sola, presa dal registro di un core. Nel codice ognuno usa il suo, e in Vivado `keep` sta sul segnale
+    uniti = [x for x in andata if re.fullmatch(r'u_m\.u_m4\.g_core\[\d+\]\.g_porta\.r_addr', x)]
+    andata = [x for x in andata if x not in uniti]
+    larghi = bool(andata or ritorno or lunga[0] > LIVELLI_COPIA)
+    righe += ['', f'# Fili larghi: registri collegati a tutti i core, senza un altro registro in mezzo ({senza} registri senza nome non guardati)',
+              f'da un registro a tutti i core: {", ".join(andata) or "nessuno"}', f'da tutti i core a un registro: {", ".join(ritorno) or "nessuno"}',
+              f'da un registro alla copia di ogni core: {lunga[0]} livelli, da {lunga[1]} (al più {LIVELLI_COPIA})',
+              f'letture uguali unite da Yosys fra i core, non nel codice: {", ".join(uniti) or "nessuna"}',
+              'FILI LARGHI DA CORREGGERE' if larghi else 'nessun filo largo']
     os.makedirs(os.path.join(QUI, 'risultati'), exist_ok=True)
     with open(os.path.join(QUI, 'risultati', 'stima-yosys.txt'), 'w') as f:
         f.write('\n'.join(righe) + '\n')
     print('\n'.join(righe))
+    sys.exit(bool(lente or larghi or bram > SOGLIA * BRAM_LIBERE))

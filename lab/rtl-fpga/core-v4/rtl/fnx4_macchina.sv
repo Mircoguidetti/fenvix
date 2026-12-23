@@ -1,7 +1,7 @@
 // Macchina di una FPGA per l'ISA v4, V = 1: NX × NY core su un toro, il passo, la raccolta e la consegna dei lotti, la
 // porta dell'host. docs/rtl-fpga/isa-v4/ISA-v4.md, docs/rtl-fpga/core-v4/PROGETTO-core-v4.md.
 //
-// Porta dell'host: come nella v2 (richiesta al ciclo q, risposta al ciclo q+1).
+// Porta dell'host: come nella v2 (richiesta al ciclo q, risposta al ciclo q+1; con HR = 1 al ciclo q+6).
 //   h_addr[31] = 0: un core: [30:20] numero, [19:18] spazio, [17:0] posto (fnx4_core.sv). Solo a motore fermo.
 //   h_addr[31] = 1: la macchina, [30:28] zona:
 //     0 registri [4:0]:
@@ -19,6 +19,11 @@
 // A motore non fermo una scrittura non fa niente e accende il bit 0 degli errori, come una lettura di un core.
 // Errori: 0 comando a motore non fermo, 1 scontro su un collegamento x, 2 su un collegamento y, 3 due arrivi nello stesso
 // core, 4 coda del programma vuota, 5 coda degli XSEND piena, 6 raccolta di un valore che non c'è, 7 lotto oltre Q.
+//
+// Nessun registro della macchina arriva a tutti i core, e nessuno dipende da tutti: i core sono sparsi su tutto il chip, e un filo così
+// decide il clock (core di oggi: 112,9 MHz, dal ponte dell'host ai core). Ogni core ha una sua copia di quello che riceve; quello che
+// torna passa da un registro per core e uno per riga. Lo controlla core-v4-shell/stima_yosys.py (`larghi`). `keep` è per la sintesi, che se no unisce
+// i registri uguali; dopo, chi piazza può ancora copiarli.
 module fnx4_macchina #(
   parameter int NX = 3, parameter int NY = 3,
   parameter int L = 14,
@@ -26,6 +31,7 @@ module fnx4_macchina #(
   parameter logic [2047:0] SENZA_MEM = '0,  // bit n = 1: il core n non ha la memoria locale
   parameter int DP = 2,                     // registri fra la decisione di avanzare e i core
   parameter int DT = 1,                     // registri fra la raccolta e le code dei core, in ognuno dei due versi, e fra la consegna e le cassette
+  parameter int HR = 0,                     // 1: registri sulla porta dell'host, due all'andata e tre al ritorno
   parameter int CP = 256, parameter int XF = 512, parameter int CN = 8,
   parameter int NLOT = 64, parameter int NAG = 256, parameter int NRAC = 4096, parameter int NCON = 4096,
   parameter int NRIGHE = 1024, parameter int P = 4096
@@ -73,42 +79,81 @@ module fnx4_macchina #(
   logic [1:0]  stato;
   logic [31:0] j, j_ap, fatti;
   logic [15:0] t, parola;
-  logic        attivo, prep_inizio, prep_fine, av, fine, atterra, atterra_fine, j_ap_su;
+  logic        attivo, prep_inizio, atterra, atterra_fine, j_ap_su;
+  logic        attivo_d, prep_inizio_d, prep_fine_d, av_d, fine_d;     // per la copia di ogni core
 
-  wire        macch = h_addr[31];
-  wire [10:0] hc = h_addr[30:20];
-  wire [2:0]  hz = h_addr[30:28];
-  wire        cmd_core = h_req && !macch && !attivo;
-  wire        scrive = h_req && macch && h_we && !attivo;
+  // la richiesta come la vedono registri e tabelle; `e_avvio`: è una scrittura dell'avvio
+  logic        m_req, m_we, e_avvio;
+  logic [31:0] m_addr;
+  logic [63:0] m_wd;
+  // con HR = 1, prima, un registro vicino a chi chiede: sceglie il core, così il filo lungo fino ai core non porta logica
+  logic         d_req, d_we, d_avvio;
+  logic [N-1:0] d_core;
+  logic [31:0]  d_addr;
+  logic [63:0]  d_wd;
+  wire          va_avvio = h_req && h_we && h_addr[31:28] == 4'h8 && h_addr[4:0] == 5'd1;
+  logic [N-1:0] va_core;
+  always_comb for (int n = 0; n < N; n++) va_core[n] = h_req && !h_addr[31] && h_addr[30:20] == 11'(n);
+  if (HR != 0) begin : g_porta
+    always_ff @(posedge clk) begin
+      d_req <= h_req && !rst; d_avvio <= va_avvio && !rst; d_core <= rst ? '0 : va_core;
+      d_we <= h_we; d_addr <= h_addr; d_wd <= h_wd;
+    end
+    (* keep = "true" *) logic r_req, r_we, r_avvio;
+    (* keep = "true" *) logic [31:0] r_addr;
+    (* keep = "true" *) logic [63:0] r_wd;
+    always_ff @(posedge clk) begin
+      r_req <= d_req && !rst; r_avvio <= d_avvio && !rst;
+      r_we <= d_we; r_addr <= d_addr; r_wd <= d_wd;
+    end
+    assign {m_req, m_we, e_avvio, m_addr, m_wd} = {r_req, r_we, r_avvio, r_addr, r_wd};
+  end else begin : g_porta
+    assign {d_req, d_we, d_avvio, d_core, d_addr, d_wd} = {h_req, h_we, va_avvio, va_core, h_addr, h_wd};
+    assign {m_req, m_we, e_avvio, m_addr, m_wd} = {d_req, d_we, d_avvio, d_addr, d_wd};
+  end
+  wire        macch = m_addr[31];
+  wire [2:0]  hz = m_addr[30:28];
+  wire        scrive = m_req && macch && m_we && !attivo;
   wire        s_reg = scrive && hz == 3'd0;
-  wire        avvio = s_reg && h_addr[4:0] == 5'd1;
-  wire        cmd_vietato = h_req && attivo && (!macch || h_we);
+  wire        avvio = e_avvio && !attivo;
+  wire        cmd_vietato = m_req && attivo && (!macch || m_we);
+  // un ciclo dopo il passo si ferma anche il resto: fino ad allora per l'host è ancora in scolo
+  assign o_stato = (stato == 2'd0 && attivo) ? 2'd3 : stato;
 
-  logic [N-1:0] e_x, e_y, e_arr, e_vuota, e_piena, e_secca;
+  logic [5:0]   e_core [N], e_riga [NY], e_tutti;    // {secca, piena, vuota, arrivo, y, x}: errori di un core, di una riga di core
   logic         e_arrivo;
   always_ff @(posedge clk) begin
     if (rst) begin
       vcpl <= '0; maschera <= '0; corsa <= '0; n_vcycle <= '0; fermi <= 1'b0; ha_fermata <= 1'b0; n_agenda <= '0;
       n_passi <= '0; n_stato <= '0; rnd <= '0; q_max <= 3'd1; err <= '0;
     end else begin
-      if (s_reg) unique case (h_addr[4:0])
-        5'd0: vcpl <= h_wd[15:0];
-        5'd1, 5'd9: corsa <= h_wd[15:0];
-        5'd7: n_vcycle <= h_wd[31:0];
-        5'd8: maschera <= h_wd[15:0];
-        5'd10: fermi <= h_wd[0];
-        5'd12: ha_fermata <= h_wd[0];
-        5'd13: n_agenda <= h_wd[$clog2(NAG):0];
-        5'd14: n_passi <= h_wd[$clog2(NRAC):0];
-        5'd15: n_stato <= h_wd[LB:0];
-        5'd16: rnd <= h_wd[8:0];
-        5'd17: q_max <= h_wd[2:0];
+      if (s_reg) unique case (m_addr[4:0])
+        5'd0: vcpl <= m_wd[15:0];
+        5'd1, 5'd9: corsa <= m_wd[15:0];
+        5'd7: n_vcycle <= m_wd[31:0];
+        5'd8: maschera <= m_wd[15:0];
+        5'd10: fermi <= m_wd[0];
+        5'd12: ha_fermata <= m_wd[0];
+        5'd13: n_agenda <= m_wd[$clog2(NAG):0];
+        5'd14: n_passi <= m_wd[$clog2(NRAC):0];
+        5'd15: n_stato <= m_wd[LB:0];
+        5'd16: rnd <= m_wd[8:0];
+        5'd17: q_max <= m_wd[2:0];
         default: ;
       endcase
-      err <= (err & ~((s_reg && h_addr[4:0] == 5'd3) ? h_wd[7:0] : 8'b0))
-             | {e_arrivo, |e_secca, |e_piena, |e_vuota, |e_arr, |e_y, |e_x, cmd_vietato};
+      err <= (err & ~((s_reg && m_addr[4:0] == 5'd3) ? m_wd[7:0] : 8'b0))
+             | {e_arrivo, e_tutti, cmd_vietato};
     end
   end
+  always_comb begin
+    e_tutti = '0;
+    for (int y = 0; y < NY; y++) e_tutti |= e_riga[y];
+  end
+  always_ff @(posedge clk)
+    for (int y = 0; y < NY; y++) begin
+      e_riga[y] <= '0;
+      for (int x = 0; x < NX; x++) for (int b = 0; b < 6; b++) if (!rst && e_core[y * NX + x][b]) e_riga[y][b] <= 1'b1;
+    end
 
   // ---------------------------------------------------------------- passo, raccolta, consegna
   logic        pronto_v, pronto_stato, partito_v, ferm_v, ferm_k0, racc_vuota, cons_ferma;
@@ -123,34 +168,31 @@ module fnx4_macchina #(
   fnx4_passo #(.L(L), .DP(DP), .HMAX(NX + NY - 2), .NLOT(NLOT), .NAG(NAG)) u_passo (
     .clk(clk), .rst(rst), .avvio(avvio), .vcpl(vcpl), .n_vcycle(n_vcycle), .maschera(maschera), .fermi(fermi),
     .ha_fermata(ha_fermata), .q_max(q_max), .n_agenda(n_agenda), .n_stato(n_stato),
-    .j_we(s_reg && h_addr[4:0] == 5'd6), .j_wd(h_wd[31:0]),
-    .ag_we(scrive && hz == 3'd1), .ag_wa(h_addr[$clog2(NAG)-1:0]), .ag_wd(h_wd[23:0]),
+    .j_we(s_reg && m_addr[4:0] == 5'd6), .j_wd(m_wd[31:0]),
+    .ag_we(scrive && hz == 3'd1), .ag_wa(m_addr[$clog2(NAG)-1:0]), .ag_wd(m_wd[23:0]),
     .pronto_v(pronto_v), .pronto_l(pronto_l), .pronto_stato(pronto_stato), .partito_v(partito_v), .partito_l(partito_l),
     .cred_v(cred_v), .cred_l(cred_lotto[LB-1:0]), .ferm_v(ferm_v), .ferm_k0(ferm_k0), .ferm_w(ferm_w),
     .racc_vuota(racc_vuota), .cons_ferma(cons_ferma), .stato(stato), .attivo(attivo), .prep_inizio(prep_inizio),
-    .prep_fine(prep_fine), .av(av), .fine(fine), .atterra(atterra), .atterra_fine(atterra_fine), .j(j), .j_ap(j_ap),
-    .j_ap_su(j_ap_su), .fatti(fatti), .t(t), .parola(parola), .v_l(h_addr[LB:1]), .v_n(v_n));
+    .attivo_d(attivo_d), .prep_inizio_d(prep_inizio_d), .prep_fine_d(prep_fine_d), .av_d(av_d), .fine_d(fine_d),
+    .atterra(atterra), .atterra_fine(atterra_fine), .j(j), .j_ap(j_ap), .j_ap_su(j_ap_su), .fatti(fatti), .t(t), .parola(parola), .v_l(m_addr[LB:1]), .v_n(v_n));
 
   fnx4_raccolta #(.N(N), .CN(CN), .DT(DT), .NLOT(NLOT), .NRAC(NRAC), .NRIGHE(NRIGHE)) u_raccolta (
     .clk(clk), .rst(rst), .prep_inizio(prep_inizio), .j(j), .corsa(corsa), .atterra(atterra), .atterra_fine(atterra_fine),
     .n_passi(n_passi), .q_max(q_max), .x_testa(x_testa), .x_togli(x_togli), .partito_v(partito_v), .partito_l(partito_l),
-    .vuota(racc_vuota), .tr_we(scrive && hz == 3'd2), .tr_wa(h_addr[$clog2(NRAC)+1:0]), .tr_wd(h_wd),
-    .dp_we(scrive && hz == 3'd5), .dp_wa(h_addr[LB:0]), .dp_wd(h_wd),
+    .vuota(racc_vuota), .tr_we(scrive && hz == 3'd2), .tr_wa(m_addr[$clog2(NRAC)+1:0]), .tr_wd(m_wd),
+    .dp_we(scrive && hz == 3'd5), .dp_wa(m_addr[LB:0]), .dp_wd(m_wd),
     .tx_v(tx_v), .tx_pronto(tx_pronto), .tx_a(tx_a), .tx_lotto(tx_lotto), .tx_corsa(tx_corsa), .tx_k(tx_k),
     .tx_riga(tx_riga), .tx_ultima(tx_ultima), .tx_d(tx_d));
 
   fnx4_consegna #(.N(N), .CN(CN), .DT(DT), .NLOT(NLOT), .NCON(NCON), .NRIGHE(NRIGHE)) u_consegna (
     .clk(clk), .rst(rst), .stato(stato), .corsa(corsa), .j_ap(j_ap), .j_ap_su(j_ap_su), .q_max(q_max),
     .rx_v(rx_v), .rx_lotto(rx_lotto), .rx_corsa(rx_corsa), .rx_k(rx_k), .rx_riga(rx_riga), .rx_ultima(rx_ultima), .rx_d(rx_d),
-    .tc_we(scrive && hz == 3'd3), .tc_wa(h_addr[$clog2(NCON)+1:0]), .tc_wd(h_wd),
-    .da_we(scrive && hz == 3'd4), .da_wa(h_addr[LB:0]), .da_wd(h_wd),
+    .tc_we(scrive && hz == 3'd3), .tc_wa(m_addr[$clog2(NCON)+1:0]), .tc_wd(m_wd),
+    .da_we(scrive && hz == 3'd4), .da_wa(m_addr[LB:0]), .da_wd(m_wd),
     .cw_v(cw_v), .cw_a(cw_a), .cw_d(cw_d), .pronto_v(pronto_v), .pronto_l(pronto_l), .pronto_stato(pronto_stato),
     .ferm_v(ferm_v), .ferm_k0(ferm_k0), .ferm_w(ferm_w), .ferma(cons_ferma), .e_arrivo(e_arrivo),
     .cr_v(cr_v), .cr_pronto(cr_pronto), .cr_a(cr_a), .cr_lotto(cr_lotto));
 
-  assign o_stato = stato;
-  assign o_av = av;
-  assign o_fine = fine;
   assign o_j = j;
   assign o_errore = err != 0;
 
@@ -159,48 +201,81 @@ module fnx4_macchina #(
   logic [10:0]   inj_dst [N], ox_dst [N], oy_dst [N];
   logic [7:0]    inj_rd [N], arr_rd [N], ox_rd [N], oy_rd [N];
   logic [15:0]   inj_val [N], arr_val [N], ox_val [N], oy_val [N];
-  logic [63:0]   c_rd [N];
+  logic [63:0]   c_rd [N];                    // con HR = 1 è un registro, a zero se non si legge quel core
+  logic [N-1:0]  c_av, c_fine;
+  assign o_av = c_av[0];
+  assign o_fine = c_fine[0];
   generate
     for (genvar n = 0; n < N; n++) begin : g_core
       localparam int X = n % NX, Y = n / NX;
       localparam int NXM = ((X + NX - 1) % NX) + Y * NX;      // nodo x-1
       localparam int NYM = X + ((Y + NY - 1) % NY) * NX;      // nodo y-1
+      // la copia di questo core. `rnd` e il bit basso di j cambiano solo a motore fermo, prima dell'avvio
+      (* keep = "true" *) logic       k_attivo, k_prep_inizio, k_prep_fine, k_av, k_fine, k_j0;
+      (* keep = "true" *) logic [8:0] k_rnd;
+      logic e_x, e_y, e_arr, e_vuota, e_piena, e_secca;
+      always_ff @(posedge clk) begin
+        k_attivo <= attivo_d; k_prep_inizio <= prep_inizio_d; k_prep_fine <= prep_fine_d; k_av <= av_d; k_fine <= fine_d;
+        k_j0 <= j[0]; k_rnd <= rnd;
+        e_core[n] <= rst ? '0 : {e_secca, e_piena, e_vuota, e_arr, e_y, e_x};
+      end
+      assign c_av[n] = k_av;
+      assign c_fine[n] = k_fine;
+      // e la sua richiesta dell'host
+      logic        k_req, k_we;
+      logic [19:0] k_addr;
+      logic [63:0] k_wd, k_rd;
+      if (HR != 0) begin : g_porta
+        (* keep = "true" *) logic r_req, r_we, r_letto;
+        (* keep = "true" *) logic [19:0] r_addr;
+        (* keep = "true" *) logic [63:0] r_wd;
+        logic [63:0] r_rd;
+        always_ff @(posedge clk) begin
+          r_req <= d_core[n] && !rst; r_we <= d_we; r_addr <= d_addr[19:0]; r_wd <= d_wd;
+          r_letto <= r_req;
+          r_rd <= r_letto ? k_rd : '0;
+        end
+        assign {k_req, k_we, k_addr, k_wd} = {r_req, r_we, r_addr, r_wd};
+        assign c_rd[n] = r_rd;
+      end else begin : g_porta
+        assign {k_req, k_we, k_addr, k_wd} = {d_core[n], d_we, d_addr[19:0], d_wd};
+        assign c_rd[n] = k_rd;
+      end
       fnx4_core #(.L(L), .W(W), .MEM(!SENZA_MEM[n]), .P(P), .CP(CP), .XF(XF)) u_core (
-        .clk(clk), .prep_inizio(prep_inizio), .prep_fine(prep_fine), .attivo(attivo), .av(av), .fine(fine), .j0(j[0]),
-        .rnd(rnd), .h_v(cmd_core && hc == 11'(n)), .h_we(h_we), .h_sp(h_addr[19:18]), .h_off(h_addr[17:0]), .h_wd(h_wd),
-        .h_rd(c_rd[n]),
+        .clk(clk), .prep_inizio(k_prep_inizio), .prep_fine(k_prep_fine), .attivo(k_attivo), .av(k_av), .fine(k_fine), .j0(k_j0),
+        .rnd(k_rnd), .h_v(k_req && !k_attivo), .h_we(k_we), .h_sp(k_addr[19:18]), .h_off(k_addr[17:0]), .h_wd(k_wd),
+        .h_rd(k_rd),
         .inj_v(inj_v[n]), .inj_dst(inj_dst[n]), .inj_rd(inj_rd[n]), .inj_val(inj_val[n]),
         .arr_v(arr_v[n]), .arr_rd(arr_rd[n]), .arr_val(arr_val[n]),
         .x_testa(x_testa[n]), .x_togli(x_togli[n]), .cw_v(cw_v[n]), .cw_a(cw_a[n]), .cw_d(cw_d[n]),
         .t_wep(t_wep[n]), .t_wen(t_wen[n]), .t_mwe(t_mwe[n]), .t_xwe(t_xwe[n]),
         .t_wap(t_wap[n*11 +: 11]), .t_wan(t_wan[n*8 +: 8]), .t_wdp(t_wdp[n*17 +: 17]), .t_wdn(t_wdn[n*17 +: 17]),
         .t_mwa(t_mwa[n*15 +: 15]), .t_mwd(t_mwd[n*16 +: 16]), .t_xval(t_xval[n*16 +: 16]),
-        .e_vuota(e_vuota[n]), .e_piena(e_piena[n]), .e_secca(e_secca[n]));
+        .e_vuota(e_vuota), .e_piena(e_piena), .e_secca(e_secca));
       fnx_nodo #(.NX(NX), .X(X), .Y(Y)) u_nodo (
-        .clk(clk), .attivo(attivo),
+        .clk(clk), .attivo(k_attivo),
         .l_v(inj_v[n]), .l_dst(inj_dst[n]), .l_rd(inj_rd[n]), .l_val(inj_val[n]),
         .ix_v(ox_v[NXM]), .ix_dst(ox_dst[NXM]), .ix_rd(ox_rd[NXM]), .ix_val(ox_val[NXM]),
         .iy_v(oy_v[NYM]), .iy_dst(oy_dst[NYM]), .iy_rd(oy_rd[NYM]), .iy_val(oy_val[NYM]),
         .ox_v(ox_v[n]), .ox_dst(ox_dst[n]), .ox_rd(ox_rd[n]), .ox_val(ox_val[n]),
         .oy_v(oy_v[n]), .oy_dst(oy_dst[n]), .oy_rd(oy_rd[n]), .oy_val(oy_val[n]),
         .a_v(arr_v[n]), .a_rd(arr_rd[n]), .a_val(arr_val[n]),
-        .e_x(e_x[n]), .e_y(e_y[n]), .e_arr(e_arr[n]));
+        .e_x(e_x), .e_y(e_y), .e_arr(e_arr));
     end
   endgenerate
 
-  // ---------------------------------------------------------------- risposta dell'host (ciclo dopo la richiesta)
+  // ---------------------------------------------------------------- risposta dell'host
   logic        q_macch;
-  logic [10:0] q_core;
   logic [63:0] q_reg;
+  logic        q_ack;
   always_ff @(posedge clk) begin
-    h_ack <= h_req && !rst;
+    q_ack <= m_req && !rst;
     q_macch <= macch;
-    q_core <= hc;
     q_reg <= '0;
     if (hz == 3'd5) q_reg <= 64'(v_n);
-    else if (hz == 3'd0) unique case (h_addr[4:0])
+    else if (hz == 3'd0) unique case (m_addr[4:0])
       5'd0: q_reg <= 64'(vcpl);
-      5'd2: q_reg <= 64'(stato);
+      5'd2: q_reg <= 64'(o_stato);
       5'd3: q_reg <= 64'(err);
       5'd4: q_reg <= 64'(t);
       5'd5: q_reg <= 64'(fatti);
@@ -222,9 +297,31 @@ module fnx4_macchina #(
       default: ;
     endcase
   end
-  always_comb begin
-    h_rd = q_macch ? q_reg : 64'b0;
-    for (int n = 0; n < N; n++) if (!q_macch && 32'(q_core) == n) h_rd = c_rd[n];
+  if (HR != 0) begin : g_risposta             // dai core: un registro per core (sopra), uno per riga, uno in fondo
+    logic [63:0] a_reg, b_reg, somma, b_riga [NY];
+    logic        a_ack, b_ack;
+    always_ff @(posedge clk) begin
+      a_reg <= q_macch ? q_reg : '0; b_reg <= a_reg;
+      {h_ack, b_ack, a_ack} <= rst ? '0 : {b_ack, a_ack, q_ack};
+      for (int y = 0; y < NY; y++) b_riga[y] <= riga_di(y);
+      h_rd <= somma;
+    end
+    function automatic logic [63:0] riga_di(input int y);
+      riga_di = '0;
+      for (int x = 0; x < NX; x++) riga_di |= c_rd[y * NX + x];
+    endfunction
+    always_comb begin
+      somma = b_reg;
+      for (int y = 0; y < NY; y++) somma |= b_riga[y];
+    end
+  end else begin : g_risposta
+    logic [10:0] q_core;
+    always_ff @(posedge clk) q_core <= h_addr[30:20];
+    assign h_ack = q_ack;
+    always_comb begin
+      h_rd = q_macch ? q_reg : 64'b0;
+      for (int n = 0; n < N; n++) if (!q_macch && 32'(q_core) == n) h_rd = c_rd[n];
+    end
   end
 
   // il numero di lotto ha 6 bit nelle tabelle, il core 11 bit nelle corsie, la copia 2 bit; una voce delle tabelle ha al più 4 parole da
