@@ -85,7 +85,7 @@ int main(int argc, char **argv) {
     CHECK(xs_open(&m, &c) == -1);
     printf("  said: %s\n", m.error);
     CHECK(argc == 5 && strstr(m.error, argv[4]));
-    CHECK(free_pages() == before && fake->bars_open == 0);
+    CHECK(before - free_pages() <= 1 && fake->bars_open == 0);  /* a ring file made before the error stays: they are never deleted */
   }
   return bad != 0;
 }
