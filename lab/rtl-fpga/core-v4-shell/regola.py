@@ -26,9 +26,8 @@ lr10 vale CONFRONTO-D4.md §5 punto 4.
 
 Uso: python3 regola.py S oggi scambio host [rifatte]        python3 regola.py non-riesce [rifatte]        python3 regola.py senza-numeri
      python3 regola.py --prova        python3 regola.py --tabella
-     non-riesce: il circuito non ci sta, non si collega tutto o la sintesi supera le 16 ore (anche se i numeri ci sono)
-     senza-numeri: Vivado non legge il codice, o la corsa è finita senza la riga della regola
-     rifatte: sintesi fatte dopo la prima andata male (SOTTO o NON RIESCE), contando questa: 0 finché nessuna prima di questa è andata male,
+     quale dei tre: vedi ORDER
+     rifatte: sintesi fatte dopo la prima andata male (SOTTO o NON RIESCE), contando questa ma non quelle SENZA NUMERI: 0 finché nessuna prima di questa è andata male,
      poi 1, poi sempre 2
 """
 import itertools
@@ -79,6 +78,10 @@ STEPS = {
     (NO_NUMBERS, None, None): 'si corregge quello che è andato storto e si rilancia, con un sì di Mirco. Non conta come tentativo',
     (OTHER, None, None): 'non si paga niente e non si cambia strada: decide Claude con gstack, e una sintesi in più la lancia solo Mirco',
 }
+# Which row to read: the same words in the plan and in LEGGIMI.md
+ORDER = ('Quale riga vale, in quest\'ordine: (1) il circuito non ci sta, non si collega tutto o la sintesi supera le 16 ore: NON RIESCE, sia che i numeri ci siano sia che manchino; '
+         '(2) la riga della regola c\'è: S, oggi, scambio e host decidono fra V4, SOTTO e INCERTO; (3) la riga manca per un altro motivo (Vivado non legge il codice, i rapporti si sono '
+         'fermati, le righe sono andate perse): SENZA NUMERI, e questa corsa non si conta mai fra le sintesi fatte.')
 # The exception to "one attempt, then B": the same words in the other two documents
 EXCEPTION = ("Una sola eccezione: se dopo la correzione la v4 è ancora sotto, ma il pezzo più lento di tutti è la porta dell'host, si corregge lei e si chiede a Mirco un'altra "
              'sintesi, dentro le 5; se è sotto anche lì, B. Il tentativo si conta dalla prima sintesi andata male, cioè sotto il 95 % o non riuscita (tabella in `PIANO-sintesi-v4.md` §4).')
@@ -106,7 +109,7 @@ def next_step(verdict, host_slowest, repeats):
 def table():
     yes_no = {None: 'sì o no', True: 'sì', False: 'no'}
     counts = {None: 'qualsiasi', 0: '0', 1: '1', 2: '2 o più'}
-    head = ["| Risposta | Il più lento di tutti è la porta dell'host? | Sintesi fatte dopo la prima andata male, contando questa | Cosa si fa |", '| --- | --- | --- | --- |']
+    head = ["| Risposta | Il più lento di tutti è la porta dell'host? | Sintesi fatte dopo la prima andata male, contando questa (SENZA NUMERI non si conta) | Cosa si fa |", '| --- | --- | --- | --- |']
     return '\n'.join(head + [f'| {v} | {yes_no[h]} | {counts[c]} | {text} |' for (v, h, c), text in STEPS.items()])
 
 
@@ -147,7 +150,7 @@ def risposta(s, oggi, scambio, host, repeats=0):
 
 def documents_agree():
     base = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'docs', 'rtl-fpga')
-    for name, text in (('core-v4/PIANO-sintesi-v4.md', f'\n\n{table()}\n\n'), ('core-v4/CONFRONTO-D4.md', EXCEPTION), ('PIANO-v4.md', EXCEPTION)):   # nothing after the last row
+    for name, text in (('core-v4/PIANO-sintesi-v4.md', f'\n\n{table()}\n\n{ORDER}\n'), ('../../lab/rtl-fpga/core-v4-shell/LEGGIMI.md', ORDER), ('core-v4/CONFRONTO-D4.md', EXCEPTION), ('PIANO-v4.md', EXCEPTION)):   # nothing after the last row
         with open(os.path.join(base, name), encoding='utf-8') as f:
             assert text in f.read(), f'{name} does not state the rule as regola.py does'
 
@@ -215,7 +218,7 @@ def prova():
     assert main(['senza-numeri']).startswith('SENZA NUMERI: si corregge') and main(['130', '200', '210', '120', '2']).splitlines()[1] == 'SOTTO: strada B'
     assert all(x in EXCEPTION for x in ("la v4 è ancora sotto, ma il pezzo più lento di tutti è la porta dell'host", "si chiede a Mirco un'altra sintesi, dentro le 5",
                                                                              'se è sotto anche lì, B', 'dalla prima sintesi andata male')), EXCEPTION
-    assert table().startswith("| Risposta | Il più lento di tutti è la porta dell'host? | Sintesi fatte dopo la prima andata male, contando questa | Cosa si fa |\n")
+    assert table().startswith("| Risposta | Il più lento di tutti è la porta dell'host? | Sintesi fatte dopo la prima andata male, contando questa (SENZA NUMERI non si conta) | Cosa si fa |\n")
     assert main(['145', '200', '210', '190']) == '\n'.join(risposta(145, 200, 210, 190)) and main(['145', '200', '210', '?', '1']) == '\n'.join(risposta(145, 200, 210, None, 1))
     documents_agree()
     print('regola.py: prove passate')

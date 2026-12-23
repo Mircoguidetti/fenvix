@@ -85,12 +85,12 @@ I conti di ogni prova si rileggono lanciandola; nessuno è copiato qui.
 | `guasti_cl4.py` | 25 min, 45 guasti, con altre prove in corso | sì, un guasto per volta: già in parallelo sui 4 core | ogni guasto ricompila la CL con Verilator |
 | `stima_yosys.py`, e `--prova-larghi` | 9 min tutti e due, con altre prove in corso | sì, un pezzo per volta: già 2 insieme | la CL intera 2 × 2 da sola ne chiede 3 |
 | `test_macchina.sh` | 5 min | sì, per casi | copia il kit AWS vero |
-| `prove4.py` (2.022 casi), `prove_cl4.py`, `prove_ponte.py` | 4-33, 3-16 e 17 min, secondo le altre prove in corso | già in parallelo | molte compilazioni piccole |
+| `prove4.py` (2.022 casi), `prove_cl4.py`, `prove_ponte.py` | 4-33, 3-16 e 14-28 min, secondo le altre prove in corso | già in parallelo | molte compilazioni piccole |
 
 - GitHub Actions non conviene: ogni macchina deve prima compilare Verilator 5.054 (4-5 minuti, MISURATO in `n5-clock/PROVA-DIVISORE.md` e `piano-b-uvm/TEMPO.md`; esiste un'immagine già pronta, `verilator/verilator:v5.054`, che li toglie, ma qui non è provata) e scaricare Yosys o il kit AWS. Anche con i guasti divisi su molte
   macchine si passerebbe da 11 minuti a circa 6 per la CL e da 42 a circa 12 per il core (STIMATO: 20 macchine, preparazione compresa), contro un file workflow da scrivere, rivedere e controllare con un caso uguale nei due posti.
   Il conto regge se la macchina è libera. Il 23/12 non lo era: guasti, chip veri e revisori insieme hanno allungato tutto di 3-4 volte. Quindi se il core cambia ancora, i guasti del core si spostano su GitHub Actions prima di
-  rifarli. *Deciso da Claude, da rivedere.* La memoria qui basta: tutte sono arrivate in fondo nei 15 GB.
+  rifarli (il repository è pubblico, le macchine standard sono gratuite). *Deciso da Claude, da rivedere.* La memoria qui basta: tutte sono arrivate in fondo nei 15 GB.
 - I risultati sono passa o non passa e conteggi: non dipendono dalla macchina. I tempi della tabella sì, e non si confrontano con altri.
 - Solo la sintesi non può girare gratis: Vivado con la VU47P e la shell F2 non c'è né qui né su GitHub (`CONFRONTO-D4.md` §5). Va su AWS e la lancia Mirco.
 
@@ -126,7 +126,7 @@ Nel dubbio un percorso conta "solo v4", cioè contro la v4: per esempio la B avr
 - **Cosa si fa** dopo ogni sintesi di questa prova a 64 core. Per quella di lr10 non vale: lì c'è `CONFRONTO-D4.md` §5 punto 4. Il tentativo unico si conta dalla prima sintesi andata male, cioè "sotto" o non riuscita (non ci sta, non si collega tutto, oltre 16 ore): se la prima dice "v4" e si corregge solo la porta dell'host, resta intero. La tabella la stampa `regola.py --tabella`, e `regola.py --prova` controlla che sia
   uguale a questa e che ogni caso abbia un passo solo; l'ultima riga copre tutto quello che non è previsto. L'eccezione (host più lento dopo la correzione) è *decisa da Claude, da rivedere*: costa al più una sintesi in più, dentro le 5 e solo se Mirco dice sì.
 
-| Risposta | Il più lento di tutti è la porta dell'host? | Sintesi fatte dopo la prima andata male, contando questa | Cosa si fa |
+| Risposta | Il più lento di tutti è la porta dell'host? | Sintesi fatte dopo la prima andata male, contando questa (SENZA NUMERI non si conta) | Cosa si fa |
 | --- | --- | --- | --- |
 | V4 | no | qualsiasi | si tiene il core v4 |
 | V4 | sì | qualsiasi | si tiene il core v4 e si corregge la porta dell'host. Nessuna sintesi in più: la porta si riguarda nella prossima già in programma |
@@ -142,6 +142,8 @@ Nel dubbio un percorso conta "solo v4", cioè contro la v4: per esempio la B avr
 | NON RIESCE | sì o no | 2 o più | strada B |
 | SENZA NUMERI | sì o no | qualsiasi | si corregge quello che è andato storto e si rilancia, con un sì di Mirco. Non conta come tentativo |
 | un caso che qui non c'è | sì o no | qualsiasi | non si paga niente e non si cambia strada: decide Claude con gstack, e una sintesi in più la lancia solo Mirco |
+
+Quale riga vale, in quest'ordine: (1) il circuito non ci sta, non si collega tutto o la sintesi supera le 16 ore: NON RIESCE, sia che i numeri ci siano sia che manchino; (2) la riga della regola c'è: S, oggi, scambio e host decidono fra V4, SOTTO e INCERTO; (3) la riga manca per un altro motivo (Vivado non legge il codice, i rapporti si sono fermati, le righe sono andate perse): SENZA NUMERI, e questa corsa non si conta mai fra le sintesi fatte.
 
 - **Il secondo numero è 140 MHz** (`PIANO-v4.md` passo 5): quello che serve per 3 volte Verilator con i numeri di oggi. Si confronta con il clock vero di questa v4, il più basso di S, oggi, scambio e host. Se la regola passa ma il clock è sotto
   140, si resta sulla v4 e si corregge il punto lento prima del resto del circuito (0 €). Con il compilatore finito la soglia si rifà: (VCPL + 707) / 29,6 MHz (`CONFRONTO-D4.md` §5): prima si rifà quel conto.
@@ -175,7 +177,7 @@ Ogni pezzo da solo, con le sue porte libere (così niente viene tolto): core, ra
 (`read_slang`), perché il numero di P10 viene da un altro. Yosys non è Vivado: serve a sapere se ci sta, prima di spendere.
 
 **Risultato** (`core-v4-shell/risultati/stima-yosys.txt`, MISURATO con Yosys, per Vivado STIMATO): **ci sta.** 8 × 8 core vogliono 1.429,5 BRAM36, l'85,1 % delle 1.680 libere con la shell (STIMATO, D4), e circa 143.000 LUT, l'11 % del
-chip. Controllo: la CL 2 × 2 intera ha 169,5 BRAM36, la somma dei pezzi 169,5; di LUT 504 in più, il ponte e i registri. Il core di oggi vuole 1.280 BRAM36 (76 %) e 342.000 LUT. **Soglia: 90 %.** Sopra, prima dei comandi, coda e cassetta passano nelle LUT (64 BRAM in meno, circa 500 LUT in più per core, STIMATO con Yosys), come servirà comunque per lr10.
+chip. Controllo: la CL 2 × 2 intera ha 169,5 BRAM36, la somma dei pezzi 169,5; di LUT (comprese quelle usate come memoria e registri a scorrimento) 504 in più, il ponte e i registri. Il core di oggi vuole 1.280 BRAM36 (76 %) e 342.000 LUT. **Soglia: 90 %.** Sopra, prima dei comandi, coda e cassetta passano nelle LUT (64 BRAM in meno, circa 500 LUT in più per core, STIMATO con Yosys), come servirà comunque per lr10.
 
 **Percorsi troppo lunghi, visti prima di pagare.** Dalla stessa rete di Yosys si stima il percorso peggiore di ogni pezzo, e di ogni classe della regola nella CL 2 × 2 (`tempi_yosys.py`). Sono numeri STIMATI, buoni solo per confrontare i
 pezzi fra loro. Quanto costa un filo a ogni salto lo sa solo Vivado: si prova con 0,2, 0,3 e 0,4 ns. Il metro è il core di oggi con lo stesso filo, dove il peggiore è la ALU.
@@ -228,3 +230,4 @@ Ogni giro: skill gstack completa più un revisore esterno nuovo (un'altra istanz
 | 13 | solo le correzioni del giro 12, `cb37252d` | `plan-eng-review` 0/0/2/2; `review` completa 0/0/0/4 | 0/0/0/4 | PULITO per tutti e tre. I due medi: due casi della seconda sintesi non dicevano con chiarezza il passo dopo. Metodo cambiato: al posto delle frasi c'è una tabella con tutti i casi (§4), stampata dal programma; `--prova` controlla che ogni caso abbia un passo solo, che la B arrivi solo dopo un "sotto" già corretto e che il piano abbia la stessa tabella |
 | 14 | solo le correzioni del giro 13, `b2e9332e` | `plan-eng-review` 0/0/1/1; `review` completa 0/0/0/2 | 0/0/1/3 | PULITO per tutti e tre. Il medio, uguale per i due revisori: la tabella non aveva il caso della sintesi che non riesce. Aggiunto. La prova ora ha la tabella attesa scritta una seconda volta a mano: 11 guasti messi apposta, 11 presi |
 | 15 | solo le correzioni del giro 14, `24589f3f` | `plan-eng-review` 0/0/2/1; `review` completa 0/0/0/2 | 0/0/1/2 | PULITO per tutti e tre. Medi: la tabella valeva anche per la sintesi di lr10, dove D4 dice altro, e mancava la corsa senza numeri. Metodo cambiato: invece di aggiungere un caso per volta, la tabella vale solo per questa prova e la sua ultima riga copre tutto il resto |
+| 16 | correzioni del giro 15 e numeri finali, `cb49f7b9` | `plan-eng-review` 0/0/1/2; `review` completa 0/0/1/0 | 0/0/2/2 | PULITO per tutti e tre. Medi: due righe della tabella valevano insieme quando il circuito non ci sta, e non era scritto che una corsa senza numeri non si conta. Ora c'è l'ordine in cui si leggono le righe, uguale in tre posti e controllato dalla prova |
