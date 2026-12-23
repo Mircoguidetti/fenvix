@@ -53,14 +53,22 @@ def yosys(cart, comandi):
         raise RuntimeError(f'{comandi[:200]}\n{r.stdout[-1500:]}{r.stderr[-1500:]}')
 
 
+# registri di fnx4_macchina.sv che non sono di un core solo: se ne compare un altro, `core_di` deve sapere dove sta
+CENTRALI = re.compile(r'u_m\.u_m4\.(d_\w+|m_\w+|e_avvio|q_\w+|g_porta\.r_\w+|g_risposta\.(a|b)_\w+|n_\w+|e_riga|rnd|err|corsa|maschera|fermi|ha_fermata|r_rst|parola|(u_passo\.)?vcpl)(\[\d+\])*'
+                      r'|(u_m\.m_rd|h_rd|u_m\.o_stato)\[\d+\]')
+
+
 def core_di(chi):
     """il core (con il suo nodo e le sue copie dei segnali) in cui sta un registro della CL, o None. L'uscita di un nodo ha anche il nome
-    dell'ingresso di quello accanto: vale il nodo da cui esce."""
+    dell'ingresso di quello accanto: vale il nodo da cui esce. Si ferma se il posto non è chiaro: un registro di core preso per centrale
+    nasconderebbe un filo largo."""
     nomi = (chi[0], *chi[1])
     n = {int(x) for nome in nomi for x in re.findall(r'(?:g_core\[|\be_core\[)(\d+)\]', nome)}
+    n |= {int(x) // 64 for nome in nomi for x in re.findall(r'^u_m\.u_m4\.c_rd\[(\d+)\]$', nome)}     # Yosys chiama così r_rd di ogni core
     if len(n) > 1:
         n = {int(x) for nome in nomi for x in re.findall(r'g_core\[(\d+)\]\.u_nodo\.o[xy]_', nome)}
-    assert len(n) < 2, f'in che core sta {chi}?'
+        assert len(n) == 1, f'in che core sta {chi}?'
+    assert n or not chi[1] or chi[2] not in ('fnx4_macchina.sv', 'fnx4_core.sv', 'fnx_nodo.sv', 'rf_diviso_rete256_lutram.v') or CENTRALI.fullmatch(chi[1][0]), f'sta in un core? {chi}'
     return n.pop() if n else None
 
 
@@ -88,12 +96,13 @@ def larghi(cart, r):
     return tempi_yosys.larghi(r, core_di, e_copia, set(range(4)), tempi_yosys.ingressi(os.path.join(cart, 'b.json'), 'fnx_cl'))
 
 
-# fili larghi messi apposta: (file, testo, testo nuovo), in che elenco deve uscire (0 andata, 1 ritorno, 4 ingressi) e con che nome
+# fili larghi messi apposta: (file, testo, testo nuovo), in che elenco deve uscire (0 andata, 1 ritorno, 4 ingressi) e come finisce il suo nome
 APPOSTA = {
     'reset del top ai core': (('fnx4_per_cl.sv', '.clk(clk), .rst(m_rst), .h_req(v_req)', '.clk(clk), .rst(rst), .h_req(v_req)'), 4, 'rst_n'),
-    'un registro della macchina in tutti i nodi': (('fnx4_macchina.sv', '.clk(clk), .attivo(k_attivo),', '.clk(clk), .attivo(k_attivo && !ha_fermata),'), 0, 'u_m.u_m4.ha_fermata'),
-    'un registro della macchina in tutti i core': (('fnx4_macchina.sv', '.rnd(k_rnd), .h_v', '.rnd(rnd), .h_v'), 0, 'u_m.u_m4.rnd'),
-    'errori di tutti i core in un registro': (('fnx4_macchina.sv', 'for (int y = 0; y < NY; y++) e_tutti |= e_riga[y];', 'for (int n = 0; n < N; n++) e_tutti |= e_core[n];'), 1, 'u_m.u_m4.err'),
+    'un registro della macchina in tutti i nodi': (('fnx4_macchina.sv', '.clk(clk), .attivo(k_attivo),', '.clk(clk), .attivo(k_attivo && !ha_fermata),'), 0, '.ha_fermata'),
+    'un registro della macchina in tutti i core': (('fnx4_macchina.sv', '.rnd(k_rnd), .h_v', '.rnd(rnd), .h_v'), 0, '.rnd'),
+    'errori di tutti i core in un registro': (('fnx4_macchina.sv', 'for (int y = 0; y < NY; y++) e_tutti |= e_riga[y];', 'for (int n = 0; n < N; n++) e_tutti |= e_core[n];'), 1, '.err'),
+    'letture di tutti i core in un registro': (('fnx4_macchina.sv', 'for (int y = 0; y < NY; y++) somma |= b_riga[y];', 'for (int n = 0; n < N; n++) somma |= c_rd[n];'), 1, 'm_rd'),
 }
 
 
@@ -105,7 +114,7 @@ def prova_larghi(nome):
         trovati = larghi(cart, tempi_yosys.rete(os.path.join(cart, 'b.json'), 'fnx_cl'))[dove]
     finally:
         shutil.rmtree(cart, ignore_errors=True)
-    return nome, atteso in trovati, trovati
+    return nome, any(x.endswith(atteso) for x in trovati), trovati
 
 
 def pezzo(nome):

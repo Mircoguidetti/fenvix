@@ -59,13 +59,15 @@ GUASTI = {
     'reset: richiesta del ciclo prima': (P, 'v_req = n_req && !rst;', 'v_req = n_req;'),
     'reset: un ciclo dopo ancora': (P, 'm_rst <= rst;', 'm_rst0 <= rst; m_rst <= m_rst0;', '  (* keep = "true" *) logic m_rst;', '  logic m_rst, m_rst0;'),
     'reset: n_req non lo guarda': (P, 'n_req <= h_req && !rst;', 'n_req <= h_req;'),
-    'reset: primi registri della macchina': (M, "d_req <= h_req && !rst; d_avvio <= va_avvio && !rst; d_core <= rst ? '0 : va_core;", 'd_req <= h_req; d_avvio <= va_avvio; d_core <= va_core;'),
-    'reset: secondi registri della macchina': (M, 'r_req <= d_req && !rst; r_avvio <= d_avvio && !rst;', 'r_req <= d_req; r_avvio <= d_avvio;'),
     'reset: errori dei core subito dopo': (M, 'r_rst == 0 ? e_tutti', "1'b1 ? e_tutti"),
     'porta: una riga di core muta': (M, 'for (int y = 0; y < NY; y++) somma', 'for (int y = 1; y < NY; y++) somma'),
     'un registro in meno verso i core': (P, '.DP(DP)', '.DP(DP - 1)'),
     'un registro in più nella raccolta': (P, '.DT(DT)', '.DT(DT + 1)'),
 }
+
+# Cambi che nessuna prova può vedere, perché non cambiano niente: il reset sui registri d_* e r_* di fnx4_macchina.sv (con `m_rst` acceso
+# `v_req` è già 0 da due cicli), e su attivo_d, prep_inizio_d e av_d di fnx4_passo.sv (i registri da cui nascono si azzerano nello stesso
+# ciclo: la copia si spegne un ciclo dopo, a macchina già ferma).
 
 
 def prova(x):

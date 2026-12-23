@@ -34,7 +34,7 @@ Il top di AWS `fnx_cl_f2.sv` della fase 3 si usa **così com'è**. Al posto di `
 | core → host (letture) | una scelta fra 64 core, fino ai registri del ponte | tre registri: uno per core, uno per riga di 8 core, uno in fondo |
 | `av`, `fine` (i core emettono, fine del periodo) | l'ultimo dei DP registri, uno per tutti | l'ultimo dei DP registri è di ogni core: stessi cicli |
 | motore non fermo, preparazione, `Rnd`, bit basso di j | dai registri del passo a tutti i core | un registro per core: stessi cicli. Solo la fine della corsa si vede un ciclo dopo |
-| reset | dal registro del top ai core (con le copie nuove; prima non ci arrivava) | un registro in mezzo, che arriva solo dove arriva lo stato; errori e richieste dei core non lo usano |
+| reset | dal registro del top ai core (con le copie nuove; prima non ci arrivava) | un registro in mezzo, che arriva alle copie di ogni core e ai registri per core di raccolta e consegna (`togli`, `cv`); errori e richieste dei core non lo usano |
 | errori dei core | 64 core in un registro | un registro per core e uno per riga: si vedono 2 cicli dopo, sempre prima che la corsa sia finita |
 
   Le copie sono registri uguali fra loro: `keep` dice alla sintesi di non unirli (UG901), e il kit passa già `-keep_equivalent_registers`. Chi piazza può ancora copiarli.
@@ -118,7 +118,7 @@ Nel dubbio un percorso conta "solo v4", cioè contro la v4: per esempio la B avr
 - **Regola:** min(S, C) / C. Almeno 95 %: v4. Meno: "sotto", cioè si corregge una volta il pezzo peggiore, seconda sintesi, poi B.
 - **Conto severo:** S / oggi. Se la regola passa ma questo no, raccolta o consegna vanno più piano dei pezzi di oggi e nascondono una S lenta. Esempio: S 125, scambio 120, oggi 240: 100 % e 52 %. È **incerto**: la proposta è tenere la v4,
   correggere raccolta o consegna insieme al pezzo peggiore "solo v4", e rifare il conto con la sintesi dopo.
-- **Incerto anche se i pezzi di oggi, dentro la v4, vanno meno del 95 % di 112,9 MHz**, che hanno già fatto da soli: la proposta è guardare perché, prima di decidere.
+- **Incerto anche se la regola passa ma i pezzi di oggi, dentro la v4, vanno meno del 95 % di 112,9 MHz**, che hanno già fatto da soli: la proposta è guardare perché, prima di decidere.
 - **I casi incerti li decide Claude con gstack**, con i numeri davanti; a Mirco si dice cosa si è deciso e perché. Prima li decideva Mirco: è cambiato con il controllo del piano del 23/12 (decisione 3, RIPORTATO dal coordinatore). In un caso
   incerto la proposta è sempre di restare sulla v4, la strada che Mirco ha già scelto; si passa alla B solo con "sotto".
 - **Il secondo numero è 140 MHz** (`PIANO-v4.md` passo 5): quello che serve per 3 volte Verilator con i numeri di oggi. Si confronta con il clock vero di questa v4, il più basso di S, oggi, scambio e host. Se la regola passa ma il clock è sotto
@@ -133,6 +133,8 @@ Nel dubbio un percorso conta "solo v4", cioè contro la v4: per esempio la B avr
 - **Due strade nella stessa corsa, che si controllano:** prima i 20.000 arrivi peggiori, messi in classe uno per uno (danno già S, "oggi" e "scambio", se poi il tempo finisce); poi il peggiore di ogni pezzo. Vale sempre il più lento.
 - **Limite dichiarato:** Vivado lavora prima sui percorsi peggiori; quando uno resta fuori, gli altri possono non essere tirati al massimo. I numeri dei pezzi sono quindi minimi, non il meglio possibile: un pezzo di oggi
   tirato poco può far sembrare S più vicino di quanto è. Se S è sotto il 95 % del migliore fra "oggi" e "scambio" e la risposta non è già "sotto", `regola.py` lo dice.
+  Vale anche al contrario: se il più lento di tutti è la porta dell'host, S e C possono essere tutti e due più bassi del vero. Allora con "sotto" si corregge anche l'host nella stessa seconda sintesi, e alla B si passa solo se lì
+  l'host non è più il peggiore.
 - **Altro limite:** le misure che l'host scrive a motore fermo (`rnd`, `vcpl`, `n_vcycle`, `ha_fermata`, `maschera`, `fermi`, `n_agenda`, `n_passi`, `n_stato`, `q_max`, e nei core `plen`, `rd_doppi` e la copia di `rnd`, `k_rnd`) stanno nella porta, ma arrivano al passo e all'emissione, quindi un loro percorso conta "solo v4" anche se durante la corsa sono ferme. Se il peggiore parte da lì (riga `FNX|da_a`: `u_m4/g_core[n].k_rnd_reg` e così via), si dice
   prima di chiamarlo "sotto" e si guarda se è un percorso vero.
 - L'area per pezzo esce da `report_utilization -hierarchical` sulla stessa corsa (dei 64 core se ne stampa uno).
@@ -199,3 +201,4 @@ Ogni giro: skill gstack completa più un revisore esterno nuovo (un'altra istanz
 | 8 | piano e codice, `d4a04250` | `plan-eng-review` 0/0/0/3; `review` completa 0/0/0/2 | 0/0/0/1 | PULITO per tutti e tre, solo bassi: corretti, prove automatiche rifatte, revisione chiusa (regola del 22/12) |
 | 9 | dopo il risultato del core di oggi: registri sui fili larghi, ponte con le letture in fila, regola nuova; `aace7b41` | `plan-eng-review` 0/0/2/4; `review` completa 0/0/2/4 | 0/0/1/1 | PULITO per tutti e tre, con medi: (1) il reset arrivava ancora in un ciclo a tutti i core, e il controllo non lo vedeva (trovato da tutti e tre); (2) due guasti della lista non presi; (3) un promemoria che mancava nella regola. Corretti tutti. Per i guasti si è cambiato metodo: due banchi a caso, uno per il ponte e uno per la porta dell'host, al posto di altre prove scritte a mano |
 | 10 | piano e codice, `2d80fd0b` | `plan-eng-review` 0/0/1/4; `review` completa 0/0/4/2 | 0/0/0/2 | PULITO per tutti e tre; il circuito è a posto, i medi sono buchi delle prove: la ricerca dei fili larghi non guardava gli ingressi né i nodi, i banchi a caso non vedevano un blocco né un reset con richieste in viaggio, un guasto fermava la lista. Corretti tutti. Metodo cambiato: anche i controlli si provano con difetti messi apposta (`--prova-larghi`, 8 guasti nuovi di reset e di blocco) |
+| 11 | piano e codice, `d588ba8a` | `plan-eng-review` 0/0/1/2; `review` completa 0/0/4/1 | 0/0/0/3 | PULITO per tutti e tre, nessun errore nel circuito nuovo. Medi: un avviso che mancava nella regola (se il più lento è l'host, gli altri numeri possono essere più bassi del vero) e quattro buchi delle prove, corretti. Metodo cambiato: la ricerca dei fili larghi si ferma da sola se trova un registro che non sa dove mettere |

@@ -43,7 +43,8 @@ int main(int argc, char **argv) {
         const unsigned A_VCPL = 0x80000000u, A_AVVIO = 0x80000001u, A_ERR = 0x80000003u, A_N = 0x80000007u, A_FRENO = 0xE0000000u, A_CORE = 5u;
         auto legge = [&](unsigned dove, U v, const char *c) { req = true; a = dove; contalo = true; vuole = v; cosa = c; letture++; };
         auto scrive = [&](unsigned dove, U v) { req = we = true; a = dove; wd = v; };
-        if (rst) { rst--; if (!rst) { vcpl = freno = 0; fase = RINATO; resta = r(12); conta = 0; } t_fuori = t; }
+        if (rst) { rst--; if (!rst) { vcpl = freno = 0; fase = RINATO; resta = r(3) ? r(12) : 0; conta = 0; } t_fuori = t; }
+        if (rst) {}
         else if (fase == FERMO ? r(1000) == 0 : fase != RINATO && mina-- == 0) {
             rst = 1 + r(3); reset++;
             if (fase == FERMO && t - t_core <= 8) sa = false;      // una scrittura buona in viaggio: può essere arrivata o no
@@ -99,7 +100,11 @@ int main(int argc, char **argv) {
             }
             conta++;
         }
-        d.rst = rst != 0; d.h_req = req && !rst; d.h_we = we; d.h_addr = a; d.h_wd = wd;
+        d.rst = rst != 0; d.h_req = req; d.h_we = we; d.h_addr = a; d.h_wd = wd;
+        if (rst && r(2)) {                                // durante il reset una richiesta non deve fare niente
+            static const unsigned DOVE[5] = {A_VCPL, A_FRENO, A_AVVIO, A_CORE, A_N};
+            d.h_req = d.h_we = 1; d.h_addr = DOVE[r(5)];
+        } else if (rst) d.h_req = 0;
         d.clk = 0;
         d.eval();
         if (rst) for (auto &x : fila) x.v = false;

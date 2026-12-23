@@ -203,6 +203,10 @@ Non si comincia in questo lavoro: tocca al coordinatore decidere quando.
 ## 5. Cosa resta fuori
 V = 2; il compilatore v4; il DMA fra FPGA e la shell; la sintesi; il runtime dell'host in C (qui il caricatore è in Python).
 
+**Un difetto piccolo da correggere con il prossimo cambio del core** (trovato il 23/12 da un revisore; c'era già il 22/12): dopo una corsa con zero passi di raccolta, se l'host carica un altro programma senza fare il reset, la raccolta
+può partire appena si scrive `n_passi`, a motore fermo e con le tabelle vecchie, e mandare righe che nessuno ha chiesto (`fnx4_raccolta.sv`, `rel`). Per ora: un reset prima di ogni caricamento. Correzione: `rel` e `ta` a zero quando
+`n_passi` è zero, con una prova. Non cambia la sintesi di prova.
+
 ## 6. Stima
 
 | Parte | g | Motivo | Piano B |

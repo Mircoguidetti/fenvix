@@ -46,6 +46,7 @@ NUOVI = {
     'lettura: letture in viaggio al reset': ("p_va <= '0; p_composta <= 1'b0; p_rv <= 1'b0;", "p_composta <= 1'b0;"),
     'lettura: una battuta persa ogni tanto': ('if (r_presa) begin p_rv <= 1\'b0;', "if (r_presa || (o_req && p_uscita[3:0] == 5)) begin p_rv <= 1'b0;"),
     'OCL: una risposta persa ogni tanto': ('O_RISPOSTA: if (o_atteso[RIT])', "O_RISPOSTA: if (o_atteso[RIT] && !(p_composta && p_rv && p_uscita[1:0] == 3))"),
+    'bloccato dopo certe letture': ('if (r_presa && pcis_rlast) ps', 'if (r_presa && pcis_rlast && !(o_req && p_len == 2)) ps'),
     'OCL: risposta un ciclo prima': ('O_RISPOSTA: if (o_atteso[RIT])', 'O_RISPOSTA: if (o_atteso[RIT-1])'),
     'OCL: risposta senza aspettare': ('O_RISPOSTA: if (o_atteso[RIT])', "O_RISPOSTA: if (1'b1)"),
 }

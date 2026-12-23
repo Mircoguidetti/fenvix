@@ -147,7 +147,8 @@ int main(int argc, char **argv) {
                 p = o; presa = true; offerta = false; battuta = w_battuta = 0; w_finita = false; t_presa = t; comoda = passo == 0;
             }
             const bool avanti = (d.pcis_rvalid && d.pcis_rready) || (d.pcis_wvalid && d.pcis_wready) || (d.pcis_bvalid && d.pcis_bready);
-            if (avanti || !presa) t_pcis = 0;
+            if (avanti || (!presa && !offerta)) t_pcis = 0;
+            else if (!presa) t_pcis++;                    // un indirizzo offerto e non preso
             else if (p.scrive ? (w_finita ? d.pcis_bready : d.pcis_wvalid) : d.pcis_rready) t_pcis++;
             if (t_pcis > 400) return errore("PCIS bloccato");
             if ((d.ocl_bvalid && d.ocl_bready) || (d.ocl_rvalid && d.ocl_rready) || !passo) t_ocl = 0;

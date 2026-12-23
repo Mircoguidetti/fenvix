@@ -20,9 +20,9 @@
 // Errori: 0 comando a motore non fermo, 1 scontro su un collegamento x, 2 su un collegamento y, 3 due arrivi nello stesso
 // core, 4 coda del programma vuota, 5 coda degli XSEND piena, 6 raccolta di un valore che non c'è, 7 lotto oltre Q.
 //
-// Nessun registro della macchina arriva a tutti i core, e nessuno dipende da tutti: i core sono sparsi su tutto il chip, e un filo così
-// decide il clock (core di oggi: 112,9 MHz, dal ponte dell'host ai core). Ogni core ha una sua copia di quello che riceve; quello che
-// torna passa da un registro per core e uno per riga. Lo controlla core-v4-shell/stima_yosys.py (`larghi`). `keep` è per la sintesi, che se no unisce
+// Nessun registro della macchina arriva dentro tutti i core, e nessuno dipende da tutti: i core sono sparsi su tutto il chip, e un filo così
+// decide il clock (core di oggi: 112,9 MHz, dal ponte dell'host ai core). Ogni core ha una sua copia di quello che riceve (resta il
+// salto da un registro alle copie, con poca logica); quello che torna passa da un registro per core e uno per riga. Lo controlla core-v4-shell/stima_yosys.py (`larghi`). `keep` è per la sintesi, che se no unisce
 // i registri uguali; dopo, chi piazza può ancora copiarli.
 module fnx4_macchina #(
   parameter int NX = 3, parameter int NY = 3,
@@ -303,16 +303,16 @@ module fnx4_macchina #(
   if (HR != 0) begin : g_risposta             // dai core: un registro per core (sopra), uno per riga, uno in fondo
     logic [63:0] a_reg, b_reg, somma, b_riga [NY];
     logic        a_ack, b_ack;
+    function automatic logic [63:0] riga_di(input int y);
+      riga_di = '0;
+      for (int x = 0; x < NX; x++) riga_di |= c_rd[y * NX + x];
+    endfunction
     always_ff @(posedge clk) begin
       a_reg <= q_macch ? q_reg : '0; b_reg <= a_reg;
       {h_ack, b_ack, a_ack} <= rst ? '0 : {b_ack, a_ack, q_ack};
       for (int y = 0; y < NY; y++) b_riga[y] <= riga_di(y);
       h_rd <= somma;
     end
-    function automatic logic [63:0] riga_di(input int y);
-      riga_di = '0;
-      for (int x = 0; x < NX; x++) riga_di |= c_rd[y * NX + x];
-    endfunction
     always_comb begin
       somma = b_reg;
       for (int y = 0; y < NY; y++) somma |= b_riga[y];

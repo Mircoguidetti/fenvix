@@ -8,6 +8,7 @@ Uso: python3 guasti4.py [--processi 4] [--solo TESTO]
 """
 import argparse
 import multiprocessing
+import multiprocessing.connection
 import multiprocessing.pool
 import os
 import shutil
@@ -280,7 +281,8 @@ def a_parte(nome):
     p.start()
     di_la.close()
     try:
-        r = di_qua.recv()
+        multiprocessing.connection.wait([di_qua, p.sentinel])
+        r = di_qua.recv() if di_qua.poll(1) else (nome, None, 'IL PROCESSO È MORTO: il guasto va scritto in un altro modo', 0)
     except EOFError:
         r = nome, None, 'IL PROCESSO È MORTO: il guasto va scritto in un altro modo', 0
     p.join()
@@ -299,7 +301,7 @@ if __name__ == '__main__':
     with multiprocessing.pool.ThreadPool(a.processi) as pool:
         for n, chi, msg, t in pool.imap_unordered(a_parte, [None] + nomi):
             if n is None:
-                if chi:
+                if chi or msg:
                     raise SystemExit(f'senza guasti le prove non passano: {chi}: {msg}')
                 print(f'senza guasti: {len(PROVE)} prove passano', flush=True)
             elif chi:

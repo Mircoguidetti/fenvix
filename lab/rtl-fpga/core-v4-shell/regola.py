@@ -86,6 +86,11 @@ def risposta(s, oggi, scambio, host):
     r.append(f'clock vero di questa v4: {"" if letta else "al più "}{vero:g} MHz{chi}')
     if not letta:
         r.append("porta dell'host non letta: potrebbe essere lei la più lenta")
+    if letta and host < float(SOGLIA) * min(s, oggi, scambio, TETTO) and e != 'V4':
+        r.append("il pezzo più lento è la porta dell'host: Vivado lavora prima su quello, quindi gli altri numeri possono essere più bassi del vero. Si corregge "
+                 "anche lei nella stessa seconda sintesi, e alla B si passa solo se lì non è più la peggiore")
+    if e == 'SOTTO' and oggi_lento(oggi):
+        r.append('anche i pezzi di oggi vanno più piano dentro la v4 che da soli: si guarda perché, prima di correggere')
     if vero < SERVONO:
         r.append(f'sotto i {SERVONO} MHz che servono per 3 volte Verilator con i numeri di oggi: il punto lento si corregge prima del resto del circuito '
                  '(0 €). Prima si rifà quel conto con il compilatore di adesso. Questo numero, da solo, non è un motivo per passare alla B')
@@ -116,6 +121,8 @@ def prova():
                              ((260, 256, 270, 255), ['V4: ', 'questa v4: 250 MHz', 'almeno 140'], [', per ', 'si correggono comunque']),
                              ((145, 145, 240, 250), ['V4: ', 'tirata poco', 'almeno 140'], ['decide Claude']),
                              ((105, 105, 240, 250), ['INCERTO: ', 'tirata poco'], ['almeno 140']), ((130, 200, 200, 250), ['SOTTO: '], ['tirata poco']),
+                             ((120, 130, 130, 90), ['SOTTO: ', 'Vivado lavora prima su quello', '90 MHz'], ['anche i pezzi di oggi']),
+                             ((120, 130, 130, 119), ['SOTTO: '], ['Vivado lavora prima']), ((100, 106, 200, 200), ['SOTTO: ', 'anche i pezzi di oggi'], ['decide Claude']),
                              ((200, 200, 200, None), ['V4: ', 'al più 200 MHz', 'non letta'], ['almeno 140', 'sotto i 140']),
                              ((130, 200, 200, None), ['SOTTO: ', 'al più 130 MHz', 'sotto i 140'], ['almeno 140']),
                              ((125, 240, 120, 250), ['INCERTO: ', SCAMBIO_LENTO, 'decide Claude', '120 MHz'], ['Mirco']),
