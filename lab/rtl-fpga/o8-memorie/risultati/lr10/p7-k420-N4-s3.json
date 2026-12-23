@@ -1,0 +1,36 @@
+{
+ "nome": "p7-k420-N4-s3",
+ "N": 4,
+ "k": 420,
+ "seme": 3,
+ "fpga": 7,
+ "F": 1,
+ "NX": 21,
+ "NY": 20,
+ "W": 32768,
+ "vcpl": 2363,
+ "vcpl_fpga": [
+  2363
+ ],
+ "secondi": 126.5,
+ "memorie": 1203,
+ "core_con_memoria_fpga": [
+  105
+ ],
+ "parole_memoria_max": 25088,
+ "istruzioni": 576982,
+ "parole_programma_max": 1564,
+ "lld_lst": 6418,
+ "lld_lst_max": 148,
+ "send": 18442,
+ "parole_programma_max_mem": 1553,
+ "registri_max": 571,
+ "pipeline_max": 564,
+ "rete_max": 83,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  18209
+ ],
+ "picco_mib": 7144
+}

@@ -1,0 +1,36 @@
+{
+ "nome": "p4-k320-N4-s2",
+ "N": 4,
+ "k": 320,
+ "seme": 2,
+ "fpga": 4,
+ "F": 1,
+ "NX": 18,
+ "NY": 18,
+ "W": 32768,
+ "vcpl": 2608,
+ "vcpl_fpga": [
+  2608
+ ],
+ "secondi": 117.8,
+ "memorie": 1185,
+ "core_con_memoria_fpga": [
+  80
+ ],
+ "parole_memoria_max": 25110,
+ "istruzioni": 548339,
+ "parole_programma_max": 1968,
+ "lld_lst": 6525,
+ "lld_lst_max": 186,
+ "send": 15414,
+ "parole_programma_max_mem": 1838,
+ "registri_max": 627,
+ "pipeline_max": 591,
+ "rete_max": 78,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  14910
+ ],
+ "picco_mib": 5406
+}

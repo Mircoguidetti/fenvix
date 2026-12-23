@@ -1,0 +1,80 @@
+{
+ "nome": "k144-N2-s1",
+ "N": 2,
+ "k": 144,
+ "seme": 1,
+ "F": 8,
+ "NX": 12,
+ "NY": 12,
+ "W": 32768,
+ "vcpl": 4823,
+ "vcpl_fpga": [
+  3819,
+  3792,
+  3849,
+  4823,
+  3821,
+  3900,
+  4372,
+  3783
+ ],
+ "secondi": 544.4,
+ "memorie": 945,
+ "core_con_memoria_fpga": [
+  49,
+  43,
+  41,
+  41,
+  45,
+  45,
+  47,
+  45
+ ],
+ "parole_memoria_max": 32768,
+ "istruzioni": 2195321,
+ "parole_programma_max": 2166,
+ "lld_lst": 14750,
+ "lld_lst_max": 192,
+ "send": 51179,
+ "parole_programma_max_mem": 2133,
+ "registri_max": 2028,
+ "pipeline_max": 2026,
+ "rete_max": 129,
+ "core_oltre_v2": 7,
+ "riparto": [
+  0,
+  1,
+  5,
+  6,
+  7
+ ],
+ "km1_kahypar": [
+  6364,
+  5933,
+  6456,
+  6561,
+  6534,
+  5884,
+  6414,
+  6472
+ ],
+ "vcpl_fpga_prima_dello_spostamento": [
+  3819,
+  3792,
+  3849,
+  4892,
+  3821,
+  3900,
+  4372,
+  3783
+ ],
+ "spostate": [
+  [
+   3,
+   4892,
+   4823,
+   true
+  ]
+ ],
+ "sha_fnx": "8c776d27000c6f7c"
+}

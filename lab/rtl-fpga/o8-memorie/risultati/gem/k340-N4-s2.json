@@ -1,0 +1,39 @@
+{
+ "nome": "k340-N4-s2",
+ "N": 4,
+ "k": 340,
+ "seme": 2,
+ "F": 1,
+ "NX": 19,
+ "NY": 18,
+ "W": 32768,
+ "vcpl": 3417,
+ "vcpl_fpga": [
+  3417
+ ],
+ "secondi": 79.4,
+ "memorie": 161,
+ "core_con_memoria_fpga": [
+  44
+ ],
+ "parole_memoria_max": 32768,
+ "istruzioni": 229190,
+ "parole_programma_max": 992,
+ "lld_lst": 2045,
+ "lld_lst_max": 120,
+ "send": 7819,
+ "parole_programma_max_mem": 869,
+ "registri_max": 612,
+ "pipeline_max": 610,
+ "rete_max": 64,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  7771
+ ],
+ "vcpl_fpga_prima_dello_spostamento": [
+  3475
+ ],
+ "spostate": [],
+ "sha_fnx": "028ab908a756c89e"
+}

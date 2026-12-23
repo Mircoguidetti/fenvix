@@ -1,0 +1,36 @@
+{
+ "nome": "p7-k504-N4-s1",
+ "N": 4,
+ "k": 504,
+ "seme": 1,
+ "fpga": 7,
+ "F": 1,
+ "NX": 23,
+ "NY": 22,
+ "W": 32768,
+ "vcpl": 2316,
+ "vcpl_fpga": [
+  2316
+ ],
+ "secondi": 144.7,
+ "memorie": 1203,
+ "core_con_memoria_fpga": [
+  126
+ ],
+ "parole_memoria_max": 25122,
+ "istruzioni": 584235,
+ "parole_programma_max": 1356,
+ "lld_lst": 6418,
+ "lld_lst_max": 154,
+ "send": 21064,
+ "parole_programma_max_mem": 1356,
+ "registri_max": 523,
+ "pipeline_max": 506,
+ "rete_max": 70,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  21004
+ ],
+ "picco_mib": 8466
+}

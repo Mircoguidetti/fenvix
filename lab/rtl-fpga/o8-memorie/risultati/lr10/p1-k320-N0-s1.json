@@ -1,0 +1,36 @@
+{
+ "nome": "p1-k320-N0-s1",
+ "N": 0,
+ "k": 320,
+ "seme": 1,
+ "fpga": 1,
+ "F": 1,
+ "NX": 18,
+ "NY": 18,
+ "W": 16384,
+ "vcpl": 2255,
+ "vcpl_fpga": [
+  2255
+ ],
+ "secondi": 121.4,
+ "memorie": 1163,
+ "core_con_memoria_fpga": [
+  187
+ ],
+ "parole_memoria_max": 16384,
+ "istruzioni": 409269,
+ "parole_programma_max": 1475,
+ "lld_lst": 9431,
+ "lld_lst_max": 120,
+ "send": 13141,
+ "parole_programma_max_mem": 1475,
+ "registri_max": 586,
+ "pipeline_max": 514,
+ "rete_max": 95,
+ "core_oltre_v2": 0,
+ "riparto": [],
+ "km1_kahypar": [
+  12889
+ ],
+ "picco_mib": 4043
+}
