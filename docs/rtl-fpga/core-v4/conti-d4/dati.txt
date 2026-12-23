@@ -1,0 +1,7 @@
+# MISURATO: xrcv.txt (VCPL) e scambio_vero.txt (scambio, passi, conto del caricatore). Rocket a 64 core con A2, 8 FPGA, al più 16 valori di un lotto per core.
+# core per FPGA, ordine | B: VCPL, passi di consegna, scambio se l'ultimo valore parte al 20, 40, 60, 80, 100 % di VCPL | v4: VCPL, scambio agli stessi punti,
+# conto del caricatore senza trasporto (limite alto) agli stessi punti. 100 % = dove li mette il compilatore di oggi (99-100 %)
+96 a2 4548 361 1663 1479 1384 1165 1107 4610 1560 1485 1344 1167 1141 2012 1960 1821 1643 1617
+96 a1 5036 354 1578 1338 1185 1008 897 5144 1582 1374 1167 974 896 2000 1850 1656 1463 1385
+80 a1 5002 368 1828 1847 1773 1566 1260 5066 1733 1915 1742 1434 1116 2168 2361 2188 1879 1563
+80 a2 5763 367 1729 1673 1435 1167 877 5875 1710 1640 1372 1054 749 2202 2129 1863 1546 1242
