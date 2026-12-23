@@ -76,7 +76,11 @@ def testo_c(s):
     return '"' + ''.join(out) + '"'
 
 
-CARTELLE_IN_PIU = []   # -I di genera.py, prima delle cartelle dei file del chip (revisione da capo, BASSO R3)
+CARTELLE_IN_PIU = []
+# il preprocessore come nel banco con `--binary` (che vuol dire anche `--timing`): `VERILATOR_TIMING` definita (revisore
+# esterno del giro 24, BASSO: senza, il convertitore prendeva l'altro ramo e il guscio si fermava sempre); un banco con
+# `--no-timing` ferma il guscio con il nome della macro
+TEMPO_BANCO = ['--timing']   # -I di genera.py, prima delle cartelle dei file del chip (revisione da capo, BASSO R3)
 
 
 def _cartelle(file_v):
@@ -103,7 +107,7 @@ def testo_unico(file_v, cartella, top):
     definita in un file e provata in un altro dava un ramo diverso nel FNX-IR, chip q 42, guscio q 41 senza avvisi).
     -> (percorso del testo, file letti da Verilator)."""
     verilator = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'inst', 'bin', 'verilator')
-    r = subprocess.run([verilator, '-E', '-Wno-fatal', *_cartelle(file_v), *file_v], capture_output=True, text=True)
+    r = subprocess.run([verilator, '-E', *TEMPO_BANCO, '-Wno-fatal', *_cartelle(file_v), *file_v], capture_output=True, text=True)
     if r.returncode:
         raise ErroreGuscio(f'Verilator -E (testo del chip) si è fermato: {_primo_errore(r.stderr)}')
     testo = r.stdout
@@ -449,7 +453,7 @@ PEZZO_TEMPO = re.compile(r'"(?:\\.|[^"\\\n])*"|(?P<dir>^[ \t]*`(?:timescale|defa
 
 CONTROLLO = re.compile(r'`(ifdef|ifndef|elsif)\b[ \t]*(\([^)\n]*\)|[A-Za-z_][A-Za-z0-9_$]*)')
 NOME_MACRO = r'[A-Za-z_][A-Za-z0-9_$]*'
-DIRETTIVA = re.compile(r'`(ifdef|ifndef|elsif|else|endif|define|undef|include)\b')
+DIRETTIVA = re.compile(r'`(ifdef|ifndef|elsif|else|endif|define|undefineall|undef|include)\b')
 COMMENTO = re.compile(r'"(?:\\.|[^"\\\n])*"|//[^\n]*|/\*.*?\*/', re.S)
 
 
@@ -458,14 +462,30 @@ def _senza_commenti(t):
     return COMMENTO.sub(lambda m: m.group(0) if m.group(0).startswith('"') else '\n' * m.group(0).count('\n') + ' ', t)
 
 
-def _guardia_del_file(t):
-    """-> (nome, corpo) se tutto il file è dentro `ifndef X / `define X ... `endif con `define X senza valore (la guardia
-    di un include), altrimenti (None, t). Solo la forma che copre tutto il file: un `ifndef X `define X 5 `endif in mezzo
-    al file è il valore di serie di una macro, e va controllato (revisori del giro 20, ALTO). Con un valore non è una
-    guardia neanche se copre tutto il file (revisore esterno del giro 23, MEDIO: `ifndef PASSO / `define PASSO 8'h01 /
-    `define BASE ... / `endif, con +define+PASSO=8'h05 chip q 45, guscio q 41 senza avvisi)."""
-    m = re.match(rf'\s*`ifndef[ \t]+({NOME_MACRO})[ \t]*\r?\n\s*`define[ \t]+\1[ \t]*\r?\n', t)
-    if not m:
+def _espanse(file_v, pre):
+    """Nomi delle macro usate come `NOME nel testo dei file letti da Verilator (non le direttive)."""
+    testo = pre(*file_v, piatto=False)
+    fatti, nomi = set(), set()
+    for m in re.finditer(r'^`line \d+ "((?:\\.|[^"\\])*)"', testo, re.M):
+        f = m.group(1).replace('\\"', '"').replace('\\\\', '\\')
+        if os.path.isfile(f) and f not in fatti:
+            fatti.add(f)
+            nomi |= set(re.findall(rf'`({NOME_MACRO})', _senza_commenti(open(f, errors='surrogateescape').read())))
+    for x in file_v:
+        nomi |= set(re.findall(rf'`({NOME_MACRO})', _senza_commenti(open(x, errors='surrogateescape').read())))
+    return nomi
+
+
+def _guardia_del_file(t, espanse=frozenset()):
+    """-> (nome, corpo) se tutto il file è dentro `ifndef X / `define X ... `endif e X non si usa mai come `X nei file
+    letti (espanse): la guardia di un include, anche con un valore come `define X_VH 1, altrimenti (None, t). Solo la
+    forma che copre tutto il file: un `ifndef X `define X 5 `endif in mezzo al file è il valore di serie di una macro, e
+    va controllato (revisori del giro 20, ALTO). Una X usata come `X è un valore di serie anche se copre tutto il file
+    (revisore esterno del giro 23, MEDIO: `ifndef PASSO / `define PASSO 8'h01 / `define BASE ... / `endif, con
+    +define+PASSO=8'h05 chip q 45, guscio q 41 senza avvisi; il giro 23 voleva `define X senza valore, e così
+    `define CFG_MH_VH 1 di chip/macro_header fermava il guscio: revisore gstack del giro 24, MEDIO)."""
+    m = re.match(rf'\s*`ifndef[ \t]+({NOME_MACRO})[ \t]*\r?\n\s*`define[ \t]+\1\b[^\n]*\n', t)
+    if not m or m.group(1) in espanse:
         return None, t
     fondo = 1
     for d in DIRETTIVA.finditer(t, m.end()):
@@ -497,13 +517,15 @@ def macro_controllate(file_v, pre):
     toglie la forma (a): si controllano tutte le macro provate in tutti i file letti da Verilator, meno le guardie (b)."""
     cartelle = [x[2:] for x in _cartelle(file_v)]
     stato, letti, guardie, provate, legami, tolte = {}, set(), set(), set(), {}, set()
+    tutte_tolte = [False]
+    espanse = _espanse(file_v, pre)
 
     class NonSeguito(Exception):
         pass
 
     def trova(nome):
-        # come Verilator: le cartelle -I in ordine (non quella del file né quella di lavoro: revisore gstack del giro
-        # 22, BASSO); se due file diversi hanno quel nome lì non si sa quale legge il banco, e la forma (a) non vale
+        # nelle cartelle di _cartelle (le -I, la cartella di lavoro, poi quelle dei file del chip: revisori dei giri 22 e
+        # 23); se due file diversi hanno quel nome lì non si sa quale legge il banco, e la forma (a) non vale
         # (revisore gstack del giro 21, BASSO)
         trovati = []
         for c in cartelle:
@@ -518,7 +540,7 @@ def macro_controllate(file_v, pre):
         if len(catena) > 40 or f in catena:
             raise NonSeguito(f)
         letti.add(os.path.abspath(f))
-        g, t = _guardia_del_file(_senza_commenti(open(f, errors='surrogateescape').read()))
+        g, t = _guardia_del_file(_senza_commenti(open(f, errors='surrogateescape').read()), espanse)
         if g:
             guardie.add(g)
             sopra = sopra + [g]
@@ -539,6 +561,13 @@ def macro_controllate(file_v, pre):
                     fondo += 1
             elif d == 'endif':
                 fondo = max(fondo - 1, 0)
+            elif d == 'undefineall':
+                # toglie le macro del chip ma non quelle della riga di comando (V3PreProc.cpp, revisore esterno del giro
+                # 24, MEDIO: `define VELOCE, `undefineall, `ifdef VELOCE: con +define+VELOCE chip q 42, guscio q 41): da
+                # qui nessuna macro è più fissata dal chip
+                for x in [x for x, k in stato.items() if k == 'fissata']:
+                    del stato[x]
+                tutte_tolte[0] = True
             elif d in ('define', 'undef'):
                 n = re.match(rf'[ \t]*({NOME_MACRO})', t[pos:fine_riga])
                 if n and d == 'undef':
@@ -551,8 +580,17 @@ def macro_controllate(file_v, pre):
                     while fine_riga < len(t) and t[fine_riga - 1:fine_riga] == '\\':   # le sue prove sì (revisori
                         nx = t.find('\n', fine_riga + 1)                              # del giro 21, MEDIO)
                         fine_riga = len(t) if nx < 0 else nx
+                    par = re.match(rf'[ \t]*{NOME_MACRO}\(([^)]*)\)', t[pos:fine_riga])
+                    parametri = {x.split('=')[0].strip() for x in par.group(1).split(',')} if par else set()
                     for c in CONTROLLO.finditer(t, pos, fine_riga):
                         for x in re.findall(NOME_MACRO, c.group(2)):
+                            if x in parametri:
+                                # il nome provato lo dà chi usa la macro: forma non provata (revisore esterno del giro 24,
+                                # MEDIO: `define OPZ(nome, si, no) `ifdef nome ..., con +define+VELOCE chip q 42, guscio
+                                # q 41, e controllata era "nome")
+                                raise ErroreGuscio(f'un `ifdef sul parametro {x} della macro {n.group(1) if n else "?"}: '
+                                                   f'il nome provato lo sceglie chi la usa, G1 non lo segue (forma non '
+                                                   f'provata)')
                             stato.setdefault(x, 'controllata')
                             provate.add(x)
                     pos = fine_riga
@@ -574,16 +612,18 @@ def macro_controllate(file_v, pre):
             raise NonSeguito('file letti da Verilator e non qui')
         fissate = {n for n, k in stato.items() if k == 'fissata'} & provate
         return (sorted(n for n, k in stato.items() if k == 'controllata' and n not in guardie),
-                sorted((g, n, v) for g, m in legami.items() for n, v in m.items() if n in fissate), sorted(tolte))
+                sorted((g, n, v) for g, m in legami.items() for n, v in m.items() if n in fissate), sorted(tolte),
+                tutte_tolte[0])
     except NonSeguito:
         prove, guardie = set(), set()
         for f in dict.fromkeys(da_verilator + [os.path.abspath(x) for x in file_v]):
-            g, t = _guardia_del_file(_senza_commenti(open(f, errors='surrogateescape').read()))
+            g, t = _guardia_del_file(_senza_commenti(open(f, errors='surrogateescape').read()), espanse)
             guardie.add(g)
             for c in CONTROLLO.finditer(t):
                 prove.update(re.findall(NOME_MACRO, c.group(2)))
             tolte.update(re.findall(rf'`undef[ \t]+({NOME_MACRO})', t))
-        return sorted(prove - guardie), [], sorted(tolte)
+            tutte_tolte[0] = tutte_tolte[0] or '`undefineall' in t
+        return sorted(prove - guardie), [], sorted(tolte), tutte_tolte[0]
 
 
 # Lo stato del tempo e delle macro che il chip lascia ai file compilati dopo (e prima) si misura con Verilator, non si
@@ -597,7 +637,7 @@ SONDE = {
     'cima': '`timescale 1s/1s\nmodule fnx_sonde; fnx_sonda_libera a(); fnx_sonda_propria b(); endmodule\n',
     'cima_sola': '`timescale 1s/1s\nmodule fnx_sonde; fnx_sonda_propria b(); endmodule\n',
     'prima_fine': '`timescale 1s/1fs\nmodule fnx_sonda_prima; endmodule\n',
-    'prima_scala': '`timescale 10ns/10ps\n',
+    'prima_scala': '`timescale 1s/1fs\n',
 }
 # (nome, sonde prima del chip, sonde dopo): dopo il chip (il banco compilato dopo, senza e con un `timescale suo: la sonda
 # libera, senza, apre un modulo e unisce anche la precisione che eredita), il banco compilato prima, un file
@@ -667,16 +707,22 @@ def controlla_stato(file_v, testo_guscio, top, cartelle):
                                f'"{gus[k]}": il banco avrebbe ritardi diversi (forma non provata)')
         verilator = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'inst', 'bin', 'verilator')
         def macro(arg, fv):
-            r = subprocess.run([verilator, '-E', '-P', '-Wno-fatal', '--dump-defines', *arg, *fv], capture_output=True,
+            r = subprocess.run([verilator, '-E', *TEMPO_BANCO, '-P', '-Wno-fatal', '--dump-defines', *arg, *fv], capture_output=True,
                                text=True)
             if r.returncode:
                 raise ErroreGuscio(f'Verilator -E (macro alla fine) si è fermato: {_primo_errore(r.stderr)}')
             return sorted(set(r.stdout.split('\n')) - {''})
-        mc, mg = macro(cartelle, file_v), macro([], [g])
-        if mc != mg:
-            dif = sorted(set(mc) ^ set(mg))
-            raise ErroreGuscio(f'macro diverse alla fine del chip e del guscio ({dif[0][:120]}): il banco dopo vedrebbe '
-                               f'macro diverse (forma non provata)')
+        # senza niente prima, e con un file prima che definisce una macro sua (un `undefineall del chip la toglie:
+        # revisore esterno del giro 24, BASSO)
+        prima = os.path.join(d, 'fnx_sonda_macro.sv')
+        open(prima, 'w').write('`define FNX_SONDA_PRIMA 1\n')
+        for pre_ in ([], [prima]):
+            mc, mg = macro(cartelle, pre_ + list(file_v)), macro([], pre_ + [g])
+            if mc != mg:
+                dif = sorted(set(mc) ^ set(mg))
+                raise ErroreGuscio(f'macro diverse alla fine del chip e del guscio ({dif[0][:120]}'
+                                   f'{", con un file prima" if pre_ else ""}): il banco dopo vedrebbe macro diverse '
+                                   f'(forma non provata)')
     return testo_guscio
 
 
@@ -700,25 +746,29 @@ def direttive_da_verilog(file_v, top=None):
     12)."""
     verilator = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'inst', 'bin', 'verilator')
     def pre(*arg, piatto=True):
-        r = subprocess.run([verilator, '-E', *(['-P'] if piatto else []), '-Wno-fatal', *_cartelle(file_v), *arg],
+        r = subprocess.run([verilator, '-E', *TEMPO_BANCO, *(['-P'] if piatto else []), '-Wno-fatal', *_cartelle(file_v), *arg],
                            capture_output=True, text=True)
         if r.returncode:
             raise ErroreGuscio(f'Verilator -E (direttive del chip) si è fermato: {_primo_errore(r.stderr)}')
         return r.stdout
     testo = pre(*file_v)
     righe, prima, scala, spinta, fondo, visto, nel_top, dentro = [], [], None, None, 0, False, False, []
+    azzera, eredita, scala_vista, nel_primo, eredita_dentro = False, False, False, False, []
     for m in PEZZO_TEMPO.finditer(testo):
         if m.group('dir'):
             x = m.group('dir').strip()
             righe.append(x)
             if not visto:
                 if x.startswith('`timescale'):
-                    scala = x
+                    scala, scala_vista = x, True
                 elif x.startswith(('`unconnected_drive', '`nounconnected_drive')):
-                    spinta = x if x.startswith('`unconnected') else None
+                    spinta = x
                 elif x.startswith('`resetall'):
-                    scala, spinta = None, None
+                    scala, spinta, azzera = None, None, True
         elif m.group('apre'):
+            if fondo == 0 and not visto and not scala_vista and m.group('nome') != top:
+                nel_primo = not eredita
+                eredita = True     # (il modulo in cima stesso: lo fa già il modulo del guscio)
             if fondo == 0 and top is not None and m.group('nome') == top and \
                     re.match(r'\s*(?:module|macromodule)\b', m.group('apre')):
                 visto = nel_top = True
@@ -726,14 +776,26 @@ def direttive_da_verilog(file_v, top=None):
         elif m.group('chiude'):
             fondo = max(fondo - 1, 0)
             if fondo == 0:
-                nel_top = False
+                nel_top = nel_primo = False
         elif m.group('tempo') and fondo == 1 and nel_top:
             dentro.append(m.group('tempo').strip())
+        elif m.group('tempo') and fondo == 1 and nel_primo:
+            eredita_dentro.append(m.group('tempo').strip())
         elif m.group('tempo') and fondo == 0:
             righe.append(m.group('tempo').strip())
             if not visto:
                 prima.append(m.group('tempo').strip())
-    prima = [x for x in (scala, spinta) if x] + prima
+    # anche un `resetall e un `nounconnected_drive prima del modulo vanno in testa: tolgono quello che ha lasciato un
+    # file del banco compilato prima (revisore esterno del giro 24, BASSO: `unconnected_drive pull1 in un file prima,
+    # chip con `resetall, ingresso scollegato: chip q 40, guscio q 41)
+    # un modulo del chip che si apre prima di ogni `timescale del chip prende il `timescale lasciato dal file prima, e
+    # Verilator ne unisce la precisione (revisore gstack del giro 24, ALTO: un sotto-modulo con solo timeunit e
+    # timeprecision dentro, prima del file con il `timescale: con un file prima a 1ns/1ps chip 4049 fronti, guscio 4065):
+    # in testa al guscio un modulo vuoto che si apre allo stesso punto, prima del `timescale del chip
+    eredita_m = ['// verilator lint_off MULTITOP',
+                 f'module fnx_eredita_{top or "chip"}; {" ".join(eredita_dentro)} endmodule',
+                 '// verilator lint_on MULTITOP'] if eredita else []
+    prima = (['`resetall'] if azzera else []) + eredita_m + [x for x in (scala, spinta) if x] + prima
     with tempfile.TemporaryDirectory() as d:
         vuoto = os.path.join(d, 'vuoto.v')
         open(vuoto, 'w').write('\n')
@@ -753,7 +815,7 @@ def direttive_da_verilog(file_v, top=None):
     definite = [m for m in macro(fine) if m not in gia]
     di_verilator = {m.group(1): m.group(2).strip() for m in
                     re.finditer(r'^`define[ \t]+([A-Za-z_][A-Za-z0-9_$]*)([^\n]*)', base, re.M)}
-    nomi, legami, tolte = macro_controllate(file_v, pre)
+    nomi, legami, tolte, tutte_tolte = macro_controllate(file_v, pre)
     controllate = [(n, n in di_verilator) for n in nomi]
     # un `undef del chip vale anche per i file dopo: se toglie una macro che il banco aveva già definito (provato con
     # -D), il guscio la toglie anche lui dopo il modulo, prima dei `define (revisore esterno del giro 22, BASSO: il
@@ -768,6 +830,8 @@ def direttive_da_verilog(file_v, top=None):
             con = ''
         if not re.search(rf'^`define[ \t]+{re.escape(n)}\b', con, re.M):
             definite.insert(0, f'`undef {n}')
+    if tutte_tolte:     # un `undefineall del chip toglie anche le macro dei file prima: lo stesso dopo il guscio, poi le
+        definite.insert(0, '`undefineall')   # macro che restano (revisore esterno del giro 24, BASSO: 5 contro 20 cicli)
     return prima, righe + definite, dentro, controllate, di_verilator, legami
 
 

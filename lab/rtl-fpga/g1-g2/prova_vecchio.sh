@@ -258,14 +258,16 @@ $VL -Mdir "$LAV/obj-scala-gus" $(gus gen-scala sc) "$QUI/banco/tb_scala.sv" > "$
 # revisione da capo: chip di più file con una macro fra i file (ordine), precisione più fine in un sotto-modulo (nello
 # stesso file e in due file), header in un'altra cartella dato con -I (separati), precisione dentro un sotto-modulo
 # (forma non provata: genera.py si deve fermare). Il chip e il guscio, compilati prima del banco, devono dare la stessa
-# riga. coppia NOME TOP "OPZIONI-VERILATOR" "FILE-DEL-CHIP" BANCO
+# riga. coppia NOME TOP "OPZIONI-VERILATOR" "FILE-DEL-CHIP" BANCO ["FILE-PRIMA" [GEN]]: le opzioni valgono per tutti
+# e due (anche i +define+), i file prima si compilano
+# prima del chip e del guscio; GEN è la cartella del guscio se non è gen-NOME
 coppia() {
-  local n=$1 t=$2 o=$3 c=$4 b=$5
+  local n=$1 t=$2 o=$3 c=$4 b=$5 p=${6:-} g=${7:-gen-$1}
   # shellcheck disable=SC2086
-  $VL $o -Mdir "$LAV/obj-$n-rtl" $c "$QUI/banco/$b.sv" > "$LAV/costruisci-$n-rtl.log" 2>&1 \
+  $VL $o -Mdir "$LAV/obj-$n-rtl" $p $c "$QUI/banco/$b.sv" > "$LAV/costruisci-$n-rtl.log" 2>&1 \
     && "$LAV/obj-$n-rtl/Vtb" > "$LAV/corsa-$n-rtl.log" 2>&1; eval "rc_${n}_rtl=$?"
   # shellcheck disable=SC2046,SC2086
-  $VL -Mdir "$LAV/obj-$n-gus" $(gus gen-$n $t) "$QUI/banco/$b.sv" > "$LAV/costruisci-$n-gus.log" 2>&1 \
+  $VL $o -Mdir "$LAV/obj-$n-gus" $p $(gus $g $t) "$QUI/banco/$b.sv" > "$LAV/costruisci-$n-gus.log" 2>&1 \
     && "$LAV/obj-$n-gus/Vtb" > "$LAV/corsa-$n-gus.log" 2>&1; eval "rc_${n}_gus=$?"
 }
 OR="$QUI/chip/ordine/def.v $QUI/chip/ordine/ordine.v"; P2="$QUI/chip/precisione_due/top.v $QUI/chip/precisione_due/sub.v"
@@ -284,7 +286,9 @@ OR="$QUI/chip/ordine/def.v $QUI/chip/ordine/ordine.v"; P2="$QUI/chip/precisione_
 TD="$QUI/chip/tempo_defs/defs.v $QUI/chip/tempo_defs/top.v"
 for x in "precisione_dentro pd $QUI/chip/precisione_dentro.sv" "tempo_coda prec $QUI/chip/tempo_coda.v" \
          "tempo_defs prec $TD" "tempo_resetall prec $QUI/chip/tempo_resetall.v" "parole bk $QUI/chip/parole.v" \
-         "serie_header vs $QUI/chip/serie_header/vs.v"; do
+         "serie_header vs $QUI/chip/serie_header/vs.v" "undefineall ua $QUI/chip/undefineall.v" \
+         "undefineall_coda ub $QUI/chip/undefineall_coda.v" "resetall_spinta nd $QUI/chip/resetall_spinta.v" \
+         "verilator_timing vt $QUI/chip/verilator_timing.v" "eredita cs $QUI/chip/eredita/sub.sv $QUI/chip/eredita/top.v"; do
   # shellcheck disable=SC2086
   set -- $x; n=$1 t=$2; shift 2
   # shellcheck disable=SC2068
@@ -293,6 +297,8 @@ for x in "precisione_dentro pd $QUI/chip/precisione_dentro.sv" "tempo_coda prec 
 done
 # chiamati dalla cartella del chip: l'include si cerca prima lì, come fa Verilator
 CL="$QUI/chip/cartella_lavoro"
+"$PY" -I "$QUI/genera.py" --top ma --verilog "$QUI/chip/macro_parametro.v" -o "$LAV/gen-macro_parametro" \
+  > "$LAV/genera-macro_parametro.log" 2>&1; rc_ma=$?
 (cd "$CL" && "$PY" -I "$QUI/genera.py" --top ord2 --verilog rtl/top.v -o "$LAV/gen-cartella_lavoro") \
   > "$LAV/genera-cartella_lavoro.log" 2>&1 || { cat "$LAV/genera-cartella_lavoro.log"; exit 1; }
 coppia ordine oc "" "$OR" tb_ordine
@@ -304,12 +310,21 @@ coppia tempo_coda prec "" "$QUI/chip/tempo_coda.v" tb_precisione
 coppia tempo_defs prec "" "$TD" tb_precisione
 coppia tempo_resetall prec "" "$QUI/chip/tempo_resetall.v" tb_precisione
 coppia parole bk "" "$QUI/chip/parole.v" tb_parole
-coppia serie_header vs "" "$QUI/chip/serie_header/vs.v" tb_serie_header
+SH="-I$QUI/chip/serie_header"
+coppia serie_header vs "$SH" "$QUI/chip/serie_header/vs.v" tb_serie_header
 DEFINE_SH="+define+PASSO=8'h05"
-coppia serie_header_def vs "$DEFINE_SH" "$QUI/chip/serie_header/vs.v" tb_serie_header
+coppia serie_header_def vs "$SH $DEFINE_SH" "$QUI/chip/serie_header/vs.v" tb_serie_header
 # shellcheck disable=SC2046
 $VL "$DEFINE_SH" -Mdir "$LAV/obj-serie_header_def-gus" $(gus gen-serie_header vs) "$QUI/banco/tb_serie_header.sv" \
   > "$LAV/costruisci-serie_header_def-gus.log" 2>&1; rc_serie_header_def_gus=$?
+ER="$QUI/chip/eredita/sub.sv $QUI/chip/eredita/top.v"
+coppia undefineall ua "" "$QUI/chip/undefineall.v" tb_undefineall
+coppia undefineall_def ua "+define+VELOCE" "$QUI/chip/undefineall.v" tb_undefineall "" gen-undefineall
+coppia undefineall_coda ub "" "$QUI/chip/undefineall_coda.v" tb_undefineall_coda "$QUI/banco/prima_undefineall.sv"
+coppia resetall_spinta nd "" "$QUI/chip/resetall_spinta.v" tb_resetall_spinta "$QUI/banco/prima_spinta.sv"
+coppia verilator_timing vt "" "$QUI/chip/verilator_timing.v" tb_verilator_timing
+coppia eredita cs "" "$ER" tb_eredita
+coppia eredita_prima cs "" "$ER" tb_eredita "$QUI/banco/prima_eredita.sv" gen-eredita
 (cd "$CL" && $VL -Mdir "$LAV/obj-cartella_lavoro-rtl" rtl/top.v "$QUI/banco/tb_cartella_lavoro.sv" \
   > "$LAV/costruisci-cartella_lavoro-rtl.log" 2>&1 && "$LAV/obj-cartella_lavoro-rtl/Vtb" > "$LAV/corsa-cartella_lavoro-rtl.log" 2>&1)
 rc_cartella_lavoro_rtl=$?
@@ -365,10 +380,11 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
     echo "$n: chip $(grep '^tb_' "$LAV/corsa-$n-rtl.log" | tr '\n' ' '); guscio $(grep '^tb_\|Vcycle' "$LAV/corsa-$n-gus.log" | tr '\n' ' ')"
   done
   echo "attributo_include (full_case solo dall'include, ora visibile nel testo unico): genera.py uscita $rc_ai, $(grep -o 'che il simulatore ignora: [0-9]* tolti' "$LAV/gen-attributo_include/guscio_rb.txt" 2>/dev/null)"
-  for n in ordine precisione precisione_due separati precisione_dentro tempo_coda tempo_defs tempo_resetall parole serie_header cartella_lavoro; do
-    echo "$n: chip uscita $(eval echo \$rc_${n}_rtl), $(grep -m1 -o 'tb_[a-z]*: .*' "$LAV/corsa-$n-rtl.log"); guscio uscita $(eval echo \$rc_${n}_gus), $(grep -m1 -o 'tb_[a-z]*: .*' "$LAV/corsa-$n-gus.log")"
+  for n in ordine precisione precisione_due separati precisione_dentro tempo_coda tempo_defs tempo_resetall parole serie_header cartella_lavoro undefineall undefineall_def undefineall_coda resetall_spinta verilator_timing eredita eredita_prima; do
+    echo "$n: chip uscita $(eval echo \$rc_${n}_rtl), $(grep -m1 -o 'tb_[a-z0-9]*: .*' "$LAV/corsa-$n-rtl.log"); guscio uscita $(eval echo \$rc_${n}_gus), $(grep -m1 -o 'tb_[a-z0-9]*: .*' "$LAV/corsa-$n-gus.log")"
   done
   echo "separati senza -I: genera.py uscita $rc_sep_senza, $(grep -m1 -o 'Cannot find include file[^\n]*' "$LAV/genera-separati-senza-I.log")"
+  echo "macro_parametro: genera.py uscita $rc_ma, $(grep -m1 -o 'un .ifdef sul parametro [^:]*' "$LAV/genera-macro_parametro.log")"
   echo "serie_header con +define+PASSO=8'h05: chip uscita $rc_serie_header_def_rtl, $(grep -m1 -o 'tb_vs: .*' "$LAV/corsa-serie_header_def-rtl.log"); guscio costruito uscita $rc_serie_header_def_gus, $(grep -m1 -o 'FNX_GUSCIO_FERMO_[A-Za-z_]*' "$LAV/costruisci-serie_header_def-gus.log")"
   echo "caso_pieno: $(grep -o 'full_case`/`parallel_case[^)]*' "$LAV/gen-caso_pieno/guscio_cp.txt")"
   echo "scala: rtl uscita $rc_sc_rtl, $(grep -m1 -o 'tb_scala: .*' "$LAV/corsa-scala-rtl.log"); gus uscita $rc_sc_gus, $(grep -m1 -o 'tb_scala: .*' "$LAV/corsa-scala-gus.log")"
@@ -463,6 +479,15 @@ uguali tempo_resetall 'tb_prec: a 100ns 21 fronti, q 3d'
 uguali parole 'tb_bk: q 42'
 uguali serie_header 'tb_vs: q 41'
 uguali cartella_lavoro 'tb_ord2: q 45'
+uguali undefineall 'tb_ua: 5 cicli, q 41'
+uguali undefineall_coda 'tb_ub: 5 cicli, q 44'
+uguali resetall_spinta 'tb_nd: 5 cicli, q 40'
+uguali verilator_timing 'tb_vt: 5 cicli, q 42'
+uguali eredita 'tb_er: fronti 4065 q e2'
+uguali eredita_prima 'tb_er: fronti 4049 q d2'
+[ "$rc_undefineall_def_rtl" -eq 0 ] && grep -q 'tb_ua: 5 cicli, q 42' "$LAV/corsa-undefineall_def-rtl.log" && [ "$rc_undefineall_def_gus" -ne 0 ] \
+  && grep -q 'FNX_GUSCIO_FERMO_la_macro_VELOCE_e_definita' "$LAV/costruisci-undefineall_def-gus.log" || esito=1
+[ "$rc_ma" -ne 0 ] && grep -q 'un .ifdef sul parametro nome della macro OPZ' "$LAV/genera-macro_parametro.log" || esito=1
 [ "$rc_serie_header_def_rtl" -eq 0 ] && grep -q 'tb_vs: q 45' "$LAV/corsa-serie_header_def-rtl.log" && [ "$rc_serie_header_def_gus" -ne 0 ] \
   && grep -q 'FNX_GUSCIO_FERMO_la_macro_PASSO_e_definita' "$LAV/costruisci-serie_header_def-gus.log" || esito=1
 [ "$rc_bcc" -ne 0 ] && grep -q "Verilator del confronto non si costruisce" "$LAV/genera-bl_corpo-confronto.log" || esito=1

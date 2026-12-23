@@ -28,7 +28,9 @@ Piano: `docs/rtl-fpga/PIANO-v4.md` fase 5, r. 474 ("G1-G2: generatore del guscio
   da capo, 23/12); dal giro 23 lo stato del tempo e delle macro che il chip lascia ai file prima e dopo si misura con
   Verilator e delle sonde, e i chip di prova con `timescale in fondo, file di soli `define con un `timescale,
   `resetall, `timeprecision in un sotto-modulo, `begin_keywords, include nella cartella di lavoro e valore di serie
-  in un header danno le righe del chip (o fermano il guscio quando il banco cambia la macro). Tutto rifatto da zero da `rifai_g12.sh` (sezione "Rifatto da zero").
+  in un header danno le righe del chip (o fermano il guscio quando il banco cambia la macro); dal giro 24 anche un
+  sotto-modulo che prende il `timescale del file prima, `undefineall (in mezzo e in fondo), `resetall con un
+  `unconnected_drive di un file prima e `ifdef VERILATOR_TIMING. Tutto rifatto da zero da `rifai_g12.sh` (sezione "Rifatto da zero").
 - **NON verificato:** il guscio in un simulatore a 4 stati (VCS, Xcelium, Questa, xsim): Verilator è a 2 stati, quindi
   il ramo dei valori X e Z è provato solo chiamando la funzione DPI-C da C++ (`prove/prova_x.cpp`), non da un
   simulatore che passa X davvero; in un simulatore che fa girare un fronte del clock al tempo 0 prima degli `initial`
@@ -330,14 +332,23 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   compilato prima includeva l'header e poi toglieva la macro, chip `q 42`, guscio `q 41`; ora
   `banco/prima_macro_header_tolta.sv` ferma il guscio con `FNX_GUSCIO_FERMO_la_guardia_CFG_MH_VH_e_definita_ma_la_macro_MH_VELOCE...`) (revisori del giro 19, MEDIO; `chip/macro_header/` con `banco/tb_macro_header.sv`, "5 cicli, q 51" con il
   chip e con il guscio). (b) La guardia che copre tutto un header (`ifndef X` / `define X` ... `endif` fino alla fine
-  del file), con `define X` senza valore: con un valore è un valore di serie e si controlla (revisore esterno del giro
-  23, MEDIO: `ifndef PASSO` / `define PASSO 8'h01` / `define BASE` / `endif`, con `+define+PASSO=8'h05` chip `q 45`,
-  guscio `q 41` senza avvisi; ora `chip/serie_header/` ferma il guscio con il nome della macro). I file si leggono nell'ordine, seguendo gli `include` (anche quelli in un ramo che non si prende), cercati
+  del file), se X non si usa mai come `` `X `` nei file letti: una X usata così è un valore di serie e si controlla
+  (revisore esterno del giro 23, MEDIO: `ifndef PASSO` / `define PASSO 8'h01` / `define BASE` / `endif`, con
+  `+define+PASSO=8'h05` chip `q 45`, guscio `q 41` senza avvisi; ora `chip/serie_header/` ferma il guscio con il nome
+  della macro). Nel giro 23 la regola era "`define X` senza valore", e così il `define CFG_MH_VH 1` di
+  `chip/macro_header/` fermava il guscio per sbaglio (revisore gstack del giro 24, MEDIO). Un `` `undefineall `` del
+  chip toglie le sue macro ma non quelle della riga di comando: da lì nessuna macro è più fissata dal chip (revisore
+  esterno del giro 24, MEDIO: `define VELOCE`, `undefineall`, `ifdef VELOCE`, con `+define+VELOCE` chip `q 42`, guscio
+  `q 41`; ora `chip/undefineall.v` ferma il guscio), e un `` `undefineall `` del chip si ripete dopo il guscio
+  (`chip/undefineall_coda.v` con `banco/prima_undefineall.sv`: "5 cicli, q 44" con tutti e due). Un `ifdef` sul
+  parametro di una macro (`define OPZ(nome, si, no) `ifdef nome ...`) prova un nome che sceglie chi la usa: forma non
+  provata, `genera.py` si ferma (`chip/macro_parametro.v`; revisore esterno del giro 24, MEDIO, prima controllava
+  "nome" e dava chip `q 42`, guscio `q 41`). I file si leggono nell'ordine, seguendo gli `include` (anche quelli in un ramo che non si prende), cercati
   come li cerca Verilator (prima le cartelle `-I`); contano anche gli `ifdef` scritti dentro il corpo di un `define`
   (revisori del giro 21, MEDIO: con `+define+GRANDE` chip `q 12`, guscio `q 11` senza avvisi; ora
-  `chip/macro_corpo.v` ferma il guscio). Gli `include` si cercano solo nelle cartelle `-I` del chip, come fa Verilator
-  con quelle cartelle (revisore gstack del giro 22, BASSO: con un header con lo stesso nome nella cartella di lavoro di
-  `genera.py` il guscio si fermava per sbaglio). Un `undef` del file del chip vale anche per i file dopo: se toglie una
+  `chip/macro_corpo.v` ferma il guscio). Gli `include` si cercano come per il testo unico (sotto, "Opzione `-I`"): le
+  `-I`, la cartella di lavoro, poi le cartelle dei file del chip (giro 22: solo le `-I`; revisore esterno del giro 24,
+  BASSO, il testo diceva ancora così). Un `undef` del file del chip vale anche per i file dopo: se toglie una
   macro che il banco aveva già definito, il guscio la toglie anche lui dopo il modulo (revisore esterno del giro 22,
   BASSO: il banco dopo il chip vedeva `PIU` non definita, dopo il guscio definita; ora tutti e due "non definita").
   Stato del tempo misurato, non calcolato (giro 23, cambio di metodo). Tre giri di fila hanno trovato lo stesso tipo
@@ -365,7 +376,19 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   `timeprecision` dentro, perché con il solo `timescale fuori il convertitore si ferma, "design element does not have a
   time scale defined but others in the design do": fermata, non valori diversi), `chip/tempo_coda.v` (`timescale in fondo, "25
   fronti, q 49"), `chip/tempo_defs/` (file di `define con un suo `timescale, "25 fronti, q 49"),
-  `chip/tempo_resetall.v` ("21 fronti, q 3d"). Le sonde vedono quello che Verilator fa con i file del chip in questo
+  `chip/tempo_resetall.v` ("21 fronti, q 3d"). Nel giro 23 la sonda "un `timescale prima" era a 10ns/10ps, più grossa di
+  quasi tutti i chip, e non vedeva un sotto-modulo che si apre prima del `timescale del chip e ne prende uno dal file
+  prima (revisore gstack del giro 24, ALTO: con un file prima a 1ns/1ps chip 4049 fronti e `q d2`, guscio 4065 e `q
+  e2`, senza avvisi). Ora la sonda è a 1s/1fs, e il guscio ha in testa un modulo vuoto `fnx_eredita_TOP` (con i
+  `timeunit`/`timeprecision` di quel sotto-modulo) che si apre allo stesso punto: `chip/eredita/` dà "4065 fronti, q e2"
+  senza file prima e "4049, q d2" con `banco/prima_eredita.sv`, con il chip e con il guscio. In testa al guscio vanno
+  anche un `resetall` e un `nounconnected_drive` scritti prima del modulo del chip (revisore esterno del giro 24, BASSO:
+  un `unconnected_drive pull1` di un file prima restava per il guscio e non per il chip, `q 41` contro `q 40`; ora
+  `chip/resetall_spinta.v` con `banco/prima_spinta.sv` "q 40" con tutti e due). Le macro alla fine si confrontano anche
+  con un file prima che ne definisce una sua (si vede un `undefineall`). Il preprocessore gira con `--timing`, come il
+  banco con `--binary`, quindi `VERILATOR_TIMING` è definita (revisore esterno del giro 24, BASSO: il guscio si fermava
+  sempre con un messaggio che dava la colpa al banco; ora `chip/verilator_timing.v` "q 42" con tutti e due; un banco
+  con `--no-timing` ferma il guscio con il nome della macro). Le sonde vedono quello che Verilator fa con i file del chip in questo
   ordine; un banco che dà i file in un altro ordine non è provato (aperto, revisore esterno del giro 23). Un banco
   che legge segnali interni del chip (`dut.u_core.pc`, `uvm_hdl_read`) non si costruisce con il guscio, che non li ha:
   fermata, non valori diversi (revisore esterno del giro 22, aperto). Se un `include` non si trova, se due file diversi hanno il suo nome (revisore
@@ -430,7 +453,9 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   **Cosa cambia per chi usa `genera.py` da fuori (cocotb K1 legge la cartella a 6db27969):** una nuova opzione `-I
   DIR`; un file in più in `-o` (`chip-TOP.e.v`, il testo dato al convertitore); una riga in più nel resoconto ("file
   del chip letti da Verilator...") e una sullo stato del tempo e delle macro misurati con le sonde; in fondo al guscio,
-  quando la precisione misurata lo chiede, un modulo vuoto `fnx_precisione_TOP` (con `lint_off MULTITOP`); gli
+  quando la precisione misurata lo chiede, un modulo vuoto `fnx_precisione_TOP` (con `lint_off MULTITOP`); in testa,
+  quando un sotto-modulo del chip si apre prima del suo `timescale, un modulo vuoto `fnx_eredita_TOP`, e un `resetall`
+  o `nounconnected_drive` se il chip li ha prima del modulo; il preprocessore con `--timing`; gli
   `include` si cercano anche nella cartella da cui si chiama `genera.py`, prima che accanto ai file del chip. Le
   porte, i comandi di prima e gli altri file generati non cambiano: PicoRV32 ha lo stesso `.fnxm`. Chip prima
   accettati che ora vanno diversamente: `chip/attributo_include/` passa (sopra); un header tutto dentro `ifndef X` con
@@ -616,6 +641,7 @@ lo stesso guscio a mano (`g0-u0/RISULTATI.md` r. 106): la macchina oggi è più 
 | 22 | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 3 BASSO (`.../43-review-giro22.md`) | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO (`.../44-revisore-esterno-giro22.md`) | Giro pulito con solo BASSI: per la regola di chiusura (sì di Mirco del 22/12) si correggono, si rifanno le prove automatiche e si chiude senza un altro giro. BASSI gstack: header cercato anche nella cartella di lavoro (ora solo nelle `-I`); testo del limite della guardia ormai falso (corretto); docstring e resoconto (corretti). BASSI esterno: `undef` del chip non ripetuto nel guscio (ora sì, provato: `chip/macro_tolta.v`); `timescale` più fine in un sotto-modulo cambia solo `%t` (scritto fra i limiti con il motivo). Aperti: segnali interni letti dal banco (scritto) |
 | da capo (23/12) | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 1 BASSO (`.../45-revisione-da-capo-gstack.md`) | NON PULITO: 0 CRITICO, 1 ALTO (`.../46-revisione-da-capo-esterno.md`) | Revisione da capo chiesta dal piano (fase finita molto dopo la stima) e da Mirco, fatta da chi non ha scritto il codice, con la domanda "la struttura regge o sono 22 giri di toppe?". Risposta di tutti e due: il nucleo regge (guscio, C++, nomi, controlli del convertitore); le ~250 righe di preprocessore fatte a mano con le espressioni regolari sono toppe. Si rifà solo quella parte: un solo testo di `verilator -E` per convertitore, confronto e controlli. ALTO gstack: macro fra file diversi (circt-verilog senza `--single-unit`), chip `q 42`, guscio `q 41`; corretto con il testo unico, `chip/ordine/`. ALTO esterno: precisione più fine in un sotto-modulo, 40 contro 38 fronti; corretto con il modulo vuoto di precisione, `chip/precisione.v`, `chip/precisione_due/`, e fermata per la forma non provata `chip/precisione_dentro.sv`. MEDIO gstack: header diverso scelto dal `-I` del banco; limite scritto (il guscio non compila i file del chip) con l'elenco dei file letti e il loro sha256 nel resoconto. BASSO gstack: nessuna opzione `-I`; aggiunta, `chip/separati/`. Note senza voto: parametro `da` non usato in `trova` (tolto); `except ErroreGuscio: raise` non è inutile (evita che l'errore venga riscritto come errore del compilatore: commento aggiunto); `(* attr *) module` non riconosciuto come inizio di modulo (ora sì); il ramo `alias`/istanze di `uscite_bloccanti` non si raggiunge (già scritto, resta come seconda difesa) |
 | 23 | NON PULITO: 0 CRITICO, 2 ALTO, 1 MEDIO, 2 BASSO (`.../47-review-giro23.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 2 MEDIO, 0 BASSO (`.../48-revisore-esterno-giro23.md`) | Stesso tipo di problema della revisione da capo (precisione del tempo): per la regola di Mirco del 23/12 si cambia metodo, lo stato del tempo e delle macro si misura con le sonde di Verilator invece di calcolarlo (sopra, "Stato del tempo misurato"). ALTO gstack R1 e esterno R1 (lo stesso): modulo vuoto anche dopo un `timescale senza moduli, chip 25 fronti, guscio 21; `chip/tempo_coda.v`, `chip/tempo_defs/`. ALTO gstack R2: `resetall prima del modulo, chip 21, guscio 25; `chip/tempo_resetall.v`. MEDIO gstack R3: `begin_keywords si fermava sempre; `chip/parole.v`. MEDIO esterno R2: cartella di lavoro dopo le cartelle dei file; `chip/cartella_lavoro/`. MEDIO esterno R3: header con valore di serie preso per una guardia; `chip/serie_header/`. BASSI gstack: commento di `chip/precisione.v` con i numeri a rovescio, commenti di `attributo_include` e `prova_vecchio.sh` vecchi; corretti. La skill `review` è partita "forked" e ha dato al revisore solo un elenco con 1 rilievo: le prove le ha fatte il revisore stesso, scritto nel rapporto |
+| 24 | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 1 BASSO (`.../49-review-giro24.md`) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 4 BASSO (`.../50-revisore-esterno-giro24.md`) | Il metodo delle sonde regge, una sonda era troppo grossa. ALTO gstack: sotto-modulo che prende il `timescale del file prima (sonda a 10ns/10ps non lo vedeva); sonda a 1s/1fs e modulo `fnx_eredita_TOP`, `chip/eredita/`. MEDIO gstack: guardia `define X_VH 1` non più riconosciuta (regola nuova: X mai usata come `X), `chip/macro_header/` di nuovo "q 51". BASSO gstack: `serie_header` senza `-I` nello script. MEDI esterni: `undefineall` non letto (`chip/undefineall.v`), `ifdef` sul parametro di una macro (fermata, `chip/macro_parametro.v`). BASSI esterni: `undefineall` in fondo (`chip/undefineall_coda.v`), `resetall`/`nounconnected_drive` in testa (`chip/resetall_spinta.v`), `VERILATOR_TIMING` (`--timing`, `chip/verilator_timing.v`), testo vecchio sulle cartelle degli include. Tutti con la prova dei revisori rifatta prima e dopo la correzione |
 
 ## Rifatto da zero
 
