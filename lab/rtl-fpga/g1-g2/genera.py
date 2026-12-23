@@ -463,20 +463,25 @@ def _senza_commenti(t):
 
 
 def _espanse(file_v, pre):
-    """Nomi delle macro usate come `NOME nel testo dei file letti da Verilator (non le direttive)."""
+    """-> (nomi delle macro usate come `NOME nei file letti da Verilator, anche le direttive come `undefineall; nomi
+    provati con `ifdef/`ifndef/`elsif più di una volta in tutti quei file)."""
     testo = pre(*file_v, piatto=False)
-    fatti, nomi = set(), set()
+    file_ = [os.path.abspath(x) for x in file_v]
     for m in re.finditer(r'^`line \d+ "((?:\\.|[^"\\])*)"', testo, re.M):
         f = m.group(1).replace('\\"', '"').replace('\\\\', '\\')
-        if os.path.isfile(f) and f not in fatti:
-            fatti.add(f)
-            nomi |= set(re.findall(rf'`({NOME_MACRO})', _senza_commenti(open(f, errors='surrogateescape').read())))
-    for x in file_v:
-        nomi |= set(re.findall(rf'`({NOME_MACRO})', _senza_commenti(open(x, errors='surrogateescape').read())))
-    return nomi
+        if os.path.isfile(f):
+            file_.append(os.path.abspath(f))
+    nomi, prove = set(), {}
+    for f in dict.fromkeys(file_):
+        s = _senza_commenti(open(f, errors='surrogateescape').read())
+        nomi |= set(re.findall(rf'`({NOME_MACRO})', s))
+        for c in CONTROLLO.finditer(s):
+            for x in re.findall(NOME_MACRO, c.group(2)):
+                prove[x] = prove.get(x, 0) + 1
+    return nomi, {x for x, k in prove.items() if k > 1}
 
 
-def _guardia_del_file(t, espanse=frozenset()):
+def _guardia_del_file(t, espanse=frozenset(), provate_piu=frozenset()):
     """-> (nome, corpo) se tutto il file è dentro `ifndef X / `define X ... `endif e X non si usa mai come `X nei file
     letti (espanse): la guardia di un include, anche con un valore come `define X_VH 1, altrimenti (None, t). Solo la
     forma che copre tutto il file: un `ifndef X `define X 5 `endif in mezzo al file è il valore di serie di una macro, e
@@ -485,7 +490,9 @@ def _guardia_del_file(t, espanse=frozenset()):
     +define+PASSO=8'h05 chip q 45, guscio q 41 senza avvisi; il giro 23 voleva `define X senza valore, e così
     `define CFG_MH_VH 1 di chip/macro_header fermava il guscio: revisore gstack del giro 24, MEDIO)."""
     m = re.match(rf'\s*`ifndef[ \t]+({NOME_MACRO})[ \t]*\r?\n\s*`define[ \t]+\1\b[^\n]*\n', t)
-    if not m or m.group(1) in espanse:
+    # X provata anche fuori dalla sua guardia (`ifdef GU_CFG_VH nel chip) non è solo una guardia: si controlla (revisore
+    # esterno del giro 25, MEDIO: un file prima che include l'header, chip q 42, guscio q 41)
+    if not m or m.group(1) in espanse or m.group(1) in provate_piu:
         return None, t
     fondo = 1
     for d in DIRETTIVA.finditer(t, m.end()):
@@ -518,29 +525,26 @@ def macro_controllate(file_v, pre):
     cartelle = [x[2:] for x in _cartelle(file_v)]
     stato, letti, guardie, provate, legami, tolte = {}, set(), set(), set(), {}, set()
     tutte_tolte = [False]
-    espanse = _espanse(file_v, pre)
+    espanse, provate_piu = _espanse(file_v, pre)
 
     class NonSeguito(Exception):
         pass
 
     def trova(nome):
-        # nelle cartelle di _cartelle (le -I, la cartella di lavoro, poi quelle dei file del chip: revisori dei giri 22 e
-        # 23); se due file diversi hanno quel nome lì non si sa quale legge il banco, e la forma (a) non vale
-        # (revisore gstack del giro 21, BASSO)
-        trovati = []
+        # nelle cartelle di _cartelle, nello stesso ordine in cui le ha Verilator (le -I, la cartella di lavoro, poi
+        # quelle dei file del chip: revisori dei giri 22 e 23): il primo che c'è, come Verilator
         for c in cartelle:
             q = os.path.abspath(os.path.join(c, nome))
-            if os.path.isfile(q) and q not in trovati:
-                trovati.append(q)
-        if not trovati or len({open(q, 'rb').read() for q in trovati}) > 1:
-            raise NonSeguito(nome)
-        return trovati[0]
+            if os.path.isfile(q):
+                return q
+        raise NonSeguito(f'`include "{nome}" non trovato')
 
     def leggi(f, base, catena, sopra):
         if len(catena) > 40 or f in catena:
-            raise NonSeguito(f)
+            raise NonSeguito(f'`include a catena troppo lunga o in cerchio ({f})')
         letti.add(os.path.abspath(f))
-        g, t = _guardia_del_file(_senza_commenti(open(f, errors='surrogateescape').read()), espanse)
+        g, t = _guardia_del_file(_senza_commenti(open(f, errors='surrogateescape').read()), espanse,
+                                provate_piu)
         if g:
             guardie.add(g)
             sopra = sopra + [g]
@@ -554,6 +558,9 @@ def macro_controllate(file_v, pre):
             fine_riga = len(t) if fine_riga < 0 else fine_riga
             if d in ('ifdef', 'ifndef', 'elsif'):
                 c = CONTROLLO.match(t, m.start())
+                if not c or t.startswith('``', c.end()):
+                    raise ErroreGuscio(f'un `{d} con un nome che non si legge da qui ({t[m.start():fine_riga].strip()[:60]}): '
+                                       f'forma non provata')
                 for n in re.findall(NOME_MACRO, c.group(2) if c else ''):
                     stato.setdefault(n, 'controllata')
                     provate.add(n)
@@ -583,6 +590,11 @@ def macro_controllate(file_v, pre):
                     par = re.match(rf'[ \t]*{NOME_MACRO}\(([^)]*)\)', t[pos:fine_riga])
                     parametri = {x.split('=')[0].strip() for x in par.group(1).split(',')} if par else set()
                     for c in CONTROLLO.finditer(t, pos, fine_riga):
+                        if t.startswith('``', c.end()):
+                            # un nome incollato (`ifdef USA_``n): lo sceglie chi usa la macro (revisori del giro 25,
+                            # MEDIO: si controllava USA_, con +define+USA_VELOCE chip q 42, guscio q 41)
+                            raise ErroreGuscio(f'un `ifdef con un nome incollato ({c.group(0)}``...) nella macro '
+                                               f'{n.group(1) if n else "?"}: G1 non lo segue (forma non provata)')
                         for x in re.findall(NOME_MACRO, c.group(2)):
                             if x in parametri:
                                 # il nome provato lo dà chi usa la macro: forma non provata (revisore esterno del giro 24,
@@ -597,7 +609,7 @@ def macro_controllate(file_v, pre):
             elif d == 'include':
                 n = re.match(r'[ \t]*(?:"([^"\n]+)"|<([^>\n]+)>)', t[pos:fine_riga])
                 if not n:
-                    raise NonSeguito(t[pos:fine_riga])
+                    raise NonSeguito(f'`include scritto in una forma non provata ({t[pos:fine_riga].strip()[:60]})')
                 leggi(trova(n.group(1) or n.group(2)), base + fondo, catena + [f], sopra)
 
     da_verilator = []
@@ -610,20 +622,22 @@ def macro_controllate(file_v, pre):
             leggi(os.path.abspath(x), 0, [], [])
         if not set(da_verilator) <= letti:
             raise NonSeguito('file letti da Verilator e non qui')
+        if 'undefineall' in espanse:
+            # un `undefineall in qualsiasi punto (anche in un ramo che non si prende o nel corpo di una macro): nessuna
+            # macro è fissata dal chip, si controllano tutte quelle provate (revisore gstack del giro 25, BASSO)
+            for x in [x for x, k in stato.items() if k == 'fissata']:
+                stato[x] = 'controllata' if x in provate else 'tolta'
+            legami.clear()
         fissate = {n for n, k in stato.items() if k == 'fissata'} & provate
         return (sorted(n for n, k in stato.items() if k == 'controllata' and n not in guardie),
                 sorted((g, n, v) for g, m in legami.items() for n, v in m.items() if n in fissate), sorted(tolte),
                 tutte_tolte[0])
-    except NonSeguito:
-        prove, guardie = set(), set()
-        for f in dict.fromkeys(da_verilator + [os.path.abspath(x) for x in file_v]):
-            g, t = _guardia_del_file(_senza_commenti(open(f, errors='surrogateescape').read()), espanse)
-            guardie.add(g)
-            for c in CONTROLLO.finditer(t):
-                prove.update(re.findall(NOME_MACRO, c.group(2)))
-            tolte.update(re.findall(rf'`undef[ \t]+({NOME_MACRO})', t))
-            tutte_tolte[0] = tutte_tolte[0] or '`undefineall' in t
-        return sorted(prove - guardie), [], sorted(tolte), tutte_tolte[0]
+    except NonSeguito as e:
+        # forma non provata: prima (giri 20-24) qui si controllavano tutte le macro provate, ma senza i controlli del
+        # ramo di sopra (parametri delle macro, legami delle guardie: revisori del giro 25, MEDIO, chip q 42, guscio q
+        # 41); dal giro 25 genera.py si ferma, con il motivo
+        raise ErroreGuscio(f'macro del chip: {e}; G1 legge le macro solo se segue tutti gli `include come Verilator '
+                           f'(dare le -I del banco; forma non provata)')
 
 
 # Lo stato del tempo e delle macro che il chip lascia ai file compilati dopo (e prima) si misura con Verilator, non si
@@ -723,7 +737,31 @@ def controlla_stato(file_v, testo_guscio, top, cartelle):
                 raise ErroreGuscio(f'macro diverse alla fine del chip e del guscio ({dif[0][:120]}'
                                    f'{", con un file prima" if pre_ else ""}): il banco dopo vedrebbe macro diverse '
                                    f'(forma non provata)')
+        # --dump-defines non vede un `undefineall (tiene le macro dei file prima: revisore gstack del giro 25): lo si
+        # misura con una macro di un file prima, provata in un file dopo
+        def pre_(arg, fv):
+            def f(*x):
+                r = subprocess.run([verilator, '-E', *TEMPO_BANCO, '-P', '-Wno-fatal', *arg, *x], capture_output=True,
+                                   text=True)
+                if r.returncode:
+                    raise ErroreGuscio(f'Verilator -E (sonda delle macro) si è fermato: {_primo_errore(r.stderr)}')
+                return r.stdout
+            return _toglie_tutte(fv, f)
+        if pre_(cartelle, file_v) != pre_([], [g]):
+            raise ErroreGuscio('un file compilato prima perde le sue macro con il chip e non con il guscio, o il '
+                               'contrario (`undefineall): forma non provata')
     return testo_guscio
+
+
+def _toglie_tutte(file_v, pre, cartelle_in_piu=None):
+    """True se i file file_v, compilati dopo un file con `define FNX_SONDA_PRIMA, la tolgono (un `undefineall che vale
+    davvero), misurato con il preprocessore di Verilator."""
+    with tempfile.TemporaryDirectory(prefix='fnx_ua_') as d:
+        a, b = os.path.join(d, 'prima.sv'), os.path.join(d, 'dopo.sv')
+        open(a, 'w').write('`define FNX_SONDA_PRIMA 1\n')
+        open(b, 'w').write('`ifdef FNX_SONDA_PRIMA\nFNX_SONDA_RESTA\n`else\nFNX_SONDA_TOLTA\n`endif\n')
+        testo = pre(a, *file_v, b)
+    return 'FNX_SONDA_TOLTA' in testo
 
 
 def direttive_da_verilog(file_v, top=None):
@@ -830,8 +868,13 @@ def direttive_da_verilog(file_v, top=None):
             con = ''
         if not re.search(rf'^`define[ \t]+{re.escape(n)}\b', con, re.M):
             definite.insert(0, f'`undef {n}')
-    if tutte_tolte:     # un `undefineall del chip toglie anche le macro dei file prima: lo stesso dopo il guscio, poi le
-        definite.insert(0, '`undefineall')   # macro che restano (revisore esterno del giro 24, BASSO: 5 contro 20 cicli)
+    # un `undefineall del chip toglie anche le macro dei file prima: lo stesso dopo il guscio, poi le macro che restano
+    # (revisore esterno del giro 24, BASSO: 5 contro 20 cicli). Se lo fa si misura con Verilator, con un file prima che
+    # definisce una macro e uno dopo che la prova (revisore gstack del giro 25, BASSO: la regola scritta a mano sbagliava
+    # con `undefineall in un ramo che non si prende o dentro una macro)
+    if tutte_tolte or 'undefineall' in _espanse(file_v, pre)[0]:
+        if _toglie_tutte(file_v, pre):
+            definite.insert(0, '`undefineall')
     return prima, righe + definite, dentro, controllate, di_verilator, legami
 
 
