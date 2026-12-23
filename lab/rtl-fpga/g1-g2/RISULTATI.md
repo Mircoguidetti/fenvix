@@ -343,7 +343,17 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   (`chip/undefineall_coda.v` con `banco/prima_undefineall.sv`: "5 cicli, q 44" con tutti e due). Un `ifdef` sul
   parametro di una macro (`define OPZ(nome, si, no) `ifdef nome ...`) prova un nome che sceglie chi la usa: forma non
   provata, `genera.py` si ferma (`chip/macro_parametro.v`; revisore esterno del giro 24, MEDIO, prima controllava
-  "nome" e dava chip `q 42`, guscio `q 41`). I file si leggono nell'ordine, seguendo gli `include` (anche quelli in un ramo che non si prende), cercati
+  "nome" e dava chip `q 42`, guscio `q 41`); lo stesso per un nome incollato (`ifdef USA_``n`, `chip/macro_incollata.v`;
+  revisori del giro 25, MEDIO) e per ogni `ifdef` il cui nome non si legge da qui. Una guardia che il chip prova anche
+  fuori dal suo header (`ifdef GU_CFG_VH` nel chip) non è solo una guardia e si controlla (revisore esterno del giro
+  25, MEDIO: con un file prima che include lo stesso header chip `q 42`, guscio `q 41`; ora `chip/guardia_provata/`
+  ferma il guscio con il nome della guardia). Dal giro 25, con un `undefineall` in qualsiasi punto dei file (anche in un
+  ramo che non si prende o nel corpo di una macro) nessuna macro è fissata dal chip: si controllano tutte quelle provate.
+  Anche questa parte delle macro è una regola scritta a mano: dal giro 21 al 25 ogni giro ha trovato un MEDIO dello
+  stesso tipo (una forma di `ifdef` che sfuggiva). Per la regola di Mirco il metodo è cambiato nel giro 25: invece di
+  aggiungere ogni volta la forma nuova, ogni forma che il codice non legge con sicurezza (include non seguito, nome
+  incollato o parametro, `ifdef` senza un nome semplice) ferma `genera.py` con il motivo, e quello che il chip lascia
+  ai file dopo si misura con Verilator. I file si leggono nell'ordine, seguendo gli `include` (anche quelli in un ramo che non si prende), cercati
   come li cerca Verilator (prima le cartelle `-I`); contano anche gli `ifdef` scritti dentro il corpo di un `define`
   (revisori del giro 21, MEDIO: con `+define+GRANDE` chip `q 12`, guscio `q 11` senza avvisi; ora
   `chip/macro_corpo.v` ferma il guscio). Gli `include` si cercano come per il testo unico (sotto, "Opzione `-I`"): le
@@ -385,16 +395,21 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   anche un `resetall` e un `nounconnected_drive` scritti prima del modulo del chip (revisore esterno del giro 24, BASSO:
   un `unconnected_drive pull1` di un file prima restava per il guscio e non per il chip, `q 41` contro `q 40`; ora
   `chip/resetall_spinta.v` con `banco/prima_spinta.sv` "q 40" con tutti e due). Le macro alla fine si confrontano anche
-  con un file prima che ne definisce una sua (si vede un `undefineall`). Il preprocessore gira con `--timing`, come il
+  con un file prima che ne definisce una sua, e un `undefineall` del chip si misura con il preprocessore di Verilator
+  (una macro di un file prima, provata in un file dopo: `--dump-defines` non lo vede, revisore gstack del giro 25,
+  BASSO): il guscio lo ripete solo se vale davvero (`chip/undefineall_ramo.v`, dentro un ramo che non si prende, "20
+  cicli" con tutti e due; `chip/undefineall_macro.v`, dentro una macro, "5 cicli" con tutti e due). Il preprocessore gira con `--timing`, come il
   banco con `--binary`, quindi `VERILATOR_TIMING` è definita (revisore esterno del giro 24, BASSO: il guscio si fermava
   sempre con un messaggio che dava la colpa al banco; ora `chip/verilator_timing.v` "q 42" con tutti e due; un banco
   con `--no-timing` ferma il guscio con il nome della macro). Le sonde vedono quello che Verilator fa con i file del chip in questo
   ordine; un banco che dà i file in un altro ordine non è provato (aperto, revisore esterno del giro 23). Un banco
   che legge segnali interni del chip (`dut.u_core.pc`, `uvm_hdl_read`) non si costruisce con il guscio, che non li ha:
-  fermata, non valori diversi (revisore esterno del giro 22, aperto). Se un `include` non si trova, se due file diversi hanno il suo nome (revisore
-  gstack del giro 21, BASSO: Verilator e `genera.py` leggevano due `cfg.vh` diversi), o se Verilator legge un file che
-  qui non si è letto, la forma (a) non vale: si controllano tutte le macro provate, tolte solo le guardie (b) (il testo
-  del giro 20 diceva "non si toglie niente": revisore gstack del giro 21, BASSO). `chip/macro_serie.v`
+  fermata, non valori diversi (revisore esterno del giro 22, aperto). Se un `include` non si trova da qui (anche in un ramo che non si
+  prende), o se Verilator legge un file che qui non si è letto, dal giro 25 `genera.py` si ferma ("macro del chip:
+  `include ... non trovato ... forma non provata"): nei giri 20-24 in quel caso si controllavano tutte le macro provate,
+  ma senza i controlli sui parametri delle macro e sulle guardie, e due revisori del giro 25 (MEDIO) hanno mostrato chip
+  `q 42`, guscio `q 41` (`chip/include_mancante.v`). Fra due header con lo stesso nome si prende il primo nell'ordine di
+  Verilator, come Verilator (nel giro 21 si fermava il controllo: revisore gstack del giro 21, BASSO). `chip/macro_serie.v`
   con `+define+PASSO=8'h05` e `chip/macro_dentro.v` con `+define+FPGA +define+USA_DSP`: il chip cambia ("q 45",
   "q 42") e il guscio non si costruisce, con il nome della macro; senza define le righe del chip ("q 41"). Fermata
   prudente che resta: un header con un valore di serie, incluso anche da un file compilato prima del guscio (o da un
@@ -642,6 +657,7 @@ lo stesso guscio a mano (`g0-u0/RISULTATI.md` r. 106): la macchina oggi è più 
 | da capo (23/12) | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 1 BASSO (`.../45-revisione-da-capo-gstack.md`) | NON PULITO: 0 CRITICO, 1 ALTO (`.../46-revisione-da-capo-esterno.md`) | Revisione da capo chiesta dal piano (fase finita molto dopo la stima) e da Mirco, fatta da chi non ha scritto il codice, con la domanda "la struttura regge o sono 22 giri di toppe?". Risposta di tutti e due: il nucleo regge (guscio, C++, nomi, controlli del convertitore); le ~250 righe di preprocessore fatte a mano con le espressioni regolari sono toppe. Si rifà solo quella parte: un solo testo di `verilator -E` per convertitore, confronto e controlli. ALTO gstack: macro fra file diversi (circt-verilog senza `--single-unit`), chip `q 42`, guscio `q 41`; corretto con il testo unico, `chip/ordine/`. ALTO esterno: precisione più fine in un sotto-modulo, 40 contro 38 fronti; corretto con il modulo vuoto di precisione, `chip/precisione.v`, `chip/precisione_due/`, e fermata per la forma non provata `chip/precisione_dentro.sv`. MEDIO gstack: header diverso scelto dal `-I` del banco; limite scritto (il guscio non compila i file del chip) con l'elenco dei file letti e il loro sha256 nel resoconto. BASSO gstack: nessuna opzione `-I`; aggiunta, `chip/separati/`. Note senza voto: parametro `da` non usato in `trova` (tolto); `except ErroreGuscio: raise` non è inutile (evita che l'errore venga riscritto come errore del compilatore: commento aggiunto); `(* attr *) module` non riconosciuto come inizio di modulo (ora sì); il ramo `alias`/istanze di `uscite_bloccanti` non si raggiunge (già scritto, resta come seconda difesa) |
 | 23 | NON PULITO: 0 CRITICO, 2 ALTO, 1 MEDIO, 2 BASSO (`.../47-review-giro23.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 2 MEDIO, 0 BASSO (`.../48-revisore-esterno-giro23.md`) | Stesso tipo di problema della revisione da capo (precisione del tempo): per la regola di Mirco del 23/12 si cambia metodo, lo stato del tempo e delle macro si misura con le sonde di Verilator invece di calcolarlo (sopra, "Stato del tempo misurato"). ALTO gstack R1 e esterno R1 (lo stesso): modulo vuoto anche dopo un `timescale senza moduli, chip 25 fronti, guscio 21; `chip/tempo_coda.v`, `chip/tempo_defs/`. ALTO gstack R2: `resetall prima del modulo, chip 21, guscio 25; `chip/tempo_resetall.v`. MEDIO gstack R3: `begin_keywords si fermava sempre; `chip/parole.v`. MEDIO esterno R2: cartella di lavoro dopo le cartelle dei file; `chip/cartella_lavoro/`. MEDIO esterno R3: header con valore di serie preso per una guardia; `chip/serie_header/`. BASSI gstack: commento di `chip/precisione.v` con i numeri a rovescio, commenti di `attributo_include` e `prova_vecchio.sh` vecchi; corretti. La skill `review` è partita "forked" e ha dato al revisore solo un elenco con 1 rilievo: le prove le ha fatte il revisore stesso, scritto nel rapporto |
 | 24 | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 1 BASSO (`.../49-review-giro24.md`) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 4 BASSO (`.../50-revisore-esterno-giro24.md`) | Il metodo delle sonde regge, una sonda era troppo grossa. ALTO gstack: sotto-modulo che prende il `timescale del file prima (sonda a 10ns/10ps non lo vedeva); sonda a 1s/1fs e modulo `fnx_eredita_TOP`, `chip/eredita/`. MEDIO gstack: guardia `define X_VH 1` non più riconosciuta (regola nuova: X mai usata come `X), `chip/macro_header/` di nuovo "q 51". BASSO gstack: `serie_header` senza `-I` nello script. MEDI esterni: `undefineall` non letto (`chip/undefineall.v`), `ifdef` sul parametro di una macro (fermata, `chip/macro_parametro.v`). BASSI esterni: `undefineall` in fondo (`chip/undefineall_coda.v`), `resetall`/`nounconnected_drive` in testa (`chip/resetall_spinta.v`), `VERILATOR_TIMING` (`--timing`, `chip/verilator_timing.v`), testo vecchio sulle cartelle degli include. Tutti con la prova dei revisori rifatta prima e dopo la correzione |
+| 25 | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 2 BASSO (`.../51-review-giro25.md`) | PULITO: 0 CRITICO, 0 ALTO, 3 MEDIO, 0 BASSO (`.../52-revisore-esterno-giro25.md`) | Pulito per tutti e due, ma con MEDI provati (chip `q 42`, guscio `q 41`), quindi si corregge e si rifà il giro. MEDI, gli stessi nei due rapporti: il ramo prudente con un `include` non trovato perdeva i controlli dei giri 21 e 24 (ora fermata, `chip/include_mancante.v`); `ifdef` su un nome incollato (fermata, `chip/macro_incollata.v`); guardia provata anche fuori dall'header (ora controllata, `chip/guardia_provata/`). BASSI gstack: `undefineall` in un ramo non preso o in una macro (ora misurato, `chip/undefineall_ramo.v`, `chip/undefineall_macro.v`); "rifatto da zero" scritto prima della corsa (la corsa di questo giro è sotto, "Rifatto da zero"). Stesso tipo di MEDIO dal giro 21 (forme di `ifdef`): cambio di metodo, ogni forma non letta con sicurezza ferma `genera.py` |
 
 ## Rifatto da zero
 
