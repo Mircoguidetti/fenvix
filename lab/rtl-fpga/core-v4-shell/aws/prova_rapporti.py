@@ -205,14 +205,18 @@ def controlla(righe, pezzo, percorsi, falliti=(), circuito='post_route: collegat
     assert [x.split('|')[2] for x in regola] == ['dai 20.000 arrivi peggiori', 'finale'], regola
     prima = {c: primi.get(c) for c in CONTANO}
     finale = {c: min([primi.get(c, 99)] + [s for (k, *arr), s in peggio.items() if arr and k == c and arr[0] not in falliti]) for c in CONTANO}
-    for v, riga in zip((prima, finale), regola):
+    host = (primi.get('host'), peggio.get(('host',)))
+    for v, h, riga in zip((prima, finale), host, regola):
         assert riga.endswith('|' + circuito), (circuito, riga)
         if None in v.values():
             assert 'manca la classe' in riga, riga
             continue
         s, oggi, scambio = (min(250, float(r1(mhz(v[c])))) for c in CONTANO)
         c = min(oggi, scambio)
-        vuole = f'|S={s:.1f}|oggi={oggi:.1f}|scambio={scambio:.1f}|conto_pezzi={100 * min(s, c) / c:.2f}%|conto_severo={100 * s / oggi:.2f}%|'
+        h = '?' if h is None else f'{min(250, float(r1(mhz(h)))):.1f}'
+        if falliti:                                             # con una ricerca fallita può mancare anche un percorso dell'host
+            h = riga.partition('|host=')[2].partition('|')[0]
+        vuole = f'|S={s:.1f}|oggi={oggi:.1f}|scambio={scambio:.1f}|host={h}|conto_pezzi={100 * min(s, c) / c:.2f}%|conto_severo={100 * s / oggi:.2f}%|'
         assert vuole in riga, (vuole, riga)
     return regola[1].removesuffix('|' + circuito)
 

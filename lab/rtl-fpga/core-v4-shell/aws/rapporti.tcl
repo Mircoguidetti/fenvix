@@ -220,7 +220,11 @@ proc regola {nome} {
     set v($c) [expr {min(250.0, $m)}]
   }
   set comune [expr {min($v(oggi), $v(scambio))}]
-  puts [format "FNX|regola|%s|S=%.1f|oggi=%.1f|scambio=%.1f|conto_pezzi=%.2f%%|conto_severo=%.2f%%|errori=%d|%s" $nome $v(solo_v4) $v(oggi) $v(scambio) \
+  # la porta dell'host non entra nei conti (è uguale in tutte le strade), ma la v4 costruita va al più così: regola.py lo dice
+  set host ?
+  if {[info exists PEGGIO(host)]} { set host [mhz [lindex $PEGGIO(host) 1] [lindex $PEGGIO(host) 0]] }
+  if {$host ne "?"} { set host [format %.1f [expr {min(250.0, $host)}]] }
+  puts [format "FNX|regola|%s|S=%.1f|oggi=%.1f|scambio=%.1f|host=%s|conto_pezzi=%.2f%%|conto_severo=%.2f%%|errori=%d|%s" $nome $v(solo_v4) $v(oggi) $v(scambio) $host \
     [expr {100.0 * min($v(solo_v4), $comune) / $comune}] [expr {100.0 * $v(solo_v4) / $v(oggi)}] $sbagli $circuito]
 }
 

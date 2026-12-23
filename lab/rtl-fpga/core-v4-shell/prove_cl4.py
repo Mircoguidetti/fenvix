@@ -131,7 +131,7 @@ def anello(seme, cicli):
 def prove():
     a, b = CONF
     return {
-        'specchio': [(caso, ('a_specchio', s, c)) for s in range(12) for c in CONF],
+        'specchio': [(caso, ('a_specchio', s, c), dict(piena=0)) for s in range(12) for c in CONF],
         'fermata': [(caso, ('con_fermata', s, c)) for s in range(12) for c in CONF],
         'fila': [(caso, ('a_specchio', s, c), dict(freno=700, fila=2, piena=1, registri=320, uscite=130, copie=0, vcpl=2200, Q=4)) for s in range(3) for c in CONF],
         'anello': [(anello, (s, 200000)) for s in range(8)],

@@ -29,6 +29,6 @@ Prima `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054). Yosys 0.72 
 | `python3 stima_yosys.py` | area, e percorso peggiore di ogni pezzo e di ogni classe (`tempi_yosys.py`) | 6 min |
 
 ## Dopo la corsa
-La riga `FNX|regola|finale|…` dà S, oggi e scambio. Vale solo se finisce con "collegato tutto"; se `errori=` non è 0, prima si leggono le righe `FNX|rapporti_errore`. `python3 regola.py S oggi scambio [P10 comune|xsend|host]` dice cosa fare.
+La riga `FNX|regola|finale|…` dà S, oggi, scambio e host. Vale solo se finisce con "collegato tutto"; se `errori=` non è 0, prima si leggono le righe `FNX|rapporti_errore`. `python3 regola.py S oggi scambio host [P10 comune|xsend|host]` dice cosa fare e a quanto va davvero questa v4: la porta dell'host non entra nei conti, ma la rallenta finché non si aggiunge un registro.
 
 P10 è il clock del percorso peggiore della corsa del core di oggi (`FNX|percorso|clk_main_a0|…|fmax_mhz=…`). La parola dopo dice in che pezzo sta quel percorso (`FNX|percorso_da|clk_main_a0` e `percorso_a`): l'elenco è in testa a `regola.py`. Si usa solo se la riga dei tempi di quella corsa è `FNX|tempi|post_route` o `FNX|tempi|post_route.VIOLATED`: `post_phys_opt` e `post_place` sono prima dei fili veri. I rapporti di P10 non dicono se il circuito è collegato tutto: con `post_route` si guarda anche che Vivado non abbia dato errori di instradamento (righe `build_errore`). In ogni caso P10 non può far dire "v4" se senza P10 non lo si direbbe.
