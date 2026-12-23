@@ -1,1 +1,3 @@
-prova-uguale.tsv oggi
+# elenco modo   oppure   a-caso modo QUANTI SEME
+a-caso radice 4000 100000
+../raccolte/esiti/prova-piccola-oggi.tsv radice

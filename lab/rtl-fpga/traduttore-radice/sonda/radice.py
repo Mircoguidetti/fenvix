@@ -2,6 +2,7 @@
 import os, re, subprocess, sys, tempfile
 S = os.environ.get("FNX_STRUMENTI", "/home/claude/strumenti")
 CB = S + "/circt/bin/"
+W_CIRCT = ["-W", "no-multiple-always-assigns"]
 class Errore(Exception): pass
 def esegui(cmd, ingresso=None):
     env = dict(os.environ); env["LD_LIBRARY_PATH"] = S + "/inst/lib"
@@ -87,16 +88,10 @@ def pipeline(ir0, zeri=True):
     t = passi(t, P2)
     if zeri: t, _ = metti_preset(t)
     return passi(t, P3, False)
-TAGLIA = re.compile(r"(?m)^\s*(%\S+) = moore\.(dyn_extract|dyn_extract_ref) (%\S+) from (%\S+) : ((?:ref)?<?)([li])(\d+)(>?), ([li])(\d+) -> (\S+)(.*)$")
-def taglia_indici(t):
-    """Modifica 3: l'indice di una lettura o scrittura variabile su un vettore si taglia ai bit che servono, come Verilator."""
-    n = [0]
-    def f(m):
-        r, op, v, i, a, tv, w, c, ti, wi, es, resto = m.groups(); k = max(1, (int(w) - 1).bit_length())
-        if int(wi) <= k: return m.group(0)
-        n[0] += 1; p = f"%taglio{n[0]}"
-        return f"{p} = moore.extract {i} from 0 : {ti}{wi} -> {ti}{k}{resto}\n{r} = moore.{op} {v} from {p} : {a}{tv}{w}{c}, {ti}{k} -> {es}{resto}"
-    return TAGLIA.sub(f, t)
+INFO = {}
 def ir0(testo_file, top):
-    a = esegui([CB + "circt-verilog", "--ir-moore", "--mlir-print-debuginfo", f"--top={top}", testo_file])
-    return esegui([CB + "circt-verilog", "--format=mlir", "--ir-llhd", *GEN], taglia_indici(a))
+    import tabella
+    a = esegui([CB + "circt-verilog", "--import-only", "--mlir-print-debuginfo", f"--top={top}", *W_CIRCT, testo_file])
+    info = INFO; info.clear(); b = tabella.applica(a, testo_file, top, info)
+    if os.environ.get("TAB_DEBUG"): print(info, file=sys.stderr); open("/tmp/cr/x/dopo.mlir", "w").write(b)
+    return esegui([CB + "circt-verilog", "--format=mlir", "--ir-llhd", *GEN], b)

@@ -1,17 +1,18 @@
 // Ties the 3D chip to the scroll position of the captions beside it.
-import { createChip } from './chip.js';
+import { createChip, BUILT } from './chip.js';
 
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const phone = matchMedia('(max-width: 900px)');
-const stage = $('stage'), canvas = $('chip'), tags = $('tags'), cyc = $('cyc'), wires = $('hlines'), cycN = cyc.querySelector('b');
+const stage = $('stage'), canvas = $('chip'), cyc = $('cyc'), slot = $('slot'), hero = $('hero'), cycN = cyc.querySelector('b');
 const acts = [...document.querySelectorAll('[data-act]')];
 
 let chip = null;
-try { chip = createChip(canvas, { reduce, small: phone.matches }); } catch (e) { /* no WebGL: the still picture stays */ }
+try { chip = createChip(canvas, { reduce, small: phone.matches }); } catch (e) { document.documentElement.classList.add('no3d'); }
 
 if (chip) {
   let marks = [], line = 0, p = 0, on = true, lost = false, raf = 0, then = 0, mx = 0, my = 0, tx = 0, ty = 0;
+  let built = reduce ? BUILT : -.35, zero = 0;   // the build waits for the base to fade in; `zero` is when the chip starts working
 
   const measure = () => {
     line = innerHeight * (phone.matches ? .74 : .5);
@@ -32,20 +33,12 @@ if (chip) {
     return marks.length - 1;
   };
 
-  const placeTags = () => {
-    const show = p > .82 && p < 1.12;
-    tags.classList.toggle('show', show);
-    if (!show) return;
-    for (const el of tags.children) {
-      const [x, y] = chip.project(el.dataset.at), w = el.offsetWidth;
-      el.style.transform = `translate(${Math.round(Math.max(8, Math.min(stage.clientWidth - w - 8, x - w / 2)))}px,${Math.round(Math.max(6, y - 26 - el.offsetHeight))}px)`;
-    }
-  };
-
   const paint = time => {
-    chip.draw(p, time);
-    placeTags();
-    wires.style.opacity = phone.matches ? Math.max(0, 1 - p * 2) : 1;   // they belong to the hero only
+    chip.draw(p, time, built);
+    const on = Math.min(1, Math.max(0, (p - .15) / .7));
+    stage.style.setProperty('--in', on.toFixed(3));                       // the veil goes, the phone panel closes to its height
+    stage.style.setProperty('--veil', Math.min(1, Math.max(.7, .7 + (built - 1.6) / 4)).toFixed(3));   // thinner while the traces draw
+    hero.style.opacity = 1 - Math.min(1, Math.max(0, (p - .12) / .45));   // the text leaves before the chip takes its colours
     const running = p > 3.45;
     cyc.classList.toggle('show', running);
     if (running && !reduce) cycN.textContent = (48213907 + Math.floor(time * 8200)).toLocaleString('en-US');
@@ -57,12 +50,16 @@ if (chip) {
     then = now;
     p += (goal - p) * ease; if (Math.abs(goal - p) < .0008) p = goal;
     mx += (tx - mx) * ease * .4; my += (ty - my) * ease * .4; chip.pointer(mx, my);
-    paint(now / 1000);
+    if (built < BUILT) {
+      built = built < 0 && goal > .8 ? BUILT : built + dt * (1 + p * 4);   // opened further down: nothing to show. Faster if the reader moves on
+      zero = now;
+    }
+    paint((now - zero) / 1000);
     raf = requestAnimationFrame(loop);
   };
   const still = force => { if (lost) return; const q = Math.round(target()); if (q === p && force !== true) return; p = q; chip.pointer(0, 0); paint(3.1); };
 
-  const refresh = () => { measure(); chip.centre(phone.matches); chip.resize(); if (reduce) still(true); };
+  const refresh = () => { measure(); chip.place(phone.matches, { x: slot.offsetLeft, y: slot.offsetTop, w: slot.offsetWidth, h: slot.offsetHeight }); chip.resize(); if (reduce) still(true); };
   new ResizeObserver(refresh).observe(stage);
   addEventListener('resize', refresh);
   document.fonts?.ready.then(refresh);
@@ -76,7 +73,7 @@ if (chip) {
       addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   }
   // three.js rebuilds its state by itself after a restore: hide the scene meanwhile, then start again
-  canvas.addEventListener('webglcontextlost', () => { lost = true; stage.classList.remove('on'); tags.classList.remove('show'); cyc.classList.remove('show'); wires.style.opacity = 1; });
+  canvas.addEventListener('webglcontextlost', () => { lost = true; built = BUILT; stage.classList.remove('on'); cyc.classList.remove('show'); });
   canvas.addEventListener('webglcontextrestored', () => setTimeout(() => {
     lost = false; stage.classList.add('on');
     if (reduce) still(true); else { if (on && !raf) raf = requestAnimationFrame(loop); }

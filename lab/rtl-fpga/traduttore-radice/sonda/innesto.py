@@ -12,8 +12,18 @@ def metti(P, C):
             open(T, "w").write(R.testo_unico(file_v, defs))
             C.stato_senza_iniziale = lambda a, p: {"candidati": [], "array": [], "interfacce": []}
             trovati, est, _ = vecchi_controlli([T], top, ())
+            ir = R.ir0(T, top)
+            import radice as RR
+            cur = RR.INFO["curate"]
+            fatte = {f"(e,{a}:{b}," for a, b in RR.INFO["pos_scritture"]}
+            est = [e for e in est if not ("H6-bis" in e and any(x in e for x in fatte))]
+            # costante con segno ma non negativa: con gli zeri o con il segno e' uguale
+            def innocua(e):
+                m = re.search(r"valore con segno \(CONST \??(\d+)\??'\??sh([0-9a-f]+)\) esteso con zeri", e); return bool(m) and int(m.group(2), 16) >> (int(m.group(1)) - 1) == 0
+            est = [e for e in est if not innocua(e)]
+            est = [e for e in est if not (lambda m: m and (int(m.group(1)), int(m.group(2))) in cur)(re.match(r"riga (\d+) colonna (\d+):", e))]
             if trovati or est: raise C.ErroreConversione("controlli Q2/Q5: " + "; ".join(est + trovati))
-            hw, info = R.pipeline2(R.ir0(T, top), lambda t: C._ferma_se_cicli(t))
+            hw, info = R.pipeline2(ir, lambda t: C._ferma_se_cicli(t))
             pulito, tolte = C.togli_coroutine_vuote(hw)
             info["file"] = T; stato["info"] = info
             gen = C._esegui([C._strumento("circt-opt"), *[x for x in C.PASSI_CIRCT_OPT if x != "--llhd-deseq"], "--mlir-print-op-generic", "--mlir-print-debuginfo"], pulito)

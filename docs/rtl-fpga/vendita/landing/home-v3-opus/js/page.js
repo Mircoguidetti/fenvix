@@ -247,8 +247,8 @@ if (motion) {
 /* ---------- pricing: the meter only moves while it can be seen ---------- */
 if (motion) onView($('plans'), v => $('plans').classList.toggle('go', v));
 
-/* ---------- thin wires behind the hero and the last section, as on fenvix.dev: they never cross the text ---------- */
-function wires(cv, keep, top) {
+/* ---------- thin wires behind the last section, as on fenvix.dev: they never cross the text ---------- */
+function wires(cv, keep) {
   const g = cv.getContext('2d'), P = 26, LAYERS = 4, STEP = 2.8, DRAW = 3.2, GLOW = 1.4, HOLD = 4, FADE = 2.4, PAD = 28;
   const CYCLE = LAYERS * STEP + DRAW + HOLD + FADE;
   let W = 0, H = 0, nets = [], seed = 11, round = 0, t0 = performance.now(), on = false, raf = 0;
@@ -257,7 +257,6 @@ function wires(cv, keep, top) {
     seed = 11 + round * 7919; nets = [];
     const cols = Math.max(4, Math.floor(W / P)), rows = Math.max(4, Math.floor(H / P)), c = cv.getBoundingClientRect();
     const no = keep.map(e => { const r = e.getBoundingClientRect(); return [r.left - c.left - PAD, r.top - c.top - PAD, r.right - c.left + PAD, r.bottom - c.top + PAD]; });
-    no.push([-1e4, -1e4, 1e4, top()]);
     const hits = ([ax, ay], [bx, by]) => no.some(([l, t, r, b]) => Math.max(ax, bx) >= l && Math.min(ax, bx) <= r && Math.max(ay, by) >= t && Math.min(ay, by) <= b);
     for (let layer = 0; layer < LAYERS; layer++) {
       const want = Math.max(2, Math.round(cols * rows / ((34 + layer * 10) * 8)));
@@ -309,12 +308,5 @@ function wires(cv, keep, top) {
   const roL = new ResizeObserver(size); roL.observe(cv); document.fonts?.ready.then(size);
   if (!reduce) onView(cv, v => { on = v; if (on && !raf) raf = requestAnimationFrame(loop); });
 }
-// on a phone the chip has its own white panel under the text: the wires go in there with it
-const small = matchMedia('(max-width: 900px)');
-{
-  const place = () => (small.matches ? $('stage') : $('top')).prepend($('hlines'));
-  small.addEventListener('change', place); place();
-}
-wires($('hlines'), [...document.querySelectorAll('.hero > *')], () => small.matches ? 0 : 84);
-wires($('flines'), [...document.querySelectorAll('#start .wrap > *')], () => 0);
+wires($('flines'), [...document.querySelectorAll('#start .wrap > *')]);
 }

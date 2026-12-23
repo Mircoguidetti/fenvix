@@ -44,13 +44,12 @@ section{padding-block:clamp(88px,11vw,160px)}
 .out{border:1px solid var(--line);background:#fff}
 .pri{background:var(--blue2);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 10px 24px -12px rgba(29,78,216,.7)}
 .big{height:54px;padding:0 24px;font-size:17px;border-radius:12px}
-.more{display:inline-flex;align-items:center;height:54px;font-weight:600;text-decoration:underline;text-decoration-color:#b7c2c6;text-underline-offset:5px;text-decoration-thickness:1.5px;transition:text-decoration-color .15s}
-@media(hover:hover) and (pointer:fine){.ink:hover{background:#24343b}.pri:hover{background:#173FB4}.out:hover{border-color:#BCC6C6}.pri:hover .i,.big:hover .i{transform:translateX(3px)}.more:hover{text-decoration-color:var(--ink)}}
+@media(hover:hover) and (pointer:fine){.ink:hover{background:#24343b}.pri:hover{background:#173FB4}.out:hover{border-color:#BCC6C6}.pri:hover .i,.big:hover .i{transform:translateX(3px)}}
 
 /* nav */
 nav{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid transparent;transition:background .25s,border-color .25s,color .25s;color:var(--ink)}
 nav .wrap{height:68px;display:flex;align-items:center;gap:38px}
-nav.solid{background:#fff;border-color:var(--line)}
+nav.solid{background:rgba(255,255,255,.985);border-color:var(--line)}
 nav.inv{color:#fff}nav.inv.solid{background:var(--ink);border-color:var(--dl)}
 nav.inv .ink{background:#fff;color:var(--ink)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:.16em}
@@ -75,27 +74,25 @@ html:not(.js) .dd:hover .ddp,html:not(.js) .dd:focus-within .ddp,.dd.open .ddp{o
 /* thin wires that draw themselves behind the hero and the last section, clear of the text */
 .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
-/* hero + how it works: one sticky 3D stage beside the captions */
+/* hero + how it works: one sticky 3D stage, behind the hero text and then beside the captions */
 .track{display:grid;grid-template-columns:var(--gut) minmax(0,min(41vw,560px)) minmax(0,1fr);position:relative}
-.track>.lines{grid-area:1/1/2/4}
-.hero{grid-area:1/2;min-height:max(620px,min(100svh,1000px));display:flex;flex-direction:column;justify-content:center;padding-top:68px;position:relative;z-index:2}
-.hero h1{width:max-content;max-width:min(8.4ch,calc(100vw - 2*var(--gut)))}
+.hero{grid-area:1/1/2/4;min-height:max(620px,100svh);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:68px var(--gut) 0;position:relative;z-index:2}
+.hero h1{font-size:clamp(46px,6.6vw,104px)}
+.hero .lede{color:#43525a}
 .lede{margin-top:28px;max-width:33em}
-.ctas{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+.ctas{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .acts{grid-area:2/2;padding:0;z-index:2}
 .acts article{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
 .acts h2{font-size:clamp(32px,3.7vw,54px)}
 .acts p{margin-top:20px;color:var(--mute);font-size:clamp(17px,1.35vw,19px);max-width:30em}
-.stage{grid-area:1/3/3/4;margin-left:max(-9vw,-80px);position:sticky;top:0;height:min(100svh,1000px);align-self:start;overflow:clip}
-@media(min-height:1001px){.stage{top:calc((100svh - 1000px)/2)}}
+.stage{grid-area:1/1/3/4;position:sticky;top:0;height:100svh;align-self:start;--in:0}
+.panel{position:absolute;inset:0;overflow:clip}
 #chip{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}
-.stage.on #chip{opacity:1}
-/* same size and place as the live scene: camera offset 7.5%, and its 0.92 zoom when the stage is wide */
-#poster{position:absolute;left:0;top:-4.35%;width:100%;height:108.7%;object-fit:contain;transform:translateX(7.5%);transition:opacity .4s}
-.stage.on #poster{opacity:0}
-.tags span{position:absolute;left:0;top:0;padding:7px 12px;border-radius:8px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;opacity:0;transition:opacity .25s}
-.tags span::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:26px;background:var(--ink)}
-.tags.show span{opacity:1}
+.stage.on #chip{opacity:calc(.6 + .4*var(--in))}
+.veil{position:absolute;inset:0;background:linear-gradient(#fff 60px,rgba(255,255,255,0) 34%),linear-gradient(0deg,#fff,rgba(255,255,255,0) 26%),radial-gradient(ellipse 54% 46% at 50% 53%,rgba(255,255,255,.86) 40%,rgba(255,255,255,0));opacity:calc((1 - var(--in))*var(--veil,1))}
+.slot{position:absolute;inset:max(0px,50svh - 500px) 0 max(0px,50svh - 500px) calc(var(--gut) + min(41vw,560px) - min(9vw,80px))}
+.chip-flat{display:none;grid-area:2/3;position:sticky;top:0;width:100%;height:min(100svh,1000px);object-fit:contain}
+.no3d .stage,html:not(.js) .stage{display:none}.no3d .chip-flat,html:not(.js) .chip-flat{display:block}
 .cyc{position:absolute;right:max(28px,var(--gut));bottom:9%;text-align:right;opacity:0;transition:opacity .25s}
 .cyc.show{opacity:1}
 .cyc small{display:block;font-size:15px;color:var(--mute)}
@@ -209,7 +206,7 @@ html:not(.js) .dd:hover .ddp,html:not(.js) .dd:focus-within .ddp,.dd.open .ddp{o
 .final .wrap{position:relative}
 .final h2{font-size:clamp(40px,5.6vw,80px);max-width:16ch;margin-inline:auto}
 .final .sub{margin:22px auto 0;max-width:30em}
-.final .ctas{justify-content:center;gap:12px}
+.final .ctas{justify-content:center}
 .final .btn{height:50px;padding:0 22px;font-size:16px;border-radius:12px}
 
 footer{border-top:1px solid var(--line);font-size:15px;color:var(--mute);background:#fff}
@@ -230,12 +227,14 @@ footer .brand{color:var(--ink)}
   .ddp a{padding:11px 0}
   .split,.duo,.ledger,.plans{grid-template-columns:minmax(0,1fr)}
 
-  .track{display:block}
-  .track>.lines{display:none}
-  .hero{min-height:0;padding:112px var(--gut) 8px;display:block}
-  .hero h1{max-width:none;width:auto}
-  .stage{height:calc(54svh - 68px);top:68px;background:#fff;z-index:3;border-bottom:1px solid var(--line)}
-  .acts{padding-inline:var(--gut)}
+  .track{grid-template-columns:minmax(0,1fr)}
+  .hero{grid-area:1/1;min-height:100svh;z-index:4}
+  .stage{grid-area:1/1/4/2;height:calc(54svh - 68px);top:68px;z-index:3}
+  .panel{inset:0 0 auto;height:calc(100svh - 68px);background:#fff;clip-path:inset(0 0 calc(var(--in)*46svh) 0)}
+  .veil{background:linear-gradient(#fff,rgba(255,255,255,0) 26%),radial-gradient(ellipse 80% 30% at 50% 46%,rgba(255,255,255,.72) 40%,rgba(255,255,255,0))}
+  .slot{inset:0 0 auto;height:calc(54svh - 68px);border-bottom:1px solid rgba(225,230,230,var(--in))}
+  .chip-flat{grid-area:2/1;position:static;height:46svh}
+  .acts{grid-area:3/1;padding-inline:var(--gut)}
   .acts,#compiler{scroll-margin-top:54svh}
   .acts article{min-height:76svh;justify-content:flex-start;padding-top:44px}
   .acts article:last-child{min-height:52svh}
@@ -245,16 +244,13 @@ footer .brand{color:var(--ink)}
   .axis{bottom:0}
   .lane{display:block}.who{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;background:var(--ink);position:relative}
   .who span{padding:0;text-align:right}
-  .tags .xs{display:none}
-  .stage{margin-left:0}#poster{transform:none}
   .blk.slim span{display:none}
   .score{grid-template-columns:1fr 1fr;align-items:start}.score .note{grid-column:1/-1}
   .score>div{flex-direction:column;align-items:flex-start;gap:22px}
 }
 @media(max-width:600px){
   h1{font-size:clamp(44px,14.2vw,64px)}
-  .ctas .btn{width:100%}.ctas .more{height:44px}
-  .tags span{font-size:13px;padding:5px 9px}
+  .ctas{align-self:stretch}.ctas .btn{width:100%}
   .axis i:nth-child(even){display:none}
   .blk{padding:8px 9px}.blk span{font-size:13px}
   .diff{font-size:13px}.diff span{padding:0 16px}.rh,.tests,.rf{padding-inline:16px}
@@ -268,5 +264,4 @@ footer .brand{color:var(--ink)}
 }
 @media(max-width:387px){.meter{grid-template-columns:minmax(0,1fr);gap:8px}}
 html:not(.js) :is(.day,.score,.run,.replay,.log,.menu,.cyc,.dial,.split:has(.dial) .sub){display:none}
-@media(max-width:960px) and (max-height:560px){.tags{display:none}}   /* phone on its side: no room for the labels */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-property:opacity,color,background-color!important}}

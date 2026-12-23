@@ -1,6 +1,6 @@
 #!/bin/bash
 # Una parte della corsa sulle raccolte, su una macchina GitHub Actions (PIANO.md sezioni 5.4 e 6).
-# Uso: bash corri.sh PARTE PARTI    Cosa correre: github/corsa.txt, righe "elenco modo".
+# Uso: bash corri.sh PARTE PARTI    Cosa correre: github/corsa.txt, righe "elenco modo" oppure "a-caso modo QUANTI SEME".
 set -euo pipefail
 QUI=$(cd "$(dirname "$0")" && pwd); RADICE=$(cd "$QUI/.." && pwd); RTL=$(cd "$RADICE/.." && pwd)
 export DEST=${DEST:-$HOME/strumenti} RACC_LAVORO=${RACC_LAVORO:-$HOME/lavoro}
@@ -13,8 +13,11 @@ verilator --version | grep -F "5.054"            # se manca si ferma qui
 circt-verilog --version | grep -F "1.165.0"
 echo "TEMPO strumenti $(( $(date +%s) - t0 )) s"
 esito=0
-while read -r elenco modo; do
+while read -r elenco modo quanti seme; do
   [[ -z "$elenco" || "$elenco" == \#* ]] && continue
+  if [[ "$elenco" == a-caso ]]; then
+    python3 -I "$RADICE/casi/a-caso/corri.py" "$modo" "$quanti" "$seme" "$1/$2" 4 || esito=1; continue
+  fi
   t0=$(date +%s)
   python3 -I "$RADICE/raccolte/scarica.py" "$QUI/$elenco" "$RACC_LAVORO/raccolte"
   echo "TEMPO raccolte $(( $(date +%s) - t0 )) s"
