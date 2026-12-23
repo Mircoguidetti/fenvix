@@ -6,9 +6,11 @@
 //   2. corsa vecchia, o FPGA ferma (in scolo: qualunque lotto che non sia di stato) -> si butta;
 //   3. copia ancora in uso (apertura, §5.2) -> aspetta;
 //   4. se no si scrive nelle cassette, passo per passo, e alla fine è "pronto".
+// La decisione prende due cicli: GUARDA fa i confronti, DECIDE li usa. Se fra i due cambia qualcosa (stato, corsa o j) si guarda di nuovo.
+// Fra la consegna e le cassette ci sono DT registri, come fra la raccolta e le code: la sintesi può spanderli su tutto il chip.
 // Chi aspetta si riguarda solo quando cambia qualcosa (j o stato; una corsa nuova cambia anche lo stato). Quando un lotto esce, torna un credito.
 module fnx4_consegna #(
-  parameter int N = 9, parameter int CN = 8, parameter int NLOT = 64, parameter int NCON = 4096, parameter int NRIGHE = 1024
+  parameter int N = 9, parameter int CN = 8, parameter int DT = 1, parameter int NLOT = 64, parameter int NCON = 4096, parameter int NRIGHE = 1024
 ) (
   input  logic        clk, rst,
   input  logic [1:0]  stato,
@@ -138,32 +140,40 @@ module fnx4_consegna #(
   wire [LB:0] cand = scegli(ce & ~chiuso, sl);
 
   // ---------------------------------------------------------------- macchina: sceglie, guarda, consegna
-  typedef enum logic [1:0] {SCEGLIE, LEGGE, GUARDA, CONSEGNA} fase_t;
+  typedef enum logic [2:0] {SCEGLIE, LEGGE, GUARDA, DECIDE, CONSEGNA} fase_t;
   fase_t         fase;
   logic [47:0]   sc;                         // {corsa, k} del lotto scelto
   logic [RB-1:0] ip;
   logic [15:0]   restano;
   logic [HB-1:0] c_base;
   logic          c_copia, c_ferm, c_vuoto, c_stato;
+  logic          nuova, passata, aperto, di_stato;       // i confronti fatti in GUARDA
+  logic          j_su_q;                     // j_ap è cambiato all'inizio di questo ciclo
   wire [1:0]  s_tipo = sf[1:0];
   wire [15:0] d_corsa = sc[47:32] - corsa;
   wire [31:0] d_k = sc[31:0] - j_ap;         // k - j, modulo 2^32
-  wire nuova = !d_corsa[15] && d_corsa != 0;
-  wire vecchia = d_corsa[15] || stato == FERMO || (stato == SCOLO && s_tipo != T_STATO);
-  wire aperto = d_k[31] || d_k == 0 || (d_k == 1 && s_tipo != T_STATO);     // stato: j >= k; ingresso e fermata: j >= k - 1
-  wire butta = fase == GUARDA && !nuova && vecchia;
-  wire entra = fase == GUARDA && !nuova && !vecchia && aperto;
-  assign chiudi = fase == GUARDA && (nuova || (!vecchia && !aperto));
+  wire vecchia = passata || stato == FERMO || (stato == SCOLO && !di_stato);
+  wire cambiato = stato != stato_q || j_su_q;               // dopo i confronti; la corsa cambia da fermi, e l'avvio cambia lo stato
+  wire decide = fase == DECIDE && !cambiato;
+  wire butta = decide && !nuova && vecchia;
+  wire entra = decide && !nuova && !vecchia && aperto;
+  assign chiudi = decide && (nuova || (!vecchia && !aperto));
   assign esce = butta || entra;
   wire [15:0] s_passi = sf[59:44];
   always_ff @(posedge clk) begin
     sc <= cosa[{sl, r_copia[sl]}];
+    nuova <= !d_corsa[15] && d_corsa != 0;
+    passata <= d_corsa[15];
+    aperto <= d_k[31] || d_k == 0 || (d_k == 1 && s_tipo != T_STATO);       // stato: j >= k; ingresso e fermata: j >= k - 1
+    di_stato <= s_tipo == T_STATO;
+    j_su_q <= j_ap_su;
     if (rst) begin fase <= SCEGLIE; sl <= '0; end
     else unique case (fase)
       SCEGLIE: if (cand[LB]) begin sl <= cand[LB-1:0]; fase <= LEGGE; end
       LEGGE: fase <= GUARDA;
-      GUARDA: begin
-        fase <= entra ? CONSEGNA : SCEGLIE;
+      GUARDA: fase <= DECIDE;
+      DECIDE: begin
+        fase <= cambiato ? GUARDA : entra ? CONSEGNA : SCEGLIE;
         c_base <= r_base[sl]; c_stato <= s_tipo == T_STATO; c_ferm <= s_tipo == T_FERMATA;
         c_copia <= sc[0] ^ (s_tipo == T_STATO);                  // S(k+1) nella copia (k+1) mod 2, gli ingressi in k mod 2
         c_vuoto <= s_passi == 0;                                 // la fermata, o un lotto che nessun core legge
@@ -193,7 +203,15 @@ module fnx4_consegna #(
 
   // dati di un passo che lo accompagnano: valido, ultimo del lotto, fermata, senza parole, stato, copia, lotto
   typedef struct packed { logic v, ultimo, ferm, vuoto, stato, copia; logic [LB-1:0] l; } segue_t;
-  segue_t e1, e2, e3, e4;
+  segue_t e1, e2, e3;
+  segue_t e4 [1:DT];                         // accompagna la scrittura nelle cassette
+  segue_t ef;
+  assign ef = e4[DT];
+  // viaggiano sul chip: registri veri, non una memoria a scorrimento (SRL)
+  (* shreg_extract = "no" *) logic [N-1:0] cv [1:DT];
+  (* shreg_extract = "no" *) logic [11:0]  ca [1:DT][N];
+  (* shreg_extract = "no" *) logic [15:0]  cd [1:DT][N];
+  (* shreg_extract = "no" *) logic [15:0]  cf [1:DT];
   logic [HB-1:0] e1_base;
   logic [CN-1:0] e2_cv;
   logic [10:0]   e2_core [CN], e2_posto [CN], e3_core [CN], e3_posto [CN];
@@ -230,22 +248,35 @@ module fnx4_consegna #(
       e3_core[i] <= e2_core[i]; e3_posto[i] <= e2_posto[i];
       e3_d[i] <= riga_q[{e2.ferm ? 5'd0 : e2_par[i], 4'b0} +: 16];
     end
-    // 4: ogni core prende la sua (al più una per passo); scritta nella cassetta alla fine del ciclo
-    e4 <= rst ? '0 : e3;
+    // 4: ogni core prende la sua (al più una per passo), poi altri DT - 1 registri; scritta nella cassetta alla fine dell'ultimo ciclo
+    e4[1] <= rst ? '0 : e3;
     for (int n = 0; n < N; n++) begin
-      cw_v[n] <= 1'b0; cw_a[n] <= '0; cw_d[n] <= '0;
+      cv[1][n] <= 1'b0; ca[1][n] <= '0; cd[1][n] <= '0;
       for (int i = 0; i < CN; i++) if (e3_cv[i] && e3_core[i] == 11'(n)) begin
-        cw_v[n] <= !rst; cw_a[n] <= {e3_posto[i], e3.copia}; cw_d[n] <= e3_d[i];
+        cv[1][n] <= !rst; ca[1][n] <= {e3_posto[i], e3.copia}; cd[1][n] <= e3_d[i];
       end
     end
-    ferm_w <= e3_d[0];
+    cf[1] <= e3_d[0];
+    for (int d = 2; d <= DT; d++) begin
+      e4[d] <= rst ? '0 : e4[d-1];
+      cv[d] <= rst ? '0 : cv[d-1]; ca[d] <= ca[d-1]; cd[d] <= cd[d-1]; cf[d] <= cf[d-1];
+    end
   end
-  assign pronto_v = e4.v && e4.ultimo && !e4.ferm;
-  assign pronto_l = e4.l;
-  assign pronto_stato = e4.stato;
-  assign ferm_v = e4.v && e4.ferm;
-  assign ferm_k0 = e4.copia;                 // per la fermata la copia è k mod 2
-  assign ferma = fase != CONSEGNA && !e1.v && !e2.v && !e3.v && !e4.v && !entra;
+  assign cw_v = cv[DT];
+  assign cw_a = ca[DT];
+  assign cw_d = cd[DT];
+  assign ferm_w = cf[DT];
+  assign pronto_v = ef.v && ef.ultimo && !ef.ferm;
+  assign pronto_l = ef.l;
+  assign pronto_stato = ef.stato;
+  assign ferm_v = ef.v && ef.ferm;
+  assign ferm_k0 = ef.copia;                 // per la fermata la copia è k mod 2
+  logic scrive;                              // un passo è fra la tabella e le cassette
+  always_comb begin
+    scrive = e1.v || e2.v || e3.v;
+    for (int d = 1; d <= DT; d++) scrive |= e4[d].v;
+  end
+  assign ferma = fase != CONSEGNA && !scrive && !entra;
 
   // ---------------------------------------------------------------- crediti: quanti ne deve ogni lotto, uno alla volta
   // Il posto è libero davvero solo quando l'ultima riga è stata letta: il credito parte con la fine della consegna.
@@ -256,7 +287,7 @@ module fnx4_consegna #(
   wire             cr_prende = cc[LB] && (!cr_v || cr_pronto);
   generate
     for (genvar i = 0; i < NLOT; i++) begin : g_deve
-      wire [2:0] su = {2'b0, butta && sl == LB'(i)} + {2'b0, e4.v && e4.ultimo && e4.l == LB'(i)};
+      wire [2:0] su = {2'b0, butta && sl == LB'(i)} + {2'b0, ef.v && ef.ultimo && ef.l == LB'(i)};
       always_ff @(posedge clk) deve[i] <= rst ? 3'd0 : deve[i] + su - {2'b0, cr_prende && cc[LB-1:0] == LB'(i)};
       assign deve_b[i] = deve[i] != 0;
     end

@@ -10,6 +10,7 @@ Dalla corsa del core di oggi (P10), se c'è:
 
 C = min(oggi, scambio), il clock dei pezzi che ha anche la B. O = max(oggi, P10), il core di oggi: un minimo. Tutti al più 250 MHz.
   conto di D4   = min(S, C) / C      conto severo = S / O
+Valgono solo se la riga finisce con "collegato tutto": se no i ritardi dei fili sono stime.
 
 Uso: python3 regola.py S oggi scambio [P10]        python3 regola.py --prova
 """
@@ -31,8 +32,21 @@ def esito(*n):
     return 'V4' if d4 and severo else 'INCERTO' if d4 or severo else 'SOTTO'
 
 
-TESTO = {'V4': 'si tiene il core v4', 'SOTTO': 'si corregge una volta il pezzo peggiore solo v4, poi la strada B',
-         'INCERTO': 'raccolta o consegna vanno più piano del core di oggi e nascondono la differenza: si correggono quelle e si rifà la sintesi'}
+SCAMBIO_LENTO = 'raccolta o consegna vanno più piano del core di oggi e nascondono la differenza: si correggono quelle e si rifà la sintesi'
+OGGI_LENTO = ('i pezzi del core di oggi vanno più piano dentro la v4 che da soli (P10): si guarda perché (riga FNX|da_a: fili lunghi, posto), '
+              'prima di decidere')
+
+
+def consiglio(s, oggi, scambio, p10=0):
+    """[cosa fare]: l'esito INCERTO ha due cause, anche insieme. Conta chi, da solo, porta C sotto quello che serve al conto severo."""
+    e = esito(s, oggi, scambio, p10)
+    if e == 'V4':
+        return ['si tiene il core v4']
+    if e == 'SOTTO':
+        return ['si corregge una volta il pezzo peggiore solo v4, poi la strada B. Se il suo percorso va dalla consegna alle cassette o dal passo '
+                'alla consegna si corregge comunque: la B ne avrebbe uno simile']
+    o = max(min(oggi, TETTO), min(p10, TETTO))
+    return [t for v, t in ((scambio, SCAMBIO_LENTO), (oggi, OGGI_LENTO)) if v < o]
 
 
 def prova():
@@ -51,6 +65,11 @@ def prova():
         assert esito(s, g, x, p) == {2: 'V4', 1: 'INCERTO', 0: 'SOTTO'}[a + b]
         assert a or not b                                                                  # se passa il severo passa quello di D4
         assert esito(s, g, x, p) != 'V4' or esito(s, g, x) == 'V4'                         # P10 può solo rendere il conto più severo
+        if esito(s, g, x, p) == 'INCERTO':                                                 # il consiglio nomina solo chi va piano
+            assert consiglio(s, g, x, p) == [t for v, t in ((x1, SCAMBIO_LENTO), (g1, OGGI_LENTO)) if v < max(g1, p1)] != []
+    for n, t in {(125, 240, 120): [SCAMBIO_LENTO], (190, 195, 250, 240): [OGGI_LENTO], (190, 195, 195, 240): [SCAMBIO_LENTO, OGGI_LENTO],
+                 (200, 200, 250, 250): [OGGI_LENTO], (190, 240, 195, 240): [SCAMBIO_LENTO]}.items():
+        assert consiglio(*n) == t, (n, consiglio(*n))
     print('regola.py: prove passate')
 
 
@@ -63,6 +82,6 @@ if __name__ == '__main__':
         d4, severo = conti(*n)
         e = esito(*n)
         print(f'conto di D4 {100 * float(d4):.1f} %, conto severo {100 * float(severo):.1f} %')
-        print(f'{e}: {TESTO[e]}')
+        print(f'{e}: ' + '; e '.join(consiglio(*n)))
         if e == 'V4' and len(n) == 3:
             print('senza la corsa del core di oggi: O è quello che i suoi pezzi fanno dentro la v4, e potrebbero fare di più')

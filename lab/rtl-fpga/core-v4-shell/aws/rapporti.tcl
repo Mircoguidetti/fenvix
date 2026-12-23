@@ -4,6 +4,7 @@
 # - ogni registro e memoria della CL va in un pezzo (dal nome); ogni percorso in una classe: prova, host, solo_v4, oggi, scambio;
 # - prima, in un colpo, i 20.000 arrivi peggiori messi in classe: danno già S, scambio e oggi, se poi il tempo finisse;
 # - poi, per ogni pezzo di arrivo, il percorso peggiore di ogni classe; le due strade si controllano a vicenda;
+# - se il circuito è collegato tutto: se no i numeri sono solo indicativi, e la riga della regola lo dice;
 # - i conti della regola del 95 %; quello finale, con il numero della corsa del core di oggi, lo fa regola.py.
 # Righe FNX|... sull'uscita; sulla_macchina.sh le copia sulla console. Ogni parte è in un catch: un errore in una non ferma le altre.
 set cdir [lindex $argv 0]; set cl [lindex $argv 1]; set tag [lindex $argv 2]; set out [lindex $argv 3]
@@ -98,6 +99,7 @@ proc classe {da a} {
   if {$da eq "ponte" || $a in {ponte porta}} { return host }
   if {$da in $DA_V4 || $a in $A_V4} { return solo_v4 }
   if {$a eq "emissione"} { return [expr {$da eq "stato" ? "oggi" : "solo_v4"}] }   ;# la partenza del periodo è quella di oggi
+  if {$da eq "emissione" && $a eq "errori"} { return solo_v4 }                     ;# "programma finito": nella v4 ha più condizioni
   if {$da in $DA_OGGI && $a in $A_OGGI} { return oggi }
   return scambio
 }
@@ -160,6 +162,7 @@ proc per_pezzi {} {
   }
   set r {}; foreach p [lsort [array names CELLE]] { lappend r "$p=[llength $CELLE($p)]" }
   puts "FNX|pezzi|[join $r { }]"
+  # verso gli errori l'emissione conta solo v4 (vedi classe)
   set miei {stato passo emissione banco alu stadi memoria rete errori cassetta coda raccolta consegna porta altro}
   set v4 [unisci {*}$DA_V4]
   set non_v4 {}; set non_stato {}; set resto {}
@@ -174,6 +177,12 @@ proc per_pezzi {} {
     if {$a eq "emissione"} {
       cerca solo_v4 "-> $a" [unisci {*}$non_stato] $CELLE($a)
       cerca oggi "-> $a" [unisci stato] $CELLE($a)
+      continue
+    }
+    if {$a eq "errori"} {
+      cerca solo_v4 "-> $a" [unisci {*}$DA_V4 emissione] $CELLE($a)
+      cerca oggi "-> $a" [unisci {*}[lsearch -all -inline -not -exact $DA_OGGI emissione]] $CELLE($a)
+      cerca scambio "-> $a" $altri $CELLE($a)
       continue
     }
     cerca solo_v4 "-> $a" $v4 $CELLE($a)
@@ -194,17 +203,31 @@ proc per_pezzi {} {
   }
 }
 
+# il circuito è collegato tutto e senza errori? Prima dell'instradamento, o se non è riuscito, i ritardi dei fili sono stime
+proc instradamento {nome} {
+  global out circuito
+  set circuito "$nome: INSTRADAMENTO NON LETTO, guardare le righe FNX|instradamento"
+  report_route_status -file $out/instradamento.rpt
+  set fd [open $out/instradamento.rpt]; set righe [split [read $fd] "\n"]; close $fd
+  foreach r [lrange [lsearch -all -inline $righe {*# of *}] 0 14] { puts "FNX|instradamento|[string trim [regsub -all {(\.\.+|\s)+} $r { }]]" }
+  set tutto [string trim [report_route_status -boolean_check ROUTED_FULLY]]
+  set rotto [string trim [report_route_status -boolean_check ERRORS_IN_ROUTES]]
+  puts "FNX|instradamento|$nome|collegato tutto=$tutto|con errori=$rotto"
+  if {$tutto eq "1" && $rotto eq "0"} { set circuito "$nome: collegato tutto" } elseif {$tutto eq "0" || $rotto eq "1"} {
+    set circuito "$nome: NON COLLEGATO TUTTO, numeri solo indicativi" }
+}
+
 proc regola {nome} {
-  global PEGGIO sbagli
+  global PEGGIO sbagli circuito
   foreach c {solo_v4 oggi scambio} {
-    if {![info exists PEGGIO($c)]} { puts "FNX|regola|$nome|manca la classe $c: il conto non si può fare|errori=$sbagli"; return }
+    if {![info exists PEGGIO($c)]} { puts "FNX|regola|$nome|manca la classe $c: il conto non si può fare|errori=$sbagli|$circuito"; return }
     set m [mhz [lindex $PEGGIO($c) 1] [lindex $PEGGIO($c) 0]]
-    if {$m eq "?"} { puts "FNX|regola|$nome|clock di $c non letto|errori=$sbagli"; return }
+    if {$m eq "?"} { puts "FNX|regola|$nome|clock di $c non letto|errori=$sbagli|$circuito"; return }
     set v($c) [expr {min(250.0, $m)}]
   }
   set comune [expr {min($v(oggi), $v(scambio))}]
-  puts [format "FNX|regola|%s|S=%.1f|oggi=%.1f|scambio=%.1f|conto_D4=%.1f%%|conto_severo=%.1f%%|errori=%d" $nome $v(solo_v4) $v(oggi) $v(scambio) \
-    [expr {100.0 * min($v(solo_v4), $comune) / $comune}] [expr {100.0 * $v(solo_v4) / $v(oggi)}] $sbagli]
+  puts [format "FNX|regola|%s|S=%.1f|oggi=%.1f|scambio=%.1f|conto_D4=%.1f%%|conto_severo=%.1f%%|errori=%d|%s" $nome $v(solo_v4) $v(oggi) $v(scambio) \
+    [expr {100.0 * min($v(solo_v4), $comune) / $comune}] [expr {100.0 * $v(solo_v4) / $v(oggi)}] $sbagli $circuito]
 }
 
 # 4. tempi e risorse per pezzo sull'ultimo DCP che si apre (come fase3/aws/rapporti.tcl)
@@ -214,6 +237,7 @@ foreach nome {post_route post_route.VIOLATED post_phys_opt post_place} {
   if {![file exists [dcp $nome]]} { continue }
   if {![apri $nome]} { continue }
   puts "FNX|tempi|$nome"
+  if {[catch {instradamento $nome} e]} { errore instradamento $e }
   if {[catch { report_timing_summary -max_paths 10 -file $out/tempi.rpt } e]} { errore tempi.rpt $e }
   if {[catch { report_utilization -hierarchical -file $out/util_pezzi.rpt } e]} { errore util_pezzi $e }
   if {[catch {

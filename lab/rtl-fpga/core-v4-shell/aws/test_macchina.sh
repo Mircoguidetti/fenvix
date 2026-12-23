@@ -73,7 +73,7 @@ case "$SRC" in
   build_all.tcl)
     [ -f ./build_all.tcl ] || { echo "ERROR: [Common 17-69] Command failed: File 'build_all.tcl' does not exist"; exit 1; }
     [ -n "${CL_DIR:-}" ] && [ -n "${BUILD_TAG:-}" ] || { echo "ERROR: CL_DIR o BUILD_TAG mancanti"; exit 1; }
-    echo "CRITICAL WARNING: [Constraints 18-1056] finto" > $LOGF
+    { for k in $(seq 20); do echo "CRITICAL WARNING: [Constraints 18-1056] finto"; done; echo "CRITICAL WARNING: [Route 35-7] finto"; } > $LOGF
     K=$CL_DIR/build/checkpoints; R=$CL_DIR/build/reports; mkdir -p $K $R
     M=$(cat $T/modo_build 2>/dev/null || echo intera)
     for s in post_synth post_link post_opt post_place post_phys_opt; do
@@ -111,6 +111,9 @@ proc report_utilization {args} {
   close $fd }
 proc get_pblocks {args} { return pblock_CL }
 proc report_timing_summary {args} { set fd [open [lindex $args [expr {[lsearch $args -file] + 1}]] w]; puts $fd finto; close $fd }
+proc report_route_status {args} {
+  if {[set i [lsearch $args -file]] >= 0} { set fd [open [lindex $args $i+1] w]; puts $fd "  # of routable nets... : 9 :"; close $fd; return }
+  return [expr {[lindex $args end] eq "ROUTED_FULLY"}] }
 proc get_cells {args} { set r {}
   foreach n {u_passo/t_reg u_raccolta/riga_reg g_core\[0\].u_core/cas_q_reg g_core\[0\].u_core/st_val_reg\[2\]} { lappend r WRAPPER/CL/u_fnx/u_m/u_m4/$n }; return $r }
 proc get_timing_paths {args} { return s1 }
@@ -199,7 +202,8 @@ if vuole passa; then corri passa
   ha passa "FNX|rapporti|v2025.2 (finto)"; ha passa "FNX|tempi|post_route"
   ha passa "FNX|percorso|solo_v4 -> raccolta|slack_ns=-0.250|richiesto_ns=4.000|mhz=235.3|livelli=12|dati_ns=4.100"
   ha passa "FNX|da_a|solo_v4 -> raccolta|u_m/u_m4/u_passo/t_reg/C -> u_m/u_m4/u_raccolta/riga_reg/D"
-  ha passa "FNX|pezzi|alu=1 cassetta=1 passo=1 raccolta=1"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|S=235.3|oggi=235.3|scambio=235.3|conto_D4=100.0%|conto_severo=100.0%|errori=0"
+  ha passa "FNX|pezzi|alu=1 cassetta=1 passo=1 raccolta=1"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|S=235.3|oggi=235.3|scambio=235.3|conto_D4=100.0%|conto_severo=100.0%|errori=0|post_route: collegato tutto"
+  ha passa "FNX|build_errore|CRITICAL WARNING: [Route 35-7] finto"
   ha passa "FNX|util_pezzi|| g_core[0].u_core | mod | 1271 |"; non_ha passa "g_core[1].u_core"
   [ "$(grep -c "^FNX|util_pezzi|" <<<"$CONS")" = 11 ] && for p in u_rf u_alu u_passo u_raccolta u_consegna u_anello; do ha passa "FNX|util_pezzi|| $p |"; done || { echo "ERRATO (passa): righe util_pezzi"; ok=0; okc=0; }
   ha passa "FNX|rapporti_fine"

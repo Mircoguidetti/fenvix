@@ -77,6 +77,9 @@ CAMBI = {
         ("|traccia $(head -1 $D/traccia.txt)|$(minuti)min", '|$(minuti)min', 1),
         (Tra('# 4. simulazione: make del kit', '# 5. build di AWS'), '', 1),
         ('# 5. build di AWS', '# 4. build di AWS', 1),
+        # prima gli errori e gli avvisi di posto e instradamento: sono quelli che cambiano il risultato
+        ("copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $CL/build/scripts/fnx.vivado.log 2>/dev/null) build_errore 15",
+         "copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $CL/build/scripts/fnx.vivado.log 2>/dev/null | awk '/^ERROR|\\[(Route|Place) /{print; next} {r[n++] = $0} END {for (i = 0; i < n; i++) print r[i]}') build_errore 15", 1),
         (Tra('if [ "${FNX_SOLO_SIM:-0}" = 1 ]', '  dice "build_inizio|'), 'if true; then\n', 1),
         ('# 6. rapporti sui DCP', '# 5. rapporti sui DCP', 1),
         ("# la riga Slack dei 10 percorsi",
@@ -117,7 +120,12 @@ CAMBI = {
          '  if {[lsearch $args -hierarchical] >= 0} { set fd [open [lindex $args end] w]; set r {fnx_cl_f2 WRAPPER/CL u_fnx u_m u_anello u_m4}\n'
          '    for {set k 0} {$k < 64} {incr k} { lappend r "g_core\\[$k\\].u_core" u_alu u_rf cp0 "g_core\\[$k\\].u_nodo" }; lappend r u_consegna u_passo u_raccolta\n'
          '    foreach n $r { puts $fd "|         $n |  mod |  1271 |" }; close $fd; return }', 1),
-        (Tra('proc get_timing_paths {args}', 'proc get_clocks {args}'), '''proc get_cells {args} { set r {}
+        ('echo "CRITICAL WARNING: [Constraints 18-1056] finto" > $LOGF',
+         '{ for k in $(seq 20); do echo "CRITICAL WARNING: [Constraints 18-1056] finto"; done; echo "CRITICAL WARNING: [Route 35-7] finto"; } > $LOGF', 1),
+        (Tra('proc get_timing_paths {args}', 'proc get_clocks {args}'), '''proc report_route_status {args} {
+  if {[set i [lsearch $args -file]] >= 0} { set fd [open [lindex $args $i+1] w]; puts $fd "  # of routable nets... : 9 :"; close $fd; return }
+  return [expr {[lindex $args end] eq "ROUTED_FULLY"}] }
+proc get_cells {args} { set r {}
   foreach n {u_passo/t_reg u_raccolta/riga_reg g_core\\[0\\].u_core/cas_q_reg g_core\\[0\\].u_core/st_val_reg\\[2\\]} { lappend r WRAPPER/CL/u_fnx/u_m/u_m4/$n }; return $r }
 proc get_timing_paths {args} { return s1 }
 ''', 1),
@@ -136,7 +144,8 @@ proc get_timing_paths {args} { return s1 }
          '  ha passa "FNX|percorso_da|clk_main_a0|u_m/nodo_3/r_q_reg/C"; ha',
          '  ha passa "FNX|percorso|solo_v4 -> raccolta|slack_ns=-0.250|richiesto_ns=4.000|mhz=235.3|livelli=12|dati_ns=4.100"\n'
          '  ha passa "FNX|da_a|solo_v4 -> raccolta|u_m/u_m4/u_passo/t_reg/C -> u_m/u_m4/u_raccolta/riga_reg/D"\n'
-         '  ha passa "FNX|pezzi|alu=1 cassetta=1 passo=1 raccolta=1"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|S=235.3|oggi=235.3|scambio=235.3|conto_D4=100.0%|conto_severo=100.0%|errori=0"\n'
+         '  ha passa "FNX|pezzi|alu=1 cassetta=1 passo=1 raccolta=1"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|S=235.3|oggi=235.3|scambio=235.3|conto_D4=100.0%|conto_severo=100.0%|errori=0|post_route: collegato tutto"\n'
+         '  ha passa "FNX|build_errore|CRITICAL WARNING: [Route 35-7] finto"\n'
          '  ha passa "FNX|util_pezzi|| g_core[0].u_core | mod | 1271 |"; non_ha passa "g_core[1].u_core"\n'
          '  [ "$(grep -c "^FNX|util_pezzi|" <<<"$CONS")" = 11 ] && for p in u_rf u_alu u_passo u_raccolta u_consegna u_anello; do ha passa "FNX|util_pezzi|| $p |"; done || { echo "ERRATO (passa): righe util_pezzi"; ok=0; okc=0; }\n  ha', 1),
         ('"|sim=PASS|build=codice_0|"; righe_giuste passa', '"min|build=codice_0|"; righe_giuste passa', 1),

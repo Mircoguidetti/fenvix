@@ -133,7 +133,7 @@ if true; then
   FATTI=$(for s in post_synth post_link post_opt post_place post_phys_opt post_route post_route.VIOLATED; do [ -f $K/fnx_cl_f2.fnx.$s.dcp ] && printf '%s ' $s; done)
   B=codice_$rc; [ $rc = 124 ] || [ $rc = 137 ] && B=tempo_scaduto
   dice "build|$B|$(minuti)min|dcp: ${FATTI:-nessuno}"
-  copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $CL/build/scripts/fnx.vivado.log 2>/dev/null) build_errore 15
+  copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $CL/build/scripts/fnx.vivado.log 2>/dev/null | awk '/^ERROR|\[(Route|Place) /{print; next} {r[n++] = $0} END {for (i = 0; i < n; i++) print r[i]}') build_errore 15
   [ $rc = 0 ] || copia <(tail -n 15 $D/build.log) build_uscita 15
 fi
 

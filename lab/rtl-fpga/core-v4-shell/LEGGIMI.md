@@ -26,7 +26,7 @@ Prima `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054). Yosys 0.72 
 | `FNX_KIT_BASE=<kit> bash aws/test_macchina.sh` | la macchina, con il kit vero e Vivado finto | 5 min |
 | `python3 regola.py --prova` | la regola | 1 s |
 | `python3 equivalenze.py` | la logica riscritta ad albero nel core è uguale a prima, per tutti gli ingressi | 5 s |
-| `python3 stima_yosys.py` | area, e percorso peggiore di ogni pezzo (`tempi_yosys.py`) | 6 min |
+| `python3 stima_yosys.py` | area, e percorso peggiore di ogni pezzo e di ogni classe (`tempi_yosys.py`) | 6 min |
 
 ## Dopo la corsa
-La riga `FNX|regola|finale|…` dà S, oggi e scambio. `python3 regola.py S oggi scambio [P10]` dice cosa fare; P10 è il clock del percorso peggiore della corsa del core di oggi (`FNX|percorso|clk_main_a0|…|fmax_mhz=…`), di qualunque pezzo sia.
+La riga `FNX|regola|finale|…` dà S, oggi e scambio. Vale solo se finisce con "collegato tutto"; se `errori=` non è 0, prima si leggono le righe `FNX|rapporti_errore`. `python3 regola.py S oggi scambio [P10]` dice cosa fare; P10 è il clock del percorso peggiore della corsa del core di oggi (`FNX|percorso|clk_main_a0|…|fmax_mhz=…`), di qualunque pezzo sia.

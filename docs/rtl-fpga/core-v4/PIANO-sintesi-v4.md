@@ -32,12 +32,15 @@ quello che ha solo la v4 e quello che la B avrebbe uguale. La regola che ne tira
   con il numero che portano. Quel numero lo sceglie chi carica: le prove ci scrivono il numero locale del lotto (il caricatore di oggi ci mette quello globale, e il credito andrebbe a un altro lotto). I crediti delle righe per l'host
   passano prima; gli altri aspettano nella loro fila.
   Tre registri nella zona 6 della macchina: freno (cicli fra una riga e l'altra, per riempire la fila nelle prove), righe passate, righe per l'host. È logica solo della prova.
-- **Due parametri diversi da quelli di partenza:** DT = 2 e DP = 3 (erano 1 e 2). Sono i registri fra raccolta e core e fra passo e core: con 64 core sparsi sul chip un registro solo per verso è poco. Costano al più 5 cicli
-  per Vcycle, solo quando lo scambio decide la durata (su 749-1.401 cicli: meno dello 0,7 %), e le prove del core coprono già DT 1-3 e DP 1-12. *Deciso da Claude, da rivedere.*
-  Un registro in più serve solo se resta un registro: la sintesi ne può trasformare alcuni in una memoria a scorrimento (`SRL16E`), che sta in un punto solo. `r_via`, `r_fine` e `r_j` del passo, `togli` e `testa` della raccolta
-  hanno `shreg_extract = "no"`, l'attributo che AMD dà per questo caso (UG901, UG1387). Yosys non lo guarda: la conferma la dà la corsa.
+- **Due parametri diversi da quelli di partenza:** DT = 2 e DP = 3 (erano 1 e 2). Sono i registri fra raccolta o consegna e core, e fra passo e core: con 64 core sparsi sul chip un registro solo per verso è poco. Con la decisione
+  in due cicli della consegna (sotto) costano al più 13 cicli per Vcycle con 7 lotti in arrivo (STIMATO), solo quando lo scambio decide la durata: su 749-1.401 cicli al più l'1,8 %. La decisione da sola, con le quantità di Rocket, ne costa 1
+  (788 contro 787, MISURATO con `scambio_a2.py`). E le prove del core coprono DT 1-12 e DP 1-12. *Deciso da Claude, da rivedere.*
+  Un registro in più serve solo se resta un registro: la sintesi ne può trasformare alcuni in una memoria a scorrimento (`SRL16E`), che sta in un punto solo. `r_via`, `r_fine` e `r_j` del passo, `togli`, `testa` e `passo` della raccolta, le scritture della
+  consegna hanno `shreg_extract = "no"`, l'attributo che AMD dà per questo caso (UG901, UG1387). Yosys non lo guarda: la conferma la dà la corsa.
 - **Due catene di logica del core v4 accorciate prima di pagare** (trovate in revisione con Yosys: 28 e 21 livelli, contro i 7 della ALU): la scelta del lotto nella consegna è ad albero, la parola di un core nella raccolta si prende
-  con un indice. Fanno quello che facevano prima: dimostrato per tutti gli ingressi (`equivalenze.py`) e con le prove del core (`prove4.py --veloce`: 292 casi, 0 errori).
+  con un indice. Fanno quello che facevano prima: dimostrato per tutti gli ingressi (`equivalenze.py`) e con le prove del core (`prove4.py`).
+- **Due cambi al tempo della consegna, prima di pagare** (terzo giro di revisione): fra lei e le cassette dei 64 core c'era un registro solo, ora DT; e la decisione su un lotto (13 livelli) ora prende due cicli. I valori non cambiano; un
+  lotto in arrivo costa un ciclo in più (`PROGETTO-core-v4.md` §2.4). Due prove nuove cercano i cicli precisi in cui la decisione potrebbe sbagliare (`prove4.py attimi`), e i guasti messi apposta lì sono presi.
 
 ## 3. Prove gratis
 1. **La CL v4 fa girare un programma vero**, con la shell finta di P9 e le letture e scritture dell'host in C di P9 (da fuori); avvio e attesa sono nuovi, perché nella v4 l'avvio porta il numero di corsa e una corsa fa N Vcycle.
@@ -71,7 +74,7 @@ I conti di ogni prova si rileggono lanciandola; nessuno è copiato qui.
 Un percorso va da un registro (o memoria) a un altro. Ogni registro sta in un pezzo, riconosciuto dal nome. Dai due pezzi viene la classe del percorso, nell'ordine:
 1. **prova:** parte o arriva nell'anello. Non esisterà in nessuna strada: si stampa e non conta.
 2. **host:** parte dal ponte, o arriva nel ponte o nelle risposte all'host. È uguale in tutte le strade e si corregge uguale (un registro in più, a motore fermo): si stampa e non conta per la scelta.
-3. **solo v4:** parte da passo, cassetta o coda, o arriva in stato, passo, emissione, cassetta o coda. Anche tutto quello che i nomi non riconoscono.
+3. **solo v4:** parte da passo, cassetta o coda, o arriva in stato, passo, emissione, cassetta o coda; e da emissione a errori, che nella v4 ha qualche condizione in più. Anche tutto quello che i nomi non riconoscono.
 4. **oggi:** parte e arriva in pezzi che ci sono uguali nel core di oggi: stato, emissione (solo come partenza), banco, ALU, stadi, memoria, rete, errori. Anche il segnale di inizio periodo, da stato a emissione, che è scritto uguale.
 5. **scambio:** il resto, cioè raccolta e consegna: anche la strada B le avrebbe.
 
@@ -92,8 +95,12 @@ Nel dubbio un percorso conta "solo v4", cioè contro la v4: per esempio la B avr
   perché tutto il resto va almeno così. È un minimo, quindi può solo rendere il conto più severo.
 - **Conto di D4:** min(S, C) / C. **Conto severo:** S / O. Il severo non è mai più facile di quello di D4.
 - Tutti e due almeno 95 %: v4. Tutti e due sotto: si corregge il pezzo peggiore una volta, poi B.
-- **Solo il severo sotto: incerto.** Vuol dire che raccolta o consegna vanno più piano del core di oggi e nascondono la differenza. Esempio: S 125, scambio 120, oggi 240: il conto di D4 dà 100 %, quello severo 52 %. Allora il
-  tentativo di D4 si usa per correggere quel pezzo e rifare la sintesi, e si guarda di nuovo. Il conto lo fa `core-v4-shell/regola.py`.
+- **Solo il severo sotto: incerto.** Con la regola scritta in D4 sarebbe v4: il severo l'ho aggiunto io, e in questo caso decide Mirco con i numeri davanti. Le cause possibili sono due, anche insieme, e `regola.py` dice quale:
+  - *raccolta o consegna vanno più piano del core di oggi* e nascondono la differenza. Esempio: S 125, scambio 120, oggi 240: il conto di D4 dà 100 %, quello severo 52 %. Il tentativo di D4 si usa per correggere quel pezzo;
+  - *i pezzi del core di oggi vanno più piano dentro la v4 che da soli in P10.* Esempio: S 190, oggi 195, scambio 250, P10 240: 97 % e 79 %. Raccolta e consegna non c'entrano: si guarda perché (fili lunghi, posto) prima di decidere.
+- **"Sotto" per un percorso dalla consegna alle cassette, o dal passo alla consegna:** conta contro la v4, ma anche la B ne avrebbe uno simile. `regola.py` lo ricorda: lì la correzione si fa comunque.
+- **I numeri valgono solo se il circuito è collegato tutto.** Se la corsa si ferma prima, o l'instradamento non riesce, i ritardi dei fili sono stime: la riga della regola finisce con "collegato tutto" o con "NON COLLEGATO TUTTO, numeri solo
+  indicativi" (`report_route_status`, UG835). In quel caso "non ci sta" è una delle risposte di D4, non un clock.
 
 - **Due strade nella stessa corsa, che si controllano:** prima i 20.000 arrivi peggiori, messi in classe uno per uno (danno già S, "oggi" e "scambio", se poi il tempo finisce); poi il peggiore di ogni pezzo. Vale sempre il più lento.
 - **Limite dichiarato:** Vivado lavora prima sui percorsi peggiori; quando uno resta fuori, gli altri possono non essere tirati al massimo. I numeri dei pezzi sono quindi minimi, non il meglio possibile. Se P10 non c'è, un pezzo di oggi
@@ -115,10 +122,20 @@ Ogni pezzo da solo, con le sue porte libere (così niente viene tolto): core, ra
 (`read_slang`), perché il numero di P10 viene da un altro. Yosys non è Vivado: serve a sapere se ci sta, prima di spendere.
 
 **Risultato** (`core-v4-shell/risultati/stima-yosys.txt`, MISURATO con Yosys, per Vivado STIMATO): **ci sta.** 8 × 8 core vogliono 1.429,5 BRAM36, l'85,1 % delle 1.680 libere con la shell (STIMATO, D4), e circa 143.000 LUT, l'11 % del
-chip. Controllo: la CL 2 × 2 intera ha 169,5 BRAM36, la somma dei pezzi 169,5; di LUT 677 in più, il ponte e i registri. Il core di oggi vuole 1.280 BRAM36 (76 %) e 342.000 LUT. **Soglia: 90 %.** Sopra, prima dei comandi, coda e cassetta passano nelle LUT (64 BRAM in meno, circa 250 LUT in più per core), come servirà comunque per lr10.
+chip. Controllo: la CL 2 × 2 intera ha 169,5 BRAM36, la somma dei pezzi 169,5; di LUT 494 in più, il ponte e i registri. Il core di oggi vuole 1.280 BRAM36 (76 %) e 342.000 LUT. **Soglia: 90 %.** Sopra, prima dei comandi, coda e cassetta passano nelle LUT (64 BRAM in meno, circa 500 LUT in più per core, STIMATO con Yosys), come servirà comunque per lr10.
 
-**Percorsi troppo lunghi, visti prima di pagare.** Dalla stessa rete di Yosys si stima il percorso peggiore di ogni pezzo (`tempi_yosys.py`, numeri STIMATI, buoni solo per confrontare i pezzi fra loro). Il metro è il core di oggi, dove il
-peggiore è la ALU: un pezzo più lento del 10 % va accorciato prima della corsa. Oggi nessuno lo è: il peggiore è la consegna, il 4 % più lenta. Restano fuori i fili lunghi, che sono proprio quello che dice Vivado.
+**Percorsi troppo lunghi, visti prima di pagare.** Dalla stessa rete di Yosys si stima il percorso peggiore di ogni pezzo, e di ogni classe della regola nella CL 2 × 2 (`tempi_yosys.py`). Sono numeri STIMATI, buoni solo per confrontare i
+pezzi fra loro. Quanto costa un filo a ogni salto lo sa solo Vivado: si prova con 0,2, 0,3 e 0,4 ns. Il metro è il core di oggi con lo stesso filo, dove il peggiore è la ALU.
+
+| Volte il core di oggi, con filo | 0,2 ns | 0,3 ns | 0,4 ns | Limite |
+| --- | --- | --- | --- | --- |
+| solo v4 (passo) | 0,85 | 0,92 | 0,98 | 1,05 (il 95 % della regola) |
+| scambio (raccolta) | 0,91 | 0,99 | 1,05 | 1,10 |
+| passo 8 × 8, da solo | 0,90 | 0,98 | 1,05 | 1,10 |
+| consegna 8 × 8, da sola | 0,77 | 0,89 | 0,98 | 1,10 |
+
+Niente è oltre il limite, ma con i fili lunghi il margine finisce: passo e raccolta hanno più livelli della ALU (10-11 contro 7), quindi un chip affollato pesa di più su di loro. È quello che la corsa deve dire. Il percorso dall'host alle
+tabelle arriva a 1,21 con 0,4 ns: non conta per la scelta (§4) e si corregge con un registro.
 
 ## 7. Stima (senior) e piano B
 | Lavoro | Giorni | Perché |
@@ -144,3 +161,4 @@ Ogni giro: skill gstack completa più un revisore esterno nuovo (un'altra istanz
 | --- | --- | --- | --- | --- |
 | 1 | questo piano | 0/1/3/4 | 0/1/3/1 | NON PULITO. I due alti sono lo stesso punto: con anello e porta dell'host fra i "comuni" la regola poteva dare 100 % per costruzione. Corretto in §4, con gli altri |
 | 2 | piano e codice, `cc6515b2` | `plan-eng-review` 0/2/2/0; `review` completa 0/0/3/2 | 0/1/0/2 | NON PULITO. Alti: (1) O mancante o preso dalla porta dell'host cambiava la risposta; (2) due catene di 28 e 21 livelli in consegna e raccolta. Corretti in §2 e §4. Medi: inizio del periodo contato "solo v4", righe dell'area tagliate, raccolte di Vivado oltre 500 oggetti, `-quiet` che nasconde gli errori, fila dei crediti mai piena nelle prove. Corretti tutti, con i bassi |
+| 3 | piano e codice, `0a96ded8` | `plan-eng-review` 0/0/3/1; `review` completa 0/0/1/2 | 0/0/2/1 | PULITO per tutti e tre, ma con medi: per la regola si corregge e si rifà. Medi: il consiglio di "incerto" nominava il pezzo sbagliato; numeri di un circuito non collegato presi per buoni; un registro solo dalla consegna ai 64 core; margine dei percorsi visto con un filo solo. Corretti tutti, con i bassi. Il core è cambiato (tempo della consegna): rifatte tutte le sue prove |

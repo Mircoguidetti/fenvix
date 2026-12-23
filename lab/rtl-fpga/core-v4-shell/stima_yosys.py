@@ -12,12 +12,15 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 
-import tempi_yosys
-
 QUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(QUI, 'aws'))
+import prova_rapporti  # noqa: E402
+import tempi_yosys  # noqa: E402
+
 RADICE = os.path.normpath(os.path.join(QUI, '..', '..', '..'))
 YOSYS = os.environ.get('FNX_YOSYS', '/home/claude/strumenti/venv-yosys/bin/yowasp-yosys')
 V4 = [x.strip() for x in open(os.path.join(QUI, 'sorgenti.txt')) if x.strip() and x[0] != '#']
@@ -25,18 +28,19 @@ OGGI = ['lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v', 'lab/
 VOCI = ('LUT', 'LUTRAM', 'SRL', 'FF', 'BRAM36', 'DSP')
 LUT_CHIP, BRAM_CHIP, BRAM_LIBERE = 1303680, 2016, 1680     # BRAM libere con la shell: CONFRONTO-D4.md; per le LUT si suppone la stessa parte (STIMATO)
 SOGLIA = 0.90
-TROPPO = 1.10                                              # un pezzo può essere più lento del core di oggi al più del 10 %
+# quanto può essere più lento del core di oggi, con ogni filo: quello che ha solo la v4 deve stare nel 95 % della regola; gli altri nel 10 %
+TROPPO = {'solo_v4': 1 / 0.95, 'scambio': 1.10}
 # etichetta: (file, modulo, parametri, volte nella CL 8 x 8, volte nella CL 2 x 2)
 PEZZI = {
     'core v4': (V4, 'fnx4_core', '', 64, 4),
     'nodo': (V4, 'fnx_nodo', '-GNX=8', 64, 4),
     'passo 8 x 8': (V4, 'fnx4_passo', '-GDP=3 -GHMAX=14', 1, 0),
     'raccolta 8 x 8': (V4, 'fnx4_raccolta', '-GN=64 -GDT=2', 1, 0),
-    'consegna 8 x 8': (V4, 'fnx4_consegna', '-GN=64', 1, 0),
+    'consegna 8 x 8': (V4, 'fnx4_consegna', '-GN=64 -GDT=2', 1, 0),
     'anello': (V4, 'fnx4_anello', '', 1, 1),
     'passo 2 x 2': (V4, 'fnx4_passo', '-GDP=3 -GHMAX=2', 0, 1),
     'raccolta 2 x 2': (V4, 'fnx4_raccolta', '-GN=4 -GDT=2', 0, 1),
-    'consegna 2 x 2': (V4, 'fnx4_consegna', '-GN=4', 0, 1),
+    'consegna 2 x 2': (V4, 'fnx4_consegna', '-GN=4 -GDT=2', 0, 1),
     'CL intera 2 x 2': (V4, 'fnx_cl', '-GNX=2 -GNY=2', 0, 0),
     'core di oggi': (OGGI, 'fnx_core', '', 0, 0),
 }
@@ -57,7 +61,14 @@ def pezzo(nome):
         # due processi: in uno solo, dopo read_slang, la sintesi a volte finisce prima di scrivere il conto
         yosys(cart, f'read_slang --threads 1 --top {modulo} {par} {" ".join(os.path.basename(f) for f in file)}; write_rtlil a.il')
         yosys(cart, f'read_rtlil a.il; synth_xilinx -flatten -family xcup -top {modulo}; tee -q -o b.stat stat; write_json b.json')
-        tempi = tempi_yosys.peggiore(os.path.join(cart, 'b.json'), modulo)
+        r = tempi_yosys.rete(os.path.join(cart, 'b.json'), modulo)
+        tempi = [tempi_yosys.peggiori(r, filo).get('') for filo in tempi_yosys.FILI]
+        if modulo == 'fnx_cl':                                  # la CL intera: il peggiore di ogni classe della regola
+            p = prova_rapporti
+            dove = tempi_yosys.pezzo_di(r, [(n.removeprefix(p.PREF), m, s) for n, m, s in p.registri()], p.atteso, p.TABELLA)
+            tempi += [tempi_yosys.peggiori(r, filo, dove, p.classe) for filo in tempi_yosys.FILI]
+            ignoti = sum(x == 'altro' for x in dove.visti.values())
+            assert ignoti < len(dove.visti) / 100, f'{ignoti} registri di {len(dove.visti)} senza pezzo'
         c = {b: int(a) for a, b in re.findall(r'^ +(\d+) +([A-Z][A-Z0-9_]+)$', open(os.path.join(cart, 'b.stat')).read(), re.M)}
     finally:
         shutil.rmtree(cart, ignore_errors=True)
@@ -97,18 +108,26 @@ if __name__ == '__main__':
     righe += ['', f'8 x 8: {lut:.0f} LUT in tutto ({100 * lut / LUT_CHIP:.1f} % del chip, {100 * lut / lut_libere:.1f} % di quelle libere, se la shell tiene delle LUT la stessa parte che delle BRAM)',
               f'8 x 8: {bram:g} BRAM36, {100 * bram / BRAM_LIBERE:.1f} % delle {BRAM_LIBERE} libere (soglia {100 * SOGLIA:.0f} %): {"ci sta" if bram <= SOGLIA * BRAM_LIBERE else "SOPRA LA SOGLIA"}',
               f'core di oggi, 64: {64 * (oggi["LUT"] + oggi["LUTRAM"] + oggi["SRL"])} LUT, {64 * oggi["BRAM36"]:g} BRAM36, senza nodi, ponte e macchina']
-    metro = ris['core di oggi'][2][0]
-    righe += ['', f'# Percorso peggiore dentro ogni pezzo, STIMATO dalla rete di Yosys (tempi_yosys.py); il metro è il core di oggi. Soglia {TROPPO:g} volte',
-              f'{"pezzo":18s}{"ns":>6s}{"livelli":>9s}{"volte":>7s}  da -> a']
+    fili = tempi_yosys.FILI
+    metro = [x[0] for x in ris['core di oggi'][2]]
+    volte = lambda t: ''.join(f'{x[0]:6.2f}{x[0] / m:6.2f}' for x, m in zip(t, metro))
+    capo = ''.join(f'{f"ns({f:g})":>6s}{"volte":>6s}' for f in fili)
     lente = []
+
+    def riga_tempi(nome, t, limite):
+        lente.extend([nome] * (max(x[0] / m for x, m in zip(t, metro)) > limite))
+        return f'{nome:18s}{volte(t)}{t[0][1]:9d}  {t[0][2]} -> {t[0][3]}'
+    righe += ['', '# Percorso peggiore, STIMATO dalla rete di Yosys (tempi_yosys.py) con tre valori del filo a ogni salto (0,2 0,3 0,4 ns: quello vero lo',
+              '# sa solo Vivado). "volte": rispetto al core di oggi con lo stesso filo. Livelli e percorso sono quelli con il primo filo.',
+              f'# Limiti: {TROPPO["scambio"]:.2f} volte; {TROPPO["solo_v4"]:.2f} per quello che ha solo la v4. host e prova non contano (piano §4).',
+              f'{"pezzo da solo":18s}{capo}  livelli  da -> a']
     for n in PEZZI:
-        if not ris[n][2]:
-            righe.append(f'{n:18s}  tutti i percorsi entrano da un altro pezzo: vedi la CL intera')
-            continue
-        ns, liv, da, a = ris[n][2]
-        righe.append(f'{n:18s}{ns:6.2f}{liv:9d}{ns / metro:7.2f}  {da} -> {a}')
-        lente += [n] * (ns > TROPPO * metro)
-    righe += [f'TROPPO LENTI: {", ".join(lente)}' if lente else 'nessun pezzo oltre la soglia']
+        righe.append(riga_tempi(n, ris[n][2][:3], 99 if 'intera' in n else TROPPO['scambio']) if ris[n][2][0] else
+                     f'{n:18s}  tutti i percorsi entrano da un altro pezzo: vedi la CL intera')
+    righe += ['', f'{"classe, CL 2 x 2":18s}{capo}  livelli  da -> a']
+    for c in ('solo_v4', 'scambio', 'oggi', 'host', 'prova'):
+        righe.append(riga_tempi(c, [x[c] for x in ris['CL intera 2 x 2'][2][3:]], TROPPO.get(c, 99)))
+    righe += [f'TROPPO LENTI: {", ".join(lente)}' if lente else 'niente oltre i limiti']
     os.makedirs(os.path.join(QUI, 'risultati'), exist_ok=True)
     with open(os.path.join(QUI, 'risultati', 'stima-yosys.txt'), 'w') as f:
         f.write('\n'.join(righe) + '\n')

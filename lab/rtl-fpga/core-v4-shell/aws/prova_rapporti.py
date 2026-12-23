@@ -56,6 +56,8 @@ def classe(da, a):
         return 'host'
     if (da, a) == ('stato', 'emissione'):
         return 'oggi'
+    if (da, a) == ('emissione', 'errori'):
+        return 'solo_v4'
     if da in DA_V4 or a in A_V4:
         return 'solo_v4'
     return 'oggi' if a in COME_OGGI and da in COME_OGGI | {'stato', 'emissione'} else 'scambio'
@@ -124,7 +126,12 @@ proc report_utilization {args} { set fd [open [lindex $args end] w]; puts $fd "|
 proc report_timing_summary {args} { set fd [open [lindex $args end] w]; puts $fd finto; close $fd }
 proc get_cells {args} { global REF
   if {[lsearch $args -quiet] >= 0} { error "get_cells con -quiet: un errore non si vedrebbe" }
-  set r {}; foreach {n ref} $REF { if {[regexp {^(FD|RAM|SRL|URAM)} $ref]} { lappend r $n } }; return $r }
+  set tipi {}; foreach x [split [string map {|| @} [lindex $args [expr {[lsearch $args -filter] + 1}]]] @] { lappend tipi [lindex $x 2] }
+  set r {}; foreach {n ref} $REF { foreach t $tipi { if {[string match $t $ref]} { lappend r $n; break } } }; return $r }
+proc report_route_status {args} { global STRADE
+  if {$STRADE eq "errore"} { error "stato finto non letto" }
+  if {[set i [lsearch $args -file]] >= 0} { set fd [open [lindex $args $i+1] w]; puts $fd "   # of routable nets..................... :      37433 :"; close $fd; return }
+  return [lindex $STRADE [lsearch {ROUTED_FULLY ERRORS_IN_ROUTES} [lindex $args end]]] }
 proc get_property {p o} { global ORD
   if {$p eq "NAME"} { return $o }
   set k [lsearch {STARTPOINT_PIN ENDPOINT_PIN SLACK REQUIREMENT} $p]
@@ -134,6 +141,8 @@ proc get_property {p o} { global ORD
 # ORD: percorsi {piedino_da piedino_a slack richiesto} dal peggiore al migliore
 proc get_timing_paths {args} { global ORD GUASTO TEMPO
   if {[incr ::chiamate] > $TEMPO} { puts "tempo finito"; exit 0 }
+  if {[lsearch $args -hold] >= 0} { if {[lsearch $args -to] >= 0} { error "hold al posto di setup" }; return {} }
+  if {[lsearch $args -setup] < 0} { error "manca -setup" }
   set max [lindex $args [expr {[lsearch $args -max_paths] + 1}]]
   set da {}; set a {}
   if {[set i [lsearch $args -from]] >= 0} { foreach c [lindex $args $i+1] { dict set da $c 1 }; foreach c [lindex $args $i+3] { dict set a $c 1 } }
@@ -149,7 +158,7 @@ proc get_timing_paths {args} { global ORD GUASTO TEMPO
 '''
 
 
-def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='', rotti=(), tempo=99999):
+def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='', rotti=(), tempo=99999, strade='1 0'):
     """rapporti.tcl con quei percorsi: le righe FNX."""
     with tempfile.TemporaryDirectory() as t:
         for d in dcp:
@@ -157,7 +166,7 @@ def corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route'), guasto='
                 f.write('ROTTO' if d in rotti else 'x')
         with open(os.path.join(t, 'avvio.tcl'), 'w') as f:
             graffe = lambda x: '{' + x + '}'
-            f.write(STUB + f'set TEMPO {tempo}\nset GUASTO {graffe(guasto)}\nset REF {{\n' + '\n'.join(f'{graffe(n)} {r}' for n, r in cell.items()) + '\n}\nset ORD {\n'
+            f.write(STUB + f'set TEMPO {tempo}\nset GUASTO {graffe(guasto)}\nset STRADE {graffe(strade)}\nset REF {{\n' + '\n'.join(f'{graffe(n)} {r}' for n, r in cell.items()) + '\n}\nset ORD {\n'
                     + '\n'.join('{' + f'{graffe(a)} {graffe(b)} {s:.3f} 4.000' + '}' for a, b, s in sorted(percorsi, key=lambda x: x[2])) + '\n}\n'
                     + f'set argv [list {t} fnx_cl_f2 fnx {t}/uscita]\nsource {QUI}/rapporti.tcl\n')
         r = subprocess.run([TCLSH, os.path.join(t, 'avvio.tcl')], capture_output=True, text=True)
@@ -173,7 +182,7 @@ def mhz(slack):
     return 1000 / (4 - slack)
 
 
-def controlla(righe, pezzo, percorsi, falliti=()):
+def controlla(righe, pezzo, percorsi, falliti=(), circuito='post_route: collegato tutto'):
     """rifà i conti dai percorsi e li confronta con le righe."""
     r1 = lambda x: f'{x:.1f}'
     peggio = {}
@@ -199,6 +208,7 @@ def controlla(righe, pezzo, percorsi, falliti=()):
     prima = {c: primi.get(c) for c in CONTANO}
     finale = {c: min([primi.get(c, 99)] + [s for (k, *arr), s in peggio.items() if arr and k == c and arr[0] not in falliti]) for c in CONTANO}
     for v, riga in zip((prima, finale), regola):
+        assert riga.endswith('|' + circuito), (circuito, riga)
         if None in v.values():
             assert 'manca la classe' in riga, riga
             continue
@@ -206,7 +216,7 @@ def controlla(righe, pezzo, percorsi, falliti=()):
         c = min(oggi, scambio)
         vuole = f'|S={s:.1f}|oggi={oggi:.1f}|scambio={scambio:.1f}|conto_D4={100 * min(s, c) / c:.1f}%|conto_severo={100 * s / oggi:.1f}%|'
         assert vuole in riga, (vuole, riga)
-    return regola[1]
+    return regola[1].removesuffix('|' + circuito)
 
 
 def main():
@@ -252,7 +262,13 @@ def main():
     # 3. i casi storti (con l'ultimo disegno)
     righe = corri(cell, percorsi, dcp=('post_synth', 'post_opt', 'post_route.VIOLATED', 'post_place'), rotti=('post_route.VIOLATED',))
     assert 'FNX|tempi|post_place' in righe and any('non_aperto|post_route.VIOLATED' in x for x in righe)
-    controlla(righe, pezzo, percorsi)
+    controlla(righe, pezzo, percorsi, circuito='post_place: collegato tutto')
+    # circuito non collegato, con errori, o stato che non si legge: la riga della regola lo dice
+    for strade, detto in (('0 0', 'NON COLLEGATO TUTTO, numeri solo indicativi'), ('1 1', 'NON COLLEGATO TUTTO, numeri solo indicativi'),
+                          ('? ?', 'INSTRADAMENTO NON LETTO, guardare le righe FNX|instradamento'), ('errore', 'INSTRADAMENTO NON LETTO, guardare le righe FNX|instradamento')):
+        righe = corri(cell, percorsi, strade=strade)
+        controlla(righe, pezzo, percorsi, circuito='post_route: ' + detto)
+        assert strade == 'errore' or 'FNX|instradamento|# of routable nets : 37433 :' in righe, righe[:8]
     righe = corri(cell, percorsi, dcp=())
     assert any('nessun DCP' in x for x in righe) and not any('regola' in x for x in righe)
     # una ricerca che fallisce: si vede nel conto degli errori, e resta quello che dicono i 20.000 arrivi
@@ -262,7 +278,7 @@ def main():
     assert controlla(righe, pezzo, percorsi, falliti=('consegna',)).endswith('errori=2')
     # registro sconosciuto: conta come solo v4 e si dice il nome
     n = PREF + 'u_m/u_m4/u_nuovo/x_reg[0]'
-    p2, per2 = {**pezzo, n: 'altro'}, percorsi + [(per['banco'][0] + '/C', n + '/D', -9.0)]
+    p2, per2 = {**pezzo, n: 'altro'}, percorsi + [(per['banco'][0] + '/C', n + '/D', -9.0), (n + '/C', per['banco'][1] + '/D', -8.5)]
     righe = corri({**cell, n: 'FDRE'}, per2)
     assert 'FNX|non_riconosciuto|u_m/u_m4/u_nuovo/x_reg[0]' in righe
     controlla(righe, p2, per2)
@@ -278,7 +294,7 @@ def main():
     # manca una classe
     righe = corri(cell, [x for x in percorsi if classe(pezzo[x[0][:-2]], pezzo[x[1][:-2]]) != 'scambio'])
     assert any('manca la classe scambio' in x for x in righe)
-    print('casi storti: DCP rotto e mancante, ricerca fallita, registro sconosciuto, partenza da un DSP, tempo finito, classe vuota: tutti detti nelle righe')
+    print('casi storti: circuito non collegato, DCP rotto e mancante, ricerca fallita, registro sconosciuto, partenza da un DSP, tempo finito, classe vuota: tutti detti nelle righe')
 
 
 if __name__ == '__main__':

@@ -6,7 +6,7 @@
 // il conto dei cicli emessi L + DP cicli fa (`atterra`), nessun segnale torna dai core. Non si ferma per altri motivi: il
 // posto nella memoria di uscita (Q copie per lotto) lo garantisce il credito.
 // Fra la raccolta e le code dei core ci sono DT registri all'andata (`x_togli`) e DT al ritorno (`x_testa`): la sintesi può
-// spandere i due segnali su tutto il chip. La tabella non cambia; il caricatore aggiunge DT al conto delle code, 2 DT allo scambio.
+// spandere i due segnali su tutto il chip. La tabella non cambia; il caricatore aggiunge DT al conto delle code, 2 DT allo scambio (altri DT li aggiunge la consegna).
 module fnx4_raccolta #(
   parameter int N = 9, parameter int CN = 8, parameter int DT = 1, parameter int NLOT = 64, parameter int NRAC = 4096, parameter int NRIGHE = 1024
 ) (
@@ -86,8 +86,8 @@ module fnx4_raccolta #(
     logic [31:0]      k;
     logic [18*CN-1:0] corsie;                // {parola [17:13], toglie [12], core [11:1], v [0]}
   } passo_t;
-  // `togli` e `testa` viaggiano sul chip: registri veri, non una memoria a scorrimento (SRL)
-  passo_t       passo [1:2*DT];
+  // registri veri, non una memoria a scorrimento (SRL): `togli` e `testa` viaggiano sul chip, e da `passo` parte la scelta fra i core
+  (* shreg_extract = "no" *) passo_t       passo [1:2*DT];
   (* shreg_extract = "no" *) logic [N-1:0] togli [1:DT];
   (* shreg_extract = "no" *) logic [15:0]  testa [1:DT][N];
   logic         in_viaggio;

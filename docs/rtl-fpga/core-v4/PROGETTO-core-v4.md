@@ -96,6 +96,9 @@ Ogni lotto in arrivo ha Q posti nella memoria di arrivo: il credito garantisce c
 arrivo non dice mai "aspetta". È la forma "una coda per ogni lotto" di ISA §5.1. A ogni giro si guarda un lotto, in
 quest'ordine: corsa più nuova di quella della FPGA → aspetta, anche se la FPGA è ferma; corsa vecchia o FPGA ferma → si butta;
 copia ancora in uso → aspetta; se no si scrive nelle cassette e alla fine diventa "pronto". In tutti i casi in cui esce torna un credito.
+**Dal 23/12 (prima della sintesi di prova):** guardare un lotto costa 4 cicli e non 3, perché confronti e decisione stanno in due cicli (se nel mezzo cambia
+lo stato, la corsa o j si guarda di nuovo); e fra la consegna e le cassette ci sono DT registri, come per la raccolta. I valori non cambiano, il contratto neanche;
+cambia il conto dello scambio del caricatore (un ciclo per lotto in arrivo, più DT).
 
 **Punto aperto di ISA §13, chiuso qui:** un core prende al più una parola per passo. L'ordine dei passi della consegna lo sceglie il
 caricatore, non il compilatore: il contratto e il lotto non cambiano. Per la raccolta invece conta l'ordine delle `voci` (§2.1, punto 5).
@@ -127,9 +130,9 @@ va avanti finché un periodo comincia come quello prima; se i passi della raccol
 cresce sempre e il programma si rifiuta.
 
 Non si rifiutano, perché rallentano e basta, un'agenda con più voci dei cicli del periodo e una consegna con più lavoro dei cicli del
-periodo (3 cicli per lotto di stato o di fermata, più i suoi passi, almeno 1): fanno pause di continuo, il caricatore lo dice (`avvisi`) e il conto dello
+periodo (4 cicli per lotto di stato o di fermata, più i suoi passi, almeno 1): fanno pause di continuo, il caricatore lo dice (`avvisi`) e il conto dello
 scambio risponde che nessun X basta. Il caricatore avvisa anche quando la consegna ci sta così, ma non se gli ingressi arrivano a flusso o i lotti
-arrivano in anticipo e si riguardano (altri 3 cicli per lotto). Si dice all'host, senza rifiutare, anche una parola di ingresso che nessuno usa
+arrivano in anticipo e si riguardano (altri 4 cicli per lotto). Si dice all'host, senza rifiutare, anche una parola di ingresso che nessuno usa
 (ISA §8).
 
 Le regole che si vedono solo eseguendo (lotti e copie che non valgono come il registro, cassetta di partenza, valori sopra la larghezza,

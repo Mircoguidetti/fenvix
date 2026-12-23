@@ -125,15 +125,15 @@ GUASTI = {
     'uscita: numero di corsa vivo': (R, "tx_corsa <= ft[LB+HB+32 +: 16]", "tx_corsa <= corsa + 16'd1"),
     'uscita: riga non azzerata': (R, "riga <= ultima_r ? '0 : riga + 1'b1", "riga <= riga + 1'b1"),
     # ------------------------------------------------ consegna
-    'consegna: butta la corsa nuova': (K, "butta = fase == GUARDA && !nuova && vecchia", "butta = fase == GUARDA && (nuova || vecchia)"),
-    'consegna: prende la corsa nuova': (K, "wire nuova = !d_corsa[15] && d_corsa != 0", "wire nuova = 1'b0"),
-    'consegna: prende la corsa vecchia': (K, "vecchia = d_corsa[15] || stato", "vecchia = stato"),
-    'consegna: numero di corsa senza giro': (K, "wire nuova = !d_corsa[15] && d_corsa != 0;\n  wire vecchia = d_corsa[15]", "wire nuova = sc[47:32] > corsa;\n  wire vecchia = sc[47:32] < corsa"),
+    'consegna: butta la corsa nuova': (K, "butta = decide && !nuova && vecchia", "butta = decide && (nuova || vecchia)"),
+    'consegna: prende la corsa nuova': (K, "nuova <= !d_corsa[15] && d_corsa != 0", "nuova <= 1'b0"),
+    'consegna: prende la corsa vecchia': (K, "vecchia = passata || stato", "vecchia = stato"),
+    'consegna: numero di corsa senza giro': (K, "nuova <= !d_corsa[15] && d_corsa != 0;\n    passata <= d_corsa[15];", "nuova <= sc[47:32] > corsa;\n    passata <= sc[47:32] < corsa;"),
     'consegna: prende da ferma': (K, "|| stato == FERMO ||", "||"),
-    'consegna: apre subito': (K, "aperto = d_k[31] || d_k == 0", "aperto = 1'b1 || d_k == 0"),
+    'consegna: apre subito': (K, "aperto <= d_k[31] || d_k == 0", "aperto <= 1'b1 || d_k == 0"),
     'consegna: apre lo stato un periodo prima': (K, "(d_k == 1 && s_tipo != T_STATO)", "(d_k == 1)"),
     'consegna: apre gli ingressi un periodo dopo': (K, "|| (d_k == 1 && s_tipo != T_STATO)", ""),
-    'consegna: k senza giro': (K, "aperto = d_k[31] || d_k == 0 ||", "aperto = sc[31:0] <= j_ap ||"),
+    'consegna: k senza giro': (K, "aperto <= d_k[31] || d_k == 0 ||", "aperto <= sc[31:0] <= j_ap ||"),
     'consegna: copia sbagliata': (K, "c_copia <= sc[0] ^ (s_tipo == T_STATO)", "c_copia <= sc[0]"),
     'consegna: non riguarda chi aspetta (j)': (K, "stato != stato_q || j_ap_su", "stato != stato_q"),
     'consegna: non riguarda chi aspetta (stato, avvio)': (K, "stato != stato_q || j_ap_su", "j_ap_su"),
@@ -141,11 +141,14 @@ GUASTI = {
     'consegna: un passo in meno': (K, "restano <= (s_passi == 0) ? 16'd1 : s_passi", "restano <= (s_passi <= 1) ? 16'd1 : s_passi - 16'd1"),
     'consegna: posto spostato': (K, "e2_posto[i] <= pu[22 + 28*i +: 11]", "e2_posto[i] <= pu[22 + 28*i +: 11] ^ 11'd1"),
     'consegna: riga 0 sempre': (K, "(e1.ferm || e1.vuoto) ? '0 : HB'(pu[9:0])", "'0"),
-    'consegna: fermata del Vcycle sbagliato': (K, "ferm_k0 = e4.copia", "ferm_k0 = ~e4.copia"),
-    'consegna: pronto prima di scrivere': (K, "pronto_v = e4.v && e4.ultimo && !e4.ferm", "pronto_v = e1.v && e1.ultimo && !e1.ferm"),
-    'consegna: ferma a metà dei passi': (K, "&& !e1.v && !e2.v && !e3.v && !e4.v && !entra", ""),
+    'consegna: fermata del Vcycle sbagliato': (K, "ferm_k0 = ef.copia", "ferm_k0 = ~ef.copia"),
+    'consegna: pronto prima di scrivere': (K, "pronto_v = ef.v && ef.ultimo && !ef.ferm", "pronto_v = e1.v && e1.ultimo && !e1.ferm"),
+    'consegna: ferma a metà dei passi': (K, "&& !scrive && !entra", ""),
+    'consegna: ferma non guarda i registri verso i core': (K, "scrive |= e4[d].v", "scrive |= 1'b0"),
+    'consegna: decide coi confronti di prima (j)': (K, "stato != stato_q || j_su_q;", "stato != stato_q;"),
+    'consegna: decide coi confronti di prima (stato, corsa)': (K, "cambiato = stato != stato_q || j_su_q;", "cambiato = j_su_q;"),
     'consegna: copie oltre Q': (K, "wire w_giro = {1'b0, w_copia[i_l]} + 3'd1 == q_max", "wire w_giro = {1'b0, w_copia[i_l]} + 3'd1 > q_max"),
-    'consegna: mai in scolo': (K, "(stato == SCOLO && s_tipo != T_STATO)", "stato == SCOLO"),
+    'consegna: mai in scolo': (K, "(stato == SCOLO && !di_stato)", "stato == SCOLO"),
     'credito mai reso': (K, "cr_v <= cc[LB]", "cr_v <= 1'b0"),
     'credito non reso per chi è buttato': (K, "{2'b0, butta && sl == LB'(i)} + ", ""),
     'credito reso due volte': (K, "{2'b0, butta && sl == LB'(i)} +", "{2'b0, esce && sl == LB'(i)} +"),
@@ -208,6 +211,7 @@ GUASTI = {
 C0, C1, C2, C3 = P.CONF[:4]
 PROVE = [(P.caso_circuito, (s, C0), {}) for s in range(20)] + [(P.caso_denso, (s, C0), {}) for s in range(8)]
 PROVE += [(P.caso_partenza, (s, C0, j, c), {}) for s, (j, c) in enumerate([(7, 65533), (2 ** 32 - 5, 65535), (2 ** 32 - 1, 7)])]
+PROVE += [(P.caso_attimo_j, (0, C0), {}), (P.caso_attimo_avvio, (0, C0), {})]
 PROVE += [(P.caso_ricarica, (s, C0), {}) for s in range(3)] + [(P.caso_comandi, (s, C0), {}) for s in range(2)]
 PROVE += [(P.caso_ingressi, (s, C0, s % 4 == 0), {}) for s in range(16)] + [(P.caso_uscite, (s, C0), {}) for s in range(16)]
 PROVE += [(P.caso_senza_pause, (s, C0), {}) for s in range(6)] + [(P.caso_corto, (0, C0, q), {}) for q in (1, 2, 5)]
@@ -217,6 +221,7 @@ PROVE += [(P.caso_denso, (s, C1), {}) for s in range(16)] + [(P.caso_ingressi, (
 PROVE += [(P.caso_senza_pause, (s, C1), {}) for s in range(6)] + [(P.caso_corto, (1, C1, q), {}) for q in (1, 2, 3, 5)] + [(P.caso_uscite, (s, C1), {}) for s in range(6)]
 PROVE += [(P.caso_errori, (1, C3, q), {}) for q in ('x', 'y', 'arrivi', 'vuota', 'lunga', 'piena', 'secca', 'arrivo')] + [(P.limite_righe, (), {}), (P.limite_tabelle, (), {})]
 PROVE += [(P.caso_denso, (s, C2), {}) for s in range(12)] + [(P.limite_memoria, (32768,), {}), (P.limite_indice, (), {}), (P.caso_denso, (0, P.SENZA), {})]
+PROVE += [(P.caso_attimo_avvio, (3, P.LONTANI), {})] + [(P.caso_ingressi, (s, C0, False), {}) for s in range(16, 40)]
 
 
 def sorgente(nome):
