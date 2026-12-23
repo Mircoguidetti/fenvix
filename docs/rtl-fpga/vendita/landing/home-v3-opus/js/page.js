@@ -14,7 +14,7 @@ const clock = window.fenvixClock = { off: false, lost: 0, at: 0, now() { return 
 $('pause').addEventListener('click', e => {
   const off = clock.toggle();
   if (off) gsap.globalTimeline.pause(); else gsap.globalTimeline.resume();
-  e.currentTarget.setAttribute('aria-pressed', off); e.currentTarget.textContent = off ? 'Resume motion' : 'Pause motion';
+  e.currentTarget.textContent = off ? 'Resume motion' : 'Pause motion';
 });
 
 /* ---------- navigation ---------- */
@@ -37,7 +37,8 @@ dd.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return
 dd.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') shut = setTimeout(() => setDD(false), 160); });
 $('links').addEventListener('click', e => { if (e.target.closest('a')) { setDD(false); setMenu(false); } });
 document.addEventListener('click', e => { if (!dd.contains(e.target)) setDD(false); if (!nav.contains(e.target)) setMenu(false); });
-dd.addEventListener('focusout', e => { if (!dd.contains(e.relatedTarget)) setDD(false); });
+nav.addEventListener('focusout', e => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) setMenu(false); });
+dd.addEventListener('focusout', e => { if (e.relatedTarget && !dd.contains(e.relatedTarget)) setDD(false); });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (dd.contains(document.activeElement)) ddb.focus();
@@ -98,9 +99,9 @@ let held = null;
 hours.addEventListener('pointerdown', () => { held = hours.value; });
 hours.addEventListener('pointercancel', () => { if (held !== null && held !== hours.value) { hours.value = held; hours.dispatchEvent(new Event('input')); } held = null; });
 hours.addEventListener('input', () => { dayTween?.kill(); day.classList.remove('playing'); drawDay(); });
-$('again').addEventListener('click', playDay);
+$('again').addEventListener('click', () => { if (clock.off) $('pause').click(); playDay(); });
 drawDay();
-if (motion) onView(day, (v, io) => { if (v) { io.disconnect(); playDay(); } }, { rootMargin: '0px 0px -8% 0px' });
+if (motion) onView(day, (v, io) => { if (v && !clock.off) { io.disconnect(); playDay(); } }, { rootMargin: '0px 0px -8% 0px' });
 
 /* ---------- the same waveform twice, under a line you can drag ---------- */
 // PicoRV32 running the counter loop of its own testbench_ez.v, traced with Verilator 5.020 (see README)
@@ -128,15 +129,15 @@ function drawWaves() {
   });
   for (const id of ['wv', 'wf']) { $(id).setAttribute('viewBox', `0 0 ${w} 388`); $(id).innerHTML = s; }
 }
-let sway, touched = false, drag = null;
+let sway, touched = false, drag = null, was = 50;
 const setWipe = v => { const edge = 28 / plot.clientWidth * 100; plot.style.setProperty('--w', clamp(v, edge, 100 - edge) + '%'); };
 const take = () => { touched = true; sway?.kill(); };
 wipe.addEventListener('input', () => { take(); setWipe(+wipe.value); });
 // the whole plot is the handle; the range input stays for the keyboard and screen readers
 const dragTo = e => { const r = plot.getBoundingClientRect(); wipe.value = (e.clientX - r.left) / r.width * 100; setWipe(+wipe.value); };
-plot.addEventListener('pointerdown', e => { if (e.button) return; take(); drag = e.pointerId; plot.setPointerCapture(drag); if (e.pointerType === 'mouse') dragTo(e); });
+plot.addEventListener('pointerdown', e => { if (e.button) return; take(); was = wipe.value; drag = e.pointerId; plot.setPointerCapture(drag); if (e.pointerType === 'mouse') dragTo(e); });
 plot.addEventListener('pointermove', e => { if (e.pointerId === drag) dragTo(e); });
-for (const t of ['pointerup', 'pointercancel']) plot.addEventListener(t, () => { drag = null; });
+for (const t of ['pointerup', 'pointercancel']) plot.addEventListener(t, e => { if (e.pointerId !== drag) return; drag = null; if (t === 'pointercancel') { wipe.value = was; setWipe(+was); } });
 addEventListener('pageshow', () => { if ($('hoursOut').textContent !== hours.value + ' h') drawDay(); if (!sway?.isActive()) setWipe(+wipe.value); });
 const roW = new ResizeObserver(drawWaves); roW.observe(plot);
 if (motion) onView(plot, (v, io) => {
@@ -153,9 +154,12 @@ $('tests').insertAdjacentHTML('beforeend', TESTS.map(([n, m]) => `<div><span cla
 if (motion) {
   const run = $('run'), rings = run.querySelectorAll('.ring .a'), ticks = run.querySelectorAll('.ring path'), t2 = run.querySelectorAll('.t2');
   const add = $('add'), del = $('del'), foot = $('rft'), footI = run.querySelector('.rf .i');
-  const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 4.5 });
+  const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 4.5, onUpdate: () => {
+    const n = TESTS.filter(([, m]) => tl.time() < 2.8 + m / SPEED / 118 * 5).length;
+    foot.textContent = n ? `${n} check${n > 1 ? 's' : ''} running` : 'All checks have passed';
+  } });
   tl.set(rings, { strokeDashoffset: 50.3 }).set(ticks, { opacity: 0 }).set(footI, { opacity: .25 })
-    .call(() => { foot.textContent = '3 checks running'; t2.forEach(e => e.textContent = dur(0)); })
+    .call(() => t2.forEach(e => e.textContent = dur(0)))
     .fromTo(del, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .5, ease: 'power3.out' }, .3)
     .fromTo(add, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.3, ease: 'steps(33)' }, 1);
   TESTS.forEach(([, m], i) => {
@@ -164,8 +168,9 @@ if (motion) {
       .fromTo(s, { v: 0 }, { v: m / SPEED, duration: len, ease: 'none', onUpdate: () => t2[i].textContent = dur(s.v) }, 2.7)
       .fromTo(ticks[i], { opacity: 0 }, { opacity: 1, duration: .25 }, 2.7 + len);
   });
-  tl.call(() => foot.textContent = 'All checks have passed', null, 7.8).to(footI, { opacity: 1, duration: .3 }, 7.8);
-  onView(run, v => v ? tl.play() : tl.pause(), { threshold: .35 });
+  tl.to(footI, { opacity: 1, duration: .3 }, 7.8);
+  tl.progress(1); let seen = false;
+  onView(run, v => { if (!v) tl.pause(); else if (!seen && !clock.off) { seen = true; tl.restart(); } else tl.play(); }, { threshold: .35 });
 }
 
 /* ---------- rolling window: cycles stream in, old ones fall away, a failure freezes it ---------- */
@@ -204,7 +209,7 @@ if (motion) {
   }
   const loop = () => { raf = 0; if (!on) return; frame((clock.now() - t0) / 1000); raf = requestAnimationFrame(loop); };
   const roT = new ResizeObserver(size); roT.observe(cv);
-  if (!reduce) onView(tape, v => { if (v && !on) t0 = clock.now(); on = v; if (on && !raf) raf = requestAnimationFrame(loop); });
+  if (!reduce) onView(tape, v => { if (v && !on && !clock.off) t0 = clock.now(); on = v; if (on && !raf) raf = requestAnimationFrame(loop); });
 }
 
 /* ---------- traffic that never leaves the account ---------- */
@@ -220,7 +225,7 @@ if (motion) {
     const step = () => {
       if (clock.off || document.hidden) return;
       if (k === FLOW.length) k = 0;
-      if (k === 0) sum = 0;   // a new run starts
+      if (k === 0) { sum = 0; for (const r of rows.children) r.style.opacity = .4; }   // a new run starts, the old rows fade
       const f = FLOW[k++], shown = { v: sum }; sum += f[2];
       rows.insertAdjacentHTML('beforeend', row(f));
       gsap.fromTo(rows.children, { y: 0 }, { y: -48, duration: .5, ease: 'power3.inOut', onComplete() { rows.firstElementChild.remove(); gsap.set(rows.children, { y: 0 }); } });
@@ -237,7 +242,7 @@ if (motion) {
   row.innerHTML = [...Array(168).keys()].map(h => `<i class="${billed.has(h) ? 'b' : ''}"></i>`).join('');
   out.textContent = billed.size;
   if (motion) onView(row, (v, io) => {
-    if (!v) return; io.disconnect();
+    if (!v || clock.off) return; io.disconnect();
     const s = { h: 0 }, bars = [...row.children], order = [...billed].sort((a, b) => a - b);
     order.forEach(h => bars[h].classList.remove('b'));
     gsap.to(s, { h: 168, duration: 3, ease: 'none', onUpdate() {
@@ -292,6 +297,6 @@ $('copy').addEventListener('click', e => {
   }
   const loop = () => { raf = 0; if (!on) return; frame((clock.now() - t0) / 1000); raf = requestAnimationFrame(loop); };
   const roF = new ResizeObserver(size); roF.observe(cv);
-  if (!reduce) onView(cv, v => { if (v && !on) t0 = clock.now(); on = v; if (on && !raf) raf = requestAnimationFrame(loop); });
+  if (!reduce) onView(cv, v => { if (v && !on && !clock.off) t0 = clock.now(); on = v; if (on && !raf) raf = requestAnimationFrame(loop); });
 }
 }

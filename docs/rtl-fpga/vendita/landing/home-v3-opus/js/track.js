@@ -11,7 +11,7 @@ let chip = null;
 try { chip = createChip(canvas, { reduce, small: phone.matches }); } catch (e) { /* no WebGL: the still picture stays */ }
 
 if (chip) {
-  let marks = [], line = 0, p = 0, on = true, raf = 0, then = 0, mx = 0, my = 0, tx = 0, ty = 0;
+  let marks = [], line = 0, p = 0, on = true, lost = false, raf = 0, then = 0, mx = 0, my = 0, tx = 0, ty = 0;
 
   const measure = () => {
     line = innerHeight * (phone.matches ? .74 : .5);
@@ -53,7 +53,7 @@ if (chip) {
   };
   const loop = now => {
     raf = 0;
-    if (!on) return;
+    if (!on || lost) return;
     const dt = Math.min(.1, (now - then) / 1000), ease = 1 - Math.exp(-dt * 9), goal = target();
     then = now;
     p += (goal - p) * ease; if (Math.abs(goal - p) < .0008) p = goal;
@@ -61,7 +61,7 @@ if (chip) {
     paint(clock.now() / 1000);
     raf = requestAnimationFrame(loop);
   };
-  const still = force => { const q = Math.round(target()); if (q === p && force !== true) return; p = q; chip.pointer(0, 0); paint(3.1); };
+  const still = force => { if (lost) return; const q = Math.round(target()); if (q === p && force !== true) return; p = q; chip.pointer(0, 0); paint(3.1); };
 
   const refresh = () => { measure(); chip.centre(phone.matches); chip.resize(); if (reduce) still(true); };
   new ResizeObserver(refresh).observe(stage);
@@ -77,10 +77,10 @@ if (chip) {
       addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   }
   // three.js rebuilds its state by itself after a restore: hide the scene meanwhile, then start again
-  canvas.addEventListener('webglcontextlost', () => { on = false; stage.classList.remove('on'); tags.classList.remove('show'); cyc.classList.remove('show'); });
+  canvas.addEventListener('webglcontextlost', () => { lost = true; stage.classList.remove('on'); tags.classList.remove('show'); cyc.classList.remove('show'); });
   canvas.addEventListener('webglcontextrestored', () => setTimeout(() => {
-    stage.classList.add('on');
-    if (reduce) still(true); else { on = true; if (!raf) raf = requestAnimationFrame(loop); }
+    lost = false; stage.classList.add('on');
+    if (reduce) still(true); else { if (on && !raf) raf = requestAnimationFrame(loop); }
   }));
   requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('on')));
 }

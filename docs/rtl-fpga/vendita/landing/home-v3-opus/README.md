@@ -1,7 +1,7 @@
 # Home v3, versione Opus 5.6 (23/12/2026)
 
 Proposta di home nuova, da confrontare con quella di oggi (fenvix.dev) e con la versione Fable. **Non è online:** il sito
-cambia solo quando Mirco sceglie. Tutto quello che serve è in questa cartella; non c'è nessun passo di build.
+cambia solo quando Mirco sceglie. Tutto quello che serve è in questa cartella, tranne i caratteri (Archivo e JetBrains Mono), che arrivano da Google Fonts; non c'è nessun passo di build.
 
 Per vederla: `python3 -m http.server` in questa cartella, poi `http://localhost:8000`.
 

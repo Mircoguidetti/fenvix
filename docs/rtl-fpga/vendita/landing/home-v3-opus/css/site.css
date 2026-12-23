@@ -81,7 +81,7 @@ html:not(.js) .dd:hover .ddp,html:not(.js) .dd:focus-within .ddp,.dd.open .ddp{o
 .acts article{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
 .acts h2{font-size:clamp(32px,3.7vw,54px)}
 .acts p{margin-top:20px;color:var(--mute);font-size:clamp(17px,1.35vw,19px);max-width:30em}
-.stage{grid-area:1/3/3/4;margin-left:-9vw;position:sticky;top:0;height:min(100svh,1000px);align-self:start;overflow:clip}
+.stage{grid-area:1/3/3/4;margin-left:max(-9vw,-80px);position:sticky;top:0;height:min(100svh,1000px);align-self:start;overflow:clip}
 @media(min-height:1001px){.stage{top:calc((100svh - 1000px)/2)}}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}
 .stage.on canvas{opacity:1}
@@ -250,6 +250,7 @@ footer .brand{color:var(--ink)}
   .axis{bottom:0}
   .lane{display:block}.who{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;background:var(--ink);position:relative}
   .who span{padding:0;text-align:right}
+  .tags .xs{display:none}
   .stage{margin-left:0}#poster{transform:translateX(-7.5%)}
   .blk.slim span{display:none}
   .score{grid-template-columns:1fr 1fr;align-items:start}.score .note{grid-column:1/-1}
@@ -264,7 +265,6 @@ footer .brand{color:var(--ink)}
   .scope{grid-template-columns:minmax(0,1fr)}
   .sig{display:none}
   .scope{margin-left:calc(-1*var(--gut))}
-  .tags .xs{display:none}
   .diff{font-size:13px}.diff span{padding:0 16px}.rh,.tests,.rf{padding-inline:16px}
   .tests>div{grid-template-columns:minmax(0,1fr) 68px 68px;gap:8px}
   .tests .nm{font-size:13.5px;gap:9px}
@@ -275,6 +275,6 @@ footer .brand{color:var(--ink)}
   .cmd{flex-direction:column;align-items:stretch;gap:12px;padding:16px;width:100%}.cmd code{font-size:12.8px;padding-bottom:2px}
   .fl{margin-left:-10px}
 }
-html:not(.js) :is(.dial,.day,.score,.scope,.cap,.run,.tape,.week,.log,.menu,.cyc){display:none}
+html:not(.js) :is(.day,.score,.scope,.cap,.run,.tape,.week,.log,.menu,.cyc,.dial,#copy,#identical,.split:has(.dial) .sub){display:none}
 @media(max-width:380px){.cmd code{font-size:11.6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-property:opacity,color,background-color!important}.again{display:none}}
