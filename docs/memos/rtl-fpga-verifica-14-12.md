@@ -17,7 +17,7 @@
 scritto in SystemVerilog) dentro la CI di chi progetta chip. Cliente: startup di chip (RISC-V, AI) che oggi usano
 Verilator, gratis ma lento, e non comprano emulatori da milioni. Ogni numero fuori da questa riga non si conta.
 
-Etichette come in `docs/handoff.md`. Calcoli: `lab/rtl-fpga/script/costo.py` (primo modo) e
+Etichette come in `docs/handoff.md` (tolto il 23/12/2026, si legge con `git show 1060073e:docs/handoff.md`). Calcoli: `lab/rtl-fpga/script/costo.py` (primo modo) e
 `lab/rtl-fpga/script/regressione.py`, `lab/rtl-fpga/script/parendi.py`, `lab/rtl-fpga/script/tetti_fase2.py` (primo
 modo); `lab/rtl-fpga/script/verifica_awk.sh`, `lab/rtl-fpga/script/parendi_awk.sh`, `lab/rtl-fpga/script/tetti_fase2_awk.sh` (secondo modo); dati e risultati in `lab/rtl-fpga/dati/`. I due
 modi danno gli stessi numeri, e la media di Manticore contro Verilator multithread (2,06×) coincide con quella stampata nell'articolo (2,07×).

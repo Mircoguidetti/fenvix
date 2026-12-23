@@ -1,8 +1,0 @@
-URL: https://www.scaleway.com/en/docs/kubernetes/concepts.md
-Scaricata: 2026-12-14 12:11 UTC
-HTTP: 403 text/html 
----
-Establishing a secure connection ...
-Establishing a secure connection...
-Request ID:
-b9979d3c7daf4603ab21f866751d04c4

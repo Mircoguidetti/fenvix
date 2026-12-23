@@ -1,4 +1,0 @@
-URL: https://www.bsness.com/finanziamenti/finanziamenti-agevolazioni-societa-consulenza/
-Scaricata: 2026-12-13 19:55 UTC
-HTTP: 000 curl: (92) HTTP/2 stream 1 was not closed cleanly: PROTOCOL_ERROR (err 1)
----

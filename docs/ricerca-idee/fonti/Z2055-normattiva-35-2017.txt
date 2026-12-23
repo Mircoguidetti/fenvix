@@ -1,4 +1,0 @@
-URL: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2017-03-15;35
-Scaricata: 2026-12-14 14:00 UTC
-HTTP: 000 curl: (35) Recv failure: Connection reset by peer
----

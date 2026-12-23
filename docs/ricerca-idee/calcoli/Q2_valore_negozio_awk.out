@@ -1,7 +1,0 @@
-soglia 500 t R404A = 127.5 kg; 50 t = 12.7 kg
-soglia 500 t R449A = 357.9 kg; 50 t = 35.8 kg
-quote 2027-29 / 2025-26 = 0.505 (taglio 49.5%)
-metodo A gas: min 208 max 2948 EUR/negozio/anno; nostra quota 52-737
-metodo B quota_HFC=0.5 kg_persi=272 gas_EUR 4713-8909
-metodo B quota_HFC=1.0 kg_persi=136 gas_EUR 2357-4454
-caso medio: gas 780 + visite 300 = 1080; nostra quota 270; catena 300: 80996

@@ -1,4 +1,0 @@
-URL: https://www.dirittobancario.it/art/vademecum-acn-con-adempimenti-per-i-soggetti-nis/
-Scaricata: 2026-12-14 14:30 UTC
-HTTP: 000 curl: (35) Recv failure: Connection reset by peer
----

@@ -2,6 +2,10 @@
 
 Scritta il 14/12/2026 sera, sul ramo `claude/agenti` al commit `a88b622`. In italiano semplice.
 
+**Aggiornamento del 23/12/2026:** i file del progetto precedente (agenti AI) e delle ricerche su altre idee, comprese le
+loro voci in `docs/mappa-repo/`, sono stati tolti dal ramo. Quello che questa mappa ne dice è storia: i file si leggono
+al commit `1060073e` (per esempio `git show 1060073e:docs/handoff.md`).
+
 ## 1. Come è stata fatta
 
 - Il ramo `claude/agenti` ha **6.919 file** (circa 190 MB). Li ho divisi in tre tipi:

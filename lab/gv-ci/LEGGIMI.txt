@@ -1,1 +1,0 @@
-La cartella campione/ (workflow YAML scaricati da campione_repo.sh, 28 MB) non è nel repo: si ricrea con campione_repo.sh.

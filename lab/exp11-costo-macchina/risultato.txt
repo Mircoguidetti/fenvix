@@ -1,4 +1,0 @@
-1 settimana   168 h  Hetzner  19.91 EUR (con IVA 22%:  24.28)   AWS  37.72 USD (con IVA 22%:  46.02)
-2 settimane   336 h  Hetzner  39.81 EUR (con IVA 22%:  48.57)   AWS  75.44 USD (con IVA 22%:  92.04)
- 7 giorni: Hetzner  20.02 EUR   AWS  37.65 USD
-14 giorni: Hetzner  40.04 EUR   AWS  75.31 USD

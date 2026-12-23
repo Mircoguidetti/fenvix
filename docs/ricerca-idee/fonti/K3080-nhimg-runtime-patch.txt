@@ -1,5 +1,0 @@
-URL: https://nhimg.org/faq/how-do-security-teams-validate-that-a-runtime-patch-will-not-break-production-tr/
-Scaricata: 2026-12-13 20:12 UTC
-HTTP: 403 text/html; charset=UTF-8 
----
-Just a moment...

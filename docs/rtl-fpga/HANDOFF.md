@@ -18,8 +18,8 @@ repo (regole del fondatore, valgono sempre), poi `docs/rtl-fpga/PIANO.md`.
 ## 1. Dove lavorare
 
 - Repository `Mircoguidetti/fenvix` (pubblico dal 15/12/2026), ramo **`claude/agenti`**. Questo lavoro sta in `docs/rtl-fpga/`,
-  `docs/memos/rtl-fpga-*` e `lab/rtl-fpga/`. Il resto del ramo riguarda un'altra idea (agenti AI, `fenvixd`): non
-  toccarlo.
+  `docs/memos/rtl-fpga-*`, `lab/rtl-fpga/` e `studi/prezzi/`. I file dell'idea precedente (agenti AI) sono stati tolti dal
+  ramo il 23/12/2026; Java (`lab/exp19-teraheap/` e collegati) è in riserva: non toccarlo.
 - Lo storage dei file del progetto Claude è pieno: niente file grossi lì. Nel repo solo file piccoli.
 
 ## 2. L'idea in breve

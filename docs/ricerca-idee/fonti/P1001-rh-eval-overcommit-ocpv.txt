@@ -1,9 +1,0 @@
-URL: https://developers.redhat.com/articles/2025/04/24/evaluating-memory-overcommitment-openshift-virtualization
-Scaricata: 2026-12-13 22:37 UTC
-HTTP: 403 text/html 
----
-Access Denied
-Access Denied
-You don't have permission to access "http://developers.redhat.com/articles/2025/04/24/evaluating-memory-overcommitment-openshift-virtualization" on this server.
-Reference #18.c4263e17.1797201429.130bda40
-https://errors.edgesuite.net/18.c4263e17.1797201429.130bda40

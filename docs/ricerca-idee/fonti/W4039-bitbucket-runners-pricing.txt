@@ -1,5 +1,0 @@
-URL: https://community.atlassian.com/forums/Bitbucket-articles/Announcing-powerful-upgrades-amp-a-new-pricing-model-for-self/ba-p/3157812
-Scaricata: 2026-12-14 13:34 UTC
-HTTP: 200 text/html; charset=utf-8 
----
-Announcing powerful upgrades & a new pricing model for self-hosted runners - Atlassian

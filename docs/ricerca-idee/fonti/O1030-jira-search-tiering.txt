@@ -1,5 +1,0 @@
-URL: https://issues.redhat.com/rest/api/2/search?jql=text%20~%20%22memory%20tiering%22%20ORDER%20BY%20updated%20DESC&fields=summary,status,updated,fixVersions,project&maxResults=50
-Scaricata: 2026-12-13 21:59 UTC
-HTTP: 410 application/json;charset=UTF-8 
----
-{"errorMessages":["The requested API has been removed. Please migrate to the /rest/api/3/search/jql API. A full migration guideline is available at https://developer.atlassian.com/changelog/#CHANGE-2046"],"errors":{}}
