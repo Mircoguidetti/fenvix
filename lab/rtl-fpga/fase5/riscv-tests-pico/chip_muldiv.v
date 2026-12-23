@@ -1,10 +1,10 @@
 `timescale 1 ns / 1 ps
-// PicoRV32 con moltiplicazioni e divisioni, fatto con i tre moduli di picorv32.v non modificati: il core con
-// ENABLE_PCPI=1 e, sulla sua porta PCPI, picorv32_pcpi_fast_mul e picorv32_pcpi_div (gli stessi che il core si mette da
-// solo con ENABLE_FAST_MUL=1 e ENABLE_DIV=1). Stanno qui fuori perché dentro il core sono in un blocco `generate`, e il
-// banco della fase 1 non legge lo stato lì dentro (FNX-IR.md §5, "si fermano al banco"). Il moltiplicatore lento
-// (picorv32_pcpi_mul) non si converte: PIANO.md S3. Porte uguali a picorv32, così il banco è lo stesso; gli
-// ingressi pcpi_* del modulo restano non usati.
+// PicoRV32 with multiplications and divisions, made of the three unmodified modules of picorv32.v: the core with
+// ENABLE_PCPI=1 and, on its PCPI port, picorv32_pcpi_fast_mul and picorv32_pcpi_div (the same ones that the core puts in
+// by itself with ENABLE_FAST_MUL=1 and ENABLE_DIV=1). They sit outside because inside the core they are in a `generate`
+// block, and the bench of phase 1 does not read the state in there (FNX-IR.md §5, "si fermano al banco"). The slow
+// multiplier (picorv32_pcpi_mul) does not convert: PIANO.md S3. Same ports as picorv32, so that the bench is the same;
+// the pcpi_* inputs of the module stay unused.
 module chip_muldiv (
   input clk,
   input resetn,
