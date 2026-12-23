@@ -38,7 +38,8 @@ document.addEventListener('keydown', e => {
 addEventListener('scroll', paintNav, { passive: true }); paintNav();
 
 /* ---------- the working day: 09:00 to 19:00 ---------- */
-const DAY0 = 540, DAY1 = 1140, FIX = 30, SPEED = 4;
+const DAY0 = 540, DAY1 = 1140, FIX = 30, SPEED = 5.5;
+const quick = m => Math.round(m / SPEED);   // whole minutes, so that every number on the page agrees
 const hours = $('hours'), day = $('day');
 const hm = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(Math.round(m % 60)).padStart(2, '0')}`;
 const pct = m => (m - DAY0) / (DAY1 - DAY0) * 100;
@@ -47,30 +48,32 @@ $('axis').innerHTML = [9, 11, 13, 15, 17].map(h => `<i style="left:${(h - 9) * 1
 const plan = len => { const out = []; for (let t = DAY0; t < DAY1; t += len + FIX) out.push([t, t + len]); return out; };
 const lane = (runs, cls) => runs.map(([a, b], i) => {
   const cut = b > DAY1, end = Math.min(b, DAY1), w = pct(end) - pct(a);
-  const text = w >= 15 ? `<span>${cut ? 'Still running' : span(b - a)}</span>` : '<span></span>';
+  const text = cut || w >= (cls === 'f' ? 7 : 15) ? `<span>${cut ? 'Still running' : span(b - a)}</span>` : '<span></span>';   // the CSS hides what does not fit
   const fix = !cut && b + FIX < DAY1 ? `<div class="fix" style="left:${pct(b)}%;width:${pct(b + FIX) - pct(b)}%"></div>` : '';
-  return `<div class="blk ${cls}${cut ? ' cut' : ''}${cut && w < 40 ? ' slim' : ''}" style="left:${pct(a)}%;width:${w}%">${text}${cut || w < 8 ? '' : icon('check')}</div>${fix}`;
+  return `<div class="blk ${cls}${cut ? ' cut' : ''}${w < 7 ? ' thin' : ''}" style="left:${pct(a)}%;width:${w}%">${text}${cut || w < 7 ? '' : icon('check')}</div>${fix}`;
 }).join('');
 const first = m => m <= DAY1 ? `First result at ${hm(m)}` : `First result ${m >= 1440 + DAY0 ? 'at ' + hm(m) + ' the next day' : 'at ' + hm(m) + (m >= 1440 ? ' the next day' : '')}`;
 const done = (runs, at) => runs.filter(r => r[1] <= at).length;
 let vR = [], fR = [];
 function drawDay() {
   const T = hours.value * 60;
-  vR = plan(T); fR = plan(T / SPEED);
+  vR = plan(T); fR = plan(quick(T));
   $('hoursOut').textContent = hours.value + ' h';
   hours.style.setProperty('--v', (hours.value - hours.min) / (hours.max - hours.min) * 100 + '%');
   $('vBar').innerHTML = lane(vR, 'v'); $('fBar').innerHTML = lane(fR, 'f');
-  $('vSum').textContent = first(DAY0 + T); $('fSum').textContent = first(DAY0 + T / SPEED);
+  $('vSum').textContent = first(DAY0 + T); $('fSum').textContent = first(DAY0 + quick(T));
   const v = done(vR, DAY1), f = done(fR, DAY1);
-  $('vText').textContent = `full run${v === 1 ? '' : 's'} in a working day with Verilator`;
-  $('fText').textContent = `full run${f === 1 ? '' : 's'} in the same day with Fenvix${f > 1 ? ', with a fix between them' : ''}`;
   hours.setAttribute('aria-valuetext', `${hours.value} hours. In a working day: Verilator ${v}, Fenvix ${f}`);
   setDay(DAY1);
 }
 function setDay(at) {
   const cut = `inset(0 ${100 - pct(at)}% 0 0)`;
   $('vBar').style.clipPath = $('fBar').style.clipPath = at >= DAY1 ? 'none' : cut;
-  $('vRuns').textContent = done(vR, at); $('fRuns').textContent = done(fR, at);
+  const v = done(vR, at), f = done(fR, at);
+  $('vRuns').textContent = v; $('fRuns').textContent = f;
+  $('vText').textContent = `full run${v === 1 ? '' : 's'} in a working day with Verilator`;
+  // the end of the sentence keeps its place while the day plays, so nothing below moves
+  $('fText').innerHTML = `full run${f === 1 ? '' : 's'} in the same day with Fenvix` + (done(fR, DAY1) > 1 ? `<span${f > 1 ? '' : ' style="visibility:hidden"'}>, with a fix between them</span>` : '');
   const now = $('now');
   now.style.setProperty('--at', pct(at) / 100);
   now.classList.toggle('flip', pct(at) < 25);
@@ -97,13 +100,13 @@ addEventListener('pageshow', () => { if ($('hoursOut').textContent !== hours.val
 
 /* ---------- CI run: one line changes, then the long tests pass ---------- */
 const TESTS = [['linux_boot', 472], ['irq_storm', 312], ['dma_stress', 200]];
-const dur = m => (m >= 60 ? Math.floor(m / 60) + 'h ' + String(Math.floor(m % 60)).padStart(2, '0') : Math.floor(m)) + 'm';
+const dur = v => { const m = Math.round(v); return (m >= 60 ? Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') : m) + 'm'; };
 $('tests').insertAdjacentHTML('beforeend', TESTS.map(([n, m]) => `<div><span class="nm"><svg class="ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><circle class="a" cx="10" cy="10" r="8" style="stroke-dashoffset:0"/><path d="M6.4 10.3l2.4 2.4 4.8-5" style="opacity:1"/></svg>${n}</span><span class="t">${dur(m)}</span><span class="t2">${dur(m / SPEED)}</span></div>`).join(''));
 if (motion) {
   const run = $('run'), rings = run.querySelectorAll('.ring .a'), ticks = run.querySelectorAll('.ring path'), t2 = run.querySelectorAll('.t2');
   const add = $('add'), del = $('del'), foot = $('rft'), footI = run.querySelector('.rf .i');
   const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 4.5, onUpdate: () => {
-    const n = TESTS.filter(([, m]) => tl.time() < 2.8 + m / SPEED / 118 * 5).length;
+    const n = TESTS.filter(([, m]) => tl.time() < 2.8 + m / TESTS[0][1] * 5).length;
     foot.textContent = n ? `${n} check${n > 1 ? 's' : ''} running` : 'All checks have passed';
   } });
   tl.set(rings, { strokeDashoffset: 50.3 }).set(ticks, { opacity: 0 }).set(footI, { opacity: .25 })
@@ -111,7 +114,7 @@ if (motion) {
     .fromTo(del, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .5, ease: 'power3.out' }, .3)
     .fromTo(add, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.3, ease: 'steps(33)' }, 1);
   TESTS.forEach(([, m], i) => {
-    const len = m / SPEED / 118 * 5, s = { v: 0 };
+    const len = m / TESTS[0][1] * 5, s = { v: 0 };
     tl.fromTo(rings[i], { strokeDashoffset: 50.3 }, { strokeDashoffset: 0, duration: len, ease: 'none' }, 2.7)
       .fromTo(s, { v: 0 }, { v: m / SPEED, duration: len, ease: 'none', onUpdate: () => t2[i].textContent = dur(s.v) }, 2.7)
       .fromTo(ticks[i], { opacity: 0 }, { opacity: 1, duration: .25 }, 2.7 + len);
