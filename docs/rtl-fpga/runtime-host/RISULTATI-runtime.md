@@ -20,12 +20,15 @@ Etichette: MISURATO (qui), STIMATO, RIPORTATO (dai revisori).
 | Corse ai confini (N, condizioni, pezzi, 2^32, 2^64) | 2.940 | giuste |
 | Errori del banco a ogni ciclo, 3 corse per caso | 1.760 | giusti |
 | Strada che fallisce alla chiamata n / memoria che finisce alla richiesta n | 151 / 172 | errore giusto, e dopo si riparte |
-| Strada che non rispetta le regole / programmi buoni e rotti / file di fotografia rovinati | 17 / 185 / 521 | accettati o rifiutati come si deve |
+| Strada che non rispetta le regole / programmi buoni e rotti / file di fotografia rovinati | 17 / 241 / 521 | accettati o rifiutati come si deve |
+| Derivati dalle memorie più grandi, nell'ultimo core dell'ultima FPGA, con indirizzi dentro e fuori | 103 | giusti |
 
-Tutto insieme: 24 s; con AddressSanitizer e UBSan 117 s. Alla fine di ogni prova la memoria presa è stata resa tutta. Righe provate (gcov): tutte, 1.397 su 1.397.
+Tutto insieme: 25 s; con AddressSanitizer e UBSan 134 s. Alla fine di ogni prova la memoria presa è stata resa tutta. Righe provate (gcov): tutte, 1.410 su 1.410.
 
-**Guasti.** Si rompe una riga alla volta e le prove se ne devono accorgere: ne sono stati fatti 1.071. Il conto finale, dopo le ultime correzioni, sta girando (sarà scritto qui). Quelli che nessuna prova può prendere sono in
-`prove/guasti-noti.txt`, ognuno con il motivo.
+**Guasti.** Si rompe una riga alla volta e le prove se ne devono accorgere: sono 1.092. **1.041 presi, 48 che nessuna prova può prendere**
+(in `prove/guasti-noti.txt`, ognuno con il motivo), 3 che non compilano, 0 da spiegare. Il conto somma due corse: quella completa sul commit c2913fcf (1.084 guasti, 33 minuti con altri lavori accesi) e, dopo le ultime correzioni, i guasti
+nuovi e tutti quelli rimasti fuori almeno una volta, 118 in tutto, rifatti uno per uno. **Limite:** nella corsa completa un guasto che faceva scadere il tempo contava come preso senza dirlo; ora il programma lo stampa (`gstack/10`), ma la corsa
+completa non è stata rifatta. In quella corsa nessuno dei 46 guasti noti è risultato preso per sbaglio.
 
 **Velocità (MISURATO, un programma inventato con 1.000.000 di registri da 16 bit, JSON da 126 MB, senza macchina sotto):** apertura 3,2 s, fotografia 0,15 s, ripristino 0,29 s, 762 MB al massimo.
 Il tempo vero lo farà il trasporto verso la macchina, che qui non c'è.
@@ -38,8 +41,8 @@ Il tempo vero lo farà il trasporto verso la macchina, che qui non c'è.
 4. **Limite scelto qui (da rivedere):** i nodi dei coni dei derivati arrivano a 65.536 bit; una divisione così larga costa un quarto di secondo (RIPORTATO 0,255 s), e il costo va con il quadrato.
 
 ## Tempo
-Stima 4 g da senior; tempo vero circa 3 ore e mezza (dalle 8:18 alle 11:50 UTC), revisioni comprese. È molto meno della stima, quindi vale la regola: il codice è stato riletto tutto da capo dopo le prove (via le parti morte: una copia doppia di `concat`, il ciclo delle memorie a
+Stima 4 g da senior; tempo vero circa 5 ore (dalle 8:18 alle 13:20 UTC), revisioni comprese. È molto meno della stima, quindi vale la regola: il codice è stato riletto tutto da capo dopo le prove (via le parti morte: una copia doppia di `concat`, il ciclo delle memorie a
 pezzi che non poteva mai servire, tre campi inutili) e rivisto da due revisori che lo hanno letto riga per riga.
 
 ## Revisione
-Piano: 7 giri. Codice: vedi la tabella in fondo a `PROGETTO-runtime.md` e i rapporti in `gstack/`.
+Piano: 7 giri. Codice: 3 giri, l'ultimo pulito per tutti e due con soli rilievi bassi (0 / 0 / 0 / 3 e 0 / 0 / 0 / 4), corretti. Vedi la tabella in fondo a `PROGETTO-runtime.md` e i rapporti in `gstack/`.

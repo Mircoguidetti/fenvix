@@ -1,0 +1,27 @@
+bene  verilator --lint-only -Wall 
+bene  fnxs_crc.svh è quello che scrive genera_crc.py 
+bene  fnxs_host.h in C11 senza avvisi 
+bene  fnxs_host.h in C11 con SSE4.2 senza avvisi 
+bene  fnxs_host.h in C++17 senza avvisi 
+bene  dirette: 43 corse, 0 sbagliate, 3076808 cicli, 5063 lotti, 5141 crediti, 5 riletture
+bene  dirette (giro della posizione): 43 corse, 0 sbagliate, 3076808 cicli, 5063 lotti, 5141 crediti, 5 riletture
+bene  caso: 400 corse, 0 sbagliate, 23791294 cicli, 234709 lotti, 234709 crediti, 18847 riletture
+bene  ordine: 100 corse, 0 sbagliate, 4954680 cicli, 23554 lotti, 23554 crediti, 58757 riletture
+bene  lontane: 100 corse, 0 sbagliate, 40598211 cicli, 91380 lotti, 91380 crediti, 36563 riletture
+bene  rxpronto: 100 corse, 0 sbagliate, 9247954 cicli, 60829 lotti, 60829 crediti, 6715 riletture
+bene  pieno: 60 corse, 0 sbagliate, 8455358 cicli, 5835 lotti, 5835 crediti, 224 riletture
+bene  mestesso: 60 corse, 0 sbagliate, 4016696 cicli, 9946 lotti, 9946 crediti, 449 riletture
+bene  spegni: 100 corse, 0 sbagliate, 18677210 cicli, 96495 lotti, 91212 crediti, 105879 riletture
+bene  caso (giro della posizione): 100 corse, 0 sbagliate, 6742598 cicli, 67838 lotti, 67838 crediti, 4419 riletture
+bene  ordine (giro della posizione): 40 corse, 0 sbagliate, 2324415 cicli, 9661 lotti, 9661 crediti, 24712 riletture
+bene  spegni (giro della posizione): 30 corse, 0 sbagliate, 4622235 cicli, 27498 lotti, 26017 crediti, 21185 riletture
+bene  durata: 4 casi
+bene  macchine v4 vere, circuiti: 31 programmi, 29 saltati (non compilano con queste misure), 0 sbagliati, 874956 cicli, 3039 lotti con l'host, 5642 riletture
+bene  macchine v4 vere, densi: 100 programmi, 0 saltati (non compilano con queste misure), 0 sbagliati, 3321377 cicli, 13535 lotti con l'host, 42874 riletture
+bene  macchine v4 vere, cadute: 60 programmi, 0 saltati (non compilano con queste misure), 0 sbagliati, 2700495 cicli, 8604 lotti con l'host, 18128 riletture
+bene  macchine v4 vere, partenze: 30 programmi, 0 saltati (non compilano con queste misure), 0 sbagliati, 915236 cicli, 2912 lotti con l'host, 8801 riletture
+bene  macchine v4 vere, uscite: 20 programmi, 0 saltati (non compilano con queste misure), 0 sbagliati, 386681 cicli, 870 lotti con l'host, 0 riletture
+bene  macchine v4 vere, ingressi: 30 programmi, 0 saltati (non compilano con queste misure), 0 sbagliati, 906234 cicli, 2076 lotti con l'host, 0 riletture
+bene  macchine v4 vere, host caduto e core senza `rst` (guasto apposta): preso 8 volte su 8
+TUTTO BENE, in due volte: `prove.py` intero in 658 s, dove il banco accendeva nello stesso ciclo in cui toglieva `rst` ai moduli (155 corse sbagliate, tutte di spegnimento o caduta dell'host);
+corretto il banco, rifatte solo le famiglie che danno `rst`: spegni, spegni (giro della posizione), cadute, host caduto senza `rst`: 129 s, 0 sbagliate. Le altre righe sono della prima volta.

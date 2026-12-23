@@ -9,6 +9,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <deque>
+#include <functional>
 #include <map>
 #include <random>
 #include <string>
@@ -32,6 +33,8 @@ struct Tempi {
   bool pezzi = false;            // una riga si vede a pezzi da 8 byte
   bool mescola = true;           // risposte in ordine sparso e mescolate fra ID
   uint32_t pronto = 8;           // `ready` alto pronto/8 dei cicli
+  bool aw_aspetta_w = false;     // la shell prende un indirizzo di scrittura solo quando vede il suo dato: AXI4 lo permette
+  size_t letture = 32;           // quante ne regge insieme
   double banda_r = 1.0, banda_w = 1.0;   // righe per ciclo e per FPGA
 };
 
@@ -48,9 +51,11 @@ struct Memoria {
   std::multimap<uint64_t, Scritta> in_arrivo;                  // quando si vede -> cosa
   struct Anello { uint64_t scritte = 0, letto = 0; };          // conto di righe scritte e liberate, da parte dell'arbitro
   struct Raffica { uint64_t ind; int n, fatte; uint64_t num; bool rotta; };
-  struct Lettura { uint64_t ind; int n, fatte; uint64_t foto, pronta; bool rotta, vista; std::vector<uint8_t> d; };
+  struct Lettura { uint64_t ind; int n, fatte; uint64_t foto, pronta; bool rotta, vista; std::vector<uint8_t> d; bool credibile = false; };
+  struct Battuta { uint64_t strb; uint8_t d[64]; bool ultima; };
   struct Porta {
     std::deque<Raffica> aw;
+    std::deque<Battuta> w;                                     // dati arrivati prima del loro indirizzo
     std::deque<std::pair<uint64_t, int>> b;                    // conferma: quando, risposta
     std::map<int, Lettura> r;
     int id_ora = -1;                                           // la lettura che sta rispondendo
@@ -58,7 +63,7 @@ struct Memoria {
     uint64_t ultima_vista = 0, ultima_b = 0, w_ferma = 0;
     // segnali del ciclo prima, per la regola "fermo finché ready non arriva"
     bool p_aw = false, p_w = false, p_ar = false; uint64_t s_aw = 0, s_ar = 0, s_wstrb = 0; int l_aw = 0, l_ar = 0, i_ar = 0; uint32_t s_w[16]{}; bool s_wl = false;
-    uint64_t righe_r = 0, righe_w = 0, aw_tot = 0, ar_tot = 0, max_volo = 0;
+    uint64_t sguardi = 0, righe_r = 0, righe_w = 0, aw_tot = 0, ar_tot = 0, max_volo = 0;
     int guasta_w = -1, guasta_r = -1;                          // fra quante scritture / letture dare SLVERR (-1 mai)
     uint64_t ultimo_moto = 0;
     uint64_t dati_aw[3]{}, niente_da = ~0ull;     // indirizzi dati finora, al ciclo prima e a quello prima ancora; quanti erano quando il modulo ha detto `niente`
@@ -72,7 +77,9 @@ struct Memoria {
   bool acceso = false;
   // per le prove dirette: la prima riga scritta dalla FPGA 0 alla 1 si vede dopo 600 cicli; la seconda lettura di righe della 1 dura 3.000 cicli
   int rovina = 0, lenta = 0, viste_1 = 0;
-  bool aw_chiuso = false;                                      // la shell non prende indirizzi di scrittura
+  bool aw_chiuso = false, w_chiuso = false;                    // la shell non prende indirizzi, o dati, di scrittura
+  // SLVERR con dati credibili invece di 0xEE. `rompi`: questa lettura (FPGA, ID, indirizzo) va male? `bugia`: cambia i suoi dati veri
+  std::function<bool(int, int, uint64_t)> rompi; std::function<void(uint8_t *)> bugia;
 
   Memoria(size_t byte, uint64_t b, Caso &c) : m(byte), base(b), caso(c) {}
 
@@ -105,17 +112,18 @@ struct Memoria {
 
   template <class M> void guida(int f, M *x) {                 // ingressi del modulo, prima del fronte
     Porta &q = p[f];
-    x->m_awready = !aw_chiuso && caso.su(t.pronto, 8);
+    x->m_awready = !aw_chiuso && (!t.aw_aspetta_w || x->m_wvalid || !q.w.empty()) && caso.su(t.pronto, 8);
     q.gettoni_w = std::min(q.gettoni_w + t.banda_w, 4.0);
-    x->m_wready = q.gettoni_w >= 1.0 && caso.su(t.pronto, 8);
-    x->m_arready = caso.su(t.pronto, 8);
+    x->m_wready = !w_chiuso && q.gettoni_w >= 1.0 && caso.su(t.pronto, 8);
+    x->m_arready = q.r.size() < t.letture && caso.su(t.pronto, 8);
     x->m_bvalid = 0; x->m_bresp = 0; x->m_bid = 0;
     if (!q.b.empty() && q.b.front().first <= ciclo) { x->m_bvalid = 1; x->m_bresp = q.b.front().second; }
     q.gettoni_r = std::min(q.gettoni_r + t.banda_r, 4.0);
     q.rv = false; x->m_rvalid = 0; x->m_rlast = 0;
     for (auto &l : q.r) if (!l.second.vista && l.second.foto <= ciclo) {
       l.second.vista = true; l.second.d.assign(l.second.n * 64, 0xEE);
-      if (!l.second.rotta) memcpy(l.second.d.data(), &m[l.second.ind - base], l.second.d.size());
+      if (!l.second.rotta || l.second.credibile) memcpy(l.second.d.data(), &m[l.second.ind - base], l.second.d.size());
+      if (l.second.credibile && bugia) bugia(l.second.d.data());
     }
     if (q.gettoni_r < 1.0) return;
     if (q.id_ora < 0 || t.mescola) {
@@ -141,11 +149,11 @@ struct Memoria {
     q.p_w = x->m_wvalid && !x->m_wready; q.s_wstrb = x->m_wstrb; q.s_wl = x->m_wlast; memcpy(q.s_w, &x->m_wdata, 64);
     if (x->m_awvalid || x->m_wvalid || x->m_arvalid) q.ultimo_moto = ciclo;
 
-    // W prima di AW: il modulo dà i dati dopo il loro indirizzo
+    // i dati possono passare prima del loro indirizzo, ma non partire prima che si alzi
     if (x->m_wvalid && x->m_wready) {
       q.gettoni_w -= 1.0; q.righe_w++; q.w_ferma = 0;
-      if (q.aw.empty()) male("FPGA %d: dato di scrittura senza indirizzo", f);
-      else dato(f, q, x);
+      if (q.aw.empty() && !x->m_awvalid) male("FPGA %d: dato di scrittura senza indirizzo", f);
+      Battuta z; z.strb = x->m_wstrb; z.ultima = x->m_wlast; memcpy(z.d, &x->m_wdata, 64); q.w.push_back(z);
     } else if (!q.aw.empty() && !x->m_wvalid) { if (++q.w_ferma > 16) { male("FPGA %d: WVALID manca da 16 cicli", f); q.w_ferma = 0; } }
     if (x->m_awvalid && x->m_awready) {
       q.aw_tot++;
@@ -159,12 +167,14 @@ struct Memoria {
       if (!acceso) male("FPGA %d: scrittura a moduli fermi", f);
       bool rotta = q.guasta_w == 0; if (q.guasta_w >= 0) q.guasta_w--;
       q.aw.push_back({ind, len, 0, q.aw_tot, rotta});
+      if (q.aw.size() + q.b.size() > 32) male("FPGA %d: più di 32 scritture in volo", f);
     }
+    while (!q.w.empty() && !q.aw.empty()) { dato(f, q, q.w.front()); q.w.pop_front(); }
     if (x->m_bvalid) q.b.pop_front();
     q.dati_aw[2] = q.dati_aw[1]; q.dati_aw[1] = q.dati_aw[0]; q.dati_aw[0] = q.aw_tot + (x->m_awvalid && !x->m_awready);
 
     if (x->m_arvalid && x->m_arready) {
-      q.ar_tot++;
+      q.ar_tot++; q.sguardi += x->m_arid >= 24;
       int len = x->m_arlen + 1; uint64_t ind = x->m_araddr;
       if (x->m_arsize != 6 || x->m_arburst != 1) male("FPGA %d: ARSIZE o ARBURST sbagliato", f);
       if (ind & 63) male("FPGA %d: lettura non allineata", f);
@@ -174,8 +184,8 @@ struct Memoria {
       if (!acceso) male("FPGA %d: lettura a moduli fermi", f);
       uint32_t lr = latenza(len);
       if (lenta && f == 1 && ind - zona_di[1] < 8 * ((uint64_t)64 << a) && ++viste_1 == 2) { lr = 3000; lenta = 0; }
-      bool rotta = q.guasta_r == 0; if (q.guasta_r >= 0) q.guasta_r--;
-      q.r[x->m_arid] = {ind, len, 0, ciclo + 1 + (t.misurati ? lr / 2 : caso(lr)), ciclo + lr, rotta, false, {}};
+      bool cr = rompi && rompi(f, x->m_arid, ind), rotta = q.guasta_r == 0 || cr; if (q.guasta_r >= 0) q.guasta_r--;
+      q.r[x->m_arid] = {ind, len, 0, ciclo + 1 + (t.misurati ? lr / 2 : caso(lr)), ciclo + lr, rotta, false, {}, cr};
       if (q.r.size() > 32) male("FPGA %d: più di 32 letture in volo", f);
       q.max_volo = std::max<uint64_t>(q.max_volo, q.r.size());
     }
@@ -186,10 +196,10 @@ struct Memoria {
     }
   }
 
-  template <class M> void dato(int f, Porta &q, M *x) {
+  void dato(int f, Porta &q, const Battuta &x) {
     Raffica &w = q.aw.front();
-    uint64_t riga = (w.ind & ~63ull) + 64 * (uint64_t)w.fatte, strb = x->m_wstrb;
-    Scritta s; s.ind = riga; s.strb = strb; memcpy(s.d, &x->m_wdata, 64);
+    uint64_t riga = (w.ind & ~63ull) + 64 * (uint64_t)w.fatte, strb = x.strb;
+    Scritta s; s.ind = riga; s.strb = strb; memcpy(s.d, x.d, 64);
     int l = lettore(riga);
     if (l >= 0) {
       uint64_t off = riga - zona_di[l], ab = (uint64_t)64 << a;
@@ -219,7 +229,7 @@ struct Memoria {
         }
       }
     }
-    if ((bool)x->m_wlast != (w.fatte + 1 == w.n)) male("FPGA %d: WLAST sbagliato", f);
+    if (x.ultima != (w.fatte + 1 == w.n)) male("FPGA %d: WLAST sbagliato", f);
     if (!w.rotta && l >= 0) {
       uint64_t q0 = ciclo + 1 + caso.fra(t.v0, t.v1);
       if (t.in_ordine) q0 = q.ultima_vista = std::max(q.ultima_vista, q0);
@@ -238,10 +248,11 @@ struct Memoria {
     }
   }
   // quello che dice il registro di stato, letto a ogni ciclo: `niente` racconta due cicli fa. `ingresso`: da allora la macchina ha dato qualcosa
-  template <class M> void stato(int f, M *x, uint32_t st, bool ingresso) {
+  template <class M> void stato(int f, M *x, uint32_t st, bool ingresso, bool letto) {
+    if (letto && !(st & 1) && (x->rx_v || x->cred_v || x->tx_pronto)) male("FPGA %d: parla con la macchina da spenta", f);
     if (st & 2 && (!vuota(f) || x->m_awvalid || x->m_wvalid || x->m_arvalid)) male("FPGA %d: dice `fermo` con qualcosa in volo", f);
     if (ingresso) p[f].niente_da = ~0ull;
     else if (st & 4 && p[f].niente_da == ~0ull) p[f].niente_da = p[f].dati_aw[2];
   }
-  bool vuota(int f) const { return p[f].aw.empty() && p[f].b.empty() && p[f].r.empty(); }
+  bool vuota(int f) const { return p[f].aw.empty() && p[f].w.empty() && p[f].b.empty() && p[f].r.empty(); }
 };

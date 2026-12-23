@@ -79,6 +79,8 @@ def carica_libreria():
 
 L = carica_libreria()
 memoria = C.c_long.in_dll(L, 'fnx_prova_memoria')        # la richiesta di memoria che fallisce (memoria.c)
+finita = C.c_long.in_dll(L, 'fnx_prova_finita')          # 1: da quella in poi falliscono tutte
+scrive = C.c_long.in_dll(L, 'fnx_prova_scrive')          # la fwrite che scrive meno del dovuto
 vive = C.c_long.in_dll(L, 'fnx_prova_vive')              # quanta memoria è presa e non ancora resa
 
 

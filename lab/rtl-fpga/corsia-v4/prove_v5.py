@@ -169,7 +169,7 @@ def _vita(seme):
     finally:
         P4.G.compila = vero
     st = visti[0][0]['statistiche']
-    for n in ('corsia', 'verso', 'dalla', 'riporti_corsia', 'riporti_core', 'xsend_corsia', 'stato_corsia'):
+    for n in ('corsia', 'verso', 'dalla', 'riporti_corsia', 'riporti_core', 'xsend_corsia', 'stato_corsia', 'riusati'):
         c[f'{n}: istruzioni o parole'] += st[n]
         c[f'{n}: programmi'] += st[n] > 0
     c['programmi con una FPGA senza corsia'] += 0 < len(p.corsie) < p.F
@@ -219,11 +219,13 @@ def _veleno(_):
     for seme in range(12):
         p = V5.Programma(*(lambda d, i: (d, *i))(*G.compila(G.Circuito(seme), seme, F=1, corsie=[0])))
         m = V5.Macchina(p, seme)
-        prima, stato = list(m.fpga[0].V[p.base]), {r for _f, c, r in p.posti_stato | p.costanti if c == p.base}
+        prima, normali, stato = list(m.fpga[0].V[p.base]), copy.deepcopy({c: m.fpga[0].V[c] for c in m.fpga[0].nuclei}), {r for _f, c, r in p.posti_stato | p.costanti if c == p.base}
         m.avvelena()
         diversi = {r for r, v in enumerate(m.fpga[0].V[p.base]) if v != prima[r]}
         assert not diversi & stato and len(diversi) > 3900 and 1700 < sum(m.fpga[0].C[p.base]) < 2300
         toccati |= {r // 256 for r in diversi}
+        assert max(m.fpga[0].V[p.base]) <= 0xFFFF
+        assert all(sum(x != y for x, y in zip(v, m.fpga[0].V[c])) > 1700 for c, v in normali.items())
     assert len(toccati) == 16
     return {}
 
@@ -240,7 +242,7 @@ def p2():
         tot.update({k: v for k, v in c.items() if k not in ('Vcycle',)})
     _veleno(0)
     minimi = {'programmi': 0.99 * n, 'corsia: programmi': 0.7 * n, 'verso: programmi': 0.6 * n, 'dalla: programmi': 0.6 * n, 'riporti_corsia: programmi': 0.35 * n,
-              'riporto 1 nella corsia: programmi': 0.12 * n, 'riporto 1 in un core normale: programmi': 0.1 * n, 'xsend_corsia: programmi': 0.4 * n, 'stato_corsia: programmi': 0.4 * n,
+              'riporto 1 nella corsia: programmi': 0.125 * n, 'riusati: programmi': 0.4 * n, 'riporto 1 in un core normale: programmi': 0.1 * n, 'xsend_corsia: programmi': 0.4 * n, 'stato_corsia: programmi': 0.4 * n,
               'programmi con una FPGA senza corsia': 0.05 * n, 'programmi senza corsia': 1, 'fermate su un segnale prima di N': n / 8, 'depositi': n / 2, 'fotografie': n / 2,
               'veleno': n, 'programmi a clock fermo': n / 6, 'depositi con letture anticipate': n / 8} | {f'banco {b}': 1 for b in range(16)}
     for k, v in minimi.items():
@@ -357,7 +359,7 @@ def p3():
     prova(None, registri={'q': reg((0, 6, 4095))})              # l'ultimo registro
     prova('inesistente', registri={'q': reg((0, 6, 4096))})
     prova('inesistente', registri={'q': reg((0, 6, -1))})
-    prova('inesistente', registri={'q': reg((0, 6, 1.5))})
+    prova(13, registri={'q': reg((0, 6, 1.5))})
     prova('inesistente', registri={'q': reg((0, 7, 5))})        # un core dopo la corsia
     prova('inesistente', registri={'q': reg((0, 0, 2048))})     # nei core normali il limite resta 2.047
     prova('inesistente', posti=None, core={0: []}, registri={'q': reg((0, 6, 5))})
@@ -381,9 +383,26 @@ def p3():
     prova('mai scritta', lotti=usc(9), uscite=ux)
     prova(1, NX=2048, NY=1)
     prova(1, Lf='4')
+    prova(1, Sc=4.0)
+    prova(1, Pc=4096.0)
+    prova(None, F=8)
+    prova('F fuori', F=9)
+    prova('F fuori', F=10 ** 9)                                 # rifiutato subito, senza girare su tutte
+    prova('registro fuori misura', R=1024, posti={}, core={0: [(1, 'SEND', dict(core=6, rd=300, a=1500))]})
+    prova('registro fuori misura', R=1024, posti={}, core={0: [(1, 'SEND', dict(core=6, rd=300, a=1024))]})
+    prova('registro derivato inesistente', derivati=[dict(registro='q', memoria='m', nodi=[], indirizzo=['k', 0])])
     prova(1, isa=4)
     prova(1, isa=5.0)                                           # uguale a 5, ma non intero
     prova(None, lambda a: a['posti'][0].append((40, 'OR', dict(rd=P(0, 5), a=P(7, 9), b=P(7, 9)))), uscite={'u': dict(w=16, parole=[[0, 6, P(0, 5)]])})      # un'uscita sì
+    for campo, v in (('init', [[1, 7.5]]), ('tabella', [0] * 31 + [0.5]), ('cassetta', [[0, 1.0]]), ('Rd', 0.0), ('Rd', False), ('core', 0.0)):
+        doc, ist, dati = a_mano(**copy.deepcopy(base))
+        doc['core'][0][campo] = v
+        rifiuta(lambda: carica(doc, ist, dati), 13, conto)
+    # e in ogni altra parte del documento: nomi, larghezze, memorie, ingressi, posti dei lotti
+    for k in (dict(registri={'q': reg((0, 0, 20.0))}), dict(registri={'q': dict(reg((0, 0, 20)), w=16.0)}), dict(uscite={'u': dict(w=16, parole=[[0, 0.0, 20]])}),
+              dict(memorie={'m': dict(fpga=0, core=0, base=0.5, w=16, parole_per_voce=1, profondita=4)}), dict(ingressi={'i': {'w': 16.0}}),
+              dict(ingressi={'i': {'w': 16}}, lotti=[dict(tipo='ingresso', da='host', a=0, scadenza=0, voci=[dict(ingresso=['i', 0], posti=[[0, 0.0]])])])):
+        prova(13, **k)
     # un SEND verso la corsia dove la corsia non c'è: prima di partire e mentre gira
     prova(7, posti=None)
     rifiuta(lambda: V5.Macchina(V5.Programma(*a_mano(**{**copy.deepcopy(base), 'posti': None}), senza=None)).corsa(1), 7, conto)
@@ -458,7 +477,7 @@ class SenzaControlli(V5.Programma):
         super().__init__(*a, senza=None)
 
     def _statico(self, fc, k, t, nome, v, invii):
-        if nome != 'SEND' or (fc[0], v['core']) in self.core:
+        if nome != 'SEND' or (fc[0], v['core']) in self.core and v['rd'] < self.R:
             super()._statico(fc, k, t, nome, v, invii)
 
     def _lotti(self, lotti, invii):
@@ -735,15 +754,74 @@ def p6():
     finally:
         MV.esige = vera
     rifiuta(lambda: n.corsa(1), 'non scritto in questo Vcycle')
+    _casi_a_mano(P)
+    _nello_stesso_ciclo(P)
+    # le note di un Vcycle si buttano: dopo 20 Vcycle sono quante dopo 2
+    quante = lambda: [len(x) for x in (g.colleg, g.letti, g.xsend, g.caselle)]
+    prima = m.corsa(2) or quante()
+    m.corsa(20)
+    assert prima == quante() and prima[0] and prima[1], (prima, quante())
+    # si può tornare indietro nella stessa macchina: le caselle dei Vcycle già fatti si riscrivono
+    x = V5.Macchina(V5.Programma(*a_mano({}, {0: [(0, 'XSEND', dict(slot=1, a=5))]}, init=[[5, 77]], uscite={'u': dict(w=16, parole=[[0, 6, 5]])},
+                                         lotti=[dict(tipo='uscita', da=0, a='host', voci=[dict(casella=1, uscita=['u', 0])])])))
+    x.corsa(1)
+    foto = x.fotografia()
+    x.corsa(3)
+    x.ripristina(foto)
+    x.corsa(3)
+    assert x.j == 4 and x.leggi_uscita('u') == 77
     assert len(g.V[6]) == 4096 and 6 not in g.M and 6 not in g.K
     return 'padrone, copie, uscita e pacco nei registri 0, 2.047, 2.048 e 4.095 della corsia: letti, eseguiti, depositati, fotografati e ripristinati'
 
 
+def _casi_a_mano(P):
+    """quello che i programmi a caso non fanno: i cambi automatici su ogni riga del modello che sfuggivano alle altre prove (giro 2)"""
+    # il core 0 legge un registro mentre la corsia lo riscrive: vale il primo valore, che è di questo Vcycle
+    m = V5.Macchina(V5.Programma(*a_mano({0: [(30, 'OR', dict(rd=20, a=1800, b=1800))]},
+                                         {0: [(0, 'SEND', dict(core=0, rd=1800, a=5)), (30, 'SEND', dict(core=0, rd=1800, a=6))]}, init=[[5, 11], [6, 22]])))
+    g = m.fpga[0]
+    # all'accensione tutto a 0, poi `init` (CORSIA §8)
+    assert {r: v for r, v in enumerate(g.V[6]) if v} == {5: 11, 6: 22} and not any(g.C[6]) and m.p.isa == m.p.doc['isa'] == 5
+    m.corsa(1)
+    assert (g.V[0][20], g.V[0][1800]) == (11, 22)
+    # la parte della rete comincia a R - Rn, dovunque sia
+    for R, Rn, rd in ((1024, 256, 800), (1024, 512, 512), (512, 64, 511)):
+        m = V5.Macchina(V5.Programma(*a_mano({0: [(0, 'SEND', dict(core=1, rd=rd, a=1))], 1: []}, {0: [(0, 'SEND', dict(core=0, rd=rd, a=5))]},
+                                             R=R, Rn=Rn, core_init={0: [[1, 7]]}, init=[[5, 6]])))
+        m.corsa(1)
+        assert (m.fpga[0].V[0][rd], m.fpga[0].V[1][rd]) == (6, 7)
+    # K7 mentre gira: un core che non c'è, e un registro oltre R
+    for core, posti in (({0: [(0, 'SEND', dict(core=1, rd=900, a=1))]}, {}), ({0: [(0, 'SEND', dict(core=0, rd=1024, a=1))]}, {}),
+                        ({0: []}, {0: [(0, 'SEND', dict(core=1, rd=900, a=5))]}), ({0: []}, {0: [(0, 'SEND', dict(core=0, rd=1024, a=5))]})):
+        p = SenzaControlli(*a_mano(core, posti, R=1024, core_init={0: [[1, 7]]}, init=[[5, 1]]))
+        rifiuta(lambda: V5.Macchina(p).corsa(1), 7)
+
+
+def _nello_stesso_ciclo(P):
+    """un registro letto nel ciclo in cui un altro lo riscrive (`P`: registro i del posto s): vale ancora il valore di prima, con il suo riporto"""
+    def gira(core, posti, **k):
+        m = V5.Macchina(V5.Programma(*a_mano(core, posti, **k)))
+        m.corsa(1)
+        return m.fpga[0].V[6]
+    v = gira({0: [(0, 'SEND', dict(core=6, rd=256, a=1)), (30, 'SEND', dict(core=6, rd=256, a=2))]}, {0: [(30, 'OR', dict(rd=P(0, 0), a=256, b=256))]},
+             core_init={0: [[1, 11], [2, 22]]})
+    assert (v[P(0, 0)], v[256]) == (11, 22)
+    v = gira({}, {0: [(0, 'ADD', dict(rd=P(0, 0), a=5, b=5)), (10, 'SET', dict(rd=P(0, 0), v=0))], 7: [(10, 'GETC', dict(rd=P(7, 0), a=P(0, 0)))]}, init=[[5, 0xFFFF]])
+    assert (v[P(7, 0)], v[P(0, 0)]) == (1, 0)
+    rifiuta(lambda: gira({}, {0: [(10, 'OR', dict(rd=P(0, 0), a=5, b=5))], 7: [(10, 'OR', dict(rd=P(7, 0), a=P(0, 0), b=P(0, 0)))]}, init=[[5, 1]]),
+            'non scritto in questo Vcycle')                     # letto nel ciclo in cui nasce
+
+
 # ------------------------------------------------------------------------------------------------ P7
+def memoria():
+    """MB occupati adesso da questo processo"""
+    return next(int(x.split()[1]) for x in open('/proc/self/status') if x.startswith('VmRSS')) / 1024
+
+
 def p7():
     """tempo per Vcycle con un circuito finto grande come il Rocket piccolo (14.252 operazioni, contratti/ISA.md)"""
     cir = G.Circuito(1, memorie=False)
-    r, quante, lato = random.Random(7), 1500 if VELOCE else 14252, 8 if VELOCE else 18      # 18 x 18 come lr10: ogni registro si usa una volta sola
+    r, quante, lato = random.Random(7), 1500 if VELOCE else 14252, 8 if VELOCE else 18      # 18 x 18 come lr10
     cir.nreg = 1200
     cir.iniziali = [r.getrandbits(16) for _ in range(cir.nreg)]
     cir.nodi, cir.scritture = [], []
@@ -756,18 +834,18 @@ def p7():
     t0 = time.time()
     p = V5.Programma(doc, ist, dati)
     t1 = time.time()
-    m, it, n = V5.Macchina(p), G.Interprete(cir), 5
+    m, it, n = V5.Macchina(p), G.Interprete(cir), 5 if VELOCE else 20
     m.scrivi_ingressi_fermi({x: 0 for x in p.ingressi})
-    m.corsa(n)
-    t2 = time.time()
+    m.corsa(n)                                                  # in una corsa sola: la memoria non deve crescere con i Vcycle
+    t2, mb = time.time(), memoria()
     for _ in range(n):
         it.ciclo([0] * cir.ninp)
     P4.confronta(m, it, cir, None, 'P7')
     st, un = doc['statistiche'], (t2 - t1) / n
-    assert VELOCE or 200 * un < 1800
+    assert VELOCE or 200 * un < 1800 and mb < 1000, (un, mb)
     cpu = next((x.split(':')[1].strip() for x in open('/proc/cpuinfo') if x.startswith('model name')), '?')
     return (f'{quante} operazioni, {st["istruzioni"]} istruzioni di cui {st["corsia"]} nella corsia, {lato * lato} core, VCPL {p.vcpl}: caricamento {t1 - t0:.1f} s, '
-            f'{un:.2f} s per Vcycle, 200 Vcycle in {200 * un / 60:.1f} minuti (un core di {cpu})')
+            f'{un:.2f} s per Vcycle, {n} Vcycle in una corsa, {mb:.0f} MB; 200 Vcycle in {200 * un / 60:.1f} minuti, calcolati da questi (un core di {cpu})')
 
 
 # ------------------------------------------------------------------------------------------------ P9
@@ -783,7 +861,7 @@ def p9():
                       {2: [(i, 'XSEND', dict(slot=1 + n + i, a=P(7, 0))) for i in range(n)]} if 1 in chi else {},
                       200, init=[[P(7, 0), 5]], core_init={0: [[1, 5]]}, uscite=usc, lotti=lotti)
         p = V5.Programma(*args)
-        car = V5.Limiti(p, args[1])
+        car = V5.Limiti(p)
         assert {c for x in car.raccolta[0] for c, *_ in x[4]} == {[0, p.base][c] for c in chi}
         # secondo modo: si contano i valori dentro la coda, ciclo per ciclo, dai passi in cui escono
         esce, dentro = collections.defaultdict(list), {}
@@ -798,16 +876,22 @@ def p9():
         su = 2
         while su < giusto:
             su *= 2
-        V5.Limiti(p, args[1], {'XF': su})
-        adatto(p, args[1], {'XF': su // 2}, 'coda degli XSEND', provati)
+        V5.Limiti(p, {'XF': su})
+        adatto(p, {'XF': su // 2}, 'coda degli XSEND', provati)
     assert code[(1,)] == code[(0,)] + p.L - p.Lf                # contando s + L il programma sembrerebbe entrare in una coda più corta
+    # la corsia della FPGA 1 si conta come quella della 0
+    u = {f'u{i}': dict(w=16, parole=[[1, 6, 5]]) for i in range(n)}
+    doc, ist, _ = a_mano({0: []}, None, 200, F=2, uscite=u, lotti=[dict(tipo='uscita', da=1, a='host', voci=[dict(casella=1 + i, uscita=[f'u{i}', 0]) for i in range(n)])])
+    doc['corsie'], dati, doc['corsia_sha256'] = K.scrivi_corsie([dict(fpga=1, init=[[5, 1]], tabella=[0] * 32, posti=[
+        parole([(i, 'XSEND', dict(slot=1 + i, a=5)) for i in range(n)], True)] + [[]] * 7)])
+    assert V5.Limiti(V5.Programma(doc, ist, dati)).picco == {0: 0, 1: code[(1,)]}
     # ogni altro limite: al numero esatto entra, con uno in meno no. Programmi a caso con la corsia
     visti = 0
     for seme in range(40):
         doc, (ist, dati) = G.compila(G.Circuito(seme), seme, F=2, corsie=[0, 1])
         q = V5.Programma(doc, ist, dati)
         try:
-            car = V5.Limiti(q, ist)
+            car = V5.Limiti(q)
         except V5.NonAdatto as e:                               # troppi passi in un periodo corto: è un limite anche questo
             provati[str(e).split(' in un periodo')[0].split(' ')[-1] + ' di raccolta in un periodo'] += 1
             continue
@@ -817,25 +901,25 @@ def p9():
                   'NRIGHE': max(sum(y.righe for y in x) * q.Q for d in (car.arrivi, car.partenze) for x in d.values())}
         for nome, quanto in misure.items():
             if quanto:
-                V5.Limiti(q, ist, {nome: quanto})
-                adatto(q, ist, {nome: quanto - 1}, '', provati)
+                V5.Limiti(q, {nome: quanto})
+                adatto(q, {nome: quanto - 1}, '', provati)
     assert visti >= 20
     # parole di programma di un core normale: 4.096 sì, 4.097 no (il documento potrebbe dire di più)
     for quante in (4096, 4097):
         a = a_mano({0: [(i, 'SET', dict(rd=i % 1792, v=1)) for i in range(quante)]}, {}, 4200, P=5000)
         if quante == 4096:
-            V5.Limiti(V5.Programma(*a), a[1])
+            V5.Limiti(V5.Programma(*a))
         else:
-            adatto(V5.Programma(*a), a[1], {}, 'parole di programma', provati)
+            adatto(V5.Programma(*a), {}, 'parole di programma', provati)
     return f'valori in coda con 60 XSEND di fila: core {code[(0,)]}, corsia {code[(1,)]}, tutti e due {code[(0, 1)]}; limiti provati al numero esatto e uno sotto: {dict(provati)}'
 
 
 CODA = V5.CARICA.MARGINE_CODA + V5.CARICA.LIMITI['DT']          # cicli fra l'uscita di un valore e il posto libero (carica4.py)
 
 
-def adatto(p, ist, limiti, testo, provati):
+def adatto(p, limiti, testo, provati):
     try:
-        V5.Limiti(p, ist, limiti)
+        V5.Limiti(p, limiti)
     except V5.NonAdatto as e:
         assert testo in str(e), e
         provati[next(iter(limiti), 'P')] += 1
@@ -860,6 +944,8 @@ def main():
     VELOCE = '--veloce' in a
     PROCESSI = int(a[a.index('--processi') + 1]) if '--processi' in a else 4
     scelte, male = [x.lower() for x in a if x.upper().startswith('P') and x[1:].isdigit()], 0
+    if [x for x in a if x.upper().startswith('P') and x.lower() not in [f.__name__ for f in PROVE]]:
+        sys.exit(f'prove che ci sono: {" ".join(f.__name__.upper() for f in PROVE)} (P8 è guasti_v5.py)')
     print('file di fuori:', fonti())
     for f in PROVE:
         if scelte and f.__name__ not in scelte:
