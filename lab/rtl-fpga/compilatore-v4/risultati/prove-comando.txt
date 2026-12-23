@@ -1,3 +1,3 @@
-P2, opzioni della riga di comando: {'giuste': 10}
+P2, opzioni della riga di comando: {'giuste': 12}
 P2, riga di comando vera: {'giuste': 13}
 TUTTO BENE

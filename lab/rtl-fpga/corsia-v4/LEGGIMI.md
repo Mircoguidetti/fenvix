@@ -8,7 +8,7 @@ Piano, risultati e revisioni: `docs/rtl-fpga/corsia-v4/interprete/`. Solo Python
 | `modello_v5.py` | l'interprete. Estende `isa-v4/modello_v4.py` da fuori, senza cambiarlo |
 | `genera_v5.py` | circuiti a caso compilati con la corsia, **solo per le prove**: non è il compilatore (C2) |
 | `prove_v5.py` | prove P1-P7 e P9 |
-| `guasti_v5.py` | P8: 100 regole tolte o sbagliate una alla volta, le prove devono accorgersene |
+| `guasti_v5.py` | P8: 101 regole tolte o sbagliate una alla volta, le prove devono accorgersene |
 | `cambi_automatici.py` | P8, seconda parte: un cambio per ogni confronto, numero, segno, condizione e chiamata del modello |
 | `risultati/` | uscite delle ultime corse |
 

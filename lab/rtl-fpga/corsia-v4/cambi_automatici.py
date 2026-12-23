@@ -1,4 +1,5 @@
 """P8, seconda parte: un cambio per ogni confronto, numero, segno, condizione e chiamata di `modello_v5.py`, scritto da un programma e non a mano.
+Una condizione fatta di un nome solo diventa il suo contrario.
 Le prove devono vederli tutti, tranne quelli di `UGUALI`, che non cambiano nessuna risposta: accanto c'è il perché.
 
 Uso: python3 -B cambi_automatici.py [--processi 4] [--parte k/n]      Esce 1 se un cambio sfugge e non è spiegato."""
@@ -49,6 +50,8 @@ def cambi():
             cambia(n, str(n.value + 1))
         elif isinstance(n, ast.Expr) and isinstance(n.value, ast.Call):
             cambia(n, 'pass')
+        elif isinstance(n, ast.If) and not isinstance(n.test, (ast.Compare, ast.BoolOp)):
+            cambia(n.test, f'(not ({testo(n.test)}))')
         elif isinstance(n, ast.IfExp):
             cambia(n, f'({testo(n.body)})')
             cambia(n, f'({testo(n.orelse)})')
@@ -70,11 +73,16 @@ def main():
     arg = sys.argv[1:]
     val = lambda n, d: arg[arg.index(n) + 1] if n in arg else d
     k, n = map(int, val('--parte', '0/1').split('/'))
-    tutti, conta, Q.TEMPO = cambi()[k::n], {'visti': 0, 'uguali': 0, 'SFUGGITI': 0}, 120
+    tutti, conta, Q.TEMPO = cambi()[k::n], {'visti': 0, 'uguali': 0, 'SFUGGITI': 0, 'fermati da tempo o memoria': 0}, 240
+    if not tutti:
+        sys.exit('nessun cambio in questa parte')
     with multiprocessing.get_context('fork').Pool(int(val('--processi', 4)), maxtasksperchild=1) as p:
         for c, chi in p.imap_unordered(_corri, tutti, chunksize=1):
             why = None if chi else perche(c)
-            conta['visti' if chi else 'uguali' if why else 'SFUGGITI'] += 1
+            fermato = chi and (': Tardi' in chi or ': MemoryError' in chi)
+            conta['fermati da tempo o memoria' if fermato else 'visti' if chi else 'uguali' if why else 'SFUGGITI'] += 1
+            if fermato:
+                print('fermato  ', f'riga {c[0]}: {c[3]!r} -> {c[4]!r}', chi, flush=True)
             if not chi:
                 print('uguale   ' if why else 'SFUGGITO ', f'riga {c[0]}: {c[3]!r} -> {c[4]!r}', why or '', flush=True)
     print(f'{len(tutti)} cambi: {conta}')

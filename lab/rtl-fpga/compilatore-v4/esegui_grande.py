@@ -5,7 +5,7 @@ Uso: python esegui_grande.py CHIP.fnx NOME --tolti NOME.tolti.txt --cicli N --a-
 CHIP.fnx è il chip dato al compilatore, non quello riscritto (NOME.lavoro/chip.fnx): così si provano anche stato morto e catene. Il programma non
 deve avere letture anticipate: sarebbero registri che nel chip non ci sono, e a caso non si possono mettere uguali. Ingressi a caso a ogni ciclo e
 registri a caso ogni K cicli (0: solo all'inizio): il valore dipende solo da seme, ciclo e nome, quindi è lo stesso nelle due corse. Dello stato tolto
-si guardano solo i nomi. L'interprete è nel modo `tabella`, più lento ma senza codice Python generato: con quello lr10 passa i 13 GB da solo.
+si guardano solo i nomi. L'interprete è nel modo `tabella`, più lento ma senza codice Python generato: con quello lr10 è stato fermato a 12,94 GB.
 Se non cambia niente la prova non vale.
 """
 import argparse

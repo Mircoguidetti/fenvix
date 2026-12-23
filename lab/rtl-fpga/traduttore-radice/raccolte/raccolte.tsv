@@ -1,0 +1,6 @@
+verilator	https://github.com/verilator/verilator	7620f663a7b971f10a5741e524c4f972bf27e832
+iverilog	https://github.com/steveicarus/iverilog	eb2f75a2a2dc3ef110a323b0e32b08f162b05eae
+yosys	https://github.com/YosysHQ/yosys	9e486d9dca32e78fdff03e4fd227859af8165ae9
+sv-tests	https://github.com/chipsalliance/sv-tests	f1a5ad2d3c8dffd1cba754db630d981d21fe4f07
+vtr	https://github.com/verilog-to-routing/vtr-verilog-to-routing	7ddb18613e7cbcf29e008e22d762793fb7a294c0
+chimera	https://github.com/lac-dcc/chimera	2d152eb1ed0468c32d36cc979a1f13d5756d96f6

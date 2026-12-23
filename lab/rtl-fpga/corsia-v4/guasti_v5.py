@@ -21,10 +21,12 @@ GUASTI = [
     ('Sc può non essere intero', "'Lf', 'Sc', 'Pc', 'vcpl'", "'Lf', 'Pc', 'vcpl'"),
     ('Pc può non essere intero', "'Lf', 'Sc', 'Pc', 'vcpl'", "'Lf', 'Sc', 'vcpl'"),
     ('F enorme', "MV.esige(1 <= doc['F'] <= 8, ", "MV.esige(1 <= doc['F'], "),
-    ('numeri dei core non interi: init e cassetta', ", *(y for z in (*k['init'], *k.get('cassetta', ())) for y in z)", ""),
-    ('numeri dei core non interi: tabella', ", *k['tabella'], *(y", ", *(y"),
-    ('numeri dei core non interi: Rd', "k['core'], k['Rd'], *", "k['core'], *"),
-    ('numeri dei core non interi: numero del core', "(k['fpga'], k['core'], k['Rd'], *", "(k['fpga'], k['Rd'], *"),
+    ('numeri non interi accettati', "        solo_interi(doc)\n", ""),
+    ('numeri non interi: solo nei dizionari', "else enumerate(x) if type(x) in (list, tuple) else ()", "else ()"),
+    ('numeri non interi: solo negli elenchi', "x.items() if type(x) is dict else enumerate(x)", "() if type(x) is dict else enumerate(x)"),
+    ('numeri non interi: vero e falso accettati', "type(x) not in (float, bool)", "type(x) not in (float,)"),
+    ('la parte della rete comincia sempre a 1.792, dai core', "in p.core and p.rete <=", "in p.core and 1792 <="),
+    ('la parte della rete comincia sempre a 1.792, dalla corsia', "d != b and p.rete <=", "d != b and 1792 <="),
     ('SEND alla corsia da un registro oltre R', "MV.esige(v['a'] < self.R and v['u'] == 0", "MV.esige(v['u'] == 0"),
     ('K1-K12 non fatti', "        self._controlli(doc, istruzioni)                        # K1-K12\n", ""),
     ('K1-K12 non fatti sulle FPGA senza corsia', "            c = self.corsie.get(f)\n", "            c = self.corsie.get(f)\n            if not c:\n                continue\n"),
@@ -37,11 +39,10 @@ GUASTI = [
     ('file della corsia non letto', "with open(nome + '.fnxc.bin', 'rb') as f:\n                dati = f.read()", "dati = b''"),
     ('init della corsia lasciato nella mappa', "self.core[(f, self.base)]['init'] = []  ", "pass  "),
     # --- nomi
-    ('nomi della corsia fino a 2.047', "type(r) is int and 0 <= r < K.RC", "type(r) is int and 0 <= r < 2048"),
-    ('nomi della corsia senza tetto', "type(r) is int and 0 <= r < K.RC", "type(r) is int and 0 <= r"),
-    ('nomi della corsia sotto zero', "type(r) is int and 0 <= r < K.RC", "type(r) is int and r < K.RC"),
-    ('nomi non interi', "type(r) is int and 0 <= r < K.RC", "0 <= r < K.RC"),
-    ('nomi in una corsia che non c\'è', "MV.esige(f in self.corsie and type", "MV.esige(type"),
+    ('nomi della corsia fino a 2.047', "0 <= r < K.RC", "0 <= r < 2048"),
+    ('nomi della corsia senza tetto', "0 <= r < K.RC", "0 <= r"),
+    ('nomi della corsia sotto zero', "0 <= r < K.RC", "r < K.RC"),
+    ('nomi in una corsia che non c\'è', "MV.esige(f in self.corsie and 0 <= r", "MV.esige(0 <= r"),
     ('due nomi nello stesso posto', "MV.esige((f, c, r) not in occupati,", "MV.esige(True,"),
     ('parole di un nome non contate', "MV.esige(len(posti) == MV.parole_di(w), f'{n}: {len", "MV.esige(True, f'{n}: {len"),
     ('stato scritto due volte', "MV.esige(arr not in scritti or arr not in self.posti_stato,", "MV.esige(True,"),
@@ -102,7 +103,7 @@ GUASTI = [
     ('in corsa: si ricorda solo l\'ultima scrittura', "self.autore.get((c, r), [])[-1:] + [(T, nome)]", "[(T, nome)]"),
     ('in corsa: temporaneo letto nel ciclo in cui nasce', "any(x[0] < T for x in self.autore", "any(x[0] <= T for x in self.autore"),
     ('note dei collegamenti mai buttate', "            self.colleg = {k: x for k, x in self.colleg.items() if k[1] >= n}\n", ""),
-    ('letture e caselle mai buttate', "            self.letti, self.xsend, self.caselle = {}, set(), set()\n        super()", "            if self.j == self.j0 == 0:\n                self.letti, self.xsend, self.caselle = {}, set(), set()\n        super()"),
+    ('letture e caselle mai buttate', "            self.letti, self.xsend, self.caselle = {}, set(), set()\n        super()", "            self.letti, self.xsend, self.caselle = [getattr(self, x, y) for x, y in (('letti', {}), ('xsend', set()), ('caselle', set()))]\n        super()"),
     ('in corsa: K7 verso un core che non c\'è', "if not ((self.f, v['core']) in p.core and p.rete <= v['rd'] < p.R)", "if not (p.rete <= v['rd'] < p.R)"),
     ('in corsa: K7 dai core, registro oltre R', "in p.core and p.rete <= v['rd'] < p.R", "in p.core and p.rete <= v['rd'] <= p.R"),
     ('in corsa: K7 dalla corsia, registro oltre R', "d != b and p.rete <= v['rd'] < p.R", "d != b and p.rete <= v['rd'] <= p.R"),
@@ -128,7 +129,8 @@ class Tardi(BaseException):
 
 
 def corri(testo):
-    """le prove veloci sul modello scritto in `testo`: quella che se ne accorge, o None"""
+    """le prove veloci sul modello scritto in `testo`: quella che se ne accorge, o None. Se il motivo è 'Tardi' o 'MemoryError' non l'ha preso una
+    prova: il cambio non finisce, o riempie la memoria"""
     m = sys.modules['modello_v5'] = types.ModuleType('modello_v5')
     m.__file__ = os.path.join(QUI, 'modello_v5.py')
 
