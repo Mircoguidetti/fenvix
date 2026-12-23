@@ -102,13 +102,13 @@ def prova_json(da, a):
     for t, dopo in (b'"' + b'a' * 40 + b'\xe2', b'\x80'), (b'"' + b'a' * 40, b'5'), (b'[' + b'0,' * 255 + b'x]', b'"'), (b'[' * 20 + b'"' + b'\\u12', b'5'):
         assert nostro(t, dopo) is None is di_python(t), t
     # la memoria che finisce alla richiesta n, dalla prima
-    for t in b'5', b'"a"', b'null', b'[]', b'{"a":[1,"b"],"c":0}', b'[' + b'0,' * 600 + b'0]':
+    for t, sempre in [(t, s) for t in (b'5', b'"a"', b'null', b'[]', b'[[]]', b'{"a":[1,"b"],"c":0}', b'[' + b'0,' * 600 + b'0]') for s in (0, 1)]:
         n = 1
         while n:
             b, d, err = C.create_string_buffer(t, len(t) + 1), Doc(), C.create_string_buffer(256)
-            lib.memoria.value = n
+            lib.memoria.value, lib.finita.value = n, sempre
             e = leggi(C.byref(d), b, len(t), err, 256)
-            preso, lib.memoria.value = lib.memoria.value == 0, 0
+            preso, lib.memoria.value, lib.finita.value = lib.memoria.value == 0, 0, 0
             lib.L.fnx_json_libera(C.byref(d))
             assert e == (2 if preso else 0), f'{t[:20]}, richiesta {n}: {e}'
             n = n + 1 if preso else 0
@@ -377,6 +377,11 @@ def prova_confini():
                 lib.L.fnxrt_foto_libera(f)
                 lib.L.fnxrt_foto_libera(z)
             assert p.rt.corri(20)[0] == lib.EARGOMENTI, 'il ciclo passa 2^64'
+            al_ciclo(p, (1 << 64) - 6)          # fino all'ultimo ciclo che si può contare, e non uno di più
+            assert p.rt.corri(6)[0] == lib.EARGOMENTI
+            p.corri(5, 1, 0)
+            p.uguale()
+            assert p.rt.ciclo() == (1 << 64) - 1 and p.rt.corri(1)[0] == lib.EARGOMENTI and p.rt.corri(0)[0] == 0
             p.chiudi()
     return f'{corse} corse'
 
@@ -550,6 +555,19 @@ def prova_file_foto():
         p.deve(EFILE, lambda: p.rt.salva(f, file))
         with open(file, 'rb') as o:
             assert o.read() == d and not os.path.lexists(file + '.tmp')
+        n_scritture = 1                         # una scrittura che va male una volta sola, e quella dopo va
+        while n_scritture:
+            lib.scrive.value = n_scritture
+            try:
+                p.rt.salva(f, file)
+                assert lib.scrive.value > 0, f'scrittura {n_scritture} andata male, fotografia salvata'
+                n_scritture = 0
+            except lib.Errore as e:
+                assert e.codice == EFILE and not os.path.exists(file + '.tmp'), e
+                n_scritture += 1
+            lib.scrive.value = 0
+            with open(file, 'rb') as o:
+                assert o.read() == d
         os.mkdir(os.path.join(t, 'cartella'))
         p.deve(EFILE, lambda: p.rt.salva(f, os.path.join(t, 'cartella')))
         assert not os.path.exists(os.path.join(t, 'cartella.tmp')), 'un pezzo di file dimenticato'
@@ -846,6 +864,7 @@ def prova_memoria():
     """la richiesta di memoria n-esima fallisce, per ogni n: niente cambia, e riprovando va"""
     import finta
     import lib
+    import sequenze
     from lib import EMEMORIA
     casi = 0
     with tempfile.TemporaryDirectory() as t:
@@ -907,6 +926,32 @@ def prova_memoria():
                     p.uguale()
             via()
             p.chiudi()
+        # finisce mentre la coda cresce, ma la corsa si ferma prima: quel ciclo non è stato chiesto al banco, e l'errore non va nella fotografia
+        n, visti = 1, 0
+        while n:
+            p, m = con_condizione(t)
+            p.f.anticipo = 30
+            p.rt.deposita([('soglia', 0, [3])])
+            p.rif.deposita([('soglia', 0, [3])])
+            lib.memoria.value = n
+            e = p.rt.corri(50, m, p.b.struttura(1))
+            preso, lib.memoria.value = lib.memoria.value == 0, 0
+            p.pulita()
+            if e[0]:
+                assert preso and e[:2] == (EMEMORIA, 0), e
+            else:
+                assert e == sequenze.attesa(p.rif, p.b, 50, m, p.pezzo)[:4] and p.rt.in_coda() == p.b.prossimo - p.rif.j + preso
+                f = p.rt.fotografa()
+                p.rt.ripristina(f)
+                lib.L.fnxrt_foto_libera(f)
+                assert p.rt.in_coda() == p.b.prossimo - p.rif.j, 'la memoria finita è entrata nella fotografia'
+                visti += preso
+            p.uguale()
+            p.corri(40, 1, 0)
+            p.uguale()
+            p.chiudi()
+            n = n + 1 if preso else 0
+        assert visti
     return f'{casi} richieste fallite'
 
 
@@ -953,6 +998,18 @@ def prova_programmi():
             assert e == codice and testo in cosa, f'doveva dare {codice} "{testo}", ha dato {e} "{cosa}"'
             casi += 1
         prova(buono(), 0, '')
+        n = 1                                   # la memoria che finisce, anche dove si tengono le costanti dei coni
+        while n:
+            lib.memoria.value = n
+            try:
+                lib.Rt(nome, Muta().strada).chiudi()
+                assert lib.memoria.value > 0, f'richiesta {n} fallita, apertura riuscita'
+                n = 0
+            except lib.Errore as e:
+                assert e.codice == lib.EMEMORIA, e
+                n += 1
+                casi += 1
+            lib.memoria.value = 0
 
         def cambia(testo, *dove, codice=EPROGRAMMA):
             """dove: coppie (strada nel documento, valore nuovo); un valore `...` toglie la chiave"""
@@ -1000,6 +1057,8 @@ def prova_programmi():
         cambia('fuori da', (['registri', 'b', 'padrone'], [[0, 0, -1]]))
         cambia('il posto [0, 0, 1] è già di un registro', (['registri', 'b', 'padrone'], [[0, 0, 1]]))
         cambia('è già di un registro', (['registri', 'a', 'copie'], [[[0, 0, 1], [0, 0, 20]]]))
+        cambia('il posto [1, 0, 30] è già di un registro', (['registri', 'a', 'padrone'], [[1, 0, 30], [0, 0, 1]]), (['core', 1, 'core'], 0), (['registri', 'a', 'copie'], []),
+               (['registri', 'z'], dict(w=1, padrone=[[0, 0, 30]], copie=[[[1, 0, 30]]])))         # stesso posto del padrone, ma in un'altra FPGA
         cambia('è già di un registro', (['registri', 'a', 'copie'], [[[0, 0, 0], [1, 3, 5]], [[0, 0, 0], [1, 3, 5]]]))
         cambia('è di un registro', (['uscite', 'u', 'parole'], [[1, 3, 5]]))
         cambia('è di un registro', (['uscite', 'u'], dict(w=32, parole=[[0, 0, 9], [1, 3, 5]])))
@@ -1270,6 +1329,61 @@ def prova_accessi():
     finally:
         finta.Chip, finta.Finta = veri
     return f'{N} parole di fila'
+
+
+def prova_limiti():
+    """derivati che leggono la memoria più grande che ci sia, nell'ultimo core dell'ultima FPGA, con indirizzi dentro e fuori;
+    un file di fotografia che dichiara 2^60 gruppi in un programma senza ingressi"""
+    import finta
+    import lib
+    casi, r = 0, random.Random(1)
+    with tempfile.TemporaryDirectory() as t:
+        nome, file = os.path.join(t, 'p'), os.path.join(t, 'f')
+        for w, voci, base in (16, 32768, 0), (16, 32767, 1), (48, 10922, 2), (32000, 16, 768):
+            for wi in 16, 100:
+                np, ni, posti = -(-w // 16), -(-wi // 16), collections.defaultdict(int)
+
+                def leggi(_x, f, a, d, n, _e):
+                    for i in range(n):
+                        d[i] = posti[f, a + i]
+                    return a >> 20 != 2047      # gli altri core non ci sono
+
+                def scrivi(_x, f, a, d, n, _e):
+                    for i in range(n):
+                        posti[f, a + i] = d[i]
+                    return a >> 20 != 2047
+                s = lib.Strada(x=None)
+                for n in ('programma', 'carica', 'leggi', 'scrivi', 'scrivi_ciclo', 'ingressi_fermi', 'corsa'):
+                    setattr(s, n, lib.FUNZIONI[n](dict(leggi=leggi, scrivi=scrivi).get(n, lambda *_a: 0)))
+                finta.scrivi_file(nome, dict(
+                    isa=4, voli=1, F=8, NX=1, NY=2048, R=2048, W=32768, core=[dict(fpga=f, core=2047, inizio=0, lunghezza=0) for f in (0, 7)],
+                    registri={'i': dict(w=wi, padrone=[[7, 2047, 2047 - q] for q in range(ni)], copie=[]),
+                              'd': dict(w=w, padrone=[[0, 2047, q] for q in range(2000)][:np], copie=[[[7, 2047, q] for q in range(np)]])},
+                    uscite={}, ingressi={}, memorie={'m': dict(fpga=7, core=2047, base=base, w=w, parole_per_voce=np, profondita=voci)},
+                    derivati=[dict(registro='d', memoria='m', nodi=[], indirizzo=['r', 'i'])]))
+                rt = lib.Rt(nome, s)
+                rt.carica()
+                v = [r.getrandbits(w) for _ in range(voci)]
+                rt.deposita([('m', 0, v)])
+                assert rt.leggi(lib.STATO, 'm', 0, voci) == v
+                for i in {x & (1 << wi) - 1 for x in (0, 1, 1023, 1024, 4095, 4096, voci - 1, voci, 65535, 65536, (1 << 32) + 5, (1 << 100) - 1, r.randrange(voci), r.randrange(voci))}:
+                    rt.deposita([('i', 0, [i])])
+                    vuole = v[i] if i < voci else 0
+                    assert rt.leggi(lib.STATO, 'd') == vuole, f'{voci} voci da {w} bit, indirizzo {i}'
+                    for q in range(np):         # la copia dell'altra FPGA
+                        assert posti[7, 2047 << 20 | q] == vuole >> 16 * q & 0xffff
+                    casi += 1
+                f = rt.fotografa()
+                rt.salva(f, file)
+                lib.L.fnxrt_foto_libera(f)
+                with open(file, 'rb') as o:
+                    x = bytearray(o.read()[:-32])
+                x[48:56] = struct.pack('<Q', 1 << 60)
+                with open(file, 'wb') as o:
+                    o.write(x + hashlib.sha256(x).digest())
+                lib.L.fnxrt_foto_libera(rt.foto_da(file))
+                rt.chiudi()
+    return f'{casi} derivati'
 
 
 def prova_forma():
