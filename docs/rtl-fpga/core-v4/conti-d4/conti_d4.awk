@@ -11,7 +11,7 @@ function strada_b(v, f, tx, s, passi, q,   fermo, consegnato, ultimo) {
 # w = VCPL della v4, x = scambio intero in microsecondi
 function strada_c(w, f, x, q, d, volo,   lo, hi, m, k, s, r) {
   s = q * w; r = d * w; if (volo == 2) { s = w; r = w }; if (s - r < CAT * 14) r = s - CAT * 14
-  lo = 0; hi = 1000
+  lo = 0; hi = 5000
   for (k = 0; k < 80; k++) { m = (lo + hi) / 2
     if (m * f >= w && s / f + 14 / f + x <= m + r / f) hi = m; else lo = m }
   return hi }

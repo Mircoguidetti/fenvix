@@ -60,13 +60,13 @@ nostra dentro la FPGA di AWS. *PCIM* = la via con cui una FPGA scrive da sola ne
 
   A pari ordine il programma della v4 è l'1,3-2,4 % più lungo di quello di B. Mandare prima fa partire prima, ma allunga la fila: i conti lo comprendono.
 - **Sono contate solo le parole che qualcuno legge,** 17.216 su 20.165 (il 15 % in meno; MISURATO, `conti-d4/xrcv.txt`). Il compilatore di oggi manda anche le altre: toglierle è nel lavoro del compilatore, uguale per tutte le
-  strade. A mandarle, lo scambio cresce di circa 220 cicli e R non cambia (RIPORTATO, revisore esterno del giro 12).
+  strade. A mandarle, lo scambio cresce di circa 220 cicli e R non cambia (RIPORTATO, revisore esterno del giro 12). Il trasporto invece le conta tutte: è prudente, circa l'1 % del ciclo su lr10 (RIPORTATO, giro 24).
 - **Lo scambio di lr10** è STIMATO: quello del 64 core più 1.699 cicli. È il caso peggiore fra 60, contati dal caricatore (che dà un limite alto) con 3 e 4 copie di ogni core e di ogni
   valore. È prudente per l'obiettivo, ma non per R: con i valori mandati presto può spostarlo verso B, quindi prima di scegliere si misura (§6, passo 4). Con 2 e 3 copie sull'RTL la crescita vera è il 39-59 % di quella contata (5 casi, MISURATO, `scambio_vero.txt`).
 - **Non ancora a posto:** i registri della rete sono 256 per core, e in 3-7 FPGA su 8 qualche core ne vuole di più, fino a 384, in tutte e due le strade. Con al più
   32 valori per lotto invece di 16 il programma peggiore ne vuole ancora 320 (MISURATO). Il compilatore deve mandare quei
   valori più tardi: è dentro i suoi giorni (STIMATO). **Piano B:** banco della rete da 512 registri, 0 BRAM e 536 LUT in più per core (MISURATO con
-  Yosys, `n4-memoria/BANCO-DIVISO.md`; il clock no); a 266 core sono circa 143.000 LUT. Costa 1 giorno (§4), e si decide **prima** della sintesi della v4 (§6, passo 2). Con due cicli in volo ne possono servire di più, e il programma si può
+  Yosys, `n4-memoria/BANCO-DIVISO.md`; il clock no), e gli altri registri scendono da 1.792 a 1.536; a 266 core sono circa 143.000 LUT. Costa 1 giorno (§4), e si decide **prima** della sintesi della v4 (§6, passo 2). Con due cicli in volo ne possono servire di più, e il programma si può
   allungare (`ISA-v4.md` §13): quanto, non è misurato. I margini con due cicli usano il programma a un ciclo; se fosse il 15 % più lungo sarebbero circa 1,33-1,44 invece di 1,33-1,47.
 - **NON misurati:** in che punto del calcolo parte l'ultimo valore per le altre FPGA (**q**); in che punto serve il primo ricevuto (**d**, la scadenza); **quanto
   cresce VCPL** con gli ordini che mandano prima i valori e li usano dopo. Entrano in R e si misurano prima di scegliere (§6, passo 3).
@@ -239,15 +239,17 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
    **Poi si rifà il controllo dell'obiettivo con lo stesso comando,** in ognuno dei tre ordini, con i numeri di lr10 vero, `0 0` al posto delle crescite e in fondo il **trasporto** in µs:
    - trasporto = secondo numero della riga `TX_NS` (caso pesante) diviso 1.000: `python3 conto/otto.py risultati/corsa-21-12.txt risultati/taratura.txt --matrice <file>.txt` in `lab/rtl-fpga/fase3a`;
    - scambio e passi di consegna: `scambio_vero.py 3 <file>.lotti`, che allarga da solo la griglia sopra i 96 core per FPGA;
-   - i clock sono quelli nuovi: per la strada scelta quello di questa sintesi, per l'altra quello della regola "Clock di B" letta sul rapporto nuovo (se la sintesi è di B, per la v4 il più basso fra
-     questo e il suo del passo 2). R non si guarda più: la strada resta quella scelta.
+   - il clock è quello di questa sintesi. R non si guarda più: la strada resta quella scelta.
 
    **Regola unica: le 30 partono se lr10 vero, in tutti e tre gli ordini, sta nel circuito appena sintetizzato e ha un margine di almeno 1.** Se no aspettano e **decide Mirco** fra le soluzioni
    del passo 4; se qualche ordine ce la fa, io consiglio di partire con quello.
-   - **Ci sta** = il caricatore di `scambio_vero.py` accetta il programma (con lr10 vero usa i limiti del circuito: 1.024 righe con 2 lotti in volo, 256 posti di cassetta) e i registri della rete stanno nel
-     banco sintetizzato (256 o 512). Se il caricatore lo rifiuta, di solito A2 non ha tolto abbastanza (§3).
+   - **Ci sta** = il caricatore di `scambio_vero.py` accetta il programma (con lr10 vero usa i limiti del circuito: 1.024 righe con 2 lotti in volo, 256 posti di cassetta), i registri della rete stanno nel
+     banco sintetizzato (256 o 512) e gli altri registri in quelli che restano (1.792 o 1.536; oggi sul 64 core il core più pieno ne usa 1.231 in tutto, RIPORTATO, revisore esterno del giro 24). `xrcv.py`
+     deve stampare anche questi. Se il caricatore lo rifiuta, di solito A2 non ha tolto abbastanza (§3).
    - **Il margine** si legge per la strada scelta, alla taglia sintetizzata (266 core, o 320 con O8). Se il circuito ha due cicli in volo si danno VCPL, distanza e scambio dei programmi ricompilati per due
-     e si legge la colonna **v4**: la colonna "due cicli in volo" è una stima, che serve solo prima di avere quei programmi.
+     e si legge la colonna **v4**: la colonna "due cicli in volo" è una stima, che serve solo prima di avere quei programmi. `scambio_vero.py` oggi misura solo un ciclo in volo, e con due si ferma e lo
+     dice: adattarlo è dentro i 14 giorni (§4).
+   - **lr10 si compila solo per la strada scelta.** Al posto dei numeri dell'altra si ripetono i suoi, e si legge solo il suo margine.
    - **Se la soluzione cambia il circuito** si rifà questa sintesi (un'altra delle 5, o un altro sì di Mirco, 9-20 €). Se cambia il programma (O8, due cicli in volo, un altro ordine degli invii) si
      ricompila anche lr10: ogni volta fino a 143 € e 2,5 giorni in più, con un altro sì di Mirco. Il suo FNX-IR si conserva, così si rifà solo il compilatore.
 
@@ -262,7 +264,7 @@ rete (256 o 512) si sceglie come al passo 2 guardando solo gli ordini di B: i pr
 
 ## 7. Revisione
 Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `review` completa (`--all-specialists`) su conti e contratto 4.1, e un revisore esterno
-(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`97`.
+(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`100`.
 
 | Giro | `plan-ceo-review` | `review` conti e ISA 4.1 | Revisore esterno | Dopo |
 | --- | --- | --- | --- | --- |
@@ -289,3 +291,4 @@ Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `revie
 | 21 | 0 / 0 / 2 / 2 PULITO | 0 / 0 / 0 / 1 PULITO | 0 / 0 / 0 / 0 PULITO | prima delle 30 sintesi si passa lr10 vero nel compilatore (già nel piano, si anticipa); con un margine vicino a 1 Mirco può anche partire così |
 | 22 | 0 / 0 / 2 / 2 PULITO | 0 / 0 / 1 / 1 PULITO | 0 / 0 / 2 / 1 PULITO | passo 5: il comando accetta i numeri di lr10 vero (prima teneva fisso il trasporto stimato); si provano tre ordini; scritto quanto costa ricompilare lr10 |
 | 23 | 0 / 0 / 2 / 3 PULITO | 0 / 0 / 0 / 2 PULITO | 0 / 0 / 1 / 1 PULITO | passo 5: lr10 vero deve anche starci nel circuito (righe, posti, registri), non solo essere veloce; con due cicli in volo si legge il programma ricompilato |
+| 24 | 0 / 0 / 1 / 2 PULITO | 0 / 0 / 0 / 3 PULITO | 0 / 0 / 0 / 1 PULITO | `scambio_vero.py` si ferma da solo con un programma per due cicli in volo, che misurerebbe troppo bello; passo 5 più corto: lr10 si compila solo per la strada scelta |
