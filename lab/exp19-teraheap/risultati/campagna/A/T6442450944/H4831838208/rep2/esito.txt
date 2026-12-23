@@ -1,4 +1,0 @@
-conf=A T=6442450944 heap=4831838208 xmem=4831838208 rep=2 sl=MEMORY_ONLY
-esito=ok stato=finito rc_driver=0
-max_usage=5965389824 failcnt=0
-oom_kill_disable 0 oom_kill 0 

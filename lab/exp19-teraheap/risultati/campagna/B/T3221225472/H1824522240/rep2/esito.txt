@@ -1,4 +1,0 @@
-conf=B T=3221225472 heap=1824522240 xmem=1824522240 rep=2 sl=MEMORY_AND_DISK
-esito=fallito stato=finito rc_driver=1
-max_usage=3221229568 failcnt=462111
-oom_kill_disable 0 oom_kill 8 

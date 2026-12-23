@@ -1,7 +1,0 @@
-URL: https://azuremarketplace.microsoft.com/en-us/marketplace/apps/scaleopslabsltd1672654863049.scaleops_offering
-Scaricata: 2026-12-13 19:17 UTC
-HTTP: 403 text/html 
----
-Azure WAF
-An unexpected error occured.
-20261213T191718Z-er1757f89cbqj4r8hC1CHIdvc40000000nxg0000000062qk

@@ -1,7 +1,0 @@
-URL: https://www.panorama-consulting.com/18-months-to-the-sap-ecc-cliff-and-half-of-customers-still-havent-moved/
-Scaricata: 2026-12-13 19:08 UTC
-HTTP: 403 text/html 
----
-403 Forbidden
-403 Forbidden
-nginx

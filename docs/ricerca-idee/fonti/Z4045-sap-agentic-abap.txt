@@ -1,9 +1,0 @@
-URL: https://www.sap.com/documents/2026/05/90398dd4-547f-0010-bca6-c68f7e60039b.html
-Scaricata: 2026-12-14 13:59 UTC
-HTTP: 403 text/html 
----
-Access Denied
-Access Denied
-You don't have permission to access "http://www.sap.com/documents/2026/05/90398dd4-547f-0010-bca6-c68f7e60039b.html" on this server.
-Reference #18.64013817.1797256744.5d87a4a2
-https://errors.edgesuite.net/18.64013817.1797256744.5d87a4a2

@@ -1,7 +1,0 @@
-F-disco         n=20 RAM_MiB=   60.8 tempo_mediana=0.095 tempo_max=0.124
-F-zram-lz4      n=20 RAM_MiB=  165.9 tempo_mediana=0.091 tempo_max=0.108
-N               n=10 RAM_MiB=  368.3 tempo_mediana=0.087 tempo_max=0.093
-R-anticipato    n=20 RAM_MiB=   24.9 tempo_mediana=0.810 tempo_max=1.485
-S-disco         n=20 RAM_MiB=   77.5 tempo_mediana=0.103 tempo_max=0.127
-S-disco-pigro   n=10 RAM_MiB=   51.1 tempo_mediana=0.127 tempo_max=0.194
-S-zram-lz4      n=20 RAM_MiB=  176.6 tempo_mediana=0.097 tempo_max=0.113

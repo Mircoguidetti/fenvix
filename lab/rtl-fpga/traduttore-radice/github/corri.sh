@@ -1,6 +1,6 @@
 #!/bin/bash
 # Una parte della corsa sulle raccolte, su una macchina GitHub Actions (PIANO.md sezioni 5.4 e 6).
-# Uso: bash corri.sh PARTE PARTI    Cosa correre: github/corsa.txt, righe "elenco modo" oppure "a-caso modo QUANTI SEME".
+# Uso: bash corri.sh PARTE PARTI    Cosa correre: github/corsa.txt, righe "elenco modo", "a-caso modo QUANTI SEME" o "casi modo GRUPPO".
 set -euo pipefail
 QUI=$(cd "$(dirname "$0")" && pwd); RADICE=$(cd "$QUI/.." && pwd); RTL=$(cd "$RADICE/.." && pwd)
 export DEST=${DEST:-$HOME/strumenti} RACC_LAVORO=${RACC_LAVORO:-$HOME/lavoro}
@@ -17,6 +17,9 @@ while read -r elenco modo quanti seme; do
   [[ -z "$elenco" || "$elenco" == \#* ]] && continue
   if [[ "$elenco" == a-caso ]]; then
     python3 -I "$RADICE/casi/a-caso/corri.py" "$modo" "$quanti" "$seme" "$1/$2" 4 || esito=1; continue
+  fi
+  if [[ "$elenco" == casi ]]; then
+    python3 -I "$RADICE/casi/rifai.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue
   fi
   t0=$(date +%s)
   python3 -I "$RADICE/raccolte/scarica.py" "$QUI/$elenco" "$RACC_LAVORO/raccolte"

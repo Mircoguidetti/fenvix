@@ -1,7 +1,8 @@
 # Home v3, versione Opus 5.6 (23/12/2026)
 
-Proposta di home nuova, da confrontare con quella di oggi (fenvix.dev) e con la versione Fable. **Non è online:** il sito
-cambia solo quando Mirco sceglie. Tutto quello che serve è in questa cartella, tranne i caratteri (Archivo e JetBrains Mono), che arrivano da Google Fonts; non c'è nessun passo di build.
+La home di fenvix.dev. **Online dal 23/12/2026** (sì di Mirco): il sito si pubblica con Vercel dal ramo `main` di
+`fenvix-landing`, commit `f20fbe8`, dove questi file stanno in `index.html` e `site/home/`. Là cambiano solo titolo, icone,
+percorsi e immagine per i link condivisi. Questa cartella resta la copia di lavoro: una modifica qui non va online da sola. Tutto quello che serve è in questa cartella, tranne i caratteri (Archivo e JetBrains Mono), che arrivano da Google Fonts; non c'è nessun passo di build.
 
 Per vederla: `python3 -m http.server` in questa cartella, poi `http://localhost:8000`.
 

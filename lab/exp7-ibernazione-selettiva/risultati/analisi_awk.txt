@@ -1,8 +1,0 @@
-H,12   n=20 RAM_pre= 214.0 RAM_tutta= 273.2
-S,60   n=20 RAM_pre= 356.2 RAM_tutta= 400.9
-N,12   n=10 RAM_pre= 833.7 RAM_tutta= 817.4
-S,12   n=20 RAM_pre= 219.2 RAM_tutta= 310.2
-N,60   n=10 RAM_pre= 802.4 RAM_tutta= 796.6
-H,60   n=20 RAM_pre= 198.3 RAM_tutta= 210.8
-W=12: H tiene 0.6% di N in meno di S
-W=60: H tiene 19.7% di N in meno di S

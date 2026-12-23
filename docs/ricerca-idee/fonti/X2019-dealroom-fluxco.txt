@@ -1,5 +1,0 @@
-URL: https://app.dealroom.co/news/note/fluxco-raises-26m-for-ai-platform-to-source-electrical-transformers
-Scaricata: 2026-12-14 13:55 UTC
-HTTP: 403 application/json 
----
-{"code":403,"error":true,"message":"Access from your current VPN, proxy or hosting network is not allowed. Turn it off or switch networks and try again.","reason":"hosting_network"}

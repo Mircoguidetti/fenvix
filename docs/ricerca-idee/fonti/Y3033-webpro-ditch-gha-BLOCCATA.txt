@@ -1,5 +1,0 @@
-URL: https://www.webpronews.com/developers-ditch-github-actions-over-reliability-and-pricing-issues
-Scaricata: 2026-12-14 14:22 UTC
-HTTP: 403 text/html; charset=UTF-8 
----
-Just a moment...

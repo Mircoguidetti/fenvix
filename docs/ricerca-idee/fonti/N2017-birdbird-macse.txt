@@ -1,5 +1,0 @@
-URL: https://cm.twobirds.com/-/media/new-website-content/pdfs/2025/italy/bird-bird-alert_macse.pdf
-Scaricata: 2026-12-13 21:39 UTC
-HTTP: 403 text/html 
----
-Request blocked by WAF IP Restrictions.

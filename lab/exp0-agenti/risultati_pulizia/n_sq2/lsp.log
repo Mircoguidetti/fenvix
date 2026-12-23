@@ -1,9 +1,0 @@
-1797074626301 response id=1 ok
-1797074626723 answered workspace/configuration
-1797074626723 answered client/registerCapability
-1797074799406 open /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/pkgs/core/src/differenceInSeconds/index.ts
-1797074799997 response id=2 ok
-1797074814303 open /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/pkgs/core/src/formatRFC7231/index.ts
-1797074814311 response id=3 ok
-1797074858301 open /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/pkgs/core/src/formatRFC7231/index.ts
-1797074858338 response id=4 ok
