@@ -1,0 +1,76 @@
+{
+ "corsa": "m1_k16_Lf2_s2-dacapo",
+ "uguale_al_pubblicato": true,
+ "calendari": [
+  {
+   "legami": 16,
+   "catene": 9,
+   "legami_con_la_corsia": 0,
+   "legami_spezzati": 0,
+   "catene_spezzate": 0,
+   "da_a": {},
+   "vcpl": 200,
+   "istruzioni_corsia": 718,
+   "errori_di_verifica": {},
+   "danno": {
+    "prove": 0,
+    "cicli_con_riporto_perso": 0,
+    "cicli_sbagliati": 0,
+    "parole_di_stato_sbagliate": 0
+   },
+   "rotti": [],
+   "errori_di_verifica_banchi": {},
+   "pubblicato": false,
+   "colonna": "da capo lista"
+  },
+  {
+   "legami": 16,
+   "catene": 9,
+   "legami_con_la_corsia": 0,
+   "legami_spezzati": 0,
+   "catene_spezzate": 0,
+   "da_a": {},
+   "vcpl": 200,
+   "istruzioni_corsia": 718,
+   "errori_di_verifica": {},
+   "danno": {
+    "prove": 0,
+    "cicli_con_riporto_perso": 0,
+    "cicli_sbagliati": 0,
+    "parole_di_stato_sbagliate": 0
+   },
+   "rotti": [],
+   "errori_di_verifica_banchi": {},
+   "pubblicato": false,
+   "colonna": "da capo B1"
+  },
+  {
+   "legami": 16,
+   "catene": 9,
+   "legami_con_la_corsia": 0,
+   "legami_spezzati": 0,
+   "catene_spezzate": 0,
+   "da_a": {},
+   "vcpl": 160,
+   "istruzioni_corsia": 865,
+   "errori_di_verifica": {},
+   "danno": {
+    "prove": 0,
+    "cicli_con_riporto_perso": 0,
+    "cicli_sbagliati": 0,
+    "parole_di_stato_sbagliate": 0
+   },
+   "rotti": [],
+   "errori_di_verifica_banchi": {},
+   "prova_da_capo": {
+    "esce": 0,
+    "testo": [
+     "corsa m1_k16_Lf2_s2, seme 1: VCPL 160, 1232 istruzioni della corsia, 176 cicli dell'host prima del Vcycle",
+     "letture confrontate 2774: diverse 0",
+     "uscite (scritture e SEND) confrontate 1232: posti con uscite diverse 0"
+    ]
+   },
+   "colonna": "da capo B2"
+  }
+ ]
+}

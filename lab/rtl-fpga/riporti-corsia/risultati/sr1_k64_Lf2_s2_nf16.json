@@ -1,0 +1,1680 @@
+{
+ "corsa": "sr1_k64_Lf2_s2_nf16",
+ "uguale_al_pubblicato": true,
+ "calendari": [
+  {
+   "legami": 108,
+   "catene": 51,
+   "legami_con_la_corsia": 30,
+   "legami_spezzati": 13,
+   "catene_spezzate": 13,
+   "da_a": {
+    "normale -> corsia": 13
+   },
+   "vcpl": 781,
+   "istruzioni_corsia": 5234,
+   "errori_di_verifica": {},
+   "danno": {
+    "prove": 200,
+    "cicli_con_riporto_perso": 191,
+    "cicli_sbagliati": 24,
+    "parole_di_stato_sbagliate": 3
+   },
+   "rotti": [
+    [
+     3963,
+     "ADDC",
+     64,
+     3962,
+     "ADD",
+     17
+    ],
+    [
+     13470,
+     "ADDC",
+     64,
+     13469,
+     "ADDC",
+     34
+    ],
+    [
+     17599,
+     "ADDC",
+     64,
+     17598,
+     "ADDC",
+     44
+    ],
+    [
+     17603,
+     "ADDC",
+     64,
+     17602,
+     "ADD",
+     44
+    ],
+    [
+     17611,
+     "ADDC",
+     64,
+     17610,
+     "ADDC",
+     44
+    ],
+    [
+     17616,
+     "ADDC",
+     64,
+     17615,
+     "ADDC",
+     44
+    ],
+    [
+     17620,
+     "ADDC",
+     64,
+     17619,
+     "ADD",
+     44
+    ],
+    [
+     17627,
+     "ADDC",
+     64,
+     17626,
+     "ADDC",
+     44
+    ],
+    [
+     17631,
+     "ADDC",
+     64,
+     17630,
+     "ADD",
+     44
+    ],
+    [
+     17635,
+     "ADDC",
+     64,
+     17634,
+     "ADD",
+     44
+    ],
+    [
+     17648,
+     "ADDC",
+     64,
+     17647,
+     "ADDC",
+     44
+    ],
+    [
+     22203,
+     "ADDC",
+     64,
+     22202,
+     "ADD",
+     56
+    ],
+    [
+     23885,
+     "ADDC",
+     64,
+     23884,
+     "ADDC",
+     26
+    ]
+   ],
+   "colonna": "gruppo:isa lista"
+  },
+  {
+   "legami": 108,
+   "catene": 51,
+   "legami_con_la_corsia": 30,
+   "legami_spezzati": 13,
+   "catene_spezzate": 13,
+   "da_a": {
+    "normale -> corsia": 13
+   },
+   "vcpl": 730,
+   "istruzioni_corsia": 5234,
+   "errori_di_verifica": {},
+   "danno": {
+    "prove": 200,
+    "cicli_con_riporto_perso": 191,
+    "cicli_sbagliati": 24,
+    "parole_di_stato_sbagliate": 3
+   },
+   "rotti": [
+    [
+     3963,
+     "ADDC",
+     64,
+     3962,
+     "ADD",
+     17
+    ],
+    [
+     13470,
+     "ADDC",
+     64,
+     13469,
+     "ADDC",
+     34
+    ],
+    [
+     17599,
+     "ADDC",
+     64,
+     17598,
+     "ADDC",
+     44
+    ],
+    [
+     17603,
+     "ADDC",
+     64,
+     17602,
+     "ADD",
+     44
+    ],
+    [
+     17611,
+     "ADDC",
+     64,
+     17610,
+     "ADDC",
+     44
+    ],
+    [
+     17616,
+     "ADDC",
+     64,
+     17615,
+     "ADDC",
+     44
+    ],
+    [
+     17620,
+     "ADDC",
+     64,
+     17619,
+     "ADD",
+     44
+    ],
+    [
+     17627,
+     "ADDC",
+     64,
+     17626,
+     "ADDC",
+     44
+    ],
+    [
+     17631,
+     "ADDC",
+     64,
+     17630,
+     "ADD",
+     44
+    ],
+    [
+     17635,
+     "ADDC",
+     64,
+     17634,
+     "ADD",
+     44
+    ],
+    [
+     17648,
+     "ADDC",
+     64,
+     17647,
+     "ADDC",
+     44
+    ],
+    [
+     22203,
+     "ADDC",
+     64,
+     22202,
+     "ADD",
+     56
+    ],
+    [
+     23885,
+     "ADDC",
+     64,
+     23884,
+     "ADDC",
+     26
+    ]
+   ],
+   "colonna": "gruppo:isa B1"
+  },
+  {
+   "legami": 108,
+   "catene": 51,
+   "legami_con_la_corsia": 30,
+   "legami_spezzati": 13,
+   "catene_spezzate": 13,
+   "da_a": {
+    "normale -> corsia": 13
+   },
+   "vcpl": 557,
+   "istruzioni_corsia": 5665,
+   "errori_di_verifica": {},
+   "danno": {
+    "prove": 200,
+    "cicli_con_riporto_perso": 191,
+    "cicli_sbagliati": 24,
+    "parole_di_stato_sbagliate": 3
+   },
+   "rotti": [
+    [
+     3963,
+     "ADDC",
+     64,
+     3962,
+     "ADD",
+     17
+    ],
+    [
+     13470,
+     "ADDC",
+     64,
+     13469,
+     "ADDC",
+     34
+    ],
+    [
+     17599,
+     "ADDC",
+     64,
+     17598,
+     "ADDC",
+     44
+    ],
+    [
+     17603,
+     "ADDC",
+     64,
+     17602,
+     "ADD",
+     44
+    ],
+    [
+     17611,
+     "ADDC",
+     64,
+     17610,
+     "ADDC",
+     44
+    ],
+    [
+     17616,
+     "ADDC",
+     64,
+     17615,
+     "ADDC",
+     44
+    ],
+    [
+     17620,
+     "ADDC",
+     64,
+     17619,
+     "ADD",
+     44
+    ],
+    [
+     17627,
+     "ADDC",
+     64,
+     17626,
+     "ADDC",
+     44
+    ],
+    [
+     17631,
+     "ADDC",
+     64,
+     17630,
+     "ADD",
+     44
+    ],
+    [
+     17635,
+     "ADDC",
+     64,
+     17634,
+     "ADD",
+     44
+    ],
+    [
+     17648,
+     "ADDC",
+     64,
+     17647,
+     "ADDC",
+     44
+    ],
+    [
+     22203,
+     "ADDC",
+     64,
+     22202,
+     "ADD",
+     56
+    ],
+    [
+     23885,
+     "ADDC",
+     64,
+     23884,
+     "ADDC",
+     26
+    ]
+   ],
+   "colonna": "gruppo:isa B2"
+  },
+  {
+   "legami": 108,
+   "catene": 51,
+   "legami_con_la_corsia": 30,
+   "legami_spezzati": 13,
+   "catene_spezzate": 13,
+   "da_a": {
+    "normale -> corsia": 13
+   },
+   "vcpl": 836,
+   "istruzioni_corsia": 5234,
+   "errori_di_verifica": {},
+   "danno": {
+    "prove": 200,
+    "cicli_con_riporto_perso": 191,
+    "cicli_sbagliati": 24,
+    "parole_di_stato_sbagliate": 3
+   },
+   "rotti": [
+    [
+     3963,
+     "ADDC",
+     64,
+     3962,
+     "ADD",
+     17
+    ],
+    [
+     13470,
+     "ADDC",
+     64,
+     13469,
+     "ADDC",
+     34
+    ],
+    [
+     17599,
+     "ADDC",
+     64,
+     17598,
+     "ADDC",
+     44
+    ],
+    [
+     17603,
+     "ADDC",
+     64,
+     17602,
+     "ADD",
+     44
+    ],
+    [
+     17611,
+     "ADDC",
+     64,
+     17610,
+     "ADDC",
+     44
+    ],
+    [
+     17616,
+     "ADDC",
+     64,
+     17615,
+     "ADDC",
+     44
+    ],
+    [
+     17620,
+     "ADDC",
+     64,
+     17619,
+     "ADD",
+     44
+    ],
+    [
+     17627,
+     "ADDC",
+     64,
+     17626,
+     "ADDC",
+     44
+    ],
+    [
+     17631,
+     "ADDC",
+     64,
+     17630,
+     "ADD",
+     44
+    ],
+    [
+     17635,
+     "ADDC",
+     64,
+     17634,
+     "ADD",
+     44
+    ],
+    [
+     17648,
+     "ADDC",
+     64,
+     17647,
+     "ADDC",
+     44
+    ],
+    [
+     22203,
+     "ADDC",
+     64,
+     22202,
+     "ADD",
+     56
+    ],
+    [
+     23885,
+     "ADDC",
+     64,
+     23884,
+     "ADDC",
+     26
+    ]
+   ],
+   "colonna": "gruppo:fuso lista"
+  },
+  {
+   "legami": 108,
+   "catene": 51,
+   "legami_con_la_corsia": 30,
+   "legami_spezzati": 13,
+   "catene_spezzate": 13,
+   "da_a": {
+    "normale -> corsia": 13
+   },
+   "vcpl": 705,
+   "istruzioni_corsia": 5234,
+   "errori_di_verifica": {},
+   "danno": {
+    "prove": 200,
+    "cicli_con_riporto_perso": 191,
+    "cicli_sbagliati": 24,
+    "parole_di_stato_sbagliate": 3
+   },
+   "rotti": [
+    [
+     3963,
+     "ADDC",
+     64,
+     3962,
+     "ADD",
+     17
+    ],
+    [
+     13470,
+     "ADDC",
+     64,
+     13469,
+     "ADDC",
+     34
+    ],
+    [
+     17599,
+     "ADDC",
+     64,
+     17598,
+     "ADDC",
+     44
+    ],
+    [
+     17603,
+     "ADDC",
+     64,
+     17602,
+     "ADD",
+     44
+    ],
+    [
+     17611,
+     "ADDC",
+     64,
+     17610,
+     "ADDC",
+     44
+    ],
+    [
+     17616,
+     "ADDC",
+     64,
+     17615,
+     "ADDC",
+     44
+    ],
+    [
+     17620,
+     "ADDC",
+     64,
+     17619,
+     "ADD",
+     44
+    ],
+    [
+     17627,
+     "ADDC",
+     64,
+     17626,
+     "ADDC",
+     44
+    ],
+    [
+     17631,
+     "ADDC",
+     64,
+     17630,
+     "ADD",
+     44
+    ],
+    [
+     17635,
+     "ADDC",
+     64,
+     17634,
+     "ADD",
+     44
+    ],
+    [
+     17648,
+     "ADDC",
+     64,
+     17647,
+     "ADDC",
+     44
+    ],
+    [
+     22203,
+     "ADDC",
+     64,
+     22202,
+     "ADD",
+     56
+    ],
+    [
+     23885,
+     "ADDC",
+     64,
+     23884,
+     "ADDC",
+     26
+    ]
+   ],
+   "colonna": "gruppo:fuso B1"
+  },
+  {
+   "legami": 108,
+   "catene": 51,
+   "legami_con_la_corsia": 30,
+   "legami_spezzati": 13,
+   "catene_spezzate": 13,
+   "da_a": {
+    "normale -> corsia": 13
+   },
+   "vcpl": 527,
+   "istruzioni_corsia": 5920,
+   "errori_di_verifica": {},
+   "danno": {
+    "prove": 200,
+    "cicli_con_riporto_perso": 191,
+    "cicli_sbagliati": 24,
+    "parole_di_stato_sbagliate": 3
+   },
+   "rotti": [
+    [
+     3963,
+     "ADDC",
+     64,
+     3962,
+     "ADD",
+     17
+    ],
+    [
+     13470,
+     "ADDC",
+     64,
+     13469,
+     "ADDC",
+     34
+    ],
+    [
+     17599,
+     "ADDC",
+     64,
+     17598,
+     "ADDC",
+     44
+    ],
+    [
+     17603,
+     "ADDC",
+     64,
+     17602,
+     "ADD",
+     44
+    ],
+    [
+     17611,
+     "ADDC",
+     64,
+     17610,
+     "ADDC",
+     44
+    ],
+    [
+     17616,
+     "ADDC",
+     64,
+     17615,
+     "ADDC",
+     44
+    ],
+    [
+     17620,
+     "ADDC",
+     64,
+     17619,
+     "ADD",
+     44
+    ],
+    [
+     17627,
+     "ADDC",
+     64,
+     17626,
+     "ADDC",
+     44
+    ],
+    [
+     17631,
+     "ADDC",
+     64,
+     17630,
+     "ADD",
+     44
+    ],
+    [
+     17635,
+     "ADDC",
+     64,
+     17634,
+     "ADD",
+     44
+    ],
+    [
+     17648,
+     "ADDC",
+     64,
+     17647,
+     "ADDC",
+     44
+    ],
+    [
+     22203,
+     "ADDC",
+     64,
+     22202,
+     "ADD",
+     56
+    ],
+    [
+     23885,
+     "ADDC",
+     64,
+     23884,
+     "ADDC",
+     26
+    ]
+   ],
+   "colonna": "gruppo:fuso B2"
+  },
+  {
+   "legami": 108,
+   "catene": 51,
+   "legami_con_la_corsia": 30,
+   "legami_spezzati": 15,
+   "catene_spezzate": 15,
+   "da_a": {
+    "normale -> corsia": 13,
+    "corsia -> corsia": 2
+   },
+   "vcpl": 1057,
+   "istruzioni_corsia": 5234,
+   "errori_di_verifica": {},
+   "danno": {
+    "prove": 200,
+    "cicli_con_riporto_perso": 193,
+    "cicli_sbagliati": 37,
+    "parole_di_stato_sbagliate": 6
+   },
+   "rotti": [
+    [
+     3963,
+     "ADDC",
+     64,
+     3962,
+     "ADD",
+     17
+    ],
+    [
+     11581,
+     "ADDC",
+     67,
+     11580,
+     "ADDC",
+     69
+    ],
+    [
+     11585,
+     "ADDC",
+     67,
+     11584,
+     "ADDC",
+     69
+    ],
+    [
+     13470,
+     "ADDC",
+     65,
+     13469,
+     "ADDC",
+     34
+    ],
+    [
+     17599,
+     "ADDC",
+     70,
+     17598,
+     "ADDC",
+     44
+    ],
+    [
+     17603,
+     "ADDC",
+     70,
+     17602,
+     "ADD",
+     44
+    ],
+    [
+     17611,
+     "ADDC",
+     70,
+     17610,
+     "ADDC",
+     44
+    ],
+    [
+     17616,
+     "ADDC",
+     70,
+     17615,
+     "ADDC",
+     44
+    ],
+    [
+     17620,
+     "ADDC",
+     70,
+     17619,
+     "ADD",
+     44
+    ],
+    [
+     17627,
+     "ADDC",
+     70,
+     17626,
+     "ADDC",
+     44
+    ],
+    [
+     17631,
+     "ADDC",
+     70,
+     17630,
+     "ADD",
+     44
+    ],
+    [
+     17635,
+     "ADDC",
+     70,
+     17634,
+     "ADD",
+     44
+    ],
+    [
+     17648,
+     "ADDC",
+     70,
+     17647,
+     "ADDC",
+     44
+    ],
+    [
+     22203,
+     "ADDC",
+     78,
+     22202,
+     "ADD",
+     56
+    ],
+    [
+     23885,
+     "ADDC",
+     66,
+     23884,
+     "ADDC",
+     26
+    ]
+   ],
+   "con_catene": {
+    "legami": 108,
+    "catene": 51,
+    "legami_con_la_corsia": 40,
+    "legami_spezzati": 7,
+    "catene_spezzate": 7,
+    "da_a": {
+     "corsia -> corsia": 7
+    }
+   },
+   "colonna": "separati:isa lista"
+  },
+  {
+   "legami": 108,
+   "catene": 51,
+   "legami_con_la_corsia": 30,
+   "legami_spezzati": 15,
+   "catene_spezzate": 15,
+   "da_a": {
+    "normale -> corsia": 13,
+    "corsia -> corsia": 2
+   },
+   "vcpl": 942,
+   "istruzioni_corsia": 5234,
+   "errori_di_verifica": {},
+   "danno": {
+    "prove": 200,
+    "cicli_con_riporto_perso": 193,
+    "cicli_sbagliati": 37,
+    "parole_di_stato_sbagliate": 6
+   },
+   "rotti": [
+    [
+     3963,
+     "ADDC",
+     64,
+     3962,
+     "ADD",
+     17
+    ],
+    [
+     11581,
+     "ADDC",
+     67,
+     11580,
+     "ADDC",
+     69
+    ],
+    [
+     11585,
+     "ADDC",
+     67,
+     11584,
+     "ADDC",
+     69
+    ],
+    [
+     13470,
+     "ADDC",
+     65,
+     13469,
+     "ADDC",
+     34
+    ],
+    [
+     17599,
+     "ADDC",
+     70,
+     17598,
+     "ADDC",
+     44
+    ],
+    [
+     17603,
+     "ADDC",
+     70,
+     17602,
+     "ADD",
+     44
+    ],
+    [
+     17611,
+     "ADDC",
+     70,
+     17610,
+     "ADDC",
+     44
+    ],
+    [
+     17616,
+     "ADDC",
+     70,
+     17615,
+     "ADDC",
+     44
+    ],
+    [
+     17620,
+     "ADDC",
+     70,
+     17619,
+     "ADD",
+     44
+    ],
+    [
+     17627,
+     "ADDC",
+     70,
+     17626,
+     "ADDC",
+     44
+    ],
+    [
+     17631,
+     "ADDC",
+     70,
+     17630,
+     "ADD",
+     44
+    ],
+    [
+     17635,
+     "ADDC",
+     70,
+     17634,
+     "ADD",
+     44
+    ],
+    [
+     17648,
+     "ADDC",
+     70,
+     17647,
+     "ADDC",
+     44
+    ],
+    [
+     22203,
+     "ADDC",
+     78,
+     22202,
+     "ADD",
+     56
+    ],
+    [
+     23885,
+     "ADDC",
+     66,
+     23884,
+     "ADDC",
+     26
+    ]
+   ],
+   "con_catene": {
+    "legami": 108,
+    "catene": 51,
+    "legami_con_la_corsia": 40,
+    "legami_spezzati": 7,
+    "catene_spezzate": 7,
+    "da_a": {
+     "corsia -> corsia": 7
+    }
+   },
+   "colonna": "separati:isa B1"
+  },
+  {
+   "legami": 108,
+   "catene": 51,
+   "legami_con_la_corsia": 30,
+   "legami_spezzati": 15,
+   "catene_spezzate": 15,
+   "da_a": {
+    "normale -> corsia": 13,
+    "corsia -> corsia": 2
+   },
+   "vcpl": 942,
+   "istruzioni_corsia": 5234,
+   "errori_di_verifica": {},
+   "danno": {
+    "prove": 200,
+    "cicli_con_riporto_perso": 193,
+    "cicli_sbagliati": 37,
+    "parole_di_stato_sbagliate": 6
+   },
+   "rotti": [
+    [
+     3963,
+     "ADDC",
+     64,
+     3962,
+     "ADD",
+     17
+    ],
+    [
+     11581,
+     "ADDC",
+     67,
+     11580,
+     "ADDC",
+     69
+    ],
+    [
+     11585,
+     "ADDC",
+     67,
+     11584,
+     "ADDC",
+     69
+    ],
+    [
+     13470,
+     "ADDC",
+     65,
+     13469,
+     "ADDC",
+     34
+    ],
+    [
+     17599,
+     "ADDC",
+     70,
+     17598,
+     "ADDC",
+     44
+    ],
+    [
+     17603,
+     "ADDC",
+     70,
+     17602,
+     "ADD",
+     44
+    ],
+    [
+     17611,
+     "ADDC",
+     70,
+     17610,
+     "ADDC",
+     44
+    ],
+    [
+     17616,
+     "ADDC",
+     70,
+     17615,
+     "ADDC",
+     44
+    ],
+    [
+     17620,
+     "ADDC",
+     70,
+     17619,
+     "ADD",
+     44
+    ],
+    [
+     17627,
+     "ADDC",
+     70,
+     17626,
+     "ADDC",
+     44
+    ],
+    [
+     17631,
+     "ADDC",
+     70,
+     17630,
+     "ADD",
+     44
+    ],
+    [
+     17635,
+     "ADDC",
+     70,
+     17634,
+     "ADD",
+     44
+    ],
+    [
+     17648,
+     "ADDC",
+     70,
+     17647,
+     "ADDC",
+     44
+    ],
+    [
+     22203,
+     "ADDC",
+     78,
+     22202,
+     "ADD",
+     56
+    ],
+    [
+     23885,
+     "ADDC",
+     66,
+     23884,
+     "ADDC",
+     26
+    ]
+   ],
+   "con_catene": {
+    "legami": 108,
+    "catene": 51,
+    "legami_con_la_corsia": 40,
+    "legami_spezzati": 7,
+    "catene_spezzate": 7,
+    "da_a": {
+     "corsia -> corsia": 7
+    }
+   },
+   "colonna": "separati:isa B2"
+  },
+  {
+   "legami": 108,
+   "catene": 51,
+   "legami_con_la_corsia": 30,
+   "legami_spezzati": 15,
+   "catene_spezzate": 15,
+   "da_a": {
+    "normale -> corsia": 13,
+    "corsia -> corsia": 2
+   },
+   "vcpl": 1061,
+   "istruzioni_corsia": 5234,
+   "errori_di_verifica": {},
+   "danno": {
+    "prove": 200,
+    "cicli_con_riporto_perso": 193,
+    "cicli_sbagliati": 37,
+    "parole_di_stato_sbagliate": 6
+   },
+   "rotti": [
+    [
+     3963,
+     "ADDC",
+     64,
+     3962,
+     "ADD",
+     17
+    ],
+    [
+     11581,
+     "ADDC",
+     67,
+     11580,
+     "ADDC",
+     69
+    ],
+    [
+     11585,
+     "ADDC",
+     67,
+     11584,
+     "ADDC",
+     69
+    ],
+    [
+     13470,
+     "ADDC",
+     65,
+     13469,
+     "ADDC",
+     34
+    ],
+    [
+     17599,
+     "ADDC",
+     70,
+     17598,
+     "ADDC",
+     44
+    ],
+    [
+     17603,
+     "ADDC",
+     70,
+     17602,
+     "ADD",
+     44
+    ],
+    [
+     17611,
+     "ADDC",
+     70,
+     17610,
+     "ADDC",
+     44
+    ],
+    [
+     17616,
+     "ADDC",
+     70,
+     17615,
+     "ADDC",
+     44
+    ],
+    [
+     17620,
+     "ADDC",
+     70,
+     17619,
+     "ADD",
+     44
+    ],
+    [
+     17627,
+     "ADDC",
+     70,
+     17626,
+     "ADDC",
+     44
+    ],
+    [
+     17631,
+     "ADDC",
+     70,
+     17630,
+     "ADD",
+     44
+    ],
+    [
+     17635,
+     "ADDC",
+     70,
+     17634,
+     "ADD",
+     44
+    ],
+    [
+     17648,
+     "ADDC",
+     70,
+     17647,
+     "ADDC",
+     44
+    ],
+    [
+     22203,
+     "ADDC",
+     78,
+     22202,
+     "ADD",
+     56
+    ],
+    [
+     23885,
+     "ADDC",
+     66,
+     23884,
+     "ADDC",
+     26
+    ]
+   ],
+   "con_catene": {
+    "legami": 108,
+    "catene": 51,
+    "legami_con_la_corsia": 40,
+    "legami_spezzati": 7,
+    "catene_spezzate": 7,
+    "da_a": {
+     "corsia -> corsia": 7
+    }
+   },
+   "colonna": "separati:fuso lista"
+  },
+  {
+   "legami": 108,
+   "catene": 51,
+   "legami_con_la_corsia": 30,
+   "legami_spezzati": 15,
+   "catene_spezzate": 15,
+   "da_a": {
+    "normale -> corsia": 13,
+    "corsia -> corsia": 2
+   },
+   "vcpl": 912,
+   "istruzioni_corsia": 5234,
+   "errori_di_verifica": {},
+   "danno": {
+    "prove": 200,
+    "cicli_con_riporto_perso": 193,
+    "cicli_sbagliati": 37,
+    "parole_di_stato_sbagliate": 6
+   },
+   "rotti": [
+    [
+     3963,
+     "ADDC",
+     64,
+     3962,
+     "ADD",
+     17
+    ],
+    [
+     11581,
+     "ADDC",
+     67,
+     11580,
+     "ADDC",
+     69
+    ],
+    [
+     11585,
+     "ADDC",
+     67,
+     11584,
+     "ADDC",
+     69
+    ],
+    [
+     13470,
+     "ADDC",
+     65,
+     13469,
+     "ADDC",
+     34
+    ],
+    [
+     17599,
+     "ADDC",
+     70,
+     17598,
+     "ADDC",
+     44
+    ],
+    [
+     17603,
+     "ADDC",
+     70,
+     17602,
+     "ADD",
+     44
+    ],
+    [
+     17611,
+     "ADDC",
+     70,
+     17610,
+     "ADDC",
+     44
+    ],
+    [
+     17616,
+     "ADDC",
+     70,
+     17615,
+     "ADDC",
+     44
+    ],
+    [
+     17620,
+     "ADDC",
+     70,
+     17619,
+     "ADD",
+     44
+    ],
+    [
+     17627,
+     "ADDC",
+     70,
+     17626,
+     "ADDC",
+     44
+    ],
+    [
+     17631,
+     "ADDC",
+     70,
+     17630,
+     "ADD",
+     44
+    ],
+    [
+     17635,
+     "ADDC",
+     70,
+     17634,
+     "ADD",
+     44
+    ],
+    [
+     17648,
+     "ADDC",
+     70,
+     17647,
+     "ADDC",
+     44
+    ],
+    [
+     22203,
+     "ADDC",
+     78,
+     22202,
+     "ADD",
+     56
+    ],
+    [
+     23885,
+     "ADDC",
+     66,
+     23884,
+     "ADDC",
+     26
+    ]
+   ],
+   "con_catene": {
+    "legami": 108,
+    "catene": 51,
+    "legami_con_la_corsia": 40,
+    "legami_spezzati": 7,
+    "catene_spezzate": 7,
+    "da_a": {
+     "corsia -> corsia": 7
+    }
+   },
+   "colonna": "separati:fuso B1"
+  },
+  {
+   "legami": 108,
+   "catene": 51,
+   "legami_con_la_corsia": 30,
+   "legami_spezzati": 15,
+   "catene_spezzate": 15,
+   "da_a": {
+    "normale -> corsia": 13,
+    "corsia -> corsia": 2
+   },
+   "vcpl": 912,
+   "istruzioni_corsia": 5234,
+   "errori_di_verifica": {},
+   "danno": {
+    "prove": 200,
+    "cicli_con_riporto_perso": 193,
+    "cicli_sbagliati": 37,
+    "parole_di_stato_sbagliate": 6
+   },
+   "rotti": [
+    [
+     3963,
+     "ADDC",
+     64,
+     3962,
+     "ADD",
+     17
+    ],
+    [
+     11581,
+     "ADDC",
+     67,
+     11580,
+     "ADDC",
+     69
+    ],
+    [
+     11585,
+     "ADDC",
+     67,
+     11584,
+     "ADDC",
+     69
+    ],
+    [
+     13470,
+     "ADDC",
+     65,
+     13469,
+     "ADDC",
+     34
+    ],
+    [
+     17599,
+     "ADDC",
+     70,
+     17598,
+     "ADDC",
+     44
+    ],
+    [
+     17603,
+     "ADDC",
+     70,
+     17602,
+     "ADD",
+     44
+    ],
+    [
+     17611,
+     "ADDC",
+     70,
+     17610,
+     "ADDC",
+     44
+    ],
+    [
+     17616,
+     "ADDC",
+     70,
+     17615,
+     "ADDC",
+     44
+    ],
+    [
+     17620,
+     "ADDC",
+     70,
+     17619,
+     "ADD",
+     44
+    ],
+    [
+     17627,
+     "ADDC",
+     70,
+     17626,
+     "ADDC",
+     44
+    ],
+    [
+     17631,
+     "ADDC",
+     70,
+     17630,
+     "ADD",
+     44
+    ],
+    [
+     17635,
+     "ADDC",
+     70,
+     17634,
+     "ADD",
+     44
+    ],
+    [
+     17648,
+     "ADDC",
+     70,
+     17647,
+     "ADDC",
+     44
+    ],
+    [
+     22203,
+     "ADDC",
+     78,
+     22202,
+     "ADD",
+     56
+    ],
+    [
+     23885,
+     "ADDC",
+     66,
+     23884,
+     "ADDC",
+     26
+    ]
+   ],
+   "con_catene": {
+    "legami": 108,
+    "catene": 51,
+    "legami_con_la_corsia": 40,
+    "legami_spezzati": 7,
+    "catene_spezzate": 7,
+    "da_a": {
+     "corsia -> corsia": 7
+    }
+   },
+   "colonna": "separati:fuso B2"
+  }
+ ]
+}
