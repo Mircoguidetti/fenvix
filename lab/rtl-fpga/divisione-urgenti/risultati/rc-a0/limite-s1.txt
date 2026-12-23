@@ -1,0 +1,3 @@
+calcolo: istruzioni nel core più carico 3244, cammino più lungo 1812
+X 1746: nessun calendario sotto 3284 (giro di 2 parole fra le FPGA)
+X 2717: nessun calendario sotto 4255 (giro di 2 parole fra le FPGA)

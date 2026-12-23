@@ -1,0 +1,22 @@
+calcolo senza scambio: A2 4605, con queste divisioni 3601 [3581, 3601, 3325, 3557, 3399, 3575, 3581, 3462]; 56 s
+   X 2666: al più 3 lotti per coppia (168 in tutto): P 4790
+   X 2666: al più 6 lotti per coppia (336 in tutto): P 4650
+   X 2666: un lotto per coppia P 4889; un lotto per parola P 4616
+   FPGA 3: core [77] con troppi registri di rete; margine 400: 357, P 4650
+   FPGA 3: core [77] con troppi registri di rete; margine 200: 321, P 4650
+   FPGA 3: core [77] con troppi registri di rete; margine 100: 317, P 4656
+   FPGA 3: core [77] con troppi registri di rete; margine 50: 293, P 4656
+   FPGA 3: core [77] con troppi registri di rete; margine 100: 324, P 4650
+   FPGA 3: core [77] con troppi registri di rete; margine 50: 275, P 4650
+   FPGA 3: core [77] con troppi registri di rete; margine 25: 261, P 4656
+   FPGA 3: core [77] con troppi registri di rete; margine 100: 304, P 4656
+   FPGA 3: core [77] con troppi registri di rete; margine 50: 280, P 4656
+   FPGA 3: core [77] con troppi registri di rete; margine 25: 259, P 4650
+   FPGA 3: core [77] con troppi registri di rete; margine 100: 303, P 4656
+   FPGA 3: core [77] con troppi registri di rete; margine 50: 266, P 4656
+   FPGA 3: core [77] con troppi registri di rete; margine 25: 236, P 4650
+X 2666: P 4650; 386 lotti (di parole non lette 50), al più 49 in uscita e 49 in arrivo; calcolo per FPGA [3948, 4202, 3626, 4638, 3823, 3941, 3918, 3691]; registri di rete 236; 172 s
+   X 1700: al più 3 lotti per coppia (70 in tutto): P 4212
+   X 1700: al più 6 lotti per coppia (91 in tutto): P 4201
+   X 1700: un lotto per coppia P 4188; un lotto per parola P 4226
+X 1700: P 4188; 106 lotti (di parole non lette 50), al più 14 in uscita e 14 in arrivo; calcolo per FPGA [3732, 3895, 3570, 4186, 3749, 3637, 3911, 3674]; registri di rete 219; 251 s
