@@ -27,7 +27,7 @@ module exchange_ocl_tap #(
   typedef enum logic [2:0] {IDLE, OWN, OWN_DATA, PASS_WRITE, PASS_READ, ANSWER_WRITE, ANSWER_READ} state_t;
   state_t st;
   logic   aw_here, w_here, ar_here;            // what the shell has sent and is not finished yet
-  logic [1:0] ahead;                           // writes that go before the read that is here
+  logic [1:0] ahead;                           // writes that go before the read that is here (set when it arrives)
   wire    own_w = m_awaddr[31:9] == BASE[31:9];
   wire    own_r = m_araddr[31:9] == BASE[31:9];
 
@@ -48,7 +48,7 @@ module exchange_ocl_tap #(
 
   always_ff @(posedge clk) begin
     if (rst) begin
-      st <= IDLE; aw_here <= 1'b0; w_here <= 1'b0; ar_here <= 1'b0; ahead <= 2'd0;
+      st <= IDLE; aw_here <= 1'b0; w_here <= 1'b0; ar_here <= 1'b0;
       m_awvalid <= 1'b0; m_wvalid <= 1'b0; m_arvalid <= 1'b0;
     end else begin
       if (s_awvalid && s_awready) begin aw_here <= 1'b1; m_awaddr <= s_awaddr; end
@@ -61,14 +61,14 @@ module exchange_ocl_tap #(
       if (m_arready) m_arvalid <= 1'b0;
       case (st)
         IDLE:
-          if (aw_here && w_here && !read_goes) begin
-            c_we <= 1'b1; c_addr <= m_awaddr[8:2]; s_bresp <= 2'b00;
-            if (!own_w) begin m_awvalid <= 1'b1; m_wvalid <= 1'b1; st <= PASS_WRITE; end
-            else st <= m_wstrb == 4'hF ? OWN : ANSWER_WRITE;
-          end else if (read_goes) begin
+          if (read_goes) begin
             c_we <= 1'b0; c_addr <= m_araddr[8:2]; s_rresp <= 2'b00;
             if (!own_r) begin m_arvalid <= 1'b1; st <= PASS_READ; end
             else st <= OWN;
+          end else if (aw_here && w_here) begin
+            c_we <= 1'b1; c_addr <= m_awaddr[8:2]; s_bresp <= 2'b00;
+            if (!own_w) begin m_awvalid <= 1'b1; m_wvalid <= 1'b1; st <= PASS_WRITE; end
+            else st <= m_wstrb == 4'hF ? OWN : ANSWER_WRITE;
           end
         OWN: st <= c_we ? ANSWER_WRITE : OWN_DATA;
         OWN_DATA: begin s_rdata <= c_rd; st <= ANSWER_READ; end

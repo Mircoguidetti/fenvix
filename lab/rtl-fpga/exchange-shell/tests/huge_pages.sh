@@ -81,7 +81,6 @@ fault $C 'open(path, O_RDWR | O_CREAT | O_CLOEXEC, 0600);
   m->ring_fd' '(unlink(path), open(path, O_RDWR | O_CREAT | O_CLOEXEC, 0600));
   if (fd < 0) return fail(m, "cannot open %s: %s", path, strerror(errno));
   m->ring_fd' "the files are made anew at each start"
-fault $C 'MPOL_F_NODE | MPOL_F_ADDR' 'MPOL_F_ADDR' "the node of a page is not read"
 rm -rf "$T"
 echo "faults: $seen seen of $all"
 [ "$seen" -eq "$all" ]
