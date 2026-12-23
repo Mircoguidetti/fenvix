@@ -41,6 +41,13 @@ Verificato (MISURATO, numeri nel file dei risultati `lab/rtl-fpga/n5-clock/fuzz/
   Verilator, `\v`, con discesa o reset attivo basso) e una fermata di troppo del ramo (un nome con `$`, MISURATO
   con un caso dei revisori, gstack/63).
 
+- **Revisione: 5 giri, nessuno pulito** (regola: dopo 5 giri ci si ferma e si dice a Mirco cosa resta, sezione 6).
+  Restano aperte 4 forme CRITICHE trovate al giro 5, che danno un valore diverso da Verilator in silenzio **sia nel
+  ramo sia con la correzione** (la correzione non le peggiora e non le corregge): `` `__LINE__ `` e `` `__FILE__ ``
+  con valori diversi nei due preprocessori; un modulo con un nome che Verilator codifica (`k__x`) cercato con il
+  nome codificato; un `` `line `` che porta un altro registro sul nome di una memoria divisa in registri (regola "un
+  registro per elemento"); una macro con un parametro di default fra parentesi che costruisce `` `line ``.
+
 NON verificato:
 - Le memorie con più di una dimensione, le memorie scritte da un task o da una funzione, le memorie dentro una
   interface e le memorie con `generate`: la prova non le genera (il convertitore le ferma per classe o non le ha
@@ -381,3 +388,21 @@ Giro 4 (gstack/63, gstack/64), sulle correzioni del giro 3: non pulito.
 - I conti della prova li hanno ritrovati giusti tutti e due, rifatti in modo indipendente.
 - Tutti e due hanno visto che un `` `ifdef VERILATOR `` con due circuiti diversi passa con un valore diverso; non
   l'hanno contato perché è un limite già scritto (sezione "NON verificato").
+
+Giro 5 (gstack/65, gstack/66), sulle correzioni del giro 4: **non pulito; è l'ultimo giro** (dopo 5 giri la regola
+dice di fermarsi e riportare a Mirco i rilievi che restano). Nessuna correzione fatta dopo questo giro.
+- gstack/65: 2 CRITICI, anche nel ramo: (1) la regola "un registro per elemento" di una memoria divisa in registri
+  vale anche con `` `line ``: un `` `line `` porta il registro di un'altra variabile (`zz[7:4]`) sul nome `sm` e copre
+  un elemento sostituito dalla costante 5 (`/tmp/r65/casi/r65_conta_line.v`, uscita o0: interprete 0x50,
+  Verilator 0x0); (2) `direttiva_costruita` legge i parametri di una macro fino alla prima `)`: con un parametro di
+  default fra parentesi (`` `define LA(z=(0), d) `d 13 "…" 0 ``) il `` `line `` costruito non si vede e D6 è
+  aggirato (interprete 0x0, Verilator 0x5). 1 BASSO: in sezione 1 "24 casi scritti a mano", la lista ne ha 31 (non
+  corretto: ogni correzione deve passare da un revisore nuovo).
+- gstack/66: 2 CRITICI, anche nel ramo: (1) `` `__LINE__ `` dentro una macro con un argomento su più righe e
+  `` `__FILE__ `` hanno valori diversi nei due strumenti (circt-verilog: riga dove comincia la chiamata e percorso
+  relativo; Verilator: riga dove finisce e percorso intero; uscite 0x6 contro 0x7 e 0x14 contro 0x1d); (2) i moduli
+  si cercano con `origName`, che Verilator codifica (`k__x` -> `k___05Fx`): un registro tolto nel modulo `k__x`
+  viene cercato nel modulo dell'utente `k___05Fx` e il controllo passa (interprete 0x6, Verilator 0x0). I conti li ha
+  ritrovati tutti giusti.
+- I file di prova sono nei due rapporti (testo intero); non sono stati copiati fra i casi `pm_*`.
+
