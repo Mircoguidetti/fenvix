@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.join(QUI, "..", "..", "n5-clock", "fnxir2"))
 import prova2 as P  # noqa: E402
 import banco2 as B2  # noqa: E402
 sys.path.insert(0, QUI)
+import bench_all  # noqa: E402
 import bench_generate  # noqa: E402
 
 C = sys.modules["converti"]
@@ -51,21 +52,22 @@ def main(a):
         file_v = copia(file_v, cart)
 
         def corse(sotto, altre=()):
-            """converte, compila il riferimento (con altre opzioni di Verilator, se date) e confronta: 2 semi x 2 modi"""
+            """converts, builds the reference (with other Verilator options, if given) and compares: 2 seeds x 2 modes.
+            Returns {(seed, mode): (differences, trace)} and the pieces of registers that nobody compares"""
             os.makedirs(os.path.join(cart, sotto))
             with opzioni_verilator(["--no-assert", *altre]):   # con ingressi a caso un "unique case" fa morire Verilator
                 p = P.prepara(file_v, a[2], a[4].split(","), os.path.join(cart, sotto), defs)
-            esiti = []
+            out, alone = {}, []
             for seme in (3, 5):
                 for modo in ("v2", "v0"):
                     try:
-                        P.corsa(p, modo, seme, 200, reset)
-                        esiti.append("0 differenze")
-                    except B2.Differenza as e:
-                        esiti.append("DIFFERENZA " + str(e)[:150])
-            return esiti
+                        bad, trace, alone = bench_all.run(P, B2, p, modo, seme, 200, reset)
+                        out[seme, modo] = [(d, bench_all.text(d)) for d in bad], trace
+                    except B2.Differenza as e:   # nothing to compare: a missing name, a clock edge out of place
+                        out[seme, modo] = [((0, 0, "", "", 0, 0), "DIFFERENZA " + str(e)[:150])], []
+            return out, alone
         try:
-            esiti = corse("a")
+            runs, alone = corse("a")
         except C.ErroreConversione as e:
             print(a[0], a[1], "FERMATO:", str(e)[:300].replace("\n", " "))
             return
@@ -84,22 +86,32 @@ def main(a):
             # Verilator stesso rifiuta il file originale (per esempio una porta con il nome del modulo): non c'e' con cosa confrontare
             print(a[0], a[1], "SENZA RIFERIMENTO:", m.group(1)[:200])
             return
-        nota = ""
-        if any(x != "0 differenze" for x in esiti):
-            # il riferimento e' definito? -fno-expand cambia solo come Verilator scrive le fette di vettori larghi: se i valori
-            # cambiano, Verilator sta leggendo memoria oltre la fine (PIANO.md 5.4, riferimento instabile)
-            altri = corse("b", ["-fno-expand"])
-            if altri != esiti:
-                nota = " RIFERIMENTO INSTABILE, con -fno-expand: " + " / ".join(sorted(set(altri)))
-            else:
-                nota = undefined_reference(corse, cart, esiti)
-        print(a[0], a[1], "|", " / ".join(sorted(set(esiti))), f"({len(esiti)} corse)" + nota)
+        bad = {bench_all.plain(d[3]) for x, _ in runs.values() for d, _ in x}
+        notes = []
+        if bad - {""}:
+            # is the reference defined? -fno-expand only changes how Verilator writes the slices of wide vectors: a value that changes
+            # with it, from the same state and the same inputs, is memory read past the end (PIANO.md 5.4, unstable reference)
+            other, _ = corse("b", ["-fno-expand"])
+            loose = bad & {bench_all.plain(n) for r in runs for n in bench_all.unstable(runs[r][1], other[r][1])}
+            if loose: notes.append("RIFERIMENTO INSTABILE: " + ", ".join(sorted(loose))); bad -= loose
+        if bad - {""}:
+            undefined, what = undefined_reference(corse, cart, bad)
+            if undefined: notes.append(f"RIFERIMENTO INDEFINITO: {', '.join(sorted(undefined))}: {what}"); bad -= undefined
+        if alone: notes.append(f"NOT COMPARED: {len(alone)} ({', '.join(alone[:3])})")
+        first = []   # one line for every run and register that is really different
+        for x, _ in runs.values():
+            seen = set()
+            for d, line in x:
+                n = bench_all.plain(d[3])
+                if n in bad and n not in seen: seen.add(n); first.append(line)
+        lines = sorted(set(first))
+        print(a[0], a[1], "|", " / ".join(lines[:6]) + (f" / and {len(lines) - 6} more" if len(lines) > 6 else "") if lines else "0 differenze", f"({len(runs)} corse)", *notes)
 
 
-def undefined_reference(run_all, folder, results):
+def undefined_reference(run_all, folder, names):
     """Is the wrong value Verilator's own fault? For 4'd2 ** x on more than 32 bits Verilator writes `1U << x`, which C++ does not define
-    from x = 32 on. The model is built again with gcc's check on shifts; it counts only if the bad line writes a register that differs."""
-    names = {m.group(1) for r in results for m in re.finditer(r"(?:registro|uscita|memoria) (\S+?)(?:\[\d+\])? divers", r)}
+    from x = 32 on. The model is built again with gcc's check on shifts; a register is excused only if a bad line writes that register.
+    Returns the excused names and the last message."""
     global SANITIZE
     SANITIZE = ["-fsanitize=shift-exponent"]
     log = os.path.join(folder, "ubsan.txt")
@@ -112,17 +124,18 @@ def undefined_reference(run_all, folder, results):
         os.dup2(saved, 2)
         SANITIZE = []
     with open(log, errors="replace") as h:
-        errors = re.findall(r"(\S+\.(?:cpp|h)):(\d+):\d+: runtime error: (shift exponent .*)", h.read())
-    for path, line, what in errors:
+        errors = set(re.findall(r"(\S+\.(?:cpp|h)):(\d+):\d+: runtime error: (shift exponent .*)", h.read()))
+    out, message = set(), ""
+    for path, line, what in sorted(errors):
         for q in glob.glob(os.path.join(folder, "c", "**", os.path.basename(path)), recursive=True):
             with open(q) as g:
                 lines = g.readlines()[:int(line)]
             start = len(lines) - 1   # from the beginning of the statement that holds the shift, which can take many lines
             while start > 0 and not lines[start - 1].rstrip().endswith((";", "{", "}")): start -= 1
             near = "".join(lines[start:])
-            if any(re.search(r"__DOT__" + re.escape(n.replace(".", "__DOT__")) + r"\b", near) for n in names):
-                return " RIFERIMENTO INDEFINITO: " + what
-    return ""
+            found = {n for n in names if re.search(r"__DOT__" + re.escape(n.replace("/", ".").replace(".", "__DOT__")) + r"\b", near)}
+            if found: out |= found; message = what
+    return out, message
 
 
 SANITIZE = []

@@ -1,5 +1,6 @@
-P1, opzioni spente contro il compilatore della fase 2: 6 s
+P1, opzioni spente contro il compilatore della fase 2: 8 s
       400  uguali
       155  uguali con F = 1
-      245  uguali con F > 1
+      124  uguali con F > 1, default partition
+      121  uguali con F > 1, random partition
 TUTTO BENE

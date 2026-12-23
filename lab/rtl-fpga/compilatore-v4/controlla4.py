@@ -87,6 +87,8 @@ def controlla_fpga(doc, istruzioni, p, W, N=None, tab=None, tolte=True, scambi=N
     scambi = scambi if scambi is not None else {(s['fpga'], s['casella']): s['destinazioni'] for s in doc['scambi']}
     nxt, uscite, scritture = atteso(W, nomi)
     cores = {c['core']: c for c in doc['core'] if c['fpga'] == p}
+    if any(c >= NX * NY for c in cores):
+        err['core outside the torus'].append(max(cores))
 
     # 1. che cosa deve esserci in ogni registro all'inizio del Vcycle, e i valori iniziali
     init = {(c, r): v for c, x in cores.items() for r, v in x['init']}
@@ -103,6 +105,8 @@ def controlla_fpga(doc, istruzioni, p, W, N=None, tab=None, tolte=True, scambi=N
         ruolo[c, r] = (nome, valore)
         if r >= R:
             err['registro oltre R'].append((c, r, cosa))
+        if c not in cores:
+            err['place in an undeclared core'].append((c, r, cosa))
         if valore is not None and init.get((c, r), 0) != valore:
             err['valore iniziale sbagliato'].append((c, r, cosa))
     for tutti, cosa in (([(s['nome'], s['w']) for s in W.stato.values()], 'registri'), ([(n, w) for n, w, _x in W.uscite], 'uscite'),
@@ -301,6 +305,10 @@ def controlla_fpga(doc, istruzioni, p, W, N=None, tab=None, tolte=True, scambi=N
         for j, (posto, v) in enumerate(zip(doc['uscite'].get(n, {'parole': []})['parole'], attesi)):
             if posto[0] != p or fine(posto[1], posto[2]) != v:
                 err['uscita sbagliata'].append((n, j))
+            elif posto[1] not in cores:
+                err['place in an undeclared core'].append((*posto[1:], n))
+            elif posto[2] >= R:
+                err['registro oltre R'].append((*posto[1:], n))
     if {n for n, v in doc['uscite'].items() if any(x[0] == p for x in v['parole'])} != set(uscite):
         err['uscite in più o in meno'].append(p)
     che = collections.defaultdict(set)                        # nome del valore -> parole di stato con quel next

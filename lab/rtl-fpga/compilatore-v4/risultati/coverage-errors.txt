@@ -1,0 +1,44 @@
+errors: 15522 damaged programs, 1273 without errors and with the same results; 13 split carry chains refused; 251 programs exactly at their limits accepted; 42 error types came out of 42
+     7595  .+\ senza\ il\ suo\ next\ a\ fine\ Vcycle
+      258  LLD\ dopo\ una\ LST
+      293  SEND\ nella\ parte\ della\ pipeline
+     1067  SEND\ verso\ un\ core\ non\ dichiarato
+      698  casella\ che\ non\ va\ a\ nessuno
+     3458  casella\ con\ la\ parola\ sbagliata
+      109  casella\ scritta\ due\ volte
+     1044  casella\ verso\ un\ posto\ che\ non\ è\ una\ copia
+      400  caselle\ mai\ scritte\ o\ fuori\ tabella
+     1358  copia\ in\ un'altra\ FPGA\ che\ nessuna\ casella\ riempie
+      502  core\ outside\ the\ torus
+     1802  costante\ persa\ a\ fine\ Vcycle
+       77  due\ arrivi\ insieme
+      210  due\ scritture\ in\ volo
+      421  due\ valori\ nello\ stesso\ registro
+      687  effetto\ dopo\ la\ fine\ del\ Vcycle
+      787  indirizzo\ di\ base\ fuori\ da\ ogni\ memoria
+      502  istruzioni\ in\ FPGA\ vuote
+      493  istruzioni\ in\ un\ core\ non\ dichiarato
+     2165  larghezza\ sbagliata\ o\ nome\ mancante:\ .+
+     1313  lettura\ con\ una\ scrittura\ in\ volo
+      217  memoria\ con\ altre\ misure
+      170  memoria\ in\ un\ core\ non\ dichiarato
+      151  memoria\ in\ un\ core\ senza\ memoria
+      326  memorie\ mancanti\ o\ in\ più
+       92  memorie\ sovrapposte\ o\ fuori
+      481  padrone\ nella\ FPGA\ sbagliata
+      353  parola\ che\ arriva\ e\ nessuno\ legge
+     1349  parole\ di\ stato\ senza\ padrone
+      438  pipeline\ nella\ parte\ della\ rete
+      502  place\ in\ an\ undeclared\ core
+      228  programma\ più\ lungo\ del\ Vcycle
+      542  programma\ troppo\ lungo
+      654  registro\ del\ chip\ non\ nel\ documento
+     1312  registro\ oltre\ R
+      211  riporto\ letto\ da\ un\ registro\ che\ non\ lo\ ha
+       48  scontro\ su\ un\ collegamento
+     2648  scritture\ in\ memoria\ diverse\ o\ in\ altro\ ordine
+     2528  uscita\ sbagliata
+      694  uscite\ in\ più\ o\ in\ meno
+      139  valore\ iniziale\ di\ un\ arrivo\ sbagliato
+      780  valore\ iniziale\ sbagliato
+ALL GOOD

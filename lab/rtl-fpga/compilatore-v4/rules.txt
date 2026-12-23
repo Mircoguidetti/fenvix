@@ -1,0 +1,198 @@
+# All of §3 of PIANO-compilatore-v4.md, in pieces, in the order of the plan: checked by `coverage_check.py rules`.
+# [faults] the rules of the piece are proved by these faults of `prove.py`, which break them; [not a rule] the reason.
+
+[not a rule] title
+> ## 3. La prima parte, passo per passo
+
+[faults] la riga di comando ignora i semi; la riga di comando ignora --osserva; la riga di comando ignora --divisione; the command line ignores --memorie-ogni; valore di serie di --memorie-ogni; valore di serie di --F; the command line ignores --F; the command line swaps the sides of the torus; the command line ignores --tieni-stato-morto; the command line ignores --processi
+> `compila4.py CHIP.fnx --F 8 --toro 12x8 --memorie-ogni 4 --semi 1 2 3 [--tieni-stato-morto] [--osserva NOME ...] [--divisione FILE] --uscita NOME`
+
+[faults] la riga di comando ignora --divisione; divisione accettata per un altro chip; divisione accettata per un altro numero di FPGA; una divisione data di un altro chip si accetta; the FPGA partition is not saved
+> `--divisione` riceve la divisione fra le FPGA già fatta (come `divisione=` di `compila_fpga.py`, con lo stesso controllo dell'impronta);
+
+[faults] default FPGA partition: random instead of KaHyPar; default FPGA partition: balances something else
+> senza, la fa il compilatore.
+
+[faults] stato morto: il next dei registri vivi non si segue; stato morto: le scritture delle memorie vive non si seguono; dead state: whatever another state reads is kept; il chip si compila con lo stato morto, ma si dice tolto
+> 1. **Stato morto** (`morti.py`). Si toglie quello che non arriva a un'uscita, nemmeno passando per altro stato,
+
+[faults] catene di mux cercate prima di togliere lo stato morto
+> **prima** delle catene e delle letture anticipate.
+
+[faults] the command line ignores --tieni-stato-morto; --osserva insieme a --tieni-stato-morto
+> - `--tieni-stato-morto` tiene tutto (debug).
+
+[faults] la riga di comando ignora --osserva; --osserva keeps all the state; si osserva uno stato che non c'è, senza dirlo
+> `--osserva NOME ...` conta quei registri o quelle memorie come uscite: restano loro e quello che li calcola.
+
+[not a rule] why it is needed, with the measurements
+> Così per guardarne uno non si paga tutto lr10 intero (31.918 cicli invece di 2.607, a 320 core per FPGA).
+
+[not a rule] why it is needed
+> - **I nostri Rocket hanno una sola uscita, la costante `vivo`** (`FnxRocket.scala` r. 71): senza `--osserva` si cancellerebbe tutto il chip.
+
+[faults] nessuna uscita dipende da uno stato, e si va avanti
+> Se nessuna uscita dipende da uno stato il compilatore si ferma e lo dice.
+
+[faults] i nomi tolti non sono tutti scritti
+> - I nomi tolti si scrivono in `NOME.tolti.txt`:
+
+[not a rule] why it is needed
+> il debug deve poter dire "tolto", non "non esiste".
+
+[faults] catene di mux non raccolte; letture anticipate: divisione rifatta senza quella di prima; default FPGA partition: random instead of KaHyPar; restano anche le letture anticipate che non servono; parole non bilanciate; LUT non fuse; un ingresso con il nome di una copia fra FPGA è accettato
+> 2. **Fronte comune** (`fronte.py`): catene, letture anticipate, divisione fra FPGA, letture non tagliate tolte, pezzi, legalizzazione, bilanciamento,
+> LUT: funzioni della fase 2 nello stesso ordine di `compila_fpga.py`.
+
+[faults] all FPGAs legalized in a single process; more processes at once than requested; --processi 0 accepted
+> Un file per FPGA, poi si lavora una FPGA per processo (memoria).
+
+[faults] un `next` non conta come lettura; un'uscita non conta come lettura; a register also for words nobody reads; the command line ignores --tieni-parole; su disco il controllo accetta le parole non lette
+> 3. **Parole non lette.** Dopo le LUT, per ogni FPGA, le parole `x:` che nessuna istruzione, nessun `next` e nessuna uscita legge non hanno un posto;
+
+[faults] slots also for words nobody reads
+> una parola che non serve a nessuna FPGA non ha casella: niente `XSEND`.
+
+[faults] numero della parola preso dalla posizione
+> **Il numero della parola non cambia mai:** arrivi e caselle si tengono per (registro, numero della parola), non per posizione.
+
+[faults] nelle copie manca il posto del padrone
+> Nelle copie della mappa resta il posto del padrone.
+
+[faults] il primo passo della divisione non si fa; un passo solo, ma scritto come due; il seme non conta; the command line ignores --passi; KaHyPar does not see all the nets of the urgent work
+> 4. **Divisione fra i core** (`dividi4.py`). Primo passo: KaHyPar divide in k parti le sole istruzioni urgenti (da cui dipende un `XSEND`).
+
+[faults] second step: urgent instructions are not fixed
+> Secondo: tutto il resto, con quelle ferme.
+
+[faults] with F 1 two steps differ from today
+> Senza istruzioni urgenti (F = 1) resta un passo solo, uguale a oggi.
+
+[faults] memorie nei primi core invece che nei posti fissi; memorie dove capita con N > 1; posti fissi diversi da quelli di O8; posti sul toro scelti senza guardare il traffico; torus not a multiple of N: fewer cores with memory
+> Poi le memorie vanno in k // N core fissi (O8), con N parametro.
+
+[faults] con N 1 le memorie per la strada di N > 1
+> N = 1 è la macchina di oggi e segue la strada di oggi (`dividi._memorie`,
+
+[faults] N 1: local search placement with 8 cores; N 1: still exhaustive placement with 9 cores
+> e `dividi._posti` fino a 8 core):
+
+[not a rule] why N = 1 has its own path
+> `posti_memoria` di O8 con 1 non è definita.
+
+[faults] memorie senza istruzioni non contate; memorie senza istruzioni nel core 0; memorie senza istruzioni sempre nel primo core con memoria; memories without instructions: those already placed do not count
+> Una memoria senza `LLD` né `LST` (capita con lo stato morto tenuto; O8 lì si ferma) va in un core con memoria dove c'è posto, contando le sue parole.
+
+[faults] senza memorie N conta
+> Senza memorie N non conta;
+
+[faults] con le memorie, meno di N core si accettano
+> con memorie e meno di N core: errore.
+
+[faults] posti fissi diversi da quelli di O8; posti fissi con N 3: passo 2; posti fissi con N 3: passo 0
+> N può essere qualunque intero da 1: i posti di O8 per 2, 4 e 8 (sono quelli misurati), per gli altri il passo 1 (`x + y` multiplo di N), non misurato.
+
+[faults] the command line swaps the sides of the torus; a malformed torus is accepted; un core del toro resta vuoto; esce un programma con altri parametri
+> **Il toro è un parametro (NX × NY) e i core sono tutti: k = NX · NY.**
+
+[not a rule] why the torus is full
+> Il caricatore v4 vuole lo stesso toro del core costruito; con la regola di oggi k = 96 darebbe un toro 10 × 10 con 4 posti vuoti, diversi a ogni
+> compilazione. Così non ci sono posti vuoti.
+
+[faults] istruzioni senza legami, tutte nel primo core; small case: KaHyPar even with no more urgent vertices than cores
+> Casi piccoli (meno vertici che core, o nessun iperarco, dove KaHyPar si ferma) come in `dividi.py`.
+
+[faults] un SEND dura un ciclo meno del vero; un risultato si legge un ciclo prima; LLD dopo una LST; LST in ordine sbagliato
+> 5. **Tempi:** `lista.cpp`,
+
+[faults] gli arrivi non sono pronti dal ciclo 0
+> con gli arrivi pronti dal ciclo 0.
+
+[faults] un tetto solo per i registri; un core pieno fino all'ultimo registro si rifiuta; registro libero prima dell'ultima lettura; registro di un'uscita riusato; un Rn fuori dai limiti accettato; the command line ignores --R; the command line ignores --Rn
+> 6. **Registri** (`registri4.py`), due parti: pipeline 1.792, rete 256 (R e Rn parametri).
+
+[faults] owners in the network part; ingressi nella parte della rete
+> Pipeline: risultati, padroni, ingressi del chip, arrivi da altre FPGA.
+
+[faults] arrivi dei SEND nella parte della pipeline; copies in the pipeline part
+> Rete: arrivi dei `SEND` e copie.
+
+[faults] costanti prima nella rete; costanti sopra i registri della rete
+> Le **costanti** non le scrive il core durante la corsa, quindi stanno dove c'è posto: prima la pipeline, poi la rete.
+
+[faults] rimedio a: i SEND non partono più tardi; rimedio a: ritardati i SEND verso tutti i core; il rimedio a anche per chi ha la pipeline piena
+> Se non basta: - rete piena di valori in arrivo: i `SEND` verso quel core partono più tardi (idea di `scambio.sfoltisci`), e si rifanno i tempi;
+
+[faults] il rimedio a anche per chi ha troppe copie; riparto: in core lontani; rimedio b: chi legge una copia non se ne va
+> - pipeline piena, o rete piena di copie (una copia occupa il registro per tutto il Vcycle, ritardarla non serve): si spostano istruzioni in core
+> vicini.
+
+[not a rule] why it is rewritten
+> `registri.ripara` della fase 2 guarda un totale solo e riempirebbe la rete (341-350 su 256, `gstack/01` M1):
+
+[faults] riparto: un tetto solo; riparto: il core d'arrivo non si guarda; riparto: le copie di una parola spostata non si contano; riparto: copie contate nella pipeline; riparto: arrivi contati nella pipeline; riparto: ingressi contati nella rete; riparto: costanti contate nella rete; rebalance: an owner counts as two registers; rebalance: readers are not updated
+> si riscrive con **due conti e due tetti** anche per il core d'arrivo,
+
+[faults] rimedio b: chi scrive una parola non va insieme a chi la legge
+> spostando insieme chi calcola una parola di stato e chi la legge.
+
+[faults] riparto: spezza i gruppi; catena di riporto spezzata; una LLD in un altro core
+> - Si spostano solo **gruppi interi** di `dividi.Grafo` (una catena di riporto, tutte le `LLD`/`LST` di una memoria);
+
+[faults] riparto: si spostano anche le memorie
+> quelli con una memoria restano fermi.
+
+[faults] al più 3 giri di rimedi invece di 8; up to 20 rounds of fixes while the message says 8; up to 7 rounds of fixes while the message says 8; rounds with fix a only are not counted; moved instructions are not counted
+> - Al più 8 giri in tutto fra i rimedi, poi quel seme si scarta con il motivo.
+
+[faults] default of --semi; su disco solo il primo seme; la riga di comando ignora i semi
+> 7. **Scelta.** Semi 1, 2, 3 (`--semi`).
+
+[faults] limite del programma tolto; un programma proprio al limite si rifiuta; limite della memoria tolto; una memoria proprio al limite si rifiuta; memoria di un core con N > 1: la regola di oggi; memoria di un core con N 1: sempre due URAM; lunghezza del programma: quella del core più corto
+> Per ogni FPGA si butta quello che non sta nei limiti (due parti, 4.096 parole di programma, memoria: W = 32.768 parole per core con memoria se N > 1,
+> la regola di oggi se N = 1)
+
+[faults] scelto il candidato più lungo
+> e si tiene il VCPL più corto;
+
+[faults] a parità vince l'ultimo XSEND più tardi; ultimo XSEND: preso il primo
+> a parità, l'ultimo `XSEND` più presto.
+
+[faults] nell'errore il motivo di un seme solo
+> Se nessun seme sta: errore con il motivo di ognuno, mai un programma fuori limite.
+
+[faults] i candidati non scelti si cancellano; i candidati di una corsa vecchia restano; candidates are not written to disk
+> I candidati restano su disco:
+
+[not a rule] second part of the project
+> nella seconda parte la scelta si fa sul periodo.
+
+[faults] the same seed for all the FPGAs
+> Con lo scambio a fine Vcycle scegliere FPGA per FPGA è ottimo, perché il VCPL della macchina è il massimo delle FPGA.
+
+[faults] spostata la FPGA più svelta; spostamento tenuto anche se peggiora; spostamento tenuto anche se non scende; spostamento fermato dopo la prima FPGA; su disco lo spostamento non si tiene; the command line ignores --sposta
+> 8. **Spostamento di alberi** (`sposta.py`) sulla FPGA più lenta, come oggi,
+
+[faults] spostamento di alberi: il riparto cambia la divisione sotto; spostamento di alberi: il riparto si fa anche quando non si deve; spostamento di alberi: se non può partire si ferma tutto
+> con le regole nuove (memorie ferme, due parti).
+
+[not a rule] a measurement, done: RISULTATI §2
+> Si misura con e senza sul 64 core, poi si decide se tenerlo di serie.
+
+[faults] ISA version 1 in the document; always Rn 256 in the document; una larghezza cambiata nel documento; una destinazione della casella manca; caselle scambiate fra due parole; valore iniziale di un arrivo preso dalla parola 0; costante cambiata; base della memoria sbagliata; limite delle caselle tolto; esce un programma fatto con altri candidati; a core with only a constant output is not declared
+> 9. **Documento e programma** (`documento.py`): ISA v2, F FPGA, `Rn`, `scambi`.
+
+[faults] the program is not written; un SEND verso un core che non esiste
+> Scritto con `fase3/modello/modello_rif.scrivi_file`, che rifiuta un documento malformato ma non guarda i tempi:
+
+[faults] gli errori del controllo non fermano; su disco gli errori di una FPGA si perdono; su disco gli errori degli scambi si perdono; su disco il controllo non sa N; su disco il controllo non si fa; programma scritto prima del controllo; il programma vecchio resta
+> per quelli c'è il controllo a parte (P5), che gira a **ogni** compilazione.
+
+[faults] the command line ignores --L; the command line ignores --R; the command line ignores --Rn; the command line ignores --F; the command line ignores --memorie-ogni; la riga di comando ignora i semi; un Rn fuori dai limiti accettato
+> **Parametri, non numeri fissi:** F, NX, NY, N, L, R, Rn, semi.
+
+[faults] limite del programma tolto
+> Il programma (P, 4.096 parole) è il limite dell'ISA v2 e resta una costante.
+
+[faults] valore di serie di --memorie-ogni
+> N = 4 è una scelta del coordinatore: Mirco può cambiarla.
