@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fenvix home, versione Opus 5.6</title>
-<meta name="claude:search" content="Home page for Fenvix, a cycle-accurate RTL simulator that runs on AWS FPGAs. A 3D chip opens up and spreads over eight FPGAs as you scroll, then a working-day timeline, a CI run and a failing test replayed from its last snapshot into a waveform. White and dark ink sections with a blue accent. Marketing site, landing page, product page.">
+<meta name="claude:search" content="Home page for Fenvix, a cycle-accurate RTL simulator that runs on AWS FPGAs. A pale 3D chip builds itself behind the headline, then moves aside, takes its colours and spreads over eight FPGAs as you scroll, then a working-day timeline, a CI run and a failing test replayed from its last snapshot into a waveform. White and dark ink sections with a blue accent. Marketing site, landing page, product page.">
 <meta name="description" content="Fenvix runs your Verilog cycle by cycle on AWS FPGAs: the same result as Verilator, about 4x faster, inside your own AWS account.">
 <meta property="og:title" content="Fenvix: the same simulation, 4x faster">
 <meta property="og:description" content="Cycle-accurate RTL simulation on AWS FPGAs. The same result as Verilator, about 4x faster, inside your own AWS account.">
@@ -64,9 +64,8 @@
 
 <!-- Hero and "how it works" share one 3D chip: it stays on screen while the captions scroll -->
 <div class="track" id="top">
-  <canvas class="lines" id="hlines" aria-hidden="true"></canvas>
-  <header class="hero" data-act="0">
-    <h1>The same simulation, 4x&nbsp;faster.</h1>
+  <header class="hero" id="hero" data-act="0">
+    <h1>The same simulation,<br> 4x&nbsp;faster.</h1>
     <p class="lede">Fenvix runs your Verilog cycle by cycle on AWS FPGAs. Same result as Verilator, about 4x faster on large SoCs.</p>
     <div class="ctas">
       <a class="btn ink big" href="#pricing">Get started <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
@@ -74,13 +73,16 @@
     </div>
   </header>
 
+  <!-- the chip: a watermark behind the hero text, then the subject beside the captions. .slot is the place it moves to -->
   <div class="stage" id="stage" aria-hidden="true">
-    <!-- before the 3D: the bare base, which the scene then builds on. The finished chip if nothing will move -->
-    <picture id="poster"><source media="(prefers-reduced-motion: reduce)" srcset="img/chip.webp"><img src="img/base.webp" alt="" width="1100" height="1100" fetchpriority="high"></picture>
-    <noscript><img class="still" src="img/chip.webp" alt="" width="1100" height="1100"></noscript>
-    <canvas id="chip"></canvas>
-    <div class="cyc" id="cyc"><small>Cycle</small><b>48,213,907</b></div>
+    <div class="panel" id="panel">
+      <canvas id="chip"></canvas>
+      <div class="veil"></div>
+      <div class="slot" id="slot"><div class="cyc" id="cyc"><small>Cycle</small><b>48,213,907</b></div></div>
+    </div>
   </div>
+  <!-- only without JavaScript or WebGL -->
+  <img class="chip-flat" src="img/chip.webp" alt="" width="1100" height="1100" loading="lazy">
 
   <section class="acts" id="how" aria-label="How it works">
     <article data-act="1">
@@ -233,14 +235,6 @@
 
 <script src="vendor/gsap.min.js"></script>
 <script src="js/page.js"></script>
-<script>
-// the 3D did not load, or cannot run here: show the picture of the finished chip instead of the bare base
-function chipStill() {
-  const p = document.getElementById('poster'), whole = new Image();
-  whole.onload = () => { p.querySelector('source')?.remove(); p.querySelector('img').src = whole.src; };
-  whole.src = 'img/chip.webp';
-}
-</script>
-<script type="module" src="js/track.js" onerror="chipStill()"></script>
+<script type="module" src="js/track.js" onerror="document.documentElement.classList.add('no3d')"></script>
 </body>
 </html>
