@@ -38,4 +38,4 @@ Codice: `lab/rtl-fpga/corsia-v4/`. Piano: `PIANO.md`. Uscite: `lab/rtl-fpga/cors
 Al giro 3 tutti e due i pareri erano puliti con soli bassi: corretti, rifatte tutte le prove automatiche sul codice finale, chiuso senza un altro giro (regola del 22/12).
 
 ## Tempo
-Stimato dal piano 2 g (circa 4,4 ore), stimato qui 3,2 ore. **MISURATO: circa 3,8 ore**, dalle 10:16 alle 14:05 UTC del 23/12. In più rispetto alla stima: i cambi automatici, che non erano previsti. Dentro il doppio e la metà: il codice non va rifatto da capo.
+Stimato dal piano 2 g (circa 4,4 ore), stimato qui 3,2 ore. **MISURATO: circa 3,7 ore**, dalle 10:16 alle 13:56 UTC del 23/12. In più rispetto alla stima: i cambi automatici, che non erano previsti. Dentro il doppio e la metà: il codice non va rifatto da capo.
