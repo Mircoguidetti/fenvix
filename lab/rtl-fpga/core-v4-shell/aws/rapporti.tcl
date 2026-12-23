@@ -90,16 +90,16 @@ proc pezzo {nome} {
 # le classi (piano §4). `oggi`: parte e arriva in pezzi che ci sono uguali nel core di oggi; `scambio`: gli altri che avrebbe
 # anche la strada B, cioè raccolta e consegna. Insieme sono i "comuni".
 set DA_V4 {passo cassetta coda altro}
-set A_V4 {stato passo cassetta coda altro}
+set A_V4 {stato passo emissione cassetta coda altro}   ;# emissione anche dallo stato: nella v4 il credito della fila guarda se comincia il periodo
+set ERR_V4 {stato emissione stadi}                     ;# verso gli errori: nella v4 ci sono più condizioni ("finito", coda piena)
 set DA_OGGI {stato emissione banco alu stadi memoria rete errori}
 set A_OGGI {banco alu stadi memoria rete errori}
 proc classe {da a} {
-  global DA_V4 A_V4 DA_OGGI A_OGGI
+  global DA_V4 A_V4 ERR_V4 DA_OGGI A_OGGI
   if {$da eq "anello" || $a eq "anello"} { return prova }
   if {$da eq "ponte" || $a in {ponte porta}} { return host }
   if {$da in $DA_V4 || $a in $A_V4} { return solo_v4 }
-  if {$a eq "emissione"} { return [expr {$da eq "stato" ? "oggi" : "solo_v4"}] }   ;# la partenza del periodo è quella di oggi
-  if {$da eq "emissione" && $a eq "errori"} { return solo_v4 }                     ;# "programma finito": nella v4 ha più condizioni
+  if {$a eq "errori" && $da in $ERR_V4} { return solo_v4 }
   if {$da in $DA_OGGI && $a in $A_OGGI} { return oggi }
   return scambio
 }
@@ -151,7 +151,7 @@ proc cerca {cl etichetta da a} {
 proc unisci {args} { global CELLE; set r {}; foreach p $args { if {[info exists CELLE($p)]} { foreach c $CELLE($p) { lappend r $c } } }; return $r }
 
 proc per_pezzi {} {
-  global CELLE GENERALE PEZZI_P DA_V4 A_V4 DA_OGGI A_OGGI
+  global CELLE GENERALE PEZZI_P DA_V4 A_V4 ERR_V4 DA_OGGI A_OGGI
   # celle di partenza e di arrivo: registri e memorie (anche quelle fatte di LUT), mai i DSP, che qui sono solo logica
   foreach c [get_cells -hierarchical -filter {REF_NAME =~ FD* || REF_NAME =~ RAM* || REF_NAME =~ SRL* || REF_NAME =~ URAM*}] {
     set n [get_property NAME $c]
@@ -162,26 +162,20 @@ proc per_pezzi {} {
   }
   set r {}; foreach p [lsort [array names CELLE]] { lappend r "$p=[llength $CELLE($p)]" }
   puts "FNX|pezzi|[join $r { }]"
-  # verso gli errori l'emissione conta solo v4 (vedi classe)
   set miei {stato passo emissione banco alu stadi memoria rete errori cassetta coda raccolta consegna porta altro}
   set v4 [unisci {*}$DA_V4]
-  set non_v4 {}; set non_stato {}; set resto {}
+  set non_v4 {}; set resto {}; set err_oggi {}
   foreach p $miei {
     if {$p ni $DA_V4} { lappend non_v4 $p; if {$p ni $DA_OGGI} { lappend resto $p } }
-    if {$p ne "stato"} { lappend non_stato $p }
+    if {$p in $DA_OGGI && $p ni $ERR_V4} { lappend err_oggi $p }
   }
   set tutti [unisci {*}$miei]; set com [unisci {*}$non_v4]; set oggi [unisci {*}$DA_OGGI]; set altri [unisci {*}$resto]
   foreach a $miei {
     if {$a eq "porta" || ![info exists CELLE($a)]} continue
     if {$a in $A_V4} { cerca solo_v4 "-> $a" $tutti $CELLE($a); continue }
-    if {$a eq "emissione"} {
-      cerca solo_v4 "-> $a" [unisci {*}$non_stato] $CELLE($a)
-      cerca oggi "-> $a" [unisci stato] $CELLE($a)
-      continue
-    }
     if {$a eq "errori"} {
-      cerca solo_v4 "-> $a" [unisci {*}$DA_V4 emissione] $CELLE($a)
-      cerca oggi "-> $a" [unisci {*}[lsearch -all -inline -not -exact $DA_OGGI emissione]] $CELLE($a)
+      cerca solo_v4 "-> $a" [unisci {*}$DA_V4 {*}$ERR_V4] $CELLE($a)
+      cerca oggi "-> $a" [unisci {*}$err_oggi] $CELLE($a)
       cerca scambio "-> $a" $altri $CELLE($a)
       continue
     }

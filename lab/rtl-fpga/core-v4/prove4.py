@@ -339,6 +339,24 @@ def caso_attimo_j(seme, conf):
     return dict(programmi=1, **m.conti)
 
 
+def caso_attimo_ingresso(seme, conf):
+    """come `caso_attimo_j`, con un gruppo di ingressi mandato dall'host: arriva ogni volta un po' più tardi rispetto a j, e un gruppo che resta
+    chiuso entra un periodo dopo, cioè tardi per la XRCV del primo ciclo. Con questi trasporti non ci devono essere pause."""
+    L, conti = conf['L'], collections.Counter()
+    V = 8 * L + 60 + conf['DP'] + 3 * conf.get('DT', 1)
+    doc, istr = a_mano(conf, {(0, 0): [(0, 'XRCV', dict(rd=20, posto=0))]},
+                       [dict(tipo='ingresso', da='host', a=0, scadenza=0, voci=[dict(ingresso=['i', 0], posti=[[0, 0]])])], vcpl=V, Q=2, ingr={'i': dict(w=16)})
+    for rit in range(V - 72, V - 8):                           # con Q = 2 il gruppo k parte col credito di k - 2: arriva due trasporti dopo
+        m = macchina(doc, istr, conf, seme, ritardo=(rit, rit + 1))
+        m.scrivi_ingressi_fermi(ingressi(m, seme)(0))
+        m.corsa(24, ingressi(m, seme))
+        m.svuota()
+        m.confronta_n1()
+        conti.update(m.conti)
+        assert m.conti['pause'] == 0, f'trasporto {rit}: {m.conti["pause"]} pause: un gruppo arrivato in tempo è entrato tardi'
+    return dict(programmi=64, **conti)
+
+
 def caso_attimo_avvio(seme, conf, giri=40):
     """corse di un Vcycle, una dietro l'altra: il gruppo di ingressi del Vcycle dopo, già mandato dall'host, arriva o si sta scrivendo proprio
     mentre la FPGA si ferma e riparte. È vecchio: non deve entrare né contare, neanche se è guardato nel ciclo in cui cambiano corsa e
@@ -1073,7 +1091,8 @@ def prove(f=1.0):
     P['comandi in corsa'] = [(caso_comandi, (s, CONF[s % len(CONF)])) for s in range(n(20))]
     P['partenza piena'] = [(caso_partenza_piena, (s, c)) for s, c in enumerate(CONF)]
     P['stato in anticipo'] = [(caso_anticipo, (s, CONF[s % len(CONF)])) for s in range(n(25))] + [(caso_anticipo, (s, LENTI)) for s in range(3)]
-    P['attimi'] = [(f, (s, CONF[c])) for f in (caso_attimo_j, caso_attimo_avvio) for s, c in ((0, 0), (1, 1), (2, 3))] + [(caso_attimo_avvio, (3, LONTANI))]
+    P['attimi'] = [(f, (s, CONF[c])) for f in (caso_attimo_j, caso_attimo_avvio) for s, c in ((0, 0), (1, 1), (2, 3))] + [(caso_attimo_avvio, (3, LONTANI))] + \
+        [(caso_attimo_ingresso, (s, CONF[s])) for s in (0, 1, 3)]
     P['limiti'] = LIMITE
     P['scambio'] = [(caso_scambio, x) for x in SCAMBIO] + [(caso_consegna_piena, (c,)) for c in (CONF[3], CONF[0], CONF[1])] + \
         [(caso_sfasate, x) for x in ((24, 1, CONF[0]), (64, 4, CONF[0]), (64, 3, CONF[3]), (4, 1, GRANDE), (5, 1, GRANDE), (6, 1, GRANDE))]

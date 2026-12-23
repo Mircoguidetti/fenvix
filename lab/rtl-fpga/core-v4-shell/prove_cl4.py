@@ -77,6 +77,9 @@ def caso(tipo, seme, conf, giri=4, freno=0, fila=5, piena=None, senza_mem=0, **p
     esige(visto == (f * conti['vcycle'], h * conti['vcycle']), f'righe nell\'anello {visto}, attese {f} e {h} per Vcycle, {conti["vcycle"]} Vcycle')
     fermata = m.cl.anello(cl4.AN_PIENA)
     esige(piena is None or fermata == piena, f'fila piena: {fermata}, atteso {piena}')
+    if fermata:
+        m.cl.so.cl4_reset()
+        esige(m.cl.anello(cl4.AN_PIENA) == 0, 'la fila piena si vede ancora dopo il reset')
     conti.update({'righe': visto[0], 'righe host': visto[1], 'fila piena': fermata, 'programmi': 1, 'XRCV': cont['XRCV']})
     return conti
 
@@ -108,7 +111,7 @@ def comandi(seme, conf):
         esige(cl.anello(cl4.AN_FRENO) == (0 if k else 300), 'il freno è cambiato a motore in corsa')
         esige(cl.errori()[0] == 1, f'{cosa} a motore in corsa: errori {cl.errori()[0]:#x}, atteso il bit 0')
         cl.so.cl4_reset()                                       # reset in mezzo alla corsa: tutto fermo e pulito
-        esige((cl.reg(C4.M_STATO), cl.errori(), cl.reg(C4.M_J), cl.anello(cl4.AN_RIGHE)) == (0, (0, 0), 0, 0), 'dopo il reset la macchina non è pulita')
+        esige((cl.reg(C4.M_STATO), cl.errori(), cl.reg(C4.M_J), cl.anello(cl4.AN_RIGHE), cl.anello(cl4.AN_PIENA)) == (0, (0, 0), 0, 0, 0), 'dopo il reset la macchina non è pulita')
     # e un caricamento intero riporta tutto a posto
     m2 = cl4.Macchina.__new__(cl4.Macchina)
     m2.cl = None

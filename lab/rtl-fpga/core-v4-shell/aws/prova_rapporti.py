@@ -54,9 +54,7 @@ def classe(da, a):
         return 'prova'
     if da == 'ponte' or a in ('ponte', 'porta'):
         return 'host'
-    if (da, a) == ('stato', 'emissione'):
-        return 'oggi'
-    if (da, a) == ('emissione', 'errori'):
+    if a == 'errori' and da in ('stato', 'emissione', 'stadi'):
         return 'solo_v4'
     if da in DA_V4 or a in A_V4:
         return 'solo_v4'

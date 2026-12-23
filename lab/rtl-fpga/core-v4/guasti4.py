@@ -146,6 +146,7 @@ GUASTI = {
     'consegna: ferma a metà dei passi': (K, "&& !scrive && !entra", ""),
     'consegna: ferma non guarda i registri verso i core': (K, "scrive |= e4[d].v", "scrive |= 1'b0"),
     'consegna: decide coi confronti di prima (j)': (K, "stato != stato_q || j_su_q;", "stato != stato_q;"),
+    'consegna: decide coi confronti di prima (j, ingressi)': (K, "j_su_q <= j_ap_su;", "j_su_q <= j_ap_su && s_tipo == T_STATO;"),
     'consegna: decide coi confronti di prima (stato, corsa)': (K, "cambiato = stato != stato_q || j_su_q;", "cambiato = j_su_q;"),
     'consegna: copie oltre Q': (K, "wire w_giro = {1'b0, w_copia[i_l]} + 3'd1 == q_max", "wire w_giro = {1'b0, w_copia[i_l]} + 3'd1 > q_max"),
     'consegna: mai in scolo': (K, "(stato == SCOLO && !di_stato)", "stato == SCOLO"),
@@ -211,7 +212,7 @@ GUASTI = {
 C0, C1, C2, C3 = P.CONF[:4]
 PROVE = [(P.caso_circuito, (s, C0), {}) for s in range(20)] + [(P.caso_denso, (s, C0), {}) for s in range(8)]
 PROVE += [(P.caso_partenza, (s, C0, j, c), {}) for s, (j, c) in enumerate([(7, 65533), (2 ** 32 - 5, 65535), (2 ** 32 - 1, 7)])]
-PROVE += [(P.caso_attimo_j, (0, C0), {}), (P.caso_attimo_avvio, (0, C0), {})]
+PROVE += [(P.caso_attimo_j, (0, C0), {}), (P.caso_attimo_avvio, (0, C0), {}), (P.caso_attimo_ingresso, (0, C0), {})]
 PROVE += [(P.caso_ricarica, (s, C0), {}) for s in range(3)] + [(P.caso_comandi, (s, C0), {}) for s in range(2)]
 PROVE += [(P.caso_ingressi, (s, C0, s % 4 == 0), {}) for s in range(16)] + [(P.caso_uscite, (s, C0), {}) for s in range(16)]
 PROVE += [(P.caso_senza_pause, (s, C0), {}) for s in range(6)] + [(P.caso_corto, (0, C0, q), {}) for q in (1, 2, 5)]

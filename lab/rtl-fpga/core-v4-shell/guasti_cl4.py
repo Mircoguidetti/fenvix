@@ -29,6 +29,7 @@ GUASTI = {
     'righe: un bit dei dati': (A, 'tx_lotto, tx_d}', "tx_lotto, tx_d ^ 512'd1}"),
     'righe: quelle per l\'host arrivano alla macchina': (A, 'rx_v = u_v && !u_host', 'rx_v = u_v'),
     'freno mai usato': (A, 'attesa <= togli ? freno :', "attesa <= togli ? 16'd0 :"),
+    'piena non azzerata al reset': (A, "tx_pronto <= 1'b0; piena <= 1'b0;", "tx_pronto <= 1'b0;"),
     'piena mai accesa': (A, "piena <= 1'b1;", "piena <= 1'b0;"),
     'crediti: quelli dell\'host mai resi': (A, 'cred_v <= host_fine || gw != gr;', 'cred_v <= gw != gr;'),
     'crediti: quelli dell\'host a ogni riga': (A, 'u_v && u_host && rx_ultima;', 'u_v && u_host;'),

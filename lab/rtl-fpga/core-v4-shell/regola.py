@@ -14,6 +14,7 @@ C = min(oggi, scambio), il clock dei pezzi che ha anche la B. O = max(oggi, P10)
   conto severo      = S / O
 D4 (CONFRONTO-D4.md §5) è il primo. Gli altri due li ha aggiunti chi ha scritto questo programma: sono uguali o più severi, nell'ordine.
 Tutti e tre almeno 95 %: v4. Tutti e tre sotto: SOTTO. Se no INCERTO: decide Mirco, sapendo che D4 alla lettera direbbe v4.
+INCERTO anche se i tre passano ma i pezzi di oggi, dentro la v4, vanno meno del 95 % di P10: la v4 costruita andrebbe piano come loro, e S alto lo nasconde.
 Il posto del percorso di P10 (righe FNX|percorso_da|clk_main_a0 e percorso_a) si dice sempre:
   comune   ALU, banco, stadi, memoria, rete, stato, emissione, errori
   xsend    il buffer degli XSEND: D4 lo esclude, perché la B lo rimpicciolisce
@@ -42,7 +43,11 @@ def conti(s, oggi, scambio, p10=None, posto=None):
 
 def esito(*n):
     passa = [x >= SOGLIA for x in conti(*n)]
-    return 'V4' if all(passa) else 'INCERTO' if any(passa) else 'SOTTO'
+    return 'V4' if all(passa) and not oggi_lento(*n) else 'INCERTO' if any(passa) else 'SOTTO'
+
+
+def oggi_lento(s, oggi, scambio, p10=None, posto=None):
+    return p10 is not None and min(Fraction(str(oggi)), TETTO) < SOGLIA * min(Fraction(str(p10)), TETTO)
 
 
 P10_LENTO = ('un pezzo comune va più piano nel core di oggi da solo (P10) che dentro la v4. D4 alla lettera direbbe v4, ma quei pezzi hanno '
@@ -53,17 +58,21 @@ SCAMBIO_LENTO = 'raccolta o consegna vanno più piano del core di oggi e nascond
 OGGI_LENTO = ('i pezzi del core di oggi vanno più piano dentro la v4 che da soli (P10): si guarda perché (riga FNX|da_a: fili lunghi, posto), '
               'prima di decidere')
 SOTTO = ('si corregge una volta il pezzo peggiore solo v4, poi la strada B. Se il suo percorso va dalla consegna alle cassette, dal passo alla '
-         'consegna, o fra raccolta e code, si corregge comunque: la B ne avrebbe uno simile')
+         'consegna, o fra raccolta e code, si corregge comunque: la B ne avrebbe uno simile. Se parte da u_m4/rnd_reg, u_m4/vcpl_reg o plen_reg, ferme durante la corsa, si '
+         'dice a Mirco prima')
 
 
 def consiglio(s, oggi, scambio, p10=None, posto=None):
-    """[cosa fare]: l'esito INCERTO ha quattro cause. Se manca solo il conto severo si nomina chi, da solo, porta C sotto quello che gli serve."""
+    """[cosa fare]: l'esito INCERTO ha quattro cause. Se passano tutti, sono i pezzi di oggi. Se manca solo il conto severo si nomina chi, da solo, porta C sotto quello che gli serve."""
     e = esito(s, oggi, scambio, p10, posto)
     if e == 'V4':
         return ['si tiene il core v4']
     if e == 'SOTTO':
         return [SOTTO]
-    if conti(s, oggi, scambio, p10, posto)[1] < SOGLIA:
+    c = conti(s, oggi, scambio, p10, posto)
+    if min(c) >= SOGLIA:
+        return [OGGI_LENTO]
+    if c[1] < SOGLIA:
         return [P10_HOST if posto == 'host' else P10_LENTO]
     o = max(min(oggi, TETTO), min(p10 or 0, TETTO))
     return [t for v, t in ((scambio, SCAMBIO_LENTO), (oggi, OGGI_LENTO)) if v < o]
@@ -79,6 +88,8 @@ def prova():
             (160, 170, 170, 150, 'comune'): 'INCERTO',          # P10 ferma in un pezzo comune: S è sopra P10 ma sotto i pezzi della v4
             (215, 240, 240, 200, 'comune'): 'INCERTO', (140, 170, 170, 150, 'comune'): 'SOTTO',
             (190, 195, 195, 240, 'comune'): 'INCERTO',          # P10 dice che i pezzi di oggi possono andare molto meglio
+            (240, 195, 250, 240, 'comune'): 'INCERTO', (227, 195, 250, 240, 'comune'): 'INCERTO',     # la v4 costruita va a 195, S alto lo nasconde
+            (240, 228, 250, 240, 'comune'): 'V4', (240, 195, 250): 'V4',
             (180, 200, 230, 180, 'host'): 'INCERTO', (160, 170, 170, 150, 'host'): 'INCERTO'}
     for n, e in casi.items():
         assert esito(*n) == e, (n, esito(*n), e)
@@ -88,13 +99,14 @@ def prova():
         lettera = any(20 * s1 >= 19 * v for v in ((g1, x1, p1) if posto != 'xsend' else (g1, x1)))
         pezzi, severo = 20 * s1 >= 19 * min(g1, x1), 20 * s1 >= 19 * max(g1, p1)
         assert (lettera or not pezzi) and (pezzi or not severo)                            # nell'ordine, ognuno è più severo di quello prima
-        assert esito(*n) == {3: 'V4', 0: 'SOTTO'}.get(lettera + pezzi + severo, 'INCERTO')
+        lento = 20 * g1 < 19 * p1
+        assert esito(*n) == {3: 'INCERTO' if lento else 'V4', 0: 'SOTTO'}.get(lettera + pezzi + severo, 'INCERTO')
         assert esito(*n) != 'V4' or esito(s, g, x) == 'V4'                                 # P10 non può far dire v4 se senza non lo si direbbe
         if esito(*n) == 'INCERTO':                                                         # il consiglio nomina solo chi va piano
-            piano = [t for v, t in ((x1, SCAMBIO_LENTO), (g1, OGGI_LENTO)) if v < max(g1, p1)] if pezzi else [{'comune': P10_LENTO, 'host': P10_HOST}[posto]]
+            piano = [t for v, t in ((x1, SCAMBIO_LENTO), (g1, OGGI_LENTO)) if v < max(g1, p1)] if not severo and pezzi else [OGGI_LENTO] if severo else [{'comune': P10_LENTO, 'host': P10_HOST}[posto]]
             assert consiglio(*n) == piano != []
             assert pezzi or p1 < min(g1, x1)
-    for n, t in {(125, 240, 120): [SCAMBIO_LENTO], (190, 195, 250, 240, 'comune'): [OGGI_LENTO], (200, 200, 250, 250, 'xsend'): [OGGI_LENTO],
+    for n, t in {(125, 240, 120): [SCAMBIO_LENTO], (190, 195, 250, 240, 'comune'): [OGGI_LENTO], (240, 195, 200, 240, 'comune'): [OGGI_LENTO], (200, 200, 250, 250, 'xsend'): [OGGI_LENTO],
                  (190, 195, 195, 240, 'host'): [SCAMBIO_LENTO, OGGI_LENTO], (190, 240, 195, 240, 'comune'): [SCAMBIO_LENTO],
                  (160, 170, 170, 150, 'comune'): [P10_LENTO], (160, 170, 170, 150, 'host'): [P10_HOST]}.items():
         assert consiglio(*n) == t, (n, consiglio(*n))
@@ -114,5 +126,5 @@ if __name__ == '__main__':
         print(f'{e}: ' + '; e '.join(consiglio(*n)))
         if e == 'INCERTO':
             print('decide Mirco: con D4 alla lettera sarebbe v4')
-        if e == 'V4' and len(n) == 3:
-            print('senza la corsa del core di oggi: O è quello che i suoi pezzi fanno dentro la v4, e potrebbero fare di più')
+        if e == 'V4' and (len(n) == 3 or n[4] != 'comune'):
+            print('il clock dei pezzi del core di oggi da soli non è misurato (P10 manca, o è fermo altrove): O è solo un minimo, e potrebbero fare di più')

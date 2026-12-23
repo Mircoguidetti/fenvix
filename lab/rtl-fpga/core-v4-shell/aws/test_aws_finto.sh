@@ -71,6 +71,8 @@ grep -q 'put-metric-alarm --alarm-name fnx-v4-i-0finto --namespace AWS/EC2 --met
 controlla "$O" "allarme fnx-v4-i-0finto: termina la macchina circa 1100 min dopo l'accensione" allarme
 grep -q 'instance-initiated-shutdown-behavior terminate' $T/chiamate.log || { echo "MANCA: terminate allo spegnimento"; ok=0; }
 grep -q '"DeleteOnTermination":true' $T/chiamate.log || { echo "MANCA: DeleteOnTermination"; ok=0; }
+grep -qF 'ResourceType=volume,Tags=[{Key=fnx-prova,Value=core-v4-sintesi}]' $T/chiamate.log || { echo "MANCA: etichetta del disco"; ok=0; }
+grep -q 'Name=instance-state-name,Values=pending,running,stopping,stopped' $T/chiamate.log || { echo "MANCA: stati della macchina già accesa"; ok=0; }
 # caso 3: raccogli mentre la prova gira -> non termina
 O=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O" "NON ANCORA FINITA" in-corso
 grep -q terminate-instances $T/chiamate.log && { echo "ERRATO: terminata prima della fine"; ok=0; }

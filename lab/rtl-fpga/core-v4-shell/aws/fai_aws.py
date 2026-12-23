@@ -102,6 +102,10 @@ CAMBI = {
         ('1260', '1100', None),
         ('1274', '1114', None), ('1276', '1116', None), ('1280', '1120', None), ('1230', '1070', None),
         (' FNX_SOLO_SIM=0', '', 1),
+        ("# caso 3: raccogli mentre",
+         "grep -qF 'ResourceType=volume,Tags=[{Key=fnx-prova,Value=core-v4-sintesi}]' $T/chiamate.log || { echo \"MANCA: etichetta del disco\"; ok=0; }\n"
+         "grep -q 'Name=instance-state-name,Values=pending,running,stopping,stopped' $T/chiamate.log || { echo \"MANCA: stati della macchina già accesa\"; ok=0; }\n"
+         "# caso 3: raccogli mentre", 1),
         ('[ $n = 11 ] || { echo "ERRATO: $n impronte invece di 11"', f'[ $n = {N} ] || {{ echo "ERRATO: $n impronte invece di {N}"', 1),
         ('presto 360 min, limite 1215, tetto 1275', 'presto 330 min, limite 1055, tetto 1115', 1),
         ('dalle 23/12 14:00 UTC (15:00 in Italia)', 'dalle 23/12 13:30 UTC (14:30 in Italia)', 1),

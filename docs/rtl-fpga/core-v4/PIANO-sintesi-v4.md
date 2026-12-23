@@ -31,7 +31,7 @@ quello che ha solo la v4 e quello che la B avrebbe uguale. La regola che ne tira
   dipendono davvero da quanto è piena la fila, così resta anche la logica che ferma le uscite. Le righe per l'host (`tx_a` = 255) non hanno nessuno che le prenda: l'anello le butta, le conta e restituisce il credito
   con il numero che portano. Quel numero lo sceglie chi carica: le prove ci scrivono il numero locale del lotto (il caricatore di oggi ci mette quello globale, e il credito andrebbe a un altro lotto). I crediti delle righe per l'host
   passano prima; gli altri aspettano nella loro fila.
-  Tre registri nella zona 6 della macchina: freno (cicli fra una riga e l'altra, per riempire la fila nelle prove), righe passate, righe per l'host. È logica solo della prova.
+  Quattro registri nella zona 6 della macchina: freno (cicli fra una riga e l'altra, per riempire la fila nelle prove), righe passate, righe per l'host, fila piena almeno una volta. È logica solo della prova.
 - **Due parametri diversi da quelli di partenza:** DT = 2 e DP = 3 (erano 1 e 2). Sono i registri fra raccolta o consegna e core, e fra passo e core: con 64 core sparsi sul chip un registro solo per verso è poco. Con la decisione
   in due cicli della consegna (sotto) costano al più 13 cicli per Vcycle con 7 lotti in arrivo (STIMATO), solo quando lo scambio decide la durata: su 749-1.401 cicli al più l'1,8 %. La decisione da sola, con le quantità di Rocket, ne costa 1
   se i valori partono insieme (788 contro 787) e 6 se sono sparsi (387 contro 381; MISURATO con `scambio_a2.py`). E le prove del core coprono DT 1-12 e DP 1-16. *Deciso da Claude, da rivedere.*
@@ -65,10 +65,10 @@ I conti di ogni prova si rileggono lanciandola; nessuno è copiato qui.
 | `guasti_cl4.py` | 11 min | sì, un guasto per volta: già in parallelo sui 4 core | ogni guasto ricompila la CL con Verilator |
 | `stima_yosys.py` | 6 min | sì, un pezzo per volta: già 2 insieme | la CL intera 2 × 2 da sola ne chiede 3 |
 | `test_macchina.sh` | 5 min | sì, per casi | copia il kit AWS vero |
-| `prove4.py` (2.019 casi), `prove_cl4.py` | 4-6 e 3 min | già in parallelo | molte compilazioni piccole |
+| `prove4.py` (2.022 casi), `prove_cl4.py` | 4-9 e 3 min, secondo le altre prove in corso | già in parallelo | molte compilazioni piccole |
 
 - GitHub Actions non conviene: ogni macchina deve prima compilare Verilator 5.054 (4-5 minuti, MISURATO in `n5-clock/PROVA-DIVISORE.md` e `piano-b-uvm/TEMPO.md`) e scaricare Yosys o il kit AWS. Anche con i guasti divisi su molte
-  macchine si passerebbe da 11 minuti a circa 6 per la CL e da 42 a circa 12 per il core (STIMATO: 20 macchine, preparazione compresa). Il core è cambiato una volta in questo lavoro: da mezz'ora a un'ora in meno, contro un file
+  macchine si passerebbe da 11 minuti a circa 6 per la CL e da 42 a circa 12 per il core (STIMATO: 20 macchine, preparazione compresa). La lista intera si è rifatta una volta in questo lavoro: da mezz'ora a un'ora in meno, contro un file
   workflow da scrivere, rivedere e controllare con un caso uguale nei due posti. E i guasti girano mentre si fa altro. *Deciso da Claude, da rivedere.* La memoria qui basta: tutte sono arrivate in fondo nei 15 GB.
 - I risultati sono passa o non passa e conteggi: non dipendono dalla macchina. I tempi della tabella sì, e non si confrontano con altri.
 - Solo la sintesi non può girare gratis: Vivado con la VU47P e la shell F2 non c'è né qui né su GitHub (`CONFRONTO-D4.md` §5). Va su AWS e la lancia Mirco.
@@ -77,8 +77,9 @@ I conti di ogni prova si rileggono lanciandola; nessuno è copiato qui.
 Un percorso va da un registro (o memoria) a un altro. Ogni registro sta in un pezzo, riconosciuto dal nome. Dai due pezzi viene la classe del percorso, nell'ordine:
 1. **prova:** parte o arriva nell'anello. Non esisterà in nessuna strada: si stampa e non conta.
 2. **host:** parte dal ponte, o arriva nel ponte o nelle risposte all'host. È uguale in tutte le strade e si corregge uguale (un registro in più, a motore fermo): si stampa e non conta per la scelta.
-3. **solo v4:** parte da passo, cassetta o coda, o arriva in stato, passo, emissione, cassetta o coda; e da emissione a errori, che nella v4 ha qualche condizione in più. Anche tutto quello che i nomi non riconoscono.
-4. **oggi:** parte e arriva in pezzi che ci sono uguali nel core di oggi: stato, emissione (solo come partenza), banco, ALU, stadi, memoria, rete, errori. Anche il segnale di inizio periodo, da stato a emissione, che è scritto uguale.
+3. **solo v4:** parte da passo, cassetta o coda, o arriva in stato, passo, emissione, cassetta o coda; e da stato, emissione o stadi a errori, che nella v4 hanno qualche condizione in più. Anche tutto quello che i nomi non riconoscono.
+4. **oggi:** parte e arriva in pezzi che ci sono uguali nel core di oggi: stato, emissione (solo come partenza), banco, ALU, stadi, memoria, rete, errori. Il segnale di inizio periodo, da stato a emissione, **non** è qui: il credito della fila nella v4 guarda anche se comincia il periodo, e con
+   Yosys sono 10 livelli contro 8 (5,49 contro 4,49 ns con fili da 0,4 ns; la ALU è a 6,62).
 5. **scambio:** il resto, cioè raccolta e consegna: anche la strada B le avrebbe.
 
 | Pezzo | Cosa |
@@ -100,6 +101,7 @@ Nel dubbio un percorso conta "solo v4", cioè contro la v4: per esempio la B avr
   il conto dei pezzi no, perché è uguale in tutte le strade, e in quello severo sta solo in O, che è un minimo.
 - **Conto dei pezzi:** min(S, C) / C, cioè senza P10. **Conto severo:** S / O. In quest'ordine ognuno è uguale o più severo di quello prima.
 - Tutti e tre almeno 95 %: v4. Tutti e tre sotto: si corregge il pezzo peggiore una volta, poi B.
+- **Incerto anche se tutti e tre passano, quando i pezzi di oggi vanno, dentro la v4, meno del 95 % di P10.** La v4 costruita andrebbe piano come loro, e un S alto lo nasconderebbe. Esempio: S 240, oggi 195, scambio 250, P10 240.
 - **Se non sono d'accordo: incerto.** Con D4 alla lettera sarebbe v4: gli altri due li ho aggiunti io, quindi decide Mirco con i numeri davanti. Le cause possibili sono quattro, e `regola.py` dice quale:
   - *un pezzo comune va più piano in P10, da solo, che dentro la v4.* Esempio: S 160, oggi e scambio 170, P10 150: 100 %, 94 % e 94 %. La B potrebbe fare quello che quei pezzi hanno appena fatto, quindi propongo di trattarlo come "sotto";
   - *P10 è fermo nella porta dell'host.* Stessi numeri, stessi conti: solo D4 alla lettera la conta. Stessa proposta;
@@ -113,7 +115,7 @@ Nel dubbio un percorso conta "solo v4", cioè contro la v4: per esempio la B avr
 - **Due strade nella stessa corsa, che si controllano:** prima i 20.000 arrivi peggiori, messi in classe uno per uno (danno già S, "oggi" e "scambio", se poi il tempo finisce); poi il peggiore di ogni pezzo. Vale sempre il più lento.
 - **Limite dichiarato:** Vivado lavora prima sui percorsi peggiori; quando uno resta fuori, gli altri possono non essere tirati al massimo. I numeri dei pezzi sono quindi minimi, non il meglio possibile. Se P10 non c'è, un pezzo di oggi
   tirato poco può far sembrare S più vicino di quanto è: `regola.py` lo ricorda quando dice "v4" senza P10.
-- **Altro limite:** le misure che l'host scrive prima della corsa (`rnd`, `plen`, `vcpl`) stanno nel passo, quindi un loro percorso conta "solo v4" anche se durante la corsa sono ferme. Se il peggiore parte da lì (riga `FNX|da_a`), si dice
+- **Altro limite:** le misure che l'host scrive prima della corsa (`rnd`, `plen`, `vcpl`) stanno nella porta, ma arrivano al passo e all'emissione, quindi un loro percorso conta "solo v4" anche se durante la corsa sono ferme. Se il peggiore parte da lì (riga `FNX|da_a`: `u_m4/rnd_reg`, `u_m4/vcpl_reg`, `plen_reg`), si dice
   a Mirco prima di chiamarlo "sotto".
 - L'area per pezzo esce da `report_utilization -hierarchical` sulla stessa corsa (dei 64 core se ne stampa uno).
 
@@ -174,3 +176,4 @@ Ogni giro: skill gstack completa più un revisore esterno nuovo (un'altra istanz
 | 3 | piano e codice, `0a96ded8` | `plan-eng-review` 0/0/3/1; `review` completa 0/0/1/2 | 0/0/2/1 | PULITO per tutti e tre, ma con medi: per la regola si corregge e si rifà. Medi: il consiglio di "incerto" nominava il pezzo sbagliato; numeri di un circuito non collegato presi per buoni; un registro solo dalla consegna ai 64 core; margine dei percorsi visto con un filo solo. Corretti tutti, con i bassi. Il core è cambiato (tempo della consegna): rifatte tutte le sue prove |
 | 4 | piano e codice, `20cfc500` | `plan-eng-review` 0/0/1/4; `review` completa 0/0/0/3 | 0/0/0/2 | PULITO per tutti e tre, con un medio, sulla regola: P10 non entrava nel clock della B come scritto in D4, e il piano non lo diceva. Ora i conti sono tre e quello di D4 alla lettera c'è. Corretti i bassi (numeri e frasi vecchie, tabella dei tempi, consiglio). La lista intera dei guasti del core, finita durante il giro, ne ha preso 169 su 170: aggiunta la prova che mancava |
 | 5 | piano e codice, `071af0f1` | `plan-eng-review` 0/0/0/2; `review` completa 0/0/1/1 | 0/0/0/2 | PULITO per tutti e tre, con un medio, sulla regola: con P10 fermo nella porta dell'host il programma chiamava "D4 alla lettera" un conto che la escludeva, e diceva "sotto" senza passare da Mirco. Ora è "incerto". Corretti i bassi (nome del conto sulla console, tempi della tabella, percentuali con due decimali) |
+| 6 | piano e codice, `4f28b495` | `plan-eng-review` 0/0/2/2; `review` completa 0/0/0/3 | 0/0/0/2 | PULITO per tutti e tre, con due medi, sulla lettura del risultato: (1) "v4" senza avviso se i pezzi di oggi vanno, dentro la v4, molto meno che in P10: ora è "incerto"; (2) tre percorsi contati "oggi" (dallo stato all'emissione, da stato e stadi agli errori) nella v4 hanno logica in più: ora contano "solo v4". Corretti i bassi, con tre prove nuove |

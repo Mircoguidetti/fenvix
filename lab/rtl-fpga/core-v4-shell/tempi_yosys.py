@@ -42,7 +42,7 @@ def rete(file, modulo):
         if REGISTRI.fullmatch(t):
             parte.update((b, (_uscita(t), chi)) for _p, b in esce)
             arrivi += [(b, chi) for _p, b in entra]
-        elif MEM_LUT.match(t):                                  # si scrive al clock, si legge come una LUT; quello che contiene parte dal clock
+        elif MEM_LUT.match(t):                                  # si scrive al clock, si legge come una LUT; la partenza dal contenuto non si conta: provata, non cambia i peggiori
             dati = lambda p: p.startswith('D') or p == 'WE'
             arrivi += [(b, chi) for p, b in entra if dati(p)]
             viene.update((b, [(x, .10, 1) for p, x in entra if not dati(p)]) for _p, b in esce)

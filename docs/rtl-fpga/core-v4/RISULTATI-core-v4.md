@@ -15,7 +15,7 @@ Etichette: MISURATO, STIMATO, DICHIARATO, RIPORTATO.
 ## Prove
 `python3 prove4.py`, uscita intera in `lab/rtl-fpga/core-v4/risultati/prove4.json`.
 
-**2.019 casi, 0 errori** (MISURATO, 23/12, con la consegna nuova: decisione in due cicli e DT registri verso i core, `PROGETTO-core-v4.md` §2.4): 13.173.452 cicli veri, 62.133 Vcycle, 32.553.968 scritture uguali
+**2.022 casi, 0 errori** (MISURATO, 23/12, con la consegna nuova: decisione in due cicli e DT registri verso i core, `PROGETTO-core-v4.md` §2.4): 13.779.500 cicli veri, 66.741 Vcycle, 32.558.576 scritture uguali
 a quelle del modello.
 
 | Prova | Casi | Programmi | Vcycle | Effetti confrontati | Pause | Cosa guarda |
@@ -34,7 +34,7 @@ a quelle del modello.
 | comandi in corsa | 20 | 20 | 276 | 292.697 | 30 | comandi vietati dell'host |
 | partenza piena | 5 | 5 | 55 | 1.320 | 38 | tante scadenze all'inizio |
 | stato in anticipo | 28 | 28 | 1.518 | 96.561 | 165 | una FPGA parte molto dopo; 3 casi con DP = 16 e DT = 1, dove l'apertura è al limite |
-| attimi | 7 | 163 | 22.813 | 87.652 | 0 | un lotto guardato proprio nel ciclo in cui cambia j, la corsa o lo stato |
+| attimi | 10 | 355 | 27.421 | 92.260 | 0 | un lotto guardato proprio nel ciclo in cui cambia j, la corsa o lo stato |
 | limiti | 28 | 134 | 1.059 | 360.411 | 1.620 | i limiti del progetto §2.7; tabelle fino a 3.000 passi su 4.096, code fino a 316 valori su 512 |
 | scambio | 19 | 19 | 247 | 110.279 | 8 | casi peggiori dello scambio trovati dai revisori |
 | XSEND a caso | 200 | 200 | 2.600 | 1.574.209 | 878 | con l'X calcolato: 0 pause dopo il primo periodo |
@@ -52,9 +52,10 @@ a quelle del modello.
   la prova, non un compilatore.
 
 ## Guasti
-`python3 guasti4.py`: una riga dell'RTL rotta alla volta, poi le prove. **170 presi su 170** (MISURATO il 23/12 con la consegna nuova, `risultati/guasti.txt`).
-La corsa intera ne ha presi 169: "apertura prima del tempo" (22/12: preso) non si vedeva più, perché la consegna ora scrive uno o più cicli dopo e con le taglie provate il guasto non fa danni. Con DP = 16 e DT = 1
+`python3 guasti4.py`: una riga dell'RTL rotta alla volta, poi le prove. **171 presi su 171** (MISURATO il 23/12 con la consegna nuova, `risultati/guasti.txt`): 169 nella corsa intera, gli altri 2 da soli, con prove aggiunte dopo.
+La corsa intera ne ha presi 169 su 170: "apertura prima del tempo" (22/12: preso) non si vedeva più, perché la consegna ora scrive uno o più cicli dopo e con le taglie provate il guasto non fa danni. Con DP = 16 e DT = 1
 ne fa: `caso_anticipo` lo prende con 8 semi su 8, ed è entrato nelle prove e nella lista.
+Il secondo lo ha trovato un revisore (un gruppo di ingressi guardato proprio quando cambia j): lo prende `caso_attimo_ingresso`.
 Nel primo giro erano 133 su 134; i guasti che i revisori hanno trovato fuori dalla lista sono entrati nella lista, con una prova che li vede.
 Dopo questa corsa nell'RTL sono cambiati solo commenti.
 
