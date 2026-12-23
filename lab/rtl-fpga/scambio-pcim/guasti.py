@@ -68,6 +68,10 @@ G = [
     (M, "          turno <= !turno && dw != dr; ", "          turno <= 1'b0; ", 'i crediti soli partono solo quando non ci sono lotti'),
     (M, "if (cadenza == '1) cerca", "if (cadenza[7:0] == '1) cerca", 'campanelli ripetuti ogni 256 cicli e non 512'),
     (M, "(24'd1 << anello_a) >> 2;", "(24'd1 << anello_a) >> 1;", '`letto` ridato a metà anello e non a un quarto'),
+    (M, ": hf[g_c[LM-1:0]];", ": hf[hr[LM-1:0]];", 'spenta con dei messaggi in fila: testata di un altro'),
+    (M, "giro_cr <= t_p == 4'd8 ? 4'd0 : t_p + 4'd1;", "giro_cr <= 4'd0;", 'i crediti per chi non ha posto fermano gli altri'),
+    (M, "!tx_v && !i_v && !dentro &&", "!tx_v && !i_v &&", '`niente` a metà di un lotto'),
+    (M, "if (rst) begin m_awvalid <= 1'b0; fw", "if (rst) begin fw", 'un registro del bus senza `rst`'),
     # chi riceve: risposte e controllo
     (R, " && r1_d[31:16] == sessione && ", " && ", 'sessione della testata non controllata'),
     (R, " && r1_d[143:136] <= 8'd16;", ";", 'più di 16 crediti in una testata'),
@@ -90,7 +94,7 @@ G = [
     (R, "wire [6:0]     al_4k = 7'd64 - {1'b0, c_pos[5:0]};", "wire [6:0]     al_4k = 7'd64;", 'raffica di lettura oltre 4 KB'),
     (R, "wire           cf_posto = (cw - cr) < (LC+1)'((1 << LC) - 2);", "wire           cf_posto = 1'b1;", 'fila verso la consegna che trabocca'),
     # sguardi
-    (R, "sg_ora && sg_n != 4'(NSG);", "sg_ora;", 'più di 8 sguardi'),
+    (R, "sg_ora && sg_n != 4'(NSG) &&", "sg_ora &&", 'più di 8 sguardi'),
     (R, "g_dc[i] != 0 && !g_dc[i][23]", "g_dc[i] != 0", '`coda` che torna indietro'),
     (R, "g_dl[i] != 0 && !g_dl[i][23]", "g_dl[i] != 0", '`letto` che torna indietro'),
     (R, " && g_c[i][63:48] == sessione && ", " && ", 'campanello di un\'altra sessione'),
@@ -98,6 +102,7 @@ G = [
     (R, "if (g_dl[i] <= g_ol[i]) letto_da", "if (1'b1) letto_da", '`letto` impossibile accettato'),
     (R, "chi = i == io ? 4'd8 : {1'b0, i};", "chi = {1'b0, i};", 'il posto dell\'host letto come il proprio'),
     (R, "sg_conta + 16'd1 >= cadenza", "sg_conta + 16'd1 >= 16'd48", 'cadenza del registro 7 ignorata'),
+    (R, " && !(ri_puo && tocca_ri);", ";", 'gli sguardi passano sempre davanti alle righe'),
     # consegna
     (R, "x_q[140:136] != 0 && cr_n != 0", "1'b0", 'crediti nuovi sopra quelli non ancora dati'),
     (R, ": o_v && !o_pronto);", ": 1'b0);", '`rx_pronto` ignorato nella consegna'),
@@ -125,6 +130,10 @@ G = [
     (HO, "h->sessione = (uint16_t)(s >= 0xFFFF ? 1 : s + 1);", "h->sessione = 1; (void)s;", 'sessione sempre 1'),
     (HO, "i < h->tutte; i++) h->p", "i < h->n; i++) h->p", 'le FPGA che questo programma non usa restano accese'),
     (HO, "h->tutte < h->n ||", "", '`tutte` dimenticato: dice "ferme" lo stesso'),
+    (HO, "while (fnxs_stato(h, i) != FNXS_FERMO && us", "while (i < h->n && fnxs_stato(h, i) != FNXS_FERMO && us", 'una FPGA che non si usa e non si ferma passa per ferma'),
+    (HO, "h->p.leggi(h->p.ctx, i, FNXS_R_ID) != FNXS_IDENTITA || ", "", 'identità non controllata'),
+    (HO, " || h->p.leggi(h->p.ctx, i, FNXS_R_VERSIONE) != 1", "", 'versione non controllata'),
+    (HO, "h->f[i].rendi[h->f[i].rw++ % FNXS_CODA_CREDITI]", "h->f[i].rendi[h->f[i].rw++ % 512]", 'la coda dei crediti dell\'host si sbaglia al giro'),
     (HO, "if (righe > FNXS_MAX_RIGHE) { h->errore |= 4; return -1; }", "", 'l\'host manda più di 255 righe'),
     (HO, "if (((coda - h->f[i].letto) & 0xFFFFFF) <= (1u << h->a)) h->f[i].scritta = coda; else h->errore |= 1;", "h->f[i].scritta = coda;", 'l\'host accetta una `coda` impossibile'),
     (HO, "if (d <= ((h->f[i].coda - h->f[i].letto_da) & 0xFFFFFF)) h->f[i].letto_da = letto; else h->errore |= 1;", "h->f[i].letto_da = letto;", 'l\'host accetta un `letto` impossibile'),
@@ -143,7 +152,7 @@ G = [
     (HO, "t[17] = (uint8_t)n;", "t[17] = (uint8_t)(n ? n - 1 : 0);", 'l\'host perde un credito'),
 ]
 # (tipo di costruzione, famiglia, primo seme, quante): dalle più corte
-PROVE = [('n', 'dirette', 1, 7), ('n', 'dirette', 9, 12), ('n', 'dirette', 21, 3), ('n', 'dirette', 25, 9), ('n', 'caso', 1, 8), ('n', 'mestesso', 1, 6), ('n', 'rxpronto', 1, 5), ('n', 'ordine', 1, 8),
+PROVE = [('n', 'dirette', 1, 7), ('n', 'dirette', 9, 12), ('n', 'dirette', 21, 3), ('n', 'dirette', 25, 14), ('n', 'caso', 1, 8), ('n', 'mestesso', 1, 6), ('n', 'rxpronto', 1, 5), ('n', 'ordine', 1, 8),
          ('n', 'spegni', 1, 8), ('n', 'dirette', 8, 1), ('n', 'dirette', 24, 1), ('n', 'pieno', 1, 5), ('n', 'lontane', 1, 6), ('n', 'caso', 100, 25), ('n', 'ordine', 100, 25),
          ('n', 'spegni', 100, 12), ('n', 'rxpronto', 100, 15), ('p', 'caso', 1, 10), ('p', 'dirette', 7, 1)]
 

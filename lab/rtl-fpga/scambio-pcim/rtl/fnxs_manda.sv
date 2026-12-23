@@ -5,8 +5,8 @@
 //                               crediti in attesa ---^                 campanelli (precedenza) ---^
 //
 // Un messaggio parte solo se nell'anello c'è posto per tutto. Il campanello viene dopo le righe, sullo stesso AWID.
-// Quando `acceso` va a 0 non partono altri indirizzi; quelli già dati ricevono i loro dati (righe che nessun campanello annuncia: il
-// contenuto non conta più), poi `quieto` si alza.
+// Quando `acceso` va a 0 non partono altri indirizzi; quelli già dati ricevono i loro dati, quelli giusti (il campanello può essere già in
+// fila), poi `quieto` si alza. Un messaggio fermato a metà resta senza campanello.
 module fnxs_manda #(
   parameter int BB = 9,                    // log2 delle righe del buffer
   parameter int CONFERME = 32,             // scritture in volo al più
@@ -293,10 +293,11 @@ module fnxs_manda #(
   logic [63:0]  e_base;
   logic [23:0]  e_pos;
   logic [8:0]   e_resto;
-  logic         e_prima, e_soli, e_nuovo;   // il campanello scelto dice una cosa nuova
+  logic         e_prima, e_soli;
+  logic [LM-1:0] e_h;                      // la sua testata
   logic [BB-1:0] e_w;
   logic [$clog2(CONFERME+1)-1:0] in_volo;
-  // raffiche che aspettano i dati, dal ciclo in cui l'indirizzo si alza (AXI4: WVALID non deve aspettare AWREADY): {campanello, prima, battute, prima riga nel buffer, letto, coda}
+  // raffiche che aspettano i dati, dal ciclo in cui l'indirizzo si alza (AXI4: WVALID non deve aspettare AWREADY): {campanello, prima, battute, prima riga nel buffer, letto e coda o numero della testata}
   localparam int BF = 1 + 1 + 7 + BB + 48;
   logic [BF-1:0] ff [0:(1<<LF)-1];
   logic [LF:0]   fw, fr;
@@ -334,11 +335,11 @@ module fnxs_manda #(
       case (es)
         E_SCEGLI:
           if (da_suonare != 0) begin
-            e_nuovo <= suona[s_p]; e_p <= s_p; e_base <= camp[s_p]; giro_s <= s_p == 4'd8 ? 4'd0 : s_p + 4'd1;
+            e_p <= s_p; e_base <= camp[s_p]; giro_s <= s_p == 4'd8 ? 4'd0 : s_p + 4'd1;
             es <= E_CAMP;
           end else if (mw != mr) begin
             {e_soli, e_p, e_pos, e_resto, e_w} <= mt;
-            e_base <= anello[mt_p]; e_prima <= 1'b1; mr <= mr + 1'b1;
+            e_base <= anello[mt_p]; e_prima <= 1'b1; e_h <= mr[LM-1:0]; mr <= mr + 1'b1;
             es <= E_RIGHE;
           end
         E_CAMP:
@@ -356,7 +357,7 @@ module fnxs_manda #(
             m_awvalid <= 1'b1; m_awlen <= {1'b0, e_len} - 8'd1;
             m_awaddr <= e_base | {34'd0, nell_anello(anello_a, e_pos), 6'd0};
             fw <= fw + 1'b1;
-            ff[fw[LF-1:0]] <= {1'b0, e_prima, e_len, e_w, 48'd0};
+            ff[fw[LF-1:0]] <= {1'b0, e_prima, e_len, e_w, 48'(e_h)};
             e_prima <= 1'b0; e_pos <= e_pos + 24'(e_len); e_resto <= e_resto - 9'(e_len);
             e_w <= e_w + BB'(e_len) - BB'(e_prima);
             if (e_resto == 9'(e_len)) begin
@@ -389,7 +390,7 @@ module fnxs_manda #(
     else begin
       if (scorre) begin
         s_v <= g_v; s_camp <= g_camp; s_prima <= g_prima; s_ultima <= g_ultima;
-        s_h <= g_camp ? {8{sessione, g_c}} : hf[hr[LM-1:0]];
+        s_h <= g_camp ? {8{sessione, g_c}} : hf[g_c[LM-1:0]];
         m_wvalid <= s_v; m_wlast <= s_ultima;
         m_wdata <= s_camp || s_prima ? s_h : buf_q;
         m_wstrb <= s_camp ? 64'hFF << {me, 3'd0} : '1;
@@ -409,5 +410,5 @@ module fnxs_manda #(
   assign quieto = !acceso && !m_awvalid && fw == fr && !g_v && !s_v && !m_wvalid && in_volo == 0;
   always_ff @(posedge clk)
     niente <= !azzera && !tx_v && !i_v && !dentro && !y1_v && !y2_v && !y3_fine && dw == dr && !c0_v && cr_c == 0
-              && z_n == 0 && mw == mr && es != E_RIGHE && !(es == E_CAMP && e_nuovo) && suona == 0 && letto_tanto == 0;
+              && z_n == 0 && mw == mr && es != E_RIGHE && suona == 0 && letto_tanto == 0;
 endmodule

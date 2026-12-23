@@ -60,6 +60,7 @@ struct Corsa {
 
   Corsa(const Conf &c_, uint64_t seme) : c(c_), caso(seme * 7919 + 13), mem(9 * ((size_t)2048 << c_.a) + 4096, 0x4000000000ull, caso) {
     mem.t = c.t;
+    Verilated::randReset(2); Verilated::randSeed((int)(seme % 2000000000) + 1);              // i registri senza `rst` partono a caso
     // le zone, in ordine a caso e con buchi: un indirizzo sbagliato si vede
     std::vector<int> o{0, 1, 2, 3, 4, 5, 6, 7, 8}; std::shuffle(o.begin(), o.end(), caso.g);
     h.n = h.tutte = c.n; h.a = c.a; h.pos0 = POS0; h.cadenza = c.cadenza;
@@ -319,7 +320,7 @@ static Conf conf_a_caso(const std::string &fam, uint64_t seme) {
   }
   if (fam == "mestesso") { c.n = (int)r.fra(1, 3); c.lotti = 40; c.canali = 1; }
   if (fam == "spegni") { c.riavvii = 3; c.n = (int)r.fra(1, 5); c.lotti = 40; c.host_pausa = 0; if (r.su(1, 2)) c.t.v1 = 3000; }
-  c.t.aw_aspetta_w = r.su(1, 4);
+  c.t.aw_aspetta_w = r.su(1, 4); if (r.su(1, 8)) c.t.letture = r.fra(1, 8);
 #define O(campo) c.campo = (decltype(c.campo))op(#campo, (double)c.campo)
   O(n); O(a); O(canali); O(lotti); O(righe); O(q); O(attesa_credito); O(buchi); O(rx_ferma); O(host_ogni); O(host_pausa); O(cadenza);
   O(t.lr0); O(t.lr1); O(t.v1); O(t.in_ordine); O(t.pezzi); O(t.mescola); O(t.pronto); O(t.banda_r); O(t.banda_w);

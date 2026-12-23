@@ -82,7 +82,7 @@ lettura e scrittura limitata; scritture che si vedono in ritardo, anche **fuori 
 | giro di `pos` | partenza vicino a 2^24 (parametro solo per le prove) |
 | errori | ognuno dei 7 bit; `SLVERR`; scritture dei registri da acceso; un lotto con le righe mescolate si butta e quelli dopo arrivano; spegnere in mezzo al traffico: il modulo arriva a `fermo`, e dopo `rst` dei core, caricamento e sessione nuova la corsa dà i valori giusti, senza niente di quella vecchia; dopo un `SLVERR` la stessa strada; host che cade con un ingresso già consegnato e non ancora usato: quello nuovo spegne (dopo `fermo` nessuna scrittura), azzera, dà `rst`, carica, e la corsa dopo dà i valori giusti (macchina v4 vera). Lo stesso con l'AFI ricaricata (registri a 0) e lo stesso file, con un guasto apposta: l'host non azzera |
 | CRC | la tabella contro un CRC-32C scritto a parte e contro il valore noto di "123456789" (`0xE3069283`) |
-| **macchine v4 vere** | 2-3 `fnx4_macchina` con il loro scambio e l'host C: i programmi a caso di `core-v4` (usati da fuori), uscite, fermata e stato finale uguali al modello C++ |
+| **macchine v4 vere** | 1-4 `fnx4_macchina` con il loro scambio e l'host C: i programmi a caso di `core-v4` (usati da fuori), uscite, fermata e stato finale uguali al modello C++ |
 | durata | latenze e bande MISURATE nella 3a, quantità di Rocket a 64 core e lr10 (`a2-misura`, `lr10-fnxir/risultati`): cicli dall'ultima riga uscita all'ultima entrata, accanto a 890 e 1.878 |
 | guasti | una riga dell'RTL rotta alla volta: almeno una prova se ne accorge |
 
@@ -116,7 +116,7 @@ Yosys conta celle, anche lui uguale ovunque. **Quando si cambia idea:** se una p
 
 ## 7. Che cosa serve per l'innesto nella CL (dopo la sintesi di prova; non in questo lavoro)
 Si scrive nei risultati, con i numeri. L'elenco di partenza: gli anelli in un file di pagine grandi e un programma host che appena parte spegne tutte le FPGA (contratto, regola 8); un `rst` del core separato da quello del modulo, con un comando nell'OCL; collegare le porte a `cl_sh_pcim_*`; un posto per i registri nell'OCL (`CL.md` §2, padrone la fase 3); `rx_pronto` = 1; un registro AXI (`axi_register_slice`) verso la shell come fa AWS
-in `cl_pcim_mstr.sv`; pagine grandi, indirizzi fisici e bus master nel programma host (già fatti nella 3a, `misura/piattaforma_vera.c`).
+in `cl_pcim_mstr.sv`; pagine grandi, indirizzi fisici e bus master nel programma host (`RISULTATI-scambio.md` §6 punto 5).
 
 ## 8. Revisione
 Un giro = skill gstack 1.113.3.0 (commit 25e7792) e un revisore esterno (un'altra istanza di Claude, nuova, con solo i file e la domanda; Codex non è installato). Rapporti in `gstack/`. Voti: critici / alti / medi / bassi, solo con la prova.

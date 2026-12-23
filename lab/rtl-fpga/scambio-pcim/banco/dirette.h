@@ -167,6 +167,11 @@ static Esito diretta(int num) {
       k.h.p.aspetta_us = [](void *, unsigned) {};
       k.vuole(fnxs_spegni(&k.h) == -1, "una FPGA che non risponde passa per ferma");
       k.vuole(fnxs_accendi(&k.h) == -1, "una FPGA che non risponde passa per accesa");
+      k.h.p.leggi = leggi; k.vuole(fnxs_spegni(&k.h) == 0, "non si ferma");
+      k.h.p.leggi = [](void *t, int f, unsigned r) { uint32_t v = ((Corsa *)t)->reg(f, r, false, 0); return f == 1 && r == FNXS_R_ID ? v + 1 : v; };
+      k.vuole(fnxs_accendi(&k.h) == -1 && !(k.reg(0, 2, false, 0) & 1), "si accende con un'altra identità");
+      k.h.p.leggi = [](void *t, int f, unsigned r) { uint32_t v = ((Corsa *)t)->reg(f, r, false, 0); return f == 1 && r == FNXS_R_VERSIONE ? v + 1 : v; };
+      k.vuole(fnxs_accendi(&k.h) == -1 && !(k.reg(0, 2, false, 0) & 1), "si accende con un'altra versione");
       k.h.p.leggi = leggi; k.h.p.aspetta_us = aspetta;
       k.ricomincia();
       break;
@@ -254,6 +259,9 @@ static Esito diretta(int num) {
     }
     case 27:                               // un programma nuovo con meno FPGA di quello di prima: si spengono tutte; senza `tutte` non dice "ferme"
       k.h.n = 2; k.vuole(fnxs_spegni(&k.h) == 0 && k.reg(2, 3, false, 0) == 2, "una FPGA che non si usa resta accesa");
+      { auto leggi = k.h.p.leggi; auto aspetta = k.h.p.aspetta_us; k.h.p.aspetta_us = [](void *, unsigned) {};
+        k.h.p.leggi = [](void *t, int f, unsigned r) { return f == 2 ? 0xFFFFFFFFu : ((Corsa *)t)->reg(f, r, false, 0); };
+        k.vuole(fnxs_spegni(&k.h) == -1, "una FPGA che non si usa e non si ferma passa"); k.h.p.leggi = leggi; k.h.p.aspetta_us = aspetta; }
       k.h.tutte = 0; k.vuole(fnxs_spegni(&k.h) == -1, "`tutte` dimenticato passa");
       k.h.n = k.h.tutte = 3; k.ricomincia();
       break;
@@ -289,6 +297,38 @@ static Esito diretta(int num) {
     case 33: {                             // una shell che prende l'indirizzo solo quando vede il dato,
       Conf d = Diretta::base(3); d.t.aw_aspetta_w = true; d.t.pronto = 4;
       Corsa z(d, 5); z.spegni(); z.nuovi_canali(); z.accendi(); z.traffico = true; z.gira(); z.controlla_fine(); k.vuole(!z.rotta(), z.perche().c_str());
+      break;
+    }
+    case 34: case 36: {                    // un credito per la 1 e uno per la 2, dalla 0, in due casi scomodi
+      k.can.clear(); for (int i = 0; i < 9; i++) { k.arrivo[i].clear(); k.parte[i].clear(); }
+      k.can.push_back({1, 0, 0, 111, 9, 0, 0, 0}); k.parte[1][111] = 0; k.can.push_back({2, 0, 0, 222, 9, 0, 0, 0}); k.parte[2][222] = 1;
+      if (num == 34) {                     // la 0 si spegne con W fermo e i due messaggi in fila: ognuno arriva a chi deve
+        k.mem.w_chiuso = true; k.crudi_cr[0].push_back({1, 111}); k.crudi_cr[0].push_back({2, 222}); k.manda_crude(0); k.passi(300);
+        k.reg(0, 2, true, 0); k.passi(20); k.mem.w_chiuso = false; k.passi(4000);
+        k.vuole(k.reg(0, 3, false, 0) == 2 && k.can[0].cred == 1 && k.can[1].cred == 1, "spenta con dei messaggi in fila");
+      } else {                             // la macchina 1 non prende righe, l'anello da 0 a 1 è pieno: il credito per la 2 parte lo stesso, quello per la 1 no
+        k.mac[1].ferma_fino = ~0ull; for (int j = 0; j < 14; j++) for (int i = 0; i < 127; i++) cruda(0, 1, j, i, i == 126);
+        for (int i = 0; i < 6000; i++) k.passo();
+        k.crude[0].clear(); k.crudi_cr[0].push_back({1, 111}); k.crudi_cr[0].push_back({2, 222}); for (int i = 0; i < 6000; i++) k.passo();
+        k.vuole(k.can[0].cred == 0, "banco: l'anello non è pieno"); k.vuole(k.can[1].cred == 1, "un anello pieno ferma i crediti per gli altri");
+      }
+      k.ricomincia();
+      break;
+    }
+    case 35:                               // una shell che regge pochissime letture insieme: lento, ma arriva tutto
+      for (int n : {1, 3, 6}) for (int cad : {1, 48}) {
+        Conf d = conf_durata(2, 1, 0); d.t.letture = n; d.cadenza = cad | 64 << 16;
+        Giro g = un_giro(d, 5, {{0, 1, 20}, {1, 0, 20}, {0, H, 5}}, 10); k.vuole(g.bene, g.perche.c_str());
+      }
+      break;
+    case 37:                               // `niente` a metà di un lotto non è vero, neanche se la macchina si ferma lì
+      k.passi(1000); cruda(0, 1, 1, 0, false); k.manda_crude(0); k.passi(500); k.vuole(k.reg(0, 3, false, 0) == 1, "`niente` a metà di un lotto");
+      k.ricomincia();
+      break;
+    case 38: {                             // più di 1.024 crediti per verso: le code dell'host fanno il giro
+      Conf d = Diretta::base(1); d.canali = 4; d.lotti = 1; d.righe = 2; d.q = 4; d.stessa = 0; d.attesa_credito = 20; Corsa z(d, 5); z.spegni(); z.nuovi_canali();
+      for (auto &y : z.can) y.rimasti = 2500;
+      z.accendi(); z.traffico = true; z.gira(); z.controlla_fine(); k.vuole(!z.rotta(), z.perche().c_str());
       break;
     }
     default: k.male("prova che non c'è");

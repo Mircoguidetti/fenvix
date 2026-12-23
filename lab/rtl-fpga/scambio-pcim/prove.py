@@ -19,7 +19,7 @@ LR10 = os.path.join(QUI, '..', 'lr10-fnxir', 'risultati', 'compila-10x10-senza-m
 CASO = [('n', 'caso', 1, 400, 10), ('n', 'ordine', 1, 100, 10), ('n', 'lontane', 1, 100, 5), ('n', 'rxpronto', 1, 100, 10), ('n', 'pieno', 1, 60, 6),
         ('n', 'mestesso', 1, 60, 10), ('n', 'spegni', 1, 100, 5), ('p', 'caso', 1000, 100, 10), ('p', 'ordine', 1000, 40, 10), ('p', 'spegni', 1000, 30, 5)]
 VERE = [('circuiti', 60), ('densi', 100), ('cadute', 60), ('partenze', 30), ('uscite', 20), ('ingressi', 30), ('senza rst', 8)]
-N_DIRETTE = 33
+N_DIRETTE = 38
 
 
 def esegui(cmd, **k):

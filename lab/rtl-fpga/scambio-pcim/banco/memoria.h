@@ -33,6 +33,7 @@ struct Tempi {
   bool mescola = true;           // risposte in ordine sparso e mescolate fra ID
   uint32_t pronto = 8;           // `ready` alto pronto/8 dei cicli
   bool aw_aspetta_w = false;     // la shell prende un indirizzo di scrittura solo quando vede il suo dato: AXI4 lo permette
+  size_t letture = 32;           // quante ne regge insieme
   double banda_r = 1.0, banda_w = 1.0;   // righe per ciclo e per FPGA
 };
 
@@ -75,7 +76,7 @@ struct Memoria {
   bool acceso = false;
   // per le prove dirette: la prima riga scritta dalla FPGA 0 alla 1 si vede dopo 600 cicli; la seconda lettura di righe della 1 dura 3.000 cicli
   int rovina = 0, lenta = 0, viste_1 = 0;
-  bool aw_chiuso = false;                                      // la shell non prende indirizzi di scrittura
+  bool aw_chiuso = false, w_chiuso = false;                    // la shell non prende indirizzi, o dati, di scrittura
 
   Memoria(size_t byte, uint64_t b, Caso &c) : m(byte), base(b), caso(c) {}
 
@@ -110,8 +111,8 @@ struct Memoria {
     Porta &q = p[f];
     x->m_awready = !aw_chiuso && (!t.aw_aspetta_w || x->m_wvalid || !q.w.empty()) && caso.su(t.pronto, 8);
     q.gettoni_w = std::min(q.gettoni_w + t.banda_w, 4.0);
-    x->m_wready = q.gettoni_w >= 1.0 && caso.su(t.pronto, 8);
-    x->m_arready = caso.su(t.pronto, 8);
+    x->m_wready = !w_chiuso && q.gettoni_w >= 1.0 && caso.su(t.pronto, 8);
+    x->m_arready = q.r.size() < t.letture && caso.su(t.pronto, 8);
     x->m_bvalid = 0; x->m_bresp = 0; x->m_bid = 0;
     if (!q.b.empty() && q.b.front().first <= ciclo) { x->m_bvalid = 1; x->m_bresp = q.b.front().second; }
     q.gettoni_r = std::min(q.gettoni_r + t.banda_r, 4.0);
