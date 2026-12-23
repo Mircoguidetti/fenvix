@@ -1,0 +1,3 @@
+P 4025, trasporto 983, X usato nel calendario 1706; caricatore: scambio al più 2517 (senza trasporto 1534), passi di raccolta 2171, di consegna 403, coda degli XSEND 84; 1 s
+RTL: 4025.0 cicli veri per Vcycle a regime, scambio più lungo 1747, corse [(24626, 4), (48776, 8)]; 61 s
+uno scambio è durato più dei 1706 cicli del calendario

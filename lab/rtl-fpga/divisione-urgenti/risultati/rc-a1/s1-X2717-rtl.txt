@@ -1,0 +1,2 @@
+P 4437, trasporto 2047, X usato nel calendario 2717; caricatore: scambio al più 3780 (senza trasporto 1733), passi di raccolta 1805, di consegna 461, coda degli XSEND 54; 1 s
+RTL: 4437.0 cicli veri per Vcycle a regime, scambio più lungo 2522, corse [(28384, 0), (55006, 0)]; 56 s

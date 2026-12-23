@@ -1,0 +1,11 @@
+seme 1: calcolo per FPGA [3483, 4047, 3580, 3813, 3404, 3611, 4076, 3370], al più 4076
+meglio: semi ['1', '1', '1', '1', '1', '1', '1', '1'], calcolo [3483, 4047, 3580, 3813, 3404, 3611, 4076, 3370], al più 4076
+calcolo senza scambio: A2 0, con queste divisioni 4076 [3483, 4047, 3580, 3813, 3404, 3611, 4076, 3370]; 33 s
+   X 2653: al più 3 lotti per coppia (168 in tutto): P 5071
+   X 2653: al più 6 lotti per coppia (336 in tutto): P 4694
+   X 2653: un lotto per coppia P 5046; un lotto per parola P 4588
+X 2653: P 4694; 385 lotti (di parole non lette 49), al più 49 in uscita e 49 in arrivo; calcolo per FPGA [4059, 4207, 4027, 3973, 3873, 3949, 4319, 4416]; registri di rete 210; 103 s
+   X 1704: al più 3 lotti per coppia (70 in tutto): P 4209
+   X 1704: al più 6 lotti per coppia (91 in tutto): P 4209
+   X 1704: un lotto per coppia P 4209; un lotto per parola P 4215
+X 1704: P 4209; 105 lotti (di parole non lette 49), al più 14 in uscita e 14 in arrivo; calcolo per FPGA [3757, 4207, 3764, 3954, 3672, 3929, 4186, 3857]; registri di rete 209; 182 s
