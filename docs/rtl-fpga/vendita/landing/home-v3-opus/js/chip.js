@@ -86,9 +86,9 @@ const traces = [];
   };
   // [x, z] where it meets the die, the way out, how far to the turn, the turn, how far beyond it
   for (const [x, z, ox, oz, go, turn, far, wait] of [
-    [0, 9, -1, 0, 4, -3, 15, 0], [0, 15, -1, 0, 7, 3, 9, .25], [0, 21, -1, 0, 3, 3, 12, .1],
-    [5, 24, 0, 1, 3, -2, 8, .3], [16, 24, 0, 1, 5, 3, 12, .05], [21, 24, 0, 1, 2, 5, 10, .35],
-    [24, 15, 1, 0, 4, 3, 14, .15], [24, 5, 1, 0, 3, -2, 12, .4], [3, 0, 0, -1, 3, -5, 9, .2]
+    [0, 9, -1, 0, 4, -3, 15, 0], [0, 15, -1, 0, 7, 3, 9, .25], [0, 21, -1, 0, 3, 3, 20, .1],
+    [5, 24, 0, 1, 3, -2, 18, .3], [16, 24, 0, 1, 5, 3, 12, .05], [21, 24, 0, 1, 2, 5, 10, .35],
+    [24, 15, 1, 0, 4, 3, 14, .15], [24, 5, 1, 0, 3, -2, 20, .4], [3, 0, 0, -1, 3, -5, 9, .2]
   ]) {
     const kx = x + ox * go, kz = z + oz * go, qx = ox ? kx : kx + turn, qz = ox ? kz + turn : kz;
     add([[qx + ox * far, qz + oz * far], [qx, qz], [kx, kz], [x, z]], boardPos(Math.min(3, Math.floor(z / BOARD_D)) * 2 + (x < 12 ? 0 : 1)), wait);
@@ -274,6 +274,7 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
     cam.left = -v.x / v.px; cam.right = (W - v.x) / v.px; cam.top = v.y / v.px; cam.bottom = (v.y - H) / v.px;
     cam.position.set(Math.sin(yaw) * Math.cos(pitch) * 90, Math.sin(pitch) * 90, Math.cos(yaw) * Math.cos(pitch) * 90);
     cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
+    renderer.setRenderTarget(null);   // a context lost while the shadows were being drawn leaves their target set
     renderer.render(scene, cam);
   }
 

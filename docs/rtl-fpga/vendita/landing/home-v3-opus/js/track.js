@@ -39,7 +39,7 @@ if (chip) {
     stage.style.setProperty('--in', on.toFixed(3));                       // the veil goes, the phone panel closes to its height
     stage.style.setProperty('--veil', Math.min(1, Math.max(.7, .7 + (built - 1.6) / 4)).toFixed(3));   // thinner while the traces draw
     const seen = 1 - Math.min(1, Math.max(0, (p - .12) / .45));           // the text leaves before the chip takes its colours
-    hero.style.opacity = seen; hero.style.pointerEvents = seen < .3 ? 'none' : '';   // its buttons lie over the chip on phones
+    hero.style.setProperty('--seen', seen.toFixed(3)); hero.style.pointerEvents = seen < .3 ? 'none' : '';   // its buttons lie over the chip on phones
     const running = p > 3.45;
     cyc.classList.toggle('show', running);
     if (running && !reduce) cycN.textContent = (48213907 + Math.floor(time * 8200)).toLocaleString('en-US');
@@ -73,10 +73,10 @@ if (chip) {
     if (matchMedia('(hover: hover) and (pointer: fine)').matches)
       addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   }
-  // three.js rebuilds its state by itself after a restore: meanwhile the page is the one without WebGL
-  canvas.addEventListener('webglcontextlost', () => { lost = true; built = BUILT; cyc.classList.remove('show'); hero.style.opacity = hero.style.pointerEvents = ''; document.documentElement.classList.add('no3d'); });
+  // three.js rebuilds its state by itself after a restore: meanwhile the still picture (on phones no picture: it would move the text)
+  canvas.addEventListener('webglcontextlost', () => { lost = true; built = BUILT; cyc.classList.remove('show'); hero.style.removeProperty('--seen'); hero.style.pointerEvents = ''; document.documentElement.classList.add('lost'); });
   canvas.addEventListener('webglcontextrestored', () => setTimeout(() => {
-    lost = false; document.documentElement.classList.remove('no3d'); refresh();
+    lost = false; document.documentElement.classList.remove('lost'); refresh();
     if (reduce) still(true); else { if (on && !raf) raf = requestAnimationFrame(loop); }
   }));
   requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('on')));

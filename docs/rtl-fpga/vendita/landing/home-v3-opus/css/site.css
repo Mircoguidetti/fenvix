@@ -51,6 +51,7 @@ nav{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid transparent
 nav .wrap{height:68px;display:flex;align-items:center;gap:38px}
 /* not fully opaque: under an opaque bar Chromium drops a strip as tall as the bar at the bottom of the 3D canvas */
 nav.solid{background:rgba(255,255,255,.996);border-color:var(--line)}
+html:not(.js) nav{background:rgba(255,255,255,.996);border-color:var(--line)}
 nav.inv{color:#fff}nav.inv.solid{background:var(--ink);border-color:var(--dl)}
 nav.inv .ink{background:#fff;color:var(--ink)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:.16em}
@@ -80,7 +81,8 @@ html:not(.js) .dd:hover .ddp,html:not(.js) .dd:focus-within .ddp,.dd.open .ddp{o
 .hero{grid-area:1/1/2/4;min-height:max(620px,100svh);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:68px var(--gut) 0;position:relative;z-index:2}
 .hero h1{font-size:clamp(46px,6.6vw,104px)}
 .hero .lede{color:#43525a}
-.hero:has(:focus-visible){opacity:1!important;pointer-events:auto!important}   /* faded out by the scroll, but reached with the keyboard */
+.hero>*{opacity:var(--seen,1)}
+.hero .ctas:has(:focus-visible){opacity:1;pointer-events:auto}   /* faded out by the scroll, but reached with the keyboard */
 .lede{margin-top:28px;max-width:33em}
 .ctas{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .acts{grid-area:2/2;padding:0;z-index:2}
@@ -94,6 +96,7 @@ html:not(.js) .dd:hover .ddp,html:not(.js) .dd:focus-within .ddp,.dd.open .ddp{o
 .veil{position:absolute;inset:0;background:linear-gradient(#fff 60px,rgba(255,255,255,0) 34%),linear-gradient(0deg,#fff,rgba(255,255,255,0) 26%),radial-gradient(ellipse 54% 46% at 50% 53%,rgba(255,255,255,.86) 40%,rgba(255,255,255,0));opacity:calc((1 - var(--in))*var(--veil,1))}
 .slot{position:absolute;inset:max(0px,50svh - 500px) 0 max(0px,50svh - 500px) calc(var(--gut) + min(41vw,560px) - min(9vw,80px))}
 .chip-flat{display:none;grid-area:2/3;position:sticky;top:0;width:100%;height:min(100svh,1000px);object-fit:contain}
+.lost .stage{visibility:hidden}@media(min-width:901px){.lost .chip-flat{display:block}}
 .no3d .stage,html:not(.js) .stage{display:none}.no3d .chip-flat,html:not(.js) .chip-flat{display:block}
 .cyc{position:absolute;right:max(28px,var(--gut));bottom:9%;text-align:right;opacity:0;transition:opacity .25s}
 .cyc.show{opacity:1}
