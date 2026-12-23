@@ -1,0 +1,183 @@
+# Sintesi di prova del core v4 (piano, 23/12/2026)
+
+**Richiesta.** Mirco, 23/12 07:28 UTC, sulla scheda: "Sì, core v4 con sintesi di prova" (preparo la sintesi a 0 €, poi la lancia Mirco, 9-20 €; se il clock è sotto il 95 % della strada B si fa la B). È il passo 1 di
+`CONFRONTO-D4.md` §5; il passo 2 (la sintesi) lo lancia Mirco. Io non lancio niente su AWS.
+
+## Cosa ha verificato / cosa NON ha verificato
+- **Verificato nel codice:** il ponte di oggi (`fase3/rtl/fnx_cl.sv`) parla con la macchina solo con la porta dell'host e la traccia, che nel core v4 sono uguali di forma; il kit AWS al commit `c0671419` legge tutti i
+  `design/*.sv` e `*.v` e fa `synth_design` senza cambiare i nomi (gerarchia "rebuilt", quella predefinita).
+- **Verificato con prove** (`lab/rtl-fpga/core-v4-shell`, tutte rifacibili con i comandi del suo `LEGGIMI.md`): i punti 1-5 di §3 e l'area di §6.
+- **NON verificato, e gratis non si può:** che Vivado legga il codice della v4, quanto dura, il clock, il posto vero. Li dice la corsa.
+- **NON verificato:** la sintesi del core di oggi. Al 23/12 mattina nel repository non c'è un risultato.
+
+## 1. La domanda a cui la corsa deve rispondere
+Il clock della v4 è almeno il 95 % di quello della B? (`CONFRONTO-D4.md` §5 passo 2, ogni clock conta al più 250 MHz.) Servono, dalla stessa corsa, il percorso peggiore di ogni pezzo, diviso fra
+quello che ha solo la v4 e quello che la B avrebbe uguale. La regola che ne tira fuori sì o no è in §4.
+
+## 2. Come si attacca: il ponte non cambia
+`fnx_cl.sv` e il top di AWS `fnx_cl_f2.sv` della fase 3 si usano **così come sono**. Al posto di `fnx_macchina` si mette un modulo con lo stesso nome e le stesse porte, scritto qui, con dentro `fnx4_macchina` e l'anello
+(`SENZA_MEM` è `MEM_MASK` al contrario; `o_corre`, `o_ciclo` e `t_xslot`, che la v4 non ha, servono solo al banco e il top li lascia scollegati):
+
+```
+ shell AWS ── fnx_cl_f2.sv ── fnx_cl.sv ── fnx_macchina (nuovo: fnx4_per_cl.sv)
+ (non cambia)  (non cambia)    (non cambia)     ├─ fnx4_macchina, 8 × 8 core, L 14, W 16.384 (non cambia)
+                                                └─ fnx4_anello: righe in uscita → fila → righe in arrivo
+                                                               crediti in uscita → fila → crediti in arrivo
+```
+- **Perché così.** Le due sintesi (core di oggi e v4) hanno shell e ponte identici: le differenze di clock vengono solo dal core. E il ponte è già provato (P9).
+- **Cosa resta scomodo.** I registri diretti dell'OCL arrivano a 16 dei 21 registri della macchina v4: gli altri passano dall'accesso indiretto, che c'è già. Il ponte crede che ogni indirizzo di macchina che finisce per 1 sia
+  l'`avvio` e lo rifiuta se una scrittura PCIS non è finita: rifiuta anche qualche scrittura innocua, mai il contrario. Per la prova va bene; il contratto della CL v4 si scrive con la CL vera (PCIM, passo 3 di D4).
+- **L'anello.** Con le porte ferme a zero il sintetizzatore toglie raccolta e consegna. L'anello rimanda alla FPGA quello che manda, con un registro in entrata, una fila da 32 righe e un registro in uscita. `tx_pronto` e `cr_pronto`
+  dipendono davvero da quanto è piena la fila, così resta anche la logica che ferma le uscite. Le righe per l'host (`tx_a` = 255) non hanno nessuno che le prenda: l'anello le butta, le conta e restituisce il credito
+  con il numero che portano. Quel numero lo sceglie chi carica: le prove ci scrivono il numero locale del lotto (il caricatore di oggi ci mette quello globale, e il credito andrebbe a un altro lotto). I crediti delle righe per l'host
+  passano prima; gli altri aspettano nella loro fila.
+  Quattro registri nella zona 6 della macchina: freno (cicli fra una riga e l'altra, per riempire la fila nelle prove), righe passate, righe per l'host, fila piena almeno una volta. È logica solo della prova.
+- **Due parametri diversi da quelli di partenza:** DT = 2 e DP = 3 (erano 1 e 2). Sono i registri fra raccolta o consegna e core, e fra passo e core: con 64 core sparsi sul chip un registro solo per verso è poco. Con la decisione
+  in due cicli della consegna (sotto) costano al più 13 cicli per Vcycle con 7 lotti in arrivo (STIMATO), solo quando lo scambio decide la durata: su 749-1.401 cicli al più l'1,8 %. La decisione da sola, con le quantità di Rocket, ne costa 1
+  se i valori partono insieme (788 contro 787) e 6 se sono sparsi (387 contro 381; MISURATO con `scambio_a2.py`). E le prove del core coprono DT 1-12 e DP 1-16. *Deciso da Claude, da rivedere.*
+  Un registro in più serve solo se resta un registro: la sintesi ne può trasformare alcuni in una memoria a scorrimento (`SRL16E`), che sta in un punto solo. `r_via`, `r_fine` e `r_j` del passo, `togli`, `testa` e `passo` della raccolta, le scritture della
+  consegna hanno `shreg_extract = "no"`, l'attributo che AMD dà per questo caso (UG901, UG1387). Yosys non lo guarda: la conferma la dà la corsa.
+- **Due catene di logica del core v4 accorciate prima di pagare** (trovate in revisione con Yosys: 28 e 21 livelli, contro i 7 della ALU): la scelta del lotto nella consegna è ad albero, la parola di un core nella raccolta si prende
+  con un indice. Fanno quello che facevano prima: dimostrato per tutti gli ingressi (`equivalenze.py`) e con le prove del core (`prove4.py`).
+- **Due cambi al tempo della consegna, prima di pagare** (terzo giro di revisione): fra lei e le cassette dei 64 core c'era un registro solo, ora DT; e la decisione su un lotto (13 livelli) ora prende due cicli. I valori non cambiano; un
+  lotto in arrivo costa un ciclo in più (`PROGETTO-core-v4.md` §2.4). Due prove nuove cercano i cicli precisi in cui la decisione potrebbe sbagliare (`prove4.py attimi`), e i guasti messi apposta lì sono presi.
+
+## 3. Prove gratis
+1. **La CL v4 fa girare un programma vero**, con la shell finta di P9 e le letture e scritture dell'host in C di P9 (da fuori); avvio e attesa sono nuovi, perché nella v4 l'avvio porta il numero di corsa e una corsa fa N Vcycle.
+   Lo stato (registri, memorie, cassette) si legge con XDMA e deve essere uguale al modello C++ dopo ogni corsa. Due tipi di programmi, a caso e densi:
+   - **a specchio:** la v4 non vuole lotti di stato di una FPGA verso sé stessa, quindi il modello fa 2 FPGA con programma e stato uguali che si scambiano lotti uguali, e la CL ne fa 1. Ognuna riceve quello che ha mandato, cioè
+     proprio quello che fa l'anello. Qui la fermata non ci può essere (nasce in una FPGA sola);
+   - **con 1 FPGA e la fermata,** che va a sé stessa e all'host: maschera a zero e maschera che ferma la corsa, uscite verso l'host.
+   Taglie piccole con molti semi, 8 × 8 con le misure della sintesi, freno basso e alto, comandi vietati. L'anello si prova anche da solo, con righe e crediti a caso.
+2. **Guasti messi apposta** nell'adattatore e nell'anello: le prove devono accorgersene.
+3. **Lint** del top con i file veri di AWS, e lettura con Yosys (`read_slang`: `read_verilog -sv`, usato per il core di oggi, sulla v4 dà errore o toglie pezzi senza dirlo): è un secondo lettore del codice prima di Vivado.
+4. **I rapporti** girano in un Tcl vero con i comandi di Vivado finti. Ogni registro e memoria del progetto (elenco preso da Yosys) deve finire in un pezzo, e in uno solo, anche con i nomi che Vivado dà alle macchine a stati (`FSM_…`).
+5. **I comandi AWS** con `aws` finto e la macchina finta, come in P10.
+
+I conti di ogni prova si rileggono lanciandola; nessuno è copiato qui.
+
+**Dove girano:** tutte in questo contenitore (4 core Xeon a 2,10 GHz, 15 GB). Tempi MISURATI il 23/12:
+
+| Prova lunga | Durata qui | Si divide? | Perché dura |
+| --- | --- | --- | --- |
+| `guasti4.py`, i guasti del core | 42 min (22/12, 167 guasti, da sola); 83 min (23/12, 170 guasti, con 2 processi e altre prove in corso) | sì, un guasto per volta: già in parallelo sui 4 core | 171 guasti, e ognuno ricompila il core per ogni taglia |
+| chip veri, `chip4.py` | PicoRV32 19 min, Rocket 7,5 min (22/12, da soli); 38 e 34 min (23/12, con altre prove in corso e più confronti dello stato) | no: un Vcycle dopo l'altro; i due insieme sì | 625.000 e 24.000 Vcycle, ognuno confrontato con l'interprete |
+| `guasti_cl4.py` | 11 min | sì, un guasto per volta: già in parallelo sui 4 core | ogni guasto ricompila la CL con Verilator |
+| `stima_yosys.py` | 6 min | sì, un pezzo per volta: già 2 insieme | la CL intera 2 × 2 da sola ne chiede 3 |
+| `test_macchina.sh` | 5 min | sì, per casi | copia il kit AWS vero |
+| `prove4.py` (2.022 casi), `prove_cl4.py` | 4-9 e 3 min, secondo le altre prove in corso | già in parallelo | molte compilazioni piccole |
+
+- GitHub Actions non conviene: ogni macchina deve prima compilare Verilator 5.054 (4-5 minuti, MISURATO in `n5-clock/PROVA-DIVISORE.md` e `piano-b-uvm/TEMPO.md`) e scaricare Yosys o il kit AWS. Anche con i guasti divisi su molte
+  macchine si passerebbe da 11 minuti a circa 6 per la CL e da 42 a circa 12 per il core (STIMATO: 20 macchine, preparazione compresa). La lista intera si è rifatta una volta in questo lavoro: da mezz'ora a un'ora in meno, contro un file
+  workflow da scrivere, rivedere e controllare con un caso uguale nei due posti. E i guasti girano mentre si fa altro. *Deciso da Claude, da rivedere.* La memoria qui basta: tutte sono arrivate in fondo nei 15 GB.
+- I risultati sono passa o non passa e conteggi: non dipendono dalla macchina. I tempi della tabella sì, e non si confrontano con altri.
+- Solo la sintesi non può girare gratis: Vivado con la VU47P e la shell F2 non c'è né qui né su GitHub (`CONFRONTO-D4.md` §5). Va su AWS e la lancia Mirco.
+
+## 4. I rapporti pezzo per pezzo e la regola
+Un percorso va da un registro (o memoria) a un altro. Ogni registro sta in un pezzo, riconosciuto dal nome. Dai due pezzi viene la classe del percorso, nell'ordine:
+1. **prova:** parte o arriva nell'anello. Non esisterà in nessuna strada: si stampa e non conta.
+2. **host:** parte dal ponte, o arriva nel ponte o nelle risposte all'host. È uguale in tutte le strade e si corregge uguale (un registro in più, a motore fermo): si stampa e non conta per la scelta.
+3. **solo v4:** parte da passo, cassetta o coda, o arriva in stato, passo, emissione, cassetta o coda; e da stato, emissione o stadi a errori, che nella v4 hanno qualche condizione in più. Anche tutto quello che i nomi non riconoscono.
+4. **oggi:** parte e arriva in pezzi che ci sono uguali nel core di oggi: stato, emissione (solo come partenza), banco, ALU, stadi, memoria, rete, errori. Il segnale di inizio periodo, da stato a emissione, **non** è qui: il credito della fila nella v4 guarda anche se comincia il periodo, e con
+   Yosys sono 10 livelli contro 8 (5,49 contro 4,49 ns con fili da 0,4 ns; la ALU è a 6,62).
+5. **scambio:** il resto, cioè raccolta e consegna: anche la strada B le avrebbe.
+
+| Pezzo | Cosa |
+| --- | --- |
+| ponte / porta | la CL di P9 / i registri della macchina e le risposte all'host |
+| stato / passo | fermo, preparazione, corsa, scolo (oggi c'è uguale) / tempo, agenda, pause, crediti, fermata |
+| emissione | programma, fila, istruzione in testa, zone doppie. Da qui a banco e stadi la strada è quella di oggi |
+| banco, alu, stadi, memoria, rete, errori | come nel core di oggi |
+| cassetta / coda | gli arrivi / gli `XSEND` da mandare |
+| raccolta / consegna / anello | i lotti che escono / che entrano / solo della prova |
+
+Nel dubbio un percorso conta "solo v4", cioè contro la v4: per esempio la B avrebbe anche lei una coda che parla con la raccolta.
+
+**La regola** è quella di D4 (`CONFRONTO-D4.md` §5), con due conti in più, aggiunti da me, perché non possa dare 100 % per sbaglio. Ogni clock conta al più 250 MHz:
+- S = peggiore "solo v4"; C = peggiore fra "oggi" e "scambio", cioè i pezzi che ha anche la B.
+- O = quanto va almeno il core di oggi: il più alto fra "oggi" in questa corsa e il percorso peggiore della corsa P10, se c'è. Quel percorso può essere in un punto che non c'entra (porta dell'host, buffer degli `XSEND`): vale lo stesso,
+  perché tutto il resto va almeno così. È un minimo, quindi può solo rendere il conto più severo.
+- **D4 alla lettera:** min(S, B) / B. B è il più basso fra C e il percorso peggiore di P10. Se quel percorso è nel buffer degli `XSEND` D4 lo esclude: allora, o senza P10, B = C. Se è nella porta dell'host D4 lo conta;
+  il conto dei pezzi no, perché è uguale in tutte le strade, e in quello severo sta solo in O, che è un minimo.
+- **Conto dei pezzi:** min(S, C) / C, cioè senza P10. **Conto severo:** S / O. In quest'ordine ognuno è uguale o più severo di quello prima.
+- Tutti e tre almeno 95 %: v4. Tutti e tre sotto: si corregge il pezzo peggiore una volta, poi B.
+- **Incerto anche se tutti e tre passano, quando i pezzi di oggi vanno, dentro la v4, meno del 95 % di P10.** La v4 costruita andrebbe piano come loro, e un S alto lo nasconderebbe. Esempio: S 240, oggi 195, scambio 250, P10 240.
+- **Se non sono d'accordo: incerto.** Con D4 alla lettera sarebbe v4: gli altri due li ho aggiunti io, quindi decide Mirco con i numeri davanti. Le cause possibili sono quattro, e `regola.py` dice quale:
+  - *un pezzo comune va più piano in P10, da solo, che dentro la v4.* Esempio: S 160, oggi e scambio 170, P10 150: 100 %, 94 % e 94 %. La B potrebbe fare quello che quei pezzi hanno appena fatto, quindi propongo di trattarlo come "sotto";
+  - *P10 è fermo nella porta dell'host.* Stessi numeri, stessi conti: solo D4 alla lettera la conta. Stessa proposta;
+  - *raccolta o consegna vanno più piano del core di oggi* e nascondono la differenza. Esempio: S 125, scambio 120, oggi 240: i primi due conti danno 100 %, quello severo 52 %. Il tentativo di D4 si usa per correggere quel pezzo;
+  - *i pezzi del core di oggi vanno più piano dentro la v4 che da soli in P10.* Esempio: S 190, oggi 195, scambio 250, P10 240: 97 % e 79 %. Raccolta e consegna non c'entrano: si guarda perché (fili lunghi, posto) prima di decidere.
+  Le ultime due possono capitare insieme.
+- **La porta dell'host dentro la v4 non entra nei tre conti:** D4 non la nomina, la B l'avrebbe uguale e si corregge con un registro. Però la v4 costruita va al più così, e con Yosys è la classe più lenta con fili da 0,3 e 0,4 ns (§6).
+  Quindi la riga della regola la stampa (`host=`), `regola.py` la chiede sempre, dice il clock vero di questa v4 (il più basso di S, oggi, scambio e host) e, se è l'host a fermarla, che il registro va aggiunto comunque.
+- **"Sotto" per un percorso dalla consegna alle cassette, dal passo alla consegna, o fra raccolta e code:** conta contro la v4, ma anche la B ne avrebbe uno simile. `regola.py` lo ricorda: lì la correzione si fa comunque.
+- **I numeri valgono solo se il circuito è collegato tutto.** Se la corsa si ferma prima, o l'instradamento non riesce, i ritardi dei fili sono stime: la riga della regola finisce con "collegato tutto" o con "NON COLLEGATO TUTTO, numeri solo
+  indicativi" (`report_route_status`, UG835). In quel caso "non ci sta" è una delle risposte di D4, non un clock.
+
+- **Due strade nella stessa corsa, che si controllano:** prima i 20.000 arrivi peggiori, messi in classe uno per uno (danno già S, "oggi" e "scambio", se poi il tempo finisce); poi il peggiore di ogni pezzo. Vale sempre il più lento.
+- **Limite dichiarato:** Vivado lavora prima sui percorsi peggiori; quando uno resta fuori, gli altri possono non essere tirati al massimo. I numeri dei pezzi sono quindi minimi, non il meglio possibile. Se P10 non c'è, un pezzo di oggi
+  tirato poco può far sembrare S più vicino di quanto è: `regola.py` lo ricorda quando dice "v4" senza P10.
+- **Altro limite:** le misure che l'host scrive a motore fermo (`rnd`, `vcpl`, `n_vcycle`, `ha_fermata`, `maschera`, `fermi`, `n_agenda`, `n_passi`, `n_stato`, `q_max`, e nei core `plen` e `rd_doppi`) stanno nella porta, ma arrivano al passo e all'emissione, quindi un loro percorso conta "solo v4" anche se durante la corsa sono ferme. Se il peggiore parte da lì (riga `FNX|da_a`: `u_m4/rnd_reg` e così via), si dice
+  a Mirco prima di chiamarlo "sotto".
+- L'area per pezzo esce da `report_utilization -hierarchical` sulla stessa corsa (dei 64 core se ne stampa uno).
+
+## 5. I comandi AWS
+Copie di quelli di P10 (`fase3/aws`, rivisti in 4 giri), fatte da un programma che applica sostituzioni scritte e controllate: se l'originale cambia, il programma si ferma e lo dice. Cambia solo questo:
+- niente simulazione XSIM (il ponte è lo stesso della corsa di P10; qui la domanda è il clock): fino a 180 min in meno;
+- etichetta, allarme e cartella propri (`core-v4-sintesi`, `fnx-v4-…`), così le due corse non si toccano;
+- elenco dei file; rapporti della §4, con 60 minuti al massimo invece di 35;
+- tetto: 5 file + 30 kit + 2 CL + 960 build + 60 rapporti = 1.057 min, + 7 dei `timeout -k`, + 15 di avvio, + 21 di margine = **1.100 min** (P10: 1.260).
+
+Costo (0,94 €/h, conto di P10): tipico 9 h, circa 8-9 €; al tetto (1.115 min) circa 17 €. Sta nei 9-20 € già detti a Mirco e nelle 5 sintesi approvate.
+
+## 6. Area con Yosys
+Ogni pezzo da solo, con le sue porte libere (così niente viene tolto): core, raccolta, consegna e passo con 64 core, nodo, anello. Somma per 64 core. Il ponte e i registri della macchina escono dalla differenza fra la CL intera
+2 × 2 e la somma dei suoi pezzi, che è anche il controllo della somma. Il core di oggi si rifà con lo stesso lettore
+(`read_slang`), perché il numero di P10 viene da un altro. Yosys non è Vivado: serve a sapere se ci sta, prima di spendere.
+
+**Risultato** (`core-v4-shell/risultati/stima-yosys.txt`, MISURATO con Yosys, per Vivado STIMATO): **ci sta.** 8 × 8 core vogliono 1.429,5 BRAM36, l'85,1 % delle 1.680 libere con la shell (STIMATO, D4), e circa 143.000 LUT, l'11 % del
+chip. Controllo: la CL 2 × 2 intera ha 169,5 BRAM36, la somma dei pezzi 169,5; di LUT 494 in più, il ponte e i registri. Il core di oggi vuole 1.280 BRAM36 (76 %) e 342.000 LUT. **Soglia: 90 %.** Sopra, prima dei comandi, coda e cassetta passano nelle LUT (64 BRAM in meno, circa 500 LUT in più per core, STIMATO con Yosys), come servirà comunque per lr10.
+
+**Percorsi troppo lunghi, visti prima di pagare.** Dalla stessa rete di Yosys si stima il percorso peggiore di ogni pezzo, e di ogni classe della regola nella CL 2 × 2 (`tempi_yosys.py`). Sono numeri STIMATI, buoni solo per confrontare i
+pezzi fra loro. Quanto costa un filo a ogni salto lo sa solo Vivado: si prova con 0,2, 0,3 e 0,4 ns. Il metro è il core di oggi con lo stesso filo, dove il peggiore è la ALU.
+
+| Volte il core di oggi, con filo | 0,2 ns | 0,3 ns | 0,4 ns | Limite |
+| --- | --- | --- | --- | --- |
+| solo v4 (passo) | 0,85 | 0,92 | 0,98 | 1,05 (il 95 % della regola) |
+| scambio (raccolta) | 0,91 | 0,99 | 1,05 | 1,10 |
+| passo 8 × 8, da solo | 0,90 | 0,98 | 1,05 | 1,10 |
+| consegna 8 × 8, da sola | 0,77 | 0,89 | 0,98 | 1,10 |
+
+Niente è oltre il limite, ma con i fili lunghi il margine finisce: passo e raccolta hanno più livelli della ALU (10-11 contro 7), quindi un chip affollato pesa di più su di loro. È quello che la corsa deve dire. Il percorso dall'host alle
+tabelle arriva a 1,21 con 0,4 ns: non conta per la scelta (§4) e si corregge con un registro.
+
+## 7. Stima (senior) e piano B
+| Lavoro | Giorni | Perché |
+| --- | --- | --- |
+| Adattatore e anello | 0,25 | il ponte non cambia: 150-200 righe nuove |
+| Prove della CL (banco, specchio, guasti) | 0,75 | è la parte lunga: caricamento con XDMA, confronto dello stato, 8 × 8 |
+| Rapporti pezzo per pezzo e loro prova | 0,5 | Vivado qui non c'è: si prova con comandi finti |
+| Comandi AWS e prove | 0,5 | copie controllate, senza XSIM |
+| Yosys | 0,25 | |
+| Revisioni | 0,5 | |
+| **Totale** | **2,75** | in D4 erano 3: il ponte riusato toglie un quarto di giorno |
+
+**Se va male:**
+- *Vivado non legge il codice:* la corsa finisce in meno di un'ora, ma la macchina resta accesa finché non si lancia `raccogli.sh`: al controllo delle 2 ore sono circa 2 €. Si corregge e si rilancia. Prima lo leggono Verilator e Yosys, quindi è poco probabile.
+- *La v4 sta sotto il 95 %, non ci sta o supera le 16 ore:* un tentativo solo sul pezzo indicato dai rapporti (altri registri con DP e DT, o la logica di quel pezzo), poi la strada B (`CONFRONTO-D4.md` §5).
+- *Il pezzo peggiore è nella porta dell'host* (arriva a tutti i core in un ciclo): non conta per la scelta e si corregge con un registro, uguale per tutte le strade.
+- *Il pezzo peggiore è raccolta o consegna:* regola "incerto" di §4.
+
+## 8. Revisione
+Ogni giro: skill gstack completa più un revisore esterno nuovo (un'altra istanza di Claude, solo file e domanda). Critici/alti/medi/bassi.
+
+| Giro | Cosa | gstack `plan-eng-review` | Esterno | Dopo |
+| --- | --- | --- | --- | --- |
+| 1 | questo piano | 0/1/3/4 | 0/1/3/1 | NON PULITO. I due alti sono lo stesso punto: con anello e porta dell'host fra i "comuni" la regola poteva dare 100 % per costruzione. Corretto in §4, con gli altri |
+| 2 | piano e codice, `cc6515b2` | `plan-eng-review` 0/2/2/0; `review` completa 0/0/3/2 | 0/1/0/2 | NON PULITO. Alti: (1) O mancante o preso dalla porta dell'host cambiava la risposta; (2) due catene di 28 e 21 livelli in consegna e raccolta. Corretti in §2 e §4. Medi: inizio del periodo contato "solo v4", righe dell'area tagliate, raccolte di Vivado oltre 500 oggetti, `-quiet` che nasconde gli errori, fila dei crediti mai piena nelle prove. Corretti tutti, con i bassi |
+| 3 | piano e codice, `0a96ded8` | `plan-eng-review` 0/0/3/1; `review` completa 0/0/1/2 | 0/0/2/1 | PULITO per tutti e tre, ma con medi: per la regola si corregge e si rifà. Medi: il consiglio di "incerto" nominava il pezzo sbagliato; numeri di un circuito non collegato presi per buoni; un registro solo dalla consegna ai 64 core; margine dei percorsi visto con un filo solo. Corretti tutti, con i bassi. Il core è cambiato (tempo della consegna): rifatte tutte le sue prove |
+| 4 | piano e codice, `20cfc500` | `plan-eng-review` 0/0/1/4; `review` completa 0/0/0/3 | 0/0/0/2 | PULITO per tutti e tre, con un medio, sulla regola: P10 non entrava nel clock della B come scritto in D4, e il piano non lo diceva. Ora i conti sono tre e quello di D4 alla lettera c'è. Corretti i bassi (numeri e frasi vecchie, tabella dei tempi, consiglio). La lista intera dei guasti del core, finita durante il giro, ne ha preso 169 su 170: aggiunta la prova che mancava |
+| 5 | piano e codice, `071af0f1` | `plan-eng-review` 0/0/0/2; `review` completa 0/0/1/1 | 0/0/0/2 | PULITO per tutti e tre, con un medio, sulla regola: con P10 fermo nella porta dell'host il programma chiamava "D4 alla lettera" un conto che la escludeva, e diceva "sotto" senza passare da Mirco. Ora è "incerto". Corretti i bassi (nome del conto sulla console, tempi della tabella, percentuali con due decimali) |
+| 6 | piano e codice, `4f28b495` | `plan-eng-review` 0/0/2/2; `review` completa 0/0/0/3 | 0/0/0/2 | PULITO per tutti e tre, con due medi, sulla lettura del risultato: (1) "v4" senza avviso se i pezzi di oggi vanno, dentro la v4, molto meno che in P10: ora è "incerto"; (2) tre percorsi contati "oggi" (dallo stato all'emissione, da stato e stadi agli errori) nella v4 hanno logica in più: ora contano "solo v4". Corretti i bassi, con tre prove nuove |
+| 7 | piano e codice, `10c44f19` | `plan-eng-review` 0/0/1/1; `review` completa 0/0/0/2 | 0/0/0/1 | PULITO per tutti e tre, con un medio: il programma diceva "v4" senza nominare la porta dell'host, che può essere il pezzo più lento della v4 costruita. Ora il clock vero si chiede e si dice sempre. Corretti i bassi, con una prova in più sull'anello |
+| 8 | piano e codice, `d4a04250` | `plan-eng-review` 0/0/0/3; `review` completa 0/0/0/2 | 0/0/0/1 | PULITO per tutti e tre, solo bassi: corretti, prove automatiche rifatte, revisione chiusa (regola del 22/12) |

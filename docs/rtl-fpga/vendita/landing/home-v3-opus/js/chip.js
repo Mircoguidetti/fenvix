@@ -10,8 +10,8 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = v => { v = clamp(v); return v * v * (3 - 2 * v); };
 const mix = (a, b, t) => a + (b - a) * t;
 
-// The opening, once, when the page loads. Seconds: thin traces come in and draw the floorplan, the blocks rise from them
-// in a wave while the traces run into the chip, then the chip opens in eight.
+// The opening, once, when the page loads. Seconds: a few thin traces come in from the page and draw the eight parts, the
+// blocks rise from them in a wave, then the chip opens in eight and the traces from outside stay, lighter.
 const RISE = .8, RUN = 1.5, WHOLE = 3.2;
 export const BUILT = 4.4;
 const rising = c => 1.65 + (c.x0 - c.z0 + N) / (2 * N) * .7;
@@ -66,7 +66,6 @@ for (let i = CELLS - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [sl
 cells.forEach((c, i) => {
   c.at = rising(c);
   const s = slots[i], b = Math.floor(s / 72), k = s % 72, B = boardPos(b);
-  c.board = b;
   // which of the eight parts of the die it belongs to, and its place in that part
   const u = c.x0 < 0 ? 0 : 1, q = Math.min(3, Math.floor((c.z0 + N / 2) / BOARD_D)), part = boardPos(q * 2 + u);
   c.sx0 = part.gx; c.sz0 = part.gz; c.lx = c.x0 + N / 2 - u * BOARD_W; c.lz = c.z0 + N / 2 - q * BOARD_D;
@@ -74,33 +73,30 @@ cells.forEach((c, i) => {
   c.x2 = c.x0 * 1.16 + (c.r - .5) * .5; c.z2 = c.z0 * 1.16 + (c.r2 - .5) * .5;
 });
 
-/* ---------- the traces of the opening: every line of the floorplan once, some of them arriving from outside ---------- */
+/* ---------- the traces of the hero: a few come in from the page and stay, the others draw the edges of the eight parts ---------- */
 const traces = [];
 {
-  const add = (ax, az, bx, bz, out) => {
-    if (rnd() < .5) [ax, az, bx, bz] = [bx, bz, ax, az];
-    const pts = [[ax, az], [bx, bz]], flat = az === bz, dir = flat ? Math.sign(ax - bx) : Math.sign(az - bz);
-    if (out) {
-      // straight out of the die, one turn, and out again
-      const go = 2 + Math.floor(rnd() * 6), turn = (2 + Math.floor(rnd() * 6)) * (rnd() < .5 ? -1 : 1), far = 6 + Math.floor(rnd() * 12);
-      const k = flat ? [ax + dir * go, az] : [ax, az + dir * go], q = flat ? [k[0], az + turn] : [ax + turn, k[1]];
-      pts.unshift(flat ? [q[0] + dir * far, q[1]] : [q[0], q[1] + dir * far], q, k);
-    }
+  const add = (pts, part, wait) => {
     const legs = []; let len = 0;
     for (let i = 1; i < pts.length; i++) {
       const [x, z] = pts[i - 1], dx = pts[i][0] - x, dz = pts[i][1] - z, l = Math.abs(dx) + Math.abs(dz);
       legs.push({ x: x - N / 2, z: z - N / 2, ux: dx / l, uz: dz / l, at: len, l }); len += l;
     }
-    traces.push({ legs, len, own: len - Math.abs(ax - bx) - Math.abs(az - bz), wait: rnd() * (out ? .35 : .8) });
+    traces.push({ legs, len, part, wait });
   };
-  for (const z of [0, 4, 8, 12, 16, 20, 24]) add(0, z, 24, z, true);
-  for (const x of [0, 8, 12, 16, 24]) add(x, x % 24 ? 4 : 0, x, x % 24 ? 20 : 24, x % 24 === 0);
-  for (const z of [6, 10, 14, 18]) { add(0, z, 8, z, z % 8 === 6); add(16, z, 24, z, z % 8 === 2); }
-  for (const x of [4, 20]) add(x, 4, x, 20, false);
-  for (const x of [9, 15]) add(x, 0, x, 4, true);
-  for (const x of [7, 12, 17]) add(x, 20, x, 24, true);
+  // [x, z] where it meets the die, the way out, how far to the turn, the turn, how far beyond it
+  for (const [x, z, ox, oz, go, turn, far, wait] of [
+    [0, 9, -1, 0, 4, -3, 15, 0], [0, 15, -1, 0, 7, 3, 9, .25], [0, 21, -1, 0, 3, 3, 20, .1],
+    [5, 24, 0, 1, 3, -2, 18, .3], [16, 24, 0, 1, 5, 3, 12, .05], [21, 24, 0, 1, 2, 5, 10, .35],
+    [24, 15, 1, 0, 4, 3, 14, .15], [24, 5, 1, 0, 3, -2, 20, .4], [3, 0, 0, -1, 3, -5, 9, .2]
+  ]) {
+    const kx = x + ox * go, kz = z + oz * go, qx = ox ? kx : kx + turn, qz = ox ? kz + turn : kz;
+    add([[qx + ox * far, qz + oz * far], [qx, qz], [kx, kz], [x, z]], boardPos(Math.min(3, Math.floor(z / BOARD_D)) * 2 + (x < 12 ? 0 : 1)), wait);
+  }
+  add([[0, 0], [24, 0], [24, 24]], null, .5); add([[0, 0], [0, 24], [24, 24]], null, .5);
+  add([[12, 0], [12, 24]], null, .8); [6, 12, 18].forEach((z, i) => add(i % 2 ? [[24, z], [0, z]] : [[0, z], [24, z]], null, .7 + i * .12));
 }
-const LEGS = traces.reduce((n, t) => n + t.legs.length, 0);
+const LEGS = traces.reduce((n, t) => n + t.legs.length * 2, 0);   // each leg and the signal that runs on it
 
 /* ---------- camera per act: yaw, pitch, units across, centre x/y offset as a share of the view ---------- */
 const VIEWS = [
@@ -189,7 +185,7 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
 
   // `built`: seconds since the build began, BUILT or more once the chip is whole
   function draw(p, time, built = BUILT) {
-    const open = smooth(p - 1), place = clamp(p - 2), run = smooth((p - 3) * 1.4);
+    const place = clamp(p - 2), run = smooth((p - 3) * 1.4);
     // the hero: pale, low and open in eight; on the way to act 1 it closes and takes its colours
     const ghost = 1 - smooth((p - .3) / .65), split = smooth((built - WHOLE - .2) / .9) * (1 - smooth(p / .8));
     // cells
@@ -228,26 +224,30 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
     }
     inst.instanceMatrix.needsUpdate = true; inst.instanceColor.needsUpdate = true;
 
-    // the opening traces: the head runs to the end, then the part outside follows it into the chip
-    const v = view(p);
-    wires.visible = built > 0 && built < WHOLE + .1 && ghost > 0;
+    // the traces: they draw themselves once; those from outside stay, very light, with a slow signal running into the chip
+    const v = view(p), away = 1 - smooth(p / .6);
+    wires.visible = built > 0 && away > 0;
     if (wires.visible) {
       let n = 0;
-      wireMat.opacity = ghost * (1 - smooth((built - 2.5) / .8));
+      wireMat.opacity = away;
+      const seams = 1 - smooth((built - 2) / .9), calm = smooth((built - 1.8) / 1.4);
+      const leg = (g, t, a, b, ink) => {
+        const from = Math.max(a - g.at, 0), to = Math.min(b - g.at, g.l), l = ink > .01 ? Math.max(to - from, 0) : 0, m = (from + to) / 2;
+        M.makeScale(l && (g.ux ? l : 1 / v.px), 1, l && (g.uz ? l : 1.25 / v.px));
+        M.setPosition(g.x + g.ux * m + (t.part ? t.part.gx * split : 0), t.part ? -.1 : .22, g.z + g.uz * m + (t.part ? t.part.gz * split : 0));
+        wires.setMatrixAt(n, M); wires.setColorAt(n++, col.copy(paper).lerp(inkC, ink));
+      };
       for (const t of traces) {
-        const u = clamp((built - t.wait) / RUN), head = t.len * smooth(u), tail = t.own * smooth((built - 2) / 1.1);
-        col.copy(paper).lerp(inkC, .36 + .34 * (1 - smooth((built - t.wait - RUN) / .5)));
-        for (const g of t.legs) {
-          const from = Math.max(tail - g.at, 0), to = Math.min(head - g.at, g.l), l = Math.max(to - from, 0), m = (from + to) / 2;
-          M.makeScale(l && (g.ux ? l : 1 / v.px), 1, l && (g.uz ? l : 1.25 / v.px)); M.setPosition(g.x + g.ux * m, .22, g.z + g.uz * m);
-          wires.setMatrixAt(n, M); wires.setColorAt(n++, col);
-        }
+        const u = clamp((built - t.wait) / RUN), head = t.len * (t.part ? 1 - (1 - u) ** 2.4 : smooth(u));
+        const ink = t.part ? mix(.62, .3, calm) : .34 * seams;
+        const s = reduce || !t.part ? -9 : ((time * .16 + t.wait) % 1) * (t.len + 8) - 4;
+        for (const g of t.legs) { leg(g, t, 0, head, ink); leg(g, t, s, s + 4, t.part ? .55 * calm : 0); }
       }
       wires.instanceMatrix.needsUpdate = true; wires.instanceColor.needsUpdate = true;
     }
 
     // die -> FPGAs
-    const solid = built < WHOLE ? smooth((built - 1.8) / 1.2) : 1;
+    const solid = built < WHOLE ? smooth((built - 2) / 1) : 1;
     const s = smooth((p - 1.25) / 1.1), thin = Math.max(1e-3, (1 - .78 * ghost) * solid);
     slabs.forEach((m, b) => {
       const B = boardPos(b);
@@ -274,6 +274,7 @@ export function createChip(canvas, { reduce = false, small = false } = {}) {
     cam.left = -v.x / v.px; cam.right = (W - v.x) / v.px; cam.top = v.y / v.px; cam.bottom = (v.y - H) / v.px;
     cam.position.set(Math.sin(yaw) * Math.cos(pitch) * 90, Math.sin(pitch) * 90, Math.cos(yaw) * Math.cos(pitch) * 90);
     cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
+    renderer.setRenderTarget(null);   // a context lost while the shadows were being drawn leaves their target set
     renderer.render(scene, cam);
   }
 

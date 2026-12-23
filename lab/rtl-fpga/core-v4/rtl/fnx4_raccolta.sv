@@ -6,7 +6,7 @@
 // il conto dei cicli emessi L + DP cicli fa (`atterra`), nessun segnale torna dai core. Non si ferma per altri motivi: il
 // posto nella memoria di uscita (Q copie per lotto) lo garantisce il credito.
 // Fra la raccolta e le code dei core ci sono DT registri all'andata (`x_togli`) e DT al ritorno (`x_testa`): la sintesi può
-// spandere i due segnali su tutto il chip. La tabella non cambia; il caricatore aggiunge DT al conto delle code, 2 DT allo scambio.
+// spandere i due segnali su tutto il chip. La tabella non cambia; il caricatore aggiunge DT al conto delle code, 2 DT allo scambio (altri DT li aggiunge la consegna).
 module fnx4_raccolta #(
   parameter int N = 9, parameter int CN = 8, parameter int DT = 1, parameter int NLOT = 64, parameter int NRAC = 4096, parameter int NRIGHE = 1024
 ) (
@@ -39,6 +39,7 @@ module fnx4_raccolta #(
   localparam int BT = 33 + 18 * CN;          // bit di un passo
   localparam int NP = (BT + 63) / 64;        // pezzi da 64 bit
   localparam int FB = LB + 2;                // lotti da mandare: al più NLOT x 4
+  localparam int NB = N > 1 ? $clog2(N) : 1; // bit che bastano per il numero di un core
 
   // ---------------------------------------------------------------- tabella dei passi
   logic [RB-1:0]   ir, ir_n;
@@ -85,9 +86,10 @@ module fnx4_raccolta #(
     logic [31:0]      k;
     logic [18*CN-1:0] corsie;                // {parola [17:13], toglie [12], core [11:1], v [0]}
   } passo_t;
-  passo_t       passo [1:2*DT];
-  logic [N-1:0] togli [1:DT];
-  logic [15:0]  testa [1:DT][N];
+  // registri veri, non una memoria a scorrimento (SRL): `togli` e `testa` viaggiano sul chip, e da `passo` parte la scelta fra i core
+  (* shreg_extract = "no" *) passo_t       passo [1:2*DT];
+  (* shreg_extract = "no" *) logic [N-1:0] togli [1:DT];
+  (* shreg_extract = "no" *) logic [15:0]  testa [1:DT][N];
   logic         in_viaggio;
   always_ff @(posedge clk) begin
     passo[1] <= '{v: parte, ultimo: p_ultimo, lotto: p_lotto, riga: p_riga, k: kw, corsie: pu[33 +: 18*CN]};
@@ -125,8 +127,7 @@ module fnx4_raccolta #(
     for (int i = 0; i < CN; i++) begin
       a_cv[i] <= p.corsie[18*i];
       a_cp[i] <= p.corsie[18*i + 13 +: 5];
-      a_cd[i] <= '0;
-      for (int n = 0; n < N; n++) if (p.corsie[18*i + 1 +: 11] == 11'(n)) a_cd[i] <= testa[DT][n];
+      a_cd[i] <= ({1'b0, p.corsie[18*i + 1 +: 11]} < 12'(N)) ? testa[DT][p.corsie[18*i + 1 +: NB]] : 16'd0;
     end
   end
 

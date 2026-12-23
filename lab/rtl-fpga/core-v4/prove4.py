@@ -28,6 +28,8 @@ ISA, TAB = MV.ISA, denso4.TAB
 # presto si vede solo così); CN = 1 e memorie strette nella terza
 CONF = [dict(NX=2, NY=2, L=4, DP=2), dict(NX=3, NY=2, L=3, DP=12, DT=3), dict(NX=1, NY=1, L=3, DP=1, CN=1, NLOT=32, DT=2),
         dict(NX=4, NY=3, L=14, DP=2), dict(NX=2, NY=3, L=7, DP=3, CN=2)]
+LONTANI = dict(NX=2, NY=1, L=3, DP=1, DT=12)                    # molti registri fra raccolta, consegna e core
+LENTI = dict(NX=2, NY=1, L=3, DP=16, DT=1)                      # i core leggono molto dopo il passo e la consegna scrive subito: l'apertura è al limite
 SENZA = dict(NX=2, NY=2, L=4, DP=2, SENZA_MEM=0b0110)            # due core senza memoria locale
 VALIDA = True                                                    # `guasti4.py` lo spegne: i programmi sono sempre gli stessi
 GRANDE = dict(NX=12, NY=8, L=14, DP=3)
@@ -317,6 +319,66 @@ def caso_anticipo(seme, conf):
     m.svuota()
     m.confronta_n1()
     return dict(programmi=1, **m.conti)
+
+
+def caso_attimo_j(seme, conf):
+    """due FPGA che partono a distanza sempre diversa: a volte il lotto di stato è guardato proprio nel ciclo in cui j cambia. Se restasse
+    chiuso entrerebbe un periodo dopo, tardi per la prima XRCV: qui, con quel periodo lungo, non ci devono essere pause."""
+    L = conf['L']
+    lontano = conf['DP'] + 3 * conf.get('DT', 1)                # i registri che allungano lo scambio
+    V = 8 * L + 60 + lontano + seme
+    doc, istr = a_mano(conf, {(0, 0): [(0, 'ADD', dict(rd=10, a=10, b=1)), (L, 'XSEND', dict(slot=0, a=10))], (1, 0): [(0, 'XRCV', dict(rd=20, posto=0))]},
+                       [dict(tipo='stato', da=0, a=1, scadenza=0, voci=[dict(casella=0, stato=['r', 0], posti=[[0, 0]])])], F=2, vcpl=V, Q=4,
+                       init=[(1, 7919), (10, 5)], cassetta={(1, 0): [[0, 5]]}, registri={'r': dict(w=16, padrone=[[0, 0, 10]], copie=[])})
+    m = macchina(doc, istr, conf, seme, sfalsa=V - 2 * L - 30 - lontano)
+    for _ in range(400):
+        m.corsa(3)
+    assert m.conti['pause'] == 0, f'{m.conti["pause"]} pause: un lotto arrivato in tempo è entrato tardi'
+    m.svuota()
+    m.confronta_n1()
+    return dict(programmi=1, **m.conti)
+
+
+def caso_attimo_ingresso(seme, conf):
+    """come `caso_attimo_j`, con un gruppo di ingressi mandato dall'host: arriva ogni volta un po' più tardi rispetto a j, e un gruppo che resta
+    chiuso entra un periodo dopo, cioè tardi per la XRCV del primo ciclo. Con questi trasporti non ci devono essere pause."""
+    L, conti = conf['L'], collections.Counter()
+    V = 8 * L + 60 + conf['DP'] + 3 * conf.get('DT', 1)
+    doc, istr = a_mano(conf, {(0, 0): [(0, 'XRCV', dict(rd=20, posto=0))]},
+                       [dict(tipo='ingresso', da='host', a=0, scadenza=0, voci=[dict(ingresso=['i', 0], posti=[[0, 0]])])], vcpl=V, Q=2, ingr={'i': dict(w=16)})
+    for rit in range(V - 72, V - 8):                           # con Q = 2 il gruppo k parte col credito di k - 2: arriva due trasporti dopo
+        m = macchina(doc, istr, conf, seme, ritardo=(rit, rit + 1))
+        m.scrivi_ingressi_fermi(ingressi(m, seme)(0))
+        m.corsa(24, ingressi(m, seme))
+        m.svuota()
+        m.confronta_n1()
+        conti.update(m.conti)
+        assert m.conti['pause'] == 0, f'trasporto {rit}: {m.conti["pause"]} pause: un gruppo arrivato in tempo è entrato tardi'
+    return dict(programmi=64, **conti)
+
+
+def caso_attimo_avvio(seme, conf, giri=40):
+    """corse di un Vcycle, una dietro l'altra: il gruppo di ingressi del Vcycle dopo, già mandato dall'host, arriva o si sta scrivendo proprio
+    mentre la FPGA si ferma e riparte. È vecchio: non deve entrare né contare, neanche se è guardato nel ciclo in cui cambiano corsa e
+    stato, o se le sue ultime parole sono ancora fra la tabella e le cassette."""
+    r, L, conti = random.Random(f'avvio {seme}'), conf['L'], collections.Counter()
+    for g in range(giri):
+        n = r.choice([1, 2, 3, r.randrange(4, 60)])
+        x = [(0, 'XRCV', dict(rd=1, posto=0)), (1, 'XRCV', dict(rd=2, posto=n - 1)), (L + 1, 'ADD', dict(rd=3, a=1, b=2)), (2 * L + 1, 'XSEND', dict(slot=0, a=4))]
+        doc, istr = a_mano(conf, {(0, 0): x}, [dict(tipo='ingresso', da='host', a=0, scadenza=0, voci=[dict(ingresso=['i', q], posti=[[0, q]]) for q in range(n)]),
+                                               *(dict(tipo='fermata', da=0, a=a, voci=[dict(casella=0)]) for a in (0, 'host'))],
+                           Q=r.choice([2, 3]), ingr={'i': dict(w=16 * n)}, init=[(4, 1)], registri={'s': dict(w=16, padrone=[[0, 0, 3]], copie=[])})
+        m = macchina(doc, istr, conf, seme, ritardo=(1, r.choice([3, 60, 120])))
+        for k in range(80):
+            m.corsa(3, ingressi(m, f'{seme} {g} {k}'), maschera=1)
+            if r.random() < .5:
+                m.passa(r.randrange(3))
+                m.scrivi_ingressi_fermi(ingressi(m, seme)(r.randrange(1000)))
+                m.corsa(1)
+        m.svuota()
+        m.confronta_n1()
+        conti.update(m.conti)
+    return dict(programmi=giri, **conti)
 
 
 def _con_X(conf, fai, rit, seme=1):
@@ -678,7 +740,7 @@ def limite_agenda():
 
 def limite_ritorno():
     """DT = 12: la corsa finisce con l'ultimo valore ancora in viaggio fra la coda e la raccolta, e la dopo comincia subito."""
-    conf = dict(NX=2, NY=1, L=3, DP=1, DT=12)
+    conf = LONTANI
     x = [(0, 'ADD', dict(rd=10, a=10, b=1)), (3, 'ADD', dict(rd=11, a=10, b=1)), (17, 'XSEND', dict(slot=0, a=11))]
     doc, istr = a_mano(conf, {(0, 0): x}, [dict(tipo='uscita', da=0, a='host', voci=[dict(casella=0, uscita=['o', 0])])], Q=4, vcpl=20,
                        uscite={'o': dict(w=16, parole=[[0, 0, 11]])}, init=[(10, 3), (1, 1)], registri={'r': dict(w=16, padrone=[[0, 0, 10]], copie=[])})
@@ -1028,7 +1090,9 @@ def prove(f=1.0):
     P['senza pause'] = [(caso_senza_pause, (s, CONF[s % len(CONF)])) for s in range(n(60))]
     P['comandi in corsa'] = [(caso_comandi, (s, CONF[s % len(CONF)])) for s in range(n(20))]
     P['partenza piena'] = [(caso_partenza_piena, (s, c)) for s, c in enumerate(CONF)]
-    P['stato in anticipo'] = [(caso_anticipo, (s, CONF[s % len(CONF)])) for s in range(n(25))]
+    P['stato in anticipo'] = [(caso_anticipo, (s, CONF[s % len(CONF)])) for s in range(n(25))] + [(caso_anticipo, (s, LENTI)) for s in range(3)]
+    P['attimi'] = [(f, (s, CONF[c])) for f in (caso_attimo_j, caso_attimo_avvio) for s, c in ((0, 0), (1, 1), (2, 3))] + [(caso_attimo_avvio, (3, LONTANI))] + \
+        [(caso_attimo_ingresso, (s, CONF[s])) for s in (0, 1, 3)]
     P['limiti'] = LIMITE
     P['scambio'] = [(caso_scambio, x) for x in SCAMBIO] + [(caso_consegna_piena, (c,)) for c in (CONF[3], CONF[0], CONF[1])] + \
         [(caso_sfasate, x) for x in ((24, 1, CONF[0]), (64, 4, CONF[0]), (64, 3, CONF[3]), (4, 1, GRANDE), (5, 1, GRANDE), (6, 1, GRANDE))]
