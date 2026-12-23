@@ -25,7 +25,8 @@ Il top di AWS `fnx_cl_f2.sv` della fase 3 si usa **così com'è**. Al posto di `
                                                                      crediti in uscita → fila → crediti in arrivo
 ```
 - **I fili larghi (aggiunto il 23/12, dopo il risultato del core di oggi).** Il core di oggi si ferma a 112,9 MHz perché un registro del ponte arriva a tutti i 64 core in un ciclo solo, e i core sono sparsi su tutto il chip. Nella v4
-  c'era lo stesso filo, e altri con lo stesso difetto. Ora **nessun registro arriva dentro tutti i core, e nessuno dipende da tutti**: lo controlla `stima_yosys.py` (`larghi` in `tempi_yosys.py`) sulla rete di Yosys.
+  c'era lo stesso filo, e altri con lo stesso difetto. Ora **nessun registro arriva dentro tutti i core, e nessuno dipende da tutti**: lo controlla `stima_yosys.py` (`larghi` in `tempi_yosys.py`) sulla rete di Yosys. Una sola eccezione, stampata a parte:
+  `r_addr`, che nel codice ha una copia per core e che Yosys unisce perché le letture sono uguali (in Vivado `keep` le tiene separate).
   Resta, per scelta, il salto da un registro solo alle 64 copie: è lungo quanto il chip, ma con al più 3 livelli di logica, e Vivado può copiare il registro di partenza. Se basta lo dice la corsa.
 
 | Filo | Prima | Ora |
@@ -133,8 +134,8 @@ Nel dubbio un percorso conta "solo v4", cioè contro la v4: per esempio la B avr
 - **Due strade nella stessa corsa, che si controllano:** prima i 20.000 arrivi peggiori, messi in classe uno per uno (danno già S, "oggi" e "scambio", se poi il tempo finisce); poi il peggiore di ogni pezzo. Vale sempre il più lento.
 - **Limite dichiarato:** Vivado lavora prima sui percorsi peggiori; quando uno resta fuori, gli altri possono non essere tirati al massimo. I numeri dei pezzi sono quindi minimi, non il meglio possibile: un pezzo di oggi
   tirato poco può far sembrare S più vicino di quanto è. Se S è sotto il 95 % del migliore fra "oggi" e "scambio" e la risposta non è già "sotto", `regola.py` lo dice.
-  Vale anche al contrario: se il più lento di tutti è la porta dell'host, S e C possono essere tutti e due più bassi del vero. Allora con "sotto" si corregge anche l'host nella stessa seconda sintesi, e alla B si passa solo se lì
-  l'host non è più il peggiore.
+  Se il pezzo più lento di tutti è la porta dell'host, gli altri numeri possono essere più bassi del vero, perché Vivado lavora prima sul percorso peggiore: si corregge anche lei e il conto si rifà con la sintesi dopo. Se dopo la seconda sintesi è ancora la più lenta, il caso è incerto: non si passa alla B in automatico, decide Claude con gstack, e una terza sintesi la lancia solo Mirco, dentro le 5.
+  Vale per ogni risposta della regola. La stessa frase è in `PIANO-v4.md`, in `CONFRONTO-D4.md` e in `regola.py --prova`, che controlla che siano uguali. *Deciso da Claude, da rivedere.*
 - **Altro limite:** le misure che l'host scrive a motore fermo (`rnd`, `vcpl`, `n_vcycle`, `ha_fermata`, `maschera`, `fermi`, `n_agenda`, `n_passi`, `n_stato`, `q_max`, e nei core `plen`, `rd_doppi` e la copia di `rnd`, `k_rnd`) stanno nella porta, ma arrivano al passo e all'emissione, quindi un loro percorso conta "solo v4" anche se durante la corsa sono ferme. Se il peggiore parte da lì (riga `FNX|da_a`: `u_m4/g_core[n].k_rnd_reg` e così via), si dice
   prima di chiamarlo "sotto" e si guarda se è un percorso vero.
 - L'area per pezzo esce da `report_utilization -hierarchical` sulla stessa corsa (dei 64 core se ne stampa uno).
@@ -182,8 +183,8 @@ tabelle arriva a 1,21 con 0,4 ns: non conta per la scelta (§4) e si corregge co
 
 **Se va male:**
 - *Vivado non legge il codice:* la corsa finisce in meno di un'ora, ma la macchina resta accesa finché non si lancia `raccogli.sh`: al controllo delle 2 ore sono circa 2 €. Si corregge e si rilancia. Prima lo leggono Verilator e Yosys, quindi è poco probabile.
-- *La v4 sta sotto il 95 %, non ci sta o supera le 16 ore:* un tentativo solo sul pezzo indicato dai rapporti (altri registri con DP e DT, o la logica di quel pezzo), poi la strada B (`CONFRONTO-D4.md` §5).
-- *Il pezzo peggiore è nella porta dell'host* (adesso ha sei registri): non conta per la scelta e si corregge con un altro registro, uguale per tutte le strade.
+- *La v4 sta sotto il 95 %, non ci sta o supera le 16 ore:* un tentativo solo sul pezzo indicato dai rapporti (altri registri con DP e DT, o la logica di quel pezzo), poi la strada B (`CONFRONTO-D4.md` §5), tranne il caso qui sotto.
+- *Il pezzo peggiore è nella porta dell'host* (adesso ha sei registri): si corregge con un altro registro, uguale per tutte le strade, e vale la frase del limite dichiarato in §4.
 - *Il pezzo peggiore è raccolta o consegna:* regola "incerto" di §4.
 
 ## 8. Revisione
@@ -202,3 +203,4 @@ Ogni giro: skill gstack completa più un revisore esterno nuovo (un'altra istanz
 | 9 | dopo il risultato del core di oggi: registri sui fili larghi, ponte con le letture in fila, regola nuova; `aace7b41` | `plan-eng-review` 0/0/2/4; `review` completa 0/0/2/4 | 0/0/1/1 | PULITO per tutti e tre, con medi: (1) il reset arrivava ancora in un ciclo a tutti i core, e il controllo non lo vedeva (trovato da tutti e tre); (2) due guasti della lista non presi; (3) un promemoria che mancava nella regola. Corretti tutti. Per i guasti si è cambiato metodo: due banchi a caso, uno per il ponte e uno per la porta dell'host, al posto di altre prove scritte a mano |
 | 10 | piano e codice, `2d80fd0b` | `plan-eng-review` 0/0/1/4; `review` completa 0/0/4/2 | 0/0/0/2 | PULITO per tutti e tre; il circuito è a posto, i medi sono buchi delle prove: la ricerca dei fili larghi non guardava gli ingressi né i nodi, i banchi a caso non vedevano un blocco né un reset con richieste in viaggio, un guasto fermava la lista. Corretti tutti. Metodo cambiato: anche i controlli si provano con difetti messi apposta (`--prova-larghi`, 8 guasti nuovi di reset e di blocco) |
 | 11 | piano e codice, `d588ba8a` | `plan-eng-review` 0/0/1/2; `review` completa 0/0/4/1 | 0/0/0/3 | PULITO per tutti e tre, nessun errore nel circuito nuovo. Medi: un avviso che mancava nella regola (se il più lento è l'host, gli altri numeri possono essere più bassi del vero) e quattro buchi delle prove, corretti. Metodo cambiato: la ricerca dei fili larghi si ferma da sola se trova un registro che non sa dove mettere |
+| 12 | piano e codice, `3763e9ae` | `plan-eng-review` 0/0/2/2; `review` completa 0/0/1/2 | 0/0/1/2 | PULITO per tutti e tre, nessun errore nel circuito (13,7 milioni di cicli uguali a prima). Medi: se il più lento è l'host, piano, programma e documenti non dicevano la stessa cosa; la ricerca dei fili larghi non si fermava sui vettori di registri sconosciuti. Metodo cambiato: la frase sull'host è una sola e una prova controlla che i tre documenti e il programma la dicano uguale; l'avviso si prova su 10.000 combinazioni di numeri |

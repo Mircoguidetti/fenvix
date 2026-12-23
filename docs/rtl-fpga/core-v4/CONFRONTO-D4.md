@@ -107,6 +107,7 @@ morto con le parole non lette (+1). Queste due servono a tutte le strade, e il l
      perché a lei il filo è stato corretto e alla B no. Quindi si toglie, come il buffer degli `XSEND`; il percorso dopo non si conosce, perché i rapporti di quella corsa ne danno uno solo.
    - *I casi dubbi* (la regola dice v4, ma raccolta o consegna più lente nascondono la differenza, o i pezzi di oggi vanno più piano che da soli) li decide Claude con gstack, con le proposte scritte in `PIANO-sintesi-v4.md` §4.
    - *Se la v4 è sotto il 95 %, non sta nella FPGA o supera le 16 ore,* un tentativo solo: si corregge quel punto (1-2 giorni) e si rifà la sintesi (9-20 €, sempre dentro le 5). Se non basta, B.
+     Se il pezzo più lento di tutti è la porta dell'host, gli altri numeri possono essere più bassi del vero, perché Vivado lavora prima sul percorso peggiore: si corregge anche lei e il conto si rifà con la sintesi dopo. Se dopo la seconda sintesi è ancora la più lenta, il caso è incerto: non si passa alla B in automatico, decide Claude con gstack, e una terza sintesi la lancia solo Mirco, dentro le 5.
    - *Soldi:* le sintesi approvate sono 5 e circa 75 €. Con questa carta se ne usano di solito 3, compresa quella in corso; se le 5 o i 75 € finiscono, serve un sì di Mirco.
 3. **Poi, 0 €:** lo scambio fra le FPGA nella CL (PCIM, 5 giorni), programma e memoria nelle URAM (già in §4), O8 e il compilatore. Servono a tutte le strade. Se la strada è la B, anche lo scambio veloce dentro
    il core di oggi (5 giorni, già in §4).

@@ -13,7 +13,7 @@ solo che vanno almeno a 112,9. Così la regola vale come è scritta in PIANO-v4.
   regola          = min(S, C) / C                      è quella che decide: almeno 95 % v4, se no SOTTO
   conto severo    = S / oggi                           controlla che una raccolta lenta non nasconda una S lenta
 
-SOTTO: una correzione sola, una seconda sintesi, poi la strada B. INCERTO: la regola dice v4, ma il conto severo no, oppure i pezzi di oggi
+SOTTO: una correzione sola, una seconda sintesi, poi la strada B (se il più lento di tutti è l'host: vedi HOST_SLOWEST). INCERTO: la regola dice v4, ma il conto severo no, oppure i pezzi di oggi
 vanno meno del 95 % dei 112,9 MHz che hanno già fatto da soli. Lì decide Claude con gstack, con la proposta che il programma stampa.
 Il secondo numero da guardare è il clock vero di questa v4 (il più basso dei quattro) contro 140 MHz: 3 volte Verilator con i numeri di oggi
 (PIANO-v4.md, passo 5). Sotto non cambia la scelta fra v4 e B, ma il punto lento si corregge prima del resto del circuito.
@@ -24,6 +24,7 @@ rapporti si sono fermati a metà).
 Uso: python3 regola.py S oggi scambio host        python3 regola.py --prova
 """
 import itertools
+import os
 import sys
 from fractions import Fraction
 
@@ -58,6 +59,13 @@ OGGI_LENTO = ('i pezzi di oggi vanno più piano dentro la v4 che da soli. Propos
               'quello prima di decidere')
 
 
+# The same sentence, word for word, in every document that states the rule: `documents_agree` checks it
+HOST_SLOWEST = ("Se il pezzo più lento di tutti è la porta dell'host, gli altri numeri possono essere più bassi del vero, perché Vivado lavora prima sul percorso "
+                'peggiore: si corregge anche lei e il conto si rifà con la sintesi dopo. Se dopo la seconda sintesi è ancora la più lenta, il caso è incerto: non si passa '
+                'alla B in automatico, decide Claude con gstack, e una terza sintesi la lancia solo Mirco, dentro le 5.')
+DOCUMENTS = ('PIANO-v4.md', 'core-v4/CONFRONTO-D4.md', 'core-v4/PIANO-sintesi-v4.md')
+
+
 def consiglio(s, oggi, scambio):
     """[cosa fare]"""
     e = esito(s, oggi, scambio)
@@ -86,9 +94,8 @@ def risposta(s, oggi, scambio, host):
     r.append(f'clock vero di questa v4: {"" if letta else "al più "}{vero:g} MHz{chi}')
     if not letta:
         r.append("porta dell'host non letta: potrebbe essere lei la più lenta")
-    if letta and host < float(SOGLIA) * min(s, oggi, scambio, TETTO) and e != 'V4':
-        r.append("il pezzo più lento è la porta dell'host: Vivado lavora prima su quello, quindi gli altri numeri possono essere più bassi del vero. Si corregge "
-                 "anche lei nella stessa seconda sintesi, e alla B si passa solo se lì non è più la peggiore")
+    if letta and host < min(s, oggi, scambio, TETTO):
+        r.append(HOST_SLOWEST)
     if e == 'SOTTO' and oggi_lento(oggi):
         r.append('anche i pezzi di oggi vanno più piano dentro la v4 che da soli: si guarda perché, prima di correggere')
     if vero < SERVONO:
@@ -97,6 +104,13 @@ def risposta(s, oggi, scambio, host):
     elif letta:
         r.append(f'almeno {SERVONO} MHz: bastano per 3 volte Verilator con i numeri di oggi')
     return r
+
+
+def documents_agree():
+    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'docs', 'rtl-fpga')
+    for name in DOCUMENTS:
+        with open(os.path.join(base, name), encoding='utf-8') as f:
+            assert HOST_SLOWEST in ' '.join(f.read().split()), f'{name} does not state the host rule as regola.py does'
 
 
 def prova():
@@ -116,19 +130,22 @@ def prova():
         piano = [t for t, vale in ((SCAMBIO_LENTO, regola and not severo), (OGGI_LENTO, regola and lento)) if vale]
         assert consiglio(s, g, x) == ([V4] if regola and severo and not lento else piano or [SOTTO]), (s, g, x, consiglio(s, g, x))
         assert severo or not regola or x1 < g1                  # se manca solo il conto severo, è perché raccolta o consegna vanno più piano
-    for n, dentro, fuori in [((154.6, 151.1, 143.5, 125.2), ['V4: ', "125.2 MHz, per porta dell'host", 'sotto i 140'], ['decide Claude', 'almeno 140']),
+    for n in itertools.product(range(90, 291, 20), repeat=4):       # the host warning: exactly when the host is the slowest, whatever the verdict
+        assert (HOST_SLOWEST in risposta(*n)) == (n[3] < 250 and n[3] < min(n[:3])), n
+    for n, dentro, fuori in [((154.6, 151.1, 143.5, 125.2), ['V4: ', "125.2 MHz, per porta dell'host", 'sotto i 140', HOST_SLOWEST], ['la regola da sola', 'almeno 140']),
                              ((240, 245, 200, 220), ['V4: ', '200 MHz, per raccolta e consegna', 'si correggono comunque', 'almeno 140'], ['sotto i 140', 'tirata poco']),
                              ((260, 256, 270, 255), ['V4: ', 'questa v4: 250 MHz', 'almeno 140'], [', per ', 'si correggono comunque']),
-                             ((145, 145, 240, 250), ['V4: ', 'tirata poco', 'almeno 140'], ['decide Claude']),
+                             ((145, 145, 240, 250), ['V4: ', 'tirata poco', 'almeno 140'], ['la regola da sola']),
                              ((105, 105, 240, 250), ['INCERTO: ', 'tirata poco'], ['almeno 140']), ((130, 200, 200, 250), ['SOTTO: '], ['tirata poco']),
-                             ((120, 130, 130, 90), ['SOTTO: ', 'Vivado lavora prima su quello', '90 MHz'], ['anche i pezzi di oggi']),
-                             ((120, 130, 130, 119), ['SOTTO: '], ['Vivado lavora prima']), ((100, 106, 200, 200), ['SOTTO: ', 'anche i pezzi di oggi'], ['decide Claude']),
+                             ((120, 130, 130, 90), ['SOTTO: ', HOST_SLOWEST, '90 MHz'], ['anche i pezzi di oggi']),
+                             ((120, 130, 130, 119), ['SOTTO: ', HOST_SLOWEST], []), ((120, 130, 130, 120), ['SOTTO: '], [HOST_SLOWEST]), ((100, 106, 200, 200), ['SOTTO: ', 'anche i pezzi di oggi'], ['la regola da sola']),
                              ((200, 200, 200, None), ['V4: ', 'al più 200 MHz', 'non letta'], ['almeno 140', 'sotto i 140']),
                              ((130, 200, 200, None), ['SOTTO: ', 'al più 130 MHz', 'sotto i 140'], ['almeno 140']),
-                             ((125, 240, 120, 250), ['INCERTO: ', SCAMBIO_LENTO, 'decide Claude', '120 MHz'], ['Mirco']),
+                             ((125, 240, 120, 250), ['INCERTO: ', SCAMBIO_LENTO, 'la regola da sola', '120 MHz'], ['Mirco']),
                              ((139.9, 140, 140, 140), ['V4: ', 'sotto i 140'], ['almeno 140']), ((140, 140, 140, 140), ['V4: ', 'almeno 140'], ['sotto i'])]:
         t = '\n'.join(risposta(*n))
         assert all(y in t for y in dentro) and not any(y in t for y in fuori), (n, t)
+    documents_agree()
     print('regola.py: prove passate')
 
 

@@ -54,8 +54,12 @@ def yosys(cart, comandi):
 
 
 # registri di fnx4_macchina.sv che non sono di un core solo: se ne compare un altro, `core_di` deve sapere dove sta
-CENTRALI = re.compile(r'u_m\.u_m4\.(d_\w+|m_\w+|e_avvio|q_\w+|g_porta\.r_\w+|g_risposta\.(a|b)_\w+|n_\w+|e_riga|rnd|err|corsa|maschera|fermi|ha_fermata|r_rst|parola|(u_passo\.)?vcpl)(\[\d+\])*'
+# (Yosys also gives this level the names of outputs of the central modules: j, stato, cr_v...)
+CENTRALI = re.compile(r'u_m\.u_m4\.(d_\w+|m_\w+|e_avvio|q_\w+|g_porta\.r_\w+|g_risposta\.(a|b)_\w+|n_\w+|e_riga|rnd|err|corsa|maschera|fermi|ha_fermata|r_rst|parola|(u_passo\.)?vcpl'
+                      r'|j|j_ap|j_ap_su|t|stato|fatti|atterra|partito_l)(\[\d+\])*'
                       r'|(u_m\.m_rd|h_rd|u_m\.o_stato)\[\d+\]')
+CORE_FILES = ('fnx4_macchina.sv', 'fnx4_core.sv', 'fnx_nodo.sv', 'rf_diviso_rete256_lutram.v')
+MACHINE_LEVEL = re.compile(r'u_m\.u_m4\.(?!u_|g_core\[)')     # by name too: Yosys gives register arrays the file of its own library
 
 
 def core_di(chi):
@@ -68,7 +72,8 @@ def core_di(chi):
     if len(n) > 1:
         n = {int(x) for nome in nomi for x in re.findall(r'g_core\[(\d+)\]\.u_nodo\.o[xy]_', nome)}
         assert len(n) == 1, f'in che core sta {chi}?'
-    assert n or not chi[1] or chi[2] not in ('fnx4_macchina.sv', 'fnx4_core.sv', 'fnx_nodo.sv', 'rf_diviso_rete256_lutram.v') or CENTRALI.fullmatch(chi[1][0]), f'sta in un core? {chi}'
+    suspect = bool(chi[1]) and (chi[2] in CORE_FILES or bool(MACHINE_LEVEL.match(chi[1][0])))
+    assert n or not suspect or CENTRALI.fullmatch(chi[1][0]), f'sta in un core? {chi}'
     return n.pop() if n else None
 
 
@@ -104,6 +109,16 @@ APPOSTA = {
     'errori di tutti i core in un registro': (('fnx4_macchina.sv', 'for (int y = 0; y < NY; y++) e_tutti |= e_riga[y];', 'for (int n = 0; n < N; n++) e_tutti |= e_core[n];'), 1, '.err'),
     'letture di tutti i core in un registro': (('fnx4_macchina.sv', 'for (int y = 0; y < NY; y++) somma |= b_riga[y];', 'for (int n = 0; n < N; n++) somma |= c_rd[n];'), 1, 'm_rd'),
 }
+
+
+def check_guard():
+    """`core_di` must stop on a per-core register it does not know, whatever file Yosys gives it."""
+    for file in ('fnx4_macchina.sv', '/share/xilinx/ff_map.v'):
+        try:
+            core_di(('$x', ('u_m.u_m4.c_err[2][1]',), file))
+        except AssertionError:
+            continue
+        raise RuntimeError(f'core_di accepts an unknown register from {file}')
 
 
 def prova_larghi(nome):
@@ -150,6 +165,7 @@ if __name__ == '__main__':
     a.add_argument('--processi', type=int, default=3)
     a.add_argument('--prova-larghi', action='store_true', help='mette dei fili larghi apposta: la ricerca deve trovarli')
     a = a.parse_args()
+    check_guard()
     if a.prova_larghi:
         with multiprocessing.get_context('fork').Pool(a.processi) as pool:
             esiti = pool.map(prova_larghi, APPOSTA, chunksize=1)
