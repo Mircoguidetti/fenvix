@@ -317,10 +317,18 @@ Una dipendenza vera trovata: **scrivere una memoria da fuori non si può** senza
   si controllano tutte, con la strada "solo le forme già provate": non si controllano solo due forme, ognuna con la sua
   prova. (a) Una macro che il chip definisce o toglie (`define`, `undef`) fuori da ogni `ifdef` prima di provarla:
   da lì il suo stato non dipende dal banco, e un banco compilato prima che include lo stesso header del chip non ferma
-  il guscio (revisori del giro 19, MEDIO; `chip/macro_header/` con `banco/tb_macro_header.sv`, "5 cicli, q 51" con il
+  il guscio; se la macro è in un header con la guardia (b) e il banco ha già letto l'header, il chip lo salta: allora il
+  guscio controlla che la macro abbia lo stato che l'header le lascia (revisore gstack del giro 21, BASSO: un file
+  compilato prima includeva l'header e poi toglieva la macro, chip `q 42`, guscio `q 41`; ora
+  `banco/prima_macro_header_tolta.sv` ferma il guscio con `FNX_GUSCIO_FERMO_la_guardia_CFG_MH_VH_e_definita_ma_la_macro_MH_VELOCE...`) (revisori del giro 19, MEDIO; `chip/macro_header/` con `banco/tb_macro_header.sv`, "5 cicli, q 51" con il
   chip e con il guscio). (b) La guardia che copre tutto un header (`ifndef X` / `define X` ... `endif` fino alla fine
-  del file). I file si leggono nell'ordine, seguendo gli `include` (anche quelli in un ramo che non si prende); se un
-  `include` non si trova, o Verilator legge un file che qui non si è letto, non si toglie niente. `chip/macro_serie.v`
+  del file). I file si leggono nell'ordine, seguendo gli `include` (anche quelli in un ramo che non si prende), cercati
+  come li cerca Verilator (prima le cartelle `-I`); contano anche gli `ifdef` scritti dentro il corpo di un `define`
+  (revisori del giro 21, MEDIO: con `+define+GRANDE` chip `q 12`, guscio `q 11` senza avvisi; ora
+  `chip/macro_corpo.v` ferma il guscio). Se un `include` non si trova, se due file diversi hanno il suo nome (revisore
+  gstack del giro 21, BASSO: Verilator e `genera.py` leggevano due `cfg.vh` diversi), o se Verilator legge un file che
+  qui non si è letto, la forma (a) non vale: si controllano tutte le macro provate, tolte solo le guardie (b) (il testo
+  del giro 20 diceva "non si toglie niente": revisore gstack del giro 21, BASSO). `chip/macro_serie.v`
   con `+define+PASSO=8'h05` e `chip/macro_dentro.v` con `+define+FPGA +define+USA_DSP`: il chip cambia ("q 45",
   "q 42") e il guscio non si costruisce, con il nome della macro; senza define le righe del chip ("q 41"). Fermata
   prudente che resta: un header con un valore di serie, incluso anche da un file compilato prima del guscio (o da un
@@ -514,12 +522,22 @@ lo stesso guscio a mano (`g0-u0/RISULTATI.md` r. 106): la macchina oggi è più 
 | 18 | PULITO: 0 CRITICO, 0 ALTO, 0 MEDIO, 2 BASSO (`.../35-review-giro18.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO (`.../36-revisore-esterno-giro18.md`) | MEDIO esterno: un `+define+` del banco che il file del chip controlla con `ifdef` (anche per il `timescale`) cambiava il chip e non il guscio, senza avvisi (ora il guscio non compila e dice quale macro; `chip/macro_banco.v`, `banco/tb_macro_banco.sv`). BASSO gstack: SIGTERM mentre la copia si scrive o si cancella la lasciava (ora no: 0 su 3 con 150 MB). BASSO gstack ed esterno: "tutti gli stati di un enum" falso con meno stati dei valori dei bit (testo corretto: lì si ferma). Aperti, non contati: `full_case = "a,b"` con una virgola nel valore; con la cartella non scrivibile il messaggio nominerebbe la cartella temporanea; `$urandom` del banco spostato da Verilator quando il chip non legge un ingresso; simulatori diversi da Verilator non provati |
 | 19 | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 1 BASSO (`.../37-review-giro19.md`) | PULITO: 0 CRITICO, 0 ALTO, 2 MEDIO, 1 BASSO (`.../38-revisore-esterno-giro19.md`) | MEDIO gstack ed esterno: il controllo delle macro fermava il guscio quando il banco, compilato prima, include lo stesso header del chip (ora solo le macro che cambiano il chip con `-D`/`-U`; `chip/macro_header/`). MEDIO esterno: il convertitore non ha `VERILATOR` e il FNX-IR prendeva l'altro ramo, con il controllo al contrario (ora gliela dà `genera.py`; `chip/macro_verilator.v`). BASSO gstack: dopo la cancellazione SIGTERM sbloccato sempre (ora la maschera di prima). BASSO esterno: guardia di un header definita dal banco (scritta fra i limiti, con il motivo). Aperti: `define` senza `ifdef` cambiato da `+define+` (scritto); `__slang__` (scritto) |
 | 20 | NON PULITO: 0 CRITICO, 1 ALTO, 0 MEDIO, 1 BASSO (`.../39-review-giro20.md`) | NON PULITO: 0 CRITICO, 1 ALTO, 1 MEDIO, 1 BASSO (`.../40-revisore-esterno-giro20.md`) | ALTO (tutti e due): la correzione del giro 19 toglieva dal controllo il valore di serie di una macro (`ifndef PASSO` / `define PASSO 8'h01`): con `+define+PASSO=8'h05`, o un file della scheda compilato prima, chip `q 45`, guscio `q 41` senza avvisi. MEDIO esterno: due macro una dentro l'altra, nessuna controllata. Cambio di strada (sì di Mirco del 23/12 alla proposta del coordinatore, per un ALTO): si controllano tutte le macro provate dal chip, tranne due forme provate (`chip/macro_serie.v`, `chip/macro_dentro.v`, `chip/macro_header/`). BASSO (tutti e due): "15 macro" di PicoRV32 erano 12 nel giro 19 (ora di nuovo 15, testo corretto) |
+| 21 | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 3 BASSO (`.../41-review-giro21.md`) | PULITO: 0 CRITICO, 0 ALTO, 1 MEDIO, 0 BASSO (`.../42-revisore-esterno-giro21.md`) | MEDIO (tutti e due): un `ifdef` scritto dentro il corpo di un `define` non si vedeva più (ora sì; `chip/macro_corpo.v`). BASSI gstack: `include` cercati in un ordine diverso da Verilator (ora come Verilator, e con due file diversi con lo stesso nome si controllano tutte); un file compilato prima include l'header e toglie una sua macro (ora il guscio controlla lo stato che l'header lascia; `banco/prima_macro_header_tolta.sv`); "non si toglie niente" (testo corretto) |
 
 ## Rifatto da zero
 
 `bash rifai_g12.sh CARTELLA_NUOVA` rifà tutte le prove (nomi, nomi con la versione rotta, chip di prova, altre prove
 sul chip di prova, segno e nomi, X e Z, porte come sono scritte nel sorgente con le scritture da fuori e le uscite
-scritte con `=`, PicoRV32 con i banchi di G0 e quello UVM). Corsa del 23/12 dopo le correzioni del giro 20, in
+scritte con `=`, PicoRV32 con i banchi di G0 e quello UVM). Corsa del 23/12 dopo le correzioni del giro 21, in
+`/home/claude/agw/g21r1` (13:37-14:14 UTC): 7 passi su 8 come attesi; `vecchio` si è fermato per due errori di
+`prova_vecchio.sh` stesso (un blocco nuovo usava la variabile `MH` e il guscio di `macro_header` prima che ci fossero:
+"MH: unbound variable", poi "Cannot find file"), non di G1. Corretto lo script, `prova_vecchio.sh` rifatta da sola in
+`/home/claude/agw/g21r1-vecchio` (14:28-14:42 UTC): uscita 0, 826 s. In tutto 2.299 s (229 + 237 + 61 + 118 + 46 + 48 +
+826 + 734). Il riassunto, con la corsa rifatta in fondo, è in `risultati/risultato-rifai.txt`. Righe nuove:
+`macro_corpo` (senza define "q 41" con il chip e con il guscio; con `+define+GRANDE` chip "q 42", guscio non costruito
+con `GRANDE` nel messaggio) e `macro_header` con `banco/prima_macro_header_tolta.sv` (chip "q 52", guscio non costruito
+con `FNX_GUSCIO_FERMO_la_guardia_CFG_MH_VH_e_definita_ma_la_macro_MH_VELOCE_non_e_definita`).
+Corsa del 23/12 dopo le correzioni del giro 20, in
 `/home/claude/agw/g20r1` (12:37-13:13 UTC): 8 passi su 8 come attesi, uscita 0, 2.169 s (237 + 259 + 67 + 121 + 49 +
 52 + 775 + 609). Il riassunto è in `risultati/risultato-rifai.txt`. Cambiano le righe nuove di `macro_serie` e
 `macro_dentro` (senza define "q 41" con il chip e con il guscio; con i define il chip dà "q 45" e "q 42" e il guscio non
@@ -533,7 +551,8 @@ senza define o con i define che il chip non controlla (`SENZA_Q1`, `SCRIVI_K`, `
 banco UVM (15 macro controllate, nessuna definita dal banco). Non sono accettati, e il guscio non si costruisce con il
 nome della macro: un banco che definisce, o un file compilato prima che definisce, una macro che il chip controlla
 prima di definirla (`chip/macro_banco.v` con `+define+LUNGO`, `chip/macro_serie.v` con `+define+PASSO=8'h05`,
-`chip/macro_dentro.v` con `+define+FPGA +define+USA_DSP`); anche quando il valore è lo stesso (un header con un valore
+`chip/macro_dentro.v` con `+define+FPGA +define+USA_DSP`, dal giro 21 `chip/macro_corpo.v` con `+define+GRANDE` e
+`chip/macro_header/` dopo `banco/prima_macro_header_tolta.sv`); anche quando il valore è lo stesso (un header con un valore
 di serie incluso da un file compilato prima del guscio: lì si compila il guscio prima, o si usa il chip vero).
 
 Corsa del 23/12 dopo le correzioni del giro 19, in
@@ -617,12 +636,14 @@ la corsa da zero, correzioni del giro 15 dalle 05:55 alle 06:50 UTC circa con du
 PicoRV32 senza gli attributi `full_case`, vedi sopra), correzioni del giro 16 dalle 07:10 alle 08:15 UTC circa con la
 corsa da zero, correzioni del giro 17 dalle 08:55 alle 09:50 UTC circa con la corsa da zero, correzioni del giro 18 dalle 10:25 alle
 11:10 UTC circa con la corsa da zero, correzioni del giro 19 dalle 11:30 alle 12:15 UTC circa con la corsa da zero, correzioni del giro 20 dalle 12:20 alle
-13:15 UTC circa con la corsa da zero.
+13:15 UTC circa con la corsa da zero, correzioni del giro 21 dalle 13:20 alle 14:45 UTC circa con la corsa da zero (con
+i due errori dello script di prova e la sua corsa rifatta).
 In tutto, contando anche le ore di macchina della prima versione e del giro 1 (1 h 45 + 1 h + 1 h 30 +
 30 min + 1 h 15 + 45 min + 1 h 05 + 43 min + 45 min + 1 h + 43 min + 47 min + 1 h 14 + 1 h 15 + 40 min + 40 min + 1 h 05
-+ 55 min + 1 h 05 + 55 min + 45 min + 45 min + 55 min), circa 22 h, il 200% della stima bassa (1.322 min su 660):
-FUORI dalla forchetta 11-17 h, di circa 5 h. Il totale passa la forchetta solo con i venti giri di correzione: la prima versione è stata circa 2 h 45 min, e i
-giri hanno trovato casi d'angolo nuovi ogni volta (un ALTO in quasi ogni giro dal 4 al 16; il giro 17 è il primo pulito per tutti e due i revisori, con un MEDIO; i giri 18 e 19 puliti per tutti e due, con dei MEDI; il giro 20 di nuovo con un ALTO, portato dalla correzione del 19). Per la regola del progetto
++ 55 min + 1 h 05 + 55 min + 45 min + 45 min + 55 min + 1 h 25), circa 23 h 25 min, il 213% della stima bassa (1.407
+min su 660): FUORI dalla forchetta 11-17 h, di circa 6 h 25 min. Il totale passa la forchetta solo con i ventuno giri di
+correzione: la prima versione è stata circa 2 h 45 min, e i
+giri hanno trovato casi d'angolo nuovi ogni volta (un ALTO in quasi ogni giro dal 4 al 16; il giro 17 è il primo pulito per tutti e due i revisori, con un MEDIO; i giri 18 e 19 puliti per tutti e due, con dei MEDI; il giro 20 di nuovo con un ALTO, portato dalla correzione del 19; il giro 21 pulito per tutti e due, con un MEDIO). Per la regola del progetto
 il codice è stato riletto da capo, e la revisione gstack e quella esterna sono chieste come rilettura da capo di ogni
 file. Perché la prima versione è stata così corta, per quanto lo vedo: la stima è
 stata fatta prima di G0, che ha dato il guscio a mano, i banchi e le prove rotte da copiare; l'interfaccia C del
