@@ -225,7 +225,7 @@ Registri che servirebbero nelle due parti dell'ISA v2, massimo sui semi (limiti 
 - **Piano B:** N 2. Nel caso prudente va come N 4 (64 core: 1,22 contro 1,19; lr10: non si distinguono); nel tetto del 64 core va meno (1,18 contro 1,41).
   Poi memorie piccole in BRAM.
 - **Provare la corsia su lr10 con O8 a circa 315 core** (con la corsia nella stessa FPGA ne restano 315 / 382 invece di 331 / 398, perché
-  prende 53.384 LUT: STIMATO, `../corsia-calendario/registri/RISULTATI.md` §1): sul Rocket a 6 core porta il VCPL da 3.889 a 1.831 (RIPORTATO;
+  prende 53.384 LUT: STIMATO, `../corsia-calendario/registri/RISULTATI.md` §1): sul Rocket a 6 core porta il VCPL da 3.889 a **1.851** (Lf 4, forma scelta, 0 riporti spezzati, RIPORTATO;
   quel 3.889 contiene lo stato morto, quindi su lr10 pulito il guadagno sarà minore). È la prova che dice se i core sopra 331 servono.
 - **Togliere lo stato morto** nel compilatore vero: è il primo lavoro da fare per lr10, prima di O8 (`../lr10-fnxir/RISULTATI-LR10.md` §6).
 

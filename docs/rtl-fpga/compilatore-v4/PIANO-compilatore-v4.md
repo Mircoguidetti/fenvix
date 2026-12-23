@@ -72,7 +72,7 @@ registri restano. Se D4 dice core di oggi, la prima parte è il suo compilatore 
 9. **Documento e programma** (`documento.py`): ISA v2, F FPGA, `Rn`, `scambi`. Scritto con `fase3/modello/modello_rif.scrivi_file`, che rifiuta un documento malformato ma non guarda i tempi: per quelli c'è il
    controllo a parte (P5), che gira a **ogni** compilazione.
 
-**Parametri, non numeri fissi:** F, NX, NY, N, L, R, Rn, P, semi. N = 4 è una scelta del coordinatore: Mirco può cambiarla.
+**Parametri, non numeri fissi:** F, NX, NY, N, L, R, Rn, semi. Il programma (P, 4.096 parole) è il limite dell'ISA v2 e resta una costante. N = 4 è una scelta del coordinatore: Mirco può cambiarla.
 
 ## 4. Prove della prima parte
 
@@ -93,6 +93,10 @@ i due passi stanno al più il 5 % sopra (fra i semi, con N 4, la FPGA più lenta
 seconda parte restano candidati tutti e due e decide il periodo.
 Il **banco diviso** da solo non si misura: a k 331, N 4, nessun core delle 8 FPGA supera un limite (al più 645 e 234 registri, `o8-memorie/risultati/lr10sm/`), quindi con la divisione in un passo non cambia il VCPL. Resta da vedere con i
 due passi.
+
+**Dove girano le prove** (regola del 23/12): su questa macchina, 4 core e 16 GB, non su GitHub. La più lunga è P8, 4.081 s e 11,57 GB (MISURATO); P7 sta sotto i 10 minuti; `prove.py` sotto il quarto d'ora. Gli strumenti
+(KaHyPar, il modello, i chip in FNX-IR) sono già qui e i chip grandi non sono nel repo: portarli altrove costerebbe più di quello che si guadagna. I pezzi indipendenti (FPGA, semi, circuiti) corrono già in parallelo. I risultati sono cicli,
+conteggi e passa / non passa: non dipendono dalla macchina. I tempi di compilazione sì, e valgono solo per questa.
 
 ## 5. La seconda parte (ferma fino a D4)
 1. **`XRCV` nel calendario:** un nodo per parola in un core che la legge, `SEND` verso gli altri lettori (`rete.py`, `entrate` di `scambio.py`). La cassetta sta sotto 256 posti.
