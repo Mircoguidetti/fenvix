@@ -82,7 +82,8 @@ def child(r, name):
         text.append(f"  genvar i; generate for (i = 0; i < 16; i = i + 1) begin : b if (i < ({n} & 15)) always @(posedge clk) g[i] <= d[i % 8]; else always @(posedge clk) g[i] <= d[0] ^ a; end endgenerate")
     else: text.append(f"  assign g = {{W{{a}}}} + d;")
     uses = [f"d + {n}", f"{{{n}, a}}", f"{n} ? d : 3", f"d > {m}", f"$signed(d) < {m}", f"{{2{{{n}}}}} ^ d", f"d * {m}", c, f"d[{n} & 7]"] + ([] if loops else [f"f(d, {n})"])
-    text += [f"  reg [W-1:0] q; reg [W:0] z;", f"  always @(posedge clk) begin q <= {r.choice(uses)}; z <= {r.choice(uses)}; end",
+    size = r.choice(["W-1", "W-1", f"({formula(r, names, 1)}) & 7", f"({formula(r, names, 1)}) ? 5 : 2"])   # a constant that has no name
+    text += [f"  reg [{size}:0] q; reg [W:0] z;", f"  always @(posedge clk) begin q <= {r.choice(uses)}; z <= {r.choice(uses)}; end",
              f"  assign y = {{{r.choice(uses[:1] + uses[2:5])}}} + g;", f"  assign v = q + (z << 4);" if r.random() < .8 else "  assign v = {q, z};"]
     return f"module {name} #({', '.join(header)}) (input clk, input a, input [7:0] d, output [40:0] y, output [40:0] v);\n" + "\n".join(text) + "\nendmodule\n", kinds
 
