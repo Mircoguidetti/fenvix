@@ -40,6 +40,7 @@ mandarli entro il 40 %, usarli dopo il 20 %, o i due cicli in volo della v4. Qua
 **Le parole:** *obiettivo* = lr10 tre volte più veloce che con Verilator, cioè 27,81 kHz (`PIANO-v4.md` §2). *VCPL* = cicli di clock che servono per calcolare un ciclo del chip. *A2* = modifica del compilatore che toglie scambi fra FPGA. *CL* = la parte
 nostra dentro la FPGA di AWS. *PCIM* = la via con cui una FPGA scrive da sola nella memoria dell'host. *`XSEND`* = istruzione che manda un valore a un'altra FPGA.
 *BRAM, LUT* = memorie e logica della FPGA. *Leggero, pesante* = caso migliore e peggiore del trasporto fra FPGA.
+*Due cicli in volo* = la FPGA comincia a calcolare il ciclo dopo del chip mentre i valori di quello prima viaggiano ancora fra le FPGA.
 *Clock* = la frequenza che il circuito regge davvero, ricavata dal margine sui tempi (WNS) della sintesi, fino ai 250 MHz chiesti.
 
 ## 2. Cosa ha verificato / cosa NON ha verificato
@@ -162,7 +163,7 @@ Le sintesi già approvate (5, circa 75 €) non sono perse: ALU, banco dei regis
 
 **Per lr10** (266-320 core per FPGA, programma e memoria nelle URAM) il core di oggi con il buffer nelle BRAM non ci sta: 2.128-2.560 su 2.016. B con il buffer piccolo e la v4 sì, ma
 strette: 1.285-1.528 e 1.418-1.688. Con la shell (`capacita/CAPACITA.md` §2) lo spazio sicuro è per **266 core**:
-le URAM libere sono circa 800 e ne servono 3 per core. A 320 core serve anche tenere le memorie solo in alcuni core (O8, già approvata da Mirco come D5 di `PIANO-v4.md`: 3-4 giorni in `n4-memoria/N4-MEMORIA.md` §5, uguali per tutte le strade e non contati in §4), e la v4 supera di 8 le 1.680 BRAM libere: se ne
+le URAM libere sono circa 800 e ne servono 3 per core. A 320 core serve anche tenere le memorie solo in alcuni core (O8, già approvata da Mirco come D5 di `PIANO-v4.md`: restano 2,5-3 giorni, STIMATI: i 3-4 di `n4-memoria/N4-MEMORIA.md` §5 meno la parte nel core, che nei due core c'è già come parametro; uguali per tutte le strade e non contati in §4), e la v4 supera di 8 le 1.680 BRAM libere: se ne
 recuperano 16 con la tabella della consegna da 2.048 posti. Le LUT a 320 core sarebbero circa 945.000 su 1.303.680, il 72 % (numeri di Yosys e di P10, buffer escluso; shell e pezzi nuovi della v4 non contati); con il banco della rete da 512, se serve,
 circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
 
@@ -205,14 +206,14 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
      quelle misurate per la stessa strada nello stesso caso. Se vince un ordine non misurato si misura anche quello e si ripete, finché vince un ordine misurato: R e margini sono i suoi.
    - **La strada la dice R,** con tutti e sei i casi: **da 0,95 in su v4, sotto B.** Se non danno tutti la stessa, **decide Mirco**; io consiglio quella che esce in più casi e, a pari numero, la v4.
    - **L'obiettivo lo dicono i tre casi a 80 core** (266 su lr10): vale il margine più basso dei tre per la strada scelta, e deve essere almeno 1.
-     I casi a 96 core (320 su lr10) valgono per l'obiettivo solo quando O8 è fatto, nel circuito e nel compilatore: oggi non lo è.
+     I casi a 96 core (320 su lr10) valgono per l'obiettivo solo quando O8 è finito: nel core c'è già come parametro, nel contratto e nel compilatore no.
    - Se la strada è la v4 e con un ciclo in volo non arriva, si guarda il margine con due cicli (il più basso dei tre casi, ognuno con l'ordine che lo dà più alto, scelto e misurato allo stesso modo). Se
      arriva, la v4 con un ciclo si fa lo stesso per prima, e i 14 giorni in più li **decide Mirco** dopo il passo 5. Se però B arriva già (il più basso dei suoi tre), **decide Mirco** subito.
    - Se non arriva nemmeno così, o se la strada è B e non arriva, **decide Mirco**: gli si porta il conto con le soluzioni (un registro sul percorso peggiore, un ordine migliore degli invii,
      la v4 con due cicli in volo anche se R diceva B).
-   - **Ogni volta che a 80 core la strada scelta non arriva con un ciclo in volo,** ma il più basso dei suoi tre casi a 96 sì, a Mirco si porta anche **O8 con 320 core**: 3-4 giorni (§5) invece di 14,
+   - **Ogni volta che a 80 core la strada scelta non arriva con un ciclo in volo,** ma il più basso dei suoi tre casi a 96 sì, a Mirco si porta anche **O8 con 320 core**: 2,5-3 giorni (§5) invece di 14,
      vale per B e per la v4. Glielo si porta subito, prima del passo 5, perché decide se quella sintesi è a 266 o a 320 core. Il margine a 96 letto adesso è un limite alto: con le memorie solo in
-     alcuni core VCPL può salire (`n4-memoria/N4-MEMORIA.md` §5, A1; quanto, non è misurato). Se Mirco dice sì, si cambia prima il compilatore (dentro i 3-4 giorni), si ricompilano i tre casi a
+     alcuni core VCPL può salire (`n4-memoria/N4-MEMORIA.md` §5, A1; quanto, non è misurato). O8 è già approvato: se Mirco dice di farlo adesso, si cambia prima il compilatore (dentro i 2,5-3 giorni), si ricompilano i tre casi a
      96 core e si rifà il conto, 0 €. Solo se arriva ancora si fa la sintesi a 320.
 
    La "Scelta" che il comando stampa applica le stesse regole a un caso solo: la decisione si prende su tutti e sei come scritto qui.
@@ -223,6 +224,8 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
 5. **Prima delle 30 sintesi** se ne fa una della strada scelta alla taglia di lr10, cioè **266 core** (320 solo con O8), dentro le 5 approvate; se sono finite, o se sono finiti i 75 €, serve un sì di Mirco
    (9-20 €). Il clock vero di lr10 è quello. La scelta non cambia più: si rifà solo il controllo dell'obiettivo, con lo stesso comando, il clock nuovo in tutti e due i posti e le crescite del
    passo 4, e si legge solo il margine della strada scelta, il più basso dei tre casi a 80 core (a 96 ricompilati con O8, se la sintesi è a 320).
+   **Se è sotto 1 non si va avanti con le 30:** con il clock nuovo valgono di nuovo le regole del passo 4 sull'obiettivo (due cicli in volo, B, O8, le altre soluzioni) e **decide Mirco**. Una seconda
+   sintesi, per esempio a 320 core con O8, prende un'altra delle 5 o un altro sì di Mirco (9-20 €).
 
 **Piano B, e quanto costa cambiare idea:**
 - **dalla v4 a B** dopo la sintesi: si perdono 3 giorni e una sintesi (9-20 €), due se si prova il registro; raccolta e consegna della v4 si riusano;
@@ -232,7 +235,7 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
 
 ## 7. Revisione
 Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `review` completa (`--all-specialists`) su conti e contratto 4.1, e un revisore esterno
-(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`76`.
+(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`79`.
 
 | Giro | `plan-ceo-review` | `review` conti e ISA 4.1 | Revisore esterno | Dopo |
 | --- | --- | --- | --- | --- |
@@ -252,3 +255,4 @@ Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `revie
 | 14 | 0 / 0 / 2 / 3 PULITO | 0 / 0 / 0 / 2 PULITO | 0 / 0 / 1 / 0 PULITO | §6 passo 4 riscritto più semplice: lo scambio di lr10 si misura sempre, senza soglie; detto cosa fare se i casi si dividono sull'obiettivo |
 | 15 | 0 / 0 / 1 / 3 PULITO | 0 / 0 / 0 / 2 PULITO | 0 / 0 / 1 / 1 PULITO | gli ordini si riscelgono dopo la misura; O8 con 320 core fra le soluzioni; un ordine doppio tolto |
 | 16 | 0 / 0 / 1 / 1 PULITO | 0 / 0 / 0 / 2 PULITO | 0 / 0 / 1 / 0 PULITO | passi di consegna di lr10 × 2,85 invece di 3,32 (erano a favore della v4; le tabelle non cambiano); O8 si riprova con il compilatore cambiato prima della sintesi |
+| 17 | 0 / 0 / 1 / 2 PULITO | 0 / 0 / 0 / 1 PULITO | 0 / 0 / 0 / 1 PULITO | passo 5: scritto cosa si fa se con il clock vero l'obiettivo non è raggiunto; O8 costa 2,5-3 giorni, non 3-4 |

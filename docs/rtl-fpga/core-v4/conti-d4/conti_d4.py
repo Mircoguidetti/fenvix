@@ -90,8 +90,8 @@ def misurato(f4, fb, vb, q, sb, pb, v4, distanza, s4, piu_b=S_LR10, piu_4=S_LR10
     p = Programma([vb, pb] + [sb + piu_b - S_LR10] * 5 + [v4] + [s4 + piu_4 - S_LR10] * 10, True)
     q, s4 = q / 100, s4 + piu_4 + DP + AGENDA
     tb, tc, t2 = b(p, TX_LR10[1] * fb, q, sb + piu_b) / fb, c(p, TX_LR10[1] * f4, distanza / 100, s=s4) / f4, c2(p, TX_LR10[1] * f4) / f4
-    r = tb / tc + 1e-9          # come in tronca: un R esatto non deve scendere per l'arrotondamento
-    mb, mc, m2 = (1e6 / x / OBIETTIVO for x in (tb, tc, t2))
+    r = tb / tc + 1e-9          # un R o un margine esatto non deve scendere per l'arrotondamento
+    mb, mc, m2 = (1e6 / x / OBIETTIVO + 1e-9 for x in (tb, tc, t2))
     if r < SOGLIA:
         scelta = 'B' if mb >= 1 else 'decide Mirco: R dice B, ma B non arriva all\'obiettivo'
         if mb < 1 <= m2:
