@@ -5,7 +5,7 @@ BEGIN { FS = ","; C = 621533 }
 FNR > 1 { n[$1]++; t[$1, n[$1]] = $3 }
 function med(v,   i, j, x, a, k) {
   k = n[v]
-  if (!k) { print "manca " v; fermo = 1; exit 1 }
+  if (k != (v ~ /^gus|ts0$/ ? 3 : 5)) { print "serie incompleta: " v " " k + 0 " corse"; fermo = 1; exit 1 }
   for (i = 1; i <= k; i++) a[i] = t[v, i] + 0
   for (i = 2; i <= k; i++) { x = a[i]; for (j = i - 1; j > 0 && a[j] > x; j--) a[j + 1] = a[j]; a[j + 1] = x }
   return k % 2 ? a[(k + 1) / 2] : (a[k / 2] + a[k / 2 + 1]) / 2

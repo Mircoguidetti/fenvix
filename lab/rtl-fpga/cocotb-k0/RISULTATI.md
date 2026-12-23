@@ -10,8 +10,8 @@ modificato. File del ramo usati al commit 7e39d9e0.
    e sul chip dietro il guscio: 621.533 cicli, testo `"ok\n"`, impronta `68aff4b0567ced7e`, e tutti i bit delle 6 uscite
    uguali a ogni ciclo. I gusci rotti vengono presi. Il piano B (30-45 h) non serve per quello che K0 prova.
 2. **Quanto costa? Circa 36 µs per ciclo (MISURATO)** con un banco piccolo che tocca il chip a ogni ciclo: 36,6 e 36,3 µs
-   di media in due serie. Le singole corse però vanno da 26 a 49 µs, perché la macchina non era costante: si legge "circa
-   36", non "36,3".
+   di media in due serie. Le singole corse però vanno da 26 a 49 µs, e due revisori hanno avuto 31,8 e 30,2 µs di media a
+   macchina condivisa: si legge "circa 36", non "36,3".
 
 ## Cosa ha verificato / cosa NON ha verificato
 
@@ -20,7 +20,7 @@ modificato. File del ramo usati al commit 7e39d9e0.
 - **STIMATO:** la riga su lr10. Il costo è misurato su questa macchina e su un banco piccolo.
 - **NON verificato:** uscite che dipendono da ingressi dello stesso ciclo e uscite del chip oltre le 6 del guscio (G3); il
   guscio generato (K1); valori X; più clock; altri simulatori; FPGA; banchi cocotb di altri, che possono costare di più.
-- **Causa non dimostrata:** perché cocotb costa di più davanti al guscio che davanti al chip.
+- **Meccanismo non dimostrato:** perché cocotb costa di più quando nello stesso processo gira il nostro modello software.
 
 ## Prove (MISURATO, `risultati/prove.txt`)
 
@@ -62,15 +62,16 @@ Media di ogni serie; nell'ultima colonna minimo e massimo delle singole ripetizi
 - **"Solo clock" è un tetto:** qui si toglie solo l'avvio, quindi dentro c'è anche Verilator che simula il chip fermo in
   reset, circa 0,7 µs (MISURATO dai due revisori).
 - **Le corse sono sparse.** `rtl-banco` va da 17,2 a 31,6 s. Il piano dice di rifare la serie una volta se lo scarto passa
-  il 15%: fatto, resta sparsa. Le due medie quasi uguali (36,6 e 36,3) non vogliono dire precisione all'1%: un revisore ha
-  rifatto 5 corse e ha avuto 31,8 µs di media, a macchina condivisa. La causa della variazione non l'ho trovata.
+  il 15%: fatto, resta sparsa. Le due medie quasi uguali (36,6 e 36,3) non vogliono dire precisione all'1%: i due revisori
+  esterni hanno avuto 31,8 (5 corse) e 30,2 µs (3 corse). La causa della variazione non l'ho trovata.
 - **Con la variabile a 0 costa 2-3 volte tanto.** È il modo di serie di cocotb sui simulatori diversi da Verilator, GHDL e
   NVC. Misurato solo in Verilator: quanto costi su quelli non lo dice.
-- **Davanti al guscio** la stessa differenza è 46,6 e 56,3 µs, cioè 11,5 e 23,3 in più. Il tempo del motore è già tolto
-  (è anche in `gus-base`). Il di più non è spiegato: la causa non è dimostrata. Un revisore ha cronometrato il motore da
-  dentro e ne viene in media circa il 10%, con il segno che cambia. Con il solo clock la differenza non si distingue dal
-  rumore. Sulla FPGA il modello software non c'è, quindi il numero da usare resta quello sul chip in Verilator.
-- I due orologi (dentro il test e fuori) tornano entro l'1%. I conti rifatti in awk con le mediane danno 38,2 e 34,2 µs.
+- **Davanti al guscio** la stessa differenza è 46,6 e 56,3 µs. Confrontata con il chip nelle stesse 3 ripetizioni (35,0 e
+  33,0 µs) fa 11,5 e 23,3 µs in più. Il tempo del motore è già tolto (è anche in `gus-base`). Prova del revisore esterno del
+  giro 2 (3 ripetizioni): con una libreria finta che ridà le uscite registrate al posto del modello software, il di più
+  scende in media da 25 a 4 µs. Quindi viene quasi tutto dal modello software nello stesso processo, che sulla FPGA non c'è:
+  il numero da usare resta quello sul chip in Verilator. Il meccanismo non è dimostrato.
+- I due orologi (dentro il test e fuori) tornano entro l'1% sulle medie, entro il 4% sulle singole corse. I conti rifatti in awk con le mediane danno 38,2 e 34,2 µs.
 - **Non si confronta con i 9-12,6 µs di UVM** (`g0-u0/RISULTATI.md`): altra CPU.
 
 ## Che cosa vuol dire per lr10 (STIMATO)
@@ -80,7 +81,7 @@ Formula di `testbench-clienti/velocita.py`, viaggio host-FPGA 0 / 2 / 10 µs, co
 | Banco | Velocità |
 | --- | --- |
 | nessun banco (traguardo) | 3,00 |
-| cocotb dorme, solo clock (al massimo 4 µs) | 2,80 / 2,66 / 2,24 |
+| cocotb dorme, solo clock (circa 4 µs, chip in reset compreso) | 2,80 / 2,66 / 2,24 |
 | un risveglio per ciclo (28-30 µs) | 2,10 / 2,04 / 1,82 |
 | **banco normale a ogni ciclo (36 µs)** | **1,99 / 1,94 / 1,75** |
 | banco normale, variabile a 0 (83-101 µs) | 1,52-1,60 / 1,50-1,58 / 1,42-1,48 |
@@ -90,7 +91,7 @@ usava 20, 114 e 200 µs: il nostro banco piccolo cade fra i primi due. I 114 µs
 1.x, simulazione del core compresa: non è smentito, è un altro banco.
 
 **Come si torna verso il 3:** lasciare correre il motore quando il test dorme (il comando "corri N cicli", C6 del piano). Un
-test che dorme costa al massimo 4 µs per ciclo invece di 36, quasi tutti per il clock che dà cocotb. Se con quel comando si
+test che dorme costa circa 4 µs per ciclo invece di 36, quasi tutti per il clock che dà cocotb. Se con quel comando si
 può fare a meno anche di quello è da provare in C6.
 
 ## File
@@ -109,7 +110,9 @@ domanda. Rapporti in `docs/rtl-fpga/cocotb-k0/gstack/`.
 | Giro | gstack (critici/alti/medi/bassi) | Revisore esterno | Esito |
 | --- | --- | --- | --- |
 | 1 | 0 / 0 / 0 / 4 | 0 / 0 / 2 / 3 | puliti tutti e due, numero principale confermato. Corretti tutti: "solo clock" è un tetto, spiegazione del costo davanti al guscio, P3 e P9 più strette, medie fatte per ripetizione, serie incomplete rifiutate |
+| 2 (revisori nuovi) | 0 / 0 / 0 / 5 | 0 / 0 / 0 / 7 | **puliti tutti e due.** Corretti tutti i bassi (testo, e `analisi.awk` che accettava una serie incompleta) e rifatte le prove da zero. Chiuso qui, per la regola del 22/12: restavano solo bassi |
 
 ## Che cosa resta
 
-K1 (guscio generato) aspetta la chiusura di G1-G2; K2 aspetta G3. K0 non cambia queste attese.
+K1 (guscio generato) aspetta G1-G4 secondo il piano (r. 143); partire dopo il solo G1-G2 chiede un controllo nuovo. K2
+aspetta G3. K0 non cambia queste attese.

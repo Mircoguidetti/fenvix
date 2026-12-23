@@ -17,6 +17,6 @@ P9: OK; gus senza +FNXM: SimFailure Simulator shut down prematurely
 P9: OK; rtl senza +FNXM: passato
 P9: OK; gus-base senza +FNXM: si ferma
 P9: OK; rtl-base senza +FNXM: passato
-P10: OK; rtl conta_clock: passato; {'interno': 9.374304588000086, 'clock': 'gpi', 'fronti': 621533}
+P10: OK; rtl conta_clock: passato; {'interno': 9.080146352000156, 'clock': 'gpi', 'fronti': 621533}
 registra: OK; rtl registra: passato; cicli 621533, accessi 153693, scritture 11075, testo 'ok\n', fine 3331305460, impronta '68aff4b0567ced7e'
 TUTTE LE PROVE TORNANO
