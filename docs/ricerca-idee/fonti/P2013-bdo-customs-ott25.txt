@@ -1,7 +1,0 @@
-URL: https://www.bdo.it/getattachment/79e62830-32ba-43e3-8118-c642c46536e9/CustomsExciseDutiesNews_ottobre2025.pdf
-Scaricata: 2026-12-13 22:37 UTC
-HTTP: 403 text/html 
----
-Azure WAF
-An unexpected error occured.
-20261213T223727Z-17c8fbfff84p94m8hC1DM1vf280000000yg00000000069s4

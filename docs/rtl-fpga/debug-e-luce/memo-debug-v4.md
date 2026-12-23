@@ -43,9 +43,9 @@ dipendere dai ritardi di DRAM e I/O dell'host. A 200 Hz (software con forme d'on
 restano sintesi delle asserzioni e dei printf, che citano DESSERT. Fotografia dello stato con replay: non compare
 (`grep -ri "snapshot|replay|scan chain"`). Non ho verificato il codice sorgente, solo i documenti.
 
-**VeriFire è già nel nostro piano** (`PIANO-v3.md` riga 49, `MAPPA-REPO.md` riga 512) come concorrente. Metodo: chip
+**VeriFire è già nel nostro piano** (`PIANO-v3.md` riga 49, `MAPPA-REPO.md` sezione 6.3) come concorrente. Metodo: chip
 messo direttamente sulla FPGA, quindi una costruzione (30 min su F2, DICHIARATO) a ogni modifica. Regola del progetto:
-un concorrente che vende lo stesso servizio è un buon segno (`MAPPA-REPO.md` riga 454), non un motivo per fermarsi.
+un concorrente che vende lo stesso servizio è un buon segno (`MAPPA-REPO.md` sezione 6.2), non un motivo per fermarsi.
 
 ## 2. Premesse (fase 3)
 

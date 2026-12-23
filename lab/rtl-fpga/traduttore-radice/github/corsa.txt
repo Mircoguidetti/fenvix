@@ -1,3 +1,4 @@
-# elenco modo   oppure   a-caso modo QUANTI SEME
-a-caso radice 4000 100000
+# elenco modo   oppure   a-caso modo QUANTI SEME   oppure   casi modo GRUPPO
+casi radice tutti
+a-caso radice 4000 500000
 ../raccolte/esiti/prova-piccola-oggi.tsv radice

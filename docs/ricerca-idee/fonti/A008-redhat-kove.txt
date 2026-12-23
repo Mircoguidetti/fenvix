@@ -1,9 +1,0 @@
-URL: https://developers.redhat.com/articles/2026/07/23/optimize-openshift-workloads-software-defined-memory
-Scaricata: 2026-12-13 19:07 UTC
-HTTP: 403 text/html 
----
-Access Denied
-Access Denied
-You don't have permission to access "http://developers.redhat.com/articles/2026/07/23/optimize-openshift-workloads-software-defined-memory" on this server.
-Reference #18.d0263e17.1797188833.b7e4732d
-https://errors.edgesuite.net/18.d0263e17.1797188833.b7e4732d

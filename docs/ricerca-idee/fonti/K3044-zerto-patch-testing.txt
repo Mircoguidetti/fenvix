@@ -1,4 +1,0 @@
-URL: https://zerto.com/solutions/use-cases/security-and-compliance/patch-testing/
-Scaricata: 2026-12-13 20:10 UTC
-HTTP: 000 text/html; charset=UTF-8 curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)
----

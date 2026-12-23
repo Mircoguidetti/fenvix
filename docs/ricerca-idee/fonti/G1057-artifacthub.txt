@@ -1,5 +1,0 @@
-URL: https://artifacthub.io/packages/helm/scaleops/scaleops
-Scaricata: 2026-12-13 19:19 UTC
-HTTP: 200 text/html; charset=utf-8 
----
-Artifact Hub

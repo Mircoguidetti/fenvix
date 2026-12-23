@@ -1,6 +1,0 @@
-URL: https://proxy.golang.org/github.com/intel/memtierd/@v/list
-Scaricata: 2026-12-13 21:08 UTC
-HTTP: 200 text/plain; charset=UTF-8 
----
-v0.1.0
-v0.1.1

@@ -1,0 +1,179 @@
+#!/bin/bash
+# Sintesi di prova del core v4 su una m7i.4xlarge (fatto da fai_aws.py da fase3/aws/lancia.sh: non si cambia a mano). Da eseguire in AWS CloudShell
+# (us-east-1) da Mirco, con i suoi permessi. Piano: docs/rtl-fpga/core-v4/PIANO-sintesi-v4.md.
+# Uso:  export FNX_SHA=<commit> FNX_EMAIL=<email per il budget, facoltativa>
+#       curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA/lab/rtl-fpga/core-v4-shell/aws/lancia.sh | bash
+# Cosa fa: scarica i file della corsa al commit, legge i tempi da tetto.sh, prepara uno user-data piccolo (i due freni,
+# poi scarica sulla_macchina.sh al commit e ne controlla lo sha256; gli altri file li controlla sulla_macchina.sh con
+# le impronte scritte qui), crea (se manca) un budget di 10 $/mese, accende una m7i.4xlarge con l'immagine FPGA
+# Developer 1.19.5 (Vivado 2025.2) e disco gp3 da 200 GB, che si cancella da sola allo spegnimento, mette un allarme
+# CloudWatch che la termina da fuori circa TETTO_MIN dopo l'accensione, aspetta che la corsa parta (max AVVIO_MIN):
+# se non parte, la termina. Alla fine stampa da quando e fino a quando lanciare raccogli.sh.
+# Crea solo: la macchina, il suo disco, l'allarme fnx-v4-<macchina> (raccogli.sh lo cancella) e, se manca, il ruolo
+# di servizio AWSServiceRoleForCloudWatchEvents che AWS chiede per le azioni EC2 degli allarmi (gratis).
+# Non crea chiavi, utenti, porte aperte, bucket o immagini FPGA.
+set -euo pipefail
+export AWS_DEFAULT_REGION=us-east-1 AWS_REGION=us-east-1 AWS_PAGER=""   # CloudShell imposta AWS_REGION, che vince su AWS_DEFAULT_REGION
+AMI=ami-00a9175da40155cbe      # FPGA Developer AMI 1.19.5, Rocky 8.10, Vivado 2025.2 (la stessa della prova licenza del 19/12)
+TIPO=m7i.4xlarge; ETI=fnx-prova; VAL=core-v4-sintesi; DISCO_GB=200
+: "${FNX_SHA:?manca FNX_SHA (export FNX_SHA=<commit>)}"
+URL=https://raw.githubusercontent.com/Mircoguidetti/fenvix/$FNX_SHA
+P=lab/rtl-fpga/core-v4-shell
+W=${FNX_CARTELLA:-$HOME}/fnx-v4-$(date -u +%Y%m%d-%H%M%S); mkdir -p $W/carico; cd $W
+echo "== 1. file della corsa al commit $FNX_SHA"
+# file che la macchina scarica e controlla (percorsi dalla radice del repo); sulla_macchina.sh lo controlla lo user-data
+FILE="$P/aws/tetto.sh
+  $P/aws/rapporti.tcl
+  lab/rtl-fpga/fase3/f2/fnx_cl_f2.sv
+  lab/rtl-fpga/fase3/f2/fnx_cl_f2_defines.vh
+  lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v
+  lab/rtl-fpga/fase3/rtl/fnx_nodo.sv
+  lab/rtl-fpga/core-v4/rtl/fnx4_alu.sv
+  lab/rtl-fpga/core-v4/rtl/fnx4_core.sv
+  lab/rtl-fpga/core-v4/rtl/fnx4_passo.sv
+  lab/rtl-fpga/core-v4/rtl/fnx4_raccolta.sv
+  lab/rtl-fpga/core-v4/rtl/fnx4_consegna.sv
+  lab/rtl-fpga/core-v4/rtl/fnx4_macchina.sv
+  $P/rtl/fnx4_anello.sv
+  $P/rtl/fnx4_per_cl.sv
+  lab/rtl-fpga/fase3/rtl/fnx_cl.sv"
+for f in $FILE $P/aws/sulla_macchina.sh; do
+  # FNX_LOCALE=<radice del repo>: copia locale, solo per le prove su questa macchina (test_aws_finto.sh, test_macchina.sh)
+  if [ -n "${FNX_LOCALE:-}" ]; then cp "$FNX_LOCALE/$f" carico/; else curl -fsSL "$URL/$f" -o carico/$(basename $f); fi
+done
+for v in TETTO_MIN AVVIO_MIN PRESTO_MIN LIMITE_MIN; do
+  grep -qE "^$v=[0-9]+$" carico/tetto.sh || { echo "ERRORE: tetto.sh illeggibile ($v)"; exit 1; }
+done
+. carico/tetto.sh
+# allarme: TETTO_MIN/5 periodi da 300 s; CloudWatch vuole periodi x durata <= 1 giorno
+[ $((TETTO_MIN % 5)) = 0 ] && [ $((TETTO_MIN / 5 * 300)) -le 86400 ] || { echo "ERRORE: tetto di $TETTO_MIN min oltre il limite dell'allarme (1440 min, multiplo di 5)"; exit 1; }
+echo "tetto $TETTO_MIN min dall'avvio, avvio al più $AVVIO_MIN min"
+echo "== 1b. user-data"
+IMPRONTE=$(for f in $FILE; do printf '%s %s;' "$(sha256sum carico/$(basename $f) | cut -c1-64)" $f; done)
+H=$(sha256sum carico/sulla_macchina.sh | cut -c1-64)
+cat > user-data.sh <<EOF
+#!/bin/bash
+# Sintesi del core v4: user-data di lancia.sh (root). Prima i due freni, poi sulla_macchina.sh al commit, se lo sha256 torna.
+export TETTO_MIN=$TETTO_MIN FNX_SHA=$FNX_SHA FNX_T0=\$(date +%s)
+export FNX_IMPRONTE="$IMPRONTE"
+shutdown -h +\$TETTO_MIN "core-v4-sintesi: tetto"
+nohup bash -c "sleep \${FNX_FRENO_S:-\$((TETTO_MIN*60))}; poweroff -f" >/dev/null 2>&1 &
+D=\${FNX_DIR:-/root/fnx}; mkdir -p \$D; cd \$D
+CON=\${FNX_CON:-/dev/ttyS0}; [ -w \$CON ] || CON=/dev/console
+if [ -n "\${FNX_SORGENTE:-}" ]; then cp "\$FNX_SORGENTE/$P/aws/sulla_macchina.sh" sulla_macchina.sh
+else timeout -k 5 300 curl -fsSL --retry 5 -m 60 $URL/$P/aws/sulla_macchina.sh -o sulla_macchina.sh; fi
+[ "\$(sha256sum sulla_macchina.sh 2>/dev/null | cut -c1-64)" = $H ] && exec bash sulla_macchina.sh
+{ echo "FNX|INIZIO|\$(date -u +%FT%TZ)|user-data"; echo "FNX|ERRORE|sulla_macchina.sh mancante o diverso dal commit"
+  echo "FNX|FINE|0min|file|righe=3|errori=1"; } >> \$CON
+EOF
+B=$(wc -c < user-data.sh); echo "user-data: $B byte"; [ "$B" -lt 16000 ] || { echo "ERRORE: user-data oltre 16 KB"; exit 1; }
+[ "${FNX_SOLO_USERDATA:-0}" = 1 ] && { echo "solo user-data: $W/user-data.sh"; exit 0; }
+echo "== 2. account e immagine"
+aws sts get-caller-identity --query Account --output text
+IFS=$'\t' read -r NOME RADICE <<<"$(aws ec2 describe-images --image-ids $AMI --query 'Images[0].[Name,RootDeviceName]' --output text)"
+GB=$(aws ec2 describe-images --image-ids $AMI --query "Images[0].BlockDeviceMappings[?DeviceName=='$RADICE'].Ebs.VolumeSize | [0]" --output text)
+case "$GB" in ''|*[!0-9]*) echo "ERRORE: dimensione del disco non letta ($GB)"; exit 1;; esac
+echo "immagine: $NOME  disco dell'immagine: $RADICE $GB GB, portato a $DISCO_GB GB"
+case "$NOME" in *FPGA*Developer*|*FPGA*Dev*|*fpga*dev*) ;; *) echo "ERRORE: immagine inattesa"; exit 1;; esac
+[ "$GB" -le $DISCO_GB ] || { echo "ERRORE: il disco dell'immagine ($GB GB) è più grande dei $DISCO_GB GB del conto del costo"; exit 1; }
+ATTIVE=$(aws ec2 describe-instances --filters Name=tag:$ETI,Values=$VAL Name=instance-state-name,Values=pending,running,stopping,stopped \
+  --query 'length(Reservations[].Instances[])' --output text)
+[ "$ATTIVE" = 0 ] || { echo "ERRORE: c'è già una macchina della corsa ($ATTIVE): prima raccogli.sh"; exit 1; }
+VPC=$(aws ec2 describe-vpcs --filters Name=isDefault,Values=true --query 'Vpcs[0].VpcId' --output text)
+[ "$VPC" != None ] || { echo "ERRORE: nessuna VPC predefinita (si crea con 'aws ec2 create-default-vpc', gratis: chiedere prima)"; exit 1; }
+# zone che offrono la m7i.4xlarge e la sottorete predefinita di ognuna: se una zona non ha posto, si prova la seguente
+ZONE=$(aws ec2 describe-instance-type-offerings --location-type availability-zone --filters Name=instance-type,Values=$TIPO \
+  --query 'InstanceTypeOfferings[].Location' --output text)
+[ -n "$ZONE" ] && [ "$ZONE" != None ] || { echo "ERRORE: nessuna zona di us-east-1 offre la $TIPO"; exit 1; }
+echo "zone con la $TIPO: $ZONE"
+# l'allarme che termina la macchina da fuori chiede il ruolo di servizio di CloudWatch Events (guida CloudWatch,
+# "Stop, terminate, reboot, or recover an EC2 instance"): se manca si crea ora, prima di spendere
+if aws iam get-role --role-name AWSServiceRoleForCloudWatchEvents >/dev/null 2>&1; then echo "ruolo per l'allarme: c'è"
+elif OUT=$(aws iam create-service-linked-role --aws-service-name events.amazonaws.com 2>&1); then
+  echo "ruolo per l'allarme: creato (AWSServiceRoleForCloudWatchEvents, gratis)"
+elif grep -q 'has been taken' <<<"$OUT"; then echo "ruolo per l'allarme: c'è (già creato)"
+else echo "ERRORE: ruolo per l'allarme non creato ($OUT): senza il freno esterno non accendo"; exit 1; fi
+echo "== 3. budget (facoltativo)"
+if [ -n "${FNX_EMAIL:-}" ]; then
+  ACC=$(aws sts get-caller-identity --query Account --output text)
+  if aws budgets describe-budget --account-id $ACC --budget-name fnx-10usd-mese >/dev/null 2>&1; then echo "budget già presente"
+  else
+    aws budgets create-budget --account-id $ACC \
+      --budget '{"BudgetName":"fnx-10usd-mese","BudgetLimit":{"Amount":"10","Unit":"USD"},"TimeUnit":"MONTHLY","BudgetType":"COST"}' \
+      --notifications-with-subscribers "[{\"Notification\":{\"NotificationType\":\"ACTUAL\",\"ComparisonOperator\":\"GREATER_THAN\",\"Threshold\":80,\"ThresholdType\":\"PERCENTAGE\"},\"Subscribers\":[{\"SubscriptionType\":\"EMAIL\",\"Address\":\"$FNX_EMAIL\"}]},{\"Notification\":{\"NotificationType\":\"ACTUAL\",\"ComparisonOperator\":\"GREATER_THAN\",\"Threshold\":100,\"ThresholdType\":\"PERCENTAGE\"},\"Subscribers\":[{\"SubscriptionType\":\"EMAIL\",\"Address\":\"$FNX_EMAIL\"}]}]" \
+      && echo "budget creato: 10 \$/mese, avviso all'80% e al 100%" || echo "ATTENZIONE: budget NON creato (la corsa va avanti: il freno vero è il tetto di $TETTO_MIN min)"
+  fi
+else echo "FNX_EMAIL vuota: budget non creato"; fi
+args() { # $1 = sottorete
+  ARGS=(--image-id $AMI --instance-type $TIPO --count 1 --user-data file://user-data.sh --subnet-id $1
+    --instance-initiated-shutdown-behavior terminate
+    --block-device-mappings "[{\"DeviceName\":\"$RADICE\",\"Ebs\":{\"DeleteOnTermination\":true,\"VolumeType\":\"gp3\",\"VolumeSize\":$DISCO_GB}}]"
+    --tag-specifications "ResourceType=instance,Tags=[{Key=$ETI,Value=$VAL},{Key=Name,Value=fnx-core-v4-sintesi}]"
+                         "ResourceType=volume,Tags=[{Key=$ETI,Value=$VAL}]"); }
+echo "== 4. prova a secco (non spende) e accensione, zona per zona"
+ID=""
+for Z in $ZONE; do
+  SUB=$(aws ec2 describe-subnets --filters Name=vpc-id,Values=$VPC Name=default-for-az,Values=true Name=availability-zone,Values=$Z \
+    --query 'Subnets[0].SubnetId' --output text)
+  [ -n "$SUB" ] && [ "$SUB" != None ] || { echo "  $Z: nessuna sottorete predefinita, salto"; continue; }
+  args $SUB
+  if OUT=$(aws ec2 run-instances "${ARGS[@]}" --dry-run 2>&1); then :; fi
+  case "$OUT" in *DryRunOperation*) ;; *OptInRequired*) echo "ERRORE: manca l'abbonamento Marketplace all'immagine"; exit 1;;
+    *) echo "ERRORE (prova a secco, $Z): $OUT"; exit 1;; esac
+  E=$(mktemp)
+  if OUT=$(aws ec2 run-instances "${ARGS[@]}" --query 'Instances[0].InstanceId' --output text 2>$E); then rm -f $E
+    [[ "$OUT" =~ ^i-[0-9a-zA-Z]+$ ]] || { echo "ERRORE: AWS ha acceso una macchina ma il suo nome non si legge ('$OUT'): cercala in EC2 > Istanze con l'etichetta fnx-prova=core-v4-sintesi e terminala"; exit 1; }
+    ID=$OUT; echo "  $Z: accesa"; break; fi
+  OUT="$OUT $(cat $E)"; rm -f $E
+  case "$OUT" in *InsufficientInstanceCapacity*|*Unsupported*) echo "  $Z: nessun posto ($OUT), provo la zona seguente";;
+    *VcpuLimitExceeded*) echo "ERRORE: quota delle macchine Standard insufficiente (servono 16 vCPU: c'è un'altra macchina Standard accesa?)"; exit 1;;
+    *) echo "ERRORE: $OUT"; exit 1;; esac
+done
+[ -n "$ID" ] || { echo "ERRORE: nessuna zona ha posto per la $TIPO adesso: riprova più tardi (non si è speso niente)"; exit 1; }
+echo "$ID" > $W/istanza.txt; echo "macchina: $ID  (cartella $W)"
+# freno esterno: CPUUtilization (misurata da AWS fuori dalla macchina, ogni 5 min) >= 0 per TETTO_MIN/5 punti di
+# fila: l'allarme scatta circa TETTO_MIN dopo l'accensione anche se la macchina è bloccata, e la termina. Punti
+# mancanti = non scatta (con "breaching" scatterebbe subito, perché prima dell'accensione non ci sono punti).
+if aws cloudwatch put-metric-alarm --alarm-name fnx-v4-$ID --namespace AWS/EC2 --metric-name CPUUtilization \
+     --dimensions Name=InstanceId,Value=$ID --statistic Maximum --period 300 --evaluation-periods $((TETTO_MIN/5)) \
+     --datapoints-to-alarm $((TETTO_MIN/5)) --threshold 0 --comparison-operator GreaterThanOrEqualToThreshold \
+     --treat-missing-data notBreaching --alarm-actions arn:aws:automate:us-east-1:ec2:terminate \
+   && [ "$(aws cloudwatch describe-alarms --alarm-names fnx-v4-$ID --query 'length(MetricAlarms)' --output text)" = 1 ]; then
+  echo "allarme fnx-v4-$ID: termina la macchina circa $TETTO_MIN min dopo l'accensione"
+else
+  echo "ERRORE: allarme non creato: termino la macchina (senza il freno esterno non si parte)"
+  aws ec2 terminate-instances --instance-ids $ID --query 'TerminatingInstances[0].CurrentState.Name' --output text \
+    || echo "ERRORE: terminazione NON riuscita: lancia raccogli.sh o console EC2 > $ID > Terminate"
+  exit 1
+fi
+# le ore per raccogli.sh, contate dall'accensione come l'allarme (UTC e ora italiana)
+LT=$(aws ec2 describe-instances --instance-ids $ID --query 'Reservations[0].Instances[0].LaunchTime' --output text 2>/dev/null || true)
+T_L=$(date -u -d "$LT" +%s 2>/dev/null || date -u +%s)
+ora() { echo "$(date -u -d @$((T_L + $1*60)) '+%d/%m %H:%M') UTC ($(TZ=Europe/Rome date -d @$((T_L + $1*60)) '+%H:%M') in Italia)"; }
+echo "== 5. attendo FNX|INIZIO sulla console (max $AVVIO_MIN min)"
+for i in $(seq 1 $((AVVIO_MIN*2))); do
+  sleep ${FNX_ATTESA_S:-30}
+  C=$(aws ec2 get-console-output --instance-id $ID --latest --output text --query Output 2>/dev/null || true)
+  if grep -qF 'FNX|INIZIO|' <<<"$C"; then
+    if grep -qF 'FNX|FINE|' <<<"$C"; then echo "ERRORE: la corsa si è fermata subito:"; grep -a 'FNX|' <<<"$C" | sed 's/^.*FNX|/FNX|/'
+      echo "Lancia raccogli.sh adesso (termina la macchina)."; exit 1; fi
+    echo "CORSA PARTITA dopo $((i/2)) min."
+    echo "Se va tutto bene la corsa finisce dalle $(ora $PRESTO_MIN) in poi: lancia raccogli.sh (stesso FNX_SHA, con export) da quell'ora."
+    echo "Se qualcosa si ferma presto (la sintesi che non legge il codice) la corsa finisce prima e la macchina resta accesa"
+    echo "senza lavoro (0,94 euro l'ora): per non pagarle, lancia raccogli.sh anche fra circa 2 ore ($(ora 120)); se la corsa"
+    echo "non è finita non tocca niente."
+    echo "Ora limite: $(ora $LIMITE_MIN). Se raccogli.sh dice 'non ancora finita', rilancialo dopo un'ora o due; dall'ora limite"
+    echo "rilancialo appena finisce, fino a $(ora $((TETTO_MIN + AVVIO_MIN))): dopo la macchina si cancella da sola e le righe si perdono."
+    exit 0; fi
+  echo "  ... $((i*30/60)) min"
+done
+echo "ERRORE: la corsa non è partita in $AVVIO_MIN min: termino la macchina"
+aws ec2 get-console-output --instance-id $ID --latest --output text --query Output > $W/console.txt 2>&1 || true
+# qui lo user-data non è partito: sulla macchina non ci sono freni, l'allarme si toglie solo a terminazione confermata
+if aws ec2 terminate-instances --instance-ids $ID --query 'TerminatingInstances[0].CurrentState.Name' --output text \
+   && aws ec2 wait instance-terminated --instance-ids $ID \
+   && [ "$(aws ec2 describe-instances --instance-ids $ID --query 'Reservations[0].Instances[0].State.Name' --output text)" = terminated ]; then
+  echo "terminata"
+  aws cloudwatch delete-alarms --alarm-names fnx-v4-$ID || echo "ATTENZIONE: allarme fnx-v4-$ID non cancellato: lo cancella raccogli.sh"
+else echo "ERRORE: terminazione NON riuscita: l'allarme fnx-v4-$ID resta e la termina dopo circa $TETTO_MIN min; lancia raccogli.sh (la termina) o console EC2 > $ID > Terminate"; fi
+echo "console salvata in $W/console.txt"; exit 1

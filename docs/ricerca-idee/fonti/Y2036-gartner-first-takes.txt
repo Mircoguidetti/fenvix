@@ -1,9 +1,0 @@
-URL: https://www.gartner.com/en/documents/8351117
-Scaricata: 2026-12-14 14:15 UTC
-HTTP: 403 text/html; charset=UTF-8 
----
-Just a moment... | Gartner
-Gartner.com
-To ensure a secure connection and verify you're human, please complete the validation process, if prompted.
-Ray ID:
-a69dd1a37876c5c5

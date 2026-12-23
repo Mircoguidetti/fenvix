@@ -1,0 +1,6 @@
+Verilator 5.054 2026-11-01 rev v5.054
+Python 3.13.18
+cocotb==2.0.1
+find_libpython==0.5.1
+924658ef9f2808830ca0c0b5378d15547c93b2cc52e7508752c1250b1c0f08d0  gen1/picorv32.fnxm
+1972ca4860bb529500b3ee6a0c8517ddbae7ea5753145aecf30a32b5f29d9561  gen2/picorv32.fnxm

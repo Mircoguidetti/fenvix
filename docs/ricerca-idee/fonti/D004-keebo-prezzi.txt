@@ -1,7 +1,0 @@
-URL: https://keebo.ai/pricing/
-Scaricata: 2026-12-13 19:06 UTC
-HTTP: 403 text/html 
----
-403 Forbidden
-403 Forbidden
-nginx

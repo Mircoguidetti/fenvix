@@ -1,0 +1,214 @@
+"""I comandi AWS della sintesi di prova del core v4, come copie di quelli di P10 (`fase3/aws`, che non si toccano).
+
+Ogni cambio è scritto qui sotto: (testo di P10, testo nuovo, quante volte c'è). Se il testo di P10 cambia, il programma si ferma
+e lo dice. I file fatti stanno nel repository, perché la macchina li scarica da lì.
+
+Uso: python3 fai_aws.py              riscrive i file
+     python3 fai_aws.py --controlla  rc 1 se quelli nel repository non sono questi
+"""
+import os
+import re
+import sys
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+RADICE = os.path.normpath(os.path.join(QUI, '..', '..', '..', '..'))
+P10 = os.path.join(QUI, '..', '..', 'fase3', 'aws')
+MIO = 'lab/rtl-fpga/core-v4-shell'
+SV = [x.strip() for x in open(os.path.join(QUI, '..', 'sorgenti.txt')) if x.strip() and x[0] != '#']
+F2 = ['lab/rtl-fpga/fase3/f2/fnx_cl_f2.sv', 'lab/rtl-fpga/fase3/f2/fnx_cl_f2_defines.vh']
+FILE = [f'{MIO}/aws/tetto.sh', f'{MIO}/aws/rapporti.tcl', *F2, *SV]      # quello che la macchina scarica e controlla
+DESIGN = sorted(os.path.basename(x) for x in F2 + SV)                    # quello che finisce in design/ della CL
+assert len(set(DESIGN)) == len(DESIGN), 'due file con lo stesso nome'
+N = len(FILE)
+PIANO10, PIANO = 'docs/rtl-fpga/fase3/P10-kit-sintesi-piano.md', 'docs/rtl-fpga/core-v4/PIANO-sintesi-v4.md'
+CARTELLE = f'{MIO}/aws {MIO}/rtl lab/rtl-fpga/core-v4/rtl lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v'
+CARTELLE10 = 'lab/rtl-fpga/fase3/aws lab/rtl-fpga/fase3/f2 lab/rtl-fpga/fase3/rtl lab/rtl-fpga/n4-memoria/banco-diviso/rf_diviso_rete256_lutram.v'
+
+
+class Tra:
+    """tutto il testo da `da` (compreso) ad `a` (escluso)."""
+
+    def __init__(self, da, a):
+        self.da, self.a = da, a
+
+
+# None come numero: tutte le volte, almeno una
+CAMBI = {
+    'lancia.sh': [
+        ('# Fase 3, P10: simulazione della CL con il kit AWS e prima sintesi, su una m7i.4xlarge. Da',
+         '# Sintesi di prova del core v4 su una m7i.4xlarge (fatto da fai_aws.py da fase3/aws/lancia.sh: non si cambia a mano). Da', 1),
+        (PIANO10, PIANO, 1),
+        ('# Copia adattata di lab/rtl-fpga/fase3a/aws/lancia.sh (provato il 20/12; quello non si tocca).\n', '', 1),
+        ('$FNX_SHA/lab/rtl-fpga/fase3/aws/', f'$FNX_SHA/{MIO}/aws/', 1),
+        ('P=lab/rtl-fpga/fase3\n', f'P={MIO}\n', 1),
+        ('fnx-p10-', 'fnx-v4-', None),
+        ('fase3-p10', 'core-v4-sintesi', None),
+        ('Fase 3, P10: user-data', 'Sintesi del core v4: user-data', 1),
+        (Tra('FILE="$P/aws/tetto.sh', 'for f in $FILE $P/aws/sulla_macchina.sh'), 'FILE="' + '\n  '.join(FILE).replace(MIO, '$P') + '"\n', 1),
+        (' FNX_SOLO_SIM=${FNX_SOLO_SIM:-0}', '', 1),
+        ('(XSIM o la sintesi che non compilano)', '(la sintesi che non legge il codice)', 1),
+    ],
+    'raccogli.sh': [
+        ('# Fase 3, P10, corsa su m7i.4xlarge. In', '# Sintesi di prova del core v4 (fatto da fai_aws.py da fase3/aws/raccogli.sh: non si cambia a mano). In', 1),
+        ('# Copia adattata di lab/rtl-fpga/fase3a/aws/raccogli.sh (provato il 20/12; quello non si tocca). Aspetta', '# Aspetta', 1),
+        ('lab/rtl-fpga/fase3/aws/', f'{MIO}/aws/', 3),
+        ('fnx-p10-', 'fnx-v4-', None),
+        ('fase3-p10', 'core-v4-sintesi', 1),
+        ('kit|sim|sim_avanzamento|build_inizio', 'kit|build_inizio', 1),
+    ],
+    'sulla_macchina.sh': [
+        ('# Fase 3, P10: gira', '# Sintesi di prova del core v4 (fatto da fai_aws.py da fase3/aws/sulla_macchina.sh: non si cambia a mano): gira', 1),
+        (PIANO10, PIANO, 1),
+        ('§4. Prima la simulazione della CL con il kit AWS (XSIM), poi la build', '§5. La build', 1),
+        ('# FNX_SOLO_SIM (1 = niente build, piano B della §7). Solo', '# Solo', 1),
+        ('[ $N -ge 11 ] || { dice "ERRORE|solo $N file nelle impronte (attesi 11)"', f'[ $N -ge {N} ] || {{ dice "ERRORE|solo $N file nelle impronte (attesi {N})"', 1),
+        ('CL_MAX_MIN SIM_MAX_MIN BUILD_MAX_MIN', 'CL_MAX_MIN BUILD_MAX_MIN', 1),
+        ('SIM_OK=si; PYV=', 'PYV=', 1),
+        (': simulazione saltata, la build va avanti"; SIM_OK=no; rm', ': la build va avanti"; rm', 1),
+        ('su $LFS_TOT): simulazione saltata, la build va avanti (non legge i file delle IP)"; SIM_OK=no; fi',
+         'su $LFS_TOT): la build va avanti (non legge i file delle IP)"; fi', 1),
+        ('niente simulazione né build', 'niente build', 1),
+        ('che build_all.tcl vuole: né simulazione né build. Con i soli puntatori LFS la build va avanti\n# (non legge i file delle IP), la simulazione no.',
+         'che build_all.tcl vuole: niente build. Con i soli puntatori LFS la build va avanti\n# (non legge i file delle IP).', 1),
+        ('[ -f $CL/verif/scripts/Makefile.tests ] && ', '', 1),
+        ('for f in fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_cl.sv fnx_macchina.sv fnx_nodo.sv fnx_core.sv rf_diviso_rete256_lutram.v; do',
+         f'for f in {" ".join(DESIGN)}; do', 1),
+        (Tra('cp $D/file/fnx_cl_f2_base_test.sv', 'dice "cl|$CL|design:'), '', 1),
+        ("|traccia $(head -1 $D/traccia.txt)|$(minuti)min", '|$(minuti)min', 1),
+        (Tra('# 4. simulazione: make del kit', '# 5. build di AWS'), '', 1),
+        ('# 5. build di AWS', '# 4. build di AWS', 1),
+        # prima gli errori e gli avvisi di posto e instradamento: sono quelli che cambiano il risultato
+        ("copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $CL/build/scripts/fnx.vivado.log 2>/dev/null) build_errore 15",
+         "copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $CL/build/scripts/fnx.vivado.log 2>/dev/null | awk '/^ERROR|\\[(Route|Place) /{print; next} {r[n++] = $0} END {for (i = 0; i < n; i++) print r[i]}') build_errore 15", 1),
+        (Tra('if [ "${FNX_SOLO_SIM:-0}" = 1 ]', '  dice "build_inizio|'), 'if true; then\n', 1),
+        ('# 6. rapporti sui DCP', '# 5. rapporti sui DCP', 1),
+        ("# la riga Slack dei 10 percorsi",
+         "# le risorse pezzo per pezzo, dalla gerarchia: nome | modulo | LUT | logica | LUTRAM | SRL | FF | RAMB36 | RAMB18 | ...; dei 64 core uno solo\n"
+         "copia <(awk -F'|' '{ n = $2; gsub(/ /, \"\", n) } n ~ /^(Instance|u_fnx|u_m|u_m4|u_anello|u_passo|u_raccolta|u_consegna|g_core\\[0\\]\\.u_core|u_rf|u_alu|g_core\\[0\\]\\.u_nodo)$/ && !v[n]++' "
+         "$D/rapporti/util_pezzi.rpt 2>/dev/null | tr -s ' ') util_pezzi 20\n# la riga Slack dei 10 percorsi", 1),
+        ('fine "sim=$SIM|build=$B"', 'fine "build=$B"', 1),
+    ],
+    'costo.py': [('# Fase 3, P10: costo', '# Sintesi di prova del core v4 (copia di fase3/aws/costo.py, fatta da fai_aws.py): costo', 1)],
+    'costo.awk': [],
+    'test_aws_finto.sh': [
+        ('# Fase 3, P10: prova', '# Sintesi di prova del core v4 (fatto da fai_aws.py da fase3/aws/test_aws_finto.sh: non si cambia a mano): prova', 1),
+        ('chiamata vera). Copia adattata di lab/rtl-fpga/fase3a/aws/test_aws_finto.sh (quello non si tocca) con i casi in più',
+         'chiamata vera), con i casi in più', 1),
+        (f'({PIANO10} §6.1)', 'di P10', 1),
+        ('fnx-p10-', 'fnx-v4-', None),
+        ('fase3-p10', 'core-v4-sintesi', None),
+        ('lab/rtl-fpga/fase3/aws/', f'{MIO}/aws/', None),
+        ('252', '220', None),
+        ('1260', '1100', None),
+        ('1274', '1114', None), ('1276', '1116', None), ('1280', '1120', None), ('1230', '1070', None),
+        (' FNX_SOLO_SIM=0', '', 1),
+        ("# caso 3: raccogli mentre",
+         "grep -qF 'ResourceType=volume,Tags=[{Key=fnx-prova,Value=core-v4-sintesi}]' $T/chiamate.log || { echo \"MANCA: etichetta del disco\"; ok=0; }\n"
+         "grep -q 'Name=instance-state-name,Values=pending,running,stopping,stopped' $T/chiamate.log || { echo \"MANCA: stati della macchina già accesa\"; ok=0; }\n"
+         "# caso 3: raccogli mentre", 1),
+        ('[ $n = 11 ] || { echo "ERRATO: $n impronte invece di 11"', f'[ $n = {N} ] || {{ echo "ERRATO: $n impronte invece di {N}"', 1),
+        ('presto 360 min, limite 1215, tetto 1275', 'presto 330 min, limite 1055, tetto 1115', 1),
+        ('dalle 23/12 14:00 UTC (15:00 in Italia)', 'dalle 23/12 13:30 UTC (14:30 in Italia)', 1),
+        ('24/12 04:15 UTC (05:15 in Italia)', '24/12 01:35 UTC (02:35 in Italia)', 1),
+        ('24/12 05:15 UTC (06:15 in Italia)', '24/12 02:35 UTC (03:35 in Italia)', 1),
+        ("ora limite: 1215 min dall'accensione, cioè fra 615 min", "ora limite: 1055 min dall'accensione, cioè fra 455 min", 1),
+        (CARTELLE10, CARTELLE, 1),
+    ],
+    'test_macchina.sh': [
+        ('# Fase 3, P10: prova', '# Sintesi di prova del core v4 (fatto da fai_aws.py da fase3/aws/test_macchina.sh: non si cambia a mano): prova', 1),
+        (f'({PIANO10} §6.2)', '', 1),
+        ('/tmp/p10-macchina.XXXX', '/tmp/v4-macchina.XXXX', 1),
+        (CARTELLE10, CARTELLE, None),
+        ('lab/rtl-fpga/fase3/aws/', f'{MIO}/aws/', None),
+        ('proc report_utilization {args} {', 'proc report_utilization {args} {\n'
+         '  if {[lsearch $args -hierarchical] >= 0} { set fd [open [lindex $args end] w]; set r {fnx_cl_f2 WRAPPER/CL u_fnx u_m u_anello u_m4}\n'
+         '    for {set k 0} {$k < 64} {incr k} { lappend r "g_core\\[$k\\].u_core" u_alu u_rf cp0 "g_core\\[$k\\].u_nodo" }; lappend r u_consegna u_passo u_raccolta\n'
+         '    foreach n $r { puts $fd "|         $n |  mod |  1271 |" }; close $fd; return }', 1),
+        ('echo "CRITICAL WARNING: [Constraints 18-1056] finto" > $LOGF',
+         '{ for k in $(seq 20); do echo "CRITICAL WARNING: [Constraints 18-1056] finto"; done; echo "CRITICAL WARNING: [Route 35-7] finto"; } > $LOGF', 1),
+        (Tra('proc get_timing_paths {args}', 'proc get_clocks {args}'), '''proc report_route_status {args} {
+  if {[set i [lsearch $args -file]] >= 0} { set fd [open [lindex $args $i+1] w]; puts $fd "  # of routable nets... : 9 :"; close $fd; return }
+  return [expr {[lindex $args end] eq "ROUTED_FULLY"}] }
+proc get_cells {args} { set r {}
+  foreach n {u_passo/t_reg u_raccolta/riga_reg g_core\\[0\\].u_core/cas_q_reg g_core\\[0\\].u_core/st_val_reg\\[2\\]} { lappend r WRAPPER/CL/u_fnx/u_m/u_m4/$n }; return $r }
+proc get_timing_paths {args} { return s1 }
+''', 1),
+        ("  if {$o eq \"h1\"} { return 0.021 }\n", "  if {$p eq \"NAME\"} { return $o }\n", 1),
+        ('return u_m/nodo_3/r_q_reg/C', 'return WRAPPER/CL/u_fnx/u_m/u_m4/u_passo/t_reg/C', 1),
+        ('return u_m/nodo_4/d_reg/D', 'return WRAPPER/CL/u_fnx/u_m/u_m4/u_raccolta/riga_reg/D', 1),
+        ('FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C FNX_SOLO_SIM=${SOLO_SIM:-0} \\', 'FNX_SOLO_USERDATA=1 FNX_CARTELLA=$C \\', 1),
+        ('tutto passa fallisce tempi rapporti_tempo violata fino_phys_opt rotta solo_sim py_collegamento', 'tutto passa tempi rapporti_tempo violata fino_phys_opt rotta py_collegamento', 1),
+        ('FNX|file|11 file', f'FNX|file|{N} file', 1),
+        ('"design: cl_id_defines.vh fnx_cl.sv fnx_cl_f2.sv fnx_cl_f2_defines.vh fnx_core.sv fnx_macchina.sv fnx_nodo.sv rf_diviso_rete256_lutram.v"\n'
+         '  ha passa "traccia FNXTRACCIA 1 8077"\n'
+         '  ha passa "FNX|sim_avanzamento|"; ha passa "FNX|sim|esito=PASS|codice=0|"; ha passa "FINE|errori=0|ops=8077/8077|protocollo=0"\n',
+         '"design: ' + ' '.join(sorted(['cl_id_defines.vh', *DESIGN])) + '"\n  non_ha passa "FNX|sim"\n', 1),
+        ('FNX|tempi|post_route|wns_ns=-0.250|whs_ns=0.021', 'FNX|tempi|post_route', 1),
+        ('  ha passa "FNX|percorso|peggiore|gruppo=clk_main_a0|slack_ns=-0.250|richiesto_ns=4.000|fmax_mhz=235.3|livelli=12|dati_ns=4.100"\n'
+         '  ha passa "FNX|percorso_da|clk_main_a0|u_m/nodo_3/r_q_reg/C"; ha',
+         '  ha passa "FNX|percorso|solo_v4 -> raccolta|slack_ns=-0.250|richiesto_ns=4.000|mhz=235.3|livelli=12|dati_ns=4.100"\n'
+         '  ha passa "FNX|da_a|solo_v4 -> raccolta|u_m/u_m4/u_passo/t_reg/C -> u_m/u_m4/u_raccolta/riga_reg/D"\n'
+         '  ha passa "FNX|pezzi|alu=1 cassetta=1 passo=1 raccolta=1"; ha passa "FNX|generale|solo_v4|1 arrivi|"; ha passa "FNX|regola|finale|S=235.3|oggi=235.3|scambio=235.3|host=?|conto_pezzi=100.00%|conto_severo=100.00%|errori=0|post_route: collegato tutto"\n'
+         '  ha passa "FNX|build_errore|CRITICAL WARNING: [Route 35-7] finto"\n'
+         '  ha passa "FNX|util_pezzi|| g_core[0].u_core | mod | 1271 |"; non_ha passa "g_core[1].u_core"\n'
+         '  [ "$(grep -c "^FNX|util_pezzi|" <<<"$CONS")" = 11 ] && for p in u_rf u_alu u_passo u_raccolta u_consegna u_anello; do ha passa "FNX|util_pezzi|| $p |"; done || { echo "ERRATO (passa): righe util_pezzi"; ok=0; okc=0; }\n  ha', 1),
+        ('"|sim=PASS|build=codice_0|"; righe_giuste passa', '"min|build=codice_0|"; righe_giuste passa', 1),
+        (Tra('  # il kit al posto giusto: test e file', '  grep -q "^vivado -mode batch -source build_all.tcl'), '', 1),
+        (Tra('  [ "$(cat $T/waves_usato.tcl)" =', '  # freni: solo quelli'), '', 1),
+        ('shutdown -h +1260', 'shutdown -h +1100', 1),
+        (Tra('if vuole fallisce; then', 'if vuole tempi; then'), '', 1),
+        ('simulazione e build fermate', 'build fermata', 1),
+        ('s/^SIM_MAX_MIN=.*/SIM_MAX_MIN=0.1/; ', '', 1),
+        ('MODO_SIM=lenta ', '', 1),
+        ('  ha tempi "FNX|sim|esito=TEMPO_SCADUTO|codice=124|"; ha tempi "FNX|sim_ultima|AVANZAMENTO|ops=403/8077"\n', '', 1),
+        ('FNX|tempi|post_place|"', 'FNX|tempi|post_place"', 1),
+        ('"|sim=PASS|build=codice_0|"; righe_giuste rapporti_tempo', '"min|build=codice_0|"; righe_giuste rapporti_tempo', 1),
+        ('FNX|tempi|post_route.VIOLATED|wns_ns=-0.250', 'FNX|tempi|post_route.VIOLATED', 1),
+        ('FNX|tempi|post_phys_opt|"', 'FNX|tempi|post_phys_opt"', 2),
+        (Tra('if vuole solo_sim; then', 'if vuole py_collegamento; then'), '', 1),
+        ('ha py_collegamento "FNX|sim|esito=PASS"', 'ha py_collegamento "FNX|build|codice_0|"', 1),
+        ('ha py_dnf "FNX|sim|esito=PASS"', 'ha py_dnf "FNX|build|codice_0|"', 1),
+        ('(python3 = 3.6): simulazione saltata, la build va avanti', '(python3 = 3.6): la build va avanti', 1),
+        ('  ha py_nessuno "FNX|salto|simulazione"; ha py_nessuno "FNX|build|"; ha py_nessuno "FNX|tempi|post_route|"\n'
+         '  ha py_nessuno "|sim=saltata|"; righe', '  ha py_nessuno "FNX|build|"; ha py_nessuno "FNX|tempi|post_route"; righe', 1),
+        ('ha lfs "FNX|salto|simulazione"; ', '', 1),
+        ('ha wget "FNX|sim|esito=PASS"', 'ha wget "FNX|build|codice_0|"', 1),
+        ('lab/rtl-fpga/fase3/rtl/fnx_core.sv', 'lab/rtl-fpga/core-v4/rtl/fnx4_core.sv', 2),
+    ],
+}
+
+
+def fai(nome):
+    t = open(os.path.join(P10, nome)).read()
+    for vecchio, nuovo, n in CAMBI[nome]:
+        if isinstance(vecchio, Tra):
+            assert t.count(vecchio.da) == 1, f'{nome}: «{vecchio.da}» c\'è {t.count(vecchio.da)} volte'
+            i = t.index(vecchio.da)
+            j = t.index(vecchio.a, i)
+            t = t[:i] + nuovo + t[j:]
+            continue
+        c = t.count(vecchio)
+        assert c == n if n else c, f'{nome}: «{vecchio}» c\'è {c} volte, attese {n or "almeno 1"}'
+        t = t.replace(vecchio, nuovo)
+    if nome in ('lancia.sh', 'raccogli.sh', 'sulla_macchina.sh'):            # niente avanzi di P10 nei comandi veri
+        resto = [x for x in t.splitlines() if re.search(r'p10|P10|\bsim\b|SIM|XSIM|simulazione|fase3/(aws|rtl/fnx_(macchina|core))|traccia', x)
+                 and 'fatto da fai_aws.py' not in x]
+        assert not resto, f'{nome}: resta {resto}'
+    return t
+
+
+if __name__ == '__main__':
+    male = 0
+    for nome in CAMBI:
+        t, f = fai(nome), os.path.join(QUI, nome)
+        if '--controlla' in sys.argv:
+            if not os.path.exists(f) or open(f).read() != t:
+                print(f'DIVERSO: {nome}')
+                male = 1
+        else:
+            with open(f, 'w') as g:
+                g.write(t)
+    for f in FILE:
+        assert os.path.exists(os.path.join(RADICE, f)), f
+    print(f'{len(CAMBI)} file {"controllati" if "--controlla" in sys.argv else "fatti"}, {N} file della corsa')
+    sys.exit(male)

@@ -1,3 +1,0 @@
-cond      n | RAM prima sonde | RAM attesa utile | pronto mediana / p95 / max s | tsserver ms mediana / max | agente pezzi min, ritardo max ms | agente RssAnon / RssFile MiB | lavoro agente ms mediana | CPU s | swap letto+scritto MiB
-S-tardi  10 |  365.0 |  395.4 | 0.188 / 0.221 / 0.221 |   53 /   56 | 120, 515 | 165.2 /  12.0 | 7 |  2.12 |  1214
-H-tardi  10 |  197.6 |  195.7 | 0.444 / 0.547 / 0.547 |  303 /  429 | 120, 514 | 165.3 /  11.9 | 6 |  1.66 |  1197

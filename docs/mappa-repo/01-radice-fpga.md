@@ -1,13 +1,8 @@
 ## Gruppo 01-radice-fpga
 
 Sintesi. Il gruppo contiene due cose diverse che stanno sullo stesso ramo `claude/agenti`:
-1. I file "radice" del progetto (`.gitignore`, `CLAUDE.md`, `README.md`, `docs/handoff.md`) e la tabella di marcia del
-   13/12 con la sua revisione CEO: raccontano l'idea attiva ufficiale, gli **agenti AI** (`fenvixd`, liberare la RAM
-   delle sandbox mentre l'agente aspetta). `README.md` e `docs/handoff.md` sono del 12/12 e superati (metodo
-   "ricalcolare invece di conservare"); `CLAUDE.md` (ultimo commit 13/12 18:50) dice "Idea attiva: agenti AI", stato
-   13/12: prove 1-5 chiuse, prova 6 in corso, poi `fenvixd` v1 in Go. La tabella di marcia v4 (13/12 sera) mette
-   ScaleOps come concorrente di riferimento ("v1 fa almeno quello che fa ScaleOps e va oltre"), 6,5-10,5 settimane al
-   pilot, spese Hetzner/GKE da approvare.
+1. I file "radice" (`.gitignore`, `CLAUDE.md`, `README.md`) com'erano il 14/12, quando parlavano dell'idea agenti. Le
+   voci dei file tolti il 23/12/2026 si leggono con `git show 1060073e:docs/mappa-repo/01-radice-fpga.md`.
 2. Un progetto nuovo del 14/12: **simulazione dei chip (RTL) su FPGA affittate su AWS F2**, metodo "spaziale" (il chip
    diviso su centinaia di piccoli processori, come Manticore/Parendi/WaferSim). Commit dalle 18:01 alle 18:47 del
    14/12. Memo di verifica con 5 giri di revisore esterno (ultimo NON pulito), piano in 6 fasi (5-6 mesi, circa
@@ -63,24 +58,6 @@ salvati; i conti chiave (0,909 $/h, 10,2×, 4,58 kHz, 36,67 kHz, 27,8 kHz, 41%, 
 - Domande aperte: nessuna scritta. Superato (CLAUDE.md r.18 dice che il metodo ricalcolo è stato superato).
 - Collegamenti: `docs/handoff.md`, `agenti-ricalcolo.md`, `agenti-modo-diverso.md`, `agenti-pulizia-runtime.md`,
   `lab/exp0-agenti/`, `lab/confronto-pagine/prezzo_mext.py`.
-
-### `docs/handoff.md` (147 righe) — LETTO TUTTO
-- Cosa contiene: passaggio di consegne del 12/12/2026 sugli agenti AI: cosa si vende e a chi, metodo "ricalcolare
-  invece di conservare", misure dell'esperimento 0, cosa non è dimostrato, prova 1 e regola KILL/CONTINUE, come
-  lavorare con Mirko (molte regole del 12/12 sera), testo da incollare nel Project. Glossario con **Olix** (r.27-30):
-  il modello "stile Olix" di Mirko (mercato validato attaccato in modo diverso).
-- Decisioni con data (12/12): nessun passo nuovo autorizzato, prova 1 aspetta il sì (r.7-8); KILL/CONTINUE entro il
-  31/01/2027 (r.90-94); regole di Mirko della sera del 12/12: mai ritirarsi, una prova non basta, non dargli ragione
-  senza verificare, "wow" da sospettare, concorrenti = buon segno, niente idee legate a un linguaggio (r.122-140).
-- Numeri (etichette del file, [misurato]): memoria nelle attese 377,6 MB senza prodotto; 181,3 MB solo compressione
-  (−52%); 81,2 MB ricalcolo + compressione (−78,5%), lavoro −0,2%, CPU +36% (r.68-72) → MISURATO. Language server
-  2 ms dopo riavvio (r.74, un solo calcolo). Soglie: ≥25% ricostruibile, ≥20% meno memoria, ≤5% rallentamento
-  (r.90-93) → STIMATO (soglie decise).
-- Domande aperte: prova 1 (chiave API o tracce registrate); scelte "deciso da Claude, da rivedere"; pulizia su
-  Python non provata (r.102-106).
-- Collegamenti: `CLAUDE.md`, `agenti-ricalcolo.md`, `agenti-modo-diverso.md`, `agenti-pulizia-runtime.md`,
-  `lab/exp0-agenti/README.md`, `run_ricalcolo2.sh`, `verifica_awk.sh`. Fonti Olix (siliconangle, uktech.news).
-  Superato in parte (CLAUDE.md r.19).
 
 ### `docs/memos/rtl-fpga-verifica-14-12-revisione-ceo.md` (154 righe) — LETTO TUTTO
 - Cosa contiene: log della revisione gstack `plan-ceo-review` (HOLD SCOPE, solo strategia) del memo di verifica
@@ -141,38 +118,6 @@ salvati; i conti chiave (0,909 $/h, 10,2×, 4,58 kHz, 36,67 kHz, 27,8 kHz, 41%, 
 - Collegamenti: `docs/handoff.md` (etichette), tutti gli script e dati di `lab/rtl-fpga/`; articoli arXiv
   2301.09413, 2612.14096, 2403.04714; github Manticore, Parendi, FireSim, GEM; blog AWS HPC; MarketsandMarkets;
   Vendr; Semiconductor Engineering; guida AMD UltraScale+.
-
-### `docs/memos/tabella-di-marcia-revisione-ceo.md` (158 righe) — LETTO TUTTO
-- Cosa contiene: revisione gstack `plan-ceo-review` completa (HOLD SCOPE, strategia) della tabella di marcia
-  agenti/`fenvixd` del 13/12 mattina (versione 2): audit, Step 0, sezioni 1-11, tre giri del revisore esterno.
-- Decisioni con data (13/12): 0D alternativa A (lavori paralleli B + A, niente scheletro Go) "deciso da Claude, da
-  rivedere" (r.51-58); demo con il prototipo "deciso da Claude, da rivedere" (r.142, 156); interruttore per sandbox
-  nel pilot (r.122); telemetria gstack spenta (r.20); decisioni di Mirko rispettate: prodotto e cliente fissi, niente
-  interviste, niente brevetti, v1 in Go dopo la prova 6 (r.37). Il nome "Mirco" resta perché "è quello con cui firma
-  nel progetto" (r.153).
-- Numeri: prova 6 parziali F 8, K 16, S 28 (r.29, 38) RIPORTATO (non ricalcolati); soglia 21 = 1,3 × 16 (r.38)
-  STIMATO; 31% → 38,5-55,7% (r.147) MISURATO (da `lab/exp8-tracce/RISULTATI.md`); stime 8-11 / 6-9 settimane (r.150)
-  STIMATO; B 1-2 settimane, A 1 settimana (r.153) STIMATO. Revisore: 10, 6, 4 obiezioni.
-- Domande aperte: `unverified=6`; spesa di B da approvare; calcolo del valore da correggere; numeri prova 6 non
-  rivisti (r.157-158); abbassare la memoria di un pod acceso (GAP, r.91).
-- Collegamenti: `docs/memos/tabella-di-marcia.md`, `lab/exp9-densita-vera/PIANO.md`, `fenvixd.py`,
-  `lab/exp8-tracce/RISULTATI.md`, `valore.py`, `review-sections.md` (gstack).
-
-### `docs/memos/tabella-di-marcia.md` (83 righe) — LETTO TUTTO
-- Cosa contiene: tabella di marcia di Fenvix (agenti), versione 4 del 13/12 sera: cosa è stato fatto il 13/12, tappe
-  0 → T8, pilot, demo, investitori; "pari a ScaleOps, poi oltre"; rischi con la strada; cosa chiedere a Mirko.
-- Decisioni con data: direzione di Mirco del 13/12 ore 17:56: "il concorrente di riferimento è ScaleOps sugli
-  agenti; la v1 fa almeno quello che fa ScaleOps e va oltre; le microVM sono un obiettivo; ogni rischio arriva con la
-  strada per superarlo" (r.17-19). Primo commit 13/12 10:39 (6c485a6), ultimo 18:50.
-- Numeri: prova A 34 su 34 (r.31) MISURATO; congelamento v2 sotto il millisecondo (r.32) MISURATO; Hetzner circa
-  20 €/settimana (r.33) RIPORTATO; prova 6 primo giro S 28 contro 19 superato (r.28) MISURATO (poi superato); stime
-  6,5-10,5 settimane al pilot, 9,5-15,5 al prodotto (r.15) STIMATO; spese T0-T5 259-418 € + IVA, T5 GKE 85-203 $,
-  T7 129-182 € + 60-100 €, totale 447-700 € più 85-203 $ (r.43-76) STIMATO.
-- Domande aperte: sì al piano v1, sì alle spese (r.71-77); giro 4 di rilettura dopo il cambio delle spese (r.81-83);
-  LimitedSwap e memoria riservata (r.61-64); quanto vale il segnale (M3).
-- Collegamenti: `fenvixd-v1-piano.md`, `scaleops-agenti.md`, `microvm-fenvixd.md`, `concorrenti-microvm.md`,
-  `lab/exp14-fatta-in-casa/PIANO.md`, `lab/exp12-aggancio-sdk`, `lab/exp13-freeze-v2`, `lab/exp11-costo-macchina`,
-  `lab/exp16-costo-cluster`, pagina artifact per Mirko.
 
 ### `docs/rtl-fpga/HANDOFF.md` (81 righe) — LETTO TUTTO
 - Cosa contiene: passaggio di consegne del 14/12/2026 per riprendere il simulatore "spaziale" su FPGA "in un progetto

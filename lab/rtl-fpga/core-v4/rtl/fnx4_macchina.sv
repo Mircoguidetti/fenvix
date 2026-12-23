@@ -25,7 +25,7 @@ module fnx4_macchina #(
   parameter int W = 16384,
   parameter logic [2047:0] SENZA_MEM = '0,  // bit n = 1: il core n non ha la memoria locale
   parameter int DP = 2,                     // registri fra la decisione di avanzare e i core
-  parameter int DT = 1,                     // registri fra la raccolta e le code dei core, in ognuno dei due versi
+  parameter int DT = 1,                     // registri fra la raccolta e le code dei core, in ognuno dei due versi, e fra la consegna e le cassette
   parameter int CP = 256, parameter int XF = 512, parameter int CN = 8,
   parameter int NLOT = 64, parameter int NAG = 256, parameter int NRAC = 4096, parameter int NCON = 4096,
   parameter int NRIGHE = 1024, parameter int P = 4096
@@ -139,7 +139,7 @@ module fnx4_macchina #(
     .tx_v(tx_v), .tx_pronto(tx_pronto), .tx_a(tx_a), .tx_lotto(tx_lotto), .tx_corsa(tx_corsa), .tx_k(tx_k),
     .tx_riga(tx_riga), .tx_ultima(tx_ultima), .tx_d(tx_d));
 
-  fnx4_consegna #(.N(N), .CN(CN), .NLOT(NLOT), .NCON(NCON), .NRIGHE(NRIGHE)) u_consegna (
+  fnx4_consegna #(.N(N), .CN(CN), .DT(DT), .NLOT(NLOT), .NCON(NCON), .NRIGHE(NRIGHE)) u_consegna (
     .clk(clk), .rst(rst), .stato(stato), .corsa(corsa), .j_ap(j_ap), .j_ap_su(j_ap_su), .q_max(q_max),
     .rx_v(rx_v), .rx_lotto(rx_lotto), .rx_corsa(rx_corsa), .rx_k(rx_k), .rx_riga(rx_riga), .rx_ultima(rx_ultima), .rx_d(rx_d),
     .tc_we(scrive && hz == 3'd3), .tc_wa(h_addr[$clog2(NCON)+1:0]), .tc_wd(h_wd),

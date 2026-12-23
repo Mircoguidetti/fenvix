@@ -1,7 +1,0 @@
-URL: https://static.sched.com/hosted_files/osseu2025/ed/ELCE-Status-of-Embedded-Linux-2025-08.pdf
-Scaricata: 2026-12-13 23:27 UTC
-HTTP: 404 text/html 
----
-404 Not Found
-404 Not Found
-nginx/1.30.9

@@ -1,5 +1,0 @@
-URL: https://community.netapp.com/community/discussion/467363/migrating-2500-vms-in-2-weeks-announcing-shift-toolkit-support-for-proxmox
-Scaricata: 2026-12-14 14:15 UTC
-HTTP: 200 text/html; charset=utf-8 
----
-Migrating 2500 VMs in 2 Weeks: Announcing Shift Toolkit support for Proxmox - NetApp Community

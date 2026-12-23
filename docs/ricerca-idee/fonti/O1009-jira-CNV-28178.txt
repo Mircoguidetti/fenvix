@@ -1,5 +1,0 @@
-URL: https://issues.redhat.com/rest/api/2/issue/CNV-28178?fields=summary,description,status,created,updated,resolution,comment,fixVersions,labels,issuelinks
-Scaricata: 2026-12-13 21:58 UTC
-HTTP: 404 application/json;charset=UTF-8 
----
-{"errorMessages":["Issue does not exist or you do not have permission to see it."],"errors":{}}

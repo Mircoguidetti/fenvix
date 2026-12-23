@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fenvix home, versione Opus 5.6</title>
 <meta name="claude:search" content="Home page for Fenvix, a cycle-accurate RTL simulator that runs on AWS FPGAs. A pale 3D chip builds itself behind the headline, then moves aside, takes its colours and spreads over eight FPGAs as you scroll, then a working-day timeline, a CI run and a failing test replayed from its last snapshot into a waveform. White and dark ink sections with a blue accent. Marketing site, landing page, product page.">
-<meta name="description" content="Fenvix runs your Verilog cycle by cycle on AWS FPGAs: the same result as Verilator, about 4x faster, inside your own AWS account.">
-<meta property="og:title" content="Fenvix: the same simulation, 4x faster">
-<meta property="og:description" content="Cycle-accurate RTL simulation on AWS FPGAs. The same result as Verilator, about 4x faster, inside your own AWS account.">
+<meta name="description" content="Fenvix runs your Verilog cycle by cycle on AWS FPGAs: the same result as Verilator, about 5.5x faster, inside your own AWS account.">
+<meta property="og:title" content="Fenvix: the same simulation, 5.5x faster">
+<meta property="og:description" content="Cycle-accurate RTL simulation on AWS FPGAs. The same result as Verilator, about 5.5x faster, inside your own AWS account.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230F1A1F' fill-rule='evenodd' d='M9.4 1.5h5.2a5.5 5.5 0 0 1 5.5 5.5v10a5.5 5.5 0 0 1-5.5 5.5H9.4a5.5 5.5 0 0 1-5.5-5.5V7a5.5 5.5 0 0 1 5.5-5.5zM8.6 2.3h4.2a3.6 3.6 0 0 1 3.6 3.6v12.2a3.6 3.6 0 0 1-3.6 3.6H8.6a3.6 3.6 0 0 1-3.6-3.6V5.9a3.6 3.6 0 0 1 3.6-3.6z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,7 +43,7 @@
       <div class="dd" id="dd">
         <button class="ddb" id="ddb" aria-expanded="false" aria-controls="ddp">Product <svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
         <div class="ddp" id="ddp">
-          <a href="#speed"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg><span><b>Simulation</b><small>Your RTL on AWS FPGAs, about 4x faster</small></span></a>
+          <a href="#speed"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg><span><b>Simulation</b><small>Your RTL on AWS FPGAs, about 5.5x faster</small></span></a>
           <a href="#compiler"><svg class="i" aria-hidden="true"><use href="#i-cpu"/></svg><span><b>Compiler</b><small>From Verilog to eight FPGAs, with no synthesis</small></span></a>
           <a href="#debug"><svg class="i" aria-hidden="true"><use href="#i-scan-search"/></svg><span><b>Debug</b><small>A waveform of what led up to the failure</small></span></a>
           <a href="#ci"><svg class="i" aria-hidden="true"><use href="#i-workflow"/></svg><span><b>CI integration</b><small>One line in the pipeline you already run</small></span></a>
@@ -65,8 +65,8 @@
 <!-- Hero and "how it works" share one 3D chip: it stays on screen while the captions scroll -->
 <div class="track" id="top">
   <header class="hero" id="hero" data-act="0">
-    <h1>The same simulation,<br> 4x&nbsp;faster.</h1>
-    <p class="lede">Fenvix runs your Verilog cycle by cycle on AWS FPGAs. Same result as Verilator, about 4x faster on large SoCs.</p>
+    <h1>The same simulation,<br> 5.5x&nbsp;faster.</h1>
+    <p class="lede">Fenvix runs your Verilog cycle by cycle on AWS FPGAs. Same result as Verilator, about 5.5x faster on large SoCs.</p>
     <div class="ctas">
       <a class="btn ink big" href="#pricing">Get started <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       <a class="btn out big" href="#ci">Read the docs</a>
@@ -75,7 +75,7 @@
 
   <!-- the chip: a watermark behind the hero text, then the subject beside the captions. .slot is the place it moves to -->
   <div class="stage" id="stage" aria-hidden="true">
-    <div class="panel" id="panel">
+    <div class="panel">
       <canvas id="chip"></canvas>
       <div class="veil"></div>
       <div class="slot" id="slot"><div class="cyc" id="cyc"><small>Cycle</small><b>48,213,907</b></div></div>
@@ -110,6 +110,7 @@
       <h2>The answer comes back while you still remember the question.</h2>
       <div>
         <p class="sub">Set how long your longest test takes in Verilator today. The rest of the working day follows.</p>
+        <noscript><p class="sub">A test that takes 8 hours in Verilator takes about 1 h 27 min with Fenvix.</p></noscript>
         <label class="dial" for="hours"><span>Your longest test</span><output id="hoursOut" for="hours">8 h</output>
           <input type="range" id="hours" autocomplete="off" min="2" max="24" step="1" value="8"></label>
       </div>
@@ -118,14 +119,14 @@
     <div class="day" id="day">
       <div class="axis" id="axis" aria-hidden="true"></div>
       <div class="lane"><div class="who"><b>Verilator</b><span id="vSum">First result at 17:00</span></div><div class="bar" id="vBar"></div></div>
-      <div class="lane"><div class="who"><b>Fenvix</b><span id="fSum">First result at 11:00</span></div><div class="bar" id="fBar"></div></div>
+      <div class="lane"><div class="who"><b>Fenvix</b><span id="fSum">First result at 10:27</span></div><div class="bar" id="fBar"></div></div>
       <div class="now" id="now" aria-hidden="true"><span>19:00</span></div>
     </div>
 
     <div class="score">
       <div><strong id="vRuns">1</strong><p id="vText">full run in a working day with Verilator</p></div>
-      <div class="us"><strong id="fRuns">4</strong><p id="fText">full runs in the same day with Fenvix, with a fix between them</p></div>
-      <p class="note">Worked out at 4x, with 30 minutes to find and fix a bug between runs. For large SoCs, on the best multithreaded Verilator run.</p>
+      <div class="us"><strong id="fRuns">5</strong><p id="fText">full runs in the same day with Fenvix, with a fix between them</p></div>
+      <p class="note">Worked out at 5.5x, with 30 minutes to find and fix a bug between runs. For large SoCs, on the best multithreaded Verilator run.</p>
     </div>
   </div>
 </section>
@@ -137,7 +138,7 @@
       <p class="sub">Fenvix runs on a CI runner in your AWS account, where Verilator runs today. GitHub Actions, GitLab CI and Jenkins see a normal exit code, and each run leaves a JUnit report.</p>
       <p class="sub">Keep the quick unit tests on Verilator and send the long ones here.</p>
     </div>
-    <div class="run" id="run" role="img" aria-label="A CI workflow where one line changes from Verilator to fenvix run, then three long tests pass in a quarter of the time">
+    <div class="run" id="run" role="img" aria-label="A CI workflow where one line changes from Verilator to fenvix run, then three long tests pass in less than a fifth of the time">
       <div class="rh"><svg class="i" aria-hidden="true"><use href="#i-file-diff"/></svg><span>.github/workflows/soc.yml</span></div>
       <pre class="diff"><span class="d">  soc-regression:</span><span class="d">    runs-on: [self-hosted, aws]</span><span class="d">    steps:</span><span class="d">      - uses: actions/checkout@v4</span><span class="del" id="del">-     - run: make run-verilator</span><span class="add" id="add">+     - run: fenvix run --top soc</span></pre>
       <div class="tests" id="tests">
@@ -234,7 +235,7 @@
 </footer>
 
 <script src="vendor/gsap.min.js"></script>
-<script src="js/page.js"></script>
+<script src="js/page.js" onerror="document.documentElement.classList.remove('js')"></script>
 <script type="module" src="js/track.js" onerror="document.documentElement.classList.add('no3d')"></script>
 </body>
 </html>

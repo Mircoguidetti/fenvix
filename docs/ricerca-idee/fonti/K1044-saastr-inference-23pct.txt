@@ -1,7 +1,0 @@
-URL: https://saastr.com/inference-costs-average-23-of-revenue-at-ai-b2b-companies-how-will-you-pay-for-it
-Scaricata: 2026-12-13 20:10 UTC
-HTTP: 403 text/html 
----
-403 Forbidden
-403 Forbidden
-nginx
