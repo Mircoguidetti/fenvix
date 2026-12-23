@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fenvix Simulation</title>
-<meta name="claude:search" content="Simulation product page for Fenvix, a cycle-accurate RTL simulator on AWS FPGAs. Two sheets of thin woven black lines draw themselves one above the other, the Fenvix one 5.5 times sooner, then meet and become a single sheet with one blue thread. White page, large headline, marketing site.">
+<meta name="claude:search" content="Simulation product page for Fenvix, a cycle-accurate RTL simulator on AWS FPGAs. Two large 3D screens show the same chip booting Linux and print the same log: the Fenvix screen is done and lit blue while the Verilator one is still near the start. White page, large headline, marketing site.">
 <meta name="description" content="Same result as Verilator on every cycle, 5.5x faster. Fenvix simulates your RTL on AWS FPGAs.">
 <meta property="og:title" content="Fenvix Simulation: same result, 5.5x faster">
 <meta property="og:description" content="Every cycle matches Verilator. You just stop waiting for it.">
@@ -57,22 +57,26 @@
 <main id="main">
 <header class="hero" id="top">
   <div class="wrap head">
-    <h1>Same result.<br> 5.5x&nbsp;faster.</h1>
-    <div class="side">
-      <p class="lede">Every cycle matches Verilator. You just stop waiting for it.</p>
-      <div class="ctas">
-        <a class="btn ink big" href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#pricing">Get started <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-        <a class="btn out big" href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#ci">Read the docs</a>
-      </div>
+    <h1>Same result. <span>5.5x&nbsp;faster.</span></h1>
+    <p class="lede">Every cycle matches Verilator. You just stop waiting for it.</p>
+    <div class="ctas">
+      <a class="btn ink big" href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#pricing">Get started <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="btn out big" href="https://claude.ai/artifact/CLJ5QnkNboiY3C92YLyR1K#ci">Read the docs</a>
     </div>
   </div>
-  <!-- two sheets of the same weave; js/weave.js draws them -->
-  <div class="loom" id="loom" role="img" aria-label="Two identical sheets of thin woven lines. The Fenvix sheet is complete 5.5 times sooner than the Verilator sheet. When both are complete they meet and become one.">
-    <canvas class="sheet" id="vSheet"></canvas>
-    <canvas class="sheet" id="fSheet"></canvas>
-    <canvas class="sheet" id="glow"></canvas>
-    <span class="tag" id="fTag">Fenvix<span id="eq"> = Verilator</span></span><span class="tag" id="vTag">Verilator</span>
+  <!-- one boot log on two screens; js/screens.js draws them in 3D, each in its .scr box -->
+  <div class="duel" id="duel">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <figure class="">
+      <div class="scr" id="vScr"><img class="flat" src="img/verilator.webp" alt="" loading="lazy"></div>
+      <figcaption><span><b>Verilator</b> boots Linux in</span><strong>8 h</strong></figcaption>
+    </figure>
+    <figure class="us">
+      <div class="scr" id="fScr"><img class="flat" src="img/fenvix.webp" alt="" loading="lazy"></div>
+      <figcaption><span><b>Fenvix</b> boots Linux in</span><strong>1 h 27 min</strong></figcaption>
+    </figure>
   </div>
+  <p class="wrap note">The same chip, booting the same Linux. An 8-hour run as the example, worked out at 5.5x.</p>
 </header>
 </main>
 
@@ -85,6 +89,6 @@
 </footer>
 
 <script src="js/nav.js"></script>
-<script src="js/weave.js"></script>
+<script type="module" src="js/screens.js" onerror="document.documentElement.classList.add('no3d')"></script>
 </body>
 </html>

@@ -21,7 +21,8 @@ def metti(P, C):
             def innocua(e):
                 m = re.search(r"valore con segno \(CONST \??(\d+)\??'\??sh([0-9a-f]+)\) esteso con zeri", e); return bool(m) and int(m.group(2), 16) >> (int(m.group(1)) - 1) == 0
             est = [e for e in est if not innocua(e)]
-            est = [e for e in est if not (lambda m: m and (int(m.group(1)), int(m.group(2))) in cur)(re.match(r"riga (\d+) colonna (\d+):", e))]
+            # Q2g sulle espressioni: non per posizione ma una per una, in tabella.py (Posti, controlla_dubbie)
+            est = [e for e in est if not re.match(r"riga \d+ colonna \d+: (?:circt-verilog estende con|valore con segno \()|moore\.sext senza posizione", e)]
             if trovati or est: raise C.ErroreConversione("controlli Q2/Q5: " + "; ".join(est + trovati))
             hw, info = R.pipeline2(ir, lambda t: C._ferma_se_cicli(t))
             pulito, tolte = C.togli_coroutine_vuote(hw)
@@ -62,7 +63,8 @@ def metti(P, C):
     V2._stato = _stato
     vc = V2.converti
     def conv(self):
-        f = vc(self)
+        try: f = vc(self)
+        except RecursionError: raise C.ErroreConversione("ciclo di sola logica (un segnale che dipende da se stesso senza un registro in mezzo)") from None
         for d in list(f.regs.values()) + list(f.mems.values()):
             d["nome"] = umano(d["nome"])
             if d.get("vnome"): d["vnome"] = umano(d["vnome"])
