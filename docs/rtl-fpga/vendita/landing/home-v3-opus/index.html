@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fenvix home, versione Opus 5.6</title>
+<meta name="claude:search" content="Home page for Fenvix, a cycle-accurate RTL simulator that runs on AWS FPGAs. A 3D chip opens up and spreads over eight FPGAs as you scroll, then a working-day timeline, a draggable waveform comparison, a CI run and a rolling debug window. White and dark ink sections with a blue accent. Marketing site, landing page, product page.">
+<meta name="description" content="Fenvix runs your Verilog cycle by cycle on AWS FPGAs: the same result as Verilator, about 4x faster, inside your own AWS account.">
+<meta property="og:title" content="Fenvix: the same simulation, 4x faster">
+<meta property="og:description" content="Cycle-accurate RTL simulation on AWS FPGAs. The same result as Verilator, about 4x faster, inside your own AWS account.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230F1A1F' fill-rule='evenodd' d='M9.4 1.5h5.2a5.5 5.5 0 0 1 5.5 5.5v10a5.5 5.5 0 0 1-5.5 5.5H9.4a5.5 5.5 0 0 1-5.5-5.5V7a5.5 5.5 0 0 1 5.5-5.5zM8.6 2.3h4.2a3.6 3.6 0 0 1 3.6 3.6v12.2a3.6 3.6 0 0 1-3.6 3.6H8.6a3.6 3.6 0 0 1-3.6-3.6V5.9a3.6 3.6 0 0 1 3.6-3.6z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- icons: Lucide 0.469.0 (ISC) -->
+<svg class="sprite" aria-hidden="true">
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2" /> <rect width="6" height="6" x="9" y="9" rx="1" /> <path d="M15 2v2" /> <path d="M15 20v2" /> <path d="M2 15h2" /> <path d="M2 9h2" /> <path d="M20 15h2" /> <path d="M20 9h2" /> <path d="M9 2v2" /> <path d="M9 20v2" /></symbol>
+<symbol id="i-file-diff" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M9 10h6" /> <path d="M12 13V7" /> <path d="M9 17h6" /></symbol>
+<symbol id="i-file-down" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></symbol>
+<symbol id="i-move-horizontal" viewBox="0 0 24 24"><path d="m18 8 4 4-4 4" /> <path d="M2 12h20" /> <path d="m6 8-4 4 4 4" /></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol>
+<symbol id="i-scan-search" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <circle cx="12" cy="12" r="3" /> <path d="m16 16-1.9-1.9" /></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol>
+<symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+</svg>
+
+<nav id="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Fenvix home"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="mk1" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor"/><stop offset=".45" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity=".3"/></linearGradient></defs><path fill-rule="evenodd" fill="url(#mk1)" d="M9.4 1.5h5.2a5.5 5.5 0 0 1 5.5 5.5v10a5.5 5.5 0 0 1-5.5 5.5H9.4a5.5 5.5 0 0 1-5.5-5.5V7a5.5 5.5 0 0 1 5.5-5.5zM8.6 2.3h4.2a3.6 3.6 0 0 1 3.6 3.6v12.2a3.6 3.6 0 0 1-3.6 3.6H8.6a3.6 3.6 0 0 1-3.6-3.6V5.9a3.6 3.6 0 0 1 3.6-3.6z"/></svg>FENVIX</a>
+    <div class="links" id="links">
+      <div class="dd" id="dd">
+        <button class="ddb" id="ddb" aria-expanded="false" aria-controls="ddp">Product <svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <div class="ddp" id="ddp">
+          <a href="#speed"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg><span><b>Speed</b><small>About 4x faster than multithreaded Verilator</small></span></a>
+          <a href="#how"><svg class="i" aria-hidden="true"><use href="#i-cpu"/></svg><span><b>How it works</b><small>From your RTL to eight FPGAs</small></span></a>
+          <a href="#ci"><svg class="i" aria-hidden="true"><use href="#i-workflow"/></svg><span><b>CI integration</b><small>One line in the pipeline you already run</small></span></a>
+          <a href="#debug"><svg class="i" aria-hidden="true"><use href="#i-scan-search"/></svg><span><b>Debug</b><small>A waveform of the cycles before every failure</small></span></a>
+          <a href="#pricing"><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg><span><b>Pricing</b><small>By the hour, on your AWS bill</small></span></a>
+        </div>
+      </div>
+      <a href="#security">Security</a>
+      <a href="#start">Docs</a>
+    </div>
+    <div class="navr">
+      <a class="btn ink" href="#start">Get started</a>
+      <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- Hero and "how it works" share one 3D chip: it stays on screen while the captions scroll -->
+<div class="track" id="top">
+  <header class="hero" data-act="0">
+    <h1>The same simulation, 4x&nbsp;faster.</h1>
+    <p class="lede">Fenvix runs your Verilog cycle by cycle on AWS FPGAs. Same result as Verilator, about 4x faster on large SoCs.</p>
+    <div class="ctas">
+      <a class="btn ink big" href="#start">Get started <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="more" href="#how">See how it works</a>
+    </div>
+  </header>
+
+  <div class="stage" id="stage" aria-hidden="true">
+    <img src="img/chip.webp" alt="" id="poster" width="1100" height="1100">
+    <canvas id="chip"></canvas>
+    <div class="tags" id="tags">
+      <span data-at="core">64 RISC-V cores</span>
+      <span data-at="l2:mid">Shared cache</span>
+      <span class="xs" data-at="pcie">PCIe</span>
+      <span data-at="ddr2">Memory controller</span>
+    </div>
+    <div class="cyc" id="cyc"><small>Cycle</small><b>48,213,907</b></div>
+  </div>
+
+  <section class="acts" id="how" aria-label="How it works">
+    <article data-act="1">
+      <h2>It starts with your chip, as you wrote it.</h2>
+      <p>Point Fenvix at your top module. It reads Verilog, SystemVerilog and Chisel with standard open tools.</p>
+    </article>
+    <article data-act="2">
+      <h2>The compiler cuts it into small programs.</h2>
+      <p>Each piece runs on its own small processor, hundreds of them at once. The FPGA image never changes, so a one-line fix takes minutes to recompile and never waits for synthesis.</p>
+    </article>
+    <article data-act="3">
+      <h2>They spread over eight FPGAs.</h2>
+      <p>One AWS F2 instance holds up to eight of them. You launch it in your own account and stop it when the test ends.</p>
+    </article>
+    <article data-act="4">
+      <h2>And every cycle runs in step.</h2>
+      <p>All the processors run one cycle of your chip, exchange what changed, then start the next. That is why the state matches Verilator on every cycle.</p>
+    </article>
+  </section>
+</div>
+
+<section class="dark" id="speed">
+  <div class="wrap">
+    <div class="split">
+      <h2>The answer comes back while you still remember the question.</h2>
+      <div>
+        <p class="sub">Set how long your longest test takes in Verilator today. The rest of the working day follows.</p>
+        <label class="dial" for="hours"><span>Your longest test</span><output id="hoursOut" for="hours">8 h</output>
+          <input type="range" id="hours" autocomplete="off" min="2" max="24" step="1" value="8"></label>
+      </div>
+    </div>
+
+    <div class="day" id="day">
+      <div class="axis" id="axis" aria-hidden="true"></div>
+      <div class="lane"><div class="who"><b>Verilator</b><span id="vSum">First result at 17:00</span></div><div class="bar" id="vBar"></div></div>
+      <div class="lane"><div class="who"><b>Fenvix</b><span id="fSum">First result at 11:00</span></div><div class="bar" id="fBar"></div></div>
+      <div class="now" id="now" aria-hidden="true"><span>19:00</span></div>
+    </div>
+
+    <div class="score">
+      <div><strong id="vRuns">1</strong><p id="vText">full run in a working day with Verilator</p></div>
+      <div class="us"><strong id="fRuns">4</strong><p id="fText">full runs in the same day with Fenvix, with a fix between them</p></div>
+      <p class="note">Worked out at 4x, with 30 minutes to find and fix a bug between runs. For large SoCs, on the best multithreaded Verilator run. <button class="again" id="again"><svg class="i" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>Replay the day</button></p>
+    </div>
+  </div>
+</section>
+
+<section id="identical">
+  <div class="wrap split">
+    <h2>Drag across. Nothing changes.</h2>
+    <p class="sub">On the left, Verilator. On the right, Fenvix. The same signals carry the same values on the same cycles, so Verilator stays your reference and only the long tests move.</p>
+  </div>
+  <div class="wrap">
+    <div class="scope" id="scope">
+      <div class="sig" id="sig" aria-hidden="true"></div>
+      <div class="plot" id="plot">
+        <svg class="wv" id="wv" aria-hidden="true"></svg>
+        <svg class="wf" id="wf" aria-hidden="true"></svg>
+        <div class="handle" id="handle" aria-hidden="true"><i><svg class="i" aria-hidden="true"><use href="#i-move-horizontal"/></svg></i><span class="l">Verilator</span><span class="r">Fenvix</span></div>
+        <input type="range" id="wipe" autocomplete="off" min="0" max="100" value="50" step="0.5" aria-label="Move the line between the Verilator and the Fenvix waveform">
+      </div>
+    </div>
+    <p class="cap">An illustration: both sides draw one Verilator trace of PicoRV32, an open RISC-V core, counting in a loop.</p>
+  </div>
+</section>
+
+<section id="ci" class="line">
+  <div class="wrap duo">
+    <div class="txt">
+      <h2>One line of your pipeline changes.</h2>
+      <p class="sub">Fenvix runs on a CI runner in your AWS account, where Verilator runs today. GitHub Actions, GitLab CI and Jenkins see a normal exit code, and each run leaves a JUnit report.</p>
+      <p class="sub">Keep the quick unit tests on Verilator and send the long ones here.</p>
+    </div>
+    <div class="run" id="run" role="img" aria-label="A CI workflow where one line changes from Verilator to fenvix run, then three long tests pass in a quarter of the time">
+      <div class="rh"><svg class="i" aria-hidden="true"><use href="#i-file-diff"/></svg><span>.github/workflows/soc.yml</span></div>
+      <pre class="diff"><span class="d">  soc-regression:</span><span class="d">    runs-on: [self-hosted, aws]</span><span class="d">    steps:</span><span class="d">      - uses: actions/checkout@v4</span><span class="del" id="del">-     - run: make run-verilator</span><span class="add" id="add">+     - run: fenvix run --top soc</span></pre>
+      <div class="tests" id="tests">
+        <div class="th"><span>Test</span><span>Verilator</span><span>Fenvix</span></div>
+      </div>
+      <div class="rf" id="rf"><svg class="i" aria-hidden="true"><use href="#i-circle-check"/></svg><span id="rft">All checks have passed</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="debug" class="line">
+  <div class="wrap split">
+    <h2>When a test fails, the cycles before it are already saved.</h2>
+    <p class="sub">Fenvix keeps a rolling window of signal history while the test runs. A failure freezes the window and writes it out as FST or VCD, for GTKWave, Surfer or the viewer you use now.</p>
+  </div>
+  <div class="tape" id="tape" role="img" aria-label="A stream of simulated cycles. A window keeps the most recent ones. When a cycle fails, the window freezes and is saved as irq_storm.fst">
+    <canvas id="tapec"></canvas>
+    <div class="win" id="win"><span class="wl">In memory</span><span class="wr" id="tcyc">cycle 48,213,411</span><em class="file" id="file"><svg class="i" aria-hidden="true"><use href="#i-file-down"/></svg><b>irq_storm.fst</b></em></div>
+  </div>
+  <div class="wrap facts">
+    <p><b>Small files.</b> You get the window that matters, and no full dump filling the disk.</p>
+    <p><b>Repeatable.</b> Rerun the same seed and the failure lands on the same cycle.</p>
+  </div>
+</section>
+
+<section class="dark" id="security">
+  <div class="wrap">
+    <div class="split">
+      <h2>Your RTL stays in your AWS account.</h2>
+      <p class="sub">Fenvix installs from AWS Marketplace and runs on instances you launch, in your VPC, under your IAM policies. Marketplace rules bar sellers from reaching their customers' instances.</p>
+    </div>
+    <div class="ledger">
+      <div class="zero"><strong>0</strong><p>bytes of your design sent to&nbsp;Fenvix</p><p class="sub">Turn on VPC Flow Logs and see for yourself where the instance connects.</p></div>
+      <div class="log" id="log">
+        <div class="lh"><span>During a run</span><span>Moved inside your account</span></div>
+        <div class="rows" id="rows" aria-hidden="true"></div>
+        <div class="lt"><span>Total inside your account</span><b id="inside">0 GB</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="split">
+      <h2>Pay for the hours you simulate.</h2>
+      <p class="sub">Usage lands on the AWS invoice you already get. There are no seats and there is no hardware to buy.</p>
+    </div>
+    <div class="week" id="week" role="img" aria-label="One week, hour by hour. Only the hours with a test running are billed: 31 of 168 in this example">
+      <div class="wt"><span>One week, hour by hour</span><span><b id="billed">31</b> of 168 hours billed</span></div>
+      <div class="hoursrow" id="hrs"></div>
+      <div class="wd"><i>Mon</i><i>Tue</i><i>Wed</i><i>Thu</i><i>Fri</i><i>Sat</i><i>Sun</i></div>
+    </div>
+    <div class="plans">
+      <div>
+        <h3>On demand</h3>
+        <p>An hourly rate on top of the F2 instance, from AWS Marketplace. Start it for one test and stop it when the test ends.</p>
+      </div>
+      <div>
+        <h3>Team pilot</h3>
+        <p>A fixed price to bring up your own SoC and your own tests, end to end, together with the people who build the compiler. Sold as a private offer on AWS Marketplace.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final line" id="start">
+  <div class="wrap">
+    <h2>Start with your longest test.</h2>
+    <p class="sub">Subscribe on AWS Marketplace, launch an F2 instance in your account, then run one command.</p>
+    <div class="cmd"><code id="cmd">fenvix run --top soc --test linux_boot</code><button class="btn blue" id="copy"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Copy</span></button></div>
+  </div>
+  <canvas id="wafer" aria-hidden="true"></canvas>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="mk2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor"/><stop offset=".45" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity=".3"/></linearGradient></defs><path fill-rule="evenodd" fill="url(#mk2)" d="M9.4 1.5h5.2a5.5 5.5 0 0 1 5.5 5.5v10a5.5 5.5 0 0 1-5.5 5.5H9.4a5.5 5.5 0 0 1-5.5-5.5V7a5.5 5.5 0 0 1 5.5-5.5zM8.6 2.3h4.2a3.6 3.6 0 0 1 3.6 3.6v12.2a3.6 3.6 0 0 1-3.6 3.6H8.6a3.6 3.6 0 0 1-3.6-3.6V5.9a3.6 3.6 0 0 1 3.6-3.6z"/></svg>FENVIX</span>
+    <span>RTL simulation on AWS FPGAs</span>
+    <button class="pause" id="pause">Pause motion</button>
+    <div class="fl"><a href="#speed">Speed</a><a href="#how">How it works</a><a href="#ci">CI</a><a href="#debug">Debug</a><a href="#security">Security</a><a href="#pricing">Pricing</a></div>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="js/page.js"></script>
+<script type="module" src="js/track.js"></script>
+</body>
+</html>

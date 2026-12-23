@@ -4,7 +4,7 @@ Richiesta: Mirco, 19/12 07:45 UTC ("Falli partire"), sul passo 3 di `luce-giro4/
 calendario vero con latenza per core, in un file separato che usa il compilatore della fase 2 da fuori, e misurare
 quanto del guadagno della corsia veloce resta su PicoRV32 e Rocket; se possibile anche il Rocket a 64 core su 8 FPGA.
 Costo: 0 €. Nessun file del motore, del compilatore, dell'interprete o del giro 4 è cambiato: tutto è in
-`lab/rtl-fpga/corsia-calendario/` (README lì) e li usa da fuori.
+`lab/rtl-fpga/corsia-calendario/` (README lì) e li usa da fuori. **Nota del 23/12/2026:** i numeri con la corsia segnati in `riporti-corsia/RISULTATI.md` §2 vengono da calendari che spezzano riporti o che non sono stati contati; quelli validi della forma scelta sono in `riporti-corsia/RIMISURA.md` (cartella `../riporti-corsia/`).
 
 **Cosa vendiamo e a chi** (`PIANO-v4.md`): ore di simulazione RTL più veloci di Verilator, dentro la CI, a startup di
 chip che usano Verilator. Qui non ci sono numeri di mercato.
