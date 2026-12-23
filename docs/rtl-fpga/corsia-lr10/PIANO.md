@@ -96,11 +96,16 @@ Il revisore esterno del giro 3 ha provato che cercando più a lungo il VCPL dell
   stesso limite e **stesso ciclo, posto, porta e banco per tutti i 965.142 nodi** della versione Python.
 - **La ricerca è più lunga e parte da una corsia vuota**, invece che dall'insieme del modello del giro 4: a ogni passo vanno nella corsia le catene critiche dei C nodi che finiscono più tardi (prima solo una), 3
   giri di priorità per passo, fine dopo 40 passi senza migliorare. C è 16: con C 4 si trova quasi lo stesso (FPGA 5: 1.566 contro 1.578; FPGA 6: 2.202 contro 2.194) in
-  un tempo triplo. I valori sono stati scelti provando le FPGA 5 e 6 a 315 core, seme 1: lì il risultato è
+  1,7-2,8 volte il tempo. I valori sono stati scelti provando le FPGA 5 e 6 a 315 core, seme 1: lì il risultato è
   quindi un po' favorito; sulle altre FPGA, sugli altri semi e a 420 core no.
 - **Tre semi su tutte e 8 le FPGA**, non più solo sulla 5 e sulla 6: 72 corse (315 e 420 core con la corsia, 331 senza).
-- Il confronto senza corsia ha 30 giri di priorità: di più non serve, il numero smette di scendere subito.
-- La regola per decidere resta quella, con le stesse soglie.
+- Il confronto senza corsia ha 30 giri di priorità: con 250 giri la FPGA 5, che comanda, resta a 2.549 e la 6 scende da 2.549 a 2.540: la macchina non cambia (MISURATO dal
+  revisore del giro 4).
+- **La regola:** le soglie e i punti 1-3 restano quelli. Il punto 4 è cambiato dopo aver visto le FPGA 5 e 6 a 315 core, seme 1 (rilievo M1 del giro 3): prima il numero rifatto con più giri si riportava
+  accanto, ora decide il numero della ricerca lunga. Vale uguale per tutte le forme ed è stato scritto prima di ogni numero a 420 core.
+- **Aggiunte dopo, fuori dalla regola** (alle 04:50 UTC, dopo i semi 1 e 2): le stesse 24 divisioni a 420 core anche **senza** corsia, con la stessa ricerca del 331. Dicono se i core in più servono
+  per merito della corsia o della priorità corretta.
+- **Superati da questa sezione:** i punti 2, 3 e 5 di "Come" (opzioni, semi su poche FPGA) e "Tempo e piano B".
 
 ## Revisioni del piano
 
@@ -109,3 +114,5 @@ Il revisore esterno del giro 3 ha provato che cercando più a lungo il VCPL dell
 | 1 | 0 CRITICO, 1 ALTO, 5 MEDIO, 3 BASSO (`gstack/01-…`) | 0 / 0 / 2 / 3 (`gstack/02-…`) | NON PULITO: corretti tutti (regola per decidere, attesa, memoria, banchi, registri, nomi dei file, `--nf 16`) |
 | 2 | 0 / 1 / 1 / 4 (`gstack/03-…`): la corsia spezzava 2 riporti su 879 nella FPGA 5 e il ricontrollo non lo vedeva | 0 / 0 / 2 / 3 (`gstack/04-…`) | NON PULITO: corretti tutti, le due corse fatte si rifanno |
 | 3 | 0 / 0 / 0 / 3 (`gstack/05-…`) | 0 / 0 / 1 / 2 (`gstack/06-…`) | PULITO, con un medio (la ricerca troppo corta): cambiato il metodo come sopra, il nuovo codice passa dalla revisione dei risultati |
+
+Le revisioni del codice e dei risultati (giri 4-6) sono in `RISULTATI.md` §7.

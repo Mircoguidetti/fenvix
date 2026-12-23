@@ -28,7 +28,7 @@ def main():
         with open(f) as h:
             x = json.load(h)
         d[(x['k'], x['corsia'], x['seme'], x['fpga'])] = x
-    forme = ((331, False), (315, True), (420, True))
+    forme = ((331, False), (315, True), (420, True), (420, False))
     print('## VCPL di ogni FPGA (0-7) e della macchina: core, corsia, seme')
     macchina = {}
     for k, c in forme:
@@ -38,16 +38,27 @@ def main():
                 macchina[(k, c, s)] = max(v)
             print('vcpl', k, 'con' if c else 'senza', s, *('-' if x is None else x for x in v), macchina.get((k, c, s), '-'))
     print('## velocità a t_x 0, 2.74, 6.38 µs, seme per seme e mediana: da -> a')
-    for a, b in ((forme[0], forme[1]), (forme[1], forme[2]), (forme[0], forme[2])):
+    nome = {f: f"{f[0]}{'con' if f[1] else 'senza'}" for f in forme}
+    for a, b in ((forme[0], forme[1]), (forme[1], forme[2]), (forme[0], forme[2]), (forme[0], forme[3]), (forme[3], forme[2])):
         r = []
         for s in SEMI:
             if a + (s,) in macchina and b + (s,) in macchina:
                 r.append([velocita(macchina[a + (s,)], macchina[b + (s,)], t) for t in TX])
-                print('velocita', a[0], b[0], s, *(f'{x:.3f}' for x in r[-1]))
+                print('velocita', nome[a], nome[b], s, *(f'{x:.3f}' for x in r[-1]))
         if len(r) == len(SEMI):
-            print('velocita', a[0], b[0], 'mediana', *(f'{statistics.median(x):.3f}' for x in zip(*r)))
+            print('velocita', nome[a], nome[b], 'mediana', *(f'{statistics.median(x):.3f}' for x in zip(*r)))
+    print('## caso peggiore per la corsia: il 331 senza corsia al suo limite, sotto il quale quella divisione non può scendere, contro 315 con')
+    for s in SEMI:
+        v = [d.get((331, False, s, p), {}).get('limite') for p in range(8)]
+        if None not in v and (315, True, s) in macchina:
+            print('prudente', 331, 315, s, max(v), *(f'{velocita(max(v), macchina[(315, True, s)], t):.3f}' for t in TX))
+    print('## per i core in più: il 315 al limite con le istruzioni trovate (altre possono averne uno più basso) contro il 420 misurato')
+    for s in SEMI:
+        v = [d.get((315, True, s, p), {}).get('limite') for p in range(8)]
+        if None not in v and (420, True, s) in macchina:
+            print('prudente', 315, 420, s, max(v), *(f'{velocita(max(v), macchina[(420, True, s)], t):.3f}' for t in TX))
     print('## dalla misura già fatta (2.570, 331 core senza corsia, seme 1)')
-    for k, c in forme[1:]:
+    for k, c in forme[1:3]:
         m = [macchina[(k, c, s)] for s in SEMI if (k, c, s) in macchina]
         if len(m) == len(SEMI):
             print('da2570', k, statistics.median(m), *(f'{velocita(2570, statistics.median(m), t):.3f}' for t in TX))
@@ -57,7 +68,7 @@ def main():
         if len(m) == len(SEMI):
             print('margine', k, 'con' if c else 'senza', *(f'{F_MHZ * (35.96 - t) / statistics.median(m):.2f}' for t in TX[1:]))
     print('## corsia: core, istruzioni, SEND fatti e arrivati, XSEND, chi manda e chi riceve (massimi), registri nel banco più pieno, distacco dal limite %')
-    for k, c in forme[1:]:
+    for k, c in forme[1:3]:
         v = [x for (kk, cc, _s, _p), x in d.items() if (kk, cc) == (k, c)]
         if v:
             n = [x['ricontrollo'] for x in v]
@@ -65,7 +76,9 @@ def main():
                 'send_corsia', 'arrivi_corsia', 'xsend_corsia', 'mandano', 'ricevono', 'registri_max_banco')),
                 f"{min(100 * (x['vcpl'] / x['limite'] - 1) for x in v):.1f} {max(100 * (x['vcpl'] / x['limite'] - 1) for x in v):.1f}")
             lut = LUT_CORSIA + max(incroci(y['mandano'], y['ricevono']) for y in n)
-            print('lut', k, lut, (LUT_PRUDENTE - lut) // LUT_CORE, (LUT_PRUDENTE - lut) // k)
+            tutti = LUT_CORSIA + incroci(k, k)   # un circuito solo per tutte le FPGA: ogni core può parlare con la corsia
+            for nome, y in (('lut', lut), ('lut_tutti', tutti)):
+                print(nome, k, y, (LUT_PRUDENTE - y) // LUT_CORE, (LUT_PRUDENTE - y) // k)
     print('## registri dei core normali: pipeline, rete, core oltre 1.792 / 256 (massimi)')
     for k, c in forme:
         n = [x['ricontrollo'] for (kk, cc, _s, _p), x in d.items() if (kk, cc) == (k, c)]

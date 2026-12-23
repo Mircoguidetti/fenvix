@@ -1,0 +1,63 @@
+## VCPL di ogni FPGA (0-7) e della macchina: core, corsia, seme
+vcpl 331 senza 1 2481 2497 2398 2540 2505 2549 2549 2529 2549
+vcpl 331 senza 2 2523 2556 2264 2516 2498 2814 2546 2494 2814
+vcpl 331 senza 3 2510 2535 2275 2522 2521 2555 2538 2548 2555
+vcpl 315 con 1 2185 2161 1624 2160 2163 1578 2194 2171 2194
+vcpl 315 con 2 2154 2168 1642 2142 2178 1612 2200 2172 2200
+vcpl 315 con 3 2156 2162 1606 2188 2194 1629 2202 2172 2202
+vcpl 420 con 1 1931 1929 1473 1912 1919 1448 1933 1893 1933
+vcpl 420 con 2 1935 1912 1485 1903 1938 1447 1950 1934 1950
+vcpl 420 con 3 1900 1896 1490 1923 1899 1442 1931 1927 1931
+vcpl 420 senza 1 2289 2235 2176 2269 2268 2685 2519 2258 2685
+vcpl 420 senza 2 2291 2576 2116 2255 2322 2674 2320 2300 2674
+vcpl 420 senza 3 2281 2289 2073 2300 2281 2476 2302 2272 2476
+## velocità a t_x 0, 2.74, 6.38 µs, seme per seme e mediana: da -> a
+velocita 331senza 315con 1 1.162 1.123 1.094
+velocita 331senza 315con 2 1.279 1.213 1.162
+velocita 331senza 315con 3 1.160 1.122 1.093
+velocita 331senza 315con mediana 1.162 1.123 1.094
+velocita 315con 420con 1 1.135 1.100 1.074
+velocita 315con 420con 2 1.128 1.095 1.071
+velocita 315con 420con 3 1.140 1.104 1.077
+velocita 315con 420con mediana 1.135 1.100 1.074
+velocita 331senza 420con 1 1.319 1.235 1.175
+velocita 331senza 420con 2 1.443 1.328 1.244
+velocita 331senza 420con 3 1.323 1.239 1.177
+velocita 331senza 420con mediana 1.323 1.239 1.177
+velocita 331senza 420senza 1 0.949 0.960 0.968
+velocita 331senza 420senza 2 1.052 1.042 1.033
+velocita 331senza 420senza 3 1.032 1.025 1.019
+velocita 331senza 420senza mediana 1.032 1.025 1.019
+velocita 420senza 420con 1 1.389 1.287 1.213
+velocita 420senza 420con 2 1.371 1.275 1.204
+velocita 420senza 420con 3 1.282 1.208 1.155
+velocita 420senza 420con mediana 1.371 1.275 1.204
+## caso peggiore per la corsia: il 331 senza corsia al suo limite, sotto il quale quella divisione non può scendere, contro 315 con
+prudente 331 315 1 2441 1.113 1.086 1.065
+prudente 331 315 2 2424 1.102 1.078 1.059
+prudente 331 315 3 2416 1.097 1.074 1.056
+## per i core in più: il 315 al limite con le istruzioni trovate (altre possono averne uno più basso) contro il 420 misurato
+prudente 315 420 1 2099 1.086 1.063 1.047
+prudente 315 420 2 2111 1.083 1.061 1.045
+prudente 315 420 3 2109 1.092 1.068 1.050
+## dalla misura già fatta (2.570, 331 core senza corsia, seme 1)
+da2570 315 2200 1.168 1.128 1.097
+da2570 420 1933 1.330 1.243 1.181
+## margine sul traguardo (3 volte Verilator): clock (35,96 µs - t_x) / VCPL, mediana dei semi, t_x 2.74 e 6.38
+margine 331 senza 3.25 2.89
+margine 315 con 3.77 3.36
+margine 420 con 4.30 3.83
+margine 420 senza 3.11 2.77
+## corsia: core, istruzioni, SEND fatti e arrivati, XSEND, chi manda e chi riceve (massimi), registri nel banco più pieno, distacco dal limite %
+corsia 315 12627 4028 5757 4 137 272 256 0.1 6.9
+lut 315 58196 314 3264
+lut_tutti 315 74176 309 3213
+corsia 420 10727 3312 4845 1 191 213 256 1.2 8.6
+lut 420 57408 314 2449
+lut_tutti 420 89996 304 2372
+## registri dei core normali: pipeline, rete, core oltre 1.792 / 256 (massimi)
+registri 331 senza 645 234 0
+registri 315 con 679 253 0
+registri 420 con 603 138 0
+registri 420 senza 592 108 0
+## corse 331 senza: 24 315: 24 420: 24 420 senza: 24

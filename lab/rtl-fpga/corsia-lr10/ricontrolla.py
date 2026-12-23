@@ -253,7 +253,7 @@ def guasti(W, esporta, d, k_core, N):
     una_lst = primo(lambda z: z[0] == 'op' and I[z[3]]['nome'] == 'LST')
     un_op = primo(lambda z: z[0] == 'op' and 'mem' not in I[z[3]] and z[5] > 500)
     stesso = primo(lambda z: z[1] == nodi[un_op][1] and z[5] != nodi[un_op][5])
-    invio = primo(lambda z: z[0] == 'invio' and z[2] < base and z[5] > 500)
+    invio = primo(lambda z: z[0] == 'invio' and z[1] < base and z[2] < base and z[5] > 500)
     letti = {(I[z[3]][f], z[1]) for z in nodi if z[0] == 'op' and z[5] > 0 for f in CAMPI if f in I[z[3]]}
     lento = primo(lambda z: z[0] == 'scrivi' and z[5] > 100 and (z[4], z[1]) in letti)
     copia = primo(lambda z: z[0] == 'copia' and z[5] > 100 and (z[4], z[2]) in letti)
@@ -286,6 +286,7 @@ def main():
     a.add_argument('disegni', nargs='+')
     a.add_argument('--guasti', action='store_true')
     a.add_argument('--o')
+    a.add_argument('--registri', type=int, default=256, help='registri per banco della corsia nei .cal')
     o = a.parse_args()
     male, righe = False, []
     for f in o.disegni:
@@ -293,7 +294,7 @@ def main():
         W, esporta = lr10.programma(o.pezzi, nome[1])
         W = lut.fondi(W)[0]
         if f.endswith('.cal'):
-            d = leggi_cal(f, W, esporta)
+            d = dict(leggi_cal(f, W, esporta), prof=o.registri)
         else:
             with open(f, 'rb') as h:
                 d = pickle.load(h)

@@ -1,10 +1,10 @@
 // Il calendario della corsia, veloce. Stesse regole di tre programmi Python usati da fuori, nello stesso ordine (così i numeri
-// sono uguali, `prove.sh`): il grafo di `fase2/compilatore/calendario.py` (`pianifica`), il calendario a lista di
+// sono uguali, `prove.py`): il grafo di `fase2/compilatore/calendario.py` (`pianifica`), il calendario a lista di
 // `corsia-calendario/calendario_corsia.py` (`calendario_lista`, `migliora`, `affina`) e i banchi di `registri/calendario_vincolato.py`.
 // Perché: un calendario di lr10 in Python chiede 7 secondi, qui 0,2; così si può cercare più a lungo su tutte le FPGA.
 // Una catena di riporto va nella corsia intera: un SEND azzera il riporto (ISA §4).
 //
-// Uso: corsia FILE.bin USCITA.cal --giri G0 [--passi S --giri-passo G --pazienza Q --catene C] [--parti FILE] [--Lf 4 --salto 4 --nf 8]
+// Uso: corsia FILE.bin USCITA.cal --giri G0 [--passi S --giri-passo G --pazienza Q --catene C] [--parti FILE] [--Lf 4 --salto 4 --nf 8 --registri 256]
 //   FILE.bin da `prepara.py`. Senza --passi: nessuna corsia (o quella di --parti), solo la priorità corretta, G0 giri.
 //   Con --passi: a ogni passo le istruzioni della catena critica (delle C catene che finiscono più tardi) vanno nella corsia, poi G giri; si ferma dopo Q passi senza migliorare.
 // Scrive il calendario migliore in USCITA.cal e una riga JSON con i numeri.
@@ -27,13 +27,13 @@ typedef pair<int, int> Coppia;
 
 enum { CALCOLO, INVIO, SCRIVI, COPIA, XINVIO };          // tipo di nodo, come in calendario.py
 enum { ALTRO, COSTANTE, INGRESSO, STATO };               // da dove viene un valore
-const int L = 14, PROF = 256, CICLI = 12000;             // CICLI: più lungo di così non è un programma (P_MAX 4.096)
+const int L = 14, CICLI = 12000;                         // CICLI: più lungo di così non è un programma (P_MAX 4.096)
 
 struct Istr { int core, rd, mem_tipo, mem, riporto, n, legge[4]; };   // mem_tipo 1 LLD, 2 LST
 struct Parola { int x, next, fuori; };                   // parola di stato; fuori: va mandata a un'altra FPGA
 struct Nodo { int tipo, core, dest, k, x, h; };
 
-static int NX, NY, BASE, Lf = 4, SALTO = 4, NF = 8;      // BASE: il core della corsia
+static int NX, NY, BASE, Lf = 4, SALTO = 4, NF = 8, PROF = 256;      // BASE: il core della corsia; PROF: registri per banco
 static vector<int> genere, uscita, next_di;
 static vector<Istr> istr;
 static vector<Parola> stato;
@@ -436,7 +436,7 @@ static string elenco(const vector<int> &v) {
 
 int main(int argc, char **argv) {
     if (argc < 3) muori("uso: corsia FILE.bin USCITA.cal --giri G0 [--passi S --giri-passo G --pazienza Q] [--parti FILE]");
-    map<string, int> opz = {{"--giri", 0}, {"--passi", 0}, {"--giri-passo", 2}, {"--pazienza", 8}, {"--catene", 1}, {"--Lf", 4}, {"--salto", 4}, {"--nf", 8}};
+    map<string, int> opz = {{"--giri", 0}, {"--passi", 0}, {"--giri-passo", 2}, {"--pazienza", 8}, {"--catene", 1}, {"--Lf", 4}, {"--salto", 4}, {"--nf", 8}, {"--registri", 256}};
     const char *parti = nullptr;
     for (int i = 3; i + 1 < argc; i += 2) {
         if (string(argv[i]) == "--parti") parti = argv[i + 1];
@@ -444,7 +444,7 @@ int main(int argc, char **argv) {
         else muori(string("opzione ") + argv[i]);
     }
     if (argc % 2 == 0) muori("un'opzione senza valore");
-    Lf = opz["--Lf"]; SALTO = opz["--salto"]; NF = opz["--nf"];
+    Lf = opz["--Lf"]; SALTO = opz["--salto"]; NF = opz["--nf"]; PROF = opz["--registri"];
     if (NF < 1 || NF > 16) muori("nf da 1 a 16");
     auto inizio = chrono::steady_clock::now();
     FILE *f = fopen(argv[1], "rb");

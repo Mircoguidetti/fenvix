@@ -4,9 +4,9 @@ rifà. Con P:K:N:SEME:senza niente corsia, solo la priorità corretta (30 giri).
 
 La ricerca è la stessa per tutte: si parte da una corsia vuota, a ogni passo ci vanno le catene critiche dei C nodi che finiscono più tardi, 3 giri di
 priorità per passo, fine dopo 40 passi senza migliorare; C 16. Scelta provando le FPGA 5 e 6 a 315 core:
-C 4 chiede il triplo del tempo e dà quasi lo stesso (1.566 contro 1.578 e 2.202 contro 2.194).
+C 4 chiede 1,7-2,8 volte il tempo e dà quasi lo stesso (1.566 contro 1.578 e 2.202 contro 2.194).
 Dove la forma senza corsia è già in o8-memorie, il VCPL di partenza deve essere uguale.
-Uso: venv-o8/python -I tutte.py CORSIA PEZZI CARTELLA [--divisioni 2] [--ricerche 2] CONF ...
+Uso: venv-o8/python -I tutte.py CORSIA PEZZI CARTELLA [--divisioni 1] [--ricerche 3] CONF ...
 """
 import argparse
 import concurrent.futures as cf
@@ -49,6 +49,8 @@ def cerca(t, o):
         for x in prove:
             nome = f"{b}-c{x['catene']}.cal"
             os.replace(nome, cal) if x is m else os.remove(nome)
+    if (m['Lf'], m['salto'], m['nf']) != (4, 4, 8):
+        raise RuntimeError(f'{t}: forma della corsia {m}')
     oggi = prove[0]['giri'][0]
     o8 = os.path.join(QUI, '..', 'o8-memorie', 'risultati', 'lr10sm', base + '.json')
     gia = json.load(open(o8))['vcpl'] if os.path.exists(o8) else None
@@ -72,8 +74,8 @@ def main():
     a.add_argument('pezzi')
     a.add_argument('cartella')
     a.add_argument('conf', nargs='+')
-    a.add_argument('--divisioni', type=int, default=2)
-    a.add_argument('--ricerche', type=int, default=2)
+    a.add_argument('--divisioni', type=int, default=1)    # a 420 core una divisione chiede 6,4 GB
+    a.add_argument('--ricerche', type=int, default=3)
     o = a.parse_args()
     fare = [t for t in o.conf if not os.path.exists(os.path.join(RIS, leggi(t)[2] + leggi(t)[3] + '.json'))]
     chiavi, persi = {}, []
