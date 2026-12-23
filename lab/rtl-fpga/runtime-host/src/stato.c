@@ -386,7 +386,7 @@ static int foto_sana(const fnxrt *rt, const fnxrt_foto *f) {
   for (uint32_t i = 0; i < rt->nmem; i++)
     for (uint32_t z = 0; z < rt->mem[i].voci; z++)
       if (troppo_largo(f->v + rt->mem[i].off + (size_t)z * parole32(rt->mem[i].w), rt->mem[i].w)) return 0;
-  for (size_t g = 0; g < f->ncoda; g++)
+  for (size_t g = 0; rt->nbing && g < f->ncoda; g++)      /* senza parole il numero viene dal file: non lo limita niente */
     for (uint32_t i = 0; i < rt->ning; i++)
       if (troppo_largo(f->v + f->nstato + g * f->ngruppo + rt->ing[i].banco, rt->ing[i].w)) return 0;
   return 1;

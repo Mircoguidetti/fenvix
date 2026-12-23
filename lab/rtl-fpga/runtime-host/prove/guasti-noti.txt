@@ -46,3 +46,5 @@ stato.c	1	size_t cap = 2 * (l->n + altri);	size_t cap = 2 + (l->n + altri);	camb
 stato.c	1	size_t m = 0;	size_t m = 1;	valore iniziale che non si legge mai così
 stato.c	1	size_t nt = 0, parole = 0;	size_t nt = 0, parole = 1;	cambia solo quanta memoria si chiede in anticipo, o quante volte
 stato.c	1	uint64_t nc = 0;	uint64_t nc = 1;	valore iniziale che non si legge mai così
+json.c	2	return 0;	return -1;	l'errore resta scritto in l->esito: il documento è rifiutato lo stesso con il primo testo
+stato.c	1	for (uint32_t i = 0; i < rt->nreg; i++)	for (uint32_t i = 0; i <= rt->nreg; i++)	la voce in più di rt->reg c'è sempre ed è a 0: larghezza 0, quindi niente da controllare

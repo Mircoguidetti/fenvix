@@ -1,0 +1,23 @@
+#!/bin/bash
+# Una parte della corsa sulle raccolte, su una macchina GitHub Actions (PIANO.md sezioni 5.4 e 6).
+# Uso: bash corri.sh PARTE PARTI    Cosa correre: github/corsa.txt, righe "elenco modo".
+set -euo pipefail
+QUI=$(cd "$(dirname "$0")" && pwd); RADICE=$(cd "$QUI/.." && pwd); RTL=$(cd "$RADICE/.." && pwd)
+export DEST=${DEST:-$HOME/strumenti} RACC_LAVORO=${RACC_LAVORO:-$HOME/lavoro}
+mkdir -p "$RACC_LAVORO"
+grep -m1 'model name' /proc/cpuinfo; nproc; free -g | sed -n 2p; g++ --version | head -1; python3 --version
+t0=$(date +%s)
+bash "$RTL/installa.sh" > "$RACC_LAVORO/installa.log" 2>&1 || tail -3 "$RACC_LAVORO/installa.log"
+source "$DEST/ambiente.sh"
+verilator --version | grep -F "5.054"            # se manca si ferma qui
+circt-verilog --version | grep -F "1.165.0"
+echo "TEMPO strumenti $(( $(date +%s) - t0 )) s"
+esito=0
+while read -r elenco modo; do
+  [[ -z "$elenco" || "$elenco" == \#* ]] && continue
+  t0=$(date +%s)
+  python3 -I "$RADICE/raccolte/scarica.py" "$QUI/$elenco" "$RACC_LAVORO/raccolte"
+  echo "TEMPO raccolte $(( $(date +%s) - t0 )) s"
+  python3 -I "$RADICE/raccolte/elenco.py" "$QUI/$elenco" "$RACC_LAVORO/raccolte" "$modo" "$1/$2" 4 || esito=1
+done < "$QUI/corsa.txt"
+exit $esito

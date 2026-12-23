@@ -8,14 +8,18 @@ static Conf conf_durata(int n, double k, int extra) {
   return c;
 }
 struct Giro { double tutto, da_ultima, prima; bool bene; std::string perche; };
-static Giro un_giro(const Conf &c, uint64_t seme, const std::vector<std::array<int, 3>> &lotti, int copie = 1) {
-  Corsa k(c, seme); k.spegni(); k.nuovi_canali(); k.can.clear();
+// un canale per ogni {da, a, righe}, con `copie` lotti; poi si accende
+static void solo_questi(Corsa &k, const std::vector<std::array<int, 3>> &lotti, int copie) {
+  k.spegni(); k.nuovi_canali(); k.can.clear();
   for (int i = 0; i < 9; i++) { k.arrivo[i].clear(); k.parte[i].clear(); }
   for (auto &l : lotti) {
     uint16_t num = (uint16_t)k.can.size();
     k.arrivo[l[1]][num] = k.parte[l[0]][num] = (int)num; k.can.push_back({l[0], l[1], num, num, std::min(copie, 4), std::min(copie, 4), copie, l[2]});
   }
   k.accendi();
+}
+static Giro un_giro(const Conf &c, uint64_t seme, const std::vector<std::array<int, 3>> &lotti, int copie = 1) {
+  Corsa k(c, seme); solo_questi(k, lotti, copie);
   for (uint64_t i = 0, z = 1000 + k.caso(200); i < z; i++) k.passo();       // sguardi già in fila, in una fase a caso
   k.traffico = true; k.gira(); k.controlla_fine();
   return {(double)(k.ultima_rx - k.prima_tx), (double)(k.ultima_rx - k.ultima_tx), (double)(int64_t)(k.prima_rx - k.ultima_tx), !k.rotta(), k.perche()};

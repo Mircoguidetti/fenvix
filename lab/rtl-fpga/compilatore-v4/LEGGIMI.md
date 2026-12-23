@@ -33,6 +33,9 @@ Due compilazioni insieme con lo stesso `--uscita` non si possono fare: la second
 all'inizio, anche se poi un parametro è fuori dai limiti. Resta solo se la riga di comando è scritta male (opzione che non esiste, `--passi 3`): in quel
 caso il compilatore non parte.
 
+Una memoria che nessuna istruzione legge o scrive (capita con `--tieni-stato-morto`) va nel core con memoria più vuoto, dalla più grande in giù. Se
+queste memorie riempiono quasi tutto (nel caso trovato, il 98 %), il compilatore può dire che non stanno anche se un'altra sistemazione c'è: servono più core.
+
 ## File
 | File | Che cosa fa |
 | --- | --- |
