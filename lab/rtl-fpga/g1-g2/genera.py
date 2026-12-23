@@ -216,7 +216,9 @@ def controlla_albero(moduli, tipi):
                 if any(not v for v in voci) and None not in valori and len(set(valori)) == len(valori):
                     continue
                 # senza `default` ma con tutti i valori del selettore, costanti e diversi: non può fallire nemmeno così
-                # (revisore esterno del giro 17, BASSO: 4 valori su 2 bit, o tutti gli stati di un enum)
+                # (revisore esterno del giro 17, BASSO: 4 valori su 2 bit, o un enum che usa tutti i valori dei suoi bit;
+                # un enum con meno stati, o `0: 1: 2: 3:` senza larghezza su un selettore che Verilator porta a 32 bit, si
+                # ferma: revisori del giro 18, BASSO)
                 w = _larghezza_tipo((_unico(n.get('exprp')) or {}).get('dtypep'), tipi)
                 if all(voci) and None not in valori and w is not None and w <= 16 and \
                         len(set(valori)) == len(valori) == 2 ** w:
@@ -395,8 +397,39 @@ PEZZO_TEMPO = re.compile(r'"(?:\\.|[^"\\\n])*"|(?P<dir>^[ \t]*`(?:timescale|defa
                          re.MULTILINE)
 
 
+CONTROLLO = re.compile(r'`(ifdef|ifndef|elsif)\b[ \t]*(\([^)\n]*\)|[A-Za-z_][A-Za-z0-9_$]*)')
+GUARDIA = re.compile(r'`ifndef[ \t]+([A-Za-z_][A-Za-z0-9_$]*)\s*`define[ \t]+\1[ \t]*(?:\n|$)')
+COMMENTO = re.compile(r'"(?:\\.|[^"\\\n])*"|//[^\n]*|/\*.*?\*/', re.S)
+
+
+def macro_controllate(file_v, pre):
+    """-> nomi delle macro che i file del chip (e i loro `include`, presi dalle righe `line di Verilator -E) controllano
+    con `ifdef, `ifndef o `elsif, meno quelle usate solo come guardia di un include (`ifndef X subito seguito da
+    `define X vuoto). Il guscio è fatto con lo stato che queste macro hanno in `genera.py` (solo quelle di Verilator):
+    un banco che ne definisce una con `+define+` o in un file prima del chip cambierebbe il chip e non il guscio
+    (revisore esterno del giro 18, MEDIO: con `+define+LUNGO` il banco dopo il chip faceva 20 cicli, dopo il guscio 5)."""
+    letti = []
+    for m in re.finditer(r'^`line \d+ "((?:\\.|[^"\\])*)"', pre(*file_v, piatto=False), re.M):
+        f = m.group(1).replace('\\"', '"').replace('\\\\', '\\')
+        if f not in letti and os.path.isfile(f):
+            letti.append(f)
+    for x in file_v:
+        if os.path.abspath(x) not in map(os.path.abspath, letti):
+            letti.append(x)
+    prove, guardie = {}, {}
+    for f in letti:
+        t = COMMENTO.sub(lambda m: '\n' * m.group(0).count('\n') + ' ', open(f, errors='surrogateescape').read())
+        for m in CONTROLLO.finditer(t):
+            for n in re.findall(r'[A-Za-z_][A-Za-z0-9_$]*', m.group(2)):
+                prove[n] = prove.get(n, 0) + 1
+        for m in GUARDIA.finditer(t):
+            guardie[m.group(1)] = guardie.get(m.group(1), 0) + 1
+    return sorted(n for n, k in prove.items() if guardie.get(n, 0) < k)
+
+
 def direttive_da_verilog(file_v, top=None):
-    """-> (righe da mettere in testa al guscio, righe da mettere dopo il modulo del guscio). Le direttive e i
+    """-> (righe da mettere in testa al guscio, righe da mettere dopo il modulo del guscio, righe da mettere dentro,
+    [(macro controllata dal chip, definita in genera.py)], vedi macro_controllate). Le direttive e i
     `define` di un file valgono anche per i file compilati dopo (IEEE 1800 §22.5.1, §22.7): un banco senza `timescale`
     dopo il chip prende quello del chip, un `ifdef del banco vede le macro del chip. Il guscio le ripete, nello stesso
     ordine, così il banco dopo il guscio vede lo stesso (revisore esterno del giro 14, ALTO: `#5` diventava 5 ps e il
@@ -411,8 +444,9 @@ def direttive_da_verilog(file_v, top=None):
     senza un tempo loro, V3LinkLevel.cpp: revisore gstack del giro 16, ALTO, il guscio faceva 12.000 cicli invece di
     12)."""
     verilator = os.path.join(os.environ.get('FNX_STRUMENTI', '/home/claude/strumenti'), 'inst', 'bin', 'verilator')
-    def pre(*arg):
-        r = subprocess.run([verilator, '-E', '-P', '-Wno-fatal', *_cartelle(file_v), *arg], capture_output=True, text=True)
+    def pre(*arg, piatto=True):
+        r = subprocess.run([verilator, '-E', *(['-P'] if piatto else []), '-Wno-fatal', *_cartelle(file_v), *arg],
+                           capture_output=True, text=True)
         if r.returncode:
             raise ErroreGuscio(f'Verilator -E (direttive del chip) si è fermato: {r.stderr[-500:]}')
         return r.stdout
@@ -462,7 +496,9 @@ def direttive_da_verilog(file_v, top=None):
         return out
     gia = set(macro(base))
     definite = [m for m in macro(fine) if m not in gia]
-    return prima, righe + definite, dentro
+    di_verilator = {m.group(1) for m in re.finditer(r'^`define[ \t]+([A-Za-z_][A-Za-z0-9_$]*)', base, re.M)}
+    controllate = [(n, n in di_verilator) for n in macro_controllate(file_v, pre)]
+    return prima, righe + definite, dentro, controllate
 
 
 def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=(), accettati=(), confronto='',
@@ -508,14 +544,24 @@ def testo_sv(top, clock, ingressi, uscite, fnxm, sha, porte, inizi, bloccanti=()
     for m in case_tenuti:
         r.append(f'// ATTENZIONE: {m}')
     r.append(f'// Confronto del chip in Verilator con il suo FNX-IR prima di scrivere il guscio: {confronto}')
-    prima, dopo, dentro = direttive if direttive is not None else ([], [], [])
+    prima, dopo, dentro, controllate = direttive if direttive is not None else ([], [], [], [])
     if direttive is None:
         r.append('// Direttive e `define del file del chip: non lette (senza --verilog); un banco che le eredita dal file '
                  'del chip qui non le trova')
     elif dopo:
         r.append('// Il `timescale, le direttive e i `define del file del chip sono ripetuti alla fine, così valgono per i '
                  'file compilati dopo come con il chip')
-    r = list(prima) + r
+    guardie = []
+    if controllate:
+        guardie.append('// Macro che il file del chip controlla con `ifdef/`ifndef/`elsif: il guscio è fatto con il loro stato in '
+                       'genera.py (definite solo quelle di Verilator). Se il banco ne cambia una (+define+ o un file '
+                       'compilato prima), qui il guscio non compila e dice quale: per quel banco serve il chip vero (genera.py non passa '
+                       'ancora i `define al chip, scritto fra i limiti)')
+        for n, c in controllate:
+            guardie += [f'`{"ifndef" if c else "ifdef"} {n}',
+                        f'`FNX_GUSCIO_FERMO_la_macro_{n}_{"non_e_definita" if c else "e_definita"}_nel_banco_ma_il_guscio_e_fatto_'
+                        f'{"con" if c else "senza"}', '`endif']
+    r = guardie + list(prima) + r
     # gli argomenti delle funzioni DPI si chiamano come le porte: il chandle si chiama fnx_g (i nomi fnx_ sono
     # vietati alle porte), così una porta `g` non si scontra (revisore esterno del giro 1)
     r += [f'module {top} (', ',\n'.join(decl_porte), ');', *[f'  {x}' for x in dentro],
@@ -686,7 +732,7 @@ def genera(top, f, cartella, senza=(), F=1, porte_v=None, bloccanti=None, rappor
            ''.join(f'; ATTENZIONE: {m}' for m in case_tenuti),
            f'confronto con Verilator a ingressi a caso: {esito_confronto}',
            ('direttive e `define del file del chip ripetuti nel guscio: ' +
-            (f'in testa {"; ".join(direttive[0]) or "niente"}, {len(direttive[1])} righe dopo il modulo, {" ".join(direttive[2]) or "niente"} dentro il modulo' if direttive is not None else
+            (f'in testa {"; ".join(direttive[0]) or "niente"}, {len(direttive[1])} righe dopo il modulo, {" ".join(direttive[2]) or "niente"} dentro il modulo; macro controllate dal chip con `ifdef, il guscio si ferma se il banco le cambia: {", ".join(n for n, _c in direttive[3]) or "nessuna"}' if direttive is not None else
              'non letti, senza --verilog')),
            f'larghezze: {sorted({w for _n, w, _x in ingressi} | {u[1] for u in uscite})}',
            f'file .fnxm {fnxm}, sha256 {sha}']
