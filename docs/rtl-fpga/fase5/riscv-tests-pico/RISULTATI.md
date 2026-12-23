@@ -41,7 +41,8 @@ volta.
 - **`$display` non serve** per questi programmi: scrivono l'esito in memoria, e il banco lo legge da lì.
 
 ## Come rifarlo
-Comandi in `PIANO.md` §5. Da 3 a 5 minuti in tutto, su 4 core (MISURATO).
+Comandi in `PIANO.md` §5. In tutto circa 3 minuti su 4 core (dagli orari dei file), 5 e mezzo con altri lavori sulla
+stessa macchina (MISURATO dai revisori del giro 3).
 
 ## Revisioni
 Skill gstack 1.111.7.0 e, in ogni giro, un revisore esterno nuovo: un'altra istanza di Claude con solo i file e la domanda
@@ -51,3 +52,4 @@ Skill gstack 1.111.7.0 e, in ogni giro, un revisore esterno nuovo: un'altra ista
 | --- | --- | --- | --- | --- |
 | 1 | piano | plan-eng-review: 0 / 1 / 3 / 4 | 0 / 1 / 0 / 3 | non pulito: la seconda conversione scritta nel piano si fermava. Corretto |
 | 2 | piano corretto, codice, risultati | review, tutti gli specialisti: 0 / 0 / 1 / 4 | 0 / 0 / 0 / 2 | puliti tutti e due; il medio era `sltu` mai provata. Corretto |
+| 3 | correzioni e tutto da capo, revisori nuovi | review, tutti gli specialisti: 0 / 0 / 0 / 1 | 0 / 0 / 0 / 0 | **puliti tutti e due**. Il basso era la frase sui minuti: corretto e chiuso qui (regola del 22/12: solo bassi). Il codice non è cambiato dopo il giro 3 |
