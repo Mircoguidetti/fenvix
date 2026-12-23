@@ -8,7 +8,7 @@ CONSEGNA = 28                       # 7 lotti in arrivo, 4 cicli l'uno, nella st
 VCPL = (3074, 3164)                 # MISURATO, due divisioni: ../../lr10-fnxir/RISULTATI-LR10.md §4
 TX = (2.74, 6.38)                   # µs, STIMATO, leggero e pesante: stesso file
 DENTRO, PASSI = 693, 147            # scambio dentro la macchina e passi di consegna: i più alti del conto del caricatore, un limite alto (lr10_scambio.txt)
-CATENA = 99 * 14                    # la fila di istruzioni più lunga di lr10, 99 (o8-memorie/RISULTATI-O8.md §2): di più non si aspetta
+CATENA = 99 * 14                    # la fila di istruzioni più lunga di lr10, 99 (o8-memorie/RISULTATI-O8.md §2). IPOTESI: con i viaggi fra i core può essere di più
 XRCV = 1.024                        # quanto si allunga il programma della v4, il più alto dei 6 misurati sul 64 core (xrcv.txt)
 # --- Rocket 64 core, 96 core per FPGA, compilazioni a0, a1, a2, MISURATI: ../../quota-scambio/RISULTATI.md §1, §2 e §4
 X64 = {'lento': 2666, 'veloce': 1700}

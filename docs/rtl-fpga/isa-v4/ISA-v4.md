@@ -434,7 +434,7 @@ MISURATO, 4.610-5.144 con le `XRCV`; t_x 3,56-7,51 µs STIMATO). Programma `docs
   Un banco di prova che interviene a ogni ciclo va servito con un programma reattivo (§5.5) o con V = 1.
 - **V = 1 con i lotti:** con scadenze a 0 nasconde tutto lo scambio se le operazioni che servono ad altre FPGA finiscono nel primo 21-55 % del
   calcolo (VCPL; 12-46 % con l'X del caricatore); nel resto si fanno quelle locali. Una scadenza più tardi sposta il limite della stessa quantità (§5.4).
-  In che punto finiscono davvero, e quando servono i valori ricevuti, è misurato sul Rocket a 64 core (`docs/rtl-fpga/quota-scambio/RISULTATI.md` §2); su lr10 no. È la voce B della catena del piano, usa le stesse regole e chiede meno al
+  In che punto finiscono davvero è misurato sul Rocket a 64 core (`docs/rtl-fpga/quota-scambio/RISULTATI.md` §2), su lr10 no; quando servono i valori ricevuti lì non ha un numero. È la voce B della catena del piano, usa le stesse regole e chiede meno al
   compilatore. **Consiglio di cominciare da lì** e passare a V = 2 se non basta. Nemmeno V = 2 scende sotto L + X più il calcolo
   fra un valore ricevuto e quello mandato che ne dipende (§5.4): V = 2 toglie l'obbligo di mandare presto, non lo scambio.
 
