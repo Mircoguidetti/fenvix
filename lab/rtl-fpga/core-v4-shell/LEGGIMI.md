@@ -34,12 +34,12 @@ Prima `source /home/claude/strumenti/ambiente.sh` (Verilator 5.054). Yosys 0.72 
 | `python3 stima_yosys.py --prova-larghi` | la ricerca dei registri collegati a tutti i core ne trova cinque messi apposta | 9 min |
 
 ## Dopo la corsa
-Si salva in un file quello che stampa `raccogli.sh` e si lancia `python3 regola.py --corsa FILE`: dice come è finita la corsa, cosa fare e a quanto va davvero questa v4 (140 MHz: 3 volte Verilator con i numeri di oggi).
+Si salva in un file nuovo, uno per corsa, quello che stampa `raccogli.sh` e si lancia `python3 regola.py --corsa FILE`: dice come è finita la corsa, cosa fare e a quanto va davvero questa v4 (140 MHz: 3 volte Verilator con i numeri di oggi).
 
-Come è finita la corsa lo legge `python3 regola.py --corsa FILE [rifatte]` dalle righe FNX, in quest'ordine: (1) build fermata dal tempo massimo: NON RIESCE; (2) una riga della regola con i numeri e "post_route: collegato tutto" (la finale, se manca quella dei 20.000 arrivi): V4, SOTTO o INCERTO; (3) Vivado dà un errore di posto (DRC UTLZ), piazzamento o instradamento, o il circuito instradato non è collegato tutto: NON RIESCE; (4) tutto il resto: SENZA NUMERI. Una corsa SENZA NUMERI non si conta fra le sintesi rifatte, ma conta nelle 5 e nei soldi.
+Come è finita la corsa lo legge `python3 regola.py --corsa FILE [rifatte]` dalle righe FNX, in quest'ordine: (1) il file ha più di una corsa, la corsa non è finita (manca FNX|FINE), o la fine della riga della regola non si capisce (riga spezzata incollando, instradamento non letto): il programma si ferma e lo dice, non si decide niente; (2) build fermata dal tempo massimo: NON RIESCE; (3) una riga della regola con i numeri di un circuito instradato e collegato tutto ("post_route: collegato tutto" o "post_route.VIOLATED: collegato tutto"), quella finale o, se la finale non li ha, quella dei 20.000 arrivi: V4, SOTTO o INCERTO; (4) Vivado dà un errore di posto (DRC UTLZ), piazzamento o instradamento, o il circuito instradato non è collegato tutto: NON RIESCE; (5) tutto il resto: SENZA NUMERI. Una corsa SENZA NUMERI non si conta fra le sintesi rifatte, ma conta nelle 5 e nei soldi.
 
 - **`rifatte`:** dopo la prima sintesi andata male (SOTTO o NON RIESCE) si aggiunge in fondo al comando quante se ne sono fatte da allora: 1 alla successiva, poi sempre 2, senza contare le SENZA NUMERI. Il programma ripete il conto che ha usato.
-- Se nella riga della regola `errori=` non è 0, prima si leggono le righe `FNX|rapporti_errore`.
+- Se il programma scrive ATTENZIONE con `errori=`, prima si leggono le righe `FNX|rapporti_errore`.
 - `host=?` vuol dire che la porta dell'host non è fra i 20.000 arrivi peggiori. Non entra nel conto, ma se è la più lenta di tutti cambia il passo dopo (tabella nel piano, §4).
 - La tabella vale solo per questa prova a 64 core; per la sintesi di lr10 vale `CONFRONTO-D4.md` §5 punto 4.
 - Il clock della corsa del core di oggi (112,9 MHz) è fermo sul filo fra il ponte dell'host e i core: non entra nella regola. Serve solo a vedere se i pezzi di oggi vanno più piano dentro la v4 che da soli.

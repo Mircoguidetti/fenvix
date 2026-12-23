@@ -236,7 +236,10 @@ def controlla(righe, pezzo, percorsi, falliti=(), circuito='post_route: collegat
 
 def ended(lines):
     """how regola.py reads the end of this run (None: the numbers decide)"""
-    return regola.read_run('\n'.join(lines))[0]
+    try:
+        return regola.read_run('\n'.join([*lines, 'FNX|FINE|600min']))[0]
+    except regola.Unreadable:
+        return 'unreadable'
 
 
 def main():
@@ -291,7 +294,7 @@ def main():
                           ('? ?', 'INSTRADAMENTO NON LETTO, guardare le righe FNX|instradamento'), ('errore', 'INSTRADAMENTO NON LETTO, guardare le righe FNX|instradamento')):
         righe = corri(cell, percorsi, strade=strade)
         controlla(righe, pezzo, percorsi, circuito='post_route: ' + detto)
-        assert ended(righe) == ('NON RIESCE' if detto.startswith('NON') else 'SENZA NUMERI'), strade
+        assert ended(righe) == ('NON RIESCE' if detto.startswith('NON') else 'unreadable'), strade
         assert strade == 'errore' or 'FNX|instradamento|# of routable nets : 37433 :' in righe, righe[:8]
     righe = corri(cell, percorsi, dcp=())
     assert any('nessun DCP' in x for x in righe) and not any('regola' in x for x in righe) and ended(righe) == 'SENZA NUMERI'

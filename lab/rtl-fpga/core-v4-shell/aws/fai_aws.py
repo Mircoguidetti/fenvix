@@ -79,7 +79,7 @@ CAMBI = {
         ('# 5. build di AWS', '# 4. build di AWS', 1),
         # prima gli errori e gli avvisi di posto e instradamento: sono quelli che cambiano il risultato
         ("copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $CL/build/scripts/fnx.vivado.log 2>/dev/null) build_errore 15",
-         "copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $CL/build/scripts/fnx.vivado.log 2>/dev/null | awk '/^ERROR|\\[(Route|Place) /{print; next} {r[n++] = $0} END {for (i = 0; i < n; i++) print r[i]}') build_errore 15", 1),
+         "copia <(grep -h -E '^(ERROR|CRITICAL WARNING)' $CL/build/scripts/fnx.vivado.log 2>/dev/null | awk '/^ERROR/{print; next} /\\[(Route|Place) /{a[m++] = $0; next} {r[n++] = $0} END {for (i = 0; i < m; i++) print a[i]; for (i = 0; i < n; i++) print r[i]}') build_errore 15", 1),
         (Tra('if [ "${FNX_SOLO_SIM:-0}" = 1 ]', '  dice "build_inizio|'), 'if true; then\n', 1),
         ('# 6. rapporti sui DCP', '# 5. rapporti sui DCP', 1),
         ("# la riga Slack dei 10 percorsi",

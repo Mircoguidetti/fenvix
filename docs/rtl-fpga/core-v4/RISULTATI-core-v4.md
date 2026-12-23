@@ -52,12 +52,10 @@ a quelle del modello.
   la prova, non un compilatore.
 
 ## Guasti
-`python3 guasti4.py`: una riga dell'RTL rotta alla volta, poi le prove. **171 presi su 171** (MISURATO il 23/12 con la consegna nuova, `risultati/guasti.txt`): 169 nella corsa intera, gli altri 2 da soli, con prove aggiunte dopo.
-La corsa intera ne ha presi 169 su 170: "apertura prima del tempo" (22/12: preso) non si vedeva più, perché la consegna ora scrive uno o più cicli dopo e con le taglie provate il guasto non fa danni. Con DP = 16 e DT = 1
-ne fa: `caso_anticipo` lo prende con 8 semi su 8, ed è entrato nelle prove e nella lista.
-Il secondo lo ha trovato un revisore (un gruppo di ingressi guardato proprio quando cambia j): lo prende `caso_attimo_ingresso`.
+`python3 guasti4.py`: una riga dell'RTL rotta alla volta, poi le prove. **179 presi su 179** (MISURATO il 23/12 sul circuito della sintesi, `risultati/guasti.txt`), in due riprese: 158 nella
+prima, 21 nella seconda (20 si erano fermati per il disco pieno). L'altro, "k senza giro" nella consegna, nella prima non è stato preso: è un errore che si vede solo se un lotto arriva proprio quando il numero del Vcycle fa il giro (2^32),
+e le 3 partenze della prova lo prendevano per caso. Adesso sono 7, e almeno 3 delle 4 nuove lo prendono da sole. Con la consegna di prima "apertura prima del tempo" era sfuggito allo stesso modo: lo prende `caso_anticipo` con DP = 16 e DT = 1.
 Nel primo giro erano 133 su 134; i guasti che i revisori hanno trovato fuori dalla lista sono entrati nella lista, con una prova che li vede.
-Dopo questa corsa nell'RTL sono cambiati solo commenti.
 
 ## Chip veri, una FPGA
 | Chip | Toro | VCPL v2 → con la conversione di prova | Corsa sul core RTL | Esito |
