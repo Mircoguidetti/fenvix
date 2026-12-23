@@ -3,6 +3,9 @@
 Richiesta: `PIANO-v4.md` §11, D4 ("prima delle 30 sintesi si confrontano due numeri, costo del cambio del core e costo delle sintesi in
 più"). **Decide Mirco.** Etichette: MISURATO, STIMATO, DICHIARATO, RIPORTATO.
 
+**IN AGGIORNAMENTO (23/12, mattina): non decidere ancora con questa versione.** Stanotte un altro lavoro ha tradotto e compilato lr10 vero (`../lr10-fnxir/RISULTATI-LR10.md`): fra le FPGA manda
+molto meno di quanto qui è stimato (3.239 parole a ciclo). I numeri di lr10 qui sotto sono troppo bassi per tutte e tre le strade, e vanno rifatti.
+
 ## 1. La risposta
 **Domanda per Mirco: passiamo al core v4 e gli diamo una delle 5 sintesi già approvate (di solito 9-15 €, al massimo 20)? Io consiglio sì.**
 
