@@ -79,17 +79,18 @@ I conti di ogni prova si rileggono lanciandola; nessuno è copiato qui.
 
 | Prova lunga | Durata qui | Si divide? | Perché dura |
 | --- | --- | --- | --- |
-| `guasti4.py`, i guasti del core | 42 min (22/12, 167 guasti, da sola); 83 min (23/12, 170 guasti, con 2 processi e altre prove in corso) | sì, un guasto per volta: già in parallelo sui 4 core | 171 guasti, e ognuno ricompila il core per ogni taglia |
-| chip veri, `chip4.py` | PicoRV32 19 min, Rocket 7,5 min (22/12, da soli); 38 e 34 min (23/12, con altre prove in corso e più confronti dello stato) | no: un Vcycle dopo l'altro; i due insieme sì | 625.000 e 24.000 Vcycle, ognuno confrontato con l'interprete |
-| `prove_ponte.py --guasti` | circa 20 min in 3 parti (in misura) | sì, un guasto per volta (`--parte K/N`) | ogni guasto ricompila la CL di P9 e rifà 18 prove |
-| `guasti_cl4.py` | circa 15 min (in misura) | sì, un guasto per volta: già in parallelo sui 4 core | ogni guasto ricompila la CL con Verilator |
-| `stima_yosys.py`, e `--prova-larghi` | 6 min, e 4 | sì, un pezzo per volta: già 2 insieme | la CL intera 2 × 2 da sola ne chiede 3 |
+| `guasti4.py`, i guasti del core | 42 min (22/12, 167 guasti, da sola); 83 min (23/12, 170 guasti, con 2 processi e altre prove in corso); @G4@ (23/12, circuito nuovo, 2 processi, con le revisioni in corso) | sì, un guasto per volta: già in parallelo sui 4 core | 179 guasti, e ognuno ricompila il core per ogni taglia |
+| chip veri, `chip4.py` | PicoRV32 19 min, Rocket 7,5 min (22/12, da soli); 53 e 28 min (23/12, circuito nuovo, con altre prove in corso) | no: un Vcycle dopo l'altro; i due insieme sì | 625.000 e 24.000 Vcycle, ognuno confrontato con l'interprete |
+| `prove_ponte.py --guasti` | 19 min, 58 guasti | sì, un guasto per volta (`--parte K/N`) | ogni guasto ricompila la CL di P9 e rifà il banco a caso o le prove dirette |
+| `guasti_cl4.py` | 25 min, 45 guasti, con altre prove in corso | sì, un guasto per volta: già in parallelo sui 4 core | ogni guasto ricompila la CL con Verilator |
+| `stima_yosys.py`, e `--prova-larghi` | 9 min tutti e due, con altre prove in corso | sì, un pezzo per volta: già 2 insieme | la CL intera 2 × 2 da sola ne chiede 3 |
 | `test_macchina.sh` | 5 min | sì, per casi | copia il kit AWS vero |
-| `prove4.py` (2.022 casi), `prove_cl4.py` | 4-9 e 3 min, secondo le altre prove in corso | già in parallelo | molte compilazioni piccole |
+| `prove4.py` (2.022 casi), `prove_cl4.py`, `prove_ponte.py` | 4-33, 3-16 e 17 min, secondo le altre prove in corso | già in parallelo | molte compilazioni piccole |
 
 - GitHub Actions non conviene: ogni macchina deve prima compilare Verilator 5.054 (4-5 minuti, MISURATO in `n5-clock/PROVA-DIVISORE.md` e `piano-b-uvm/TEMPO.md`; esiste un'immagine già pronta, `verilator/verilator:v5.054`, che li toglie, ma qui non è provata) e scaricare Yosys o il kit AWS. Anche con i guasti divisi su molte
-  macchine si passerebbe da 11 minuti a circa 6 per la CL e da 42 a circa 12 per il core (STIMATO: 20 macchine, preparazione compresa). La lista intera si è rifatta una volta in questo lavoro: da mezz'ora a un'ora in meno, contro un file
-  workflow da scrivere, rivedere e controllare con un caso uguale nei due posti. E i guasti girano mentre si fa altro. *Deciso da Claude, da rivedere.* La memoria qui basta: tutte sono arrivate in fondo nei 15 GB.
+  macchine si passerebbe da 11 minuti a circa 6 per la CL e da 42 a circa 12 per il core (STIMATO: 20 macchine, preparazione compresa), contro un file workflow da scrivere, rivedere e controllare con un caso uguale nei due posti.
+  Il conto regge se la macchina è libera. Il 23/12 non lo era: guasti, chip veri e revisori insieme hanno allungato tutto di 3-4 volte. Quindi se il core cambia ancora, i guasti del core si spostano su GitHub Actions prima di
+  rifarli. *Deciso da Claude, da rivedere.* La memoria qui basta: tutte sono arrivate in fondo nei 15 GB.
 - I risultati sono passa o non passa e conteggi: non dipendono dalla macchina. I tempi della tabella sì, e non si confrontano con altri.
 - Solo la sintesi non può girare gratis: Vivado con la VU47P e la shell F2 non c'è né qui né su GitHub (`CONFRONTO-D4.md` §5). Va su AWS e la lancia Mirco.
 
@@ -174,7 +175,7 @@ Ogni pezzo da solo, con le sue porte libere (così niente viene tolto): core, ra
 (`read_slang`), perché il numero di P10 viene da un altro. Yosys non è Vivado: serve a sapere se ci sta, prima di spendere.
 
 **Risultato** (`core-v4-shell/risultati/stima-yosys.txt`, MISURATO con Yosys, per Vivado STIMATO): **ci sta.** 8 × 8 core vogliono 1.429,5 BRAM36, l'85,1 % delle 1.680 libere con la shell (STIMATO, D4), e circa 143.000 LUT, l'11 % del
-chip. Controllo: la CL 2 × 2 intera ha 169,5 BRAM36, la somma dei pezzi 169,5; di LUT 494 in più, il ponte e i registri. Il core di oggi vuole 1.280 BRAM36 (76 %) e 342.000 LUT. **Soglia: 90 %.** Sopra, prima dei comandi, coda e cassetta passano nelle LUT (64 BRAM in meno, circa 500 LUT in più per core, STIMATO con Yosys), come servirà comunque per lr10.
+chip. Controllo: la CL 2 × 2 intera ha 169,5 BRAM36, la somma dei pezzi 169,5; di LUT 504 in più, il ponte e i registri. Il core di oggi vuole 1.280 BRAM36 (76 %) e 342.000 LUT. **Soglia: 90 %.** Sopra, prima dei comandi, coda e cassetta passano nelle LUT (64 BRAM in meno, circa 500 LUT in più per core, STIMATO con Yosys), come servirà comunque per lr10.
 
 **Percorsi troppo lunghi, visti prima di pagare.** Dalla stessa rete di Yosys si stima il percorso peggiore di ogni pezzo, e di ogni classe della regola nella CL 2 × 2 (`tempi_yosys.py`). Sono numeri STIMATI, buoni solo per confrontare i
 pezzi fra loro. Quanto costa un filo a ogni salto lo sa solo Vivado: si prova con 0,2, 0,3 e 0,4 ns. Il metro è il core di oggi con lo stesso filo, dove il peggiore è la ALU.
@@ -182,12 +183,13 @@ pezzi fra loro. Quanto costa un filo a ogni salto lo sa solo Vivado: si prova co
 | Volte il core di oggi, con filo | 0,2 ns | 0,3 ns | 0,4 ns | Limite |
 | --- | --- | --- | --- | --- |
 | solo v4 (passo) | 0,85 | 0,92 | 0,98 | 1,05 (il 95 % della regola) |
-| scambio (raccolta) | 0,91 | 0,99 | 1,05 | 1,10 |
-| passo 8 × 8, da solo | 0,90 | 0,98 | 1,05 | 1,10 |
+| scambio (raccolta) | 0,91 | 0,99 | 1,06 | 1,10 |
+| passo 8 × 8, da solo | 0,85 | 0,92 | 0,98 | 1,10 |
 | consegna 8 × 8, da sola | 0,77 | 0,89 | 0,98 | 1,10 |
+| porta dell'host (prima dei registri 1,21 con 0,4 ns) | 0,72 | 0,83 | 0,91 | non conta (§4) |
 
-Niente è oltre il limite, ma con i fili lunghi il margine finisce: passo e raccolta hanno più livelli della ALU (10-11 contro 7), quindi un chip affollato pesa di più su di loro. È quello che la corsa deve dire. Il percorso dall'host alle
-tabelle arriva a 1,21 con 0,4 ns: non conta per la scelta (§4) e si corregge con un registro.
+Niente è oltre il limite, ma con i fili lunghi il margine finisce: passo e raccolta hanno più livelli della ALU (10-11 contro 7), quindi un chip affollato pesa di più su di loro. È quello che la corsa deve dire. Yosys non vede però
+la lunghezza dei fili sul chip: il difetto dei 112,9 MHz qui non si sarebbe visto dai tempi, e per questo c'è anche la ricerca dei fili larghi (§2).
 
 ## 7. Stima (senior) e piano B
 | Lavoro | Giorni | Perché |
@@ -225,3 +227,4 @@ Ogni giro: skill gstack completa più un revisore esterno nuovo (un'altra istanz
 | 12 | piano e codice, `3763e9ae` | `plan-eng-review` 0/0/2/2; `review` completa 0/0/1/2 | 0/0/1/2 | PULITO per tutti e tre, nessun errore nel circuito (13,7 milioni di cicli uguali a prima). Medi: se il più lento è l'host, piano, programma e documenti non dicevano la stessa cosa; la ricerca dei fili larghi non si fermava sui vettori di registri sconosciuti. Metodo cambiato: la frase sull'host è una sola e una prova controlla che i tre documenti e il programma la dicano uguale; l'avviso si prova su 14.641 combinazioni di numeri |
 | 13 | solo le correzioni del giro 12, `cb37252d` | `plan-eng-review` 0/0/2/2; `review` completa 0/0/0/4 | 0/0/0/4 | PULITO per tutti e tre. I due medi: due casi della seconda sintesi non dicevano con chiarezza il passo dopo. Metodo cambiato: al posto delle frasi c'è una tabella con tutti i casi (§4), stampata dal programma; `--prova` controlla che ogni caso abbia un passo solo, che la B arrivi solo dopo un "sotto" già corretto e che il piano abbia la stessa tabella |
 | 14 | solo le correzioni del giro 13, `b2e9332e` | `plan-eng-review` 0/0/1/1; `review` completa 0/0/0/2 | 0/0/1/3 | PULITO per tutti e tre. Il medio, uguale per i due revisori: la tabella non aveva il caso della sintesi che non riesce. Aggiunto. La prova ora ha la tabella attesa scritta una seconda volta a mano: 11 guasti messi apposta, 11 presi |
+| 15 | solo le correzioni del giro 14, `24589f3f` | `plan-eng-review` 0/0/2/1; `review` completa 0/0/0/2 | 0/0/1/2 | PULITO per tutti e tre. Medi: la tabella valeva anche per la sintesi di lr10, dove D4 dice altro, e mancava la corsa senza numeri. Metodo cambiato: invece di aggiungere un caso per volta, la tabella vale solo per questa prova e la sua ultima riga copre tutto il resto |

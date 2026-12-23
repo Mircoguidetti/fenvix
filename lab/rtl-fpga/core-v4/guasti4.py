@@ -222,7 +222,9 @@ GUASTI = {
 # prove di ogni guasto, dalla più rapida: circuiti e densi piccoli, poi le dirette
 C0, C1, C2, C3 = P.CONF[:4]
 PROVE = [(P.caso_circuito, (s, C0), {}) for s in range(20)] + [(P.caso_denso, (s, C0), {}) for s in range(8)]
-PROVE += [(P.caso_partenza, (s, C0, j, c), {}) for s, (j, c) in enumerate([(7, 65533), (2 ** 32 - 5, 65535), (2 ** 32 - 1, 7)])]
+PROVE += [(P.caso_partenza, (s, C0, j, c), {}) for s, (j, c) in enumerate([(7, 65533), (2 ** 32 - 5, 65535), (2 ** 32 - 1, 7),
+          # a fault at the wrap of j shows only if a batch arrives right there: about half of the starts, so several of them
+                                                                            (2 ** 32 - 2, 5), (2 ** 32 - 1, 7), (2 ** 32 - 3, 7), (2 ** 32 - 3, 7)])]
 PROVE += [(P.caso_attimo_j, (0, C0), {}), (P.caso_attimo_avvio, (0, C0), {}), (P.caso_attimo_ingresso, (0, C0), {})]
 PROVE += [(P.caso_ricarica, (s, C0), {}) for s in range(3)] + [(P.caso_comandi, (s, C0), {}) for s in range(2)]
 PROVE += [(P.caso_ingressi, (s, C0, s % 4 == 0), {}) for s in range(16)] + [(P.caso_uscite, (s, C0), {}) for s in range(16)]
