@@ -49,7 +49,7 @@ class BancoCasuale:
     """Ingressi a caso su tutte le porte (seme fisso). Con `attivo` = {nome: valore}, quei reset valgono il valore attivo
     nei primi 3 cicli e poi nel 2% dei cicli fino al ciclo `fine_rari`, e mai dopo; senza, ogni bit è a caso al 50%.
     Per ogni combinazione dei versi si fanno due corse: una con i reset rari in tutta la corsa (il chip riparte dal reset
-    circa 40 volte: un processore che va in trap con un'istruzione a caso riparte e lavora di nuovo; revisore gstack
+    circa 160 volte in 8000 cicli: un processore che va in trap con un'istruzione a caso riparte e lavora di nuovo; revisore gstack
     del giro 14, ALTO: con i reset solo all'inizio PicoRV32 lavorava 63 cicli invece di 289 e un guasto dopo pochi
     cicli di lavoro passava) e una con i reset rari solo nel primo quarto, così il chip resta fuori dal reset almeno per
     gli ultimi 3/4 dei cicli (revisore esterno del giro 13, ALTO: con il 2% in tutta la corsa il chip non restava mai
