@@ -31,12 +31,12 @@ Le strade per 8 FPGA sono tre:
 3. Con lo stesso clock perde al massimo il 2 % su lr10 pesante e il 3 % sul Rocket a 64 core. Il suo programma è già contato con le istruzioni in più (MISURATO, §2); se si allunga di un
    altro 10 % può perdere fino al 6 % e al 9 % (14 % se il compilatore conta lo scambio troppo lungo), e allora la regola può dire B.
 
-**Nel caso pesante nessuna strada è al sicuro con un ciclo in volo:** se i valori partono entro il 60 % del calcolo e servono subito, a 266 core B e v4 si fermano a 0,95-0,98. Le soluzioni:
-mandarli entro il 40 %, usarli dopo il 20 %, o i due cicli in volo della v4. Quale basta lo dice la misura del passo 3 (§6), a 0 €.
+**Nel caso pesante nessuna strada è al sicuro con un ciclo in volo:** se i valori partono entro il 60 % del calcolo e servono subito, a 266 core B e v4 si fermano a 0,95-0,98,
+cioè 2,85-2,94 volte Verilator invece di 3: vicino, e già un buon risultato. Per arrivare a 3: mandarli entro il 40 %, usarli dopo il 20 %, o i due cicli in volo della v4. Quale basta lo dice la misura del passo 3 (§6), a 0 €.
 
 **Il rischio vero è il clock della v4,** mai sintetizzata. Per questo la sintesi viene prima del compilatore.
 
-**Se il taglio degli scambi (A2) su lr10 non funziona, nessuna delle tre arriva all'obiettivo nel caso pesante** (al massimo 0,53). Cosa si farebbe: §3.
+**Se il taglio degli scambi (A2) su lr10 non funziona, nessuna delle tre arriva all'obiettivo nel caso pesante** (al massimo 0,53). Cosa si farebbe: §3. Si sa prima delle 30 sintesi (§6, passo 5).
 
 **Le parole:** *obiettivo* = lr10 tre volte più veloce che con Verilator, cioè 27,81 kHz (`PIANO-v4.md` §2). *VCPL* = cicli di clock che servono per calcolare un ciclo del chip. *A2* = modifica del compilatore che toglie scambi fra FPGA. *CL* = la parte
 nostra dentro la FPGA di AWS. *PCIM* = la via con cui una FPGA scrive da sola nella memoria dell'host. *`XSEND`* = istruzione che manda un valore a un'altra FPGA.
@@ -66,7 +66,8 @@ nostra dentro la FPGA di AWS. *PCIM* = la via con cui una FPGA scrive da sola ne
 - **Non ancora a posto:** i registri della rete sono 256 per core, e in 3-7 FPGA su 8 qualche core ne vuole di più, fino a 384, in tutte e due le strade. Con al più
   32 valori per lotto invece di 16 il programma peggiore ne vuole ancora 320 (MISURATO). Il compilatore deve mandare quei
   valori più tardi: è dentro i suoi giorni (STIMATO). **Piano B:** banco della rete da 512 registri, 0 BRAM e 536 LUT in più per core (MISURATO con
-  Yosys, `n4-memoria/BANCO-DIVISO.md`; il clock no); a 266 core sono circa 143.000 LUT. Costa 1 giorno (§4), e si decide **prima** della sintesi della v4 (§6, passo 2). Con due cicli in volo ne possono servire di più: quanti, non è misurato.
+  Yosys, `n4-memoria/BANCO-DIVISO.md`; il clock no); a 266 core sono circa 143.000 LUT. Costa 1 giorno (§4), e si decide **prima** della sintesi della v4 (§6, passo 2). Con due cicli in volo ne possono servire di più, e il programma si può
+  allungare (`ISA-v4.md` §13): quanto, non è misurato. I margini con due cicli usano il programma a un ciclo; se fosse il 15 % più lungo sarebbero circa 1,33-1,44 invece di 1,33-1,47.
 - **NON misurati:** in che punto del calcolo parte l'ultimo valore per le altre FPGA (**q**); in che punto serve il primo ricevuto (**d**, la scadenza); **quanto
   cresce VCPL** con gli ordini che mandano prima i valori e li usano dopo. Entrano in R e si misurano prima di scegliere (§6, passo 3).
 - **La catena:** un valore ricevuto serve a calcolarne uno mandato, quindi nessuna strada scende sotto catena + scambio, nemmeno con due cicli in volo
@@ -212,6 +213,8 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
      arriva, la v4 con un ciclo si fa lo stesso per prima, e i 14 giorni in più li **decide Mirco** dopo il passo 5. Se però B arriva già (il più basso dei suoi tre), **decide Mirco** subito.
    - Se non arriva nemmeno così, o se la strada è B e non arriva, **decide Mirco**: gli si porta il conto con le soluzioni (l'altra strada, se il più basso dei suoi tre casi arriva;
      un registro sul percorso peggiore; un ordine migliore degli invii; la v4 con due cicli in volo anche se R diceva B; O8, qui sotto).
+     **Se il margine è vicino a 1 si dice prima quanto vale:** margine × 3 = quante volte Verilator (0,95 vuol dire 2,85). È già un buon risultato (`PIANO-v4.md`, fase 4, catena E), e fra le scelte di
+     Mirco c'è anche partire così e migliorare dopo il compilatore. Se dopo si cambia il circuito, le 30 si rifanno.
    - **Ogni volta che a 80 core la strada scelta non arriva con un ciclo in volo,** ma il più basso dei suoi tre casi a 96 sì, a Mirco si porta anche **O8 con 320 core**: 2,5-3 giorni (§5) invece di 14,
      vale per B e per la v4. Glielo si porta subito, prima del passo 5, perché decide se quella sintesi è a 266 o a 320 core. Il margine a 96 letto adesso è un limite alto: con le memorie solo in
      alcuni core VCPL può salire (`n4-memoria/N4-MEMORIA.md` §5, A1; quanto, non è misurato). O8 è già approvato: se Mirco dice di farlo adesso, si cambia prima il compilatore (dentro i 2,5-3 giorni), si ricompilano i tre casi a
@@ -223,12 +226,18 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
    **Clock di B** (il suo circuito non c'è, quindi STIMATO): il più basso fra il percorso peggiore del core di oggi fuori dal buffer degli `XSEND`, e quello della v4 nei pezzi che B
    riusa (ALU, banco, rete, raccolta, consegna, CL). Se del core di oggi si conosce solo il peggiore e sta nel buffer, si usa il secondo.
    Se una sintesi non dà un clock (non sta, o supera 16 ore) si segue `P10` §7; se manca quello del core di oggi, si usano i pezzi della v4.
-5. **Prima delle 30 sintesi** se ne fa una della strada scelta alla taglia di lr10, cioè **266 core** (320 solo con O8), dentro le 5 approvate; se sono finite, o se sono finiti i 75 €, serve un sì di Mirco
-   (9-20 €). Il clock vero di lr10 è quello. **Poi si rifà il controllo dell'obiettivo del passo 4 tale e quale,** con i clock nuovi: per la strada scelta quello di questa sintesi, per l'altra quello
-   della regola "Clock di B" letta sul rapporto nuovo (se la sintesi è di B, per la v4 il più basso fra questo e il suo del passo 2). R non si guarda più: la strada resta quella scelta.
-   **Regola unica: le 30 partono solo se il circuito appena sintetizzato ha un margine di almeno 1,** il più basso dei tre casi, letto per come è fatto quel circuito: con un ciclo in volo, o con due se
-   li ha; sui casi a 80 core, o su quelli a 96 ricompilati con O8 se è a 320. Se no **decide Mirco** fra le soluzioni del passo 4. Se la soluzione cambia il circuito si rifanno questa sintesi
-   (un'altra delle 5, o un altro sì di Mirco, 9-20 €) e questo controllo.
+5. **Prima delle 30 sintesi, due prove insieme:**
+   - **una sintesi della strada scelta alla taglia di lr10,** cioè **266 core** (320 solo con O8), dentro le 5 approvate; se sono finite, o se sono finiti i 75 €, serve un sì di Mirco (9-20 €). Il
+     clock vero di lr10 è quello;
+   - **lr10 vero passato nel compilatore,** per sapere quanto toglie A2 e quanti cicli vuole. È già nella fase 4 del piano (r7i.8xlarge, 60 ore, 2,5 giorni, circa 143 € a listino): qui si anticipa: non
+     costa di più, sposta le 30 di circa 2 giorni (la sintesi gira nello stesso tempo), e serve il sì di Mirco. Senza, le 30 partirebbero sperando che A2 funzioni: se non funziona il circuito cambia (§3) e si rifanno, 299 € e 14 giorni.
+
+   **Poi si rifà il controllo dell'obiettivo del passo 4,** con i numeri veri di lr10 (byte, VCPL, scambio) al posto di quelli stimati dal 64 core e con i clock nuovi: per la strada scelta quello di
+   questa sintesi, per l'altra quello della regola "Clock di B" letta sul rapporto nuovo (se la sintesi è di B, per la v4 il più basso fra questo e il suo del passo 2). R non si guarda più: la strada
+   resta quella scelta.
+   **Regola unica: le 30 partono se il circuito appena sintetizzato ha un margine di almeno 1,** il più basso dei casi provati, letto per come è fatto quel circuito: con un ciclo in volo, o con due se
+   li ha (programmi ricompilati per due); alla taglia sintetizzata, 266 core o 320 con O8. Se no aspettano e **decide Mirco** fra le soluzioni del passo 4. Se la soluzione cambia il circuito si
+   rifanno questa sintesi (un'altra delle 5, o un altro sì di Mirco, 9-20 €) e questo controllo.
 
 **Piano B, e quanto costa cambiare idea:**
 - **dalla v4 a B** dopo la sintesi: si perdono 3 giorni e una sintesi (9-20 €), due se si prova il registro; raccolta e consegna della v4 si riusano. Dopo il
@@ -236,11 +245,12 @@ circa 1.117.000 (86 %), e a 266 core circa 928.000 (71 %).
 - **da B alla v4** più tardi: si perdono i 5 giorni dello scambio veloce e, a sintesi fatte, 299 € e 14 giorni.
 
 **Se Mirco dice no alla v4:** si va con B, non con A, e il passo 1 parte lo stesso con il solo PCIM. I passi 3 e 4 si fanno solo per B: nel comando si ripetono i suoi numeri al posto di quelli della v4 e si
-legge solo il suo margine, con il clock del core di oggi fuori dal buffer degli `XSEND`. Se quel clock non si conosce, l'obiettivo si controlla al passo 5.
+legge solo il suo margine, con il clock del core di oggi fuori dal buffer degli `XSEND`. Se quel clock non si conosce, l'obiettivo si controlla al passo 5. Il banco della
+rete (256 o 512) si sceglie come al passo 2 guardando solo gli ordini di B: i programmi si contano su quel banco, e la sintesi del passo 5 si fa con quello (+1 giorno se è da 512, §4).
 
 ## 7. Revisione
 Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `review` completa (`--all-specialists`) su conti e contratto 4.1, e un revisore esterno
-(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`88`.
+(un'altra istanza di Claude, nuova a ogni giro, con solo i file e la domanda). Voti: critici / alti / medi / bassi, solo con la prova. Rapporti: `gstack/29`-`91`.
 
 | Giro | `plan-ceo-review` | `review` conti e ISA 4.1 | Revisore esterno | Dopo |
 | --- | --- | --- | --- | --- |
@@ -264,3 +274,4 @@ Un giro = skill gstack 1.113.1.0 `plan-ceo-review` su questa carta, skill `revie
 | 18 | 0 / 0 / 1 / 4 PULITO | 0 / 0 / 0 / 1 PULITO | 0 / 0 / 0 / 1 PULITO | passo 5 accorciato: si rifà il controllo del passo 4, ogni strada con il suo clock |
 | 19 | 0 / 0 / 2 / 2 PULITO | 0 / 0 / 0 / 1 PULITO | 0 / 0 / 0 / 0 PULITO | passo 5: le 30 partono solo se si arriva con un ciclo in volo; con O8 si guardano i casi a 96 |
 | 20 | 0 / 0 / 1 / 4 PULITO | 0 / 0 / 0 / 0 PULITO | 0 / 0 / 0 / 1 PULITO | passo 5: una regola sola, vale per qualunque circuito si sintetizzi |
+| 21 | 0 / 0 / 2 / 2 PULITO | 0 / 0 / 0 / 1 PULITO | 0 / 0 / 0 / 0 PULITO | prima delle 30 sintesi si passa lr10 vero nel compilatore (già nel piano, si anticipa); con un margine vicino a 1 Mirco può anche partire così |
