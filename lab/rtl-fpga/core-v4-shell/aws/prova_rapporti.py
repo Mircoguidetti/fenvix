@@ -325,7 +325,7 @@ def main():
     primo = next(n for n in cell if pezzo[n] == 'consegna')
     righe = corri(cell, percorsi, guasto=primo.replace('[', '\\[').replace(']', '\\]'))
     assert sum('rapporti_errore' in x for x in righe) == 2, [x for x in righe if 'errore' in x]
-    assert controlla(righe, pezzo, percorsi, falliti=('consegna',)).endswith('errori=2')
+    assert controlla(righe, pezzo, percorsi, falliti=('consegna',)).endswith('errori=2') and ended(righe) == 'unreadable'
     # registro sconosciuto: conta come solo v4 e si dice il nome
     n = PREF + 'u_m/u_m4/u_nuovo/x_reg[0]'
     p2, per2 = {**pezzo, n: 'altro'}, percorsi + [(per['banco'][0] + '/C', n + '/D', -9.0), (n + '/C', per['banco'][1] + '/D', -8.5)]
@@ -340,7 +340,7 @@ def main():
     controlla(righe, p2, per2, falliti=('stadi',))
     # il tempo finisce dopo poche ricerche: la prima riga della regola c'è già
     righe = corri(cell, percorsi, tempo=6)
-    assert sum(x.startswith('FNX|regola|dai 20.000') for x in righe) == 1 and not any('finale' in x for x in righe) and ended(righe) is None
+    assert sum(x.startswith('FNX|regola|dai 20.000') for x in righe) == 1 and not any('finale' in x for x in righe) and ended(righe) == 'unreadable'
     # manca una classe
     righe = corri(cell, [x for x in percorsi if classe(pezzo[x[0][:-2]], pezzo[x[1][:-2]]) != 'scambio'])
     assert any('manca la classe scambio' in x for x in righe) and ended(righe) == 'SENZA NUMERI'

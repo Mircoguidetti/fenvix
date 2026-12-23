@@ -202,6 +202,8 @@ O2=$(corri bash $QUI/lancia.sh 2>&1); controlla "$O2" "prima raccogli.sh, con qu
 mkdir -p $T/home/fnx-v4-1; for I in $T/home/fnx-v4-*/istanza.txt; do echo i-0vecchia > $I; done; O2=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O2" "fnx-v4-raccolta-i-0finto  macchine: i-0finto" cartella-vecchia
 echo terminated > $T/stato; printf "FNX|INIZIO|x|commit=0123456789ab|y\nFNX|FINE|9min|righe=2|errori=0\n" > $T/console; O2=$(corri bash $QUI/raccogli.sh 2>&1); controlla "$O2" "macchine: i-0finto" ultima-corsa
 controlla "$O2" "ALTRA CORSA: queste righe sono della corsa con commit 0123456789ab, non di quella con commit locale" altra-corsa
+head -1 $T/home/fnx-v4-raccolta-i-0finto/righe-i-0finto.txt | grep -q "ALTRA CORSA" || { echo "MANCA: altra corsa nel file da scaricare"; ok=0; }
+O2=$(corri env FNX_LOCALE=$T bash $QUI/raccogli.sh 2>/dev/null); [ "$(tail -1 <<<"$O2" | cut -c1-23)" = "export FNX_SHA=locale; " ] || { echo "MANCA: comando se tetto.sh non arriva"; ok=0; }
 O2=$(corri env FNX_SHA=0123456789abcdef bash $QUI/raccogli.sh 2>&1); grep -q "ALTRA CORSA" <<<"$O2" && { echo "ERRATO: stessa corsa detta altra"; ok=0; }
 controlla "$O" "lancia raccogli.sh anche fra circa 2 ore (23/12 alle 11:00)" ore
 # caso 15: la corsa si ferma subito (FINE già sulla console all'avvio) -> lo dice ed esce con 1

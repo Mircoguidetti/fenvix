@@ -6,6 +6,7 @@ which AWS calls fail. What must hold is written once, in `check`, not case by ca
 Usage: python3 test_collect.py
 """
 import datetime
+import glob
 import itertools
 import os
 import re
@@ -21,7 +22,7 @@ SHA = '0123456789abcdef0123456789abcdef01234567'
 COMMAND = f'export FNX_SHA={SHA}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/{SHA}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash'
 NEW, OLD = 'i-0new', 'i-0old'
 LIMITS = dict(re.findall(r'^(\w+)=(\d+)$', open(os.path.join(HERE, 'tetto.sh')).read(), re.M))
-CEILING, LIMIT = int(LIMITS['TETTO_MIN']), int(LIMITS['LIMITE_MIN'])
+CEILING, LIMIT, SOON = (int(LIMITS[x]) for x in ('TETTO_MIN', 'LIMITE_MIN', 'PRESTO_MIN'))
 
 # state, launch, console: files in $S; "failing" says which calls get an AWS error
 FAKE_AWS = r'''#!/bin/bash
@@ -32,8 +33,8 @@ case "$*" in *describe-instances*--instance-ids*State*) kind=state;; *describe-i
 f=$(cat $FAKE/failing); case "$f" in all|$kind) exit 255;; list-once) [ $kind = list ] && { echo none > $FAKE/failing; exit 255; };; esac
 state=$(cat $FAKE/state)
 case $kind in
-  state) [ "$state" = forgotten ] && { echo "InvalidInstanceID.NotFound" >&2; exit 254; }; case "$*" in *i-0old*) echo terminated;; *) echo $state;; esac;;
-  list) printf '2026-12-20T08:00:00+00:00\ti-0old\n'; [ "$state" = forgotten ] || printf '%s\ti-0new\n' "$(cat $FAKE/launch)";;
+  state) case $state in forgotten|none-listed) false;; esac || { echo "InvalidInstanceID.NotFound" >&2; exit 254; }; case "$*" in *i-0old*) echo terminated;; *) echo $state;; esac;;
+  list) [ "$state" = none-listed ] && exit 0; printf '2026-12-20T08:00:00+00:00\ti-0old\n'; [ "$state" = forgotten ] || printf '%s\ti-0new\n' "$(cat $FAKE/launch)";;
   launch) cat $FAKE/launch;;
   count) case $state in running|stopped) echo 1;; *) echo 0;; esac;;
   console) case "$*" in *i-0old*) echo None;; *) cat $FAKE/console;; esac;;
@@ -66,11 +67,12 @@ def run(minutes, folders, state, console, failing):
         env = {**os.environ, 'FAKE': d, 'HOME': f'{d}/home', 'PATH': f'{d}/bin:{os.environ["PATH"]}', 'FNX_SHA': SHA, 'FNX_LOCALE': ROOT}
         out = subprocess.run(['bash', os.path.join(HERE, 'raccogli.sh')], env=env, capture_output=True, text=True, timeout=100).stdout
         with open(f'{d}/state') as f, open(f'{d}/calls') as g:
-            return out, launch, f.read().strip(), g.read()
+            files = glob.glob(f'{d}/home/fnx-v4-*/righe-*.txt')
+            return out, launch, f.read().strip(), g.read(), {os.path.basename(x): open(x).read() for x in files}
 
 
 def check(minutes, folders, state, console, failing):
-    out, launch, after, calls = run(minutes, folders, state, console, failing)
+    out, launch, after, calls, files = run(minutes, folders, state, console, failing)
 
     def hour(m):
         return (launch + datetime.timedelta(minutes=m)).astimezone(ZoneInfo('Europe/Rome')).strftime('%d/%m alle %H:%M')
@@ -78,24 +80,27 @@ def check(minutes, folders, state, console, failing):
     if after == 'running' or failing == 'all':
         assert out.rstrip().endswith(COMMAND), 'the last words are not the command'
     if after == 'running' and failing not in ('all', 'list', 'state', 'launch', 'terminate'):
-        assert f'Il {hour(CEILING)} la macchina si cancella da sola' in out, 'no last hour'
-        said = re.search(r'Rilancia questo comando il (.*?)\. Ora limite: (.*?)\.', out)
-        assert minutes >= LIMIT and 'rilancia subito questo comando' in out or said and said[2] == hour(LIMIT) and said[1] in [hour(m) for m in range(minutes + 60, LIMIT + 1)] + [hour(LIMIT)], 'wrong hour'
+        assert minutes >= CEILING or f'Il {hour(CEILING)} la macchina si cancella da sola' in out, 'no last hour'
+        when = min(max(minutes + 90, SOON), LIMIT)              # the script may be a minute late
+        said = ['fra 10 minuti'] if failing == 'console' else ['rilancia subito questo comando'] if minutes >= LIMIT else [f'il {hour(m)}. Ora limite: {hour(LIMIT)}.' for m in (when, min(when + 1, LIMIT))]
+        assert any(x in out for x in said), 'wrong hour'
     if after == 'running' and failing in ('state', 'launch', 'list'):
         assert re.search('NON LETTO|non letta', out), 'an AWS error is not said'
     works = failing in ('none', 'list-once', 'count', 'launch')
     if state == 'running' and console == 'finished' and works:
-        assert after == 'terminated' and 'righe FNX arrivate 3 di 3: complete' in out and 'commit=' + SHA[:12] in out, 'a finished run is not collected'
+        assert after == 'terminated' and 'righe FNX arrivate 3 di 3: complete' in out and CONSOLE[console][5:] in out, 'a finished run is not collected'
+        assert files.get(f'righe-{NEW}.txt') == CONSOLE[console][5:], 'the file to download is not the run'
     if state == 'running' and console == 'unfinished' and minutes < CEILING:
         assert after == 'running', 'a run at work was stopped'
     if state == 'running' and minutes > CEILING + 15 and failing == 'none':
         assert after == 'terminated', 'left on beyond the ceiling'
-    if state != 'forgotten' and works:
-        assert f'macchine: {NEW}\n' in out, 'wrong machine'
+    if works:                                                   # the last one that AWS knows, or else the newest folder
+        last = {'forgotten': OLD, 'none-listed': (FOLDERS[folders] or ['nessuna'])[-1]}.get(state, NEW)
+        assert f'macchine: {last}\n' in out, 'wrong machine'
 
 
 def main():
-    cases = [c for c in itertools.product((10, 120, 600, 1000, 1060, 1120), FOLDERS, ('running', 'terminated', 'forgotten'), CONSOLE,
+    cases = [c for c in itertools.product((10, 120, 600, 1000, 1060, 1120), FOLDERS, ('running', 'terminated', 'forgotten', 'none-listed'), CONSOLE,
                                           ('none', 'all', 'list', 'list-once', 'state', 'launch', 'count', 'console', 'terminate'))
              if c[2] == 'running' or c[0] == 600 and c[4] in ('none', 'all', 'list')]
 

@@ -82,13 +82,14 @@ STEPS = {
     (OTHER, None, None): 'non si paga niente e non si cambia strada: decide Claude con gstack, e una sintesi in più la lancia solo Mirco',
 }
 # How a run ends is read by `read_run`, not by a person. The same words in the plan and in LEGGIMI.md
-ORDER = ('Come è finita la corsa lo legge `python3 regola.py --corsa FILE [rifatte]` dalle righe FNX, in quest\'ordine: (1) il file non è intero o non si '
-         'capisce (più di una corsa o quella di un altro commit, manca FNX|FINE, le righe FNX non sono quante ne dice righe=, il loro testo non dà l\'impronta= scritta dalla macchina, instradamento non letto), oppure la build è stata '
-         'fermata dal tempo massimo ma il circuito è instradato: il programma si ferma e lo dice, non si decide niente; '
-         '(2) build fermata dal tempo massimo: NON RIESCE; (3) una riga della regola con i numeri di un circuito instradato e collegato tutto ("post_route: collegato tutto" o '
-         '"post_route.VIOLATED: collegato tutto"), quella finale o, se la finale non li ha, quella dei 20.000 arrivi: V4, SOTTO o INCERTO; (4) Vivado dà un errore di posto (DRC '
-         'UTLZ), piazzamento o instradamento, o il circuito instradato non è collegato tutto: NON RIESCE; (5) tutto il resto: SENZA NUMERI. Una corsa SENZA NUMERI non si conta fra '
-         'le sintesi rifatte, ma conta nelle 5 e nei soldi.')
+ORDER = ("Come è finita la corsa lo legge `python3 regola.py --corsa FILE [rifatte]` dalle righe FNX, in quest'ordine: (1) il file non è intero o non si "
+         "capisce (più di una corsa o quella di un altro commit, manca FNX|FINE, le righe FNX non sono quante ne dice righe=, il loro testo non dà l'impronta= "
+         'scritta dalla macchina, instradamento non letto), ci sono solo numeri parziali (la riga finale della regola manca o ha errori= diverso da 0), oppure '
+         'la build è stata fermata dal tempo massimo ma il circuito è instradato: il programma si ferma e lo dice, non si decide niente; (2) build fermata dal '
+         'tempo massimo: NON RIESCE; (3) la riga finale della regola con i numeri di un circuito instradato e collegato tutto ("post_route: collegato tutto" o '
+         '"post_route.VIOLATED: collegato tutto"): V4, SOTTO o INCERTO; (4) Vivado dà un errore di posto (DRC UTLZ), piazzamento o instradamento, o il circuito '
+         'instradato non è collegato tutto: NON RIESCE; (5) tutto il resto: SENZA NUMERI. Una corsa SENZA NUMERI non si conta fra le sintesi rifatte, ma conta '
+         'nelle 5 e nei soldi.')
 # The exception to "one attempt, then B": the same words in the other two documents
 EXCEPTION = ("Una sola eccezione: se dopo la correzione la v4 è ancora sotto, ma il pezzo più lento di tutti è la porta dell'host, si corregge lei e si chiede a Mirco un'altra "
              'sintesi, dentro le 5; se è sotto anche lì, B. Il tentativo si conta dalla prima sintesi andata male, cioè sotto il 95 % o non riuscita (tabella in `PIANO-sintesi-v4.md` §4).')
@@ -201,12 +202,13 @@ def read_run(text):
         if 'post_route' in of('build', 'tempo_scaduto')[0][-1] and not unrouted:
             raise Unreadable('la build si è fermata al tempo massimo, ma il circuito era già instradato: decide Claude con gstack')
         return FAILED, None, 'la build si è fermata al tempo massimo'
-    for which in ('finale', 'dai 20.000 arrivi peggiori'):
-        x = rules.get(which)
-        if x:
-            v = dict(y.split('=', 1) for y in x[3:] if '=' in y)
-            return None, [v[k] for k in ('S', 'oggi', 'scambio', 'host')], f'riga {which}, {x[-1]}' + \
-                f'. ATTENZIONE, errori={v["errori"]}: prima si leggono le righe FNX|rapporti_errore' * (v['errori'] != '0')
+    if rules:                                                   # the 20.000 worst arrivals, or a failed search, can hide a slower path
+        x = rules.get('finale', [])
+        v = dict(y.split('=', 1) for y in x[3:] if '=' in y)
+        if v.get('errori') != '0':
+            raise Unreadable('il circuito è buono ma i numeri sono parziali: i rapporti si sono fermati a metà o una ricerca è fallita (righe FNX|rapporti). Non si rilancia la sintesi: '
+                             'decide Claude con gstack')
+        return None, [v[k] for k in ('S', 'oggi', 'scambio', 'host')], f'riga finale, {x[-1]}'
     if any(re.match(r'ERROR: \[(Place |Route |DRC UTLZ-)', '|'.join(x[2:])) for x in of('build_errore')):
         return FAILED, None, 'Vivado dà un errore di posto, di piazzamento o di instradamento'
     if unrouted:
@@ -236,7 +238,7 @@ def check_runs():
     good, missing = final + numbers('190.0', routed), 'manca la classe scambio: il conto non si può fare|errori=0|' + routed
     stopped = 'FNX|build|codice_1|300min|dcp: post_synth post_opt\nFNX|build_errore|'
     late, off = 'FNX|build|tempo_scaduto|1000min|dcp: post_route\n', 'NON COLLEGATO TUTTO, numeri solo indicativi'
-    runs = {'SOTTO: ': [good, '\n  ' + good.replace('post_route:', 'post_route.VIOLATED:') + '  ', worst + numbers('?', routed), final + missing + '\n' + worst + numbers('190.0', routed),
+    runs = {'SOTTO: ': [good, '\n  ' + good.replace('post_route:', 'post_route.VIOLATED:') + '  ', final + numbers('?', routed),
                         worst + numbers('190.0', routed, s='240.0') + '\n' + good,                                # the final row wins
                         'FNX|build_errore|ERROR: [Route 35-9] finto\n' + good, 'FNX|build|codice_1|500min|dcp: post_route.VIOLATED\n' + good],     # good numbers win over an error line
             'NON RIESCE: ': ['FNX|build|tempo_scaduto|1000min|dcp: post_place\n' + final + numbers('190.0', 'post_place: collegato tutto'), late.replace('route', 'place').strip(), late + 'FNX|instradamento|post_route|collegato tutto=0|con errori=0', stopped + 'ERROR: [Place 30-487] x', stopped + 'ERROR: [Route 35-7] x', stopped + 'ERROR: [DRC UTLZ-1] x',
@@ -258,6 +260,8 @@ def check_runs():
                   'impronta diversa o mancante': [run(good).replace('regola|finale', 'reg\nola|finale'), run(good).replace('|impronta', '|x'), run(good).replace('S=130.0', 'S=230.0'), run(good).replace('|regola|finale', '| regola|finale'), run(good).replace('S=130.0', 'S=1 30.0')],
                   'la riga della regola finisce con': [run(good + '`'), run(final + numbers('190.0', unread)),
                                                        run(final + missing.replace(routed, unread)), run(worst + numbers('190.0', unread) + '\n' + good), run(good + '\n' + worst + numbers('190.0', unread)), run(good + '\n' + worst + 'S=2')],
+                  'i numeri sono parziali': [run(worst + numbers('190.0', routed)), run(final + missing + '\n' + worst + numbers('190.0', routed)), run(final + numbers('190.0', routed, errors=2)),
+                                             run(worst + numbers('190.0', routed) + '\n' + final + numbers('190.0', routed, errors=1))],
                   'è di un\'altra corsa': ['ATTENZIONE: ALTRA CORSA: queste righe\n' + run(good)],
                   'fermata al tempo massimo, ma': [run(late.strip()), run(late + 'FNX|rapporti_non_aperto|post_route|x'), run(late + 'FNX|instradamento|post_route|collegato tutto=1|con errori=0'),
                                                    run(late.replace('route', 'route.VIOLATED').strip()), run(late + good), run(late + worst + numbers('190.0', 'post_route.VIOLATED: collegato tutto'))]}
@@ -273,8 +277,7 @@ def check_runs():
         damaged = [''.join(rows[:i] + rows[j:]) for i, j in itertools.combinations(range(len(rows) + 1), 2)] + [whole[:i] + '\n' + whole[i:] for i in range(len(whole))]
         for other in damaged:
             assert from_run(other, '1').startswith(('NON SI DECIDE NIENTE: ', answer)), (other, answer)
-    assert from_run(run(good), '1').endswith('\n'.join(risposta(130, 200, 210, 190, 1))) and 'ATTENZIONE' not in from_run(run(good), '1')
-    assert 'ATTENZIONE, errori=2' in from_run(run(final + numbers('190.0', routed, errors=2)), '0')
+    assert from_run(run(good), '1').endswith('\n'.join(risposta(130, 200, 210, 190, 1)))
     with tempfile.TemporaryDirectory() as d:
         name = os.path.join(d, 'corsa.txt')
         with open(name, 'w', encoding='utf-8') as f:

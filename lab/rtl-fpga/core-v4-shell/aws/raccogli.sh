@@ -14,7 +14,7 @@ ETI=fnx-prova; VAL=core-v4-sintesi
 TT=$(mktemp)
 if [ -n "${FNX_LOCALE:-}" ]; then cp "$FNX_LOCALE/lab/rtl-fpga/core-v4-shell/aws/tetto.sh" $TT   # solo per le prove su questa macchina
 else curl -fsSL "https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:?manca FNX_SHA (export FNX_SHA=<commit>)}/lab/rtl-fpga/core-v4-shell/aws/tetto.sh" -o $TT; fi
-for v in TETTO_MIN AVVIO_MIN LIMITE_MIN; do grep -qE "^$v=[0-9]+$" $TT || { echo "ERRORE: tetto.sh illeggibile ($v)"; exit 1; }; done
+for v in TETTO_MIN AVVIO_MIN LIMITE_MIN; do grep -qE "^$v=[0-9]+$" $TT || { echo "ERRORE: tetto.sh non scaricato o illeggibile ($v). Rilancia questo comando fra 10 minuti:"; echo "export FNX_SHA=${FNX_SHA:-}; curl -fsSL https://raw.githubusercontent.com/Mircoguidetti/fenvix/${FNX_SHA:-}/lab/rtl-fpga/core-v4-shell/aws/raccogli.sh | bash"; exit 1; }; done
 . $TT; rm -f $TT; MAI=$((AVVIO_MIN+5)); OLTRE=$((AVVIO_MIN+TETTO_MIN))
 # cartella e macchina dell'ultimo lancia.sh che ha acceso una macchina (istanza.txt)
 for i in 1 2 3; do
@@ -83,10 +83,11 @@ for ID in $IDS; do
     righe $ID | grep -E 'FNX\|(INIZIO|kit|build_inizio|build_avanzamento|build|ERRORE)\|' | tail -12
     NEXT=$((MIN + 90)); [ $NEXT -lt $PRESTO_MIN ] && NEXT=$PRESTO_MIN; [ $NEXT -gt $LIMITE_MIN ] && NEXT=$LIMITE_MIN
     ora() { TZ=Europe/Rome date -d @$((T_L + $1*60)) '+%d/%m alle %H:%M'; }
-    if [ $MIN = 0 ]; then echo "== Ora di accensione non letta: rilancia questo comando fra 10 minuti."
+    if [ $LETTA = no ]; then echo "== AWS non dà la console, quindi non si sa se è finita: rilancia questo comando fra 10 minuti."
+    elif [ $MIN = 0 ]; then echo "== Ora di accensione non letta: rilancia questo comando fra 10 minuti."
     elif [ $MIN -ge $LIMITE_MIN ]; then echo "== Siamo oltre l'ora limite: rilancia subito questo comando, finché non finisce."
     else echo "== Rilancia questo comando il $(ora $NEXT). Ora limite: $(ora $LIMITE_MIN)."; fi
-    [ $MIN = 0 ] || echo "Il $(ora $TETTO_MIN) la macchina si cancella da sola e le righe si perdono. Tutte le ore sono italiane."
+    [ $MIN = 0 ] || [ $MIN -ge $TETTO_MIN ] || echo "Il $(ora $TETTO_MIN) la macchina si cancella da sola e le righe si perdono. Tutte le ore sono italiane."
     continue
   fi
   if [ "$S" = sconosciuto ]; then echo "== STATO NON LETTO (errore di AWS, o macchina cancellata da tempo): non tocco niente, rilancia raccogli.sh fra qualche minuto"
@@ -103,8 +104,9 @@ for ID in $IDS; do
       || echo "ATTENZIONE: allarme fnx-v4-$ID non cancellato (non costa nelle prime 10; si cancella da CloudWatch > Allarmi)"
   else echo "ATTENZIONE: terminazione NON confermata: allarme fnx-v4-$ID lasciato (la termina lui); rilancia raccogli.sh fra qualche minuto"; fi
   echo "== RIASSUNTO $ID (da incollare in chat)"
-  righe $ID > $W/righe-$ID.txt; RC=$(sed -n 's/^FNX|INIZIO|.*|commit=\([0-9a-f]*\).*/\1/p' $W/righe-$ID.txt | head -1); C12=${FNX_SHA:-}; C12=${C12:0:12}
-  [ -n "$RC" ] && [ -n "$C12" ] && [[ "$RC" != "$C12"* && "$C12" != "$RC"* ]] && echo "ATTENZIONE: ALTRA CORSA: queste righe sono della corsa con commit $RC, non di quella con commit $C12"
+  RC=$(righe $ID | sed -n 's/^FNX|INIZIO|.*|commit=\([0-9a-f]*\).*/\1/p' | head -1); C12=${FNX_SHA:-}; C12=${C12:0:12}
+  [ -n "$RC" ] && [ -n "$C12" ] && [[ "$RC" != "$C12"* && "$C12" != "$RC"* ]] && echo "ATTENZIONE: ALTRA CORSA: queste righe sono della corsa con commit $RC, non di quella con commit $C12" | tee $W/altra-$ID.txt || : > $W/altra-$ID.txt
+  { cat $W/altra-$ID.txt; righe $ID; } > $W/righe-$ID.txt; rm -f $W/altra-$ID.txt   # the file to download says it too
   VECCHIA=no; [ $LETTA = no ] && [ -s $W/console-$ID.txt ] && ! grep -qF 'FNX|FINE|' $W/console-$ID.txt && VECCHIA=si
   [ $VECCHIA = si ] && echo "ATTENZIONE: AWS non dà più la console: sotto ci sono solo le righe salvate da un raccogli.sh di prima ($(date -u -r $W/console-$ID.txt '+%d/%m %H:%M UTC')), quando la corsa era a metà; le righe della corsa dopo quell'ora sono perse"
   if [ -s $W/console-$ID.txt ]; then righe $ID   # tutte: le ultime sono i risultati
