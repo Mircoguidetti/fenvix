@@ -1,11 +1,11 @@
-nomi: uscita 0, atteso passa, come atteso: si, 421 s
-nomi-rotto: uscita 0, atteso passa, come atteso: si, 393 s
-largo: uscita 0, atteso passa, come atteso: si, 104 s
-largo-piu: uscita 0, atteso passa, come atteso: si, 163 s
-segno: uscita 0, atteso passa, come atteso: si, 78 s
-x: uscita 0, atteso passa, come atteso: si, 74 s
-vecchio: uscita 0, atteso passa, come atteso: si, 516 s
-pico: uscita 0, atteso passa, come atteso: si, 586 s
+nomi: uscita 0, atteso passa, come atteso: si, 364 s
+nomi-rotto: uscita 0, atteso passa, come atteso: si, 333 s
+largo: uscita 0, atteso passa, come atteso: si, 58 s
+largo-piu: uscita 0, atteso passa, come atteso: si, 104 s
+segno: uscita 0, atteso passa, come atteso: si, 52 s
+x: uscita 0, atteso passa, come atteso: si, 58 s
+vecchio: uscita 0, atteso passa, come atteso: si, 465 s
+pico: uscita 0, atteso passa, come atteso: si, 666 s
 --- prova_nomi
 a mano: `a.b` con `a/b` presente si ferma (nome ambiguo: a.b e a/b sono due nomi diversi); `a/b` è il registro 2, `a.b` esatto il registro 1; ingresso, registro e uscita `x` e registro `in:x`: voci 0, 1, 3, 2, separate
 largo: F = 1, k = 4, core 4, scambi 0
@@ -46,7 +46,7 @@ chip segno, 5000 cicli: porte signed: ['a', 'b', 'k', 'm', 's']; intervalli dive
 rtl: 5000 righe, sha256 a0f83438173c595b; prima riga dopo il reset: 5 0000015d 0016 00e4 0 ffffbeef
 gus: traccia uguale
 nosegno: traccia diversa, prima riga diversa: < 1 00000000 fffd 00c8 0 ffffbeef
-nomi strani: static const char *const NOMI_OUT[] = {"a\042b\134c\077\001"};; percorso nel modulo: fnx_file = "/home/claude/agw/g12r14/segno/cartella\040\042strana\042/gen/strano.fnxm";; tb_strano: 200 cicli, 0 errori
+nomi strani: static const char *const NOMI_OUT[] = {"a\042b\134c\077\001"};; percorso nel modulo: fnx_file = "/home/claude/agw/g12r15/segno/cartella\040\042strana\042/gen/strano.fnxm";; tb_strano: 200 cicli, 0 errori
 registri a.b e a/b: guscio amb: 200 Vcycle tb_amb: 200 cicli, 0 errori 
 uscita k costante nel guscio (dichiarazione e controllo, attese 2 righe): 2; solo --fnx senza --nessun-segno: genera.py: error: con il solo --fnx il segno delle porte non si conosce: dare anche --verilog, o --nessun-segno
 esito: 0
@@ -87,6 +87,7 @@ caso_pieno: genera.py uscita 1, ciclo 5: registro q diverso su bit stretti: inte
 bl_corpo con il confronto: genera.py uscita 1, Verilator del confronto non si costruisce
 bl_corpo senza: NON FATTO, --senza-confronto; vecchio: confronto con Verilator a ingressi a caso: reset riconosciuti ['rst'] (prima di ogni corsa
 reset_ni: genera.py uscita 1, corsa "reset attivi bassi", seme 9): ciclo 27
+reset_axi: genera.py uscita 1, corsa "reset attivi aresetn basso, sw_rst alto", seme 10): ciclo 19
 generato: genera.py uscita 0, SOLO SULLE USCITE (i nomi dei registri non si traducono
 bit_dentro: niente che vada diverso; bit_dentro-rtl: 3000 righe; gus: traccia uguale
 bl_corpo: uscite che cambiano con = nel chip (e nel guscio): ['q']; riga 4 del chip: 4 04 06 06; gus: traccia uguale
@@ -106,7 +107,7 @@ uscite che cambiano con = nel chip (e nel guscio): []
 rapporto del convertitore: letto; controlli del sorgente (indici che possono uscire, unique e priority): fatti; niente che vada diverso
 confronto con Verilator a ingressi a caso: reset riconosciuti ['resetn'] (prima di ogni corsa 6 cicli non confrontati con i reset a 0 e poi a 1); a caso: 2000 cicli uguali, 142 registri e 1 memorie a ogni fronte, bit-ciclo dello stato confrontati in modo stretto 39%, mai stretti (X in Verilator): 9 nomi: alu_out_0_q, cpuregs, dbg_rs1val, dbg_rs2val, mem_wdata, reg_sh, uscita mem_wdata, uscita pcpi_insn, ...; reset attivi alti: 2000 cicli uguali, 142 registri e 1 memorie a ogni fronte, bit-ciclo dello stato confrontati in modo stretto 22%, mai stretti (X in Verilator): 72 nomi: alu_out_0_q, cached_insn_imm, cached_insn_rd, cached_insn_rs1, cached_insn_rs2, compressed_instr, cpuregs, dbg_insn_addr, ...; reset attivi bassi: 2000 cicli uguali, 142 registri e 1 memorie a ogni fronte, bit-ciclo dello stato confrontati in modo stretto 41%, mai stretti (X in Verilator): 11 nomi: alu_out_0_q, dbg_rs1val, dbg_rs2val, mem_wdata, reg_op2, reg_sh, uscita mem_la_wdata, uscita mem_wdata, ...
 larghezze: [1, 4, 32, 36]
-file .fnxm /home/claude/agw/g12r14/pico/gen/picorv32.fnxm, sha256 924658ef9f2808830ca0c0b5378d15547c93b2cc52e7508752c1250b1c0f08d0
+file .fnxm /home/claude/agw/g12r15/pico/gen/picorv32.fnxm, sha256 924658ef9f2808830ca0c0b5378d15547c93b2cc52e7508752c1250b1c0f08d0
 chip picorv32: clock clk, F = 2, k = 4, VCPL 583, core 8, scambi 91
 rtl-porte: uscita 0, G0 base: OK, tutto 05a0b1b32028b015, altre 232cf090af3908ad; 
 gus-porte: uscita 0, G0 base: OK, tutto 05a0b1b32028b015, altre 232cf090af3908ad; guscio picorv32: 621533 Vcycle

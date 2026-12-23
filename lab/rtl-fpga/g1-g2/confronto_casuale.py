@@ -10,6 +10,7 @@ modo stretto, perché X in Verilator); ErroreConfronto alla prima differenza o s
 il confronto non si può fare (il guscio allora non si scrive: `--senza-confronto` per farlo lo stesso, scritto nel
 resoconto e nel modulo).
 """
+import itertools
 import os
 import random
 import re
@@ -29,10 +30,12 @@ class ErroreConfronto(Exception):
     pass
 
 
-# un ingresso di 1 bit che si chiama come un reset: `rst` o `reset` all'inizio del nome o di un suo pezzo, con o senza
-# `n` davanti (rst, rst_n, rst_ni, nrst, rstb, sys_rst, resetn; non burst, first). Il verso non si indovina dal nome
-# (revisori del giro 11: rst_ni, rst_l, rstb sono attivi bassi, rst_in alto): il confronto si fa con tutti e due
-RESET = re.compile(r'(^|[_\d])n?(rst|reset)', re.IGNORECASE)
+# un ingresso di 1 bit che si chiama come un reset: `rst` o `reset` in qualunque punto del nome (rst_ni, nrst, rstb,
+# aresetn, S_AXI_ARESETN, HRESETn, PRESETn, srst: revisori del giro 12; anche burst e first, che allora hanno solo
+# qualche corsa in più). Il verso non si indovina dal nome (revisori del giro 11: rst_ni, rst_l, rstb sono attivi
+# bassi, rst_in alto): si fa una corsa per ogni combinazione dei versi (revisori del giro 12: `!rst_ni || sw_rst`)
+RESET = re.compile(r'rst|reset', re.IGNORECASE)
+MAX_COMBINAZIONI = 8   # fino a 3 reset tutte le combinazioni; con di più, 8 combinazioni a caso (seme fisso)
 
 
 def ingressi_reset(ingressi):
@@ -161,8 +164,18 @@ def confronta(file_v, top, f, cartella=None, cicli=2000, seme=7):
     except V.ErroreVerilator as e:
         raise ErroreConfronto(f'Verilator del confronto non si costruisce: {str(e)[-400:]}')
     rst = ingressi_reset(ingr)
-    corse = [('a caso', None)] + ([('reset attivi alti', {n: 1 for n in rst}), ('reset attivi bassi', {n: 0 for n in rst})]
-                                  if rst else [])
+    corse = [('a caso', None)]
+    if rst:
+        if len(rst) <= 3:
+            versi = list(itertools.product((1, 0), repeat=len(rst)))
+        else:
+            rv = random.Random(seme + 2000)
+            versi = [tuple([1] * len(rst)), tuple([0] * len(rst))] + \
+                [tuple(rv.getrandbits(1) for _ in rst) for _ in range(MAX_COMBINAZIONI - 2)]
+        for v in versi:
+            nome = ('reset attivi alti' if all(v) else 'reset attivi bassi') if len(set(v)) == 1 and len(rst) == 1 \
+                else 'reset attivi ' + ', '.join(f'{n} {"alto" if x else "basso"}' for n, x in zip(rst, v))
+            corse.append((nome, dict(zip(rst, v))))
     righe = []
     for j, (nome, attivo) in enumerate(corse):
         banco = BancoCasuale(ingr, seme + j, attivo)

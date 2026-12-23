@@ -35,6 +35,7 @@
 #    si deve fermare perché il Verilator del confronto non si costruisce. chip/reset_ni.v (reset attivo basso `rst_ni`,
 #    il guasto solo dopo 15 cicli fuori dal reset): si deve fermare nella corsa "reset attivi bassi"; chip/generato.v
 #    (registri in un generate, nomi che la fase 1 non traduce): non si ferma, confronto solo sulle uscite.
+#    chip/reset_axi.v (`aresetn` attivo basso e `sw_rst` attivo alto): si deve fermare nella corsa con quei due versi.
 # 9) chip/bit_fuori.v (bit di un vettore letto e scritto con un indice che può uscire) e chip/unico.sv (`unique case`):
 #    il convertitore non dice niente, genera.py si deve fermare lo stesso (dall'albero di Verilator). chip/bit_dentro.v
 #    (indici variabili che non possono uscire) con banco/tb_bit.sv: genera.py non si ferma, gus uguale a rtl.
@@ -71,6 +72,7 @@ done
 "$PY" -I "$QUI/genera.py" --top cp --verilog "$QUI/chip/caso_pieno.v" -o "$LAV/gen-caso_pieno" > "$LAV/genera-caso_pieno.log" 2>&1; rc_cp=$?
 "$PY" -I "$QUI/genera.py" --top bl --verilog "$QUI/chip/bl_corpo.v" -o "$LAV/gen-bl_corpo-confronto" > "$LAV/genera-bl_corpo-confronto.log" 2>&1; rc_bcc=$?
 "$PY" -I "$QUI/genera.py" --top rn --verilog "$QUI/chip/reset_ni.v" -o "$LAV/gen-reset_ni" > "$LAV/genera-reset_ni.log" 2>&1; rc_rn=$?
+"$PY" -I "$QUI/genera.py" --top ra --verilog "$QUI/chip/reset_axi.v" -o "$LAV/gen-reset_axi" > "$LAV/genera-reset_axi.log" 2>&1; rc_ra=$?
 "$PY" -I "$QUI/genera.py" --top gn --verilog "$QUI/chip/generato.v" -o "$LAV/gen-generato" > "$LAV/genera-generato.log" 2>&1; rc_gn=$?
 "$PY" -I "$QUI/genera.py" --top bd --verilog "$QUI/chip/bit_dentro.v" -o "$LAV/gen-bit_dentro" > "$LAV/genera-bit_dentro.log" 2>&1 \
   || { cat "$LAV/genera-bit_dentro.log"; exit 1; }
@@ -160,6 +162,7 @@ diversa() { cmp -s "$LAV/traccia-$1-rtl.txt" "$LAV/traccia-$1-$2.txt" && echo "u
   echo "bl_corpo con il confronto: genera.py uscita $rc_bcc, $(grep -m1 -o 'Verilator del confronto non si costruisce' "$LAV/genera-bl_corpo-confronto.log")"
   echo "bl_corpo senza: $(grep -o 'NON FATTO, --senza-confronto' "$LAV/gen-bl_corpo/guscio_bl.txt"); vecchio: $(grep -o 'confronto con Verilator.*' "$LAV/gen-vecchio/guscio_vecchio.txt" | cut -c1-90)"
   echo "reset_ni: genera.py uscita $rc_rn, $(grep -m1 -o 'corsa "[^"]*", seme [0-9]*): ciclo [0-9]*' "$LAV/genera-reset_ni.log")"
+  echo "reset_axi: genera.py uscita $rc_ra, $(grep -m1 -o 'corsa "[^"]*", seme [0-9]*): ciclo [0-9]*' "$LAV/genera-reset_axi.log")"
   echo "generato: genera.py uscita $rc_gn, $(grep -o 'SOLO SULLE USCITE[^,]*' "$LAV/gen-generato/guscio_gn.txt")"
   echo "bit_dentro: $(grep -o 'niente che vada diverso' "$LAV/gen-bit_dentro/guscio_bd.txt"); bit_dentro-rtl: $(wc -l < "$LAV/traccia-bit_dentro-rtl.txt") righe; gus: traccia $(diversa bit_dentro gus)"
   for v in bl_corpo bl_sempre bl_ombra bl_funzione bl_xref; do
@@ -203,6 +206,7 @@ grep -q "niente che vada diverso" "$LAV/gen-bit_dentro/guscio_bd.txt" || esito=1
 [ "$rc_bcc" -ne 0 ] && grep -q "Verilator del confronto non si costruisce" "$LAV/genera-bl_corpo-confronto.log" || esito=1
 grep -q "NON FATTO, --senza-confronto" "$LAV/gen-bl_corpo/guscio_bl.txt" || esito=1
 [ "$rc_rn" -ne 0 ] && grep -q 'corsa "reset attivi bassi"' "$LAV/genera-reset_ni.log" || esito=1
+[ "$rc_ra" -ne 0 ] && grep -q 'corsa "reset attivi aresetn basso, sw_rst alto"' "$LAV/genera-reset_axi.log" || esito=1
 [ "$rc_gn" -eq 0 ] && grep -q "SOLO SULLE USCITE" "$LAV/gen-generato/guscio_gn.txt" || esito=1
 for c in vecchio tipi pos bl; do grep -q "confronto con Verilator a ingressi a caso: .*a caso: 2000 cicli uguali, " "$LAV/gen-$c/guscio_$c.txt" || esito=1; done
 cmp -s "$LAV/traccia-bit_dentro-rtl.txt" "$LAV/traccia-bit_dentro-gus.txt" || esito=1
