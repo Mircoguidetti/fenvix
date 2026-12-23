@@ -1,5 +1,7 @@
 # Compilatore v4, prima parte: risultati (23/12/2026)
 
+**Stato: revisione NON PULITA dopo 5 giri, il massimo permesso. Lavoro fermo in attesa di Mirco (§4, rilievi aperti).** Nessun difetto trovato nel compilatore: mancano prove per alcune regole del piano.
+
 **Esito: la prima parte c'è e passa le prove del piano.** Da un FNX-IR esce un programma ISA v2 per 1-8 FPGA, con stato morto tolto, parole che
 nessuno legge non mandate, divisione fra i core in due passi con 3 divisioni, memorie in 1 core su N e registri in due parti.
 Su lr10 intero (8 FPGA, 324 core l'una) il Vcycle è di **2.556 cicli**; sul Rocket a 64 core (8 FPGA, 96 core l'una) di **3.603**, sotto la soglia di 3.781.
@@ -92,10 +94,26 @@ di revisione rilegge tutto il codice, e i giri sul codice sono qui sotto. Voti: 
 | 1 | 0 / 1 / 2 / 2 NON PULITO (`gstack/11`) | 0 / 1 / 2 / 3 NON PULITO (`gstack/11b`) | guasti per 3.4, 3.7 e 3.8 che mancavano; controllo con un `SEND` fuori dal toro e con le larghezze; un processo morto non blocca più; file vecchi e parametri |
 | 2 | 0 / 1 / 1 / 2 NON PULITO (`gstack/12`) | 0 / 2 / 1 / 1 NON PULITO (`gstack/12b`) | le due strade (in memoria e su disco) usano le stesse funzioni di scelta e di controllo, e una prova le confronta; se muore il padre muoiono i figli, il nome occupato si rifiuta, e il programma esce solo con i parametri chiesti; prova diretta dei due tetti nel riparto; 9 guasti nuovi. Trovato da noi mentre si correggeva: `caso` accettava un errore di compilazione sconosciuto come un rifiuto normale |
 | 3 | 0 / 1 / 2 / 4 NON PULITO (`gstack/13`) | 0 / 1 / 2 / 1 NON PULITO (`gstack/13b`) | chip che stanno solo con un rimedio dei registri; conti del riparto contro i registri veri; ogni opzione della riga di comando; programmi guasti che devono fermarsi anche su disco; 11 guasti nuovi; lr10 intero contro il chip di partenza; 3x3 con lo stato morto; "3 processi" al posto di "2" nella tabella di P7 |
-
 | 4 | 0 / 1 / 2 / 5 NON PULITO (`gstack/14`) | 0 / 1 / 0 / 1 NON PULITO (`gstack/14b`) | nessun difetto nel compilatore, che non è cambiato: solo prove e frasi. Prove per le regole che non ne avevano (senza memorie N non conta, memoria di un core, motivo di ogni seme, candidati su disco, costanti prima nella pipeline, conti di ingressi e costanti, file scritto prima del controllo, parametri), 3x3 a caso con e senza stato morto, uscite contate anche per lr10. Poi, per non lasciare altri buchi dello stesso tipo, abbiamo cambiato a macchina una alla volta le righe del compilatore e aggiunto i controlli che mancavano (casi proprio al limite, ultimo `XSEND` riletto dal programma, ultima porta, valori di serie). 42 guasti nuovi in tutto |
+| 5 | 0 / 1 / 0 / 4 NON PULITO (`gstack/15`) | 0 / 4 / 1 / 4 NON PULITO (`gstack/15b`) | niente: era l'ultimo giro permesso, ci si ferma |
 
 In nessun giro è stato trovato un programma sbagliato uscito da una corsa normale.
+
+### Rilievi aperti del giro 5
+Il codice di oggi rispetta tutte queste regole. Il rilievo è che si possono togliere dal codice e `prove.py` resta verde.
+
+| Voto | Regola senza una prova | Trovato da | Correzione proposta (non fatta) |
+| --- | --- | --- | --- |
+| alto | §3.2: le catene di mux si raccolgono (senza: VCPL 921 invece di 192 su una catena di 60) | gstack | un chip con una catena, e il conto dei mux raccolti |
+| alto | §3.1: lo stato morto si toglie **prima** delle catene (dopo: 1.176 invece di 210 su una catena di 64) | esterno | lo stesso chip, con ogni gradino letto da un registro morto |
+| alto | §3.4: una memoria senza istruzioni va dove c'è posto | tutti e due | 4 memorie da 15.000 parole su 4 core, N 2 |
+| alto | §3.4: per N diverso da 2, 4 e 8 il passo è 1 | tutti e due | N 3 compilato ed eseguito su un toro con più righe |
+| alto | §3.6: si ritardano solo i `SEND` verso il core che non sta | esterno | guardare quali `SEND` ricevono un ritardo |
+| medio | la prova "la divisione scritta è quella del programma" usa lo stesso codice che controlla | esterno | confrontare le divisioni, non solo i programmi |
+
+Bassi, da correggere in questo documento: ogni FPGA gira da sola in 399 circuiti su 2.059, il 19 %, non "un quarto"; sui 3 circuiti senza stato vivo si ferma solo `morti.py`, mentre `togli_morti.py` scrive un chip senza stato;
+l'interprete di serie su lr10 era a 12,94 GB quando **tutta la macchina** è arrivata al tetto di 13,5 GB. Nelle prove: tre guasti si prendono solo con i semi di serie; due rami che salvano chip validi non hanno una prova.
+Da scrivere nel LEGGIMI: memorie senza istruzioni che riempiono oltre il 98 % possono essere rifiutate anche se una sistemazione c'è.
 
 ## 5. Cosa resta
 1. **La seconda parte**, 7,5 giorni STIMATI (piano §5 e §6): D4 ha scelto la v4, quindi serve. Se la sintesi di prova facesse tornare alla strada B, questa prima parte resta valida e serve lo stesso.
